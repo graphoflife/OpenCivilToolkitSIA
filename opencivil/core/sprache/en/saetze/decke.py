@@ -117,4 +117,11 @@ SAETZE: Dict[str, str] = {
     "Überall derselbe Anteil in Richtung 1 – ausser in den Zonen":
         "The same share in direction 1 everywhere – except in the zones",
     "über Stützen": "over [Stütze:pl]",
+    (
+        "Je Stelle nach ihren Lagern: zum nahen Rand, sonst mehr in die kürzere Spannweite (Folie "
+        "31) – mit Bändern durch die Stützen und an offenen Rändern"):
+        (
+            "At each point according to its [Auflager:pl]: towards the near [Rand:sg], otherwise "
+            "more into the shorter [Spannweite:sg] (slide 31) – with bands through the [Stütze:pl]"
+            " and at open [Rand:pl]"),
 }

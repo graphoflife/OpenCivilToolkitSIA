@@ -197,8 +197,8 @@ def verformungswahl(wahl: Rechenwahl) -> Rechenwahl:
 #: Fenster des Knickens (``katalog.knicken.kriechen``). SIA 262:2025, 4.3.7.2,
 #: 3.1.2.5.1 und 3.1.2.6.2 am Scan geprüft.
 KRIECHEN = {
-    "ohne": ("Ohne Kriechen gerechnet, φ = 0: SIA 262:2025, 4.3.7.2 verlangt beim Druckglied "
-             "Kriechen und Schwinden – φ = 0 heisst, die Last wirkt nur kurz."),
+    "ohne": (T("Ohne Kriechen gerechnet, φ = 0: SIA 262:2025, 4.3.7.2 verlangt beim Druckglied "
+               "Kriechen und Schwinden – φ = 0 heisst, die Last wirkt nur kurz.")),
     "mit": (T("Die Kriechzahl φ ist eine Annahme, Vorgabe {KRIECHZAHL:g}: sie hängt von Feuchte, "
               "Abmessungen, Betonfestigkeit und dem Alter bei Belastung ab (SIA 262:2025, "
               "3.1.2.5.1; 3.1.2.6.2, (13)) – prüfen, ob sie zum Bauteil passt. Das Schwinden "
@@ -782,8 +782,8 @@ class Knicken(Knickverfahren):
         self.posten = querschnitt.posten_in_richtung(Richtung.X)
         if not self.posten:
             raise ValueError(
-                f"Querschnitt '{querschnitt.name}': ohne Bewehrung in "
-                f"x-Richtung ist kein Knicknachweis möglich.")
+                T("Querschnitt '{querschnitt.name}': ohne Bewehrung in x-Richtung ist kein "
+                  "Knicknachweis möglich.", querschnitt=querschnitt))
 
         self.querschnitt = querschnitt
         self.richtung = Richtung.X

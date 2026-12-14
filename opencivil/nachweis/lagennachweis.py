@@ -67,9 +67,9 @@ class Lagennachweis(Teilnachweis):
         """
         leer = [l.nummer for l in lagen if not l.vorhanden]
         if self.NUR_MIT_STAHL and leer:
-            raise ValueError(
-                f"Querschnitt '{querschnitt.name}': {self.THEMA} bekommt nur Lagen mit Stahl, "
-                f"die {', '.join(f'{n}.' for n in leer)} Lage hat keinen.")
+            raise ValueError(T("Querschnitt '{name}': {thema} bekommt nur Lagen mit Stahl, die "
+                               "{lagen} Lage hat keinen.", name=querschnitt.name, thema=self.THEMA,
+                               lagen=", ".join(f"{n}." for n in leer)))
         self.querschnitt = querschnitt
         self.richtung = richtung
         self.lagen = list(lagen)
@@ -101,8 +101,9 @@ class Lagennachweis(Teilnachweis):
         gewaehlt = set(nummern)
         lagen = [l for l in querschnitt.lagen if l.richtung is richtung and l.nummer in gewaehlt]
         if not lagen:
-            raise ValueError(f"Querschnitt '{querschnitt.name}': in {richtung.beschriftung} "
-                             f"ist keine der gewählten Lagen vorhanden.")
+            raise ValueError(T("Querschnitt '{querschnitt.name}': in {richtung.beschriftung} ist "
+                               "keine der gewählten Lagen vorhanden.",
+                               querschnitt=querschnitt, richtung=richtung))
         return lagen
 
     @staticmethod

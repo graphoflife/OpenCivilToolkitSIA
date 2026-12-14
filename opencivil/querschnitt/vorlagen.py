@@ -62,7 +62,7 @@ from typing import Any, Callable, Dict, List, Mapping, Optional, Sequence, Tuple
 
 from opencivil.core.bereich import Bereich
 from opencivil.core.einheiten import EINHEITSLOS, MM, Einheit
-from opencivil.core.sprache import T
+from opencivil.core.sprache import T, verbunden
 from opencivil.material.arten import keines
 from opencivil.querschnitt.geometrie import (
     TOLERANZ, Linienart, stab_liegt_in, stablinie,
@@ -98,7 +98,7 @@ class Mass:
     @property
     def heisst(self) -> str:
         """Wie es an der Maske und in einer Meldung heisst: «Breite b»."""
-        return " ".join(filter(None, (self.beschriftung, self.symbol)))
+        return verbunden([teil for teil in (self.beschriftung, self.symbol) if teil])
 
     @property
     def bereich(self) -> Bereich:

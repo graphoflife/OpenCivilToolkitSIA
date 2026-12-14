@@ -128,8 +128,8 @@ VORGABEN = (
         Feld("gamma_R", r"\gamma_R", EINHEITSLOS, T("Widerstandsbeiwert des Grundbruchs und des "
                                                     "Gleitens"), 2, REFERENZ_GAMMA_R,
              beschriftung=T("Widerstandsbeiwert"), schritt=0.05,
-             hinweis="teilt den Grundbruch- und den Gleitwiderstand; in der Regel 1.0 bis 1.2, "
-                     "1.0 nur bei bewährten, zuverlässigen Verfahren"),
+             hinweis=T("teilt den Grundbruch- und den Gleitwiderstand; in der Regel 1.0 bis 1.2, "
+                       "1.0 nur bei bewährten, zuverlässigen Verfahren")),
     )),
 )
 

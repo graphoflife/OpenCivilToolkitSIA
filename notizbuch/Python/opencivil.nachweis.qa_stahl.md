@@ -1,5 +1,5 @@
 ---
-erzeugt: 7c0aefda1a2e
+erzeugt: 06a91fb7e0d0
 art: modul
 tags: [modul]
 ---
@@ -223,7 +223,7 @@ def pruefe(self, e: Eingaben, p: Protokoll)
 ## Konstanten
 
 - `JENSEITS = 'Die Normalkraft liegt jenseits dessen, was der Querschnitt ganz gezo…` – Warum es mit diesem N keinen plastischen Zustand gibt.
-- `OHNE_TORSION = 'Torsion weist das Werkzeug beim Stahlquerschnitt nicht nach: SIA 263…` – Warum Torsion nicht nachgewiesen wird – siehe Dateikopf.
+- `OHNE_TORSION = T('Torsion weist das Werkzeug beim Stahlquerschnitt nicht nach: SIA 2…` – Warum Torsion nicht nachgewiesen wird – siehe Dateikopf.
 - `OHNE_PROFIL = 'Querkraft tragen nur Profile – der Querschnitt hat keines.'` – Warum ohne Profil keine Querkraft getragen wird.
 - `LINEAR = 'Lineares Zusammenwirken im Stahlquerschnitt'` – Der Name von (54) und (60) in der Formelsammlung: als Ansatz dieselbe Gleichung.
 - `LASTEN = ('N', 'M_y', 'M_z', 'V_z', 'V_y')` – Die Groessen eines Lastfalls in seiner Einwirkung – `T_Ed` nur, wo es wirkt.

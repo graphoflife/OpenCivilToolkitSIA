@@ -126,4 +126,37 @@ SAETZE: Dict[str, str] = {
             "ce qui vibre avec son [Decke:sg] : [Decke:le], la moitié [Wand:des] au-dessus et en "
             "dessous, second œuvre"),
     "{_was_kurz} von Teil {t.nummer} {wo}": "{_was_kurz} de la partie {t.nummer} {wo}",
+    (
+        "Je Teil des Kerns am Fuss in {r} – nach seinem Anteil an der Biegesteifigkeit; E_cm und "
+        "η_EI gelten für alle gleich ({NACH_VORGABE})"):
+        (
+            "Par partie [Kern:du] au pied en {r} – selon sa part [Biegesteifigkeit:du] ; E_cm et "
+            "η_EI sont les mêmes pour toutes ({NACH_VORGABE})"),
+    (
+        "Kräfte je Geschoss in {r} – V und M: Querkraft und Moment unter dem Geschoss, auf der "
+        "Höhe der Decke darunter"):
+        (
+            "Forces par [Geschoss:sg] en {r} – V et M : [Querkraft:sg] et [Moment:sg] sous "
+            "[Geschoss:le], au niveau [Decke:du] en dessous"),
+    (
+        "Stahlbeton nicht duktil: 1.5 mit Betonstahl A, 2.0 mit B oder C (SIA 262:2025, Tab. 14); "
+        "duktil: 3.0 mit B, 4.0 mit C (Tab. 15). Stahlbau: SIA 263:2013, 4.9.1"):
+        (
+            "[Stahlbeton:Sg] non ductile : 1.5 avec [Betonstahl:sg] A, 2.0 avec B ou C (SIA "
+            "262:2025, tab. 14) ; ductile : 3.0 avec B, 4.0 avec C (tab. 15). Construction "
+            "métallique : SIA 263:2013, 4.9.1"),
+    (
+        "Steifigkeit, Widerstand und Masse der Geschosse bleiben nach oben gleich oder nehmen "
+        "allmählich ab, ohne Sprung – Untergeschosse ausgenommen. Nimmt das Gewicht nach oben zu, "
+        "sagt es die Rechnung selbst"):
+        (
+            "[Steifigkeit:Sg], [Widerstand:sg] et masse [Geschoss:des] restent constantes vers le "
+            "haut ou diminuent progressivement, sans saut – sous-sols exceptés. Si le poids "
+            "augmente vers le haut, [Berechnung:le] le signale lui-même"),
+    (
+        "der Grundriss ist kompakt: Einsprünge und Aussparungen messen zusammen höchstens 25 % der"
+        " äusseren Abmessung in ihrer Richtung"):
+        (
+            "le plan est compact : retraits et [Aussparung:pl] mesurent ensemble au plus 25 % de "
+            "la dimension extérieure dans leur direction"),
 }

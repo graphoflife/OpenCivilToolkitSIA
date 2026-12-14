@@ -181,8 +181,8 @@ VORGABEN = (Gruppe(T("Nachweis"), lambda art: (
        ) if art is Boeschungsart.BELIEBIG else ()),
     Feld("gamma_R", r"\gamma_R", EINHEITSLOS, T("Widerstandsbeiwert des Geländebruchs"), 2,
          REFERENZ_GAMMA_R, beschriftung=T("Widerstandsbeiwert"), schritt=0.05,
-         hinweis="in der Regel 1.0 bis 1.2 – gegen 1.2, wo das Modell den Bruch nur grob "
-                 "trifft oder auf die Festigkeit empfindlich reagiert"),
+         hinweis=T("in der Regel 1.0 bis 1.2 – gegen 1.2, wo das Modell den Bruch nur grob trifft"
+                   " oder auf die Festigkeit empfindlich reagiert")),
 ), nach=("art",)),)
 
 

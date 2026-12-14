@@ -1,5 +1,5 @@
 ---
-erzeugt: 46a48cb237ab
+erzeugt: 6d976c3d15ba
 art: modul
 tags: [modul]
 ---
@@ -517,7 +517,7 @@ Die Momente eines Falls je Achse in N mm – aus `Biegung.wirkt` in Nm.
 - `SYMMETRIE_VERSATZ = 1.0` – Wie weit ein Schwerpunkt neben der Mitte liegen und welchen Teil von `√(I_y I_z)` `|I_yz|` erreichen darf, damit eine Gruppe als doppelsymmetrisch gilt – siehe Dateikopf.
 - `SYMMETRIE_I_YZ = 0.01`
 - `AUSSEN_AB = 1.0` – Ab wie viel mm² Beton oder Betonstahl ausserhalb des Profils liegen.
-- `NICHT_IN_TABELLE = 'Tabelle 7 kennt diesen Querschnitt nicht. Als Verbundstütze rechnet …` – Warum ein Querschnitt nicht als Verbundstuetze rechnet.
+- `NICHT_IN_TABELLE = T('Tabelle 7 kennt diesen Querschnitt nicht. Als Verbundstütze rechne…` – Warum ein Querschnitt nicht als Verbundstuetze rechnet.
 - `LEERES_ROHR = 'Das Rohr «{name}» ist innen leer. Als Verbundstütze rechnet ein gefü…` – Warum ein Rohr nicht als gefuellt rechnet: in seiner Mitte liegt kein Beton.
 
 ## Braucht

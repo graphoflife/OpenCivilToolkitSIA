@@ -66,9 +66,9 @@ JENSEITS = ("Die Normalkraft liegt jenseits dessen, was der Querschnitt ganz gez
             "gedrückt aufnimmt – es gibt keinen Zustand mit diesem N.")
 
 #: Warum Torsion nicht nachgewiesen wird -- siehe Dateikopf.
-OHNE_TORSION = ("Torsion weist das Werkzeug beim Stahlquerschnitt nicht nach: SIA 263 nennt in "
-                "5.1 bis 5.3 keinen Torsionswiderstand des Querschnitts (nach Vorgabe, nicht "
-                "nachgeschlagen).")
+OHNE_TORSION = (T("Torsion weist das Werkzeug beim Stahlquerschnitt nicht nach: SIA 263 nennt in "
+                  "5.1 bis 5.3 keinen Torsionswiderstand des Querschnitts (nach Vorgabe, nicht "
+                  "nachgeschlagen)."))
 
 #: Warum ohne Profil keine Querkraft getragen wird.
 OHNE_PROFIL = "Querkraft tragen nur Profile – der Querschnitt hat keines."
@@ -235,10 +235,10 @@ class StahlBiegungQA(Lastfallnachweis):
             return Fallausgang(ausgang=Vergleich(N_Ed, N_Rd),
                                begruendung=T("N_Ed jenseits der reinen Normalkraft."))
         p.erklaerung(
-            "Plastisch, Klasse 1 oder 2: jeder Teil ganz gezogen oder ganz gedrückt, getrennt an "
-            "einer geraden Nulllinie – ein Spannungszustand im Gleichgewicht, der nirgends f_y "
-            "überschreitet. Gesucht ist die Nulllinie mit N = N_Ed, deren Moment in die Richtung "
-            "der Einwirkung zeigt; nachgewiesen wird ihre Probe.")
+            T("Plastisch, Klasse 1 oder 2: jeder Teil ganz gezogen oder ganz gedrückt, getrennt "
+              "an einer geraden Nulllinie – ein Spannungszustand im Gleichgewicht, der nirgends "
+              "f_y überschreitet. Gesucht ist die Nulllinie mit N = N_Ed, deren Moment in die "
+              "Richtung der Einwirkung zeigt; nachgewiesen wird ihre Probe."))
         M_Rd = probe(p, werte, x.abgemindert.stahl.starr(sw.f).bloecke(pl.linie),
                      [t.name for t in self.stahl.teile], bezug, self.analyse.biegung, pl,
                      titel="Kräfte im plastischen Zustand – je Teil und Zone, mit f_y je "
@@ -335,7 +335,7 @@ def minderung(p: Protokoll, werte: Zwischenwerte, kraefte: Sequence[wd.Querkraft
         if q.V_Ed == 0.0:
             continue
         kurz = "V" if q.resultierend else f"V_{q.richtung}"
-        V_Ed = werte.kraft(f"{kurz}_Ed", q.symbol("Ed"), abs(q.V_Ed), "Querkraft, Betrag")
+        V_Ed = werte.kraft(f"{kurz}_Ed", q.symbol("Ed"), abs(q.V_Ed), T("Querkraft, Betrag"))
         V_Rd = werte.kraft(f"{kurz}_Rd", q.symbol("Rd"), q.V_Rd, T("Querkraftwiderstand"))
         if q.gewicht == 0.0:
             p.text(f"{q.name.capitalize()}: {V_Ed.formatiert()} kN ≤ 0.5 · "

@@ -321,7 +321,7 @@ class ModulAusPlatte:
 
     @property
     def text(self) -> str:
-        return f"Platte «{self.platte.name}»"
+        return T("Platte «{self.platte.name}»", self=self)
 
     def bezuege(self, wahl: Rechenwahl) -> List[Eingabebezug]:
         """Was das Paar liest: Dicke und Breite in x, der Beton, die Lagen in x."""

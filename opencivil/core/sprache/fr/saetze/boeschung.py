@@ -279,4 +279,51 @@ SAETZE: Dict[str, str] = {
         (
             "Un versant qui se poursuit sans fin de la même manière : une inclinaison, une "
             "[Gleitfläche:sg] parallèle et un sol – une [Lamelle:sg] suffit"),
+    (
+        "Als Dübel unter der Gleitfläche, wie ein Pfahl quer zu seiner Achse: aus dem "
+        "Erdwiderstand und dem Biegewiderstand M_Rd, höchstens V_Rd"):
+        (
+            "Comme goujon sous [Gleitfläche:le], tel [Pfahl:un] sollicité perpendiculairement à "
+            "son [Achse:sg] : à partir de [Erdwiderstand:le] et de [Biegewiderstand:le] M_Rd, au "
+            "plus V_Rd"),
+    (
+        "Eine Böschung oder freie Schwergewichtsmauer mit der grösseren Verschiebung der Tabelle "
+        "2, 300 · a_gd/g · S mm, oder eine verankerte Wand, die sich mindestens so weit "
+        "verschieben darf"):
+        (
+            "[Böschung:Un] ou un mur-poids libre avec [Verschiebung:le] le plus grand du tableau "
+            "2, 300 · a_gd/g · S mm, ou [Wand:un] ancrée qui peut se déplacer au moins autant"),
+    (
+        "Eine Böschung oder freie Schwergewichtsmauer mit der kleineren Verschiebung der Tabelle "
+        "2, 200 · a_gd/g · S mm, oder eine verankerte Wand, die sich 200 bis 300 · a_gd/g · S mm "
+        "verschieben darf"):
+        (
+            "[Böschung:Un] ou un mur-poids libre avec [Verschiebung:le] le plus petit du tableau "
+            "2, 200 · a_gd/g · S mm, ou [Wand:un] ancrée qui peut se déplacer de 200 à 300 · "
+            "a_gd/g · S mm"),
+    (
+        "Eine verankerte Wand, die sich weniger als 200 · a_gd/g · S mm verschieben darf, oder "
+        "eine Wand, die auf Biegung trägt, abgestützt oder ein Widerlager ist"):
+        (
+            "[Wand:Un] ancrée qui peut se déplacer de moins de 200 · a_gd/g · S mm, ou [Wand:un] "
+            "qui porte en [Biegung:sg], est étayée ou constitue une culée"),
+    (
+        "in der Regel 1.0 bis 1.2 – gegen 1.2, wo das Modell den Bruch nur grob trifft oder auf "
+        "die Festigkeit empfindlich reagiert"):
+        (
+            "en général 1.0 à 1.2 – vers 1.2 là où la modélisation ne représente [Bruch:le] que "
+            "grossièrement ou est sensible [Scherfestigkeit:au]"),
+    (
+        "in üblichen Gleitkreisberechnungen 1.5; 2.0 bis 2.5 für grosse Bruchkörper, über 10 m "
+        "mächtig oder über 30 m ausgedehnt; 1.0 für kleine wie ein Erddruckkeil"):
+        (
+            "dans [Berechnung:les] usuels par cercles de [Gleiten:sg] 1.5 ; 2.0 à 2.5 pour de "
+            "grandes [Gleitkörper:pl], de plus de 10 m d’épaisseur ou de plus de 30 m d’étendue ; "
+            "1.0 pour les petites, comme un coin de poussée"),
+    (
+        "so zählen die veränderlichen Lasten im Erdbeben: Fahrzeuge unter 3.5 t 0.6, von 3.5 bis "
+        "16 t 0.3; Lager 0.8; Wohnen und Büro 0.3"):
+        (
+            "ainsi comptent [Last:les] variables en cas [Erdbeben:de] : véhicules de moins de 3.5 "
+            "t 0.6, de 3.5 à 16 t 0.3 ; entrepôts 0.8 ; habitation et bureaux 0.3"),
 }

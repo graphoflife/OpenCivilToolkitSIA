@@ -745,8 +745,8 @@ def _mit_pilz(n: "Durchstanzen", p: Protokoll, w: Zwischenwerte, werte: _Werte,
         return [n.urteil(n.d_aussen, "ausserhalb des Stahlpilzes", v,
                          f"{pilz.name}: V_d,P = {V_d.formatiert()} kN ≤ "
                          f"V_Rd,c,P = {V_Rd_c.formatiert()} kN.")], None, befund
-    p.erklaerung(f"Um den Pilz reicht der Beton allein nicht: dazu kommen "
-                 f"{n.stelle.system.regeln.LEISTEN}, bündig an den Pilz, mit den Nachweisen der "
-                 f"Durchstanzbewehrung (4.3.6.5.1).")
+    p.erklaerung(T("Um den Pilz reicht der Beton allein nicht: dazu kommen "
+                   "{n.stelle.system.regeln.LEISTEN}, bündig an den Pilz, mit den Nachweisen der "
+                   "Durchstanzbewehrung (4.3.6.5.1).", n=n))
     ort = _pilzort(n, werte, befund, d_v, k_e, u, V_d, V_Rd_c)
     return _leisten_schreiben(n, p, w, werte, ort, leisten), leisten, befund

@@ -1,5 +1,5 @@
 ---
-erzeugt: 3dbdacd8b4d6
+erzeugt: b7d889dc5f24
 art: modul
 tags: [modul]
 ---
@@ -643,8 +643,8 @@ Geometrie ohne Vorgabe dahinter folgen – der Beton der Platte.
 - `sproede_zug: bool = False` – Ob das sproede Versagen unter Zug nachgewiesen wird: `A_s·f_yd` gegen die Risskraft – an der Platte je x-Lage, am gezeichneten Querschnitt am ganzen Querschnitt ([[opencivil.nachweis.sproedes_versagen_zug]]). Ein eigener Schalter, Vorgabe aus (Benutzer, 2026-12-03).
 - `duktilitaet: bool = False` – Ob der Duktilitaetsnachweis gefuehrt wird. Ein Schalter fuer das Bauteil und nicht einer je Lage. An der Platte werden beide x-Lagen gerechnet – die obere traegt das Stuetz-, die untere das Feldmoment –, und in der Zusammenfassung steht die unguenstigere. Vier Schalter fuer einen Nachweis waren vier Gelegenheiten, den falschen zu vergessen; die Frage ist ohnehin, ob der Querschnitt sein Versagen ankuendigt, und die beantwortet die schlechtere Lage.
 - `x_d_max: float = x_d_grenze()` – Der Beiwert k der Grenze `x/d <= k * 435 N/mm^2 / f_yd` im Duktilitaetsnachweis. Bis 2026-11-14 war er selbst die Grenze; bei B500 sind beide gleich, darum heisst das Feld weiter so, und alte Dateien lesen sich ohne Umweg.
-- `knicken_wahl_verformung: KnickVerformungswahl = teil(KnickVerformungswahl, heisst='Knicken, Verformung (e_2d)')` – Womit die Ausmitte e_2d gerechnet wird – immer praezise ohne Vereinfachung ([[opencivil.nachweis.rechenwahl#Konstanten|VERFORMUNGSARTEN]]), Vorgabe Bemessungswerte.
-- `knicken_wahl_widerstand: KnickWiderstandswahl = teil(KnickWiderstandswahl, heisst='Knicken, Widerstand (N_Rd)')` – Womit N_Rd(M_Ed = N_Ed·e_tot) gerechnet wird – Vorgabe die 0.85·x-Vereinfachung, ohne Handrechnung. Mit derselben Wahl wie die Tragsicherheit ist es deren Linie.
+- `knicken_wahl_verformung: KnickVerformungswahl = teil(KnickVerformungswahl, heisst=T('Knicken, Verformung (e_2d)'))` – Womit die Ausmitte e_2d gerechnet wird – immer praezise ohne Vereinfachung ([[opencivil.nachweis.rechenwahl#Konstanten|VERFORMUNGSARTEN]]), Vorgabe Bemessungswerte.
+- `knicken_wahl_widerstand: KnickWiderstandswahl = teil(KnickWiderstandswahl, heisst=T('Knicken, Widerstand (N_Rd)'))` – Womit N_Rd(M_Ed = N_Ed·e_tot) gerechnet wird – Vorgabe die 0.85·x-Vereinfachung, ohne Handrechnung. Mit derselben Wahl wie die Tragsicherheit ist es deren Linie.
 - `k_c: float = druckfeld()` – Abminderung der Betondruckfestigkeit in der Druckdiagonalen.
 - `beschreibung: str = ''` – Freier Text zum Bauteil – was sonst nirgends hinpasst. Wo es liegt, woher die Schnittgroessen stammen, was noch zu klaeren ist. Geht in keine Rechnung ein und steht in keinem Nachweis; er wird gespeichert und wieder angezeigt, mehr nicht. Genau dafuer gibt es ihn: ohne ein solches Feld landen solche Saetze im Namen.
 

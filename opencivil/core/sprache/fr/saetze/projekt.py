@@ -806,4 +806,13 @@ SAETZE: Dict[str, str] = {
     "Anker|mehrzahl": "[Anker:Pl]",
     "Suchraster|mehrzahl": "Grilles de recherche",
     "Grundwasserspiegel|mehrzahl": "[Grundwasserspiegel:Pl]",
+    "{namen}: eine Analyse rechnet eine Blechverbunddecke – die übrigen löschen.":
+        "{namen} : une analyse calcule une seule [Blechverbunddecke:sg] – supprimer les autres.",
+    "Knicken, Verformung (e_2d)": "[Knicken:Sg], [Verformung:sg] (e_2d)",
+    "Knicken, Widerstand (N_Rd)": "[Knicken:Sg], [Widerstand:sg] (N_Rd)",
+    "Platte «{bauteil.name}»": "[Platte:Sg] « {bauteil.name} »",
+    "Querschnitt '{name}', E_eq": "[Querschnitt:Sg] « {name} », E_eq",
+    "Querschnitt «{q.name}»: {grund}": "[Querschnitt:Sg] « {q.name} » : {grund}",
+    "Schicht '{name}'": "Couche « {name} »",
+    "Tragsicherheit, Rechenwahl": "[Tragsicherheit:Sg], options de [Berechnung:sg]",
 }

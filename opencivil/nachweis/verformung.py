@@ -151,24 +151,24 @@ class Vergroesserungsfaktor(Prozedur):
         werte = Zwischenwerte(self.id)
         phi = werte.zahl("phi", r"\varphi", self.kriechzahl, T("Kriechzahl"), stellen=2)
         p.erklaerung(
-            "Eine Durchbiegung, mit der Steifigkeit E_cm ermittelt, gilt für die "
-            "ungerissene Platte. Die gerissene ist weicher, und unter Dauerlast "
-            "kriecht der Beton; um wie viel beides die Durchbiegung vergrössert, "
-            "schätzt der Faktor ω_w. Er hängt nur an der Platte und an der Seite, "
-            "die gezogen wird: ω_w für Zug unten, ω_w′ für Zug oben."
+            T("Eine Durchbiegung, mit der Steifigkeit E_cm ermittelt, gilt für die ungerissene "
+              "Platte. Die gerissene ist weicher, und unter Dauerlast kriecht der Beton; um wie "
+              "viel beides die Durchbiegung vergrössert, schätzt der Faktor ω_w. Er hängt nur an "
+              "der Platte und an der Seite, die gezogen wird: ω_w für Zug unten, ω_w′ für Zug "
+              "oben.")
         )
         p.ansatz(
             r"\omega_w = \frac{w}{w_c} = \frac{1 - 20 \cdot \rho'}{10 \cdot \rho^{0.7}} \cdot "
             r"\left(0.75 + 0.1 \cdot \varphi\right) \cdot \left(\frac{h}{d}\right)^{3}"
             r" \qquad \rho = \frac{A_s}{b \cdot d} \qquad \rho' = \frac{A_s'}{b \cdot d}",
-            titel="Vergrösserungsfaktor der Durchbiegung – allgemein",
+            titel=T("Vergrösserungsfaktor der Durchbiegung – allgemein"),
             referenz=REFERENZ_FAKTOR, name="Vergrösserungsfaktor der Durchbiegung")
         p.erklaerung(
-            "Gerechnet in x, je Seite mit x-Bewehrung – einmal je Platte, nicht je "
-            "Fall. ρ ist der Gehalt der gezogenen Seite, ρ′ der der Gegenseite; beide "
-            "beziehen sich auf die statische Höhe d der gezogenen Seite. Die "
-            "x-Bewehrung einer Seite zählt zusammen, in ihrem Schwerpunkt. Die "
-            "Kriechzahl ist nach 3.1.2.6 zu wählen; die Vorgabe ist 2."
+            T("Gerechnet in x, je Seite mit x-Bewehrung – einmal je Platte, nicht je Fall. ρ ist "
+              "der Gehalt der gezogenen Seite, ρ′ der der Gegenseite; beide beziehen sich auf die"
+              " statische Höhe d der gezogenen Seite. Die x-Bewehrung einer Seite zählt zusammen,"
+              " in ihrem Schwerpunkt. Die Kriechzahl ist nach 3.1.2.6 zu wählen; die Vorgabe ist "
+              "2.")
         )
         p.wert(phi, titel=T("Kriechzahl"), referenz="SIA 262:2025, 3.1.2.6")
         gehalte = self._bewehrungsgehalte(p, e, werte)
@@ -183,7 +183,7 @@ class Vergroesserungsfaktor(Prozedur):
                                else 0.0, stellen=5)
             if gegen:
                 p.formel(rho_s, r"\frac{@A}{@b \cdot @d}", {"A": gegen[0], "b": b, "d": d},
-                         titel=f"Bewehrungsgehalt der Gegenseite, Zug {seite}",
+                         titel=T("Bewehrungsgehalt der Gegenseite, Zug {seite}", seite=seite),
                          referenz=REFERENZ_FAKTOR, name="Bewehrungsgehalt der Gegenseite")
             zahl = ((1.0 - 20.0 * rho_s.groesse.si) / (10.0 * rho.groesse.si ** 0.7)
                     * (0.75 + 0.1 * phi.groesse.si)
@@ -222,7 +222,7 @@ class Vergroesserungsfaktor(Prozedur):
             r = werte.zahl(f"rho_{k}", rf"\rho_{{{k}}}", a_s / (b.groesse.si * d.groesse.si),
                            stellen=5)
             p.formel(r, r"\frac{@A}{@b \cdot @d}", {"A": A, "b": b, "d": d},
-                     titel=f"Bewehrungsgehalt {seite}", name="Bewehrungsgehalt",
+                     titel=T("Bewehrungsgehalt {seite}", seite=seite), name="Bewehrungsgehalt",
                      referenz=REFERENZ_FAKTOR)
             gehalte[seite] = (A, r, d)
         return gehalte
@@ -294,10 +294,10 @@ class Verformung(Teilnachweis):
                              T("Einwirkung"))
         w_max = werte.laenge("w_max", "w_{max}", fall.laenge.si / GRENZE, T("Widerstand"))
         p.formel(w_eff, r"@omega \cdot @w", {"omega": omega, "w": w},
-                 titel=f"Wirksame Durchbiegung, Zug {fall.zugseite}",
+                 titel=T("Wirksame Durchbiegung, Zug {fall.zugseite}", fall=fall),
                  name="Wirksame Durchbiegung", referenz=REFERENZ_FAKTOR)
         p.formel(w_max, rf"\frac{{@L}}{{{GRENZE:g}}}", {"L": L},
-                 titel="Grenzwert der Durchbiegung",
+                 titel=T("Grenzwert der Durchbiegung"),
                  name="Grenzwert der Durchbiegung", referenz=REFERENZ_GRENZE)
 
         erg.ausgang = v = Vergleich(w_eff, w_max)
@@ -305,7 +305,7 @@ class Verformung(Teilnachweis):
             f"w_eff = ω_w · w = {omega.groesse.si:.2f} · {w.formatiert()} mm = "
             f"{w_eff.formatiert()} mm {'≤' if v.erfuellt else '>'} "
             f"w_max = L/{GRENZE:g} = {w_max.formatiert()} mm.")
-        v.bedingung(p, "Durchbiegung gegen Grenzwert")
+        v.bedingung(p, T("Durchbiegung gegen Grenzwert"))
         v.zeile(p, self.d_ausnutzung[fall.name])
         return erg
 
@@ -314,10 +314,10 @@ class Verformung(Teilnachweis):
     def _protokoll_ansatz(self, p: Protokoll) -> None:
         p.titel(T("Verformung"))
         p.erklaerung(
-            "Die Durchbiegung w ist mit der Steifigkeit E_cm ermittelt: elastisch, "
-            "am ungerissenen Querschnitt. Der Faktor ω_w der gezogenen Seite führt "
-            "sie auf die gerissene Platte unter Dauerlast; die so vergrösserte "
-            "Durchbiegung hält der Nachweis gegen L/350."
+            T("Die Durchbiegung w ist mit der Steifigkeit E_cm ermittelt: elastisch, am "
+              "ungerissenen Querschnitt. Der Faktor ω_w der gezogenen Seite führt sie auf die "
+              "gerissene Platte unter Dauerlast; die so vergrösserte Durchbiegung hält der "
+              "Nachweis gegen L/350.")
         )
         p.annahme(T("w ist mit der Steifigkeit E_cm ermittelt, also mit γ_cE = 1.0 (SIA 262:2025,"
                     " 4.2.1.16). Grenzwert w_max = L/{GRENZE:g} nach SIA 260:2013, Anhang A, "

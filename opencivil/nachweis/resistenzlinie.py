@@ -230,7 +230,7 @@ class Handlinie(Widerstandslinie):
         rd = (ergebnis if ergebnis is not None
               else wert("Rd", f"{ziel.name}_{{{self.wahl.index}}}", treffer.wert, ziel))
         # Eine Seite im Notizbuch, gleich welcher Titel und welcher Fall.
-        name = f"Widerstand bei festgehaltenem {lauf.name}_Ed"
+        name = T("Widerstand bei festgehaltenem {lauf.name}_Ed", lauf=lauf)
         if genau is not None:
             # Der Wert, wie die Handrechnung ihn rechnet -- so fuehrt die Zeile
             # zu seiner Formel. N = 0 bei reiner Biegung rechnet keine Zeile.
@@ -250,8 +250,8 @@ class Handlinie(Widerstandslinie):
              "y_1": wert("y_1", f"{lauf.name}_1", lauf.von(a), lauf),
              "y_2": wert("y_2", f"{lauf.name}_2", lauf.von(b), lauf),
              "y_Ed": wert("y_Ed", f"{lauf.name}_{{Ed}}", fest, lauf)},
-            titel=titel or (f"Widerstand bei festgehaltenem {lauf.name}_Ed = "
-                            f"{_k(fest)} {lauf.einheit.beschriftung}"),
+            titel=titel or (T("Widerstand bei festgehaltenem {lauf.name}_Ed = {_k_fest} "
+                              "{lauf.einheit.beschriftung}", lauf=lauf, _k_fest=_k(fest))),
             name=name,
         )
         p.tabelle(
@@ -288,8 +288,8 @@ class Ebenenlinie(Widerstandslinie):
     def __init__(self, wahl: Rechenwahl, *, querschnitt: Querschnitt,
                  lagen: Sequence[Stahllage], schritte: int = SCHRITTE) -> None:
         if wahl.art not in (Rechenart.BLOCK, Rechenart.PARABEL):
-            raise ValueError(f"Eine Linie aus Dehnungsebenen gibt es mit Block oder "
-                             f"Parabel, nicht mit «{wahl.art.beschriftung}».")
+            raise ValueError(T("Eine Linie aus Dehnungsebenen gibt es mit Block oder Parabel, "
+                               "nicht mit «{wahl.art.beschriftung}».", wahl=wahl))
         self.wahl = wahl
         self.lagen = list(lagen)
         self.schritte = schritte

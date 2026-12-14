@@ -147,9 +147,9 @@ AUSSEN_AB = 1.0
 
 #: Warum ein Querschnitt nicht als Verbundstuetze rechnet.
 NICHT_IN_TABELLE = (
-    "Tabelle 7 kennt diesen Querschnitt nicht. Als Verbundstütze rechnet das Werkzeug ein "
-    "einziges I-Profil oder Rohr aus der Profiltabelle: ganz einbetoniert, nur zwischen den "
-    "Flanschen betoniert oder als Rohr mit Beton gefüllt, ohne Beton daneben.")
+    T("Tabelle 7 kennt diesen Querschnitt nicht. Als Verbundstütze rechnet das Werkzeug ein "
+      "einziges I-Profil oder Rohr aus der Profiltabelle: ganz einbetoniert, nur zwischen den "
+      "Flanschen betoniert oder als Rohr mit Beton gefüllt, ohne Beton daneben."))
 
 #: Warum ein Rohr nicht als gefuellt rechnet: in seiner Mitte liegt kein Beton.
 LEERES_ROHR = ("Das Rohr «{name}» ist innen leer. Als Verbundstütze rechnet ein gefülltes Rohr: "
@@ -368,8 +368,9 @@ class Stuetze:
         if self.beulen is not None:
             zeichen, wert, grenze, _ = self.beulen
             if wert > grenze:
-                return (f"{zeichen} = {wert:.1f} über {grenze:.1f} nach Tabelle 6: das lokale "
-                        f"Beulen rechnet das Werkzeug bei Verbundstützen nicht (5.3.1.6).")
+                return (T("{zeichen} = {wert:.1f} über {grenze:.1f} nach Tabelle 6: das lokale "
+                          "Beulen rechnet das Werkzeug bei Verbundstützen nicht (5.3.1.6).",
+                          zeichen=zeichen, wert=wert, grenze=grenze))
         if not DELTA_AB <= self.delta <= DELTA_BIS:
             wie = "Stahlbetonstütze" if self.delta < DELTA_AB else "Stahlstütze"
             return (f"δ = {self.delta:.2f} liegt nicht zwischen {DELTA_AB:g} und {DELTA_BIS:g}: "

@@ -173,13 +173,13 @@ def aus_der_tragsicherheit(anteil: float) -> str:
     Textschicht des Scans geprüft; die Zahlen des Beispiels mit γ_G = 1.35,
     γ_Q = 1.5 und ψ für Wohnen, wie im TODO hergeleitet.
     """
-    return (f"Die Lastfälle mit «({anteil:g} %)» im Namen sind die Kombinationen der "
-            f"Tragsicherheit mit {anteil:g} % ihrer Schnittgrössen – eine Annahme des "
-            "Werkzeugs, keine Kombination nach SIA 260:2013 (4.4.4.4, (21), (22)). Dort hängt "
-            "der Anteil von Eigenlast, Nutzlast und ihren Beiwerten ψ ab (Anhang A, Tabelle 2): "
-            "mit γ_G = 1.35 und γ_Q = 1.5 etwa bei Wohnen, g = 5 und q = 2 kN/m², 62 % häufig "
-            "und 57 % quasi-ständig, unter Eigenlast allein 74 %. Der Anteil lässt sich je "
-            "Bauteil ändern; eigene Gebrauchsfälle stehen daneben.")
+    return (T("Die Lastfälle mit «({anteil:g} %)» im Namen sind die Kombinationen der "
+              "Tragsicherheit mit {anteil:g} % ihrer Schnittgrössen – eine Annahme des Werkzeugs,"
+              " keine Kombination nach SIA 260:2013 (4.4.4.4, (21), (22)). Dort hängt der Anteil "
+              "von Eigenlast, Nutzlast und ihren Beiwerten ψ ab (Anhang A, Tabelle 2): mit γ_G = "
+              "1.35 und γ_Q = 1.5 etwa bei Wohnen, g = 5 und q = 2 kN/m², 62 % häufig und 57 % "
+              "quasi-ständig, unter Eigenlast allein 74 %. Der Anteil lässt sich je Bauteil "
+              "ändern; eigene Gebrauchsfälle stehen daneben.", anteil=anteil))
 
 
 # ===========================================================================
@@ -461,8 +461,8 @@ class PlattenStellen(Stahlspannungsort):
         self.posten = querschnitt.posten_in_richtung(richtung)
         if not self.posten:
             raise ValueError(
-                f"Querschnitt '{querschnitt.name}': in {richtung.beschriftung} "
-                f"liegt keine Bewehrung.")
+                T("Querschnitt '{querschnitt.name}': in {richtung.beschriftung} liegt keine "
+                  "Bewehrung.", querschnitt=querschnitt, richtung=richtung))
         self.querschnitt = querschnitt
         self.richtung = richtung
         self.staehle = tuple(staehle(self.posten))

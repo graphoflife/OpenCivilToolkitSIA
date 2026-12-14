@@ -1,5 +1,5 @@
 ---
-erzeugt: 2659efaf5d8c
+erzeugt: 8e3f705ccba8
 art: modul
 tags: [modul]
 ---
@@ -166,7 +166,7 @@ Teilung, lichter Abstand und Buegelgehalt einer Platte – siehe Dateikopf.
 
 - `THEMA = T('Konstruktive Regeln')`
 - `ART = 'KR'`
-- `EINLEITUNG = 'Drei Regeln der Norm hält die Bewehrung einer Platte ein, gleich wie…`
+- `EINLEITUNG = T('Drei Regeln der Norm hält die Bewehrung einer Platte ein, gleich w…`
 
 #### KonstruktiveRegeln.pruefe
 
@@ -242,7 +242,7 @@ Die Bewehrung einer Richtung auf einer Seite, je Meter Breite.
 - `DURCHMESSER_HOECHSTENS = 0.04` – ... und dicker als das sieht die Norm keine Staebe vor.
 - `REFERENZ_QUER = 'SIA 262:2025, 5.5.3.2'`
 - `QUER_ANTEIL = 0.2` – Die Querbewehrung einer Seite wenigstens, als Anteil ihrer Hauptbewehrung.
-- `ABWECHSELND = 'Grundbewehrung und Zulage liegen abwechselnd: jeder Stab der weiter …` – Was die Herleitung zu Grund und Zulage annimmt – siehe Dateikopf.
+- `ABWECHSELND = T('Grundbewehrung und Zulage liegen abwechselnd: jeder Stab der weite…` – Was die Herleitung zu Grund und Zulage annimmt – siehe Dateikopf.
 
 ## Braucht
 

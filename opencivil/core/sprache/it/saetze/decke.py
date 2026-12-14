@@ -118,4 +118,11 @@ SAETZE: Dict[str, str] = {
     "Überall derselbe Anteil in Richtung 1 – ausser in den Zonen":
         "Ovunque la stessa quota in direzione 1 – tranne nelle zone",
     "über Stützen": "[Stütze:sui]",
+    (
+        "Je Stelle nach ihren Lagern: zum nahen Rand, sonst mehr in die kürzere Spannweite (Folie "
+        "31) – mit Bändern durch die Stützen und an offenen Rändern"):
+        (
+            "In ogni punto secondo i suoi [Auflager:pl]: verso [Rand:il] vicino, altrimenti di più"
+            " [Spannweite:nel] più corta (lucido 31) – con fasce attraverso [Stütze:i] e [Rand:ai]"
+            " aperti"),
 }

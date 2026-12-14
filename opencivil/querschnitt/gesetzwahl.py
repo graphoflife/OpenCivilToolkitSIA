@@ -56,7 +56,7 @@ from __future__ import annotations
 from dataclasses import dataclass
 from typing import Any, FrozenSet, Mapping, Sequence, Tuple
 
-from opencivil.core.sprache import T
+from opencivil.core.sprache import T, verbunden
 from opencivil.core.wahl import Wahl
 from opencivil.material.arten import JE_ART, rollen
 from opencivil.material.basis import Baustoffart
@@ -100,7 +100,7 @@ class Werkstoffsatz(Wahl):
     @property
     def kurz(self) -> str:
         """Fuer schmale Zeilen."""
-        return T("Bemessung") if self is Werkstoffsatz.BEMESSUNG else "charakteristisch"
+        return T("Bemessung") if self is Werkstoffsatz.BEMESSUNG else T("charakteristisch")
 
     @property
     def kuerzel(self) -> str:
@@ -428,7 +428,7 @@ class Rechenwahl:
         teile = [arten_text(self, betone)]
         if self.arten.mit_kriechzahl:
             teile.append(f"φ = {self.kriechzahl:g}")
-        return ", ".join(teile + [self.saetze.kurz])
+        return verbunden(teile + [self.saetze.kurz], ", ")
 
     def gleiche_linie(self, andere: "Rechenwahl") -> bool:
         """
@@ -454,7 +454,7 @@ def arten_text(wahl: Rechenwahl, betone: Sequence = ()) -> str:
     art = wahl.arten.einheitlich
     if art is not None:
         return art.beschriftung
-    return ", ".join(f"{b.name} {wahl.art_von(b).kurz}" for b in betone)
+    return verbunden([verbunden((b.name, wahl.art_von(b).kurz)) for b in betone], ", ")
 
 
 def holz_text(wahl: Rechenwahl, hoelzer: Sequence) -> str:

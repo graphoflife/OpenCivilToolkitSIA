@@ -335,9 +335,9 @@ class Wandwiderstand(Wahl):
 
     @property
     def erklaerung(self) -> str:
-        return {Wandwiderstand.GERECHNET: "Als Dübel unter der Gleitfläche, wie ein Pfahl quer zu "
-                                          "seiner Achse: aus dem Erdwiderstand und dem Biegewiderstand "
-                                          "M_Rd, höchstens V_Rd",
+        return {Wandwiderstand.GERECHNET: T("Als Dübel unter der Gleitfläche, wie ein Pfahl quer "
+                                            "zu seiner Achse: aus dem Erdwiderstand und dem "
+                                            "Biegewiderstand M_Rd, höchstens V_Rd"),
                 Wandwiderstand.VON_HAND: T("Was sie einem Gleitkörper entgegenhält, den sie "
                                            "kreuzt, je Meter eingegeben")}[self]
 

@@ -371,8 +371,8 @@ def _eine_blechdecke(decken: List[dict]) -> List[dict]:
     """Eine Analyse rechnet eine Blechverbunddecke -- mehr sind ein Fehler an allen."""
     if len(decken) <= 1:
         return []
-    return [{"text": f"{', '.join(d['name'] for d in decken)}: eine Analyse rechnet eine "
-                     f"Blechverbunddecke – die übrigen löschen.",
+    return [{"text": T("{namen}: eine Analyse rechnet eine Blechverbunddecke – die übrigen "
+                       "löschen.", namen=", ".join(d["name"] for d in decken)),
              "elemente": [d["kennung"] for d in decken]}]
 
 

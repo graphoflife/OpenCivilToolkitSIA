@@ -86,7 +86,7 @@ from opencivil.core.berechnung import Eingabebezug, Eingaben, Prozedur
 from opencivil.core.einheiten import KN, MM2, N_PRO_MM2, PROMILLE, Groesse, fest
 from opencivil.core.latex import Mathe, Zelle, angabe, vergleich
 from opencivil.core.protokoll import Abschnitt, Protokoll, Zwischenwerte
-from opencivil.core.sprache import T
+from opencivil.core.sprache import T, verbunden
 from opencivil.core.wahl import Wahl
 from opencivil.core.wert import Wert, WertDef
 from opencivil.material.basis import Baustoff
@@ -208,13 +208,13 @@ class Spannwirkung(Wahl):
     def erklaerung(self) -> str:
         return {
             Spannwirkung.VORDEHNUNG:
-                "Die Vorspannung zählt zum Widerstand: das Glied trägt schon σ_p∞, bevor "
-                "eine Last wirkt – die Lastfälle ohne Vorspannung eingeben "
-                f"({REFERENZ_WIDERSTAND}).",
+                T("Die Vorspannung zählt zum Widerstand: das Glied trägt schon σ_p∞, bevor eine "
+                  "Last wirkt – die Lastfälle ohne Vorspannung eingeben ({REFERENZ_WIDERSTAND}).",
+                  REFERENZ_WIDERSTAND=REFERENZ_WIDERSTAND),
             Spannwirkung.RESTFESTIGKEIT:
-                "Die Vorspannung steht schon als Einwirkung in den Lastfällen, samt dem, "
-                "was ihre Neigung zur Querkraft beiträgt: das Glied trägt nur noch, was "
-                f"über σ_p∞ hinausgeht ({REFERENZ_EINWIRKUNG}).",
+                T("Die Vorspannung steht schon als Einwirkung in den Lastfällen, samt dem, was "
+                  "ihre Neigung zur Querkraft beiträgt: das Glied trägt nur noch, was über σ_p∞ "
+                  "hinausgeht ({REFERENZ_EINWIRKUNG}).", REFERENZ_EINWIRKUNG=REFERENZ_EINWIRKUNG),
         }[self]
 
 
@@ -259,8 +259,8 @@ class Flaechenangabe(Wahl):
     def erklaerung(self) -> str:
         return {
             Flaechenangabe.ERZEUGNIS:
-                "Drähte, Litzen oder Stäbe, die Tabelle 7 für die Sorte nennt, je mit ihrer "
-                f"Fläche aus der Tabelle, und wie viele davon ({TABELLE_7}).",
+                T("Drähte, Litzen oder Stäbe, die Tabelle 7 für die Sorte nennt, je mit ihrer "
+                  "Fläche aus der Tabelle, und wie viele davon ({TABELLE_7}).", TABELLE_7=TABELLE_7),
             Flaechenangabe.FLAECHE:
                 T("Die Fläche A_p eingegeben, dazu nur die Art: von ihr hängt E_p ab (SIA "
                   "262:2025, 3.3.2.4)."),
@@ -615,7 +615,7 @@ class Spannglieder(Prozedur):
             def d(kurz: str, symbol: str, einheit, beschreibung: str, stellen: int = 0,
                   referenz: str = "", g=g) -> WertDef:
                 return WertDef(id=f"{basis}.{g.kennung}.{kurz}", symbol=symbol,
-                               einheit=einheit, beschreibung=f"{beschreibung}, {g.name}",
+                               einheit=einheit, beschreibung=verbunden((beschreibung, g.name), ", "),
                                referenz=referenz, stellen=stellen)
             self.d[g.kennung] = {
                 "A_p": d("A_p", f"A_{{p{index}}}", MM2, T("Querschnitt des Spannstahls"),

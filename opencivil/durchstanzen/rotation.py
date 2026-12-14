@@ -270,7 +270,7 @@ def _breite_am_rand(p: Protokoll, w: Zwischenwerte, r: Richtung, b_s: Wert,
     halb = min(b_s.groesse.si, b_sr.groesse.si) / 2.0
     if rand.zweiter is None:
         breite = w.laenge(f"b_s{k}", f"b_{{s,{k}}}", 2.0 * halb,
-                          f"Breite des Stützstreifens in {k}", stellen=0)
+                          T("Breite des Stützstreifens in {k}", k=k), stellen=0)
         p.formel(breite, r"\min\left[@b_s;\ @b_sr\right]", {"b_s": b_s, "b_sr": b_sr},
                  titel=f"Breite des Stützstreifens in {k}, senkrecht zum Rand",
                  referenz="SIA 262:2025, 4.3.6.4.6, Figur 25",
@@ -279,7 +279,7 @@ def _breite_am_rand(p: Protokoll, w: Zwischenwerte, r: Richtung, b_s: Wert,
     quer, zweiter = rand.quer, rand.zweiter
     breite = w.laenge(f"b_s{k}", f"b_{{s,{k}}}",
                       halb + min(halb, quer.wert / 2.0 + zweiter.wert),
-                      f"Breite des Stützstreifens in {k}", stellen=0)
+                      T("Breite des Stützstreifens in {k}", k=k), stellen=0)
     haelfte = r"\frac{\min\left[@b_s;\ @b_sr\right]}{2}"
     p.formel(breite, rf"{haelfte} + \min\left[{haelfte};\ \frac{{@quer}}{{2}} + @a\right]",
              {"b_s": b_s, "b_sr": b_sr, "quer": _mass(w, quer),

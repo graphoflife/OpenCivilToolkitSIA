@@ -35,4 +35,27 @@ SAETZE: Dict[str, str] = {
     "Äquivalenter E-Modul über dem Moment": "Equivalent [Elastizitätsmodul:sg] versus [Moment:sg]",
     "Äquivalenter E-Modul über der Normalkraft":
         "Equivalent [Elastizitätsmodul:sg] versus [Normalkraft:sg]",
+    (
+        "Der Fliessbeginn ist der Punkt, an dem die am stärksten gezogene Lage die Fliessdehnung "
+        "erreicht. Danach wächst die Kraft nur noch wenig: die Druckzone wird kleiner, der "
+        "Hebelarm grösser, und der Beton füllt sein Gesetz, bis eine Grenzdehnung erreicht ist. Im"
+        " Bild heisst die Kraft beim Fliessbeginn M_y bzw. N_y, am Ende M_Rd bzw. N_Rd – mit "
+        "charakteristischen Werten Rk statt Rd. Das Ende ist der Widerstand der Tragsicherheit, "
+        "wenn sie dieselbe Rechenwahl trifft."):
+        (
+            "The onset of yielding is the point at which the most strongly tensioned layer reaches"
+            " the [Fliessdehnung:sg]. After that the force grows only slightly: the [Druckzone:sg]"
+            " becomes smaller, the [Hebelarm:sg] larger, and the [Beton:sg] fills out its "
+            "[Werkstoffgesetz:sg] until a limit [Dehnung:sg] is reached. In the figure the force "
+            "at the onset of yielding is called M_y or N_y, at the end M_Rd or N_Rd – with "
+            "[charakteristischer Wert:pl] Rk instead of Rd. The end is the [Widerstand:sg] for "
+            "[Tragsicherheit:sg] when it uses the same [Berechnung:sg] options."),
+    (
+        "E_eq: der E-Modul, den der reine Betonquerschnitt – ungerissen, ohne Stahl, elastisch – "
+        "bräuchte, um sich gleich stark zu verformen; gezählt ab dem Zustand ohne laufende Kraft."):
+        (
+            "E_eq: the modulus E that the plain [Beton:sg] [Querschnitt:sg] – uncracked, without "
+            "steel, elastic – would need to deform by the same amount; counted from the state "
+            "without the current force."),
+    "Platte «{self.platte.name}»": "[Platte:Sg] “{self.platte.name}”",
 }

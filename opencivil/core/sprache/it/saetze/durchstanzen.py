@@ -293,4 +293,61 @@ SAETZE: Dict[str, str] = {
     "⌀{phi:.0f} statt höchstens ⌀{grenze:.0f}": "⌀{phi:.0f} invece di al massimo ⌀{grenze:.0f}",
     "Anker|durchstanzen": "pioli",
     "durch verschiedene Dicken": "attraverso spessori diversi",
+    "Breite des Stützstreifens in {k}": "Larghezza [Stützstreifen:del] in {k}",
+    "Durchstanzbewehrung an der Stufe von {b.titel}":
+        "[Durchstanzbewehrung:Sg] al gradino di {b.titel}",
+    (
+        "In {self.stufe.beschriftung} hängt ψ nicht von der Stützenkraft ab, V_Rd,c gilt für jede."
+        " Hier steht, bis zu welcher Stützenkraft V_d es ohne Durchstanzbewehrung geht: V_d − ΔV ="
+        " V_Rd,c."):
+        (
+            "Per {self.stufe.beschriftung} ψ non dipende dalla forza [Stütze:nel], V_Rd,c vale per"
+            " ognuna. Qui è indicato fino a quale forza V_d [Stütze:nel] si può fare a meno "
+            "[Durchstanzbewehrung:del]: V_d − ΔV = V_Rd,c."),
+    "Querkraft an der Stufe von {b.titel}": "[Querkraft:Sg] al gradino di {b.titel}",
+    "Querkraft im Schnitt {weg.NAME}": "[Querkraft:Sg] [Schnitt:nel] {weg.NAME}",
+    (
+        "Um den Pilz reicht der Beton allein nicht: dazu kommen {n.stelle.system.regeln.LEISTEN}, "
+        "bündig an den Pilz, mit den Nachweisen der Durchstanzbewehrung (4.3.6.5.1)."):
+        (
+            "Attorno [Stahlpilz:al] [Beton:il] da solo non basta: si aggiungono i "
+            "{n.stelle.system.regeln.LEISTEN}, a filo [Stahlpilz:del], con [Nachweis:i] "
+            "[Durchstanzbewehrung:del] (4.3.6.5.1)."),
+    (
+        "{b.titel} ist auf der Gegenseite dicker (Figur 24c), reicht aber nicht d_v über die "
+        "Stütze hinaus: innerhalb seiner Stufe ist kein Platz für einen eigenen Schnitt. Der "
+        "Schnitt um die Stütze rechnet schon mit d {jenseits}."):
+        (
+            "{b.titel} ha uno spessore maggiore sul lato opposto (figura 24c), ma non si estende "
+            "per d_v oltre [Stütze:il]: all’interno del suo gradino non c’è spazio per "
+            "[Schnitt:un] propria. [Schnitt:Il] attorno [Stütze:al] calcola già con d {jenseits}."),
+    (
+        "{b.titel} ist zur Stütze hin dicker, wie ein Stützenkopf (Figur 24a): ausserhalb seiner "
+        "Stufe beginnt ein Riss auf der Druckseite {jenseits}. Der Schnitt liegt 0.5·d_v "
+        "ausserhalb des Bereichs, um seine konvexe Hülle, mit d_v der dünneren Platte; es gilt der"
+        " schwächere Schnitt (4.3.6.2.7)."):
+        (
+            "{b.titel} ha uno spessore maggiore verso [Stütze:il], come un capitello (figura 24a):"
+            " all’esterno del suo gradino inizia [Riss:un] sul lato compresso {jenseits}. "
+            "[Schnitt:Il] si trova a 0.5·d_v all’esterno della zona, attorno al suo inviluppo "
+            "convesso, con d_v [Platte:del] più sottile; vale [Schnitt:il] più debole (4.3.6.2.7)."),
+    (
+        "{f.lage.beschriftung} einer {s.plattenart.beschriftung}. Die Querkraft fliesst im Bereich"
+        " der gestützten Fläche auf einen Kegel zu; ohne Durchstanzbewehrung trägt ihn der Beton "
+        "allein. Wie viel, hängt davon ab, wie stark sich die Platte über der Stütze verdreht: je "
+        "grösser die Rotation ψ, desto breiter der kritische Schubriss und desto kleiner k_r."):
+        (
+            "{f.lage.beschriftung}, {s.plattenart.beschriftung}. [Querkraft:Il] converge verso un "
+            "cono nella zona della superficie d’[Auflager:sg]; senza [Durchstanzbewehrung:sg] lo "
+            "porta [Beton:il] da solo. Quanto, dipende da quanto ruota [Platte:il] sopra "
+            "[Stütze:il]: più grande è [Verdrehung:il] ψ, più larga è [Riss:il] critica a "
+            "[Schub:sg] e più piccolo è k_r."),
+    (
+        "ψ rechnet mit d {wo}: mit der kleinsten statischen Höhe dreht sich die Platte am meisten "
+        "– das liegt auf der sicheren Seite. Dasselbe ψ gilt an jedem Schnitt; k_r rechnet je "
+        "Schnitt mit dessen d."):
+        (
+            "ψ si calcola con d {wo}: con [statische Höhe:il] minima [Platte:il] ruota di più – "
+            "ciò è a favore di sicurezza. Lo stesso ψ vale per ogni [Schnitt:sg]; k_r si calcola "
+            "per ogni [Schnitt:sg] con il suo d."),
 }

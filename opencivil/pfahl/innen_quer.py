@@ -193,11 +193,11 @@ class InnererQuerwiderstand(Nachweis):
     def pruefe(self, e: Eingaben, p: Protokoll) -> Ausfuehrung:
         p.titel("Innerer Widerstand quer")
         p.erklaerung(
-            "Quer belastet biegt sich der Pfahl: in jeder Tiefe wirken ein Moment und eine "
-            "Querkraft, so wie die Steifigkeit sie gerechnet hat. Der Querschnitt muss beide "
-            "tragen – das Moment zusammen mit der Normalkraft in derselben Tiefe, die "
-            "Querkraft im Beton mit der Wendel oder im Stahl des Tragglieds. Beide "
-            "Widerstände mindert η_i, wie längs.")
+            T("Quer belastet biegt sich der Pfahl: in jeder Tiefe wirken ein Moment und eine "
+              "Querkraft, so wie die Steifigkeit sie gerechnet hat. Der Querschnitt muss beide "
+              "tragen – das Moment zusammen mit der Normalkraft in derselben Tiefe, die Querkraft"
+              " im Beton mit der Wendel oder im Stahl des Tragglieds. Beide Widerstände mindert "
+              "η_i, wie längs."))
         innen: Innenbefund = e.befund("innen")
         steifigkeit: Steifigkeitsbefund = e.befund("steifigkeit")
         verlaeufe = {v.name: v for v in steifigkeit.verlaeufe}

@@ -205,7 +205,8 @@ class PfahlEintrag(BauteilEintrag):
         Grad, Spannungen in kPa, den Verformungsmodul in MN/m²; ``verhalten``
         und ``mantel`` als Wort, wie in der Datei: ``verhalten="undrainiert"``.
         """
-        eintrag = lesen(PfahlschichtEintrag, {"name": name, **felder}, f"Schicht '{name}'")
+        eintrag = lesen(PfahlschichtEintrag, {"name": name, **felder}, T("Schicht '{name}'",
+                                                                         name=name))
         self.schichten.append(eintrag)
         return eintrag
 

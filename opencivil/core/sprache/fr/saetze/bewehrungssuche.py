@@ -12,4 +12,10 @@ SAETZE: Dict[str, str] = {
         (
             "[Teilung:Sg] {ergebnis.beste.teilung:.0f} mm, {ergebnis.beste.stahlflaeche:.0f} mm² –"
             " {wahl}."),
+    (
+        "Duktilität nicht erfüllt: «{bewertung.nachweis}» bei {bewertung.grad:.2f} → dickere "
+        "Platte; gesucht ohne Duktilität."):
+        (
+            "[Duktilität:Sg] non satisfaite : « {bewertung.nachweis} » à {bewertung.grad:.2f} → "
+            "[Platte:sg] plus épaisse ; recherche sans [Duktilität:sg]."),
 }

@@ -171,12 +171,12 @@ def protokoll_lage(
     summe = " + ".join(f"@{name}" for name in eingaben)
     flaeche = werte.flaeche("A_s", f"A_{{s,{index}}}", a_s)
     if len(posten) > 1:
-        p.formel(flaeche, summe, eingaben, titel="Bewehrung der Lage")
+        p.formel(flaeche, summe, eingaben, titel=T("Bewehrung der Lage"))
     if z is None:
         return flaeche, None
 
     tiefe = protokoll_schwerpunkt(p, e, werte, posten, z, ("z", f"z_{{{index}}}"),
-                                  titel="Gemeinsamer Schwerpunkt der Lage")
+                                  titel=T("Gemeinsamer Schwerpunkt der Lage"))
     hoehe = werte.laenge("d", f"d_{{{index}}}", d)
     protokoll_statische_hoehe(p, hoehe, h=e["h"], z=tiefe, seite=posten[0].lage.seite)
     return flaeche, hoehe
@@ -279,7 +279,7 @@ class Lagenaufbau(Prozedur):
         if ueber_abstand:
             p.ansatz(
                 r"A_s = \frac{\pi \cdot \varnothing^{2}}{4} \cdot \frac{b}{s}",
-                titel="Bewehrungsquerschnitt über die Breite b",
+                titel=T("Bewehrungsquerschnitt über die Breite b"),
                 referenz=REFERENZ_NENNDURCHMESSER)
         if ueber_anzahl:
             p.ansatz(

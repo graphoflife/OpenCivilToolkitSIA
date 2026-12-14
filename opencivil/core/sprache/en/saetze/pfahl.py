@@ -539,4 +539,89 @@ SAETZE: Dict[str, str] = {
         (
             "η_i above {ETA_I_REGEL:g} requires reliable integrity testing of the entire "
             "[Pfahl:sg] (SIA 267:2013, 9.5.2.4.9)."),
+    "Adhäsion in der #, als Teil von s_u,k": "Adhesion in #, as a fraction of s_u,k",
+    (
+        "Der Grenzwert gilt, wenn R_a,k sehr zuverlässig bestimmt ist; sonst ist η_a kleiner (SIA "
+        "267:2013, 9.5.2.2.6)."):
+        (
+            "The limit applies if R_a,k is determined very reliably; otherwise η_a is smaller (SIA"
+            " 267:2013, 9.5.2.2.6)."),
+    (
+        "Der Mantel reicht vom Kopf in {fest_oben} m bis zum Fuss in {fest_unten} m unter Terrain;"
+        " je Schicht ein Stück, am Grundwasserspiegel geteilt. Über dem Kopf trägt der Boden nur "
+        "als Auflast."):
+        (
+            "The shaft extends from the head at {fest_oben} m to the toe at {fest_unten} m below "
+            "the soil surface; one segment per layer, divided at the [Grundwasserspiegel:sg]. "
+            "Above the head the soil acts only as [Auflast:a]."),
+    "Erddruckbeiwert am Mantel in der #": "[Erddruck:Sg] coefficient at the shaft in #",
+    (
+        "Erdwiderstand p_E,k: vorne passiv, hinten aktiv, nach Rankine ohne Reibung am Pfahl – "
+        "drainiert mit φ'_k und c'_k ({buch.KAP_ERDDRUCK}), undrainiert mit s_u,k "
+        "({buch.KAP_ERDDRUCK_UNDRAINIERT}) –, beides auf der Breite {knapp_buch_breite_schmal}·D "
+        "({buch.KAP_SCHMAL})"):
+        (
+            "[Erdwiderstand:Sg] p_E,k: passive at the front, active at the back, according to "
+            "Rankine without friction on the [Pfahl:sg] – drained with φ'_k and c'_k "
+            "({buch.KAP_ERDDRUCK}), undrained with s_u,k ({buch.KAP_ERDDRUCK_UNDRAINIERT}) –, both"
+            " over the width {knapp_buch_breite_schmal}·D ({buch.KAP_SCHMAL})"),
+    "Kohäsion der #, charakteristisch": "[Kohäsion:Sg] of #, characteristic",
+    "Mantelreibung in der #, charakteristisch": "[Mantelreibung:Sg] in #, characteristic",
+    (
+        "Moment am frei drehbaren Kopf, positiv, wenn es dreht wie H_Ed über dem Kopf; am "
+        "eingespannten Kopf ist das Moment Reaktion"):
+        (
+            "[Moment:Sg] at the freely rotating head, positive if it turns like H_Ed above the "
+            "head; at a restrained head the [Moment:sg] is a reaction"),
+    (
+        "Quer belastet biegt sich der Pfahl: in jeder Tiefe wirken ein Moment und eine Querkraft, "
+        "so wie die Steifigkeit sie gerechnet hat. Der Querschnitt muss beide tragen – das Moment "
+        "zusammen mit der Normalkraft in derselben Tiefe, die Querkraft im Beton mit der Wendel "
+        "oder im Stahl des Tragglieds. Beide Widerstände mindert η_i, wie längs."):
+        (
+            "Loaded laterally, the [Pfahl:sg] bends: at every depth a [Moment:sg] and a "
+            "[Querkraft:sg] act, as the [Steifigkeit:sg] analysis has computed them. The "
+            "[Querschnitt:sg] must carry both – the [Moment:sg] together with the [Normalkraft:sg]"
+            " at the same depth, the [Querkraft:sg] in the [Beton:sg] with the spiral or in the "
+            "steel element. η_i reduces both [Widerstand:pl], as in the longitudinal direction."),
+    "Reibungswinkel Pfahl–Boden in der #, als Teil von φ'_k":
+        "[Pfahl:Sg]–soil friction angle in #, as a fraction of φ'_k",
+    "Reibungswinkel der #, charakteristisch": "[Reibungswinkel:Sg] of #, characteristic",
+    "Setzung des Kopfs unter 1 MN {was}": "[Setzung:Sg] of the head under 1 MN {was}",
+    "Undrainierte Scherfestigkeit der #, charakteristisch":
+        "Undrained [Scherfestigkeit:sg] of #, characteristic",
+    "Verformungsmodul der #, charakteristisch": "[Verformung:Sg] modulus of #, characteristic",
+    (
+        "Widerstand quer: der kleinste Bruch – der ganze Pfahl gedreht oder verschoben, oder ein "
+        "Gelenk, wo das Moment den Biegewiderstand erreicht (SIA 267:2013, 9.4.4.2.2); der "
+        "Biegewiderstand mit f_ck und f_yk, mal η_i"):
+        (
+            "Lateral [Widerstand:sg]: the smallest [Bruch:sg] – the whole [Pfahl:sg] rotated or "
+            "displaced, or [Gelenk:a] where the [Moment:sg] reaches the [Biegewiderstand:sg] (SIA "
+            "267:2013, 9.4.4.2.2); the [Biegewiderstand:sg] with f_ck and f_yk, times η_i"),
+    (
+        "beim Bohrpfahl verrohrt aussen an der Verrohrung, unverrohrt der des Bohrwerkzeugs (SIA "
+        "267:2013, 9.5.2.4.7); beim Mikropfahl der des Verpresskörpers"):
+        (
+            "for [Bohrpfahl:a], cased: at the outside of the casing; uncased: that of the drilling"
+            " tool (SIA 267:2013, 9.5.2.4.7); for [Mikropfahl:a], that of the grout body"),
+    (
+        "bis in diese Tiefe unter Terrain wächst die Bettung quer linear von null an – die Norm "
+        "verlangt nur, sie nahe der Oberfläche abzumindern (SIA 267:2013, 9.5.4.5)"):
+        (
+            "down to this depth below the soil surface the lateral [Bettung:sg] grows linearly "
+            "from zero – the [Norm:sg] only requires it to be reduced near the surface (SIA "
+            "267:2013, 9.5.4.5)"),
+    (
+        "mindestens 60 mm verrohrt, 60 mm unverrohrt in Fels oder hartem Boden, 75 mm unverrohrt "
+        "in weichem Boden (SIA 267:2013, 9.6.3.2.6)"):
+        (
+            "at least 60 mm cased, 60 mm uncased in rock or hard soil, 75 mm uncased in soft soil "
+            "(SIA 267:2013, 9.6.3.2.6)"),
+    (
+        "q_s,k, etwa aus dem geotechnischen Bericht; eine Schicht, die nicht trägt, mit null – sie"
+        " hat dann auch längs keine Feder"):
+        (
+            "q_s,k, for instance from the geotechnical [Bericht:sg]; a layer that does not carry, "
+            "with zero – it then also has no spring in the longitudinal direction"),
 }

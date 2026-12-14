@@ -1,5 +1,5 @@
 ---
-erzeugt: f8e0fce6d7d8
+erzeugt: afcd4e77af00
 art: modul
 tags: [modul]
 ---
@@ -476,7 +476,7 @@ Je Richtung T_1, S_d, F_d und das Kippmoment – mit q und mit q = 1.0.
 - `Q_NICHT_DUKTIL = 2.0` – Das groesste q fuer nicht-duktiles Verhalten (SIA 262:2025, 4.3.9.2.2, Tabelle 14); wer mehr ansetzt, bemisst duktil (4.3.9.3.5, Tabelle 15) – und fuer Tragwaende gilt dann 4.3.9.4.
 - `ZIFFER_DUKTIL = 'SIA 262:2025, 4.3.9.2.2, Tabelle 14; 4.3.9.3.5, Tabelle 15; 4.3.9.4'`
 - `REGELMAESSIG = (Regelmaessigkeit('grundriss_regelmaessig', T('Grundriss regelmässig'…` – Was der Benutzer bejaht, wenn er Grund- und Aufriss regelmaessig nennt.
-- `_Q_HINWEIS = 'Stahlbeton nicht duktil: 1.5 mit Betonstahl A, 2.0 mit B oder C (SIA…` – Was ueber dem Verhaltensbeiwert steht – die Werte der Normen, in eigenen Worten.
+- `_Q_HINWEIS = T('Stahlbeton nicht duktil: 1.5 mit Betonstahl A, 2.0 mit B oder C (S…` – Was ueber dem Verhaltensbeiwert steht – die Werte der Normen, in eigenen Worten.
 - `VORGABEN = (Gruppe(T('Verhaltensbeiwert'), lambda: tuple((Feld(f'q_{r}', f'q_{r}…` – Die Vorgaben des Gebaeudes, je Kasten der Herleitung und Karte der Maske ([[opencivil.core.vorgaben]]).
 - `GESCHOSS = T('Geschoss')`
 - `KERN = T('Kern')`

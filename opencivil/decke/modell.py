@@ -79,9 +79,9 @@ class Aufteilung(Wahl):
 
     @property
     def erklaerung(self) -> str:
-        return {Aufteilung.AUTOMATISCH: "Je Stelle nach ihren Lagern: zum nahen Rand, sonst "
-                                        "mehr in die kürzere Spannweite (Folie 31) – mit "
-                                        "Bändern durch die Stützen und an offenen Rändern",
+        return {Aufteilung.AUTOMATISCH: T("Je Stelle nach ihren Lagern: zum nahen Rand, sonst "
+                                          "mehr in die kürzere Spannweite (Folie 31) – mit "
+                                          "Bändern durch die Stützen und an offenen Rändern"),
                 Aufteilung.FEST: T("Überall derselbe Anteil in Richtung 1 – ausser in den "
                                    "Zonen")}[self]
 

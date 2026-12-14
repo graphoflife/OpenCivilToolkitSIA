@@ -1,5 +1,5 @@
 ---
-erzeugt: 3bbd216d22f8
+erzeugt: 55cc52f565ba
 art: modul
 tags: [modul]
 ---
@@ -274,11 +274,12 @@ die Nulllinie parallel zu y oder z. Sein Moment steht in
 - `REFERENZ_SCHUB = 'SIA 264:2014, 4.3.2.2; SIA 263:2013, 5.1.4.1, (41)'`
 - `HOCHFEST = 420.0` – Ab welcher Fliessgrenze bis 40 mm ein Baustahl als S420 oder S460 zaehlt, in N/mm².
 - `UEBER_KLASSE_2 = 'Ein Blech liegt über Klasse 2: plastisch darf der Verbundquerschnitt…` – Warum ein Fall grau bleibt.
-- `UEBER_FIGUR_1 = 'x_p/h liegt über 0.4, wo Figur 1 endet: dort rechnet das Werkzeug de…`
+- `UEBER_FIGUR_1 = T('x_p/h liegt über 0.4, wo Figur 1 endet: dort rechnet das Werkzeug …`
 - `OHNE_TEILZUSTAND = 'Mit nur N · P_Rd im Beton trägt der Baustahl N_Ed nicht: die Normalk…`
 
 ## Braucht
 
+- [[opencivil.core.sprache]]
 - [[opencivil.material.basis]]
 - [[opencivil.material.betonstahl]]
 - [[opencivil.querschnitt.biegung]]

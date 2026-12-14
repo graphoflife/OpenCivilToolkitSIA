@@ -51,7 +51,7 @@ from opencivil.core.nachweis import (
     grade_je_fall,
 )
 from opencivil.core.protokoll import Protokoll, Zwischenwerte
-from opencivil.core.sprache import T
+from opencivil.core.sprache import T, verbunden
 from opencivil.core.wert import Wert, WertDef, kennung_aus
 from opencivil.mauerwerk import knicken
 from opencivil.mauerwerk.lasten import Abtrag
@@ -86,7 +86,7 @@ class Stelle:
 
     @property
     def name(self) -> str:
-        return f"{self.ort} – {self.kombination}" if self.kombination else self.ort
+        return verbunden((self.ort, self.kombination), " – ") if self.kombination else self.ort
 
     @property
     def kennung(self) -> str:
@@ -365,8 +365,8 @@ def zug(p: Protokoll, s: Stelle, pf: Pfeiler, a: Abtrag) -> Optional[Stellenausg
     N_L, M_d = a.N_L[pf.name], a.M[pf.name]
     if N_L >= -NULL and (abs(N_L) > NULL or abs(M_d) <= NULL):
         return None
-    grund = (f"Am Kopf des Pfeilers {pf.name} drücken die Lasten nicht: unbewehrtes Mauerwerk "
-             f"trägt keinen Zug (SIA 266:2015, 4.1.2) – nicht erfüllt.")
+    grund = (T("Am Kopf des Pfeilers {pf.name} drücken die Lasten nicht: unbewehrtes Mauerwerk "
+               "trägt keinen Zug (SIA 266:2015, 4.1.2) – nicht erfüllt.", pf=pf))
     p.warnung(grund)
     return Stellenausgang(stelle=s, ausgang=VERFEHLT, begruendung=grund)
 

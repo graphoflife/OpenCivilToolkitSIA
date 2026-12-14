@@ -87,7 +87,7 @@ class Zeile:
     @property
     def bezeichnung(self) -> str:
         """Nachweis und Fall in einem -- fuer einen Satz, wo keine Spalten sind."""
-        return " – ".join(teil for teil in (self.nachweis, self.fall) if teil)
+        return verbunden([teil for teil in (self.nachweis, self.fall) if teil], " – ")
 
 
 class Satzart(str, Enum):

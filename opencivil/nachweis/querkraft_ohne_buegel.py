@@ -258,7 +258,7 @@ def beiwert_k_g(p: Protokoll, basis: str, D_max: Wert, f_ck: Wert) -> Wert:
         rf"\max\left[{K_G_MINDEST:.2f};\ \frac{{48}}{{16 + @D_max \cdot "
         r"\min\left[1.0;\ \left(\frac{60}{@f_ck}\right)^{2}\right]}\right]",
         {"D_max": D_max, "f_ck": f_ck}, empirisch=k_g.einheiten,
-        titel="Beiwert der Gesteinskörnung", referenz=REFERENZ_K_G)
+        titel=T("Beiwert der Gesteinskörnung"), referenz=REFERENZ_K_G)
     return beiwert
 
 
@@ -289,7 +289,7 @@ def protokoll_ohne_buegel(p: Protokoll, werte: Zwischenwerte, widerstand: Wert, 
     beiwert = werte.zahl(*_hoch("k_d", "k_d", zeichen), k_d, stellen=4)
     p.formel(beiwert, r"\frac{1}{1 + @eps_v \cdot @d \cdot @k_g}",
              {"eps_v": eps_v, "d": d, "k_g": k_g}, empirisch={"d": MM},
-             titel="Beiwert für den Querkraftwiderstand", referenz=REFERENZ_K_D,
+             titel=T("Beiwert für den Querkraftwiderstand"), referenz=REFERENZ_K_D,
              kurz=Kurz.EINSETZEN)
     p.formel(widerstand, r"@k_d \cdot @tau_cd \cdot @d_v",
              {"k_d": beiwert, "tau_cd": tau_cd, "d_v": d_v},

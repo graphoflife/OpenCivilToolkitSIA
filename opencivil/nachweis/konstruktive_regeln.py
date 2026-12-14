@@ -94,8 +94,8 @@ QUER_ANTEIL = 0.20
 
 #: Was die Herleitung zu Grund und Zulage annimmt -- siehe Dateikopf.
 ABWECHSELND = (
-    "Grundbewehrung und Zulage liegen abwechselnd: jeder Stab der weiter geteilten Reihe "
-    "mitten zwischen zwei Stäben der enger geteilten – nach Vorgabe, nicht nachgeschlagen.")
+    T("Grundbewehrung und Zulage liegen abwechselnd: jeder Stab der weiter geteilten Reihe mitten"
+      " zwischen zwei Stäben der enger geteilten – nach Vorgabe, nicht nachgeschlagen."))
 
 
 def groesste_teilung(h: float) -> float:
@@ -187,11 +187,11 @@ class KonstruktiveRegeln(Nachweis):
     ART = "KR"
 
     EINLEITUNG = (
-        "Drei Regeln der Norm hält die Bewehrung einer Platte ein, gleich wie sie belastet "
-        "ist: die Stäbe der Hauptbewehrung liegen nicht zu weit auseinander, keine zwei "
-        "Stäbe einer Lage liegen zu nah beieinander, und wo Bügel liegen, sind es nicht zu "
-        "wenige. Die Teilung gilt im Bereich der grössten Beanspruchung; als dieser Bereich "
-        "gilt der Querschnitt der Platte – wo er es nicht ist, schaltet man die Regeln aus.")
+        T("Drei Regeln der Norm hält die Bewehrung einer Platte ein, gleich wie sie belastet ist:"
+          " die Stäbe der Hauptbewehrung liegen nicht zu weit auseinander, keine zwei Stäbe einer"
+          " Lage liegen zu nah beieinander, und wo Bügel liegen, sind es nicht zu wenige. Die "
+          "Teilung gilt im Bereich der grössten Beanspruchung; als dieser Bereich gilt der "
+          "Querschnitt der Platte – wo er es nicht ist, schaltet man die Regeln aus."))
 
     def __init__(self, querschnitt: Plattenquerschnitt) -> None:
         self.querschnitt = q = querschnitt
@@ -253,11 +253,11 @@ class KonstruktiveRegeln(Nachweis):
 
         faelle: List[Tuple[WertDef, Regelfall]] = []
         if self.d_teilung:
-            p.titel("Teilung der Hauptbewehrung", ebene=3)
+            p.titel(T("Teilung der Hauptbewehrung"), ebene=3)
             s_max = werte.laenge("s_max", "s_{max}", groesste_teilung(e.g("h").si))
             p.formel(s_max, rf"\min\left({TEILUNG_IN_DICKEN:g} \cdot @h;\ "
                             rf"{TEILUNG_HOECHSTENS * 1e3:g}\ \mathrm{{mm}}\right)",
-                     {"h": e["h"]}, titel="Grösste Teilung der Hauptbewehrung",
+                     {"h": e["h"]}, titel=T("Grösste Teilung der Hauptbewehrung"),
                      referenz=REFERENZ_TEILUNG)
             for n, ziel in self.d_teilung.items():
                 faelle.append((ziel, self._teilung(p, werte, n, reihen[n], s_max)))

@@ -139,8 +139,8 @@ class Grundlage(Wahl):
 
 #: Wann der Grenzwert von η_a gilt -- am Schalter, in der Maske und in der
 #: Herleitung (SIA 267:2013, 9.5.2.2.6).
-GRENZWERT_GILT = ("Der Grenzwert gilt, wenn R_a,k sehr zuverlässig bestimmt ist; sonst ist "
-                  "η_a kleiner (SIA 267:2013, 9.5.2.2.6).")
+GRENZWERT_GILT = (T("Der Grenzwert gilt, wenn R_a,k sehr zuverlässig bestimmt ist; sonst ist η_a "
+                    "kleiner (SIA 267:2013, 9.5.2.2.6)."))
 
 
 class Umrechnung(Wahl):
@@ -333,8 +333,8 @@ def _querschnitt(art: Pfahlart, tragglied: Tragglied) -> Tuple[Feld, ...]:
             Feld("phi_l", r"\varnothing_l", MM, T("Durchmesser der Längsstäbe"), 0,
                  beschriftung=T("Durchmesser der Stäbe"), schritt=2),
             Feld("c", "c", MM, T("Überdeckung der Wendel"), 0, schritt=5,
-                 hinweis="mindestens 60 mm verrohrt, 60 mm unverrohrt in Fels oder hartem "
-                         "Boden, 75 mm unverrohrt in weichem Boden (SIA 267:2013, 9.6.3.2.6)"),
+                 hinweis=T("mindestens 60 mm verrohrt, 60 mm unverrohrt in Fels oder hartem "
+                           "Boden, 75 mm unverrohrt in weichem Boden (SIA 267:2013, 9.6.3.2.6)")),
             Feld("phi_w", r"\varnothing_w", MM, T("Durchmesser der Wendel"), 0, schritt=2),
             Feld("s_w", "s_w", MM, T("Ganghöhe der Wendel"), 0, "SIA 267:2013, 9.6.3.2.4",
                  schritt=10, hinweis=T("die grösste längs des Pfahls; in der Regel höchstens 0.40"
@@ -385,11 +385,11 @@ VORGABEN = (
 
 #: Je Feld der Festigkeit eine Vorgabe der Schicht; welche gelten, sagt das Verhalten.
 _FESTIGKEIT = {
-    "phi_k": Feld("phi_k", r"\varphi'_k", GRAD, "Reibungswinkel der #, charakteristisch", 1,
+    "phi_k": Feld("phi_k", r"\varphi'_k", GRAD, T("Reibungswinkel der #, charakteristisch"), 1,
                   beschriftung=T("Reibungswinkel")),
-    "c_k": Feld("c_k", "c'_k", KPA, "Kohäsion der #, charakteristisch", 1,
+    "c_k": Feld("c_k", "c'_k", KPA, T("Kohäsion der #, charakteristisch"), 1,
                 beschriftung=T("Kohäsion"), hinweis=T("zählt am Fuss und im Erdwiderstand quer")),
-    "s_u": Feld("s_u", "s_{u,k}", KPA, "Undrainierte Scherfestigkeit der #, charakteristisch",
+    "s_u": Feld("s_u", "s_{u,k}", KPA, T("Undrainierte Scherfestigkeit der #, charakteristisch"),
                 1, beschriftung=T("Scherfestigkeit"), schritt=5),
 }
 
@@ -402,17 +402,17 @@ def _festigkeit(verhalten: Verhalten) -> Tuple[Feld, ...]:
 def _mantel(verhalten: Verhalten, mantel: Mantel) -> Tuple[Feld, ...]:
     """Eingegeben q_s,k selbst, gerechnet die Beiwerte nach dem Verhalten."""
     if mantel is Mantel.EINGEBEN:
-        return (Feld("q_s", "q_{s,k}", KPA, "Mantelreibung in der #, charakteristisch", 1,
+        return (Feld("q_s", "q_{s,k}", KPA, T("Mantelreibung in der #, charakteristisch"), 1,
                      beschriftung=T("Mantelreibung"), schritt=5),)
     if verhalten is Verhalten.UNDRAINIERT:
-        return (Feld("alpha", r"\alpha", EINHEITSLOS, "Adhäsion in der #, als Teil von s_u,k", 2,
+        return (Feld("alpha", r"\alpha", EINHEITSLOS, T("Adhäsion in der #, als Teil von s_u,k"), 2,
                      buch.KAP_MANTEL, beschriftung=T("Adhäsion"), schritt=0.05,
                      hinweis=ADHAESION),)
-    return (Feld("K", "K", EINHEITSLOS, "Erddruckbeiwert am Mantel in der #", 2, buch.KAP_MANTEL,
+    return (Feld("K", "K", EINHEITSLOS, T("Erddruckbeiwert am Mantel in der #"), 2, buch.KAP_MANTEL,
                  beschriftung=T("Erddruckbeiwert"), schritt=0.05,
                  hinweis=T("an einem Bohrpfahl höchstens etwa K₀ = 1 − sin φ'_k")),
             Feld("delta_faktor", r"k_{\delta}", EINHEITSLOS,
-                 "Reibungswinkel Pfahl–Boden in der #, als Teil von φ'_k", 2, buch.KAP_MANTEL,
+                 T("Reibungswinkel Pfahl–Boden in der #, als Teil von φ'_k"), 2, buch.KAP_MANTEL,
                  beschriftung=T("Wandreibung"), schritt=0.05, hinweis="rau etwa 1"))
 
 
@@ -429,7 +429,7 @@ JE_SCHICHT = (
     Gruppe(T("Festigkeit"), _festigkeit, nach=("verhalten",)),
     Gruppe(T("Mantelreibung"), _mantel, nach=("verhalten", "mantel")),
     Gruppe(T("Verformung"), lambda: (
-        Feld("E_s", "E_{s,k}", MN_PRO_M2, "Verformungsmodul der #, charakteristisch", 0,
+        Feld("E_s", "E_{s,k}", MN_PRO_M2, T("Verformungsmodul der #, charakteristisch"), 0,
              beschriftung=T("Verformungsmodul"), schritt=5,
              hinweis=T("für die Federn: am Mantel {knapp_buch_cassan_mantel}·E, am Fuss "
                        "{knapp_buch_cassan_fuss}·E (Cassan, Kap. 12.8), quer E/D (SIA 267:2013, "

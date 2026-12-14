@@ -104,6 +104,21 @@ Entschieden (Benutzer, 2026-12-12):
             und `geotechnik/setzung.py` («Dicke der #» als gewöhnlicher Text),
             `spannungsanalyse/art.py` («Aus N und M»), `querschnitt/bauweise.py`
             und `stabwerk/system.py` («Kein Stab – …»). Ziel: «oberflaeche» null
+            - [x] Erster Durchgang (2026-12-14): 3001 → 2338. Titel aus Teilen
+                  über `verbunden` (Nachweis – Fall, Erfüllungsgrad – Fall,
+                  Grösse, Profil, `Mass.heisst`, die Rechenwahl), die Felder
+                  mit «#» von Pfahl und Setzung, «x-Richtung», rund 150
+                  Hinweise, Erklärungen und Meldungen; übersetzt
+            - [ ] Was bleibt: die Sprachprobe zählt Namen aus den Beispielen
+                  mit («Feld», «Wand 230», «P1 – GZT») – die kommen mit 7.8;
+                  der Rest einzeln aus `rechnen jeder nachweis`
+            - [ ] Fürs Gegenlesen: «Pfeil» ohne Wort (pointe/punta);
+                  «Reibungswinkel Pfahl–Boden» fr/it ohne «Winkel», weil angle
+                  und angolo im Lexikon die Ecke sind; «Eckpunkte» vertices,
+                  sommets, vertici; «Wirksame Höhe (Einlage nicht massgebend)»
+                  en «effective shear depth»; Duktilitäts- und
+                  Querschnittsklasse fr/it über «Sorte»; die Wand als Dübel der
+                  Böschung dowel, goujon, spinotto; Schlupf über «Gleiten»
 - [x] 7.6 Die Seite: jeder Text über `t()`, je Gruppe von Modulen (2026-12-14)
       - [ ] Funde der Helfer: «Knoten» als Werkzeug braucht einen Zusammenhang
             `werkzeug` (heute übersetzt Mehrzahl); die Lagerarten und Zugseiten

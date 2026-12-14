@@ -1,5 +1,5 @@
 ---
-erzeugt: 181dbbd24280
+erzeugt: a16d44a175bd
 art: modul
 tags: [modul]
 ---
@@ -190,7 +190,7 @@ Ein Fall in jedem Schnitt – ohne Schubfluss der Grund, sonst nichts.
 - `PSI = Zugseite.UNTEN.psi` – Die Nulllinie waagrecht, positives Moment zieht unten: so ist das Moment der Fasern `M_y`.
 - `_MM = MM.faktor` – Was in mm steht, in m.
 - `VORGABE = T('nach Vorgabe, nicht nachgeschlagen')` – Woher die Regel kommt: keine Norm nennt sie (siehe Dateikopf).
-- `KEINE_LAGE = 'Zu N und M gibt es keine Gleichgewichtslage: der Querschnitt nimmt s…` – Warum es zu einem Fall kein `v` gibt, wo der Querschnitt ihn nicht aufnimmt.
+- `KEINE_LAGE = T('Zu N und M gibt es keine Gleichgewichtslage: der Querschnitt nimmt…` – Warum es zu einem Fall kein `v` gibt, wo der Querschnitt ihn nicht aufnimmt.
 
 ## Braucht
 

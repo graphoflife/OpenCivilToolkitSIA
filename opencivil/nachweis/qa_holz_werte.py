@@ -57,9 +57,9 @@ KENNWERTE = ("f_m_d", "f_t_0_d", "f_c_0_d", "f_v_d")
 KENNWERTE_STAB = ("f_m_k", "f_c_0_k", "E_0_05")
 
 #: Warum Torsion nur beim Rechteck nachgewiesen wird -- siehe :mod:`opencivil.holzbau.querschnitt`.
-TORSION_NUR_RECHTECK = ("Torsion weist das Werkzeug beim Holz nur für ein Rechteck nach, die "
-                        "Seiten parallel zu y und z: für einen anderen Querschnitt gibt es keine "
-                        "Formel für τ_tor (nach Vorgabe, nicht nachgeschlagen).")
+TORSION_NUR_RECHTECK = (T("Torsion weist das Werkzeug beim Holz nur für ein Rechteck nach, die "
+                          "Seiten parallel zu y und z: für einen anderen Querschnitt gibt es "
+                          "keine Formel für τ_tor (nach Vorgabe, nicht nachgeschlagen)."))
 
 #: Die Widerstaende gegen Normalkraft, die Kennzahlen und Nachweise beide schreiben: je
 #: Vorlage ein Name in der Formelsammlung. ``@eta`` ist η_w oder, stossartig, η_w·η_t.

@@ -376,7 +376,7 @@ class Pfahlsteifigkeit(Kennzahlprozedur):
                                              ("k_v_zug", False, "w_{0,Z}", "Zug")):
             w = bettung.laengs(strecken, EA, K_b if mit_fuss else 0.0, PROBE, schritt).w[0]
             w0 = werte.wert(f"w_{kurz}", zeichen, Groesse.aus_si(w, MM), 3,
-                            f"Setzung des Kopfs unter 1 MN {was}")
+                            T("Setzung des Kopfs unter 1 MN {was}", was=was))
             p.wert(w0, referenz="")
             p.formel(self._belegen(ergebnis, kurz, PROBE / w), eins, {"w": w0},
                      titel=T("Längsfeder auf {was}", was=was), referenz=buch.KAP_FEDERN,

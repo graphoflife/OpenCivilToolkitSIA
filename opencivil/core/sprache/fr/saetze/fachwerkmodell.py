@@ -92,4 +92,10 @@ SAETZE: Dict[str, str] = {
     "um das Lager {an} drehen": "tourner autour [Auflager:du] {an}",
     "um den Punkt {als_ort_pol} drehen": "tourner autour du point {als_ort_pol}",
     "über {HOECHSTENS_KNOTEN}": "plus de {HOECHSTENS_KNOTEN}",
+    (
+        "Geneigte Stäbe tragen nur Druck – den Zug nehmen waagrechte und senkrechte Stäbe auf, wie"
+        " eine Bewehrung in x und y"):
+        (
+            "[Stab:Les] inclinées ne reprennent que la compression – la traction est reprise par "
+            "[Stab:des] horizontales et verticales, comme [Bewehrung:un] en x et y"),
 }

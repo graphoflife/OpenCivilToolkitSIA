@@ -178,7 +178,7 @@ class _Querschnitt:
         self.I: Dict[Tuple[int, str], Wert] = {
             (w.gruppe, a): self.z.wert(f"I_{a}_{w.gruppe}", rf"I_{{{self.kuerzel[w.gruppe]},{a}}}",
                                        Groesse.aus_si(w.I(a) * 1e-12, MIO_MM4),
-                                       beschreibung=f"Trägheitsmoment von {w.name} um {a}")
+                                       beschreibung=T("Trägheitsmoment von {name} um {a}", name=w.name, a=a))
             for w in s.werkstoffe for a in ("y", "z")}
         self._art()
         self._tabelle()

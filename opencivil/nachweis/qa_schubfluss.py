@@ -88,8 +88,7 @@ _MM = MM.faktor
 VORGABE = T("nach Vorgabe, nicht nachgeschlagen")
 
 #: Warum es zu einem Fall kein ``v`` gibt, wo der Querschnitt ihn nicht aufnimmt.
-KEINE_LAGE = ("Zu N und M gibt es keine Gleichgewichtslage: der Querschnitt nimmt sie "
-              "nicht auf.")
+KEINE_LAGE = (T("Zu N und M gibt es keine Gleichgewichtslage: der Querschnitt nimmt sie nicht auf."))
 
 
 @dataclass(frozen=True)

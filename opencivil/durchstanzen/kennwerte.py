@@ -59,14 +59,14 @@ def kennwerttabelle(befund: Durchstanzbefund) -> TabellenBlock:
                 continue
             b = x.stufe.bereich
             zeilen += [
-                _zeile(f"Querkraft an der Stufe von {b.titel}", f"V_{{d,{b.name}}}",
+                _zeile(T("Querkraft an der Stufe von {b.titel}", b=b), f"V_{{d,{b.name}}}",
                        _kraft(x.stufe.pruefung.V_d_red), "kN"),
                 _zeile(f"Widerstand an der Stufe von {b.titel}", f"V_{{Rd,c,{b.name}}}",
                        _kraft(x.V_Rd_c), "kN"),
             ]
         if befund.weg is not None:
             zeilen += [
-                _zeile(f"Querkraft im Schnitt {weg.NAME}", "V_{d,W}",
+                _zeile(T("Querkraft im Schnitt {weg.NAME}", weg=weg), "V_{d,W}",
                        _kraft(befund.weg.schnitt.last.V_d_red), "kN"),
                 _zeile(f"Widerstand am Schnitt {weg.NAME}", "V_{Rd,c,W}",
                        _kraft(befund.weg.V_Rd_c), "kN"),
@@ -84,7 +84,8 @@ def kennwerttabelle(befund: Durchstanzbefund) -> TabellenBlock:
     for x in befund.stufen:
         if x.leisten is not None:
             b = x.stufe.bereich
-            zeilen += _leistenzeilen(x.leisten, f"Durchstanzbewehrung an der Stufe von {b.titel}",
+            zeilen += _leistenzeilen(x.leisten, T("Durchstanzbewehrung an der Stufe von {b.titel}",
+                                                  b=b),
                                      "Abstände ab Stufe", f",{b.name}")
     return TabellenBlock(kopf=[T("Grösse"), T("Zeichen"), T("Wert"), T("Einheit")], zeilen=zeilen,
                          titel=T("Durchstanzen"), ausrichtung="llrl")

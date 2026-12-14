@@ -271,9 +271,9 @@ def rotation_schreiben(p: Protokoll, hoehe: Stuetzenhoehe) -> None:
         return
     wo = ("der Platte ausserhalb der Bereiche" if hoehe.rotation is None
           else f"im {hoehe.rotation.titel}, der dünnsten Stelle um die Stütze")
-    p.erklaerung(f"ψ rechnet mit d {wo}: mit der kleinsten statischen Höhe dreht sich die Platte "
-                 f"am meisten – das liegt auf der sicheren Seite. Dasselbe ψ gilt an jedem "
-                 f"Schnitt; k_r rechnet je Schnitt mit dessen d.")
+    p.erklaerung(T("ψ rechnet mit d {wo}: mit der kleinsten statischen Höhe dreht sich die Platte"
+                   " am meisten – das liegt auf der sicheren Seite. Dasselbe ψ gilt an jedem "
+                   "Schnitt; k_r rechnet je Schnitt mit dessen d.", wo=wo))
 
 
 def stufe_schreiben(p: Protokoll, w: Zwischenwerte, e: Eingaben, st: Stufe, *, d: Wert,
@@ -289,16 +289,17 @@ def stufe_schreiben(p: Protokoll, w: Zwischenwerte, e: Eingaben, st: Stufe, *, d
     p.titel(f"An der Stufe von {b.titel}", ebene=3)
     if st.pruefung is None:
         p.erklaerung(
-            f"{b.titel} ist auf der Gegenseite dicker (Figur 24c), reicht aber nicht d_v über die "
-            f"Stütze hinaus: innerhalb seiner Stufe ist kein Platz für einen eigenen Schnitt. Der "
-            f"Schnitt um die Stütze rechnet schon mit d {jenseits}.")
+            T("{b.titel} ist auf der Gegenseite dicker (Figur 24c), reicht aber nicht d_v über "
+              "die Stütze hinaus: innerhalb seiner Stufe ist kein Platz für einen eigenen "
+              "Schnitt. Der Schnitt um die Stütze rechnet schon mit d {jenseits}.",
+              b=b, jenseits=jenseits))
         return None
     if b.seite is Seite.STUETZE:
         p.erklaerung(
-            f"{b.titel} ist zur Stütze hin dicker, wie ein Stützenkopf (Figur 24a): ausserhalb "
-            f"seiner Stufe beginnt ein Riss auf der Druckseite {jenseits}. Der Schnitt liegt "
-            f"0.5·d_v ausserhalb des Bereichs, um seine konvexe Hülle, mit d_v der dünneren "
-            f"Platte; es gilt der schwächere Schnitt (4.3.6.2.7).")
+            T("{b.titel} ist zur Stütze hin dicker, wie ein Stützenkopf (Figur 24a): ausserhalb "
+              "seiner Stufe beginnt ein Riss auf der Druckseite {jenseits}. Der Schnitt liegt "
+              "0.5·d_v ausserhalb des Bereichs, um seine konvexe Hülle, mit d_v der dünneren "
+              "Platte; es gilt der schwächere Schnitt (4.3.6.2.7).", b=b, jenseits=jenseits))
     else:
         p.erklaerung(
             f"{b.titel} ist auf der Gegenseite dicker, wie eine Vertiefung (Figur 24c): ein Riss "

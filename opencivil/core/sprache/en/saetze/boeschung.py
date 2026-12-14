@@ -281,4 +281,50 @@ SAETZE: Dict[str, str] = {
         (
             "A hillside that continues unchanged without end: one inclination, a [Gleitfläche:sg] "
             "parallel to it and one soil – one [Lamelle:sg] is enough"),
+    (
+        "Als Dübel unter der Gleitfläche, wie ein Pfahl quer zu seiner Achse: aus dem "
+        "Erdwiderstand und dem Biegewiderstand M_Rd, höchstens V_Rd"):
+        (
+            "As a dowel below the [Gleitfläche:sg], like a [Pfahl:sg] loaded transversely to its "
+            "[Achse:sg]: from the [Erdwiderstand:sg] and the [Biegewiderstand:sg] M_Rd, at most "
+            "V_Rd"),
+    (
+        "Eine Böschung oder freie Schwergewichtsmauer mit der grösseren Verschiebung der Tabelle "
+        "2, 300 · a_gd/g · S mm, oder eine verankerte Wand, die sich mindestens so weit "
+        "verschieben darf"):
+        (
+            "[Böschung:A] or free-standing gravity [Wand:sg] with the larger [Verschiebung:sg] of "
+            "Table 2, 300 · a_gd/g · S mm, or an anchored [Wand:sg] that may move at least as far"),
+    (
+        "Eine Böschung oder freie Schwergewichtsmauer mit der kleineren Verschiebung der Tabelle "
+        "2, 200 · a_gd/g · S mm, oder eine verankerte Wand, die sich 200 bis 300 · a_gd/g · S mm "
+        "verschieben darf"):
+        (
+            "[Böschung:A] or free-standing gravity [Wand:sg] with the smaller [Verschiebung:sg] of"
+            " Table 2, 200 · a_gd/g · S mm, or an anchored [Wand:sg] that may move 200 to 300 · "
+            "a_gd/g · S mm"),
+    (
+        "Eine verankerte Wand, die sich weniger als 200 · a_gd/g · S mm verschieben darf, oder "
+        "eine Wand, die auf Biegung trägt, abgestützt oder ein Widerlager ist"):
+        (
+            "An anchored [Wand:sg] that may move less than 200 · a_gd/g · S mm, or a [Wand:sg] "
+            "that carries in [Biegung:sg], is propped or is an abutment"),
+    (
+        "in der Regel 1.0 bis 1.2 – gegen 1.2, wo das Modell den Bruch nur grob trifft oder auf "
+        "die Festigkeit empfindlich reagiert"):
+        (
+            "usually 1.0 to 1.2 – towards 1.2 where the model captures the [Bruch:sg] only roughly"
+            " or is sensitive to the strength"),
+    (
+        "in üblichen Gleitkreisberechnungen 1.5; 2.0 bis 2.5 für grosse Bruchkörper, über 10 m "
+        "mächtig oder über 30 m ausgedehnt; 1.0 für kleine wie ein Erddruckkeil"):
+        (
+            "in usual slip-circle [Berechnung:pl] 1.5; 2.0 to 2.5 for large [Gleitkörper:pl], over"
+            " 10 m thick or over 30 m in extent; 1.0 for small ones such as an [Erddruck:sg] wedge"),
+    (
+        "so zählen die veränderlichen Lasten im Erdbeben: Fahrzeuge unter 3.5 t 0.6, von 3.5 bis "
+        "16 t 0.3; Lager 0.8; Wohnen und Büro 0.3"):
+        (
+            "how the variable [Last:pl] count in the [Erdbeben:sg] situation: vehicles under 3.5 t"
+            " 0.6, from 3.5 to 16 t 0.3; storage 0.8; residential and office 0.3"),
 }

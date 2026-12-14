@@ -35,7 +35,7 @@ from opencivil.material.basis import Baustoff
 from opencivil.projekt.balkensystem import (
     EINHEIT_DER_LAST, BalkensystemEintrag, Knotenlastart, StabmaterialEintrag,
 )
-from opencivil.core.sprache import T, aufgezaehlt
+from opencivil.core.sprache import T, aufgezaehlt, verbunden
 from opencivil.projekt.felder import als_groesse
 from opencivil.projekt.meldung import ProjektFehler
 from opencivil.projekt.staebe import (
@@ -116,7 +116,7 @@ class Uebersetzung:
             grund = q.fehler()
             if grund:
                 self.unmoeglich.add(q.kennung)
-                self.melden(f"Querschnitt «{q.name}»: {grund}", q.kennung,
+                self.melden(T("Querschnitt «{q.name}»: {grund}", q=q, grund=grund), q.kennung,
                             *[l.kennung for l in eintrag.linien
                               if l.stab and l.querschnitt == q.kennung])
         self.paare: Dict[str, Tuple[str, str]] = {}
@@ -284,7 +284,7 @@ def form_von(q: StabquerschnittBasis, wo: str) -> Stabquerschnitt:
                            masse=dict(profil.masse))
         achse = q.biegeachse
         return form if achse is None else replace(
-            form, herkunft=f"{q.profil}, {achse.beschriftung}", traegheit=achse.traegheit)
+            form, herkunft=verbunden((q.profil, achse.beschriftung), ", "), traegheit=achse.traegheit)
     return VonHand(kennung=q.kennung, name=q.name, herkunft=T("von Hand"),
                    fehler=q.fehler() or "", masse=dict(q.kennwerte))
 
@@ -319,7 +319,8 @@ def stabquerschnitt_von(q: StabquerschnittBasis, aufbau: Aufbau, wo: str) -> Sta
         return klasse(kennung=q.kennung, name=q.name, herkunft=f"{welche} «{unfertig.name}»",
                       bezug=q.bezug, fehler=_rechnet_nicht(welche, unfertig))
     if platte:
-        return AusPlatte(kennung=q.kennung, name=q.name, herkunft=f"Platte «{bauteil.name}»",
+        return AusPlatte(kennung=q.kennung, name=q.name, herkunft=T("Platte «{bauteil.name}»",
+                                                                    bauteil=bauteil),
                          bezug=q.bezug,
                          quelle={"b": bauteil.id_von("b"), "h": bauteil.id_von("h")},
                          flaechen=AusPlatte.streifen(bauteil.b, bauteil.h),

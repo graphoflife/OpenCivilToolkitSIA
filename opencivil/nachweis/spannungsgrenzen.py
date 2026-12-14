@@ -331,9 +331,9 @@ class GrenzeAusRissbreite(Spannungsgrenze):
     def festlegung(cls, p: Protokoll, ort: "Stahlspannungsort",
                    anforderung: Rissanforderung) -> None:
         p.erklaerung(
-            "Drittens die Grenze: dieselbe wie bei der Zwängung, mit f_yk und "
-            "bei erhöhter und hoher Anforderung zusätzlich begrenzt durch die "
-            f"Rissbreite. {ort.regel_der_rissbreite}"
+            T("Drittens die Grenze: dieselbe wie bei der Zwängung, mit f_yk und bei erhöhter und "
+              "hoher Anforderung zusätzlich begrenzt durch die Rissbreite. "
+              "{ort.regel_der_rissbreite}", ort=ort)
         )
         if anforderung.rissbreite is not None:
             p.hinweis(FUSSNOTE_RISSBREITE)

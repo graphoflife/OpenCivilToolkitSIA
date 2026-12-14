@@ -121,4 +121,11 @@ SAETZE: Dict[str, str] = {
     "Überall derselbe Anteil in Richtung 1 – ausser in den Zonen":
         "Partout la même part dans la direction 1 – sauf dans les zones",
     "über Stützen": "sur [Stütze:les]",
+    (
+        "Je Stelle nach ihren Lagern: zum nahen Rand, sonst mehr in die kürzere Spannweite (Folie "
+        "31) – mit Bändern durch die Stützen und an offenen Rändern"):
+        (
+            "En chaque point selon ses [Auflager:pl] : vers [Rand:le] proche, sinon davantage dans"
+            " [Spannweite:le] la plus courte (diapositive 31) – avec des bandes renforcées à "
+            "travers [Stütze:les] et [Rand:aux] ouverts"),
 }

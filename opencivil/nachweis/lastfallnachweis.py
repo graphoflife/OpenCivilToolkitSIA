@@ -30,7 +30,7 @@ from opencivil.core.nachweis import (
     OHNE_EINWIRKUNG, UNBESCHRAENKT, Fallausgang, Teilnachweis, grade_je_fall,
 )
 from opencivil.core.protokoll import Protokoll, Zwischenwerte
-from opencivil.core.sprache import T
+from opencivil.core.sprache import T, verbunden
 from opencivil.core.wert import Wert, WertDef
 from opencivil.querschnitt.analyse import Querschnittsanalyse
 from opencivil.querschnitt.biegung import Biegung
@@ -136,7 +136,7 @@ class Lastfallnachweis(Teilnachweis):
                                           T("Erfüllungsgrad {self.langname}", self=self),
                                           gradreferenz or referenz)
         super().__init__(basis, ausgaben=[*self.d_ausnutzung.values(), *weitere],
-                         bezuege=bezuege, titel=f"{self.langname} – {analyse.name}",
+                         bezuege=bezuege, titel=verbunden((self.langname, analyse.name), " – "),
                          referenz=referenz, abschnitt=analyse.abschnitt)
 
     @classmethod

@@ -743,15 +743,16 @@ class _Rechnung:
         liste = ", ".join(bewegt[:-1]) + (" und " if len(bewegt) > 1 else "") + bewegt[-1] \
             if bewegt else "ein Teil"
         if verschoben:
-            rat = "Es fehlt ein Lager, ein Stab oder ein Gelenk ist zu viel."
+            rat = T("Es fehlt ein Lager, ein Stab oder ein Gelenk ist zu viel.")
         else:
             # Nur im Raum: in der Ebene haelt jede Drehung ein Stab mit 4EI/L.
             rat = ("Dabei verschiebt sich nichts: Stäbe drehen sich um ihre Achse, und nichts "
                    "hält sie dagegen. Das behebt ein Lager, das diese Drehung festhält – oder "
                    "ein Gelenk an beiden Enden: dann trägt der Stab keine Torsion.")
         self._melden(
-            f"Das System ist beweglich – die Steifigkeitsmatrix ist singulär und lässt sich "
-            f"nicht invertieren. Ohne Widerstand bewegen sich: {liste}. {rat}", *bewegt)
+            T("Das System ist beweglich – die Steifigkeitsmatrix ist singulär und lässt sich "
+              "nicht invertieren. Ohne Widerstand bewegen sich: {liste}. {rat}",
+              liste=liste, rat=rat), *bewegt)
 
     # -- Auswerten ----------------------------------------------------------
 

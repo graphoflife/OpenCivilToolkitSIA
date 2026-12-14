@@ -117,9 +117,9 @@ class Durchstanzkennzahl(Stuetzenrechnung, Kennzahlprozedur):
                 "ψ = 0, auf 1 N genau.")
         else:
             p.text(
-                f"In {self.stufe.beschriftung} hängt ψ nicht von der Stützenkraft ab, V_Rd,c "
-                f"gilt für jede. Hier steht, bis zu welcher Stützenkraft V_d es ohne "
-                f"Durchstanzbewehrung geht: V_d − ΔV = V_Rd,c.")
+                T("In {self.stufe.beschriftung} hängt ψ nicht von der Stützenkraft ab, V_Rd,c "
+                  "gilt für jede. Hier steht, bis zu welcher Stützenkraft V_d es ohne "
+                  "Durchstanzbewehrung geht: V_d − ΔV = V_Rd,c.", self=self))
         V_si, massgebend = self._schnittpunkt(e, w, g)
         if g.stufen or g.netz is not None:
             orte = ["um die Stütze", *(["an jeder Stufe"] if g.stufen else []),

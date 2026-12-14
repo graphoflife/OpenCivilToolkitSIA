@@ -36,7 +36,7 @@ from opencivil.core.berechnung import Eingaben, Prozedur
 from opencivil.core.einheiten import M4, Groesse, fest
 from opencivil.core.latex import Mathe
 from opencivil.core.protokoll import Abschnitt, Protokoll
-from opencivil.core.sprache import T
+from opencivil.core.sprache import T, verbunden
 from opencivil.core.wert import WertDef
 from opencivil.querschnitt import geometrie as geo
 
@@ -138,7 +138,7 @@ class Kern(Prozedur):
         wo = T("des Kerns «{daten.analyse}»", daten=daten)
         self.d: Dict[str, WertDef] = {
             kurz: WertDef(id=f"{basis}.{kurz}", symbol=symbol, einheit=M4, stellen=4,
-                          beschreibung=f"{was} {wo}")
+                          beschreibung=verbunden((was, wo)))
             for kurz, symbol, was in MOMENTE}
         self.je_teil: Tuple[Dict[str, WertDef], ...] = () if len(daten.teile) < 2 else tuple(
             {kurz: WertDef(id=f"{basis}.{kurz}_{t.nummer}",

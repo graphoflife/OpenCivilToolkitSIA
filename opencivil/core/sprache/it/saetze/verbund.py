@@ -39,4 +39,39 @@ SAETZE: Dict[str, str] = {
         (
             "λ̄_{k.achse} = {k.lam:.2f} supera {LAMBDA_BIS:g}: lì termina [Verfahren:il] "
             "semplificato [Norm:del] (5.3.2.1), e lo strumento non ne calcola altri."),
+    (
+        "Je Lastfall tragen die Dübel bis zum Momentennullpunkt N · P_Rd: das Werkzeug prüft den "
+        "Verdübelungsgrad (29) und rechnet, wo die Dübel nicht reichen, mit Teilverdübelung "
+        "(6.1.1.6)."):
+        (
+            "Per ogni [Lastfall:sg] [Dübel:i] fino al punto di [Moment:sg] nullo portano N · P_Rd:"
+            " lo strumento controlla il grado di [Verdübelung:sg] (29) e, dove [Dübel:i] non "
+            "bastano, calcola con [Verdübelung:sg] parziale (6.1.1.6)."),
+    (
+        "Stahl und Beton tragen zusammen, ohne Schlupf, wie 5.1.2.1 es annimmt – ob Dübel dafür "
+        "reichen, prüft das Werkzeug nicht."):
+        (
+            "Acciaio e [Beton:sg] lavorano insieme, senza [Gleiten:sg], come assume 5.1.2.1 – lo "
+            "strumento non controlla se [Dübel:i] bastano a tal fine."),
+    (
+        "Tabelle 7 kennt diesen Querschnitt nicht. Als Verbundstütze rechnet das Werkzeug ein "
+        "einziges I-Profil oder Rohr aus der Profiltabelle: ganz einbetoniert, nur zwischen den "
+        "Flanschen betoniert oder als Rohr mit Beton gefüllt, ohne Beton daneben."):
+        (
+            "La tabella 7 non prevede questa [Querschnitt:sg]. Come [Verbundstütze:sg] lo "
+            "strumento calcola un solo [Profil:sg] a I o [Rohr:sg] della tabella dei [Profil:pl]: "
+            "completamente rivestito, gettato solo tra [Flansch:i] o come [Rohr:sg] riempito di "
+            "[Beton:sg], senza [Beton:sg] accanto."),
+    (
+        "x_p/h liegt über 0.4, wo Figur 1 endet: dort rechnet das Werkzeug den Biegewiderstand "
+        "nicht (nach Vorgabe, nicht nachgeschlagen)."):
+        (
+            "x_p/h supera 0.4, dove termina la figura 1: lì lo strumento non calcola "
+            "[Biegewiderstand:il] (per impostazione, non verificato [Norm:nel])."),
+    (
+        "{zeichen} = {wert:.1f} über {grenze:.1f} nach Tabelle 6: das lokale Beulen rechnet das "
+        "Werkzeug bei Verbundstützen nicht (5.3.1.6)."):
+        (
+            "{zeichen} = {wert:.1f} oltre {grenze:.1f} secondo la tabella 6: lo strumento non "
+            "calcola [Beulen:il] locale per [Verbundstütze:i] (5.3.1.6)."),
 }

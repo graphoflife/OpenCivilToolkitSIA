@@ -42,7 +42,7 @@ from opencivil.core.berechnung import Berechnung, Formel, Vorgabe
 from opencivil.core.einheiten import MIO_MM4, MM, MM2, Einheit, Groesse
 from opencivil.core.latex import platzhalter_namen
 from opencivil.core.protokoll import Abschnitt
-from opencivil.core.sprache import T
+from opencivil.core.sprache import T, verbunden
 from opencivil.core.wert import Quelle, WertDef
 from opencivil.material.basis import mit_index
 from opencivil.stabwerk.querschnitte import RECHTECK, Stabvorlage
@@ -108,7 +108,7 @@ KOPPLUNG = 0.05
 
 def keine_hauptachsen(wer: str, I_y: float, I_z: float, I_yz: float,
                       was: str = "den Stab",
-                      folge: str = "Verformungen und Schnittgrössen sind darum nur genähert.",
+                      folge: str = T("Verformungen und Schnittgrössen sind darum nur genähert."),
                       ) -> Optional[str]:
     """
     Der Hinweis, wenn y und z merklich keine Hauptachsen sind
@@ -179,7 +179,7 @@ class Stabquerschnitt(ABC):
     def _wert(self, definieren: Definieren, kurz: str, symbol: str, einheit: Einheit,
               beschreibung: str, stellen: int, index: str) -> WertDef:
         return definieren(f"{self.kennung}.{kurz}", mit_index(symbol, index), einheit,
-                          f"{beschreibung}, {self.name}", stellen)
+                          verbunden((beschreibung, self.name), ", "), stellen)
 
     def _formeln(self, vorlage: Stabvorlage, quellen: Mapping[str, str],
                  definieren: Definieren, abschnitt: Abschnitt, index: str,

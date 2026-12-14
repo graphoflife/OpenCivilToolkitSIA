@@ -45,14 +45,15 @@ import math
 from dataclasses import dataclass
 from typing import Dict, List, Mapping, Optional, Sequence, Tuple, Union
 
+from opencivil.core.sprache import T
 from opencivil.querschnitt.geometrie import TOLERANZ, Punkt, flaeche, tiefen
 
 #: Warum ein Schnitt nichts abtrennt -- Satzteile ohne Punkt, fuer die
 #: Zeichnung und die Herleitung.
 OHNE_LAENGE = "er hat keine Länge"
 OHNE_MATERIAL = "er trennt nirgends Material von Material – er muss durch den Querschnitt gehen"
-NICHT_GETRENNT = ("der Teil auf der Seite des Pfeils hängt noch ausserhalb der Strecke am Rest "
-                  "– sie muss ganz durch den Querschnitt gehen")
+NICHT_GETRENNT = (T("der Teil auf der Seite des Pfeils hängt noch ausserhalb der Strecke am Rest "
+                    "– sie muss ganz durch den Querschnitt gehen"))
 
 
 #: Wie eine Richtung im Bild heisst, je Achtel des Kreises ab y, gegen den

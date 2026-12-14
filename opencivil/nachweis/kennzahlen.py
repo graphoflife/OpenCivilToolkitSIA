@@ -163,10 +163,9 @@ class Plattenkennzahlen(Kennzahlprozedur):
     def rechne(self, e: Eingaben, p: Protokoll) -> Dict[str, Groesse]:
         p.titel(T("Kennzahlen"))
         p.erklaerung(
-            "Was die Platte in x aufnimmt, ohne Bezug auf eine Einwirkung: die "
-            "Eckwerte der Handrechnung mit Bemessungswerten und der "
-            "Querkraftwiderstand ohne Normalkraft. Wo eine Seite massgebend ist, "
-            "gilt das Kleinere beider Seiten."
+            T("Was die Platte in x aufnimmt, ohne Bezug auf eine Einwirkung: die Eckwerte der "
+              "Handrechnung mit Bemessungswerten und der Querkraftwiderstand ohne Normalkraft. Wo"
+              " eine Seite massgebend ist, gilt das Kleinere beider Seiten.")
         )
         werte = Zwischenwerte(self.id)
         ergebnis: Dict[str, Groesse] = {}
@@ -182,8 +181,8 @@ class Plattenkennzahlen(Kennzahlprozedur):
             e, p, basis=f"{self.id}.hand", vorsatz="Kennzahlen: ",
             wahltitel="Rechenwahl – Kennzahlen",
             wenn_geteilt=lambda p: p.text(
-                "Die Eckpunkte stammen aus der Handrechnung der Tragsicherheit – "
-                "sie rechnet ebenso, von Hand mit Bemessungswerten."))
+                T("Die Eckpunkte stammen aus der Handrechnung der Tragsicherheit – sie rechnet "
+                  "ebenso, von Hand mit Bemessungswerten.")))
 
         p.titel(T("Biegung und Normalkraft"), ebene=3)
         eckpunkt = {q.kennung: q for q in linie.punkte}
@@ -238,13 +237,13 @@ class Plattenkennzahlen(Kennzahlprozedur):
 
     def _ohne_buegel(self, e: Eingaben, p: Protokoll, werte: Zwischenwerte,
                      ergebnis: Dict[str, Groesse], momente: Dict[Zugseite, float]) -> None:
-        p.titel("Querkraftwiderstand ohne Bügel bei N_Ed = 0", ebene=3)
+        p.titel(T("Querkraftwiderstand ohne Bügel bei N_Ed = 0"), ebene=3)
         p.erklaerung(
-            "Ohne Bügel hängt der Widerstand am Moment: am grössten bei M_Ed = 0, "
-            "wo die Dehnung null ist. Solange die Bewehrung elastisch bleibt, ist er "
-            "am kleinsten bei M_Ed = M_Rd, wo sie zu fliessen beginnt und die "
-            "Dehnung f_yd/E_s erreicht; darf sie plastisch werden, gilt "
-            "1.5·f_yd/E_s, und er liegt tiefer. Je Seite gilt ihre statische Höhe."
+            T("Ohne Bügel hängt der Widerstand am Moment: am grössten bei M_Ed = 0, wo die "
+              "Dehnung null ist. Solange die Bewehrung elastisch bleibt, ist er am kleinsten bei "
+              "M_Ed = M_Rd, wo sie zu fliessen beginnt und die Dehnung f_yd/E_s erreicht; darf "
+              "sie plastisch werden, gilt 1.5·f_yd/E_s, und er liegt tiefer. Je Seite gilt ihre "
+              "statische Höhe.")
         )
         k_g = beiwert_k_g(p, self.id, e["D_max"], e["f_ck"])
         tau_cd = tau_cd_wert(werte, e)

@@ -25,6 +25,7 @@ from typing import Any, Dict, List, Optional, Sequence
 
 from opencivil.core.nachweis import Nachweis, NachweisUrteil, massgebend
 from opencivil.core.rechenwerk import Loesung
+from opencivil.core.sprache import verbunden
 from opencivil.core.wahl import stellungen
 from opencivil.mauerwerk import brand
 from opencivil.mauerwerk.modell import (
@@ -67,7 +68,7 @@ def urteile(nachweise: Sequence[Nachweis],
     for ort, liste in je_ort.items():
         u = massgebend(liste)
         kombination = stellen[(u.raum, u.fall)].kombination
-        bilder[ort] = urteilsbild(u, f"{u.langname} – {kombination}" if kombination else u.langname)
+        bilder[ort] = urteilsbild(u, verbunden((u.langname, kombination), " – ") if kombination else u.langname)
     return bilder
 
 

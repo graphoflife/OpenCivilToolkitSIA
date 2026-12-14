@@ -181,4 +181,52 @@ SAETZE: Dict[str, str] = {
     "Überdeckung": "[Betonüberdeckung:Sg]",
     "β_p > 0: die lotrechte Kraft des Glieds wirkt wie ein positives V_z.":
         "β_p > 0: la forza verticale [Spannglied:del] agisce come un V_z positivo.",
+    "Gemeinsamer Schwerpunkt der Lage": "[Schwerpunkt:Sg] comune dello strato",
+    "Querschnitt '{self.name}': die Lagen müssen von 1 bis {LAGENZAHL} durchnummeriert sein.":
+        (
+            "[Querschnitt:Sg] «{self.name}»: gli strati devono essere numerati in sequenza da 1 a "
+            "{LAGENZAHL}."),
+    (
+        "Querschnitt '{self.name}': es müssen genau {LAGENZAHL} Lagen angegeben werden, erhalten: "
+        "{len_self_lagen}."):
+        (
+            "[Querschnitt:Sg] «{self.name}»: devono essere indicati esattamente {LAGENZAHL} "
+            "strati, ricevuti: {len_self_lagen}."),
+    "Querschnitt '{self.name}': ohne Bewehrung lässt sich kein Widerstand bestimmen.":
+        (
+            "[Querschnitt:Sg] «{self.name}»: senza [Bewehrung:sg] non si può determinare "
+            "[Widerstand:nessun]."),
+    "charakteristisch": "caratteristico",
+    (
+        "der Teil auf der Seite des Pfeils hängt noch ausserhalb der Strecke am Rest – sie muss "
+        "ganz durch den Querschnitt gehen"):
+        (
+            "la parte dal lato indicato dalla punta resta attaccata al resto oltre il segmento – "
+            "questo deve attraversare completamente [Querschnitt:il]"),
+    "x-Richtung": "direzione x",
+    "y-Richtung": "direzione y",
+    "Bewehrung der Lage": "[Bewehrung:Sg] dello strato",
+    "Bewehrungsquerschnitt über die Breite b": "Area di [Bewehrung:sg] sulla larghezza b",
+    "Bügelteilung in y-Richtung": "[Teilung:Sg] [Bügel:dei] in direzione y",
+    (
+        "Die Vorspannung steht schon als Einwirkung in den Lastfällen, samt dem, was ihre Neigung "
+        "zur Querkraft beiträgt: das Glied trägt nur noch, was über σ_p∞ hinausgeht "
+        "({REFERENZ_EINWIRKUNG})."):
+        (
+            "[Vorspannung:Il] è già contenuta come [Einwirkung:un] [Lastfall:nei], compreso ciò "
+            "che la sua inclinazione apporta [Querkraft:al]: [Spannglied:il] porta ormai solo ciò "
+            "che supera σ_p∞ ({REFERENZ_EINWIRKUNG})."),
+    (
+        "Die Vorspannung zählt zum Widerstand: das Glied trägt schon σ_p∞, bevor eine Last wirkt –"
+        " die Lastfälle ohne Vorspannung eingeben ({REFERENZ_WIDERSTAND})."):
+        (
+            "[Vorspannung:Il] conta come parte [Widerstand:del]: [Spannglied:il] porta già σ_p∞ "
+            "prima che agisca [Last:un] – inserire [Lastfall:i] senza [Vorspannung:sg] "
+            "({REFERENZ_WIDERSTAND})."),
+    (
+        "Drähte, Litzen oder Stäbe, die Tabelle 7 für die Sorte nennt, je mit ihrer Fläche aus der"
+        " Tabelle, und wie viele davon ({TABELLE_7})."):
+        (
+            "Fili, [Litze:pl] o barre che la tabella 7 indica per [Sorte:il], ciascuno con la sua "
+            "area dalla tabella, e quanti ({TABELLE_7})."),
 }

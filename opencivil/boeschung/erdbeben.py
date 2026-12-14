@@ -103,16 +103,17 @@ class Verhaltensbeiwert(Wahl):
     @property
     def erklaerung(self) -> str:
         return {
-            Verhaltensbeiwert.Q_10: "Eine verankerte Wand, die sich weniger als 200 · a_gd/g · S mm "
-                                    "verschieben darf, oder eine Wand, die auf Biegung trägt, "
-                                    "abgestützt oder ein Widerlager ist",
-            Verhaltensbeiwert.Q_15: "Eine Böschung oder freie Schwergewichtsmauer mit der kleineren "
-                                    "Verschiebung der Tabelle 2, 200 · a_gd/g · S mm, oder eine "
-                                    "verankerte Wand, die sich 200 bis 300 · a_gd/g · S mm verschieben "
-                                    "darf",
-            Verhaltensbeiwert.Q_20: "Eine Böschung oder freie Schwergewichtsmauer mit der grösseren "
-                                    "Verschiebung der Tabelle 2, 300 · a_gd/g · S mm, oder eine "
-                                    "verankerte Wand, die sich mindestens so weit verschieben darf",
+            Verhaltensbeiwert.Q_10: T("Eine verankerte Wand, die sich weniger als 200 · a_gd/g · "
+                                      "S mm verschieben darf, oder eine Wand, die auf Biegung "
+                                      "trägt, abgestützt oder ein Widerlager ist"),
+            Verhaltensbeiwert.Q_15: T("Eine Böschung oder freie Schwergewichtsmauer mit der "
+                                      "kleineren Verschiebung der Tabelle 2, 200 · a_gd/g · S mm,"
+                                      " oder eine verankerte Wand, die sich 200 bis 300 · a_gd/g "
+                                      "· S mm verschieben darf"),
+            Verhaltensbeiwert.Q_20: T("Eine Böschung oder freie Schwergewichtsmauer mit der "
+                                      "grösseren Verschiebung der Tabelle 2, 300 · a_gd/g · S mm,"
+                                      " oder eine verankerte Wand, die sich mindestens so weit "
+                                      "verschieben darf"),
         }[self]
 
 
@@ -135,13 +136,14 @@ VORGABEN = (Gruppe(T("Erdbeben"), lambda erdbeben, art: (
     Feld("q_h", "q_h", EINHEITSLOS, T("Beiwert für die Ausdehnung des Bruchkörpers"), 1,
          REFERENZ_Q_H,
          beschriftung=T("Ausdehnung"), schritt=0.1,
-         hinweis="in üblichen Gleitkreisberechnungen 1.5; 2.0 bis 2.5 für grosse Bruchkörper, über 10 m "
-                 "mächtig oder über 30 m ausgedehnt; 1.0 für kleine wie ein Erddruckkeil"),
+         hinweis=T("in üblichen Gleitkreisberechnungen 1.5; 2.0 bis 2.5 für grosse Bruchkörper, "
+                   "über 10 m mächtig oder über 30 m ausgedehnt; 1.0 für kleine wie ein "
+                   "Erddruckkeil")),
     *((Feld("psi_2", r"\psi_2", EINHEITSLOS, T("Beiwert der veränderlichen Lasten, quasi-ständig"),
             1,
             REFERENZ_PSI_2, beschriftung=T("Veränderliche Lasten"), schritt=0.1,
-            hinweis="so zählen die veränderlichen Lasten im Erdbeben: Fahrzeuge unter 3.5 t 0.6, von 3.5 "
-                    "bis 16 t 0.3; Lager 0.8; Wohnen und Büro 0.3"),
+            hinweis=T("so zählen die veränderlichen Lasten im Erdbeben: Fahrzeuge unter 3.5 t "
+                      "0.6, von 3.5 bis 16 t 0.3; Lager 0.8; Wohnen und Büro 0.3")),
        ) if art is Boeschungsart.BELIEBIG else ()),
 ) if erdbeben is Erdbeben.MIT else (), nach=("erdbeben", "art")),)
 

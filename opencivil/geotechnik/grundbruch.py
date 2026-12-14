@@ -548,8 +548,8 @@ class Grundbruch(Fundamentnachweis):
             # Ohne Lösung: die Wurzel des Lastneigungsfaktors wird negativ.
             erg.i = {"c": None}
             erg.begruendung = (
-                "T_Ed > s_u · b · L: die Last ist zu stark geneigt, der "
-                "Lastneigungsfaktor ist nicht bestimmt – kein Grundbruchwiderstand.")
+                T("T_Ed > s_u · b · L: die Last ist zu stark geneigt, der Lastneigungsfaktor ist "
+                  "nicht bestimmt – kein Grundbruchwiderstand."))
             p.text(erg.begruendung)
             return erg
         i_c = werte.zahl("i_c", "i_c", 0.5 - 0.5 * math.sqrt(1.0 - x),

@@ -28,7 +28,7 @@ from opencivil.core import latex as tex
 from opencivil.core.berechnung import Ausfuehrung, Berechnung, BerechnungsFehler, Eingaben
 from opencivil.core.einheiten import EINHEITSLOS, Groesse
 from opencivil.core.protokoll import Protokoll
-from opencivil.core.sprache import T
+from opencivil.core.sprache import T, verbunden
 from opencivil.core.wahl import Wahl
 from opencivil.core.wert import Wert, WertDef, grad_als_text
 
@@ -65,7 +65,7 @@ def fallgrad(basis: str, kennung: str, name: str, zeichen: str, beschreibung: st
     ``alpha_{<zeichen>,<name>}``, der Text «<beschreibung> – <name>».
     """
     return grad_def(f"{basis}.{kennung}.{endung}", rf"\alpha_{{{zeichen},{tex.als_text(name)}}}",
-                    f"{beschreibung} – {name}", referenz)
+                    verbunden((beschreibung, name), " – "), referenz)
 
 
 def grade_je_fall(basis: str, faelle: Iterable[Any], zeichen: str, beschreibung: str,
@@ -568,8 +568,8 @@ class Nachweis(Berechnung):
 
     def urteilsname(self, langname: str, fall: str) -> str:
         """«Biegung und Normalkraft x – Feld»: Langname, Richtung, Fall."""
-        kopf = f"{langname} {self.richtung.value}" if self.richtung is not None else langname
-        return " – ".join(teil for teil in (kopf, fall) if teil)
+        kopf = verbunden((langname, self.richtung.value)) if self.richtung is not None else langname
+        return verbunden([teil for teil in (kopf, fall) if teil], " – ")
 
     def __init__(self, *args: Any, **kwargs: Any) -> None:
         super().__init__(*args, **kwargs)

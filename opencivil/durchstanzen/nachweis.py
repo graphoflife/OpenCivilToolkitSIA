@@ -597,11 +597,11 @@ class Durchstanzen(Stuetzenrechnung, Nachweis):
         w = Zwischenwerte(self.id)
         p.titel(T("Durchstanzen"))
         p.erklaerung(
-            f"{f.lage.beschriftung} einer {s.plattenart.beschriftung}. Die Querkraft "
-            f"fliesst im Bereich der gestützten Fläche auf einen Kegel zu; ohne "
-            f"Durchstanzbewehrung trägt ihn der Beton allein. Wie viel, hängt davon ab, "
-            f"wie stark sich die Platte über der Stütze verdreht: je grösser die "
-            f"Rotation ψ, desto breiter der kritische Schubriss und desto kleiner k_r.")
+            T("{f.lage.beschriftung} einer {s.plattenart.beschriftung}. Die Querkraft fliesst im "
+              "Bereich der gestützten Fläche auf einen Kegel zu; ohne Durchstanzbewehrung trägt "
+              "ihn der Beton allein. Wie viel, hängt davon ab, wie stark sich die Platte über der"
+              " Stütze verdreht: je grösser die Rotation ψ, desto breiter der kritische Schubriss"
+              " und desto kleiner k_r.", f=f, s=s))
         g = self._schnitt(e, p, w, e.g("V_d").si)
         p.titel("Bemessungswert der Querkraft", ebene=3)
         V_d = herleitung.querkraft(p, w, e, g.innen, ix=STUETZE,

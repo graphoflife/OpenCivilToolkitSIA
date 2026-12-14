@@ -159,9 +159,9 @@ class Bruttoriss:
                         "Betonquerschnitt bräuchte – ungerissen, ohne Stahl, elastisch –, um "
                         "sich unter der laufenden Kraft gleich stark zu verformen wie der "
                         "bewehrte Querschnitt."),
-            hinweis=("E_eq: der E-Modul, den der reine Betonquerschnitt – ungerissen, ohne "
-                     "Stahl, elastisch – bräuchte, um sich gleich stark zu verformen; gezählt "
-                     "ab dem Zustand ohne laufende Kraft."))
+            hinweis=(T("E_eq: der E-Modul, den der reine Betonquerschnitt – ungerissen, ohne "
+                       "Stahl, elastisch – bräuchte, um sich gleich stark zu verformen; gezählt "
+                       "ab dem Zustand ohne laufende Kraft.")))
 
     @property
     def einachsig(self) -> bool:
@@ -283,13 +283,12 @@ class Bruttoriss:
         A, I = self.herleitung_riss(p, w, linie, ein, h)
 
         p.erklaerung(
-            "Der Fliessbeginn ist der Punkt, an dem die am stärksten gezogene Lage die "
-            "Fliessdehnung erreicht. Danach wächst die Kraft nur noch wenig: die "
-            "Druckzone wird kleiner, der Hebelarm grösser, und der Beton füllt sein "
-            "Gesetz, bis eine Grenzdehnung erreicht ist. Im Bild heisst die Kraft beim "
-            "Fliessbeginn M_y bzw. N_y, am Ende M_Rd bzw. N_Rd – mit "
-            "charakteristischen Werten Rk statt Rd. Das Ende ist der Widerstand der "
-            "Tragsicherheit, wenn sie dieselbe Rechenwahl trifft.")
+            T("Der Fliessbeginn ist der Punkt, an dem die am stärksten gezogene Lage die "
+              "Fliessdehnung erreicht. Danach wächst die Kraft nur noch wenig: die Druckzone wird"
+              " kleiner, der Hebelarm grösser, und der Beton füllt sein Gesetz, bis eine "
+              "Grenzdehnung erreicht ist. Im Bild heisst die Kraft beim Fliessbeginn M_y bzw. "
+              "N_y, am Ende M_Rd bzw. N_Rd – mit charakteristischen Werten Rk statt Rd. Das Ende "
+              "ist der Widerstand der Tragsicherheit, wenn sie dieselbe Rechenwahl trifft."))
         # Je Stahl seine Fliessdehnung -- unten und oben duerfen verschiedene liegen.
         for stahl in self.staehle:
             f_s, E_s = werte[stahl.id_von(wahl.satz(stahl).stahl)], werte[stahl.id_von("E_s")]

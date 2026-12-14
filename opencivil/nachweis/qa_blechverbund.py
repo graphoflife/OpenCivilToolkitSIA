@@ -65,11 +65,11 @@ from opencivil.verbund import blechdecke as bd
 from opencivil.verbund.duebel import GAMMA_V
 
 #: Was eine Blechverbunddecke traegt -- siehe Dateikopf.
-EINE_RICHTUNG = ("Eine Blechverbunddecke trägt in Richtung ihrer Rippen (5.4.1.1): nachgewiesen "
-                 "werden N, M_y und V_z über die ganze gezeichnete Breite b – M_z, V_y und T "
-                 "nicht.")
-OHNE_TORSION = ("Torsion weist das Werkzeug bei der Blechverbunddecke nicht nach: sie trägt in "
-                "Richtung ihrer Rippen (5.4.1.1).")
+EINE_RICHTUNG = (T("Eine Blechverbunddecke trägt in Richtung ihrer Rippen (5.4.1.1): nachgewiesen"
+                   " werden N, M_y und V_z über die ganze gezeichnete Breite b – M_z, V_y und T "
+                   "nicht."))
+OHNE_TORSION = (T("Torsion weist das Werkzeug bei der Blechverbunddecke nicht nach: sie trägt in "
+                  "Richtung ihrer Rippen (5.4.1.1)."))
 
 #: Was das Werkzeug an der Decke nicht rechnet.
 NICHT_GERECHNET = ("Nicht gerechnet: das Durchstanzen unter Einzellasten (27), die Endverankerung "
@@ -78,8 +78,8 @@ NICHT_GERECHNET = ("Nicht gerechnet: das Durchstanzen unter Einzellasten (27), d
 
 #: Warum bei negativem Moment das Blech fehlt -- und was folgt, wo dann nichts Zug traegt.
 OHNE_BLECH = "Bei negativem Moment zählt das Blech nicht, auch gezogen nicht (5.4.3.2)."
-OHNE_ZUG = ("Nichts trägt hier Zug: der Beton nicht, das Blech zählt bei negativem Moment nicht "
-            "(5.4.3.2), und Betonstahl liegt keiner in der Decke. Der Widerstand ist null.")
+OHNE_ZUG = (T("Nichts trägt hier Zug: der Beton nicht, das Blech zählt bei negativem Moment nicht"
+              " (5.4.3.2), und Betonstahl liegt keiner in der Decke. Der Widerstand ist null."))
 GEGENRICHTUNG = ("Bei dieser Normalkraft zeigt selbst das grösste Moment, das die Decke mit dieser "
                  "Zugseite trägt, in die Gegenrichtung: in Richtung der Einwirkung trägt sie "
                  "keines. Der Widerstand ist null.")
@@ -429,8 +429,8 @@ class BlechBiegungQA(Lastfallnachweis):
             return self._normalkraft(p, zwischen, starr, fall, T("Reine Normalkraft."))
         M_Ed = zwischen.moment("M_Ed", "M_{Ed}", moment / 1e3)
         bloecke = starr.bloecke(zustand.linie)
-        begruendung = (f"Plastisch, bei N_Ed = {fall.N / 1e3:.1f} kN"
-                       + (T(", ohne das Blech.") if fall.M_y < 0.0 else "."))
+        begruendung = (T("Plastisch, bei N_Ed = {N:.1f} kN, ohne das Blech.", N=fall.N / 1e3)
+                       if fall.M_y < 0.0 else T("Plastisch, bei N_Ed = {N:.1f} kN.", N=fall.N / 1e3))
         if not _zieht(bloecke) and fall.N == 0.0:
             p.hinweis(OHNE_ZUG)
             M_Rd = zwischen.moment("M_Rd", r"M_{pl,Rd}", 0.0)

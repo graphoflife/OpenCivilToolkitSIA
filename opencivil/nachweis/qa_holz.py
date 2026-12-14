@@ -71,7 +71,7 @@ ANSAETZE = {
     "(6)": (r"\sigma_{t,0,d} \le f_{t,0,d}", "Zug allein", "Zug im Holz"),
     "(10)": (r"\sigma_{c,0,d} \le f_{c,0,d}", "Druck allein, ohne Knicken",
              "Druck im Holz, ohne Knicken"),
-    "(14)": (_MOMENTE + r" \le 1", "Biegung, ohne Normalkraft", "Biegung im Holz"),
+    "(14)": (_MOMENTE + r" \le 1", T("Biegung, ohne Normalkraft"), T("Biegung im Holz")),
     "(21)": (r"\frac{\sigma_{t,0,d}}{f_{t,0,d}} + " + _MOMENTE + r" \le 1", "Biegung und Zug",
              "Biegung und Zug im Holz"),
     "(22)": (r"\left(\frac{\sigma_{c,0,d}}{f_{c,0,d}}\right)^2 + " + _MOMENTE + r" \le 1",

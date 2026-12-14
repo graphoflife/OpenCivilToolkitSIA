@@ -70,7 +70,7 @@ from opencivil.core.einheiten import (
 )
 from opencivil.core.protokoll import Abschnitt, Protokoll
 from opencivil.core.rechenobjekt import Rechenobjekt
-from opencivil.core.sprache import T
+from opencivil.core.sprache import T, verbunden
 from opencivil.core.wert import Quelle, WertDef
 from opencivil.material.arten import rollen
 from opencivil.material.basis import ERDBESCHLEUNIGUNG, Baustoff, Baustoffart, mit_index
@@ -436,7 +436,7 @@ class Stabwerksrechnung(Rechenobjekt):
             ids = {}
             for k in self.MATERIALKENNWERTE:
                 d = self._def(f"{m.kennung}.{k.kurzname}", mit_index(k.symbol, m.name),
-                              k.einheit, f"{k.beschreibung}, {m.name}", 0)
+                              k.einheit, verbunden((k.beschreibung, m.name), ", "), 0)
                 self.berechnungen.append(Vorgabe(
                     id=d.id, ausgabe=d, groesse=Groesse(m.werte[k.kurzname], k.einheit),
                     quelle=Quelle.EINGABE, titel=f"{k.beschreibung}, «{m.name}» (von Hand)",
@@ -473,7 +473,7 @@ class Stabwerksrechnung(Rechenobjekt):
         werte = {}
         for s in self.STEIFIGKEITEN:
             d = self._def(wo + s.kurzname, mit_index(s.kurzname, index), s.einheit,
-                          f"{s.beschreibung}, {name}, {m.name}", 0)
+                          verbunden((s.beschreibung, name, m.name), ", "), 0)
             self.berechnungen.append(Formel(
                 id=d.id, ausgabe=d, funktion=_modul_mal_kennwert,
                 vorlage=rf"@{s.modul} \cdot @{s.kennwert}",
@@ -599,7 +599,7 @@ class Stabwerksrechnung(Rechenobjekt):
             staebe = [stab for stab, (quer, _) in self.paare.items() if quer == q.kennung]
             if not staebe:
                 continue
-            text = keine_hauptachsen(f"Querschnitt «{q.name}»", *(
+            text = keine_hauptachsen(T("Querschnitt «{q.name}»", q=q), *(
                 e.g(f"{k}_{q.kennung}").si for k in ("I_y", "I_z", "I_yz")))
             if text is not None:
                 meldungen.append(Meldung(text, (q.kennung, *staebe), False))

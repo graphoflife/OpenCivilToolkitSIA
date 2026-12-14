@@ -187,9 +187,9 @@ _MODUL = "Kap. 5.3, 8.5; SIA 267:2013, 5.3.2.8"
 #: Die Vorgaben jeder Schicht, je mit ihrer Nummer -- in der Herleitung ein
 #: Kasten je Schicht, in der Maske eine Zeile.
 JE_SCHICHT = (Gruppe(SCHICHT, lambda: (
-    Feld("d", "d", M, "Dicke der #", 2, schritt=0.5),
-    Feld("M_E", "M_E", MN_PRO_M2, "M_E-Wert der #, Erstbelastung", 1, _MODUL),
-    Feld("M_E_strich", "M'_E", MN_PRO_M2, "M_E-Wert der #, Wiederbelastung", 1, _MODUL),
+    Feld("d", "d", M, T("Dicke der #"), 2, schritt=0.5),
+    Feld("M_E", "M_E", MN_PRO_M2, T("M_E-Wert der #, Erstbelastung"), 1, _MODUL),
+    Feld("M_E_strich", "M'_E", MN_PRO_M2, T("M_E-Wert der #, Wiederbelastung"), 1, _MODUL),
 )),)
 
 

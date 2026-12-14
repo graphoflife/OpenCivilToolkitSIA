@@ -120,4 +120,37 @@ SAETZE: Dict[str, str] = {
             "what vibrates with its [Decke:sg]: the [Decke:sg], half the [Wand:pl] above and "
             "below, finishes"),
     "{_was_kurz} von Teil {t.nummer} {wo}": "{_was_kurz} of part {t.nummer} {wo}",
+    (
+        "Je Teil des Kerns am Fuss in {r} – nach seinem Anteil an der Biegesteifigkeit; E_cm und "
+        "η_EI gelten für alle gleich ({NACH_VORGABE})"):
+        (
+            "Per part of the [Kern:sg] at the base in {r} – according to its share of the "
+            "[Biegesteifigkeit:sg]; E_cm and η_EI are the same for all ({NACH_VORGABE})"),
+    (
+        "Kräfte je Geschoss in {r} – V und M: Querkraft und Moment unter dem Geschoss, auf der "
+        "Höhe der Decke darunter"):
+        (
+            "Forces per [Geschoss:sg] in {r} – V and M: [Querkraft:sg] and [Moment:sg] below the "
+            "[Geschoss:sg], at the level of the [Decke:sg] beneath"),
+    (
+        "Stahlbeton nicht duktil: 1.5 mit Betonstahl A, 2.0 mit B oder C (SIA 262:2025, Tab. 14); "
+        "duktil: 3.0 mit B, 4.0 mit C (Tab. 15). Stahlbau: SIA 263:2013, 4.9.1"):
+        (
+            "[Stahlbeton:Sg] non-ductile: 1.5 with [Betonstahl:sg] A, 2.0 with B or C (SIA "
+            "262:2025, Table 14); ductile: 3.0 with B, 4.0 with C (Table 15). Steel construction: "
+            "SIA 263:2013, 4.9.1"),
+    (
+        "Steifigkeit, Widerstand und Masse der Geschosse bleiben nach oben gleich oder nehmen "
+        "allmählich ab, ohne Sprung – Untergeschosse ausgenommen. Nimmt das Gewicht nach oben zu, "
+        "sagt es die Rechnung selbst"):
+        (
+            "[Steifigkeit:Sg], [Widerstand:sg] and mass of the [Geschoss:pl] remain constant "
+            "upwards or decrease gradually, without a jump – basements excepted. If the weight "
+            "increases upwards, the [Berechnung:sg] itself says so"),
+    (
+        "der Grundriss ist kompakt: Einsprünge und Aussparungen messen zusammen höchstens 25 % der"
+        " äusseren Abmessung in ihrer Richtung"):
+        (
+            "the [Grundriss:sg] is compact: setbacks and [Aussparung:pl] together measure at most "
+            "25 % of the outer dimension in their direction"),
 }

@@ -133,4 +133,18 @@ SAETZE: Dict[str, str] = {
     "starr – Punkt K": "rigida – punto K",
     "was darüber hinausgeht und den Boden zum ersten Mal belastet":
         "ciò che va oltre e costituisce un primo [Last:sg] del terreno",
+    "M_E-Wert der #, Erstbelastung": "Valore M_E di #, primo [Last:sg]",
+    "M_E-Wert der #, Wiederbelastung": "Valore M_E di #, ricarico",
+    (
+        "T_Ed > s_u · b · L: die Last ist zu stark geneigt, der Lastneigungsfaktor ist nicht "
+        "bestimmt – kein Grundbruchwiderstand."):
+        (
+            "T_Ed > s_u · b · L: [Last:il] è troppo inclinato, il fattore d’inclinazione "
+            "[Last:del] non è definito – [Widerstand:nessun] [Grundbruch:al]."),
+    (
+        "teilt den Grundbruch- und den Gleitwiderstand; in der Regel 1.0 bis 1.2, 1.0 nur bei "
+        "bewährten, zuverlässigen Verfahren"):
+        (
+            "divide [Widerstand:i] [Grundbruch:al] e [Gleiten:al]; di regola da 1.0 a 1.2, 1.0 "
+            "solo per [Verfahren:pl] collaudati e affidabili"),
 }

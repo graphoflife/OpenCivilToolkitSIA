@@ -296,4 +296,63 @@ SAETZE: Dict[str, str] = {
     "⌀{phi:.0f} statt höchstens ⌀{grenze:.0f}": "⌀{phi:.0f} au lieu de ⌀{grenze:.0f} au plus",
     "Anker|durchstanzen": "goujons",
     "durch verschiedene Dicken": "à travers des épaisseurs différentes",
+    "Breite des Stützstreifens in {k}": "Largeur [Stützstreifen:du] en {k}",
+    "Durchstanzbewehrung an der Stufe von {b.titel}":
+        "[Durchstanzbewehrung:Sg] au ressaut de {b.titel}",
+    (
+        "In {self.stufe.beschriftung} hängt ψ nicht von der Stützenkraft ab, V_Rd,c gilt für jede."
+        " Hier steht, bis zu welcher Stützenkraft V_d es ohne Durchstanzbewehrung geht: V_d − ΔV ="
+        " V_Rd,c."):
+        (
+            "Pour {self.stufe.beschriftung}, ψ ne dépend pas de la force dans [Stütze:le], V_Rd,c "
+            "vaut pour toutes. On indique ici jusqu’à quelle force V_d dans [Stütze:le] on peut se"
+            " passer [Durchstanzbewehrung:de] : V_d − ΔV = V_Rd,c."),
+    "Querkraft an der Stufe von {b.titel}": "[Querkraft:Sg] au ressaut de {b.titel}",
+    "Querkraft im Schnitt {weg.NAME}": "[Querkraft:Sg] dans [Schnitt:le] {weg.NAME}",
+    (
+        "Um den Pilz reicht der Beton allein nicht: dazu kommen {n.stelle.system.regeln.LEISTEN}, "
+        "bündig an den Pilz, mit den Nachweisen der Durchstanzbewehrung (4.3.6.5.1)."):
+        (
+            "Autour de [Stahlpilz:le], [Beton:le] seul ne suffit pas : s’y ajoutent les "
+            "{n.stelle.system.regeln.LEISTEN}, posés contre [Stahlpilz:le], avec [Nachweis:les] "
+            "[Durchstanzbewehrung:de] (4.3.6.5.1)."),
+    (
+        "{b.titel} ist auf der Gegenseite dicker (Figur 24c), reicht aber nicht d_v über die "
+        "Stütze hinaus: innerhalb seiner Stufe ist kein Platz für einen eigenen Schnitt. Der "
+        "Schnitt um die Stütze rechnet schon mit d {jenseits}."):
+        (
+            "{b.titel} a une épaisseur plus grande du côté opposé (figure 24c), mais ne dépasse "
+            "pas [Stütze:le] de d_v : à l’intérieur de son ressaut, il n’y a pas de place pour "
+            "[Schnitt:un] propre. [Schnitt:Le] autour de [Stütze:le] calcule déjà avec d "
+            "{jenseits}."),
+    (
+        "{b.titel} ist zur Stütze hin dicker, wie ein Stützenkopf (Figur 24a): ausserhalb seiner "
+        "Stufe beginnt ein Riss auf der Druckseite {jenseits}. Der Schnitt liegt 0.5·d_v "
+        "ausserhalb des Bereichs, um seine konvexe Hülle, mit d_v der dünneren Platte; es gilt der"
+        " schwächere Schnitt (4.3.6.2.7)."):
+        (
+            "{b.titel} a une épaisseur plus grande vers [Stütze:le], comme un chapiteau (figure "
+            "24a) : à l’extérieur de son ressaut, [Riss:un] s’amorce sur la face comprimée "
+            "{jenseits}. [Schnitt:Le] se trouve à 0.5·d_v à l’extérieur de la zone, autour de son "
+            "enveloppe convexe, avec d_v de [Platte:le] plus mince ; [Schnitt:le] la plus faible "
+            "est déterminante (4.3.6.2.7)."),
+    (
+        "{f.lage.beschriftung} einer {s.plattenart.beschriftung}. Die Querkraft fliesst im Bereich"
+        " der gestützten Fläche auf einen Kegel zu; ohne Durchstanzbewehrung trägt ihn der Beton "
+        "allein. Wie viel, hängt davon ab, wie stark sich die Platte über der Stütze verdreht: je "
+        "grösser die Rotation ψ, desto breiter der kritische Schubriss und desto kleiner k_r."):
+        (
+            "{f.lage.beschriftung}, {s.plattenart.beschriftung}. [Querkraft:Le] converge vers un "
+            "cône dans la région de la surface d’[Auflager:sg] ; sans [Durchstanzbewehrung:sg], "
+            "[Beton:le] le reprend seul. La part reprise dépend de combien [Platte:le] tourne "
+            "au-dessus de [Stütze:le] : plus [Verdrehung:le] ψ est grande, plus [Riss:le] critique"
+            " [Schub:de] est large et plus k_r est petit."),
+    (
+        "ψ rechnet mit d {wo}: mit der kleinsten statischen Höhe dreht sich die Platte am meisten "
+        "– das liegt auf der sicheren Seite. Dasselbe ψ gilt an jedem Schnitt; k_r rechnet je "
+        "Schnitt mit dessen d."):
+        (
+            "ψ est calculé avec d {wo} : avec [statische Höhe:le] la plus petite, [Platte:le] "
+            "tourne le plus – c’est du côté de la sécurité. Le même ψ vaut pour chaque "
+            "[Schnitt:sg] ; k_r est calculé pour chaque [Schnitt:sg] avec son d."),
 }

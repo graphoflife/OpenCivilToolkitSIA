@@ -1,5 +1,5 @@
 ---
-erzeugt: 3bf2aaa1d550
+erzeugt: 3385479fda9a
 art: modul
 tags: [modul]
 ---
@@ -155,11 +155,11 @@ def pruefe(self, e: Eingaben, p: Protokoll)
 
 ## Konstanten
 
-- `EINE_RICHTUNG = 'Eine Blechverbunddecke trägt in Richtung ihrer Rippen (5.4.1.1): nac…` – Was eine Blechverbunddecke traegt – siehe Dateikopf.
-- `OHNE_TORSION = 'Torsion weist das Werkzeug bei der Blechverbunddecke nicht nach: sie…`
+- `EINE_RICHTUNG = T('Eine Blechverbunddecke trägt in Richtung ihrer Rippen (5.4.1.1): n…` – Was eine Blechverbunddecke traegt – siehe Dateikopf.
+- `OHNE_TORSION = T('Torsion weist das Werkzeug bei der Blechverbunddecke nicht nach: s…`
 - `NICHT_GERECHNET = 'Nicht gerechnet: das Durchstanzen unter Einzellasten (27), die Endve…` – Was das Werkzeug an der Decke nicht rechnet.
 - `OHNE_BLECH = 'Bei negativem Moment zählt das Blech nicht, auch gezogen nicht (5.4.…` – Warum bei negativem Moment das Blech fehlt – und was folgt, wo dann nichts Zug traegt.
-- `OHNE_ZUG = 'Nichts trägt hier Zug: der Beton nicht, das Blech zählt bei negative…`
+- `OHNE_ZUG = T('Nichts trägt hier Zug: der Beton nicht, das Blech zählt bei negati…`
 - `GEGENRICHTUNG = 'Bei dieser Normalkraft zeigt selbst das grösste Moment, das die Deck…`
 - `DICKE = 'Das Blech ist gleich dick, seine Fläche gleichmässig über die Abwick…` – Die Dicke des Blechs ([[opencivil.querschnitt.profilblech]]).
 - `TAU_BEMESSUNG = 'τ_cd bleibt ein Bemessungswert, auch wo die Tragsicherheit den Beton…` – (26) mit charakteristischen Werten.

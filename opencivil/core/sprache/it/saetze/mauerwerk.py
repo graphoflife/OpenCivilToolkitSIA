@@ -434,4 +434,78 @@ SAETZE: Dict[str, str] = {
         (
             "[Lagerfuge:I] e [Stossfuge:i] sono completamente riempiti di [Mörtel:sg] – il f_yd "
             "maggiore della tabella 7."),
+    "Bauwerksklasse {klasse}": "[Bauwerksklasse:sg] {klasse}",
+    "Bauwerksklasse {klasse} und Zone {zone}":
+        "[Bauwerksklasse:sg] {klasse} e [Erdbebenzone:sg] {zone}",
+    (
+        "Am Kopf des Pfeilers {pf.name} drücken die Lasten nicht: unbewehrtes Mauerwerk trägt "
+        "keinen Zug (SIA 266:2015, 4.1.2) – nicht erfüllt."):
+        (
+            "In testa [Pfeiler:al] {pf.name} [Last:i] non comprimono: [Mauerwerk:il] non armata "
+            "non porta trazione (SIA 266:2015, 4.1.2) – non soddisfatto."),
+    (
+        "Auf beiden Seiten mindestens 10 mm mineralischer Verputz – er zählt im Brand nur, wo auch"
+        " die Stossfugen vollfugig sind."):
+        (
+            "Almeno 10 mm di [Verputz:sg] minerale su entrambi i lati – in caso di [Brand:sg] "
+            "conta solo dove anche [Stossfuge:i] sono completamente riempiti."),
+    "Breite, von der der Pfeiler Querlast bekommt":
+        "Larghezza di cui [Pfeiler:il] riprende [Querlast:il]",
+    (
+        "Das Gebäude ist regelmässig nach SIA 261, und jede Wand erfüllt Gl. (27) – das Werkzeug "
+        "prüft Gl. (27) an jedem Pfeiler."):
+        (
+            "[Gebäude:Il] è regolare secondo SIA 261 e ogni [Wand:sg] soddisfa l’eq. (27) – lo "
+            "strumento controlla l’eq. (27) su ogni [Pfeiler:sg]."),
+    (
+        "Die Ersatzkraft des Erdbebens quer zur Wand aus ihrem Eigengewicht, nach SIA 261:2020, "
+        "Gl. (49) – in beiden Richtungen."):
+        (
+            "[Ersatzkraft:Il] sismica trasversale [Wand:al] dovuta al suo [Eigengewicht:sg], "
+            "secondo SIA 261:2020, eq. (49) – in entrambe le direzioni."),
+    (
+        "Eine Aussenwand: die Decke liegt nur auf einem Teil ihrer Dicke, etwa hinter einer "
+        "Dämmung am Rand – wie tief, sagt die Einbindetiefe a_D (5.1.3.4)."):
+        (
+            "[Wand:Un] esterna: [Decke:il] poggia solo su una parte del suo spessore, per esempio "
+            "dietro un isolamento [Rand:al] – quanto in profondità, lo dice [Einbindetiefe:il] a_D"
+            " (5.1.3.4)."),
+    (
+        "Mauerwerk mit erhöhtem Verformungsvermögen, durch Versuche nachgewiesen (4.7.2) – das "
+        "prüft das Werkzeug nicht."):
+        (
+            "[Mauerwerk:Sg] con [Verformungsvermögen:sg] maggiore, comprovata da prove (4.7.2) – "
+            "lo strumento non lo controlla."),
+    (
+        "Mit den Bemessungswerten der Lasten, etwa 1.35 · g + 1.5 · q: Normalkraft, Teilflächen, "
+        "Schub, Querlast und Erdbeben."):
+        (
+            "Con [Bemessungswert:i] [Last:dei], ad es. 1.35 · g + 1.5 · q: [Normalkraft:sg], "
+            "superfici parziali, [Schub:sg], [Querlast:sg] e [Erdbeben:sg]."),
+    (
+        "Quasi-ständig, etwa g + 0.3 · q: Rissbreite, Stockwerksverschiebung und Randdehnung nach "
+        "Tabelle 8, dazu die Lasten im Brand."):
+        (
+            "Quasi permanente, ad es. g + 0.3 · q: [Rissbreite:sg], [Verschiebung:sg] di "
+            "interpiano e [Dehnung:sg] [Rand:al] secondo la tabella 8, inoltre [Last:i] in caso di"
+            " [Brand:sg]."),
+    (
+        "Quer zur Wand, positiv zur Seite, von der aus man die Ansicht sieht – etwa wenn die Wand "
+        "nicht mittig auf der Decke darunter steht."):
+        (
+            "Trasversalmente [Wand:al], positivo verso il lato da cui si guarda [Ansicht:il] – ad "
+            "es. quando [Wand:il] non è centrata [Decke:sul] sottostante."),
+    (
+        "Wie hoch eine Lage ist, Stein und Lagerfuge: über sie summiert sich die Dehnung des "
+        "gezogenen Randes zur Rissbreite."):
+        (
+            "Altezza di un corso, [Mauerstein:sg] e [Lagerfuge:sg]: su di esso [Dehnung:il] "
+            "[Rand:del] teso si somma fino a dare [Rissbreite:il]."),
+    (
+        "Über die Dicke liegen mehrere Steine, die sich quer und längs überlappen – alle "
+        "Bemessungswerte der Tabelle 7 mal 0.85."):
+        (
+            "Nello spessore si trovano più [Mauerstein:pl] che si sovrappongono in senso "
+            "trasversale e longitudinale – tutti [Bemessungswert:i] della tabella 7 moltiplicati "
+            "per 0.85."),
 }

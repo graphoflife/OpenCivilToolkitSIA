@@ -63,6 +63,7 @@ import math
 from dataclasses import dataclass, field
 from typing import List, Optional, Sequence, Tuple, Union
 
+from opencivil.core.sprache import T
 from opencivil.material.basis import Baustoffart
 from opencivil.material.betonstahl import duktilitaetsklasse
 from opencivil.querschnitt.biegung import Biegung
@@ -93,8 +94,8 @@ BETA_AB, BETA_BIS, BETA_ENDE = 0.15, 0.4, 0.85
 UEBER_KLASSE_2 = ("Ein Blech liegt über Klasse 2: plastisch darf der Verbundquerschnitt so nicht "
                   "rechnen, und elastisch nach 5.1.2.4 und 5.1.2.5 rechnet ihn das Werkzeug "
                   "noch nicht.")
-UEBER_FIGUR_1 = ("x_p/h liegt über 0.4, wo Figur 1 endet: dort rechnet das Werkzeug den "
-                 "Biegewiderstand nicht (nach Vorgabe, nicht nachgeschlagen).")
+UEBER_FIGUR_1 = (T("x_p/h liegt über 0.4, wo Figur 1 endet: dort rechnet das Werkzeug den "
+                   "Biegewiderstand nicht (nach Vorgabe, nicht nachgeschlagen)."))
 OHNE_TEILZUSTAND = ("Mit nur N · P_Rd im Beton trägt der Baustahl N_Ed nicht: die Normalkraft "
                     "müsste schon am Momentennullpunkt im Beton stecken, und das rechnet das "
                     "Werkzeug nicht (nach Vorgabe, nicht nachgeschlagen).")

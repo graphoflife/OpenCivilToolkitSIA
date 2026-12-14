@@ -106,7 +106,7 @@ class AeussererWiderstand(Achsnachweis):
 
     def __init__(self, pfahl: Pfahl, kombinationen: Sequence[Kombination]) -> None:
         # γ_w ist keine Vorgabe des Pfahls: sie kommt aus seinem Wasser.
-        namen = (pfahl.kurznamen("Äusserer Widerstand") if pfahl.grundlage.aus_versuch else
+        namen = (pfahl.kurznamen(T("Äusserer Widerstand")) if pfahl.grundlage.aus_versuch else
                  pfahl.kurznamen("Pfahl", "Grundwasser", "Äusserer Widerstand", "Fuss", "Schicht")
                  + ["gamma_w"])
         super().__init__(pfahl, kombinationen, basis=f"{pfahl.id}.nachweis.aussen",
@@ -187,9 +187,10 @@ class AeussererWiderstand(Achsnachweis):
         if any(m is Mantel.RECHNEN and not d for m, d in arten):
             p.ansatz(r"q_{s,k} = \alpha \cdot s_{u,k}", titel="Mantelreibung undrainiert",
                      referenz=buch.KAP_MANTEL, name="Mantelreibung undrainiert")
-        p.text(f"Der Mantel reicht vom Kopf in {fest(oben, 2)} m bis zum Fuss in "
-               f"{fest(unten, 2)} m unter Terrain; je Schicht ein Stück, am "
-               f"Grundwasserspiegel geteilt. Über dem Kopf trägt der Boden nur als Auflast.")
+        p.text(T("Der Mantel reicht vom Kopf in {fest_oben} m bis zum Fuss in {fest_unten} m "
+                 "unter Terrain; je Schicht ein Stück, am Grundwasserspiegel geteilt. Über dem "
+                 "Kopf trägt der Boden nur als Auflast.",
+                 fest_oben=fest(oben, 2), fest_unten=fest(unten, 2)))
         zeilen: List[List[Zelle]] = []
         for s in stuecke:
             stueck = self._stueck(e, s, profil)

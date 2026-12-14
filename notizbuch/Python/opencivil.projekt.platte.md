@@ -1,5 +1,5 @@
 ---
-erzeugt: 011f96fda38e
+erzeugt: 783ab64ec42b
 art: modul
 tags: [modul]
 ---
@@ -212,7 +212,7 @@ gezeichneten Querschnitt gleich angibt, steht in der Grundlage
 - `richtung_lage1: Richtung = Richtung.Y` – Richtung der 1. Lage; die 2. bekommt die Gegenrichtung. Vorgabe y, damit x auf der 2. und 3. Lage liegt – innen. Das ist der unguenstigere Fall und der haeufigere: die Tragrichtung liegt selten zu unterst, weil die Querrichtung darunter durchlaeuft. Wer es anders verlegt, stellt es um.
 - `richtung_lage4: Richtung = Richtung.Y` – Richtung der 4. Lage; die 3. bekommt die Gegenrichtung.
 - `kombinationen: List[KombinationEintrag] = field(default_factory=list)`
-- `tragsicherheit_wahl: RechenwahlEintrag = teil(RechenwahlEintrag, heisst='Tragsicherheit, Rechenwahl')` – Womit die Tragsicherheit rechnet – Vorgabe die Handrechnung mit Bemessungswerten. Die Querkraft und das sproede Versagen lesen ihren Momentenwiderstand aus derselben Linie.
+- `tragsicherheit_wahl: RechenwahlEintrag = teil(RechenwahlEintrag, heisst=T('Tragsicherheit, Rechenwahl'))` – Womit die Tragsicherheit rechnet – Vorgabe die Handrechnung mit Bemessungswerten. Die Querkraft und das sproede Versagen lesen ihren Momentenwiderstand aus derselben Linie.
 
 #### QuerschnittEintrag.richtung_von
 

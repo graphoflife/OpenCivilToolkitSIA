@@ -191,16 +191,16 @@ class Regelmaessigkeit:
 REGELMAESSIG = (
     Regelmaessigkeit("grundriss_regelmaessig", T("Grundriss regelmässig"), "16.5.1.3", (
         T("Steifigkeit und Masse sind in zwei rechtwinkligen Richtungen etwa symmetrisch verteilt"),
-        "der Grundriss ist kompakt: Einsprünge und Aussparungen messen zusammen höchstens 25 % "
-        "der äusseren Abmessung in ihrer Richtung",
+        T("der Grundriss ist kompakt: Einsprünge und Aussparungen messen zusammen höchstens 25 % "
+          "der äusseren Abmessung in ihrer Richtung"),
         T("die Decken sind in ihrer Ebene viel steifer als Wände und Stützen waagrecht"),
     )),
     Regelmaessigkeit("aufriss_regelmaessig", T("Aufriss regelmässig"), "16.5.1.4", (
         T("jede Wand, jeder Kern und Rahmen, der waagrechte Kräfte trägt, läuft ohne Unterbruch "
           "vom Fundament bis oben"),
-        "Steifigkeit, Widerstand und Masse der Geschosse bleiben nach oben gleich oder nehmen "
-        "allmählich ab, ohne Sprung – Untergeschosse ausgenommen. Nimmt das Gewicht nach oben "
-        "zu, sagt es die Rechnung selbst",
+        T("Steifigkeit, Widerstand und Masse der Geschosse bleiben nach oben gleich oder nehmen "
+          "allmählich ab, ohne Sprung – Untergeschosse ausgenommen. Nimmt das Gewicht nach oben "
+          "zu, sagt es die Rechnung selbst"),
     )),
 )
 
@@ -210,9 +210,8 @@ REGELMAESSIG = (
 # ===========================================================================
 
 #: Was ueber dem Verhaltensbeiwert steht -- die Werte der Normen, in eigenen Worten.
-_Q_HINWEIS = ("Stahlbeton nicht duktil: 1.5 mit Betonstahl A, 2.0 mit B oder C "
-              "(SIA 262:2025, Tab. 14); duktil: 3.0 mit B, 4.0 mit C (Tab. 15). "
-              "Stahlbau: SIA 263:2013, 4.9.1")
+_Q_HINWEIS = (T("Stahlbeton nicht duktil: 1.5 mit Betonstahl A, 2.0 mit B oder C (SIA 262:2025, "
+                "Tab. 14); duktil: 3.0 mit B, 4.0 mit C (Tab. 15). Stahlbau: SIA 263:2013, 4.9.1"))
 
 #: Die Vorgaben des Gebaeudes, je Kasten der Herleitung und Karte der Maske
 #: (:mod:`opencivil.core.vorgaben`).
@@ -744,8 +743,8 @@ class Lauf:
                      Mathe(fest(kraefte[i - 1] / 1e3, 1)), Mathe(fest(V[i - 1] / 1e3, 1)),
                      Mathe(fest(M_unter[i - 1] / 1e3, 0))]
                     for i, g in enumerate(self.gebaeude.geschosse, start=1)],
-            titel=f"Kräfte je Geschoss in {r} – V und M: Querkraft und Moment unter dem "
-                  f"Geschoss, auf der Höhe der Decke darunter",
+            titel=T("Kräfte je Geschoss in {r} – V und M: Querkraft und Moment unter dem "
+                    "Geschoss, auf der Höhe der Decke darunter", r=r),
             ausrichtung="lrrrrrr")
         # Am Fuss ist das Moment unter dem untersten Geschoss das Kippmoment.
         M_0 = werte.wert(f"M_0_{r}", f"M_{{0,{r}}}", Groesse.aus_si(M_unter[0], KNM), 0,
@@ -777,8 +776,9 @@ class Lauf:
                       Mathe(r"M\ [\mathrm{kNm}]")],
                 zeilen=[[str(a.nummer), Mathe(fest(a.I, 4)), Mathe(fest(a.anteil, 3)),
                          Mathe(fest(a.V / 1e3, 1)), Mathe(fest(a.M / 1e3, 0))] for a in anteile],
-                titel=f"Je Teil des Kerns am Fuss in {r} – nach seinem Anteil an der "
-                      f"Biegesteifigkeit; E_cm und η_EI gelten für alle gleich ({NACH_VORGABE})",
+                titel=T("Je Teil des Kerns am Fuss in {r} – nach seinem Anteil an der "
+                        "Biegesteifigkeit; E_cm und η_EI gelten für alle gleich ({NACH_VORGABE})",
+                        r=r, NACH_VORGABE=NACH_VORGABE),
                 ausrichtung="lrrrr")
         return anteile
 

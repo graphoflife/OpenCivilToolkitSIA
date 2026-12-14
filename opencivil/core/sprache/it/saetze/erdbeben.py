@@ -120,4 +120,37 @@ SAETZE: Dict[str, str] = {
             "ciò che vibra con il proprio [Decke:sg]: [Decke:il], metà [Wand:dei] sopra e sotto, "
             "finiture"),
     "{_was_kurz} von Teil {t.nummer} {wo}": "{_was_kurz} della parte {t.nummer} {wo}",
+    (
+        "Je Teil des Kerns am Fuss in {r} – nach seinem Anteil an der Biegesteifigkeit; E_cm und "
+        "η_EI gelten für alle gleich ({NACH_VORGABE})"):
+        (
+            "Per ogni parte [Kern:del] alla base in {r} – secondo la sua quota "
+            "[Biegesteifigkeit:del]; E_cm e η_EI valgono uguali per tutte ({NACH_VORGABE})"),
+    (
+        "Kräfte je Geschoss in {r} – V und M: Querkraft und Moment unter dem Geschoss, auf der "
+        "Höhe der Decke darunter"):
+        (
+            "Forze per [Geschoss:sg] in {r} – V e M: [Querkraft:sg] e [Moment:sg] sotto "
+            "[Geschoss:il], alla quota [Decke:del] sottostante"),
+    (
+        "Stahlbeton nicht duktil: 1.5 mit Betonstahl A, 2.0 mit B oder C (SIA 262:2025, Tab. 14); "
+        "duktil: 3.0 mit B, 4.0 mit C (Tab. 15). Stahlbau: SIA 263:2013, 4.9.1"):
+        (
+            "[Stahlbeton:Sg] non duttile: 1.5 con [Betonstahl:sg] A, 2.0 con B o C (SIA 262:2025, "
+            "tab. 14); duttile: 3.0 con B, 4.0 con C (tab. 15). Costruzioni in acciaio: SIA "
+            "263:2013, 4.9.1"),
+    (
+        "Steifigkeit, Widerstand und Masse der Geschosse bleiben nach oben gleich oder nehmen "
+        "allmählich ab, ohne Sprung – Untergeschosse ausgenommen. Nimmt das Gewicht nach oben zu, "
+        "sagt es die Rechnung selbst"):
+        (
+            "[Steifigkeit:Sg], [Widerstand:sg] e massa [Geschoss:dei] restano costanti verso "
+            "l’alto o diminuiscono gradualmente, senza salti – esclusi i [Geschoss:pl] interrati. "
+            "Se il peso aumenta verso l’alto, lo segnala [Berechnung:il] stesso"),
+    (
+        "der Grundriss ist kompakt: Einsprünge und Aussparungen messen zusammen höchstens 25 % der"
+        " äusseren Abmessung in ihrer Richtung"):
+        (
+            "[Grundriss:il] è compatta: rientranze e [Aussparung:pl] misurano insieme al massimo "
+            "il 25 % della dimensione esterna nella loro direzione"),
 }

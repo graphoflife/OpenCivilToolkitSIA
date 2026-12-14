@@ -288,15 +288,15 @@ EBENE = Art(
     linienlager=(("quer", "quer_z"), (T("längs"), "laengs")),
     saetze=Saetze(
         annahme=(
-            "Steifigkeit: E_cm des Betons, E_a des Baustahls oder das E eines eigenen "
-            "Materials; bei einem "
-            "Querschnitt aus Platte oder Querschnittsanalyse wahlweise sein E_eq bei N und M, "
-            "eine Sekantensteifigkeit (SIA 262:2025, 4.1.4.1.2). Gerechnet am ungerissenen "
-            "Querschnitt, wie die Norm es für die Analyse in der Regel vorsieht (4.1.4.1.3), "
-            "aber ohne die Bewehrung und ohne Schubverformung. Gleichgewicht am unverformten "
-            "System (Theorie 1. Ordnung): das gilt, solange die Wirkungen 2. Ordnung klein "
-            "bleiben (4.1.3.2.2). Schlanke Druckglieder sind nach 4.3.7 nachzuweisen; eine "
-            "Schiefstellung nach 4.1.3.2.3, (17) lässt sich als waagrechte Last ansetzen."),
+            T("Steifigkeit: E_cm des Betons, E_a des Baustahls oder das E eines eigenen "
+              "Materials; bei einem Querschnitt aus Platte oder Querschnittsanalyse wahlweise "
+              "sein E_eq bei N und M, eine Sekantensteifigkeit (SIA 262:2025, 4.1.4.1.2). "
+              "Gerechnet am ungerissenen Querschnitt, wie die Norm es für die Analyse in der "
+              "Regel vorsieht (4.1.4.1.3), aber ohne die Bewehrung und ohne Schubverformung. "
+              "Gleichgewicht am unverformten System (Theorie 1. Ordnung): das gilt, solange die "
+              "Wirkungen 2. Ordnung klein bleiben (4.1.3.2.2). Schlanke Druckglieder sind nach "
+              "4.3.7 nachzuweisen; eine Schiefstellung nach 4.1.3.2.3, (17) lässt sich als "
+              "waagrechte Last ansetzen.")),
         durchbiegung=(
             "Die Durchbiegung w misst jeder Stab gegen die Gerade zwischen seinen Enden. "
             "Die Norm misst gegenüber den Auflagern (SIA 262:2025, 4.4.3.1.1), beim "

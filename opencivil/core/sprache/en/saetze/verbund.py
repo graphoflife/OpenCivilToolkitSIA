@@ -39,4 +39,39 @@ SAETZE: Dict[str, str] = {
         (
             "λ̄_{k.achse} = {k.lam:.2f} exceeds {LAMBDA_BIS:g}: the simplified [Verfahren:sg] of "
             "the [Norm:sg] ends there (5.3.2.1), and the tool does not calculate any other."),
+    (
+        "Je Lastfall tragen die Dübel bis zum Momentennullpunkt N · P_Rd: das Werkzeug prüft den "
+        "Verdübelungsgrad (29) und rechnet, wo die Dübel nicht reichen, mit Teilverdübelung "
+        "(6.1.1.6)."):
+        (
+            "For each [Lastfall:sg], the [Dübel:pl] up to the point of zero [Moment:sg] carry N · "
+            "P_Rd: the tool checks the degree of [Verdübelung:sg] (29) and, where the [Dübel:pl] "
+            "are insufficient, calculates with partial [Verdübelung:sg] (6.1.1.6)."),
+    (
+        "Stahl und Beton tragen zusammen, ohne Schlupf, wie 5.1.2.1 es annimmt – ob Dübel dafür "
+        "reichen, prüft das Werkzeug nicht."):
+        (
+            "Steel and [Beton:sg] act together, without slip, as 5.1.2.1 assumes – the tool does "
+            "not check whether the [Dübel:pl] are sufficient for this."),
+    (
+        "Tabelle 7 kennt diesen Querschnitt nicht. Als Verbundstütze rechnet das Werkzeug ein "
+        "einziges I-Profil oder Rohr aus der Profiltabelle: ganz einbetoniert, nur zwischen den "
+        "Flanschen betoniert oder als Rohr mit Beton gefüllt, ohne Beton daneben."):
+        (
+            "Table 7 does not cover this [Querschnitt:sg]. As a [Verbundstütze:sg], the tool "
+            "calculates a single I-[Profil:sg] or [Rohr:sg] from the [Profil:sg] table: fully "
+            "encased, concreted only between the [Flansch:pl] or as a [Rohr:sg] filled with "
+            "[Beton:sg], without [Beton:sg] alongside."),
+    (
+        "x_p/h liegt über 0.4, wo Figur 1 endet: dort rechnet das Werkzeug den Biegewiderstand "
+        "nicht (nach Vorgabe, nicht nachgeschlagen)."):
+        (
+            "x_p/h exceeds 0.4, where Figure 1 ends: there the tool does not calculate the "
+            "[Biegewiderstand:sg] (by default, not looked up)."),
+    (
+        "{zeichen} = {wert:.1f} über {grenze:.1f} nach Tabelle 6: das lokale Beulen rechnet das "
+        "Werkzeug bei Verbundstützen nicht (5.3.1.6)."):
+        (
+            "{zeichen} = {wert:.1f} above {grenze:.1f} according to Table 6: the tool does not "
+            "calculate local [Beulen:sg] for [Verbundstütze:pl] (5.3.1.6)."),
 }

@@ -549,8 +549,8 @@ def _duktilitaetsbefund(projekt, kennung: str,
     bewertung = bewerte(probe)
     if bewertung.erfuellt():
         return "Duktilität erfüllt.", True
-    return (f"Duktilität nicht erfüllt: «{bewertung.nachweis}» bei "
-            f"{bewertung.grad:.2f} → dickere Platte; gesucht ohne Duktilität.", False)
+    return (T("Duktilität nicht erfüllt: «{bewertung.nachweis}» bei {bewertung.grad:.2f} → "
+              "dickere Platte; gesucht ohne Duktilität.", bewertung=bewertung), False)
 
 
 def _absteigen(projekt, posten, stand, setzen,

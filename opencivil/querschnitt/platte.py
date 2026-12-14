@@ -84,7 +84,7 @@ class Richtung(Wahl):
 
     @property
     def beschriftung(self) -> str:
-        return "x-Richtung" if self is Richtung.X else "y-Richtung"
+        return T("x-Richtung") if self is Richtung.X else T("y-Richtung")
 
     @property
     def breite(self) -> str:
@@ -373,14 +373,15 @@ class Plattenquerschnitt(Rechenobjekt):
     def __post_init__(self) -> None:
         if len(self.lagen) != LAGENZAHL:
             raise ValueError(
-                f"Querschnitt '{self.name}': es müssen genau {LAGENZAHL} Lagen "
-                f"angegeben werden, erhalten: {len(self.lagen)}."
+                T("Querschnitt '{self.name}': es müssen genau {LAGENZAHL} Lagen angegeben werden,"
+                  " erhalten: {len_self_lagen}.",
+                  self=self, LAGENZAHL=LAGENZAHL, len_self_lagen=len(self.lagen))
             )
         for erwartet, lage in enumerate(self.lagen, start=1):
             if lage.nummer != erwartet:
                 raise ValueError(
-                    f"Querschnitt '{self.name}': die Lagen müssen von 1 bis "
-                    f"{LAGENZAHL} durchnummeriert sein."
+                    T("Querschnitt '{self.name}': die Lagen müssen von 1 bis {LAGENZAHL} "
+                      "durchnummeriert sein.", self=self, LAGENZAHL=LAGENZAHL)
                 )
         # Die Richtungen der Paare (1,2) und (3,4) muessen entgegengesetzt sein.
         for unten, oben in ((0, 1), (3, 2)):
@@ -393,8 +394,8 @@ class Plattenquerschnitt(Rechenobjekt):
                 )
         if not any(l.vorhanden for l in self.lagen):
             raise ValueError(
-                f"Querschnitt '{self.name}': ohne Bewehrung lässt sich kein "
-                f"Widerstand bestimmen."
+                T("Querschnitt '{self.name}': ohne Bewehrung lässt sich kein Widerstand "
+                  "bestimmen.", self=self)
             )
         self.id = self.praefix or f"querschnitt.{kennung_aus(self.name)}"
         self._aufbauen()
@@ -631,7 +632,7 @@ class Plattenquerschnitt(Rechenobjekt):
         ]
         if buegel.ueber_abstand_y:
             d_y = self._def("querkraft.s_y", "s_{V,y}", MM,
-                            "Bügelteilung in y-Richtung", 0)
+                            T("Bügelteilung in y-Richtung"), 0)
             menge_y = buegel.abstand_y
         else:
             d_y = self._def("querkraft.n_y", "n_{V,y}", EINHEITSLOS,

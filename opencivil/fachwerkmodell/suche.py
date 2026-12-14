@@ -59,6 +59,7 @@ from collections import OrderedDict
 from dataclasses import dataclass
 from typing import ClassVar, Dict, List, Optional, Sequence, Tuple
 
+from opencivil.core.sprache import T
 from opencivil.decke import geometrie as geo
 from opencivil.decke.geometrie import Punkt
 from opencivil.fachwerkmodell.grundstruktur import Grundstruktur, grundstruktur
@@ -84,8 +85,8 @@ W_DRUCK = 1.0
 #: Der Schalter des Verfahrens, der Zug nur in waagrechten und senkrechten Stäben
 #: zulässt -- wie er heisst und was er bewirkt (Dateikopf).
 ZUG_ACHSPARALLEL = "Zug nur waagrecht und senkrecht"
-ZUG_ACHSPARALLEL_ERKLAERUNG = ("Geneigte Stäbe tragen nur Druck – den Zug nehmen waagrechte und "
-                               "senkrechte Stäbe auf, wie eine Bewehrung in x und y")
+ZUG_ACHSPARALLEL_ERKLAERUNG = (T("Geneigte Stäbe tragen nur Druck – den Zug nehmen waagrechte und"
+                                 " senkrechte Stäbe auf, wie eine Bewehrung in x und y"))
 
 #: Was vom Gleichgewicht offen bleiben darf, bezogen auf die grösste Last -- nach Vorgabe.
 #: Mit derselben Grenze prüft die Nachrechnung das gefundene Fachwerk.

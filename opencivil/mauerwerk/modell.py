@@ -78,8 +78,9 @@ class Mauerung(Wahl):
     @property
     def erklaerung(self) -> str:
         return {Mauerung.EINSTEIN: T("Die Wand ist so dick, wie ein Stein breit oder lang ist."),
-                Mauerung.VERBAND: "Über die Dicke liegen mehrere Steine, die sich quer und längs "
-                                  "überlappen – alle Bemessungswerte der Tabelle 7 mal 0.85."}[self]
+                Mauerung.VERBAND: T("Über die Dicke liegen mehrere Steine, die sich quer und "
+                                    "längs überlappen – alle Bemessungswerte der Tabelle 7 mal "
+                                    "0.85.")}[self]
 
 
 class Stossfugen(Wahl):
@@ -167,9 +168,9 @@ class Querlastart(Wahl):
     def erklaerung(self) -> str:
         return {Querlastart.VON_HAND: T("Eine Last quer zur Wand, je m² Ansicht, etwa Wind – "
                                         "positiv zur Seite, von der aus man die Ansicht sieht."),
-                Querlastart.ERDBEBEN: "Die Ersatzkraft des Erdbebens quer zur Wand aus ihrem "
-                                      "Eigengewicht, nach SIA 261:2020, Gl. (49) – in beiden "
-                                      "Richtungen."}[self]
+                Querlastart.ERDBEBEN: T("Die Ersatzkraft des Erdbebens quer zur Wand aus ihrem "
+                                        "Eigengewicht, nach SIA 261:2020, Gl. (49) – in beiden "
+                                        "Richtungen.")}[self]
 
 
 class Verhaltensbeiwert(Wahl):
@@ -186,12 +187,12 @@ class Verhaltensbeiwert(Wahl):
     @property
     def erklaerung(self) -> str:
         return {Verhaltensbeiwert.Q_15: T("Im Allgemeinen."),
-                Verhaltensbeiwert.Q_20: "Das Gebäude ist regelmässig nach SIA 261, und jede Wand "
-                                        "erfüllt Gl. (27) – das Werkzeug prüft Gl. (27) an "
-                                        "jedem Pfeiler.",
-                Verhaltensbeiwert.Q_25: "Mauerwerk mit erhöhtem Verformungsvermögen, durch "
-                                        "Versuche nachgewiesen (4.7.2) – das prüft das Werkzeug "
-                                        "nicht."}[self]
+                Verhaltensbeiwert.Q_20: T("Das Gebäude ist regelmässig nach SIA 261, und jede "
+                                          "Wand erfüllt Gl. (27) – das Werkzeug prüft Gl. (27) an"
+                                          " jedem Pfeiler."),
+                Verhaltensbeiwert.Q_25: T("Mauerwerk mit erhöhtem Verformungsvermögen, durch "
+                                          "Versuche nachgewiesen (4.7.2) – das prüft das Werkzeug"
+                                          " nicht.")}[self]
 
 
 class Kombinationsart(Wahl):
@@ -211,12 +212,12 @@ class Kombinationsart(Wahl):
 
     @property
     def erklaerung(self) -> str:
-        return {Kombinationsart.TRAGSICHERHEIT: "Mit den Bemessungswerten der Lasten, etwa "
-                                                "1.35 · g + 1.5 · q: Normalkraft, Teilflächen, "
-                                                "Schub, Querlast und Erdbeben.",
-                Kombinationsart.GEBRAUCH: "Quasi-ständig, etwa g + 0.3 · q: Rissbreite, "
-                                          "Stockwerksverschiebung und Randdehnung nach "
-                                          "Tabelle 8, dazu die Lasten im Brand."}[self]
+        return {Kombinationsart.TRAGSICHERHEIT: T("Mit den Bemessungswerten der Lasten, etwa 1.35"
+                                                  " · g + 1.5 · q: Normalkraft, Teilflächen, "
+                                                  "Schub, Querlast und Erdbeben."),
+                Kombinationsart.GEBRAUCH: T("Quasi-ständig, etwa g + 0.3 · q: Rissbreite, "
+                                            "Stockwerksverschiebung und Randdehnung nach Tabelle "
+                                            "8, dazu die Lasten im Brand.")}[self]
 
 
 class Anforderung(Wahl):
@@ -282,9 +283,9 @@ class Deckenauflager(Wahl):
                                         "einbindet, regelt die Norm nicht."),
                 Deckenauflager.GANZ: T("Eine Aussenwand: eine Decke liegt über ihre ganze Dicke "
                                        "auf, oder es liegt keine auf ihr."),
-                Deckenauflager.TEILWEISE: "Eine Aussenwand: die Decke liegt nur auf einem Teil "
-                                          "ihrer Dicke, etwa hinter einer Dämmung am Rand – wie "
-                                          "tief, sagt die Einbindetiefe a_D (5.1.3.4)."}[self]
+                Deckenauflager.TEILWEISE: T("Eine Aussenwand: die Decke liegt nur auf einem Teil "
+                                            "ihrer Dicke, etwa hinter einer Dämmung am Rand – wie"
+                                            " tief, sagt die Einbindetiefe a_D (5.1.3.4).")}[self]
 
 
 class Feuerwiderstand(Wahl):
@@ -345,9 +346,9 @@ class Verputz(Wahl):
     @property
     def erklaerung(self) -> str:
         return {Verputz.OHNE: T("Die Wand ist nicht verputzt, oder der Verputz zählt nicht."),
-                Verputz.BEIDSEITIG: "Auf beiden Seiten mindestens 10 mm mineralischer Verputz – "
-                                    "er zählt im Brand nur, wo auch die Stossfugen vollfugig "
-                                    "sind."}[self]
+                Verputz.BEIDSEITIG: T("Auf beiden Seiten mindestens 10 mm mineralischer Verputz –"
+                                      " er zählt im Brand nur, wo auch die Stossfugen vollfugig "
+                                      "sind.")}[self]
 
 
 @dataclass(frozen=True)

@@ -546,4 +546,90 @@ SAETZE: Dict[str, str] = {
         (
             "η_i superiore a {ETA_I_REGEL:g} presuppone un controllo affidabile dell’integrità "
             "dell’intero [Pfahl:sg] (SIA 267:2013, 9.5.2.4.9)."),
+    "Adhäsion in der #, als Teil von s_u,k": "Adesione in #, come quota di s_u,k",
+    (
+        "Der Grenzwert gilt, wenn R_a,k sehr zuverlässig bestimmt ist; sonst ist η_a kleiner (SIA "
+        "267:2013, 9.5.2.2.6)."):
+        (
+            "Il valore limite vale se R_a,k è determinato in modo molto affidabile; altrimenti η_a"
+            " è minore (SIA 267:2013, 9.5.2.2.6)."),
+    (
+        "Der Mantel reicht vom Kopf in {fest_oben} m bis zum Fuss in {fest_unten} m unter Terrain;"
+        " je Schicht ein Stück, am Grundwasserspiegel geteilt. Über dem Kopf trägt der Boden nur "
+        "als Auflast."):
+        (
+            "Il fusto va dalla testa a {fest_oben} m fino al piede a {fest_unten} m sotto la "
+            "superficie del terreno; un tratto per strato, diviso [Grundwasserspiegel:al]. Sopra "
+            "la testa il terreno agisce solo come [Auflast:sg]."),
+    "Erddruckbeiwert am Mantel in der #": "Coefficiente di [Erddruck:sg] sul fusto in #",
+    (
+        "Erdwiderstand p_E,k: vorne passiv, hinten aktiv, nach Rankine ohne Reibung am Pfahl – "
+        "drainiert mit φ'_k und c'_k ({buch.KAP_ERDDRUCK}), undrainiert mit s_u,k "
+        "({buch.KAP_ERDDRUCK_UNDRAINIERT}) –, beides auf der Breite {knapp_buch_breite_schmal}·D "
+        "({buch.KAP_SCHMAL})"):
+        (
+            "[Erdwiderstand:Sg] p_E,k: passiva davanti, attiva dietro, secondo Rankine senza "
+            "attrito [Pfahl:sul] – drenata con φ'_k e c'_k ({buch.KAP_ERDDRUCK}), non drenata con "
+            "s_u,k ({buch.KAP_ERDDRUCK_UNDRAINIERT}) –, entrambe sulla larghezza "
+            "{knapp_buch_breite_schmal}·D ({buch.KAP_SCHMAL})"),
+    "Kohäsion der #, charakteristisch": "[Kohäsion:Sg] di #, caratteristica",
+    "Mantelreibung in der #, charakteristisch": "[Mantelreibung:Sg] in #, caratteristico",
+    (
+        "Moment am frei drehbaren Kopf, positiv, wenn es dreht wie H_Ed über dem Kopf; am "
+        "eingespannten Kopf ist das Moment Reaktion"):
+        (
+            "[Moment:Sg] alla testa libera di ruotare, positivo se ruota come H_Ed sopra la testa;"
+            " con la testa incastrata [Moment:il] è una reazione"),
+    (
+        "Quer belastet biegt sich der Pfahl: in jeder Tiefe wirken ein Moment und eine Querkraft, "
+        "so wie die Steifigkeit sie gerechnet hat. Der Querschnitt muss beide tragen – das Moment "
+        "zusammen mit der Normalkraft in derselben Tiefe, die Querkraft im Beton mit der Wendel "
+        "oder im Stahl des Tragglieds. Beide Widerstände mindert η_i, wie längs."):
+        (
+            "Caricato trasversalmente, [Pfahl:il] si flette: a ogni profondità agiscono "
+            "[Moment:un] e [Querkraft:un], come li ha calcolati [Steifigkeit:il]. [Querschnitt:Il]"
+            " deve portare entrambi – [Moment:il] insieme [Normalkraft:al] alla stessa profondità,"
+            " [Querkraft:il] [Beton:nel] con la spirale o nell’acciaio dell’elemento portante. η_i"
+            " riduce entrambe [Widerstand:i], come in direzione longitudinale."),
+    "Reibungswinkel Pfahl–Boden in der #, als Teil von φ'_k":
+        "Attrito [Pfahl:sg]–terreno in #, come quota di φ'_k",
+    "Reibungswinkel der #, charakteristisch": "[Reibungswinkel:Sg] di #, caratteristico",
+    "Setzung des Kopfs unter 1 MN {was}": "[Setzung:Sg] della testa sotto 1 MN {was}",
+    "Undrainierte Scherfestigkeit der #, charakteristisch":
+        "[Scherfestigkeit:Sg] non drenata di #, caratteristica",
+    "Verformungsmodul der #, charakteristisch": "Modulo di [Verformung:sg] di #, caratteristico",
+    (
+        "Widerstand quer: der kleinste Bruch – der ganze Pfahl gedreht oder verschoben, oder ein "
+        "Gelenk, wo das Moment den Biegewiderstand erreicht (SIA 267:2013, 9.4.4.2.2); der "
+        "Biegewiderstand mit f_ck und f_yk, mal η_i"):
+        (
+            "[Widerstand:Sg] trasversale: [Bruch:il] minima – [Pfahl:il] intero ruotato o "
+            "traslato, oppure [Gelenk:un] dove [Moment:il] raggiunge [Biegewiderstand:il] (SIA "
+            "267:2013, 9.4.4.2.2); [Biegewiderstand:il] con f_ck e f_yk, moltiplicata per η_i"),
+    (
+        "beim Bohrpfahl verrohrt aussen an der Verrohrung, unverrohrt der des Bohrwerkzeugs (SIA "
+        "267:2013, 9.5.2.4.7); beim Mikropfahl der des Verpresskörpers"):
+        (
+            "per [Bohrpfahl:un], con camicia: all’esterno della camicia; senza camicia: quello "
+            "dell’utensile di perforazione (SIA 267:2013, 9.5.2.4.7); per [Mikropfahl:un], quello "
+            "del bulbo di iniezione"),
+    (
+        "bis in diese Tiefe unter Terrain wächst die Bettung quer linear von null an – die Norm "
+        "verlangt nur, sie nahe der Oberfläche abzumindern (SIA 267:2013, 9.5.4.5)"):
+        (
+            "fino a questa profondità sotto la superficie del terreno [Bettung:il] trasversale "
+            "cresce linearmente da zero – [Norm:il] richiede solo di ridurla vicino alla "
+            "superficie (SIA 267:2013, 9.5.4.5)"),
+    (
+        "mindestens 60 mm verrohrt, 60 mm unverrohrt in Fels oder hartem Boden, 75 mm unverrohrt "
+        "in weichem Boden (SIA 267:2013, 9.6.3.2.6)"):
+        (
+            "almeno 60 mm con camicia, 60 mm senza camicia in roccia o terreno duro, 75 mm senza "
+            "camicia in terreno tenero (SIA 267:2013, 9.6.3.2.6)"),
+    (
+        "q_s,k, etwa aus dem geotechnischen Bericht; eine Schicht, die nicht trägt, mit null – sie"
+        " hat dann auch längs keine Feder"):
+        (
+            "q_s,k, ad esempio [Bericht:dal] geotecnica; uno strato che non porta, con zero – "
+            "allora non ha nemmeno una molla in direzione longitudinale"),
 }

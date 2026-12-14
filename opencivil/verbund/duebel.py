@@ -112,12 +112,12 @@ class Verduebelung(Wahl):
     def erklaerung(self) -> str:
         return {
             Verduebelung.VOLL:
-                "Stahl und Beton tragen zusammen, ohne Schlupf, wie 5.1.2.1 es annimmt – "
-                "ob Dübel dafür reichen, prüft das Werkzeug nicht.",
+                T("Stahl und Beton tragen zusammen, ohne Schlupf, wie 5.1.2.1 es annimmt – ob "
+                  "Dübel dafür reichen, prüft das Werkzeug nicht."),
             Verduebelung.KOPFBOLZEN:
-                "Je Lastfall tragen die Dübel bis zum Momentennullpunkt N · P_Rd: das Werkzeug "
-                "prüft den Verdübelungsgrad (29) und rechnet, wo die Dübel nicht reichen, mit "
-                "Teilverdübelung (6.1.1.6).",
+                T("Je Lastfall tragen die Dübel bis zum Momentennullpunkt N · P_Rd: das Werkzeug "
+                  "prüft den Verdübelungsgrad (29) und rechnet, wo die Dübel nicht reichen, mit "
+                  "Teilverdübelung (6.1.1.6)."),
         }[self]
 
 

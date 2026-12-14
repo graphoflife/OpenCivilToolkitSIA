@@ -221,9 +221,8 @@ class Duktilitaet(Lagennachweis):
         unbekannt = [n for n in gewaehlt
                      if not any(l.nummer == n for l in querschnitt.lagen)]
         if unbekannt:
-            raise ValueError(
-                f"Querschnitt '{querschnitt.name}': die Lagen "
-                f"{', '.join(str(n) for n in unbekannt)} gibt es nicht.")
+            raise ValueError(T("Querschnitt '{name}': die Lagen {lagen} gibt es nicht.",
+                               name=querschnitt.name, lagen=", ".join(str(n) for n in unbekannt)))
 
         basis = f"{querschnitt.id}.nachweis.duktilitaet"
         lagen_ = [l for l in querschnitt.lagen if l.nummer in gewaehlt]

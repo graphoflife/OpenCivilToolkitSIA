@@ -603,7 +603,8 @@ class MitStaeben:
                                    name=name, art=art, **{quelle.feld: kennung_von(bezug)})
         if E_eq is not None:
             eintrag.e_modul = "e_eq"
-            eintrag.eq = ModulEintrag.aus_dict(dict(E_eq), f"Querschnitt '{name}', E_eq")
+            eintrag.eq = ModulEintrag.aus_dict(dict(E_eq), T("Querschnitt '{name}', E_eq",
+                                                             name=name))
         self.querschnitte.append(eintrag)
         return eintrag
 

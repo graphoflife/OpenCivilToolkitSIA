@@ -216,13 +216,13 @@ class Stellenherleitung(Prozedur):
             p.text(" ".join(["Aus dem Balkensystem kommt kein Lastfall.", *self.hinweise]))
             return Ausfuehrung({})
         regel = ", ".join(grund(g, a) for g, a in KRITERIEN)
-        p.text(f"Aus dem Balkensystem «{self.system}»: {self.wahl}, "
-               f"{aufgezaehlt(self.staebe)}. Je Kombination über diese Stäbe zusammen die "
-               f"Stellen mit {regel} – was überall null ist, gibt keine –, je mit den übrigen "
-               f"Schnittgrössen an derselben Stelle. Jede ist ein Lastfall der Nachweise. Wo "
-               f"etwas springt, sagt ihr Name die Seite – links zum Anfang des Stabs hin, rechts "
-               f"zu seinem Ende –, und hat eine Grösse dort ihren Extremwert auf beiden Seiten, "
-               f"zählen beide.")
+        p.text(T("Aus dem Balkensystem «{self.system}»: {self.wahl}, {aufgezaehlt_self_staebe}. "
+                 "Je Kombination über diese Stäbe zusammen die Stellen mit {regel} – was überall "
+                 "null ist, gibt keine –, je mit den übrigen Schnittgrössen an derselben Stelle. "
+                 "Jede ist ein Lastfall der Nachweise. Wo etwas springt, sagt ihr Name die Seite "
+                 "– links zum Anfang des Stabs hin, rechts zu seinem Ende –, und hat eine Grösse "
+                 "dort ihren Extremwert auf beiden Seiten, zählen beide.",
+                 self=self, aufgezaehlt_self_staebe=aufgezaehlt(self.staebe), regel=regel))
         for satz in self.hinweise:
             p.hinweis(satz)
         p.annahme(T("Die Achse des Stabs liegt im Schwerpunkt des Querschnitts, y_S = "

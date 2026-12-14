@@ -825,7 +825,7 @@ class Querschnittsangaben(BauteilEintrag):
     """
 
     knicken_wahl_verformung: KnickVerformungswahl = teil(
-        KnickVerformungswahl, heisst="Knicken, Verformung (e_2d)")
+        KnickVerformungswahl, heisst=T("Knicken, Verformung (e_2d)"))
     """
     Womit die Ausmitte e_2d gerechnet wird -- immer praezise ohne
     Vereinfachung (:data:`~opencivil.nachweis.rechenwahl.VERFORMUNGSARTEN`),
@@ -833,7 +833,7 @@ class Querschnittsangaben(BauteilEintrag):
     """
 
     knicken_wahl_widerstand: KnickWiderstandswahl = teil(
-        KnickWiderstandswahl, heisst="Knicken, Widerstand (N_Rd)")
+        KnickWiderstandswahl, heisst=T("Knicken, Widerstand (N_Rd)"))
     """
     Womit N_Rd(M_Ed = N_Ed·e_tot) gerechnet wird -- Vorgabe die
     0.85·x-Vereinfachung, ohne Handrechnung. Mit derselben Wahl wie die

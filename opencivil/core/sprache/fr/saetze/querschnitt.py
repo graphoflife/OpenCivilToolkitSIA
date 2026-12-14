@@ -184,4 +184,52 @@ SAETZE: Dict[str, str] = {
     "Überdeckung": "[Betonüberdeckung:Sg]",
     "β_p > 0: die lotrechte Kraft des Glieds wirkt wie ein positives V_z.":
         "β_p > 0 : la force verticale [Spannglied:du] agit comme un V_z positif.",
+    "Gemeinsamer Schwerpunkt der Lage": "[Schwerpunkt:Sg] commun de la nappe",
+    "Querschnitt '{self.name}': die Lagen müssen von 1 bis {LAGENZAHL} durchnummeriert sein.":
+        (
+            "[Querschnitt:Sg] « {self.name} » : les nappes doivent être numérotées sans "
+            "interruption de 1 à {LAGENZAHL}."),
+    (
+        "Querschnitt '{self.name}': es müssen genau {LAGENZAHL} Lagen angegeben werden, erhalten: "
+        "{len_self_lagen}."):
+        (
+            "[Querschnitt:Sg] « {self.name} » : exactement {LAGENZAHL} nappes doivent être "
+            "indiquées, reçu : {len_self_lagen}."),
+    "Querschnitt '{self.name}': ohne Bewehrung lässt sich kein Widerstand bestimmen.":
+        (
+            "[Querschnitt:Sg] « {self.name} » : sans [Bewehrung:sg], [Widerstand:aucun] ne peut "
+            "être déterminée."),
+    "charakteristisch": "caractéristique",
+    (
+        "der Teil auf der Seite des Pfeils hängt noch ausserhalb der Strecke am Rest – sie muss "
+        "ganz durch den Querschnitt gehen"):
+        (
+            "la partie du côté indiqué par la pointe reste reliée au reste au-delà du segment – "
+            "celui-ci doit traverser entièrement [Querschnitt:le]"),
+    "x-Richtung": "direction x",
+    "y-Richtung": "direction y",
+    "Bewehrung der Lage": "[Bewehrung:Sg] de la nappe",
+    "Bewehrungsquerschnitt über die Breite b": "[Querschnitt:Sg] [Bewehrung:de] sur la largeur b",
+    "Bügelteilung in y-Richtung": "[Teilung:Sg] [Bügel:des] en direction y",
+    (
+        "Die Vorspannung steht schon als Einwirkung in den Lastfällen, samt dem, was ihre Neigung "
+        "zur Querkraft beiträgt: das Glied trägt nur noch, was über σ_p∞ hinausgeht "
+        "({REFERENZ_EINWIRKUNG})."):
+        (
+            "[Vorspannung:Le] figure déjà comme [Einwirkung:un] dans [Lastfall:les], y compris ce "
+            "que son inclinaison apporte [Querkraft:au] : [Spannglied:le] ne reprend plus que ce "
+            "qui dépasse σ_p∞ ({REFERENZ_EINWIRKUNG})."),
+    (
+        "Die Vorspannung zählt zum Widerstand: das Glied trägt schon σ_p∞, bevor eine Last wirkt –"
+        " die Lastfälle ohne Vorspannung eingeben ({REFERENZ_WIDERSTAND})."):
+        (
+            "[Vorspannung:Le] compte dans [Widerstand:le] : [Spannglied:le] porte déjà σ_p∞ avant "
+            "qu’[Last:un] n’agisse – saisir [Lastfall:les] sans [Vorspannung:sg] "
+            "({REFERENZ_WIDERSTAND})."),
+    (
+        "Drähte, Litzen oder Stäbe, die Tabelle 7 für die Sorte nennt, je mit ihrer Fläche aus der"
+        " Tabelle, und wie viele davon ({TABELLE_7})."):
+        (
+            "Fils, [Litze:pl] ou [Stab:pl] que le tableau 7 indique pour [Sorte:le], chacun avec "
+            "son aire selon le tableau, et leur nombre ({TABELLE_7})."),
 }

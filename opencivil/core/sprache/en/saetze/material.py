@@ -193,4 +193,14 @@ SAETZE: Dict[str, str] = {
     "etwa Anprall, Erdbeben oder dynamische Lasten aus dem Strassenverkehr":
         "e.g. impact, [Erdbeben:pl] or dynamic [Last:pl] from road traffic",
     "für 40 mm < t ≤ 100 mm": "for 40 mm < t ≤ 100 mm",
+    (
+        "Kennwerte nach SIA 269/2:2011, Tabelle 8 – Stahl II a und II b der SIA 162 von 1956 –, "
+        "wenn bekannt ist, wann er hergestellt wurde, die Sorte an ihren Rippen erkannt und der "
+        "Stahl unbeschädigt ist (3.3.1); die Dehnungen der Duktilitätsklasse B nach SIA 262:2025, "
+        "die Dichte nach Vorgabe"):
+        (
+            "[Kennwert:Pl] according to SIA 269/2:2011, Table 8 – steel II a and II b of SIA 162 "
+            "of 1956 –, if it is known when it was produced, the [Sorte:sg] has been identified by"
+            " its [Rippe:pl] and the steel is undamaged (3.3.1); the [Dehnung:pl] of "
+            "[Duktilität:sg] class B according to SIA 262:2025, the density by default"),
 }

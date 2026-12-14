@@ -7,6 +7,18 @@ Wer das Werkzeug bloss benutzen will, liest [README.md](../../README.md).
 
 ---
 
+## 2026-12-14 · Sprachen 7.5: Nachlese im Kern
+
+Der Rundgang auf Französisch zeigte, was der Kern noch deutsch liefert.
+Meist verlor ein Satz seine Vorlage beim Zusammensetzen: `f"{name} –
+{fall}"`, `", ".join(…)`, `str.replace` – das gibt gewöhnlichen Text.
+Jetzt `verbunden(teile, " – ")` und `eingesetzt`; dazu rund 150 Texte, die
+nie eine Vorlage bekommen hatten, weil der Zähler einzelne Wörter vor
+einem `{…}` nicht sah. Am Ausgang stehen statt 3001 noch 2338 Zeilen der
+Oberfläche deutsch, ein guter Teil davon Namen aus den Beispielen (7.8).
+Titel und Sätze der Herleitung (`p.titel`, `p.text`, `titel=`) bleiben
+für Schritt 8.
+
 ## 2026-12-14 · Sprachen 7.6: die Seite übersetzt
 
 Jeder Text der Seite geht über `t()` und ist englisch, französisch und

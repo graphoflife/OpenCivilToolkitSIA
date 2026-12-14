@@ -353,7 +353,7 @@ class QuerschnittEintrag(Querschnittsangaben):
     kombinationen: List[KombinationEintrag] = field(default_factory=list)
 
     tragsicherheit_wahl: RechenwahlEintrag = teil(RechenwahlEintrag,
-                                                  heisst="Tragsicherheit, Rechenwahl")
+                                                  heisst=T("Tragsicherheit, Rechenwahl"))
     """
     Womit die Tragsicherheit rechnet -- Vorgabe die Handrechnung mit
     Bemessungswerten. Die Querkraft und das sproede Versagen lesen ihren

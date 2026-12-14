@@ -286,8 +286,9 @@ class BiegungNormalkraft(Nachweis):
         self.posten = querschnitt.posten_in_richtung(richtung)
         if not self.posten:
             raise ValueError(
-                f"Querschnitt '{querschnitt.name}': in {richtung.beschriftung} liegt "
-                f"keine Bewehrung, ein Nachweis ist dort nicht möglich."
+                T("Querschnitt '{querschnitt.name}': in {richtung.beschriftung} liegt keine "
+                  "Bewehrung, ein Nachweis ist dort nicht möglich.",
+                  querschnitt=querschnitt, richtung=richtung)
             )
         if wahl.art not in RECHENARTEN:
             raise ValueError(

@@ -66,8 +66,8 @@ from opencivil.verbund import duebel as vd
 from opencivil.verbund import widerstand as vw
 
 #: Warum Torsion nicht nachgewiesen wird -- siehe Dateikopf.
-OHNE_TORSION = ("Torsion weist das Werkzeug beim Verbundquerschnitt nicht nach (nach Vorgabe, "
-                "nicht nachgeschlagen).")
+OHNE_TORSION = (T("Torsion weist das Werkzeug beim Verbundquerschnitt nicht nach (nach Vorgabe, "
+                  "nicht nachgeschlagen)."))
 
 #: Wie die Verduebelung in die Lastfaelle eingeht -- ohne Duebel und mit.
 VOLL_ANGENOMMEN = ("Verdübelung voll angenommen, wie 5.1.2.1 es tut: Stahl und Beton tragen "
@@ -80,8 +80,8 @@ MIT_DUEBELN = ("Bis zum Momentennullpunkt tragen die N Dübel eines Lastfalls N 
                "Momentennullpunkt trägt der Beton nichts (nach Vorgabe, nicht nachgeschlagen).")
 
 #: Was einem Lastfall fuer die Verduebelung fehlen kann -- grau.
-OHNE_ANZAHL = ("Für diesen Lastfall fehlt noch die Zahl der Dübel bis zum Momentennullpunkt – "
-               "Biegung und Normalkraft rechnen mit voller Verdübelung.")
+OHNE_ANZAHL = (T("Für diesen Lastfall fehlt noch die Zahl der Dübel bis zum Momentennullpunkt – "
+                 "Biegung und Normalkraft rechnen mit voller Verdübelung."))
 OHNE_L_E = T("Für (29) fehlt diesem Lastfall noch L_e, der Abstand der Momentennullpunkte.")
 OHNE_MOMENT = ("Ohne Moment prüft das Werkzeug die Dübel nicht: (29) gilt dem Längsschub aus "
                "Biegung bis zum Momentennullpunkt (nach Vorgabe, nicht nachgeschlagen).")
@@ -289,7 +289,7 @@ class VerbundBiegungQA(Lastfallnachweis):
         P_Rd = e["P_Rd"]
         N = zwischen.zahl("N", "N", float(anzahl),
                           "Dübel zwischen dem Schnitt und dem Momentennullpunkt", stellen=0)
-        p.wert(N, titel="Dübel bis zum Momentennullpunkt, wie angegeben")
+        p.wert(N, titel=T("Dübel bis zum Momentennullpunkt, wie angegeben"))
         N_f = zwischen.zahl("N_f", "N_f", abs(x.N_c) / P_Rd.groesse.si,
                             "Dübel für volle Verdübelung", stellen=2)
         p.formel(N_f, r"\frac{@N_c}{@P}", {"N_c": N_c, "P": P_Rd},

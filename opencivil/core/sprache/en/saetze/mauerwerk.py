@@ -423,4 +423,76 @@ SAETZE: Dict[str, str] = {
         (
             "[Lagerfuge:Pl] and [Stossfuge:pl] are completely filled with [Mörtel:sg] – the larger"
             " f_yd from Table 7."),
+    "Bauwerksklasse {klasse}": "[Bauwerksklasse:sg] {klasse}",
+    "Bauwerksklasse {klasse} und Zone {zone}":
+        "[Bauwerksklasse:sg] {klasse} and [Erdbebenzone:sg] {zone}",
+    (
+        "Am Kopf des Pfeilers {pf.name} drücken die Lasten nicht: unbewehrtes Mauerwerk trägt "
+        "keinen Zug (SIA 266:2015, 4.1.2) – nicht erfüllt."):
+        (
+            "At the top of the [Pfeiler:sg] {pf.name} the [Last:pl] do not compress: unreinforced "
+            "[Mauerwerk:sg] carries no tension (SIA 266:2015, 4.1.2) – not satisfied."),
+    (
+        "Auf beiden Seiten mindestens 10 mm mineralischer Verputz – er zählt im Brand nur, wo auch"
+        " die Stossfugen vollfugig sind."):
+        (
+            "At least 10 mm of mineral [Verputz:sg] on both sides – in [Brand:sg] it counts only "
+            "where the [Stossfuge:pl] are also fully filled."),
+    "Breite, von der der Pfeiler Querlast bekommt":
+        "Width from which the [Pfeiler:sg] receives [Querlast:sg]",
+    (
+        "Das Gebäude ist regelmässig nach SIA 261, und jede Wand erfüllt Gl. (27) – das Werkzeug "
+        "prüft Gl. (27) an jedem Pfeiler."):
+        (
+            "The [Gebäude:sg] is regular according to SIA 261, and every [Wand:sg] satisfies Eq. "
+            "(27) – the tool checks Eq. (27) at every [Pfeiler:sg]."),
+    (
+        "Die Ersatzkraft des Erdbebens quer zur Wand aus ihrem Eigengewicht, nach SIA 261:2020, "
+        "Gl. (49) – in beiden Richtungen."):
+        (
+            "The seismic [Ersatzkraft:sg] transverse to the [Wand:sg] from its [Eigengewicht:sg], "
+            "according to SIA 261:2020, Eq. (49) – in both directions."),
+    (
+        "Eine Aussenwand: die Decke liegt nur auf einem Teil ihrer Dicke, etwa hinter einer "
+        "Dämmung am Rand – wie tief, sagt die Einbindetiefe a_D (5.1.3.4)."):
+        (
+            "An exterior [Wand:sg]: the [Decke:sg] rests on only part of its thickness, e.g. "
+            "behind insulation at the [Rand:sg] – how deep is given by the [Einbindetiefe:sg] a_D "
+            "(5.1.3.4)."),
+    (
+        "Mauerwerk mit erhöhtem Verformungsvermögen, durch Versuche nachgewiesen (4.7.2) – das "
+        "prüft das Werkzeug nicht."):
+        (
+            "[Mauerwerk:Sg] with increased [Verformungsvermögen:sg], demonstrated by tests (4.7.2)"
+            " – the tool does not check this."),
+    (
+        "Mit den Bemessungswerten der Lasten, etwa 1.35 · g + 1.5 · q: Normalkraft, Teilflächen, "
+        "Schub, Querlast und Erdbeben."):
+        (
+            "With the [Bemessungswert:pl] of the [Last:pl], e.g. 1.35 · g + 1.5 · q: "
+            "[Normalkraft:sg], partial areas, [Schub:sg], [Querlast:sg] and [Erdbeben:sg]."),
+    (
+        "Quasi-ständig, etwa g + 0.3 · q: Rissbreite, Stockwerksverschiebung und Randdehnung nach "
+        "Tabelle 8, dazu die Lasten im Brand."):
+        (
+            "Quasi-permanent, e.g. g + 0.3 · q: [Rissbreite:sg], [Geschoss:sg] drift and [Rand:sg]"
+            " [Dehnung:sg] according to Table 8, plus the [Last:pl] in [Brand:sg]."),
+    (
+        "Quer zur Wand, positiv zur Seite, von der aus man die Ansicht sieht – etwa wenn die Wand "
+        "nicht mittig auf der Decke darunter steht."):
+        (
+            "Transverse to the [Wand:sg], positive towards the side from which the [Ansicht:sg] is"
+            " viewed – e.g. when the [Wand:sg] does not stand centred on the [Decke:sg] below."),
+    (
+        "Wie hoch eine Lage ist, Stein und Lagerfuge: über sie summiert sich die Dehnung des "
+        "gezogenen Randes zur Rissbreite."):
+        (
+            "How high one course is, [Mauerstein:sg] and [Lagerfuge:sg]: over it, the [Dehnung:sg]"
+            " of the tensioned [Rand:sg] adds up to the [Rissbreite:sg]."),
+    (
+        "Über die Dicke liegen mehrere Steine, die sich quer und längs überlappen – alle "
+        "Bemessungswerte der Tabelle 7 mal 0.85."):
+        (
+            "Several [Mauerstein:pl] lie across the thickness, overlapping transversely and "
+            "longitudinally – all [Bemessungswert:pl] of Table 7 times 0.85."),
 }

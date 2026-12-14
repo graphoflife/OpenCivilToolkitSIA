@@ -168,11 +168,10 @@ class KennzahlenQA(Kennzahlprozedur):
     def rechne(self, e: Eingaben, p: Protokoll) -> Dict[str, Groesse]:
         p.titel(T("Kennzahlen"))
         p.erklaerung(
-            "Was der Querschnitt aufnimmt, ohne Bezug auf einen Lastfall: das "
-            "Bewehrungsmass, die Widerstände bei N = 0 und bei reiner "
-            "Normalkraft, die bezogene Druckzonenhöhe und, mit Schubwänden, "
-            "der Widerstand gegen Querkraft und Torsion je allein. Gerechnet "
-            "wird mit der Rechenwahl der Tragsicherheit.")
+            T("Was der Querschnitt aufnimmt, ohne Bezug auf einen Lastfall: das Bewehrungsmass, "
+              "die Widerstände bei N = 0 und bei reiner Normalkraft, die bezogene Druckzonenhöhe "
+              "und, mit Schubwänden, der Widerstand gegen Querkraft und Torsion je allein. "
+              "Gerechnet wird mit der Rechenwahl der Tragsicherheit."))
         werte = Zwischenwerte(self.id)
         ergebnis: Dict[str, Groesse] = {}
         self._bewehrungsmass(e, p, ergebnis)
@@ -189,7 +188,7 @@ class KennzahlenQA(Kennzahlprozedur):
         p.formel(self._belegen(ergebnis, "bewehrungsmass", mass),
                  rf"\frac{{@A_s \cdot {STAHLDICHTE:g}\,\mathrm{{kg}}/\mathrm{{m}}^{{3}}}}{{@A}}",
                  {"A_s": e["A_s"], "A": e["A"]},
-                 titel="Bewehrungsmass je Kubikmeter Beton, ohne Bügel",
+                 titel=T("Bewehrungsmass je Kubikmeter Beton, ohne Bügel"),
                  name="Bewehrungsmass des gezeichneten Querschnitts")
 
     def _biegung(self, p: Protokoll, werte: Zwischenwerte, ergebnis: Dict[str, Groesse],

@@ -78,4 +78,50 @@ SAETZE: Dict[str, str] = {
             " [Moment:sg] about the stiffer [Achse:sg] {was} also produces [Krümmung:sg] about the"
             " other one, {anteil} of it. {folge}"),
     "{wort} Seite{wo}": "{wort} side{wo}",
+    (
+        "Aus dem Balkensystem «{self.system}»: {self.wahl}, {aufgezaehlt_self_staebe}. Je "
+        "Kombination über diese Stäbe zusammen die Stellen mit {regel} – was überall null ist, "
+        "gibt keine –, je mit den übrigen Schnittgrössen an derselben Stelle. Jede ist ein "
+        "Lastfall der Nachweise. Wo etwas springt, sagt ihr Name die Seite – links zum Anfang des "
+        "Stabs hin, rechts zu seinem Ende –, und hat eine Grösse dort ihren Extremwert auf beiden "
+        "Seiten, zählen beide."):
+        (
+            "From the [Balkensystem:sg] “{self.system}”: {self.wahl}, {aufgezaehlt_self_staebe}. "
+            "For each combination, over these [Stab:pl] together, the locations with {regel} – "
+            "what is zero everywhere gives none –, each with the other [Schnittgrösse:pl] at the "
+            "same location. Each one is a [Lastfall:sg] of the [Nachweis:pl]. Where something "
+            "jumps, its name states the side – left towards the start of the [Stab:sg], right "
+            "towards its end –, and if a quantity has its extreme value there on both sides, both "
+            "count."),
+    (
+        "Das System ist beweglich – die Steifigkeitsmatrix ist singulär und lässt sich nicht "
+        "invertieren. Ohne Widerstand bewegen sich: {liste}. {rat}"):
+        (
+            "The system is a mechanism – the [Steifigkeit:sg] matrix is singular and cannot be "
+            "inverted. Moving without [Widerstand:sg]: {liste}. {rat}"),
+    "Es fehlt ein Lager, ein Stab oder ein Gelenk ist zu viel.":
+        "[Auflager:A] is missing, or there is one [Stab:sg] or [Gelenk:sg] too many.",
+    "Querschnitt «{q.name}»": "[Querschnitt:Sg] “{q.name}”",
+    (
+        "Steifigkeit: E_cm des Betons, E_a des Baustahls oder das E eines eigenen Materials; bei "
+        "einem Querschnitt aus Platte oder Querschnittsanalyse wahlweise sein E_eq bei N und M, "
+        "eine Sekantensteifigkeit (SIA 262:2025, 4.1.4.1.2). Gerechnet am ungerissenen "
+        "Querschnitt, wie die Norm es für die Analyse in der Regel vorsieht (4.1.4.1.3), aber ohne"
+        " die Bewehrung und ohne Schubverformung. Gleichgewicht am unverformten System (Theorie 1."
+        " Ordnung): das gilt, solange die Wirkungen 2. Ordnung klein bleiben (4.1.3.2.2). Schlanke"
+        " Druckglieder sind nach 4.3.7 nachzuweisen; eine Schiefstellung nach 4.1.3.2.3, (17) "
+        "lässt sich als waagrechte Last ansetzen."):
+        (
+            "[Steifigkeit:Sg]: E_cm of the [Beton:sg], E_a of the [Baustahl:sg] or the E of a "
+            "user-defined [Material:sg]; for a [Querschnitt:sg] from [Platte:a] or "
+            "[Querschnittsanalyse:a], optionally its E_eq at N and M, a secant [Steifigkeit:sg] "
+            "(SIA 262:2025, 4.1.4.1.2). Calculated on the uncracked [Querschnitt:sg], as the "
+            "[Norm:sg] generally provides for the analysis (4.1.4.1.3), but without the "
+            "[Bewehrung:sg] and without [Schub:sg] [Verformung:sg]. [Gleichgewicht:Sg] on the "
+            "undeformed system (first-order theory): this holds as long as second-order effects "
+            "remain small (4.1.3.2.2). Slender [Bauteil:pl] in compression are to be verified "
+            "according to 4.3.7; an inclination according to 4.1.3.2.3, (17) can be applied as a "
+            "horizontal [Last:sg]."),
+    "Verformungen und Schnittgrössen sind darum nur genähert.":
+        "[Verformung:Pl] and [Schnittgrösse:pl] are therefore only approximate.",
 }

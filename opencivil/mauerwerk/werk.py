@@ -59,13 +59,13 @@ VORGABEN = (
     Gruppe(T("Ränder"), lambda fuss: (
         Feld("e_u", "e_u", MM, T("Ausmitte der Normalkraft am Fuss"), stellen=0, schritt=5,
              beschriftung=T("Ausmitte am Fuss"),
-             hinweis="Quer zur Wand, positiv zur Seite, von der aus man die Ansicht sieht – "
-                     "etwa wenn die Wand nicht mittig auf der Decke darunter steht."),)
+             hinweis=T("Quer zur Wand, positiv zur Seite, von der aus man die Ansicht sieht – "
+                       "etwa wenn die Wand nicht mittig auf der Decke darunter steht.")),)
            if fuss is Halterung.GELENKIG else (), nach=("fuss",)),
     Gruppe(T("Gebrauch"), lambda: (
         Feld("h_0", "h_0", MM, T("Schichthöhe"), stellen=0, schritt=10,
-             hinweis="Wie hoch eine Lage ist, Stein und Lagerfuge: über sie summiert sich die "
-                     "Dehnung des gezogenen Randes zur Rissbreite."),)),
+             hinweis=T("Wie hoch eine Lage ist, Stein und Lagerfuge: über sie summiert sich die "
+                       "Dehnung des gezogenen Randes zur Rissbreite.")),)),
     Gruppe(T("Konstruktion"), lambda decke, mauerung: (
         *((Feld("a_D", "a_D", MM, T("Einbindetiefe der Decke"), stellen=0, schritt=10,
                 hinweis=T("Wie tief die Decke von innen in die Wand greift.")),)

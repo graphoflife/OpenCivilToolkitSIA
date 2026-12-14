@@ -151,8 +151,9 @@ def erdbebenhinweise(wand: Wand) -> List[Meldung]:
         if s.bauwerksklasse is Bauwerksklasse.III or (
                 s.bauwerksklasse is Bauwerksklasse.II
                 and s.zone in (Erdbebenzone.Z3A, Erdbebenzone.Z3B)):
-            wo = f"Bauwerksklasse {s.bauwerksklasse.value}" + (
-                f" und Zone {s.zone.value}" if s.bauwerksklasse is Bauwerksklasse.II else "")
+            wo = (T("Bauwerksklasse {klasse} und Zone {zone}", klasse=s.bauwerksklasse.value,
+                    zone=s.zone.value) if s.bauwerksklasse is Bauwerksklasse.II
+                  else T("Bauwerksklasse {klasse}", klasse=s.bauwerksklasse.value))
             hinweise.append(Meldung(
                 T("{q.name}: in {wo} braucht das Mauerwerk ein erhöhtes Verformungsvermögen "
                   "({REFERENZ_VERFORMUNG}) – das prüft das Werkzeug nicht.",
@@ -272,7 +273,7 @@ class Querlastnachweis(Wandnachweis):
         t, h, werte = befund.t, befund.wand.flaeche.hoehe, befund.werte
         links, rechts = einzugsbreite(befund, pf)
         b_q = zw.wert("b_q", "b_q", Groesse.aus_si(rechts - links, M), 2,
-                      "Breite, von der der Pfeiler Querlast bekommt")
+                      T("Breite, von der der Pfeiler Querlast bekommt"))
         p.wert(b_q, titel=f"Breite, von der der Pfeiler Querlast bekommt: von "
                           f"{links:.2f} m bis {rechts:.2f} m, bis zur Mitte der Öffnungen neben "
                           f"ihm, am Ende der Wand bis zu diesem")

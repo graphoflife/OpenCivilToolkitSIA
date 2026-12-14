@@ -113,7 +113,8 @@ def protokoll_hoehen(p: Protokoll, werte: Zwischenwerte, e: Eingaben,
     """
     _, z, _ = lage_aus_posten(e, gezogen)
     tiefe = protokoll_schwerpunkt(p, e, werte, gezogen, z, _hoch("z_s", "z_s", zeichen),
-                                  titel=f"Schwerpunkt der gezogenen Bewehrung, Zug {seite}")
+                                  titel=T("Schwerpunkt der gezogenen Bewehrung, Zug {seite}",
+                                          seite=seite))
     hoehe = werte.laenge(*_hoch("d", "d", zeichen), d)
     protokoll_statische_hoehe(p, hoehe, h=e["h"], z=tiefe, seite=seite)
     if d_v is None:
@@ -128,7 +129,7 @@ def protokoll_hoehen(p: Protokoll, werte: Zwischenwerte, e: Eingaben,
         p.formel(wirksam, "@d - @e", {"d": hoehe, "e": einlage},
                  titel="Wirksame Höhe, um die Einlage vermindert", referenz=REFERENZ_EINLAGE)
     else:
-        p.formel(wirksam, "@d", {"d": hoehe}, titel="Wirksame Höhe (Einlage nicht massgebend)",
+        p.formel(wirksam, "@d", {"d": hoehe}, titel=T("Wirksame Höhe (Einlage nicht massgebend)"),
                  referenz=REFERENZ_EINLAGE, name="Wirksame Höhe ohne Abzug")
     return hoehe, wirksam
 
@@ -198,8 +199,8 @@ class Querkraft(Teilnachweis):
         self.posten = querschnitt.posten_in_richtung(richtung)
         if not self.posten:
             raise ValueError(
-                f"Querschnitt '{querschnitt.name}': in {richtung.beschriftung} liegt "
-                f"keine Bewehrung.")
+                T("Querschnitt '{querschnitt.name}': in {richtung.beschriftung} liegt keine "
+                  "Bewehrung.", querschnitt=querschnitt, richtung=richtung))
         self.querschnitt = querschnitt
         self.richtung = richtung
         # Ohne Fall rechnet er still, nur fuer das Bild: die M-V-Kurve und

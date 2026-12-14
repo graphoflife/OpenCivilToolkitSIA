@@ -1,5 +1,5 @@
 ---
-erzeugt: a79064047201
+erzeugt: ed9bd878461a
 art: modul
 tags: [modul]
 ---
@@ -89,6 +89,7 @@ Erdbebens.
 
 - [[opencivil.core.nachweis]]
 - [[opencivil.core.rechenwerk]]
+- [[opencivil.core.sprache]]
 - [[opencivil.core.wahl]]
 - [[opencivil.mauerwerk.brand]]
 - [[opencivil.mauerwerk.modell]]

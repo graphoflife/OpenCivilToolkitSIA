@@ -1,5 +1,5 @@
 ---
-erzeugt: e855afd87a9f
+erzeugt: 70267cfd8ce2
 art: modul
 tags: [modul]
 ---
@@ -145,10 +145,10 @@ Die Querkraft eines Verbundquerschnitts, je Lastfall: wie im Stahl – siehe Dat
 
 ## Konstanten
 
-- `OHNE_TORSION = 'Torsion weist das Werkzeug beim Verbundquerschnitt nicht nach (nach …` – Warum Torsion nicht nachgewiesen wird – siehe Dateikopf.
+- `OHNE_TORSION = T('Torsion weist das Werkzeug beim Verbundquerschnitt nicht nach (nac…` – Warum Torsion nicht nachgewiesen wird – siehe Dateikopf.
 - `VOLL_ANGENOMMEN = 'Verdübelung voll angenommen, wie 5.1.2.1 es tut: Stahl und Beton tra…` – Wie die Verduebelung in die Lastfaelle eingeht – ohne Duebel und mit.
 - `MIT_DUEBELN = 'Bis zum Momentennullpunkt tragen die N Dübel eines Lastfalls N · P_R…`
-- `OHNE_ANZAHL = 'Für diesen Lastfall fehlt noch die Zahl der Dübel bis zum Momentennu…` – Was einem Lastfall fuer die Verduebelung fehlen kann – grau.
+- `OHNE_ANZAHL = T('Für diesen Lastfall fehlt noch die Zahl der Dübel bis zum Momenten…` – Was einem Lastfall fuer die Verduebelung fehlen kann – grau.
 - `OHNE_L_E = T('Für (29) fehlt diesem Lastfall noch L_e, der Abstand der Momentenn…`
 - `OHNE_MOMENT = 'Ohne Moment prüft das Werkzeug die Dübel nicht: (29) gilt dem Längss…`
 - `NEGATIV = 'Im Bereich negativer Momente lässt 6.1.1.6 keine Teilverdübelung zu:…` – Warum volle Verduebelung verlangt ist, wo (29) nicht gilt.

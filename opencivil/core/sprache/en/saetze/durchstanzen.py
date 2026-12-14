@@ -293,4 +293,61 @@ SAETZE: Dict[str, str] = {
     "⌀{phi:.0f} statt höchstens ⌀{grenze:.0f}": "⌀{phi:.0f} instead of at most ⌀{grenze:.0f}",
     "Anker|durchstanzen": "studs",
     "durch verschiedene Dicken": "through different thicknesses",
+    "Breite des Stützstreifens in {k}": "Width of the [Stützstreifen:sg] in {k}",
+    "Durchstanzbewehrung an der Stufe von {b.titel}":
+        "[Durchstanzbewehrung:Sg] at the step of {b.titel}",
+    (
+        "In {self.stufe.beschriftung} hängt ψ nicht von der Stützenkraft ab, V_Rd,c gilt für jede."
+        " Hier steht, bis zu welcher Stützenkraft V_d es ohne Durchstanzbewehrung geht: V_d − ΔV ="
+        " V_Rd,c."):
+        (
+            "For {self.stufe.beschriftung}, ψ does not depend on the [Stütze:sg] force, V_Rd,c "
+            "applies to any. Shown here is the [Stütze:sg] force V_d up to which no "
+            "[Durchstanzbewehrung:sg] is needed: V_d − ΔV = V_Rd,c."),
+    "Querkraft an der Stufe von {b.titel}": "[Querkraft:Sg] at the step of {b.titel}",
+    "Querkraft im Schnitt {weg.NAME}": "[Querkraft:Sg] in [Schnitt:sg] {weg.NAME}",
+    (
+        "Um den Pilz reicht der Beton allein nicht: dazu kommen {n.stelle.system.regeln.LEISTEN}, "
+        "bündig an den Pilz, mit den Nachweisen der Durchstanzbewehrung (4.3.6.5.1)."):
+        (
+            "Around the [Stahlpilz:sg] the [Beton:sg] alone is not sufficient: "
+            "{n.stelle.system.regeln.LEISTEN} are added, flush with the [Stahlpilz:sg], with the "
+            "[Nachweis:pl] of the [Durchstanzbewehrung:sg] (4.3.6.5.1)."),
+    (
+        "{b.titel} ist auf der Gegenseite dicker (Figur 24c), reicht aber nicht d_v über die "
+        "Stütze hinaus: innerhalb seiner Stufe ist kein Platz für einen eigenen Schnitt. Der "
+        "Schnitt um die Stütze rechnet schon mit d {jenseits}."):
+        (
+            "{b.titel} is thicker on the opposite side (Figure 24c) but does not extend d_v beyond"
+            " the [Stütze:sg]: within its step there is no room for a separate [Schnitt:sg]. The "
+            "[Schnitt:sg] around the [Stütze:sg] already uses d {jenseits}."),
+    (
+        "{b.titel} ist zur Stütze hin dicker, wie ein Stützenkopf (Figur 24a): ausserhalb seiner "
+        "Stufe beginnt ein Riss auf der Druckseite {jenseits}. Der Schnitt liegt 0.5·d_v "
+        "ausserhalb des Bereichs, um seine konvexe Hülle, mit d_v der dünneren Platte; es gilt der"
+        " schwächere Schnitt (4.3.6.2.7)."):
+        (
+            "{b.titel} is thicker towards the [Stütze:sg], like a [Stütze:sg] head (Figure 24a): "
+            "outside its step a [Riss:sg] starts on the compression side {jenseits}. The "
+            "[Schnitt:sg] lies 0.5·d_v outside the zone, around its convex hull, with d_v of the "
+            "thinner [Platte:sg]; the weaker [Schnitt:sg] governs (4.3.6.2.7)."),
+    (
+        "{f.lage.beschriftung} einer {s.plattenart.beschriftung}. Die Querkraft fliesst im Bereich"
+        " der gestützten Fläche auf einen Kegel zu; ohne Durchstanzbewehrung trägt ihn der Beton "
+        "allein. Wie viel, hängt davon ab, wie stark sich die Platte über der Stütze verdreht: je "
+        "grösser die Rotation ψ, desto breiter der kritische Schubriss und desto kleiner k_r."):
+        (
+            "{f.lage.beschriftung} of a {s.plattenart.beschriftung}. The [Querkraft:sg] flows "
+            "towards a cone in the region of the supported area; without [Durchstanzbewehrung:sg] "
+            "the [Beton:sg] alone carries it. How much depends on how strongly the [Platte:sg] "
+            "rotates over the [Stütze:sg]: the larger the [Verdrehung:sg] ψ, the wider the "
+            "critical [Schub:sg] [Riss:sg] and the smaller k_r."),
+    (
+        "ψ rechnet mit d {wo}: mit der kleinsten statischen Höhe dreht sich die Platte am meisten "
+        "– das liegt auf der sicheren Seite. Dasselbe ψ gilt an jedem Schnitt; k_r rechnet je "
+        "Schnitt mit dessen d."):
+        (
+            "ψ uses d {wo}: with the smallest [statische Höhe:sg] the [Platte:sg] rotates most – "
+            "this is on the safe side. The same ψ applies at every [Schnitt:sg]; k_r uses the d of"
+            " each [Schnitt:sg]."),
 }

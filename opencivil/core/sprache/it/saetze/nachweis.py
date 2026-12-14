@@ -8,7 +8,6 @@ SAETZE: Dict[str, str] = {
         " [Spannglied:Pl] inclinati: V_p = {befund_glieder_fall_name:.1f} kN.",
     "(25), Querkraft und Torsion zusammen.": "(25), [Querkraft:sg] e [Torsion:sg] combinate.",
     "(26) über die ganze Breite b": "(26) su tutta la larghezza b",
-    ", ohne das Blech.": ", senza [Blech:il].",
     ", volle Verdübelung": ", [Verdübelung:sg] completa",
     "; im Rechteckrohr beide Stege": "; [Rohr:nel] rettangolare entrambe le [Steg:pl]",
     "Abminderung {wo}": "Riduzione {wo}",
@@ -782,4 +781,246 @@ SAETZE: Dict[str, str] = {
         (
             "ψ = {psi:.2f} è inferiore a −0.5, dove (94) termina: η resta al valore per −0.5 – per"
             " impostazione, non verificato [Norm:nel]."),
+    "Trägheitsmoment von {name} um {a}": "[Trägheitsmoment:Sg] di {name} attorno a {a}",
+    "Plastisch, bei N_Ed = {N:.1f} kN, ohne das Blech.":
+        "Plastico, con N_Ed = {N:.1f} kN, senza [Blech:il].",
+    "Plastisch, bei N_Ed = {N:.1f} kN.": "Plastico, con N_Ed = {N:.1f} kN.",
+    "Querschnitt '{name}': die Lagen {lagen} gibt es nicht.":
+        "[Querschnitt:Il] «{name}»: gli [Bewehrungslage:pl] {lagen} non esistono.",
+    "Querschnitt '{name}': {thema} bekommt nur Lagen mit Stahl, die {lagen} Lage hat keinen.":
+        (
+            "[Querschnitt:Il] «{name}»: {thema} prende solo [Bewehrungslage:pl] con acciaio – lo "
+            "[Bewehrungslage:sg] {lagen} non ne ha."),
+    "Beiwert der Gesteinskörnung": "Coefficiente dell’aggregato",
+    "Beiwert für den Querkraftwiderstand": "Coefficiente per [Querkraftwiderstand:il]",
+    "Bewehrungsgehalt der Gegenseite, Zug {seite}":
+        "Percentuale di [Bewehrung:sg] del lato opposto, trazione {seite}",
+    "Bewehrungsgehalt {seite}": "Percentuale di [Bewehrung:sg] {seite}",
+    "Bewehrungsmass je Kubikmeter Beton, ohne Bügel":
+        "Quantità di [Bewehrung:sg] per metro cubo di [Beton:sg], senza [Bügel:pl]",
+    "Biegung im Holz": "[Biegung:Sg] [Holz:nel]",
+    "Biegung, ohne Normalkraft": "[Biegung:Sg], senza [Normalkraft:sg]",
+    (
+        "Die Durchbiegung w ist mit der Steifigkeit E_cm ermittelt: elastisch, am ungerissenen "
+        "Querschnitt. Der Faktor ω_w der gezogenen Seite führt sie auf die gerissene Platte unter "
+        "Dauerlast; die so vergrösserte Durchbiegung hält der Nachweis gegen L/350."):
+        (
+            "[Durchbiegung:Il] w è determinata con [Steifigkeit:il] E_cm: in modo elastico, "
+            "[Querschnitt:sul] non fessurata. Il fattore ω_w del lato teso la riporta [Platte:al] "
+            "fessurata sotto [Last:un] di lunga durata; [Nachweis:il] confronta [Durchbiegung:il] "
+            "così aumentata con L/350."),
+    (
+        "Die Eckpunkte stammen aus der Handrechnung der Tragsicherheit – sie rechnet ebenso, von "
+        "Hand mit Bemessungswerten."):
+        (
+            "I vertici provengono [Handrechnung:dal] per [Tragsicherheit:il] – esso calcola allo "
+            "stesso modo, a mano con [Bemessungswert:i]."),
+    (
+        "Die Lastfälle mit «({anteil:g} %)» im Namen sind die Kombinationen der Tragsicherheit mit"
+        " {anteil:g} % ihrer Schnittgrössen – eine Annahme des Werkzeugs, keine Kombination nach "
+        "SIA 260:2013 (4.4.4.4, (21), (22)). Dort hängt der Anteil von Eigenlast, Nutzlast und "
+        "ihren Beiwerten ψ ab (Anhang A, Tabelle 2): mit γ_G = 1.35 und γ_Q = 1.5 etwa bei Wohnen,"
+        " g = 5 und q = 2 kN/m², 62 % häufig und 57 % quasi-ständig, unter Eigenlast allein 74 %. "
+        "Der Anteil lässt sich je Bauteil ändern; eigene Gebrauchsfälle stehen daneben."):
+        (
+            "I [Lastfall:pl] con «({anteil:g} %)» nel nome sono le combinazioni per "
+            "[Tragsicherheit:il] con {anteil:g} % delle loro [Schnittgrösse:pl] – [Annahme:un] "
+            "dello strumento, non una combinazione secondo SIA 260:2013 (4.4.4.4, (21), (22)). Lì "
+            "la quota dipende [Eigengewicht:dal], [Nutzlast:dal] e dai loro coefficienti ψ "
+            "(allegato A, tabella 2): con γ_G = 1.35 e γ_Q = 1.5, ad esempio per l’abitazione, g ="
+            " 5 e q = 2 kN/m², 62 % frequente e 57 % quasi permanente, sotto [Eigengewicht:il] da "
+            "solo 74 %. La quota si può modificare per ogni [Bauteil:sg]; i propri casi di "
+            "[Gebrauchstauglichkeit:sg] stanno accanto."),
+    (
+        "Drei Regeln der Norm hält die Bewehrung einer Platte ein, gleich wie sie belastet ist: "
+        "die Stäbe der Hauptbewehrung liegen nicht zu weit auseinander, keine zwei Stäbe einer "
+        "Lage liegen zu nah beieinander, und wo Bügel liegen, sind es nicht zu wenige. Die Teilung"
+        " gilt im Bereich der grössten Beanspruchung; als dieser Bereich gilt der Querschnitt der "
+        "Platte – wo er es nicht ist, schaltet man die Regeln aus."):
+        (
+            "[Bewehrung:Il] [Platte:del] rispetta tre regole [Norm:del], comunque sia caricata: le"
+            " barre [Bewehrung:del] principale non sono troppo distanti, nessuna coppia di barre "
+            "di uno strato è troppo vicina, e dove ci sono [Bügel:pl], sono in numero sufficiente."
+            " [Teilung:Il] vale nella zona più sollecitata; come tale zona vale [Querschnitt:il] "
+            "[Platte:del] – dove non lo è, si disattivano le regole."),
+    (
+        "Drittens die Grenze: dieselbe wie bei der Zwängung, mit f_yk und bei erhöhter und hoher "
+        "Anforderung zusätzlich begrenzt durch die Rissbreite. {ort.regel_der_rissbreite}"):
+        (
+            "In terzo luogo il limite: lo stesso che per [Zwängung:il], con f_yk e, per requisiti "
+            "accresciuti ed elevati, limitato inoltre [Rissbreite:dal]. {ort.regel_der_rissbreite}"),
+    "Durchbiegung gegen Grenzwert": "[Durchbiegung:Sg] rispetto al valore limite",
+    "Dübel bis zum Momentennullpunkt, wie angegeben":
+        "[Dübel:Pl] fino al punto di [Moment:sg] nullo, come indicato",
+    (
+        "Eine Blechverbunddecke trägt in Richtung ihrer Rippen (5.4.1.1): nachgewiesen werden N, "
+        "M_y und V_z über die ganze gezeichnete Breite b – M_z, V_y und T nicht."):
+        (
+            "[Blechverbunddecke:Un] porta nella direzione delle sue [Rippe:pl] (5.4.1.1): si "
+            "verificano N, M_y e V_z sull’intera larghezza disegnata b – M_z, V_y e T no."),
+    (
+        "Eine Durchbiegung, mit der Steifigkeit E_cm ermittelt, gilt für die ungerissene Platte. "
+        "Die gerissene ist weicher, und unter Dauerlast kriecht der Beton; um wie viel beides die "
+        "Durchbiegung vergrössert, schätzt der Faktor ω_w. Er hängt nur an der Platte und an der "
+        "Seite, die gezogen wird: ω_w für Zug unten, ω_w′ für Zug oben."):
+        (
+            "[Durchbiegung:Un] determinata con [Steifigkeit:il] E_cm vale per [Platte:il] non "
+            "fessurata. Quella fessurata è più deformabile, e sotto [Last:un] di lunga durata "
+            "[Beton:il] subisce [Kriechen:sg]; il fattore ω_w stima di quanto entrambi aumentano "
+            "[Durchbiegung:il]. Dipende solo [Platte:dal] e dal lato teso: ω_w per trazione in "
+            "basso, ω_w′ per trazione in alto."),
+    (
+        "Eine Linie aus Dehnungsebenen gibt es mit Block oder Parabel, nicht mit "
+        "«{wahl.art.beschriftung}»."):
+        (
+            "Una linea di distribuzioni lineari di [Dehnung:sg] esiste con blocco o parabola, non "
+            "con «{wahl.art.beschriftung}»."),
+    (
+        "Für diesen Lastfall fehlt noch die Zahl der Dübel bis zum Momentennullpunkt – Biegung und"
+        " Normalkraft rechnen mit voller Verdübelung."):
+        (
+            "Per questo [Lastfall:sg] manca ancora il numero di [Dübel:pl] fino al punto di "
+            "[Moment:sg] nullo – [Biegung:il] e [Normalkraft:il] sono calcolati con "
+            "[Verdübelung:un] completa."),
+    (
+        "Gerechnet in x, je Seite mit x-Bewehrung – einmal je Platte, nicht je Fall. ρ ist der "
+        "Gehalt der gezogenen Seite, ρ′ der der Gegenseite; beide beziehen sich auf die statische "
+        "Höhe d der gezogenen Seite. Die x-Bewehrung einer Seite zählt zusammen, in ihrem "
+        "Schwerpunkt. Die Kriechzahl ist nach 3.1.2.6 zu wählen; die Vorgabe ist 2."):
+        (
+            "Calcolato in x, per ogni lato con [Bewehrung:sg] in x – per [Platte:sg] e non per "
+            "caso. ρ è la percentuale del lato teso, ρ′ quella del lato opposto; entrambe si "
+            "riferiscono [statische Höhe:al] d del lato teso. [Bewehrung:Il] in x di un lato conta"
+            " come un tutto, nel suo [Schwerpunkt:sg]. [Kriechzahl:Il] va scelto secondo 3.1.2.6; "
+            "il valore predefinito è 2."),
+    "Grenzwert der Durchbiegung": "Valore limite [Durchbiegung:del]",
+    (
+        "Grundbewehrung und Zulage liegen abwechselnd: jeder Stab der weiter geteilten Reihe "
+        "mitten zwischen zwei Stäben der enger geteilten – nach Vorgabe, nicht nachgeschlagen."):
+        (
+            "[Grundbewehrung:Sg] e [Zulage:sg] si alternano: ogni barra della fila più distanziata"
+            " sta a metà tra due barre di quella più fitta – per impostazione, non verificato "
+            "[Norm:nel]."),
+    "Grösste Teilung der Hauptbewehrung": "[Teilung:Sg] massimo [Bewehrung:del] principale",
+    (
+        "Nichts trägt hier Zug: der Beton nicht, das Blech zählt bei negativem Moment nicht "
+        "(5.4.3.2), und Betonstahl liegt keiner in der Decke. Der Widerstand ist null."):
+        (
+            "Qui nulla porta trazione: non [Beton:il], [Blech:il] non conta con [Moment:sg] "
+            "negativo (5.4.3.2), e [Decke:nel] non c’è [Betonstahl:nessun]. [Widerstand:Il] vale "
+            "zero."),
+    (
+        "Ohne Bügel hängt der Widerstand am Moment: am grössten bei M_Ed = 0, wo die Dehnung null "
+        "ist. Solange die Bewehrung elastisch bleibt, ist er am kleinsten bei M_Ed = M_Rd, wo sie "
+        "zu fliessen beginnt und die Dehnung f_yd/E_s erreicht; darf sie plastisch werden, gilt "
+        "1.5·f_yd/E_s, und er liegt tiefer. Je Seite gilt ihre statische Höhe."):
+        (
+            "Senza [Bügel:pl] [Widerstand:il] dipende [Moment:dal]: è massima con M_Ed = 0, dove "
+            "[Dehnung:il] è nulla. Finché [Bewehrung:il] resta elastica, è minima con M_Ed = M_Rd,"
+            " dove l’acciaio inizia a snervarsi e [Dehnung:il] raggiunge f_yd/E_s; se "
+            "[Bewehrung:il] può plasticizzarsi, vale 1.5·f_yd/E_s, e [Widerstand:il] è più bassa. "
+            "Per ogni lato vale la sua [statische Höhe:sg]."),
+    (
+        "Ohne Kriechen gerechnet, φ = 0: SIA 262:2025, 4.3.7.2 verlangt beim Druckglied Kriechen "
+        "und Schwinden – φ = 0 heisst, die Last wirkt nur kurz."):
+        (
+            "Calcolato senza [Kriechen:sg], φ = 0: SIA 262:2025, 4.3.7.2 richiede per l’elemento "
+            "compresso [Kriechen:il] e [Schwinden:il] – φ = 0 significa che [Last:il] agisce solo "
+            "per breve tempo."),
+    (
+        "Plastisch, Klasse 1 oder 2: jeder Teil ganz gezogen oder ganz gedrückt, getrennt an einer"
+        " geraden Nulllinie – ein Spannungszustand im Gleichgewicht, der nirgends f_y "
+        "überschreitet. Gesucht ist die Nulllinie mit N = N_Ed, deren Moment in die Richtung der "
+        "Einwirkung zeigt; nachgewiesen wird ihre Probe."):
+        (
+            "Plastico, [Sorte:sg] 1 o 2: ogni parte interamente tesa o interamente compressa, "
+            "separate da [Nulllinie:un] retto – uno stato di [Spannung:sg] in [Gleichgewicht:sg] "
+            "che in nessun punto supera f_y. Si cerca [Nulllinie:il] con N = N_Ed il cui "
+            "[Moment:sg] è diretto come [Einwirkung:il]; [Nachweis:il] verte sul suo controllo."),
+    "Querkraft, Betrag": "[Querkraft:Sg], valore assoluto",
+    "Querkraftwiderstand ohne Bügel bei N_Ed = 0":
+        "[Querkraftwiderstand:Sg] senza [Bügel:pl] con N_Ed = 0",
+    (
+        "Querschnitt '{querschnitt.name}': in {richtung.beschriftung} ist keine der gewählten "
+        "Lagen vorhanden."):
+        (
+            "[Querschnitt:Sg] «{querschnitt.name}»: in {richtung.beschriftung} non c’è nessuno "
+            "degli [Bewehrungslage:pl] scelti."),
+    (
+        "Querschnitt '{querschnitt.name}': in {richtung.beschriftung} liegt keine Bewehrung, ein "
+        "Nachweis ist dort nicht möglich."):
+        (
+            "[Querschnitt:Sg] «{querschnitt.name}»: in {richtung.beschriftung} non c’è "
+            "[Bewehrung:nessun], lì [Nachweis:nessun] è possibile."),
+    "Querschnitt '{querschnitt.name}': in {richtung.beschriftung} liegt keine Bewehrung.":
+        (
+            "[Querschnitt:Sg] «{querschnitt.name}»: in {richtung.beschriftung} non c’è "
+            "[Bewehrung:nessun]."),
+    (
+        "Querschnitt '{querschnitt.name}': ohne Bewehrung in x-Richtung ist kein Knicknachweis "
+        "möglich."):
+        (
+            "[Querschnitt:Sg] «{querschnitt.name}»: senza [Bewehrung:sg] in direzione x non è "
+            "possibile [Nachweis:nessun] [Knicken:del]."),
+    "Schwerpunkt der gezogenen Bewehrung, Zug {seite}":
+        "[Schwerpunkt:Sg] [Zugbewehrung:del], trazione {seite}",
+    "Teilung der Hauptbewehrung": "[Teilung:Sg] [Bewehrung:del] principale",
+    (
+        "Torsion weist das Werkzeug bei der Blechverbunddecke nicht nach: sie trägt in Richtung "
+        "ihrer Rippen (5.4.1.1)."):
+        (
+            "Lo strumento non esegue [Nachweis:il] [Torsion:del] per [Blechverbunddecke:il]: essa "
+            "porta nella direzione delle sue [Rippe:pl] (5.4.1.1)."),
+    (
+        "Torsion weist das Werkzeug beim Holz nur für ein Rechteck nach, die Seiten parallel zu y "
+        "und z: für einen anderen Querschnitt gibt es keine Formel für τ_tor (nach Vorgabe, nicht "
+        "nachgeschlagen)."):
+        (
+            "Per [Holz:il], lo strumento esegue [Nachweis:il] [Torsion:del] solo per un rettangolo"
+            " con i lati paralleli a y e z: per [Querschnitt:un] diversa non esiste una formula "
+            "per τ_tor (per impostazione, non verificato [Norm:nel])."),
+    (
+        "Torsion weist das Werkzeug beim Stahlquerschnitt nicht nach: SIA 263 nennt in 5.1 bis 5.3"
+        " keinen Torsionswiderstand des Querschnitts (nach Vorgabe, nicht nachgeschlagen)."):
+        (
+            "Lo strumento non esegue [Nachweis:il] [Torsion:del] per [Querschnitt:un] in acciaio: "
+            "SIA 263 non indica in 5.1–5.3 alcuna [Widerstand:sg] torsionale [Querschnitt:del] "
+            "(per impostazione, non verificato [Norm:nel])."),
+    (
+        "Torsion weist das Werkzeug beim Verbundquerschnitt nicht nach (nach Vorgabe, nicht "
+        "nachgeschlagen)."):
+        (
+            "Lo strumento non esegue [Nachweis:il] [Torsion:del] per [Querschnitt:un] mista (per "
+            "impostazione, non verificato [Norm:nel])."),
+    "Vergrösserungsfaktor der Durchbiegung – allgemein":
+        "Fattore di amplificazione [Durchbiegung:del] – generale",
+    (
+        "Was der Querschnitt aufnimmt, ohne Bezug auf einen Lastfall: das Bewehrungsmass, die "
+        "Widerstände bei N = 0 und bei reiner Normalkraft, die bezogene Druckzonenhöhe und, mit "
+        "Schubwänden, der Widerstand gegen Querkraft und Torsion je allein. Gerechnet wird mit der"
+        " Rechenwahl der Tragsicherheit."):
+        (
+            "Ciò che [Querschnitt:il] riprende, senza riferimento a [Lastfall:un]: la quantità di "
+            "[Bewehrung:sg], [Widerstand:i] con N = 0 e con solo [Normalkraft:sg], "
+            "[Druckzonenhöhe:il] relativa e, con [Schubwand:pl], [Widerstand:il] [Querkraft:al] e "
+            "[Torsion:al], ciascuna da sola. Calcolato con le opzioni di [Berechnung:sg] per "
+            "[Tragsicherheit:il]."),
+    (
+        "Was die Platte in x aufnimmt, ohne Bezug auf eine Einwirkung: die Eckwerte der "
+        "Handrechnung mit Bemessungswerten und der Querkraftwiderstand ohne Normalkraft. Wo eine "
+        "Seite massgebend ist, gilt das Kleinere beider Seiten."):
+        (
+            "Ciò che [Platte:il] riprende in x, senza riferimento a [Einwirkung:un]: i valori ai "
+            "vertici [Handrechnung:del] con [Bemessungswert:i] e [Querkraftwiderstand:il] senza "
+            "[Normalkraft:sg]. Dove un lato è determinante, vale il minore dei due lati."),
+    "Widerstand bei festgehaltenem {lauf.name}_Ed": "[Widerstand:Sg] con {lauf.name}_Ed fissato",
+    "Widerstand bei festgehaltenem {lauf.name}_Ed = {_k_fest} {lauf.einheit.beschriftung}":
+        "[Widerstand:Sg] con {lauf.name}_Ed fissato = {_k_fest} {lauf.einheit.beschriftung}",
+    "Wirksame Durchbiegung, Zug {fall.zugseite}":
+        "[Durchbiegung:Sg] efficace, trazione {fall.zugseite}",
+    "Wirksame Höhe (Einlage nicht massgebend)": "Altezza efficace (inserto non determinante)",
+    "Zu N und M gibt es keine Gleichgewichtslage: der Querschnitt nimmt sie nicht auf.":
+        (
+            "Per N e M non esiste una configurazione di [Gleichgewicht:sg]: [Querschnitt:il] non "
+            "li riprende."),
 }

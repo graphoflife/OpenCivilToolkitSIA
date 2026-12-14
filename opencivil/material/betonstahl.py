@@ -95,11 +95,10 @@ STAHLSORTEN: Dict[str, Stahlsorte] = {
     "B700B": Stahlsorte(f_yk=700.0, f_yk_druck=700.0, eps_uk=5.0, eps_ud=4.5, klasse="B"),
     "Stahl II": Stahlsorte(
         f_yk=345.0, f_yk_druck=345.0, eps_uk=5.0, eps_ud=4.5, klasse="B",
-        grundlage=("Kennwerte nach SIA 269/2:2011, Tabelle 8 – Stahl II a und II b der "
-                   "SIA 162 von 1956 –, wenn bekannt ist, wann er hergestellt wurde, die "
-                   "Sorte an ihren Rippen erkannt und der Stahl unbeschädigt ist (3.3.1); "
-                   "die Dehnungen der Duktilitätsklasse B nach SIA 262:2025, die Dichte "
-                   "nach Vorgabe"),
+        grundlage=(T("Kennwerte nach SIA 269/2:2011, Tabelle 8 – Stahl II a und II b der SIA 162 "
+                     "von 1956 –, wenn bekannt ist, wann er hergestellt wurde, die Sorte an ihren"
+                     " Rippen erkannt und der Stahl unbeschädigt ist (3.3.1); die Dehnungen der "
+                     "Duktilitätsklasse B nach SIA 262:2025, die Dichte nach Vorgabe")),
         referenzen=(("f_yk", f"{STAHL_II}, II a und II b der SIA 162 (1956)"),
                     ("eps_uk", f"{STAHL_II}: Klasse B; SIA 262:2025, 3.2.2.3, Tabelle 5"),
                     ("eps_ud", f"{STAHL_II}: Klasse B; SIA 262:2025, 4.2.2.1, Tabelle 9"))),

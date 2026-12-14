@@ -181,4 +181,52 @@ SAETZE: Dict[str, str] = {
     "Überdeckung": "[Betonüberdeckung:Sg]",
     "β_p > 0: die lotrechte Kraft des Glieds wirkt wie ein positives V_z.":
         "β_p > 0: the vertical force of the [Spannglied:sg] acts like a positive V_z.",
+    "Gemeinsamer Schwerpunkt der Lage": "Common [Schwerpunkt:sg] of the layer",
+    "Querschnitt '{self.name}': die Lagen müssen von 1 bis {LAGENZAHL} durchnummeriert sein.":
+        (
+            "[Querschnitt:Sg] “{self.name}”: the layers must be numbered consecutively from 1 to "
+            "{LAGENZAHL}."),
+    (
+        "Querschnitt '{self.name}': es müssen genau {LAGENZAHL} Lagen angegeben werden, erhalten: "
+        "{len_self_lagen}."):
+        (
+            "[Querschnitt:Sg] “{self.name}”: exactly {LAGENZAHL} layers must be given, received: "
+            "{len_self_lagen}."),
+    "Querschnitt '{self.name}': ohne Bewehrung lässt sich kein Widerstand bestimmen.":
+        (
+            "[Querschnitt:Sg] “{self.name}”: without [Bewehrung:sg], no [Widerstand:sg] can be "
+            "determined."),
+    "charakteristisch": "characteristic",
+    (
+        "der Teil auf der Seite des Pfeils hängt noch ausserhalb der Strecke am Rest – sie muss "
+        "ganz durch den Querschnitt gehen"):
+        (
+            "the part on the side of the arrow is still attached to the rest beyond the line "
+            "segment – it must pass completely through the [Querschnitt:sg]"),
+    "x-Richtung": "x direction",
+    "y-Richtung": "y direction",
+    "Bewehrung der Lage": "[Bewehrung:Sg] of the layer",
+    "Bewehrungsquerschnitt über die Breite b": "[Bewehrung:Sg] area over the width b",
+    "Bügelteilung in y-Richtung": "[Bügel:Sg] spacing in the y direction",
+    (
+        "Die Vorspannung steht schon als Einwirkung in den Lastfällen, samt dem, was ihre Neigung "
+        "zur Querkraft beiträgt: das Glied trägt nur noch, was über σ_p∞ hinausgeht "
+        "({REFERENZ_EINWIRKUNG})."):
+        (
+            "The [Vorspannung:sg] is already included as [Einwirkung:a] in the [Lastfall:pl], "
+            "together with what its inclination contributes to the [Querkraft:sg]: the "
+            "[Spannglied:sg] only carries what exceeds σ_p∞ ({REFERENZ_EINWIRKUNG})."),
+    (
+        "Die Vorspannung zählt zum Widerstand: das Glied trägt schon σ_p∞, bevor eine Last wirkt –"
+        " die Lastfälle ohne Vorspannung eingeben ({REFERENZ_WIDERSTAND})."):
+        (
+            "The [Vorspannung:sg] counts towards the [Widerstand:sg]: the [Spannglied:sg] already "
+            "carries σ_p∞ before any [Last:sg] acts – enter the [Lastfall:pl] without "
+            "[Vorspannung:sg] ({REFERENZ_WIDERSTAND})."),
+    (
+        "Drähte, Litzen oder Stäbe, die Tabelle 7 für die Sorte nennt, je mit ihrer Fläche aus der"
+        " Tabelle, und wie viele davon ({TABELLE_7})."):
+        (
+            "Wires, [Litze:pl] or bars that table 7 lists for the [Sorte:sg], each with its area "
+            "from the table, and how many of them ({TABELLE_7})."),
 }
