@@ -18,7 +18,7 @@
   },
   "claude eintraege": {
    "herleitung": 0,
-   "oberflaeche": 7
+   "oberflaeche": 6
   },
   "claude eintrag_anlegen": {
    "herleitung": 0,
@@ -546,11 +546,11 @@
   },
   "rechnen jeder nachweis": {
    "herleitung": 14463,
-   "oberflaeche": 1842
+   "oberflaeche": 1841
   },
   "rechnen startbeispiel": {
    "herleitung": 1289,
-   "oberflaeche": 167
+   "oberflaeche": 166
   }
  },
  "ausserhalb": {

@@ -17,7 +17,7 @@ EG»), bleiben deutsch: danach stehen sie dort wie eigene.
 Das Wasser heisst auf Französisch «Eau», in der Datei weiter «Wasser»: die
 Materialart kennt je Sorte, deren Name ein Wort ist, ihren Satz
 (`Materialart.namen`), und `anzeigename` – im Kern wie in `zustand.js` –
-nimmt ihn, wo ein Material keinen eigenen Namen hat. Vorher stand in der
+nimmt ihn, wo der Name bloss die Sortenbezeichnung ist. Vorher stand in der
 Seite zehnmal `m.name || m.sorte`. Die Prüfung, ob ein Name schon vergeben
 ist, vergleicht weiter mit dem Schlüssel, wie der Kern.
 

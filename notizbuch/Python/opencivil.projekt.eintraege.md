@@ -1,5 +1,5 @@
 ---
-erzeugt: 4acb8c15b7ad
+erzeugt: b9f4e72ad701
 art: modul
 tags: [modul]
 ---
@@ -206,7 +206,10 @@ Vorlage.
 def anzeigename(self) -> str
 ```
 
-Sein Name, ohne einen der seiner Sorte – in jeder Sprache: «Eau» für das Wasser.
+Wie es heisst: sein Name – ausser er ist bloss die Bezeichnung seiner
+Sorte, wie bei jeder festen Sorte: dann deren Name in jeder Sprache,
+«Eau» für das Wasser. Ein falscher Name einer festen Sorte bleibt
+stehen, damit die Meldung ([[opencivil.projekt.eintraege#MaterialEintrag.regeln|regeln]]) ihn nennt.
 
 #### MaterialEintrag.ist_normsorte
 

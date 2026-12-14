@@ -518,14 +518,17 @@ export function katalog(...pfad) {
 }
 
 /**
- * Wie ein Material heisst: sein Name, ohne einen der seiner Sorte -- in der
- * Sprache der Seite «Eau» für das Wasser (`namen` der Materialart im
- * Katalog); eine Sorte wie C30/37 heisst überall gleich. Wie `anzeigename`
- * in opencivil/projekt/eintraege.py. Bis 2026-12-14 stand an zehn Stellen
- * `m.name || m.sorte`, und das Wasser hiess in jeder Sprache «Wasser».
+ * Wie ein Material heisst: sein Name -- ausser er ist bloss die Bezeichnung
+ * seiner Sorte, wie bei jeder festen Sorte: dann deren Name in der Sprache
+ * der Seite, «Eau» für das Wasser (`namen` der Materialart im Katalog); eine
+ * Sorte wie C30/37 heisst überall gleich. Wie `anzeigename` in
+ * opencivil/projekt/eintraege.py.
+ * Bis 2026-12-14 stand an zehn Stellen `m.name || m.sorte`, und das Wasser
+ * hiess in jeder Sprache «Wasser».
  */
 export function anzeigename(m) {
-  return m.name || katalog('materialarten', m.art, 'namen')[m.sorte] || m.sorte;
+  if (m.name && m.name !== m.sorte) return m.name;
+  return katalog('materialarten', m.art, 'namen')[m.sorte] || m.sorte;
 }
 
 /**

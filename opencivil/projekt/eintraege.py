@@ -250,8 +250,15 @@ class MaterialEintrag(Beschreibung):
 
     @property
     def anzeigename(self) -> str:
-        """Sein Name, ohne einen der seiner Sorte -- in jeder Sprache: «Eau» für das Wasser."""
-        return self.name or MATERIALARTEN[self.art].sortenname(self.sorte)
+        """
+        Wie es heisst: sein Name -- ausser er ist bloss die Bezeichnung seiner
+        Sorte, wie bei jeder festen Sorte: dann deren Name in jeder Sprache,
+        «Eau» für das Wasser. Ein falscher Name einer festen Sorte bleibt
+        stehen, damit die Meldung (:meth:`regeln`) ihn nennt.
+        """
+        if self.name and self.name != self.sorte:
+            return self.name
+        return MATERIALARTEN[self.art].sortenname(self.sorte)
 
     @property
     def ist_normsorte(self) -> bool:

@@ -18,7 +18,7 @@ import { nameUebernehmen } from './maske.js';
 import { rueckfrage } from './fenster.js';
 import { aufzaehlen, t } from './sprache.js';
 import {
-  katalog, mappeAendern, naechsterName, projektAendern, projektSetzen, zustand,
+  anzeigename, katalog, mappeAendern, naechsterName, projektAendern, projektSetzen, zustand,
 } from './zustand.js';
 
 /** Zeichnet die Reiter in `behaelter` und schreibt den Namen des gezeigten ins `namensfeld`. */
@@ -29,7 +29,7 @@ export function projekteZeichnen(behaelter, namensfeld) {
   if (document.activeElement !== namensfeld) namensfeld.value = gezeigt.name;
   const mehrere = mappe.projekte.length > 1;
   // Wie bisher «A und B und C»: auf Deutsch bleibt der Titel Zeichen für Zeichen.
-  const stoffe = katalog('neues_projekt', 'vorlage').materialien.map((m) => m.name).join(` ${t('und')} `);
+  const stoffe = katalog('neues_projekt', 'vorlage').materialien.map(anzeigename).join(` ${t('und')} `);
   return ersetzen(behaelter, el('div.projektreihe', { role: 'tablist', 'aria-label': t('Projekte') }, [
     ...mappe.projekte.map((p) => reiter(p, p === gezeigt, mehrere)),
     el('button.knopf.knopf-zart.projekt-neu', {
