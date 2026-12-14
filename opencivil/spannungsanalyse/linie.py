@@ -159,7 +159,7 @@ class Dehnungsebene:
                 if math.isfinite(grenze) and abs(eps - grenze) < abstand:
                     bester, abstand = (g.name, grenze), abs(eps - grenze)
         name, grenze = bester
-        return f"{name} bei {grenze * 1e3:.2f} ‰".replace("-", "−")
+        return T("{name} bei {wert} ‰", name=name, wert=f"{grenze * 1e3:.2f}".replace("-", "−"))
 
 
 class Ebenensuche(Protocol):

@@ -582,7 +582,7 @@ def material(baustoffe: Mapping[str, Baustoff], kennung: str, art: Union[str, Se
     grund = materialgrund(kennung, None if gefunden is None
                           else (gefunden.art.value, gefunden.name), art)
     if grund:
-        raise ProjektFehler(f"{feld}: {grund.text}.", wo=wo, falsch=grund.falsch)
+        raise ProjektFehler(T("{wo}: {grund}.", wo=feld, grund=grund.text), wo=wo, falsch=grund.falsch)
     return gefunden
 
 

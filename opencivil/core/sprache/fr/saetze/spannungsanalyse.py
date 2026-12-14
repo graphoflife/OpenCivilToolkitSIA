@@ -59,4 +59,5 @@ SAETZE: Dict[str, str] = {
             "fissurée, sans acier, élastique – pour se déformer autant ; compté à partir de l’état"
             " sans la force courante."),
     "Platte «{self.platte.name}»": "[Platte:Sg] « {self.platte.name} »",
+    "{name} bei {wert} ‰": "{name} à {wert} ‰",
 }

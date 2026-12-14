@@ -91,4 +91,15 @@ SAETZE: Dict[str, str] = {
         (
             "Inclined [Stab:pl] carry only compression – the tension is taken by horizontal and "
             "vertical [Stab:pl], like [Bewehrung:sg] in x and y"),
+    (
+        "Das Fachwerk gehört zu einem früheren Stand: Scheibe, Lager, Lasten oder Verfahren haben "
+        "sich seither geändert – neu suchen {IM_FENSTER}."):
+        (
+            "The [Fachwerk:sg] belongs to an earlier state: [Scheibe:sg], [Lager:pl], [Last:pl] or"
+            " [Verfahren:sg] have changed since – search again {IM_FENSTER}."),
+    "Das gespeicherte Fachwerk lässt sich nicht lesen – neu suchen {IM_FENSTER}.":
+        "The saved [Fachwerk:sg] cannot be read – search again {IM_FENSTER}.",
+    "Noch kein Fachwerk gesucht – {IM_FENSTER}.": "No [Fachwerk:sg] searched yet – {IM_FENSTER}.",
+    "im Fenster «Verfahren» mit «Fachwerk suchen»":
+        "in the “[Verfahren:Sg]” window with “Find [Fachwerk:sg]”",
 }

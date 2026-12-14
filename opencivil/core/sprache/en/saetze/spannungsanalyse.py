@@ -58,4 +58,5 @@ SAETZE: Dict[str, str] = {
             "steel, elastic – would need to deform by the same amount; counted from the state "
             "without the current force."),
     "Platte «{self.platte.name}»": "[Platte:Sg] “{self.platte.name}”",
+    "{name} bei {wert} ‰": "{name} at {wert} ‰",
 }

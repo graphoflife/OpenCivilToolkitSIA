@@ -72,4 +72,5 @@ SAETZE: Dict[str, str] = {
         (
             "{zeichen} = {wert:.1f} supérieur à {grenze:.1f} selon le tableau 6 : l’outil ne "
             "calcule pas [Beulen:le] local pour [Verbundstütze:les] (5.3.1.6)."),
+    "{angaben} {n:fehlt|fehlen}": "{angaben} {n:manque|manquent}",
 }

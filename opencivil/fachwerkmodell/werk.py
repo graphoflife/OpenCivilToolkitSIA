@@ -54,12 +54,13 @@ Verfahrenseinstellung = Union[Einstellung, Formeinstellung]
 THEMA = T("Fachwerkmodell")
 
 #: Wo die Suche beginnt -- in den Meldungen genannt.
-IM_FENSTER = "im Fenster «Verfahren» mit «Fachwerk suchen»"
+IM_FENSTER = T("im Fenster «Verfahren» mit «Fachwerk suchen»")
 
-NOCH_KEINES = f"Noch kein Fachwerk gesucht – {IM_FENSTER}."
-VERALTET = (f"Das Fachwerk gehört zu einem früheren Stand: Scheibe, Lager, Lasten oder Verfahren "
-            f"haben sich seither geändert – neu suchen {IM_FENSTER}.")
-UNLESBAR = f"Das gespeicherte Fachwerk lässt sich nicht lesen – neu suchen {IM_FENSTER}."
+NOCH_KEINES = T("Noch kein Fachwerk gesucht – {IM_FENSTER}.", IM_FENSTER=IM_FENSTER)
+VERALTET = T("Das Fachwerk gehört zu einem früheren Stand: Scheibe, Lager, Lasten oder Verfahren "
+             "haben sich seither geändert – neu suchen {IM_FENSTER}.", IM_FENSTER=IM_FENSTER)
+UNLESBAR = T("Das gespeicherte Fachwerk lässt sich nicht lesen – neu suchen {IM_FENSTER}.",
+             IM_FENSTER=IM_FENSTER)
 
 #: Was ein angehaltenes Fachwerk ist, je Verfahren -- ``{n}`` die letzte Runde oder der letzte Schritt.
 ANGEHALTEN = {

@@ -383,11 +383,12 @@ def _paare(eintrag: Any, modell: Modell, aufbau: Aufbau, kennwerte: Sequence[Mat
     for schluessel, staebe in ohne.items():
         gemaess, kennung = schluessel
         namen = [stab for stab, _ in staebe]
-        wer = f"{namen[0]} nimmt" if len(namen) == 1 else f"{aufgezaehlt(namen)} nehmen"
-        was = ("das Material gemäss Querschnitt" if gemaess
+        was = (T("das Material gemäss Querschnitt") if gemaess
                else _stabmaterialname(materialien[kennung], aufbau))
         grund = aufgeloest[schluessel][1]
-        meldungen.append(Meldung(f"{wer} {was}, aber {grund.text}",
+        meldungen.append(Meldung(T("{staebe} {n:nimmt|nehmen} {was}, aber {grund}",
+                                   staebe=aufgezaehlt(namen), n=len(namen), was=was,
+                                   grund=grund.text),
                                  (*namen, *dict.fromkeys(q for _, q in staebe), kennung),
                                  fehler=grund.falsch, unfertig=not grund.falsch))
     return paare, meldungen
@@ -412,7 +413,7 @@ def _stabmaterial(m: StabmaterialEintrag, aufbau: Aufbau,
     stoff = aufbau.baustoffe.get(m.stoff)
     grund = materialgrund(m.stoff, None if stoff is None else (stoff.art.value, stoff.name), m.art)
     if grund:
-        return None, Grund(f"{grund.text}.", grund.falsch)
+        return None, Grund(T("{grund}.", grund=grund.text), grund.falsch)
     return Stabmaterial(m.kennung, stoff.name, stoff=stoff), None
 
 

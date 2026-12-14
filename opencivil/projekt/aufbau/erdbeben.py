@@ -52,7 +52,9 @@ def bauen(art: "Bauteilart", eintrag: ErdbebenEintrag, aufbau: Aufbau) -> Bautei
     for s, b in zip(eintrag.geschosse, befunde):
         if isinstance(b, Grund):
             fehlt.setdefault(b.text, []).append(s.name)
-    gruende = [f"{text} («{'», «'.join(namen)}»)" for text, namen in fehlt.items()]
+    gruende = [T("{grund} ({namen})", grund=text,
+                 namen=verbunden([T("«{name}»", name=n) for n in namen], ", "))
+               for text, namen in fehlt.items()]
     gebaeude = Gebaeude(
         name=eintrag.name, standort=eintrag.standort, schwingzeit=eintrag.schwingzeit,
         grundriss_regelmaessig=eintrag.grundriss_regelmaessig,

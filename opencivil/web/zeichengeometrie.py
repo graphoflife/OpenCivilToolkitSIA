@@ -27,6 +27,7 @@ from typing import Any, Dict, List, Mapping, NamedTuple, Optional, Sequence, Tup
 
 from opencivil.core.protokoll import Abschnitt
 from opencivil.core.rechenwerk import Rechenwerk
+from opencivil.core.sprache import T
 from opencivil.material.basis import Baustoff, Baustoffart
 from opencivil.projekt.aufbau.kern import baustoff_im_werk, materialgrund
 from opencivil.projekt.aufbau.querschnittsanalyse import ohne_analysen, ohne_nachweise
@@ -102,7 +103,7 @@ def geometrie(eintrag, projekt) -> dict:
         gefunden = stoffe.get(kennung)
         grund = materialgrund(kennung, gefunden, arten)
         if grund:
-            vorab.append({"text": f"{e['name']}: {grund.text}.", "elemente": [e["kennung"]],
+            vorab.append({"text": T("{wo}: {grund}.", wo=e["name"], grund=grund.text), "elemente": [e["kennung"]],
                           "fehler": grund.falsch})
         else:
             passend.append(gefunden)

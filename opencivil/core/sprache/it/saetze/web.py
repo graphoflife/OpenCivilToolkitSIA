@@ -402,4 +402,11 @@ SAETZE: Dict[str, str] = {
         (
             "[Schnitt:Sg] esterna (arancione) a distanza {abstand} attorno ai bracci [Bügel:dei] "
             "più esterni: {u}, {V_d}, {V_Rd}."),
+    "normal": "normale",
+    "stossartig": "di tipo impulsivo",
+    "{erklaerung} η_w = {eta_w:g} ({tabelle}).": "{erklaerung} η_w = {eta_w:g} ({tabelle}).",
+    "{erklaerung} – γ_f = {gamma_f:.1f}": "{erklaerung} – γ_f = {gamma_f:.1f}",
+    "{stellung}, η_w = {eta_w:g}": "{stellung}, η_w = {eta_w:g}",
+    "η_t = {eta:g}: stossartig, {beispiele} ({referenz})":
+        "η_t = {eta:g}: di tipo impulsivo, {beispiele} ({referenz})",
 }

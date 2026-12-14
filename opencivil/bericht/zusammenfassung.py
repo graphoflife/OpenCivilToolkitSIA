@@ -432,7 +432,8 @@ def hinweise(bauteil: Bauteil) -> List[str]:
     for zeile in bauteil.zeilen:
         if zeile.urteil.hinweis:
             nach_grund.setdefault(zeile.urteil.hinweis, []).append(zeile.bezeichnung)
-    return [f"{', '.join(namen)}: {grund}" for grund, namen in nach_grund.items()]
+    return [T("{wo}: {grund}", wo=verbunden(namen, ", "), grund=grund)
+            for grund, namen in nach_grund.items()]
 
 
 def stiller_hinweis(zeile: Zeile) -> str:

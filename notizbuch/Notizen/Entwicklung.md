@@ -7,6 +7,19 @@ Wer das Werkzeug bloss benutzen will, liest [README.md](../../README.md).
 
 ---
 
+## 2026-12-14 · Sprachen 7.10: Durchsicht
+
+Ein Helfer las das Gerüst der Sprachen, ohne meine Begründungen zu kennen,
+und mass zur Laufzeit jede Stelle, an der ein Satz zu gewöhnlichem Text
+wird. Er fand gut dreissig: `str(fehler)` statt `meldung_von`, und vor
+allem f-Strings, die einen Ort und einen Satz verbinden – `f"{ort}:
+{grund}"`. Die Sperrklinke im Quelltext sah sie nicht, weil sie deutsche
+Wörter in Texten zählt und `f"{a}: {b}"` keines hat. Darum wacht jetzt ein
+eigener Test (`TestKeinSatzImFString`) darüber, mit einer Liste dessen, was
+bleibt. Die Sprachprobe nahm verschachtelte Übersetzungen nur eine Ebene
+tief weg und zählte so 97 übersetzte Zeilen als deutsch. Was zur Bauart
+gehört, steht in [[TODO]].
+
 ## 2026-12-14 · Sprachen 7.8 und 7.9: Beispiele, Wasser, Haftungsausschluss
 
 Ein Beispiel kommt mit Titel und Beschreibung in der Sprache der Seite; sein

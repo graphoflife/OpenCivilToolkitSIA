@@ -35,7 +35,7 @@ from opencivil.projekt.felder import (
     als_groesse, bereich, einer_von, je_material, teil, vorgabe_je_material, wahl_aus_text,
 )
 from opencivil.projekt.lesen import lesen
-from opencivil.projekt.meldung import ProjektFehler, falsch_wenn, ort, unbekanntes_feld
+from opencivil.projekt.meldung import Ort, ProjektFehler, falsch_wenn, ort, unbekanntes_feld
 from opencivil.projekt.materialfelder import ersten_setzen, wirkende
 from opencivil.querschnitt.gesetzwahl import (
     Holzrechnung, Holzrechnungen, Rechenart, Rechenarten, Rechenwahl, Werkstoffsatz, Wertesaetze,
@@ -730,7 +730,7 @@ class Gebrauchsliste(Beschreibung):
 
     def lastfall(self, name: str, **werte: float):
         """Einen eigenen Lastfall anfuegen -- kNm und kN, Zug positiv."""
-        eintrag = self.FALL.aus_dict({"name": name, **werte}, f"{self.BAUTEIL}, faelle")
+        eintrag = self.FALL.aus_dict({"name": name, **werte}, Ort(self.BAUTEIL, "faelle"))
         self.faelle.append(eintrag)
         return eintrag
 

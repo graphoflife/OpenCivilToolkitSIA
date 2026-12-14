@@ -415,4 +415,11 @@ SAETZE: Dict[str, str] = {
         (
             "[Schnitt:Sg] extérieure (orange) à une distance {abstand} autour des branches "
             "[Bügel:de] les plus extérieures : {u}, {V_d}, {V_Rd}."),
+    "normal": "normale",
+    "stossartig": "de type choc",
+    "{erklaerung} η_w = {eta_w:g} ({tabelle}).": "{erklaerung} η_w = {eta_w:g} ({tabelle}).",
+    "{erklaerung} – γ_f = {gamma_f:.1f}": "{erklaerung} – γ_f = {gamma_f:.1f}",
+    "{stellung}, η_w = {eta_w:g}": "{stellung}, η_w = {eta_w:g}",
+    "η_t = {eta:g}: stossartig, {beispiele} ({referenz})":
+        "η_t = {eta:g} : de type choc, {beispiele} ({referenz})",
 }

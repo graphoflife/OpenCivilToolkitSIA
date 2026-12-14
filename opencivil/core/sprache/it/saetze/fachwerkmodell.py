@@ -95,4 +95,17 @@ SAETZE: Dict[str, str] = {
         (
             "[Stab:I] inclinate portano solo compressione – la trazione è assorbita da [Stab:pl] "
             "orizzontali e verticali, come [Bewehrung:un] in x e y"),
+    (
+        "Das Fachwerk gehört zu einem früheren Stand: Scheibe, Lager, Lasten oder Verfahren haben "
+        "sich seither geändert – neu suchen {IM_FENSTER}."):
+        (
+            "[Fachwerk:Il] appartiene a uno stato precedente: [Scheibe:il], gli [Lager:pl], i "
+            "[Last:pl] o [Verfahren:il] sono cambiati da allora – ripetere la ricerca "
+            "{IM_FENSTER}."),
+    "Das gespeicherte Fachwerk lässt sich nicht lesen – neu suchen {IM_FENSTER}.":
+        "[Fachwerk:Il] salvata non è leggibile – ripetere la ricerca {IM_FENSTER}.",
+    "Noch kein Fachwerk gesucht – {IM_FENSTER}.":
+        "Nessuna ricerca [Fachwerk:del] finora – {IM_FENSTER}.",
+    "im Fenster «Verfahren» mit «Fachwerk suchen»":
+        "nella finestra «[Verfahren:Sg]» con «Cerca [Fachwerk:sg]»",
 }

@@ -33,7 +33,7 @@ from __future__ import annotations
 from dataclasses import dataclass, field
 from typing import Any, List, Optional, Tuple
 
-from opencivil.core.sprache import aufgezaehlt
+from opencivil.core.sprache import T, aufgezaehlt
 from opencivil.core.wert import kennung_aus
 from opencivil.projekt.aus_system import Stabwahl
 from opencivil.projekt.qa_lastfaelle import QALastfallEintrag
@@ -70,8 +70,8 @@ class AusDemSystem:
     @property
     def hinweise(self) -> List[str]:
         """Was grau an der Analyse steht, je ein Satz: warum es keine Stelle gibt, was fehlt."""
-        fehlen = (f"{aufgezaehlt(self.fehlen)} {'ist' if len(self.fehlen) == 1 else 'sind'} "
-                  f"im System kein Stab mehr." if self.fehlen else "")
+        fehlen = (T("{staebe} {n:ist|sind} im System kein Stab mehr.",
+                    staebe=aufgezaehlt(self.fehlen), n=len(self.fehlen)) if self.fehlen else "")
         return [s for s in (self.ohne, fehlen) if s]
 
     @property

@@ -1,5 +1,5 @@
 ---
-erzeugt: d838fd07fe0d
+erzeugt: e6cf7a01077b
 art: modul
 tags: [modul]
 ---
@@ -251,6 +251,7 @@ seine Art fuer die Sorte nicht, fehlt die Wahl noch ([[opencivil.querschnitt.spa
 
 ## Braucht
 
+- [[opencivil.core.sprache]]
 - [[opencivil.material.basis]]
 - [[opencivil.nachweis.qa_blechverbund]]
 - [[opencivil.nachweis.qa_gebrauch]]

@@ -292,7 +292,8 @@ def katalog(sprache: str = "de") -> dict:
             "zonen": stellungen(Erdbebenzone),
             "baugrund": stellungen(Baugrundklasse),
             "bauwerksklassen": stellungen(
-                Bauwerksklasse, titel=lambda b: f"{b.erklaerung} – γ_f = {b.gamma_f:.1f}"),
+                Bauwerksklasse, titel=lambda b: T("{erklaerung} – γ_f = {gamma_f:.1f}",
+                                                  erklaerung=b.erklaerung, gamma_f=b.gamma_f)),
             "schwingzeiten": stellungen(Schwingzeit),
             "regelmaessigkeit": [r.als_dict() for r in ersatzkraft.REGELMAESSIG],
         },
@@ -335,14 +336,17 @@ def katalog(sprache: str = "de") -> dict:
             # ihr η_w, und je Fall die Dauer der Einwirkung, mit ihrem η_t.
             "feuchteklassen": stellungen(
                 Feuchteklasse, bild="feuchteklasse",
-                titel=lambda k: f"{k.erklaerung} η_w = {k.eta_w:g} ({TABELLE_4}).",
-                stand=lambda k: f"{k.beschriftung}, η_w = {k.eta_w:g}"),
+                titel=lambda k: T("{erklaerung} η_w = {eta_w:g} ({tabelle}).",
+                                  erklaerung=k.erklaerung, eta_w=k.eta_w, tabelle=TABELLE_4),
+                stand=lambda k: T("{stellung}, η_w = {eta_w:g}", stellung=k.beschriftung,
+                                  eta_w=k.eta_w)),
             "einwirkungsdauern": [
-                {"wert": False, "beschriftung": "normal",
+                {"wert": False, "beschriftung": T("normal"),
                  "titel": T("η_t = {eta:g}: eine Einwirkung, die nicht stossartig ist",
                             eta=eta_t(False))},
-                {"wert": True, "beschriftung": "stossartig",
-                 "titel": f"η_t = {eta_t(True):g}: stossartig, {STOSSARTIG} ({REFERENZ_ETA_T})"},
+                {"wert": True, "beschriftung": T("stossartig"),
+                 "titel": T("η_t = {eta:g}: stossartig, {beispiele} ({referenz})", eta=eta_t(True),
+                            beispiele=STOSSARTIG, referenz=REFERENZ_ETA_T)},
             ],
             # Das Stahlprofil: der Schluessel, unter dem die Anfrage
             # ``vorlage`` es skizziert, und die Stellungen der Drehung.

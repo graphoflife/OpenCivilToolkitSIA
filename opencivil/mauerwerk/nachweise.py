@@ -51,7 +51,7 @@ from opencivil.core.nachweis import (
     grade_je_fall,
 )
 from opencivil.core.protokoll import Protokoll, Zwischenwerte
-from opencivil.core.sprache import T, verbunden
+from opencivil.core.sprache import T, satzanfang, verbunden
 from opencivil.core.wert import Wert, WertDef, kennung_aus
 from opencivil.mauerwerk import knicken
 from opencivil.mauerwerk.lasten import Abtrag
@@ -126,7 +126,7 @@ class Ende:
 
     @property
     def titel(self) -> str:
-        return self.wo[:1].upper() + self.wo[1:]
+        return satzanfang(self.wo)
 
     def zwischenwerte(self, zw: Zwischenwerte) -> Zwischenwerte:
         """Die Zwischenwerte dieses Endes: am Fuss die der Stelle, am Kopf eigene darunter."""
@@ -232,7 +232,8 @@ class Wandnachweis(Teilnachweis):
         b.vergleich.zeile(p, self.d_ausnutzung[s.name])
         satz = self.satz(b.vergleich, b.namen, b.einheit)
         return Stellenausgang(stelle=s, ausgang=b.vergleich,
-                              begruendung=f"{b.wo[:1].upper()}{b.wo[1:]}: {satz}" if b.wo else satz)
+                              begruendung=(T("{wo}: {grund}", wo=satzanfang(b.wo), grund=satz)
+                                           if b.wo else satz))
 
     @staticmethod
     def satz(v: Vergleich, namen: Sequence[str], einheit: str = "kN") -> str:

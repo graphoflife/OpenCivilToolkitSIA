@@ -406,4 +406,11 @@ SAETZE: Dict[str, str] = {
         (
             "Outer [Schnitt:sg] (orange) at a distance of {abstand} around the outermost "
             "[Bügel:sg] legs: {u}, {V_d}, {V_Rd}."),
+    "normal": "normal",
+    "stossartig": "impact-like",
+    "{erklaerung} η_w = {eta_w:g} ({tabelle}).": "{erklaerung} η_w = {eta_w:g} ({tabelle}).",
+    "{erklaerung} – γ_f = {gamma_f:.1f}": "{erklaerung} – γ_f = {gamma_f:.1f}",
+    "{stellung}, η_w = {eta_w:g}": "{stellung}, η_w = {eta_w:g}",
+    "η_t = {eta:g}: stossartig, {beispiele} ({referenz})":
+        "η_t = {eta:g}: impact-like, {beispiele} ({referenz})",
 }

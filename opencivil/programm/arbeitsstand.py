@@ -37,7 +37,7 @@ import threading
 from pathlib import Path
 from typing import Any, Dict
 
-from opencivil.core.sprache import T
+from opencivil.core.sprache import T, meldung_von
 from opencivil.programm.anwesenheit import seite_von
 from opencivil.projekt.datei import DateiFehler, als_text, schreiben, sichern
 from opencivil.web.dienst import Antwort
@@ -89,7 +89,7 @@ class Arbeitsstand:
                     sichern(self.pfad, alles=True)
                     schreiben(self.pfad, als_text(mappe))
             except DateiFehler as fehler:
-                return Antwort(fehlerdaten(str(fehler)), 409)
+                return Antwort(fehlerdaten(meldung_von(fehler)), 409)
             except OSError as fehler:
                 return Antwort(fehlerdaten(T("{pfad} lässt sich nicht löschen: {grund}.",
                                              pfad=self.pfad, grund=fehler.strerror)), 409)

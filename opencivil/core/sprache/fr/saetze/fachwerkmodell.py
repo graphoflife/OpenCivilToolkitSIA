@@ -98,4 +98,16 @@ SAETZE: Dict[str, str] = {
         (
             "[Stab:Les] inclinées ne reprennent que la compression – la traction est reprise par "
             "[Stab:des] horizontales et verticales, comme [Bewehrung:un] en x et y"),
+    (
+        "Das Fachwerk gehört zu einem früheren Stand: Scheibe, Lager, Lasten oder Verfahren haben "
+        "sich seither geändert – neu suchen {IM_FENSTER}."):
+        (
+            "[Fachwerk:Le] appartient à un état antérieur : [Scheibe:le], les [Lager:pl], les "
+            "[Last:pl] ou [Verfahren:le] ont changé depuis – relancer la recherche {IM_FENSTER}."),
+    "Das gespeicherte Fachwerk lässt sich nicht lesen – neu suchen {IM_FENSTER}.":
+        "[Fachwerk:Le] enregistré est illisible – relancer la recherche {IM_FENSTER}.",
+    "Noch kein Fachwerk gesucht – {IM_FENSTER}.":
+        "Pas encore de recherche [Fachwerk:du] – {IM_FENSTER}.",
+    "im Fenster «Verfahren» mit «Fachwerk suchen»":
+        "dans la fenêtre « [Verfahren:Sg] » avec « Chercher [Fachwerk:un] »",
 }

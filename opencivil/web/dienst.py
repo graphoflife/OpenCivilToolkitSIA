@@ -665,7 +665,7 @@ def _vorlage(wahl: Mapping[str, Any]) -> vorlagen.Vorlage:
     try:
         return vorlagen.vorlage(str(wahl.get("art") or ""))
     except ValueError as fehler:
-        raise DienstFehler(400, str(fehler)) from None
+        raise DienstFehler(400, meldung_von(fehler)) from None
 
 
 @anfrage
@@ -684,7 +684,7 @@ def vorlage(wahl: dict) -> Dict[str, Any]:
     try:
         teile = _vorlage(wahl).bauen(**_vorlagenwahl(wahl))
     except ValueError as fehler:
-        return {"fehler": str(fehler), "teile": None}
+        return {"fehler": meldung_von(fehler), "teile": None}
     return {"fehler": None, "teile": teile.als_dict()}
 
 
@@ -755,7 +755,7 @@ def vorlage_einsetzen(projekt: Projekt, kennung: str, wahl: dict,
             _vorlage(wahl).schluessel, material=material, stahl=stahl, stoffe=stoffe,
             ursprung=(ursprung[0], ursprung[1]), **_vorlagenwahl(wahl))
     except ValueError as fehler:
-        raise DienstFehler(400, str(fehler)) from None
+        raise DienstFehler(400, meldung_von(fehler)) from None
     d = eintrag.als_dict()
     listen = ("knoten", "flaechen", "staebe", "stablinien", "schubwaende", "hilfslinien")
     return {"neu": neu, "elemente": {liste: d[liste] for liste in listen}}

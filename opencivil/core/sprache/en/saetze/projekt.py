@@ -1461,4 +1461,9 @@ SAETZE: Dict[str, str] = {
             "[Querschnitt:sg] of a downstand [Balken:sg] from the [Querschnittsanalyse:sg]. Fixed "
             "on the left, a pin-ended [Stütze:sg] on the right; [Eigengewicht:sg], [Auflast:sg] "
             "and [Wind:sg], combined for [Tragsicherheit:sg] and [Gebrauchstauglichkeit:sg]."),
+    "{grund} ({namen})": "{grund} ({namen})",
+    "das Material gemäss Querschnitt": "the [Material:sg] according to the [Querschnitt:sg]",
+    "{staebe} {n:ist|sind} im System kein Stab mehr.":
+        "{staebe} {n:is|are} no longer [Stab:a] in the system.",
+    "{staebe} {n:nimmt|nehmen} {was}, aber {grund}": "{staebe} {n:takes|take} {was}, but {grund}",
 }

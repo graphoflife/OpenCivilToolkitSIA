@@ -355,4 +355,28 @@ SAETZE: Dict[str, str] = {
             "ψ est calculé avec d {wo} : avec [statische Höhe:le] la plus petite, [Platte:le] "
             "tourne le plus – c’est du côté de la sécurité. Le même ψ vaut pour chaque "
             "[Schnitt:sg] ; k_r est calculé pour chaque [Schnitt:sg] avec son d."),
+    "Kein HALFEN HDB erfüllt alle Bedingungen; gerechnet ist der stärkste Versuch.":
+        "Aucun HALFEN HDB ne remplit toutes les conditions ; on retient l’essai le plus fort.",
+    "Kein HALFEN HDB passt in diese Platte.":
+        "Aucun HALFEN HDB ne trouve place dans cette [Platte:sg].",
+    "Kein ancoPLUS erfüllt alle Bedingungen; gerechnet ist der stärkste Versuch.":
+        "Aucun ancoPLUS ne remplit toutes les conditions ; on retient l’essai le plus fort.",
+    "Kein ancoPLUS passt in diese Platte.":
+        "Aucun ancoPLUS ne trouve place dans cette [Platte:sg].",
+    "Keine Bügel erfüllen alle Bedingungen; gerechnet ist der stärkste Versuch.":
+        (
+            "Aucune disposition [Bügel:de] ne remplit toutes les conditions ; on retient l’essai "
+            "le plus fort."),
+    "Keine Bügel passen in diese Platte.":
+        "Aucune disposition [Bügel:de] ne trouve place dans cette [Platte:sg].",
+    "an der Stütze": "à [Stütze:le]",
+    "den Stufen der Bereiche": "aux paliers des zones",
+    "neben der Stütze": "à côté [Stütze:du]",
+    "seiner Stufe": "son palier",
+    "{bereich} ist zu klein für {leisten} {wo}": "{bereich} est trop petit pour des {leisten} {wo}",
+    "{grund}: mit c_nom Abstand zu {stufe} behält keine {leiste} genug {element}.":
+        (
+            "{grund} : à la distance c_nom {stufe}, aucun élément « {leiste} » ne garde assez de "
+            "{element}."),
+    "{wo} ist zu wenig Platz für {leisten}": "{wo}, la place manque pour des {leisten}",
 }

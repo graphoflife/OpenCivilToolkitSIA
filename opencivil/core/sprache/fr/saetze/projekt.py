@@ -1481,4 +1481,10 @@ SAETZE: Dict[str, str] = {
             "d’[Balken:un] en retombée tirée [Querschnittsanalyse:du]. [Einspannung:Un] à gauche, "
             "à droite une [Stütze:sg] pendulaire ; [Eigengewicht:sg], [Auflast:sg] et [Wind:sg], "
             "combinés en [Tragsicherheit:sg] et [Gebrauchstauglichkeit:sg]."),
+    "{grund} ({namen})": "{grund} ({namen})",
+    "das Material gemäss Querschnitt": "[Material:le] selon [Querschnitt:le]",
+    "{staebe} {n:ist|sind} im System kein Stab mehr.":
+        "{staebe} {n:n’est|ne sont} plus [Stab:un] du système.",
+    "{staebe} {n:nimmt|nehmen} {was}, aber {grund}":
+        "{staebe} {n:prend|prennent} {was}, mais {grund}",
 }

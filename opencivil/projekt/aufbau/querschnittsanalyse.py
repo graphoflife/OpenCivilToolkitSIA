@@ -25,9 +25,10 @@ from __future__ import annotations
 from dataclasses import replace
 from typing import TYPE_CHECKING, Any, Callable, Dict, Iterable, List, Mapping, Tuple
 
+from opencivil.core.sprache import meldung_von
 from opencivil.material.basis import Baustoff, Baustoffart
 from opencivil.projekt.felder import als_groesse
-from opencivil.projekt.meldung import ProjektFehler, ort_von
+from opencivil.projekt.meldung import Ort, ProjektFehler, gemeldet, ort_von
 from opencivil.projekt.materialfelder import stoffe_des_felds
 from opencivil.projekt.querschnittsanalyse import QuerschnittsanalyseEintrag
 from opencivil.projekt.qa_elemente import SchubwandEintrag, StabEintrag, StablinieEintrag
@@ -103,7 +104,7 @@ def bauen(art: "Bauteilart", eintrag: QuerschnittsanalyseEintrag,
     try:
         analyse = _analyse(eintrag, aufbau.baustoffe, praefix=f"{art.raum}.{eintrag.kennung}")
     except GeometrieFehler as fehler:
-        raise ProjektFehler(str(fehler), wo=ort_von(eintrag), falsch=fehler.falsch) from None
+        raise ProjektFehler(meldung_von(fehler), wo=ort_von(eintrag), falsch=fehler.falsch) from None
     analyse.ins_rechenwerk(aufbau.werk)
     teil = Bauteil(eintrag, art, analyse)
     if analyse.bauweise is not Bauweise.STAHLBETON:
@@ -132,7 +133,7 @@ def danach(art: "Bauteilart", eintrag: QuerschnittsanalyseEintrag, teil: Bauteil
         aufbau.werk.registriere(herleitung)
         teil.vorab.append(herleitung.id)
         for satz in aus.hinweise:
-            aufbau.warnen(teil.raum, f"{ort_von(eintrag)}: {satz}")
+            aufbau.warnen(teil.raum, gemeldet(ort_von(eintrag), satz))
         eintrag = replace(eintrag, lastfaelle=[*eintrag.lastfaelle, *aus.lastfaelle])
     _nachweise(eintrag, analyse, teil, aufbau)
     _schubfluss(eintrag, analyse, teil, aufbau)
@@ -247,7 +248,7 @@ def _stahl(eintrag: QuerschnittsanalyseEintrag, analyse: Querschnittsanalyse, te
                          StahlQuerkraftQA(analyse, lastfaelle, kennzahlen))
     mit_torsion = [l.name for l in lastfaelle if l.T]
     if mit_torsion:
-        aufbau.warnen(teil.raum, f"{ort_von(eintrag)}, {', '.join(mit_torsion)}: {OHNE_TORSION}")
+        aufbau.warnen(teil.raum, gemeldet(Ort(*ort_von(eintrag).stufen, *mit_torsion), OHNE_TORSION))
     stabfaelle = eintrag.stabfaelle()
     if stabfaelle:
         aufbau.eintragen(teil, "qa_stahl_stabilitaet", eintrag.kennung,
@@ -288,7 +289,7 @@ def _verbund(eintrag: QuerschnittsanalyseEintrag, analyse: Querschnittsanalyse, 
     mit_torsion = [l.name for l in lastfaelle if l.T]
     if mit_torsion:
         aufbau.warnen(teil.raum,
-                      f"{ort_von(eintrag)}, {', '.join(mit_torsion)}: {OHNE_TORSION_VERBUND}")
+                      gemeldet(Ort(*ort_von(eintrag).stufen, *mit_torsion), OHNE_TORSION_VERBUND))
     stabfaelle = eintrag.stabfaelle()
     if stabfaelle:
         aufbau.eintragen(teil, "qa_verbund_stuetze", eintrag.kennung,
@@ -317,7 +318,7 @@ def _blechverbund(eintrag: QuerschnittsanalyseEintrag, analyse: Querschnittsanal
                          BlechSchubQA(analyse, lastfaelle, kennzahlen))
     quer = [l.name for l in lastfaelle if any(getattr(l, g) for g in NICHT_IN_DER_BLECHDECKE)]
     if quer:
-        aufbau.warnen(teil.raum, f"{ort_von(eintrag)}, {', '.join(quer)}: {EINE_RICHTUNG}")
+        aufbau.warnen(teil.raum, gemeldet(Ort(*ort_von(eintrag).stufen, *quer), EINE_RICHTUNG))
     aufbau.kennzahlen_eintragen(teil, kennzahlen)
 
 

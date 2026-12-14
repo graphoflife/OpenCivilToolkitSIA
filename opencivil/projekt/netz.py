@@ -45,7 +45,7 @@ from typing import (Any, Callable, Dict, Iterable, Iterator, List, Mapping, Opti
 from opencivil.core.sprache import T
 from opencivil.projekt.feldkatalog import katalogname
 from opencivil.projekt.lesen import lesen
-from opencivil.projekt.meldung import ProjektFehler, ort_von
+from opencivil.projekt.meldung import ProjektFehler, gemeldet, ort_von
 
 #: Ein Ort beim Zeichnen ohne Oberflaeche: die Kennung eines Knotens oder
 #: seine Koordinaten, in den Achsen und der Einheit des Bauteils -- ``(x, y)``
@@ -310,7 +310,7 @@ class ZeichnungInDerEbene:
         """
         art = self.teilart(liste)
         teile = getattr(self, liste)
-        eintrag = lesen(art.klasse, felder, f"{ort_von(self)}: {art.heisst}", art.klasse(
+        eintrag = lesen(art.klasse, felder, gemeldet(ort_von(self), art.heisst), art.klasse(
             kennung=neue_kennung(self, art.vorsilbe, (e.kennung for e in teile))))
         teile.append(eintrag)
         return eintrag

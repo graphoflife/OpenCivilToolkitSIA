@@ -1460,4 +1460,10 @@ SAETZE: Dict[str, str] = {
             "[Balken:un] ribassata [Querschnittsanalyse:dal]. A sinistra incastrato, a destra "
             "[Stütze:un] pendolare; [Eigengewicht:sg], [Auflast:sg] e [Wind:sg], combinati in "
             "[Tragsicherheit:sg] ed [Gebrauchstauglichkeit:sg]."),
+    "{grund} ({namen})": "{grund} ({namen})",
+    "das Material gemäss Querschnitt": "[Material:il] secondo [Querschnitt:il]",
+    "{staebe} {n:ist|sind} im System kein Stab mehr.":
+        "{staebe} non {n:è|sono} più [Stab:un] del sistema.",
+    "{staebe} {n:nimmt|nehmen} {was}, aber {grund}":
+        "{staebe} {n:prende|prendono} {was}, ma {grund}",
 }

@@ -1,5 +1,5 @@
 ---
-erzeugt: 7bae8b6f359c
+erzeugt: ee4018923e74
 art: modul
 tags: [modul]
 ---
@@ -110,6 +110,7 @@ Zelle nicht, mit der gerechnet wird.
 
 ## Braucht
 
+- [[opencivil.core.sprache]]
 - [[opencivil.querschnitt.geometrie]]
 - [[opencivil.querschnitt.schubwaende]]
 

@@ -48,7 +48,7 @@ from opencivil.core.einheiten import (
 )
 from opencivil.core.protokoll import Abschnitt
 from opencivil.core.rechenobjekt import Rechenobjekt
-from opencivil.core.sprache import T
+from opencivil.core.sprache import T, verbunden
 from opencivil.core.vorgaben import SCHICHT, Feld, Gruppe
 from opencivil.core.wahl import Wahl
 from opencivil.core.wert import WertDef, kennung_aus
@@ -160,9 +160,10 @@ class Umrechnung(Wahl):
 
     @property
     def erklaerung(self) -> str:
-        return {Umrechnung.GRUNDLAGE: T("η_a ist der Grenzwert der Grundlage."),
-                Umrechnung.HAND: T("η_a von Hand, höchstens der Grenzwert der Grundlage.")}[self] \
-            + " " + GRENZWERT_GILT
+        return verbunden((
+            {Umrechnung.GRUNDLAGE: T("η_a ist der Grenzwert der Grundlage."),
+             Umrechnung.HAND: T("η_a von Hand, höchstens der Grenzwert der Grundlage.")}[self],
+            GRENZWERT_GILT), " ")
 
 
 class Spitze(Wahl):

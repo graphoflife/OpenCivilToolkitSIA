@@ -50,6 +50,21 @@ from opencivil.core.sprache.text import Satz  # noqa: E402
 #: dazwischen in ›…‹ und bleibt.
 _MARKIERT = re.compile(r"‹[^‹›]*›")
 
+
+def _ohne_marken(text: str) -> str:
+    """
+    ``text`` ohne alles Übersetzte -- auch verschachtelt: ein übersetzter
+    Satz, in einen anderen eingesetzt, steht in dessen ›…‹ in eigenen ‹…›.
+    Bis 2026-12-14 ging das nur eine Ebene tief, und rund hundert Zeilen
+    zählten als deutsch, obwohl sie übersetzt waren.
+    """
+    while True:
+        kuerzer = _MARKIERT.sub("", text)
+        if kuerzer == text:
+            return text
+        text = kuerzer
+
+
 #: Eine Normstelle bleibt in jeder Sprache, wie sie ist.
 _NORMSTELLE = re.compile(r"^SIA \d")
 
@@ -84,7 +99,7 @@ def deutsch_in(daten: Any, herleitung: bool = False) -> Dict[str, List[str]]:
             for innen in wert:
                 gehen(innen, teil)
         elif isinstance(wert, str):
-            rest = _MARKIERT.sub("", wert)
+            rest = _ohne_marken(wert)
             gefunden[teil] += [z.strip() for z in rest.splitlines()
                                if sprachquellen.deutsch(z) and not _NORMSTELLE.match(z.strip())]
 

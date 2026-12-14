@@ -1,5 +1,5 @@
 ---
-erzeugt: 09fcf93c96ab
+erzeugt: 98e1c551a0a7
 art: modul
 tags: [modul]
 ---
@@ -259,6 +259,7 @@ Setzt die Sprache einer Ausgabe, die keine nennt ([[opencivil.core.sprache#vorga
 - [[opencivil.projekt.aufbau.mauerwerk]]
 - [[opencivil.projekt.aufbau.pfahl]]
 - [[opencivil.projekt.aufbau.platte]]
+- [[opencivil.projekt.aufbau.querschnittsanalyse]]
 - [[opencivil.projekt.aufbau.setzung]]
 - [[opencivil.projekt.aufbau.zeichnung]]
 - [[opencivil.projekt.aus_system]]
@@ -312,6 +313,7 @@ Setzt die Sprache einer Ausgabe, die keine nennt ([[opencivil.core.sprache#vorga
 - [[opencivil.querschnitt.vorlagen]]
 - [[opencivil.querschnitt.werkstoffe]]
 - [[opencivil.querschnitt.werkstoffgesetz]]
+- [[opencivil.querschnitt.zeichnung]]
 - [[opencivil.querschnitt.zugseite]]
 - [[opencivil.spannungsanalyse.art]]
 - [[opencivil.spannungsanalyse.bild]]
@@ -359,3 +361,4 @@ Setzt die Sprache einer Ausgabe, die keine nennt ([[opencivil.core.sprache#vorga
 - [[opencivil.web.systemkatalog]]
 - [[opencivil.web.werkstoffkurven]]
 - [[opencivil.web.zeichendaten]]
+- [[opencivil.web.zeichengeometrie]]

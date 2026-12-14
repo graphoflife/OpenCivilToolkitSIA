@@ -188,7 +188,45 @@ Entschieden (Benutzer, 2026-12-12):
             professional, personne qualifiée, persona qualificata; fr «encore
             en cours d’élaboration», it «in fase di elaborazione», weil
             développement und sviluppo im Lexikon die Herleitung sind
-- [ ] 7.10 Durchsicht
+- [x] 7.10 Durchsicht (2026-12-14): ein Helfer las das Gerüst ohne meine
+      Begründungen und mass zur Laufzeit, wo ein Satz seine Vorlage verliert
+      - [x] Behoben: `str(fehler)` an zehn Stellen (`meldung_von`), Ort und
+            Satz im f-String (Warnungen der Querschnittsanalyse, `netz.py`,
+            die `wo` der Querschnittsanalyse), die Sätze der Ergebniskarte,
+            der Mauerwerksurteile und der Geschosse im Erdbeben, die Titel
+            im Katalog (Bauwerksklasse, Feuchteklasse, «stossartig»), die
+            Erklärung von η_a, die Grenzen der Spannungsanalyse, die Gründe
+            beim Durchstanzen und die Meldungen der Fachwerksuche
+      - [x] Neu: `TestKeinSatzImFString` wacht darüber, dass kein Satz in
+            einem f-String steht – die Sperrklinke im Quelltext sah die ohne
+            deutsches Wort nicht; was bleibt, steht in seinem `BLEIBT`
+      - [x] Die Sprachprobe nimmt verschachtelte Marken ganz weg: 97 Zeilen
+            zählten als deutsch, obwohl übersetzt
+      - [ ] Die Sprachprobe zählt die Namen der Beispiele mit («Feld», «OCT
+            Projekt») und alle Sprachen zusammen; `test_fertig_heisst_nichts_
+            deutsch` verlangt die Summe null, `sprachquellen.bereit()` urteilt
+            je Sprache. Namen ausnehmen und je Sprache zählen, sonst wird
+            keine Sprache fertig
+      - [ ] Doppelte Regeln in Kern und Seite: die Aufzählung dreimal
+            (`_aufzaehlen`, `aufzaehlen` in `sprache.js`, `undListe` in
+            `dom.js`); `erdbeben.js:234` macht den Satzanfang selbst
+            (`m.grund[0].toUpperCase()`); rund 42-mal `${a}: ${b}` in der
+            Seite, ohne das schmale Leerzeichen des Französischen
+      - [ ] Ohne Test: dass eine Übersetzung eines Satzes der Seite nur
+            `{name}` und `{n:a|b}` braucht; dass «Feld|maske» in der Seite
+            auf «Feld» zurückfällt, wenn nur dieses übersetzt ist
+      - [ ] `sprache_nachziehen` prüft nicht, ob der alte Satz noch anderswo
+            steht – dort fiele die Übersetzung still weg –, und lässt den
+            Eintrag im Gebiet von vorher
+      - [ ] `text.py`: `_VORLAGEN` ist zweimal vergeben (Zeile 141 eine
+            Zahl, 513 ein dict); die Sprache als globale Vorgabe
+            (`vorgabe_setzen`) ist nur in Pyodide sicher, nicht im Server mit
+            mehreren Fäden
+      - [ ] Die Fehler der App «Python» (`konsole/`) kommen als Text von
+            Python, ein `ProjektFehler` darin deutsch
+      - [ ] Fürs Gegenlesen: «Leiste», «Anker» und «Bügelschenkel» stehen
+            in den Tafeln gross, als Beschriftung – mitten im Satz der Gründe
+            beim Durchstanzen dann auch («aucun élément «Rail»»)
 - [ ] 7.11 Notizen
 
 ---

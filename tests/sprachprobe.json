@@ -5,11 +5,11 @@
    "oberflaeche": 49
   },
   "bericht jeder nachweis": {
-   "herleitung": 16819,
+   "herleitung": 16565,
    "oberflaeche": 0
   },
   "bericht startbeispiel": {
-   "herleitung": 1767,
+   "herleitung": 1651,
    "oberflaeche": 0
   },
   "claude arten": {
@@ -530,7 +530,7 @@
   },
   "katalog": {
    "herleitung": 0,
-   "oberflaeche": 124
+   "oberflaeche": 98
   },
   "programm aktualisierung": {
    "herleitung": 0,
@@ -545,12 +545,12 @@
    "oberflaeche": 0
   },
   "rechnen jeder nachweis": {
-   "herleitung": 14463,
-   "oberflaeche": 1841
+   "herleitung": 14338,
+   "oberflaeche": 1757
   },
   "rechnen startbeispiel": {
-   "herleitung": 1289,
-   "oberflaeche": 166
+   "herleitung": 1231,
+   "oberflaeche": 137
   }
  },
  "ausserhalb": {
@@ -609,14 +609,14 @@
   "opencivil/durchstanzen/herleitung.py": 26,
   "opencivil/durchstanzen/kennwerte.py": 16,
   "opencivil/durchstanzen/kennzahl.py": 13,
-  "opencivil/durchstanzen/mit_bewehrung.py": 51,
+  "opencivil/durchstanzen/mit_bewehrung.py": 46,
   "opencivil/durchstanzen/nachweis.py": 17,
   "opencivil/durchstanzen/produkte.py": 16,
   "opencivil/durchstanzen/rotation.py": 17,
   "opencivil/durchstanzen/schnitt.py": 4,
   "opencivil/durchstanzen/stufen.py": 25,
   "opencivil/durchstanzen/stufenleisten.py": 4,
-  "opencivil/durchstanzen/systeme.py": 24,
+  "opencivil/durchstanzen/systeme.py": 18,
   "opencivil/durchstanzen/weg.py": 7,
   "opencivil/erdbeben/ersatzkraft.py": 31,
   "opencivil/erdbeben/kern.py": 8,
@@ -628,7 +628,7 @@
   "opencivil/fachwerkmodell/simp.py": 5,
   "opencivil/fachwerkmodell/skelett.py": 1,
   "opencivil/fachwerkmodell/suche.py": 1,
-  "opencivil/fachwerkmodell/werk.py": 6,
+  "opencivil/fachwerkmodell/werk.py": 2,
   "opencivil/fassung.py": 12,
   "opencivil/geotechnik/fundament.py": 5,
   "opencivil/geotechnik/gleiten.py": 7,
@@ -735,8 +735,8 @@
   "opencivil/programm/starter.py": 12,
   "opencivil/programm/system.py": 14,
   "opencivil/projekt/aufbau/__init__.py": 12,
-  "opencivil/projekt/aufbau/aus_system.py": 11,
-  "opencivil/projekt/aufbau/balkensystem.py": 9,
+  "opencivil/projekt/aufbau/aus_system.py": 10,
+  "opencivil/projekt/aufbau/balkensystem.py": 8,
   "opencivil/projekt/aufbau/boeschung.py": 2,
   "opencivil/projekt/aufbau/faelle.py": 1,
   "opencivil/projekt/aufbau/kern.py": 6,
@@ -775,12 +775,12 @@
   "opencivil/projekt/staebe.py": 4,
   "opencivil/querschnitt/abtrennen.py": 2,
   "opencivil/querschnitt/analyse.py": 20,
-  "opencivil/querschnitt/bauweise.py": 5,
+  "opencivil/querschnitt/bauweise.py": 4,
   "opencivil/querschnitt/bewehrungselemente.py": 1,
   "opencivil/querschnitt/fasern.py": 2,
   "opencivil/querschnitt/geometrie.py": 13,
   "opencivil/querschnitt/gesetzwahl.py": 4,
-  "opencivil/querschnitt/interaktion.py": 3,
+  "opencivil/querschnitt/interaktion.py": 2,
   "opencivil/querschnitt/lagenaufbau.py": 9,
   "opencivil/querschnitt/platte.py": 6,
   "opencivil/querschnitt/profilblech.py": 1,

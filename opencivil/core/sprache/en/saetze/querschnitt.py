@@ -231,4 +231,8 @@ SAETZE: Dict[str, str] = {
             "from the table, and how many of them ({TABELLE_7})."),
     "Zug links": "tension on the left",
     "Zug rechts": "tension on the right",
+    "{art}, Punkt C": "{art}, point C",
+    "Einen Querschnitt aus {teile} rechnet das Werkzeug nicht.":
+        "The tool does not calculate [Querschnitt:a] made of {teile}.",
+    "{art} ({namen})": "{art} ({namen})",
 }

@@ -32,7 +32,7 @@ from __future__ import annotations
 import math
 from typing import List, Optional, Sequence, Tuple
 
-from opencivil.core.sprache import T
+from opencivil.core.sprache import T, meldung_von
 from opencivil.decke import geometrie as geo
 from opencivil.decke.herleitung import als_ort
 from opencivil.fachwerkmodell.modell import Lager, Modell, Umriss
@@ -83,7 +83,7 @@ def _umriss(u: Umriss) -> Optional[Meldung]:
     try:
         polygon_pruefen(u.ecken, u.name)
     except GeometrieFehler as fehler:
-        return Meldung(str(fehler), (u.name,))
+        return Meldung(meldung_von(fehler), (u.name,))
     return None
 
 

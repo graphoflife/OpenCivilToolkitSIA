@@ -33,7 +33,7 @@ from __future__ import annotations
 from itertools import combinations
 from typing import Dict, List, Optional, Tuple
 
-from opencivil.core.sprache import T, aufgezaehlt
+from opencivil.core.sprache import T, aufgezaehlt, meldung_von
 from opencivil.material.mauerwerk import MAUERWERKSSORTEN
 from opencivil.mauerwerk.modell import TOLERANZ, Oeffnung, Rechteck, Umriss, Wand, Wandlast
 from opencivil.mauerwerk.scheibe import starr_ab
@@ -85,7 +85,7 @@ def _umriss(u: Umriss) -> Optional[Meldung]:
     try:
         polygon_pruefen(u.ecken, u.name)
     except GeometrieFehler as fehler:
-        return Meldung(str(fehler), (u.name,))
+        return Meldung(meldung_von(fehler), (u.name,))
     return None
 
 

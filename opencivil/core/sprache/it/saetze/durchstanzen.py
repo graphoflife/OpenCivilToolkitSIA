@@ -350,4 +350,27 @@ SAETZE: Dict[str, str] = {
             "ψ si calcola con d {wo}: con [statische Höhe:il] minima [Platte:il] ruota di più – "
             "ciò è a favore di sicurezza. Lo stesso ψ vale per ogni [Schnitt:sg]; k_r si calcola "
             "per ogni [Schnitt:sg] con il suo d."),
+    "Kein HALFEN HDB erfüllt alle Bedingungen; gerechnet ist der stärkste Versuch.":
+        "Nessun HALFEN HDB soddisfa tutte le condizioni; è calcolato il tentativo più forte.",
+    "Kein HALFEN HDB passt in diese Platte.":
+        "Nessun HALFEN HDB trova posto in questa [Platte:sg].",
+    "Kein ancoPLUS erfüllt alle Bedingungen; gerechnet ist der stärkste Versuch.":
+        "Nessun ancoPLUS soddisfa tutte le condizioni; è calcolato il tentativo più forte.",
+    "Kein ancoPLUS passt in diese Platte.": "Nessun ancoPLUS trova posto in questa [Platte:sg].",
+    "Keine Bügel erfüllen alle Bedingungen; gerechnet ist der stärkste Versuch.":
+        (
+            "Nessuna disposizione di [Bügel:pl] soddisfa tutte le condizioni; è calcolato il "
+            "tentativo più forte."),
+    "Keine Bügel passen in diese Platte.":
+        "Nessuna disposizione di [Bügel:pl] trova posto in questa [Platte:sg].",
+    "an der Stütze": "[Stütze:al]",
+    "den Stufen der Bereiche": "ai gradini delle zone",
+    "neben der Stütze": "accanto [Stütze:al]",
+    "seiner Stufe": "il suo gradino",
+    "{bereich} ist zu klein für {leisten} {wo}": "{bereich} è troppo piccolo per {leisten} {wo}",
+    "{grund}: mit c_nom Abstand zu {stufe} behält keine {leiste} genug {element}.":
+        (
+            "{grund}: alla distanza c_nom {stufe}, nessun elemento «{leiste}» conserva abbastanza "
+            "{element}."),
+    "{wo} ist zu wenig Platz für {leisten}": "{wo} lo spazio non basta per {leisten}",
 }

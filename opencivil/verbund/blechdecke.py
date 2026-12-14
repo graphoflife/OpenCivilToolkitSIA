@@ -177,7 +177,7 @@ class Laengsschub:
         fehlt = self.fehlt
         if not fehlt:
             return ""
-        return f"{aufgezaehlt(fehlt)} {'fehlen' if len(fehlt) > 1 else 'fehlt'}"
+        return T("{angaben} {n:fehlt|fehlen}", angaben=aufgezaehlt(fehlt), n=len(fehlt))
 
 
 def plastisch(verbund: Verbundquerschnitt, zug: Sequence[float], druck: Sequence[float],

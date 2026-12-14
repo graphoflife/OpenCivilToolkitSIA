@@ -231,4 +231,8 @@ SAETZE: Dict[str, str] = {
             "area dalla tabella, e quanti ({TABELLE_7})."),
     "Zug links": "trazione a sinistra",
     "Zug rechts": "trazione a destra",
+    "{art}, Punkt C": "{art}, punto C",
+    "Einen Querschnitt aus {teile} rechnet das Werkzeug nicht.":
+        "Lo strumento non calcola [Querschnitt:un] composta da {teile}.",
+    "{art} ({namen})": "{art} ({namen})",
 }

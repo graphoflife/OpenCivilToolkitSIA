@@ -329,17 +329,19 @@ def _warum_keines(n: "Durchstanzen", werte: _Werte, ort: Ort) -> Tuple[str, str]
     if not platz.mit_bereichen or _suchen(n, replace(werte, platz=Platz(platz.h)), ort) is None:
         if not ort.zusatz:
             return system.warum_keines, system.KEINES
-        return system.warum_keines, f"{satzanfang(ort.zusatz)}: {system.KEINES}"
+        return system.warum_keines, T("{wo}: {grund}", wo=satzanfang(ort.zusatz),
+                                      grund=system.KEINES)
     if platz.innerhalb:
-        grund = (f"{platz.innerhalb[0].titel} ist zu klein für {system.LEISTEN} "
-                 f"{ort.zusatz or 'an der Stütze'}")
-        stufe = "seiner Stufe"
+        grund = T("{bereich} ist zu klein für {leisten} {wo}", bereich=platz.innerhalb[0].titel,
+                  leisten=system.LEISTEN, wo=ort.zusatz or T("an der Stütze"))
+        stufe = T("seiner Stufe")
     else:
-        grund = (f"{satzanfang(ort.zusatz or 'neben der Stütze')} ist zu wenig Platz für "
-                 f"{system.LEISTEN}")
-        stufe = "den Stufen der Bereiche"
-    return (f"{grund}: mit c_nom Abstand zu {stufe} behält keine {system.LEISTE} genug "
-            f"{system.ELEMENT}.", f"{grund}.")
+        grund = T("{wo} ist zu wenig Platz für {leisten}",
+                  wo=satzanfang(ort.zusatz or T("neben der Stütze")), leisten=system.LEISTEN)
+        stufe = T("den Stufen der Bereiche")
+    return (T("{grund}: mit c_nom Abstand zu {stufe} behält keine {leiste} genug {element}.",
+              grund=grund, stufe=stufe, leiste=system.LEISTE, element=system.ELEMENT),
+            T("{grund}.", grund=grund))
 
 
 def _verankerung_schreiben(p: Protokoll, c_v: float, d_v: float, eta: float,

@@ -15,7 +15,7 @@ from __future__ import annotations
 from functools import partial
 from typing import TYPE_CHECKING, Dict, List, Tuple
 
-from opencivil.core.sprache import T
+from opencivil.core.sprache import T, meldung_von
 from opencivil.durchstanzen.bereiche import Plattenbereich
 from opencivil.durchstanzen.flaeche import GestuetzteFlaeche, Masse
 from opencivil.durchstanzen.kennzahl import Durchstanzkennzahl
@@ -52,7 +52,7 @@ def _ecken(eintrag: DurchstanzEintrag, knoten: List[str], name: str) -> List[Tup
     try:
         polygon_pruefen(punkte, name)
     except GeometrieFehler as fehler:
-        raise ProjektFehler(str(fehler), wo=wo, falsch=True) from None
+        raise ProjektFehler(meldung_von(fehler), wo=wo, falsch=True) from None
     return punkte
 
 
@@ -76,7 +76,7 @@ def bereiche(eintrag: DurchstanzEintrag, flaeche: GestuetzteFlaeche,
     try:
         verschachteln([b.ecken for b in ergebnis], [b.titel for b in ergebnis])
     except GeometrieFehler as fehler:
-        raise ProjektFehler(str(fehler), wo=wo, falsch=True) from None
+        raise ProjektFehler(meldung_von(fehler), wo=wo, falsch=True) from None
     if flaeche.hat_form:
         umriss = flaeche.umriss(masse, 0.0)
         for b in ergebnis:

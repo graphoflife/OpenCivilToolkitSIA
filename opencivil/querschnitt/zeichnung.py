@@ -23,6 +23,7 @@ import math
 from dataclasses import dataclass
 from typing import List, Mapping, Optional, Sequence, Tuple
 
+from opencivil.core.sprache import meldung_von
 from opencivil.querschnitt import geometrie as geo
 from opencivil.querschnitt.geometrie import GeometrieFehler, Linienart, Punkt
 from opencivil.querschnitt.schubwaende import Wandachse
@@ -100,7 +101,7 @@ class Zeichnung:
         self.meldungen.append(Meldung(text=text, elemente=tuple(elemente), fehler=fehler))
 
     def _geometriefehler(self, fehler: GeometrieFehler) -> None:
-        self._melden(str(fehler), *(self._kennung_von.get(n, n) for n in fehler.elemente))
+        self._melden(meldung_von(fehler), *(self._kennung_von.get(n, n) for n in fehler.elemente))
 
     # -- Polygone -------------------------------------------------------------------
 

@@ -72,7 +72,7 @@ from typing import Dict, List, Optional, Sequence, Tuple
 
 from opencivil.core import ebene
 from opencivil.core.ebene import Punkt
-from opencivil.core.sprache import T
+from opencivil.core.sprache import T, verbunden
 from opencivil.core.suche import illinois, winkel_suchen
 from opencivil.querschnitt import geometrie as geo
 from opencivil.querschnitt.fasern import (
@@ -524,7 +524,7 @@ class Querschnitt:
             if not (math.isfinite(stoff.eps_min) or math.isfinite(stoff.eps_max)):
                 continue  # ein Spannglied ohne Verbund: seine Kraft haengt an keiner Dehnung
             ist_beton = stoff.c_punkt is not None
-            art = f"{stoff.wort} {stoff.name}"
+            art = verbunden((stoff.wort, stoff.name), " ")
             bereich = stoff.gesetz.fliessbereich if w in flaechen else None
             v_min, v_max = min(vs), max(vs)
             for v in {v_min, v_max}:
@@ -547,7 +547,7 @@ class Querschnitt:
                 hoehe = v_max - v_min
                 for v in (v_min + anteil * hoehe, v_max - anteil * hoehe):
                     grenzen.append(Dehnungsgrenze(arm=v, eps_min=-eps_c1d,
-                                                  eps_max=math.inf, name=f"{art}, Punkt C"))
+                                                  eps_max=math.inf, name=T("{art}, Punkt C", art=art)))
                 beton = (v_min, v_max) if beton is None else (
                     min(beton[0], v_min), max(beton[1], v_max))
 

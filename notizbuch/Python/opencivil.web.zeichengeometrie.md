@@ -1,5 +1,5 @@
 ---
-erzeugt: eec6b48eb3ef
+erzeugt: 54056e1b7738
 art: modul
 tags: [modul]
 ---
@@ -185,6 +185,7 @@ selbst nicht rechnet, sagt es in seinem Fenster.
 
 - [[opencivil.core.protokoll]]
 - [[opencivil.core.rechenwerk]]
+- [[opencivil.core.sprache]]
 - [[opencivil.material.basis]]
 - [[opencivil.projekt.aufbau.kern]]
 - [[opencivil.projekt.aufbau.querschnittsanalyse]]

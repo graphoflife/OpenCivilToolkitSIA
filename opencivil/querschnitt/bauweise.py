@@ -33,7 +33,7 @@ from __future__ import annotations
 
 from typing import Dict, Iterable, List, Optional, Tuple
 
-from opencivil.core.sprache import T, aufgezaehlt
+from opencivil.core.sprache import T, aufgezaehlt, verbunden
 from opencivil.core.wahl import Wahl
 from opencivil.material.basis import Baustoffart
 
@@ -118,6 +118,8 @@ def bauweise(stoffe: Iterable[Tuple[Baustoffart, str]]) -> Optional[Bauweise]:
             return Bauweise.STAHLBETON
         if Baustoffart.BETON in arten and Baustoffart.SPANNSTAHL not in arten:
             return Bauweise.VERBUND
-    teile = [f"{art.beschriftung} ({', '.join(f'«{n}»' for n in liste)})"
+    teile = [T("{art} ({namen})", art=art.beschriftung,
+               namen=verbunden([T("«{name}»", name=n) for n in liste], ", "))
              for art, liste in namen.items()]
-    raise Mischung(f"Einen Querschnitt aus {aufgezaehlt(teile)} rechnet das Werkzeug nicht.")
+    raise Mischung(T("Einen Querschnitt aus {teile} rechnet das Werkzeug nicht.",
+                     teile=aufgezaehlt(teile)))

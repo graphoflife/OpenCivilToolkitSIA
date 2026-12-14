@@ -26,7 +26,7 @@ from dataclasses import dataclass
 from typing import Any, Callable, Dict, List, Optional
 
 from opencivil.core.rechenwerk import Loesung
-from opencivil.core.sprache import satzanfang
+from opencivil.core.sprache import T, satzanfang
 from opencivil.projekt import Aufbau, Bauteil
 from opencivil.projekt.aufbau import (
     ANALYSE, BALKENSYSTEM, BALKENSYSTEM3D, BAUTEILE, BOESCHUNG, DECKE, DURCHSTANZEN, ERDBEBEN,
@@ -207,5 +207,5 @@ def unfertig(fehlt: Unfertiges) -> Dict[str, Any]:
     widerspricht, etwa ein Beton als Wasser.
     """
     art = next(a for a in BAUTEILE if a.liste == fehlt.liste)
-    meldung = Meldung(f"{satzanfang(fehlt.grund)}.", fehler=fehlt.falsch, unfertig=not fehlt.falsch)
+    meldung = Meldung(T("{grund}.", grund=satzanfang(fehlt.grund)), fehler=fehlt.falsch, unfertig=not fehlt.falsch)
     return ZEICHNUNGEN[art.name].leer([meldung.als_dict()])

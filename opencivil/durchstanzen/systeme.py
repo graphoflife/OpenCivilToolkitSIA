@@ -194,8 +194,8 @@ class AncoPlus(System):
     LEISTE = T("Leiste")
     FORM = "kopfanker"
     ENDEN = T("Köpfe")
-    KEINES = "Kein ancoPLUS passt in diese Platte."
-    KEINES_REICHT = "Kein ancoPLUS erfüllt alle Bedingungen; gerechnet ist der stärkste Versuch."
+    KEINES = T("Kein ancoPLUS passt in diese Platte.")
+    KEINES_REICHT = T("Kein ancoPLUS erfüllt alle Bedingungen; gerechnet ist der stärkste Versuch.")
     STAHL = produkte.STAHL
 
     def elemente(self, d: float, h_A: float) -> List[Element]:
@@ -299,8 +299,8 @@ class Buegel(NachNorm):
     LINIEN = T("Linien")
     FORM = "buegel"
     ENDEN = "Biegungen"
-    KEINES = "Keine Bügel passen in diese Platte."
-    KEINES_REICHT = "Keine Bügel erfüllen alle Bedingungen; gerechnet ist der stärkste Versuch."
+    KEINES = T("Keine Bügel passen in diese Platte.")
+    KEINES_REICHT = T("Keine Bügel erfüllen alle Bedingungen; gerechnet ist der stärkste Versuch.")
     DURCHMESSER = BUEGELDURCHMESSER
 
     def hoehe(self, h: float, c: float, c_v: float) -> float:
@@ -346,8 +346,8 @@ class HalfenHdb(NachNorm):
     LINIEN = T("Leisten")
     FORM = "kopfanker"
     ENDEN = T("Köpfe")
-    KEINES = "Kein HALFEN HDB passt in diese Platte."
-    KEINES_REICHT = "Kein HALFEN HDB erfüllt alle Bedingungen; gerechnet ist der stärkste Versuch."
+    KEINES = T("Kein HALFEN HDB passt in diese Platte.")
+    KEINES_REICHT = T("Kein HALFEN HDB erfüllt alle Bedingungen; gerechnet ist der stärkste Versuch.")
     DURCHMESSER = produkte.HDB_DURCHMESSER
 
     def hoehe(self, h: float, c: float, c_v: float) -> float:

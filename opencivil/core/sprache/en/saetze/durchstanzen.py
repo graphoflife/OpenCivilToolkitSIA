@@ -350,4 +350,21 @@ SAETZE: Dict[str, str] = {
             "ψ uses d {wo}: with the smallest [statische Höhe:sg] the [Platte:sg] rotates most – "
             "this is on the safe side. The same ψ applies at every [Schnitt:sg]; k_r uses the d of"
             " each [Schnitt:sg]."),
+    "Kein HALFEN HDB erfüllt alle Bedingungen; gerechnet ist der stärkste Versuch.":
+        "No HALFEN HDB meets all conditions; the strongest attempt is calculated.",
+    "Kein HALFEN HDB passt in diese Platte.": "No HALFEN HDB fits into this [Platte:sg].",
+    "Kein ancoPLUS erfüllt alle Bedingungen; gerechnet ist der stärkste Versuch.":
+        "No ancoPLUS meets all conditions; the strongest attempt is calculated.",
+    "Kein ancoPLUS passt in diese Platte.": "No ancoPLUS fits into this [Platte:sg].",
+    "Keine Bügel erfüllen alle Bedingungen; gerechnet ist der stärkste Versuch.":
+        "No [Bügel:pl] meet all conditions; the strongest attempt is calculated.",
+    "Keine Bügel passen in diese Platte.": "No [Bügel:pl] fit into this [Platte:sg].",
+    "an der Stütze": "at the [Stütze:sg]",
+    "den Stufen der Bereiche": "the steps of the zones",
+    "neben der Stütze": "next to the [Stütze:sg]",
+    "seiner Stufe": "its step",
+    "{bereich} ist zu klein für {leisten} {wo}": "{bereich} is too small for {leisten} {wo}",
+    "{grund}: mit c_nom Abstand zu {stufe} behält keine {leiste} genug {element}.":
+        "{grund}: at a distance c_nom from {stufe}, no {leiste} keeps enough {element}.",
+    "{wo} ist zu wenig Platz für {leisten}": "{wo} there is too little space for {leisten}",
 }

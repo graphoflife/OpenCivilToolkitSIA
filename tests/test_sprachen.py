@@ -405,6 +405,55 @@ class TestKeinLokalesT(unittest.TestCase):
                     self.assertFalse(lokal, "eine Variable T verdeckt die Vorlage")
 
 
+class TestKeinSatzImFString(unittest.TestCase):
+    """
+    Ein Satz in einem f-String verliert seine Vorlage: ``f"{ort_von(e)}:
+    {grund}"`` gibt gewöhnlichen Text, und am Ausgang bleibt er deutsch.
+    Die Sperrklinke im Quelltext sieht es nicht, wo der f-String kein
+    deutsches Wort hat -- die Durchsicht vom 2026-12-14 fand so gut dreissig
+    Stellen. Was es noch gibt, steht in :data:`BLEIBT`: die Herleitung, die
+    mit Schritt 8 kommt, die Meldungen alter Dateien, die Anleitung an Claude
+    und der Fehler 500 des Dienstes, der schon übersetzt einsetzt. Die Zahl
+    je Datei darf nur sinken.
+    """
+
+    #: Was einen Satz gibt -- ein Aufruf davon in einem f-String verliert ihn.
+    SAETZE = {"T", "satzanfang", "ort_von", "ort_unter", "aufgezaehlt", "verbunden", "gemeldet",
+              "eingesetzt", "meldung_von"}
+
+    BLEIBT = {
+        "opencivil/durchstanzen/kennzahl.py": 1,
+        "opencivil/mauerwerk/querlast.py": 1,
+        "opencivil/mcp/server.py": 1,
+        "opencivil/nachweis/qa_verbund_werte.py": 2,
+        "opencivil/projekt/frueher.py": 4,
+        "opencivil/web/dienst.py": 1,
+    }
+
+    def test_kein_satz_im_f_string(self) -> None:
+        gefunden: dict = {}
+        for pfad in sorted((WURZEL / "opencivil").rglob("*.py")):
+            datei = str(pfad.relative_to(WURZEL))
+            if datei.startswith("opencivil/core/sprache/"):
+                continue
+            for knoten in ast.walk(ast.parse(pfad.read_text(encoding="utf-8"))):
+                if not isinstance(knoten, ast.JoinedStr):
+                    continue
+                for teil in knoten.values:
+                    if isinstance(teil, ast.FormattedValue):
+                        gefunden[datei] = gefunden.get(datei, 0) + sum(
+                            isinstance(k, ast.Call) and isinstance(k.func, ast.Name)
+                            and k.func.id in self.SAETZE for k in ast.walk(teil.value))
+        gefunden = {d: n for d, n in gefunden.items() if n}
+        for datei, n in gefunden.items():
+            with self.subTest(datei=datei):
+                self.assertLessEqual(n, self.BLEIBT.get(datei, 0),
+                                     "ein Satz in einem f-String – T(…), verbunden oder gemeldet")
+        for datei, n in self.BLEIBT.items():
+            with self.subTest(datei=datei):
+                self.assertEqual(gefunden.get(datei, 0), n, "gesunken – BLEIBT nachführen")
+
+
 class TestHtmlZaehlen(unittest.TestCase):
     """Was in index.html zählt: nicht, was data-t markiert, und nicht, was ein eigenes lang hält."""
 

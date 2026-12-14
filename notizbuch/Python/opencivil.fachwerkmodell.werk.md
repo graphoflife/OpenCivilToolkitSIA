@@ -1,5 +1,5 @@
 ---
-erzeugt: 8528c7c99754
+erzeugt: a4ec7a74a31c
 art: modul
 tags: [modul]
 ---
@@ -135,10 +135,10 @@ keinen, nur eine Datei von Hand –, wo die Suche anhielt, was dünn blieb.
 
 - `Verfahrenseinstellung = Union[Einstellung, Formeinstellung]` – Die Zahlen eines der beiden Verfahren – Ground Structure oder SIMP.
 - `THEMA = T('Fachwerkmodell')` – Unter welchem Thema seine Herleitung in der Formelsammlung steht.
-- `IM_FENSTER = 'im Fenster «Verfahren» mit «Fachwerk suchen»'` – Wo die Suche beginnt – in den Meldungen genannt.
-- `NOCH_KEINES = f'Noch kein Fachwerk gesucht – {IM_FENSTER}.'`
-- `VERALTET = f'Das Fachwerk gehört zu einem früheren Stand: Scheibe, Lager, Lasten…`
-- `UNLESBAR = f'Das gespeicherte Fachwerk lässt sich nicht lesen – neu suchen {IM_F…`
+- `IM_FENSTER = T('im Fenster «Verfahren» mit «Fachwerk suchen»')` – Wo die Suche beginnt – in den Meldungen genannt.
+- `NOCH_KEINES = T('Noch kein Fachwerk gesucht – {IM_FENSTER}.', IM_FENSTER=IM_FENSTER)`
+- `VERALTET = T('Das Fachwerk gehört zu einem früheren Stand: Scheibe, Lager, Laste…`
+- `UNLESBAR = T('Das gespeicherte Fachwerk lässt sich nicht lesen – neu suchen {IM_…`
 - `ANGEHALTEN = {Verfahren.GROUND_STRUCTURE: 'Die Suche wurde nach Runde {n} angehalt…` – Was ein angehaltenes Fachwerk ist, je Verfahren – `{n}` die letzte Runde oder der letzte Schritt.
 
 ## Braucht
