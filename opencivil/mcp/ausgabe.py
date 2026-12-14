@@ -6,6 +6,11 @@ es auch koennen. Die Rechnung kommt nicht als ganze Antwort des Dienstes --
 beim Beispiel rund 870 kB --, sondern je Bauteil als seine Karten, wie die
 Zusammenfassung der Seite sie zeigt, mit dem, was der Kern dazu sagt
 (:func:`rechnung`).
+
+Jeder Satz ist eine Vorlage, und Zeilen verbindet :func:`verbunden`: die
+Antwort ist ein Satz, den das Werkzeug erst am Ende in die Sprache der
+Sitzung bringt. Ein f-String oder ``join`` gäbe gewöhnlichen, deutschen
+Text.
 """
 
 from __future__ import annotations
@@ -24,53 +29,64 @@ from opencivil.projekt.meldung import ort_von
 
 def arten() -> str:
     """Die Apps: wie ``app`` sie nennt, wie ihre Felder heissen, und die Sorten der Materialien."""
-    zeilen = ["Die Apps – je mit ihrer Liste, so heisst «app» in den anderen Werkzeugen, und dem "
-              "Namen ihrer Felder (felder):", ""]
+    zeilen = [T("Die Apps – je mit ihrer Liste, so heisst «app» in den anderen Werkzeugen, und "
+                "dem Namen ihrer Felder (felder):"), ""]
     for liste, klasse in LISTEN.items():
-        zeilen.append(f"- {klasse.BEZEICHNUNG}: Liste «{liste}», Felder «{katalogname(klasse)}»")
-    zeilen += ["", "Materialien legt material_anlegen an, je Art mit einer ihrer Sorten:"]
-    zeilen += [f"- {art} ({a.titel}): {', '.join(a.anlegen)}" for art, a in MATERIALARTEN.items()]
-    return "\n".join(zeilen)
+        zeilen.append(T("- {app}: Liste «{liste}», Felder «{felder}»", app=klasse.BEZEICHNUNG,
+                        liste=liste, felder=katalogname(klasse)))
+    zeilen += ["", T("Materialien legt material_anlegen an, je Art mit einer ihrer Sorten:")]
+    zeilen += [verbunden((f"- {art}", T("({titel}): {sorten}", titel=a.titel,
+                                        sorten=", ".join(a.anlegen))))
+               for art, a in MATERIALARTEN.items()]
+    return verbunden(zeilen, "\n")
 
 
 def ueberblick(sitzung: Sitzung) -> str:
     """Die Mappe in einer Zeile: ihre Datei, ihre Projekte, welches gewaehlt ist."""
     mappe = sitzung.offen()
-    datei = f"Datei {sitzung.pfad}" if sitzung.pfad else "noch ohne Datei"
-    stand = ", ungespeichert" if sitzung.ungespeichert else ""
-    projekte = ", ".join(f"«{p.name}»" + (" (gewählt)" if i == sitzung.gewaehlt else "")
-                         for i, p in enumerate(mappe.projekte))
-    return f"Mappe: {datei}{stand}. {_zahl(len(mappe.projekte), 'Projekt', 'Projekte')}: {projekte}."
+    datei = T("Datei {pfad}", pfad=sitzung.pfad) if sitzung.pfad else T("noch ohne Datei")
+    if sitzung.ungespeichert:
+        datei = T("{datei}, ungespeichert", datei=datei)
+    projekte = verbunden([T("«{name}» (gewählt)", name=p.name) if i == sitzung.gewaehlt
+                          else T("«{name}»", name=p.name)
+                          for i, p in enumerate(mappe.projekte)], ", ")
+    return T("Mappe: {datei}. {n} {n:Projekt|Projekte}: {projekte}.", datei=datei,
+             n=len(mappe.projekte), projekte=projekte)
 
 
 def angepasst(saetze: Sequence[str]) -> str:
     """
     Was das Oeffnen an einer Datei einer aelteren Datenfassung angepasst hat,
-    je Satz eine Zeile -- leer, wo nichts. Gespeichert wird in der Form von
+    je Satz eine Zeile -- leer, wo nichts; ein Absatz für sich. Gespeichert wird in der Form von
     heute; die alte Datei bleibt dabei als Sicherung.
     """
     if not saetze:
         return ""
-    return ("\n\nDie Datei stammt aus einer älteren Fassung. Beim Öffnen angepasst – "
-            "gespeichert wird in der heutigen Form, die alte Datei bleibt dann als Sicherung:\n"
-            + "\n".join(f"- {satz}" for satz in saetze))
+    return verbunden([T("Die Datei stammt aus einer älteren Fassung. Beim Öffnen "
+                                "angepasst – gespeichert wird in der heutigen Form, die alte "
+                                "Datei bleibt dann als Sicherung:"),
+                      *(verbunden(("-", satz)) for satz in saetze)], "\n")
 
 
 def eintraege(sitzung: Sitzung, listen: Iterable[str]) -> str:
     """Je App die Eintraege des gewaehlten Projekts, mit Kennung -- die Sandbox heisst so."""
     projekt = sitzung.projekt
-    zeilen = [f"Projekt «{projekt.name}»:"]
+    zeilen = [T("Projekt «{name}»:", name=projekt.name)]
     for liste in listen:
         alle = getattr(projekt, liste)
-        zeilen.append(f"- {LISTEN[liste].BEZEICHNUNG} ({liste}): "
-                      + (", ".join(_eintrag(e) for e in alle) if alle else "noch keine"))
-    return "\n".join(zeilen)
+        zeilen.append(T("- {app} ({liste}): {eintraege}", app=LISTEN[liste].BEZEICHNUNG,
+                        liste=liste, eintraege=verbunden([_eintrag(e) for e in alle], ", ")
+                        if alle else T("noch keine")))
+    return verbunden(zeilen, "\n")
 
 
 def _eintrag(e: Any) -> str:
     if isinstance(e, MaterialEintrag):
-        eigen = ", eigenes" if e.eigenstaendig else ""
-        return f"{name_von(e)} ({e.kennung}, {MATERIALARTEN[e.art].titel}{eigen})"
+        art = MATERIALARTEN[e.art].titel
+        if e.eigenstaendig:
+            return T("{name} ({kennung}, {art}, eigenes)", name=name_von(e), kennung=e.kennung,
+                     art=art)
+        return T("{name} ({kennung}, {art})", name=name_von(e), kennung=e.kennung, art=art)
     return f"{e.name} ({e.kennung})"
 
 
@@ -91,16 +107,17 @@ def rechnung(daten: Mapping[str, Any], projekt: Projekt, nur: str = "") -> str:
     gezeigt = ([m for m in projekt.materialien if m.kennung in hinweise]
                + [e for e in projekt.bauteile() if not nur or e.kennung == nur])
     alle = [u for e in gezeigt for u in urteile.get(e.kennung, ())]
-    kopf = f"# Projekt «{projekt.name}» – {_stand(alle)}"
-    teile = [kopf if nur else f"{kopf}\n\nOhne die Sandboxen gerechnet, wie der Bericht."]
+    kopf = T("# Projekt «{name}» – {stand}", name=projekt.name, stand=_stand(alle))
+    teile = [kopf if nur else
+             verbunden((kopf, T("Ohne die Sandboxen gerechnet, wie der Bericht.")), "\n\n")]
     for e in gezeigt:
         teile.append(_bauteil(e, daten["zusammenfassungen"].get(e.kennung, []),
                               urteile.get(e.kennung, []), hinweise.get(e.kennung, []),
                               e.kennung in unfertig))
-    fehlende = [f"- {f['beschreibung']} ({f['id']})" for f in daten["fehlende"]]
+    fehlende = [verbunden(("-", f["beschreibung"], f"({f['id']})")) for f in daten["fehlende"]]
     if fehlende:
-        teile.append("## Es fehlen Eingaben\n\n" + "\n".join(fehlende))
-    return "\n\n".join(teile)
+        teile.append(verbunden((T("## Es fehlen Eingaben"), verbunden(fehlende, "\n")), "\n\n"))
+    return verbunden(teile, "\n\n")
 
 
 def _bauteil(e: Any, karten: List[dict], urteile: List[dict], hinweise: List[dict],
@@ -113,17 +130,17 @@ def _bauteil(e: Any, karten: List[dict], urteile: List[dict], hinweise: List[dic
     Nachweis gibt, sagt schon der Kopf, und warum, sagt ein Hinweis; der
     Satz der Karte stuende doppelt da.
     """
-    stand = "rechnet nicht" if unfertig else _stand(urteile)
-    teile = [f"## {ort_von(e)} ({e.kennung}) – {stand}"]
+    stand = T("rechnet nicht") if unfertig else _stand(urteile)
+    teile = [verbunden(("##", ort_von(e), f"({e.kennung})", "–", stand))]
     for karte in karten:
         teile += [b["markdown"].rstrip() for b in karte["bloecke"]]
         teile.append(_punkte(s["text"] for s in karte["saetze"] if s["art"] != "leer"))
     teile.append(_punkte(h["text"] for h in hinweise))
-    return "\n\n".join(t for t in teile if t)
+    return verbunden([t for t in teile if t], "\n\n")
 
 
 def _punkte(texte: Iterable[str]) -> str:
-    return "\n".join(f"- {text}" for text in texte)
+    return verbunden([verbunden(("-", text)) for text in texte], "\n")
 
 
 def _stand(urteile: List[dict]) -> str:
@@ -156,7 +173,3 @@ def _je_eintrag(stuecke: Iterable[dict]) -> Dict[str, List[dict]]:
     for stueck in stuecke:
         je.setdefault(kennung_im_raum(stueck["raum"]), []).append(stueck)
     return je
-
-
-def _zahl(n: int, einzahl: str, mehrzahl: str) -> str:
-    return f"{n} {einzahl if n == 1 else mehrzahl}"

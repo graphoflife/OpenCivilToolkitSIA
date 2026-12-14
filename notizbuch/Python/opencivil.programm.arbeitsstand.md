@@ -1,5 +1,5 @@
 ---
-erzeugt: 188da860cf50
+erzeugt: b775591c6657
 art: modul
 tags: [modul]
 ---
@@ -75,6 +75,7 @@ geloescht – ausser eine spaetere Ablage derselben Seite ist schon da.
 
 ## Braucht
 
+- [[opencivil.core.sprache]]
 - [[opencivil.programm.anwesenheit]]
 - [[opencivil.projekt.datei]]
 - [[opencivil.web.dienst]]

@@ -60,6 +60,7 @@ from pathlib import Path, PurePosixPath
 from typing import Any, Callable, Dict, Optional, Tuple
 
 from opencivil import fassung
+from opencivil.core.sprache import T, verbunden
 from opencivil.core.wahl import Wahl, stellungen
 from opencivil.programm import merken, pfade
 from opencivil.programm.freigaben import (
@@ -82,16 +83,17 @@ class Modus(Wahl):
 
     @property
     def beschriftung(self) -> str:
-        return "nur melden" if self is Modus.MELDEN else self.value
+        return {Modus.AUTOMATISCH: T("automatisch"), Modus.MELDEN: T("nur melden"),
+                Modus.AUS: T("aus")}[self]
 
     @property
     def erklaerung(self) -> str:
-        return {Modus.AUTOMATISCH: "Fragt GitHub beim Start, höchstens einmal am Tag, und holt "
-                                   "eine neue Fassung von selbst; sie läuft ab dem nächsten "
-                                   "Start.",
-                Modus.MELDEN: "Fragt GitHub beim Start, höchstens einmal am Tag, und sagt eine "
-                              "neue Fassung einmal an; geholt wird sie erst auf Klick.",
-                Modus.AUS: "Fragt GitHub nie von selbst, nur mit «Jetzt prüfen»."}[self]
+        return {Modus.AUTOMATISCH: T("Fragt GitHub beim Start, höchstens einmal am Tag, und holt "
+                                     "eine neue Fassung von selbst; sie läuft ab dem nächsten "
+                                     "Start."),
+                Modus.MELDEN: T("Fragt GitHub beim Start, höchstens einmal am Tag, und sagt eine "
+                                "neue Fassung einmal an; geholt wird sie erst auf Klick."),
+                Modus.AUS: T("Fragt GitHub nie von selbst, nur mit «Jetzt prüfen».")}[self]
 
 
 #: Welche Stellung gilt, bis jemand waehlt.
@@ -206,8 +208,8 @@ class Aktualisierung:
     WEG = "aktualisierung"
 
     #: Was die Seite sieht, wo das Programm aus dem Quellcode laeuft.
-    OHNE_PAKET = ("Das Programm läuft aus dem Quellcode und holt keine Fassungen: im Ordner "
-                  "des Codes mit «git pull» aktualisieren.")
+    OHNE_PAKET = T("Das Programm läuft aus dem Quellcode und holt keine Fassungen: im Ordner des "
+                   "Codes mit «git pull» aktualisieren.")
 
     #: Was eine Tat wirft, wenn sie nicht geht -- ihr Satz geht zur Seite.
     FEHLER = (AktualisierungsFehler, DateiFehler, FreigabeFehler)
@@ -262,8 +264,10 @@ class Aktualisierung:
         if (neueste and modus is not Modus.AUS and lage.gemerkt.angesagt != neueste
                 and (lage.grund or modus is Modus.MELDEN)):
             ansagen = neueste
-        saetze = [f"Es läuft Fassung {self.laeuft}." if startet in (None, self.laeuft) else
-                  f"Es läuft Fassung {self.laeuft}; beim nächsten Start Fassung {startet}."]
+        saetze = [T("Es läuft Fassung {laeuft}.", laeuft=self.laeuft)
+                  if startet in (None, self.laeuft) else
+                  T("Es läuft Fassung {laeuft}; beim nächsten Start Fassung {startet}.",
+                    laeuft=self.laeuft, startet=startet)]
         saetze.append(self._github_satz(lage))
         return {
             "paket": str(self.paket),
@@ -272,7 +276,7 @@ class Aktualisierung:
             "datenschutz": DATENSCHUTZ,
             "laeuft": self.laeuft,
             "startet": startet,
-            "fassungen": [{"fassung": name, "name": f"Fassung {name}"}
+            "fassungen": [{"fassung": name, "name": T("Fassung {name}", name=name)}
                           for name in fassungen(self.paket)],
             "neu": [{"fassung": f.fassung, "saetze": {s: list(t) for s, t in f.neu.items()}}
                     for f in lage.neuere],
@@ -352,11 +356,11 @@ class Aktualisierung:
         freigabe = next((f for f in Gemerkt.lesen(self.zustand).freigaben if f.fassung == nummer),
                         None)
         if freigabe is None:
-            raise AktualisierungsFehler(f"Von einer Fassung {nummer} weiss das Programm nichts – "
-                                        f"zuerst «Jetzt prüfen».")
+            raise AktualisierungsFehler(T("Von einer Fassung {nummer} weiss das Programm nichts – "
+                                          "zuerst «Jetzt prüfen».", nummer=nummer))
         sperre = sperren(self.programm / HOLT)
         if sperre is None:
-            raise AktualisierungsFehler("Eben holt schon jemand eine Fassung – gleich nochmals.")
+            raise AktualisierungsFehler(T("Eben holt schon jemand eine Fassung – gleich nochmals."))
         with sperre:
             # Was ein Abbruch halb liegen liess -- nur, wer holt, legt es an.
             for vorsilbe in HALB:
@@ -367,8 +371,8 @@ class Aktualisierung:
         for name in fassungen(self.paket):
             if name not in (nummer, vorher, self.laeuft):
                 weglegen(self.programm / name)
-        return (f"Fassung {nummer} ist geholt. Sie läuft, sobald das Programm neu "
-                f"startet: alle seine Fenster schliessen und es wieder öffnen.")
+        return T("Fassung {nummer} ist geholt. Sie läuft, sobald das Programm neu startet: alle "
+                 "seine Fenster schliessen und es wieder öffnen.", nummer=nummer)
 
     def _ins_paket(self, freigabe: Freigabe) -> None:
         """Laedt, prueft und packt die Fassung aus, gibt ihr den Namen und waehlt sie."""
@@ -381,25 +385,27 @@ class Aktualisierung:
                 summe = laden(self.quelle, freigabe.marke, ZIP, senke, ZIP_BYTES)
             if summe != _summe(summen, ZIP):
                 raise AktualisierungsFehler(
-                    f"Das Programm der Fassung {nummer} kam anders an, als seine Prüfsumme sagt "
-                    f"– nichts geändert. Später nochmals.")
+                    T("Das Programm der Fassung {nummer} kam anders an, als seine Prüfsumme sagt "
+                      "– nichts geändert. Später nochmals.", nummer=nummer))
             braucht = auspacken(zip_pfad, neu)
             if braucht.get("fassung") != nummer:
-                raise AktualisierungsFehler(f"Im Zip der Fassung {nummer} liegt nicht Fassung "
-                                            f"{nummer} – nichts geändert.")
+                raise AktualisierungsFehler(T("Im Zip der Fassung {nummer} liegt nicht Fassung "
+                                              "{nummer} – nichts geändert.", nummer=nummer))
             mitgebracht = merken.lesen(self.paket / MITGEBRACHT)
             grund = unpassend(braucht, mitgebracht)
             if grund is not None:
                 self._merken(unpassend={"fassung": nummer, "paket": mitgebracht, "grund": grund})
-                raise AktualisierungsFehler(f"Fassung {nummer} braucht ein neues "
-                                            f"Paket: {grund}.")
+                raise AktualisierungsFehler(T("Fassung {nummer} braucht ein neues Paket: {grund}.",
+                                              nummer=nummer, grund=grund))
             ziel = self.programm / nummer
             if ziel.exists() and not weglegen(ziel):    # halb, sonst stuende sie in fassungen()
-                raise AktualisierungsFehler(f"{ziel} liegt im Weg und lässt sich nicht löschen.")
+                raise AktualisierungsFehler(T("{ziel} liegt im Weg und lässt sich nicht löschen.",
+                                              ziel=ziel))
             umbenennen(neu, ziel)
         except OSError as fehler:
-            raise AktualisierungsFehler(f"Fassung {nummer} lässt sich nicht ins "
-                                        f"Paket legen: {fehler.strerror or fehler}.") from None
+            raise AktualisierungsFehler(T("Fassung {nummer} lässt sich nicht ins Paket legen: "
+                                          "{grund}.", nummer=nummer,
+                                          grund=fehler.strerror or str(fehler))) from None
         finally:
             _loeschen(zip_pfad)
             _loeschen(neu)
@@ -434,17 +440,18 @@ class Aktualisierung:
         """
         vorhanden = fassungen(self.paket)
         if nummer not in vorhanden:
-            raise AktualisierungsFehler(f"Fassung {nummer} liegt nicht im Paket.")
+            raise AktualisierungsFehler(T("Fassung {nummer} liegt nicht im Paket.", nummer=nummer))
         schreiben(self.programm / AKTUELL, nummer + "\n")
-        satz = f"Beim nächsten Start läuft Fassung {nummer}."
+        satz = T("Beim nächsten Start läuft Fassung {nummer}.", nummer=nummer)
         datenfassungen = {name: merken.lesen(self.programm / name / BRAUCHT).get("datenfassung")
                           for name in vorhanden}
         eigene = datenfassungen[nummer]
         hoechste = max((d for d in datenfassungen.values() if isinstance(d, int)), default=None)
         if isinstance(eigene, int) and hoechste is not None and eigene < hoechste:
-            satz += (f" Sie kennt Datenfassung {eigene}: was eine neuere Fassung schon in "
-                     f"Datenfassung {hoechste} gespeichert hat, öffnet sie nicht. Eine Datei, "
-                     f"die beim Umschreiben daneben gesichert wurde, schon.")
+            satz = verbunden((satz, T("Sie kennt Datenfassung {eigene}: was eine neuere Fassung "
+                                      "schon in Datenfassung {hoechste} gespeichert hat, öffnet "
+                                      "sie nicht. Eine Datei, die beim Umschreiben daneben "
+                                      "gesichert wurde, schon.", eigene=eigene, hoechste=hoechste)))
         return satz
 
     # -- Was das Programm sich merkt -----------------------------------------
@@ -459,21 +466,24 @@ class Aktualisierung:
         Seite beim Schalter.
         """
         if lage.laedt is not None:
-            return f"Fassung {lage.laedt} wird eben geholt …"
+            return T("Fassung {nummer} wird eben geholt …", nummer=lage.laedt)
         if lage.grund is not None:
-            return (f"Fassung {lage.neueste} ist da, braucht aber ein neues Paket: "
-                    f"{lage.grund}. Das ganze Paket neu laden, von der Seite der Freigaben.")
+            return T("Fassung {nummer} ist da, braucht aber ein neues Paket: {grund}. Das ganze "
+                     "Paket neu laden, von der Seite der Freigaben.", nummer=lage.neueste,
+                     grund=lage.grund)
         gemerkt = lage.gemerkt
         if gemerkt.geprueft is None:
-            return "Noch nicht nach neuen Fassungen gefragt."
-        wann = f"Gefragt {_wann(gemerkt.geprueft, self.uhr())}"
+            return T("Noch nicht nach neuen Fassungen gefragt.")
+        wann = _wann(gemerkt.geprueft, self.uhr())
         if gemerkt.fehler is not None:
-            return f"{wann} – {gemerkt.fehler}"
+            # Der Fehler ist gespeichert, als Text: er steht in der Sprache von damals.
+            return T("Gefragt {wann} – {fehler}", wann=wann, fehler=gemerkt.fehler)
         if lage.neueste is not None:
-            return f"{wann}: Fassung {lage.neueste} ist da."
+            return T("Gefragt {wann}: Fassung {nummer} ist da.", wann=wann, nummer=lage.neueste)
         if not gemerkt.freigaben:
-            return f"{wann}: noch keine Fassung freigegeben."
-        return f"{wann}: Fassung {gemerkt.freigaben[0].fassung} ist die neueste."
+            return T("Gefragt {wann}: noch keine Fassung freigegeben.", wann=wann)
+        return T("Gefragt {wann}: Fassung {nummer} ist die neueste.", wann=wann,
+                 nummer=gemerkt.freigaben[0].fassung)
 
 
 # ===========================================================================
@@ -491,11 +501,11 @@ def auspacken(zip_pfad: Path, ziel: Path) -> Dict[str, Any]:
     try:
         archiv = zipfile.ZipFile(zip_pfad)
     except zipfile.BadZipFile:
-        raise AktualisierungsFehler("Das Zip des Programms ist beschädigt.") from None
+        raise AktualisierungsFehler(T("Das Zip des Programms ist beschädigt.")) from None
     with archiv:
         eintraege = archiv.infolist()
         if sum(e.file_size for e in eintraege) > AUSGEPACKT_BYTES:
-            raise AktualisierungsFehler("Das Programm wäre ausgepackt grösser als erwartet.")
+            raise AktualisierungsFehler(T("Das Programm wäre ausgepackt grösser als erwartet."))
         ziel.mkdir()
         for eintrag in eintraege:
             teile = _im_programm(eintrag)
@@ -507,10 +517,10 @@ def auspacken(zip_pfad: Path, ziel: Path) -> Dict[str, Any]:
                 with archiv.open(eintrag) as quelle, open(pfad, "xb") as senke:
                     shutil.copyfileobj(quelle, senke)
             except (zipfile.BadZipFile, EOFError, FileExistsError, NotADirectoryError):
-                raise AktualisierungsFehler(f"Das Zip des Programms ist beschädigt, bei "
-                                            f"«{eintrag.filename}».") from None
+                raise AktualisierungsFehler(T("Das Zip des Programms ist beschädigt, bei "
+                                              "«{name}».", name=eintrag.filename)) from None
     if not (ziel / "opencivil").is_dir():
-        raise AktualisierungsFehler("Im Zip liegt kein Programm.")
+        raise AktualisierungsFehler(T("Im Zip liegt kein Programm."))
     return merken.lesen(ziel / BRAUCHT)
 
 
@@ -522,7 +532,8 @@ def _im_programm(eintrag: zipfile.ZipInfo) -> tuple:
     if (name.startswith("/") or "\\" in name or not teile or teile[0] != OBEN
             or any(t == ".." or ":" in t for t in teile)
             or art not in (0, stat.S_IFREG, stat.S_IFDIR)):
-        raise AktualisierungsFehler(f"Im Zip liegt etwas, das nicht ins Programm gehört: «{name}».")
+        raise AktualisierungsFehler(T("Im Zip liegt etwas, das nicht ins Programm gehört: "
+                                      "«{name}».", name=name))
     return teile[1:]
 
 
@@ -534,10 +545,13 @@ def unpassend(braucht: Dict[str, Any], mitgebracht: Dict[str, Any]) -> Optional[
     """
     python = ".".join(str(mitgebracht.get("python", "")).split(".")[:2])
     if braucht.get("python") != python:
-        return (f"sie rechnet mit Python {braucht.get('python')}, im Paket ist "
-                f"{f'Python {python}' if python else 'keines genannt'}")
+        if not python:
+            return T("sie rechnet mit Python {braucht}, im Paket ist keines genannt",
+                     braucht=braucht.get("python"))
+        return T("sie rechnet mit Python {braucht}, im Paket ist Python {python}",
+                 braucht=braucht.get("python"), python=python)
     if braucht.get("pyodide") != mitgebracht.get("pyodide"):
-        return "sie braucht für die App «Python» ein anderes Pyodide, als im Paket liegt"
+        return T("sie braucht für die App «Python» ein anderes Pyodide, als im Paket liegt")
     return None
 
 
@@ -547,7 +561,8 @@ def _summe(summen: str, name: str) -> str:
         teile = zeile.split()
         if len(teile) == 2 and teile[1].lstrip("*") == name and re.fullmatch(r"[0-9a-f]{64}", teile[0]):
             return teile[0]
-    raise AktualisierungsFehler(f"In «{SUMMEN}» fehlt die Prüfsumme von «{name}».")
+    raise AktualisierungsFehler(T("In «{summen}» fehlt die Prüfsumme von «{name}».",
+                                  summen=SUMMEN, name=name))
 
 
 def _loeschen(pfad: Path) -> None:
@@ -605,6 +620,7 @@ def _wann(zeit: datetime, jetzt: datetime) -> str:
     """«heute um 10:05», sonst «am 4.12.2026 um 10:05» -- in der Zeit dieses Rechners."""
     hier = zeit.astimezone()
     if hier.date() == jetzt.astimezone().date():
-        return f"heute um {hier:%H:%M}"
-    return f"am {hier.day}.{hier.month}.{hier.year} um {hier:%H:%M}"
+        return T("heute um {zeit}", zeit=f"{hier:%H:%M}")
+    return T("am {tag}.{monat}.{jahr} um {zeit}", tag=hier.day, monat=hier.month, jahr=hier.year,
+             zeit=f"{hier:%H:%M}")
 

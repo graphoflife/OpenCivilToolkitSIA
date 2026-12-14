@@ -32,7 +32,7 @@ from dataclasses import dataclass, field
 from pathlib import Path
 from typing import Any, Callable, Dict, Iterable, List, Mapping, NamedTuple, Optional, Tuple
 
-from opencivil.core.sprache import auf, meldung_von
+from opencivil.core.sprache import T, auf, meldung_von, verbunden
 from opencivil.projekt import Mappe, Projekt, ProjektFehler
 from opencivil.projekt import datei
 from opencivil.projekt.aufbau import BAUTEILE
@@ -101,11 +101,13 @@ class Sitzung:
         try:
             roh = json.loads(ziel.read_text(encoding="utf-8"))
         except FileNotFoundError:
-            raise Werkzeugfehler(f"Die Datei {ziel} gibt es nicht.") from None
+            raise Werkzeugfehler(T("Die Datei {ziel} gibt es nicht.", ziel=ziel)) from None
         except (OSError, UnicodeDecodeError) as fehler:
-            raise Werkzeugfehler(f"Die Datei {ziel} lässt sich nicht lesen: {fehler}.") from None
+            raise Werkzeugfehler(T("Die Datei {ziel} lässt sich nicht lesen: {fehler}.",
+                                   ziel=ziel, fehler=fehler)) from None
         except json.JSONDecodeError as fehler:
-            raise Werkzeugfehler(f"In {ziel} steht kein JSON: {fehler}.") from None
+            raise Werkzeugfehler(T("In {ziel} steht kein JSON: {fehler}.", ziel=ziel,
+                                   fehler=fehler)) from None
         geoeffnet = self.dienst("mappe_oeffnen", {"mappe": roh})
         mappe = Mappe.aus_dict(geoeffnet["mappe"])
         self.mappe, self.gewaehlt, self.pfad, self.ungespeichert = mappe, 0, ziel, False
@@ -129,7 +131,8 @@ class Sitzung:
         mappe = self.offen()
         ziel = dateipfad(pfad) if pfad else self.pfad
         if ziel is None:
-            raise Werkzeugfehler("Wohin? Die Mappe ist neu und hat noch keine Datei – pfad angeben.")
+            raise Werkzeugfehler(T("Wohin? Die Mappe ist neu und hat noch keine Datei – pfad "
+                                   "angeben."))
         ueberschreiben = ueberschreiben or ziel == self.pfad
         sicherung = datei.sichern(ziel) if ueberschreiben else None
         schreiben(ziel, datei.als_text(mappe.als_dict()), ueberschreiben=ueberschreiben)
@@ -139,15 +142,15 @@ class Sitzung:
     def offen(self) -> Mappe:
         """Die offene Mappe -- ohne eine sagt der Fehler, wie man zu einer kommt."""
         if self.mappe is None:
-            raise Werkzeugfehler("Noch ist keine Projektdatei offen – zuerst datei_oeffnen "
-                                 "oder datei_neu.")
+            raise Werkzeugfehler(T("Noch ist keine Projektdatei offen – zuerst datei_oeffnen "
+                                   "oder datei_neu."))
         return self.mappe
 
     def _nichts_verlieren(self, verwerfen: bool) -> None:
         if self.ungespeichert and not verwerfen:
-            raise Werkzeugfehler("Die offene Mappe hat Änderungen, die noch nicht gespeichert "
-                                 "sind – zuerst datei_speichern, oder mit verwerfen: true ohne sie "
-                                 "weiter.")
+            raise Werkzeugfehler(T("Die offene Mappe hat Änderungen, die noch nicht gespeichert "
+                                   "sind – zuerst datei_speichern, oder mit verwerfen: true ohne "
+                                   "sie weiter."))
 
     # -- Projekte -----------------------------------------------------------
 
@@ -159,7 +162,7 @@ class Sitzung:
     def waehlen(self, name: str) -> Projekt:
         namen = [p.name for p in self.offen().projekte]
         if name not in namen:
-            raise Werkzeugfehler(unbekannt(f"Ein Projekt «{name}» gibt es in der Mappe nicht.",
+            raise Werkzeugfehler(unbekannt(T("Ein Projekt «{name}» gibt es in der Mappe nicht.", name=name),
                                            name, namen))
         self.gewaehlt = namen.index(name)
         return self.projekt
@@ -190,11 +193,16 @@ class Sitzung:
         if len(treffer) == 1:
             return treffer[0]
         if treffer:
-            raise Werkzeugfehler(f"«{eintrag}» heissen mehrere: "
-                                 + ", ".join(f"{ort_von(t.eintrag)} ({t.eintrag.kennung})" for t in treffer)
-                                 + " – mit app oder der Kennung sagen, welcher gemeint ist.")
-        wo = f"in {LISTEN[listen[0]].BEZEICHNUNG}" if app else f"im Projekt «{projekt.name}»"
-        raise Werkzeugfehler(unbekannt(f"Einen Eintrag «{eintrag}» gibt es {wo} nicht.", eintrag,
+            gefunden = verbunden([verbunden((ort_von(t.eintrag), f"({t.eintrag.kennung})"))
+                                  for t in treffer], ", ")
+            raise Werkzeugfehler(T("«{eintrag}» heissen mehrere: {gefunden} – mit app oder der "
+                                   "Kennung sagen, welcher gemeint ist.", eintrag=eintrag,
+                                   gefunden=gefunden))
+        nicht = (T("Einen Eintrag «{eintrag}» gibt es in {app} nicht.", eintrag=eintrag,
+                   app=LISTEN[listen[0]].BEZEICHNUNG) if app else
+                 T("Einen Eintrag «{eintrag}» gibt es im Projekt «{projekt}» nicht.",
+                   eintrag=eintrag, projekt=projekt.name))
+        raise Werkzeugfehler(unbekannt(nicht, eintrag,
                                        (name_von(e) for liste in listen for e in getattr(projekt, liste))))
 
     def aendern(self, tun: Callable[[Projekt], Any]) -> Geaendert:
@@ -236,13 +244,13 @@ class Sitzung:
             wo = ort_von(alt)
             roh = neu(datei_form(alt))
             if not isinstance(roh, dict):
-                raise Werkzeugfehler(f"{wo}: ein Eintrag ist ein JSON-Objekt, nicht "
-                                     f"{json.dumps(roh, ensure_ascii=False)[:60]}.")
+                raise Werkzeugfehler(T("{wo}: ein Eintrag ist ein JSON-Objekt, nicht {roh}.",
+                                       wo=wo, roh=json.dumps(roh, ensure_ascii=False)[:60]))
             roh.setdefault("kennung", alt.kennung)
             ersatz = type(alt).aus_dict(roh, wo)
             if ersatz.kennung != alt.kennung:
-                raise Werkzeugfehler(f"{wo}: die Kennung bleibt '{alt.kennung}' – auf sie zeigen "
-                                     f"andere Einträge.")
+                raise Werkzeugfehler(T("{wo}: die Kennung bleibt '{kennung}' – auf sie zeigen "
+                                       "andere Einträge.", wo=wo, kennung=alt.kennung))
             if isinstance(alt, BauteilEintrag):
                 von_hand(alt, ersatz, wo)
             getattr(projekt, fund.liste)[fund.stelle] = ersatz
@@ -286,8 +294,10 @@ def liste_von(app: str) -> str:
     for liste, klasse in LISTEN.items():
         if app.casefold() in (liste.casefold(), klasse.BEZEICHNUNG.casefold()):
             return liste
-    raise Werkzeugfehler(f"Eine App «{app}» gibt es nicht. Möglich sind: "
-                         + ", ".join(f"{k.BEZEICHNUNG} ({liste})" for liste, k in LISTEN.items()) + ".")
+    moeglich = verbunden([verbunden((k.BEZEICHNUNG, f"({liste})")) for liste, k in LISTEN.items()],
+                         ", ")
+    raise Werkzeugfehler(T("Eine App «{app}» gibt es nicht. Möglich sind: {moeglich}.", app=app,
+                           moeglich=moeglich))
 
 
 def name_von(eintrag: Any) -> str:
@@ -312,7 +322,9 @@ def datei_form(eintrag: Any) -> Dict[str, Any]:
 def unbekannt(satz: str, name: str, namen: Iterable[str]) -> str:
     """``satz``, und wenn es einen gibt, der aehnlichste der ``namen`` -- wie der Leser des Kerns."""
     aehnlich = difflib.get_close_matches(name, list(namen), n=1)
-    return satz + (f" Gemeint ist vielleicht «{aehnlich[0]}»?" if aehnlich else "")
+    if not aehnlich:
+        return satz
+    return verbunden((satz, T("Gemeint ist vielleicht «{gemeint}»?", gemeint=aehnlich[0])))
 
 
 def dateipfad(pfad: str) -> Path:
@@ -326,7 +338,8 @@ def schreiben(ziel: Path, text: str, *, ueberschreiben: bool = False) -> None:
     -- eine Datei, die es schon gibt, nur mit ``ueberschreiben``.
     """
     if ziel.is_file() and not ueberschreiben:
-        raise Werkzeugfehler(f"{ziel} gibt es schon. Überschreiben nur mit ueberschreiben: true.")
+        raise Werkzeugfehler(T("{ziel} gibt es schon. Überschreiben nur mit ueberschreiben: "
+                               "true.", ziel=ziel))
     datei.schreiben(ziel, text)
 
 

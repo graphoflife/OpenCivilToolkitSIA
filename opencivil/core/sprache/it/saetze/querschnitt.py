@@ -229,4 +229,6 @@ SAETZE: Dict[str, str] = {
         (
             "Fili, [Litze:pl] o barre che la tabella 7 indica per [Sorte:il], ciascuno con la sua "
             "area dalla tabella, e quanti ({TABELLE_7})."),
+    "Zug links": "trazione a sinistra",
+    "Zug rechts": "trazione a destra",
 }

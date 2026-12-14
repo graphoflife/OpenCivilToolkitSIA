@@ -1,5 +1,5 @@
 ---
-erzeugt: 3ffed5ca3634
+erzeugt: 7730d84f9090
 art: modul
 tags: [modul]
 ---
@@ -55,6 +55,7 @@ Die Stelle in einer Liste, ab 0 gezaehlt – eine, die es gibt.
 
 ## Braucht
 
+- [[opencivil.core.sprache]]
 - [[opencivil.mcp.sitzung]]
 - [[opencivil.projekt.meldung]]
 

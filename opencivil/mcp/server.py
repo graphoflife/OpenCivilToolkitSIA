@@ -20,7 +20,7 @@ import sys
 import traceback
 from typing import IO, Any, Callable, Dict, Optional
 
-from opencivil.core.sprache import SPRACHEN, aufgezaehlt
+from opencivil.core.sprache import SPRACHEN, T, auf, aufgezaehlt, meldung_von
 from opencivil.fassung import FASSUNG
 from opencivil.mcp.sitzung import Sitzung
 from opencivil.programm import merken, pfade
@@ -58,7 +58,7 @@ UNLESBAR, UNGUELTIG, UNBEKANNT, FALSCHE_PARAMETER, INNEN = -32700, -32600, -3260
 class Protokollfehler(Exception):
     """Ein Fehler von JSON-RPC, mit seinem Code -- anders als der Fehler eines Werkzeugs."""
 
-    def __init__(self, code: int, meldung: str) -> None:
+    def __init__(self, code: int, meldung: str) -> None:   # ein Satz, übersetzt in _fehler
         super().__init__(meldung)
         self.code = code
 
@@ -96,14 +96,15 @@ class Server:
         """Die Antwort auf eine Nachricht -- auf einen Stapel die Liste der Antworten, auf eine Mitteilung keine."""
         if isinstance(nachricht, list):
             if not nachricht:
-                return _fehler(None, UNGUELTIG, "Ein leerer Stapel ist keine Anfrage.")
+                return self._fehler(None, UNGUELTIG, T("Ein leerer Stapel ist keine Anfrage."))
             antworten = [a for a in map(self._einzeln, nachricht) if a is not None]
             return antworten or None
         return self._einzeln(nachricht)
 
     def _einzeln(self, nachricht: Any) -> Optional[Dict[str, Any]]:
         if not isinstance(nachricht, dict) or nachricht.get("jsonrpc") != "2.0":
-            return _fehler(None, UNGUELTIG, "Eine Nachricht ist ein Objekt mit «jsonrpc»: «2.0».")
+            return self._fehler(None, UNGUELTIG,
+                               T("Eine Nachricht ist ein Objekt mit «jsonrpc»: «2.0»."))
         if "method" not in nachricht:
             return None   # eine Antwort des Programms auf der anderen Seite -- der Server fragt nie
         kennung = nachricht.get("id")
@@ -112,17 +113,17 @@ class Server:
             return None   # eine Mitteilung: notifications/initialized, notifications/cancelled
         try:
             if methode is None:
-                raise Protokollfehler(UNBEKANNT, f"Eine Methode «{nachricht['method']}» kennt "
-                                                 f"dieser Server nicht.")
+                raise Protokollfehler(UNBEKANNT, T("Eine Methode «{methode}» kennt dieser Server "
+                                                   "nicht.", methode=nachricht["method"]))
             parameter = nachricht.get("params") or {}
             if not isinstance(parameter, dict):
-                raise Protokollfehler(FALSCHE_PARAMETER, "«params» ist ein Objekt.")
+                raise Protokollfehler(FALSCHE_PARAMETER, T("«params» ist ein Objekt."))
             return {"jsonrpc": "2.0", "id": kennung, "result": methode(parameter)}
         except Protokollfehler as fehler:
-            return _fehler(kennung, fehler.code, str(fehler))
+            return self._fehler(kennung, fehler.code, meldung_von(fehler))
         except Exception as fehler:  # noqa: BLE001 -- eine Anfrage bleibt nie ohne Antwort
             traceback.print_exc()
-            return _fehler(kennung, INNEN, f"{type(fehler).__name__}: {fehler}")
+            return self._fehler(kennung, INNEN, f"{type(fehler).__name__}: {fehler}")
 
     def _beginnen(self, parameter: Dict[str, Any]) -> Dict[str, Any]:
         """``initialize``: die Fassung des Programms, wenn der Server sie spricht, sonst seine neueste."""
@@ -134,15 +135,16 @@ class Server:
     def _aufrufen(self, parameter: Dict[str, Any]) -> Dict[str, Any]:
         werkzeug = WERKZEUGE.get(parameter.get("name"))
         if werkzeug is None:
-            raise Protokollfehler(FALSCHE_PARAMETER, f"Ein Werkzeug «{parameter.get('name')}» gibt "
-                                                     f"es nicht. Möglich sind: "
-                                                     f"{', '.join(WERKZEUGE)}.")
+            raise Protokollfehler(FALSCHE_PARAMETER,
+                                  T("Ein Werkzeug «{name}» gibt es nicht. Möglich sind: {namen}.",
+                                    name=parameter.get("name"), namen=", ".join(WERKZEUGE)))
         self.sitzung.sprache = self.sprache()
         return werkzeug.aufrufen(self.sitzung, parameter.get("arguments") or {})
 
-
-def _fehler(kennung: Any, code: int, meldung: str) -> Dict[str, Any]:
-    return {"jsonrpc": "2.0", "id": kennung, "error": {"code": code, "message": meldung}}
+    def _fehler(self, kennung: Any, code: int, meldung: str) -> Dict[str, Any]:
+        """Ein Fehler von JSON-RPC, sein Satz in der eingestellten Sprache."""
+        return {"jsonrpc": "2.0", "id": kennung,
+                "error": {"code": code, "message": auf(meldung, self.sprache())}}
 
 
 def bedienen(eingabe: IO[bytes], ausgabe: IO[bytes]) -> None:
@@ -157,7 +159,7 @@ def bedienen(eingabe: IO[bytes], ausgabe: IO[bytes]) -> None:
         try:
             nachricht = json.loads(zeile)
         except ValueError as fehler:      # auch kein UTF-8
-            antwort: Any = _fehler(None, UNLESBAR, f"Kein JSON: {fehler}.")
+            antwort: Any = server._fehler(None, UNLESBAR, T("Kein JSON: {fehler}.", fehler=str(fehler)))
         else:
             antwort = server.antwort(nachricht)
         if antwort is not None:

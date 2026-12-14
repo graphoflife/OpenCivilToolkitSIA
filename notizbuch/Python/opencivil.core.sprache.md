@@ -1,5 +1,5 @@
 ---
-erzeugt: f2fee0071a99
+erzeugt: 807abbbd77f0
 art: modul
 tags: [modul]
 ---
@@ -179,6 +179,7 @@ Setzt die Sprache einer Ausgabe, die keine nennt ([[opencivil.core.sprache#vorga
 - [[opencivil.mcp.server]]
 - [[opencivil.mcp.sitzung]]
 - [[opencivil.mcp.werkzeuge]]
+- [[opencivil.mcp.zeiger]]
 - [[opencivil.nachweis.biegung_normalkraft]]
 - [[opencivil.nachweis.duktilitaet]]
 - [[opencivil.nachweis.fehlende_bewehrung]]
@@ -237,8 +238,12 @@ Setzt die Sprache einer Ausgabe, die keine nennt ([[opencivil.core.sprache#vorga
 - [[opencivil.pfahl.quer]]
 - [[opencivil.pfahl.steifigkeit]]
 - [[opencivil.pfahl.uebersicht]]
+- [[opencivil.programm.aktualisieren]]
+- [[opencivil.programm.arbeitsstand]]
 - [[opencivil.programm.einrichtung]]
+- [[opencivil.programm.einstellungen]]
 - [[opencivil.programm.freigaben]]
+- [[opencivil.programm.menue]]
 - [[opencivil.programm.starter]]
 - [[opencivil.projekt.aufbau]]
 - [[opencivil.projekt.aufbau.aus_system]]
@@ -306,6 +311,7 @@ Setzt die Sprache einer Ausgabe, die keine nennt ([[opencivil.core.sprache#vorga
 - [[opencivil.querschnitt.vorlagen]]
 - [[opencivil.querschnitt.werkstoffe]]
 - [[opencivil.querschnitt.werkstoffgesetz]]
+- [[opencivil.querschnitt.zugseite]]
 - [[opencivil.spannungsanalyse.art]]
 - [[opencivil.spannungsanalyse.bild]]
 - [[opencivil.spannungsanalyse.herleitung]]

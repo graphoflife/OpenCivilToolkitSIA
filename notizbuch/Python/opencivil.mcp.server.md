@@ -1,5 +1,5 @@
 ---
-erzeugt: 078bd2d46c58
+erzeugt: 2e644fa03cf7
 art: modul
 tags: [modul]
 ---
@@ -68,6 +68,14 @@ def _beginnen(self, parameter: Dict[str, Any]) -> Dict[str, Any]
 ```
 
 `initialize`: die Fassung des Programms, wenn der Server sie spricht, sonst seine neueste.
+
+#### Server._fehler
+
+```python
+def _fehler(self, kennung: Any, code: int, meldung: str) -> Dict[str, Any]
+```
+
+Ein Fehler von JSON-RPC, sein Satz in der eingestellten Sprache.
 
 ### bedienen
 

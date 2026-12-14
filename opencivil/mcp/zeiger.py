@@ -16,6 +16,7 @@ import copy
 import json
 from typing import Any, Iterable, List, Mapping
 
+from opencivil.core.sprache import T
 from opencivil.mcp.sitzung import Werkzeugfehler
 from opencivil.projekt.meldung import unbekanntes_feld
 
@@ -36,12 +37,13 @@ def _eine(roh: Any, aenderung: Mapping[str, Any]) -> Any:
     pfad = aenderung["pfad"]
     entfernen = bool(aenderung.get("entfernen"))
     if entfernen == ("wert" in aenderung):
-        raise Werkzeugfehler(f"Pfad '{pfad}': je Änderung entweder «wert» oder «entfernen: true».")
+        raise Werkzeugfehler(T("Pfad '{pfad}': je Änderung entweder «wert» oder «entfernen: "
+                               "true».", pfad=pfad))
     wert = copy.deepcopy(aenderung.get("wert"))
     *weg, letzter = _teile(pfad) or [None]
     if letzter is None:
         if entfernen:
-            raise Werkzeugfehler("Den ganzen Eintrag löscht eintrag_loeschen.")
+            raise Werkzeugfehler(T("Den ganzen Eintrag löscht eintrag_loeschen."))
         return wert
     ziel = roh
     for teil in weg:
@@ -59,7 +61,7 @@ def _eine(roh: Any, aenderung: Mapping[str, Any]) -> Any:
         elif letzter in ziel:
             del ziel[letzter]
         else:
-            raise unbekanntes_feld(f"Pfad '{pfad}'", letzter, ziel)
+            raise unbekanntes_feld(T("Pfad '{pfad}'", pfad=pfad), letzter, ziel)
     else:
         raise _einzeln(pfad, letzter, ziel)
     return roh
@@ -70,7 +72,7 @@ def _teile(pfad: str) -> List[str]:
     if not pfad:
         return []
     if not pfad.startswith("/"):
-        raise Werkzeugfehler(f"Ein Pfad beginnt mit «/»: '/{pfad}' statt '{pfad}'.")
+        raise Werkzeugfehler(T("Ein Pfad beginnt mit «/»: '/{pfad}' statt '{pfad}'.", pfad=pfad))
     return [teil.replace("~1", "/").replace("~0", "~") for teil in pfad[1:].split("/")]
 
 
@@ -80,7 +82,7 @@ def _hinein(ziel: Any, teil: str, pfad: str) -> Any:
         return ziel[_stelle(ziel, teil, pfad)]
     if isinstance(ziel, dict):
         if teil not in ziel:
-            raise unbekanntes_feld(f"Pfad '{pfad}'", teil, ziel)
+            raise unbekanntes_feld(T("Pfad '{pfad}'", pfad=pfad), teil, ziel)
         return ziel[teil]
     raise _einzeln(pfad, teil, ziel)
 
@@ -88,17 +90,20 @@ def _hinein(ziel: Any, teil: str, pfad: str) -> Any:
 def _stelle(liste: List[Any], teil: str, pfad: str) -> int:
     """Die Stelle in einer Liste, ab 0 gezaehlt -- eine, die es gibt."""
     if not (teil.isascii() and teil.isdigit()):
-        raise Werkzeugfehler(f"Pfad '{pfad}': in einer Liste zählt eine Nummer ab 0, nicht "
-                             f"«{teil}»" + (" – «-» hängt nur an." if teil == "-" else "."))
+        raise Werkzeugfehler(
+            T("Pfad '{pfad}': in einer Liste zählt eine Nummer ab 0, nicht «-» – «-» hängt nur "
+              "an.", pfad=pfad) if teil == "-" else
+            T("Pfad '{pfad}': in einer Liste zählt eine Nummer ab 0, nicht «{teil}».", pfad=pfad,
+              teil=teil))
     i = int(teil)
     if i >= len(liste):
-        raise Werkzeugfehler(f"Pfad '{pfad}': die Liste ist leer." if not liste else
-                             f"Pfad '{pfad}': die Liste hat {len(liste)} Einträge, 0 bis "
-                             f"{len(liste) - 1}.")
+        raise Werkzeugfehler(T("Pfad '{pfad}': die Liste ist leer.", pfad=pfad) if not liste else
+                             T("Pfad '{pfad}': die Liste hat {n} Einträge, 0 bis {letzte}.",
+                               pfad=pfad, n=len(liste), letzte=len(liste) - 1))
     return i
 
 
 def _einzeln(pfad: str, teil: str, wert: Any) -> Werkzeugfehler:
-    return Werkzeugfehler(f"Pfad '{pfad}': vor «{teil}» steht ein einzelner Wert "
-                          f"({json.dumps(wert, ensure_ascii=False)[:40]}), kein Objekt und "
-                          f"keine Liste.")
+    return Werkzeugfehler(T("Pfad '{pfad}': vor «{teil}» steht ein einzelner Wert ({wert}), kein "
+                            "Objekt und keine Liste.", pfad=pfad, teil=teil,
+                            wert=json.dumps(wert, ensure_ascii=False)[:40]))

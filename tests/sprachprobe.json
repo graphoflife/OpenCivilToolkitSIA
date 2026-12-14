@@ -5,24 +5,24 @@
    "oberflaeche": 49
   },
   "bericht jeder nachweis": {
-   "herleitung": 16905,
+   "herleitung": 16819,
    "oberflaeche": 0
   },
   "bericht startbeispiel": {
-   "herleitung": 1783,
+   "herleitung": 1767,
    "oberflaeche": 0
   },
   "claude arten": {
    "herleitung": 0,
-   "oberflaeche": 25
+   "oberflaeche": 2
   },
   "claude eintraege": {
    "herleitung": 0,
-   "oberflaeche": 16
+   "oberflaeche": 7
   },
   "claude eintrag_anlegen": {
    "herleitung": 0,
-   "oberflaeche": 1
+   "oberflaeche": 0
   },
   "claude eintrag_kopieren": {
    "herleitung": 0,
@@ -34,15 +34,15 @@
   },
   "claude falsch art": {
    "herleitung": 0,
-   "oberflaeche": 1
+   "oberflaeche": 0
   },
   "claude falsch eingabe": {
    "herleitung": 0,
-   "oberflaeche": 1
+   "oberflaeche": 0
   },
   "claude falsch eintrag": {
    "herleitung": 0,
-   "oberflaeche": 1
+   "oberflaeche": 0
   },
   "claude falsch feld": {
    "herleitung": 0,
@@ -50,7 +50,7 @@
   },
   "claude falsch projekt": {
    "herleitung": 0,
-   "oberflaeche": 1
+   "oberflaeche": 0
   },
   "claude felder absenkung": {
    "herleitung": 0,
@@ -522,23 +522,35 @@
   },
   "claude rechnen": {
    "herleitung": 0,
-   "oberflaeche": 48
+   "oberflaeche": 39
   },
   "claude sandbox_zuruecksetzen": {
    "herleitung": 0,
-   "oberflaeche": 1
+   "oberflaeche": 0
   },
   "katalog": {
    "herleitung": 0,
    "oberflaeche": 124
   },
+  "programm aktualisierung": {
+   "herleitung": 0,
+   "oberflaeche": 0
+  },
+  "programm einrichtung": {
+   "herleitung": 0,
+   "oberflaeche": 1
+  },
+  "programm ohne paket": {
+   "herleitung": 0,
+   "oberflaeche": 0
+  },
   "rechnen jeder nachweis": {
-   "herleitung": 14589,
-   "oberflaeche": 1884
+   "herleitung": 14463,
+   "oberflaeche": 1842
   },
   "rechnen startbeispiel": {
-   "herleitung": 1313,
-   "oberflaeche": 175
+   "herleitung": 1289,
+   "oberflaeche": 167
   }
  },
  "ausserhalb": {
@@ -651,11 +663,8 @@
   "opencivil/mauerwerk/scheibe.py": 1,
   "opencivil/mauerwerk/schub.py": 21,
   "opencivil/mauerwerk/werk.py": 3,
-  "opencivil/mcp/ausgabe.py": 11,
-  "opencivil/mcp/server.py": 7,
-  "opencivil/mcp/sitzung.py": 14,
-  "opencivil/mcp/werkzeuge.py": 89,
-  "opencivil/mcp/zeiger.py": 10,
+  "opencivil/mcp/server.py": 1,
+  "opencivil/mcp/werkzeuge.py": 64,
   "opencivil/nachweis/biegung_normalkraft.py": 10,
   "opencivil/nachweis/duktilitaet.py": 11,
   "opencivil/nachweis/fehlende_bewehrung.py": 2,
@@ -719,12 +728,10 @@
   "opencivil/pfahl/quer.py": 30,
   "opencivil/pfahl/steifigkeit.py": 30,
   "opencivil/pfahl/uebersicht.py": 1,
-  "opencivil/programm/aktualisieren.py": 34,
-  "opencivil/programm/arbeitsstand.py": 3,
-  "opencivil/programm/einrichtung.py": 24,
-  "opencivil/programm/einstellungen.py": 1,
-  "opencivil/programm/freigaben.py": 17,
-  "opencivil/programm/menue.py": 19,
+  "opencivil/programm/aktualisieren.py": 1,
+  "opencivil/programm/arbeitsstand.py": 1,
+  "opencivil/programm/einrichtung.py": 1,
+  "opencivil/programm/menue.py": 9,
   "opencivil/programm/starter.py": 12,
   "opencivil/programm/system.py": 14,
   "opencivil/projekt/aufbau/__init__.py": 12,
@@ -825,11 +832,9 @@
   "opencivil/web/speicher.py": 1,
   "opencivil/web/umschlag.py": 1,
   "opencivil/web/zeichengeometrie.py": 1,
-  "web/js/aktualisierung.js": 17,
   "web/js/bericht.js": 1,
   "web/js/boeschung.js": 5,
   "web/js/durchstanzen.js": 7,
-  "web/js/einrichtung.js": 14,
   "web/js/erdbeben.js": 4,
   "web/js/fachwerkmodell.js": 1,
   "web/js/grundbruch.js": 5,

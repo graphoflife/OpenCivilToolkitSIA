@@ -17,6 +17,7 @@ import { dialogFenster } from './fenster.js';
 import { zweiSchalter } from './bausteine.js';
 import { kopiereText } from './mathe.js';
 import { programmLesen, programmTun } from './programm.js';
+import { t } from './sprache.js';
 import { aktualisierungAnbieten, aktualisierungWahl } from './aktualisierung.js';
 
 /**
@@ -24,10 +25,10 @@ import { aktualisierungAnbieten, aktualisierungWahl } from './aktualisierung.js'
  * es geantwortet hat, steht dort, dass es fragt.
  */
 export function einrichtungAbschnitt() {
-  const platz = el('div.einrichtung', {}, [el('p', { text: 'Frage das Programm …' })]);
+  const platz = el('div.einrichtung', {}, [el('p', { text: t('Frage das Programm …') })]);
   programmLesen('einrichtung').then((stand) => zeigen(platz, stand)).catch((fehler) => {
     platz.replaceChildren(el('p.einrichtung-falsch', {
-      text: `Das Programm antwortet nicht: ${fehler.message}`,
+      text: t('Das Programm antwortet nicht: {fehler}', { fehler: fehler.message }),
     }));
   });
   return platz;
@@ -56,7 +57,7 @@ export async function einrichtungAnbieten(bestaetigt) {
   programmTun('einrichtung', 'gezeigt', { gezeigt: true });
   if (!stand.gefragt) {
     dialogFenster({
-      titel: 'Willkommen',
+      titel: t('Willkommen'),
       zeichen: 'einstellungen',
       klasse: '.einstellungen',
       inhalt: (schliessen) => {
@@ -64,13 +65,13 @@ export async function einrichtungAnbieten(bestaetigt) {
         zeigen(platz, stand);
         return [
           el('p', {
-            text: 'Soll sich das Programm auf diesem Rechner einrichten? Jeder Schalter wirkt '
-              + 'sofort; ändern lässt es sich jederzeit unter Einstellungen, beim Zahnrad oben rechts.',
+            text: t('Soll sich das Programm auf diesem Rechner einrichten? Jeder Schalter wirkt '
+              + 'sofort; ändern lässt es sich jederzeit unter Einstellungen, beim Zahnrad oben rechts.'),
           }),
           platz,
           aktualisierungWahl(),
           el('div.einstellungen-knoepfe', {}, [el('button.knopf.knopf-haupt', {
-            type: 'button', text: 'Fertig', on: { click: schliessen },
+            type: 'button', text: t('Fertig'), on: { click: schliessen },
           })]),
         ];
       },
@@ -78,7 +79,7 @@ export async function einrichtungAnbieten(bestaetigt) {
     return;
   }
   dialogFenster({
-    titel: 'Das Programm ist umgezogen',
+    titel: t('Das Programm ist umgezogen'),
     zeichen: 'einstellungen',
     klasse: '.einstellungen',
     inhalt: () => stand.nachgezogen.map((satz) => el('p', { text: satz })),
@@ -96,14 +97,14 @@ function zeigen(platz, stand, meldung = null) {
     return;
   }
   platz.replaceChildren(
-    el('p', { text: `Das Programm liegt in ${stand.paket}.` }),
+    el('p', { text: t('Das Programm liegt in {paket}.', { paket: stand.paket }) }),
     ...stand.eintraege.map((eintrag) => el('div.einrichtung-eintrag', {}, [
       el('span', { text: eintrag.titel }),
       zweiSchalter({
-        stellungen: [['nein', 'nein'], ['ja', 'ja']],
+        stellungen: [['nein', t('nein')], ['ja', t('ja')]],
         gewaehlt: eintrag.an ? 'ja' : 'nein',
         aus: !eintrag.geht,
-        titel: `${eintrag.wahl} – Klicken schaltet um`,
+        titel: t('{wahl} – Klicken schaltet um', { wahl: eintrag.wahl }),
         setzen: (wert) => umschalten(platz, eintrag.tat, wert === 'ja'),
       }),
       el(`p${eintrag.falsch ? '.einrichtung-falsch' : ''}`, { text: eintrag.satz }),
@@ -111,16 +112,16 @@ function zeigen(platz, stand, meldung = null) {
         ? el(`p.einrichtung-meldung${meldung.falsch ? '.einrichtung-falsch' : ''}`, { text: meldung.text })
         : null,
     ])),
-    el('p', { text: 'Für Claude Code, in einem Terminal:' }),
+    el('p', { text: t('Für Claude Code, in einem Terminal:') }),
     el('div.einrichtung-zeile', {}, [
       el('code', { text: stand.claude_code }),
       el('button.knopf', {
         type: 'button',
-        text: 'Kopieren',
+        text: t('Kopieren'),
         on: {
           click: async () => melden(await kopiereText(stand.claude_code)
-            ? 'Kopiert – im Terminal einfügen.'
-            : 'Kopieren ging nicht – die Zeile von Hand markieren.'),
+            ? t('Kopiert – im Terminal einfügen.')
+            : t('Kopieren ging nicht – die Zeile von Hand markieren.')),
         },
       }),
     ]),
@@ -136,7 +137,7 @@ async function umschalten(platz, tat, an) {
   try {
     stand = await programmTun('einrichtung', tat, { an });
   } catch (fehler) {
-    stand = { fehler: `Das Programm antwortet nicht: ${fehler.message}` };
+    stand = { fehler: t('Das Programm antwortet nicht: {fehler}', { fehler: fehler.message }) };
   }
   if (stand.fehler) {
     const { fehler } = stand;

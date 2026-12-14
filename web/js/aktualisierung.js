@@ -16,17 +16,17 @@ import { dialogFenster } from './fenster.js';
 import { wahlSchalter } from './bausteine.js';
 import { stellung } from './zustand.js';
 import { programmLesen, programmTun } from './programm.js';
-import { SPRACHE } from './sprache.js';
+import { SPRACHE, t } from './sprache.js';
 
 /**
  * Der Abschnitt der Einstellungen. Was darin steht, kommt vom Programm: bis
  * es geantwortet hat, steht dort, dass es fragt.
  */
 export function aktualisierungAbschnitt() {
-  const platz = el('div.einrichtung.aktualisierung', {}, [el('p', { text: 'Frage das Programm …' })]);
+  const platz = el('div.einrichtung.aktualisierung', {}, [el('p', { text: t('Frage das Programm …') })]);
   programmLesen('aktualisierung').then((stand) => zeigen(platz, stand)).catch((fehler) => {
     platz.replaceChildren(el('p.einrichtung-falsch', {
-      text: `Das Programm antwortet nicht: ${fehler.message}`,
+      text: t('Das Programm antwortet nicht: {fehler}', { fehler: fehler.message }),
     }));
   });
   return platz;
@@ -70,7 +70,7 @@ export async function aktualisierungAnbieten(bestaetigt) {
   await bestaetigt;
   programmTun('aktualisierung', 'angesagt', { nummer: stand.ansagen }).catch(() => {});
   dialogFenster({
-    titel: `Fassung ${stand.ansagen} ist da`,
+    titel: t('Fassung {nummer} ist da', { nummer: stand.ansagen }),
     zeichen: 'einstellungen',
     klasse: '.einstellungen',
     inhalt: (schliessen) => {
@@ -78,9 +78,9 @@ export async function aktualisierungAnbieten(bestaetigt) {
       zeigen(platz, stand);
       return [
         platz,
-        el('p', { text: 'Dasselbe steht in den Einstellungen, beim Zahnrad oben rechts.' }),
+        el('p', { text: t('Dasselbe steht in den Einstellungen, beim Zahnrad oben rechts.') }),
         el('div.einstellungen-knoepfe', {}, [el('button.knopf', {
-          type: 'button', text: 'Schliessen', on: { click: schliessen },
+          type: 'button', text: t('Schliessen'), on: { click: schliessen },
         })]),
       ];
     },
@@ -105,26 +105,29 @@ function zeigen(platz, stand, meldung = null) {
     ...stand.saetze.map((satz) => el('p', { text: satz })),
     stand.paket_neu ? el('p', {}, [el('a', {
       href: stand.freigaben, target: '_blank', rel: 'noopener noreferrer',
-      text: 'Zur Seite der Freigaben',
+      text: t('Zur Seite der Freigaben'),
     })]) : null,
     ...stand.neu.map(neuIn),
     el('div.einstellungen-knoepfe', {}, [
       el('button.knopf', {
-        type: 'button', text: 'Jetzt prüfen',
-        on: { click: () => tun('pruefen', {}, 'Frage GitHub …') },
+        type: 'button', text: t('Jetzt prüfen'),
+        on: { click: () => tun('pruefen', {}, t('Frage GitHub …')) },
       }),
       stand.holen ? el('button.knopf.knopf-haupt', {
-        type: 'button', text: `Fassung ${stand.holen} holen`,
-        on: { click: () => tun('holen', { nummer: stand.holen }, `Hole Fassung ${stand.holen} …`) },
+        type: 'button', text: t('Fassung {nummer} holen', { nummer: stand.holen }),
+        on: {
+          click: () => tun('holen', { nummer: stand.holen },
+            t('Hole Fassung {nummer} …', { nummer: stand.holen })),
+        },
       }) : null,
     ]),
     stand.fassungen.length > 1 ? el('div.einrichtung-eintrag', {}, [
-      el('span', { text: 'Beim nächsten Start' }),
+      el('span', { text: t('Beim nächsten Start') }),
       wahlSchalter({
         werte: stand.fassungen.map(({ fassung, name }) => ({ wert: fassung, beschriftung: name })),
         gewaehlt: stand.startet,
         setzen: (nummer) => tun('waehlen', { nummer }),
-        titel: 'Welche Fassung im Paket beim nächsten Start läuft',
+        titel: t('Welche Fassung im Paket beim nächsten Start läuft'),
         klasse: '.aktualisierung-start',
       }),
     ]) : null,
@@ -140,12 +143,12 @@ function zeigen(platz, stand, meldung = null) {
  */
 function modusEintrag(stand, setzen) {
   return el('div.einrichtung-eintrag', {}, [
-    el('span', { text: 'Neue Fassungen' }),
+    el('span', { text: t('Neue Fassungen') }),
     wahlSchalter({
       werte: stand.modi,
       gewaehlt: stand.modus,
       setzen,
-      titel: 'Ob das Programm neue Fassungen von selbst holt, nur ansagt oder nie nach ihnen fragt',
+      titel: t('Ob das Programm neue Fassungen von selbst holt, nur ansagt oder nie nach ihnen fragt'),
       klasse: '.aktualisierung-modus',
     }),
     el('p', { text: stellung(stand.modi, stand.modus).titel }),
@@ -159,10 +162,10 @@ function modusEintrag(stand, setzen) {
 function neuIn({ fassung, saetze: jeSprache }) {
   const saetze = jeSprache[SPRACHE] ?? jeSprache.de ?? [];
   return el('div.aktualisierung-neu', {}, [
-    el('p', { text: `Neu in Fassung ${fassung}:` }),
+    el('p', { text: t('Neu in Fassung {fassung}:', { fassung }) }),
     saetze.length
       ? el('ul', {}, saetze.map((satz) => el('li', { text: satz })))
-      : el('p', { text: 'Was sie neu bringt, steht auf der Seite der Freigaben.' }),
+      : el('p', { text: t('Was sie neu bringt, steht auf der Seite der Freigaben.') }),
   ]);
 }
 
@@ -179,7 +182,7 @@ async function handeln(platz, tat, rumpf, wartend = null) {
   try {
     antwort = await programmTun('aktualisierung', tat, rumpf);
   } catch (fehler) {
-    antwort = { fehler: `Das Programm antwortet nicht: ${fehler.message}` };
+    antwort = { fehler: t('Das Programm antwortet nicht: {fehler}', { fehler: fehler.message }) };
   }
   if (antwort.fehler) {
     let stand;

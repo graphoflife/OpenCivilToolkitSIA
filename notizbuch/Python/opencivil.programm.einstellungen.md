@@ -1,5 +1,5 @@
 ---
-erzeugt: e240caf89f5b
+erzeugt: 4a5b14ba576b
 art: modul
 tags: [modul]
 ---
@@ -82,6 +82,7 @@ Tut `tat` mit den Feldern des Rumpfs und antwortet mit dem neuen Stand.
 
 ## Braucht
 
+- [[opencivil.core.sprache]]
 - [[opencivil.web.anfrage]]
 - [[opencivil.web.dienst]]
 - [[opencivil.web.server]]

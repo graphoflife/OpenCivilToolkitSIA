@@ -81,7 +81,8 @@ class TestVorlagen(unittest.TestCase):
             self.assertEqual(quellen.bereit("en"), [])
             with mock.patch.object(sprachmodul("en"), "ZU_PRUEFEN", frozenset({"und"})):
                 self.assertEqual(quellen.bereit("en"), ["1 Übersetzungen noch zu prüfen"])
-        self.assertIn("Vorlagen ohne Übersetzung", quellen.bereit("en")[0])
+        with mock.patch.object(quellen, "fehlend", return_value=["Sprache"]):
+            self.assertIn("1 Vorlagen ohne Übersetzung", quellen.bereit("en"))
 
 
 class TestSchrift(unittest.TestCase):
@@ -324,11 +325,16 @@ class TestEintragen(unittest.TestCase):
                          ["«concrete» als Wort statt über das Lexikon"])
 
     def test_stapel(self):
+        # Eine Vorlage, die es nur hier gibt: ob gerade eine offen ist, hängt
+        # nicht am Test -- seit 2026-12-14 ist es oft keine.
         werkzeug = skript("sprache_eintragen")
-        gebiet, vorlagen = sorted(werkzeug.offen().items())[0]
-        satz = vorlagen[0]
-        stapel = werkzeug.stapel(gebiet, 1)
-        self.assertEqual(list(stapel), [satz])
+        satz = "Eine Vorlage, die es nur in diesem Test gibt: {x}."
+        orte = {**werkzeug.sprachquellen.orte(),
+                satz: (werkzeug.sprachquellen.Ort("opencivil/fassung.py", 1),)}
+        self.enterContext(mock.patch.object(werkzeug.sprachquellen, "orte", return_value=orte))
+        gebiet = werkzeug.sprachquellen.gebiet_von(satz)
+        self.assertIn(satz, werkzeug.offen()[gebiet])
+        stapel = werkzeug.stapel(gebiet)
         self.assertEqual(set(stapel[satz]), {"wo", "zeile", "en", "fr", "it"})
         felder = "".join(f" {{{f}}}" for f in sorted(set(_FELDNAMEN.findall(satz))))
         with tempfile.TemporaryDirectory() as ordner, \

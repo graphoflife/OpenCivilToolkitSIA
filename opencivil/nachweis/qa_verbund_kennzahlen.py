@@ -40,7 +40,7 @@ from opencivil.core.einheiten import KN, KNM, Groesse, fest
 from opencivil.material.basis import Baustoffart
 from opencivil.core.latex import Mathe
 from opencivil.core.protokoll import Protokoll, Zwischenwerte
-from opencivil.core.sprache import T
+from opencivil.core.sprache import T, verbunden
 from opencivil.nachweis.qa_stahl import MOMENT_UM, krafttabelle, momentsummen
 from opencivil.nachweis.qa_stahl_kennzahlen import querkraft
 from opencivil.nachweis.qa_verbund_werte import (
@@ -105,7 +105,7 @@ class KennzahlenVerbundQA(Kennzahlprozedur):
         for seite in analyse.zugseiten:
             dazu(f"M_Rd_{seite.value}", rf"M_{{{_achse(seite)},Rd}}^{{{seite.zeichen}}}", KNM,
                  T("Plastischer Momentenwiderstand bei N = 0, {seite.beschriftung}", seite=seite),
-                 f"Momentenwiderstand, {seite.beschriftung}",
+                 verbunden((T("Momentenwiderstand"), seite.beschriftung), ", "),
                  T("plastisch, volle Verdübelung, ohne Kippen – null, wo er so nicht gilt"),
                  referenz=vw.REFERENZ_PLASTISCH)
         # Querkraft tragen nur Profile; in y nur, wo auch um z gebogen wird.

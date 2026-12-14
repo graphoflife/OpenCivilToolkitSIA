@@ -7,6 +7,19 @@ Wer das Werkzeug bloss benutzen will, liest [README.md](../../README.md).
 
 ---
 
+## 2026-12-14 · Sprachen 7.7: Claude und das Programm
+
+Claude bekommt seine Antworten in der Sprache, die die Seite eingestellt
+hat: «Créé : Dalle « Dalle 1 » (q2).», «Classeur : pas encore de
+fichier.», auch jede Fehlermeldung bis zu den Fehlern von JSON-RPC. Die
+Beschreibungen der Werkzeuge bleiben deutsch – Claude liest sie, kein
+Mensch. Im Programm zeigen die Einstellungen Menü, Claude Desktop und
+neue Fassungen übersetzt; das Programm nahm die Sprache schon mit
+`?sprache=` an, es fehlten nur die Sätze. Ein Satz, der mit einem Ort
+beginnt («Im Startmenü steht …»), bekommt den grossen Anfang über
+`satzanfang` in jeder Sprache. Die Sprachprobe fragt nun auch
+Einrichtung und Aktualisierung, in einem leeren Ordner.
+
 ## 2026-12-14 · Sprachen 7.5: Nachlese im Kern
 
 Der Rundgang auf Französisch zeigte, was der Kern noch deutsch liefert.

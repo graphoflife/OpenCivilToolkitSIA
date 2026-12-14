@@ -37,6 +37,7 @@ import threading
 from pathlib import Path
 from typing import Any, Dict
 
+from opencivil.core.sprache import T
 from opencivil.programm.anwesenheit import seite_von
 from opencivil.projekt.datei import DateiFehler, als_text, schreiben, sichern
 from opencivil.web.dienst import Antwort
@@ -62,7 +63,8 @@ class Arbeitsstand:
         except FileNotFoundError:
             roh = None
         except OSError as fehler:
-            return Antwort(fehlerdaten(f"{self.pfad} lässt sich nicht lesen: {fehler.strerror}."),
+            return Antwort(fehlerdaten(T("{pfad} lässt sich nicht lesen: {grund}.",
+                                         pfad=self.pfad, grund=fehler.strerror)),
                            500)
         return Antwort({"roh": roh})
 
@@ -89,8 +91,8 @@ class Arbeitsstand:
             except DateiFehler as fehler:
                 return Antwort(fehlerdaten(str(fehler)), 409)
             except OSError as fehler:
-                return Antwort(fehlerdaten(f"{self.pfad} lässt sich nicht löschen: "
-                                           f"{fehler.strerror}."), 409)
+                return Antwort(fehlerdaten(T("{pfad} lässt sich nicht löschen: {grund}.",
+                                             pfad=self.pfad, grund=fehler.strerror)), 409)
             self._nummern[seite] = nummer
         return Antwort({"abgelegt": True})
 

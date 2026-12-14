@@ -1,5 +1,5 @@
 ---
-erzeugt: 020e656b848b
+erzeugt: 44884842c76c
 art: modul
 tags: [modul]
 ---
@@ -12,6 +12,11 @@ es auch koennen. Die Rechnung kommt nicht als ganze Antwort des Dienstes –
 beim Beispiel rund 870 kB –, sondern je Bauteil als seine Karten, wie die
 Zusammenfassung der Seite sie zeigt, mit dem, was der Kern dazu sagt
 ([[opencivil.mcp.ausgabe#rechnung|rechnung]]).
+
+Jeder Satz ist eine Vorlage, und Zeilen verbindet [[opencivil.core.sprache.text#verbunden|verbunden]]: die
+Antwort ist ein Satz, den das Werkzeug erst am Ende in die Sprache der
+Sitzung bringt. Ein f-String oder `join` gäbe gewöhnlichen, deutschen
+Text.
 
 ## Inhalt
 
@@ -38,7 +43,7 @@ def angepasst(saetze: Sequence[str]) -> str
 ```
 
 Was das Oeffnen an einer Datei einer aelteren Datenfassung angepasst hat,
-je Satz eine Zeile – leer, wo nichts. Gespeichert wird in der Form von
+je Satz eine Zeile – leer, wo nichts; ein Absatz für sich. Gespeichert wird in der Form von
 heute; die alte Datei bleibt dabei als Sicherung.
 
 ### eintraege

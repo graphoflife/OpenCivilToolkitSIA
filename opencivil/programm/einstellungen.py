@@ -28,6 +28,7 @@ from __future__ import annotations
 from functools import partial
 from typing import Any, Callable, Dict, Optional, Protocol, Tuple, Type
 
+from opencivil.core.sprache import T, meldung_von
 from opencivil.web.anfrage import Anfrage, DienstFehler
 from opencivil.web.dienst import Antwort
 from opencivil.web.server import Weg
@@ -72,10 +73,10 @@ def _tun(teil: Teil, tat: Anfrage, rumpf: Any) -> Antwort:
     """Tut ``tat`` mit den Feldern des Rumpfs und antwortet mit dem neuen Stand."""
     try:
         if not isinstance(rumpf, dict):
-            raise DienstFehler(400, f"Die Anfrage «{tat.name}» nimmt ein Objekt.")
+            raise DienstFehler(400, T("Die Anfrage «{name}» nimmt ein Objekt.", name=tat.name))
         meldung = tat(rumpf)
     except DienstFehler as fehler:
-        return Antwort(fehlerdaten(str(fehler)), fehler.status)
+        return Antwort(fehlerdaten(meldung_von(fehler)), fehler.status)
     except teil.FEHLER as fehler:
-        return Antwort(fehlerdaten(str(fehler)), 409)
+        return Antwort(fehlerdaten(meldung_von(fehler)), 409)
     return Antwort({**teil.stand(), "meldung": meldung})

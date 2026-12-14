@@ -18,7 +18,7 @@ import traceback
 from dataclasses import dataclass
 from typing import Any, Callable, Dict, Mapping, Tuple
 
-from opencivil.core.sprache import T, auf, meldung_von
+from opencivil.core.sprache import T, auf, meldung_von, verbunden
 from opencivil.material.arten import MATERIALARTEN
 from opencivil.material.beton import ERSTER_BETON
 from opencivil.material.betonstahl import ERSTER_STAHL
@@ -129,7 +129,10 @@ AUSGABE = _text("In diese Datei schreiben, statt den Text zurückzugeben.")
           pfad=DATEI, verwerfen=VERWERFEN)
 def datei_oeffnen(sitzung: Sitzung, pfad: str, verwerfen: bool = False) -> str:
     angepasst = sitzung.oeffnen(pfad, verwerfen=verwerfen)
-    return f"Geöffnet. {ausgabe.ueberblick(sitzung)}" + ausgabe.angepasst(angepasst)
+    geoeffnet = T("Geöffnet. {ueberblick}", ueberblick=ausgabe.ueberblick(sitzung))
+    if not angepasst:
+        return geoeffnet
+    return verbunden((geoeffnet, ausgabe.angepasst(angepasst)), "\n\n")
 
 
 @werkzeug("Neue Projektdatei",
@@ -138,7 +141,7 @@ def datei_oeffnen(sitzung: Sitzung, pfad: str, verwerfen: bool = False) -> str:
           verwerfen=VERWERFEN)
 def datei_neu(sitzung: Sitzung, verwerfen: bool = False) -> str:
     sitzung.neu(verwerfen=verwerfen)
-    return f"Neu angelegt. {ausgabe.ueberblick(sitzung)}"
+    return T("Neu angelegt. {ueberblick}", ueberblick=ausgabe.ueberblick(sitzung))
 
 
 @werkzeug("Projektdatei speichern",
@@ -148,9 +151,10 @@ def datei_neu(sitzung: Sitzung, verwerfen: bool = False) -> str:
           pfad=_text("Wohin – ohne Angabe in die offene Datei."), ueberschreiben=UEBERSCHREIBEN)
 def datei_speichern(sitzung: Sitzung, pfad: str = "", ueberschreiben: bool = False) -> str:
     ziel, sicherung = sitzung.speichern(pfad, ueberschreiben=ueberschreiben)
-    return f"Gespeichert: {ziel}." + (
-        f" Die Datei, die dort stand, stammt aus einer älteren Fassung; sie bleibt als "
-        f"Sicherung: {sicherung}." if sicherung else "")
+    if sicherung:
+        return T("Gespeichert: {ziel}. Die Datei, die dort stand, stammt aus einer älteren "
+                 "Fassung; sie bleibt als Sicherung: {sicherung}.", ziel=ziel, sicherung=sicherung)
+    return T("Gespeichert: {ziel}.", ziel=ziel)
 
 
 @werkzeug("Projekte", "Die Projekte der Mappe und welches gewählt ist.", lesend=True)
@@ -171,7 +175,7 @@ def projekt_waehlen(sitzung: Sitzung, name: str) -> str:
           name=_text("Sein Name – ohne Angabe «Projekt 2» oder die nächste freie Nummer."))
 def projekt_anlegen(sitzung: Sitzung, name: str = "") -> str:
     sitzung.projekt_anlegen(name)
-    return f"Angelegt und gewählt.\n\n{ausgabe.eintraege(sitzung, LISTEN)}"
+    return verbunden((T("Angelegt und gewählt."), ausgabe.eintraege(sitzung, LISTEN)), "\n\n")
 
 
 # ===========================================================================
@@ -212,9 +216,10 @@ def _klasse(art: str) -> type:
     try:
         return LISTEN[liste_von(art)]
     except Werkzeugfehler:
-        raise Werkzeugfehler(unbekannt(f"Eine Art «{art}» gibt es nicht – gemeint ist eine App "
-                                       f"(arten) oder eine Klasse, wie felder sie unter «klasse» "
-                                       f"nennt.", art, [*nach_namen, *LISTEN])) from None
+        raise Werkzeugfehler(unbekannt(T("Eine Art «{art}» gibt es nicht – gemeint ist eine App "
+                                         "(arten) oder eine Klasse, wie felder sie unter "
+                                         "«klasse» nennt.", art=art),
+                                       art, [*nach_namen, *LISTEN])) from None
 
 
 @werkzeug("Einträge",
@@ -246,7 +251,7 @@ def eintrag_lesen(sitzung: Sitzung, eintrag: str, app: str = "") -> str:
           "Kennungen, und eine gelöschte kommt nie wieder.",
           eintrag=EINTRAG, inhalt={"type": "object", "description": "Der ganze Eintrag."}, app=APP)
 def eintrag_setzen(sitzung: Sitzung, eintrag: str, inhalt: Dict[str, Any], app: str = "") -> str:
-    return _gemeldet("Ersetzt", sitzung.ersetzen(eintrag, app, lambda _alt: inhalt))
+    return _gemeldet(T("Ersetzt"), sitzung.ersetzen(eintrag, app, lambda _alt: inhalt))
 
 
 @werkzeug("Eintrag ändern",
@@ -269,7 +274,7 @@ def eintrag_setzen(sitzung: Sitzung, eintrag: str, inhalt: Dict[str, Any], app: 
           },
           app=APP)
 def eintrag_aendern(sitzung: Sitzung, eintrag: str, aenderungen: list, app: str = "") -> str:
-    return _gemeldet("Geändert", sitzung.ersetzen(eintrag, app,
+    return _gemeldet(T("Geändert"), sitzung.ersetzen(eintrag, app,
                                                   lambda roh: zeiger.anwenden(roh, aenderungen)))
 
 
@@ -283,7 +288,7 @@ def eintrag_aendern(sitzung: Sitzung, eintrag: str, aenderungen: list, app: str 
 def eintrag_anlegen(sitzung: Sitzung, app: str, name: str = "") -> str:
     liste = liste_von(app)
     if liste not in APPLISTEN:
-        raise Werkzeugfehler("Ein Material legt material_anlegen an – mit Art und Sorte.")
+        raise Werkzeugfehler(T("Ein Material legt material_anlegen an – mit Art und Sorte."))
 
     def tun(projekt: Any) -> Any:
         neu = projekt.eintrag_anlegen(liste, sitzung.sprache)
@@ -291,7 +296,7 @@ def eintrag_anlegen(sitzung: Sitzung, app: str, name: str = "") -> str:
             neu.name = name
         return neu
 
-    return _gemeldet("Angelegt", sitzung.aendern(tun))
+    return _gemeldet(T("Angelegt"), sitzung.aendern(tun))
 
 
 @werkzeug("Material anlegen",
@@ -301,7 +306,7 @@ def eintrag_anlegen(sitzung: Sitzung, app: str, name: str = "") -> str:
           sorte=_text("Die Sorte – «C30/37», «B500B», «S355»; arten nennt alle."),
           eigen=_ja_nein("true: ein eigenes Material nach der Sorte."))
 def material_anlegen(sitzung: Sitzung, art: str, sorte: str, eigen: bool = False) -> str:
-    return _gemeldet("Angelegt", sitzung.aendern(
+    return _gemeldet(T("Angelegt"), sitzung.aendern(
         lambda projekt: projekt.material_anlegen(art, sorte, eigen=eigen)))
 
 
@@ -312,7 +317,7 @@ def material_anlegen(sitzung: Sitzung, art: str, sorte: str, eigen: bool = False
           eintrag=EINTRAG, app=APP)
 def eintrag_kopieren(sitzung: Sitzung, eintrag: str, app: str = "") -> str:
     kennung = sitzung.finden(eintrag, app).eintrag.kennung
-    return _gemeldet("Kopiert", sitzung.aendern(
+    return _gemeldet(T("Kopiert"), sitzung.aendern(
         lambda projekt: projekt.eintrag_kopieren(kennung, sitzung.sprache)))
 
 
@@ -323,7 +328,7 @@ def eintrag_kopieren(sitzung: Sitzung, eintrag: str, app: str = "") -> str:
 def eintrag_loeschen(sitzung: Sitzung, eintrag: str, app: str = "") -> str:
     kennung = sitzung.finden(eintrag, app).eintrag.kennung
     weg = sitzung.aendern(lambda projekt: projekt.eintrag_loeschen(kennung)).eintrag
-    return f"Gelöscht: {ort_von(weg)} ({weg.kennung})."
+    return T("Gelöscht: {ort} ({kennung}).", ort=ort_von(weg), kennung=weg.kennung)
 
 
 @werkzeug("Sandbox zurücksetzen",
@@ -333,17 +338,19 @@ def eintrag_loeschen(sitzung: Sitzung, eintrag: str, app: str = "") -> str:
                     "(«Platte»)."))
 def sandbox_zuruecksetzen(sitzung: Sitzung, app: str) -> str:
     liste = liste_von(app)
-    return _gemeldet("Zurückgesetzt", sitzung.aendern(
+    return _gemeldet(T("Zurückgesetzt"), sitzung.aendern(
         lambda projekt: projekt.sandbox_zuruecksetzen(liste, sitzung.sprache)))
 
 
 def _gemeldet(was: str, geaendert: Geaendert) -> str:
     """Was eine Aenderung zurueckgibt: den Eintrag und, in den Worten des Kerns, was ihm fehlt."""
     e = geaendert.eintrag
-    zeilen = [f"{was}: {ort_von(e)} ({e.kennung}).", *(f"- {h}" for h in geaendert.hinweise)]
+    zeilen = [T("{was}: {ort} ({kennung}).", was=was, ort=ort_von(e), kennung=e.kennung),
+              *(verbunden(("-", h)) for h in geaendert.hinweise)]
     if geaendert.projektfehler:
-        zeilen.append(f"Das Projekt rechnet weiterhin nicht: {geaendert.projektfehler}")
-    return "\n".join(zeilen)
+        zeilen.append(T("Das Projekt rechnet weiterhin nicht: {fehler}",
+                        fehler=geaendert.projektfehler))
+    return verbunden(zeilen, "\n")
 
 
 # ===========================================================================
@@ -391,9 +398,11 @@ def _bauteil(sitzung: Sitzung, eintrag: str, app: str) -> str:
     """Die Kennung des Bauteils, das ``eintrag`` nennt -- ein Material oder Skript rechnet nicht fuer sich."""
     fund = sitzung.finden(eintrag, app)
     if fund.liste not in BAUTEILLISTEN:
-        raise Werkzeugfehler(f"{ort_von(fund.eintrag)} rechnet nicht für sich: " + (
-            "ein Material rechnet in den Bauteilen, die es nehmen." if fund.liste == "materialien"
-            else "ein Skript läuft in der Konsole der Seite, nicht hier."))
+        raise Werkzeugfehler(
+            T("{ort} rechnet nicht für sich: ein Material rechnet in den Bauteilen, die es "
+              "nehmen.", ort=ort_von(fund.eintrag)) if fund.liste == "materialien" else
+            T("{ort} rechnet nicht für sich: ein Skript läuft in der Konsole der Seite, nicht "
+              "hier.", ort=ort_von(fund.eintrag)))
     return fund.eintrag.kennung
 
 
@@ -403,7 +412,7 @@ def _ausgeben(text: str, pfad: str, ueberschreiben: bool) -> str:
         return text
     ziel = dateipfad(pfad)
     schreiben(ziel, text, ueberschreiben=ueberschreiben)
-    return f"Geschrieben: {ziel} ({len(text)} Zeichen)."
+    return T("Geschrieben: {ziel} ({n} Zeichen).", ziel=ziel, n=len(text))
 
 
 # ===========================================================================
@@ -412,16 +421,17 @@ def _ausgeben(text: str, pfad: str, ueberschreiben: bool) -> str:
 
 
 #: Je Typ des JSON-Schemas, was ihn in Python traegt, und wie er in einer Meldung heisst.
-_TYPEN = {"string": (str, "Text"), "boolean": (bool, "true oder false"),
-          "integer": (int, "eine ganze Zahl"), "number": ((int, float), "eine Zahl"),
-          "array": (list, "eine Liste"), "object": (dict, "ein Objekt")}
+_TYPEN = {"string": (str, T("Text")), "boolean": (bool, T("true oder false")),
+          "integer": (int, T("eine ganze Zahl")), "number": ((int, float), T("eine Zahl")),
+          "array": (list, T("eine Liste")), "object": (dict, T("ein Objekt"))}
 
 
 def _pruefen(w: Werkzeug, argumente: Any) -> None:
     """Die Argumente gegen die Eingaben des Werkzeugs -- vor dem Aufruf, mit Satz statt Ausnahme."""
     if not isinstance(argumente, dict):
-        raise Werkzeugfehler(f"Die Argumente von {w.name} sind ein JSON-Objekt, nicht "
-                             f"{json.dumps(argumente, ensure_ascii=False)[:60]}.")
+        raise Werkzeugfehler(T("Die Argumente von {werkzeug} sind ein JSON-Objekt, nicht "
+                               "{argumente}.", werkzeug=w.name,
+                               argumente=json.dumps(argumente, ensure_ascii=False)[:60]))
     _wert_pruefen({"type": "object", "properties": w.eingaben, "required": w.pflicht},
                   argumente, w.name)
 
@@ -431,22 +441,29 @@ def _wert_pruefen(schema: Mapping[str, Any], wert: Any, wo: str) -> None:
     if typ is not None:
         traeger, wort = _TYPEN[typ]
         if not isinstance(wert, traeger) or (isinstance(wert, bool) and typ != "boolean"):
-            raise Werkzeugfehler(f"{wo} ist {wort}, nicht {json.dumps(wert, ensure_ascii=False)[:60]}.")
+            raise Werkzeugfehler(T("{wo} ist {wort}, nicht {wert}.", wo=wo, wort=wort,
+                                   wert=json.dumps(wert, ensure_ascii=False)[:60]))
     if "enum" in schema and wert not in schema["enum"]:
-        raise Werkzeugfehler(f"{wo} ist eines von {', '.join(schema['enum'])}, nicht «{wert}».")
+        raise Werkzeugfehler(T("{wo} ist eines von {werte}, nicht «{wert}».", wo=wo,
+                               werte=", ".join(schema["enum"]), wert=wert))
     if typ == "array":
         for i, teil in enumerate(wert):
-            _wert_pruefen(schema["items"], teil, f"{wo} Nr. {i}")
+            _wert_pruefen(schema["items"], teil, T("{wo} Nr. {i}", wo=wo, i=i))
     if typ == "object" and "properties" in schema:
         bekannt = schema["properties"]
         for name in wert:
             if name not in bekannt:
-                raise Werkzeugfehler(unbekannt(f"{wo}: ein Argument «{name}» gibt es nicht.", name,
-                                               bekannt)
-                                     + f" Möglich sind: {', '.join(bekannt) or 'keine'}.")
+                raise Werkzeugfehler(verbunden((
+                    unbekannt(T("{wo}: ein Argument «{name}» gibt es nicht.", wo=wo, name=name),
+                              name, bekannt),
+                    T("Möglich sind: {namen}.", namen=", ".join(bekannt)) if bekannt else
+                    T("Möglich sind: keine."))))
         for name in schema.get("required", ()):
             if name not in wert:
-                raise Werkzeugfehler(f"{wo}: es fehlt «{name}» – {bekannt[name]['description']}")
+                # Die Beschreibung der Eingabe bleibt deutsch, wie alle Beschreibungen der
+                # Werkzeuge: Claude liest sie so auch in tools/list.
+                raise Werkzeugfehler(T("{wo}: es fehlt «{name}» – {beschreibung}", wo=wo, name=name,
+                                       beschreibung=bekannt[name]["description"]))
         for name, teil in wert.items():
             _wert_pruefen(bekannt[name], teil, f"«{name}»")
 

@@ -47,7 +47,7 @@ from opencivil.core.berechnung import Eingabebezug, Eingaben, Kennzahlprozedur
 from opencivil.core.einheiten import CM3, EINHEITSLOS, KN, KNM, MIO_MM4, Groesse, fest
 from opencivil.core.latex import Mathe
 from opencivil.core.protokoll import Protokoll, Zwischenwerte
-from opencivil.core.sprache import T
+from opencivil.core.sprache import T, verbunden
 from opencivil.core.wert import Wert
 from opencivil.nachweis.qa_stahl_werte import (
     ELASTISCH, NORMALKRAFT, PLASTISCH, ROHR_KLASSE_4, SPANNUNG, WIDERSTANDSMOMENT, Stahlwerte,
@@ -104,7 +104,7 @@ class KennzahlenStahlQA(Kennzahlprozedur):
             dazu(f"klasse_{seite.value}", rf"\mathrm{{QK}}_{{{_achse(seite)}}}^{{{seite.zeichen}}}",
                  EINHEITSLOS, T("Querschnittsklasse bei Biegung, {seite.beschriftung}",
                                 seite=seite),
-                 f"Querschnittsklasse, {seite.beschriftung}", T("das ungünstigste gedrückte Blech"),
+                 verbunden((T("Querschnittsklasse"), seite.beschriftung), ", "), T("das ungünstigste gedrückte Blech"),
                  stellen=0, referenz=kl.REFERENZ_KLASSE)
         rohr = any(b.halterung is Halterung.ROHR for t in self.stahl.profile for b in t.bleche)
         nachsatz = " – ein Rundrohr der Klasse 4: null" if rohr else ""
@@ -116,7 +116,7 @@ class KennzahlenStahlQA(Kennzahlprozedur):
         for seite in analyse.zugseiten:
             dazu(f"M_Rd_{seite.value}", rf"M_{{{_achse(seite)},Rd}}^{{{seite.zeichen}}}", KNM,
                  T("Momentenwiderstand bei N = 0, {seite.beschriftung}", seite=seite),
-                 f"Momentenwiderstand, {seite.beschriftung}",
+                 verbunden((T("Momentenwiderstand"), seite.beschriftung), ", "),
                  T("ohne Kippen – plastisch, elastisch oder wirksam nach der Klasse{nachsatz}",
                    nachsatz=nachsatz))
         # Querkraft tragen nur Profile; in y nur, wo auch um z gebogen wird.

@@ -1,5 +1,5 @@
 ---
-erzeugt: f33e19adb022
+erzeugt: b629a231732c
 art: modul
 tags: [modul]
 ---
@@ -74,7 +74,7 @@ nimmt leere Ordner. Was die Seite tun kann, nennt [[opencivil.programm.einrichtu
 ein Weg ([[opencivil.programm.einstellungen|einstellungen]]).
 
 - `WEG = 'einrichtung'`
-- `OHNE_PAKET = 'Das Programm läuft aus dem Quellcode. Ins Menü und in Claude Desktop…` – Was die Seite sieht, wo das Programm aus dem Quellcode laeuft.
+- `OHNE_PAKET = T('Das Programm läuft aus dem Quellcode. Ins Menü und in Claude Deskt…` – Was die Seite sieht, wo das Programm aus dem Quellcode laeuft.
 - `FEHLER = (DateiFehler,)` – Was eine Tat wirft, wenn sie nicht geht – ihr Satz geht zur Seite.
 - `paket: Path`
 - `menue: Menue`
@@ -201,7 +201,7 @@ Ein Zugang, wie er im Terminal des Systems stuende: das Programm mit seinen Argu
 
 - `ZUGANG = SERVER['name']` – Wie der Zugang in den Einstellungen von Claude heisst: wie er sich selbst.
 - `VORHER = 'vor OpenCivil'` – Was in der Klammer steht, wenn die Einstellungen von Claude beiseitegelegt werden.
-- `NEU_STARTEN = 'Claude Desktop ganz beenden und neu starten, damit es gilt.'` – Was ein Eintrag bei Claude braucht, damit es gilt.
+- `NEU_STARTEN = T('Claude Desktop ganz beenden und neu starten, damit es gilt.')` – Was ein Eintrag bei Claude braucht, damit es gilt.
 
 ## Braucht
 

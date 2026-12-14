@@ -1,5 +1,5 @@
 ---
-erzeugt: 4eb40d48e97c
+erzeugt: 2b410596ee17
 art: modul
 tags: [modul]
 ---
@@ -251,7 +251,7 @@ Die Argumente gegen die Eingaben des Werkzeugs – vor dem Aufruf, mit Satz stat
 - `VERWERFEN = _ja_nein('true: Änderungen der offenen Mappe, die noch nicht gespeich…`
 - `UEBERSCHREIBEN = _ja_nein('true: eine Datei, die es dort schon gibt, überschreiben.')`
 - `AUSGABE = _text('In diese Datei schreiben, statt den Text zurückzugeben.')`
-- `_TYPEN = {'string': (str, 'Text'), 'boolean': (bool, 'true oder false'), 'inte…` – Je Typ des JSON-Schemas, was ihn in Python traegt, und wie er in einer Meldung heisst.
+- `_TYPEN = {'string': (str, T('Text')), 'boolean': (bool, T('true oder false')),…` – Je Typ des JSON-Schemas, was ihn in Python traegt, und wie er in einer Meldung heisst.
 
 ## Braucht
 

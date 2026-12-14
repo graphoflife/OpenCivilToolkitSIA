@@ -9900,6 +9900,7 @@
         "Server",
         "Server.antwort",
         "Server._beginnen",
+        "Server._fehler",
         "bedienen",
         "main"
       ]

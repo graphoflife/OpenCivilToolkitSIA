@@ -172,6 +172,48 @@ def _claude() -> Iterator[Anfrage]:
     yield "claude falsch eingabe", aufruf("eintraege", app=7)
 
 
+def _programm() -> Iterator[Anfrage]:
+    """
+    Was die Einstellungen des Programms zeigen (opencivil/programm/
+    einstellungen.py): die Einrichtung und die Aktualisierung eines Pakets
+    in einem leeren Ordner, dazu die Sätze, wo es aus dem Quellcode läuft.
+    Kein Netz: der Stand sagt nur, was das Programm schon weiss.
+    """
+    import tempfile
+
+    from opencivil.core.sprache import auf
+    from opencivil.programm.aktualisieren import Aktualisierung
+    from opencivil.programm.einrichtung import Einrichtung
+    from opencivil.programm.menue import MENUEDATEI, LinuxMenue
+    from opencivil.programm.paketordner import MCP_STARTER, PROGRAMM, START, STARTER
+
+    def stand(teil: str) -> Callable[[str], Any]:
+        def rufen(sprache: str) -> Any:
+            with tempfile.TemporaryDirectory() as ordner:
+                o = Path(ordner)
+                paket = o / "OpenCivil"
+                (paket / PROGRAMM / "1.0" / "opencivil").mkdir(parents=True)
+                for name in (START, STARTER, MCP_STARTER):
+                    (paket / name).write_text("", encoding="utf-8")
+                claude = o / "Claude" / "claude_desktop_config.json"
+                claude.parent.mkdir()
+                if teil == "einrichtung":
+                    gebaut: Any = Einrichtung(paket, LinuxMenue(o / MENUEDATEI), claude,
+                                              o / "einstellungen.json")
+                else:
+                    gebaut = Aktualisierung(paket, o / "einstellungen.json", o / "zustand.json",
+                                            laeuft="1.0")
+                daten = auf(gebaut.stand(), sprache)
+            # Die Pfade des Ordners sagen nichts über die Sprache.
+            return json.loads(json.dumps(daten, ensure_ascii=False).replace(ordner, ""))
+        return rufen
+
+    yield "programm einrichtung", stand("einrichtung")
+    yield "programm aktualisierung", stand("aktualisierung")
+    yield "programm ohne paket", lambda sprache: auf(
+        [Einrichtung.OHNE_PAKET, Aktualisierung.OHNE_PAKET], sprache)
+
+
 def anfragen() -> Iterator[Anfrage]:
     """Jede Anfrage der Probe, mit ihrem Aufruf je Sprache."""
     from opencivil.projekt import Projekt
@@ -184,6 +226,7 @@ def anfragen() -> Iterator[Anfrage]:
         yield f"rechnen {name}", _dienst("rechnen", rumpf)
         yield f"bericht {name}", _dienst("bericht", rumpf)
     yield from _claude()
+    yield from _programm()
 
 
 #: Was nur in der Prüfsprache läuft: der Bericht mit jedem Nachweis braucht

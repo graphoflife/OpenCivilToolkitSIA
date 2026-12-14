@@ -1,5 +1,5 @@
 ---
-erzeugt: 2d489e53a9cc
+erzeugt: 09426fbefad2
 art: modul
 tags: [modul]
 ---
@@ -43,8 +43,8 @@ Der Eintrag in `datei`. [[opencivil.programm.menue#Menue|titel]] und [[opencivil
 
 - `system: System` – Fuer welches System die Art ist, und wie ihr Eintrag im Ordner heisst, in dem das Menue des Systems sucht ([[opencivil.programm.system#System.programme|System.programme]]).
 - `dateiname: str`
-- `titel = 'Im Menü der Programme'` – Wie der Schalter heisst, und wo der Eintrag steht, mitten im Satz.
-- `wo = 'im Menü der Programme'`
+- `titel = T('Im Menü der Programme')` – Wie der Schalter heisst, und wo der Eintrag steht, mitten im Satz.
+- `wo = T('im Menü der Programme')`
 
 #### Menue.ziel
 
@@ -164,8 +164,8 @@ Starter `.cmd` oeffnete eine.
 
 - `system = WINDOWS`
 - `dateiname = f'{NAME}.lnk'`
-- `titel = 'Im Startmenü'`
-- `wo = 'im Startmenü'`
+- `titel = T('Im Startmenü')`
+- `wo = T('im Startmenü')`
 
 #### WindowsMenue.ziel
 
@@ -192,8 +192,8 @@ Dock (`LSUIElement`): das Fenster ist das des Browsers.
 
 - `system = MAC`
 - `dateiname = f'{NAME}.app'`
-- `titel = 'Im Ordner Programme'`
-- `wo = 'im Ordner Programme'`
+- `titel = T('Im Ordner Programme')`
+- `wo = T('im Ordner Programme')`
 
 #### MacMenue.skript
 
@@ -242,6 +242,7 @@ laeuft, sagt die Seite unter «Über».
 
 ## Braucht
 
+- [[opencivil.core.sprache]]
 - [[opencivil.programm]]
 - [[opencivil.programm.paketordner]]
 - [[opencivil.programm.system]]

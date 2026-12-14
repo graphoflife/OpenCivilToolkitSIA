@@ -1,5 +1,5 @@
 ---
-erzeugt: 5b3a18268303
+erzeugt: 4586fa436edc
 art: modul
 tags: [modul]
 ---
@@ -190,7 +190,7 @@ kann, nennt [[opencivil.programm.aktualisieren#Aktualisierung.taten|taten]], je 
 ([[opencivil.programm.einstellungen|einstellungen]]).
 
 - `WEG = 'aktualisierung'`
-- `OHNE_PAKET = 'Das Programm läuft aus dem Quellcode und holt keine Fassungen: im Or…` – Was die Seite sieht, wo das Programm aus dem Quellcode laeuft.
+- `OHNE_PAKET = T('Das Programm läuft aus dem Quellcode und holt keine Fassungen: im …` – Was die Seite sieht, wo das Programm aus dem Quellcode laeuft.
 - `FEHLER = (AktualisierungsFehler, DateiFehler, FreigabeFehler)` – Was eine Tat wirft, wenn sie nicht geht – ihr Satz geht zur Seite.
 
 #### Aktualisierung.fuer
@@ -418,6 +418,7 @@ def _wann(zeit: datetime, jetzt: datetime) -> str
 
 ## Braucht
 
+- [[opencivil.core.sprache]]
 - [[opencivil.core.wahl]]
 - [[opencivil.fassung]]
 - [[opencivil.programm.freigaben]]

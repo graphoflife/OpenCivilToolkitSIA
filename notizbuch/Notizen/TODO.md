@@ -132,10 +132,30 @@ Entschieden (Benutzer, 2026-12-12):
             flèche und freccia gesperrt sind; «Ebene» it giacitura/sezione;
             «Enter» bleibt fr, weil «Entrée» ein Wort des Lexikons ist;
             «Tragend» en «[Last]-carrying», «Tragglied» «Steel element»
-      - [ ] Bleibt deutsch, bis 7.7 und 7.9: die Startfehler des Arbeiters
-            (`kern_arbeiter.js`, er meldet nur den Schritt), `einrichtung.js`,
-            `aktualisierung.js`, `haftung.js`
-- [ ] 7.7 Claude und das Programm
+      - [ ] Bleibt deutsch, bis 7.9: `haftung.js`. Die Startfehler des
+            Arbeiters (`kern_arbeiter.js`) bleiben deutsch wie der Ladeschirm:
+            sie nennen Befehle für Entwickler («python3 -m
+            opencivil.web.bruecke»)
+- [x] 7.7 Claude und das Programm (2026-12-14): die Antworten der Werkzeuge
+      (`mcp/ausgabe.py`, `werkzeuge.py`, `sitzung.py`, `zeiger.py`) und die
+      Fehler von JSON-RPC sind Vorlagen; das Programm zeigt Einrichtung und
+      Aktualisierung in der Sprache der Seite, mit `einrichtung.js` und
+      `aktualisierung.js`; die Sprachprobe fragt beide
+      - Deutsch bleiben, wie geplant: die Beschreibungen der Werkzeuge und
+        ihrer Eingaben, `ANLEITUNG`, was nur im Terminal steht, das Menü des
+        Systems (`.desktop`) und der Dateiname der Sicherung «vor OpenCivil»
+      - [ ] Gespeichert und darum in der Sprache von damals: der letzte
+            Fehler beim Fragen von GitHub (`Gemerkt.fehler`) und der Grund,
+            warum eine Fassung ein neues Paket braucht (`unpassend.grund`) –
+            beide als Text, also deutsch. Statt Text Schlüssel und Werte
+            speichern, wenn es stört
+      - [ ] Fürs Gegenlesen: «Mappe» en binder, fr classeur, it
+            raccoglitore; «Kennung» ID, identifiant, identificativo;
+            «Fassung» version/versione, «Freigabe» release/publication/
+            pubblicazione, «Paket» package/paquet/pacchetto; «Verbindung»
+            (Netz) fr transfert, it trasferimento, weil connexion und
+            connessione im Lexikon die Verbindung des Tragwerks sind; «Eintrag
+            im Menü» fr inscription
 - [ ] 7.8 Beispiele und «Wasser»
 - [ ] 7.9 Haftungsausschluss
 - [ ] 7.10 Durchsicht

@@ -44,7 +44,7 @@ from dataclasses import dataclass
 from typing import Any, BinaryIO, Dict, List, Optional, Tuple
 
 from opencivil import fassung
-from opencivil.core.sprache import satzanfang
+from opencivil.core.sprache import Satz, T, satzanfang
 from opencivil.programm import NAME
 from opencivil.programm.paketordner import SUMMEN, ZIP
 
@@ -87,8 +87,8 @@ GITHUB = Quelle(
 ABSENDER = f"{NAME}/{fassung.FASSUNG}"
 
 #: Was an GitHub geht, in einem Satz -- die Seite sagt ihn beim Schalter «Updates».
-DATENSCHUTZ = ("An GitHub geht nur die Frage nach den Fassungen, keine Projektdaten; GitHub "
-               "sieht dabei die IP-Adresse dieses Rechners.")
+DATENSCHUTZ = T("An GitHub geht nur die Frage nach den Fassungen, keine Projektdaten; GitHub "
+                "sieht dabei die IP-Adresse dieses Rechners.")
 
 #: So lange wartet das Programm auf jede Antwort, in Sekunden, und so gross darf die Liste sein.
 WARTEN_S = 30.0
@@ -102,13 +102,13 @@ BUENDEL = ("/etc/ssl/certs/ca-certificates.crt", "/etc/pki/tls/certs/ca-bundle.c
 
 def freigaben(quelle: Quelle = GITHUB) -> List[Freigabe]:
     """Die Freigaben, die es gibt, von der neuesten bis zur aeltesten -- je Fassung eine."""
-    roh = _lesen(quelle.liste, LISTE_BYTES, "application/vnd.github+json", "die Liste der Freigaben")
+    roh = _lesen(quelle.liste, LISTE_BYTES, "application/vnd.github+json", T("die Liste der Freigaben"))
     try:
         liste = json.loads(roh.decode("utf-8"))
     except ValueError:
         liste = None
     if not isinstance(liste, list):
-        raise FreigabeFehler("GitHub antwortet nicht mit der Liste der Freigaben.")
+        raise FreigabeFehler(T("GitHub antwortet nicht mit der Liste der Freigaben."))
     gefunden = {}
     for eintrag in liste:
         freigabe = _freigabe(eintrag)
@@ -144,7 +144,7 @@ def laden(quelle: Quelle, marke: str, name: str, senke: BinaryIO, hoechstens: in
     ihre SHA-256 zurueck. Ist sie groesser als ``hoechstens`` Bytes, bricht
     es ab.
     """
-    was = f"«{name}»"
+    was = T("«{name}»", name=name)
     summe = hashlib.sha256()
     groesse = 0
     with _oeffnen(quelle.datei(marke, name), "application/octet-stream", was) as antwort:
@@ -152,25 +152,26 @@ def laden(quelle: Quelle, marke: str, name: str, senke: BinaryIO, hoechstens: in
             while stueck := antwort.read(1 << 16):
                 groesse += len(stueck)
                 if groesse > hoechstens:
-                    raise FreigabeFehler(f"{satzanfang(was)} ist grösser als erwartet – "
-                                         f"mehr als {hoechstens // 1_000_000} MB.")
+                    raise FreigabeFehler(T("{was} ist grösser als erwartet – mehr als "
+                                           "{mb} MB.", was=satzanfang(was), mb=hoechstens // 1_000_000))
                 summe.update(stueck)
                 senke.write(stueck)
         except (OSError, http.client.HTTPException) as fehler:
-            raise FreigabeFehler(f"{satzanfang(was)} kam nicht ganz an – die "
-                                 f"Verbindung brach ab: {_grund(fehler)}.") from None
+            raise FreigabeFehler(T("{was} kam nicht ganz an – die Verbindung brach ab:"
+                                   " {grund}.",
+                                   was=satzanfang(was), grund=_grund(fehler))) from None
         _ganz(antwort, was)
     return summe.hexdigest()
 
 
 def text(quelle: Quelle, marke: str, name: str, hoechstens: int) -> str:
     """Eine kleine Datei der Freigabe ``marke`` als Text, etwa die Pruefsummen."""
-    was = f"«{name}»"
+    was = T("«{name}»", name=name)
     try:
         return _lesen(quelle.datei(marke, name), hoechstens, "application/octet-stream",
                       was).decode("utf-8")
     except UnicodeDecodeError:
-        raise FreigabeFehler(f"{satzanfang(was)} ist kein Text.") from None
+        raise FreigabeFehler(T("{was} ist kein Text.", was=satzanfang(was))) from None
 
 
 def _lesen(adresse: str, hoechstens: int, art: str, was: str) -> bytes:
@@ -179,10 +180,12 @@ def _lesen(adresse: str, hoechstens: int, art: str, was: str) -> bytes:
         try:
             roh = antwort.read(hoechstens + 1)
         except (OSError, http.client.HTTPException) as fehler:
-            raise FreigabeFehler(f"{satzanfang(was)} kam nicht ganz an – die "
-                                 f"Verbindung brach ab: {_grund(fehler)}.") from None
+            raise FreigabeFehler(T("{was} kam nicht ganz an – die Verbindung brach ab:"
+                                   " {grund}.",
+                                   was=satzanfang(was), grund=_grund(fehler))) from None
         if len(roh) > hoechstens:
-            raise FreigabeFehler(f"{satzanfang(was)} ist grösser als erwartet.")
+            raise FreigabeFehler(T("{was} ist grösser als erwartet.",
+                                   was=satzanfang(was)))
         _ganz(antwort, was)
     return roh
 
@@ -193,7 +196,8 @@ def _ganz(antwort: http.client.HTTPResponse, was: str) -> None:
     die Verbindung ab, gibt es still weniger zurueck.
     """
     if getattr(antwort, "length", None):
-        raise FreigabeFehler(f"{satzanfang(was)} kam nicht ganz an – die Verbindung brach ab.")
+        raise FreigabeFehler(T("{was} kam nicht ganz an – die Verbindung brach ab.",
+                               was=satzanfang(was)))
 
 
 def _oeffnen(adresse: str, art: str, was: str):
@@ -203,15 +207,16 @@ def _oeffnen(adresse: str, art: str, was: str):
     except urllib.error.HTTPError as fehler:
         fehler.close()
         if fehler.code in (403, 429):
-            satz = ("GitHub nimmt von diesem Rechner gerade keine Fragen an – es sind höchstens "
-                    "60 je Stunde. Später nochmals.")
+            satz = T("GitHub nimmt von diesem Rechner gerade keine Fragen an – es sind höchstens "
+                     "60 je Stunde. Später nochmals.")
         elif fehler.code == 404:
-            satz = f"Bei GitHub fehlt {was}."
+            satz = T("Bei GitHub fehlt {was}.", was=was)
         else:
-            satz = f"{satzanfang(was)} kam nicht: GitHub antwortet mit Fehler {fehler.code}."
+            satz = T("{was} kam nicht: GitHub antwortet mit Fehler {code}.",
+                     was=satzanfang(was), code=fehler.code)
         raise FreigabeFehler(satz) from None
     except (OSError, http.client.HTTPException) as fehler:
-        raise FreigabeFehler(f"GitHub ist nicht erreichbar: {_grund(fehler)}.") from None
+        raise FreigabeFehler(T("GitHub ist nicht erreichbar: {grund}.", grund=_grund(fehler))) from None
 
 
 @functools.lru_cache(maxsize=None)
@@ -240,7 +245,8 @@ class _Umleitung(urllib.request.HTTPRedirectHandler):
         if (urllib.parse.urlsplit(req.full_url).scheme == "https"
                 and urllib.parse.urlsplit(newurl).scheme != "https"):
             fp.close()
-            raise urllib.error.URLError(f"eine Umleitung weg von https, nach {newurl}")
+            raise urllib.error.URLError(T("eine Umleitung weg von https, nach {newurl}",
+                                          newurl=newurl))
         return super().redirect_request(req, fp, code, msg, headers, newurl)
 
 
@@ -248,13 +254,15 @@ def _grund(fehler: BaseException) -> str:
     """Was eine Verbindung abbrechen liess, kurz -- was oft vorkommt, auf Deutsch."""
     grund = getattr(fehler, "reason", None) or fehler
     if isinstance(grund, ssl.SSLCertVerificationError):
-        return f"das Zertifikat liess sich nicht prüfen ({grund.verify_message})"
+        return T("das Zertifikat liess sich nicht prüfen ({grund})", grund=grund.verify_message)
     if isinstance(grund, TimeoutError):
-        return f"keine Antwort innert {WARTEN_S:.0f} s"
+        return T("keine Antwort innert {s:.0f} s", s=WARTEN_S)
     if isinstance(grund, socket.gaierror):
-        return "kein Netz – der Name des Servers lässt sich nicht auflösen"
+        return T("kein Netz – der Name des Servers lässt sich nicht auflösen")
     if isinstance(grund, ConnectionRefusedError):
-        return "die Verbindung wurde abgewiesen"
+        return T("die Verbindung wurde abgewiesen")
     if isinstance(grund, ConnectionResetError):
-        return "die Verbindung brach ab"
+        return T("die Verbindung brach ab")
+    if isinstance(grund, Satz):        # die Umleitung weg von https
+        return grund
     return str(grund) or type(grund).__name__

@@ -44,7 +44,7 @@ from dataclasses import dataclass, field
 from pathlib import Path, PurePath
 from typing import Any, Callable, Dict, List, Optional, Tuple
 
-from opencivil.core.sprache import satzanfang
+from opencivil.core.sprache import T, meldung_von, satzanfang, verbunden
 from opencivil.mcp.server import SERVER
 from opencivil.programm import NAME, menue, merken, pfade, system
 from opencivil.programm.menue import Menue, paket_aus, verwaist
@@ -58,7 +58,7 @@ ZUGANG = SERVER["name"]
 VORHER = "vor OpenCivil"
 
 #: Was ein Eintrag bei Claude braucht, damit es gilt.
-NEU_STARTEN = "Claude Desktop ganz beenden und neu starten, damit es gilt."
+NEU_STARTEN = T("Claude Desktop ganz beenden und neu starten, damit es gilt.")
 
 
 def claude_code_zeile(paket: PurePath, welches: System) -> str:
@@ -82,9 +82,9 @@ class Einrichtung:
     WEG = "einrichtung"
 
     #: Was die Seite sieht, wo das Programm aus dem Quellcode laeuft.
-    OHNE_PAKET = ("Das Programm läuft aus dem Quellcode. Ins Menü und in Claude Desktop trägt "
-                  "sich das Paket des Programms ein; Claude Code findet es im Repo über "
-                  ".mcp.json.")
+    OHNE_PAKET = T("Das Programm läuft aus dem Quellcode. Ins Menü und in Claude Desktop trägt "
+                   "sich das Paket des Programms ein; Claude Code findet es im Repo über "
+                   ".mcp.json.")
 
     #: Was eine Tat wirft, wenn sie nicht geht -- ihr Satz geht zur Seite.
     FEHLER = (DateiFehler,)
@@ -148,10 +148,11 @@ class Einrichtung:
             try:
                 self.menue.schreiben(self.paket)
             except DateiFehler as fehler:
-                saetze.append(f"Der Eintrag {self.menue.wo} zeigt noch auf {ziel}: {fehler}")
+                saetze.append(T("Der Eintrag {wo} zeigt noch auf {ziel}: {fehler}",
+                                wo=self.menue.wo, ziel=ziel, fehler=meldung_von(fehler)))
             else:
-                saetze.append(f"Der Eintrag {self.menue.wo} zeigt jetzt hierher; das Programm "
-                              f"lag vorher in {ziel}.")
+                saetze.append(T("Der Eintrag {wo} zeigt jetzt hierher; das Programm lag vorher in "
+                                "{ziel}.", wo=self.menue.wo, ziel=ziel))
         try:
             roh, einstellungen = self._claude_lesen()
         except DateiFehler:
@@ -164,10 +165,12 @@ class Einrichtung:
             try:
                 self._claude_schreiben(roh, einstellungen)
             except DateiFehler as fehler:
-                saetze.append(f"Der Zugang für Claude Desktop zeigt noch auf {ziel}: {fehler}")
+                saetze.append(T("Der Zugang für Claude Desktop zeigt noch auf {ziel}: {fehler}",
+                                ziel=ziel, fehler=meldung_von(fehler)))
             else:
-                saetze.append(f"Der Zugang für Claude Desktop zeigt jetzt hierher; das Programm "
-                              f"lag vorher in {ziel}. {NEU_STARTEN}")
+                saetze.append(verbunden((T("Der Zugang für Claude Desktop zeigt jetzt hierher; das "
+                                           "Programm lag vorher in {ziel}.", ziel=ziel),
+                                         NEU_STARTEN)))
         self.nachgezogen = saetze
         return saetze
 
@@ -182,25 +185,25 @@ class Einrichtung:
     def _menue_stand(self) -> Dict[str, Any]:
         wo = self.menue.wo
         beschriftung = {"tat": self.ins_menue.__name__, "titel": self.menue.titel,
-                        "wahl": f"Das Programm {wo} eintragen"}
+                        "wahl": T("Das Programm {wo} eintragen", wo=wo)}
         ziel = self.menue.ziel()
         if ziel == self.paket:
-            return _stand(True, f"«{NAME}» steht {wo}.", **beschriftung)
+            return _stand(True, T("«{name}» steht {wo}.", name=NAME, wo=wo), **beschriftung)
         if ziel is None:
-            return _stand(False, f"Nicht {wo}.", **beschriftung)
-        return _stand(False, f"{satzanfang(wo)} steht das Programm aus {ziel}; «ja» lässt den "
-                             f"Eintrag hierher zeigen.", **beschriftung)
+            return _stand(False, T("Nicht {wo}.", wo=wo), **beschriftung)
+        return _stand(False, T("{wo} steht das Programm aus {ziel}; «ja» lässt den Eintrag "
+                               "hierher zeigen.", wo=satzanfang(wo), ziel=ziel), **beschriftung)
 
     def ins_menue(self, an: bool) -> str:
         """Traegt das Programm ins Menue ein oder aus."""
         if an:
             self.menue.schreiben(self.paket)
-            return f"Eingetragen in {self.menue.datei}."
+            return T("Eingetragen in {datei}.", datei=self.menue.datei)
         if self.menue.ziel() != self.paket:
-            return (f"{satzanfang(self.menue.wo)} steht dieses Programm nicht – der Eintrag "
-                    f"bleibt, wie er ist.")
+            return T("{wo} steht dieses Programm nicht – der Eintrag bleibt, wie er ist.",
+                     wo=satzanfang(self.menue.wo))
         self.menue.loeschen()
-        return f"Ausgetragen: {self.menue.datei} ist gelöscht."
+        return T("Ausgetragen: {datei} ist gelöscht.", datei=self.menue.datei)
 
     # -- Claude Desktop ------------------------------------------------------
 
@@ -211,21 +214,22 @@ class Einrichtung:
         nicht aendern darf, sagt es ein :class:`DateiFehler`.
         """
         if not self.claude.parent.is_dir():
-            raise DateiFehler("Claude Desktop ist auf diesem Rechner nicht eingerichtet.")
+            raise DateiFehler(T("Claude Desktop ist auf diesem Rechner nicht eingerichtet."))
         try:
             roh = self.claude.read_bytes()
         except FileNotFoundError:
             return None, {}
         except OSError as fehler:
-            raise DateiFehler(f"{self.claude} lässt sich nicht lesen: {fehler.strerror}.") from None
+            raise DateiFehler(T("{datei} lässt sich nicht lesen: {grund}.", datei=self.claude,
+                                grund=fehler.strerror)) from None
         try:
             einstellungen = json.loads(roh.decode("utf-8"))
         except ValueError:          # auch kein UTF-8
             einstellungen = None
         if (not isinstance(einstellungen, dict)
                 or not isinstance(einstellungen.get("mcpServers", {}), dict)):
-            raise DateiFehler(f"In {self.claude} steht nicht, was Claude Desktop dort erwartet – "
-                              f"das Programm ändert die Datei nicht.")
+            raise DateiFehler(T("In {datei} steht nicht, was Claude Desktop dort erwartet – das "
+                                "Programm ändert die Datei nicht.", datei=self.claude))
         return roh, einstellungen
 
     def _claude_schreiben(self, roh: Optional[bytes], einstellungen: Dict[str, Any]) -> Optional[Path]:
@@ -235,24 +239,24 @@ class Einrichtung:
         return sicherung
 
     def _claude_stand(self) -> Dict[str, Any]:
-        beschriftung = {"tat": self.in_claude.__name__, "titel": "Mit Claude Desktop",
-                        "wahl": "Claude Desktop mit dem Programm rechnen lassen, über MCP"}
+        beschriftung = {"tat": self.in_claude.__name__, "titel": T("Mit Claude Desktop"),
+                        "wahl": T("Claude Desktop mit dem Programm rechnen lassen, über MCP")}
         if not self.claude.parent.is_dir():
-            return _stand(False, "Claude Desktop ist auf diesem Rechner nicht eingerichtet.",
+            return _stand(False, T("Claude Desktop ist auf diesem Rechner nicht eingerichtet."),
                           geht=False, **beschriftung)
         try:
             _, einstellungen = self._claude_lesen()
         except DateiFehler as fehler:
-            return _stand(False, str(fehler), geht=False, falsch=True, **beschriftung)
+            return _stand(False, meldung_von(fehler), geht=False, falsch=True, **beschriftung)
         zugang = einstellungen.get("mcpServers", {}).get(ZUGANG)
         if self._zugang_paket(zugang) == self.paket:
-            return _stand(True, "Claude Desktop rechnet mit dem Programm, auch wenn kein "
-                                "Fenster offen ist.", **beschriftung)
+            return _stand(True, T("Claude Desktop rechnet mit dem Programm, auch wenn kein "
+                                  "Fenster offen ist."), **beschriftung)
         if zugang is None:
-            return _stand(False, "Claude Desktop kennt das Programm nicht.", **beschriftung)
-        return _stand(False, f"In Claude Desktop heisst schon ein Zugang «{ZUGANG}»: "
-                             f"{_zeile(zugang, self.welches)}. «ja» lässt ihn hierher zeigen.",
-                      **beschriftung)
+            return _stand(False, T("Claude Desktop kennt das Programm nicht."), **beschriftung)
+        return _stand(False, T("In Claude Desktop heisst schon ein Zugang «{name}»: {zeile}. «ja» "
+                               "lässt ihn hierher zeigen.", name=ZUGANG,
+                               zeile=_zeile(zugang, self.welches)), **beschriftung)
 
     def in_claude(self, an: bool) -> str:
         """Traegt den Zugang in die Einstellungen von Claude Desktop ein oder aus."""
@@ -263,11 +267,13 @@ class Einrichtung:
         elif self._zugang_paket(zugaenge.get(ZUGANG)) == self.paket:
             del zugaenge[ZUGANG]
         else:
-            return "Claude Desktop kennt dieses Programm nicht – die Einstellungen bleiben, wie sie sind."
+            return T("Claude Desktop kennt dieses Programm nicht – die Einstellungen bleiben, wie sie "
+                     "sind.")
         sicherung = self._claude_schreiben(roh, einstellungen)
-        vorher = (f" Die Einstellungen von vorher liegen in «{sicherung.name}»."
-                  if sicherung else "")
-        return f"{'Eingetragen' if an else 'Ausgetragen'}.{vorher} {NEU_STARTEN}"
+        teile = [T("Eingetragen.") if an else T("Ausgetragen.")]
+        if sicherung:
+            teile.append(T("Die Einstellungen von vorher liegen in «{datei}».", datei=sicherung.name))
+        return verbunden((*teile, NEU_STARTEN))
 
 
 def _stand(an: bool, satz: str, *, tat: str, titel: str, wahl: str, geht: bool = True,

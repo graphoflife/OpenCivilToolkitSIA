@@ -1,5 +1,5 @@
 ---
-erzeugt: 2fc3bd1907df
+erzeugt: 51d7cd379be7
 art: modul
 tags: [modul]
 ---
@@ -159,6 +159,7 @@ die waagrechte Nulllinie einer einachsigen Rechnung es braucht.
 
 ## Braucht
 
+- [[opencivil.core.sprache]]
 - [[opencivil.core.wahl]]
 
 ## Gebraucht von

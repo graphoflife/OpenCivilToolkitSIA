@@ -46,7 +46,7 @@ from opencivil.core.berechnung import Eingabebezug, Eingaben, Kennzahlprozedur
 from opencivil.core.einheiten import EINHEITSLOS, KG_PRO_M3, KN, KNM, Groesse, fest
 from opencivil.core.latex import Mathe
 from opencivil.core.protokoll import Protokoll, Zwischenwerte
-from opencivil.core.sprache import T
+from opencivil.core.sprache import T, verbunden
 from opencivil.material.betonstahl import STAHLDICHTE
 from opencivil.querschnitt import schubwaende as sw
 from opencivil.querschnitt.analyse import Querschnittsanalyse
@@ -122,7 +122,7 @@ class KennzahlenQA(Kennzahlprozedur):
             dazu(f"M_Rd_{seite.value}",
                  rf"M_{{{_achse(seite)},Rd}}^{{{seite.zeichen}}}(N_{{Ed}} = 0)", KNM,
                  T("Momentenwiderstand bei N_Ed = 0, {seite.beschriftung}", seite=seite),
-                 f"Momentenwiderstand, {seite.beschriftung}", BRUCH)
+                 verbunden((T("Momentenwiderstand"), seite.beschriftung), ", "), BRUCH)
         gleichmaessig = T("gleichmässige Dehnung – wie der M-N-Nachweis bei reiner Normalkraft")
         dazu("N_Rd_zug", r"N_{Rd}^{+}", KN, T("Zugwiderstand bei gleichmässiger Dehnung"),
              T("Zugwiderstand"), gleichmaessig)

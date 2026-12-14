@@ -45,7 +45,7 @@ from opencivil.core.nachweis import (
     Vergleich, grade_je_fall,
 )
 from opencivil.core.protokoll import Protokoll, Zwischenwerte
-from opencivil.core.sprache import T
+from opencivil.core.sprache import T, verbunden
 from opencivil.core.wert import Wert
 from opencivil.material.basis import Baustoff
 from opencivil.nachweis.lastfallnachweis import Lastfallnachweis
@@ -145,7 +145,7 @@ class KennzahlenBlechQA(Kennzahlprozedur):
         for seite in SEITEN:
             dazu(f"M_Rd_{seite.value}", rf"M_{{y,Rd}}^{{{seite.zeichen}}}", KNM,
                  T("Plastischer Momentenwiderstand bei N = 0, {seite.beschriftung}", seite=seite),
-                 f"Momentenwiderstand, {seite.beschriftung}",
+                 verbunden((T("Momentenwiderstand"), seite.beschriftung), ", "),
                  T("plastisch, mit dem Blech") if seite is Zugseite.UNTEN
                  else T("plastisch, ohne das Blech (5.4.3.2)"), referenz=bd.REFERENZ_BIEGUNG)
         if self.form.d_p <= bd.D_P_BIS:

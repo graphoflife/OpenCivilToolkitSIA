@@ -32,6 +32,7 @@ import shutil
 from pathlib import Path
 from typing import Optional, Tuple, Type
 
+from opencivil.core.sprache import T
 from opencivil.programm import NAME, paketordner, windows
 from opencivil.programm.paketordner import START, STARTER
 from opencivil.programm.system import LINUX, MAC, WINDOWS, System
@@ -57,8 +58,8 @@ class Menue:
     dateiname: str
 
     #: Wie der Schalter heisst, und wo der Eintrag steht, mitten im Satz.
-    titel = "Im Menü der Programme"
-    wo = "im Menü der Programme"
+    titel = T("Im Menü der Programme")
+    wo = T("im Menü der Programme")
 
     def __init__(self, datei: Path) -> None:
         self.datei = datei
@@ -75,7 +76,8 @@ class Menue:
         try:
             self.datei.unlink(missing_ok=True)
         except OSError as fehler:
-            raise DateiFehler(f"{self.datei} lässt sich nicht löschen: {fehler.strerror}.") from None
+            raise DateiFehler(T("{datei} lässt sich nicht löschen: {grund}.",
+                                datei=self.datei, grund=fehler.strerror)) from None
 
 
 def fuer(welches: System) -> Menue:
@@ -185,8 +187,8 @@ class WindowsMenue(Menue):
 
     system = WINDOWS
     dateiname = f"{NAME}.lnk"
-    titel = "Im Startmenü"
-    wo = "im Startmenü"
+    titel = T("Im Startmenü")
+    wo = T("im Startmenü")
 
     def ziel(self) -> Optional[Path]:
         gelesen = windows.verknuepfung_lesen(self.datei)
@@ -200,8 +202,9 @@ class WindowsMenue(Menue):
                 self.datei, python, self.system.befehlszeile([*argumente, "--protokoll"]),
                 str(paket), str(paket / self.system.zeichen), BESCHREIBUNG)
         except OSError as fehler:
-            raise DateiFehler(f"{self.datei} lässt sich nicht schreiben: "
-                              f"{fehler.strerror or fehler}.") from None
+            raise DateiFehler(T("{datei} lässt sich nicht schreiben: "
+                                "{grund}.",
+                                datei=self.datei, grund=fehler.strerror or str(fehler))) from None
 
 
 # ===========================================================================
@@ -219,8 +222,8 @@ class MacMenue(Menue):
 
     system = MAC
     dateiname = f"{NAME}.app"
-    titel = "Im Ordner Programme"
-    wo = "im Ordner Programme"
+    titel = T("Im Ordner Programme")
+    wo = T("im Ordner Programme")
 
     @property
     def skript(self) -> Path:
@@ -264,8 +267,9 @@ class MacMenue(Menue):
             neu.rename(self.datei)
         except OSError as fehler:
             shutil.rmtree(neu, ignore_errors=True)
-            raise DateiFehler(f"{self.datei} lässt sich nicht anlegen: "
-                              f"{fehler.strerror or fehler}.") from None
+            raise DateiFehler(T("{datei} lässt sich nicht anlegen: "
+                                "{grund}.",
+                                datei=self.datei, grund=fehler.strerror or str(fehler))) from None
         shutil.rmtree(alt, ignore_errors=True)
 
     def loeschen(self) -> None:
@@ -274,7 +278,8 @@ class MacMenue(Menue):
         try:
             shutil.rmtree(self.datei)
         except OSError as fehler:
-            raise DateiFehler(f"{self.datei} lässt sich nicht löschen: {fehler.strerror}.") from None
+            raise DateiFehler(T("{datei} lässt sich nicht löschen: {grund}.",
+                                datei=self.datei, grund=fehler.strerror)) from None
 
 
 #: Die Arten, je System eine.

@@ -23,6 +23,7 @@ from __future__ import annotations
 import math
 from typing import Tuple
 
+from opencivil.core.sprache import T
 from opencivil.core.wahl import Wahl
 
 
@@ -36,7 +37,9 @@ class Zugseite(Wahl):
 
     @property
     def beschriftung(self) -> str:
-        return f"Zug {self.value}"
+        # Je Seite ein ganzer Satz: «Zug {seite}» liesse sich nicht übersetzen.
+        return {Zugseite.UNTEN: T("Zug unten"), Zugseite.OBEN: T("Zug oben"),
+                Zugseite.LINKS: T("Zug links"), Zugseite.RECHTS: T("Zug rechts")}[self]
 
     @property
     def psi(self) -> float:

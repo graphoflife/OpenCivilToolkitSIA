@@ -229,4 +229,6 @@ SAETZE: Dict[str, str] = {
         (
             "Wires, [Litze:pl] or bars that table 7 lists for the [Sorte:sg], each with its area "
             "from the table, and how many of them ({TABELLE_7})."),
+    "Zug links": "tension on the left",
+    "Zug rechts": "tension on the right",
 }
