@@ -25,12 +25,13 @@ import {
   blickrichtung, nachBild, nachWelt, rasterschritt, richtungImBild, text,
 } from './cad_ansicht.js';
 import { el, svgEl, wegDurch } from './dom.js';
+import { t } from './sprache.js';
 
 /** Die Arbeitsebenen: die Achse, die auf ihr senkrecht steht, und wie sie heissen. */
 export const EBENEN = [
-  { achse: 2, kurz: 'x-y', name: 'Grundriss: die Ebene x-y in einer Höhe z' },
-  { achse: 1, kurz: 'x-z', name: 'Ansicht x-z: die Ebene bei einem y' },
-  { achse: 0, kurz: 'y-z', name: 'Ansicht y-z: die Ebene bei einem x' },
+  { achse: 2, kurz: 'x-y', name: t('Grundriss: die Ebene x-y in einer Höhe z') },
+  { achse: 1, kurz: 'x-z', name: t('Ansicht x-z: die Ebene bei einem y') },
+  { achse: 0, kurz: 'y-z', name: t('Ansicht y-z: die Ebene bei einem x') },
 ];
 
 /**
@@ -39,10 +40,10 @@ export const EBENEN = [
  * zeichnet. Schräg von oben liegt x nach rechts unten, y nach rechts oben.
  */
 export const ANSICHTEN = [
-  { name: '3d', text: '3D', titel: 'Schräg von oben', azimut: -50, hoehe: 30, ebene: null },
-  { name: 'oben', text: 'x-y', titel: 'Grundriss: von oben', azimut: -90, hoehe: 90, ebene: 2 },
-  { name: 'vorne', text: 'x-z', titel: 'Ansicht x-z: von vorne, aus −y', azimut: -90, hoehe: 0, ebene: 1 },
-  { name: 'seite', text: 'y-z', titel: 'Ansicht y-z: von der Seite, aus +x', azimut: 0, hoehe: 0, ebene: 0 },
+  { name: '3d', text: '3D', titel: t('Schräg von oben'), azimut: -50, hoehe: 30, ebene: null },
+  { name: 'oben', text: 'x-y', titel: t('Grundriss: von oben'), azimut: -90, hoehe: 90, ebene: 2 },
+  { name: 'vorne', text: 'x-z', titel: t('Ansicht x-z: von vorne, aus −y'), azimut: -90, hoehe: 0, ebene: 1 },
+  { name: 'seite', text: 'y-z', titel: t('Ansicht y-z: von der Seite, aus +x'), azimut: 0, hoehe: 0, ebene: 0 },
 ];
 
 /** Wie viele Grad ein Bildpunkt Ziehen dreht. */
@@ -135,7 +136,7 @@ export function ansichtsleiste(a, allesZeigen) {
     gezeigt = jetzt;
     knoten.replaceChildren(wahlSchalter({
       werte: ANSICHTEN.map((x) => ({ wert: x.name, beschriftung: x.text, titel: x.titel })),
-      gewaehlt: jetzt, titel: 'Ansicht – drehen: mit der rechten Maustaste ziehen, oder mit der linken und Alt',
+      gewaehlt: jetzt, titel: t('Ansicht – drehen: mit der rechten Maustaste ziehen, oder mit der linken und Alt'),
       setzen: (name) => ansichtSetzen(a, name, allesZeigen), klasse: '.cad-wahl',
     }));
   };

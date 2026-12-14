@@ -15,6 +15,7 @@
 import { gewaehlt } from './apps.js';
 import { el, ersetzen } from './dom.js';
 import { fensterZeigen } from './fenster.js';
+import { t } from './sprache.js';
 import { zustand } from './zustand.js';
 
 /**
@@ -32,10 +33,10 @@ export function editorZeichnen(behaelter, titelKnoten, hinweisKnoten, fensterGru
     hinweisKnoten.textContent = app.hinweis(eintrag);
     return app.editor(behaelter, eintrag);
   }
-  titelKnoten.textContent = 'Eingaben';
+  titelKnoten.textContent = t('Eingaben');
   hinweisKnoten.textContent = '';
   return ersetzen(behaelter, el('div.leer', {}, [
-    el('p', { text: 'Links Bestandteil wählen.' }),
-    el('p', { text: 'Neu: + über der Liste links.' }),
+    el('p', { text: t('Links Bestandteil wählen.') }),
+    el('p', { text: t('Neu: + über der Liste links.') }),
   ]));
 }

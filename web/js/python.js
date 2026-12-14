@@ -18,6 +18,7 @@ import { namensfeld, sandboxName } from './maske.js';
 import { sandboxHinweis } from './beispiele.js';
 import { el, ersetzen } from './dom.js';
 import { abbrechen, ausfuehren, konsole, leeren, neuStarten } from './konsole.js';
+import { t } from './sprache.js';
 import { bildZeichnen } from './zeichnen.js';
 import { eintragAendern, eintragVon } from './zustand.js';
 
@@ -128,7 +129,7 @@ function konsoleAuffrischen() {
 
   const laeuft = Boolean(konsole.stand);
   ansicht.stand.textContent = konsole.stand === 'startet'
-    ? 'Python wird geladen …' : laeuft ? 'Läuft …' : '';
+    ? t('Python wird geladen …') : laeuft ? t('Läuft …') : '';
   ansicht.stand.hidden = !laeuft;
   ansicht.ausfuehren.disabled = laeuft;
   ansicht.abbrechen.disabled = !laeuft;
@@ -144,7 +145,7 @@ function eingabeTasten(e) {
     if (!code.trim()) return;
     feld.value = '';
     ansicht.verlaufStelle = null;
-    ausfuehren(code, { name: 'Konsole', eingabe: true });
+    ausfuehren(code, { name: t('Konsole'), eingabe: true });
     return;
   }
   const oben = e.key === 'ArrowUp' && !feld.value.slice(0, feld.selectionStart).includes('\n');
@@ -170,7 +171,7 @@ function codefeld(tag, eigen) {
 function aufbauen(skript) {
   const { kennung } = skript;
   const code = codefeld('textarea.py-code', {
-    value: skript.code || '', 'aria-label': 'Python-Code', wrap: 'off',
+    value: skript.code || '', 'aria-label': t('Python-Code'), wrap: 'off',
     on: {
       keydown: (e) => codeTasten(e, kennung),
       input: (e) => {
@@ -183,48 +184,50 @@ function aufbauen(skript) {
   });
   const nummern = el('div.py-nummern', { 'aria-hidden': 'true' });
   const name = namensfeld({
-    wert: skript.name, titel: 'Name des Skripts',
+    wert: skript.name, titel: t('Name des Skripts'),
     setzen: (neu) => eintragAendern(kennung, (s) => { s.name = neu; }),
     ...sandboxName(skript),
   });
   const ausfuehrenKnopf = el('button.knopf.knopf-haupt', {
-    type: 'button', text: '▶ Ausführen', title: 'Das ganze Skript ausführen (Strg+Enter)',
+    type: 'button', text: `▶ ${t('Ausführen')}`, title: t('Das ganze Skript ausführen (Strg+Enter)'),
     on: { click: () => laufen(kennung) },
   });
   const abbrechenKnopf = el('button.knopf', {
-    type: 'button', text: '■ Abbrechen',
-    title: 'Hält an, was läuft – die Sitzung beginnt neu, die Variablen sind weg',
+    type: 'button', text: `■ ${t('Abbrechen')}`,
+    title: t('Hält an, was läuft – die Sitzung beginnt neu, die Variablen sind weg'),
     on: { click: abbrechen },
   });
   const ausgabe = el('div.py-ausgabe', { role: 'log', 'aria-live': 'polite' });
-  const leer = el('p.leer-zeile', { text: 'Noch nichts ausgeführt. Strg+Enter im Code führt das Skript aus.' });
+  const leer = el('p.leer-zeile', {
+    text: t('Noch nichts ausgeführt. Strg+Enter im Code führt das Skript aus.'),
+  });
   const stand = el('div.py-stand', { hidden: true });
   const eingabe = codefeld('textarea.py-zeile', {
-    rows: 1, placeholder: '>>> Befehl, Enter führt aus', 'aria-label': 'Befehl für die Konsole',
+    rows: 1, placeholder: `>>> ${t('Befehl, Enter führt aus')}`, 'aria-label': t('Befehl für die Konsole'),
     on: { keydown: eingabeTasten },
   });
 
   const wurzel = el('div.py-app', {}, [
-    panel({ schluessel: 'python/Skript', titel: 'Skript', zusatz: 'Python im Browser' }, [
+    panel({ schluessel: 'python/Skript', titel: t('Skript'), zusatz: t('Python im Browser') }, [
       sandboxHinweis(skript, { liste: 'skripte', titel: 'Python', zeichen: 'python' }),
       el('div.py-kopf', {}, [name, ausfuehrenKnopf, abbrechenKnopf]),
       el('div.py-editor', {}, [nummern, code]),
       el('p.py-tipp', {
-        text: 'numpy, pandas, die Standardbibliothek und opencivil lassen sich einbinden; '
+        text: t('numpy, pandas, die Standardbibliothek und opencivil lassen sich einbinden; '
           + 'Diagramme mit «import zeichnen as plt» – plot, scatter, bar, xlabel, legend … '
-          + 'wie bei matplotlib.',
+          + 'wie bei matplotlib.'),
       }),
     ]),
-    panel({ schluessel: 'python/Konsole', titel: 'Konsole', zusatz: 'gilt für alle Skripte' }, [
+    panel({ schluessel: 'python/Konsole', titel: t('Konsole'), zusatz: t('gilt für alle Skripte') }, [
       el('div.py-konsole', {}, [leer, ausgabe, stand]),
       el('div.py-eingabezeile', {}, [eingabe]),
       el('div.py-kopf', {}, [
         el('button.knopf', {
-          type: 'button', text: 'Neu starten', title: 'Alle Variablen löschen',
+          type: 'button', text: t('Neu starten'), title: t('Alle Variablen löschen'),
           on: { click: neuStarten },
         }),
         el('button.knopf', {
-          type: 'button', text: 'Leeren', title: 'Die Ausgaben löschen – die Variablen bleiben',
+          type: 'button', text: t('Leeren'), title: t('Die Ausgaben löschen – die Variablen bleiben'),
           on: { click: leeren },
         }),
       ]),

@@ -18,6 +18,7 @@ import { feld, panel, zweiSchalter } from './bausteine.js';
 import { namensfeld } from './maske.js';
 import { el, zahlfeld } from './dom.js';
 import { span } from './mathe.js';
+import { t } from './sprache.js';
 import { eintragAendern, katalog, kennwertId, zustand } from './zustand.js';
 
 function gerechnet(id) {
@@ -28,17 +29,36 @@ function gerechnet(id) {
  * Wie eine Sorte der Art `art` heisst, die bleibt, wie sie ist: nach SIA eine
  * «Normsorte» mit der Marke «SIA». Das Wasser steht in keiner Norm und ist
  * eine «feste Sorte», Marke «fest» -- ob eine Art aus einer Norm kommt, sagt
- * der Kern (`aus_norm`). `gross` beginnt einen Satz, `klein` steht in ihm.
+ * der Kern (`aus_norm`). Je Satz, in dem sie steht, der ganze Satz: in einer
+ * anderen Sprache lässt sich das Wort nicht einfach einsetzen.
  */
 export function festeSorte(art) {
   return katalog('materialarten', art, 'aus_norm')
     ? {
-      marke: 'SIA', stil: 'sia', lang: 'Normsorte nach SIA', gross: 'Normsorte',
-      klein: 'Normsorte', grundwerte: 'Sortentabelle, Norm',
+      marke: 'SIA',
+      stil: 'sia',
+      lang: t('Normsorte nach SIA'),
+      gesperrt: t('Normsorte nach SIA – nicht änderbar'),
+      oderEigen: t('Normsorte nach SIA oder eigenes Material'),
+      sorte: (sorte) => t('Normsorte {sorte}', { sorte }),
+      angelegt: (sorte) => t('Normsorte {sorte} angelegt.', { sorte }),
+      anlegen: t('Normsorte anlegen'),
+      name: t('Eine Normsorte trägt zwingend ihre Sortenbezeichnung'),
+      alle: t('Jede Normsorte steht schon im Projekt – es braucht sie nur einmal.'),
+      grundwerte: t('Sortentabelle, Norm'),
     }
     : {
-      marke: 'fest', stil: 'fest', lang: 'Feste Sorte', gross: 'Feste Sorte',
-      klein: 'feste Sorte', grundwerte: 'Sorte, nach Vorgabe',
+      marke: t('fest', {}, 'sorte'),
+      stil: 'fest',
+      lang: t('Feste Sorte'),
+      gesperrt: t('Feste Sorte – nicht änderbar'),
+      oderEigen: t('Feste Sorte oder eigenes Material'),
+      sorte: (sorte) => t('Feste Sorte {sorte}', { sorte }),
+      angelegt: (sorte) => t('Feste Sorte {sorte} angelegt.', { sorte }),
+      anlegen: t('Feste Sorte anlegen'),
+      name: t('Eine feste Sorte trägt zwingend ihre Sortenbezeichnung'),
+      alle: t('Jede feste Sorte steht schon im Projekt – es braucht sie nur einmal.'),
+      grundwerte: t('Sorte, nach Vorgabe'),
     };
 }
 
@@ -49,7 +69,7 @@ export function festeSorte(art) {
  */
 export function sortenmarke(art) {
   const fest = festeSorte(art);
-  return el(`span.${fest.stil}`, { text: fest.marke, title: `${fest.lang} – nicht änderbar` });
+  return el(`span.${fest.stil}`, { text: fest.marke, title: fest.gesperrt });
 }
 
 /**
@@ -76,9 +96,9 @@ function kennwertZeile(material, vorlage) {
     // Pfeile bis 0, und das Material rechnete nicht mehr.
     angabe: vorlage.angabe,
     readonly: !schreibbar,
-    titel: gesperrt ? `${festeSorte(material.art).lang} – nicht änderbar`
+    titel: gesperrt ? festeSorte(material.art).gesperrt
       : (vorlage.berechnet && !istUeberschrieben
-        ? 'Wird gerechnet – zum Überschreiben daneben «von Hand» wählen' : ''),
+        ? t('Wird gerechnet – zum Überschreiben daneben «von Hand» wählen') : ''),
     // Leer: die eigene Zahl weg, der Wert der Sorte gilt wieder.
     leer: null,
     beiAenderung: (neu) => eintragAendern(material.kennung, (m) => {
@@ -96,10 +116,11 @@ function kennwertZeile(material, vorlage) {
   const ohneWert = !istUeberschrieben && anzeige === null;
   const schalter = vorlage.berechnet && !gesperrt
     ? zweiSchalter({
-      stellungen: [[false, 'gerechnet'], [true, 'von Hand']],
+      stellungen: [[false, t('gerechnet')], [true, t('von Hand')]],
       gewaehlt: istUeberschrieben, aus: ohneWert,
-      titel: ohneWert ? 'Noch kein gerechneter Wert – überschreiben lässt er sich, sobald er gerechnet ist'
-        : 'Gerechnet oder von Hand überschrieben – Klicken schaltet um',
+      titel: ohneWert
+        ? t('Noch kein gerechneter Wert – überschreiben lässt er sich, sobald er gerechnet ist')
+        : t('Gerechnet oder von Hand überschrieben – Klicken schaltet um'),
       setzen: (vonHand) => eintragAendern(material.kennung, (m) => {
         if (vonHand) m.ueberschreibungen[vorlage.kurzname] = anzeige;
         else delete m.ueberschreibungen[vorlage.kurzname];
@@ -109,7 +130,7 @@ function kennwertZeile(material, vorlage) {
 
   const zuruecksetzen = (istAbweichend && !vorlage.berechnet && !gesperrt)
     ? el('button.knopf.knopf-zart', {
-      text: '↺', title: 'Sortenwert zurücksetzen',
+      text: '↺', title: t('Sortenwert zurücksetzen'),
       on: {
         click: () => eintragAendern(material.kennung, (m) => {
           delete m.abweichungen[vorlage.kurzname];
@@ -141,8 +162,10 @@ function erzeugnisPanel(material) {
   const art = katalog('materialarten', material.art);
   const liste = art.erzeugnisse?.[material.sorte];
   if (!liste?.length) return null;
-  const kopf = ['Erzeugnis', '⌀ [mm]', 'A_p [mm²]', 'Bezeichnung'];
-  return panel({ schluessel: 'material/Erzeugnisse', titel: 'Erzeugnisse', zusatz: art.erzeugnisquelle }, [
+  const kopf = [t('Erzeugnis'), '⌀ [mm]', 'A_p [mm²]', t('Bezeichnung')];
+  return panel({
+    schluessel: 'material/Erzeugnisse', titel: t('Erzeugnisse'), zusatz: art.erzeugnisquelle,
+  }, [
     el('table.gitter', {}, [
       el('thead', {}, [el('tr', {}, kopf.map((k) => el('th', { text: k })))]),
       el('tbody', {}, liste.map((e) => el('tr', {}, [
@@ -166,47 +189,49 @@ export function materialEditor(material) {
     ? el('div.gesperrt-hinweis', {}, [
       sortenmarke(material.art),
       el('div', { style: { flex: '1 1 220px' } }, [
-        el('b', { text: `${fest.gross} ${material.sorte}` }),
-        ` · ${katalog('materialarten', material.art, 'grundlagen', material.sorte)}; nicht `
-        + 'änderbar. Abweichen: links «+» → eigenes Material.',
+        el('b', { text: fest.sorte(material.sorte) }),
+        ` · ${t('{grundlage}; nicht änderbar. Abweichen: links «+» → eigenes Material.', {
+          grundlage: katalog('materialarten', material.art, 'grundlagen', material.sorte),
+        })}`,
       ]),
     ])
     : el('div.gesperrt-hinweis', {
       style: { background: 'var(--warn-hell)', borderColor: 'var(--warn)' },
     }, [
       el('div', { style: { flex: '1 1 220px' } }, [
-        el('b', { text: 'Eigenes Material' }),
-        ' · Die Kennwerte sind änderbar und entsprechen nicht zwingend der Norm.',
+        el('b', { text: t('Eigenes Material') }),
+        ` · ${t('Die Kennwerte sind änderbar und entsprechen nicht zwingend der Norm.')}`,
       ]),
     ]);
 
   return [
     kopf,
-    panel({ schluessel: 'material/Material', titel: 'Material' }, [
-      feld('Bezeichnung', namensfeld({
+    panel({ schluessel: 'material/Material', titel: t('Material') }, [
+      feld(t('Bezeichnung'), namensfeld({
         wert: material.name || material.sorte, gesperrt,
-        titel: gesperrt ? `Eine ${fest.klein} trägt zwingend ihre Sortenbezeichnung` : '',
+        titel: gesperrt ? fest.name : '',
         // Ob ein eigenes Material wie eine Normsorte heisst, sagt der Kern
         // (geprueftTun); hier nur, was das Projekt sieht.
-        pruefen: (name) => (vergeben(material, name) ? `Den Namen «${name}» trägt schon ein anderes Material` : ''),
+        pruefen: (name) => (vergeben(material, name)
+          ? t('Den Namen «{name}» trägt schon ein anderes Material', { name }) : ''),
         setzen: (name) => eintragAendern(material.kennung, (m) => { m.name = name; }),
       })),
     ]),
 
-    panel({ schluessel: 'material/Grundwerte', titel: 'Grundwerte', zusatz: fest.grundwerte },
+    panel({ schluessel: 'material/Grundwerte', titel: t('Grundwerte'), zusatz: fest.grundwerte },
       vorlagen.filter((v) => !v.berechnet).map((v) => kennwertZeile(material, v))),
 
     panel({
       schluessel: 'material/Abgeleitete Kennwerte',
-      titel: 'Abgeleitete Kennwerte',
+      titel: t('Abgeleitete Kennwerte'),
       zusatz: anzahlUeberschrieben
         ? el('button.knopf.knopf-zart', {
-          text: `${anzahlUeberschrieben} überschrieben — zurücksetzen`,
+          text: t('{n} überschrieben — zurücksetzen', { n: anzahlUeberschrieben }),
           on: {
             click: () => eintragAendern(material.kennung, (m) => { m.ueberschreibungen = {}; }),
           },
         })
-        : (gesperrt ? 'gesperrt' : ''),
+        : (gesperrt ? t('gesperrt') : ''),
     }, vorlagen.filter((v) => v.berechnet).map((v) => kennwertZeile(material, v))),
 
     erzeugnisPanel(material),
@@ -229,5 +254,5 @@ function vergeben(material, name) {
 /** Was über dem Editor steht: die Art, und ob es eine Normsorte ist -- oder eine feste Sorte. */
 export function materialHinweis(material) {
   return katalog('materialarten', material.art, 'titel')
-    + (material.eigenstaendig ? ' · eigenes Material' : ` · ${festeSorte(material.art).lang}`);
+    + (material.eigenstaendig ? ` · ${t('eigenes Material')}` : ` · ${festeSorte(material.art).lang}`);
 }

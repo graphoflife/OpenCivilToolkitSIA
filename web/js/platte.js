@@ -22,6 +22,7 @@ import { span } from './mathe.js';
 import { kapitelFenster, kapitelPanel } from './kapitel.js';
 import { partnerVon, richtungSetzen, richtungVon } from './lagen.js';
 import { plattenKapitel } from './plattenkapitel.js';
+import { t } from './sprache.js';
 import { eintragAendern, feldangabe, katalog, zustand } from './zustand.js';
 
 
@@ -40,6 +41,9 @@ import { eintragAendern, feldangabe, katalog, zustand } from './zustand.js';
  */
 function postenZeile(querschnitt, nummer, welcher, beschriftung) {
   const posten = querschnitt.lagen[nummer - 1][welcher];
+  const wegTitel = welcher === 'grund'
+    ? t('Grundbewehrung der {nummer}. Lage entfernen', { nummer })
+    : t('Zulagebewehrung der {nummer}. Lage entfernen', { nummer });
   const ueberAbstand = posten.art === 'teilung';
   const leer = !(posten.durchmesser > 0);
 
@@ -51,7 +55,7 @@ function postenZeile(querschnitt, nummer, welcher, beschriftung) {
       text: '×',
       class: leer ? 'ist-stumpf' : '',
       disabled: leer,
-      title: `${beschriftung}bewehrung der ${nummer}. Lage entfernen`,
+      title: wegTitel,
       on: { click: () => aendern((x) => { x.durchmesser = 0; }) },
     }),
     el('span.postenname', { text: beschriftung }),
@@ -59,18 +63,18 @@ function postenZeile(querschnitt, nummer, welcher, beschriftung) {
     zahlfeld({
       wert: posten.durchmesser || null, stufen: katalog('durchmesser'),
       angabe: feldangabe('posten', 'durchmesser'),
-      titel: '⌀ in mm; leer oder 0: keine Bewehrung',
+      titel: t('⌀ in mm; leer oder 0: keine Bewehrung'),
       leer: 0,
       beiAenderung: (v) => aendern((x) => { x.durchmesser = v; }),
     }),
     el('span.zeichen', { text: ueberAbstand ? '@' : '×' }),
     ueberAbstand
       ? zahlfeld({
-        wert: posten.abstand, schritt: 25, angabe: feldangabe('posten', 'abstand'), titel: 'Teilung in mm',
+        wert: posten.abstand, schritt: 25, angabe: feldangabe('posten', 'abstand'), titel: t('Teilung in mm'),
         beiAenderung: (v) => aendern((x) => { x.abstand = v; }),
       })
       : zahlfeld({
-        wert: posten.anzahl, schritt: 1, angabe: feldangabe('posten', 'anzahl'), titel: 'Stabzahl je b',
+        wert: posten.anzahl, schritt: 1, angabe: feldangabe('posten', 'anzahl'), titel: t('Stabzahl je b'),
         beiAenderung: (v) => aendern((x) => { x.anzahl = v; }),
       }),
     einheitsSchalter(posten.art, (art) => aendern((x) => { x.art = art; })),
@@ -87,8 +91,8 @@ function postenZeile(querschnitt, nummer, welcher, beschriftung) {
  */
 function einheitsSchalter(art, setzen) {
   return zweiSchalter({
-    stellungen: [['teilung', 'mm'], ['anzahl', 'Stk']], gewaehlt: art, setzen, klasse: '.ist-knapp',
-    titel: 'Teilung in mm oder Stabzahl je b – Klicken schaltet um',
+    stellungen: [['teilung', 'mm'], ['anzahl', t('Stk')]], gewaehlt: art, setzen, klasse: '.ist-knapp',
+    titel: t('Teilung in mm oder Stabzahl je b – Klicken schaltet um'),
   });
 }
 
@@ -103,11 +107,11 @@ function lagenBlock(querschnitt, nummer) {
   // für alle Lagen und steht oben bei der Platte (Benutzer, 2026-10-24).
   return el('div.lage', { class: `lage-${richtung} ${leer ? 'ist-leer' : ''}` }, [
     el('div.lage-kopf', {}, [
-      el('span.lage-name', { text: `${nummer}. Lage` }),
+      el('span.lage-name', { text: t('{nummer}. Lage', { nummer }) }),
       richtungsSchalter(querschnitt, nummer, richtung, partner),
     ]),
-    postenZeile(querschnitt, nummer, 'grund', 'Grund'),
-    postenZeile(querschnitt, nummer, 'zulage', 'Zulage'),
+    postenZeile(querschnitt, nummer, 'grund', t('Grund')),
+    postenZeile(querschnitt, nummer, 'zulage', t('Zulage')),
     lageSchalter(querschnitt, nummer, lage),
   ]);
 }
@@ -127,22 +131,31 @@ function lageSchalter(querschnitt, nummer, lage) {
   if (!(lage.grund?.durchmesser > 0 && lage.zulage?.durchmesser > 0)) return null;
 
   const seite = nummer <= 2 ? 'unten' : 'oben';
-  const gegen = nummer <= 2 ? 'oben' : 'unten';
-  const kante = { unten: 'Unterkante', oben: 'Oberkante' };
+  // Je Seite die beiden Titel als ganze Sätze: unten bündig an der
+  // Oberkante rückt der dünnere Stab nach oben, und umgekehrt.
+  const titel = seite === 'unten'
+    ? {
+      unguenstig: t('Gleiche Oberkante, der dünnere Stab rückt nach oben'),
+      guenstig: t('Gleiche Unterkante, jeder um seinen Halbmesser eingerückt'),
+    }
+    : {
+      unguenstig: t('Gleiche Unterkante, der dünnere Stab rückt nach unten'),
+      guenstig: t('Gleiche Oberkante, jeder um seinen Halbmesser eingerückt'),
+    };
   return el('div.gunstzeile', {}, [
-    el('span.gunstzeile-titel', { text: 'Zulage zur Grundbewehrung' }),
+    el('span.gunstzeile-titel', { text: t('Zulage zur Grundbewehrung') }),
     wahlSchalter({
       werte: [
-        { wert: true, beschriftung: 'ungünstig', zeichen: `zulage-${seite}-unguenstig`,
-          titel: `Gleiche ${kante[gegen]}, der dünnere Stab rückt nach ${gegen}` },
-        { wert: false, beschriftung: 'günstig', zeichen: `zulage-${seite}-guenstig`,
-          titel: `Gleiche ${kante[seite]}, jeder um seinen Halbmesser eingerückt` },
+        { wert: true, beschriftung: t('ungünstig'), zeichen: `zulage-${seite}-unguenstig`,
+          titel: titel.unguenstig },
+        { wert: false, beschriftung: t('günstig'), zeichen: `zulage-${seite}-guenstig`,
+          titel: titel.guenstig },
       ],
       gewaehlt: lage.unguenstig !== false,
       setzen: (unguenstig) => eintragAendern(querschnitt.kennung, (q) => {
         q.lagen[nummer - 1].unguenstig = unguenstig;
       }),
-      titel: 'Wie Grund und Zulage dieser Lage zueinander liegen',
+      titel: t('Wie Grund und Zulage dieser Lage zueinander liegen'),
     }),
   ]);
 }
@@ -155,8 +168,8 @@ function richtungsSchalter(querschnitt, nummer, richtung, partner) {
 
   return zweiSchalter({
     stellungen: [['x', 'x', 'ist-x'], ['y', 'y', 'ist-y']], gewaehlt: richtung, setzen,
-    titel: `Tragrichtung der ${nummer}. Lage – die ${partner}. bekommt die Gegenrichtung. `
-      + 'Klicken schaltet um.',
+    titel: t('Tragrichtung der {nummer}. Lage – die {partner}. bekommt die Gegenrichtung. '
+      + 'Klicken schaltet um.', { nummer, partner }),
   });
 }
 
@@ -188,13 +201,13 @@ function querkraftBlock(querschnitt) {
     (q) => veraenderer(q.querkraftbewehrung));
 
   return el('div.lage.lage-querkraft', { class: leer ? 'ist-leer' : '' }, [
-    el('div.lage-kopf', {}, [el('span.lage-name', { text: 'Bügel' })]),
+    el('div.lage-kopf', {}, [el('span.lage-name', { text: t('Bügel') })]),
     el('div.postenzeile', { class: leer ? 'ist-leer' : '' }, [
       el('button.weg', {
         text: '×',
         class: leer ? 'ist-stumpf' : '',
         disabled: leer,
-        title: 'Querkraftbewehrung entfernen',
+        title: t('Querkraftbewehrung entfernen'),
         on: { click: () => aendern((x) => { x.durchmesser = 0; }) },
       }),
       el('span.postenname', { text: 'x' }),
@@ -202,14 +215,14 @@ function querkraftBlock(querschnitt) {
       zahlfeld({
         wert: buegel.durchmesser || null, stufen: katalog('durchmesser'),
         angabe: feldangabe('querkraftbewehrung', 'durchmesser'),
-        titel: 'Bügel-⌀ in mm; leer oder 0: keine Bügel',
+        titel: t('Bügel-⌀ in mm; leer oder 0: keine Bügel'),
         leer: 0,
         beiAenderung: (v) => aendern((x) => { x.durchmesser = v; }),
       }),
       el('span.zeichen', { text: '@' }),
       zahlfeld({
         wert: buegel.abstand_x, schritt: 25, angabe: feldangabe('querkraftbewehrung', 'abstand_x'),
-        titel: 'Bügelteilung x in mm',
+        titel: t('Bügelteilung x in mm'),
         beiAenderung: (v) => aendern((x) => { x.abstand_x = v; }),
       }),
       el('span.einheit', { text: 'mm' }),
@@ -223,12 +236,12 @@ function querkraftBlock(querschnitt) {
       ueberAbstand
         ? zahlfeld({
           wert: buegel.abstand_y, schritt: 25, angabe: feldangabe('querkraftbewehrung', 'abstand_y'),
-          titel: 'Bügelteilung y in mm',
+          titel: t('Bügelteilung y in mm'),
           beiAenderung: (v) => aendern((x) => { x.abstand_y = v; }),
         })
         : zahlfeld({
           wert: buegel.anzahl_y, schritt: 1, angabe: feldangabe('querkraftbewehrung', 'anzahl_y'),
-          titel: 'Bügelzahl je b',
+          titel: t('Bügelzahl je b'),
           beiAenderung: (v) => aendern((x) => { x.anzahl_y = v; }),
         }),
       einheitsSchalter(buegel.art_y, (art) => aendern((x) => { x.art_y = art; })),
@@ -243,7 +256,7 @@ function ueberdeckungsBlock(querschnitt, welche) {
     else q.ueberdeckung_oben = v;
   });
   return el('div.ueberdeckung', {}, [
-    feld(`Überdeckung ${welche}`, zahlfeld({
+    feld(unten ? t('Überdeckung unten') : t('Überdeckung oben'), zahlfeld({
       wert: unten ? querschnitt.ueberdeckung_unten : querschnitt.ueberdeckung_oben,
       schritt: 5, angabe: feldangabe('querschnitt', `ueberdeckung_${welche}`), beiAenderung: aendern,
     }), 'mm'),
@@ -259,21 +272,21 @@ export function plattenEditor(querschnitt) {
   }).zeile;
 
   return [
-    panel({ schluessel: 'platte/Platte', titel: 'Platte' }, [
+    panel({ schluessel: 'platte/Platte', titel: t('Platte') }, [
       // Eine Karte mit blauer Kante wie die Lagen und die Nachweiskapitel:
       // ohne sie stand die Platte als einzige blosse Feldliste da.
       el('div.unterkapitel', {}, [
         bezeichnung(querschnitt, aendern),
-        material('beton', 'Beton'),
+        material('beton', t('Beton')),
         // Ein Stahl für die ganze Platte, Lagen und Bügel (Benutzer, 2026-10-24).
-        material('stahl', 'Stahl', 'Betonstahl der Platte – aller Lagen und der Bügel'),
-        feld('Dicke h', zahlfeld({
+        material('stahl', t('Stahl'), t('Betonstahl der Platte – aller Lagen und der Bügel')),
+        feld(t('Dicke h'), zahlfeld({
           wert: querschnitt.h, schritt: 10, angabe: feldangabe('querschnitt', 'h'),
           beiAenderung: (v) => aendern((q) => { q.h = v; }),
         }), 'mm'),
-        feld(['Breite ', span('b_x')], zahlfeld({
+        feld([`${t('Breite')} `, span('b_x')], zahlfeld({
           wert: querschnitt.b, schritt: 100, angabe: feldangabe('querschnitt', 'b'),
-          titel: 'Streifen in x: A_s, M und N je b. y: je 1000 mm',
+          titel: t('Streifen in x: A_s, M und N je b. y: je 1000 mm'),
           beiAenderung: (v) => aendern((q) => { q.b = v; }),
         }), 'mm'),
         // Das Grösstkorn hier: die Querkraft ohne Bügel braucht es und der
@@ -281,18 +294,18 @@ export function plattenEditor(querschnitt) {
         // Tragsicherheit). k_c und Einlage stehen dort, nur die Querkraft
         // braucht sie; die Kriechzahl des Vergrösserungsfaktors im Fenster
         // der Verformung.
-        feld(['Grösstkorn ', span('D_{max}')], zahlfeld({
+        feld([`${t('Grösstkorn')} `, span('D_{max}')], zahlfeld({
           wert: querschnitt.d_max, schritt: 4, angabe: feldangabe('querschnitt', 'd_max'),
-          titel: 'Für k_g der Querkraft ohne Bügel und den lichten Abstand der Stäbe',
+          titel: t('Für k_g der Querkraft ohne Bügel und den lichten Abstand der Stäbe'),
           beiAenderung: (v) => aendern((q) => { q.d_max = v; }),
-        }), 'mm', 'Grösstkorn → k_g der Querkraft ohne Bügel, lichter Abstand der Stäbe'),
+        }), 'mm', t('Grösstkorn → k_g der Querkraft ohne Bügel, lichter Abstand der Stäbe')),
         // Freier Text, der in keine Rechnung eingeht. Ohne ein solches Feld
         // landen solche Sätze im Namen der Platte.
         beschreibung(querschnitt, aendern, { zeilen: 3 }),
       ]),
     ]),
 
-    panel({ schluessel: 'platte/Bewehrung', titel: 'Bewehrung', zusatz: 'von unten nach oben' }, [
+    panel({ schluessel: 'platte/Bewehrung', titel: t('Bewehrung'), zusatz: t('von unten nach oben') }, [
       ueberdeckungsBlock(querschnitt, 'oben'),
       lagenBlock(querschnitt, 4),
       lagenBlock(querschnitt, 3),
@@ -311,7 +324,7 @@ export function plattenEditor(querschnitt) {
     // Nachweise, Analysen und die Suche der Bewehrung: je ein Knopf, die
     // Eingaben im Fenster -- welche es sind, steht in plattenkapitel.js.
     kapitelPanel(querschnitt, plattenKapitel(),
-      { schluessel: 'platte/Kapitel', titel: 'Nachweise und Analysen' }),
+      { schluessel: 'platte/Kapitel', titel: t('Nachweise und Analysen') }),
   ];
 }
 

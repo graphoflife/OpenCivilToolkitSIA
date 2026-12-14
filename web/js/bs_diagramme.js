@@ -68,6 +68,7 @@ import { ANSICHTEN, achsenkreuz, basisAus } from './cad_raum.js';
 import { el, leerzustand, svgEl, wegDurch } from './dom.js';
 import { antwortZu } from './fallantwort.js';
 import { fallname, ohneFall } from './lastfaelle.js';
+import { t } from './sprache.js';
 import { aendern, eintragVon, stellung, zustand } from './zustand.js';
 
 const BREITE = 640;
@@ -120,8 +121,8 @@ function auftrag(r, s, achse) {
   const a = quer[achse || (quer.y?.f > quer.z.f ? 'y' : 'z')];
   const d = [a.r[0] * a.f, a.r[1] * a.f];
   if (a.f > 0.2) return { d, seite: a.r };
-  const t = imBild(r.v, s.achsen.x).r;
-  const n = [-t[1], t[0]];
+  const laengs = imBild(r.v, s.achsen.x).r;
+  const n = [-laengs[1], laengs[0]];
   return { d, seite: skalar(n, a.r) < 0 ? [-n[0], -n[1]] : n };
 }
 
@@ -212,8 +213,8 @@ function verformungsbild(r, daten, extreme, e) {
   // Der Massstab unten rechts steht zuerst fest -- die Zahlen weichen ihm
   // aus --, gezeichnet wird er zuletzt, über allem.
   const massstab = text(BREITE - 8, r.hoehe - 8,
-    faktor ? `grösste Verschiebung ${fest(groesste, 2)} mm · überhöht ${Math.round(faktor)}-fach`
-      : 'keine Verschiebung',
+    faktor ? t('grösste Verschiebung {u} mm · überhöht {faktor}-fach', { u: fest(groesste, 2), faktor: Math.round(faktor) })
+      : t('keine Verschiebung'),
     'bs-d-text bs-d-zusatz', 'end');
   freistellen(svg, [massstab]);
   for (const s of Object.values(daten.staebe)) {
@@ -273,8 +274,8 @@ function zwischen(proben, x, wert) {
   for (let i = 1; i < proben.length; i += 1) {
     const [a, b] = [proben[i - 1], proben[i]];
     if (x >= a.x && x <= b.x) {
-      const t = b.x > a.x ? (x - a.x) / (b.x - a.x) : 0;
-      return wert(a) + (wert(b) - wert(a)) * t;
+      const anteil = b.x > a.x ? (x - a.x) / (b.x - a.x) : 0;
+      return wert(a) + (wert(b) - wert(a)) * anteil;
     }
   }
   return wert(proben[proben.length - 1]);
@@ -297,17 +298,17 @@ function finden(r, daten, e, punkt, zeilen) {
     if (abstand(punkt, [x, y]) <= 10) {
       const drehung = w.unbestimmt ? daten.unbestimmt_text
         : e.drehungen.map((z, i) => `${z} = ${fest(w.phi[i], 3)} mrad`).join('   ');
-      return { ort: [x, y], text: [`Knoten ${k}`, verschiebungText(e, w.u), drehung] };
+      return { ort: [x, y], text: [t('Knoten {knoten}', { knoten: k }), verschiebungText(e, w.u), drehung] };
     }
   }
   let beste = null;
   for (const [name, s] of Object.entries(daten.staebe)) {
-    const { q, t } = aufStrecke(punkt, r.bild(amStab(s, 0)), r.bild(amStab(s, s.L)));
+    const { q, t: anteil } = aufStrecke(punkt, r.bild(amStab(s, 0)), r.bild(amStab(s, s.L)));
     const d = abstand(punkt, q);
-    if (d <= AUSSCHLAG + 6 && (!beste || d < beste.d)) beste = { d, name, s, x: t * s.L, q };
+    if (d <= AUSSCHLAG + 6 && (!beste || d < beste.d)) beste = { d, name, s, x: anteil * s.L, q };
   }
   if (!beste) return null;
-  return { ort: beste.q, text: [`${beste.name} bei x = ${fest(beste.x, 2)} m`, ...zeilen(beste.s, beste.x)] };
+  return { ort: beste.q, text: [t('{stab} bei x = {x} m', { stab: beste.name, x: fest(beste.x, 2) }), ...zeilen(beste.s, beste.x)] };
 }
 
 // ===========================================================================
@@ -321,7 +322,7 @@ const ansichten = new WeakMap();
 function ansichtsschalter(zeile, gewaehlt) {
   return wahlSchalter({
     werte: ANSICHTEN.map((x) => ({ wert: x.name, beschriftung: x.text, titel: x.titel })),
-    gewaehlt, titel: 'Aus welcher Richtung das Diagramm das System zeigt',
+    gewaehlt, titel: t('Aus welcher Richtung das Diagramm das System zeigt'),
     setzen: (name) => { ansichten.set(zeile, name); aendern(); },
     klasse: '.bs-d-ansicht',
   });
@@ -340,13 +341,13 @@ function diagrammKarte(kennung, system, zeile) {
   const fall = fallname(system, zeile.fall);
   if (fall === null) {
     return karte(titel, [leerzustand(ohneFall(zeile),
-      'Unter «Statik-Analyse» einen Lastfall oder eine Kombination wählen.')]);
+      t('Unter «Statik-Analyse» einen Lastfall oder eine Kombination wählen.'))]);
   }
   const eintrag = antwortZu(kennung, fall, (f) => api.zeichnung(zustand.projekt, kennung, f));
   if (eintrag.fehler) return karte(`${titel} – ${fall}`, [el('p.hinweis.hinweis-warnung', { text: eintrag.fehler })]);
   const antwort = eintrag.daten || eintrag.alt;
   const daten = antwort?.im_fall;
-  if (!daten) return karte(`${titel} – ${fall}`, [leerzustand('Diagramm wird gerechnet …')]);
+  if (!daten) return karte(`${titel} – ${fall}`, [leerzustand(t('Diagramm wird gerechnet …'))]);
   const raum = e.achsen.length === 3;
   const ansicht = ANSICHTEN.find((x) => x.name === ansichten.get(zeile)) || ANSICHTEN[0];
   const r = bildrahmen(daten.staebe, raum ? basisAus(ansicht) : null, e.achsen);
@@ -355,7 +356,7 @@ function diagrammKarte(kennung, system, zeile) {
   let svg;
   const durchbiegungBei = (s, x) => e.durchbiegungen
     .map(({ feld }) => wertText(e.groessen[feld], zwischen(s.proben, x, (p) => p[feld]))).join('   ');
-  let zeilen = (s, x) => [verschiebungText(e, verschiebungBei(s, x)), `${durchbiegungBei(s, x)} gegen die Sehne`];
+  let zeilen = (s, x) => [verschiebungText(e, verschiebungBei(s, x)), t('{durchbiegung} gegen die Sehne', { durchbiegung: durchbiegungBei(s, x) })];
   const unten = [];
   if (zeile.groesse === 'verschiebung') {
     svg = verformungsbild(r, daten, extreme, e);
@@ -397,8 +398,8 @@ export function systemKarten(kennung) {
     return [karte(null, meldungshinweise((uebersicht.meldungen || []).filter((m) => m.fehler || m.unfertig)))];
   }
   if (!system?.diagramme?.length) {
-    return [karte(null, [leerzustand('Noch kein Diagramm.',
-      'Anlegen unter «Statik-Analyse» mit «+ Diagramm».')])];
+    return [karte(null, [leerzustand(t('Noch kein Diagramm.'),
+      t('Anlegen unter «Statik-Analyse» mit «+ Diagramm».'))])];
   }
   return system.diagramme.map((zeile) => diagrammKarte(kennung, system, zeile));
 }
@@ -409,7 +410,7 @@ export function systemKarten(kennung) {
 
 /** Ein Grenzwert über alle Stäbe vom Kern, `{stab, x, wert}` -- mit Stab und Stelle. */
 function wertzelle(w, stellen) {
-  return el('td.bs-zahl', { title: `${w.stab} bei x = ${fest(w.x, 2)} m` }, [
+  return el('td.bs-zahl', { title: t('{stab} bei x = {x} m', { stab: w.stab, x: fest(w.x, 2) }) }, [
     fest(w.wert, stellen), el('span.bs-wo', { text: ` ${w.stab}` })]);
 }
 
@@ -428,9 +429,11 @@ function einheitenText(e) {
   }
   const biegung = e.durchbiegungen.map(({ feld }) => e.groessen[feld]);
   return [
-    ...[...gruppen].map(([einheit, zeichen]) => `${zeichen.join(', ')} in ${einheit}`),
-    `${biegung.map((g) => g.zeichen).join(', ')} in ${biegung[0].einheit} gegen die Sehne`,
-    'der Stab mit dem Wert steht klein daneben',
+    ...[...gruppen].map(([einheit, zeichen]) => t('{groessen} in {einheit}', { groessen: zeichen.join(', '), einheit })),
+    t('{groessen} in {einheit} gegen die Sehne', {
+      groessen: biegung.map((g) => g.zeichen).join(', '), einheit: biegung[0].einheit,
+    }),
+    t('der Stab mit dem Wert steht klein daneben'),
   ].join(' · ');
 }
 
@@ -440,19 +443,19 @@ function einheitenText(e) {
  */
 export function systemZusammenfassung(kennung) {
   const u = zustand.loesung?.zeichendaten?.[kennung]?.uebersicht;
-  if (!u?.gerechnet) return [karte(null, [leerzustand('Noch nicht gerechnet.')])];
+  if (!u?.gerechnet) return [karte(null, [leerzustand(t('Noch nicht gerechnet.'))])];
   const meldungen = meldungshinweise(u.meldungen);
   // Ein System, das nicht rechnet, hat keine Fälle -- auch mit Lastfällen:
   // dann sagen es seine Meldungen, nicht «Kein Lastfall.».
   if (!u.gueltig) return [karte(null, meldungen)];
-  if (!u.faelle.length) return [karte(null, [...meldungen, leerzustand('Kein Lastfall.')])];
+  if (!u.faelle.length) return [karte(null, [...meldungen, leerzustand(t('Kein Lastfall.'))])];
   const e = systemkatalog(systemart(kennung), 'ergebnisse');
   const schnitt = e.schnittgroessen.map((feld) => ({ feld, ...e.groessen[feld] }));
   const biegung = e.durchbiegungen.map(({ feld }) => ({ feld, ...e.groessen[feld] }));
-  const kopf = ['Fall', ...schnitt.flatMap((g) => [grenzname(g.zeichen, 'min'), grenzname(g.zeichen, 'max')]),
-    ...biegung.map((g) => grenzname(g.zeichen, 'max'))].map((t) => el('th', { text: t }));
+  const kopf = [t('Fall'), ...schnitt.flatMap((g) => [grenzname(g.zeichen, 'min'), grenzname(g.zeichen, 'max')]),
+    ...biegung.map((g) => grenzname(g.zeichen, 'max'))].map((kopftext) => el('th', { text: kopftext }));
   const zeilen = u.faelle.map((f) => el('tr', {}, [
-    el('td', { text: f.name + (f.kombination ? ' (Kombination)' : '') }),
+    el('td', { text: f.kombination ? t('{fall} (Kombination)', { fall: f.name }) : f.name }),
     ...schnitt.flatMap((g) => [wertzelle(f.grenzen[g.feld].kleinst, g.stellen),
       wertzelle(f.grenzen[g.feld].groesst, g.stellen)]),
     ...biegung.map((g) => wertzelle(f.grenzen[g.feld].massgebend, g.stellen)),
@@ -465,17 +468,17 @@ export function systemZusammenfassung(kennung) {
   ])));
   const summen = u.faelle.some((f) => f.lagerkraefte.some((l) => l.summe));
   return [
-    karte('Grenzwerte je Fall', [
+    karte(t('Grenzwerte je Fall'), [
       ...meldungen,
       el('p.bs-einheiten', { text: einheitenText(e) }),
       el('div.tabelle-huelle', {}, [
         el('table.bs-tabelle', {}, [el('thead', {}, [el('tr', {}, kopf)]), el('tbody', {}, zeilen)]),
       ]),
     ]),
-    lagerzeilen.length ? karte('Lagerkräfte auf das Tragwerk', [
+    lagerzeilen.length ? karte(t('Lagerkräfte auf das Tragwerk'), [
       el('div.tabelle-huelle', {}, [el('table.bs-tabelle', {}, [
-        el('thead', {}, [el('tr', {}, ['Fall', 'Lager', ...e.lagerkraefte.map((g) => `${g.zeichen} [${g.einheit}]`)]
-          .map((t) => el('th', { text: t })))]),
+        el('thead', {}, [el('tr', {}, [t('Fall'), t('Lager'), ...e.lagerkraefte.map((g) => `${g.zeichen} [${g.einheit}]`)]
+          .map((kopftext) => el('th', { text: kopftext })))]),
         el('tbody', {}, lagerzeilen),
       ])]),
       summen ? el('p.bs-einheiten', { text: u.summen_text }) : null,

@@ -33,6 +33,7 @@ import { karte } from './bausteine.js';
 import { beschriftungenEntzerren } from './diagramm.js';
 import { el, stilfarbe, svgEl } from './dom.js';
 import { span } from './mathe.js';
+import { t } from './sprache.js';
 
 /** Dieselbe Grösse und derselbe Rand wie das M-N-Interaktionsdiagramm. */
 const BREITE = 720;
@@ -167,7 +168,7 @@ function hoehenfeld(bild, {
       bereich: [bild.h, 0],
       teilung: links ? teilung([0, bild.h], 8) : { ziel: 8, format: () => '' },
       // Bis 2026-11-19 stand hier immer «ab Oberkante», auch bei Zug oben.
-      titel: links ? `z [mm]  (ab Rand ${raender[0]})` : null,
+      titel: links ? t('z [mm]  (ab Rand {rand})', { rand: raender[0] }) : null,
     },
   });
   verlauf(daten, x, y, bild.flaeche, hol);
@@ -191,7 +192,8 @@ function hoehenfeld(bild, {
     }));
     daten.append(mitTitel(svgEl('circle', {
       cx: x(wert), cy: y(lage.z), r: 4.5, fill: ton.stahl, stroke: stilfarbe('flaeche'), 'stroke-width': 1.5,
-    }), `${lage.name || `${lage.nummer}. Lage`} – ${lage.a_s.toFixed(0)} mm², z = ${lage.z.toFixed(0)} mm\n`
+    }), `${lage.name || t('{n}. Lage', { n: lage.nummer })} – ${lage.a_s.toFixed(0)} mm², `
+      + `z = ${lage.z.toFixed(0)} mm\n`
       + `ε = ${lage.eps.toFixed(3)} ‰, σ = ${lage.sigma.toFixed(0)} N/mm²\n`
       + `F = ${lage.kraft.toFixed(1)} kN`));
   }
@@ -204,7 +206,9 @@ function hoehenfeld(bild, {
     daten.append(mitTitel(svgEl('circle', {
       cx: x(hol(p)), cy: y(p.z), r: 3.5, fill: randfarbe(hol(p)),
       stroke: stilfarbe('flaeche'), 'stroke-width': 1.2,
-    }), `${werkstoff} am Rand ${wo}: ${fest(hol(p), stellen)} ${einheit}`));
+    }), t('{werkstoff} am Rand {rand}: {wert}', {
+      werkstoff, rand: wo, wert: `${fest(hol(p), stellen)} ${einheit}`,
+    })));
   }
   anschreiben(daten, x, feld, [
     { wert: hol(kopf), punkt: y(0), soll: y(0) + 12, farbe: randfarbe(hol(kopf)) },
@@ -228,28 +232,28 @@ function verteilungsbild(bild, raender, werkstoff) {
   const ton = farben();
   const svg = svgEl('svg', {
     class: 'mn', xmlns: NR, viewBox: `0 0 ${BREITE} ${HOEHE}`, role: 'img',
-    'aria-label': 'Dehnung und Spannung über die Höhe',
+    'aria-label': t('Dehnung und Spannung über die Höhe'),
   });
   svg.append(
     hoehenfeld(bild, {
       breite: TEILUNG_FELDER, rand: { ...RAND, rechts: 16 }, links: true, raender, werkstoff,
-      titel: 'Dehnung ε [‰]', einheit: '‰', stellen: 2,
+      titel: t('Dehnung ε [‰]'), einheit: '‰', stellen: 2,
       hol: (p) => p.eps, stahlHol: (s) => s.eps,
     }),
     hoehenfeld(bild, {
       breite: BREITE - TEILUNG_FELDER, rand: { ...RAND, links: 16 }, links: false, raender,
       werkstoff,
-      titel: 'Spannung σ [N/mm²]', einheit: 'N/mm²', stellen: 1,
+      titel: t('Spannung σ [N/mm²]'), einheit: 'N/mm²', stellen: 1,
       hol: (p) => p.sigma, stahlHol: (s) => s.sigma,
     }),
   );
   return el('div.diagramm-huelle', {}, [
     svg,
     legende([
-      [flaeche(ton.druck), `Druck im ${werkstoff}`],
-      [flaeche(ton.zug), `Zug im ${werkstoff}`],
-      ...(bild.stahl.length ? [[punkt(ton.stahl), 'Bewehrungslage']] : []),
-      [strich(ton.kurve, { muster: '6 4', breite: 1.6 }), 'Nulllinie'],
+      [flaeche(ton.druck), t('Druck im {werkstoff}', { werkstoff })],
+      [flaeche(ton.zug), t('Zug im {werkstoff}', { werkstoff })],
+      ...(bild.stahl.length ? [[punkt(ton.stahl), t('Bewehrungslage')]] : []),
+      [strich(ton.kurve, { muster: '6 4', breite: 1.6 }), t('Nulllinie')],
     ]),
   ]);
 }
@@ -387,18 +391,21 @@ function linienlegende(k, kennwert, werkstoff) {
   const riss = k.riss !== null;
   return legende([
     [strich(ton.kurve), riss
-      ? 'Querschnitt: ungerissen bis zum Riss, darüber gerissen (ohne Zugversteifung)'
-      : `Querschnitt aus ${werkstoff} – ohne Beton reisst er nicht`],
+      ? t('Querschnitt: ungerissen bis zum Riss, darüber gerissen (ohne Zugversteifung)')
+      : t('Querschnitt aus {werkstoff} – ohne Beton reisst er nicht', { werkstoff })],
     ...(riss ? [
-      [strich(ton.vergleich, { muster: '6 4', breite: 1.4 }), 'ungerissen (I), bis zum Riss'],
-      [strich(ton.vergleich, { muster: '2 3', breite: 1.4 }), 'immer gerissen, ohne f_ct (II)'],
+      [strich(ton.vergleich, { muster: '6 4', breite: 1.4 }), t('ungerissen (I), bis zum Riss')],
+      [strich(ton.vergleich, { muster: '2 3', breite: 1.4 }), t('immer gerissen, ohne f_ct (II)')],
     ] : []),
-    ...(k.sprung ? [[punkt(ton.zug, { hohl: true }), 'Riss']] : []),
-    ...(k.fliessen ? [[punkt(ton.stahl, { hohl: true }), `${K}_y: Fliessbeginn`]] : []),
+    ...(k.sprung ? [[punkt(ton.zug, { hohl: true }), t('Riss')]] : []),
+    ...(k.fliessen
+      ? [[punkt(ton.stahl, { hohl: true }), t('{zeichen}_y: Fliessbeginn', { zeichen: K })]] : []),
     [punkt(ton.kurve, { hohl: true }), riss
-      ? `${K}_${kennwert}: Ende der Linie, der Widerstand – wie in der Tragsicherheit, `
-        + 'wenn sie gleich wählt'
-      : `${K}_${kennwert}: Ende der Linie – eine Faser erreicht ihre Grenzdehnung`],
+      ? t('{zeichen}: Ende der Linie, der Widerstand – wie in der Tragsicherheit, '
+        + 'wenn sie gleich wählt', { zeichen: `${K}_${kennwert}` })
+      : t('{zeichen}: Ende der Linie – eine Faser erreicht ihre Grenzdehnung', {
+        zeichen: `${K}_${kennwert}`,
+      })],
   ]);
 }
 

@@ -95,7 +95,31 @@ Entschieden (Benutzer, 2026-12-12):
             «anchors», «goujons», «pioli» frei, weil «Anker» im Lexikon der
             Erdanker ist – ein eigener Begriff «Doppelkopfanker» wäre sauberer;
             «Bettungskraft» heisst «soil reaction», «Terrain» en «soil surface»
-- [ ] 7.6 Die Seite: jeder Text über `t()`, je Gruppe von Modulen
+      - [ ] Nachlese (gefunden beim Rundgang auf Französisch, 2026-12-14): am
+            Ausgang stehen noch rund 3400 Texte der Oberfläche deutsch –
+            `katalog` 700, `rechnen jeder nachweis` 2300 (`tests/sprachprobe.json`).
+            Ohne Vorlage blieben etwa die Erklärungen der Schalter in
+            `mauerwerk/modell.py` und `decke/modell.py`, die Hilfetafeln in
+            `pfahl/hilfe.py`, die Hinweise der Felder in `erdbeben/ersatzkraft.py`
+            und `geotechnik/setzung.py` («Dicke der #» als gewöhnlicher Text),
+            `spannungsanalyse/art.py` («Aus N und M»), `querschnitt/bauweise.py`
+            und `stabwerk/system.py` («Kein Stab – …»). Ziel: «oberflaeche» null
+- [x] 7.6 Die Seite: jeder Text über `t()`, je Gruppe von Modulen (2026-12-14)
+      - [ ] Funde der Helfer: «Knoten» als Werkzeug braucht einen Zusammenhang
+            `werkzeug` (heute übersetzt Mehrzahl); die Lagerarten und Zugseiten
+            haben im Katalog keine übersetzte Beschriftung – die Seite hält
+            eigene Tafeln (`LAGERARTEN`, `SEITEN` in `bs_eigenschaften.js`,
+            `RAND` in `plattenkapitel.js`), die besser aus dem Kern kämen;
+            `_{Riss}` in `spannungsbild.js`; «Die Suche brach ab: {fehler}»
+            setzt `fehler.message` aus `fw_suche.js` ein, deutsch; «{art}
+            hinzufügen» gibt en «Add Concrete» mit grossem Wort
+      - [ ] Fürs Gegenlesen: «Pfeil» heisst fr/it «Pointe/Punta», weil
+            flèche und freccia gesperrt sind; «Ebene» it giacitura/sezione;
+            «Enter» bleibt fr, weil «Entrée» ein Wort des Lexikons ist;
+            «Tragend» en «[Last]-carrying», «Tragglied» «Steel element»
+      - [ ] Bleibt deutsch, bis 7.7 und 7.9: die Startfehler des Arbeiters
+            (`kern_arbeiter.js`, er meldet nur den Schritt), `einrichtung.js`,
+            `aktualisierung.js`, `haftung.js`
 - [ ] 7.7 Claude und das Programm
 - [ ] 7.8 Beispiele und «Wasser»
 - [ ] 7.9 Haftungsausschluss

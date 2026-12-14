@@ -30,6 +30,7 @@ import { el, svgEl, wegDurch } from './dom.js';
 import {
   BREITE, legende, linie, schraffur, text, zahl,
 } from './gb_skizze.js';
+import { t } from './sprache.js';
 
 const RAND = 16;
 /** Oben Platz für die Titel der Spalten, unten für die Schraffur, in px. */
@@ -82,11 +83,11 @@ function kernbilder(kerne, baender, x0) {
     const punkt = ([X, Y]) => [mx + (X - (a + b) / 2) * s, my - (Y - (c + d) / 2) * s];
     const flaechen = [...kern.polygone].sort((p, q) => p.tiefe - q.tiefe).map((p) => mitTitel(
       flaeche(p.punkte.map(punkt), p.material ? `cad-${p.material}` : 'cad-loch'),
-      [`${kern.name}: ${p.stoff || 'Aussparung'}`],
+      [t('{wort}: {wert}', { wort: kern.name, wert: p.stoff || t('Aussparung') })],
     ));
-    const nummern = i === 0 ? kern.teile.map((t) => {
-      const [x, y] = punkt(t.mitte);
-      return text(x, y + 4, [String(t.nummer)], { anker: 'middle', klasse: 'eb-teilnummer' });
+    const nummern = i === 0 ? kern.teile.map((teil) => {
+      const [x, y] = punkt(teil.mitte);
+      return text(x, y + 4, [String(teil.nummer)], { anker: 'middle', klasse: 'eb-teilnummer' });
     }) : [];
     return [...flaechen, ...nummern];
   });
@@ -145,7 +146,7 @@ export function verlaufKarte(h, d, a) {
   const breite = Math.min(STREIFEN, (BREITE - RAND - xStreifen - LUECKE * (anzahl - 1)) / (anzahl || 1));
   const svg = svgEl('svg', {
     viewBox: `0 0 ${BREITE} ${fuss + UNTEN + RAND}`, class: 'gb-bild', role: 'img',
-    'aria-label': `Kern, Querkraft und Moment des Gebäudes ${h.name}`,
+    'aria-label': t('Kern, Querkraft und Moment des Gebäudes {name}', { name: h.name }),
   });
   const rechtsAussen = xStreifen + anzahl * (breite + LUECKE);
   // Die Decken als zarte Linien über alles: ein Geschoss liest sich quer.
@@ -155,7 +156,7 @@ export function verlaufKarte(h, d, a) {
     svg.append(text(RAND, (oben + unten) / 2 + 4, [g.name], { klasse: 'eb-name' }));
   });
   if (mitKern) {
-    svg.append(text(xKern, RAND + 12, ['Kern'], { klasse: 'eb-titel' }),
+    svg.append(text(xKern, RAND + 12, [t('Kern')], { klasse: 'eb-titel' }),
       ...kernbilder(kerne, baender, xKern));
   }
   // Je Grösse ein Massstab für beide Richtungen: man sieht, wo das Beben stärker angreift.
@@ -174,7 +175,7 @@ export function verlaufKarte(h, d, a) {
     schraffur([[[xKern, fuss + 1], [rechtsAussen, fuss + 1]]]),
     linie([[xKern, fuss], [rechtsAussen, fuss]], 'gb-gelaende'),
   );
-  return karte('Kern, Querkraft und Moment', [
+  return karte(t('Kern, Querkraft und Moment'), [
     el('div.gb-bildhuelle', {}, [svg]),
     legende(d.verlaufslegende || []),
   ], { bild: svg, klasse: 'ist-breit' });

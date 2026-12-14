@@ -30,7 +30,9 @@
  * (einmal, nach dem Start), `antwort` (je Anfrage).
  *
  * Die Importtafel aus index.html gilt in einem Faden nicht. Darum bindet
- * dieser keine eigenen Module ein -- sie kämen ohne Versionsmarke.
+ * dieser keine eigenen Module ein -- sie kämen ohne Versionsmarke. Auch
+ * keine Übersetzung (sprache.js): ein `fortschritt` nennt nur seinen
+ * Schritt, den Satz dazu in der Sprache der Seite setzt `kern.js`.
  */
 
 /** Verzeichnis, in das die Quelldateien im Dateisystem von Pyodide wandern. */
@@ -140,7 +142,7 @@ async function uebersetztesAblegen(pyodide, schluessel) {
  * Einhängen braucht es Python.
  */
 async function starten(adresse, modul) {
-  melden({ art: 'fortschritt', text: 'Python wird geladen …' });
+  melden({ art: 'fortschritt', schritt: 'python' });
   // Wann jeder Schritt fertig war -- die Seite schreibt es in die Konsole.
   const zeiten = {};
   const quellen = quellenHolen(adresse).then((dateien) => {
@@ -169,7 +171,7 @@ async function starten(adresse, modul) {
   });
   zeiten['Python geladen'] = jetzt();
 
-  melden({ art: 'fortschritt', text: 'Rechenkern wird eingelesen …' });
+  melden({ art: 'fortschritt', schritt: 'kern' });
   const dateien = await quellen;
   quellenEinhaengen(pyodide, dateien);
 

@@ -1,5 +1,5 @@
 ---
-erzeugt: e4006492435d
+erzeugt: feed90bf7efa
 art: modul
 tags: [modul]
 ---
@@ -104,6 +104,7 @@ Setzt die Sprache einer Ausgabe, die keine nennt ([[opencivil.core.sprache#vorga
 - [[opencivil.core.nachweis]]
 - [[opencivil.core.protokoll]]
 - [[opencivil.core.rechenwerk]]
+- [[opencivil.core.vorgaben]]
 - [[opencivil.core.wert]]
 - [[opencivil.decke.aufteilung]]
 - [[opencivil.decke.baender]]

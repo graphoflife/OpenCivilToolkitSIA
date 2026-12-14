@@ -16,6 +16,8 @@
  * dann eine echte Tabelle ein, in der nur die Formelzellen Formeln sind.
  */
 
+import { t } from './sprache.js';
+
 const KATEX_EINSTELLUNGEN = {
   throwOnError: false,
   displayMode: true,
@@ -37,7 +39,7 @@ export function setzen(latex, ziel, { displayMode = true } = {}) {
     window.katex.render(latex, ziel, { ...KATEX_EINSTELLUNGEN, displayMode });
   } catch (fehler) {
     ziel.textContent = latex;
-    ziel.title = `Formel nicht darstellbar: ${fehler.message}`;
+    ziel.title = t('Formel nicht darstellbar: {meldung}', { meldung: fehler.message });
   }
   return ziel;
 }

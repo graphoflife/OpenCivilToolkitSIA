@@ -1,5 +1,5 @@
 ---
-erzeugt: 98fd2d3d96fc
+erzeugt: dc1d2c5f3aa3
 art: modul
 tags: [modul]
 ---
@@ -31,6 +31,14 @@ Fälle in `tests/test_seitensprache.py` laufen im Kern und in der Seite.
 
 Ein dritter Wert von `t`, `t('Feld', {}, 'maske')`, ist ein fester
 Text; der Satz heisst dann «Feld\|maske» ([[opencivil.core.sprache.text#schluessel|schluessel]]).
+
+
+## DIE SEITE SELBST
+
+Was `web/index.html` fest enthält, übersetzt `sprache.js` beim Start:
+ein Element mit `data-t="text title aria-label"` bekommt seinen Text
+und die genannten Attribute in der Sprache der Seite. Im HTML steht der
+deutsche Satz; ihn liest [[opencivil.web.seitensprache#saetze_der_seite|saetze_der_seite]].
 
 DER ERSTE WERT VON t:
 Ist ein fester Text: ein Literal in einfachen oder doppelten Anführungen
@@ -112,13 +120,50 @@ Wie [[opencivil.web.seitensprache#saetze_in|saetze_in]], je Satz mit der Stelle 
 der hinter seinem letzten – für die Sperrklinke der Sprachen, die zählt,
 was ausserhalb von `t` steht (`werkzeug/sprachquellen.py`).
 
+### Markiert
+
+```python
+class Markiert(HTMLParser)
+```
+
+Was ein HTML mit `data-t` zum Übersetzen markiert: je Satz seine Zeile
+([[opencivil.web.seitensprache#saetze|saetze]]) – der Text eines Elements, wo `data-t` «text» nennt,
+und jedes Attribut, das es nennt. Ein Element mit Text darin darf keine
+Kinder haben: `sprache.js` ersetzt seinen ganzen Text.
+
+#### Markiert.handle_starttag
+
+```python
+def handle_starttag(self, tag: str, attrs: List[Tuple[str, Optional[str]]]) -> None
+```
+
+#### Markiert.handle_data
+
+```python
+def handle_data(self, data: str) -> None
+```
+
+#### Markiert.handle_endtag
+
+```python
+def handle_endtag(self, tag: str) -> None
+```
+
+### saetze_der_seite
+
+```python
+def saetze_der_seite(text: str) -> List[Tuple[int, str]]
+```
+
+Je Satz, den `web/index.html` mit `data-t` markiert, seine Zeile und er selbst.
+
 ### saetze
 
 ```python
 def saetze() -> List[str]
 ```
 
-Die Sätze der Seite, die `t` nennt, jeder einmal, sortiert.
+Die Sätze der Seite, die `t` oder `data-t` nennt, jeder einmal, sortiert.
 
 ### tafel
 
@@ -160,6 +205,7 @@ Was in `sprache.js` zwischen [[opencivil.web.seitensprache#Konstanten|ANFANG]] u
 - `JS = WURZEL / 'web' / 'js'`
 - `ORDNER = WURZEL / 'web' / 'sprachen'`
 - `SPRACHMODUL = JS / 'sprache.js'`
+- `SEITE = WURZEL / 'web' / 'index.html'`
 - `ANFANG = '// Sprachen: geschrieben von «python3 -m opencivil.web.bruecke», nic…`
 - `ENDE = '// Ende der Sprachen'`
 - `_AUFRUF = re.compile('(?<![\\w.$])t\\(')` – Ein Aufruf von `t` – nicht `x.t(`, nicht `set(`.

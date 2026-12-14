@@ -75,16 +75,17 @@ import {
 } from './bs_teile.js';
 import { el, melden, svgEl, wegDurch } from './dom.js';
 import { aktiverLastfall, lastfallFuerNeue, lastfallLeiste } from './lastfaelle.js';
+import { t } from './sprache.js';
 import { ausVorlage, eintragVon, kernAntwort } from './zustand.js';
 
 /** Meter statt Millimeter, zwei Werkzeuge, ein Rahmen hängt an seinen Knoten. */
 const EINSTELLUNG = {
   werkzeuge: [
-    { name: 'linie', text: 'Linie', zeichen: 'cad-linie', taste: 'l', form: 'linie',
-      titel: 'Linie – ein Stab, sobald sie einen Querschnitt hat' },
-    { name: 'knoten', text: 'Knoten', zeichen: 'cad-knoten', taste: 'k', form: 'knoten' },
-    { name: 'last', text: 'Last', zeichen: 'cad-last', taste: 'q', form: 'anhang',
-      titel: 'Last – auf eine Linie klicken, eine Einzellast oder ein Moment auch an einen Knoten' },
+    { name: 'linie', text: t('Linie'), zeichen: 'cad-linie', taste: 'l', form: 'linie',
+      titel: t('Linie – ein Stab, sobald sie einen Querschnitt hat') },
+    { name: 'knoten', text: t('Knoten'), zeichen: 'cad-knoten', taste: 'k', form: 'knoten' },
+    { name: 'last', text: t('Last'), zeichen: 'cad-last', taste: 'q', form: 'anhang',
+      titel: t('Last – auf eine Linie klicken, eine Einzellast oder ein Moment auch an einen Knoten') },
   ],
   einheit: 'm',
   raster: { stufen: [0.05, 0.1, 0.25, 0.5, 1, 2], vorgabe: 0.5 },
@@ -200,13 +201,13 @@ function adapter(kennung) {
  */
 function elementname(a, kennung) {
   const linie = eintragVon(a.bs.kennung)?.linien.find((l) => l.kennung === kennung);
-  return linie?.querschnitt ? `Stab ${kennung}` : teilname(a, kennung);
+  return linie?.querschnitt ? t('Stab {stab}', { stab: kennung }) : teilname(a, kennung);
 }
 
 function neuText(a, werkzeug) {
-  if (werkzeug === 'linie') return vorgabeQuerschnitt(a, a.adapter.zeichnung()) ? 'Stab' : 'Linie';
+  if (werkzeug === 'linie') return vorgabeQuerschnitt(a, a.adapter.zeichnung()) ? t('Stab') : t('Linie');
   if (werkzeug === 'last') return lastart(a.bs.art, a.bs.vorgaben.last.art).beschriftung;
-  return 'Knoten';
+  return t('Knoten');
 }
 
 /**
@@ -277,14 +278,14 @@ function lastAnlegen(a, z, erg) {
     const [p, q] = [bild(l.von), bild(l.bis)];
     if (!p || !q) continue;
     // Im Bild wie in der Zeichnung derselbe Anteil der Linie: die Ansicht ist parallel.
-    const { q: fuss, t } = aufStrecke(geklickt, p, q);
+    const { q: fuss, t: anteil } = aufStrecke(geklickt, p, q);
     const d = abstand(fuss, geklickt);
-    if (d <= NAEHE && (!beste || d < beste.d)) beste = { l, t, d };
+    if (d <= NAEHE && (!beste || d < beste.d)) beste = { l, anteil, d };
   }
   if (!beste) {
-    melden(art.verteilt ? 'Eine verteilte Last gehört auf eine Linie – dort klicken.'
-      : !amKnoten ? 'Diese Richtung bezieht sich auf einen Stab – auf eine Linie klicken.'
-        : 'Auf eine Linie oder einen Knoten klicken.');
+    melden(art.verteilt ? t('Eine verteilte Last gehört auf eine Linie – dort klicken.')
+      : !amKnoten ? t('Diese Richtung bezieht sich auf einen Stab – auf eine Linie klicken.')
+        : t('Auf eine Linie oder einen Knoten klicken.'));
     return null;
   }
   const kennung = naechsteLast(a.bs.art, z);
@@ -292,7 +293,7 @@ function lastAnlegen(a, z, erg) {
     ...ausVorlage(a.bs.klassen.stablast), kennung, lastfall: lf, art: v.art, richtung: v.richtung,
     wert_a: v.wert_a, wert_b: art.verteilt ? v.wert_b : null,
     // In % der Linie, auf ein Zehntel -- dort, wo geklickt wurde.
-    ...(art.verteilt ? {} : { stelle: Math.round(beste.t * 1000) / 10 }),
+    ...(art.verteilt ? {} : { stelle: Math.round(beste.anteil * 1000) / 10 }),
   });
   return kennung;
 }
@@ -435,9 +436,9 @@ function zeichnen(a, g) {
     const seite = achsen ? imBild(a.v, achsen.z) : null;
     const faser = seite && seite.f > 0.15 ? faserSymbol(p, q, seite.r) : null;
     if (faser) zeichen.append(faser);
-    const t = einheit(minus(q, p));
-    if (l.gelenk_anfang) zeichen.append(gelenkSymbol(p, t));
-    if (l.gelenk_ende) zeichen.append(gelenkSymbol(q, [-t[0], -t[1]]));
+    const tangente = einheit(minus(q, p));
+    if (l.gelenk_anfang) zeichen.append(gelenkSymbol(p, tangente));
+    if (l.gelenk_ende) zeichen.append(gelenkSymbol(q, [-tangente[0], -tangente[1]]));
   }
   g.append(zeichen, linien);
 

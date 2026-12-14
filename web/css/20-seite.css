@@ -236,7 +236,9 @@
     border-top: 1px solid var(--rand);
     background: var(--flaeche);
   }
-  .tafelwahl .reiter-knopf { flex: 1; padding: 9px 6px; font-size: 13px; }
+  /* Das Polster klein und die Zeilen eng: ein längerer Name, «Données
+     d’entrée», bricht auf zwei Zeilen und passt so noch in die Höhe. */
+  .tafelwahl .reiter-knopf { flex: 1; padding: 2px 6px; font-size: 13px; line-height: 1.15; }
 }
 
 /* ----------------------------------------------------------- Projekte -- */

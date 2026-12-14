@@ -65,122 +65,122 @@ import { t } from './sprache.js';
 const HILFE = {
   tragsicherheit: {
     zeilen: [
-      ['M-N', 'Dehnungsebene über Fasern; schief: die Nulllinie dreht, bis M_Rd in Richtung M_Ed zeigt'],
-      ['V+T', 'elastisch auf die Schubwände verteilt (Federn b_w·l), Zellen nach Bredt; je Wand Fachwerk'],
-      ['Werte', 'je Material nach Wahl, oben in diesem Fenster'],
+      ['M-N', t('Dehnungsebene über Fasern; schief: die Nulllinie dreht, bis M_Rd in Richtung M_Ed zeigt')],
+      ['V+T', t('elastisch auf die Schubwände verteilt (Federn b_w·l), Zellen nach Bredt; je Wand Fachwerk')],
+      [t('Werte'), t('je Material nach Wahl, oben in diesem Fenster')],
     ],
-    formel: 'α_eff = Widerstand / Einwirkung ≥ 1',
+    formel: t('α_eff = Widerstand / Einwirkung ≥ 1'),
   },
   tragsicherheitStahl: {
     zeilen: [
-      ['Klasse', 'je Blech jedes Profils aus c/t, im Lastfall; frei gezeichnet und gedrückt höchstens 3'],
-      ['M-N', 'Klasse 1 und 2 plastisch, die Nulllinie dreht, bis M_Rd in Richtung M_Ed zeigt; 3 elastisch (54); 4 am wirksamen Querschnitt (60)'],
-      ['V', 'je Richtung gegen V_Rd der Profile; über der Hälfte von V_Rd tragen die Bleche, in denen sie steht, für M-N nur noch 1 − (V/V_Rd)²'],
-      ['T', 'nicht nachgewiesen – SIA 263 nennt keinen Torsionswiderstand des Querschnitts'],
-      ['Werte', 'je Baustahl nach Wahl, oben in diesem Fenster'],
+      [t('Klasse'), t('je Blech jedes Profils aus c/t, im Lastfall; frei gezeichnet und gedrückt höchstens 3')],
+      ['M-N', t('Klasse 1 und 2 plastisch, die Nulllinie dreht, bis M_Rd in Richtung M_Ed zeigt; 3 elastisch (54); 4 am wirksamen Querschnitt (60)')],
+      ['V', t('je Richtung gegen V_Rd der Profile; über der Hälfte von V_Rd tragen die Bleche, in denen sie steht, für M-N nur noch 1 − (V/V_Rd)²')],
+      ['T', t('nicht nachgewiesen – SIA 263 nennt keinen Torsionswiderstand des Querschnitts')],
+      [t('Werte'), t('je Baustahl nach Wahl, oben in diesem Fenster')],
     ],
-    formel: 'α_eff = Widerstand / Einwirkung ≥ 1',
+    formel: t('α_eff = Widerstand / Einwirkung ≥ 1'),
   },
   tragsicherheitVerbund: {
     zeilen: [
-      ['Klasse', 'je Blech jedes Profils aus c/t an der plastischen Nulllinie des Lastfalls; über Klasse 2 rechnet der Verbund noch nicht'],
-      ['Kammerbeton', 'deckt Beton im I-Profil den Flansch innen oder den Steg beidseits, gelten die Grenzen der Tabelle 3 und von 5.2.1.3'],
-      ['M-N', 'plastisch: der Beton mit 0.85 · f_cd und nur auf Druck; die Nulllinie dreht, bis M_Rd in Richtung M_Ed zeigt'],
-      ['Dübel', 'mit Kopfbolzendübeln je Lastfall: η = N · P_Rd / |N_c,f| gegen η_min (29); reichen sie nicht für die volle Verdübelung, rechnet M-N mit Teilverdübelung (6.1.1.6)'],
-      ['β', 'Baustahl S420 und S460: M_pl,Rd mal β, wenn x_p/h über 0.15 liegt (Figur 1)'],
-      ['Betonstahl', 'zieht ihn ein Moment, rechnet es plastisch nur mit Klasse B oder C (5.1.2.3)'],
-      ['V', 'der Stahl allein, je Richtung gegen V_Rd der Profile; über der Hälfte von V_Rd tragen die Bleche, in denen sie steht, für M-N nur noch 1 − (V/V_Rd)²'],
-      ['T', 'nicht nachgewiesen'],
-      ['Werte', 'je Material nach Wahl, oben in diesem Fenster'],
+      [t('Klasse'), t('je Blech jedes Profils aus c/t an der plastischen Nulllinie des Lastfalls; über Klasse 2 rechnet der Verbund noch nicht')],
+      [t('Kammerbeton'), t('deckt Beton im I-Profil den Flansch innen oder den Steg beidseits, gelten die Grenzen der Tabelle 3 und von 5.2.1.3')],
+      ['M-N', t('plastisch: der Beton mit 0.85 · f_cd und nur auf Druck; die Nulllinie dreht, bis M_Rd in Richtung M_Ed zeigt')],
+      [t('Dübel'), t('mit Kopfbolzendübeln je Lastfall: η = N · P_Rd / |N_c,f| gegen η_min (29); reichen sie nicht für die volle Verdübelung, rechnet M-N mit Teilverdübelung (6.1.1.6)')],
+      ['β', t('Baustahl S420 und S460: M_pl,Rd mal β, wenn x_p/h über 0.15 liegt (Figur 1)')],
+      [t('Betonstahl'), t('zieht ihn ein Moment, rechnet es plastisch nur mit Klasse B oder C (5.1.2.3)')],
+      ['V', t('der Stahl allein, je Richtung gegen V_Rd der Profile; über der Hälfte von V_Rd tragen die Bleche, in denen sie steht, für M-N nur noch 1 − (V/V_Rd)²')],
+      ['T', t('nicht nachgewiesen')],
+      [t('Werte'), t('je Material nach Wahl, oben in diesem Fenster')],
     ],
-    formel: 'α_eff = Widerstand / Einwirkung ≥ 1',
+    formel: t('α_eff = Widerstand / Einwirkung ≥ 1'),
   },
   tragsicherheitBlech: {
     zeilen: [
-      ['Richtung', 'die Decke trägt in Richtung ihrer Rippen: N, M_y und V_z über die ganze Breite b (5.4.1.1)'],
-      ['M-N', 'plastisch wie der Verbundträger: der Beton mit 0.85 · f_cd nur gedrückt, Blech und Betonstahl gezogen; bei negativem Moment ohne das Blech (5.4.3.2)'],
-      ['V', 'V_Rd = k_d · τ_cd · d_p · b_0 / b_s je Breite, mit k_d = 0.8 bis d_p = 150 mm (26) – darüber grau'],
-      ['Längsschub', 'V_L,Rd nach der m-k-Methode (28) – was er braucht, steht in der Kachel «Längsschub»'],
-      ['Werte', 'je Material nach Wahl, oben in diesem Fenster'],
+      [t('Richtung'), t('die Decke trägt in Richtung ihrer Rippen: N, M_y und V_z über die ganze Breite b (5.4.1.1)')],
+      ['M-N', t('plastisch wie der Verbundträger: der Beton mit 0.85 · f_cd nur gedrückt, Blech und Betonstahl gezogen; bei negativem Moment ohne das Blech (5.4.3.2)')],
+      ['V', t('V_Rd = k_d · τ_cd · d_p · b_0 / b_s je Breite, mit k_d = 0.8 bis d_p = 150 mm (26) – darüber grau')],
+      [t('Längsschub'), t('V_L,Rd nach der m-k-Methode (28) – was er braucht, steht in der Kachel «Längsschub»')],
+      [t('Werte'), t('je Material nach Wahl, oben in diesem Fenster')],
     ],
-    formel: 'α_eff = Widerstand / Einwirkung ≥ 1',
+    formel: t('α_eff = Widerstand / Einwirkung ≥ 1'),
   },
   tragsicherheitHolz: {
     zeilen: [
-      ['σ', 'linear am Bruttoquerschnitt: N/A, je Achse M/W an der weitesten Faser'],
-      ['M-N', 'Zug (6), Druck (10), Biegung (14), Biegung mit Zug (21) oder mit Druck (22)'],
-      ['V+T', 'τ = V·S/(I·b) nach Jourawski; Torsion nur am Rechteck – (23), (24), (25)'],
-      ['k_h', 'Brettschichtholz unter 600 mm Höhe: f_m,d um y mal k_h (5)'],
-      ['η', 'η_w der Feuchteklasse, mal η_t = 1.4 in einem stossartigen Fall (2.2.6)'],
+      ['σ', t('linear am Bruttoquerschnitt: N/A, je Achse M/W an der weitesten Faser')],
+      ['M-N', t('Zug (6), Druck (10), Biegung (14), Biegung mit Zug (21) oder mit Druck (22)')],
+      ['V+T', t('τ = V·S/(I·b) nach Jourawski; Torsion nur am Rechteck – (23), (24), (25)')],
+      ['k_h', t('Brettschichtholz unter 600 mm Höhe: f_m,d um y mal k_h (5)')],
+      ['η', t('η_w der Feuchteklasse, mal η_t = 1.4 in einem stossartigen Fall (2.2.6)')],
     ],
-    formel: 'α_eff = Widerstand / Einwirkung ≥ 1',
+    formel: t('α_eff = Widerstand / Einwirkung ≥ 1'),
   },
   verduebelung: {
     zeilen: [
-      ['voll', 'Stahl und Beton tragen zusammen, ohne Schlupf (5.1.2.1); ob Dübel dafür reichen, prüft das Werkzeug dann nicht'],
-      ['P_Rd', 'je Kopfbolzendübel der kleinere aus Betonstauchung (30) und Versagen des Dübels (31), mit γ_v = 1.25'],
-      ['N', 'je Lastfall: die Dübel zwischen seinem Schnitt und dem nächsten Momentennullpunkt'],
-      ['η', 'N · P_Rd gegen die Kraft im Beton bei voller Verdübelung: η = N / N_f'],
-      ['η_min', 'positives Moment und ein doppelsymmetrisches Profil: (29) mit L_e, dem Abstand der Momentennullpunkte; sonst 1 – negativ ist ein Moment, das die Seite des Betons zieht'],
-      ['teilweise', 'unter der vollen Verdübelung trägt der Beton nur N · P_Rd: Beton und Stahl je mit ihrer Nulllinie (6.1.1.6)'],
+      [t('voll'), t('Stahl und Beton tragen zusammen, ohne Schlupf (5.1.2.1); ob Dübel dafür reichen, prüft das Werkzeug dann nicht')],
+      ['P_Rd', t('je Kopfbolzendübel der kleinere aus Betonstauchung (30) und Versagen des Dübels (31), mit γ_v = 1.25')],
+      ['N', t('je Lastfall: die Dübel zwischen seinem Schnitt und dem nächsten Momentennullpunkt')],
+      ['η', t('N · P_Rd gegen die Kraft im Beton bei voller Verdübelung: η = N / N_f')],
+      ['η_min', t('positives Moment und ein doppelsymmetrisches Profil: (29) mit L_e, dem Abstand der Momentennullpunkte; sonst 1 – negativ ist ein Moment, das die Seite des Betons zieht')],
+      [t('teilweise'), t('unter der vollen Verdübelung trägt der Beton nur N · P_Rd: Beton und Stahl je mit ihrer Nulllinie (6.1.1.6)')],
     ],
     formel: 'P_Rd = min(0.29 · d² · √(f_ck · E_cm); 0.8 · f_u · π · d²/4) / γ_v',
   },
   feuchteklasse: {
     zeilen: [
-      ['Klasse', 'wie feucht das Holz im Bauwerk im Mittel ist – SIA 265, Tabelle 3'],
-      ['η_w', 'mindert jeden Bemessungswert des Holzes: 1.0, 0.8, 0.6 – Tabelle 4'],
-      ['Analysen', 'die Spannung-Dehnung-Analysen rechnen ohne η_w'],
+      [t('Klasse'), t('wie feucht das Holz im Bauwerk im Mittel ist – SIA 265, Tabelle 3')],
+      ['η_w', t('mindert jeden Bemessungswert des Holzes: 1.0, 0.8, 0.6 – Tabelle 4')],
+      [t('Analysen'), t('die Spannung-Dehnung-Analysen rechnen ohne η_w')],
     ],
   },
   duktilitaet: {
     zeilen: [
-      ['Weg', 'reine Biegung (N = 0) je Richtung: Zug unten, oben, links, rechts'],
-      ['x, d', 'senkrecht zur Nulllinie, ab dem gedrücktesten Betonpunkt; d bis zum Schwerpunkt der gezogenen Stäbe'],
-      ['einachsig', 'nur Zug unten und oben'],
+      [t('Weg'), t('reine Biegung (N = 0) je Richtung: Zug unten, oben, links, rechts')],
+      ['x, d', t('senkrecht zur Nulllinie, ab dem gedrücktesten Betonpunkt; d bis zum Schwerpunkt der gezogenen Stäbe')],
+      [t('einachsig'), t('nur Zug unten und oben')],
     ],
     formel: 'x/d ≤ k·435/f_yd',
   },
   sproede: {
     zeilen: [
-      ['Biegung', 'M_Rd bei N = 0 je Richtung gegen das Rissmoment des Bruttoquerschnitts'],
-      ['Werte', 'M_Rd nach Werkstoffwahl, M_Riss mit f_ct,eff = k_t·f_ctm'],
-      ['Zug', 'der ganze Querschnitt reisst: Σ A_c·k_t·f_ctm, t = kleinere Abmessung; '
-        + 'gegen alle Stäbe mit f_yd, ohne Begrenzung auf 500 mm'],
+      [t('Biegung'), t('M_Rd bei N = 0 je Richtung gegen das Rissmoment des Bruttoquerschnitts')],
+      [t('Werte'), t('M_Rd nach Werkstoffwahl, M_Riss mit f_ct,eff = k_t·f_ctm')],
+      [t('Zug'), t('der ganze Querschnitt reisst: Σ A_c·k_t·f_ctm, t = kleinere Abmessung; '
+        + 'gegen alle Stäbe mit f_yd, ohne Begrenzung auf 500 mm')],
     ],
     formel: 'M_Rd(N = 0) ≥ M_Riss = f_ct,eff · W    Σ A_s·f_yd ≥ N_Riss',
   },
   knicken: {
     zeilen: [
-      ['Richtung', 'je Fall zur gewählten Zugseite'],
-      ['d', 'vom gedrückten Rand bis zum entferntesten Stab in Zugrichtung'],
+      [t('Richtung'), t('je Fall zur gewählten Zugseite')],
+      ['d', t('vom gedrückten Rand bis zum entferntesten Stab in Zugrichtung')],
     ],
   },
   zwang: {
     zeilen: [
-      ['Normalkraft', 'der ganze Querschnitt reisst: Σ A_c·k_t·f_ctm, t = kleinere Abmessung; gegen alle Stäbe'],
-      ['500 mm', 'nur massige Bauteile: Beton bis 250 mm vom Rand, k_t für 500 mm (SIA 262:2025, 4.4.2.3.7)'],
-      ['Biegung', 'je Richtung M_Riss wie beim spröden Versagen, gegen das Moment, bei dem der erste gezogene Stab σ_s,adm erreicht – gerissen, präzise, eigenes φ'],
-      ['σ_s,adm', 'je Stab nach Tab. 17 mit seinem ⌀; verschmiert: fiktiver ⌀ bei 150 mm Teilung'],
+      [t('Normalkraft'), t('der ganze Querschnitt reisst: Σ A_c·k_t·f_ctm, t = kleinere Abmessung; gegen alle Stäbe')],
+      ['500 mm', t('nur massige Bauteile: Beton bis 250 mm vom Rand, k_t für 500 mm (SIA 262:2025, 4.4.2.3.7)')],
+      [t('Biegung'), t('je Richtung M_Riss wie beim spröden Versagen, gegen das Moment, bei dem der erste gezogene Stab σ_s,adm erreicht – gerissen, präzise, eigenes φ')],
+      ['σ_s,adm', t('je Stab nach Tab. 17 mit seinem ⌀; verschmiert: fiktiver ⌀ bei 150 mm Teilung')],
     ],
     formel: 'Σ A_s·σ_s,adm ≥ N_Riss    M_s,adm ≥ M_Riss',
   },
   quasistaendig: {
     zeilen: [
-      ['Weg', 'Ebene am gerissenen Querschnitt; schief dreht die Nulllinie, bis N, M_y und M_z stimmen'],
-      ['Grenze', 'je gezogenem Stab aus der Rissbreite, mit seinem ⌀; massgebend der kleinste Erfüllungsgrad'],
+      [t('Weg'), t('Ebene am gerissenen Querschnitt; schief dreht die Nulllinie, bis N, M_y und M_z stimmen')],
+      [t('Grenze'), t('je gezogenem Stab aus der Rissbreite, mit seinem ⌀; massgebend der kleinste Erfüllungsgrad')],
     ],
   },
   haeufig: {
     zeilen: [
-      ['Weg', 'Ebene am gerissenen Querschnitt, wie quasi-ständig'],
+      [t('Weg'), t('Ebene am gerissenen Querschnitt, wie quasi-ständig')],
     ],
   },
   schubwaende: {
     zeilen: [
-      ['Wand', 'eine Linie über dem Querschnitt, Länge = Hebelarm'],
-      ['α', 'ganzgradig zwischen α_min und α_max; bei Normalzug α_min mindestens 40°'],
-      ['Längszug', 'ΔN = |V|·cot α je Wand, in der Wandmitte; geht in M-N ein'],
+      [t('Wand'), t('eine Linie über dem Querschnitt, Länge = Hebelarm')],
+      ['α', t('ganzgradig zwischen α_min und α_max; bei Normalzug α_min mindestens 40°')],
+      [t('Längszug'), t('ΔN = |V|·cot α je Wand, in der Wandmitte; geht in M-N ein')],
     ],
     formel: 'V_Rd = min(A_sw/s·l·f_yd·cot α ; b_w·l·k_c·f_cd·sin α·cos α)',
   },
@@ -201,15 +201,15 @@ function fallspalten(klasse, analyse, faelle, decke) {
 }
 
 /** Was im Verbund unter den Werten je Material steht: der Beton rechnet immer gleich. */
-const VERBUND_RECHNET = 'Im Verbund rechnet der Querschnitt plastisch: der Beton mit 0.85 · f_cd '
+const VERBUND_RECHNET = t('Im Verbund rechnet der Querschnitt plastisch: der Beton mit 0.85 · f_cd '
   + 'über die ganze Druckzone und ohne Zug, Baustahl und Betonstahl mit ihrer Fliessgrenze '
-  + '(SIA 264, 5.1.2.1). Eine Rechenart des Betons gibt es darum hier nicht.';
+  + '(SIA 264, 5.1.2.1). Eine Rechenart des Betons gibt es darum hier nicht.');
 
 /** Dasselbe in einer Blechverbunddecke -- mit dem Blech. */
-const BLECH_RECHNET = 'Die Blechverbunddecke rechnet plastisch wie der Verbundträger: der Beton '
+const BLECH_RECHNET = t('Die Blechverbunddecke rechnet plastisch wie der Verbundträger: der Beton '
   + 'mit 0.85 · f_cd über die ganze Druckzone und ohne Zug, Betonstahl und Blech mit ihrer '
   + 'Fliessgrenze – das Blech nur gezogen und bei negativem Moment gar nicht (SIA 264, 5.4.3.2). '
-  + 'Eine Rechenart des Betons gibt es darum hier nicht.';
+  + 'Eine Rechenart des Betons gibt es darum hier nicht.');
 
 /** Ob mit Kopfbolzendübeln gerechnet wird -- sonst gilt die Verdübelung als voll. */
 function mitDuebeln(analyse) {
@@ -230,13 +230,13 @@ function duebelzeile(fall, aendern) {
     beiAenderung: (v) => aendern((x) => { x[feld] = v; }),
   });
   return el('div.qa-duebelzeile', {}, [
-    el('span.postenname', { text: 'Dübel bis zum Momentennullpunkt' }),
-    zahl('duebelzahl', 'Kopfbolzendübel zwischen diesem Schnitt und dem nächsten '
-      + 'Momentennullpunkt – N in (29)'),
+    el('span.postenname', { text: t('Dübel bis zum Momentennullpunkt') }),
+    zahl('duebelzahl', t('Kopfbolzendübel zwischen diesem Schnitt und dem nächsten '
+      + 'Momentennullpunkt – N in (29)')),
     el('span'),
-    el('span.postenname', {}, ['Abstand der Momentennullpunkte ', span('L_e')]),
-    zahl('L_e', 'Abstand der Momentennullpunkte – im positiven Moment bestimmt er den kleinsten '
-      + 'Verdübelungsgrad (29)'),
+    el('span.postenname', {}, [`${t('Abstand der Momentennullpunkte')} `, span('L_e')]),
+    zahl('L_e', t('Abstand der Momentennullpunkte – im positiven Moment bestimmt er den kleinsten '
+      + 'Verdübelungsgrad (29)')),
     el('span.einheit', { text: feldangabe('qalastfall', 'L_e').einheit }),
   ]);
 }
@@ -248,7 +248,7 @@ function duebelzeile(fall, aendern) {
 function querschnittGruppe(analyse) {
   const aendern = (veraenderer) => eintragAendern(analyse.kennung, veraenderer);
   return panel({
-    schluessel: 'analyse/Querschnitt', titel: 'Querschnitt', zusatz: 'y nach rechts, z nach oben, mm',
+    schluessel: 'analyse/Querschnitt', titel: t('Querschnitt'), zusatz: t('y nach rechts, z nach oben, mm'),
     breit: true,
   }, [
     bezeichnung(analyse, aendern),
@@ -274,7 +274,7 @@ function querschnittGruppe(analyse) {
  */
 function rechenwahl(analyse, plastisch) {
   return el('div.rechenwahl', {}, [
-    el('span.rechenwahl-titel', { text: 'Rechenwahl' }),
+    el('span.rechenwahl-titel', { text: t('Rechenwahl') }),
     werkstoffzeilen(analyse, (veraenderer) => eintragAendern(analyse.kennung, veraenderer), {
       ...werkstoffeVon(analyse.kennung), klasse: 'querschnittsanalyse', mitRechenart: !plastisch,
     }),
@@ -289,13 +289,13 @@ function rechenwahl(analyse, plastisch) {
 function schubwandAngaben(analyse) {
   const aendern = (veraenderer) => eintragAendern(analyse.kennung, veraenderer);
   return el('div.unterkapitel', {}, [
-    el('div.unterkapitel-kopf', {}, [el('span', { text: 'Querkraft und Torsion: Fachwerk je Wand' }),
+    el('div.unterkapitel-kopf', {}, [el('span', { text: t('Querkraft und Torsion: Fachwerk je Wand') }),
       erklaerung(HILFE.schubwaende.zeilen, HILFE.schubwaende.formel)]),
     el('div.neigungszeile', {}, [
-      el('span.postenname', { text: 'Neigung' }),
+      el('span.postenname', { text: t('Neigung') }),
       ...[['alpha_min', String.raw`\alpha_{min}`,
-        'Kleinste Neigung der Druckdiagonalen, ganze °; bei Normalzug mindestens 40°'],
-      ['alpha_max', String.raw`\alpha_{max}`, 'Grösste Neigung der Druckdiagonalen, ganze °'],
+        t('Kleinste Neigung der Druckdiagonalen, ganze °; bei Normalzug mindestens 40°')],
+      ['alpha_max', String.raw`\alpha_{max}`, t('Grösste Neigung der Druckdiagonalen, ganze °')],
       ].flatMap(([schluessel, symbol, titel]) => {
         const angabe = feldangabe('querschnittsanalyse', schluessel);
         return [
@@ -308,15 +308,15 @@ function schubwandAngaben(analyse) {
         ];
       }),
     ]),
-    feld(['Druckdiagonale ', span('k_c')], zahlfeld({
+    feld([`${t('Druckdiagonale')} `, span('k_c')], zahlfeld({
       wert: analyse.k_c, schritt: 0.05, angabe: feldangabe('querschnittsanalyse', 'k_c'),
-      titel: 'Abminderung f_cd in der Druckdiagonalen',
+      titel: t('Abminderung f_cd in der Druckdiagonalen'),
       beiAenderung: (v) => aendern((a) => { a.k_c = v; }),
-    }), '', 'Abminderung f_cd in der Druckdiagonalen'),
+    }), '', t('Abminderung f_cd in der Druckdiagonalen')),
     el('div.duktilitaetszeile.ist-breit', {}, [
       hakenSchalter(!!analyse.laengszugkraft,
-        (wert) => aendern((a) => { a.laengszugkraft = wert; }), 'Längszugkraft'),
-      el('span.postenname', { text: 'Längszugkraft aus Querkraft und Torsion berücksichtigen' }),
+        (wert) => aendern((a) => { a.laengszugkraft = wert; }), t('Längszugkraft')),
+      el('span.postenname', { text: t('Längszugkraft aus Querkraft und Torsion berücksichtigen') }),
       el('span'),
     ]),
   ]);
@@ -347,14 +347,14 @@ function lastfallAngaben(analyse, art) {
     ...(faelle.length
       ? faelle.map((_, i) => lastfallZeile(analyse, i, art))
       : [el('div.leer', { text: t('Ohne Lastfall kein Nachweis.') })]),
-    anfuegenKnopf('Lastfall', (name) => aendern((a) => a.lastfaelle.push(
+    anfuegenKnopf(t('Lastfall'), (name) => aendern((a) => a.lastfaelle.push(
       ausVorlage('qalastfall', { name: name(a.lastfaelle) })))),
   ];
 }
 
 /** In welchen Richtungen Duktilität, sprödes Versagen und Zwängung auf Biegung geführt werden. */
 function richtungstext(analyse) {
-  return analyse.einachsig ? 'Zug unten und oben' : 'Zug unten, oben, links, rechts';
+  return analyse.einachsig ? t('Zug unten und oben') : t('Zug unten, oben, links, rechts');
 }
 
 /**
@@ -373,7 +373,7 @@ function lastfallZeile(analyse, index, art) {
   const fall = analyse.lastfaelle[index];
   const aendern = (veraenderer) => eintragAendern(analyse.kennung, (a) => veraenderer(a.lastfaelle[index]));
   return fallzeile({
-    fall, aendern, was: 'Lastfall', nameTitel: 'Bezeichnung des Lastfalls',
+    fall, aendern, was: t('Lastfall'), nameTitel: t('Bezeichnung des Lastfalls'),
     unten: (art.dauer && [dauerSchalter(fall, aendern)])
       || (art.duebel && mitDuebeln(analyse) && [duebelzeile(fall, aendern)]) || null,
     zahlen: fallspalten('qalastfall', analyse, analyse.lastfaelle, art.decke).map((s) => zahlfeld({
@@ -383,7 +383,7 @@ function lastfallZeile(analyse, index, art) {
       beiAenderung: (v) => aendern((x) => { x[s.feld] = v; }),
     })),
     schmal: 3,
-    entfernenTitel: 'Lastfall entfernen',
+    entfernenTitel: t('Lastfall entfernen'),
     entfernen: () => eintragAendern(analyse.kennung, (a) => {
       a.lastfaelle.splice(index, 1);
     }),
@@ -396,11 +396,12 @@ function lastfallZeile(analyse, index, art) {
  * M_z und V_y, ohne `torsion` auch ohne T.
  */
 function vorzeichenbild(einachsig, { torsion = true } = {}) {
-  const teile = ['N > 0 Zug', 'M_y > 0 Zug unten', ...(einachsig ? [] : ['M_z > 0 Zug links', 'V_y nach rechts']),
-    'V_z nach oben', ...(torsion ? ['T im Gegenuhrzeigersinn'] : [])];
+  const teile = [t('N > 0 Zug'), t('M_y > 0 Zug unten'),
+    ...(einachsig ? [] : [t('M_z > 0 Zug links'), t('V_y nach rechts')]),
+    t('V_z nach oben'), ...(torsion ? [t('T im Gegenuhrzeigersinn')] : [])];
   const bild = svgEl('svg', {
     viewBox: '0 0 168 120', width: 168, height: 120, class: 'vorzeichenbild',
-    role: 'img', 'aria-label': `Vorzeichen: ${teile.join(', ')}`,
+    role: 'img', 'aria-label': t('Vorzeichen: {teile}', { teile: teile.join(', ') }),
   });
   const text = (x, y, inhalt, klasse = '', anker = 'middle') => {
     const knoten = svgEl('text', { x, y, 'text-anchor': anker, class: klasse });
@@ -427,10 +428,10 @@ function vorzeichenbild(einachsig, { torsion = true } = {}) {
 
   // Gezogene Kanten bei positivem Moment.
   bild.append(svgEl('line', { x1: l, y1: u, x2: r, y2: u, class: 'vz-zug' }));
-  bild.append(text(sx, u + 15, 'Zug: M_y > 0', 'vz-zugtext'));
+  bild.append(text(sx, u + 15, t('Zug: M_y > 0'), 'vz-zugtext'));
   if (!einachsig) {
     bild.append(svgEl('line', { x1: l, y1: o, x2: l, y2: u, class: 'vz-zug' }));
-    const zugtext = text(l - 8, sy, 'Zug: M_z > 0', 'vz-zugtext');
+    const zugtext = text(l - 8, sy, t('Zug: M_z > 0'), 'vz-zugtext');
     zugtext.setAttribute('transform', `rotate(-90 ${l - 8} ${sy})`);
     bild.append(zugtext);
   }
@@ -443,7 +444,7 @@ function vorzeichenbild(einachsig, { torsion = true } = {}) {
 
   bild.append(svgEl('circle', { cx: sx, cy: sy, r: 2.2, class: 'vz-schwerpunkt' }));
   if (torsion) bild.append(...drehsinn(sx, sy, text));
-  return el('div.vorzeichen', { title: 'N > 0: Zug. Bezugspunkt: Schwerpunkt S' }, [bild]);
+  return el('div.vorzeichen', { title: t('N > 0: Zug. Bezugspunkt: Schwerpunkt S') }, [bild]);
 }
 
 /** Der Drehsinn von T im Bild der Vorzeichen -- ein Bogen um S mit Spitze am Ende, und sein Name. */
@@ -477,9 +478,9 @@ function drehsinn(sx, sy, text) {
 function tragsicherheit(art) {
   return {
     schluessel: 'tragsicherheit',
-    name: 'Trag\u00adsicherheit', titel: 'Tragsicherheitsnachweise',
+    name: t('Trag\u00adsicherheit'), titel: t('Tragsicherheitsnachweise'),
     breit: 6,
-    bezug: () => 'N, V in kN · M, T in kNm',
+    bezug: () => t('N, V in kN · M, T in kNm'),
     hilfe: art.hilfe,
     inhalt: (analyse) => [...lastfallAngaben(analyse, art),
       art.schubwaende ? schubwandAngaben(analyse) : null],
@@ -535,14 +536,14 @@ function feuchteVon(analyse) {
  */
 const FEUCHTEKLASSE = {
   schluessel: 'feuchteklasse',
-  name: 'Feuchte\u00adklasse', titel: 'Feuchteklasse nach SIA 265',
+  name: t('Feuchte\u00adklasse'), titel: t('Feuchteklasse nach SIA 265'),
   hilfe: HILFE.feuchteklasse,
   inhalt: (analyse) => [
-    wahlBlock('Feuchteklasse', wahlSchalter({
+    wahlBlock(t('Feuchteklasse'), wahlSchalter({
       werte: katalog('querschnittsanalyse', 'feuchteklassen'),
       gewaehlt: feuchteklasse(analyse),
       setzen: (wert) => eintragAendern(analyse.kennung, (a) => { a.feuchteklasse = wert; }),
-      titel: 'Wie feucht das Holz im Bauwerk im Mittel ist',
+      titel: t('Wie feucht das Holz im Bauwerk im Mittel ist'),
     })),
     el('p.qa-erlaeuterung', { text: feuchteVon(analyse).titel }),
   ],
@@ -556,10 +557,10 @@ function verduebelungVon(analyse) {
 
 /** Die Masse und der Stahl eines Kopfbolzendübels: Feld, Beschriftung, Titel. */
 const DUEBELFELDER = [
-  ['duebel_d', ['Durchmesser ', span('d')], 1, 'Durchmesser des Schafts'],
-  ['duebel_h', ['Länge ', span('h_D')], 5, 'Länge des Dübels, aufgeschweisst, mit dem Kopf'],
-  ['duebel_f_u', ['Zugfestigkeit ', span('f_u')], 10,
-    'Zugfestigkeit des Dübelstahls – Vorgabe nach SIA 263, Tabelle 3'],
+  ['duebel_d', [`${t('Durchmesser')} `, span('d')], 1, t('Durchmesser des Schafts')],
+  ['duebel_h', [`${t('Länge')} `, span('h_D')], 5, t('Länge des Dübels, aufgeschweisst, mit dem Kopf')],
+  ['duebel_f_u', [`${t('Zugfestigkeit')} `, span('f_u')], 10,
+    t('Zugfestigkeit des Dübelstahls – Vorgabe nach SIA 263, Tabelle 3')],
 ];
 
 /**
@@ -570,7 +571,7 @@ const DUEBELFELDER = [
 function duebelAngaben(analyse) {
   const aendern = (veraenderer) => eintragAendern(analyse.kennung, veraenderer);
   return el('div.unterkapitel', {}, [
-    el('div.unterkapitel-kopf', {}, [el('span', { text: 'Kopfbolzendübel' })]),
+    el('div.unterkapitel-kopf', {}, [el('span', { text: t('Kopfbolzendübel') })]),
     ...DUEBELFELDER.map(([schluessel, beschriftung, schritt, titel]) => {
       const angabe = feldangabe('querschnittsanalyse', schluessel);
       return feld(beschriftung, zahlfeld({
@@ -579,8 +580,8 @@ function duebelAngaben(analyse) {
       }), angabe.einheit, titel);
     }),
     el('p.qa-erlaeuterung', {
-      text: 'Wie viele Dübel bis zum Momentennullpunkt sitzen und wie weit die '
-        + 'Momentennullpunkte auseinander liegen, steht je Lastfall in der Tragsicherheit.',
+      text: t('Wie viele Dübel bis zum Momentennullpunkt sitzen und wie weit die '
+        + 'Momentennullpunkte auseinander liegen, steht je Lastfall in der Tragsicherheit.'),
     }),
   ]);
 }
@@ -592,21 +593,21 @@ function duebelAngaben(analyse) {
  */
 const VERDUEBELUNG = {
   schluessel: 'verduebelung',
-  name: 'Ver\u00addübelung', titel: 'Verdübelung nach SIA 264',
+  name: t('Ver\u00addübelung'), titel: t('Verdübelung nach SIA 264'),
   hilfe: HILFE.verduebelung,
   inhalt: (analyse) => [
-    wahlBlock('Verdübelung', wahlSchalter({
+    wahlBlock(t('Verdübelung'), wahlSchalter({
       werte: katalog('querschnittsanalyse', 'verduebelungen'),
       gewaehlt: analyse.verduebelung,
       setzen: (wert) => eintragAendern(analyse.kennung, (a) => { a.verduebelung = wert; }),
-      titel: 'Stahl und Beton voll verdübelt angenommen oder mit Kopfbolzendübeln gerechnet',
+      titel: t('Stahl und Beton voll verdübelt angenommen oder mit Kopfbolzendübeln gerechnet'),
     })),
     el('p.qa-erlaeuterung', { text: verduebelungVon(analyse).titel }),
     mitDuebeln(analyse) ? duebelAngaben(analyse) : null,
   ],
   stand: (a) => ({
     an: true,
-    text: mitDuebeln(a) ? `Kopfbolzen ⌀${a.duebel_d} × ${a.duebel_h} mm`
+    text: mitDuebeln(a) ? t('Kopfbolzen ⌀{d} × {h} mm', { d: a.duebel_d, h: a.duebel_h })
       : verduebelungVon(a).beschriftung,
   }),
 };
@@ -642,30 +643,30 @@ const ORT = {
   vorlage: 'qaspannungsfall',
   // Welche Materialien es sind, zählt der Kern mit der Zeichnung.
   werkstoffe: (a) => werkstoffeVon(a.kennung),
-  richtung: (k, setzen) => mitKopf('Zug', zugseitenWahl(
-    k.richtung, setzen, 'Zugseite: die Seite, die ein positives Moment zieht')),
+  richtung: (k, setzen) => mitKopf(t('Zug'), zugseitenWahl(
+    k.richtung, setzen, t('Zugseite: die Seite, die ein positives Moment zieht'))),
   raender: (k) => zugseite(k.richtung).raender,
-  bezug: () => 'N in kN · M in kNm',
+  bezug: () => t('N in kN · M in kNm'),
   hilfe: HILFE,
   // Nachgewiesen wird in jeder Richtung: vor einem Schalter steht keine
   // Tragrichtung, dahinter steht, in welchen Richtungen -- die Zwängung auf
   // Normalkraft gilt dem ganzen Querschnitt.
   marke: () => null,
   hinweis: (a, feld) => (['zwaengung', 'sproede_zug'].includes(feld)
-    ? 'ganzer Querschnitt' : richtungstext(a)),
+    ? t('ganzer Querschnitt') : richtungstext(a)),
   // Duktilität und sprödes Versagen unter Biegung rechnen am Querschnitt der
   // Tragsicherheit, das spröde Versagen unter Zug mit f_yd.
   rechenwerte: {
-    duktilitaet: 'Gerechnet mit den Rechenwerten der Tragsicherheit.',
-    sproede: 'Unter Biegung mit den Rechenwerten der Tragsicherheit, unter Zug mit f_yd.',
+    duktilitaet: t('Gerechnet mit den Rechenwerten der Tragsicherheit.'),
+    sproede: t('Unter Biegung mit den Rechenwerten der Tragsicherheit, unter Zug mit f_yd.'),
   },
   // Das Knicken je Fall zu seiner Zugseite -- sie steht neben dem Namen.
   // Die Spalten nennt der Kern (`QAKnickEintrag.VORGABEN`).
   knick: {
     vorlage: 'qaknick',
     richtung: (k, setzen) => zugseitenWahl(
-      k.richtung, setzen, 'Zugseite: die Seite, zu der sich der Stab biegt'),
-    leer: 'Kein Knicknachweis.',
+      k.richtung, setzen, t('Zugseite: die Seite, zu der sich der Stab biegt')),
+    leer: t('Kein Knicknachweis.'),
     // Gerechnet wird mit jeder Lage -- es fehlt keine Richtung.
     fehlt: () => '',
   },
@@ -681,7 +682,10 @@ const ORT = {
     // Nur der Stahlbeton weist Stahlspannungen nach -- eine Decke ist er nie.
     spalten: (a, faelle) => fallspalten('qagebrauchsfall', a, faelle, false).map((s) => ({
       feld: s.feld, kopf: [s.zeichen, feldangabe('qagebrauchsfall', s.feld).einheit], schritt: s.schritt,
-      titel: (wort) => `${spaltentitel('qagebrauchsfall', s)}, unter ${wort}er Einwirkung`,
+      // `wort` ist der Schlüssel «häufig» oder «quasi-ständig» (nachweise.js): je ein ganzer Satz.
+      titel: (wort) => (wort === 'häufig'
+        ? t('{titel}, unter häufiger Einwirkung', { titel: spaltentitel('qagebrauchsfall', s) })
+        : t('{titel}, unter quasi-ständiger Einwirkung', { titel: spaltentitel('qagebrauchsfall', s) })),
     })),
   },
 };
@@ -734,11 +738,11 @@ function kapitel(analyse) {
   const mitSystem = (kacheln) => kacheln.flatMap((k) => (k.schluessel === TRAGSICHERHEIT.schluessel
     ? [k, AUS_SYSTEM] : [k]));
   return [
-    gruppe('Nachweise', ohneNachweiseVon(analyse.kennung),
+    gruppe(t('Nachweise'), ohneNachweiseVon(analyse.kennung),
       () => mitSystem(nachweiseDer(bauweiseVon(analyse.kennung)))),
-    gruppe('Spannung-Dehnung-Analysen', ohneAnalysenVon(analyse.kennung),
+    gruppe(t('Spannung-Dehnung-Analysen'), ohneAnalysenVon(analyse.kennung),
       () => analysenKapitel(ORT)),
-    gruppe('Schnitte', '', () => [SCHUBFLUSS]),
+    gruppe(t('Schnitte'), '', () => [SCHUBFLUSS]),
   ];
 }
 
@@ -747,7 +751,7 @@ export function analyseEditor(analyse) {
   return [
     querschnittGruppe(analyse),
     kapitelPanel(analyse, kapitel(analyse),
-      { schluessel: 'analyse/Kapitel', titel: 'Nachweise und Analysen' }),
+      { schluessel: 'analyse/Kapitel', titel: t('Nachweise und Analysen') }),
   ];
 }
 

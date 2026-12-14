@@ -38,17 +38,18 @@ import {
 } from './cad_ansicht.js';
 import { mitTitel } from './cad_app.js';
 import { el, svgEl, wegDurch } from './dom.js';
+import { t } from './sprache.js';
 
 /** So lang ist ein Lastpfeil im Bild, in px -- gleich, wie gross die Kraft ist. */
 const PFEIL = 38;
 
 /** Wie ein Lager hält, in Worten -- für den Titel beim Darüberfahren. */
-const HAELT = { xy: 'fest in x und y', x: 'fest nur in x', y: 'fest nur in y' };
+const HAELT = { xy: t('fest in x und y'), x: t('fest nur in x'), y: t('fest nur in y') };
 
 function text(p, inhalt, klasse) {
-  const t = svgEl('text', { x: p[0].toFixed(1), y: p[1].toFixed(1), class: klasse });
-  t.textContent = inhalt;
-  return t;
+  const schrift = svgEl('text', { x: p[0].toFixed(1), y: p[1].toFixed(1), class: klasse });
+  schrift.textContent = inhalt;
+  return schrift;
 }
 
 /** Der Betrag einer Last in kN, aus ihren beiden Teilen. */
@@ -168,10 +169,13 @@ function fachwerkLinien(v, fachwerk) {
     const [a, b] = [bild(s.von), bild(s.bis)];
     const dicke = STAB[0] + (STAB[1] - STAB[0]) * (groesste > 0 ? Math.abs(s.N) / groesste : 0);
     const zug = s.N > 0;
+    const werte = { nr: i + 1, kraft: kraftText(s.N), l: zahlText(s.l, 2) };
+    const titel = zug ? t('Stab {nr}: Zug, N = {kraft} kN, l = {l} m', werte)
+      : t('Stab {nr}: Druck, N = {kraft} kN, l = {l} m', werte);
     g.append(mitTitel(svgEl('line', {
       x1: a[0].toFixed(1), y1: a[1].toFixed(1), x2: b[0].toFixed(1), y2: b[1].toFixed(1),
       class: zug ? 'fw-stab ist-zug' : 'fw-stab ist-druck', 'stroke-width': dicke.toFixed(2),
-    }), [`Stab ${i + 1}: ${zug ? 'Zug' : 'Druck'}, N = ${kraftText(s.N)} kN, l = ${zahlText(s.l, 2)} m`]));
+    }), [titel]));
     enden.add(s.von).add(s.bis);
     return { a, b, N: s.N };
   });
@@ -226,13 +230,14 @@ export function fachwerkLegende(fachwerk, form, ohneKraft = false) {
     const g = svgEl('g', { class: 'fw-form' });
     g.append(svgEl('rect', { x: 1, y: 0, width: 24, height: 8 }));
     svg.append(g);
-    return el('span.dk-legende-eintrag', {}, [svg, 'die Form: je dunkler, desto voller']);
+    return el('span.dk-legende-eintrag', {}, [svg, t('die Form: je dunkler, desto voller')]);
   };
   return el('div.dk-legende', {}, [
-    ...(fachwerk ? [probe('fw-stab ist-zug', 'Zug'), probe('fw-stab ist-druck', 'Druck'),
-      el('span.dk-legende-eintrag', { text: 'je dicker, desto grösser die Kraft' }),
+    ...(fachwerk ? [probe('fw-stab ist-zug', t('Zug')), probe('fw-stab ist-druck', t('Druck')),
+      el('span.dk-legende-eintrag', { text: t('je dicker, desto grösser die Kraft') }),
       el('span.dk-legende-eintrag', {
-        text: `am Stab N in kN, Druck negativ${ohneKraft ? ' – wo der Platz fehlt, beim Darüberfahren' : ''}`,
+        text: ohneKraft ? t('am Stab N in kN, Druck negativ – wo der Platz fehlt, beim Darüberfahren')
+          : t('am Stab N in kN, Druck negativ'),
       })] : []),
     form ? formProbe() : null,
   ].filter(Boolean));
@@ -257,13 +262,16 @@ export function scheibe(v, modell, {
   const flaechen = svgEl('g');
   const umrisse = svgEl('g');
   const namen = svgEl('g', { class: 'dk-namen' });
-  for (const [liste, grund, was] of [['scheiben', 'fw-scheibe', 'Scheibe'], ['loecher', 'fw-loch', 'Loch']]) {
+  for (const [liste, grund, was] of [
+    ['scheiben', 'fw-scheibe', (kennung) => t('Scheibe {kennung}', { kennung })],
+    ['loecher', 'fw-loch', (kennung) => t('Loch {kennung}', { kennung })],
+  ]) {
     for (const s of modell[liste] || []) {
       const punkte = orte(s.knoten);
       if (!punkte || punkte.length < 3) continue;
       flaechen.append(svgEl('path', { d: pfad(v, punkte), class: `${grund}-flaeche` }));
       umrisse.append(mitTitel(svgEl('path', { d: pfad(v, punkte), class: klasse(grund, s.kennung) }),
-        [`${was} ${s.kennung}`, ...texte(s.kennung)]));
+        [was(s.kennung), ...texte(s.kennung)]));
       const oben = punkte.reduce((a, b) => (nachBild(v, b)[1] < nachBild(v, a)[1] ? b : a));
       const [x, y] = nachBild(v, oben);
       namen.append(text([x + 4, y + 11], s.kennung, 'dk-name ist-klein'));
@@ -276,7 +284,7 @@ export function scheibe(v, modell, {
     const [x, y] = nachBild(v, ort);
     const gruppe = svgEl('g', { class: klasse('fw-lagergruppe', a.kennung) });
     gruppe.append(lagerzeichen(x, y, a.halt));
-    lager.append(mitTitel(gruppe, [`Lager ${a.kennung}: ${HAELT[a.halt] || a.halt}`, ...texte(a.kennung)]));
+    lager.append(mitTitel(gruppe, [t('Lager {kennung}: {wie}', { kennung: a.kennung, wie: HAELT[a.halt] || a.halt }), ...texte(a.kennung)]));
     namen.append(text(a.halt === 'x' ? [x - 26, y - 9] : [x + 13, y + 6], a.kennung, 'dk-name ist-klein'));
   }
   const lasten = svgEl('g');
@@ -286,7 +294,9 @@ export function scheibe(v, modell, {
     const [x, y] = nachBild(v, ort);
     const { d, ende, u } = lastpfeil(x, y, f);
     lasten.append(mitTitel(svgEl('path', { d, class: klasse('fw-last', f.kennung) }),
-      [`Last ${f.kennung}: F_h = ${zahlText(f.F_h, 1)} kN nach rechts, F_v = ${zahlText(f.F_v, 1)} kN nach unten`,
+      [t('Last {kennung}: F_h = {fh} kN nach rechts, F_v = {fv} kN nach unten', {
+        kennung: f.kennung, fh: zahlText(f.F_h, 1), fv: zahlText(f.F_v, 1),
+      }),
         ...texte(f.kennung)]));
     // Der Name hinter dem Ende des Pfeils: neben einem waagrechten, über oder unter einem senkrechten.
     const waagrecht = Math.abs(u[0]) > Math.abs(u[1]);

@@ -24,6 +24,7 @@ import {
 import { karte } from './bausteine.js';
 import { el, svgEl, wegDurch } from './dom.js';
 import { legende, zahl } from './gb_skizze.js';
+import { t } from './sprache.js';
 
 /** So weit, gemessen am grössten Wert, reicht das Bild für die Grenze. */
 const GRENZE_IM_BILD = 2;
@@ -41,8 +42,8 @@ function bisZu(z, w, oben) {
   let stueck = [];
   for (let k = 0; k < z.length; k += 1) {
     if (k > 0 && (w[k - 1] - oben) * (w[k] - oben) < 0) {
-      const t = (oben - w[k - 1]) / (w[k] - w[k - 1]);
-      stueck.push([oben, z[k - 1] + t * (z[k] - z[k - 1])]);
+      const anteil = (oben - w[k - 1]) / (w[k] - w[k - 1]);
+      stueck.push([oben, z[k - 1] + anteil * (z[k] - z[k - 1])]);
       if (w[k] > oben) {
         stuecke.push(stueck);
         stueck = [];
@@ -110,7 +111,7 @@ export function verlaufKarten(d) {
     const bild = el('div.pf-verlaeufe', {}, v.groessen
       .filter((g) => g.werte.some((x) => Math.abs(x) > 1e-9))
       .map((g) => verlaufsbild(v.z, g)));
-    return karte(`Verläufe – ${v.name}`, [bild, legende(d.verlaufslegende || [])],
+    return karte(t('Verläufe – {name}', { name: v.name }), [bild, legende(d.verlaufslegende || [])],
       { bild, klasse: 'ist-breit' });
   });
 }

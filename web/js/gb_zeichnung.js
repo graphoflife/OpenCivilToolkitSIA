@@ -19,6 +19,7 @@ import { auswahl, el, svgEl, wegDurch } from './dom.js';
 import {
   BREITE, bogen, legende, linie, mass, pfeil, schraffur, text, textzeile, wasserzeichen, zahl,
 } from './gb_skizze.js';
+import { t } from './sprache.js';
 import { aendern, ansichtVon, eintragVon, zustand } from './zustand.js';
 
 const RAND = 36;
@@ -56,15 +57,15 @@ function imBoden(umriss, tanB) {
  */
 function situationsbild(g, s, fall) {
   const b = Math.max(g.b, 1e-3);
-  const { t, t1 } = g;
+  const { t: sohltiefe, t1 } = g;
   const tanA = Math.tan(g.alpha * GRAD);
   const tanB = Math.tan(g.beta * GRAD);
   // Modell in m: X nach rechts, Y nach oben, null am Terrain an der linken
   // Kante des Fundaments -- dort, wo in Bild 9.2.15 t gemessen wird.
-  const sohleL = [0, -t];
-  const sohleR = [b, -t - b * tanA];
+  const sohleL = [0, -sohltiefe];
+  const sohleR = [b, -sohltiefe - b * tanA];
   const kopf = Math.max(0.3 * b, 0.25);
-  const umriss = (s?.umriss || []).map(([x, z]) => [-x, -t - z]);
+  const umriss = (s?.umriss || []).map(([x, z]) => [-x, -sohltiefe - z]);
   const reichweite = s?.L_gl ?? b;
   const tiefe = s?.H_gl ?? 0.7 * b;
   const links = -Math.max(reichweite + 0.25 * b + 0.2, 1.4 * b + 0.4);
@@ -106,7 +107,7 @@ function situationsbild(g, s, fall) {
   const hoehe = Math.round(2 * RAND + (oben - unten) * k);
   const svg = svgEl('svg', {
     viewBox: `0 0 ${BREITE} ${hoehe}`, class: 'gb-bild', role: 'img',
-    'aria-label': `Situation des Grundbruchs ${g.name}`,
+    'aria-label': t('Situation des Grundbruchs {name}', { name: g.name }),
   });
   // Ein zu kurzer Pfeil ist null -- und `append(null)` schriebe «null» ins Bild.
   const zeichne = (...teile) => svg.append(...teile.filter(Boolean));
@@ -124,7 +125,7 @@ function situationsbild(g, s, fall) {
   const gwStart = tanB > 0 ? Math.max(links, gwY / tanB) : links;
   if (gwY <= 0) {
     zeichne(linie([[gwStart, gwY], [rechts, gwY]].map(px), 'gb-wasser'));
-    zeichne(wasserzeichen(px([b + 0.62 * (rechts - b), gwY]), gwTiefer ? 'GW tiefer' : 'GW'));
+    zeichne(wasserzeichen(px([b + 0.62 * (rechts - b), gwY]), gwTiefer ? t('GW tiefer') : t('GW')));
   }
 
   // -- Gleitkörper, gestrichelt, bis er aus dem Gelände tritt --------------
@@ -152,8 +153,8 @@ function situationsbild(g, s, fall) {
     linie([px([b, kopf]), px([b, massB + inM(5)])], 'gb-masshilfe'),
     mass(px([0, massB]), px([b, massB]), ['b = ', zahl(g.b, 2), ' m']),
   );
-  if (t > 0) {
-    zeichne(mass(px([-inM(12), 0]), px([-inM(12), sohleL[1]]), ['t = ', zahl(t, 2), ' m'],
+  if (sohltiefe > 0) {
+    zeichne(mass(px([-inM(12), 0]), px([-inM(12), sohleL[1]]), ['t = ', zahl(sohltiefe, 2), ' m'],
       { seite: 'links' }));
   }
   if (t1 > 0) {
@@ -244,7 +245,7 @@ function situationsbild(g, s, fall) {
  */
 function legendeVon(g, s, fall) {
   const kopf = fall ? fall.legende : textzeile(g.kombinationen.some((k) => k.aktiv !== false)
-    ? 'Noch nicht gerechnet.' : 'Keine Kombination eingeschaltet – ohne Kräfte.');
+    ? t('Noch nicht gerechnet.') : t('Keine Kombination eingeschaltet – ohne Kräfte.'));
   return legende([kopf, ...(s?.legende || [])]);
 }
 
@@ -263,17 +264,17 @@ export function situationKarten(kennung) {
   const fall = faelle.find((f) => f.name === name) || null;
   const wahl = faelle.length > 1 ? auswahl({
     werte: faelle.map((f) => ({
-      wert: f.name, beschriftung: f.name === s.massgebend ? `${f.name} (massgebend)` : f.name,
+      wert: f.name, beschriftung: f.name === s.massgebend ? t('{name} (massgebend)', { name: f.name }) : f.name,
     })),
     gewaehlt: fall?.name,
-    titel: 'Deren Kräfte zeigt das Bild',
+    titel: t('Deren Kräfte zeigt das Bild'),
     beiAenderung: (w) => {
       ansicht.gezeigt = w;
       aendern();
     },
   }) : null;
   const bild = situationsbild(g, s, fall);
-  return [karte('Situation', [
+  return [karte(t('Situation'), [
     el('div.gb-bildhuelle', {}, [bild]),
     legendeVon(g, s, fall),
   ], { bild, zusatz: wahl, klasse: 'ist-breit' })];

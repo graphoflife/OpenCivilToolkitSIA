@@ -31,32 +31,32 @@ import { ausVorlage, eintragAendern, feldangabe, katalog } from './zustand.js';
 const HILFE = {
   fundament: {
     zeilen: [
-      ['B, L', 'die Seiten der Lastfläche'],
-      ['starr', 'gerechnet im Punkt K, 0.13 L und 0.13 B von einer Ecke (Bild 8.15): die '
-        + 'mittlere Setzung'],
-      ['schlaff', 'gerechnet unter der Mitte: die grösste Setzung (Kap. 8.10)'],
+      ['B, L', t('die Seiten der Lastfläche')],
+      [t('starr'), t('gerechnet im Punkt K, 0.13 L und 0.13 B von einer Ecke (Bild 8.15): die '
+        + 'mittlere Setzung')],
+      [t('schlaff'), t('gerechnet unter der Mitte: die grösste Setzung (Kap. 8.10)')],
     ],
   },
   pressung: {
     zeilen: [
-      ['q_W', 'Pressung aus Wiederbelastung: bis zu der Spannung, die der Boden schon '
-        + 'getragen hat – etwa bis zum Gewicht des Aushubs'],
-      ['q_E', 'Pressung aus Erstbelastung: was darüber hinausgeht'],
+      ['q_W', t('Pressung aus Wiederbelastung: bis zu der Spannung, die der Boden schon '
+        + 'getragen hat – etwa bis zum Gewicht des Aushubs')],
+      ['q_E', t('Pressung aus Erstbelastung: was darüber hinausgeht')],
     ],
   },
   nachweis: {
     zeilen: [
-      ['s_zul', 'je Bauwerk festzulegen, eine allgemeine Zahl gibt es nicht (SIA 267:2013, 8.5.4.1; Kap. 8.12)'],
-      ['Δz_max', 'jede Schicht wird in gleich dicke Teilschichten geteilt, höchstens so dick'],
+      ['s_zul', t('je Bauwerk festzulegen, eine allgemeine Zahl gibt es nicht (SIA 267:2013, 8.5.4.1; Kap. 8.12)')],
+      ['Δz_max', t('jede Schicht wird in gleich dicke Teilschichten geteilt, höchstens so dick')],
     ],
     formel: 's ≤ s_zul',
   },
   schichten: {
     zeilen: [
-      ['Folge', 'von der Sohle an nach unten; unter der letzten gilt der Baugrund als '
-        + 'unzusammendrückbar'],
-      ['M_E', 'Modul der Erstbelastung – rechnet mit q_E'],
-      ["M'_E", 'Modul der Wiederbelastung – rechnet mit q_W; grob das 8- bis 10-Fache von M_E (Kap. 5.3)'],
+      [t('Folge'), t('von der Sohle an nach unten; unter der letzten gilt der Baugrund als '
+        + 'unzusammendrückbar')],
+      ['M_E', t('Modul der Erstbelastung – rechnet mit q_E')],
+      ["M'_E", t('Modul der Wiederbelastung – rechnet mit q_W; grob das 8- bis 10-Fache von M_E (Kap. 5.3)')],
     ],
     formel: "Δs = J·q_W·Δz / M'_E + J·q_E·Δz / M_E",
   },
@@ -64,7 +64,7 @@ const HILFE = {
 
 function kopfPanel(s) {
   const aendern = (veraenderer) => eintragAendern(s.kennung, veraenderer);
-  return panel({ schluessel: 'setzung/Situation', titel: 'Setzung' }, [
+  return panel({ schluessel: 'setzung/Situation', titel: t('Setzung') }, [
     el('div.unterkapitel', {}, [bezeichnung(s, aendern), beschreibung(s, aendern)]),
   ]);
 }
@@ -73,13 +73,15 @@ function schichtZeile(s, i) {
   const schicht = s.schichten[i];
   const aendern = (veraenderer) => eintragAendern(s.kennung, (x) => veraenderer(x.schichten[i]));
   return fallzeile({
-    fall: schicht, aendern, nameTitel: 'Bezeichnung der Schicht',
-    vorn: el('span.schicht-nummer', { text: String(i + 1), title: `${i + 1}. Schicht unter der Sohle` }),
+    fall: schicht, aendern, nameTitel: t('Bezeichnung der Schicht'),
+    vorn: el('span.schicht-nummer', {
+      text: String(i + 1), title: t('{nummer}. Schicht unter der Sohle', { nummer: i + 1 }),
+    }),
     zahlen: vorgabefelder('schicht', schicht).map((f) => zahlfeld({
       wert: schicht[f.feld], schritt: f.schritt, angabe: feldangabe('schicht', f.feld),
       titel: vorgabetitel(f), beiAenderung: (v) => aendern((x) => { x[f.feld] = v; }),
     })),
-    entfernenTitel: 'Schicht entfernen',
+    entfernenTitel: t('Schicht entfernen'),
     entfernen: () => eintragAendern(s.kennung, (x) => { x.schichten.splice(i, 1); }),
   });
 }
@@ -87,21 +89,24 @@ function schichtZeile(s, i) {
 /** Die Schichten: je eine Zeile, von der Sohle an nach unten. */
 const SCHICHTEN = {
   schluessel: 'schichten',
-  name: 'Schichten', titel: 'Schichten',
+  name: t('Schichten'), titel: t('Schichten'),
   hilfe: HILFE.schichten,
   inhalt: (s) => [el('div.unterkapitel', {}, [
     // Je Spalte ein Feld der Vorgaben: sein Zeichen und die Einheit des Kerns, «M'_E [MN/m²]».
     s.schichten.length
       ? fallkopf(vorgabefelder('schicht', s.schichten[0])
         .map((f) => [f.zeichen, feldangabe('schicht', f.feld).einheit]))
-      : el('div.leer', { text: 'Ohne Schicht keine Setzung.' }),
+      : el('div.leer', { text: t('Ohne Schicht keine Setzung.') }),
     ...s.schichten.map((_, i) => schichtZeile(s, i)),
-    anfuegenKnopf('Schicht', (name) => eintragAendern(s.kennung, (x) => {
+    anfuegenKnopf(t('Schicht'), (name) => eintragAendern(s.kennung, (x) => {
       x.schichten.push(ausVorlage('schicht', { name: name(x.schichten) }));
     })),
   ])],
   stand: (s) => zeilenstand(s.schichten, (n) => t('{n} {n:Schicht|Schichten}', { n }), t('keine Schicht')),
 };
+
+/** Wie die Stellungen der Steifigkeit am Schalter heissen: kurz, der Satz des Kerns steht als Titel daneben. */
+const STEIFIGKEIT = { starr: t('starr'), schlaff: t('schlaff') };
 
 /** Die Kacheln: je Gruppe der Vorgaben eine, die Schichten vor dem Nachweis. */
 function kapitel(s) {
@@ -111,13 +116,13 @@ function kapitel(s) {
   const kacheln = [
     gruppenkapitel(vorgaben, 'Fundament', {
       zeichen: 'fundament', werte: ['B', 'L'], hilfe: HILFE.fundament,
-      nach: [feld('Steifigkeit', wahlSchalter({
+      nach: [feld(t('Steifigkeit'), wahlSchalter({
         werte: steifigkeit.map((x) => ({
-          wert: x.wert, beschriftung: x.wert, titel: x.beschriftung, zeichen: x.zeichen,
+          wert: x.wert, beschriftung: STEIFIGKEIT[x.wert] ?? x.wert, titel: x.beschriftung, zeichen: x.zeichen,
         })),
         gewaehlt: s.steifigkeit,
         setzen: (w) => aendern((x) => { x.steifigkeit = w; }),
-        titel: 'Starr: im Punkt K, die mittlere Setzung – schlaff: unter der Mitte, die grösste',
+        titel: t('Starr: im Punkt K, die mittlere Setzung – schlaff: unter der Mitte, die grösste'),
       }), '')],
     }),
     gruppenkapitel(vorgaben, 'Pressung in der Sohle', {
@@ -134,7 +139,7 @@ function kapitel(s) {
 
 export function setzungEditor(s) {
   return [kopfPanel(s),
-    kapitelPanel(s, kapitel(s), { schluessel: 'setzung/Kapitel', titel: 'Eingaben' })];
+    kapitelPanel(s, kapitel(s), { schluessel: 'setzung/Kapitel', titel: t('Eingaben') })];
 }
 
 /** Das offene Fenster einer Setzung -- oder null. */

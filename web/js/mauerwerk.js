@@ -52,21 +52,22 @@ import { lastenKapitel, lastfallWaehlen } from './lastfaelle.js';
 import { wandBild, wandLegende } from './mw_bild.js';
 import { QUERLASTEN } from './mw_querlasten.js';
 import { zeichenbereich } from './mw_zeichnung.js';
+import { t } from './sprache.js';
 import {
   eintragAendern, eintragVon, katalog, stellungWort, zustand,
 } from './zustand.js';
 
 const HILFE = {
   zeilen: [
-    ['Achsen', 'die Wand in der Ansicht: x nach rechts, y nach oben, in m'],
-    ['Wand', 'ihr Umriss, ein Rechteck aus zwei Ecken – eine schräge Krone, etwa die eines Giebels, rechnet das Werkzeug noch nicht'],
-    ['Öffnung', 'eine Türe oder ein Fenster, ebenso ein Rechteck; über jeder liegt ein Sturz, so breit wie sie und auf jeder Seite um a länger'],
-    ['Pfeiler', 'das Mauerwerk zwischen zwei Öffnungen und zwischen einer Öffnung und dem Ende der Wand – Öffnungen übereinander bilden zusammen eine Lücke'],
-    ['Linienlast', 'waagrecht von Punkt zu Punkt, etwa eine Decke; mit ihrer Ausmitte e quer zur Wand'],
-    ['Punktlast', 'an einem Knoten, etwa ein Träger; ebenso mit Ausmitte'],
-    ['Querlast', 'quer zur Wand über ihre ganze Ansicht, angelegt unter «Querlasten» – im Bild Kreise auf der Wand: mit Punkt, wo sie zum Betrachter drückt, mit Kreuz, wo von ihm weg, beides im Wechsel beim Erdbeben; ihre Werte stehen unter der Wand'],
-    ['Lastfall', 'die Lasten gehören zu dem, der in der Leiste über der Zeichnung gewählt ist – wie sie zu den Pfeilern kommen, sagt die Herleitung'],
-    ['Farben', 'jeder Pfeiler und jedes Sturzauflager in der Farbe seines Urteils, mit dem Erfüllungsgrad der ungünstigsten Kombination'],
+    [t('Achsen'), t('die Wand in der Ansicht: x nach rechts, y nach oben, in m')],
+    [t('Wand'), t('ihr Umriss, ein Rechteck aus zwei Ecken – eine schräge Krone, etwa die eines Giebels, rechnet das Werkzeug noch nicht')],
+    [t('Öffnung'), t('eine Türe oder ein Fenster, ebenso ein Rechteck; über jeder liegt ein Sturz, so breit wie sie und auf jeder Seite um a länger')],
+    [t('Pfeiler'), t('das Mauerwerk zwischen zwei Öffnungen und zwischen einer Öffnung und dem Ende der Wand – Öffnungen übereinander bilden zusammen eine Lücke')],
+    [t('Linienlast'), t('waagrecht von Punkt zu Punkt, etwa eine Decke; mit ihrer Ausmitte e quer zur Wand')],
+    [t('Punktlast'), t('an einem Knoten, etwa ein Träger; ebenso mit Ausmitte')],
+    [t('Querlast'), t('quer zur Wand über ihre ganze Ansicht, angelegt unter «Querlasten» – im Bild Kreise auf der Wand: mit Punkt, wo sie zum Betrachter drückt, mit Kreuz, wo von ihm weg, beides im Wechsel beim Erdbeben; ihre Werte stehen unter der Wand')],
+    [t('Lastfall'), t('die Lasten gehören zu dem, der in der Leiste über der Zeichnung gewählt ist – wie sie zu den Pfeilern kommen, sagt die Herleitung')],
+    [t('Farben'), t('jeder Pfeiler und jedes Sturzauflager in der Farbe seines Urteils, mit dem Erfüllungsgrad der ungünstigsten Kombination')],
   ],
 };
 
@@ -85,34 +86,34 @@ const hilfeMit = (zeilen, listen) => () => ({
 });
 
 const HILFE_MAUERWERK = hilfeMit([
-  ['Mauerwerk', 'ein Standardmauerwerk der SIA 266 oder ein eigenes, etwa ein deklariertes – angelegt unter «Materialien»'],
-  ['Dicke', 'meist so dick, wie die Steine der Sorte sind; eine andere Dicke geht auch, ein grauer Hinweis sagt es'],
+  [t('Mauerwerk'), t('ein Standardmauerwerk der SIA 266 oder ein eigenes, etwa ein deklariertes – angelegt unter «Materialien»')],
+  [t('Dicke'), t('meist so dick, wie die Steine der Sorte sind; eine andere Dicke geht auch, ein grauer Hinweis sagt es')],
 ], ['mauerung', 'stossfugen']);
 
 const HILFE_GEBRAUCH = hilfeMit([
-  ['Kombination', 'gerechnet wird mit jeder Kombination der Art «Gebrauch», quasi-ständig – eine neue Wand hat «GZG quasi-ständig» mit g + 0.3 · q'],
-  ['Rissbreite', 'je Pfeiler, wo die Lagerfuge unter der Last aufgeht'],
-  ['Verformung', 'Stockwerksverschiebung und Randdehnung je Pfeiler, wo eine Kombination des Gebrauchs in der Wandebene schiebt'],
-  ['h_0', 'die Höhe einer Lage, Stein und Lagerfuge'],
+  [t('Kombination'), t('gerechnet wird mit jeder Kombination der Art «Gebrauch», quasi-ständig – eine neue Wand hat «GZG quasi-ständig» mit g + 0.3 · q')],
+  [t('Rissbreite'), t('je Pfeiler, wo die Lagerfuge unter der Last aufgeht')],
+  [t('Verformung'), t('Stockwerksverschiebung und Randdehnung je Pfeiler, wo eine Kombination des Gebrauchs in der Wandebene schiebt')],
+  ['h_0', t('die Höhe einer Lage, Stein und Lagerfuge')],
 ], ['anforderung']);
 
 const HILFE_KONSTRUKTION = hilfeMit([
-  ['Mindestdicke', 'geprüft für eine tragende Wand – eine, die ausser ihrem Eigengewicht Lasten trägt –, strenger, wo eine Last sie in ihrer Ebene schiebt (SIA 266:2015, 5.1.3.1)'],
-  ['ü', 'um wie viel die Stossfugen zweier Lagen längs der Wand versetzt sind, gemessen an der Länge der Steine (5.1.1.2); im Verband auch quer zur Wand (5.1.1.3)'],
-  ['a_D', 'nur bei einer Aussenwand, auf der eine Decke teilweise liegt: wie tief diese einbindet (5.1.3.4)'],
+  [t('Mindestdicke'), t('geprüft für eine tragende Wand – eine, die ausser ihrem Eigengewicht Lasten trägt –, strenger, wo eine Last sie in ihrer Ebene schiebt (SIA 266:2015, 5.1.3.1)')],
+  ['ü', t('um wie viel die Stossfugen zweier Lagen längs der Wand versetzt sind, gemessen an der Länge der Steine (5.1.1.2); im Verband auch quer zur Wand (5.1.1.3)')],
+  ['a_D', t('nur bei einer Aussenwand, auf der eine Decke teilweise liegt: wie tief diese einbindet (5.1.3.4)')],
 ], ['decke']);
 
 const HILFE_BRAND = hilfeMit([
-  ['Feuerwiderstand', 'wie lange die Wand einem Brand widerstehen muss, in Minuten – geprüft wird ihre Dicke nach SIA 266:2015, Tabelle 10'],
-  ['Tragend', 'eine Wand, die ausser ihrem Eigengewicht Lasten trägt: das sagen ihre Lasten, kein Schalter'],
-  ['Lasten im Brand', 'die einer Kombination des Gebrauchs, quasi-ständig – ist eine tragende Wand stark ausgenutzt, muss sie dicker sein'],
-  ['Pfeiler', 'ein Pfeiler unter 1 m Breite muss zudem breit genug sein'],
+  [t('Feuerwiderstand'), t('wie lange die Wand einem Brand widerstehen muss, in Minuten – geprüft wird ihre Dicke nach SIA 266:2015, Tabelle 10')],
+  [t('Tragend'), t('eine Wand, die ausser ihrem Eigengewicht Lasten trägt: das sagen ihre Lasten, kein Schalter')],
+  [t('Lasten im Brand'), t('die einer Kombination des Gebrauchs, quasi-ständig – ist eine tragende Wand stark ausgenutzt, muss sie dicker sein')],
+  [t('Pfeiler'), t('ein Pfeiler unter 1 m Breite muss zudem breit genug sein')],
 ], ['raumabschluss', 'verputz']);
 
 const HILFE_RAENDER = hilfeMit([
-  ['Kopf und Fuss', 'gelenkig oder eingespannt'],
-  ['e_u', 'nur bei gelenkigem Fuss: so weit neben der Mitte der Wand steht die Normalkraft an ihm'],
-  ['Links und rechts', 'frei oder gehalten – gehaltene Ränder tragen nur Querlast ab'],
+  [t('Kopf und Fuss'), t('gelenkig oder eingespannt')],
+  ['e_u', t('nur bei gelenkigem Fuss: so weit neben der Mitte der Wand steht die Normalkraft an ihm')],
+  [t('Links und rechts'), t('frei oder gehalten – gehaltene Ränder tragen nur Querlast ab')],
 ], ['halterung', 'seitenrand']);
 
 /** Das Wort einer Stellung, wie der Kern es nennt: «Verbandmauerwerk». */
@@ -141,7 +142,7 @@ function liste(a) {
   const w = eintragVon(a.mw.kennung);
   if (!w) return [];
   const zeile = listenzeilen(a);
-  const fall = (lf) => w.lastfaelle.find((x) => x.kennung === lf)?.name || 'kein Lastfall';
+  const fall = (lf) => w.lastfaelle.find((x) => x.kennung === lf)?.name || t('kein Lastfall');
   const last = (e, was, wert) => zeile({
     kennung: e.kennung, was, wert: `${wert} · ${fall(e.lastfall)}`, vorher: () => lastfallWaehlen(a, a.mw, e.lastfall),
   });
@@ -149,13 +150,13 @@ function liste(a) {
   return [
     meldungsliste(a),
     ...listengruppen(a, [
-      ['Wand', w.waende.map((u) => zeile({ kennung: u.kennung, was: masse(w, u.knoten) }))],
-      ['Öffnungen', w.oeffnungen.map((o) => zeile({
+      [t('Wand'), w.waende.map((u) => zeile({ kennung: u.kennung, was: masse(w, u.knoten) }))],
+      [t('Öffnungen'), w.oeffnungen.map((o) => zeile({
         kennung: o.kennung, was: masse(w, o.knoten), wert: wortVon('sturz', o.sturz),
       }))],
-      ['Lasten', [
+      [t('Lasten'), [
         ...w.linienlasten.map((e) => last(e, `${e.von} → ${e.bis}`, `q = ${zahlText(e.wert, 1)} kN/m${ausmitte(e)}`)),
-        ...w.punktlasten.map((e) => last(e, `an ${e.knoten}`, `Q = ${zahlText(e.wert, 1)} kN${ausmitte(e)}`)),
+        ...w.punktlasten.map((e) => last(e, t('an {knoten}', { knoten: e.knoten }), `Q = ${zahlText(e.wert, 1)} kN${ausmitte(e)}`)),
       ]],
     ]),
   ];
@@ -168,7 +169,8 @@ function liste(a) {
 function wandGruppe(w) {
   const aendern = (veraenderer) => eintragAendern(w.kennung, veraenderer);
   return panel({
-    schluessel: 'mauerwerk/Wand', titel: 'Wand', zusatz: 'in der Ansicht, x nach rechts, y nach oben, m', breit: true,
+    schluessel: 'mauerwerk/Wand', titel: t('Wand'), zusatz: t('in der Ansicht, x nach rechts, y nach oben, m'),
+    breit: true,
   }, [
     bezeichnung(w, aendern, erklaerung(HILFE.zeilen)),
     zeichenbereich(w, liste),
@@ -197,9 +199,9 @@ function dickenWahl(w) {
   const sorte = materialVon(w)?.sorte;
   const dicken = sorte ? katalog('mauerwerk', 'dicken')[sorte] : null;
   if (!dicken?.length) return null;
-  return wahlBlock(`Übliche Dicken, ${sorte}`, wahlSchalter({
+  return wahlBlock(t('Übliche Dicken, {sorte}', { sorte }), wahlSchalter({
     werte: dicken.map((d) => ({ wert: d, beschriftung: String(d), titel: `t_w = ${d} mm` })),
-    gewaehlt: w.t, titel: `So dick sind die Steine der Sorte ${sorte} meist, in mm`,
+    gewaehlt: w.t, titel: t('So dick sind die Steine der Sorte {sorte} meist, in mm', { sorte }),
     setzen: (d) => eintragAendern(w.kennung, (x) => { x.t = d; }),
   }));
 }
@@ -212,17 +214,19 @@ function dickenWahl(w) {
 function raenderKapitel(w, vorgaben) {
   return gruppenkapitel(vorgaben, 'Ränder', {
     zeichen: 'mw-raender', hilfe: HILFE_RAENDER, werte: ['e_u'],
-    wort: `Kopf ${wortVon('halterung', w.kopf)}, Fuss ${wortVon('halterung', w.fuss)}; `
-      + `links ${wortVon('seitenrand', w.links)}, rechts ${wortVon('seitenrand', w.rechts)}`,
+    wort: t('Kopf {kopf}, Fuss {fuss}; links {links}, rechts {rechts}', {
+      kopf: wortVon('halterung', w.kopf), fuss: wortVon('halterung', w.fuss),
+      links: wortVon('seitenrand', w.links), rechts: wortVon('seitenrand', w.rechts),
+    }),
     vor: [
-      wahlBlock('Kopf', schalter(w, 'kopf', 'halterung', 'Wie die Wand oben gehalten ist')),
-      wahlBlock('Fuss', schalter(w, 'fuss', 'halterung', 'Wie die Wand unten gehalten ist')),
+      wahlBlock(t('Kopf'), schalter(w, 'kopf', 'halterung', t('Wie die Wand oben gehalten ist'))),
+      wahlBlock(t('Fuss'), schalter(w, 'fuss', 'halterung', t('Wie die Wand unten gehalten ist'))),
     ],
     nach: [
-      wahlBlock('Links', schalter(w, 'links', 'seitenrand', 'Ob eine Querwand den linken Rand hält')),
-      wahlBlock('Rechts', schalter(w, 'rechts', 'seitenrand', 'Ob eine Querwand den rechten Rand hält')),
+      wahlBlock(t('Links'), schalter(w, 'links', 'seitenrand', t('Ob eine Querwand den linken Rand hält'))),
+      wahlBlock(t('Rechts'), schalter(w, 'rechts', 'seitenrand', t('Ob eine Querwand den rechten Rand hält'))),
       el('p.karte-hinweis', {
-        text: 'Gehaltene Ränder links und rechts tragen nur Querlast ab, über ein waagrechtes Gewölbe.',
+        text: t('Gehaltene Ränder links und rechts tragen nur Querlast ab, über ein waagrechtes Gewölbe.'),
       }),
     ],
   });
@@ -237,11 +241,11 @@ function gebrauchKapitel(w, vorgaben, daten) {
   const hinweise = meldungshinweise(daten?.zum_gebrauch);
   return gruppenkapitel(vorgaben, 'Gebrauch', {
     zeichen: 'mw-gebrauch', hilfe: HILFE_GEBRAUCH, werte: ['h_0'],
-    wort: `Anforderung ${wortVon('anforderung', w.anforderung)}`,
-    vor: [wahlBlock('Anforderung', schalter(w, 'anforderung', 'anforderung',
-      'Wie streng Rissbreite und Verformungen begrenzt sind, SIA 266:2015, Tabelle 8'))],
+    wort: t('Anforderung {anforderung}', { anforderung: wortVon('anforderung', w.anforderung) }),
+    vor: [wahlBlock(t('Anforderung'), schalter(w, 'anforderung', 'anforderung',
+      t('Wie streng Rissbreite und Verformungen begrenzt sind, SIA 266:2015, Tabelle 8')))],
     nach: hinweise,
-    fehlt: hinweise.length ? 'keine Kombination des Gebrauchs' : '',
+    fehlt: hinweise.length ? t('keine Kombination des Gebrauchs') : '',
   });
 }
 
@@ -254,8 +258,8 @@ function konstruktionKapitel(w, vorgaben) {
   return gruppenkapitel(vorgaben, 'Konstruktion', {
     zeichen: 'mw-konstruktion', hilfe: HILFE_KONSTRUKTION, werte: ['ue'],
     wort: wortVon('decke', w.decke),
-    vor: [wahlBlock('Decke', schalter(w, 'decke', 'decke',
-      'Wo die Wand steht und wie eine Decke auf ihr liegt, SIA 266:2015, 5.1.3.4'))],
+    vor: [wahlBlock(t('Decke'), schalter(w, 'decke', 'decke',
+      t('Wo die Wand steht und wie eine Decke auf ihr liegt, SIA 266:2015, 5.1.3.4')))],
   });
 }
 
@@ -267,24 +271,24 @@ function konstruktionKapitel(w, vorgaben) {
  */
 function brandKapitel(w, daten) {
   const an = w.feuerwiderstand !== stellungen('feuerwiderstand')[0].wert;
-  const fehlt = daten?.zum_brand?.some((m) => m.unfertig) ? 'keine Kombination des Gebrauchs' : '';
-  const ohneKlasse = an ? `${wortVon('feuerwiderstand', w.feuerwiderstand)} min` : 'keine Anforderung';
+  const fehlt = daten?.zum_brand?.some((m) => m.unfertig) ? t('keine Kombination des Gebrauchs') : '';
+  const ohneKlasse = an ? `${wortVon('feuerwiderstand', w.feuerwiderstand)} min` : t('keine Anforderung');
   return {
     schluessel: 'mw-brand',
-    name: 'Brand',
-    titel: 'Brand',
+    name: t('Brand'),
+    titel: t('Brand'),
     hilfe: HILFE_BRAND,
     inhalt: () => [karte('', [
-      wahlBlock('Feuerwiderstand', wahlSchalter({
+      wahlBlock(t('Feuerwiderstand'), wahlSchalter({
         werte: stellungen('feuerwiderstand'), gewaehlt: w.feuerwiderstand,
-        titel: 'Wie lange die Wand einem Brand widerstehen muss, in Minuten – SIA 266:2015, Tabelle 10',
+        titel: t('Wie lange die Wand einem Brand widerstehen muss, in Minuten – SIA 266:2015, Tabelle 10'),
         setzen: (wert) => eintragAendern(w.kennung, (x) => { x.feuerwiderstand = wert; }),
       })),
       // Ohne Anforderung bewirken die beiden nichts: sie kommen erst mit ihr.
       ...(an ? [
-        wahlBlock('Raumabschliessend',
-          schalter(w, 'raumabschluss', 'raumabschluss', 'Ob die Wand zwei Brandabschnitte trennt')),
-        wahlBlock('Verputz', schalter(w, 'verputz', 'verputz', 'Ob die Wand auf beiden Seiten verputzt ist')),
+        wahlBlock(t('Raumabschliessend'),
+          schalter(w, 'raumabschluss', 'raumabschluss', t('Ob die Wand zwei Brandabschnitte trennt'))),
+        wahlBlock(t('Verputz'), schalter(w, 'verputz', 'verputz', t('Ob die Wand auf beiden Seiten verputzt ist'))),
       ] : []),
       ...meldungshinweise(daten?.zum_brand),
     ])],
@@ -303,7 +307,7 @@ function kapitel(w) {
   const daten = zeichendaten(w.kennung);
   const material = materialVon(w);
   const wahl = materialwahl('mauerwerk', w, 'material', {
-    text: 'Mauerwerk', titel: 'Woraus die Wand gemauert ist',
+    text: t('Mauerwerk'), titel: t('Woraus die Wand gemauert ist'),
     setzen: (k) => aendern((x) => { x.material = k; }),
   });
   const kacheln = [
@@ -313,9 +317,10 @@ function kapitel(w) {
       nach: [
         dickenWahl(w),
         ...meldungshinweise(daten?.zum_mauerwerk),
-        wahlBlock('Gemauert', schalter(w, 'mauerung', 'mauerung', 'Wie die Wand über ihre Dicke gemauert ist')),
-        wahlBlock('Stossfugen',
-          schalter(w, 'stossfugen', 'stossfugen', 'Ob auch die Stossfugen ganz mit Mörtel gefüllt sind')),
+        wahlBlock(t('Gemauert'),
+          schalter(w, 'mauerung', 'mauerung', t('Wie die Wand über ihre Dicke gemauert ist'))),
+        wahlBlock(t('Stossfugen'),
+          schalter(w, 'stossfugen', 'stossfugen', t('Ob auch die Stossfugen ganz mit Mörtel gefüllt sind'))),
       ],
       fehlt: wahl.fehlt,
     }),
@@ -328,7 +333,7 @@ function kapitel(w) {
   return [{ titel: '', kapitel: kacheln.filter(Boolean) }, lastenKapitel({
     klasse: 'mauerwerk',
     eigengewicht: {
-      text: 'ρ · g · t_w', titel: 'Die Dichte des Mauerwerks mal g = 10 m/s² mal die Dicke der Wand, je m² Ansicht',
+      text: 'ρ · g · t_w', titel: t('Die Dichte des Mauerwerks mal g = 10 m/s² mal die Dicke der Wand, je m² Ansicht'),
     },
     dazu: [QUERLASTEN],
     arten: stellungen('kombinationsarten'),
@@ -336,7 +341,7 @@ function kapitel(w) {
 }
 
 export function mauerwerkEditor(w) {
-  return [wandGruppe(w), kapitelPanel(w, kapitel(w), { schluessel: 'mauerwerk/Eingaben', titel: 'Eingaben' })];
+  return [wandGruppe(w), kapitelPanel(w, kapitel(w), { schluessel: 'mauerwerk/Eingaben', titel: t('Eingaben') })];
 }
 
 /** Das offene Fenster einer Wand -- oder null. */
@@ -350,7 +355,7 @@ export function mauerwerkFenster(w, schluessel) {
 
 /** Eine frische Wand, in den Diagrammen. */
 function ohneWand() {
-  return karte(null, [leerzustand('Noch keine Wand.', 'Zeichnen im Fenster mit «Wand».')]);
+  return karte(null, [leerzustand(t('Noch keine Wand.'), t('Zeichnen im Fenster mit «Wand».'))]);
 }
 
 /**
@@ -363,7 +368,7 @@ export function mauerwerkKarten(kennung) {
   if (!w?.waende.length) return [ohneWand()];
   const daten = zeichendaten(kennung);
   const bild = wandBild(w, daten, katalog('mauerwerk'));
-  return [karte('Ansicht', [
+  return [karte(t('Ansicht'), [
     ...meldungshinweise(daten?.meldungen), el('div.gb-bildhuelle', {}, [bild]), wandLegende(katalog('mauerwerk')),
   ], { bild, klasse: 'ist-breit' })];
 }

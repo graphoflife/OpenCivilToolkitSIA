@@ -75,14 +75,14 @@ class Erdbeben(Wahl):
 
     @property
     def beschriftung(self) -> str:
-        return self.value
+        return {Erdbeben.OHNE: T("ohne"), Erdbeben.MIT: T("mit")}[self]
 
     @property
     def erklaerung(self) -> str:
         return {Erdbeben.OHNE: T("Nur das Gewicht, die Lasten und das Wasser"),
-                Erdbeben.MIT: "Dazu die Bemessungssituation Erdbeben: jede Lamelle trägt waagrecht die "
-                              "Ersatzkraft nach SIA 267, Gl. (23), die veränderlichen Lasten zählen "
-                              "ψ_2-fach – das kleinere F zählt"}[self]
+                Erdbeben.MIT: T("Dazu die Bemessungssituation Erdbeben: jede Lamelle trägt waagrecht "
+                                "die Ersatzkraft nach SIA 267, Gl. (23), die veränderlichen Lasten "
+                                "zählen ψ_2-fach – das kleinere F zählt")}[self]
 
 
 class Verhaltensbeiwert(Wahl):

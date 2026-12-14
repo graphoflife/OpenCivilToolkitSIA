@@ -44,6 +44,7 @@ import { el } from './dom.js';
 import {
   aktiverLastfall, lastAnlegen, lastfallFuerNeue, lastfallLeiste,
 } from './lastfaelle.js';
+import { t } from './sprache.js';
 import { eintragVon } from './zustand.js';
 
 /** Eine Last braucht einen Lastfall -- ohne einen startet ihr Werkzeug nicht und sagt, wo er zu wählen ist. */
@@ -59,28 +60,28 @@ function lastBereit(a) {
  */
 const EINSTELLUNG = {
   werkzeuge: [
-    { name: 'platte', liste: 'platten', text: 'Platte', zeichen: 'cad-polygon', taste: 'p', form: 'polygon',
-      neu: (v) => `Platte ${v.h} mm`, titel: 'Platte – ein Umriss aus Ecken, mit Dicke und Beton' },
-    { name: 'lager', liste: 'linienlager', text: 'Linienlager', zeichen: 'cad-wand', taste: 'w', form: 'linie',
-      titel: 'Linienlager – eine Wand oder ein Rand: vertikal gehalten, eingespannt oder beides' },
-    { name: 'stuetze', liste: 'stuetzen', text: 'Stütze', zeichen: 'cad-stuetze', taste: 's', form: 'knoten',
-      titel: 'Stütze – an einen Knoten oder eine freie Stelle klicken' },
-    { name: 'traeger', liste: 'traeger', text: 'Träger', zeichen: 'cad-traeger', taste: 't', form: 'linie',
-      titel: 'Träger – ein Unterzug oder ein Überzug, in der Streifenmethode ein starker Streifen in der Platte' },
-    { name: 'zone', liste: 'zonen', text: 'Zone', zeichen: 'cad-zone', taste: 'z', form: 'polygon',
-      neu: (v) => `Zone ${anteilText(v.anteil)}`,
-      titel: 'Zone – dort geht ein eigener Anteil der Last in Richtung 1' },
-    { name: 'flaechenlast', liste: 'flaechenlasten', text: 'Flächenlast', zeichen: 'cad-flaechenlast', taste: 'q',
+    { name: 'platte', liste: 'platten', text: t('Platte'), zeichen: 'cad-polygon', taste: 'p', form: 'polygon',
+      neu: (v) => t('Platte {h} mm', { h: v.h }), titel: t('Platte – ein Umriss aus Ecken, mit Dicke und Beton') },
+    { name: 'lager', liste: 'linienlager', text: t('Linienlager'), zeichen: 'cad-wand', taste: 'w', form: 'linie',
+      titel: t('Linienlager – eine Wand oder ein Rand: vertikal gehalten, eingespannt oder beides') },
+    { name: 'stuetze', liste: 'stuetzen', text: t('Stütze'), zeichen: 'cad-stuetze', taste: 's', form: 'knoten',
+      titel: t('Stütze – an einen Knoten oder eine freie Stelle klicken') },
+    { name: 'traeger', liste: 'traeger', text: t('Träger'), zeichen: 'cad-traeger', taste: 't', form: 'linie',
+      titel: t('Träger – ein Unterzug oder ein Überzug, in der Streifenmethode ein starker Streifen in der Platte') },
+    { name: 'zone', liste: 'zonen', text: t('Zone'), zeichen: 'cad-zone', taste: 'z', form: 'polygon',
+      neu: (v) => t('Zone {anteil}', { anteil: anteilText(v.anteil) }),
+      titel: t('Zone – dort geht ein eigener Anteil der Last in Richtung 1') },
+    { name: 'flaechenlast', liste: 'flaechenlasten', text: t('Flächenlast'), zeichen: 'cad-flaechenlast', taste: 'q',
       form: 'polygon', bereit: lastBereit,
-      titel: 'Flächenlast – ein Umriss im gewählten Lastfall; auf einer ganzen Platte im Fenster der Platte' },
-    { name: 'linienlast', liste: 'linienlasten', text: 'Linienlast', zeichen: 'cad-linienlast', taste: 'l',
+      titel: t('Flächenlast – ein Umriss im gewählten Lastfall; auf einer ganzen Platte im Fenster der Platte') },
+    { name: 'linienlast', liste: 'linienlasten', text: t('Linienlast'), zeichen: 'cad-linienlast', taste: 'l',
       form: 'linie',
-      bereit: lastBereit, titel: 'Linienlast – von Punkt zu Punkt, im gewählten Lastfall' },
-    { name: 'punktlast', liste: 'punktlasten', text: 'Punktlast', zeichen: 'cad-punktlast', taste: 'e', form: 'knoten',
-      bereit: lastBereit, titel: 'Punktlast – an einen Knoten oder eine freie Stelle, im gewählten Lastfall' },
-    { name: 'schnitt', liste: 'schnitte', text: 'Schnitt', zeichen: 'cad-schnitt', taste: 'n', form: 'linie',
-      titel: 'Schnitt – längs dieser Linie zeigt ein Ergebnisbild die Schnittkraft wie an einem Balken' },
-    { name: 'knoten', text: 'Knoten', zeichen: 'cad-knoten', taste: 'k', form: 'knoten' },
+      bereit: lastBereit, titel: t('Linienlast – von Punkt zu Punkt, im gewählten Lastfall') },
+    { name: 'punktlast', liste: 'punktlasten', text: t('Punktlast'), zeichen: 'cad-punktlast', taste: 'e', form: 'knoten',
+      bereit: lastBereit, titel: t('Punktlast – an einen Knoten oder eine freie Stelle, im gewählten Lastfall') },
+    { name: 'schnitt', liste: 'schnitte', text: t('Schnitt'), zeichen: 'cad-schnitt', taste: 'n', form: 'linie',
+      titel: t('Schnitt – längs dieser Linie zeigt ein Ergebnisbild die Schnittkraft wie an einem Balken') },
+    { name: 'knoten', text: t('Knoten'), zeichen: 'cad-knoten', taste: 'k', form: 'knoten' },
   ],
   einheit: 'm',
   raster: { stufen: [0.05, 0.1, 0.25, 0.5, 1, 2], vorgabe: 0.5 },
@@ -90,18 +91,18 @@ const EINSTELLUNG = {
 };
 
 /** Nur die gezeichneten Teile -- in jedem Verfahren. */
-const NICHTS = { wert: 'nichts', beschriftung: 'nichts', titel: 'Nur die gezeichneten Teile' };
+const NICHTS = { wert: 'nichts', beschriftung: t('nichts'), titel: t('Nur die gezeichneten Teile') };
 
 /** Was unter den Teilen liegen kann, je Verfahren der Decke -- die Wahl in der Leiste. */
 const UNTERLAGEN = {
   streifen: [
-    { wert: 'aufteilung', beschriftung: 'Aufteilung',
-      titel: 'Wie die Last auf die zwei Richtungen geht: orange Richtung 1, gelb Richtung 2' },
-    { wert: 'streifen', beschriftung: 'Streifen',
-      titel: 'Die Grenzen der Streifen beider Richtungen und die Stützenbereiche' },
+    { wert: 'aufteilung', beschriftung: t('Aufteilung'),
+      titel: t('Wie die Last auf die zwei Richtungen geht: orange Richtung 1, gelb Richtung 2') },
+    { wert: 'streifen', beschriftung: t('Streifen'),
+      titel: t('Die Grenzen der Streifen beider Richtungen und die Stützenbereiche') },
     NICHTS,
   ],
-  fem: [{ wert: 'netz', beschriftung: 'Netz', titel: 'Die Dreiecke, mit denen die FEM rechnet' }, NICHTS],
+  fem: [{ wert: 'netz', beschriftung: t('Netz'), titel: t('Die Dreiecke, mit denen die FEM rechnet') }, NICHTS],
 };
 
 /** Die Wahlen der Leiste im Verfahren der Decke des Fensters. */
@@ -136,7 +137,7 @@ export function zeichenbereich(decke, listeBauen) {
 /** Die Wahl, was unter den Teilen liegt -- neben den Werkzeugen. */
 function unterlageLeiste(a) {
   a.dk.leiste?.replaceChildren(wahlSchalter({
-    werte: unterlagen(a), gewaehlt: unterlageVon(a), titel: 'Was unter den Teilen liegt',
+    werte: unterlagen(a), gewaehlt: unterlageVon(a), titel: t('Was unter den Teilen liegt'),
     setzen: (w) => {
       a.dk.unterlage = w;
       unterlageLeiste(a);

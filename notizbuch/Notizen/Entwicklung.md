@@ -7,6 +7,28 @@ Wer das Werkzeug bloss benutzen will, liest [README.md](../../README.md).
 
 ---
 
+## 2026-12-14 · Sprachen 7.6: die Seite übersetzt
+
+Jeder Text der Seite geht über `t()` und ist englisch, französisch und
+italienisch eingetragen, gut 1950 Sätze; auf der Seite zählt der Zähler
+noch 82 deutsche Texte, fast alle Schlüssel und die Module von 7.7 und 7.9.
+Die festen Texte von `index.html` markiert `data-t="text title …"`:
+`sprache.js` setzt sie beim Start, die Brücke liest sie für die Tafeln
+(`seitensprache.py`, `Markiert`); der Ladeschirm trägt `lang="de"` und
+bleibt deutsch.
+
+- **Geprüft im Browser**, mit dem alten Stand daneben: auf Deutsch geben
+  alle 15 Apps mit je zwei Einträgen und jedem Fenster dieselben Texte und
+  Titel wie vorher (195 Teile, Zeichen für Zeichen). Auf dem Telefon läuft
+  in keiner Sprache etwas über; der untere Reiter bricht «Données
+  d’entrée» auf zwei Zeilen.
+- **Ein Fehler im Kern:** `Feld.als_dict` setzte die Schicht mit
+  `str.replace("#", …)` ein, und das gibt gewöhnlichen, deutschen Text
+  zurück – jede Beschreibung eines Feldes stand darum in jeder Sprache
+  deutsch. Jetzt `eingesetzt(text, "#", satz)`, das ein Satz bleibt.
+- **Der Rundgang auf Französisch** zeigt, was der Kern noch deutsch
+  liefert: rund 3400 Texte am Ausgang, die 7.5 übersehen hat ([[TODO]]).
+
 ## 2026-12-14 · Sprachen 7.6: der Unterbau der Seite
 
 Bevor die Module der Seite einzeln übersetzt werden, sprechen ihre

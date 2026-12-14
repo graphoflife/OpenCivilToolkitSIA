@@ -23,6 +23,8 @@
  * eine Nummer, und die Antwort mit derselben Nummer löst ihr Versprechen ein.
  */
 
+import { t } from './sprache.js';
+
 /**
  * Ein Fehler des Kerns: seine Meldung, die Stapelspur und `daten`, die ganze
  * Antwort -- dort steht, was die Seite mehr wissen muss als den Satz, etwa
@@ -36,6 +38,16 @@ export class KernFehler extends Error {
     this.daten = daten;
   }
 }
+
+/**
+ * Was der Ladeschirm je Schritt des Starts im Faden sagt -- der Faden nennt
+ * nur den Schritt, denn er kennt die Sprache der Seite nicht
+ * (kern_arbeiter.js).
+ */
+const SCHRITTE = {
+  python: t('Python wird geladen …'),
+  kern: t('Rechenkern wird eingelesen …'),
+};
 
 /**
  * Startet Python in einem eigenen Faden und liefert eine Schnittstelle zum
@@ -80,7 +92,7 @@ export function kernStarten(
   /** Beendet den Faden. Wer noch auf eine Antwort wartet, hört: abgebrochen. */
   function beenden() {
     arbeiter.terminate();
-    const fehler = Object.assign(new KernFehler('Abgebrochen.'), { abgebrochen: true });
+    const fehler = Object.assign(new KernFehler(t('Abgebrochen.')), { abgebrochen: true });
     for (const { ablehnen } of offen.values()) ablehnen(fehler);
     offen.clear();
   }
@@ -90,7 +102,7 @@ export function kernStarten(
     offen.delete(nr);
     if (!anfrage) return;
     if (absturz !== undefined) {
-      anfrage.ablehnen(new KernFehler(`Rechenkern abgebrochen: ${absturz}`, absturz));
+      anfrage.ablehnen(new KernFehler(t('Rechenkern abgebrochen: {grund}', { grund: absturz }), absturz));
       return;
     }
     let umschlag;
@@ -100,12 +112,14 @@ export function kernStarten(
       // Wer wartet, hört den Grund -- die Anfrage ist schon aus `offen`
       // genommen, und ohne Antwort hinge sie für immer (bis 2026-10-17 die
       // Konsole, bei einer NaN in einem Bild).
-      anfrage.ablehnen(new KernFehler(`Antwort des Rechenkerns unlesbar: ${fehler.message}`));
+      anfrage.ablehnen(new KernFehler(
+        t('Antwort des Rechenkerns unlesbar: {meldung}', { meldung: fehler.message })));
       return;
     }
     if (umschlag.status >= 400) {
       anfrage.ablehnen(new KernFehler(
-        umschlag.daten.fehler || `Fehler ${umschlag.status}`, umschlag.daten.spur, umschlag.daten));
+        umschlag.daten.fehler || t('Fehler {status}', { status: umschlag.status }),
+        umschlag.daten.spur, umschlag.daten));
     } else {
       anfrage.aufloesen(umschlag.daten);
     }
@@ -114,7 +128,7 @@ export function kernStarten(
   return new Promise((bereit, gescheitert) => {
     arbeiter.onmessage = ({ data }) => {
       if (data.art === 'antwort') beantworten(data);
-      else if (data.art === 'fortschritt') fortschritt(data.text);
+      else if (data.art === 'fortschritt') fortschritt(SCHRITTE[data.schritt] ?? '');
       else if (data.art === 'bereit') {
         fortschritt('');
         bereit({
@@ -127,8 +141,9 @@ export function kernStarten(
     // Stirbt der Faden selbst -- etwa weil die Datei fehlt --, dann für alle,
     // die noch warten: niemand soll auf eine Antwort warten, die nicht kommt.
     arbeiter.onerror = (ereignis) => {
-      const fehler = new KernFehler(
-        `Rechenkern abgestürzt: ${ereignis.message || 'Faden nicht startbar'}`);
+      const fehler = new KernFehler(t('Rechenkern abgestürzt: {grund}', {
+        grund: ereignis.message || t('Faden nicht startbar'),
+      }));
       gescheitert(fehler);
       for (const { ablehnen } of offen.values()) ablehnen(fehler);
       offen.clear();

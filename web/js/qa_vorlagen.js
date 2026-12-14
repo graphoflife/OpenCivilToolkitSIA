@@ -45,6 +45,7 @@ import { flaechenklasse } from './qa_elemente.js';
 import { PROFIL, drehZeilen } from './qa_profile.js';
 import { skizze } from './qa_skizze.js';
 import { umrissEinsetzen } from './qa_umriss.js';
+import { t } from './sprache.js';
 import {
   ausVorlage, eintragVon, feldangabe, gueltigesMaterial, katalog, kernAntwort,
 } from './zustand.js';
@@ -92,22 +93,22 @@ function werkzeug(name, text, zeichen, taste, titel, hinweis) {
 
 /** Die drei Werkzeuge, unter ihrem Namen. */
 export const VORLAGEN = {
-  stahlprofil: werkzeug('stahlprofil', 'Stahlprofil', 'cad-stahlprofil', 'i',
-    'Stahlprofil: ein Walzprofil der Tabelle aus Baustahl, gedreht und gespiegelt',
-    'Die Mitte des Profils kommt an den Punkt'),
+  stahlprofil: werkzeug('stahlprofil', t('Stahlprofil'), 'cad-stahlprofil', 'i',
+    t('Stahlprofil: ein Walzprofil der Tabelle aus Baustahl, gedreht und gespiegelt'),
+    t('Die Mitte des Profils kommt an den Punkt')),
   // Mit weichen Trennstrichen: auf dem Knopf bricht der Name in zwei Zeilen.
-  blechdecke: werkzeug('blechdecke', 'Blech­verbund­decke', 'cad-blechdecke', 'd',
-    'Blechverbunddecke: Beton auf einem Profilblech, die Masse aus dem Datenblatt',
-    'Die Ecke links unten – die Unterkante der Rippen – kommt an den Punkt'),
-  vorlage: werkzeug('vorlage', 'Vorlage', 'cad-vorlage', 't',
-    'Vorlage: ein Querschnitt zum Anfangen, etwa Rechteck, T-Balken oder Kreis – mit Bewehrung je Lage',
-    'Die Ecke unten links kommt an den Punkt'),
+  blechdecke: werkzeug('blechdecke', t('Blech­verbund­decke'), 'cad-blechdecke', 'd',
+    t('Blechverbunddecke: Beton auf einem Profilblech, die Masse aus dem Datenblatt'),
+    t('Die Ecke links unten – die Unterkante der Rippen – kommt an den Punkt')),
+  vorlage: werkzeug('vorlage', t('Vorlage'), 'cad-vorlage', 't',
+    t('Vorlage: ein Querschnitt zum Anfangen, etwa Rechteck, T-Balken oder Kreis – mit Bewehrung je Lage'),
+    t('Die Ecke unten links kommt an den Punkt')),
 };
 
 /** Was das Werkzeug einsetzt, in Worten -- für die Frage in der Seitenleiste. */
 export function vorlagenText(a, name) {
-  if (name === 'stahlprofil') return a.qa.vorlagenprofil?.profil || 'Stahlprofil';
-  if (name === 'blechdecke') return 'Blechverbunddecke';
+  if (name === 'stahlprofil') return a.qa.vorlagenprofil?.profil || t('Stahlprofil');
+  if (name === 'blechdecke') return t('Blechverbunddecke');
   return gewaehlteVorlage(a).name;
 }
 
@@ -128,8 +129,8 @@ function einsetzBefehl(name, hinweis) {
   return {
     name,
     neu: name,
-    frage: (a) => `${vorlagenText(a, name)}: Einsetzpunkt`,
-    hinweis: `${hinweis} · Enter ohne Zahlen: Ursprung`,
+    frage: (a) => t('{was}: Einsetzpunkt', { was: vorlagenText(a, name) }),
+    hinweis: t('{hinweis} · Enter ohne Zahlen: Ursprung', { hinweis }),
     // Was die Seitenleiste zeigt, wird mit dem Werkzeug neu gebaut -- und
     // bis der Kern die Skizze dazu schickt, gibt es nichts einzusetzen.
     start(a) {
@@ -333,12 +334,12 @@ function flaechenvorlage(a, { vorgaben, neu, holen }) {
   const stabzahlen = Object.fromEntries(v.lagen.map((l) => [l.schluessel, el('p.cad-hinweis-klein.cad-stabzahl')]));
   const bewehrung = () => [
     gesperrt(!w.bewehrung && !(waende && w.schubwaende), [zahl(katalog('querschnittsanalyse', 'ueberdeckung'))]),
-    mitOhne('Bewehrung', w.bewehrung, (x) => { w.bewehrung = x; neu(); }),
+    mitOhne(t('Bewehrung'), w.bewehrung, (x) => { w.bewehrung = x; neu(); }),
     gesperrt(!w.bewehrung, v.lagen.flatMap((l) => [
       lagenZeile(l, w.masse, holen), el('div.cad-zeile', {}, [el('span'), stabzahlen[l.schluessel]]),
     ])),
     ...(waende ? [
-      mitOhne('Schubwände', w.schubwaende, (x) => { w.schubwaende = x; neu(); }),
+      mitOhne(t('Schubwände'), w.schubwaende, (x) => { w.schubwaende = x; neu(); }),
       gesperrt(!w.schubwaende, [lagenZeile(katalog('querschnittsanalyse', 'buegel'), w.masse, holen)]),
     ] : []),
   ];
@@ -352,9 +353,9 @@ function flaechenvorlage(a, { vorgaben, neu, holen }) {
     },
     zeilen: [
       ...v.masse.map(zahl),
-      cadZeile('Material', materialliste({
+      cadZeile(t('Material'), materialliste({
         angabe: feldangabe('flaeche', 'material'), gewaehlt: material,
-        titel: 'Woraus die Flächen der Vorlage sind – so auch die nächste gezeichnete',
+        titel: t('Woraus die Flächen der Vorlage sind – so auch die nächste gezeichnete'),
         setzen: (x) => { vorgaben.flaechen.material = x; neu(); },
       })),
       ...v.stoffe.map((s) => cadZeile(s.beschriftung, materialliste({
@@ -362,8 +363,8 @@ function flaechenvorlage(a, { vorgaben, neu, holen }) {
         setzen: (x) => { w.stoffe[s.schluessel] = x; neu(); },
       }))),
       ...(bewehrt ? bewehrung() : [el('p.hinweis', {
-        text: `${waende ? 'Bewehrung und Schubwände liegen' : 'Bewehrung liegt'} nur im Beton – `
-          + 'die Vorlage kommt ohne.',
+        text: waende ? t('Bewehrung und Schubwände liegen nur im Beton – die Vorlage kommt ohne.')
+          : t('Bewehrung liegt nur im Beton – die Vorlage kommt ohne.'),
       })]),
     ],
     hinein: (p) => einsetzen(a, anfrage(), p, { material, stahl: vorgaben.stablinien.stahl }),
@@ -405,10 +406,10 @@ function profilvorlage(a, neu, holen) {
       zeigen();
     },
     zeilen: [
-      wahlBlock('Reihe', reihenSchalter(e.profil, setzen('profil'), '.cad-wahl')),
+      wahlBlock(t('Reihe'), reihenSchalter(e.profil, setzen('profil'), '.cad-wahl')),
       ...groessenZeilen(e.profil, setzen('profil'), cadZeile),
-      cadZeile('Stahl', materialliste({
-        angabe: feldangabe('profil', 'stahl'), gewaehlt: e.stahl, titel: 'Woraus das Profil ist',
+      cadZeile(t('Stahl'), materialliste({
+        angabe: feldangabe('profil', 'stahl'), gewaehlt: e.stahl, titel: t('Woraus das Profil ist'),
         setzen: setzen('stahl'),
       })),
       drehen,

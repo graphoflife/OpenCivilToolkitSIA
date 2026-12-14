@@ -13,11 +13,10 @@
  * zusammen (ablage.js); gerechnet wird je Projekt.
  */
 
-import {
-  el, ersetzen, melden, undListe,
-} from './dom.js';
+import { el, ersetzen, melden } from './dom.js';
 import { nameUebernehmen } from './maske.js';
 import { rueckfrage } from './fenster.js';
+import { aufzaehlen, t } from './sprache.js';
 import {
   katalog, mappeAendern, naechsterName, projektAendern, projektSetzen, zustand,
 } from './zustand.js';
@@ -29,11 +28,14 @@ export function projekteZeichnen(behaelter, namensfeld) {
   // Wer gerade tippt, behält, was er getippt hat.
   if (document.activeElement !== namensfeld) namensfeld.value = gezeigt.name;
   const mehrere = mappe.projekte.length > 1;
-  const stoffe = katalog('neues_projekt', 'vorlage').materialien.map((m) => m.name).join(' und ');
-  return ersetzen(behaelter, el('div.projektreihe', { role: 'tablist', 'aria-label': 'Projekte' }, [
+  // Wie bisher «A und B und C»: auf Deutsch bleibt der Titel Zeichen für Zeichen.
+  const stoffe = katalog('neues_projekt', 'vorlage').materialien.map((m) => m.name).join(` ${t('und')} `);
+  return ersetzen(behaelter, el('div.projektreihe', { role: 'tablist', 'aria-label': t('Projekte') }, [
     ...mappe.projekte.map((p) => reiter(p, p === gezeigt, mehrere)),
     el('button.knopf.knopf-zart.projekt-neu', {
-      type: 'button', text: '+', title: `Neues Projekt – mit ${stoffe} und je App einer Sandbox`,
+      type: 'button',
+      text: '+',
+      title: t('Neues Projekt – mit {stoffe} und je App einer Sandbox', { stoffe }),
       on: { click: () => projektNeu(namensfeld) },
     }),
   ]));
@@ -46,7 +48,10 @@ function reiter(p, gezeigt, mehrere) {
       on: { click: () => { if (!gezeigt) projektSetzen(p); } },
     }),
     gezeigt && mehrere ? el('button.projekt-weg', {
-      type: 'button', text: '×', title: `«${p.name}» entfernen`, on: { click: () => entfernen(p) },
+      type: 'button',
+      text: '×',
+      title: t('«{name}» entfernen', { name: p.name }),
+      on: { click: () => entfernen(p) },
     }) : null,
   ]);
 }
@@ -59,7 +64,7 @@ function reiter(p, gezeigt, mehrere) {
 export function namensfeldEinrichten(feld) {
   feld.addEventListener('change', () => nameUebernehmen(feld, zustand.projekt.name, {
     pruefen: (name) => (zustand.mappe.projekte.some((p) => p !== zustand.projekt && p.name === name)
-      ? `«${name}» heisst schon ein anderes Projekt` : ''),
+      ? t('«{name}» heisst schon ein anderes Projekt', { name }) : ''),
     setzen: (name) => projektAendern((p) => { p.name = name; }),
   }));
 }
@@ -75,27 +80,28 @@ function projektNeu(namensfeld) {
   mappeAendern((m) => m.projekte.push(neu), neu);
   namensfeld.focus();
   namensfeld.select();
-  melden(`«${neu.name}» angelegt – den Namen ändert das Feld oben.`);
+  melden(t('«{name}» angelegt – den Namen ändert das Feld oben.', { name: neu.name }));
 }
 
 async function entfernen(p) {
   const wahl = await rueckfrage({
-    titel: 'Projekt entfernen',
+    titel: t('Projekt entfernen'),
     zeichen: 'projekte',
     zusatz: p.name,
-    text: `«${p.name}» geht weg, mit allem, was darin steht. Die anderen Projekte bleiben.`,
+    text: t('«{name}» geht weg, mit allem, was darin steht. Die anderen Projekte bleiben.',
+      { name: p.name }),
     wahlen: [{
       wert: 'entfernen',
-      knopf: 'Entfernen',
+      knopf: t('Entfernen'),
       gefahr: true,
-      erklaerung: 'Zurück kommt es nur aus einer gespeicherten Datei.',
+      erklaerung: t('Zurück kommt es nur aus einer gespeicherten Datei.'),
     }],
   });
   if (wahl !== 'entfernen') return;
   const { projekte } = zustand.mappe;
   const i = projekte.indexOf(p);
   mappeAendern((m) => m.projekte.splice(i, 1), projekte[i + 1] ?? projekte[i - 1]);
-  melden(`«${p.name}» entfernt.`);
+  melden(t('«{name}» entfernt.', { name: p.name }));
 }
 
 /**
@@ -107,35 +113,37 @@ async function entfernen(p) {
  * wie sie ist.
  */
 export async function dateiAufnehmen({ mappe, datei, angepasst = [] }) {
-  const namen = (projekte) => undListe(projekte.map((p) => `«${p.name}»`));
+  const namen = (projekte) => aufzaehlen(projekte.map((p) => t('«{name}»', { name: p.name })));
   const zahl = mappe.projekte.length;
   const wie = await rueckfrage({
-    titel: 'Datei öffnen',
+    titel: t('Datei öffnen'),
     zeichen: 'projekte',
     zusatz: datei,
-    text: `Darin ${zahl === 1 ? 'steht ein Projekt' : `stehen ${zahl} Projekte`}: `
-      + `${namen(mappe.projekte)}.${angepasst.length
-        ? ' Die Datei stammt aus einer älteren Fassung; beim Öffnen angepasst – die Datei '
-          + 'selbst bleibt, wie sie ist:'
-        : ''}`,
+    text: (zahl === 1 ? t('Darin steht ein Projekt: {namen}.', { namen: namen(mappe.projekte) })
+      : t('Darin stehen {n} Projekte: {namen}.', { n: zahl, namen: namen(mappe.projekte) }))
+      + (angepasst.length
+        ? ` ${t('Die Datei stammt aus einer älteren Fassung; beim Öffnen angepasst – die Datei '
+          + 'selbst bleibt, wie sie ist:')}`
+        : ''),
     liste: angepasst,
     wahlen: [{
       wert: 'ersetzen',
-      knopf: 'Alles ersetzen',
+      knopf: t('Alles ersetzen'),
       gefahr: true,
-      erklaerung: `Statt ${namen(zustand.mappe.projekte)}.${zustand.ungespeichert
-        ? ' Was seit dem letzten Speichern geändert ist, geht verloren.' : ''}`,
+      erklaerung: t('Statt {namen}.', { namen: namen(zustand.mappe.projekte) })
+        + (zustand.ungespeichert
+          ? ` ${t('Was seit dem letzten Speichern geändert ist, geht verloren.')}` : ''),
     }, {
       wert: 'hinzufuegen',
-      knopf: 'Hinzufügen',
-      erklaerung: 'Hinter den Projekten hier. Ein Name, den es schon gibt, bekommt eine Nummer.',
+      knopf: t('Hinzufügen'),
+      erklaerung: t('Hinter den Projekten hier. Ein Name, den es schon gibt, bekommt eine Nummer.'),
     }],
   });
   if (wie === 'ersetzen') {
     // Angepasst steht nicht mehr da, was in der Datei steht: der Punkt am
     // Speichern-Knopf sagt es.
     projektSetzen(mappe.projekte[0], { mappe, ungespeichert: angepasst.length > 0 });
-    melden(`«${datei}» geöffnet: ${namen(mappe.projekte)}.`);
+    melden(t('«{datei}» geöffnet: {namen}.', { datei, namen: namen(mappe.projekte) }));
   } else if (wie === 'hinzufuegen') {
     const vergeben = new Set(zustand.mappe.projekte.map((p) => p.name));
     const dazu = mappe.projekte.map((p) => {
@@ -145,6 +153,6 @@ export async function dateiAufnehmen({ mappe, datei, angepasst = [] }) {
       return { ...p, name };
     });
     mappeAendern((m) => m.projekte.push(...dazu), dazu[0]);
-    melden(`Aus «${datei}» dazugekommen: ${namen(dazu)}.`);
+    melden(t('Aus «{datei}» dazugekommen: {namen}.', { datei, namen: namen(dazu) }));
   }
 }

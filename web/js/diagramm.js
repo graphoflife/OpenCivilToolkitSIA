@@ -15,6 +15,7 @@
 import { achsenkreuz, legende, NR, strich } from './achsen.js';
 import { hakenSchalter } from './bausteine.js';
 import { el, stilfarbe, svgEl } from './dom.js';
+import { t } from './sprache.js';
 
 
 /**
@@ -67,7 +68,7 @@ export function kurveZeichnen(gesetz, { zeigeZweite = true, beiUmschalten } = {}
   // Die zweite Linie in der Farbe der Kurve: grün, wie für den Spannungsblock verlangt.
   const zweiteFarbe = stilfarbe('kurve');
   const punkte = gesetz.punkte || [];
-  if (!punkte.length) return el('div.leer', { text: 'Keine Kurve vorhanden.' });
+  if (!punkte.length) return el('div.leer', { text: t('Keine Kurve vorhanden.') });
 
   // Die zweite Linie gehört ins Bild, wenn sie gezeigt wird: beim Holz reicht
   // sie weiter als die erste, bis ε_cu.
@@ -119,12 +120,12 @@ export function kurveZeichnen(gesetz, { zeigeZweite = true, beiUmschalten } = {}
       cx: x(marke.eps), cy: y(marke.sigma), r: 3.2,
       fill: stilfarbe('flaeche'), stroke: stilfarbe('blau'), 'stroke-width': 1.6,
     }));
-    const t = svgEl('text', {
+    const schrift = svgEl('text', {
       x: x(marke.eps), y: y(marke.sigma) + (marke.sigma < 0 ? 15 : -8),
       'text-anchor': 'middle', 'font-size': 10.5, fill: stilfarbe('blau-tief'), 'font-weight': 600,
     });
-    t.textContent = marke.text;
-    daten.append(t);
+    schrift.textContent = marke.text;
+    daten.append(schrift);
   }
 
   if (!gesetz.zweite) return el('div.diagramm-huelle', {}, [svg]);

@@ -50,6 +50,7 @@ import {
 import { abstand, auswahlTeil, knotenname } from './cad_modell.js';
 import { cadZeile } from './cad_palette.js';
 import { el, svgEl, zahlfeld } from './dom.js';
+import { t } from './sprache.js';
 import {
   beimVergessen, eintragAendern, eintragVon, katalog, mitteAendern, zustand,
 } from './zustand.js';
@@ -151,7 +152,9 @@ export function amKnoten(a, z, liste, knoten, an, dazu = {}) {
 /** Der Titel der Seitenleiste über gewählten Teilen einer Liste: «Platte P2», «3 Platten», «2 Knoten». */
 export function auswahltitel(a, kennungen, liste) {
   if (kennungen.length === 1) return a.adapter.name(a, kennungen[0]);
-  return `${kennungen.length} ${liste === 'knoten' ? 'Knoten' : a.modell.artVon.get(liste).mehrzahl}`;
+  const n = kennungen.length;
+  // Wie mehrere heissen, sagt die Tafel des Kerns, schon in der Sprache der Seite.
+  return liste === 'knoten' ? t('{n} Knoten', { n }) : t('{n} {teile}', { n, teile: a.modell.artVon.get(liste).mehrzahl });
 }
 
 // ===========================================================================
@@ -210,7 +213,7 @@ export function frischeAntwort(a) {
 /** Warum die Antwort zur jetzigen Zeichnung ausbleibt -- leer, solange nichts schiefging. */
 export function kernfehler(a) {
   const { fehler } = a.adapter.kern;
-  return fehler?.fassung === zustand.fassung ? `Die Zeichnung ist nicht geprüft: ${fehler.text}` : '';
+  return fehler?.fassung === zustand.fassung ? t('Die Zeichnung ist nicht geprüft: {grund}', { grund: fehler.text }) : '';
 }
 
 /**
@@ -306,7 +309,7 @@ export function meldungsliste(a) {
   if (!meldungen.length) return null;
   const z = a.adapter.zeichnung();
   return el('div.qa-meldungen', {}, meldungen.map((m) => el('button.qa-meldung', {
-    type: 'button', text: m.text, class: m.fehler ? '' : 'ist-hinweis', title: 'Wählt, was die Meldung nennt',
+    type: 'button', text: m.text, class: m.fehler ? '' : 'ist-hinweis', title: t('Wählt, was die Meldung nennt'),
     on: { click: () => cadWaehlen(a, [...new Set(m.elemente.map((k) => waehlbarVon(a, z, k)).filter(Boolean))]) },
   })));
 }
@@ -330,7 +333,7 @@ export function listenzeilen(a) {
       type: 'button',
       class: [fehler(kennung) ? 'ist-fehler' : '', spiel.has(waehlt) ? 'ist-gewaehlt' : ''].join(' '),
       dataset: { kennung: waehlt ?? '' },
-      title: texte(kennung).join('\n') || 'Im Zeichenfenster wählen',
+      title: texte(kennung).join('\n') || t('Im Zeichenfenster wählen'),
       on: {
         click: () => {
           vorher();
@@ -365,7 +368,7 @@ export function listengruppen(a, gruppen) {
   if (da.length) return da.map(([titel, zeilen]) => klappgruppe(titel, zeilen, a.adapter.aufgeklappt, 'cad-elemente'));
   if (!nichtsGezeichnet(a.adapter.zeichnung())) return [];
   const werkzeuge = a.einstellung.werkzeuge.map((w) => `${w.text} ${w.taste.toUpperCase()}`).join(', ');
-  return [el('p.leer-zeile', { text: `Noch nichts gezeichnet: ${werkzeuge}.` })];
+  return [el('p.leer-zeile', { text: t('Noch nichts gezeichnet: {werkzeuge}.', { werkzeuge }) })];
 }
 
 // ===========================================================================
@@ -404,10 +407,10 @@ export function auswahlEigenschaften(a, je, zusatz = null) {
   const bauen = listen.size === 1 && !ecken.length && (bau[liste] || bau.sonst);
   if (bauen) return { schluessel, ...bauen(a, z, kennungen, liste) };
   return {
-    titel: `${anzahl} gewählt`,
+    titel: t('{n} gewählt', { n: anzahl }),
     inhalt: [el('p.cad-hinweis-klein', {
-      text: ecken.length ? 'Elemente und einzelne Ecken – verschieben mit V.'
-        : 'Verschiedenes zugleich – verschieben mit V, löschen mit Entf.',
+      text: ecken.length ? t('Elemente und einzelne Ecken – verschieben mit V.')
+        : t('Verschiedenes zugleich – verschieben mit V, löschen mit Entf.'),
     })],
     schluessel,
   };
@@ -428,14 +431,14 @@ function eckenEigenschaften(a, z, schluessel) {
   const einzeln = schluessel.length === 1;
   const { kennung, i } = auswahlTeil(schluessel[0]);
   const linie = a.modell.verzeichnis(z).get(kennung)?.art?.form === 'linie';
-  const ecke = linie ? (i === 0 ? 'Anfang' : 'Ende') : `Ecke ${i + 1}`;
+  const ecke = linie ? (i === 0 ? t('Anfang') : t('Ende')) : t('Ecke {n}', { n: i + 1 });
   return {
-    titel: einzeln ? `${a.adapter.name(a, kennung)} · ${ecke}` : `${schluessel.length} Ecken`,
+    titel: einzeln ? `${a.adapter.name(a, kennung)} · ${ecke}` : t('{n} Ecken', { n: schluessel.length }),
     inhalt: [
       ...lagefelder(a, z, schluessel),
       el('p.cad-hinweis-klein', {
-        text: einzeln ? 'Nur diese Ecke – was sonst an diesem Punkt liegt, bleibt.'
-          : 'Nur diese Ecken – was sonst an ihren Punkten liegt, bleibt.',
+        text: einzeln ? t('Nur diese Ecke – was sonst an diesem Punkt liegt, bleibt.')
+          : t('Nur diese Ecken – was sonst an ihren Punkten liegt, bleibt.'),
       }),
     ],
   };
@@ -481,7 +484,7 @@ export function zahlfeldMitVar({ wert, platzhalter, ...rest }) {
 /** Ja oder nein als Schalter -- auch für mehrere, dann mit «Var». */
 export function jaNein(wert, setzen, titel) {
   return wahlSchalter({
-    werte: mitVar([{ wert: true, beschriftung: 'ja' }, { wert: false, beschriftung: 'nein' }], wert),
+    werte: mitVar([{ wert: true, beschriftung: t('ja') }, { wert: false, beschriftung: t('nein') }], wert),
     gewaehlt: wert === VAR ? VAR : Boolean(wert), setzen, titel,
   });
 }
@@ -534,9 +537,9 @@ export function teilname(a, kennung) {
 /** Ein Teil der Zeichnung mit den Meldungen des Kerns als Titel -- zu lesen beim Darüberfahren. */
 export function mitTitel(knoten, texte) {
   if (texte?.length) {
-    const t = svgEl('title');
-    t.textContent = texte.join('\n');
-    knoten.append(t);
+    const titel = svgEl('title');
+    titel.textContent = texte.join('\n');
+    knoten.append(titel);
   }
   return knoten;
 }

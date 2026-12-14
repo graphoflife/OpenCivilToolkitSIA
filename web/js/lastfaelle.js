@@ -36,7 +36,7 @@ import {
   ausVorlage, eintragAendern, eintragVon, katalog, kernTat, mitteAendern, neueKennung,
 } from './zustand.js';
 
-const lastenText = (n) => `${n} ${n === 1 ? 'Last' : 'Lasten'}`;
+const lastenText = (n) => t('{n} {n:Last|Lasten}', { n });
 
 /**
  * «+» und × der Fälle eines Bauteils tut der Kern (`kernTat`; die Fälle in
@@ -46,7 +46,11 @@ const lastenText = (n) => `${n} ${n === 1 ? 'Last' : 'Lasten'}`;
  * Bis 2026-12-11 stand das hier.
  */
 const fallTat = (frage, wie) => kernTat(frage)
-  .catch((fehler) => melden(`${wie}: ${fehler.message}`, true));
+  .catch((fehler) => melden(wie(fehler.message), true));
+
+/** Die Sätze, mit denen `fallTat` sagt, was nicht ging. */
+const NICHT_GELOESCHT = (meldung) => t('Nicht gelöscht: {meldung}', { meldung });
+const NICHT_ANGELEGT = (meldung) => t('Nicht angelegt: {meldung}', { meldung });
 
 // ===========================================================================
 // Die Fenster
@@ -77,24 +81,26 @@ function lastfaelleInhalt(eintrag, { klasse, eigengewicht }) {
     const n = lasten.filter((last) => last.lastfall === lf.kennung).length;
     return el('div.bs-fall', {}, [
       namensfeld({
-        wert: lf.name, titel: 'Name des Lastfalls – so steht er im Bericht',
+        wert: lf.name, titel: t('Name des Lastfalls – so steht er im Bericht'),
         setzen: (name) => aendern((s) => { s.lastfaelle[i].name = name; }),
       }),
       el('span.bs-fall-zahl', {
-        text: lf.eigengewicht ? `von selbst, ${eigengewicht.text}${n ? ` · dazu ${lastenText(n)}` : ''}`
+        text: lf.eigengewicht
+          ? (n ? t('von selbst, {formel} · dazu {n} {n:Last|Lasten}', { formel: eigengewicht.text, n })
+            : t('von selbst, {formel}', { formel: eigengewicht.text }))
           : lastenText(n),
         title: lf.eigengewicht ? eigengewicht.titel : '',
       }),
       lf.eigengewicht ? el('span') : el('button.weg', {
-        type: 'button', text: '×', title: 'Lastfall löschen',
-        on: { click: () => fallTat((p) => api.fallLoeschen(p, eintrag.kennung, lf.kennung), 'Nicht gelöscht') },
+        type: 'button', text: '×', title: t('Lastfall löschen'),
+        on: { click: () => fallTat((p) => api.fallLoeschen(p, eintrag.kennung, lf.kennung), NICHT_GELOESCHT) },
       }),
     ]);
   };
-  const neuerFall = () => fallTat((p) => api.lastfallAnlegen(p, eintrag.kennung), 'Nicht angelegt');
+  const neuerFall = () => fallTat((p) => api.lastfallAnlegen(p, eintrag.kennung), NICHT_ANGELEGT);
   return [
     ...eintrag.lastfaelle.map(fall),
-    el('button.knopf.knopf-klein', { type: 'button', text: '+ Lastfall', on: { click: neuerFall } }),
+    el('button.knopf.knopf-klein', { type: 'button', text: t('+ Lastfall'), on: { click: neuerFall } }),
   ];
 }
 
@@ -107,7 +113,7 @@ function lastfaelleInhalt(eintrag, { klasse, eigengewicht }) {
 function kombinationenInhalt(eintrag, { arten } = {}) {
   const aendern = (veraenderer) => eintragAendern(eintrag.kennung, veraenderer);
   const art = (k, i) => (arten ? [el('td', {}, [wahlSchalter({
-    werte: arten, gewaehlt: k.art, titel: 'Wofür die Kombination gilt',
+    werte: arten, gewaehlt: k.art, titel: t('Wofür die Kombination gilt'),
     setzen: (wert) => aendern((s) => { s.kombinationen[i].art = wert; }),
   })])] : []);
   const kombination = (k, i) => el('tr', {}, [
@@ -117,28 +123,28 @@ function kombinationenInhalt(eintrag, { arten } = {}) {
     ...art(k, i),
     ...eintrag.lastfaelle.map((lf) => el('td', {}, [zahlfeld({
       wert: k.faktoren[lf.kennung] ?? 0, schritt: 0.05,
-      titel: `Beiwert für «${lf.name}» – 0: zählt nicht`,
+      titel: t('Beiwert für «{name}» – 0: zählt nicht', { name: lf.name }),
       beiAenderung: (w) => aendern((s) => { s.kombinationen[i].faktoren[lf.kennung] = w; }),
     })])),
     el('td', {}, [el('button.weg', {
-      type: 'button', text: '×', title: 'Kombination löschen',
-      on: { click: () => fallTat((p) => api.fallLoeschen(p, eintrag.kennung, k.kennung), 'Nicht gelöscht') },
+      type: 'button', text: '×', title: t('Kombination löschen'),
+      on: { click: () => fallTat((p) => api.fallLoeschen(p, eintrag.kennung, k.kennung), NICHT_GELOESCHT) },
     })]),
   ]);
   const neueKombination = () => fallTat((p) => api.kombinationAnlegen(p, eintrag.kennung),
-    'Nicht angelegt');
-  if (!eintrag.lastfaelle.length) return [el('p.leer-zeile', { text: 'Zuerst einen Lastfall anlegen.' })];
+    NICHT_ANGELEGT);
+  if (!eintrag.lastfaelle.length) return [el('p.leer-zeile', { text: t('Zuerst einen Lastfall anlegen.') })];
   return [
     eintrag.kombinationen.length ? el('div.tabelle-huelle', {}, [el('table.bs-kombinationen', {}, [
       el('thead', {}, [el('tr', {}, [
-        el('th', { text: 'Kombination' }),
-        ...(arten ? [el('th', { text: 'Art' })] : []),
+        el('th', { text: t('Kombination') }),
+        ...(arten ? [el('th', { text: t('Art') })] : []),
         ...eintrag.lastfaelle.map((lf) => el('th', { text: lf.name })),
         el('th'),
       ])]),
       el('tbody', {}, eintrag.kombinationen.map(kombination)),
-    ])]) : el('p.leer-zeile', { text: 'Noch keine Kombination.' }),
-    el('button.knopf.knopf-klein', { type: 'button', text: '+ Kombination', on: { click: neueKombination } }),
+    ])]) : el('p.leer-zeile', { text: t('Noch keine Kombination.') }),
+    el('button.knopf.knopf-klein', { type: 'button', text: t('+ Kombination'), on: { click: neueKombination } }),
   ];
 }
 
@@ -151,16 +157,16 @@ function kombinationenInhalt(eintrag, { arten } = {}) {
  */
 export function lastenKapitel({ dazu = [], arten, ...optionen }) {
   return {
-    titel: 'Lasten',
+    titel: t('Lasten'),
     kapitel: [
       {
-        schluessel: 'lastfaelle', name: 'Lastfälle', titel: 'Lastfälle',
+        schluessel: 'lastfaelle', name: t('Lastfälle'), titel: t('Lastfälle'),
         inhalt: (e) => lastfaelleInhalt(e, optionen),
         stand: (e) => zeilenstand(e.lastfaelle, (n) => t('{n} {n:Lastfall|Lastfälle}', { n }), t('kein Lastfall')),
       },
       ...dazu,
       {
-        schluessel: 'kombinationen', name: 'Lastkombi­nationen', titel: 'Lastkombinationen',
+        schluessel: 'kombinationen', name: t('Lastkombi­nationen'), titel: t('Lastkombinationen'),
         inhalt: (e) => kombinationenInhalt(e, { arten }),
         stand: (e) => zeilenstand(e.kombinationen, (n) => t('{n} {n:Kombination|Kombinationen}', { n }), t('keine')),
       },
@@ -195,7 +201,7 @@ export function lastfallWaehlen(a, ansicht, lastfall) {
 /** Der Lastfall für eine neue Last -- ohne einen sagt eine Meldung, wo er zu wählen ist. */
 export function lastfallFuerNeue(ansicht) {
   const lf = aktiverLastfall(ansicht);
-  if (!lf) melden('Für eine Last zuerst oben in der Leiste einen Lastfall wählen.', true);
+  if (!lf) melden(t('Für eine Last zuerst oben in der Leiste einen Lastfall wählen.'), true);
   return lf;
 }
 
@@ -215,17 +221,17 @@ export function lastfallLeiste(a, ansicht, huelle) {
   if (!huelle) return;
   const faelle = eintragVon(ansicht.kennung)?.lastfaelle || [];
   huelle.replaceChildren(auswahl({
-    werte: [{ wert: '', beschriftung: '– kein Lastfall –' },
+    werte: [{ wert: '', beschriftung: t('– kein Lastfall –') },
       ...faelle.map((x) => ({ wert: x.kennung, beschriftung: x.name }))],
     gewaehlt: aktiverLastfall(ansicht) || '',
-    titel: 'Dessen Lasten zeigt und bearbeitet die Zeichnung',
+    titel: t('Dessen Lasten zeigt und bearbeitet die Zeichnung'),
     beiAenderung: (w) => lastfallWaehlen(a, ansicht, w),
   }));
 }
 
 /** Was dort steht, wo Lasten hingehören, das Bauteil aber noch keinen Lastfall hat. */
 export function ohneLastfall() {
-  return el('p.cad-hinweis-klein', { text: 'Für Lasten zuerst unter «Lastfälle» einen Lastfall anlegen.' });
+  return el('p.cad-hinweis-klein', { text: t('Für Lasten zuerst unter «Lastfälle» einen Lastfall anlegen.') });
 }
 
 /**
@@ -235,7 +241,7 @@ export function ohneLastfall() {
  */
 export function lastfallZeile(eintrag, gewaehlt, setzen, titel) {
   if (!eintrag.lastfaelle.length) return ohneLastfall();
-  return cadZeile('Lastfall', auswahl({
+  return cadZeile(t('Lastfall'), auswahl({
     werte: mitVar(eintrag.lastfaelle.map((x) => ({ wert: x.kennung, beschriftung: x.name })), gewaehlt),
     gewaehlt, titel, beiAenderung: setzen,
   }));
@@ -254,9 +260,9 @@ export function gezeigterLastfall(ansicht) {
  */
 export function lastfallText(ansicht) {
   const lf = gezeigterLastfall(ansicht);
-  if (lf) return el('p.cad-info', { text: `Lastfall «${lf.name}»` });
+  if (lf) return el('p.cad-info', { text: t('Lastfall «{name}»', { name: lf.name }) });
   return eintragVon(ansicht.kennung)?.lastfaelle.length
-    ? el('p.cad-hinweis-klein', { text: 'Kein Lastfall gewählt – oben in der Leiste einen wählen.' })
+    ? el('p.cad-hinweis-klein', { text: t('Kein Lastfall gewählt – oben in der Leiste einen wählen.') })
     : ohneLastfall();
 }
 
@@ -277,8 +283,8 @@ export function punktlastFelder(a, ansicht, z, knoten, felder) {
   const schalten = (w) => a.aendern((zz) => {
     for (const k of knoten) amKnoten(a, zz, 'punktlasten', k, w, { lastfall: lf.kennung });
   });
-  const zeilen = [lastfallText(ansicht), schalterzeile('Punktlast', jaNein(gemeinsam(lasten.map(Boolean)), schalten,
-    `Eine Punktlast an diesem Knoten im Lastfall «${lf.name}»`))];
+  const zeilen = [lastfallText(ansicht), schalterzeile(t('Punktlast'), jaNein(gemeinsam(lasten.map(Boolean)), schalten,
+    t('Eine Punktlast an diesem Knoten im Lastfall «{name}»', { name: lf.name })))];
   if (lasten.some((e) => !e)) return zeilen;
   const kennungen = lasten.map((e) => e.kennung);
   const { wert, setzen } = zugleich(a, z, 'punktlasten', kennungen);
@@ -301,7 +307,7 @@ export function fallname(eintrag, kennung) {
  * (Benutzer, 2026-11-19).
  */
 export function ohneFall(zeile) {
-  return zeile.fall ? 'Der gewählte Fall ist gelöscht.' : 'Kein Fall gewählt.';
+  return zeile.fall ? t('Der gewählte Fall ist gelöscht.') : t('Kein Fall gewählt.');
 }
 
 /**
@@ -320,35 +326,35 @@ export function diagrammzeilen(eintrag, { groessen, vorlage, zusatz = () => null
   const aendern = (veraenderer) => eintragAendern(eintrag.kennung, veraenderer);
   const faelle = [
     ...eintrag.lastfaelle.map((lf) => ({ wert: lf.kennung, beschriftung: lf.name })),
-    ...eintrag.kombinationen.map((k) => ({ wert: k.kennung, beschriftung: `${k.name} (Kombination)` })),
+    ...eintrag.kombinationen.map((k) => ({ wert: k.kennung, beschriftung: t('{name} (Kombination)', { name: k.name }) })),
   ];
   const zeile = (d, i) => el('div.bs-diagrammzeile', {}, [
     el('div.bs-diagrammzeile-kopf', {}, [
       auswahl({
         werte: faelle.some((f) => f.wert === d.fall) ? faelle
-          : [{ wert: d.fall, beschriftung: d.fall ? '– gelöscht, einen Fall wählen –' : '– Fall wählen –' },
+          : [{ wert: d.fall, beschriftung: d.fall ? t('– gelöscht, einen Fall wählen –') : t('– Fall wählen –') },
             ...faelle],
         gewaehlt: d.fall,
-        titel: 'Welcher Lastfall oder welche Kombination',
+        titel: t('Welcher Lastfall oder welche Kombination'),
         beiAenderung: (w) => aendern((s) => { s.diagramme[i].fall = w; }),
       }),
       el('button.weg', {
-        type: 'button', text: '×', title: 'Diagramm löschen',
+        type: 'button', text: '×', title: t('Diagramm löschen'),
         on: { click: () => aendern((s) => { s.diagramme.splice(i, 1); }) },
       }),
     ]),
     zusatz(d, (veraenderer) => aendern((s) => veraenderer(s.diagramme[i]))),
     wahlSchalter({
       werte: groessen(d).map((g) => ({ wert: g.wert, beschriftung: g.beschriftung, titel: g.titel })),
-      gewaehlt: d.groesse, titel: 'Was das Diagramm zeigt',
+      gewaehlt: d.groesse, titel: t('Was das Diagramm zeigt'),
       setzen: (w) => aendern((s) => { s.diagramme[i].groesse = w; }),
       klasse: '.ist-umbruch',
     }),
   ]);
   return [
     ...(eintrag.diagramme.length ? eintrag.diagramme.map(zeile)
-      : [el('div.leer', { text: 'Noch kein Diagramm.' })]),
-    anfuegenKnopf('Diagramm', () => aendern((s) => {
+      : [el('div.leer', { text: t('Noch kein Diagramm.') })]),
+    anfuegenKnopf(t('Diagramm'), () => aendern((s) => {
       s.diagramme.push(ausVorlage(vorlage, {
         fall: s.kombinationen[0]?.kennung || s.lastfaelle[0]?.kennung || '',
       }));

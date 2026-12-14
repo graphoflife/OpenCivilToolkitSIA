@@ -63,10 +63,11 @@ from typing import Any, Callable, Dict, Mapping, Optional, Sequence, Tuple
 from opencivil.core.berechnung import Vorgabe
 from opencivil.core.einheiten import Einheit, Groesse
 from opencivil.core.protokoll import Abschnitt
+from opencivil.core.sprache import T, eingesetzt
 from opencivil.core.wert import WertDef
 
 #: Wofür «#» in der Beschreibung eines wiederholten Feldes steht.
-SCHICHT = "Schicht"
+SCHICHT = T("Schicht")
 
 
 def mit_index(zeichen: str, i: int) -> str:
@@ -159,14 +160,15 @@ class Feld:
     def nummeriert(self, i: int) -> "Feld":
         """Das Feld der Schicht ``i``: ``d`` wird ``d_1``, sein Zeichen ``d_{1}``, «#» «Schicht 1»."""
         return replace(self, kurz=f"{self.kurz}_{i}", zeichen=mit_index(self.zeichen, i),
-                       beschreibung=self.beschreibung.replace("#", f"{SCHICHT} {i}"))
+                       beschreibung=eingesetzt(self.beschreibung, "#", T("Schicht {nummer}", nummer=i)))
 
     def als_dict(self) -> Dict[str, Any]:
         """
         Was die Maske von ihm braucht -- «#» steht dort für die Schicht ihrer
         Karte. ``bis``, ``fest`` und ``leer`` nur, wo es sie gibt.
         """
-        beschreibung = self.beschreibung.replace("#", SCHICHT)
+        # Nicht ``str.replace``: es gäbe die Beschreibung deutsch zurück.
+        beschreibung = eingesetzt(self.beschreibung, "#", SCHICHT)
         angabe = {"feld": self.kurz, "zeichen": self.zeichen,
                   "beschriftung": self.beschriftung or beschreibung, "beschreibung": beschreibung,
                   "referenz": self.referenz, "schritt": self.schritt, "hinweis": self.hinweis}

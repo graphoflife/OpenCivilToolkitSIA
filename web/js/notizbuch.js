@@ -28,6 +28,7 @@
 import { el, ersetzen } from './dom.js';
 import { anker, zerlegen } from './markdown.js';
 import { bloeckeZeichnen, seitentitel } from './notizbuch_seite.js';
+import { t } from './sprache.js';
 
 /** Das Projektverzeichnis -- dort liegt notizbuch/, lokal wie auf GitHub Pages. */
 const WURZEL = new URL('../../', import.meta.url);
@@ -42,11 +43,21 @@ let angezeigt = null;
 
 /** Wie eine Seite heisst, die erzeugt ist -- als Zeile unter ihrem Titel. */
 const HERKUNFT = {
-  formel: 'Erzeugt aus dem Code · Theorie von Hand',
-  thema: 'Erzeugt aus dem Code · Theorie von Hand',
-  verzeichnis: 'Erzeugt aus dem Code',
-  modul: 'Erzeugt aus den Docstrings',
-  lexikon: 'Erzeugt aus den Tafeln der Sprachen',
+  formel: t('Erzeugt aus dem Code · Theorie von Hand'),
+  thema: t('Erzeugt aus dem Code · Theorie von Hand'),
+  verzeichnis: t('Erzeugt aus dem Code'),
+  modul: t('Erzeugt aus den Docstrings'),
+  lexikon: t('Erzeugt aus den Tafeln der Sprachen'),
+};
+
+/** Wie die Suche die Art einer Seite nennt, neben ihrem Namen. */
+const ARTNAME = {
+  formel: t('formel'),
+  thema: t('thema'),
+  notiz: t('notiz'),
+  verzeichnis: t('verzeichnis'),
+  modul: t('modul'),
+  lexikon: t('lexikon'),
 };
 
 /**
@@ -59,16 +70,16 @@ const HERKUNFT = {
 export function notizbuchEinrichten({ knoepfe, ansicht }) {
   Object.assign(knoten, { knoepfe, ansicht, fenstertitel: document.title });
   knoten.suche = el('input.nb-suche', {
-    type: 'search', placeholder: 'Suchen: Name, Zeichen, Thema …',
-    'aria-label': 'Im Notizbuch suchen',
+    type: 'search', placeholder: t('Suchen: Name, Zeichen, Thema …'),
+    'aria-label': t('Im Notizbuch suchen'),
     on: { input: sucheZeigen, keydown: sucheTaste },
   });
-  knoten.baum = el('nav.nb-baum', { 'aria-label': 'Inhalt des Notizbuchs' });
+  knoten.baum = el('nav.nb-baum', { 'aria-label': t('Inhalt des Notizbuchs') });
   knoten.leiste = el('div.nb-leiste', {}, [
     el('div.nb-leiste-kopf', {}, [
       knoten.suche,
       el('button.knopf.knopf-zart.nb-schliessen', {
-        text: '×', title: 'Schliessen (Esc)', 'aria-label': 'Notizbuch schliessen',
+        text: '×', title: t('Schliessen (Esc)'), 'aria-label': t('Notizbuch schliessen'),
         on: { click: schliessen },
       }),
     ]),
@@ -76,7 +87,7 @@ export function notizbuchEinrichten({ knoepfe, ansicht }) {
   ]);
   knoten.seite = el('article.nb-seite');
   knoten.inhaltKnopf = el('button.knopf.nb-inhalt-knopf', {
-    text: 'Inhalt', on: { click: () => knoten.ansicht.classList.toggle('nb-leiste-offen') },
+    text: t('Inhalt'), on: { click: () => knoten.ansicht.classList.toggle('nb-leiste-offen') },
   });
   ersetzen(ansicht, knoten.leiste, el('div.nb-lesespalte', {}, [knoten.inhaltKnopf, knoten.seite]));
 
@@ -160,7 +171,9 @@ async function folgen() {
     const name = ziel.name || v.start;
     await seiteZeigen(name, ziel.abschnitt);
   } catch (fehler) {
-    ersetzen(knoten.seite, el('p.nb-fehlt', { text: `Das Notizbuch ist nicht ladbar: ${fehler.message}` }));
+    ersetzen(knoten.seite, el('p.nb-fehlt', {
+      text: t('Das Notizbuch ist nicht ladbar: {meldung}', { meldung: fehler.message }),
+    }));
   }
 }
 
@@ -247,7 +260,7 @@ async function seiteZeigen(name, abschnitt) {
   if (!seite) {
     angezeigt = null;
     ersetzen(knoten.seite, el('h1', { text: name }),
-      el('p.nb-fehlt', { text: 'Diese Seite gibt es im Notizbuch nicht.' }));
+      el('p.nb-fehlt', { text: t('Diese Seite gibt es im Notizbuch nicht.') }));
     return;
   }
   if (angezeigt !== seite.pfad) {
@@ -256,7 +269,7 @@ async function seiteZeigen(name, abschnitt) {
     const { titel, rumpf } = seitentitel(bloecke, seite.name);
     const ordner = seite.pfad.split('/').slice(0, -1);
     ersetzen(knoten.seite,
-      el('div.nb-pfad', { text: ordner.join(' › ') || 'Notizbuch' }),
+      el('div.nb-pfad', { text: ordner.join(' › ') || t('Notizbuch') }),
       el('h1.nb-titel', { text: titel }),
       kopf.erzeugt && HERKUNFT[seite.art] ? el('div.nb-herkunft', { text: HERKUNFT[seite.art] }) : null,
       ...bloeckeZeichnen(rumpf, hilfeFuer(seite, v)));
@@ -273,9 +286,9 @@ function hilfeFuer(seite, v) {
   const ordner = seite.pfad.split('/').slice(0, -1);
   const aufloesen = (pfad) => {
     const teile = [...ordner];
-    for (const t of decodeURI(pfad).split('/')) {
-      if (t === '..') teile.pop();
-      else if (t && t !== '.') teile.push(t);
+    for (const stueck of decodeURI(pfad).split('/')) {
+      if (stueck === '..') teile.pop();
+      else if (stueck && stueck !== '.') teile.push(stueck);
     }
     return teile.join('/');
   };
@@ -371,7 +384,7 @@ function treffer(v, frage) {
     if (name.includes(f)) return 1;
     if ((s.zeichen ?? []).some((z) => sucheNormal(z).includes(f))) return 2;
     if ([...(s.themen ?? []), ...(s.stichworte ?? []), s.kurz ?? '']
-      .some((t) => sucheNormal(t).includes(f))) return 3;
+      .some((wort) => sucheNormal(wort).includes(f))) return 3;
     return null;
   };
   return v.seiten.map((s) => [rang(s), s]).filter(([r]) => r !== null)
@@ -390,8 +403,8 @@ async function sucheZeigen() {
   ersetzen(knoten.baum, liste.length
     ? el('div.nb-treffer', {}, liste.slice(0, 60).map((s) => el('a.nb-eintrag', {
       href: adresse(s.name), dataset: { pfad: s.pfad },
-    }, [s.name, el('span.nb-art', { text: s.art })])))
-    : el('p.leer-zeile', { text: 'Nichts gefunden.' }));
+    }, [s.name, el('span.nb-art', { text: ARTNAME[s.art] ?? s.art })])))
+    : el('p.leer-zeile', { text: t('Nichts gefunden.') }));
 }
 
 async function sucheTaste(e) {

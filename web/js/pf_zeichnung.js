@@ -26,6 +26,7 @@ import {
 } from './gb_skizze.js';
 import { querschnittKarte } from './pf_querschnitt.js';
 import { verlaufKarten } from './pf_verlauf.js';
+import { t } from './sprache.js';
 import { eintragVon, feldangabe, katalog, stellung, zustand } from './zustand.js';
 
 const RAND = 16;
@@ -43,12 +44,12 @@ const BREITE_PFAHL = [12, 48];
 const BALKEN = 130;
 
 /** Tiefe, Massstab und die Breite, in der der Pfahl gezeichnet wird. */
-function massstab(t) {
-  const schichten = lagen(t.schichten);
-  const fuss = Math.max(t.t_K, 0) + Math.max(t.L, 0);
+function massstab(pfahl) {
+  const schichten = lagen(pfahl.schichten);
+  const fuss = Math.max(pfahl.t_K, 0) + Math.max(pfahl.L, 0);
   const tiefe = Math.max(schichten.length ? schichten[schichten.length - 1].z_u : 0, fuss, 1e-3);
   const k = HOEHE / tiefe;
-  const echt = (t.D / 1000) * k;
+  const echt = (pfahl.D / 1000) * k;
   const breite = Math.min(Math.max(echt, BREITE_PFAHL[0]), BREITE_PFAHL[1]);
   return { schichten, tiefe, fuss, k, breite, verzerrt: Math.abs(breite - echt) > 0.05 * echt };
 }
@@ -72,15 +73,15 @@ function festigkeit(s) {
  * Spitzendruck. `d` ist, was der Kern dazu sagt, oder nichts, solange nicht
  * gerechnet ist.
  */
-function situationsbild(t, d) {
-  const { schichten, tiefe, fuss, k, breite } = massstab(t);
+function situationsbild(pfahl, d) {
+  const { schichten, tiefe, fuss, k, breite } = massstab(pfahl);
   const y0 = RAND + OBEN;
   const y = (z) => y0 + z * k;
   const rechts = BREITE - RAND;
   const hoehe = Math.round(y(tiefe) + UNTEN + RAND);
   const svg = svgEl('svg', {
     viewBox: `0 0 ${BREITE} ${hoehe}`, class: 'gb-bild', role: 'img',
-    'aria-label': `Situation des Pfahls ${t.name}`,
+    'aria-label': t('Situation des Pfahls {name}', { name: pfahl.name }),
   });
   const zeichne = (...teile) => svg.append(...teile.filter(Boolean));
 
@@ -100,7 +101,7 @@ function situationsbild(t, d) {
   });
 
   // -- Die Tiefen links: Grenzen der Schichten, Kopf und Fuss ---------------
-  const tiefen = [...new Set([0, ...schichten.map((s) => s.z_u), Math.max(t.t_K, 0), fuss])]
+  const tiefen = [...new Set([0, ...schichten.map((s) => s.z_u), Math.max(pfahl.t_K, 0), fuss])]
     .sort((a, b) => a - b);
   let letzte = -Infinity;
   for (const z of tiefen) {
@@ -114,31 +115,31 @@ function situationsbild(t, d) {
   zeichne(linie([[LINKS, y0], [rechts, y0]], 'gb-gelaende'));
 
   // -- Grundwasser, gestrichelt, das Zeichen rechts --------------------------
-  if (t.t_w >= 0 && t.t_w <= tiefe) {
+  if (pfahl.t_w >= 0 && pfahl.t_w <= tiefe) {
     zeichne(
-      linie([[LINKS, y(t.t_w)], [rechts, y(t.t_w)]], 'gb-wasser'),
-      wasserzeichen([rechts - 34, y(t.t_w)], 'GW'),
+      linie([[LINKS, y(pfahl.t_w)], [rechts, y(pfahl.t_w)]], 'gb-wasser'),
+      wasserzeichen([rechts - 34, y(pfahl.t_w)], t('GW')),
     );
   }
 
   // -- Der Pfahl, beim Mikropfahl mit dem Tragglied --------------------------
-  const [kopf, unten] = [y(Math.max(t.t_K, 0)), y(fuss)];
+  const [kopf, unten] = [y(Math.max(pfahl.t_K, 0)), y(fuss)];
   const [l, r] = [ACHSE - breite / 2, ACHSE + breite / 2];
-  const mikro = t.art === 'mikropfahl';
+  const mikro = pfahl.art === 'mikropfahl';
   zeichne(svgEl('rect', {
     x: l.toFixed(1), y: kopf.toFixed(1), width: breite.toFixed(1),
     height: (unten - kopf).toFixed(1), class: mikro ? 'pf-verpresskoerper' : 'gb-fundament',
   }));
   if (mikro) {
-    const stab = Math.min(Math.max((t.d_a / 1000) * k, 3), breite - 4);
+    const stab = Math.min(Math.max((pfahl.d_a / 1000) * k, 3), breite - 4);
     zeichne(svgEl('rect', {
       x: (ACHSE - stab / 2).toFixed(1), y: kopf.toFixed(1), width: stab.toFixed(1),
       height: (unten - kopf).toFixed(1), class: 'pf-stahl',
     }));
   }
   zeichne(
-    text(r + 6, kopf - 7, [`D = ${zahl(t.D, 0)} mm`], { klasse: 'gb-masstext' }),
-    mass([l - 12, kopf], [l - 12, unten], [`L = ${zahl(t.L, 2)} m`], { seite: 'links' }),
+    text(r + 6, kopf - 7, [`D = ${zahl(pfahl.D, 0)} mm`], { klasse: 'gb-masstext' }),
+    mass([l - 12, kopf], [l - 12, unten], [`L = ${zahl(pfahl.L, 2)} m`], { seite: 'links' }),
   );
 
   // -- Mantelreibung je Stück, Spitzendruck unter dem Fuss -------------------
@@ -172,9 +173,9 @@ function situationsbild(t, d) {
  * Bemessungswerte, was massgebend ist. Dazu, was nur das Bild weiss: dass
  * der Pfahl nicht massstäblich breit ist.
  */
-function legendeVon(t, d) {
-  const zeilen = d ? [...d.legende] : [textzeile('Noch nicht gerechnet.')];
-  if (massstab(t).verzerrt) zeilen.push(textzeile('Die Breite des Pfahls ist nicht massstäblich.'));
+function legendeVon(pfahl, d) {
+  const zeilen = d ? [...d.legende] : [textzeile(t('Noch nicht gerechnet.'))];
+  if (massstab(pfahl).verzerrt) zeilen.push(textzeile(t('Die Breite des Pfahls ist nicht massstäblich.')));
   return legende(zeilen);
 }
 
@@ -184,13 +185,13 @@ function legendeVon(t, d) {
  * die Tiefe (pf_verlauf.js). Das Panel darum baut bericht.js.
  */
 export function pfahlKarten(kennung) {
-  const t = eintragVon(kennung);
-  if (!t) return [];
+  const pfahl = eintragVon(kennung);
+  if (!pfahl) return [];
   const d = zustand.loesung?.zeichendaten?.[kennung];
-  const bild = situationsbild(t, d);
-  return [karte('Situation', [
+  const bild = situationsbild(pfahl, d);
+  return [karte(t('Situation'), [
     el('div.gb-bildhuelle', {}, [bild]),
-    legendeVon(t, d),
+    legendeVon(pfahl, d),
   ], { bild, klasse: 'ist-breit' }), querschnittKarte(d?.querschnitt), ...verlaufKarten(d)]
     .filter(Boolean);
 }

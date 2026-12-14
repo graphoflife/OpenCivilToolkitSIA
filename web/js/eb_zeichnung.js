@@ -30,6 +30,7 @@ import { verlaufKarte } from './eb_verlauf.js';
 import {
   BREITE, legende, linie, pfeil, schraffur, text, textzeile, zahl,
 } from './gb_skizze.js';
+import { t } from './sprache.js';
 import { eintragVon, zustand } from './zustand.js';
 
 const RAND = 16;
@@ -80,7 +81,9 @@ function kugeln(h, z, y, mitte, massen, m) {
   return massen.map((g, i) => (g.m > 0 && R > 0 ? mitTitel(svgEl('circle', {
     cx: mitte.toFixed(1), cy: y(z[i]).toFixed(1),
     r: (R * Math.sqrt(g.m / schwerste)).toFixed(1), class: 'eb-masse',
-  }), [`${h.geschosse[i].name}: W = ${zahl(g.W, 0)} kN, m = ${zahl(g.m, 0)} t`]) : null));
+  }), [t('{wort}: {wert}', {
+    wort: h.geschosse[i].name, wert: `W = ${zahl(g.W, 0)} kN, m = ${zahl(g.m, 0)} t`,
+  })]) : null));
 }
 
 /**
@@ -146,10 +149,10 @@ function bild(h, d, a) {
   const hoehe = RAND + OBEN + a.hoch + UNTEN + RAND;
   const svg = svgEl('svg', {
     viewBox: `0 0 ${BREITE} ${hoehe}`, class: 'gb-bild', role: 'img',
-    'aria-label': `Ersatzkräfte des Gebäudes ${h.name}`,
+    'aria-label': t('Ersatzkräfte des Gebäudes {name}', { name: h.name }),
   });
   richtungen.forEach((r, i) => {
-    const titel = r ? `Richtung ${r.richtung}` : 'Ansicht';
+    const titel = r ? t('Richtung {richtung}', { richtung: r.richtung }) : t('Ansicht');
     svg.append(...ansicht(h, a, r, RAND + i * (breite + RAND), breite, k, titel, massen)
       .filter(Boolean));
   });
@@ -165,13 +168,13 @@ function bild(h, d, a) {
 function teiltabelle(d) {
   const richtungen = (d?.richtungen || []).filter((r) => r.teile.length);
   if (!richtungen.length) return null;
-  const kopf = ['Teil', ...richtungen.flatMap((r) => [`Anteil ${r.richtung}`,
+  const kopf = [t('Teil'), ...richtungen.flatMap((r) => [t('Anteil {richtung}', { richtung: r.richtung }),
     `V_${r.richtung} [kN]`, `M_${r.richtung} [kNm]`])];
   return el('table.eb-teile', {}, [
-    el('caption', { text: 'Am Fuss, je Teil des Kerns: sein Anteil an I, Querkraft und Moment' }),
-    el('thead', {}, [el('tr', {}, kopf.map((t) => el('th', { text: t })))]),
-    el('tbody', {}, richtungen[0].teile.map((t, i) => el('tr', {}, [
-      el('td', { text: String(t.nummer) }),
+    el('caption', { text: t('Am Fuss, je Teil des Kerns: sein Anteil an I, Querkraft und Moment') }),
+    el('thead', {}, [el('tr', {}, kopf.map((spalte) => el('th', { text: spalte })))]),
+    el('tbody', {}, richtungen[0].teile.map((teil, i) => el('tr', {}, [
+      el('td', { text: String(teil.nummer) }),
       ...richtungen.flatMap((r) => [
         el('td', { text: `${zahl(100 * r.teile[i].anteil, 1)} %` }),
         el('td', { text: zahl(r.teile[i].V, 0) }),
@@ -201,10 +204,10 @@ export function erdbebenKarten(kennung) {
   const d = roh && (roh.richtungen.every((r) => r.kraefte.length === h.geschosse.length)) ? roh : null;
   const a = aufriss(h.geschosse);
   const abbild = bild(h, d, a);
-  return [karte('Ersatzkräfte', [
+  return [karte(t('Ersatzkräfte'), [
     el('div.gb-bildhuelle', {}, [abbild]),
     teiltabelle(d),
     meldungen(d),
-    legende(d ? d.legende : [textzeile('Noch nicht gerechnet.')]),
+    legende(d ? d.legende : [textzeile(t('Noch nicht gerechnet.'))]),
   ].filter(Boolean), { bild: abbild, klasse: 'ist-breit' }), verlaufKarte(h, d, a)].filter(Boolean);
 }

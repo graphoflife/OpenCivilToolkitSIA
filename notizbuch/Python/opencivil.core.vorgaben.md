@@ -1,5 +1,5 @@
 ---
-erzeugt: a5261f2eb0ff
+erzeugt: 40026e942fd0
 art: modul
 tags: [modul]
 ---
@@ -185,13 +185,14 @@ Wie eine Stellung im Katalog heisst: ihr Wert – ja und nein wie in JavaScript.
 
 ## Konstanten
 
-- `SCHICHT = 'Schicht'` – Wofür «#» in der Beschreibung eines wiederholten Feldes steht.
+- `SCHICHT = T('Schicht')` – Wofür «#» in der Beschreibung eines wiederholten Feldes steht.
 
 ## Braucht
 
 - [[opencivil.core.berechnung]]
 - [[opencivil.core.einheiten]]
 - [[opencivil.core.protokoll]]
+- [[opencivil.core.sprache]]
 - [[opencivil.core.wert]]
 
 ## Gebraucht von

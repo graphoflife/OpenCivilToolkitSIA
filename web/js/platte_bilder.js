@@ -24,6 +24,7 @@ import {
   el, stilfarbe, svgEl, zahlfeld,
 } from './dom.js';
 import { spannungskarten } from './spannungsbild.js';
+import { t } from './sprache.js';
 import { eintragAendern, eintragVon, feldangabe } from './zustand.js';
 
 const BREITE = 720;
@@ -55,9 +56,9 @@ export function plattenkarten(kennung, eintrag, loesung) {
   const eigene = Object.values(loesung.linien || {}).filter((linie) => linie.bauteil === kennung);
   const querschnitt = querschnittZeichnen(eintrag, loesung.werte || {});
   return [
-    karte('Querschnitt', [querschnitt], { bild: querschnitt }),
+    karte(t('Querschnitt'), [querschnitt], { bild: querschnitt }),
     ...eigene.map((linie) => diagrammZeichnen(linie))
-      .map((bild) => karte('M-N-Interaktionsdiagramm', [bild], { bild })),
+      .map((bild) => karte(t('M-N-Interaktionsdiagramm'), [bild], { bild })),
     ...querkraftkurven(loesung, kennung),
     ...neigungskurven(loesung, kennung),
     ...spannungskarten(kennung, loesung),
@@ -88,15 +89,15 @@ function querkraftkurven(loesung, querschnitt) {
 
   return alle.map(([, kurve]) => {
     const bild = querkraftkurveZeichnen(kurve);
-    return karte(`Querkraft über Moment – ${kurve.name}`, [
+    return karte(t('Querkraft über Moment – {name}', { name: kurve.name }), [
       bild,
       el('div.kurvenfuss', {}, [
-        el('span.kurvenfuss-name', { text: 'gilt für N_Ed =' }),
+        el('span.kurvenfuss-name', { text: t('gilt für N_Ed =') }),
         zahlfeld({
           wert: gewaehlt, schritt: 50, angabe,
           leer: null, platzhalter: String(kurve.N_Ed),
-          titel: `N in ${angabe.einheit}, Zug positiv; leer: die des ersten Falls. `
-            + 'Nur Punkte mit genau diesem N liegen auf der Kurve.',
+          titel: t('N in {einheit}, Zug positiv; leer: die des ersten Falls. '
+            + 'Nur Punkte mit genau diesem N liegen auf der Kurve.', { einheit: angabe.einheit }),
           beiAenderung: (v) => eintragAendern(querschnitt, (q) => {
             q.querkraftkurve_normalkraft = v;
           }),
@@ -122,15 +123,16 @@ function neigungskurven(loesung, querschnitt) {
 
   return alle.map(([, kurve]) => {
     const bild = neigungskurveZeichnen(kurve);
-    return karte(`Querkraft über Neigung – ${kurve.name}`, [
+    return karte(t('Querkraft über Neigung – {name}', { name: kurve.name }), [
       bild,
       el('div.kurvenfuss', {}, [
         el('span.kurvenfuss-name', { text: `d = ${masszahl(kurve.d, kurve.groessen.d)}` }),
         el('span.kurvenhinweis', {
           text: kurve.zug
-            ? `Normalzug: α_min = ${masszahl(kurve.alpha_min, kurve.groessen.alpha)}`
-              + ' – unter Zug mindestens 40°. Ausserhalb der Grenzen ist die Kurve blass gezeichnet.'
-            : 'Ausserhalb von α_min und α_max ist die Kurve blass gezeichnet.',
+            ? t('Normalzug: α_min = {alpha} – unter Zug mindestens 40°. '
+              + 'Ausserhalb der Grenzen ist die Kurve blass gezeichnet.',
+            { alpha: masszahl(kurve.alpha_min, kurve.groessen.alpha) })
+            : t('Ausserhalb von α_min und α_max ist die Kurve blass gezeichnet.'),
         }),
       ]),
     ], { bild });
@@ -246,6 +248,13 @@ function buegelStellen(soll, kreise, luft, breite) {
     .find(frei) ?? mm);
 }
 
+/** Die Beschriftung eines Postens im Querschnitt: «1. Grund ⌀18 @ 150 (x)». */
+function zetteltext(bew) {
+  const werte = { lage: bew.lage, menge: bew.menge, richtung: bew.richtung };
+  return bew.art === 'grund' ? t('{lage}. Grund {menge} ({richtung})', werte)
+    : t('{lage}. Zulage {menge} ({richtung})', werte);
+}
+
 /**
  * Zeichnet den Plattenquerschnitt mit seinen vier Bewehrungslagen.
  *
@@ -261,7 +270,7 @@ export function querschnittZeichnen(eintrag, werte) {
   const h = zahl(eintrag.werte.h);
   const b = zahl(eintrag.werte.b);
   const mass = (name, id) => `${name} = ${masszahl(werte[id].zahl, werte[id], 0)}`;
-  if (!h || !b) return el('div.leer', { text: 'Geometrie fehlt.' });
+  if (!h || !b) return el('div.leer', { text: t('Geometrie fehlt.') });
 
   const BREITE = 660;
   const RAND = { oben: 26, unten: 40, links: 62, rechts: 168 };
@@ -276,7 +285,7 @@ export function querschnittZeichnen(eintrag, werte) {
 
   const svg = svgEl('svg', {
     class: 'qs', viewBox: `0 0 ${BREITE} ${HOEHE}`, xmlns: NR,
-    role: 'img', 'aria-label': 'Plattenquerschnitt',
+    role: 'img', 'aria-label': t('Plattenquerschnitt'),
   });
 
   svg.append(svgEl('rect', {
@@ -315,8 +324,7 @@ export function querschnittZeichnen(eintrag, werte) {
     }));
     zettel.push({
       soll: y(z), anker: y(z), farbe: farbe.y, schrift: schrift.y,
-      text: `${bew.lage}. ${bew.art === 'grund' ? 'Grund' : 'Zulage'} `
-          + `${bew.menge} (${bew.richtung})`,
+      text: zetteltext(bew),
     });
   }
 
@@ -349,8 +357,7 @@ export function querschnittZeichnen(eintrag, werte) {
     }
     zettel.push({
       soll: y(z), anker: y(z), farbe: farbe.x, schrift: schrift.x,
-      text: `${bew.lage}. ${bew.art === 'grund' ? 'Grund' : 'Zulage'} `
-          + `${bew.menge} (${bew.richtung})`,
+      text: zetteltext(bew),
     });
   }
 
@@ -400,7 +407,7 @@ export function querschnittZeichnen(eintrag, werte) {
     x1: RAND.links - 16, y1: y(0), x2: RAND.links - 16, y2: y(h),
     stroke: stilfarbe('schrift-matt'), 'stroke-width': 1,
   }));
-  for (const [wert, text] of [[0, 'OK'], [h, 'UK']]) {
+  for (const [wert, text] of [[0, t('OK', {}, 'kante')], [h, t('UK', {}, 'kante')]]) {
     svg.append(svgEl('line', {
       x1: RAND.links - 21, y1: y(wert), x2: RAND.links - 11, y2: y(wert),
       stroke: stilfarbe('schrift-matt'), 'stroke-width': 1,
@@ -430,13 +437,13 @@ export function querschnittZeichnen(eintrag, werte) {
   return el('div.diagramm-huelle', {}, [
     svg,
     legende([
-      [punkt(farbe.x), 'x-Richtung (angeschnitten)'],
-      [strich(farbe.y, { breite: 3 }), 'y-Richtung (durchgezogen, in der Schnittebene)'],
+      [punkt(farbe.x), t('x-Richtung (angeschnitten)')],
+      [strich(farbe.y, { breite: 3 }), t('y-Richtung (durchgezogen, in der Schnittebene)')],
       // Der Bügel steht im Bild senkrecht, und so auch seine Probe.
       mitBuegeln ? [el('i', {
         style: { background: violett, borderRadius: '1px', width: '3px', height: '12px' },
-      }), 'Querkraftbewehrung (Abstand wie Teilung y)'] : null,
-      'blasser = Zulage',
+      }), t('Querkraftbewehrung (Abstand wie Teilung y)')] : null,
+      t('blasser = Zulage'),
     ]),
   ]);
 }
@@ -447,7 +454,7 @@ export function diagrammZeichnen(linie) {
   const massgebend = linie.massgebend;
   const vergleich = linie.vergleich;
   const knicklinie = linie.knicklinie;
-  if (!massgebend?.punkte?.length) return el('div.leer', { text: 'Keine Resistenzlinie.' });
+  if (!massgebend?.punkte?.length) return el('div.leer', { text: t('Keine Resistenzlinie.') });
   const alle = [...massgebend.punkte, ...(vergleich?.punkte || []), ...(knicklinie?.punkte || [])];
 
   const alleM = alle.map((p) => p.M);
@@ -471,7 +478,7 @@ export function diagrammZeichnen(linie) {
   const { svg, daten, x, y } = achsenkreuz({
     breite: BREITE, hoehe: HOEHE, rand: RAND,
     attribute: {
-      class: 'mn', xmlns: NR, role: 'img', 'aria-label': 'M-N-Interaktionsdiagramm',
+      class: 'mn', xmlns: NR, role: 'img', 'aria-label': t('M-N-Interaktionsdiagramm'),
     },
     x: { bereich: [mMin, mMax], teilung: {}, null: true, titel: achsentitel(gM) },
     y: { bereich: [nMin, nMax], teilung: {}, null: true, titel: achsentitel(gN) },
@@ -507,9 +514,9 @@ export function diagrammZeichnen(linie) {
         cx: x(p.M), cy: y(p.N), r: 3, fill: ton.massgebend,
         stroke: stilfarbe('flaeche'), 'stroke-width': 1.2,
       });
-      const t = svgEl('title');
-      t.textContent = `${p.name}\nM = ${masszahl(p.M, gM)}, N = ${masszahl(p.N, gN)}`;
-      ecke.append(t);
+      const eckentitel = svgEl('title');
+      eckentitel.textContent = `${p.name}\nM = ${masszahl(p.M, gM)}, N = ${masszahl(p.N, gN)}`;
+      ecke.append(eckentitel);
       daten.append(ecke);
     }
   }
@@ -524,7 +531,7 @@ export function diagrammZeichnen(linie) {
       // Der Grad kommt fertig gesetzt aus dem Kern: gerundet stuende bei
       // 0.9996 «1.000» neben «nicht erfüllt».
       titel: `${k.name}\nM_Ed = ${masszahl(k.M_Ed, gM)}, N_Ed = ${masszahl(k.N_Ed, gN)}`
-        + `\n${k.hinweis || `Erfüllungsgrad α_eff = ${k.grad_text} (${k.massstab_text})`}`
+        + `\n${k.hinweis || t('Erfüllungsgrad α_eff = {grad} ({massstab})', { grad: k.grad_text, massstab: k.massstab_text })}`
         + `\n${standwort(k.stand)}`,
     });
   }
@@ -565,9 +572,9 @@ export function diagrammZeichnen(linie) {
     });
     const kt = svgEl('title');
     kt.textContent =
-      `Knicken – ${k.name}\nN_Ed = ${masszahl(k.N_Ed, gN)}`
+      `${t('Knicken – {name}', { name: k.name })}\nN_Ed = ${masszahl(k.N_Ed, gN)}`
       + `\nM_Ed,1 = ${masszahl(k.M_Ed_1, gM)} → M_Ed,II = ${masszahl(k.M_Ed_II, gM)}`
-      + `\nN_Rd = ${masszahl(k.N_Rd, gN)} bei M = ${masszahl(k.M_bei_N_Rd, gM)}`
+      + `\n${t('N_Rd = {n} bei M = {m}', { n: masszahl(k.N_Rd, gN), m: masszahl(k.M_bei_N_Rd, gM) })}`
       + `\nα_eff = ${k.grad_text} – ${standwort(k.stand)}`;
     raute.append(kt);
     daten.append(raute);
@@ -582,20 +589,21 @@ export function diagrammZeichnen(linie) {
       x: zwei[0] + 9, y: zwei[1] + 14,
       'font-size': 11, 'font-weight': 600, fill: farbe,
     });
-    marke.textContent = `K: ${k.name}`;
+    marke.textContent = t('K: {name}', { name: k.name });
     daten.append(marke);
   }
 
   return el('div.diagramm-huelle', {}, [
     svg,
     legende([
-      [strich(ton.massgebend, { breite: 2 }), `Resistenzlinie: ${massgebend.beschriftung} (massgebend)`],
+      [strich(ton.massgebend, { breite: 2 }),
+        t('Resistenzlinie: {linie} (massgebend)', { linie: massgebend.beschriftung })],
       vergleich ? [strich(ton.vergleich, { muster: '6 3', breite: 1.3 }),
-        `${vergleich.beschriftung} (nur Vergleich)`] : null,
+        t('{linie} (nur Vergleich)', { linie: vergleich.beschriftung })] : null,
       knicklinie ? [strich(ton.knicklinie, { muster: '2 3', breite: 1.4 }),
-        `Knicken: ${knicklinie.beschriftung}`] : null,
+        t('Knicken: {linie}', { linie: knicklinie.beschriftung })] : null,
       ...urteilslegende([...linie.kombinationen, ...(linie.knickfaelle || [])]),
-      '– – –  gemessener Weg zur Linie',
+      t('– – –  gemessener Weg zur Linie'),
     ]),
   ]);
 }
@@ -632,7 +640,7 @@ export function querkraftkurveZeichnen(kurve) {
   const faelle = kurve.faelle || [];
   if (!aeste.length) {
     return el('div.leer', {
-      text: 'Kein Momentenwiderstand bei diesem N → keine Kurve.',
+      text: t('Kein Momentenwiderstand bei diesem N → keine Kurve.'),
     });
   }
 
@@ -649,19 +657,19 @@ export function querkraftkurveZeichnen(kurve) {
   const { svg, daten, x, y, feld } = achsenkreuz({
     breite: BREITE, hoehe: HOEHE, rand: RAND,
     attribute: {
-      class: 'mv', xmlns: NR, role: 'img', 'aria-label': 'Querkraftwiderstand über dem Moment',
+      class: 'mv', xmlns: NR, role: 'img', 'aria-label': t('Querkraftwiderstand über dem Moment'),
     },
     x: { bereich: [mMin, mMax], teilung: {}, null: true, titel: achsentitel(gM) },
     y: { bereich: [0, vMax], teilung: {}, titel: achsentitel(gv) },
   });
 
-  for (const [m, text] of [[mMin, 'Zug oben'], [mMax, 'Zug unten']]) {
-    const t = svgEl('text', {
+  for (const [m, text] of [[mMin, t('Zug oben')], [mMax, t('Zug unten')]]) {
+    const seitentext = svgEl('text', {
       x: x(m / 2), y: feld.unten - 7, 'text-anchor': 'middle',
       'font-size': 11, fill: stilfarbe('schrift-zart'),
     });
-    t.textContent = text;
-    daten.append(t);
+    seitentext.textContent = text;
+    daten.append(seitentext);
   }
 
   // -- Die Äste ------------------------------------------------------------
@@ -699,8 +707,10 @@ export function querkraftkurveZeichnen(kurve) {
   for (const ast of aeste) {
     const elastisch = ast.punkte.filter((p) => !p.plastisch);
     const plastisch = ast.punkte.filter((p) => p.plastisch);
-    if (elastisch.length) marken.push([elastisch.at(-1), `v_Rd bei ${kurve.m_name || 'm_Rd'}`, true]);
-    if (plastisch.length) marken.push([plastisch[0], 'v_Rd nach Fliessbeginn', false]);
+    if (elastisch.length) {
+      marken.push([elastisch.at(-1), t('v_Rd bei {m}', { m: kurve.m_name || 'm_Rd' }), true]);
+    }
+    if (plastisch.length) marken.push([plastisch[0], t('v_Rd nach Fliessbeginn'), false]);
   }
   for (const [p, name, oben] of marken) {
     daten.append(svgEl('circle', {
@@ -708,14 +718,14 @@ export function querkraftkurveZeichnen(kurve) {
       fill: stilfarbe('flaeche'), stroke: ton.massgebend, 'stroke-width': 2,
     }));
     const rechts = x(p.M_Ed) > feld.links + (feld.rechts - feld.links) * 0.62;
-    const t = svgEl('text', {
+    const markentext = svgEl('text', {
       x: x(p.M_Ed) + (rechts ? -8 : 8),
       y: y(p.v_Rd) + (oben ? -9 : 17),
       'text-anchor': rechts ? 'end' : 'start',
       'font-size': 11, 'font-weight': 600, fill: ton.massgebend,
     });
-    t.textContent = `${name} = ${masszahl(p.v_Rd, gv)}`;
-    daten.append(t);
+    markentext.textContent = `${name} = ${masszahl(p.v_Rd, gv)}`;
+    daten.append(markentext);
   }
 
   // -- Bemessungspunkte ----------------------------------------------------
@@ -731,8 +741,9 @@ export function querkraftkurveZeichnen(kurve) {
         + `\nN_Ed = ${masszahl(f.N_Ed, gN)}, v_Rd = ${masszahl(f.v_Rd, gv)}`
         + `\n${standwort(f.stand)}`
         + (f.begruendung ? `\n${f.begruendung}` : '')
-        + (gilt ? '' : `\nGilt für N_Ed = ${masszahl(f.N_Ed, gN)}, `
-                     + `gezeigt ist ${masszahl(kurve.N_Ed, gN)}.`),
+        + (gilt ? '' : `\n${t('Gilt für N_Ed = {n}, gezeigt ist {gezeigt}.', {
+          n: masszahl(f.N_Ed, gN), gezeigt: masszahl(kurve.N_Ed, gN),
+        })}`),
       unten: true,
       deckung: gilt ? 1 : 0.28,
     });
@@ -761,7 +772,7 @@ export function neigungskurveZeichnen(kurve) {
   const punkte = kurve.punkte || [];
   const faelle = kurve.faelle || [];
   if (punkte.length < 2) {
-    return el('div.leer', { text: 'Kein Neigungsbereich.' });
+    return el('div.leer', { text: t('Kein Neigungsbereich.') });
   }
 
   const BUEGEL = stilfarbe('widerstand');
@@ -777,7 +788,7 @@ export function neigungskurveZeichnen(kurve) {
     breite: BREITE, hoehe: HOEHE, rand: RAND,
     attribute: {
       class: 'mv', xmlns: NR, role: 'img',
-      'aria-label': 'Querkraftwiderstand über der Neigung der Druckdiagonalen',
+      'aria-label': t('Querkraftwiderstand über der Neigung der Druckdiagonalen'),
     },
     x: {
       bereich: [aMin, aMax],
@@ -787,7 +798,7 @@ export function neigungskurveZeichnen(kurve) {
         schritt: Math.max(1, schrittweite((aMax - aMin) || 1)),
         format: (a) => masszahl(Math.round(a), gAlpha),
       },
-      titel: `${gAlpha.zeichen} – Neigung der Druckdiagonalen [${gAlpha.einheit}]`,
+      titel: t('{zeichen} – Neigung der Druckdiagonalen [{einheit}]', { zeichen: gAlpha.zeichen, einheit: gAlpha.einheit }),
     },
     y: { bereich: [0, vMax], teilung: {}, titel: achsentitel(gV) },
   });
@@ -804,11 +815,11 @@ export function neigungskurveZeichnen(kurve) {
       x1: x(a), y1: feld.oben, x2: x(a), y2: feld.unten,
       stroke: stilfarbe('schrift-zart'), 'stroke-width': 1.3, 'stroke-dasharray': '4 4',
     }));
-    const t = svgEl('text', {
+    const grenztext = svgEl('text', {
       x: x(a) + 5, y: feld.oben + 13, 'font-size': 11, fill: stilfarbe('schrift-matt'),
     });
-    t.textContent = `${text} = ${masszahl(a, gAlpha)}`;
-    daten.append(t);
+    grenztext.textContent = `${text} = ${masszahl(a, gAlpha)}`;
+    daten.append(grenztext);
   }
 
   // -- Die beiden Äste ------------------------------------------------------
@@ -846,16 +857,16 @@ export function neigungskurveZeichnen(kurve) {
   }
 
   for (const [wert, farbe, text] of [
-    ['V_Rd_s', BUEGEL, 'V_Rd,s (Bügel)'],
-    ['V_Rd_c', DIAGONALE, 'V_Rd,c (Druckdiagonale)'],
+    ['V_Rd_s', BUEGEL, t('V_Rd,s (Bügel)')],
+    ['V_Rd_c', DIAGONALE, t('V_Rd,c (Druckdiagonale)')],
   ]) {
     const letzter = punkte.at(-1);
-    const t = svgEl('text', {
+    const asttext = svgEl('text', {
       x: x(letzter.alpha) - 6, y: y(letzter[wert]) - 8, 'text-anchor': 'end',
       'font-size': 11, 'font-weight': 600, fill: farbe,
     });
-    t.textContent = text;
-    daten.append(t);
+    asttext.textContent = text;
+    daten.append(asttext);
   }
 
   // -- Die Bemessungsfälle --------------------------------------------------
@@ -866,7 +877,7 @@ export function neigungskurveZeichnen(kurve) {
       widerstand: [x(f.alpha), y(f.V_Rd)],
       farbe: urteilsfarbe(f.stand),
       name: `${f.name} · V_Ed = ${masszahl(f.V_Ed, gV)}`,
-      titel: `${f.name}\nV_Ed = ${masszahl(f.V_Ed, gV)} bei α = ${masszahl(f.alpha, gAlpha)}`
+      titel: `${f.name}\n${t('V_Ed = {v} bei α = {alpha}', { v: masszahl(f.V_Ed, gV), alpha: masszahl(f.alpha, gAlpha) })}`
         + `\nV_Rd = ${masszahl(f.V_Rd, gV)}`
         + `\n${standwort(f.stand)}`
         + (f.begruendung ? `\n${f.begruendung}` : ''),

@@ -46,6 +46,7 @@ import {
   abstand, aufGerade, aufStrecke, einheit, entlang, kreuzung, minus, mitte, rund, skalar, streckenVon,
 } from './cad_modell.js';
 import { svgEl } from './dom.js';
+import { t } from './sprache.js';
 
 /** Wie nah der Zeiger an etwas sein muss, um es zu fangen oder zu treffen -- px. */
 export const NAEHE = 9;
@@ -102,8 +103,8 @@ export function ziele(a) {
   for (const { art, e } of m.elemente(z)) {
     const punkte = m.verweise(art, e).map((k) => lagen.get(k));
     if (punkte.some((p) => !p)) continue;
-    streckenVon(art.form, punkte).forEach(([s, t], i) => strecken.push({
-      s, e: t, quelle: e.kennung, kante: i, art,
+    streckenVon(art.form, punkte).forEach(([s, ende], i) => strecken.push({
+      s, e: ende, quelle: e.kennung, kante: i, art,
     }));
   }
   const mitten = strecken.map((st) => ({ p: mitte(st.s, st.e), st }));
@@ -232,10 +233,10 @@ export function fangen(a, bild, { frei = false, gerade = false } = {}) {
         von: { p: punkt.p, art: punkt.art } };
     }
     const r = einheit(linie.r);
-    const t = stelleAufGerade(a, bild, { durch: linie.durch, r });
-    if (ohneFang) return { p: entlang(linie.durch, r, t), art: 'frei' };
+    const stelle = stelleAufGerade(a, bild, { durch: linie.durch, r });
+    if (ohneFang) return { p: entlang(linie.durch, r, stelle), art: 'frei' };
     // Der Abstand ab dem Bezugspunkt aufs Raster.
-    return { p: entlang(linie.durch, r, ras(t, a.raster)), art: 'raster' };
+    return { p: entlang(linie.durch, r, ras(stelle, a.raster)), art: 'raster' };
   }
 
   if (ohneFang) return { p: welt, art: 'frei' };
@@ -249,9 +250,9 @@ export function fangen(a, bild, { frei = false, gerade = false } = {}) {
       const r = minus(st.e, st.s);
       const l2 = skalar(r, r);
       if (!l2) continue;
-      const t = skalar(minus(pe.bezug, st.s), r) / l2;
-      if (t <= 1e-9 || t >= 1 - 1e-9) continue;
-      const fuss = entlang(st.s, r, t);
+      const anteil = skalar(minus(pe.bezug, st.s), r) / l2;
+      if (anteil <= 1e-9 || anteil >= 1 - 1e-9) continue;
+      const fuss = entlang(st.s, r, anteil);
       const d = abstand(bild, imBild(fuss));
       if (d <= NAEHE && abstand(fuss, pe.bezug) > 1e-9 && (!lot || d < lot.d)) lot = { p: fuss, d };
     }
@@ -260,8 +261,8 @@ export function fangen(a, bild, { frei = false, gerade = false } = {}) {
 
   let bester = null;
   for (const st of z.strecken) {
-    const { t } = aufStrecke(bild, imBild(st.s), imBild(st.e));
-    const q = entlang(st.s, minus(st.e, st.s), t);
+    const { t: anteil } = aufStrecke(bild, imBild(st.s), imBild(st.e));
+    const q = entlang(st.s, minus(st.e, st.s), anteil);
     const d = abstand(bild, imBild(q));
     if (d > NAEHE * 0.8 || (bester && d >= bester.d)) continue;
     // Auf einer Strecke entlang einer Achse darf die freie Richtung ans
@@ -324,7 +325,7 @@ export function klickPunkt(a, bild, e) {
     if (pe.warten === 'senkrecht') r = senkrecht(a, r);
     if (!r) {
       pe.warten = null;
-      return { fehler: 'Diese Linie steht senkrecht auf der Arbeitsebene – darin gibt es keine Senkrechte zu ihr.' };
+      return { fehler: t('Diese Linie steht senkrecht auf der Arbeitsebene – darin gibt es keine Senkrechte zu ihr.') };
     }
     pe.bindung = {
       art: pe.warten, r,
@@ -350,9 +351,9 @@ export function klickPunkt(a, bild, e) {
 
 /** Eine getippte Zahl -- leer heisst null, Komma gilt als Punkt. */
 function zahl(text) {
-  const t = String(text ?? '').trim().replace(',', '.');
-  if (t === '' || t === '-') return null;
-  const w = Number(t);
+  const getippt = String(text ?? '').trim().replace(',', '.');
+  if (getippt === '' || getippt === '-') return null;
+  const w = Number(getippt);
   return Number.isFinite(w) ? w : NaN;
 }
 
@@ -365,7 +366,7 @@ export function getipptPunkt(a) {
   const pe = a.eingabe;
   const werte = pe.felder.map(zahl);
   if (werte.every((w) => w === null)) return null;
-  if (werte.some((w) => Number.isNaN(w))) return { fehler: 'Das ist keine Zahl.' };
+  if (werte.some((w) => Number.isNaN(w))) return { fehler: t('Das ist keine Zahl.') };
   const bezug = pe.bezug || werte.map(() => 0);
   const g = bindungsgerade(a);
   if (g) {
@@ -399,7 +400,7 @@ export function ebenenachsen(a) {
 export function feldnamen(a) {
   const achsen = a.adapter.achsen;
   const ohne = (namen) => achsen.map((_, i) => namen[i] ?? null);
-  if (a.eingabe.bindung) return ohne(['Abstand']);
+  if (a.eingabe.bindung) return ohne([t('Abstand')]);
   if (a.eingabe.modus === 'polar') return ohne(['L', 'α']);
   return a.eingabe.modus === 'rel' ? achsen.map((x) => `Δ${x}`) : [...achsen];
 }
@@ -438,7 +439,7 @@ export function taste(a, e) {
       anBezug();
       pe.bindung = {
         art: 'achse', achse, r: achsrichtung(a.adapter.achsen.length, achse),
-        text: `entlang ${a.adapter.achsen[achse]}`,
+        text: t('entlang {achse}', { achse: a.adapter.achsen[achse] }),
       };
     }
     felderLeeren(pe);
@@ -470,9 +471,9 @@ export function taste(a, e) {
 /** Was die Hilfen gerade sagen -- für die Frage in der Seitenleiste. */
 export function hilfstext(a) {
   const w = a.eingabe.warten;
-  if (w === 'parallel') return 'Linie anklicken, zu der parallel.';
-  if (w === 'senkrecht') return 'Linie anklicken, zu der senkrecht.';
-  if (w?.art === 'mitte') return w.erster ? 'Zweiten Punkt der Mitte klicken.' : 'Ersten Punkt der Mitte klicken.';
+  if (w === 'parallel') return t('Linie anklicken, zu der parallel.');
+  if (w === 'senkrecht') return t('Linie anklicken, zu der senkrecht.');
+  if (w?.art === 'mitte') return w.erster ? t('Zweiten Punkt der Mitte klicken.') : t('Ersten Punkt der Mitte klicken.');
   return '';
 }
 

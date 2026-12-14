@@ -28,6 +28,7 @@ import { adresse, seiteVorhanden } from './notizbuch.js';
 import { kurveZeichnen } from './diagramm.js';
 import { appVon } from './apps.js';
 import { ARTEN } from './arten.js';
+import { aufzaehlen, t } from './sprache.js';
 import {
   aendern, eintragVon, inSandbox, namensraum, zustand,
 } from './zustand.js';
@@ -56,8 +57,8 @@ function gleichungBlock(block) {
   // Zur Seite der Formel im Notizbuch: Theorie, Normstelle, Grössen.
   if (block.formelseite && seiteVorhanden(block.formelseite)) {
     huelle.querySelector('.gleichung-werkzeug').prepend(el('a.knopf.knopf-zart', {
-      href: adresse(block.formelseite), text: 'Formel',
-      title: `In der Formelsammlung: ${block.formelseite}`,
+      href: adresse(block.formelseite), text: t('Formel'),
+      title: t('In der Formelsammlung: {seite}', { seite: block.formelseite }),
     }));
   }
 
@@ -168,7 +169,7 @@ function bloeckeZeichnen(rohbloecke) {
       knoten.push(tabellenBlock(block));
     } else if (block.art === 'hinweis') {
       knoten.push(el(`div.hinweis.hinweis-${block.hinweisart}`, {}, [
-        el('b', { text: `${block.beschriftung}: ` }),
+        el('b', { text: `${t('{wort}:', { wort: block.beschriftung })} ` }),
         block.text,
       ]));
     }
@@ -198,8 +199,8 @@ function luecken(loesung, raum) {
 
 function lueckenPanel(fehlende) {
   if (!fehlende.length) return null;
-  return panel({ schluessel: 'bericht/fehlende', titel: 'Fehlende Eingaben' }, [karte(null, [
-    el('p.b-text', { text: 'Es fehlen:' }),
+  return panel({ schluessel: 'bericht/fehlende', titel: t('Fehlende Eingaben') }, [karte(null, [
+    el('p.b-text', { text: t('Es fehlen:') }),
     ...fehlende.map((f) => el('div.luecke', {}, [
       el('div', {}, [
         el('b', { text: f.beschreibung }),
@@ -207,7 +208,7 @@ function lueckenPanel(fehlende) {
       ]),
       el('div', {}, [el('code', { text: f.id })]),
       f.pfad?.length
-        ? el('div.pfad', { text: `benötigt für: ${f.pfad.join(' → ')}` })
+        ? el('div.pfad', { text: t('benötigt für: {pfad}', { pfad: f.pfad.join(' → ') }) })
         : null,
     ])),
   ])]);
@@ -258,29 +259,29 @@ function herleitung(gesamt) {
   // oder gescheitert: dann mit dem Grund.
   if (verfolgung?.fehler) {
     return stapel([verfolgungskopf(verfolgung), el('div.hinweis.hinweis-warnung', {}, [
-      el('b', { text: 'Nicht gerechnet: ' }), verfolgung.fehler])]);
+      el('b', { text: `${t('Nicht gerechnet:')} ` }), verfolgung.fehler])]);
   }
-  if (verfolgung && !verfolgung.loesung) return leerzustand('rechnet …', verfolgung.name);
+  if (verfolgung && !verfolgung.loesung) return leerzustand(t('rechnet …'), verfolgung.name);
   const loesung = verfolgung?.loesung || gesamt;
   if (!loesung.protokoll?.length) {
-    return leerzustand('Noch nichts gerechnet.', 'Oben rechts der blaue Knopf «Rechnen».');
+    return leerzustand(t('Noch nichts gerechnet.'), t('Oben rechts der blaue Knopf «Rechnen».'));
   }
   const leer = !verfolgung && ohneAuswahl();
   if (leer) return leer;
   const raum = eingrenzung();
   const bloecke = verfolgung ? loesung.protokoll : nurAbschnitt(loesung.protokoll, raum);
   if (!bloecke.length) {
-    return leerzustand('Nichts gerechnet für diesen Bestandteil.');
+    return leerzustand(t('Nichts gerechnet für diesen Bestandteil.'));
   }
 
   return stapel([
     verfolgung ? verfolgungskopf(verfolgung, loesung.reihenfolge.length) : null,
     ...warnungenDer(loesung, raum, verfolgung).map((w) => el('div.hinweis.hinweis-warnung', {}, [
-      el('b', { text: 'Warnung: ' }), w.text,
+      el('b', { text: `${t('Warnung:')} ` }), w.text,
     ])),
     verfolgung ? kurzform(loesung.kurzform) : null,
     ...abschnitte(bloecke).map((a) => panel({
-      schluessel: `bericht/herleitung/${a.raum || a.titel}`, titel: a.titel,
+      schluessel: `bericht/herleitung/${a.raum || 'Herleitung'}`, titel: a.titel,
     }, kapitelkarten(a.bloecke))),
     lueckenPanel(verfolgung ? loesung.fehlende : luecken(loesung, raum)),
   ]);
@@ -293,9 +294,10 @@ function herleitung(gesamt) {
 function verfolgungskopf(verfolgung, schritte) {
   return el('div.hinweis.hinweis-annahme.verfolgung', {}, [
     el('b', { text: verfolgung.name }),
-    schritte === undefined ? null : el('span', { text: ` · ${schritte} Rechenschritte` }),
+    schritte === undefined ? null
+      : el('span', { text: ` · ${t('{n} Rechenschritte', { n: schritte })}` }),
     el('button.knopf.knopf-klein', {
-      text: 'ganze Herleitung',
+      text: t('ganze Herleitung'),
       on: { click: () => aendern({ verfolgung: null }) },
     }),
   ]);
@@ -320,7 +322,7 @@ function warnungenDer(loesung, raum, verfolgung) {
  */
 function kurzform(bloecke) {
   if (!bloecke?.length) return null;
-  return panel({ schluessel: 'bericht/kurzform', titel: 'Kurzform', zusatz: formelnLeiste(bloecke) },
+  return panel({ schluessel: 'bericht/kurzform', titel: t('Kurzform'), zusatz: formelnLeiste(bloecke) },
     [karte(null, bloecke.map(gleichungBlock))]);
 }
 
@@ -355,7 +357,7 @@ function abschnitte(bloecke) {
     if (block.art === 'titel' && block.raum) {
       heraus.push({ titel: block.text, raum: block.raum, bloecke: [] });
     } else {
-      if (!heraus.length) heraus.push({ titel: 'Herleitung', raum: null, bloecke: [] });
+      if (!heraus.length) heraus.push({ titel: t('Herleitung'), raum: null, bloecke: [] });
       heraus.at(-1).bloecke.push(block);
     }
   }
@@ -399,13 +401,13 @@ function zusammenfassung(loesung, verfolgen) {
     ...ARTEN.filter((a) => a.nachweise), ...ARTEN.filter((a) => !a.nachweise)]);
 
   if (raum && !bauteile.length) {
-    const arten = ARTEN.map((a) => a.einzahl);
-    return leerzustand('Kein Bauteil gewählt.',
-      `Links ${arten.slice(0, -1).join(', ')} oder ${arten.at(-1)} wählen oder oben «Gesamt».`);
+    const arten = aufzaehlen(ARTEN.map((a) => a.einzahl), 'oder');
+    return leerzustand(t('Kein Bauteil gewählt.'),
+      t('Links {arten} wählen oder oben «Gesamt».', { arten }));
   }
   if (!bauteile.length) {
-    return stapel([leerzustand('Kein Bauteil vorhanden.',
-      'Die Sandboxen stehen nicht unter «Gesamt», nur unter «Aktuelle Seite».'),
+    return stapel([leerzustand(t('Kein Bauteil vorhanden.'),
+      t('Die Sandboxen stehen nicht unter «Gesamt», nur unter «Aktuelle Seite».')),
     lueckenPanel(luecken(loesung, raum))]);
   }
 
@@ -415,7 +417,7 @@ function zusammenfassung(loesung, verfolgen) {
   return stapel([
     ...bauteile.map(({ art, kennung, eintrag, unfertig }) => panel({
       schluessel: `bericht/zusammenfassung/${kennung}`,
-      titel: `Zusammenfassung – ${(eintrag || unfertig).name}`,
+      titel: t('Zusammenfassung – {name}', { name: (eintrag || unfertig).name }),
     }, unfertig ? unfertigKarten(unfertig)
       : art.nachweise ? (karten[kennung] || []).map((k) => karteZeichnen(k, verfolgen))
         : appVon(art.art).uebersicht(kennung))),
@@ -511,10 +513,10 @@ function augentabelle(tabelle, k, verfolgen) {
 
   const auge = (a) => {
     // Ein Urteil zeigt genau seinen Nachweis, eine Kennzahl die Herleitung ihres Werts.
-    const titel = a.stand ? 'Spezifischen Nachweis zeigen' : 'Herleitung dieses Werts zeigen';
+    const titel = a.stand ? t('Spezifischen Nachweis zeigen') : t('Herleitung dieses Werts zeigen');
     return el('td.auge-zelle', {}, [el('button.auge', {
       title: titel,
-      'aria-label': `${titel}: ${a.bezeichnung}`,
+      'aria-label': t('{wort}: {wert}', { wort: titel, wert: a.bezeichnung }),
       class: zustand.verfolgung?.ziel === a.ziel ? 'ist-an' : '',
       on: { click: () => verfolgen(a.ziel, a.bezeichnung) },
     }, [augenbild()])]);
@@ -587,12 +589,12 @@ function diagrammgruppen(loesung) {
       ], { bild });
     });
   if (gesetzkarten.length) {
-    gruppen.push({ schluessel: 'werkstoffe', name: 'Werkstoffe', titel: 'Werkstoffgesetze',
+    gruppen.push({ schluessel: 'werkstoffe', name: t('Werkstoffe'), titel: t('Werkstoffgesetze'),
       karten: gesetzkarten });
   }
   for (const { art, kennung, eintrag, unfertig } of bauteileDer(loesung, raum)) {
     const { name } = eintrag || unfertig;
-    gruppen.push({ schluessel: kennung, name, titel: `Diagramme – ${name}`,
+    gruppen.push({ schluessel: kennung, name, titel: t('Diagramme – {name}', { name }),
       karten: unfertig ? unfertigKarten(unfertig) : appVon(art.art).karten(kennung, eintrag, loesung) });
   }
   return gruppen;
@@ -616,7 +618,7 @@ function diagrammSicht(loesung) {
   for (const gruppe of diagrammgruppen(loesung)) {
     const bilder = gruppe.karten.filter((k) => bildDer(k));
     if (!bilder.length) {
-      eintraege.push({ gruppe, karte: null, titel: 'ohne Bild', index: 0,
+      eintraege.push({ gruppe, karte: null, titel: t('ohne Bild'), index: 0,
         schluessel: `${gruppe.schluessel}|` });
       continue;
     }
@@ -628,7 +630,7 @@ function diagrammSicht(loesung) {
         schluessel: `${gruppe.schluessel}|${titel}|${n}` });
     });
   }
-  if (!eintraege.length) return leerzustand('Noch nichts zu zeichnen.');
+  if (!eintraege.length) return leerzustand(t('Noch nichts zu zeichnen.'));
 
   const wahl = zustand.diagrammWahl;
   const gewaehlt = eintraege.find((e) => e.schluessel === wahl?.schluessel)
@@ -650,7 +652,7 @@ let leistenstand = 0;
 
 function vorschauleiste(eintraege, gewaehlt, mitGruppe) {
   const leiste = el('div.vorschauleiste', {
-    role: 'tablist', 'aria-label': 'Diagramme',
+    role: 'tablist', 'aria-label': t('Diagramme'),
     on: { scroll: (ev) => { leistenstand = ev.target.scrollLeft; } },
   }, eintraege.map((e) => vorschauknopf(e, e === gewaehlt, mitGruppe)));
   // Erst wenn sie im Dokument steht, hat sie eine Breite: dann den alten
@@ -727,7 +729,7 @@ function eingrenzung() {
 /** «Aktuelle Seite», aber links nichts gewählt: der Hinweis dazu, sonst null. */
 function ohneAuswahl() {
   return zustand.umfang === 'seite' && !raumDerAuswahl()
-    ? leerzustand('Nichts ausgewählt.', 'Links Bestandteil wählen oder oben «Gesamt».')
+    ? leerzustand(t('Nichts ausgewählt.'), t('Links Bestandteil wählen oder oben «Gesamt».'))
     : null;
 }
 
@@ -755,14 +757,14 @@ export function berichtZeichnen(behaelter, { verfolgen }) {
   // darunter steht, gehört zur Eingabe davor.
   const fehler = zustand.rechenfehler
     ? el('div.hinweis.hinweis-warnung', {}, [
-      el('b', { text: 'Nicht gerechnet: ' }), zustand.rechenfehler,
-      loesung ? ' Darunter steht das Ergebnis zur Eingabe davor.' : '',
+      el('b', { text: `${t('Nicht gerechnet:')} ` }), zustand.rechenfehler,
+      loesung ? ` ${t('Darunter steht das Ergebnis zur Eingabe davor.')}` : '',
     ])
     : null;
   if (!loesung) {
     // Ein anderes Projekt zeigt nicht die Zahlen des vorigen (`projektSetzen`).
-    return ersetzen(behaelter, fehler, zustand.rechnetGerade ? leerzustand('rechnet …')
-      : leerzustand('Noch nichts gerechnet.', 'Oben rechts der blaue Knopf «Rechnen».'));
+    return ersetzen(behaelter, fehler, zustand.rechnetGerade ? leerzustand(t('rechnet …'))
+      : leerzustand(t('Noch nichts gerechnet.'), t('Oben rechts der blaue Knopf «Rechnen».')));
   }
   return ersetzen(behaelter, fehler, sicht());
 }

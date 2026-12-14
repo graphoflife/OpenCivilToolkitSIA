@@ -30,6 +30,7 @@ import { anschreiben, verlaufskurve, zeigerEinrichten } from './achsen.js';
 import { lagerSymbol } from './bs_symbole.js';
 import { zahlText } from './cad_ansicht.js';
 import { el, svgEl, wegDurch } from './dom.js';
+import { t } from './sprache.js';
 
 const BREITE = 640;
 /** Platz links und rechts der Achse, in Bildpunkten: für die Werte an den Enden. */
@@ -50,9 +51,9 @@ const STELLEN = 1;
 const familie = (groesse) => (/^m/i.test(groesse) ? 'bs-d-m' : 'bs-d-v');
 
 function schrift([x, y], inhalt, klasse, anker = 'middle') {
-  const t = svgEl('text', { x: x.toFixed(1), y: y.toFixed(1), class: klasse, 'text-anchor': anker });
-  t.textContent = inhalt;
-  return t;
+  const marke = svgEl('text', { x: x.toFixed(1), y: y.toFixed(1), class: klasse, 'text-anchor': anker });
+  marke.textContent = inhalt;
+  return marke;
 }
 
 const strich = (p, q, klasse) => svgEl('path', { d: wegDurch([p, q]), class: klasse });
@@ -190,7 +191,7 @@ export function schnittbild(s, groesse, { zeichen, einheit }) {
     const am = Math.max(0, Math.min(s.L, u));
     const w = wertBei(teile, am);
     const stelle = `s = ${zahlText(am, 2)} m`;
-    if (w === null) return { ort: [X(am), yVerlauf], text: [stelle, 'neben den Platten'] };
+    if (w === null) return { ort: [X(am), yVerlauf], text: [stelle, t('neben den Platten')] };
     return { ort: [X(am), Y(w)], text: [stelle, `${zeichen} = ${zahlText(w, STELLEN)} ${einheit}`] };
   });
   return huelle;

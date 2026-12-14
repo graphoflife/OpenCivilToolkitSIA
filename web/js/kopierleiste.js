@@ -9,6 +9,7 @@ import { el, melden } from './dom.js';
 import {
   kopiereFormelnFuerWord, kopiereFuerWord, kopiereTabelleFuerWord, kopiereText,
 } from './mathe.js';
+import { t } from './sprache.js';
 
 export function werkzeugKnopf(text, titel, tun) {
   return el('button.knopf.knopf-zart', {
@@ -28,22 +29,24 @@ export function werkzeugKnopf(text, titel, tun) {
  */
 export function werkzeugleiste(block) {
   const tabelle = block.kopf !== undefined;
-  const was = tabelle ? 'Tabelle' : 'Formel';
+  const titel = tabelle ? t('Als Tabelle für Word kopieren') : t('Als Formel für Word kopieren');
+  const kopiert = tabelle ? t('Tabelle kopiert → in Word Strg+V.')
+    : t('Formel kopiert → in Word Strg+V.');
   return el('div.gleichung-werkzeug', {}, [
-    werkzeugKnopf('Word', `Als ${was} für Word kopieren`, async () => {
+    werkzeugKnopf('Word', titel, async () => {
       await (tabelle
         ? kopiereTabelleFuerWord(block.kopf, block.zeilen)
         : kopiereFuerWord(block.latex));
-      melden(`${was} kopiert → in Word Strg+V.`);
+      melden(kopiert);
     }),
-    werkzeugKnopf('TeX', 'LaTeX-Quelltext kopieren', async () => {
+    werkzeugKnopf('TeX', t('LaTeX-Quelltext kopieren'), async () => {
       await kopiereText(block.latex);
-      melden('LaTeX kopiert.');
+      melden(t('LaTeX kopiert.'));
     }),
     block.markdown
-      ? werkzeugKnopf('MD', 'Als Markdown kopieren', async () => {
+      ? werkzeugKnopf('MD', t('Als Markdown kopieren'), async () => {
         await kopiereText(block.markdown);
-        melden('Markdown kopiert.');
+        melden(t('Markdown kopiert.'));
       })
       : null,
   ]);
@@ -59,17 +62,17 @@ export function werkzeugleiste(block) {
 export function formelnLeiste(bloecke) {
   const titel = (b) => [b.titel, b.referenz ? `(${b.referenz})` : ''].filter(Boolean).join(' ');
   return el('div.formeln-werkzeug', {}, [
-    werkzeugKnopf('Word', 'Alle Formeln für Word kopieren', async () => {
+    werkzeugKnopf('Word', t('Alle Formeln für Word kopieren'), async () => {
       await kopiereFormelnFuerWord(bloecke.map((b) => ({ titel: titel(b), latex: b.latex })));
-      melden('Formeln kopiert → in Word Strg+V.');
+      melden(t('Formeln kopiert → in Word Strg+V.'));
     }),
-    werkzeugKnopf('TeX', 'Alle Formeln als LaTeX kopieren', async () => {
+    werkzeugKnopf('TeX', t('Alle Formeln als LaTeX kopieren'), async () => {
       await kopiereText(bloecke.map((b) => `\\[\n${b.latex}\n\\]`).join('\n\n'));
-      melden('LaTeX kopiert.');
+      melden(t('LaTeX kopiert.'));
     }),
-    werkzeugKnopf('MD', 'Alle Formeln als Markdown kopieren', async () => {
+    werkzeugKnopf('MD', t('Alle Formeln als Markdown kopieren'), async () => {
       await kopiereText(bloecke.map((b) => b.markdown).join('\n\n'));
-      melden('Markdown kopiert.');
+      melden(t('Markdown kopiert.'));
     }),
   ]);
 }

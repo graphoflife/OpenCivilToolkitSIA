@@ -47,7 +47,7 @@ import { mitTitel } from './cad_app.js';
 import { el, svgEl } from './dom.js';
 import { stellungWort } from './zustand.js';
 import { standwort } from './achsen.js';
-import { t } from './sprache.js';
+import { aufzaehlen, t } from './sprache.js';
 
 /** So weit stehen Schraffur und Gelenke von der Wand ab, in px. */
 const RAND = { gelenk: 2.6, abstand: 6, schraffur: 5, teilung: 7, gelenke: 24 };
@@ -124,12 +124,14 @@ function raender(r, wand, stellungen) {
   const g = svgEl('g', { class: 'mw-raender' });
   const halt = (name, p, q, n, gelenkig) => g.append(mitTitel(kante(p, q, n, gelenkig), [name]));
   for (const [seite, y, n] of [['kopf', r.o, [0, -1]], ['fuss', r.u, [0, 1]]]) {
-    halt(`${seite === 'kopf' ? 'Kopf' : 'Fuss'} ${stellungWort(stellungen.halterung, wand[seite])}`,
+    const wie = { halt: stellungWort(stellungen.halterung, wand[seite]) };
+    halt(seite === 'kopf' ? t('Kopf {halt}', wie) : t('Fuss {halt}', wie),
       [r.l, y], [r.r, y], n, wand[seite] !== 'eingespannt');
   }
   for (const [seite, x, n] of [['links', r.l, [-1, 0]], ['rechts', r.r, [1, 0]]]) {
     if (wand[seite] === 'gehalten') {
-      halt(`${seite === 'links' ? 'Links' : 'Rechts'} ${stellungWort(stellungen.seitenrand, 'gehalten')}`,
+      const wie = { halt: stellungWort(stellungen.seitenrand, 'gehalten') };
+      halt(seite === 'links' ? t('Links {halt}', wie) : t('Rechts {halt}', wie),
         [x, r.o], [x, r.u], n, true);
     }
   }
@@ -149,7 +151,7 @@ function pfeilermasse(v, pfeiler, y) {
       d: `M${x0.toFixed(1)} ${y.toFixed(1)} H${x1.toFixed(1)} M${x0.toFixed(1)} ${(y - 4).toFixed(1)} v8 `
         + `M${x1.toFixed(1)} ${(y - 4).toFixed(1)} v8`,
       class: 'mw-mass',
-    }), [`Pfeiler ${e.name}: b = ${zahlText(e.b, 2)} m`]));
+    }), [t('Pfeiler {name}: b = {b} m', { name: e.name, b: zahlText(e.b, 2) })]));
     g.append(text((x0 + x1) / 2, y + 12, `${e.name} · ${zahlText(e.b, 2)} m`, 'dk-name ist-pfeiler'));
   }
   return g;
@@ -171,12 +173,12 @@ function lasten(v, modell, lagen, lastfall, { fehler, texte }) {
     const [p, q] = [lagen.get(e.von), lagen.get(e.bis)];
     if (!p || !q) continue;
     g.append(mitTitel(streckenlast(nachBild(v, p), nachBild(v, q), [0, 1], PFEIL.linie, PFEIL.linie,
-      lasttext('q', 'kN/m', e), klasse(e.kennung)), [`Linienlast ${e.kennung}`, ...texte(e.kennung)]));
+      lasttext('q', 'kN/m', e), klasse(e.kennung)), [t('Linienlast {name}', { name: e.kennung }), ...texte(e.kennung)]));
   }
   for (const e of (modell.punktlasten || []).filter((x) => x.lastfall === lastfall)) {
     const p = lagen.get(e.knoten);
     if (!p) continue;
-    const [q, titel] = [nachBild(v, p), [`Punktlast ${e.kennung}`, ...texte(e.kennung)]];
+    const [q, titel] = [nachBild(v, p), [t('Punktlast {name}', { name: e.kennung }), ...texte(e.kennung)]];
     if (e.wert || !e.H) {
       g.append(mitTitel(kraftpfeil(q, [0, 1], PFEIL.punkt, lasttext('Q', 'kN', e), klasse(e.kennung)), titel));
     }
@@ -216,15 +218,18 @@ function querlasten(r, modell, lastfall, { frei, ersatzkraefte }) {
       if (!aufFrei(...p)) raster.append(blickSymbol(p, zuMir ?? (i + j) % 2 === 0, ''));
     }
   }
-  g.append(mitTitel(raster, liste.map((q) => `Querlast ${q.kennung}`)));
+  g.append(mitTitel(raster, liste.map((q) => t('Querlast {name}', { name: q.kennung }))));
   liste.forEach((q, k) => {
     const y = r.u + QUER.unten + k * QUER.zeile;
     const p = q.art === 'erdbeben' ? ersatzkraefte[q.kennung] : q.wert;
-    const wert = q.art !== 'erdbeben' ? `p = ${zahlText(p, 2)} kN/m²`
-      : `Erdbeben${p === undefined ? '' : `, p_E = ±${zahlText(p, 2)} kN/m²`}`;
+    let wert = `p = ${zahlText(p, 2)} kN/m²`;
+    if (q.art === 'erdbeben') {
+      wert = p === undefined ? t('Erdbeben') : t('Erdbeben, p_E = ±{p} kN/m²', { p: zahlText(p, 2) });
+    }
     const zeichen = richtung(q) === null ? [true, false] : [richtung(q)];
     zeichen.forEach((z, n) => g.append(blickSymbol([r.l + 6 + n * 15, y], z, '')));
-    g.append(text(r.l + 6 + zeichen.length * 15, y + 4, `Querlast ${q.kennung}: ${wert}`, 'bs-lasttext', 'start'));
+    g.append(text(r.l + 6 + zeichen.length * 15, y + 4, t('Querlast {name}: {wert}', { name: q.kennung, wert }),
+      'bs-lasttext', 'start'));
   });
   return g;
 }
@@ -241,7 +246,7 @@ function urteilsbild(v, { pfeiler, stuerze, urteile, oeffnungen, lagen }) {
     if (!u) continue;
     const ecken = [[e.x0, e.y0], [e.x1, e.y0], [e.x1, e.y1], [e.x0, e.y1]];
     g.append(mitTitel(svgEl('path', { d: pfad(v, ecken), class: `mw-urteil ist-${u.zustand}` }),
-      [`Pfeiler ${e.name}`, u.titel]));
+      [t('Pfeiler {name}', { name: e.name }), u.titel]));
     const [a, b] = [nachBild(v, [e.x0, e.y0]), nachBild(v, [e.x1, e.y0])];
     // Ein schmaler Pfeiler nennt nur seinen Grad, sonst liefe er in den Nachbarn: der Name steht im Titel.
     const voll = u.grad ? `${e.name} · ${u.grad}` : e.name;
@@ -259,7 +264,8 @@ function urteilsbild(v, { pfeiler, stuerze, urteile, oeffnungen, lagen }) {
       const [a, b] = [nachBild(v, [von, s.y0]), nachBild(v, [bis, s.y0])];
       g.append(mitTitel(svgEl('path', {
         d: `M${a[0].toFixed(1)} ${a[1].toFixed(1)} H${b[0].toFixed(1)}`, class: `mw-auflager ist-${u.zustand}`,
-      }), [`Auflager ${s.oeffnung} ${seite}`, u.titel]));
+      }), [seite === 'links' ? t('Auflager {name} links', { name: s.oeffnung })
+        : t('Auflager {name} rechts', { name: s.oeffnung }), u.titel]));
       // Der Grad über dem Auflager, auf dem Mauerwerk über dem Sturz: darunter
       // verdeckten ihn die Öffnung und ihr Name.
       const oben = nachBild(v, [von, s.y1])[1] - 3;
@@ -300,7 +306,7 @@ export function wand(v, modell, {
   for (const [w, punkte] of waende) {
     flaechen.append(svgEl('path', { d: pfad(v, punkte), class: 'mw-wand-flaeche' }));
     umrisse.append(mitTitel(svgEl('path', { d: pfad(v, punkte), class: klasse('mw-wand', w.kennung) }),
-      [`Wand ${w.kennung}`, ...texte(w.kennung)]));
+      [t('Wand {name}', { name: w.kennung }), ...texte(w.kennung)]));
     name(punkte, w.kennung);
   }
   const oeffnungen = svgEl('g');
@@ -309,16 +315,18 @@ export function wand(v, modell, {
     if (!punkte) continue;
     oeffnungen.append(svgEl('path', { d: pfad(v, punkte), class: 'mw-oeffnung-flaeche' }));
     umrisse.append(mitTitel(svgEl('path', { d: pfad(v, punkte), class: klasse('mw-oeffnung', o.kennung) }),
-      [`Öffnung ${o.kennung}`, ...texte(o.kennung)]));
+      [t('Öffnung {name}', { name: o.kennung }), ...texte(o.kennung)]));
     name(punkte, o.kennung);
   }
   const stuerzeGruppe = svgEl('g', { class: alt ? 'mw-stuerze ist-alt' : 'mw-stuerze' });
   for (const s of stuerze) {
     const o = (modell.oeffnungen || []).find((x) => x.kennung === s.oeffnung);
     const ecken = [[s.x0, s.y0], [s.x1, s.y0], [s.x1, s.y1], [s.x0, s.y1]];
+    const werte = { name: s.oeffnung, art: stellungWort(stellungen.sturz, s.sturz) };
     stuerzeGruppe.append(mitTitel(svgEl('path', { d: pfad(v, ecken), class: `mw-sturz ist-${s.sturz}` }), [
-      `Sturz über ${s.oeffnung}: ${stellungWort(stellungen.sturz, s.sturz)}`
-        + (o ? `, h_St = ${zahlText(o.h_St, 0)} mm, a = ${zahlText(o.a, 0)} mm` : ''),
+      o ? t('Sturz über {name}: {art}, h_St = {h} mm, a = {a} mm', {
+        ...werte, h: zahlText(o.h_St, 0), a: zahlText(o.a, 0),
+      }) : t('Sturz über {name}: {art}', werte),
     ]));
   }
   const urteilsgruppe = urteilsbild(v, { pfeiler, stuerze, urteile, oeffnungen: modell.oeffnungen || [], lagen });
@@ -371,7 +379,7 @@ export function wandLegende(stellungen) {
     return el('span.dk-legende-eintrag', {}, [svg, wort]);
   };
   const sturz = (art) => probe(svgEl('rect', { x: 1, y: 3, width: 24, height: 8, class: `mw-sturz ist-${art}` }),
-    `Sturz: ${stellungWort(stellungen.sturz, art)}`);
+    t('Sturz: {art}', { art: stellungWort(stellungen.sturz, art) }));
   const urteil = (zustand, wort) => probe(svgEl('rect', {
     x: 1, y: 2, width: 24, height: 10, class: `mw-urteil ist-${zustand}`,
   }), wort);
@@ -381,6 +389,6 @@ export function wandLegende(stellungen) {
     urteil('offen', t('nicht geführt oder ohne Einwirkung')),
     probe(kante([1, 4], [25, 4], [0, 1], false), stellungWort(stellungen.halterung, 'eingespannt')),
     probe(kante([1, 2], [25, 2], [0, 1], true),
-      `${stellungWort(stellungen.halterung, 'gelenkig')} oder ${stellungWort(stellungen.seitenrand, 'gehalten')}`),
+      aufzaehlen([stellungWort(stellungen.halterung, 'gelenkig'), stellungWort(stellungen.seitenrand, 'gehalten')], 'oder')),
   ]);
 }

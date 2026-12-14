@@ -264,4 +264,21 @@ SAETZE: Dict[str, str] = {
         (
             "{zahlwort_len_namen} [Lastfall:pl] – {liste}. The {welcher} one counts, {zaehlt}; the"
             " figures here apply to it."),
+    "mit": "with",
+    "ohne": "without",
+    "unendlich lang": "infinitely long",
+    "beliebig": "general",
+    (
+        "Dazu die Bemessungssituation Erdbeben: jede Lamelle trägt waagrecht die Ersatzkraft nach "
+        "SIA 267, Gl. (23), die veränderlichen Lasten zählen ψ_2-fach – das kleinere F zählt"):
+        (
+            "In addition the [Erdbeben:sg] [Bemessung:sg] situation: each [Lamelle:sg] carries the"
+            " [Ersatzkraft:sg] horizontally per SIA 267, Eq. (23), the variable [Last:pl] count "
+            "with ψ_2 – the smaller F governs"),
+    (
+        "Ein Hang, der sich ohne Ende gleich fortsetzt: eine Neigung, eine Gleitfläche parallel "
+        "dazu und ein Boden – eine Lamelle genügt"):
+        (
+            "A hillside that continues unchanged without end: one inclination, a [Gleitfläche:sg] "
+            "parallel to it and one soil – one [Lamelle:sg] is enough"),
 }

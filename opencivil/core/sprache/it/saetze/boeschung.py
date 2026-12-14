@@ -262,4 +262,21 @@ SAETZE: Dict[str, str] = {
         (
             "{zahlwort_len_namen} [Lastfall:pl] – {liste}. Conta il {welcher}, {zaehlt}; per esso "
             "valgono i valori qui riportati."),
+    "mit": "con",
+    "ohne": "senza",
+    "unendlich lang": "infinitamente lungo",
+    "beliebig": "qualsiasi",
+    (
+        "Dazu die Bemessungssituation Erdbeben: jede Lamelle trägt waagrecht die Ersatzkraft nach "
+        "SIA 267, Gl. (23), die veränderlichen Lasten zählen ψ_2-fach – das kleinere F zählt"):
+        (
+            "In più la situazione di [Bemessung:sg] [Erdbeben:sg]: ogni [Lamelle:sg] porta "
+            "orizzontalmente la [Ersatzkraft:sg] secondo SIA 267, eq. (23), i [Last:pl] variabili "
+            "contano con ψ_2 – il F minore è determinante"),
+    (
+        "Ein Hang, der sich ohne Ende gleich fortsetzt: eine Neigung, eine Gleitfläche parallel "
+        "dazu und ein Boden – eine Lamelle genügt"):
+        (
+            "Un versante che prosegue senza fine allo stesso modo: un’inclinazione, una "
+            "[Gleitfläche:sg] parallela e un terreno – basta un [Lamelle:sg]"),
 }

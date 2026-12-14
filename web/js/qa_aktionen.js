@@ -15,6 +15,7 @@
 import { frischeAntwort } from './cad_app.js';
 import { eckeSchluessel } from './cad_modell.js';
 import { melden } from './dom.js';
+import { t } from './sprache.js';
 import { eintragVon } from './zustand.js';
 
 /**
@@ -56,7 +57,7 @@ function umlauf(z, kennungen) {
 function ueberdeckungBeachten(a, bewehrung) {
   const geo = frischeAntwort(a);
   if (!geo) {
-    melden('Die Zeichnung wird noch geprüft – gleich noch einmal.');
+    melden(t('Die Zeichnung wird noch geprüft – gleich noch einmal.'));
     return;
   }
   const ziele = new Map([...geo.staebe, ...geo.spannglieder, ...geo.stablinien].map((x) => [x.kennung, x.ueberdeckt]));
@@ -75,8 +76,8 @@ function ueberdeckungBeachten(a, bewehrung) {
   }
   if (!schritte.length) {
     melden(bewehrung.some(({ e }) => ziele.get(e.kennung))
-      ? 'Die Bewehrung liegt schon in der Überdeckung.'
-      : 'Für diese Bewehrung gilt keine Überdeckung, oder das Polygon ist dafür zu klein.');
+      ? t('Die Bewehrung liegt schon in der Überdeckung.')
+      : t('Für diese Bewehrung gilt keine Überdeckung, oder das Polygon ist dafür zu klein.'));
     return;
   }
   a.aendern((zz) => {
@@ -98,8 +99,8 @@ export function aktionen(a) {
     .filter((x) => x && ['staebe', 'spannglieder', 'stablinien'].includes(x.art?.liste));
   if (bewehrung.length && z.flaechen.some((f) => f.ueberdeckung > 0)) {
     liste.push({
-      zeichen: '⇲', text: 'Überdeckung beachten',
-      titel: 'Die Bewehrung so verschieben, dass sie mit ihrem Radius gerade ganz in der Überdeckung liegt',
+      zeichen: '⇲', text: t('Überdeckung beachten'),
+      titel: t('Die Bewehrung so verschieben, dass sie mit ihrem Radius gerade ganz in der Überdeckung liegt'),
       tun: () => ueberdeckungBeachten(a, bewehrung),
     });
   }
@@ -109,8 +110,9 @@ export function aktionen(a) {
     // sagte der Knopf es nicht.
     const entsteht = a.adapter.neuText(a, 'polygon');
     liste.push({
-      zeichen: '▱', text: 'Fläche bilden',
-      titel: `Die geschlossenen Hilfslinien werden eine ${entsteht} – wie die Vorgabe des Werkzeugs Polygon`,
+      zeichen: '▱', text: t('Fläche bilden'),
+      titel: t('Die geschlossenen Hilfslinien werden eine {entsteht} – wie die Vorgabe des Werkzeugs Polygon',
+        { entsteht }),
       tun: () => {
         const weg = new Set(a.auswahl);
         let neu = null;

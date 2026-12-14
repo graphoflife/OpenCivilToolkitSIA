@@ -38,6 +38,7 @@ import { mitTitel, zahlfeldMitVar } from './cad_app.js';
 import { cadZeile, schalterzeile } from './cad_palette.js';
 import { el } from './dom.js';
 import { stabKreis, stoffzeile } from './qa_elemente.js';
+import { t } from './sprache.js';
 import { eintragVon, feldangabe, katalog, stellung } from './zustand.js';
 
 /**
@@ -56,22 +57,22 @@ function gliedDurchmesser(a, e) {
 export const SPANNGLIED = {
   liste: 'spannglieder', klasse: 'spannglied', form: 'punkt', rang: 1,
   felder: gliedFelder,
-  titel: (e) => (e ? gliedText(e) : 'Spannglied'),
+  titel: (e) => (e ? gliedText(e) : t('Spannglied')),
   info: gliedInfo,
   bild: (a, e, k) => {
     const p = k.ort(e.knoten);
     return p ? [mitTitel(stabKreis(a, p, gliedDurchmesser(a, e), k.klassen(e.kennung, 'cad-spannglied')),
       k.texte(e.kennung))] : [];
   },
-  neu: (v) => `Spannglied ${gliedText(v)}`,
+  neu: (v) => t('Spannglied {glied}', { glied: gliedText(v) }),
   vorschau: (a, v, [p]) => stabKreis(a, p, v.durchmesser, 'cad-spannglied cad-geist'),
   radius: (a, e) => gliedDurchmesser(a, e) / 2,
 };
 
 /** Das Werkzeug, in der Leiste nach der Bewehrung. */
 export const SPANNSTAHL = {
-  name: 'spannstahl', text: 'Spannstahl', zeichen: 'cad-spannglied', taste: 's', form: 'knoten',
-  titel: 'Spannstahl: ein Spannglied je Klick – Drähte, Litzen oder Stäbe', art: SPANNGLIED,
+  name: 'spannstahl', text: t('Spannstahl'), zeichen: 'cad-spannglied', taste: 's', form: 'knoten',
+  titel: t('Spannstahl: ein Spannglied je Klick – Drähte, Litzen oder Stäbe'), art: SPANNGLIED,
 };
 
 /** Die Erzeugnisse der Sorte eines Spannstahls, wie Tabelle 7 sie nennt -- leer ohne Spannstahl. */
@@ -105,15 +106,15 @@ export function gliedText(e) {
   return `${e.anzahl} × ${erz ? `${erz.beschriftung} ` : ''}⌀${zahlText(e.durchmesser)}`;
 }
 
-/** Was statt der Felder steht, solange kein einzelner Spannstahl gewählt ist -- sonst null. */
-function ohneStahl(stahl, wofuer) {
-  if (stahl === VAR) {
-    return el('p.cad-hinweis-klein', {
-      text: `Die gewählten haben verschiedene Spannstähle – erst einen wählen, dann ihr${wofuer}.`,
-    });
-  }
+/**
+ * Was statt der Felder steht, solange kein einzelner Spannstahl gewählt ist
+ * -- sonst null. Bei mehreren verschiedenen sagt `beiMehreren` es, ein ganzer
+ * Satz.
+ */
+function ohneStahl(stahl, beiMehreren) {
+  if (stahl === VAR) return el('p.cad-hinweis-klein', { text: beiMehreren });
   if (!erzeugnisse(stahl).length) {
-    return el('p.cad-hinweis-klein', { text: 'Erst einen Spannstahl wählen – dann seine Drähte, Litzen oder Stäbe.' });
+    return el('p.cad-hinweis-klein', { text: t('Erst einen Spannstahl wählen – dann seine Drähte, Litzen oder Stäbe.') });
   }
   return null;
 }
@@ -126,7 +127,8 @@ function ohneStahl(stahl, wofuer) {
  */
 function erzeugnisZeilen(wert, setzen) {
   const stahl = wert('stahl');
-  const fehlt = ohneStahl(stahl, ' Erzeugnis');
+  const fehlt = ohneStahl(stahl,
+    t('Die gewählten haben verschiedene Spannstähle – erst einen wählen, dann ihr Erzeugnis.'));
   if (fehlt) return [fehlt];
   const liste = erzeugnisse(stahl);
   const durchmesser = wert('durchmesser');
@@ -137,14 +139,16 @@ function erzeugnisZeilen(wert, setzen) {
       return schalterzeile(`${je[0].beschriftung} ⌀`, wahlSchalter({
         werte: je.map((x) => ({
           wert: x.durchmesser, beschriftung: zahlText(x.durchmesser),
-          titel: `${x.bezeichnung}: ⌀${zahlText(x.durchmesser)} mm, ${zahlText(x.flaeche)} mm² je ${x.beschriftung}`,
+          titel: t('{bezeichnung}: ⌀{d} mm, {a} mm² je {art}', {
+            bezeichnung: x.bezeichnung, d: zahlText(x.durchmesser), a: zahlText(x.flaeche), art: x.beschriftung,
+          }),
         })),
         gewaehlt: durchmesser, setzen: setzen('durchmesser'),
-        titel: `${je[0].beschriftung}: Durchmesser in mm nach Tabelle 7`, klasse: '.cad-wahl.ist-eng',
+        titel: t('{art}: Durchmesser in mm nach Tabelle 7', { art: je[0].beschriftung }), klasse: '.cad-wahl.ist-eng',
       }));
     }),
     durchmesser === VAR ? el('p.cad-hinweis-klein', {
-      text: 'Die gewählten unterscheiden sich im Erzeugnis – was man wählt, gilt für alle.',
+      text: t('Die gewählten unterscheiden sich im Erzeugnis – was man wählt, gilt für alle.'),
     }) : null,
   ];
 }
@@ -172,11 +176,11 @@ function gliedFelder(wert, setzen, info = null) {
   };
   return [
     stoffzeile('spannglied', 'stahl', wert, setzen),
-    schalterzeile('Menge', schalter('flaechenangabe', sp.angaben, 'Woher die Fläche des Glieds kommt')),
+    schalterzeile(t('Menge'), schalter('flaechenangabe', sp.angaben, t('Woher die Fläche des Glieds kommt'))),
     ...mengenZeilen(wert, setzen, schalter),
-    schalter('wirkung', sp.wirkungen, 'Wie das Glied im Widerstand zählt'),
+    schalter('wirkung', sp.wirkungen, t('Wie das Glied im Widerstand zählt')),
     ...sp.faktoren.map(faktor),
-    schalterzeile('Verbund', schalter('verbund', sp.verbunde, 'Ob das Glied mit dem Beton verbunden ist')),
+    schalterzeile(t('Verbund'), schalter('verbund', sp.verbunde, t('Ob das Glied mit dem Beton verbunden ist'))),
     ...neigungZeilen(wert, setzen, sp),
   ];
 }
@@ -194,16 +198,17 @@ function mengenZeilen(wert, setzen, schalter) {
   const menge = wert('flaechenangabe');
   if (menge === VAR) {
     return [el('p.cad-hinweis-klein', {
-      text: 'Die gewählten unterscheiden sich in der Menge – erst eine wählen, dann gelten ihre Felder für alle.',
+      text: t('Die gewählten unterscheiden sich in der Menge – erst eine wählen, dann gelten ihre Felder für alle.'),
     })];
   }
   if (menge === 'erzeugnis') {
-    return [...erzeugnisZeilen(wert, setzen), zahl('anzahl', 'Wie viele Drähte, Litzen oder Stäbe das Glied hat', 1)];
+    return [...erzeugnisZeilen(wert, setzen), zahl('anzahl', t('Wie viele Drähte, Litzen oder Stäbe das Glied hat'), 1)];
   }
-  const fehlt = ohneStahl(wert('stahl'), 'e Art');
+  const fehlt = ohneStahl(wert('stahl'),
+    t('Die gewählten haben verschiedene Spannstähle – erst einen wählen, dann ihre Art.'));
   return [
-    zahl('flaeche', 'Die Fläche des ganzen Glieds', 10),
-    fehlt || schalterzeile('Art', schalter('art', artenVon(wert('stahl')), 'Draht, Litze oder Stab: daran hängt E_p')),
+    zahl('flaeche', t('Die Fläche des ganzen Glieds'), 10),
+    fehlt || schalterzeile(t('Art'), schalter('art', artenVon(wert('stahl')), t('Draht, Litze oder Stab: daran hängt E_p'))),
   ];
 }
 
@@ -231,6 +236,6 @@ function gliedInfo(info, e) {
     `σ_p∞ = ${zahlText(w.sigma_pinf, 0)} N/mm²${vordehnung} · P∞ = ${zahlText(w.P_inf, 0)} kN`,
     // Nur geneigt mit Vordehnung: was es von einem gleich gerichteten V_z trägt.
     w.V_p === undefined ? null
-      : `β_p = ${zahlText(e.neigung, 1)}° · lotrecht P∞·sin β_p = ${zahlText(w.V_p, 1)} kN`,
-  ].filter(Boolean).map((t) => el('p.cad-info', { text: t }));
+      : t('β_p = {neigung}° · lotrecht P∞·sin β_p = {v} kN', { neigung: zahlText(e.neigung, 1), v: zahlText(w.V_p, 1) }),
+  ].filter(Boolean).map((zeile) => el('p.cad-info', { text: zeile }));
 }

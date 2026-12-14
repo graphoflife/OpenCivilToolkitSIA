@@ -10,6 +10,8 @@
  * dürfen kein Markup einschleusen können.
  */
 
+import { t } from './sprache.js';
+
 /**
  * Baut ein Element.
  * @param {string} tag        z.B. 'div' oder 'div.klasse.andere'
@@ -190,7 +192,7 @@ export function zahlfeld({
   const uebernehmen = async (neu) => {
     const grund = await uebernahme(() => beiAenderung(neu));
     if (!grund) return;
-    melden(`${grund} – nicht übernommen.`, true);
+    melden(t('{grund} – nicht übernommen.', { grund }), true);
     feld.value = wert ?? '';
   };
 
@@ -234,8 +236,8 @@ export function zahlfeld({
   return el('div.zahlfeld', {}, [
     feld,
     el('div.zahlpfeile', {}, [
-      pfeil('▴', 1, 'grösser'),
-      pfeil('▾', -1, 'kleiner'),
+      pfeil('▴', 1, t('grösser')),
+      pfeil('▾', -1, t('kleiner')),
     ]),
   ]);
 }
@@ -301,7 +303,11 @@ export function leerzustand(...zeilen) {
   return el('div.leer', {}, zeilen.map((z) => el('p', { text: z })));
 }
 
-/** «A und I», «A, I_y, I_z und I_T» -- Namen in einem Satz; mit `bindewort` «Beton, Baustahl oder Holz». */
-export function undListe(namen, bindewort = 'und') {
+/**
+ * «A und I», «A, I_y, I_z und I_T» -- Namen in einem Satz; mit `bindewort`
+ * «Beton, Baustahl oder Holz». Ohne `bindewort` mit dem «und» der Sprache
+ * der Seite, wie `aufzaehlen` (sprache.js).
+ */
+export function undListe(namen, bindewort = t('und')) {
   return namen.length > 1 ? `${namen.slice(0, -1).join(', ')} ${bindewort} ${namen.at(-1)}` : namen.join('');
 }

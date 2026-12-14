@@ -29,6 +29,7 @@ import { teilarten } from './cad_modell.js';
 import { cadZeile, schalterzeile } from './cad_palette.js';
 import { el } from './dom.js';
 import { scheibe } from './fw_bild.js';
+import { t } from './sprache.js';
 import { eintragVon, feldangabe, katalog } from './zustand.js';
 
 /**
@@ -38,15 +39,15 @@ import { eintragVon, feldangabe, katalog } from './zustand.js';
  */
 const EINSTELLUNG = {
   werkzeuge: [
-    { name: 'scheibe', liste: 'scheiben', text: 'Scheibe', zeichen: 'cad-scheibe', taste: 's', form: 'polygon',
-      titel: 'Scheibe – ein Umriss aus Ecken; liegen mehrere da, ist Material, wo eine von ihnen ist' },
-    { name: 'loch', liste: 'loecher', text: 'Loch', zeichen: 'cad-loch', taste: 'o', form: 'polygon',
-      titel: 'Loch – in seinem Innern ist kein Material, auf seinem Rand schon' },
-    { name: 'lager', liste: 'lager', text: 'Lager', zeichen: 'halt-xy', taste: 'a', form: 'knoten',
-      titel: 'Lager – an einen Knoten oder eine freie Stelle klicken, am Rand oder innen' },
-    { name: 'last', liste: 'lasten', text: 'Last', zeichen: 'cad-punktlast', taste: 'q', form: 'knoten',
-      titel: 'Last – eine Punktlast an einen Knoten oder eine freie Stelle, in jeder Richtung' },
-    { name: 'knoten', text: 'Knoten', zeichen: 'cad-knoten', taste: 'k', form: 'knoten' },
+    { name: 'scheibe', liste: 'scheiben', text: t('Scheibe'), zeichen: 'cad-scheibe', taste: 's', form: 'polygon',
+      titel: t('Scheibe – ein Umriss aus Ecken; liegen mehrere da, ist Material, wo eine von ihnen ist') },
+    { name: 'loch', liste: 'loecher', text: t('Loch'), zeichen: 'cad-loch', taste: 'o', form: 'polygon',
+      titel: t('Loch – in seinem Innern ist kein Material, auf seinem Rand schon') },
+    { name: 'lager', liste: 'lager', text: t('Lager'), zeichen: 'halt-xy', taste: 'a', form: 'knoten',
+      titel: t('Lager – an einen Knoten oder eine freie Stelle klicken, am Rand oder innen') },
+    { name: 'last', liste: 'lasten', text: t('Last'), zeichen: 'cad-punktlast', taste: 'q', form: 'knoten',
+      titel: t('Last – eine Punktlast an einen Knoten oder eine freie Stelle, in jeder Richtung') },
+    { name: 'knoten', text: t('Knoten'), zeichen: 'cad-knoten', taste: 'k', form: 'knoten' },
   ],
   einheit: 'm',
   raster: { stufen: [0.05, 0.1, 0.25, 0.5, 1, 2], vorgabe: 0.5 },
@@ -127,13 +128,13 @@ function feldzeile(klasse, feld, beschriftung, wert, setzen, { schritt = 1, tite
 
 /** Die Felder je Art, für die Vorgabe eines Werkzeugs wie für gewählte Teile. */
 const FELDER = {
-  lager: (wert, setzen) => [wahlBlock('Hält', wahlSchalter({
+  lager: (wert, setzen) => [wahlBlock(t('Hält'), wahlSchalter({
     werte: mitVar(katalog('fachwerkmodell', 'halt'), wert('halt')),
-    gewaehlt: wert('halt'), setzen: setzen('halt'), titel: 'In welchen Richtungen das Lager die Scheibe hält',
+    gewaehlt: wert('halt'), setzen: setzen('halt'), titel: t('In welchen Richtungen das Lager die Scheibe hält'),
   }))],
   lasten: (wert, setzen) => [
-    feldzeile('scheibenlast', 'F_h', 'F_h', wert, setzen, { schritt: 10, titel: 'Waagrecht, nach rechts positiv' }),
-    feldzeile('scheibenlast', 'F_v', 'F_v', wert, setzen, { schritt: 10, titel: 'Senkrecht, nach unten positiv' }),
+    feldzeile('scheibenlast', 'F_h', 'F_h', wert, setzen, { schritt: 10, titel: t('Waagrecht, nach rechts positiv') }),
+    feldzeile('scheibenlast', 'F_v', 'F_v', wert, setzen, { schritt: 10, titel: t('Senkrecht, nach unten positiv') }),
   ],
 };
 
@@ -174,8 +175,8 @@ function knotenEigenschaften(a, z, knoten) {
     titel: auswahltitel(a, knoten, 'knoten'),
     inhalt: [
       ...lagefelder(a, z, knoten),
-      ...anhangFelder(a, z, knoten, 'lager', 'Ein Lager an diesem Knoten'),
-      ...anhangFelder(a, z, knoten, 'lasten', 'Eine Punktlast an diesem Knoten'),
+      ...anhangFelder(a, z, knoten, 'lager', t('Ein Lager an diesem Knoten')),
+      ...anhangFelder(a, z, knoten, 'lasten', t('Eine Punktlast an diesem Knoten')),
       ...meldungszeilen(a, knoten),
     ],
   };
@@ -187,8 +188,8 @@ function teilEigenschaften(a, z, kennungen, liste) {
   return {
     titel: auswahltitel(a, kennungen, liste),
     inhalt: meldungen.length ? meldungen : [el('p.cad-hinweis-klein', {
-      text: liste === 'loecher' ? 'Ein Loch nimmt das Material in seinem Innern weg.'
-        : 'Ihre Ecken verschiebt man mit V; ein Loch zeichnet man darüber.',
+      text: liste === 'loecher' ? t('Ein Loch nimmt das Material in seinem Innern weg.')
+        : t('Ihre Ecken verschiebt man mit V; ein Loch zeichnet man darüber.'),
     })],
   };
 }

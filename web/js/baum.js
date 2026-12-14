@@ -25,6 +25,7 @@
 import { APPS, appVon } from './apps.js';
 import { el, ersetzen } from './dom.js';
 import { sinnbild } from './sinnbilder.js';
+import { t } from './sprache.js';
 import {
   appWaehlen, gewaehlteApp, istSandbox, waehlen, zustand,
 } from './zustand.js';
@@ -88,16 +89,16 @@ function eintrag(a, e) {
   }, [
     el('span.name', {
       text: a.name(e),
-      title: sandbox ? 'Zum Ausprobieren – nicht im Bericht, nach jedem Laden der Seite neu'
+      title: sandbox ? t('Zum Ausprobieren – nicht im Bericht, nach jedem Laden der Seite neu')
         : a.name(e),
     }),
     a.marke?.(e) ?? null,
     el('span.art', { text: a.kurztext(e) }),
-    knopf('⧉', sandbox ? 'Kopieren – die Kopie ist ein gewöhnlicher Eintrag' : 'Kopieren',
+    knopf('⧉', sandbox ? t('Kopieren – die Kopie ist ein gewöhnlicher Eintrag') : t('Kopieren'),
       () => a.kopieren(e)),
     sandbox
-      ? knopf('↺', 'Zurücksetzen – die Sandbox beginnt neu', () => a.zuruecksetzen(e))
-      : knopf('×', 'Entfernen', () => a.loeschen(e), '.knopf-gefahr'),
+      ? knopf('↺', t('Zurücksetzen – die Sandbox beginnt neu'), () => a.zuruecksetzen(e))
+      : knopf('×', t('Entfernen'), () => a.loeschen(e), '.knopf-gefahr'),
   ]);
 }
 
@@ -127,7 +128,7 @@ export function baumZeichnen(knoepfe, behaelter) {
   const p = zustand.projekt;
   if (!p) {
     ersetzen(knoepfe);
-    return ersetzen(behaelter, el('div.leer', { text: 'Projekt wird geladen …' }));
+    return ersetzen(behaelter, el('div.leer', { text: t('Projekt wird geladen …') }));
   }
   const gewaehlt = appVon(gewaehlteApp());
   ersetzen(knoepfe, el('div.kacheln', {}, APPS.map((a) => appKnopf(a, p, a === gewaehlt))));

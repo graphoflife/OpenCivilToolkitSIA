@@ -9,6 +9,7 @@
  */
 
 import { wahlBlock, wahlSchalter } from './bausteine.js';
+import { t } from './sprache.js';
 import { katalog, stellungWort } from './zustand.js';
 
 /** Das Wort einer Stellung, wie der Katalog sie nennt: «Z2». */
@@ -18,20 +19,25 @@ const wort = (liste, wert) => stellungWort(katalog('erdbeben', liste), wert);
  * Die drei Schalter des Standorts. `aendern` nimmt, was den Eintrag ändert;
  * `klassentitel` sagt, um welches Bauwerk es bei der Bauwerksklasse geht.
  */
-export function standortWahl(eintrag, aendern, klassentitel = 'Wie wichtig das Gebäude nach einem Beben ist') {
+export function standortWahl(eintrag, aendern,
+  klassentitel = t('Wie wichtig das Gebäude nach einem Beben ist')) {
   const schalter = (liste, feld, titel) => wahlSchalter({
     werte: katalog('erdbeben', liste), gewaehlt: eintrag[feld], titel,
     setzen: (w) => aendern((x) => { x[feld] = w; }),
   });
   return [
-    wahlBlock('Erdbebenzone', schalter('zonen', 'zone', 'Die Zone des Standorts')),
-    wahlBlock('Baugrundklasse', schalter('baugrund', 'baugrund', 'Die Klasse des Baugrunds am Standort')),
-    wahlBlock('Bauwerksklasse', schalter('bauwerksklassen', 'bauwerksklasse', klassentitel)),
+    wahlBlock(t('Erdbebenzone'), schalter('zonen', 'zone', t('Die Zone des Standorts'))),
+    wahlBlock(t('Baugrundklasse'),
+      schalter('baugrund', 'baugrund', t('Die Klasse des Baugrunds am Standort'))),
+    wahlBlock(t('Bauwerksklasse'), schalter('bauwerksklassen', 'bauwerksklasse', klassentitel)),
   ];
 }
 
 /** Der Standort in einer Zeile: «Zone Z2, Baugrund C, BWK II». */
 export function standortWort(eintrag) {
-  return `Zone ${wort('zonen', eintrag.zone)}, Baugrund ${wort('baugrund', eintrag.baugrund)}, `
-    + `BWK ${wort('bauwerksklassen', eintrag.bauwerksklasse)}`;
+  return t('Zone {zone}, Baugrund {baugrund}, BWK {klasse}', {
+    zone: wort('zonen', eintrag.zone),
+    baugrund: wort('baugrund', eintrag.baugrund),
+    klasse: wort('bauwerksklassen', eintrag.bauwerksklasse),
+  });
 }

@@ -272,15 +272,15 @@ class Boeschungsart(Wahl):
 
     @property
     def beschriftung(self) -> str:
-        return {Boeschungsart.BELIEBIG: "beliebig", Boeschungsart.UNENDLICH: "unendlich lang"}[self]
+        return {Boeschungsart.BELIEBIG: T("beliebig"), Boeschungsart.UNENDLICH: T("unendlich lang")}[self]
 
     @property
     def erklaerung(self) -> str:
         return {Boeschungsart.BELIEBIG: T("Im Schnitt gezeichnet: Schichten, Wasser, Gleitkreise "
                                           "und Gleitpolygone, Suchraster, Lasten, Wände und Anker"),
-                Boeschungsart.UNENDLICH: "Ein Hang, der sich ohne Ende gleich fortsetzt: eine Neigung, "
-                                         "eine Gleitfläche parallel dazu und ein Boden – eine Lamelle "
-                                         "genügt"}[self]
+                Boeschungsart.UNENDLICH: T("Ein Hang, der sich ohne Ende gleich fortsetzt: eine "
+                                           "Neigung, eine Gleitfläche parallel dazu und ein Boden – "
+                                           "eine Lamelle genügt")}[self]
 
 
 class Lastart(Wahl):

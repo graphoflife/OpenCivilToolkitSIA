@@ -18,7 +18,7 @@
  */
 
 import { kernStarten } from './kern.js';
-import { SPRACHE } from './sprache.js';
+import { SPRACHE, t } from './sprache.js';
 
 export const konsole = {
   /**
@@ -60,7 +60,7 @@ function fadenStarten() {
  * Führt Code aus -- ein Skript oder eine Zeile der Konsole (`eingabe`). Eins
  * nach dem anderen: solange etwas läuft, geht nichts Neues hinein.
  */
-export async function ausfuehren(code, { name = 'Konsole', eingabe = false } = {}) {
+export async function ausfuehren(code, { name = t('Konsole'), eingabe = false } = {}) {
   if (konsole.stand) return;
   melden({ art: 'eingabe', text: code, name, eingabe });
   if (eingabe && code.trim() && konsole.verlauf.at(-1) !== code) konsole.verlauf.push(code);
@@ -94,7 +94,7 @@ export async function abbrechen() {
   // Was lief, ist vorbei -- auch wenn seine Antwort nie mehr kommt.
   konsole.stand = '';
   konsole.variablen = [];
-  melden({ art: 'hinweis', text: 'Abgebrochen. Die Sitzung beginnt neu, die Variablen sind weg.' });
+  melden({ art: 'hinweis', text: t('Abgebrochen. Die Sitzung beginnt neu, die Variablen sind weg.') });
   try {
     (await alt).beenden();
   } catch {
@@ -107,7 +107,7 @@ export async function abbrechen() {
 export async function neuStarten() {
   if (konsole.stand) return;
   konsole.variablen = [];
-  melden({ art: 'hinweis', text: 'Neu gestartet: alle Variablen sind weg.' });
+  melden({ art: 'hinweis', text: t('Neu gestartet: alle Variablen sind weg.') });
   if (faden) {
     try {
       const { ruf } = await faden;

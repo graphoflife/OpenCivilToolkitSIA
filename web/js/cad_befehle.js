@@ -37,6 +37,7 @@ import {
 } from './cad_modell.js';
 import { svgEl } from './dom.js';
 import { NAEHE } from './cad_eingabe.js';
+import { t } from './sprache.js';
 
 /** Ein Zettel am Zeiger: Länge und Abstände des Stücks, das gerade entsteht. */
 function zettel(g, [x, y], zeilen) {
@@ -65,7 +66,7 @@ export function knotenBefehl(werkzeug) {
   return {
     name: werkzeug,
     neu: werkzeug,
-    frage: (a) => `${a.adapter.neuText(a, werkzeug)}: Punkt setzen`,
+    frage: (a) => t('{was}: Punkt setzen', { was: a.adapter.neuText(a, werkzeug) }),
     punkt(a, erg) {
       let neu = null;
       a.aendern((z) => {
@@ -98,7 +99,7 @@ export function anhangBefehl(werkzeug) {
   return {
     name: werkzeug,
     neu: werkzeug,
-    frage: (a) => `${a.adapter.neuText(a, werkzeug)}: auf eine Linie oder einen Knoten klicken`,
+    frage: (a) => t('{was}: auf eine Linie oder einen Knoten klicken', { was: a.adapter.neuText(a, werkzeug) }),
     punkt(a, erg) {
       let neu = null;
       a.aendern((z) => {
@@ -122,7 +123,8 @@ export function linienBefehl(werkzeug) {
     neu: werkzeug,
     start: null,
     frage(a) {
-      return `${a.adapter.neuText(a, werkzeug)}: ${this.start ? 'Endpunkt' : 'Anfangspunkt'}`;
+      const was = a.adapter.neuText(a, werkzeug);
+      return this.start ? t('{was}: Endpunkt', { was }) : t('{was}: Anfangspunkt', { was });
     },
     punkt(a, erg) {
       if (!this.start) {
@@ -185,11 +187,11 @@ export function polygonBefehl(werkzeug) {
   return {
     name: werkzeug,
     neu: werkzeug,
-    hinweis: 'Esc oder Rücktaste nimmt den letzten Punkt zurück · G Rechteck aus zwei Ecken',
+    hinweis: t('Esc oder Rücktaste nimmt den letzten Punkt zurück · G Rechteck aus zwei Ecken'),
     punkte: [],
     rechteck: false,
     tasten: [{
-      taste: 'g', zeichen: '▭', titel: 'Rechteck aus zwei Ecken (G)',
+      taste: 'g', zeichen: '▭', titel: t('Rechteck aus zwei Ecken (G)'),
       an: (befehl) => befehl.rechteck,
       tun: (a, befehl) => {
         befehl.rechteck = !befehl.rechteck;
@@ -199,11 +201,11 @@ export function polygonBefehl(werkzeug) {
     frage(a) {
       const n = this.punkte.length;
       if (this.rechteck) {
-        return n ? 'Gegenüberliegende Ecke des Rechtecks'
-          : `${a.adapter.neuText(a, werkzeug)}: erste Ecke des Rechtecks`;
+        return n ? t('Gegenüberliegende Ecke des Rechtecks')
+          : t('{was}: erste Ecke des Rechtecks', { was: a.adapter.neuText(a, werkzeug) });
       }
-      if (!n) return `${a.adapter.neuText(a, werkzeug)}: erster Punkt`;
-      return n < 3 ? `Punkt ${n + 1}` : `Punkt ${n + 1} – oder Enter schliesst`;
+      if (!n) return t('{was}: erster Punkt', { was: a.adapter.neuText(a, werkzeug) });
+      return n < 3 ? t('Punkt {n}', { n: n + 1 }) : t('Punkt {n} – oder Enter schliesst', { n: n + 1 });
     },
     punkt(a, erg) {
       const n = this.punkte.length;
@@ -290,7 +292,7 @@ export function polygonBefehl(werkzeug) {
  */
 export const rechteckBefehl = (werkzeug) => () => ({
   ...polygonBefehl(werkzeug), rechteck: true,
-  hinweis: 'Esc oder Rücktaste nimmt den letzten Punkt zurück · G wechselt zwischen Rechteck und Ecke um Ecke',
+  hinweis: t('Esc oder Rücktaste nimmt den letzten Punkt zurück · G wechselt zwischen Rechteck und Ecke um Ecke'),
 });
 
 /**
@@ -303,13 +305,13 @@ export function linienzugBefehl(werkzeug) {
   return {
     name: werkzeug,
     neu: werkzeug,
-    hinweis: 'Enter oder ein Klick auf den letzten Punkt beendet den Linienzug · '
-      + 'Esc oder Rücktaste nimmt den letzten Punkt zurück',
+    hinweis: t('Enter oder ein Klick auf den letzten Punkt beendet den Linienzug · '
+      + 'Esc oder Rücktaste nimmt den letzten Punkt zurück'),
     punkte: [],
     frage(a) {
       const n = this.punkte.length;
-      if (!n) return `${a.adapter.neuText(a, werkzeug)}: erster Punkt`;
-      return n < 2 ? `Punkt ${n + 1}` : `Punkt ${n + 1} – oder Enter beendet`;
+      if (!n) return t('{was}: erster Punkt', { was: a.adapter.neuText(a, werkzeug) });
+      return n < 2 ? t('Punkt {n}', { n: n + 1 }) : t('Punkt {n} – oder Enter beendet', { n: n + 1 });
     },
     punkt(a, erg) {
       const letzter = this.punkte.at(-1);
@@ -420,9 +422,9 @@ function bewegungsBefehl(kopie) {
     /** Der Startpunkt ohne Zutun: der zuletzt angeklickte Knoten. */
     vorgabe: null,
     anzahl: 1,
-    hinweis: 'D anderer Startpunkt',
+    hinweis: t('D anderer Startpunkt'),
     tasten: [{
-      taste: 'd', zeichen: 'D', titel: 'Anderer Startpunkt (D)',
+      taste: 'd', zeichen: 'D', titel: t('Anderer Startpunkt (D)'),
       an: (befehl) => !befehl.basis,
       tun: (a, befehl) => { befehl.basis = null; },
     }],
@@ -435,8 +437,8 @@ function bewegungsBefehl(kopie) {
       if (p) a.eingabe.bezug = p;
     },
     frage(a) {
-      const was = kopie ? 'Kopieren' : 'Verschieben';
-      return this.basis ? `${was}: Zielpunkt` : `${was}: Startpunkt`;
+      if (kopie) return this.basis ? t('Kopieren: Zielpunkt') : t('Kopieren: Startpunkt');
+      return this.basis ? t('Verschieben: Zielpunkt') : t('Verschieben: Startpunkt');
     },
     punkt(a, erg) {
       if (!this.basis) {
@@ -510,10 +512,10 @@ function naechsteKante(a, z, kennung, p) {
   const kanten = streckenVon(da.art.form, orte);
   const bild = nachBild(a.v, p);
   let beste = null;
-  kanten.forEach(([s, t], i) => {
-    const { q: imBild, t: anteil } = aufStrecke(bild, nachBild(a.v, s), nachBild(a.v, t));
+  kanten.forEach(([s, ende], i) => {
+    const { q: imBild, t: anteil } = aufStrecke(bild, nachBild(a.v, s), nachBild(a.v, ende));
     const d = abstand(bild, imBild);
-    if (!beste || d < beste.d) beste = { i, q: entlang(s, minus(t, s), anteil), d, s, t };
+    if (!beste || d < beste.d) beste = { i, q: entlang(s, minus(ende, s), anteil), d, s, t: ende };
   });
   return { ...beste, ...da };
 }
@@ -521,8 +523,8 @@ function naechsteKante(a, z, kennung, p) {
 export function knotenEinfuegenBefehl(kennung) {
   return {
     name: 'einfuegen',
-    frage: () => 'Knoten einfügen: Punkt auf der Kante',
-    hinweis: 'Ein Punkt neben der Kante kommt senkrecht auf sie',
+    frage: () => t('Knoten einfügen: Punkt auf der Kante'),
+    hinweis: t('Ein Punkt neben der Kante kommt senkrecht auf sie'),
     punkt(a, erg) {
       // Eine Linie teilt der Adapter, wenn er es selbst tun will.
       const kante = naechsteKante(a, a.adapter.zeichnung(), kennung, erg.p);

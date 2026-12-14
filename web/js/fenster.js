@@ -22,6 +22,7 @@
 
 import { el, ersetzen } from './dom.js';
 import { sinnbild } from './sinnbilder.js';
+import { t } from './sprache.js';
 import { mitteAendern, zustand } from './zustand.js';
 
 /** Der Grund, auf dem das Fenster liegt -- gesetzt von `fensterEinrichten`. */
@@ -88,7 +89,7 @@ function fensterkopf({
     ]),
     hilfe,
     schliessen ? el('button.fenster-zu', {
-      type: 'button', text: '×', title: 'Schliessen (Esc)', on: { click: schliessen },
+      type: 'button', text: '×', title: t('Schliessen (Esc)'), on: { click: schliessen },
     }) : null,
   ]);
 }
@@ -160,7 +161,7 @@ export function rueckfrage({
           el('span.rueckfrage-erklaerung', { text: w.erklaerung }),
         ])),
         el('div.rueckfrage-fuss', {}, [
-          el('button.knopf', { type: 'button', text: 'Abbrechen', on: { click: schliessen } }),
+          el('button.knopf', { type: 'button', text: t('Abbrechen'), on: { click: schliessen } }),
         ]),
       ],
     });

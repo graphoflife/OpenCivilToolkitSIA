@@ -63,6 +63,7 @@ import { abstand } from './cad_modell.js';
 import { cadZeile } from './cad_palette.js';
 import { el, svgEl, zahlfeld } from './dom.js';
 import { sinnbild } from './sinnbilder.js';
+import { t } from './sprache.js';
 import { eintragVon, feldangabe, katalog } from './zustand.js';
 
 // ===========================================================================
@@ -80,7 +81,7 @@ export function stoffname(kennung) {
  * Katalog unter `klasse` führt: die Materialien des Projekts von den Arten,
  * die das Feld nimmt -- das sagt der Kern (`materialfeld`).
  */
-export function stoffzeile(klasse, feld, wert, setzen, { beschriftung = 'Stahl', zusatz = [] } = {}) {
+export function stoffzeile(klasse, feld, wert, setzen, { beschriftung = t('Stahl'), zusatz = [] } = {}) {
   return cadZeile(beschriftung, materialliste({
     angabe: feldangabe(klasse, feld), gewaehlt: wert(feld), setzen: setzen(feld), zusatz,
   }));
@@ -117,7 +118,7 @@ function strecke(k, e) {
 // ===========================================================================
 
 /** Was eine Fläche ohne Material ist. */
-const AUSSPARUNG = 'Aussparung';
+const AUSSPARUNG = t('Aussparung');
 
 /**
  * Wie eine Fläche aussieht: in der Farbe ihres Materials, ohne eines als
@@ -142,23 +143,23 @@ export const FLAECHE = {
   ohneMaterial: AUSSPARUNG,
   felder: (wert, setzen) => [
     stoffzeile('flaeche', 'material', wert, setzen, {
-      beschriftung: 'Material', zusatz: [{ wert: '', beschriftung: AUSSPARUNG }],
+      beschriftung: t('Material'), zusatz: [{ wert: '', beschriftung: AUSSPARUNG }],
     }),
-    cadZeile('c', zahlen('flaeche', wert, setzen)('ueberdeckung', 'Überdeckung c: das Polygon erscheint so '
+    cadZeile('c', zahlen('flaeche', wert, setzen)('ueberdeckung', t('Überdeckung c: das Polygon erscheint so '
       + 'weit nach innen gerückt – eine Aussparung nach aussen –, mit Ecken zum Fangen. 0: nicht. '
-      + 'Rechnet nicht mit.', { schritt: 5 }), 'mm'),
+      + 'Rechnet nicht mit.'), { schritt: 5 }), 'mm'),
   ],
   titel: (e, wert) => {
     const material = wert('material');
-    if (material === VAR) return 'Flächen';
+    if (material === VAR) return t('Flächen');
     return material ? stoffname(material) : AUSSPARUNG;
   },
   info: (info, e) => [
-    el('p.cad-info', { text: `${e.knoten.length} Ecken` }),
+    el('p.cad-info', { text: t('{n} Ecken', { n: e.knoten.length }) }),
     e.ueberdeckung > 0 && info && !info.ueberdeckung
-      ? el('p.cad-meldung', { text: 'Die Überdeckung ist zu gross: vom Polygon bleibt nichts übrig.' }) : null,
+      ? el('p.cad-meldung', { text: t('Die Überdeckung ist zu gross: vom Polygon bleibt nichts übrig.') }) : null,
   ],
-  neu: (v) => (v.material ? `Fläche ${stoffname(v.material)}` : AUSSPARUNG),
+  neu: (v) => (v.material ? t('Fläche {material}', { material: stoffname(v.material) }) : AUSSPARUNG),
 };
 
 // ===========================================================================
@@ -169,18 +170,18 @@ export const FLAECHE = {
 export const STAB = {
   liste: 'staebe', klasse: 'stab', form: 'punkt', rang: 1,
   felder: (wert, setzen) => [
-    cadZeile('⌀', zahlen('stab', wert, setzen)('durchmesser', 'Stabdurchmesser', {
+    cadZeile('⌀', zahlen('stab', wert, setzen)('durchmesser', t('Stabdurchmesser'), {
       stufen: katalog('durchmesser'),
     }), 'mm'),
     stoffzeile('stab', 'stahl', wert, setzen),
   ],
-  titel: () => 'Punktbewehrung',
+  titel: () => t('Punktbewehrung'),
   bild: (a, e, k) => {
     const p = k.ort(e.knoten);
     return p ? [mitTitel(stabKreis(a, p, e.durchmesser, k.klassen(e.kennung, 'cad-stab')), k.texte(e.kennung))]
       : [];
   },
-  neu: (v) => `Stab ⌀${zahlText(v.durchmesser)}`,
+  neu: (v) => t('Stab ⌀{d}', { d: zahlText(v.durchmesser) }),
   vorschau: (a, v, [p]) => stabKreis(a, p, v.durchmesser, 'cad-stab cad-geist'),
   radius: (a, e) => (e.durchmesser || 0) / 2,
 };
@@ -198,8 +199,9 @@ export function linienText(linie, info) {
   const teilung = info.teilung === null || info.teilung === undefined ? '' : zahlText(info.teilung);
   if (linie.art === 'teilung') {
     const gewaehlt = zahlText(linie.teilung);
-    return `${n} ⌀${zahlText(linie.durchmesser)} @ ${teilung}`
-      + (teilung === gewaehlt ? '' : ` (gewählt ${gewaehlt})`);
+    const d = zahlText(linie.durchmesser);
+    return teilung === gewaehlt ? `${n} ⌀${d} @ ${teilung}`
+      : t('{n} ⌀{d} @ {teilung} (gewählt {gewaehlt})', { n, d, teilung, gewaehlt });
   }
   return `${n} ⌀${zahlText(linie.durchmesser)}${teilung ? ` @ ${teilung}` : ''}`;
 }
@@ -219,9 +221,9 @@ function linienFelder(wert, setzen, info = null) {
   const verschmiert = wert('verschmiert');
   const ausStaeben = art === 'flaeche' && verschmiert === 'staebe';
   const erklaert = {
-    flaeche: 'Eine Stahlfläche, über die Linie verschmiert',
-    anzahl: 'n Stäbe, gleich verteilt',
-    teilung: 'Stäbe im Abstand s – gerundet auf einen, der aufgeht',
+    flaeche: t('Eine Stahlfläche, über die Linie verschmiert'),
+    anzahl: t('n Stäbe, gleich verteilt'),
+    teilung: t('Stäbe im Abstand s – gerundet auf einen, der aufgeht'),
   };
   // Dahinter ein Bild, was die Wahl meint -- etwa der Stab am Anfang der Linie.
   const haken = (beschriftung, feld, bild, bildtitel) => el('div.cad-zeile', {}, [
@@ -232,7 +234,7 @@ function linienFelder(wert, setzen, info = null) {
   ]);
   // Verschiedene Arten zugleich gewählt: ihre Felder unterscheiden sich.
   const erstWaehlen = el('p.cad-hinweis-klein', {
-    text: 'Die gewählten unterscheiden sich in der Art – erst eine wählen, dann gelten ihre Felder für alle.',
+    text: t('Die gewählten unterscheiden sich in der Art – erst eine wählen, dann gelten ihre Felder für alle.'),
   });
   const stahl = stoffzeile('stablinie', 'stahl', wert, setzen);
   const artWahl = wahlSchalter({
@@ -240,37 +242,37 @@ function linienFelder(wert, setzen, info = null) {
       wert: x.wert, beschriftung: x.beschriftung, titel: erklaert[x.wert], zeichen: x.zeichen,
     })), art),
     gewaehlt: art, setzen: setzen('art'),
-    titel: 'Wie die Stäbe auf der Linie verteilt sind', klasse: '.cad-wahl.ist-gross',
+    titel: t('Wie die Stäbe auf der Linie verteilt sind'), klasse: '.cad-wahl.ist-gross',
   });
   if (art === VAR) return [artWahl, erstWaehlen, stahl];
   const verschmierung = art === 'flaeche' ? wahlSchalter({
     werte: mitVar(verschmierungen.map((x) => ({ wert: x.wert, beschriftung: x.beschriftung, titel: x.titel })),
       verschmiert),
     gewaehlt: verschmiert, setzen: setzen('verschmiert'),
-    titel: 'Wie die Stahlfläche angegeben ist', klasse: '.cad-wahl',
+    titel: t('Wie die Stahlfläche angegeben ist'), klasse: '.cad-wahl',
   }) : null;
   if (verschmiert === VAR && art === 'flaeche') return [artWahl, verschmierung, erstWaehlen, stahl];
   return [
     artWahl,
     verschmierung,
     art === 'flaeche' && !ausStaeben
-      ? cadZeile('A_s', zahl('flaeche', 'Stahlfläche der ganzen Linie', { schritt: 100 }), 'mm²') : null,
-    art === 'anzahl' ? cadZeile('n', zahl('anzahl', 'Anzahl Stäbe')) : null,
-    art === 'teilung' ? cadZeile('s', zahl('teilung', 'Gewünschte Teilung', { schritt: 25 }), 'mm') : null,
+      ? cadZeile('A_s', zahl('flaeche', t('Stahlfläche der ganzen Linie'), { schritt: 100 }), 'mm²') : null,
+    art === 'anzahl' ? cadZeile('n', zahl('anzahl', t('Anzahl Stäbe'))) : null,
+    art === 'teilung' ? cadZeile('s', zahl('teilung', t('Gewünschte Teilung'), { schritt: 25 }), 'mm') : null,
     art !== 'flaeche' || ausStaeben
-      ? cadZeile('⌀', zahl('durchmesser', 'Stabdurchmesser', { stufen: durchmesser }), 'mm') : null,
-    ausStaeben ? cadZeile('s', zahl('teilung', 'Abstand der Stäbe', { schritt: 25 }), 'mm') : null,
-    ausStaeben ? cadZeile('L', zahl('laenge', 'Länge, über die die Stäbe liegen – leer: die der Linie', {
-      schritt: 100, leer: null, platzhalter: 'Linie',
+      ? cadZeile('⌀', zahl('durchmesser', t('Stabdurchmesser'), { stufen: durchmesser }), 'mm') : null,
+    ausStaeben ? cadZeile('s', zahl('teilung', t('Abstand der Stäbe'), { schritt: 25 }), 'mm') : null,
+    ausStaeben ? cadZeile('L', zahl('laenge', t('Länge, über die die Stäbe liegen – leer: die der Linie'), {
+      schritt: 100, leer: null, platzhalter: t('Linie'),
     }), 'mm') : null,
     ausStaeben ? cadZeile('A_s', zahlfeld({
       wert: info?.punkte ? Math.round(info.flaeche) : null, readonly: true,
-      titel: 'Die verschmierte Stahlfläche L/s · π⌀²/4 – vom Kern gerechnet',
+      titel: t('Die verschmierte Stahlfläche L/s · π⌀²/4 – vom Kern gerechnet'),
     }), 'mm²') : null,
-    art !== 'flaeche' ? haken('Starteisen', 'starteisen', sinnbild('linie-starteisen'),
-      'Ein Stab genau am Anfang der Linie – aus: der Anfang bleibt frei') : null,
-    art !== 'flaeche' ? haken('Endeisen', 'endeisen', sinnbild('linie-endeisen'),
-      'Ein Stab genau am Ende der Linie – aus: das Ende bleibt frei') : null,
+    art !== 'flaeche' ? haken(t('Starteisen'), 'starteisen', sinnbild('linie-starteisen'),
+      t('Ein Stab genau am Anfang der Linie – aus: der Anfang bleibt frei')) : null,
+    art !== 'flaeche' ? haken(t('Endeisen'), 'endeisen', sinnbild('linie-endeisen'),
+      t('Ein Stab genau am Ende der Linie – aus: das Ende bleibt frei')) : null,
     stahl,
   ];
 }
@@ -317,11 +319,11 @@ export const STABLINIE = {
   liste: 'stablinien', klasse: 'stablinie', form: 'linie', rang: 0, teilbar: false,
   umkehren: (e) => { [e.starteisen, e.endeisen] = [e.endeisen, e.starteisen]; },
   felder: linienFelder,
-  titel: () => 'Linienbewehrung',
+  titel: () => t('Linienbewehrung'),
   info: (info, e) => (info?.punkte
     ? [el('p.cad-info', { text: `${linienText(e, info)} · A_s ${zahlText(info.flaeche, 0)} mm²` })] : []),
   bild: linienBild,
-  neu: () => 'Linienbewehrung',
+  neu: () => t('Linienbewehrung'),
   radius: (a, e) => (e.durchmesser || 0) / 2,
 };
 
@@ -352,18 +354,18 @@ export const SCHUBWAND = {
     const zahl = zahlen('schubwand', wert, setzen);
     const schnitte = katalog('querschnittsanalyse', 'schnitte');
     return [
-      cadZeile('b_w', zahl('dicke', 'Dicke der Schubwand', { schritt: 10 }), 'mm'),
-      cadZeile('Bügel ⌀', zahl('durchmesser', 'Bügeldurchmesser; 0: ohne Bügel', {
+      cadZeile('b_w', zahl('dicke', t('Dicke der Schubwand'), { schritt: 10 }), 'mm'),
+      cadZeile(t('Bügel ⌀'), zahl('durchmesser', t('Bügeldurchmesser; 0: ohne Bügel'), {
         stufen: katalog('durchmesser'),
       }), 'mm'),
-      cadZeile('s', zahl('teilung', 'Bügelteilung in Längsrichtung', { schritt: 25 }), 'mm'),
-      cadZeile('Schnitte', zahl('schnitte', 'Wie viele Bügelschenkel die Wand kreuzen', {
+      cadZeile('s', zahl('teilung', t('Bügelteilung in Längsrichtung'), { schritt: 25 }), 'mm'),
+      cadZeile(t('Schnitte', {}, 'buegel'), zahl('schnitte', t('Wie viele Bügelschenkel die Wand kreuzen'), {
         min: schnitte[0], max: schnitte.at(-1),
       })),
       stoffzeile('schubwand', 'stahl', wert, setzen),
     ];
   },
-  titel: () => 'Schubwand',
+  titel: () => t('Schubwand'),
   info: (info) => (info ? [el('p.cad-info', { text: `A_sw/s = ${zahlText(info.a_sw_s, 0)} mm²/m` })] : []),
   bild: (a, w, k) => {
     const ende = strecke(k, w);
@@ -385,7 +387,7 @@ export const SCHUBWAND = {
 export const HILFSLINIE = {
   liste: 'hilfslinien', klasse: 'hilfslinie', form: 'linie', rang: 3,
   felder: () => [],
-  titel: () => 'Hilfslinie',
+  titel: () => t('Hilfslinie'),
   bild: (a, h, k) => {
     const ende = strecke(k, h);
     return ende ? [svgEl('path', { d: pfad(a.v, ende, false), class: 'cad-hilfslinie' })] : [];

@@ -19,6 +19,7 @@ import { el, svgEl } from './dom.js';
 import {
   BREITE, gruppe, legende, linie, mass, pfeil, text, zahl,
 } from './gb_skizze.js';
+import { t } from './sprache.js';
 
 /** So gross steht der Kreis D im Bild, in px. */
 const DURCHMESSER = 270;
@@ -104,12 +105,12 @@ function bohrpfahl(q) {
       zettel(staebe[0], MITTE[1] - 40, [[`${q.n} ⌀`, { unten: 'l' }, ` = ${mm(q.phi_l)}`]]),
     ] : []),
     zettel(aufKreis(wendel, -Math.PI / 5), MITTE[1] + 30, [
-      ['Wendel ⌀', { unten: 'w' }, ` = ${mm(q.phi_w)}`],
-      ['Ganghöhe s', { unten: 'w' }, ` = ${mm(q.s_w)}`],
+      [t('Wendel ⌀'), { unten: 'w' }, ` = ${mm(q.phi_w)}`],
+      [t('Ganghöhe s'), { unten: 'w' }, ` = ${mm(q.s_w)}`],
     ]),
     // Der Strich zeigt in die Mitte der Überdeckung, zwischen Rand und Wendel.
     zettel(aufKreis((q.D / 2 - q.c / 2) * m, -Math.PI / 2.6), MITTE[1] + 96,
-      [[`Überdeckung c = ${mm(q.c)}`]]),
+      [[t('Überdeckung c = {wert}', { wert: mm(q.c) })]]),
     durchmesser(R, [`D = ${mm(q.D)}`]),
   ];
 }
@@ -126,15 +127,15 @@ function mikropfahl(q) {
   if (q.dt > 0) teile.push(kreis(MITTE, (q.d_rest / 2) * m, 'pf-abrostung'));
   teile.push(
     zettel(aufKreis(ra, Math.PI / 4), MITTE[1] - 60, rohr
-      ? [[`Rohr d`, { unten: 'a' }, ` = ${mm(q.d_a)}`], [`Wanddicke t = ${mm(q.t)}`]]
-      : [[`Vollstab ⌀ = ${mm(q.d_a)}`]]),
+      ? [[t('Rohr d'), { unten: 'a' }, ` = ${mm(q.d_a)}`], [t('Wanddicke t = {wert}', { wert: mm(q.t) })]]
+      : [[t('Vollstab ⌀ = {wert}', { wert: mm(q.d_a) })]]),
     q.dt > 0
       ? zettel(aufKreis((q.d_rest / 2) * m, -Math.PI / 4), MITTE[1] + 20, [
-        [`Abrostung Δt = ${mm(q.dt)}`],
-        ['gerechnet mit ', rohr ? 'd' : '⌀', rohr ? { unten: 'a' } : '', ` = ${mm(q.d_rest)}`],
-      ].map((z) => z.filter((t) => t !== '')))
+        [t('Abrostung Δt = {wert}', { wert: mm(q.dt) })],
+        [`${t('gerechnet mit')} `, rohr ? 'd' : '⌀', rohr ? { unten: 'a' } : '', ` = ${mm(q.d_rest)}`],
+      ].map((z) => z.filter((teil) => teil !== '')))
       : null,
-    zettel(aufKreis(R, -Math.PI / 2.6), MITTE[1] + 96, [['Verpresskörper']]),
+    zettel(aufKreis(R, -Math.PI / 2.6), MITTE[1] + 96, [[t('Verpresskörper')]]),
     durchmesser(R, [`D = ${mm(q.D)}`]),
   );
   return teile;
@@ -148,10 +149,10 @@ export function querschnittKarte(q) {
   if (!(q?.D > 0)) return null;
   const svg = svgEl('svg', {
     viewBox: `0 0 ${BREITE} ${HOEHE}`, class: 'gb-bild', role: 'img',
-    'aria-label': q.art === 'bohrpfahl' ? 'Querschnitt des Bohrpfahls' : 'Querschnitt des Mikropfahls',
+    'aria-label': q.art === 'bohrpfahl' ? t('Querschnitt des Bohrpfahls') : t('Querschnitt des Mikropfahls'),
   });
   svg.append(...(q.art === 'bohrpfahl' ? bohrpfahl(q) : mikropfahl(q)).filter(Boolean));
-  return karte('Querschnitt', [
+  return karte(t('Querschnitt'), [
     el('div.gb-bildhuelle', {}, [svg]),
     legende(q.legende),
   ], { bild: svg });

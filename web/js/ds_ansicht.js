@@ -22,6 +22,7 @@
 import { karte } from './bausteine.js';
 import { el, svgEl } from './dom.js';
 import { BREITE, gruppe, legende, linie, mass, text, zahl } from './gb_skizze.js';
+import { t } from './sprache.js';
 
 /** Platz neben der Platte, in px: links, rechts für die Masse der Höhe. */
 const LINKS = 16;
@@ -53,7 +54,7 @@ function bruch([x0, y0], [x1, y1]) {
   const l = Math.hypot(x1 - x0, y1 - y0);
   const [ux, uy] = [(x1 - x0) / l, (y1 - y0) / l];
   const [mx, my] = [(x0 + x1) / 2, (y0 + y1) / 2];
-  const punkt = (t, q) => p(mx + t * ux - q * uy, my + t * uy + q * ux);
+  const punkt = (laengs, q) => p(mx + laengs * ux - q * uy, my + laengs * uy + q * ux);
   return svgEl('path', {
     d: `M${p(x0, y0)} L${punkt(-6, 0)} L${punkt(-2, 4)} L${punkt(2, -4)} L${punkt(6, 0)} L${p(x1, y1)}`,
     class: 'ds-bruch',
@@ -135,7 +136,7 @@ function beton(a, b) {
       : bruch([x0, Z(a.h)], [x0, fuss]),
   ];
   if (rand - x0 > 52) {
-    teile.push(text((x0 + rand) / 2, Z(0) + aussen * STUMPF * 0.55 + 4, ['Stütze'],
+    teile.push(text((x0 + rand) / 2, Z(0) + aussen * STUMPF * 0.55 + 4, [t('Stütze')],
       { anker: 'middle', klasse: 'gb-zart' }));
   }
   if (a.pilz) teile.push(rechteck(x0, Z(0), X(0), Z(a.pilz.hoehe), 'ds-pilz'));
@@ -267,7 +268,7 @@ export function ansichtKarte(a) {
   const b = abbildung(a);
   const svg = svgEl('svg', {
     viewBox: `0 0 ${BREITE} ${b.hoehe.toFixed(0)}`, class: 'gb-bild', role: 'img',
-    'aria-label': 'Durchstanzbewehrung in der Ansicht',
+    'aria-label': t('Durchstanzbewehrung in der Ansicht'),
   });
   svg.append(
     ...beton(a, b),
@@ -278,6 +279,6 @@ export function ansichtKarte(a) {
     abstandsmasse(a, b),
     hoehenmasse(a, b),
   );
-  return karte('Durchstanzbewehrung', [el('div.gb-bildhuelle', {}, [svg]), legende(a.legende)],
+  return karte(t('Durchstanzbewehrung'), [el('div.gb-bildhuelle', {}, [svg]), legende(a.legende)],
     { bild: svg, klasse: 'ist-breit' });
 }

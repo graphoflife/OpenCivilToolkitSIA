@@ -80,11 +80,11 @@ function erklaerungVon(liste, wert) {
 
 function kopfPanel(pfahl) {
   const aendern = aenderer(pfahl);
-  return panel({ schluessel: 'pfahl/Situation', titel: 'Pfahl' }, [
+  return panel({ schluessel: 'pfahl/Situation', titel: t('Pfahl') }, [
     el('div.unterkapitel', {}, [
       bezeichnung(pfahl, aendern),
-      feld('Pfahl', schalter(pfahl.art, 'arten', (w) => aendern((x) => { x.art = w; }),
-        'Bohrpfahl aus Stahlbeton oder Mikropfahl mit einem Tragglied aus Stahl'), ''),
+      feld(t('Pfahl'), schalter(pfahl.art, 'arten', (w) => aendern((x) => { x.art = w; }),
+        t('Bohrpfahl aus Stahlbeton oder Mikropfahl mit einem Tragglied aus Stahl')), ''),
       beschreibung(pfahl, aendern),
     ]),
   ]);
@@ -98,22 +98,22 @@ function schichtKarte(pfahl, i) {
   const s = pfahl.schichten[i];
   const aendern = (veraenderer) => eintragAendern(pfahl.kennung, (x) => veraenderer(x.schichten[i]));
   const weg = el('button.weg', {
-    text: '×', title: 'Schicht entfernen',
+    text: '×', title: t('Schicht entfernen'),
     on: { click: () => eintragAendern(pfahl.kennung, (x) => { x.schichten.splice(i, 1); }) },
   });
-  return karte(`Schicht ${i + 1}`, [
-    feld('Bezeichnung', namensfeld({
+  return karte(t('Schicht {nr}', { nr: i + 1 }), [
+    feld(t('Bezeichnung'), namensfeld({
       wert: s.name, setzen: (name) => aendern((x) => { x.name = name; }),
     })),
     ...eingabezeilen('pfahlschicht', s, aendern, {
       dazu: {
         Festigkeit: {
-          vor: [feld('Verhalten', verhaltenSchalter(s.verhalten,
+          vor: [feld(t('Verhalten'), verhaltenSchalter(s.verhalten,
             (w) => aendern((x) => { x.verhalten = w; })), '')],
         },
         Mantelreibung: {
-          vor: [feld('Mantelreibung', schalter(s.mantel, 'mantel',
-            (w) => aendern((x) => { x.mantel = w; }), 'Gerechnet aus der Schicht oder eingegeben'),
+          vor: [feld(t('Mantelreibung'), schalter(s.mantel, 'mantel',
+            (w) => aendern((x) => { x.mantel = w; }), t('Gerechnet aus der Schicht oder eingegeben')),
           '')],
         },
       },
@@ -124,16 +124,16 @@ function schichtKarte(pfahl, i) {
 /** Die Schichten: je eine Karte, vom Terrain an nach unten. */
 const SCHICHTEN = {
   schluessel: 'schichten',
-  name: 'Schichten', titel: 'Schichten',
+  name: t('Schichten'), titel: t('Schichten'),
   hilfe: () => hilfeVon('schichten'),
   inhalt: (pfahl) => [
     ausVersuch(pfahl) ? el('div.leer', {
-      text: 'R_a,k kommt aus dem Versuch: die Schichten gehen nicht in den äusseren Widerstand ein.',
+      text: t('R_a,k kommt aus dem Versuch: die Schichten gehen nicht in den äusseren Widerstand ein.'),
     }) : null,
-    pfahl.schichten.length ? null : el('div.leer', { text: 'Ohne Schicht lässt sich R_a,k nicht rechnen.' }),
+    pfahl.schichten.length ? null : el('div.leer', { text: t('Ohne Schicht lässt sich R_a,k nicht rechnen.') }),
     ...pfahl.schichten.map((_, i) => schichtKarte(pfahl, i)),
     el('div.unterkapitel', {}, [
-      anfuegenKnopf('Schicht', (name) => eintragAendern(pfahl.kennung, (x) => {
+      anfuegenKnopf(t('Schicht'), (name) => eintragAendern(pfahl.kennung, (x) => {
         x.schichten.push(ausVorlage('pfahlschicht', { name: name(x.schichten) }));
       })),
     ]),
@@ -144,9 +144,9 @@ const SCHICHTEN = {
 /** Die Kräfte am Kopf: N_Ed und H_Ed, M_Ed nur am frei drehbaren Kopf -- sonst ist es Reaktion. */
 function kraefte(pfahl) {
   return [
-    ['N_Ed', 50, 'Am Pfahlkopf, Druck positiv, Zug negativ'],
-    ['H_Ed', 10, 'Querkraft am Pfahlkopf'],
-    pfahl.kopf === 'frei' ? ['M_Ed', 10, 'Moment am Kopf, positiv, wenn es dreht wie H_Ed über dem Kopf'] : null,
+    ['N_Ed', 50, t('Am Pfahlkopf, Druck positiv, Zug negativ')],
+    ['H_Ed', 10, t('Querkraft am Pfahlkopf')],
+    pfahl.kopf === 'frei' ? ['M_Ed', 10, t('Moment am Kopf, positiv, wenn es dreht wie H_Ed über dem Kopf')] : null,
   ].filter(Boolean);
 }
 
@@ -154,12 +154,12 @@ function kombinationZeile(pfahl, i) {
   const k = pfahl.kombinationen[i];
   const aendern = (veraenderer) => eintragAendern(pfahl.kennung, (x) => veraenderer(x.kombinationen[i]));
   return fallzeile({
-    fall: k, aendern, was: 'Kombination', nameTitel: 'Bezeichnung der Kombination',
+    fall: k, aendern, was: t('Kombination'), nameTitel: t('Bezeichnung der Kombination'),
     zahlen: kraefte(pfahl).map(([schluessel, schritt, titel]) => zahlfeld({
       wert: k[schluessel], schritt, angabe: feldangabe('pfahlkombination', schluessel), titel,
       leer: 0, beiAenderung: (v) => aendern((x) => { x[schluessel] = v; }),
     })),
-    entfernenTitel: 'Kombination entfernen',
+    entfernenTitel: t('Kombination entfernen'),
     entfernen: () => eintragAendern(pfahl.kennung, (x) => { x.kombinationen.splice(i, 1); }),
   });
 }
@@ -167,7 +167,7 @@ function kombinationZeile(pfahl, i) {
 /** Die Kombinationen: je eine Zeile, darunter der Knopf für eine weitere. */
 const EINWIRKUNGEN = {
   schluessel: 'kombinationen',
-  name: 'Einwirkungen', titel: 'Einwirkungen',
+  name: t('Einwirkungen'), titel: t('Einwirkungen'),
   hilfe: () => hilfeVon('einwirkungen'),
   inhalt: (p) => [el('div.unterkapitel', {}, [
     p.kombinationen.length
@@ -175,7 +175,7 @@ const EINWIRKUNGEN = {
         feldangabe('pfahlkombination', schluessel).einheit]))
       : el('div.leer', { text: t('Ohne Kombination kein Nachweis.') }),
     ...p.kombinationen.map((_, i) => kombinationZeile(p, i)),
-    anfuegenKnopf('Kombination', (name) => eintragAendern(p.kennung, (x) => {
+    anfuegenKnopf(t('Kombination'), (name) => eintragAendern(p.kennung, (x) => {
       x.kombinationen.push(ausVorlage('pfahlkombination', { name: name(x.kombinationen) }));
     })),
   ])],
@@ -199,16 +199,16 @@ function kapitel(pfahl) {
     text, setzen: setzen(schluessel),
   });
   const bohrpfahl = pfahl.art === 'bohrpfahl';
-  const beton = material('beton', 'Beton');
-  const stahl = material('stahl', bohrpfahl ? 'Längsbewehrung' : 'Stahl');
-  const wasser = material('wasser', 'Wasser');
+  const beton = material('beton', t('Beton'));
+  const stahl = material('stahl', bohrpfahl ? t('Längsbewehrung') : t('Stahl'));
+  const wasser = material('wasser', t('Wasser'));
   const kacheln = [
     gruppenkapitel(vorgaben, 'Pfahl', { zeichen: 'pfahl', werte: ['D', 'L'], hilfe: hilfeVon('pfahl') }),
     gruppenkapitel(vorgaben, 'Querschnitt', {
       zeichen: 'pfahlquerschnitt', werte: ['n', 'phi_l', 'd_a', 't_r'], hilfe: hilfeVon('querschnitt'),
       vor: [beton?.zeile, stahl.zeile,
-        bohrpfahl ? null : feld('Tragglied', schalter(pfahl.tragglied, 'tragglieder', setzen('tragglied'),
-          'Ein Stahlrohr oder ein Vollstab'), '')],
+        bohrpfahl ? null : feld(t('Tragglied'), schalter(pfahl.tragglied, 'tragglieder', setzen('tragglied'),
+          t('Ein Stahlrohr oder ein Vollstab')), '')],
       fehlt: beton?.fehlt || stahl.fehlt,
     }),
     SCHICHTEN,
@@ -220,25 +220,25 @@ function kapitel(pfahl) {
     gruppenkapitel(vorgaben, 'Äusserer Widerstand', {
       zeichen: 'widerstand', wort: wortVon('grundlagen', pfahl.grundlage), werte: ['eta_a'],
       hilfe: hilfeVon('aussen'),
-      vor: [wahlBlock('Grundlage', schalter(pfahl.grundlage, 'grundlagen', setzen('grundlage'),
-        'Worauf R_a,k beruht – danach richtet sich, wie gross η_a höchstens ist')),
+      vor: [wahlBlock(t('Grundlage'), schalter(pfahl.grundlage, 'grundlagen', setzen('grundlage'),
+        t('Worauf R_a,k beruht – danach richtet sich, wie gross η_a höchstens ist'))),
       wahlBlock([span('\\eta_a')], schalter(pfahl.umrechnung, 'umrechnungen', setzen('umrechnung'),
-        'Ob η_a der Grenzwert der Grundlage ist oder eine Zahl von Hand')),
+        t('Ob η_a der Grenzwert der Grundlage ist oder eine Zahl von Hand'))),
       erklaerungVon('umrechnungen', pfahl.umrechnung)],
     }),
     gruppenkapitel(vorgaben, 'Fuss', ausVersuch(pfahl) ? { zeichen: 'pfahlfuss' } : {
       zeichen: 'pfahlfuss', wort: wortVon('spitzen', pfahl.spitze), werte: ['q_b'], hilfe: hilfeVon('fuss'),
-      vor: [wahlBlock('Spitzendruck', schalter(pfahl.spitze, 'spitzen', setzen('spitze'),
-        'Ob und wie der Fuss trägt'))],
+      vor: [wahlBlock(t('Spitzendruck'), schalter(pfahl.spitze, 'spitzen', setzen('spitze'),
+        t('Ob und wie der Fuss trägt')))],
       nach: pfahl.spitze === 'rechnen'
-        ? [feld('Abscheren', schalter(pfahl.abscheren, 'abscheren', setzen('abscheren'),
-          'Wie der Boden am Fuss bricht, wenn er drainiert trägt'), '')]
+        ? [feld(t('Abscheren'), schalter(pfahl.abscheren, 'abscheren', setzen('abscheren'),
+          t('Wie der Boden am Fuss bricht, wenn er drainiert trägt')), '')]
         : [],
     }),
     gruppenkapitel(vorgaben, 'Querlast', {
       zeichen: 'querlast', wort: wortVon('koepfe', pfahl.kopf), hilfe: hilfeVon('querlast'),
-      vor: [feld('Kopf', schalter(pfahl.kopf, 'koepfe', setzen('kopf'),
-        'Wie der Pfahlkopf gehalten ist'), '')],
+      vor: [feld(t('Kopf'), schalter(pfahl.kopf, 'koepfe', setzen('kopf'),
+        t('Wie der Pfahlkopf gehalten ist')), '')],
     }),
     EINWIRKUNGEN,
   ];
@@ -248,7 +248,7 @@ function kapitel(pfahl) {
 
 export function pfahlEditor(pfahl) {
   return [kopfPanel(pfahl),
-    kapitelPanel(pfahl, kapitel(pfahl), { schluessel: 'pfahl/Kapitel', titel: 'Eingaben' })];
+    kapitelPanel(pfahl, kapitel(pfahl), { schluessel: 'pfahl/Kapitel', titel: t('Eingaben') })];
 }
 
 /** Das offene Fenster eines Pfahls -- oder null. */

@@ -34,6 +34,7 @@ import { el } from './dom.js';
 import {
   aussparungTeile, bereichTeile, grundrissTeile, grundrissUmfang,
 } from './ds_grundriss.js';
+import { t } from './sprache.js';
 import {
   eintragVon, feldangabe, katalog, zustand,
 } from './zustand.js';
@@ -46,16 +47,16 @@ import {
  */
 const EINSTELLUNG = {
   werkzeuge: [
-    { name: 'aussparung', liste: 'aussparungen', text: 'Aussparung', zeichen: 'cad-polygon', taste: 'a',
+    { name: 'aussparung', liste: 'aussparungen', text: t('Aussparung'), zeichen: 'cad-polygon', taste: 'a',
       form: 'polygon',
-      titel: 'Aussparung: die Ecken der Reihe nach – Enter oder ein Klick auf die erste schliesst; '
-        + 'G für ein Rechteck aus zwei Ecken' },
-    { name: 'plattenbereich', liste: 'plattenbereiche', text: 'Plattenbereich', zeichen: 'cad-plattenbereich',
-      taste: 'b', form: 'polygon', neu: (v) => `Plattenbereich, h = ${v.h} mm`,
-      titel: 'Plattenbereich mit eigener Dicke: die Ecken der Reihe nach – G für ein Rechteck aus '
-        + 'zwei Ecken' },
-    { name: 'hilfspunkt', text: 'Hilfspunkt', zeichen: 'cad-hilfspunkt', taste: 'k', form: 'knoten',
-      titel: 'Hilfspunkt: ein Knoten ohne Aussparung, zum Fangen' },
+      titel: t('Aussparung: die Ecken der Reihe nach – Enter oder ein Klick auf die erste schliesst; '
+        + 'G für ein Rechteck aus zwei Ecken') },
+    { name: 'plattenbereich', liste: 'plattenbereiche', text: t('Plattenbereich'), zeichen: 'cad-plattenbereich',
+      taste: 'b', form: 'polygon', neu: (v) => t('Plattenbereich, h = {h} mm', { h: v.h }),
+      titel: t('Plattenbereich mit eigener Dicke: die Ecken der Reihe nach – G für ein Rechteck aus '
+        + 'zwei Ecken') },
+    { name: 'hilfspunkt', text: t('Hilfspunkt'), zeichen: 'cad-hilfspunkt', taste: 'k', form: 'knoten',
+      titel: t('Hilfspunkt: ein Knoten ohne Aussparung, zum Fangen') },
   ],
   einheit: 'mm',
   raster: { stufen: [5, 10, 25, 50, 100, 250], vorgabe: 50 },
@@ -71,8 +72,8 @@ function situationVon(kennung) {
 /** Das Zeichenfenster einer Stelle, samt einer Zeile darunter. Die Tafel ruft das bei jedem Neubau. */
 export function zeichenbereich(stelle) {
   return cadBereich(fensterVon(stelle.kennung), [el('p.cad-hinweis-klein', {
-    text: 'Ausgezogen, was von den Schnitten zählt; gestrichelt, was nicht zählt. '
-      + 'Die Schnitte kommen aus der letzten Rechnung.',
+    text: t('Ausgezogen, was von den Schnitten zählt; gestrichelt, was nicht zählt. '
+      + 'Die Schnitte kommen aus der letzten Rechnung.'),
   })]);
 }
 
@@ -151,12 +152,12 @@ function bereichFelder(a, wert, setzen) {
   const angabe = feldangabe('plattenbereich', 'h');
   const boden = eintragVon(a.ds.kennung)?.plattenart === 'bodenplatte';
   return [
-    cadZeile('Dicke h', zahlfeldMitVar({
-      wert: wert('h'), angabe, titel: 'Die Dicke der Platte im Bereich', beiAenderung: setzen('h'),
+    cadZeile(t('Dicke h'), zahlfeldMitVar({
+      wert: wert('h'), angabe, titel: t('Die Dicke der Platte im Bereich'), beiAenderung: setzen('h'),
     }), angabe.einheit || ''),
-    schalterzeile('Stufe', wahlSchalter({
+    schalterzeile(t('Stufe', {}, 'platte'), wahlSchalter({
       werte: katalog('durchstanzen', 'seiten'), gewaehlt: wert('seite'),
-      setzen: setzen('seite'), titel: 'Auf welcher Seite der Platte die Stufe liegt',
+      setzen: setzen('seite'), titel: t('Auf welcher Seite der Platte die Stufe liegt'),
       klasse: boden ? '.ds-seite-boden' : '',
     })),
   ];
@@ -193,9 +194,11 @@ function teilEigenschaften(a, z, kennungen, liste) {
     inhalt.push(...bereichFelder(a, wert, setzen));
   }
   inhalt.push(el('p.cad-hinweis-klein', {
-    text: einzeln ? 'Eine Ecke verschiebt man, indem man auf sie klickt; '
-      + `${bereiche ? 'den ganzen Bereich' : 'die ganze Aussparung'} mit V. Entf löscht.`
-      : 'Verschieben mit V, kopieren mit C, löschen mit Entf.',
+    text: einzeln
+      ? (bereiche
+        ? t('Eine Ecke verschiebt man, indem man auf sie klickt; den ganzen Bereich mit V. Entf löscht.')
+        : t('Eine Ecke verschiebt man, indem man auf sie klickt; die ganze Aussparung mit V. Entf löscht.'))
+      : t('Verschieben mit V, kopieren mit C, löschen mit Entf.'),
   }));
   return { titel: auswahltitel(a, kennungen, liste), inhalt };
 }

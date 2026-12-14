@@ -43,6 +43,7 @@
  * `veraenderer`, der das Projekt ändert.
  */
 
+import { t } from './sprache.js';
 import { katalog, neueKennung, nummer } from './zustand.js';
 
 /** Auf einen Millionstel Millimeter: getippte Abstände sollen keine Rundungsreste hinterlassen. */
@@ -94,7 +95,7 @@ export function streckenVon(form, orte) {
 
 /** «Knoten K3»: ein Knoten heisst in jeder Zeichnung nach seiner Kennung -- für anderes null. */
 export function knotenname(kennung) {
-  return nummer(kennung, KNOTEN) === null ? null : `Knoten ${kennung}`;
+  return nummer(kennung, KNOTEN) === null ? null : t('Knoten {knoten}', { knoten: kennung });
 }
 
 /**
@@ -396,9 +397,9 @@ export function minus(p, q) {
   return p.map((x, i) => x - q[i]);
 }
 
-/** Der Punkt `durch + t · r`. */
-export function entlang(durch, r, t) {
-  return durch.map((x, i) => x + t * r[i]);
+/** Der Punkt `durch + anteil · r`. */
+export function entlang(durch, r, anteil) {
+  return durch.map((x, i) => x + anteil * r[i]);
 }
 
 export function abstand(p, q) {
@@ -424,8 +425,8 @@ export function mitte(p, q) {
 export function aufStrecke(p, s, e) {
   const r = minus(e, s);
   const l2 = skalar(r, r);
-  const t = l2 ? Math.max(0, Math.min(1, skalar(minus(p, s), r) / l2)) : 0;
-  return { q: entlang(s, r, t), t };
+  const anteil = l2 ? Math.max(0, Math.min(1, skalar(minus(p, s), r) / l2)) : 0;
+  return { q: entlang(s, r, anteil), t: anteil };
 }
 
 /** Der Fusspunkt von p auf der Geraden durch `durch` in Richtung `r` (ohne Grenzen). */
@@ -446,10 +447,10 @@ export function kreuzung([p1, p2], [q1, q2]) {
   const [rr, rs, ss, rw, sw] = [skalar(r, r), skalar(r, s), skalar(s, s), skalar(r, w), skalar(s, w)];
   const nenner = rr * ss - rs * rs;
   if (nenner <= 1e-24) return null;
-  const t = (rs * sw - ss * rw) / nenner;
+  const v = (rs * sw - ss * rw) / nenner;
   const u = (rr * sw - rs * rw) / nenner;
-  if (t < -1e-9 || t > 1 + 1e-9 || u < -1e-9 || u > 1 + 1e-9) return null;
-  const p = entlang(p1, r, t);
+  if (v < -1e-9 || v > 1 + 1e-9 || u < -1e-9 || u > 1 + 1e-9) return null;
+  const p = entlang(p1, r, v);
   return abstand(p, entlang(q1, s, u)) <= 1e-6 ? p : null;
 }
 
@@ -459,10 +460,10 @@ export function schnitt([p1, p2], [q1, q2]) {
   const s = [q2[0] - q1[0], q2[1] - q1[1]];
   const nenner = r[0] * s[1] - r[1] * s[0];
   if (Math.abs(nenner) < 1e-12) return null;
-  const t = ((q1[0] - p1[0]) * s[1] - (q1[1] - p1[1]) * s[0]) / nenner;
+  const v = ((q1[0] - p1[0]) * s[1] - (q1[1] - p1[1]) * s[0]) / nenner;
   const u = ((q1[0] - p1[0]) * r[1] - (q1[1] - p1[1]) * r[0]) / nenner;
-  if (t < -1e-9 || t > 1 + 1e-9 || u < -1e-9 || u > 1 + 1e-9) return null;
-  return [p1[0] + t * r[0], p1[1] + t * r[1]];
+  if (v < -1e-9 || v > 1 + 1e-9 || u < -1e-9 || u > 1 + 1e-9) return null;
+  return [p1[0] + v * r[0], p1[1] + v * r[1]];
 }
 
 /** Liegt p im Polygon? Gerade-ungerade-Regel. */

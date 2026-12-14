@@ -399,6 +399,18 @@ class TestKeinLokalesT(unittest.TestCase):
                     self.assertFalse(lokal, "eine Variable T verdeckt die Vorlage")
 
 
+class TestHtmlZaehlen(unittest.TestCase):
+    """Was in index.html zählt: nicht, was data-t markiert, und nicht, was ein eigenes lang hält."""
+
+    def test_markiert_und_eigene_sprache_zaehlen_nicht(self) -> None:
+        leser = quellen._Html()
+        leser.feed('<html lang="de"><h2 data-t="text">Projekt</h2>'
+                   '<button data-t="title" title="Rechnen – alle">Speichern</button>'
+                   '<input data-t="placeholder" placeholder="Name" title="Ein Titel">'
+                   '<div lang="de"><p>Rechenkern wird gesucht</p></div><p>Danach</p></html>')
+        self.assertEqual([t for _, t in leser.texte], ["Speichern", "Ein Titel", "Danach"])
+
+
 class TestKeinLokalesTInDerSeite(unittest.TestCase):
     """
     Wer ``t`` aus ``sprache.js`` einführt, nennt keine Variable so: ein

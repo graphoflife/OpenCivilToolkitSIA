@@ -14,12 +14,24 @@ import { el } from './dom.js';
 import { setzen, span } from './mathe.js';
 import { klartext } from './markdown.js';
 import { werkzeugleiste } from './kopierleiste.js';
+import { t } from './sprache.js';
 
 /** Was ein Callout ohne eigenen Titel heisst, wie in Obsidian. */
 const CALLOUT_TITEL = {
-  info: 'Info', note: 'Notiz', abstract: 'Übersicht', summary: 'Übersicht', tip: 'Tipp',
-  warning: 'Warnung', caution: 'Achtung', danger: 'Gefahr', error: 'Fehler',
-  question: 'Frage', example: 'Beispiel', quote: 'Zitat', todo: 'Aufgabe', success: 'Erledigt',
+  info: t('Info'),
+  note: t('Notiz'),
+  abstract: t('Übersicht'),
+  summary: t('Übersicht'),
+  tip: t('Tipp'),
+  warning: t('Warnung'),
+  caution: t('Achtung'),
+  danger: t('Gefahr'),
+  error: t('Fehler'),
+  question: t('Frage'),
+  example: t('Beispiel'),
+  quote: t('Zitat'),
+  todo: t('Aufgabe'),
+  success: t('Erledigt'),
 };
 
 const BILD = /\.(png|jpe?g|gif|svg|webp)$/i;
@@ -157,7 +169,9 @@ function wiki(k, hilfe) {
   const anzeige = k.text ?? (k.anker ? `${k.ziel} › ${k.anker}` : k.ziel);
   const ziel = hilfe.wiki(k.ziel, k.anker);
   if (!ziel.vorhanden) {
-    return el('span.nb-fehlt', { text: anzeige, title: `Seite «${k.ziel}» gibt es nicht` });
+    return el('span.nb-fehlt', {
+      text: anzeige, title: t('Seite «{name}» gibt es nicht', { name: k.ziel }),
+    });
   }
   return el('a.nb-link', { href: ziel.href, text: anzeige });
 }
@@ -170,13 +184,17 @@ function link(k, hilfe) {
   }
   if (SCHEMA.test(k.ziel)) return el('span', {}, inhalt);
   const ziel = hilfe.relativ(k.ziel);
-  if (!ziel.vorhanden) return el('span.nb-fehlt', { title: `«${k.ziel}» gibt es nicht` }, inhalt);
+  if (!ziel.vorhanden) {
+    return el('span.nb-fehlt', { title: t('«{ziel}» gibt es nicht', { ziel: k.ziel }) }, inhalt);
+  }
   return el('a.nb-link', { href: ziel.href }, inhalt);
 }
 
 function bild(pfad, alt, breite, hilfe) {
   const url = SICHER.test(pfad) ? pfad : hilfe.bild(pfad);
-  if (!url) return el('span.nb-fehlt', { text: alt || pfad, title: `Bild «${pfad}» gibt es nicht` });
+  if (!url) {
+    return el('span.nb-fehlt', { text: alt || pfad, title: t('Bild «{pfad}» gibt es nicht', { pfad }) });
+  }
   return el('img.nb-bild', { src: url, alt: alt || '', width: breite || null, loading: 'lazy' });
 }
 

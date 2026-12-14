@@ -24,6 +24,7 @@ import { el, svgEl, wegDurch } from './dom.js';
 import {
   BREITE, lagen, legende, linie, mass, pfeil, schraffur, text, textzeile, zahl,
 } from './gb_skizze.js';
+import { t } from './sprache.js';
 import { eintragVon, zustand } from './zustand.js';
 
 const RAND = 16;
@@ -92,7 +93,7 @@ function situationsbild(s, d) {
   const hoehe = Math.round(y0 + tiefe * kTiefe + (schichten.length ? UNTEN : 12) + RAND);
   const svg = svgEl('svg', {
     viewBox: `0 0 ${BREITE} ${hoehe}`, class: 'gb-bild', role: 'img',
-    'aria-label': `Situation der Setzung ${s.name}`,
+    'aria-label': t('Situation der Setzung {name}', { name: s.name }),
   });
   const zeichne = (...teile) => svg.append(...teile.filter(Boolean));
   const setzungen = d?.schichten || [];
@@ -139,7 +140,7 @@ function situationsbild(s, d) {
     zeichne(
       schraffur([fuss.map(([x, y]) => [x, y + 1])]),
       linie(fuss, 'gb-gelaende'),
-      text(rechts - 6, fuss[0][1] + 24, ['unzusammendrückbar'], { anker: 'end', klasse: 'gb-zart' }),
+      text(rechts - 6, fuss[0][1] + 24, [t('unzusammendrückbar')], { anker: 'end', klasse: 'gb-zart' }),
     );
   }
   zeichne(linie([px([0, 0]), px([sichtbar, 0])], 'gb-gelaende'));
@@ -200,9 +201,9 @@ function situationsbild(s, d) {
  * zulässige, was J zeigt. Dazu, was nur das Bild weiss: wie es überhöht ist.
  */
 function legendeVon(s, d) {
-  const zeilen = d ? [...d.legende] : [textzeile('Noch nicht gerechnet.')];
+  const zeilen = d ? [...d.legende] : [textzeile(t('Noch nicht gerechnet.'))];
   const { ueberhoehung } = massstab(s);
-  if (ueberhoehung > 1.05) zeilen.push(textzeile(`Tiefen ${zahl(ueberhoehung, 1)}-fach überhöht.`));
+  if (ueberhoehung > 1.05) zeilen.push(textzeile(t('Tiefen {faktor}-fach überhöht.', { faktor: zahl(ueberhoehung, 1) })));
   return legende(zeilen);
 }
 
@@ -212,7 +213,7 @@ export function setzungKarten(kennung) {
   if (!s) return [];
   const d = zustand.loesung?.zeichendaten?.[kennung];
   const bild = situationsbild(s, d);
-  return [karte('Situation', [
+  return [karte(t('Situation'), [
     el('div.gb-bildhuelle', {}, [bild]),
     legendeVon(s, d),
   ], { bild, klasse: 'ist-breit' })];

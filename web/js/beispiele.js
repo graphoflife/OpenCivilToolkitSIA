@@ -11,15 +11,18 @@
 
 import { ARTEN } from './arten.js';
 import { api } from './api.js';
-import { el, melden, undListe } from './dom.js';
+import { el, melden } from './dom.js';
 import { dialogFenster } from './fenster.js';
+import { aufzaehlen, t } from './sprache.js';
 import {
   ansichtVergessen, istSandbox, kernAntwort, projektUebernehmen,
 } from './zustand.js';
 
 /** Die Apps, wie ihr Knopf links sie nennt -- in Guillemets: «Querschnittsanalyse». */
 function appNamen(listen) {
-  return undListe(listen.map((l) => `«${ARTEN.find((a) => a.liste === l)?.titel ?? l}»`));
+  return aufzaehlen(listen.map((l) => t('«{name}»', {
+    name: ARTEN.find((a) => a.liste === l)?.titel ?? l,
+  })));
 }
 
 /**
@@ -31,21 +34,21 @@ export async function beispieleZeigen({ liste, titel, zeichen }) {
   try {
     ({ beispiele } = await api.sandboxbeispiele(liste));
   } catch (fehler) {
-    melden(`Keine Beispiele: ${fehler.message}`, true);
+    melden(t('Keine Beispiele: {meldung}', { meldung: fehler.message }), true);
     return;
   }
   dialogFenster({
-    titel: `Beispiele – ${titel}`,
+    titel: t('Beispiele – {titel}', { titel }),
     zeichen,
-    zusatz: 'Laden ersetzt, was jetzt in der Sandbox steht',
+    zusatz: t('Laden ersetzt, was jetzt in der Sandbox steht'),
     klasse: '.beispielwahl',
     inhalt: (schliessen) => beispiele.map((b) => el('div.beispiel', {}, [
       el('div.beispiel-kopf', {}, [
         el('b.beispiel-titel', { text: b.titel }),
         el('button.knopf.knopf-haupt', {
           type: 'button',
-          text: 'Laden',
-          title: `«${b.titel}» in die Sandbox laden`,
+          text: t('Laden'),
+          title: t('«{titel}» in die Sandbox laden', { titel: b.titel }),
           on: {
             click: () => {
               schliessen();
@@ -56,7 +59,9 @@ export async function beispieleZeigen({ liste, titel, zeichen }) {
       ]),
       el('p.beispiel-text', { text: b.beschreibung }),
       b.dazu.length ? el('p.beispiel-dazu', {
-        text: `Lädt auch in die Sandbox${b.dazu.length > 1 ? 'en' : ''} von ${appNamen(b.dazu)}.`,
+        text: t('Lädt auch in die {n:Sandbox|Sandboxen} von {apps}.', {
+          n: b.dazu.length, apps: appNamen(b.dazu),
+        }),
       }) : null,
     ])),
   });
@@ -74,7 +79,7 @@ async function laden(liste, { schluessel, titel }) {
   try {
     antwort = await kernAntwort((p) => api.sandboxbeispielLaden(p, liste, schluessel));
   } catch (fehler) {
-    melden(`«${titel}» nicht geladen: ${fehler.message}`, true);
+    melden(t('«{titel}» nicht geladen: {meldung}', { titel, meldung: fehler.message }), true);
     return;
   }
   const { projekt, sandboxen, materialien } = antwort;
@@ -83,9 +88,11 @@ async function laden(liste, { schluessel, titel }) {
   projektUebernehmen(projekt);
   const andere = sandboxen.filter((l) => l !== liste);
   melden([
-    `Beispiel «${titel}» in der Sandbox.`,
-    andere.length ? `Auch neu: die Sandbox${andere.length > 1 ? 'en' : ''} von ${appNamen(andere)}.` : '',
-    materialien.length ? `Neu im Projekt: ${undListe(materialien)}.` : '',
+    t('Beispiel «{titel}» in der Sandbox.', { titel }),
+    andere.length ? t('Auch neu: die {n:Sandbox|Sandboxen} von {apps}.', {
+      n: andere.length, apps: appNamen(andere),
+    }) : '',
+    materialien.length ? t('Neu im Projekt: {namen}.', { namen: aufzaehlen(materialien) }) : '',
   ].filter(Boolean).join(' '));
 }
 
@@ -98,14 +105,14 @@ export function sandboxHinweis(eintrag, app) {
   return istSandbox(eintrag.kennung)
     ? el('div.hinweis.hinweis-sandbox', {}, [
       el('span', {}, [
-        el('b', { text: 'Sandbox: ' }),
-        'zum Ausprobieren. Sie steht nicht im Bericht und beginnt nach jedem Laden der Seite neu – '
-          + 'was bleiben soll, kopieren (⧉).',
+        el('b', { text: `${t('Sandbox:')} ` }),
+        t('zum Ausprobieren. Sie steht nicht im Bericht und beginnt nach jedem Laden der Seite neu – '
+          + 'was bleiben soll, kopieren (⧉).'),
       ]),
       el('button.knopf', {
         type: 'button',
-        text: 'Beispiel laden …',
-        title: 'Ein Beispiel in die Sandbox laden – zu jedem steht, was es zeigt',
+        text: t('Beispiel laden …'),
+        title: t('Ein Beispiel in die Sandbox laden – zu jedem steht, was es zeigt'),
         on: { click: () => beispieleZeigen(app) },
       }),
     ])

@@ -41,6 +41,7 @@
 
 import { api } from './api.js';
 import { arbeitsstandAblegen, arbeitsstandLesen, arbeitsstandLoeschen } from './programm.js';
+import { t } from './sprache.js';
 
 const SCHLUESSEL = 'opencivil.mappe';
 
@@ -145,7 +146,7 @@ function ausDemBrowser() {
       ? { roh, mappe: inhalt?.projekt, gewaehlt: 0, gesichert: !!inhalt?.gesichert }
       : { roh, mappe: inhalt?.mappe, gewaehlt: inhalt?.gewaehlt, gesichert: !!inhalt?.gesichert };
   } catch (fehler) {
-    return { roh, fehler: `Kein lesbares JSON (${fehler.message}).` };
+    return { roh, fehler: t('Kein lesbares JSON ({meldung}).', { meldung: fehler.message }) };
   }
 }
 
@@ -270,8 +271,9 @@ export function geretteteHerunterladen(eintrag) {
     /* kein JSON: der Rohtext, ohne Namen */
   }
   const zeit = eintrag.zeit.slice(0, 16).replace(/[-:T]/g, '');
-  const wie = eintrag.angepasst ? 'vor-anpassung' : 'unlesbar';
-  herunterladen(text, `${dateiname(name)}-${wie}-${zeit}.json`);
+  // Die Wörter im Namen in der Sprache der Seite, so gesäubert wie der Name.
+  const wie = eintrag.angepasst ? t('vor-anpassung', {}, 'datei') : t('unlesbar', {}, 'datei');
+  herunterladen(text, `${dateiname(name)}-${dateiname(wie)}-${zeit}.json`);
 }
 
 /** Verwirft einen geretteten Stand -- danach darf die Ablage wieder schreiben. */
@@ -338,7 +340,7 @@ async function vonDerPlatte() {
   try {
     return { roh, mappe: JSON.parse(roh), gewaehlt, gesichert: !!gesichert };
   } catch (fehler) {
-    return { roh, fehler: `Kein lesbares JSON (${fehler.message}).` };
+    return { roh, fehler: t('Kein lesbares JSON ({meldung}).', { meldung: fehler.message }) };
   }
 }
 
@@ -376,7 +378,7 @@ export function alsDateiSichern(mappe, gewaehlt) {
   const datum = [heute.getFullYear(), heute.getMonth() + 1, heute.getDate()]
     .map((z) => String(z).padStart(2, '0')).join('-');
   const name = herunterladen(JSON.stringify(mappe, null, 2),
-    `${dateiname(projekte.length === 1 ? projekte[0].name : `Projekte ${datum}`)}.json`);
+    `${dateiname(projekte.length === 1 ? projekte[0].name : t('Projekte {datum}', { datum }))}.json`);
   // Dieser Stand liegt jetzt auf der Platte -- das merkt sich die Ablage, damit
   // der Punkt am Speichern-Knopf auch morgen noch die Wahrheit sagt. Erst
   // weg mit dem Stand vor einer Anpassung: liess er sich nicht aufbewahren,
@@ -425,8 +427,9 @@ export function ausDateiLaden() {
         const { mappe, angepasst } = await api.mappeOeffnen(roh);
         erfuellen({ mappe, datei: datei.name, angepasst });
       } catch (fehler) {
-        ablehnen(new Error(
-          `«${datei.name}» ist keine brauchbare Projektdatei: ${fehler.message}`));
+        // Die Meldung landet beim Benutzer (melden) -- darum übersetzt.
+        ablehnen(new Error(t('«{name}» ist keine brauchbare Projektdatei: {grund}',
+          { name: datei.name, grund: fehler.message })));
       }
     });
 

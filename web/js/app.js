@@ -35,7 +35,7 @@ import { offlineEinrichten } from './offline.js';
 import { programmEinrichten } from './programm.js';
 import { einrichtungAnbieten } from './einrichtung.js';
 import { sinnbild } from './sinnbilder.js';
-import { t } from './sprache.js';
+import { SPRACHE, t } from './sprache.js';
 
 const knoten = {};
 let rechenUhr = null;
@@ -82,23 +82,38 @@ function stand(antwort) {
   const zahl = (listen, falsch) => listen.reduce((n, liste) => n
     + Object.entries(antwort.unfertige?.[liste] || {})
       .filter(([k, u]) => !istSandbox(k) && Boolean(u.falsch) === falsch).length, 0);
-  const wieviele = (n, eins, viele) => (n === 1 ? eins : `${n} ${viele}`);
   const bauteile = ARTEN.map((a) => a.liste);
   const [teileFalsch, stoffeFalsch] = [zahl(bauteile, true), zahl(['materialien'], true)];
   const [teileOffen, stoffeOffen] = [zahl(bauteile, false), zahl(['materialien'], false)];
-  const falsch = [teileFalsch && wieviele(teileFalsch, 'ein Bauteil', 'Bauteile'),
-    stoffeFalsch && wieviele(stoffeFalsch, 'ein Material', 'Materialien')].filter(Boolean);
-  const wem = [teileOffen && wieviele(teileOffen, 'einem Bauteil', 'Bauteilen'),
-    stoffeOffen && wieviele(stoffeOffen, 'einem Material', 'Materialien')].filter(Boolean);
-  const dazu = [
-    falsch.length && `${falsch.join(' und ')} ${teileFalsch + stoffeFalsch === 1 ? 'ist' : 'sind'} falsch`,
-    wem.length && `${wem.join(' und ')} fehlt noch etwas`,
-  ].filter(Boolean).map((satz) => ` · ${satz}`).join('');
+  // Je Fall ein ganzer Satz; nur wo beides zutrifft, kommen zwei Teile in einen.
+  const falsch = Boolean(teileFalsch || stoffeFalsch);
+  const wem = Boolean(teileOffen || stoffeOffen);
+  const falschSatz = teileFalsch && stoffeFalsch
+    ? t('{teile} und {stoffe} sind falsch', {
+      teile: teileFalsch === 1 ? t('ein Bauteil') : t('{n} Bauteile', { n: teileFalsch }),
+      stoffe: stoffeFalsch === 1 ? t('ein Material') : t('{n} Materialien', { n: stoffeFalsch }),
+    })
+    : teileFalsch ? (teileFalsch === 1 ? t('ein Bauteil ist falsch')
+      : t('{n} Bauteile sind falsch', { n: teileFalsch }))
+      : stoffeFalsch === 1 ? t('ein Material ist falsch')
+        : t('{n} Materialien sind falsch', { n: stoffeFalsch });
+  const wemSatz = teileOffen && stoffeOffen
+    ? t('{teile} und {stoffe} fehlt noch etwas', {
+      teile: teileOffen === 1 ? t('einem Bauteil') : t('{n} Bauteilen', { n: teileOffen }),
+      stoffe: stoffeOffen === 1 ? t('einem Material') : t('{n} Materialien', { n: stoffeOffen }),
+    })
+    : teileOffen ? (teileOffen === 1 ? t('einem Bauteil fehlt noch etwas')
+      : t('{n} Bauteilen fehlt noch etwas', { n: teileOffen }))
+      : stoffeOffen === 1 ? t('einem Material fehlt noch etwas')
+        : t('{n} Materialien fehlt noch etwas', { n: stoffeOffen });
+  const dazu = [falsch && falschSatz, wem && wemSatz]
+    .filter(Boolean).map((satz) => ` · ${satz}`).join('');
   // Rot, was falsch ist oder nicht aufgeht; ohne Farbe, wo nur etwas fehlt.
   const farbe = (rot, offen) => (rot ? 'ist-fehler' : offen ? '' : 'ist-gut');
   const fehlt = antwort.fehlende.filter((f) => !inSandbox(f.id)).length;
   if (fehlt || antwort.nicht_berechenbar.some((s) => !inSandbox(s.ziel))) {
-    return [`${fehlt === 1 ? 'Eine Eingabe fehlt' : `${fehlt} Eingaben fehlen`}${dazu}`, 'ist-fehler'];
+    const satz = fehlt === 1 ? t('Eine Eingabe fehlt') : t('{n} Eingaben fehlen', { n: fehlt });
+    return [`${satz}${dazu}`, 'ist-fehler'];
   }
   const urteile = antwort.urteile.filter((u) => !inSandbox(u.raum));
   if (urteile.length) {
@@ -112,10 +127,10 @@ function stand(antwort) {
       offen && (offen === 1 ? t('ein Nachweis nicht geführt')
         : t('{n} Nachweise nicht geführt', { n: offen })),
     ].filter(Boolean).join(', ') || t('alle Nachweise erfüllt');
-    return [`${text}${dazu}`, farbe(durchgefallen || falsch.length, offen || wem.length)];
+    return [`${text}${dazu}`, farbe(durchgefallen || falsch, offen || wem)];
   }
   const werte = Object.keys(antwort.werte).filter((w) => !inSandbox(w)).length;
-  return [`${werte} Werte bestimmt${dazu}`, farbe(falsch.length, wem.length)];
+  return [`${t('{n} Werte bestimmt', { n: werte })}${dazu}`, farbe(falsch, wem)];
 }
 
 /**
@@ -133,7 +148,7 @@ function startzeitenMelden() {
 
 /** Ein einzelner Durchgang: hinschicken, Antwort übernehmen, Stand melden. */
 async function einDurchgang() {
-  zustandsanzeige('rechnet …');
+  zustandsanzeige(t('rechnet …'));
   try {
     const eingabe = rechenstand();
     gerechnet = eingabe;
@@ -156,7 +171,7 @@ async function einDurchgang() {
     zustandsanzeige(...stand(antwort));
     startzeitenMelden();
   } catch (fehler) {
-    zustandsanzeige('Fehler', 'ist-fehler');
+    zustandsanzeige(t('Fehler'), 'ist-fehler');
     melden(fehler.message, true);
     aendern({ rechenfehler: fehler.message });
     if (fehler instanceof KernFehler && fehler.spur) console.error(fehler.spur);
@@ -244,7 +259,7 @@ function rechenstand() {
 /** Rechnet verzögert -- damit Tippen nicht jede Taste zu einem Nachweis macht. */
 function spaeterRechnen() {
   clearTimeout(rechenUhr);
-  zustandsanzeige('geändert …');
+  zustandsanzeige(t('geändert …'));
   rechenUhr = setTimeout(() => rechnen(), 450);
 }
 
@@ -263,7 +278,7 @@ function speichern() {
   try {
     const name = alsDateiSichern(zustand.mappe, zustand.mappe.projekte.indexOf(zustand.projekt));
     aendern({ ungespeichert: false, gerettet: gerettete() });
-    melden(`${name} gespeichert.`);
+    melden(t('{name} gespeichert.', { name }));
   } catch (fehler) {
     melden(fehler.message, true);
   }
@@ -529,8 +544,8 @@ function ohneSprung(zeichnen) {
  */
 function rechtsZeichnen() {
   const eigen = appVon(zustand.auswahl?.art)?.rechts;
-  knoten.berichtTitel.textContent = eigen ? eigen.titel : 'Berechnung';
-  knoten.tafelRechts.textContent = eigen ? eigen.titel : 'Berechnung';
+  knoten.berichtTitel.textContent = eigen ? eigen.titel : t('Berechnung');
+  knoten.tafelRechts.textContent = eigen ? eigen.titel : t('Berechnung');
   knoten.umfang.hidden = Boolean(eigen);
   knoten.reiter.hidden = Boolean(eigen);
   if (eigen) {
@@ -557,29 +572,29 @@ function rechtsZeichnen() {
  * Stand davor aufbewahrt ist, bis gespeichert oder verworfen.
  */
 function geretteterStand(eintrag) {
-  const wann = new Date(eintrag.zeit).toLocaleString('de-CH');
+  const wann = new Date(eintrag.zeit).toLocaleString(`${SPRACHE}-CH`);
   const kopf = eintrag.angepasst
     ? [
-      el('b', { text: 'Aus einer älteren Fassung, beim Öffnen angepasst:' }),
+      el('b', { text: t('Aus einer älteren Fassung, beim Öffnen angepasst:') }),
       el('ul', {}, eintrag.angepasst.map((satz) => el('li', { text: satz }))),
-      `Der Stand davor ist aufbewahrt (${wann}), bis du speicherst oder ihn verwirfst. `,
+      `${t('Der Stand davor ist aufbewahrt ({wann}), bis du speicherst oder ihn verwirfst.', { wann })} `,
     ]
     : [
-      el('b', { text: 'Abgelegter Stand nicht geöffnet: ' }),
-      `${eintrag.grund} Er ist aufbewahrt (${wann}); gezeigt wird das Beispiel. `,
+      el('b', { text: `${t('Abgelegter Stand nicht geöffnet:')} ` }),
+      `${eintrag.grund} ${t('Er ist aufbewahrt ({wann}); gezeigt wird das Beispiel.', { wann })} `,
     ];
   return el(eintrag.angepasst ? 'div.hinweis' : 'div.hinweis.hinweis-warnung', {}, [
     ...kopf,
     eintrag.aufbewahrt
       ? ''
-      : 'Der Browser hat keinen Platz, ihn abzulegen – bis er heruntergeladen '
-        + 'oder verworfen ist, legt die Seite nichts im Browser ab. ',
+      : `${t('Der Browser hat keinen Platz, ihn abzulegen – bis er heruntergeladen '
+        + 'oder verworfen ist, legt die Seite nichts im Browser ab.')} `,
     el('button.knopf.knopf-klein', {
-      text: 'Als Datei herunterladen', on: { click: () => geretteteHerunterladen(eintrag) },
+      text: t('Als Datei herunterladen'), on: { click: () => geretteteHerunterladen(eintrag) },
     }),
     ' ',
     el('button.knopf.knopf-klein', {
-      text: 'Verwerfen',
+      text: t('Verwerfen'),
       on: {
         click: () => {
           geretteteVerwerfen(eintrag);
@@ -614,7 +629,7 @@ function allesZeichnen(was) {
   // Ein Punkt am Zeichen, solange seit der letzten Datei etwas geändert ist.
   knoten.btnSpeichern.classList.toggle('ist-ungespeichert', zustand.ungespeichert);
   knoten.btnSpeichern.title = zustand.ungespeichert
-    ? `${knoten.speichernTitel} · seit der letzten Datei geändert` : knoten.speichernTitel;
+    ? `${knoten.speichernTitel} · ${t('seit der letzten Datei geändert')}` : knoten.speichernTitel;
   for (const k of knoten.reiterKnoepfe) {
     k.classList.toggle('ist-aktiv', k.dataset.reiter === zustand.reiter);
   }
@@ -734,11 +749,11 @@ async function starten() {
     if (programm) {
       aufDiePlatte(programm.arbeitsstand);
       // Die Knöpfe oben sagen, was im Programm gilt, nicht was im Browser.
-      knoten.speichernTitel = 'Speichern – alle Projekte als .json-Datei herunterladen '
-        + `(der Arbeitsstand liegt ohnehin in ${programm.arbeitsstand})`;
+      knoten.speichernTitel = t('Speichern – alle Projekte als .json-Datei herunterladen '
+        + '(der Arbeitsstand liegt ohnehin in {ordner})', { ordner: programm.arbeitsstand });
       knoten.btnSpeichern.title = knoten.speichernTitel;
-      document.getElementById('btn-einstellungen').title = 'Einstellungen – hell oder dunkel, '
-        + 'im Menü und in Claude, neue Fassungen, alles zurücksetzen';
+      document.getElementById('btn-einstellungen').title = t('Einstellungen – hell oder dunkel, '
+        + 'im Menü und in Claude, neue Fassungen, alles zurücksetzen');
       einrichtungAnbieten(bestaetigt);
     }
 
@@ -750,7 +765,7 @@ async function starten() {
     performance.mark('Projekt gezeichnet');
   } catch (fehler) {
     ladeanzeige('');
-    zustandsanzeige('Kern nicht bereit', 'ist-fehler');
+    zustandsanzeige(t('Kern nicht bereit'), 'ist-fehler');
     melden(fehler.message, true);
     if (fehler instanceof KernFehler && fehler.spur) console.error(fehler.spur);
   }

@@ -34,45 +34,45 @@ import { t } from './sprache.js';
 const HILFE = {
   stahl: {
     zeilen: [
-      ['Klasse', 'im Fall aus c/t wie in der Tragsicherheit, bei N_Ed und den Momenten 1. Ordnung'],
-      ['Knicken', 'je Achse χ_K aus der Schlankheit und der Kurve: N_K,Rd = χ_K · f_y · A / γ_M1 (7)'],
-      ['Kippen', 'um die starke Achse, wo ein Moment um sie wirkt: M_cr nach Anhang B, η aus ψ; M_D,Rd = χ_D · W · f_y / γ_M1 (9)'],
-      ['M-N', 'Klassen 1 bis 3 nach (50), ein I-Walzprofil auch nach (51) – es gilt die günstigere; Klasse 4 nach (62) und (63)'],
-      ['L = 0', 'gehalten: um diese Achse knickt der Stab nicht, oder er kippt nicht'],
-      ['ψ', 'Verhältnis der Endmomente, −1 bis 1, im Bild über den Fällen: konstantes Moment 1; mit Querlast oder verschieblich ebenfalls 1. Die Vorgabe 1 ist der ungünstigste Wert'],
-      ['α_eff', 'N_Ed bleibt, die Momente wachsen, bis die Gleichung aufgeht'],
+      [t('Klasse'), t('im Fall aus c/t wie in der Tragsicherheit, bei N_Ed und den Momenten 1. Ordnung')],
+      [t('Knicken'), t('je Achse χ_K aus der Schlankheit und der Kurve: N_K,Rd = χ_K · f_y · A / γ_M1 (7)')],
+      [t('Kippen'), t('um die starke Achse, wo ein Moment um sie wirkt: M_cr nach Anhang B, η aus ψ; M_D,Rd = χ_D · W · f_y / γ_M1 (9)')],
+      ['M-N', t('Klassen 1 bis 3 nach (50), ein I-Walzprofil auch nach (51) – es gilt die günstigere; Klasse 4 nach (62) und (63)')],
+      ['L = 0', t('gehalten: um diese Achse knickt der Stab nicht, oder er kippt nicht')],
+      ['ψ', t('Verhältnis der Endmomente, −1 bis 1, im Bild über den Fällen: konstantes Moment 1; mit Querlast oder verschieblich ebenfalls 1. Die Vorgabe 1 ist der ungünstigste Wert')],
+      ['α_eff', t('N_Ed bleibt, die Momente wachsen, bis die Gleichung aufgeht')],
     ],
     formel: 'N_Ed / N_K,Rd + Σ ω · M_Ed / ((1 − N_Ed / N_cr) · M_Rd) ≤ 1   (50)',
   },
   holz: {
     zeilen: [
-      ['Knicken', 'je Achse k_c aus λ_rel = λ/π · √(f_c,0,k / E_0,05), (30) und (31)'],
-      ['Kippen', 'nur ein Rechteck, wo ein Moment um die starke Achse wirkt: k_m aus σ_m,crit (39) bis (41)'],
-      ['M-N', 'je Achse für sich: (29) mit Druck allein, (37) mit Druck und Biegung, (38) ohne Druck'],
-      ['L = 0', 'gehalten: um diese Achse knickt der Stab nicht, oder er kippt nicht'],
-      ['α_eff', 'N_Ed bleibt, die Momente wachsen, bis die Gleichung aufgeht'],
+      [t('Knicken'), t('je Achse k_c aus λ_rel = λ/π · √(f_c,0,k / E_0,05), (30) und (31)')],
+      [t('Kippen'), t('nur ein Rechteck, wo ein Moment um die starke Achse wirkt: k_m aus σ_m,crit (39) bis (41)')],
+      ['M-N', t('je Achse für sich: (29) mit Druck allein, (37) mit Druck und Biegung, (38) ohne Druck')],
+      ['L = 0', t('gehalten: um diese Achse knickt der Stab nicht, oder er kippt nicht')],
+      ['α_eff', t('N_Ed bleibt, die Momente wachsen, bis die Gleichung aufgeht')],
     ],
     formel: 'σ_c,0,d / (k_c · f_c,0,d) + σ_m,d / (k_m · f_m,d) ≤ 1   (37)',
   },
   verbund: {
     zeilen: [
-      ['Art', 'ein I-Profil ganz einbetoniert oder kammerbetoniert, oder ein Rohr mit Beton gefüllt (Tabelle 7) – doppelsymmetrisch, 0.2 ≤ h/b ≤ 5 und 0.2 ≤ δ ≤ 0.9'],
-      ['Knicken', 'die Achse ohne Moment: N_Ed ≤ χ_K · N_pl,Rd (15), λ̄ aus (EI)_eff mit 0.6 · E_c,eff (17), höchstens 2'],
-      ['Biegung', 'die Achse mit Moment: M_Ed,II = k · M_Ed + k_0 · N_Ed · e_0, k nach (24), e_0 nach Tabelle 7 – gegen 0.9 · μ_d · M_pl,Rd (25), mit S420 und S460 0.8'],
-      ['zweiachsig', 'beide Achsen linear zusammen (5.3.5): Σ M_Ed,II / (μ_d · M_pl,Rd) ≤ 0.9'],
-      ['L', 'Länge der Stütze zwischen ihren seitlich unverschieblich gehaltenen Enden – für k und e_0'],
-      ['φ', 'Kriechzahl des Betons: E_c,eff = E_cm / (1 + N_G,Ed/N_Ed · φ) (19)'],
-      ['L_K = 0', 'gehalten: um diese Achse knickt die Stütze nicht, und ihr Moment wächst nicht'],
+      [t('Art'), t('ein I-Profil ganz einbetoniert oder kammerbetoniert, oder ein Rohr mit Beton gefüllt (Tabelle 7) – doppelsymmetrisch, 0.2 ≤ h/b ≤ 5 und 0.2 ≤ δ ≤ 0.9')],
+      [t('Knicken'), t('die Achse ohne Moment: N_Ed ≤ χ_K · N_pl,Rd (15), λ̄ aus (EI)_eff mit 0.6 · E_c,eff (17), höchstens 2')],
+      [t('Biegung'), t('die Achse mit Moment: M_Ed,II = k · M_Ed + k_0 · N_Ed · e_0, k nach (24), e_0 nach Tabelle 7 – gegen 0.9 · μ_d · M_pl,Rd (25), mit S420 und S460 0.8')],
+      [t('zweiachsig'), t('beide Achsen linear zusammen (5.3.5): Σ M_Ed,II / (μ_d · M_pl,Rd) ≤ 0.9')],
+      ['L', t('Länge der Stütze zwischen ihren seitlich unverschieblich gehaltenen Enden – für k und e_0')],
+      ['φ', t('Kriechzahl des Betons: E_c,eff = E_cm / (1 + N_G,Ed/N_Ed · φ) (19)')],
+      ['L_K = 0', t('gehalten: um diese Achse knickt die Stütze nicht, und ihr Moment wächst nicht')],
     ],
     formel: 'M_Ed,II / (μ_d · M_pl,Rd) ≤ 0.9   (25)',
   },
 };
 
 /** Was im Verbund über den Fällen steht: welche Querschnitte als Verbundstütze rechnen. */
-const VERBUND_RECHNET = 'Als Verbundstütze rechnet ein einziges I-Profil oder Rohr der '
+const VERBUND_RECHNET = t('Als Verbundstütze rechnet ein einziges I-Profil oder Rohr der '
   + 'Profiltabelle: ganz einbetoniert, kammerbetoniert oder mit Beton gefüllt (Tabelle 7). Ihre '
   + 'Enden sind seitlich unverschieblich gehalten. Gerechnet wird mit den Rechenwerten der '
-  + 'Tragsicherheit, der Beton im gefüllten Rohr mit 1.0 · f_cd.';
+  + 'Tragsicherheit, der Beton im gefüllten Rohr mit 1.0 · f_cd.');
 
 /**
  * Die Spalten eines Falls, auf einer Zeile von N bis ψ (Benutzer,
@@ -126,7 +126,7 @@ function stabilitaetsAngaben(analyse, art) {
     fehlen && art.kurven ? el('p.hinweis', { text: fehlen }) : null,
     art.kriechzahl ? kriechzahl(analyse) : null,
     el('p.qa-erlaeuterung', {
-      text: art.rechnet || 'Gerechnet mit den Rechenwerten der Tragsicherheit.',
+      text: art.rechnet || t('Gerechnet mit den Rechenwerten der Tragsicherheit.'),
     }),
     spalten.some((s) => s.feld.startsWith('psi')) ? psiSchema(art.psi) : null,
     faelle.length ? fallkopf(spalten.map((s) => [s.zeichen, feldangabe('qastabilitaet', s.feld).einheit]),
@@ -134,7 +134,7 @@ function stabilitaetsAngaben(analyse, art) {
     ...(faelle.length
       ? faelle.map((_, i) => stabilitaetsZeile(analyse, i, nebeneinander, schmal, art))
       : [el('div.leer', { text: t('Ohne Fall kein Nachweis.') })]),
-    anfuegenKnopf('Stabilitätsnachweis', (name) => aendern((a) => {
+    anfuegenKnopf(t('Stabilitätsnachweis'), (name) => aendern((a) => {
       a.stabilitaetsfaelle = a.stabilitaetsfaelle || [];
       a.stabilitaetsfaelle.push(ausVorlage('qastabilitaet', { name: name(a.stabilitaetsfaelle) }));
     })),
@@ -149,17 +149,17 @@ function stabilitaetsAngaben(analyse, art) {
 function kurvenwahl(analyse, achse, eigene) {
   const feldname = `knickkurve_${achse}`;
   const gewaehlt = analyse[feldname] || 'profil';
-  const block = wahlBlock(`Knickspannungskurve um ${achse}`, wahlSchalter({
+  const block = wahlBlock(t('Knickspannungskurve um {achse}', { achse }), wahlSchalter({
     werte: katalog('querschnittsanalyse', 'knickkurven'),
     gewaehlt,
     setzen: (wert) => eintragAendern(analyse.kennung, (a) => { a[feldname] = wert; }),
-    titel: `Knickspannungskurve um ${achse} nach Figur 7: aus dem Profil oder gewählt`,
+    titel: t('Knickspannungskurve um {achse} nach Figur 7: aus dem Profil oder gewählt', { achse }),
   }));
   if (gewaehlt === 'profil') {
     const profil = eigene?.[achse];
     block.append(el('p.qa-erlaeuterung', {
-      text: profil ? `Kurve ${profil.kurve}: ${profil.grund}`
-        : 'Ohne einzelnes Profil gibt Figur 7 keine Kurve.',
+      text: profil ? t('Kurve {kurve}: {grund}', { kurve: profil.kurve, grund: profil.grund })
+        : t('Ohne einzelnes Profil gibt Figur 7 keine Kurve.'),
     }));
   }
   return block;
@@ -168,9 +168,9 @@ function kurvenwahl(analyse, achse, eigene) {
 /** Im Verbund: die Kriechzahl des Betons, einmal für alle Fälle der Stütze. */
 function kriechzahl(analyse) {
   const angabe = feldangabe('querschnittsanalyse', 'stuetze_kriechzahl');
-  const titel = 'Kriechzahl φ(t,t_0) des Betons für die Verbundstütze – null rechnet ohne '
-    + 'Kriechen (SIA 264, (19))';
-  return feld(['Kriechzahl ', span(String.raw`\varphi`)], zahlfeld({
+  const titel = t('Kriechzahl φ(t,t_0) des Betons für die Verbundstütze – null rechnet ohne '
+    + 'Kriechen (SIA 264, (19))');
+  return feld([`${t('Kriechzahl')} `, span(String.raw`\varphi`)], zahlfeld({
     wert: analyse.stuetze_kriechzahl, schritt: 0.5, angabe, titel,
     beiAenderung: (v) => eintragAendern(analyse.kennung, (a) => { a.stuetze_kriechzahl = v; }),
   }), angabe.einheit, titel);
@@ -188,8 +188,8 @@ function kriechzahl(analyse) {
 function psiSchema(referenz) {
   const bild = svgEl('svg', {
     viewBox: '0 0 290 74', width: 290, height: 74, class: 'psibild', role: 'img',
-    'aria-label': 'ψ: das kleinere Endmoment durch das grössere. ψ = 1: konstantes Moment, '
-      + 'die Vorgabe; ψ = 0: dreieckig; ψ = −1: gegenläufig',
+    'aria-label': t('ψ: das kleinere Endmoment durch das grössere. ψ = 1: konstantes Moment, '
+      + 'die Vorgabe; ψ = 0: dreieckig; ψ = −1: gegenläufig'),
   });
   const achse = 24;
   // Ein Stab von x0 bis x1 mit dem Moment links und rechts, in Bildpunkten nach unten.
@@ -215,11 +215,11 @@ function psiSchema(referenz) {
   [[140, 1, 'ψ = 1'], [192, 0, 'ψ = 0'], [244, -1, 'ψ = −1']].forEach(([x, psi, name]) => {
     bild.append(verlauf(x, x + 40, 16 * psi, 16), text(x + 20, 56, name, 'ps-text'));
   });
-  bild.append(text(160, 67, 'Vorgabe', 'ps-vorgabe'));
+  bild.append(text(160, 67, t('Vorgabe'), 'ps-vorgabe'));
   return el('div.psi-schema', {}, [bild, el('p.qa-erlaeuterung', {
-    text: 'ψ ist das Verhältnis der Endmomente: das kleinere durch das grössere, mit '
+    text: t('ψ ist das Verhältnis der Endmomente: das kleinere durch das grössere, mit '
       + 'Vorzeichen – von −1 bis 1. Die Vorgabe ψ = 1, ein konstantes Moment, ist der '
-      + `ungünstigste Fall; mit Querlast oder verschieblich gilt ebenfalls 1 (${referenz}).`,
+      + 'ungünstigste Fall; mit Querlast oder verschieblich gilt ebenfalls 1 ({referenz}).', { referenz }),
   })]);
 }
 
@@ -228,7 +228,7 @@ function stabilitaetsZeile(analyse, index, spalten, schmal, art) {
   const aendern = (veraenderer) => eintragAendern(analyse.kennung,
     (a) => veraenderer(a.stabilitaetsfaelle[index]));
   return fallzeile({
-    fall, aendern, was: 'Stabilitätsnachweis', nameTitel: 'Bezeichnung des Falls',
+    fall, aendern, was: t('Stabilitätsnachweis'), nameTitel: t('Bezeichnung des Falls'),
     unten: art.dauer ? [dauerSchalter(fall, aendern)] : null,
     zahlen: stabspalten(analyse).map((s) => zahlfeld({
       wert: fall[s.feld], schritt: s.schritt, titel: vorgabetitel(s), leer: s.leer,
@@ -237,7 +237,7 @@ function stabilitaetsZeile(analyse, index, spalten, schmal, art) {
     })),
     spalten,
     schmal,
-    entfernenTitel: 'Fall entfernen',
+    entfernenTitel: t('Fall entfernen'),
     entfernen: () => eintragAendern(analyse.kennung, (a) => {
       a.stabilitaetsfaelle.splice(index, 1);
     }),
@@ -254,10 +254,10 @@ function faellestand(analyse) {
  * die Kurve, beim Holz wie es rechnet und je Fall die Dauer, ohne ψ, im
  * Verbund die Kriechzahl und welche Querschnitte die Verbundstütze rechnet.
  */
-const STAHL = { kurven: true, psi: 'SIA 263, 5.1.9.1 und Anhang B.6' };
+const STAHL = { kurven: true, psi: t('SIA 263, 5.1.9.1 und Anhang B.6') };
 const HOLZ = { rechnet: HOLZ_RECHNET, dauer: true };
 const VERBUND = {
-  rechnet: VERBUND_RECHNET, kriechzahl: true, psi: 'SIA 264, (24), mit ω nach SIA 263, 5.1.9.1',
+  rechnet: VERBUND_RECHNET, kriechzahl: true, psi: t('SIA 264, (24), mit ω nach SIA 263, 5.1.9.1'),
 };
 
 /**
@@ -266,23 +266,23 @@ const VERBUND = {
  */
 export const STABILITAET = {
   schluessel: 'stabilitaet',
-  name: 'Knicken und Kippen', titel: 'Knicken und Kippen nach SIA 263',
+  name: t('Knicken und Kippen'), titel: t('Knicken und Kippen nach SIA 263'),
   breit: IN_EINER_ZEILE,
-  bezug: () => 'N negativ: Druck · eine Länge null heisst gehalten',
+  bezug: () => t('N negativ: Druck · eine Länge null heisst gehalten'),
   hilfe: HILFE.stahl,
   inhalt: (analyse) => stabilitaetsAngaben(analyse, STAHL),
-  stand: (a) => standOhne(faellestand(a), knickkurvenVon(a.kennung).fehlen ? 'Knickkurve fehlt' : ''),
+  stand: (a) => standOhne(faellestand(a), knickkurvenVon(a.kennung).fehlen ? t('Knickkurve fehlt') : ''),
 };
 
 /** Dieselbe Kachel für einen Querschnitt aus Holz, nach SIA 265. */
 export const STABILITAET_HOLZ = {
-  ...STABILITAET, titel: 'Knicken und Kippen nach SIA 265', hilfe: HILFE.holz, stand: faellestand,
+  ...STABILITAET, titel: t('Knicken und Kippen nach SIA 265'), hilfe: HILFE.holz, stand: faellestand,
   breit: 6, inhalt: (analyse) => stabilitaetsAngaben(analyse, HOLZ),
 };
 
 /** Dieselbe Kachel für einen Querschnitt im Verbund: die Verbundstütze nach SIA 264. */
 export const STABILITAET_VERBUND = {
-  ...STABILITAET, name: 'Verbundstütze', titel: 'Verbundstütze nach SIA 264',
-  bezug: () => 'N negativ: Druck · eine Knicklänge null heisst gehalten',
+  ...STABILITAET, name: t('Verbundstütze'), titel: t('Verbundstütze nach SIA 264'),
+  bezug: () => t('N negativ: Druck · eine Knicklänge null heisst gehalten'),
   hilfe: HILFE.verbund, stand: faellestand, inhalt: (analyse) => stabilitaetsAngaben(analyse, VERBUND),
 };

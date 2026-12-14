@@ -41,6 +41,7 @@ import { pfahlEditor, pfahlFenster } from './pfahl.js';
 import { boeschungEditor, boeschungFenster, boeschungKarten } from './boeschung.js';
 import { erdbebenEditor, erdbebenFenster } from './erdbeben.js';
 import { skriptZeichnen } from './python.js';
+import { t } from './sprache.js';
 import { variablenZeichnen } from './variablen.js';
 import { plattenkarten } from './platte_bilder.js';
 import { analyseKarten } from './qa_diagramme.js';
@@ -72,13 +73,14 @@ import {
  * legt «+» an, und was fehlt, sagt der Eintrag grau (Benutzer, 2026-12-10).
  */
 async function tun(a, frage, wie) {
-  const antwort = await kernTat(frage).catch((fehler) => melden(`${wie}: ${fehler.message}`, true));
+  const antwort = await kernTat(frage)
+    .catch((fehler) => melden(t('{wie}: {meldung}', { wie, meldung: fehler.message }), true));
   if (antwort?.kennung) waehlen({ art: a.app, kennung: antwort.kennung });
   return antwort;
 }
 
 /** «+»: ein neuer Eintrag am Ende der Liste, nach der Vorlage des Kerns -- «Platte 1». */
-const anlegen = (a) => tun(a, (p) => api.eintragAnlegen(p, a.liste), 'Nicht angelegt');
+const anlegen = (a) => tun(a, (p) => api.eintragAnlegen(p, a.liste), t('Nicht angelegt'));
 
 /**
  * ⧉: gleich hinter dem Original, alles wie dort, nur Kennung und Name neu --
@@ -87,7 +89,7 @@ const anlegen = (a) => tun(a, (p) => api.eintragAnlegen(p, a.liste), 'Nicht ange
  * ist ein eigenes, BE2.
  */
 const kopieren = (a, eintrag) => tun(a, (p) => api.eintragKopieren(p, eintrag.kennung),
-  'Nicht kopiert');
+  t('Nicht kopiert'));
 
 /**
  * ×: nur, wenn kein Bauteil mehr auf den Eintrag zeigt -- sonst sagt der
@@ -95,7 +97,7 @@ const kopieren = (a, eintrag) => tun(a, (p) => api.eintragKopieren(p, eintrag.ke
  * gewählt, ist es danach keiner.
  */
 async function loeschen(a, eintrag) {
-  if (!await tun(a, (p) => api.eintragLoeschen(p, eintrag.kennung), 'Nicht gelöscht')) return;
+  if (!await tun(a, (p) => api.eintragLoeschen(p, eintrag.kennung), t('Nicht gelöscht'))) return;
   ansichtVergessen(eintrag.kennung);
   if (zustand.auswahl?.kennung === eintrag.kennung) waehlen(null);
 }
@@ -107,8 +109,8 @@ async function loeschen(a, eintrag) {
  */
 async function zuruecksetzen(a, sandbox) {
   ansichtVergessen(sandbox.kennung);
-  if (await tun(a, (p) => api.sandboxZuruecksetzen(p, a.liste), 'Nicht zurückgesetzt')) {
-    melden('Die Sandbox beginnt neu.');
+  if (await tun(a, (p) => api.sandboxZuruecksetzen(p, a.liste), t('Nicht zurückgesetzt'))) {
+    melden(t('Die Sandbox beginnt neu.'));
   }
 }
 
@@ -139,7 +141,7 @@ function bauteil(name, {
     vorsilbe: a.vorsilbe,
     gruppen: (p) => [{
       titel: a.titel, leer: a.leer, eintraege: p[a.liste] || [],
-      plus: { titel: `${a.einzahl} hinzufügen`, tun: () => anlegen(zeile) },
+      plus: { titel: a.plus, tun: () => anlegen(zeile) },
     }],
     name: (e) => e.name,
     kurztext,
@@ -176,20 +178,22 @@ function mitHinweis(app, editor, leer = () => false) {
  * (Benutzer, 2026-10-16) --, aber ob es eine Normsorte ist.
  */
 const MATERIAL = {
-  app: 'material', liste: 'materialien', knopf: 'Mate\u00ADrialien', zeichen: 'material',
+  app: 'material', liste: 'materialien', knopf: t('Mate\u00ADrialien'), zeichen: 'material',
   gruppen: (p) => Object.entries(katalog('materialarten'))
     .map(([art, { titel, kein }]) => ({
       titel, leer: kein, eintraege: p.materialien.filter((m) => m.art === art),
-      plus: { titel: `${titel} hinzufügen`, tun: () => materialAnlegen(art) },
+      plus: { titel: t('{art} hinzufügen', { art: titel }), tun: () => materialAnlegen(art) },
     })),
   name: (m) => m.name || m.sorte,
-  marke: (m) => (m.eigenstaendig ? el('span.eigen', { text: 'eigen' }) : sortenmarke(m.art)),
+  marke: (m) => (m.eigenstaendig ? el('span.eigen', { text: t('eigen') }) : sortenmarke(m.art)),
   kurztext: () => '',
   loeschen: (m) => loeschen(MATERIAL, m),
   // Die Kopie eines Materials heisst nicht nach ihm, sondern wie jedes eigene: das sagt die Meldung.
   kopieren: async (m) => {
     const antwort = await kopieren(MATERIAL, m);
-    if (antwort) melden(`«${eintragVon(antwort.kennung).name}» angelegt, eine Kopie von ${m.name || m.sorte}.`);
+    if (antwort) melden(t('«{name}» angelegt, eine Kopie von {vorlage}.', {
+      name: eintragVon(antwort.kennung).name, vorlage: m.name || m.sorte,
+    }));
   },
   hinweis: materialHinweis,
   // Die Materialien haben keine Sandbox, also auch keine Beispiele.
@@ -211,11 +215,11 @@ function umriss(analyse) {
   const anzahl = new Map();
   for (const p of analyse.profile || []) anzahl.set(p.profil, (anzahl.get(p.profil) || 0) + 1);
   const elemente = [...anzahl].map(([name, n]) => (n > 1 ? `${n} × ${name}` : name));
-  for (const d of analyse.blechdecken || []) elemente.push(`Blechdecke h ${d.h}`);
+  for (const d of analyse.blechdecken || []) elemente.push(t('Blechdecke h {h}', { h: d.h }));
   if (!punkte.length) {
     if (elemente.length) return elemente.join(' + ');
     const bewehrt = ['staebe', 'stablinien', 'spannglieder', 'schubwaende'].some((liste) => analyse[liste]?.length);
-    return bewehrt ? 'ohne Polygon' : 'leer';
+    return bewehrt ? t('ohne Polygon') : t('leer');
   }
   const spanne = (i) => Math.max(...punkte.map((p) => p[i])) - Math.min(...punkte.map((p) => p[i]));
   return [`${Number(spanne(0).toFixed(1))}×${Number(spanne(1).toFixed(1))} mm`, ...elemente].join(' + ');
@@ -253,7 +257,7 @@ const ANALYSE = bauteil('querschnittsanalyse', {
 const balkensystem = (art) => bauteil(art, {
   kurztext: (s) => {
     const staebe = s.linien.filter((l) => l.querschnitt).length;
-    return `${staebe} ${staebe === 1 ? 'Stab' : 'Stäbe'}`;
+    return t('{n} {n:Stab|Stäbe}', { n: staebe });
   },
   editor: balkensystemEditor,
   karten: systemKarten,
@@ -269,7 +273,7 @@ const SYSTEM3D = balkensystem('balkensystem3d');
  * verlangte ihn schon «+».
  */
 const DECKE = bauteil('decke', {
-  kurztext: (d) => `${d.platten.length} ${d.platten.length === 1 ? 'Platte' : 'Platten'}`,
+  kurztext: (d) => t('{n} {n:Platte|Platten}', { n: d.platten.length }),
   editor: deckeEditor,
   karten: deckenKarten,
   uebersicht: deckenZusammenfassung,
@@ -293,8 +297,10 @@ const DURCHSTANZEN = bauteil('durchstanzen', {
  * Bemessung hängt ein Fachwerk nur von Form, Lagern und Lasten ab.
  */
 const FACHWERKMODELL = bauteil('fachwerkmodell', {
-  kurztext: (f) => [[f.scheiben.length, 'Scheibe', 'Scheiben'], [f.lager.length, 'Lager', 'Lager'],
-    [f.lasten.length, 'Last', 'Lasten']].map(([n, eins, mehr]) => `${n} ${n === 1 ? eins : mehr}`).join(', '),
+  kurztext: (f) => t('{scheiben} {scheiben:Scheibe|Scheiben}, {lager} {lager:Lager|Lager}, '
+    + '{lasten} {lasten:Last|Lasten}', {
+    scheiben: f.scheiben.length, lager: f.lager.length, lasten: f.lasten.length,
+  }),
   editor: fachwerkEditor,
   karten: fachwerkKarten,
   uebersicht: fachwerkZusammenfassung,
@@ -306,7 +312,7 @@ const FACHWERKMODELL = bauteil('fachwerkmodell', {
  * Mauerwerk des Projekts. Die Liste nennt, wie viele Öffnungen die Wand hat.
  */
 const MAUERWERK = bauteil('mauerwerk', {
-  kurztext: (w) => `${w.oeffnungen.length} ${w.oeffnungen.length === 1 ? 'Öffnung' : 'Öffnungen'}`,
+  kurztext: (w) => t('{n} {n:Öffnung|Öffnungen}', { n: w.oeffnungen.length }),
   editor: mauerwerkEditor,
   karten: mauerwerkKarten,
   fenster: mauerwerkFenster,
@@ -335,7 +341,7 @@ const SETZUNG = bauteil('setzung', {
  * Bohrpfahl. Die Liste nennt Durchmesser und Länge: «⌀900 mm, 10 m».
  */
 const PFAHL = bauteil('pfahl', {
-  kurztext: (t) => `⌀${t.D} mm, ${t.L} m`,
+  kurztext: (pfahl) => `⌀${pfahl.D} mm, ${pfahl.L} m`,
   editor: pfahlEditor,
   karten: pfahlKarten,
   fenster: pfahlFenster,
@@ -353,13 +359,17 @@ const PFAHL = bauteil('pfahl', {
  */
 const BOESCHUNG = bauteil('boeschung', {
   kurztext: (b) => [
-    ...(b.art === 'unendlich' ? [`unendlich lang, α = ${b.hang.alpha}°, t = ${b.hang.t} m`]
-      : [[b.schichten.length, 'Schicht', 'Schichten'], [b.gleitkreise.length, 'Gleitkreis', 'Gleitkreise'],
-        [b.polygone.length, 'Gleitpolygon', 'Gleitpolygone', true], [b.lasten.length, 'Last', 'Lasten', true],
-        [b.waende.length, 'Wand', 'Wände', true], [b.anker.length, 'Anker', 'Anker', true]]
-        .filter(([n, , , wo]) => n || !wo)
-        .map(([n, eins, mehr]) => `${n} ${n === 1 ? eins : mehr}`)),
-    ...(b.erdbeben === 'mit' ? ['mit Erdbeben'] : []),
+    ...(b.art === 'unendlich'
+      ? [t('unendlich lang, α = {alpha}°, t = {tiefe} m', { alpha: b.hang.alpha, tiefe: b.hang.t })]
+      : [[b.schichten.length, (n) => t('{n} {n:Schicht|Schichten}', { n })],
+        [b.gleitkreise.length, (n) => t('{n} {n:Gleitkreis|Gleitkreise}', { n })],
+        [b.polygone.length, (n) => t('{n} {n:Gleitpolygon|Gleitpolygone}', { n }), true],
+        [b.lasten.length, (n) => t('{n} {n:Last|Lasten}', { n }), true],
+        [b.waende.length, (n) => t('{n} {n:Wand|Wände}', { n }), true],
+        [b.anker.length, (n) => t('{n} {n:Anker|Anker}', { n }), true]]
+        .filter(([n, , wo]) => n || !wo)
+        .map(([n, satz]) => satz(n))),
+    ...(b.erdbeben === 'mit' ? [t('mit Erdbeben')] : []),
   ].join(', '),
   editor: boeschungEditor,
   leer: (b) => b.art !== 'unendlich' && nichtsGezeichnet(b),
@@ -376,8 +386,9 @@ const BOESCHUNG = bauteil('boeschung', {
 const ERDBEBEN = bauteil('erdbeben', {
   kurztext: (h) => {
     const n = new Set(h.geschosse.map((g) => g.kern).filter(Boolean)).size;
-    return `${h.geschosse.length} ${h.geschosse.length === 1 ? 'Geschoss' : 'Geschosse'}, `
-      + `${n ? `${n} ${n === 1 ? 'Kernquerschnitt' : 'Kernquerschnitte'}` : 'ohne Kern'}`;
+    const g = h.geschosse.length;
+    return n ? t('{g} {g:Geschoss|Geschosse}, {n} {n:Kernquerschnitt|Kernquerschnitte}', { g, n })
+      : t('{g} {g:Geschoss|Geschosse}, ohne Kern', { g });
   },
   editor: erdbebenEditor,
   karten: erdbebenKarten,
@@ -394,20 +405,20 @@ const SKRIPT = {
   app: 'skript', liste: 'skripte', knopf: 'Python', zeichen: 'python',
   vorsilbe: 'p',
   gruppen: (p) => [{
-    titel: 'Python-Skripte', leer: 'kein Skript', eintraege: p.skripte || [],
-    plus: { titel: 'Skript hinzufügen', tun: () => anlegen(SKRIPT) },
+    titel: t('Python-Skripte'), leer: t('kein Skript'), eintraege: p.skripte || [],
+    plus: { titel: t('Skript hinzufügen'), tun: () => anlegen(SKRIPT) },
   }],
   name: (s) => s.name,
   kurztext: (s) => {
     const zeilen = (s.code || '').split('\n').filter((z) => z.trim()).length;
-    return `${zeilen} ${zeilen === 1 ? 'Zeile' : 'Zeilen'}`;
+    return t('{n} {n:Zeile|Zeilen}', { n: zeilen });
   },
   loeschen: (s) => loeschen(SKRIPT, s),
   kopieren: (s) => kopieren(SKRIPT, s),
   zuruecksetzen: (s) => zuruecksetzen(SKRIPT, s),
   hinweis: () => 'Python',
   editor: skriptZeichnen,
-  rechts: { titel: 'Variablen', zeichnen: variablenZeichnen },
+  rechts: { titel: t('Variablen'), zeichnen: variablenZeichnen },
   // Ein Skript geht in keine Rechnung ein: es zu ändern, anzulegen, zu
   // kopieren oder zu löschen rechnet nicht neu (app.js, `rechenstand`).
   rechnet: false,

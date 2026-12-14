@@ -36,6 +36,7 @@ import { el } from './dom.js';
 import {
   aktiverLastfall, gezeigterLastfall, lastfallText, lastfallWaehlen, lastfallZeile, punktlastFelder,
 } from './lastfaelle.js';
+import { t } from './sprache.js';
 import { eintragVon, feldangabe, gueltigesMaterial } from './zustand.js';
 
 /**
@@ -45,7 +46,9 @@ import { eintragVon, feldangabe, gueltigesMaterial } from './zustand.js';
 export function deckenmeldungen(a, antwort) {
   const lf = gezeigterLastfall(a.dk);
   const fall = lf && (antwort.faelle || []).find((f) => f.name === lf.name);
-  return [...antwort.meldungen, ...(fall?.meldungen || []).map((m) => ({ ...m, text: `«${lf.name}»: ${m.text}` }))];
+  return [...antwort.meldungen, ...(fall?.meldungen || []).map((m) => ({
+    ...m, text: t('«{name}»: {text}', { name: lf.name, text: m.text }),
+  }))];
 }
 
 /**
@@ -82,14 +85,16 @@ function richtungenVonSelbst(a, platten) {
 /** Was die Rechnung als Richtungen wählt, unter dem Schalter «automatisch». */
 function gewaehlteRichtungen(richtungen) {
   const hinweis = (text) => el('p.cad-hinweis-klein', { text });
-  if (!richtungen) return hinweis('Die Rechnung legt sie entlang der Ränder der Platte.');
+  if (!richtungen) return hinweis(t('Die Rechnung legt sie entlang der Ränder der Platte.'));
   if (richtungen.includes(null)) {
-    return hinweis('Entlang der Ränder – die Richtungen stehen da, sobald die Decke rechnet.');
+    return hinweis(t('Entlang der Ränder – die Richtungen stehen da, sobald die Decke rechnet.'));
   }
   const gemeinsame = gemeinsam(richtungen.map((r) => JSON.stringify(r)));
-  if (gemeinsame === VAR) return hinweis('Je Platte entlang ihrer Ränder – sie unterscheiden sich.');
+  if (gemeinsame === VAR) return hinweis(t('Je Platte entlang ihrer Ränder – sie unterscheiden sich.'));
   const [r1, r2] = JSON.parse(gemeinsame);
-  return hinweis(`Entlang der Ränder: Richtung 1 ${zahlText(r1, 1)}°, Richtung 2 ${zahlText(r2, 1)}°.`);
+  return hinweis(t('Entlang der Ränder: Richtung 1 {r1}°, Richtung 2 {r2}°.', {
+    r1: zahlText(r1, 1), r2: zahlText(r2, 1),
+  }));
 }
 
 /**
@@ -101,82 +106,82 @@ const FELDER = {
   // `richtungen`: was die Rechnung je gewählte Platte als Richtungen wählt (`richtungenVonSelbst`).
   platten: (wert, setzen, { streifen, richtungen = null }) => {
     const vonHand = wert('richtungen_von_hand');
-    const stoff = feldzeile('deckenplatte', 'h', 'Dicke h', wert, setzen, { schritt: 10 });
-    const beton = cadZeile('Beton', materialliste({
+    const stoff = feldzeile('deckenplatte', 'h', t('Dicke h'), wert, setzen, { schritt: 10 });
+    const beton = cadZeile(t('Beton'), materialliste({
       angabe: feldangabe('deckenplatte', 'beton'), gewaehlt: wert('beton'), setzen: setzen('beton'),
-      titel: streifen ? 'E_cm und das Gewicht der Platte kommen von ihm'
-        : 'E_cm, ν_c und das Gewicht der Platte kommen von ihm',
+      titel: streifen ? t('E_cm und das Gewicht der Platte kommen von ihm')
+        : t('E_cm, ν_c und das Gewicht der Platte kommen von ihm'),
     }));
     if (!streifen) return [stoff, beton];
     return [
       stoff,
       beton,
-      wahlBlock('Richtungen', wahlSchalter({
+      wahlBlock(t('Richtungen'), wahlSchalter({
         werte: mitVar([
           {
-            wert: false, beschriftung: 'automatisch',
-            titel: 'Entlang der Ränder – Platten, die aneinanderstossen, gleich, '
-              + 'damit die Streifen über die Fuge laufen',
+            wert: false, beschriftung: t('automatisch'),
+            titel: t('Entlang der Ränder – Platten, die aneinanderstossen, gleich, '
+              + 'damit die Streifen über die Fuge laufen'),
           },
-          { wert: true, beschriftung: 'von Hand', titel: 'Richtung 1 und 2 in Grad gegen x' },
+          { wert: true, beschriftung: t('von Hand'), titel: t('Richtung 1 und 2 in Grad gegen x') },
         ], vonHand),
         gewaehlt: vonHand, setzen: setzen('richtungen_von_hand'),
-        titel: 'In diesen zwei Richtungen tragen die Streifen der Platte',
+        titel: t('In diesen zwei Richtungen tragen die Streifen der Platte'),
       })),
       ...(vonHand === true ? [
-        feldzeile('deckenplatte', 'richtung_1', 'Richtung 1', wert, setzen, {
-          schritt: 15, titel: 'In diese Richtung tragen die Streifen der Richtung 1 – in Grad gegen x',
+        feldzeile('deckenplatte', 'richtung_1', t('Richtung 1'), wert, setzen, {
+          schritt: 15, titel: t('In diese Richtung tragen die Streifen der Richtung 1 – in Grad gegen x'),
         }),
-        feldzeile('deckenplatte', 'richtung_2', 'Richtung 2', wert, setzen, {
+        feldzeile('deckenplatte', 'richtung_2', t('Richtung 2'), wert, setzen, {
           schritt: 15,
-          titel: 'Die zweite Richtung der Streifen – in Grad gegen x, mindestens 5° neben der ersten',
+          titel: t('Die zweite Richtung der Streifen – in Grad gegen x, mindestens 5° neben der ersten'),
         }),
       ] : []),
       ...(vonHand === false ? [gewaehlteRichtungen(richtungen)] : []),
     ];
   },
   linienlager: (wert, setzen) => [
-    schalterzeile('vertikal', jaNein(wert('vertikal'), setzen('vertikal'),
-      'Hält die Platte in der Höhe – eine Wand, ein Träger')),
-    schalterzeile('eingespannt', jaNein(wert('eingespannt'), setzen('eingespannt'),
-      'Hält die Drehung – ohne vertikalen Halt wie an einer Symmetrieachse')),
+    schalterzeile(t('vertikal'), jaNein(wert('vertikal'), setzen('vertikal'),
+      t('Hält die Platte in der Höhe – eine Wand, ein Träger'))),
+    schalterzeile(t('eingespannt'), jaNein(wert('eingespannt'), setzen('eingespannt'),
+      t('Hält die Drehung – ohne vertikalen Halt wie an einer Symmetrieachse'))),
   ],
   traeger: (wert, setzen, { streifen }) => [
-    feldzeile('traeger', 'breite', 'Breite b', wert, setzen, {
-      schritt: 0.1, titel: streifen ? 'So breit trägt der Träger als Streifen in der Platte'
-        : 'So breit ist der Träger: so breit zählen Balken und Platte zu seinem M und V',
+    feldzeile('traeger', 'breite', t('Breite b'), wert, setzen, {
+      schritt: 0.1, titel: streifen ? t('So breit trägt der Träger als Streifen in der Platte')
+        : t('So breit ist der Träger: so breit zählen Balken und Platte zu seinem M und V'),
     }),
-    feldzeile('traeger', 'h_T', 'Höhe h_T', wert, setzen, {
-      schritt: 50, titel: 'So weit reicht der Träger über oder unter die Platte – 0: er steckt in ihr. '
-        + 'Sein Steg wiegt mit; in der FEM ist er ein Balken in der Platte',
+    feldzeile('traeger', 'h_T', t('Höhe h_T'), wert, setzen, {
+      schritt: 50, titel: t('So weit reicht der Träger über oder unter die Platte – 0: er steckt in ihr. '
+        + 'Sein Steg wiegt mit; in der FEM ist er ein Balken in der Platte'),
     }),
-    streifen ? feldzeile('traeger', 'stufe', 'Stufe', wert, setzen, {
-      titel: 'Ein Träger liegt auf denen höherer Stufe, die ihn kreuzen',
+    streifen ? feldzeile('traeger', 'stufe', t('Stufe'), wert, setzen, {
+      titel: t('Ein Träger liegt auf denen höherer Stufe, die ihn kreuzen'),
     }) : null,
     el('p.cad-hinweis-klein', {
-      text: 'Sein M und V: unter «Ergebnisse» mit «+ Diagramm», dann statt «ganze Platte» den Träger wählen.',
+      text: t('Sein M und V: unter «Ergebnisse» mit «+ Diagramm», dann statt «ganze Platte» den Träger wählen.'),
     }),
   ].filter(Boolean),
   zonen: (wert, setzen) => [
-    feldzeile('zone', 'anteil', 'Richtung 1', wert, setzen, {
-      schritt: 10, titel: 'Dieser Anteil der Last geht in Richtung 1 der Platte, der Rest in Richtung 2',
+    feldzeile('zone', 'anteil', t('Richtung 1'), wert, setzen, {
+      schritt: 10, titel: t('Dieser Anteil der Last geht in Richtung 1 der Platte, der Rest in Richtung 2'),
     }),
   ],
   flaechenlasten: (wert, setzen) => [
-    feldzeile('flaechenlast', 'wert', 'q', wert, setzen, { schritt: 0.5, titel: 'Nach unten positiv' }),
+    feldzeile('flaechenlast', 'wert', 'q', wert, setzen, { schritt: 0.5, titel: t('Nach unten positiv') }),
   ],
   linienlasten: (wert, setzen) => [
-    feldzeile('linienlast', 'wert', 'q', wert, setzen, { schritt: 1, titel: 'Je Meter Linie, nach unten positiv' }),
+    feldzeile('linienlast', 'wert', 'q', wert, setzen, { schritt: 1, titel: t('Je Meter Linie, nach unten positiv') }),
   ],
   punktlasten: (wert, setzen) => [
-    feldzeile('punktlast', 'wert', 'Q', wert, setzen, { schritt: 5, titel: 'Nach unten positiv' }),
+    feldzeile('punktlast', 'wert', 'Q', wert, setzen, { schritt: 5, titel: t('Nach unten positiv') }),
     feldzeile('punktlast', 'l_x', 'l_x', wert, setzen, {
-      schritt: 0.1, titel: 'Über l_x × l_y verteilt trägt die Platte die Last',
+      schritt: 0.1, titel: t('Über l_x × l_y verteilt trägt die Platte die Last'),
     }),
     feldzeile('punktlast', 'l_y', 'l_y', wert, setzen, { schritt: 0.1 }),
   ],
   schnitte: () => [el('p.cad-hinweis-klein', {
-    text: 'Sein Bild: unter «Ergebnisse» mit «+ Diagramm», dann statt «ganze Platte» den Schnitt wählen.',
+    text: t('Sein Bild: unter «Ergebnisse» mit «+ Diagramm», dann statt «ganze Platte» den Schnitt wählen.'),
   })],
   stuetzen: (wert, setzen, { streifen }) => {
     const vonHand = wert('bereich_von_hand');
@@ -184,21 +189,21 @@ const FELDER = {
       feldzeile('stuetze', 'b_y', 'b_y', wert, setzen, { schritt: 50 })];
     if (!streifen) {
       return [...masse, el('p.cad-hinweis-klein', {
-        text: 'In der FEM hält die Stütze die Platte als Punkt – b_x und b_y rechnen nicht mit.',
+        text: t('In der FEM hält die Stütze die Platte als Punkt – b_x und b_y rechnen nicht mit.'),
       })];
     }
     return [
       ...masse,
-      wahlBlock('Stützenbereich', wahlSchalter({
+      wahlBlock(t('Stützenbereich'), wahlSchalter({
         werte: mitVar([
           {
-            wert: false, beschriftung: 'von selbst',
-            titel: 'So gross wie die Stütze oder der breiteste Träger über ihr',
+            wert: false, beschriftung: t('von selbst'),
+            titel: t('So gross wie die Stütze oder der breiteste Träger über ihr'),
           },
-          { wert: true, beschriftung: 'von Hand', titel: 'l_x × l_y von Hand' },
+          { wert: true, beschriftung: t('von Hand'), titel: t('l_x × l_y von Hand') },
         ], vonHand),
         gewaehlt: vonHand, setzen: setzen('bereich_von_hand'),
-        titel: 'Über diesen Bereich geben die Streifen ihre Last an die Stütze ab (Folie 39)',
+        titel: t('Über diesen Bereich geben die Streifen ihre Last an die Stütze ab (Folie 39)'),
       })),
       ...(vonHand === true ? [
         feldzeile('stuetze', 'l_x', 'l_x', wert, setzen, { schritt: 0.1 }),
@@ -247,9 +252,9 @@ export function eigenschaften(a) {
 
 function stuetzeFelder(a, z, knoten) {
   const stuetzen = knoten.map((k) => z.stuetzen.find((s) => s.knoten === k) || null);
-  const zeilen = [schalterzeile('Stütze', jaNein(gemeinsam(stuetzen.map(Boolean)), (w) => a.aendern((zz) => {
+  const zeilen = [schalterzeile(t('Stütze'), jaNein(gemeinsam(stuetzen.map(Boolean)), (w) => a.aendern((zz) => {
     for (const k of knoten) amKnoten(a, zz, 'stuetzen', k, w);
-  }), 'Eine Stütze unter diesem Knoten'))];
+  }), t('Eine Stütze unter diesem Knoten')))];
   // Ihre Felder nur, wenn jeder gewählte Knoten eine hat -- sonst stünde
   // da, was nur für einige gilt.
   if (stuetzen.some((s) => !s)) return zeilen;
@@ -289,10 +294,11 @@ function plattenlastFelder(a, platten) {
       if (w !== null) p.lasten.push({ lastfall: lf.kennung, wert: w });
     }
   });
-  return [lastfallText(a.dk), cadZeile('q überall', zahlfeldMitVar({
+  return [lastfallText(a.dk), cadZeile(t('q überall'), zahlfeldMitVar({
     wert: gemeinsam(platten.map((p) => p.lasten.find((x) => x.lastfall === lf.kennung)?.wert ?? null)),
-    schritt: 0.5, angabe, leer: null, platzhalter: 'keine', beiAenderung: setzen,
-    titel: `Flächenlast auf der ganzen Platte im Lastfall «${lf.name}», nach unten positiv – leer: keine`,
+    schritt: 0.5, angabe, leer: null, platzhalter: t('keine'), beiAenderung: setzen,
+    titel: t('Flächenlast auf der ganzen Platte im Lastfall «{name}», nach unten positiv – leer: keine',
+      { name: lf.name }),
   }), angabe.einheit)];
 }
 
@@ -317,7 +323,7 @@ function teilEigenschaften(a, z, kennungen, liste) {
     ...(LASTLISTEN.includes(liste) ? [lastfallZeile(z, wert('lastfall'), (w) => {
       setzen('lastfall')(w);
       lastfallWaehlen(a, a.dk, w);
-    }, 'Zu welchem Lastfall die Lasten gehören')] : []),
+    }, t('Zu welchem Lastfall die Lasten gehören'))] : []),
     ...FELDER[liste](wert, setzen, {
       streifen: nachStreifen(a), richtungen: platten ? richtungenVonSelbst(a, gewaehlt) : null,
     }),

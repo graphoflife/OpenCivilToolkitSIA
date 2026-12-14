@@ -36,14 +36,14 @@ import { zeichenbereich } from './bs_zeichnung.js';
 import { einpassung, pfad, umrissVon } from './cad_ansicht.js';
 import { listengruppen, listenzeilen, meldungsliste } from './cad_app.js';
 import {
-  auswahl, el, melden, svgEl, undListe, zahlfeld,
+  auswahl, el, melden, svgEl, zahlfeld,
 } from './dom.js';
 import { fenster, fensterOeffnen } from './fenster.js';
 import { kapitelFenster, kapitelPanel, zeilenstand } from './kapitel.js';
 import { groessenZeilen, reihenSchalter } from './profilwahl.js';
 import { diagrammzeilen, lastenKapitel, lastfallWaehlen } from './lastfaelle.js';
 import { rechenwahlZeile } from './nachweise.js';
-import { t } from './sprache.js';
+import { aufzaehlen, t } from './sprache.js';
 import {
   ausVorlage, eintragAendern, eintragVon, feldangabe, istSandbox, katalog, kennwertId, naechsterName, neueKennung,
   stellung, zustand,
@@ -68,28 +68,29 @@ function uebersicht(a) {
   // Fenster «Material» heisst. Bis 2026-11-19 stand hier bei jedem «–»: es
   // wurde unter den Materialien des Projekts gesucht.
   const stoff = (m) => {
-    if (m === systemkatalog(art, 'material_des_querschnitts')) return 'gemäss Querschnitt';
+    if (m === systemkatalog(art, 'material_des_querschnitts')) return t('gemäss Querschnitt');
     const da = (z.stabmaterialien || []).find((x) => x.kennung === m);
     return da ? materialname(da) : '–';
   };
   const linienlager = systemkatalog(art, 'linienlager');
   const linien = z.linien.map((l) => {
-    const gelenke = [l.gelenk_anfang ? 'Anfang' : '', l.gelenk_ende ? 'Ende' : ''].filter(Boolean);
+    const gelenke = l.gelenk_anfang && l.gelenk_ende ? t('Gelenk Anfang, Ende')
+      : (l.gelenk_anfang && t('Gelenk Anfang')) || (l.gelenk_ende && t('Gelenk Ende')) || '';
     const lager = linienlager.filter((x) => l[x.feld] !== 'frei')
-      .map((x) => `${x.kurz} ${l[x.feld] === 'feder' ? 'gebettet' : 'fest'}`);
+      .map((x) => (l[x.feld] === 'feder' ? t('{achse} gebettet', { achse: x.kurz }) : t('{achse} fest', { achse: x.kurz })));
     return zeile({
       kennung: l.kennung,
       was: `${l.von} → ${l.bis}`,
       wert: [
-        l.querschnitt ? `${name(l.querschnitt)} · ${stoff(l.material)}` : 'kein Stab',
+        l.querschnitt ? `${name(l.querschnitt)} · ${stoff(l.material)}` : t('kein Stab'),
         // Der Drehwinkel β einer Linie im Raum, wenn sie gedreht ist.
         l.drehung ? `β = ${l.drehung}°` : '',
-        gelenke.length ? `Gelenk ${gelenke.join(', ')}` : '',
+        gelenke,
         ...lager,
       ].filter(Boolean).join(' · '),
     });
   });
-  const lager = z.lager.map((l) => zeile({ kennung: l.kennung, was: `an ${l.knoten}`, wert: lagertext(art, l) }));
+  const lager = z.lager.map((l) => zeile({ kennung: l.kennung, was: t('an {knoten}', { knoten: l.knoten }), wert: lagertext(art, l) }));
   const lastfall = (lf) => z.lastfaelle.find((x) => x.kennung === lf)?.name || lf;
   const lastzeile = (last, wo, text) => zeile({
     kennung: last.kennung, was: wo, wert: `${text} · ${lastfall(last.lastfall)}`,
@@ -103,16 +104,16 @@ function uebersicht(a) {
       const la = lastart(art, last.art);
       const wert = last.wert_b === null || last.wert_b === undefined
         ? `${last.wert_a}` : `${last.wert_a} … ${last.wert_b}`;
-      const stelle = la.verteilt ? '' : ` bei ${last.stelle} %`;
-      return lastzeile(last, `auf ${l.kennung}`,
+      const stelle = la.verteilt ? '' : ` ${t('bei {stelle} %', { stelle: last.stelle })}`;
+      return lastzeile(last, t('auf {stab}', { stab: l.kennung }),
         `${la.beschriftung} ${wert} ${la.einheit}${stelle}${richtung(last, la)}`);
     })),
     ...z.knotenlasten.map((p) => {
       const la = knotenlastart(art, p.art);
-      return lastzeile(p, `an ${p.knoten}`, `${la.beschriftung} ${p.wert} ${la.einheit}${richtung(p, la)}`);
+      return lastzeile(p, t('an {knoten}', { knoten: p.knoten }), `${la.beschriftung} ${p.wert} ${la.einheit}${richtung(p, la)}`);
     }),
   ];
-  return [meldungsliste(a), ...listengruppen(a, [['Linien', linien], ['Lager', lager], ['Lasten', lasten]])];
+  return [meldungsliste(a), ...listengruppen(a, [[t('Linien'), linien], [t('Lager', {}, 'mehrzahl'), lager], [t('Lasten'), lasten]])];
 }
 
 // ===========================================================================
@@ -123,12 +124,12 @@ function systemGruppe(system) {
   const art = systemart(system.kennung);
   const texteDerArt = texte(art);
   const aendern = (veraenderer) => eintragAendern(system.kennung, veraenderer);
-  return panel({ schluessel: `${art}/System`, titel: 'System', zusatz: texteDerArt.zusatz, breit: true }, [
+  return panel({ schluessel: `${art}/System`, titel: t('System'), zusatz: texteDerArt.zusatz, breit: true }, [
     // Der Lastfall der Zeichnung steht in ihrer Leiste, neben «Last».
     bezeichnung(system, aendern, erklaerung(texteDerArt.hilfe.vorzeichen.zeilen, texteDerArt.hilfe.vorzeichen.formel)),
     zeichenbereich(system, uebersicht),
     el('div.unterkapitel', {}, [
-      el('details.bs-vorzeichen-huelle', {}, [el('summary', { text: 'Vorzeichen' }), texteDerArt.vorzeichenbild()]),
+      el('details.bs-vorzeichen-huelle', {}, [el('summary', { text: t('Vorzeichen') }), texteDerArt.vorzeichenbild()]),
       beschreibung(system, aendern),
     ]),
   ]);
@@ -158,7 +159,7 @@ function materialienInhalt(system) {
   const gesperrt = (stoff, kurz) => {
     const wert = stoff ? zustand.loesung?.werte?.[kennwertId(stoff, kennwerte[stoff.art][kurz])] : null;
     return el('span.bs-gesperrt', {
-      text: wert ? wert.wert : '–', title: 'Vom Material des Projekts – zu ändern in der App «Materialien»',
+      text: wert ? wert.wert : '–', title: t('Vom Material des Projekts – zu ändern in der App «Materialien»'),
     });
   };
   const ausDemProjekt = (m, setzen) => {
@@ -167,7 +168,7 @@ function materialienInhalt(system) {
     const angabe = { stoffe: [m.art], keines: katalog('materialarten', m.art, 'kein') };
     return [
       materialliste({
-        angabe, gewaehlt: m.stoff, titel: `Ein ${titel(m.art)} des Projekts`, setzen: setzen('stoff'),
+        angabe, gewaehlt: m.stoff, titel: t('Ein {art} des Projekts', { art: titel(m.art) }), setzen: setzen('stoff'),
       }),
       el('span.bs-material-art', { text: titel(m.art) }),
       ...spalten.map((k) => gesperrt(stoff, k.kurz)),
@@ -175,11 +176,11 @@ function materialienInhalt(system) {
   };
   const eigenes = (m, setzen) => [
     namensfeld({
-      wert: m.name, setzen: setzen('name'), titel: 'Name des Materials – so steht es im Bericht',
+      wert: m.name, setzen: setzen('name'), titel: t('Name des Materials – so steht es im Bericht'),
     }),
-    el('span.bs-material-art', { text: 'eigenes' }),
+    el('span.bs-material-art', { text: t('eigenes') }),
     ...spalten.map((k) => zahlfeld({
-      wert: m[k.kurz], schritt: k.schritt, angabe: angabe(k.kurz), titel: `${k.beschreibung} von Hand`,
+      wert: m[k.kurz], schritt: k.schritt, angabe: angabe(k.kurz), titel: t('{kennwert} von Hand', { kennwert: k.beschreibung }),
       beiAenderung: setzen(k.kurz),
     })),
   ];
@@ -188,7 +189,7 @@ function materialienInhalt(system) {
     const benutzt = system.linien.filter((l) => l.material === m.kennung).map((l) => l.kennung);
     const weg = () => {
       if (benutzt.length) {
-        melden(`«${materialname(m)}» trägt noch ${benutzt.join(', ')}.`, true);
+        melden(t('«{name}» trägt noch {staebe}.', { name: materialname(m), staebe: benutzt.join(', ') }), true);
         return;
       }
       aendern((s) => { s.stabmaterialien.splice(i, 1); });
@@ -197,43 +198,48 @@ function materialienInhalt(system) {
     return el('tr', {}, [
       ...zellen.map((z) => el('td', {}, [z])),
       el('td.bs-benutzt', {
-        text: benutzt.join(', ') || '–', title: benutzt.length ? `trägt ${benutzt.join(', ')}` : 'trägt keinen Stab',
+        text: benutzt.join(', ') || '–', title: benutzt.length ? t('trägt {staebe}', { staebe: benutzt.join(', ') }) : t('trägt keinen Stab'),
       }),
-      el('td', {}, [el('button.weg', { type: 'button', text: '×', title: 'Material löschen', on: { click: weg } })]),
+      el('td', {}, [el('button.weg', { type: 'button', text: '×', title: t('Material löschen'), on: { click: weg } })]),
     ]);
   };
   const neu = (stoffart) => aendern((s) => {
     s.stabmaterialien.push(ausVorlage(klasse, {
       kennung: neueKennung(s, teilart(art, 'stabmaterialien').vorsilbe, s.stabmaterialien), art: stoffart,
-      ...(stoffart === 'eigen' ? { name: naechsterName('Material', s.stabmaterialien.map((m) => m.name)) }
+      ...(stoffart === 'eigen' ? { name: naechsterName(t('Material'), s.stabmaterialien.map((m) => m.name)) }
         : { stoff: stoffe(stoffart)[0]?.kennung || '' }),
     }));
   });
-  const kopf = [['Material'], ['Art'], ...spalten.map((k) => [k.zeichen, angabe(k.kurz).einheit]), ['trägt'], ['']];
-  const fehlt = (stoffart) => `Im Projekt gibt es ${katalog('materialarten', stoffart, 'keinen')} – `
-    + 'anlegen in der App «Materialien»';
+  const kopf = [[t('Material')], [t('Art')], ...spalten.map((k) => [k.zeichen, angabe(k.kurz).einheit]), [t('trägt')], ['']];
+  // Als Titel des Knopfs ohne Punkt, als Hinweis darunter mit.
+  const fehlt = (stoffart) => t('Im Projekt gibt es {keinen} – anlegen in der App «Materialien»', {
+    keinen: katalog('materialarten', stoffart, 'keinen'),
+  });
+  const fehltSatz = (stoffart) => t('Im Projekt gibt es {keinen} – anlegen in der App «Materialien».', {
+    keinen: katalog('materialarten', stoffart, 'keinen'),
+  });
   return [
     system.stabmaterialien.length ? el('div.tabelle-huelle', {}, [el('table.bs-materialien', {}, [
       el('thead', {}, [el('tr', {}, kopf.map(([text, einheit]) => el('th', {}, [
         text, einheit ? el('span.einheit', { text: ` ${einheit}` }) : null,
       ].filter(Boolean))))]),
       el('tbody', {}, system.stabmaterialien.map(zeile)),
-    ])]) : el('p.leer-zeile', { text: 'Noch kein Material – ein Stab braucht eines.' }),
+    ])]) : el('p.leer-zeile', { text: t('Noch kein Material – ein Stab braucht eines.') }),
     el('div.bs-knopfreihe', {}, [
       ...Object.keys(kennwerte).map((stoffart) => el('button.knopf.knopf-klein', {
         type: 'button', text: `+ ${titel(stoffart)}`,
-        title: stoffe(stoffart).length ? `Ein ${titel(stoffart)} aus dem Projekt` : fehlt(stoffart),
+        title: stoffe(stoffart).length ? t('Ein {art} aus dem Projekt', { art: titel(stoffart) }) : fehlt(stoffart),
         disabled: !stoffe(stoffart).length, on: { click: () => neu(stoffart) },
       })),
       el('button.knopf.knopf-klein', {
-        type: 'button', text: '+ eigenes Material', title: `${undListe(spalten.map((k) => k.beschreibung))} von Hand`,
+        type: 'button', text: t('+ eigenes Material'), title: t('{kennwert} von Hand', { kennwert: aufzaehlen(spalten.map((k) => k.beschreibung)) }),
         on: { click: () => neu('eigen') },
       }),
     ]),
     // Warum ein Knopf gesperrt ist, sichtbar -- der Tooltip allein fehlt
     // auf dem Tablet (bis 2026-11-19).
     ...Object.keys(kennwerte).filter((stoffart) => !stoffe(stoffart).length)
-      .map((stoffart) => el('p.hinweis', { text: `${fehlt(stoffart)}.` })),
+      .map((stoffart) => el('p.hinweis', { text: fehltSatz(stoffart) })),
   ];
 }
 
@@ -242,7 +248,7 @@ function materialienInhalt(system) {
 // ===========================================================================
 
 /** Die Kennwerte eines Querschnitts in Worten: «A und I», im Raum «A, I_y, I_z und I_T». */
-const kennwertnamen = (art) => undListe(systemkatalog(art, 'kennwerte').map((k) => k.kurz));
+const kennwertnamen = (art) => aufzaehlen(systemkatalog(art, 'kennwerte').map((k) => k.kurz));
 
 /**
  * Die Art eines Querschnitts, wie der Katalog sie nennt: ihr kurzer Name
@@ -262,10 +268,10 @@ const querschnittsartVon = (art, q) => stellung(systemkatalog(art, 'querschnitts
  */
 function werkstoffeDerQuelle(bezug, q) {
   const kennung = q[bezug.feld];
-  if (!kennung) return { materialien: [], leer: `Noch keine ${bezug.heisst} gewählt.` };
+  if (!kennung) return { materialien: [], leer: t('Noch keine {bauteil} gewählt.', { bauteil: bezug.heisst }) };
   return {
     materialien: zustand.loesung?.zeichendaten?.[kennung]?.materialien ?? null,
-    wartet: `Der Kern nennt die Materialien, sobald die ${bezug.heisst} rechnet.`,
+    wartet: t('Der Kern nennt die Materialien, sobald die {bauteil} rechnet.', { bauteil: bezug.heisst }),
   };
 }
 
@@ -346,7 +352,7 @@ function herkunftText(system, q) {
   const { kurz, bezug } = querschnittsartVon(art, q);
   if (bezug) {
     const bauteil = zustand.projekt[bezug.liste].find((x) => x.kennung === q[bezug.feld]);
-    return `${kurz} ${bauteil ? `«${bauteil.name}»` : '– nicht gewählt –'}`;
+    return `${kurz} ${bauteil ? `«${bauteil.name}»` : t('– nicht gewählt –')}`;
   }
   if (q.art === 'vorlage') {
     const vorlage = systemkatalog(art, 'vorlagen').find((v) => v.schluessel === q.vorlage);
@@ -355,9 +361,9 @@ function herkunftText(system, q) {
   }
   if (q.art === 'profil') {
     const achse = biegeachse(system, q);
-    return achse ? `${q.profil} · um ${achse}` : q.profil;
+    return achse ? t('{profil} · um {achse}', { profil: q.profil, achse }) : q.profil;
   }
-  if (q.art === 'kennwerte') return 'Kennwerte von Hand';
+  if (q.art === 'kennwerte') return t('Kennwerte von Hand');
   throw new Error(`Woher ein Querschnitt der Art «${q.art}» kommt, sagt die Seite nicht.`);
 }
 
@@ -377,28 +383,28 @@ function querschnittZeile(system, q, i) {
   const fehler = meldungenZu(system, q).find((m) => m.fehler);
   const weg = () => {
     if (benutzt.length) {
-      melden(`«${q.name}» trägt noch ${benutzt.join(', ')}.`, true);
+      melden(t('«{name}» trägt noch {staebe}.', { name: q.name, staebe: benutzt.join(', ') }), true);
       return;
     }
     eintragAendern(system.kennung, (s) => { s.querschnitte.splice(i, 1); });
   };
   return el('div.bs-qzeile', {}, [
     el('button.bs-qbild', {
-      type: 'button', title: `Bearbeiten: woher ${kennwertnamen(art)} kommen, Masse`,
+      type: 'button', title: t('Bearbeiten: woher {kennwerte} kommen, Masse', { kennwerte: kennwertnamen(art) }),
       on: { click: () => fensterOeffnen(fensterVon(q.kennung)) },
     }, [umrissBild(system, q, 44, 44)]),
     el('div.bs-qmitte', {}, [
       namensfeld({
-        wert: q.name, titel: 'Name des Querschnitts', klasse: '.bs-qname',
+        wert: q.name, titel: t('Name des Querschnitts'), klasse: '.bs-qname',
         setzen: (name) => eintragAendern(system.kennung, (s) => { s.querschnitte[i].name = name; }),
       }),
       werte ? el('div.bs-kennwerte', { text: werte })
         : el('div.bs-qfehler', { text: fehler?.text || `${kennwertnamen(art)}: –`, title: fehler?.text || '' }),
       el('div.bs-benutzt', {
-        text: `${herkunftText(system, q)} · ${benutzt.length ? `trägt ${benutzt.join(', ')}` : 'trägt keinen Stab'}`,
+        text: `${herkunftText(system, q)} · ${benutzt.length ? t('trägt {staebe}', { staebe: benutzt.join(', ') }) : t('trägt keinen Stab')}`,
       }),
     ]),
-    el('button.weg', { type: 'button', text: '×', title: 'Querschnitt löschen', on: { click: weg } }),
+    el('button.weg', { type: 'button', text: '×', title: t('Querschnitt löschen'), on: { click: weg } }),
   ]);
 }
 
@@ -412,10 +418,10 @@ function vorlageZeilen({ system, q, art, aendern }) {
   const vorlage = vorlagen.find((v) => v.schluessel === q.vorlage) || vorlagen[0];
   return [
     el('div.bs-qvorlage', {}, [
-      feld('Vorlage', auswahl({
+      feld(t('Vorlage'), auswahl({
         werte: vorlagen.map((v) => ({ wert: v.schluessel, beschriftung: v.name })),
         gewaehlt: q.vorlage,
-        titel: 'Die Form des Querschnitts',
+        titel: t('Die Form des Querschnitts'),
         beiAenderung: (w) => aendern((x) => {
           x.vorlage = w;
           // Die Masse der neuen Vorlage, mit ihren Vorgaben -- die alten passten nicht.
@@ -442,14 +448,14 @@ function vorlageZeilen({ system, q, art, aendern }) {
 function profilZeilen({ system, q, art, setzen }) {
   const achsen = biegeachse(system, q) ? systemkatalog(art, 'profilachsen') : [];
   return [
-    wahlBlock('Reihe', reihenSchalter(q.profil, setzen('profil'))),
+    wahlBlock(t('Reihe'), reihenSchalter(q.profil, setzen('profil'))),
     el('div.bs-qvorlage', {}, [
       el('div', {}, groessenZeilen(q.profil, setzen('profil'), feld)),
       umrissBild(system, q, 120, 90),
     ]),
     // Wie geschrieben: die Achsen heissen y und z, nicht Y und Z.
-    achsen.length ? wahlBlock('Biegung', wahlSchalter({
-      werte: achsen, gewaehlt: q.achse, titel: 'Um welche Achse sich das Profil im Rahmen biegt',
+    achsen.length ? wahlBlock(t('Biegung'), wahlSchalter({
+      werte: achsen, gewaehlt: q.achse, titel: t('Um welche Achse sich das Profil im Rahmen biegt'),
       setzen: setzen('achse'),
     })) : null,
   ];
@@ -492,13 +498,13 @@ function modulZeilen({ system, q, art, bezug, aendern, setzen }) {
   if (!system.linien.some((l) => l.querschnitt === q.kennung && l.material === eigenes)) {
     // Sonst sucht man den Schalter (bis 2026-11-19 ohne ein Wort).
     return [el('p.hinweis', {
-      text: 'Ob E₀ oder E_eq, wählt man hier, sobald ein Stab das Material «gemäss Querschnitt» '
-        + 'nimmt – sonst gilt das E seines Materials.',
+      text: t('Ob E₀ oder E_eq, wählt man hier, sobald ein Stab das Material «gemäss Querschnitt» '
+        + 'nimmt – sonst gilt das E seines Materials.'),
     })];
   }
-  const wahl = wahlBlock('E-Modul', wahlSchalter({
+  const wahl = wahlBlock(t('E-Modul'), wahlSchalter({
     werte: systemkatalog(art, 'e_module').map((x) => ({ wert: x.wert, beschriftung: x.beschriftung, titel: x.titel })),
-    gewaehlt: q.e_modul, titel: 'Das E der Stäbe «gemäss Querschnitt»', setzen: setzen('e_modul'),
+    gewaehlt: q.e_modul, titel: t('Das E der Stäbe «gemäss Querschnitt»'), setzen: setzen('e_modul'),
   }));
   if (q.e_modul !== 'e_eq') return [wahl];
   const eq = (veraenderer) => aendern((x) => veraenderer(x.eq));
@@ -508,9 +514,9 @@ function modulZeilen({ system, q, art, bezug, aendern, setzen }) {
   }), feldangabe('modul', name).einheit);
   return [
     wahl,
-    zahl('N', 50, 'Normalkraft, bei der E_eq gilt – Zug positiv'),
-    zahl('M', 10, `Moment, bei dem E_eq gilt – ${bezug.moment}`),
-    rechenwahlZeile('Rechenwerte wie in der Analyse', q.eq, eq, {
+    zahl('N', 50, t('Normalkraft, bei der E_eq gilt – Zug positiv')),
+    zahl('M', 10, t('Moment, bei dem E_eq gilt – {vorzeichen}', { vorzeichen: bezug.moment })),
+    rechenwahlZeile(t('Rechenwerte wie in der Analyse'), q.eq, eq, {
       phiImmer: true, werkstoffe: { ...werkstoffeDerQuelle(bezug, q), klasse: 'modul' },
     }),
   ];
@@ -536,17 +542,17 @@ function querschnittFenster(system, kennung) {
   const ort = { system, q, art, kurz, bezug, aendern, setzen };
   const werte = kennwerte(system, q);
   return fenster({
-    titel: 'Querschnitt', zeichen: 'querschnitte', zusatz: `${system.name} · ${q.name}`,
+    titel: t('Querschnitt'), zeichen: 'querschnitte', zusatz: `${system.name} · ${q.name}`,
     hilfe: erklaerung(texte(art).hilfe.querschnitte.zeilen, texte(art).hilfe.querschnitte.formel),
     inhalt: [
       el('button.knopf.knopf-klein.bs-zurueck', {
-        type: 'button', text: '← alle Querschnitte', on: { click: () => fensterOeffnen('querschnitte') },
+        type: 'button', text: t('← alle Querschnitte'), on: { click: () => fensterOeffnen('querschnitte') },
       }),
-      feld('Name', namensfeld({ wert: q.name, setzen: setzen('name'), titel: 'Name des Querschnitts' })),
-      wahlBlock(`${kennwertnamen(art)} aus`, wahlSchalter({
+      feld(t('Name'), namensfeld({ wert: q.name, setzen: setzen('name'), titel: t('Name des Querschnitts') })),
+      wahlBlock(t('{kennwerte} aus', { kennwerte: kennwertnamen(art) }), wahlSchalter({
         werte: systemkatalog(art, 'querschnittsarten')
           .map((x) => ({ wert: x.wert, beschriftung: x.kurz, titel: x.beschriftung })),
-        gewaehlt: q.art, titel: `Woher ${kennwertnamen(art)} kommen`,
+        gewaehlt: q.art, titel: t('Woher {kennwerte} kommen', { kennwerte: kennwertnamen(art) }),
         // Jede Art hat ihre eigenen Felder: umschalten heisst nur die Art
         // setzen, und wer zurückschaltet, findet ihre alten Zahlen (Benutzer,
         // 2026-11-19). Bis dahin teilten sich die Arten Masse und Bezug, und
@@ -570,15 +576,15 @@ function querschnitteInhalt(system) {
     let kennung;
     eintragAendern(system.kennung, (s) => {
       kennung = neueKennung(s, teilart(art, 'querschnitte').vorsilbe, s.querschnitte);
-      const name = naechsterName('Querschnitt', s.querschnitte.map((q) => q.name));
+      const name = naechsterName(t('Querschnitt'), s.querschnitte.map((q) => q.name));
       s.querschnitte.push(ausVorlage(klasse, { kennung, name }));
     });
     fensterOeffnen(fensterVon(kennung));
   };
   return [
     ...(system.querschnitte.length ? system.querschnitte.map((q, i) => querschnittZeile(system, q, i))
-      : [el('p.leer-zeile', { text: 'Noch kein Querschnitt.' })]),
-    el('button.knopf.knopf-klein', { type: 'button', text: '+ Querschnitt', on: { click: neu } }),
+      : [el('p.leer-zeile', { text: t('Noch kein Querschnitt.') })]),
+    el('button.knopf.knopf-klein', { type: 'button', text: t('+ Querschnitt'), on: { click: neu } }),
   ];
 }
 
@@ -594,15 +600,15 @@ function querschnitteInhalt(system) {
  */
 const kapitelVon = (art) => [
   {
-    titel: 'Tragwerk',
+    titel: t('Tragwerk'),
     kapitel: [
       {
-        schluessel: 'material', name: 'Material', titel: 'Materialien', hilfe: texte(art).hilfe.materialien,
+        schluessel: 'material', name: t('Material'), titel: t('Materialien'), hilfe: texte(art).hilfe.materialien,
         inhalt: materialienInhalt,
         stand: (s) => zeilenstand(s.stabmaterialien, (n) => t('{n} {n:Material|Materialien}', { n }), t('kein Material')),
       },
       {
-        schluessel: 'querschnitte', name: 'Querschnitte', titel: 'Querschnitte', hilfe: texte(art).hilfe.querschnitte,
+        schluessel: 'querschnitte', name: t('Querschnitte'), titel: t('Querschnitte'), hilfe: texte(art).hilfe.querschnitte,
         inhalt: querschnitteInhalt,
         stand: (s) => zeilenstand(s.querschnitte, (n) => t('{n} {n:Querschnitt|Querschnitte}', { n }), t('kein Querschnitt')),
       },
@@ -612,14 +618,14 @@ const kapitelVon = (art) => [
     klasse: art,
     eigengewicht: {
       text: 'ρ · g · A',
-      titel: 'Je Stab Dichte mal g = 10 m/s² mal Fläche – beim Beton die Dichte des Stahlbetons',
+      titel: t('Je Stab Dichte mal g = 10 m/s² mal Fläche – beim Beton die Dichte des Stahlbetons'),
     },
   }),
   {
-    titel: 'Analyse',
+    titel: t('Analyse'),
     kapitel: [
       {
-        schluessel: 'statik', name: 'Statik-Analyse', titel: 'Statik-Analyse', hilfe: texte(art).hilfe.statik,
+        schluessel: 'statik', name: t('Statik-Analyse'), titel: t('Statik-Analyse'), hilfe: texte(art).hilfe.statik,
         inhalt: statikInhalt,
         stand: (s) => zeilenstand(s.diagramme, (n) => t('{n} {n:Diagramm|Diagramme}', { n }), t('kein Diagramm')),
       },
@@ -655,5 +661,5 @@ function statikInhalt(system) {
 export function balkensystemEditor(system) {
   const art = systemart(system.kennung);
   return [systemGruppe(system),
-    kapitelPanel(system, kapitelVon(art), { schluessel: `${art}/Eingaben`, titel: 'Eingaben' })];
+    kapitelPanel(system, kapitelVon(art), { schluessel: `${art}/Eingaben`, titel: t('Eingaben') })];
 }

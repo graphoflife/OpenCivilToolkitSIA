@@ -29,6 +29,7 @@ import { el } from './dom.js';
 import { groessenZeilen, reihenSchalter } from './profilwahl.js';
 import { stoffzeile } from './qa_elemente.js';
 import { ohneUmriss } from './qa_umriss.js';
+import { t } from './sprache.js';
 import { katalog } from './zustand.js';
 
 /**
@@ -42,9 +43,9 @@ export const PROFIL = {
   flaeche: { klasse: 'cad-baustahl', 'fill-rule': 'evenodd' },
   felder: profilFelder,
   info: profilInfo,
-  titel: (e) => (e ? e.profil : 'Stahlprofil'),
+  titel: (e) => (e ? e.profil : t('Stahlprofil')),
   bild: (a, e, k) => ohneUmriss(a, PROFIL, e, k),
-  lage: 'Mitte ',
+  lage: `${t('Mitte')} `,
 };
 
 /**
@@ -56,15 +57,15 @@ export const PROFIL = {
  * neben ihm hätten sie dort keinen Platz.
  */
 export function drehZeilen(wert, setzen, info = null) {
-  const titel = 'Gespiegelt an der senkrechten Achse durch die Mitte – beim U der Rücken rechts';
+  const titel = t('Gespiegelt an der senkrechten Achse durch die Mitte – beim U der Rücken rechts');
   const gespiegelt = wert('gespiegelt');
   return [
-    info?.drehbar === false ? null : wahlBlock('Drehung', wahlSchalter({
+    info?.drehbar === false ? null : wahlBlock(t('Drehung'), wahlSchalter({
       werte: mitVar(katalog('querschnittsanalyse', 'profil', 'drehungen'), wert('drehung')),
       gewaehlt: wert('drehung'), setzen: setzen('drehung'),
-      titel: 'Um die Mitte gedreht, gegen den Uhrzeigersinn', klasse: '.cad-wahl.ist-eng',
+      titel: t('Um die Mitte gedreht, gegen den Uhrzeigersinn'), klasse: '.cad-wahl.ist-eng',
     })),
-    info?.spiegelbar === false ? null : schalterzeile('Gespiegelt', gespiegelt === VAR
+    info?.spiegelbar === false ? null : schalterzeile(t('Gespiegelt'), gespiegelt === VAR
       ? jaNein(VAR, setzen('gespiegelt'), titel) : hakenSchalter(gespiegelt, setzen('gespiegelt'), titel)),
   ].filter(Boolean);
 }
@@ -76,11 +77,11 @@ export function drehZeilen(wert, setzen, info = null) {
 function profilFelder(wert, setzen, info = null) {
   const profil = wert('profil');
   return [
-    wahlBlock('Reihe', reihenSchalter(profil, setzen('profil'), '.cad-wahl')),
+    wahlBlock(t('Reihe'), reihenSchalter(profil, setzen('profil'), '.cad-wahl')),
     ...groessenZeilen(profil, setzen('profil'), cadZeile),
     profil === VAR ? el('p.cad-hinweis-klein', {
-      text: 'Die gewählten sind verschiedene Profile – eine Reihe wählen, dann gilt für alle ihr kleinstes, '
-        + 'beim Vollstahl seine Vorgabe.',
+      text: t('Die gewählten sind verschiedene Profile – eine Reihe wählen, dann gilt für alle ihr kleinstes, '
+        + 'beim Vollstahl seine Vorgabe.'),
     }) : null,
     stoffzeile('profil', 'stahl', wert, setzen),
     ...drehZeilen(wert, setzen, info),

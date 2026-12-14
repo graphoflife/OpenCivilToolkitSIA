@@ -31,7 +31,7 @@ import {
   eingeschaltet, fallstand, fehltHinweis, gebrauchsstand, schalter, standOhne, zeilenstand,
 } from './kapitel.js';
 import { mitFormelzeichen } from './mathe.js';
-import { t } from './sprache.js';
+import { aufzaehlen, t } from './sprache.js';
 import {
   ausVorlage, eintragAendern, eintragVon, feldangabe, katalog, naechsterName, stellung,
 } from './zustand.js';
@@ -66,55 +66,61 @@ export function nachweisKapitel(ort) {
   return [
     {
       schluessel: 'knicken',
-      name: 'Knicken', titel: 'Knicken', bezug: ort.bezug,
+      name: t('Knicken'), titel: t('Knicken'), bezug: ort.bezug,
       hilfe: { zeilen: [...knicken.zeilen, ...ort.hilfe.knicken.zeilen], formel: knicken.formel },
       inhalt: (e) => knickInhalt(e, ort),
       stand: (e) => standOhne(zeilenstand(e.knickfaelle, fallstand, t('kein Fall')), ort.knick.fehlt(e)),
     },
     {
       schluessel: 'duktilitaet',
-      name: 'Duktilität', titel: 'Duktilitätsnachweis', hilfe: ort.hilfe.duktilitaet,
+      name: t('Duktilität'), titel: t('Duktilitätsnachweis'), hilfe: ort.hilfe.duktilitaet,
       inhalt: (e) => duktilitaetInhalt(e, ort),
       stand: (e) => schalter(!!e.duktilitaet),
     },
     {
       schluessel: 'sproede',
-      name: 'Sprödes Versagen', titel: 'Nachweis gegen sprödes Versagen',
+      name: t('Sprödes Versagen'), titel: t('Nachweis gegen sprödes Versagen'),
       hilfe: ort.hilfe.sproede,
       inhalt: (e) => sproedeInhalt(e, ort),
       // Zwei Nachweise, je mit eigenem Schalter: unter Biegung und unter Zug.
       stand: (e) => {
         const teile = [e.sproede ? 'M' : null, e.sproede_zug ? 'N' : null].filter(Boolean);
-        return { an: teile.length > 0, text: teile.length ? `unter ${teile.join(' und ')}` : 'aus' };
+        return {
+          an: teile.length > 0,
+          text: teile.length ? t('unter {was}', { was: aufzaehlen(teile) }) : t('aus', {}, 'schalter'),
+        };
       },
     },
     {
       schluessel: 'zwang',
-      name: 'Riss bei Zwang', titel: 'Rissbreitenbegrenzung bei Zwang', hilfe: ort.hilfe.zwang,
+      name: t('Riss bei Zwang'), titel: t('Rissbreitenbegrenzung bei Zwang'), hilfe: ort.hilfe.zwang,
       inhalt: (e) => zwangInhalt(e, ort),
       // Die Begrenzung auf 500 mm ist kein eigener Nachweis, sie ändert den
       // auf Normalkraft.
       stand: (e) => {
         const teile = [e.zwaengung ? 'N' : null, e.zwaengung_biegung ? 'M' : null].filter(Boolean);
-        return { an: teile.length > 0, text: teile.length ? `auf ${teile.join(' und ')}` : 'aus' };
+        return {
+          an: teile.length > 0,
+          text: teile.length ? t('auf {was}', { was: aufzaehlen(teile) }) : t('aus', {}, 'schalter'),
+        };
       },
     },
     {
       schluessel: 'quasistaendig',
-      name: 'Stahlspannung quasi-ständig',
-      titel: 'Stahlspannungsbegrenzung bei quasi-ständigen Lastfällen', bezug: ort.bezug,
+      name: t('Stahlspannung quasi-ständig'),
+      titel: t('Stahlspannungsbegrenzung bei quasi-ständigen Lastfällen'), bezug: ort.bezug,
       hilfe: stahlspannung('quasistaendig'),
       inhalt: (e) => quasistaendigInhalt(e, ort),
       stand: (e) => gebrauchsstand(e.quasistaendig, ort.gebrauch.aus(e)),
     },
     {
       schluessel: 'haeufig',
-      name: 'Fliessen häufig', titel: 'Verhindern des Fliessens für häufige Lastfälle',
+      name: t('Fliessen häufig'), titel: t('Verhindern des Fliessens für häufige Lastfälle'),
       bezug: ort.bezug,
       hilfe: stahlspannung('haeufig'),
       inhalt: (e) => haeufigInhalt(e, ort),
       stand: (e) => (fliessenGefordert(e) ? gebrauchsstand(e.haeufig, ort.gebrauch.aus(e))
-        : { an: false, text: 'entfällt' }),
+        : { an: false, text: t('entfällt') }),
     },
   ];
 }
@@ -127,7 +133,7 @@ export function analysenKapitel(ort) {
   return katalog('spannungsanalyse', 'arten').map((a) => ({
     schluessel: a.wert,
     name: a.beschriftung, titel: a.titel,
-    bezug: (e) => `Spannung-Dehnung-Analyse · ${(ort.bezugAnalyse || ort.bezug)(e)}`,
+    bezug: (e) => t('Spannung-Dehnung-Analyse · {bezug}', { bezug: (ort.bezugAnalyse || ort.bezug)(e) }),
     inhalt: (e) => analyseInhalt(e, a.wert, ort),
     stand: (e) => zeilenstand((e.spannungsfaelle || []).filter((k) => k.art === a.wert),
       (n) => t('{n} {n:Diagramm|Diagramme}', { n }), t('kein Diagramm')),
@@ -159,7 +165,7 @@ export function analysenKapitel(ort) {
  * steht die Zeile blass da, mit dem Satz an der Stelle des Hinweises.
  */
 function schalterZeile(eintrag, ort, {
-  feld, name, was = 'Nachweis', zusatz = null, nachweis = true, ohneWirkung = '',
+  feld, name, was = t('Nachweis'), zusatz = null, nachweis = true, ohneWirkung = '',
 }) {
   const vorne = nachweis ? ort.marke() : null;
   const art = vorne ? (zusatz ? '.mit-feld' : '') : (zusatz ? '.mit-grenze' : '.ist-breit');
@@ -194,9 +200,11 @@ function duktilitaetInhalt(eintrag, ort) {
       // Grenze. Leer gelassen bleibt der bisherige Wert.
       zusatz: zahlfeld({
         wert: eintrag.x_d_max, schritt: 0.05, angabe: feldangabe(ort.klasse, 'x_d_max'),
-        titel: `Beiwert k der Grenze x/d ≤ k · 435 N/mm² / f_yd (SIA 262:2025, 4.1.4.2.5); `
-          + `Vorgabe ${katalog('vorlagen', ort.klasse).x_d_max}, `
-          + `höchstens ${feldangabe(ort.klasse, 'x_d_max').bis}`,
+        titel: t('Beiwert k der Grenze x/d ≤ k · 435 N/mm² / f_yd (SIA 262:2025, 4.1.4.2.5); '
+          + 'Vorgabe {vorgabe}, höchstens {hoechstens}', {
+          vorgabe: katalog('vorlagen', ort.klasse).x_d_max,
+          hoechstens: feldangabe(ort.klasse, 'x_d_max').bis,
+        }),
         beiAenderung: (v) => eintragAendern(eintrag.kennung, (e) => { e.x_d_max = v; }),
       }),
     }),
@@ -211,8 +219,8 @@ function duktilitaetInhalt(eintrag, ort) {
  */
 function sproedeInhalt(eintrag, ort) {
   return [
-    schalterZeile(eintrag, ort, { feld: 'sproede', name: 'Rissmoment (Biegung)' }),
-    schalterZeile(eintrag, ort, { feld: 'sproede_zug', name: 'Risskraft (Zug)' }),
+    schalterZeile(eintrag, ort, { feld: 'sproede', name: t('Rissmoment (Biegung)') }),
+    schalterZeile(eintrag, ort, { feld: 'sproede_zug', name: t('Risskraft (Zug)') }),
     rechenwerteSatz(ort, 'sproede'),
   ];
 }
@@ -238,7 +246,7 @@ function knickInhalt(eintrag, ort) {
     // Querschnitt widersteht. Ohne Handrechnung: beim Knicken zählt die
     // Normalkraft genau. Die Verformung nur präzise -- mit dem
     // Spannungsblock wäre die Ausmitte nahe der Grenzkraft nicht eindeutig.
-    rechenwahlZeile('Verformung (e_2d)', eintrag.knicken_wahl_verformung,
+    rechenwahlZeile(t('Verformung (e_2d)'), eintrag.knicken_wahl_verformung,
       (veraenderer) => aendern((q) => veraenderer(q.knicken_wahl_verformung)),
       { werkstoffe: { ...ort.werkstoffe(eintrag), klasse: 'knickverformungswahl' } }),
     // Was zum Kriechen gilt, steht immer da, mit oder ohne (Benutzer,
@@ -246,7 +254,7 @@ function knickInhalt(eintrag, ort) {
     el('p.hinweis', {
       text: katalog('knicken', 'kriechen')[eintrag.knicken_wahl_verformung.kriechzahl > 0 ? 'mit' : 'ohne'],
     }),
-    rechenwahlZeile('Widerstand (N_Rd)', eintrag.knicken_wahl_widerstand,
+    rechenwahlZeile(t('Widerstand (N_Rd)'), eintrag.knicken_wahl_widerstand,
       (veraenderer) => aendern((q) => veraenderer(q.knicken_wahl_widerstand)),
       { werkstoffe: { ...ort.werkstoffe(eintrag), klasse: 'knickwiderstandswahl' } }),
     faelle.length ? fehltHinweis(knick.fehlt(eintrag)) : null,
@@ -255,7 +263,7 @@ function knickInhalt(eintrag, ort) {
     ...(faelle.length
       ? faelle.map((_, i) => knickZeile(eintrag, ort, i))
       : [el('div.leer', { text: knick.leer })]),
-    anfuegenKnopf('Knicknachweis', (name) => aendern((q) => {
+    anfuegenKnopf(t('Knicknachweis'), (name) => aendern((q) => {
       q.knickfaelle = q.knickfaelle || [];
       q.knickfaelle.push(ausVorlage(knick.vorlage, { name: name(q.knickfaelle) }));
     })),
@@ -276,10 +284,10 @@ function knickZeile(eintrag, ort, index) {
   // «Zug unten» braucht mehr Platz als eine Zahl.
   const richtung = ort.knick.richtung;
   return fallzeile({
-    fall: k, aendern, was: 'Knicknachweis', nameTitel: 'Bezeichnung des Knicknachweises',
+    fall: k, aendern, was: t('Knicknachweis'), nameTitel: t('Bezeichnung des Knicknachweises'),
     oben: richtung ? richtung(k, (wert) => aendern((x) => { x.richtung = wert; })) : null,
     zahlen,
-    entfernenTitel: 'Knicknachweis entfernen',
+    entfernenTitel: t('Knicknachweis entfernen'),
     entfernen: () => eintragAendern(eintrag.kennung, (e) => { e.knickfaelle.splice(index, 1); }),
   });
 }
@@ -292,17 +300,17 @@ function knickZeile(eintrag, ort, index) {
  * 2026-10-16).
  */
 function rissanforderungZeile(eintrag, ort) {
-  return feld('Rissanforderung', wahlSchalter({
+  return feld(t('Rissanforderung'), wahlSchalter({
     werte: katalog('rissanforderungen').map((r) => ({
       wert: r.wert, beschriftung: r.beschriftung,
     })),
     gewaehlt: eintrag.rissanforderung || 'normal',
-    titel: 'Bestimmt σ_s,adm (Tab. 17)',
+    titel: t('Bestimmt σ_s,adm (Tab. 17)'),
     setzen: (v) => eintragAendern(eintrag.kennung, (e) => { e.rissanforderung = v; }),
   }), erklaerung([
-    ['Gilt für', 'alle Rissnachweise: Riss bei Zwang, Stahlspannung quasi-ständig '
-      + 'und Fliessen häufig. Hier geändert, ändert sie sich in allen dreien.'],
-    ['Bestimmt', 'σ_s,adm nach Tab. 17 und ob «Fliessen häufig» gefordert ist'],
+    [t('Gilt für'), t('alle Rissnachweise: Riss bei Zwang, Stahlspannung quasi-ständig '
+      + 'und Fliessen häufig. Hier geändert, ändert sie sich in allen dreien.')],
+    [t('Bestimmt'), t('σ_s,adm nach Tab. 17 und ob «Fliessen häufig» gefordert ist')],
   ]));
 }
 
@@ -328,18 +336,18 @@ function zwangInhalt(eintrag, ort) {
   return [
     rissanforderungZeile(eintrag, ort),
     schalterZeile(eintrag, ort, {
-      feld: 'zwaengung', name: 'Zwängung auf Normalkraft', was: 'Zwängung',
+      feld: 'zwaengung', name: t('Zwängung auf Normalkraft'), was: t('Zwängung'),
     }),
     // Die Zwängung auf Biegung rechnet am gerissenen Querschnitt -- mit
     // ihrem eigenen φ, nicht dem des Bauteils.
     schalterZeile(eintrag, ort, {
-      feld: 'zwaengung_biegung', name: 'Zwängung auf Biegung', was: 'Zwängung',
+      feld: 'zwaengung_biegung', name: t('Zwängung auf Biegung'), was: t('Zwängung'),
       zusatz: el('span.zeilenfeld', {}, [
         el('span.zeilenfeld-name', {}, [kriechzahlName(ort.klasse, 'zwaengung_biegung_kriechzahl')]),
         zahlfeld({
           wert: eintrag.zwaengung_biegung_kriechzahl ?? 0, schritt: 0.1, leer: 0,
           angabe: feldangabe(ort.klasse, 'zwaengung_biegung_kriechzahl'),
-          titel: 'Kriechzahl φ der Zwängung auf Biegung: E_c,eff = E_cm / (1 + φ)',
+          titel: t('Kriechzahl φ der Zwängung auf Biegung: E_c,eff = E_cm / (1 + φ)'),
           beiAenderung: (v) => eintragAendern(eintrag.kennung, (e) => {
             e.zwaengung_biegung_kriechzahl = v;
           }),
@@ -351,9 +359,9 @@ function zwangInhalt(eintrag, ort) {
     // Bis 2026-11-19 stand sie auch ohne die Zwängung auf Normalkraft da,
     // als wirkte sie.
     schalterZeile(eintrag, ort, {
-      feld: 'zwaengung_begrenzt', name: 'Begrenzung auf 500 mm', was: 'Zwängung',
+      feld: 'zwaengung_begrenzt', name: t('Begrenzung auf 500 mm'), was: t('Zwängung'),
       nachweis: false,
-      ohneWirkung: eintrag.zwaengung ? '' : 'wirkt nur mit der Zwängung auf Normalkraft',
+      ohneWirkung: eintrag.zwaengung ? '' : t('wirkt nur mit der Zwängung auf Normalkraft'),
     }),
   ];
 }
@@ -361,14 +369,26 @@ function zwangInhalt(eintrag, ort) {
 /** Die Stahlspannung unter quasi-ständigen Lastfällen -- begrenzt aus der Rissbreite. */
 function quasistaendigInhalt(eintrag, ort) {
   return gebrauchsKapitel(eintrag, ort, {
-    feld: 'quasistaendig', wort: 'quasi-ständig', neu: 'Quasi-ständig',
+    feld: 'quasistaendig', wort: 'quasi-ständig', neu: t('Quasi-ständig'),
+    saetze: {
+      anteil: t('Anteil der Tragsicherheitseinwirkungen als quasi-ständig, in %'),
+      leer: t('Noch kein quasi-ständiger Lastfall.'),
+      nameTitel: t('Bezeichnung des quasi-ständigen Lastfalls'),
+      entfernen: t('Quasi-ständigen Lastfall entfernen'),
+    },
   });
 }
 
 /** Das Fliessen unter häufigen Lastfällen -- gefordert nur bei erhöhter und hoher Anforderung. */
 function haeufigInhalt(eintrag, ort) {
   return gebrauchsKapitel(eintrag, ort, {
-    feld: 'haeufig', wort: 'häufig', neu: 'Häufig',
+    feld: 'haeufig', wort: 'häufig', neu: t('Häufig'),
+    saetze: {
+      anteil: t('Anteil der Tragsicherheitseinwirkungen als häufig, in %'),
+      leer: t('Noch kein häufiger Lastfall.'),
+      nameTitel: t('Bezeichnung des häufigen Lastfalls'),
+      entfernen: t('Häufigen Lastfall entfernen'),
+    },
     // Bei normaler Anforderung steht in Tabelle 17 ein Strich: der
     // Nachweis entfällt, und damit auch alles, was unten eingetragen wird.
     // Ohne diesen Satz nimmt die Maske Lastfälle entgegen und rechnet sie
@@ -377,8 +397,12 @@ function haeufigInhalt(eintrag, ort) {
     // über den Katalog; hier steht keine zweite Fassung der Norm. Nur
     // dieses Kapitel: das quasi-ständige läuft immer.
     hinweis: fliessenGefordert(eintrag) ? null
-      : `Rissanforderung «${anforderung(eintrag).beschriftung}» → `
-        + 'Tab. 17: kein Nachweis. Für den Nachweis oben «Erhöht» oder «Hoch» wählen.',
+      : t('Rissanforderung «{name}» → Tab. 17: kein Nachweis. '
+        + 'Für den Nachweis oben «{erhoeht}» oder «{hoch}» wählen.', {
+        name: anforderung(eintrag).beschriftung,
+        erhoeht: stellung(katalog('rissanforderungen'), 'erhoeht').beschriftung,
+        hoch: stellung(katalog('rissanforderungen'), 'hoch').beschriftung,
+      }),
   });
 }
 
@@ -402,7 +426,7 @@ function haeufigInhalt(eintrag, ort) {
  * Datei läuft beim Laden durch ihn und bringt den Wert immer mit.
  */
 function gebrauchsKapitel(eintrag, ort, {
-  feld, wort, neu, hinweis,
+  feld, wort, neu, saetze, hinweis,
 }) {
   const liste = eintrag[feld];
   const abgeleitet = !!liste.aus_tragsicherheit;
@@ -413,7 +437,7 @@ function gebrauchsKapitel(eintrag, ort, {
   return [
     rissanforderungZeile(eintrag, ort),
     hinweis ? el('p.hinweis.hinweis-annahme', { text: hinweis }) : null,
-    rechenwahlZeile('Rechenwahl', liste.wahl,
+    rechenwahlZeile(t('Rechenwahl'), liste.wahl,
       (veraenderer) => aendern((l) => veraenderer(l.wahl)), {
         werkstoffe: { ...ort.werkstoffe(eintrag), klasse: ort.gebrauch.wahl },
       }),
@@ -421,15 +445,15 @@ function gebrauchsKapitel(eintrag, ort, {
     el('div.duktilitaetszeile.ist-anteil', {}, [
       hakenSchalter(abgeleitet, (wert) => aendern((l) => {
         l.aus_tragsicherheit = wert;
-      }), 'Ableitung'),
+      }), t('Ableitung')),
       zahlfeld({
         wert: liste.anteil, schritt: 5, angabe: feldangabe(ort.gebrauch.liste, 'anteil'),
-        titel: `Anteil der Tragsicherheitseinwirkungen als ${wort}, in %`,
+        titel: saetze.anteil,
         // Leer gelassen bleibt der bisherige Wert -- eine Null wäre kein
         // Anteil, und der Kern wiese sie ohnehin zurück.
         beiAenderung: (v) => aendern((l) => { l.anteil = v; }),
       }),
-      el('span.postenname', { text: '% der Tragsicherheitseinwirkungen' }),
+      el('span.postenname', { text: t('% der Tragsicherheitseinwirkungen') }),
       el('span.kurvenhinweis', { text: '' }),
     ]),
 
@@ -438,32 +462,37 @@ function gebrauchsKapitel(eintrag, ort, {
     // Tragsicherheitskombination abbildet.
     faelle.length ? fallkopf(spalten.map((s) => s.kopf)) : null,
     ...(faelle.length
-      ? faelle.map((_, i) => gebrauchsfallZeile(eintrag, ort, spalten, feld, wort, i))
+      ? faelle.map((_, i) => gebrauchsfallZeile(eintrag, ort, spalten, { feld, wort, saetze }, i))
       : [el('div.leer', {
-        text: !abgeleitet ? `Noch kein ${wort}er Lastfall.`
-          : eingeschaltet(ort.gebrauch.aus(eintrag)) ? 'Nur die abgeleiteten Fälle.'
-            : 'Noch keine eingeschaltete Einwirkung der Tragsicherheit – abgeleitet wird nichts.',
+        text: !abgeleitet ? saetze.leer
+          : eingeschaltet(ort.gebrauch.aus(eintrag)) ? t('Nur die abgeleiteten Fälle.')
+            : t('Noch keine eingeschaltete Einwirkung der Tragsicherheit – abgeleitet wird nichts.'),
       })]),
     // Ein neuer Gebrauchsfall heisst nach seiner Art, «Häufig 1», nicht wie
     // der Knopf (Benutzer, 2026-11-20).
-    anfuegenKnopf('Lastfall', () => aendern((l) => {
+    anfuegenKnopf(t('Lastfall'), () => aendern((l) => {
       l.faelle.push(ausVorlage(ort.gebrauch.vorlage, { name: naechsterName(neu, l.faelle.map((f) => f.name)) }));
     })),
   ];
 }
 
-/** Ein Lastfall unter Gebrauchslast auf einer Zeile -- wie eine Einwirkung, ohne Querkraft. */
-function gebrauchsfallZeile(eintrag, ort, spalten, feld, wort, index) {
+/**
+ * Ein Lastfall unter Gebrauchslast auf einer Zeile -- wie eine Einwirkung,
+ * ohne Querkraft. `wort` ist der Schlüssel der Art ('quasi-ständig',
+ * 'häufig'), mit dem der Ort die Titel seiner Spalten wählt; `saetze` sind
+ * die Sätze der Art, wie `gebrauchsKapitel` sie bekommt.
+ */
+function gebrauchsfallZeile(eintrag, ort, spalten, { feld, wort, saetze }, index) {
   const k = eintrag[feld].faelle[index];
   const aendern = (veraenderer) => eintragAendern(eintrag.kennung, (e) => veraenderer(e[feld].faelle[index]));
 
   return fallzeile({
-    fall: k, aendern, was: 'Lastfall', nameTitel: `Bezeichnung des ${wort}en Lastfalls`,
+    fall: k, aendern, was: t('Lastfall'), nameTitel: saetze.nameTitel,
     zahlen: spalten.map((s) => zahlfeld({
       wert: k[s.feld], schritt: s.schritt, titel: s.titel(wort), leer: 0,
       beiAenderung: (v) => aendern((x) => { x[s.feld] = v; }),
     })),
-    entfernenTitel: `${wort[0].toUpperCase()}${wort.slice(1)}en Lastfall entfernen`,
+    entfernenTitel: saetze.entfernen,
     entfernen: () => eintragAendern(eintrag.kennung, (e) => { e[feld].faelle.splice(index, 1); }),
   });
 }
@@ -488,8 +517,8 @@ function analyseInhalt(eintrag, art, ort) {
   return [
     ...(stellen.length
       ? stellen.map((i) => spannungsZeile(eintrag, i, ort))
-      : [el('div.leer', { text: 'Noch kein Diagramm.' })]),
-    anfuegenKnopf('Diagramm', (name) => eintragAendern(eintrag.kennung, (e) => {
+      : [el('div.leer', { text: t('Noch kein Diagramm.') })]),
+    anfuegenKnopf(t('Diagramm'), (name) => eintragAendern(eintrag.kennung, (e) => {
       e.spannungsfaelle = e.spannungsfaelle || [];
       e.spannungsfaelle.push(ausVorlage(ort.vorlage, { name: name(e.spannungsfaelle), art }));
     })),
@@ -554,12 +583,12 @@ function rechenartStellungen(klasse) {
  * Verbund plastisch.
  */
 export function werkstoffzeilen(ziel, aendern, {
-  materialien, klasse, wartet = 'Der Kern sucht die Materialien …',
-  leer = 'Noch kein Material im Querschnitt.', mitRechenart = true,
+  materialien, klasse, wartet = t('Der Kern sucht die Materialien …'),
+  leer = t('Noch kein Material im Querschnitt.'), mitRechenart = true,
 }) {
   // «Je Material», nicht «Werte»: unter dem Beton steht auch seine
   // Rechenart, unter dem Holz nur, wie es rechnet.
-  const kopf = el('span.spaltenkopf', { text: 'Je Material' });
+  const kopf = el('span.spaltenkopf', { text: t('Je Material') });
   if (materialien === null) return el('div.werkstoffzeilen', {}, [kopf, el('div.leer', { text: wartet })]);
   if (!materialien.length) return el('div.werkstoffzeilen', {}, [kopf, el('div.leer', { text: leer })]);
 
@@ -590,13 +619,13 @@ export function werkstoffzeilen(ziel, aendern, {
       material.art === 'beton' && arten.length > 1 ? wahlSchalter({
         werte: arten,
         gewaehlt: gewaehlt('rechenarten', kennung),
-        titel: 'Wie der Beton gerechnet wird',
+        titel: t('Wie der Beton gerechnet wird'),
         setzen: (v) => setzen('rechenarten', kennung, v),
       }) : null,
       material.art === 'holz' && hoelzer.length ? wahlSchalter({
         werte: hoelzer,
         gewaehlt: gewaehlt('holzrechnungen', kennung),
-        titel: 'Wie das Holz rechnet – immer mit Bemessungswerten',
+        titel: t('Wie das Holz rechnet – immer mit Bemessungswerten'),
         setzen: (v) => setzen('holzrechnungen', kennung, v),
       }) : null,
     ]);
@@ -628,8 +657,8 @@ export function rechenwahlFelder(ziel, aendern, { phiImmer = false, werkstoffe }
   const phi = mitKopf(kriechzahlName('rechenwahl'), zahlfeld({
     wert: ziel.kriechzahl ?? 0, schritt: 0.1, leer: 0, angabe: feldangabe('rechenwahl', 'kriechzahl'),
     titel: phiImmer
-      ? 'Kriechzahl φ – wirkt auf den ungerissenen Teil, präzise auch auf den gerissenen'
-      : 'Kriechzahl φ – wirkt nur präzise',
+      ? t('Kriechzahl φ – wirkt auf den ungerissenen Teil, präzise auch auf den gerissenen')
+      : t('Kriechzahl φ – wirkt nur präzise'),
     beiAenderung: (v) => aendern((x) => { x.kriechzahl = v; }),
   }));
   if (betone.length && !wirkt && !phiImmer) phi.classList.add('ist-ohne-wirkung');
@@ -673,15 +702,16 @@ function spannungsZeile(eintrag, index, ort) {
   const frage = stellung(katalog('spannungsanalyse', 'arten'), k.art);
   const linie = frage.groessen;
   const FELDER = {
-    N_Ed: { kopf: 'N_{Ed}', schritt: 50, titel: (e) => `Normalkraft in ${e} – Zug positiv` },
-    M_Ed: { kopf: 'M_{Ed}', schritt: 10, titel: (e) => `Moment in ${e}${linie ? ', festgehalten' : ''}` },
+    N_Ed: { kopf: 'N_{Ed}', schritt: 50, titel: (e) => t('Normalkraft in {einheit} – Zug positiv', { einheit: e }) },
+    M_Ed: { kopf: 'M_{Ed}', schritt: 10, titel: (e) => (linie ? t('Moment in {einheit}, festgehalten', { einheit: e })
+        : t('Moment in {einheit}', { einheit: e })) },
     eps_oben: {
       kopf: `\\varepsilon\\ \\text{${oben}}`, schritt: 0.5,
-      titel: (e) => `Randdehnung ${oben} in ${e} – Zug positiv`,
+      titel: (e) => t('Randdehnung {rand} in {einheit} – Zug positiv', { rand: oben, einheit: e }),
     },
     eps_unten: {
       kopf: `\\varepsilon\\ \\text{${unten}}`, schritt: 0.5,
-      titel: (e) => `Randdehnung ${unten} in ${e} – Zug positiv`,
+      titel: (e) => t('Randdehnung {rand} in {einheit} – Zug positiv', { rand: unten, einheit: e }),
     },
   };
   const spalten = frage.eingaben.map((feld) => {
@@ -702,11 +732,11 @@ function spannungsZeile(eintrag, index, ort) {
   // Zeile dasselbe, gleich welche Art es ist. Werte und Rechenart je Material
   // darunter, über die ganze Breite -- in einer Zeile wären sie abgeschnitten.
   return fallzeile({
-    fall: k, aendern, was: 'Analyse', nameTitel: 'Bezeichnung der Analyse',
+    fall: k, aendern, was: t('Analyse'), nameTitel: t('Bezeichnung der Analyse'),
     zahlen: [...spalten, phi, ort.richtung(k, (wert) => aendern((x) => { x.richtung = wert; }))]
       .filter(Boolean),
     unten: [werte],
-    entfernenTitel: 'Analyse entfernen',
+    entfernenTitel: t('Analyse entfernen'),
     entfernen: () => eintragAendern(eintrag.kennung, (e) => { e.spannungsfaelle.splice(index, 1); }),
     klasse: '.ist-spannung',
   });

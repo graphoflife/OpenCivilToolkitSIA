@@ -1,5 +1,5 @@
 ---
-erzeugt: 18dbef280c62
+erzeugt: 8edce7dc28ac
 art: modul
 tags: [modul]
 ---
@@ -358,6 +358,29 @@ class OhnePunkt(Satz)
 Ein Satz ohne Punkt am Ende ([[opencivil.core.sprache.text#ohne_punkt|ohne_punkt]]), in jeder Sprache.
 
 - `satz: Satz`
+
+### Eingesetzt
+
+```python
+class Eingesetzt(Satz)
+```
+
+Ein Satz, in dem ein Zeichen durch einen anderen Satz ersetzt ist
+([[opencivil.core.sprache.text#eingesetzt|eingesetzt]]) – «#» durch «Schicht 2» –, in jeder Sprache.
+
+- `satz: str`
+- `zeichen: str`
+- `einsatz: str`
+
+### eingesetzt
+
+```python
+def eingesetzt(text: str, zeichen: str, einsatz: str) -> str
+```
+
+`text.replace(zeichen, einsatz)`, das einen Satz bleibt, wo `text`
+oder `einsatz` einer ist – `str.replace` gäbe gewöhnlichen,
+deutschen Text zurück. Ohne `zeichen` im Text: `text` selbst.
 
 ### ohne_punkt
 

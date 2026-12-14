@@ -11,6 +11,7 @@
 import { karte, panel } from './bausteine.js';
 import { el, ersetzen } from './dom.js';
 import { konsole } from './konsole.js';
+import { t } from './sprache.js';
 
 /** Welche Variablen aufgeklappt sind -- über das Neuzeichnen nach einem Lauf hinweg. */
 const offen = new Set();
@@ -35,13 +36,13 @@ export function variablenZeichnen(behaelter) {
   const variablen = konsole.variablen;
   if (!variablen.length) {
     return ersetzen(behaelter, el('div.leer', {}, [
-      el('p', { text: 'Noch keine Variablen.' }),
-      el('p', { text: 'Was ein Skript oder die Konsole anlegt, steht hier.' }),
+      el('p', { text: t('Noch keine Variablen.') }),
+      el('p', { text: t('Was ein Skript oder die Konsole anlegt, steht hier.') }),
     ]));
   }
   // Ein Panel wie die der Berechnung, die Variablen in einer Karte.
   return ersetzen(behaelter, el('div.berichtstapel', {}, [
-    panel({ schluessel: 'python/variablen', titel: 'Variablen der Sitzung' }, [
+    panel({ schluessel: 'python/variablen', titel: t('Variablen der Sitzung') }, [
       karte(null, [el('div.py-variablen', {}, variablen.map(variable))])]),
   ]));
 }

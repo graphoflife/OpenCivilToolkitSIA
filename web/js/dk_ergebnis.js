@@ -54,6 +54,7 @@ import { schnittbild } from './dk_schnitt.js';
 import { el, leerzustand, svgEl, wegDurch } from './dom.js';
 import { antwortZu } from './fallantwort.js';
 import { fallname, ohneFall } from './lastfaelle.js';
+import { t } from './sprache.js';
 import { katalog, stellung, stellungWort, zustand } from './zustand.js';
 
 /** Stellen der angeschriebenen Werte. */
@@ -64,9 +65,9 @@ const AUSSCHLAG = 28;
 const RAND = { feld: 34, lager: AUSSCHLAG + 34 };
 
 function text([x, y], inhalt, klasse, anker = 'start') {
-  const t = svgEl('text', { x: x.toFixed(1), y: y.toFixed(1), class: klasse, 'text-anchor': anker });
-  t.textContent = inhalt;
-  return t;
+  const marke = svgEl('text', { x: x.toFixed(1), y: y.toFixed(1), class: klasse, 'text-anchor': anker });
+  marke.textContent = inhalt;
+  return marke;
 }
 
 /** Steht ein Wert als «0» da, wird er nicht angeschrieben. */
@@ -91,9 +92,9 @@ function skala(werte, extrem) {
 
 /** Die Farbe eines Werts in der Skala. */
 function farbe(wert, { weit }) {
-  const t = weit > 0 ? Math.max(-1, Math.min(1, wert / weit)) : 0;
-  const ton = t < 0 ? '--feld-minus' : '--feld-plus';
-  return `color-mix(in srgb, var(${ton}) ${(100 * Math.abs(t)).toFixed(1)}%, var(--feld-null))`;
+  const stark = weit > 0 ? Math.max(-1, Math.min(1, wert / weit)) : 0;
+  const ton = stark < 0 ? '--feld-minus' : '--feld-plus';
+  return `color-mix(in srgb, var(${ton}) ${(100 * Math.abs(stark)).toFixed(1)}%, var(--feld-null))`;
 }
 
 /** Damit jedes Bild seinen Verläufen eigene Namen gibt: sie gelten im ganzen Dokument. */
@@ -108,9 +109,9 @@ let bilder = 0;
 function fuellung(v, verlaeufe, name, ecken, mitte, wert, [gx, gy], s) {
   const g2 = gx * gx + gy * gy;
   // Wie weit jede Ecke längs des Gefälles liegt -- in Einheiten des Gefälles.
-  const t = ecken.map(([x, y]) => (gx * (x - mitte[0]) + gy * (y - mitte[1])) / (g2 || 1));
-  const von = Math.min(...t);
-  const bis = Math.max(...t);
+  const lagen = ecken.map(([x, y]) => (gx * (x - mitte[0]) + gy * (y - mitte[1])) / (g2 || 1));
+  const von = Math.min(...lagen);
+  const bis = Math.max(...lagen);
   const wa = wert + von * g2;
   const wb = wert + bis * g2;
   if (!(Math.abs(wb - wa) > 1e-9 * (s.weit || 1))) return farbe(wert, s);
@@ -139,7 +140,7 @@ function zellen(v, ergebnis, groesse, s, zeichen, einheit) {
     const f = fuellung(v, verlaeufe, `dk-verlauf-${bild}-${i}`, ecken, ergebnis.mitten[i], wert,
       ergebnis.gefaelle[groesse][i], s);
     g.append(mitTitel(svgEl('path', { d: pfad(v, ecken), class: 'dk-zelle', style: `fill: ${f}; stroke: ${f}` }),
-      [`${zeichen} = ${zahlText(wert, STELLEN)} ${einheit} in der Mitte der Zelle`]));
+      [t('{zeichen} = {wert} {einheit} in der Mitte der Zelle', { zeichen, wert: zahlText(wert, STELLEN), einheit })]));
   });
   g.prepend(verlaeufe);
   return g;
@@ -182,7 +183,7 @@ const zeichenVon = (groesse) => stellungWort(katalog('decke', 'diagrammgroessen'
 
 function feldInhalt(decke, daten, ergebnis, groesse) {
   // Eine alte Antwort aus dem anderen Verfahren hat die Grösse vielleicht nicht -- die neue kommt.
-  if (!ergebnis.werte[groesse]) return { teile: [leerzustand('Bild wird gerechnet …')] };
+  if (!ergebnis.werte[groesse]) return { teile: [leerzustand(t('Bild wird gerechnet …'))] };
   const einheit = ergebnis.einheiten[groesse];
   const zeichen = zeichenVon(groesse);
   const s = skala(ergebnis.werte[groesse], ergebnis.extreme[groesse]);
@@ -201,10 +202,23 @@ function feldInhalt(decke, daten, ergebnis, groesse) {
  * dazu sagt.
  */
 const LAENGS = {
-  schnitt: { wort: 'Schnitt', liste: 'schnitte', titel: (k) => ` längs ${k}`, zusatz: () => '' },
+  schnitt: {
+    liste: 'schnitte',
+    titel: (groesse, name) => t('{groesse} längs {name}', { groesse, name }),
+    ohneKnoten: (name) => t('Dem Schnitt {name} fehlt ein Knoten.', { name }),
+    daneben: (name) => t('Der Schnitt {name} liegt neben den Platten.', { name }),
+    ohneLaenge: (name) => t('Der Schnitt {name} hat keine Länge.', { name }),
+    hinweis: (werte) => t('Von {von} nach {bis}, die Stelle s ab {von} · {zeichen} in {einheit}, '
+      + 'positive Werte unten.', werte),
+  },
   traeger: {
-    wort: 'Träger', liste: 'traeger', titel: (k) => ` im Träger ${k}`,
-    zusatz: (u) => ` über seine ganze Breite von ${zahlText(u.breite, 2)} m`,
+    liste: 'traeger',
+    titel: (groesse, name) => t('{groesse} im Träger {name}', { groesse, name }),
+    ohneKnoten: (name) => t('Dem Träger {name} fehlt ein Knoten.', { name }),
+    daneben: (name) => t('Der Träger {name} liegt neben den Platten.', { name }),
+    ohneLaenge: (name) => t('Der Träger {name} hat keine Länge.', { name }),
+    hinweis: (werte, u) => t('Von {von} nach {bis}, die Stelle s ab {von} · {zeichen} in {einheit} über seine '
+      + 'ganze Breite von {breite} m, positive Werte unten.', { ...werte, breite: zahlText(u.breite, 2) }),
   },
 };
 
@@ -231,21 +245,18 @@ function laengsInhalt({ art, eintrag }, ergebnis, groesse, frisch) {
   const { kennung, von, bis } = eintrag;
   const s = (ergebnis[art.liste] || []).find((x) => x.kennung === kennung);
   if (!s) {
-    return { teile: [leerzustand(frisch ? `Dem ${art.wort} ${kennung} fehlt ein Knoten.` : 'Bild wird gerechnet …')] };
+    return { teile: [leerzustand(frisch ? art.ohneKnoten(kennung) : t('Bild wird gerechnet …'))] };
   }
   if (!s.stuecke.length) {
-    return { teile: [leerzustand(s.L > 0 ? `Der ${art.wort} ${kennung} liegt neben den Platten.`
-      : `Der ${art.wort} ${kennung} hat keine Länge.`, 'Im Fenster seine Enden verschieben.')] };
+    return { teile: [leerzustand(s.L > 0 ? art.daneben(kennung) : art.ohneLaenge(kennung),
+      t('Im Fenster seine Enden verschieben.'))] };
   }
   const zeichen = zeichenVon(groesse);
   const einheit = ergebnis.einheiten[groesse];
   const bild = schnittbild(s, groesse, { zeichen, einheit });
   const teile = [
     bild,
-    el('p.karte-hinweis', {
-      text: `Von ${von} nach ${bis}, die Stelle s ab ${von} · ${zeichen} in ${einheit}${art.zusatz(eintrag)}, `
-        + 'positive Werte unten.',
-    }),
+    el('p.karte-hinweis', { text: art.hinweis({ von, bis, zeichen, einheit }, eintrag) }),
   ];
   return { teile, bild };
 }
@@ -285,13 +296,15 @@ function linienlager(v, decke, ergebnis) {
       return [x + r * k * nb[0], y + r * k * nb[1]];
     };
     const punkte = [am(0, 0), ...l.stufen.flatMap(([ua, ub, r]) => [am(ua, r), am(ub, r)]), am(L, 0)];
-    const titel = l.stufen.filter((s) => s[1] > s[0]).map(([ua, ub, r, m]) =>
-      `${zahlText(ua, 2)} bis ${zahlText(ub, 2)} m: r = ${zahlText(r, STELLEN)} kN/m`
-      + (l.eingespannt ? `, m = ${zahlText(m, STELLEN)} kNm/m` : ''));
+    const titel = l.stufen.filter((s) => s[1] > s[0]).map(([ua, ub, r, m]) => {
+      const werte = { von: zahlText(ua, 2), bis: zahlText(ub, 2), r: zahlText(r, STELLEN), m: zahlText(m, STELLEN) };
+      return l.eingespannt ? t('{von} bis {bis} m: r = {r} kN/m, m = {m} kNm/m', werte)
+        : t('{von} bis {bis} m: r = {r} kN/m', werte);
+    });
     heraus.push(mitTitel(svgEl('path', {
       d: `${wegDurch(punkte)} Z`,
       class: 'dk-lagerverlauf',
-    }), [`Linienlager ${l.name}`, ...titel]));
+    }), [t('Linienlager {name}', { name: l.name }), ...titel]));
     // Hinter dem Verlauf, in der Mitte des Lagers: so weit draussen, wie er höchstens absteht.
     const [x, y] = am(L / 2, 0);
     const weg = AUSSCHLAG + 10;
@@ -309,17 +322,21 @@ function lagertabelle(ergebnis) {
   const eingespannt = ergebnis.linienlager.some((l) => l.eingespannt);
   const zahl = (wert) => zahlText(wert, STELLEN);
   const moment = (l) => (eingespannt ? [l?.eingespannt ? zahl(l.m_max) : '–'] : []);
-  return tabelle(['Lager', 'F [kN]', 'r_max [kN/m]', ...(eingespannt ? ['m_max [kNm/m]'] : [])], [
-    ...ergebnis.stuetzen.map((s) => [`${s.name} · Stütze`, zahl(s.F), '–', ...moment(null)]),
-    ...ergebnis.linienlager.map((l) => [`${l.name} · Linienlager`, zahl(l.F), zahl(l.r_max), ...moment(l)]),
+  return tabelle([t('Lager'), 'F [kN]', 'r_max [kN/m]', ...(eingespannt ? ['m_max [kNm/m]'] : [])], [
+    ...ergebnis.stuetzen.map((s) => [`${s.name} · ${t('Stütze')}`, zahl(s.F), '–', ...moment(null)]),
+    ...ergebnis.linienlager.map((l) => [`${l.name} · ${t('Linienlager')}`, zahl(l.F), zahl(l.r_max), ...moment(l)]),
   ]);
 }
 
-/** Wie das Bild der Lager entsteht, je Verfahren -- davor, was es zeigt. */
+/** Was das Bild der Lager zeigt und wie es entsteht, je Verfahren. */
 const LAGERHINWEIS = {
-  streifen: 'was zwei Streifen auf dasselbe Stück geben, zählt zusammen.',
-  fem: 'aus den Kräften an den Knoten des Netzes, je über die halben Stücke daneben. An einer Ecke der Platte '
-    + 'ist sie oft negativ: dort hält das Lager die Platte nieder.',
+  streifen: t('Im Bild je Linienlager die Kraft r über seine Länge: '
+    + 'was zwei Streifen auf dasselbe Stück geben, zählt zusammen. '
+    + 'Das Moment eines eingespannten Lagers steht mit dem Vorzeichen der Platte da: negativ, wo es oben zieht.'),
+  fem: t('Im Bild je Linienlager die Kraft r über seine Länge: '
+    + 'aus den Kräften an den Knoten des Netzes, je über die halben Stücke daneben. An einer Ecke der Platte '
+    + 'ist sie oft negativ: dort hält das Lager die Platte nieder. '
+    + 'Das Moment eines eingespannten Lagers steht mit dem Vorzeichen der Platte da: negativ, wo es oben zieht.'),
 };
 
 function lagerInhalt(decke, daten, ergebnis) {
@@ -330,11 +347,7 @@ function lagerInhalt(decke, daten, ergebnis) {
   const teile = [
     el('div.gb-bildhuelle', {}, [bild]),
     lagertabelle(ergebnis),
-    el('p.karte-hinweis', {
-      text: 'Im Bild je Linienlager die Kraft r über seine Länge: '
-        + `${LAGERHINWEIS[daten.verfahren] || LAGERHINWEIS.streifen} `
-        + 'Das Moment eines eingespannten Lagers steht mit dem Vorzeichen der Platte da: negativ, wo es oben zieht.',
-    }),
+    el('p.karte-hinweis', { text: LAGERHINWEIS[daten.verfahren] || LAGERHINWEIS.streifen }),
   ];
   return { teile, bild };
 }
@@ -353,31 +366,35 @@ function lagerInhalt(decke, daten, ergebnis) {
 function ergebnisKarte(kennung, decke, daten, zeile) {
   const groesse = stellung(katalog('decke', 'diagrammgroessen'), zeile.groesse);
   const ort = laengsOrt(decke, zeile);
-  const titel = `${groesse.titel}${ort?.art ? ort.art.titel(zeile.schnitt) : ''}`;
+  const titel = ort?.art ? ort.art.titel(groesse.titel, zeile.schnitt) : `${groesse.titel}`;
   const fall = fallname(decke, zeile.fall);
   if (fall === null) {
     return karte(titel, [leerzustand(ohneFall(zeile),
-      'Unter «Ergebnisse» einen Lastfall oder eine Kombination wählen.')]);
+      t('Unter «Ergebnisse» einen Lastfall oder eine Kombination wählen.'))]);
   }
   if (ort && !ort.eintrag) {
-    return karte(titel, [leerzustand(`${zeile.schnitt} gibt es nicht mehr.`,
-      'Unter «Ergebnisse» einen anderen Schnitt oder Träger wählen oder die ganze Platte.')]);
+    return karte(titel, [leerzustand(t('{name} gibt es nicht mehr.', { name: zeile.schnitt }),
+      t('Unter «Ergebnisse» einen anderen Schnitt oder Träger wählen oder die ganze Platte.'))]);
   }
   if (Boolean(groesse?.traeger) !== (ort?.art === LAENGS.traeger)) {
-    return karte(titel, [leerzustand(groesse?.traeger ? `${groesse.titel} gibt es nur in einem Träger.`
-      : `Im Träger ${zeile.schnitt} gibt es nur M und V.`, 'Unter «Ergebnisse» wählen, was das Bild zeigt.')]);
+    return karte(titel, [leerzustand(groesse?.traeger
+      ? t('{groesse} gibt es nur in einem Träger.', { groesse: groesse.titel })
+      : t('Im Träger {name} gibt es nur M und V.', { name: zeile.schnitt }),
+    t('Unter «Ergebnisse» wählen, was das Bild zeigt.'))]);
   }
   if (groesse && !groesse.verfahren.includes(decke.verfahren)) {
+    // Es gibt zwei Verfahren: eine Grösse, die dem einen fehlt, hat nur das andere.
     // «die Streifenmethode», «die FEM»: beide weiblich.
-    const namen = katalog('decke', 'verfahren').filter((v) => groesse.verfahren.includes(v.wert))
-      .map((v) => v.beschriftung);
-    return karte(titel, [leerzustand(`${groesse.titel} gibt es nur in der ${namen.join(' und der ')}.`,
-      `Unter «Verfahren» die ${namen[0]} wählen oder unter «Ergebnisse», was das Bild zeigt.`)]);
+    const verfahren = katalog('decke', 'verfahren').find((v) => groesse.verfahren.includes(v.wert))?.beschriftung ?? '';
+    return karte(titel, [leerzustand(
+      t('{groesse} gibt es nur in der {verfahren}.', { groesse: groesse.titel, verfahren }),
+      t('Unter «Verfahren» die {verfahren} wählen oder unter «Ergebnisse», was das Bild zeigt.', { verfahren }),
+    )]);
   }
   const eintrag = antwortZu(kennung, fall, (f) => api.zeichnung(zustand.projekt, kennung, f));
   if (eintrag.fehler) return karte(`${titel} – ${fall}`, [el('p.hinweis.hinweis-warnung', { text: eintrag.fehler })]);
   const ergebnis = (eintrag.daten || eintrag.alt)?.im_fall;
-  if (!ergebnis) return karte(`${titel} – ${fall}`, [leerzustand('Bild wird gerechnet …')]);
+  if (!ergebnis) return karte(`${titel} – ${fall}`, [leerzustand(t('Bild wird gerechnet …'))]);
   let inhalt;
   if (zeile.groesse === 'lager') inhalt = lagerInhalt(decke, daten, ergebnis);
   else if (ort) inhalt = laengsInhalt(ort, ergebnis, zeile.groesse, Boolean(eintrag.daten));
@@ -393,7 +410,7 @@ function ergebnisKarte(kennung, decke, daten, zeile) {
  */
 export function ergebnisKarten(kennung, decke, daten) {
   if (!decke.diagramme?.length) {
-    return [karte(null, [leerzustand('Noch kein Ergebnisbild.', 'Anlegen unter «Ergebnisse» mit «+ Diagramm».')])];
+    return [karte(null, [leerzustand(t('Noch kein Ergebnisbild.'), t('Anlegen unter «Ergebnisse» mit «+ Diagramm».'))])];
   }
   return decke.diagramme.map((zeile) => ergebnisKarte(kennung, decke, daten, zeile));
 }

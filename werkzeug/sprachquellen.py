@@ -272,6 +272,8 @@ def vorlagen_der_seite() -> Dict[str, List[Ort]]:
         for satz, anfang, _ in seitensprache.stellen_in(text, _relativ(pfad)):
             gefunden.setdefault(satz, []).append(
                 Ort(_relativ(pfad), text.count("\n", 0, anfang) + 1))
+    for zeile, satz in seitensprache.saetze_der_seite(SEITE.read_text(encoding="utf-8")):
+        gefunden.setdefault(satz, []).append(Ort(_relativ(SEITE), zeile))
     return gefunden
 
 
@@ -299,7 +301,7 @@ def gebiet(ort: Ort) -> str:
     App beieinander.
     """
     pfad = Path(ort.datei)
-    if pfad.suffix == ".js":
+    if pfad.suffix in (".js", ".html"):
         return "seite_" + pfad.stem.split("_")[0]
     teile = pfad.relative_to("opencivil").parts
     return teile[0] if len(teile) > 1 else "allgemein"
@@ -545,29 +547,45 @@ def _texte_js(pfad: Path) -> Iterator[Tuple[int, str]]:
 
 
 class _Html(HTMLParser):
-    """Die Texte einer Seite: ihr Inhalt und was ``title``, ``aria-label`` und Co. sagen."""
+    """
+    Die Texte einer Seite: ihr Inhalt und was ``title``, ``aria-label`` und
+    Co. sagen -- ausser was ``data-t`` zum Übersetzen markiert
+    (:mod:`opencivil.web.seitensprache`) und was ein Element mit eigenem
+    ``lang`` bewusst in seiner Sprache hält, wie der Ladeschirm, der vor der
+    Sprache steht.
+    """
 
     ATTRIBUTE = ("title", "aria-label", "placeholder", "alt")
     OHNE = ("template", "script", "style")
+    LEER = ("area", "base", "br", "col", "embed", "hr", "img", "input", "link", "meta",
+            "source", "track", "wbr")
 
     def __init__(self) -> None:
         super().__init__(convert_charrefs=True)
         self.texte: List[Tuple[int, str]] = []
-        self._innen = 0
+        self._stapel: List[Tuple[str, bool, bool]] = []   # je Element: Tag, übergangen, Text markiert
+
+    def _uebergangen(self) -> bool:
+        return any(aus for _, aus, _ in self._stapel)
 
     def handle_starttag(self, tag: str, attrs: List[Tuple[str, Optional[str]]]) -> None:
-        if tag in self.OHNE:
-            self._innen += 1
-        if not self._innen:
+        werte = dict(attrs)
+        markiert = (werte.get("data-t") or "").split()
+        aus = tag in self.OHNE or (tag != "html" and "lang" in werte)
+        if not (aus or self._uebergangen()):
             self.texte += [(self.getpos()[0], wert) for name, wert in attrs
-                           if name in self.ATTRIBUTE and wert]
+                           if name in self.ATTRIBUTE and wert and name not in markiert]
+        if tag not in self.LEER:
+            self._stapel.append((tag, aus, "text" in markiert))
 
     def handle_endtag(self, tag: str) -> None:
-        if tag in self.OHNE:
-            self._innen -= 1
+        while self._stapel:
+            if self._stapel.pop()[0] == tag:
+                break
 
     def handle_data(self, data: str) -> None:
-        if not self._innen and data.strip():
+        markiert = bool(self._stapel) and self._stapel[-1][2]
+        if data.strip() and not markiert and not self._uebergangen():
             self.texte.append((self.getpos()[0], data.strip()))
 
 

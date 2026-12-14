@@ -46,46 +46,46 @@ import { t } from './sprache.js';
 const HILFE = {
   boden: {
     zeilen: [
-      ['φ_eff', 'arctan(tan φ\'_k / γ_φ) nach SIA 267:2013, 5.3.2.1; γ_φ nach 5.3.2.2, Tabelle 1'],
-      ['c_eff', 'c\'_k / γ_c – die Kohäsion nur, wo sie dauerhaft wirkt (SIA 267:2013, 8.5.1.6)'],
-      ['s_u,d', 's_u,k / γ_cu, undrainiert; γ_cu nach SIA 267:2013, 5.3.2.2, Tabelle 1'],
-      ['Feinkörnig', 'kurzzeitig undrainiert, langfristig drainiert: je ein Grundbruch für beide (SIA 267:2013, 8.5.1.5, 8.5.1.6)'],
-      ['γ', 'eine Raumlast über und unter dem Wasser; das Buch nimmt unter ihm die gesättigte (Kap. 1.4), mit der feuchten wird γ\' etwas kleiner, auf der sicheren Seite'],
-      ['Wasser', 'drainiert: das Grundwasser, eine Flüssigkeit aus den Materialien; γ_w ist ihre Raumlast, beim Wasser 10 kN/m³'],
+      ['φ_eff', t('arctan(tan φ\'_k / γ_φ) nach SIA 267:2013, 5.3.2.1; γ_φ nach 5.3.2.2, Tabelle 1')],
+      ['c_eff', t('c\'_k / γ_c – die Kohäsion nur, wo sie dauerhaft wirkt (SIA 267:2013, 8.5.1.6)')],
+      ['s_u,d', t('s_u,k / γ_cu, undrainiert; γ_cu nach SIA 267:2013, 5.3.2.2, Tabelle 1')],
+      [t('Feinkörnig'), t('kurzzeitig undrainiert, langfristig drainiert: je ein Grundbruch für beide (SIA 267:2013, 8.5.1.5, 8.5.1.6)')],
+      ['γ', t('eine Raumlast über und unter dem Wasser; das Buch nimmt unter ihm die gesättigte (Kap. 1.4), mit der feuchten wird γ\' etwas kleiner, auf der sicheren Seite')],
+      [t('Wasser'), t('drainiert: das Grundwasser, eine Flüssigkeit aus den Materialien; γ_w ist ihre Raumlast, beim Wasser 10 kN/m³')],
     ],
     formel: "γ' = γ − γ_w",
   },
   fundament: {
     zeilen: [
-      ['b, L', 'b ist die kürzere Seite; ein Streifenfundament ist ein sehr langes. Eine Ausmitte rechnet das Werkzeug nicht: bei ausmittiger Last die wirksamen Masse b − 2e und L − 2e eingeben (Kap. 9.2.11; SIA 267:2013, Figur 4)'],
-      ['t', 'ab Oberkante Terrain bis zur Sohle'],
-      ['α', 'Neigung der Sohle, positiv, wenn sie in Richtung von T ansteigt (Bild 9.2.15)'],
+      ['b, L', t('b ist die kürzere Seite; ein Streifenfundament ist ein sehr langes. Eine Ausmitte rechnet das Werkzeug nicht: bei ausmittiger Last die wirksamen Masse b − 2e und L − 2e eingeben (Kap. 9.2.11; SIA 267:2013, Figur 4)')],
+      ['t', t('ab Oberkante Terrain bis zur Sohle')],
+      ['α', t('Neigung der Sohle, positiv, wenn sie in Richtung von T ansteigt (Bild 9.2.15)')],
     ],
   },
   gelaende: {
     zeilen: [
-      ['t₁', 'ab Oberkante Terrain bis zum höchsten Grundwasserspiegel'],
-      ['β', 'Neigung des Geländes, positiv, wenn es auf der Seite von T abfällt'],
+      ['t₁', t('ab Oberkante Terrain bis zum höchsten Grundwasserspiegel')],
+      ['β', t('Neigung des Geländes, positiv, wenn es auf der Seite von T abfällt')],
     ],
   },
   sohlreibung: {
     zeilen: [
-      ['δ_k', 'k_δ · φ\'_k, höchstens 35° (SIA 267:2013, 8.4.1.1)'],
-      ['undrainiert', 'gleitet das Fundament im Boden: T_Rd = b · L · s_u,d / γ_R, Gl. (32) – ohne Sohlreibung'],
+      ['δ_k', t('k_δ · φ\'_k, höchstens 35° (SIA 267:2013, 8.4.1.1)')],
+      [t('undrainiert'), t('gleitet das Fundament im Boden: T_Rd = b · L · s_u,d / γ_R, Gl. (32) – ohne Sohlreibung')],
     ],
     formel: 'tan δ_d = tan δ_k / γ_φ',
   },
   nachweis: {
     zeilen: [
-      ['γ_R', 'teilt beide Widerstände; in der Regel 1.0 bis 1.2, 1.0 nur bei bewährten, zuverlässigen Verfahren (SIA 267:2013, 8.5.2.1) – die Tragfähigkeitsformel ist eine Näherung (Kap. 9.2.9)'],
-      ['Grundbruch', 'N_Ed ≤ N_Rd = σ_f · b · L / γ_R (SIA 267:2013, 8.5.3.5)'],
-      ['Gleiten', 'T_Ed ≤ T_Rd = N_Ed · tan δ_d / γ_R, undrainiert b · L · s_u,d / γ_R (SIA 267:2013, 8.5.2.2)'],
+      ['γ_R', t('teilt beide Widerstände; in der Regel 1.0 bis 1.2, 1.0 nur bei bewährten, zuverlässigen Verfahren (SIA 267:2013, 8.5.2.1) – die Tragfähigkeitsformel ist eine Näherung (Kap. 9.2.9)')],
+      [t('Grundbruch'), 'N_Ed ≤ N_Rd = σ_f · b · L / γ_R (SIA 267:2013, 8.5.3.5)'],
+      [t('Gleiten'), t('T_Ed ≤ T_Rd = N_Ed · tan δ_d / γ_R, undrainiert b · L · s_u,d / γ_R (SIA 267:2013, 8.5.2.2)')],
     ],
   },
   einwirkungen: {
     zeilen: [
-      ['N_Ed', 'normal zur Sohle, Druck positiv; das günstige Eigengewicht von Fundament und Hinterfüllung mit γ_G,inf = 1.0 (SIA 267:2013, 8.5.2.4)'],
-      ['T_Ed', 'in der Sohle, zur Seite, auf der das Gelände abfällt'],
+      ['N_Ed', t('normal zur Sohle, Druck positiv; das günstige Eigengewicht von Fundament und Hinterfüllung mit γ_G,inf = 1.0 (SIA 267:2013, 8.5.2.4)')],
+      ['T_Ed', t('in der Sohle, zur Seite, auf der das Gelände abfällt')],
     ],
     formel: 'δ_R = arctan(T_Ed / N_Ed)',
   },
@@ -108,13 +108,13 @@ function bemessungswerte(g) {
       i ? el('span.gb-trenner', { text: '·' }) : null,
       span(`${w.symbol} = ${w.latex}`),
     ]),
-    alt ? el('span.gb-trenner', { text: '· aus der Rechnung davor' }) : null,
+    alt ? el('span.gb-trenner', { text: t('· aus der Rechnung davor') }) : null,
   ]);
 }
 
 function kopfPanel(g) {
   const aendern = (veraenderer) => eintragAendern(g.kennung, veraenderer);
-  return panel({ schluessel: 'grundbruch/Situation', titel: 'Grundbruch' }, [
+  return panel({ schluessel: 'grundbruch/Situation', titel: t('Grundbruch') }, [
     el('div.unterkapitel', {}, [bezeichnung(g, aendern), beschreibung(g, aendern)]),
   ]);
 }
@@ -127,10 +127,10 @@ function kombinationZeile(g, i) {
     titel, leer: 0, beiAenderung: (v) => aendern((x) => { x[schluessel] = v; }),
   });
   return fallzeile({
-    fall: k, aendern, was: 'Kombination', nameTitel: 'Bezeichnung der Kombination',
-    zahlen: [zahl('N_Ed', 'Normal zur Sohle, Druck positiv'),
-      zahl('T_Ed', 'In der Sohle, zur Seite, auf der das Gelände abfällt')],
-    entfernenTitel: 'Kombination entfernen',
+    fall: k, aendern, was: t('Kombination'), nameTitel: t('Bezeichnung der Kombination'),
+    zahlen: [zahl('N_Ed', t('Normal zur Sohle, Druck positiv')),
+      zahl('T_Ed', t('In der Sohle, zur Seite, auf der das Gelände abfällt'))],
+    entfernenTitel: t('Kombination entfernen'),
     entfernen: () => eintragAendern(g.kennung, (x) => { x.kombinationen.splice(i, 1); }),
   });
 }
@@ -138,7 +138,7 @@ function kombinationZeile(g, i) {
 /** Die Kombinationen: je eine Zeile, darunter der Knopf für eine weitere. */
 const EINWIRKUNGEN = {
   schluessel: 'kombinationen',
-  name: 'Einwirkungen', titel: 'Einwirkungen',
+  name: t('Einwirkungen'), titel: t('Einwirkungen'),
   hilfe: HILFE.einwirkungen,
   inhalt: (g) => [el('div.unterkapitel', {}, [
     g.kombinationen.length
@@ -146,7 +146,7 @@ const EINWIRKUNGEN = {
         ([zeichen, s]) => [zeichen, feldangabe('grundbruchkombination', s).einheit]))
       : el('div.leer', { text: t('Ohne Kombination kein Nachweis.') }),
     ...g.kombinationen.map((_, i) => kombinationZeile(g, i)),
-    anfuegenKnopf('Kombination', (name) => eintragAendern(g.kennung, (x) => {
+    anfuegenKnopf(t('Kombination'), (name) => eintragAendern(g.kennung, (x) => {
       x.kombinationen.push(ausVorlage('grundbruchkombination', { name: name(x.kombinationen) }));
     })),
   ])],
@@ -165,13 +165,13 @@ function kapitel(g) {
   const aendern = (veraenderer) => eintragAendern(g.kennung, veraenderer);
   const vorgaben = eingabegruppen('grundbruch', g, aendern);
   const wasser = materialwahl('grundbruch', g, 'wasser', {
-    text: 'Wasser', titel: 'Das Grundwasser: seine Raumlast ist γ_w',
+    text: t('Wasser'), titel: t('Das Grundwasser: seine Raumlast ist γ_w'),
     setzen: (w) => aendern((x) => { x.wasser = w; }),
   });
   const kacheln = [
     gruppenkapitel(vorgaben, 'Boden', {
       zeichen: 'boden', werte: ['phi_k', 'c_k', 's_u'], hilfe: HILFE.boden,
-      vor: [feld('Verhalten', verhaltenSchalter(g.verhalten,
+      vor: [feld(t('Verhalten'), verhaltenSchalter(g.verhalten,
         (w) => aendern((x) => { x.verhalten = w; })), '')],
       nach: [wasser?.zeile, bemessungswerte(g)],
       fehlt: wasser?.fehlt || '',
@@ -196,7 +196,7 @@ function kapitel(g) {
 
 export function grundbruchEditor(g) {
   return [kopfPanel(g),
-    kapitelPanel(g, kapitel(g), { schluessel: 'grundbruch/Kapitel', titel: 'Eingaben' })];
+    kapitelPanel(g, kapitel(g), { schluessel: 'grundbruch/Kapitel', titel: t('Eingaben') })];
 }
 
 /** Das offene Fenster eines Grundbruchs -- oder null. */

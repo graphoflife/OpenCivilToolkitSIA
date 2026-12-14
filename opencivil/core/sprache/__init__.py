@@ -36,8 +36,8 @@ from __future__ import annotations
 
 from opencivil.core.sprache.lexikon import Begriff, Begriffe
 from opencivil.core.sprache.text import (
-    PRUEFSPRACHE, SPRACHEN, Gemischt, Satz, T, auf, aufgezaehlt, gueltig, ist_zeichen, maengel,
-    meldung_von, ohne_punkt, satzanfang, sprachmodul, uebersetzungen, verbunden)
+    PRUEFSPRACHE, SPRACHEN, Gemischt, Satz, T, auf, aufgezaehlt, eingesetzt, gueltig, ist_zeichen,
+    maengel, meldung_von, ohne_punkt, satzanfang, sprachmodul, uebersetzungen, verbunden)
 
 #: Die Sprachen, die fertig sind; bei Fassung 1.2 alle vier.
 FERTIG = ("de",)
@@ -61,6 +61,6 @@ def vorgabe_setzen(sprache: str) -> None:
 
 
 __all__ = ["Begriff", "Begriffe", "FERTIG", "Gemischt", "PRUEFSPRACHE", "SPRACHEN", "Satz", "T",
-           "auf", "aufgezaehlt", "gueltig", "ist_zeichen", "maengel", "meldung_von", "ohne_punkt",
+           "auf", "aufgezaehlt", "eingesetzt", "gueltig", "ist_zeichen", "maengel", "meldung_von", "ohne_punkt",
            "satzanfang", "sprachmodul", "uebersetzungen", "verbunden", "vorgabe",
            "vorgabe_setzen"]

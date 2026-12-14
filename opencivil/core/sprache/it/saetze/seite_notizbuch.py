@@ -1,0 +1,40 @@
+# Die Sätze aus web/js/notizbuch*.js, Sprache «it»
+# (opencivil/core/sprache/teile.py). Neue trägt werkzeug/sprache_eintragen.py ein.
+
+from typing import Dict
+
+SAETZE: Dict[str, str] = {
+    "Achtung": "Attenzione",
+    "Aufgabe": "Compito",
+    "Beispiel": "[Beispiel:Sg]",
+    "Bild «{pfad}» gibt es nicht": "L’immagine «{pfad}» non esiste",
+    "Das Notizbuch ist nicht ladbar: {meldung}": "Il quaderno non può essere caricato: {meldung}",
+    "Diese Seite gibt es im Notizbuch nicht.": "Questa pagina non esiste nel quaderno.",
+    "Erledigt": "Fatto",
+    "Erzeugt aus dem Code": "Generato dal codice",
+    "Erzeugt aus dem Code · Theorie von Hand": "Generato dal codice · teoria a mano",
+    "Erzeugt aus den Docstrings": "Generato dalle docstring",
+    "Erzeugt aus den Tafeln der Sprachen": "Generato dalle tabelle delle lingue",
+    "Frage": "Domanda",
+    "Gefahr": "Pericolo",
+    "Im Notizbuch suchen": "Cercare nel quaderno",
+    "Info": "Info",
+    "Inhalt": "Indice",
+    "Inhalt des Notizbuchs": "Indice del quaderno",
+    "Nichts gefunden.": "Non trovato nulla.",
+    "Notiz": "[Hinweis:Sg]",
+    "Notizbuch": "Quaderno",
+    "Notizbuch schliessen": "Chiudere il quaderno",
+    "Seite «{name}» gibt es nicht": "La pagina «{name}» non esiste",
+    "Suchen: Name, Zeichen, Thema …": "Cercare: nome, simbolo, tema …",
+    "Tipp": "Suggerimento",
+    "Zitat": "Citazione",
+    "formel": "formula",
+    "lexikon": "lessico",
+    "modul": "modulo",
+    "notiz": "appunto",
+    "thema": "tema",
+    "verzeichnis": "indice",
+    "«{ziel}» gibt es nicht": "«{ziel}» non esiste",
+    "Übersicht": "Panoramica",
+}

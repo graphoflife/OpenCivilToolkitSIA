@@ -25,6 +25,7 @@ import { karte } from './bausteine.js';
 import { el, svgEl, wegDurch } from './dom.js';
 import { ansichtKarte } from './ds_ansicht.js';
 import { BREITE, legende, linie, text } from './gb_skizze.js';
+import { t } from './sprache.js';
 import { zustand } from './zustand.js';
 
 /** So hoch wird das Bild höchstens und mindestens, in px. */
@@ -46,8 +47,8 @@ function jenseits([[x0, y0], [x1, y1]], { punkt, richtung }) {
     const [sp, sq] = [seite(p), seite(q)];
     if (sp <= 0) aussen.push(p);
     if ((sp < 0 && sq > 0) || (sp > 0 && sq < 0)) {
-      const t = sp / (sp - sq);
-      aussen.push([p[0] + t * (q[0] - p[0]), p[1] + t * (q[1] - p[1])]);
+      const anteil = sp / (sp - sq);
+      aussen.push([p[0] + anteil * (q[0] - p[0]), p[1] + anteil * (q[1] - p[1])]);
     }
   });
   return aussen;
@@ -70,11 +71,11 @@ export function grundrissTeile(s, bild, sicht, aussparungen = s.aussparungen,
     if (aussen.length >= 3) teile.push(svgEl('path', { d: `${wegDurch(px(aussen))} Z`, class: 'ds-jenseits' }));
   }
   for (const r of s.raender) {
-    const t = [-Math.sin(r.richtung), Math.cos(r.richtung)];
+    const tangente = [-Math.sin(r.richtung), Math.cos(r.richtung)];
     const weit = Math.hypot(sicht[1][0] - sicht[0][0], sicht[1][1] - sicht[0][1]) * 2;
     teile.push(linie(px([
-      [r.punkt[0] - weit * t[0], r.punkt[1] - weit * t[1]],
-      [r.punkt[0] + weit * t[0], r.punkt[1] + weit * t[1]],
+      [r.punkt[0] - weit * tangente[0], r.punkt[1] - weit * tangente[1]],
+      [r.punkt[0] + weit * tangente[0], r.punkt[1] + weit * tangente[1]],
     ]), 'ds-rand'));
   }
   for (const a of aussparungen) teile.push(...aussparungTeile(px(a)));
@@ -206,8 +207,8 @@ function grundrissBild(s) {
  */
 export function durchstanzKarten(kennung) {
   const s = zustand.loesung?.zeichendaten?.[kennung];
-  if (!s) return [karte('Grundriss', [el('p.karte-hinweis', { text: 'Noch nicht gerechnet.' })])];
+  if (!s) return [karte(t('Grundriss'), [el('p.karte-hinweis', { text: t('Noch nicht gerechnet.') })])];
   const bild = grundrissBild(s);
-  return [karte('Grundriss', [el('div.gb-bildhuelle', {}, [bild]), legende(s.legende)],
+  return [karte(t('Grundriss'), [el('div.gb-bildhuelle', {}, [bild]), legende(s.legende)],
     { bild, klasse: 'ist-breit' }), ansichtKarte(s.ansicht)].filter(Boolean);
 }

@@ -135,7 +135,9 @@ function gleitkoerper(v, k, titel) {
     const [x, y] = nachBild(v, h.ort);
     const wort = `${h.name}: ΔR_d = ${mitMinus(h.delta_R, 1)} kN/m`;
     g.append(mitTitel(svgEl('circle', { cx: x.toFixed(1), cy: y.toFixed(1), r: 3.5, class: 'bo-halt' }),
-      [`${wort} – so viel hält ${h.name} dem Gleitkörper ${k.name} entgegen`]),
+      [t('{wort} – so viel hält {teil} dem Gleitkörper {koerper} entgegen', {
+        wort, teil: h.name, koerper: k.name,
+      })]),
     text(x + 6, y + 13, wort, 'bo-halttext', 'start'));
   }
   return g;
@@ -158,7 +160,7 @@ function lastbild(v, modell, lagen, {
     if (!punkte) continue;
     const rot = fehler(e.kennung) ? ' ist-fehler' : '';
     const wort = `q = ${zahlText(e.q, 1)} kPa, ${worte.lastart(e.art)}`;
-    const teil = mitTitel(svgEl('g'), [`Last ${e.kennung}: ${wort}`, ...texte(e.kennung)]);
+    const teil = mitTitel(svgEl('g'), [t('Last {name}: {wort}', { name: e.kennung, wort }), ...texte(e.kennung)]);
     const bild = punkte.map((p) => nachBild(v, p));
     const stuecke = bild.slice(1).map((q, i) => [bild[i], q]).filter(([p, q]) => Math.abs(q[0] - p[0]) > 0.5);
     const breite = ([p, q]) => Math.abs(q[0] - p[0]);
@@ -183,7 +185,9 @@ function wandbild(v, modell, lagen, { fehler, texte, worte }) {
     const werte = w.widerstand === 'von_hand' ? `R_d = ${zahlText(w.R_d, 1)} kN/m`
       : `M_Rd = ${zahlText(w.M_Rd, 1)} kNm/m, V_Rd = ${zahlText(w.V_Rd, 1)} kN/m`;
     g.append(mitTitel(svgEl('path', { d: pfad(v, punkte, false), class: `bo-wand${rot}` }),
-      [`Wand ${w.kennung}, Widerstand ${worte.widerstand(w.widerstand)}: ${werte}`, ...texte(w.kennung)]));
+      [t('Wand {name}, Widerstand {widerstand}: {werte}', {
+        name: w.kennung, widerstand: worte.widerstand(w.widerstand), werte,
+      }), ...texte(w.kennung)]));
     const [x, y] = nachBild(v, punkte[0][1] >= punkte[1][1] ? punkte[0] : punkte[1]);
     g.append(text(x + 7, y - 5, w.kennung, `bo-teilname${rot}`, 'start'));
   }
@@ -202,10 +206,11 @@ function ankerbild(v, modell, lagen, { fehler, texte }) {
     const punkte = ortVon(lagen, [z.von, z.bis]);
     if (!punkte) continue;
     const rot = fehler(z.kennung) ? ' ist-fehler' : '';
+    const werte = `P_0 = ${zahlText(z.P_0, 1)} kN, γ_A = ${zahlText(z.gamma_A, 2)}, `
+      + `R_k = ${zahlText(z.R_k, 1)} kN, γ_M = ${zahlText(z.gamma_M, 2)}, s = ${zahlText(z.abstand, 2)} m, `
+      + `l_v = ${zahlText(z.l_v, 2)} m`;
     const teil = mitTitel(svgEl('g', { class: `bo-ankerteil${rot}` }), [
-      `Anker ${z.kennung}: P_0 = ${zahlText(z.P_0, 1)} kN, γ_A = ${zahlText(z.gamma_A, 2)}, `
-        + `R_k = ${zahlText(z.R_k, 1)} kN, γ_M = ${zahlText(z.gamma_M, 2)}, s = ${zahlText(z.abstand, 2)} m, `
-        + `l_v = ${zahlText(z.l_v, 2)} m`, ...texte(z.kennung)]);
+      t('Anker {name}: {werte}', { name: z.kennung, werte }), ...texte(z.kennung)]);
     const [p, q] = punkte.map((x) => nachBild(v, x));
     const l = Math.hypot(q[0] - p[0], q[1] - p[1]);
     if (l > 1) {
@@ -257,8 +262,8 @@ function kreisbild(v, modell, lagen, {
     const koerper = aus ? ausgeschlossen.find((x) => x.name === kreis.kennung) : null;
     const urteil = fehler(kreis.kennung) ? 'fehler' : (aus && 'aus') || (k && k.zustand) || 'offen';
     const teil = svgEl('g', { class: `bo-kreis ist-${urteil}${(k || koerper) && alt ? ' ist-alt' : ''}` });
-    const titel = [`Gleitkreis ${kreis.kennung}, r = ${zahlText(kreis.r, 2)} m`,
-      ...(aus ? ['Schliesst aus: nicht nachgewiesen, begrenzt die Suche'] : []), ...(k ? [k.text] : []),
+    const titel = [t('Gleitkreis {name}, r = {r} m', { name: kreis.kennung, r: zahlText(kreis.r, 2) }),
+      ...(aus ? [t('Schliesst aus: nicht nachgewiesen, begrenzt die Suche')] : []), ...(k ? [k.text] : []),
       ...texte(kreis.kennung)];
     if (koerper) {
       teil.append(mitTitel(svgEl('path', { d: pfad(v, koerper.umriss), class: 'bo-ausgeschlossen' }), titel));
@@ -270,8 +275,8 @@ function kreisbild(v, modell, lagen, {
       }), titel));
     }
     if (k) teil.append(gleitkoerper(v, k, titel));
-    const name = (aus && `${kreis.kennung} · ausgeschlossen`) || (k && `${kreis.kennung} · ${k.wert}`)
-      || kreis.kennung;
+    const name = (aus && t('{name} · ausgeschlossen', { name: kreis.kennung }))
+      || (k && `${kreis.kennung} · ${k.wert}`) || kreis.kennung;
     teil.append(...mittelpunkt(v, m, name));
     g.append(teil);
   }
@@ -293,7 +298,8 @@ function polygonbild(v, modell, lagen, {
     const k = koerper.find((x) => x.name === zug.kennung);
     const urteil = fehler(zug.kennung) ? 'fehler' : (k && k.zustand) || 'offen';
     const teil = svgEl('g', { class: `bo-kreis ist-${urteil}${k && alt ? ' ist-alt' : ''}` });
-    const titel = [`Gleitpolygon ${zug.kennung}, nach Janbu`, ...(k ? [k.text] : []), ...texte(zug.kennung)];
+    const titel = [t('Gleitpolygon {name}, nach Janbu', { name: zug.kennung }), ...(k ? [k.text] : []),
+      ...texte(zug.kennung)];
     teil.append(mitTitel(svgEl('path', { d: pfad(v, punkte, false), class: 'bo-kreisumriss' }), titel));
     if (k) teil.append(gleitkoerper(v, k, titel));
     teil.append(polygonname(v, punkte, k ? `${zug.kennung} · ${k.wert}` : zug.kennung));
@@ -327,7 +333,7 @@ function obenLinks(v, ecken) {
  */
 function farbfeld(v, kern, skala) {
   const g = mitTitel(svgEl('g', { class: 'bo-feld' }),
-    [`Suchraster ${kern.name}: je Mittelpunkt das kleinste F seiner Radien`]);
+    [t('Suchraster {name}: je Mittelpunkt das kleinste F seiner Radien', { name: kern.name })]);
   const { punkte, werte } = kern;
   for (let j = 0; j + 1 < punkte.length; j += 1) {
     for (let i = 0; i + 1 < punkte[j].length; i += 1) {
@@ -376,22 +382,23 @@ function rasterbild(v, modell, lagen, {
     if (ecken) {
       const rot = fehler(r.kennung) ? ' ist-fehler' : '';
       unten.append(mitTitel(svgEl('path', { d: pfad(v, ecken), class: `bo-rasterumriss${rot}` }),
-        [`Suchraster ${r.kennung}`, ...(kern?.text ? [kern.text] : []), ...texte(r.kennung)]));
+        [t('Suchraster {name}', { name: r.kennung }), ...(kern?.text ? [kern.text] : []), ...texte(r.kennung)]));
       const [x, y] = obenLinks(v, ecken);
       unten.append(text(x, y - 6, r.kennung, `bo-rastername${rot}`, 'start'));
     }
     const k = kern?.kreis;
     if (k) {
       const teil = svgEl('g', { class: `bo-kreis ist-${k.zustand}${alt ? ' ist-alt' : ''}` });
-      teil.append(gleitkoerper(v, k, [`Der ungünstigste Kreis des Suchrasters ${r.kennung}, `
-        + `r = ${zahlText(k.r, 2)} m`, k.text]), ...mittelpunkt(v, k.mitte, `${r.kennung} · ${k.wert}`));
+      teil.append(gleitkoerper(v, k, [t('Der ungünstigste Kreis des Suchrasters {name}, r = {r} m', {
+        name: r.kennung, r: zahlText(k.r, 2),
+      }), k.text]), ...mittelpunkt(v, k.mitte, `${r.kennung} · ${k.wert}`));
       oben.append(teil);
     }
     const z = kern?.polygon;
     if (z) {
       const teil = svgEl('g', { class: `bo-kreis ist-${z.zustand}${alt ? ' ist-alt' : ''}` });
-      teil.append(gleitkoerper(v, z, [`Das ungünstigste Gleitpolygon vom Kreis des Suchrasters ${r.kennung} aus, `
-        + 'nach Janbu', z.text]), polygonname(v, z.linie, `${z.name} · ${z.wert}`));
+      teil.append(gleitkoerper(v, z, [t('Das ungünstigste Gleitpolygon vom Kreis des Suchrasters {name} aus, '
+        + 'nach Janbu', { name: r.kennung }), z.text]), polygonname(v, z.linie, `${z.name} · ${z.wert}`));
       oben.append(teil);
     }
   }
@@ -432,18 +439,19 @@ export function boeschung(v, modell, {
     const punkte = ortVon(lagen, s.knoten);
     if (!punkte) continue;
     linien.append(mitTitel(svgEl('path', { d: pfad(v, punkte, false), class: klasse('bo-linie', s.kennung) }),
-      [`Schicht ${s.kennung}: ${worte.boden(s)}`, ...texte(s.kennung)]));
+      [t('Schicht {name}: {boden}', { name: s.kennung, boden: worte.boden(s) }), ...texte(s.kennung)]));
     const [x, y] = freieStelle(stellenImBild(v, punkte), schichtkasten(s.kennung), belegt);
     namen.append(text(x, y + UNTER_DER_LINIE, s.kennung, 'dk-name ist-klein'));
   }
   const wasser = svgEl('g');
-  for (const [liste, grund, wort] of [['grundwasser', 'gb-wasser bo-wasser', 'Grundwasserspiegel'],
-    ['absenkung', 'gb-wasser bo-wasser bo-absenkung', 'Absenkung']]) {
+  for (const [liste, grund, titel] of [
+    ['grundwasser', 'gb-wasser bo-wasser', (name) => t('Grundwasserspiegel {name}', { name })],
+    ['absenkung', 'gb-wasser bo-wasser bo-absenkung', (name) => t('Absenkung {name}', { name })]]) {
     for (const w of modell[liste] || []) {
       const punkte = ortVon(lagen, w.knoten);
       if (!punkte) continue;
       wasser.append(mitTitel(svgEl('path', { d: pfad(v, punkte, false), class: klasse(grund, w.kennung) }),
-        [`${wort} ${w.kennung}`, ...texte(w.kennung)]));
+        [titel(w.kennung), ...texte(w.kennung)]));
       wasser.append(wasserzeichen(freieStelle(stellenImBild(v, punkte), wasserkasten(w.kennung), belegt),
         w.kennung));
     }
@@ -525,16 +533,16 @@ export function boeschungLegende(modell, worte, daten) {
   return el('div.dk-legende', {}, [
     ...(modell.schichten || []).map((s, i) => probe(svgEl('rect', {
       x: 1, y: 2, width: 24, height: 10, class: `bo-schicht ist-farbe-${i % FARBEN}`,
-    }), `${s.kennung}: ${worte.boden(s)}`)),
+    }), t('{name}: {boden}', { name: s.kennung, boden: worte.boden(s) }))),
     (modell.grundwasser || []).length
-      ? probe(svgEl('path', { d: 'M1 7h24', class: 'gb-wasser' }), 'Grundwasserspiegel') : null,
+      ? probe(svgEl('path', { d: 'M1 7h24', class: 'gb-wasser' }), t('Grundwasserspiegel')) : null,
     (modell.absenkung || []).length ? probe(svgEl('path', { d: 'M1 7h24', class: 'gb-wasser bo-absenkung' }),
-      'Grundwasser nach der raschen Absenkung') : null,
+      t('Grundwasser nach der raschen Absenkung')) : null,
     (modell.lasten || []).length ? probe(svgEl('path', {
       d: 'M2 2h22 M5 2v10 M13 2v10 M21 2v10 M1 12.5h24', class: 'bs-last',
-    }), 'Last auf dem Gelände') : null,
-    (modell.waende || []).length ? probe(svgEl('path', { d: 'M13 1v12', class: 'bo-wand' }), 'Wand') : null,
-    (modell.anker || []).length ? probe(ankerprobe(), 'Anker, kräftig sein Verankerungskörper') : null,
+    }), t('Last auf dem Gelände')) : null,
+    (modell.waende || []).length ? probe(svgEl('path', { d: 'M13 1v12', class: 'bo-wand' }), t('Wand')) : null,
+    (modell.anker || []).length ? probe(ankerprobe(), t('Anker, kräftig sein Verankerungskörper')) : null,
     ...['erfuellt', 'verfehlt', 'ohne']
       .filter((urteil) => koerper.some((k) => k.zustand === urteil))
       .map((urteil) => {
@@ -543,15 +551,15 @@ export function boeschungLegende(modell, worte, daten) {
         return probe(g, t('Gleitfläche, {urteil}', { urteil: standwort(urteil) }));
       }),
     daten?.ausgeschlossen?.length ? probe(svgEl('path', { d: 'M1 3Q13 17 25 3z', class: 'bo-ausgeschlossen' }),
-      'Gleitkörper ausgeschlossen') : null,
+      t('Gleitkörper ausgeschlossen')) : null,
     koerper.some((k) => k.halt?.length) ? probe(svgEl('circle', { cx: 13, cy: 7, r: 3.5, class: 'bo-halt' }),
-      'Hier kreuzt die Gleitfläche eine Wand oder einen Anker, der hält, mit ΔR_d') : null,
+      t('Hier kreuzt die Gleitfläche eine Wand oder einen Anker, der hält, mit ΔR_d')) : null,
     daten?.skala ? el('span.dk-legende-eintrag', {}, [
-      `F je Mittelpunkt eines Suchrasters: ${zahlText(daten.skala[0], 2)}`,
+      t('F je Mittelpunkt eines Suchrasters: {von}', { von: zahlText(daten.skala[0], 2) }),
       el('span.dk-farbbalken.bo-farbbalken', {
         style: { background: 'linear-gradient(to right, var(--suchfeld), var(--feld-null))' },
       }),
-      `${zahlText(daten.skala[1], 2)} und mehr`,
+      t('{bis} und mehr', { bis: zahlText(daten.skala[1], 2) }),
     ]) : null,
   ].filter(Boolean));
 }

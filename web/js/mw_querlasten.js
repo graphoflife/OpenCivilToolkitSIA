@@ -46,11 +46,11 @@ const stellungen = (liste) => katalog('mauerwerk', liste);
 const vorsilbe = () => katalog('mauerwerk', 'teile').find((teil) => teil.liste === 'querlasten').vorsilbe;
 
 const HILFE = [
-  ['Querlast', 'quer zur Wand, gleichmässig über ihre ganze Ansicht, in einem Lastfall – mehrere im selben Lastfall zählen zusammen'],
-  ['Lastfall', 'wie bei den Lasten der Zeichnung: die Kombinationen geben ihm seinen Beiwert'],
-  ['z_a', 'wie hoch die Mitte der Wand über dem Fundament liegt – dort greift die Ersatzkraft an'],
-  ['h', 'wie hoch das Gebäude über dem Fundament ist'],
-  ['Nachweis', 'die Querlast trägt ein lotrechtes Gewölbe zwischen Kopf und Fuss, mit gehaltenen Rändern auch ein waagrechtes – das stärkere gilt'],
+  [t('Querlast'), t('quer zur Wand, gleichmässig über ihre ganze Ansicht, in einem Lastfall – mehrere im selben Lastfall zählen zusammen')],
+  [t('Lastfall'), t('wie bei den Lasten der Zeichnung: die Kombinationen geben ihm seinen Beiwert')],
+  ['z_a', t('wie hoch die Mitte der Wand über dem Fundament liegt – dort greift die Ersatzkraft an')],
+  ['h', t('wie hoch das Gebäude über dem Fundament ist')],
+  [t('Nachweis'), t('die Querlast trägt ein lotrechtes Gewölbe zwischen Kopf und Fuss, mit gehaltenen Rändern auch ein waagrechtes – das stärkere gilt')],
 ];
 
 /** Die Hilfe: die Zeilen oben, dann je Stellung der Art und von q, was der Kern dazu sagt. */
@@ -89,8 +89,8 @@ function lastfallListe(w, q, aendern) {
   const faelle = w.lastfaelle.map((lf) => ({ wert: lf.kennung, beschriftung: lf.name }));
   const da = faelle.some((f) => f.wert === q.lastfall);
   return auswahl({
-    werte: da ? faelle : [{ wert: q.lastfall, beschriftung: '– Lastfall wählen –' }, ...faelle],
-    gewaehlt: q.lastfall, titel: 'In welchem Lastfall die Querlast wirkt',
+    werte: da ? faelle : [{ wert: q.lastfall, beschriftung: t('– Lastfall wählen –') }, ...faelle],
+    gewaehlt: q.lastfall, titel: t('In welchem Lastfall die Querlast wirkt'),
     beiAenderung: (v) => aendern((x) => { x.lastfall = v; }),
   });
 }
@@ -103,12 +103,12 @@ function erdbebenZeilen(w, q, aendern) {
   const p = zeichendaten(w.kennung)?.ersatzkraefte?.[q.kennung];
   return [
     ...standortWahl(q, aendern),
-    wahlBlock('Verhaltensbeiwert q des Gebäudes', schalter(q, aendern, stellungen('verhaltensbeiwerte'), 'q',
-      'Mit welchem q das Gebäude im Erdbeben rechnet')),
-    zahl(q, aendern, 'z_a', 0.1, 'bis zur Mitte der Wand'),
-    zahl(q, aendern, 'h', 0.5, 'über dem Fundament'),
+    wahlBlock(t('Verhaltensbeiwert q des Gebäudes'), schalter(q, aendern, stellungen('verhaltensbeiwerte'), 'q',
+      t('Mit welchem q das Gebäude im Erdbeben rechnet'))),
+    zahl(q, aendern, 'z_a', 0.1, t('bis zur Mitte der Wand')),
+    zahl(q, aendern, 'h', 0.5, t('über dem Fundament')),
     p === undefined ? null : el('p.karte-hinweis', {
-      text: `→ p_E = ${zahlText(p, 2)} kN/m², in beiden Richtungen`,
+      text: t('→ p_E = {p} kN/m², in beiden Richtungen', { p: zahlText(p, 2) }),
     }),
   ];
 }
@@ -118,14 +118,14 @@ function querlastKarte(w, i) {
   const q = w.querlasten[i];
   const aendern = (veraenderer) => eintragAendern(w.kennung, (x) => veraenderer(x.querlasten[i]));
   const weg = el('button.weg', {
-    type: 'button', text: '×', title: 'Querlast löschen',
+    type: 'button', text: '×', title: t('Querlast löschen'),
     on: { click: () => eintragAendern(w.kennung, (x) => { x.querlasten.splice(i, 1); }) },
   });
-  return karte(`Querlast ${q.kennung}`, [
-    feld('Lastfall', lastfallListe(w, q, aendern), ''),
-    wahlBlock('Art', schalter(q, aendern, stellungen('querlastarten'), 'art', 'Woher die Querlast kommt')),
+  return karte(t('Querlast {name}', { name: q.kennung }), [
+    feld(t('Lastfall'), lastfallListe(w, q, aendern), ''),
+    wahlBlock(t('Art'), schalter(q, aendern, stellungen('querlastarten'), 'art', t('Woher die Querlast kommt'))),
     ...(q.art === 'erdbeben' ? erdbebenZeilen(w, q, aendern)
-      : [zahl(q, aendern, 'wert', 0.1, 'positiv zur Seite, von der aus man die Ansicht sieht')]),
+      : [zahl(q, aendern, 'wert', 0.1, t('positiv zur Seite, von der aus man die Ansicht sieht'))]),
   ].filter(Boolean), { zusatz: weg });
 }
 
@@ -142,16 +142,16 @@ function neueQuerlast(w) {
 /** Die Kachel «Querlasten» in der Gruppe «Lasten» (lastfaelle.js). */
 export const QUERLASTEN = {
   schluessel: 'mw-querlasten',
-  name: 'Querlasten', titel: 'Querlasten',
+  name: t('Querlasten'), titel: t('Querlasten'),
   hilfe,
   inhalt: (w) => [
     ...meldungshinweise(zeichendaten(w.kennung)?.zum_erdbeben),
     w.querlasten.length ? null : el('div.leer', {
-      text: 'Noch keine Querlast – quer zur Wand wirkt nichts.',
+      text: t('Noch keine Querlast – quer zur Wand wirkt nichts.'),
     }),
     ...w.querlasten.map((_, i) => querlastKarte(w, i)),
     el('div.unterkapitel', {}, [el('button.knopf-anfuegen', {
-      type: 'button', text: '+ Querlast', title: 'Eine Querlast anlegen, von Hand oder aus dem Erdbeben',
+      type: 'button', text: t('+ Querlast'), title: t('Eine Querlast anlegen, von Hand oder aus dem Erdbeben'),
       on: { click: () => neueQuerlast(w) },
     })]),
   ].filter(Boolean),

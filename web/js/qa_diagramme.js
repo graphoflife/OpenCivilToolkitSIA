@@ -45,6 +45,7 @@ import {
   el, leerzustand, stilfarbe, svgEl, wegDurch, zahlfeld,
 } from './dom.js';
 import { band } from './qa_elemente.js';
+import { t } from './sprache.js';
 import {
   aendern, ansichtVon, katalog, zustand,
 } from './zustand.js';
@@ -145,11 +146,11 @@ function pfad(bild, punkte, zu = true) {
 }
 
 function text(x, y, inhalt, attribute = {}) {
-  const t = svgEl('text', {
+  const knoten = svgEl('text', {
     x: x.toFixed(1), y: y.toFixed(1), 'font-size': 11, fill: stilfarbe('schrift-matt'), ...attribute,
   });
-  t.textContent = inhalt;
-  return t;
+  knoten.textContent = inhalt;
+  return knoten;
 }
 
 /** Die Polygone, Eltern zuerst: Beton grau, Aussparungen weiss. */
@@ -239,13 +240,13 @@ function querschnittbild(z) {
   const { massstab: m, hoehe } = v;
   const bild = (p) => nachBild(v, p);
   const svg = svgEl('svg', {
-    viewBox: `0 0 ${BREITE} ${hoehe}`, class: 'qs', xmlns: NR, role: 'img', 'aria-label': 'Querschnitt',
+    viewBox: `0 0 ${BREITE} ${hoehe}`, class: 'qs', xmlns: NR, role: 'img', 'aria-label': t('Querschnitt'),
   });
   const g = svgEl('g');
   for (const p of [...z.polygone].sort((a, b) => a.tiefe - b.tiefe)) {
     g.append(mitTitel(svgEl('path', {
       d: pfad(bild, p.punkte), class: p.material ? `cad-${p.material}` : 'cad-loch',
-    }), [`${p.name}: ${p.stoff || 'Aussparung'}`]));
+    }), [`${p.name}: ${p.stoff || t('Aussparung')}`]));
   }
   // Die Achsen durch den Schwerpunkt, etwas über den Schnitt hinaus.
   const [sx, sy] = bild(z.schwerpunkt);
@@ -262,7 +263,7 @@ function querschnittbild(z) {
   );
   for (const l of z.flaechenlinien) {
     g.append(mitTitel(svgEl('path', { d: pfad(bild, [l.von, l.bis], false), class: 'cad-linie-flaeche' }),
-      [`${l.name}: ${l.stahl}, verschmiert`]));
+      [t('{name}: {stahl}, verschmiert', { name: l.name, stahl: l.stahl })]));
   }
   for (const s of z.staebe) {
     const [x, y] = bild([s.y, s.z]);
@@ -288,13 +289,13 @@ function querschnittbild(z) {
         const [art, stoff] = schluessel.split('|');
         return [probe(`cad-${art}`), stoff];
       }),
-      z.polygone.some((p) => !p.material) ? [probe('cad-loch'), 'Aussparung'] : null,
-      ...einmal(z.staebe.map((s) => s.stahl)).map((stahl) => [probe('cad-stab', 'stab'), `Stäbe ${stahl}`]),
+      z.polygone.some((p) => !p.material) ? [probe('cad-loch'), t('Aussparung')] : null,
+      ...einmal(z.staebe.map((s) => s.stahl)).map((stahl) => [probe('cad-stab', 'stab'), t('Stäbe {stahl}', { stahl })]),
       ...einmal(z.flaechenlinien.map((l) => l.stahl))
-        .map((stahl) => [probe('cad-linie-flaeche', 'linie'), `verschmiert ${stahl}`]),
+        .map((stahl) => [probe('cad-linie-flaeche', 'linie'), t('verschmiert {stahl}', { stahl })]),
       ...einmal(z.spannglieder.map((s) => s.stahl))
-        .map((stahl) => [probe('cad-spannglied', 'stab'), `Spannglieder ${stahl}`]),
-      `S: y = ${zahlText(yS)} mm, z = ${zahlText(zS)} mm · Masse in mm`,
+        .map((stahl) => [probe('cad-spannglied', 'stab'), t('Spannglieder {stahl}', { stahl })]),
+      t('S: y = {y} mm, z = {z} mm · Masse in mm', { y: zahlText(yS), z: zahlText(zS) }),
     ]),
   ]);
 }
@@ -312,7 +313,7 @@ function bruchbild(daten, fall) {
   const { m, bild } = bildrahmen(z, BREITE, HOEHE);
   const svg = svgEl('svg', {
     viewBox: `0 0 ${BREITE} ${HOEHE}`, class: 'qs', xmlns: NR, role: 'img',
-    'aria-label': `Bruchzustand ${fall.name}`,
+    'aria-label': t('Bruchzustand {name}', { name: fall.name }),
   });
   const g = svgEl('g');
   polygoneZeichnen(g, z, bild);
@@ -336,7 +337,7 @@ function bruchbild(daten, fall) {
       x1: x0, y1: y0, x2: x1, y2: y1, stroke: stilfarbe('schrift'), 'stroke-width': 1.6,
       'stroke-dasharray': '8 4',
     }));
-    g.append(text(x1 + 4, y1 - 5, 'Nulllinie', { 'font-weight': 600, fill: stilfarbe('schrift') }));
+    g.append(text(x1 + 4, y1 - 5, t('Nulllinie'), { 'font-weight': 600, fill: stilfarbe('schrift') }));
   }
   for (const s of b.staebe) {
     const [x, y] = bild([s.y, s.z]);
@@ -346,25 +347,26 @@ function bruchbild(daten, fall) {
       fill: gezogen ? zug : stilfarbe('flaeche'), stroke: gezogen ? stilfarbe('stahl-tief') : druck,
       'stroke-width': 1.4,
     });
-    const t = svgEl('title');
-    t.textContent = `ε = ${s.eps.toFixed(2)} ‰ (${gezogen ? 'Zug' : 'Druck'})`;
-    kreis.append(t);
+    const titel = svgEl('title');
+    titel.textContent = gezogen ? t('ε = {eps} ‰ (Zug)', { eps: s.eps.toFixed(2) })
+      : t('ε = {eps} ‰ (Druck)', { eps: s.eps.toFixed(2) });
+    kreis.append(titel);
     g.append(kreis);
   }
   for (const s of b.spannglieder) {
     const [x, y] = bild([s.y, s.z]);
     g.append(mitTitel(svgEl('circle', { cx: x, cy: y, r: Math.max(2.6, (m * s.d) / 2), class: 'cad-spannglied' }),
-      [`ε = ${s.eps.toFixed(2)} ‰ – die Dehnung des Betons an seiner Stelle`]));
+      [t('ε = {eps} ‰ – die Dehnung des Betons an seiner Stelle', { eps: s.eps.toFixed(2) })]));
   }
   schwerpunktZeichnen(g, z, bild);
   svg.append(g);
   return el('div.diagramm-huelle', {}, [
     svg,
     legende([
-      [flaeche(druck), `Druckzone, x = ${b.x.toFixed(1)} mm`],
-      [punkt(zug), 'Stab gezogen'],
-      [punkt(druck, { hohl: true }), 'Stab gedrückt'],
-      b.spannglieder.length ? [probe('cad-spannglied', 'stab'), 'Spannglied'] : null,
+      [flaeche(druck), t('Druckzone, x = {x} mm', { x: b.x.toFixed(1) })],
+      [punkt(zug), t('Stab gezogen')],
+      [punkt(druck, { hohl: true }), t('Stab gedrückt')],
+      b.spannglieder.length ? [probe('cad-spannglied', 'stab'), t('Spannglied')] : null,
       b.d > 0 ? `d = ${b.d.toFixed(1)} mm` : null,
     ]),
   ]);
@@ -381,7 +383,7 @@ function schubbild(daten, fall) {
   const { m, bild } = bildrahmen(z, BREITE, HOEHE, 46);
   const svg = svgEl('svg', {
     viewBox: `0 0 ${BREITE} ${HOEHE}`, class: 'qs', xmlns: NR, role: 'img',
-    'aria-label': `Schubfluss ${fall.name}`,
+    'aria-label': t('Schubfluss {name}', { name: fall.name }),
   });
   const g = svgEl('g');
   polygoneZeichnen(g, z, bild);
@@ -418,21 +420,21 @@ function schubbild(daten, fall) {
     );
     // Die Zahl quer neben dem Pfeil, auf der Seite zur Mitte des Bildes hin.
     const quer = [-richtung[1], richtung[0]];
-    const t = text(mx + quer[0] * 14, my + quer[1] * 14 + 4, `${Math.abs(w.q).toFixed(1)}`, {
+    const zahl = text(mx + quer[0] * 14, my + quer[1] * 14 + 4, `${Math.abs(w.q).toFixed(1)}`, {
       'text-anchor': 'middle', 'font-weight': 600, fill: farbe,
       'paint-order': 'stroke', stroke: stilfarbe('flaeche'), 'stroke-width': 3,
     });
-    g.append(t);
+    g.append(zahl);
   }
   schwerpunktZeichnen(g, z, bild);
   svg.append(g);
   return el('div.diagramm-huelle', {}, [
     svg,
     legende([
-      'Pfeile: Schubfluss q in kN/m, in seiner Richtung',
+      t('Pfeile: Schubfluss q in kN/m, in seiner Richtung'),
       // Was geneigte Spannglieder selbst tragen -- die Wände tragen den Rest.
       s.V_p == null ? null
-        : `Geneigte Spannglieder: V_p = ${s.V_p.toFixed(1)} kN – die Wände tragen V_z − V_p`,
+        : t('Geneigte Spannglieder: V_p = {v} kN – die Wände tragen V_z − V_p', { v: s.V_p.toFixed(1) }),
       // Je Wand ihre ganze Kraft gegen ihren Widerstand, nicht je Meter.
       ...s.waende.map((w) => el('span', {
         style: { color: verfehlt(w) ? `var(--stand-${w.stand})` : 'inherit' },
@@ -454,7 +456,7 @@ function achsenwahl(kennung, achse) {
       wert: g, beschriftung: angabe.zeichen, titel: achsentitel(angabe),
     })),
     gewaehlt: wahl[achse],
-    titel: achse === 'x' ? 'Grösse auf der waagrechten Achse' : 'Grösse auf der senkrechten Achse',
+    titel: achse === 'x' ? t('Grösse auf der waagrechten Achse') : t('Grösse auf der senkrechten Achse'),
     setzen: (neu) => {
       // Steht die Grösse schon auf der anderen Achse, tauschen die beiden.
       const andere = achse === 'x' ? 'y' : 'x';
@@ -469,7 +471,7 @@ function achsenwahl(kennung, achse) {
 function schnittsteuerung(kennung, einachsig) {
   if (einachsig) {
     return el('p.qa-schnitthinweis', {
-      text: 'Einachsig: M_y über N, die Nulllinie bleibt waagrecht; M_z zählt nicht.',
+      text: t('Einachsig: M_y über N, die Nulllinie bleibt waagrecht; M_z zählt nicht.'),
     });
   }
   const wahl = wahlVon(kennung);
@@ -478,13 +480,13 @@ function schnittsteuerung(kennung, einachsig) {
   return el('div.qa-schnittwahl', {}, [
     // Kein «label» um die Schalter: ein Klick auf den Text löste sonst ihre
     // erste Stellung aus.
-    el('span.qa-achsenwahl', {}, ['x-Achse ', achsenwahl(kennung, 'x')]),
-    el('span.qa-achsenwahl', {}, ['y-Achse ', achsenwahl(kennung, 'y')]),
+    el('span.qa-achsenwahl', {}, [`${t('x-Achse')} `, achsenwahl(kennung, 'x')]),
+    el('span.qa-achsenwahl', {}, [`${t('y-Achse')} `, achsenwahl(kennung, 'y')]),
     el('label', {}, [
-      `bei ${zeichen} = `,
+      `${t('bei {zeichen} =', { zeichen })} `,
       zahlfeld({
         wert: wahl.werte[fest], schritt, leer: 0,
-        titel: `Fester Wert von ${zeichen} in ${einheit}; die Fläche wird dort geschnitten`,
+        titel: t('Fester Wert von {zeichen} in {einheit}; die Fläche wird dort geschnitten', { zeichen, einheit }),
         beiAenderung: (v) => { wahl.werte[fest] = v; aendern(); },
       }),
       ` ${einheit}`,
@@ -515,8 +517,8 @@ function interaktionsbild(kennung, i, faelle, x, y, einachsig) {
   const fest = einachsig ? null : groessen()[i.fest];
   const schnitt = fest && `${fest.zeichen} = ${i.wert} ${fest.einheit}`;
   if (!punkte.length) {
-    return leerzustand(fest ? `Bei ${schnitt} gibt es keinen Bruchzustand` : 'Kein Bruchzustand',
-      'Die Ebene trifft die Fläche der Widerstände nicht.');
+    return leerzustand(fest ? t('Bei {schnitt} gibt es keinen Bruchzustand', { schnitt }) : t('Kein Bruchzustand'),
+      t('Die Ebene trifft die Fläche der Widerstände nicht.'));
   }
   const passt = (f) => einachsig || Math.abs(wert(f, i.fest) - i.wert) <= IN_DER_EBENE;
   const mitWeg = (f) => passt(f) && f.widerstand
@@ -541,7 +543,7 @@ function interaktionsbild(kennung, i, faelle, x, y, einachsig) {
   }
   const { svg, daten: g, x: sx, y: sy } = achsenkreuz({
     breite, hoehe: HOEHE, rand: RAND,
-    attribute: { class: 'mn', xmlns: NR, role: 'img', 'aria-label': `Interaktionsdiagramm ${y} über ${x}` },
+    attribute: { class: 'mn', xmlns: NR, role: 'img', 'aria-label': t('Interaktionsdiagramm {y} über {x}', { y, x }) },
     x: { bereich: rx, teilung: {}, null: true, titel: achsentitel(groessen()[x]) },
     y: { bereich: ry, teilung: {}, null: true, titel: achsentitel(groessen()[y]) },
   });
@@ -560,8 +562,9 @@ function interaktionsbild(kennung, i, faelle, x, y, einachsig) {
       name: f.name,
       titel: `${f.name}\n${einwirkungText(f, ', ')}\n`
         + (drin ? f.hinweis || `α_eff = ${f.grad_text} – ${standwort(f.stand)}`
-          : `liegt nicht in dieser Ebene (${i.fest} = ${wert(f, i.fest).toFixed(1)})`)
-        + (einachsig ? '' : `\nKlick: Schnitt durch diesen Lastfall (${i.fest} = ${wert(f, i.fest).toFixed(1)})`),
+          : t('liegt nicht in dieser Ebene ({groesse} = {wert})', { groesse: i.fest, wert: wert(f, i.fest).toFixed(1) }))
+        + (einachsig ? '' : `\n${t('Klick: Schnitt durch diesen Lastfall ({groesse} = {wert})',
+          { groesse: i.fest, wert: wert(f, i.fest).toFixed(1) })}`),
       deckung: drin ? 1 : 0.45,
     });
     if (!einachsig) kreis.style.cursor = 'pointer';
@@ -570,12 +573,12 @@ function interaktionsbild(kennung, i, faelle, x, y, einachsig) {
   return el('div.diagramm-huelle', {}, [
     svg,
     legende([
-      [strich(bruchfarbe, { breite: 2 }), einachsig ? 'Bruchzustände, Nulllinie waagrecht'
-        : `Bruchzustände bei ${schnitt}`],
+      [strich(bruchfarbe, { breite: 2 }), einachsig ? t('Bruchzustände, Nulllinie waagrecht')
+        : t('Bruchzustände bei {schnitt}', { schnitt })],
       ...urteilslegende(faelle.filter(passt)),
       einachsig ? null : [punkt(blass, { deckung: 0.45 }),
-        `blass: anderes ${i.fest} – Klick legt den Schnitt durch ihn`],
-      faelle.some(mitWeg) ? '– – –  Weg zum Widerstand des Nachweises' : null,
+        t('blass: anderes {groesse} – Klick legt den Schnitt durch ihn', { groesse: i.fest })],
+      faelle.some(mitWeg) ? t('– – –  Weg zum Widerstand des Nachweises') : null,
     ]),
   ]);
 }
@@ -588,12 +591,12 @@ function interaktionskarte(kennung, daten, veraltet) {
   // Grösse: nach einem Wechsel der Achsen läge sonst der Schnitt bei
   // M_z = 0 in den Achsen M_y und N (bis 2026-11-19).
   const anderer = veraltet && !daten.einachsig && daten.interaktion?.fest !== festVon(wahl);
-  let bild = leerzustand('Kein Interaktionsdiagramm.');
-  if (anderer) bild = leerzustand('Der Schnitt für die neuen Achsen wird gerechnet …');
+  let bild = leerzustand(t('Kein Interaktionsdiagramm.'));
+  if (anderer) bild = leerzustand(t('Der Schnitt für die neuen Achsen wird gerechnet …'));
   else if (daten.interaktion) {
     bild = interaktionsbild(kennung, daten.interaktion, daten.faelle, x, y, daten.einachsig);
   }
-  return karte('Interaktionsdiagramm', [
+  return karte(t('Interaktionsdiagramm'), [
     schnittsteuerung(kennung, daten.einachsig),
     el('div', { class: veraltet ? 'ist-veraltet' : '' }, [bild]),
   ], { bild });
@@ -603,7 +606,7 @@ function interaktionskarte(kennung, daten, veraltet) {
 
 function fallwahl(kennung, faelle, name) {
   if (faelle.length < 2) return null;
-  return el('span.schalter.qa-fallwahl', { title: 'Lastfall wählen' }, faelle.map((f) => el('button.schalter-halb', {
+  return el('span.schalter.qa-fallwahl', { title: t('Lastfall wählen') }, faelle.map((f) => el('button.schalter-halb', {
     type: 'button', text: f.name, class: f.name === name ? 'ist-an' : '',
     on: { click: () => { ansichtVon(kennung).gezeigt = f.name; aendern(); } },
   })));
@@ -635,30 +638,30 @@ export function analyseKarten(kennung) {
   if (eintrag.fehler) {
     return [karte(null, [el('p.hinweis.hinweis-warnung', { text: eintrag.fehler })])];
   }
-  if (!daten) return [karte(null, [leerzustand('Diagramme werden gerechnet …')])];
+  if (!daten) return [karte(null, [leerzustand(t('Diagramme werden gerechnet …'))])];
   const veraltet = !eintrag.daten;
   const umriss = querschnittbild(daten.zeichnung);
-  const querschnitt = karte('Querschnitt', [umriss],
+  const querschnitt = karte(t('Querschnitt'), [umriss],
     { bild: umriss.querySelector('svg'), klasse: veraltet ? 'ist-veraltet' : '' });
   if (daten.ohne_diagramm) return [querschnitt, karte(null, [leerzustand(daten.ohne_diagramm)])];
   const interaktion = interaktionskarte(kennung, daten, veraltet);
   if (!daten.faelle.length) {
-    return [querschnitt, interaktion, karte('Lastfall', [leerzustand('Kein Lastfall.')])];
+    return [querschnitt, interaktion, karte(t('Lastfall'), [leerzustand(t('Kein Lastfall.'))])];
   }
 
   const gewaehlt = daten.faelle.find((f) => f.name === ansicht.gezeigt) || daten.faelle[0];
-  const bildkarte = (t, bild) => karte(`${t} – ${gewaehlt.name}`, [bild],
+  const bildkarte = (titel, bild) => karte(`${titel} – ${gewaehlt.name}`, [bild],
     { bild, klasse: veraltet ? 'ist-veraltet' : '' });
   // Die Wahl des Falls gilt für die Bilder darunter -- über die ganze Breite.
-  const kopf = karte('Lastfall', [
+  const kopf = karte(t('Lastfall'), [
     el('div.qa-fallkopf', {}, [
       fallwahl(kennung, daten.faelle, gewaehlt.name),
       el('span', {
         // Einachsig zählt M_z nicht (`schnittsteuerung`).
         text: einwirkungText(gewaehlt, ' · ', daten.einachsig ? 'M_z' : null)
-          + (daten.laengszug ? ' (mit Längszugkraft)' : ''),
+          + (daten.laengszug ? ` ${t('(mit Längszugkraft)')}` : ''),
       }),
-      veraltet ? el('span.qa-nachfuehren', { text: 'wird nachgeführt …' }) : null,
+      veraltet ? el('span.qa-nachfuehren', { text: t('wird nachgeführt …') }) : null,
     ]),
   ], { klasse: 'ist-breit' });
   return [
@@ -668,9 +671,9 @@ export function analyseKarten(kennung) {
     // Ohne Bild sagt die Karte, warum -- bis 2026-11-19 fehlte sie still. Den
     // Schubfluss zeigt sie nur, wo der Kern etwas zu sagen hat: ohne
     // Schubwand und ohne Querkraft ist Schub kein Thema.
-    gewaehlt.bruch ? bildkarte('Bruchzustand', bruchbild(daten, gewaehlt))
-      : bildkarte('Bruchzustand', leerzustand(gewaehlt.ohne_bruch || 'Kein Bruchzustand.')),
-    gewaehlt.schub ? bildkarte('Schubfluss', schubbild(daten, gewaehlt))
-      : gewaehlt.ohne_schub ? bildkarte('Schubfluss', leerzustand(gewaehlt.ohne_schub)) : null,
+    gewaehlt.bruch ? bildkarte(t('Bruchzustand'), bruchbild(daten, gewaehlt))
+      : bildkarte(t('Bruchzustand'), leerzustand(gewaehlt.ohne_bruch || t('Kein Bruchzustand.'))),
+    gewaehlt.schub ? bildkarte(t('Schubfluss'), schubbild(daten, gewaehlt))
+      : gewaehlt.ohne_schub ? bildkarte(t('Schubfluss'), leerzustand(gewaehlt.ohne_schub)) : null,
   ].filter(Boolean);
 }

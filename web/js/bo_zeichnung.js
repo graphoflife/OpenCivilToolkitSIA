@@ -66,6 +66,7 @@ import { teilarten } from './cad_modell.js';
 import { cadZeile, schalterzeile } from './cad_palette.js';
 import { boeschung } from './bo_bild.js';
 import { el } from './dom.js';
+import { t } from './sprache.js';
 import {
   eintragVon, feldangabe, katalog, stellungWort, zustand,
 } from './zustand.js';
@@ -77,34 +78,34 @@ import {
  */
 const EINSTELLUNG = {
   werkzeuge: [
-    { name: 'schicht', liste: 'schichten', text: 'Schicht', zeichen: 'cad-schicht', taste: 's', form: 'zug',
-      titel: 'Schicht – die Linie ihrer Oberkante, Punkt um Punkt von einem Rand des Schnitts zum anderen; '
-        + 'die oberste ist das Gelände' },
-    { name: 'grundwasser', liste: 'grundwasser', text: 'Grundwasser', zeichen: 'cad-grundwasser', taste: 'w',
+    { name: 'schicht', liste: 'schichten', text: t('Schicht'), zeichen: 'cad-schicht', taste: 's', form: 'zug',
+      titel: t('Schicht – die Linie ihrer Oberkante, Punkt um Punkt von einem Rand des Schnitts zum anderen; '
+        + 'die oberste ist das Gelände') },
+    { name: 'grundwasser', liste: 'grundwasser', text: t('Grundwasser'), zeichen: 'cad-grundwasser', taste: 'w',
       form: 'zug',
-      titel: 'Grundwasser – der Spiegel, Punkt um Punkt von einem Rand des Schnitts zum anderen' },
-    { name: 'absenkung', liste: 'absenkung', text: 'Absenkung', zeichen: 'cad-absenkung', taste: 'n', form: 'zug',
-      titel: 'Absenkung – der Spiegel nach einer raschen Absenkung, Punkt um Punkt von Rand zu Rand, '
-        + 'nirgends höher als das Grundwasser' },
-    { name: 'gleitkreis', liste: 'gleitkreise', text: 'Gleitkreis', zeichen: 'cad-gleitkreis', taste: 'g',
+      titel: t('Grundwasser – der Spiegel, Punkt um Punkt von einem Rand des Schnitts zum anderen') },
+    { name: 'absenkung', liste: 'absenkung', text: t('Absenkung'), zeichen: 'cad-absenkung', taste: 'n', form: 'zug',
+      titel: t('Absenkung – der Spiegel nach einer raschen Absenkung, Punkt um Punkt von Rand zu Rand, '
+        + 'nirgends höher als das Grundwasser') },
+    { name: 'gleitkreis', liste: 'gleitkreise', text: t('Gleitkreis'), zeichen: 'cad-gleitkreis', taste: 'g',
       form: 'knoten',
-      titel: 'Gleitkreis – seinen Mittelpunkt setzen; den Radius gibt das Feld r in der Leiste' },
-    { name: 'gleitpolygon', liste: 'polygone', text: 'Gleitpolygon', zeichen: 'cad-gleitpolygon', taste: 'p',
+      titel: t('Gleitkreis – seinen Mittelpunkt setzen; den Radius gibt das Feld r in der Leiste') },
+    { name: 'gleitpolygon', liste: 'polygone', text: t('Gleitpolygon'), zeichen: 'cad-gleitpolygon', taste: 'p',
       form: 'zug',
-      titel: 'Gleitpolygon – die Gleitfläche Punkt um Punkt, etwa längs einer weichen Schicht; gerechnet '
-        + 'nach Janbu. Beide Enden auf oder über dem Gelände' },
-    { name: 'raster', liste: 'raster', text: 'Suchraster', zeichen: 'cad-raster', taste: 'r', form: 'polygon',
+      titel: t('Gleitpolygon – die Gleitfläche Punkt um Punkt, etwa längs einer weichen Schicht; gerechnet '
+        + 'nach Janbu. Beide Enden auf oder über dem Gelände') },
+    { name: 'raster', liste: 'raster', text: t('Suchraster'), zeichen: 'cad-raster', taste: 'r', form: 'polygon',
       befehl: rechteckBefehl('raster'),
-      titel: 'Suchraster – ein Viereck aus zwei Ecken, darin die Mittelpunkte der Kreise; '
-        + 'ihre Zahl und die Radien gibt die Leiste' },
-    { name: 'last', liste: 'lasten', text: 'Last', zeichen: 'cad-gelaendelast', taste: 'l', form: 'linie',
-      titel: 'Last – von einem Ende zum anderen; sie liegt lotrecht auf dem Gelände zwischen ihnen, '
-        + 'q und ihre Art gibt die Leiste' },
-    { name: 'wand', liste: 'waende', text: 'Wand', zeichen: 'cad-baugrubenwand', taste: 'b', form: 'linie',
-      titel: 'Wand – etwa ein Baugrubenabschluss, vom Kopf zum Fuss; ihren Widerstand gibt die Leiste' },
-    { name: 'anker', liste: 'anker', text: 'Anker', zeichen: 'cad-anker', taste: 'a', form: 'linie',
-      titel: 'Anker – vom Kopf bis zum Ende seines Verankerungskörpers; seine Werte gibt die Leiste' },
-    { name: 'knoten', text: 'Knoten', zeichen: 'cad-knoten', taste: 'k', form: 'knoten' },
+      titel: t('Suchraster – ein Viereck aus zwei Ecken, darin die Mittelpunkte der Kreise; '
+        + 'ihre Zahl und die Radien gibt die Leiste') },
+    { name: 'last', liste: 'lasten', text: t('Last'), zeichen: 'cad-gelaendelast', taste: 'l', form: 'linie',
+      titel: t('Last – von einem Ende zum anderen; sie liegt lotrecht auf dem Gelände zwischen ihnen, '
+        + 'q und ihre Art gibt die Leiste') },
+    { name: 'wand', liste: 'waende', text: t('Wand'), zeichen: 'cad-baugrubenwand', taste: 'b', form: 'linie',
+      titel: t('Wand – etwa ein Baugrubenabschluss, vom Kopf zum Fuss; ihren Widerstand gibt die Leiste') },
+    { name: 'anker', liste: 'anker', text: t('Anker'), zeichen: 'cad-anker', taste: 'a', form: 'linie',
+      titel: t('Anker – vom Kopf bis zum Ende seines Verankerungskörpers; seine Werte gibt die Leiste') },
+    { name: 'knoten', text: t('Knoten'), zeichen: 'cad-knoten', taste: 'k', form: 'knoten' },
   ],
   einheit: 'm',
   raster: { stufen: [0.1, 0.25, 0.5, 1, 2, 5], vorgabe: 0.5 },
@@ -119,7 +120,7 @@ const SCHRITT = {
 };
 
 /** Was beim Darüberfahren über einem Feld des Bodens steht, wo sein Name nicht alles sagt. */
-const TITEL = { gamma: 'Über dem Grundwasserspiegel, feucht', gamma_g: 'Unter dem Grundwasserspiegel' };
+const TITEL = { gamma: t('Über dem Grundwasserspiegel, feucht'), gamma_g: t('Unter dem Grundwasserspiegel') };
 
 // ===========================================================================
 // Das Fenster einer Böschung
@@ -232,7 +233,7 @@ export function bodenFelder(gewaehlt, wert, setzen, klasse = 'boeschungsschicht'
     ? werteVon(gewaehlt[0].verhalten).filter((f) => gewaehlt.every((s) => werteVon(s.verhalten).includes(f)))
     : werteVon(verhalten);
   return [
-    wahlBlock('Verhalten', verhaltenSchalter(verhalten, setzen('verhalten'))),
+    wahlBlock(t('Verhalten'), verhaltenSchalter(verhalten, setzen('verhalten'))),
     ...felder.map((feld) => {
       const angabe = feldangabe(klasse, feld);
       return cadZeile(angabe.zeichen, zahlfeldMitVar({
@@ -251,7 +252,7 @@ export function bodenFelder(gewaehlt, wert, setzen, klasse = 'boeschungsschicht'
 function radiusFelder(_, wert, setzen) {
   const angabe = feldangabe('gleitkreis', 'r');
   return [cadZeile(angabe.zeichen, zahlfeldMitVar({
-    wert: wert('r'), schritt: 0.5, angabe, titel: 'Der Radius um den Mittelpunkt', beiAenderung: setzen('r'),
+    wert: wert('r'), schritt: 0.5, angabe, titel: t('Der Radius um den Mittelpunkt'), beiAenderung: setzen('r'),
   }), angabe.einheit || '')];
 }
 
@@ -271,12 +272,12 @@ function rasterFelder(gewaehlt, wert, setzen) {
         wert: wert(feld), schritt, angabe, titel: angabe.heisst, beiAenderung: setzen(feld),
       }), angabe.einheit || '');
     }),
-    schalterzeile('Suche', jaNein(wert('suchen'), setzen('suchen'),
-      'Ob vom ungünstigsten Kreis des Rasters aus Mittelpunkt und Radius verschoben werden, '
-      + 'bis kein Kreis daneben ungünstiger ist')),
-    schalterzeile('Polygon', jaNein(wert('polygon'), setzen('polygon'),
-      'Ob vom ungünstigsten Kreis aus auch ein Gleitpolygon gesucht wird, nach Janbu – in geschichtetem '
-      + 'Boden lässt SIA 267, 14.4.3.4 Kreise allein nicht gelten')),
+    schalterzeile(t('Suche'), jaNein(wert('suchen'), setzen('suchen'),
+      t('Ob vom ungünstigsten Kreis des Rasters aus Mittelpunkt und Radius verschoben werden, '
+      + 'bis kein Kreis daneben ungünstiger ist'))),
+    schalterzeile(t('Polygon'), jaNein(wert('polygon'), setzen('polygon'),
+      t('Ob vom ungünstigsten Kreis aus auch ein Gleitpolygon gesucht wird, nach Janbu – in geschichtetem '
+      + 'Boden lässt SIA 267, 14.4.3.4 Kreise allein nicht gelten'))),
   ];
 }
 
@@ -292,10 +293,10 @@ export function zahlzeile(klasse, feld, schritt, wert, setzen, titel = '') {
 function lastFelder(_, wert, setzen) {
   const art = wert('art');
   return [
-    zahlzeile('boeschungslast', 'q', 5, wert, setzen, 'Lotrecht, gleichmässig verteilt, je m² Grundriss'),
-    wahlBlock('Art', wahlSchalter({
+    zahlzeile('boeschungslast', 'q', 5, wert, setzen, t('Lotrecht, gleichmässig verteilt, je m² Grundriss')),
+    wahlBlock(t('Art'), wahlSchalter({
       werte: mitVar(katalog('boeschung', 'lastarten'), art), gewaehlt: art, setzen: setzen('art'),
-      titel: 'Wie lange die Last liegt – und so, wie sie zählt',
+      titel: t('Wie lange die Last liegt – und so, wie sie zählt'),
     })),
   ];
 }
@@ -307,9 +308,9 @@ function lastFelder(_, wert, setzen) {
 function wandFelder(_, wert, setzen) {
   const widerstand = wert('widerstand');
   return [
-    wahlBlock('Widerstand', wahlSchalter({
+    wahlBlock(t('Widerstand'), wahlSchalter({
       werte: mitVar(katalog('boeschung', 'wandwiderstaende'), widerstand), gewaehlt: widerstand,
-      setzen: setzen('widerstand'), titel: 'Woher der Widerstand der Wand gegen einen Gleitkörper kommt',
+      setzen: setzen('widerstand'), titel: t('Woher der Widerstand der Wand gegen einen Gleitkörper kommt'),
     })),
     ...(katalog('boeschung', 'wand')[widerstand] || []).map((feld) => zahlzeile('boeschungswand', feld, 10, wert,
       setzen)),
@@ -318,12 +319,13 @@ function wandFelder(_, wert, setzen) {
 
 /** Die Felder der Anker, je mit dem Schritt seiner Pfeile und, wo es hilft, einem eigenen Titel. */
 const ANKERFELDER = [
-  ['P_0', 10, 'Die Festsetzkraft, mit der der Anker vorgespannt wird'],
-  ['gamma_A', 0.05, 'In der Regel 0.8 bis 1.1 (SIA 267, Gl. (59)): wie viel von P_0 im Grenzzustand im Anker steckt'],
-  ['R_k', 10, 'Der Tragwiderstand, charakteristisch – der kleinere von innerem und äusserem'],
-  ['gamma_M', 0.05, 'Nie unter 1.35 (SIA 267, Gl. (57))'],
-  ['abstand', 0.25, 'Wie weit die Anker einer Reihe auseinander liegen, quer zum Schnitt'],
-  ['l_v', 0.5, 'Wie lang sein Verankerungskörper ist: das letzte Stück des Ankers'],
+  ['P_0', 10, t('Die Festsetzkraft, mit der der Anker vorgespannt wird')],
+  ['gamma_A', 0.05,
+    t('In der Regel 0.8 bis 1.1 (SIA 267, Gl. (59)): wie viel von P_0 im Grenzzustand im Anker steckt')],
+  ['R_k', 10, t('Der Tragwiderstand, charakteristisch – der kleinere von innerem und äusserem')],
+  ['gamma_M', 0.05, t('Nie unter 1.35 (SIA 267, Gl. (57))')],
+  ['abstand', 0.25, t('Wie weit die Anker einer Reihe auseinander liegen, quer zum Schnitt')],
+  ['l_v', 0.5, t('Wie lang sein Verankerungskörper ist: das letzte Stück des Ankers')],
 ];
 
 /** Die Felder der Anker -- siehe `ANKERFELDER`. */
@@ -383,19 +385,19 @@ function teilEigenschaften(a, z, kennungen, liste, felder, hinweis) {
 }
 
 const lastEigenschaften = (a, z, kennungen) => teilEigenschaften(a, z, kennungen, 'lasten', lastFelder,
-  'Sie liegt auf dem Gelände zwischen den x ihrer Enden, wo immer diese stehen. Die Enden verschiebt man mit V.');
+  t('Sie liegt auf dem Gelände zwischen den x ihrer Enden, wo immer diese stehen. Die Enden verschiebt man mit V.'));
 const wandEigenschaften = (a, z, kennungen) => teilEigenschaften(a, z, kennungen, 'waende', wandFelder,
-  'Ihr oberes Ende ist ihr Kopf. Kreuzt eine Gleitfläche sie, hält ihr Teil darunter. '
-    + 'Die Enden verschiebt man mit V.');
+  t('Ihr oberes Ende ist ihr Kopf. Kreuzt eine Gleitfläche sie, hält ihr Teil darunter. '
+    + 'Die Enden verschiebt man mit V.'));
 const ankerEigenschaften = (a, z, kennungen) => teilEigenschaften(a, z, kennungen, 'anker', ankerFelder,
-  'Er hält einen Gleitkörper, an dem sein Kopf liegt und dessen Gleitfläche ihn kreuzt: ganz vor dem '
-    + 'Verankerungskörper, in ihm linear weniger. Die Enden verschiebt man mit V.');
+  t('Er hält einen Gleitkörper, an dem sein Kopf liegt und dessen Gleitfläche ihn kreuzt: ganz vor dem '
+    + 'Verankerungskörper, in ihm linear weniger. Die Enden verschiebt man mit V.'));
 
 /** Warum eine Wand oder ein Anker keinen Gleitkörper hält, je Liste. */
 const OHNE_HALT = {
-  waende: 'Hält keinen der gerechneten Gleitkörper – dazu muss eine Gleitfläche sie kreuzen.',
-  anker: 'Hält keinen der gerechneten Gleitkörper – dazu muss sein Kopf an einem liegen und dessen '
-    + 'Gleitfläche ihn kreuzen.',
+  waende: t('Hält keinen der gerechneten Gleitkörper – dazu muss eine Gleitfläche sie kreuzen.'),
+  anker: t('Hält keinen der gerechneten Gleitkörper – dazu muss sein Kopf an einem liegen und dessen '
+    + 'Gleitfläche ihn kreuzen.'),
 };
 
 /**
@@ -407,18 +409,21 @@ function haltText(a, kennungen, liste) {
   const koerper = koerperDesKerns(a);
   if (!koerper.length) return null;
   const zeilen = koerper.flatMap((k) => (k.halt || []).filter((h) => kennungen.includes(h.name))
-    .map((h) => `${kennungen.length > 1 ? `${h.name} ` : ''}${k.name} mit ΔR_d = `
-      + `${zahlText(h.delta_R, 1).replace('-', '−')} kN/m`));
-  return zeilen.length ? `Hält ${zeilen.join(', ')}.` : OHNE_HALT[liste];
+    .map((h) => {
+      const werte = { koerper: k.name, delta: zahlText(h.delta_R, 1).replace('-', '−') };
+      return kennungen.length > 1 ? t('{teil} {koerper} mit ΔR_d = {delta} kN/m', { teil: h.name, ...werte })
+        : t('{koerper} mit ΔR_d = {delta} kN/m', werte);
+    }));
+  return zeilen.length ? t('Hält {liste}.', { liste: zeilen.join(', ') }) : OHNE_HALT[liste];
 }
 
 /** Was ein Gleitkreis soll: nachgewiesen werden oder die Suche begrenzen. */
 const ZWECK = [
-  { wert: false, beschriftung: 'nachweisen', titel: 'Der Kreis wird nachgewiesen' },
+  { wert: false, beschriftung: t('nachweisen'), titel: t('Der Kreis wird nachgewiesen') },
   {
-    wert: true, beschriftung: 'ausschliessen',
-    titel: 'Der Kreis wird nicht nachgewiesen: jeder Gleitkörper eines Suchrasters, der zur Hälfte oder mehr '
-      + 'in seinem liegt, fällt aus der Suche',
+    wert: true, beschriftung: t('ausschliessen'),
+    titel: t('Der Kreis wird nicht nachgewiesen: jeder Gleitkörper eines Suchrasters, der zur Hälfte oder mehr '
+      + 'in seinem liegt, fällt aus der Suche'),
   },
 ];
 
@@ -434,17 +439,17 @@ function kreisEigenschaften(a, z, kennungen) {
     titel: auswahltitel(a, kennungen, 'gleitkreise'),
     inhalt: [
       ...radiusFelder(gewaehlt, wert, setzen),
-      wahlBlock('Zweck', wahlSchalter({
+      wahlBlock(t('Zweck'), wahlSchalter({
         werte: mitVar(ZWECK, zweck), gewaehlt: zweck, setzen: setzen('ausschliessen'),
-        titel: 'Ob der Kreis nachgewiesen wird oder die Suche der Suchraster begrenzt',
+        titel: t('Ob der Kreis nachgewiesen wird oder die Suche der Suchraster begrenzt'),
       })),
       kern ? el('p.cad-hinweis-klein', { text: kern.text }) : null,
       zweck === true ? el('p.cad-hinweis-klein', {
-        text: 'Nicht nachgewiesen: jeder Gleitkörper eines Suchrasters, der zur Hälfte oder mehr in seinem '
-          + 'liegt, fällt aus der Suche.',
+        text: t('Nicht nachgewiesen: jeder Gleitkörper eines Suchrasters, der zur Hälfte oder mehr in seinem '
+          + 'liegt, fällt aus der Suche.'),
       }) : null,
       ...meldungszeilen(a, kennungen),
-      el('p.cad-hinweis-klein', { text: 'Den Mittelpunkt verschiebt man mit V.' }),
+      el('p.cad-hinweis-klein', { text: t('Den Mittelpunkt verschiebt man mit V.') }),
     ].filter(Boolean),
   };
 }
@@ -460,7 +465,7 @@ function polygonEigenschaften(a, z, kennungen) {
     inhalt: [
       kern ? el('p.cad-hinweis-klein', { text: kern.text }) : null,
       ...meldungszeilen(a, kennungen),
-      el('p.cad-hinweis-klein', { text: 'Gerechnet nach Janbu. Die Punkte verschiebt man mit V.' }),
+      el('p.cad-hinweis-klein', { text: t('Gerechnet nach Janbu. Die Punkte verschiebt man mit V.') }),
     ].filter(Boolean),
   };
 }
@@ -481,19 +486,21 @@ function rasterEigenschaften(a, z, kennungen) {
       ...rasterFelder(gewaehlt, wert, setzen),
       kern?.text ? el('p.cad-hinweis-klein', { text: kern.text }) : null,
       kern?.kreis ? el('p.cad-hinweis-klein', {
-        text: `Der ungünstigste Kreis: Mittelpunkt (${zahlText(kern.kreis.mitte[0], 2)}, `
-          + `${zahlText(kern.kreis.mitte[1], 2)}), r = ${zahlText(kern.kreis.r, 2)} m. ${kern.kreis.text}`,
+        text: t('Der ungünstigste Kreis: Mittelpunkt ({x}, {y}), r = {r} m. {urteil}', {
+          x: zahlText(kern.kreis.mitte[0], 2), y: zahlText(kern.kreis.mitte[1], 2),
+          r: zahlText(kern.kreis.r, 2), urteil: kern.kreis.text,
+        }),
       }) : null,
       kern?.polygon ? el('p.cad-hinweis-klein', {
-        text: `Das ungünstigste Gleitpolygon von dort aus, nach Janbu: ${kern.polygon.text}`,
+        text: t('Das ungünstigste Gleitpolygon von dort aus, nach Janbu: {urteil}', { urteil: kern.polygon.text }),
       }) : null,
       aus ? el('button.knopf.knopf-klein', {
-        type: 'button', text: 'Diesen Kreis ausschliessen',
-        title: 'Legt einen Gleitkreis an, der ausschliesst: der nächste ungünstigste Kreis des Rasters steht da',
+        type: 'button', text: t('Diesen Kreis ausschliessen'),
+        title: t('Legt einen Gleitkreis an, der ausschliesst: der nächste ungünstigste Kreis des Rasters steht da'),
         on: { click: () => kreisAusschliessen(a, aus) },
       }) : null,
       ...meldungszeilen(a, kennungen),
-      el('p.cad-hinweis-klein', { text: 'Die Ecken verschiebt man mit V.' }),
+      el('p.cad-hinweis-klein', { text: t('Die Ecken verschiebt man mit V.') }),
     ].filter(Boolean),
   };
 }
@@ -515,11 +522,11 @@ function schichtEigenschaften(a, z, kennungen) {
 }
 
 /** Was unter einem gewählten Grundwasserspiegel steht, solange der Kern nichts zu ihm sagt. */
-const GRUNDWASSER = 'Unter dem Spiegel zählt jede Schicht gesättigt, mit γ_g. Seine Punkte verschiebt man mit V.';
+const GRUNDWASSER = t('Unter dem Spiegel zählt jede Schicht gesättigt, mit γ_g. Seine Punkte verschiebt man mit V.');
 
 /** Ebenso unter einer Absenkung -- wie der Kern sie rechnet (opencivil/boeschung/modell.py). */
-const ABSENKUNG = 'Nach einer raschen Absenkung steht das freie Wasser bis hier; im Boden darüber folgt es nicht so '
-  + 'rasch, der Porenwasserdruck gilt dort vom Gelände an. Ihre Punkte verschiebt man mit V.';
+const ABSENKUNG = t('Nach einer raschen Absenkung steht das freie Wasser bis hier; im Boden darüber folgt es nicht so '
+  + 'rasch, der Porenwasserdruck gilt dort vom Gelände an. Ihre Punkte verschiebt man mit V.');
 
 /** Gewählte Spiegel der Liste `liste`: ohne Felder, nur was der Kern zu ihnen sagt -- sonst `hinweis`. */
 const spiegelEigenschaften = (liste, hinweis) => (a, z, kennungen) => {

@@ -43,42 +43,42 @@ import {
 const HILFE = {
   standort: {
     zeilen: [
-      ['Zone', 'die Erdbebenzone des Standorts – sie gibt a_gd (16.2.1)'],
-      ['Baugrund', 'die Klasse A bis E – sie gibt S, T_B, T_C und T_D (Tabelle 24); für F '
-        + 'braucht es eine Standortstudie'],
-      ['BWK', 'die Bauwerksklasse I bis III – sie gibt γ_f (Tabelle 25)'],
+      [t('Zone'), t('die Erdbebenzone des Standorts – sie gibt a_gd (16.2.1)')],
+      [t('Baugrund'), t('die Klasse A bis E – sie gibt S, T_B, T_C und T_D (Tabelle 24); für F '
+        + 'braucht es eine Standortstudie')],
+      [t('BWK'), t('die Bauwerksklasse I bis III – sie gibt γ_f (Tabelle 25)')],
     ],
     formel: 'F_d = S_d(T₁)·ΣW',
   },
   verhalten: {
-    zeilen: [['q', 'der Verhaltensbeiwert je Richtung: wie duktil das Tragwerk ist']],
+    zeilen: [['q', t('der Verhaltensbeiwert je Richtung: wie duktil das Tragwerk ist')]],
   },
   schwingzeit: {
-    zeilen: [['T₁', 'aus der Auslenkung des Kerns (40) oder von Hand']],
+    zeilen: [['T₁', t('aus der Auslenkung des Kerns (40) oder von Hand')]],
   },
   regelmaessigkeit: {
-    zeilen: [['regelmässig', 'nur dann gilt das Ersatzkraftverfahren (16.5.2.1), sonst das '
-      + 'Antwortspektrenverfahren (16.5.3.1)']],
+    zeilen: [[t('regelmässig'), t('nur dann gilt das Ersatzkraftverfahren (16.5.2.1), sonst das '
+      + 'Antwortspektrenverfahren (16.5.3.1)')]],
   },
   geschosse: {
     zeilen: [
-      ['Folge', 'von oben nach unten, wie das Gebäude; gezählt ab der Einspannung – bei steifen '
-        + 'Untergeschossen darf sie auf dem Erdgeschoss liegen (16.5.1.7)'],
-      ['W', 'das Gewicht des Geschosses, G_k + ψ₂·Q_k: es wirkt auf der Höhe seiner Decke'],
-      ['Neu', 'ein neues Geschoss kommt oben dazu, mit Kern und η_EI des obersten'],
+      [t('Folge'), t('von oben nach unten, wie das Gebäude; gezählt ab der Einspannung – bei steifen '
+        + 'Untergeschossen darf sie auf dem Erdgeschoss liegen (16.5.1.7)')],
+      ['W', t('das Gewicht des Geschosses, G_k + ψ₂·Q_k: es wirkt auf der Höhe seiner Decke')],
+      [t('Neu'), t('ein neues Geschoss kommt oben dazu, mit Kern und η_EI des obersten')],
     ],
     formel: 'F_d,i = z_i·W_i / Σ z_j·W_j · F_d',
   },
   kern: {
     zeilen: [
-      ['Kern', 'je Geschoss eine Querschnittsanalyse des Projekts: der ganze Kern mit allen '
+      [t('Kern'), t('je Geschoss eine Querschnittsanalyse des Projekts: der ganze Kern mit allen '
         + 'Wänden in x und in y, gezeichnet, wie er im Grundriss liegt – y der Analyse in x des '
-        + 'Gebäudes, z in y; der Beton gibt E_cm'],
-      ['Teile', 'Wände, die keine Kante teilen, biegen sich je um ihren eigenen Schwerpunkt: '
-        + 'ihre I zählen ohne Steiner-Anteil – nach Vorgabe, nicht nachgeschlagen'],
-      ['η_EI', 'der Anteil der ungerissenen Biegesteifigkeit, der gilt'],
-      ['Verteilung', 'am Fuss trägt jeder Teil nach seinem Anteil an I – nach Vorgabe, nicht '
-        + 'nachgeschlagen'],
+        + 'Gebäudes, z in y; der Beton gibt E_cm')],
+      [t('Teile'), t('Wände, die keine Kante teilen, biegen sich je um ihren eigenen Schwerpunkt: '
+        + 'ihre I zählen ohne Steiner-Anteil – nach Vorgabe, nicht nachgeschlagen')],
+      ['η_EI', t('der Anteil der ungerissenen Biegesteifigkeit, der gilt')],
+      [t('Verteilung'), t('am Fuss trägt jeder Teil nach seinem Anteil an I – nach Vorgabe, nicht '
+        + 'nachgeschlagen')],
     ],
     formel: 'EI_i = η_EI,i·E_cm,i·I_i',
   },
@@ -99,15 +99,15 @@ function wahl(h, aendern, liste, feldname, titel, werte = katalog('erdbeben', li
 function regelmaessigkeit(h, aendern, r) {
   return el('div.eb-regel', {}, [
     wahlBlock(`${r.beschriftung} (${r.ziffer})`, wahl(h, aendern, null, r.feld,
-      'Nein: das Ersatzkraftverfahren gilt nicht – Antwortspektrenverfahren (16.5.3.1)',
-      [{ wert: true, beschriftung: 'ja' }, { wert: false, beschriftung: 'nein' }])),
+      t('Nein: das Ersatzkraftverfahren gilt nicht – Antwortspektrenverfahren (16.5.3.1)'),
+      [{ wert: true, beschriftung: t('ja') }, { wert: false, beschriftung: t('nein') }])),
     el('ul.eb-kriterien', {}, r.kriterien.map((text) => el('li', { text }))),
   ]);
 }
 
 function kopfPanel(h) {
   const aendern = (veraenderer) => eintragAendern(h.kennung, veraenderer);
-  return panel({ schluessel: 'erdbeben/Gebäude', titel: 'Gebäude' }, [
+  return panel({ schluessel: 'erdbeben/Gebäude', titel: t('Gebäude') }, [
     el('div.unterkapitel', {}, [bezeichnung(h, aendern), beschreibung(h, aendern)]),
   ]);
 }
@@ -120,7 +120,7 @@ function wortVon(liste, wert) {
 /** Zone, Baugrund und Bauwerksklasse: je ein Schalter (standort.js). */
 const STANDORT = {
   schluessel: 'standort',
-  name: 'Standort und Bauwerk', titel: 'Standort und Bauwerk',
+  name: t('Standort und Bauwerk'), titel: t('Standort und Bauwerk'),
   hilfe: HILFE.standort,
   inhalt: (h) => [karte('', standortWahl(h, (veraenderer) => eintragAendern(h.kennung, veraenderer)))],
   stand: (h) => ({ an: true, text: standortWort(h) }),
@@ -132,7 +132,7 @@ const STANDORT = {
  */
 const REGELMAESSIGKEIT = {
   schluessel: 'regelmaessigkeit',
-  name: 'Regel\u00admässigkeit', titel: 'Regelmässigkeit',
+  name: t('Regel\u00admässigkeit'), titel: t('Regelmässigkeit'),
   hilfe: HILFE.regelmaessigkeit,
   inhalt: (h) => {
     const aendern = (veraenderer) => eintragAendern(h.kennung, veraenderer);
@@ -141,8 +141,8 @@ const REGELMAESSIGKEIT = {
   },
   stand: (h) => {
     const nicht = katalog('erdbeben', 'regelmaessigkeit').find((r) => !h[r.feld]);
-    return nicht ? { an: false, text: `${nicht.beschriftung}: nein` }
-      : { an: true, text: 'regelmässig' };
+    return nicht ? { an: false, text: t('{wort}: nein', { wort: nicht.beschriftung }) }
+      : { an: true, text: t('regelmässig') };
   },
 };
 
@@ -172,7 +172,7 @@ function vonOben(h) {
 /** Die Nummer eines Geschosses, gezählt ab der Einspannung -- wie in der Herleitung. */
 function nummer(i) {
   return el('span.schicht-nummer', {
-    text: String(i + 1), title: `${i + 1}. Geschoss über der Einspannung`,
+    text: String(i + 1), title: t('{nr}. Geschoss über der Einspannung', { nr: i + 1 }),
   });
 }
 
@@ -180,9 +180,9 @@ function geschossZeile(h, i) {
   const geschoss = h.geschosse[i];
   const aendern = (veraenderer) => eintragAendern(h.kennung, (x) => veraenderer(x.geschosse[i]));
   return fallzeile({
-    fall: geschoss, aendern, nameTitel: 'Bezeichnung des Geschosses', vorn: nummer(i),
+    fall: geschoss, aendern, nameTitel: t('Bezeichnung des Geschosses'), vorn: nummer(i),
     zahlen: zahlen('geschoss', geschoss, aendern, GESCHOSS),
-    entfernenTitel: 'Geschoss entfernen',
+    entfernenTitel: t('Geschoss entfernen'),
     entfernen: () => eintragAendern(h.kennung, (x) => { x.geschosse.splice(i, 1); }),
   });
 }
@@ -192,23 +192,23 @@ function geschossZeile(h, i) {
  * die Lasten aus der Vorlage.
  */
 function aufstocken(h) {
-  return anfuegenKnopf('Geschoss', (name) => eintragAendern(h.kennung, (x) => {
+  return anfuegenKnopf(t('Geschoss'), (name) => eintragAendern(h.kennung, (x) => {
     const oben = x.geschosse[x.geschosse.length - 1];
     x.geschosse.push(ausVorlage('geschoss', {
       name: name(x.geschosse), ...(oben ? { kern: oben.kern, eta_EI: oben.eta_EI } : {}),
     }));
-  }), { titel: 'Ein Geschoss oben anfügen – mit Kern und η_EI des obersten' });
+  }), { titel: t('Ein Geschoss oben anfügen – mit Kern und η_EI des obersten') });
 }
 
 /** Die Geschosse: je eine Zeile, von oben nach unten wie das Gebäude. */
 const GESCHOSSE = {
   schluessel: 'geschosse',
-  name: 'Geschosse', titel: 'Geschosse',
+  name: t('Geschosse'), titel: t('Geschosse'),
   hilfe: HILFE.geschosse,
   inhalt: (h) => [el('div.unterkapitel', {}, [
     h.geschosse.length
-      ? el('div.eb-folge', { text: 'Von oben nach unten, wie das Gebäude – gezählt ab der Einspannung' })
-      : el('div.leer', { text: 'Noch kein Geschoss – ohne Geschoss keine Ersatzkraft.' }),
+      ? el('div.eb-folge', { text: t('Von oben nach unten, wie das Gebäude – gezählt ab der Einspannung') })
+      : el('div.leer', { text: t('Noch kein Geschoss – ohne Geschoss keine Ersatzkraft.') }),
     aufstocken(h),
     h.geschosse.length ? fallkopf(koepfe('geschoss', h.geschosse[0], GESCHOSS)) : null,
     ...vonOben(h).map((i) => geschossZeile(h, i)),
@@ -244,14 +244,14 @@ function kernZeile(h, i) {
   const aendern = (veraenderer) => eintragAendern(h.kennung, (x) => veraenderer(x.geschosse[i]));
   return fallzeile({
     fall: geschoss, aendern, nameFest: true, spalten: 3, vorn: nummer(i),
-    nameTitel: 'Das Geschoss – Name und Folge unter «Geschosse»',
+    nameTitel: t('Das Geschoss – Name und Folge unter «Geschosse»'),
     zahlen: zahlen('geschoss', geschoss, aendern, KERN),
     unten: [
-      wahlBlock('Querschnittsanalyse', bauteilliste({
+      wahlBlock(t('Querschnittsanalyse'), bauteilliste({
         alle: zustand.projekt.querschnittsanalysen || [], gewaehlt: geschoss.kern,
         inSandbox: istSandbox(h.kennung),
-        titel: 'Der Kern des Geschosses: alle Wände in x und in y, wie im Grundriss – y der '
-          + 'Analyse in x des Gebäudes',
+        titel: t('Der Kern des Geschosses: alle Wände in x und in y, wie im Grundriss – y der '
+          + 'Analyse in x des Gebäudes'),
         setzen: (v) => aendern((x) => { x.kern = v; }),
       })),
       kernmeldung(h, i),
@@ -262,12 +262,13 @@ function kernZeile(h, i) {
 /** Was auf der Kachel steht: der Name des Kerns, wo alle denselben haben, sonst wie viele. */
 function kernstand(h) {
   const gewaehlt = [...new Set(h.geschosse.map((g) => g.kern).filter(Boolean))];
-  if (!h.geschosse.length) return { an: false, text: 'kein Geschoss' };
-  if (!gewaehlt.length) return { an: false, text: 'ohne Kern' };
+  if (!h.geschosse.length) return { an: false, text: t('kein Geschoss') };
+  if (!gewaehlt.length) return { an: false, text: t('ohne Kern') };
   const analyse = (zustand.projekt.querschnittsanalysen || []).find((a) => a.kennung === gewaehlt[0]);
   return {
     an: true,
-    text: gewaehlt.length > 1 ? `${gewaehlt.length} Querschnitte` : analyse?.name || 'gelöscht',
+    text: gewaehlt.length > 1
+      ? t('{n} {n:Querschnitt|Querschnitte}', { n: gewaehlt.length }) : analyse?.name || t('gelöscht'),
   };
 }
 
@@ -278,18 +279,18 @@ function kernstand(h) {
  */
 const KERNE = {
   schluessel: 'kern',
-  name: 'Kern', titel: 'Kern',
+  name: t('Kern'), titel: t('Kern'),
   hilfe: HILFE.kern,
   inhalt: (h) => [el('div.unterkapitel', {}, h.geschosse.length ? [
-    el('div.eb-folge', { text: 'Je Geschoss sein Kern, von oben nach unten – ohne Kern in allen '
-      + 'gilt nur T₁ von Hand, und die Kräfte bleiben ohne Verteilung' }),
+    el('div.eb-folge', { text: t('Je Geschoss sein Kern, von oben nach unten – ohne Kern in allen '
+      + 'gilt nur T₁ von Hand, und die Kräfte bleiben ohne Verteilung') }),
     fallkopf(koepfe('geschoss', h.geschosse[0], KERN), { spalten: 3 }),
     ...vonOben(h).map((i) => kernZeile(h, i)),
-  ] : [el('div.leer', { text: 'Noch kein Geschoss – erst unter «Geschosse» eines anlegen.' })])],
+  ] : [el('div.leer', { text: t('Noch kein Geschoss – erst unter «Geschosse» eines anlegen.') })])],
   stand: (h) => {
     const i = vonOben(h).find((j) => kernbefund(h, j));
     return standOhne(kernstand(h), i === undefined ? ''
-      : `${h.geschosse[i].name}: ${kernbefund(h, i).grund}`);
+      : t('{wort}: {wert}', { wort: h.geschosse[i].name, wert: kernbefund(h, i).grund }));
   },
 };
 
@@ -300,14 +301,14 @@ function kapitel(h) {
   const kacheln = [
     STANDORT,
     gruppenkapitel(vorgaben, 'Verhaltensbeiwert', {
-      zeichen: 'verhaltensbeiwert', name: 'Verhaltens\u00adbeiwert', werte: ['q_x', 'q_y'],
+      zeichen: 'verhaltensbeiwert', name: t('Verhaltens\u00adbeiwert'), werte: ['q_x', 'q_y'],
       hilfe: HILFE.verhalten,
     }),
     gruppenkapitel(vorgaben, 'Grundschwingzeit', {
-      zeichen: 'schwingzeit', name: 'Grund\u00adschwingzeit',
+      zeichen: 'schwingzeit', name: t('Grund\u00adschwingzeit'),
       wort: h.schwingzeit === 'hand' ? '' : wortVon('schwingzeiten', h.schwingzeit),
       werte: ['T1_x', 'T1_y'], hilfe: HILFE.schwingzeit,
-      vor: [wahl(h, aendern, 'schwingzeiten', 'schwingzeit', 'Woher die Grundschwingzeit T₁ kommt')],
+      vor: [wahl(h, aendern, 'schwingzeiten', 'schwingzeit', t('Woher die Grundschwingzeit T₁ kommt'))],
     }),
     REGELMAESSIGKEIT,
     GESCHOSSE,
@@ -319,7 +320,7 @@ function kapitel(h) {
 
 export function erdbebenEditor(h) {
   return [kopfPanel(h),
-    kapitelPanel(h, kapitel(h), { schluessel: 'erdbeben/Kapitel', titel: 'Eingaben' })];
+    kapitelPanel(h, kapitel(h), { schluessel: 'erdbeben/Kapitel', titel: t('Eingaben') })];
 }
 
 /** Das offene Fenster eines Gebäudes -- oder null. */

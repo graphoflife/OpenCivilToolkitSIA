@@ -12,6 +12,7 @@ import { api } from './api.js';
 import { erklaerung, feld, hakenSchalter, wahlSchalter } from './bausteine.js';
 import { geprueftTun } from './maske.js';
 import { el, melden, zahlfeld } from './dom.js';
+import { t } from './sprache.js';
 import {
   aendern, eintragAendern, feldangabe, katalog, kernAntwort, projektAendern, zustand,
 } from './zustand.js';
@@ -33,10 +34,10 @@ const laufendeSuche = new Set();
 /** Das Kapitel der Suche -- solange sie läuft, heisst sein Knopf «sucht …». */
 export const SUCHE = {
   schluessel: 'automatik',
-  name: 'Bewehrung suchen', titel: 'Automatische Bewehrung',
+  name: t('Bewehrung suchen'), titel: t('Automatische Bewehrung'),
   inhalt: automatikInhalt,
-  stand: (q) => (laufendeSuche.has(q.kennung) ? { an: true, text: 'sucht …' }
-    : { an: false, text: q.automatik_dicke ? 'mit Dicke' : '' }),
+  stand: (q) => (laufendeSuche.has(q.kennung) ? { an: true, text: t('sucht …') }
+    : { an: false, text: q.automatik_dicke ? t('mit Dicke') : '' }),
 };
 
 /**
@@ -44,8 +45,10 @@ export const SUCHE = {
  * was die Bügelsuche findet, und die Längssuche lässt sie weg (Benutzer).
  */
 const BUEGEL_MITSUCHEN = [
-  ['an', 'erst die Längsbewehrung ohne die Querkraft, dann die Bügel für sie – keine, wo es ohne geht'],
-  ['aus', 'die Längsbewehrung wird auch gegen die Querkraft gesucht, mit den Bügeln, wie sie liegen'],
+  [t('an', {}, 'schalter'),
+    t('erst die Längsbewehrung ohne die Querkraft, dann die Bügel für sie – keine, wo es ohne geht')],
+  [t('aus', {}, 'schalter'),
+    t('die Längsbewehrung wird auch gegen die Querkraft gesucht, mit den Bügeln, wie sie liegen')],
 ];
 
 /**
@@ -82,10 +85,10 @@ function automatikInhalt(querschnitt) {
             e.target.value = alt;
             return;
           }
-          const grund = keine !== undefined ? `«${keine}» ist keine Zahl`
+          const grund = keine !== undefined ? t('«{wert}» ist keine Zahl', { wert: keine })
             : await geprueftTun(() => aendern((q) => { q[feld] = zahlen; }));
           if (!grund) return;
-          melden(`${grund}: «${alt}» bleibt.`, true);
+          melden(t('{grund}: «{alt}» bleibt.', { grund, alt }), true);
           e.target.value = alt;
         },
       },
@@ -104,7 +107,7 @@ function automatikInhalt(querschnitt) {
     wahlSchalter({
       werte: katalog('suchmodi'),
       gewaehlt: querschnitt.automatik_modus,
-      titel: 'Modus. Ohne Kräfte: Duktilität, sprödes Versagen, Riss unter Zwang',
+      titel: t('Modus. Ohne Kräfte: Duktilität, sprödes Versagen, Riss unter Zwang'),
       setzen: (v) => aendern((q) => { q.automatik_modus = v; }),
       klasse: '.ist-senkrecht',
     }),
@@ -112,35 +115,35 @@ function automatikInhalt(querschnitt) {
     // Modus. Die Mindestdicke gehört dazu und steht nur dann da.
     hakenzeile(dicke, (wert) => aendern((q) => {
       q.automatik_dicke = wert;
-    }), 'Plattendicke optimieren'),
-    ...(dicke ? [feld('Mindestdicke', zahlfeld({
+    }), t('Plattendicke optimieren')),
+    ...(dicke ? [feld(t('Mindestdicke'), zahlfeld({
       wert: querschnitt.automatik_mindestdicke, schritt: 10,
       angabe: feldangabe('querschnitt', 'automatik_mindestdicke'),
-      titel: 'Dünner sucht die Dickenoptimierung keine Platte',
+      titel: t('Dünner sucht die Dickenoptimierung keine Platte'),
       beiAenderung: (v) => aendern((q) => { q.automatik_mindestdicke = v; }),
     }), 'mm')] : []),
-    feld('Teilungen', teilungsfeld('automatik_teilungen',
-      'mm, durch Komma getrennt. Grund und Zulage einer Lage: gleiche Teilung'), 'mm'),
+    feld(t('Teilungen'), teilungsfeld('automatik_teilungen',
+      t('mm, durch Komma getrennt. Grund und Zulage einer Lage: gleiche Teilung')), 'mm'),
     // Leer heisst: kein Mindestdurchmesser -- dann darf eine Lage leer
     // bleiben. Die Null zeigt das Feld darum als leer, und die Pfeile gehen
     // wie bei der Obergrenze durch die Durchmesser: von leer aus auf 2 mm
     // hiesse einen Stab, den es nicht gibt.
-    feld('Mindestdurchmesser', zahlfeld({
+    feld(t('Mindestdurchmesser'), zahlfeld({
       wert: querschnitt.automatik_mindestdurchmesser || null,
       stufen: katalog('durchmesser'), angabe: feldangabe('querschnitt', 'automatik_mindestdurchmesser'),
-      titel: 'Grundbew. jeder Lage mindestens mit diesem ⌀; leer: Lage darf leer bleiben',
+      titel: t('Grundbew. jeder Lage mindestens mit diesem ⌀; leer: Lage darf leer bleiben'),
       leer: 0,
       beiAenderung: (v) => aendern((q) => { q.automatik_mindestdurchmesser = v; }),
     }), 'mm'),
     ...obergrenze(querschnitt, aendern),
     hakenzeile(querschnitt.automatik_y_wie_x === true, (wert) => aendern((q) => {
       q.automatik_y_wie_x = wert;
-    }), 'y-Grundbew. wie x'),
+    }), t('y-Grundbew. wie x')),
     hakenzeile(quer, (wert) => aendern((q) => {
       q.automatik_querkraft = wert;
-    }), 'Bügel mitsuchen', erklaerung(BUEGEL_MITSUCHEN)),
-    ...(quer ? [feld('Bügelteilungen',
-      teilungsfeld('automatik_querkraft_teilungen', 'mm, Raster quadratisch: s_x = s_y'),
+    }), t('Bügel mitsuchen'), erklaerung(BUEGEL_MITSUCHEN)),
+    ...(quer ? [feld(t('Bügelteilungen'),
+      teilungsfeld('automatik_querkraft_teilungen', t('mm, Raster quadratisch: s_x = s_y')),
       'mm')] : []),
     automatikLeiste(querschnitt),
   ])];
@@ -164,24 +167,24 @@ function obergrenze(querschnitt, aendern) {
       zahlfeld({
         wert: posten.durchmesser || null, stufen: katalog('durchmesser'),
         angabe: feldangabe('posten', 'durchmesser'),
-        titel: '⌀ in mm; Grund und Zulage leer: keine Obergrenze',
+        titel: t('⌀ in mm; Grund und Zulage leer: keine Obergrenze'),
         leer: 0,
         beiAenderung: (v) => setzen('durchmesser', v),
       }),
       el('span.zeichen', { text: '@' }),
       zahlfeld({
-        wert: posten.abstand, schritt: 25, angabe: feldangabe('posten', 'abstand'), titel: 'Teilung in mm',
+        wert: posten.abstand, schritt: 25, angabe: feldangabe('posten', 'abstand'), titel: t('Teilung in mm'),
         beiAenderung: (v) => setzen('abstand', v),
       }),
       el('span.einheit', { text: 'mm' }),
     ]);
   };
   return [
-    feld('Obergrenze je Lage',
+    feld(t('Obergrenze je Lage'),
       el('span.obergrenze', { text: zustand.loesung?.obergrenzen?.[querschnitt.kennung] ?? '…' }),
-      '', 'Grund + Zulage zusammen, in allen Modi; wie die Suche es verteilt, ist frei'),
-    zeile('grund', 'Grund'),
-    zeile('zulage', 'Zulage'),
+      '', t('Grund + Zulage zusammen, in allen Modi; wie die Suche es verteilt, ist frei')),
+    zeile('grund', t('Grund')),
+    zeile('zulage', t('Zulage')),
   ];
 }
 
@@ -192,16 +195,16 @@ function automatikLeiste(querschnitt) {
   return el('div.automatik-leiste', {}, [
     el('button.knopf.knopf-haupt', {
       class: laeuft ? 'ist-am-suchen' : '',
-      title: dicke ? 'Dünnste Platte suchen, Dicke und Bewehrung übernehmen'
-        : 'Einmal suchen, Ergebnis in die Lagen',
+      title: dicke ? t('Dünnste Platte suchen, Dicke und Bewehrung übernehmen')
+        : t('Einmal suchen, Ergebnis in die Lagen'),
       disabled: laeuft,
       on: { click: () => bewehrungErmitteln(kennung) },
     }, laeuft
       // Ein Balken, der läuft: die Suche dauert je nach Platte ein paar
       // Zehntelsekunden bis zu Sekunden. Ein Knopf, der bloss grau wird,
       // sieht in dieser Zeit aus wie einer, der nichts getan hat.
-      ? [el('span.laufbalken'), el('span', { text: 'sucht …' })]
-      : [el('span', { text: dicke ? 'Dicke und Bewehrung suchen' : 'Bewehrung suchen' })]),
+      ? [el('span.laufbalken'), el('span', { text: t('sucht …') })]
+      : [el('span', { text: dicke ? t('Dicke und Bewehrung suchen') : t('Bewehrung suchen') })]),
   ]);
 }
 
@@ -235,7 +238,7 @@ async function bewehrungErmitteln(kennung) {
     melden(antwort.begruendung, !antwort.gefunden);
     // Was die Suche sonst sagt: zu den Bügeln und zur Duktilität, die sie
     // nicht mitsucht. Bis 2026-11-19 verschwiegen.
-    if (antwort.buegel) melden(`Bügel: ${antwort.buegel.begruendung}`, !antwort.buegel.gefunden);
+    if (antwort.buegel) melden(t('Bügel: {meldung}', { meldung: antwort.buegel.begruendung }), !antwort.buegel.gefunden);
     if (antwort.duktilitaet) melden(antwort.duktilitaet, antwort.duktilitaet_erfuellt === false);
   } catch (fehler) {
     melden(String(fehler.message || fehler), true);

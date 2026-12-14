@@ -124,6 +124,24 @@ export function t(satz, werte = {}, zusammenhang = '') {
 }
 
 /**
+ * Die festen Texte von index.html in der Sprache der Seite: ein Element mit
+ * `data-t="text title"` bekommt seinen Text und die genannten Attribute
+ * übersetzt (opencivil/web/seitensprache.py liest sie für die Tafeln). Auf
+ * Deutsch bleibt alles, wie es im HTML steht.
+ */
+function seiteUebersetzen() {
+  if (!IM_BROWSER || SPRACHE === 'de') return;
+  for (const knoten of document.querySelectorAll('[data-t]')) {
+    for (const was of knoten.dataset.t.split(/\s+/).filter(Boolean)) {
+      if (was === 'text') knoten.textContent = t(knoten.textContent.trim());
+      else if (knoten.hasAttribute(was)) knoten.setAttribute(was, t(knoten.getAttribute(was)));
+    }
+  }
+}
+
+seiteUebersetzen();
+
+/**
  * «A», «A und B», «A, B und C» -- mit `wort` 'oder': «A, B oder C». In
  * jeder Sprache mit ihrem Wort, wie `aufgezaehlt` im Kern
  * (opencivil/core/sprache/text.py). Die Teile sind schon übersetzt.

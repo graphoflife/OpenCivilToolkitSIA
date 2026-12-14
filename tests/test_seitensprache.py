@@ -156,6 +156,21 @@ class TestDieSaetzeDerSeite(unittest.TestCase):
             with self.subTest(text=text), self.assertRaisesRegex(ValueError, r"^probe\.js:1: "):
                 list(seitensprache.saetze_in(text, "probe.js"))
 
+    def test_was_index_html_markiert(self):
+        html = ('<h2 data-t="text">Projekt</h2>\n'
+                '<button data-t="title text" title="Rechnen – alle">\n  Rechnen\n</button>\n'
+                '<input data-t="placeholder" placeholder="Name"><p>bleibt</p>')
+        self.assertEqual(seitensprache.saetze_der_seite(html),
+                         [(1, "Projekt"), (2, "Rechnen – alle"), (2, "Rechnen"), (5, "Name")])
+        for falsch, grund in (('<p data-t="text">a <b>b</b></p>', "wird ganz ersetzt"),
+                              ('<p data-t="title">a</p>', "hat es nicht"),
+                              ('<p data-t="text"> </p>', "keinen")):
+            with self.subTest(html=falsch), self.assertRaisesRegex(ValueError, grund):
+                seitensprache.saetze_der_seite(falsch)
+
+    def test_die_saetze_von_index_html_gehoeren_dazu(self):
+        self.assertIn("Zusammenfassung", seitensprache.saetze())
+
     def test_die_tafel_nimmt_nur_saetze_der_seite(self):
         with uebersetzt(), mock.patch.object(seitensprache, "saetze",
                                              return_value=["Darstellung", "Fehlt"]):

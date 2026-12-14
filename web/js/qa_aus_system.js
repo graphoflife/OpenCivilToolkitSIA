@@ -15,13 +15,15 @@ import {
   bauteilliste, hakenSchalter, tabelle, wahlBlock, wahlSchalter,
 } from './bausteine.js';
 import { el } from './dom.js';
+import { t } from './sprache.js';
 import { eintragAendern, istSandbox, katalog, stellung, zustand } from './zustand.js';
 
 /** Die Systeme des Projekts zur Wahl, erst die ebenen, dann die räumlichen. */
 function systeme() {
-  const art = (liste, wort) => (zustand.projekt[liste] || [])
-    .map((s) => ({ kennung: s.kennung, name: `${s.name} – ${wort}` }));
-  return [...art('balkensysteme', 'eben'), ...art('balkensysteme3d', 'räumlich')];
+  const art = (liste, benennen) => (zustand.projekt[liste] || [])
+    .map((s) => ({ kennung: s.kennung, name: benennen(s.name) }));
+  return [...art('balkensysteme', (name) => t('{name} – eben', { name })),
+    ...art('balkensysteme3d', (name) => t('{name} – räumlich', { name }))];
 }
 
 /** Was der Kern dazu sagt -- nur, wenn es zum jetzigen System gehört: nach einer anderen Wahl gilt es nicht mehr. */
@@ -40,8 +42,8 @@ function stabwahl(analyse) {
   const werte = katalog('querschnittsanalyse', 'stabwahlen');
   const wahl = analyse.aus_system.stabwahl;
   return [
-    wahlBlock('Stäbe', wahlSchalter({
-      werte, gewaehlt: wahl, titel: 'Welche Stäbe des Systems ihre Stellen geben',
+    wahlBlock(t('Stäbe'), wahlSchalter({
+      werte, gewaehlt: wahl, titel: t('Welche Stäbe des Systems ihre Stellen geben'),
       setzen: (v) => setzen(analyse, (x) => { x.stabwahl = v; }),
     })),
     el('p.qa-erlaeuterung', { text: stellung(werte, wahl).titel }),
@@ -50,12 +52,12 @@ function stabwahl(analyse) {
 
 /** Je Stab des Systems ein Schalter: zählt er oder nicht -- bei «gewählte». */
 function stabschalter(analyse, d) {
-  if (!d.kandidaten.length) return el('div.leer', { text: 'Das System hat noch keinen Stab.' });
+  if (!d.kandidaten.length) return el('div.leer', { text: t('Das System hat noch keinen Stab.') });
   const gewaehlt = new Set(analyse.aus_system.staebe);
   return el('div.qa-stabwahl', {}, d.kandidaten.map((k) => el('span.qa-stab', {}, [
     hakenSchalter(gewaehlt.has(k.kennung), (an) => setzen(analyse, (x) => {
       x.staebe = an ? [...x.staebe, k.kennung] : x.staebe.filter((s) => s !== k.kennung);
-    }), `Stab ${k.kennung}`),
+    }), t('Stab {kennung}', { kennung: k.kennung })),
     el('span', { text: k.querschnitt ? `${k.kennung} – ${k.querschnitt}` : k.kennung }),
   ])));
 }
@@ -71,13 +73,13 @@ function ergebnis(analyse, d) {
   if (!d) {
     const da = zustand.loesung?.zeichendaten?.[analyse.kennung];
     return [el('p.hinweis', {
-      text: da ? 'Wird gerechnet …' : 'Die Stellen stehen da, sobald die Analyse rechnet.',
+      text: da ? t('Wird gerechnet …') : t('Die Stellen stehen da, sobald die Analyse rechnet.'),
     })];
   }
   return [
     ...d.hinweise.map((text) => el('p.hinweis', { text })),
-    d.staebe.length ? el('p.qa-erlaeuterung', { text: `Gerechnet: ${d.staebe.join(', ')}.` }) : null,
-    d.stellen.length ? tabelle(['Lastfall', 'massgebend für', ...SPALTEN.map(([, kopf]) => kopf)],
+    d.staebe.length ? el('p.qa-erlaeuterung', { text: t('Gerechnet: {staebe}.', { staebe: d.staebe.join(', ') }) }) : null,
+    d.stellen.length ? tabelle([t('Lastfall'), t('massgebend für'), ...SPALTEN.map(([, kopf]) => kopf)],
       d.stellen.map((s) => [s.name, s.gruende, ...SPALTEN.map(([feld]) => s[feld].toFixed(1))]),
       { textspalten: 2 }) : null,
   ];
@@ -89,14 +91,14 @@ function inhalt(analyse) {
   const d = befund(analyse);
   return [
     el('p.qa-erlaeuterung', {
-      text: 'Je Kombination des Systems die massgebenden Stellen der Stäbe: grösstes und '
+      text: t('Je Kombination des Systems die massgebenden Stellen der Stäbe: grösstes und '
         + 'kleinstes M_y, M_z und N, grösstes |V_z|, |V_y| und |T|, je mit den übrigen '
         + 'Schnittgrössen dort. Jede ist ein Lastfall aller Nachweise dieser Analyse, neben '
-        + 'den eigenen.',
+        + 'den eigenen.'),
     }),
-    wahlBlock('Balkensystem', bauteilliste({
+    wahlBlock(t('Balkensystem'), bauteilliste({
       alle: systeme(), gewaehlt: wahl.system, inSandbox: istSandbox(analyse.kennung),
-      titel: 'Das System, dessen Stellen Lastfälle dieser Analyse sind – leer: keines',
+      titel: t('Das System, dessen Stellen Lastfälle dieser Analyse sind – leer: keines'),
       setzen: (v) => setzen(analyse, (x) => { x.system = v; }),
     })),
     ...(wahl.system ? [
@@ -104,36 +106,36 @@ function inhalt(analyse) {
       wahl.stabwahl === 'gewaehlt' && d ? stabschalter(analyse, d) : null,
       ...ergebnis(analyse, d),
     ] : [el('div.leer', {
-      text: systeme().length ? 'Kein System gewählt – die Analyse rechnet nur ihre eigenen Lastfälle.'
-        : 'Noch kein Balkensystem im Projekt.',
+      text: systeme().length ? t('Kein System gewählt – die Analyse rechnet nur ihre eigenen Lastfälle.')
+        : t('Noch kein Balkensystem im Projekt.'),
     })]),
   ].filter(Boolean);
 }
 
 /** Was auf der Kachel steht: wie viele Stellen -- grau, was fehlt. */
 function stand(analyse) {
-  if (!analyse.aus_system.system) return { an: false, text: 'kein System' };
+  if (!analyse.aus_system.system) return { an: false, text: t('kein System') };
   const d = befund(analyse);
-  if (!d) return { an: false, text: 'wird gerechnet' };
+  if (!d) return { an: false, text: t('wird gerechnet') };
   const n = d.stellen.length;
-  return n ? { an: true, text: `${n} ${n === 1 ? 'Stelle' : 'Stellen'}` }
-    : { an: false, text: 'keine Stelle' };
+  return n ? { an: true, text: t('{n} {n:Stelle|Stellen}', { n }) }
+    : { an: false, text: t('keine Stelle') };
 }
 
 /** Die Kachel, für jede Bauweise mit Nachweisen dieselbe. */
 export const AUS_SYSTEM = {
   schluessel: 'aus_system',
-  name: 'Aus dem Balken­system',
-  titel: 'Lastfälle aus dem Balkensystem',
+  name: t('Aus dem Balken­system'),
+  titel: t('Lastfälle aus dem Balkensystem'),
   breit: 6,
-  bezug: () => 'N, V in kN · M, T in kNm',
+  bezug: () => t('N, V in kN · M, T in kNm'),
   hilfe: {
     zeilen: [
-      ['Stäbe', 'alle mit dieser Analyse als Querschnitt – auch einer, der später dazukommt – oder gewählte, mit welchem Querschnitt auch immer'],
-      ['Stellen', 'je Kombination über die Stäbe zusammen; was überall null ist, gibt keine, und eine Stelle, die mehreres zugleich ist, steht einmal da'],
-      ['Sprung', 'wo eine Schnittgrösse springt, sagt der Name die Seite: links zum Anfang des Stabs hin, rechts zu seinem Ende; gilt der Extremwert auf beiden Seiten, zählen beide'],
-      ['Vorzeichen', 'der Querschnitt vom Anfang des Stabs her gesehen, unten auf der gestrichelten Faser: M_z und V_y kehren sich um'],
-      ['Lastfälle', 'nur die Kombinationen des Systems, nicht seine einzelnen Lastfälle'],
+      [t('Stäbe'), t('alle mit dieser Analyse als Querschnitt – auch einer, der später dazukommt – oder gewählte, mit welchem Querschnitt auch immer')],
+      [t('Stellen'), t('je Kombination über die Stäbe zusammen; was überall null ist, gibt keine, und eine Stelle, die mehreres zugleich ist, steht einmal da')],
+      [t('Sprung'), t('wo eine Schnittgrösse springt, sagt der Name die Seite: links zum Anfang des Stabs hin, rechts zu seinem Ende; gilt der Extremwert auf beiden Seiten, zählen beide')],
+      [t('Vorzeichen'), t('der Querschnitt vom Anfang des Stabs her gesehen, unten auf der gestrichelten Faser: M_z und V_y kehren sich um')],
+      [t('Lastfälle'), t('nur die Kombinationen des Systems, nicht seine einzelnen Lastfälle')],
     ],
   },
   inhalt,

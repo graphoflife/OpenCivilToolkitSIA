@@ -31,36 +31,37 @@ import {
 } from './fw_suche.js';
 import { zeichenbereich } from './fw_zeichnung.js';
 import { gruppenkapitel, kapitelFenster, kapitelPanel } from './kapitel.js';
+import { t } from './sprache.js';
 import {
   eintragAendern, eintragVon, katalog, stellungWort, zustand,
 } from './zustand.js';
 
 const HILFE = {
   zeilen: [
-    ['Achsen', 'x nach rechts, y nach oben, in m; Lasten in kN'],
-    ['Scheibe', 'ein Umriss aus Ecken – liegen mehrere da, ist Material, wo eine von ihnen ist'],
-    ['Loch', 'in seinem Innern ist kein Material, auf seinem Rand schon'],
-    ['Lager', 'an einem Knoten, am Rand oder innen: fest in x und y, nur in x oder nur in y – zusammen halten sie die Scheibe, so dass sie sich weder verschieben noch drehen kann'],
-    ['Last', 'eine Punktlast an einem Knoten, in jeder Richtung: F_h nach rechts, F_v nach unten positiv'],
-    ['Material', 'keines und keine Dicke: ohne Bemessung hängen Fachwerk und Kräfte nur von Form, Lagern und Lasten ab'],
+    [t('Achsen'), t('x nach rechts, y nach oben, in m; Lasten in kN')],
+    [t('Scheibe'), t('ein Umriss aus Ecken – liegen mehrere da, ist Material, wo eine von ihnen ist')],
+    [t('Loch'), t('in seinem Innern ist kein Material, auf seinem Rand schon')],
+    [t('Lager'), t('an einem Knoten, am Rand oder innen: fest in x und y, nur in x oder nur in y – zusammen halten sie die Scheibe, so dass sie sich weder verschieben noch drehen kann')],
+    [t('Last'), t('eine Punktlast an einem Knoten, in jeder Richtung: F_h nach rechts, F_v nach unten positiv')],
+    [t('Material'), t('keines und keine Dicke: ohne Bemessung hängen Fachwerk und Kräfte nur von Form, Lagern und Lasten ab')],
   ],
   ground_structure: {
     zeilen: [
-      ['Ground Structure', 'Knoten in einem Raster über der Scheibe, dazu die Punkte der Lager und Lasten und die Ecken – je zwei Knoten ein möglicher Stab, wenn er ganz im Material liegt'],
-      ['Optimierung', 'wählt unter den Fachwerken im Gleichgewicht das mit dem kleinsten V; Runde um Runde kommen die Stäbe dazu, die V noch senken'],
-      ['Zug nur waagrecht und senkrecht', 'ja: geneigte Stäbe tragen nur Druck, den Zug nehmen waagrechte und senkrechte auf – wie eine Bewehrung in x und y; geht so kein Fachwerk auf, sagt es die Meldung an der Last'],
-      ['Live', 'nach jeder Runde zeigt das Bild rechts das Fachwerk dieser Runde – «Anhalten» übernimmt es, so wie es ist'],
-      ['Ergebnis', 'Zug rot, Druck blau und gestrichelt; zwei Stäbe in einer Flucht durch einen Knoten ohne Last und Lager werden einer'],
+      [t('Ground Structure'), t('Knoten in einem Raster über der Scheibe, dazu die Punkte der Lager und Lasten und die Ecken – je zwei Knoten ein möglicher Stab, wenn er ganz im Material liegt')],
+      [t('Optimierung'), t('wählt unter den Fachwerken im Gleichgewicht das mit dem kleinsten V; Runde um Runde kommen die Stäbe dazu, die V noch senken')],
+      [t('Zug nur waagrecht und senkrecht'), t('ja: geneigte Stäbe tragen nur Druck, den Zug nehmen waagrechte und senkrechte auf – wie eine Bewehrung in x und y; geht so kein Fachwerk auf, sagt es die Meldung an der Last')],
+      [t('Live'), t('nach jeder Runde zeigt das Bild rechts das Fachwerk dieser Runde – «Anhalten» übernimmt es, so wie es ist')],
+      [t('Ergebnis'), t('Zug rot, Druck blau und gestrichelt; zwei Stäbe in einer Flucht durch einen Knoten ohne Last und Lager werden einer')],
     ],
     formel: 'V = Σ l · (w_Z · N⁺ + w_D · N⁻) → min,  w_D = 1',
   },
   simp: {
     zeilen: [
-      ['SIMP', 'die Scheibe in Quadrate der Netzweite geteilt, jedes mit einer Dichte zwischen 0 und 1 – Schritt um Schritt verteilt sich der Anteil Material zur steifsten Form'],
-      ['Fachwerk', 'aus den Mittellinien der Form gelesen: Knoten, wo eine Linie endet, sich verzweigt oder knickt, und an Lagern und Lasten – die Kräfte wählt dieselbe Optimierung wie bei der Ground Structure'],
-      ['Zug nur waagrecht und senkrecht', 'gibt es nur bei der Ground Structure: die Form kennt keine Richtung des Zugs'],
-      ['Live', 'nach jedem Schritt zeigt das Bild rechts die Form – «Anhalten» liest das Fachwerk aus ihr, so wie sie ist'],
-      ['Ergebnis', 'Zug rot, Druck blau und gestrichelt, die Form grau darunter'],
+      ['SIMP', t('die Scheibe in Quadrate der Netzweite geteilt, jedes mit einer Dichte zwischen 0 und 1 – Schritt um Schritt verteilt sich der Anteil Material zur steifsten Form')],
+      [t('Fachwerk'), t('aus den Mittellinien der Form gelesen: Knoten, wo eine Linie endet, sich verzweigt oder knickt, und an Lagern und Lasten – die Kräfte wählt dieselbe Optimierung wie bei der Ground Structure')],
+      [t('Zug nur waagrecht und senkrecht'), t('gibt es nur bei der Ground Structure: die Form kennt keine Richtung des Zugs')],
+      [t('Live'), t('nach jedem Schritt zeigt das Bild rechts die Form – «Anhalten» liest das Fachwerk aus ihr, so wie sie ist')],
+      [t('Ergebnis'), t('Zug rot, Druck blau und gestrichelt, die Form grau darunter')],
     ],
     formel: 'c = Fᵀ · U → min,  Σ ρ̃ · A_e = ρ̄ · A',
   },
@@ -82,7 +83,7 @@ const lastText = (f) => `F_h = ${zahlText(f.F_h, 1)} kN · F_v = ${zahlText(f.F_
 const punktText = (p) => `(${zahlText(p.x, 2)}, ${zahlText(p.y, 2)})`;
 
 /** «1 Stab», «36 Stäbe». */
-const staebeText = (n) => `${n} ${n === 1 ? 'Stab' : 'Stäbe'}`;
+const staebeText = (n) => t('{n} {n:Stab|Stäbe}', { n });
 
 /** Das Fachwerk, das gilt (fw_suche.js), wenn ein Stab trägt -- sonst null: was offen bleibt, sagen die Meldungen. */
 const mitStaeben = (g) => (g?.fachwerk?.staebe.length ? g.fachwerk : null);
@@ -108,14 +109,15 @@ function liste(a) {
   const z = eintragVon(a.fw.kennung);
   if (!z) return [];
   const zeile = (kennung, was, wert = '') => listenzeilen(a)({ kennung, was, wert });
-  const ecken = (u) => `${u.knoten.length} Ecken`;
+  const ecken = (u) => t('{n} Ecken', { n: u.knoten.length });
   return [
     meldungsliste(a),
     ...listengruppen(a, [
-      ['Scheiben', z.scheiben.map((s) => zeile(s.kennung, ecken(s)))],
-      ['Löcher', z.loecher.map((l) => zeile(l.kennung, ecken(l)))],
-      ['Lager', z.lager.map((l) => zeile(l.kennung, `an ${l.knoten}`, `hält ${haltText(l.halt)}`))],
-      ['Lasten', z.lasten.map((f) => zeile(f.kennung, `an ${f.knoten}`, lastText(f)))],
+      [t('Scheiben'), z.scheiben.map((s) => zeile(s.kennung, ecken(s)))],
+      [t('Löcher'), z.loecher.map((l) => zeile(l.kennung, ecken(l)))],
+      [t('Lager'), z.lager.map((l) => zeile(l.kennung, t('an {knoten}', { knoten: l.knoten }),
+        t('hält {wie}', { wie: haltText(l.halt) })))],
+      [t('Lasten'), z.lasten.map((f) => zeile(f.kennung, t('an {knoten}', { knoten: f.knoten }), lastText(f)))],
     ]),
   ];
 }
@@ -127,7 +129,7 @@ function liste(a) {
 function scheibeGruppe(modell) {
   const aendern = (veraenderer) => eintragAendern(modell.kennung, veraenderer);
   return panel({
-    schluessel: 'fachwerkmodell/Scheibe', titel: 'Scheibe', zusatz: 'x nach rechts, y nach oben, m', breit: true,
+    schluessel: 'fachwerkmodell/Scheibe', titel: t('Scheibe'), zusatz: t('x nach rechts, y nach oben, m'), breit: true,
   }, [
     bezeichnung(modell, aendern, erklaerung(HILFE.zeilen)),
     zeichenbereich(modell, liste),
@@ -141,7 +143,7 @@ function scheibeGruppe(modell) {
 
 /** Was der Kachel noch fehlt, je Stand des Fachwerks (fachwerkdaten.py, `uebersicht`). */
 const FEHLT = {
-  '': 'Modell unfertig', keines: 'noch nicht gesucht', veraltet: 'neu zu suchen', unlesbar: 'neu zu suchen',
+  '': t('Modell unfertig'), keines: t('noch nicht gesucht'), veraltet: t('neu zu suchen'), unlesbar: t('neu zu suchen'),
 };
 
 /**
@@ -155,21 +157,33 @@ const FEHLT = {
  */
 function standText(g) {
   const simp = nachSimp(g);
-  const [eine, mehrere] = simp ? ['Schritt', 'Schritten'] : ['Runde', 'Runden'];
-  if (simp && g.liest) return `Schritt ${g.runden}: angehalten – das Fachwerk wird aus der Form gelesen …`;
+  const nr = g.runden;
+  if (simp && g.liest) return t('Schritt {nr}: angehalten – das Fachwerk wird aus der Form gelesen …', { nr });
   if (simp && !g.fachwerk) {
-    return `Schritt ${g.runden}: ${g.elemente} Elemente, die Dichten ändern sich noch um bis zu `
-      + `${zahlText(g.aenderung, 2)} – fertig unter ${zahlText(g.genug, 2)}.`;
+    return t('Schritt {nr}: {elemente} Elemente, die Dichten ändern sich noch um bis zu '
+      + '{aenderung} – fertig unter {genug}.', {
+      nr, elemente: g.elemente, aenderung: zahlText(g.aenderung, 2), genug: zahlText(g.genug, 2),
+    });
   }
   const n = g.fachwerk.staebe.length;
-  const was = n ? `${staebeText(n)}, V = ${zahlText(g.fachwerk.V, 1)} kNm` : 'kein Stab trägt';
-  const runden = `${g.runden} ${g.runden === 1 ? eine : mehrere}`;
+  const was = n ? t('{n} {n:Stab|Stäbe}, V = {v} kNm', { n, v: zahlText(g.fachwerk.V, 1) })
+    : t('kein Stab trägt');
   if (g.laeuft && !simp) {
-    return `Runde ${g.runden}: ${g.im_modell} von ${g.moeglich} möglichen Stäben im Modell`
-      + `${g.dazu ? `, ${g.dazu} kommen dazu` : ''} – ${was}.`;
+    const werte = { nr, im_modell: g.im_modell, moeglich: g.moeglich, dazu: g.dazu, was };
+    return g.dazu
+      ? t('Runde {nr}: {im_modell} von {moeglich} möglichen Stäben im Modell, {dazu} kommen dazu – {was}.', werte)
+      : t('Runde {nr}: {im_modell} von {moeglich} möglichen Stäben im Modell – {was}.', werte);
   }
-  if (!g.fertig) return `Angehalten nach ${eine} ${g.runden}: ${was}.`;
-  return n ? `Gefunden nach ${runden}: ${was}.` : `Fertig nach ${runden}: kein Fachwerk trägt die Lasten.`;
+  if (!g.fertig) {
+    return simp ? t('Angehalten nach Schritt {nr}: {was}.', { nr, was })
+      : t('Angehalten nach Runde {nr}: {was}.', { nr, was });
+  }
+  if (n) {
+    return simp ? t('Gefunden nach {n} {n:Schritt|Schritten}: {was}.', { n: nr, was })
+      : t('Gefunden nach {n} {n:Runde|Runden}: {was}.', { n: nr, was });
+  }
+  return simp ? t('Fertig nach {n} {n:Schritt|Schritten}: kein Fachwerk trägt die Lasten.', { n: nr })
+    : t('Fertig nach {n} {n:Runde|Runden}: kein Fachwerk trägt die Lasten.', { n: nr });
 }
 
 /**
@@ -180,7 +194,7 @@ function standText(g) {
  */
 function suchzeilen(kennung, daten) {
   const s = sucheVon(kennung);
-  if (s?.fehler) return [el('p.hinweis.hinweis-warnung', { text: `Die Suche brach ab: ${s.fehler}` })];
+  if (s?.fehler) return [el('p.hinweis.hinweis-warnung', { text: t('Die Suche brach ab: {fehler}', { fehler: s.fehler }) })];
   const a = s?.antwort;
   if (s && !s.laeuft && a && !a.fachwerk && a.abdruck && a.abdruck === daten?.abdruck) {
     return meldungshinweise(a.meldungen);
@@ -189,8 +203,8 @@ function suchzeilen(kennung, daten) {
   if (g) return [el('p.fw-suchstand', { text: standText(g) }), ...meldungshinweise(g.meldungen)];
   if (s?.laeuft) {
     return [el('p.fw-suchstand', {
-      text: nachSimp(eintragVon(kennung)) ? 'Schritt 1: das Netz wird gelegt …'
-        : 'Runde 1: Raster und mögliche Stäbe werden gelegt …',
+      text: nachSimp(eintragVon(kennung)) ? t('Schritt 1: das Netz wird gelegt …')
+        : t('Runde 1: Raster und mögliche Stäbe werden gelegt …'),
     })];
   }
   return meldungshinweise(daten?.zum_fachwerk);
@@ -203,22 +217,22 @@ function suchleiste(modell, daten) {
   const anderes = sucheLaeuft() && !laeuft;
   const bereit = Boolean(daten?.bereit);
   const simp = nachSimp(modell);
-  const wie = simp ? 'Verteilt das Material Schritt um Schritt zur steifsten Form und liest aus ihr das Fachwerk'
-    : 'Sucht Runde um Runde, bis keine Stäbe mehr dazukommen';
+  const wie = simp ? t('Verteilt das Material Schritt um Schritt zur steifsten Form und liest aus ihr das Fachwerk')
+    : t('Sucht Runde um Runde, bis keine Stäbe mehr dazukommen');
   const titel = laeuft || bereit ? wie
-    : anderes ? 'Es sucht schon ein anderes Fachwerkmodell'
-      : 'Erst, wenn das Modell vollständig ist – was fehlt, steht unter der Zeichnung';
+    : anderes ? t('Es sucht schon ein anderes Fachwerkmodell')
+      : t('Erst, wenn das Modell vollständig ist – was fehlt, steht unter der Zeichnung');
   return el('div.fw-suchleiste', {}, [
     el('button.knopf.knopf-haupt', {
       type: 'button', class: laeuft ? 'ist-am-suchen' : '', title: titel,
       disabled: laeuft || anderes || !bereit,
       on: { click: () => suchen(modell.kennung) },
-    }, laeuft ? [el('span.laufbalken'), el('span', { text: 'sucht …' })]
-      : [el('span', { text: 'Fachwerk suchen' })]),
+    }, laeuft ? [el('span.laufbalken'), el('span', { text: t('sucht …') })]
+      : [el('span', { text: t('Fachwerk suchen') })]),
     laeuft ? el('button.knopf', {
-      type: 'button', text: s.anhalten ? 'hält an …' : 'Anhalten', disabled: s.anhalten,
-      title: simp ? 'Nach diesem Schritt anhalten – das Fachwerk wird aus der Form gelesen, wie sie ist'
-        : 'Nach dieser Runde anhalten – ihr Fachwerk wird übernommen',
+      type: 'button', text: s.anhalten ? t('hält an …') : t('Anhalten'), disabled: s.anhalten,
+      title: simp ? t('Nach diesem Schritt anhalten – das Fachwerk wird aus der Form gelesen, wie sie ist')
+        : t('Nach dieser Runde anhalten – ihr Fachwerk wird übernommen'),
       on: { click: anhalten },
     }) : null,
   ]);
@@ -236,21 +250,23 @@ function kapitel(modell) {
   const s = sucheVon(modell.kennung);
   const simp = nachSimp(modell);
   const stand = s?.antwort?.stand;
-  const laeuft = s?.laeuft ? `sucht, ${simp ? `Schritt ${stand?.schritt ?? 1}` : `Runde ${stand?.runde ?? 1}`}` : '';
+  const laeuft = !s?.laeuft ? ''
+    : simp ? t('sucht, Schritt {nr}', { nr: stand?.schritt ?? 1 }) : t('sucht, Runde {nr}', { nr: stand?.runde ?? 1 });
   const zug = katalog('fachwerkmodell', 'zug');
   const kacheln = [gruppenkapitel(vorgaben, 'Verfahren', {
     zeichen: 'fw-verfahren', hilfe: HILFE[modell.verfahren] ?? HILFE.ground_structure,
     werte: ['rasterweite', 'netzweite', 'volumen'],
     wort: laeuft || verfahrenText(modell.verfahren), fehlt: laeuft || !daten ? '' : FEHLT[daten.stand] ?? '',
-    vor: [wahlBlock('Verfahren', wahlSchalter({
+    vor: [wahlBlock(t('Verfahren'), wahlSchalter({
       werte: katalog('fachwerkmodell', 'verfahren'), gewaehlt: modell.verfahren,
-      titel: 'Wie das Fachwerk gesucht wird', setzen: (w) => aendern((m) => { m.verfahren = w; }),
+      titel: t('Wie das Fachwerk gesucht wird'), setzen: (w) => aendern((m) => { m.verfahren = w; }),
     }))],
     nach: [
       simp ? null : wahlBlock(zug.beschriftung, jaNein(Boolean(modell.zug_achsparallel),
         (wert) => aendern((m) => { m.zug_achsparallel = wert; }), zug.titel)),
       simp && modell.zug_achsparallel ? el('p.karte-hinweis', {
-        text: `«${zug.beschriftung}» gibt es nur bei der Ground Structure – die Form kennt keine Richtung des Zugs.`,
+        text: t('«{name}» gibt es nur bei der Ground Structure – die Form kennt keine Richtung des Zugs.',
+          { name: zug.beschriftung }),
       }) : null,
       el('div.fw-suche', {}, [suchleiste(modell, daten), ...suchzeilen(modell.kennung, daten)]),
     ],
@@ -261,7 +277,7 @@ function kapitel(modell) {
 
 export function fachwerkEditor(modell) {
   return [scheibeGruppe(modell),
-    kapitelPanel(modell, kapitel(modell), { schluessel: 'fachwerkmodell/Eingaben', titel: 'Eingaben' })];
+    kapitelPanel(modell, kapitel(modell), { schluessel: 'fachwerkmodell/Eingaben', titel: t('Eingaben') })];
 }
 
 /** Das offene Fenster eines Fachwerkmodells -- oder null. */
@@ -275,7 +291,7 @@ export function fachwerkFenster(modell, schluessel) {
 
 /** Ein frisches Modell, in Diagrammen und Zusammenfassung gleich. */
 function ohneScheibe() {
-  return karte(null, [leerzustand('Noch keine Scheibe.', 'Zeichnen im Fenster mit «Scheibe».')]);
+  return karte(null, [leerzustand(t('Noch keine Scheibe.'), t('Zeichnen im Fenster mit «Scheibe».'))]);
 }
 
 /**
@@ -292,7 +308,7 @@ export function fachwerkKarten(kennung) {
   const form = g?.form ?? null;
   const bild = scheibeBild(modell, fw, form);
   const ohneKraft = Boolean(fw) && bild.querySelectorAll('.fw-zahl').length < fw.staebe.length;
-  return [karte(fw ? 'Fachwerk' : form ? 'Form' : 'Scheibe', [
+  return [karte(fw ? t('Fachwerk') : form ? t('Form') : t('Scheibe'), [
     ...meldungshinweise(daten?.meldungen), ...suchzeilen(kennung, daten),
     el('div.gb-bildhuelle', {}, [bild]), fw || form ? fachwerkLegende(fw, form, ohneKraft) : null,
   ].filter(Boolean), { bild, klasse: 'ist-breit' })];
@@ -301,16 +317,16 @@ export function fachwerkKarten(kennung) {
 /** Die Stäbe des Fachwerks, nach der Grösse ihrer Kraft, wie der Kern sie ordnet. */
 function staebeKarte(fachwerk) {
   const k = fachwerk.knoten;
-  return karte(staebeText(fachwerk.staebe.length), [tabelle(['Stab', 'von [m]', 'bis [m]', 'l [m]', 'N [kN]', ''],
+  return karte(staebeText(fachwerk.staebe.length), [tabelle([t('Stab'), t('von [m]'), t('bis [m]'), 'l [m]', 'N [kN]', ''],
     fachwerk.staebe.map((s, i) => [String(i + 1), punktText(k[s.von]), punktText(k[s.bis]), zahlText(s.l, 2),
-      zahlText(s.N, 1), s.N > 0 ? 'Zug' : 'Druck']))]);
+      zahlText(s.N, 1), s.N > 0 ? t('Zug') : t('Druck')]))]);
 }
 
 /** Die Lager, wie sie eingegeben sind -- mit Fachwerk auch, was sie aufnehmen. */
 function lagerKarte(modell, fachwerk) {
   const kraft = new Map((fachwerk?.lagerkraefte || []).map((r) => [r.lager, r]));
-  const kopf = ['Lager', 'Ort [m]', 'hält', ...(fachwerk ? ['R_x [kN] →', 'R_y [kN] ↑'] : [])];
-  return karte('Lager', [tabelle(kopf, modell.lager.map((l) => {
+  const kopf = [t('Lager'), t('Ort [m]'), t('hält'), ...(fachwerk ? ['R_x [kN] →', 'R_y [kN] ↑'] : [])];
+  return karte(t('Lager'), [tabelle(kopf, modell.lager.map((l) => {
     const r = kraft.get(l.kennung);
     const zeile = [l.kennung, ortText(modell, l.knoten), haltText(l.halt)];
     return fachwerk ? [...zeile, r ? zahlText(r.R_x, 1) : '–', r ? zahlText(r.R_y, 1) : '–'] : zeile;
@@ -326,14 +342,14 @@ export function fachwerkZusammenfassung(kennung) {
   const modell = eintragVon(kennung);
   const daten = zeichendaten(kennung);
   if (!modell?.scheiben.length) return [ohneScheibe()];
-  if (!daten) return [karte(null, [leerzustand('Noch nicht gerechnet.')])];
+  if (!daten) return [karte(null, [leerzustand(t('Noch nicht gerechnet.'))])];
   const fw = mitStaeben(gezeigtesFachwerk(kennung, daten));
   const zeilen = [...meldungshinweise(daten.meldungen), ...suchzeilen(kennung, daten)];
   return [
-    zeilen.length ? karte('Fachwerk', zeilen) : null,
+    zeilen.length ? karte(t('Fachwerk'), zeilen) : null,
     fw ? staebeKarte(fw) : null,
     modell.lager.length ? lagerKarte(modell, fw) : null,
-    modell.lasten.length ? karte('Lasten', [tabelle(['Last', 'Ort [m]', 'F_h [kN] →', 'F_v [kN] ↓'],
+    modell.lasten.length ? karte(t('Lasten'), [tabelle([t('Last'), t('Ort [m]'), 'F_h [kN] →', 'F_v [kN] ↓'],
       modell.lasten.map((f) => [f.kennung, ortText(modell, f.knoten), zahlText(f.F_h, 1), zahlText(f.F_v, 1)]))])
       : null,
   ].filter(Boolean);

@@ -20,31 +20,32 @@ import {
 import { el, zahlfeld } from './dom.js';
 import { span } from './mathe.js';
 import { laengsschubFehltVon } from './qa_zeichnung.js';
+import { t } from './sprache.js';
 import { eintragAendern, feldangabe, katalog, stellung } from './zustand.js';
 
 /** Was hinter dem Fragezeichen steht. */
 const HILFE = {
   zeilen: [
-    ['m, k', 'aus dem Datenblatt des Blechs, aus Versuchen ermittelt – k darf negativ sein'],
-    ['L_s', 'gleichmässige Last: ein Viertel der Spannweite; zwei Einzellasten: ihr Abstand a vom Auflager'],
-    ['Feld', 'durchlaufend gilt das Endfeld als Einfeld mit 0.9 L, ein Innenfeld mit 0.8 L (5.4.3.5)'],
-    ['L/d_p', 'bis 26 muss die Durchbiegung nicht gerechnet werden (5.4.4.3)'],
+    ['m, k', t('aus dem Datenblatt des Blechs, aus Versuchen ermittelt – k darf negativ sein')],
+    ['L_s', t('gleichmässige Last: ein Viertel der Spannweite; zwei Einzellasten: ihr Abstand a vom Auflager')],
+    [t('Feld', {}, 'balken'), t('durchlaufend gilt das Endfeld als Einfeld mit 0.9 L, ein Innenfeld mit 0.8 L (5.4.3.5)')],
+    ['L/d_p', t('bis 26 muss die Durchbiegung nicht gerechnet werden (5.4.4.3)')],
   ],
   formel: 'V_L,Rd = b · d_p · (m · A_p / (b · L_s) + k) / γ_v',
 };
 
 /** Die Zahlen des Längsschubs: Feld, Beschriftung, Schritt der Pfeile, Titel. */
 const ZAHLEN = [
-  ['blech_m', ['Beiwert ', span('m')], 10, 'Beiwert m der m-k-Methode, aus dem Datenblatt des Blechs (28)'],
-  ['blech_k', ['Beiwert ', span('k')], 0.01,
-    'Beiwert k der m-k-Methode, aus dem Datenblatt des Blechs (28) – er darf negativ sein'],
-  ['blech_L', ['Spannweite ', span('L')], 0.1,
-    'Spannweite des Felds – für die Schublänge und die Schlankheit L/d_p'],
+  ['blech_m', [`${t('Beiwert')} `, span('m')], 10, t('Beiwert m der m-k-Methode, aus dem Datenblatt des Blechs (28)')],
+  ['blech_k', [`${t('Beiwert')} `, span('k')], 0.01,
+    t('Beiwert k der m-k-Methode, aus dem Datenblatt des Blechs (28) – er darf negativ sein')],
+  ['blech_L', [`${t('Spannweite')} `, span('L')], 0.1,
+    t('Spannweite des Felds – für die Schublänge und die Schlankheit L/d_p')],
 ];
 
 /** Mit zwei Einzellasten dazu ihr Abstand -- er ist dann die Schublänge. */
-const ABSTAND = ['blech_a', ['Abstand ', span('a')], 0.1,
-  'Abstand der beiden Einzellasten vom nächsten Auflager, höchstens L/2 – die Schublänge'];
+const ABSTAND = ['blech_a', [`${t('Abstand')} `, span('a')], 0.1,
+  t('Abstand der beiden Einzellasten vom nächsten Auflager, höchstens L/2 – die Schublänge')];
 
 /** Die gewählte Stellung eines Schalters aus dem Katalog: Beschriftung, was sie heisst. */
 function gewaehlt(liste, wert) {
@@ -78,16 +79,16 @@ function inhalt(analyse) {
   const mitAbstand = gewaehlt('blechlasten', analyse.blech_last).mit_abstand;
   return [
     ...schalter(analyse, {
-      beschriftung: 'Feld', liste: 'blechfelder', feldname: 'blech_feld',
-      titel: 'Wo das Feld der Decke liegt – danach die Spannweite für den Längsschub',
+      beschriftung: t('Feld', {}, 'balken'), liste: 'blechfelder', feldname: 'blech_feld',
+      titel: t('Wo das Feld der Decke liegt – danach die Spannweite für den Längsschub'),
     }),
     ...schalter(analyse, {
-      beschriftung: 'Last', liste: 'blechlasten', feldname: 'blech_last',
-      titel: 'Wie die Last auf dem Feld steht – danach die Schublänge',
+      beschriftung: t('Last'), liste: 'blechlasten', feldname: 'blech_last',
+      titel: t('Wie die Last auf dem Feld steht – danach die Schublänge'),
     }),
     ...ZAHLEN.map((z) => zahl(analyse, z)),
     mitAbstand ? zahl(analyse, ABSTAND) : null,
-    fehlt ? el('p.hinweis', { text: `${fehlt} – bis dahin wird der Längsschub nicht nachgewiesen.` }) : null,
+    fehlt ? el('p.hinweis', { text: t('{fehlt} – bis dahin wird der Längsschub nicht nachgewiesen.', { fehlt }) }) : null,
   ];
 }
 
@@ -102,7 +103,7 @@ function wie(wert) {
  */
 export const LAENGSSCHUB = {
   schluessel: 'laengsschub',
-  name: 'Längs­schub', titel: 'Längsschub nach SIA 264',
+  name: t('Längs­schub'), titel: t('Längsschub nach SIA 264'),
   hilfe: HILFE,
   inhalt,
   stand: (a) => {

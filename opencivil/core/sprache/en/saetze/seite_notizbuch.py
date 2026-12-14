@@ -1,0 +1,40 @@
+# Die Sätze aus web/js/notizbuch*.js, Sprache «en»
+# (opencivil/core/sprache/teile.py). Neue trägt werkzeug/sprache_eintragen.py ein.
+
+from typing import Dict
+
+SAETZE: Dict[str, str] = {
+    "Achtung": "Caution",
+    "Aufgabe": "Task",
+    "Beispiel": "[Beispiel:Sg]",
+    "Bild «{pfad}» gibt es nicht": "Image “{pfad}” does not exist",
+    "Das Notizbuch ist nicht ladbar: {meldung}": "The notebook cannot be loaded: {meldung}",
+    "Diese Seite gibt es im Notizbuch nicht.": "This page does not exist in the notebook.",
+    "Erledigt": "Done",
+    "Erzeugt aus dem Code": "Generated from the code",
+    "Erzeugt aus dem Code · Theorie von Hand": "Generated from the code · theory by hand",
+    "Erzeugt aus den Docstrings": "Generated from the docstrings",
+    "Erzeugt aus den Tafeln der Sprachen": "Generated from the language tables",
+    "Frage": "Question",
+    "Gefahr": "Danger",
+    "Im Notizbuch suchen": "Search the notebook",
+    "Info": "Info",
+    "Inhalt": "Contents",
+    "Inhalt des Notizbuchs": "Contents of the notebook",
+    "Nichts gefunden.": "Nothing found.",
+    "Notiz": "[Hinweis:Sg]",
+    "Notizbuch": "Notebook",
+    "Notizbuch schliessen": "Close the notebook",
+    "Seite «{name}» gibt es nicht": "Page “{name}” does not exist",
+    "Suchen: Name, Zeichen, Thema …": "Search: name, symbol, topic …",
+    "Tipp": "Tip",
+    "Zitat": "Quote",
+    "formel": "formula",
+    "lexikon": "lexicon",
+    "modul": "module",
+    "notiz": "[Hinweis:sg]",
+    "thema": "topic",
+    "verzeichnis": "index",
+    "«{ziel}» gibt es nicht": "“{ziel}” does not exist",
+    "Übersicht": "Overview",
+}

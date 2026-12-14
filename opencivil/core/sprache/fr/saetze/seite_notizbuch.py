@@ -1,0 +1,40 @@
+# Die Sätze aus web/js/notizbuch*.js, Sprache «fr»
+# (opencivil/core/sprache/teile.py). Neue trägt werkzeug/sprache_eintragen.py ein.
+
+from typing import Dict
+
+SAETZE: Dict[str, str] = {
+    "Achtung": "Attention",
+    "Aufgabe": "Tâche",
+    "Beispiel": "[Beispiel:Sg]",
+    "Bild «{pfad}» gibt es nicht": "L’image « {pfad} » n’existe pas",
+    "Das Notizbuch ist nicht ladbar: {meldung}": "Le carnet ne peut pas être chargé : {meldung}",
+    "Diese Seite gibt es im Notizbuch nicht.": "Cette page n’existe pas dans le carnet.",
+    "Erledigt": "Terminé",
+    "Erzeugt aus dem Code": "Généré à partir du code",
+    "Erzeugt aus dem Code · Theorie von Hand": "Généré à partir du code · théorie à la main",
+    "Erzeugt aus den Docstrings": "Généré à partir des docstrings",
+    "Erzeugt aus den Tafeln der Sprachen": "Généré à partir des tables des langues",
+    "Frage": "Question",
+    "Gefahr": "Danger",
+    "Im Notizbuch suchen": "Rechercher dans le carnet",
+    "Info": "Info",
+    "Inhalt": "Sommaire",
+    "Inhalt des Notizbuchs": "Sommaire du carnet",
+    "Nichts gefunden.": "Rien trouvé.",
+    "Notiz": "Note",
+    "Notizbuch": "Carnet",
+    "Notizbuch schliessen": "Fermer le carnet",
+    "Seite «{name}» gibt es nicht": "La page « {name} » n’existe pas",
+    "Suchen: Name, Zeichen, Thema …": "Rechercher : nom, symbole, thème …",
+    "Tipp": "Astuce",
+    "Zitat": "Citation",
+    "formel": "formule",
+    "lexikon": "lexique",
+    "modul": "module",
+    "notiz": "note",
+    "thema": "thème",
+    "verzeichnis": "index",
+    "«{ziel}» gibt es nicht": "« {ziel} » n’existe pas",
+    "Übersicht": "Aperçu",
+}

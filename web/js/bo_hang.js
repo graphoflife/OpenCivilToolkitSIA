@@ -28,18 +28,19 @@ import { el, svgEl } from './dom.js';
 import {
   BREITE, bogen, gruppe, legende, linie, mass, text, textzeile, wasserzeichen,
 } from './gb_skizze.js';
+import { t } from './sprache.js';
 import { katalog } from './zustand.js';
 
 /** Was das Fenster des Hangs erklärt. */
 export const HILFE_HANG = {
   zeilen: [
-    ['unendlich lang', 'ein Hang, der sich nach beiden Seiten ohne Ende gleich fortsetzt, mit einer Gleitfläche parallel zum Gelände – etwa eine lange, flache Rutschung; Lasten, Wände und Anker hat er keine'],
-    ['α', 'wie steil Gelände und Gleitfläche sind'],
-    ['t', 'wie tief die Gleitfläche liegt, lotrecht unter dem Gelände'],
-    ['Wasser', 'ohne, oder parallel zum Hang strömend, sein Spiegel t_w lotrecht unter dem Gelände; liegt er nicht über der Gleitfläche, zählt er nicht'],
-    ['Boden', 'drainiert mit φ\'_k und c\'_k oder undrainiert mit s_u,k, dazu γ über und γ_g unter dem Grundwasser – wie bei einer Schicht'],
-    ['Rechnung', 'die Kräfte zwischen den Lamellen heben sich auf: eine Lamelle genügt, und ein Verfahren braucht es nicht – F ist ihr Scherwiderstand R durch das, was sie treibt, T'],
-    ['Gezeichnetes', 'was im Schnitt gezeichnet ist, bleibt und rechnet wieder, sobald die Böschung «beliebig» ist'],
+    [t('unendlich lang'), t('ein Hang, der sich nach beiden Seiten ohne Ende gleich fortsetzt, mit einer Gleitfläche parallel zum Gelände – etwa eine lange, flache Rutschung; Lasten, Wände und Anker hat er keine')],
+    ['α', t('wie steil Gelände und Gleitfläche sind')],
+    ['t', t('wie tief die Gleitfläche liegt, lotrecht unter dem Gelände')],
+    [t('Wasser'), t('ohne, oder parallel zum Hang strömend, sein Spiegel t_w lotrecht unter dem Gelände; liegt er nicht über der Gleitfläche, zählt er nicht')],
+    [t('Boden'), t('drainiert mit φ\'_k und c\'_k oder undrainiert mit s_u,k, dazu γ über und γ_g unter dem Grundwasser – wie bei einer Schicht')],
+    [t('Rechnung'), t('die Kräfte zwischen den Lamellen heben sich auf: eine Lamelle genügt, und ein Verfahren braucht es nicht – F ist ihr Scherwiderstand R durch das, was sie treibt, T')],
+    [t('Gezeichnetes'), t('was im Schnitt gezeichnet ist, bleibt und rechnet wieder, sobald die Böschung «beliebig» ist')],
   ],
 };
 
@@ -85,9 +86,9 @@ export function hangBild(hang, kern) {
   const x0 = (BREITE - dx) / 2;
   const y0 = SKIZZE.rand;
   const x1 = x0 + dx;
-  const t = SKIZZE.tiefe;
+  const tpx = SKIZZE.tiefe; // t im Bild, in px
   const oben = (x) => y0 + (x - x0) * Math.tan(a);
-  const hoehe = Math.round(oben(x1) + t * 1.6 + SKIZZE.rand / 2);
+  const hoehe = Math.round(oben(x1) + tpx * 1.6 + SKIZZE.rand / 2);
   const svg = svgEl('svg', { viewBox: `0 0 ${BREITE} ${hoehe}`, class: 'gb-bild bo-bild' });
   const zug = (tief) => [[x0, oben(x0) + tief], [x1, oben(x1) + tief]];
   // Nach beiden Seiten setzt sich der Hang fort: kurz und zart über die Enden hinaus.
@@ -95,23 +96,23 @@ export function hangBild(hang, kern) {
     linie([[x1, oben(x1) + tief], [x1 + 34 * cx, oben(x1) + tief + 34 * cy]], 'gb-masshilfe')];
   const boden = svgEl('path', {
     d: `M${x0.toFixed(1)} ${oben(x0).toFixed(1)}L${x1.toFixed(1)} ${oben(x1).toFixed(1)}`
-      + `L${x1.toFixed(1)} ${(oben(x1) + t * 1.5).toFixed(1)}L${x0.toFixed(1)} ${(oben(x0) + t * 1.5).toFixed(1)}Z`,
+      + `L${x1.toFixed(1)} ${(oben(x1) + tpx * 1.5).toFixed(1)}L${x0.toFixed(1)} ${(oben(x0) + tpx * 1.5).toFixed(1)}Z`,
     class: 'bo-schicht ist-farbe-0',
   });
   const xm = x0 + dx / 2;
   const [xl, xr] = [xm - SKIZZE.lamelle / 2, xm + SKIZZE.lamelle / 2];
-  const lamelle = gruppe('', [linie([[xl, oben(xl)], [xl, oben(xl) + t]], 'bo-lamelle'),
-    linie([[xr, oben(xr)], [xr, oben(xr) + t]], 'bo-lamelle')]);
+  const lamelle = gruppe('', [linie([[xl, oben(xl)], [xl, oben(xl) + tpx]], 'bo-lamelle'),
+    linie([[xr, oben(xr)], [xr, oben(xr) + tpx]], 'bo-lamelle')]);
   const xt = xr + 26;
   const wasser = hang.grundwasser === 'hangparallel';
   const tw = wasser ? Math.min(hang.t_w / hang.t, SPIEGEL_UNTEN) * t : null;
   // Die Schrift von t steht mitten in der grösseren Lücke, die der Spiegel zwischen Gelände und Gleitfläche lässt.
-  const tiefe = wasser && tw > 0 && tw < t ? (tw > t / 2 ? tw / 2 : (tw + t) / 2) : t / 2;
-  const teile = [boden, ...fort(0), ...fort(t),
+  const tiefe = wasser && tw > 0 && tw < tpx ? (tw > tpx / 2 ? tw / 2 : (tw + tpx) / 2) : tpx / 2;
+  const teile = [boden, ...fort(0), ...fort(tpx),
     linie(zug(0), 'gb-gelaende'),
-    gruppe(`bo-kreis ${urteil(kern)}`, [linie(zug(t), 'bo-gleitflaeche')]),
+    gruppe(`bo-kreis ${urteil(kern)}`, [linie(zug(tpx), 'bo-gleitflaeche')]),
     lamelle,
-    mass([xt, oben(xt)], [xt, oben(xt) + t], [`t = ${zahlText(hang.t, 2)} m`], { drehung: -grad, bei: tiefe / t }),
+    mass([xt, oben(xt)], [xt, oben(xt) + tpx], [`t = ${zahlText(hang.t, 2)} m`], { drehung: -grad, bei: tiefe / tpx }),
     linie([[x0, y0], [x0 + 96, y0]], 'gb-masshilfe'),
     bogen([x0, y0], 64, 0, a),
     text(x0 + 70, y0 - 8, [`α = ${zahlText(hang.alpha, 1)}°`], { klasse: 'gb-masstext' }),
@@ -137,7 +138,7 @@ export function hangBild(hang, kern) {
  * er noch nicht rechnet.
  */
 export function hangText(kern) {
-  return kern ? kern.text : 'Noch kein Ergebnis: der Hang rechnet, sobald nichts mehr fehlt.';
+  return kern ? kern.text : t('Noch kein Ergebnis: der Hang rechnet, sobald nichts mehr fehlt.');
 }
 
 /** Was die Linien der Skizze heissen und der Boden des Hangs, dazu der Satz des Kerns. */
@@ -152,10 +153,10 @@ function hangLegende(hang, kern) {
   return el('div', {}, [
     el('div.dk-legende', {}, [
       probe(svgEl('rect', { x: 1, y: 2, width: 24, height: 10, class: 'bo-schicht ist-farbe-0' }),
-        `Boden: ${bodenText(hang, 'hang')}`),
-      probe(gleit, 'Gleitfläche, parallel zum Gelände'),
+        t('Boden: {boden}', { boden: bodenText(hang, 'hang') })),
+      probe(gleit, t('Gleitfläche, parallel zum Gelände')),
       hang.grundwasser === 'hangparallel'
-        ? probe(svgEl('path', { d: 'M1 7h24', class: 'gb-wasser' }), 'Grundwasserspiegel, hangparallel strömend')
+        ? probe(svgEl('path', { d: 'M1 7h24', class: 'gb-wasser' }), t('Grundwasserspiegel, hangparallel strömend'))
         : null,
     ].filter(Boolean)),
     legende([textzeile(hangText(kern))]),
@@ -176,9 +177,9 @@ export function hangBereich(b, kern, aendern) {
     legende([textzeile(hangText(kern?.hang))]),
     ...meldungshinweise(kern?.meldungen),
     el('div.bo-hangfelder', {}, [
-      wahlBlock('Wasser', wahlSchalter({
+      wahlBlock(t('Wasser'), wahlSchalter({
         werte: katalog('boeschung', 'hangwasser'), gewaehlt: h.grundwasser,
-        titel: 'Ob Wasser im Hang strömt – und wenn, parallel zu ihm', setzen: setzen('grundwasser'),
+        titel: t('Ob Wasser im Hang strömt – und wenn, parallel zu ihm'), setzen: setzen('grundwasser'),
       })),
       zahlzeile('hang', 'alpha', 1, wert, setzen),
       zahlzeile('hang', 't', 0.5, wert, setzen),
@@ -191,7 +192,7 @@ export function hangBereich(b, kern, aendern) {
 /** Die Karte des Hangs im Reiter «Diagramme»: was der Kern meldet, die Skizze, darunter ihre Legende. */
 export function hangKarte(b, kern) {
   const bild = hangBild(b.hang, kern?.hang);
-  return karte('Hang', [
+  return karte(t('Hang'), [
     ...meldungshinweise(kern?.meldungen), el('div.gb-bildhuelle', {}, [bild]), hangLegende(b.hang, kern?.hang),
   ], { bild, klasse: 'ist-breit' });
 }

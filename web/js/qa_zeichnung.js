@@ -68,6 +68,7 @@ import {
   aussenVon, fangVon, umrissVon,
 } from './qa_umriss.js';
 import { VORLAGEN, vorlagenInhalt, vorlagenText } from './qa_vorlagen.js';
+import { t } from './sprache.js';
 import {
   ausVorlage, eintragVon, gueltigesMaterial, katalog, mitteAendern, zustand,
 } from './zustand.js';
@@ -104,26 +105,26 @@ const GEZEICHNET = ARTEN.filter((art) => !UMRISSE.includes(art));
  * Punkt ein, mit ihrem eigenen Befehl.
  */
 const WERKZEUGE = [
-  { name: 'polygon', text: 'Querschnitt zeichnen', zeichen: 'cad-querschnitt', taste: 'p', form: 'polygon',
-    titel: 'Querschnitt zeichnen: Ecke um Ecke eine Fläche aus Beton, Baustahl oder Holz – '
-      + 'ohne Material eine Aussparung',
+  { name: 'polygon', text: t('Querschnitt zeichnen'), zeichen: 'cad-querschnitt', taste: 'p', form: 'polygon',
+    titel: t('Querschnitt zeichnen: Ecke um Ecke eine Fläche aus Beton, Baustahl oder Holz – '
+      + 'ohne Material eine Aussparung'),
     art: FLAECHE },
-  { name: 'bewehrung', text: 'Bewehrung', zeichen: 'cad-bewehrung', taste: 'b',
+  { name: 'bewehrung', text: t('Bewehrung'), zeichen: 'cad-bewehrung', taste: 'b',
     form: (a) => (punktweise(a) ? 'knoten' : 'linie'),
-    titel: 'Bewehrung: eine Linie mit Stäben oder einzelne Stäbe',
+    titel: t('Bewehrung: eine Linie mit Stäben oder einzelne Stäbe'),
     art: (a) => (punktweise(a) ? STAB : STABLINIE), kopf: formWahl },
   VORLAGEN.stahlprofil,
   VORLAGEN.blechdecke,
   SPANNSTAHL,
-  { name: 'schubwand', text: 'Schubwand', zeichen: 'cad-schubwand', taste: 'w', form: 'linie',
-    titel: 'Schubwand: eine Wand mit Bügeln, für Querkraft und Torsion', art: SCHUBWAND },
+  { name: 'schubwand', text: t('Schubwand'), zeichen: 'cad-schubwand', taste: 'w', form: 'linie',
+    titel: t('Schubwand: eine Wand mit Bügeln, für Querkraft und Torsion'), art: SCHUBWAND },
   SCHNITTWERKZEUG,
-  { name: 'hilfspunkt', text: 'Hilfspunkt', zeichen: 'cad-hilfspunkt', taste: 'k', form: 'knoten',
-    titel: 'Hilfspunkt: ein Knoten ohne Element, zum Fangen',
-    kopf: () => hinweis('Ein Knoten ohne Element: daran fängt der Zeiger.') },
-  { name: 'hilfslinie', text: 'Hilfslinie', zeichen: 'cad-hilfslinie', taste: 'h', form: 'linie',
-    titel: 'Hilfslinie: rechnet nicht mit – geschlossen wird sie zur Fläche', art: HILFSLINIE,
-    kopf: () => hinweis('Rechnet nicht mit. Gewählt und geschlossen, werden Hilfslinien zu einer Fläche.') },
+  { name: 'hilfspunkt', text: t('Hilfspunkt'), zeichen: 'cad-hilfspunkt', taste: 'k', form: 'knoten',
+    titel: t('Hilfspunkt: ein Knoten ohne Element, zum Fangen'),
+    kopf: () => hinweis(t('Ein Knoten ohne Element: daran fängt der Zeiger.')) },
+  { name: 'hilfslinie', text: t('Hilfslinie'), zeichen: 'cad-hilfslinie', taste: 'h', form: 'linie',
+    titel: t('Hilfslinie: rechnet nicht mit – geschlossen wird sie zur Fläche'), art: HILFSLINIE,
+    kopf: () => hinweis(t('Rechnet nicht mit. Gewählt und geschlossen, werden Hilfslinien zu einer Fläche.')) },
   VORLAGEN.vorlage,
 ];
 
@@ -186,7 +187,7 @@ export function werkstoffeVon(kennung) {
   const materialien = materialienVon(kennung);
   return {
     materialien,
-    wartet: (materialien === null && kernfehler(fensterVon(kennung))) || 'Der Kern liest die Zeichnung …',
+    wartet: (materialien === null && kernfehler(fensterVon(kennung))) || t('Der Kern liest die Zeichnung …'),
   };
 }
 
@@ -200,7 +201,7 @@ function bauweisenangabe(kennung, schluessel, wartend = false) {
   const a = fensterVon(kennung);
   const antwort = frischeAntwort(a) || a.adapter.kern.antwort;
   if (antwort) return antwort[schluessel] || '';
-  return wartend ? kernfehler(a) || 'Der Kern liest die Zeichnung …' : '';
+  return wartend ? kernfehler(a) || t('Der Kern liest die Zeichnung …') : '';
 }
 
 /**
@@ -450,7 +451,7 @@ function zeichnen(a, g) {
     }),
     ...UMRISSE.flatMap((art) => (z[art.liste] || []).map((e) => {
       const teile = umrissVon(a, art, e);
-      return teile && { kennung: e.kennung, d: teile.map((t) => pfad(a.v, t)).join(' '), ...art.flaeche };
+      return teile && { kennung: e.kennung, d: teile.map((teil) => pfad(a.v, teil)).join(' '), ...art.flaeche };
     })),
   ].filter(Boolean).sort((p, q) => (tiefe.get(p.kennung) ?? 0) - (tiefe.get(q.kennung) ?? 0));
   for (const { kennung, klasse, ...pfadwerte } of flaechen) {
@@ -517,12 +518,12 @@ function masseZeichnen(a, z, ort) {
     );
   }
   if (hu - ho > 30) {
-    const t = text(links - 4, (hu + ho) / 2, zahlText(z1 - z0), 'cad-masstext');
-    t.setAttribute('transform', `rotate(-90 ${(links - 4).toFixed(1)} ${((hu + ho) / 2).toFixed(1)})`);
+    const hoehenmass = text(links - 4, (hu + ho) / 2, zahlText(z1 - z0), 'cad-masstext');
+    hoehenmass.setAttribute('transform', `rotate(-90 ${(links - 4).toFixed(1)} ${((hu + ho) / 2).toFixed(1)})`);
     g.append(svgEl('path', {
       d: `M${links} ${ho} V${hu} M${links - 5} ${ho} H${links + 5} M${links - 5} ${hu} H${links + 5}`,
       class: 'cad-mass',
-    }), t);
+    }), hoehenmass);
   }
   return g;
 }
@@ -552,12 +553,12 @@ function formWahl(a) {
   const v = a.qa.vorgaben;
   return wahlSchalter({
     werte: [
-      { wert: 'linie', beschriftung: 'Linie', zeichen: 'cad-linienbewehrung',
-        titel: 'Linienbewehrung: Stäbe auf einer Linie, nach Anzahl, Teilung oder verschmiert' },
-      { wert: 'punkt', beschriftung: 'Punkt', zeichen: 'cad-punktbewehrung',
-        titel: 'Punktbewehrung: ein Stab je Klick' },
+      { wert: 'linie', beschriftung: t('Linie'), zeichen: 'cad-linienbewehrung',
+        titel: t('Linienbewehrung: Stäbe auf einer Linie, nach Anzahl, Teilung oder verschmiert') },
+      { wert: 'punkt', beschriftung: t('Punkt'), zeichen: 'cad-punktbewehrung',
+        titel: t('Punktbewehrung: ein Stab je Klick') },
     ],
-    gewaehlt: v.bewehrung, titel: 'Wie die Bewehrung gezeichnet wird', klasse: '.cad-wahl',
+    gewaehlt: v.bewehrung, titel: t('Wie die Bewehrung gezeichnet wird'), klasse: '.cad-wahl',
     setzen: (w) => { v.bewehrung = w; a.werkzeugStarten('bewehrung'); },
   });
 }

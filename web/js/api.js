@@ -24,7 +24,7 @@
  */
 
 import { kernStarten, KernFehler } from './kern.js';
-import { SPRACHE } from './sprache.js';
+import { SPRACHE, t } from './sprache.js';
 
 /** Das Projektverzeichnis, von dieser Datei aus gesehen (web/js/ -> ../../). */
 const WURZEL = new URL('../../', import.meta.url);
@@ -42,7 +42,7 @@ let bereitstellung = null;
  * mit der Oberfläche; was vorher gemeldet wurde, bekommt sie nachgereicht.
  * Der erste Stand ist der, mit dem die Seite den Ladeschirm zeigt.
  */
-let stand = 'Rechenkern wird gesucht …';
+let stand = t('Rechenkern wird gesucht …');
 let anzeige = () => {};
 
 function fortschritt(text) {
@@ -63,7 +63,7 @@ async function ueberHttp(name, rumpf = {}, sprache = 'de') {
       body: JSON.stringify(rumpf),
     });
   } catch (ursache) {
-    throw new KernFehler('Rechenkern nicht erreichbar.', String(ursache));
+    throw new KernFehler(t('Rechenkern nicht erreichbar.'), String(ursache));
   }
 
   const text = await antwort.text();
@@ -72,10 +72,10 @@ async function ueberHttp(name, rumpf = {}, sprache = 'de') {
     daten = text ? JSON.parse(text) : {};
   } catch {
     throw new KernFehler(
-      `Unlesbare Antwort (${antwort.status})`, text.slice(0, 500));
+      t('Unlesbare Antwort ({status})', { status: antwort.status }), text.slice(0, 500));
   }
   if (!antwort.ok) {
-    throw new KernFehler(daten.fehler || `Fehler ${antwort.status}`, daten.spur, daten);
+    throw new KernFehler(daten.fehler || t('Fehler {status}', { status: antwort.status }), daten.spur, daten);
   }
   return daten;
 }
@@ -125,14 +125,14 @@ export function kernBereitstellen(zeigen) {
 }
 
 async function bereitstellen() {
-  fortschritt('Rechenkern wird gesucht …');
+  fortschritt(t('Rechenkern wird gesucht …'));
 
   const da = await serverDa();
   performance.mark('Server gesucht');
   if (da) {
     kern = { ruf: ueberHttp, art: 'server' };
     fortschritt('');
-    return { art: 'server', beschriftung: 'Kern: lokaler Server' };
+    return { art: 'server', beschriftung: t('Kern: lokaler Server') };
   }
 
   const imBrowser = await kernStarten(fortschritt);
@@ -143,13 +143,13 @@ async function bereitstellen() {
   }
   return {
     art: 'pyodide',
-    beschriftung: `Kern: Python ${imBrowser.fassung} im Browser`,
+    beschriftung: t('Kern: Python {fassung} im Browser', { fassung: imBrowser.fassung }),
   };
 }
 
 function ruf(name, rumpf) {
   if (kern === null) {
-    throw new KernFehler('Rechenkern noch nicht bereit.');
+    throw new KernFehler(t('Rechenkern noch nicht bereit.'));
   }
   // Beide Wege antworten mit einem Versprechen: der Server über das Netz,
   // Pyodide aus seinem eigenen Faden -- in der Sprache der Seite.

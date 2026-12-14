@@ -25,6 +25,7 @@ import {
 } from './cad_eingabe.js';
 import { EBENEN, ebeneSetzen } from './cad_raum.js';
 import { el, zahlfeld } from './dom.js';
+import { t } from './sprache.js';
 
 /** Die Seitenleiste: oben ihr Titel, darunter, was gerade gilt -- es rollt, wenn es länger ist. */
 export function paletteBauen() {
@@ -92,13 +93,13 @@ function ebenenzeilen(a) {
   const { achse, lage } = a.v.ebene;
   const name = a.adapter.achsen[achse];
   return [
-    schalterzeile('Ebene', wahlSchalter({
+    schalterzeile(t('Ebene'), wahlSchalter({
       werte: EBENEN.map((x) => ({ wert: x.achse, beschriftung: x.kurz, titel: x.name })),
-      gewaehlt: achse, titel: 'Wo ein Klick ins Leere hinzeigt – E legt sie durch den gefangenen Punkt',
+      gewaehlt: achse, titel: t('Wo ein Klick ins Leere hinzeigt – E legt sie durch den gefangenen Punkt'),
       setzen: (w) => { ebeneSetzen(a, w); a.neuZeichnen(); }, klasse: '.cad-wahl',
     })),
-    cadZeile(`bei ${name}`, zahlfeld({
-      wert: lage, schritt: a.raster, titel: `Die Lage der Arbeitsebene auf der Achse ${name}`,
+    cadZeile(t('bei {achse}', { achse: name }), zahlfeld({
+      wert: lage, schritt: a.raster, titel: t('Die Lage der Arbeitsebene auf der Achse {achse}', { achse: name }),
       beiAenderung: (w) => { ebeneSetzen(a, achse, w); a.neuZeichnen(); },
     }), a.einstellung.einheit),
   ];
@@ -150,40 +151,40 @@ function punkteingabe(a) {
       ? el('div.cad-bindung-zeile', {}, [
         el('span.cad-bindungsmarke', { text: pe.bindung.text }),
         el('button.weg', {
-          type: 'button', text: '×', title: 'Bindung lösen (Esc)',
+          type: 'button', text: '×', title: t('Bindung lösen (Esc)'),
           on: { click: () => { pe.bindung = null; a.neuZeichnen(); } },
         }),
       ])
       : el('span.schalter.cad-modus', {}, [
-        modus('rel', 'Δ', 'Relativ zum Bezugspunkt'),
-        modus('abs', 'abs', 'Absolut'),
-        modus('polar', 'L∠', 'Länge und Winkel ab dem Bezugspunkt'),
+        modus('rel', 'Δ', t('Relativ zum Bezugspunkt')),
+        modus('abs', t('abs'), t('Absolut')),
+        modus('polar', 'L∠', t('Länge und Winkel ab dem Bezugspunkt')),
       ]),
     el('div.cad-felder', {}, [
       ...feldnamen(a).flatMap((name, i) => (name
         ? [eingabefeld(a, i, name), el('span.einheit', { text: einheiten[i] })] : [])),
       el('button.knopf.knopf-klein', {
-        type: 'button', text: '↵', title: 'Punkt setzen (Enter)',
+        type: 'button', text: '↵', title: t('Punkt setzen (Enter)'),
         on: { click: () => a.getipptLiefern() },
       }),
     ]),
     el('div.cad-hilfen', {}, [
       // Was der Befehl selbst an Tasten hat -- beim Verschieben D.
-      ...(a.befehl?.tasten || []).map((t) => hilfsknopf(
-        a, t.zeichen, t.titel, () => t.tun(a, a.befehl), t.an?.(a.befehl))),
-      hilfsknopf(a, 'R', 'Bezugspunkt auf den gefangenen Punkt (R)', () => eingabeTaste(a, fake('r'))),
+      ...(a.befehl?.tasten || []).map((x) => hilfsknopf(
+        a, x.zeichen, x.titel, () => x.tun(a, a.befehl), x.an?.(a.befehl))),
+      hilfsknopf(a, 'R', t('Bezugspunkt auf den gefangenen Punkt (R)'), () => eingabeTaste(a, fake('r'))),
       ...a.adapter.achsen.map((x, i) => hilfsknopf(
-        a, x.toUpperCase(), `Entlang ${x} (${x.toUpperCase()})`, () => eingabeTaste(a, fake(x)),
-        pe.bindung?.art === 'achse' && pe.bindung.achse === i)),
-      hilfsknopf(a, '∥', 'Parallel zu einer Linie (P)', () => eingabeTaste(a, fake('p')),
+        a, x.toUpperCase(), t('Entlang {achse} ({taste})', { achse: x, taste: x.toUpperCase() }),
+        () => eingabeTaste(a, fake(x)), pe.bindung?.art === 'achse' && pe.bindung.achse === i)),
+      hilfsknopf(a, '∥', t('Parallel zu einer Linie (P)'), () => eingabeTaste(a, fake('p')),
         pe.warten === 'parallel' || pe.bindung?.art === 'parallel'),
-      hilfsknopf(a, '⊥', 'Senkrecht zu einer Linie (S)', () => eingabeTaste(a, fake('s')),
+      hilfsknopf(a, '⊥', t('Senkrecht zu einer Linie (S)'), () => eingabeTaste(a, fake('s')),
         pe.warten === 'senkrecht' || pe.bindung?.art === 'senkrecht'),
-      hilfsknopf(a, 'M', 'Mitte zweier Punkte (M)', () => eingabeTaste(a, fake('m')),
+      hilfsknopf(a, 'M', t('Mitte zweier Punkte (M)'), () => eingabeTaste(a, fake('m')),
         pe.warten?.art === 'mitte'),
     ]),
     a.befehl?.kopie ? el('label.cad-zeile', {}, [
-      el('span', { text: 'Anzahl' }),
+      el('span', { text: t('Anzahl') }),
       el('input', {
         type: 'number', min: 1, step: 1, value: a.befehl.anzahl,
         on: { input: (e) => { a.befehl.anzahl = Number(e.target.value) || 1; a.obenBald(); } },
@@ -205,13 +206,13 @@ export function paletteZeichnen(a) {
     const schluessel = JSON.stringify([
       'befehl', a.befehl.name, pe.modus, pe.runde, pe.bindung?.text, pe.warten?.art || pe.warten,
       a.befehl.kopie ? a.befehl.anzahl : null, neuTeil?.schluessel ?? null,
-      (a.befehl.tasten || []).map((t) => !!t.an?.(a.befehl)), ebenenschluessel(a),
+      (a.befehl.tasten || []).map((x) => !!x.an?.(a.befehl)), ebenenschluessel(a),
     ]);
     pal.setzen(hilfstext(a) || a.befehl.frage(a), () => [
       ...punkteingabe(a),
       ...ebenenzeilen(a),
       neuTeil?.inhalt.length
-        ? el('div.cad-neu', {}, [el('div.cad-neu-titel', { text: 'Neu' }), ...neuTeil.inhalt]) : null,
+        ? el('div.cad-neu', {}, [el('div.cad-neu-titel', { text: t('Neu') }), ...neuTeil.inhalt]) : null,
     ], schluessel);
     return;
   }
@@ -221,7 +222,7 @@ export function paletteZeichnen(a) {
       JSON.stringify(['auswahl', a.version, [...a.auswahl], teil.schluessel ?? null]));
     return;
   }
-  pal.setzen('Zeiger', () => ruhe(a), JSON.stringify(['ruhe', a.raster, a.fang, ebenenschluessel(a)]));
+  pal.setzen(t('Zeiger'), () => ruhe(a), JSON.stringify(['ruhe', a.raster, a.fang, ebenenschluessel(a)]));
   a.teile.lage = pal.koerper.querySelector('.cad-lage');
   lageZeichnen(a);
 }
@@ -237,14 +238,14 @@ function ruhe(a) {
   const raster = wahlSchalter({
     werte: a.einstellung.raster.stufen.map((r) => ({ wert: r, beschriftung: String(r) })),
     gewaehlt: a.raster, setzen: (w) => { a.raster = w; a.neuZeichnen(); },
-    titel: `Raster in ${a.einstellung.einheit}: daran fängt der Zeiger`, klasse: '.cad-wahl.cad-rasterwahl',
+    titel: t('Raster in {einheit}: daran fängt der Zeiger', { einheit: a.einstellung.einheit }), klasse: '.cad-wahl.cad-rasterwahl',
   });
   const fang = hakenSchalter(a.fang, (w) => { a.fang = w; a.neuZeichnen(); },
-    'Fang an Knoten, Linien und Raster (Alt hält ihn an)');
+    t('Fang an Knoten, Linien und Raster (Alt hält ihn an)'));
   return [
     el('span.cad-lage'),
     el('div.cad-ruhe', {}, [
-      el('span', { text: `Raster in ${a.einstellung.einheit}` }), el('span.cad-fang', {}, ['Fang', fang]),
+      el('span', { text: t('Raster in {einheit}', { einheit: a.einstellung.einheit }) }), el('span.cad-fang', {}, [t('Fang'), fang]),
     ]),
     raster,
     ...ebenenzeilen(a),

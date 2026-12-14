@@ -43,6 +43,7 @@ import {
 import { mitTitel } from './cad_app.js';
 import { abstand, einheit, flaecheVon, innen, minus } from './cad_modell.js';
 import { el, svgEl, wegDurch } from './dom.js';
+import { t } from './sprache.js';
 
 /** So klein wird eine Stütze im Bild höchstens, in px -- sonst verschwände sie beim Herauszoomen. */
 const STUETZE_MINDESTENS = 7;
@@ -71,8 +72,8 @@ export function legende(daten) {
   ]);
   const traegtNicht = daten?.gerechnet && (daten.anteile || []).some((f) => f.anteil == null);
   return el('div.dk-legende', {}, [
-    eintrag(100, 'ganz in Richtung 1'), eintrag(50, 'je zur Hälfte'), eintrag(0, 'ganz in Richtung 2'),
-    traegtNicht ? eintrag(null, 'trägt nicht – es fehlt ein Lager') : null,
+    eintrag(100, t('ganz in Richtung 1')), eintrag(50, t('je zur Hälfte')), eintrag(0, t('ganz in Richtung 2')),
+    traegtNicht ? eintrag(null, t('trägt nicht – es fehlt ein Lager')) : null,
   ].filter(Boolean));
 }
 
@@ -82,9 +83,9 @@ export function anteilText(anteil) {
 }
 
 function text(p, inhalt, klasse) {
-  const t = svgEl('text', { x: p[0].toFixed(1), y: p[1].toFixed(1), class: klasse });
-  t.textContent = inhalt;
-  return t;
+  const marke = svgEl('text', { x: p[0].toFixed(1), y: p[1].toFixed(1), class: klasse });
+  marke.textContent = inhalt;
+  return marke;
 }
 
 /** Der Schwerpunkt eines Vielecks -- ohne Fläche der Mittelwert seiner Ecken. */
@@ -140,14 +141,14 @@ function beschriftungsort(punkte) {
 function schraffur(p, q) {
   const lang = abstand(p, q);
   if (lang < 1) return '';
-  const t = einheit(minus(q, p));
-  const n = [-t[1], t[0]];
+  const richtung = einheit(minus(q, p));
+  const n = [-richtung[1], richtung[0]];
   const teile = [];
   for (let s = SCHRAFFUR / 2; s < lang; s += SCHRAFFUR) {
-    const m = [p[0] + t[0] * s, p[1] + t[1] * s];
+    const m = [p[0] + richtung[0] * s, p[1] + richtung[1] * s];
     for (const seite of [1, -1]) {
       const a = [m[0] + n[0] * 2.5 * seite, m[1] + n[1] * 2.5 * seite];
-      const b = [a[0] + (n[0] * 5 - t[0] * 4) * seite, a[1] + (n[1] * 5 - t[1] * 4) * seite];
+      const b = [a[0] + (n[0] * 5 - richtung[0] * 4) * seite, a[1] + (n[1] * 5 - richtung[1] * 4) * seite];
       teile.push(wegDurch([a, b]));
     }
   }
@@ -158,6 +159,17 @@ function schraffur(p, q) {
 function lagerKlasse(l) {
   if (l.vertikal) return 'dk-lager';
   return l.eingespannt ? 'dk-lager ist-symmetrie' : 'dk-lager ist-frei';
+}
+
+/** Was ein Linienlager hält, als Titel beim Darüberfahren. */
+function lagerTitel(l) {
+  const name = { name: l.kennung };
+  if (l.vertikal) {
+    return l.eingespannt ? t('Linienlager {name}: vertikal gehalten, eingespannt', name)
+      : t('Linienlager {name}: vertikal gehalten, frei drehbar', name);
+  }
+  return l.eingespannt ? t('Linienlager {name}: vertikal frei, eingespannt', name)
+    : t('Linienlager {name}: vertikal frei, frei drehbar', name);
 }
 
 /**
@@ -176,8 +188,8 @@ function unterlage(v, daten, was) {
   } else if (was === 'aufteilung') {
     for (const f of daten.anteile || []) {
       g.append(mitTitel(svgEl('path', { d: pfad(v, f.ecken), class: 'dk-anteil', style: anteilFarbe(f.anteil) }),
-        [f.anteil == null ? 'Hier trägt keine Richtung – es fehlt ein Lager oder ein Träger.'
-          : `Richtung 1 / 2: ${anteilText(f.anteil)}`]));
+        [f.anteil == null ? t('Hier trägt keine Richtung – es fehlt ein Lager oder ein Träger.')
+          : t('Richtung 1 / 2: {anteil}', { anteil: anteilText(f.anteil) })]));
     }
   } else if (was === 'streifen') {
     for (const s of daten.grenzen || []) {
@@ -185,7 +197,7 @@ function unterlage(v, daten, was) {
     }
     for (const b of daten.stuetzenbereiche || []) {
       g.append(mitTitel(svgEl('path', { d: pfad(v, b.ecken), class: 'dk-stuetzenbereich' }),
-        [`Stützenbereich ${b.name}`]));
+        [t('Stützenbereich {name}', { name: b.name })]));
     }
   }
   return g;
@@ -212,7 +224,7 @@ function lasten(v, decke, lastfall, { orte, klasse, texte, namen }) {
     if (!punkte || punkte.length < 3) continue;
     const wert = `q = ${zahlText(q.wert, 2)} kN/m²`;
     g.append(mitTitel(svgEl('path', { d: pfad(v, punkte), class: 'dk-flaechenlast ist-platte' }),
-      [`Auf der ganzen Platte ${p.kennung}: ${wert}`]));
+      [t('Auf der ganzen Platte {name}: {wert}', { name: p.kennung, wert })]));
     // Eine Zeile über dem Namen der Platte -- darunter steht der einer Zone.
     const [x, y] = nachBild(v, beschriftungsort(punkte));
     namen.append(text([x, y - 14], wert, 'dk-name ist-last'));
@@ -221,7 +233,7 @@ function lasten(v, decke, lastfall, { orte, klasse, texte, namen }) {
     const punkte = orte(f.knoten);
     if (!punkte || punkte.length < 3) continue;
     g.append(mitTitel(svgEl('path', { d: pfad(v, punkte), class: klasse('dk-flaechenlast', f.kennung) }),
-      [`Flächenlast ${f.kennung}: q = ${zahlText(f.wert, 2)} kN/m²`, ...texte(f.kennung)]));
+      [t('Flächenlast {name}: q = {q} kN/m²', { name: f.kennung, q: zahlText(f.wert, 2) }), ...texte(f.kennung)]));
     // Innen an ihrem oberen Rand: in ihrer Mitte stünde der Wert oft auf dem Namen der Platte.
     const oben = Math.min(...punkte.map((x) => nachBild(v, x)[1]));
     namen.append(text([nachBild(v, beschriftungsort(punkte))[0], oben + 11],
@@ -231,7 +243,7 @@ function lasten(v, decke, lastfall, { orte, klasse, texte, namen }) {
     const punkte = orte([l.von, l.bis]);
     if (!punkte) continue;
     g.append(mitTitel(svgEl('path', { d: pfad(v, punkte, false), class: klasse('dk-linienlast', l.kennung) }),
-      [`Linienlast ${l.kennung}: q = ${zahlText(l.wert, 2)} kN/m`, ...texte(l.kennung)]));
+      [t('Linienlast {name}: q = {q} kN/m', { name: l.kennung, q: zahlText(l.wert, 2) }), ...texte(l.kennung)]));
     const [p, q] = punkte.map((x) => nachBild(v, x));
     namen.append(text([(p[0] + q[0]) / 2 + 6, (p[1] + q[1]) / 2 - 8], `${l.kennung} · ${zahlText(l.wert, 2)} kN/m`,
       'dk-name ist-klein ist-last'));
@@ -247,8 +259,9 @@ function lasten(v, decke, lastfall, { orte, klasse, texte, namen }) {
     }));
     const [x, y] = nachBild(v, ort);
     g.append(mitTitel(svgEl('path', { d: kreuzkreis(x, y, 6), class: klasse('dk-punktlast', e.kennung) }),
-      [`Punktlast ${e.kennung}: Q = ${zahlText(e.wert, 1)} kN, verteilt über `
-        + `${zahlText(e.l_x, 2)} × ${zahlText(e.l_y, 2)} m`, ...texte(e.kennung)]));
+      [t('Punktlast {name}: Q = {q} kN, verteilt über {lx} × {ly} m', {
+        name: e.kennung, q: zahlText(e.wert, 1), lx: zahlText(e.l_x, 2), ly: zahlText(e.l_y, 2),
+      }), ...texte(e.kennung)]));
     namen.append(text([x + 9, y + 12], `${e.kennung} · ${zahlText(e.wert, 1)} kN`, 'dk-name ist-klein ist-last'));
   }
   return g;
@@ -293,7 +306,7 @@ export function grundriss(v, decke, daten, {
         svgEl('path', { d: pfad(v, punkte), class: 'dk-anteil', style: anteilFarbe(z.anteil) }));
     }
     zonen.append(mitTitel(svgEl('path', { d: pfad(v, punkte), class: klasse('dk-zone', z.kennung) }),
-      [`Zone ${z.kennung}: Richtung 1 / 2 ${anteilText(z.anteil)}`, ...texte(z.kennung)]));
+      [t('Zone {name}: Richtung 1 / 2 {anteil}', { name: z.kennung, anteil: anteilText(z.anteil) }), ...texte(z.kennung)]));
     // Eine Zeile tiefer als ihr Ort: liegt sie mitten in einer Platte, stünde sie sonst auf deren Namen.
     const [x, y] = nachBild(v, beschriftungsort(punkte));
     namen.append(text([x, y + 14], `${z.kennung} · ${anteilText(z.anteil)}`, 'dk-name ist-zone'));
@@ -307,15 +320,15 @@ export function grundriss(v, decke, daten, {
     const band = baender.get(u.kennung);
     if (band) traeger.append(svgEl('path', { d: pfad(v, band), class: 'dk-traeger-band' }));
     const masse = [`b = ${zahlText(u.breite, 2)} m`, u.h_T > 0 ? `h_T = ${zahlText(u.h_T, 0)} mm` : '',
-      decke.verfahren === 'fem' ? '' : `Stufe ${u.stufe}`].filter(Boolean).join(', ');
+      decke.verfahren === 'fem' ? '' : t('Stufe {stufe}', { stufe: u.stufe })].filter(Boolean).join(', ');
     traeger.append(mitTitel(svgEl('path', { d: pfad(v, punkte, false), class: klasse('dk-traeger', u.kennung) }),
-      [`Träger ${u.kennung}: ${masse}`, ...texte(u.kennung)]));
+      [t('Träger {name}: {masse}', { name: u.kennung, masse }), ...texte(u.kennung)]));
     namen.append(text(viertel(v, punkte), u.kennung, 'dk-name ist-klein'));
   }
   // Die Bänder, die die Rechnung selbst legte: fein gestrichelt, ohne Eintrag im Projekt.
   for (const b of daten?.gerechnet ? daten.baender || [] : []) {
     traeger.append(mitTitel(svgEl('path', { d: pfad(v, b.ecken), class: 'dk-band' }),
-      [`Band ${b.name} ${b.art}: b = ${zahlText(b.breite, 2)} m – von der Rechnung gelegt`]));
+      [t('Band {name} {art}: b = {b} m – von der Rechnung gelegt', { name: b.name, art: b.art, b: zahlText(b.breite, 2) })]));
     namen.append(text(viertel(v, b.achse), b.name, 'dk-name ist-klein ist-band'));
   }
 
@@ -326,8 +339,7 @@ export function grundriss(v, decke, daten, {
     const [p, q] = punkte.map((x) => nachBild(v, x));
     if (l.eingespannt && l.vertikal) lager.append(svgEl('path', { d: schraffur(p, q), class: 'dk-schraffur' }));
     lager.append(mitTitel(svgEl('path', { d: pfad(v, punkte, false), class: klasse(lagerKlasse(l), l.kennung) }),
-      [`Linienlager ${l.kennung}: ${l.vertikal ? 'vertikal gehalten' : 'vertikal frei'}, `
-        + `${l.eingespannt ? 'eingespannt' : 'frei drehbar'}`, ...texte(l.kennung)]));
+      [lagerTitel(l), ...texte(l.kennung)]));
   }
 
   const stuetzen = svgEl('g');
@@ -340,7 +352,8 @@ export function grundriss(v, decke, daten, {
     stuetzen.append(mitTitel(svgEl('rect', {
       x: (x - b / 2).toFixed(1), y: (y - h / 2).toFixed(1), width: b.toFixed(1), height: h.toFixed(1),
       class: klasse('dk-stuetze', s.kennung),
-    }), [`Stütze ${s.kennung}: ${zahlText(s.b_x, 0)} × ${zahlText(s.b_y, 0)} mm`, ...texte(s.kennung)]));
+    }), [t('Stütze {name}: {bx} × {by} mm', { name: s.kennung, bx: zahlText(s.b_x, 0), by: zahlText(s.b_y, 0) }),
+      ...texte(s.kennung)]));
     namen.append(text([x + b / 2 + 3, y - h / 2 - 3], s.kennung, 'dk-name ist-klein'));
   }
 
@@ -351,16 +364,16 @@ export function grundriss(v, decke, daten, {
     const [p, q] = punkte.map((x) => nachBild(v, x));
     const lang = abstand(p, q);
     schnitte.append(mitTitel(svgEl('path', { d: pfad(v, punkte, false), class: klasse('dk-schnitt', s.kennung) }),
-      [`Schnitt ${s.kennung}: ${s.von} → ${s.bis}`, ...texte(s.kennung)]));
+      [t('Schnitt {name}: {von} → {bis}', { name: s.kennung, von: s.von, bis: s.bis }), ...texte(s.kennung)]));
     if (lang < 1) continue;
-    const t = einheit(minus(q, p));
+    const richtung = einheit(minus(q, p));
     for (const [ende, weg] of [[p, -1], [q, 1]]) {
       schnitte.append(svgEl('path', {
-        d: `M${(ende[0] - t[1] * 7).toFixed(1)} ${(ende[1] + t[0] * 7).toFixed(1)} `
-          + `L${(ende[0] + t[1] * 7).toFixed(1)} ${(ende[1] - t[0] * 7).toFixed(1)}`,
+        d: `M${(ende[0] - richtung[1] * 7).toFixed(1)} ${(ende[1] + richtung[0] * 7).toFixed(1)} `
+          + `L${(ende[0] + richtung[1] * 7).toFixed(1)} ${(ende[1] - richtung[0] * 7).toFixed(1)}`,
         class: 'dk-schnitt-ende',
       }));
-      namen.append(text([ende[0] + weg * t[0] * 16, ende[1] + weg * t[1] * 16], s.kennung, 'dk-name ist-schnitt'));
+      namen.append(text([ende[0] + weg * richtung[0] * 16, ende[1] + weg * richtung[1] * 16], s.kennung, 'dk-name ist-schnitt'));
     }
   }
 

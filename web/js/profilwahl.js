@@ -23,6 +23,7 @@
 import { wahlSchalter } from './bausteine.js';
 import { einpassung, pfad, umrissVon } from './cad_ansicht.js';
 import { auswahl, svgEl, zahlfeld } from './dom.js';
+import { t } from './sprache.js';
 import { katalog } from './zustand.js';
 
 /**
@@ -55,7 +56,7 @@ export function reiheVon(profil) {
 function reihenbild(skizze) {
   const teile = skizze.polygone.map((p) => p.punkte);
   const v = einpassung(umrissVon(teile.flat()), 24, 24, { rand: 2 });
-  const d = teile.map((t) => pfad(v, t)).join(' ');
+  const d = teile.map((punkte) => pfad(v, punkte)).join(' ');
   const svg = svgEl('svg', { viewBox: '0 0 24 24', class: 'sinnbild', 'aria-hidden': 'true' });
   svg.append(svgEl('path', { d, fill: 'currentColor', 'fill-rule': 'evenodd' }));
   return svg;
@@ -73,7 +74,7 @@ export function reihenSchalter(profil, setzen, klasse = '') {
       wert: r.kurz, beschriftung: r.kurz, titel: r.beschreibung, bild: reihenbild(r.skizze),
     })),
     gewaehlt: reiheVon(profil)?.kurz ?? null,
-    titel: 'Die Reihe der Stahlprofile',
+    titel: t('Die Reihe der Stahlprofile'),
     klasse: `.ist-reihen${klasse}`,
     setzen: (kurz) => setzen(reihen.find((r) => r.kurz === kurz).profile[0]),
   });
@@ -88,10 +89,10 @@ export function groessenZeilen(profil, setzen, zeile) {
   const reihe = reiheVon(profil);
   if (!reihe) return [];
   if (!reihe.frei.length) {
-    return [zeile('Profil', auswahl({
+    return [zeile(t('Profil'), auswahl({
       werte: reihe.profile.map((name) => ({ wert: name, beschriftung: name })),
       gewaehlt: profil,
-      titel: `${reihe.beschreibung} – Masse nach der Tabelle`,
+      titel: t('{reihe} – Masse nach der Tabelle', { reihe: reihe.beschreibung }),
       beiAenderung: setzen,
     }))];
   }

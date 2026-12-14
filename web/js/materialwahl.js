@@ -22,6 +22,7 @@ import { karte } from './bausteine.js';
 import { auswahl, el, melden } from './dom.js';
 import { dialogFenster } from './fenster.js';
 import { festeSorte } from './material.js';
+import { t } from './sprache.js';
 import {
   eintragVon, katalog, kernTat, naechsterName, waehlen, zustand,
 } from './zustand.js';
@@ -32,13 +33,13 @@ const artVon = (art) => katalog('materialarten', art);
 /** Legt das Material im Kern an (`material_anlegen`), schliesst das Fenster und wählt es. */
 async function anlegen(schliessen, art, sorte, eigen) {
   const antwort = await kernTat((p) => api.materialAnlegen(p, art, sorte, eigen))
-    .catch((fehler) => melden(`Nicht angelegt: ${fehler.message}`, true));
+    .catch((fehler) => melden(t('Nicht angelegt: {meldung}', { meldung: fehler.message }), true));
   if (!antwort) return;
   const { kennung } = antwort;
   schliessen();
   waehlen({ art: 'material', kennung });
-  melden(eigen ? `«${eintragVon(kennung).name}» angelegt, nach ${sorte}.`
-    : `${festeSorte(art).gross} ${sorte} angelegt.`);
+  melden(eigen ? t('«{name}» angelegt, nach {sorte}.', { name: eintragVon(kennung).name, sorte })
+    : festeSorte(art).angelegt(sorte));
 }
 
 /** Öffnet das Fenster für ein neues Material dieser Art: 'beton', 'betonstahl', 'baustahl' … */
@@ -54,14 +55,15 @@ export function materialAnlegen(art) {
   const eigenerName = naechsterName(eigene, vergeben, '');
   let norm = frei[0];
   let vorlage = sorten[0];
-  const grundlageSatz = (sorte) => `${grundlagen[sorte]}. Das Material heisst wie die Sorte `
-    + 'und lässt sich danach nicht mehr ändern – auch die Sorte nicht.';
+  const grundlageSatz = (sorte) => t('{grundlage}. Das Material heisst wie die Sorte '
+    + 'und lässt sich danach nicht mehr ändern – auch die Sorte nicht.',
+  { grundlage: grundlagen[sorte] });
   const grundlageText = el('p.materialwahl-text', { text: frei.length ? grundlageSatz(norm) : '' });
 
   dialogFenster({
     titel: neu,
     zeichen: 'material',
-    zusatz: `${fest.lang} oder eigenes Material`,
+    zusatz: fest.oderEigen,
     klasse: '.materialwahl',
     inhalt: (schliessen) => [
       karte(fest.lang, frei.length ? [
@@ -71,31 +73,31 @@ export function materialAnlegen(art) {
         el('div.materialwahl-zeile', {}, [
           auswahl({
             werte: frei.map((s) => ({ wert: s, beschriftung: s })),
-            gewaehlt: norm, titel: 'Sorte',
+            gewaehlt: norm, titel: t('Sorte'),
             beiAenderung: (s) => { norm = s; grundlageText.textContent = grundlageSatz(s); },
           }),
           el('button.knopf.knopf-haupt', {
-            type: 'button', text: `${fest.gross} anlegen`,
+            type: 'button', text: fest.anlegen,
             on: { click: () => anlegen(schliessen, art, norm, false) },
           }),
         ]),
       ] : [el('p.materialwahl-text', {
-        text: `Jede ${fest.klein} steht schon im Projekt – es braucht sie nur einmal.`,
+        text: fest.alle,
       })]),
       karte(eigen, [
         el('p.materialwahl-text', {
-          text: `Die Kennwerte einer Sorte als Vorlage, danach frei änderbar. Das Material `
-            + `heisst ${eigenerName} und trägt keine Sorte.`,
+          text: t('Die Kennwerte einer Sorte als Vorlage, danach frei änderbar. Das Material '
+            + 'heisst {name} und trägt keine Sorte.', { name: eigenerName }),
         }),
         el('div.materialwahl-zeile', {}, [
-          el('span.materialwahl-marke', { text: 'Vorlage' }),
+          el('span.materialwahl-marke', { text: t('Vorlage') }),
           auswahl({
             werte: sorten.map((s) => ({ wert: s, beschriftung: s })),
-            gewaehlt: vorlage, titel: 'Vorlage der Kennwerte',
+            gewaehlt: vorlage, titel: t('Vorlage der Kennwerte'),
             beiAenderung: (s) => { vorlage = s; },
           }),
           el('button.knopf', {
-            type: 'button', text: `${eigenerName} anlegen`,
+            type: 'button', text: t('{name} anlegen', { name: eigenerName }),
             on: { click: () => anlegen(schliessen, art, vorlage, true) },
           }),
         ]),

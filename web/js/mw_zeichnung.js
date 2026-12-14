@@ -44,6 +44,7 @@ import {
   lastfallZeile, punktlastFelder,
 } from './lastfaelle.js';
 import { PFEIL, wand } from './mw_bild.js';
+import { t } from './sprache.js';
 import {
   eintragVon, feldangabe, katalog, zustand,
 } from './zustand.js';
@@ -62,19 +63,19 @@ const lastBereit = (a) => Boolean(lastfallFuerNeue(a.mw));
  */
 const EINSTELLUNG = {
   werkzeuge: [
-    { name: 'wand', liste: 'waende', text: 'Wand', zeichen: 'cad-mauer', taste: 'w',
+    { name: 'wand', liste: 'waende', text: t('Wand'), zeichen: 'cad-mauer', taste: 'w',
       form: 'polygon', befehl: rechteckBefehl('wand'),
-      titel: 'Wand – ihr Umriss in der Ansicht, ein Rechteck aus zwei Ecken' },
-    { name: 'oeffnung', liste: 'oeffnungen', text: 'Öffnung', zeichen: 'cad-oeffnung', taste: 'o', form: 'polygon',
+      titel: t('Wand – ihr Umriss in der Ansicht, ein Rechteck aus zwei Ecken') },
+    { name: 'oeffnung', liste: 'oeffnungen', text: t('Öffnung'), zeichen: 'cad-oeffnung', taste: 'o', form: 'polygon',
       befehl: rechteckBefehl('oeffnung'),
-      titel: 'Öffnung – eine Türe oder ein Fenster, ein Rechteck aus zwei Ecken; darüber liegt ihr Sturz' },
-    { name: 'linienlast', liste: 'linienlasten', text: 'Linienlast', zeichen: 'cad-linienlast', taste: 'l',
+      titel: t('Öffnung – eine Türe oder ein Fenster, ein Rechteck aus zwei Ecken; darüber liegt ihr Sturz') },
+    { name: 'linienlast', liste: 'linienlasten', text: t('Linienlast'), zeichen: 'cad-linienlast', taste: 'l',
       form: 'linie', bereit: lastBereit,
-      titel: 'Linienlast – waagrecht von Punkt zu Punkt, im gewählten Lastfall, etwa eine Decke auf der Wand' },
-    { name: 'punktlast', liste: 'punktlasten', text: 'Punktlast', zeichen: 'cad-punktlast', taste: 'e',
+      titel: t('Linienlast – waagrecht von Punkt zu Punkt, im gewählten Lastfall, etwa eine Decke auf der Wand') },
+    { name: 'punktlast', liste: 'punktlasten', text: t('Punktlast'), zeichen: 'cad-punktlast', taste: 'e',
       form: 'knoten', bereit: lastBereit,
-      titel: 'Punktlast – an einen Knoten oder eine freie Stelle, im gewählten Lastfall, etwa ein Träger' },
-    { name: 'knoten', text: 'Knoten', zeichen: 'cad-knoten', taste: 'k', form: 'knoten' },
+      titel: t('Punktlast – an einen Knoten oder eine freie Stelle, im gewählten Lastfall, etwa ein Träger') },
+    { name: 'knoten', text: t('Knoten'), zeichen: 'cad-knoten', taste: 'k', form: 'knoten' },
   ],
   einheit: 'm',
   raster: { stufen: [0.05, 0.1, 0.25, 0.5, 1, 2], vorgabe: 0.1 },
@@ -178,12 +179,14 @@ function feldzeile(klasse, feld, wert, setzen, { beschriftung, schritt = 10, tit
 /** Die Felder einer Öffnung, für die Vorgabe des Werkzeugs wie für gewählte: der Sturz über ihr. */
 function oeffnungFelder(wert, setzen) {
   return [
-    wahlBlock('Sturz', wahlSchalter({
+    wahlBlock(t('Sturz'), wahlSchalter({
       werte: mitVar(katalog('mauerwerk', 'sturz'), wert('sturz')),
-      gewaehlt: wert('sturz'), setzen: setzen('sturz'), titel: 'Was über der Öffnung trägt',
+      gewaehlt: wert('sturz'), setzen: setzen('sturz'), titel: t('Was über der Öffnung trägt'),
     })),
-    feldzeile('oeffnung', 'h_St', wert, setzen, { titel: 'Wie hoch der Sturz ist' }),
-    feldzeile('oeffnung', 'a', wert, setzen, { titel: 'Wie weit der Sturz auf jeder Seite auf dem Mauerwerk liegt' }),
+    feldzeile('oeffnung', 'h_St', wert, setzen, { titel: t('Wie hoch der Sturz ist') }),
+    feldzeile('oeffnung', 'a', wert, setzen, {
+      titel: t('Wie weit der Sturz auf jeder Seite auf dem Mauerwerk liegt'),
+    }),
   ];
 }
 
@@ -196,17 +199,17 @@ function lastFelder(liste, wert, setzen) {
   return [
     feldzeile(klasse, 'wert', wert, setzen, {
       beschriftung: zeichen, schritt: 5,
-      titel: liste === 'linienlasten' ? 'Je Meter Linie, nach unten positiv' : 'Nach unten positiv',
+      titel: liste === 'linienlasten' ? t('Je Meter Linie, nach unten positiv') : t('Nach unten positiv'),
     }),
     feldzeile(klasse, 'e', wert, setzen, {
       beschriftung: 'e', schritt: 5,
-      titel: 'Ausmitte quer zur Wand, positiv zur Seite, von der aus man die Ansicht sieht – sie wirkt am Kopf '
-        + 'der Pfeiler, die die Last tragen',
+      titel: t('Ausmitte quer zur Wand, positiv zur Seite, von der aus man die Ansicht sieht – sie wirkt am Kopf '
+        + 'der Pfeiler, die die Last tragen'),
     }),
     liste === 'punktlasten' ? feldzeile(klasse, 'H', wert, setzen, {
       beschriftung: 'H', schritt: 5,
-      titel: 'Waagrecht in der Ebene der Wand, nach rechts positiv – nur über den Öffnungen, wo die Wand '
-        + 'zusammenhält, etwa an der Decke',
+      titel: t('Waagrecht in der Ebene der Wand, nach rechts positiv – nur über den Öffnungen, wo die Wand '
+        + 'zusammenhält, etwa an der Decke'),
     }) : null,
   ].filter(Boolean);
 }
@@ -267,7 +270,7 @@ function linienlastEigenschaften(a, z, kennungen) {
       lastfallZeile(z, wert('lastfall'), (w) => {
         setzen('lastfall')(w);
         lastfallWaehlen(a, a.mw, w);
-      }, 'Zu welchem Lastfall die Lasten gehören'),
+      }, t('Zu welchem Lastfall die Lasten gehören')),
       ...lastFelder('linienlasten', wert, setzen),
       gewaehlt.length === 1 ? laengenzeile(a, z, gewaehlt[0]) : null,
       ...meldungszeilen(a, kennungen),
@@ -289,8 +292,8 @@ function wandEigenschaften(a, z, kennungen) {
   return {
     titel: auswahltitel(a, kennungen, 'waende'),
     inhalt: meldungen.length ? meldungen : [el('p.cad-hinweis-klein', {
-      text: 'Ihre Ecken verschiebt man mit V. Mauerwerk, Dicke und Ränder stehen in den Kacheln '
-        + 'unter der Zeichnung.',
+      text: t('Ihre Ecken verschiebt man mit V. Mauerwerk, Dicke und Ränder stehen in den Kacheln '
+        + 'unter der Zeichnung.'),
     })],
   };
 }

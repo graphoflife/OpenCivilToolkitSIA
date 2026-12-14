@@ -21,8 +21,8 @@ from unittest import mock
 from opencivil import fassung
 from opencivil.core import sprache
 from opencivil.core.sprache import (
-    FERTIG, PRUEFSPRACHE, SPRACHEN, Gemischt, T, auf, aufgezaehlt, maengel, meldung_von,
-    ohne_punkt, satzanfang, verbunden)
+    FERTIG, PRUEFSPRACHE, SPRACHEN, Gemischt, T, auf, aufgezaehlt, eingesetzt, maengel,
+    meldung_von, ohne_punkt, satzanfang, verbunden)
 from opencivil.core.sprache import en, fr, it
 
 
@@ -292,6 +292,18 @@ class TestVerbunden(unittest.TestCase):
             self.assertEqual(satz.auf("en"), "too thin P1")
         self.assertEqual(satz.auf(PRUEFSPRACHE), "‹zu dünn ›P1‹›")
         self.assertEqual(ohne_punkt("zu dünn."), "zu dünn")
+
+    def test_eingesetzt(self):
+        # ``str.replace`` gäbe gewöhnlichen, deutschen Text zurück: so
+        # standen die Beschreibungen der Felder in jeder Sprache deutsch.
+        saetze = {"Dicke der #": "thickness of #", "Schicht {nummer}": "layer {nummer}"}
+        with uebersetzt(en, saetze):
+            satz = eingesetzt(T("Dicke der #"), "#", T("Schicht {nummer}", nummer=2))
+            self.assertEqual(satz, "Dicke der Schicht 2")
+            self.assertEqual(satz.auf("en"), "thickness of layer 2")
+            ohne = T("Höhe")
+            self.assertIs(eingesetzt(ohne, "#", T("Schicht {nummer}", nummer=2)), ohne)
+        self.assertEqual(eingesetzt("Dicke der #", "#", "Wand"), "Dicke der Wand")
 
 
 class TestGemischt(unittest.TestCase):

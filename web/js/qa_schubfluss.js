@@ -28,14 +28,14 @@ const KLASSE = 'schubflussfall';
 
 /** Was einem Fall fehlt, solange die Zeichnung keinen Schnitt hat -- sonst nichts. */
 function fehlt(analyse) {
-  return (analyse.schnitte || []).length ? '' : 'kein Schnitt';
+  return (analyse.schnitte || []).length ? '' : t('kein Schnitt');
 }
 
 /** Die Felder eines Falls: je Schnittgrösse ihr Kopf, ihr Titel und ihr Schritt. */
 const FELDER = [
-  { feld: 'N_Ed', kopf: 'N_{Ed}', schritt: 50, titel: 'Normalkraft – Zug positiv' },
-  { feld: 'V_z_Ed', kopf: 'V_{z,Ed}', schritt: 50, titel: 'Querkraft in z' },
-  { feld: 'M_y_Ed', kopf: 'M_{y,Ed}', schritt: 10, titel: 'Moment um y – positiv zieht es unten' },
+  { feld: 'N_Ed', kopf: 'N_{Ed}', schritt: 50, titel: t('Normalkraft – Zug positiv') },
+  { feld: 'V_z_Ed', kopf: 'V_{z,Ed}', schritt: 50, titel: t('Querkraft in z') },
+  { feld: 'M_y_Ed', kopf: 'M_{y,Ed}', schritt: 10, titel: t('Moment um y – positiv zieht es unten') },
 ];
 
 /**
@@ -49,7 +49,7 @@ function fallZeile(analyse, index) {
   const zahlen = FELDER.map(({ feld, kopf, schritt, titel }) => {
     const angabe = feldangabe(KLASSE, feld);
     return mitKopf([kopf, angabe.einheit], zahlfeld({
-      wert: k[feld], schritt, leer: 0, angabe, titel: `${titel}, in ${angabe.einheit}`,
+      wert: k[feld], schritt, leer: 0, angabe, titel: t('{titel}, in {einheit}', { titel, einheit: angabe.einheit }),
       beiAenderung: (v) => aendern((x) => { x[feld] = v; }),
     }));
   });
@@ -57,10 +57,10 @@ function fallZeile(analyse, index) {
     phiImmer: true, werkstoffe: { ...werkstoffeVon(analyse.kennung), klasse: KLASSE },
   });
   return fallzeile({
-    fall: k, aendern, was: 'Lastfall', nameTitel: 'Bezeichnung des Lastfalls',
+    fall: k, aendern, was: t('Lastfall'), nameTitel: t('Bezeichnung des Lastfalls'),
     zahlen: [...zahlen, phi].filter(Boolean),
     unten: [werte],
-    entfernenTitel: 'Lastfall entfernen',
+    entfernenTitel: t('Lastfall entfernen'),
     entfernen: () => eintragAendern(analyse.kennung, (e) => { e.schubflussfaelle.splice(index, 1); }),
     klasse: '.ist-spannung',
   });
@@ -71,15 +71,15 @@ function inhalt(analyse) {
   const faelle = analyse.schubflussfaelle || [];
   return [
     el('p.qa-erlaeuterung', {
-      text: 'Je Schnitt der Zeichnung und je Lastfall: der Schubfluss v, die Kraft je Meter, '
+      text: t('Je Schnitt der Zeichnung und je Lastfall: der Schubfluss v, die Kraft je Meter, '
         + 'die durch den Schnitt in den abgetrennten Teil geht, und τ = v/b_i über seine Länge '
         + 'im Material. Nur die Einwirkung, ohne Widerstand. Die Ergebnisse stehen in der '
-        + 'Zusammenfassung.',
+        + 'Zusammenfassung.'),
     }),
     fehltHinweis(fehlt(analyse)),
     ...(faelle.length ? faelle.map((_, i) => fallZeile(analyse, i))
-      : [el('div.leer', { text: 'Noch kein Lastfall.' })]),
-    anfuegenKnopf('Lastfall', (name) => eintragAendern(analyse.kennung, (e) => {
+      : [el('div.leer', { text: t('Noch kein Lastfall.') })]),
+    anfuegenKnopf(t('Lastfall'), (name) => eintragAendern(analyse.kennung, (e) => {
       e.schubflussfaelle = e.schubflussfaelle || [];
       e.schubflussfaelle.push(ausVorlage(KLASSE, { name: name(e.schubflussfaelle) }));
     })),
@@ -89,15 +89,15 @@ function inhalt(analyse) {
 /** Die Kachel, für jede Bauweise dieselbe. */
 export const SCHUBFLUSS = {
   schluessel: 'schubfluss',
-  name: 'Schubfluss',
-  titel: 'Schubfluss in den Schnitten',
-  bezug: () => 'N und V_z in kN · M_y in kNm · einachsig um y',
+  name: t('Schubfluss'),
+  titel: t('Schubfluss in den Schnitten'),
+  bezug: () => t('N und V_z in kN · M_y in kNm · einachsig um y'),
   hilfe: {
     zeilen: [
-      ['Schnitt', 'eine Strecke quer durch den Querschnitt; der Pfeil zeigt auf den Teil, den sie abtrennt'],
-      ['v', 'wächst M über Δx = 10 mm um V·Δx, wächst die Kraft F′ im abgetrennten Teil um ΔF′ – sie kommt durch den Schnitt'],
-      ['F′', 'aus zwei Dehnungsebenen des ganzen Querschnitts, gerissen, mit der Rechenwahl des Falls; elastisch ist v = V·S′/I'],
-      ['b_i', 'die Länge, auf der der Schnitt Material von Material trennt'],
+      [t('Schnitt'), t('eine Strecke quer durch den Querschnitt; der Pfeil zeigt auf den Teil, den sie abtrennt')],
+      ['v', t('wächst M über Δx = 10 mm um V·Δx, wächst die Kraft F′ im abgetrennten Teil um ΔF′ – sie kommt durch den Schnitt')],
+      ['F′', t('aus zwei Dehnungsebenen des ganzen Querschnitts, gerissen, mit der Rechenwahl des Falls; elastisch ist v = V·S′/I')],
+      ['b_i', t('die Länge, auf der der Schnitt Material von Material trennt')],
     ],
     formel: 'v = ΔF′/Δx, τ = v/b_i',
   },

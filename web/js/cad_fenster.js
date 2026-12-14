@@ -92,6 +92,7 @@ import {
 import { aendern, aktualisieren, vorwaerts, zurueck } from './cad_verlauf.js';
 import { el, svgEl } from './dom.js';
 import { sinnbild } from './sinnbilder.js';
+import { t } from './sprache.js';
 
 /**
  * Was ein Adapter einstellen kann, und was gilt, wenn er nichts sagt -- die
@@ -298,7 +299,7 @@ function aktionen(a) {
   const m = a.modell;
   // Nur Anhänge gewählt: verschieben, kopieren, teilen lässt sich da nichts.
   if ([...a.auswahl].every((s) => istAnhang(a, s))) {
-    return [{ zeichen: '✕', text: 'Löschen', taste: 'Entf', tun: () => loeschen(a) }];
+    return [{ zeichen: '✕', text: t('Löschen'), taste: t('Entf'), tun: () => loeschen(a) }];
   }
   const gewaehlt = [...m.elemente(z)].filter(({ e }) => a.auswahl.has(e.kennung));
   const nurLinien = gewaehlt.length > 0 && gewaehlt.length === a.auswahl.size
@@ -307,26 +308,26 @@ function aktionen(a) {
   const teilbar = (x) => x.art.form === 'flaeche' || x.art.form === 'zug'
     || (x.art.form === 'linie' && x.art.teilbar !== false);
   return [
-    { zeichen: '⇢', text: 'Verschieben', taste: 'V',
+    { zeichen: '⇢', text: t('Verschieben'), taste: 'V',
       tun: () => { if (ohneAnhaenge(a)) starten(a, verschiebenBefehl()); } },
-    kopierbar(a) ? { zeichen: '⧉', text: 'Kopieren', taste: 'C',
+    kopierbar(a) ? { zeichen: '⧉', text: t('Kopieren'), taste: 'C',
       tun: () => { if (ohneAnhaenge(a)) starten(a, kopierenBefehl()); } } : null,
     nurLinien && gewaehlt.every(teilbar) ? {
-      zeichen: '⫶', text: 'Teilen', titel: 'In der Mitte teilen: zwei Linien mit denselben Eigenschaften',
+      zeichen: '⫶', text: t('Teilen'), titel: t('In der Mitte teilen: zwei Linien mit denselben Eigenschaften'),
       tun: () => teilen(a),
     } : null,
     einzeln && teilbar(einzeln) ? {
-      zeichen: '+', text: 'Knoten', titel: 'Einen Knoten in eine Kante einfügen',
+      zeichen: '+', text: t('Knoten'), titel: t('Einen Knoten in eine Kante einfügen'),
       tun: () => starten(a, knotenEinfuegenBefehl(einzeln.e.kennung)),
     } : null,
     nurLinien ? {
-      zeichen: '⇄', text: 'Umkehren', titel: 'Anfang und Ende tauschen',
+      zeichen: '⇄', text: t('Umkehren'), titel: t('Anfang und Ende tauschen'),
       tun: () => (a.adapter.umkehren
         ? a.adapter.umkehren(a, [...a.auswahl])
         : jedesGewaehlte(a, 'linie', (zz, art, e) => { m.umkehren(art, e); })),
     } : null,
     ...(a.adapter.aktionen?.(a) || []),
-    { zeichen: '✕', text: 'Löschen', taste: 'Entf', tun: () => loeschen(a) },
+    { zeichen: '✕', text: t('Löschen'), taste: t('Entf'), tun: () => loeschen(a) },
   ].filter(Boolean);
 }
 
@@ -436,13 +437,19 @@ function statusZeichnen(a) {
   let satz;
   if (a.befehl) {
     const achsen = a.adapter.achsen.map((x) => x.toUpperCase()).join('/');
-    satz = `${a.befehl.hinweis ? `${a.befehl.hinweis} · ` : ''}R Bezugspunkt · ${achsen} Achse · `
-      + `${a.raum ? 'E Ebene durch den Punkt · ' : ''}P/S parallel/senkrecht · M Mitte · Ziffern tippen · Esc zurück`;
+    const hilfen = a.raum
+      ? t('R Bezugspunkt · {achsen} Achse · E Ebene durch den Punkt · P/S parallel/senkrecht · M Mitte · '
+        + 'Ziffern tippen · Esc zurück', { achsen })
+      : t('R Bezugspunkt · {achsen} Achse · P/S parallel/senkrecht · M Mitte · Ziffern tippen · Esc zurück',
+        { achsen });
+    satz = a.befehl.hinweis ? `${a.befehl.hinweis} · ${hilfen}` : hilfen;
   } else if (a.auswahl.size) {
-    satz = 'V verschieben · C kopieren · Entf löschen · Shift+Klick nimmt dazu · Esc wählt ab';
+    satz = t('V verschieben · C kopieren · Entf löschen · Shift+Klick nimmt dazu · Esc wählt ab');
   } else {
-    satz = `Klick wählt, noch ein Klick das darunter · Rahmen ziehen wählt mehrere · Mausrad zoomt${
-      a.raum ? ' · rechte Maustaste dreht' : ''}`;
+    satz = a.raum
+      ? t('Klick wählt, noch ein Klick das darunter · Rahmen ziehen wählt mehrere · Mausrad zoomt · '
+        + 'rechte Maustaste dreht')
+      : t('Klick wählt, noch ein Klick das darunter · Rahmen ziehen wählt mehrere · Mausrad zoomt');
   }
   a.teile.hinweis.textContent = a.kurzhinweis || satz;
 }
@@ -481,10 +488,10 @@ function leisteBauen(a) {
   // Rückgängig und die Ansicht nur als Zeichen, rechts in einer eigenen
   // Gruppe: zu viele Werkzeuge für eine Zeile brechen links um, die Gruppe
   // bleibt oben rechts (Benutzer, 2026-12-03).
-  const rueck = knopf('cad-rueckgaengig', '', 'Rückgängig (Strg+Z)', () => zurueck(a));
-  const vor = knopf('cad-wiederholen', '', 'Wiederholen (Strg+Y)', () => vorwaerts(a));
-  const alles = knopf('cad-alles', '', 'Alles zeigen (F)', () => allesZeigen(a));
-  const gross = knopf('cad-vollbild', '', 'Vollbild', () => vollbildSetzen(a, !a.vollbild));
+  const rueck = knopf('cad-rueckgaengig', '', t('Rückgängig (Strg+Z)'), () => zurueck(a));
+  const vor = knopf('cad-wiederholen', '', t('Wiederholen (Strg+Y)'), () => vorwaerts(a));
+  const alles = knopf('cad-alles', '', t('Alles zeigen (F)'), () => allesZeigen(a));
+  const gross = knopf('cad-vollbild', '', t('Vollbild'), () => vollbildSetzen(a, !a.vollbild));
   // Im Raum die Ansichten: 3D, x-y, x-z, y-z.
   const ansichten = a.raum ? ansichtsleiste(a, () => allesZeigen(a)) : null;
   a.teile.knoepfe = { werkzeuge, rueck, vor, gross, ansichten };
@@ -503,7 +510,7 @@ function knoepfeZeichnen(a) {
   k.rueck.disabled = !a.rueck.length;
   k.vor.disabled = !a.vor.length;
   k.gross.classList.toggle('ist-an', a.vollbild);
-  k.gross.title = a.vollbild ? 'Vollbild verlassen (Esc)' : 'Vollbild';
+  k.gross.title = a.vollbild ? t('Vollbild verlassen (Esc)') : t('Vollbild');
   k.gross.setAttribute('aria-label', k.gross.title);
   k.ansichten?.zeichnen();
   a.teile.bild.classList.toggle('ist-befehl', !!a.befehl);
@@ -645,7 +652,7 @@ function rad(a, e) {
   // Das Mausrad gehört der Tafel, bis man ins Fenster geklickt hat -- sonst
   // bliebe man beim Blättern an der Zeichnung hängen. Mit Strg zoomt es immer.
   if (aktive !== a && !e.ctrlKey && !a.vollbild) {
-    kurzMelden(a, 'Zum Zoomen ins Fenster klicken – oder Strg + Mausrad.');
+    kurzMelden(a, t('Zum Zoomen ins Fenster klicken – oder Strg + Mausrad.'));
     return;
   }
   e.preventDefault();
@@ -692,7 +699,7 @@ function taste(e) {
       zeichnen(a);
       return;
     }
-    const eigene = a.befehl.tasten?.find((t) => t.taste === k);
+    const eigene = a.befehl.tasten?.find((x) => x.taste === k);
     if (eigene) {
       e.preventDefault();
       eigene.tun(a, a.befehl);
@@ -826,7 +833,7 @@ function hoeheEinrichten(flaeche, griff) {
 }
 
 function bauen(a) {
-  const bild = svgEl('svg', { class: 'cad-bild', role: 'img', 'aria-label': 'Zeichnung' });
+  const bild = svgEl('svg', { class: 'cad-bild', role: 'img', 'aria-label': t('Zeichnung') });
   const modell = svgEl('g');
   const oben = svgEl('g');
   bild.append(modell, oben);
@@ -837,7 +844,7 @@ function bauen(a) {
     bild, modell, oben, flaeche, leiste, hinweis, lage: null, palette: paletteBauen(),
   };
   const knoepfe = el('div.cad-knoepfe', {}, leisteBauen(a));
-  const hoehengriff = el('div.cad-hoehengriff', { title: 'Höhe der Zeichnung ziehen' });
+  const hoehengriff = el('div.cad-hoehengriff', { title: t('Höhe der Zeichnung ziehen') });
   // Die Zeichnung mit ihrem Griff, daneben -- oder im schmalen Fenster
   // darunter -- die Seitenleiste (cad_palette.js).
   const mitte = el('div.cad-mitte', {}, [

@@ -13,6 +13,7 @@
 
 import { achsenkreuz, schrittweite, zeigerEinrichten } from './achsen.js';
 import { el, stilfarbe, svgEl } from './dom.js';
+import { t } from './sprache.js';
 
 const BREITE = 560;
 const HOEHE = 340;
@@ -130,7 +131,7 @@ export function bildZeichnen(bild) {
       bereich: yb, teilung: { ziel: 6, format: (v) => zahl(v, schrittweite(yb[1] - yb[0], 6)), nurStriche },
       null: true, titel: bild.ylabel,
     },
-    attribute: { class: 'py-bild-svg', role: 'img', 'aria-label': bild.titel || 'Diagramm' },
+    attribute: { class: 'py-bild-svg', role: 'img', 'aria-label': bild.titel || t('Diagramm') },
     rahmen: true,
   });
 

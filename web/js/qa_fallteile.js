@@ -12,11 +12,12 @@
  */
 
 import { wahlBlock, wahlSchalter } from './bausteine.js';
+import { t } from './sprache.js';
 import { eintragAendern, katalog } from './zustand.js';
 
 /** Was beim Holz an der Stelle der Rechenwahl steht: es rechnet immer gleich. */
-export const HOLZ_RECHNET = 'Das Holz rechnet linear, mit den Bemessungswerten der Norm und dem '
-  + 'η_w der Feuchteklasse – ein stossartiger Fall dazu mit η_t.';
+export const HOLZ_RECHNET = t('Das Holz rechnet linear, mit den Bemessungswerten der Norm und dem '
+  + 'η_w der Feuchteklasse – ein stossartiger Fall dazu mit η_t.');
 
 /**
  * Beim Holz, je Fall: ob die Einwirkung stossartig ist -- dann hebt η_t
@@ -29,7 +30,7 @@ export function dauerSchalter(fall, aendern) {
     werte: katalog('querschnittsanalyse', 'einwirkungsdauern'),
     gewaehlt: !!fall.stossartig,
     setzen: (wert) => aendern((x) => { x.stossartig = wert; }),
-    titel: 'Dauer der Einwirkung – stossartig hebt die Bemessungswerte des Holzes',
+    titel: t('Dauer der Einwirkung – stossartig hebt die Bemessungswerte des Holzes'),
   });
 }
 
@@ -41,15 +42,15 @@ export function dauerSchalter(fall, aendern) {
  * Analyse.
  */
 export function biegungsWahl(analyse) {
-  return wahlBlock('Biegung', wahlSchalter({
+  return wahlBlock(t('Biegung'), wahlSchalter({
     werte: [
-      { wert: true, beschriftung: 'einachsig', zeichen: 'biegung-einachsig',
-        titel: 'Nur um y: die Nulllinie bleibt waagrecht; M_z und V_y zählen nicht' },
-      { wert: false, beschriftung: 'zweiachsig', zeichen: 'biegung-zweiachsig',
-        titel: 'N, M_y und M_z gleichzeitig: die Nulllinie liegt schief' },
+      { wert: true, beschriftung: t('einachsig'), zeichen: 'biegung-einachsig',
+        titel: t('Nur um y: die Nulllinie bleibt waagrecht; M_z und V_y zählen nicht') },
+      { wert: false, beschriftung: t('zweiachsig'), zeichen: 'biegung-zweiachsig',
+        titel: t('N, M_y und M_z gleichzeitig: die Nulllinie liegt schief') },
     ],
     gewaehlt: !!analyse.einachsig,
     setzen: (wert) => eintragAendern(analyse.kennung, (a) => { a.einachsig = wert; }),
-    titel: 'Nur um y gebogen oder um beide Achsen',
+    titel: t('Nur um y gebogen oder um beide Achsen'),
   }));
 }

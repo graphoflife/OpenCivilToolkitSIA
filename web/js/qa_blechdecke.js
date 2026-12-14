@@ -30,13 +30,14 @@ import { el, svgEl } from './dom.js';
 import { stoffzeile } from './qa_elemente.js';
 import { skizze } from './qa_skizze.js';
 import { gesehen, ohneUmriss } from './qa_umriss.js';
+import { t } from './sprache.js';
 import { feldangabe } from './zustand.js';
 
 /** Die Masse einer Decke, in der Folge ihrer Felder, je mit dem Schritt der Pfeile. */
 export const MASSE = [['h', 10], ['rippen', 1], ['h_p', 5], ['b_s', 10], ['b_o', 5], ['b_u', 5], ['A_p', 50]];
 
 /** Die zwei Materialien einer Decke und wie ihre Zeile heisst. */
-export const STOFFE = [['beton', 'Beton'], ['blech', 'Blech']];
+export const STOFFE = [['beton', t('Beton')], ['blech', t('Blech')]];
 
 /**
  * Die Art der Elemente (qa_elemente.js): ein Punkt mit einem Umriss vom Kern
@@ -49,9 +50,9 @@ export const BLECHDECKE = {
   darueber: blechlinie,
   felder: deckenFelder,
   info: deckenInfo,
-  titel: () => 'Blechverbunddecke',
+  titel: () => t('Blechverbunddecke'),
   bild: (a, e, k) => ohneUmriss(a, BLECHDECKE, e, k),
-  lage: 'Ecke ',
+  lage: `${t('Ecke')} `,
 };
 
 /** Die Linie des Blechs einer Decke im Bild -- oder null, solange der Kern sie nicht kennt. */
@@ -91,13 +92,15 @@ function deckenFelder(wert, setzen, info = null) {
 function deckenInfo(info) {
   if (!info) return [];
   const w = info.werte;
+  const blechwerte = { dicke: zahlText(w.t, 2), e: zahlText(w.e), a: zahlText(w.A, 0) };
   return [
     el('p.cad-info', {
       text: `b = ${zahlText(w.b)} mm · d_p = ${zahlText(w.d_p)} mm · b_0 = ${zahlText(w.b_0)} mm`,
     }),
     el('p.cad-info', {
-      text: `${info.hinterschnitten ? 'Hinterschnittenes' : 'Offenes'} Blech: t = ${zahlText(w.t, 2)} mm, `
-        + `e = ${zahlText(w.e)} mm, A = ${zahlText(w.A, 0)} mm² über die Breite b`,
+      text: (info.hinterschnitten
+        ? t('Hinterschnittenes Blech: t = {dicke} mm, e = {e} mm, A = {a} mm² über die Breite b', blechwerte)
+        : t('Offenes Blech: t = {dicke} mm, e = {e} mm, A = {a} mm² über die Breite b', blechwerte)),
     }),
   ];
 }

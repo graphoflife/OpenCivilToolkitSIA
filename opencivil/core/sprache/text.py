@@ -555,6 +555,40 @@ class OhnePunkt(Satz):
         return text[:-2] + "›" if text.endswith(".›") else text.removesuffix(".")
 
 
+class Eingesetzt(Satz):
+    """
+    Ein Satz, in dem ein Zeichen durch einen anderen Satz ersetzt ist
+    (:func:`eingesetzt`) -- «#» durch «Schicht 2» --, in jeder Sprache.
+    """
+
+    __slots__ = ("satz", "zeichen", "einsatz")
+
+    satz: str
+    zeichen: str
+    einsatz: str
+
+    def __new__(cls, satz: str, zeichen: str, einsatz: str) -> "Eingesetzt":
+        neu = super().__new__(cls, str.__str__(satz).replace(zeichen, str.__str__(einsatz)))
+        neu.satz, neu.zeichen, neu.einsatz = satz, zeichen, einsatz
+        return neu
+
+    def _in(self, sprache: str) -> str:
+        return auf(self.satz, sprache).replace(self.zeichen, auf(self.einsatz, sprache))
+
+
+def eingesetzt(text: str, zeichen: str, einsatz: str) -> str:
+    """
+    ``text.replace(zeichen, einsatz)``, das einen Satz bleibt, wo ``text``
+    oder ``einsatz`` einer ist -- ``str.replace`` gäbe gewöhnlichen,
+    deutschen Text zurück. Ohne ``zeichen`` im Text: ``text`` selbst.
+    """
+    if zeichen not in text:
+        return text
+    if isinstance(text, Satz) or isinstance(einsatz, Satz):
+        return Eingesetzt(text, zeichen, einsatz)
+    return text.replace(zeichen, einsatz)
+
+
 def ohne_punkt(text: str) -> str:
     """Der Satz ohne Punkt am Ende -- ein Satz (:class:`Satz`) in jeder Sprache."""
     return OhnePunkt(text) if isinstance(text, Satz) else text.removesuffix(".")
