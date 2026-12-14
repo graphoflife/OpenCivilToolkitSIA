@@ -227,7 +227,7 @@ Entschieden (Benutzer, 2026-12-12):
       - [ ] Fürs Gegenlesen: «Leiste», «Anker» und «Bügelschenkel» stehen
             in den Tafeln gross, als Beschriftung – mitten im Satz der Gründe
             beim Durchstanzen dann auch («aucun élément «Rail»»)
-- [ ] 7.11 Notizen
+- [x] 7.11 Notizen (2026-12-14): die Muster in [[Arbeitsweise]]
 
 ---
 

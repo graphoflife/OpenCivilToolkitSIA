@@ -23,6 +23,17 @@ Italienisch:
   aus Stücken zusammengesetzt. Auf Deutsch gibt die Vorlage Zeichen für
   Zeichen den Satz. Einen alten Text schreibt
   `python3 werkzeug/sprache_umschreiben.py datei.py:zeile` um.
+- **Sätze verbinden, nie kleben:** jede `str`-Methode gibt gewöhnlichen
+  Text und verliert die Vorlage – f-String, `join`, `replace`, `+`,
+  Slicing, `str(fehler)`. Stattdessen `verbunden(teile, ", ")`,
+  `gemeldet(wo, grund)` für «{wo}: {grund}», ein `Ort` mit seinen Stufen,
+  `satzanfang`, `eingesetzt`, `meldung_von(fehler)`; die Mehrzahl in der
+  Vorlage, `T("{n} {n:Stab|Stäbe}", n=…)`, auch für Verben (`{n:fehlt|
+  fehlen}`). `TestKeinSatzImFString` wacht darüber. In der Seite dasselbe:
+  ein `t()` mit Werten, nie Stücke; ein fett gesetzter Anfang ist ein
+  eigenes `t`.
+- **Ein Wort, zwei Bedeutungen:** `T("Feld", zusammenhang="maske")`, in der
+  Seite `t('Feld', {}, 'maske')`; in `SAETZE` steht es unter `"Feld|maske"`.
 - **Seine Übersetzungen** kommen in `SAETZE` des Teils seines Gebiets,
   `opencivil/core/sprache/{en,fr,it}/saetze/<gebiet>.py`, im selben Commit,
   wo es geht; `python3 werkzeug/sprache_eintragen.py` trägt sie ein.
@@ -32,6 +43,14 @@ Italienisch:
 - **Ein Fachbegriff** steht in einer Übersetzung über das Lexikon,
   `[Bewehrung:du]`, nie als Wort. Ein neuer Begriff kommt mit Quelle in
   die `WOERTER` aller vier Sprachen; die Seite [[Lexikon]] zeigt sie.
+- **Viele Sätze auf einmal:** `python3 werkzeug/sprache_eintragen.py
+  --offen <gebiet>` gibt die offenen als Stapel aus, mit Datei:Zeile; ein
+  Helfer füllt `en`, `fr`, `it`, und `sprache_eintragen.py stapel.json`
+  trägt nur ein, was die Prüfungen besteht. Weist es ein gewöhnliches Wort
+  ab, weil das Lexikon damit einen Begriff meint (moment, angle, volta),
+  wird umschrieben. Je Stapel eine Stichprobe aufgelöst lesen
+  (`lexikon.aufgeloest`), und was fürs Gegenlesen auffiel, kommt in
+  [[TODO]].
 - **Die Schrift:** im Englischen “…”, im Französischen «␣…␣» mit schmalem
   festem Leerzeichen, auch vor «:», «;», «!» und «?», im Italienischen
   «…»; der Apostroph ist ’. `tests/test_sprachen.py` prüft es.
