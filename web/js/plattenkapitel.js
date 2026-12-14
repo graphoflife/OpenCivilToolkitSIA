@@ -23,7 +23,7 @@ import {
 import { SUCHE } from './bewehrungssuche.js';
 import { el, zahlfeld } from './dom.js';
 import { anfuegenKnopf, fallkopf, fallzeile } from './faelle.js';
-import { fehltHinweis, schalter, standOhne, zeilenstand } from './kapitel.js';
+import { fallstand, fehltHinweis, schalter, standOhne, zeilenstand } from './kapitel.js';
 import { xLagen } from './lagen.js';
 import { span } from './mathe.js';
 import {
@@ -141,7 +141,7 @@ const TRAGSICHERHEIT = {
   bezug: (q) => `${jeB(q)} · V je m`,
   hilfe: HILFE.tragsicherheit,
   inhalt: tragsicherheitInhalt,
-  stand: (q) => zeilenstand(q.kombinationen, 'Einwirkung', 'Einwirkungen', 'keine Einwirkung'),
+  stand: (q) => zeilenstand(q.kombinationen, (n) => t('{n} {n:Einwirkung|Einwirkungen}', { n }), t('keine Einwirkung')),
 };
 
 const VERFORMUNG = {
@@ -150,7 +150,7 @@ const VERFORMUNG = {
   bezug: () => 'w in mm · L in m · nur x',
   hilfe: HILFE.verformung,
   inhalt: verformungInhalt,
-  stand: (q) => standOhne(zeilenstand(q.verformung?.faelle, 'Fall', 'Fälle', 'kein Fall'), ohneX(q)),
+  stand: (q) => standOhne(zeilenstand(q.verformung?.faelle, fallstand, t('kein Fall')), ohneX(q)),
 };
 
 /**

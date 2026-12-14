@@ -7,6 +7,25 @@ Wer das Werkzeug bloss benutzen will, liest [README.md](../../README.md).
 
 ---
 
+## 2026-12-14 · Sprachen 7.6: der Unterbau der Seite
+
+Bevor die Module der Seite einzeln übersetzt werden, sprechen ihre
+gemeinsamen Bausteine in Vorlagen: die Zählzeile einer Kachel nimmt einen
+ganzen Satz statt zweier Wörter (`zeilenstand(liste, (n) => t('{n}
+{n:Schicht|Schichten}', { n }), t('keine Schicht'))`, für Fälle
+`fallstand`), dazu ein/aus, «– wählen –» und die übrigen Platzhalter der
+Auswahl, das Namensfeld und `aufzaehlen` – «a, b und c» in jeder Sprache,
+gleich wie `aufgezaehlt` im Kern.
+
+- **Keine Variable heisst `t`**, wo ein Modul `t` einführt: im Pfahl hiess
+  so der ganze Eintrag (`(t) => t.schichten`), jetzt `pfahl`. Ein Test
+  sucht jede Bindung des Namens.
+- **Die Tests von `zustand.js` und `arten.js`** laden ihr Modul aus einer
+  Kopie der Seite (`ausfuehren_in_seite`): mit `t` lädt es `sprache.js`,
+  und eine `data:`-Adresse hat keinen Ort, von dem aus das ginge.
+- **Der Zähler** rechnet das Stück einer Zeichenkette nach `${…}` zu ihr:
+  steht sie in `Error(…)`, zählt auch das Stück nicht.
+
 ## 2026-12-13 · Sprachen 7.5: die Karten der Übersicht übersetzt
 
 Titel, Tabellenköpfe und Sätze der Karten – «Kein Nachweis geführt.»,

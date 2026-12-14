@@ -10,22 +10,19 @@ Kennung, und ein neuer Eintrag und eine Kopie heissen wie im Kern. Eine
 Antwort des Kerns gilt nur fuer den Stand, zu dem gefragt wurde. Was eine
 Tat aendern wuerde, laesst sich vormerken, ohne dass sie es aendert.
 
-Das Modul wird node als ``data:``-Adresse gegeben (:mod:`tests.node`).
+Das Modul lädt node aus einer Kopie der Seite (:func:`tests.node.ausfuehren_in_seite`).
 Ohne node wird uebersprungen.
 """
 
-import base64
 import json
 import unittest
-from pathlib import Path
 
 from opencivil.projekt.namen import naechster_name
-from tests.node import NODE, ausfuehren
+from tests.node import NODE, ausfuehren_in_seite
 
-WURZEL = Path(__file__).resolve().parents[1]
 
 PROGRAMM = r"""
-const z = await import('data:text/javascript;base64,%s');
+const z = await import('./zustand.js');
 const abgelegt = [];
 const gemeldet = [];
 z.ablageEinrichten((p) => abgelegt.push(JSON.stringify(p)));
@@ -138,8 +135,7 @@ NAMEN = [["Platte", [], " "], ["Platte", ["Platte 1", "Platte 3"], " "],
 class TestEintraegeUeberIhreKennung(unittest.TestCase):
     @classmethod
     def setUpClass(cls):
-        modul = base64.b64encode((WURZEL / "web" / "js" / "zustand.js").read_bytes()).decode()
-        cls.ergebnis = ausfuehren(f"const NAMEN = {json.dumps(NAMEN)};\n" + PROGRAMM % modul)
+        cls.ergebnis = ausfuehren_in_seite(f"const NAMEN = {json.dumps(NAMEN)};\n" + PROGRAMM)
 
     def test_der_start_legt_die_mappe_ab(self):
         """Das gezeigte Projekt gehoert zur Mappe; abgelegt wird sie, nicht das Projekt."""

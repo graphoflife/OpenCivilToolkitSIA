@@ -35,6 +35,7 @@ import {
 } from './dom.js';
 import { kapitelFenster, kapitelPanel, zeilenstand } from './kapitel.js';
 import { diagrammzeilen, lastenKapitel, lastfallWaehlen } from './lastfaelle.js';
+import { t } from './sprache.js';
 import {
   eintragAendern, eintragVon, feldangabe, katalog, stellungWort, zustand,
 } from './zustand.js';
@@ -344,7 +345,7 @@ const KAPITEL = [
           groessen: (zeile) => groessenDer(d, zeile), vorlage: 'deckendiagramm',
           zusatz: (zeile, aendern) => ortWahl(d, zeile, aendern),
         }),
-        stand: (d) => zeilenstand(d.diagramme, 'Diagramm', 'Diagramme', 'kein Diagramm'),
+        stand: (d) => zeilenstand(d.diagramme, (n) => t('{n} {n:Diagramm|Diagramme}', { n }), t('kein Diagramm')),
       },
     ],
   },

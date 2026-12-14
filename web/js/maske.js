@@ -14,6 +14,7 @@ import { api } from './api.js';
 import { feld } from './bausteine.js';
 import { el, melden, zahlfeld } from './dom.js';
 import { span } from './mathe.js';
+import { t } from './sprache.js';
 import {
   feldangabe, istSandbox, katalog, vormerken, zustand,
 } from './zustand.js';
@@ -212,9 +213,9 @@ export function namensfeld({
 export async function nameUebernehmen(feld, bisher, { pruefen = () => '', setzen }) {
   const name = feld.value;
   const grund = name.trim() ? (await pruefen(name)) || (await geprueftTun(() => setzen(name)))
-    : 'Ein Name kann nicht leer sein';
+    : t('Ein Name kann nicht leer sein');
   if (!grund) return;
-  melden(`${grund}: «${bisher}» bleibt.`, true);
+  melden(t('{grund}: «{bisher}» bleibt.', { grund, bisher }), true);
   feld.value = bisher;
 }
 
@@ -223,7 +224,7 @@ export async function nameUebernehmen(feld, bisher, { pruefen = () => '', setzen
  * steht daneben. Bei der Sandbox gesperrt (`sandboxName`).
  */
 export function bezeichnung(eintrag, aendern, hilfe) {
-  return feld('Bezeichnung', namensfeld({
+  return feld(t('Bezeichnung'), namensfeld({
     wert: eintrag.name, setzen: (name) => aendern((x) => { x.name = name; }), ...sandboxName(eintrag),
   }), hilfe);
 }
@@ -235,6 +236,6 @@ export function bezeichnung(eintrag, aendern, hilfe) {
  */
 export function sandboxName(eintrag) {
   return istSandbox(eintrag.kennung)
-    ? { gesperrt: true, titel: 'Die Sandbox heisst immer so – eine Kopie (⧉) bekommt einen eigenen Namen' }
+    ? { gesperrt: true, titel: t('Die Sandbox heisst immer so – eine Kopie (⧉) bekommt einen eigenen Namen') }
     : {};
 }

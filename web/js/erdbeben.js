@@ -31,6 +31,7 @@ import { bauteilliste, beschreibung, karte, panel, wahlBlock, wahlSchalter } fro
 import { bezeichnung, eingabegruppen, vorgabefelder, vorgabetitel } from './maske.js';
 import { el, zahlfeld } from './dom.js';
 import { anfuegenKnopf, fallkopf, fallzeile } from './faelle.js';
+import { t } from './sprache.js';
 import { standortWahl, standortWort } from './standort.js';
 import {
   gruppenkapitel, kapitelFenster, kapitelPanel, standOhne, zeilenstand,
@@ -212,7 +213,7 @@ const GESCHOSSE = {
     h.geschosse.length ? fallkopf(koepfe('geschoss', h.geschosse[0], GESCHOSS)) : null,
     ...vonOben(h).map((i) => geschossZeile(h, i)),
   ].filter(Boolean))],
-  stand: (h) => zeilenstand(h.geschosse, 'Geschoss', 'Geschosse', 'kein Geschoss'),
+  stand: (h) => zeilenstand(h.geschosse, (n) => t('{n} {n:Geschoss|Geschosse}', { n }), t('kein Geschoss')),
 };
 
 /**

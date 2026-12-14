@@ -94,12 +94,12 @@ function kante(p, q, n, gelenkig) {
   const [a, b] = [p, q].map(([x, y]) => [x + n[0] * ab, y + n[1] * ab]);
   const laenge = Math.hypot(b[0] - a[0], b[1] - a[1]);
   if (laenge < 1) return g;
-  const t = [(b[0] - a[0]) / laenge, (b[1] - a[1]) / laenge];
+  const tangente = [(b[0] - a[0]) / laenge, (b[1] - a[1]) / laenge];
   const punkt = ([x, y]) => `${x.toFixed(1)} ${y.toFixed(1)}`;
   const d = [`M${punkt(a)} L${punkt(b)}`];
   for (let s = RAND.teilung / 2; s <= laenge; s += RAND.teilung) {
-    const fuss = [a[0] + t[0] * s, a[1] + t[1] * s];
-    const ende = [fuss[0] + n[0] * RAND.schraffur - t[0] * 4, fuss[1] + n[1] * RAND.schraffur - t[1] * 4];
+    const fuss = [a[0] + tangente[0] * s, a[1] + tangente[1] * s];
+    const ende = [fuss[0] + n[0] * RAND.schraffur - tangente[0] * 4, fuss[1] + n[1] * RAND.schraffur - tangente[1] * 4];
     d.push(`M${punkt(fuss)} L${punkt(ende)}`);
   }
   g.append(svgEl('path', { d: d.join(' '), class: 'mw-rand-linie' }));
@@ -108,7 +108,7 @@ function kante(p, q, n, gelenkig) {
     for (let i = 0; i < anzahl; i += 1) {
       const s = ((i + 0.5) * laenge) / anzahl;
       g.append(svgEl('circle', {
-        cx: (p[0] + t[0] * s + n[0] * (ab / 2)).toFixed(1), cy: (p[1] + t[1] * s + n[1] * (ab / 2)).toFixed(1),
+        cx: (p[0] + tangente[0] * s + n[0] * (ab / 2)).toFixed(1), cy: (p[1] + tangente[1] * s + n[1] * (ab / 2)).toFixed(1),
         r: RAND.gelenk, class: 'mw-gelenk',
       }));
     }

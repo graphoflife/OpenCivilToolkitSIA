@@ -16,6 +16,7 @@
 
 import { auswahl, el } from './dom.js';
 import { sinnbild } from './sinnbilder.js';
+import { t } from './sprache.js';
 import {
   feldangabe, istSandbox, katalog, materialien, panelUmschalten, zustand,
 } from './zustand.js';
@@ -36,7 +37,7 @@ export function gemeinsam(werte) {
 /** Die Stellungen eines Schalters oder einer Liste -- bei VAR mit «Var» vorneweg. */
 export function mitVar(werte, gewaehlt) {
   return gewaehlt === VAR ? [{
-    wert: VAR, beschriftung: 'Var', titel: 'Die gewählten unterscheiden sich – was man wählt, gilt für alle',
+    wert: VAR, beschriftung: 'Var', titel: t('Die gewählten unterscheiden sich – was man wählt, gilt für alle'),
   }, ...werte] : werte;
 }
 
@@ -65,8 +66,9 @@ export function materialliste({
     wert: m.kennung, beschriftung: m.name || m.sorte, gruppe: arten.length > 1 ? namen[i] : '',
   })));
   const werte = [...stoffe, ...zusatz];
-  const name = arten.length > 1 ? 'Material' : namen[0];
-  const fehlt = stoffe.length ? `– ${name} wählen –` : `– noch ${angabe.keines} im Projekt –`;
+  const name = arten.length > 1 ? t('Material') : namen[0];
+  const fehlt = stoffe.length ? t('– {name} wählen –', { name })
+    : t('– noch {keines} im Projekt –', { keines: angabe.keines });
   return auswahl({
     werte: gewaehlt === VAR || werte.some((x) => x.wert === gewaehlt) ? mitVar(werte, gewaehlt)
       : [{ wert: gewaehlt, beschriftung: fehlt }, ...werte],
@@ -91,13 +93,13 @@ export function bauteilliste({
   alle, gewaehlt, setzen, titel = '', inSandbox = false,
 }) {
   const liste = alle.filter((x) => !istSandbox(x.kennung) || inSandbox || x.kennung === gewaehlt);
-  const leer = liste.length ? '– wählen –'
-    : alle.length ? '– nur die Sandbox: erst kopieren (⧉) –' : '– noch keine im Projekt –';
+  const leer = liste.length ? t('– wählen –')
+    : alle.length ? t('– nur die Sandbox: erst kopieren (⧉) –') : t('– noch keine im Projekt –');
   const werte = [{ wert: '', beschriftung: leer },
     ...liste.map((x) => ({ wert: x.kennung, beschriftung: x.name }))];
   return auswahl({
     werte: !gewaehlt || alle.some((x) => x.kennung === gewaehlt) ? werte
-      : [{ wert: gewaehlt, beschriftung: '– gelöscht, neu wählen –' }, ...werte],
+      : [{ wert: gewaehlt, beschriftung: t('– gelöscht, neu wählen –') }, ...werte],
     gewaehlt,
     titel,
     beiAenderung: setzen,
@@ -110,7 +112,7 @@ export function bauteilliste({
  */
 export function beschreibung(eintrag, aendern, { zeilen = 2, stil = {} } = {}) {
   return el('div.beschreibung', { style: stil }, [
-    el('label', { text: 'Beschreibung' }),
+    el('label', { text: t('Beschreibung') }),
     el('textarea', {
       rows: zeilen, value: eintrag.beschreibung || '',
       on: { change: (e) => aendern((x) => { x.beschreibung = e.target.value; }) },
@@ -251,7 +253,7 @@ export function bildDer(k) {
 export function unfertigHinweis(unfertig) {
   return unfertig
     ? el(unfertig.falsch ? 'div.hinweis.hinweis-warnung' : 'div.hinweis', {},
-      [el('b', { text: 'Nichts zu rechnen: ' }), `${unfertig.grund}.`])
+      [el('b', { text: `${t('Nichts zu rechnen:')} ` }), `${unfertig.grund}.`])
     : null;
 }
 
@@ -329,7 +331,7 @@ export function wahlSchalter({ werte, gewaehlt, setzen, titel = '', klasse = '' 
 export function verhaltenSchalter(gewaehlt, setzen) {
   return wahlSchalter({
     werte: mitVar(katalog('verhalten'), gewaehlt), gewaehlt, setzen,
-    titel: 'Drainiert mit wirksamen Spannungen, undrainiert mit totalen',
+    titel: t('Drainiert mit wirksamen Spannungen, undrainiert mit totalen'),
   });
 }
 
@@ -370,13 +372,13 @@ export function wahlBlock(beschriftung, wahl) {
  * Beide Hälften gleich breit und die Zeichen mittig: ✓ und ✗ sind verschieden
  * breit, und bei symmetrischem Innenabstand wurde der Schalter dadurch schief.
  */
-export function hakenSchalter(an, setzen, was = 'Nachweis') {
+export function hakenSchalter(an, setzen, was = t('Nachweis')) {
   // Ein oder aus: «wird geführt» passte zum Nachweis, nicht zu «Bügel
   // mitsuchen» oder «Längszugkraft» (bis 2026-11-19).
   return zweiSchalter({
     stellungen: [[true, '✓', 'ist-ja'], [false, '✗', 'ist-nein']],
     gewaehlt: !!an, setzen, klasse: '.schalter-haken',
-    titel: `${was}: ${an ? 'ein – Klicken schaltet aus' : 'aus – Klicken schaltet ein'}`,
+    titel: an ? t('{was}: ein – Klicken schaltet aus', { was }) : t('{was}: aus – Klicken schaltet ein', { was }),
   });
 }
 
@@ -400,12 +402,12 @@ export function hakenSchalter(an, setzen, was = 'Nachweis') {
 export function erklaerung(zeilen, formel = '') {
   const blase = el('span.erklaerung-blase', {}, [
     el('span.erklaerung-zeilen', {}, zeilen.map(([schluessel, text]) =>
-      el('span', {}, [el('b', { text: `${schluessel}: ` }), text]))),
+      el('span', {}, [el('b', { text: `${t('{schluessel}:', { schluessel })} ` }), text]))),
     formel ? el('code', { text: formel }) : null,
   ]);
   const zeichen = el('button.erklaerung-zeichen', {
     text: '?', type: 'button',
-    'aria-label': 'Erklärung anzeigen', 'aria-expanded': 'false',
+    'aria-label': t('Erklärung anzeigen'), 'aria-expanded': 'false',
   });
   const zettel = el('span.erklaerung', {}, [zeichen, blase]);
 
@@ -432,7 +434,7 @@ export function erklaerung(zeilen, formel = '') {
 export function tabelle(kopf, zeilen, { textspalten = 1 } = {}) {
   const text = (i) => i < textspalten;
   return el('div.tabelle-huelle', {}, [el('table.bs-tabelle', {}, [
-    el('thead', {}, [el('tr', {}, kopf.map((t, i) => el(text(i) ? 'th.bs-text' : 'th', { text: t })))]),
-    el('tbody', {}, zeilen.map((z) => el('tr', {}, z.map((t, i) => el(text(i) ? 'td' : 'td.bs-zahl', { text: t }))))),
+    el('thead', {}, [el('tr', {}, kopf.map((inhalt, i) => el(text(i) ? 'th.bs-text' : 'th', { text: inhalt })))]),
+    el('tbody', {}, zeilen.map((z) => el('tr', {}, z.map((inhalt, i) => el(text(i) ? 'td' : 'td.bs-zahl', { text: inhalt }))))),
   ])]);
 }

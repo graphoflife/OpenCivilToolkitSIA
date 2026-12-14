@@ -36,23 +36,26 @@ import { el } from './dom.js';
 import { fenster, fensterOeffnen } from './fenster.js';
 import { span } from './mathe.js';
 import { sinnbild } from './sinnbilder.js';
+import { t } from './sprache.js';
 
-/** «1 Einwirkung», «3 Einwirkungen». */
-function anzahl(n, eins, mehr) {
-  return `${n} ${n === 1 ? eins : mehr}`;
-}
+/** «1 Fall», «3 Fälle» -- der Stand der meisten Listen von Fällen. */
+export const fallstand = (n) => t('{n} {n:Fall|Fälle}', { n });
 
 /** Wie viele Zeilen einer Liste gerechnet werden -- ausgeschaltete stehen nur da. */
 export const eingeschaltet = (liste) => (liste || []).filter((k) => k.aktiv !== false).length;
 
-/** Eine Liste als Stand: «2 Fälle», ohne eingeschaltete Zeile `keins` -- «kein Fall». */
-export function zeilenstand(liste, eins, mehr, keins) {
+/**
+ * Eine Liste als Stand: «2 Fälle», ohne eingeschaltete Zeile `keins` --
+ * «kein Fall». `anzahl(n)` gibt den Satz zur Zahl, etwa `fallstand` -- oder
+ * eine eigene Funktion, die eine Vorlage mit der Mehrzahl einsetzt.
+ */
+export function zeilenstand(liste, anzahl, keins) {
   const n = eingeschaltet(liste);
-  return { an: n > 0, text: n ? anzahl(n, eins, mehr) : keins };
+  return { an: n > 0, text: n ? anzahl(n) : keins };
 }
 
 /** Ein Schalter als Stand: ein oder aus. */
-export const schalter = (an) => ({ an, text: an ? 'ein' : 'aus' });
+export const schalter = (an) => ({ an, text: an ? t('ein', {}, 'schalter') : t('aus', {}, 'schalter') });
 
 /**
  * Ein Stand, dem noch etwas fehlt: der Knopf sagt, was -- nicht «1 Fall» in
@@ -65,7 +68,7 @@ export function standOhne(stand, fehlt) {
 
 /** Dasselbe im Fenster, über den Fällen, grau wie alles, was nur fehlt -- oder nichts. */
 export function fehltHinweis(fehlt) {
-  return fehlt ? el('p.hinweis', { text: `Noch ${fehlt} – so rechnet kein Fall.` }) : null;
+  return fehlt ? el('p.hinweis', { text: t('Noch {fehlt} – so rechnet kein Fall.', { fehlt }) }) : null;
 }
 
 /**
@@ -79,10 +82,10 @@ export function gebrauchsstand(liste, einwirkungen) {
   const eigene = eingeschaltet(liste.faelle);
   const teile = [
     liste.aus_tragsicherheit && eingeschaltet(einwirkungen) ? `${liste.anteil} %` : null,
-    eigene ? anzahl(eigene, 'Fall', 'Fälle') : null,
+    eigene ? fallstand(eigene) : null,
   ].filter(Boolean);
   if (teile.length) return { an: true, text: teile.join(' + ') };
-  return { an: false, text: liste.aus_tragsicherheit ? 'keine Einwirkung' : 'kein Fall' };
+  return { an: false, text: liste.aus_tragsicherheit ? t('keine Einwirkung') : t('kein Fall') };
 }
 
 /**
@@ -119,7 +122,7 @@ export function gruppenkapitel(vorgaben, gruppe, {
     titel: fenstertitel,
     hilfe,
     inhalt: () => [karte('', zeilen)],
-    stand: () => standOhne({ an: true, text: teile.flatMap((t, i) => (i ? [', ', t] : [t])) }, fehlt),
+    stand: () => standOhne({ an: true, text: teile.flatMap((teil, i) => (i ? [', ', teil] : [teil])) }, fehlt),
   };
 }
 

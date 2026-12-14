@@ -150,7 +150,7 @@ const EINWIRKUNGEN = {
       x.kombinationen.push(ausVorlage('grundbruchkombination', { name: name(x.kombinationen) }));
     })),
   ])],
-  stand: (g) => zeilenstand(g.kombinationen, 'Kombination', 'Kombinationen', 'keine Kombination'),
+  stand: (g) => zeilenstand(g.kombinationen, (n) => t('{n} {n:Kombination|Kombinationen}', { n }), t('keine Kombination')),
 };
 
 /**

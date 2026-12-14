@@ -403,9 +403,9 @@ function vorzeichenbild(einachsig, { torsion = true } = {}) {
     role: 'img', 'aria-label': `Vorzeichen: ${teile.join(', ')}`,
   });
   const text = (x, y, inhalt, klasse = '', anker = 'middle') => {
-    const t = svgEl('text', { x, y, 'text-anchor': anker, class: klasse });
-    t.textContent = inhalt;
-    return t;
+    const knoten = svgEl('text', { x, y, 'text-anchor': anker, class: klasse });
+    knoten.textContent = inhalt;
+    return knoten;
   };
   const pfeil = (x1, y1, x2, y2, klasse) => {
     const g = svgEl('g', { class: klasse });
@@ -430,9 +430,9 @@ function vorzeichenbild(einachsig, { torsion = true } = {}) {
   bild.append(text(sx, u + 15, 'Zug: M_y > 0', 'vz-zugtext'));
   if (!einachsig) {
     bild.append(svgEl('line', { x1: l, y1: o, x2: l, y2: u, class: 'vz-zug' }));
-    const t = text(l - 8, sy, 'Zug: M_z > 0', 'vz-zugtext');
-    t.setAttribute('transform', `rotate(-90 ${l - 8} ${sy})`);
-    bild.append(t);
+    const zugtext = text(l - 8, sy, 'Zug: M_z > 0', 'vz-zugtext');
+    zugtext.setAttribute('transform', `rotate(-90 ${l - 8} ${sy})`);
+    bild.append(zugtext);
   }
 
   // Achsen in Richtung der positiven Querkräfte.
@@ -483,7 +483,7 @@ function tragsicherheit(art) {
     hilfe: art.hilfe,
     inhalt: (analyse) => [...lastfallAngaben(analyse, art),
       art.schubwaende ? schubwandAngaben(analyse) : null],
-    stand: (a) => zeilenstand(a.lastfaelle, 'Lastfall', 'Lastfälle', 'kein Lastfall'),
+    stand: (a) => zeilenstand(a.lastfaelle, (n) => t('{n} {n:Lastfall|Lastfälle}', { n }), t('kein Lastfall')),
   };
 }
 

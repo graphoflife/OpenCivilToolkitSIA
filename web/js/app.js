@@ -327,7 +327,7 @@ function griffeEinrichten() {
       // Gemessen statt gerechnet: die rechte Tafel hat keine eigene Variable.
       // Was tatsächlich auf dem Schirm steht, weiss nur das Layout selbst.
       const [links, mitte, rechts] = [...document.querySelectorAll('.tafel')]
-        .map((t) => t.getBoundingClientRect().width);
+        .map((fach) => fach.getBoundingClientRect().width);
 
       // Wie weit der Griff nach links und rechts darf, bevor eine Tafel ihre
       // Mindestbreite unterschreitet. Nie negativ: ist ohnehin kein Platz
@@ -408,7 +408,7 @@ const BEDIENBAR = 'input, select, textarea';
 function fokusMerken() {
   const aktiv = document.activeElement;
   if (!aktiv || !aktiv.matches?.(BEDIENBAR)) return null;
-  const tafel = tafeln().find((t) => t?.contains(aktiv));
+  const tafel = tafeln().find((fach) => fach?.contains(aktiv));
   if (!tafel) return null;
 
   // selectionStart wirft bei manchen Eingabearten (Zahlenfeldern etwa) statt
@@ -506,8 +506,8 @@ function ankerZurueck(tafel, anker) {
  * keiner wiederzufinden ist, wenigstens über die alte Scrollposition.
  */
 function ohneSprung(zeichnen) {
-  const vorher = tafeln().map((t) => ({
-    tafel: t, stand: t?.scrollTop ?? 0, anker: ankerMerken(t),
+  const vorher = tafeln().map((fach) => ({
+    tafel: fach, stand: fach?.scrollTop ?? 0, anker: ankerMerken(fach),
   }));
   const merkmal = fokusMerken();
 

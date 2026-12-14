@@ -399,6 +399,50 @@ class TestKeinLokalesT(unittest.TestCase):
                     self.assertFalse(lokal, "eine Variable T verdeckt die Vorlage")
 
 
+class TestKeinLokalesTInDerSeite(unittest.TestCase):
+    """
+    Wer ``t`` aus ``sprache.js`` einführt, nennt keine Variable so: ein
+    ``(t) => t.schichten`` verdeckte die Übersetzung, und jeder Satz darin
+    scheiterte erst, wenn er gezeigt wird (2026-12-14).
+    """
+
+    #: Wo ``t`` gebunden wird: deklariert, als Parameter, ausgepackt.
+    BINDUNG = re.compile(r"\b(?:const|let|var)\s+t\b|\bt\s*=>|[(,]\s*t\s*(?:[,)=]|$)"
+                         r"|[{,]\s*t\s*[,}]", re.M)
+
+    @staticmethod
+    def ohne_texte(text: str) -> str:
+        """Der Code ohne Kommentare, Texte und Zeilen ``import``: was bleibt, bindet Namen."""
+        teile, stelle = [], 0
+        for anfang, ende, _ in quellen._literale_js(text):
+            teile += [text[stelle:anfang], "''" + "\n" * text.count("\n", anfang, ende)]
+            stelle = ende
+        code = "".join(teile) + text[stelle:]
+        leer = lambda m: " " + "\n" * m.group().count("\n")  # noqa: E731 -- die Zeilen bleiben
+        code = re.sub(r"//[^\n]*|/\*.*?\*/", leer, code, flags=re.S)
+        return re.sub(r"^import \{[^}]*\} from [^;]*;", leer, code, flags=re.M | re.S)
+
+    def test_kein_modul_verdeckt_die_uebersetzung(self) -> None:
+        for pfad in sorted((WURZEL / "web" / "js").glob("*.js")):
+            text = pfad.read_text(encoding="utf-8")
+            if not re.search(r"^import \{[^}]*\bt\b[^}]*\} from './sprache.js';", text, re.M):
+                continue
+            code = self.ohne_texte(text)
+            stellen = [code.count("\n", 0, m.start()) + 1 for m in self.BINDUNG.finditer(code)]
+            with self.subTest(datei=pfad.name):
+                self.assertEqual(stellen, [], "eine Variable t verdeckt die Übersetzung")
+
+    def test_die_suche_findet_jede_bindung(self) -> None:
+        for code in ("const t = 1;", "(t) => t.x", "t => 1", "function f(a, t) {}",
+                     "const { a, t } = b;", "for (let t of x) {}", "f(a, t = 1)"):
+            with self.subTest(code=code):
+                self.assertTrue(self.BINDUNG.search(self.ohne_texte(code)))
+        for code in ("t('Satz')", "x.t = 1", "import { el, t } from './sprache.js';",
+                     "// (t) => t", "f('(t) =>')", "const tt = 1;", "a.t(1)"):
+            with self.subTest(code=code):
+                self.assertFalse(self.BINDUNG.search(self.ohne_texte(code)))
+
+
 class TestUmschreiben(unittest.TestCase):
     """Ein deutscher Text wird eine Vorlage -- und gibt danach Zeichen für Zeichen dasselbe."""
 

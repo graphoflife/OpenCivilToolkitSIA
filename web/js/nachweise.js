@@ -28,9 +28,10 @@ import {
   anfuegenKnopf, fallkopf, fallzeile, formelkopf,
 } from './faelle.js';
 import {
-  eingeschaltet, fehltHinweis, gebrauchsstand, schalter, standOhne, zeilenstand,
+  eingeschaltet, fallstand, fehltHinweis, gebrauchsstand, schalter, standOhne, zeilenstand,
 } from './kapitel.js';
 import { mitFormelzeichen } from './mathe.js';
+import { t } from './sprache.js';
 import {
   ausVorlage, eintragAendern, eintragVon, feldangabe, katalog, naechsterName, stellung,
 } from './zustand.js';
@@ -68,7 +69,7 @@ export function nachweisKapitel(ort) {
       name: 'Knicken', titel: 'Knicken', bezug: ort.bezug,
       hilfe: { zeilen: [...knicken.zeilen, ...ort.hilfe.knicken.zeilen], formel: knicken.formel },
       inhalt: (e) => knickInhalt(e, ort),
-      stand: (e) => standOhne(zeilenstand(e.knickfaelle, 'Fall', 'Fälle', 'kein Fall'), ort.knick.fehlt(e)),
+      stand: (e) => standOhne(zeilenstand(e.knickfaelle, fallstand, t('kein Fall')), ort.knick.fehlt(e)),
     },
     {
       schluessel: 'duktilitaet',
@@ -129,7 +130,7 @@ export function analysenKapitel(ort) {
     bezug: (e) => `Spannung-Dehnung-Analyse · ${(ort.bezugAnalyse || ort.bezug)(e)}`,
     inhalt: (e) => analyseInhalt(e, a.wert, ort),
     stand: (e) => zeilenstand((e.spannungsfaelle || []).filter((k) => k.art === a.wert),
-      'Diagramm', 'Diagramme', 'kein Diagramm'),
+      (n) => t('{n} {n:Diagramm|Diagramme}', { n }), t('kein Diagramm')),
   }));
 }
 

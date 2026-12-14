@@ -532,9 +532,14 @@ def _ist_schluessel_js(text: str, anfang: int, ende: int) -> bool:
 def _texte_js(pfad: Path) -> Iterator[Tuple[int, str]]:
     text = pfad.read_text(encoding="utf-8")
     vorlagen_stellen = [(a, e) for _, a, e in seitensprache.stellen_in(text, _relativ(pfad))]
+    beginn = 0          # wo die Zeichenkette in Backticks begann, deren Stück nach ${…} folgt
     for anfang, ende, wert in _literale_js(text):
+        if text[anfang] != "}":
+            beginn = anfang
+        # Ein Stück nach ${…} gehört zur Zeichenkette davor: steht sie in
+        # Error(…), ist es auch kein Text der Oberfläche.
         if any(a <= anfang < e for a, e in vorlagen_stellen) \
-                or _ist_schluessel_js(text, anfang, ende):
+                or _ist_schluessel_js(text, beginn, ende):
             continue
         yield text.count("\n", 0, anfang) + 1, wert
 

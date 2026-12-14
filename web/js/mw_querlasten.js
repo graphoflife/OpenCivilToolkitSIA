@@ -30,6 +30,7 @@ import { zahlText } from './cad_ansicht.js';
 import { auswahl, el, zahlfeld } from './dom.js';
 import { zeilenstand } from './kapitel.js';
 import { span } from './mathe.js';
+import { t } from './sprache.js';
 import { standortWahl } from './standort.js';
 import {
   ausVorlage, eintragAendern, feldangabe, katalog, neueKennung, zustand,
@@ -42,7 +43,7 @@ const zeichendaten = (kennung) => zustand.loesung?.zeichendaten?.[kennung] || nu
 const stellungen = (liste) => katalog('mauerwerk', liste);
 
 /** Womit die Kennung einer Querlast beginnt: aus der Tafel der Teile (`TEILE` in opencivil/projekt/mauerwerk.py). */
-const vorsilbe = () => katalog('mauerwerk', 'teile').find((t) => t.liste === 'querlasten').vorsilbe;
+const vorsilbe = () => katalog('mauerwerk', 'teile').find((teil) => teil.liste === 'querlasten').vorsilbe;
 
 const HILFE = [
   ['Querlast', 'quer zur Wand, gleichmässig über ihre ganze Ansicht, in einem Lastfall – mehrere im selben Lastfall zählen zusammen'],
@@ -154,5 +155,5 @@ export const QUERLASTEN = {
       on: { click: () => neueQuerlast(w) },
     })]),
   ].filter(Boolean),
-  stand: (w) => zeilenstand(w.querlasten, 'Querlast', 'Querlasten', 'keine'),
+  stand: (w) => zeilenstand(w.querlasten, (n) => t('{n} {n:Querlast|Querlasten}', { n }), t('keine')),
 };

@@ -25,6 +25,7 @@ import { anfuegenKnopf, fallkopf, fallzeile } from './faelle.js';
 import {
   gruppenkapitel, kapitelFenster, kapitelPanel, zeilenstand,
 } from './kapitel.js';
+import { t } from './sprache.js';
 import { ausVorlage, eintragAendern, feldangabe, katalog } from './zustand.js';
 
 const HILFE = {
@@ -99,7 +100,7 @@ const SCHICHTEN = {
       x.schichten.push(ausVorlage('schicht', { name: name(x.schichten) }));
     })),
   ])],
-  stand: (s) => zeilenstand(s.schichten, 'Schicht', 'Schichten', 'keine Schicht'),
+  stand: (s) => zeilenstand(s.schichten, (n) => t('{n} {n:Schicht|Schichten}', { n }), t('keine Schicht')),
 };
 
 /** Die Kacheln: je Gruppe der Vorgaben eine, die Schichten vor dem Nachweis. */

@@ -3,21 +3,18 @@ Die Bauteilarten der Oberflaeche (``web/js/arten.js``) gegen den Steckbrief
 des Kerns (``BAUTEILE``): Liste, Vorsilbe und Namensraum stehen an beiden
 Stellen und muessen gleich sein.
 
-Das Modul wird node als ``data:``-Adresse gegeben (:mod:`tests.node`).
+Das Modul lädt node aus einer Kopie der Seite (:func:`tests.node.ausfuehren_in_seite`).
 Ohne node wird uebersprungen.
 """
 
-import base64
 import unittest
-from pathlib import Path
 
 from opencivil.projekt import BAUTEILE
-from tests.node import NODE, ausfuehren
+from tests.node import NODE, ausfuehren_in_seite
 
-WURZEL = Path(__file__).resolve().parents[1]
 
 PROGRAMM = r"""
-const m = await import('data:text/javascript;base64,%s');
+const m = await import('./arten.js');
 process.stdout.write(JSON.stringify(m.ARTEN));
 """
 
@@ -26,8 +23,7 @@ process.stdout.write(JSON.stringify(m.ARTEN));
 class TestArtenWieImKern(unittest.TestCase):
     @classmethod
     def setUpClass(cls):
-        modul = base64.b64encode((WURZEL / "web" / "js" / "arten.js").read_bytes()).decode()
-        cls.arten = ausfuehren(PROGRAMM % modul)
+        cls.arten = ausfuehren_in_seite(PROGRAMM)
 
     def test_dieselben_arten_in_derselben_reihenfolge(self):
         self.assertEqual([a["liste"] for a in self.arten], [art.liste for art in BAUTEILE])

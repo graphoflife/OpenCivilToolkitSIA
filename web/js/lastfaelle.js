@@ -31,6 +31,7 @@ import {
 } from './dom.js';
 import { anfuegenKnopf } from './faelle.js';
 import { zeilenstand } from './kapitel.js';
+import { t } from './sprache.js';
 import {
   ausVorlage, eintragAendern, eintragVon, katalog, kernTat, mitteAendern, neueKennung,
 } from './zustand.js';
@@ -59,7 +60,7 @@ const fallTat = (frage, wie) => kernTat(frage)
  */
 function lastenIn(eintrag, klasse) {
   return katalog('lastorte', klasse).flatMap((pfad) => pfad.split('.')
-    .reduce((teile, name) => teile.flatMap((t) => t[name]), [eintrag]));
+    .reduce((teile, name) => teile.flatMap((teil) => teil[name]), [eintrag]));
 }
 
 /**
@@ -155,13 +156,13 @@ export function lastenKapitel({ dazu = [], arten, ...optionen }) {
       {
         schluessel: 'lastfaelle', name: 'Lastfälle', titel: 'Lastfälle',
         inhalt: (e) => lastfaelleInhalt(e, optionen),
-        stand: (e) => zeilenstand(e.lastfaelle, 'Lastfall', 'Lastfälle', 'kein Lastfall'),
+        stand: (e) => zeilenstand(e.lastfaelle, (n) => t('{n} {n:Lastfall|Lastfälle}', { n }), t('kein Lastfall')),
       },
       ...dazu,
       {
         schluessel: 'kombinationen', name: 'Lastkombi­nationen', titel: 'Lastkombinationen',
         inhalt: (e) => kombinationenInhalt(e, { arten }),
-        stand: (e) => zeilenstand(e.kombinationen, 'Kombination', 'Kombinationen', 'keine'),
+        stand: (e) => zeilenstand(e.kombinationen, (n) => t('{n} {n:Kombination|Kombinationen}', { n }), t('keine')),
       },
     ],
   };

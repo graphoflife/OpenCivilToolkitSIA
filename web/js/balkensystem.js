@@ -43,6 +43,7 @@ import { kapitelFenster, kapitelPanel, zeilenstand } from './kapitel.js';
 import { groessenZeilen, reihenSchalter } from './profilwahl.js';
 import { diagrammzeilen, lastenKapitel, lastfallWaehlen } from './lastfaelle.js';
 import { rechenwahlZeile } from './nachweise.js';
+import { t } from './sprache.js';
 import {
   ausVorlage, eintragAendern, eintragVon, feldangabe, istSandbox, katalog, kennwertId, naechsterName, neueKennung,
   stellung, zustand,
@@ -120,14 +121,14 @@ function uebersicht(a) {
 
 function systemGruppe(system) {
   const art = systemart(system.kennung);
-  const t = texte(art);
+  const texteDerArt = texte(art);
   const aendern = (veraenderer) => eintragAendern(system.kennung, veraenderer);
-  return panel({ schluessel: `${art}/System`, titel: 'System', zusatz: t.zusatz, breit: true }, [
+  return panel({ schluessel: `${art}/System`, titel: 'System', zusatz: texteDerArt.zusatz, breit: true }, [
     // Der Lastfall der Zeichnung steht in ihrer Leiste, neben «Last».
-    bezeichnung(system, aendern, erklaerung(t.hilfe.vorzeichen.zeilen, t.hilfe.vorzeichen.formel)),
+    bezeichnung(system, aendern, erklaerung(texteDerArt.hilfe.vorzeichen.zeilen, texteDerArt.hilfe.vorzeichen.formel)),
     zeichenbereich(system, uebersicht),
     el('div.unterkapitel', {}, [
-      el('details.bs-vorzeichen-huelle', {}, [el('summary', { text: 'Vorzeichen' }), t.vorzeichenbild()]),
+      el('details.bs-vorzeichen-huelle', {}, [el('summary', { text: 'Vorzeichen' }), texteDerArt.vorzeichenbild()]),
       beschreibung(system, aendern),
     ]),
   ]);
@@ -598,12 +599,12 @@ const kapitelVon = (art) => [
       {
         schluessel: 'material', name: 'Material', titel: 'Materialien', hilfe: texte(art).hilfe.materialien,
         inhalt: materialienInhalt,
-        stand: (s) => zeilenstand(s.stabmaterialien, 'Material', 'Materialien', 'kein Material'),
+        stand: (s) => zeilenstand(s.stabmaterialien, (n) => t('{n} {n:Material|Materialien}', { n }), t('kein Material')),
       },
       {
         schluessel: 'querschnitte', name: 'Querschnitte', titel: 'Querschnitte', hilfe: texte(art).hilfe.querschnitte,
         inhalt: querschnitteInhalt,
-        stand: (s) => zeilenstand(s.querschnitte, 'Querschnitt', 'Querschnitte', 'kein Querschnitt'),
+        stand: (s) => zeilenstand(s.querschnitte, (n) => t('{n} {n:Querschnitt|Querschnitte}', { n }), t('kein Querschnitt')),
       },
     ],
   },
@@ -620,7 +621,7 @@ const kapitelVon = (art) => [
       {
         schluessel: 'statik', name: 'Statik-Analyse', titel: 'Statik-Analyse', hilfe: texte(art).hilfe.statik,
         inhalt: statikInhalt,
-        stand: (s) => zeilenstand(s.diagramme, 'Diagramm', 'Diagramme', 'kein Diagramm'),
+        stand: (s) => zeilenstand(s.diagramme, (n) => t('{n} {n:Diagramm|Diagramme}', { n }), t('kein Diagramm')),
       },
     ],
   },

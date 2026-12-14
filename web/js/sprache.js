@@ -26,6 +26,7 @@
  * In node, für die Tests, ist die Sprache Deutsch.
  */
 
+
 // Sprachen: geschrieben von «python3 -m opencivil.web.bruecke», nicht von Hand ändern
 export const SPRACHEN = {"de": "Deutsch", "en": "English", "fr": "Français", "it": "Italiano"};
 export const FERTIG = ["de"];
@@ -120,6 +121,17 @@ export function einsetzen(satz, werte, tafel, zusammenhang = '') {
  */
 export function t(satz, werte = {}, zusammenhang = '') {
   return einsetzen(satz, werte, TAFEL, zusammenhang);
+}
+
+/**
+ * «A», «A und B», «A, B und C» -- mit `wort` 'oder': «A, B oder C». In
+ * jeder Sprache mit ihrem Wort, wie `aufgezaehlt` im Kern
+ * (opencivil/core/sprache/text.py). Die Teile sind schon übersetzt.
+ */
+export function aufzaehlen(teile, wort = 'und') {
+  const verbinder = wort === 'oder' ? t('oder') : t('und');
+  return [teile.slice(0, -1).join(', '), teile[teile.length - 1] ?? '']
+    .filter(Boolean).join(` ${verbinder} `);
 }
 
 /**

@@ -11,6 +11,8 @@
  * nachgerechnet.
  */
 
+import { t } from './sprache.js';
+
 const zuhoerer = new Set();
 
 /** Unter diesem Schlüssel merkt sich der Browser die zugeklappten Panels. */
@@ -289,7 +291,7 @@ export function projektSetzen(projekt, weiteres = {}) {
 }
 
 /** Was eine Antwort des Kerns sagt, die zu spät kommt (`kernAntwort`). */
-export const VERALTET = 'Das Projekt hat sich inzwischen geändert – bitte noch einmal.';
+export const VERALTET = t('Das Projekt hat sich inzwischen geändert – bitte noch einmal.');
 
 /**
  * Die Antwort des Kerns auf `frage` -- eine oder mehrere Anfragen zum

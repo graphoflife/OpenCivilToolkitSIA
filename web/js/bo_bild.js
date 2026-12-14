@@ -84,9 +84,9 @@ function ortVon(lagen, knoten) {
 function stellenImBild(v, punkte) {
   const bild = punkte.map((p) => nachBild(v, p));
   const laenge = ([a, b]) => Math.hypot(b[0] - a[0], b[1] - a[1]);
-  const strecken = bild.slice(1).map((b, i) => [bild[i], b]).sort((s, t) => laenge(t) - laenge(s));
-  const auf = ([a, b], t) => [a[0] + (b[0] - a[0]) * t, a[1] + (b[1] - a[1]) * t];
-  return [...[0.5, 0.3, 0.7, 0.15, 0.85].map((t) => auf(strecken[0], t)),
+  const strecken = bild.slice(1).map((b, i) => [bild[i], b]).sort((s, u) => laenge(u) - laenge(s));
+  const auf = ([a, b], anteil) => [a[0] + (b[0] - a[0]) * anteil, a[1] + (b[1] - a[1]) * anteil];
+  return [...[0.5, 0.3, 0.7, 0.15, 0.85].map((anteil) => auf(strecken[0], anteil)),
     ...strecken.slice(1).map((s) => auf(s, 0.5))];
 }
 
@@ -209,8 +209,8 @@ function ankerbild(v, modell, lagen, { fehler, texte }) {
     const [p, q] = punkte.map((x) => nachBild(v, x));
     const l = Math.hypot(q[0] - p[0], q[1] - p[1]);
     if (l > 1) {
-      const t = Math.max(0, 1 - z.l_v / Math.hypot(punkte[1][0] - punkte[0][0], punkte[1][1] - punkte[0][1]));
-      const s = [p[0] + (q[0] - p[0]) * t, p[1] + (q[1] - p[1]) * t];
+      const anteil = Math.max(0, 1 - z.l_v / Math.hypot(punkte[1][0] - punkte[0][0], punkte[1][1] - punkte[0][1]));
+      const s = [p[0] + (q[0] - p[0]) * anteil, p[1] + (q[1] - p[1]) * anteil];
       const n = [(-(q[1] - p[1]) / l) * ANKERKOPF, ((q[0] - p[0]) / l) * ANKERKOPF];
       const oben = n[1] > 0 ? [-n[0], -n[1]] : n;
       teil.append(svgEl('path', { d: wegDurch([p, s]), class: 'bo-ankerfrei' }),
@@ -310,8 +310,8 @@ function polygonbild(v, modell, lagen, {
 function feldfarbe(F, skala) {
   if (!skala) return 'var(--suchfeld)';
   const [von, bis] = skala;
-  const t = Math.max(0, Math.min(1, (bis - F) / (bis - von)));
-  return `color-mix(in srgb, var(--suchfeld) ${(100 * t).toFixed(1)}%, var(--feld-null))`;
+  const anteil = Math.max(0, Math.min(1, (bis - F) / (bis - von)));
+  return `color-mix(in srgb, var(--suchfeld) ${(100 * anteil).toFixed(1)}%, var(--feld-null))`;
 }
 
 /** Welche Ecke eines Vierecks im Bild oben links liegt -- dort steht sein Name. */

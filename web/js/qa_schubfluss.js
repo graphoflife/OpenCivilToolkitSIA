@@ -20,6 +20,7 @@ import { anfuegenKnopf, fallzeile } from './faelle.js';
 import { fehltHinweis, standOhne, zeilenstand } from './kapitel.js';
 import { mitKopf, rechenwahlFelder } from './nachweise.js';
 import { werkstoffeVon } from './qa_zeichnung.js';
+import { t } from './sprache.js';
 import { ausVorlage, eintragAendern, feldangabe } from './zustand.js';
 
 /** Unter welchem Namen der Katalog Vorlage und Felder eines Falls führt. */
@@ -101,6 +102,6 @@ export const SCHUBFLUSS = {
     formel: 'v = ΔF′/Δx, τ = v/b_i',
   },
   inhalt,
-  stand: (analyse) => standOhne(zeilenstand(analyse.schubflussfaelle, 'Lastfall', 'Lastfälle', 'kein Lastfall'),
+  stand: (analyse) => standOhne(zeilenstand(analyse.schubflussfaelle, (n) => t('{n} {n:Lastfall|Lastfälle}', { n }), t('kein Lastfall')),
     fehlt(analyse)),
 };

@@ -11,7 +11,7 @@ import json
 import unittest
 from unittest import mock
 
-from opencivil.core.sprache import SPRACHEN, T, sprachmodul, uebersetzungen
+from opencivil.core.sprache import SPRACHEN, T, aufgezaehlt, sprachmodul, uebersetzungen
 from opencivil.core.sprache.text import _saetze, schluessel
 from opencivil.web import bruecke, seitensprache
 from tests.node import NODE, ausfuehren
@@ -51,12 +51,18 @@ UEBERSETZT = {
            "{n:|e} ohne Wort in der Einzahl": "{n:uno|molti}"},
 }
 
+#: Aufzählungen, wie die Seite sie mit `aufzaehlen` schreibt -- gleich wie
+#: `aufgezaehlt` im Kern.
+AUFZAEHLUNGEN = [(["A"], "und"), (["A", "B"], "und"), (["A", "B", "C"], "und"),
+                 (["A", "B", "C"], "oder")]
+
 #: In node: je Sprache jeden Fall mit ihrer Tafel einsetzen, dazu `t` selbst.
 PROGRAMM = r"""
 const s = await import('data:text/javascript;base64,%s');
 let eingabe = '';
 for await (const stueck of process.stdin) eingabe += stueck;
 const { faelle, tafeln } = JSON.parse(eingabe);
+const AUFZAEHLUNGEN = __AUFZAEHLUNGEN__;
 const heraus = {};
 for (const [sprache, tafel] of Object.entries(tafeln)) {
   heraus[sprache] = faelle.map(([satz, werte, zusammenhang]) =>
@@ -67,6 +73,7 @@ try { s.t('{a} und {b}', { a: 1 }); } catch (fehler) { fehlt = fehler.message; }
 process.stdout.write(JSON.stringify({
   heraus, sprache: s.SPRACHE, angeboten: s.angeboten(), sprachen: s.SPRACHEN,
   fertig: s.FERTIG, t: s.t('{n} {n:Lage|Lagen}', { n: 1 }), fehlt,
+  aufgezaehlt: AUFZAEHLUNGEN.map(([teile, wort]) => s.aufzaehlen(teile, wort)),
 }));
 """
 
@@ -96,7 +103,8 @@ class TestWieImKern(unittest.TestCase):
                           "saetze": {k: uebersetzungen(s)[k] for k in schluessel_
                                      if k in uebersetzungen(s)}}
                       for s in SPRACHEN}
-        cls.seite = ausfuehren(PROGRAMM % base64.b64encode(modul).decode(),
+        programm = PROGRAMM.replace("__AUFZAEHLUNGEN__", json.dumps(AUFZAEHLUNGEN))
+        cls.seite = ausfuehren(programm % base64.b64encode(modul).decode(),
                                eingabe=json.dumps({"faelle": FAELLE, "tafeln": tafeln}))
 
     def test_jeder_fall_in_jeder_sprache(self):
@@ -112,6 +120,10 @@ class TestWieImKern(unittest.TestCase):
                                                 "1.5 projet en « Länge »"])
         self.assertEqual(self.kern["en"][5], "0 projects")
         self.assertEqual(self.kern["fr"][-1], "Nicht übersetzt: 0 Lagen")
+
+    def test_aufzaehlen_wie_im_kern(self):
+        self.assertEqual(self.seite["aufgezaehlt"],
+                         [str(aufgezaehlt(teile, wort)) for teile, wort in AUFZAEHLUNGEN])
 
     def test_in_node_deutsch(self):
         s = self.seite

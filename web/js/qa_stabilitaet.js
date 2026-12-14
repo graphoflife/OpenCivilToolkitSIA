@@ -19,7 +19,7 @@ import { vorgabefelder, vorgabetitel } from './maske.js';
 import { text } from './cad_ansicht.js';
 import { el, svgEl, zahlfeld } from './dom.js';
 import { anfuegenKnopf, fallkopf, fallzeile } from './faelle.js';
-import { standOhne, zeilenstand } from './kapitel.js';
+import { fallstand, standOhne, zeilenstand } from './kapitel.js';
 import { span } from './mathe.js';
 import {
   HOLZ_RECHNET, biegungsWahl, dauerSchalter,
@@ -246,7 +246,7 @@ function stabilitaetsZeile(analyse, index, spalten, schmal, art) {
 
 /** Wie viele Fälle die Kachel hat -- für ihren Kurzstand. */
 function faellestand(analyse) {
-  return zeilenstand(analyse.stabilitaetsfaelle, 'Fall', 'Fälle', 'kein Fall');
+  return zeilenstand(analyse.stabilitaetsfaelle, fallstand, t('kein Fall'));
 }
 
 /**
