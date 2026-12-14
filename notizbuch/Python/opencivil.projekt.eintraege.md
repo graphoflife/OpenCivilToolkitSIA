@@ -1,5 +1,5 @@
 ---
-erzeugt: b7d889dc5f24
+erzeugt: 4acb8c15b7ad
 art: modul
 tags: [modul]
 ---
@@ -205,6 +205,8 @@ Vorlage.
 @property
 def anzeigename(self) -> str
 ```
+
+Sein Name, ohne einen der seiner Sorte – in jeder Sprache: «Eau» für das Wasser.
 
 #### MaterialEintrag.ist_normsorte
 

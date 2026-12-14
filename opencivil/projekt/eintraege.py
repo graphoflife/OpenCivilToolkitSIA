@@ -250,7 +250,8 @@ class MaterialEintrag(Beschreibung):
 
     @property
     def anzeigename(self) -> str:
-        return self.name or self.sorte
+        """Sein Name, ohne einen der seiner Sorte -- in jeder Sprache: «Eau» für das Wasser."""
+        return self.name or MATERIALARTEN[self.art].sortenname(self.sorte)
 
     @property
     def ist_normsorte(self) -> bool:

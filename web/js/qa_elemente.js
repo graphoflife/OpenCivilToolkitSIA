@@ -64,7 +64,7 @@ import { cadZeile } from './cad_palette.js';
 import { el, svgEl, zahlfeld } from './dom.js';
 import { sinnbild } from './sinnbilder.js';
 import { t } from './sprache.js';
-import { eintragVon, feldangabe, katalog } from './zustand.js';
+import { anzeigename, eintragVon, feldangabe, katalog } from './zustand.js';
 
 // ===========================================================================
 // Was mehrere Arten brauchen
@@ -73,7 +73,7 @@ import { eintragVon, feldangabe, katalog } from './zustand.js';
 /** Wie ein Material des Projekts heisst -- «–», wo keines ist. */
 export function stoffname(kennung) {
   const m = eintragVon(kennung);
-  return m ? (m.name || m.sorte) : '–';
+  return m ? anzeigename(m) : '–';
 }
 
 /**

@@ -1,5 +1,5 @@
 ---
-erzeugt: 21ffe925fe1f
+erzeugt: c89774fe63df
 art: modul
 tags: [modul]
 ---
@@ -64,6 +64,7 @@ eigenen Flüssigkeit ihre Dichte.
 ## Konstanten
 
 - `FLUESSIGKEITSSORTEN = {'Wasser': Fluessigkeitssorte(1000.0)}` – Die Fluessigkeiten, die das Werkzeug kennt – siehe Dateikopf.
+- `SORTENNAMEN = {'Wasser': T('Wasser')}` – Wie eine Sorte heisst, wo ihr Name ein Wort ist: in jeder Sprache ihres – «Eau», «Acqua». In der Datei steht weiter der Schluessel, «Wasser».
 - `ERSTE_FLUESSIGKEIT = 'Wasser'` – Womit eine neue Fluessigkeit anfaengt.
 - `FLUESSIGKEIT_VORLAGEN = (KennwertVorlage(kurzname='rho_fl', symbol='\\rho_{fl}', einheit=KG_P…`
 

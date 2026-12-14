@@ -1,5 +1,5 @@
 ---
-erzeugt: 1ac323b89e43
+erzeugt: 5de599431560
 art: modul
 tags: [modul]
 ---
@@ -64,6 +64,7 @@ class Materialart
 - `grundlagen: Mapping[str, str] = field(default_factory=dict)` – Je Sorte, deren Kennwerte anderswo stehen, worauf – beim Betonstahl der «Stahl II» aus SIA 269/2:2011 ([[opencivil.material.betonstahl#Konstanten|STAHL_II]]).
 - `erzeugnisse: Mapping[str, Tuple[Erzeugnis, ...]] = field(default_factory=dict)` – Je Sorte, in welchen Erzeugnissen es sie gibt – beim Spannstahl Draehte, Litzen und Staebe nach Tabelle 7; die anderen Arten haben keine Liste.
 - `erzeugnisquelle: str = ''` – Wo die Erzeugnisse stehen.
+- `namen: Mapping[str, str] = field(default_factory=dict)` – Je Sorte, deren Name ein Wort ist, wie sie heisst – als Satz, in jeder Sprache seiner ([[opencivil.material.arten#Materialart.sortenname|sortenname]]). Eine Sorte wie C30/37 heisst ueberall gleich und steht nicht hier.
 - `rollen: Rollen = Rollen()` – Welcher Kennwert welche Rolle spielt.
 - `aus_norm: bool = True` – Ob die festen Sorten dieser Art in einer Norm stehen: dann heissen sie in der Oberflaeche «Normsorte nach SIA», mit der Marke «SIA». Das Wasser steht in keiner ([[opencivil.material.fluessigkeit]]) – es bleibt, wie es ist, ist aber keine Normsorte.
 
@@ -121,6 +122,14 @@ def zeichen(self, kurzname: str) -> str
 ```
 
 Das Formelzeichen eines Kennwerts, wie seine Vorlage es nennt: `f_{yd}`.
+
+#### Materialart.sortenname
+
+```python
+def sortenname(self, sorte: str) -> str
+```
+
+Wie die Sorte `sorte` heisst: «Wasser», auf Französisch «Eau» – sonst ihr Schluessel.
 
 #### Materialart.grundlage_von
 

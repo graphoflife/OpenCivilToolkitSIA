@@ -808,4 +808,656 @@ SAETZE: Dict[str, str] = {
     "Querschnitt «{q.name}»: {grund}": "[Querschnitt:Sg] «{q.name}»: {grund}",
     "Schicht '{name}'": "Strato «{name}»",
     "Tragsicherheit, Rechenwahl": "[Tragsicherheit:Sg], opzioni di [Berechnung:sg]",
+    (
+        "Acht Geschosse auf einem Kern aus einer Winkelwand, deren y und z keine Hauptachsen sind "
+        "– ein grauer Hinweis sagt es. In y schwingt der Turm so langsam, dass das "
+        "Ersatzkraftverfahren nicht mehr gilt."):
+        (
+            "Otto [Geschoss:pl] su [Kern:un] formato da [Wand:un] a L, i cui y e z non sono "
+            "[Achse:pl] principali – [Hinweis:un] grigia lo segnala. In y la torre oscilla così "
+            "lentamente che [Ersatzkraftverfahren:il] non vale più."),
+    "Alle Nachweise": "Tutte [Nachweis:i]",
+    "Alles einmal": "Tutto insieme",
+    "Am Hang": "Su un pendio",
+    "Baugrube": "Scavo",
+    "Beispiel 17.12": "[Beispiel:Sg] 17.12",
+    (
+        "Beispiele hat jede App ausser den Materialien – eine Liste '{liste}' gibt es dafür nicht."
+        " Möglich sind: {listen}."):
+        (
+            "Ogni app tranne [Material:i] ha degli [Beispiel:pl] – non esiste una lista «{liste}» "
+            "per questo. Valori possibili: {listen}."),
+    "Beweglich": "Labile",
+    "Damm": "Rilevato",
+    (
+        "Das Beispiel braucht {name} – im Projekt heisst schon ein anderes Material so. "
+        "Umbenennen, dann geht es."):
+        (
+            "[Beispiel:Il] ha bisogno di {name} – [Projekt:nel] un altro [Material:sg] ha già "
+            "questo nome. Rinominarlo, poi funziona."),
+    (
+        "Das Beispiel der Tabelle 8.4 aus dem Buch von Lang, Huder, Amann und Puzrin: ein starres "
+        "Bauwerk 15 × 8 m auf Kiessand über Ton. Mit 20 mm zulässiger Setzung geht es knapp nicht "
+        "auf."):
+        (
+            "[Beispiel:Il] della tabella 8.4 dal libro di Lang, Huder, Amann e Puzrin: "
+            "[Bauwerk:un] rigida di 15 × 8 m su ghiaia sabbiosa sopra argilla. Con [Setzung:un] "
+            "ammissibile di 20 mm non è soddisfatto, per poco."),
+    "Das Beispiel «{titel}» braucht zwei Einträge der App {app} – ihre Sandbox fasst nur einen.":
+        (
+            "[Beispiel:Il] «{titel}» richiede due [Eintrag:pl] dell’app {app} – la sua sandbox ne "
+            "contiene una sola."),
+    (
+        "Das Ende einer Wand von 250 mm: ohne Durchstanzbewehrung geht es nicht auf. Stufe 2 "
+        "rechnet hier wie Stufe 1, und einen Vorschlag für die Bewehrung gibt es noch nicht."):
+        (
+            "L’estremità di [Wand:un] di 250 mm: senza [Durchstanzbewehrung:sg] non è soddisfatto."
+            " Il livello 2 qui calcola come il livello 1, e una proposta per [Bewehrung:il] non "
+            "c’è ancora."),
+    (
+        "Der Hang aus Beispiel 17.12 des Buchs von Lang, Huder, Amann und Puzrin, nach Fellenius; "
+        "F mit charakteristischen Werten steht zur Auskunft unter dem Nachweis. Ein Suchraster "
+        "findet einen ungünstigeren Kreis."):
+        (
+            "Il pendio [Beispiel:del] 17.12 del libro di Lang, Huder, Amann e Puzrin, secondo "
+            "Fellenius; F con [charakteristischer Wert:i] è indicato a titolo informativo sotto "
+            "[Nachweis:il]. Una griglia di ricerca trova un cerchio più sfavorevole."),
+    (
+        "Die Ecke zweier Wände von 250 mm: ohne Durchstanzbewehrung geht es nicht auf. Stufe 2 "
+        "rechnet hier wie Stufe 1, und einen Vorschlag für die Bewehrung gibt es noch nicht."):
+        (
+            "[Ecke:Il] di due [Wand:pl] di 250 mm: senza [Durchstanzbewehrung:sg] non è "
+            "soddisfatto. Il livello 2 qui calcola come il livello 1, e una proposta per "
+            "[Bewehrung:il] non c’è ancora."),
+    (
+        "Die Tragsicherheit mit dem Spannungsblock 0.85·x. Eine Einwirkung hält das Moment fest: "
+        "die Probe zeigt dann, wie weit die Normalkraft noch wachsen darf. Die Stahlspannung von "
+        "Hand, das Knicken einer Wand."):
+        (
+            "[Tragsicherheit:Il] con [Spannungsblock:il] 0.85·x. [Einwirkung:Un] tiene fisso "
+            "[Moment:il]: la prova mostra allora fino a che punto [Normalkraft:il] può ancora "
+            "crescere. [Spannung:Il] nell’acciaio a mano, [Knicken:il] di [Wand:un]."),
+    (
+        "Die unendlich lange Böschung aus Kap. 9.1.8 des Buchs: das Wasser strömt hangparallel bis"
+        " zur Oberfläche, und mit Bemessungswerten geht sie nicht auf."):
+        (
+            "[Böschung:Il] infinitamente lunga dal cap. 9.1.8 del libro: l’acqua scorre parallela "
+            "al pendio fino alla superficie, e con [Bemessungswert:i] non è soddisfatta."),
+    (
+        "Dieselbe Platte nach der FEM im Netz von 0.5 m, ein Träger 300 mm unter der Platte: jedes"
+        " Bild der Platte, auch die Durchbiegung, ein Schnitt quer durch die Felder und M und V "
+        "eines Trägers."):
+        (
+            "La stessa [Platte:sg] secondo la FEM con una mesh di 0.5 m, [Träger:un] 300 mm sotto "
+            "[Platte:il]: ogni immagine [Platte:del], anche [Durchbiegung:il], [Schnitt:un] "
+            "trasversale attraverso [Feld:i] e M e V di [Träger:un]."),
+    (
+        "Dieselbe Wand mit «Zug nur waagrecht und senkrecht»: Zugstäbe liegen wie eine Bewehrung. "
+        "Im Raster von 1 m ginge so kein Fachwerk auf, darum 0.5 m. Dann «Fachwerk suchen»."):
+        (
+            "La stessa [Wand:sg] con «Trazione solo orizzontale e verticale»: i tiranti stanno "
+            "come [Bewehrung:un]. Con una griglia di 1 m così [Fachwerk:nessun] funzionerebbe, "
+            "perciò 0.5 m. Poi «Cerca [Fachwerk:sg]»."),
+    (
+        "Dieselbe Wand nach dem Verfahren SIMP im Netz von 0.2 m: «Fachwerk suchen» verteilt das "
+        "Material zur steifsten Form, und daraus liest das Werkzeug ein Fachwerk."):
+        (
+            "La stessa [Wand:sg] secondo [Verfahren:il] SIMP con una mesh di 0.2 m: «Cerca "
+            "[Fachwerk:sg]» distribuisce [Material:il] nella forma più rigida, e da essa lo "
+            "strumento ricava [Fachwerk:un]."),
+    (
+        "Drainiert mit Kohäsion, geneigter Sohle, geneigtem Gelände, einer Auflast und dem Wasser "
+        "im Gleitkörper. Die steile Kombination ist so schräg, dass ein Faktor der Lastneigung "
+        "unter null fiele: dort gehen Grundbruch und Gleiten nicht auf."):
+        (
+            "Drenato, con [Kohäsion:sg], [Fundamentsohle:un] inclinato, terreno inclinato, "
+            "[Auflast:un] e l’acqua [Gleitkörper:nel]. La combinazione ripida è così obliqua che "
+            "un fattore di inclinazione [Last:del] scenderebbe sotto zero: lì [Grundbruch:il] e "
+            "[Gleiten:il] non sono soddisfatti."),
+    "Durchlaufträger": "[Durchlaufträger:Sg]",
+    (
+        "Ein Balken 300 × 600 mm über drei Felder von 5, 6 und 5 m. Das Eigengewicht rechnet das "
+        "System selbst, die Auflast liegt auf allen Feldern, die Nutzlast nur auf dem mittleren. "
+        "Kombiniert in Tragsicherheit und Gebrauch: Momente, Querkräfte, Lagerkräfte und die "
+        "Durchbiegung."):
+        (
+            "[Balken:Un] 300 × 600 mm su tre [Feld:pl] di 5, 6 e 5 m. [Eigengewicht:Il] lo calcola"
+            " il sistema stesso, [Auflast:il] agisce su tutte [Feld:i], [Nutzlast:il] solo su "
+            "quella centrale. Combinati in [Tragsicherheit:sg] ed [Gebrauchstauglichkeit:sg]: "
+            "[Moment:pl], [Querkraft:pl], [Auflagerkraft:pl] e [Durchbiegung:il]."),
+    "Ein Beispiel «{schluessel}» gibt es hier nicht.":
+        "Qui non esiste [Beispiel:nessun] «{schluessel}».",
+    (
+        "Ein Bohrpfahl im Kies, das Grundwasser teilt eine Schicht. Sein Fuss schert örtlich ab, "
+        "in der Moräne liegt K über K_0, und er wird auch gezogen und am frei drehbaren Kopf quer "
+        "und mit einem Moment belastet."):
+        (
+            "[Bohrpfahl:Un] nella ghiaia; [Grundwasser:il] divide uno strato. La sua base cede "
+            "localmente a [Schub:sg], nella morena K è superiore a K_0, ed è anche tirato, e "
+            "caricato in testa, libera di ruotare, trasversalmente e con [Moment:un]."),
+    (
+        "Ein Bohrpfahl ⌀1200 im Ton, undrainiert an Mantel und Fuss, der Kopf eingespannt. Auf "
+        "Druck geht er nicht auf."):
+        (
+            "[Bohrpfahl:Un] ⌀1200 nell’argilla, non drenato su fusto e base, la testa incastrata. "
+            "A compressione non è soddisfatto."),
+    (
+        "Ein Bohrpfahl ⌀900, 12 m lang, durch eine Auffüllung, die nicht trägt, und Kies bis in "
+        "die Moräne, am Kopf auch quer belastet. Erfüllt."):
+        (
+            "[Bohrpfahl:Un] ⌀900, lungo 12 m, attraverso un riporto non portante e ghiaia fino "
+            "nella morena, caricato anche trasversalmente in testa. Soddisfatto."),
+    "Ein Diagramm mit dem Modul «zeichnen»: Linie, Achsen, Gitter und Legende, ohne Download.":
+        (
+            "[Diagramm:Un] con il modulo «zeichnen»: linea, [Achse:pl], griglia e legenda, senza "
+            "download."),
+    (
+        "Ein Fundament 1.5 × 1.5 m, das Grundwasser über der Sohle: unter Wasser wiegt der Boden "
+        "weniger, und der Grundbruch geht nicht auf."):
+        (
+            "[Fundament:Un] 1.5 × 1.5 m, [Grundwasser:il] sopra [Fundamentsohle:il]: sott’acqua il"
+            " terreno pesa meno, e il controllo [Grundbruch:del] non è soddisfatto."),
+    (
+        "Ein Fundament 2.0 × 2.5 m, 1.2 m tief in drainiertem Boden mit φ'_k = 32°, das "
+        "Grundwasser tiefer als der Gleitkörper. Erfüllt."):
+        (
+            "[Fundament:Un] 2.0 × 2.5 m, profonda 1.2 m in terreno drenato con φ'_k = 32°, "
+            "[Grundwasser:il] più in basso [Gleitkörper:del]. Soddisfatto."),
+    (
+        "Ein Fundament 2.0 × 2.5 m: bis zur Sohle 1.2 m Aushub – so weit belastet es den Boden "
+        "wieder –, der Rest der Pressung belastet ihn zum ersten Mal. Unter dem Kies ein weicher "
+        "Silt, darunter Moräne."):
+        (
+            "[Fundament:Un] 2.0 × 2.5 m: fino [Fundamentsohle:al] 1.2 m di scavo – fin lì ricarica"
+            " il terreno –, il resto della pressione è un primo [Last:sg]. Sotto la ghiaia un limo"
+            " molle, più sotto morena."),
+    "Ein Gebäude, dessen Dach noch keinen Kern hat: statt zu rechnen sagt es, was fehlt.":
+        (
+            "[Gebäude:Un] il cui tetto non ha ancora [Kern:nessun]: invece di calcolare, dice cosa"
+            " manca."),
+    (
+        "Ein HEA 300 aus S460 unter einer Betonplatte 1500 × 120 mm, Beton auch zwischen den "
+        "Flanschen, nach SIA 264. Im Feld plastisch und schief, an der Stütze mit gezogenem "
+        "Betonstahl, dazu reiner Zug, reiner Druck und ein Druck über dem Widerstand, der nicht "
+        "aufgeht. Bei Druck mit Biegung liegt x_p/h über 0.4: dort rechnet das Werkzeug den "
+        "Biegewiderstand nicht, der Fall bleibt grau."):
+        (
+            "Un HEA 300 in S460 sotto [Platte:un] di [Beton:sg] 1500 × 120 mm, [Beton:sg] anche "
+            "tra [Flansch:i], secondo SIA 264. In [Feld:sg] plastico e in [Biegung:sg] deviata, "
+            "[Stütze:sul] con [Betonstahl:sg] teso, inoltre trazione pura, compressione pura e una"
+            " compressione oltre [Widerstand:il], che non è soddisfatta. A compressione con "
+            "[Biegung:sg] x_p/h supera 0.4: lì lo strumento non calcola [Biegewiderstand:il], il "
+            "caso resta grigio."),
+    (
+        "Ein HEB 300 aus S355, ganz einbetoniert in 500 × 500 mm, mit vier ⌀20 in den Ecken: "
+        "Knicken einachsig, zweiachsig und zentrisch, um y gehalten – und Fälle, die grau bleiben,"
+        " weil die Stütze zu schlank ist, oder die ausknicken."):
+        (
+            "Un HEB 300 in S355, completamente rivestito di [Beton:sg] in 500 × 500 mm, con "
+            "quattro ⌀20 [Ecke:nei]: [Knicken:sg] monoassiale, biassiale e centrata, trattenuta "
+            "attorno a y – e casi che restano grigi perché [Stütze:il] è troppo snello, o che si "
+            "instabilizzano."),
+    (
+        "Ein Hang 1 : 1.5 im Erdbeben, nach Fellenius, mit Verkehr auf der Krone: vier Lastfälle, "
+        "ein Kreis und ein Polygon."):
+        (
+            "Un pendio 1 : 1.5 in caso di [Erdbeben:sg], secondo Fellenius, con traffico sulla "
+            "cresta: quattro [Lastfall:pl], un cerchio e un poligono."),
+    (
+        "Ein Hang 1 : 2 über einer Tonschicht, das Grundwasser auf der Höhe des Fusses. Ein "
+        "Gleitkreis und ein Gleitpolygon von Hand, dazu ein Suchraster: es findet einen "
+        "ungünstigeren Kreis und von ihm aus ein Gleitpolygon nach Janbu tiefer im Ton."):
+        (
+            "Un pendio 1 : 2 sopra uno strato di argilla, [Grundwasser:il] all’altezza del piede. "
+            "Un cerchio di [Gleiten:sg] e un poligono di [Gleiten:sg] a mano, più una griglia di "
+            "ricerca: trova un cerchio più sfavorevole e, a partire da esso, un poligono di "
+            "[Gleiten:sg] secondo Janbu più in profondità nell’argilla."),
+    (
+        "Ein IPE 400 aus S355 unter einer Platte 2000 × 150 mm, verbunden mit Kopfbolzendübeln: im"
+        " Feld teilverdübelt, mit zu wenig Dübeln nicht erfüllt, an der Stütze voll verdübelt. "
+        "Dazu der Schubfluss in zwei Schnitten – längs der Oberkante des Profils ist er die Kraft,"
+        " die die Dübel je Meter tragen. Grau bleiben zwei Fälle, denen die Zahl der Dübel oder "
+        "L_e fehlt, und der Nachweis als Verbundstütze: einen Träger unter einer Platte rechnet "
+        "das Werkzeug nicht als Stütze."):
+        (
+            "Un IPE 400 in S355 sotto [Platte:un] 2000 × 150 mm, collegato con pioli con testa: "
+            "[Feld:nel] con [Verdübelung:sg] parziale, non soddisfatto con troppo pochi "
+            "[Dübel:pl], [Stütze:sul] con [Verdübelung:sg] completa. Inoltre [Schubfluss:il] in "
+            "due [Schnitt:pl] – lungo la faccia superiore [Profil:del] è la forza che [Dübel:i] "
+            "portano per metro. Restano grigi due casi a cui manca il numero [Dübel:dei] o L_e, e "
+            "[Nachweis:il] come [Verbundstütze:sg]: lo strumento non calcola [Träger:un] sotto "
+            "[Platte:un] come [Stütze:sg]."),
+    (
+        "Ein IPE 600 aus S355 nach SIA 263 in jeder Querschnittsklasse: im Feld plastisch und "
+        "schief, mit einer Querkraft, die dem Steg Fläche nimmt; mit mehr Druck elastisch und am "
+        "wirksamen Querschnitt. Dazu Knicken und Kippen, einmal seitlich gehalten."):
+        (
+            "Un IPE 600 in S355 secondo SIA 263 in ogni [Sorte:sg] di [Querschnitt:sg]: [Feld:nel]"
+            " plastico e in [Biegung:sg] deviata, con [Querkraft:un] che toglie area [Steg:al]; "
+            "con più compressione elastico e [Querschnitt:sul] efficace. Inoltre [Knicken:sg] e "
+            "[Kippen:sg], in un caso trattenuto lateralmente."),
+    (
+        "Ein Kasten 800 × 600 mm mit Aussparung und Bewehrung jeder Art: Stablinien nach Teilung "
+        "und nach Anzahl, eine verschmierte Fläche und ein einzelner Stab. Vier Schubwände tragen "
+        "Torsion; dazu schiefe Biegung und Längszug mit dem Spannungsblock, jeder "
+        "Gebrauchsnachweis bei erhöhter Anforderung und drei Spannung-Dehnung-Analysen. «Aus dem "
+        "Balkensystem» nimmt die massgebenden Stellen eines Rahmens im Raum als weitere Lastfälle."
+        " Im Feld geht die Biegung nicht auf: Querkraft und Torsion ziehen den Kasten längs."):
+        (
+            "Un cassone 800 × 600 mm con [Aussparung:un] e [Bewehrung:sg] di ogni tipo: linee di "
+            "barre secondo [Teilung:il] e secondo il numero, una superficie distribuita e una "
+            "singola barra. Quattro [Schubwand:pl] portano [Torsion:il]; inoltre [Biegung:sg] "
+            "deviata e trazione longitudinale con [Spannungsblock:il], ogni controllo di "
+            "[Gebrauchstauglichkeit:sg] a requisiti elevati e tre analisi "
+            "[Spannung:sg]-[Dehnung:sg]. «[Balkensystem:Dal]» prende i punti determinanti di "
+            "[Rahmen:un] spaziale come ulteriori [Lastfall:pl]. [Feld:Nel] [Biegung:il] non è "
+            "soddisfatta: [Querkraft:il] e [Torsion:il] tirano il cassone in senso longitudinale."),
+    (
+        "Ein Mikropfahl mit Rohr, sein Widerstand aus einem statischen Versuch: ohne Schichten und"
+        " darum ohne Steifigkeit, mit Abrostung und η_i über dem Regelwert."):
+        (
+            "[Mikropfahl:Un] con [Rohr:sg], la sua [Widerstand:sg] da una prova statica: senza "
+            "strati e quindi senza [Steifigkeit:sg], con [Abrostung:sg] e η_i sopra il valore "
+            "usuale."),
+    (
+        "Ein Mikropfahl mit Vollstab, die Mantelreibung aus dem geotechnischen Bericht, der "
+        "Spitzendruck eingegeben. Schon leicht quer belastet trägt er nicht: ein gezogener Stab "
+        "hält quer wenig."):
+        (
+            "[Mikropfahl:Un] con barra piena, [Mantelreibung:il] [Bericht:dal] geotecnica, "
+            "[Spitzendruck:il] inserita. Già caricato leggermente in senso trasversale non porta: "
+            "una barra tesa regge poco trasversalmente."),
+    (
+        "Ein Pfeiler 1.5 × 2.6 m, 150 mm, am Kopf eingespannt und am Fuss gelenkig, 15 mm neben "
+        "der Mitte."):
+        (
+            "[Pfeiler:Un] 1.5 × 2.6 m, 150 mm, incastrato in testa e incernierato al piede, "
+            "caricato a 15 mm dal centro."),
+    (
+        "Ein Rechteck 160 × 400 mm aus GL24h in Feuchteklasse 2 nach SIA 265: Zug, Druck und "
+        "Biegung, Querkraft in beiden Richtungen mit Torsion, eine stossartige Last und der "
+        "Beiwert der Höhe. Dazu Knicken und Kippen eines Stabs."):
+        (
+            "Un rettangolo 160 × 400 mm in GL24h in [Feuchteklasse:sg] 2 secondo SIA 265: "
+            "trazione, compressione e [Biegung:sg], [Querkraft:sg] in entrambe le direzioni con "
+            "[Torsion:sg], [Last:un] impulsivo e il coefficiente di altezza. Inoltre [Knicken:sg] "
+            "e [Kippen:sg] di [Stab:un]."),
+    (
+        "Ein Rundrohr 219.1 × 8 aus S355, gefüllt mit Beton und vier ⌀16: im Rohr zählt der Beton "
+        "ganz, nicht nur zu 85 %. Knicken unter Druck und Biegung."):
+        (
+            "[Rohr:Un] circolare 219.1 × 8 in S355, riempito di [Beton:sg] e quattro ⌀16: "
+            "[Rohr:nel] [Beton:il] conta per intero, non solo all’85 %. [Knicken:Sg] a "
+            "compressione e [Biegung:sg]."),
+    "Ein Streifen 2 × 20 m, das Grundwasser auf der Höhe der Sohle.":
+        "[Fundament:Un] nastriforme 2 × 20 m, [Grundwasser:il] all’altezza [Fundamentsohle:del].",
+    (
+        "Ein Träger 400 × 800 mm mit drei Spanngliedern aus Y1860: vier Litzen im Verbund, eines "
+        "ohne Verbund mit eingegebener Fläche und eigenen Faktoren der Vorspannung, zwei schlaffe "
+        "mit Restfestigkeit. Am Auflager trägt das um 5° geneigte Glied die Querkraft mit, das um "
+        "−4° geneigte wirkt ihr entgegen. Bei der Duktilität gilt die Regel über x/d nicht, wo "
+        "Spannstahl in der Zugzone liegt, unten und links. Nach rechts zieht nur Betonstahl: dort "
+        "geht x/d = 0.49 über die Grenze 0.35."):
+        (
+            "[Träger:Un] 400 × 800 mm con tre [Spannglied:pl] in Y1860: quattro [Litze:pl] "
+            "aderenti, uno senza [Verbund:sg] con area inserita e propri fattori di "
+            "[Vorspannung:sg], due non precompressi con [Widerstand:sg] residua. [Auflager:Al] "
+            "[Spannglied:il] inclinato di 5° contribuisce a portare [Querkraft:il], quello "
+            "inclinato di −4° le si oppone. Per [Duktilität:il] la regola su x/d non vale dove "
+            "[Spannstahl:il] si trova nella zona tesa, in basso e a sinistra. Verso destra tira "
+            "solo [Betonstahl:il]: lì x/d = 0.49 supera il limite 0.35."),
+    (
+        "Ein Träger als Balkensystem in Python: rechnen, die Momentenlinie aus dem Verlauf "
+        "zeichnen und gegen q·L²/8 prüfen."):
+        (
+            "[Träger:Un] come [Balkensystem:sg] in Python: calcolare, disegnare la linea "
+            "[Moment:dei] dall’andamento e confrontarla con q·L²/8."),
+    (
+        "Ein Träger auf zwei Rollen: nichts hält ihn waagrecht. Statt Zahlen sagt das System, was "
+        "ihm fehlt."):
+        (
+            "[Träger:Un] su due carrelli: niente la trattiene orizzontalmente. Invece di numeri il"
+            " sistema dice cosa gli manca."),
+    "Ein Ufer 1 : 3: der See wird rasch von 7 m auf 1 m abgesenkt.":
+        "Una sponda 1 : 3: il lago viene abbassato rapidamente da 7 m a 1 m.",
+    (
+        "Ein Unterzug 300 × 600 mm, gezeichnet. Vier Schubwände auf der Bügelachse schliessen eine"
+        " Zelle, so trägt er Torsion; jede Wand kreuzt einen Schenkel des Bügels. Ein Lastfall mit"
+        " Biegung, Querkraft und Torsion."):
+        (
+            "[Balken:Un] ribassata 300 × 600 mm, disegnata. Quattro [Schubwand:pl] [Achse:sul] "
+            "[Bügel:dei] chiudono una cella, così porta [Torsion:il]; ogni [Wand:sg] incrocia un "
+            "braccio [Bügel:del]. [Lastfall:Un] con [Biegung:sg], [Querkraft:sg] e [Torsion:sg]."),
+    "Ein schlaffer Damm 6 × 40 m auf Auffüllung, Seeton und Ton, mit Wiederbelastung.":
+        "Un rilevato flessibile 6 × 40 m su riporto, argilla lacustre e argilla, con ricarico.",
+    (
+        "Eine Baugrube, 6 m tief, mit einer Wand und einem vorgespannten Anker, dahinter eine "
+        "Last. Wand und Anker halten im Gleitkreis mit."):
+        (
+            "Uno scavo profondo 6 m, con [Wand:un] e [Anker:un] precompresso, dietro [Last:un]. "
+            "[Wand:Il] e [Anker:il] contribuiscono a trattenere nel cerchio di [Gleiten:sg]."),
+    (
+        "Eine Decke auf einem Profilblech SE 350 G unter 140 mm Beton, das Endfeld einer "
+        "durchlaufenden Decke: im Feld Biegung, Querkraft und Längsschub. An der Stütze trägt ohne"
+        " Betonstahl nichts den Zug."):
+        (
+            "[Decke:Un] su [Blech:un] grecata SE 350 G sotto 140 mm di [Beton:sg], [Feld:il] di "
+            "estremità di [Decke:un] continuo: in [Feld:sg] [Biegung:sg], [Querkraft:sg] e "
+            "[Längsschub:sg]. [Stütze:Sul], senza [Betonstahl:sg] niente porta la trazione."),
+    (
+        "Eine Decke von 200 mm auf hinterschnittenen Rippen, oben ⌀10 alle 150 mm, ein Innenfeld "
+        "unter zwei Einzellasten. An der Stütze trägt der Betonstahl; ein Fall mit Biegung um z "
+        "zeigt, dass die Decke nur in einer Richtung trägt. Die Querkraft bleibt grau: so hohe "
+        "Rippen rechnet das Werkzeug dafür noch nicht."):
+        (
+            "[Decke:Un] di 200 mm su [Rippe:pl] rientranti, sopra ⌀10 ogni 150 mm, [Feld:un] "
+            "interna sotto due [Einzellast:pl]. [Stütze:Sul] porta [Betonstahl:il]; un caso con "
+            "[Biegung:sg] attorno a z mostra che [Decke:il] porta solo in una direzione. "
+            "[Querkraft:Il] resta grigia: [Rippe:pl] così alte lo strumento non le calcola ancora "
+            "per questo."),
+    (
+        "Eine Decke von 300 mm aus C30/37 und B500B: die Bewehrung in y aussen, die in x innen, "
+        "mit einer Zulage in der zweiten Lage. Drei Einwirkungen – im Feld, im Feld mit Druck und "
+        "über der Stütze – und die Durchbiegung im Feld. Alles erfüllt."):
+        (
+            "[Decke:Un] di 300 mm in C30/37 e B500B: [Bewehrung:il] in y all’esterno, quella in x "
+            "all’interno, con [Zulage:un] nel secondo strato. Tre [Einwirkung:pl] – in [Feld:sg], "
+            "in [Feld:sg] con compressione e sopra [Stütze:il] – e [Durchbiegung:il] in [Feld:sg]."
+            " Tutto soddisfatto."),
+    (
+        "Eine Eckstütze, die ohne Durchstanzbewehrung aufgeht; die Randstreifen reichen bis zum "
+        "zweiten Rand."):
+        (
+            "[Stütze:Un] d’[Ecke:sg] che non richiede [Durchstanzbewehrung:sg]; le strisce di "
+            "[Rand:sg] arrivano fino al secondo [Rand:sg]."),
+    (
+        "Eine Einwirkung mit viel Druck, deren Erfüllungsgrad am kürzesten Abstand zur Linie des "
+        "Widerstands gemessen wird. Dazu ⌀40 in y unter der x-Bewehrung: die x-Bewehrung liegt so "
+        "hoch, dass sie nicht mehr fliesst."):
+        (
+            "[Einwirkung:Un] con molta compressione, il cui [Erfüllungsgrad:sg] è misurato alla "
+            "distanza più breve dalla linea [Widerstand:del]. Inoltre ⌀40 in y sotto "
+            "[Bewehrung:il] in x: [Bewehrung:il] in x sta così in alto che non snerva più."),
+    (
+        "Eine Innenstütze 400 × 400 mm mit 900 kN und einer Flächenlast: ohne Durchstanzbewehrung "
+        "geht es nicht, das Werkzeug schlägt Leisten vor."):
+        (
+            "[Stütze:Un] interno 400 × 400 mm con 900 kN e [Flächenlast:un]: senza "
+            "[Durchstanzbewehrung:sg] non va, lo strumento propone listelli."),
+    (
+        "Eine Innenstütze mit 1000 kN: so viel, dass Leisten allein nicht reichen und es einen "
+        "Stahlpilz braucht."):
+        (
+            "[Stütze:Un] interno con 1000 kN: tanto che i listelli da soli non bastano e serve "
+            "[Stahlpilz:un]."),
+    (
+        "Eine Innenstütze unter einer Platte von 240 mm mit einem Stützenkopf 1200 × 1200 mm von "
+        "320 mm: gerechnet an der Stütze mit der Dicke des Kopfs und an seiner Kante mit der der "
+        "Platte, je mit eigenem Urteil. Ohne den Kopf bräuchte die Stütze Durchstanzbewehrung."):
+        (
+            "[Stütze:Un] interno sotto [Platte:un] di 240 mm con un capitello 1200 × 1200 mm di "
+            "320 mm: calcolato [Stütze:al] con lo spessore del capitello e al suo [Kante:sg] con "
+            "quello [Platte:del], ciascuno con il proprio giudizio. Senza il capitello [Stütze:il]"
+            " avrebbe bisogno di [Durchstanzbewehrung:sg]."),
+    (
+        "Eine Kellerwand 2 × 2.6 m, 150 mm: die Decke liegt 45 mm neben der Mitte, und der Hang "
+        "schiebt das Haus ständig in ihrer Ebene, mit hoher Anforderung an die Verformung. Der "
+        "Schub am Fuss geht nicht auf, und im Gebrauch reisst sie etwas zu weit auf."):
+        (
+            "[Wand:Un] di cantina 2 × 2.6 m, 150 mm: [Decke:il] appoggia a 45 mm dal centro, e il "
+            "pendio spinge costantemente la casa parallelamente a essa, con requisiti elevati per "
+            "[Verformung:il]. [Schub:Il] al piede non è soddisfatto, e in esercizio [Riss:i] si "
+            "aprono un po’ troppo."),
+    (
+        "Eine Platte 9 × 5.5 m auf einer Wand und drei Stützen, mit Trägern in zwei Stufen, nach "
+        "der Streifenmethode mit festen 30 % in x. Eine Last von 18.6 kN/m² samt Eigengewicht; "
+        "dazu m_x, m_y, die Lagerkräfte und M und V des Trägers, der auf den anderen liegt."):
+        (
+            "[Platte:Un] 9 × 5.5 m su [Wand:un] e tre [Stütze:pl], con [Träger:pl] su due livelli,"
+            " secondo [Verfahren:il] delle strisce con un 30 % fisso in x. [Last:Un] di 18.6 kN/m²"
+            " compreso [Eigengewicht:il]; inoltre m_x, m_y, [Auflagerkraft:i] e M e V [Träger:del]"
+            " che poggia sulle altre."),
+    (
+        "Eine Platte als Streifen von 500 mm: M und N gelten je Streifen, V je Meter. Die "
+        "Bewehrung in x liegt aussen, die Querkraft trägt ohne Bügel. Im Feld geht sie nicht auf, "
+        "die Durchbiegung auch nicht, und unter Dauerlast fliesst der Stahl – so sieht aus, was "
+        "nicht erfüllt ist."):
+        (
+            "[Platte:Un] come striscia di 500 mm: M e N valgono per striscia, V per metro. "
+            "[Bewehrung:Il] in x sta all’esterno, [Querkraft:il] è portata senza [Bügel:pl]. In "
+            "[Feld:sg] non è soddisfatta, nemmeno [Durchbiegung:il], e sotto [Last:un] permanente "
+            "l’acciaio snerva – ecco come appare ciò che non è soddisfatto."),
+    (
+        "Eine Platte ganz in Python: Projekt, Materialien und Einwirkungen anlegen, rechnen, die "
+        "Zusammenfassung drucken und jeden Erfüllungsgrad einzeln lesen."):
+        (
+            "[Platte:Un] interamente in Python: creare [Projekt:il], [Material:i] e "
+            "[Einwirkung:i], calcolare, stampare il riepilogo e leggere ogni [Erfüllungsgrad:sg] "
+            "singolarmente."),
+    "Eine Platte rechnen": "Calcolare [Platte:un]",
+    (
+        "Eine Rundstütze ⌀450 am Rand einer Platte von 300 mm, k_e aus der Exzentrizität statt aus"
+        " der Näherung."):
+        (
+            "[Stütze:Un] circolare ⌀450 [Rand:sul] di [Platte:un] di 300 mm, k_e [Ausmitte:dal] "
+            "invece che [Näherung:dal]."),
+    (
+        "Eine Stütze 400 × 400 mm, einachsig gerechnet, mit charakteristischen Werten: Druck und "
+        "Zug, Knicken nach unten und zur Seite mit Kriechen, eine Analyse aus vorgegebenen "
+        "Randdehnungen und die Biegesteifigkeit unter Druck."):
+        (
+            "[Stütze:Un] 400 × 400 mm, calcolato monoassialmente, con [charakteristischer Wert:i]:"
+            " compressione e trazione, [Knicken:sg] verso il basso e di lato con [Kriechen:sg], "
+            "un’analisi da [Dehnung:pl] di [Rand:sg] prescritte e [Biegesteifigkeit:il] a "
+            "compressione."),
+    (
+        "Eine Wand 6 × 2.7 m aus Kalksandstein, 175 mm, mit einer Türe und zwei Fenstern, über "
+        "ihnen ein Betonsturz und ein vorfabrizierter. Die Decke liegt 20 mm ausmittig auf; Wind "
+        "in der Ebene und quer, Erdbeben quer zur Wand. Sie trennt zwei Brandabschnitte mit REI "
+        "60. Im Erdbeben ist die Normalkraft in zwei Pfeilern etwas zu hoch."):
+        (
+            "[Wand:Un] 6 × 2.7 m in mattoni silico-calcarei, 175 mm, con una porta e due finestre,"
+            " sopra di esse [Sturz:un] in [Beton:sg] e uno prefabbricato. [Decke:Il] appoggia in "
+            "modo eccentrico di 20 mm; [Wind:sg] parallelo e trasversale [Wand:al], [Erdbeben:sg] "
+            "trasversale [Wand:al]. Separa due compartimenti antincendio con REI 60. In caso di "
+            "[Erdbeben:sg] [Normalkraft:il] in due [Pfeiler:pl] è un po’ troppo alto."),
+    (
+        "Eine Wand zwischen zwei Querwänden: den Wind trägt sie auch über ein waagrechtes Gewölbe."
+        " Als Aussenwand liegt die Decke nur auf 125 mm ihrer Dicke."):
+        (
+            "[Wand:Un] tra due [Wand:pl] trasversali: porta [Wind:il] anche tramite [Gewölbe:un] "
+            "orizzontale. Essendo [Wand:sg] esterna, [Decke:il] vi appoggia solo su 125 mm del suo"
+            " spessore."),
+    (
+        "Eine Wandscheibe 6 × 3 m mit einer Türe, links fest, rechts auf Rollen, oben zwei Lasten,"
+        " eine schräg. «Fachwerk suchen» findet im Raster von 1 m das leichteste Fachwerk – Runde "
+        "um Runde, zum Zusehen."):
+        (
+            "[Scheibe:Un] 6 × 3 m con una porta, fissa a sinistra, su rulli a destra, in alto due "
+            "[Last:pl], uno inclinato. «Cerca [Fachwerk:sg]» trova nella griglia di 1 m "
+            "[Fachwerk:il] più leggera – giro dopo giro, da guardare."),
+    (
+        "Eine kleine Studie: dieselbe Decke in sieben Dicken rechnen, den kleinsten Erfüllungsgrad"
+        " zeichnen und sagen, ab welcher Dicke alles aufgeht."):
+        (
+            "Un piccolo studio: calcolare lo stesso [Decke:sg] in sette spessori, tracciare "
+            "[Erfüllungsgrad:il] minimo e dire da quale spessore in poi tutto è soddisfatto."),
+    (
+        "Eine lange Ovalstütze 1200 × 300 mm in einer Bodenplatte von 400 mm, Stufe 3 mit Momenten"
+        " von Hand und eine Aussparung neben der Ecke."):
+        (
+            "Un lungo [Stütze:sg] ovale 1200 × 300 mm in una platea di 400 mm, livello 3 con "
+            "[Moment:pl] inseriti a mano e [Aussparung:un] vicino [Ecke:al]."),
+    "Eine unendlich lange Böschung im Erdbeben, das Wasser hangparallel 1.5 m unter dem Gelände.":
+        (
+            "[Böschung:Un] infinitamente lunga in caso di [Erdbeben:sg], l’acqua parallela al "
+            "versante 1.5 m sotto la superficie del terreno."),
+    "Einzelfundament": "[Fundament:Sg] isolata",
+    "Erstes Diagramm": "Primo [Diagramm:sg]",
+    "Gefülltes Rohr": "[Rohr:Sg] riempito",
+    "Gemischte Werte": "Valori misti",
+    "Geschossdecke": "[Decke:Sg] di [Geschoss:sg]",
+    "Hang im Erdbeben": "Versante in caso di [Erdbeben:sg]",
+    "Hinterschnittene Blechdecke": "[Blechverbunddecke:Sg] a profilo rientrante",
+    "Holzträger": "[Träger:Sg] in [Holz:sg]",
+    "Im Kies": "Nella ghiaia",
+    "Im Ton": "Nell’argilla",
+    (
+        "Je Material eigene Werte: in der Tragsicherheit der Beton charakteristisch und der Stahl "
+        "mit Bemessungswerten – ein Widerstand heisst dann R –, in der Stahlspannung umgekehrt. "
+        "Dazu eine Spannung-Dehnung-Analyse."):
+        (
+            "Valori propri per ogni [Material:sg]: [Tragsicherheit:nel] [Beton:il] con "
+            "[charakteristischer Wert:pl] e l’acciaio con [Bemessungswert:pl] – [Widerstand:un] si"
+            " chiama allora R –, [Spannung:nel] dell’acciaio il contrario. In più un’analisi "
+            "[Spannung:sg]-[Dehnung:sg]."),
+    (
+        "Jede Vorlage eines Querschnitts, Stahlprofile um beide Achsen, Kennwerte von Hand, eine "
+        "Platte und eine Querschnittsanalyse als Querschnitt, ein eigenes Material; Gelenke, "
+        "Federn am Lager, Bettung und feste Linienlager; jede Art Last, auch projiziert."):
+        (
+            "Ogni [Vorlage:sg] di [Querschnitt:sg], [Profil:pl] in acciaio attorno a entrambi gli "
+            "[Achse:pl], [Kennwert:pl] a mano, [Platte:un] e [Querschnittsanalyse:un] come "
+            "[Querschnitt:sg], [Material:un] proprio; [Gelenk:pl], [Lager:pl] a molla, "
+            "[Bettung:sg] e [Auflager:pl] lineari fissi; ogni tipo di [Last:sg], anche proiettato."),
+    "Jede Wahl": "Ogni opzione",
+    (
+        "Jeder Nachweis der Platte auf einmal: erhöhte Anforderung an die Risse mit allen "
+        "Schaltern, Bügel als Querkraftbewehrung, Knicken einer Wand, die Durchbiegung im Feld und"
+        " am Kragarm, Stahlspannungen häufig und quasi-ständig, dazu vier "
+        "Spannung-Dehnung-Analysen. Nicht auf gehen die Zwängung aus Normalkraft, knapp, und das "
+        "spröde Versagen unter Zug: oben reicht ⌀12 dafür nicht."):
+        (
+            "Tutte le [Nachweis:pl] [Platte:del] insieme: requisiti elevati per le [Riss:pl] con "
+            "tutti gli interruttori, [Bügel:pl] come [Querkraftbewehrung:sg], [Knicken:sg] di "
+            "[Wand:un], [Durchbiegung:il] [Feld:nel] e [Kragarm:sul], [Spannung:pl] nell’acciaio "
+            "frequenti e quasi permanenti, più quattro analisi [Spannung:sg]-[Dehnung:sg]. Non "
+            "sono soddisfatte: [Zwängung:il] da [Normalkraft:sg], di poco, e [Bruch:il] fragile a "
+            "trazione: in alto ⌀12 non basta."),
+    "Kastenträger": "[Träger:Sg] a cassone",
+    "Kellerwand am Hang": "[Wand:Sg] di cantina su un pendio",
+    "Kern ohne Querschnitt": "[Kern:Sg] senza [Querschnitt:sg]",
+    "Kolloquium 4": "Colloquio 4",
+    "Kolloquium 4 nach FEM": "Colloquio 4 con FEM",
+    "Kürzester Abstand": "Distanza minima",
+    "Langer Streifen": "Striscia lunga",
+    "Mikropfahl aus einem Versuch": "[Mikropfahl:Sg] da una prova",
+    "Mikropfahl mit Vollstab": "[Mikropfahl:Sg] con barra piena",
+    "Mit Stahlpilz": "Con [Stahlpilz:un]",
+    "Momentenlinie": "[Diagramm:Sg] [Moment:dei]",
+    "Nach SIMP": "Secondo SIMP",
+    (
+        "Näherungsstufe 3 mit Momenten und r_s von Hand: senkrecht zum Rand steigt r_s auf zwei "
+        "Drittel der Breite des Stützstreifens."):
+        (
+            "Livello di [Näherung:sg] 3 con [Moment:pl] e r_s inseriti a mano: perpendicolarmente "
+            "[Rand:al], r_s sale a due terzi della larghezza [Stützstreifen:del]."),
+    "Rahmen": "[Rahmen:Sg]",
+    "Rahmen im Raum": "[Rahmen:Sg] nello spazio",
+    "Randstütze in Stufe 3": "[Stütze:Sg] di [Rand:sg] al livello 3",
+    "Rasche Absenkung": "Abbassamento rapido",
+    "Raumrahmen": "[Rahmen:Sg] spaziale",
+    "Rechenarten": "Modalità di [Berechnung:sg]",
+    "Schwingzeit von Hand": "Periodo di vibrazione a mano",
+    "Spannbeton": "[Spannbeton:Sg]",
+    "Spannungsblock": "[Spannungsblock:Sg]",
+    "Stahlträger": "[Träger:Sg] in acciaio",
+    "Starres Bauwerk": "[Bauwerk:Sg] rigida",
+    "Streifen von 500 mm": "Striscia di 500 mm",
+    "Stütze mit Knicken": "[Stütze:Sg] con [Knicken:sg]",
+    (
+        "Stützen aus Beton, Stahl und Holz mit je anderem Lager, Riegel in x und y – einer "
+        "gedreht, einer mit Gelenk –, ein geneigter Kragarm und ein gebetteter Fundamentbalken. "
+        "Querschnitte nach Vorlage, als Profil, von Hand, aus einer Platte und aus einer "
+        "Querschnittsanalyse; Lasten in jeder Richtung, Torsion und Lasten an Knoten."):
+        (
+            "[Stütze:Pl] in [Beton:sg], acciaio e [Holz:sg], ciascuno con [Lager:un] diverso, "
+            "traversi in x e y – uno ruotato, uno con [Gelenk:un] –, [Kragarm:un] inclinato e "
+            "[Balken:un] di [Fundament:sg] su suolo elastico. [Querschnitt:Pl] da [Vorlage:sg], "
+            "come [Profil:sg], a mano, da [Platte:un] e da [Querschnittsanalyse:un]; [Last:pl] in "
+            "ogni direzione, [Torsion:sg] e [Last:pl] [Knoten:sui]."),
+    "Stützenkopf": "Capitello",
+    "Tief eingebunden": "Profondamente incastrato",
+    "Turm": "Torre",
+    (
+        "T₁ von Hand und ohne Kern: die Kräfte je Geschoss bleiben ohne Verteilung auf Wände. In y"
+        " ist T₁ länger als 4·T_C, der Grundriss ist nicht regelmässig und das Dach schwerer als "
+        "das Erdgeschoss – das Verfahren gilt hier nicht."):
+        (
+            "T₁ a mano e senza [Kern:sg]: le forze per [Geschoss:sg] restano senza ripartizione "
+            "sulle [Wand:pl]. In y T₁ è più lungo di 4·T_C, [Grundriss:il] non è regolare e il "
+            "tetto è più pesante del pianterreno – [Verfahren:il] qui non vale."),
+    "Undrainiert": "Non drenato",
+    (
+        "Undrainierter Ton mit geneigter Sohle und geneigtem Gelände. Eine Kombination ist so "
+        "schräg, dass es keinen Grundbruchwiderstand gibt – grau –, und das Gleiten geht nicht "
+        "auf."):
+        (
+            "Argilla non drenata con [Fundamentsohle:il] inclinato e terreno inclinato. Una "
+            "combinazione è così obliqua che non c’è alcuna [Widerstand:sg] [Grundbruch:al] – in "
+            "grigio –, e [Gleiten:il] non è soddisfatto."),
+    (
+        "Undrainierter Ton, ein Fundament 1.2 × 1.2 m, 2 m tief eingebunden. Der Grundbruch geht "
+        "nicht auf."):
+        (
+            "Argilla non drenata, [Fundament:un] 1.2 × 1.2 m, interrata a 2 m di profondità. "
+            "[Grundbruch:Il] non è soddisfatta."),
+    "Unendlich lang im Erdbeben": "Infinitamente lunga, in caso di [Erdbeben:sg]",
+    "Unendlich lange Böschung": "[Böschung:Sg] infinitamente lunga",
+    "Unterzug mit Torsion": "[Balken:Sg] ribassata con [Torsion:sg]",
+    "Verbundträger": "[Träger:Sg] mista",
+    "Verbundträger mit Dübeln": "[Träger:Sg] mista con [Dübel:pl]",
+    (
+        "Vier Geschosse auf einem Kern aus vier getrennten Wänden, gezeichnet in der "
+        "Querschnittsanalyse: jede Wand zählt um ihren eigenen Schwerpunkt, und am Fuss trägt jede"
+        " ihren Anteil. Grund- und Aufriss sind regelmässig – erfüllt."):
+        (
+            "Quattro [Geschoss:pl] su [Kern:un] di quattro [Wand:pl] separate, tracciato "
+            "[Querschnittsanalyse:nel]: ogni [Wand:sg] conta attorno al proprio [Schwerpunkt:sg], "
+            "e al piede ciascuna porta la sua parte. [Grundriss:Sg] e alzato sono regolari – "
+            "soddisfatto."),
+    (
+        "Vier Stützen 300 × 300 mm, am Fuss eingespannt, und ein Kranz aus Riegeln 300 × 500 mm "
+        "über 6 × 4 m. Das Eigengewicht von selbst, eine Nutzlast auf den Riegeln und Wind in y an"
+        " zwei Ecken: Momente um beide Achsen, Normalkräfte, Verschiebung und Lagerkräfte."):
+        (
+            "Quattro [Stütze:pl] 300 × 300 mm, incastrati al piede, e un anello di traversi 300 × "
+            "500 mm su 6 × 4 m. [Eigengewicht:Il] automaticamente, [Nutzlast:un] sui traversi e "
+            "[Wind:il] in y a due [Ecke:pl]: [Moment:pl] attorno a entrambi gli [Achse:pl], "
+            "[Normalkraft:pl], [Verschiebung:pl] e [Auflagerkraft:pl]."),
+    "Wand mit Öffnungen": "[Wand:Sg] con [Öffnung:pl]",
+    "Wand zwischen Querwänden": "[Wand:Sg] tra [Wand:pl] trasversali",
+    "Wandscheibe mit Türe": "[Scheibe:Sg] con porta",
+    "Wasser über der Sohle": "Acqua sopra [Fundamentsohle:il]",
+    (
+        "Wie der Beton rechnet, je Nachweis gewählt: die Tragsicherheit präzise mit der Parabel "
+        "und charakteristischen Werten, die Stahlspannungen einmal mit dem Spannungsblock 0.85·x "
+        "und einmal präzise, das Knicken mit eigener Wahl für Verformung und Widerstand."):
+        (
+            "Come si calcola [Beton:il], scelto per ogni [Nachweis:sg]: [Tragsicherheit:il] in "
+            "modo preciso con la parabola e [charakteristischer Wert:pl], le [Spannung:pl] "
+            "nell’acciaio prima con [Spannungsblock:il] 0.85·x e poi in modo preciso, [Knicken:il]"
+            " con una scelta propria per [Verformung:il] e [Widerstand:il]."),
+    "Wie dick muss die Decke sein?": "Quanto deve essere spesso [Decke:il]?",
+    "Wohnhaus": "[Gebäude:Sg] residenziale",
+    (
+        "Zwei Platten verschiedener Dicke in einem L, von selbst in Streifen geteilt, mit einer "
+        "Zone, einer eingespannten Wand, einem Rand an einer Symmetrieachse und einer Stütze mit "
+        "Stützenbereich von Hand; daneben eine schiefe Platte, deren Streifen ihren Rändern "
+        "folgen. Lasten auf einer ganzen Platte, gezeichnet, längs einer Linie und an einem Punkt."):
+        (
+            "Due [Platte:pl] di spessore diverso a L, suddivise automaticamente in strisce, con "
+            "una zona, [Wand:un] incastrata, [Rand:un] su [Achse:un] di simmetria e [Stütze:un] "
+            "con un’area [Stütze:del] a mano; accanto [Platte:un] obliqua, le cui strisce seguono "
+            "i suoi [Rand:pl]. [Last:Pl] su un’intera [Platte:sg], tracciati, lungo una linea e in"
+            " un punto."),
+    (
+        "Zwei Stützen von 4 m und ein Riegel von 6 m, der Riegel mit dem Querschnitt eines "
+        "Unterzugs aus der Querschnittsanalyse. Links eingespannt, rechts eine Pendelstütze; "
+        "Eigengewicht, Auflast und Wind, kombiniert in Tragsicherheit und Gebrauch."):
+        (
+            "Due [Stütze:pl] di 4 m e un traverso di 6 m, il traverso con [Querschnitt:il] di "
+            "[Balken:un] ribassata [Querschnittsanalyse:dal]. A sinistra incastrato, a destra "
+            "[Stütze:un] pendolare; [Eigengewicht:sg], [Auflast:sg] e [Wind:sg], combinati in "
+            "[Tragsicherheit:sg] ed [Gebrauchstauglichkeit:sg]."),
 }

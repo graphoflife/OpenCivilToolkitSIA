@@ -54,7 +54,7 @@ import { QUERLASTEN } from './mw_querlasten.js';
 import { zeichenbereich } from './mw_zeichnung.js';
 import { t } from './sprache.js';
 import {
-  eintragAendern, eintragVon, katalog, stellungWort, zustand,
+  anzeigename, eintragAendern, eintragVon, katalog, stellungWort, zustand,
 } from './zustand.js';
 
 const HILFE = {
@@ -312,7 +312,7 @@ function kapitel(w) {
   });
   const kacheln = [
     gruppenkapitel(vorgaben, 'Mauerwerk', {
-      zeichen: 'mw-wand', hilfe: HILFE_MAUERWERK, werte: ['t'], wort: material ? material.name || material.sorte : '',
+      zeichen: 'mw-wand', hilfe: HILFE_MAUERWERK, werte: ['t'], wort: material ? anzeigename(material) : '',
       vor: [wahl.zeile],
       nach: [
         dickenWahl(w),

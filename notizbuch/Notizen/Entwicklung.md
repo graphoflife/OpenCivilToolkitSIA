@@ -7,6 +7,25 @@ Wer das Werkzeug bloss benutzen will, liest [README.md](../../README.md).
 
 ---
 
+## 2026-12-14 · Sprachen 7.8 und 7.9: Beispiele, Wasser, Haftungsausschluss
+
+Ein Beispiel kommt mit Titel und Beschreibung in der Sprache der Seite; sein
+Schlüssel bleibt der deutsche Titel, damit Seite und Claude es unter jeder
+Sprache finden. Die Namen, die ein Beispiel ins Projekt legt («Decke über
+EG»), bleiben deutsch: danach stehen sie dort wie eigene.
+
+Das Wasser heisst auf Französisch «Eau», in der Datei weiter «Wasser»: die
+Materialart kennt je Sorte, deren Name ein Wort ist, ihren Satz
+(`Materialart.namen`), und `anzeigename` – im Kern wie in `zustand.js` –
+nimmt ihn, wo ein Material keinen eigenen Namen hat. Vorher stand in der
+Seite zehnmal `m.name || m.sorte`. Die Prüfung, ob ein Name schon vergeben
+ist, vergleicht weiter mit dem Schlüssel, wie der Kern.
+
+Der Haftungsausschluss steht je Sprache in der Vorlage der Seite; eine
+Übersetzung schliesst mit dem Satz, dass der deutsche Text massgebend ist.
+Die Marke, die «Verstanden» bestätigt, rechnet nur über den deutschen
+Text: eine bessere Übersetzung fragt niemanden neu.
+
 ## 2026-12-14 · Sprachen 7.7: Claude und das Programm
 
 Claude bekommt seine Antworten in der Sprache, die die Seite eingestellt

@@ -1,5 +1,5 @@
 ---
-erzeugt: 666b843b1a43
+erzeugt: 2262d6f694b4
 art: modul
 tags: [modul]
 ---
@@ -23,6 +23,15 @@ Tag lang.
 
 Eine Marke über alles, was hier steht ([[opencivil.haftung#fassung|fassung]]). Wer «Verstanden»
 drückt, bestätigt diese Fassung; ändert sich ein Wort, fragt die Seite neu.
+
+
+## DIE SPRACHEN
+
+Jeder Absatz ist eine Vorlage und steht übersetzt in den Tafeln der
+Sprachen, mit dem Satz, dass der deutsche Text massgebend ist (Benutzer,
+2026-12-12). Die Marke rechnet nur über den deutschen Text: eine andere
+Übersetzung fragt nicht neu, ein anderes deutsches Wort schon. Der
+Ladeschirm bleibt deutsch, auch der kurze Satz darin.
 
 
 ## WAS ER VERMAG
@@ -65,7 +74,14 @@ Die Marke des ganzen Textes: die ersten zwölf Zeichen von SHA-256 über alles, 
 - `URHEBER = 'Stefan Beeler'` – Von wem das Werkzeug ist, und die Adresse dafür.
 - `EMAIL = 'beelerst@pm.me'`
 - `KURZ = 'Ein Prototyp ohne Gewähr: die Verantwortung für die Ergebnisse trägt…` – Der kurze Satz: im Ladeschirm, unter Urheber und Adresse.
-- `ABSAETZE = ('OpenCivilToolkitSIA ist ein unentgeltlicher Prototyp und noch in En…` – Der ganze Haftungsausschluss, Absatz um Absatz – in eigenen Worten, wie im Plan vom 2026-11-27.
+- `ABSAETZE = (T('OpenCivilToolkitSIA ist ein unentgeltlicher Prototyp und noch in …` – Der ganze Haftungsausschluss, Absatz um Absatz – in eigenen Worten, wie im Plan vom 2026-11-27.
+- `VON = T('OpenCivilToolkitSIA ist von {urheber}, erreichbar unter {adresse}.…` – Was die Brücke um die Absätze schreibt: von wem das Werkzeug ist – die Adresse wird zum Link –, die Überschrift und, nur in einer Übersetzung, dass der deutsche Text gilt.
+- `TITEL = T('Haftungsausschluss')`
+- `MASSGEBEND = T('Dies ist eine Übersetzung; massgebend ist der deutsche Text.')`
+
+## Braucht
+
+- [[opencivil.core.sprache]]
 
 ## Gebraucht von
 

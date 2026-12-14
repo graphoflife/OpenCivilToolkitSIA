@@ -18,7 +18,7 @@ import { auswahl, el } from './dom.js';
 import { sinnbild } from './sinnbilder.js';
 import { t } from './sprache.js';
 import {
-  feldangabe, istSandbox, katalog, materialien, panelUmschalten, zustand,
+  anzeigename, feldangabe, istSandbox, katalog, materialien, panelUmschalten, zustand,
 } from './zustand.js';
 
 /**
@@ -63,7 +63,7 @@ export function materialliste({
   const arten = angabe.stoffe;
   const namen = arten.map((a) => katalog('materialarten', a, 'titel'));
   const stoffe = arten.flatMap((a, i) => materialien(a).map((m) => ({
-    wert: m.kennung, beschriftung: m.name || m.sorte, gruppe: arten.length > 1 ? namen[i] : '',
+    wert: m.kennung, beschriftung: anzeigename(m), gruppe: arten.length > 1 ? namen[i] : '',
   })));
   const werte = [...stoffe, ...zusatz];
   const name = arten.length > 1 ? t('Material') : namen[0];

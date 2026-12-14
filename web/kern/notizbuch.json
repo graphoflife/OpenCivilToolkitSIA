@@ -9286,6 +9286,7 @@
         "Materialart.titel",
         "Materialart.mit_satz",
         "Materialart.zeichen",
+        "Materialart.sortenname",
         "Materialart.grundlage_von",
         "Materialart.neu",
         "Materialart.eigen",

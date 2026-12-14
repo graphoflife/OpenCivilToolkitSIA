@@ -518,6 +518,17 @@ export function katalog(...pfad) {
 }
 
 /**
+ * Wie ein Material heisst: sein Name, ohne einen der seiner Sorte -- in der
+ * Sprache der Seite «Eau» für das Wasser (`namen` der Materialart im
+ * Katalog); eine Sorte wie C30/37 heisst überall gleich. Wie `anzeigename`
+ * in opencivil/projekt/eintraege.py. Bis 2026-12-14 stand an zehn Stellen
+ * `m.name || m.sorte`, und das Wasser hiess in jeder Sprache «Wasser».
+ */
+export function anzeigename(m) {
+  return m.name || katalog('materialarten', m.art, 'namen')[m.sorte] || m.sorte;
+}
+
+/**
  * Die Stellung `wert` eines Schalters aus seinen Stellungen im Katalog --
  * je `{wert, beschriftung, titel?, …}`, wie der Kern sie schreibt
  * (`stellungen` in opencivil/core/wahl.py). Eine Stellung, die der Kern

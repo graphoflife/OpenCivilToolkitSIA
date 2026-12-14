@@ -119,6 +119,7 @@ from typing import Dict, List, Optional, Tuple
 
 from opencivil import fassung as fassungsmodul
 from opencivil import haftung as haftungstext
+from opencivil.core.sprache import SPRACHEN, auf
 from opencivil.notizbuch import erzeugen, tresor
 from opencivil.projekt.datenfassung import DATENFASSUNG
 from opencivil.web import seitensprache
@@ -408,18 +409,26 @@ def haftung() -> str:
     """
     Der ganze Haftungsausschluss als Vorlage, die die Seite nicht zeigt, bis
     ``web/js/haftung.js`` sie in ein Fenster legt -- mit seiner Fassung:
-    welche jemand bestaetigt hat, merkt sich der Browser.
+    welche jemand bestaetigt hat, merkt sich der Browser. Je Sprache ein
+    Abschnitt; die Seite nimmt den ihrer Sprache.
     """
     e = html.escape
     adresse = e(haftungstext.EMAIL)
-    zeilen = [
-        f'<template id="haftung" data-fassung="{haftungstext.fassung()}">',
-        f'  <p class="haftung-urheber">OpenCivilToolkitSIA ist von {e(haftungstext.URHEBER)}, '
-        f'erreichbar unter <a href="mailto:{adresse}">{adresse}</a>.</p>',
-        "  <h3>Haftungsausschluss</h3>",
-        *(f"  <p>{e(absatz)}</p>" for absatz in haftungstext.ABSAETZE),
-        "</template>",
-    ]
+    link = f'<a href="mailto:{adresse}">{adresse}</a>'
+    zeilen = [f'<template id="haftung" data-fassung="{haftungstext.fassung()}">']
+    for sprache in SPRACHEN:
+        zeilen += [
+            f'  <div data-sprache="{sprache}">',
+            f'    <p class="haftung-urheber">'
+            f'{e(auf(haftungstext.VON, sprache)).replace(adresse, link, 1)}</p>',
+            f"    <h3>{e(auf(haftungstext.TITEL, sprache))}</h3>",
+            *(f"    <p>{e(auf(absatz, sprache))}</p>" for absatz in haftungstext.ABSAETZE),
+        ]
+        if sprache != "de":
+            zeilen.append(f'    <p class="haftung-massgebend">'
+                          f'{e(auf(haftungstext.MASSGEBEND, sprache))}</p>')
+        zeilen.append("  </div>")
+    zeilen.append("</template>")
     return "".join(f"{zeile}\n" for zeile in zeilen)
 
 

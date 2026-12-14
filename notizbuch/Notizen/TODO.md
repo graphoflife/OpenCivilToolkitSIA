@@ -110,8 +110,8 @@ Entschieden (Benutzer, 2026-12-12):
                   mit «#» von Pfahl und Setzung, «x-Richtung», rund 150
                   Hinweise, Erklärungen und Meldungen; übersetzt
             - [ ] Was bleibt: die Sprachprobe zählt Namen aus den Beispielen
-                  mit («Feld», «Wand 230», «P1 – GZT») – die kommen mit 7.8;
-                  der Rest einzeln aus `rechnen jeder nachweis`
+                  mit («Feld», «Wand 230», «P1 – GZT») – sie bleiben deutsch,
+                  siehe 7.8; der Rest einzeln aus `rechnen jeder nachweis`
             - [ ] Fürs Gegenlesen: «Pfeil» ohne Wort (pointe/punta);
                   «Reibungswinkel Pfahl–Boden» fr/it ohne «Winkel», weil angle
                   und angolo im Lexikon die Ecke sind; «Eckpunkte» vertices,
@@ -132,7 +132,7 @@ Entschieden (Benutzer, 2026-12-12):
             flèche und freccia gesperrt sind; «Ebene» it giacitura/sezione;
             «Enter» bleibt fr, weil «Entrée» ein Wort des Lexikons ist;
             «Tragend» en «[Last]-carrying», «Tragglied» «Steel element»
-      - [ ] Bleibt deutsch, bis 7.9: `haftung.js`. Die Startfehler des
+      - [x] `haftung.js` mit 7.9. Die Startfehler des
             Arbeiters (`kern_arbeiter.js`) bleiben deutsch wie der Ladeschirm:
             sie nennen Befehle für Entwickler («python3 -m
             opencivil.web.bruecke»)
@@ -156,8 +156,38 @@ Entschieden (Benutzer, 2026-12-12):
             (Netz) fr transfert, it trasferimento, weil connexion und
             connessione im Lexikon die Verbindung des Tragwerks sind; «Eintrag
             im Menü» fr inscription
-- [ ] 7.8 Beispiele und «Wasser»
-- [ ] 7.9 Haftungsausschluss
+- [x] 7.8 Beispiele und «Wasser» (2026-12-14): Titel und Beschreibung der
+      73 Beispiele sind Vorlagen, `laden` legt die Beschreibung in der
+      Sprache der Seite in die Sandbox; eine Sorte, deren Name ein Wort ist,
+      heisst über `Materialart.namen` – «Eau», in der Datei weiter «Wasser»
+      (`anzeigename` im Kern und in `zustand.js`)
+      - [ ] Deutsch bleiben die Namen im Inneren der Beispiele, die Einträge
+            und Lastfälle, die ein Beispiel anlegt («Decke über EG», «Feld»,
+            «Wand 230», «P1 – GZT»): sie stehen danach im Projekt wie
+            eigene Namen. Übersetzen hiesse je Beispiel `name=T(…)` und ein
+            `auf` beim Laden – rund 400 Namen. Den Benutzer fragen
+      - [ ] Fürs Gegenlesen: «Riegel» fr traverse, it traverso (nicht im
+            Lexikon); «Unterzug» downstand beam, poutre en retombée, trave
+            ribassata; «Pendelstütze» pin-ended column, colonne pendulaire,
+            pilastro pendolare; «Wandscheibe» it lastra (setto?);
+            «Erdgeschoss» en «lowest storey», weil ground der Baugrund ist;
+            «Hang» en über [Böschung]; «Sohle» it «piano di posa della
+            fondazione»; «tief eingebunden» fr/it encastré/incastrato;
+            «geht nicht auf» is not satisfied, n’est pas satisfait, non è
+            soddisfatto; «Beweglich» it Labile; «Einzelfundament» it
+            fondazione isolata (plinto?); «Schubwände» im dünnwandigen
+            Querschnitt über [Schubwand] – shear wall passt dort kaum; it
+            «una volta» und «piano» gesperrt, darum «insieme», «prima …
+            poi», «parallelamente a essa»
+- [x] 7.9 Haftungsausschluss (2026-12-14): die Brücke schreibt je Sprache
+      einen Abschnitt in `<template id="haftung">`, eine Übersetzung schliesst
+      mit «massgebend ist der deutsche Text»; die Marke rechnet weiter nur
+      über den deutschen Text, sie blieb 72012a34985e
+      - [ ] Fürs Gegenlesen – ein Rechtstext, von Claude übersetzt:
+            «Gewähr» warranty/garantie/garanzia, «Fachperson» qualified
+            professional, personne qualifiée, persona qualificata; fr «encore
+            en cours d’élaboration», it «in fase di elaborazione», weil
+            développement und sviluppo im Lexikon die Herleitung sind
 - [ ] 7.10 Durchsicht
 - [ ] 7.11 Notizen
 

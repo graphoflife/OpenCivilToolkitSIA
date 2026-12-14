@@ -1,5 +1,5 @@
 ---
-erzeugt: 88e8c246146b
+erzeugt: a1595eb141f0
 art: modul
 tags: [modul]
 ---
@@ -148,7 +148,7 @@ def _umschreiben(wert: Any, karte: Dict[str, str]) -> Any
 - `START = lru_cache(maxsize=None)(beispiele.beispiel)` – Die Projekte, aus denen die Beispiele kommen – je einmal gebaut. Wer lädt, kopiert daraus; geändert werden sie nie.
 - `PRUEF = lru_cache(maxsize=None)(beispiele.pruefprojekt)`
 - `EINFACH = lru_cache(maxsize=None)(einfache)`
-- `SAMMLUNG = {'querschnitte': (Beispiel('Geschossdecke', START, 'Eine Decke von 30…` – Je Liste einer App ihre Beispiele, das einfachste zuerst.
+- `SAMMLUNG = {'querschnitte': (Beispiel(T('Geschossdecke'), START, T('Eine Decke v…` – Je Liste einer App ihre Beispiele, das einfachste zuerst.
 
 ## Braucht
 

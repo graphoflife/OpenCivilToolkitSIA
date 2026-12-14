@@ -20,13 +20,21 @@
 import { el } from './dom.js';
 import { dialogFenster } from './fenster.js';
 import { fassungszeile, wasNeuIst } from './fassung.js';
+import { SPRACHE, t } from './sprache.js';
 
 /** Welche Fassung bestätigt ist. */
 const BESTAETIGT = 'opencivil.haftung';
 
-/** Was in der Vorlage steht, frisch kopiert -- jedes Fenster bekommt sein eigenes. */
+/**
+ * Was in der Vorlage steht, frisch kopiert -- jedes Fenster bekommt sein
+ * eigenes: der Abschnitt in der Sprache der Seite, sonst der deutsche. Eine
+ * Übersetzung schliesst mit dem Satz, dass der deutsche Text massgebend ist.
+ */
 function text(vorlage) {
-  return [...vorlage.content.cloneNode(true).children];
+  const inhalt = vorlage.content;
+  const teil = inhalt.querySelector(`[data-sprache="${SPRACHE}"]`)
+    || inhalt.querySelector('[data-sprache="de"]') || inhalt;
+  return [...teil.cloneNode(true).children];
 }
 
 function bestaetigt(fassung) {
@@ -57,7 +65,7 @@ function fragen(vorlage) {
       let verstanden = false;
       const dialog = dialogFenster({
         titel: 'OpenCivilToolkitSIA',
-        zusatz: 'vor dem ersten Gebrauch',
+        zusatz: t('vor dem ersten Gebrauch'),
         zeichen: 'haftung',
         klasse: '.haftung',
         zwingend: true,
@@ -65,7 +73,7 @@ function fragen(vorlage) {
           ...text(vorlage),
           el('div.haftung-knoepfe', {}, [el('button.knopf.knopf-haupt', {
             type: 'button',
-            text: 'Verstanden',
+            text: t('Verstanden'),
             on: {
               click: () => {
                 verstanden = true;
@@ -94,7 +102,7 @@ export function haftungEinrichten(knopf) {
   const vorlage = document.getElementById('haftung');
   if (!vorlage) return Promise.resolve();
   knopf.addEventListener('click', () => dialogFenster({
-    titel: 'Über OpenCivilToolkitSIA',
+    titel: t('Über OpenCivilToolkitSIA'),
     zeichen: 'haftung',
     klasse: '.haftung',
     inhalt: () => [fassungszeile(), ...text(vorlage), wasNeuIst()].filter(Boolean),

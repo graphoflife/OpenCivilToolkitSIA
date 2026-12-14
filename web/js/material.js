@@ -19,7 +19,7 @@ import { namensfeld } from './maske.js';
 import { el, zahlfeld } from './dom.js';
 import { span } from './mathe.js';
 import { t } from './sprache.js';
-import { eintragAendern, katalog, kennwertId, zustand } from './zustand.js';
+import { anzeigename, eintragAendern, katalog, kennwertId, zustand } from './zustand.js';
 
 function gerechnet(id) {
   return zustand.loesung?.werte?.[id] || null;
@@ -208,7 +208,7 @@ export function materialEditor(material) {
     kopf,
     panel({ schluessel: 'material/Material', titel: t('Material') }, [
       feld(t('Bezeichnung'), namensfeld({
-        wert: material.name || material.sorte, gesperrt,
+        wert: anzeigename(material), gesperrt,
         titel: gesperrt ? fest.name : '',
         // Ob ein eigenes Material wie eine Normsorte heisst, sagt der Kern
         // (geprueftTun); hier nur, was das Projekt sieht.

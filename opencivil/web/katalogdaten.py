@@ -183,13 +183,15 @@ def katalog(sprache: str = "de") -> dict:
         # Erzeugnisse je Sorte. Dazu, wie ein Satz die Art nennt: «Neues Holz»,
         # «keine Flüssigkeit», ob ihre festen Sorten in einer Norm stehen, und
         # je Sorte, worauf ihre Kennwerte stehen -- beim Stahl II nicht auf
-        # SIA 262:2025.
+        # SIA 262:2025. Dazu je Sorte, deren Name ein Wort ist, wie sie heisst
+        # (anzeigename in zustand.js).
         "materialarten": {
             name: {"titel": a.titel, "neu": a.neu, "eigen": a.eigen, "keinen": a.keinen,
                    "kein": a.kein, "aus_norm": a.aus_norm,
                    "kennung": a.kennung, "eigene": a.eigene,
                    "grundlage": a.grundlage, "anlegen": list(a.anlegen),
                    "grundlagen": {sorte: a.grundlage_von(sorte) for sorte in a.sorten},
+                   "namen": dict(a.namen),
                    "kennwerte": [_vorlage_dict(v) for v in a.vorlagen],
                    "erzeugnisse": {sorte: [_erzeugnis_dict(e, sorte) for e in liste]
                                    for sorte, liste in a.erzeugnisse.items()},

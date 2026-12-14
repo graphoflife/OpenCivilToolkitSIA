@@ -806,4 +806,659 @@ SAETZE: Dict[str, str] = {
     "Querschnitt «{q.name}»: {grund}": "[Querschnitt:Sg] “{q.name}”: {grund}",
     "Schicht '{name}'": "Layer “{name}”",
     "Tragsicherheit, Rechenwahl": "[Tragsicherheit:Sg], [Berechnung:sg] options",
+    (
+        "Acht Geschosse auf einem Kern aus einer Winkelwand, deren y und z keine Hauptachsen sind "
+        "– ein grauer Hinweis sagt es. In y schwingt der Turm so langsam, dass das "
+        "Ersatzkraftverfahren nicht mehr gilt."):
+        (
+            "Eight [Geschoss:pl] on [Kern:a] made of an L-shaped [Wand:sg] whose y and z are not "
+            "principal [Achse:pl] – a grey [Hinweis:sg] says so. In y the tower oscillates so "
+            "slowly that the [Ersatzkraftverfahren:sg] no longer applies."),
+    "Alle Nachweise": "All [Nachweis:pl]",
+    "Alles einmal": "Everything at once",
+    "Am Hang": "On [Böschung:a]",
+    "Baugrube": "Excavation pit",
+    "Beispiel 17.12": "[Beispiel:Sg] 17.12",
+    (
+        "Beispiele hat jede App ausser den Materialien – eine Liste '{liste}' gibt es dafür nicht."
+        " Möglich sind: {listen}."):
+        (
+            "Every app except the [Material:pl] has [Beispiel:pl] – there is no list “{liste}” for"
+            " them. Possible values: {listen}."),
+    "Beweglich": "Movable",
+    "Damm": "Embankment",
+    (
+        "Das Beispiel braucht {name} – im Projekt heisst schon ein anderes Material so. "
+        "Umbenennen, dann geht es."):
+        (
+            "The [Beispiel:sg] needs {name} – in the [Projekt:sg], another [Material:sg] already "
+            "has that name. Rename it, then it works."),
+    (
+        "Das Beispiel der Tabelle 8.4 aus dem Buch von Lang, Huder, Amann und Puzrin: ein starres "
+        "Bauwerk 15 × 8 m auf Kiessand über Ton. Mit 20 mm zulässiger Setzung geht es knapp nicht "
+        "auf."):
+        (
+            "The [Beispiel:sg] of Table 8.4 from the book by Lang, Huder, Amann and Puzrin: a "
+            "rigid [Tragwerk:sg] 15 × 8 m on sandy gravel over clay. With 20 mm permissible "
+            "[Setzung:sg] it is just not satisfied."),
+    "Das Beispiel «{titel}» braucht zwei Einträge der App {app} – ihre Sandbox fasst nur einen.":
+        (
+            "The [Beispiel:sg] “{titel}” needs two [Eintrag:pl] of the app {app} – its sandbox "
+            "holds only one."),
+    (
+        "Das Ende einer Wand von 250 mm: ohne Durchstanzbewehrung geht es nicht auf. Stufe 2 "
+        "rechnet hier wie Stufe 1, und einen Vorschlag für die Bewehrung gibt es noch nicht."):
+        (
+            "The end of a 250 mm [Wand:sg]: without [Durchstanzbewehrung:sg] it is not satisfied. "
+            "Level 2 calculates here like Level 1, and there is no proposal for the [Bewehrung:sg]"
+            " yet."),
+    (
+        "Der Hang aus Beispiel 17.12 des Buchs von Lang, Huder, Amann und Puzrin, nach Fellenius; "
+        "F mit charakteristischen Werten steht zur Auskunft unter dem Nachweis. Ein Suchraster "
+        "findet einen ungünstigeren Kreis."):
+        (
+            "The [Böschung:sg] from [Beispiel:sg] 17.12 of the book by Lang, Huder, Amann and "
+            "Puzrin, per Fellenius; F with [charakteristischer Wert:pl] is shown for information "
+            "below the [Nachweis:sg]. A search grid finds a less favourable circle."),
+    (
+        "Die Ecke zweier Wände von 250 mm: ohne Durchstanzbewehrung geht es nicht auf. Stufe 2 "
+        "rechnet hier wie Stufe 1, und einen Vorschlag für die Bewehrung gibt es noch nicht."):
+        (
+            "The [Ecke:sg] of two 250 mm [Wand:pl]: without [Durchstanzbewehrung:sg] it is not "
+            "satisfied. Level 2 calculates here like Level 1, and there is no proposal for the "
+            "[Bewehrung:sg] yet."),
+    (
+        "Die Tragsicherheit mit dem Spannungsblock 0.85·x. Eine Einwirkung hält das Moment fest: "
+        "die Probe zeigt dann, wie weit die Normalkraft noch wachsen darf. Die Stahlspannung von "
+        "Hand, das Knicken einer Wand."):
+        (
+            "The [Tragsicherheit:sg] with the [Spannungsblock:sg] 0.85·x. One [Einwirkung:sg] "
+            "keeps the [Moment:sg] fixed: the check then shows how far the [Normalkraft:sg] may "
+            "still grow. The steel [Spannung:sg] by hand, the [Knicken:sg] of a [Wand:sg]."),
+    (
+        "Die unendlich lange Böschung aus Kap. 9.1.8 des Buchs: das Wasser strömt hangparallel bis"
+        " zur Oberfläche, und mit Bemessungswerten geht sie nicht auf."):
+        (
+            "The infinitely long [Böschung:sg] from Ch. 9.1.8 of the book: the water flows "
+            "parallel to the [Böschung:sg] up to the surface, and with [Bemessungswert:pl] it is "
+            "not satisfied."),
+    (
+        "Dieselbe Platte nach der FEM im Netz von 0.5 m, ein Träger 300 mm unter der Platte: jedes"
+        " Bild der Platte, auch die Durchbiegung, ein Schnitt quer durch die Felder und M und V "
+        "eines Trägers."):
+        (
+            "The same [Platte:sg] by FEM with a 0.5 m mesh, [Träger:a] reaching 300 mm below the "
+            "[Platte:sg]: every plot of the [Platte:sg], including the [Durchbiegung:sg], a "
+            "[Schnitt:sg] across the [Feld:pl] and M and V of [Träger:a]."),
+    (
+        "Dieselbe Wand mit «Zug nur waagrecht und senkrecht»: Zugstäbe liegen wie eine Bewehrung. "
+        "Im Raster von 1 m ginge so kein Fachwerk auf, darum 0.5 m. Dann «Fachwerk suchen»."):
+        (
+            "The same [Wand:sg] with “Tension only horizontal and vertical”: ties lie like "
+            "[Bewehrung:sg]. With a 1 m grid no [Fachwerk:sg] would work out this way, hence 0.5 "
+            "m. Then “Find [Fachwerk:sg]”."),
+    (
+        "Dieselbe Wand nach dem Verfahren SIMP im Netz von 0.2 m: «Fachwerk suchen» verteilt das "
+        "Material zur steifsten Form, und daraus liest das Werkzeug ein Fachwerk."):
+        (
+            "The same [Wand:sg] by the SIMP [Verfahren:sg] with a 0.2 m mesh: “Find [Fachwerk:sg]”"
+            " distributes the [Material:sg] into the stiffest shape, and from it the tool reads "
+            "[Fachwerk:a]."),
+    (
+        "Drainiert mit Kohäsion, geneigter Sohle, geneigtem Gelände, einer Auflast und dem Wasser "
+        "im Gleitkörper. Die steile Kombination ist so schräg, dass ein Faktor der Lastneigung "
+        "unter null fiele: dort gehen Grundbruch und Gleiten nicht auf."):
+        (
+            "Drained, with [Kohäsion:sg], an inclined [Fundamentsohle:sg], inclined terrain, "
+            "[Auflast:a] and the water in the [Gleitkörper:sg]. The steep combination is so "
+            "oblique that a [Last:sg] inclination factor would fall below zero: there, "
+            "[Grundbruch:sg] and [Gleiten:sg] are not satisfied."),
+    "Durchlaufträger": "[Durchlaufträger:Sg]",
+    (
+        "Ein Balken 300 × 600 mm über drei Felder von 5, 6 und 5 m. Das Eigengewicht rechnet das "
+        "System selbst, die Auflast liegt auf allen Feldern, die Nutzlast nur auf dem mittleren. "
+        "Kombiniert in Tragsicherheit und Gebrauch: Momente, Querkräfte, Lagerkräfte und die "
+        "Durchbiegung."):
+        (
+            "[Balken:A] 300 × 600 mm over three [Feld:pl] of 5, 6 and 5 m. The system calculates "
+            "the [Eigengewicht:sg] itself, the [Auflast:sg] acts on all [Feld:pl], the "
+            "[Nutzlast:sg] only on the middle one. Combined for [Tragsicherheit:sg] and "
+            "[Gebrauchstauglichkeit:sg]: [Moment:pl], [Querkraft:pl], [Auflagerkraft:pl] and the "
+            "[Durchbiegung:sg]."),
+    "Ein Beispiel «{schluessel}» gibt es hier nicht.":
+        "There is no [Beispiel:sg] “{schluessel}” here.",
+    (
+        "Ein Bohrpfahl im Kies, das Grundwasser teilt eine Schicht. Sein Fuss schert örtlich ab, "
+        "in der Moräne liegt K über K_0, und er wird auch gezogen und am frei drehbaren Kopf quer "
+        "und mit einem Moment belastet."):
+        (
+            "[Bohrpfahl:A] in gravel; the [Grundwasser:sg] splits a layer. Its base fails locally "
+            "in [Schub:sg], in the moraine K lies above K_0, and it is also pulled, and loaded at "
+            "its freely rotating head laterally and with [Moment:a]."),
+    (
+        "Ein Bohrpfahl ⌀1200 im Ton, undrainiert an Mantel und Fuss, der Kopf eingespannt. Auf "
+        "Druck geht er nicht auf."):
+        (
+            "[Bohrpfahl:A] ⌀1200 in clay, undrained along shaft and base, the head fixed. Under "
+            "compression it is not satisfied."),
+    (
+        "Ein Bohrpfahl ⌀900, 12 m lang, durch eine Auffüllung, die nicht trägt, und Kies bis in "
+        "die Moräne, am Kopf auch quer belastet. Erfüllt."):
+        (
+            "[Bohrpfahl:A] ⌀900, 12 m long, through fill that carries nothing and gravel into the "
+            "moraine, also loaded laterally at the head. Satisfied."),
+    "Ein Diagramm mit dem Modul «zeichnen»: Linie, Achsen, Gitter und Legende, ohne Download.":
+        (
+            "[Diagramm:A] with the module “zeichnen”: line, [Achse:pl], grid and legend, without "
+            "download."),
+    (
+        "Ein Fundament 1.5 × 1.5 m, das Grundwasser über der Sohle: unter Wasser wiegt der Boden "
+        "weniger, und der Grundbruch geht nicht auf."):
+        (
+            "[Fundament:A] 1.5 × 1.5 m, the [Grundwasser:sg] above the [Fundamentsohle:sg]: under "
+            "water the soil weighs less, and the [Grundbruch:sg] check is not satisfied."),
+    (
+        "Ein Fundament 2.0 × 2.5 m, 1.2 m tief in drainiertem Boden mit φ'_k = 32°, das "
+        "Grundwasser tiefer als der Gleitkörper. Erfüllt."):
+        (
+            "[Fundament:A] 2.0 × 2.5 m, 1.2 m deep in drained soil with φ'_k = 32°, the "
+            "[Grundwasser:sg] deeper than the [Gleitkörper:sg]. Satisfied."),
+    (
+        "Ein Fundament 2.0 × 2.5 m: bis zur Sohle 1.2 m Aushub – so weit belastet es den Boden "
+        "wieder –, der Rest der Pressung belastet ihn zum ersten Mal. Unter dem Kies ein weicher "
+        "Silt, darunter Moräne."):
+        (
+            "[Fundament:A] 2.0 × 2.5 m: 1.2 m of excavation down to the [Fundamentsohle:sg] – up "
+            "to that amount it reloads the soil –, the rest of the contact pressure is first "
+            "loading. Below the gravel a soft silt, below that moraine."),
+    "Ein Gebäude, dessen Dach noch keinen Kern hat: statt zu rechnen sagt es, was fehlt.":
+        (
+            "[Gebäude:A] whose roof has no [Kern:sg] yet: instead of calculating, it says what is "
+            "missing."),
+    (
+        "Ein HEA 300 aus S460 unter einer Betonplatte 1500 × 120 mm, Beton auch zwischen den "
+        "Flanschen, nach SIA 264. Im Feld plastisch und schief, an der Stütze mit gezogenem "
+        "Betonstahl, dazu reiner Zug, reiner Druck und ein Druck über dem Widerstand, der nicht "
+        "aufgeht. Bei Druck mit Biegung liegt x_p/h über 0.4: dort rechnet das Werkzeug den "
+        "Biegewiderstand nicht, der Fall bleibt grau."):
+        (
+            "An HEA 300 of S460 below a [Beton:sg] [Platte:sg] 1500 × 120 mm, [Beton:sg] also "
+            "between the [Flansch:pl], to SIA 264. In the [Feld:sg] plastic and biaxial, at the "
+            "[Stütze:sg] with [Betonstahl:sg] in tension, plus pure tension, pure compression and "
+            "a compression above the [Widerstand:sg], which is not satisfied. Under compression "
+            "with [Biegung:sg], x_p/h exceeds 0.4: there the tool does not calculate the "
+            "[Biegewiderstand:sg], and the case stays grey."),
+    (
+        "Ein HEB 300 aus S355, ganz einbetoniert in 500 × 500 mm, mit vier ⌀20 in den Ecken: "
+        "Knicken einachsig, zweiachsig und zentrisch, um y gehalten – und Fälle, die grau bleiben,"
+        " weil die Stütze zu schlank ist, oder die ausknicken."):
+        (
+            "An HEB 300 of S355, fully encased in 500 × 500 mm, with four ⌀20 in the [Ecke:pl]: "
+            "[Knicken:sg] uniaxial, biaxial and concentric, restrained about y – and cases that "
+            "stay grey because the [Stütze:sg] is too slender, or that buckle."),
+    (
+        "Ein Hang 1 : 1.5 im Erdbeben, nach Fellenius, mit Verkehr auf der Krone: vier Lastfälle, "
+        "ein Kreis und ein Polygon."):
+        (
+            "[Böschung:A] 1 : 1.5 in [Erdbeben:a], per Fellenius, with traffic on the crest: four "
+            "[Lastfall:pl], one circle and one polygon."),
+    (
+        "Ein Hang 1 : 2 über einer Tonschicht, das Grundwasser auf der Höhe des Fusses. Ein "
+        "Gleitkreis und ein Gleitpolygon von Hand, dazu ein Suchraster: es findet einen "
+        "ungünstigeren Kreis und von ihm aus ein Gleitpolygon nach Janbu tiefer im Ton."):
+        (
+            "[Böschung:A] 1 : 2 above a clay layer, the [Grundwasser:sg] at the level of the toe. "
+            "A slip circle and a slip polygon by hand, plus a search grid: it finds a less "
+            "favourable circle and, starting from it, a slip polygon per Janbu deeper in the clay."),
+    (
+        "Ein IPE 400 aus S355 unter einer Platte 2000 × 150 mm, verbunden mit Kopfbolzendübeln: im"
+        " Feld teilverdübelt, mit zu wenig Dübeln nicht erfüllt, an der Stütze voll verdübelt. "
+        "Dazu der Schubfluss in zwei Schnitten – längs der Oberkante des Profils ist er die Kraft,"
+        " die die Dübel je Meter tragen. Grau bleiben zwei Fälle, denen die Zahl der Dübel oder "
+        "L_e fehlt, und der Nachweis als Verbundstütze: einen Träger unter einer Platte rechnet "
+        "das Werkzeug nicht als Stütze."):
+        (
+            "An IPE 400 of S355 below a [Platte:sg] 2000 × 150 mm, connected with headed studs: in"
+            " the [Feld:sg] with partial [Verdübelung:sg], not satisfied with too few [Dübel:pl], "
+            "at the [Stütze:sg] with full [Verdübelung:sg]. Plus the [Schubfluss:sg] in two "
+            "[Schnitt:pl] – along the top of the [Profil:sg] it is the force the [Dübel:pl] carry "
+            "per metre. Two cases stay grey because the number of [Dübel:pl] or L_e is missing, "
+            "and so does the [Nachweis:sg] as [Verbundstütze:a]: the tool does not calculate "
+            "[Träger:a] below a [Platte:sg] as [Stütze:a]."),
+    (
+        "Ein IPE 600 aus S355 nach SIA 263 in jeder Querschnittsklasse: im Feld plastisch und "
+        "schief, mit einer Querkraft, die dem Steg Fläche nimmt; mit mehr Druck elastisch und am "
+        "wirksamen Querschnitt. Dazu Knicken und Kippen, einmal seitlich gehalten."):
+        (
+            "An IPE 600 of S355 to SIA 263 in every [Querschnitt:sg] class: in the [Feld:sg] "
+            "plastic and biaxial, with [Querkraft:a] that takes area away from the [Steg:sg]; with"
+            " more compression elastic and on the effective [Querschnitt:sg]. Plus [Knicken:sg] "
+            "and [Kippen:sg], once restrained laterally."),
+    (
+        "Ein Kasten 800 × 600 mm mit Aussparung und Bewehrung jeder Art: Stablinien nach Teilung "
+        "und nach Anzahl, eine verschmierte Fläche und ein einzelner Stab. Vier Schubwände tragen "
+        "Torsion; dazu schiefe Biegung und Längszug mit dem Spannungsblock, jeder "
+        "Gebrauchsnachweis bei erhöhter Anforderung und drei Spannung-Dehnung-Analysen. «Aus dem "
+        "Balkensystem» nimmt die massgebenden Stellen eines Rahmens im Raum als weitere Lastfälle."
+        " Im Feld geht die Biegung nicht auf: Querkraft und Torsion ziehen den Kasten längs."):
+        (
+            "A box 800 × 600 mm with [Aussparung:a] and [Bewehrung:sg] of every kind: bar lines by"
+            " [Teilung:sg] and by number, a smeared area and a single bar. Four [Schubwand:pl] "
+            "carry [Torsion:sg]; plus biaxial [Biegung:sg] and longitudinal tension with the "
+            "[Spannungsblock:sg], every [Gebrauchstauglichkeit:sg] check at increased requirements"
+            " and three [Spannung:sg]-[Dehnung:sg] analyses. “From the [Balkensystem:sg]” takes "
+            "the governing locations of a 3D [Rahmen:sg] as additional [Lastfall:pl]. In the "
+            "[Feld:sg] the [Biegung:sg] is not satisfied: [Querkraft:sg] and [Torsion:sg] pull the"
+            " box lengthwise."),
+    (
+        "Ein Mikropfahl mit Rohr, sein Widerstand aus einem statischen Versuch: ohne Schichten und"
+        " darum ohne Steifigkeit, mit Abrostung und η_i über dem Regelwert."):
+        (
+            "[Mikropfahl:A] with a [Rohr:sg], its [Widerstand:sg] from a static test: without "
+            "layers and therefore without [Steifigkeit:sg], with [Abrostung:sg] and η_i above the "
+            "usual value."),
+    (
+        "Ein Mikropfahl mit Vollstab, die Mantelreibung aus dem geotechnischen Bericht, der "
+        "Spitzendruck eingegeben. Schon leicht quer belastet trägt er nicht: ein gezogener Stab "
+        "hält quer wenig."):
+        (
+            "[Mikropfahl:A] with a solid bar, the [Mantelreibung:sg] from the geotechnical "
+            "[Bericht:sg], the [Spitzendruck:sg] entered. Even when slightly loaded laterally, it "
+            "does not carry: a bar in tension resists little laterally."),
+    (
+        "Ein Pfeiler 1.5 × 2.6 m, 150 mm, am Kopf eingespannt und am Fuss gelenkig, 15 mm neben "
+        "der Mitte."):
+        (
+            "[Pfeiler:A] 1.5 × 2.6 m, 150 mm, fixed at the top and pinned at the base, loaded 15 "
+            "mm off centre."),
+    (
+        "Ein Rechteck 160 × 400 mm aus GL24h in Feuchteklasse 2 nach SIA 265: Zug, Druck und "
+        "Biegung, Querkraft in beiden Richtungen mit Torsion, eine stossartige Last und der "
+        "Beiwert der Höhe. Dazu Knicken und Kippen eines Stabs."):
+        (
+            "A rectangle 160 × 400 mm of GL24h in [Feuchteklasse:sg] 2 to SIA 265: tension, "
+            "compression and [Biegung:sg], [Querkraft:sg] in both directions with [Torsion:sg], an"
+            " impact [Last:sg] and the depth factor. Plus [Knicken:sg] and [Kippen:sg] of a "
+            "[Stab:sg]."),
+    (
+        "Ein Rundrohr 219.1 × 8 aus S355, gefüllt mit Beton und vier ⌀16: im Rohr zählt der Beton "
+        "ganz, nicht nur zu 85 %. Knicken unter Druck und Biegung."):
+        (
+            "A circular [Rohr:sg] 219.1 × 8 of S355, filled with [Beton:sg] and four ⌀16: inside "
+            "the [Rohr:sg] the [Beton:sg] counts fully, not just at 85 %. [Knicken:Sg] under "
+            "compression and [Biegung:sg]."),
+    "Ein Streifen 2 × 20 m, das Grundwasser auf der Höhe der Sohle.":
+        (
+            "A strip [Fundament:sg] 2 × 20 m, the [Grundwasser:sg] at the level of the "
+            "[Fundamentsohle:sg]."),
+    (
+        "Ein Träger 400 × 800 mm mit drei Spanngliedern aus Y1860: vier Litzen im Verbund, eines "
+        "ohne Verbund mit eingegebener Fläche und eigenen Faktoren der Vorspannung, zwei schlaffe "
+        "mit Restfestigkeit. Am Auflager trägt das um 5° geneigte Glied die Querkraft mit, das um "
+        "−4° geneigte wirkt ihr entgegen. Bei der Duktilität gilt die Regel über x/d nicht, wo "
+        "Spannstahl in der Zugzone liegt, unten und links. Nach rechts zieht nur Betonstahl: dort "
+        "geht x/d = 0.49 über die Grenze 0.35."):
+        (
+            "[Träger:A] 400 × 800 mm with three [Spannglied:pl] of Y1860: four bonded [Litze:pl], "
+            "one unbonded with an entered area and its own [Vorspannung:sg] factors, two "
+            "unstressed ones with residual strength. At the [Auflager:sg] the [Spannglied:sg] "
+            "inclined at 5° helps carry the [Querkraft:sg], the one inclined at −4° acts against "
+            "it. For [Duktilität:sg], the rule on x/d does not apply where [Spannstahl:sg] lies in"
+            " the tension zone, at the bottom and on the left. Towards the right only "
+            "[Betonstahl:sg] is in tension: there x/d = 0.49 exceeds the limit 0.35."),
+    (
+        "Ein Träger als Balkensystem in Python: rechnen, die Momentenlinie aus dem Verlauf "
+        "zeichnen und gegen q·L²/8 prüfen."):
+        (
+            "[Träger:A] as [Balkensystem:a] in Python: calculate, plot the [Biegemoment:sg] curve "
+            "from the distribution and check it against q·L²/8."),
+    (
+        "Ein Träger auf zwei Rollen: nichts hält ihn waagrecht. Statt Zahlen sagt das System, was "
+        "ihm fehlt."):
+        (
+            "[Träger:A] on two rollers: nothing holds it horizontally. Instead of numbers, the "
+            "system says what it is missing."),
+    "Ein Ufer 1 : 3: der See wird rasch von 7 m auf 1 m abgesenkt.":
+        "A bank 1 : 3: the lake is rapidly drawn down from 7 m to 1 m.",
+    (
+        "Ein Unterzug 300 × 600 mm, gezeichnet. Vier Schubwände auf der Bügelachse schliessen eine"
+        " Zelle, so trägt er Torsion; jede Wand kreuzt einen Schenkel des Bügels. Ein Lastfall mit"
+        " Biegung, Querkraft und Torsion."):
+        (
+            "A downstand [Balken:sg] 300 × 600 mm, drawn. Four [Schubwand:pl] on the [Bügel:sg] "
+            "[Achse:sg] close a cell, so it carries [Torsion:sg]; each [Wand:sg] crosses a leg of "
+            "the [Bügel:sg]. One [Lastfall:sg] with [Biegung:sg], [Querkraft:sg] and [Torsion:sg]."),
+    "Ein schlaffer Damm 6 × 40 m auf Auffüllung, Seeton und Ton, mit Wiederbelastung.":
+        "A flexible embankment 6 × 40 m on fill, lake clay and clay, with reloading.",
+    (
+        "Eine Baugrube, 6 m tief, mit einer Wand und einem vorgespannten Anker, dahinter eine "
+        "Last. Wand und Anker halten im Gleitkreis mit."):
+        (
+            "An excavation pit, 6 m deep, with [Wand:a] and a prestressed [Anker:sg], behind them "
+            "[Last:a]. [Wand:Sg] and [Anker:sg] help resist in the slip circle."),
+    (
+        "Eine Decke auf einem Profilblech SE 350 G unter 140 mm Beton, das Endfeld einer "
+        "durchlaufenden Decke: im Feld Biegung, Querkraft und Längsschub. An der Stütze trägt ohne"
+        " Betonstahl nichts den Zug."):
+        (
+            "[Decke:A] on profiled sheeting SE 350 G under 140 mm of [Beton:sg], the end [Feld:sg]"
+            " of a continuous [Decke:sg]: in the [Feld:sg] [Biegung:sg], [Querkraft:sg] and "
+            "[Längsschub:sg]. At the [Stütze:sg], without [Betonstahl:sg] nothing carries the "
+            "tension."),
+    (
+        "Eine Decke von 200 mm auf hinterschnittenen Rippen, oben ⌀10 alle 150 mm, ein Innenfeld "
+        "unter zwei Einzellasten. An der Stütze trägt der Betonstahl; ein Fall mit Biegung um z "
+        "zeigt, dass die Decke nur in einer Richtung trägt. Die Querkraft bleibt grau: so hohe "
+        "Rippen rechnet das Werkzeug dafür noch nicht."):
+        (
+            "[Decke:A] of 200 mm on re-entrant [Rippe:pl], ⌀10 at 150 mm on top, an interior "
+            "[Feld:sg] under two [Einzellast:pl]. At the [Stütze:sg] the [Betonstahl:sg] carries; "
+            "a case with [Biegung:sg] about z shows that the [Decke:sg] carries in one direction "
+            "only. The [Querkraft:sg] stays grey: the tool does not yet calculate such deep "
+            "[Rippe:pl] for it."),
+    (
+        "Eine Decke von 300 mm aus C30/37 und B500B: die Bewehrung in y aussen, die in x innen, "
+        "mit einer Zulage in der zweiten Lage. Drei Einwirkungen – im Feld, im Feld mit Druck und "
+        "über der Stütze – und die Durchbiegung im Feld. Alles erfüllt."):
+        (
+            "[Decke:A] of 300 mm in C30/37 and B500B: the [Bewehrung:sg] in y on the outside, that"
+            " in x on the inside, with [Zulage:a] in the second layer. Three [Einwirkung:pl] – in "
+            "the [Feld:sg], in the [Feld:sg] with compression and over the [Stütze:sg] – and the "
+            "[Durchbiegung:sg] in the [Feld:sg]. All satisfied."),
+    (
+        "Eine Eckstütze, die ohne Durchstanzbewehrung aufgeht; die Randstreifen reichen bis zum "
+        "zweiten Rand."):
+        (
+            "[Ecke:A] [Stütze:sg] that needs no [Durchstanzbewehrung:sg]; the [Rand:sg] strips "
+            "reach the second [Rand:sg]."),
+    (
+        "Eine Einwirkung mit viel Druck, deren Erfüllungsgrad am kürzesten Abstand zur Linie des "
+        "Widerstands gemessen wird. Dazu ⌀40 in y unter der x-Bewehrung: die x-Bewehrung liegt so "
+        "hoch, dass sie nicht mehr fliesst."):
+        (
+            "[Einwirkung:A] with a lot of compression, whose [Erfüllungsgrad:sg] is measured at "
+            "the shortest distance to the [Widerstand:sg] line. Plus ⌀40 in y below the "
+            "x-[Bewehrung:sg]: the x-[Bewehrung:sg] lies so high that it no longer yields."),
+    (
+        "Eine Innenstütze 400 × 400 mm mit 900 kN und einer Flächenlast: ohne Durchstanzbewehrung "
+        "geht es nicht, das Werkzeug schlägt Leisten vor."):
+        (
+            "An interior [Stütze:sg] 400 × 400 mm with 900 kN and [Flächenlast:a]: without "
+            "[Durchstanzbewehrung:sg] it does not work, and the tool proposes rails."),
+    (
+        "Eine Innenstütze mit 1000 kN: so viel, dass Leisten allein nicht reichen und es einen "
+        "Stahlpilz braucht."):
+        (
+            "An interior [Stütze:sg] with 1000 kN: so much that rails alone are not enough and "
+            "[Stahlpilz:a] is needed."),
+    (
+        "Eine Innenstütze unter einer Platte von 240 mm mit einem Stützenkopf 1200 × 1200 mm von "
+        "320 mm: gerechnet an der Stütze mit der Dicke des Kopfs und an seiner Kante mit der der "
+        "Platte, je mit eigenem Urteil. Ohne den Kopf bräuchte die Stütze Durchstanzbewehrung."):
+        (
+            "An interior [Stütze:sg] under a 240 mm [Platte:sg] with a [Stütze:sg] head 1200 × "
+            "1200 mm, 320 mm thick: calculated at the [Stütze:sg] with the thickness of the head "
+            "and at its [Kante:sg] with that of the [Platte:sg], each with its own verdict. "
+            "Without the head, the [Stütze:sg] would need [Durchstanzbewehrung:sg]."),
+    (
+        "Eine Kellerwand 2 × 2.6 m, 150 mm: die Decke liegt 45 mm neben der Mitte, und der Hang "
+        "schiebt das Haus ständig in ihrer Ebene, mit hoher Anforderung an die Verformung. Der "
+        "Schub am Fuss geht nicht auf, und im Gebrauch reisst sie etwas zu weit auf."):
+        (
+            "A basement [Wand:sg] 2 × 2.6 m, 150 mm: the [Decke:sg] rests 45 mm off centre, and "
+            "the hillside pushes the house permanently in its plane, with high requirements on "
+            "[Verformung:sg]. The [Schub:sg] at the base is not satisfied, and in service its "
+            "[Riss:pl] open slightly too wide."),
+    (
+        "Eine Platte 9 × 5.5 m auf einer Wand und drei Stützen, mit Trägern in zwei Stufen, nach "
+        "der Streifenmethode mit festen 30 % in x. Eine Last von 18.6 kN/m² samt Eigengewicht; "
+        "dazu m_x, m_y, die Lagerkräfte und M und V des Trägers, der auf den anderen liegt."):
+        (
+            "[Platte:A] 9 × 5.5 m on [Wand:a] and three [Stütze:pl], with [Träger:pl] in two "
+            "tiers, by the strip [Verfahren:sg] with a fixed 30 % in x. [Last:A] of 18.6 kN/m² "
+            "including [Eigengewicht:sg]; plus m_x, m_y, the [Auflagerkraft:pl] and M and V of the"
+            " [Träger:sg] resting on the others."),
+    (
+        "Eine Platte als Streifen von 500 mm: M und N gelten je Streifen, V je Meter. Die "
+        "Bewehrung in x liegt aussen, die Querkraft trägt ohne Bügel. Im Feld geht sie nicht auf, "
+        "die Durchbiegung auch nicht, und unter Dauerlast fliesst der Stahl – so sieht aus, was "
+        "nicht erfüllt ist."):
+        (
+            "[Platte:A] as a 500 mm strip: M and N apply per strip, V per metre. The "
+            "[Bewehrung:sg] in x lies on the outside, the [Querkraft:sg] is carried without "
+            "[Bügel:pl]. In the [Feld:sg] it is not satisfied, nor is the [Durchbiegung:sg], and "
+            "under sustained [Last:sg] the steel yields – this is what “not satisfied” looks like."),
+    (
+        "Eine Platte ganz in Python: Projekt, Materialien und Einwirkungen anlegen, rechnen, die "
+        "Zusammenfassung drucken und jeden Erfüllungsgrad einzeln lesen."):
+        (
+            "[Platte:A] entirely in Python: create the [Projekt:sg], [Material:pl] and "
+            "[Einwirkung:pl], calculate, print the summary and read each [Erfüllungsgrad:sg] "
+            "individually."),
+    "Eine Platte rechnen": "Calculating [Platte:a]",
+    (
+        "Eine Rundstütze ⌀450 am Rand einer Platte von 300 mm, k_e aus der Exzentrizität statt aus"
+        " der Näherung."):
+        (
+            "A circular [Stütze:sg] ⌀450 at the [Rand:sg] of a 300 mm [Platte:sg], k_e from the "
+            "[Ausmitte:sg] instead of the [Näherung:sg]."),
+    (
+        "Eine Stütze 400 × 400 mm, einachsig gerechnet, mit charakteristischen Werten: Druck und "
+        "Zug, Knicken nach unten und zur Seite mit Kriechen, eine Analyse aus vorgegebenen "
+        "Randdehnungen und die Biegesteifigkeit unter Druck."):
+        (
+            "[Stütze:A] 400 × 400 mm, calculated uniaxially, with [charakteristischer Wert:pl]: "
+            "compression and tension, [Knicken:sg] downwards and sideways with [Kriechen:sg], an "
+            "analysis from given [Rand:sg] [Dehnung:pl] and the [Biegesteifigkeit:sg] under "
+            "compression."),
+    (
+        "Eine Wand 6 × 2.7 m aus Kalksandstein, 175 mm, mit einer Türe und zwei Fenstern, über "
+        "ihnen ein Betonsturz und ein vorfabrizierter. Die Decke liegt 20 mm ausmittig auf; Wind "
+        "in der Ebene und quer, Erdbeben quer zur Wand. Sie trennt zwei Brandabschnitte mit REI "
+        "60. Im Erdbeben ist die Normalkraft in zwei Pfeilern etwas zu hoch."):
+        (
+            "[Wand:A] 6 × 2.7 m of calcium silicate brick, 175 mm, with a door and two windows, "
+            "above them a [Beton:sg] [Sturz:sg] and a precast one. The [Decke:sg] rests 20 mm "
+            "eccentrically; [Wind:sg] in-plane and out-of-plane, [Erdbeben:sg] out-of-plane. It "
+            "separates two [Brand:sg] compartments with REI 60. In the [Erdbeben:sg] the "
+            "[Normalkraft:sg] in two [Pfeiler:pl] is slightly too high."),
+    (
+        "Eine Wand zwischen zwei Querwänden: den Wind trägt sie auch über ein waagrechtes Gewölbe."
+        " Als Aussenwand liegt die Decke nur auf 125 mm ihrer Dicke."):
+        (
+            "[Wand:A] between two transverse [Wand:pl]: it also carries the [Wind:sg] through a "
+            "horizontal [Gewölbe:sg]. As it is an external [Wand:sg], the [Decke:sg] bears on only"
+            " 125 mm of its thickness."),
+    (
+        "Eine Wandscheibe 6 × 3 m mit einer Türe, links fest, rechts auf Rollen, oben zwei Lasten,"
+        " eine schräg. «Fachwerk suchen» findet im Raster von 1 m das leichteste Fachwerk – Runde "
+        "um Runde, zum Zusehen."):
+        (
+            "[Wand:A] [Scheibe:sg] 6 × 3 m with a door, fixed on the left, on rollers on the "
+            "right, two [Last:pl] on top, one of them inclined. “Find [Fachwerk:sg]” finds the "
+            "lightest [Fachwerk:sg] in a 1 m grid – round by round, for you to watch."),
+    (
+        "Eine kleine Studie: dieselbe Decke in sieben Dicken rechnen, den kleinsten Erfüllungsgrad"
+        " zeichnen und sagen, ab welcher Dicke alles aufgeht."):
+        (
+            "A small study: calculate the same [Decke:sg] in seven thicknesses, plot the smallest "
+            "[Erfüllungsgrad:sg] and say from which thickness on everything is satisfied."),
+    (
+        "Eine lange Ovalstütze 1200 × 300 mm in einer Bodenplatte von 400 mm, Stufe 3 mit Momenten"
+        " von Hand und eine Aussparung neben der Ecke."):
+        (
+            "A long oval [Stütze:sg] 1200 × 300 mm in a 400 mm base [Platte:sg], level 3 with "
+            "[Moment:pl] by hand and [Aussparung:a] next to the [Ecke:sg]."),
+    "Eine unendlich lange Böschung im Erdbeben, das Wasser hangparallel 1.5 m unter dem Gelände.":
+        (
+            "An infinitely long [Böschung:sg] in [Erdbeben:a], the water flowing parallel to the "
+            "hillside 1.5 m below the terrain."),
+    "Einzelfundament": "Pad [Fundament:sg]",
+    "Erstes Diagramm": "First [Diagramm:sg]",
+    "Gefülltes Rohr": "Filled [Rohr:sg]",
+    "Gemischte Werte": "Mixed values",
+    "Geschossdecke": "[Geschoss:Sg] [Decke:sg]",
+    "Hang im Erdbeben": "Hillside in [Erdbeben:a]",
+    "Hinterschnittene Blechdecke": "Re-entrant [Blechverbunddecke:sg]",
+    "Holzträger": "[Holz:Sg] [Balken:sg]",
+    "Im Kies": "In gravel",
+    "Im Ton": "In clay",
+    (
+        "Je Material eigene Werte: in der Tragsicherheit der Beton charakteristisch und der Stahl "
+        "mit Bemessungswerten – ein Widerstand heisst dann R –, in der Stahlspannung umgekehrt. "
+        "Dazu eine Spannung-Dehnung-Analyse."):
+        (
+            "Separate values for each [Material:sg]: in [Tragsicherheit:sg] the [Beton:sg] with "
+            "[charakteristischer Wert:pl] and the steel with [Bemessungswert:pl] – a "
+            "[Widerstand:sg] is then called R –, in the steel [Spannung:sg] the other way round. "
+            "Plus a [Spannung:sg]-[Dehnung:sg] analysis."),
+    (
+        "Jede Vorlage eines Querschnitts, Stahlprofile um beide Achsen, Kennwerte von Hand, eine "
+        "Platte und eine Querschnittsanalyse als Querschnitt, ein eigenes Material; Gelenke, "
+        "Federn am Lager, Bettung und feste Linienlager; jede Art Last, auch projiziert."):
+        (
+            "Every [Querschnitt:sg] [Vorlage:sg], steel [Profil:pl] about both [Achse:pl], "
+            "[Kennwert:pl] by hand, [Platte:a] and [Querschnittsanalyse:a] as [Querschnitt:sg], a "
+            "custom [Material:sg]; [Gelenk:pl], spring [Lager:pl], [Bettung:sg] and fixed line "
+            "[Auflager:pl]; every kind of [Last:sg], also projected."),
+    "Jede Wahl": "Every option",
+    (
+        "Jeder Nachweis der Platte auf einmal: erhöhte Anforderung an die Risse mit allen "
+        "Schaltern, Bügel als Querkraftbewehrung, Knicken einer Wand, die Durchbiegung im Feld und"
+        " am Kragarm, Stahlspannungen häufig und quasi-ständig, dazu vier "
+        "Spannung-Dehnung-Analysen. Nicht auf gehen die Zwängung aus Normalkraft, knapp, und das "
+        "spröde Versagen unter Zug: oben reicht ⌀12 dafür nicht."):
+        (
+            "Every [Nachweis:sg] of the [Platte:sg] at once: increased requirements for [Riss:pl] "
+            "with all switches, [Bügel:pl] as [Querkraftbewehrung:sg], [Knicken:sg] of [Wand:a], "
+            "the [Durchbiegung:sg] in the [Feld:sg] and at the [Kragarm:sg], steel [Spannung:pl] "
+            "frequent and quasi-permanent, plus four [Spannung:sg]-[Dehnung:sg] analyses. Not "
+            "satisfied: the [Zwängung:sg] from [Normalkraft:sg], narrowly, and brittle [Bruch:sg] "
+            "under tension: at the top ⌀12 is not enough for it."),
+    "Kastenträger": "Box [Träger:sg]",
+    "Kellerwand am Hang": "Basement [Wand:sg] on a hillside",
+    "Kern ohne Querschnitt": "[Kern:Sg] without [Querschnitt:sg]",
+    "Kolloquium 4": "Colloquium 4",
+    "Kolloquium 4 nach FEM": "Colloquium 4 with FEM",
+    "Kürzester Abstand": "Shortest distance",
+    "Langer Streifen": "Long strip",
+    "Mikropfahl aus einem Versuch": "[Mikropfahl:Sg] from a test",
+    "Mikropfahl mit Vollstab": "[Mikropfahl:Sg] with solid bar",
+    "Mit Stahlpilz": "With [Stahlpilz:a]",
+    "Momentenlinie": "[Moment:Sg] [Diagramm:sg]",
+    "Nach SIMP": "Using SIMP",
+    (
+        "Näherungsstufe 3 mit Momenten und r_s von Hand: senkrecht zum Rand steigt r_s auf zwei "
+        "Drittel der Breite des Stützstreifens."):
+        (
+            "[Näherung:Sg] level 3 with [Moment:pl] and r_s by hand: perpendicular to the "
+            "[Rand:sg], r_s rises to two thirds of the width of the [Stützstreifen:sg]."),
+    "Rahmen": "[Rahmen:Sg]",
+    "Rahmen im Raum": "[Rahmen:Sg] in space",
+    "Randstütze in Stufe 3": "[Rand:Sg] [Stütze:sg] at level 3",
+    "Rasche Absenkung": "Rapid drawdown",
+    "Raumrahmen": "Space [Rahmen:sg]",
+    "Rechenarten": "[Berechnung:Sg] modes",
+    "Schwingzeit von Hand": "Period of vibration by hand",
+    "Spannbeton": "[Spannbeton:Sg]",
+    "Spannungsblock": "[Spannungsblock:Sg]",
+    "Stahlträger": "Steel [Träger:sg]",
+    "Starres Bauwerk": "Rigid [Tragwerk:sg]",
+    "Streifen von 500 mm": "500 mm strip",
+    "Stütze mit Knicken": "[Stütze:Sg] with [Knicken:sg]",
+    (
+        "Stützen aus Beton, Stahl und Holz mit je anderem Lager, Riegel in x und y – einer "
+        "gedreht, einer mit Gelenk –, ein geneigter Kragarm und ein gebetteter Fundamentbalken. "
+        "Querschnitte nach Vorlage, als Profil, von Hand, aus einer Platte und aus einer "
+        "Querschnittsanalyse; Lasten in jeder Richtung, Torsion und Lasten an Knoten."):
+        (
+            "[Stütze:Pl] of [Beton:sg], steel and [Holz:sg], each with a different [Lager:sg], "
+            "[Balken:pl] in x and y – one rotated, one with [Gelenk:a] –, an inclined [Kragarm:sg]"
+            " and a [Fundament:sg] [Balken:sg] on [Bettung:a]. [Querschnitt:Pl] from [Vorlage:a], "
+            "as [Profil:a], by hand, from [Platte:a] and from [Querschnittsanalyse:a]; [Last:pl] "
+            "in every direction, [Torsion:sg] and [Last:pl] at [Knoten:pl]."),
+    "Stützenkopf": "[Stütze:Sg] head",
+    "Tief eingebunden": "Deeply embedded",
+    "Turm": "Tower",
+    (
+        "T₁ von Hand und ohne Kern: die Kräfte je Geschoss bleiben ohne Verteilung auf Wände. In y"
+        " ist T₁ länger als 4·T_C, der Grundriss ist nicht regelmässig und das Dach schwerer als "
+        "das Erdgeschoss – das Verfahren gilt hier nicht."):
+        (
+            "T₁ by hand and without [Kern:a]: the forces per [Geschoss:sg] are not distributed to "
+            "[Wand:pl]. In y, T₁ is longer than 4·T_C, the [Grundriss:sg] is not regular and the "
+            "roof is heavier than the lowest [Geschoss:sg] – the [Verfahren:sg] does not apply "
+            "here."),
+    "Undrainiert": "Undrained",
+    (
+        "Undrainierter Ton mit geneigter Sohle und geneigtem Gelände. Eine Kombination ist so "
+        "schräg, dass es keinen Grundbruchwiderstand gibt – grau –, und das Gleiten geht nicht "
+        "auf."):
+        (
+            "Undrained clay with an inclined [Fundamentsohle:sg] and inclined terrain. One "
+            "combination is so oblique that there is no [Widerstand:sg] to [Grundbruch:sg] – grey "
+            "–, and [Gleiten:sg] is not satisfied."),
+    (
+        "Undrainierter Ton, ein Fundament 1.2 × 1.2 m, 2 m tief eingebunden. Der Grundbruch geht "
+        "nicht auf."):
+        (
+            "Undrained clay, [Fundament:a] 1.2 × 1.2 m, embedded 2 m deep. The [Nachweis:sg] "
+            "against [Grundbruch:sg] is not satisfied."),
+    "Unendlich lang im Erdbeben": "Infinitely long, in [Erdbeben:a]",
+    "Unendlich lange Böschung": "Infinitely long [Böschung:sg]",
+    "Unterzug mit Torsion": "Downstand [Balken:sg] with [Torsion:sg]",
+    "Verbundträger": "Composite [Träger:sg]",
+    "Verbundträger mit Dübeln": "Composite [Träger:sg] with [Dübel:pl]",
+    (
+        "Vier Geschosse auf einem Kern aus vier getrennten Wänden, gezeichnet in der "
+        "Querschnittsanalyse: jede Wand zählt um ihren eigenen Schwerpunkt, und am Fuss trägt jede"
+        " ihren Anteil. Grund- und Aufriss sind regelmässig – erfüllt."):
+        (
+            "Four [Geschoss:pl] on [Kern:a] of four separate [Wand:pl], drawn in the "
+            "[Querschnittsanalyse:sg]: each [Wand:sg] counts about its own [Schwerpunkt:sg], and "
+            "at the foot each carries its share. [Grundriss:Sg] and elevation are regular – "
+            "satisfied."),
+    (
+        "Vier Stützen 300 × 300 mm, am Fuss eingespannt, und ein Kranz aus Riegeln 300 × 500 mm "
+        "über 6 × 4 m. Das Eigengewicht von selbst, eine Nutzlast auf den Riegeln und Wind in y an"
+        " zwei Ecken: Momente um beide Achsen, Normalkräfte, Verschiebung und Lagerkräfte."):
+        (
+            "Four [Stütze:pl] 300 × 300 mm, fixed at the foot, and a ring of [Balken:pl] 300 × 500"
+            " mm over 6 × 4 m. The [Eigengewicht:sg] automatically, [Nutzlast:a] on the "
+            "[Balken:pl] and [Wind:sg] in y at two [Ecke:pl]: [Moment:pl] about both [Achse:pl], "
+            "[Normalkraft:pl], [Verschiebung:pl] and [Auflagerkraft:pl]."),
+    "Wand mit Öffnungen": "[Wand:Sg] with [Öffnung:pl]",
+    "Wand zwischen Querwänden": "[Wand:Sg] between transverse [Wand:pl]",
+    "Wandscheibe mit Türe": "[Wand:Sg] [Scheibe:sg] with door",
+    "Wasser über der Sohle": "Water above the [Fundamentsohle:sg]",
+    (
+        "Wie der Beton rechnet, je Nachweis gewählt: die Tragsicherheit präzise mit der Parabel "
+        "und charakteristischen Werten, die Stahlspannungen einmal mit dem Spannungsblock 0.85·x "
+        "und einmal präzise, das Knicken mit eigener Wahl für Verformung und Widerstand."):
+        (
+            "How the [Beton:sg] is calculated, chosen per [Nachweis:sg]: [Tragsicherheit:sg] "
+            "precise with the parabola and [charakteristischer Wert:pl], the steel [Spannung:pl] "
+            "once with the [Spannungsblock:sg] 0.85·x and once precise, [Knicken:sg] with its own "
+            "choice for [Verformung:sg] and [Widerstand:sg]."),
+    "Wie dick muss die Decke sein?": "How thick must the [Decke:sg] be?",
+    "Wohnhaus": "Residential [Gebäude:sg]",
+    (
+        "Zwei Platten verschiedener Dicke in einem L, von selbst in Streifen geteilt, mit einer "
+        "Zone, einer eingespannten Wand, einem Rand an einer Symmetrieachse und einer Stütze mit "
+        "Stützenbereich von Hand; daneben eine schiefe Platte, deren Streifen ihren Rändern "
+        "folgen. Lasten auf einer ganzen Platte, gezeichnet, längs einer Linie und an einem Punkt."):
+        (
+            "Two [Platte:pl] of different thickness in an L, divided into strips automatically, "
+            "with a zone, a fixed [Wand:sg], [Rand:a] on a symmetry [Achse:sg] and [Stütze:a] with"
+            " a [Stütze:sg] region by hand; next to it a skew [Platte:sg] whose strips follow its "
+            "[Rand:pl]. [Last:Pl] on a whole [Platte:sg], drawn, along a line and at a point."),
+    (
+        "Zwei Stützen von 4 m und ein Riegel von 6 m, der Riegel mit dem Querschnitt eines "
+        "Unterzugs aus der Querschnittsanalyse. Links eingespannt, rechts eine Pendelstütze; "
+        "Eigengewicht, Auflast und Wind, kombiniert in Tragsicherheit und Gebrauch."):
+        (
+            "Two [Stütze:pl] of 4 m and [Balken:a] of 6 m, the [Balken:sg] with the "
+            "[Querschnitt:sg] of a downstand [Balken:sg] from the [Querschnittsanalyse:sg]. Fixed "
+            "on the left, a pin-ended [Stütze:sg] on the right; [Eigengewicht:sg], [Auflast:sg] "
+            "and [Wind:sg], combined for [Tragsicherheit:sg] and [Gebrauchstauglichkeit:sg]."),
 }

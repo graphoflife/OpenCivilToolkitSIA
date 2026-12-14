@@ -37,7 +37,7 @@ import { kapitelFenster, kapitelPanel, zeilenstand } from './kapitel.js';
 import { diagrammzeilen, lastenKapitel, lastfallWaehlen } from './lastfaelle.js';
 import { t } from './sprache.js';
 import {
-  eintragAendern, eintragVon, feldangabe, katalog, stellungWort, zustand,
+  anzeigename, eintragAendern, eintragVon, feldangabe, katalog, stellungWort, zustand,
 } from './zustand.js';
 
 /** Ob eine Decke nach der FEM rechnet -- sonst nach der Streifenmethode. */
@@ -146,7 +146,7 @@ function liste(a) {
   const flaeche = (w) => `q = ${zahlText(w, 2)} kN/m²`;
   const beton = (k) => {
     const m = eintragVon(k);
-    return m ? (m.name || m.sorte) : t('kein Beton');
+    return m ? anzeigename(m) : t('kein Beton');
   };
   // Von selbst die Richtungen der letzten Antwort -- auch einer alten, wie das Bild darunter.
   const vonSelbst = a.adapter.kern.antwort?.von_selbst || {};

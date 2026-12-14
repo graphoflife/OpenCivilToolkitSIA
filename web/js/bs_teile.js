@@ -18,7 +18,9 @@
 
 import { ARTEN } from './arten.js';
 import { teilarten } from './cad_modell.js';
-import { eintragVon, katalog, neueKennung, stellung, zustand } from './zustand.js';
+import {
+  anzeigename, eintragVon, katalog, neueKennung, stellung, zustand,
+} from './zustand.js';
 
 /** Die Art eines Systems -- 'balkensystem' oder 'balkensystem3d': die der Liste, in der es steht. */
 export function systemart(kennung) {
@@ -114,5 +116,5 @@ export function lastVon(z, kennung) {
 export function materialname(m) {
   if (m.art === 'eigen') return m.name || m.kennung;
   const stoff = eintragVon(m.stoff);
-  return stoff ? stoff.name || stoff.sorte : `– ${katalog('materialarten', m.art, 'kein')} –`;
+  return stoff ? anzeigename(stoff) : `– ${katalog('materialarten', m.art, 'kein')} –`;
 }

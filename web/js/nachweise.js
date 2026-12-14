@@ -33,7 +33,7 @@ import {
 import { mitFormelzeichen } from './mathe.js';
 import { aufzaehlen, t } from './sprache.js';
 import {
-  ausVorlage, eintragAendern, eintragVon, feldangabe, katalog, naechsterName, stellung,
+  anzeigename, ausVorlage, eintragAendern, eintragVon, feldangabe, katalog, naechsterName, stellung,
 } from './zustand.js';
 
 // ===========================================================================
@@ -609,7 +609,7 @@ export function werkstoffzeilen(ziel, aendern, {
     if (!material) return null;
     const satz = katalog('rechenwahl', 'satztitel')?.[material.art];
     return el('div.werkstoffzeile', { class: `ist-${material.art}` }, [
-      el('span.werkstoffname', { text: material.name || material.sorte }),
+      el('span.werkstoffname', { text: anzeigename(material) }),
       satz ? wahlSchalter({
         werte: kurz(katalog('rechenwahl', 'werkstoffsaetze')),
         gewaehlt: gewaehlt('werkstoffsaetze', kennung),

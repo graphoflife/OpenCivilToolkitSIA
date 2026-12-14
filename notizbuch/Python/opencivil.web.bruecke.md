@@ -1,5 +1,5 @@
 ---
-erzeugt: f65fa5e49dcb
+erzeugt: 24da58cba0a9
 art: modul
 tags: [modul]
 ---
@@ -354,7 +354,8 @@ def haftung() -> str
 
 Der ganze Haftungsausschluss als Vorlage, die die Seite nicht zeigt, bis
 `web/js/haftung.js` sie in ein Fenster legt – mit seiner Fassung:
-welche jemand bestaetigt hat, merkt sich der Browser.
+welche jemand bestaetigt hat, merkt sich der Browser. Je Sprache ein
+Abschnitt; die Seite nimmt den ihrer Sprache.
 
 ### haftung_stimmt
 
@@ -493,6 +494,7 @@ bricht es ab – still nichts zu schreiben hiesse, das Alte bliebe stehen.
 
 ## Braucht
 
+- [[opencivil.core.sprache]]
 - [[opencivil.fassung]]
 - [[opencivil.haftung]]
 - [[opencivil.notizbuch.erzeugen]]

@@ -53,7 +53,7 @@ import { setzungKarten } from './sz_zeichnung.js';
 import { pfahlKarten } from './pf_zeichnung.js';
 import { erdbebenKarten } from './eb_zeichnung.js';
 import {
-  ansichtVergessen, eintragVon, katalog, kernTat, waehlen, zustand,
+  ansichtVergessen, anzeigename, eintragVon, katalog, kernTat, waehlen, zustand,
 } from './zustand.js';
 
 // ===========================================================================
@@ -184,7 +184,7 @@ const MATERIAL = {
       titel, leer: kein, eintraege: p.materialien.filter((m) => m.art === art),
       plus: { titel: t('{art} hinzufügen', { art: titel }), tun: () => materialAnlegen(art) },
     })),
-  name: (m) => m.name || m.sorte,
+  name: anzeigename,
   marke: (m) => (m.eigenstaendig ? el('span.eigen', { text: t('eigen') }) : sortenmarke(m.art)),
   kurztext: () => '',
   loeschen: (m) => loeschen(MATERIAL, m),
@@ -192,7 +192,7 @@ const MATERIAL = {
   kopieren: async (m) => {
     const antwort = await kopieren(MATERIAL, m);
     if (antwort) melden(t('«{name}» angelegt, eine Kopie von {vorlage}.', {
-      name: eintragVon(antwort.kennung).name, vorlage: m.name || m.sorte,
+      name: eintragVon(antwort.kennung).name, vorlage: anzeigename(m),
     }));
   },
   hinweis: materialHinweis,

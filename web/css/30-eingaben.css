@@ -148,6 +148,7 @@ dialog.dialogfenster .fenster-kopf { top: 0; }
 dialog.dialogfenster.haftung { width: min(560px, calc(100vw - 24px)); }
 .haftung h3 { margin: 14px 0 6px; font-size: 13px; }
 .haftung p { margin: 0 0 8px; font-size: 13px; line-height: 1.5; }
+.haftung p.haftung-massgebend { color: var(--schrift-matt); }
 .haftung-knoepfe { display: flex; justify-content: flex-end; margin-top: 14px; }
 /* Die Fassung (fassung.js): unter «Über» zuoberst, in den Einstellungen
    ihr eigener Abschnitt; was neu ist, als Liste. */

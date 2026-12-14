@@ -49,6 +49,10 @@ FLUESSIGKEITSSORTEN: Dict[str, Fluessigkeitssorte] = {
     "Wasser": Fluessigkeitssorte(1000.0),
 }
 
+#: Wie eine Sorte heisst, wo ihr Name ein Wort ist: in jeder Sprache ihres
+#: -- «Eau», «Acqua». In der Datei steht weiter der Schluessel, «Wasser».
+SORTENNAMEN: Dict[str, str] = {"Wasser": T("Wasser")}
+
 #: Womit eine neue Fluessigkeit anfaengt.
 ERSTE_FLUESSIGKEIT = "Wasser"
 

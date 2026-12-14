@@ -28,7 +28,7 @@ from opencivil.material.baustahl import BAUSTAHL_VORLAGEN, BAUSTAHLSORTEN, ERSTE
 from opencivil.material.beton import BETON_VORLAGEN, BETONSORTEN, betonsorten_zum_anlegen
 from opencivil.material.betonstahl import ERSTER_STAHL, STAHL_VORLAGEN, STAHLSORTEN
 from opencivil.material.fluessigkeit import (
-    ERSTE_FLUESSIGKEIT, FLUESSIGKEIT_VORLAGEN, FLUESSIGKEITSSORTEN,
+    ERSTE_FLUESSIGKEIT, FLUESSIGKEIT_VORLAGEN, FLUESSIGKEITSSORTEN, SORTENNAMEN,
 )
 from opencivil.material.holz import ERSTES_HOLZ, HOLZ_VORLAGEN, HOLZSORTEN
 from opencivil.material.mauerwerk import ERSTES_MAUERWERK, MAUERWERK_VORLAGEN, MAUERWERKSSORTEN
@@ -122,6 +122,13 @@ class Materialart:
     erzeugnisquelle: str = ""
     """Wo die Erzeugnisse stehen."""
 
+    namen: Mapping[str, str] = field(default_factory=dict)
+    """
+    Je Sorte, deren Name ein Wort ist, wie sie heisst -- als Satz, in jeder
+    Sprache seiner (:meth:`sortenname`). Eine Sorte wie C30/37 heisst
+    ueberall gleich und steht nicht hier.
+    """
+
     rollen: Rollen = Rollen()
     """Welcher Kennwert welche Rolle spielt."""
 
@@ -173,6 +180,10 @@ class Materialart:
     def zeichen(self, kurzname: str) -> str:
         """Das Formelzeichen eines Kennwerts, wie seine Vorlage es nennt: ``f_{yd}``."""
         return next(v.symbol for v in self.vorlagen if v.kurzname == kurzname)
+
+    def sortenname(self, sorte: str) -> str:
+        """Wie die Sorte ``sorte`` heisst: «Wasser», auf Französisch «Eau» -- sonst ihr Schluessel."""
+        return self.namen.get(sorte, sorte)
 
     def grundlage_von(self, sorte: str) -> str:
         """Worauf die Kennwerte der Normsorte ``sorte`` stehen -- ihre eigene oder die der Art."""
@@ -239,7 +250,7 @@ MATERIALARTEN: Dict[str, Materialart] = {a.art.value: a for a in (
     Materialart(Baustoffart.FLUESSIGKEIT, FLUESSIGKEITSSORTEN, FLUESSIGKEIT_VORLAGEN,
                 zum_anlegen(ERSTE_FLUESSIGKEIT, FLUESSIGKEITSSORTEN), kennung="fl",
                 eigene="FL", grundlage=T("Dichte nach Vorgabe, die Raumlast mit g = 10 m/s²"),
-                aus_norm=False),
+                namen=SORTENNAMEN, aus_norm=False),
     Materialart(Baustoffart.MAUERWERK, MAUERWERKSSORTEN, MAUERWERK_VORLAGEN,
                 zum_anlegen(ERSTES_MAUERWERK, MAUERWERKSSORTEN), kennung="mw", eigene="MW",
                 grundlage=(T("Kennwerte des Standardmauerwerks nach SIA 266:2015, die Dichte nach"

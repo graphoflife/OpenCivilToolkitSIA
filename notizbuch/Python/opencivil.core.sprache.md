@@ -1,5 +1,5 @@
 ---
-erzeugt: 807abbbd77f0
+erzeugt: 09fcf93c96ab
 art: modul
 tags: [modul]
 ---
@@ -150,6 +150,7 @@ Setzt die Sprache einer Ausgabe, die keine nennt ([[opencivil.core.sprache#vorga
 - [[opencivil.geotechnik.setzung]]
 - [[opencivil.geotechnik.verhalten]]
 - [[opencivil.geotechnik.wasser]]
+- [[opencivil.haftung]]
 - [[opencivil.konsole.dienst]]
 - [[opencivil.material.arten]]
 - [[opencivil.material.basis]]
@@ -342,6 +343,7 @@ Setzt die Sprache einer Ausgabe, die keine nennt ([[opencivil.core.sprache#vorga
 - [[opencivil.web.anfrage]]
 - [[opencivil.web.anzeige]]
 - [[opencivil.web.boeschungsdaten]]
+- [[opencivil.web.bruecke]]
 - [[opencivil.web.diagrammdaten]]
 - [[opencivil.web.dienst]]
 - [[opencivil.web.durchstanzdaten]]

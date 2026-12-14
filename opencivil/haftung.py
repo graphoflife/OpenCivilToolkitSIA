@@ -15,6 +15,13 @@ DIE FASSUNG:
 Eine Marke über alles, was hier steht (:func:`fassung`). Wer «Verstanden»
 drückt, bestätigt diese Fassung; ändert sich ein Wort, fragt die Seite neu.
 
+DIE SPRACHEN:
+Jeder Absatz ist eine Vorlage und steht übersetzt in den Tafeln der
+Sprachen, mit dem Satz, dass der deutsche Text massgebend ist (Benutzer,
+2026-12-12). Die Marke rechnet nur über den deutschen Text: eine andere
+Übersetzung fragt nicht neu, ein anderes deutsches Wort schon. Der
+Ladeschirm bleibt deutsch, auch der kurze Satz darin.
+
 WAS ER VERMAG:
 Kein Text schliesst jede Haftung aus: für Absicht und grobe Fahrlässigkeit
 lässt sie sich nach Schweizer Recht nicht im Voraus wegbedingen (Art. 100
@@ -41,6 +48,8 @@ from __future__ import annotations
 
 import hashlib
 
+from opencivil.core.sprache import T
+
 #: Von wem das Werkzeug ist, und die Adresse dafür.
 URHEBER = "Stefan Beeler"
 EMAIL = "beelerst@pm.me"
@@ -50,15 +59,24 @@ KURZ = "Ein Prototyp ohne Gewähr: die Verantwortung für die Ergebnisse trägt,
 
 #: Der ganze Haftungsausschluss, Absatz um Absatz -- in eigenen Worten, wie im Plan vom 2026-11-27.
 ABSAETZE = (
-    "OpenCivilToolkitSIA ist ein unentgeltlicher Prototyp und noch in Entwicklung. Für die Richtigkeit, "
-    "die Vollständigkeit und die Aktualität seiner Ergebnisse gibt es keine Gewähr.",
-    "Die Ergebnisse ersetzen keine Prüfung durch eine Fachperson. Die Verantwortung für Bemessung, "
-    "Ausführung und Prüfung trägt, wer sie verwendet.",
-    "Massgebend sind die Normen und Quellen im Original; die Verweise im Werkzeug ersetzen sie nicht.",
-    "Jede Haftung für Schäden aus der Nutzung ist ausgeschlossen, soweit das Gesetz es zulässt.",
-    "Was man eingibt, verlässt den eigenen Rechner nicht: die Seite rechnet im Browser oder mit einem "
-    "Server, den man selbst gestartet hat, und schickt nichts davon an fremde Server.",
+    T("OpenCivilToolkitSIA ist ein unentgeltlicher Prototyp und noch in Entwicklung. Für die "
+      "Richtigkeit, die Vollständigkeit und die Aktualität seiner Ergebnisse gibt es keine Gewähr."),
+    T("Die Ergebnisse ersetzen keine Prüfung durch eine Fachperson. Die Verantwortung für "
+      "Bemessung, Ausführung und Prüfung trägt, wer sie verwendet."),
+    T("Massgebend sind die Normen und Quellen im Original; die Verweise im Werkzeug ersetzen sie "
+      "nicht."),
+    T("Jede Haftung für Schäden aus der Nutzung ist ausgeschlossen, soweit das Gesetz es zulässt."),
+    T("Was man eingibt, verlässt den eigenen Rechner nicht: die Seite rechnet im Browser oder mit "
+      "einem Server, den man selbst gestartet hat, und schickt nichts davon an fremde Server."),
 )
+
+#: Was die Brücke um die Absätze schreibt: von wem das Werkzeug ist -- die
+#: Adresse wird zum Link --, die Überschrift und, nur in einer Übersetzung,
+#: dass der deutsche Text gilt.
+VON = T("OpenCivilToolkitSIA ist von {urheber}, erreichbar unter {adresse}.", urheber=URHEBER,
+        adresse=EMAIL)
+TITEL = T("Haftungsausschluss")
+MASSGEBEND = T("Dies ist eine Übersetzung; massgebend ist der deutsche Text.")
 
 
 def fassung() -> str:
