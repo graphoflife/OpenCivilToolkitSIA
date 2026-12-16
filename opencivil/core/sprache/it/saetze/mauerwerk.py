@@ -510,4 +510,10 @@ SAETZE: Dict[str, str] = {
             "per 0.85."),
     "{wann}: r ≤ {r:.2f} mm, v ≤ {v:g} · h_w, ε ≤ {epsilon:.1f} ‰.":
         "{wann}: r ≤ {r:.2f} mm, v ≤ {v:g} · h_w, ε ≤ {epsilon:.1f} ‰.",
+    "an eine Betonwand, gedübelt": "a [Wand:un] in [Beton:sg], fissato con tasselli",
+    "an eine Betonwand, die Schiene einbetoniert":
+        "a [Wand:un] in [Beton:sg], binario annegato nel getto",
+    "{typ} {wo}, V = {v:.1f} kN, Z = {z:.1f} kN": "{typ} {wo}, V = {v:.1f} kN, Z = {z:.1f} kN",
+    "an Mauerwerk": "[Mauerwerk:al]",
+    "Quellen: {quellen}.": "Fonti: {quellen}.",
 }

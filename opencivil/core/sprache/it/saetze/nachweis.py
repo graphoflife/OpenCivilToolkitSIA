@@ -1035,4 +1035,20 @@ SAETZE: Dict[str, str] = {
         (
             "Nessuna distribuzione piana [Dehnung:dei] per M = {M} kNm, N = {N} kN → non "
             "sopportabile."),
+    (
+        "{name} erreicht σ_s,adm = {sigma:.0f} N/mm² bei M_s,adm = {M_s_adm:.1f} kNm {zeichen} "
+        "M_Riss = {M_Riss:.1f} kNm."):
+        (
+            "{name} raggiunge σ_s,adm = {sigma:.0f} N/mm² con M_s,adm = {M_s_adm:.1f} kNm "
+            "{zeichen} M_Riss = {M_Riss:.1f} kNm."),
+    "Keine Dehnungsebene für N = {N:.1f} kN, {momente} → nicht aufnehmbar.":
+        (
+            "Nessuna distribuzione piana [Dehnung:dei] per N = {N:.1f} kN, {momente} → non "
+            "sopportabile."),
+    "bei N_Ed = {N:.1f} kN": "con N_Ed = {N:.1f} kN",
+    "{gleichung}, {bei}.": "{gleichung}, {bei}.",
+    "Schub aus Querkraft und Torsion": "[Schub:Sg] dovuto [Querkraft:al] e [Torsion:al]",
+    "Schub aus Querkraft und Torsion im Holz":
+        "[Schub:Sg] dovuto [Querkraft:al] e [Torsion:al] [Holz:nel]",
+    "{gleichung}, {was}.": "{gleichung}, {was}.",
 }

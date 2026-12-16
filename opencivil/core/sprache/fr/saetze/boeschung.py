@@ -329,4 +329,6 @@ SAETZE: Dict[str, str] = {
     "je ein Radius von {radius:.2f} m": "un rayon chacun de {radius:.2f} m",
     "{mitten}, {je}: {kreise} {kreise:Kreis|Kreise}":
         "{mitten}, {je} : {kreise} {kreise:cercle|cercles}",
+    "ohne die veränderlichen Lasten": "sans [Last:les] variables",
+    "{satz}, {verfahren} mit F = {F:.2f}.": "{satz}, {verfahren} avec F = {F:.2f}.",
 }

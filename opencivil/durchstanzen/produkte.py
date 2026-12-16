@@ -201,9 +201,11 @@ class Stahlpilz:
     @property
     def name(self) -> str:
         """«ZEUS Kreuz 650 × 650, h = 160 mm»."""
-        g = f", g = {round(self.g * 1e3)} mm" if self.g else ""
-        return (f"ZEUS {self.art} {round(self.s * 1e3)} × {round(self.s * 1e3)} mm, "
-                f"h = {round(self.h * 1e3)} mm{g}")
+        s, h = round(self.s * 1e3), round(self.h * 1e3)
+        if self.g:
+            return T("ZEUS {art} {s} × {s} mm, h = {h} mm, g = {g} mm", art=self.art, s=s, h=h,
+                     g=round(self.g * 1e3))
+        return T("ZEUS {art} {s} × {s} mm, h = {h} mm", art=self.art, s=s, h=h)
 
     def stege(self) -> Tuple[Tuple[Tuple[float, float], Tuple[float, float]], ...]:
         """Die Stege als Strecken im Grundriss -- fürs Bild: beim Kreuz zwei, sonst vier."""
@@ -234,13 +236,13 @@ def _pilze(art: str, s_mm: float, hoehen_mm, g_mm: float = 0.0) -> Tuple[Stahlpi
 #: Die ZEUS-Pilze der Preisliste, kleinste zuerst. Die Sondertypen (Rechteck)
 #: und der Doppelkreuz ohne g sind weggelassen.
 STAHLPILZE: Tuple[Stahlpilz, ...] = tuple(sorted(
-    _pilze("Kreuz", 470, (100, 120)) + _pilze("Kreuz", 530, (120, 140, 160, 220))
-    + _pilze("Kreuz", 650, (160, 180, 200, 230, 240)) + _pilze("Kreuz", 730, (180, 200, 220, 240))
-    + _pilze("Kreuz", 780, (240, 260)) + _pilze("Kreuz", 800, (350, 400))
-    + _pilze("Kreuz", 850, (260, 280, 300)) + _pilze("Kreuz", 900, (350, 400))
-    + _pilze("Kreuz", 1000, (380, 400, 450)) + _pilze("Kreuz", 1060, (300, 320, 350))
-    + _pilze("Kreuz", 1100, (440,)) + _pilze("Kreuz", 1200, (460, 500))
-    + _pilze("Kreuz", 1360, (350, 400))
+    _pilze(T("Kreuz"), 470, (100, 120)) + _pilze(T("Kreuz"), 530, (120, 140, 160, 220))
+    + _pilze(T("Kreuz"), 650, (160, 180, 200, 230, 240)) + _pilze(T("Kreuz"), 730, (180, 200, 220, 240))
+    + _pilze(T("Kreuz"), 780, (240, 260)) + _pilze(T("Kreuz"), 800, (350, 400))
+    + _pilze(T("Kreuz"), 850, (260, 280, 300)) + _pilze(T("Kreuz"), 900, (350, 400))
+    + _pilze(T("Kreuz"), 1000, (380, 400, 450)) + _pilze(T("Kreuz"), 1060, (300, 320, 350))
+    + _pilze(T("Kreuz"), 1100, (440,)) + _pilze(T("Kreuz"), 1200, (460, 500))
+    + _pilze(T("Kreuz"), 1360, (350, 400))
     + _pilze(T("Doppelkreuz"), 530, (100, 120, 140), 150)
     + _pilze(T("Doppelkreuz"), 650, (120, 140, 160, 180, 200), 150)
     + _pilze(T("Doppelkreuz"), 730, (120, 140, 160, 180, 200, 220), 150)
@@ -248,11 +250,11 @@ STAHLPILZE: Tuple[Stahlpilz, ...] = tuple(sorted(
     + _pilze(T("Doppelkreuz"), 1060, (220, 240, 260, 280), 150)
     + _pilze(T("Doppelkreuz"), 1360, (280,), 150) + _pilze(T("Doppelkreuz"), 1360, (300, 320), 200)
     + _pilze(T("Doppelkreuz"), 1360, (350, 400), 250) + _pilze(T("Doppelkreuz"), 1360, (380,), 300)
-    + _pilze("H-Kreuz", 730, (120, 140, 160, 180), 150)
-    + _pilze("H-Kreuz", 850, (180, 200, 220, 240), 150)
-    + _pilze("H-Kreuz", 1060, (240, 260, 280), 150) + _pilze("H-Kreuz", 1360, (280, 300), 150)
-    + _pilze("H-Kreuz", 1060, (300,), 200) + _pilze("H-Kreuz", 1360, (320,), 200)
-    + _pilze("H-Kreuz", 1360, (350, 400), 250),
+    + _pilze(T("H-Kreuz"), 730, (120, 140, 160, 180), 150)
+    + _pilze(T("H-Kreuz"), 850, (180, 200, 220, 240), 150)
+    + _pilze(T("H-Kreuz"), 1060, (240, 260, 280), 150) + _pilze(T("H-Kreuz"), 1360, (280, 300), 150)
+    + _pilze(T("H-Kreuz"), 1060, (300,), 200) + _pilze(T("H-Kreuz"), 1360, (320,), 200)
+    + _pilze(T("H-Kreuz"), 1360, (350, 400), 250),
     key=lambda p: (p.s, p.g, p.h)))
 
 #: Unter dem Pilz bleiben 20 mm Beton, über ihm 50 mm bis zur Oberfläche --

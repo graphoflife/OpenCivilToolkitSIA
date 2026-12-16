@@ -1034,4 +1034,18 @@ SAETZE: Dict[str, str] = {
         (
             "α = {alpha}° : V_Rd,s = {V_Rd_s:.1f} kN/m, V_Rd,c = {V_Rd_c:.1f} kN/m → déterminant :"
             " {massgebend}."),
+    (
+        "{name} erreicht σ_s,adm = {sigma:.0f} N/mm² bei M_s,adm = {M_s_adm:.1f} kNm {zeichen} "
+        "M_Riss = {M_Riss:.1f} kNm."):
+        (
+            "{name} atteint σ_s,adm = {sigma:.0f} N/mm² pour M_s,adm = {M_s_adm:.1f} kNm {zeichen}"
+            " M_Riss = {M_Riss:.1f} kNm."),
+    "Keine Dehnungsebene für N = {N:.1f} kN, {momente} → nicht aufnehmbar.":
+        "Aucun plan [Dehnung:des] pour N = {N:.1f} kN, {momente} → non reprenable.",
+    "bei N_Ed = {N:.1f} kN": "pour N_Ed = {N:.1f} kN",
+    "{gleichung}, {bei}.": "{gleichung}, {bei}.",
+    "Schub aus Querkraft und Torsion": "[Schub:Sg] dû [Querkraft:au] et à [Torsion:le]",
+    "Schub aus Querkraft und Torsion im Holz":
+        "[Schub:Sg] dû [Querkraft:au] et à [Torsion:le] dans [Holz:le]",
+    "{gleichung}, {was}.": "{gleichung}, {was}.",
 }

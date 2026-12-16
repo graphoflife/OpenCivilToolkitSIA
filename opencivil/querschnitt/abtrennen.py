@@ -360,7 +360,7 @@ class Schnitt:
 
     def nichts_abgetrennt(self, grund: str) -> str:
         """Der Satz, dass er nichts abtrennt, mit dem Grund -- ueberall derselbe."""
-        return f"{self.name} trennt nichts ab: {grund}."
+        return T("{name} trennt nichts ab: {grund}.", name=self.name, grund=grund)
 
     def pfeil(self, links: bool) -> str:
         """

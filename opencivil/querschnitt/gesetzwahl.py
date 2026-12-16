@@ -110,7 +110,7 @@ class Werkstoffsatz(Wahl):
     @property
     def mit_kennwerten(self) -> str:
         """Fuer eine Hilfe: «Bemessung (f_cd, f_yd)», «charakteristisch (f_ck, f_yk)»."""
-        return f"{self.kurz} (f_c{self.kuerzel}, f_y{self.kuerzel})"
+        return T("{kurz} (f_c{k}, f_y{k})", kurz=self.kurz, k=self.kuerzel)
 
     @property
     def widerstandsindex(self) -> str:

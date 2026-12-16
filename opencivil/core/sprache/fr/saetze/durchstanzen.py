@@ -380,4 +380,9 @@ SAETZE: Dict[str, str] = {
             "{element}."),
     "{wo} ist zu wenig Platz für {leisten}": "{wo}, la place manque pour des {leisten}",
     "{verankerung} von {seite}": "{verankerung} depuis le {seite}",
+    "Kreuz": "Croix",
+    "H-Kreuz": "Croix en H",
+    "ZEUS {art} {s} × {s} mm, h = {h} mm": "ZEUS {art} {s} × {s} mm, h = {h} mm",
+    "ZEUS {art} {s} × {s} mm, h = {h} mm, g = {g} mm":
+        "ZEUS {art} {s} × {s} mm, h = {h} mm, g = {g} mm",
 }

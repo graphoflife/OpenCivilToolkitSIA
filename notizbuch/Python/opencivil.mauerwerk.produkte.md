@@ -1,5 +1,5 @@
 ---
-erzeugt: 3f079c3892f4
+erzeugt: 86d5b3270456
 art: modul
 tags: [modul]
 ---
@@ -225,7 +225,7 @@ An jedem gehaltenen Rand die Anschlussanker.
 - `MURFOR = (Murfor(0.05, 0.004, 0.29), Murfor(0.08, 0.004, 0.29), Murfor(0.1, 0.…` – Die Typen nach dem Handbuch, S. 34; der Stahl fliesst bei 520 N/mm².
 - `ANKER_JE_RAND = 3` – Anker je gehaltenem Rand: mindestens drei je Geschoss (Handbuch, S. 67).
 - `ANKERLAENGE = 0.18` – Die Länge der Anker in m: die längere der beiden (Handbuch, S. 30) – nach Vorgabe.
-- `ANKER = (('AM', 'an Mauerwerk', 1.0, 0.5), ('AB', 'an eine Betonwand, gedübel…` – Je Typ, woran er anschliesst, und seine zulässigen Lasten V und Z in kN (Handbuch, S. 30).
+- `ANKER = (('AM', T('an Mauerwerk'), 1.0, 0.5), ('AB', T('an eine Betonwand, ge…` – Je Typ, woran er anschliesst, und seine zulässigen Lasten V und Z in kN (Handbuch, S. 30).
 
 ## Braucht
 

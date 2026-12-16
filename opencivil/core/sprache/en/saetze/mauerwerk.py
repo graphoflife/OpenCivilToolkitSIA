@@ -497,4 +497,9 @@ SAETZE: Dict[str, str] = {
             "longitudinally – all [Bemessungswert:pl] of Table 7 times 0.85."),
     "{wann}: r ≤ {r:.2f} mm, v ≤ {v:g} · h_w, ε ≤ {epsilon:.1f} ‰.":
         "{wann}: r ≤ {r:.2f} mm, v ≤ {v:g} · h_w, ε ≤ {epsilon:.1f} ‰.",
+    "an Mauerwerk": "to [Mauerwerk:sg]",
+    "an eine Betonwand, gedübelt": "to [Wand:a] of [Beton:sg], fixed with plugs",
+    "an eine Betonwand, die Schiene einbetoniert": "to [Wand:a] of [Beton:sg], rail cast in",
+    "{typ} {wo}, V = {v:.1f} kN, Z = {z:.1f} kN": "{typ} {wo}, V = {v:.1f} kN, Z = {z:.1f} kN",
+    "Quellen: {quellen}.": "Sources: {quellen}.",
 }

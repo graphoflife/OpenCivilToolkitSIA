@@ -344,13 +344,23 @@ class Probe:
         return sum(len(je[teil]) for je in self.deutsch.values())
 
 
+def eigennamen() -> tuple:
+    """
+    Namen, die in jeder Sprache gleich bleiben, ohne dass sie ein Benutzer
+    schrieb: eine Sorte, wie die Norm sie nennt (SIA 269/2:2011, Tabelle 8),
+    und die Titel der Unterlagen der Hersteller.
+    """
+    from opencivil.mauerwerk.produkte import QUELLEN
+    return ("Stahl II", *QUELLEN.values())
+
+
 def probe() -> Probe:
     """Fragt jede Anfrage in der Prüfsprache und, wo es sich lohnt, in jeder Übersetzung."""
     from opencivil.projekt import Projekt
     from opencivil.projekt.projekt import SANDBOX
     # Die Sandbox heisst in jedem Projekt so, als gespeicherter Name.
     texte = tuple(sorted({*gespeichert(Projekt.neu(), Projekt.beispiel(), Projekt.jeder_nachweis()),
-                          SANDBOX}, key=lambda t: (-len(t), t)))
+                          SANDBOX, *eigennamen()}, key=lambda t: (-len(t), t)))
     deutsch = {}
     with rueckfaelle_gezaehlt() as gefunden:
         for name, rufen in anfragen():

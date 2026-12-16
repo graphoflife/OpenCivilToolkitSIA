@@ -48,7 +48,7 @@ import math
 from dataclasses import dataclass, field
 from typing import Dict, List, Optional, Sequence, Tuple
 
-from opencivil.core.sprache import T
+from opencivil.core.sprache import T, verbunden
 from opencivil.mauerwerk.modell import TOLERANZ, Anforderung, Rechteck, Seitenrand, Sturzart, Wand
 from opencivil.stabwerk.system import Meldung
 
@@ -153,9 +153,9 @@ ANKER_JE_RAND = 3
 ANKERLAENGE = 0.18
 #: Je Typ, woran er anschliesst, und seine zulässigen Lasten V und Z in kN (Handbuch, S. 30).
 ANKER: Tuple[Tuple[str, str, float, float], ...] = (
-    ("AM", "an Mauerwerk", 1.0, 0.5),
-    ("AB", "an eine Betonwand, gedübelt", 1.0, 1.0),
-    ("AS", "an eine Betonwand, die Schiene einbetoniert", 1.0, 1.0),
+    ("AM", T("an Mauerwerk"), 1.0, 0.5),
+    ("AB", T("an eine Betonwand, gedübelt"), 1.0, 1.0),
+    ("AS", T("an eine Betonwand, die Schiene einbetoniert"), 1.0, 1.0),
 )
 
 
@@ -353,8 +353,8 @@ def _anker(liste: Stueckliste, wand: Wand) -> None:
                                                              ANKER_JE_RAND=ANKER_JE_RAND),
             gewicht=None, quelle=f"{HANDBUCH}, S. 30 und 67"))
     if raender:
-        typen = "; ".join(f"{typ} {wo}, V = {v:.1f} kN, Z = {z:.1f} kN"
-                          for typ, wo, v, z in ANKER)
+        typen = verbunden([T("{typ} {wo}, V = {v:.1f} kN, Z = {z:.1f} kN", typ=typ, wo=wo, v=v, z=z)
+                           for typ, wo, v, z in ANKER], "; ")
         liste.meldungen.append(Meldung(
             T("Anker braucht ein Rand, der an eine schon stehende Wand oder Stütze stösst; ist er"
               " mit ihr im Verband gemauert, braucht es keine. Zulässig sind je Anker: {typen} – "

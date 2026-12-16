@@ -5,7 +5,7 @@
    "oberflaeche": 0
   },
   "bericht jeder nachweis": {
-   "herleitung": 13456,
+   "herleitung": 13440,
    "oberflaeche": 0
   },
   "bericht startbeispiel": {
@@ -14,7 +14,7 @@
   },
   "claude arten": {
    "herleitung": 0,
-   "oberflaeche": 1
+   "oberflaeche": 0
   },
   "claude eintraege": {
    "herleitung": 0,
@@ -530,7 +530,7 @@
   },
   "katalog": {
    "herleitung": 0,
-   "oberflaeche": 7
+   "oberflaeche": 4
   },
   "programm aktualisierung": {
    "herleitung": 0,
@@ -545,8 +545,8 @@
    "oberflaeche": 0
   },
   "rechnen jeder nachweis": {
-   "herleitung": 11800,
-   "oberflaeche": 68
+   "herleitung": 11795,
+   "oberflaeche": 16
   },
   "rechnen startbeispiel": {
    "herleitung": 856,
@@ -571,7 +571,6 @@
   "opencivil/boeschung/nachweis.py": 74,
   "opencivil/boeschung/polygonsuche.py": 2,
   "opencivil/boeschung/pruefen.py": 14,
-  "opencivil/boeschung/rechner.py": 1,
   "opencivil/boeschung/suche.py": 5,
   "opencivil/boeschung/unendlich.py": 16,
   "opencivil/boeschung/verfahren.py": 3,
@@ -611,14 +610,14 @@
   "opencivil/durchstanzen/kennzahl.py": 13,
   "opencivil/durchstanzen/mit_bewehrung.py": 46,
   "opencivil/durchstanzen/nachweis.py": 17,
-  "opencivil/durchstanzen/produkte.py": 16,
+  "opencivil/durchstanzen/produkte.py": 3,
   "opencivil/durchstanzen/rotation.py": 17,
   "opencivil/durchstanzen/schnitt.py": 4,
   "opencivil/durchstanzen/stufen.py": 25,
   "opencivil/durchstanzen/stufenleisten.py": 4,
   "opencivil/durchstanzen/systeme.py": 18,
   "opencivil/durchstanzen/weg.py": 7,
-  "opencivil/erdbeben/ersatzkraft.py": 31,
+  "opencivil/erdbeben/ersatzkraft.py": 30,
   "opencivil/erdbeben/kern.py": 8,
   "opencivil/erdbeben/standort.py": 8,
   "opencivil/ergebnis.py": 2,
@@ -657,7 +656,7 @@
   "opencivil/mauerwerk/knicken.py": 3,
   "opencivil/mauerwerk/konstruktion.py": 12,
   "opencivil/mauerwerk/nachweise.py": 58,
-  "opencivil/mauerwerk/produkte.py": 10,
+  "opencivil/mauerwerk/produkte.py": 7,
   "opencivil/mauerwerk/pruefen.py": 1,
   "opencivil/mauerwerk/querlast.py": 40,
   "opencivil/mauerwerk/scheibe.py": 1,
@@ -677,8 +676,8 @@
   "opencivil/nachweis/lastfallnachweis.py": 3,
   "opencivil/nachweis/mindestbewehrung.py": 18,
   "opencivil/nachweis/qa_blechverbund.py": 58,
-  "opencivil/nachweis/qa_gebrauch.py": 15,
-  "opencivil/nachweis/qa_holz.py": 31,
+  "opencivil/nachweis/qa_gebrauch.py": 14,
+  "opencivil/nachweis/qa_holz.py": 29,
   "opencivil/nachweis/qa_holz_kennzahlen.py": 5,
   "opencivil/nachweis/qa_holz_stabilitaet.py": 36,
   "opencivil/nachweis/qa_holz_werte.py": 24,

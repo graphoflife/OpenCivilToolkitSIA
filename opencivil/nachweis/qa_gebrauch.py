@@ -184,10 +184,11 @@ class AnalyseStellen(Stahlspannungsort):
     def keine_ebene(self, fall: Lastfall) -> str:
         momente = ", ".join(f"M_{a} = {m / 1e3:.1f} kNm"
                             for a, m in self.analyse.biegung.momente(fall.M_y, fall.M_z))
-        return f"Keine Dehnungsebene für N = {fall.N / 1e3:.1f} kN, {momente} → nicht aufnehmbar."
+        return T("Keine Dehnungsebene für N = {N:.1f} kN, {momente} → nicht aufnehmbar.",
+                 N=fall.N / 1e3, momente=momente)
 
     def begruendung(self, zustand: _Analysezustand, erg: Fallergebnis) -> str:
-        return f"{zustand.staebe[erg.stelle].element.name}: {erg.satz}"
+        return T("{wo}: {grund}", wo=zustand.staebe[erg.stelle].element.name, grund=erg.satz)
 
     def dehnungsgrenze(self, basis: str, werte: Zwischenwerte, erg: Fallergebnis) -> Wert:
         return werte.dehnung("eps_s_adm", r"\varepsilon_{s,adm}", erg.eps_s_adm, T("Widerstand"))
@@ -368,11 +369,11 @@ class ZwaengungBiegungQA(Biegezwang, Richtungsnachweis):
             p.gleichung(bedingung(angabe(M_s_adm), r"\ge", angabe(M_Riss), v.erfuellt),
                         titel=self.THEMA)
             v.zeile(p, d_grad)
-            return Fallausgang(ausgang=v, begruendung=(
-                f"{staebe[stab].element.name} erreicht σ_s,adm = "
-                f"{gruppe.sigma / 1e6:.0f} N/mm² bei M_s,adm = "
-                f"{M_s_adm_si / 1e3:.1f} kNm {'≥' if v.erfuellt else '<'} "
-                f"M_Riss = {riss.M_Riss / 1e3:.1f} kNm."))
+            return Fallausgang(ausgang=v, begruendung=T(
+                "{name} erreicht σ_s,adm = {sigma:.0f} N/mm² bei M_s,adm = {M_s_adm:.1f} kNm "
+                "{zeichen} M_Riss = {M_Riss:.1f} kNm.", name=staebe[stab].element.name,
+                sigma=gruppe.sigma / 1e6, M_s_adm=M_s_adm_si / 1e3,
+                zeichen="≥" if v.erfuellt else "<", M_Riss=riss.M_Riss / 1e3))
 
         return self.je_seite(p, eine_seite)
 

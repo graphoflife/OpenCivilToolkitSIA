@@ -238,4 +238,6 @@ SAETZE: Dict[str, str] = {
     "Einen Querschnitt aus {teile} rechnet das Werkzeug nicht.":
         "L’outil ne calcule pas [Querschnitt:un] composée de {teile}.",
     "{art} ({namen})": "{art} ({namen})",
+    "{kurz} (f_c{k}, f_y{k})": "{kurz} (f_c{k}, f_y{k})",
+    "{name} trennt nichts ab: {grund}.": "{name} ne sépare rien : {grund}.",
 }

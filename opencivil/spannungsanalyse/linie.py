@@ -33,7 +33,7 @@ from typing import (
     TYPE_CHECKING, Callable, List, Mapping, NamedTuple, Optional, Protocol, Tuple,
 )
 
-from opencivil.core.sprache import T
+from opencivil.core.sprache import T, verbunden
 from opencivil.core.suche import ILLINOIS_VON_VORN
 from opencivil.nachweis.querschnittsloeser import Faserloeser
 from opencivil.querschnitt.werkstoffgesetz import BLOCKANTEIL
@@ -410,7 +410,7 @@ class Linie:
 
     def hinweisen(self, satz: str) -> None:
         """Einen Satz vor die bisherigen Hinweise stellen."""
-        self.hinweis = " ".join(filter(None, [satz, self.hinweis]))
+        self.hinweis = verbunden([t for t in (satz, self.hinweis) if t], " ")
 
     @property
     def tragfaehig(self) -> bool:

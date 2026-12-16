@@ -510,4 +510,9 @@ SAETZE: Dict[str, str] = {
             "multipliées par 0.85."),
     "{wann}: r ≤ {r:.2f} mm, v ≤ {v:g} · h_w, ε ≤ {epsilon:.1f} ‰.":
         "{wann} : r ≤ {r:.2f} mm, v ≤ {v:g} · h_w, ε ≤ {epsilon:.1f} ‰.",
+    "an eine Betonwand, gedübelt": "à [Wand:un] en [Beton:sg], chevillé",
+    "{typ} {wo}, V = {v:.1f} kN, Z = {z:.1f} kN": "{typ} {wo}, V = {v:.1f} kN, Z = {z:.1f} kN",
+    "an Mauerwerk": "à [Mauerwerk:le]",
+    "an eine Betonwand, die Schiene einbetoniert": "à [Wand:un] en [Beton:sg], rail noyé",
+    "Quellen: {quellen}.": "Sources : {quellen}.",
 }

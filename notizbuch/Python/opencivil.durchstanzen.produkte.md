@@ -1,5 +1,5 @@
 ---
-erzeugt: bfd519dc6b3c
+erzeugt: 6d0be334ddbe
 art: modul
 tags: [modul]
 ---
@@ -184,7 +184,7 @@ umschliessen die gestützte Fläche ausserhalb des Pilzes
 - `HDB_FAKTOR = 3.5` – Der Faktor anstelle der 2 in Gleichung (70), den die Produktinformation für HDB nennt (S. 4). Er gilt mit den Regeln eines Gutachtens, das nicht vorliegt; gerechnet wird darum mit der 2 ([[opencivil.durchstanzen.systeme#HalfenHdb|.systeme.HalfenHdb]]).
 - `HOEHENSCHRITT = 0.01` – Die Höhen h_A enden auf 5 mm, in Schritten von 10 mm (Preisliste).
 - `STAHL = 'B500B'` – Der Stahl der Anker (Herstellerangabe, nach Vorgabe, nicht nachgeschlagen). In (67) und (69) gilt seine Fliessgrenze, nicht die der Biegebewehrung (SIA 262:2025, 4.3.6.5.4).
-- `STAHLPILZE = tuple(sorted(_pilze('Kreuz', 470, (100, 120)) + _pilze('Kreuz', 530, …` – Die ZEUS-Pilze der Preisliste, kleinste zuerst. Die Sondertypen (Rechteck) und der Doppelkreuz ohne g sind weggelassen.
+- `STAHLPILZE = tuple(sorted(_pilze(T('Kreuz'), 470, (100, 120)) + _pilze(T('Kreuz'),…` – Die ZEUS-Pilze der Preisliste, kleinste zuerst. Die Sondertypen (Rechteck) und der Doppelkreuz ohne g sind weggelassen.
 - `PILZ_UNTEN = 0.02` – Unter dem Pilz bleiben 20 mm Beton, über ihm 50 mm bis zur Oberfläche – die Vorgaben der AncoTech-Software (Theorie 2010, S. 11, aus dem Bild).
 - `PILZ_OBEN = 0.05`
 - `PILZ_UEBERSTAND = 0.05` – So weit müssen die Stege mindestens über die Stütze hinausreichen, sonst vergrössert der Pilz die gestützte Fläche kaum (nach Vorgabe, nicht nachgeschlagen).

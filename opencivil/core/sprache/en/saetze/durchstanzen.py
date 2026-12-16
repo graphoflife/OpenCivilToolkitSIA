@@ -368,4 +368,9 @@ SAETZE: Dict[str, str] = {
         "{grund}: at a distance c_nom from {stufe}, no {leiste} keeps enough {element}.",
     "{wo} ist zu wenig Platz für {leisten}": "{wo} there is too little space for {leisten}",
     "{verankerung} von {seite}": "{verankerung} from the {seite}",
+    "Kreuz": "Cross",
+    "H-Kreuz": "H-cross",
+    "ZEUS {art} {s} × {s} mm, h = {h} mm": "ZEUS {art} {s} × {s} mm, h = {h} mm",
+    "ZEUS {art} {s} × {s} mm, h = {h} mm, g = {g} mm":
+        "ZEUS {art} {s} × {s} mm, h = {h} mm, g = {g} mm",
 }

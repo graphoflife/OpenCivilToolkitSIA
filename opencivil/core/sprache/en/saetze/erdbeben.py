@@ -155,4 +155,7 @@ SAETZE: Dict[str, str] = {
             "25 % of the outer dimension in their direction"),
     "in {r} ist T₁ > 4·T_C (39)": "in {r}, T₁ > 4·T_C (39)",
     "{was}: {gruende}": "{was}: {gruende}",
+    "der Aufriss ist nicht regelmässig (16.5.1.4)":
+        "the [Gebäude:sg] is not regular in elevation (16.5.1.4)",
+    "{gruende}.": "{gruende}.",
 }

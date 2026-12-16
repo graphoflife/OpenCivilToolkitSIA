@@ -14,7 +14,7 @@ import math
 from dataclasses import dataclass, field
 from typing import Dict, List, Optional
 
-from opencivil.core.sprache import T
+from opencivil.core.sprache import T, verbunden
 from opencivil.nachweis.querschnittsloeser import Faserloeser
 from opencivil.querschnitt.fasern import Dehnungsgrenze
 from opencivil.querschnitt.gesetzwahl import Rechenarten
@@ -138,7 +138,7 @@ def _bild(ebene: Dehnungsebene) -> Querschnittsbild:
               winkel=winkel))
     if any(lage.vorgespannt for lage in loeser.lagen):
         saetze.append(DEHNUNG_AM_GLIED)
-    bild.hinweis = " ".join(saetze)
+    bild.hinweis = verbunden(saetze, " ")
     return bild
 
 

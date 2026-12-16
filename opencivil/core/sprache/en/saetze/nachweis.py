@@ -1023,4 +1023,18 @@ SAETZE: Dict[str, str] = {
         "ε_m = {eps_m:.4f} ‰, χ = {chi:.5f} 1/m. {satz}",
     "Keine Dehnungsebene für M = {M} kNm, N = {N} kN → nicht aufnehmbar.":
         "No [Dehnung:sg] plane for M = {M} kNm, N = {N} kN → cannot be resisted.",
+    (
+        "{name} erreicht σ_s,adm = {sigma:.0f} N/mm² bei M_s,adm = {M_s_adm:.1f} kNm {zeichen} "
+        "M_Riss = {M_Riss:.1f} kNm."):
+        (
+            "{name} reaches σ_s,adm = {sigma:.0f} N/mm² at M_s,adm = {M_s_adm:.1f} kNm {zeichen} "
+            "M_Riss = {M_Riss:.1f} kNm."),
+    "Keine Dehnungsebene für N = {N:.1f} kN, {momente} → nicht aufnehmbar.":
+        "No [Dehnung:sg] plane for N = {N:.1f} kN, {momente} → cannot be resisted.",
+    "bei N_Ed = {N:.1f} kN": "at N_Ed = {N:.1f} kN",
+    "{gleichung}, {bei}.": "{gleichung}, {bei}.",
+    "Schub aus Querkraft und Torsion": "[Schub:Sg] from [Querkraft:sg] and [Torsion:sg]",
+    "Schub aus Querkraft und Torsion im Holz":
+        "[Schub:Sg] from [Querkraft:sg] and [Torsion:sg] in the [Holz:sg]",
+    "{gleichung}, {was}.": "{gleichung}, {was}.",
 }

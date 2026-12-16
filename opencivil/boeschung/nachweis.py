@@ -335,7 +335,8 @@ class Gelaendebruch(Teilnachweis):
                                halt=s.halt if k.halt else None)
         p.text(_auskunft(k, befund.boeschung.mit_veraenderlichen))
         return Gleitausgang(fall=name, ausgang=v,
-                            begruendung=f"{satz}, {s.verfahren.beschriftung} mit F = {s.F:.2f}.")
+                            begruendung=T("{satz}, {verfahren} mit F = {F:.2f}.", satz=satz,
+                                          verfahren=s.verfahren.beschriftung, F=s.F))
 
 
 def _schnittansatz(p: Protokoll, befund: "Boeschungsbefund", beben: bool) -> None:

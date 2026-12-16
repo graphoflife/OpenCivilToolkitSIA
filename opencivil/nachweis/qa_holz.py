@@ -79,7 +79,7 @@ ANSAETZE = {
     "(23)": (r"\tau_d \le f_{v,d}", T("Schub aus Querkraft"), T("Schub aus Querkraft im Holz")),
     "(24)": (r"\tau_{tor,d} \le f_{v,d}", T("Schub aus Torsion"), T("Schub aus Torsion im Holz")),
     "(25)": (r"\frac{\tau_{tor,d}}{f_{v,d}} + \left(\frac{\tau_d}{f_{v,d}}\right)^2 \le 1",
-             "Schub aus Querkraft und Torsion", "Schub aus Querkraft und Torsion im Holz"),
+             T("Schub aus Querkraft und Torsion"), T("Schub aus Querkraft und Torsion im Holz")),
     "(29)": (r"\sigma_{c,0,d} \le k_c \cdot f_{c,0,d}", "Knicken unter zentrischem Druck",
              "Knicken eines Holzstabs unter Druck"),
     "(37)": (r"\frac{\sigma_{c,0,d}}{k_c \cdot f_{c,0,d}} + \frac{\sigma_{m,d}}{k_m \cdot f_{m,d}} "
@@ -232,8 +232,9 @@ class HolzBiegungQA(Lastfallnachweis):
                     titel=f"{b.gleichung}: wie weit die Momente wachsen dürfen", referenz=referenz)
         M_Ed = werte.moment("M_Ed", "M_{Ed}", math.hypot(x.M["y"], x.M["z"]))
         M_Rd = richtungswiderstand(p, werte, M_Ed, b.alpha)
-        bei = f"bei N_Ed = {x.N / 1e3:.1f} kN" if x.N else T("ohne Normalkraft")
-        return Fallausgang(ausgang=Vergleich(M_Ed, M_Rd), begruendung=f"{b.gleichung}, {bei}.")
+        bei = T("bei N_Ed = {N:.1f} kN", N=x.N / 1e3) if x.N else T("ohne Normalkraft")
+        return Fallausgang(ausgang=Vergleich(M_Ed, M_Rd),
+                           begruendung=T("{gleichung}, {bei}.", gleichung=b.gleichung, bei=bei))
 
     # -- Spannungen ------------------------------------------------------------------
 
@@ -370,7 +371,7 @@ class HolzSchubQA(Lastfallnachweis):
             E = tau if s.gleichung == "(23)" else tau_tor
             v = Vergleich(E, f_v)
             v.bedingung(p, titel=f"{s.gleichung}: {ANSAETZE[s.gleichung][1]}")
-            text = f"{s.gleichung}, {ANSAETZE[s.gleichung][1]}."
+            text = T("{gleichung}, {was}.", gleichung=s.gleichung, was=ANSAETZE[s.gleichung][1])
         return Fallausgang(ausgang=v, begruendung=text)
 
     def _querkraft(self, p: Protokoll, e: Eingaben, werte: Zwischenwerte,

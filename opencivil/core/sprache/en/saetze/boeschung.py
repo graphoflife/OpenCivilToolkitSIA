@@ -330,4 +330,6 @@ SAETZE: Dict[str, str] = {
     "je ein Radius von {radius:.2f} m": "one radius each of {radius:.2f} m",
     "{mitten}, {je}: {kreise} {kreise:Kreis|Kreise}":
         "{mitten}, {je}: {kreise} {kreise:circle|circles}",
+    "ohne die veränderlichen Lasten": "without the variable [Last:pl]",
+    "{satz}, {verfahren} mit F = {F:.2f}.": "{satz}, {verfahren} with F = {F:.2f}.",
 }

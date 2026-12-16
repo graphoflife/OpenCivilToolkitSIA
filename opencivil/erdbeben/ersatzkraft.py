@@ -76,7 +76,7 @@ from opencivil.core.protokoll import (
     Abschnitt, GleichungBlock, Protokoll, TabellenBlock, Zwischenwerte,
 )
 from opencivil.core.rechenobjekt import Rechenobjekt
-from opencivil.core.sprache import T, aufgezaehlt, verbunden
+from opencivil.core.sprache import T, aufgezaehlt, satzanfang, verbunden
 from opencivil.core.vorgaben import Feld, Gruppe
 from opencivil.core.wahl import Wahl
 from opencivil.core.wert import Wert, WertDef
@@ -495,7 +495,7 @@ def _unregelmaessig(g: Gebaeude, W: Sequence[float]) -> Tuple[str, ...]:
     if not g.grundriss_regelmaessig:
         gruende.append(T("der Grundriss ist nicht regelmässig (16.5.1.3)"))
     if not g.aufriss_regelmaessig:
-        gruende.append("der Aufriss ist nicht regelmässig (16.5.1.4)")
+        gruende.append(T("der Aufriss ist nicht regelmässig (16.5.1.4)"))
     schwerer = [g.geschosse[i].name for i in range(1, len(W)) if W[i] > W[i - 1]]
     if schwerer:
         namen = verbunden([T("«{name}»", name=name) for name in schwerer], ", ")
@@ -830,11 +830,10 @@ class Lauf:
             urteile.append(nachweis.urteil(nachweis.d_grad[r], T("Richtung {r}", r=r), v, satz,
                                            hinweis="" if v.erfuellt else hinweis))
         if unregelmaessig:
-            satz = "; ".join(unregelmaessig)
-            p.text(f"{satz[0].upper()}{satz[1:]}.")
+            satz = T("{gruende}.", gruende=satzanfang(verbunden(unregelmaessig, "; ")))
+            p.text(satz)
             urteile.append(nachweis.urteil(nachweis.d_grad[REGELMAESSIGKEIT], REGELMAESSIGKEIT,
-                                           NICHT_FUEHRBAR, f"{satz[0].upper()}{satz[1:]}.",
-                                           hinweis=hinweis))
+                                           NICHT_FUEHRBAR, satz, hinweis=hinweis))
         else:
             p.text("Grund- und Aufriss sind regelmässig, wie angegeben, und das Gewicht nimmt "
                    "nach oben nicht zu (16.5.1.3, 16.5.1.4).")

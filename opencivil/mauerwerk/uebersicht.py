@@ -20,7 +20,7 @@ from typing import List, Optional, Tuple
 from opencivil.core.einheiten import EINHEITSLOS
 from opencivil.core.latex import Mathe, als_text
 from opencivil.core.protokoll import GleichungBlock, TabellenBlock
-from opencivil.core.sprache import T
+from opencivil.core.sprache import T, verbunden
 from opencivil.mauerwerk import produkte
 from opencivil.mauerwerk.kennwerte import quelle, tabellenwerte, wertetitel
 from opencivil.mauerwerk.modell import Kombinationsart
@@ -73,9 +73,10 @@ def produkttabelle(befund: Wandbefund) -> Tuple[Optional[TabellenBlock], List[Me
              else produkte.Stueckliste())
     if not liste.zeilen:
         return None, liste.meldungen
-    quellen = Meldung("Quellen: " + "; ".join(liste.quellen) + ".", fehler=False)
+    quellen = Meldung(T("Quellen: {quellen}.", quellen=verbunden(liste.quellen, "; ")),
+                      fehler=False)
     return TabellenBlock(
-        kopf=[T("Produkt"), "Wo", T("Masse"), T("Menge"), T("Gewicht"), T("Quelle")],
+        kopf=[T("Produkt"), T("Wo"), T("Masse"), T("Menge"), T("Gewicht"), T("Quelle")],
         zeilen=[[z.produkt, z.ort, z.masse, z.menge, _kilogramm(z.gewicht), z.quelle]
                 for z in liste.zeilen],
         # Produkt, Ort und Quelle brechen um: sonst liefe die Tabelle im Bericht über den Rand.
