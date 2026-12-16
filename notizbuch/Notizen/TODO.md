@@ -109,9 +109,14 @@ Entschieden (Benutzer, 2026-12-12):
                   Grösse, Profil, `Mass.heisst`, die Rechenwahl), die Felder
                   mit «#» von Pfahl und Setzung, «x-Richtung», rund 150
                   Hinweise, Erklärungen und Meldungen; übersetzt
-            - [ ] Was bleibt: die Sprachprobe zählt Namen aus den Beispielen
-                  mit («Feld», «Wand 230», «P1 – GZT») – sie bleiben deutsch,
-                  siehe 7.8; der Rest einzeln aus `rechnen jeder nachweis`
+            - [x] Was bleibt (2026-12-16): die Probe nimmt gespeicherte Namen
+                  aus; dann einzeln 417 → 27 Zeilen. Es bleiben: die
+                  Normstellen mit «nach Vorgabe» im `referenz` der Kennwerte
+                  (12, gehen mit der Herleitung in Schritt 8), das LaTeX der
+                  Angaben in der Antwort «rechnen» an Claude (5, Schritt 8),
+                  Formeln mit «ü» («ü = 150 mm ≥ ü_min»), die der Zähler für
+                  deutsch hält (8), das Beispielskript der App «Python» und
+                  ein Befehl der Einrichtung
             - [ ] Fürs Gegenlesen: «Pfeil» ohne Wort (pointe/punta);
                   «Reibungswinkel Pfahl–Boden» fr/it ohne «Winkel», weil angle
                   und angolo im Lexikon die Ecke sind; «Eckpunkte» vertices,
@@ -202,11 +207,20 @@ Entschieden (Benutzer, 2026-12-12):
             deutsches Wort nicht; was bleibt, steht in seinem `BLEIBT`
       - [x] Die Sprachprobe nimmt verschachtelte Marken ganz weg: 97 Zeilen
             zählten als deutsch, obwohl übersetzt
-      - [ ] Die Sprachprobe zählt die Namen der Beispiele mit («Feld», «OCT
-            Projekt») und alle Sprachen zusammen; `test_fertig_heisst_nichts_
-            deutsch` verlangt die Summe null, `sprachquellen.bereit()` urteilt
-            je Sprache. Namen ausnehmen und je Sprache zählen, sonst wird
-            keine Sprache fertig
+      - [x] Die Sprachprobe nimmt aus, was in jeder Sprache gleich bleibt
+            (2026-12-16): gespeicherte Namen und Beschreibungen, «Sandbox»,
+            Normstellen aus mehreren Teilen, `eigennamen()` («Stahl II», die
+            Titel der Unterlagen der Hersteller), den Schlüssel einer Gruppe
+            und das Formelzeichen eines Werts
+      - [ ] Die Sprachprobe zählt alle Sprachen zusammen, in `xx`;
+            `test_fertig_heisst_nichts_deutsch` verlangt die Summe null,
+            `sprachquellen.bereit()` urteilt je Sprache. Je Sprache zählen,
+            sonst wird keine Sprache fertig; dazu Formeln mit «ü» nicht als
+            deutsch zählen
+      - [ ] Die Produktnamen von ZEUS («Kreuz», «Doppelkreuz», «H-Kreuz»)
+            sind jetzt übersetzt, «ZEUS Croix 470 × 470 mm» – prüfen, ob der
+            Hersteller sie in Französisch und Italienisch so nennt; sonst
+            als Eigennamen deutsch lassen
       - [ ] Doppelte Regeln in Kern und Seite: die Aufzählung dreimal
             (`_aufzaehlen`, `aufzaehlen` in `sprache.js`, `undListe` in
             `dom.js`); `erdbeben.js:234` macht den Satzanfang selbst

@@ -7,6 +7,27 @@ Wer das Werkzeug bloss benutzen will, liest [README.md](../../README.md).
 
 ---
 
+## 2026-12-16 · Sprachen: die letzten Reste an der Oberfläche
+
+Die Sprachprobe zählte, was in jeder Sprache deutsch bleiben soll: Namen,
+die der Benutzer schrieb, die Sandbox, Normstellen. Sie nimmt das jetzt
+aus, aus dem gespeicherten Projekt selbst gelesen (`gespeichert`), statt
+Wörter in eine Liste zu schreiben – so bleibt ein deutsches Wort im Namen
+eines Beispiels nicht unbemerkt, wenn es auch anderswo steht. Zwei Reste
+zwischen übersetzten Stücken werden durch einen Leerschlag getrennt: sonst
+klebten sie zu einem Wort («1Kern»), und der Name darin blieb unerkannt.
+
+Danach waren es 417 Zeilen, fast alle ein Satz, der unterwegs zu Text wurde:
+ein f-String um einen Namen, ein `join` von Teilen, `"Kreuz"` neben
+`T("Doppelkreuz")`. Gefunden über den Pfad in der Antwort und die Spur, die
+jede `str`-Operation an einem Satz meldet. Zwei Stellen, wo ein Satz auch
+Schlüssel ist: die Druckseite beim Durchstanzen geht der Zeichnung weiter
+als «unten»/«oben», und die Brüche des Pfahls behalten ihren deutschen Namen
+für den Vergleich. Am Ende 27 Zeilen, die zu Schritt 8 gehören oder Formeln
+sind.
+
+---
+
 ## 2026-12-14 · Sprachen 7.10: Durchsicht
 
 Ein Helfer las das Gerüst der Sprachen, ohne meine Begründungen zu kennen,
