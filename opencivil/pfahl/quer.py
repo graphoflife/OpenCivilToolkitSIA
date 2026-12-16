@@ -298,9 +298,9 @@ class AeussererQuerwiderstand(Nachweis):
         vergleich.bedingung(p, "Querkraft gegen Widerstand quer")
         vergleich.zeile(p, self.d_quer[k.name])
         return self.urteil(self.d_quer[k.name], k.name, vergleich,
-                           f"|H_Ed| = {H_Ed.formatiert()} kN "
-                           f"{'≤' if vergleich.erfuellt else '>'} R_tr,d = "
-                           f"{R_trd.formatiert()} kN ({bruch.was}).")
+                           T("|H_Ed| = {H_Ed} kN {zeichen} R_tr,d = {R_trd} kN ({bruch}).",
+                             H_Ed=H_Ed.formatiert(), zeichen="≤" if vergleich.erfuellt else ">",
+                             R_trd=R_trd.formatiert(), bruch=bruch.was))
 
     # -- Die Bettungskraft -------------------------------------------------------
 

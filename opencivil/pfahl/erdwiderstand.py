@@ -220,10 +220,10 @@ def brueche(linien: Sequence[Linie], kopf: float, M_R: float, *, eingespannt: bo
         return Bruch(was, I.s[j], H)
 
     knoten = range(1, len(I.s))
-    verschiebung = Bruch("Verschiebung des ganzen Pfahls", None, I.P[-1])
+    verschiebung = Bruch(T("Verschiebung des ganzen Pfahls"), None, I.P[-1])
     if eingespannt:
         return [
-            kleinster("Gelenk am Kopf, darunter Drehung",
+            kleinster(T("Gelenk am Kopf, darunter Drehung"),
                       ((j, (M_R + I.oben(j) + I.unten(j)) / I.s[j]) for j in knoten)),
             kleinster(T("Gelenke am Kopf und im Pfahl"),
                       ((j, (2.0 * M_R + I.oben(j)) / I.s[j]) for j in knoten)),
@@ -231,7 +231,7 @@ def brueche(linien: Sequence[Linie], kopf: float, M_R: float, *, eingespannt: bo
         ]
     hebel = [abs(s + e) for s in I.s]
     return [
-        kleinster("Drehung des ganzen Pfahls",
+        kleinster(T("Drehung des ganzen Pfahls"),
                   ((j, (I.oben(j) + I.unten(j)) / hebel[j]) for j in range(len(I.s))
                    if hebel[j] > 1e-9)),
         kleinster(T("Gelenk im Pfahl"),

@@ -334,11 +334,10 @@ class QuerkraftMitBuegeln(Querkraft):
         erg.ausgang = Vergleich(self._einwirkung(fall), self._widerstand(erg))
         massgebend = (T("Bügel") if erg.massgebend.V_Rd_s <= erg.massgebend.V_Rd_c
                       else T("Druckdiagonale"))
-        erg.begruendung = (
-            f"α = {erg.massgebend.alpha}°: "
-            f"V_Rd,s = {erg.massgebend.V_Rd_s / 1e3:.1f} kN/m, "
-            f"V_Rd,c = {erg.massgebend.V_Rd_c / 1e3:.1f} kN/m → massgebend "
-            f"{massgebend}.")
+        erg.begruendung = T(
+            "α = {alpha}°: V_Rd,s = {V_Rd_s:.1f} kN/m, V_Rd,c = {V_Rd_c:.1f} kN/m → massgebend "
+            "{massgebend}.", alpha=erg.massgebend.alpha, V_Rd_s=erg.massgebend.V_Rd_s / 1e3,
+            V_Rd_c=erg.massgebend.V_Rd_c / 1e3, massgebend=massgebend)
         return erg
 
     # -- Mitschrift -----------------------------------------------------------

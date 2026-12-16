@@ -145,7 +145,8 @@ HILFE: Dict[str, dict] = {
             ["drainiert", T("q_s,k = K·σ'_v·tan δ, mit δ = k_δ·φ'_k; rau δ ≈ φ'_k, K an einem "
                             "Bohrpfahl höchstens etwa K₀ = 1 − sin φ'_k ({buch.KAP_MANTEL})",
                             buch=buch)],
-            ["undrainiert", f"q_s,k = α·s_u,k; {ADHAESION} ({buch.KAP_MANTEL})"],
+            ["undrainiert", T("q_s,k = α·s_u,k; {adhaesion} ({kapitel})", adhaesion=ADHAESION,
+                              kapitel=buch.KAP_MANTEL)],
             ["eingegeben", T("q_s,k, etwa aus dem geotechnischen Bericht; eine Schicht, die nicht"
                              " trägt, mit null – sie hat dann auch längs keine Feder")],
             ["E_s,k", T("Verformungsmodul: am Mantel die Feder {knapp_buch_cassan_mantel}·E_s,k, "

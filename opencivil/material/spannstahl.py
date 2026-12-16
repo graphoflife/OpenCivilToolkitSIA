@@ -87,8 +87,8 @@ class Erzeugnisart(Wahl):
     def erklaerung(self) -> str:
         """Was an der Art haengt, wo die Flaeche eines Glieds eingegeben ist: ihr Modul."""
         vorlage = next(v for v in SPANNSTAHL_VORLAGEN if v.kurzname == self.modul)
-        return (f"{self.mehrzahl}: E_p = {vorlage.festwert.in_einheit(N_PRO_MM2):.0f} N/mm² "
-                f"({vorlage.referenz})")
+        return T("{art}: E_p = {E_p:.0f} N/mm² ({referenz})", art=self.mehrzahl,
+                 E_p=vorlage.festwert.in_einheit(N_PRO_MM2), referenz=vorlage.referenz)
 
 
 @dataclass(frozen=True)

@@ -1466,4 +1466,14 @@ SAETZE: Dict[str, str] = {
         "{staebe} non {n:è|sono} più [Stab:un] del sistema.",
     "{staebe} {n:nimmt|nehmen} {was}, aber {grund}":
         "{staebe} {n:prende|prendono} {was}, ma {grund}",
+    "{name} und {anderes} haben dieselbe Kennung '{kennung}'.":
+        "{name} e {anderes} hanno lo stesso identificativo ’{kennung}’.",
+    (
+        "{name} verweist mit {wert} statt mit der Kennung eines Knotens – gezeichnet wird mit dem "
+        "Baukasten (polygon, stab, stablinie, …)."):
+        (
+            "{name} rimanda a {wert} invece che all’identificativo di [Knoten:un] – si disegna con"
+            " la cassetta degli attrezzi (polygon, stab, stablinie, …)."),
+    "{name}, innen": "{name}, interno",
+    "{name}: den Knoten '{knoten}' gibt es nicht.": "{name}: [Knoten:il] ’{knoten}’ non esiste.",
 }

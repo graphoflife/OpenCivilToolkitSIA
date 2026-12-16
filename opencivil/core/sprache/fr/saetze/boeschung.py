@@ -326,4 +326,7 @@ SAETZE: Dict[str, str] = {
         (
             "ainsi comptent [Last:les] variables en cas [Erdbeben:de] : véhicules de moins de 3.5 "
             "t 0.6, de 3.5 à 16 t 0.3 ; entrepôts 0.8 ; habitation et bureaux 0.3"),
+    "je ein Radius von {radius:.2f} m": "un rayon chacun de {radius:.2f} m",
+    "{mitten}, {je}: {kreise} {kreise:Kreis|Kreise}":
+        "{mitten}, {je} : {kreise} {kreise:cercle|cercles}",
 }

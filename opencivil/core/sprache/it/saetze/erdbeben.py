@@ -153,4 +153,6 @@ SAETZE: Dict[str, str] = {
         (
             "[Grundriss:il] è compatta: rientranze e [Aussparung:pl] misurano insieme al massimo "
             "il 25 % della dimensione esterna nella loro direzione"),
+    "in {r} ist T₁ > 4·T_C (39)": "in {r} T₁ > 4·T_C (39)",
+    "{was}: {gruende}": "{was}: {gruende}",
 }

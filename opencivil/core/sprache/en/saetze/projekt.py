@@ -1466,4 +1466,15 @@ SAETZE: Dict[str, str] = {
     "{staebe} {n:ist|sind} im System kein Stab mehr.":
         "{staebe} {n:is|are} no longer [Stab:a] in the system.",
     "{staebe} {n:nimmt|nehmen} {was}, aber {grund}": "{staebe} {n:takes|take} {was}, but {grund}",
+    "{name} und {anderes} haben dieselbe Kennung '{kennung}'.":
+        "{name} and {anderes} have the same identifier ’{kennung}’.",
+    "{name}, innen": "{name}, inside",
+    "{name}: den Knoten '{knoten}' gibt es nicht.":
+        "{name}: the [Knoten:sg] ’{knoten}’ does not exist.",
+    (
+        "{name} verweist mit {wert} statt mit der Kennung eines Knotens – gezeichnet wird mit dem "
+        "Baukasten (polygon, stab, stablinie, …)."):
+        (
+            "{name} refers to {wert} instead of the identifier of [Knoten:a] – use the toolkit to "
+            "draw (polygon, stab, stablinie, …)."),
 }

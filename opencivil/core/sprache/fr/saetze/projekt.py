@@ -1487,4 +1487,14 @@ SAETZE: Dict[str, str] = {
         "{staebe} {n:n’est|ne sont} plus [Stab:un] du système.",
     "{staebe} {n:nimmt|nehmen} {was}, aber {grund}":
         "{staebe} {n:prend|prennent} {was}, mais {grund}",
+    "{name} und {anderes} haben dieselbe Kennung '{kennung}'.":
+        "{name} et {anderes} ont le même identifiant ’{kennung}’.",
+    (
+        "{name} verweist mit {wert} statt mit der Kennung eines Knotens – gezeichnet wird mit dem "
+        "Baukasten (polygon, stab, stablinie, …)."):
+        (
+            "{name} renvoie à {wert} au lieu de l’identifiant d’[Knoten:un] – on dessine avec la "
+            "boîte à outils (polygon, stab, stablinie, …)."),
+    "{name}, innen": "{name}, intérieur",
+    "{name}: den Knoten '{knoten}' gibt es nicht.": "{name} : [Knoten:le] ’{knoten}’ n’existe pas.",
 }

@@ -151,11 +151,11 @@ def beschreibung(raster: Suchraster) -> str:
     radien, n = raster.radien(), raster.n_x * raster.n_y
     mitten = T("ein Mittelpunkt") if n == 1 else T("{raster.n_x} × {raster.n_y} Mittelpunkte",
                                                 raster=raster)
-    je = (f"je ein Radius von {radien[0]:.2f} m" if len(radien) == 1
+    je = (T("je ein Radius von {radius:.2f} m", radius=radien[0]) if len(radien) == 1
           else T("je {len_radien} Radien von {radien[0]:.2f} bis {radien2:.2f} m",
                  len_radien=len(radien), radien=radien, radien2=radien[-1]))
     kreise = n * len(radien)
-    return f"{mitten}, {je}: {kreise} {'Kreis' if kreise == 1 else 'Kreise'}"
+    return T("{mitten}, {je}: {kreise} {kreise:Kreis|Kreise}", mitten=mitten, je=je, kreise=kreise)
 
 
 def gruende(erg: Rasterergebnis) -> List[str]:

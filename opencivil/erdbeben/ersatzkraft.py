@@ -817,9 +817,10 @@ class Lauf:
                  referenz=ZIFFER_GRENZE, name="Grenze der Grundschwingzeit")
         vergleiche = {r: Vergleich(T1, grenze) for r, T1 in self.T1.items()}
         unregelmaessig = _unregelmaessig(self.gebaeude, self.W)
-        gruende = (*unregelmaessig, *(f"in {r} ist T₁ > 4·T_C (39)"
+        gruende = (*unregelmaessig, *(T("in {r} ist T₁ > 4·T_C (39)", r=r)
                                       for r, v in vergleiche.items() if not v.erfuellt))
-        hinweis = f"{NICHT_ZULAESSIG}: {'; '.join(gruende)}" if gruende else ""
+        hinweis = (T("{was}: {gruende}", was=NICHT_ZULAESSIG, gruende=verbunden(gruende, "; "))
+                   if gruende else "")
         urteile = []
         for r, v in vergleiche.items():
             v.bedingung(p, T("Grundschwingzeit in {r}", r=r))

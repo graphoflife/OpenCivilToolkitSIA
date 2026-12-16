@@ -103,6 +103,12 @@ class Steifigkeit(Wahl):
         return {Steifigkeit.STARR: T("Punkt K"), Steifigkeit.SCHLAFF: T("Mitte")}[self]
 
     @property
+    def fall(self) -> str:
+        """Wie die Zeile der Zusammenfassung heisst: «starr, Punkt K»."""
+        return {Steifigkeit.STARR: T("starr, Punkt K"),
+                Steifigkeit.SCHLAFF: T("schlaff, Mitte")}[self]
+
+    @property
     def zeichen(self) -> str:
         """Sein Zeichen, in jeder Sprache dasselbe: K, oder M für die Mitte."""
         return {Steifigkeit.STARR: "K", Steifigkeit.SCHLAFF: "M"}[self]
@@ -519,7 +525,7 @@ class Setzung(Nachweis):
     @property
     def _fall(self) -> str:
         """Wie die Zeile der Zusammenfassung heisst: unter welchem Punkt gerechnet wurde."""
-        return f"{self.fundament.steifigkeit.value}, {self.fundament.steifigkeit.punkt}"
+        return self.fundament.steifigkeit.fall
 
 
 # ===========================================================================
@@ -534,7 +540,7 @@ def angaben(fundament: Setzungsfundament, werte: Dict[str, Wert]) -> GleichungBl
     """
     teile = [angabe(werte[fundament.id_von(n)]) for n in ("B", "L", "q_W", "q_E")
              if fundament.id_von(n) in werte]
-    teile.append(als_text(f"{fundament.steifigkeit.value}, {fundament.steifigkeit.punkt}"))
+    teile.append(als_text(fundament.steifigkeit.fall))
     return GleichungBlock(latex=r" \qquad ".join(teile), titel=T("Angaben zum Fundament"))
 
 

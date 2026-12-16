@@ -495,4 +495,6 @@ SAETZE: Dict[str, str] = {
         (
             "Several [Mauerstein:pl] lie across the thickness, overlapping transversely and "
             "longitudinally – all [Bemessungswert:pl] of Table 7 times 0.85."),
+    "{wann}: r ≤ {r:.2f} mm, v ≤ {v:g} · h_w, ε ≤ {epsilon:.1f} ‰.":
+        "{wann}: r ≤ {r:.2f} mm, v ≤ {v:g} · h_w, ε ≤ {epsilon:.1f} ‰.",
 }

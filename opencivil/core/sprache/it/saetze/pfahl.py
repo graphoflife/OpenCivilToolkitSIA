@@ -632,4 +632,11 @@ SAETZE: Dict[str, str] = {
         (
             "q_s,k, ad esempio [Bericht:dal] geotecnica; uno strato che non porta, con zero – "
             "allora non ha nemmeno una molla in direzione longitudinale"),
+    "für «{grundlage}»": "per «{grundlage}»",
+    "q_s,k = α·s_u,k; {adhaesion} ({kapitel})": "q_s,k = α·s_u,k; {adhaesion} ({kapitel})",
+    "|H_Ed| = {H_Ed} kN {zeichen} R_tr,d = {R_trd} kN ({bruch}).":
+        "|H_Ed| = {H_Ed} kN {zeichen} R_tr,d = {R_trd} kN ({bruch}).",
+    "Drehung des ganzen Pfahls": "[Verdrehung:Sg] di tutto [Pfahl:il]",
+    "Gelenk am Kopf, darunter Drehung": "[Gelenk:Sg] in testa, [Verdrehung:sg] al di sotto",
+    "Verschiebung des ganzen Pfahls": "[Verschiebung:Sg] di tutto [Pfahl:il]",
 }

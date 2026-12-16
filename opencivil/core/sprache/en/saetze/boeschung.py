@@ -327,4 +327,7 @@ SAETZE: Dict[str, str] = {
         (
             "how the variable [Last:pl] count in the [Erdbeben:sg] situation: vehicles under 3.5 t"
             " 0.6, from 3.5 to 16 t 0.3; storage 0.8; residential and office 0.3"),
+    "je ein Radius von {radius:.2f} m": "one radius each of {radius:.2f} m",
+    "{mitten}, {je}: {kreise} {kreise:Kreis|Kreise}":
+        "{mitten}, {je}: {kreise} {kreise:circle|circles}",
 }

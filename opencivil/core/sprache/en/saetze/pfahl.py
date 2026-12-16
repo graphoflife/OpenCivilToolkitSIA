@@ -624,4 +624,11 @@ SAETZE: Dict[str, str] = {
         (
             "q_s,k, for instance from the geotechnical [Bericht:sg]; a layer that does not carry, "
             "with zero – it then also has no spring in the longitudinal direction"),
+    "für «{grundlage}»": "for “{grundlage}”",
+    "q_s,k = α·s_u,k; {adhaesion} ({kapitel})": "q_s,k = α·s_u,k; {adhaesion} ({kapitel})",
+    "|H_Ed| = {H_Ed} kN {zeichen} R_tr,d = {R_trd} kN ({bruch}).":
+        "|H_Ed| = {H_Ed} kN {zeichen} R_tr,d = {R_trd} kN ({bruch}).",
+    "Drehung des ganzen Pfahls": "[Verdrehung:Sg] of the whole [Pfahl:sg]",
+    "Gelenk am Kopf, darunter Drehung": "[Gelenk:Sg] at the head, [Verdrehung:sg] below",
+    "Verschiebung des ganzen Pfahls": "[Verschiebung:Sg] of the whole [Pfahl:sg]",
 }

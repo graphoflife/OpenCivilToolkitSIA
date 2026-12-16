@@ -1013,4 +1013,14 @@ SAETZE: Dict[str, str] = {
         (
             "There is no [Gleichgewicht:sg] position for N and M: the [Querschnitt:sg] cannot "
             "resist them."),
+    (
+        "α = {alpha}°: V_Rd,s = {V_Rd_s:.1f} kN/m, V_Rd,c = {V_Rd_c:.1f} kN/m → massgebend "
+        "{massgebend}."):
+        (
+            "α = {alpha}°: V_Rd,s = {V_Rd_s:.1f} kN/m, V_Rd,c = {V_Rd_c:.1f} kN/m → governing: "
+            "{massgebend}."),
+    "ε_m = {eps_m:.4f} ‰, χ = {chi:.5f} 1/m. {satz}":
+        "ε_m = {eps_m:.4f} ‰, χ = {chi:.5f} 1/m. {satz}",
+    "Keine Dehnungsebene für M = {M} kNm, N = {N} kN → nicht aufnehmbar.":
+        "No [Dehnung:sg] plane for M = {M} kNm, N = {N} kN → cannot be resisted.",
 }

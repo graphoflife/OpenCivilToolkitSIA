@@ -29,11 +29,12 @@ from dataclasses import dataclass, field, fields
 from typing import Any, Callable, Dict, List, Optional, Sequence, Tuple
 
 from opencivil.core.einheiten import MM, MM2
-from opencivil.core.sprache import T
+from opencivil.core.sprache import T, meldung_von, verbunden
 from opencivil.projekt import netz
 from opencivil.projekt.blechdecken import BlechdeckeEintrag
 from opencivil.projekt.eintraege import Beschreibung
 from opencivil.projekt.felder import bereich, einer_von
+from opencivil.projekt.meldung import gemeldet
 from opencivil.projekt.materialfelder import materialfeld, stoffe_des_felds
 from opencivil.projekt.profile import ProfilEintrag
 from opencivil.querschnitt.geometrie import VERSCHMIERT, Linienart
@@ -283,7 +284,7 @@ class Elemente:
             teil = {"kennung": p["kennung"], "stoffe": profil, "ueberdeckung": 0.0}
             teile.append({**teil, "name": p["name"], "punkte": tuple(aussen), "aussparung": False,
                           "material": p["stahl"], "profil": p["profillage"]})
-            teile += [{**teil, "name": f"{p['name']}, innen", "punkte": tuple(loch),
+            teile += [{**teil, "name": T("{name}, innen", name=p["name"]), "punkte": tuple(loch),
                        "aussparung": True, "material": "", "profil": None} for loch in loecher]
         beton = stoffe_des_felds(BlechdeckeEintrag, "beton")
         teile += [{"name": d["namen"]["beton"], "kennung": d["kennung"], "punkte": d["form"].beton,
@@ -372,7 +373,7 @@ def _eine_blechdecke(decken: List[dict]) -> List[dict]:
     if len(decken) <= 1:
         return []
     return [{"text": T("{namen}: eine Analyse rechnet eine Blechverbunddecke – die übrigen "
-                       "löschen.", namen=", ".join(d["name"] for d in decken)),
+                       "löschen.", namen=verbunden([d["name"] for d in decken], ", ")),
              "elemente": [d["kennung"] for d in decken]}]
 
 
@@ -419,8 +420,9 @@ def elemente(analyse: Any) -> Elemente:
         if not kennung:
             return
         if kennung in gesehen:
-            fehler.append({"text": f"{name} und {gesehen[kennung]} haben dieselbe "
-                                   f"Kennung '{kennung}'.", "elemente": [kennung]})
+            fehler.append({"text": T("{name} und {anderes} haben dieselbe Kennung '{kennung}'.",
+                                     name=name, anderes=gesehen[kennung], kennung=kennung),
+                           "elemente": [kennung]})
         gesehen.setdefault(kennung, name)
 
     def orte(name: str, kennung: str, verweise: Sequence[Any]) -> Optional[List[Lage]]:
@@ -429,14 +431,15 @@ def elemente(analyse: Any) -> Elemente:
         for v in verweise:
             if not isinstance(v, str):
                 # Von Hand gebaut, mit einem Punkt statt eines Knotens.
-                fehler.append({"text": f"{name} verweist mit {v!r} statt mit der Kennung "
-                                       f"eines Knotens – gezeichnet wird mit dem "
-                                       f"Baukasten (polygon, stab, stablinie, …).",
-                               "elemente": [kennung or name]})
+                fehler.append({"text": T("{name} verweist mit {wert} statt mit der Kennung eines "
+                                         "Knotens – gezeichnet wird mit dem Baukasten (polygon, "
+                                         "stab, stablinie, …).", name=name, wert=repr(v)),
+                               "elemente": [kennung or str.__str__(name)]})
                 return None
             if v not in lage:
-                fehler.append({"text": f"{name}: den Knoten '{v or '?'}' gibt es nicht.",
-                               "elemente": [kennung or name]})
+                fehler.append({"text": T("{name}: den Knoten '{knoten}' gibt es nicht.",
+                                         name=name, knoten=v or "?"),
+                               "elemente": [kennung or str.__str__(name)]})
                 return None
         return [lage[v] for v in verweise]
 
@@ -444,16 +447,20 @@ def elemente(analyse: Any) -> Elemente:
     for art in ARTEN:
         liste = listen[art.ziel] = []
         for i, e in enumerate(getattr(analyse, art.liste), start=1):
-            name = f"{art.wort(e)} {i}"
+            # Wie jedes Element, das das Werkzeug nennt (_nummer in meldung.py):
+            # «Linie 3», auf Französisch «Ligne 3». Die Kennung bleibt deutsch.
+            name = T("{art} {nummer}", art=art.wort(e), nummer=i)
             ort = orte(name, e.kennung, art.verweis.form.knoten(e))
             if ort is None:
                 continue
             try:
                 dazu = art.dazu(name, e, ort) if art.dazu else {}
             except Unaufloesbar as grund:
-                fehler.append({"text": f"{name}: {grund}", "elemente": [e.kennung or name]})
+                fehler.append({"text": gemeldet(name, meldung_von(grund)),
+                               "elemente": [e.kennung or str.__str__(name)]})
                 continue
-            liste.append({"name": name, "kennung": e.kennung or name, **art.verweis.lagen(ort),
+            liste.append({"name": name, "kennung": e.kennung or str.__str__(name),
+                          **art.verweis.lagen(ort),
                           **_felder(e, art.verweis), **dazu})
         if art.zuletzt is not None:
             fehler.extend(art.zuletzt(liste))

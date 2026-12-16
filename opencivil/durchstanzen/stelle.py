@@ -87,7 +87,7 @@ class Plattenart(Wahl):
     @property
     def druckseite(self) -> str:
         """Die andere Seite -- von ihr aus misst c_v die Verankerung der Durchstanzbewehrung."""
-        return "unten" if self is Plattenart.DECKE else "oben"
+        return T("unten") if self is Plattenart.DECKE else T("oben")
 
     @property
     def umgeschaltet(self) -> str:
@@ -202,7 +202,8 @@ def _durchstanzbewehrung(plattenart: Plattenart, system: Durchstanzsystem) -> Tu
     return (
         Feld("c_v", "c_v", MM, T("Abstand der Verankerung der Durchstanzbewehrung von der "
                                  "Druckseite, {plattenart.druckseite}", plattenart=plattenart), 0,
-             beschriftung=f"{regeln.VERANKERUNG} von {plattenart.druckseite}", schritt=5,
+             beschriftung=T("{verankerung} von {seite}", verankerung=regeln.VERANKERUNG,
+                            seite=plattenart.druckseite), schritt=5,
              hinweis=T("gemessen ab ihrer Oberfläche (SIA 262:2025, Figur 26); über d_v/6 tragen "
                        "die {regeln.ELEMENT} 30 % weniger (5.5.3.11)", regeln=regeln)),
     )

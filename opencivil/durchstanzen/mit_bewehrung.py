@@ -69,7 +69,7 @@ from opencivil.core.ebene import konvexe_huelle
 from opencivil.core.nachweis import NICHT_FUEHRBAR, NachweisUrteil, Vergleich
 from opencivil.core.einheiten import MM2, N_PRO_MM2, Groesse
 from opencivil.core.protokoll import Protokoll, Zwischenwerte
-from opencivil.core.sprache import T, aufgezaehlt, satzanfang
+from opencivil.core.sprache import T, aufgezaehlt, satzanfang, verbunden
 from opencivil.core.wert import Wert, WertDef
 from opencivil.durchstanzen import herleitung, produkte
 from opencivil.durchstanzen.bereiche import Anteil, Dicken, Plattenbereich
@@ -198,6 +198,10 @@ class Ort:
         """Was an den Namen eines Falls kommt: nichts an der Stütze, sonst « um den Stahlpilz»."""
         return f" {self.zusatz}" if self.zusatz else ""
 
+    def fall(self, fall: str) -> str:
+        """Der Name eines Falls hier: an der Stütze ``fall``, sonst «… um den Stahlpilz»."""
+        return verbunden((fall, self.zusatz), " ") if self.zusatz else fall
+
 
 @dataclass(frozen=True)
 class _Werte:
@@ -313,7 +317,7 @@ def _am_ort(n: "Durchstanzen", p: Protokoll, w: Zwischenwerte, werte: _Werte,
         return _leisten_schreiben(n, p, w, werte, ort, leisten), leisten
     hinweis, grund = _warum_keines(n, werte, ort)
     p.hinweis(hinweis)
-    return [n.urteil(ziel, f"{fall}{ort.anhang}", NICHT_FUEHRBAR, grund)
+    return [n.urteil(ziel, ort.fall(fall), NICHT_FUEHRBAR, grund)
             for ziel, fall in zip(ort.ziele, FAELLE)], None
 
 
@@ -437,7 +441,7 @@ def _leisten_schreiben(n: "Durchstanzen", p: Protokoll, w: Zwischenwerte, werte:
     teile = (mit, _verformung_schreiben(p, w, werte, ort, pruefung, A_sw, ziel_verformung),
              _diagonale_schreiben(p, w, werte, ort, pruefung, gemindert, ziel_diagonale),
              _ausserhalb_schreiben(n, p, w, werte, ort, pruefung, ziel_aussen))
-    return [n.urteil(ziel, f"{fall}{ort.anhang}", vergleich, satz)
+    return [n.urteil(ziel, ort.fall(fall), vergleich, satz)
             for ziel, fall, (vergleich, satz) in zip(ort.ziele, FAELLE, teile)]
 
 

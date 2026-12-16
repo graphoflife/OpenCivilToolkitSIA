@@ -299,7 +299,7 @@ def _aussen(grundlage: Grundlage, umrechnung: Umrechnung) -> Tuple[Feld, ...]:
     η_a: aus der Grundlage fest ihr Grenzwert, von Hand höchstens er -- aus
     einem Versuch dazu R_a,k selbst.
     """
-    grenze, fuer = grundlage.eta_grenze, f"für «{grundlage.beschriftung}»"
+    grenze, fuer = grundlage.eta_grenze, T("für «{grundlage}»", grundlage=grundlage.beschriftung)
     fest = umrechnung is Umrechnung.GRUNDLAGE
     eta = Feld("eta_a", r"\eta_a", EINHEITSLOS, T("Umrechnungsfaktor des äusseren Widerstands"), 2,
                grundlage.referenz, beschriftung=T("Umrechnungsfaktor"), schritt=0.05,

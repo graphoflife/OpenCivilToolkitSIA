@@ -91,7 +91,7 @@ from opencivil.core.nachweis import (
 from opencivil.core.einheiten import KN, KNM, N_PRO_MM2, Groesse
 from opencivil.core.latex import angabe, bedingung, vergleich
 from opencivil.core.protokoll import Abschnitt, Protokoll, Zwischenwerte
-from opencivil.core.sprache import T
+from opencivil.core.sprache import T, verbunden
 from opencivil.core.wert import Wert, kennung_aus
 from opencivil.material.basis import Baustoff
 from opencivil.material.betonstahl import FLIESSDEHNUNG
@@ -475,8 +475,9 @@ class PlattenStellen(Stahlspannungsort):
         self.abschnitt = querschnitt.abschnitt
         r = richtung.value
         self.zeichen = f",{r}"
-        self.beschriftung = f" {richtung.beschriftung}"
-        self.titelzusatz = f" – {richtung.beschriftung}"
+        # Mit dem Leerschlag davor, als Satz: so übersetzt sich die Richtung.
+        self.beschriftung = verbunden(("", richtung.beschriftung), " ")
+        self.titelzusatz = verbunden(("", richtung.beschriftung), " – ")
         self.stahlindex = f"{{s,{r}}}"
         mehrere = (" Liegen unten und oben verschiedene Stähle, hat jeder seine "
                    "Grenze, und massgebend ist die gezogene Lage mit dem kleinsten "
@@ -542,12 +543,12 @@ class PlattenStellen(Stahlspannungsort):
         return zustand.loeser.loese(N_Ed=fall.N_Ed.si, M_Ed=fall.M_Ed.si)
 
     def keine_ebene(self, fall: Gebrauchsfall) -> str:
-        return (f"Keine Dehnungsebene für M = {fall.M_Ed.formatiert(1, KNM)} kNm, "
-                f"N = {fall.N_Ed.formatiert(1, KN)} kN → nicht aufnehmbar.")
+        return T("Keine Dehnungsebene für M = {M} kNm, N = {N} kN → nicht aufnehmbar.",
+                 M=fall.M_Ed.formatiert(1, KNM), N=fall.N_Ed.formatiert(1, KN))
 
     def begruendung(self, zustand: Stahlzustand, erg: Fallergebnis) -> str:
-        return (f"ε_m = {erg.ebene.eps_m * 1e3:.4f} ‰, χ = {erg.ebene.chi:.5f} 1/m. "
-                f"{erg.satz}")
+        return T("ε_m = {eps_m:.4f} ‰, χ = {chi:.5f} 1/m. {satz}",
+                 eps_m=erg.ebene.eps_m * 1e3, chi=erg.ebene.chi, satz=erg.satz)
 
     def dehnungsgrenze(self, basis: str, werte: Zwischenwerte, erg: Fallergebnis) -> Wert:
         name, symbol = je_stahl("eps_s_adm", r"\varepsilon_{s,adm}", erg.stahl, self.staehle)
@@ -738,6 +739,7 @@ class Spannungsbegrenzung(Teilnachweis):
                       "{zeichen} ε_s,adm = {erg_eps_s_adm:.2f} ‰.",
                       erg_eps_s=erg.eps_s * 1000.0, erg_eps_y=erg.eps_y * 1000.0, zeichen=zeichen,
                       erg_eps_s_adm=erg.eps_s_adm * 1000.0))
+        # Nur Zeichen und Zahlen: in jeder Sprache gleich.
         return (f"σ_s = {erg.sigma_s / 1e6:.0f} N/mm² {zeichen} "
                 f"σ_s,adm = {erg.sigma_s_adm / 1e6:.0f} N/mm².")
 

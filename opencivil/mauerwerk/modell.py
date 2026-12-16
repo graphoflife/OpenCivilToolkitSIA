@@ -254,8 +254,8 @@ class Anforderung(Wahl):
                                       "Riss schadet nichts und darf zu sehen sein"),
                 Anforderung.HOCH: T("Die Wand steht in rauem Wetter, ein Riss zöge Schäden nach "
                                     "sich, oder er soll fürs Auge schmal bleiben")}[self]
-        return (f"{wann}: r ≤ {self.r * 1e3:.2f} mm, v ≤ {self.v:g} · h_w, "
-                f"ε ≤ {self.epsilon * 1e3:.1f} ‰.")
+        return T("{wann}: r ≤ {r:.2f} mm, v ≤ {v:g} · h_w, ε ≤ {epsilon:.1f} ‰.", wann=wann,
+                 r=self.r * 1e3, v=self.v, epsilon=self.epsilon * 1e3)
 
 
 class Deckenauflager(Wahl):

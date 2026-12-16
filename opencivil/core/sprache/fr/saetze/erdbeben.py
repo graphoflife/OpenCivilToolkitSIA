@@ -159,4 +159,6 @@ SAETZE: Dict[str, str] = {
         (
             "le plan est compact : retraits et [Aussparung:pl] mesurent ensemble au plus 25 % de "
             "la dimension extérieure dans leur direction"),
+    "in {r} ist T₁ > 4·T_C (39)": "en {r}, T₁ > 4·T_C (39)",
+    "{was}: {gruende}": "{was} : {gruende}",
 }

@@ -206,4 +206,5 @@ SAETZE: Dict[str, str] = {
             "1956 –, si l’on sait quand il a été fabriqué, que [Sorte:le] a été reconnue à ses "
             "[Rippe:pl] et que l’acier n’est pas endommagé (3.3.1) ; [Dehnung:les] de [Sorte:le] "
             "de [Duktilität:sg] B selon SIA 262:2025, la masse volumique par défaut"),
+    "{art}: E_p = {E_p:.0f} N/mm² ({referenz})": "{art} : E_p = {E_p:.0f} N/mm² ({referenz})",
 }

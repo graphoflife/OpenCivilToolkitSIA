@@ -373,4 +373,5 @@ SAETZE: Dict[str, str] = {
             "{grund}: alla distanza c_nom {stufe}, nessun elemento «{leiste}» conserva abbastanza "
             "{element}."),
     "{wo} ist zu wenig Platz für {leisten}": "{wo} lo spazio non basta per {leisten}",
+    "{verankerung} von {seite}": "{verankerung} da {seite}",
 }

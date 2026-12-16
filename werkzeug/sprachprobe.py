@@ -18,7 +18,9 @@ und was zur **Herleitung** (Schritt 8) -- das Protokoll, seine Kurzform, die
 Formel eines Werts, die Gleichungen und Tabellen einer Karte
 (:data:`HERLEITUNG`), dazu jeder Bericht und die Herleitung für Claude.
 Der Name einer Formelseite im Notizbuch bleibt deutsch und zählt nicht
-(:data:`NIE`).
+(:data:`NIE`), ebenso was im Projekt steht (:func:`gespeichert`): die
+Namen eines Eintrags oder Lastfalls hat der Benutzer gegeben, sie stehen
+in jeder Sprache, wie er sie schrieb.
 
 Dazu, in Englisch, Französisch und Italienisch, die **Rückfälle**: eine
 Übersetzung, die mit den Werten eines Satzes nicht aufgeht, fällt still auf
@@ -59,14 +61,20 @@ def _ohne_marken(text: str) -> str:
     zählten als deutsch, obwohl sie übersetzt waren.
     """
     while True:
-        kuerzer = _MARKIERT.sub("", text)
+        # Ein Leerschlag, wo ein Stück war: sonst klebten zwei Reste zu einem
+        # Wort («1Kern»), und ein Name darin bliebe unerkannt.
+        kuerzer = _MARKIERT.sub(" ", text)
         if kuerzer == text:
             return text
         text = kuerzer
 
 
-#: Eine Normstelle bleibt in jeder Sprache, wie sie ist.
-_NORMSTELLE = re.compile(r"^SIA \d")
+#: Eine Normstelle bleibt in jeder Sprache, wie sie ist -- auch mitten in
+#: einer Zeile und aus mehreren Teilen: «SIA 265:2012, 3.3.2, Tabelle 6;
+#: 3.4.2.2, Tabelle 7». Was danach als Satz folgt («nach Vorgabe»), zählt.
+_NORMTEIL = (r"(?:\d+(?:\.\d+)*|\(\d+\)|Tabellen? \w+(?: und \w+)?|Figur \w+|"
+             r"Gl\. \(\d+\)|Anhang \w+)")
+_NORMSTELLE = re.compile(rf"SIA \d{{3}}(?:[-/]\d)?(?::\d{{4}})?(?:[,;] {_NORMTEIL})*")
 
 #: Die Sprachen, in denen die Probe Rückfälle sucht.
 UEBERSETZT = tuple(s for s in SPRACHEN if s != "de")
@@ -75,18 +83,62 @@ UEBERSETZT = tuple(s for s in SPRACHEN if s != "de")
 #: Die Teile, in die die Probe zählt: Schritt 7 und Schritt 8.
 TEILE = ("oberflaeche", "herleitung")
 
-#: Unter diesen Schlüsseln einer Antwort steht die Herleitung (Schritt 8).
-HERLEITUNG = frozenset({"protokoll", "kurzform", "latex", "bloecke"})
+#: Unter diesen Schlüsseln einer Antwort steht die Herleitung (Schritt 8),
+#: dazu das Formelzeichen eines Werts, in LaTeX wie sie.
+HERLEITUNG = frozenset({"protokoll", "kurzform", "latex", "bloecke", "symbol"})
 
-#: Was in jeder Sprache deutsch bleibt: der Name einer Seite im Notizbuch.
-NIE = frozenset({"formelseite"})
+#: Was in jeder Sprache deutsch bleibt: der Name einer Seite im Notizbuch und
+#: der Schlüssel einer Gruppe der Maske -- die Seite zeigt ihren Titel.
+NIE = frozenset({"formelseite", "schluessel"})
 
 
-def deutsch_in(daten: Any, herleitung: bool = False) -> Dict[str, List[str]]:
+#: Wo ein gespeichertes Projekt freien Text des Benutzers trägt.
+FREITEXT = frozenset({"name", "beschreibung", "code"})
+
+
+def gespeichert(*projekte: Any) -> Tuple[str, ...]:
+    """
+    Der freie Text in den Projekten (:data:`FREITEXT`), als das, was
+    gespeichert würde, der längste zuerst: Namen, Beschreibungen, das Skript
+    der App «Python». Was die Probe davon in einer Antwort findet, kommt vom
+    Benutzer und zählt nicht. Bis 2026-12-16 zählte es mit, und neun von
+    zehn Zeilen der Oberfläche waren Namen wie «Feld» oder «P1 – GZT Wind».
+    Nicht dabei sind die Stellungen der Schalter («oben», «normal»): sie
+    verdeckten ein Wort der Oberfläche, das noch nicht übersetzt ist.
+    """
+    texte: set = set()
+
+    def sammeln(wert: Any, schluessel: str = "") -> None:
+        if isinstance(wert, dict):
+            for k, innen in wert.items():
+                sammeln(innen, k)
+        elif isinstance(wert, (list, tuple)):
+            for innen in wert:
+                sammeln(innen, schluessel)
+        elif isinstance(wert, str) and schluessel in FREITEXT:
+            # Ein Text über mehrere Zeilen -- das Skript -- kommt Zeile um Zeile an.
+            texte.update(z.strip() for z in [wert, *wert.splitlines()] if z.strip())
+
+    for projekt in projekte:
+        sammeln(projekt.als_dict())
+    return tuple(sorted(texte, key=lambda t: (-len(t), t)))
+
+
+def _ohne_gespeichertes(zeile: str, texte: Tuple[str, ...]) -> str:
+    """``zeile`` ohne die gespeicherten ``texte`` -- ein Name ganz, nie ein Stück eines Worts."""
+    for text in texte:
+        if text in zeile:
+            zeile = re.sub(rf"(?<!\w){re.escape(text)}(?!\w)", " ", zeile)
+    return zeile
+
+
+def deutsch_in(daten: Any, herleitung: bool = False,
+               texte: Tuple[str, ...] = ()) -> Dict[str, List[str]]:
     """
     Die deutschen Zeilen in einer Antwort, ausserhalb von ‹…›, je Teil
     (:data:`TEILE`) -- über jeden Text darin, nie über die Schlüssel. Mit
-    ``herleitung`` zählt alles zur Herleitung.
+    ``herleitung`` zählt alles zur Herleitung. Was in ``texte`` steht
+    (:func:`gespeichert`), zählt nicht.
     """
     gefunden: Dict[str, List[str]] = {teil: [] for teil in TEILE}
 
@@ -101,7 +153,8 @@ def deutsch_in(daten: Any, herleitung: bool = False) -> Dict[str, List[str]]:
         elif isinstance(wert, str):
             rest = _ohne_marken(wert)
             gefunden[teil] += [z.strip() for z in rest.splitlines()
-                               if sprachquellen.deutsch(z) and not _NORMSTELLE.match(z.strip())]
+                               if sprachquellen.deutsch(
+                                   _NORMSTELLE.sub(" ", _ohne_gespeichertes(z, texte)))]
 
     gehen(daten, TEILE[1] if herleitung else TEILE[0])
     return gefunden
@@ -293,11 +346,16 @@ class Probe:
 
 def probe() -> Probe:
     """Fragt jede Anfrage in der Prüfsprache und, wo es sich lohnt, in jeder Übersetzung."""
+    from opencivil.projekt import Projekt
+    from opencivil.projekt.projekt import SANDBOX
+    # Die Sandbox heisst in jedem Projekt so, als gespeicherter Name.
+    texte = tuple(sorted({*gespeichert(Projekt.neu(), Projekt.beispiel(), Projekt.jeder_nachweis()),
+                          SANDBOX}, key=lambda t: (-len(t), t)))
     deutsch = {}
     with rueckfaelle_gezaehlt() as gefunden:
         for name, rufen in anfragen():
             deutsch[name] = deutsch_in(rufen(PRUEFSPRACHE), herleitung=name.startswith(
-                ("bericht ", "claude herleitung")))
+                ("bericht ", "claude herleitung")), texte=texte)
             if name not in NUR_GEPRUEFT:
                 for sprache in UEBERSETZT:
                     rufen(sprache)

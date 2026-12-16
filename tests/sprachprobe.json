@@ -2,23 +2,23 @@
  "am_ausgang": {
   "beispiel": {
    "herleitung": 0,
-   "oberflaeche": 49
+   "oberflaeche": 0
   },
   "bericht jeder nachweis": {
-   "herleitung": 16565,
+   "herleitung": 13456,
    "oberflaeche": 0
   },
   "bericht startbeispiel": {
-   "herleitung": 1651,
+   "herleitung": 1261,
    "oberflaeche": 0
   },
   "claude arten": {
    "herleitung": 0,
-   "oberflaeche": 2
+   "oberflaeche": 1
   },
   "claude eintraege": {
    "herleitung": 0,
-   "oberflaeche": 6
+   "oberflaeche": 0
   },
   "claude eintrag_anlegen": {
    "herleitung": 0,
@@ -26,11 +26,11 @@
   },
   "claude eintrag_kopieren": {
    "herleitung": 0,
-   "oberflaeche": 1
+   "oberflaeche": 0
   },
   "claude eintrag_lesen": {
    "herleitung": 0,
-   "oberflaeche": 5
+   "oberflaeche": 0
   },
   "claude falsch art": {
    "herleitung": 0,
@@ -46,7 +46,7 @@
   },
   "claude falsch feld": {
    "herleitung": 0,
-   "oberflaeche": 1
+   "oberflaeche": 0
   },
   "claude falsch projekt": {
    "herleitung": 0,
@@ -302,7 +302,7 @@
   },
   "claude felder projekt": {
    "herleitung": 0,
-   "oberflaeche": 2
+   "oberflaeche": 0
   },
   "claude felder punktlast": {
    "herleitung": 0,
@@ -513,16 +513,16 @@
    "oberflaeche": 0
   },
   "claude herleitung": {
-   "herleitung": 147,
+   "herleitung": 120,
    "oberflaeche": 0
   },
   "claude projekte": {
    "herleitung": 0,
-   "oberflaeche": 1
+   "oberflaeche": 0
   },
   "claude rechnen": {
    "herleitung": 0,
-   "oberflaeche": 39
+   "oberflaeche": 5
   },
   "claude sandbox_zuruecksetzen": {
    "herleitung": 0,
@@ -530,7 +530,7 @@
   },
   "katalog": {
    "herleitung": 0,
-   "oberflaeche": 98
+   "oberflaeche": 7
   },
   "programm aktualisierung": {
    "herleitung": 0,
@@ -545,12 +545,12 @@
    "oberflaeche": 0
   },
   "rechnen jeder nachweis": {
-   "herleitung": 14338,
-   "oberflaeche": 1757
+   "herleitung": 11800,
+   "oberflaeche": 68
   },
   "rechnen startbeispiel": {
-   "herleitung": 1231,
-   "oberflaeche": 137
+   "herleitung": 856,
+   "oberflaeche": 0
   }
  },
  "ausserhalb": {
@@ -572,7 +572,7 @@
   "opencivil/boeschung/polygonsuche.py": 2,
   "opencivil/boeschung/pruefen.py": 14,
   "opencivil/boeschung/rechner.py": 1,
-  "opencivil/boeschung/suche.py": 6,
+  "opencivil/boeschung/suche.py": 5,
   "opencivil/boeschung/unendlich.py": 16,
   "opencivil/boeschung/verfahren.py": 3,
   "opencivil/boeschung/werk.py": 6,
@@ -704,7 +704,7 @@
   "opencivil/nachweis/risskraftnachweis.py": 2,
   "opencivil/nachweis/schiefe_biegung.py": 19,
   "opencivil/nachweis/schubwandnachweis.py": 45,
-  "opencivil/nachweis/spannungsbegrenzung.py": 23,
+  "opencivil/nachweis/spannungsbegrenzung.py": 22,
   "opencivil/nachweis/spannungsgrenzen.py": 10,
   "opencivil/nachweis/sproedes_versagen.py": 2,
   "opencivil/nachweis/sproedes_versagen_zug.py": 5,
@@ -721,10 +721,9 @@
   "opencivil/pfahl/bettung.py": 1,
   "opencivil/pfahl/boden.py": 1,
   "opencivil/pfahl/buch.py": 4,
-  "opencivil/pfahl/erdwiderstand.py": 3,
   "opencivil/pfahl/innen.py": 23,
   "opencivil/pfahl/innen_quer.py": 37,
-  "opencivil/pfahl/pfahl.py": 2,
+  "opencivil/pfahl/pfahl.py": 1,
   "opencivil/pfahl/quer.py": 30,
   "opencivil/pfahl/steifigkeit.py": 30,
   "opencivil/pfahl/uebersicht.py": 1,
@@ -766,7 +765,6 @@
   "opencivil/projekt/pfahl.py": 3,
   "opencivil/projekt/platte.py": 4,
   "opencivil/projekt/projekt.py": 3,
-  "opencivil/projekt/qa_elemente.py": 3,
   "opencivil/projekt/qa_lastfaelle.py": 7,
   "opencivil/projekt/querschnittsanalyse.py": 4,
   "opencivil/projekt/schubfluss.py": 2,

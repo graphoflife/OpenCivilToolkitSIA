@@ -508,4 +508,6 @@ SAETZE: Dict[str, str] = {
             "Nello spessore si trovano più [Mauerstein:pl] che si sovrappongono in senso "
             "trasversale e longitudinale – tutti [Bemessungswert:i] della tabella 7 moltiplicati "
             "per 0.85."),
+    "{wann}: r ≤ {r:.2f} mm, v ≤ {v:g} · h_w, ε ≤ {epsilon:.1f} ‰.":
+        "{wann}: r ≤ {r:.2f} mm, v ≤ {v:g} · h_w, ε ≤ {epsilon:.1f} ‰.",
 }

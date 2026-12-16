@@ -147,4 +147,6 @@ SAETZE: Dict[str, str] = {
         (
             "divide [Widerstand:i] [Grundbruch:al] e [Gleiten:al]; di regola da 1.0 a 1.2, 1.0 "
             "solo per [Verfahren:pl] collaudati e affidabili"),
+    "schlaff, Mitte": "flessibile, centro",
+    "starr, Punkt K": "rigida, punto K",
 }

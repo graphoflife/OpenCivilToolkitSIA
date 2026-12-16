@@ -199,7 +199,8 @@ def _ansicht(befund: Durchstanzbefund, stelle: Durchstanzstelle,
     if platz.innerhalb:
         zeilen.append(zeile(_im_bereich(platz.innerhalb[0], h, stufe, buegel)))
     return {
-        "form": system.FORM, "druckseite": stelle.plattenart.druckseite,
+        # Ein Schlüssel für die Zeichnung, kein Satz: «unten» oder «oben».
+        "form": system.FORM, "druckseite": str.__str__(stelle.plattenart.druckseite),
         **eingabe, "h": zahl(h, MM), "stufe": stufe,
         "h_A": zahl(v.h_A, MM), "durchmesser": zahl(v.typ.durchmesser, MM),
         "radien": [zahl(r, MM) for r in radien],

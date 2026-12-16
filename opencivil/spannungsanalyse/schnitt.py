@@ -72,7 +72,7 @@ from dataclasses import dataclass, field, replace
 from typing import TYPE_CHECKING, Callable, Dict, List, Mapping, Optional, Sequence, Tuple
 
 from opencivil.core.protokoll import Protokoll, Zwischenwerte
-from opencivil.core.sprache import T
+from opencivil.core.sprache import T, verbunden
 from opencivil.core.suche import Illinois, Suche
 from opencivil.material.basis import Baustoff
 from opencivil.nachweis.gebrauchsebene import QUER_SCHRANKE, neigung_suchen
@@ -160,7 +160,7 @@ def _loeser(q: Querschnitt, psi: float, herkunft: Sequence[Bewehrungselement],
         lagen.append(Stahllage(
             a_s=flaeche, z=erster.arm - oben, stahl=staehle[werkstoff],
             sorte=namen[werkstoff], nummer=nummer,
-            text=", ".join(dict.fromkeys(e.name for _, e in liste)),
+            text=verbunden(list(dict.fromkeys(e.name for _, e in liste)), ", "),
             vorgespannt=liste[0][1].vorgespannt))
     return Faserloeser(
         querschnitt=Faserquerschnitt(r.fasern.gruppen, staebe), grenzen=r.grenzen,

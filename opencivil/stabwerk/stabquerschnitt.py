@@ -77,7 +77,7 @@ class Kennwert:
         Wo er liegen muss, wenn ihn jemand von Hand angibt -- wie das Feld
         eines Eintrags, mit demselben Satz und derselben Angabe fuer die Maske.
         """
-        return Bereich(f"{self.beschreibung} {self.kurzname}", self.einheit,
+        return Bereich(verbunden((self.beschreibung, self.kurzname), " "), self.einheit,
                        ueber=0.0 if self.positiv else None)
 
 

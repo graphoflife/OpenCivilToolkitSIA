@@ -203,4 +203,5 @@ SAETZE: Dict[str, str] = {
             "of 1956 –, if it is known when it was produced, the [Sorte:sg] has been identified by"
             " its [Rippe:pl] and the steel is undamaged (3.3.1); the [Dehnung:pl] of "
             "[Duktilität:sg] class B according to SIA 262:2025, the density by default"),
+    "{art}: E_p = {E_p:.0f} N/mm² ({referenz})": "{art}: E_p = {E_p:.0f} N/mm² ({referenz})",
 }

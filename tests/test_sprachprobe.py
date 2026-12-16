@@ -37,6 +37,31 @@ class TestLeser(unittest.TestCase):
         self.assertEqual(probe.deutsch_in({"a": "Noch nicht übersetzt"}, herleitung=True),
                          {"oberflaeche": [], "herleitung": ["Noch nicht übersetzt"]})
 
+    def test_gespeichertes_zaehlt_nicht(self):
+        """Den Namen gab der Benutzer: er steht in jeder Sprache, wie er ihn schrieb."""
+        from opencivil.projekt import Projekt
+        projekt = Projekt.beispiel()
+        projekt.name = "Haus am See"
+        texte = probe.gespeichert(projekt)
+        self.assertIn("Haus am See", texte)
+        antwort = {"a": "‹Die Platte ›Haus am See‹ ist zu dünn.›", "b": "Haus am See – ‹Fall›",
+                   "c": "Haus am Seeufer", "d": "Noch nicht übersetzt"}
+        self.assertEqual(probe.deutsch_in(antwort, texte=texte)["oberflaeche"],
+                         ["Haus am Seeufer", "Noch nicht übersetzt"])
+        # Die Stellung eines Schalters ist kein freier Text: sie verdeckte ein Wort.
+        self.assertNotIn("normal", texte)
+        # Was zwischen zwei übersetzten Stücken steht, klebt nicht zu einem Wort.
+        self.assertEqual(probe.deutsch_in({"a": "‹Teil ›1‹ des Kerns «›Haus am See‹»›"},
+                                          texte=texte)["oberflaeche"], [])
+
+    def test_normstelle_zaehlt_nicht(self):
+        """Eine Normstelle steht in jeder Sprache gleich, auch aus mehreren Teilen."""
+        antwort = {"a": "SIA 265:2012, 3.3.2, Tabelle 6; 3.4.2.2, Tabelle 7",
+                   "b": "‹Drähte: E_p = ›200000‹ N/mm² (›SIA 262:2025, 3.3.2.4.1‹)›",
+                   "c": "SIA 263:2013, 3.2.2.4; als Grenzdehnung nach Vorgabe"}
+        self.assertEqual(probe.deutsch_in(antwort)["oberflaeche"],
+                         ["SIA 263:2013, 3.2.2.4; als Grenzdehnung nach Vorgabe"])
+
     def test_nicht_schlicht(self):
         self.assertEqual(probe.nicht_schlicht({"a": [T("Lage"), "Lage"], "b": {"c": T("x")}}),
                          [".a[0]", ".b.c"])

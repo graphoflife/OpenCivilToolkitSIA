@@ -508,4 +508,6 @@ SAETZE: Dict[str, str] = {
             "Plusieurs [Mauerstein:pl] se trouvent dans l’épaisseur et se chevauchent "
             "transversalement et longitudinalement – toutes [Bemessungswert:les] du tableau 7 "
             "multipliées par 0.85."),
+    "{wann}: r ≤ {r:.2f} mm, v ≤ {v:g} · h_w, ε ≤ {epsilon:.1f} ‰.":
+        "{wann} : r ≤ {r:.2f} mm, v ≤ {v:g} · h_w, ε ≤ {epsilon:.1f} ‰.",
 }
