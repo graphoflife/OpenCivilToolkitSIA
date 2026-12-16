@@ -1,5 +1,5 @@
 ---
-erzeugt: 5688bedb523a
+erzeugt: 3e4494a8e822
 art: modul
 tags: [modul]
 ---
@@ -300,6 +300,7 @@ mit Name und Kennung, Koordinaten in mm – siehe [[opencivil.projekt.qa_element
 - [[opencivil.projekt.eintraege]]
 - [[opencivil.projekt.felder]]
 - [[opencivil.projekt.materialfelder]]
+- [[opencivil.projekt.meldung]]
 - [[opencivil.projekt.netz]]
 - [[opencivil.projekt.profile]]
 - [[opencivil.querschnitt.geometrie]]

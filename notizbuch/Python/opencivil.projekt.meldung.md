@@ -1,5 +1,5 @@
 ---
-erzeugt: 341546668f08
+erzeugt: 7c7ba4233f9e
 art: modul
 tags: [modul]
 ---
@@ -280,6 +280,7 @@ def _benannt(bezeichnung: str, name: Any, kennung: Any) -> Optional[str]
 - [[opencivil.projekt.pfahl]]
 - [[opencivil.projekt.platte]]
 - [[opencivil.projekt.projekt]]
+- [[opencivil.projekt.qa_elemente]]
 - [[opencivil.projekt.querschnittsanalyse]]
 - [[opencivil.projekt.staebe]]
 - [[opencivil.web.dienst]]

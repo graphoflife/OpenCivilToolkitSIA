@@ -1,5 +1,5 @@
 ---
-erzeugt: 746375df800f
+erzeugt: e7a1eacc558a
 art: modul
 tags: [modul]
 ---
@@ -159,6 +159,14 @@ def anhang(self) -> str
 ```
 
 Was an den Namen eines Falls kommt: nichts an der Stütze, sonst « um den Stahlpilz».
+
+#### Ort.fall
+
+```python
+def fall(self, fall: str) -> str
+```
+
+Der Name eines Falls hier: an der Stütze `fall`, sonst «… um den Stahlpilz».
 
 ### _Werte
 

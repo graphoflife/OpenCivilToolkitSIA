@@ -1,5 +1,5 @@
 ---
-erzeugt: afb65cc8f204
+erzeugt: 9e89212a352e
 art: modul
 tags: [modul]
 ---
@@ -97,6 +97,15 @@ def punkt(self) -> str
 ```
 
 Wie der Punkt heisst, unter dem gerechnet wird.
+
+#### Steifigkeit.fall
+
+```python
+@property
+def fall(self) -> str
+```
+
+Wie die Zeile der Zusammenfassung heisst: «starr, Punkt K».
 
 #### Steifigkeit.zeichen
 
