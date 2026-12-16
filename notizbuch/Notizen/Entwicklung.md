@@ -20,11 +20,10 @@ klebten sie zu einem Wort («1Kern»), und der Name darin blieb unerkannt.
 Danach waren es 417 Zeilen, fast alle ein Satz, der unterwegs zu Text wurde:
 ein f-String um einen Namen, ein `join` von Teilen, `"Kreuz"` neben
 `T("Doppelkreuz")`. Gefunden über den Pfad in der Antwort und die Spur, die
-jede `str`-Operation an einem Satz meldet. Zwei Stellen, wo ein Satz auch
+jede `str`-Operation an einem Satz meldet. Eine Stelle, wo ein Satz auch
 Schlüssel ist: die Druckseite beim Durchstanzen geht der Zeichnung weiter
-als «unten»/«oben», und die Brüche des Pfahls behalten ihren deutschen Namen
-für den Vergleich. Am Ende 27 Zeilen, die zu Schritt 8 gehören oder Formeln
-sind.
+als «unten»/«oben». Am Ende 27 Zeilen, die zu Schritt 8 gehören oder
+Formeln sind.
 
 ---
 
