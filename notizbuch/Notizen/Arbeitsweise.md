@@ -111,8 +111,8 @@ Kopie der Datei mit der Endung `.mjs`.
 
 ## Ändert sich, was gespeichert wird
 
-Jede gespeicherte Datei trägt ihre Datenfassung, heute 2
-(`opencivil/projekt/datenfassung.py`; Benutzer, 2026-12-04). Eine Datei
+Jede gespeicherte Datei trägt ihre Datenfassung, die Zahl `DATENFASSUNG` in
+`opencivil/projekt/datenfassung.py` (Benutzer, 2026-12-04). Eine Datei
 jeder älteren geht auf, und keine Zahl darin wird umgedeutet – ausser einer
 ohne Nummer, von vor dem 2026-12-04: sie geht nicht mehr auf, und die
 Meldung sagt, dass Fassung 1.2 sie noch öffnet (Benutzer, 2026-12-17). Wird

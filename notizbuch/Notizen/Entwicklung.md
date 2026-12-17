@@ -7,6 +7,20 @@ Wer das Werkzeug bloss benutzen will, liest [README.md](../../README.md).
 
 ---
 
+## 2026-12-17 · Fassung 1.3
+
+Vom Benutzer freigegeben am 2026-12-17: die App «Balkensysteme analytisch»
+und die Lagerverschiebung im Balkensystem. «Was ist neu» in vier Sprachen,
+`fassungen/1.3.md`, je sieben Sätze; der Benutzer hat den deutschen
+Abschnitt vor der Freigabe gelesen. Die Datenfassung ist 3.
+
+- **Der erste Lauf** war auf allen vier Rechnern grün; die Freigabe trägt
+  die vier Pakete, das Programm als Zip und `SHA256SUMS`.
+- **Die Seite im Netz** steht auf 1.3, der Zweig `freigabe` auf `v1.3.0`;
+  gut eine Minute nach dem Push nannte sie die neue Fassung.
+
+---
+
 ## 2026-12-17 · Das Balkensystem analytisch auf der Seite
 
 Teile E bis G des Plans: die App steht links unter den Balkensystemen, mit
