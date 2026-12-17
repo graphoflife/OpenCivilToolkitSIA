@@ -22,7 +22,7 @@ from typing import Any, ClassVar, Dict, Iterable, Iterator, List, Mapping, Optio
 from opencivil.core.einheiten import (
     GRAD, KN, KN_PRO_M, KNM, M, MM, PROMILLE, PROZENT,
 )
-from opencivil.core.sprache import T
+from opencivil.core.sprache import T, verbunden
 from opencivil.core.vorgaben import Feld, Gruppe
 from opencivil.material.arten import MATERIALARTEN
 from opencivil.material.basis import Baustoff, Baustoffart
@@ -501,7 +501,7 @@ def abgeleiteter_fallname(name: str, anteil: float) -> str:
     Namenspruefung muss genau denselben Namen bilden, um einen gleichlautenden
     eigenen Fall zu erkennen. ``70.0`` wird zu «70 %», ``62.5`` zu «62.5 %».
     """
-    return f"{name} ({anteil:g} %)"
+    return verbunden((name, f"({anteil:g} %)"))
 
 
 class JeMaterial:

@@ -1497,4 +1497,28 @@ SAETZE: Dict[str, str] = {
             "boîte à outils (polygon, stab, stablinie, …)."),
     "{name}, innen": "{name}, intérieur",
     "{name}: den Knoten '{knoten}' gibt es nicht.": "{name} : [Knoten:le] ’{knoten}’ n’existe pas.",
+    "Das Balkensystem «{name}» hat noch keine Kombination.":
+        "[Balkensystem:Le] « {name} » n’a pas encore de combinaison.",
+    "Das Balkensystem «{name}» rechnet nicht – warum, steht bei ihm.":
+        "[Balkensystem:Le] « {name} » ne se calcule pas – la raison y est indiquée.",
+    "Das gewählte Balkensystem gibt es nicht mehr – ein anderes wählen.":
+        "[Balkensystem:Le] choisi n’existe plus – en choisir un autre.",
+    "Im System hat noch kein Stab «{name}» als Querschnitt.":
+        "Dans le système, [Stab:aucun] n’a encore « {name} » comme [Querschnitt:sg].",
+    "In keiner Kombination wirkt auf diese Stäbe eine Schnittgrösse.":
+        "Aucune combinaison ne fait agir [Schnittgrösse:un] sur ces [Stab:pl].",
+    "Noch kein Stab gewählt.": "Pas encore [Stab:de] choisie.",
+    "Stellen aus dem Balkensystem «{system}»": "Endroits issus [Balkensystem:du] « {system} »",
+    "das Material «{name}»": "[Material:le] « {name} »",
+    "die Stäbe mit dieser Querschnittsanalyse als Querschnitt":
+        "[Stab:les] ayant cette [Querschnittsanalyse:sg] comme [Querschnitt:sg]",
+    "die gewählten Stäbe": "[Stab:les] choisies",
+    "die {welche} «{name}» rechnet nicht ({grund}).":
+        "{welche} « {name} » ne se calcule pas ({grund}).",
+    "{einen} des Projekts": "{einen} [Projekt:du]",
+    "{welche} «{name}»": "{welche} « {name} »",
+    "«{name}» bringt keines mit – das tut nur einer aus einer {quellen}.":
+        (
+            "« {name} » n’en apporte aucun – seule une [Querschnitt:sg] issue d’une {quellen} en "
+            "apporte un."),
 }

@@ -1477,4 +1477,26 @@ SAETZE: Dict[str, str] = {
         (
             "{name} refers to {wert} instead of the identifier of [Knoten:a] – use the toolkit to "
             "draw (polygon, stab, stablinie, …)."),
+    "Das Balkensystem «{name}» hat noch keine Kombination.":
+        "The [Balkensystem:sg] “{name}” has no combination yet.",
+    "Das Balkensystem «{name}» rechnet nicht – warum, steht bei ihm.":
+        "The [Balkensystem:sg] “{name}” does not calculate – the reason is shown there.",
+    "Das gewählte Balkensystem gibt es nicht mehr – ein anderes wählen.":
+        "The selected [Balkensystem:sg] no longer exists – choose another one.",
+    "Im System hat noch kein Stab «{name}» als Querschnitt.":
+        "No [Stab:sg] in the system has “{name}” as its [Querschnitt:sg] yet.",
+    "In keiner Kombination wirkt auf diese Stäbe eine Schnittgrösse.":
+        "In no combination does [Schnittgrösse:a] act on these [Stab:pl].",
+    "Noch kein Stab gewählt.": "No [Stab:sg] selected yet.",
+    "Stellen aus dem Balkensystem «{system}»": "Locations from the [Balkensystem:sg] “{system}”",
+    "das Material «{name}»": "the [Material:sg] “{name}”",
+    "die Stäbe mit dieser Querschnittsanalyse als Querschnitt":
+        "the [Stab:pl] with this [Querschnittsanalyse:sg] as [Querschnitt:sg]",
+    "die gewählten Stäbe": "the selected [Stab:pl]",
+    "die {welche} «{name}» rechnet nicht ({grund}).":
+        "{welche} “{name}” does not calculate ({grund}).",
+    "{einen} des Projekts": "{einen} of the [Projekt:sg]",
+    "{welche} «{name}»": "{welche} “{name}”",
+    "«{name}» bringt keines mit – das tut nur einer aus einer {quellen}.":
+        "“{name}” brings none – only one from a {quellen} does.",
 }

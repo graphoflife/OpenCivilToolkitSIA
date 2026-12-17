@@ -316,7 +316,8 @@ def stabquerschnitt_von(q: StabquerschnittBasis, aufbau: Aufbau, wo: str) -> Sta
                                   "mehr gibt – eine andere wählen.", q=q, welche=welche), wo=wo)
         # Es gibt sie, nur fehlt ihr noch etwas: der Stab rechnet nicht, das
         # Projekt schon.
-        return klasse(kennung=q.kennung, name=q.name, herkunft=f"{welche} «{unfertig.name}»",
+        return klasse(kennung=q.kennung, name=q.name, herkunft=T("{welche} «{name}»", welche=welche,
+                                                                 name=unfertig.name),
                       bezug=q.bezug, fehler=_rechnet_nicht(welche, unfertig))
     if platte:
         return AusPlatte(kennung=q.kennung, name=q.name, herkunft=T("Platte «{bauteil.name}»",
@@ -339,7 +340,8 @@ def stabquerschnitt_von(q: StabquerschnittBasis, aufbau: Aufbau, wo: str) -> Sta
 
 def _rechnet_nicht(welche: str, unfertig: Unfertiges) -> str:
     """Der Satz zu einer Platte oder Analyse, der noch etwas fehlt -- klein beginnend."""
-    return f"die {welche} «{unfertig.name}» rechnet nicht ({unfertig.grund})."
+    return T("die {welche} «{name}» rechnet nicht ({grund}).", welche=welche,
+             name=unfertig.name, grund=unfertig.grund)
 
 
 def _modulfrage(q: StabquerschnittBasis, quelle,
@@ -425,9 +427,10 @@ def _stabmaterialname(m: StabmaterialEintrag, aufbau: Aufbau) -> str:
     sieht der Benutzer nirgends (bis 2026-11-19 «das Material M1»).
     """
     if m.art == "eigen":
-        return f"das Material «{m.name or m.kennung}»"
+        return T("das Material «{name}»", name=m.name or m.kennung)
     stoff = aufbau.baustoffe.get(m.stoff)
-    return f"«{stoff.name}»" if stoff is not None else f"{MATERIALARTEN[m.art].einen} des Projekts"
+    return (T("«{name}»", name=stoff.name) if stoff is not None
+            else T("{einen} des Projekts", einen=MATERIALARTEN[m.art].einen))
 
 
 def _material_des_querschnitts(q: StabquerschnittBasis,
@@ -440,8 +443,8 @@ def _material_des_querschnitts(q: StabquerschnittBasis,
     if not q.art.aus_bauteil:
         # Bis 2026-12-11 hiess hier jede Form ausser der Vorlage «von Hand», auch ein Stahlprofil.
         quellen = aufgezaehlt([quelle.heisst for quelle in QUELLEN.values()], "oder")
-        return None, Grund(f"«{q.name}» bringt keines mit – das tut nur einer aus einer "
-                           f"{quellen}.", falsch=True)
+        return None, Grund(T("«{name}» bringt keines mit – das tut nur einer aus einer "
+                             "{quellen}.", name=q.name, quellen=quellen), falsch=True)
     unfertig = aufbau.unfertige.get(q.bezug)
     if unfertig is not None:
         return None, Grund(_rechnet_nicht(q.art.quelle.heisst, unfertig))
