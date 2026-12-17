@@ -69,9 +69,9 @@ def fehlende_festigkeit(boden: MitFestigkeit, *, kohaesion_genuegt: bool = False
     Pfahl rechnen ohne Reibung undrainiert. Undrainiert braucht er s_u,k.
     """
     if boden.verhalten is Verhalten.UNDRAINIERT:
-        return None if boden.s_u > 0.0 else "undrainiert braucht s_u,k über null"
+        return None if boden.s_u > 0.0 else T("undrainiert braucht s_u,k über null")
     if boden.phi_k > 0.0 or (kohaesion_genuegt and boden.c_k > 0.0):
         return None
     if kohaesion_genuegt:
-        return "drainiert braucht φ'_k oder c'_k über null"
-    return "drainiert braucht φ'_k über null; ohne Reibung undrainiert rechnen, mit s_u,k"
+        return T("drainiert braucht φ'_k oder c'_k über null")
+    return T("drainiert braucht φ'_k über null; ohne Reibung undrainiert rechnen, mit s_u,k")

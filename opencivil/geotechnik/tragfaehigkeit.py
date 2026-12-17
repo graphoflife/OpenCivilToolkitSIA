@@ -22,6 +22,7 @@ import math
 from typing import Tuple
 
 from opencivil.core.protokoll import Protokoll, Zwischenwerte
+from opencivil.core.sprache import T
 from opencivil.core.wert import Wert
 
 #: Die Tragfähigkeitsfaktoren im Buch.
@@ -36,14 +37,14 @@ def tragfaehigkeitsfaktoren(p: Protokoll, werte: Zwischenwerte, phi: Wert) -> Tu
     """
     tan_phi = math.tan(phi.groesse.si)
     n_q = math.exp(math.pi * tan_phi) * math.tan(math.pi / 4 + phi.groesse.si / 2) ** 2
-    N_q = werte.zahl("N_q", "N_q", n_q, "Tragfähigkeitsfaktor der seitlichen Auflast",
+    N_q = werte.zahl("N_q", "N_q", n_q, T("Tragfähigkeitsfaktor der seitlichen Auflast"),
                      stellen=2)
     p.formel(N_q, r"e^{\pi \tan @phi} \cdot \tan^{2}\left(45^\circ + \frac{@phi}{2}\right)",
-             {"phi": phi}, titel="Tragfähigkeitsfaktor der seitlichen Auflast",
+             {"phi": phi}, titel=T("Tragfähigkeitsfaktor der seitlichen Auflast"),
              referenz=KAP_FAKTOREN, name="Tragfähigkeitsfaktor N_q")
     N_c = werte.zahl("N_c", "N_c", (n_q - 1.0) / tan_phi,
-                     "Tragfähigkeitsfaktor der Kohäsion", stellen=2)
+                     T("Tragfähigkeitsfaktor der Kohäsion"), stellen=2)
     p.formel(N_c, r"\frac{@N_q - 1}{\tan @phi}", {"N_q": N_q, "phi": phi},
-             titel="Tragfähigkeitsfaktor der Kohäsion", referenz=KAP_FAKTOREN,
+             titel=T("Tragfähigkeitsfaktor der Kohäsion"), referenz=KAP_FAKTOREN,
              name="Tragfähigkeitsfaktor N_c")
     return N_q, N_c

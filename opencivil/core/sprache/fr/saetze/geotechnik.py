@@ -151,4 +151,191 @@ SAETZE: Dict[str, str] = {
     "starr, Punkt K": "rigide, point K",
     "Grundbruch: {name}": "[Grundbruch:Sg] : {name}",
     "Setzung: {name}": "[Setzung:Sg] : {name}",
+    "Formfaktor der Kohäsion": "Facteur de forme [Kohäsion:du]",
+    "Formfaktor der seitlichen Auflast": "Facteur de forme [Auflast:du] latérale",
+    "Formfaktor des Gleitkörpergewichts": "Facteur de forme du poids [Gleitkörper:du]",
+    "Formfaktor, undrainiert": "Facteur de forme, non drainé",
+    "Tiefenfaktor der Kohäsion": "Facteur de profondeur [Kohäsion:du]",
+    "Tiefenfaktor der seitlichen Auflast": "Facteur de profondeur [Auflast:du] latérale",
+    "Tiefenfaktor des Gleitkörpergewichts": "Facteur de profondeur du poids [Gleitkörper:du]",
+    "Tiefenfaktor, undrainiert": "Facteur de profondeur, non drainé",
+    "Geländeneigungsfaktor der Kohäsion": "Facteur d’inclinaison du terrain [Kohäsion:du]",
+    "Geländeneigungsfaktor, undrainiert": "Facteur d’inclinaison du terrain, non drainé",
+    "Sohlneigungsfaktor der Kohäsion": "Facteur d’inclinaison de la base [Kohäsion:du]",
+    "Sohlneigungsfaktor der seitlichen Auflast":
+        "Facteur d’inclinaison de la base [Auflast:du] latérale",
+    "Sohlneigungsfaktor des Gleitkörpergewichts":
+        "Facteur d’inclinaison de la base du poids [Gleitkörper:du]",
+    "Sohlneigungsfaktor, undrainiert": "Facteur d’inclinaison de la base, non drainé",
+    "Lastneigungsfaktor der Kohäsion": "Facteur d’inclinaison [Last:de] [Kohäsion:du]",
+    "Lastneigungsfaktor der seitlichen Auflast":
+        "Facteur d’inclinaison [Last:de] [Auflast:du] latérale",
+    "Lastneigungsfaktor des Gleitkörpergewichts":
+        "Facteur d’inclinaison [Last:de] du poids [Gleitkörper:du]",
+    "Lastneigungsfaktor, undrainiert": "Facteur d’inclinaison [Last:de], non drainé",
+    "Tragfähigkeitsfaktor der Kohäsion": "[Tragfähigkeitsfaktor:Sg] [Kohäsion:du]",
+    "Tragfähigkeitsfaktor der seitlichen Auflast":
+        "[Tragfähigkeitsfaktor:Sg] [Auflast:du] latérale",
+    "Tragfähigkeitsfaktor des Gleitkörpergewichts":
+        "[Tragfähigkeitsfaktor:Sg] du poids [Gleitkörper:du]",
+    "Tiefenfaktor, undrainiert, t < b": "Facteur de profondeur, non drainé, t < b",
+    "Tiefenfaktor, undrainiert, t ≥ b": "Facteur de profondeur, non drainé, t ≥ b",
+    "Geländeneigungsfaktor der Auflast und des Gleitkörpers":
+        "Facteur d’inclinaison du terrain [Auflast:du] et [Gleitkörper:du]",
+    "Abstand des Grundwassers unter der Sohle":
+        "Distance [Grundwasser:du] sous [Fundamentsohle:le]",
+    "Abstand des Grundwasserspiegels unter der Sohle":
+        "Distance [Grundwasserspiegel:du] sous [Fundamentsohle:le]",
+    (
+        "Am Fuss der untersten Schicht, z = {z} m unter der Sohle, kommt noch J = {J} der Pressung"
+        " an; darunter gilt der Baugrund als unzusammendrückbar ({kap})."):
+        (
+            "Au pied de la couche la plus basse, z = {z} m sous [Fundamentsohle:le], il parvient "
+            "encore J = {J} de la pression ; en dessous, [Baugrund:le] est considéré comme "
+            "incompressible ({kap})."),
+    (
+        "Die Kohäsion zählt in der Sohlfuge nicht: SIA 267:2013, 8.4.1.2, lässt sie nur zu, wo "
+        "sicher ist, dass sie dauerhaft bleibt."):
+        (
+            "[Kohäsion:Le] ne compte pas dans le joint de la base : SIA 267:2013, 8.4.1.2, ne "
+            "l’admet que là où il est certain qu’elle subsiste durablement."),
+    (
+        "Die Kraft T in der Sohle muss die Sohlfuge aufnehmen: drainiert durch Reibung zwischen "
+        "Fundament und Boden, undrainiert durch die Scherfestigkeit des Bodens. Ein Erdwiderstand "
+        "vor dem Fundament wird nicht angesetzt."):
+        (
+            "Le joint de la base doit reprendre la force T sur [Fundamentsohle:le] : en conditions"
+            " drainées par frottement entre [Fundament:le] et le sol, en conditions non drainées "
+            "par [Scherfestigkeit:le] du sol. [Erdwiderstand:Le] devant [Fundament:le] n’est pas "
+            "prise en compte."),
+    "Die Setzung braucht mindestens eine Schicht.": "[Setzung:Le] nécessite au moins une couche.",
+    (
+        "Einflussfaktor nach Boussinesq in der Tiefe z: die vier Rechtecke, die sich im Punkt "
+        "treffen"):
+        (
+            "Facteur d’influence selon Boussinesq à la profondeur z : les quatre rectangles qui se"
+            " rejoignent au point"),
+    "Einflussfaktor unter dem Punkt K": "Facteur d’influence sous le point K",
+    "Einflussfaktor unter der Mitte": "Facteur d’influence sous le centre",
+    "Einwirkung in der Sohle": "[Einwirkung:Sg] sur [Fundamentsohle:le]",
+    "Erweiterte Tragfähigkeitsformel": "Formule de capacité portante étendue",
+    "Form, Tiefe, Gelände und Sohle": "Forme, profondeur, terrain et base",
+    "Für das Gleitkörpergewicht gilt derselbe Faktor: g_γ = g_q.":
+        "Le même facteur s’applique au poids [Gleitkörper:du] : g_γ = g_q.",
+    "Gleitkörper und Grundwasser": "[Gleitkörper:Sg] et [Grundwasser:sg]",
+    "Gleitwiderstand, undrainiert": "[Widerstand:Sg] au [Gleiten:sg], non drainé",
+    "Grundbruchwiderstand": "[Widerstand:Sg] à [Grundbruch:le]",
+    (
+        "Jede Schicht in gleich dicke Teilschichten von höchstens Δz_max = {dz} m; J an Ober- und "
+        "Unterkante, gemittelt ({kap}). z ab der Sohle."):
+        (
+            "Chaque couche en sous-couches d’égale épaisseur d’au plus Δz_max = {dz} m ; J aux "
+            "limites supérieure et inférieure, moyenné ({kap}). z à partir de [Fundamentsohle:le]."),
+    "Lage des Punktes längs {laengs}": "Position du point le long de {laengs}",
+    "Neigung der Last": "Inclinaison de [Last:le]",
+    "Raumlast im Gleitkörper": "[Raumlast:Sg] dans [Gleitkörper:le]",
+    "Raumlast im Gleitkörper, unter Wasser": "[Raumlast:Sg] dans [Gleitkörper:le], sous l’eau",
+    "Raumlast im Gleitkörper, über dem Wasser":
+        "[Raumlast:Sg] dans [Gleitkörper:le], au-dessus de l’eau",
+    "Reichweite des Gleitkörpers": "Étendue [Gleitkörper:du]",
+    "Reichweite des Gleitkörpers neben dem Fundament":
+        "Étendue [Gleitkörper:du] à côté [Fundament:du]",
+    "Setzung aus Erstbelastung": "[Setzung:Sg] dû au premier chargement",
+    "Setzung aus Wiederbelastung": "[Setzung:Sg] dû au rechargement",
+    "Setzung einer Teilschicht": "[Setzung:Sg] d’une sous-couche",
+    "Setzung gegen zulässige Setzung": "[Setzung:Sg] face au [Setzung:sg] admissible",
+    "Setzung je Schicht": "[Setzung:Sg] par couche",
+    "Setzung je Teilschicht": "[Setzung:Sg] par sous-couche",
+    "Tiefe des Gleitkörpers": "Profondeur [Gleitkörper:du]",
+    "Tiefe des Gleitkörpers unter der Sohle":
+        "Profondeur [Gleitkörper:du] sous [Fundamentsohle:le]",
+    "Tragfähigkeitsformel undrainiert": "Formule de capacité portante, non drainé",
+    (
+        "Unter der Last drückt sich das Korngerüst des Bodens zusammen. Je Teilschicht zählt die "
+        "Zusatzspannung, die von der Pressung in der Sohle in ihrer Tiefe noch ankommt, und der "
+        "M_E-Wert ihrer Schicht: was den Boden nur wieder so stark belastet, wie er schon einmal "
+        "belastet war, mit dem Modul der Wiederbelastung M'_E, was darüber hinausgeht, mit dem der"
+        " Erstbelastung M_E. Unter der untersten Schicht gilt der Baugrund als unzusammendrückbar."):
+        (
+            "Sous [Last:le], le squelette granulaire du sol se comprime. Pour chaque sous-couche "
+            "comptent [Spannung:le] supplémentaire qui parvient encore à sa profondeur depuis la "
+            "pression sur [Fundamentsohle:le], et la valeur M_E de sa couche : ce qui ne recharge "
+            "le sol que jusqu’au niveau qu’il a déjà supporté, avec le module de rechargement "
+            "M'_E ; ce qui va au-delà, avec celui du premier chargement M_E. Sous la couche la "
+            "plus basse, [Baugrund:le] est considéré comme incompressible."),
+    (
+        "Unter der Sohle bildet sich beim Grundbruch ein Gleitkörper, der den Boden seitlich "
+        "hinaus und nach oben drückt. Die erweiterte Tragfähigkeitsformel setzt seinen Widerstand "
+        "aus drei Teilen zusammen: der Kohäsion, der seitlichen Auflast neben dem Fundament und "
+        "dem Gewicht des Gleitkörpers – je mit einem Tragfähigkeitsfaktor und den Korrekturen für "
+        "Form, Tiefe, Lastneigung, Geländeneigung und Sohlneigung."):
+        (
+            "Lors [Grundbruch:du], [Gleitkörper:un] se forme sous [Fundamentsohle:le] et repousse "
+            "le sol latéralement et vers le haut. La formule de capacité portante étendue compose "
+            "sa [Widerstand:sg] de trois parties : [Kohäsion:le], [Auflast:le] latérale à côté "
+            "[Fundament:du] et le poids [Gleitkörper:du] – chacune avec [Tragfähigkeitsfaktor:un] "
+            "et les corrections de forme, de profondeur, d’inclinaison [Last:de], d’inclinaison du"
+            " terrain et d’inclinaison de la base."),
+    (
+        "Wird ein gesättigter Ton schnell belastet, kann das Porenwasser nicht entweichen: es gilt"
+        " φ = 0, und an die Stelle der Kohäsion tritt die undrainierte Scherfestigkeit s_u. Die "
+        "Korrekturen stehen dann nicht als Faktoren, sondern als Summanden in der Klammer."):
+        (
+            "Si une argile saturée est chargée rapidement, l’eau interstitielle ne peut pas "
+            "s’échapper : φ = 0, et [Scherfestigkeit:le] non drainée s_u remplace [Kohäsion:le]. "
+            "Les corrections ne figurent alors pas comme facteurs, mais comme termes de la somme "
+            "entre parenthèses."),
+    "des Punktes K": "du point K",
+    "drainiert braucht φ'_k oder c'_k über null":
+        "en conditions drainées, φ'_k ou c'_k doit être supérieur à zéro",
+    "drainiert braucht φ'_k über null; ohne Reibung undrainiert rechnen, mit s_u,k":
+        (
+            "en conditions drainées, φ'_k doit être supérieur à zéro ; sans frottement, calculer "
+            "en conditions non drainées, avec s_u,k"),
+    "undrainiert braucht s_u,k über null":
+        "en conditions non drainées, s_u,k doit être supérieur à zéro",
+    (
+        "γ_R = 1.0: SIA 267:2013 lässt das nur bei bewährten, zuverlässigen Verfahren zu "
+        "(8.5.2.1), sonst gilt bis 1.2. Die Tragfähigkeitsformel nennt das Buch eine Näherung "
+        "(Kap. 9.2.9)."):
+        (
+            "γ_R = 1.0 : SIA 267:2013 ne l’admet que pour [Verfahren:des] éprouvées et fiables "
+            "(8.5.2.1) ; sinon, jusqu’à 1.2. Le livre qualifie la formule de capacité portante "
+            "d’approximation (chap. 9.2.9)."),
+    (
+        "σ_f ist negativ: die Formel gibt keinen Widerstand, N_Rd ist null (nach Vorgabe, nicht "
+        "nachgeschlagen)."):
+        (
+            "σ_f est négatif : la formule ne donne [Widerstand:aucun], N_Rd est nul (par défaut, "
+            "non vérifié dans [Norm:le])."),
+    "Bruchspannung in der Sohle": "[Spannung:Sg] de [Bruch:sg] sur [Fundamentsohle:le]",
+    "Bruchspannung in der Sohle, undrainiert":
+        "[Spannung:Sg] de [Bruch:sg] sur [Fundamentsohle:le], non drainé",
+    "Der Nachweis «{thema}» braucht mindestens eine Kombination.":
+        "[Nachweis:Le] « {thema} » nécessite au moins une combinaison.",
+    "Raumlast des Grundwassers, «{name}»": "[Raumlast:Sg] [Grundwasser:du], « {name} »",
+    "Schlaffes Fundament: gerechnet wird unter der Mitte, wo die Setzungsmulde am tiefsten ist.":
+        (
+            "[Fundament:Sg] souple : on calcule sous le centre, là où la cuvette de [Setzung:sg] "
+            "est la plus profonde."),
+    "Sohlreibungswinkel, Bemessungswert": "Frottement à la base, [Bemessungswert:sg]",
+    (
+        "Starres Fundament: gerechnet wird im kennzeichnenden Punkt K – dort setzt sich die "
+        "schlaffe Last so stark, wie sich das starre Fundament im Mittel setzt."):
+        (
+            "[Fundament:Sg] rigide : on calcule au point caractéristique K – là, [Last:le] souple "
+            "tasse autant que [Fundament:le] rigide tasse en moyenne."),
+    "Winkel der Einbindetiefe": "Mesure angulaire de [Einbindetiefe:le]",
+    "Winkel der Einbindetiefe, in Grad": "Mesure angulaire de [Einbindetiefe:le], en degrés",
+    "Sohlreibungswinkel, charakteristisch": "Frottement à la base, [charakteristischer Wert:sg]",
+    "Überlagerung auf Höhe der Sohle":
+        "Poids des terres sus-jacentes au niveau de [Fundamentsohle:le]",
+    "Überlagerung auf Höhe der Sohle, Grundwasser tiefer":
+        (
+            "Poids des terres sus-jacentes au niveau de [Fundamentsohle:le], [Grundwasser:sg] plus"
+            " profonde"),
+    "Überlagerung auf Höhe der Sohle, totale Spannung":
+        "Poids des terres sus-jacentes au niveau de [Fundamentsohle:le], [Spannung:sg] totale",
+    "Überlagerung auf Höhe der Sohle, {lage}":
+        "Poids des terres sus-jacentes au niveau de [Fundamentsohle:le], {lage}",
 }

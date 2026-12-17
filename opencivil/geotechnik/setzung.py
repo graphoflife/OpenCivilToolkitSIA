@@ -57,12 +57,12 @@ from typing import Dict, List, Sequence, Tuple
 from opencivil.core.berechnung import Ausfuehrung, Berechnung, Eingabebezug, Eingaben
 from opencivil.core.nachweis import OHNE_EINWIRKUNG, UNBESCHRAENKT, Nachweis, Vergleich, grad_def
 from opencivil.core.einheiten import KN_PRO_M2, M, MM, MN_PRO_M2, Groesse, fest
-from opencivil.core.latex import Mathe, Zelle, als_text, angabe
+from opencivil.core.latex import Mathe, Zelle, als_text, angabe, formeltext
 from opencivil.core.protokoll import (
     Abschnitt, GleichungBlock, Protokoll, TabellenBlock, Zwischenwerte,
 )
 from opencivil.core.rechenobjekt import Rechenobjekt
-from opencivil.core.sprache import T
+from opencivil.core.sprache import T, normstelle
 from opencivil.core.vorgaben import SCHICHT, Feld, Gruppe
 from opencivil.core.wahl import Wahl
 from opencivil.core.wert import Wert, WertDef
@@ -349,7 +349,7 @@ class Setzung(Nachweis):
 
     def __init__(self, fundament: Setzungsfundament) -> None:
         if not fundament.schichten:
-            raise ValueError("Die Setzung braucht mindestens eine Schicht.")
+            raise ValueError(T("Die Setzung braucht mindestens eine Schicht."))
         self.fundament = fundament
         basis = f"{fundament.id}.nachweis.setzung"
         self.d_grad: WertDef = grad_def(f"{basis}.erfuellungsgrad", r"\alpha_{eff,s}",
@@ -365,19 +365,18 @@ class Setzung(Nachweis):
     def pruefe(self, e: Eingaben, p: Protokoll) -> Ausfuehrung:
         p.titel(T("Setzung"))
         p.erklaerung(
-            "Unter der Last drückt sich das Korngerüst des Bodens zusammen. Je "
-            "Teilschicht zählt die Zusatzspannung, die von der Pressung in der Sohle "
-            "in ihrer Tiefe noch ankommt, und der M_E-Wert ihrer Schicht: was den "
-            "Boden nur wieder so stark belastet, wie er schon einmal belastet war, "
-            "mit dem Modul der Wiederbelastung M'_E, was darüber hinausgeht, mit dem "
-            "der Erstbelastung M_E. Unter der untersten Schicht gilt der Baugrund als "
-            "unzusammendrückbar."
+            T("Unter der Last drückt sich das Korngerüst des Bodens zusammen. Je Teilschicht "
+              "zählt die Zusatzspannung, die von der Pressung in der Sohle in ihrer Tiefe noch "
+              "ankommt, und der M_E-Wert ihrer Schicht: was den Boden nur wieder so stark "
+              "belastet, wie er schon einmal belastet war, mit dem Modul der Wiederbelastung "
+              "M'_E, was darüber hinausgeht, mit dem der Erstbelastung M_E. Unter der untersten "
+              "Schicht gilt der Baugrund als unzusammendrückbar.")
         )
         p.ansatz(
             r"\Delta s = \frac{\bar{J} \, q_W \, \Delta z}{M'_E}"
             r" + \frac{\bar{J} \, q_E \, \Delta z}{M_E} \qquad"
             r" \bar{J} = \frac{J_o + J_u}{2} \qquad s = \sum \Delta s",
-            titel="Setzung einer Teilschicht", referenz=KAP_WIEDERBELASTUNG,
+            titel=T("Setzung einer Teilschicht"), referenz=KAP_WIEDERBELASTUNG,
             name="Setzung einer Teilschicht")
 
         x, y = self._punkt(e, p)
@@ -391,18 +390,19 @@ class Setzung(Nachweis):
         """Wo gerechnet wird -- K oder die Mitte --, mit der Formel für J darunter."""
         steifigkeit = self.fundament.steifigkeit
         starr = steifigkeit is Steifigkeit.STARR
-        p.titel(f"Einflussfaktor unter {'dem Punkt K' if starr else 'der Mitte'}", ebene=3)
+        p.titel(T("Einflussfaktor unter dem Punkt K") if starr
+                else T("Einflussfaktor unter der Mitte"), ebene=3)
         B, L = e["B"], e["L"]
         x_si, y_si = steifigkeit.lage(L.groesse.si, B.groesse.si)
         if starr:
-            p.text("Starres Fundament: gerechnet wird im kennzeichnenden Punkt K – dort "
-                   "setzt sich die schlaffe Last so stark, wie sich das starre Fundament "
-                   "im Mittel setzt.")
-            wer, referenz = "des Punktes K", KAP_STEIFIGKEIT
+            p.text(T("Starres Fundament: gerechnet wird im kennzeichnenden Punkt K – dort setzt "
+                     "sich die schlaffe Last so stark, wie sich das starre Fundament im Mittel "
+                     "setzt."))
+            wer, referenz = T("des Punktes K"), KAP_STEIFIGKEIT
             vorlagen = (r"0.13 \cdot @L", r"0.13 \cdot @B")
         else:
-            p.text("Schlaffes Fundament: gerechnet wird unter der Mitte, wo die "
-                   "Setzungsmulde am tiefsten ist.")
+            p.text(T("Schlaffes Fundament: gerechnet wird unter der Mitte, wo die Setzungsmulde "
+                     "am tiefsten ist."))
             wer, referenz = T("der Mitte"), "Kap. 8.10"
             vorlagen = (r"\frac{@L}{2}", r"\frac{@B}{2}")
         werte = Zwischenwerte(self.id)
@@ -410,7 +410,7 @@ class Setzung(Nachweis):
                                           ("y", y_si, B, vorlagen[1])):
             laengs = "L" if achse == "x" else "B"
             wert = werte.wert(achse, f"{achse}_{steifigkeit.zeichen}", Groesse.aus_si(si, M), 2,
-                              f"Lage des Punktes längs {laengs}")
+                              T("Lage des Punktes längs {laengs}", laengs=laengs))
             p.formel(wert, vorlage, {laengs: seite},
                      titel=T("Abstand {wer} von der Ecke, längs {laengs}", wer=wer, laengs=laengs),
                      referenz=referenz,
@@ -420,8 +420,8 @@ class Setzung(Nachweis):
             r" \\ J_E(a, b) &= \frac{1}{2\pi} \left[\arctan\frac{a \, b}{z \, R}"
             r" + \frac{a \, b \, z}{R} \left(\frac{1}{a^2 + z^2} + \frac{1}{b^2 + z^2}\right)"
             r"\right] \qquad R = \sqrt{a^2 + b^2 + z^2} \end{aligned}",
-            titel="Einflussfaktor nach Boussinesq in der Tiefe z: die vier Rechtecke, die "
-                  "sich im Punkt treffen", referenz=KAP_EINFLUSSFAKTOR,
+            titel=T("Einflussfaktor nach Boussinesq in der Tiefe z: die vier Rechtecke, die sich "
+                    "im Punkt treffen"), referenz=KAP_EINFLUSSFAKTOR,
             name="Einflussfaktor der Rechtecklast")
         return x_si, y_si
 
@@ -434,9 +434,9 @@ class Setzung(Nachweis):
         q_W, q_E = e["q_W"].groesse.si, e["q_E"].groesse.si
         dz_max = e["dz"].groesse.si
         p.titel(T("Teilschichten"), ebene=3)
-        p.text(f"Jede Schicht in gleich dicke Teilschichten von höchstens "
-               f"Δz_max = {e['dz'].formatiert()} m; J an Ober- und Unterkante, gemittelt "
-               f"({KAP_TABELLE}). z ab der Sohle.")
+        p.text(T("Jede Schicht in gleich dicke Teilschichten von höchstens Δz_max = "
+                 "{dz} m; J an Ober- und Unterkante, gemittelt ({kap}). z ab der Sohle.",
+                 dz=e['dz'].formatiert(), kap=normstelle(KAP_TABELLE)))
         teile: List[Teilschicht] = []
         oben, J_o = 0.0, einflussfaktor(L, B, x, y, 0.0)
         for i in range(1, len(f.schichten) + 1):
@@ -462,7 +462,7 @@ class Setzung(Nachweis):
                      Mathe(fest(t.J_o, 3)), Mathe(fest(t.J_u, 3)), Mathe(fest(t.J, 3)),
                      Mathe(fest(t.ds_W / MM.faktor, 2)), Mathe(fest(t.ds_E / MM.faktor, 2))]
                     for t in teile],
-            titel="Setzung je Teilschicht", ausrichtung="lrrrrrrr")
+            titel=T("Setzung je Teilschicht"), ausrichtung="lrrrrrrr")
         return teile
 
     def _schichten(self, e: Eingaben, p: Protokoll, teile: Sequence[Teilschicht],
@@ -487,16 +487,17 @@ class Setzung(Nachweis):
                      Mathe(fest(e[f"M_E_{i}"].groesse.in_einheit(MN_PRO_M2), 1)),
                      Mathe(fest(s.s_W * 1e3, 2)), Mathe(fest(s.s_E * 1e3, 2)),
                      Mathe(fest(s.s * 1e3, 2))] for i, s in enumerate(schichten, start=1)],
-            titel="Setzung je Schicht", ausrichtung="lrrrrrrr")
-        p.text(f"Am Fuss der untersten Schicht, z = {fest(teile[-1].z_u, 2)} m unter der Sohle, "
-               f"kommt noch J = {fest(befund.J_fuss, 3)} der Pressung an; darunter gilt der "
-               f"Baugrund als unzusammendrückbar ({KAP_EINFLUSSTIEFE}).")
+            titel=T("Setzung je Schicht"), ausrichtung="lrrrrrrr")
+        p.text(T("Am Fuss der untersten Schicht, z = {z} m unter der Sohle, kommt noch J = {J} der "
+                 "Pressung an; darunter gilt der Baugrund als unzusammendrückbar ({kap}).",
+                 z=fest(teile[-1].z_u, 2), J=fest(befund.J_fuss, 3),
+                 kap=normstelle(KAP_EINFLUSSTIEFE)))
         return befund
 
     # -- Der Vergleich ------------------------------------------------------
 
     def _nachweis(self, e: Eingaben, p: Protokoll, befund: Setzungsbefund) -> Ausfuehrung:
-        p.titel("Setzung gegen zulässige Setzung", ebene=3)
+        p.titel(T("Setzung gegen zulässige Setzung"), ebene=3)
         if e["q_W"].groesse.si == 0.0 and e["q_E"].groesse.si == 0.0:
             # Ohne Pressung setzt sich nichts -- bis 2026-11-19 stand eine frische
             # Setzung als «erfüllt, ∞» in der Zusammenfassung.
@@ -504,18 +505,18 @@ class Setzung(Nachweis):
             return Ausfuehrung({}, [self.urteil(self.d_grad, self._fall, UNBESCHRAENKT,
                                                 OHNE_EINWIRKUNG)], befund)
         werte = Zwischenwerte(self.id)
-        s_W = werte.laenge("s_W", "s_W", befund.s_W, "Setzung aus Wiederbelastung", stellen=1)
-        p.formel(s_W, r"\sum \Delta s_W", {}, titel="Setzung aus Wiederbelastung",
+        s_W = werte.laenge("s_W", "s_W", befund.s_W, T("Setzung aus Wiederbelastung"), stellen=1)
+        p.formel(s_W, r"\sum \Delta s_W", {}, titel=T("Setzung aus Wiederbelastung"),
                  referenz=KAP_WIEDERBELASTUNG, name="Setzung aus Wiederbelastung")
-        s_E = werte.laenge("s_E", "s_E", befund.s_E, "Setzung aus Erstbelastung", stellen=1)
-        p.formel(s_E, r"\sum \Delta s_E", {}, titel="Setzung aus Erstbelastung",
+        s_E = werte.laenge("s_E", "s_E", befund.s_E, T("Setzung aus Erstbelastung"), stellen=1)
+        p.formel(s_E, r"\sum \Delta s_E", {}, titel=T("Setzung aus Erstbelastung"),
                  referenz=KAP_WIEDERBELASTUNG, name="Setzung aus Erstbelastung")
         s = werte.laenge("s", "s", befund.s, T("Setzung"), stellen=1)
         p.formel(s, "@s_W + @s_E", {"s_W": s_W, "s_E": s_E}, titel=T("Setzung"),
                  referenz=f"{KAP_PRINZIP}, 8.5", name="Gesamtsetzung")
         s_zul = e["s_zul"]
         v = Vergleich(s, s_zul)
-        v.bedingung(p, "Setzung gegen zulässige Setzung")
+        v.bedingung(p, T("Setzung gegen zulässige Setzung"))
         v.zeile(p, self.d_grad)
         urteil = self.urteil(self.d_grad, self._fall, v,
                              f"s = {s.formatiert()} mm {'≤' if v.erfuellt else '>'} "
@@ -541,7 +542,7 @@ def angaben(fundament: Setzungsfundament, werte: Dict[str, Wert]) -> GleichungBl
     teile = [angabe(werte[fundament.id_von(n)]) for n in ("B", "L", "q_W", "q_E")
              if fundament.id_von(n) in werte]
     teile.append(als_text(fundament.steifigkeit.fall))
-    return GleichungBlock(latex=r" \qquad ".join(teile), titel=T("Angaben zum Fundament"))
+    return GleichungBlock(latex=formeltext(teile, r" \qquad "), titel=T("Angaben zum Fundament"))
 
 
 def schichttabelle(fundament: Setzungsfundament, werte: Dict[str, Wert],

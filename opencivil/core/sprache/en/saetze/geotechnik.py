@@ -152,4 +152,182 @@ SAETZE: Dict[str, str] = {
     "starr, Punkt K": "rigid, point K",
     "Grundbruch: {name}": "[Grundbruch:Sg]: {name}",
     "Setzung: {name}": "[Setzung:Sg]: {name}",
+    "Formfaktor der Kohäsion": "Shape factor for [Kohäsion:sg]",
+    "Formfaktor der seitlichen Auflast": "Shape factor for the lateral [Auflast:sg]",
+    "Formfaktor des Gleitkörpergewichts": "Shape factor for the weight of the [Gleitkörper:sg]",
+    "Formfaktor, undrainiert": "Shape factor, undrained",
+    "Tiefenfaktor der Kohäsion": "Depth factor for [Kohäsion:sg]",
+    "Tiefenfaktor der seitlichen Auflast": "Depth factor for the lateral [Auflast:sg]",
+    "Tiefenfaktor des Gleitkörpergewichts": "Depth factor for the weight of the [Gleitkörper:sg]",
+    "Tiefenfaktor, undrainiert": "Depth factor, undrained",
+    "Geländeneigungsfaktor der Kohäsion": "Terrain inclination factor for [Kohäsion:sg]",
+    "Geländeneigungsfaktor, undrainiert": "Terrain inclination factor, undrained",
+    "Sohlneigungsfaktor der Kohäsion": "Base inclination factor for [Kohäsion:sg]",
+    "Sohlneigungsfaktor der seitlichen Auflast":
+        "Base inclination factor for the lateral [Auflast:sg]",
+    "Sohlneigungsfaktor des Gleitkörpergewichts":
+        "Base inclination factor for the weight of the [Gleitkörper:sg]",
+    "Sohlneigungsfaktor, undrainiert": "Base inclination factor, undrained",
+    "Lastneigungsfaktor der Kohäsion": "[Last:Sg] inclination factor for [Kohäsion:sg]",
+    "Lastneigungsfaktor der seitlichen Auflast":
+        "[Last:Sg] inclination factor for the lateral [Auflast:sg]",
+    "Lastneigungsfaktor des Gleitkörpergewichts":
+        "[Last:Sg] inclination factor for the weight of the [Gleitkörper:sg]",
+    "Lastneigungsfaktor, undrainiert": "[Last:Sg] inclination factor, undrained",
+    "Tragfähigkeitsfaktor der Kohäsion": "[Tragfähigkeitsfaktor:Sg] for [Kohäsion:sg]",
+    "Tragfähigkeitsfaktor der seitlichen Auflast":
+        "[Tragfähigkeitsfaktor:Sg] for the lateral [Auflast:sg]",
+    "Tragfähigkeitsfaktor des Gleitkörpergewichts":
+        "[Tragfähigkeitsfaktor:Sg] for the weight of the [Gleitkörper:sg]",
+    "Tiefenfaktor, undrainiert, t < b": "Depth factor, undrained, t < b",
+    "Tiefenfaktor, undrainiert, t ≥ b": "Depth factor, undrained, t ≥ b",
+    "Geländeneigungsfaktor der Auflast und des Gleitkörpers":
+        "Terrain inclination factor for the [Auflast:sg] and the [Gleitkörper:sg]",
+    "Abstand des Grundwassers unter der Sohle":
+        "Distance of the [Grundwasser:sg] below the [Fundamentsohle:sg]",
+    "Abstand des Grundwasserspiegels unter der Sohle":
+        "Distance of the [Grundwasserspiegel:sg] below the [Fundamentsohle:sg]",
+    (
+        "Am Fuss der untersten Schicht, z = {z} m unter der Sohle, kommt noch J = {J} der Pressung"
+        " an; darunter gilt der Baugrund als unzusammendrückbar ({kap})."):
+        (
+            "At the bottom of the lowest layer, z = {z} m below the [Fundamentsohle:sg], J = {J} "
+            "of the contact pressure still arrives; below that, the [Baugrund:sg] is taken as "
+            "incompressible ({kap})."),
+    "Der Nachweis «{thema}» braucht mindestens eine Kombination.":
+        "The [Nachweis:sg] “{thema}” needs at least one combination.",
+    (
+        "Die Kohäsion zählt in der Sohlfuge nicht: SIA 267:2013, 8.4.1.2, lässt sie nur zu, wo "
+        "sicher ist, dass sie dauerhaft bleibt."):
+        (
+            "The [Kohäsion:sg] does not count in the base joint: SIA 267:2013, 8.4.1.2, permits it"
+            " only where it is certain to remain permanently."),
+    (
+        "Die Kraft T in der Sohle muss die Sohlfuge aufnehmen: drainiert durch Reibung zwischen "
+        "Fundament und Boden, undrainiert durch die Scherfestigkeit des Bodens. Ein Erdwiderstand "
+        "vor dem Fundament wird nicht angesetzt."):
+        (
+            "The base joint must resist the force T at the [Fundamentsohle:sg]: drained through "
+            "friction between [Fundament:sg] and soil, undrained through the [Scherfestigkeit:sg] "
+            "of the soil. No [Erdwiderstand:sg] in front of the [Fundament:sg] is considered."),
+    "Die Setzung braucht mindestens eine Schicht.": "The [Setzung:sg] needs at least one layer.",
+    (
+        "Einflussfaktor nach Boussinesq in der Tiefe z: die vier Rechtecke, die sich im Punkt "
+        "treffen"):
+        (
+            "Influence factor according to Boussinesq at depth z: the four rectangles meeting at "
+            "the point"),
+    "Einflussfaktor unter dem Punkt K": "Influence factor below point K",
+    "Einflussfaktor unter der Mitte": "Influence factor below the centre",
+    "Einwirkung in der Sohle": "[Einwirkung:Sg] at the [Fundamentsohle:sg]",
+    "Form, Tiefe, Gelände und Sohle": "Shape, depth, terrain and base",
+    "Für das Gleitkörpergewicht gilt derselbe Faktor: g_γ = g_q.":
+        "The same factor applies to the weight of the [Gleitkörper:sg]: g_γ = g_q.",
+    "Gleitkörper und Grundwasser": "[Gleitkörper:Sg] and [Grundwasser:sg]",
+    "Gleitwiderstand, undrainiert": "[Gleiten:Sg] [Widerstand:sg], undrained",
+    "Grundbruchwiderstand": "[Grundbruch:Sg] [Widerstand:sg]",
+    (
+        "Jede Schicht in gleich dicke Teilschichten von höchstens Δz_max = {dz} m; J an Ober- und "
+        "Unterkante, gemittelt ({kap}). z ab der Sohle."):
+        (
+            "Each layer in sublayers of equal thickness of at most Δz_max = {dz} m; J at the top "
+            "and bottom, averaged ({kap}). z from the [Fundamentsohle:sg]."),
+    "Lage des Punktes längs {laengs}": "Position of the point along {laengs}",
+    "Neigung der Last": "Inclination of the [Last:sg]",
+    "Raumlast des Grundwassers, «{name}»": "[Raumlast:Sg] of the [Grundwasser:sg], “{name}”",
+    "Raumlast im Gleitkörper": "[Raumlast:Sg] in the [Gleitkörper:sg]",
+    "Raumlast im Gleitkörper, unter Wasser": "[Raumlast:Sg] in the [Gleitkörper:sg], below water",
+    "Raumlast im Gleitkörper, über dem Wasser":
+        "[Raumlast:Sg] in the [Gleitkörper:sg], above water",
+    "Reichweite des Gleitkörpers": "Extent of the [Gleitkörper:sg]",
+    "Reichweite des Gleitkörpers neben dem Fundament":
+        "Extent of the [Gleitkörper:sg] beside the [Fundament:sg]",
+    "Setzung aus Erstbelastung": "[Setzung:Sg] from first loading",
+    "Setzung aus Wiederbelastung": "[Setzung:Sg] from reloading",
+    "Setzung einer Teilschicht": "[Setzung:Sg] of a sublayer",
+    "Setzung gegen zulässige Setzung": "[Setzung:Sg] against admissible [Setzung:sg]",
+    "Setzung je Schicht": "[Setzung:Sg] per layer",
+    "Setzung je Teilschicht": "[Setzung:Sg] per sublayer",
+    "Sohlreibungswinkel, Bemessungswert": "Base friction angle, [Bemessungswert:sg]",
+    "Sohlreibungswinkel, charakteristisch": "Base friction angle, characteristic",
+    "Tiefe des Gleitkörpers": "Depth of the [Gleitkörper:sg]",
+    "Tiefe des Gleitkörpers unter der Sohle":
+        "Depth of the [Gleitkörper:sg] below the [Fundamentsohle:sg]",
+    (
+        "Unter der Last drückt sich das Korngerüst des Bodens zusammen. Je Teilschicht zählt die "
+        "Zusatzspannung, die von der Pressung in der Sohle in ihrer Tiefe noch ankommt, und der "
+        "M_E-Wert ihrer Schicht: was den Boden nur wieder so stark belastet, wie er schon einmal "
+        "belastet war, mit dem Modul der Wiederbelastung M'_E, was darüber hinausgeht, mit dem der"
+        " Erstbelastung M_E. Unter der untersten Schicht gilt der Baugrund als unzusammendrückbar."):
+        (
+            "Under the [Last:sg], the soil skeleton compresses. For each sublayer, what counts is "
+            "the additional [Spannung:sg] that still arrives at its depth from the contact "
+            "pressure at the [Fundamentsohle:sg], and the M_E value of its layer: whatever only "
+            "reloads the soil to the level it has already carried, with the reloading modulus "
+            "M'_E; whatever goes beyond that, with the first-loading modulus M_E. Below the lowest"
+            " layer, the [Baugrund:sg] is taken as incompressible."),
+    "Winkel der Einbindetiefe": "Angle of the [Einbindetiefe:sg]",
+    "Winkel der Einbindetiefe, in Grad": "Angle of the [Einbindetiefe:sg], in degrees",
+    (
+        "Wird ein gesättigter Ton schnell belastet, kann das Porenwasser nicht entweichen: es gilt"
+        " φ = 0, und an die Stelle der Kohäsion tritt die undrainierte Scherfestigkeit s_u. Die "
+        "Korrekturen stehen dann nicht als Faktoren, sondern als Summanden in der Klammer."):
+        (
+            "If a saturated clay is loaded quickly, the pore water cannot escape: φ = 0 applies, "
+            "and the undrained [Scherfestigkeit:sg] s_u takes the place of the [Kohäsion:sg]. The "
+            "corrections then appear not as factors but as summands in the bracket."),
+    "des Punktes K": "of point K",
+    "drainiert braucht φ'_k oder c'_k über null": "drained needs φ'_k or c'_k above zero",
+    "drainiert braucht φ'_k über null; ohne Reibung undrainiert rechnen, mit s_u,k":
+        "drained needs φ'_k above zero; without friction, calculate undrained, with s_u,k",
+    "undrainiert braucht s_u,k über null": "undrained needs s_u,k above zero",
+    "Überlagerung auf Höhe der Sohle": "Overburden at the level of the [Fundamentsohle:sg]",
+    "Überlagerung auf Höhe der Sohle, Grundwasser tiefer":
+        "Overburden at the level of the [Fundamentsohle:sg], [Grundwasser:sg] deeper",
+    "Überlagerung auf Höhe der Sohle, totale Spannung":
+        "Overburden at the level of the [Fundamentsohle:sg], total [Spannung:sg]",
+    "Überlagerung auf Höhe der Sohle, {lage}":
+        "Overburden at the level of the [Fundamentsohle:sg], {lage}",
+    (
+        "σ_f ist negativ: die Formel gibt keinen Widerstand, N_Rd ist null (nach Vorgabe, nicht "
+        "nachgeschlagen)."):
+        (
+            "σ_f is negative: the formula gives no [Widerstand:sg], N_Rd is zero (by default, not "
+            "looked up)."),
+    "Bruchspannung in der Sohle": "[Bruch:Sg] [Spannung:sg] at the [Fundamentsohle:sg]",
+    "Bruchspannung in der Sohle, undrainiert":
+        "[Bruch:Sg] [Spannung:sg] at the [Fundamentsohle:sg], undrained",
+    "Erweiterte Tragfähigkeitsformel": "Extended [Grundbruch:sg] formula",
+    "Schlaffes Fundament: gerechnet wird unter der Mitte, wo die Setzungsmulde am tiefsten ist.":
+        (
+            "Flexible [Fundament:sg]: it is calculated below the centre, where the [Setzung:sg] "
+            "trough is deepest."),
+    (
+        "Starres Fundament: gerechnet wird im kennzeichnenden Punkt K – dort setzt sich die "
+        "schlaffe Last so stark, wie sich das starre Fundament im Mittel setzt."):
+        (
+            "Rigid [Fundament:sg]: it is calculated at the characteristic point K – there the "
+            "flexible [Last:sg] settles as much as the rigid [Fundament:sg] settles on average."),
+    "Tragfähigkeitsformel undrainiert": "[Grundbruch:Sg] formula, undrained",
+    (
+        "Unter der Sohle bildet sich beim Grundbruch ein Gleitkörper, der den Boden seitlich "
+        "hinaus und nach oben drückt. Die erweiterte Tragfähigkeitsformel setzt seinen Widerstand "
+        "aus drei Teilen zusammen: der Kohäsion, der seitlichen Auflast neben dem Fundament und "
+        "dem Gewicht des Gleitkörpers – je mit einem Tragfähigkeitsfaktor und den Korrekturen für "
+        "Form, Tiefe, Lastneigung, Geländeneigung und Sohlneigung."):
+        (
+            "In [Grundbruch:a], [Gleitkörper:a] forms below the [Fundamentsohle:sg] and pushes the"
+            " soil sideways and upwards. The extended [Grundbruch:sg] formula composes its "
+            "[Widerstand:sg] from three parts: the [Kohäsion:sg], the lateral [Auflast:sg] beside "
+            "the [Fundament:sg] and the weight of the [Gleitkörper:sg] – each with "
+            "[Tragfähigkeitsfaktor:a] and the corrections for shape, depth, [Last:sg] inclination,"
+            " terrain inclination and base inclination."),
+    (
+        "γ_R = 1.0: SIA 267:2013 lässt das nur bei bewährten, zuverlässigen Verfahren zu "
+        "(8.5.2.1), sonst gilt bis 1.2. Die Tragfähigkeitsformel nennt das Buch eine Näherung "
+        "(Kap. 9.2.9)."):
+        (
+            "γ_R = 1.0: SIA 267:2013 permits this only for proven, reliable [Verfahren:pl] "
+            "(8.5.2.1); otherwise up to 1.2 applies. The book calls the [Grundbruch:sg] formula "
+            "[Näherung:a] (ch. 9.2.9)."),
 }
