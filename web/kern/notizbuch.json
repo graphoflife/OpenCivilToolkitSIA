@@ -317,6 +317,12 @@
       "bereich": "Querschnittsanalyse"
     },
     {
+      "name": "Balkensystem analytisch",
+      "pfad": "Formelsammlung/Themen/Balkensystem analytisch.md",
+      "art": "thema",
+      "bereich": "Balkensysteme analytisch"
+    },
+    {
       "name": "Streifenmethode",
       "pfad": "Formelsammlung/Themen/Streifenmethode.md",
       "art": "thema",
@@ -496,6 +502,15 @@
       "zeichen": [],
       "themen": [
         "Steifigkeitsmethode"
+      ]
+    },
+    {
+      "name": "Arbeitsgleiche Knotenkräfte, genau",
+      "pfad": "Formelsammlung/Formeln/Arbeitsgleiche Knotenkräfte, genau.md",
+      "art": "formel",
+      "zeichen": [],
+      "themen": [
+        "Balkensystem analytisch"
       ]
     },
     {
@@ -1304,7 +1319,8 @@
       "art": "formel",
       "zeichen": [],
       "themen": [
-        "Steifigkeitsmethode"
+        "Steifigkeitsmethode",
+        "Balkensystem analytisch"
       ]
     },
     {
@@ -1683,7 +1699,8 @@
       "art": "formel",
       "zeichen": [],
       "themen": [
-        "Steifigkeitsmethode"
+        "Steifigkeitsmethode",
+        "Balkensystem analytisch"
       ]
     },
     {
@@ -2709,7 +2726,8 @@
       "art": "formel",
       "zeichen": [],
       "themen": [
-        "Steifigkeitsmethode"
+        "Steifigkeitsmethode",
+        "Balkensystem analytisch"
       ]
     },
     {
@@ -4680,7 +4698,8 @@
       "art": "formel",
       "zeichen": [],
       "themen": [
-        "Steifigkeitsmethode"
+        "Steifigkeitsmethode",
+        "Balkensystem analytisch"
       ]
     },
     {
@@ -5278,6 +5297,15 @@
       ]
     },
     {
+      "name": "Steifigkeitsmatrix eines Stabs der Länge ℓ",
+      "pfad": "Formelsammlung/Formeln/Steifigkeitsmatrix eines Stabs der Länge ℓ.md",
+      "art": "formel",
+      "zeichen": [],
+      "themen": [
+        "Balkensystem analytisch"
+      ]
+    },
+    {
       "name": "Steifste Form",
       "pfad": "Formelsammlung/Formeln/Steifste Form.md",
       "art": "formel",
@@ -5687,6 +5715,15 @@
       ]
     },
     {
+      "name": "Verhältnisse ohne Einheiten",
+      "pfad": "Formelsammlung/Formeln/Verhältnisse ohne Einheiten.md",
+      "art": "formel",
+      "zeichen": [],
+      "themen": [
+        "Balkensystem analytisch"
+      ]
+    },
+    {
       "name": "Versatz – Moment der Querkraftanteile um den Schwerpunkt",
       "pfad": "Formelsammlung/Formeln/Versatz – Moment der Querkraftanteile um den Schwerpunkt.md",
       "art": "formel",
@@ -5723,7 +5760,8 @@
       "art": "formel",
       "zeichen": [],
       "themen": [
-        "Steifigkeitsmethode"
+        "Steifigkeitsmethode",
+        "Balkensystem analytisch"
       ]
     },
     {
@@ -6411,7 +6449,8 @@
       "stichworte": [
         "Unlesbar",
         "bruch",
-        "bruchtext"
+        "bruchtext",
+        "gekuerzt"
       ]
     },
     {
@@ -6427,6 +6466,8 @@
         "koeffizient",
         "geteilt",
         "wurzel",
+        "wurzel_kurz",
+        "_wurzel",
         "vorzeichen",
         "_vorzeichen_genaehert",
         "_teile",
@@ -6470,9 +6511,18 @@
         "verlauf",
         "vielfaches",
         "laenge",
+        "kommazahl",
+        "extremwert",
+        "gleichung",
+        "stelle",
         "polynom",
         "_zusammengesetzt",
-        "bezuege"
+        "bezuege",
+        "_lastbezug",
+        "bezuege_im_system",
+        "verhaeltnisse",
+        "_im_system",
+        "_zeichen_der_last"
       ]
     },
     {
@@ -6486,6 +6536,7 @@
         "Extremwert",
         "Extremwert.genau",
         "Extremwert.wert",
+        "Extremwert.heisst",
         "Extreme",
         "extreme",
         "extreme_des_falls",
@@ -6507,7 +6558,6 @@
       "kurz": "wie das Balkensystem analytisch seine Rechnung aufschreibt.",
       "stichworte": [
         "schreiben",
-        "_zeichen_der_last",
         "_steifigkeit",
         "_halt",
         "_Fall",
@@ -6521,8 +6571,7 @@
         "_Fall.verlaeufe",
         "_Fall.extremwerte",
         "_Fall.wert",
-        "_Fall.gleichgewicht",
-        "_kommazahl"
+        "_Fall.gleichgewicht"
       ]
     },
     {
@@ -6607,6 +6656,7 @@
         "knotenlasten",
         "Intervall",
         "bei",
+        "faser",
         "intervall"
       ]
     },
@@ -12563,6 +12613,7 @@
         "Baukasten.analyse",
         "Baukasten.balkensystem",
         "Baukasten.balkensystem3d",
+        "Baukasten.balkensystem_analytisch",
         "Baukasten.decke",
         "Baukasten.fachwerkmodell",
         "Baukasten.wand",
@@ -12601,6 +12652,7 @@
         "_erstes",
         "_alles_einmal",
         "_beweglich",
+        "_analytisch",
         "_raumrahmen"
       ]
     },
@@ -12637,7 +12689,8 @@
         "_durchlauftraeger",
         "_rahmen_im_raum",
         "_stuetzenkopf",
-        "_turm"
+        "_turm",
+        "_lehrbuch"
       ]
     },
     {
@@ -12756,6 +12809,7 @@
         "Uebergang.wohin",
         "ohne_nummer",
         "lager_die_sich_bewegen",
+        "balkensysteme_analytisch",
         "angegebene_datenfassung",
         "datenfassung_von",
         "hochbringen"
@@ -13005,6 +13059,7 @@
       "stichworte": [
         "lesen",
         "_wert_lesen",
+        "_gekuerzt",
         "_zahl_lesen",
         "felder_pruefen",
         "_nicht_moeglich",
@@ -15318,6 +15373,36 @@
       "stichworte": []
     },
     {
+      "name": "opencivil.web.analytischdaten",
+      "pfad": "Python/opencivil.web.analytischdaten.md",
+      "art": "modul",
+      "kurz": "was die Oberflaeche von einem Balkensystem analytisch zeigt.",
+      "stichworte": [
+        "_Schrift",
+        "_Schrift.text",
+        "_Schrift.latex",
+        "_Schrift.zahl",
+        "_Schrift.extremzahl",
+        "uebersicht",
+        "_form",
+        "_veraenderliche",
+        "_fall",
+        "_extreme",
+        "faelle",
+        "verlauf",
+        "_quer",
+        "_proben",
+        "_als_zahlen",
+        "_marken",
+        "_verschiebungsmarke",
+        "_knoten",
+        "_lager",
+        "linien",
+        "katalog",
+        "_ergebnisse"
+      ]
+    },
+    {
       "name": "opencivil.web.anfrage",
       "pfad": "Python/opencivil.web.anfrage.md",
       "art": "modul",
@@ -15520,6 +15605,7 @@
         "dateiname",
         "bewehrung_suchen",
         "eintrag_pruefen",
+        "genaue_zahl",
         "_eintragsklasse",
         "_neue_fallnamen",
         "_falsch",
@@ -15760,9 +15846,11 @@
       "kurz": "was die Oberflaeche an einem Balkensystem waehlen laesst.",
       "stichworte": [
         "_zeichen",
+        "Lastnamen",
         "_lastangaben",
         "_knotenlastangaben",
         "_bezug",
+        "netzkatalog",
         "katalog"
       ]
     },
@@ -15815,6 +15903,7 @@
         "Zeichnung",
         "_leer",
         "_balkensystem",
+        "_analytisch",
         "_balkensystem_leer",
         "_platte",
         "_analyse",

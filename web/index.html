@@ -12,25 +12,27 @@
   <script defer src="vendor/katex/katex.min.js"></script>
   <!-- Versionsmarken: geschrieben von «python3 -m opencivil.web.bruecke», nicht von Hand ändern -->
   <link rel="stylesheet" href="./css/10-grundlage.css?v=264c88e89426">
-  <link rel="stylesheet" href="./css/15-bausteine.css?v=4aeb8900f888">
+  <link rel="stylesheet" href="./css/15-bausteine.css?v=415aa24737cc">
   <link rel="stylesheet" href="./css/20-seite.css?v=4907bbd03bf5">
   <link rel="stylesheet" href="./css/30-eingaben.css?v=7f32de0b1226">
   <link rel="stylesheet" href="./css/40-bericht.css?v=156db03ac996">
-  <link rel="stylesheet" href="./css/60-zeichenfenster.css?v=db90813cf4c3">
+  <link rel="stylesheet" href="./css/60-zeichenfenster.css?v=46ced8ce8fcb">
   <link rel="stylesheet" href="./css/70-notizbuch.css?v=3522d0ea3707">
-  <link rel="stylesheet" href="./css/80-skizzen.css?v=fb7088496725">
+  <link rel="stylesheet" href="./css/80-skizzen.css?v=72f67c112f04">
   <link rel="stylesheet" href="./css/90-python.css?v=bec24d055c16">
   <script type="importmap">
   {
     "imports": {
       "./js/ablage.js": "./js/ablage.js?v=810a9a5c3a67",
-      "./js/achsen.js": "./js/achsen.js?v=d4c7e3f51cd9",
+      "./js/achsen.js": "./js/achsen.js?v=d285a714a777",
       "./js/aktualisierung.js": "./js/aktualisierung.js?v=69eeef2cedfc",
-      "./js/api.js": "./js/api.js?v=4844f700211c",
-      "./js/app.js": "./js/app.js?v=8bcb76a1721c",
-      "./js/apps.js": "./js/apps.js?v=f7cba3451023",
-      "./js/arten.js": "./js/arten.js?v=3255b6a6a5dc",
-      "./js/balkensystem.js": "./js/balkensystem.js?v=77d1af6efc0e",
+      "./js/an_diagramme.js": "./js/an_diagramme.js?v=f81a78c26daf",
+      "./js/analytisch.js": "./js/analytisch.js?v=cabc2024eb45",
+      "./js/api.js": "./js/api.js?v=b72861ad6954",
+      "./js/app.js": "./js/app.js?v=b392b5083744",
+      "./js/apps.js": "./js/apps.js?v=b8da92218794",
+      "./js/arten.js": "./js/arten.js?v=1eca133fef09",
+      "./js/balkensystem.js": "./js/balkensystem.js?v=f41be7c654f4",
       "./js/baum.js": "./js/baum.js?v=961262997a9f",
       "./js/bausteine.js": "./js/bausteine.js?v=02fec0835010",
       "./js/beispiele.js": "./js/beispiele.js?v=9bbf9e0ace6c",
@@ -40,20 +42,21 @@
       "./js/bo_hang.js": "./js/bo_hang.js?v=3e68d3a382ec",
       "./js/bo_zeichnung.js": "./js/bo_zeichnung.js?v=64a53020a807",
       "./js/boeschung.js": "./js/boeschung.js?v=498103642bc3",
-      "./js/bs_diagramme.js": "./js/bs_diagramme.js?v=9c2677dfe617",
-      "./js/bs_eigenschaften.js": "./js/bs_eigenschaften.js?v=6796fc366a21",
+      "./js/bs_diagramme.js": "./js/bs_diagramme.js?v=ed2b10bb44d9",
+      "./js/bs_eigenschaften.js": "./js/bs_eigenschaften.js?v=25a479ab26e3",
       "./js/bs_symbole.js": "./js/bs_symbole.js?v=dd8d358d2110",
-      "./js/bs_teile.js": "./js/bs_teile.js?v=01bf7f1cfce3",
-      "./js/bs_texte.js": "./js/bs_texte.js?v=5fb62652c4a3",
-      "./js/bs_zeichnung.js": "./js/bs_zeichnung.js?v=615c3f856f2a",
+      "./js/bs_teile.js": "./js/bs_teile.js?v=c69802a77e0a",
+      "./js/bs_texte.js": "./js/bs_texte.js?v=89e321ca73ba",
+      "./js/bs_zahlen.js": "./js/bs_zahlen.js?v=3b8a380990d2",
+      "./js/bs_zeichnung.js": "./js/bs_zeichnung.js?v=eaf5f37d413f",
       "./js/cad_ansicht.js": "./js/cad_ansicht.js?v=7c6243e96b9e",
-      "./js/cad_app.js": "./js/cad_app.js?v=00298b350c3f",
+      "./js/cad_app.js": "./js/cad_app.js?v=076db8865e1e",
       "./js/cad_auswahl.js": "./js/cad_auswahl.js?v=7989bb862654",
       "./js/cad_befehle.js": "./js/cad_befehle.js?v=8f597510a093",
-      "./js/cad_eingabe.js": "./js/cad_eingabe.js?v=c13a0b719ec4",
-      "./js/cad_fenster.js": "./js/cad_fenster.js?v=f155b245d1f9",
-      "./js/cad_modell.js": "./js/cad_modell.js?v=2f87b3153ad9",
-      "./js/cad_palette.js": "./js/cad_palette.js?v=6a05b3e63ea3",
+      "./js/cad_eingabe.js": "./js/cad_eingabe.js?v=bff1a28d6b04",
+      "./js/cad_fenster.js": "./js/cad_fenster.js?v=fac3735b9b60",
+      "./js/cad_modell.js": "./js/cad_modell.js?v=ac4ec70565e2",
+      "./js/cad_palette.js": "./js/cad_palette.js?v=053e0667f39e",
       "./js/cad_raum.js": "./js/cad_raum.js?v=62df51b30a6a",
       "./js/cad_verlauf.js": "./js/cad_verlauf.js?v=7603b772b8be",
       "./js/darstellung.js": "./js/darstellung.js?v=23b2a92f2ce4",
@@ -64,7 +67,7 @@
       "./js/dk_grundriss.js": "./js/dk_grundriss.js?v=3906d7405b8a",
       "./js/dk_schnitt.js": "./js/dk_schnitt.js?v=c525dbb2fcfa",
       "./js/dk_zeichnung.js": "./js/dk_zeichnung.js?v=f3d041c9cceb",
-      "./js/dom.js": "./js/dom.js?v=345cc266bd76",
+      "./js/dom.js": "./js/dom.js?v=1082bad0dc7e",
       "./js/ds_ansicht.js": "./js/ds_ansicht.js?v=72c5a77eab26",
       "./js/ds_grundriss.js": "./js/ds_grundriss.js?v=5bf61ff45899",
       "./js/ds_zeichnung.js": "./js/ds_zeichnung.js?v=4013e1799772",
@@ -138,7 +141,7 @@
       "./js/querschnittsanalyse.js": "./js/querschnittsanalyse.js?v=b419d66619da",
       "./js/setzung.js": "./js/setzung.js?v=dffeec9426f2",
       "./js/sinnbilder.js": "./js/sinnbilder.js?v=2349d3f8a91a",
-      "./js/sinnbilder_balkensystem.js": "./js/sinnbilder_balkensystem.js?v=a1de365bef98",
+      "./js/sinnbilder_balkensystem.js": "./js/sinnbilder_balkensystem.js?v=5dd5e79f5dd3",
       "./js/sinnbilder_boeschung.js": "./js/sinnbilder_boeschung.js?v=e375c2d6f083",
       "./js/sinnbilder_decke.js": "./js/sinnbilder_decke.js?v=6a92cfbfa94f",
       "./js/sinnbilder_durchstanzen.js": "./js/sinnbilder_durchstanzen.js?v=5a9278407d2a",
@@ -157,11 +160,11 @@
       "./js/variablen.js": "./js/variablen.js?v=7af545f1ee32",
       "./js/zeichnen.js": "./js/zeichnen.js?v=82915fe1c068",
       "./js/zustand.js": "./js/zustand.js?v=61901577cbd7",
-      "./kern/notizbuch.json": "./kern/notizbuch.json?v=67cdde990464",
-      "./kern/quellen.json": "./kern/quellen.json?v=1429fcefae3b",
-      "./sprachen/en.json": "./sprachen/en.json?v=40692b411269",
-      "./sprachen/fr.json": "./sprachen/fr.json?v=fcc4e3d0afaf",
-      "./sprachen/it.json": "./sprachen/it.json?v=810f110afee0"
+      "./kern/notizbuch.json": "./kern/notizbuch.json?v=8063bf697c39",
+      "./kern/quellen.json": "./kern/quellen.json?v=8de6098276bd",
+      "./sprachen/en.json": "./sprachen/en.json?v=c6661bf16a60",
+      "./sprachen/fr.json": "./sprachen/fr.json?v=3db5fc2e8939",
+      "./sprachen/it.json": "./sprachen/it.json?v=2458b4df75b8"
     }
   }
   </script>
@@ -246,7 +249,7 @@
      in «Über» und die Einstellungen und zeigt nach einer Freigabe einmal,
      was neu ist. -->
 <!-- Fassung: geschrieben von «python3 -m opencivil.web.bruecke», nicht von Hand ändern -->
-<template id="fassung" data-fassung="1.2" data-datenfassung="2">
+<template id="fassung" data-fassung="1.2" data-datenfassung="3">
   <a href="https://github.com/graphoflife/OpenCivilToolkitSIA/releases" target="_blank" rel="noopener noreferrer">alle Fassungen</a>
   <ul lang="de">
     <li>Das Werkzeug spricht jetzt auch Englisch, Französisch und Italienisch: die Oberfläche, die Meldungen, die Herleitung jeder Rechnung und der Bericht. Die Sprache wählt man unter «Einstellungen»; beim ersten Besuch gilt die des Browsers.</li>

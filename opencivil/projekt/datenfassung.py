@@ -123,10 +123,22 @@ def lager_die_sich_bewegen(roh: Any) -> Tuple[Any, List[str]]:
     return roh, []
 
 
+def balkensysteme_analytisch(roh: Any) -> Tuple[Any, List[str]]:
+    """
+    Der Uebergang 2 → 3 (2026-12-17): ein Projekt hat eine neue Liste, die
+    Balkensysteme analytisch
+    (:class:`~opencivil.projekt.balkensystem_analytisch.BalkensystemAnalytischEintrag`).
+    Einer alten Datei fehlt sie, und sie ist dann leer; was es gab, bleibt,
+    wie es ist.
+    """
+    return roh, []
+
+
 #: Die Uebergaenge, der erste von Datenfassung 0 nach 1.
 UEBERGAENGE: Tuple[Uebergang, ...] = (
     Uebergang(ohne_nummer),
     Uebergang(lager_die_sich_bewegen),
+    Uebergang(balkensysteme_analytisch),
 )
 
 #: Die Datenfassung von heute -- so viele Uebergaenge gibt es.

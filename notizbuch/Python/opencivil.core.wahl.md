@@ -1,5 +1,5 @@
 ---
-erzeugt: bf428bcda49a
+erzeugt: 4e4dae39fd04
 art: modul
 tags: [modul]
 ---
@@ -115,6 +115,7 @@ einmal.
 - [[opencivil.stahlprofile.bleche]]
 - [[opencivil.verbund.blechdecke]]
 - [[opencivil.verbund.duebel]]
+- [[opencivil.web.analytischdaten]]
 - [[opencivil.web.anfrage]]
 - [[opencivil.web.boeschungsdaten]]
 - [[opencivil.web.durchstanzdaten]]

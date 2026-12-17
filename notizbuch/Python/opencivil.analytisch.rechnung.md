@@ -1,5 +1,5 @@
 ---
-erzeugt: 41fb5824d505
+erzeugt: 36fd9b7e7678
 art: modul
 tags: [modul]
 ---
@@ -409,3 +409,4 @@ nach Gauss-Jordan: die erste Spalte ohne Pivot ist frei.
 - [[opencivil.analytisch.darstellung]]
 - [[opencivil.analytisch.herleitung]]
 - [[opencivil.analytisch.werk]]
+- [[opencivil.web.analytischdaten]]

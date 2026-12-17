@@ -169,7 +169,7 @@ function neu(adapter) {
   const a = {
     adapter,
     einstellung,
-    modell: cadModell({ ...adapter, verbunden: einstellung.verbunden }),
+    modell: cadModell({ ...adapter, verbunden: einstellung.verbunden, koordinaten: einstellung.koordinaten }),
     listen: ['knoten', ...adapter.arten.map((x) => x.liste)],
     v: ansichtNeu(einstellung.massstab),
     raster: einstellung.raster.vorgabe,

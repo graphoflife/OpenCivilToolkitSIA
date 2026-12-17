@@ -3,3 +3,6 @@
 
 == 2/beispiele.json (Datenfassung 2)
 - (nichts angepasst)
+
+== 3/beispiele.json (Datenfassung 3)
+- (nichts angepasst)

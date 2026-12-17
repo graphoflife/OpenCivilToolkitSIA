@@ -1,5 +1,5 @@
 {
-  "datenfassung": 2,
+  "datenfassung": 3,
   "projekte": [
     {
       "name": "OCT Projekt",
@@ -1569,6 +1569,7 @@
           "beschreibung": ""
         }
       ],
+      "balkensysteme_analytisch": [],
       "decken": [
         {
           "vergeben": {
@@ -8833,6 +8834,7 @@
           "beschreibung": ""
         }
       ],
+      "balkensysteme_analytisch": [],
       "decken": [
         {
           "vergeben": {
@@ -14545,6 +14547,7 @@
           "beschreibung": ""
         }
       ],
+      "balkensysteme_analytisch": [],
       "decken": [],
       "durchstanzstellen": [
         {

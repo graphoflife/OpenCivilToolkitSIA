@@ -1536,4 +1536,60 @@ SAETZE: Dict[str, str] = {
     "Zahl": "Nombre",
     "{linie.kennung} lässt sich nur zwischen Anfang und Ende teilen.":
         "{linie.kennung} ne peut être divisée qu’entre son début et sa fin.",
+    "Balken mit q und F": "[Balken:Sg] avec q et F",
+    "Balkensysteme analytisch": "[Balkensystem:Pl] analytiques",
+    "Dreieckslast": "[Last:Sg] triangulaire",
+    (
+        "Ein Balken auf zwei Lagern unter einer Last, die von 0 auf q steigt: das grösste Moment "
+        "√3·qL²/27 bei x = √3·L/3. Die grösste Durchbiegung steht nur genähert da, bei x ≈ 0.519·L"
+        " – ihre Stelle löst eine Gleichung vierten Grades."):
+        (
+            "[Balken:Un] sur deux [Auflager:pl] sous [Last:un] qui croît de 0 à q : le plus grand "
+            "[Moment:sg] √3·qL²/27 en x = √3·L/3. La plus grande [Durchbiegung:sg] n’est donnée "
+            "qu’approximativement, en x ≈ 0.519·L – sa position résout une équation du quatrième "
+            "degré."),
+    (
+        "Ein Balken der Länge L auf zwei Lagern unter der Gleichlast q: in der Mitte das Moment "
+        "qL²/8 und die Verschiebung u_z = −5qL⁴/(384EI), an den Lagern je qL/2."):
+        (
+            "[Balken:Un] de longueur L sur deux [Auflager:pl] sous [Last:le] uniforme q : au "
+            "milieu [Moment:le] qL²/8 et [Verschiebung:le] u_z = −5qL⁴/(384EI), [Auflager:aux] "
+            "qL/2 chacun."),
+    (
+        "Ein Balken unter q und einer Einzellast F, allgemein gerechnet: wo das grösste Moment "
+        "liegt, hängt davon ab, wie F zu qL steht, und steht darum nicht da. Unter «Vereinfachen» "
+        "lässt sich F = qL festlegen."):
+        (
+            "[Balken:Un] sous q et [Einzellast:un] F, calculée en termes généraux : l’endroit du "
+            "plus grand [Moment:sg] dépend de la relation entre F et qL, et n’est donc pas "
+            "indiqué. Sous « Simplifier », on peut fixer F = qL."),
+    (
+        "Ein Rahmen mit dehnstarrem Riegel, einer doppelt so steifen Stütze mit Gelenk, einer "
+        "Wegfeder und einer Drehfeder; Gleich-, Dreiecks- und Einzellast, ein Moment, ein Lager, "
+        "das sich senkt, und eine Kombination – vereinfacht in EI und q."):
+        (
+            "[Rahmen:Un] avec une traverse axialement rigide, [Stütze:un] deux fois plus rigide "
+            "avec [Gelenk:un], un ressort de [Verschiebung:sg] et un ressort de [Verdrehung:sg] ; "
+            "[Last:les] uniforme, triangulaire et ponctuelle, [Moment:un], [Auflager:un] qui "
+            "s’abaisse, et une combinaison – simplifié en EI et q."),
+    "Einfacher Balken": "[Balken:Sg] simple",
+    "Rahmen in Zeichen": "[Rahmen:Sg] en symboles",
+    "Rahmen mit starrem Riegel": "[Rahmen:Sg] à traverse rigide",
+    (
+        "Zwei Felder der Länge L unter q: über der mittleren Stütze das Moment −qL²/8, in jedem "
+        "Feld 9qL²/128, 3L/8 vom äusseren Lager; die Lagerkräfte 3qL/8, 5qL/4 und 3qL/8."):
+        (
+            "Deux [Feld:pl] de longueur L sous q : sur [Auflager:le] central [Moment:le] −qL²/8, "
+            "dans chaque [Feld:sg] 9qL²/128, à 3L/8 de [Auflager:le] extérieur ; "
+            "[Auflagerkraft:les] 3qL/8, 5qL/4 et 3qL/8."),
+    (
+        "Zwei eingespannte Stützen der Höhe L, die sich nicht dehnen, und ein Riegel, der sich "
+        "weder biegt noch dehnt (EI und EA ∞). Eine Kraft F waagrecht am Kopf: jede Stütze nimmt "
+        "F/2, oben und unten mit dem Moment FL/4, und der Riegel verschiebt sich um FL³/(24EI)."):
+        (
+            "Deux [Stütze:pl] encastrées de hauteur L, qui ne s’allongent pas, et une traverse qui"
+            " ne fléchit ni ne s’allonge (EI et EA ∞). Une force F horizontale en tête : chaque "
+            "[Stütze:sg] reprend F/2, en haut et en bas avec [Moment:le] FL/4, et la traverse se "
+            "déplace de FL³/(24EI)."),
+    "Zweifeldträger": "[Balken:Sg] à deux [Feld:pl]",
 }

@@ -1,5 +1,5 @@
 ---
-erzeugt: e3504abff6de
+erzeugt: dd8ac08aecbd
 art: modul
 tags: [modul]
 ---
@@ -31,6 +31,10 @@ mit [[opencivil.algebra.zahl#geteilt|geteilt]] – `1 / 2` gaebe eine Kommazahl.
 ## UNTER DER WURZEL
 
 steht eine quadratfreie ganze Zahl: √12 ist 2·√3, und √6·√10 = 2·√15.
+Sie zu finden heisst, die Zahl in Primfaktoren zu zerlegen; bei einer
+grossen dauert das Minuten. [[opencivil.algebra.zahl#wurzel_kurz|wurzel_kurz]] sucht darum nur bis
+[[opencivil.algebra.zahl#Konstanten|KURZ]] und gibt sonst auf: eine Wurzel mit neunstelligem Radikanden
+liest ohnehin niemand.
 
 
 ## GANZE ZAHLEN UEBER EINEM NENNER
@@ -120,6 +124,24 @@ def wurzel(x) -> Koeffizient
 
 `√x` eines Bruchs `x ≥ 0` – ein Bruch, wo sie aufgeht: √(9/4) = 3/2, √(1/2) = √2/2.
 
+### wurzel_kurz
+
+```python
+def wurzel_kurz(x) -> Optional[Koeffizient]
+```
+
+`√x` wie [[opencivil.algebra.zahl#wurzel|wurzel]], aber nur, wo sie kurz ist: der Radikand nach
+dem Kuerzen hoechstens [[opencivil.algebra.zahl#Konstanten|KURZ]] – sonst None. Gesucht wird nur bis
+dorthin; √(3·10007²) ist 10007·√3 und kurz.
+
+### _wurzel
+
+```python
+def _wurzel(x, bis: Optional[int]) -> Optional[Koeffizient]
+```
+
+`√x` mit einem Radikanden hoechstens `bis` – ohne `bis` jede; sonst None.
+
 ### vorzeichen
 
 ```python
@@ -171,16 +193,21 @@ was von n bleibt, hat mit keinem einen gemeinsam.
 
 ```python
 @lru_cache(maxsize=None)
-def _quadratfrei(n: int) -> Tuple[int, int]
+def _quadratfrei(n: int, bis: Optional[int]=None) -> Optional[Tuple[int, int]]
 ```
 
 `n = s²·m` mit `m` quadratfrei, fuer `n ≥ 1`: `(s, m)`. Geteilt
 wird durch jede Zahl p mit p³ hoechstens dem Rest – was danach bleibt,
 hat hoechstens zwei Primfaktoren und ist ein Quadrat oder quadratfrei.
 
+Mit `bis` nur durch p ≤ bis, und `m` hoechstens `bis`, sonst None.
+Bleibt beim Abbruch ein Rest, der kein Quadrat ist, hat er einen
+Primfaktor ueber `bis` in ungerader Potenz, und der steckt in m.
+
 
 ## Konstanten
 
+- `KURZ = 10000` – Der groesste Radikand einer kurzen Wurzel ([[opencivil.algebra.zahl#wurzel_kurz|wurzel_kurz]]): √9973 liest man noch, √144072009 nicht mehr.
 - `Glied = Tuple[int, Fraction]` – Ein Glied einer [[opencivil.algebra.zahl#Zahl|Zahl]]: die quadratfreie Zahl unter der Wurzel und der Bruch davor.
 - `Teile = Tuple[Tuple[int, int], ...]` – Die Teile einer [[opencivil.algebra.zahl#Zahl|Zahl]]: je quadratfreie Zahl unter der Wurzel die ganze Zahl davor.
 - `Koeffizient = Union[int, Fraction, Zahl]` – Ein Koeffizient eines Polynoms: eine ganze Zahl, ein Bruch oder eine [[opencivil.algebra.zahl#Zahl|Zahl]] mit Wurzel.

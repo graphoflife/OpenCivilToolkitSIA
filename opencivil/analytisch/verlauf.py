@@ -28,14 +28,14 @@ Zug, ``M > 0`` zieht an der gestrichelten Faser, ``w`` zeigt zu ihr hin,
 from __future__ import annotations
 
 from dataclasses import dataclass
-from typing import Any, List, Sequence
+from typing import Any, List, Sequence, Tuple
 
 from opencivil.algebra import NULLQ, Quotient, als_quotient
 from opencivil.core.sprache import T
 from opencivil.stabwerk import stab as st
 from opencivil.stabwerk.verlauf import EbenesIntervall
 
-__all__ = ["GenauesPolynom", "Intervall", "bei", "intervall", "knotenlasten"]
+__all__ = ["GenauesPolynom", "Intervall", "bei", "faser", "intervall", "knotenlasten"]
 
 
 class GenauesPolynom:
@@ -217,10 +217,22 @@ def bei(intervalle: Sequence[Intervall], x: Any, links: bool = False) -> Interva
     return kandidaten[0] if links else kandidaten[-1]
 
 
+def faser(c: Any, s: Any) -> Tuple[Any, Any]:
+    """
+    Wohin ``w`` zeigt, an einem Stab mit der Richtung ``(c, s)`` im System:
+    zur gestrichelten Faser, rechts vom Stab, ``(s, −c)`` -- an einem Stab,
+    der nach rechts laeuft, nach unten. Die Zeichnung legt die Faser dorthin
+    (:func:`opencivil.web.analytischdaten.stabachsen`).
+    """
+    return s, -c
+
+
 def intervall(i: EbenesIntervall, c: Any, s: Any) -> Intervall:
     """
     Ein Intervall der Regeln mit Zahlen (``v`` nach links, y des Stabs) als
     eines dieser App -- fuer einen Stab mit der Richtung ``(c, s)`` im System.
     """
-    return Intervall(i.x0, i.x1, N=i.N, V=i.V, M=i.M, u=i.u, w=-i.v, phi=i.theta,
-                     ux=i.u * c - i.v * s, uz=i.u * s + i.v * c)
+    w = -i.v
+    fx, fz = faser(c, s)
+    return Intervall(i.x0, i.x1, N=i.N, V=i.V, M=i.M, u=i.u, w=w, phi=i.theta,
+                     ux=i.u * c + w * fx, uz=i.u * s + w * fz)

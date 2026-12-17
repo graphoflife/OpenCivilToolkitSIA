@@ -20,6 +20,7 @@ import copy
 import math
 from functools import lru_cache
 
+from opencivil.core.sprache import T
 from opencivil.decke.feld import BILDGROESSEN as STREIFENGROESSEN
 from opencivil.decke.schnitt import BALKENGROESSEN
 from opencivil.fachwerkmodell.verfahren import Verfahren
@@ -323,6 +324,7 @@ def pruefprojekt() -> Projekt:
     _alles_einmal(p, decke, p.querschnittsanalysen[0])
     _beweglich(p)
     _raumrahmen(p, decke, p.querschnittsanalysen[0])
+    _analytisch(p)
     _decken(p)
     _durchstanzstellen(p)
     _fachwerkmodell(p)
@@ -724,6 +726,46 @@ def _beweglich(p: Projekt) -> None:
     s.lager_an((0, 0), "verschieblich")
     s.lager_an((5, 0), "verschieblich")
     s.stablast(s.lastfall("Last"), traeger, wert=10.0)
+
+
+def _analytisch(p: Projekt) -> None:
+    """
+    Zwei Balkensysteme analytisch. Ein Rahmen, der vieles einmal braucht --
+    ein dehnstarrer Riegel, eine doppelt so steife Stütze mit Gelenk, ein
+    Federlager und eine Drehfeder, eine Gleich-, eine Dreieckslast, eine
+    Einzellast, ein Moment, ein Lager, das sich senkt, und eine
+    Kombination --, vereinfacht in EI und q. Dazu ein einfacher Balken mit
+    q und F, allgemein: dort haengt die Stelle des groessten Moments davon
+    ab, wie F zu qL steht, und steht nicht da.
+    """
+    s = p.balkensystem_analytisch(T("Rahmen in Zeichen"), steifigkeit_in="EI", lasten_in="q")
+    links = s.linie((0, 0), (0, 1))
+    riegel = s.linie((0, 1), (2, 1), ea="∞")
+    s.linie((2, 1), (2, 0), ei=2, gelenk_anfang=True)
+    s.lager_an((0, 0), "eingespannt", phi="feder", k_phi=3)
+    s.lager_an((2, 0), "gelenkig", x="feder", k_x="1/2")
+    # Die Lastfaelle heissen nach ihren Zeichen: ein deutscher Name hoebe
+    # die Sperrklinke der Sprachen (wie «u_s» im Balkensystem).
+    g = s.lastfall("q")
+    w = s.lastfall("q, F, M")
+    setzung = s.lastfall("u_s")
+    s.stablast(g, riegel)
+    s.stablast(w, links, wert=0, wert_b=1, richtung="waagrecht")
+    s.stablast(w, riegel, art="einzellast", wert=2, stelle="1/3")
+    s.knotenlast(w, (2, 1), "1/2", art="moment")
+    s.knotenlast(setzung, (2, 0), art="verschiebung")
+    tragsicherheit = s.kombination("GZT", (g, 1.35), (w, 1.5))
+    for fall, groesse in ((g, "M"), (w, "uz"), (setzung, "M"), (tragsicherheit, "verschiebung")):
+        s.diagramm(fall, groesse)
+
+    b = p.balkensystem_analytisch(T("Balken mit q und F"))
+    balken = b.linie((0, 0), (1, 0))
+    b.lager_an((0, 0), "gelenkig")
+    b.lager_an((1, 0), "verschieblich")
+    lf = b.lastfall("q und F")
+    b.stablast(lf, balken)
+    b.stablast(lf, balken, art="einzellast", stelle="1/4")
+    b.diagramm(lf, "M")
 
 
 def _raumrahmen(p: Projekt, decke: QuerschnittEintrag,

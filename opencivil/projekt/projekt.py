@@ -31,6 +31,7 @@ from opencivil.projekt.baukasten import Baukasten
 from opencivil.projekt.eintraege import Beschreibung, MaterialEintrag
 from opencivil.projekt.balkensystem import BalkensystemEintrag
 from opencivil.projekt.balkensystem3d import Balkensystem3dEintrag
+from opencivil.projekt.balkensystem_analytisch import BalkensystemAnalytischEintrag
 from opencivil.projekt.erdbeben import ErdbebenEintrag
 from opencivil.projekt.grundbruch import GrundbruchEintrag
 from opencivil.projekt.pfahl import PfahlEintrag
@@ -95,6 +96,9 @@ class Projekt(Baukasten, Beschreibung):
 
     balkensysteme3d: List[Balkensystem3dEintrag] = field(default_factory=list)
     """Rahmen im Raum: wie die ebenen, mit x, y und z und Torsion."""
+
+    balkensysteme_analytisch: List[BalkensystemAnalytischEintrag] = field(default_factory=list)
+    """Ebene Rahmen in Zeichen -- Vielfache von L, EI, EA, q, F und M --, mit Formeln als Ergebnis."""
 
     decken: List[DeckeEintrag] = field(default_factory=list)
     """Stahlbetondecken nach der Streifenmethode: Platten, Lager, Stützen, Träger."""

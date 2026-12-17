@@ -1,5 +1,5 @@
 ---
-erzeugt: fdd66f44e89a
+erzeugt: b692f3740bb4
 art: modul
 tags: [modul]
 ---
@@ -79,3 +79,7 @@ rechnet.
 - [[opencivil.projekt.balkensystem_analytisch]]
 - [[opencivil.stabwerk.modell]]
 - [[opencivil.stabwerk.system]]
+
+## Gebraucht von
+
+- [[opencivil.projekt.aufbau]]

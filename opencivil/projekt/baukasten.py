@@ -33,6 +33,7 @@ from opencivil.material.fluessigkeit import ERSTE_FLUESSIGKEIT
 from opencivil.material.mauerwerk import ERSTES_MAUERWERK
 from opencivil.projekt.balkensystem import BalkensystemEintrag
 from opencivil.projekt.balkensystem3d import Balkensystem3dEintrag
+from opencivil.projekt.balkensystem_analytisch import BalkensystemAnalytischEintrag
 from opencivil.projekt.boeschung import BoeschungEintrag
 from opencivil.projekt.decke import DeckeEintrag
 from opencivil.projekt.durchstanzen import DurchstanzEintrag
@@ -291,6 +292,15 @@ class Baukasten:
         ebene (:meth:`balkensystem`), mit Punkten ``(x, y, z)`` in m.
         """
         return self._anlegen("balkensysteme3d", name, felder)
+
+    def balkensystem_analytisch(self, name: str, **felder: Any) -> BalkensystemAnalytischEintrag:
+        """
+        Ein leeres Balkensystem analytisch, ein ebener Rahmen in Zeichen --
+        gezeichnet wie das Balkensystem (:meth:`balkensystem`), mit Punkten
+        in Vielfachen von L und Werten als Vielfache von EI, EA, q, F und M:
+        ``1``, ``"1/3"``, ``Fraction(1, 3)``.
+        """
+        return self._anlegen("balkensysteme_analytisch", name, felder)
 
     def decke(self, name: str, **felder: Any) -> DeckeEintrag:
         """

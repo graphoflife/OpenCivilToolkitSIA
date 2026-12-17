@@ -153,6 +153,63 @@ export function eingabenPruefen(wie) {
 }
 
 /**
+ * Wie ein Bruchfeld seinen Text liest, bevor es ihn übernimmt: der Kern
+ * kürzt ihn -- «0.25» wird «1/4» -- oder sagt, warum er keine Zahl ist
+ * (Anfrage `genaue_zahl`). `{text}` oder `{grund}`. Die App setzt es beim
+ * Start (`bruecheLesen`); ohne App, etwa im Test, nimmt das Feld den Text,
+ * wie er dasteht.
+ */
+let bruchLesen = async (text) => ({ text });
+
+/** Wie die Bruchfelder ihren Text lesen -- einmal beim Start der App (`bruchLesen`). */
+export function bruecheLesen(wie) {
+  bruchLesen = wie;
+}
+
+/**
+ * Ein Feld für eine genaue Zahl: «2», «1/3», «0.25», «1/3 + 1/4» -- mit
+ * `unendlich` auch «∞». Ein Textfeld ohne Pfeile: einen Bruch rückt man
+ * nicht in Schritten. Was es nimmt, liest erst der Kern (`bruchLesen`) und
+ * prüft dann, wie jedes Feld, ob es ins Projekt passt (`uebernahme`); was
+ * er abweist, meldet es und stellt den alten Text zurück. Leer gilt `leer`,
+ * wo es eines gibt -- sonst bleibt der alte Text.
+ */
+export function bruchfeld({
+  wert, beiAenderung, titel, leer, platzhalter, unendlich = false, readonly,
+}) {
+  const zurueck = (grund) => {
+    melden(t('{grund} – nicht übernommen.', { grund }), true);
+    feld.value = wert ?? '';
+  };
+  const uebernehmen = async (neu) => {
+    const grund = await uebernahme(() => beiAenderung(neu));
+    if (grund) zurueck(grund);
+  };
+  const lesen = async (roh) => {
+    try {
+      const gelesen = await bruchLesen(roh, unendlich);
+      if (gelesen.grund) zurueck(gelesen.grund);
+      else await uebernehmen(gelesen.text);
+    } catch (fehler) {
+      zurueck(fehler.message);
+    }
+  };
+  const feld = el('input.bruchfeld', {
+    type: 'text', value: wert ?? '', title: titel, readOnly: !!readonly, placeholder: platzhalter,
+    spellcheck: false, autocomplete: 'off',
+    on: {
+      change: (e) => {
+        const roh = e.target.value.trim();
+        if (roh !== '') lesen(roh);
+        else if (leer !== undefined) uebernehmen(leer);
+        else e.target.value = wert ?? '';
+      },
+    },
+  });
+  return feld;
+}
+
+/**
  * Zahlenfeld mit einheitlichem Verhalten.
  *
  * Die Pfeile sind eigene Knöpfe statt des Browser-Drehfelds, weil das nur

@@ -1,5 +1,5 @@
 ---
-erzeugt: 9d1a055b69c8
+erzeugt: 6a1758d990b7
 art: modul
 tags: [modul]
 ---
@@ -14,6 +14,7 @@ Browser laedt, samt dem Notizbuch.
 
 ## Module
 
+- [[opencivil.web.analytischdaten]] – was die Oberflaeche von einem Balkensystem analytisch zeigt.
 - [[opencivil.web.anfrage]] – Was eine Anfrage an den Rechendienst nimmt.
 - [[opencivil.web.anzeige]] – Zahlen und Zeilen, wie die Oberflaeche sie zeigt.
 - [[opencivil.web.balkendaten]] – was die Oberflaeche von einem Balkensystem zeigt.

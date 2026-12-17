@@ -349,11 +349,17 @@ export function klickPunkt(a, bild, e) {
   return { p: f.p.map(rund), art: f.art, knoten: f.knoten };
 }
 
-/** Eine getippte Zahl -- leer heisst null, Komma gilt als Punkt. */
+/**
+ * Eine getippte Zahl -- leer heisst null, Komma gilt als Punkt, und ein
+ * Bruch «1/3» ist seine Zahl: in einem Fenster mit genauen Koordinaten
+ * schreibt sie das Modell wieder als Bruch (cad_modell.js).
+ */
 function zahl(text) {
   const getippt = String(text ?? '').trim().replace(',', '.');
   if (getippt === '' || getippt === '-') return null;
-  const w = Number(getippt);
+  const teile = getippt.split('/');
+  if (teile.length > 2) return NaN;
+  const w = teile.length === 2 ? Number(teile[0]) / Number(teile[1]) : Number(getippt);
   return Number.isFinite(w) ? w : NaN;
 }
 

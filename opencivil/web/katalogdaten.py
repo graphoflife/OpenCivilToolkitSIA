@@ -73,8 +73,8 @@ from opencivil.stahlprofile.tabelle import PROFILREIHEN
 from opencivil.verbund import blechdecke
 from opencivil.verbund.duebel import Verduebelung
 from opencivil.web import (
-    balkendaten, boeschungsdaten, deckendaten, diagrammdaten, durchstanzdaten, fachwerkdaten,
-    mauerwerkdaten, systemkatalog,
+    analytischdaten, balkendaten, boeschungsdaten, deckendaten, diagrammdaten, durchstanzdaten,
+    fachwerkdaten, mauerwerkdaten, systemkatalog,
 )
 from opencivil.web.anzeige import groessen_als_dict
 
@@ -394,6 +394,9 @@ def katalog(sprache: str = "de") -> dict:
         "balkensystem": systemkatalog.katalog(BalkensystemEintrag, Balkensystem, balkendaten.EBEN),
         "balkensystem3d": systemkatalog.katalog(Balkensystem3dEintrag, Balkensystem3d,
                                                 balkendaten.RAUM),
+        # Das Balkensystem analytisch: ohne Querschnitte und Materialien,
+        # jede Zahl ein Bruch.
+        "balkensystem_analytisch": analytischdaten.katalog(),
         # Die Fragen der Spannung-Dehnung-Analyse.
         "spannungsanalyse": {
             # Je Frage, welche Felder des Falls sie braucht und was ihre

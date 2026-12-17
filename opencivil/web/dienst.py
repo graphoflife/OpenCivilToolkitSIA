@@ -49,10 +49,11 @@ from dataclasses import dataclass, field
 from typing import Any, Dict, Iterator, List, Mapping, Optional, Sequence
 
 from opencivil import bewehrungssuche
+from opencivil.algebra.text import Unlesbar, gekuerzt
 from opencivil.bericht.latex_dokument import als_tex
 from opencivil.bericht.markdown import als_markdown
 from opencivil.core.rechenwerk import RechenwerkFehler
-from opencivil.core.sprache import T, auf, gueltig, meldung_von, satzanfang
+from opencivil.core.sprache import T, auf, gueltig, meldung_von, ohne_punkt, satzanfang
 from opencivil.projekt import FachwerkmodellEintrag, Mappe, Projekt, ProjektFehler
 from opencivil.projekt import beispielsammlung
 from opencivil.projekt.blechdecken import BlechdeckeEintrag
@@ -67,7 +68,7 @@ from opencivil.stahlprofile import lage as profillage
 from opencivil.web import (
     fachwerkdaten, katalogdaten, loesungsdaten, speicher, zeichendaten, zeichengeometrie,
 )
-from opencivil.web.anfrage import Anfrage, DienstFehler, Sprache
+from opencivil.web.anfrage import Anfrage, DienstFehler, GenaueZahl, Sprache
 from opencivil.web.umschlag import fehlerdaten, umschlag
 
 @dataclass(frozen=True)
@@ -457,6 +458,22 @@ def eintrag_pruefen(liste: str, alt: dict, neu: dict) -> Dict[str, Any]:
     return {"grund": next((g for g in neue if g not in alte), neue[-1])}
 
 
+@anfrage
+def genaue_zahl(text: str, unendlich: bool = False) -> Dict[str, Any]:
+    """
+    Eine getippte genaue Zahl, wie sie abgelegt wird
+    (:func:`~opencivil.algebra.text.gekuerzt`): ``{text}`` -- «0.25» kommt
+    als «1/4» zurueck --, oder ``{grund}``, warum sie keine ist. Das Feld
+    einer genauen Zahl fragt so, bevor es sie nimmt; ob sie in ihren Bereich
+    passt, fragt es danach wie jedes Feld (:func:`eintrag_pruefen`).
+    """
+    try:
+        return {"text": gekuerzt(text, unendlich=unendlich)}
+    except Unlesbar as fehler:
+        # Ohne Punkt, wie jeder Grund eines Felds: die Seite haengt «– nicht übernommen.» an.
+        return {"grund": satzanfang(ohne_punkt(fehler.grund))}
+
+
 def _eintragsklasse(liste: str) -> type:
     """Die Klasse der Eintraege in der Liste ``liste`` des Projekts -- sonst die Anfrage falsch."""
     art, klasse = art_von(typen_der_felder(Projekt).get(liste))
@@ -611,8 +628,8 @@ def _fachwerkmodell(projekt: Projekt, kennung: str) -> FachwerkmodellEintrag:
 
 @anfrage
 def balkensystem_bearbeiten(projekt: Projekt, kennung: str, aktion: str, linie: str = "",
-                            stelle: Optional[float] = None, anteil: Optional[float] = None,
-                            punkt: Optional[Sequence[float]] = None,
+                            stelle: Optional[float] = None, anteil: Optional[GenaueZahl] = None,
+                            punkt: Optional[Sequence[GenaueZahl]] = None,
                             linien: Sequence[str] = ()) -> Dict[str, Any]:
     """
     Teilt eine Linie oder kehrt Linien um -- im Kern, weil dabei Lastwerte

@@ -1,5 +1,5 @@
 ---
-erzeugt: c2829a479b86
+erzeugt: cea2f76fb709
 art: modul
 tags: [modul]
 ---
@@ -50,3 +50,4 @@ Nichts hier weiss von Staeben oder Lasten.
 - [[opencivil.analytisch.herleitung]]
 - [[opencivil.analytisch.rechnung]]
 - [[opencivil.analytisch.verlauf]]
+- [[opencivil.web.analytischdaten]]

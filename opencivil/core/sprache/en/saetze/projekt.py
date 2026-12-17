@@ -1512,4 +1512,59 @@ SAETZE: Dict[str, str] = {
     "Zahl": "Number",
     "{linie.kennung} lässt sich nur zwischen Anfang und Ende teilen.":
         "{linie.kennung} can only be split between its start and its end.",
+    "Balken mit q und F": "[Balken:Sg] with q and F",
+    "Balkensysteme analytisch": "Analytical [Balkensystem:pl]",
+    "Dreieckslast": "Triangular [Last:sg]",
+    (
+        "Ein Balken auf zwei Lagern unter einer Last, die von 0 auf q steigt: das grösste Moment "
+        "√3·qL²/27 bei x = √3·L/3. Die grösste Durchbiegung steht nur genähert da, bei x ≈ 0.519·L"
+        " – ihre Stelle löst eine Gleichung vierten Grades."):
+        (
+            "[Balken:A] on two [Auflager:pl] under [Last:a] that rises from 0 to q: the largest "
+            "[Moment:sg] √3·qL²/27 at x = √3·L/3. The largest [Durchbiegung:sg] is given only "
+            "approximately, at x ≈ 0.519·L – its position solves an equation of the fourth degree."),
+    (
+        "Ein Balken der Länge L auf zwei Lagern unter der Gleichlast q: in der Mitte das Moment "
+        "qL²/8 und die Verschiebung u_z = −5qL⁴/(384EI), an den Lagern je qL/2."):
+        (
+            "[Balken:A] of length L on two [Auflager:pl] under the uniform [Last:sg] q: in the "
+            "middle the [Moment:sg] qL²/8 and the [Verschiebung:sg] u_z = −5qL⁴/(384EI), at the "
+            "[Auflager:pl] qL/2 each."),
+    (
+        "Ein Balken unter q und einer Einzellast F, allgemein gerechnet: wo das grösste Moment "
+        "liegt, hängt davon ab, wie F zu qL steht, und steht darum nicht da. Unter «Vereinfachen» "
+        "lässt sich F = qL festlegen."):
+        (
+            "[Balken:A] under q and [Einzellast:a] F, computed in general terms: where the largest"
+            " [Moment:sg] lies depends on how F relates to qL, and is therefore not shown. Under "
+            "“Simplify”, F = qL can be fixed."),
+    (
+        "Ein Rahmen mit dehnstarrem Riegel, einer doppelt so steifen Stütze mit Gelenk, einer "
+        "Wegfeder und einer Drehfeder; Gleich-, Dreiecks- und Einzellast, ein Moment, ein Lager, "
+        "das sich senkt, und eine Kombination – vereinfacht in EI und q."):
+        (
+            "[Rahmen:A] with an axially rigid [Balken:sg], [Stütze:a] twice as stiff with "
+            "[Gelenk:a], a spring against [Verschiebung:sg] and a spring against [Verdrehung:sg]; "
+            "uniform, triangular and [Einzellast:pl], [Moment:a], [Auflager:a] that sinks, and a "
+            "combination – simplified in EI and q."),
+    "Einfacher Balken": "Simply supported [Balken:sg]",
+    "Rahmen in Zeichen": "[Rahmen:Sg] in symbols",
+    "Rahmen mit starrem Riegel": "[Rahmen:Sg] with a rigid [Balken:sg]",
+    (
+        "Zwei Felder der Länge L unter q: über der mittleren Stütze das Moment −qL²/8, in jedem "
+        "Feld 9qL²/128, 3L/8 vom äusseren Lager; die Lagerkräfte 3qL/8, 5qL/4 und 3qL/8."):
+        (
+            "Two [Feld:pl] of length L under q: over the middle [Auflager:sg] the [Moment:sg] "
+            "−qL²/8, in each [Feld:sg] 9qL²/128, 3L/8 from the outer [Auflager:sg]; the "
+            "[Auflagerkraft:pl] 3qL/8, 5qL/4 and 3qL/8."),
+    (
+        "Zwei eingespannte Stützen der Höhe L, die sich nicht dehnen, und ein Riegel, der sich "
+        "weder biegt noch dehnt (EI und EA ∞). Eine Kraft F waagrecht am Kopf: jede Stütze nimmt "
+        "F/2, oben und unten mit dem Moment FL/4, und der Riegel verschiebt sich um FL³/(24EI)."):
+        (
+            "Two fixed [Stütze:pl] of height L that do not stretch, and [Balken:a] that neither "
+            "bends nor stretches (EI and EA ∞). A horizontal force F at the top: each [Stütze:sg] "
+            "takes F/2, at top and bottom with the [Moment:sg] FL/4, and the [Balken:sg] moves "
+            "sideways by FL³/(24EI)."),
+    "Zweifeldträger": "Two-[Feld:sg] [Balken:sg]",
 }

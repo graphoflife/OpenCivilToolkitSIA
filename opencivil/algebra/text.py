@@ -3,17 +3,24 @@ opencivil/algebra/text.py -- eine genaue Zahl als Text, und zurueck.
 
 VERANTWORTUNG:
 Was jemand als genaue Zahl eintippt -- «2», «0.25», «1/3», «1/3 + 1/4»,
-«−1/2» --, als Bruch (:func:`bruch`), und ein Bruch als Text
-(:func:`bruchtext`). Das Balkensystem analytisch speichert seine Zahlen so:
-ein Drittel bleibt ein Drittel, in der Datei wie in der Rechnung, und wird
-nicht zu 0.333… gerundet.
+«−1/2» --, als Bruch (:func:`bruch`), ein Bruch als Text
+(:func:`bruchtext`) und beides zusammen: wie eine genaue Zahl abgelegt
+wird (:func:`gekuerzt`). Das Balkensystem analytisch speichert seine
+Zahlen so: ein Drittel bleibt ein Drittel, in der Datei wie in der
+Rechnung, und wird nicht zu 0.333… gerundet.
+
+GEKUERZT ABGELEGT:
+Was getippt ist, steht danach gekuerzt da -- «0.25» als «1/4», «1/3 + 1/4»
+als «7/12». Dieselbe Zahl, nur einmal geschrieben: umgedeutet wird nichts,
+und wer «0.333» tippt, sieht «333/1000», nicht 1/3. So liest die Zeichnung
+der Seite jede Zahl ohne diesen Leser, als ``p/q``.
 
 WAS GELESEN WIRD:
 Eine Summe von Gliedern, jedes mit oder ohne Vorzeichen («+», «-» oder
 «−»), jedes eine Zahl oder ein Bruch zweier Zahlen. Eine Zahl hat Ziffern,
 vielleicht einen Dezimalpunkt -- «.» oder «,» -- und einen Exponenten
 («1e-3»). Leerzeichen zaehlen nicht. Wo es erlaubt ist, heisst «∞»
-unendlich; heraus kommt dann ``None``. Mehr nicht: kein Produkt, keine
+unendlich -- getippt auch «inf», abgelegt «∞» --; heraus kommt dann ``None``. Mehr nicht: kein Produkt, keine
 Klammer -- wer «2·1/3» meint, schreibt «2/3».
 
 Was sich nicht lesen laesst, wirft :class:`Unlesbar`, mit einem Satz, der
@@ -28,10 +35,13 @@ from typing import Optional
 
 from opencivil.core.sprache import T
 
-__all__ = ["UNENDLICH", "Unlesbar", "bruch", "bruchtext"]
+__all__ = ["UNENDLICH", "Unlesbar", "bruch", "bruchtext", "gekuerzt"]
 
 #: Wie unendlich geschrieben wird.
 UNENDLICH = "∞"
+
+#: Wie unendlich getippt werden darf -- «∞» hat kaum eine Tastatur.
+_UNENDLICH_GETIPPT = (UNENDLICH, "inf")
 
 #: Eine Zahl: Ziffern, vielleicht mit Dezimalpunkt, vielleicht mit Exponent.
 _ZAHL = r"(?:\d+(?:[.,]\d*)?|[.,]\d+)(?:[eE][+-]?\d+)?"
@@ -58,7 +68,7 @@ def bruch(text: str, *, unendlich: bool = False) -> Optional[Fraction]:
     es erlaubt. Siehe Dateikopf.
     """
     roh = "".join(text.split()).replace("−", "-")
-    if roh == UNENDLICH:
+    if roh.lower() in _UNENDLICH_GETIPPT:
         if unendlich:
             return None
         raise Unlesbar(T("unendlich («∞») geht hier nicht."))
@@ -83,11 +93,19 @@ def bruch(text: str, *, unendlich: bool = False) -> Optional[Fraction]:
 def bruchtext(wert: Optional[Fraction]) -> str:
     """
     Ein Bruch als Text, den :func:`bruch` wieder liest: «2», «-1/3», «∞» fuer
-    ``None``. Fuer Zahlen, die der Kern selbst ausrechnet -- die Stelle einer
-    Last nach dem Teilen eines Stabs; was jemand eintippt, bleibt, wie er es
-    schrieb.
+    ``None`` -- immer gekuerzt, eine ganze Zahl ohne Bruchstrich.
     """
     if wert is None:
         return UNENDLICH
     wert = Fraction(wert)
     return str(wert.numerator) if wert.denominator == 1 else f"{wert.numerator}/{wert.denominator}"
+
+
+def gekuerzt(text: str, *, unendlich: bool = False) -> str:
+    """
+    Wie eine getippte genaue Zahl abgelegt wird: gekuerzt -- «0.25» als
+    «1/4», «1/3 + 1/4» als «7/12», «∞», wo ``unendlich`` es erlaubt (siehe
+    Dateikopf). Was sich nicht lesen laesst, wirft :class:`Unlesbar` wie
+    :func:`bruch`.
+    """
+    return bruchtext(bruch(text, unendlich=unendlich))

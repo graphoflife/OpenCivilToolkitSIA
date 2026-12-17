@@ -43,19 +43,33 @@ Lösung ist kein Polynom, oder es fehlt das Material.
       teilen sie die Kraft, als wären sie gleich steif; bestimmt ist sie
       nicht. Ob man es erkennen und melden kann (mit je einem eigenen Ω
       gerechnet hängt das Ergebnis vom Verhältnis ab), ist offen.
-- [ ] **Teil E, F – Projekt, Anbindung, Seite, Datenfassung 3**:
-      `projekt/balkensystem_analytisch.py` mit eigenen Klassennamen,
-      Feldart «bruch», `MitStaeben` geteilt in Geometrie und
-      Querschnitt/Material, Bauteilart `BALKENSYSTEM_ANALYTISCH` mit
-      Vorsilbe «y»; die Seite aus dem Zeichenfenster des Balkensystems mit
-      Raster in Bruchteilen von L, `analytisch.js` mit «Vereinfachen»,
-      `an_eigenschaften.js`, u_x und u_z als neue Diagramme. Im
-      allgemeinen Fall sagt die Zeichnung, womit sie gezeichnet ist
-      («Form mit EA = 1000·EI/L², F = qL»).
-- [ ] **Teil G – Sprachen, Beispiele, Notizen**: jeder Satz in vier
-      Sprachen, Lexikon (Dehnsteifigkeit, Wegfeder, Drehfeder,
-      Lagerverschiebung, dehnstarr, biegestarr), vier Beispiele, ein System
-      in «Jeder Nachweis einmal», README.
+- [x] **Teil E, F – Projekt, Anbindung, Seite, Datenfassung 3.** Siehe
+      [[Entwicklung]], 2026-12-17.
+- [x] **Teil G – Sprachen, Beispiele, Notizen.** Siehe [[Entwicklung]],
+      2026-12-17. Das Lexikon brauchte keine neuen Begriffe: Wegfeder und
+      Drehfeder stehen als Feder gegen Verschiebung und gegen Verdrehung,
+      dehnstarr und biegestarr als Satz («der Stab dehnt sich nicht»).
+- [ ] **Zum Gegenlesen der Übersetzungen (Balkensystem analytisch).**
+      «Stelle offen» heisst “Position open”, « Position ouverte »,
+      «Posizione aperta» – vielleicht besser «unbestimmt». «Verhältnis» ist
+      im Französischen «quotient», weil das Lexikon «rapport» für den
+      Bericht braucht. Der Riegel heisst englisch “beam”, wie im Beispiel
+      des Rahmens mit Zahlen; «Einfacher Balken» “Simply supported beam”,
+      « Poutre simple », «Trave semplice».
+- [ ] **Lagerverschiebung im 3D-Balkensystem eingeben.** Gerechnet wird sie
+      dort schon (`stabwerk`, Teil A); der Schalter der Knotenlast im 3D hat
+      die Stellungen Verschiebung und Verdrehung noch nicht.
+- [ ] **Extremwerte über das ganze System.** Heute stehen sie je Stab. Der
+      Plan sah den grössten Wert aller Stäbe vor, wo alles in einem Zeichen
+      steht und keine Veränderliche bleibt; gebaut ist er nicht.
+- [ ] **Fang im Zeichenfenster des Systems analytisch.** Ein Punkt aus
+      Mitte, Schnitt oder Lot wird der einfachste Bruch, der höchstens
+      5·10⁻⁷ L daneben liegt (`bs_zahlen.js`). Hat der genaue Bruch einen
+      grossen Nenner (über etwa 1400), steht still eine Näherung da. Der
+      Plan wollte nur an Raster und Knoten fangen; ob man es so einschränkt
+      oder sagt, dass es genähert ist, ist offen.
+- [ ] **App «Python»:** ein Beispielskript, das ein System in Zeichen
+      rechnet (`opencivil.analytisch`), gibt es noch nicht.
 - [ ] **Gesehen bei Teil A, nicht Teil des Plans: die Kopfzeile zählt die
       Meldungen eines Balkensystems nicht.** Hält bei einer Lagerverdrehung
       kein Lager die Drehung oder ist ein System beweglich, meldet das

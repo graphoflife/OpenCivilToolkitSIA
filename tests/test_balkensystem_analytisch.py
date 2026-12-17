@@ -10,16 +10,18 @@ tests/test_analytisch_darstellung.py; hier geht es um den Weg dorthin.
 import unittest
 from fractions import Fraction as F
 
-from opencivil.algebra.text import Unlesbar, bruch, bruchtext
+from opencivil.algebra.text import Unlesbar, bruch, bruchtext, gekuerzt
 from opencivil.analytisch import darstellung as ds
 from opencivil.analytisch.extremwerte import GROESST
-from opencivil.analytisch.modell import Lastbezug, Lagerverschiebung, Knotenlast
+from opencivil.analytisch.modell import Lastbezug, Lagerverschiebung, Knotenlast, Steifigkeitsbezug
 from opencivil.analytisch.werk import AnalytischesSystem
 from opencivil.core.protokoll import Protokoll
 from opencivil.projekt.aufbau.balkensystem_analytisch import modell_von
 from opencivil.projekt.balkensystem_analytisch import BalkensystemAnalytischEintrag
 from opencivil.projekt.lesen import widersprueche
 from opencivil.projekt.meldung import ProjektFehler
+from opencivil.projekt.balkensystem import Knotenlastart
+from opencivil.web import analytischdaten, dienst
 
 
 def balken(*, rechts="verschieblich"):
@@ -61,6 +63,34 @@ class TestGenaueZahlen(unittest.TestCase):
     def test_schreiben(self):
         self.assertEqual([bruchtext(w) for w in (None, F(3), F(-1, 3))], ["∞", "3", "-1/3"])
 
+    def test_gekuerzt_abgelegt(self):
+        """
+        Was getippt ist, steht gekuerzt da -- aus einer Datei, aus Python und
+        ueber die Anfrage des Feldes. Was sich nicht lesen laesst, bleibt und
+        meldet sich vor dem Rechnen.
+        """
+        self.assertEqual([gekuerzt(t) for t in ("0.25", "1/3 + 1/4", "−2/4", "6/3")],
+                         ["1/4", "7/12", "-1/2", "2"])
+        # «∞» hat kaum eine Tastatur: getippt auch «inf», abgelegt «∞».
+        self.assertEqual([gekuerzt(t, unendlich=True) for t in ("∞", "inf", " INF ")], ["∞"] * 3)
+        with self.assertRaises(Unlesbar):
+            gekuerzt("inf")
+        roh = balken().als_dict()
+        roh["linien"][0].update(ei="0.5", ea="1/3+1/3")
+        roh["knoten"][1]["x"] = "2/2"
+        gelesen = BalkensystemAnalytischEintrag.aus_dict(roh, "y1")
+        self.assertEqual((gelesen.linien[0].ei, gelesen.linien[0].ea, gelesen.knoten[1].x),
+                         ("1/2", "2/3", "1"))
+        roh["linien"][0]["ei"] = "1/3 1/4"
+        self.assertEqual(BalkensystemAnalytischEintrag.aus_dict(roh, "y1").linien[0].ei, "1/3 1/4")
+        s = balken()
+        self.assertEqual(s.linie((1, 0), (2, 0), ei="1/4 + 1/4").ei, "1/2")
+        self.assertEqual(dienst.genaue_zahl({"text": "0.25"}), {"text": "1/4"})
+        self.assertEqual(dienst.genaue_zahl({"text": "∞", "unendlich": True}), {"text": "∞"})
+        self.assertIn("keine Zahl", dienst.genaue_zahl({"text": "zwei"})["grund"])
+        # Ohne Punkt am Ende, wie jeder Grund eines Felds: die Seite haengt «– nicht übernommen.» an.
+        self.assertEqual(dienst.genaue_zahl({"text": "1/0"}), {"grund": "«1/0» teilt durch null"})
+
 
 class TestEintrag(unittest.TestCase):
     def test_zahlen_in_python_werden_text(self):
@@ -74,7 +104,7 @@ class TestEintrag(unittest.TestCase):
 
     def test_ein_lager_bewegt_sich_um_ein_promille(self):
         s = balken()
-        self.assertEqual(s.knotenlast(s.lastfaelle[0], (1, 0), art="verschiebung").wert, "0.001")
+        self.assertEqual(s.knotenlast(s.lastfaelle[0], (1, 0), art="verschiebung").wert, "1/1000")
         self.assertEqual(s.knotenlast(s.lastfaelle[0], (1, 0)).wert, "1")
 
     def test_neu(self):
@@ -221,6 +251,33 @@ class TestGerechnet(unittest.TestCase):
         befund, _ = gerechnet(self._zwei_rollen())
         self.assertFalse(befund.ergebnis.gueltig)
 
+    def test_rahmen_in_ei_und_q(self):
+        """
+        Zwei Felder, zwei Geschosse, q auf den Riegeln und F am Kopf,
+        vereinfacht mit EA = 1000·EI/L² und F = qL: die
+        Stellen der Extremwerte sind Nullstellen mit riesigen Koeffizienten.
+        Ihre Wurzeln wurden zerlegt, bis die Rechnung nach Minuten noch lief;
+        jetzt steht die Stelle genaehert da (2026-12-17).
+        """
+        s = BalkensystemAnalytischEintrag.neu("y1", "Rahmen")
+        s.steifigkeit_in, s.lasten_in = "EI", "q"
+        riegel = []
+        for x in range(3):
+            s.linie((x, 0), (x, 1))
+            s.linie((x, 1), (x, 2))
+            s.lager_an(s.linien[-2].von, "eingespannt")
+        for z in (1, 2):
+            riegel += [s.linie((0, z), (1, z)), s.linie((1, z), (2, z))]
+        for stab in riegel:
+            s.stablast(s.lastfaelle[0], stab)
+        s.knotenlast(s.lastfaelle[0], (0, 2), 1, art="kraft", richtung="waagrecht")
+        befund, _ = gerechnet(s)
+        self.assertTrue(befund.ergebnis.gueltig)
+        stellen = [st for je in befund.extreme("Lastfall 1").values() for x in je.values()
+                   for w in x.werte for st in w.stellen]
+        self.assertTrue(any(not st.genau for st in stellen))
+        self.assertTrue(all(0 <= st.naeherung <= 1 for st in stellen))
+
     @staticmethod
     def _zwei_rollen():
         s = BalkensystemAnalytischEintrag.neu("y1", "Balken")
@@ -229,6 +286,75 @@ class TestGerechnet(unittest.TestCase):
         s.lager_an(linie.bis, "verschieblich")
         s.stablast(s.lastfaelle[0], linie)
         return s
+
+
+class TestFuerDieSeite(unittest.TestCase):
+    """Was die Seite von einem gerechneten System bekommt (:mod:`opencivil.web.analytischdaten`)."""
+
+    def test_marke_in_der_mitte(self):
+        """Das Bild des Moments: «qL²/8» bei «L/2», nur dort, die Enden sind null."""
+        befund, _ = gerechnet(balken())
+        (marke,) = analytischdaten.verlauf(befund, "Lastfall 1")["staebe"]["L1"]["marken"]["M"]
+        self.assertEqual((marke["x"], marke["text"], marke["stelle"]), (0.5, "qL²/8", "L/2"))
+        self.assertAlmostEqual(marke["v"], 1 / 8)
+
+    def test_verschiebungen_zu_ihrer_seite(self):
+        """
+        u_x und u_z stehen auf der Seite, in die ihre Achse zeigt -- eine
+        Durchbiegung nach unten unten, eine Verschiebung nach links links.
+        Liegt der Stab in der Achse, zur gestrichelten Faser.
+        """
+        befund, _ = gerechnet(balken())
+        achsen = analytischdaten.verlauf(befund, "Lastfall 1")["staebe"]["L1"]["achsen"]
+        self.assertEqual((achsen["z"], achsen["ux"], achsen["uz"]), ([0, -1], [0, -1], [0, 1]))
+        # Ein Pfosten, der nach unten laeuft: seine Faser liegt links, u_x positiv rechts.
+        self.assertEqual(analytischdaten._quer(0.0, -1.0, 0), (1.0, 0.0))
+        self.assertEqual(analytischdaten._quer(0.0, -1.0, 1), (-1.0, 0.0))
+
+    def test_form_nur_was_vorkommt(self):
+        """
+        Unter dem Bild steht, womit gezeichnet ist, nur wo die Formeln es
+        offen lassen: beim Balken mit q nichts -- EA kommt nicht vor --, mit
+        einer Kraft längs EA und F, mit «Vereinfachen» wieder nichts.
+        """
+        befund, _ = gerechnet(balken())
+        self.assertIsNone(analytischdaten.uebersicht(befund)["form"])
+        self.assertEqual(analytischdaten.uebersicht(befund)["verhaeltnisse"], ["ea"])
+        s = balken()
+        s.knotenlast(s.lastfaelle[0], (1, 0), "1", art=Knotenlastart.KRAFT, richtung="waagrecht")
+        befund, _ = gerechnet(s)
+        uebersicht = analytischdaten.uebersicht(befund)
+        self.assertEqual((uebersicht["form"], uebersicht["verhaeltnisse"]),
+                         ("Form mit EA = 1000EI/L², F = qL", ["ea", "f"]))
+        self.assertEqual(analytischdaten.verlauf(befund, "Lastfall 1")["form"], uebersicht["form"])
+        s.steifigkeit_in, s.lasten_in = Steifigkeitsbezug.EI, Lastbezug.Q
+        befund, _ = gerechnet(s)
+        self.assertIsNone(analytischdaten.uebersicht(befund)["form"])
+
+    def test_eine_last_allein(self):
+        """
+        Ein Kragarm nur mit F: unter dem Bild steht nichts, und «Vereinfachen»
+        fragt nicht nach F/(qL) -- erst, wo F in q stehen soll.
+        """
+        s = BalkensystemAnalytischEintrag.neu("y1", "Kragarm")
+        linie = s.linie((0, 0), (1, 0))
+        s.lager_an(linie.von, "eingespannt")
+        s.knotenlast(s.lastfaelle[0], linie.bis, "1", art=Knotenlastart.KRAFT)
+        befund, _ = gerechnet(s)
+        uebersicht = analytischdaten.uebersicht(befund)
+        self.assertEqual((uebersicht["form"], uebersicht["verhaeltnisse"]), (None, ["ea"]))
+        s.lasten_in = Lastbezug.Q
+        befund, _ = gerechnet(s)
+        self.assertEqual(analytischdaten.uebersicht(befund)["verhaeltnisse"], ["ea", "f"])
+
+    def test_katalog(self):
+        """Jede Zahl ein Bruch, je Richtung eines Lagers das Zeichen der Feder, die Wahl von «Vereinfachen»."""
+        k = analytischdaten.katalog()
+        self.assertTrue(k["genau"])
+        self.assertEqual([(f["feld"], f["feder"]) for f in k["lagerfelder"]],
+                         [("x", "k"), ("z", "k"), ("phi", "k_φ")])
+        self.assertEqual([w["wert"] for w in k["steifigkeit_in"]], ["allgemein", "EI", "EA"])
+        self.assertEqual([w["wert"] for w in k["lasten_in"]], ["allgemein", "q", "F", "M"])
 
 
 if __name__ == "__main__":

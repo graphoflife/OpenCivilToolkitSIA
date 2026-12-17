@@ -541,6 +541,7 @@ ANGABEN: Dict[str, Optional[Callable[[Any, Loesung], Angaben]]] = {
     "querschnittsanalyse": lambda teil, loesung: teil.objekt.angaben(),
     "balkensystem": None,
     "balkensystem3d": None,
+    "balkensystem_analytisch": None,
     "decke": None,
     "durchstanzen": _durchstanzangaben,
     "fachwerkmodell": None,

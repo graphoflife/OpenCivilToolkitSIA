@@ -1,5 +1,5 @@
 ---
-erzeugt: ffcd81c5d18f
+erzeugt: fce1c85bf8d1
 art: modul
 tags: [modul]
 ---
@@ -31,8 +31,12 @@ WIE:
    eingesetzt und abgeteilt.
 4. Bleibt ein Teil vom ersten Grad, ist seine Nullstelle genau; bleibt
    einer vom zweiten, gibt die Formel seine beiden als Zahl mit Wurzel,
-   (1 + √33)/16 – wo die Wurzel der Diskriminante eine ist: aus einem
-   Bruch immer, aus a + b·√c, wo sie sich entschachteln laesst.
+   (1 + √33)/16 – wo die Wurzel der Diskriminante eine kurze ist
+   ([[opencivil.algebra.zahl#wurzel_kurz|wurzel_kurz]]): aus einem Bruch, wo ihr
+   Radikand klein bleibt, aus a + b·√c, wo sie sich so entschachteln
+   laesst. Mit EA = 1000·EI/L² haette die Diskriminante leicht zwanzig
+   Stellen: sie zu zerlegen dauerte Minuten, und lesen koennte man die
+   Wurzel nicht.
 5. Was dann bleibt, ist eine Kommazahl mit Intervall, «≈ 0.4226».
 
 ## Inhalt
@@ -134,8 +138,8 @@ def _quadratisch(k: Sequence[Koeffizient]) -> Optional[List[Koeffizient]]
 ```
 
 Die beiden Nullstellen von `k[0] + k[1]·x + k[2]·x²` genau – None, wo
-die Wurzel der Diskriminante keine [[opencivil.algebra.zahl#Zahl|Zahl]]
-ist. Nur fuer reelle: die Nullstellen sind schon gezaehlt.
+die Wurzel der Diskriminante keine kurze ist ([[opencivil.algebra.nullstellen#_wurzel_genau|_wurzel_genau]]).
+Nur fuer reelle: die Nullstellen sind schon gezaehlt.
 
 ### _wurzel_genau
 
@@ -143,8 +147,9 @@ ist. Nur fuer reelle: die Nullstellen sind schon gezaehlt.
 def _wurzel_genau(d: Koeffizient) -> Optional[Koeffizient]
 ```
 
-`√d` fuer `d > 0` als Bruch oder Zahl – aus einem Bruch immer, aus
-`a + b·√c` nur, wo sie sich entschachteln laesst: mit `e = √(a² − b²c)`
+`√d` fuer `d > 0` als Bruch oder Zahl, wo sie kurz ist
+([[opencivil.algebra.zahl#wurzel_kurz|wurzel_kurz]]) – aus einem Bruch, und aus
+`a + b·√c`, wo sie sich entschachteln laesst: mit `e = √(a² − b²c)`
 rational ist sie `√((a + e)/2) ± √((a − e)/2)`. Sonst None.
 
 ### _betrag_oben

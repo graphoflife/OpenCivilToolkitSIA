@@ -1,5 +1,5 @@
 ---
-erzeugt: e32233041e52
+erzeugt: 6ef519fe78bc
 art: modul
 tags: [modul]
 ---
@@ -78,6 +78,15 @@ Eben wie im Raum: die knappe Uebersicht, je Querschnitt sein Umriss und
 die Achse, um die sich sein Profil biegt, und je Linie ihre Achsen, die
 die Oberflaeche nicht selbst legt – auch wenn das System nicht rechnet.
 
+### _analytisch
+
+```python
+def _analytisch(aufbau: Aufbau, kennung: str, loesung: Loesung) -> Dict[str, Any]
+```
+
+Ein Balkensystem analytisch: die knappe Uebersicht und je Linie ihre
+Achsen und ihre Laenge – auch wenn das System nicht rechnet.
+
 ### _balkensystem_leer
 
 ```python
@@ -151,6 +160,7 @@ widerspricht, etwa ein Beton als Wasser.
 
 - `Meldungen = List[Dict[str, Any]]` – Die Meldungen einer Zeichnung, je `{text, elemente, fehler, unfertig}`.
 - `_VERLAEUFE = Fallbilder(balkendaten.faelle, lambda teil, befund, fall: balkendaten…` – Die Verlaeufe eines Balkensystems in einem Fall, eben wie im Raum.
+- `_FORMELBILDER = Fallbilder(analytischdaten.faelle, lambda teil, befund, fall: analyti…` – Die Bilder eines Balkensystems analytisch in einem Fall.
 - `_DECKENBILDER = Fallbilder(deckendaten.faelle, lambda teil, befund, fall: deckendaten…` – Die Bilder einer Decke in einem Fall, auch laengs ihrer Schnitte.
 - `ZEICHNUNGEN = {PLATTE.name: Zeichnung(_platte), ANALYSE.name: Zeichnung(_analyse), …` – Je Bauteilart, nach ihrem Namen, was die Oberflaeche von einem Eintrag zeichnet. Bis 2026-12-03 stand bei der Platte `None`: ihre Bilder kommen anders, und gesagt hatte sie hier nichts.
 
@@ -162,6 +172,7 @@ widerspricht, etwa ein Beton als Wasser.
 - [[opencivil.projekt.aufbau]]
 - [[opencivil.projekt.aufbau.kern]]
 - [[opencivil.stabwerk.system]]
+- [[opencivil.web.analytischdaten]]
 - [[opencivil.web.balkendaten]]
 - [[opencivil.web.boeschungsdaten]]
 - [[opencivil.web.deckendaten]]

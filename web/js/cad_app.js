@@ -49,7 +49,9 @@ import {
 } from './cad_fenster.js';
 import { abstand, auswahlTeil, knotenname } from './cad_modell.js';
 import { cadZeile } from './cad_palette.js';
-import { el, svgEl, zahlfeld } from './dom.js';
+import {
+  bruchfeld, el, svgEl, zahlfeld,
+} from './dom.js';
 import { t } from './sprache.js';
 import {
   beimVergessen, eintragAendern, eintragVon, katalog, mitteAendern, zustand,
@@ -481,6 +483,11 @@ export function zahlfeldMitVar({ wert, platzhalter, ...rest }) {
   return zahlfeld({ ...rest, wert: wert === VAR ? null : wert, platzhalter: wert === VAR ? 'Var' : platzhalter });
 }
 
+/** Ein Bruchfeld (dom.js), auch für mehrere: bei VAR leer, mit «Var» darin. */
+export function bruchfeldMitVar({ wert, platzhalter, ...rest }) {
+  return bruchfeld({ ...rest, wert: wert === VAR ? null : wert, platzhalter: wert === VAR ? 'Var' : platzhalter });
+}
+
 /** Ja oder nein als Schalter -- auch für mehrere, dann mit «Var». */
 export function jaNein(wert, setzen, titel) {
   return wahlSchalter({
@@ -495,31 +502,41 @@ export function jaNein(wert, setzen, titel) {
  * gemeinsam haben, sonst «Var». Eine getippte Lage gilt für alle, so stehen
  * sie danach in einer Flucht; an einer Ecke ändert sie nur die Ecke, was
  * sonst dort liegt, bleibt. `vorsatz` steht vor dem Namen der Achse: «Mitte y».
+ * Das Feld zeigt die Lage, wie sie gespeichert ist -- in einem Fenster mit
+ * genauen Koordinaten als Bruch (`koordinaten` der Einstellung, cad_modell.js).
  */
 export function lagefelder(a, z, schluessel, vorsatz = '') {
-  const lagen = a.modell.lagen(z);
+  const knoten = new Map((z.knoten || []).map((k) => [k.kennung, k]));
   const verzeichnis = a.modell.verzeichnis(z);
   const punkte = schluessel.map((s) => {
     const { kennung, i } = auswahlTeil(s);
     const da = verzeichnis.get(kennung);
     const punkt = i === null && da?.art?.form === 'punkt' ? 0 : i;
-    return [s, lagen.get(punkt === null ? kennung : da && a.modell.verweise(da.art, da.e)[punkt])];
-  }).filter(([, p]) => p);
+    return [s, knoten.get(punkt === null ? kennung : da && a.modell.verweise(da.art, da.e)[punkt])];
+  }).filter(([, k]) => k);
+  const { lesen, feld = zahlfeldMitVar } = a.modell.koordinaten;
   const setzen = (achse) => (w) => a.aendern((zz) => {
-    for (const [s, p] of punkte) a.modell.verschieben(zz, new Set([s]), p.map((x, i) => (i === achse ? w - x : 0)));
+    for (const [s, k] of punkte) {
+      const p = a.modell.lage(k);
+      a.modell.verschieben(zz, new Set([s]), p.map((x, i) => (i === achse ? lesen(w) - x : 0)));
+    }
   });
-  return a.adapter.achsen.map((name, achse) => cadZeile(`${vorsatz}${name}`, zahlfeldMitVar({
-    wert: gemeinsam(punkte.map(([, p]) => p[achse])), schritt: a.raster, beiAenderung: setzen(achse),
+  return a.adapter.achsen.map((name, achse) => cadZeile(`${vorsatz}${name}`, feld({
+    wert: gemeinsam(punkte.map(([, k]) => k[name])), schritt: a.raster, beiAenderung: setzen(achse),
   }), a.einstellung.einheit));
 }
 
-/** Wie lang eine Linie ist und von wo nach wo -- im Fenster einer einzelnen. */
-export function laengenzeile(a, z, e) {
+/**
+ * Wie lang eine Linie ist und von wo nach wo -- im Fenster einer einzelnen.
+ * `laenge` sagt es genau, wo der Kern es weiss: «√2·L».
+ */
+export function laengenzeile(a, z, e, laenge = null) {
   const lagen = a.modell.lagen(z);
   const [p, q] = [lagen.get(e.von), lagen.get(e.bis)];
   if (!p || !q) return null;
   return el('p.cad-info', {
-    text: `L = ${zahlText(abstand(p, q), a.einstellung.stellen)} ${a.einstellung.einheit} · ${e.von} → ${e.bis}`,
+    text: `${laenge ? `ℓ = ${laenge}`
+      : `L = ${zahlText(abstand(p, q), a.einstellung.stellen)} ${a.einstellung.einheit}`} · ${e.von} → ${e.bis}`,
   });
 }
 

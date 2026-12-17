@@ -422,4 +422,9 @@ SAETZE: Dict[str, str] = {
             "Rigide : calculé au point K, {x} le long de {L} et {y} le long de {B} depuis "
             "[Ecke:un] – son [Setzung:sg] est [Setzung:le] moyen de [Fundament:le] (chap. 8.10, "
             "figure 8.15)."),
+    "Form mit {bezuege}": "Forme avec {bezuege}",
+    "Verschiebung u_x": "[Verschiebung:Sg] u_x",
+    "Verschiebung u_z": "[Verschiebung:Sg] u_z",
+    "eine Zahl oder ein Bruch als Text wie «1/3»":
+        "un nombre ou une fraction sous forme de texte, comme « 1/3 »",
 }

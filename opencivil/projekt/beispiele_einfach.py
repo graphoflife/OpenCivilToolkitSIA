@@ -6,12 +6,14 @@ Die Beispiele der Sandbox (:mod:`~opencivil.projekt.beispielsammlung`), die
 weder das Startbeispiel noch das Prüfprojekt hat (:mod:`.beispiele`): ein
 Durchlaufträger und ein Rahmen im Raum zum Einstieg, ein Stützenkopf beim
 Durchstanzen, ein Turm, dessen Geschosse alle denselben Kern nehmen -- die
-Sandbox hat je App nur einen Eintrag --, und die Skripte der App «Python».
+Sandbox hat je App nur einen Eintrag --, Fälle aus dem Lehrbuch für das
+Balkensystem analytisch und die Skripte der App «Python».
 Gebaut über die Fassade, wie ein Benutzer es in Python täte.
 """
 
 from __future__ import annotations
 
+from opencivil.core.sprache import T
 from opencivil.projekt.materialfelder import erstes_material
 from opencivil.projekt.projekt import Projekt
 from opencivil.projekt.querschnittsanalyse import QuerschnittsanalyseEintrag
@@ -111,6 +113,7 @@ def einfache() -> Projekt:
     _rahmen_im_raum(p)
     _stuetzenkopf(p)
     _turm(p)
+    _lehrbuch(p)
     for name, code in SKRIPTE:
         p.skript(name, code)
     return p
@@ -198,3 +201,55 @@ def _turm(p: Projekt) -> None:
     turm = p.gebaeude("Turm", zone="Z2", baugrund="D", q_x=3.0, q_y=3.0)
     for i in range(1, 9):
         turm.geschoss(f"{i}. OG", h=3.0, G_k=600.0, Q_k=200.0, kern=kern.kennung, eta_EI=0.4)
+
+
+def _lehrbuch(p: Projekt) -> None:
+    """
+    Vier Balkensysteme analytisch, wie sie im Lehrbuch stehen: ein Balken auf
+    zwei Lagern unter q, ein Zweifeldträger, ein Balken unter einer
+    Dreieckslast und ein Rahmen, dessen Riegel sich weder biegt noch dehnt.
+    Was ihre Beschreibung in der Sammlung verspricht, prüft
+    ``test_beispielsammlung.py`` an der Rechnung. Ein System heisst wie sein
+    Titel in der Sammlung, über dieselbe Vorlage, und ein Lastfall nach dem
+    Zeichen seiner Last: ein deutscher Name hoebe die Sperrklinke der
+    Sprachen.
+    """
+    balken = p.balkensystem_analytisch(T("Einfacher Balken"))
+    stab = balken.linie((0, 0), (1, 0))
+    balken.lager_an((0, 0), "gelenkig")
+    balken.lager_an((1, 0), "verschieblich")
+    gleichlast = balken.lastfall("q")
+    balken.stablast(gleichlast, stab)
+    for groesse in ("M", "V", "uz", "lagerkraefte"):
+        balken.diagramm(gleichlast, groesse)
+
+    zwei = p.balkensystem_analytisch(T("Zweifeldträger"))
+    felder = [zwei.linie((0, 0), (1, 0)), zwei.linie((1, 0), (2, 0))]
+    zwei.lager_an((0, 0), "gelenkig")
+    zwei.lager_an((1, 0), "verschieblich")
+    zwei.lager_an((2, 0), "verschieblich")
+    gleichlast = zwei.lastfall("q")
+    for feld in felder:
+        zwei.stablast(gleichlast, feld)
+    for groesse in ("M", "V", "lagerkraefte"):
+        zwei.diagramm(gleichlast, groesse)
+
+    dreieck = p.balkensystem_analytisch(T("Dreieckslast"))
+    stab = dreieck.linie((0, 0), (1, 0))
+    dreieck.lager_an((0, 0), "gelenkig")
+    dreieck.lager_an((1, 0), "verschieblich")
+    last = dreieck.lastfall("q")
+    dreieck.stablast(last, stab, wert=0, wert_b=1)
+    for groesse in ("M", "V", "uz"):
+        dreieck.diagramm(last, groesse)
+
+    rahmen = p.balkensystem_analytisch(T("Rahmen mit starrem Riegel"))
+    rahmen.linie((0, 0), (0, 1), ea="∞")
+    rahmen.linie((0, 1), (1, 1), ei="∞", ea="∞")
+    rahmen.linie((1, 1), (1, 0), ea="∞")
+    rahmen.lager_an((0, 0), "eingespannt")
+    rahmen.lager_an((1, 0), "eingespannt")
+    wind = rahmen.lastfall("F")
+    rahmen.knotenlast(wind, (0, 1), 1, art="kraft", richtung="waagrecht")
+    for groesse in ("M", "V", "verschiebung"):
+        rahmen.diagramm(wind, groesse)

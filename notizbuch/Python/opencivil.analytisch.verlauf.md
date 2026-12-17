@@ -1,5 +1,5 @@
 ---
-erzeugt: 13d4dc05a437
+erzeugt: bcdadf8403ea
 art: modul
 tags: [modul]
 ---
@@ -143,6 +143,17 @@ def bei(intervalle: Sequence[Intervall], x: Any, links: bool=False) -> Intervall
 
 Das Intervall an der Stelle `x` – an einer Sprungstelle das rechte, mit `links` das linke.
 
+### faser
+
+```python
+def faser(c: Any, s: Any) -> Tuple[Any, Any]
+```
+
+Wohin `w` zeigt, an einem Stab mit der Richtung `(c, s)` im System:
+zur gestrichelten Faser, rechts vom Stab, `(s, −c)` – an einem Stab,
+der nach rechts laeuft, nach unten. Die Zeichnung legt die Faser dorthin
+([[opencivil.web.analytischdaten|opencivil.web.analytischdaten.stabachsen]]).
+
 ### intervall
 
 ```python
@@ -169,3 +180,4 @@ eines dieser App – fuer einen Stab mit der Richtung `(c, s)` im System.
 - [[opencivil.analytisch.darstellung]]
 - [[opencivil.analytisch.extremwerte]]
 - [[opencivil.analytisch.rechnung]]
+- [[opencivil.web.analytischdaten]]

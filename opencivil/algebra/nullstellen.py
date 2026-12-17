@@ -24,8 +24,12 @@ WIE:
    eingesetzt und abgeteilt.
 4. Bleibt ein Teil vom ersten Grad, ist seine Nullstelle genau; bleibt
    einer vom zweiten, gibt die Formel seine beiden als Zahl mit Wurzel,
-   (1 + √33)/16 -- wo die Wurzel der Diskriminante eine ist: aus einem
-   Bruch immer, aus a + b·√c, wo sie sich entschachteln laesst.
+   (1 + √33)/16 -- wo die Wurzel der Diskriminante eine kurze ist
+   (:func:`~opencivil.algebra.zahl.wurzel_kurz`): aus einem Bruch, wo ihr
+   Radikand klein bleibt, aus a + b·√c, wo sie sich so entschachteln
+   laesst. Mit EA = 1000·EI/L² haette die Diskriminante leicht zwanzig
+   Stellen: sie zu zerlegen dauerte Minuten, und lesen koennte man die
+   Wurzel nicht.
 5. Was dann bleibt, ist eine Kommazahl mit Intervall, «≈ 0.4226».
 """
 
@@ -37,7 +41,7 @@ from fractions import Fraction
 from typing import List, Optional, Sequence, Tuple
 
 from opencivil.algebra.polynom import Polynom, ggt, rest_liste, teilen
-from opencivil.algebra.zahl import Koeffizient, Zahl, geteilt, vorzeichen, wurzel
+from opencivil.algebra.zahl import Koeffizient, Zahl, geteilt, vorzeichen, wurzel_kurz
 from opencivil.core.sprache import T
 
 __all__ = ["Nullstelle", "nullstellen"]
@@ -91,10 +95,11 @@ def nullstellen(p: Polynom, name: str, von, bis) -> List[Nullstelle]:
 
     genaue: List[Koeffizient] = list(rationale)
     naeherungen: List[Nullstelle] = []
+    zwei = _quadratisch(rest) if len(rest) == 3 else None
     if len(rest) == 2:
         genaue.append(geteilt(-rest[0], rest[1]))
-    elif len(rest) == 3 and _quadratisch(rest) is not None:
-        genaue.extend(_quadratisch(rest))
+    elif zwei is not None:
+        genaue.extend(zwei)
     elif len(rest) > 2:
         kette = _sturm(rest)
         for u, o in _isoliert(kette, [von, bis]):
@@ -209,8 +214,8 @@ def _durch_linear(k: Sequence[Koeffizient], r: Fraction) -> List[Koeffizient]:
 def _quadratisch(k: Sequence[Koeffizient]) -> Optional[List[Koeffizient]]:
     """
     Die beiden Nullstellen von ``k[0] + k[1]·x + k[2]·x²`` genau -- None, wo
-    die Wurzel der Diskriminante keine :class:`~opencivil.algebra.zahl.Zahl`
-    ist. Nur fuer reelle: die Nullstellen sind schon gezaehlt.
+    die Wurzel der Diskriminante keine kurze ist (:func:`_wurzel_genau`).
+    Nur fuer reelle: die Nullstellen sind schon gezaehlt.
     """
     w = _wurzel_genau(k[1] * k[1] - 4 * k[0] * k[2])
     if w is None:
@@ -220,22 +225,26 @@ def _quadratisch(k: Sequence[Koeffizient]) -> Optional[List[Koeffizient]]:
 
 def _wurzel_genau(d: Koeffizient) -> Optional[Koeffizient]:
     """
-    ``√d`` fuer ``d > 0`` als Bruch oder Zahl -- aus einem Bruch immer, aus
-    ``a + b·√c`` nur, wo sie sich entschachteln laesst: mit ``e = √(a² − b²c)``
+    ``√d`` fuer ``d > 0`` als Bruch oder Zahl, wo sie kurz ist
+    (:func:`~opencivil.algebra.zahl.wurzel_kurz`) -- aus einem Bruch, und aus
+    ``a + b·√c``, wo sie sich entschachteln laesst: mit ``e = √(a² − b²c)``
     rational ist sie ``√((a + e)/2) ± √((a − e)/2)``. Sonst None.
     """
     if not isinstance(d, Zahl):
-        return wurzel(d)
+        return wurzel_kurz(d)
     if len(d.glieder) != 2 or d.glieder[0][0] != 1:
         return None
     (_, a), (c, b) = d.glieder
     e2 = a * a - b * b * c
     if e2 < 0:
         return None
-    e = wurzel(e2)
-    if isinstance(e, Zahl) or a - e < 0:
+    e = wurzel_kurz(e2)
+    if e is None or isinstance(e, Zahl) or a - e < 0:
         return None
-    return wurzel(geteilt(a + e, 2)) + (1 if b > 0 else -1) * wurzel(geteilt(a - e, 2))
+    plus, minus = wurzel_kurz(geteilt(a + e, 2)), wurzel_kurz(geteilt(a - e, 2))
+    if plus is None or minus is None:
+        return None
+    return plus + (1 if b > 0 else -1) * minus
 
 
 def _betrag_oben(x: Koeffizient) -> Fraction:

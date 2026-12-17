@@ -1,5 +1,5 @@
 /**
- * sinnbilder_balkensystem.js -- die Zeichen der Balkensysteme, eben und im Raum.
+ * sinnbilder_balkensystem.js -- die Zeichen der Balkensysteme, eben, im Raum und analytisch.
  *
  * Gebaut wie die Zeichen in sinnbilder.js und dort unter ihrem Namen zu haben
  * (`sinnbild`): ihre Knöpfe links, ihre Kacheln und die Werkzeuge ihres
@@ -22,6 +22,12 @@ export const ZEICHEN = {
     pfade: ['M3.5 20V10h11v10', 'M3.5 10l6-5h11l-6 5', 'M20.5 5v10'],
     strich: ['M9.5 5v10'],
   },
+  // Ein Balken auf zwei Lagern, darüber ein L mit seinem Mass: ein System in
+  // Vielfachen von L, ohne Zahlen.
+  balkensystem_analytisch: {
+    pfade: ['M3 15h18', 'M3 15l-1.6 2.6h3.2z M21 15l-1.6 2.6h3.2z', 'M3 9h18 M3 7.5v3 M21 7.5v3',
+      'M10.5 3v4h3'],
+  },
 
   // -- Die Kacheln ----------------------------------------------------------
 
@@ -32,6 +38,11 @@ export const ZEICHEN = {
   // Ein Träger auf zwei Lagern, darunter sein Moment.
   statik: {
     pfade: ['M3 7h18', 'M3 7l-1.6 2.6h3.2z M21 7l-1.6 2.6h3.2z', 'M3 7Q12 25 21 7'],
+  },
+  // Ein Bruch, ein Pfeil, ein einziger Strich: aus vielen Zeichen wird
+  // eines -- «Vereinfachen» des Balkensystems analytisch.
+  vereinfachen: {
+    pfade: ['M3 7h5 M2 12h7 M3 17h5', 'M11 12h6 M15 10l2 2-2 2', 'M20 8v8'],
   },
 
   // -- Die Werkzeuge des Zeichenfensters ------------------------------------

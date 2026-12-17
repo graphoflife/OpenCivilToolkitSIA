@@ -20,6 +20,10 @@ mit :func:`geteilt` -- ``1 / 2`` gaebe eine Kommazahl.
 
 UNTER DER WURZEL:
 steht eine quadratfreie ganze Zahl: √12 ist 2·√3, und √6·√10 = 2·√15.
+Sie zu finden heisst, die Zahl in Primfaktoren zu zerlegen; bei einer
+grossen dauert das Minuten. :func:`wurzel_kurz` sucht darum nur bis
+:data:`KURZ` und gibt sonst auf: eine Wurzel mit neunstelligem Radikanden
+liest ohnehin niemand.
 
 GANZE ZAHLEN UEBER EINEM NENNER:
 Gespeichert sind ganze Zahlen vor den Wurzeln und ein gemeinsamer Nenner,
@@ -51,7 +55,12 @@ from typing import Dict, Iterable, List, Optional, Tuple, Union
 
 from opencivil.core.sprache import T
 
-__all__ = ["Koeffizient", "Zahl", "geteilt", "koeffizient", "vorzeichen", "wurzel"]
+__all__ = ["KURZ", "Koeffizient", "Zahl", "geteilt", "koeffizient", "vorzeichen", "wurzel",
+           "wurzel_kurz"]
+
+#: Der groesste Radikand einer kurzen Wurzel (:func:`wurzel_kurz`): √9973
+#: liest man noch, √144072009 nicht mehr.
+KURZ = 10_000
 
 #: Ein Glied einer :class:`Zahl`: die quadratfreie Zahl unter der Wurzel und der Bruch davor.
 Glied = Tuple[int, Fraction]
@@ -275,6 +284,22 @@ def geteilt(a: Koeffizient, b: Koeffizient) -> Koeffizient:
 
 def wurzel(x) -> Koeffizient:
     """``√x`` eines Bruchs ``x ≥ 0`` -- ein Bruch, wo sie aufgeht: √(9/4) = 3/2, √(1/2) = √2/2."""
+    w = _wurzel(x, None)
+    assert w is not None  # ohne Grenze gibt _quadratfrei nie auf
+    return w
+
+
+def wurzel_kurz(x) -> Optional[Koeffizient]:
+    """
+    ``√x`` wie :func:`wurzel`, aber nur, wo sie kurz ist: der Radikand nach
+    dem Kuerzen hoechstens :data:`KURZ` -- sonst None. Gesucht wird nur bis
+    dorthin; √(3·10007²) ist 10007·√3 und kurz.
+    """
+    return _wurzel(x, KURZ)
+
+
+def _wurzel(x, bis: Optional[int]) -> Optional[Koeffizient]:
+    """``√x`` mit einem Radikanden hoechstens ``bis`` -- ohne ``bis`` jede; sonst None."""
     x = koeffizient(x)
     if isinstance(x, Zahl):
         raise ValueError(T("Eine Wurzel geht hier nur aus einem Bruch, nicht aus {x}.", x=x))
@@ -282,7 +307,10 @@ def wurzel(x) -> Koeffizient:
         raise ValueError(T("Keine Wurzel aus der negativen Zahl {x}.", x=x))
     if not x:
         return 0
-    s, m = _quadratfrei(x.numerator * x.denominator)
+    zerlegt = _quadratfrei(x.numerator * x.denominator, bis)
+    if zerlegt is None:
+        return None
+    s, m = zerlegt
     return _gekuerzt({m: s}, x.denominator)
 
 
@@ -376,14 +404,21 @@ def _bausteine(zahlen: Iterable[int]) -> List[int]:
 
 
 @lru_cache(maxsize=None)
-def _quadratfrei(n: int) -> Tuple[int, int]:
+def _quadratfrei(n: int, bis: Optional[int] = None) -> Optional[Tuple[int, int]]:
     """
     ``n = s²·m`` mit ``m`` quadratfrei, fuer ``n ≥ 1``: ``(s, m)``. Geteilt
     wird durch jede Zahl p mit p³ hoechstens dem Rest -- was danach bleibt,
     hat hoechstens zwei Primfaktoren und ist ein Quadrat oder quadratfrei.
+
+    Mit ``bis`` nur durch p ≤ bis, und ``m`` hoechstens ``bis``, sonst None.
+    Bleibt beim Abbruch ein Rest, der kein Quadrat ist, hat er einen
+    Primfaktor ueber ``bis`` in ungerader Potenz, und der steckt in m.
     """
     s, m, p = 1, 1, 2
     while p * p * p <= n:
+        if bis is not None and p > bis:
+            r = math.isqrt(n)
+            return (s * r, m) if r * r == n else None
         if n % p == 0:
             e = 0
             while n % p == 0:
@@ -398,4 +433,4 @@ def _quadratfrei(n: int) -> Tuple[int, int]:
         s *= r
     else:
         m *= n
-    return s, m
+    return None if bis is not None and m > bis else (s, m)

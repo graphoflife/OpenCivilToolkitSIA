@@ -1,5 +1,5 @@
 ---
-erzeugt: 3d5a2fd2d408
+erzeugt: 9fdf2132b22d
 art: modul
 tags: [modul]
 ---
@@ -23,7 +23,7 @@ ohne Bewehrung.
 
 ## DIE BAUTEILARTEN
 
-Platte, Querschnittsanalyse, 2D- und 3D-Balkensystem, Decke, Durchstanzen,
+Platte, Querschnittsanalyse, 2D- und 3D-Balkensystem, Balkensystem analytisch, Decke, Durchstanzen,
 Fachwerkmodell, Mauerwerk, Grundbruch, Setzung, Pfahl, Böschung und Erdbeben haben je einen
 Steckbrief
 ([[opencivil.projekt.aufbau#Bauteilart|Bauteilart]]) in [[opencivil.projekt.aufbau#Konstanten|BAUTEILE]] – Liste in der Datei, Klasse der
@@ -49,6 +49,7 @@ durchgeht. Je Art ein Modul mit ihrer Baufunktion `bauen`
 [[opencivil.projekt.aufbau.querschnittsanalyse|querschnittsanalyse]],
 [[opencivil.projekt.aufbau.balkensystem|balkensystem]],
 [[opencivil.projekt.aufbau.balkensystem3d|balkensystem3d]],
+[[opencivil.projekt.aufbau.balkensystem_analytisch|balkensystem_analytisch]],
 [[opencivil.projekt.aufbau.decke|decke]],
 [[opencivil.projekt.aufbau.durchstanzen|durchstanzen]],
 [[opencivil.projekt.aufbau.fachwerkmodell|fachwerkmodell]],
@@ -168,6 +169,7 @@ Oberflaeche, siehe Dateikopf.
 - `ANALYSE = Bauteilart('querschnittsanalyse', 'querschnittsanalysen', Querschnitt…`
 - `BALKENSYSTEM = Bauteilart('balkensystem', 'balkensysteme', BalkensystemEintrag, 'r',…`
 - `BALKENSYSTEM3D = Bauteilart('balkensystem3d', 'balkensysteme3d', Balkensystem3dEintrag…` – Die Kennungen u1, u2 ...: «r» tragen die Rahmen in der Ebene.
+- `BALKENSYSTEM_ANALYTISCH = Bauteilart('balkensystem_analytisch', 'balkensysteme_analytisch', Bal…` – Die Kennungen y1, y2 ...: «a» tragen die Analysen – y, die Unbekannte einer Gleichung. Ihr Abschnitt heisst wie ihr Titel in der Seite, eine Vorlage: die Sperrklinke der Sprachen zaehlt keinen neuen deutschen Text.
 - `DECKE = Bauteilart('decke', 'decken', DeckeEintrag, 'e', 'decke', 'Decken', d…` – Die Kennungen e1, e2 ...: «d» tragen schon die Durchstanzstellen.
 - `GRUNDBRUCH = Bauteilart('grundbruch', 'grundbrueche', GrundbruchEintrag, 'g', 'gru…`
 - `SETZUNG = Bauteilart('setzung', 'setzungen', SetzungEintrag, 'w', 'setzung', 'S…` – Die Kennungen w1, w2 ...: «s» tragen schon die Betonstaehle.
@@ -177,7 +179,7 @@ Oberflaeche, siehe Dateikopf.
 - `PFAHL = Bauteilart('pfahl', 'pfaehle', PfahlEintrag, 't', 'pfahl', 'Pfähle', …` – Die Kennungen t1, t2 ...: «p» tragen schon die Skripte.
 - `BOESCHUNG = Bauteilart('boeschung', 'boeschungen', BoeschungEintrag, 'n', 'boesch…` – Die Kennungen n1, n2 ...: «b» tragen schon die Betone – n wie Neigung.
 - `ERDBEBEN = Bauteilart('erdbeben', 'erdbeben', ErdbebenEintrag, 'h', 'erdbeben', …` – Die Kennungen h1, h2 ...: «e» tragen schon die Decken – h wie Haus.
-- `BAUTEILE = (PLATTE, ANALYSE, BALKENSYSTEM, BALKENSYSTEM3D, DECKE, DURCHSTANZEN, …` – Die Bauteilarten, in der Reihenfolge von Baum, Bericht und Rechnung – ein Balkensystem liest Werte der Platten und Analysen, also kommt es nach ihnen, das Erdbeben ebenso; die Nachweise einer Analyse koennen Stellen eines Balkensystems lesen, darum baut sie sie im zweiten Gang ([[opencivil.projekt.aufbau#Bauteilart|Bauteilart.danach]]). Decke, Durchstanzen, Fachwerkmodell, Mauerwerk, Grundbruch, Setzung, Pfahl und Böschung lesen nichts von den anderen. Wer alle Bauteile durchgeht (Lesen, Kennungen, Aufbau, Zwischenspeicher, Erkennen einer Datei), geht diese Liste durch.
+- `BAUTEILE = (PLATTE, ANALYSE, BALKENSYSTEM, BALKENSYSTEM3D, BALKENSYSTEM_ANALYTIS…` – Die Bauteilarten, in der Reihenfolge von Baum, Bericht und Rechnung – ein Balkensystem liest Werte der Platten und Analysen, also kommt es nach ihnen, das Erdbeben ebenso; die Nachweise einer Analyse koennen Stellen eines Balkensystems lesen, darum baut sie sie im zweiten Gang ([[opencivil.projekt.aufbau#Bauteilart|Bauteilart.danach]]). Decke, Durchstanzen, Fachwerkmodell, Mauerwerk, Grundbruch, Setzung, Pfahl und Böschung lesen nichts von den anderen. Wer alle Bauteile durchgeht (Lesen, Kennungen, Aufbau, Zwischenspeicher, Erkennen einer Datei), geht diese Liste durch.
 
 ## Braucht
 
@@ -185,6 +187,7 @@ Oberflaeche, siehe Dateikopf.
 - [[opencivil.core.sprache]]
 - [[opencivil.projekt.aufbau.balkensystem]]
 - [[opencivil.projekt.aufbau.balkensystem3d]]
+- [[opencivil.projekt.aufbau.balkensystem_analytisch]]
 - [[opencivil.projekt.aufbau.boeschung]]
 - [[opencivil.projekt.aufbau.decke]]
 - [[opencivil.projekt.aufbau.durchstanzen]]
@@ -199,6 +202,7 @@ Oberflaeche, siehe Dateikopf.
 - [[opencivil.projekt.aufbau.setzung]]
 - [[opencivil.projekt.balkensystem]]
 - [[opencivil.projekt.balkensystem3d]]
+- [[opencivil.projekt.balkensystem_analytisch]]
 - [[opencivil.projekt.boeschung]]
 - [[opencivil.projekt.decke]]
 - [[opencivil.projekt.durchstanzen]]

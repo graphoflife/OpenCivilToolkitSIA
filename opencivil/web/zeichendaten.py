@@ -29,14 +29,14 @@ from opencivil.core.rechenwerk import Loesung
 from opencivil.core.sprache import T, satzanfang, verbunden
 from opencivil.projekt import Aufbau, Bauteil
 from opencivil.projekt.aufbau import (
-    ANALYSE, BALKENSYSTEM, BALKENSYSTEM3D, BAUTEILE, BOESCHUNG, DECKE, DURCHSTANZEN, ERDBEBEN,
-    FACHWERKMODELL, GRUNDBRUCH, MAUERWERK, PFAHL, PLATTE, SETZUNG,
+    ANALYSE, BALKENSYSTEM, BALKENSYSTEM3D, BALKENSYSTEM_ANALYTISCH, BAUTEILE, BOESCHUNG, DECKE,
+    DURCHSTANZEN, ERDBEBEN, FACHWERKMODELL, GRUNDBRUCH, MAUERWERK, PFAHL, PLATTE, SETZUNG,
 )
 from opencivil.projekt.aufbau.kern import Unfertiges
 from opencivil.stabwerk.system import Meldung
 from opencivil.web import (
-    balkendaten, boeschungsdaten, deckendaten, durchstanzdaten, erdbebendaten, fachwerkdaten,
-    grundbruchdaten, mauerwerkdaten, pfahldaten, setzungsdaten,
+    analytischdaten, balkendaten, boeschungsdaten, deckendaten, durchstanzdaten, erdbebendaten,
+    fachwerkdaten, grundbruchdaten, mauerwerkdaten, pfahldaten, setzungsdaten,
 )
 
 #: Die Meldungen einer Zeichnung, je ``{text, elemente, fehler, unfertig}``.
@@ -94,6 +94,18 @@ def _balkensystem(aufbau: Aufbau, kennung: str, loesung: Loesung) -> Dict[str, A
             "achsen": balkendaten.stabachsen(system)}
 
 
+def _analytisch(aufbau: Aufbau, kennung: str, loesung: Loesung) -> Dict[str, Any]:
+    """
+    Ein Balkensystem analytisch: die knappe Uebersicht und je Linie ihre
+    Achsen und ihre Laenge -- auch wenn das System nicht rechnet.
+    """
+    teil = aufbau.teile[kennung]
+    linien = analytischdaten.linien(teil.eintrag)
+    return {"uebersicht": analytischdaten.uebersicht(loesung.befunde.get(teil.objekt.rechnung.id)),
+            "achsen": {k: l["achsen"] for k, l in linien.items()},
+            "laengen": {k: l["laenge"] for k, l in linien.items()}}
+
+
 def _balkensystem_leer(meldungen: Meldungen) -> Dict[str, Any]:
     """
     Die Uebersicht eines Systems ohne Befund, darin die Meldungen. Ohne
@@ -107,6 +119,10 @@ def _balkensystem_leer(meldungen: Meldungen) -> Dict[str, Any]:
 #: Die Verlaeufe eines Balkensystems in einem Fall, eben wie im Raum.
 _VERLAEUFE = Fallbilder(balkendaten.faelle,
                         lambda teil, befund, fall: balkendaten.verlauf(befund, fall))
+
+#: Die Bilder eines Balkensystems analytisch in einem Fall.
+_FORMELBILDER = Fallbilder(analytischdaten.faelle,
+                           lambda teil, befund, fall: analytischdaten.verlauf(befund, fall))
 
 #: Die Bilder einer Decke in einem Fall, auch laengs ihrer Schnitte.
 _DECKENBILDER = Fallbilder(deckendaten.faelle, lambda teil, befund, fall: deckendaten.ergebnis(
@@ -163,6 +179,7 @@ ZEICHNUNGEN: Dict[str, Zeichnung] = {
     ANALYSE.name: Zeichnung(_analyse),
     BALKENSYSTEM.name: Zeichnung(_balkensystem, _balkensystem_leer, _VERLAEUFE),
     BALKENSYSTEM3D.name: Zeichnung(_balkensystem, _balkensystem_leer, _VERLAEUFE),
+    BALKENSYSTEM_ANALYTISCH.name: Zeichnung(_analytisch, _balkensystem_leer, _FORMELBILDER),
     DECKE.name: Zeichnung(deckendaten.zeichnung, _leer(deckendaten.uebersicht), _DECKENBILDER),
     DURCHSTANZEN.name: Zeichnung(durchstanzdaten.situation),
     FACHWERKMODELL.name: Zeichnung(fachwerkdaten.zeichnung, _leer(fachwerkdaten.uebersicht)),

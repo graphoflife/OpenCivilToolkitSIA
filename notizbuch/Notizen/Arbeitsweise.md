@@ -235,6 +235,9 @@ die Marke wieder löschen.
 - Jede Regel steht an genau einer Stelle.
 - Die Oberfläche rechnet nichts, was in eine Rechnung eingeht.
 - Die Zahlen des Benutzers werden nie still umgedeutet.
+- Ein Bruchfeld (Balkensystem analytisch) legt seine Zahl gekürzt ab:
+  «0.25» steht danach als «1/4» da, «inf» als «∞» – derselbe Wert, anders
+  geschrieben, kein Umdeuten (2026-12-17).
 - Alte Speicherstände gehen auf, über die Übergänge ihrer Datenfassung
   (Benutzer, 2026-12-04; ersetzt «Prototyp: alte Speicherstände müssen
   nicht weiter funktionieren» vom 2026-10-11).

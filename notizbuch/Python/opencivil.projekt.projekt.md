@@ -1,5 +1,5 @@
 ---
-erzeugt: 5a2c923839d3
+erzeugt: 871558820859
 art: modul
 tags: [modul]
 ---
@@ -39,6 +39,7 @@ Die vollstaendige, speicherbare Beschreibung eines Projekts.
 - `querschnittsanalysen: List[QuerschnittsanalyseEintrag] = field(default_factory=list)` – Gezeichnete Querschnitte: Polygone, Bewehrung, Schubwände.
 - `balkensysteme: List[BalkensystemEintrag] = field(default_factory=list)` – Ebene Rahmen: Knoten, Stäbe, Lager, Lasten, Lastfälle.
 - `balkensysteme3d: List[Balkensystem3dEintrag] = field(default_factory=list)` – Rahmen im Raum: wie die ebenen, mit x, y und z und Torsion.
+- `balkensysteme_analytisch: List[BalkensystemAnalytischEintrag] = field(default_factory=list)` – Ebene Rahmen in Zeichen – Vielfache von L, EI, EA, q, F und M –, mit Formeln als Ergebnis.
 - `decken: List[DeckeEintrag] = field(default_factory=list)` – Stahlbetondecken nach der Streifenmethode: Platten, Lager, Stützen, Träger.
 - `durchstanzstellen: List[DurchstanzEintrag] = field(default_factory=list)` – Stützen und Wände, an denen das Durchstanzen nachgewiesen wird.
 - `fachwerkmodelle: List[FachwerkmodellEintrag] = field(default_factory=list)` – Scheiben mit Lagern und Lasten, für die ein Fachwerk gesucht wird – eben, ohne Bemessung.
@@ -381,6 +382,7 @@ Jeder Nachweis einmal laut – gebaut in [[opencivil.projekt.beispiele|.beispiel
 - [[opencivil.projekt.aufbau.kern]]
 - [[opencivil.projekt.balkensystem]]
 - [[opencivil.projekt.balkensystem3d]]
+- [[opencivil.projekt.balkensystem_analytisch]]
 - [[opencivil.projekt.baukasten]]
 - [[opencivil.projekt.beispiele]]
 - [[opencivil.projekt.boeschung]]

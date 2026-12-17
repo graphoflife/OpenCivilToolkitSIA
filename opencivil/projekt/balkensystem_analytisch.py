@@ -82,8 +82,9 @@ STABLASTARTEN = (Lastart.LINIENLAST, Lastart.EINZELLAST, Lastart.MOMENT)
 DIAGRAMMGROESSEN = ("N", "V", "M", "ux", "uz", "verdrehung", "verschiebung", "lagerkraefte")
 
 #: Womit ein Lager beginnt, das sich verschiebt oder dreht: um 0.001·L, um
-#: 0.001 rad -- ein Promille (Benutzer, 2026-12-17).
-VORGABE_ZWANG = "0.001"
+#: 0.001 rad -- ein Promille (Benutzer, 2026-12-17), gekuerzt geschrieben
+#: wie jede genaue Zahl (:func:`~opencivil.algebra.text.gekuerzt`).
+VORGABE_ZWANG = "1/1000"
 
 
 def _ist_zahl(wert: Any) -> bool:

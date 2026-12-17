@@ -1,5 +1,5 @@
 ---
-erzeugt: 5cedafc00aa4
+erzeugt: 61a5faa31977
 art: modul
 tags: [modul]
 ---
@@ -139,6 +139,7 @@ Ein Erzeugnis einer Sorte: Art, ⌀ in mm, Fläche in mm², Bezeichnung und sein
 - [[opencivil.stahlprofile.tabelle]]
 - [[opencivil.verbund.blechdecke]]
 - [[opencivil.verbund.duebel]]
+- [[opencivil.web.analytischdaten]]
 - [[opencivil.web.anzeige]]
 - [[opencivil.web.balkendaten]]
 - [[opencivil.web.boeschungsdaten]]

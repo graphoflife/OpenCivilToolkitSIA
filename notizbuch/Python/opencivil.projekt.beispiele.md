@@ -1,5 +1,5 @@
 ---
-erzeugt: 186aad7410be
+erzeugt: 23778e6c9bd0
 art: modul
 tags: [modul]
 ---
@@ -255,6 +255,20 @@ def _beweglich(p: Projekt) -> None
 
 Ein Träger auf zwei Rollen: nichts hält ihn waagrecht – eine Meldung statt einer Zahl.
 
+### _analytisch
+
+```python
+def _analytisch(p: Projekt) -> None
+```
+
+Zwei Balkensysteme analytisch. Ein Rahmen, der vieles einmal braucht –
+ein dehnstarrer Riegel, eine doppelt so steife Stütze mit Gelenk, ein
+Federlager und eine Drehfeder, eine Gleich-, eine Dreieckslast, eine
+Einzellast, ein Moment, ein Lager, das sich senkt, und eine
+Kombination –, vereinfacht in EI und q. Dazu ein einfacher Balken mit
+q und F, allgemein: dort haengt die Stelle des groessten Moments davon
+ab, wie F zu qL steht, und steht nicht da.
+
 ### _raumrahmen
 
 ```python
@@ -279,6 +293,7 @@ massgebenden Stellen ihres Stabs als Lastfälle zurück, mit M_z, V_y und T.
 
 ## Braucht
 
+- [[opencivil.core.sprache]]
 - [[opencivil.decke.feld]]
 - [[opencivil.decke.schnitt]]
 - [[opencivil.fachwerkmodell.verfahren]]

@@ -14,7 +14,7 @@ auffallen koennen -- ein Verweis auf ein geloeschtes Material, eine Platte
 ohne Bewehrung.
 
 DIE BAUTEILARTEN:
-Platte, Querschnittsanalyse, 2D- und 3D-Balkensystem, Decke, Durchstanzen,
+Platte, Querschnittsanalyse, 2D- und 3D-Balkensystem, Balkensystem analytisch, Decke, Durchstanzen,
 Fachwerkmodell, Mauerwerk, Grundbruch, Setzung, Pfahl, Böschung und Erdbeben haben je einen
 Steckbrief
 (:class:`Bauteilart`) in :data:`BAUTEILE` -- Liste in der Datei, Klasse der
@@ -38,6 +38,7 @@ durchgeht. Je Art ein Modul mit ihrer Baufunktion ``bauen``
 :mod:`~opencivil.projekt.aufbau.querschnittsanalyse`,
 :mod:`~opencivil.projekt.aufbau.balkensystem`,
 :mod:`~opencivil.projekt.aufbau.balkensystem3d`,
+:mod:`~opencivil.projekt.aufbau.balkensystem_analytisch`,
 :mod:`~opencivil.projekt.aufbau.decke`,
 :mod:`~opencivil.projekt.aufbau.durchstanzen`,
 :mod:`~opencivil.projekt.aufbau.fachwerkmodell`,
@@ -61,6 +62,7 @@ from opencivil.core.rechenwerk import Rechenwerk
 from opencivil.core.sprache import T
 from opencivil.projekt.balkensystem import BalkensystemEintrag
 from opencivil.projekt.balkensystem3d import Balkensystem3dEintrag
+from opencivil.projekt.balkensystem_analytisch import BalkensystemAnalytischEintrag
 from opencivil.projekt.boeschung import BoeschungEintrag
 from opencivil.projekt.decke import DeckeEintrag
 from opencivil.projekt.durchstanzen import DurchstanzEintrag
@@ -74,8 +76,8 @@ from opencivil.projekt.querschnittsanalyse import QuerschnittsanalyseEintrag
 from opencivil.projekt.setzung import SetzungEintrag
 
 from opencivil.projekt.aufbau import (
-    balkensystem, balkensystem3d, boeschung, decke, durchstanzen, erdbeben, fachwerkmodell,
-    grundbruch, mauerwerk, pfahl, platte, querschnittsanalyse, setzung,
+    balkensystem, balkensystem3d, balkensystem_analytisch, boeschung, decke, durchstanzen,
+    erdbeben, fachwerkmodell, grundbruch, mauerwerk, pfahl, platte, querschnittsanalyse, setzung,
 )
 from opencivil.projekt.aufbau.kern import (
     Aufbau, Bauteil, Befundquelle, baustoff_bauen, ueberschreibungen_setzen,
@@ -87,7 +89,8 @@ if TYPE_CHECKING:
     from opencivil.projekt.projekt import Projekt
 
 __all__ = [
-    "ANALYSE", "Aufbau", "BALKENSYSTEM", "BALKENSYSTEM3D", "BAUTEILE", "Bauteil", "Bauteilart",
+    "ANALYSE", "Aufbau", "BALKENSYSTEM", "BALKENSYSTEM3D", "BALKENSYSTEM_ANALYTISCH", "BAUTEILE",
+    "Bauteil", "Bauteilart",
     "DECKE", "DURCHSTANZEN", "ERDBEBEN", "FACHWERKMODELL",
     "GRUNDBRUCH", "PFAHL", "PLATTE", "SETZUNG", "aufbauen",
 ]
@@ -291,6 +294,12 @@ BALKENSYSTEM = Bauteilart("balkensystem", "balkensysteme", BalkensystemEintrag, 
 #: Die Kennungen u1, u2 ...: «r» tragen die Rahmen in der Ebene.
 BALKENSYSTEM3D = Bauteilart("balkensystem3d", "balkensysteme3d", Balkensystem3dEintrag, "u",
                             "balkensystem3d", "3D-Balkensysteme", balkensystem3d.bauen)
+#: Die Kennungen y1, y2 ...: «a» tragen die Analysen -- y, die Unbekannte einer Gleichung.
+#: Ihr Abschnitt heisst wie ihr Titel in der Seite, eine Vorlage: die Sperrklinke
+#: der Sprachen zaehlt keinen neuen deutschen Text.
+BALKENSYSTEM_ANALYTISCH = Bauteilart("balkensystem_analytisch", "balkensysteme_analytisch",
+                                     BalkensystemAnalytischEintrag, "y", "balkensystem_analytisch",
+                                     T("Balkensysteme analytisch"), balkensystem_analytisch.bauen)
 #: Die Kennungen e1, e2 ...: «d» tragen schon die Durchstanzstellen.
 DECKE = Bauteilart("decke", "decken", DeckeEintrag, "e", "decke", "Decken", decke.bauen)
 GRUNDBRUCH = Bauteilart("grundbruch", "grundbrueche", GrundbruchEintrag, "g",
@@ -327,6 +336,6 @@ ERDBEBEN = Bauteilart("erdbeben", "erdbeben", ErdbebenEintrag, "h", "erdbeben", 
 #: Mauerwerk, Grundbruch, Setzung, Pfahl und Böschung lesen nichts von den anderen.
 #: Wer alle Bauteile durchgeht (Lesen, Kennungen, Aufbau, Zwischenspeicher,
 #: Erkennen einer Datei), geht diese Liste durch.
-BAUTEILE: Tuple[Bauteilart, ...] = (PLATTE, ANALYSE, BALKENSYSTEM, BALKENSYSTEM3D, DECKE,
-                                     DURCHSTANZEN, FACHWERKMODELL, MAUERWERK, GRUNDBRUCH, SETZUNG,
-                                     PFAHL, BOESCHUNG, ERDBEBEN)
+BAUTEILE: Tuple[Bauteilart, ...] = (PLATTE, ANALYSE, BALKENSYSTEM, BALKENSYSTEM3D,
+                                     BALKENSYSTEM_ANALYTISCH, DECKE, DURCHSTANZEN, FACHWERKMODELL,
+                                     MAUERWERK, GRUNDBRUCH, SETZUNG, PFAHL, BOESCHUNG, ERDBEBEN)

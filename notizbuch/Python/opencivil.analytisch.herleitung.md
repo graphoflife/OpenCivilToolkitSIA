@@ -1,5 +1,5 @@
 ---
-erzeugt: 8f2e971a404f
+erzeugt: 83aef02784b6
 art: modul
 tags: [modul]
 ---
@@ -36,14 +36,6 @@ def schreiben(p: Protokoll, system: System, e: Ergebnis, extreme: Optional[Calla
 Die ganze Herleitung eines gerechneten Systems. `extreme` gibt je Fall,
 nach seinem Namen, die Extremwerte – wer sie schon hat, rechnet sie
 nicht zweimal ([[opencivil.analytisch.werk#AnalytischerBefund|AnalytischerBefund]]).
-
-### _zeichen_der_last
-
-```python
-def _zeichen_der_last(last) -> List[str]
-```
-
-In welchen Zeichen eine Last steht – eine Verschiebung in keinem.
 
 ### _steifigkeit
 
@@ -137,14 +129,6 @@ def wert(self, w: Extremwert, art: str) -> Mathe
 def gleichgewicht(self) -> None
 ```
 
-### _kommazahl
-
-```python
-def _kommazahl(x: float) -> str
-```
-
-Vier gueltige Ziffern – fuer eine Stelle oder einen Wert, der nur genaehert ist.
-
 
 ## Konstanten
 
@@ -174,3 +158,10 @@ Vier gueltige Ziffern – fuer eine Stelle oder einen Wert, der nur genaehert is
 ## Gebraucht von
 
 - [[opencivil.analytisch.werk]]
+
+## Formeln aus diesem Modul
+
+- [[Arbeitsgleiche Knotenkräfte, genau]] · `_ansaetze`
+- [[Gleichungssystem der Steifigkeitsmethode]] · `_ansaetze`
+- [[Steifigkeitsmatrix eines Stabs der Länge ℓ]] · `_ansaetze`
+- [[Verhältnisse ohne Einheiten]] · `_annahmen`

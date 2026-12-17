@@ -44,10 +44,13 @@ from __future__ import annotations
 import math
 from dataclasses import dataclass
 from fractions import Fraction
-from typing import Callable, List, Mapping, Sequence, Tuple
+from typing import AbstractSet, Any, Callable, List, Mapping, Optional, Sequence, Tuple
 
 from opencivil.algebra import Koeffizient, Polynom, Quotient, Zahl, geteilt, vorzeichen
-from opencivil.analytisch.modell import Steifigkeitsbezug, Vereinfachung
+from opencivil.analytisch.extremwerte import Extremwert, Stelle
+from opencivil.analytisch.modell import (
+    ZEICHEN_DER_LAST, Halt, Knotenlast, Stablast, Steifigkeitsbezug, System, Vereinfachung,
+)
 from opencivil.analytisch.rechnung import (
     ALPHA, EINHEIT_DER_ART, EINHEIT_DER_ZEICHEN, KAPPA, KAPPA_PHI, OMEGA, ZEICHEN, ZWANG, anteil,
 )
@@ -84,6 +87,9 @@ class Schrift:
     abstand: str
     """Zwischen zwei Faktoren, wo einer mehr als ein Buchstabe ist: EA L², q EA."""
 
+    ungefaehr: Callable[[str, str], str]
+    """Eine genaeherte Zahl mal einer Formel: ``≈ 0.06415·qL²``."""
+
     in_einer_zeile: bool
     """Ob ein Bruch in einer Zeile steht, ``a/b``: dann braucht ein Zaehler, der
     eine Summe ist, Klammern, und ein Nenner aus mehr als einem Teil auch."""
@@ -104,6 +110,7 @@ LATEX = Schrift(
     wurzel=lambda m: rf"\sqrt{{{m}}}",
     bruch=lambda oben, unten: rf"\frac{{{oben}}}{{{unten}}}",
     abstand=r"\,",
+    ungefaehr=lambda zahl, formel: rf"\approx {zahl}\,\cdot\,{formel}",
     in_einer_zeile=False,
 )
 
@@ -115,6 +122,7 @@ KLARTEXT = Schrift(
     wurzel=lambda m: f"√{m}",
     bruch=lambda oben, unten: f"{oben}/{unten}",
     abstand="·",
+    ungefaehr=lambda zahl, formel: f"≈ {zahl}·{formel}",
     in_einer_zeile=True,
 )
 
@@ -437,6 +445,29 @@ def laenge(x: Koeffizient, schrift: Schrift = LATEX) -> str:
     return vielfaches(x, "L", schrift)
 
 
+def kommazahl(x: float) -> str:
+    """Vier gueltige Ziffern -- fuer eine Stelle oder einen Wert, der nur genaehert ist."""
+    return f"{x:.4g}"
+
+
+def extremwert(w: Extremwert, art: str, v: Vereinfachung, schrift: Schrift = LATEX) -> str:
+    """Der Wert eines Extremwerts -- wo seine Stelle nur genaehert ist, ``≈ 0.06415·qL²``."""
+    if w.genau:
+        return formel(w.wert, art, v, schrift)
+    return schrift.ungefaehr(kommazahl(w.faktor), formel(w.form, art, v, schrift))
+
+
+def gleichung(zeichen: str, w: Extremwert, art: str, v: Vereinfachung, schrift: Schrift = LATEX) -> str:
+    """Ein Extremwert mit seinem Zeichen: ``M = qL²/8`` -- genaehert ``M ≈ 0.06415·qL²``."""
+    wert = extremwert(w, art, v, schrift)
+    return f"{zeichen} = {wert}" if w.genau else f"{zeichen} {wert}"
+
+
+def stelle(s: Stelle, schrift: Schrift = LATEX) -> str:
+    """Wo ein Extremwert liegt, ab dem Anfang des Stabs: ``L/2``, ``L/√3`` -- genaehert ``≈ 0.4226·L``."""
+    return laenge(s.x, schrift) if s.genau else schrift.ungefaehr(kommazahl(s.naeherung), "L")
+
+
 def polynom(p: Polynom | Quotient, schrift: Schrift = LATEX) -> str:
     """
     Ein Ausdruck ohne Einheiten, so wie er gerechnet wird -- in α, κ, κ_φ
@@ -497,8 +528,10 @@ def bezuege(v: Vereinfachung, schrift: Schrift = LATEX, *, steifigkeit: bool = T
     """
     Wie die Groessen zueinander stehen, als Gleichungen: ``EA = 1000·EI/L²``,
     ``F = qL``. Nur, was die Vereinfachung festlegt -- oder mit
-    ``fuer_die_zeichnung`` alles, womit gezeichnet wird. ``steifigkeit``,
-    ``federn`` (Weg, Drehung) und ``lasten`` sagen, was im System vorkommt.
+    ``fuer_die_zeichnung`` alles, womit gezeichnet wird; die Lasten dann
+    erst, wo mehr als ein Zeichen vorkommt (:func:`_lastbezug`).
+    ``steifigkeit``, ``federn`` (Weg, Drehung) und ``lasten`` sagen, was im
+    System vorkommt.
     """
     heraus = []
     if v.steifigkeit_fest or fuer_die_zeichnung:
@@ -516,8 +549,8 @@ def bezuege(v: Vereinfachung, schrift: Schrift = LATEX, *, steifigkeit: bool = T
                     faktor = Fraction(faktor) / Fraction(v.ea)
                     potenzen = {"EA": 1, "L": potenzen["L"] + 2}
             heraus.append(_gleichung(name, faktor, potenzen, schrift))
-    if v.lasten_fest or fuer_die_zeichnung:
-        bezug = v.lasten.value if v.lasten_fest else "q"
+    bezug = _lastbezug(v, lasten) if v.lasten_fest or fuer_die_zeichnung else None
+    if bezug is not None:
         je = {"q": Fraction(1), "F": Fraction(v.f), "M": Fraction(v.m)}
         einheit = {"q": {"q": 1, "L": 1}, "F": {"F": 1}, "M": {"M": 1, "L": -1}}
         for name in ("q", "F", "M"):
@@ -530,6 +563,83 @@ def bezuege(v: Vereinfachung, schrift: Schrift = LATEX, *, steifigkeit: bool = T
                     potenzen[f] = potenzen.get(f, 0) - e
             heraus.append(_gleichung(name, je[name] / je[bezug], potenzen, schrift))
     return heraus
+
+
+def _lastbezug(v: Vereinfachung, lasten: Sequence[str]) -> Optional[str]:
+    """
+    Worin die Lasten stehen: im gewaehlten Zeichen -- sonst, fuer die
+    Zeichnung, im ersten von q, F und M, das vorkommt, und in keinem, wo nur
+    eines vorkommt: eine Last allein zeichnet sich in jedem Massstab gleich,
+    und ein Balken nur mit F zeichnet sich nicht «mit F = qL».
+    """
+    if v.lasten_fest:
+        return v.lasten.value
+    if len(lasten) < 2:
+        return None
+    return next(z for z in ("q", "F", "M") if z in lasten)
+
+
+def bezuege_im_system(system: System, schrift: Schrift = LATEX, *,
+                      fuer_die_zeichnung: bool = False,
+                      veraenderliche: Optional[AbstractSet[str]] = None) -> List[str]:
+    """
+    :func:`bezuege` fuer ein System: mit den Federn und den Zeichen der
+    Lasten, die darin vorkommen -- ein Lager, das sich bewegt, in keinem.
+    Mit ``veraenderliche``, denen, die in Ergebnissen stehen, nur was darin
+    vorkommt: ein Verhaeltnis der Steifigkeiten, das dort steht, eine Last,
+    deren Zeichen dort steht -- im einfachen Balken etwa kein EA.
+    """
+    (weg, drehung), lasten = _im_system(system)
+    steifigkeit = True
+    if veraenderliche is not None:
+        steifigkeit = ALPHA in veraenderliche
+        weg, drehung = weg and KAPPA in veraenderliche, drehung and KAPPA_PHI in veraenderliche
+        lasten = [z for z in lasten if z in veraenderliche]
+    return bezuege(system.vereinfachung, schrift, steifigkeit=steifigkeit, federn=(weg, drehung),
+                   lasten=lasten, fuer_die_zeichnung=fuer_die_zeichnung)
+
+
+def verhaeltnisse(system: System) -> List[str]:
+    """
+    Welche Verhaeltnisse der Vereinfachung in den Formeln eines Systems
+    vorkommen, nach ihrem Feld: ``ea`` immer, ``k`` und ``k_phi`` mit einer
+    Feder in der Richtung, ``f`` und ``m``, wo eine Last in F oder M in
+    einem anderen Zeichen steht oder eine andere in ihm (:func:`_lastbezug`)
+    -- gleich, ob sie festliegen oder nur fuer die Zeichnung gelten (wie
+    :func:`bezuege`).
+    """
+    (weg, drehung), lasten = _im_system(system)
+    bezug = _lastbezug(system.vereinfachung, lasten)
+    andere = [z for z in lasten if z != bezug]
+
+    def kommt_vor(zeichen: str) -> bool:
+        if bezug is None:
+            return False
+        return bool(andere) if zeichen == bezug else zeichen in lasten
+
+    return ["ea", *(["k"] if weg else []), *(["k_phi"] if drehung else []),
+            *(["f"] if kommt_vor("F") else []), *(["m"] if kommt_vor("M") else [])]
+
+
+def _im_system(system: System) -> Tuple[Tuple[bool, bool], List[str]]:
+    """Ob Federn fuer Weg und Drehung vorkommen -- und in welchen Zeichen die Lasten stehen."""
+    federn = (any(_feder(h) for l in system.lager for h in (l.x, l.z)),
+              any(_feder(l.phi) for l in system.lager))
+    lasten = {z for f in system.lastfaelle for l in f.lasten for z in _zeichen_der_last(l)}
+    return federn, sorted(lasten)
+
+
+def _feder(halt: Halt) -> bool:
+    return not halt.frei and not halt.fest
+
+
+def _zeichen_der_last(last: Any) -> List[str]:
+    """In welchen Zeichen eine Last steht -- eine Verschiebung in keinem."""
+    if isinstance(last, Stablast):
+        return [ZEICHEN_DER_LAST.get(last.art, "")]
+    if isinstance(last, Knotenlast):
+        return [z for z, w in (("F", last.Fx), ("F", last.Fz), ("M", last.M)) if w]
+    return []
 
 
 def _gleichung(name: str, faktor: Fraction, potenzen: Mapping[str, int], schrift: Schrift) -> str:

@@ -364,4 +364,72 @@ SAETZE: Dict[str, str] = {
     "{was}: auf eine Linie klicken": "{was}: cliccare su una linea",
     "{was}: auf eine Linie oder einen Knoten klicken": "{was}: cliccare su una linea o [Knoten:un]",
     "{was}: auf einen Knoten mit Lager klicken": "{was}: cliccare su [Knoten:un] con [Auflager:un]",
+    "Ein Vielfaches von EA, etwa 2 oder 1/3 – ∞, getippt auch «inf»: der Stab dehnt sich nicht":
+        (
+            "Un multiplo di EA, ad esempio 2 o 1/3 – ∞, digitato anche «inf»: [Stab:il] non si "
+            "allunga"),
+    "Ein Vielfaches von EI, etwa 2 oder 1/3 – ∞, getippt auch «inf»: der Stab biegt sich nicht":
+        (
+            "Un multiplo di EI, ad esempio 2 o 1/3 – ∞, digitato anche «inf»: [Stab:il] non si "
+            "inflette"),
+    "Ein neuer Stab hat 1 · EI und 1 · EA – zu ändern, wenn er gewählt ist.":
+        "Una nuova [Stab:sg] ha 1 · EI e 1 · EA – da modificare quando è selezionata.",
+    (
+        "L die Bezugslänge, EI und EA die Steifigkeiten, k und k_φ die Federn, q, F und M die "
+        "Lasten – jede Zahl ist ein Vielfaches davon, genau als Bruch: 1/3, 0.25, ∞"):
+        (
+            "L la lunghezza di riferimento, EI e EA [Steifigkeit:i], k e k_φ le molle, q, F e M "
+            "[Last:i] – ogni numero ne è un multiplo, esatto come frazione: 1/3, 0.25, ∞"),
+    "Senkrecht und waagrecht je Länge der Projektion statt je Länge des Stabs":
+        (
+            "In verticale e orizzontale per lunghezza di proiezione invece che per lunghezza di "
+            "[Stab:sg]"),
+    "Stab – mit 1 · EI und 1 · EA, zu ändern, wenn er gewählt ist":
+        "[Stab:Sg] – con 1 · EI e 1 · EA, da modificare quando è selezionata",
+    "Wo die Last steht: als Anteil der Stablänge ℓ ab ihrem Anfang, etwa 1/3":
+        (
+            "Dove si trova [Last:il]: come frazione della lunghezza ℓ [Stab:del] dal suo inizio, "
+            "ad esempio 1/3"),
+    "alle Lasten in diesem einen Zeichen, etwa F = q · L":
+        "tutti [Last:i] in quest’unico simbolo, ad esempio F = q · L",
+    "alle Steifigkeiten in diesem einen Zeichen, etwa EA = 1000 · EI/L²":
+        "tutte [Steifigkeit:i] in quest’unico simbolo, ad esempio EA = 1000 · EI/L²",
+    "das verschobene System, überhöht – je Stab der grösste Ausschlag":
+        "il sistema spostato, amplificato – per [Stab:sg] [Verschiebung:il] massimo",
+    (
+        "die Bilder brauchen Zahlen: sie zeichnen mit L, EI und q gleich 1 und den Verhältnissen "
+        "hier – auch wo die Formeln allgemein bleiben"):
+        (
+            "le figure hanno bisogno di numeri: sono tracciate con L, EI e q pari a 1 e i rapporti"
+            " qui – anche dove le formule restano generali"),
+    "die Lagerkräfte auf das Tragwerk, als Formel":
+        "[Auflagerkraft:i] [Tragwerk:sul], come formula",
+    (
+        "die Zugseite: an einem neuen Stab unten, an einem senkrechten links – im Fenster des "
+        "Stabs umzuschalten"):
+        (
+            "il lato teso: in basso su una nuova [Stab:sg], a sinistra su una verticale – da "
+            "cambiare nella finestra [Stab:del]"),
+    "in EI oder EA": "in EI o EA",
+    "in q, F oder M": "in q, F o M",
+    "je Länge der Projektion": "per lunghezza di proiezione",
+    "je Stab der Verlauf als Formel, positiv auf der Seite der gestrichelten Faser":
+        "l’andamento per [Stab:sg] come formula, positivo dal lato della fibra tratteggiata",
+    (
+        "je Stab die Verschiebung in x und z des Systems und die Verdrehung, als Formel – u_x und "
+        "u_z quer zum Stab zu der Seite, in die ihre Achse zeigt"):
+        (
+            "per [Stab:sg] [Verschiebung:il] in x e z del sistema e [Verdrehung:il], come formula "
+            "– u_x e u_z trasversali [Stab:al], verso il lato in cui punta il loro [Achse:sg]"),
+    "jede Formel behält EI, EA, k, k_φ und q, F, M – bei grossen Systemen werden sie lang":
+        "ogni formula mantiene EI, EA, k, k_φ e q, F, M – nei sistemi grandi diventano lunghe",
+    (
+        "wo ein grösster oder kleinster Wert liegt, als Vielfaches von L ab dem Anfang des Stabs –"
+        " nur, wo sie nicht davon abhängt, wie die Zeichen zueinander stehen"):
+        (
+            "dove si trova un valore massimo o minimo, come multiplo di L dall’inizio [Stab:del] –"
+            " solo dove la posizione non dipende da come i simboli stanno tra loro"),
+    "x nach rechts, z nach oben, in Vielfachen von L":
+        "x verso destra, z verso l’alto, in multipli di L",
+    "{art} als Vielfaches von {zeichen}": "{art} come multiplo di {zeichen}",
 }

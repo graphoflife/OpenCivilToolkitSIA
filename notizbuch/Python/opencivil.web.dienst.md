@@ -1,5 +1,5 @@
 ---
-erzeugt: 4fc648fc8100
+erzeugt: 9c38c5379555
 art: modul
 tags: [modul]
 ---
@@ -332,6 +332,19 @@ Bis 2026-12-11 las die Anfrage das ganze Projekt, im Pruefprojekt 27 ms
 je Feld, sah hinter einem Widerspruch, der schon dastand, keinen neuen,
 und fand kein Material; der Name eines Falls hatte eine eigene Anfrage.
 
+### genaue_zahl
+
+```python
+@anfrage
+def genaue_zahl(text: str, unendlich: bool=False) -> Dict[str, Any]
+```
+
+Eine getippte genaue Zahl, wie sie abgelegt wird
+([[opencivil.algebra.text#gekuerzt|gekuerzt]]): `{text}` – «0.25» kommt
+als «1/4» zurueck –, oder `{grund}`, warum sie keine ist. Das Feld
+einer genauen Zahl fragt so, bevor es sie nimmt; ob sie in ihren Bereich
+passt, fragt es danach wie jedes Feld ([[opencivil.web.dienst#eintrag_pruefen|eintrag_pruefen]]).
+
 ### _eintragsklasse
 
 ```python
@@ -453,7 +466,7 @@ Das Fachwerkmodell, das `kennung` nennt – sonst ist die Anfrage falsch.
 
 ```python
 @anfrage
-def balkensystem_bearbeiten(projekt: Projekt, kennung: str, aktion: str, linie: str='', stelle: Optional[float]=None, anteil: Optional[float]=None, punkt: Optional[Sequence[float]]=None, linien: Sequence[str]=()) -> Dict[str, Any]
+def balkensystem_bearbeiten(projekt: Projekt, kennung: str, aktion: str, linie: str='', stelle: Optional[float]=None, anteil: Optional[GenaueZahl]=None, punkt: Optional[Sequence[GenaueZahl]]=None, linien: Sequence[str]=()) -> Dict[str, Any]
 ```
 
 Teilt eine Linie oder kehrt Linien um – im Kern, weil dabei Lastwerte
@@ -571,6 +584,7 @@ entspricht dem, was der Server ueber HTTP melden wuerde.
 
 ## Braucht
 
+- [[opencivil.algebra.text]]
 - [[opencivil.bericht.latex_dokument]]
 - [[opencivil.bericht.markdown]]
 - [[opencivil.bewehrungssuche]]

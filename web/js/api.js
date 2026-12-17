@@ -199,6 +199,8 @@ export const api = {
    * in der er steht, `alt` er, wie er ist, `neu`, wie er würde.
    */
   eintragPruefen: (liste, alt, neu) => ruf('eintrag_pruefen', { liste, alt, neu }),
+  // Eine genaue Zahl, gekürzt: «0.25» → «1/4» -- oder warum sie keine ist.
+  genaueZahl: (text, unendlich) => ruf('genaue_zahl', { text, unendlich }),
   /** Ohne `ziele` alles; mit `ziele` genau diese samt dem, was sie brauchen. */
   rechnen: (projekt, ziele) => ruf('rechnen', { projekt, ziele }),
   /** Sucht die kleinste Bewehrung und gibt das geänderte Projekt zurück. */

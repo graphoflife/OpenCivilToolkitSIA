@@ -109,6 +109,21 @@ class TestFormel(unittest.TestCase):
                                     federn=(False, False), lasten=("q",)),
                          ["EA = 1000EI/L²"])
 
+    def test_bezuege_fuer_die_zeichnung(self):
+        """
+        Allgemein gilt fuer die Zeichnung eine Last erst, wo mehr als ein
+        Zeichen vorkommt -- im ersten von q, F und M: «F = qL» neben q, aber
+        «M = FL» ohne q und nichts, wo F allein steht.
+        """
+        def gezeichnet(*lasten):
+            return ds.bezuege(ALLGEMEIN, ds.KLARTEXT, steifigkeit=False, federn=(False, False),
+                              lasten=lasten, fuer_die_zeichnung=True)
+
+        self.assertEqual(gezeichnet("F"), [])
+        self.assertEqual(gezeichnet("F", "q"), ["F = qL"])
+        self.assertEqual(gezeichnet("F", "M"), ["M = FL"])
+        self.assertEqual(gezeichnet("F", "M", "q"), ["F = qL", "M = qL²"])
+
 
 def _gelesen(x: Extreme, art: str, v: Vereinfachung = ALLGEMEIN):
     """Die Extremwerte in Klartext: ``(Art, Wert, Stellen)``."""

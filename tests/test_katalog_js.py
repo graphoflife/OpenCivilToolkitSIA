@@ -85,22 +85,28 @@ class TestKatalogpfade(unittest.TestCase):
         Ein Balkensystem liest seinen Katalog ueber ``systemkatalog(art, ...)``
         (bs_teile.js) -- eben und im Raum mit denselben Schluesseln. Jeder
         feste Pfad dahinter steht darum in beiden Katalogen, und jede Klasse,
-        die einer nennt, hat ihre Feldangaben und ihre Vorlage.
+        die einer nennt, hat ihre Feldangaben und ihre Vorlage. Die Module
+        nur des Systems analytisch (analytisch.js, an_diagramme.js) lesen
+        seinen Katalog; was die gemeinsamen nur fuer es lesen, steht in
+        einem Zweig ``za.genau`` und ist hier nicht zu sehen -- das zeigt
+        der Browser.
         """
         arten = ("balkensystem", "balkensystem3d")
+        analytisch = ("balkensystem_analytisch",)
         self.assertEqual(set(self.katalog[arten[0]]), set(self.katalog[arten[1]]))
         gefunden = list(aufrufe("systemkatalog"))
         self.assertGreater(len(gefunden), 20)
         for datei, argumente in gefunden:
             pfad = feste_teile(argumente[1:])
-            for art in arten:
+            for art in analytisch if datei in ("analytisch.js", "an_diagramme.js") else arten:
                 with self.subTest(datei=datei, art=art, pfad=pfad):
                     self.nachschlagen([art, *pfad])
-        for art in arten:
+        for art in (*arten, *analytisch):
             for rolle, klasse in self.katalog[art]["klassen"].items():
                 with self.subTest(art=art, rolle=rolle):
                     self.nachschlagen(["felder", klasse])
-                    self.nachschlagen(["vorlagen", klasse])
+                    if rolle != "system":
+                        self.nachschlagen(["vorlagen", klasse])
 
 
 if __name__ == "__main__":

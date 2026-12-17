@@ -1,5 +1,5 @@
 ---
-erzeugt: 11f2defed2c3
+erzeugt: a07f0a936fbb
 art: formel
 tags: [formel]
 ---
@@ -14,11 +14,13 @@ $$
 
 ## Im Code
 
+- [[opencivil.analytisch.herleitung|_ansaetze]]
 - [[opencivil.stabwerk.herleitung|_ansaetze]]
 
 ## Themen
 
 - [[Steifigkeitsmethode]]
+- [[Balkensystem analytisch]]
 
 <!-- Ab hier von Hand: bleibt beim Neuerzeugen erhalten -->
 

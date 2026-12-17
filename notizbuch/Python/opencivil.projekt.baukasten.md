@@ -1,5 +1,5 @@
 ---
-erzeugt: 09a3f1b8bf2c
+erzeugt: 1fc0575eb8bb
 art: modul
 tags: [modul]
 ---
@@ -255,6 +255,17 @@ def balkensystem3d(self, name: str, **felder: Any) -> Balkensystem3dEintrag
 Ein leeres 3D-Balkensystem, ein Rahmen im Raum – gezeichnet wie das
 ebene ([[opencivil.projekt.baukasten#Baukasten.balkensystem|balkensystem]]), mit Punkten `(x, y, z)` in m.
 
+#### Baukasten.balkensystem_analytisch
+
+```python
+def balkensystem_analytisch(self, name: str, **felder: Any) -> BalkensystemAnalytischEintrag
+```
+
+Ein leeres Balkensystem analytisch, ein ebener Rahmen in Zeichen –
+gezeichnet wie das Balkensystem ([[opencivil.projekt.baukasten#Baukasten.balkensystem|balkensystem]]), mit Punkten
+in Vielfachen von L und Werten als Vielfache von EI, EA, q, F und M:
+`1`, `"1/3"`, `Fraction(1, 3)`.
+
 #### Baukasten.decke
 
 ```python
@@ -420,6 +431,7 @@ passende – bei Platte, Durchstanzen und Pfahl gleich.
 - [[opencivil.material.mauerwerk]]
 - [[opencivil.projekt.balkensystem]]
 - [[opencivil.projekt.balkensystem3d]]
+- [[opencivil.projekt.balkensystem_analytisch]]
 - [[opencivil.projekt.boeschung]]
 - [[opencivil.projekt.decke]]
 - [[opencivil.projekt.durchstanzen]]

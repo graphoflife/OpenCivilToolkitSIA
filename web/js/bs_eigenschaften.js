@@ -22,12 +22,14 @@ import {
   VAR, gemeinsam, mitVar, wahlBlock, wahlSchalter,
 } from './bausteine.js';
 import {
-  knotenlastart, lastart, lastVon, materialname, systemkatalog, werkzeuglastart, werkzeuglastarten,
+  istStab, knotenlastart, lastart, lastVon, materialname, mitQuerschnitt, systemkatalog, werkzeuglastart,
+  werkzeuglastarten,
 } from './bs_teile.js';
 import { texte } from './bs_texte.js';
+import { zahlen } from './bs_zahlen.js';
 import {
-  auswahlEigenschaften, auswahltitel, frischeAntwort, jaNein, laengenzeile, lagefelder, meldungszeilen, vorgabe,
-  zahlfeldMitVar, zugleich,
+  auswahlEigenschaften, auswahltitel, bruchfeldMitVar, frischeAntwort, jaNein, laengenzeile, lagefelder,
+  meldungszeilen, vorgabe, zahlfeldMitVar, zugleich,
 } from './cad_app.js';
 import { knotenname } from './cad_modell.js';
 import { cadZeile, schalterzeile } from './cad_palette.js';
@@ -159,6 +161,8 @@ function materialWahl(art, z, bringt, gewaehlt, setzen) {
 function lastFelder(a, wert, setzen, ort) {
   const amKnoten = ort === 'knoten';
   const aufLinie = ort === 'linie';
+  // Zahlen mit Einheit, im System analytisch Vielfache ihres Zeichens (bs_zahlen.js).
+  const za = zahlen(a.bs.art);
   const art = (amKnoten ? knotenlastart : aufLinie ? lastart : werkzeuglastart)(a.bs.art, wert('art'));
   const alle = systemkatalog(a.bs.art, 'richtungen');
   const knotenrichtungen = systemkatalog(a.bs.art, 'knotenrichtungen');
@@ -170,22 +174,24 @@ function lastFelder(a, wert, setzen, ort) {
       werte: mitVar(richtungen, wert('richtung')), gewaehlt: wert('richtung'), setzen: setzen('richtung'),
       titel: art.kraft ? text.kraftrichtung : text.momentrichtung, klasse: '.ist-umbruch',
     })) : null,
-    cadZeile(art.verteilt ? t('Anfang') : t('Wert'), zahlfeldMitVar({
+    cadZeile(art.verteilt ? t('Anfang') : t('Wert'), za.feld({
       wert: wert(wertFeld), schritt: 5,
       titel: art.kraft ? t('Positiv in Pfeilrichtung') : art.zwang ? text.drehsinn : text.momentsinn,
       beiAenderung: setzen(wertFeld),
-    }), art.einheit),
-    art.verteilt ? cadZeile(t('Ende'), zahlfeldMitVar({
+    }), za.einheit(art.einheit)),
+    art.verteilt ? cadZeile(t('Ende'), za.feld({
       wert: wert('wert_b'), schritt: 5, leer: null, platzhalter: t('wie Anfang'),
       titel: t('Wert am Ende der Linie – leer: wie am Anfang'), beiAenderung: setzen('wert_b'),
-    }), art.einheit) : null,
-    !art.verteilt && aufLinie ? cadZeile(t('Stelle'), zahlfeldMitVar({
+    }), za.einheit(art.einheit)) : null,
+    !art.verteilt && aufLinie ? cadZeile(t('Stelle'), za.feld({
       wert: wert('stelle'), schritt: 5, angabe: feldangabe(a.bs.klassen.stablast, 'stelle'),
-      titel: t('Wo die Last steht: in % der Linie ab ihrem Anfang'), beiAenderung: setzen('stelle'),
-    }), '%') : null,
+      titel: za.genau ? t('Wo die Last steht: als Anteil der Stablänge ℓ ab ihrem Anfang, etwa 1/3')
+        : t('Wo die Last steht: in % der Linie ab ihrem Anfang'),
+      beiAenderung: setzen('stelle'),
+    }), za.stelle.einheit) : null,
     art.verteilt && art.kraft && wert('richtung') !== VAR && stellung(alle, wert('richtung')).im_system && aufLinie
       ? schalterzeile(t('projiziert'), jaNein(wert('projiziert'), setzen('projiziert'),
-        text.projiziert), t('je m Projektion')) : null,
+        text.projiziert), za.genau ? t('je Länge der Projektion') : t('je m Projektion')) : null,
   ];
 }
 
@@ -210,7 +216,11 @@ export function neuEigenschaften(a, werkzeug) {
   const z = a.adapter.zeichnung();
   const neu = () => a.neuZeichnen();
   let inhalt = [];
-  if (werkzeug === 'linie') {
+  if (werkzeug === 'linie' && !mitQuerschnitt(a.bs.art)) {
+    inhalt = [el('p.cad-hinweis-klein', {
+      text: t('Ein neuer Stab hat 1 · EI und 1 · EA – zu ändern, wenn er gewählt ist.'),
+    })];
+  } else if (werkzeug === 'linie') {
     const v = a.bs.vorgaben.linie;
     const art = a.bs.art;
     const querschnitt = vorgabeQuerschnitt(a, z);
@@ -232,7 +242,11 @@ export function neuEigenschaften(a, werkzeug) {
       }),
       wahlBlock(t('Art'), wahlSchalter({
         werte: werkzeuglastarten(a.bs.art).map((x) => ({
-          wert: x.wert, beschriftung: x.beschriftung, titel: t('{art} in {einheit}', { art: x.beschriftung, einheit: x.einheit }),
+          wert: x.wert,
+          beschriftung: x.beschriftung,
+          titel: zahlen(a.bs.art).genau
+            ? t('{art} als Vielfaches von {zeichen}', { art: x.beschriftung, zeichen: x.einheit })
+            : t('{art} in {einheit}', { art: x.beschriftung, einheit: x.einheit }),
         })),
         gewaehlt: wert('art'), setzen: (w) => { lastartWechseln(a, v, w); setzen('art')(w); }, klasse: '.ist-umbruch',
         titel: t('Verteilt liegt eine Last auf der ganzen Linie; einzeln dort, wo geklickt wird, oder an einem Knoten. Ein Lager, das sich verschiebt oder dreht, an seinem Knoten.'),
@@ -303,21 +317,29 @@ function lagerFelder(a, z, knoten) {
   // was nur für einige gilt.
   if (lager.some((l) => !l)) return zeilen;
   const { wert, setzen: richtungSetzen } = zugleich(a, z, 'lager', lager.map((l) => l.kennung));
-  for (const { feld, zeichen } of systemkatalog(a.bs.art, 'lagerfelder')) {
+  for (const { feld, zeichen, feder } of systemkatalog(a.bs.art, 'lagerfelder')) {
     const halt = wert(feld);
     zeilen.push(richtungszeile(zeichen, wahlSchalter({
       werte: mitVar(systemkatalog(a.bs.art, 'halt'), halt), gewaehlt: halt, setzen: richtungSetzen(feld),
       titel: t('Halt in {richtung}', { richtung: zeichen }),
     })));
-    if (halt === 'feder') {
-      const angabe = feldangabe(a.bs.klassen.lager, `k_${feld}`);
-      zeilen.push(cadZeile(`  k_${zeichen}`, zahlfeldMitVar({
-        wert: wert(`k_${feld}`), schritt: 1000, angabe,
-        titel: t('Federsteifigkeit in {richtung}', { richtung: zeichen }), beiAenderung: richtungSetzen(`k_${feld}`),
-      }), angabe.einheit));
-    }
+    if (halt === 'feder') zeilen.push(federzeile(a, wert, richtungSetzen, { feld, zeichen, feder }));
   }
   return zeilen;
+}
+
+/**
+ * Die Steifigkeit der Feder eines Lagers in einer Richtung: mit Einheit,
+ * im System analytisch ein Vielfaches von k oder k_φ (`feder` der Richtung
+ * im Katalog).
+ */
+function federzeile(a, wert, setzen, { feld, zeichen, feder }) {
+  const za = zahlen(a.bs.art);
+  const angabe = feldangabe(a.bs.klassen.lager, `k_${feld}`);
+  return cadZeile(`  k_${zeichen}`, za.feld({
+    wert: wert(`k_${feld}`), schritt: 1000, angabe,
+    titel: t('Federsteifigkeit in {richtung}', { richtung: zeichen }), beiAenderung: setzen(`k_${feld}`),
+  }), za.genau ? za.einheit(feder) : angabe.einheit);
 }
 
 /**
@@ -410,11 +432,38 @@ function drehwinkelzeile(a, wert, setzen) {
   }), angabe.einheit);
 }
 
+/** Wie die Steifigkeiten eines Stabs im System analytisch heissen, je Feld der Linie. */
+const STEIFIGKEITEN = {
+  ei: {
+    name: t('Biegesteifigkeit'),
+    titel: t('Ein Vielfaches von EI, etwa 2 oder 1/3 – ∞, getippt auch «inf»: der Stab biegt sich nicht'),
+  },
+  ea: {
+    name: t('Dehnsteifigkeit'),
+    titel: t('Ein Vielfaches von EA, etwa 2 oder 1/3 – ∞, getippt auch «inf»: der Stab dehnt sich nicht'),
+  },
+};
+
+/**
+ * Im System analytisch: die Steifigkeiten der gewählten Stäbe als
+ * Vielfache von EI und EA -- «∞» heisst biege- oder dehnstarr. Welche
+ * Felder es sind und ob sie ∞ nehmen, sagt der Katalog (`felder` der
+ * Linie).
+ */
+function steifigkeitszeilen(a, wert, setzen) {
+  return Object.entries(katalog('felder', a.bs.klassen.linie)).filter(([, f]) => f.bruch)
+    .map(([feld, f]) => cadZeile(STEIFIGKEITEN[feld]?.name ?? f.heisst, bruchfeldMitVar({
+      wert: wert(feld), unendlich: f.unendlich, titel: STEIFIGKEITEN[feld]?.titel, beiAenderung: setzen(feld),
+    }), `· ${f.heisst}`));
+}
+
 /**
  * Eine Linie: Querschnitt -- «kein Stab» heisst nur eine Linie --, beim
  * Stab das Material, die Zugseite oder im Raum der Drehwinkel β und die
  * Gelenke. Die Bettung steht eingeklappt darunter: sie braucht man selten
- * (Benutzer, 2026-10-23).
+ * (Benutzer, 2026-10-23). Im System analytisch ist jede Linie ein Stab, mit
+ * einem Vielfachen von EI und EA statt Querschnitt und Material, und ohne
+ * Bettung.
  */
 function linienEigenschaften(a, z, linien) {
   // Ein neuer Stab bekommt das Material, das das Werkzeug vorgibt -- sonst fehlte es ihm.
@@ -422,22 +471,24 @@ function linienEigenschaften(a, z, linien) {
     if (feld === 'querschnitt' && l.querschnitt && !l.material) l.material = vorgabeMaterial(a, zz);
   });
   const art = a.bs.art;
-  const staebe = gewaehlt.filter((l) => l.querschnitt);
+  const staebe = gewaehlt.filter(istStab);
   const material = gemeinsam(staebe.map((l) => l.material));
   // Die gestrichelte Faser legt der Drehwinkel β, wo die Linie einen hat --
   // im Raum --, sonst ihre Richtung: dort heisst der Schalter Zugseite. Bis
   // 2026-12-11 fragte die Seite, ob das System im Raum liegt.
   const mitDrehung = 'drehung' in katalog('felder', a.bs.klassen.linie);
-  const inhalt = [
+  const querschnitte = mitQuerschnitt(art);
+  const inhalt = querschnitte ? [
     cadZeile(t('Querschnitt'), querschnittWahl(art, z, wert('querschnitt'), setzen('querschnitt'), material)),
     nurMitMaterialHinweis(art, z, material),
-  ];
+  ] : steifigkeitszeilen(a, wert, setzen);
   if (staebe.length) {
     // «gemäss Querschnitt» nur, wenn jeder Querschnitt der gewählten Stäbe eines mitbringt.
-    const bringt = staebe.every((l) => bringtMaterial(art, z.querschnitte.find((q) => q.kennung === l.querschnitt)));
+    const bringt = querschnitte
+      && staebe.every((l) => bringtMaterial(art, z.querschnitte.find((q) => q.kennung === l.querschnitt)));
     const { gelenk } = texte(art);
     inhalt.push(
-      cadZeile(t('Material'), materialWahl(art, z, bringt, material, setzen('material'))),
+      querschnitte ? cadZeile(t('Material'), materialWahl(art, z, bringt, material, setzen('material'))) : null,
       mitDrehung ? null : zugseitenzeile(a, z, linien),
       schalterzeile(t('Gelenk Anfang'), jaNein(wert('gelenk_anfang'), setzen('gelenk_anfang'),
         t('{gelenk} am Anfang', { gelenk }))),
@@ -448,13 +499,17 @@ function linienEigenschaften(a, z, linien) {
   if (mitDrehung) inhalt.push(drehwinkelzeile(a, wert, setzen));
   const linienlager = systemkatalog(art, 'linienlager');
   const gebettet = gewaehlt.some((l) => linienlager.some(({ feld }) => l[feld] !== 'frei'));
-  inhalt.push(el('button.cad-aufklapper', {
-    type: 'button', text: `${a.bs.bettungOffen ? '▾' : '▸'} ${gebettet ? t('Bettung · gesetzt') : t('Bettung')}`,
-    title: t('Linienlager {lager}: fest oder gebettet', { lager: linienlager.map((x) => x.kurz).join(', ') }),
-    on: { click: () => { a.bs.bettungOffen = !a.bs.bettungOffen; a.neuZeichnen(); } },
-  }));
-  if (a.bs.bettungOffen) inhalt.push(...lagerAnLinie(a, wert, setzen));
-  if (gewaehlt.length === 1) inhalt.push(laengenzeile(a, z, gewaehlt[0]));
+  // Linienlager hat das System analytisch nicht: ihre Lösung wäre kein Polynom.
+  if (linienlager.length) {
+    inhalt.push(el('button.cad-aufklapper', {
+      type: 'button', text: `${a.bs.bettungOffen ? '▾' : '▸'} ${gebettet ? t('Bettung · gesetzt') : t('Bettung')}`,
+      title: t('Linienlager {lager}: fest oder gebettet', { lager: linienlager.map((x) => x.kurz).join(', ') }),
+      on: { click: () => { a.bs.bettungOffen = !a.bs.bettungOffen; a.neuZeichnen(); } },
+    }));
+    if (a.bs.bettungOffen) inhalt.push(...lagerAnLinie(a, wert, setzen));
+  }
+  // Im System analytisch sagt der Kern die Länge genau: «√2·L».
+  if (gewaehlt.length === 1) inhalt.push(laengenzeile(a, z, gewaehlt[0], a.bs.laengen?.[gewaehlt[0].kennung]));
   inhalt.push(...meldungszeilen(a, linien));
   return {
     titel: auswahltitel(a, linien, 'linien'),

@@ -63,16 +63,17 @@ import {
 } from './cad_app.js';
 import { NAEHE } from './cad_eingabe.js';
 import {
-  abstand, aufStrecke, einheit, innen, minus, skalar,
+  KOORDINATEN, abstand, aufStrecke, einheit, innen, minus, skalar,
 } from './cad_modell.js';
 import {
   GROESSE, faserSymbol, gelenkSymbol, imBild, kraft, kraftband, lagerSymbol, linienlagerSymbol,
   moment, momentband, raumlagerSymbol, unbestimmtSymbol,
 } from './bs_symbole.js';
 import {
-  elemente, knotenlastart, lagertext, lastart, lastrichtung, lastVon, naechsteLast, systemart,
-  systemkatalog, systemliste, werkzeuglastart,
+  elemente, istStab, knotenlastart, lagertext, lastart, lastrichtung, lastVon, mitQuerschnitt, naechsteLast,
+  systemart, systemkatalog, systemliste, werkzeuglastart,
 } from './bs_teile.js';
+import { KOORDINATEN_GENAU, zahlen } from './bs_zahlen.js';
 import { el, melden, svgEl, wegDurch } from './dom.js';
 import { aktiverLastfall, lastfallFuerNeue, lastfallLeiste } from './lastfaelle.js';
 import { t } from './sprache.js';
@@ -92,6 +93,23 @@ const EINSTELLUNG = {
   stellen: 3,
   massstab: [0.2, 20000],
   verbunden: true,
+};
+
+/**
+ * Das Balkensystem analytisch: Lagen in Vielfachen von L, als Bruch
+ * gespeichert (bs_zahlen.js), das Raster in Achteln bis Ganzen -- jede Linie
+ * ist ein Stab, mit 1 · EI und 1 · EA.
+ */
+const EINSTELLUNG_GENAU = {
+  ...EINSTELLUNG,
+  werkzeuge: [
+    { name: 'linie', text: t('Stab'), zeichen: 'cad-linie', taste: 'l', form: 'linie',
+      titel: t('Stab – mit 1 · EI und 1 · EA, zu ändern, wenn er gewählt ist') },
+    ...EINSTELLUNG.werkzeuge.slice(1),
+  ],
+  einheit: 'L',
+  raster: { stufen: [1 / 8, 1 / 6, 1 / 4, 1 / 3, 1 / 2, 1], vorgabe: 1 / 2 },
+  koordinaten: KOORDINATEN_GENAU,
 };
 
 // ===========================================================================
@@ -153,9 +171,10 @@ function adapter(kennung) {
     kennung, art, klassen, vorgaben: vorgabenNeu(klassen), lastfall: null, achsen: {},
   };
   const achsen = systemkatalog(art, 'achsen');
+  const einstellung = zahlen(art).genau ? EINSTELLUNG_GENAU : EINSTELLUNG;
   return {
     bs,
-    einstellung: EINSTELLUNG,
+    einstellung,
     achsen,
     arten: elemente(art),
     leisteZusatz: () => {
@@ -179,9 +198,11 @@ function adapter(kennung) {
       },
       rahmen: lastenRahmen,
     },
-    umriss: () => umriss(eintragVon(kennung), achsen),
+    umriss: () => umriss(eintragVon(kennung), achsen, einstellung.koordinaten),
     nehmen: (_, { zeichnung }) => {
       if (zeichnung.achsen) bs.achsen = zeichnung.achsen;
+      // Im System analytisch je Linie ihre Länge, genau: «√2·L».
+      if (zeichnung.laengen) bs.laengen = zeichnung.laengen;
       return zeichnung.uebersicht;
     },
     eigenschaften,
@@ -191,23 +212,25 @@ function adapter(kennung) {
       a, kennungen.map((linie) => ({ aktion: 'teilen', linie, anteil: 0.5 })), kennungen),
     umkehren: (a, kennungen, auswahlDanach = kennungen) => kernBearbeiten(
       a, [{ aktion: 'umkehren', linien: kennungen }], auswahlDanach),
-    linieTeilen: (a, linie, p) => kernBearbeiten(a, [{ aktion: 'teilen', linie, punkt: p }], [linie]),
+    // Der Punkt, wie die Zeichnung ihn schriebe -- im System analytisch ein Bruch.
+    linieTeilen: (a, linie, p) => kernBearbeiten(
+      a, [{ aktion: 'teilen', linie, punkt: p.map(a.modell.koordinaten.schreiben) }], [linie]),
   };
 }
 
 /**
  * Wie ein Element heisst: wie jedes Teil einer Zeichnung (`teilname`), eine
- * Linie mit Querschnitt aber «Stab». Bis 2026-12-11 erkannte es die Art an
- * Vorsilben, die hier noch einmal standen.
+ * Linie, die ein Stab ist (`istStab`), aber «Stab». Bis 2026-12-11 erkannte
+ * es die Art an Vorsilben, die hier noch einmal standen.
  */
 function elementname(a, kennung) {
   const linie = eintragVon(a.bs.kennung)?.linien.find((l) => l.kennung === kennung);
-  return linie?.querschnitt ? t('Stab {stab}', { stab: kennung }) : teilname(a, kennung);
+  return linie && istStab(linie) ? t('Stab {stab}', { stab: kennung }) : teilname(a, kennung);
 }
 
 function neuText(a, werkzeug) {
-  if (werkzeug === 'linie') return vorgabeQuerschnitt(a, a.adapter.zeichnung()) ? t('Stab') : t('Linie');
-  return t('Knoten');
+  if (werkzeug !== 'linie') return t('Knoten');
+  return !mitQuerschnitt(a.bs.art) || vorgabeQuerschnitt(a, a.adapter.zeichnung()) ? t('Stab') : t('Linie');
 }
 
 /**
@@ -225,10 +248,8 @@ function linieAnlegen(a, z, von, bis) {
   const r = systemkatalog(a.bs.art, 'laufrichtungen')
     .find((x) => Math.abs(skalar(d, x)) > 1e-9 * Math.hypot(...d));
   if (r && skalar(d, r) < 0) [von, bis] = [bis, von];
-  z.linien.push({
-    ...ausVorlage(a.bs.klassen.linie), kennung, von, bis,
-    querschnitt, material: querschnitt ? vorgabeMaterial(a, z) : '',
-  });
+  const stab = mitQuerschnitt(a.bs.art) ? { querschnitt, material: querschnitt ? vorgabeMaterial(a, z) : '' } : {};
+  z.linien.push({ ...ausVorlage(a.bs.klassen.linie), kennung, von, bis, ...stab });
   return kennung;
 }
 
@@ -316,8 +337,9 @@ function lastAnlegen(a, z, erg) {
   beste.l.lasten.push({
     ...ausVorlage(a.bs.klassen.stablast), kennung, lastfall: lf, art: v.art, richtung: v.richtung,
     wert_a: v.wert_a, wert_b: art.verteilt ? v.wert_b : null,
-    // In % der Linie, auf ein Zehntel -- dort, wo geklickt wurde.
-    ...(art.verteilt ? {} : { stelle: Math.round(beste.anteil * 1000) / 10 }),
+    // Dort, wo geklickt wurde: in % der Linie auf ein Zehntel, im System
+    // analytisch als Bruch der Stablänge (bs_zahlen.js).
+    ...(art.verteilt ? {} : { stelle: zahlen(a.bs.art).stelle.aus(beste.anteil) }),
   });
   return kennung;
 }
@@ -365,10 +387,13 @@ function lastenRahmen(a) {
     Math.max(...rahmen.map((r) => r.right)) - ecke.left, Math.max(...rahmen.map((r) => r.bottom)) - ecke.top];
 }
 
-/** Was im Bild sein soll: alle Knoten -- sonst ein Feld von 6 × 4 m, im Raum 6 × 4 × 3 m. */
-function umriss(system, achsen) {
+/**
+ * Was im Bild sein soll: alle Knoten -- sonst ein Feld von 6 × 4 m, im Raum
+ * 6 × 4 × 3 m. Die Lagen liest es, wie die Zeichnung sie schreibt (`koordinaten`).
+ */
+function umriss(system, achsen, { lesen } = KOORDINATEN) {
   const vorgabe = achsen.length === 3 ? [[0, 0, 0], [6, 4, 3]] : [[0, 0], [6, 4]];
-  return umrissVon((system?.knoten || []).map((k) => achsen.map((x) => k[x])), vorgabe);
+  return umrissVon((system?.knoten || []).map((k) => achsen.map((x) => lesen(k[x]))), vorgabe);
 }
 
 // ===========================================================================
@@ -450,12 +475,14 @@ function zeichnen(a, g) {
     // Je Richtung quer ihre Seite im Bild -- dorthin zeigt ihre Achse.
     const quer = linienlager.filter((x) => x.achse !== 'x' && l[x.feld] !== 'frei' && achsen)
       .map((x) => ({ halt: l[x.feld], n: imBild(a.v, achsen[x.achse]).r }));
-    const laengs = l[linienlager.find((x) => x.achse === 'x').feld];
+    // Im System analytisch gibt es keine Linienlager.
+    const laengsfeld = linienlager.find((x) => x.achse === 'x')?.feld;
+    const laengs = laengsfeld ? l[laengsfeld] : 'frei';
     if (quer.length || laengs !== 'frei') zeichen.append(linienlagerSymbol(p, q, quer, laengs));
-    const klasse = [l.querschnitt ? 'bs-stab' : 'bs-linie',
+    const klasse = [istStab(l) ? 'bs-stab' : 'bs-linie',
       fehler(l.kennung) || beweglich.has(l.kennung) ? 'ist-fehler' : ''].join(' ');
     linien.append(mitTitel(svgEl('path', { d: wegDurch([p, q]), class: klasse }), texte(l.kennung)));
-    if (!l.querschnitt) continue;
+    if (!istStab(l)) continue;
     // Die Faser nur, wo ihre Seite im Bild liegt -- nicht von vorne gesehen.
     const seite = achsen ? imBild(a.v, achsen.z) : null;
     const faser = seite && seite.f > 0.15 ? faserSymbol(p, q, seite.r) : null;
@@ -515,6 +542,8 @@ function zeichnen(a, g) {
  */
 function lastenZeichnen(a, z, lf, lagen) {
   const g = svgEl('g', { class: 'bs-lasten' });
+  // Werte mit Einheit oder als Vielfache ihres Zeichens (bs_zahlen.js).
+  const za = zahlen(a.bs.art);
   const formen = [];
   const ablegen = (kennung, zeichen) => {
     zeichen.classList.add('bs-lastgruppe');
@@ -532,7 +561,7 @@ function lastenZeichnen(a, z, lf, lagen) {
   };
   const betraege = z.linien.flatMap((l) => l.lasten)
     .filter((last) => last.lastfall === lf && verteilteKraft(last))
-    .flatMap((last) => [last.wert_a, last.wert_b ?? last.wert_a].map(Math.abs));
+    .flatMap((last) => [last.wert_a, last.wert_b ?? last.wert_a].map((w) => Math.abs(za.wert(w))));
   const pfeil = GROESSE.pfeil / (Math.max(0, ...Object.values(eigen), ...betraege) || 1);
   const schwer = imBild(a.v, lastrichtung(a.bs.art, 'senkrecht').vektor);
   for (const l of z.linien) {
@@ -552,19 +581,20 @@ function lastenZeichnen(a, z, lf, lagen) {
       if (!vektor) continue;
       // Die Achse eines Moments, wo es eine wählt -- in der Ebene dreht es auf den Betrachter zu.
       const achse = art.gerichtet ? vektor : null;
-      const text = wertText(last.wert_a, art.einheit);
+      const wa = za.wert(last.wert_a);
+      const text = za.text(last.wert_a, art.einheit);
       // Eine verteilte Last liegt auf der ganzen Linie, eine einzelne an ihrer Stelle.
       if (art.verteilt && art.kraft) {
         const wb = last.wert_b ?? last.wert_a;
-        ablegen(last.kennung, kraftband(ort(0), ort(1), imBild(a.v, vektor), last.wert_a * pfeil, wb * pfeil,
-          wb === last.wert_a ? text : `${zahlText(last.wert_a, 2)} … ${wertText(wb, art.einheit)}`));
+        ablegen(last.kennung, kraftband(ort(0), ort(1), imBild(a.v, vektor), wa * pfeil, za.wert(wb) * pfeil,
+          wb === last.wert_a ? text : za.bereich(last.wert_a, wb, art.einheit)));
       } else if (art.verteilt) {
-        ablegen(last.kennung, momentband(a.v, ort(0), ort(1), achse, last.wert_a, text));
+        ablegen(last.kennung, momentband(a.v, ort(0), ort(1), achse, wa, text));
       } else if (art.kraft) {
-        ablegen(last.kennung, kraft(ort(last.stelle / 100), imBild(a.v, vektor), last.wert_a, 38,
-          wertText(Math.abs(last.wert_a), art.einheit)));
+        ablegen(last.kennung, kraft(ort(za.stelle.anteil(last.stelle)), imBild(a.v, vektor), wa, 38,
+          za.betragText(last.wert_a, art.einheit)));
       } else {
-        ablegen(last.kennung, moment(a.v, ort(last.stelle / 100), achse, last.wert_a, text));
+        ablegen(last.kennung, moment(a.v, ort(za.stelle.anteil(last.stelle)), achse, wa, text));
       }
     }
   }
@@ -578,10 +608,11 @@ function lastenZeichnen(a, z, lf, lagen) {
     // Ein Lager, das sich bewegt, gestrichelt -- im Pfeil die Richtung, im Text mm oder rad.
     const klasse = art.zwang ? 'bs-last bs-knotenlast bs-zwang' : 'bs-last bs-knotenlast';
     if (art.kraft) {
-      ablegen(p.kennung, kraft(ort, imBild(a.v, vektor), p.wert, 40, wertText(Math.abs(p.wert), art.einheit), klasse));
+      ablegen(p.kennung, kraft(ort, imBild(a.v, vektor), za.wert(p.wert), 40, za.betragText(p.wert, art.einheit),
+        klasse));
     } else {
       const achse = art.gerichtet ? vektor : null;
-      ablegen(p.kennung, moment(a.v, ort, achse, p.wert, wertText(p.wert, art.einheit), klasse));
+      ablegen(p.kennung, moment(a.v, ort, achse, za.wert(p.wert), za.text(p.wert, art.einheit), klasse));
     }
   }
   a.bs.lastformen = formen;

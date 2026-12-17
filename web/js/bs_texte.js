@@ -3,8 +3,8 @@
  *
  * Die Hilfen der Eingaben (`HILFE`), die Titel einiger Felder der
  * Seitenleiste und das kleine Bild der Vorzeichen -- je Art eines
- * Balkensystems, unter ihrem Namen (`texte(art)`). Was beide gleich haben,
- * steht einmal da. Alles andere -- welche Felder, Richtungen und Grössen es
+ * Balkensystems, unter ihrem Namen (`texte(art)`): eben, im Raum und eben
+ * analytisch. Was mehrere gleich haben, steht einmal da. Alles andere -- welche Felder, Richtungen und Grössen es
  * gibt -- sagt der Katalog des Kerns; hier stehen nur Worte und ein Bild.
  */
 
@@ -147,6 +147,49 @@ const TEXTE = {
           [t('Verdrehung'), t('je Stab die Verdrehung φ des Querschnitts in mrad, im Gegenuhrzeigersinn positiv')],
           [t('Lager', {}, 'mehrzahl'), t('die Lagerkräfte auf das Tragwerk')],
           GEMEINSAM.angeschrieben,
+        ],
+      },
+    },
+  },
+  // Das System analytisch: eben wie das Balkensystem, ohne Material und
+  // Querschnitt -- dafür «Vereinfachen».
+  balkensystem_analytisch: {
+    zusatz: t('x nach rechts, z nach oben, in Vielfachen von L'),
+    vorzeichenbild: vorzeichenbildEben,
+    kraftrichtung: t('Positiv in Pfeilrichtung: senkrecht nach unten, quer zur gestrichelten Faser, '
+      + 'längs vom Anfang zum Ende'),
+    momentsinn: t('Ein Moment positiv im Gegenuhrzeigersinn'),
+    drehsinn: t('Eine Lagerverdrehung positiv im Gegenuhrzeigersinn'),
+    projiziert: t('Senkrecht und waagrecht je Länge der Projektion statt je Länge des Stabs'),
+    gelenk: t('Kein Moment'),
+    hilfe: {
+      vorzeichen: {
+        zeilen: [
+          [t('Achsen'), t('x nach rechts, z nach oben; Verschiebungen positiv entlang der Achsen')],
+          [t('Drehung'), t('im Gegenuhrzeigersinn positiv, ebenso Momentlasten')],
+          [t('Lasten'), t('positiv in Pfeilrichtung: senkrecht nach unten, waagrecht nach rechts, quer zur gestrichelten Faser, längs vom Anfang zum Ende')],
+          ['N, V, M', t('nach Baustatik: N > 0 Zug, M > 0 zieht an der gestrichelten Faser, dM/dx = V − m')],
+          [t('Faser'), t('die Zugseite: an einem neuen Stab unten, an einem senkrechten links – im Fenster des Stabs umzuschalten')],
+          [t('Zeichen'), t('L die Bezugslänge, EI und EA die Steifigkeiten, k und k_φ die Federn, q, F und M die Lasten – jede Zahl ist ein Vielfaches davon, genau als Bruch: 1/3, 0.25, ∞')],
+        ],
+        formel: t('Lagerkraft nach oben positiv'),
+      },
+      statik: {
+        zeilen: [
+          GEMEINSAM.fall,
+          ['N, V, M', t('je Stab der Verlauf als Formel, positiv auf der Seite der gestrichelten Faser')],
+          ['u_x, u_z, φ', t('je Stab die Verschiebung in x und z des Systems und die Verdrehung, als Formel – u_x und u_z quer zum Stab zu der Seite, in die ihre Achse zeigt')],
+          [t('Verschiebung'), t('das verschobene System, überhöht – je Stab der grösste Ausschlag')],
+          [t('Lager', {}, 'mehrzahl'), t('die Lagerkräfte auf das Tragwerk, als Formel')],
+          [t('Stelle'), t('wo ein grösster oder kleinster Wert liegt, als Vielfaches von L ab dem Anfang des Stabs – nur, wo sie nicht davon abhängt, wie die Zeichen zueinander stehen')],
+        ],
+      },
+      vereinfachen: {
+        zeilen: [
+          [t('allgemein'), t('jede Formel behält EI, EA, k, k_φ und q, F, M – bei grossen Systemen werden sie lang')],
+          [t('in EI oder EA'), t('alle Steifigkeiten in diesem einen Zeichen, etwa EA = 1000 · EI/L²')],
+          [t('in q, F oder M'), t('alle Lasten in diesem einen Zeichen, etwa F = q · L')],
+          [t('Zeichnung'), t('die Bilder brauchen Zahlen: sie zeichnen mit L, EI und q gleich 1 und den Verhältnissen hier – auch wo die Formeln allgemein bleiben')],
         ],
       },
     },

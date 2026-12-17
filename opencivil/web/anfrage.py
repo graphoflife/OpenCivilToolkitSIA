@@ -73,6 +73,11 @@ def _zahl(wert: Any) -> bool:
     return isinstance(wert, (int, float)) and not isinstance(wert, bool)
 
 
+#: Eine Zahl, die das Balkensystem analytisch genau liest: eine Zahl oder
+#: ein Text wie «1/3» (:func:`~opencivil.algebra.text.bruch`). Gelesen wird
+#: sie erst dort, wo klar ist, ob das System mit Zahlen oder genau rechnet.
+GenaueZahl = typing.NewType("GenaueZahl", object)
+
 #: Je Typ einer Unterschrift, was im Feld stehen darf und wie es gelesen
 #: wird. Ein anderer Typ ist ein Fehler im Code, schon beim Laden des Dienstes.
 ARTEN: Dict[Any, Art] = {
@@ -83,6 +88,8 @@ ARTEN: Dict[Any, Art] = {
     dict: Art(T("ein Objekt"), lambda w: isinstance(w, dict)),
     Projekt: Art(T("ein Projekt (ein Objekt)"), lambda w: isinstance(w, dict), Projekt.aus_dict),
     Any: Art("", lambda w: True),
+    GenaueZahl: Art(T("eine Zahl oder ein Bruch als Text wie «1/3»"),
+                    lambda w: _zahl(w) or isinstance(w, str)),
 }
 
 

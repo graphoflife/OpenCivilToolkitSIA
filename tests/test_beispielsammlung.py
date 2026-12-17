@@ -29,7 +29,8 @@ def mit_sandboxen():
 
 #: Die Apps ohne Nachweise, wie ``nachweise: false`` in arten.js: ihr
 #: Ergebnis steht in der Zeichnung.
-OHNE_NACHWEISE = ("balkensysteme", "balkensysteme3d", "decken", "fachwerkmodelle")
+OHNE_NACHWEISE = ("balkensysteme", "balkensysteme3d", "balkensysteme_analytisch", "decken",
+                  "fachwerkmodelle")
 
 #: Was mit Absicht nichts rechnet: es zeigt, was noch fehlt.
 NICHTS_ZU_RECHNEN = ("Kern ohne Querschnitt",)
@@ -68,7 +69,12 @@ def nur(quelle, teile):
 
 
 def mit_namen(zeichnung, projekt):
-    """Die Zeichnung, ihre Materialien beim Namen -- geladen haben sie andere Kennungen."""
+    """
+    Die Zeichnung, ihre Materialien beim Namen -- geladen haben sie andere
+    Kennungen. Ein Balkensystem analytisch hat keine.
+    """
+    if "materialien" not in zeichnung:
+        return zeichnung
     namen = {m.kennung: m.anzeigename for m in projekt.materialien}
     return {**zeichnung, "materialien": [namen[k] for k in zeichnung["materialien"]]}
 
@@ -262,6 +268,61 @@ class TestWasDieEinfachenSagen(unittest.TestCase):
         self.assertEqual(urteile, {"Ersatzkraftverfahren – Richtung x": "erfuellt",
                                    "Ersatzkraftverfahren – Richtung y": "verfehlt"})
         self.assertIn("keine Hauptachsen", zeichnung)
+
+
+class TestWasDasLehrbuchSagt(unittest.TestCase):
+    """
+    Was die Beschreibungen der Balkensysteme analytisch aus dem Lehrbuch
+    (``beispiele_einfach.py``) versprechen, an der Zusammenfassung der Seite:
+    je Stab und Grösse die Extremwerte, als LaTeX.
+    """
+
+    def fall(self, titel):
+        projekt = Projekt.neu()
+        sandbox = laden(projekt, "balkensysteme_analytisch", titel).sandboxen[
+            "balkensysteme_analytisch"]
+        antwort = dienst.bearbeite("rechnen", {"projekt": projekt.als_dict()})
+        self.assertEqual(antwort.status, 200, antwort.daten)
+        (fall,) = antwort.daten["zeichendaten"][sandbox.kennung]["uebersicht"]["faelle"]
+        return fall
+
+    def werte(self, fall, stab, groesse):
+        return [(w["art"], w["wert"], w["stellen"]) for w in fall["staebe"][stab][groesse]["werte"]]
+
+    def lagerkraefte(self, fall, richtung="R_z"):
+        return [k[richtung] for k in fall["lagerkraefte"]]
+
+    def test_einfacher_balken(self):
+        fall = self.fall("Einfacher Balken")
+        self.assertIn(("groesst", r"\frac{qL^{2}}{8}", [r"\frac{L}{2}"]), self.werte(fall, "L1", "M"))
+        self.assertIn(("kleinst", r"-\frac{5qL^{4}}{384EI}", [r"\frac{L}{2}"]),
+                      self.werte(fall, "L1", "uz"))
+        self.assertEqual(self.lagerkraefte(fall), [r"\frac{qL}{2}"] * 2)
+
+    def test_zweifeldtraeger(self):
+        fall = self.fall("Zweifeldträger")
+        self.assertEqual(self.werte(fall, "L1", "M"),
+                         [("groesst", r"\frac{9qL^{2}}{128}", [r"\frac{3L}{8}"]),
+                          ("kleinst", r"-\frac{qL^{2}}{8}", ["L"])])
+        self.assertIn(("groesst", r"\frac{9qL^{2}}{128}", [r"\frac{5L}{8}"]), self.werte(fall, "L2", "M"))
+        self.assertEqual(self.lagerkraefte(fall),
+                         [r"\frac{3qL}{8}", r"\frac{5qL}{4}", r"\frac{3qL}{8}"])
+
+    def test_dreieckslast(self):
+        fall = self.fall("Dreieckslast")
+        self.assertIn(("groesst", r"\frac{\sqrt{3}\,qL^{2}}{27}", [r"\frac{\sqrt{3}\,L}{3}"]),
+                      self.werte(fall, "L1", "M"))
+        ((_, _, stellen),) = [w for w in self.werte(fall, "L1", "uz") if w[0] == "kleinst"]
+        self.assertEqual(stellen, [r"\approx 0.5193\,\cdot\,L"])
+
+    def test_rahmen_mit_starrem_riegel(self):
+        fall = self.fall("Rahmen mit starrem Riegel")
+        for stuetze in ("L1", "L3"):
+            with self.subTest(stuetze=stuetze):
+                self.assertEqual(self.werte(fall, stuetze, "V"), [("ueberall", r"\frac{F}{2}", [])])
+                self.assertEqual({w for _, w, _ in self.werte(fall, stuetze, "M")},
+                                 {r"\frac{FL}{4}", r"-\frac{FL}{4}"})
+        self.assertEqual(self.werte(fall, "L2", "ux"), [("ueberall", r"\frac{FL^{3}}{24EI}", [])])
 
 
 class TestSkripte(unittest.TestCase):

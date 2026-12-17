@@ -2,7 +2,7 @@
 Voll
 ====================================================================================================
 
-1159 Berechnungen ausgeführt, 1894 Werte bestimmt.
+1161 Berechnungen ausgeführt, 1894 Werte bestimmt.
 
 ====================================================================================================
 Herleitung
@@ -14849,6 +14849,466 @@ Gleichgewichtsprobe (Moment um den Ursprung)
     \sum M_y   548.851  -548.851  0.000  kNm
     \sum M_z    -4.627     4.627  0.000  kNm
 
+Balkensystem analytisch: Rahmen in Zeichen
+------------------------------------------
+[*] Annahme: Gleichgewicht am unverformten System (Theorie 1. Ordnung), ohne Schubverformung.
+Gerechnet wird genau, mit Brüchen und Wurzeln statt Kommazahlen.
+[*] Annahme: Gerechnet wird ohne Einheiten, mit L = 1 und EI = 1. Allgemein bleiben nur Verhältnisse
+wie EA·L²/EI; danach bekommt jedes Ergebnis seine Einheiten zurück.
+
+Ohne Einheiten
+    L = 1 \qquad EI = 1 \qquad \overline{EA} = \frac{EA\,L^{2}}{EI} \qquad \bar{k} = \frac{k\,L^{3}}{EI} \qquad \bar{k}_{\varphi} = \frac{k_{\varphi}\,L}{EI}
+[*] Annahme: Ein unendlich steifer Stab hat die Steifigkeit Ω, und jedes Ergebnis ist der Grenzwert
+für Ω → ∞ – dasselbe Ω für jeden solchen Stab. Sind starre Stäbe unter sich statisch unbestimmt,
+teilen sie die Kraft darum, als wären sie gleich steif.
+
+Vereinfacht
+    EA = \frac{1000EI}{L^{2}} \qquad k = \frac{EI}{L^{3}} \qquad k_{\varphi} = \frac{EI}{L} \qquad F = qL \qquad M = qL^{2}
+
+Knoten
+    Knoten   x  z
+    ------  --  -
+        K1   0  0
+        K2   0  L
+        K3  2L  L
+        K4  2L  0
+
+Stäbe
+    Stab   Knoten  \ell  \alpha\ [°]   EI      EA  Gelenk
+    ----  -------  ----  -----------  ---  ------  ------
+      L1  K1 – K2     L         90.0   EI      EA       –
+      L2  K2 – K3    2L          0.0   EI  \infty       –
+      L3  K3 – K4     L        -90.0  2EI      EA  Anfang
+
+Lager
+    Lager  Knoten            x     z       \varphi
+    -----  ------  -----------  ----  ------------
+       A1      K1         fest  fest  3k_{\varphi}
+       A2      K4  \frac{k}{2}  fest          frei
+
+Steifigkeitsmatrix eines Stabs der Länge ℓ, in seinen Achsen
+    \mathbf{k} = \begin{bmatrix} \frac{EA_i}{\ell} & 0 & 0 & -\frac{EA_i}{\ell} & 0 & 0 \\ 0 & \frac{12EI_i}{\ell^3} & \frac{6EI_i}{\ell^2} & 0 & -\frac{12EI_i}{\ell^3} & \frac{6EI_i}{\ell^2} \\ 0 & \frac{6EI_i}{\ell^2} & \frac{4EI_i}{\ell} & 0 & -\frac{6EI_i}{\ell^2} & \frac{2EI_i}{\ell} \\ -\frac{EA_i}{\ell} & 0 & 0 & \frac{EA_i}{\ell} & 0 & 0 \\ 0 & -\frac{12EI_i}{\ell^3} & -\frac{6EI_i}{\ell^2} & 0 & \frac{12EI_i}{\ell^3} & -\frac{6EI_i}{\ell^2} \\ 0 & \frac{6EI_i}{\ell^2} & \frac{2EI_i}{\ell} & 0 & -\frac{6EI_i}{\ell^2} & \frac{4EI_i}{\ell} \end{bmatrix}
+
+Von den Achsen des Systems in die des Stabs
+    \mathbf{d} = \mathbf{T} \cdot \mathbf{d}_{glob} \qquad \mathbf{T} = \begin{bmatrix} \mathbf{R} & \mathbf{0} \\ \mathbf{0} & \mathbf{R} \end{bmatrix} \qquad \mathbf{R} = \begin{bmatrix} \cos\alpha & \sin\alpha & 0 \\ -\sin\alpha & \cos\alpha & 0 \\ 0 & 0 & 1 \end{bmatrix}
+
+Arbeitsgleiche Knotenkräfte der Lasten auf einem Stab
+    f_i = \int_0^{\ell} N_i(x) \cdot p(x)\,\mathrm{d}x + \sum_j N_i(a_j) \cdot P_j + \sum_j N_i'(a_j) \cdot M_j
+
+Gesamtsteifigkeitsmatrix und Gleichungssystem
+    \mathbf{K} = \sum_{\text{Stäbe}} \mathbf{T}^{\mathsf{T}} \cdot \mathbf{k} \cdot \mathbf{T} \qquad \mathbf{K} \cdot \mathbf{x} = \mathbf{F}
+
+Lager, die sich verschieben oder drehen
+    \mathbf{F} = \mathbf{F}_L - \mathbf{K}_{fs} \cdot \mathbf{u}_s + \mathbf{k}_F \cdot \mathbf{u}_s \qquad \mathbf{d} = \mathbf{d}_x + \mathbf{d}_s
+
+Ein Lager, das sich verschiebt oder dreht, gibt diese Verschiebung u_s vor. Hält es fest, geht sie
+über die Steifigkeit der Stäbe als Last −K_fs · u_s ein, und die Enden der Stäbe verschieben sich um
+d_s mehr. An einer Feder verschiebt sich ihr Fusspunkt: sie zieht mit k_F · u_s.
+
+Ein Gelenk gibt dem Stabende eine eigene Drehung als Unbekannte; der Knoten dreht sich unabhängig
+davon.
+
+Schnittgrössen aus den Kräften an den Stabenden
+    N(0) = -s_{u,a} \qquad V(0) = s_{v,a} \qquad M(0) = -s_{\theta,a} \qquad \frac{\mathrm{d}N}{\mathrm{d}x} = -p_x \qquad \frac{\mathrm{d}V}{\mathrm{d}x} = p_y \qquad \frac{\mathrm{d}M}{\mathrm{d}x} = V - m
+
+Biegelinie und Längsverschiebung
+    v'' = \frac{M}{EI} \qquad u' = \frac{N}{EA}
+
+10 Unbekannte.
+
+Lastfall «q»
+------------
+
+Verschiebungen der Knoten
+    Knoten                         u_x                              u_z                      \varphi
+    ------  --------------------------  -------------------------------  ---------------------------
+        K1                           0                                0  -\frac{2000qL^{3}}{36009EI}
+        K2  \frac{5000qL^{4}}{36009EI}  -\frac{13003qL^{4}}{12003000EI}  -\frac{8000qL^{3}}{36009EI}
+        K3  \frac{5000qL^{4}}{36009EI}  -\frac{11003qL^{4}}{12003000EI}  \frac{10006qL^{3}}{36009EI}
+        K4                           0                                0  -\frac{5000qL^{3}}{36009EI}
+
+Schnittgrössen an den Stabenden
+    Stab  Ende                       N                       V                          M
+    ----  ----  ----------------------  ----------------------  -------------------------
+      L1     a  -\frac{13003qL}{12003}                       0  -\frac{2000qL^{2}}{12003}
+      L1     b  -\frac{13003qL}{12003}                       0  -\frac{2000qL^{2}}{12003}
+      L2     a                       0   \frac{13003qL}{12003}  -\frac{2000qL^{2}}{12003}
+      L2     b                       0  -\frac{11003qL}{12003}                          0
+      L3     a  -\frac{11003qL}{12003}                       0                          0
+      L3     b  -\frac{11003qL}{12003}                       0                          0
+
+Lagerkräfte, auf das Tragwerk
+    Knoten  R_x                    R_z                         M
+    ------  ---  ---------------------  ------------------------
+        K1    0  \frac{13003qL}{12003}  \frac{2000qL^{2}}{12003}
+        K4    0  \frac{11003qL}{12003}                         0
+
+L1: 0 ≤ x ≤ L
+    \begin{aligned} N(x) &= -\frac{13003qL}{12003} \\ V(x) &= 0 \\ M(x) &= -\frac{2000qL^{2}}{12003} \\ u_x(x) &= \frac{2000qL^{3}x}{36009EI} + \frac{1000qL^{2}x^{2}}{12003EI} \\ u_z(x) &= -\frac{13003qL^{3}x}{12003000EI} \\ \varphi(x) &= -\frac{2000qL^{3}}{36009EI} - \frac{2000qL^{2}x}{12003EI} \end{aligned}
+
+L2: 0 ≤ x ≤ 2L
+    \begin{aligned} N(x) &= 0 \\ V(x) &= \frac{13003qL}{12003} - qx \\ M(x) &= -\frac{2000qL^{2}}{12003} + \frac{13003qLx}{12003} - \frac{qx^{2}}{2} \\ u_x(x) &= \frac{5000qL^{4}}{36009EI} \\ u_z(x) &= -\frac{13003qL^{4}}{12003000EI} - \frac{8000qL^{3}x}{36009EI} - \frac{1000qL^{2}x^{2}}{12003EI} + \frac{13003qLx^{3}}{72018EI} - \frac{qx^{4}}{24EI} \\ \varphi(x) &= -\frac{8000qL^{3}}{36009EI} - \frac{2000qL^{2}x}{12003EI} + \frac{13003qLx^{2}}{24006EI} - \frac{qx^{3}}{6EI} \end{aligned}
+
+L3: 0 ≤ x ≤ L
+    \begin{aligned} N(x) &= -\frac{11003qL}{12003} \\ V(x) &= 0 \\ M(x) &= 0 \\ u_x(x) &= \frac{5000qL^{4}}{36009EI} - \frac{5000qL^{3}x}{36009EI} \\ u_z(x) &= -\frac{11003qL^{4}}{12003000EI} + \frac{11003qL^{3}x}{12003000EI} \\ \varphi(x) &= -\frac{5000qL^{3}}{36009EI} \end{aligned}
+
+Extremwerte
+    Stab   Grösse                                                   Wert                        x
+    ----  -------  -------  --------------------------------------------  -----------------------
+      L1        N  überall                        -\frac{13003qL}{12003}                        –
+      L1        M  überall                     -\frac{2000qL^{2}}{12003}                        –
+      L1      u_x   grösst                    \frac{5000qL^{4}}{36009EI}                        L
+      L1      u_x  kleinst                                             0                        0
+      L1      u_z   grösst                                             0                        0
+      L1      u_z  kleinst               -\frac{13003qL^{4}}{12003000EI}                        L
+      L1  \varphi   grösst                   -\frac{2000qL^{3}}{36009EI}                        0
+      L1  \varphi  kleinst                   -\frac{8000qL^{3}}{36009EI}                        L
+      L2        V   grösst                         \frac{13003qL}{12003}                        0
+      L2        V  kleinst                        -\frac{11003qL}{12003}                       2L
+      L2        M   grösst             \frac{121066009qL^{2}}{288144018}     \frac{13003L}{12003}
+      L2        M  kleinst                     -\frac{2000qL^{2}}{12003}                        0
+      L2      u_x  überall                    \frac{5000qL^{4}}{36009EI}                        –
+      L2      u_z   grösst               -\frac{11003qL^{4}}{12003000EI}                       2L
+      L2      u_z  kleinst     \approx -0.1679\,\cdot\,\frac{qL^{4}}{EI}  \approx 1.033\,\cdot\,L
+      L2  \varphi   grösst                   \frac{10006qL^{3}}{36009EI}                       2L
+      L2  \varphi  kleinst  -\frac{1222594072000qL^{3}}{5187888972081EI}      \frac{2000L}{12003}
+      L3        N  überall                        -\frac{11003qL}{12003}                        –
+      L3      u_x   grösst                    \frac{5000qL^{4}}{36009EI}                        0
+      L3      u_x  kleinst                                             0                        L
+      L3      u_z   grösst                                             0                        L
+      L3      u_z  kleinst               -\frac{11003qL^{4}}{12003000EI}                        0
+      L3  \varphi  überall                   -\frac{5000qL^{3}}{36009EI}                        –
+
+Gleichgewichtsprobe (Moment um den Ursprung)
+                Lasten    Lager  Summe
+    --------  --------  -------  -----
+    \sum F_x         0        0      0
+    \sum F_z      -2qL      2qL      0
+      \sum M  -2qL^{2}  2qL^{2}      0
+
+Lastfall «q, F, M»
+------------------
+
+Verschiebungen der Knoten
+    Knoten                                u_x                               u_z                             \varphi
+    ------  ---------------------------------  --------------------------------  ----------------------------------
+        K1                                  0                                 0     -\frac{353365qL^{3}}{1944486EI}
+        K2  \frac{14751521qL^{4}}{38889720EI}   -\frac{68432qL^{4}}{40510125EI}    -\frac{4033435qL^{3}}{7777944EI}
+        K3  \frac{14751521qL^{4}}{38889720EI}  -\frac{50353qL^{4}}{162040500EI}     \frac{5121533qL^{3}}{7777944EI}
+        K4                                  0                                 0  -\frac{14751521qL^{3}}{38889720EI}
+
+Schnittgrössen an den Stabenden
+    Stab  Ende                         N                         V                             M
+    ----  ----  ------------------------  ------------------------  ----------------------------
+      L1     a  -\frac{547456qL}{324081}              \frac{qL}{2}  -\frac{353365qL^{2}}{648162}
+      L1     b  -\frac{547456qL}{324081}                         0  -\frac{137311qL^{2}}{648162}
+      L2     a                         0   \frac{547456qL}{324081}  -\frac{137311qL^{2}}{648162}
+      L2     b                         0  -\frac{100706qL}{324081}              \frac{qL^{2}}{2}
+      L3     a  -\frac{100706qL}{324081}                         0                             0
+      L3     b  -\frac{100706qL}{324081}                         0                             0
+
+Lagerkräfte, auf das Tragwerk
+    Knoten            R_x                      R_z                            M
+    ------  -------------  -----------------------  ---------------------------
+        K1  -\frac{qL}{2}  \frac{547456qL}{324081}  \frac{353365qL^{2}}{648162}
+        K4              0  \frac{100706qL}{324081}                            0
+
+L1: 0 ≤ x ≤ L
+    \begin{aligned} N(x) &= -\frac{547456qL}{324081} \\ V(x) &= \frac{qL}{2} - \frac{qx^{2}}{2L} \\ M(x) &= -\frac{353365qL^{2}}{648162} + \frac{qLx}{2} - \frac{qx^{3}}{6L} \\ u_x(x) &= \frac{353365qL^{3}x}{1944486EI} + \frac{353365qL^{2}x^{2}}{1296324EI} - \frac{qLx^{3}}{12EI} + \frac{qx^{5}}{120EI\,L} \\ u_z(x) &= -\frac{68432qL^{3}x}{40510125EI} \\ \varphi(x) &= -\frac{353365qL^{3}}{1944486EI} - \frac{353365qL^{2}x}{648162EI} + \frac{qLx^{2}}{4EI} - \frac{qx^{4}}{24EI\,L} \end{aligned}
+
+L2: 0 ≤ x ≤ 2L/3
+    \begin{aligned} N(x) &= 0 \\ V(x) &= \frac{547456qL}{324081} \\ M(x) &= -\frac{137311qL^{2}}{648162} + \frac{547456qLx}{324081} \\ u_x(x) &= \frac{14751521qL^{4}}{38889720EI} \\ u_z(x) &= -\frac{68432qL^{4}}{40510125EI} - \frac{4033435qL^{3}x}{7777944EI} - \frac{137311qL^{2}x^{2}}{1296324EI} + \frac{273728qLx^{3}}{972243EI} \\ \varphi(x) &= -\frac{4033435qL^{3}}{7777944EI} - \frac{137311qL^{2}x}{648162EI} + \frac{273728qLx^{2}}{324081EI} \end{aligned}
+
+L2: 2L/3 ≤ x ≤ 2L
+    \begin{aligned} N(x) &= 0 \\ V(x) &= -\frac{100706qL}{324081} \\ M(x) &= \frac{726905qL^{2}}{648162} - \frac{100706qLx}{324081} \\ u_x(x) &= \frac{14751521qL^{4}}{38889720EI} \\ u_z(x) &= \frac{436952qL^{4}}{4501125EI} - \frac{7490299qL^{3}x}{7777944EI} + \frac{726905qL^{2}x^{2}}{1296324EI} - \frac{50353qLx^{3}}{972243EI} \\ \varphi(x) &= -\frac{7490299qL^{3}}{7777944EI} + \frac{726905qL^{2}x}{648162EI} - \frac{50353qLx^{2}}{324081EI} \end{aligned}
+
+L3: 0 ≤ x ≤ L
+    \begin{aligned} N(x) &= -\frac{100706qL}{324081} \\ V(x) &= 0 \\ M(x) &= 0 \\ u_x(x) &= \frac{14751521qL^{4}}{38889720EI} - \frac{14751521qL^{3}x}{38889720EI} \\ u_z(x) &= -\frac{50353qL^{4}}{162040500EI} + \frac{50353qL^{3}x}{162040500EI} \\ \varphi(x) &= -\frac{14751521qL^{3}}{38889720EI} \end{aligned}
+
+Extremwerte
+    Stab   Grösse                                                   Wert                         x
+    ----  -------  -------  --------------------------------------------  ------------------------
+      L1        N  überall                      -\frac{547456qL}{324081}                         –
+      L1        V   grösst                                  \frac{qL}{2}                         0
+      L1        V  kleinst                                             0                         L
+      L1        M   grösst                  -\frac{137311qL^{2}}{648162}                         L
+      L1        M  kleinst                  -\frac{353365qL^{2}}{648162}                         0
+      L1      u_x   grösst             \frac{14751521qL^{4}}{38889720EI}                         L
+      L1      u_x  kleinst                                             0                         0
+      L1      u_z   grösst                                             0                         0
+      L1      u_z  kleinst               -\frac{68432qL^{4}}{40510125EI}                         L
+      L1  \varphi   grösst               -\frac{353365qL^{3}}{1944486EI}                         0
+      L1  \varphi  kleinst              -\frac{4033435qL^{3}}{7777944EI}                         L
+      L2        V   grösst                       \frac{547456qL}{324081}          0,\ \frac{2L}{3}
+      L2        V  kleinst                      -\frac{100706qL}{324081}         \frac{2L}{3},\ 2L
+      L2        M   grösst                 \frac{1777891qL^{2}}{1944486}              \frac{2L}{3}
+      L2        M  kleinst                  -\frac{137311qL^{2}}{648162}                         0
+      L2      u_x  überall             \frac{14751521qL^{4}}{38889720EI}                         –
+      L2      u_z   grösst              -\frac{50353qL^{4}}{162040500EI}                        2L
+      L2      u_z  kleinst      \approx -0.357\,\cdot\,\frac{qL^{4}}{EI}  \approx 0.9962\,\cdot\,L
+      L2  \varphi   grösst               \frac{5121533qL^{3}}{7777944EI}                        2L
+      L2  \varphi  kleinst  -\frac{2264691123523qL^{3}}{4258082110464EI}   \frac{137311L}{1094912}
+      L3        N  überall                      -\frac{100706qL}{324081}                         –
+      L3      u_x   grösst             \frac{14751521qL^{4}}{38889720EI}                         0
+      L3      u_x  kleinst                                             0                         L
+      L3      u_z   grösst                                             0                         L
+      L3      u_z  kleinst              -\frac{50353qL^{4}}{162040500EI}                         0
+      L3  \varphi  überall            -\frac{14751521qL^{3}}{38889720EI}                         –
+
+Gleichgewichtsprobe (Moment um den Ursprung)
+                          Lasten              Lager  Summe
+    --------  ------------------  -----------------  -----
+    \sum F_x        \frac{qL}{2}      -\frac{qL}{2}      0
+    \sum F_z                -2qL                2qL      0
+      \sum M  -\frac{7qL^{2}}{6}  \frac{7qL^{2}}{6}      0
+
+Lastfall «u_s»
+--------------
+
+Vorgegebene Verschiebungen der Lager
+    Knoten  u_{s,x}          u_{s,z}  \varphi_s
+    ------  -------  ---------------  ---------
+        K4        0  -\frac{L}{1000}          0
+
+Verschiebungen der Knoten
+    Knoten               u_x                     u_z           \varphi
+    ------  ----------------  ----------------------  ----------------
+        K1                 0                       0  -\frac{1}{12003}
+        K2  \frac{5L}{24006}      -\frac{L}{8002000}  -\frac{4}{12003}
+        K3  \frac{5L}{24006}  -\frac{8001L}{8002000}  -\frac{7}{12003}
+        K4                 0         -\frac{L}{1000}  -\frac{5}{24006}
+
+Schnittgrössen an den Stabenden
+    Stab  Ende                      N                     V                  M
+    ----  ----  ---------------------  --------------------  -----------------
+      L1     a  -\frac{EI}{8002L^{2}}                     0  -\frac{EI}{4001L}
+      L1     b  -\frac{EI}{8002L^{2}}                     0  -\frac{EI}{4001L}
+      L2     a                      0  \frac{EI}{8002L^{2}}  -\frac{EI}{4001L}
+      L2     b                      0  \frac{EI}{8002L^{2}}                  0
+      L3     a   \frac{EI}{8002L^{2}}                     0                  0
+      L3     b   \frac{EI}{8002L^{2}}                     0                  0
+
+Lagerkräfte, auf das Tragwerk
+    Knoten  R_x                    R_z                 M
+    ------  ---  ---------------------  ----------------
+        K1    0   \frac{EI}{8002L^{2}}  \frac{EI}{4001L}
+        K4    0  -\frac{EI}{8002L^{2}}                 0
+
+L1: 0 ≤ x ≤ L
+    \begin{aligned} N(x) &= -\frac{EI}{8002L^{2}} \\ V(x) &= 0 \\ M(x) &= -\frac{EI}{4001L} \\ u_x(x) &= \frac{x}{12003} + \frac{x^{2}}{8002L} \\ u_z(x) &= -\frac{x}{8002000} \\ \varphi(x) &= -\frac{1}{12003} - \frac{x}{4001L} \end{aligned}
+
+L2: 0 ≤ x ≤ 2L
+    \begin{aligned} N(x) &= 0 \\ V(x) &= \frac{EI}{8002L^{2}} \\ M(x) &= -\frac{EI}{4001L} + \frac{EI\,x}{8002L^{2}} \\ u_x(x) &= \frac{5L}{24006} \\ u_z(x) &= -\frac{L}{8002000} - \frac{4x}{12003} - \frac{x^{2}}{8002L} + \frac{x^{3}}{48012L^{2}} \\ \varphi(x) &= -\frac{4}{12003} - \frac{x}{4001L} + \frac{x^{2}}{16004L^{2}} \end{aligned}
+
+L3: 0 ≤ x ≤ L
+    \begin{aligned} N(x) &= \frac{EI}{8002L^{2}} \\ V(x) &= 0 \\ M(x) &= 0 \\ u_x(x) &= \frac{5L}{24006} - \frac{5x}{24006} \\ u_z(x) &= -\frac{8001L}{8002000} - \frac{x}{8002000} \\ \varphi(x) &= -\frac{5}{24006} \end{aligned}
+
+Extremwerte
+    Stab   Grösse                             Wert   x
+    ----  -------  -------  ----------------------  --
+      L1        N  überall   -\frac{EI}{8002L^{2}}   –
+      L1        M  überall       -\frac{EI}{4001L}   –
+      L1      u_x   grösst        \frac{5L}{24006}   L
+      L1      u_x  kleinst                       0   0
+      L1      u_z   grösst                       0   0
+      L1      u_z  kleinst      -\frac{L}{8002000}   L
+      L1  \varphi   grösst        -\frac{1}{12003}   0
+      L1  \varphi  kleinst        -\frac{4}{12003}   L
+      L2        V  überall    \frac{EI}{8002L^{2}}   –
+      L2        M   grösst                       0  2L
+      L2        M  kleinst       -\frac{EI}{4001L}   0
+      L2      u_x  überall        \frac{5L}{24006}   –
+      L2      u_z   grösst      -\frac{L}{8002000}   0
+      L2      u_z  kleinst  -\frac{8001L}{8002000}  2L
+      L2  \varphi   grösst        -\frac{4}{12003}   0
+      L2  \varphi  kleinst        -\frac{7}{12003}  2L
+      L3        N  überall    \frac{EI}{8002L^{2}}   –
+      L3      u_x   grösst        \frac{5L}{24006}   0
+      L3      u_x  kleinst                       0   L
+      L3      u_z   grösst  -\frac{8001L}{8002000}   0
+      L3      u_z  kleinst         -\frac{L}{1000}   L
+      L3  \varphi  überall        -\frac{5}{24006}   –
+
+Gleichgewichtsprobe (Moment um den Ursprung)
+              Lasten  Lager  Summe
+    --------  ------  -----  -----
+    \sum F_x       0      0      0
+    \sum F_z       0      0      0
+      \sum M       0      0      0
+
+Kombination «GZT»
+-----------------
+
+27/20 · q + 3/2 · q, F, M
+
+Verschiebungen der Knoten
+    Knoten                                u_x                                  u_z                             \varphi
+    ------  ---------------------------------  -----------------------------------  ----------------------------------
+        K1                                  0                                    0     -\frac{450565qL^{3}}{1296324EI}
+        K2  \frac{19611521qL^{4}}{25926480EI}  -\frac{8634289qL^{4}}{2160540000EI}    -\frac{5588635qL^{3}}{5185296EI}
+        K3  \frac{19611521qL^{4}}{25926480EI}  -\frac{3680789qL^{4}}{2160540000EI}   \frac{35333497qL^{3}}{25926480EI}
+        K4                                  0                                    0  -\frac{19611521qL^{3}}{25926480EI}
+
+Schnittgrössen an den Stabenden
+    Stab  Ende                           N                           V                             M
+    ----  ----  --------------------------  --------------------------  ----------------------------
+      L1     a  -\frac{8634289qL}{2160540}               \frac{3qL}{4}  -\frac{450565qL^{2}}{432108}
+      L1     b  -\frac{8634289qL}{2160540}                           0  -\frac{234511qL^{2}}{432108}
+      L2     a                           0   \frac{8634289qL}{2160540}  -\frac{234511qL^{2}}{432108}
+      L2     b                           0  -\frac{3680789qL}{2160540}             \frac{3qL^{2}}{4}
+      L3     a  -\frac{3680789qL}{2160540}                           0                             0
+      L3     b  -\frac{3680789qL}{2160540}                           0                             0
+
+Lagerkräfte, auf das Tragwerk
+    Knoten             R_x                        R_z                            M
+    ------  --------------  -------------------------  ---------------------------
+        K1  -\frac{3qL}{4}  \frac{8634289qL}{2160540}  \frac{450565qL^{2}}{432108}
+        K4               0  \frac{3680789qL}{2160540}                            0
+
+L1: 0 ≤ x ≤ L
+    \begin{aligned} N(x) &= -\frac{8634289qL}{2160540} \\ V(x) &= \frac{3qL}{4} - \frac{3qx^{2}}{4L} \\ M(x) &= -\frac{450565qL^{2}}{432108} + \frac{3qLx}{4} - \frac{qx^{3}}{4L} \\ u_x(x) &= \frac{450565qL^{3}x}{1296324EI} + \frac{450565qL^{2}x^{2}}{864216EI} - \frac{qLx^{3}}{8EI} + \frac{qx^{5}}{80EI\,L} \\ u_z(x) &= -\frac{8634289qL^{3}x}{2160540000EI} \\ \varphi(x) &= -\frac{450565qL^{3}}{1296324EI} - \frac{450565qL^{2}x}{432108EI} + \frac{3qLx^{2}}{8EI} - \frac{qx^{4}}{16EI\,L} \end{aligned}
+
+L2: 0 ≤ x ≤ 2L/3
+    \begin{aligned} N(x) &= 0 \\ V(x) &= \frac{8634289qL}{2160540} - \frac{27qx}{20} \\ M(x) &= -\frac{234511qL^{2}}{432108} + \frac{8634289qLx}{2160540} - \frac{27qx^{2}}{40} \\ u_x(x) &= \frac{19611521qL^{4}}{25926480EI} \\ u_z(x) &= -\frac{8634289qL^{4}}{2160540000EI} - \frac{5588635qL^{3}x}{5185296EI} - \frac{234511qL^{2}x^{2}}{864216EI} + \frac{8634289qLx^{3}}{12963240EI} - \frac{9qx^{4}}{160EI} \\ \varphi(x) &= -\frac{5588635qL^{3}}{5185296EI} - \frac{234511qL^{2}x}{432108EI} + \frac{8634289qLx^{2}}{4321080EI} - \frac{9qx^{3}}{40EI} \end{aligned}
+
+L2: 2L/3 ≤ x ≤ 2L
+    \begin{aligned} N(x) &= 0 \\ V(x) &= \frac{2152669qL}{2160540} - \frac{27qx}{20} \\ M(x) &= \frac{629705qL^{2}}{432108} + \frac{2152669qLx}{2160540} - \frac{27qx^{2}}{40} \\ u_x(x) &= \frac{19611521qL^{4}}{25926480EI} \\ u_z(x) &= \frac{34605079qL^{4}}{240060000EI} - \frac{9045499qL^{3}x}{5185296EI} + \frac{629705qL^{2}x^{2}}{864216EI} + \frac{2152669qLx^{3}}{12963240EI} - \frac{9qx^{4}}{160EI} \\ \varphi(x) &= -\frac{9045499qL^{3}}{5185296EI} + \frac{629705qL^{2}x}{432108EI} + \frac{2152669qLx^{2}}{4321080EI} - \frac{9qx^{3}}{40EI} \end{aligned}
+
+L3: 0 ≤ x ≤ L
+    \begin{aligned} N(x) &= -\frac{3680789qL}{2160540} \\ V(x) &= 0 \\ M(x) &= 0 \\ u_x(x) &= \frac{19611521qL^{4}}{25926480EI} - \frac{19611521qL^{3}x}{25926480EI} \\ u_z(x) &= -\frac{3680789qL^{4}}{2160540000EI} + \frac{3680789qL^{3}x}{2160540000EI} \\ \varphi(x) &= -\frac{19611521qL^{3}}{25926480EI} \end{aligned}
+
+Extremwerte
+    Stab   Grösse                                                  Wert                         x
+    ----  -------  -------  -------------------------------------------  ------------------------
+      L1        N  überall                   -\frac{8634289qL}{2160540}                         –
+      L1        V   grösst                                \frac{3qL}{4}                         0
+      L1        V  kleinst                                            0                         L
+      L1        M   grösst                 -\frac{234511qL^{2}}{432108}                         L
+      L1        M  kleinst                 -\frac{450565qL^{2}}{432108}                         0
+      L1      u_x   grösst            \frac{19611521qL^{4}}{25926480EI}                         L
+      L1      u_x  kleinst                                            0                         0
+      L1      u_z   grösst                                            0                         0
+      L1      u_z  kleinst          -\frac{8634289qL^{4}}{2160540000EI}                         L
+      L1  \varphi   grösst              -\frac{450565qL^{3}}{1296324EI}                         0
+      L1  \varphi  kleinst             -\frac{5588635qL^{3}}{5185296EI}                         L
+      L2        V   grösst                    \frac{8634289qL}{2160540}                         0
+      L2        V  kleinst                   -\frac{3680789qL}{2160540}                        2L
+      L2        M   grösst  \frac{23000772173011qL^{2}}{12603419347320}  \frac{2152669L}{2916729}
+      L2        M  kleinst                 -\frac{234511qL^{2}}{432108}                         0
+      L2      u_x  überall            \frac{19611521qL^{4}}{25926480EI}                         –
+      L2      u_z   grösst          -\frac{3680789qL^{4}}{2160540000EI}                        2L
+      L2      u_z  kleinst    \approx -0.7619\,\cdot\,\frac{qL^{4}}{EI}   \approx 1.008\,\cdot\,L
+      L2  \varphi   grösst            \frac{35333497qL^{3}}{25926480EI}                        2L
+      L2  \varphi  kleinst     \approx -1.115\,\cdot\,\frac{qL^{3}}{EI}  \approx 0.1391\,\cdot\,L
+      L3        N  überall                   -\frac{3680789qL}{2160540}                         –
+      L3      u_x   grösst            \frac{19611521qL^{4}}{25926480EI}                         0
+      L3      u_x  kleinst                                            0                         L
+      L3      u_z   grösst                                            0                         L
+      L3      u_z  kleinst          -\frac{3680789qL^{4}}{2160540000EI}                         0
+      L3  \varphi  überall           -\frac{19611521qL^{3}}{25926480EI}                         –
+
+Gleichgewichtsprobe (Moment um den Ursprung)
+                            Lasten                Lager  Summe
+    --------  --------------------  -------------------  -----
+    \sum F_x         \frac{3qL}{4}       -\frac{3qL}{4}      0
+    \sum F_z      -\frac{57qL}{10}      \frac{57qL}{10}      0
+      \sum M  -\frac{89qL^{2}}{20}  \frac{89qL^{2}}{20}      0
+
+Balkensystem analytisch: Balken mit q und F
+-------------------------------------------
+[*] Annahme: Gleichgewicht am unverformten System (Theorie 1. Ordnung), ohne Schubverformung.
+Gerechnet wird genau, mit Brüchen und Wurzeln statt Kommazahlen.
+[*] Annahme: Gerechnet wird ohne Einheiten, mit L = 1 und EI = 1. Allgemein bleiben nur Verhältnisse
+wie EA·L²/EI; danach bekommt jedes Ergebnis seine Einheiten zurück.
+
+Ohne Einheiten
+    L = 1 \qquad EI = 1 \qquad \overline{EA} = \frac{EA\,L^{2}}{EI} \qquad \bar{k} = \frac{k\,L^{3}}{EI} \qquad \bar{k}_{\varphi} = \frac{k_{\varphi}\,L}{EI}
+
+Knoten
+    Knoten  x  z
+    ------  -  -
+        K1  0  0
+        K2  L  0
+
+Stäbe
+    Stab   Knoten  \ell  \alpha\ [°]  EI  EA  Gelenk
+    ----  -------  ----  -----------  --  --  ------
+      L1  K1 – K2     L          0.0  EI  EA       –
+
+Lager
+    Lager  Knoten     x     z  \varphi
+    -----  ------  ----  ----  -------
+       A1      K1  fest  fest     frei
+       A2      K2  frei  fest     frei
+
+Steifigkeitsmatrix eines Stabs der Länge ℓ, in seinen Achsen
+    \mathbf{k} = \begin{bmatrix} \frac{EA_i}{\ell} & 0 & 0 & -\frac{EA_i}{\ell} & 0 & 0 \\ 0 & \frac{12EI_i}{\ell^3} & \frac{6EI_i}{\ell^2} & 0 & -\frac{12EI_i}{\ell^3} & \frac{6EI_i}{\ell^2} \\ 0 & \frac{6EI_i}{\ell^2} & \frac{4EI_i}{\ell} & 0 & -\frac{6EI_i}{\ell^2} & \frac{2EI_i}{\ell} \\ -\frac{EA_i}{\ell} & 0 & 0 & \frac{EA_i}{\ell} & 0 & 0 \\ 0 & -\frac{12EI_i}{\ell^3} & -\frac{6EI_i}{\ell^2} & 0 & \frac{12EI_i}{\ell^3} & -\frac{6EI_i}{\ell^2} \\ 0 & \frac{6EI_i}{\ell^2} & \frac{2EI_i}{\ell} & 0 & -\frac{6EI_i}{\ell^2} & \frac{4EI_i}{\ell} \end{bmatrix}
+
+Von den Achsen des Systems in die des Stabs
+    \mathbf{d} = \mathbf{T} \cdot \mathbf{d}_{glob} \qquad \mathbf{T} = \begin{bmatrix} \mathbf{R} & \mathbf{0} \\ \mathbf{0} & \mathbf{R} \end{bmatrix} \qquad \mathbf{R} = \begin{bmatrix} \cos\alpha & \sin\alpha & 0 \\ -\sin\alpha & \cos\alpha & 0 \\ 0 & 0 & 1 \end{bmatrix}
+
+Arbeitsgleiche Knotenkräfte der Lasten auf einem Stab
+    f_i = \int_0^{\ell} N_i(x) \cdot p(x)\,\mathrm{d}x + \sum_j N_i(a_j) \cdot P_j + \sum_j N_i'(a_j) \cdot M_j
+
+Gesamtsteifigkeitsmatrix und Gleichungssystem
+    \mathbf{K} = \sum_{\text{Stäbe}} \mathbf{T}^{\mathsf{T}} \cdot \mathbf{k} \cdot \mathbf{T} \qquad \mathbf{K} \cdot \mathbf{x} = \mathbf{F}
+
+Schnittgrössen aus den Kräften an den Stabenden
+    N(0) = -s_{u,a} \qquad V(0) = s_{v,a} \qquad M(0) = -s_{\theta,a} \qquad \frac{\mathrm{d}N}{\mathrm{d}x} = -p_x \qquad \frac{\mathrm{d}V}{\mathrm{d}x} = p_y \qquad \frac{\mathrm{d}M}{\mathrm{d}x} = V - m
+
+Biegelinie und Längsverschiebung
+    v'' = \frac{M}{EI} \qquad u' = \frac{N}{EA}
+
+3 Unbekannte: 1. φ(K1), 2. u_x(K2), 3. φ(K2).
+
+Gesamtsteifigkeitsmatrix ohne Einheiten
+    \mathbf{K} = \begin{bmatrix} 4 & 0 & 2 \\ 0 & \overline{EA} & 0 \\ 2 & 0 & 4 \end{bmatrix}
+
+Lastfall «q und F»
+------------------
+
+Verschiebungen der Knoten
+    Knoten  u_x  u_z                                       \varphi
+    ------  ---  ---  --------------------------------------------
+        K1    0    0  -\frac{qL^{3}}{24EI} - \frac{7FL^{2}}{128EI}
+        K2    0    0   \frac{qL^{3}}{24EI} + \frac{5FL^{2}}{128EI}
+
+Schnittgrössen an den Stabenden
+    Stab  Ende  N                            V  M
+    ----  ----  -  ---------------------------  -
+      L1     a  0  \frac{qL}{2} + \frac{3F}{4}  0
+      L1     b  0  -\frac{qL}{2} - \frac{F}{4}  0
+
+Lagerkräfte, auf das Tragwerk
+    Knoten  R_x                          R_z  M
+    ------  ---  ---------------------------  -
+        K1    0  \frac{qL}{2} + \frac{3F}{4}  0
+        K2    0   \frac{qL}{2} + \frac{F}{4}  0
+
+L1: 0 ≤ x ≤ L/4
+    \begin{aligned} N(x) &= 0 \\ V(x) &= \frac{qL}{2} + \frac{3F}{4} - qx \\ M(x) &= \frac{qLx}{2} + \frac{3Fx}{4} - \frac{qx^{2}}{2} \\ u_x(x) &= 0 \\ u_z(x) &= -\frac{qL^{3}x}{24EI} - \frac{7FL^{2}x}{128EI} + \frac{qLx^{3}}{12EI} + \frac{Fx^{3}}{8EI} - \frac{qx^{4}}{24EI} \\ \varphi(x) &= -\frac{qL^{3}}{24EI} - \frac{7FL^{2}}{128EI} + \frac{qLx^{2}}{4EI} + \frac{3Fx^{2}}{8EI} - \frac{qx^{3}}{6EI} \end{aligned}
+
+L1: L/4 ≤ x ≤ L
+    \begin{aligned} N(x) &= 0 \\ V(x) &= \frac{qL}{2} - \frac{F}{4} - qx \\ M(x) &= \frac{FL}{4} + \frac{qLx}{2} - \frac{Fx}{4} - \frac{qx^{2}}{2} \\ u_x(x) &= 0 \\ u_z(x) &= \frac{FL^{3}}{384EI} - \frac{qL^{3}x}{24EI} - \frac{11FL^{2}x}{128EI} + \frac{FLx^{2}}{8EI} + \frac{qLx^{3}}{12EI} - \frac{Fx^{3}}{24EI} - \frac{qx^{4}}{24EI} \\ \varphi(x) &= -\frac{qL^{3}}{24EI} - \frac{11FL^{2}}{128EI} + \frac{FLx}{4EI} + \frac{qLx^{2}}{4EI} - \frac{Fx^{2}}{8EI} - \frac{qx^{3}}{6EI} \end{aligned}
+
+Extremwerte
+    Stab   Grösse     Wert  x
+    ----  -------  -  ----  -
+      L1        V  –     –  –
+      L1        M  –     –  –
+      L1      u_z  –     –  –
+      L1  \varphi  –     –  –
+
+Wo «–» steht, hängt die Stelle davon ab, wie die Zeichen zueinander stehen, etwa F zu qL oder EA zu
+EI. Unter «Vereinfachen» lassen sie sich festlegen.
+
+Gleichgewichtsprobe (Moment um den Ursprung)
+                                        Lasten                            Lager  Summe
+    --------  --------------------------------  -------------------------------  -----
+    \sum F_x                                 0                                0      0
+    \sum F_z                           -qL - F                           qL + F      0
+      \sum M  -\frac{qL^{2}}{2} - \frac{FL}{4}  \frac{qL^{2}}{2} + \frac{FL}{4}      0
+
 Decke: Kolloquium 4
 -------------------
 
@@ -29376,6 +29836,18 @@ Schnittgrössen in den Achsen des Stabs
 
 Biegelinien, Längsverschiebung und Verdrillung
     w'' = -\frac{M_y}{EI_y} \qquad v'' = -\frac{M_z}{EI_z} \qquad u' = \frac{N}{EA} \qquad \theta_x' = \frac{T}{GI_T}
+
+Balkensystem analytisch
+-----------------------
+
+Ohne Einheiten
+    L = 1 \qquad EI = 1 \qquad \overline{EA} = \frac{EA\,L^{2}}{EI} \qquad \bar{k} = \frac{k\,L^{3}}{EI} \qquad \bar{k}_{\varphi} = \frac{k_{\varphi}\,L}{EI}
+
+Steifigkeitsmatrix eines Stabs der Länge ℓ, in seinen Achsen
+    \mathbf{k} = \begin{bmatrix} \frac{EA_i}{\ell} & 0 & 0 & -\frac{EA_i}{\ell} & 0 & 0 \\ 0 & \frac{12EI_i}{\ell^3} & \frac{6EI_i}{\ell^2} & 0 & -\frac{12EI_i}{\ell^3} & \frac{6EI_i}{\ell^2} \\ 0 & \frac{6EI_i}{\ell^2} & \frac{4EI_i}{\ell} & 0 & -\frac{6EI_i}{\ell^2} & \frac{2EI_i}{\ell} \\ -\frac{EA_i}{\ell} & 0 & 0 & \frac{EA_i}{\ell} & 0 & 0 \\ 0 & -\frac{12EI_i}{\ell^3} & -\frac{6EI_i}{\ell^2} & 0 & \frac{12EI_i}{\ell^3} & -\frac{6EI_i}{\ell^2} \\ 0 & \frac{6EI_i}{\ell^2} & \frac{2EI_i}{\ell} & 0 & -\frac{6EI_i}{\ell^2} & \frac{4EI_i}{\ell} \end{bmatrix}
+
+Arbeitsgleiche Knotenkräfte der Lasten auf einem Stab
+    f_i = \int_0^{\ell} N_i(x) \cdot p(x)\,\mathrm{d}x + \sum_j N_i(a_j) \cdot P_j + \sum_j N_i'(a_j) \cdot M_j
 
 Streifenmethode
 ---------------

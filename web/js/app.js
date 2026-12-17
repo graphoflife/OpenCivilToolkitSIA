@@ -18,7 +18,9 @@ import {
   ablegen, aufDiePlatte, mappeHolen,
 } from './ablage.js';
 import { geprueftTun } from './maske.js';
-import { eingabenPruefen, el, inhaltMarkieren, melden } from './dom.js';
+import {
+  bruecheLesen, eingabenPruefen, el, inhaltMarkieren, melden,
+} from './dom.js';
 import { baumZeichnen } from './baum.js';
 import { dateiAufnehmen, namensfeldEinrichten, projekteZeichnen } from './projekte.js';
 import { berichtZeichnen } from './bericht.js';
@@ -715,8 +717,10 @@ async function starten() {
   tafelwahlEinrichten();
   // Ein Klick in ein Feld markiert seinen Inhalt -- Tippen ersetzt ihn.
   inhaltMarkieren();
-  // Jedes Feld fragt den Kern, bevor es etwas am Projekt ändert.
+  // Jedes Feld fragt den Kern, bevor es etwas am Projekt ändert -- ein
+  // Bruchfeld zuerst, wie er seinen Text liest.
   eingabenPruefen(geprueftTun);
+  bruecheLesen((text, unendlich) => api.genaueZahl(text, unendlich));
   fensterEinrichten(knoten.fenster);
   ablageEinrichten(ablegen);
   horchen(allesZeichnen);

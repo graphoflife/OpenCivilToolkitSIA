@@ -5,6 +5,7 @@ Veraenderlichen, Brueche davon, Nullstellen und lineare Gleichungen -- alles
 ohne Rundung. Zufaellige Faelle mit festem Startwert: dieselben bei jedem Lauf.
 """
 
+import math
 import random
 import unittest
 from fractions import Fraction as F
@@ -14,6 +15,7 @@ from opencivil.algebra import (
     geteilt, ggt, grenzwert, inhalt, koeffizient, loese, nullstellen, teilen, vorzeichen,
     wurzel,
 )
+from opencivil.algebra.zahl import KURZ, wurzel_kurz
 
 X, Y, Z = (Polynom.variable(n) for n in ("x", "y", "z"))
 ALPHA, OMEGA = Polynom.variable("alpha"), Polynom.variable("Omega")
@@ -42,6 +44,23 @@ class TestZahl(unittest.TestCase):
         self.assertEqual(wurzel(0), 0)
         with self.assertRaises(ValueError):
             wurzel(-1)
+
+    def test_kurze_wurzel(self):
+        """
+        Nur bis zum Radikanden KURZ gesucht: 10007 ist prim und groesser,
+        als Quadrat aber kein Radikand. Ein Produkt grosser Primzahlen voll zu
+        zerlegen dauerte Minuten -- kurz ist es nicht, und es kommt sofort None.
+        """
+        self.assertEqual(wurzel_kurz(12), 2 * W3)
+        self.assertEqual(wurzel_kurz(F(1, 2)), W2 / 2)
+        self.assertEqual(wurzel_kurz(3 * 10007 ** 2), 10007 * W3)
+        self.assertEqual(wurzel_kurz(F(9973, 4)), wurzel(9973) / 2)
+        self.assertGreater(10007, KURZ)
+        self.assertIsNone(wurzel_kurz(10007))
+        self.assertIsNone(wurzel_kurz(1_000_000_007 * 998_244_353 * 1_000_000_009))
+        self.assertEqual(wurzel_kurz(0), 0)
+        with self.assertRaises(ValueError):
+            wurzel_kurz(-1)
 
     def test_ganze_bleiben_ganz(self):
         self.assertIs(type(koeffizient(F(4, 2))), int)
@@ -287,6 +306,18 @@ class TestNullstellen(unittest.TestCase):
         self.assertTrue(n.unten ** 3 < 2 < n.oben ** 3)
         (m,) = nullstellen(XI ** 5 - XI - 1, "xi", 0, 2)
         self.assertAlmostEqual(m.naeherung, 1.1673039782614187, places=12)
+
+    def test_lange_wurzel_genaehert(self):
+        """
+        Die Diskriminante ist ein Produkt grosser Primzahlen: ihre Wurzel
+        liest niemand, die Stelle steht genaehert da -- und sofort, statt dass
+        die Zerlegung minutenlang laeuft (Rahmen in EI und q, 2026-12-17).
+        """
+        q = 1_000_000_007 * 998_244_353 * 1_000_000_009
+        (n,) = nullstellen(XI ** 2 - q, "xi", 0, 10 ** 14)
+        self.assertFalse(n.ist_genau)
+        self.assertAlmostEqual(n.naeherung / math.sqrt(q), 1, places=12)
+        self.assertTrue(n.unten ** 2 < q < n.oben ** 2)
 
     def test_was_nicht_geht(self):
         self.assertEqual(nullstellen(Polynom.aus_koeffizient(3), "xi", 0, 1), [])

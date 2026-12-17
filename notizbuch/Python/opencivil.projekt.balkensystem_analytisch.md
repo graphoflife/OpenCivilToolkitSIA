@@ -1,5 +1,5 @@
 ---
-erzeugt: c88917378a40
+erzeugt: c628a4fa1db5
 art: modul
 tags: [modul]
 ---
@@ -307,7 +307,7 @@ Teilt eine Linie bei `anteil` ihrer Laenge, genau: «1/3» oder `Fraction(1, 3)`
 
 - `STABLASTARTEN = (Lastart.LINIENLAST, Lastart.EINZELLAST, Lastart.MOMENT)` – Was auf einem Stab liegen kann: eine Linienlast in q – gleichmaessig, als Trapez oder Dreieck –, eine Einzellast in F und ein Moment in M. Ein Linienmoment nicht: es hat hier kein Zeichen.
 - `DIAGRAMMGROESSEN = ('N', 'V', 'M', 'ux', 'uz', 'verdrehung', 'verschiebung', 'lagerkraef…` – Was ein Diagramm zeigt: je Stab N, V, M, die Verschiebungen u_x und u_z in den Achsen des Systems und die Verdrehung φ – dazu das verschobene System und die Lagerkraefte, wie im Balkensystem.
-- `VORGABE_ZWANG = '0.001'` – Womit ein Lager beginnt, das sich verschiebt oder dreht: um 0.001·L, um 0.001 rad – ein Promille (Benutzer, 2026-12-17).
+- `VORGABE_ZWANG = '1/1000'` – Womit ein Lager beginnt, das sich verschiebt oder dreht: um 0.001·L, um 0.001 rad – ein Promille (Benutzer, 2026-12-17), gekuerzt geschrieben wie jede genaue Zahl ([[opencivil.algebra.text#gekuerzt|gekuerzt]]).
 
 ## Braucht
 
@@ -325,4 +325,9 @@ Teilt eine Linie bei `anteil` ihrer Laenge, genau: «1/3» oder `Fraction(1, 3)`
 
 ## Gebraucht von
 
+- [[opencivil.projekt]]
+- [[opencivil.projekt.aufbau]]
 - [[opencivil.projekt.aufbau.balkensystem_analytisch]]
+- [[opencivil.projekt.baukasten]]
+- [[opencivil.projekt.projekt]]
+- [[opencivil.web.analytischdaten]]

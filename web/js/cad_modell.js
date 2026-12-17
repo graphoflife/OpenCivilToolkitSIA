@@ -99,16 +99,28 @@ export function knotenname(kennung) {
 }
 
 /**
+ * Wie eine Zeichnung ihre Koordinaten liest und schreibt: als Zahl, auf
+ * einen Millionstel gerundet. Ein Fenster mit genauen Zahlen schreibt sie
+ * als Bruch (`koordinaten` seiner Einstellung, bs_zahlen.js) -- dieselben
+ * Werkzeuge, nur liest es jede Lage über `lesen` und schreibt sie über
+ * `schreiben`.
+ */
+export const KOORDINATEN = { lesen: (w) => w, schreiben: rund };
+
+/**
  * Die Werkzeuge auf einer Zeichnung, für die Arten und Achsen einer App.
  * `achsen` sind die Feldnamen der Koordinaten eines Knotens, etwa ['y', 'z']
  * oder ['x', 'y', 'z'].
  */
-export function cadModell({ arten, achsen, verbunden = false }) {
+export function cadModell({
+  arten, achsen, verbunden = false, koordinaten = KOORDINATEN,
+}) {
   const artVon = new Map(arten.map((x) => [x.liste, x]));
+  const { lesen, schreiben } = koordinaten;
 
-  const lage = (k) => achsen.map((x) => k[x]);
-  /** Verschiebt einen Knoten um `d`, auf einen Millionstel genau. */
-  const schieben = (k, d) => achsen.forEach((x, i) => { k[x] = rund(k[x] + d[i]); });
+  const lage = (k) => achsen.map((x) => lesen(k[x]));
+  /** Verschiebt einen Knoten um `d` -- auf einen Millionstel genau, oder als Bruch. */
+  const schieben = (k, d) => achsen.forEach((x, i) => { k[x] = schreiben(lesen(k[x]) + d[i]); });
 
   /** Jedes Element mit seiner Art. */
   function* elemente(z) {
@@ -175,7 +187,7 @@ export function cadModell({ arten, achsen, verbunden = false }) {
 
   /** Der Knoten an `p` -- angelegt, wenn es dort noch keinen gibt. */
   function knotenAn(z, p) {
-    const wo = p.map(rund);
+    const wo = p.map(schreiben);
     const da = (z.knoten || []).find((k) => achsen.every((x, i) => k[x] === wo[i]));
     if (da) return da.kennung;
     const kennung = naechsteKennung(z, KNOTEN);
@@ -377,7 +389,7 @@ export function cadModell({ arten, achsen, verbunden = false }) {
 
   return {
     arten, achsen, verbunden, artVon, lage, elemente, verweise, lagen, verzeichnis,
-    naechsteKennung, knotenAn, benutzung, umhaengen, zusammenfuehren, loeschen,
+    koordinaten, naechsteKennung, knotenAn, benutzung, umhaengen, zusammenfuehren, loeschen,
     verschieben, bewegteKnoten, kopieren, linieTeilen, eckeEinfuegen, umkehren, ecken, gibt,
   };
 }

@@ -187,6 +187,12 @@
 .bs-zahl { text-align: right; font-variant-numeric: tabular-nums; white-space: nowrap; }
 .bs-wo { font-size: 10px; color: var(--schrift-zart); }
 .bs-einheiten { margin: 0 0 6px; font-size: 11px; color: var(--schrift-zart); }
+/* Die Zusammenfassung eines Balkensystems analytisch: je Extremwert eine
+   Zeile -- wie er heisst, klein, seine Formel und seine Stelle. */
+.an-tabelle td { vertical-align: middle; }
+.an-art { font-size: 11px; color: var(--schrift-matt); white-space: nowrap; }
+.an-stelle { white-space: nowrap; }
+.an-offen { color: var(--schrift-zart); }
 
 /* ---------------------------------------------------------------- Decken -- */
 

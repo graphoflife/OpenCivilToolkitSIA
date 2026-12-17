@@ -1,5 +1,5 @@
 ---
-erzeugt: fd10018f9dad
+erzeugt: 54af48c7a1c7
 art: modul
 tags: [modul]
 ---
@@ -19,7 +19,7 @@ unter ihrer ID.
 ## DAS ERGEBNIS
 
 kommt als Befund in die Loesung ([[opencivil.analytisch.werk#AnalytischerBefund|AnalytischerBefund]]); die Bilder
-und die Uebersicht lesen es dort ([[opencivil.web|opencivil.web.analytischdaten]]).
+und die Uebersicht lesen es dort ([[opencivil.web.analytischdaten]]).
 Die Extremwerte eines Falls rechnet er einmal, wenn jemand sie braucht –
 die Herleitung und die Bilder brauchen dieselben. Ein bewegliches System
 ist ein Ergebnis mit Meldung und keine Ausnahme: der Rest des Projekts
@@ -118,3 +118,4 @@ Meldung der Beschreibung die Rechnung auf, bleibt es bei ihr.
 ## Gebraucht von
 
 - [[opencivil.projekt.aufbau.balkensystem_analytisch]]
+- [[opencivil.web.analytischdaten]]

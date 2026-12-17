@@ -214,6 +214,33 @@ SAMMLUNG: Dict[str, Tuple[Beispiel, ...]] = {
               "und aus einer Querschnittsanalyse; Lasten in jeder Richtung, Torsion und Lasten an "
               "Knoten."))),
     ),
+    "balkensysteme_analytisch": (
+        Beispiel(T("Einfacher Balken"), EINFACH, (
+            T("Ein Balken der Länge L auf zwei Lagern unter der Gleichlast q: in der Mitte das "
+              "Moment qL²/8 und die Verschiebung u_z = −5qL⁴/(384EI), an den Lagern je qL/2."))),
+        Beispiel(T("Zweifeldträger"), EINFACH, (
+            T("Zwei Felder der Länge L unter q: über der mittleren Stütze das Moment −qL²/8, in "
+              "jedem Feld 9qL²/128, 3L/8 vom äusseren Lager; die Lagerkräfte 3qL/8, 5qL/4 und "
+              "3qL/8."))),
+        Beispiel(T("Dreieckslast"), EINFACH, (
+            T("Ein Balken auf zwei Lagern unter einer Last, die von 0 auf q steigt: das grösste "
+              "Moment √3·qL²/27 bei x = √3·L/3. Die grösste Durchbiegung steht nur genähert da, "
+              "bei x ≈ 0.519·L – ihre Stelle löst eine Gleichung vierten Grades."))),
+        Beispiel(T("Rahmen mit starrem Riegel"), EINFACH, (
+            T("Zwei eingespannte Stützen der Höhe L, die sich nicht dehnen, und ein Riegel, der "
+              "sich weder biegt noch dehnt (EI und EA ∞). Eine Kraft F waagrecht am Kopf: jede "
+              "Stütze nimmt F/2, oben und unten mit dem Moment FL/4, und der Riegel verschiebt "
+              "sich um FL³/(24EI)."))),
+        Beispiel(T("Rahmen in Zeichen"), PRUEF, (
+            T("Ein Rahmen mit dehnstarrem Riegel, einer doppelt so steifen Stütze mit Gelenk, "
+              "einer Wegfeder und einer Drehfeder; Gleich-, Dreiecks- und Einzellast, ein "
+              "Moment, ein Lager, das sich senkt, und eine Kombination – vereinfacht in EI "
+              "und q."))),
+        Beispiel(T("Balken mit q und F"), PRUEF, (
+            T("Ein Balken unter q und einer Einzellast F, allgemein gerechnet: wo das grösste "
+              "Moment liegt, hängt davon ab, wie F zu qL steht, und steht darum nicht da. Unter "
+              "«Vereinfachen» lässt sich F = qL festlegen."))),
+    ),
     "decken": (
         Beispiel(T("Kolloquium 4"), PRUEF, (
             T("Eine Platte 9 × 5.5 m auf einer Wand und drei Stützen, mit Trägern in zwei Stufen, "

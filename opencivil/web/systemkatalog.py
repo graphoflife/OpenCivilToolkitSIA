@@ -11,17 +11,25 @@ Linienlager, die Wahl jedes Feldes, die Einheiten der Federn --, ihre
 Rechnung -- die Kennwerte von Querschnitt und Material -- und die
 Darstellung ihrer Ergebnisse (:mod:`opencivil.web.balkendaten`). Bis
 2026-11-15 stand der Katalog des 2D-Balkensystems in ``web/api.py``.
+
+DAS NETZ FUER SICH:
+Was jedes System aus Knoten, Linien, Lagern und Lasten hat -- Teile,
+Lasten, Richtungen, Lager, Diagramme --, gibt :func:`netzkatalog`, auch dem
+Balkensystem analytisch (:mod:`opencivil.web.analytischdaten`). Wie seine
+Lasten heissen, sagen ihm :class:`Lastnamen`: mit Einheit wie hier
+(:data:`IN_ZAHLEN`), oder als Vielfaches eines Zeichens.
 """
 
 from __future__ import annotations
 
 import dataclasses
-from typing import Any, Callable, Dict, Optional
+from dataclasses import dataclass
+from typing import Any, Callable, Dict, Mapping, Optional, Tuple
 
 from opencivil.core.sprache import T
 from opencivil.core.wahl import stellungen
 from opencivil.projekt.aufbau import BAUTEILE
-from opencivil.projekt.balkensystem import EINHEIT_DER_LAST, Lagerhalt
+from opencivil.projekt.balkensystem import EINHEIT_DER_LAST, Knotenlastart, Lagerhalt
 from opencivil.projekt.felder import wahl_von
 from opencivil.projekt.feldkatalog import katalogname
 from opencivil.projekt.staebe import MATERIAL_DES_QUERSCHNITTS, Querschnittsart
@@ -35,7 +43,7 @@ from opencivil.web.balkendaten import Darstellung
 #: positiver Wert aufgetragen wird: zur Faser, an der ein positives Moment
 #: zieht, die Querkraft wie ihr Moment. Ohne Achse die, die im Bild laenger
 #: ist -- bei N und T gibt es keine Seite.
-_DIAGRAMME = {
+DIAGRAMME = {
     "M": ("M", T("Moment M"), "M", "z"),
     "V": ("V", T("Querkraft V"), "V", "z"),
     "N": ("N", T("Normalkraft N"), "N", None),
@@ -74,35 +82,51 @@ def _hat_feld(cls: type, feld: str) -> bool:
     return any(f.name == feld for f in dataclasses.fields(cls))
 
 
-def _lastangaben(lastart: Callable[[Any], Lastart],
-                 rechnung: type) -> Dict[str, Callable[[Any], Any]]:
+@dataclass(frozen=True)
+class Lastnamen:
     """
-    Was eine Art einer Last mehr sagt als ihr Wort, je für :func:`stellungen`:
-    ob sie verteilt liegt, ob sie eine Kraft ist, ihre Einheit -- die der Last
-    auf einem Stab, die ``lastart`` zu ihr nennt --, und ob sie eine Richtung
-    wählt: eine Kraft immer, ein Moment nur, wo ``rechnung`` um mehr als eine
-    Achse dreht (:attr:`~opencivil.stabwerk.art.Art.drehungen`) -- in der
-    Ebene dreht jedes um dieselbe. Bis 2026-12-11 schrieb die Seite diese
-    Regel dreimal selbst, «Kraft oder im Raum».
+    Wie eine Art von System ihre Lasten nennt: je Art einer Last auf einem
+    Stab und an einem Knoten ihre Einheit -- mit Zahlen kN/m, kN, mm
+    (:data:`IN_ZAHLEN`), analytisch das Zeichen, dessen Vielfaches sie ist,
+    q, F, L (:mod:`opencivil.web.analytischdaten`) --, und womit ein Lager
+    beginnt, das sich bewegt.
     """
-    um_mehrere = len(rechnung.ART.drehungen) > 1
-    return {"verteilt": lambda a: lastart(a).verteilt, "kraft": lambda a: lastart(a).kraft,
-            "einheit": lambda a: EINHEIT_DER_LAST[lastart(a)].beschriftung,
-            "gerichtet": lambda a: lastart(a).kraft or um_mehrere}
+
+    stablast: Callable[[Lastart], str]
+    knotenlast: Callable[[Knotenlastart], str]
+    vorgabe: Callable[[Knotenlastart], Any]
 
 
-def _knotenlastangaben(rechnung: type) -> Dict[str, Callable[[Any], Any]]:
+#: Die Lasten eines Balkensystems mit Zahlen, eben und im Raum.
+IN_ZAHLEN = Lastnamen(stablast=lambda a: EINHEIT_DER_LAST[a].beschriftung,
+                      knotenlast=lambda a: a.einheit.beschriftung, vorgabe=lambda a: a.vorgabe)
+
+
+def _lastangaben(namen: Lastnamen, um_mehrere: bool) -> Dict[str, Callable[[Any], Any]]:
+    """
+    Was eine Art einer Last auf einem Stab mehr sagt als ihr Wort, je für
+    :func:`stellungen`: ob sie verteilt liegt, ob sie eine Kraft ist, ihre
+    Einheit (:class:`Lastnamen`) und ob sie eine Richtung wählt: eine Kraft
+    immer, ein Moment nur, wo das System um mehr als eine Achse dreht
+    (:attr:`~opencivil.stabwerk.art.Art.drehungen`) -- in der Ebene dreht
+    jedes um dieselbe. Bis 2026-12-11 schrieb die Seite diese Regel dreimal
+    selbst, «Kraft oder im Raum».
+    """
+    return {"verteilt": lambda a: a.verteilt, "kraft": lambda a: a.kraft,
+            "einheit": namen.stablast, "gerichtet": lambda a: a.kraft or um_mehrere}
+
+
+def _knotenlastangaben(namen: Lastnamen, um_mehrere: bool) -> Dict[str, Callable[[Any], Any]]:
     """
     Was eine Art einer Last an einem Knoten mehr sagt als ihr Wort -- wie
     :func:`_lastangaben`: ``kraft`` heisst, sie wirkt entlang einer Richtung
     und nicht um eine Achse, auch wenn ein Lager sich so verschiebt.
     """
-    um_mehrere = len(rechnung.ART.drehungen) > 1
     return {"verteilt": lambda a: False, "kraft": lambda a: not a.dreht,
-            "einheit": lambda a: a.einheit.beschriftung,
+            "einheit": namen.knotenlast,
             "gerichtet": lambda a: not a.dreht or um_mehrere,
             "auf_stab": lambda a: a.auf_stab.value if a.auf_stab else None,
-            "zwang": lambda a: a.zwang, "vorgabe": lambda a: a.vorgabe}
+            "zwang": lambda a: a.zwang, "vorgabe": namen.vorgabe}
 
 
 def _bezug(art: Querschnittsart) -> Optional[Dict[str, str]]:
@@ -120,23 +144,75 @@ def _bezug(art: Querschnittsart) -> Optional[Dict[str, str]]:
     return {"feld": quelle.feld, "liste": liste, "heisst": quelle.heisst, "moment": quelle.moment}
 
 
-def katalog(eintrag: type, rechnung: type, darstellung: Darstellung) -> Dict[str, Any]:
+def netzkatalog(eintrag: type, namen: Lastnamen, um_mehrere: bool, ergebnisse: Dict[str, Any],
+                diagramme: Mapping[str, Tuple[Any, Any, Optional[str], Optional[str]]] = DIAGRAMME
+                ) -> Dict[str, Any]:
     """
-    Der Katalog einer Art von Balkensystem: ``eintrag`` ihre Beschreibung
-    (eine :class:`~opencivil.projekt.staebe.MitStaeben`), ``rechnung`` die
-    Klasse, die sie rechnet, ``darstellung`` wie ihre Ergebnisse gezeigt werden.
+    Was jedes gezeichnete Stabwerk im Katalog hat -- mit Zahlen wie
+    analytisch (:class:`~opencivil.projekt.staebe.MitStabnetz`): Achsen,
+    Teile, Lasten, Lager, Diagramme. ``namen`` sagt, wie seine Lasten
+    heissen, ``um_mehrere``, ob es um mehr als eine Achse dreht,
+    ``ergebnisse``, wie seine Ergebnisse heissen, und ``diagramme`` je
+    Diagramm seine Namen, sein Feld und seine Achse (:data:`DIAGRAMME`).
     """
-    querschnittsarten = wahl_von(eintrag.QUERSCHNITT, "art")
     return {
         "achsen": list(eintrag.ACHSEN),
         "laufrichtungen": [list(r) for r in eintrag.LAUFRICHTUNGEN],
         # Die Teile mit Kennung: Vorsilbe, Namen und Form (``TEILE``); eine
         # Last auf einer Linie hat die der Lasten an Knoten.
         "teile": [art.als_dict() for art in eintrag.TEILE],
-        # Unter welchem Namen die Vorlagen und Feldangaben der Teile stehen.
-        "klassen": {rolle: katalogname(getattr(eintrag, rolle.upper()))
-                    for rolle in ("knoten", "linie", "lager", "stablast", "knotenlast",
-                                  "material", "querschnitt", "diagramm")},
+        # Unter welchem Namen die Vorlagen und Feldangaben der Teile stehen --
+        # und die des Systems selbst, etwa wo seine Lasten stehen (``lastorte``).
+        "klassen": {"system": katalogname(eintrag),
+                    **{rolle: katalogname(getattr(eintrag, rolle.upper()))
+                       for rolle in ("knoten", "linie", "lager", "stablast", "knotenlast", "diagramm")}},
+        # Was ein Diagramm der Statik-Analyse zeigt -- kurz im Schalter,
+        # lang ueber dem Diagramm, mit dem Feld der Proben und der Achse.
+        "diagrammgroessen": [{"wert": wert, "beschriftung": diagramme[wert][0],
+                              "titel": diagramme[wert][1], "feld": diagramme[wert][2],
+                              "achse": diagramme[wert][3]}
+                             for wert in wahl_von(eintrag.DIAGRAMM, "groesse")],
+        "lastarten": stellungen(wahl_von(eintrag.STABLAST, "art"), **_lastangaben(namen, um_mehrere)),
+        # An einem Knoten wie dieselbe Last auf einem Stab, mit eigenem Namen
+        # -- oder ein Lager, das sich verschiebt oder dreht: das gibt es nur
+        # an einem Knoten (``zwang``), und es beginnt mit seiner ``vorgabe``.
+        "knotenlastarten": stellungen(wahl_von(eintrag.KNOTENLAST, "art"),
+                                      **_knotenlastangaben(namen, um_mehrere)),
+        # Je Richtung einer Last: im System mit ihrem Vektor, sonst die
+        # Achse des Stabs, in der sie liegt.
+        "richtungen": stellungen(wahl_von(eintrag.STABLAST, "richtung"),
+                                 im_system=lambda r: r.im_system, stabachse=lambda r: r.stabachse,
+                                 vektor=lambda r: list(r.systemvektor) if r.im_system else None),
+        "knotenrichtungen": [r.value for r in wahl_von(eintrag.KNOTENLAST, "richtung")],
+        # Wie ein Lager je Richtung hält -- an einer Linie heisst die Feder Bettung.
+        "halt": stellungen(Lagerhalt, an_linie=lambda h: h.an_linie),
+        "lagerfelder": [{"feld": f, "zeichen": _zeichen(f)} for f in eintrag.LAGERFELDER],
+        "lagerarten": [{"wert": art, **dict(zip(eintrag.LAGERFELDER, halt))}
+                       for art, halt in eintrag.LAGERARTEN.items()],
+        "linienlager": [dict(zip(("beschriftung", "kurz", "zeichen", "titel", "achse"), _LINIENLAGER[f]),
+                             feld=f)
+                        for f in eintrag.LINIENLAGER],
+        # Wie die Ergebnisse heissen: Zeichen, Einheit, Stellen.
+        "ergebnisse": ergebnisse,
+    }
+
+
+def katalog(eintrag: type, rechnung: type, darstellung: Darstellung) -> Dict[str, Any]:
+    """
+    Der Katalog einer Art von Balkensystem mit Zahlen: ``eintrag`` ihre
+    Beschreibung (eine :class:`~opencivil.projekt.staebe.MitStaeben`),
+    ``rechnung`` die Klasse, die sie rechnet, ``darstellung`` wie ihre
+    Ergebnisse gezeigt werden. Zum :func:`netzkatalog` kommen Querschnitte
+    und Materialien.
+    """
+    querschnittsarten = wahl_von(eintrag.QUERSCHNITT, "art")
+    netz = netzkatalog(eintrag, IN_ZAHLEN, len(rechnung.ART.drehungen) > 1, darstellung.als_dict())
+    return {
+        **netz,
+        # Zahlen mit Einheit, keine Brueche (bs_zahlen.js).
+        "genau": False,
+        "klassen": {**netz["klassen"], **{rolle: katalogname(getattr(eintrag, rolle.upper()))
+                                          for rolle in ("material", "querschnitt")}},
         "vorlagen": [
             {"schluessel": v.schluessel, "name": v.name,
              "masse": [m.als_dict() for m in v.masse],
@@ -177,33 +253,4 @@ def katalog(eintrag: type, rechnung: type, darstellung: Darstellung) -> Dict[str
         ],
         # Was als Material einer Linie heisst: das ihres Querschnitts.
         "material_des_querschnitts": MATERIAL_DES_QUERSCHNITTS,
-        # Was ein Diagramm der Statik-Analyse zeigt -- kurz im Schalter,
-        # lang ueber dem Diagramm, mit dem Feld der Proben und der Achse.
-        "diagrammgroessen": [{"wert": wert, "beschriftung": _DIAGRAMME[wert][0],
-                              "titel": _DIAGRAMME[wert][1], "feld": _DIAGRAMME[wert][2],
-                              "achse": _DIAGRAMME[wert][3]}
-                             for wert in wahl_von(eintrag.DIAGRAMM, "groesse")],
-        "lastarten": stellungen(wahl_von(eintrag.STABLAST, "art"),
-                                **_lastangaben(lambda a: a, rechnung)),
-        # An einem Knoten wie dieselbe Last auf einem Stab, mit eigenem Namen
-        # -- oder ein Lager, das sich verschiebt oder dreht: das gibt es nur
-        # an einem Knoten (``zwang``), und es beginnt mit seiner ``vorgabe``.
-        "knotenlastarten": stellungen(wahl_von(eintrag.KNOTENLAST, "art"),
-                                      **_knotenlastangaben(rechnung)),
-        # Je Richtung einer Last: im System mit ihrem Vektor, sonst die
-        # Achse des Stabs, in der sie liegt.
-        "richtungen": stellungen(wahl_von(eintrag.STABLAST, "richtung"),
-                                 im_system=lambda r: r.im_system, stabachse=lambda r: r.stabachse,
-                                 vektor=lambda r: list(r.systemvektor) if r.im_system else None),
-        "knotenrichtungen": [r.value for r in wahl_von(eintrag.KNOTENLAST, "richtung")],
-        # Wie ein Lager je Richtung hält -- an einer Linie heisst die Feder Bettung.
-        "halt": stellungen(Lagerhalt, an_linie=lambda h: h.an_linie),
-        "lagerfelder": [{"feld": f, "zeichen": _zeichen(f)} for f in eintrag.LAGERFELDER],
-        "lagerarten": [{"wert": art, **dict(zip(eintrag.LAGERFELDER, halt))}
-                       for art, halt in eintrag.LAGERARTEN.items()],
-        "linienlager": [dict(zip(("beschriftung", "kurz", "zeichen", "titel", "achse"), _LINIENLAGER[f]),
-                             feld=f)
-                        for f in eintrag.LINIENLAGER],
-        # Wie die Ergebnisse heissen: Zeichen, Einheit, Stellen.
-        "ergebnisse": darstellung.als_dict(),
     }

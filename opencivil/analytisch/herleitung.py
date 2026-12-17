@@ -24,11 +24,9 @@ from typing import Callable, Dict, List, Optional, Sequence
 
 from opencivil.algebra import NULL
 from opencivil.analytisch import darstellung as ds
-from opencivil.analytisch.extremwerte import (
-    EXTREM, GROESSEN, GROESST, KLEINST, UEBERALL, Extreme, Extremwert, extreme_des_falls,
-)
+from opencivil.analytisch.extremwerte import GROESSEN, Extreme, Extremwert, extreme_des_falls
 from opencivil.analytisch.modell import (
-    ZEICHEN_DER_LAST, Knotenlast, Lagerverschiebung, Stablast, System,
+    Lagerverschiebung, Stablast, System,
 )
 from opencivil.analytisch.rechnung import Ergebnis, Fall
 from opencivil.core.einheiten import fest
@@ -132,25 +130,9 @@ def _annahmen(p: Protokoll, e: Ergebnis) -> None:
 
 
 def _vereinfachung(p: Protokoll, system: System) -> None:
-    federn = (any(_feder(h) for l in system.lager for h in (l.x, l.z)),
-              any(_feder(l.phi) for l in system.lager))
-    lasten = {z for f in system.lastfaelle for l in f.lasten for z in _zeichen_der_last(l)}
-    gleichungen = ds.bezuege(system.vereinfachung, federn=federn, lasten=sorted(lasten))
+    gleichungen = ds.bezuege_im_system(system)
     if gleichungen:
         p.gleichung(r" \qquad ".join(gleichungen), titel=T("Vereinfacht"))
-
-
-def _feder(halt: Halt) -> bool:
-    return not halt.frei and not halt.fest
-
-
-def _zeichen_der_last(last) -> List[str]:
-    """In welchen Zeichen eine Last steht -- eine Verschiebung in keinem."""
-    if isinstance(last, Stablast):
-        return [ZEICHEN_DER_LAST.get(last.art, "")]
-    if isinstance(last, Knotenlast):
-        return [z for z, w in (("F", last.Fx), ("F", last.Fz), ("M", last.M)) if w]
-    return []
 
 
 def _knoten(p: Protokoll, system: System, e: Ergebnis) -> None:
@@ -343,7 +325,7 @@ class _Fall:
                     zeilen.append([stab, Mathe(zeichen), "–", "–", "–"])
                     continue
                 for w in x.werte:
-                    zeilen.append([stab, Mathe(zeichen), _art_text(w), self.wert(w, art),
+                    zeilen.append([stab, Mathe(zeichen), w.heisst, self.wert(w, art),
                                    Mathe(_stellen_latex(w))])
         if zeilen:
             self.p.tabelle([T("Stab"), T("Grösse"), "", T("Wert"), Mathe("x")], zeilen,
@@ -354,10 +336,7 @@ class _Fall:
                           "sich festlegen."))
 
     def wert(self, w: Extremwert, art: str) -> Mathe:
-        if w.genau:
-            return self.formel(w.wert, art)
-        return Mathe(self.kurz(rf"\approx {_kommazahl(w.faktor)}\,\cdot\,"
-                               + ds.formel(w.form, art, self.v)))
+        return Mathe(self.kurz(ds.extremwert(w, art, self.v)))
 
     def gleichgewicht(self) -> None:
         namen = (r"\sum F_x", r"\sum F_z", r"\sum M")
@@ -370,18 +349,7 @@ class _Fall:
                        titel=T("Gleichgewichtsprobe (Moment um den Ursprung)"))
 
 
-def _art_text(w: Extremwert) -> str:
-    return {GROESST: T("grösst"), KLEINST: T("kleinst"), EXTREM: T("Extremwert"),
-            UEBERALL: T("überall")}[w.art]
-
-
 def _stellen_latex(w: Extremwert) -> str:
     if not w.stellen:
         return "–"
-    return r",\ ".join(ds.laenge(s.x) if s.genau else rf"\approx {_kommazahl(s.naeherung)}\,L"
-                       for s in w.stellen)
-
-
-def _kommazahl(x: float) -> str:
-    """Vier gueltige Ziffern -- fuer eine Stelle oder einen Wert, der nur genaehert ist."""
-    return f"{x:.4g}"
+    return r",\ ".join(ds.stelle(s) for s in w.stellen)

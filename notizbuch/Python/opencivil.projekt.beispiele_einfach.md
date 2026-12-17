@@ -1,5 +1,5 @@
 ---
-erzeugt: 9d10288d0feb
+erzeugt: 3498acd78781
 art: modul
 tags: [modul]
 ---
@@ -13,7 +13,8 @@ Die Beispiele der Sandbox ([[opencivil.projekt.beispielsammlung|beispielsammlung
 weder das Startbeispiel noch das Prüfprojekt hat ([[opencivil.projekt.beispiele|.beispiele]]): ein
 Durchlaufträger und ein Rahmen im Raum zum Einstieg, ein Stützenkopf beim
 Durchstanzen, ein Turm, dessen Geschosse alle denselben Kern nehmen – die
-Sandbox hat je App nur einen Eintrag –, und die Skripte der App «Python».
+Sandbox hat je App nur einen Eintrag –, Fälle aus dem Lehrbuch für das
+Balkensystem analytisch und die Skripte der App «Python».
 Gebaut über die Fassade, wie ein Benutzer es in Python täte.
 
 ## Inhalt
@@ -69,6 +70,21 @@ Ein schlanker Turm, acht Geschosse auf einem Kern aus einer Winkelwand,
 deren y und z keine Hauptachsen sind, in Zone Z2 auf Baugrund D, duktil
 bemessen mit q = 3.0.
 
+### _lehrbuch
+
+```python
+def _lehrbuch(p: Projekt) -> None
+```
+
+Vier Balkensysteme analytisch, wie sie im Lehrbuch stehen: ein Balken auf
+zwei Lagern unter q, ein Zweifeldträger, ein Balken unter einer
+Dreieckslast und ein Rahmen, dessen Riegel sich weder biegt noch dehnt.
+Was ihre Beschreibung in der Sammlung verspricht, prüft
+`test_beispielsammlung.py` an der Rechnung. Ein System heisst wie sein
+Titel in der Sammlung, über dieselbe Vorlage, und ein Lastfall nach dem
+Zeichen seiner Last: ein deutscher Name hoebe die Sperrklinke der
+Sprachen.
+
 
 ## Konstanten
 
@@ -79,6 +95,7 @@ bemessen mit q = 3.0.
 
 ## Braucht
 
+- [[opencivil.core.sprache]]
 - [[opencivil.projekt.materialfelder]]
 - [[opencivil.projekt.projekt]]
 - [[opencivil.projekt.querschnittsanalyse]]

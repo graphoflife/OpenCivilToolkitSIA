@@ -235,8 +235,10 @@ export function paletteZeichnen(a) {
  * wechseln: beide stehen in ihrem Schlüssel.
  */
 function ruhe(a) {
+  // Ein Fenster mit genauen Koordinaten schreibt seine Stufen als Bruch: «L/8».
+  const stufe = a.modell.koordinaten.text || String;
   const raster = wahlSchalter({
-    werte: a.einstellung.raster.stufen.map((r) => ({ wert: r, beschriftung: String(r) })),
+    werte: a.einstellung.raster.stufen.map((r) => ({ wert: r, beschriftung: stufe(r, a.einstellung.einheit) })),
     gewaehlt: a.raster, setzen: (w) => { a.raster = w; a.neuZeichnen(); },
     titel: t('Raster in {einheit}: daran fängt der Zeiger', { einheit: a.einstellung.einheit }), klasse: '.cad-wahl.cad-rasterwahl',
   });

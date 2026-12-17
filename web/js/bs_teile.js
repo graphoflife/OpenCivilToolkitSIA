@@ -2,11 +2,13 @@
  * bs_teile.js -- was Zeichnung, Seitenleiste und Panels eines
  * Balkensystems gemeinsam brauchen.
  *
- * Ein Balkensystem ist eben (2D) oder räumlich (3D); beide nutzen dieselben
- * Module. Was eine Art anders hat, sagt ihr Katalog (`systemkatalog`): die
- * Achsen, die Felder eines Lagers, die Linienlager, die Richtungen der
- * Lasten, die Grössen der Ergebnisse. Welche Art ein System ist, sagt die
- * Liste des Projekts, in der es steht (`systemart`).
+ * Ein Balkensystem ist eben (2D) oder räumlich (3D), oder eben und
+ * analytisch -- ohne Zahlen, in Vielfachen von L, EI, EA, q, F und M; alle
+ * nutzen dieselben Module. Was eine Art anders hat, sagt ihr Katalog
+ * (`systemkatalog`): die Achsen, die Felder eines Lagers, die Linienlager,
+ * die Richtungen der Lasten, die Grössen der Ergebnisse, und ob ihre Zahlen
+ * genau sind (bs_zahlen.js). Welche Art ein System ist, sagt die Liste des
+ * Projekts, in der es steht (`systemart`).
  *
  * Dazu die Teile mit Kennung aus der Tafel des Kerns (`teilart`,
  * `elemente`), die Art einer Last nach seinem Katalog, die Last zu einer
@@ -19,17 +21,21 @@
 import { ARTEN } from './arten.js';
 import { teilarten } from './cad_modell.js';
 import {
-  anzeigename, eintragVon, katalog, neueKennung, stellung, zustand,
+  anzeigename, eintragVon, katalog, neueKennung, stellung, stellungWort, zustand,
 } from './zustand.js';
 
-/** Die Art eines Systems -- 'balkensystem' oder 'balkensystem3d': die der Liste, in der es steht. */
+/**
+ * Die Art eines Systems -- 'balkensystem', 'balkensystem3d' oder
+ * 'balkensystem_analytisch': die der Liste, in der es steht.
+ */
 export function systemart(kennung) {
   return ARTEN.find((x) => (zustand.projekt?.[x.liste] || []).some((e) => e.kennung === kennung))?.art;
 }
 
 /**
- * Was der Kern im Katalog einer Art von Balkensystem sagt -- beide haben
- * dieselben Schlüssel (opencivil/web/systemkatalog.py).
+ * Was der Kern im Katalog einer Art von Balkensystem sagt -- eben und im
+ * Raum dieselben Schlüssel, analytisch die, die es braucht, und `genau`
+ * (opencivil/web/systemkatalog.py).
  */
 export function systemkatalog(art, ...pfad) {
   return katalog(art, ...pfad);
@@ -75,7 +81,27 @@ export function lastrichtung(art, wert) {
 
 /** Wie ein Lager hält, je Richtung: «x fest · z fest · φ frei». */
 export function lagertext(art, lager) {
-  return systemkatalog(art, 'lagerfelder').map((x) => `${x.zeichen} ${lager[x.feld]}`).join(' · ');
+  const halt = systemkatalog(art, 'halt');
+  return systemkatalog(art, 'lagerfelder').map((x) => `${x.zeichen} ${stellungWort(halt, lager[x.feld])}`).join(' · ');
+}
+
+/**
+ * Ob eine Linie ein Stab ist: im Balkensystem mit Zahlen, sobald sie einen
+ * Querschnitt hat -- ohne ist sie nur eine Linie, etwa für eine Bettung --;
+ * im System analytisch hat eine Linie keinen Querschnitt und ist immer ein
+ * Stab, mit einem Vielfachen von EI und EA.
+ */
+export function istStab(l) {
+  return !('querschnitt' in l) || Boolean(l.querschnitt);
+}
+
+/**
+ * Ob die Linien einer Art einen Querschnitt und ein Material haben -- im
+ * System analytisch nicht: dort ist jede ein Stab (`istStab`). Das sagt die
+ * Vorlage des Kerns für eine Linie.
+ */
+export function mitQuerschnitt(art) {
+  return 'querschnitt' in katalog('vorlagen', systemkatalog(art, 'klassen', 'linie'));
 }
 
 /** Jede Last des Systems -- auf den Linien und an den Knoten. */

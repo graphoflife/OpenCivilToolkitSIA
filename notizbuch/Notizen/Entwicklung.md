@@ -7,6 +7,69 @@ Wer das Werkzeug bloss benutzen will, liest [README.md](../../README.md).
 
 ---
 
+## 2026-12-17 · Das Balkensystem analytisch auf der Seite
+
+Teile E bis G des Plans: die App steht links unter den Balkensystemen, mit
+eigenem Zeichen, und rechnet, was Teil C und D können. Ein einfacher Balken
+mit q zeigt im Diagramm M in der Mitte «qL²/8», ein Rahmen u_x als
+«−qL⁴/(48EI)».
+
+- **Angemeldet** als `BALKENSYSTEM_ANALYTISCH`, Vorsilbe «y», mit der Liste
+  `balkensysteme_analytisch` im Projekt. Datenfassung 3: alten Dateien
+  fehlt die Liste, sie ist dann leer; sonst ändert der Übergang nichts.
+- **Eine genaue Zahl gekürzt abgelegt:** was ein Bruchfeld nimmt, kürzt der
+  Kern (Anfrage `genaue_zahl`), «0.25» steht danach als «1/4» da, «inf» als
+  «∞». So kennt die Seite nur «n», «p/q» und «∞» und braucht für eine Zahl
+  fürs Auge bloss zu teilen. «1/0» weist das Feld rot ab, mit dem Grund
+  des Kerns.
+- **Die Seite fragt `zahlen(art)` statt der Art** (`bs_zahlen.js`): eine
+  Last heisst «q/2» statt «10 kN/m», eine Stelle ist ein Anteil von ℓ statt
+  %, ein Stab hat EI und EA statt Material und Querschnitt. Zeichnung,
+  Seitenleiste und Diagramme des Balkensystems bleiben so dieselben
+  Module; ein Zweig je Stelle, keine zweite Seite.
+- **Koordinaten als Bruch:** ein Klick liegt auf einer Gleitkommazahl; das
+  Zeichenfenster schreibt sie als einfachsten Bruch innerhalb 5·10⁻⁷ L.
+  Das Raster in Achteln, Sechsteln und Dritteln gibt so genau seine
+  Brüche. Gefangen wird wie im Balkensystem; was ein Fang mit grossem
+  Nenner gibt, ist in [[TODO]] offen.
+- **«Vereinfachen»** (`analytisch.js`): je ein Schalter für die
+  Steifigkeiten (allgemein, EI, EA) und die Lasten (allgemein, q, F, M),
+  darunter die Verhältnisse als Gleichung, «EA = [1000] · EI/L²». Gewählt
+  setzen die Formeln sie ein; allgemein gelten sie nur für die Zeichnung,
+  und das Diagramm sagt, womit es gezeichnet ist («Form mit F = qL») –
+  aber nur, was vorkommt: ein Rahmen mit F allein braucht kein F = qL.
+- **Die Diagramme** (`an_diagramme.js`) nehmen Beschriftung und Stelle vom
+  Kern: «qL²/8» bei «L/2». u_x und u_z zeichnen quer zum Stab zu der
+  Seite, in die ihre Achse zeigt – an einer Stütze nach links, wenn sie
+  sich nach −x verschiebt. Rechts je Stab die Extremwerte mit Stelle, oder
+  «Stelle offen», wo sie vom Verhältnis zweier Zeichen abhängt.
+- **Eine Wurzel nur, wo sie kurz ist** (`algebra/zahl.py`, `wurzel_kurz`):
+  ein Rahmen mit zehn Stäben, vereinfacht in EI und q, rechnete über zehn
+  Minuten. Die Stelle eines Extremwerts war Nullstelle einer quadratischen
+  Gleichung mit zwanzigstelligen Koeffizienten, und ihre Wurzel wurde
+  durch Probedivision zerlegt. Jetzt steht eine Nullstelle genau nur, wo
+  der Radikand höchstens 10 000 ist, sonst genähert («≈ 0.9962·L»), und
+  gesucht wird nur bis dorthin. Der Rahmen rechnet in 0.3 s, einer mit 21
+  Stäben in 2 s (CPython; im Browser zwei- bis dreimal länger). Im
+  Prüfprojekt stehen dadurch zwei Extremwerte genähert statt mit einer
+  Wurzel aus 2492563757943.
+- **Beispiele:** vier Fälle aus dem Lehrbuch in der Sammlung – einfacher
+  Balken, Zweifeldträger, Dreieckslast, Rahmen mit starrem Riegel –, und
+  ein Test prüft, dass sie zeigen, was das Lehrbuch sagt (9qL²/128 bei
+  3L/8, √3·qL²/27 bei √3·L/3). Ins Prüfprojekt kamen zwei Systeme, eines
+  vereinfacht, eines allgemein mit q und F.
+- **Namen der Beispiele als Vorlage:** die Sperrklinke zählt deutschen
+  Text ausserhalb einer Vorlage; die Systeme heissen darum über `T(…)`
+  wie ihr Beispiel, und die Lastfälle des Prüfprojekts tragen Zeichen
+  («q», «q, F, M», «u_s», «GZT») statt Wörter.
+- **Sprachen:** 57 Sätze in Englisch, Französisch und Italienisch; das
+  Lexikon brauchte keine neuen Begriffe. Was fürs Gegenlesen auffiel,
+  steht in [[TODO]].
+- **Geprüft im Browser** (Port 8081, danach der Speicher wieder leer):
+  ein gezeichneter Stab, ein Knoten bei (1, 1/2), «0.25» als «1/4», eine
+  Feder k am Lager (Kopf der Stütze von Hand nachgerechnet: 11qL⁴/(48EI)),
+  die Lasten mit Stelle als Bruch, die Lagerliste in Englisch.
+
 ## 2026-12-17 · Formeln, Extremstellen und Herleitung des Balkensystems analytisch
 
 Teil D des Plans: was die Rechnung in Zeichen findet, steht jetzt als

@@ -362,4 +362,72 @@ SAETZE: Dict[str, str] = {
     "{was}: auf eine Linie klicken": "{was}: click on a line",
     "{was}: auf eine Linie oder einen Knoten klicken": "{was}: click on a line or [Knoten:a]",
     "{was}: auf einen Knoten mit Lager klicken": "{was}: click on [Knoten:a] with [Auflager:a]",
+    "Ein Vielfaches von EA, etwa 2 oder 1/3 – ∞, getippt auch «inf»: der Stab dehnt sich nicht":
+        (
+            "A multiple of EA, for example 2 or 1/3 – ∞, also typed as “inf”: the [Stab:sg] does "
+            "not stretch"),
+    "Ein Vielfaches von EI, etwa 2 oder 1/3 – ∞, getippt auch «inf»: der Stab biegt sich nicht":
+        (
+            "A multiple of EI, for example 2 or 1/3 – ∞, also typed as “inf”: the [Stab:sg] does "
+            "not bend"),
+    "Ein neuer Stab hat 1 · EI und 1 · EA – zu ändern, wenn er gewählt ist.":
+        "A new [Stab:sg] has 1 · EI and 1 · EA – it can be changed once it is selected.",
+    (
+        "L die Bezugslänge, EI und EA die Steifigkeiten, k und k_φ die Federn, q, F und M die "
+        "Lasten – jede Zahl ist ein Vielfaches davon, genau als Bruch: 1/3, 0.25, ∞"):
+        (
+            "L the reference length, EI and EA the [Steifigkeit:pl], k and k_φ the springs, q, F "
+            "and M the [Last:pl] – every number is a multiple of them, exact as a fraction: 1/3, "
+            "0.25, ∞"),
+    "Senkrecht und waagrecht je Länge der Projektion statt je Länge des Stabs":
+        "Vertical and horizontal per length of projection instead of per length of [Stab:sg]",
+    "Stab – mit 1 · EI und 1 · EA, zu ändern, wenn er gewählt ist":
+        "[Stab:Sg] – with 1 · EI and 1 · EA, can be changed once it is selected",
+    "Wo die Last steht: als Anteil der Stablänge ℓ ab ihrem Anfang, etwa 1/3":
+        (
+            "Where the [Last:sg] is: as a fraction of the [Stab:sg] length ℓ from its start, for "
+            "example 1/3"),
+    "alle Lasten in diesem einen Zeichen, etwa F = q · L":
+        "all [Last:pl] in this one symbol, for example F = q · L",
+    "alle Steifigkeiten in diesem einen Zeichen, etwa EA = 1000 · EI/L²":
+        "all [Steifigkeit:pl] in this one symbol, for example EA = 1000 · EI/L²",
+    "das verschobene System, überhöht – je Stab der grösste Ausschlag":
+        "the displaced system, exaggerated – per [Stab:sg] the largest [Verschiebung:sg]",
+    (
+        "die Bilder brauchen Zahlen: sie zeichnen mit L, EI und q gleich 1 und den Verhältnissen "
+        "hier – auch wo die Formeln allgemein bleiben"):
+        (
+            "the pictures need numbers: they are drawn with L, EI and q equal to 1 and the ratios "
+            "here – even where the formulas stay general"),
+    "die Lagerkräfte auf das Tragwerk, als Formel":
+        "the [Auflagerkraft:pl] on the [Tragwerk:sg], as a formula",
+    (
+        "die Zugseite: an einem neuen Stab unten, an einem senkrechten links – im Fenster des "
+        "Stabs umzuschalten"):
+        (
+            "the tension side: at the bottom of a new [Stab:sg], on the left of a vertical one – "
+            "can be switched in the window of the [Stab:sg]"),
+    "in EI oder EA": "in EI or EA",
+    "in q, F oder M": "in q, F or M",
+    "je Länge der Projektion": "per length of projection",
+    "je Stab der Verlauf als Formel, positiv auf der Seite der gestrichelten Faser":
+        "the distribution per [Stab:sg] as a formula, positive on the side of the dashed fibre",
+    (
+        "je Stab die Verschiebung in x und z des Systems und die Verdrehung, als Formel – u_x und "
+        "u_z quer zum Stab zu der Seite, in die ihre Achse zeigt"):
+        (
+            "per [Stab:sg] the [Verschiebung:sg] in x and z of the system and the [Verdrehung:sg],"
+            " as a formula – u_x and u_z across the [Stab:sg], towards the side their [Achse:sg] "
+            "points to"),
+    "jede Formel behält EI, EA, k, k_φ und q, F, M – bei grossen Systemen werden sie lang":
+        "every formula keeps EI, EA, k, k_φ and q, F, M – in large systems they become long",
+    (
+        "wo ein grösster oder kleinster Wert liegt, als Vielfaches von L ab dem Anfang des Stabs –"
+        " nur, wo sie nicht davon abhängt, wie die Zeichen zueinander stehen"):
+        (
+            "where a largest or smallest value lies, as a multiple of L from the start of the "
+            "[Stab:sg] – only where it does not depend on how the symbols relate to each other"),
+    "x nach rechts, z nach oben, in Vielfachen von L":
+        "x to the right, z upwards, in multiples of L",
+    "{art} als Vielfaches von {zeichen}": "{art} as a multiple of {zeichen}",
 }

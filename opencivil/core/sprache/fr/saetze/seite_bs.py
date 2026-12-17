@@ -376,4 +376,79 @@ SAETZE: Dict[str, str] = {
         "{was} : cliquer sur une ligne ou [Knoten:un]",
     "{was}: auf einen Knoten mit Lager klicken":
         "{was} : cliquer sur [Knoten:un] avec [Auflager:un]",
+    "Ein Vielfaches von EA, etwa 2 oder 1/3 – ∞, getippt auch «inf»: der Stab dehnt sich nicht":
+        (
+            "Un multiple de EA, par exemple 2 ou 1/3 – ∞, tapé aussi « inf » : [Stab:le] ne "
+            "s’allonge pas"),
+    "Ein Vielfaches von EI, etwa 2 oder 1/3 – ∞, getippt auch «inf»: der Stab biegt sich nicht":
+        (
+            "Un multiple de EI, par exemple 2 ou 1/3 – ∞, tapé aussi « inf » : [Stab:le] ne "
+            "fléchit pas"),
+    "Ein neuer Stab hat 1 · EI und 1 · EA – zu ändern, wenn er gewählt ist.":
+        "Une nouvelle [Stab:sg] a 1 · EI et 1 · EA – modifiable une fois sélectionnée.",
+    (
+        "L die Bezugslänge, EI und EA die Steifigkeiten, k und k_φ die Federn, q, F und M die "
+        "Lasten – jede Zahl ist ein Vielfaches davon, genau als Bruch: 1/3, 0.25, ∞"):
+        (
+            "L la longueur de référence, EI et EA [Steifigkeit:les], k et k_φ les ressorts, q, F "
+            "et M [Last:les] – chaque nombre en est un multiple, exact sous forme de fraction : "
+            "1/3, 0.25, ∞"),
+    "Senkrecht und waagrecht je Länge der Projektion statt je Länge des Stabs":
+        (
+            "Verticalement et horizontalement par longueur de projection au lieu de par longueur "
+            "de [Stab:sg]"),
+    "Stab – mit 1 · EI und 1 · EA, zu ändern, wenn er gewählt ist":
+        "[Stab:Sg] – avec 1 · EI et 1 · EA, modifiable une fois sélectionnée",
+    "Wo die Last steht: als Anteil der Stablänge ℓ ab ihrem Anfang, etwa 1/3":
+        (
+            "Position de [Last:le] : en fraction de la longueur ℓ [Stab:du] depuis son début, par "
+            "exemple 1/3"),
+    "alle Lasten in diesem einen Zeichen, etwa F = q · L":
+        "toutes [Last:les] dans ce seul symbole, par exemple F = q · L",
+    "alle Steifigkeiten in diesem einen Zeichen, etwa EA = 1000 · EI/L²":
+        "toutes [Steifigkeit:les] dans ce seul symbole, par exemple EA = 1000 · EI/L²",
+    "das verschobene System, überhöht – je Stab der grösste Ausschlag":
+        "le système déplacé, amplifié – par [Stab:sg] le plus grand [Verschiebung:sg]",
+    (
+        "die Bilder brauchen Zahlen: sie zeichnen mit L, EI und q gleich 1 und den Verhältnissen "
+        "hier – auch wo die Formeln allgemein bleiben"):
+        (
+            "les images ont besoin de nombres : elles sont tracées avec L, EI et q égaux à 1 et "
+            "les quotients d’ici – même là où les formules restent générales"),
+    "die Lagerkräfte auf das Tragwerk, als Formel":
+        "[Auflagerkraft:les] sur [Tragwerk:le], sous forme de formule",
+    (
+        "die Zugseite: an einem neuen Stab unten, an einem senkrechten links – im Fenster des "
+        "Stabs umzuschalten"):
+        (
+            "le côté tendu : en bas d’une nouvelle [Stab:sg], à gauche d’une verticale – à changer"
+            " dans la fenêtre [Stab:du]"),
+    "in EI oder EA": "en EI ou EA",
+    "in q, F oder M": "en q, F ou M",
+    "je Länge der Projektion": "par longueur de projection",
+    "je Stab der Verlauf als Formel, positiv auf der Seite der gestrichelten Faser":
+        (
+            "la distribution par [Stab:sg] sous forme de formule, positive du côté de la fibre en "
+            "traitillé"),
+    (
+        "je Stab die Verschiebung in x und z des Systems und die Verdrehung, als Formel – u_x und "
+        "u_z quer zum Stab zu der Seite, in die ihre Achse zeigt"):
+        (
+            "par [Stab:sg] [Verschiebung:le] en x et z du système et [Verdrehung:le], sous forme "
+            "de formule – u_x et u_z perpendiculaires à [Stab:le], du côté vers lequel pointe leur"
+            " [Achse:sg]"),
+    "jede Formel behält EI, EA, k, k_φ und q, F, M – bei grossen Systemen werden sie lang":
+        (
+            "chaque formule garde EI, EA, k, k_φ et q, F, M – dans les grands systèmes, elles "
+            "deviennent longues"),
+    (
+        "wo ein grösster oder kleinster Wert liegt, als Vielfaches von L ab dem Anfang des Stabs –"
+        " nur, wo sie nicht davon abhängt, wie die Zeichen zueinander stehen"):
+        (
+            "où se trouve une valeur maximale ou minimale, en multiple de L depuis le début "
+            "[Stab:du] – seulement là où cette position ne dépend pas de la relation entre les "
+            "symboles"),
+    "x nach rechts, z nach oben, in Vielfachen von L":
+        "x vers la droite, z vers le haut, en multiples de L",
+    "{art} als Vielfaches von {zeichen}": "{art} en multiple de {zeichen}",
 }

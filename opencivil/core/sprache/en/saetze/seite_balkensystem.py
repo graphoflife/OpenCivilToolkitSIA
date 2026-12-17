@@ -79,4 +79,5 @@ SAETZE: Dict[str, str] = {
     "– nicht gewählt –": "– not selected –",
     "← alle Querschnitte": "← all [Querschnitt:pl]",
     "{wo}: –": "{wo}: –",
+    "bei {stelle}": "at {stelle}",
 }

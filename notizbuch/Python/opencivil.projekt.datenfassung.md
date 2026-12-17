@@ -1,5 +1,5 @@
 ---
-erzeugt: 421c5096a192
+erzeugt: 1e3e568ebc1d
 art: modul
 tags: [modul]
 ---
@@ -102,6 +102,18 @@ Balkensystems kann auch ein Lager sein, das sich verschiebt oder dreht
 ([[opencivil.projekt.balkensystem#Knotenlastart|Knotenlastart]]). Was es gab,
 bleibt, wie es ist.
 
+### balkensysteme_analytisch
+
+```python
+def balkensysteme_analytisch(roh: Any) -> Tuple[Any, List[str]]
+```
+
+Der Uebergang 2 → 3 (2026-12-17): ein Projekt hat eine neue Liste, die
+Balkensysteme analytisch
+([[opencivil.projekt.balkensystem_analytisch#BalkensystemAnalytischEintrag|BalkensystemAnalytischEintrag]]).
+Einer alten Datei fehlt sie, und sie ist dann leer; was es gab, bleibt,
+wie es ist.
+
 ### angegebene_datenfassung
 
 ```python
@@ -137,7 +149,7 @@ einer Datei, die so nie geschrieben wurde, sagt es ein
 ## Konstanten
 
 - `Verbleib = Tuple[Tuple[str, Optional[str]], ...]` – Wohin ein Wert geht: je ein Muster fuer seinen Pfad und was an dessen Stelle tritt, `None`, wo er nicht bleibt ([[opencivil.projekt.datenfassung#Uebergang|Uebergang.verbleib]]).
-- `UEBERGAENGE = (Uebergang(ohne_nummer), Uebergang(lager_die_sich_bewegen))` – Die Uebergaenge, der erste von Datenfassung 0 nach 1.
+- `UEBERGAENGE = (Uebergang(ohne_nummer), Uebergang(lager_die_sich_bewegen), Uebergang…` – Die Uebergaenge, der erste von Datenfassung 0 nach 1.
 - `DATENFASSUNG = len(UEBERGAENGE)` – Die Datenfassung von heute – so viele Uebergaenge gibt es.
 - `_UNERWARTET = (ArithmeticError, AttributeError, LookupError, TypeError, ValueError)` – Was ein Uebergang an einer Datei wirft, die so nie geschrieben wurde – von Hand veraendert etwa, mit einer Liste, wo ein Text steht.
 

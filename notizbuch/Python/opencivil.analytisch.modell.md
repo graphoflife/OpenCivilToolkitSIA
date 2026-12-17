@@ -1,5 +1,5 @@
 ---
-erzeugt: 160a7d762d3d
+erzeugt: 925c31079661
 art: modul
 tags: [modul]
 ---
@@ -308,3 +308,4 @@ def knoten_nach_name(self) -> Dict[str, Knoten]
 - [[opencivil.analytisch.werk]]
 - [[opencivil.projekt.aufbau.balkensystem_analytisch]]
 - [[opencivil.projekt.balkensystem_analytisch]]
+- [[opencivil.web.analytischdaten]]

@@ -413,4 +413,8 @@ SAETZE: Dict[str, str] = {
         (
             "Rigid: calculated at point K, {x} along {L} and {y} along {B} from a [Ecke:sg] – its "
             "[Setzung:sg] is the mean [Setzung:sg] of the [Fundament:sg] (ch. 8.10, Figure 8.15)."),
+    "Form mit {bezuege}": "Shape with {bezuege}",
+    "Verschiebung u_x": "[Verschiebung:Sg] u_x",
+    "Verschiebung u_z": "[Verschiebung:Sg] u_z",
+    "eine Zahl oder ein Bruch als Text wie «1/3»": "a number or a fraction as text, such as “1/3”",
 }

@@ -336,7 +336,7 @@ export function bemessungspunkt(daten, {
  */
 const VERLAUFSFARBEN = {
   N: 'bs-d-n', V: 'bs-d-v', M: 'bs-d-m', T: 'bs-d-t', phi: 'bs-d-phi', theta: 'bs-d-phi',
-  w: 'pf-d-w', y: 'pf-d-w', p: 'pf-d-p',
+  w: 'pf-d-w', y: 'pf-d-w', p: 'pf-d-p', ux: 'bs-d-w', uz: 'bs-d-w',
 };
 
 /** Die Farbe eines Verlaufs -- ohne eine bliebe seine Linie unsichtbar. */
@@ -425,6 +425,15 @@ export function freistellen(svg, zeilen, weg = 1) {
 }
 
 /**
+ * Wo ein Wert steht: «x = 2.50 m» -- oder, wo der Kern die Stelle als Text
+ * schickt, «x = L/2», genähert «x ≈ 0.4226·L» (Balkensystem analytisch).
+ */
+function stellenText(buchstabe, stelle) {
+  if (typeof stelle !== 'string') return `${buchstabe} = ${fest(stelle, 2)} m`;
+  return stelle.startsWith('≈') ? `${buchstabe} ${stelle}` : `${buchstabe} = ${stelle}`;
+}
+
+/**
  * Ein Wert im Bild: die Zahl neben dem Punkt `p`, auf der Seite `n` -- mit
  * einem Punkt, wenn er ein Extremwert ist, und im Feld darunter seiner
  * Stelle, «x = 2.00 m»; längs eines Schnitts heisst sie s (`buchstabe`).
@@ -441,7 +450,7 @@ export function anschreiben(svg, p, n, inhalt, {
     x: x.toFixed(1), y: (y + dy).toFixed(1), 'text-anchor': 'middle', class: art,
   });
   const zeilen = [zeile(0, inhalt, 'bs-d-text')];
-  if (stelle !== null) zeilen.push(zeile(12, `${buchstabe} = ${fest(stelle, 2)} m`, 'bs-d-text bs-d-stelle'));
+  if (stelle !== null) zeilen.push(zeile(12, stellenText(buchstabe, stelle), 'bs-d-text bs-d-stelle'));
   svg.append(...zeilen);
   // Steht die Zahl über dem Punkt, rückt sie nach oben, sonst nach unten.
   freistellen(svg, zeilen, n[1] < -0.1 ? -1 : 1);

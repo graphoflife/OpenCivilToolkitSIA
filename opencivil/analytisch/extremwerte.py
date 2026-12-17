@@ -39,6 +39,7 @@ from typing import Dict, List, Optional, Sequence, Tuple, Union
 
 from opencivil.algebra import Koeffizient, Polynom, Quotient, Zahl, geteilt, nullstellen
 from opencivil.analytisch.verlauf import Intervall
+from opencivil.core.sprache import T
 
 __all__ = ["EXTREM", "GROESSEN", "GROESST", "KLEINST", "UEBERALL", "Extreme", "Extremwert",
            "Stelle", "extreme", "extreme_des_falls"]
@@ -91,6 +92,12 @@ class Extremwert:
     def wert(self) -> Optional[Quotient]:
         """Der Wert als Formel -- None, wo er nur genaehert ist."""
         return self.form * self.faktor if self.genau else None
+
+    @property
+    def heisst(self) -> str:
+        """Wie er heisst: grösst, kleinst, Extremwert oder überall."""
+        return {GROESST: T("grösst"), KLEINST: T("kleinst"), EXTREM: T("Extremwert"),
+                UEBERALL: T("überall")}[self.art]
 
 
 @dataclass(frozen=True)

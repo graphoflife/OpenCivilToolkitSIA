@@ -45,6 +45,9 @@
  * durch eine Decke (dk_schnitt.js) zeigt seine Grösse wie an einem Balken,
  * und die Bilder der Konsole zeigen beim Darüberfahren ihre Punkte.
  *
+ * Den Rahmen -- vom System ins Bild, die Richtung der Ordinaten, die leere
+ * Fläche -- nimmt auch das Balkensystem analytisch (an_diagramme.js).
+ *
  * Die Verläufe kommen mit der Zeichnung in einem Fall (Anfrage `zeichnung`),
  * erst wenn jemand sie sehen will (fallantwort.js) -- wie die Diagramme der
  * Querschnittsanalyse. Gerechnet wird hier nichts: die Werte kommen fertig
@@ -71,9 +74,9 @@ import { fallname, ohneFall } from './lastfaelle.js';
 import { t } from './sprache.js';
 import { aendern, eintragVon, stellung, zustand } from './zustand.js';
 
-const BREITE = 640;
+export const BREITE = 640;
 /** Wie weit die grösste Ordinate vom Stab absteht, in Bildpunkten. */
-const AUSSCHLAG = 44;
+export const AUSSCHLAG = 44;
 /**
  * Platz rund um das System, in Bildpunkten: für die grösste Ordinate und
  * dahinter ihren Wert mit Stelle -- bis 2026-10-24 waren es 58, und der Wert
@@ -89,7 +92,7 @@ const wertText = (g, wert) => `${g.zeichen} = ${fest(wert, g.stellen)} ${g.einhe
 // ===========================================================================
 
 /** Ein Punkt eines Stabs an der Stelle x, in der Zeichnung. */
-const amStab = (s, x) => s.anfang.map((w, i) => w + x * s.achsen.x[i]);
+export const amStab = (s, x) => s.anfang.map((w, i) => w + x * s.achsen.x[i]);
 
 /**
  * Massstab und Lage im Bild, ringsum Platz für die Ordinaten: eine Ansicht
@@ -98,7 +101,7 @@ const amStab = (s, x) => s.anfang.map((w, i) => w + x * s.achsen.x[i]);
  * Achsen des Systems und seine Grösse, nach der die Verschiebung überhöht
  * wird -- in jeder Ansicht dieselbe.
  */
-function bildrahmen(staebe, basis, achsen) {
+export function bildrahmen(staebe, basis, achsen) {
   const ecken = Object.values(staebe).flatMap((s) => [s.anfang, amStab(s, s.L)]);
   const umriss = umrissVon(ecken.map((p) => inBildebene({ basis }, p)));
   // Das System höchstens 380 Bildpunkte hoch, das Bild so hoch wie nötig.
@@ -116,7 +119,7 @@ function bildrahmen(staebe, basis, achsen) {
  * `seite` ist die Richtung, in der die Zahlen stehen: die der Achse, oder,
  * sieht man sie fast von vorne, quer zum Stab im Bild.
  */
-function auftrag(r, s, achse) {
+export function auftrag(r, s, achse) {
   const quer = Object.fromEntries(['y', 'z'].filter((x) => s.achsen[x]).map((x) => [x, imBild(r.v, s.achsen[x])]));
   const a = quer[achse || (quer.y?.f > quer.z.f ? 'y' : 'z')];
   const d = [a.r[0] * a.f, a.r[1] * a.f];
@@ -131,7 +134,7 @@ function linie(r, p, q, klasse) {
 }
 
 /** Ein leeres Bild mit dem System -- im Raum unten links die Achsen, wie man sie sieht. */
-function bildflaeche(r, staebe) {
+export function bildflaeche(r, staebe) {
   const svg = svgEl('svg', { viewBox: `0 0 ${BREITE} ${r.hoehe}`, class: 'bs-diagramm' });
   const g = svgEl('g');
   for (const s of Object.values(staebe)) g.append(linie(r, amStab(s, 0), amStab(s, s.L), 'bs-d-system'));
@@ -270,7 +273,7 @@ function lagerbild(r, daten, lagerkraefte, e) {
 // ===========================================================================
 
 /** Ein Wert an der Stelle x eines Stabs -- zwischen zwei Proben gerade verbunden; `wert(probe)` liest ihn. */
-function zwischen(proben, x, wert) {
+export function zwischen(proben, x, wert) {
   for (let i = 1; i < proben.length; i += 1) {
     const [a, b] = [proben[i - 1], proben[i]];
     if (x >= a.x && x <= b.x) {

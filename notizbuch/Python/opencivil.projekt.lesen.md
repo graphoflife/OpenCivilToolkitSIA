@@ -1,5 +1,5 @@
 ---
-erzeugt: b5c5de42e514
+erzeugt: 873d7026fcc7
 art: modul
 tags: [modul]
 ---
@@ -28,6 +28,11 @@ mit der Vorgabe statt mit der Zahl des Benutzers. Eine Datei in einer
 aelteren Form liest der Leser nicht selbst: in die heutige bringen sie die
 Uebergaenge ihrer Datenfassung ([[opencivil.projekt.datenfassung|datenfassung]]), mit
 einem Satz je Anpassung.
+
+Eine genaue Zahl steht danach gekuerzt da, «0.25» als «1/4»
+([[opencivil.algebra.text#gekuerzt|gekuerzt]]): dieselbe Zahl, einmal
+geschrieben. Was sich nicht lesen laesst, bleibt, wie es dasteht, und
+meldet sich vor dem Rechnen.
 
 Was fehlt, bekommt die Vorgabe: die des Feldes – und bei einem Eintrag, der
 in einem Eintrag steht, die eines frischen an dieser Stelle. Die Rechenwahl
@@ -81,6 +86,16 @@ gelesen; Zahlen bleiben, was sie sind – nur eine ganze Zahl aus JSON wird
 dort, wo eine Zahl hingehoert, zur Gleitkommazahl, und eine ganze
 Gleitkommazahl dort, wo eine ganze Zahl hingehoert, zur ganzen. Ob der
 Wert passt, sagt danach [[opencivil.projekt.lesen#felder_pruefen|felder_pruefen]].
+
+### _gekuerzt
+
+```python
+def _gekuerzt(text: str, feld: Bruchfeld) -> str
+```
+
+Eine genaue Zahl gekuerzt ([[opencivil.algebra.text#gekuerzt|gekuerzt]]) –
+was sich nicht lesen laesst, wie es dasteht: das meldet vor dem Rechnen
+[[opencivil.projekt.lesen#_bruch_widersprueche|_bruch_widersprueche]].
 
 ### _zahl_lesen
 

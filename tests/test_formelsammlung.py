@@ -71,6 +71,7 @@ class TestFormelsammlung(unittest.TestCase):
         for name in ("Stabquerschnitte", "Steifigkeitsmethode"):
             with self.subTest(thema=name):
                 self.assertEqual(art[name], "balkensystem")
+        self.assertEqual(art["Balkensystem analytisch"], "balkensystem_analytisch")
         for name in ("Fundament", "Grundbruch", "Gleiten"):
             with self.subTest(thema=name):
                 self.assertEqual(art[name], "grundbruch")
@@ -87,8 +88,9 @@ class TestFormelsammlung(unittest.TestCase):
         self.assertEqual({t.art for t in self.alle},
                          {"beton", "betonstahl", "baustahl", "spannstahl", "holz", "profilblech",
                           "fluessigkeit", "querschnitt", "querschnittsanalyse",
-                          "balkensystem", "decke", "durchstanzen", "grundbruch", "setzung", "pfahl",
-                          "erdbeben", "fachwerkmodell", "mauerwerk", "boeschung"})
+                          "balkensystem", "balkensystem_analytisch", "decke", "durchstanzen",
+                          "grundbruch", "setzung", "pfahl", "erdbeben", "fachwerkmodell", "mauerwerk",
+                          "boeschung"})
 
     def test_die_linien_der_analysen_stehen_darin(self):
         """

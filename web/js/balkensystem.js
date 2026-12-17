@@ -32,6 +32,7 @@ import {
   knotenlastart, lagertext, lastart, lastrichtung, materialname, systemart, systemkatalog, systemliste, teilart,
 } from './bs_teile.js';
 import { texte } from './bs_texte.js';
+import { UNENDLICH, vielfaches, zahlen } from './bs_zahlen.js';
 import { zeichenbereich } from './bs_zeichnung.js';
 import { einpassung, pfad, umrissVon } from './cad_ansicht.js';
 import { listengruppen, listenzeilen, meldungsliste } from './cad_app.js';
@@ -54,14 +55,22 @@ import {
 // ===========================================================================
 
 /**
+ * Wie die Steifigkeit eines Stabs im System analytisch in der Liste steht:
+ * «2EI», «EA = ∞».
+ */
+const steifigkeit = (wert, zeichen) => (wert === UNENDLICH ? `${zeichen} = ${UNENDLICH}` : vielfaches(wert, zeichen));
+
+/**
  * Meldungen des Kerns und je Linie, Lager und Last eine Zeile (cad_app.js)
  * -- ein Klick wählt im Fenster, ein Lager über seinen Knoten; bei einer
- * Last zeigt die Zeichnung dann ihren Lastfall.
+ * Last zeigt die Zeichnung dann ihren Lastfall. Im System analytisch steht
+ * an einem Stab seine Steifigkeit, an einer Last ihr Vielfaches.
  */
-function uebersicht(a) {
+export function uebersicht(a) {
   const z = eintragVon(a.bs.kennung);
   if (!z) return [];
   const { art } = a.bs;
+  const za = zahlen(art);
   const zeile = listenzeilen(a);
   const name = (q) => z.querschnitte.find((x) => x.kennung === q)?.name || q || '–';
   // Das Material eines Stabs ist eines des Systems -- es heisst, wie es im
@@ -78,11 +87,13 @@ function uebersicht(a) {
       : (l.gelenk_anfang && t('Gelenk Anfang')) || (l.gelenk_ende && t('Gelenk Ende')) || '';
     const lager = linienlager.filter((x) => l[x.feld] !== 'frei')
       .map((x) => (l[x.feld] === 'feder' ? t('{achse} gebettet', { achse: x.kurz }) : t('{achse} fest', { achse: x.kurz })));
+    const stab = za.genau ? `${steifigkeit(l.ei, 'EI')} · ${steifigkeit(l.ea, 'EA')}`
+      : (l.querschnitt && `${name(l.querschnitt)} · ${stoff(l.material)}`) || t('kein Stab');
     return zeile({
       kennung: l.kennung,
       was: `${l.von} → ${l.bis}`,
       wert: [
-        l.querschnitt ? `${name(l.querschnitt)} · ${stoff(l.material)}` : t('kein Stab'),
+        stab,
         // Der Drehwinkel β einer Linie im Raum, wenn sie gedreht ist.
         l.drehung ? `β = ${l.drehung}°` : '',
         gelenke,
@@ -99,18 +110,23 @@ function uebersicht(a) {
   // Die Richtung einer Kraft -- im Raum auch die Achse eines Moments; in
   // der Ebene dreht jedes Moment um dieselbe (`gerichtet` im Katalog).
   const richtung = (last, la) => (la.gerichtet ? ` · ${lastrichtung(art, last.richtung).beschriftung}` : '');
+  // Ein Wert mit Einheit wie getippt -- im System analytisch als Vielfaches: «q/2», «0 … q».
+  const lastwert = (la, wa, wb = null) => {
+    if (za.genau) return wb === null || wb === undefined ? za.text(wa, la.einheit) : za.bereich(wa, wb, la.einheit);
+    return `${wb === null || wb === undefined ? `${wa}` : `${wa} … ${wb}`} ${la.einheit}`;
+  };
+  const stelleText = (last) => (za.genau ? t('bei {stelle}', { stelle: za.stelle.text(last.stelle) })
+    : t('bei {stelle} %', { stelle: last.stelle }));
   const lasten = [
     ...z.linien.flatMap((l) => l.lasten.map((last) => {
       const la = lastart(art, last.art);
-      const wert = last.wert_b === null || last.wert_b === undefined
-        ? `${last.wert_a}` : `${last.wert_a} … ${last.wert_b}`;
-      const stelle = la.verteilt ? '' : ` ${t('bei {stelle} %', { stelle: last.stelle })}`;
+      const stelle = la.verteilt ? '' : ` ${stelleText(last)}`;
       return lastzeile(last, t('auf {stab}', { stab: l.kennung }),
-        `${la.beschriftung} ${wert} ${la.einheit}${stelle}${richtung(last, la)}`);
+        `${la.beschriftung} ${lastwert(la, last.wert_a, last.wert_b)}${stelle}${richtung(last, la)}`);
     })),
     ...z.knotenlasten.map((p) => {
       const la = knotenlastart(art, p.art);
-      return lastzeile(p, t('an {knoten}', { knoten: p.knoten }), `${la.beschriftung} ${p.wert} ${la.einheit}${richtung(p, la)}`);
+      return lastzeile(p, t('an {knoten}', { knoten: p.knoten }), `${la.beschriftung} ${lastwert(la, p.wert)}${richtung(p, la)}`);
     }),
   ];
   return [meldungsliste(a), ...listengruppen(a, [[t('Linien'), linien], [t('Lager', {}, 'mehrzahl'), lager], [t('Lasten'), lasten]])];
@@ -120,7 +136,7 @@ function uebersicht(a) {
 // System
 // ===========================================================================
 
-function systemGruppe(system) {
+export function systemGruppe(system) {
   const art = systemart(system.kennung);
   const texteDerArt = texte(art);
   const aendern = (veraenderer) => eintragAendern(system.kennung, veraenderer);
@@ -649,7 +665,7 @@ export function balkensystemFenster(system, schluessel) {
  * von ihm zeigt (`diagrammzeilen`, Benutzer, 2026-10-23). Ein Knopf mit
  * Fenster wie die Eingaben (Benutzer, 2026-10-24).
  */
-function statikInhalt(system) {
+export function statikInhalt(system) {
   const art = systemart(system.kennung);
   return diagrammzeilen(system, {
     groessen: () => systemkatalog(art, 'diagrammgroessen'), vorlage: systemkatalog(art, 'klassen', 'diagramm'),

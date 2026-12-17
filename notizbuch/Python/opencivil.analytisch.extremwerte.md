@@ -1,5 +1,5 @@
 ---
-erzeugt: 2cd599d30571
+erzeugt: bb043887db52
 art: modul
 tags: [modul]
 ---
@@ -93,6 +93,15 @@ def wert(self) -> Optional[Quotient]
 ```
 
 Der Wert als Formel – None, wo er nur genaehert ist.
+
+#### Extremwert.heisst
+
+```python
+@property
+def heisst(self) -> str
+```
+
+Wie er heisst: grösst, kleinst, Extremwert oder überall.
 
 ### Extreme
 
@@ -206,8 +215,11 @@ Die Stellen, an denen P `wert` hat – jede einmal, der Lage nach.
 - [[opencivil.algebra]]
 - [[opencivil.algebra.nullstellen]]
 - [[opencivil.analytisch.verlauf]]
+- [[opencivil.core.sprache]]
 
 ## Gebraucht von
 
+- [[opencivil.analytisch.darstellung]]
 - [[opencivil.analytisch.herleitung]]
 - [[opencivil.analytisch.werk]]
+- [[opencivil.web.analytischdaten]]

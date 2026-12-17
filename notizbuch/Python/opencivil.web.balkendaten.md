@@ -1,5 +1,5 @@
 ---
-erzeugt: cdcf7fe89ba3
+erzeugt: 8df9a5902f26
 art: modul
 tags: [modul]
 ---
@@ -216,6 +216,7 @@ fuer eine Linie ohne Stab, in den Koordinaten der Zeichnung
 
 ## Gebraucht von
 
+- [[opencivil.web.analytischdaten]]
 - [[opencivil.web.katalogdaten]]
 - [[opencivil.web.systemkatalog]]
 - [[opencivil.web.zeichendaten]]

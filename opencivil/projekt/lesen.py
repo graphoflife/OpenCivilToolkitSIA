@@ -20,6 +20,11 @@ aelteren Form liest der Leser nicht selbst: in die heutige bringen sie die
 Uebergaenge ihrer Datenfassung (:mod:`~opencivil.projekt.datenfassung`), mit
 einem Satz je Anpassung.
 
+Eine genaue Zahl steht danach gekuerzt da, «0.25» als «1/4»
+(:func:`~opencivil.algebra.text.gekuerzt`): dieselbe Zahl, einmal
+geschrieben. Was sich nicht lesen laesst, bleibt, wie es dasteht, und
+meldet sich vor dem Rechnen.
+
 Was fehlt, bekommt die Vorgabe: die des Feldes -- und bei einem Eintrag, der
 in einem Eintrag steht, die eines frischen an dieser Stelle. Die Rechenwahl
 des Knickens rechnet ohne Angabe praezise, nicht von Hand wie eine Rechenwahl
@@ -48,7 +53,7 @@ import dataclasses
 import math
 from typing import Any, Dict, Iterable, Iterator, Mapping
 
-from opencivil.algebra.text import Unlesbar, bruch
+from opencivil.algebra.text import Unlesbar, bruch, gekuerzt
 from opencivil.core.sprache import T
 from opencivil.projekt.felder import (
     KEINE, Bruchfeld, art_von, bereiche_der_felder, im_ort, ist_wahl, typen_der_felder,
@@ -129,7 +134,22 @@ def _wert_lesen(roh: Any, typ: Any, wo: str, f: dataclasses.Field, vorbild: Any)
             raise ProjektFehler(T("'{f.name}' muss eine Zuordnung sein, nicht {gelesen}.",
                                   f=f, gelesen=_zeigen(roh)), wo=wo)
         return {schluessel: _zahl_lesen(wert, innen) for schluessel, wert in roh.items()}
+    genau = f.metadata.get("bruch")
+    if genau is not None and isinstance(roh, str):
+        return _gekuerzt(roh, genau)
     return _zahl_lesen(roh, typ)
+
+
+def _gekuerzt(text: str, feld: Bruchfeld) -> str:
+    """
+    Eine genaue Zahl gekuerzt (:func:`~opencivil.algebra.text.gekuerzt`) --
+    was sich nicht lesen laesst, wie es dasteht: das meldet vor dem Rechnen
+    :func:`_bruch_widersprueche`.
+    """
+    try:
+        return gekuerzt(text, unendlich=feld.unendlich)
+    except Unlesbar:
+        return text
 
 
 def _zahl_lesen(roh: Any, typ: Any) -> Any:

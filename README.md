@@ -350,6 +350,8 @@ Fertig und getestet (am 2026-11-21: 2145 Tests):
 | `stahlprofile/` | die Stahlprofile, für Balkensystem und Querschnittsanalyse: je Form (I, U, Rechteck- und Rundrohr) die Masse und die Formeln für A, I_y, I_z und I_T (`formen`), welche Grössen es gibt (`tabelle`), und wie ein Profil im gezeichneten Querschnitt liegt – sein Umriss aus Mitte, Drehung und Spiegeln (`lage`); seine Bleche für die Querschnittsklasse, mit Breite, Dicke und Halterung (`bleche`) |
 | `stahlbau/` | ein Querschnitt aus Baustahl nach SIA 263:2013: die Grenzen der Querschnittsklasse, Beulwerte und mitwirkende Breite (`klasse`), der Querkraftwiderstand je Profil mit dem Schubbeulen (`schub`), der gezeichnete Querschnitt nach Stahl und Dicke, plastisch, elastisch und wirksam (`querschnitt`), der Widerstand je Lastfall: die Klasse im Lastfall, plastisch, nach (54) oder (60), mit dem, was eine grosse Querkraft den Blechen nimmt (`widerstand`) |
 | `stabwerk/rechnung`, `herleitung` | beide Balkensysteme im Rechenwerk und wie sie ihre Rechnung aufschreiben – eine Herleitung für beide |
+| `algebra/` | genaue Rechnung ohne fremde Pakete: Zahlen aus Brüchen und Quadratwurzeln (`zahl`), Polynome in mehreren Veränderlichen mit ggT (`polynom`), gekürzte Brüche von Polynomen mit Grenzwert und sicherem Vorzeichen (`quotient`), Nullstellen genau oder genähert (`nullstellen`), Gleichungssysteme genau gelöst (`gauss`), eine getippte Zahl als Bruch gelesen (`text`) |
+| `analytisch/` | das Balkensystem analytisch: das genaue Modell (`modell`), die Rechnung ohne Einheiten mit L = 1 und EI = 1 (`rechnung`), die Verläufe je Stab (`verlauf`), die Formeln mit Einheiten zurück, in LaTeX und als Klartext (`darstellung`), die Stellen der Extremwerte, nur wo sie feststehen (`extremwerte`), im Rechenwerk (`werk`) und wie es seine Rechnung aufschreibt (`herleitung`) |
 | `decke/` | eine Decke nach der Streifenmethode: die Beschreibung in SI (`modell`), die Streifen und ihre Durchlaufträger (`streifen`), wie die Last auf die Richtungen und Streifen geht (`aufteilung`, `lasten`), jeder Streifen als Durchlaufträger (`durchlauftraeger`), Fall für Fall von unten nach oben (`rechnung`), die Schnittkräfte der Platte an einer Stelle und wo Bilder und Bericht hinsehen (`feld`), im Rechenwerk (`werk`) und wie sie ihre Rechnung aufschreibt (`herleitung`) |
 | `decke/fem/` | dieselbe Decke nach der Methode der finiten Elemente, linear elastisch und ungerissen: Dreiecke über Punkten (`delaunay`), das Netz, das ihren Linien folgt (`netz`), das Dreieck DKT und der Träger als Balken (`element`), Lager, Unbekannte, Steifigkeit und Zerlegung (`system`), die Lasten auf den Knoten (`belastung`), die Schnittkräfte an den Knoten (`glaetten`), je Lastfall und Kombination (`rechnung`), an einer Stelle, längs eines Schnitts und im Träger (`auswertung`) und wie sie es aufschreibt (`herleitung`); die Ergebnisse in den Formen der Streifenmethode |
 | `fachwerkmodell/` | ein Fachwerkmodell einer Scheibe: Umrisse, Löcher, Lager und Lasten in SI (`modell`), was ihm fehlt oder an ihm nicht stimmt – auch, ob die Lager die Scheibe halten (`pruefen`) –, die beiden Verfahren und ihre Zahlen (`verfahren`), Ground Structure – Raster und mögliche Stäbe (`grundstruktur`), die lineare Optimierung als Innere-Punkte-Verfahren (`optimierung`), die Suche Runde um Runde mit der Nachbearbeitung (`suche`) –, SIMP – die steifste Form (`simp`), das Fachwerk aus ihr (`skelett`), die Schritte live (`form`) –, das Gleichgewicht des gefundenen Fachwerks nachgerechnet (`nachrechnung`), im Rechenwerk (`werk`) und wie es seine Rechnung aufschreibt (`herleitung`) |
@@ -387,6 +389,7 @@ Fertig und getestet (am 2026-11-21: 2145 Tests):
 | `web/loesungsdaten.py` | Lösung, Mitschrift und Zusammenfassung als JSON |
 | `web/diagrammdaten.py` | die Punktfolgen der Diagramme als JSON |
 | `web/balkendaten.py` | was die Oberfläche von einem Balkensystem zeigt, eben oder im Raum: Übersicht und Verläufe |
+| `web/analytischdaten.py` | dasselbe für ein Balkensystem analytisch: die Formeln, die Stellen und die Zahlen, mit denen die Bilder zeichnen |
 | `web/systemkatalog.py` | was die Oberfläche an einem Balkensystem wählen lässt, eben und im Raum mit denselben Schlüsseln: Querschnitte, Materialien, Lasten, Lager, Diagramme |
 | `web/deckendaten.py` | was die Oberfläche von einer Decke zeigt: die Übersicht beim Zeichnen und die Bilder eines Falls |
 | `web/fachwerkdaten.py` | was die Oberfläche von einem Fachwerkmodell zeigt: die Meldungen, das gefundene Fachwerk nachgerechnet, seine Form bei SIMP, eine Runde der Suche, die Verfahren und wie ein Lager halten kann |
@@ -412,6 +415,7 @@ Fertig und getestet (am 2026-11-21: 2145 Tests):
 | `web/js/bs_zeichnung.js`, `bs_symbole.js` | was es im Balkensystem zeichnet: Stäbe, Lager, Federn, Gelenke, Lasten |
 | `web/js/bs_eigenschaften.js`, `bs_teile.js` | die Seitenleiste des Balkensystems -- die Felder des Gewählten, mehrere zugleich mit «Var» -- und was Zeichnung, Fenster und Panels gemeinsam brauchen |
 | `web/js/balkensystem.js`, `bs_texte.js`, `bs_diagramme.js`, `sinnbilder_balkensystem.js` | die übrige Eingabe des Balkensystems, eben und im Raum, ihre Texte je Art, seine Ergebnisse und seine Zeichen |
+| `web/js/analytisch.js`, `an_diagramme.js`, `bs_zahlen.js` | das Balkensystem analytisch: «Vereinfachen», die Diagramme mit Formeln, und wie ein Balkensystem seine Zahlen schreibt – mit Einheit oder als Bruch |
 | `web/js/decke.js`, `dk_zeichnung.js`, `dk_eigenschaften.js`, `sinnbilder_decke.js` | die Eingabe einer Decke, was das Zeichenfenster von ihr zeichnet, seine Seitenleiste und ihre Zeichen |
 | `web/js/dk_grundriss.js`, `dk_ergebnis.js` | ihr Grundriss mit Aufteilung und Streifen, und ihre Ergebnisbilder |
 | `web/js/fachwerkmodell.js`, `fw_zeichnung.js`, `fw_bild.js`, `fw_suche.js`, `sinnbilder_fachwerkmodell.js` | die Eingabe eines Fachwerkmodells, sein Zeichenfenster mit der Seitenleiste, sein Bild mit dem Fachwerk, die Suche, die den Kern Runde um Runde fragt, und seine Zeichen |
@@ -435,7 +439,8 @@ dieselbe Aufteilung, nur nacheinander.
 
 Links steht zuoberst der Name des Projekts, darunter je App ein Knopf mit
 Zeichen und Anzahl -- Materialien, Stahlbeton-Platten, Querschnittsanalyse, 2D
-und 3D Balkensysteme, Decken, Durchstanzen, Fachwerkmodelle, Mauerwerk,
+und 3D Balkensysteme, Balkensysteme analytisch, Decken, Durchstanzen,
+Fachwerkmodelle, Mauerwerk,
 Grundbruch, Setzung, Pfähle, Böschungsstabilität, Erdbeben, Python -- und
 unter den Knöpfen die Liste der gewählten App, mit «+» zum Anlegen.
 
@@ -700,6 +705,22 @@ es steht, und β dreht es. Die Diagramme zeigen N, V_y, V_z, T, M_y, M_z,
 die Verschiebung und die Lagerkräfte, je mit einem Schalter für die
 Ansicht. Ein Gelenk löst alle drei Momente, wie ein Kugelgelenk; die
 Torsion rechnet nach St. Venant, ohne Wölbkrafttorsion.
+
+**Balkensysteme analytisch:** das 2D-Balkensystem ohne Zahlen. Knoten
+liegen auf Vielfachen von L, jeder Stab hat ein Vielfaches von EI und EA
+oder ∞ (er biegt oder dehnt sich nicht), Lager halten fest, frei oder mit
+einer Feder k bzw. k_φ, und Lasten sind Vielfache von q – auch als Trapez
+oder Dreieck –, F und M, dazu ein Lager, das sich um c·L verschiebt oder um
+c verdreht. Jede Zahl ist ein Bruch, «1/3» oder «0.25», gespeichert gekürzt
+(«1/4»); ∞ tippt man auch als «inf». Die Ergebnisse sind Formeln – N, V, M,
+u_x, u_z und φ je Stab –, beim einfachen Balken in der Mitte qL²/8, gerechnet
+genau, mit Brüchen und Wurzeln. Die Stelle eines grössten oder kleinsten
+Werts steht nur da, wo sie nicht davon abhängt, wie die Zeichen zueinander
+stehen, etwa F zu qL. «Vereinfachen» drückt alle Steifigkeiten in EI oder
+EA aus und alle Lasten in q, F oder M, mit festen Verhältnissen wie
+EA = 1000·EI/L² – so bleiben auch grosse Systeme lesbar. Die Bilder brauchen
+Zahlen: sie zeichnen mit L, EI und q gleich 1 und diesen Verhältnissen.
+Ohne Bettung, Linienlager, Eigengewicht und Linienmomente.
 
 **Decken:** eine Stahlbetondecke nach der Streifenmethode (Stahlbeton II,
 7.2 Platten) oder nach der Methode der finiten Elemente. Gezeichnet wird mit demselben Fenster, in Metern: Platten als

@@ -1,5 +1,5 @@
 ---
-erzeugt: e06b94333b0b
+erzeugt: a97c4b9efe11
 art: formel
 tags: [formel]
 ---
@@ -19,6 +19,7 @@ $$
 ## Themen
 
 - [[Steifigkeitsmethode]]
+- [[Balkensystem analytisch]]
 
 <!-- Ab hier von Hand: bleibt beim Neuerzeugen erhalten -->
 

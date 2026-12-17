@@ -88,6 +88,7 @@ from opencivil.projekt.balkensystem import (
     StatikdiagrammEintrag, SystemknotenEintrag, SystemlinieEintrag,
 )
 from opencivil.projekt.balkensystem3d import Balkensystem3dEintrag
+from opencivil.projekt.balkensystem_analytisch import BalkensystemAnalytischEintrag
 from opencivil.projekt.querschnittsanalyse import (
     QAGebrauchswahl, QALastfallEintrag, QuerschnittsanalyseEintrag,
 )
@@ -125,7 +126,8 @@ from opencivil.projekt.projekt import Projekt
 from opencivil.projekt.mappe import Mappe
 
 __all__ = [
-    "Aufbau", "BAUTEILE", "Balkensystem3dEintrag", "BalkensystemEintrag", "Bauteil",
+    "Aufbau", "BAUTEILE", "Balkensystem3dEintrag", "BalkensystemAnalytischEintrag",
+    "BalkensystemEintrag", "Bauteil",
     "Bauteilart", "Beschreibung",
     "FlaecheEintrag", "KnotenlastEintrag", "LagerEintrag", "LastfallEintrag",
     "LastkombinationEintrag", "StablastEintrag", "StabquerschnittEintrag",

@@ -25,6 +25,8 @@ import { materialEditor, materialHinweis, sortenmarke } from './material.js';
 import { plattenEditor, plattenFenster } from './platte.js';
 import { analyseEditor, analyseFenster } from './querschnittsanalyse.js';
 import { balkensystemEditor, balkensystemFenster } from './balkensystem.js';
+import { analytischEditor, analytischFenster } from './analytisch.js';
+import { analytischKarten, analytischZusammenfassung } from './an_diagramme.js';
 import {
   deckeEditor, deckeFenster, deckenKarten, deckenZusammenfassung,
 } from './decke.js';
@@ -268,6 +270,19 @@ const SYSTEM = balkensystem('balkensystem');
 const SYSTEM3D = balkensystem('balkensystem3d');
 
 /**
+ * Das Balkensystem analytisch: leer aus dem Kern, ohne Material und
+ * Querschnitt -- jede Linie ein Stab mit 1 · EI und 1 · EA. Zeichnung und
+ * Liste sind die des Balkensystems, die Eingaben und Ergebnisse seine eigenen.
+ */
+const SYSTEM_ANALYTISCH = bauteil('balkensystem_analytisch', {
+  kurztext: (s) => t('{n} {n:Stab|Stäbe}', { n: s.linien.length }),
+  editor: analytischEditor,
+  karten: analytischKarten,
+  uebersicht: analytischZusammenfassung,
+  fenster: analytischFenster,
+});
+
+/**
  * Leer, aus dem Kern -- gezeichnet wird danach. Einen Beton braucht erst
  * die erste Platte; fehlt er, sagt es die Platte grau. Bis 2026-12-11
  * verlangte ihn schon «+».
@@ -426,8 +441,8 @@ const SKRIPT = {
 
 /** Die Apps, in der Folge ihrer Knöpfe: das Material, die Bauteilarten wie ARTEN, Python. */
 export const APPS = [
-  MATERIAL, PLATTE, ANALYSE, SYSTEM, SYSTEM3D, DECKE, DURCHSTANZEN, FACHWERKMODELL, MAUERWERK,
-  GRUNDBRUCH, SETZUNG, PFAHL, BOESCHUNG, ERDBEBEN, SKRIPT,
+  MATERIAL, PLATTE, ANALYSE, SYSTEM, SYSTEM3D, SYSTEM_ANALYTISCH, DECKE, DURCHSTANZEN, FACHWERKMODELL,
+  MAUERWERK, GRUNDBRUCH, SETZUNG, PFAHL, BOESCHUNG, ERDBEBEN, SKRIPT,
 ];
 
 /** Die App, wie die Auswahl sie nennt: 'material', 'skript' oder eine Bauteilart. */

@@ -55,4 +55,7 @@ SAETZE: Dict[str, str] = {
     "keine Querschnittsanalyse": "[Querschnittsanalyse:nessun]",
     "keine Setzung": "[Setzung:nessun]",
     "keine Wand": "[Wand:nessun]",
+    "Balkensystem analytisch hinzufügen": "Aggiungere [Balkensystem:un] analitico",
+    "Balken­system analytisch": "[Balkensystem:Sg] analitico",
+    "kein Balkensystem analytisch": "[Balkensystem:nessun] analitico",
 }

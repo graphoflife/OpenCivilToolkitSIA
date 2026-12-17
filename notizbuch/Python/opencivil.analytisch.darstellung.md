@@ -1,5 +1,5 @@
 ---
-erzeugt: cc162328065a
+erzeugt: 5e5e630e2618
 art: modul
 tags: [modul]
 ---
@@ -69,6 +69,7 @@ Wie Zahlen, Faktoren, Brueche und Klammern aussehen: LaTeX oder Klartext.
 - `wurzel: Callable[[int], str]`
 - `bruch: Callable[[str, str], str]`
 - `abstand: str` – Zwischen zwei Faktoren, wo einer mehr als ein Buchstabe ist: EA L², q EA.
+- `ungefaehr: Callable[[str, str], str]` – Eine genaeherte Zahl mal einer Formel: `≈ 0.06415·qL²`.
 - `in_einer_zeile: bool` – Ob ein Bruch in einer Zeile steht, `a/b`: dann braucht ein Zaehler, der eine Summe ist, Klammern, und ein Nenner aus mehr als einem Teil auch.
 
 #### Schrift.klammer
@@ -250,6 +251,38 @@ def laenge(x: Koeffizient, schrift: Schrift=LATEX) -> str
 
 Eine Laenge in Vielfachen von L: `L/2`, `√2·L`, `0`.
 
+### kommazahl
+
+```python
+def kommazahl(x: float) -> str
+```
+
+Vier gueltige Ziffern – fuer eine Stelle oder einen Wert, der nur genaehert ist.
+
+### extremwert
+
+```python
+def extremwert(w: Extremwert, art: str, v: Vereinfachung, schrift: Schrift=LATEX) -> str
+```
+
+Der Wert eines Extremwerts – wo seine Stelle nur genaehert ist, `≈ 0.06415·qL²`.
+
+### gleichung
+
+```python
+def gleichung(zeichen: str, w: Extremwert, art: str, v: Vereinfachung, schrift: Schrift=LATEX) -> str
+```
+
+Ein Extremwert mit seinem Zeichen: `M = qL²/8` – genaehert `M ≈ 0.06415·qL²`.
+
+### stelle
+
+```python
+def stelle(s: Stelle, schrift: Schrift=LATEX) -> str
+```
+
+Wo ein Extremwert liegt, ab dem Anfang des Stabs: `L/2`, `L/√3` – genaehert `≈ 0.4226·L`.
+
 ### polynom
 
 ```python
@@ -275,8 +308,62 @@ def bezuege(v: Vereinfachung, schrift: Schrift=LATEX, *, steifigkeit: bool=True,
 
 Wie die Groessen zueinander stehen, als Gleichungen: `EA = 1000·EI/L²`,
 `F = qL`. Nur, was die Vereinfachung festlegt – oder mit
-`fuer_die_zeichnung` alles, womit gezeichnet wird. `steifigkeit`,
-`federn` (Weg, Drehung) und `lasten` sagen, was im System vorkommt.
+`fuer_die_zeichnung` alles, womit gezeichnet wird; die Lasten dann
+erst, wo mehr als ein Zeichen vorkommt ([[opencivil.analytisch.darstellung#_lastbezug|_lastbezug]]).
+`steifigkeit`, `federn` (Weg, Drehung) und `lasten` sagen, was im
+System vorkommt.
+
+### _lastbezug
+
+```python
+def _lastbezug(v: Vereinfachung, lasten: Sequence[str]) -> Optional[str]
+```
+
+Worin die Lasten stehen: im gewaehlten Zeichen – sonst, fuer die
+Zeichnung, im ersten von q, F und M, das vorkommt, und in keinem, wo nur
+eines vorkommt: eine Last allein zeichnet sich in jedem Massstab gleich,
+und ein Balken nur mit F zeichnet sich nicht «mit F = qL».
+
+### bezuege_im_system
+
+```python
+def bezuege_im_system(system: System, schrift: Schrift=LATEX, *, fuer_die_zeichnung: bool=False, veraenderliche: Optional[AbstractSet[str]]=None) -> List[str]
+```
+
+[[opencivil.analytisch.darstellung#bezuege|bezuege]] fuer ein System: mit den Federn und den Zeichen der
+Lasten, die darin vorkommen – ein Lager, das sich bewegt, in keinem.
+Mit `veraenderliche`, denen, die in Ergebnissen stehen, nur was darin
+vorkommt: ein Verhaeltnis der Steifigkeiten, das dort steht, eine Last,
+deren Zeichen dort steht – im einfachen Balken etwa kein EA.
+
+### verhaeltnisse
+
+```python
+def verhaeltnisse(system: System) -> List[str]
+```
+
+Welche Verhaeltnisse der Vereinfachung in den Formeln eines Systems
+vorkommen, nach ihrem Feld: `ea` immer, `k` und `k_phi` mit einer
+Feder in der Richtung, `f` und `m`, wo eine Last in F oder M in
+einem anderen Zeichen steht oder eine andere in ihm ([[opencivil.analytisch.darstellung#_lastbezug|_lastbezug]])
+– gleich, ob sie festliegen oder nur fuer die Zeichnung gelten (wie
+[[opencivil.analytisch.darstellung#bezuege|bezuege]]).
+
+### _im_system
+
+```python
+def _im_system(system: System) -> Tuple[Tuple[bool, bool], List[str]]
+```
+
+Ob Federn fuer Weg und Drehung vorkommen – und in welchen Zeichen die Lasten stehen.
+
+### _zeichen_der_last
+
+```python
+def _zeichen_der_last(last: Any) -> List[str]
+```
+
+In welchen Zeichen eine Last steht – eine Verschiebung in keinem.
 
 
 ## Konstanten
@@ -293,6 +380,7 @@ Wie die Groessen zueinander stehen, als Gleichungen: `EA = 1000·EI/L²`,
 ## Braucht
 
 - [[opencivil.algebra]]
+- [[opencivil.analytisch.extremwerte]]
 - [[opencivil.analytisch.modell]]
 - [[opencivil.analytisch.rechnung]]
 - [[opencivil.analytisch.verlauf]]
@@ -300,3 +388,4 @@ Wie die Groessen zueinander stehen, als Gleichungen: `EA = 1000·EI/L²`,
 ## Gebraucht von
 
 - [[opencivil.analytisch.herleitung]]
+- [[opencivil.web.analytischdaten]]

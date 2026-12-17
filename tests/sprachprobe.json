@@ -56,6 +56,30 @@
    "herleitung": 0,
    "oberflaeche": 0
   },
+  "claude felder analytischeknotenlast": {
+   "herleitung": 0,
+   "oberflaeche": 0
+  },
+  "claude felder analytischelinie": {
+   "herleitung": 0,
+   "oberflaeche": 0
+  },
+  "claude felder analytischerknoten": {
+   "herleitung": 0,
+   "oberflaeche": 0
+  },
+  "claude felder analytischesdiagramm": {
+   "herleitung": 0,
+   "oberflaeche": 0
+  },
+  "claude felder analytischeslager": {
+   "herleitung": 0,
+   "oberflaeche": 0
+  },
+  "claude felder analytischestablast": {
+   "herleitung": 0,
+   "oberflaeche": 0
+  },
   "claude felder aussparung": {
    "herleitung": 0,
    "oberflaeche": 0
@@ -69,6 +93,10 @@
    "oberflaeche": 0
   },
   "claude felder balkensystem3d": {
+   "herleitung": 0,
+   "oberflaeche": 0
+  },
+  "claude felder balkensystemanalytisch": {
    "herleitung": 0,
    "oberflaeche": 0
   },
