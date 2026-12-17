@@ -233,7 +233,8 @@ def kandidaten(baum: ast.Module) -> List[ast.expr]:
             text = k.value
         else:
             continue
-        if sprachquellen.deutsch(text):
+        # Eine Normstelle übersetzt der Wortschatz (sprachquellen.ist_normstelle).
+        if sprachquellen._zaehlt(text):
             gefunden.append(k)
     return sorted(gefunden, key=lambda k: (k.lineno, k.col_offset))
 
