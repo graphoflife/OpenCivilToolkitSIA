@@ -299,12 +299,9 @@ class TestWasFehlt(unittest.TestCase):
     def test_ohne_profil_fehlen_die_kurven(self):
         s = stab(*ZWEI_UPE)
         self.assertEqual(st.rechnen(s, fall(N=-600, L_K_y=4.0, L_K_z=4.0)).fehlt,
-                         st.KURVE_FEHLT.format(
-                             was="Die Knickspannungskurven um y und um z fehlen",
-                             wahl="je eine wählen"))
+                         st.KURVEN_FEHLEN)
         self.assertEqual(st.rechnen(s, fall(N=-600, L_K_y=4.0)).fehlt,
-                         st.KURVE_FEHLT.format(was="Die Knickspannungskurve um y fehlt",
-                                               wahl="eine wählen"))
+                         st.kurve_fehlt("y"))
 
     def test_gewaehlte_kurven(self):
         s = stab(*ZWEI_UPE, y=st.Knickkurve.C, z=st.Knickkurve.B)
@@ -360,7 +357,7 @@ class TestImProjekt(unittest.TestCase):
         urteile, loesung = nachweise(*ZWEI_UPE, faelle={"Zwei": {"N_Ed": -600, "L_K_y": 4,
                                                                  "L_K_z": 0, "L_D": 0}})
         u = urteile["Zwei"]
-        satz = st.KURVE_FEHLT.format(was="Die Knickspannungskurve um y fehlt", wahl="eine wählen")
+        satz = st.kurve_fehlt("y")
         self.assertEqual((u.erfuellt, u.hinweis), (False, satz))
         self.assertIn(satz, texte(loesung))
 
@@ -398,8 +395,7 @@ class TestZeichnung(unittest.TestCase):
         a.stabilitaetsfall("Zwei", N_Ed=-600, L_K_y=4, L_K_z=0, L_D=0)
         a.stabilitaetsfall("Aus", N_Ed=-600, L_K_y=4, L_K_z=4, L_D=0, aktiv=False)
         self.assertEqual(zeichnung(p, a)["knickkurven_fehlen"],
-                         st.KURVE_FEHLT.format(was="Die Knickspannungskurve um y fehlt",
-                                               wahl="eine wählen"))
+                         st.kurve_fehlt("y"))
 
     def test_ohne_stahl(self):
         p = projekt()

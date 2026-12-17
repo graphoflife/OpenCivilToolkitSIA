@@ -63,7 +63,7 @@ import math
 from dataclasses import dataclass, field
 from typing import List, Optional, Sequence, Tuple, Union
 
-from opencivil.core.sprache import T
+from opencivil.core.sprache import T, verbunden
 from opencivil.material.basis import Baustoffart
 from opencivil.material.betonstahl import duktilitaetsklasse
 from opencivil.querschnitt.biegung import Biegung
@@ -91,22 +91,22 @@ HOCHFEST = 420.0
 BETA_AB, BETA_BIS, BETA_ENDE = 0.15, 0.4, 0.85
 
 #: Warum ein Fall grau bleibt.
-UEBER_KLASSE_2 = ("Ein Blech liegt über Klasse 2: plastisch darf der Verbundquerschnitt so nicht "
-                  "rechnen, und elastisch nach 5.1.2.4 und 5.1.2.5 rechnet ihn das Werkzeug "
-                  "noch nicht.")
+UEBER_KLASSE_2 = (T("Ein Blech liegt über Klasse 2: plastisch darf der Verbundquerschnitt so "
+                    "nicht rechnen, und elastisch nach 5.1.2.4 und 5.1.2.5 rechnet ihn das "
+                    "Werkzeug noch nicht."))
 UEBER_FIGUR_1 = (T("x_p/h liegt über 0.4, wo Figur 1 endet: dort rechnet das Werkzeug den "
                    "Biegewiderstand nicht (nach Vorgabe, nicht nachgeschlagen)."))
-OHNE_TEILZUSTAND = ("Mit nur N · P_Rd im Beton trägt der Baustahl N_Ed nicht: die Normalkraft "
-                    "müsste schon am Momentennullpunkt im Beton stecken, und das rechnet das "
-                    "Werkzeug nicht (nach Vorgabe, nicht nachgeschlagen).")
+OHNE_TEILZUSTAND = (T("Mit nur N · P_Rd im Beton trägt der Baustahl N_Ed nicht: die Normalkraft "
+                      "müsste schon am Momentennullpunkt im Beton stecken, und das rechnet das "
+                      "Werkzeug nicht (nach Vorgabe, nicht nachgeschlagen)."))
 
 
 def duktil_text(namen: Sequence[str]) -> str:
     """Warum ein gezogener Betonstahl den plastischen Widerstand verbietet (5.1.2.3)."""
-    liste = ", ".join(f"«{n}»" for n in namen)
-    return (f"Gezogener Betonstahl {liste} ist nicht in der Duktilitätsklasse B oder C: "
-            f"plastisch darf der Verbundquerschnitt so nicht rechnen (5.1.2.3), und elastisch "
-            f"rechnet ihn das Werkzeug noch nicht.")
+    liste = verbunden([T("«{name}»", name=n) for n in namen], ", ")
+    return (T("Gezogener Betonstahl {liste} ist nicht in der Duktilitätsklasse B oder C: "
+              "plastisch darf der Verbundquerschnitt so nicht rechnen (5.1.2.3), und elastisch "
+              "rechnet ihn das Werkzeug noch nicht.", liste=liste))
 
 
 @dataclass(frozen=True)
@@ -152,7 +152,7 @@ class Teilzustand:
     @property
     def linien(self) -> Tuple[Tuple[str, Linie], ...]:
         """Die Nulllinien, je mit dem Teil, in dem sie liegt."""
-        return (("ausserhalb der Profile", self.beton), ("in den Profilen", self.stahl))
+        return ((T("ausserhalb der Profile"), self.beton), (T("in den Profilen"), self.stahl))
 
 
 def teilverduebelt(beton: Starrplastisch, stahl: Starrplastisch, N: float, N_beton: float,

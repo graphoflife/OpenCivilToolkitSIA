@@ -18,6 +18,7 @@ from typing import Optional, Sequence
 from opencivil.bewehrungssuche.bewertung import arbeitskopie, bewerte, vorab_pruefen
 from opencivil.bewehrungssuche.laengs import TEILUNGEN, teilungen_der_suche
 from opencivil.core.einheiten import MM, Groesse
+from opencivil.core.sprache import T, normstelle
 from opencivil.material.betonstahl import BUEGELDURCHMESSER
 from opencivil.nachweis.konstruktive_regeln import (
     REFERENZ_BUEGEL, buegelgehalt, kleinster_buegelgehalt,
@@ -81,7 +82,7 @@ def buegel_suchen(projekt, kennung: str, *,
     if bewerte(arbeit).erfuellt():
         return Buegelloesung(
             gefunden=True, durchmesser=0.0, teilung=0.0,
-            begruendung="Ohne Bügel erfüllt.")
+            begruendung=T("Ohne Bügel erfüllt."))
 
     beste: Optional[Buegelloesung] = None
     for teilung in teilungen:
@@ -105,10 +106,12 @@ def buegel_suchen(projekt, kennung: str, *,
             break        # Groessere Durchmesser bei derselben Teilung sind
                          # nur mehr Stahl fuer dieselbe Aussage.
     if beste is None:
-        begruendung = "Kein Bügel aus Liste und Teilungen erfüllt den Querkraftnachweis."
+        begruendung = T("Kein Bügel aus Liste und Teilungen erfüllt den Querkraftnachweis.")
         if zu_wenig:
-            begruendung += (f" Unter ρ_w,min = {kleinster * 100:.3f} % ({REFERENZ_BUEGEL}) "
-                            f"und darum nicht versucht: {', '.join(zu_wenig)}.")
+            begruendung = T("Kein Bügel aus Liste und Teilungen erfüllt den Querkraftnachweis. "
+                            "Unter ρ_w,min = {rho:.3f} % ({stelle}) und darum nicht versucht: "
+                            "{liste}.", rho=kleinster * 100, stelle=normstelle(REFERENZ_BUEGEL),
+                            liste=", ".join(zu_wenig))
         return Buegelloesung(begruendung=begruendung)
     return beste
 

@@ -37,7 +37,7 @@ import re
 from dataclasses import dataclass
 from typing import Callable, Dict, List, Mapping, Sequence, Tuple, Union
 
-from opencivil.core.sprache import T
+from opencivil.core.sprache import T, aufgezaehlt
 from opencivil.querschnitt.vorlagen import Mass
 from opencivil.stahlprofile import zeilen
 from opencivil.stahlprofile.formen import (
@@ -185,22 +185,24 @@ def profil(name: str) -> Profil:
     kurz, _, zahlen = name.partition(" ")
     r = _REIHEN.get(kurz)
     if r is None or not r.frei:
-        raise KeyError(f"Ein Profil «{name}» gibt es nicht.")
+        raise KeyError(T("Ein Profil «{name}» gibt es nicht.", name=name))
     return _aus_vollstahl(r, name, zahlen.split(" x "))
 
 
 def _aus_vollstahl(r: Profilreihe, name: str, teile: Sequence[str]) -> Profil:
     """Ein Profil aus Vollstahl aus den Zahlen seines Namens, ``teile`` -- siehe :func:`profil`."""
     if len(teile) != len(r.frei) or not all(_ZAHL.fullmatch(t) for t in teile):
-        masse = " und ".join(m.heisst for m in r.frei)
-        raise KeyError(f"Ein Profil «{name}» gibt es nicht – ein {r.beschreibung} heisst wie "
-                       f"«{r.profile[0].name}», mit {masse} in mm.")
+        raise KeyError(T("Ein Profil «{name}» gibt es nicht – ein {reihe} heisst wie "
+                         "«{beispiel}», mit {masse} in mm.", name=name, reihe=r.beschreibung,
+                         beispiel=r.profile[0].name,
+                         masse=aufgezaehlt([m.heisst for m in r.frei])))
     werte = {m.schluessel: float(t) for m, t in zip(r.frei, teile)}
     richtig = _name(r.kurz, *werte.values())
     if richtig != name:
-        raise KeyError(f"Ein Profil «{name}» gibt es nicht – es heisst «{richtig}».")
+        raise KeyError(T("Ein Profil «{name}» gibt es nicht – es heisst «{richtig}».",
+                         name=name, richtig=richtig))
     for m in r.frei:
         grund = m.grund(werte[m.schluessel])
         if grund:
-            raise KeyError(f"Das Profil «{name}» geht nicht: {grund}")
+            raise KeyError(T("Das Profil «{name}» geht nicht: {grund}", name=name, grund=grund))
     return Profil(name, r.kurz, r.zur_form(**werte))

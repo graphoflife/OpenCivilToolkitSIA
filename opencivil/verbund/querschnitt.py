@@ -82,6 +82,7 @@ from functools import cached_property
 from typing import Dict, List, Optional, Sequence, Tuple
 
 from opencivil.core import ebene
+from opencivil.core.sprache import T
 from opencivil.material.basis import Baustoff, Baustoffart
 from opencivil.querschnitt import geometrie as geo
 from opencivil.querschnitt.analyse import Flaechenteil
@@ -108,7 +109,7 @@ NEBEN = 1.0
 STELLEN = 5
 
 #: Wie ein Stueck heisst, das in der Huelle eines Profils liegt -- siehe Dateikopf.
-IN_DER_KAMMER = "in der Kammer"
+IN_DER_KAMMER = T("in der Kammer")
 
 #: Wie weit die Schwerpunkte von Baustahl und Beton mindestens auseinander liegen, in mm,
 #: damit der Beton eine Seite hat.

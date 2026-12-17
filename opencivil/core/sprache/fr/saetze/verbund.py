@@ -73,4 +73,71 @@ SAETZE: Dict[str, str] = {
             "{zeichen} = {wert:.1f} supérieur à {grenze:.1f} selon le tableau 6 : l’outil ne "
             "calcule pas [Beulen:le] local pour [Verbundstütze:les] (5.3.1.6)."),
     "{angaben} {n:fehlt|fehlen}": "{angaben} {n:manque|manquent}",
+    (
+        "Das Rohr «{name}» ist innen leer. Als Verbundstütze rechnet ein gefülltes Rohr: Beton "
+        "ganz in seinem Loch und keiner daneben."):
+        (
+            "[Rohr:Le] « {name} » est vide à l’intérieur. Comme [Verbundstütze:sg], on calcule "
+            "[Rohr:un] rempli : [Beton:sg] entièrement dans son trou et aucun à côté."),
+    (
+        "Doppelsymmetrisch muss die Stütze sein (5.3.2.1): der Schwerpunkt von «{name}» liegt "
+        "{versatz:.1f} mm neben der Mitte des Profils."):
+        (
+            "[Stütze:Le] doit être doublement symétrique (5.3.2.1) : [Schwerpunkt:le] de "
+            "« {name} » se trouve à {versatz:.1f} mm du centre [Profil:du]."),
+    (
+        "Doppelsymmetrisch muss die Stütze sein (5.3.2.1): «{name}» liegt nicht symmetrisch zu y "
+        "und z, I_yz ist nicht null."):
+        (
+            "[Stütze:Le] doit être doublement symétrique (5.3.2.1) : « {name} » n’est pas "
+            "symétrique selon y et z, I_yz n’est pas nul."),
+    (
+        "Ein Blech liegt über Klasse 2: plastisch darf der Verbundquerschnitt so nicht rechnen, "
+        "und elastisch nach 5.1.2.4 und 5.1.2.5 rechnet ihn das Werkzeug noch nicht."):
+        (
+            "[Blech:Un] dépasse la [Sorte:sg] 2 : [Querschnitt:le] mixte ne peut alors pas être "
+            "calculée plastiquement, et l’outil ne la calcule pas encore élastiquement selon "
+            "5.1.2.4 et 5.1.2.5."),
+    (
+        "Gezogener Betonstahl {liste} ist nicht in der Duktilitätsklasse B oder C: plastisch darf "
+        "der Verbundquerschnitt so nicht rechnen (5.1.2.3), und elastisch rechnet ihn das Werkzeug"
+        " noch nicht."):
+        (
+            "[Betonstahl:Sg] tendu {liste} n’est pas en [Sorte:sg] de [Duktilität:sg] B ou C : "
+            "[Querschnitt:le] mixte ne peut alors pas être calculée plastiquement (5.1.2.3), et "
+            "l’outil ne la calcule pas encore élastiquement."),
+    (
+        "Mit nur N · P_Rd im Beton trägt der Baustahl N_Ed nicht: die Normalkraft müsste schon am "
+        "Momentennullpunkt im Beton stecken, und das rechnet das Werkzeug nicht (nach Vorgabe, "
+        "nicht nachgeschlagen)."):
+        (
+            "Avec seulement N · P_Rd dans [Beton:le], [Baustahl:le] ne reprend pas N_Ed : "
+            "[Normalkraft:le] devrait déjà se trouver dans [Beton:le] au point de [Moment:sg] nul,"
+            " et l’outil ne le calcule pas (par défaut, non vérifié dans [Norm:le])."),
+    "ausserhalb der Profile": "hors [Profil:des]",
+    "in den Profilen": "dans [Profil:les]",
+    "in der Kammer": "dans la chambre",
+    "der Abstand a der Last vom Auflager": "la distance a de [Last:le] à [Auflager:le]",
+    "der Beiwert k": "le coefficient k",
+    "der Beiwert m": "le coefficient m",
+    "die Spannweite L": "[Spannweite:le] L",
+    "ganz einbetoniert": "entièrement enrobé",
+    "kammerbetoniert": "partiellement enrobé",
+    "mit Beton gefüllt": "rempli de [Beton:sg]",
+    "{art}, um die schwache Achse": "{art}, autour de [Achse:le] faible",
+    "{art}, um die starke Achse": "{art}, autour de [Achse:le] fort",
+    "{art}, {rho} bis 3 %": "{art}, {rho} jusqu’à 3 %",
+    "{art}, {rho} über 3 %": "{art}, {rho} au-delà de 3 %",
+    (
+        "δ = {delta:.2f} liegt nicht zwischen {ab:g} und {bis:g}: als Stahlbetonstütze nachweisen "
+        "(5.3.1.2)."):
+        (
+            "δ = {delta:.2f} n’est pas compris entre {ab:g} et {bis:g} : vérifier comme "
+            "[Stütze:sg] en [Beton:sg] armé (5.3.1.2)."),
+    (
+        "δ = {delta:.2f} liegt nicht zwischen {ab:g} und {bis:g}: als Stahlstütze nachweisen "
+        "(5.3.1.2)."):
+        (
+            "δ = {delta:.2f} n’est pas compris entre {ab:g} et {bis:g} : vérifier comme "
+            "[Stütze:sg] en acier (5.3.1.2)."),
 }

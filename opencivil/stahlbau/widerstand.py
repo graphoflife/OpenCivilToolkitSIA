@@ -97,8 +97,8 @@ REFERENZ_QUERKRAFT = "SIA 263:2013, 5.1.5.1, (43); 5.1.7; 5.2.7; 5.3.6.1"
 HALBE_QUERKRAFT = 0.5
 
 #: Warum ein Rundrohr der Klasse 4 nicht gerechnet wird (:attr:`Fall.rohr_klasse_4`).
-ROHR_KLASSE_4 = ("Ein Rundrohr der Klasse 4 rechnet das Werkzeug nicht – SIA 263 nennt dafür "
-                 "keine mitwirkende Breite.")
+ROHR_KLASSE_4 = (T("Ein Rundrohr der Klasse 4 rechnet das Werkzeug nicht – SIA 263 nennt dafür "
+                   "keine mitwirkende Breite."))
 
 #: Ab welchem Moment ein Lastfall als Biegung gilt, in N·mm -- wie beim
 #: Stahlbeton (:data:`~opencivil.nachweis.schiefe_biegung.KEIN_MOMENT`, dort in Nm).

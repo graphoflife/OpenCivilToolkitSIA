@@ -63,7 +63,7 @@ from typing import TYPE_CHECKING, List, Optional, Sequence, Tuple
 from opencivil.bewehrungssuche.bewertung import (
     Bewertung, Regeln, arbeitskopie, bewerte, vorab_pruefen,
 )
-from opencivil.core.sprache import T
+from opencivil.core.sprache import T, normstelle, satzanfang, verbunden
 from opencivil.core.wahl import Wahl
 from opencivil.nachweis.konstruktive_regeln import REFERENZ_ABSTAND
 from opencivil.querschnitt.geometrie import Linienart
@@ -139,11 +139,11 @@ def teilungen_der_suche(teilungen: Sequence[float]) -> List[float]:
     geht es um die Teilungen, die ein Aufrufer selbst angibt.
     """
     if not teilungen:
-        raise ValueError("Die Suche braucht mindestens eine Teilung.")
+        raise ValueError(T("Die Suche braucht mindestens eine Teilung."))
     for teilung in teilungen:
         if not teilung > 0.0:
-            raise ValueError(f"Eine Teilung muss grösser als null sein, "
-                             f"angegeben sind {teilung:g} mm.")
+            raise ValueError(T("Eine Teilung muss grösser als null sein, angegeben sind "
+                               "{teilung:g} mm.", teilung=teilung))
     return sorted(set(teilungen))
 
 
@@ -382,13 +382,13 @@ def _eine_teilung(projekt, kennung: str, teilung: float,
     setzen()
     if _ueber_grenze(eintrag, grenze):
         loesung.begruendung = (
-            f"Schon die Grundbewehrung mit Mindestdurchmesser liegt über der "
-            f"Obergrenze {grenze:.0f} mm²/m je Lage.")
+            T("Schon die Grundbewehrung mit Mindestdurchmesser liegt über der Obergrenze "
+              "{grenze:.0f} mm²/m je Lage.", grenze=grenze))
         return loesung
     if regeln is not None and regeln.zu_eng(eintrag):
         loesung.begruendung = (
-            f"Schon mit Mindestdurchmesser bleibt zwischen den Stäben zu wenig lichter "
-            f"Abstand ({REFERENZ_ABSTAND}).")
+            T("Schon mit Mindestdurchmesser bleibt zwischen den Stäben zu wenig lichter Abstand "
+              "({stelle}).", stelle=normstelle(REFERENZ_ABSTAND)))
         return loesung
     bewertung = bewerte(projekt)
     for _ in range(RUNDEN):
@@ -441,18 +441,20 @@ def _eine_teilung(projekt, kennung: str, teilung: float,
             # Verbot die Obergrenze oder der lichte Abstand einen Schritt,
             # liegt es an ihnen: der verbotene haette helfen koennen, auch
             # wenn die erlaubten -- etwa in der anderen Lage -- es nicht tun.
-            gesperrt = ([f"Obergrenze {grenze:.0f} mm²/m je Lage erreicht"] if an_der_grenze
-                        else []) + ([f"lichter Abstand bei dickeren Stäben zu klein "
-                                     f"({REFERENZ_ABSTAND})"] if zu_eng else [])
+            gesperrt = ([T("Obergrenze {grenze:.0f} mm²/m je Lage erreicht", grenze=grenze)]
+                        if an_der_grenze else []) + (
+                [T("lichter Abstand bei dickeren Stäben zu klein ({stelle})",
+                   stelle=normstelle(REFERENZ_ABSTAND))] if zu_eng else [])
             if bester is None or gesperrt:
-                ausgeschoepft = "; ".join(gesperrt) or "alle Durchmesser ausgeschöpft"
+                ausgeschoepft = verbunden(gesperrt, "; ") or T("alle Durchmesser ausgeschöpft")
                 loesung.begruendung = (
-                    f"{ausgeschoepft[0].upper()}{ausgeschoepft[1:]}; schlechtester Grad "
-                    f"{bewertung.grad:.2f} ({bewertung.nachweis}).")
+                    T("{ausgeschoepft}; schlechtester Grad {bewertung.grad:.2f} "
+                      "({bewertung.nachweis}).", ausgeschoepft=satzanfang(ausgeschoepft),
+                      bewertung=bewertung))
                 return loesung
             loesung.begruendung = (
-                f"Mehr Stahl hilft nicht: «{bewertung.nachweis}» bleibt bei "
-                f"{bewertung.grad:.2f} → dickere Platte oder festerer Beton.")
+                T("Mehr Stahl hilft nicht: «{bewertung.nachweis}» bleibt bei {bewertung.grad:.2f}"
+                  " → dickere Platte oder festerer Beton.", bewertung=bewertung))
             loesung.schlechtester = bewertung.grad
             loesung.nachweis = bewertung.nachweis
             return loesung
@@ -461,7 +463,7 @@ def _eine_teilung(projekt, kennung: str, teilung: float,
         setzen()
         bewertung = bester[2]
 
-    loesung.begruendung = f"Nach {RUNDEN} Runden keine Lösung."
+    loesung.begruendung = T("Nach {runden} Runden keine Lösung.", runden=RUNDEN)
     return loesung
 
 
@@ -505,15 +507,16 @@ def suche(projekt, kennung: str, *,
     if not gefunden:
         # Je Teilung, woran es lag -- sonst bliebe offen, ob an einer Regel,
         # an der Obergrenze oder an einem Nachweis.
-        ergebnis.begruendung = (
-            "Mit keiner Teilung gehen alle eingeschalteten Nachweise auf – "
-            + " ".join(f"s = {l.teilung:g} mm: {l.begruendung}" for l in ergebnis.loesungen))
+        ergebnis.begruendung = T(
+            "Mit keiner Teilung gehen alle eingeschalteten Nachweise auf – {gruende}",
+            gruende=verbunden([T("s = {s:g} mm: {grund}", s=l.teilung, grund=l.begruendung)
+                               for l in ergebnis.loesungen]))
         return ergebnis
     # Kleinste Stahlflaeche gewinnt. Bei Gleichstand die groessere Teilung:
     # weniger Staebe bei gleichem Querschnitt ist weniger Arbeit.
     ergebnis.beste = min(gefunden, key=lambda l: (l.stahlflaeche, -l.teilung))
-    wahl = ("die einzige Lösung" if len(gefunden) == 1
-            else f"kleinste Stahlfläche von {len(gefunden)} Lösungen")
+    wahl = (T("die einzige Lösung") if len(gefunden) == 1
+            else T("kleinste Stahlfläche von {n} Lösungen", n=len(gefunden)))
     ergebnis.begruendung = (
         T("Teilung {ergebnis.beste.teilung:.0f} mm, {ergebnis.beste.stahlflaeche:.0f} mm² – "
           "{wahl}.", ergebnis=ergebnis, wahl=wahl))
@@ -548,7 +551,7 @@ def _duktilitaetsbefund(projekt, kennung: str,
         return "", None
     bewertung = bewerte(probe)
     if bewertung.erfuellt():
-        return "Duktilität erfüllt.", True
+        return T("Duktilität erfüllt."), True
     return (T("Duktilität nicht erfüllt: «{bewertung.nachweis}» bei {bewertung.grad:.2f} → "
               "dickere Platte; gesucht ohne Duktilität.", bewertung=bewertung), False)
 
@@ -607,9 +610,8 @@ def _fuer_teilung(projekt, kennung: str, teilung: float, modus: Suchmodus,
     grund_posten = _gesuchte(ohne.querschnitt(kennung), arten=("grund",))
     erst = _eine_teilung(ohne, kennung, teilung, grund_posten, stufen, regeln)
     if not erst.gefunden:
-        erst.begruendung = (
-            "Grundbewehrung ohne Kräfte geht nicht auf: "
-            + erst.begruendung)
+        erst.begruendung = T("Grundbewehrung ohne Kräfte geht nicht auf: {grund}",
+                             grund=erst.begruendung)
         return erst
 
     # Die Grundbewehrung aus dem ersten Schritt bleibt stehen; gesucht wird

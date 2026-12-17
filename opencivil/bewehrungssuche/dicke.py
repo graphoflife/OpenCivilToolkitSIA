@@ -17,6 +17,7 @@ from typing import Dict, List, Optional
 
 from opencivil.bewehrungssuche.bewertung import vorab_pruefen
 from opencivil.bewehrungssuche.laengs import Suchergebnis, Suchmodus, suche
+from opencivil.core.sprache import T, verbunden
 
 # ===========================================================================
 # Plattendicke
@@ -128,8 +129,8 @@ def dicke_suchen(projekt, kennung: str, *, modus: Suchmodus,
             if oben <= unten:
                 ergebnis.suche = suchen[unten]
                 ergebnis.begruendung = (
-                    f"Bis {DICKE_HOECHSTENS:.0f} mm keine Dicke, bei der alles "
-                    f"aufgeht ({_versuche_text(ergebnis)}).")
+                    T("Bis {hoechstens:.0f} mm keine Dicke, bei der alles aufgeht ({versuche}).",
+                      hoechstens=DICKE_HOECHSTENS, versuche=_versuche_text(ergebnis)))
                 return ergebnis
             if geht(oben):
                 break
@@ -144,8 +145,9 @@ def dicke_suchen(projekt, kennung: str, *, modus: Suchmodus,
 
     ergebnis.h = oben
     ergebnis.suche = suchen[oben]
-    ergebnis.begruendung = (f"h = {oben:.0f} mm ({_versuche_text(ergebnis)}). "
-                            + ergebnis.suche.begruendung)
+    ergebnis.begruendung = verbunden((T("h = {h:.0f} mm ({versuche}).", h=oben,
+                                            versuche=_versuche_text(ergebnis)),
+                                          ergebnis.suche.begruendung))
     return ergebnis
 
 

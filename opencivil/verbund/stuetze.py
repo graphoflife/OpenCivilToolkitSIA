@@ -152,16 +152,18 @@ NICHT_IN_TABELLE = (
       "Flanschen betoniert oder als Rohr mit Beton gefüllt, ohne Beton daneben."))
 
 #: Warum ein Rohr nicht als gefuellt rechnet: in seiner Mitte liegt kein Beton.
-LEERES_ROHR = ("Das Rohr «{name}» ist innen leer. Als Verbundstütze rechnet ein gefülltes Rohr: "
-               "Beton ganz in seinem Loch und keiner daneben.")
+def leeres_rohr(name: str) -> str:
+    """Warum ein Rohr nicht als gefuellt rechnet: in seiner Mitte liegt kein Beton."""
+    return T("Das Rohr «{name}» ist innen leer. Als Verbundstütze rechnet ein gefülltes Rohr: "
+             "Beton ganz in seinem Loch und keiner daneben.", name=name)
 
 
 class Art(Enum):
     """Wie Profil und Beton nach Tabelle 7 zusammen liegen -- siehe Dateikopf."""
 
-    EINBETONIERT = "ganz einbetoniert"
-    KAMMERBETONIERT = "kammerbetoniert"
-    ROHR = "mit Beton gefüllt"
+    EINBETONIERT = T("ganz einbetoniert")
+    KAMMERBETONIERT = T("kammerbetoniert")
+    ROHR = T("mit Beton gefüllt")
 
 
 def _art_bei(verbund: Verbundquerschnitt, p: Punkt) -> Optional[Baustoffart]:
@@ -193,7 +195,7 @@ def querschnittsart(verbund: Verbundquerschnitt) -> Tuple[Optional[Art], str]:
     aussen = sum(s.gewicht * s.werte.A for s in verbund.fuge[0]) > AUSSEN_AB
     if form.bauart in (Bauart.RUNDROHR, Bauart.KASTEN):
         if _art_bei(verbund, lage.mitte) is not Baustoffart.BETON:
-            return None, LEERES_ROHR.format(name=lage.name)
+            return None, leeres_rohr(lage.name)
         return (None, NICHT_IN_TABELLE) if aussen else (Art.ROHR, "")
     if form is I_PROFIL:
         if all(_art_bei(verbund, p) is Baustoffart.BETON for p in _rundum(teil)):
@@ -303,11 +305,12 @@ class Stuetze:
         """Warum die Stuetze nicht doppelsymmetrisch ist -- leer, wo sie es ist (Dateikopf)."""
         for w in self.werkstoffe:
             if w.versatz > SYMMETRIE_VERSATZ:
-                return (f"Doppelsymmetrisch muss die Stütze sein (5.3.2.1): der Schwerpunkt von "
-                        f"«{w.name}» liegt {w.versatz:.1f} mm neben der Mitte des Profils.")
+                return (T("Doppelsymmetrisch muss die Stütze sein (5.3.2.1): der Schwerpunkt von "
+                          "«{name}» liegt {versatz:.1f} mm neben der Mitte des Profils.",
+                          name=w.name, versatz=w.versatz))
             if abs(w.I_yz) > SYMMETRIE_I_YZ * math.sqrt(w.I_y * w.I_z):
-                return (f"Doppelsymmetrisch muss die Stütze sein (5.3.2.1): «{w.name}» liegt "
-                        f"nicht symmetrisch zu y und z, I_yz ist nicht null.")
+                return (T("Doppelsymmetrisch muss die Stütze sein (5.3.2.1): «{name}» liegt "
+                          "nicht symmetrisch zu y und z, I_yz ist nicht null.", name=w.name))
         return ""
 
     @cached_property
@@ -372,9 +375,12 @@ class Stuetze:
                           "Beulen rechnet das Werkzeug bei Verbundstützen nicht (5.3.1.6).",
                           zeichen=zeichen, wert=wert, grenze=grenze))
         if not DELTA_AB <= self.delta <= DELTA_BIS:
-            wie = "Stahlbetonstütze" if self.delta < DELTA_AB else "Stahlstütze"
-            return (f"δ = {self.delta:.2f} liegt nicht zwischen {DELTA_AB:g} und {DELTA_BIS:g}: "
-                    f"als {wie} nachweisen (5.3.1.2).")
+            if self.delta < DELTA_AB:
+                return T("δ = {delta:.2f} liegt nicht zwischen {ab:g} und {bis:g}: als "
+                         "Stahlbetonstütze nachweisen (5.3.1.2).", delta=self.delta, ab=DELTA_AB,
+                         bis=DELTA_BIS)
+            return T("δ = {delta:.2f} liegt nicht zwischen {ab:g} und {bis:g}: als Stahlstütze "
+                     "nachweisen (5.3.1.2).", delta=self.delta, ab=DELTA_AB, bis=DELTA_BIS)
         return ""
 
     # -- Steifigkeit und Kurven ----------------------------------------------------------
@@ -390,11 +396,11 @@ class Stuetze:
         if self.art is Art.ROHR:
             rho = f"ρ_s = {100.0 * self.rho_s:.1f} %"
             if self.rho_s <= ROHR_RHO:
-                return "a", 300.0, f"{self.art.value}, {rho} bis 3 %"
-            return "b", 200.0, f"{self.art.value}, {rho} über 3 %"
-        stark = self.stark == achse
-        kurve, nenner = ("b", 200.0) if stark else ("c", 150.0)
-        return kurve, nenner, f"{self.art.value}, um die {'starke' if stark else 'schwache'} Achse"
+                return "a", 300.0, T("{art}, {rho} bis 3 %", art=self.art.value, rho=rho)
+            return "b", 200.0, T("{art}, {rho} über 3 %", art=self.art.value, rho=rho)
+        if self.stark == achse:
+            return "b", 200.0, T("{art}, um die starke Achse", art=self.art.value)
+        return "c", 150.0, T("{art}, um die schwache Achse", art=self.art.value)
 
     def EI(self, achse: str, E_c: Mapping[int, float], beton: float) -> float:
         """``Σ E I`` um ``achse`` in N mm², der Beton mit ``beton · E_c``, ``E_c`` je Gruppe."""

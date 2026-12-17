@@ -229,7 +229,7 @@ class Bauart(Enum):
     (:mod:`~opencivil.stahlbau.schub`).
     """
 
-    STEG = "Steg und Flansche"
+    STEG = T("Steg und Flansche")
     """Das I und das U."""
 
     KASTEN = T("Kasten")
@@ -238,7 +238,7 @@ class Bauart(Enum):
     RUNDROHR = T("Rundrohr")
     """Eine runde Wand."""
 
-    VOLL = "Vollstahl"
+    VOLL = T("Vollstahl")
     """Flach-, Vierkant- und Rundstahl: ohne Bleche."""
 
 
@@ -278,8 +278,8 @@ class Profilform:
 
     def __post_init__(self) -> None:
         if (self.bauart is Bauart.STEG) != (self.steg is not None):
-            raise ValueError(f"{self.vorlage.name}: Steg und Flansche gibt es genau bei "
-                             f"der Bauart «{Bauart.STEG.value}».")
+            raise ValueError(T("{vorlage}: Steg und Flansche gibt es genau bei der Bauart "
+                               "«{bauart}».", vorlage=self.vorlage.name, bauart=Bauart.STEG.value))
 
 
 # ---------------------------------------------------------------------------
@@ -290,7 +290,7 @@ _I = "I-Profils"
 
 #: I-Profil -- IPE, HEA, HEB, HEM: Steg und zwei gleiche Flansche, vier Ausrundungen r.
 _I_VORLAGE = Stabvorlage(
-    schluessel="i_profil", name="I-Profil",
+    schluessel="i_profil", name=T("I-Profil"),
     masse=(Mass("h", "h", T("Höhe"), 300.0), Mass("b", "b", T("Breite"), 150.0),
            Mass("t_w", "t_w", T("Stegdicke"), 7.1), Mass("t_f", "t_f", T("Flanschdicke"), 10.7),
            Mass("r", "r", T("Ausrundung"), 15.0)),
@@ -384,10 +384,12 @@ _UNP_VORLAGE = Stabvorlage(
     formeln=tuple(_in_cm(f) for f in (
         Kennformel("t_1", "t_1", MM, 2, T("Flanschdicke am Steg"),
                    r"@t_f + @p \cdot \left(@c - @t_w\right)",
-                   lambda t_f, p, c, t_w: t_f + p * (c - t_w), "Dicke des geneigten Flanschs am Steg"),
+                   lambda t_f, p, c, t_w: t_f + p * (c - t_w), (
+                       "Dicke des geneigten Flanschs am Steg")),
         Kennformel("t_2", "t_2", MM, 2, T("Flanschdicke an der Spitze"),
                    r"@t_f - @p \cdot \left(@b - @c\right)",
-                   lambda t_f, p, b, c: t_f - p * (b - c), "Dicke des geneigten Flanschs an der Spitze"),
+                   lambda t_f, p, b, c: t_f - p * (b - c), (
+                       "Dicke des geneigten Flanschs an der Spitze")),
         formel_a(_UNP, r"@b \cdot @h - \left(@b - @t_w\right) \cdot \left(@h - @t_1 - @t_2\right) + "
                        r"2 \cdot 0.2146 \cdot \left(\left(@r_1\right)^{2} - \left(@r_2\right)^{2}\right)",
                  lambda b, h, t_w, t_1, t_2, r_1, r_2: (b * h - (b - t_w) * (h - t_1 - t_2)
@@ -440,7 +442,7 @@ _UNP_VORLAGE = Stabvorlage(
 #: aussen mit ``r_o``, innen mit ``r_i`` gerundet; ``h`` steht senkrecht. Die
 #: Radien kommen mit der Reihe (:mod:`~opencivil.stahlprofile.tabelle`).
 _RR_VORLAGE = Stabvorlage(
-    schluessel="rechteckrohr_gerundet", name="Rechteckrohr mit runden Ecken",
+    schluessel="rechteckrohr_gerundet", name=T("Rechteckrohr mit runden Ecken"),
     masse=(Mass("h", "h", T("Höhe"), 200.0), Mass("b", "b", T("Breite"), 100.0),
            Mass("t", "t", T("Wanddicke"), 8.0), Mass("r_o", "r_o", T("Radius aussen"), 20.0),
            Mass("r_i", "r_i", T("Radius innen"), 12.0)),
@@ -451,12 +453,12 @@ _RR_VORLAGE = Stabvorlage(
                                             - 4 * ZWICKEL[0] * (r_o ** 2 - r_i ** 2))),
         _rohr_traegheit(_iy, quer="h", laengs="b"),
         _rohr_traegheit(formel_iz, quer="b", laengs="h"),
-        Kennformel("p_m", "p_m", MM, 1, "Umfang der Mittellinie",
+        Kennformel("p_m", "p_m", MM, 1, T("Umfang der Mittellinie"),
                    r"2 \cdot \left(@h + @b - 2 \cdot @t\right) - \left(@r_o + @r_i\right) \cdot "
                    r"\left(4 - \pi\right)",
                    lambda h, b, t, r_o, r_i: 2 * (h + b - 2 * t) - (r_o + r_i) * (4 - math.pi),
                    f"Umfang der Mittellinie eines {_RRG}"),
-        Kennformel("A_m", "A_m", CM2, 2, "von der Mittellinie umschlossene Fläche",
+        Kennformel("A_m", "A_m", CM2, 2, T("von der Mittellinie umschlossene Fläche"),
                    r"\left(@h - @t\right) \cdot \left(@b - @t\right) - \left(\frac{@r_o + @r_i}{2}"
                    r"\right)^{2} \cdot \left(4 - \pi\right)",
                    lambda h, t, b, r_o, r_i: (h - t) * (b - t) - ((r_o + r_i) / 2) ** 2 * (4 - math.pi),
@@ -490,7 +492,7 @@ _ROR_VORLAGE = Stabvorlage(
 #: ``h`` hoch; die Formeln und Seiten des Rechtecks der Vorlagen, in cm² und
 #: cm⁴, die Momente mit vier Stellen (:func:`_in_cm`).
 _VOLLRECHTECK_VORLAGE = Stabvorlage(
-    schluessel="vollrechteck", name="Rechteck aus Vollstahl",
+    schluessel="vollrechteck", name=T("Rechteck aus Vollstahl"),
     masse=RECHTECK.masse,
     formeln=tuple(_in_cm(f, momente=4) for f in RECHTECK.formeln),
     pruefung=RECHTECK.pruefung,
@@ -501,7 +503,7 @@ _VOLLRECHTECK_VORLAGE = Stabvorlage(
 #: Seiten des Kreises der Vorlagen, in cm² und cm⁴ wie beim Rechteck aus
 #: Vollstahl, der Umriss so fein wie der des Rundrohrs (:data:`ROHRECKEN`).
 _VOLLKREIS_VORLAGE = Stabvorlage(
-    schluessel="vollkreis", name="Kreis aus Vollstahl",
+    schluessel="vollkreis", name=T("Kreis aus Vollstahl"),
     masse=KREIS.masse,
     formeln=tuple(_in_cm(f, momente=4) for f in KREIS.formeln),
     pruefung=KREIS.pruefung,

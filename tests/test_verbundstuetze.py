@@ -185,7 +185,7 @@ class TestArt(unittest.TestCase):
         """Das Rohr im Beton, innen leer: das Loch liegt im Rohr, nicht im Beton."""
         v = verbund(ROHR, polygone=[(rechteck(-150, -150, 300, 300), "b1")], staebe=())
         self.assertEqual(vs.querschnittsart(v),
-                         (None, vs.LEERES_ROHR.format(name="ROR 219.1 x 8")))
+                         (None, vs.leeres_rohr("ROR 219.1 x 8")))
 
     def test_andere_kennt_tabelle_7_nicht(self):
         for was, profile, polygone in (

@@ -169,30 +169,38 @@ VERSATZ = 1e-6
 #: -- nach der Reihe, nicht nach der Form: RRK und RRW haben dieselbe Form,
 #: das eine kalt-, das andere warmgefertigt.
 _KURVE_DER_REIHE: Dict[str, Tuple[str, str]] = {
-    "ROR": ("a", "warmgefertigtes Hohlprofil"),
-    "RRW": ("a", "warmgefertigtes Hohlprofil"),
-    "RRK": ("c", "kaltgefertigtes Hohlprofil"),
-    "UPE": ("c", "U-Profil"),
-    "UNP": ("c", "U-Profil"),
-    "VKT": ("c", "Vollquerschnitt"),
-    "RND": ("c", "Vollquerschnitt"),
-    "FL": ("c", "Vollquerschnitt"),
+    "ROR": ("a", T("warmgefertigtes Hohlprofil")),
+    "RRW": ("a", T("warmgefertigtes Hohlprofil")),
+    "RRK": ("c", T("kaltgefertigtes Hohlprofil")),
+    "UPE": ("c", T("U-Profil")),
+    "UNP": ("c", T("U-Profil")),
+    "VKT": ("c", T("Vollquerschnitt")),
+    "RND": ("c", T("Vollquerschnitt")),
+    "FL": ("c", T("Vollquerschnitt")),
 }
 
 #: Was fehlt -- Saetze fuer die Herleitung und die Zusammenfassung.
-KURVE_FEHLT = ("{was}: Figur 7 kennt das Werkzeug nur für einen Querschnitt aus einem einzigen "
-               "Profil – {wahl}.")
-KIPPEN_FEHLT = ("Kippen rechnet das Werkzeug nur für einen Querschnitt aus einem einzigen I-Profil "
-                "oder Rechteckrohr: Anhang B gilt für doppelsymmetrische Querschnitte. Ist der "
-                "Stab gehalten, ist die Kipplänge null.")
+KURVEN_FEHLEN = T("Die Knickspannungskurven um y und um z fehlen: Figur 7 kennt das Werkzeug nur "
+                  "für einen Querschnitt aus einem einzigen Profil – je eine wählen.")
+
+
+def kurve_fehlt(achse: str) -> str:
+    """Was fehlt, wo die Kurve um ``achse`` nicht gewaehlt ist."""
+    return T("Die Knickspannungskurve um {achse} fehlt: Figur 7 kennt das Werkzeug nur für "
+             "einen Querschnitt aus einem einzigen Profil – eine wählen.", achse=achse)
+
+
+KIPPEN_FEHLT = (T("Kippen rechnet das Werkzeug nur für einen Querschnitt aus einem einzigen "
+                  "I-Profil oder Rechteckrohr: Anhang B gilt für doppelsymmetrische Querschnitte."
+                  " Ist der Stab gehalten, ist die Kipplänge null."))
 #: Beim Flachstahl eigens: er ist doppelsymmetrisch, der Satz oben laese sich
 #: wie ein Grund, der nicht stimmt (Benutzer, 2026-11-27). Er steht bei jedem
 #: doppelsymmetrischen Profil ohne Druckgurt, das kippen kann -- heute nur
 #: beim Flachstahl: Vierkant, Rundstahl und Rohre haben keine starke Achse.
-KIPPEN_FLACHSTAHL = ("Kippen rechnet das Werkzeug für einen Flachstahl nicht. Er ist "
-                     "doppelsymmetrisch, aber den Druckgurt nach Figur 40, aus dem Anhang B den "
-                     "Wölbanteil (93) rechnet, kennt das Werkzeug nur bei I-Profilen und "
-                     "Rechteckrohren. Ist der Stab gehalten, ist die Kipplänge null.")
+KIPPEN_FLACHSTAHL = (T("Kippen rechnet das Werkzeug für einen Flachstahl nicht. Er ist "
+                       "doppelsymmetrisch, aber den Druckgurt nach Figur 40, aus dem Anhang B den"
+                       " Wölbanteil (93) rechnet, kennt das Werkzeug nur bei I-Profilen und "
+                       "Rechteckrohren. Ist der Stab gehalten, ist die Kipplänge null."))
 
 
 def abminderung(lam: float, alpha: float, lam_0: float) -> Tuple[float, float]:
@@ -222,12 +230,17 @@ def kurve(profil: tabelle.Profil, stark: bool) -> Tuple[str, str]:
     m = profil.masse
     h, b, t_f = m["h"], m["b"], m["t_f"]
     if t_f > 100.0:
-        return "d", "Walzprofil mit t_f über 100 mm"
-    achse = "starke" if stark else "schwache"
+        return "d", T("Walzprofil mit t_f über 100 mm")
     if (h - t_f) / b > 1.2 and t_f <= 40.0:
-        return ("a" if stark else "b"), (f"schmales Walzprofil, (h − t_f)/b = "
-                                         f"{(h - t_f) / b:.2f} > 1.2, um die {achse} Achse")
-    return ("b" if stark else "c"), f"Walzprofil um die {achse} Achse"
+        verhaeltnis = (h - t_f) / b
+        if stark:
+            return "a", T("schmales Walzprofil, (h − t_f)/b = {v:.2f} > 1.2, um die starke Achse",
+                          v=verhaeltnis)
+        return "b", T("schmales Walzprofil, (h − t_f)/b = {v:.2f} > 1.2, um die schwache Achse",
+                      v=verhaeltnis)
+    if stark:
+        return "b", T("Walzprofil um die starke Achse")
+    return "c", T("Walzprofil um die schwache Achse")
 
 
 @dataclass(frozen=True)
@@ -335,11 +348,7 @@ def fehlende_kurven(kurven: Mapping[str, Optional[Tuple[str, str]]],
              if kurven[a] is None and any(f.knicklaenge(a) > 0.0 for f in faelle)]
     if not fehlt:
         return ""
-    if len(fehlt) == 1:
-        return KURVE_FEHLT.format(was=f"Die Knickspannungskurve um {fehlt[0]} fehlt",
-                                  wahl="eine wählen")
-    return KURVE_FEHLT.format(was="Die Knickspannungskurven um y und um z fehlen",
-                              wahl="je eine wählen")
+    return kurve_fehlt(fehlt[0]) if len(fehlt) == 1 else KURVEN_FEHLEN
 
 
 def seite_von(achse: str, M: float) -> Zugseite:
