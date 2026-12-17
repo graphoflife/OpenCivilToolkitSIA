@@ -82,4 +82,6 @@ SAETZE: Dict[str, str] = {
     "durch Halbieren": "per bisezione",
     "mit dem Illinois-Verfahren, einer Sekante, die abwechselnd von beiden Seiten herankommt":
         "con [Verfahren:il] Illinois, una secante che si avvicina alternativamente dai due lati",
+    "Massgebend: {fall} (kleinster Erfüllungsgrad).":
+        "Determinante: {fall} ([Erfüllungsgrad:il] minimo).",
 }

@@ -602,7 +602,7 @@ class Nachweis(Berechnung):
         welcher dort gelandet ist.
         """
         if len(urteile) >= 2:
-            p.text(f"Massgebend: {massgebend(urteile).fall} (kleinster Erfüllungsgrad).")
+            p.text(T("Massgebend: {fall} (kleinster Erfüllungsgrad).", fall=massgebend(urteile).fall))
 
     def urteil(self, ziel: WertDef, fall: str, ausgang: Ausgang, begruendung: str, *,
                hinweis: str = "", art: str = "", langname: str = "",
