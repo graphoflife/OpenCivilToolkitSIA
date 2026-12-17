@@ -24,6 +24,8 @@ from functools import lru_cache
 from pathlib import Path
 from typing import Dict, List
 
+from opencivil.core.sprache import T, verbunden
+
 #: Das Verzeichnis des Kerns -- im Faden liegt es an derselben Stelle neben
 #: ``opencivil/`` wie im Repo (``web/js/kern_arbeiter.js``).
 VERZEICHNIS = Path(__file__).resolve().parents[2] / "web" / "kern" / "dateien.json"
@@ -76,8 +78,9 @@ def hinweis(name: str) -> str:
     """Was zu einem Modul gesagt wird, das sich nicht einbinden liess."""
     pakete = mitgeliefert()
     if name in pakete:
-        return (f"{name} liegt bei, wird aber nur geladen, wenn ein Skript es mit "
-                f"«import {name}» einbindet.")
-    beiliegend = ", ".join(sorted(pakete)) or "keine"
-    return (f"{name} liegt hier nicht bei. Fremdpakete gibt es nur diese: {beiliegend}; "
-            f"dazu die Standardbibliothek, opencivil und «import zeichnen» für Diagramme.")
+        return T("{name} liegt bei, wird aber nur geladen, wenn ein Skript es mit "
+                 "«import {name}» einbindet.", name=name)
+    beiliegend = verbunden(sorted(pakete), ", ") if pakete else T("keine")
+    return T("{name} liegt hier nicht bei. Fremdpakete gibt es nur diese: {beiliegend}; "
+             "dazu die Standardbibliothek, opencivil und «import zeichnen» für Diagramme.",
+             name=name, beiliegend=beiliegend)

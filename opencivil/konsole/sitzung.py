@@ -34,6 +34,7 @@ from dataclasses import dataclass, field
 from pathlib import Path
 from typing import Any, Dict, List
 
+from opencivil.core.sprache import Satz, T, auf, meldung_von, vorgabe
 from opencivil.konsole import pakete, zeichnen
 
 #: Wo die Konsole selbst liegt -- ihre Rahmen gehören in keine Fehlermeldung.
@@ -79,8 +80,8 @@ class _Strom:
 
 
 def _keine_eingabe(*_args: Any) -> str:
-    raise RuntimeError("input() geht hier nicht: es gibt keine Tastatur, die wartet. "
-                       "Werte bitte im Skript setzen.")
+    raise RuntimeError(T("{befehl} geht hier nicht: es gibt keine Tastatur, die wartet. "
+                         "Werte bitte im Skript setzen.", befehl="input()"))
 
 
 class Sitzung:
@@ -187,7 +188,8 @@ def _darstellung(wert: Any, laenge: int, *, einzeilig: bool = False) -> str:
     try:
         text = repr(wert)
     except Exception as fehler:  # noqa: BLE001 -- ein kaputtes repr darf nichts anhalten
-        text = f"<Darstellung fehlgeschlagen: {type(fehler).__name__}: {fehler}>"
+        text = auf(T("<Darstellung fehlgeschlagen: {art}: {grund}>",
+                     art=type(fehler).__name__, grund=meldung_von(fehler)), vorgabe())
     if einzeilig:
         text = " ".join(text.split())
     return text if len(text) <= laenge else text[:laenge - 1] + "…"
@@ -197,7 +199,9 @@ def _fehlertext(fehler: BaseException, name: str) -> str:
     """
     Die Fehlermeldung, wie Python sie schreibt -- ohne die Rahmen der Konsole
     selbst: wer sein Skript liest, sucht seine Zeile, nicht unsere. Fehlt ein
-    Modul, steht dazu, was beiliegt.
+    Modul, steht dazu, was beiliegt. Was das Werkzeug selbst wirft, steht in
+    der Sprache der Seite (:func:`opencivil.core.sprache.vorgabe`) -- der
+    Rest, wie Python ihn schreibt.
     """
     if isinstance(fehler, SyntaxError):
         text = "".join(traceback.format_exception_only(type(fehler), fehler))
@@ -207,6 +211,10 @@ def _fehlertext(fehler: BaseException, name: str) -> str:
             [r for r in bericht.stack if not str(Path(r.filename).resolve()).startswith(EIGENE)
              or r.filename == name])
         text = "".join(bericht.format())
+        satz = meldung_von(fehler)
+        if isinstance(satz, Satz) and text.rstrip("\n").endswith(satz):
+            # Die letzte Zeile, «ValueError: …», mit dem Satz in der Sprache der Seite.
+            text = text.rstrip("\n")[:-len(satz)] + auf(satz, vorgabe()) + "\n"
     if isinstance(fehler, ModuleNotFoundError) and fehler.name:
-        text += pakete.hinweis(fehler.name.split(".")[0]) + "\n"
+        text += auf(pakete.hinweis(fehler.name.split(".")[0]), vorgabe()) + "\n"
     return text

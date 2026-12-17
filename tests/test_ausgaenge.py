@@ -10,6 +10,7 @@ import asyncio
 import dataclasses
 import json
 import tempfile
+import threading
 import unittest
 from pathlib import Path
 from unittest import mock
@@ -217,15 +218,29 @@ class TestBerichte(unittest.TestCase):
 class TestKonsole(unittest.TestCase):
 
     def test_die_sprache_der_seite_wird_die_vorgabe(self):
-        self.addCleanup(vorgabe_setzen, "de")
+        """Im Lauf der Anfrage, wo das Skript rechnet -- und nur dort."""
+        gesehen = []
+        self.enterContext(mock.patch.object(konsolendienst.SITZUNG, "zuruecksetzen",
+                                            lambda: gesehen.append(vorgabe())))
 
         def zuruecksetzen(*sprache):
+            gesehen.clear()
             roh = asyncio.run(konsolendienst.bearbeite_json("zuruecksetzen", "{}", *sprache))
-            return json.loads(roh)["status"], vorgabe()
+            return json.loads(roh)["status"], gesehen[:]
 
-        self.assertEqual(zuruecksetzen("xx"), (200, "xx"))
-        self.assertEqual(zuruecksetzen("tlh"), (400, "xx"))
-        self.assertEqual(zuruecksetzen(), (200, "de"))
+        self.assertEqual(zuruecksetzen("xx"), (200, ["xx"]))
+        self.assertEqual(zuruecksetzen("tlh"), (400, []))
+        self.assertEqual(zuruecksetzen(), (200, ["de"]))
+        self.assertEqual(vorgabe(), "de")
+
+    def test_jeder_faden_seine_vorgabe(self):
+        self.addCleanup(vorgabe_setzen, "de")
+        vorgabe_setzen("xx")
+        anderswo = []
+        faden = threading.Thread(target=lambda: anderswo.append(vorgabe()))
+        faden.start()
+        faden.join()
+        self.assertEqual((vorgabe(), anderswo), ("xx", ["de"]))
 
 
 class TestClaude(unittest.TestCase):

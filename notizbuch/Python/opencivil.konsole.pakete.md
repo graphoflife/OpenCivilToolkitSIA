@@ -1,5 +1,5 @@
 ---
-erzeugt: 930fedbddc4a
+erzeugt: 1cdd5d6b90c5
 art: modul
 tags: [modul]
 ---
@@ -71,6 +71,10 @@ Was zu einem Modul gesagt wird, das sich nicht einbinden liess.
 ## Konstanten
 
 - `VERZEICHNIS = Path(__file__).resolve().parents[2] / 'web' / 'kern' / 'dateien.json'` – Das Verzeichnis des Kerns – im Faden liegt es an derselben Stelle neben `opencivil/` wie im Repo (`web/js/kern_arbeiter.js`).
+
+## Braucht
+
+- [[opencivil.core.sprache]]
 
 ## Gebraucht von
 

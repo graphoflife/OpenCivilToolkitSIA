@@ -59,7 +59,16 @@ def nachziehen(alt: str, neu: str, sprachen=UEBERSETZT) -> List[str]:
     """
     Gibt den Übersetzungen von ``alt`` den Satz ``neu`` und trägt ihn unter
     ``ZU_PRUEFEN`` ein. Gibt zurück, was geschah, je Sprache ein Satz.
+
+    Steht ``alt`` noch anderswo im Code, bekommt ``neu`` eine Kopie: sonst
+    käme ``alt`` dort still deutsch an. Gehört ``neu`` in ein anderes Gebiet
+    als ``alt`` (:func:`sprachquellen.gebiet`), zieht die Übersetzung in
+    dessen Teil.
     """
+    wo = sprachquellen.gebiet_von(neu)
+    if wo is None:
+        return [f"«{neu}» ist keine Vorlage des Werkzeugs – nichts gezogen."]
+    bleibt = alt in sprachquellen.vorlagen()
     gemeldet = []
     for sprache in sprachen:
         modul = sprachmodul(sprache)
@@ -69,9 +78,17 @@ def nachziehen(alt: str, neu: str, sprachen=UEBERSETZT) -> List[str]:
         if neu in modul.SAETZE:
             gemeldet.append(f"{sprache}: «{neu}» hat schon eine Übersetzung – nichts gezogen.")
             continue
-        sprachquellen.schluessel_ersetzen(sprache, alt, neu)
-        sprachquellen.zu_pruefen_setzen(sprache, (set(modul.ZU_PRUEFEN) - {alt}) | {neu})
-        gemeldet.append(f"{sprache}: gezogen, zu prüfen.")
+        if bleibt:
+            sprachquellen.eintragen(sprache, {neu: modul.SAETZE[alt]})
+        elif sprachquellen.teil_mit(sprache, alt) == sprachquellen.teildatei(sprache, wo):
+            sprachquellen.schluessel_ersetzen(sprache, alt, neu)
+        else:
+            sprachquellen.eintrag_entfernen(sprache, alt)
+            sprachquellen.eintragen(sprache, {neu: modul.SAETZE[alt]})
+        zu_pruefen = set(modul.ZU_PRUEFEN) - (set() if bleibt else {alt})
+        sprachquellen.zu_pruefen_setzen(sprache, zu_pruefen | {neu})
+        gemeldet.append(f"{sprache}: kopiert, «{alt}» steht noch im Code; zu prüfen."
+                        if bleibt else f"{sprache}: gezogen, zu prüfen.")
     return gemeldet
 
 

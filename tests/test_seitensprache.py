@@ -8,6 +8,7 @@ Dieselben Fälle laufen in Python und in node.
 import base64
 import contextlib
 import json
+import re
 import unittest
 from unittest import mock
 
@@ -184,6 +185,19 @@ class TestDieSaetzeDerSeite(unittest.TestCase):
         tafel = {p.relative_to(bruecke.WURZEL).as_posix() for p in bruecke.tafeldateien()}
         self.assertLessEqual({"web/sprachen/en.json", "web/sprachen/fr.json",
                               "web/sprachen/it.json", "web/js/sprache.js"}, tafel)
+
+    def test_nur_was_die_seite_einsetzen_kann(self):
+        """
+        Die Seite setzt nur ``{name}`` und ``{n:eins|viele}`` ein (``FELD`` in
+        sprache.js). Eine Formatangabe wie ``{x:.2f}`` prüft der Kern nicht --
+        er vergleicht nur die Namen --, und die Seite liesse sie als Text stehen.
+        """
+        feld = re.compile(r"\{[^\W\d]\w*(?::[^{}|]*\|[^{}|]*)?\}")
+        falsch = [f"{s}: {satz!r}" for s in SPRACHEN if s != "de"
+                  for deutsch, satz in seitensprache.tafel(s)["saetze"].items()
+                  for text in (deutsch, satz)
+                  for luecke in re.findall(r"\{[^{}]*\}", text) if not feld.fullmatch(luecke)]
+        self.assertEqual(falsch, [])
 
 
 if __name__ == "__main__":

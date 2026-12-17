@@ -34,6 +34,8 @@ freigeben, auch mitten in der Arbeit an den Sprachen (Benutzer, 2026-12-12).
 
 from __future__ import annotations
 
+from contextvars import ContextVar
+
 from opencivil.core.sprache.lexikon import Begriff, Begriffe
 from opencivil.core.sprache.text import (
     PRUEFSPRACHE, SPRACHEN, Gemischt, Satz, T, auf, aufgezaehlt, eingesetzt, gueltig, ist_zeichen,
@@ -42,7 +44,10 @@ from opencivil.core.sprache.text import (
 #: Die Sprachen, die fertig sind; bei Fassung 1.2 alle vier.
 FERTIG = ("de",)
 
-_vorgabe = "de"
+#: Je Faden und je Aufgabe eigen: setzte ein Faden des Servers sie, sähe ein
+#: anderer, der gleichzeitig rechnet, nicht seine Sprache (bis 2026-12-17 eine
+#: Variable des Moduls).
+_vorgabe: ContextVar[str] = ContextVar("sprache_vorgabe", default="de")
 
 
 def vorgabe() -> str:
@@ -51,13 +56,12 @@ def vorgabe() -> str:
     Deutsch, in der App «Python» die der Seite -- ihr Faden setzt sie mit
     jeder Anfrage (:func:`opencivil.konsole.dienst.bearbeite_json`).
     """
-    return _vorgabe
+    return _vorgabe.get()
 
 
 def vorgabe_setzen(sprache: str) -> None:
-    """Setzt die Sprache einer Ausgabe, die keine nennt (:func:`vorgabe`)."""
-    global _vorgabe
-    _vorgabe = gueltig(sprache)
+    """Setzt die Sprache einer Ausgabe, die keine nennt (:func:`vorgabe`), im laufenden Faden."""
+    _vorgabe.set(gueltig(sprache))
 
 
 __all__ = ["Begriff", "Begriffe", "FERTIG", "Gemischt", "PRUEFSPRACHE", "SPRACHEN", "Satz", "T",

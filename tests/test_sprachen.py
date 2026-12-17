@@ -354,30 +354,89 @@ class TestEintragen(unittest.TestCase):
         self.assertTrue(weggelassen[0].startswith("fr: "))
 
 
+class TestEintragEntfernen(unittest.TestCase):
+
+    TEIL = ('SAETZE = {\n'
+            '    "und": "and",\n'
+            '    (\n'
+            '        "Ein langer Satz, "\n'
+            '        "über zwei Zeilen."):\n'
+            '        (\n'
+            '            "A long sentence, "\n'
+            '            "over two lines."),\n'
+            '    "oder": "or",\n'
+            '}\n')
+
+    def test_auch_ueber_mehrere_zeilen(self):
+        with tempfile.TemporaryDirectory() as ordner:
+            (Path(ordner) / "en" / "saetze").mkdir(parents=True)
+            teil = Path(ordner) / "en" / "saetze" / "projekt.py"
+            teil.write_text(self.TEIL, encoding="utf-8")
+            with mock.patch.object(quellen, "TAFELN", Path(ordner)):
+                self.assertEqual(quellen.teil_mit("en", "oder"), teil)
+                quellen.eintrag_entfernen("en", "Ein langer Satz, über zwei Zeilen.")
+                quellen.eintrag_entfernen("en", "oder")
+                with self.assertRaises(LookupError):
+                    quellen.eintrag_entfernen("en", "oder")
+            self.assertEqual(teil.read_text(encoding="utf-8"),
+                             'SAETZE = {\n    "und": "and",\n}\n')
+
+
 class TestNachziehen(unittest.TestCase):
     """Ändert sich ein deutscher Satz, schlägt das Werkzeug den neuen vor und zieht nach."""
 
+    ALT, NEU = "Fassung {nummer}", "Die Fassung {nummer}"
+
+    def setUp(self):
+        self.werkzeug = skript("sprache_nachziehen")
+        self.ordner = Path(self.enterContext(tempfile.TemporaryDirectory()))
+        for sprache in self.werkzeug.UEBERSETZT:
+            shutil.copytree(quellen.TAFELN / sprache, self.ordner / sprache,
+                            ignore=shutil.ignore_patterns("__pycache__"))
+        self.enterContext(mock.patch.object(self.werkzeug.sprachquellen, "TAFELN", self.ordner))
+
+    def _orte(self, **dazu):
+        """Die Orte des Werkzeugs ohne den alten Satz, dazu ``dazu`` (Satz: Datei)."""
+        orte = {v: o for v, o in quellen.orte().items() if v != self.ALT}
+        orte.update({v: (quellen.Ort(datei, 1),) for v, datei in dazu.items()})
+        self.enterContext(mock.patch.object(self.werkzeug.sprachquellen, "orte",
+                                            return_value=orte))
+
+    def _lesen(self, *pfad):
+        return self.ordner.joinpath(*pfad).read_text(encoding="utf-8")
+
     def test_vorschlag_und_nachziehen(self):
-        werkzeug = skript("sprache_nachziehen")
-        q = werkzeug.sprachquellen
-        neu = frozenset(quellen.vorlagen() - {"Fassung {nummer}"} | {"Die Fassung {nummer}"})
-        with tempfile.TemporaryDirectory() as ordner, \
-                mock.patch.object(q, "vorlagen", return_value=neu), \
-                mock.patch.object(q, "TAFELN", Path(ordner)):
-            for sprache in werkzeug.UEBERSETZT:
-                shutil.copytree(quellen.TAFELN / sprache, Path(ordner) / sprache,
-                                ignore=shutil.ignore_patterns("__pycache__"))
-            self.assertEqual(werkzeug.vorschlaege(),
-                             {s: {"Fassung {nummer}": "Die Fassung {nummer}"}
-                              for s in werkzeug.UEBERSETZT})
-            self.assertEqual(werkzeug.nachziehen("Fassung {nummer}", "Die Fassung {nummer}"),
-                             ["en: gezogen, zu prüfen.", "fr: gezogen, zu prüfen.",
-                              "it: gezogen, zu prüfen."])
-            fr = (Path(ordner) / "fr" / "saetze" / "seite_fassung.py").read_text(encoding="utf-8")
-            paket = (Path(ordner) / "fr" / "__init__.py").read_text(encoding="utf-8")
-        self.assertIn('    "Die Fassung {nummer}": "Version {nummer}",', fr)
+        self._orte(**{self.NEU: "web/js/fassung.js"})
+        self.assertEqual(self.werkzeug.vorschlaege(),
+                         {s: {self.ALT: self.NEU} for s in self.werkzeug.UEBERSETZT})
+        self.assertEqual(self.werkzeug.nachziehen(self.ALT, self.NEU),
+                         ["en: gezogen, zu prüfen.", "fr: gezogen, zu prüfen.",
+                          "it: gezogen, zu prüfen."])
+        self.assertIn('    "Die Fassung {nummer}": "Version {nummer}",',
+                      self._lesen("fr", "saetze", "seite_fassung.py"))
         self.assertIn('ZU_PRUEFEN: FrozenSet[str] = frozenset({\n    "Die Fassung {nummer}",\n})',
-                      paket)
+                      self._lesen("fr", "__init__.py"))
+
+    def test_steht_der_alte_noch_im_code_bekommt_der_neue_eine_kopie(self):
+        """Sonst käme der alte Satz dort, wo er noch steht, still deutsch an."""
+        self._orte(**{self.ALT: "web/js/fassung.js", self.NEU: "web/js/fassung.js"})
+        self.assertEqual(self.werkzeug.nachziehen(self.ALT, self.NEU, ("fr",)),
+                         ["fr: kopiert, «Fassung {nummer}» steht noch im Code; zu prüfen."])
+        teil = self._lesen("fr", "saetze", "seite_fassung.py")
+        self.assertIn('    "Fassung {nummer}": "Version {nummer}",', teil)
+        self.assertIn('    "Die Fassung {nummer}": "Version {nummer}",', teil)
+
+    def test_in_ein_anderes_gebiet_zieht_der_satz_um(self):
+        self._orte(**{self.NEU: "opencivil/fassung.py"})
+        self.werkzeug.nachziehen(self.ALT, self.NEU, ("fr",))
+        self.assertNotIn('"Fassung {nummer}":', self._lesen("fr", "saetze", "seite_fassung.py"))
+        self.assertIn('    "Die Fassung {nummer}": "Version {nummer}",',
+                      self._lesen("fr", "saetze", "allgemein.py"))
+
+    def test_kein_neuer_satz_des_werkzeugs(self):
+        self._orte()
+        self.assertEqual(self.werkzeug.nachziehen(self.ALT, "Gibt es nicht"),
+                         ["«Gibt es nicht» ist keine Vorlage des Werkzeugs – nichts gezogen."])
 
 
 class TestKeinLokalesT(unittest.TestCase):

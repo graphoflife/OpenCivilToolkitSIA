@@ -1,5 +1,5 @@
 ---
-erzeugt: 0bb9da114e80
+erzeugt: e6edf3d70540
 art: modul
 tags: [modul]
 ---
@@ -141,7 +141,9 @@ def _fehlertext(fehler: BaseException, name: str) -> str
 
 Die Fehlermeldung, wie Python sie schreibt – ohne die Rahmen der Konsole
 selbst: wer sein Skript liest, sucht seine Zeile, nicht unsere. Fehlt ein
-Modul, steht dazu, was beiliegt.
+Modul, steht dazu, was beiliegt. Was das Werkzeug selbst wirft, steht in
+der Sprache der Seite ([[opencivil.core.sprache#vorgabe|opencivil.core.sprache.vorgabe]]) – der
+Rest, wie Python ihn schreibt.
 
 
 ## Konstanten
@@ -153,6 +155,7 @@ Modul, steht dazu, was beiliegt.
 
 ## Braucht
 
+- [[opencivil.core.sprache]]
 - [[opencivil.konsole.pakete]]
 - [[opencivil.konsole.zeichnen]]
 

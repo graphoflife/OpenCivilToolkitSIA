@@ -752,6 +752,38 @@ def schluessel_ersetzen(sprache: str, alt: str, neu: str) -> None:
     raise LookupError(f"«{alt}» hat in «{sprache}» keine Übersetzung.")
 
 
+def teil_mit(sprache: str, deutsch: str) -> Optional[Path]:
+    """Der Teil der Tafel von ``sprache``, in dem ``deutsch`` übersetzt ist -- ``None``, wo nirgends."""
+    for pfad in teildateien(sprache):
+        saetze = _dict_von(ast.parse(pfad.read_text(encoding="utf-8")), "SAETZE")
+        if any(isinstance(k, ast.Constant) and k.value == deutsch for k in saetze.keys):
+            return pfad
+    return None
+
+
+def eintrag_entfernen(sprache: str, deutsch: str) -> None:
+    """
+    Nimmt die Übersetzung von ``deutsch`` aus ihrem Teil, mit ihren Zeilen --
+    auch einem Satz, der in Klammern über mehrere Zeilen umbricht
+    (:func:`literal`).
+    """
+    pfad = teil_mit(sprache, deutsch)
+    if pfad is None:
+        raise LookupError(f"«{deutsch}» hat in «{sprache}» keine Übersetzung.")
+    text = pfad.read_text(encoding="utf-8")
+    saetze = _dict_von(ast.parse(text), "SAETZE")
+    k, v = next((k, v) for k, v in zip(saetze.keys, saetze.values)
+                if isinstance(k, ast.Constant) and k.value == deutsch)
+    anfang = _stelle(text, k.lineno, k.col_offset)
+    davor = text[:anfang].rstrip()
+    if davor.endswith("("):
+        anfang = len(davor) - 1
+    anfang = text.rfind("\n", 0, anfang) + 1
+    ende = _stelle(text, v.end_lineno, v.end_col_offset)
+    ende += re.match(r"\)?,?[ \t]*\n?", text[ende:]).end()
+    pfad.write_text(text[:anfang] + text[ende:], encoding="utf-8")
+
+
 def zu_pruefen_setzen(sprache: str, saetze: Set[str]) -> None:
     """Schreibt ``ZU_PRUEFEN`` in ``sprache`` neu: die deutschen Sätze, sortiert."""
     pfad = paketdatei(sprache)

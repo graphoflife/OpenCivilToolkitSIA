@@ -12,6 +12,7 @@ import subprocess
 import sys
 import unittest
 
+from opencivil.core.sprache import PRUEFSPRACHE, vorgabe_setzen
 from opencivil.konsole import pakete, zeichnen
 from opencivil.konsole.dienst import bearbeite_json
 from opencivil.konsole.sitzung import Sitzung
@@ -84,6 +85,21 @@ class TestSitzung(unittest.TestCase):
         fehler = texte(self.sitzung.ausfuehren("import gibtesnicht"), "fehler")[0]
         self.assertIn("ModuleNotFoundError", fehler)
         self.assertIn("gibtesnicht liegt hier nicht bei", fehler)
+
+    def test_was_das_werkzeug_sagt_in_der_sprache_der_seite(self):
+        """In der Prüfsprache steht Übersetztes in ‹…› -- Python selbst bleibt, wie es ist."""
+        self.addCleanup(vorgabe_setzen, "de")
+        vorgabe_setzen(PRUEFSPRACHE)
+        code = "import zeichnen as plt\nplt.plot([1], [2], linestyle='~')"
+        fehler = texte(self.sitzung.ausfuehren(code), "fehler")[0]
+        self.assertTrue(fehler.endswith("ValueError: ‹Die Linienart '›~‹' kenne ich nicht "
+                                        "(möglich: ›'-', '--', ':', '-.'‹).›\n"), fehler)
+        self.assertIn("input()‹ geht hier nicht",
+                      texte(self.sitzung.ausfuehren("input()"), "fehler")[0])
+        self.assertIn("gibtesnicht‹ liegt hier nicht bei",
+                      texte(self.sitzung.ausfuehren("import gibtesnicht"), "fehler")[0])
+        self.assertTrue(texte(self.sitzung.ausfuehren("1 / 0"), "fehler")[0]
+                        .endswith("ZeroDivisionError: division by zero\n"))
 
     def test_zuruecksetzen_leert(self):
         self.sitzung.ausfuehren("a = 1")

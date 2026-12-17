@@ -1,5 +1,5 @@
 ---
-erzeugt: 700725c9e84c
+erzeugt: 94b11883becc
 art: modul
 tags: [modul]
 ---
@@ -277,6 +277,10 @@ Eine Farbe für SVG: Name oder `#rrggbb` bleiben, `(r, g, b)` in Anteilen wird `
 - `STRICHE = {'-': '-', '--': '--', ':': ':', '-.': '-.', 'solid': '-', 'dashed': …` – Linienarten, wie matplotlib sie schreibt – auch ausgeschrieben.
 - `MARKEN = ('o', 's', '^', '.', 'x', '+', 'D')` – Marken: Kreis, Quadrat, Dreieck, Punkt, Kreuz, Plus, Raute.
 - `_ziel = None` – Wohin ein fertiges Bild geht – die Sitzung setzt es für die Dauer eines Laufs.
+
+## Braucht
+
+- [[opencivil.core.sprache]]
 
 ## Gebraucht von
 

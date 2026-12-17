@@ -31,6 +31,8 @@ from __future__ import annotations
 import math
 from typing import Any, Callable, Dict, Iterable, List, Optional, Sequence
 
+from opencivil.core.sprache import T, verbunden
+
 #: Die Farben der Formatkürzel von matplotlib, als Farben für SVG: ``"r--"``
 #: ist rot gestrichelt. Dieselben Töne wie dort.
 FARBKUERZEL = {"b": "blue", "g": "green", "r": "red", "c": "#00bfbf", "m": "#bf00bf",
@@ -118,9 +120,9 @@ def abholen() -> List[Dict[str, Any]]:
 
 
 def savefig(*_args: Any, **_kwargs: Any) -> None:
-    raise NotImplementedError(
-        "savefig gibt es hier nicht: das Bild steht in der Konsole, "
-        "mit der rechten Maustaste lässt es sich speichern.")
+    raise NotImplementedError(T(
+        "{befehl} gibt es hier nicht: das Bild steht in der Konsole, "
+        "mit der rechten Maustaste lässt es sich speichern.", befehl="savefig"))
 
 
 # ===========================================================================
@@ -228,7 +230,7 @@ def _paare(args: Sequence[Any], befehl: str) -> Iterable[tuple]:
     """Die Argumente von ``plot`` in Paare (x, y, Format) zerlegt."""
     rest = list(args)
     if not rest:
-        raise TypeError(f"{befehl}() braucht mindestens die y-Werte.")
+        raise TypeError(T("{befehl}() braucht mindestens die y-Werte.", befehl=befehl))
     while rest:
         erstes = rest.pop(0)
         if rest and not isinstance(rest[0], str):
@@ -254,7 +256,8 @@ def _format(fmt: str) -> tuple:
         elif zeichen in MARKEN and marke is None:
             marke = zeichen
         else:
-            raise ValueError(f"Das Formatzeichen '{zeichen}' in '{fmt}' kenne ich nicht.")
+            raise ValueError(T("Das Formatzeichen '{zeichen}' in '{fmt}' kenne ich nicht.",
+                               zeichen=zeichen, fmt=fmt))
     # Nur eine Marke, keine Linie: «o» zeichnet Punkte ohne Verbindung.
     if fmt and strich is None:
         strich = "" if marke else "-"
@@ -265,8 +268,8 @@ def _strich(wunsch: Optional[str], vorgabe: Optional[str]) -> str:
     if wunsch is None:
         return vorgabe or ""
     if wunsch not in STRICHE:
-        raise ValueError(f"Die Linienart '{wunsch}' kenne ich nicht "
-                         f"(möglich: '-', '--', ':', '-.').")
+        raise ValueError(T("Die Linienart '{wunsch}' kenne ich nicht (möglich: {moeglich}).",
+                           wunsch=wunsch, moeglich="'-', '--', ':', '-.'"))
     return STRICHE[wunsch]
 
 
@@ -276,14 +279,15 @@ def _marke(wunsch: Optional[str], vorgabe: Optional[str]) -> str:
     if wunsch in ("", "None", "none"):
         return ""
     if wunsch not in MARKEN:
-        raise ValueError(f"Die Marke '{wunsch}' kenne ich nicht "
-                         f"(möglich: {', '.join(MARKEN)}).")
+        raise ValueError(T("Die Marke '{wunsch}' kenne ich nicht (möglich: {moeglich}).",
+                           wunsch=wunsch, moeglich=verbunden(MARKEN, ", ")))
     return wunsch
 
 
 def _reihe(art: str, x: List[Any], y: List[Any], *, befehl: str, **eigenschaften: Any) -> None:
     if len(x) != len(y):
-        raise ValueError(f"{befehl}(): x hat {len(x)} Werte, y hat {len(y)}.")
+        raise ValueError(T("{befehl}(): x hat {nx} {nx:Wert|Werte}, y hat {ny}.",
+                           befehl=befehl, nx=len(x), ny=len(y)))
     if any(isinstance(v, str) for v in x):
         x = _als_kategorien(x, befehl)
     else:
@@ -300,7 +304,7 @@ def _als_kategorien(werte: List[Any], befehl: str) -> List[float]:
     stellen = []
     for v in werte:
         if not isinstance(v, str):
-            raise TypeError(f"{befehl}(): x mischt Namen und Zahlen.")
+            raise TypeError(T("{befehl}(): x mischt Namen und Zahlen.", befehl=befehl))
         if v not in _aktuell.kategorien:
             _aktuell.kategorien.append(v)
         stellen.append(float(_aktuell.kategorien.index(v)))
@@ -312,8 +316,8 @@ def _folge(werte: Any, befehl: str, name: str) -> List[Any]:
     if hasattr(werte, "tolist"):
         werte = werte.tolist()
     if isinstance(werte, (str, bytes)) or not hasattr(werte, "__iter__"):
-        raise TypeError(f"{befehl}(): {name} muss eine Folge von Werten sein, "
-                        f"nicht {type(werte).__name__}.")
+        raise TypeError(T("{befehl}(): {name} muss eine Folge von Werten sein, nicht {art}.",
+                          befehl=befehl, name=name, art=type(werte).__name__))
     return list(werte)
 
 
@@ -329,7 +333,8 @@ def _roh(v: Any, befehl: str, name: str) -> float:
     try:
         return float(v)
     except (TypeError, ValueError):
-        raise TypeError(f"{befehl}(): {name} muss eine Zahl sein, nicht {v!r}.") from None
+        raise TypeError(T("{befehl}(): {name} muss eine Zahl sein, nicht {wert}.",
+                          befehl=befehl, name=name, wert=repr(v))) from None
 
 
 def _angegeben(*werte: Any) -> Any:
@@ -348,11 +353,14 @@ def _eigenschaft(v: Any, befehl: str, name: str, *, ab: Optional[float] = None,
         return None
     zahl = _zahl(v, befehl, name)
     if ab is not None and zahl < ab:
-        raise ValueError(f"{befehl}(): {name} darf nicht unter {ab:g} liegen, nicht {zahl:g}.")
+        raise ValueError(T("{befehl}(): {name} darf nicht unter {grenze:g} liegen, nicht {zahl:g}.",
+                           befehl=befehl, name=name, grenze=ab, zahl=zahl))
     if ueber is not None and zahl <= ueber:
-        raise ValueError(f"{befehl}(): {name} muss grösser als {ueber:g} sein, nicht {zahl:g}.")
+        raise ValueError(T("{befehl}(): {name} muss grösser als {grenze:g} sein, nicht {zahl:g}.",
+                           befehl=befehl, name=name, grenze=ueber, zahl=zahl))
     if bis is not None and zahl > bis:
-        raise ValueError(f"{befehl}(): {name} darf höchstens {bis:g} sein, nicht {zahl:g}.")
+        raise ValueError(T("{befehl}(): {name} darf höchstens {grenze:g} sein, nicht {zahl:g}.",
+                           befehl=befehl, name=name, grenze=bis, zahl=zahl))
     return zahl
 
 
@@ -376,9 +384,11 @@ def _farbe(wert: Any) -> Optional[str]:
     try:
         anteile = [float(a) for a in wert]
     except (TypeError, ValueError):
-        raise TypeError(f"Eine Farbe ist ein Name, «#rrggbb» oder (r, g, b), nicht {wert!r}.") from None
+        raise TypeError(T("Eine Farbe ist ein Name, «#rrggbb» oder (r, g, b), nicht {wert}.",
+                          wert=repr(wert))) from None
     if len(anteile) not in (3, 4) or not all(0.0 <= a <= 1.0 for a in anteile):
-        raise ValueError(f"Eine Farbe als Tupel hat drei oder vier Anteile zwischen 0 und 1: {wert!r}.")
+        raise ValueError(T("Eine Farbe als Tupel hat drei oder vier Anteile zwischen 0 und 1: "
+                           "{wert}.", wert=repr(wert)))
     r, g, b = (round(a * 255) for a in anteile[:3])
     return f"rgb({r}, {g}, {b})"
 
@@ -389,5 +399,5 @@ def _bereich(grenzen: Sequence[Any], unten: Any, oben: Any, befehl: str) -> List
     if len(grenzen) == 2:
         unten, oben = grenzen
     elif grenzen:
-        raise TypeError(f"{befehl}() braucht zwei Grenzen.")
-    return [None if g is None else _zahl(g, befehl, "Grenze") for g in (unten, oben)]
+        raise TypeError(T("{befehl}() braucht zwei Grenzen.", befehl=befehl))
+    return [None if g is None else _zahl(g, befehl, T("Grenze")) for g in (unten, oben)]

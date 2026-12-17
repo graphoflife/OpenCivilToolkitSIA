@@ -138,10 +138,10 @@ Stueck = Tuple[str, Optional[str], Optional[str], str]
 
 # Jede Vorlage ist ein fester Text im Code oder in einer Übersetzung: es gibt
 # so viele, wie dort stehen, rund 5000 je Sprache.
-_VORLAGEN = 1 << 15
+_GEMERKT = 1 << 15
 
 
-@lru_cache(maxsize=_VORLAGEN)
+@lru_cache(maxsize=_GEMERKT)
 def _zerlegt(vorlage: str) -> Tuple[Stueck, ...]:
     """Die Stücke einer Vorlage, einmal je Vorlage."""
     return tuple((text, feld, umwandlung, angabe or "")
@@ -152,7 +152,7 @@ def _zerlegt(vorlage: str) -> Tuple[Stueck, ...]:
 _NAME = re.compile(r"[^.\[]*")
 
 
-@lru_cache(maxsize=_VORLAGEN)
+@lru_cache(maxsize=_GEMERKT)
 def _felder(vorlage: str) -> Tuple[str, ...]:
     """
     Die Felder einer Vorlage, je einmal -- auch die in einer Angabe
@@ -170,7 +170,7 @@ def _felder(vorlage: str) -> Tuple[str, ...]:
     return tuple(felder)
 
 
-@lru_cache(maxsize=_VORLAGEN)
+@lru_cache(maxsize=_GEMERKT)
 def _schlicht(vorlage: str) -> bool:
     """
     Ob ``str.format_map`` die Vorlage allein setzt: jedes Feld ein Name, jede
@@ -510,7 +510,7 @@ TRENNER = frozenset({" ", ", ", "\n", "\n\n", " – ", " · ", " + "})
 
 #: Was nicht in jeder Sprache gleich steht -- im Französischen mit Leerzeichen
 #: davor --, als Vorlage für zwei Teile.
-_VORLAGEN = {"; ": lambda a, b: T("{a}; {b}", a=a, b=b),
+_TRENNVORLAGEN = {"; ": lambda a, b: T("{a}; {b}", a=a, b=b),
              ": ": lambda a, b: T("{a}: {b}", a=a, b=b)}
 
 
@@ -522,12 +522,12 @@ def verbunden(teile: Sequence[str], trenner: str = " ") -> str:
     gehen über eine Vorlage, Teil um Teil.
     """
     teile = tuple(teile)
-    if trenner in _VORLAGEN:
+    if trenner in _TRENNVORLAGEN:
         if not teile:
             return ""
         satz = teile[0]
         for teil in teile[1:]:
-            satz = _VORLAGEN[trenner](satz, teil)
+            satz = _TRENNVORLAGEN[trenner](satz, teil)
         return satz
     if trenner not in TRENNER:
         raise ValueError(T("«{trenner}» steht nicht in jeder Sprache gleich – dafür eine "

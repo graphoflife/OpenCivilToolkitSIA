@@ -7,6 +7,26 @@ Wer das Werkzeug bloss benutzen will, liest [README.md](../../README.md).
 
 ---
 
+## 2026-12-17 · Sprachen: die offenen Funde der Durchsicht
+
+Die Seite klebte an zehn Stellen «Name: Wert» selbst zusammen; im
+Französischen fehlte so das schmale Leerzeichen vor dem Doppelpunkt. Sie
+laufen jetzt über Vorlagen, und die Seite zählt nur noch auf eine Art auf
+(`aufzaehlen`, wie `aufgezaehlt` im Kern). Ein Test verlangt, dass die
+Übersetzung eines Satzes der Seite nur einsetzt, was `t()` kann – eine
+Formatangabe wie `{x:.2f}` liesse die Seite als Text stehen, und die
+Prüfung des Kerns vergleicht nur die Namen.
+
+`sprache_nachziehen` nahm einem Satz die Übersetzung, auch wenn er noch an
+einer zweiten Stelle im Code stand: dort wäre er still deutsch geworden.
+Jetzt bekommt der neue eine Kopie. Die Sprache, in der `ergebnis.bericht()`
+ohne Angabe schreibt, ist ein `ContextVar`: heute setzt sie nur der Faden
+der App «Python», ein Faden des Servers sähe sonst die Sprache eines
+anderen. Die Meldungen der App «Python» kommen in der Sprache der Seite;
+was Python selbst meldet, bleibt englisch, wie in jeder Python-Konsole.
+
+---
+
 ## 2026-12-17 · Querschnittsanalyse: Lastfälle ohne Felder
 
 Der Benutzer fand einen Lastfall der Tragsicherheit, in den sich keine Kraft

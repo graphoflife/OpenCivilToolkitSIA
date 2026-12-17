@@ -1,5 +1,5 @@
 ---
-erzeugt: 8edce7dc28ac
+erzeugt: a59805bf3a01
 art: modul
 tags: [modul]
 ---
@@ -114,7 +114,7 @@ oder eine Wahl nach seinem Geschlecht (`m=Neuer|f=Neue`).
 ### _zerlegt
 
 ```python
-@lru_cache(maxsize=_VORLAGEN)
+@lru_cache(maxsize=_GEMERKT)
 def _zerlegt(vorlage: str) -> Tuple[Stueck, ...]
 ```
 
@@ -123,7 +123,7 @@ Die Stücke einer Vorlage, einmal je Vorlage.
 ### _felder
 
 ```python
-@lru_cache(maxsize=_VORLAGEN)
+@lru_cache(maxsize=_GEMERKT)
 def _felder(vorlage: str) -> Tuple[str, ...]
 ```
 
@@ -134,7 +134,7 @@ ein Satz bekommt seine Werte beim Namen.
 ### _schlicht
 
 ```python
-@lru_cache(maxsize=_VORLAGEN)
+@lru_cache(maxsize=_GEMERKT)
 def _schlicht(vorlage: str) -> bool
 ```
 
@@ -497,12 +497,12 @@ Text ganz – so kommt er am Ausgang übersetzt an –, sonst ihr Text.
 - `_GELESEN = _Gelesen()`
 - `_FORMATANGABE = re.compile('(?:.?[<>=^])?[-+ ]?z?#?0?\\d*[_,]?(?:\\.\\d+[_,]?)?[bcdeE…` – Was hinter dem Doppelpunkt eines f-Strings stehen kann, jedes Stück nach Wahl: die Ausrichtung mit ihrem Füllzeichen, das Vorzeichen, z, #, 0, die Breite, ihre Gruppierung, die Stellen mit ihrer und die Art.
 - `Stueck = Tuple[str, Optional[str], Optional[str], str]` – Ein Stück einer Vorlage: der Text davor, das Feld, seine Umwandlung (`!r`) und seine Angabe (`.2f`); im letzten Stück kein Feld.
-- `_VORLAGEN = 1 << 15`
+- `_GEMERKT = 1 << 15`
 - `_NAME = re.compile('[^.\\[]*')` – Der Name, mit dem ein Feld beginnt: `p` in `{p.name}`, `h` in `{h[1]}`.
 - `ZUSAMMENHANG = '|'` – Was im Schlüssel einer Übersetzung die Vorlage von ihrem Zusammenhang trennt.
 - `_ZUSAMMENHANG_NAME = re.compile('[a-z_]+')`
 - `TRENNER = frozenset({' ', ', ', '\n', '\n\n', ' – ', ' · ', ' + '})` – Was zwischen Teilen in jeder Sprache gleich steht.
-- `_VORLAGEN = {'; ': lambda a, b: T('{a}; {b}', a=a, b=b), ': ': lambda a, b: T('{a…` – Was nicht in jeder Sprache gleich steht – im Französischen mit Leerzeichen davor –, als Vorlage für zwei Teile.
+- `_TRENNVORLAGEN = {'; ': lambda a, b: T('{a}; {b}', a=a, b=b), ': ': lambda a, b: T('{a…` – Was nicht in jeder Sprache gleich steht – im Französischen mit Leerzeichen davor –, als Vorlage für zwei Teile.
 - `_MARKE = re.compile('\ue000(\\d+)\ue001')` – Wo in einem gemischten Satz ([[opencivil.core.sprache.text#Gemischt|Gemischt]]) ein Teil steht: Zeichen aus dem privaten Bereich, die in keinem Text und keiner Übersetzung stehen.
 - `_WOERTER = {'und': T('und'), 'oder': T('oder')}` – Die Wörter zwischen den letzten zwei Teilen einer Aufzählung.
 - `_SCHLICHT = frozenset({str, int, float, bool, type(None)})` – Was nie ein Satz ist und keinen enthält: am Ausgang geht es durch, wie es ist.

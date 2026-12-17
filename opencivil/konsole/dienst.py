@@ -31,7 +31,7 @@ import json
 import traceback
 from typing import Any, Dict
 
-from opencivil.core.sprache import vorgabe_setzen
+from opencivil.core.sprache import T, auf, vorgabe_setzen
 from opencivil.konsole import pakete
 from opencivil.konsole.sitzung import Sitzung
 from opencivil.web.umschlag import fehlerdaten, umschlag
@@ -58,7 +58,8 @@ async def bearbeite_json(name: str, rumpf: str, sprache: str = "de") -> str:
             SITZUNG.zuruecksetzen()
             antwort = {}
         else:
-            return umschlag(404, fehlerdaten(f"Die Konsole kennt die Anfrage '{name}' nicht."))
+            return umschlag(404, fehlerdaten(auf(
+                T("Die Konsole kennt die Anfrage '{name}' nicht.", name=name), sprache)))
         antwort["variablen"] = SITZUNG.variablen()
         return umschlag(200, antwort)
     except Exception as fehler:  # noqa: BLE001 -- jede Panne wird eine Antwort

@@ -1,5 +1,5 @@
 ---
-erzeugt: 98e1c551a0a7
+erzeugt: 17639e9bcdb5
 art: modul
 tags: [modul]
 ---
@@ -71,12 +71,13 @@ jeder Anfrage ([[opencivil.konsole.dienst#bearbeite_json|opencivil.konsole.diens
 def vorgabe_setzen(sprache: str) -> None
 ```
 
-Setzt die Sprache einer Ausgabe, die keine nennt ([[opencivil.core.sprache#vorgabe|vorgabe]]).
+Setzt die Sprache einer Ausgabe, die keine nennt ([[opencivil.core.sprache#vorgabe|vorgabe]]), im laufenden Faden.
 
 
 ## Konstanten
 
 - `FERTIG = ('de',)` – Die Sprachen, die fertig sind; bei Fassung 1.2 alle vier.
+- `_vorgabe = ContextVar('sprache_vorgabe', default='de')` – Je Faden und je Aufgabe eigen: setzte ein Faden des Servers sie, sähe ein anderer, der gleichzeitig rechnet, nicht seine Sprache (bis 2026-12-17 eine Variable des Moduls).
 
 ## Braucht
 
@@ -152,6 +153,9 @@ Setzt die Sprache einer Ausgabe, die keine nennt ([[opencivil.core.sprache#vorga
 - [[opencivil.geotechnik.wasser]]
 - [[opencivil.haftung]]
 - [[opencivil.konsole.dienst]]
+- [[opencivil.konsole.pakete]]
+- [[opencivil.konsole.sitzung]]
+- [[opencivil.konsole.zeichnen]]
 - [[opencivil.material.arten]]
 - [[opencivil.material.basis]]
 - [[opencivil.material.baustahl]]

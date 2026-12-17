@@ -221,23 +221,29 @@ Entschieden (Benutzer, 2026-12-12):
             sind jetzt übersetzt, «ZEUS Croix 470 × 470 mm» – prüfen, ob der
             Hersteller sie in Französisch und Italienisch so nennt; sonst
             als Eigennamen deutsch lassen
-      - [ ] Doppelte Regeln in Kern und Seite: die Aufzählung dreimal
-            (`_aufzaehlen`, `aufzaehlen` in `sprache.js`, `undListe` in
-            `dom.js`); `erdbeben.js:234` macht den Satzanfang selbst
-            (`m.grund[0].toUpperCase()`); rund 42-mal `${a}: ${b}` in der
-            Seite, ohne das schmale Leerzeichen des Französischen
-      - [ ] Ohne Test: dass eine Übersetzung eines Satzes der Seite nur
-            `{name}` und `{n:a|b}` braucht; dass «Feld|maske» in der Seite
-            auf «Feld» zurückfällt, wenn nur dieses übersetzt ist
-      - [ ] `sprache_nachziehen` prüft nicht, ob der alte Satz noch anderswo
-            steht – dort fiele die Übersetzung still weg –, und lässt den
-            Eintrag im Gebiet von vorher
-      - [ ] `text.py`: `_VORLAGEN` ist zweimal vergeben (Zeile 141 eine
-            Zahl, 513 ein dict); die Sprache als globale Vorgabe
-            (`vorgabe_setzen`) ist nur in Pyodide sicher, nicht im Server mit
-            mehreren Fäden
-      - [ ] Die Fehler der App «Python» (`konsole/`) kommen als Text von
-            Python, ein `ProjektFehler` darin deutsch
+      - [x] Doppelte Regeln in Kern und Seite (2026-12-17): `undListe` in
+            `dom.js` ist weg, die Seite zählt nur mit `aufzaehlen` auf –
+            gleich wie `aufgezaehlt` im Kern, gemeinsame Fälle in
+            `test_seitensprache`; den Satz am Geschoss im Erdbeben schickt
+            der Kern ganz; die zehn `${a}: ${b}` der Oberfläche laufen über
+            `t('{wo}: {grund}')` und eigene Vorlagen (der Rest war schon
+            umgestellt oder ist eine Meldung für Entwickler)
+      - [x] Getestet (2026-12-17): eine Übersetzung der Seite braucht nur
+            `{name}` und `{n:a|b}` (`test_nur_was_die_seite_einsetzen_kann`);
+            der Rückfall von «Feld|knopf» auf «Feld» lief schon in
+            `TestWieImKern`
+      - [x] `sprache_nachziehen` (2026-12-17): steht der alte Satz noch im
+            Code, bekommt der neue eine Kopie der Übersetzung, statt sie ihm
+            zu nehmen; gehört der neue in ein anderes Gebiet, zieht der
+            Eintrag in dessen Teil (`sprachquellen.eintrag_entfernen`)
+      - [x] `text.py` (2026-12-17): `_GEMERKT` (die Grösse der Zwischenspeicher)
+            und `_TRENNVORLAGEN` statt zweimal `_VORLAGEN`; die Vorgabe der
+            Sprache ist ein `ContextVar`, je Faden und Aufgabe eigen
+      - [x] Die App «Python» (2026-12-17): die Meldungen der Konsole und des
+            Zeichenmoduls sind Vorlagen, und was das Werkzeug wirft – auch ein
+            `ProjektFehler` aus einem Skript –, steht in der letzten Zeile
+            der Fehlermeldung in der Sprache der Seite; was Python selbst
+            sagt («division by zero»), bleibt
       - [ ] Fürs Gegenlesen: «Leiste», «Anker» und «Bügelschenkel» stehen
             in den Tafeln gross, als Beschriftung – mitten im Satz der Gründe
             beim Durchstanzen dann auch («aucun élément «Rail»»)
