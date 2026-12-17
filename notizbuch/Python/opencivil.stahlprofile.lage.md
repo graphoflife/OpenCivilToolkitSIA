@@ -1,5 +1,5 @@
 ---
-erzeugt: 9f06e3864243
+erzeugt: 49b70f6ab7bf
 art: modul
 tags: [modul]
 ---
@@ -175,7 +175,7 @@ einziges steht unten.
 
 ## Konstanten
 
-- `IM_BERICHT = 'Ein Stahlprofil zählt mit seinem Umriss: die Ausrundungen als Vielec…` – Was der Bericht zu einem Profil sagt, unter dem Satz zu den Polygonen ([[opencivil.querschnitt.analyse#Querschnittsanalyse.aufbau_protokollieren|aufbau_protokollieren]]). Ein halbes Prozent gegen die Formeln der Formen: so weit liegt das UNP mit I_z daneben (0.44 %), die anderen Reihen trifft der Umriss auf 0.33 % ([[opencivil.stahlprofile.formen#Konstanten|BOGENECKEN]]). Gegen die Werte der Tabelle des Benutzers ist es beim UNP bis 0.9 %: dort sind sie von Hand eingetippt, mit drei Stellen (tests/test_stahlprofile.py).
+- `IM_BERICHT = T('Ein Stahlprofil zählt mit seinem Umriss: die Ausrundungen als Viel…` – Was der Bericht zu einem Profil sagt, unter dem Satz zu den Polygonen ([[opencivil.querschnitt.analyse#Querschnittsanalyse.aufbau_protokollieren|aufbau_protokollieren]]). Ein halbes Prozent gegen die Formeln der Formen: so weit liegt das UNP mit I_z daneben (0.44 %), die anderen Reihen trifft der Umriss auf 0.33 % ([[opencivil.stahlprofile.formen#Konstanten|BOGENECKEN]]). Gegen die Werte der Tabelle des Benutzers ist es beim UNP bis 0.9 %: dort sind sie von Hand eingetippt, mit drei Stellen (tests/test_stahlprofile.py).
 - `VORLAGE = 'stahlprofil'` – Unter diesem Schluessel steht das Profil bei den Vorlagen des Zeichenfensters: es setzt ein Profil ein, keine Flaeche (Plan vom 2026-11-25, Schritt 11).
 - `DREHUNGEN = (0, 90, 180, 270)` – Um so viele Grad gegen den Uhrzeigersinn laesst sich ein Profil drehen.
 - `_DREHUNG = {0: (1, 0), 90: (0, 1), 180: (-1, 0), 270: (0, -1)}` – cos und sin je Drehung – genau, ohne Rundungsrest der Winkelfunktionen.
@@ -185,6 +185,7 @@ einziges steht unten.
 
 ## Braucht
 
+- [[opencivil.core.sprache]]
 - [[opencivil.querschnitt.vorlagen]]
 - [[opencivil.stahlprofile.tabelle]]
 

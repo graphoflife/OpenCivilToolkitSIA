@@ -1,5 +1,5 @@
 ---
-erzeugt: 6bab941fa7cb
+erzeugt: bf815a0aec45
 art: modul
 tags: [modul]
 ---
@@ -85,6 +85,14 @@ Profils, die bei einer doppelsymmetrischen Stuetze der Schwerpunkt ist.
 
 ## Inhalt
 
+### leeres_rohr
+
+```python
+def leeres_rohr(name: str) -> str
+```
+
+Warum ein Rohr nicht als gefuellt rechnet: in seiner Mitte liegt kein Beton.
+
 ### Art
 
 ```python
@@ -93,9 +101,9 @@ class Art(Enum)
 
 Wie Profil und Beton nach Tabelle 7 zusammen liegen – siehe Dateikopf.
 
-- `EINBETONIERT = 'ganz einbetoniert'`
-- `KAMMERBETONIERT = 'kammerbetoniert'`
-- `ROHR = 'mit Beton gefüllt'`
+- `EINBETONIERT = T('ganz einbetoniert')`
+- `KAMMERBETONIERT = T('kammerbetoniert')`
+- `ROHR = T('mit Beton gefüllt')`
 
 ### _art_bei
 
@@ -518,7 +526,6 @@ Die Momente eines Falls je Achse in N mm – aus `Biegung.wirkt` in Nm.
 - `SYMMETRIE_I_YZ = 0.01`
 - `AUSSEN_AB = 1.0` – Ab wie viel mm² Beton oder Betonstahl ausserhalb des Profils liegen.
 - `NICHT_IN_TABELLE = T('Tabelle 7 kennt diesen Querschnitt nicht. Als Verbundstütze rechne…` – Warum ein Querschnitt nicht als Verbundstuetze rechnet.
-- `LEERES_ROHR = 'Das Rohr «{name}» ist innen leer. Als Verbundstütze rechnet ein gefü…` – Warum ein Rohr nicht als gefuellt rechnet: in seiner Mitte liegt kein Beton.
 
 ## Braucht
 

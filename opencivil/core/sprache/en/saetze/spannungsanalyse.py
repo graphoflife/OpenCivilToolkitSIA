@@ -61,8 +61,6 @@ SAETZE: Dict[str, str] = {
     "{name} bei {wert} ‰": "{name} at {wert} ‰",
     "Abstand des gedrückten Rands vom Schwerpunkt, negativ":
         "Distance of the compressed [Rand:sg] from the [Schwerpunkt:sg], negative",
-    "Abstand des gezogenen Rands vom Schwerpunkt":
-        "Distance of the tensioned [Rand:sg] from the [Schwerpunkt:sg]",
     "Abstand des oberen Rands vom Schwerpunkt":
         "Distance of the top [Rand:sg] from the [Schwerpunkt:sg]",
     (
@@ -324,7 +322,6 @@ SAETZE: Dict[str, str] = {
             "modulus merely because of its shape."),
     "Werkstoffgesetz {name}": "[Werkstoffgesetz:Sg] {name}",
     "Widerstandsmoment zum gezogenen Rand": "[Widerstandsmoment:Sg] for the tensioned [Rand:sg]",
-    "Wirksamer Elastizitätsmodul": "Effective [Elastizitätsmodul:sg]",
     (
         "Zu dieser Kombination gibt es keine Gleichgewichtslage: der Querschnitt nimmt sie nicht "
         "auf."):

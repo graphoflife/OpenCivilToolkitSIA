@@ -1,5 +1,5 @@
 ---
-erzeugt: 951fb9a35528
+erzeugt: e63ba467aaee
 art: modul
 tags: [modul]
 ---
@@ -74,7 +74,7 @@ Die Stäbe des Fachwerks, sein V und die Kräfte der Lager.
 
 ## Konstanten
 
-- `ANNAHME = 'Ein Fachwerkmodell der Scheibe: Druckstreben und Zugglieder tragen d…` – Was das Fachwerkmodell annimmt.
+- `ANNAHME = T('Ein Fachwerkmodell der Scheibe: Druckstreben und Zugglieder tragen…` – Was das Fachwerkmodell annimmt.
 
 ## Braucht
 
@@ -82,6 +82,7 @@ Die Stäbe des Fachwerks, sein V und die Kräfte der Lager.
 - [[opencivil.core.latex]]
 - [[opencivil.core.protokoll]]
 - [[opencivil.core.sprache]]
+- [[opencivil.core.sprache.normstelle]]
 - [[opencivil.decke.geometrie]]
 - [[opencivil.decke.herleitung]]
 - [[opencivil.fachwerkmodell.form]]

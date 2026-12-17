@@ -1,5 +1,5 @@
 ---
-erzeugt: 53a95b2be3b0
+erzeugt: a7b95e822b86
 art: modul
 tags: [modul]
 ---
@@ -92,9 +92,9 @@ class Holzart(Enum)
 
 Woraus eine Sorte ist – das sagt den Beiwert und die Dichte.
 
-- `NADELHOLZ = 'Vollholz aus Nadelholz'`
-- `LAUBHOLZ = 'Vollholz aus Laubholz'`
-- `BRETTSCHICHTHOLZ = 'Brettschichtholz aus Nadelholz'`
+- `NADELHOLZ = T('Vollholz aus Nadelholz')`
+- `LAUBHOLZ = T('Vollholz aus Laubholz')`
+- `BRETTSCHICHTHOLZ = T('Brettschichtholz aus Nadelholz')`
 
 #### Holzart.gamma_M_eta_M
 
@@ -255,6 +255,7 @@ Abweichungen und Index wie bei [[opencivil.material.basis#erzeuge|erzeuge]].
 
 - [[opencivil.core.einheiten]]
 - [[opencivil.core.sprache]]
+- [[opencivil.core.sprache.normstelle]]
 - [[opencivil.core.wahl]]
 - [[opencivil.material.basis]]
 

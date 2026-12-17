@@ -1,5 +1,5 @@
 ---
-erzeugt: 0a6b3976adbc
+erzeugt: 4bcc09f9fac8
 art: modul
 tags: [modul]
 ---
@@ -468,7 +468,7 @@ Die Vorlage zu einem Schluessel – `ValueError`, wenn es sie nicht gibt.
 - `UEBERDECKUNG = Mass('c_nom', 'c_nom', T('Überdeckung'), 35.0)` – Die Ueberdeckung: vom Rand bis zum aeussersten Stab, mit Schubwaenden bis zum Buegel – ein Mass jeder Vorlage hier. Vorgabe 35 mm wie bei einer neuen Platte; bis 2026-11-27 stand hier der Achsabstand, 50 mm.
 - `BUEGEL = Lage('buegel', T('Bügel'), Mass('d_b', '⌀_b', T('Bügeldurchmesser'), …` – Die Buegel der Schubwaende, Vorgabe wie bei einer neuen Wand ([[opencivil.projekt.qa_elemente#SchubwandEintrag|SchubwandEintrag]]).
 - `Abstand = Callable[[str], float]` – Wie weit die Achsen einer Lage vom Rand liegen, nach ihrem Schluessel.
-- `ZU_NIEDRIG = 'Der Querschnitt ist zu niedrig für Überdeckung, Bügel und Stäbe oben…` – Zu niedrig fuer Staebe und Wand: die Achsen oben und unten liegen uebereinander, die Wand dazwischen haette keine Laenge.
+- `ZU_NIEDRIG = T('Der Querschnitt ist zu niedrig für Überdeckung, Bügel und Stäbe ob…` – Zu niedrig fuer Staebe und Wand: die Achsen oben und unten liegen uebereinander, die Wand dazwischen haette keine Laenge.
 - `AUFBETON = Stoff('aufbeton', T('Aufbeton'), T('Woraus der Aufbeton ist – die Pla…` – Der Aufbeton einer Platte: ein Beton, der nicht der der Platte sein muss.
 - `VORLAGEN = (Vorlage('rechteck', T('Rechteck'), (Mass('b', 'b', T('Breite'), 300.…`
 

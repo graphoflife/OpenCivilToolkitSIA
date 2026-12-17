@@ -1,5 +1,5 @@
 ---
-erzeugt: e9175f3e19ef
+erzeugt: 65b026b54a09
 art: modul
 tags: [modul]
 ---
@@ -115,7 +115,7 @@ mit blanken SI-Zahlen –, es heisst wie seine Seite im Notizbuch
 - `WORT: ClassVar[str] = ''` – Wie ein Titel das Gesetz nennt: «Beton, Parabel-Rechteck».
 - `REFERENZ: ClassVar[str] = ''` – Die Normstelle, wo es eine hat.
 - `ROLLEN: ClassVar[Tuple[str, ...]] = ()` – Die Rollen seiner Werte ([[opencivil.querschnitt.werkstoffgesetz#Konstanten|Werte]]), in der Folge der Angabe.
-- `WERTTITEL: ClassVar[str] = 'Werte des Betons'` – Was die Zeile mit den Werten heisst.
+- `WERTTITEL: ClassVar[str] = T('Werte des Betons')` – Was die Zeile mit den Werten heisst.
 - `mittel: ClassVar[Optional[Callable[[float, float], float]]] = None`
 - `funktion: Funktion = field(init=False, repr=False, compare=False)`
 
@@ -181,8 +181,8 @@ sig = f_cd                              für eps_c1d < |eps| <= eps_c2d
 
 Jenseits von `eps_c2d` null – siehe Dateikopf.
 
-- `NAME = 'Parabel-Rechteck-Beziehung des Betons'`
-- `WORT = 'Beton, Parabel-Rechteck'`
+- `NAME = T('Parabel-Rechteck-Beziehung des Betons')`
+- `WORT = T('Beton, Parabel-Rechteck')`
 - `REFERENZ = 'SIA 262:2025, 4.2.1.5, Figur 12; 4.2.1.6, (27)'`
 - `ROLLEN = ('f_c', 'eps_c1d', 'eps_c2d')`
 - `f_cd: float` – Festigkeit in N/m^2 (positiver Betrag) – je nach Werkstoffsatz `f_cd` oder `f_ck`.
@@ -243,8 +243,8 @@ bildet ihn nach, wo der Rand `eps_c2d` erreicht; dass sie auch bei
 kleinerer Randstauchung gilt (Rand bei 2 ‰: Block 0.74·x), ist eine
 Vorgabe – die Norm regelt diesen Fall nicht.
 
-- `NAME = 'Spannungsblock des Betons'`
-- `WORT = f'Beton, Spannungsblock {BLOCKANTEIL}·x'`
+- `NAME = T('Spannungsblock des Betons')`
+- `WORT = T('Beton, Spannungsblock {BLOCKANTEIL}·x', BLOCKANTEIL=BLOCKANTEIL)`
 - `REFERENZ = 'SIA 262:2025, 4.2.1.5, Figur 12'`
 - `ROLLEN = ('f_c', 'eps_c2d')`
 - `f_cd: float` – Festigkeit des Blocks in N/m^2 (positiver Betrag) – je nach Werkstoffsatz `f_cd` oder `f_ck`.
@@ -302,11 +302,11 @@ Zug und Druck werden getrennt begrenzt. Die Norm setzt beide gleich
 (4.2.2.2); ein eigener Stahl darf auf Druck eine andere Fliessgrenze
 haben. Den Stahl, der gedrueckt nichts traegt, rechnet [[opencivil.querschnitt.werkstoffgesetz#StahlNurZug|StahlNurZug]].
 
-- `NAME = 'Bilineare Beziehung des Betonstahls'`
-- `WORT = 'Stahl, bilinear'`
+- `NAME = T('Bilineare Beziehung des Betonstahls')`
+- `WORT = T('Stahl, bilinear')`
 - `REFERENZ = 'SIA 262:2025, 4.2.2.2, Figur 16; 4.2.2.5'`
 - `ROLLEN = ('f_s', 'f_s_druck', 'E_s', 'eps_ud')`
-- `WERTTITEL = 'Werte des Stahls'`
+- `WERTTITEL = T('Werte des Stahls')`
 - `E_s: float` – Elastizitaetsmodul in N/m^2.
 - `f_yd: float` – Fliessgrenze auf Zug in N/m^2 – je nach Werkstoffsatz `f_yd` oder `f_yk`.
 - `f_yd_druck: float` – Fliessgrenze auf Druck in N/m^2 (positiver Betrag).
@@ -355,7 +355,7 @@ kein Plateau auf Druck. Bis 2026-11-10 war er ein Schalter `nur_zug`
 am [[opencivil.querschnitt.werkstoffgesetz#Stahlgesetz|Stahlgesetz]], nach dem sechs Stellen fragten.
 
 - `NAME = STAHL_NUR_ZUG`
-- `WORT = 'Stahl, nur auf Zug'`
+- `WORT = T('Stahl, nur auf Zug')`
 - `REFERENZ = ''`
 - `ROLLEN = ('f_s', 'E_s', 'eps_ud')`
 
@@ -395,8 +395,8 @@ Baustahl, elastisch – ideal plastisch und in Zug und Druck gleich: mit
 (4.1.1), keine Linie; die Grenzdehnung ist nach Vorgabe, nicht
 nachgeschlagen ([[opencivil.material.baustahl#Konstanten|DUKTILITAET]]).
 
-- `NAME = 'Elastisch-plastische Beziehung des Baustahls'`
-- `WORT = 'Baustahl, elastisch-plastisch'`
+- `NAME = T('Elastisch-plastische Beziehung des Baustahls')`
+- `WORT = T('Baustahl, elastisch-plastisch')`
 - `REFERENZ = 'SIA 263:2013, 3.2.2.1; 4.1.1 – die Grenzdehnung nach Vorgabe'`
 - `ROLLEN = ('f_s', 'E_s', 'eps_ud')`
 
@@ -434,8 +434,8 @@ plastisch, in Zug und Druck gleich, mit `f_ypd = f_yp/γ_ap` (4.1.3,
 (1)). Die Grenzdehnung ist nach Vorgabe, nicht nachgeschlagen
 ([[opencivil.material.profilblech]]).
 
-- `NAME = 'Elastisch-plastische Beziehung des Profilblechstahls'`
-- `WORT = 'Profilblechstahl, elastisch-plastisch'`
+- `NAME = T('Elastisch-plastische Beziehung des Profilblechstahls')`
+- `WORT = T('Profilblechstahl, elastisch-plastisch')`
 - `REFERENZ = 'SIA 264:2014, 3.1.1; 4.1.3 – die Grenzdehnung nach Vorgabe'`
 
 ### Spannstahlgesetz
@@ -455,11 +455,11 @@ Vordehnung ist groesser als jede Stauchung des Betons.
 `E_p` ist der Modul des Erzeugnisses: 200 GPa fuer Draehte und Staebe,
 195 GPa fuer Litzen (3.3.2.4).
 
-- `NAME = 'Bilineare Beziehung des Spannstahls'`
-- `WORT = 'Spannstahl, bilinear'`
+- `NAME = T('Bilineare Beziehung des Spannstahls')`
+- `WORT = T('Spannstahl, bilinear')`
 - `REFERENZ = 'SIA 262:2025, 4.2.3.3, Figur 17; 4.2.3.5'`
 - `ROLLEN = ('f_p', 'E_p', 'eps_ud')`
-- `WERTTITEL = 'Werte des Spannstahls'`
+- `WERTTITEL = T('Werte des Spannstahls')`
 - `E_p: float` – Elastizitaetsmodul in N/m^2.
 - `f_pd: float` – Fliessgrenze in N/m^2 – je nach Werkstoffsatz `f_pd` oder `f_p0.1k`.
 - `eps_ud: float` – Bruchdehnung, positiv.
@@ -498,11 +498,11 @@ Holz nach SIA 265:2012, 3.1.2.1: linear bis zum Bruch – auf Zug bis
 `f_t`, auf Druck bis `f_c`, beides in Faserrichtung; jenseits traegt
 es nichts mehr. Die Werte sind Bemessungswerte der Tabellen 6 und 7.
 
-- `NAME = 'Lineare Beziehung des Holzes'`
-- `WORT = 'Holz, linear'`
+- `NAME = T('Lineare Beziehung des Holzes')`
+- `WORT = T('Holz, linear')`
 - `REFERENZ = 'SIA 265:2012, 3.1.2.1'`
 - `ROLLEN = ('f_t', 'f_c', 'E')`
-- `WERTTITEL = 'Werte des Holzes'`
+- `WERTTITEL = T('Werte des Holzes')`
 - `E: float` – Elastizitaetsmodul in Faserrichtung, in N/m^2.
 - `f_t: float` – Zugfestigkeit in Faserrichtung, in N/m^2, positiv.
 - `f_c: float` – Druckfestigkeit in Faserrichtung, in N/m^2, positiv.
@@ -560,8 +560,8 @@ waagrecht weiter bis `eps_cu`; auf Zug linear bis zum Bruch wie
 [[opencivil.querschnitt.werkstoffgesetz#Holzgesetz|Holzgesetz]]. Die Grenzstauchung ist nach Vorgabe, nicht
 nachgeschlagen ([[opencivil.material.holz#Konstanten|STAUCHBARKEIT]]).
 
-- `NAME = 'Elastisch-plastische Beziehung des Holzes'`
-- `WORT = 'Holz, auf Druck elastisch-plastisch'`
+- `NAME = T('Elastisch-plastische Beziehung des Holzes')`
+- `WORT = T('Holz, auf Druck elastisch-plastisch')`
 - `REFERENZ = 'SIA 265:2012, 3.1.2.2 – die Grenzstauchung nach Vorgabe'`
 - `ROLLEN = ('f_t', 'f_c', 'E', 'eps_cu')`
 - `eps_cu: float` – Grenzstauchung, positiv.
@@ -624,8 +624,8 @@ dieser Zustand steht dort nur noch zum Vergleich. Ein Gesetz, das bei
 `f_ct` abfiele, waere ausserdem nicht mehr monoton, und die Bisektion
 des Loesers braucht Monotonie.
 
-- `NAME = 'Beton ungerissen, in Druck und Zug'`
-- `WORT = 'Beton, linear in Druck und Zug'`
+- `NAME = T('Beton ungerissen, in Druck und Zug')`
+- `WORT = T('Beton, linear in Druck und Zug')`
 - `REFERENZ = 'SIA 262:2025, 4.1.4.1.4'`
 - `ROLLEN = ('E_c',)`
 - `E_c: float`
@@ -705,8 +705,8 @@ Ergebnis unendlich, was die Auswertung sauber ueberspringt.
 - `RUNDUNG = 1e-12` – Um so viel darf eine Dehnung ueber ihrer Grenze liegen und gilt noch als auf ihr: eine Rundung. Ein Milliardstel Promille – weit unter allem, was eine Eingabe oder eine Suche unterscheidet, weit ueber der letzten Stelle.
 - `K_SIGMA_MIN = 1.0` – Kleiner rechnet die Parabel `k_sigma` nicht. Darunter haette ihr Nenner `1 + (k_sigma - 2)·eta` im ansteigenden Ast eine Nullstelle, bei `eta = 1/(2 - k_sigma)` – die Spannung spraenge dort ins Unendliche und wechselte das Vorzeichen. So weit kommt es mit dem kriechweichen Modul: `E_cm/(1 + phi)` mit charakteristischen Werten und `phi = 2` gibt `k_sigma = 0.93`. Mit 1 ist der Beton bis `f_c` bei `eps_c1d` linear. Nach Vorgabe: SIA 262:2025, 4.2.1.6 kennt keine Untergrenze. Mit den Werten der Norm braucht es auch keine – `E_cd/(400·f_cd)` liegt fuer C12/15 bis C50/60 zwischen 2.6 und 8.5; unter 1 kommt erst der kriechweiche Modul mit `f_ck`.
 - `K_SIGMA_LATEX = '\\max\\left(1;\\ \\frac{@E_c}{400 \\cdot @f_c}\\right)'` – Dieselbe Regel als Formel, fuer die Herleitung – mit `@E_c` und `@f_c`.
-- `K_SIGMA_SEITE = 'Beiwert der Parabel'` – Ihre Seite im Notizbuch – eine fuer jede Herleitung, die sie anschreibt, mit welchem Modul auch immer.
-- `STAHL_NUR_ZUG = 'Betonstahl nur auf Zug'` – Die Seite im Notizbuch fuer den Stahl der Handrechnung, der nur Zug traegt.
+- `K_SIGMA_SEITE = T('Beiwert der Parabel')` – Ihre Seite im Notizbuch – eine fuer jede Herleitung, die sie anschreibt, mit welchem Modul auch immer.
+- `STAHL_NUR_ZUG = T('Betonstahl nur auf Zug')` – Die Seite im Notizbuch fuer den Stahl der Handrechnung, der nur Zug traegt.
 - `_BRUCHSTAUCHUNG = als_text(T('jenseits der Bruchstauchung'))` – Die Wörter in den Fällen der Gesetze, in jeder Sprache ([[opencivil.core.latex#als_text|als_text]]).
 - `_BRUCHDEHNUNG = als_text(T('jenseits der Bruchdehnung'))`
 - `_GEBROCHEN = als_text(T('sonst (gebrochen)'))`

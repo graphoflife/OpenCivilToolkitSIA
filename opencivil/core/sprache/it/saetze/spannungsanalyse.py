@@ -62,7 +62,6 @@ SAETZE: Dict[str, str] = {
     "{name} bei {wert} ‰": "{name} a {wert} ‰",
     "Abstand des gedrückten Rands vom Schwerpunkt, negativ":
         "Distanza [Rand:del] compresso [Schwerpunkt:dal], negativa",
-    "Abstand des gezogenen Rands vom Schwerpunkt": "Distanza [Rand:del] teso [Schwerpunkt:dal]",
     "Abstand des oberen Rands vom Schwerpunkt": "Distanza [Rand:del] superiore [Schwerpunkt:dal]",
     (
         "Am Ende ist die Nulllinie um ϑ gegen die Achse der Biegung gedreht, im Gegenuhrzeigersinn"
@@ -303,7 +302,6 @@ SAETZE: Dict[str, str] = {
             "per la sua forma."),
     "Werkstoffgesetz {name}": "[Werkstoffgesetz:Sg] {name}",
     "Widerstandsmoment zum gezogenen Rand": "[Widerstandsmoment:Sg] rispetto [Rand:al] teso",
-    "Wirksamer Elastizitätsmodul": "[Elastizitätsmodul:Sg] efficace",
     (
         "Zu dieser Kombination gibt es keine Gleichgewichtslage: der Querschnitt nimmt sie nicht "
         "auf."):

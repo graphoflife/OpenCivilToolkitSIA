@@ -1,5 +1,5 @@
 ---
-erzeugt: 331f31bf5d4e
+erzeugt: e8cb83557725
 art: modul
 tags: [modul]
 ---
@@ -248,10 +248,10 @@ ihn gibt.
 
 ## Konstanten
 
-- `OHNE_LAENGE = 'er hat keine Länge'` – Warum ein Schnitt nichts abtrennt – Satzteile ohne Punkt, fuer die Zeichnung und die Herleitung.
-- `OHNE_MATERIAL = 'er trennt nirgends Material von Material – er muss durch den Quersch…`
+- `OHNE_LAENGE = T('er hat keine Länge')` – Warum ein Schnitt nichts abtrennt – Satzteile ohne Punkt, fuer die Zeichnung und die Herleitung.
+- `OHNE_MATERIAL = T('er trennt nirgends Material von Material – er muss durch den Quers…`
 - `NICHT_GETRENNT = T('der Teil auf der Seite des Pfeils hängt noch ausserhalb der Streck…`
-- `RICHTUNGEN = ('nach rechts', 'nach rechts oben', 'nach oben', 'nach links oben', '…` – Wie eine Richtung im Bild heisst, je Achtel des Kreises ab y, gegen den Uhrzeigersinn – z zeigt nach oben.
+- `RICHTUNGEN = (T('nach rechts'), T('nach rechts oben'), T('nach oben'), T('nach lin…` – Wie eine Richtung im Bild heisst, je Achtel des Kreises ab y, gegen den Uhrzeigersinn – z zeigt nach oben.
 
 ## Braucht
 

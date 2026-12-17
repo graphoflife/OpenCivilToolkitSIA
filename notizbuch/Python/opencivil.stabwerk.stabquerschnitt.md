@@ -1,5 +1,5 @@
 ---
-erzeugt: a25dd9469d4e
+erzeugt: 244d91f6015d
 art: modul
 tags: [modul]
 ---
@@ -69,7 +69,7 @@ eines Eintrags, mit demselben Satz und derselben Angabe fuer die Maske.
 ### keine_hauptachsen
 
 ```python
-def keine_hauptachsen(wer: str, I_y: float, I_z: float, I_yz: float, was: str='den Stab', folge: str=T('Verformungen und Schnittgrössen sind darum nur genähert.')) -> Optional[str]
+def keine_hauptachsen(wer: str, I_y: float, I_z: float, I_yz: float, was: str=T('den Stab'), folge: str=T('Verformungen und Schnittgrössen sind darum nur genähert.')) -> Optional[str]
 ```
 
 Der Hinweis, wenn y und z merklich keine Hauptachsen sind

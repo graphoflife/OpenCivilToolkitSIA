@@ -1,5 +1,5 @@
 ---
-erzeugt: 80e0a4057686
+erzeugt: a4c64076e10e
 art: modul
 tags: [modul]
 ---
@@ -80,9 +80,9 @@ class Bindung(Enum)
 
 Wie die Steine gebunden sind – das sagt den Endkriechwert (Tabelle 2).
 
-- `GEBRANNT = 'gebrannte Steine'`
-- `ZEMENT = 'zementgebundene Steine'`
-- `HYDROTHERMISCH = 'hydrothermisch gebundene Steine'`
+- `GEBRANNT = T('gebrannte Steine')`
+- `ZEMENT = T('zementgebundene Steine')`
+- `HYDROTHERMISCH = T('hydrothermisch gebundene Steine')`
 
 #### Bindung.phi
 
@@ -149,7 +149,7 @@ deklariertem Mauerwerk die Werte der Deklaration.
 - `VERBAND = 0.85` – Der Faktor auf alle Bemessungswerte, wenn das Mauerwerk im Verband steht (SIA 266:2015, 4.2.1.1, unter Tabelle 7).
 - `MINDESTWERTE = (('f_xk', 'f_{xk}', 1.8), ('f_yk', 'f_{yk}', 0.5), ('E_xk', 'E_{xk}',…` – Was deklariertes Mauerwerk mindestens haben muss (SIA 266:2015, 3.1.3.1): je Kennwert die Zahl in N/mm².
 - `REFERENZ_MINDESTWERTE = 'SIA 266:2015, 3.1.3.1'`
-- `MAUERWERKSSORTEN = {'MB': Mauerwerkssorte('Backsteine', 7.0, 0.15, 1.1, 1.6, Bindung.GEB…`
+- `MAUERWERKSSORTEN = {'MB': Mauerwerkssorte(T('Backsteine'), 7.0, 0.15, 1.1, 1.6, Bindung.…`
 - `ERSTES_MAUERWERK = 'MB'` – Womit ein neues Mauerwerk anfaengt.
 - `MAUERWERK_VORLAGEN = (_tabellenwert('f_xk', 'f_{xk}', T('Druckfestigkeit senkrecht zu den …`
 

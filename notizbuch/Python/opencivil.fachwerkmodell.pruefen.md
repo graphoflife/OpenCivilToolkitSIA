@@ -1,5 +1,5 @@
 ---
-erzeugt: 8bcf4ab8616f
+erzeugt: ec2baa952849
 art: modul
 tags: [modul]
 ---
@@ -56,10 +56,10 @@ Was an einem Umriss nicht stimmt – rot, mit seinem Namen.
 ### _ohne_material
 
 ```python
-def _ohne_material(modell: Modell, ort: geo.Punkt) -> str
+def _ohne_material(modell: Modell, teil) -> str
 ```
 
-Warum bei `ort` kein Material ist, als Satzteil – leer, wenn welches da ist.
+Dass ein Lager oder eine Last `teil` ohne Material liegt, und warum – leer, wenn welches da ist.
 
 ### _ueberlappen
 

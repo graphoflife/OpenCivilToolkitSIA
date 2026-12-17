@@ -1,5 +1,5 @@
 ---
-erzeugt: da69841e0443
+erzeugt: c35eb1c7d1f4
 art: modul
 tags: [modul]
 ---
@@ -63,7 +63,7 @@ seine Traegheitsmomente fuer den Modul und was die Herleitung braucht.
 - `gesetze: Tuple[Gesetz, ...]` – Je Gruppe ihr Gesetz, wie die Wahl es will.
 - `E: float` – Der Modul des ersten Materials, Pa – Massstab des aequivalenten Moduls.
 - `ids: Mapping[str, str] = field(default_factory=dict)` – Kurzname -> Wert-ID der Eingaben, fuer die Herleitung: A und I.
-- `OHNE_FLIESSEN = 'Bis zum Bruch fliesst keine Faser: der Querschnitt bleibt linear, bi…`
+- `OHNE_FLIESSEN = T('Bis zum Bruch fliesst keine Faser: der Querschnitt bleibt linear, …`
 - `mit_kriechzahl = False` – Ohne Beton kriecht nichts.
 - `vorgespannt = False` – Spannglieder liegen nur im Beton.
 
@@ -185,6 +185,7 @@ Das Paar eines gezeichneten Querschnitts ohne Beton in einer Zugrichtung.
 
 - [[opencivil.core.latex]]
 - [[opencivil.core.protokoll]]
+- [[opencivil.core.sprache]]
 - [[opencivil.core.wert]]
 - [[opencivil.material.arten]]
 - [[opencivil.material.basis]]

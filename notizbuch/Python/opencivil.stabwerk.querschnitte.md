@@ -1,5 +1,5 @@
 ---
-erzeugt: 78531a0782ec
+erzeugt: 254e28f85299
 art: modul
 tags: [modul]
 ---
@@ -188,12 +188,13 @@ def vorlage(schluessel: str) -> Stabvorlage
 - `EINS = Groesse(1.0, EINHEITSLOS)` – Eins ohne Einheit – fuer `1 - x` mit Groessen.
 - `RECHTECKTORSION = '@s \\cdot \\left(@t\\right)^{3} \\cdot \\left(\\frac{1}{3} - 0.21 \\…` – Was ein Rechteck zum Torsionstraegheitsmoment beitraegt, mit der kuerzeren Seite `t` und der laengeren `s` – die Naeherung von Roark (Dateikopf).
 - `ROHRTORSION = ('\\frac{\\left(@t\\right)^{3} \\cdot @p_m}{3} + \\frac{4 \\cdot \\le…` – Das Torsionstraegheitsmoment eines Rechteckrohrs: offen und geschlossen (Bredt), mit dem Umfang `p_m` und der umschlossenen Flaeche `A_m` der Mittellinie – auch beim Rohr mit runden Ecken ([[opencivil.stahlprofile.formen|formen]]).
+- `_SEITEN = {'': (T('Kürzere Seite'), T('Längere Seite')), 'des Flanschs': (T('Kü…` – Die kuerzere und die laengere Seite eines Rechtecks, je Teil – ganze Saetze.
 - `RECHTECK = Stabvorlage(schluessel='rechteck', name=T('Rechteck'), masse=(Mass('b…` – Rechteck: b breit, h hoch.
 - `KREIS = Stabvorlage(schluessel='kreis', name=T('Kreis'), masse=(Mass('d', 'd'…` – Kreis: Durchmesser d.
 - `KREISRING = Stabvorlage(schluessel='kreisring', name=T('Kreisring'), masse=(Mass(…` – Kreisring: aussen D, Wand t.
 - `RECHTECKROHR = Stabvorlage(schluessel='rechteckrohr', name=T('Rechteckrohr'), masse=…` – Rechteckrohr: b breit, h hoch, Wand t ringsum.
-- `T_QUERSCHNITT = Stabvorlage(schluessel='t', name='T-Querschnitt', masse=(Mass('b', 'b…` – T-Querschnitt, Flansch oben: b breit, h hoch, Steg b_w, Flansch h_f.
-- `DOPPEL_T = Stabvorlage(schluessel='doppel_t', name='Doppel-T', masse=(Mass('b', …` – Doppel-T, symmetrisch: b breit, h hoch, Flansche t_f, Steg t_w.
+- `T_QUERSCHNITT = Stabvorlage(schluessel='t', name=T('T-Querschnitt'), masse=(Mass('b',…` – T-Querschnitt, Flansch oben: b breit, h hoch, Steg b_w, Flansch h_f.
+- `DOPPEL_T = Stabvorlage(schluessel='doppel_t', name=T('Doppel-T'), masse=(Mass('b…` – Doppel-T, symmetrisch: b breit, h hoch, Flansche t_f, Steg t_w.
 - `TRAPEZ = Stabvorlage(schluessel='trapez', name=T('Trapez'), masse=(Mass('b_o',…` – Trapez: oben b_o, unten b_u, h hoch.
 - `VORLAGEN = (RECHTECK, KREIS, KREISRING, RECHTECKROHR, T_QUERSCHNITT, DOPPEL_T, T…`
 

@@ -1,5 +1,5 @@
 ---
-erzeugt: 1faf13c01bc6
+erzeugt: cfc6cb22c095
 art: modul
 tags: [modul]
 ---
@@ -42,6 +42,18 @@ Die Durchlaufträger je Meter ihrer Breite: Lasten und Lagerkräfte in kN/m, Mom
 in kNm/m, wie die Schnittkräfte der Platte.
 
 ## Inhalt
+
+### von_selbst
+
+```python
+def von_selbst(platten: Sequence[str]) -> str
+```
+
+### schief
+
+```python
+def schief(platten: Sequence[str]) -> str
+```
 
 ### schreiben
 
@@ -101,12 +113,13 @@ Die Stufe eines Trägers – ein Band sagt stattdessen, wo es liegt.
 ### faelle
 
 ```python
-def faelle(p: Protokoll, e, ausser: str='auf einem Streifen, der nicht trägt') -> None
+def faelle(p: Protokoll, e, getragen: str=GETRAGEN) -> None
 ```
 
 Je Lastfall und Kombination die Last und was die Lager tragen – die
-Probe –, und die Meldungen der Fälle. `ausser`: wo, ausser neben den
-Platten, Last liegt, die nicht getragen wird.
+Probe –, und die Meldungen der Fälle. `getragen` sagt, was die Lager
+tragen: alles ausser dem, was neben den Platten liegt, und dem, was das
+Verfahren nicht trägt.
 
 ### _ansaetze
 
@@ -172,7 +185,7 @@ Linienlagers verteilt ist.
 ### schnittkraefte
 
 ```python
-def schnittkraefte(p: Protokoll, proben: Sequence[feld.Probe], groessen=SCHNITTKRAEFTE, wo: str='Gesucht am Schwerpunkt jeder Zelle der Bilder und an den Stellen, an denen ein Durchlaufträger springt oder Querkraft oder Last null werden.') -> None
+def schnittkraefte(p: Protokoll, proben: Sequence[feld.Probe], groessen=SCHNITTKRAEFTE, wo: str=T('Gesucht am Schwerpunkt jeder Zelle der Bilder und an den Stellen, an denen ein Durchlaufträger springt oder Querkraft oder Last null werden.')) -> None
 ```
 
 Die grössten und kleinsten Schnittkräfte der Platte, mit Ort – `wo` sagt, wo gesucht ist.
@@ -180,7 +193,7 @@ Die grössten und kleinsten Schnittkräfte der Platte, mit Ort – `wo` sagt, wo
 ### widerstaende
 
 ```python
-def widerstaende(p: Protokoll, proben: Sequence[feld.Probe], titel: str='Erforderliche Biegewiderstände, ohne Lastverteilelemente') -> None
+def widerstaende(p: Protokoll, proben: Sequence[feld.Probe], titel: str=T('Erforderliche Biegewiderstände, ohne Lastverteilelemente')) -> None
 ```
 
 Die grössten erforderlichen Biegewiderstände, mit Ort.
@@ -204,26 +217,27 @@ Je Stütze und Einzellast, was ihr Bereich zusätzlich braucht.
 
 ## Konstanten
 
-- `ANNAHME = 'Streifenmethode (Stahlbeton II, 7.2 Platten, Folien 27 bis 39): jede…` – Was die Streifenmethode annimmt.
-- `AUTOMATISCH = f'Automatisch, nach Folie 31 verallgemeinert: je Zelle zweier Feldstr…` – Die automatische Aufteilung in Worten – die Regel steht in [[opencivil.decke.aufteilung|aufteilung]].
-- `VON_SELBST = 'Die Richtungen {platten} wählt die Rechnung selbst, entlang der Ränd…` – Wie eine Platte ihre Richtungen selbst wählt – die Regel steht in [[opencivil.decke.richtungen|richtungen]].
-- `BAENDER = 'Die Bänder legt die Rechnung selbst, weil sie automatisch aufteilt: …` – Wo die Rechnung Bänder legt – die Regel steht in [[opencivil.decke.baender|baender]].
+- `ANNAHME = T('Streifenmethode (Stahlbeton II, 7.2 Platten, Folien 27 bis 39): je…` – Was die Streifenmethode annimmt.
+- `AUTOMATISCH = T('Automatisch, nach Folie 31 verallgemeinert: je Zelle zweier Feldst…` – Die automatische Aufteilung in Worten – die Regel steht in [[opencivil.decke.aufteilung|aufteilung]].
+- `BAENDER = T('Die Bänder legt die Rechnung selbst, weil sie automatisch aufteilt…` – Wo die Rechnung Bänder legt – die Regel steht in [[opencivil.decke.baender|baender]].
 - `MITTE = '\\alpha_{\\mathrm{kurz}} = \\min\\left(1;\\ \\frac{1}{2} + \\frac{1}…` – Der Anteil in die kürzere Spannweite fern der Lager ([[opencivil.decke.aufteilung#in_der_mitte|in_der_mitte]]).
 - `STREIFEN_IN_XY = '\\begin{aligned} & m = \\frac{M}{b} \\qquad m_x = m \\cdot \\cos^2\\…` – Vom Streifen zur Platte – die Transformation der Folie 14, rückwärts gelesen ([[opencivil.decke.feld|feld]]).
 - `FLAECHENLAGER = 'p_{\\mathrm{Lager}} = \\frac{R}{l}'` – Ein Flächenlager drückt gleichmässig über seine Breite (Folie 33).
 - `FLIESSBEDINGUNG = "\\begin{aligned} & m_{xu} \\ge m_x + |m_{xy}| \\qquad m_{yu} \\ge m_…` – Die linearisierte Fliessbedingung, `k = k' = 1` ([[opencivil.decke.feld#widerstaende|widerstaende]]).
-- `SCHIEF = '{platten} schief zu x und y: ihre Streifen geben Drillmomente m_xy, …` – Trägt eine Platte schief zu x und y – nach den Platten, die es tun.
 - `LASTVERTEILELEMENT = "\\begin{aligned} & m'_{xu} \\ge \\frac{Q}{8} \\cdot \\frac{l_x}{l_y}…` – Was ein Lastverteilelement zusätzlich braucht ([[opencivil.decke.feld#Lastverteilelement|Lastverteilelement]]).
 - `SCHNITTKRAEFTE = (('m_x', 'm_x', 'kNm/m', 0.001), ('m_y', 'm_y', 'kNm/m', 0.001), ('m_…` – Die Schnittkräfte der Platte im Bericht: je Grösse ihr Zeichen, ihre Einheit und ihr Faktor aus SI.
-- `LAENGS = 'Längs eines Linienlagers gibt jeder Durchlaufträger seine Kraft glei…` – Wie die Kraft längs eines Linienlagers verteilt ist, in der Streifenmethode.
-- `EINGESPANNT = ' Ebenso m_max, das Moment, das ein eingespanntes Lager hält, mit dem…` – Was ein eingespanntes Linienlager im Bericht über sein Moment sagt – in beiden Verfahren.
-- `WIDERSTAENDE = (('m_xu', 'm_{xu}', 'unten, in x'), ('m_yu', 'm_{yu}', 'unten, in y')…` – Die Biegewiderstände: Grösse aus [[opencivil.decke.feld#Konstanten|WIDERSTANDSGROESSEN]], Zeichen, Bedeutung.
+- `LAENGS = T('Längs eines Linienlagers gibt jeder Durchlaufträger seine Kraft gl…` – Wie die Kraft längs eines Linienlagers verteilt ist, in der Streifenmethode.
+- `EINGESPANNT = T('Ebenso m_max, das Moment, das ein eingespanntes Lager hält, mit de…` – Was ein eingespanntes Linienlager im Bericht über sein Moment sagt – in beiden Verfahren.
+- `WIDERSTAENDE = (('m_xu', 'm_{xu}', T('unten, in x')), ('m_yu', 'm_{yu}', T('unten, i…` – Die Biegewiderstände: Grösse aus [[opencivil.decke.feld#Konstanten|WIDERSTANDSGROESSEN]], Zeichen, Bedeutung.
+- `JA = {True: T('ja'), False: T('nein')}` – Ja und nein in den Tabellen.
+- `GETRAGEN = T('Die Lager tragen die ganze Last ausser dem, was neben den Platten …` – Was die Lager tragen, in der Streifenmethode.
 
 ## Braucht
 
 - [[opencivil.core.einheiten]]
 - [[opencivil.core.latex]]
 - [[opencivil.core.protokoll]]
+- [[opencivil.core.sprache]]
 - [[opencivil.decke.aufteilung]]
 - [[opencivil.decke.baender]]
 - [[opencivil.decke.feld]]

@@ -1,5 +1,5 @@
 ---
-erzeugt: 39134647ee1a
+erzeugt: 469d4430b1c8
 art: modul
 tags: [modul]
 ---
@@ -114,6 +114,7 @@ einem Import in dieser Funktion.
 
 - [[opencivil.core.protokoll]]
 - [[opencivil.core.rechenwerk]]
+- [[opencivil.core.sprache]]
 - [[opencivil.projekt]]
 - [[opencivil.querschnitt.analyse]]
 - [[opencivil.querschnitt.bauweise]]

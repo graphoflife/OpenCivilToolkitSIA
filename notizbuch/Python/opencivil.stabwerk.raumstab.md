@@ -1,5 +1,5 @@
 ---
-erzeugt: f7d490cb2e31
+erzeugt: f5feb36ce8f8
 art: modul
 tags: [modul]
 ---
@@ -253,6 +253,7 @@ tragen ihre Werte in den Achsen ihrer Ebene, siehe Dateikopf.
 
 ## Braucht
 
+- [[opencivil.core.sprache]]
 - [[opencivil.stabwerk.modell]]
 - [[opencivil.stabwerk.raum]]
 - [[opencivil.stabwerk.stab]]

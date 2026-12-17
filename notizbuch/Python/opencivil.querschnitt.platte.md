@@ -1,5 +1,5 @@
 ---
-erzeugt: 48ab25363f24
+erzeugt: d655ea3b1c62
 art: modul
 tags: [modul]
 ---
@@ -424,7 +424,7 @@ Rechnung sehen statt nur die Zahl.
 - `BREITE_Y_MM = 1000.0` – Breite, auf die sich eine y-Lage bezieht: in y wird immer je Laufmeter gerechnet, `b` ist der Streifen in x.
 - `REFERENZ_UEBERDECKUNG = 'SIA 262:2025, 5.2.2.1; 5.2.2.4, Tabelle 18'` – Was die Ueberdeckung c_nom ist und welche sie mindestens sein muss: die Werte je Expositionsklasse stehen in Tabelle 18. Die Vorgabe [[opencivil.querschnitt.platte#Konstanten|UEBERDECKUNG]] ist der Wert fuer XC2 und XC3 – die Klasse kennt nur der Ingenieur.
 - `UEBERDECKUNG = 35.0` – Womit die Ueberdeckung c_nom beginnt, in mm: in der Platte oben und unten wie im Durchstanzen. 35 mm verlangt Tabelle 18 fuer Betonstahl in XC2 und XC3, und sie liegt ueber dem Groesstkorn 32 mm der Vorgabe, wie 5.2.2.2 es bei stark beanspruchten Bauteilen will. Bis 2026-11-27 waren es 30 mm, auf Wunsch des Benutzers seither 35; gespeicherte Eintraege behalten ihre Zahl.
-- `UEBERDECKUNGEN = 'Überdeckungen'` – Die beiden Kaesten, in denen die Plattenangaben zusammenstehen. Der erste traegt die Betonsorte im Namen: sie ist keine gerechnete Groesse und hat darum keine eigene Kette, an der sie haengen koennte – als Aufschrift des Kastens gilt sie dagegen immer, denn eine Platte hat genau einen Beton.
+- `UEBERDECKUNGEN = T('Überdeckungen')` – Die beiden Kaesten, in denen die Plattenangaben zusammenstehen. Der erste traegt die Betonsorte im Namen: sie ist keine gerechnete Groesse und hat darum keine eigene Kette, an der sie haengen koennte – als Aufschrift des Kastens gilt sie dagegen immer, denn eine Platte hat genau einen Beton.
 
 ## Braucht
 

@@ -1,5 +1,5 @@
 ---
-erzeugt: 83078e95f567
+erzeugt: d12af6863a2a
 art: modul
 tags: [modul]
 ---
@@ -228,7 +228,7 @@ def laengsschub(b: float, d_p: float, A_p: float, L_s: float, m: float, k: float
 - `K_D = 0.8` – Der Beiwert von (26) – und bis zu welcher statischen Hoehe in mm er gilt.
 - `D_P_BIS = 150.0`
 - `SCHLANKHEIT = 26.0` – Bis zu welchem `L/d_p` die Durchbiegung nicht gerechnet werden muss (5.4.4.3).
-- `ANGABEN = {'m': 'der Beiwert m', 'k': 'der Beiwert k', 'L': 'die Spannweite L',…` – Was (28) ausser dem Querschnitt braucht, je Zeichen in Worten – fuer die Saetze, die sagen, was davon fehlt ([[opencivil.verbund.blechdecke#Laengsschub.fehlt|Laengsschub.fehlt]]).
+- `ANGABEN = {'m': T('der Beiwert m'), 'k': T('der Beiwert k'), 'L': T('die Spannw…` – Was (28) ausser dem Querschnitt braucht, je Zeichen in Worten – fuer die Saetze, die sagen, was davon fehlt ([[opencivil.verbund.blechdecke#Laengsschub.fehlt|Laengsschub.fehlt]]).
 
 ## Braucht
 

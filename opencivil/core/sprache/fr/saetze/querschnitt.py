@@ -323,7 +323,6 @@ SAETZE: Dict[str, str] = {
     "Gitter": "Grille",
     "Holz, auf Druck elastisch-plastisch": "[Holz:Sg], élastique-plastique en compression",
     "Holz, linear": "[Holz:Sg], linéaire",
-    "Holzquerschnitt": "[Querschnitt:Sg] en [Holz:sg]",
     "Kein Betonstahl gezeichnet.": "Aucun [Betonstahl:sg] dessiné.",
     "Keine Bewehrung gezeichnet.": "[Bewehrung:Aucun] dessinée.",
     "Keine Vorlage '{schluessel}' (bekannt sind: {bekannt}).":

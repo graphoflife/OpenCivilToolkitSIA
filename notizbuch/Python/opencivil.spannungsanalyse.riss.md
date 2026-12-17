@@ -1,5 +1,5 @@
 ---
-erzeugt: d69a47ac0f8f
+erzeugt: bde21948dd07
 art: modul
 tags: [modul]
 ---
@@ -88,7 +88,7 @@ Herleitung (`ids`) – und Stuecke Herleitung, die nur es kennt:
 - `staehle: Tuple[Any, ...]`
 - `ids: Mapping[str, str]`
 - `flaeche = T('Beton')` – Woraus die Flaeche ist, fuer das Bild.
-- `OHNE_FLIESSEN = 'Bis zum Bruch fliesst kein Stahl: der Beton versagt zuerst.'` – Was eine Linie sagt, die bis zum Bruch nicht fliesst.
+- `OHNE_FLIESSEN = T('Bis zum Bruch fliesst kein Stahl: der Beton versagt zuerst.')` – Was eine Linie sagt, die bis zum Bruch nicht fliesst.
 - `ZUR_ANDEREN_ACHSE = ''` – Was die Erklaerung der festen Nulllinie ueber das Moment um die andere Achse sagt – beim gezeichneten Querschnitt ist «einachsig» eine Wahl; an der Platte, einem Rechteck, entsteht keines.
 - `DICKE_UNTER_ZUG = ''` – Welche Dicke unter Zug reisst, in Worten.
 - `mit_kriechzahl = True` – In den Analysen rechnet der ungerissene Teil immer mit `E_cm/(1+phi)`: die Kriechzahl wirkt bei jeder Rechenart.

@@ -1,5 +1,5 @@
 ---
-erzeugt: 754d702dd729
+erzeugt: 0629a1b9d25f
 art: modul
 tags: [modul]
 ---
@@ -404,7 +404,7 @@ gedrueckte freie Flaechen hoechstens 3.
 - `REFERENZ_55 = 'SIA 263:2013, 5.3.2, (55)'`
 - `REFERENZ_QUERKRAFT = 'SIA 263:2013, 5.1.5.1, (43); 5.1.7; 5.2.7; 5.3.6.1'`
 - `HALBE_QUERKRAFT = 0.5` – Ab welchem Anteil an `V_Rd` die Querkraft die Bleche mindert, in denen sie steht (5.1.5.1).
-- `ROHR_KLASSE_4 = 'Ein Rundrohr der Klasse 4 rechnet das Werkzeug nicht – SIA 263 nennt…` – Warum ein Rundrohr der Klasse 4 nicht gerechnet wird ([[opencivil.stahlbau.widerstand#Fall.rohr_klasse_4|Fall.rohr_klasse_4]]).
+- `ROHR_KLASSE_4 = T('Ein Rundrohr der Klasse 4 rechnet das Werkzeug nicht – SIA 263 nen…` – Warum ein Rundrohr der Klasse 4 nicht gerechnet wird ([[opencivil.stahlbau.widerstand#Fall.rohr_klasse_4|Fall.rohr_klasse_4]]).
 - `KEIN_MOMENT = 0.001` – Ab welchem Moment ein Lastfall als Biegung gilt, in N·mm – wie beim Stahlbeton ([[opencivil.nachweis.schiefe_biegung#Konstanten|KEIN_MOMENT]], dort in Nm).
 
 ## Braucht

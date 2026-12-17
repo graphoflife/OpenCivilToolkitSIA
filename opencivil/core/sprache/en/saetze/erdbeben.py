@@ -201,8 +201,6 @@ SAETZE: Dict[str, str] = {
     "Ein zusammenhängender Teil: seine Trägheitsmomente sind die des Querschnitts.":
         "One connected part: its [Trägheitsmoment:pl] are those of the [Querschnitt:sg].",
     "Erdbebenzone {zone}": "[Erdbebenzone:Sg] {zone}",
-    "Erdbeschleunigung, wie beim Eigengewicht":
-        "Acceleration due to gravity, as for the [Eigengewicht:sg]",
     "Ersatzkraft für Abheben und Kippen": "[Ersatzkraft:Sg] for uplift and overturning",
     "Geschosse, von unten": "[Geschoss:Pl], from the bottom",
     (

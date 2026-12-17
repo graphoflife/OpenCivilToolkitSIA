@@ -1,5 +1,5 @@
 ---
-erzeugt: 535623af1dfa
+erzeugt: b7824ff753c2
 art: modul
 tags: [modul]
 ---
@@ -339,7 +339,6 @@ def rechne(self, e: Eingaben, p: Protokoll) -> dict
 ## Konstanten
 
 - `NULLKRAFT = 1e-06` – Unter diesem Anteil der groessten Kraft der Linie gilt eine Kraft als null – der erste Punkt einer gerissen beginnenden Linie traegt null bis auf die Schranke des Loesers.
-- `OHNE_BEWEHRUNG = 'ohne sie gibt es keine Momenten-Krümmungs-Linie.'` – Was eine Suche ohne Bewehrung sagt – in der Analyse und in der Platte.
 
 ## Braucht
 

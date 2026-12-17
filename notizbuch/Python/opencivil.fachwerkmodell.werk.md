@@ -1,5 +1,5 @@
 ---
-erzeugt: a4ec7a74a31c
+erzeugt: f831cfc3cd24
 art: modul
 tags: [modul]
 ---
@@ -139,7 +139,7 @@ keinen, nur eine Datei von Hand –, wo die Suche anhielt, was dünn blieb.
 - `NOCH_KEINES = T('Noch kein Fachwerk gesucht – {IM_FENSTER}.', IM_FENSTER=IM_FENSTER)`
 - `VERALTET = T('Das Fachwerk gehört zu einem früheren Stand: Scheibe, Lager, Laste…`
 - `UNLESBAR = T('Das gespeicherte Fachwerk lässt sich nicht lesen – neu suchen {IM_…`
-- `ANGEHALTEN = {Verfahren.GROUND_STRUCTURE: 'Die Suche wurde nach Runde {n} angehalt…` – Was ein angehaltenes Fachwerk ist, je Verfahren – `{n}` die letzte Runde oder der letzte Schritt.
+- `ANGEHALTEN = {Verfahren.GROUND_STRUCTURE: lambda n: T('Die Suche wurde nach Runde …` – Was ein angehaltenes Fachwerk ist, je Verfahren – `n` die letzte Runde oder der letzte Schritt.
 
 ## Braucht
 

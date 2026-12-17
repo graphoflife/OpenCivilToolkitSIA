@@ -123,6 +123,39 @@ Entschieden (Benutzer, 2026-12-17):
           bulbo d’ancoraggio
         - Ältere Sätze in `geotechnik` schreiben «Kap.» noch als Wort in der
           Übersetzung – auf «chap.»/«cap.» angleichen
+  - [x] Balkensystem (100), Erdbeben (34), Material (22), Stahlprofile,
+        Bewehrungssuche, Stahlbau und Verbund (72), von einem Helfer
+      - [ ] Fürs Gegenlesen, vom Helfer gemeldet:
+        - «Lager» im Balkensystem: bearing / appareil d’appui / apparecchio
+          d’appoggio – passt es zum Stabwerk?
+        - Erdbeben: «Eckperiode» Limit period / Période limite / Periodo
+          limite; «Dach» roof / toiture / copertura; «Bedeutungsbeiwert»
+          Importance factor
+        - Mauersteine eigene Wörter (Clay bricks, Briques de terre cuite,
+          Mattoni in laterizio, Calcium silicate bricks, Blocs de ciment)
+        - Holz: Bois massif résineux, Bois lamellé-collé, Legno lamellare
+          incollato di conifera
+        - Stahlbau «mitwirkende Breite»: largeur participante / larghezza
+          collaborante – in nachweis steht largeur efficace / larghezza
+          efficace: angleichen
+        - Verbund «Kammer» chamber / chambre / camera – gängiger Begriff?
+          «kammerbetoniert» partially encased
+        - it «X volte» als «moltiplicata per X» (volte = Gewölbe im Lexikon)
+  - [x] Querschnitt (151), Decke mit FEM (107), Spannungsanalyse (110),
+        Fachwerkmodell (37), von einem Helfer
+      - [ ] Fürs Gegenlesen, vom Helfer gemeldet:
+        - Ground Structure: en «layout optimisation», fr/it bleibt
+        - «Zugglieder» tension chords / membrures tendues / correnti tesi
+        - «reisst» umschrieben (produces a crack / fait apparaître une
+          fissure / provoca una fessura)
+        - Ecke fr «sommet», it «vertice»; Band fr «bande renforcée», it
+          «fascia»; fr Träger und Balken beide «poutre»
+  - [ ] Noch deutsch nach 8.5, von den Helfern gefunden:
+        `querschnitt/schubwaende.py` (Meldungen des WandFehler: ein
+        Parameter `T` verdeckt die Vorlage), `qa_holz_stabilitaet.py:271`
+        (f-String um die Holzart), `projekt/aufbau/aus_system.py` (`_WAHL`
+        in der Herleitung der Stellen), Namen der Fälle aus
+        `stabwerk/stellen.py` (gespeichert)
       - [ ] `werkzeug/sprache_umschreiben.py` setzt T(…) auch um
         Typverweise, assert-Meldungen und Schlüssel, verdoppelt Klammern in
         Texten, die später `.format` füllt, und übersieht eine lokale

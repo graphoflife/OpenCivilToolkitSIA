@@ -1,5 +1,5 @@
 ---
-erzeugt: b3b42802e10c
+erzeugt: 4997b92e0a04
 art: modul
 tags: [modul]
 ---
@@ -415,6 +415,10 @@ def beton_ecken(self) -> List[Tuple[Punkt, Baustoff]]
 
 Jede Ecke eines Polygons mit Material – fuer das Rissmoment, in mm.
 
+
+## Konstanten
+
+- `GITTER = {'grob': T('grob'), 'fein': T('fein')}` – Wie die beiden Gitter der Torsion in ihrer Tabelle heissen.
 
 ## Braucht
 

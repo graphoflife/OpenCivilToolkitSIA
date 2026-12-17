@@ -1,5 +1,5 @@
 ---
-erzeugt: af6132d42e24
+erzeugt: 9e181187a0ae
 art: modul
 tags: [modul]
 ---
@@ -93,6 +93,7 @@ def _versuche_text(ergebnis: Dickenergebnis) -> str
 
 - [[opencivil.bewehrungssuche.bewertung]]
 - [[opencivil.bewehrungssuche.laengs]]
+- [[opencivil.core.sprache]]
 
 ## Gebraucht von
 

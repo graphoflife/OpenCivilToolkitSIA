@@ -1,5 +1,5 @@
 ---
-erzeugt: 57c3a45d5a9e
+erzeugt: 6912baaf33d9
 art: modul
 tags: [modul]
 ---
@@ -235,12 +235,13 @@ Ob Beton im I-Profil den Flansch innen, den Steg beidseits deckt – siehe Datei
 - `BREITE_BETON = 0.8` – Wie breit der Beton nach dem Bild der Tabelle 3 mindestens ist: `b_c/b`.
 - `NEBEN = 1.0` – Wie weit neben dem Flansch und an wie vielen Stellen geprueft wird, ob Beton ihn deckt.
 - `STELLEN = 5`
-- `IN_DER_KAMMER = 'in der Kammer'` – Wie ein Stueck heisst, das in der Huelle eines Profils liegt – siehe Dateikopf.
+- `IN_DER_KAMMER = T('in der Kammer')` – Wie ein Stueck heisst, das in der Huelle eines Profils liegt – siehe Dateikopf.
 - `SEITE_AB = 1.0` – Wie weit die Schwerpunkte von Baustahl und Beton mindestens auseinander liegen, in mm, damit der Beton eine Seite hat.
 
 ## Braucht
 
 - [[opencivil.core.ebene]]
+- [[opencivil.core.sprache]]
 - [[opencivil.material.basis]]
 - [[opencivil.querschnitt.analyse]]
 - [[opencivil.querschnitt.bewehrungselemente]]

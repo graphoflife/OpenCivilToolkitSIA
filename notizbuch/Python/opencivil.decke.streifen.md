@@ -1,5 +1,5 @@
 ---
-erzeugt: 52d42841519e
+erzeugt: 722176aadde2
 art: modul
 tags: [modul]
 ---
@@ -448,7 +448,7 @@ Ob sich zwei Flächen aus konvexen Stücken mehr als berühren.
 - `RAND = 0.0001` – So weit über sein Ende hinaus sucht ein Durchlaufträger seine Lager, in m.
 - `STREIFEN_HOECHSTENS = 4000` – Mehr Streifen rechnet die Decke nicht – sonst warten Benutzer und Browser zu lange.
 - `PARALLEL = 1e-06` – Unter diesem Winkel gelten zwei Richtungen als parallel, in rad.
-- `AUF_NICHTS = Warum('er liegt auf nichts.', 'sie liegen auf nichts.', 'liegt sie au…` – Wo an einer Stelle kein Durchlaufträger ist.
+- `AUF_NICHTS = Warum(T('er liegt auf nichts.'), T('sie liegen auf nichts.'), T('lieg…` – Wo an einer Stelle kein Durchlaufträger ist.
 
 ## Braucht
 

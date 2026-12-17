@@ -1,5 +1,5 @@
 ---
-erzeugt: 56c5c60b9c35
+erzeugt: 9575f0ed52dd
 art: modul
 tags: [modul]
 ---
@@ -322,8 +322,8 @@ Herleitung braucht.
 - `E_cm: float` – Der Modul des Betons der Ecke, die zuerst reisst – Massstab des aequivalenten Moduls.
 - `staehle: Tuple[Baustoff, ...] = ()`
 - `ids: Mapping[str, str] = field(default_factory=dict)` – Kurzname -> Wert-ID der Eingaben, fuer die Herleitung: der Beton der Ecke, die zuerst reisst, und A, I – dazu die Zugfestigkeit jedes Betons unter ihrer eigenen ID, denn welche Ecke unter Zug zuerst reisst, haengt am Moment.
-- `ZUR_ANDEREN_ACHSE = 'Das Moment um die andere Achse, das ein unsymmetrischer Querschnitt …`
-- `DICKE_UNTER_ZUG = 'die kleinere Abmessung des Betons'`
+- `ZUR_ANDEREN_ACHSE = T('Das Moment um die andere Achse, das ein unsymmetrischer Querschnit…`
+- `DICKE_UNTER_ZUG = T('die kleinere Abmessung des Betons')`
 
 #### Schnittpaar.ebenen
 

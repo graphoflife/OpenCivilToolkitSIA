@@ -1,5 +1,5 @@
 ---
-erzeugt: fe49f59f8659
+erzeugt: 37d5e51ff305
 art: modul
 tags: [modul]
 ---
@@ -391,6 +391,7 @@ def _elastisch_gedrueckt(blech: Blech, linie: Linie) -> Tuple[Optional[float], b
 
 ## Braucht
 
+- [[opencivil.core.sprache]]
 - [[opencivil.material.basis]]
 - [[opencivil.querschnitt.analyse]]
 - [[opencivil.querschnitt.geometrie]]

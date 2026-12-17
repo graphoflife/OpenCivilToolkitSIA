@@ -214,9 +214,9 @@ $$
 \end{aligned}
 $$
 
-**Randabstände, Tiefen ab Oberkante und Bewehrungsquerschnitte**
+**Distances from edge, depths from the top face and areas of reinforcement**
 
-| Reinforcement | Direction | Steel | $\varnothing\ [\mathrm{mm}]$ | $s\ [\mathrm{mm}]$ | Randabstand [mm] | $z\ [\mathrm{mm}]$ | $A_s\ [\mathrm{mm}^2]$ |
+| Reinforcement | Direction | Steel | $\varnothing\ [\mathrm{mm}]$ | $s\ [\mathrm{mm}]$ | Distance from edge [mm] | $z\ [\mathrm{mm}]$ | $A_s\ [\mathrm{mm}^2]$ |
 | :--- | :--- | :--- | ---: | ---: | ---: | ---: | ---: |
 | layer 1 Basic reinforcement | y | B500B | $12$ | $150$ | $41$ | $259$ | $754$ |
 | layer 2 Basic reinforcement | x | B500B | $18$ | $150$ | $56$ | $244$ | $1696$ |
@@ -293,7 +293,7 @@ $$
 
 #### Positive moment (Tension at bottom)
 
-**Statische Höhe der Lage unten, ab dem gedrückten Rand oben**
+**Effective depth of the bottom layer, from the compressed top edge**
 
 $$
 d_{2,x} = z_{2,x} = 243.1\,\mathrm{mm}
@@ -359,7 +359,7 @@ $$
 
 #### Negative moment (Tension at top)
 
-**Statische Höhe der Lage oben, ab dem gedrückten Rand unten**
+**Effective depth of the top layer, from the compressed bottom edge**
 
 $$
 d_{3,x} = h - z_{3,x} = 300\,\mathrm{mm} - 53\,\mathrm{mm} = 247\,\mathrm{mm}
@@ -535,7 +535,7 @@ $$
 \end{aligned}
 $$
 
-**Statische Höhe der Lage unten, ab dem gedrückten Rand oben**
+**Effective depth of the bottom layer, from the compressed top edge**
 
 $$
 d_{2,x} = z_{2,x} = 243.1\,\mathrm{mm}
@@ -547,7 +547,7 @@ $$
 \rho_{u} = \frac{A_{s,2,x}}{b \cdot d_{2,x}} = \frac{2450\,\mathrm{mm}^{2}}{1000\,\mathrm{mm} \cdot 243.1\,\mathrm{mm}} = 0.01008
 $$
 
-**Statische Höhe der Lage oben, ab dem gedrückten Rand unten**
+**Effective depth of the top layer, from the compressed bottom edge**
 
 $$
 d_{3,x,g} = h - z_{3,x,g} = 300\,\mathrm{mm} - 53\,\mathrm{mm} = 247\,\mathrm{mm}
@@ -824,7 +824,7 @@ $$
 \end{aligned}
 $$
 
-**Statische Höhe der Lage unten, ab dem gedrückten Rand oben**
+**Effective depth of the bottom layer, from the compressed top edge**
 
 $$
 d^{+} = z_s^{+} = 243.1\,\mathrm{mm}
@@ -864,7 +864,7 @@ $$
 \end{aligned}
 $$
 
-**Statische Höhe der Lage oben, ab dem gedrückten Rand unten**
+**Effective depth of the top layer, from the compressed bottom edge**
 
 $$
 d^{-} = h - z_{3,x,g} = 300\,\mathrm{mm} - 53\,\mathrm{mm} = 247\,\mathrm{mm}
@@ -926,21 +926,21 @@ $$
 
 ### Cross-section analysis: Unterzug
 
-**Fläche und Schwerpunkt eines Polygons (Satz von Gauss)**
+**Area and centroid of a polygon (Gauss’s theorem)**
 
 $$
 A = \frac{1}{2} \sum_i c_i \qquad y_S = \frac{1}{6A} \sum_i (y_i + y_{i+1})\, c_i \qquad z_S = \frac{1}{6A} \sum_i (z_i + z_{i+1})\, c_i \qquad c_i = y_i\, z_{i+1} - y_{i+1}\, z_i
 $$
 
-**Trägheitsmomente eines Polygons, bezogen auf den Schwerpunkt**
+**Second moments of area of a polygon, about the centroid**
 
 $$
 I_y = \frac{1}{12} \sum_i (z_i^2 + z_i z_{i+1} + z_{i+1}^2)\, c_i - A\, z_S^2\qquad I_z = \frac{1}{12} \sum_i (y_i^2 + y_i y_{i+1} + y_{i+1}^2)\, c_i - A\, y_S^2
 $$
 
-**Polygone des Querschnitts**
+**Polygons of the cross-section**
 
-| Polygon | Material | liegt in | Corners | $\pm A\ [\mathrm{mm}^2]$ | $y_S\ [\mathrm{mm}]$ | $z_S\ [\mathrm{mm}]$ |
+| Polygon | Material | lies in | Corners | $\pm A\ [\mathrm{mm}^2]$ | $y_S\ [\mathrm{mm}]$ | $z_S\ [\mathrm{mm}]$ |
 | :--- | :--- | :--- | ---: | ---: | ---: | ---: |
 | Polygon 1 | C30/37 | – | $4$ | $180000$ | $150.0$ | $300.0$ |
 
@@ -980,7 +980,7 @@ $$
 I_{yz} = 0\,\cdot 10^{6}\,\mathrm{mm}^{4}
 $$
 
-**Teilung einer Stablinie: gleiche Felder, auf die Länge gerundet**
+**Bar spacing of a bar line: equal intervals, rounded to the length**
 
 $$
 s = \frac{L}{m} \qquad m = \mathrm{runde}\left(\frac{L}{s_{gewählt}}\right)
@@ -999,7 +999,7 @@ $$
 A_{s,tot} = 1169\,\mathrm{mm}^{2}
 $$
 
-**Bügelquerschnitt je Länge einer Schubwand (n Schnitte)**
+**Stirrup area per length of a shear wall (n legs)**
 
 $$
 \frac{A_{sw}}{s} = \frac{n \cdot \pi\, \varnothing^2 / 4}{s}
@@ -1026,7 +1026,7 @@ $$
 \alpha_{eff} = \frac{M_{Rd}}{M_{Ed}} \qquad M = \sqrt{M_y^2 + M_z^2}
 $$
 
-**Werkstoffgesetz C30/37, Bemessungswerte: Beiwert der Parabel** *(SIA 262:2025, 4.2.1.6, (27); lower bound 1 by default)*
+**Constitutive law C30/37, Design values: parabola coefficient** *(SIA 262:2025, 4.2.1.6, (27); lower bound 1 by default)*
 
 $$
 k_{\sigma} = \max\left(1;\ \frac{E_{cm}}{400 \cdot f_{cd}}\right) = \max\left(1;\ \frac{33620\,\mathrm{N}/\mathrm{mm}^{2}}{400 \cdot 20\,\mathrm{N}/\mathrm{mm}^{2}}\right) = 4.2
@@ -1324,21 +1324,21 @@ $$
 
 ### Cross-section analysis: Kern aus vier Wänden
 
-**Fläche und Schwerpunkt eines Polygons (Satz von Gauss)**
+**Area and centroid of a polygon (Gauss’s theorem)**
 
 $$
 A = \frac{1}{2} \sum_i c_i \qquad y_S = \frac{1}{6A} \sum_i (y_i + y_{i+1})\, c_i \qquad z_S = \frac{1}{6A} \sum_i (z_i + z_{i+1})\, c_i \qquad c_i = y_i\, z_{i+1} - y_{i+1}\, z_i
 $$
 
-**Trägheitsmomente eines Polygons, bezogen auf den Schwerpunkt**
+**Second moments of area of a polygon, about the centroid**
 
 $$
 I_y = \frac{1}{12} \sum_i (z_i^2 + z_i z_{i+1} + z_{i+1}^2)\, c_i - A\, z_S^2\qquad I_z = \frac{1}{12} \sum_i (y_i^2 + y_i y_{i+1} + y_{i+1}^2)\, c_i - A\, y_S^2
 $$
 
-**Polygone des Querschnitts**
+**Polygons of the cross-section**
 
-| Polygon | Material | liegt in | Corners | $\pm A\ [\mathrm{mm}^2]$ | $y_S\ [\mathrm{mm}]$ | $z_S\ [\mathrm{mm}]$ |
+| Polygon | Material | lies in | Corners | $\pm A\ [\mathrm{mm}^2]$ | $y_S\ [\mathrm{mm}]$ | $z_S\ [\mathrm{mm}]$ |
 | :--- | :--- | :--- | ---: | ---: | ---: | ---: |
 | Polygon 1 | C30/37 | – | $4$ | $1250000$ | $6000.0$ | $125.0$ |
 | Polygon 2 | C30/37 | – | $4$ | $1250000$ | $6000.0$ | $9875.0$ |
@@ -1381,7 +1381,7 @@ $$
 I_{yz} = 0\,\cdot 10^{6}\,\mathrm{mm}^{4}
 $$
 
-**Teilung einer Stablinie: gleiche Felder, auf die Länge gerundet**
+**Bar spacing of a bar line: equal intervals, rounded to the length**
 
 $$
 s = \frac{L}{m} \qquad m = \mathrm{runde}\left(\frac{L}{s_{gewählt}}\right)
@@ -1418,7 +1418,7 @@ $$
 \alpha_{eff} = \frac{M_{Rd}}{M_{Ed}} \qquad M = \sqrt{M_y^2 + M_z^2}
 $$
 
-**Werkstoffgesetz C30/37, Bemessungswerte: Beiwert der Parabel** *(SIA 262:2025, 4.2.1.6, (27); lower bound 1 by default)*
+**Constitutive law C30/37, Design values: parabola coefficient** *(SIA 262:2025, 4.2.1.6, (27); lower bound 1 by default)*
 
 $$
 k_{\sigma} = \max\left(1;\ \frac{E_{cm}}{400 \cdot f_{cd}}\right) = \max\left(1;\ \frac{33620\,\mathrm{N}/\mathrm{mm}^{2}}{400 \cdot 20\,\mathrm{N}/\mathrm{mm}^{2}}\right) = 4.2
@@ -1539,55 +1539,55 @@ $$
 I_{y,\text{Q1}} = \frac{b_{\text{Q1}} \cdot \left(h_{\text{Q1}}\right)^{3}}{12} = \frac{300\,\mathrm{mm} \cdot \left(300\,\mathrm{mm}\right)^{3}}{12} = 675\,\cdot 10^{6}\,\mathrm{mm}^{4}
 $$
 
-**Querschnittsfläche, «Unterzug» (Bruttoquerschnitt der Querschnittsanalyse «Unterzug»)**
+**Cross-section area, “Unterzug” (gross cross-section of the Cross-section analysis “Unterzug”)**
 
 $$
 A_{\text{Q2}} = 180000\,\mathrm{mm}^{2}
 $$
 
-**Flächenträgheitsmoment, «Unterzug» (Bruttoquerschnitt der Querschnittsanalyse «Unterzug»)**
+**Second moment of area, “Unterzug” (gross cross-section of the Cross-section analysis “Unterzug”)**
 
 $$
 I_{\text{Q2}} = 5400\,\cdot 10^{6}\,\mathrm{mm}^{4}
 $$
 
-**Dehnsteifigkeit, «Stütze 300×300» aus C30/37**
+**Axial stiffness, “Stütze 300×300” of C30/37**
 
 $$
 EA_{\text{Q1}} = E_{cm} \cdot A_{\text{Q1}} = 33620\,\mathrm{N}/\mathrm{mm}^{2} \cdot 90000\,\mathrm{mm}^{2} = 3026\,\mathrm{MN}
 $$
 
-**Biegesteifigkeit, «Stütze 300×300» aus C30/37**
+**Flexural stiffness, “Stütze 300×300” of C30/37**
 
 $$
 EI_{\text{Q1}} = E_{cm} \cdot I_{y,\text{Q1}} = 33620\,\mathrm{N}/\mathrm{mm}^{2} \cdot 675\,\cdot 10^{6}\,\mathrm{mm}^{4} = 22693\,\mathrm{kNm}^{2}
 $$
 
-**Erdbeschleunigung für das Eigengewicht (nach Vorgabe des Benutzers)**
+**Gravitational acceleration for the self-weight (as set by the user)**
 
 $$
 g = 10\,\mathrm{m}/\mathrm{s}^{2}
 $$
 
-**Eigengewicht, «Stütze 300×300» aus C30/37**
+**Self-weight, “Stütze 300×300” of C30/37**
 
 $$
 g_{k,\text{Q1}} = \rho_{sb} \cdot g \cdot A_{\text{Q1}} = 2500\,\mathrm{kg}/\mathrm{m}^{3} \cdot 10\,\mathrm{m}/\mathrm{s}^{2} \cdot 90000\,\mathrm{mm}^{2} = 2.25\,\mathrm{kN}/\mathrm{m}
 $$
 
-**Dehnsteifigkeit, «Unterzug» aus C30/37**
+**Axial stiffness, “Unterzug” of C30/37**
 
 $$
 EA_{\text{Q2}} = E_{cm} \cdot A_{\text{Q2}} = 33620\,\mathrm{N}/\mathrm{mm}^{2} \cdot 180000\,\mathrm{mm}^{2} = 6052\,\mathrm{MN}
 $$
 
-**Biegesteifigkeit, «Unterzug» aus C30/37**
+**Flexural stiffness, “Unterzug” of C30/37**
 
 $$
 EI_{\text{Q2}} = E_{cm} \cdot I_{\text{Q2}} = 33620\,\mathrm{N}/\mathrm{mm}^{2} \cdot 5400\,\cdot 10^{6}\,\mathrm{mm}^{4} = 181547\,\mathrm{kNm}^{2}
 $$
 
-**Eigengewicht, «Unterzug» aus C30/37**
+**Self-weight, “Unterzug” of C30/37**
 
 $$
 g_{k,\text{Q2}} = \rho_{sb} \cdot g \cdot A_{\text{Q2}} = 2500\,\mathrm{kg}/\mathrm{m}^{3} \cdot 10\,\mathrm{m}/\mathrm{s}^{2} \cdot 180000\,\mathrm{mm}^{2} = 4.5\,\mathrm{kN}/\mathrm{m}
@@ -1595,7 +1595,7 @@ $$
 
 > **Assumption:** Stiffness: E\_cm of the concrete, E\_a of the structural steel or the E of a user-defined material; for a cross-section from a slab or a cross-section analysis, optionally its E\_eq at N and M, a secant stiffness (SIA 262:2025, 4.1.4.1.2). Calculated on the uncracked cross-section, as the standard generally provides for the analysis (4.1.4.1.3), but without the reinforcement and without shear deformation. Equilibrium on the undeformed system (first-order theory): this holds as long as second-order effects remain small (4.1.3.2.2). Slender structural members in compression are to be verified according to 4.3.7; an inclination according to 4.1.3.2.3, (17) can be applied as a horizontal load.
 
-> **Assumption:** Die Durchbiegung w misst jeder Stab gegen die Gerade zwischen seinen Enden. Die Norm misst gegenüber den Auflagern (SIA 262:2025, 4.4.3.1.1), beim Kragarm über die doppelte Länge (SIA 260:2013, 1.2.2): dasselbe nur, wo ein Stab von Auflager zu Auflager reicht – ein Knoten im Feld oder ein Kragarm geben hier weniger. Und w gilt kurzzeitig am ungerissenen Querschnitt, die untere Grenze (SIA 262:2025, 4.4.3.2.2); Risse und Kriechen fehlen.
+> **Assumption:** Each member measures the deflection w against the straight line between its ends. The standard measures from the supports (SIA 262:2025, 4.4.3.1.1), for a cantilever over twice the length (SIA 260:2013, 1.2.2): the same only where a member reaches from support to support – a node within the span or a cantilever give less here. And w applies short-term to the uncracked cross-section, the lower bound (SIA 262:2025, 4.4.3.2.2); cracks and creep are not included.
 
 **Bars**
 
@@ -1603,40 +1603,40 @@ $$
 | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: |
 | L1 | K1 – K2 | $4.000$ | $90.0$ | Stütze 300×300 | $3026$ | $22693$ | – | – |
 | L2 | K2 – K3 | $6.000$ | $0.0$ | Unterzug | $6052$ | $181547$ | – | – |
-| L3 | K3 – K4 | $4.000$ | $-90.0$ | Stütze 300×300 | $3026$ | $22693$ | Anfang | – |
+| L3 | K3 – K4 | $4.000$ | $-90.0$ | Stütze 300×300 | $3026$ | $22693$ | Start | – |
 
 **Support**
 
 | Support | Nodes | $x$ | $z$ | $\varphi$ |
 | ---: | ---: | ---: | ---: | ---: |
-| A1 | K1 | fest | fest | fest |
-| A2 | K4 | fest | fest | frei |
+| A1 | K1 | fixed | fixed | fixed |
+| A2 | K4 | fixed | fixed | free |
 
-**Steifigkeitsmatrix eines Stabs, in seinen Achsen**
+**Stiffness matrix of a member, in its axes**
 
 $$
 \mathbf{k} = \begin{bmatrix} \frac{EA}{L} & 0 & 0 & -\frac{EA}{L} & 0 & 0 \\ 0 & \frac{12EI}{L^3} & \frac{6EI}{L^2} & 0 & -\frac{12EI}{L^3} & \frac{6EI}{L^2} \\ 0 & \frac{6EI}{L^2} & \frac{4EI}{L} & 0 & -\frac{6EI}{L^2} & \frac{2EI}{L} \\ -\frac{EA}{L} & 0 & 0 & \frac{EA}{L} & 0 & 0 \\ 0 & -\frac{12EI}{L^3} & -\frac{6EI}{L^2} & 0 & \frac{12EI}{L^3} & -\frac{6EI}{L^2} \\ 0 & \frac{6EI}{L^2} & \frac{2EI}{L} & 0 & -\frac{6EI}{L^2} & \frac{4EI}{L} \end{bmatrix}
 $$
 
-**Von den Achsen des Systems in die des Stabs**
+**From the axes of the system to those of the member**
 
 $$
 \mathbf{d} = \mathbf{T} \cdot \mathbf{d}_{glob} \qquad \mathbf{T} = \begin{bmatrix} \mathbf{R} & \mathbf{0} \\ \mathbf{0} & \mathbf{R} \end{bmatrix} \qquad \mathbf{R} = \begin{bmatrix} \cos\alpha & \sin\alpha & 0 \\ -\sin\alpha & \cos\alpha & 0 \\ 0 & 0 & 1 \end{bmatrix}
 $$
 
-**Arbeitsgleiche Knotenkräfte der Lasten auf einem Stab**
+**Work-equivalent nodal forces of the loads on a member**
 
 $$
 f_i = \int_0^L N_i(x) \cdot p(x)\,\mathrm{d}x + \int_0^L N_i'(x) \cdot m(x)\,\mathrm{d}x + \sum_j N_i(a_j) \cdot P_j + \sum_j N_i'(a_j) \cdot M_j
 $$
 
-**Gesamtsteifigkeitsmatrix und Gleichungssystem**
+**Global stiffness matrix and system of equations**
 
 $$
 \mathbf{K} = \sum_{\text{Stäbe}} \mathbf{T}^{\mathsf{T}} \cdot \mathbf{k} \cdot \mathbf{T} \qquad \mathbf{K} \cdot \mathbf{x} = \mathbf{F}
 $$
 
-Ein Gelenk gibt dem Stabende eine eigene Drehung als Unbekannte; der Knoten dreht sich unabhängig davon.
+A hinge gives the end of the member its own rotation as an unknown; the node rotates independently of it.
 
 **Stiffness matrix L1, L = 4.000 m (kN, m)**
 
@@ -1656,35 +1656,35 @@ $$
 \mathbf{k}_{\text{L3}} = \begin{bmatrix} 756444 & 0 & 0 & -756444 & 0 & 0 \\ 0 & 4255 & 8510 & 0 & -4255 & 8510 \\ 0 & 8510 & 22693 & 0 & -8510 & 11347 \\ -756444 & 0 & 0 & 756444 & 0 & 0 \\ 0 & -4255 & -8510 & 0 & 4255 & -8510 \\ 0 & 8510 & 11347 & 0 & -8510 & 22693 \end{bmatrix}
 $$
 
-**Schnittgrössen aus den Kräften an den Stabenden**
+**Internal forces from the forces at the ends of the member**
 
 $$
 N(0) = -s_{u,a} \qquad V(0) = s_{v,a} \qquad M(0) = -s_{\theta,a} \qquad \frac{\mathrm{d}N}{\mathrm{d}x} = -p_x \qquad \frac{\mathrm{d}V}{\mathrm{d}x} = p_y \qquad \frac{\mathrm{d}M}{\mathrm{d}x} = V - m
 $$
 
-**Biegelinie und Längsverschiebung**
+**Elastic curve and longitudinal displacement**
 
 $$
 v'' = \frac{M}{EI} \qquad u' = \frac{N}{EA}
 $$
 
-8 Unbekannte: 1. u\_x(K2), 2. u\_z(K2), 3. φ(K2), 4. u\_x(K3), 5. u\_z(K3), 6. φ(K3), 7. φ(L3, Anfang), 8. φ(K4).
+8 unknowns: 1. u\_x(K2), 2. u\_z(K2), 3. φ(K2), 4. u\_x(K3), 5. u\_z(K3), 6. φ(K3), 7. φ(L3, Start), 8. φ(K4).
 
-**Gesamtsteifigkeitsmatrix (kN, m)**
+**Global stiffness matrix (kN, m)**
 
 $$
 \mathbf{K} = \begin{bmatrix} 1.013 \cdot 10^{6} & 0 & 8510 & -1.009 \cdot 10^{6} & 0 & 0 & 0 & 0 \\ 0 & 766530 & 30258 & 0 & -10086 & 30258 & 0 & 0 \\ 8510 & 30258 & 143724 & 0 & -30258 & 60516 & 0 & 0 \\ -1.009 \cdot 10^{6} & 0 & 0 & 1.013 \cdot 10^{6} & 0 & 0 & 8510 & 8510 \\ 0 & -10086 & -30258 & 0 & 766530 & -30258 & 0 & 0 \\ 0 & 30258 & 60516 & 0 & -30258 & 121031 & 0 & 0 \\ 0 & 0 & 0 & 8510 & 0 & 0 & 22693 & 11347 \\ 0 & 0 & 0 & 8510 & 0 & 0 & 11347 & 22693 \end{bmatrix}
 $$
 
-#### Lastfall «Eigengewicht»
+#### Load case “Eigengewicht”
 
-**Lastvektor (kN, kNm) und Lösung (m, rad)**
+**Load vector (kN, kNm) and solution (m, rad)**
 
 $$
 \mathbf{F} = \begin{bmatrix} 0 \\ -18.00 \\ -13.50 \\ 0 \\ -18.00 \\ 13.50 \\ 0 \\ 0 \end{bmatrix} \qquad \mathbf{x} = \mathbf{K}^{-1} \cdot \mathbf{F} = \begin{bmatrix} 4.198 \cdot 10^{-4} \\ -2.406 \cdot 10^{-5} \\ -2.099 \cdot 10^{-4} \\ 4.198 \cdot 10^{-4} \\ -2.353 \cdot 10^{-5} \\ 2.166 \cdot 10^{-4} \\ -1.049 \cdot 10^{-4} \\ -1.049 \cdot 10^{-4} \end{bmatrix}
 $$
 
-**Verschiebungen der Knoten**
+**Displacements of the nodes**
 
 | Nodes | $u_x\ [\mathrm{mm}]$ | $u_z\ [\mathrm{mm}]$ | $\varphi\ [\mathrm{mrad}]$ |
 | ---: | ---: | ---: | ---: |
@@ -1693,7 +1693,7 @@ $$
 | K3 | $0.42$ | $-0.02$ | $0.217$ |
 | K4 | $0.00$ | $0.00$ | $-0.105$ |
 
-**Schnittgrössen an den Stabenden**
+**Internal forces at the ends of the members**
 
 | Member | $N_{a}\ [\mathrm{kN}]$ | $V_{a}\ [\mathrm{kN}]$ | $M_{a}\ [\mathrm{kNm}]$ | $N_{b}\ [\mathrm{kN}]$ | $V_{b}\ [\mathrm{kN}]$ | $M_{b}\ [\mathrm{kNm}]$ |
 | ---: | ---: | ---: | ---: | ---: | ---: | ---: |
@@ -1701,16 +1701,16 @@ $$
 | L2 | $0.0$ | $13.7$ | $-1.2$ | $0.0$ | $-13.3$ | $0.0$ |
 | L3 | $-13.3$ | $0.0$ | $0.0$ | $-22.3$ | $0.0$ | $0.0$ |
 
-**Lagerkräfte, auf das Tragwerk**
+**Support reactions, acting on the structure**
 
 | Support | $R_x\ [\mathrm{kN}]$ | $R_z\ [\mathrm{kN}]$ | $M\ [\mathrm{kNm}]$ |
 | ---: | ---: | ---: | ---: |
 | A1 (K1) | $0.0$ | $22.7$ | $1.2$ |
 | A2 (K4) | $0.0$ | $22.3$ | $0.0$ |
 
-**Extremwerte**
+**Extreme values**
 
-| Member | Quantity | kleinst | $x\ [\mathrm{m}]$ | largest | $x\ [\mathrm{m}]$ |
+| Member | Quantity | smallest | $x\ [\mathrm{m}]$ | largest | $x\ [\mathrm{m}]$ |
 | ---: | ---: | ---: | ---: | ---: | ---: |
 | L1 | $N$ | $-22.7\ \mathrm{kN}$ | $0.00$ | $-13.7\ \mathrm{kN}$ | $4.00$ |
 | L1 | $V$ | $0.0\ \mathrm{kN}$ | $0.00$ | $0.0\ \mathrm{kN}$ | $0.00$ |
@@ -1725,9 +1725,9 @@ $$
 | L3 | $M$ | $0.0\ \mathrm{kNm}$ | $0.00$ | $0.0\ \mathrm{kNm}$ | $0.00$ |
 | L3 | $w$ | $0.00\ \mathrm{mm}$ | $0.00$ | $0.00\ \mathrm{mm}$ | $0.00$ |
 
-Grösste Durchbiegung gegen die Sehne eines Stabs: L2, w = 0.40 mm bei x = 3.02 m.
+Largest deflection relative to the chord of a member: L2, w = 0.40 mm at x = 3.02 m.
 
-**Gleichgewichtsprobe (Moment um den Ursprung)**
+**Equilibrium check (moment about the origin)**
 
 |  | Loads | Support | Sum |  |
 | ---: | ---: | ---: | ---: | ---: |
@@ -1735,15 +1735,15 @@ Grösste Durchbiegung gegen die Sehne eines Stabs: L2, w = 0.40 mm bei x = 3.02 
 | $\sum F_z$ | $-45.000$ | $45.000$ | $0.000$ | kN |
 | $\sum M_0$ | $-135.000$ | $135.000$ | $0.000$ | kNm |
 
-#### Lastfall «Auflast»
+#### Load case “Auflast”
 
-**Lastvektor (kN, kNm) und Lösung (m, rad)**
+**Load vector (kN, kNm) and solution (m, rad)**
 
 $$
 \mathbf{F} = \begin{bmatrix} 0 \\ -60.00 \\ -60.00 \\ 0 \\ -60.00 \\ 60.00 \\ 0 \\ 0 \end{bmatrix} \qquad \mathbf{x} = \mathbf{K}^{-1} \cdot \mathbf{F} = \begin{bmatrix} 0.001866 \\ -8.048 \cdot 10^{-5} \\ -9.328 \cdot 10^{-4} \\ 0.001866 \\ -7.815 \cdot 10^{-5} \\ 9.627 \cdot 10^{-4} \\ -4.664 \cdot 10^{-4} \\ -4.664 \cdot 10^{-4} \end{bmatrix}
 $$
 
-**Verschiebungen der Knoten**
+**Displacements of the nodes**
 
 | Nodes | $u_x\ [\mathrm{mm}]$ | $u_z\ [\mathrm{mm}]$ | $\varphi\ [\mathrm{mrad}]$ |
 | ---: | ---: | ---: | ---: |
@@ -1752,7 +1752,7 @@ $$
 | K3 | $1.87$ | $-0.08$ | $0.963$ |
 | K4 | $0.00$ | $0.00$ | $-0.466$ |
 
-**Schnittgrössen an den Stabenden**
+**Internal forces at the ends of the members**
 
 | Member | $N_{a}\ [\mathrm{kN}]$ | $V_{a}\ [\mathrm{kN}]$ | $M_{a}\ [\mathrm{kNm}]$ | $N_{b}\ [\mathrm{kN}]$ | $V_{b}\ [\mathrm{kN}]$ | $M_{b}\ [\mathrm{kNm}]$ |
 | ---: | ---: | ---: | ---: | ---: | ---: | ---: |
@@ -1760,16 +1760,16 @@ $$
 | L2 | $0.0$ | $60.9$ | $-5.3$ | $0.0$ | $-59.1$ | $0.0$ |
 | L3 | $-59.1$ | $0.0$ | $0.0$ | $-59.1$ | $0.0$ | $0.0$ |
 
-**Lagerkräfte, auf das Tragwerk**
+**Support reactions, acting on the structure**
 
 | Support | $R_x\ [\mathrm{kN}]$ | $R_z\ [\mathrm{kN}]$ | $M\ [\mathrm{kNm}]$ |
 | ---: | ---: | ---: | ---: |
 | A1 (K1) | $0.0$ | $60.9$ | $5.3$ |
 | A2 (K4) | $0.0$ | $59.1$ | $0.0$ |
 
-**Extremwerte**
+**Extreme values**
 
-| Member | Quantity | kleinst | $x\ [\mathrm{m}]$ | largest | $x\ [\mathrm{m}]$ |
+| Member | Quantity | smallest | $x\ [\mathrm{m}]$ | largest | $x\ [\mathrm{m}]$ |
 | ---: | ---: | ---: | ---: | ---: | ---: |
 | L1 | $N$ | $-60.9\ \mathrm{kN}$ | $0.00$ | $-60.9\ \mathrm{kN}$ | $0.00$ |
 | L1 | $V$ | $0.0\ \mathrm{kN}$ | $0.00$ | $0.0\ \mathrm{kN}$ | $0.00$ |
@@ -1784,9 +1784,9 @@ $$
 | L3 | $M$ | $0.0\ \mathrm{kNm}$ | $0.00$ | $0.0\ \mathrm{kNm}$ | $0.00$ |
 | L3 | $w$ | $0.00\ \mathrm{mm}$ | $0.00$ | $0.00\ \mathrm{mm}$ | $0.00$ |
 
-Grösste Durchbiegung gegen die Sehne eines Stabs: L2, w = 1.79 mm bei x = 3.02 m.
+Largest deflection relative to the chord of a member: L2, w = 1.79 mm at x = 3.02 m.
 
-**Gleichgewichtsprobe (Moment um den Ursprung)**
+**Equilibrium check (moment about the origin)**
 
 |  | Loads | Support | Sum |  |
 | ---: | ---: | ---: | ---: | ---: |
@@ -1794,15 +1794,15 @@ Grösste Durchbiegung gegen die Sehne eines Stabs: L2, w = 1.79 mm bei x = 3.02 
 | $\sum F_z$ | $-120.000$ | $120.000$ | $0.000$ | kN |
 | $\sum M_0$ | $-360.000$ | $360.000$ | $0.000$ | kNm |
 
-#### Lastfall «Wind»
+#### Load case “Wind”
 
-**Lastvektor (kN, kNm) und Lösung (m, rad)**
+**Load vector (kN, kNm) and solution (m, rad)**
 
 $$
 \mathbf{F} = \begin{bmatrix} 6.000 \\ 0 \\ 4.000 \\ 0 \\ 0 \\ 0 \\ 0 \\ 0 \end{bmatrix} \qquad \mathbf{x} = \mathbf{K}^{-1} \cdot \mathbf{F} = \begin{bmatrix} 0.001577 \\ 1.658 \cdot 10^{-6} \\ -8.347 \cdot 10^{-5} \\ 0.001577 \\ -1.658 \cdot 10^{-6} \\ 4.090 \cdot 10^{-5} \\ -3.943 \cdot 10^{-4} \\ -3.943 \cdot 10^{-4} \end{bmatrix}
 $$
 
-**Verschiebungen der Knoten**
+**Displacements of the nodes**
 
 | Nodes | $u_x\ [\mathrm{mm}]$ | $u_z\ [\mathrm{mm}]$ | $\varphi\ [\mathrm{mrad}]$ |
 | ---: | ---: | ---: | ---: |
@@ -1811,7 +1811,7 @@ $$
 | K3 | $1.58$ | $0.00$ | $0.041$ |
 | K4 | $0.00$ | $0.00$ | $-0.394$ |
 
-**Schnittgrössen an den Stabenden**
+**Internal forces at the ends of the members**
 
 | Member | $N_{a}\ [\mathrm{kN}]$ | $V_{a}\ [\mathrm{kN}]$ | $M_{a}\ [\mathrm{kNm}]$ | $N_{b}\ [\mathrm{kN}]$ | $V_{b}\ [\mathrm{kN}]$ | $M_{b}\ [\mathrm{kNm}]$ |
 | ---: | ---: | ---: | ---: | ---: | ---: | ---: |
@@ -1819,16 +1819,16 @@ $$
 | L2 | $0.0$ | $-1.3$ | $7.5$ | $0.0$ | $-1.3$ | $0.0$ |
 | L3 | $-1.3$ | $0.0$ | $0.0$ | $-1.3$ | $0.0$ | $0.0$ |
 
-**Lagerkräfte, auf das Tragwerk**
+**Support reactions, acting on the structure**
 
 | Support | $R_x\ [\mathrm{kN}]$ | $R_z\ [\mathrm{kN}]$ | $M\ [\mathrm{kNm}]$ |
 | ---: | ---: | ---: | ---: |
 | A1 (K1) | $-12.0$ | $-1.3$ | $16.5$ |
 | A2 (K4) | $0.0$ | $1.3$ | $0.0$ |
 
-**Extremwerte**
+**Extreme values**
 
-| Member | Quantity | kleinst | $x\ [\mathrm{m}]$ | largest | $x\ [\mathrm{m}]$ |
+| Member | Quantity | smallest | $x\ [\mathrm{m}]$ | largest | $x\ [\mathrm{m}]$ |
 | ---: | ---: | ---: | ---: | ---: | ---: |
 | L1 | $N$ | $1.3\ \mathrm{kN}$ | $0.00$ | $1.3\ \mathrm{kN}$ | $0.00$ |
 | L1 | $V$ | $0.0\ \mathrm{kN}$ | $4.00$ | $12.0\ \mathrm{kN}$ | $0.00$ |
@@ -1843,9 +1843,9 @@ $$
 | L3 | $M$ | $0.0\ \mathrm{kNm}$ | $0.00$ | $0.0\ \mathrm{kNm}$ | $0.00$ |
 | L3 | $w$ | $0.00\ \mathrm{mm}$ | $0.00$ | $0.00\ \mathrm{mm}$ | $0.00$ |
 
-Grösste Durchbiegung gegen die Sehne eines Stabs: L1, w = 0.15 mm bei x = 3.00 m.
+Largest deflection relative to the chord of a member: L1, w = 0.15 mm at x = 3.00 m.
 
-**Gleichgewichtsprobe (Moment um den Ursprung)**
+**Equilibrium check (moment about the origin)**
 
 |  | Loads | Support | Sum |  |
 | ---: | ---: | ---: | ---: | ---: |
@@ -1853,17 +1853,17 @@ Grösste Durchbiegung gegen die Sehne eines Stabs: L1, w = 0.15 mm bei x = 3.00 
 | $\sum F_z$ | $0.000$ | $0.000$ | $0.000$ | kN |
 | $\sum M_0$ | $-24.000$ | $24.000$ | $0.000$ | kNm |
 
-#### Kombination «GZT»
+#### Combination “GZT”
 
 1\.35 · Eigengewicht + 1.35 · Auflast + 1.5 · Wind
 
-**Lastvektor (kN, kNm) und Lösung (m, rad)**
+**Load vector (kN, kNm) and solution (m, rad)**
 
 $$
 \mathbf{F} = \begin{bmatrix} 9.000 \\ -105.3 \\ -93.22 \\ 0 \\ -105.3 \\ 99.23 \\ 0 \\ 0 \end{bmatrix} \qquad \mathbf{x} = \mathbf{K}^{-1} \cdot \mathbf{F} = \begin{bmatrix} 0.005451 \\ -1.386 \cdot 10^{-4} \\ -0.001668 \\ 0.005451 \\ -1.398 \cdot 10^{-4} \\ 0.001653 \\ -0.001363 \\ -0.001363 \end{bmatrix}
 $$
 
-**Verschiebungen der Knoten**
+**Displacements of the nodes**
 
 | Nodes | $u_x\ [\mathrm{mm}]$ | $u_z\ [\mathrm{mm}]$ | $\varphi\ [\mathrm{mrad}]$ |
 | ---: | ---: | ---: | ---: |
@@ -1872,7 +1872,7 @@ $$
 | K3 | $5.45$ | $-0.14$ | $1.653$ |
 | K4 | $0.00$ | $0.00$ | $-1.363$ |
 
-**Schnittgrössen an den Stabenden**
+**Internal forces at the ends of the members**
 
 | Member | $N_{a}\ [\mathrm{kN}]$ | $V_{a}\ [\mathrm{kN}]$ | $M_{a}\ [\mathrm{kNm}]$ | $N_{b}\ [\mathrm{kN}]$ | $V_{b}\ [\mathrm{kN}]$ | $M_{b}\ [\mathrm{kNm}]$ |
 | ---: | ---: | ---: | ---: | ---: | ---: | ---: |
@@ -1880,16 +1880,16 @@ $$
 | L2 | $0.0$ | $98.8$ | $2.5$ | $0.0$ | $-99.6$ | $0.0$ |
 | L3 | $-99.6$ | $0.0$ | $0.0$ | $-111.8$ | $0.0$ | $0.0$ |
 
-**Lagerkräfte, auf das Tragwerk**
+**Support reactions, acting on the structure**
 
 | Support | $R_x\ [\mathrm{kN}]$ | $R_z\ [\mathrm{kN}]$ | $M\ [\mathrm{kNm}]$ |
 | ---: | ---: | ---: | ---: |
 | A1 (K1) | $-18.0$ | $111.0$ | $33.5$ |
 | A2 (K4) | $0.0$ | $111.8$ | $0.0$ |
 
-**Extremwerte**
+**Extreme values**
 
-| Member | Quantity | kleinst | $x\ [\mathrm{m}]$ | largest | $x\ [\mathrm{m}]$ |
+| Member | Quantity | smallest | $x\ [\mathrm{m}]$ | largest | $x\ [\mathrm{m}]$ |
 | ---: | ---: | ---: | ---: | ---: | ---: |
 | L1 | $N$ | $-111.0\ \mathrm{kN}$ | $0.00$ | $-98.8\ \mathrm{kN}$ | $4.00$ |
 | L1 | $V$ | $0.0\ \mathrm{kN}$ | $4.00$ | $18.0\ \mathrm{kN}$ | $0.00$ |
@@ -1904,9 +1904,9 @@ $$
 | L3 | $M$ | $0.0\ \mathrm{kNm}$ | $0.00$ | $0.0\ \mathrm{kNm}$ | $0.00$ |
 | L3 | $w$ | $0.00\ \mathrm{mm}$ | $0.00$ | $0.00\ \mathrm{mm}$ | $0.00$ |
 
-Grösste Durchbiegung gegen die Sehne eines Stabs: L2, w = 3.11 mm bei x = 3.00 m.
+Largest deflection relative to the chord of a member: L2, w = 3.11 mm at x = 3.00 m.
 
-**Gleichgewichtsprobe (Moment um den Ursprung)**
+**Equilibrium check (moment about the origin)**
 
 |  | Loads | Support | Sum |  |
 | ---: | ---: | ---: | ---: | ---: |
@@ -1914,17 +1914,17 @@ Grösste Durchbiegung gegen die Sehne eines Stabs: L2, w = 3.11 mm bei x = 3.00 
 | $\sum F_z$ | $-222.750$ | $222.750$ | $0.000$ | kN |
 | $\sum M_0$ | $-704.250$ | $704.250$ | $0.000$ | kNm |
 
-#### Kombination «GZG»
+#### Combination “GZG”
 
 1 · Eigengewicht + 1 · Auflast + 1 · Wind
 
-**Lastvektor (kN, kNm) und Lösung (m, rad)**
+**Load vector (kN, kNm) and solution (m, rad)**
 
 $$
 \mathbf{F} = \begin{bmatrix} 6.000 \\ -78.00 \\ -69.50 \\ 0 \\ -78.00 \\ 73.50 \\ 0 \\ 0 \end{bmatrix} \qquad \mathbf{x} = \mathbf{K}^{-1} \cdot \mathbf{F} = \begin{bmatrix} 0.003862 \\ -1.029 \cdot 10^{-4} \\ -0.001226 \\ 0.003862 \\ -1.033 \cdot 10^{-4} \\ 0.001220 \\ -9.656 \cdot 10^{-4} \\ -9.656 \cdot 10^{-4} \end{bmatrix}
 $$
 
-**Verschiebungen der Knoten**
+**Displacements of the nodes**
 
 | Nodes | $u_x\ [\mathrm{mm}]$ | $u_z\ [\mathrm{mm}]$ | $\varphi\ [\mathrm{mrad}]$ |
 | ---: | ---: | ---: | ---: |
@@ -1933,7 +1933,7 @@ $$
 | K3 | $3.86$ | $-0.10$ | $1.220$ |
 | K4 | $0.00$ | $0.00$ | $-0.966$ |
 
-**Schnittgrössen an den Stabenden**
+**Internal forces at the ends of the members**
 
 | Member | $N_{a}\ [\mathrm{kN}]$ | $V_{a}\ [\mathrm{kN}]$ | $M_{a}\ [\mathrm{kNm}]$ | $N_{b}\ [\mathrm{kN}]$ | $V_{b}\ [\mathrm{kN}]$ | $M_{b}\ [\mathrm{kNm}]$ |
 | ---: | ---: | ---: | ---: | ---: | ---: | ---: |
@@ -1941,16 +1941,16 @@ $$
 | L2 | $0.0$ | $73.3$ | $1.0$ | $0.0$ | $-73.7$ | $0.0$ |
 | L3 | $-73.7$ | $0.0$ | $0.0$ | $-82.7$ | $0.0$ | $0.0$ |
 
-**Lagerkräfte, auf das Tragwerk**
+**Support reactions, acting on the structure**
 
 | Support | $R_x\ [\mathrm{kN}]$ | $R_z\ [\mathrm{kN}]$ | $M\ [\mathrm{kNm}]$ |
 | ---: | ---: | ---: | ---: |
 | A1 (K1) | $-12.0$ | $82.3$ | $23.0$ |
 | A2 (K4) | $0.0$ | $82.7$ | $0.0$ |
 
-**Extremwerte**
+**Extreme values**
 
-| Member | Quantity | kleinst | $x\ [\mathrm{m}]$ | largest | $x\ [\mathrm{m}]$ |
+| Member | Quantity | smallest | $x\ [\mathrm{m}]$ | largest | $x\ [\mathrm{m}]$ |
 | ---: | ---: | ---: | ---: | ---: | ---: |
 | L1 | $N$ | $-82.3\ \mathrm{kN}$ | $0.00$ | $-73.3\ \mathrm{kN}$ | $4.00$ |
 | L1 | $V$ | $0.0\ \mathrm{kN}$ | $4.00$ | $12.0\ \mathrm{kN}$ | $0.00$ |
@@ -1965,9 +1965,9 @@ $$
 | L3 | $M$ | $0.0\ \mathrm{kNm}$ | $0.00$ | $0.0\ \mathrm{kNm}$ | $0.00$ |
 | L3 | $w$ | $0.00\ \mathrm{mm}$ | $0.00$ | $0.00\ \mathrm{mm}$ | $0.00$ |
 
-Grösste Durchbiegung gegen die Sehne eines Stabs: L2, w = 2.29 mm bei x = 3.00 m.
+Largest deflection relative to the chord of a member: L2, w = 2.29 mm at x = 3.00 m.
 
-**Gleichgewichtsprobe (Moment um den Ursprung)**
+**Equilibrium check (moment about the origin)**
 
 |  | Loads | Support | Sum |  |
 | ---: | ---: | ---: | ---: | ---: |
@@ -2923,7 +2923,7 @@ $$
 
 The 12 bars lie evenly spaced on this circle; they displace the concrete in which they lie.
 
-**Werkstoffgesetz C30/37, Bemessungswerte: Beiwert der Parabel** *(SIA 262:2025, 4.2.1.6, (27); lower bound 1 by default)*
+**Constitutive law C30/37, Design values: parabola coefficient** *(SIA 262:2025, 4.2.1.6, (27); lower bound 1 by default)*
 
 $$
 k_{\sigma} = \max\left(1;\ \frac{E_{cm}}{400 \cdot f_{cd}}\right) = \max\left(1;\ \frac{33620\,\mathrm{N}/\mathrm{mm}^{2}}{400 \cdot 20\,\mathrm{N}/\mathrm{mm}^{2}}\right) = 4.2
@@ -3649,17 +3649,17 @@ $$
 \eta_{EI,4} = 0.5
 $$
 
-#### Kern «Kern aus vier Wänden»
+#### Core “Kern aus vier Wänden”
 
-4 getrennte Teile – Polygone, die keine Kante teilen: jeder zählt um seinen eigenen Schwerpunkt.
+4 separate parts – polygons that share no edge: each counts about its own centroid.
 
-**Trägheitsmomente des Kerns, je Teil um seinen Schwerpunkt** *(by default, not looked up)*
+**Second moments of area of the core, per part about its centroid** *(by default, not looked up)*
 
 $$
 I_y = \sum_k I_{y,k} \qquad I_z = \sum_k I_{z,k} \qquad I_{yz} = \sum_k I_{yz,k}
 $$
 
-**Teile des Kerns – Fläche und Schwerpunkt in der Zeichnung, die Trägheitsmomente um den eigenen Schwerpunkt**
+**Parts of the core – area and centroid in the drawing, the second moments of area about their own centroid**
 
 | Part | Polygons | $A\ [\mathrm{m}^2]$ | $y_S\ [\mathrm{m}]$ | $z_S\ [\mathrm{m}]$ | $I_y\ [\mathrm{m}^4]$ | $I_z\ [\mathrm{m}^4]$ | $I_{yz}\ [\mathrm{m}^4]$ |
 | :--- | :--- | ---: | ---: | ---: | ---: | ---: | ---: |
@@ -3688,45 +3688,45 @@ $$
 
 ### Equivalent static force method
 
-#### Standort und Bauwerk
+#### Site and construction works
 
-**Erdbebenzone Z1b** *(SIA 261:2020, 16.2.1.2)*
+**Seismic zone Z1b** *(SIA 261:2020, 16.2.1.2)*
 
 $$
 a_{gd} = 0.8\,\mathrm{m}/\mathrm{s}^{2}
 $$
 
-**Baugrundklasse C** *(SIA 261:2020, 16.2.2, table 24)*
+**Subsoil class C** *(SIA 261:2020, 16.2.2, table 24)*
 
 $$
 S = 1.45
 $$
 
-**Bauwerksklasse I** *(SIA 261:2020, 16.3, table 25)*
+**structure class I** *(SIA 261:2020, 16.3, table 25)*
 
 $$
 \gamma_f = 1
 $$
 
-**Baugrundklasse C** *(SIA 261:2020, 16.2.2, table 24)*
+**Subsoil class C** *(SIA 261:2020, 16.2.2, table 24)*
 
 $$
 T_B = 0.1\,\mathrm{s}
 $$
 
-**Baugrundklasse C** *(SIA 261:2020, 16.2.2, table 24)*
+**Subsoil class C** *(SIA 261:2020, 16.2.2, table 24)*
 
 $$
 T_C = 0.4\,\mathrm{s}
 $$
 
-**Baugrundklasse C** *(SIA 261:2020, 16.2.2, table 24)*
+**Subsoil class C** *(SIA 261:2020, 16.2.2, table 24)*
 
 $$
 T_D = 2\,\mathrm{s}
 $$
 
-**Erdbeschleunigung, wie beim Eigengewicht** *(by default, not looked up)*
+**Acceleration due to gravity, as for the self-weight** *(by default, not looked up)*
 
 $$
 g = 10\,\mathrm{m}/\mathrm{s}^{2}
@@ -3734,13 +3734,13 @@ $$
 
 #### Weights of the storeys
 
-**Gewicht und Höhe eines Geschosses** *(SIA 261:2020, 16.5.2.3)*
+**Weight and height of a storey** *(SIA 261:2020, 16.5.2.3)*
 
 $$
 W_i = G_{k,i} + \psi_{2,i} \cdot Q_{k,i} \qquad z_i = \sum_{j \le i} h_j
 $$
 
-**Geschosse, von unten**
+**Storeys, from the bottom**
 
 | Storey | $h\ [\mathrm{m}]$ | $z\ [\mathrm{m}]$ | $G_k\ [\mathrm{kN}]$ | $Q_k\ [\mathrm{kN}]$ | $\psi_2$ | $W\ [\mathrm{kN}]$ |
 | :--- | ---: | ---: | ---: | ---: | ---: | ---: |
@@ -3749,7 +3749,7 @@ $$
 | 3: 2. OG | $3.00$ | $9.00$ | $2500$ | $800$ | $0.3$ | $2740$ |
 | 4: Dach | $3.00$ | $12.00$ | $2000$ | $0$ | $0.3$ | $2000$ |
 
-**Gewicht des Gebäudes** *(SIA 261:2020, 16.5.2.4)*
+**Weight of the building** *(SIA 261:2020, 16.5.2.4)*
 
 $$
 \sum W = \sum_i W_i = 10220\,\mathrm{kN}
@@ -3759,13 +3759,13 @@ $$
 
 #### Direction x
 
-**Biegesteifigkeit des Kerns in einem Geschoss** *(SIA 261:2020, 16.5.5.2; by default, not looked up)*
+**Flexural stiffness of the core in one storey** *(SIA 261:2020, 16.5.5.2; by default, not looked up)*
 
 $$
 EI_i = \eta_{EI,i} \cdot E_{cm,i} \cdot I_i
 $$
 
-**Biegesteifigkeit des Kerns in x, von unten – eine Kraft in x biegt ihn um z, mit I\_z**
+**Flexural stiffness of the core in x, from the bottom – a force in x bends it about z, with I\_z**
 
 | Storey | Core | $I_z\ [\mathrm{m}^4]$ | $E_{cm}\ [\mathrm{N/mm^2}]$ | $\eta_{EI}$ | $EI\ [\mathrm{MNm^2}]$ |
 | :--- | :--- | ---: | ---: | ---: | ---: |
@@ -3774,13 +3774,13 @@ $$
 | 3: 2. OG | Kern aus vier Wänden | $5.2214$ | $33620$ | $0.50$ | $87770$ |
 | 4: Dach | Kern aus vier Wänden | $5.2214$ | $33620$ | $0.50$ | $87770$ |
 
-**Auslenkung des Dachs aus einem Geschoss – nach dem Arbeitssatz, M aus den Gewichten, a aus einer Kraft 1 am Dach** *(SIA 261:2020, 16.5.2.3, (40); by default, not looked up)*
+**Displacement of the roof from one storey – by the principle of virtual work, M from the weights, a from a force of 1 at the roof** *(SIA 261:2020, 16.5.2.3, (40); by default, not looked up)*
 
 $$
 \Delta u_i = \frac{h_i}{6 \cdot EI_i} \cdot \left(M_{u,i} \cdot (2 \cdot a_{u,i} + a_{o,i}) + M_{o,i} \cdot (a_{u,i} + 2 \cdot a_{o,i})\right) \qquad a = H - z
 $$
 
-**Auslenkung je Geschoss in x, von unten – u: an der Decke darunter, o: an seiner**
+**Displacement per storey in x, from the bottom – u: at the floor slab below, o: at its own**
 
 | Storey | $h\ [\mathrm{m}]$ | $EI\ [\mathrm{MNm^2}]$ | $M_u\ [\mathrm{kNm}]$ | $M_o\ [\mathrm{kNm}]$ | $a_u\ [\mathrm{m}]$ | $a_o\ [\mathrm{m}]$ | $\Delta u\ [\mathrm{mm}]$ |
 | :--- | ---: | ---: | ---: | ---: | ---: | ---: | ---: |
@@ -3801,7 +3801,7 @@ $$
 T_{1,x} = 2 \cdot \sqrt{u_x} = 2 \cdot \sqrt{0.0317} = 0.356\,\mathrm{s} \quad \left(u_x\ \text{in}\ \mathrm{m}\right)
 $$
 
-**Bemessungsspektrum bei T₁ in x** *(SIA 261:2020, 16.2.4.1, (32))*
+**Design spectrum at T₁ in x** *(SIA 261:2020, 16.2.4.1, (32))*
 
 $$
 S_{d,x} = 2.5 \cdot \gamma_f \cdot \frac{a_{gd}}{g} \cdot \frac{S}{q_x} = 2.5 \cdot 1 \cdot \frac{0.8\,\mathrm{m}/\mathrm{s}^{2}}{10\,\mathrm{m}/\mathrm{s}^{2}} \cdot \frac{1.45}{1.5} = 0.193
@@ -3813,7 +3813,7 @@ $$
 F_{d,x} = S_{d,x} \cdot \sum W = 0.193 \cdot 10220\,\mathrm{kN} = 1976\,\mathrm{kN}
 $$
 
-**Verteilung auf die Geschosse** *(SIA 261:2020, 16.5.2.5, (42))*
+**Distribution over the storeys** *(SIA 261:2020, 16.5.2.5, (42))*
 
 $$
 F_{d,i} = \frac{z_i \cdot W_i}{\sum_j z_j \cdot W_j} \cdot F_d
@@ -3828,7 +3828,7 @@ $$
 | 3: 2. OG | $9.00$ | $2740$ | $24660$ | $664.6$ | $1311.3$ | $5874$ |
 | 4: Dach | $12.00$ | $2000$ | $24000$ | $646.8$ | $646.8$ | $1940$ |
 
-**Kippmoment am Fuss in x**
+**Overturning moment at the base in x**
 
 $$
 M_{0,x} = \sum_i F_{d,i} \cdot z_i = 17065\,\mathrm{kNm}
@@ -3843,21 +3843,21 @@ $$
 | 3 | $0.0065$ | $0.001$ | $2.5$ | $21$ |
 | 4 | $0.0065$ | $0.001$ | $2.5$ | $21$ |
 
-##### Abheben und Kippen in x, mit q = 1.0
+##### Uplift and overturning in x, with q = 1.0
 
-**Bemessungsspektrum bei T₁ in x** *(SIA 261:2020, 16.2.4.1, (32))*
+**Design spectrum at T₁ in x** *(SIA 261:2020, 16.2.4.1, (32))*
 
 $$
 S_{d,x}(q = 1) = 2.5 \cdot \gamma_f \cdot \frac{a_{gd}}{g} \cdot \frac{S}{q} = 2.5 \cdot 1 \cdot \frac{0.8\,\mathrm{m}/\mathrm{s}^{2}}{10\,\mathrm{m}/\mathrm{s}^{2}} \cdot \frac{1.45}{1} = 0.29
 $$
 
-**Ersatzkraft für Abheben und Kippen** *(SIA 261:2020, 16.5.1.9)*
+**Equivalent static force for uplift and overturning** *(SIA 261:2020, 16.5.1.9)*
 
 $$
 F_{d,x}(q = 1) = S_{d,x}(q = 1) \cdot \sum W = 0.29 \cdot 10220\,\mathrm{kN} = 2964\,\mathrm{kN}
 $$
 
-**Kippmoment für Abheben und Kippen** *(SIA 261:2020, 16.5.1.9)*
+**Overturning moment for uplift and overturning** *(SIA 261:2020, 16.5.1.9)*
 
 $$
 M_{0,x}(q = 1) = \sum_i F_{d,i} \cdot z_i = 25597\,\mathrm{kNm}
@@ -3865,13 +3865,13 @@ $$
 
 #### Direction y
 
-**Biegesteifigkeit des Kerns in einem Geschoss** *(SIA 261:2020, 16.5.5.2; by default, not looked up)*
+**Flexural stiffness of the core in one storey** *(SIA 261:2020, 16.5.5.2; by default, not looked up)*
 
 $$
 EI_i = \eta_{EI,i} \cdot E_{cm,i} \cdot I_i
 $$
 
-**Biegesteifigkeit des Kerns in y, von unten – eine Kraft in y biegt ihn um y, mit I\_y**
+**Flexural stiffness of the core in y, from the bottom – a force in y bends it about y, with I\_y**
 
 | Storey | Core | $I_y\ [\mathrm{m}^4]$ | $E_{cm}\ [\mathrm{N/mm^2}]$ | $\eta_{EI}$ | $EI\ [\mathrm{MNm^2}]$ |
 | :--- | :--- | ---: | ---: | ---: | ---: |
@@ -3880,13 +3880,13 @@ $$
 | 3: 2. OG | Kern aus vier Wänden | $5.2214$ | $33620$ | $0.50$ | $87770$ |
 | 4: Dach | Kern aus vier Wänden | $5.2214$ | $33620$ | $0.50$ | $87770$ |
 
-**Auslenkung des Dachs aus einem Geschoss – nach dem Arbeitssatz, M aus den Gewichten, a aus einer Kraft 1 am Dach** *(SIA 261:2020, 16.5.2.3, (40); by default, not looked up)*
+**Displacement of the roof from one storey – by the principle of virtual work, M from the weights, a from a force of 1 at the roof** *(SIA 261:2020, 16.5.2.3, (40); by default, not looked up)*
 
 $$
 \Delta u_i = \frac{h_i}{6 \cdot EI_i} \cdot \left(M_{u,i} \cdot (2 \cdot a_{u,i} + a_{o,i}) + M_{o,i} \cdot (a_{u,i} + 2 \cdot a_{o,i})\right) \qquad a = H - z
 $$
 
-**Auslenkung je Geschoss in y, von unten – u: an der Decke darunter, o: an seiner**
+**Displacement per storey in y, from the bottom – u: at the floor slab below, o: at its own**
 
 | Storey | $h\ [\mathrm{m}]$ | $EI\ [\mathrm{MNm^2}]$ | $M_u\ [\mathrm{kNm}]$ | $M_o\ [\mathrm{kNm}]$ | $a_u\ [\mathrm{m}]$ | $a_o\ [\mathrm{m}]$ | $\Delta u\ [\mathrm{mm}]$ |
 | :--- | ---: | ---: | ---: | ---: | ---: | ---: | ---: |
@@ -3907,7 +3907,7 @@ $$
 T_{1,y} = 2 \cdot \sqrt{u_y} = 2 \cdot \sqrt{0.0317} = 0.356\,\mathrm{s} \quad \left(u_y\ \text{in}\ \mathrm{m}\right)
 $$
 
-**Bemessungsspektrum bei T₁ in y** *(SIA 261:2020, 16.2.4.1, (32))*
+**Design spectrum at T₁ in y** *(SIA 261:2020, 16.2.4.1, (32))*
 
 $$
 S_{d,y} = 2.5 \cdot \gamma_f \cdot \frac{a_{gd}}{g} \cdot \frac{S}{q_y} = 2.5 \cdot 1 \cdot \frac{0.8\,\mathrm{m}/\mathrm{s}^{2}}{10\,\mathrm{m}/\mathrm{s}^{2}} \cdot \frac{1.45}{1.5} = 0.193
@@ -3919,7 +3919,7 @@ $$
 F_{d,y} = S_{d,y} \cdot \sum W = 0.193 \cdot 10220\,\mathrm{kN} = 1976\,\mathrm{kN}
 $$
 
-**Verteilung auf die Geschosse** *(SIA 261:2020, 16.5.2.5, (42))*
+**Distribution over the storeys** *(SIA 261:2020, 16.5.2.5, (42))*
 
 $$
 F_{d,i} = \frac{z_i \cdot W_i}{\sum_j z_j \cdot W_j} \cdot F_d
@@ -3934,7 +3934,7 @@ $$
 | 3: 2. OG | $9.00$ | $2740$ | $24660$ | $664.6$ | $1311.3$ | $5874$ |
 | 4: Dach | $12.00$ | $2000$ | $24000$ | $646.8$ | $646.8$ | $1940$ |
 
-**Kippmoment am Fuss in y**
+**Overturning moment at the base in y**
 
 $$
 M_{0,y} = \sum_i F_{d,i} \cdot z_i = 17065\,\mathrm{kNm}
@@ -3949,27 +3949,27 @@ $$
 | 3 | $2.6042$ | $0.499$ | $985.5$ | $8511$ |
 | 4 | $2.6042$ | $0.499$ | $985.5$ | $8511$ |
 
-##### Abheben und Kippen in y, mit q = 1.0
+##### Uplift and overturning in y, with q = 1.0
 
-**Bemessungsspektrum bei T₁ in y** *(SIA 261:2020, 16.2.4.1, (32))*
+**Design spectrum at T₁ in y** *(SIA 261:2020, 16.2.4.1, (32))*
 
 $$
 S_{d,y}(q = 1) = 2.5 \cdot \gamma_f \cdot \frac{a_{gd}}{g} \cdot \frac{S}{q} = 2.5 \cdot 1 \cdot \frac{0.8\,\mathrm{m}/\mathrm{s}^{2}}{10\,\mathrm{m}/\mathrm{s}^{2}} \cdot \frac{1.45}{1} = 0.29
 $$
 
-**Ersatzkraft für Abheben und Kippen** *(SIA 261:2020, 16.5.1.9)*
+**Equivalent static force for uplift and overturning** *(SIA 261:2020, 16.5.1.9)*
 
 $$
 F_{d,y}(q = 1) = S_{d,y}(q = 1) \cdot \sum W = 0.29 \cdot 10220\,\mathrm{kN} = 2964\,\mathrm{kN}
 $$
 
-**Kippmoment für Abheben und Kippen** *(SIA 261:2020, 16.5.1.9)*
+**Overturning moment for uplift and overturning** *(SIA 261:2020, 16.5.1.9)*
 
 $$
 M_{0,y}(q = 1) = \sum_i F_{d,i} \cdot z_i = 25597\,\mathrm{kNm}
 $$
 
-#### Gilt das Verfahren?
+#### Does the method apply?
 
 **Limit of the fundamental period of vibration** *(SIA 261:2020, 16.5.2.1, (39))*
 
@@ -4001,7 +4001,7 @@ $$
 \alpha_{eff,y} = \frac{T_{1,max}}{T_{1,y}} = \frac{1.6\,\mathrm{s}}{0.356\,\mathrm{s}} = 4.50 \quad \Rightarrow \quad \text{satisfied}
 $$
 
-Grund- und Aufriss sind regelmässig, wie angegeben, und das Gewicht nimmt nach oben nicht zu (16.5.1.3, 16.5.1.4).
+Plan and elevation are regular, as stated, and the weight does not increase upwards (16.5.1.3, 16.5.1.4).
 
 ## Formulas used
 
@@ -4111,7 +4111,7 @@ $$
 M_{Rd}(N_{Rd}^{+}) = A_{s,2,x} \cdot f_{yd} \cdot \left(z_{2,x} - \tfrac{h}{2}\right) + A_{s,3,x} \cdot f_{yd} \cdot \left(z_{3,x} - \tfrac{h}{2}\right)
 $$
 
-**Statische Höhe der Lage unten, ab dem gedrückten Rand oben**
+**Effective depth of the bottom layer, from the compressed top edge**
 
 $$
 d_{2,x} = z_{2,x}
@@ -4159,7 +4159,7 @@ $$
 M_{Rd}^{+} = \left[f_{cd} \cdot b \cdot 0.85 \cdot x^{+} \cdot \left(\tfrac{h}{2} - \tfrac{0.85 \cdot x^{+}}{2}\right) + A_{s,2,x} \cdot \sigma_{sd} \cdot \left(d_{2,x} - \tfrac{h}{2}\right)\right]
 $$
 
-**Statische Höhe der Lage oben, ab dem gedrückten Rand unten**
+**Effective depth of the top layer, from the compressed bottom edge**
 
 $$
 d_{3,x} = h - z_{3,x}
@@ -4345,27 +4345,27 @@ $$
 
 ### Cross-section analysis
 
-Der Querschnitt ist gezeichnet: Polygone, jedes mit seinem Material. Liegt ein Polygon ganz in einem anderen, ersetzt es dieses dort – eine Aussparung nimmt die Fläche weg. y zeigt nach rechts, z nach oben; alle Masse in Millimetern.
+The cross-section is drawn: polygons, each with its material. If a polygon lies entirely inside another, it replaces it there – a recess removes the area. y points to the right, z upwards; all dimensions in millimetres.
 
-**Fläche und Schwerpunkt eines Polygons (Satz von Gauss)**
+**Area and centroid of a polygon (Gauss’s theorem)**
 
 $$
 A = \frac{1}{2} \sum_i c_i \qquad y_S = \frac{1}{6A} \sum_i (y_i + y_{i+1})\, c_i \qquad z_S = \frac{1}{6A} \sum_i (z_i + z_{i+1})\, c_i \qquad c_i = y_i\, z_{i+1} - y_{i+1}\, z_i
 $$
 
-**Trägheitsmomente eines Polygons, bezogen auf den Schwerpunkt**
+**Second moments of area of a polygon, about the centroid**
 
 $$
 I_y = \frac{1}{12} \sum_i (z_i^2 + z_i z_{i+1} + z_{i+1}^2)\, c_i - A\, z_S^2\qquad I_z = \frac{1}{12} \sum_i (y_i^2 + y_i y_{i+1} + y_{i+1}^2)\, c_i - A\, y_S^2
 $$
 
-**Teilung einer Stablinie: gleiche Felder, auf die Länge gerundet**
+**Bar spacing of a bar line: equal intervals, rounded to the length**
 
 $$
 s = \frac{L}{m} \qquad m = \mathrm{runde}\left(\frac{L}{s_{gewählt}}\right)
 $$
 
-**Bügelquerschnitt je Länge einer Schubwand (n Schnitte)**
+**Stirrup area per length of a shear wall (n legs)**
 
 $$
 \frac{A_{sw}}{s} = \frac{n \cdot \pi\, \varnothing^2 / 4}{s}
@@ -4389,7 +4389,7 @@ $$
 \alpha_{eff} = \frac{M_{Rd}}{M_{Ed}} \qquad M = \sqrt{M_y^2 + M_z^2}
 $$
 
-**Werkstoffgesetz C30/37, Bemessungswerte: Beiwert der Parabel** *(SIA 262:2025, 4.2.1.6, (27); lower bound 1 by default)*
+**Constitutive law C30/37, Design values: parabola coefficient** *(SIA 262:2025, 4.2.1.6, (27); lower bound 1 by default)*
 
 $$
 k_{\sigma} = \max\left(1;\ \frac{E_{cm}}{400 \cdot f_{cd}}\right)
@@ -4471,7 +4471,7 @@ $$
 T_{Zellen} = T_{Ed} - \Delta T
 $$
 
-### Stabquerschnitte
+### Cross-sections of the members
 
 **Querschnittsfläche, «Stütze 300×300» (Rechteck)**
 
@@ -4485,57 +4485,57 @@ $$
 I_{y} = \frac{b_{\text{Q1}} \cdot \left(h_{\text{Q1}}\right)^{3}}{12}
 $$
 
-**Dehnsteifigkeit, «Stütze 300×300» aus C30/37**
+**Axial stiffness, “Stütze 300×300” of C30/37**
 
 $$
 EA_{\text{Q1}} = E_{cm} \cdot A_{\text{Q1}}
 $$
 
-**Biegesteifigkeit, «Stütze 300×300» aus C30/37**
+**Flexural stiffness, “Stütze 300×300” of C30/37**
 
 $$
 EI_{\text{Q1}} = E_{cm} \cdot I_{y}
 $$
 
-**Eigengewicht, «Stütze 300×300» aus C30/37**
+**Self-weight, “Stütze 300×300” of C30/37**
 
 $$
 g_{k} = \rho_{sb} \cdot g \cdot A_{\text{Q1}}
 $$
 
-### Steifigkeitsmethode
+### Direct stiffness method
 
-**Steifigkeitsmatrix eines Stabs, in seinen Achsen**
+**Stiffness matrix of a member, in its axes**
 
 $$
 \mathbf{k} = \begin{bmatrix} \frac{EA}{L} & 0 & 0 & -\frac{EA}{L} & 0 & 0 \\ 0 & \frac{12EI}{L^3} & \frac{6EI}{L^2} & 0 & -\frac{12EI}{L^3} & \frac{6EI}{L^2} \\ 0 & \frac{6EI}{L^2} & \frac{4EI}{L} & 0 & -\frac{6EI}{L^2} & \frac{2EI}{L} \\ -\frac{EA}{L} & 0 & 0 & \frac{EA}{L} & 0 & 0 \\ 0 & -\frac{12EI}{L^3} & -\frac{6EI}{L^2} & 0 & \frac{12EI}{L^3} & -\frac{6EI}{L^2} \\ 0 & \frac{6EI}{L^2} & \frac{2EI}{L} & 0 & -\frac{6EI}{L^2} & \frac{4EI}{L} \end{bmatrix}
 $$
 
-**Von den Achsen des Systems in die des Stabs**
+**From the axes of the system to those of the member**
 
 $$
 \mathbf{d} = \mathbf{T} \cdot \mathbf{d}_{glob} \qquad \mathbf{T} = \begin{bmatrix} \mathbf{R} & \mathbf{0} \\ \mathbf{0} & \mathbf{R} \end{bmatrix} \qquad \mathbf{R} = \begin{bmatrix} \cos\alpha & \sin\alpha & 0 \\ -\sin\alpha & \cos\alpha & 0 \\ 0 & 0 & 1 \end{bmatrix}
 $$
 
-**Arbeitsgleiche Knotenkräfte der Lasten auf einem Stab**
+**Work-equivalent nodal forces of the loads on a member**
 
 $$
 f_i = \int_0^L N_i(x) \cdot p(x)\,\mathrm{d}x + \int_0^L N_i'(x) \cdot m(x)\,\mathrm{d}x + \sum_j N_i(a_j) \cdot P_j + \sum_j N_i'(a_j) \cdot M_j
 $$
 
-**Gesamtsteifigkeitsmatrix und Gleichungssystem**
+**Global stiffness matrix and system of equations**
 
 $$
 \mathbf{K} = \sum_{\text{Stäbe}} \mathbf{T}^{\mathsf{T}} \cdot \mathbf{k} \cdot \mathbf{T} \qquad \mathbf{K} \cdot \mathbf{x} = \mathbf{F}
 $$
 
-**Schnittgrössen aus den Kräften an den Stabenden**
+**Internal forces from the forces at the ends of the member**
 
 $$
 N(0) = -s_{u,a} \qquad V(0) = s_{v,a} \qquad M(0) = -s_{\theta,a} \qquad \frac{\mathrm{d}N}{\mathrm{d}x} = -p_x \qquad \frac{\mathrm{d}V}{\mathrm{d}x} = p_y \qquad \frac{\mathrm{d}M}{\mathrm{d}x} = V - m
 $$
 
-**Biegelinie und Längsverschiebung**
+**Elastic curve and longitudinal displacement**
 
 $$
 v'' = \frac{M}{EI} \qquad u' = \frac{N}{EA}
@@ -5107,35 +5107,35 @@ $$
 
 ### Earthquake
 
-Getrennte Teile des Kerns verbinden nur die Decken: jeder biegt sich um seinen eigenen Schwerpunkt, und ihre Trägheitsmomente werden addiert, ohne Steiner-Anteil zwischen ihnen. Innerhalb eines Teils bleibt er – seine Wände sind fest verbunden und biegen sich gemeinsam.
+Separate parts of the core are connected only by the floor slabs: each bends about its own centroid, and their second moments of area are added without a Steiner term between them. Within one part it remains – its walls are rigidly connected and bend together.
 
-Das Beben wird durch waagrechte Kräfte ersetzt: je Hauptrichtung eine Ersatzkraft aus dem Bemessungsspektrum bei der Grundschwingzeit, verteilt auf die Geschosse nach Höhe und Gewicht. Der Kern trägt sie als Kragarm, eingespannt am Fuss, in jedem Geschoss mit dessen Biegesteifigkeit; getrennte Teile am Fuss je nach ihrem Anteil daran.
+The earthquake is replaced by horizontal forces: per principal direction an equivalent static force from the design spectrum at the fundamental period of vibration, distributed over the storeys by height and weight. The core carries them as a cantilever, fixed at the base, in each storey with its flexural stiffness; separate parts at the base according to their share of it.
 
-**Trägheitsmomente des Kerns, je Teil um seinen Schwerpunkt** *(by default, not looked up)*
+**Second moments of area of the core, per part about its centroid** *(by default, not looked up)*
 
 $$
 I_y = \sum_k I_{y,k} \qquad I_z = \sum_k I_{z,k} \qquad I_{yz} = \sum_k I_{yz,k}
 $$
 
-**Gewicht und Höhe eines Geschosses** *(SIA 261:2020, 16.5.2.3)*
+**Weight and height of a storey** *(SIA 261:2020, 16.5.2.3)*
 
 $$
 W_i = G_{k,i} + \psi_{2,i} \cdot Q_{k,i} \qquad z_i = \sum_{j \le i} h_j
 $$
 
-**Gewicht des Gebäudes** *(SIA 261:2020, 16.5.2.4)*
+**Weight of the building** *(SIA 261:2020, 16.5.2.4)*
 
 $$
 \sum W = \sum_i W_i
 $$
 
-**Biegesteifigkeit des Kerns in einem Geschoss** *(SIA 261:2020, 16.5.5.2; by default, not looked up)*
+**Flexural stiffness of the core in one storey** *(SIA 261:2020, 16.5.5.2; by default, not looked up)*
 
 $$
 EI_i = \eta_{EI,i} \cdot E_{cm,i} \cdot I_i
 $$
 
-**Auslenkung des Dachs aus einem Geschoss – nach dem Arbeitssatz, M aus den Gewichten, a aus einer Kraft 1 am Dach** *(SIA 261:2020, 16.5.2.3, (40); by default, not looked up)*
+**Displacement of the roof from one storey – by the principle of virtual work, M from the weights, a from a force of 1 at the roof** *(SIA 261:2020, 16.5.2.3, (40); by default, not looked up)*
 
 $$
 \Delta u_i = \frac{h_i}{6 \cdot EI_i} \cdot \left(M_{u,i} \cdot (2 \cdot a_{u,i} + a_{o,i}) + M_{o,i} \cdot (a_{u,i} + 2 \cdot a_{o,i})\right) \qquad a = H - z
@@ -5153,7 +5153,7 @@ $$
 T_{1,x} = 2 \cdot \sqrt{u_x} \quad \left(u_x\ \text{in}\ \mathrm{m}\right)
 $$
 
-**Bemessungsspektrum bei T₁ in x** *(SIA 261:2020, 16.2.4.1, (32))*
+**Design spectrum at T₁ in x** *(SIA 261:2020, 16.2.4.1, (32))*
 
 $$
 S_{d,x} = 2.5 \cdot \gamma_f \cdot \frac{a_{gd}}{g} \cdot \frac{S}{q_x}
@@ -5165,13 +5165,13 @@ $$
 F_{d,x} = S_{d,x} \cdot \sum W
 $$
 
-**Verteilung auf die Geschosse** *(SIA 261:2020, 16.5.2.5, (42))*
+**Distribution over the storeys** *(SIA 261:2020, 16.5.2.5, (42))*
 
 $$
 F_{d,i} = \frac{z_i \cdot W_i}{\sum_j z_j \cdot W_j} \cdot F_d
 $$
 
-**Kippmoment am Fuss in x**
+**Overturning moment at the base in x**
 
 $$
 M_{0,x} = \sum_i F_{d,i} \cdot z_i

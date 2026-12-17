@@ -1,5 +1,5 @@
 ---
-erzeugt: 5bc70a1f88dc
+erzeugt: 257a4b4ee617
 art: modul
 tags: [modul]
 ---
@@ -84,6 +84,8 @@ Die gefundenen Buegel in die Platte schreiben.
 - [[opencivil.bewehrungssuche.bewertung]]
 - [[opencivil.bewehrungssuche.laengs]]
 - [[opencivil.core.einheiten]]
+- [[opencivil.core.sprache]]
+- [[opencivil.core.sprache.normstelle]]
 - [[opencivil.material.betonstahl]]
 - [[opencivil.nachweis.konstruktive_regeln]]
 - [[opencivil.projekt.aufbau.kern]]

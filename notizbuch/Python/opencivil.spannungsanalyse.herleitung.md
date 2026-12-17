@@ -1,5 +1,5 @@
 ---
-erzeugt: 27a2f3c76481
+erzeugt: d0da25ac56ce
 art: modul
 tags: [modul]
 ---
@@ -52,7 +52,7 @@ der Querschnitt selbst ([[opencivil.spannungsanalyse.linie#Paar.modulbezug|modul
 
 ## Konstanten
 
-- `THEMA = 'Spannung-Dehnung-Analyse'` – Unter diesem Thema steht in der Formelsammlung, wie die Linien entstehen.
+- `THEMA = T('Spannung-Dehnung-Analyse')` – Unter diesem Thema steht in der Formelsammlung, wie die Linien entstehen.
 
 ## Braucht
 

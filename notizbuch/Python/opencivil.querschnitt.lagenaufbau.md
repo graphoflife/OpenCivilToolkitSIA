@@ -1,5 +1,5 @@
 ---
-erzeugt: 4835f25ec0e0
+erzeugt: 4d8fd69724b2
 art: modul
 tags: [modul]
 ---
@@ -208,6 +208,7 @@ Herleitung stehen und sich zurueckverfolgen lassen.
 ## Konstanten
 
 - `REFERENZ_NENNDURCHMESSER = 'SIA 262:2025, 4.2.2.4'` – Die Querschnittsflaeche eines Stabs aus seinem Nenndurchmesser – mit dem bemisst die Norm. Der Rest von `A_s` ist Geometrie.
+- `STATISCHE_HOEHE = {Zugseite.UNTEN: T('Statische Höhe der Lage unten, ab dem gedrückten …` – Der Titel der statischen Hoehe je gezogener Seite – je Seite ein ganzer Satz: «Lage {seite}» liesse sich nicht uebersetzen.
 
 ## Braucht
 

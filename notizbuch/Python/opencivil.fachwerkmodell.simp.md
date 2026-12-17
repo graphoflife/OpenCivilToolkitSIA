@@ -1,5 +1,5 @@
 ---
-erzeugt: 840c4fc187e2
+erzeugt: 0d54453f24b9
 art: modul
 tags: [modul]
 ---
@@ -193,6 +193,7 @@ Wirft [[opencivil.fachwerkmodell.simp#NetzFehler|NetzFehler]], wenn ein Teil der
 
 ## Braucht
 
+- [[opencivil.core.sprache]]
 - [[opencivil.decke.geometrie]]
 - [[opencivil.fachwerkmodell.modell]]
 - [[opencivil.stabwerk.matrix]]

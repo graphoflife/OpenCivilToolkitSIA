@@ -193,7 +193,6 @@ SAETZE: Dict[str, str] = {
     "Die massgebenden Stellen": "The governing locations",
     "Die rechte Seite hat {len_f} statt {n} Zahlen.":
         "The right-hand side has {len_f} instead of {n} numbers.",
-    "Doppel-T": "I-shaped [Querschnitt:sg]",
     "Eigengewicht, «{name}» aus {m.name}": "[Eigengewicht:Sg], “{name}” of {m.name}",
     "Ein Block braucht verschiedene Unbekannte.": "A block needs distinct unknowns.",
     (
@@ -216,8 +215,6 @@ SAETZE: Dict[str, str] = {
         "[Last:A] in case “{fall.name}” lies on “{last.stab}”, which does not exist.",
     "Eine Vorlage «{schluessel}» gibt es nicht. Möglich sind: {moeglich}.":
         "There is no [Vorlage:sg] “{schluessel}”. Possible are: {moeglich}.",
-    "Erdbeschleunigung für das Eigengewicht (nach Vorgabe des Benutzers)":
-        "Gravitational acceleration for the [Eigengewicht:sg] (as set by the user)",
     "Extremwerte": "Extreme values",
     "Gesamtsteifigkeitsmatrix (kN, m)": "Global [Steifigkeit:sg] matrix (kN, m)",
     "Gesamtsteifigkeitsmatrix und Gleichungssystem":
@@ -244,7 +241,6 @@ SAETZE: Dict[str, str] = {
         (
             "Nodal [Last:sg] at [Knoten:sg] {last.knoten} (case “{fall.name}”): there is no "
             "[Stab:sg] there to take it."),
-    "Kombination «{name}»": "Combination “{name}”",
     "Kürzere Seite": "Shorter side",
     "Kürzere Seite des Flanschs": "Shorter side of the [Flansch:sg]",
     "Kürzere Seite des Stegs": "Shorter side of the [Steg:sg]",
@@ -330,8 +326,6 @@ SAETZE: Dict[str, str] = {
     "die Last steht bei {von:g} m, der Stab ist aber {L:.3f} m lang.":
         "the [Last:sg] is at {von:g} m, but the [Stab:sg] is {L:.3f} m long.",
     "ein Teil": "a part",
-    "frei": "free",
-    "kleinst": "smallest",
     "nicht bestimmbar": "indeterminable",
     "quer": "transverse",
     "quer y": "transverse y",

@@ -800,8 +800,6 @@ SAETZE: Dict[str, str] = {
             "maggiore."),
     "Elastizitätsmodul der Wand": "[Elastizitätsmodul:Sg] [Wand:del]",
     "Erdbeben quer zur Wand – {q.name}": "[Erdbeben:Sg] trasversale [Wand:al] – {q.name}",
-    "Erdbeschleunigung für das Eigengewicht (nach Vorgabe des Benutzers)":
-        "Accelerazione di gravità per [Eigengewicht:il] (secondo l’indicazione dell’utente)",
     "Ersatzkraft des Erdbebens je m² Wand":
         "[Ersatzkraft:Sg] del [Erdbeben:sg] per m² di [Wand:sg]",
     "Ersatzkraft des Erdbebens je m² Wand, mit T_a = T_1":

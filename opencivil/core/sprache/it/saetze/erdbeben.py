@@ -199,8 +199,6 @@ SAETZE: Dict[str, str] = {
     "Ein zusammenhängender Teil: seine Trägheitsmomente sind die des Querschnitts.":
         "Una sola parte continua: i suoi [Trägheitsmoment:pl] sono quelli [Querschnitt:del].",
     "Erdbebenzone {zone}": "[Erdbebenzone:Sg] {zone}",
-    "Erdbeschleunigung, wie beim Eigengewicht":
-        "Accelerazione di gravità, come per [Eigengewicht:il]",
     "Ersatzkraft für Abheben und Kippen": "[Ersatzkraft:Sg] per sollevamento e ribaltamento",
     "Geschosse, von unten": "[Geschoss:Pl], dal basso",
     (

@@ -1,5 +1,5 @@
 ---
-erzeugt: f28b9a22624b
+erzeugt: 271c4cd28b32
 art: modul
 tags: [modul]
 ---
@@ -372,6 +372,7 @@ Die gefundenen Lagen in die Platte schreiben.
 
 - [[opencivil.bewehrungssuche.bewertung]]
 - [[opencivil.core.sprache]]
+- [[opencivil.core.sprache.normstelle]]
 - [[opencivil.core.wahl]]
 - [[opencivil.nachweis.konstruktive_regeln]]
 - [[opencivil.projekt]]

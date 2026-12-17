@@ -1,5 +1,5 @@
 ---
-erzeugt: 571e6cc6f4d1
+erzeugt: 06b7636ed778
 art: modul
 tags: [modul]
 ---
@@ -45,7 +45,7 @@ gerechnet wird.
 - `ids: Mapping[str, str] = field(default_factory=dict)` – Kurzname -> Wert-ID der Eingaben, fuer die Herleitung.
 - `E_cm: float = 0.0` – Der Modul des Betons – daran misst sich der aequivalente Modul.
 - `seite = Zugseite.UNTEN` – Ein positives Moment zieht unten.
-- `DICKE_UNTER_ZUG = 'die Dicke der Platte'`
+- `DICKE_UNTER_ZUG = T('die Dicke der Platte')`
 - `bezugsort = T('auf halber Höhe')` – Wo die Mitteldehnung gilt – dort greift N an.
 
 #### Loeserpaar.ebenen

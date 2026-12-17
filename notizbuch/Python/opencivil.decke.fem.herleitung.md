@@ -1,5 +1,5 @@
 ---
-erzeugt: 84d27192fd72
+erzeugt: 0d7d273a8a70
 art: modul
 tags: [modul]
 ---
@@ -82,12 +82,12 @@ Wo ein Wert eines Trägers liegt – ausser er steht als null da.
 
 ## Konstanten
 
-- `ANNAHME = 'FEM: die ganze Platte linear elastisch und ungerissen, mit E_cm und …` – Was die FEM annimmt.
+- `ANNAHME = T('FEM: die ganze Platte linear elastisch und ungerissen, mit E_cm un…` – Was die FEM annimmt.
 - `PLATTE = '\\begin{aligned} & D = \\frac{E_{cm} \\cdot h^3}{12 \\cdot (1 - \\nu…` – Die Momente der Platte aus ihrer Krümmung ([[opencivil.decke.fem.element|element]]).
 - `QUERKRAEFTE = 'v_x = \\frac{\\partial m_x}{\\partial x} + \\frac{\\partial m_{xy}}{…` – Die Querkräfte aus dem Gefälle der Momente ([[opencivil.decke.fem.rechnung|rechnung]]).
 - `TRAEGER = '\\begin{aligned} & EI = E_{cm} \\cdot b \\cdot \\frac{(h + h_T)^3 - …` – Ein Träger in der Platte ([[opencivil.decke.fem.system|system]], [[opencivil.decke.fem.auswertung|auswertung]]).
-- `LAENGS = 'Längs eines Linienlagers gehört zu jedem Knoten das Stück bis zur Mi…` – Wie die Kraft längs eines Linienlagers verteilt ist, in der FEM ([[opencivil.decke.fem.rechnung|rechnung]]).
-- `WO = 'Gesucht an jedem Knoten des Netzes: über ein Dreieck ist jede Grösse…` – Wo die grössten Werte gesucht sind.
+- `LAENGS = T('Längs eines Linienlagers gehört zu jedem Knoten das Stück bis zur …` – Wie die Kraft längs eines Linienlagers verteilt ist, in der FEM ([[opencivil.decke.fem.rechnung|rechnung]]).
+- `WO = T('Gesucht an jedem Knoten des Netzes: über ein Dreieck ist jede Grös…` – Wo die grössten Werte gesucht sind.
 - `GROESSEN = (*SCHNITTKRAEFTE, ('w', 'w', 'mm', 1000.0))` – Die Grössen der Platte im Bericht, mit der Durchbiegung.
 
 ## Braucht

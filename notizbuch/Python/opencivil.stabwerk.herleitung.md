@@ -1,5 +1,5 @@
 ---
-erzeugt: bccb6fc13031
+erzeugt: 89fa298cb5a7
 art: modul
 tags: [modul]
 ---
@@ -54,8 +54,10 @@ Die ganze Herleitung eines gerechneten Systems.
 ### halt_text
 
 ```python
-def halt_text(halt: Halt, einheit: str, faktor: float=1000.0) -> str
+def halt_text(halt: Halt, einheit: str, faktor: float=1000.0, bettung: bool=False) -> str
 ```
+
+Wie ein Lager hält – eine Feder heisst bei einem Linienlager «Bettung».
 
 ### gelenke_text
 

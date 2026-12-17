@@ -1,5 +1,5 @@
 ---
-erzeugt: aa562d279167
+erzeugt: 63305016015f
 art: modul
 tags: [modul]
 ---
@@ -137,6 +137,14 @@ def beschriftung(self) -> str
 @property
 def erklaerung(self) -> str
 ```
+
+### kurve_fehlt
+
+```python
+def kurve_fehlt(achse: str) -> str
+```
+
+Was fehlt, wo die Kurve um `achse` nicht gewaehlt ist.
 
 ### abminderung
 
@@ -674,10 +682,10 @@ ist bei null kleiner als eins. Durch Halbieren, bis auf 1e-12 genau.
 - `PSI_ETA_MIN = -0.5` – Ab wo (94) gilt – darunter bleibt η beim Wert dort (Dateikopf).
 - `STARK = 1.0 + 1e-06` – Um so viel muss ein Traegheitsmoment groesser sein, damit seine Achse die starke ist.
 - `VERSATZ = 1e-06` – Ab welchem Versatz in mm der wirksame Schwerpunkt neben dem ganzen liegt.
-- `_KURVE_DER_REIHE = {'ROR': ('a', 'warmgefertigtes Hohlprofil'), 'RRW': ('a', 'warmgefert…` – Figur 7 ohne die I-Walzprofile: je Reihe die Kurve um beide Achsen und warum – nach der Reihe, nicht nach der Form: RRK und RRW haben dieselbe Form, das eine kalt-, das andere warmgefertigt.
-- `KURVE_FEHLT = '{was}: Figur 7 kennt das Werkzeug nur für einen Querschnitt aus eine…` – Was fehlt – Saetze fuer die Herleitung und die Zusammenfassung.
-- `KIPPEN_FEHLT = 'Kippen rechnet das Werkzeug nur für einen Querschnitt aus einem einz…`
-- `KIPPEN_FLACHSTAHL = 'Kippen rechnet das Werkzeug für einen Flachstahl nicht. Er ist doppe…` – Beim Flachstahl eigens: er ist doppelsymmetrisch, der Satz oben laese sich wie ein Grund, der nicht stimmt (Benutzer, 2026-11-27). Er steht bei jedem doppelsymmetrischen Profil ohne Druckgurt, das kippen kann – heute nur beim Flachstahl: Vierkant, Rundstahl und Rohre haben keine starke Achse.
+- `_KURVE_DER_REIHE = {'ROR': ('a', T('warmgefertigtes Hohlprofil')), 'RRW': ('a', T('warmg…` – Figur 7 ohne die I-Walzprofile: je Reihe die Kurve um beide Achsen und warum – nach der Reihe, nicht nach der Form: RRK und RRW haben dieselbe Form, das eine kalt-, das andere warmgefertigt.
+- `KURVEN_FEHLEN = T('Die Knickspannungskurven um y und um z fehlen: Figur 7 kennt das W…` – Was fehlt – Saetze fuer die Herleitung und die Zusammenfassung.
+- `KIPPEN_FEHLT = T('Kippen rechnet das Werkzeug nur für einen Querschnitt aus einem ei…`
+- `KIPPEN_FLACHSTAHL = T('Kippen rechnet das Werkzeug für einen Flachstahl nicht. Er ist dop…` – Beim Flachstahl eigens: er ist doppelsymmetrisch, der Satz oben laese sich wie ein Grund, der nicht stimmt (Benutzer, 2026-11-27). Er steht bei jedem doppelsymmetrischen Profil ohne Druckgurt, das kippen kann – heute nur beim Flachstahl: Vierkant, Rundstahl und Rohre haben keine starke Achse.
 
 ## Braucht
 

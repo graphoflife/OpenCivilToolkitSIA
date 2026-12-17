@@ -190,7 +190,6 @@ SAETZE: Dict[str, str] = {
     "Die massgebenden Stellen": "Les endroits déterminants",
     "Die rechte Seite hat {len_f} statt {n} Zahlen.":
         "Le second membre a {len_f} nombres au lieu de {n}.",
-    "Doppel-T": "[Querschnitt:Sg] en I",
     "Eigengewicht, «{name}» aus {m.name}": "[Eigengewicht:Sg], « {name} » en {m.name}",
     "Ein Block braucht verschiedene Unbekannte.": "Un bloc exige des inconnues distinctes.",
     (
@@ -213,8 +212,6 @@ SAETZE: Dict[str, str] = {
         "[Last:Un] du cas « {fall.name} » se trouve sur « {last.stab} », qui n’existe pas.",
     "Eine Vorlage «{schluessel}» gibt es nicht. Möglich sind: {moeglich}.":
         "Il n’existe pas de [Vorlage:sg] « {schluessel} ». Possibles : {moeglich}.",
-    "Erdbeschleunigung für das Eigengewicht (nach Vorgabe des Benutzers)":
-        "Accélération de la pesanteur pour [Eigengewicht:le] (selon le choix de l’utilisateur)",
     "Extremwerte": "Valeurs extrêmes",
     "Gesamtsteifigkeitsmatrix (kN, m)": "Matrice de [Steifigkeit:sg] globale (kN, m)",
     "Gesamtsteifigkeitsmatrix und Gleichungssystem":
@@ -241,7 +238,6 @@ SAETZE: Dict[str, str] = {
         (
             "[Last:Sg] nodale au [Knoten:sg] {last.knoten} (cas « {fall.name} ») : il n’y a là "
             "[Stab:aucun] pour la reprendre."),
-    "Kombination «{name}»": "Combinaison « {name} »",
     "Kürzere Seite": "Côté le plus court",
     "Kürzere Seite des Flanschs": "Côté le plus court [Flansch:du]",
     "Kürzere Seite des Stegs": "Côté le plus court [Steg:du]",
@@ -326,8 +322,6 @@ SAETZE: Dict[str, str] = {
     "die Last steht bei {von:g} m, der Stab ist aber {L:.3f} m lang.":
         "[Last:le] se trouve à {von:g} m, mais [Stab:le] ne mesure que {L:.3f} m.",
     "ein Teil": "une partie",
-    "frei": "libre",
-    "kleinst": "plus petit",
     "nicht bestimmbar": "indéterminable",
     "quer": "transversal",
     "quer y": "transversal y",

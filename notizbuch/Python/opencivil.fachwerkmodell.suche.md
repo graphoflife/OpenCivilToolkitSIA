@@ -1,5 +1,5 @@
 ---
-erzeugt: c228b6629bab
+erzeugt: 4bbf23143d71
 art: modul
 tags: [modul]
 ---
@@ -272,7 +272,7 @@ Die Grundstruktur, aus dem Speicher, wenn sie zu Modell und Rasterweite schon ge
 - `ALPHA = 0.05` – α und β aus Gl. (7): wie viele der verletzenden Stäbe je Runde dazukommen.
 - `VERLETZT_AB = 0.0001` – Ab wann ein Stab die Bedingung verletzt: 1 + diese Zahl.
 - `W_DRUCK = 1.0` – Das Gewicht des Drucks: die Einheit, gegen die w_Z zählt.
-- `ZUG_ACHSPARALLEL = 'Zug nur waagrecht und senkrecht'` – Der Schalter des Verfahrens, der Zug nur in waagrechten und senkrechten Stäben zulässt – wie er heisst und was er bewirkt (Dateikopf).
+- `ZUG_ACHSPARALLEL = T('Zug nur waagrecht und senkrecht')` – Der Schalter des Verfahrens, der Zug nur in waagrechten und senkrechten Stäben zulässt – wie er heisst und was er bewirkt (Dateikopf).
 - `ZUG_ACHSPARALLEL_ERKLAERUNG = T('Geneigte Stäbe tragen nur Druck – den Zug nehmen waagrechte und se…`
 - `OFFEN_HOECHSTENS = 1e-06` – Was vom Gleichgewicht offen bleiben darf, bezogen auf die grösste Last – nach Vorgabe. Mit derselben Grenze prüft die Nachrechnung das gefundene Fachwerk.
 - `NULL = 1e-09` – Unter diesem Teil der grössten Kraft – eines Stabs oder einer Last – trägt ein Stab nichts.

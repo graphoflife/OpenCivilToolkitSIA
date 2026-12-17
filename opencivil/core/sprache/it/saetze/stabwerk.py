@@ -187,7 +187,6 @@ SAETZE: Dict[str, str] = {
     "Die massgebenden Stellen": "I punti determinanti",
     "Die rechte Seite hat {len_f} statt {n} Zahlen.":
         "Il termine noto ha {len_f} numeri invece di {n}.",
-    "Doppel-T": "[Querschnitt:Sg] a doppio T",
     "Eigengewicht, «{name}» aus {m.name}": "[Eigengewicht:Sg], «{name}» in {m.name}",
     "Ein Block braucht verschiedene Unbekannte.": "Un blocco richiede incognite distinte.",
     (
@@ -210,8 +209,6 @@ SAETZE: Dict[str, str] = {
         "[Last:Un] nel caso «{fall.name}» si trova su «{last.stab}», che non esiste.",
     "Eine Vorlage «{schluessel}» gibt es nicht. Möglich sind: {moeglich}.":
         "Non esiste [Vorlage:nessun] «{schluessel}». Possibili: {moeglich}.",
-    "Erdbeschleunigung für das Eigengewicht (nach Vorgabe des Benutzers)":
-        "Accelerazione di gravità per [Eigengewicht:il] (secondo la scelta dell’utente)",
     "Extremwerte": "Valori estremi",
     "Gesamtsteifigkeitsmatrix (kN, m)": "Matrice di [Steifigkeit:sg] globale (kN, m)",
     "Gesamtsteifigkeitsmatrix und Gleichungssystem":
@@ -238,7 +235,6 @@ SAETZE: Dict[str, str] = {
         (
             "[Last:Sg] nodale [Knoten:nel] {last.knoten} (caso «{fall.name}»): lì non c’è "
             "[Stab:nessun] che lo riprenda."),
-    "Kombination «{name}»": "Combinazione «{name}»",
     "Kürzere Seite": "Lato più corto",
     "Kürzere Seite des Flanschs": "Lato più corto [Flansch:del]",
     "Kürzere Seite des Stegs": "Lato più corto [Steg:del]",
@@ -324,8 +320,6 @@ SAETZE: Dict[str, str] = {
     "die Last steht bei {von:g} m, der Stab ist aber {L:.3f} m lang.":
         "[Last:il] si trova a {von:g} m, ma [Stab:il] è lunga {L:.3f} m.",
     "ein Teil": "una parte",
-    "frei": "libero",
-    "kleinst": "minimo",
     "nicht bestimmbar": "non determinabile",
     "quer": "trasversale",
     "quer y": "trasversale y",

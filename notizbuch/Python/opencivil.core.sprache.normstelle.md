@@ -1,5 +1,5 @@
 ---
-erzeugt: c69817961b12
+erzeugt: 089510bf70d1
 art: modul
 tags: [modul]
 ---
@@ -85,11 +85,16 @@ Wortschatzes) noch in [[opencivil.core.sprache.normstelle#Konstanten|BLEIBT]] st
 
 ## Gebraucht von
 
+- [[opencivil.bewehrungssuche.bewertung]]
+- [[opencivil.bewehrungssuche.buegel]]
+- [[opencivil.bewehrungssuche.laengs]]
 - [[opencivil.core.protokoll]]
 - [[opencivil.core.sprache]]
 - [[opencivil.core.vorgaben]]
 - [[opencivil.core.wert]]
+- [[opencivil.fachwerkmodell.herleitung]]
 - [[opencivil.geotechnik.setzung]]
+- [[opencivil.material.holz]]
 - [[opencivil.mauerwerk.brand]]
 - [[opencivil.mauerwerk.herleitung]]
 - [[opencivil.mauerwerk.kennwerte]]

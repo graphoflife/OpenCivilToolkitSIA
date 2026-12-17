@@ -7904,6 +7904,8 @@
       "art": "modul",
       "kurz": "wie eine Decke ihre Rechnung aufschreibt.",
       "stichworte": [
+        "von_selbst",
+        "schief",
         "schreiben",
         "als_ort",
         "linienlager",
@@ -14572,6 +14574,7 @@
         "Knickkurve",
         "Knickkurve.beschriftung",
         "Knickkurve.erklaerung",
+        "kurve_fehlt",
         "abminderung",
         "eta",
         "omega",
@@ -14834,6 +14837,7 @@
       "art": "modul",
       "kurz": "eine Verbundstuetze nach SIA 264:2014, 5.3.",
       "stichworte": [
+        "leeres_rohr",
         "Art",
         "_art_bei",
         "_rundum",

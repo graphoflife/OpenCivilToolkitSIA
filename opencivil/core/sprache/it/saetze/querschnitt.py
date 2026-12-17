@@ -314,7 +314,6 @@ SAETZE: Dict[str, str] = {
         "Limiti della [Spannung:sg] dopo la tesatura e dopo tutte le perdite",
     "Holz, auf Druck elastisch-plastisch": "[Holz:Sg], elastico-plastico in compressione",
     "Holz, linear": "[Holz:Sg], lineare",
-    "Holzquerschnitt": "[Querschnitt:Sg] in [Holz:sg]",
     "Kein Betonstahl gezeichnet.": "Nessun [Betonstahl:sg] disegnato.",
     "Keine Bewehrung gezeichnet.": "[Bewehrung:Nessun] disegnata.",
     "Keine Vorlage '{schluessel}' (bekannt sind: {bekannt}).":

@@ -1,5 +1,5 @@
 ---
-erzeugt: 9b597a3ca112
+erzeugt: 1aaf3eb9ed66
 art: modul
 tags: [modul]
 ---
@@ -266,6 +266,7 @@ Kopplungen, die Diagonale als Vorkonditionierer.
 
 ## Braucht
 
+- [[opencivil.core.sprache]]
 - [[opencivil.querschnitt.geometrie]]
 
 ## Gebraucht von

@@ -1,5 +1,5 @@
 ---
-erzeugt: 30f8038f8315
+erzeugt: 67916912680e
 art: modul
 tags: [modul]
 ---
@@ -168,7 +168,7 @@ werk.setze(c30.id_von("f_ck"), Groesse(32, MPA))   # abweichender Wert
 loesung = werk.loese(c30.id_von("f_cd"))
 ```
 
-- `WAS = 'Baustoff'`
+- `WAS = T('Baustoff')`
 - `id: str` – Namensraum, z.B. `beton.C30_37`.
 - `name: str` – Anzeigename, z.B. `C30/37`.
 - `art: Baustoffart`

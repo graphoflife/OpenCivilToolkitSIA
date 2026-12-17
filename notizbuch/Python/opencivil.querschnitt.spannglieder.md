@@ -1,5 +1,5 @@
 ---
-erzeugt: a0f1d3bfd33f
+erzeugt: d8fa1d2de42a
 art: modul
 tags: [modul]
 ---
@@ -296,7 +296,7 @@ verschoben (4.1.5.1.5). Bei `eps = 0` traegt es `sigma_pinf`.
 - `WORT = T('mit Vordehnung')`
 - `REFERENZ = f'{REFERENZ_VORDEHNUNG}; {REFERENZ_WIDERSTAND}; 4.2.3.3, Figur 17'`
 - `ROLLEN = ('f_p', 'E_p', 'eps_ud', 'eps_p')`
-- `WERTTITEL = 'Werte des Spannglieds'`
+- `WERTTITEL = T('Werte des Spannglieds')`
 - `stahl: Spannstahlgesetz`
 - `eps_p: float` – Die Vordehnung, positiv.
 
@@ -381,7 +381,7 @@ angesetzt ist sie null – das Glied traegt nichts bei.
 - `WORT = T('ohne Verbund')`
 - `REFERENZ = REFERENZ_OHNE_VERBUND`
 - `ROLLEN = ('sigma_pinf',)`
-- `WERTTITEL = 'Werte des Spannglieds'`
+- `WERTTITEL = T('Werte des Spannglieds')`
 - `sigma: float` – Die feste Spannung in N/m².
 - `eps_yd: ClassVar[float] = math.inf` – Es fliesst nie: seine Kraft haengt an keiner Dehnung.
 
@@ -606,13 +606,13 @@ Die Werte eines Glieds, hergeleitet – und seine Zeile der Tabelle.
 - `GRENZE_NEIGUNG = 20.0` – Wie steil ein Glied hoechstens liegt, in Grad, nach oben wie nach unten: bis dahin zaehlt es im Biegewiderstand laengs, `cos 20° = 0.94` – nach Vorgabe, nicht nachgeschlagen.
 - `KENNWERTE = ('f_pk', 'f_p01k', 'E_p', 'E_p_litze')` – Die Kennwerte des Spannstahls, die die Herleitung der Glieder liest.
 - `NEIGUNG_ERKLAERT = {'titel': T('Neigung gegen die Stabachse in Grad, höchstens {GRENZE_N…` – Was das Feld der Neigung im Zeichenfenster sagt: als Titel, in einer Zeile darunter – und an seiner Stelle, wo sie nicht zaehlt.
-- `DEHNUNG_AM_GLIED = 'Bei einem Spannglied ist ε die Dehnung des Betons an seiner Stelle: …` – Was eine Tabelle oder ein Bild sagt, das die Dehnung eines Glieds zeigt: es ist die des Betons an seiner Stelle, nicht die des Stahls.
+- `DEHNUNG_AM_GLIED = T('Bei einem Spannglied ist ε die Dehnung des Betons an seiner Stelle…` – Was eine Tabelle oder ein Bild sagt, das die Dehnung eines Glieds zeigt: es ist die des Betons an seiner Stelle, nicht die des Stahls.
 - `FLAECHE = 'Querschnitt eines Spannglieds'` – Die Seiten im Notizbuch, je Groesse eine: Querschnitt, Spannungen, Vordehnung und Kraft eines Glieds, die Grenzen seiner Spannung, sein Gesetz im Querschnitt – dieses eine fuer alle drei Arten.
 - `GESPANNT = 'Spannung im Spannglied'`
 - `VORDEHNUNG = 'Vordehnung eines Spannglieds'`
 - `SPANNKRAFT = 'Spannkraft eines Spannglieds'`
 - `GRENZEN = 'Grenzen der Spannung im Spannstahl'`
-- `IM_QUERSCHNITT = 'Spannglied im Querschnitt'`
+- `IM_QUERSCHNITT = T('Spannglied im Querschnitt')`
 
 ## Braucht
 

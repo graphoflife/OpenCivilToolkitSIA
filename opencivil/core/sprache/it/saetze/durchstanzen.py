@@ -916,7 +916,6 @@ SAETZE: Dict[str, str] = {
     "im {bereich.titel}": "in {bereich.titel}",
     "im {hoehe.rotation.titel}, der dünnsten Stelle um die Stütze":
         "in {hoehe.rotation.titel}, il punto più sottile attorno al [Stütze:sg]",
-    "in der Platte": "nella [Platte:sg]",
     (
         "k_e nach (57) gilt für jeden Schnitt mit seiner eigenen Fläche und dem Schwerpunkt seiner"
         " zählenden Teile (4.3.6.2.3, 4.3.6.2.4)."):

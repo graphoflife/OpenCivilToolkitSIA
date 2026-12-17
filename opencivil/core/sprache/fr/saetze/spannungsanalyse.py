@@ -62,7 +62,6 @@ SAETZE: Dict[str, str] = {
     "{name} bei {wert} ‰": "{name} à {wert} ‰",
     "Abstand des gedrückten Rands vom Schwerpunkt, negativ":
         "Distance [Rand:du] comprimé [Schwerpunkt:au], négative",
-    "Abstand des gezogenen Rands vom Schwerpunkt": "Distance [Rand:du] tendu [Schwerpunkt:au]",
     "Abstand des oberen Rands vom Schwerpunkt": "Distance [Rand:du] supérieur [Schwerpunkt:au]",
     "Ausdehnung des Betons in Zugrichtung": "Étendue [Beton:du] dans la direction de la traction",
     "Ausdehnung des Betons quer zur Zugrichtung":
@@ -296,7 +295,6 @@ SAETZE: Dict[str, str] = {
     "Ungerissen (Zustand I)": "Non fissuré (état I)",
     "Werkstoffgesetz {name}": "[Werkstoffgesetz:Sg] {name}",
     "Widerstandsmoment zum gezogenen Rand": "[Widerstandsmoment:Sg] relatif [Rand:au] tendu",
-    "Wirksamer Elastizitätsmodul": "[Elastizitätsmodul:Sg] effectif",
     (
         "Zu dieser Kombination gibt es keine Gleichgewichtslage: der Querschnitt nimmt sie nicht "
         "auf."):

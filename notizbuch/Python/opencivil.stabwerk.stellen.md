@@ -1,5 +1,5 @@
 ---
-erzeugt: 39754a6a246e
+erzeugt: e36dc63a165e
 art: modul
 tags: [modul]
 ---
@@ -141,7 +141,7 @@ Querschnitts: dort liegt die Achse des Stabs, und dort wirken auch die
 Lastfaelle der Analyse. So steht sie in der Herleitung nach den Werten
 des Querschnitts.
 
-- `THEMA = 'Stellen aus dem Balkensystem'`
+- `THEMA = T('Stellen aus dem Balkensystem')`
 
 #### Stellenherleitung.rechne
 
