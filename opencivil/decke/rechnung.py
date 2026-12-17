@@ -35,7 +35,7 @@ import math
 from dataclasses import dataclass, field, replace
 from typing import Dict, List, Optional, Sequence, Tuple
 
-from opencivil.core.sprache import T
+from opencivil.core.sprache import T, verbunden
 from opencivil.decke import geometrie as geo
 from opencivil.decke.aufteilung import Aufteilungen, aufteilen
 from opencivil.decke.baender import gelegt
@@ -172,13 +172,15 @@ class Faelle:
         heraus = []
         for m, wo in je.values():
             if isinstance(m, Ausfall) and len(wo) > 1:
-                kraefte = ", ".join(f"«{name}» {kn(a.F)} kN" for name, a in wo)
-                heraus.append(replace(m, text=f"{m.grund} Es fallen aus: {kraefte}."))
+                kraefte = verbunden([T("«{name}» {kraft} kN", name=name, kraft=kn(a.F))
+                                     for name, a in wo], ", ")
+                heraus.append(replace(m, text=verbunden(
+                    (m.grund, T("Es fallen aus: {kraefte}.", kraefte=kraefte)), " ")))
                 continue
             namen = [name for name, _ in wo]
-            vorn = ("In allen Fällen" if 1 < len(namen) == len(self.faelle)
-                    else ", ".join(f"«{n}»" for n in namen))
-            heraus.append(replace(m, text=f"{vorn}: {m.text}"))
+            vorn = (T("In allen Fällen") if 1 < len(namen) == len(self.faelle)
+                    else verbunden([T("«{name}»", name=n) for n in namen], ", "))
+            heraus.append(replace(m, text=verbunden((vorn, m.text), ": ")))
         return heraus
 
 
@@ -274,7 +276,7 @@ def rechnen(decke: Decke) -> Ergebnis:
     faelle = [fall(name, b, zerlegung) for name, b in belastungen.items()]
     faelle.extend(fall(k.name, kombiniert(belastungen, k), zerlegung) for k in decke.kombinationen)
     for f in faelle:
-        f.probe("auf den Durchlaufträgern")
+        f.probe(T("auf den Durchlaufträgern"))
     return Ergebnis(decke, zerlegung, aufteilungen, faelle, meldungen)
 
 
@@ -314,15 +316,19 @@ def fall(name: str, belastung: Belastung, zerlegung: Zerlegung) -> Fallergebnis:
             for k in kraefte:
                 _weitergeben(k, ergebnis, zerlegung, heraus, uebertragen)
     if ohne_platte:
-        wer = (f"Auf «{ohne_platte[0]}» liegt Last, aber er liegt" if len(ohne_platte) == 1
-               else f"Auf {len(ohne_platte)} Streifen liegt Last, aber sie liegen")
-        heraus.meldungen.append(Meldung(T("{wer} auf keiner Platte.", wer=wer), tuple(ohne_platte)))
+        text = (T("Auf «{name}» liegt Last, aber er liegt auf keiner Platte.", name=ohne_platte[0])
+                if len(ohne_platte) == 1
+                else T("Auf {n} Streifen liegt Last, aber sie liegen auf keiner Platte.",
+                       n=len(ohne_platte)))
+        heraus.meldungen.append(Meldung(text, tuple(ohne_platte)))
     for warum, betroffen in ausfall.items():
         namen = tuple(n for n, _ in betroffen)
-        grund = (f"Der Streifen «{namen[0]}» trägt nicht – {warum.einer}" if len(namen) == 1
-                 else f"{len(namen)} Streifen tragen nicht – {warum.mehrere}")
+        grund = (T("Der Streifen «{name}» trägt nicht – {warum}", name=namen[0], warum=warum.einer)
+                 if len(namen) == 1
+                 else T("{n} Streifen tragen nicht – {warum}", n=len(namen), warum=warum.mehrere))
         F = sum(F for _, F in betroffen)
-        heraus.meldungen.append(Ausfall(f"{grund} {kn(F)} kN fallen aus.", namen, grund=grund, F=F))
+        heraus.meldungen.append(Ausfall(verbunden((grund, T("{kraft} kN fallen aus.", kraft=kn(F))), " "),
+                                        namen, grund=grund, F=F))
     return heraus
 
 

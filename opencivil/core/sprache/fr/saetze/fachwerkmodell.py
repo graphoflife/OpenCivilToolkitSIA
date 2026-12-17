@@ -13,10 +13,6 @@ SAETZE: Dict[str, str] = {
     "Abstand der Knoten im Raster": "Distance entre [Knoten:les] de la grille",
     "Anteil des Materials an der Fläche der Scheibe":
         "Part [Material:du] dans la surface [Scheibe:du]",
-    "Bei {als_ort_ort} geht das Gleichgewicht{mit} um {betrag:.1f} kN nicht auf.":
-        (
-            "Au point {als_ort_ort}, [Gleichgewicht:le]{mit} n’est pas satisfait à {betrag:.1f} kN"
-            " près."),
     "Das Loch {l.name} liegt neben jeder Scheibe – es nimmt nichts weg.":
         "Le trou {l.name} se trouve hors de tout [Scheibe:sg] – il n’enlève rien.",
     "Das Material verteilt sich zur steifsten Form – aus ihr liest das Werkzeug ein Fachwerk":
@@ -25,12 +21,6 @@ SAETZE: Dict[str, str] = {
             "[Fachwerk:un]"),
     "Die Lager halten die Scheibe noch nicht: sie kann sich {bewegung}.":
         "[Auflager:Les] ne retiennent pas encore [Scheibe:le] : il peut encore {bewegung}.",
-    (
-        "Die Last {last.name} lässt sich{mit} nicht ganz zu den Lagern tragen: {betrag:.1f} kN "
-        "bleiben offen."):
-        (
-            "[Last:Le] {last.name} ne peut pas être entièrement transmise [Auflager:aux]{mit} : "
-            "{betrag:.1f} kN restent non repris."),
     "Fachwerk": "[Fachwerk:Sg]",
     "Fest in x und in y – ein festes Lager.": "Fixe en x et en y – [Auflager:un] fixe.",
     "Fest nur in x – in y verschieblich.": "Fixe en x seulement – mobile en y.",
@@ -111,4 +101,176 @@ SAETZE: Dict[str, str] = {
     "im Fenster «Verfahren» mit «Fachwerk suchen»":
         "dans la fenêtre « [Verfahren:Sg] » avec « Chercher [Fachwerk:un] »",
     "Fachwerkmodell: {name}": "[Fachwerkmodell:Sg] : {name}",
+    (
+        "Aus der Form liest das Werkzeug das Fachwerk ({quelle}): ihre Mittellinien, mit Knoten, "
+        "wo eine endet, sich verzweigt oder knickt, und an jedem Lager und jeder Last. Je zwei "
+        "Knoten sind ein möglicher Stab, wenn er ganz im Material liegt – {moeglich} Stäbe; einer "
+        "neben der Form kostet in der Optimierung bis {neben:g}-mal so viel wie in ihr. Dieselbe "
+        "lineare Optimierung wie bei der Ground Structure wählt die Kräfte im Gleichgewicht mit "
+        "dem kleinsten V."):
+        (
+            "À partir de la forme, l’outil lit [Fachwerk:le] ({quelle}) : ses lignes médianes, "
+            "avec [Knoten:des] là où l’une se termine, se ramifie ou forme un coude, et à chaque "
+            "[Auflager:sg] et chaque [Last:sg]. Deux [Knoten:pl] quelconques forment [Stab:un] "
+            "possible si elle se trouve entièrement dans [Material:le] – {moeglich} [Stab:pl] ; "
+            "une hors de la forme coûte dans l’optimisation jusqu’à {neben:g} fois plus qu’à "
+            "l’intérieur. La même optimisation linéaire que pour la Ground Structure choisit les "
+            "efforts en [Gleichgewicht:sg] avec le plus petit V."),
+    "Bei {ort} geht das Gleichgewicht um {betrag:.1f} kN nicht auf.":
+        "Au point {ort}, [Gleichgewicht:le] n’est pas satisfait à {betrag:.1f} kN près.",
+    (
+        "Danach fallen die Stäbe unter {anteil:g} % der grössten Kraft weg, und das Gleichgewicht "
+        "wird ohne sie neu gesucht; zwei Stäbe in einer Flucht durch einen Knoten ohne Last und "
+        "Lager werden einer."):
+        (
+            "Ensuite, [Stab:les] sous {anteil:g} % du plus grand effort sont supprimées, et "
+            "[Gleichgewicht:le] est recherché à nouveau sans elles ; deux [Stab:pl] alignées à "
+            "travers [Knoten:un] sans [Last:sg] ni [Auflager:sg] n’en forment plus qu’une."),
+    "Das Lager {name} liegt bei {ort} neben der Scheibe.":
+        "[Auflager:Le] {name} se trouve au point {ort}, hors [Scheibe:du].",
+    "Das Lager {name} liegt im Loch {loch}.": "[Auflager:Le] {name} se trouve dans le trou {loch}.",
+    "Die Last {name} liegt bei {ort} neben der Scheibe.":
+        "[Last:Le] {name} se trouve au point {ort}, hors [Scheibe:du].",
+    "Die Last {name} liegt im Loch {loch}.": "[Last:Le] {name} se trouve dans le trou {loch}.",
+    (
+        "Die Form wurde nach Schritt {n} angehalten: das Fachwerk aus ihr trägt die Lasten, sie "
+        "ist aber womöglich noch nicht die steifste."):
+        (
+            "La forme a été arrêtée après le pas {n} : [Fachwerk:le] qui en est tiré reprend "
+            "[Last:les], mais la forme n’est peut-être pas encore la plus rigide."),
+    "Die Last {name} lässt sich nicht ganz zu den Lagern tragen: {betrag:.1f} kN bleiben offen.":
+        (
+            "[Last:Le] {name} ne peut pas être entièrement transmise [Auflager:aux] : {betrag:.1f}"
+            " kN restent non repris."),
+    (
+        "Die Suche wurde nach Runde {n} angehalten: das Fachwerk trägt die Lasten, ist aber "
+        "womöglich nicht das leichteste."):
+        (
+            "La recherche a été arrêtée après le tour {n} : [Fachwerk:le] reprend [Last:les], mais"
+            " n’est peut-être pas le plus léger."),
+    (
+        "Ein Fachwerkmodell der Scheibe: Druckstreben und Zugglieder tragen die Lasten im "
+        "Gleichgewicht zu den Lagern. Ohne Material und ohne Dicke – Fachwerk und Kräfte hängen "
+        "nur von Form, Lagern und Lasten ab; bemessen wird hier nichts."):
+        (
+            "[Fachwerkmodell:Un] [Scheibe:du] : [Druckstrebe:des] et des membrures tendues "
+            "transmettent [Last:les] en [Gleichgewicht:sg] [Auflager:aux]. Sans [Material:sg] et "
+            "sans épaisseur – [Fachwerk:le] et les efforts ne dépendent que de la forme, "
+            "[Auflager:des] et [Last:des] ; rien n’est dimensionné ici."),
+    (
+        "Eine lineare Optimierung wählt die Kräfte im Gleichgewicht mit dem kleinsten V; Runde um "
+        "Runde kommen die Stäbe dazu, die V noch senken – angehalten nach Runde {n}, mit "
+        "{im_modell} Stäben im Modell."):
+        (
+            "Une optimisation linéaire choisit les efforts en [Gleichgewicht:sg] avec le plus "
+            "petit V ; tour après tour s’ajoutent [Stab:les] qui abaissent encore V – arrêtée "
+            "après le tour {n}, avec {im_modell} [Stab:pl] retenues."),
+    (
+        "Eine lineare Optimierung wählt die Kräfte im Gleichgewicht mit dem kleinsten V; Runde um "
+        "Runde kommen die Stäbe dazu, die V noch senken – nach Runde {n} kam keiner mehr dazu, mit"
+        " {im_modell} Stäben im Modell."):
+        (
+            "Une optimisation linéaire choisit les efforts en [Gleichgewicht:sg] avec le plus "
+            "petit V ; tour après tour s’ajoutent [Stab:les] qui abaissent encore V – après le "
+            "tour {n}, plus aucune ne s’est ajoutée, avec {im_modell} [Stab:pl] retenues."),
+    (
+        "Gesucht nach dem Verfahren Ground Structure ({quelle}): Knoten im Raster der Weite h = "
+        "{weite:g} m, dazu die Punkte der Lager und Lasten und die Ecken der Umrisse; je zwei "
+        "Knoten ein möglicher Stab, wenn er ganz im Material liegt – {moeglich} Stäbe."):
+        (
+            "Recherché selon [Verfahren:le] Ground Structure ({quelle}) : [Knoten:des] sur une "
+            "grille de pas h = {weite:g} m, plus les points [Auflager:des] et [Last:des] et les "
+            "sommets des contours ; deux [Knoten:pl] quelconques forment [Stab:un] possible si "
+            "elle se trouve entièrement dans [Material:le] – {moeglich} [Stab:pl]."),
+    (
+        "Gesucht nach dem Verfahren SIMP ({quelle}): die Scheibe in {elemente} quadratische "
+        "Elemente der Seite h = {weite:g} m geteilt, jedes mit einer Dichte zwischen 0 und 1, "
+        "gemittelt über die Nachbarn bis {filter:g} h. Die Steifigkeit eines Elements wächst mit "
+        "der {potenz:g}. Potenz seiner Dichte; so lohnt sich halbes Material nicht."):
+        (
+            "Recherché selon [Verfahren:le] SIMP ({quelle}) : [Scheibe:le] divisé en {elemente} "
+            "éléments carrés de côté h = {weite:g} m, chacun avec une densité entre 0 et 1, "
+            "moyennée sur les voisins jusqu’à {filter:g} h. [Steifigkeit:Le] d’un élément croît "
+            "avec la puissance {potenz:g} de sa densité ; ainsi, un demi-[Material:sg] ne vaut pas"
+            " la peine."),
+    (
+        "Kein Stab trägt: die Lasten lassen sich so nicht zu den Lagern tragen – welche offen "
+        "bleiben, sagen die Meldungen."):
+        (
+            "[Stab:Aucun] ne porte : [Last:les] ne peuvent pas être transmises ainsi "
+            "[Auflager:aux] – les messages disent lesquelles restent ouvertes."),
+    (
+        "Mit der Netzweite {weite:g} m hängt ein Teil der Scheibe an keinem Lager – er könnte sich"
+        " frei bewegen."):
+        (
+            "Avec la taille de maille {weite:g} m, une partie [Scheibe:du] ne tient à "
+            "[Auflager:aucun] – elle pourrait se déplacer librement."),
+    (
+        "Mit der Netzweite {weite:g} m liegt kein Element in der Scheibe – bitte eine kleinere "
+        "wählen."):
+        (
+            "Avec la taille de maille {weite:g} m, aucun élément ne se trouve dans [Scheibe:le] – "
+            "veuillez en choisir une plus petite."),
+    (
+        "Mit der Netzweite {weite:g} m lägen {anzahl} Elemente in der Scheibe – mehr als "
+        "{HOECHSTENS_ELEMENTE} rechnet das Werkzeug nicht. Bitte die Netzweite mindestens "
+        "{passt:g} m wählen."):
+        (
+            "Avec la taille de maille {weite:g} m, {anzahl} éléments se trouveraient dans "
+            "[Scheibe:le] – l’outil n’en traite pas plus de {HOECHSTENS_ELEMENTE}. Veuillez "
+            "choisir une taille de maille d’au moins {passt:g} m."),
+    (
+        "Mit der Rasterweite {weite:g} m lägen {anzahl} Knoten in der Scheibe – mehr als "
+        "{HOECHSTENS_KNOTEN} sucht das Werkzeug nicht. Bitte die Rasterweite mindestens {passt:g} "
+        "m wählen."):
+        (
+            "Avec le pas de grille {weite:g} m, {anzahl} [Knoten:pl] se trouveraient dans "
+            "[Scheibe:le] – l’outil n’en cherche pas plus de {HOECHSTENS_KNOTEN}. Veuillez choisir"
+            " un pas de grille d’au moins {passt:g} m."),
+    "Nachgerechnet: an jedem Knoten heben sich Stabkräfte, Lasten und Lagerkräfte auf.":
+        (
+            "Vérifié : à chaque [Knoten:sg], les efforts [Stab:des], [Last:les] et "
+            "[Auflagerkraft:les] s’annulent."),
+    (
+        "Schritt um Schritt verteilen sich {anteil:g} % der Fläche so, dass die Scheibe unter den "
+        "Lasten am steifsten ist – angehalten nach Schritt {n}."):
+        (
+            "Pas à pas, {anteil:g} % de la surface se répartissent de sorte que [Scheibe:le] soit "
+            "le plus rigide sous [Last:les] – arrêté après le pas {n}."),
+    (
+        "Schritt um Schritt verteilen sich {anteil:g} % der Fläche so, dass die Scheibe unter den "
+        "Lasten am steifsten ist – nach {n} Schritten änderte sich keine Dichte mehr um {genug:g}."):
+        (
+            "Pas à pas, {anteil:g} % de la surface se répartissent de sorte que [Scheibe:le] soit "
+            "le plus rigide sous [Last:les] – après {n} pas, plus aucune densité n’a changé de "
+            "{genug:g}."),
+    (
+        "Schritt um Schritt verteilen sich {anteil:g} % der Fläche so, dass die Scheibe unter den "
+        "Lasten am steifsten ist – nach {n} Schritten, so vielen wie höchstens."):
+        (
+            "Pas à pas, {anteil:g} % de la surface se répartissent de sorte que [Scheibe:le] soit "
+            "le plus rigide sous [Last:les] – après {n} pas, le nombre maximal."),
+    "Stäbe – {n}, nach der Grösse ihrer Kraft": "[Stab:Pl] – {n}, selon la grandeur de leur effort",
+    "Ziel der Form": "Objectif de la forme",
+    "Ziel der Optimierung": "Objectif de l’optimisation",
+    "Ziel des Fachwerks": "Objectif [Fachwerk:du]",
+    "in x verschieben": "se déplacer en x",
+    "in y verschieben": "se déplacer en y",
+    "schräg verschieben, in Richtung {richtung}":
+        "se déplacer en biais, dans la direction {richtung}",
+    "verschieben und drehen": "se déplacer et tourner",
+    "weit über {HOECHSTENS_ELEMENTE}": "bien plus de {HOECHSTENS_ELEMENTE}",
+    "weit über {HOECHSTENS_KNOTEN}": "bien plus de {HOECHSTENS_KNOTEN}",
+    "Bei {ort} geht das Gleichgewicht mit {wahl} um {betrag:.1f} kN nicht auf.":
+        (
+            "Au point {ort}, [Gleichgewicht:le] avec « {wahl} » n’est pas satisfait à {betrag:.1f}"
+            " kN près."),
+    (
+        "Die Last {name} lässt sich mit {wahl} nicht ganz zu den Lagern tragen: {betrag:.1f} kN "
+        "bleiben offen."):
+        (
+            "[Last:Le] {name} ne peut pas être entièrement transmise [Auflager:aux] avec "
+            "« {wahl} » : {betrag:.1f} kN restent non repris."),
+    "{wahl}: ein geneigter Stab trägt nur Druck.":
+        "« {wahl} » : [Stab:un] inclinée ne reprend que de la compression.",
 }

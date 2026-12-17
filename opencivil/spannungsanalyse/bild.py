@@ -158,8 +158,8 @@ def aus_schnittgroessen(suche: Ebenensuche, *, N: float, M: float,
         return Querschnittsbild(
             eps_m=0.0, chi=0.0, N=N, M=M, konvergiert=False,
             hinweis=(arten.ohne_ebene if ebene is not None else
-                     "Zu dieser Kombination gibt es keine Gleichgewichtslage: "
-                     "der Querschnitt nimmt sie nicht auf."))
+                     T("Zu dieser Kombination gibt es keine Gleichgewichtslage: der Querschnitt "
+                       "nimmt sie nicht auf.")))
     return _bild(ebene)
 
 
@@ -188,17 +188,20 @@ def aus_dehnungen(loeser: Faserloeser, *,
     for grenze, eps in loeser.grenzen.verletzt(eps_m, chi, toleranz=RUNDUNG):
         verletzt.setdefault(grenze.name, _ueberschritten(grenze, eps))
     if verletzt:
-        bild.hinweis = " ".join(filter(None, (
-            f"Die Ebene liegt ausserhalb dessen, wofür die Werkstoffgesetze "
-            f"gelten: {'; '.join(verletzt.values())}. Jenseits davon geben sie "
-            f"null zurück, und die Spannungen unten sind keine Aussage mehr.", bild.hinweis)))
+        bild.hinweis = verbunden([t for t in (
+            T("Die Ebene liegt ausserhalb dessen, wofür die Werkstoffgesetze gelten: {grenzen}. "
+              "Jenseits davon geben sie null zurück, und die Spannungen unten sind keine Aussage "
+              "mehr.", grenzen=verbunden(list(verletzt.values()), "; ")), bild.hinweis) if t], " ")
     return bild
 
 
 def _ueberschritten(grenze: Dehnungsgrenze, eps: float) -> str:
     """Eine verletzte Grenze im Hinweis: «Stahl der 1. Lage bei 47.3 ‰, gilt bis 45.0 ‰»."""
-    wert, wort = (grenze.eps_min, "ab") if eps < grenze.eps_min else (grenze.eps_max, "bis")
-    return f"{grenze.name} bei {_promille(eps)}, gilt {wort} {_promille(wert)}"
+    if eps < grenze.eps_min:
+        return T("{name} bei {eps}, gilt ab {grenze}", name=grenze.name, eps=_promille(eps),
+                 grenze=_promille(grenze.eps_min))
+    return T("{name} bei {eps}, gilt bis {grenze}", name=grenze.name, eps=_promille(eps),
+             grenze=_promille(grenze.eps_max))
 
 
 def _promille(eps: float) -> str:

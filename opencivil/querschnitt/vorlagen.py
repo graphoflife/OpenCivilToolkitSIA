@@ -112,7 +112,7 @@ class Mass:
     def grund(self, wert: float) -> str:
         """Was an ``wert`` nicht geht, als Satz mit Punkt -- leer, wenn er geht."""
         if not math.isfinite(wert):
-            return f"{self.heisst} muss eine Zahl sein, nicht {wert:g}."
+            return T("{heisst} muss eine Zahl sein, nicht {wert:g}.", heisst=self.heisst, wert=wert)
         if self.ganzzahlig and not float(wert).is_integer():
             return self.bereich.grund_ganz(wert)
         return self.bereich.grund(wert)
@@ -252,9 +252,9 @@ def t_pruefen(b: float, h: float, b_w: float, h_f: float) -> Optional[str]:
     Rechteck.
     """
     if b_w >= b:
-        return "Der Steg b_w muss schmaler sein als der Flansch b."
+        return T("Der Steg b_w muss schmaler sein als der Flansch b.")
     if h_f >= h:
-        return "Der Flansch h_f muss dünner sein als die Höhe h."
+        return T("Der Flansch h_f muss dünner sein als die Höhe h.")
     return None
 
 
@@ -266,7 +266,7 @@ def t_pruefen(b: float, h: float, b_w: float, h_f: float) -> Optional[str]:
 def _stabzahl(punkte: Sequence[Punkt], abstand: float) -> str:
     """Was aus einer Lage wird, in Worten: «3 Stäbe, Abstand 95 mm»."""
     if len(punkte) == 1:
-        return "1 Stab"
+        return T("1 Stab")
     return T("{len_punkte} Stäbe, Abstand {abstand:.0f} mm",
              len_punkte=len(punkte), abstand=abstand)
 
@@ -419,11 +419,12 @@ class Vorlage:
         umrisse = [p["punkte"] for p in teile.polygone]
         traegt = [not p["aussparung"] for p in teile.polygone]
         if not punkte or not all(stab_liegt_in(p, d / 2, umrisse, traegt) for p in punkte):
-            raise ValueError(f"Die Stäbe {l.name} passen nicht in den Querschnitt – "
-                             "Überdeckung, Bügel oder Durchmesser sind zu gross.")
+            raise ValueError(T("Die Stäbe {l.name} passen nicht in den Querschnitt – Überdeckung,"
+                               " Bügel oder Durchmesser sind zu gross.", l=l))
         if len(punkte) > 1 and abstand < d:
-            raise ValueError(f"Die Stäbe {l.name} liegen ineinander – ihr Abstand "
-                             f"{abstand:.0f} mm ist kleiner als ihr Durchmesser {d:g} mm.")
+            raise ValueError(T("Die Stäbe {l.name} liegen ineinander – ihr Abstand {abstand:.0f} "
+                               "mm ist kleiner als ihr Durchmesser {d:g} mm.",
+                               l=l, abstand=abstand, d=d))
         reihe.einsetzen(teile, d, menge, punkte)
         teile.lagen[l.schluessel] = _stabzahl(punkte, abstand)
 
@@ -455,7 +456,7 @@ def rechteck_der_skripte() -> Teile:
 
 #: Zu niedrig fuer Staebe und Wand: die Achsen oben und unten liegen
 #: uebereinander, die Wand dazwischen haette keine Laenge.
-ZU_NIEDRIG = "Der Querschnitt ist zu niedrig für Überdeckung, Bügel und Stäbe oben und unten."
+ZU_NIEDRIG = T("Der Querschnitt ist zu niedrig für Überdeckung, Bügel und Stäbe oben und unten.")
 
 
 def _rechteck(m: Mapping[str, float], a: Abstand) -> Form:
@@ -533,9 +534,9 @@ def _doppel_t(m: Mapping[str, float], a: Abstand) -> Form:
 
 def _doppel_t_pruefen(m: Mapping[str, float], a: Abstand) -> Optional[str]:
     if m["b_w"] >= min(m["b_o"], m["b_u"]):
-        return "Der Steg b_w muss schmaler sein als beide Gurte."
+        return T("Der Steg b_w muss schmaler sein als beide Gurte.")
     if m["h_o"] + m["h_u"] >= m["h"]:
-        return "Die Gurte h_o und h_u müssen zusammen dünner sein als die Höhe h."
+        return T("Die Gurte h_o und h_u müssen zusammen dünner sein als die Höhe h.")
     return ZU_NIEDRIG if a("unten") >= m["h"] - m["h_o"] / 2 else None
 
 
@@ -591,7 +592,7 @@ def _hohlkasten(m: Mapping[str, float], a: Abstand) -> Form:
 
 def _hohlkasten_pruefen(m: Mapping[str, float], a: Abstand) -> Optional[str]:
     if 2 * m["t"] >= min(m["b"], m["h"]):
-        return "Die Wände müssen dünner sein als die halbe Breite und Höhe."
+        return T("Die Wände müssen dünner sein als die halbe Breite und Höhe.")
     return None
 
 
@@ -640,12 +641,12 @@ VORLAGEN: Tuple[Vorlage, ...] = (
     Vorlage("rechteck", T("Rechteck"),
             (Mass("b", "b", T("Breite"), 300.0), Mass("h", "h", T("Höhe"), 600.0)),
             _unten_oben((20.0, 100.0), (12.0, 200.0)), _rechteck, _rechteck_pruefen),
-    Vorlage("tbalken", "T-Balken",
+    Vorlage("tbalken", T("T-Balken"),
             (Mass("b", "b", T("Flanschbreite"), 1200.0), Mass("h", "h", T("Höhe"), 700.0),
              Mass("b_w", "b_w", T("Stegbreite"), 300.0), Mass("h_f", "h_f", T("Flanschdicke"),
                                                               200.0)),
             _unten_oben((20.0, 100.0), (12.0, 150.0)), _tbalken, _tbalken_pruefen),
-    Vorlage("doppel_t", "Doppel-T",
+    Vorlage("doppel_t", T("Doppel-T"),
             (Mass("b_o", "b_o", T("Breite Obergurt"), 800.0),
              Mass("h_o", "h_o", T("Dicke Obergurt"), 150.0),
              Mass("b_w", "b_w", T("Stegbreite"), 200.0),
@@ -681,4 +682,5 @@ def vorlage(schluessel: str) -> Vorlage:
         if v.schluessel == schluessel:
             return v
     bekannt = ", ".join(v.schluessel for v in VORLAGEN)
-    raise ValueError(f"Keine Vorlage '{schluessel}' (bekannt sind: {bekannt}).")
+    raise ValueError(T("Keine Vorlage '{schluessel}' (bekannt sind: {bekannt}).",
+                       schluessel=schluessel, bekannt=bekannt))

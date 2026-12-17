@@ -52,6 +52,7 @@ import math
 from dataclasses import dataclass
 from typing import Callable, Dict, Iterator, List, Optional, Sequence, Set, Tuple
 
+from opencivil.core.sprache import T
 from opencivil.querschnitt.geometrie import TOLERANZ, Punkt, tiefen
 
 #: In so viele Zellen teilt das grobe Gitter die laengere Seite des Umrisses.
@@ -412,4 +413,5 @@ def _gradienten(diagonale: Sequence[float], kanten: Sequence[Tuple[int, int, flo
         z = [a * b for a, b in zip(r, kehr)]
         rz, alt = sum(a * b for a, b in zip(r, z)), rz
         p = [a + rz / alt * b for a, b in zip(z, p)]
-    raise ArithmeticError(f"Die Torsion konvergiert nicht in {hoechstens} Schritten.")
+    raise ArithmeticError(T("Die Torsion konvergiert nicht in {hoechstens} Schritten.",
+                            hoechstens=hoechstens))

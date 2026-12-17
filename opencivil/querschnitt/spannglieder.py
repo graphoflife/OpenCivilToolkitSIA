@@ -171,9 +171,8 @@ NEIGUNG_ERKLAERT = {
 #: Was eine Tabelle oder ein Bild sagt, das die Dehnung eines Glieds zeigt:
 #: es ist die des Betons an seiner Stelle, nicht die des Stahls.
 DEHNUNG_AM_GLIED = (
-    "Bei einem Spannglied ist ε die Dehnung des Betons an seiner Stelle: mit Verbund ist "
-    "der Stahl um seine Vordehnung ε_p mehr gedehnt, ohne Verbund hängt seine Spannung "
-    "nicht an ε.")
+    T("Bei einem Spannglied ist ε die Dehnung des Betons an seiner Stelle: mit Verbund ist der "
+      "Stahl um seine Vordehnung ε_p mehr gedehnt, ohne Verbund hängt seine Spannung nicht an ε."))
 
 #: Die Seiten im Notizbuch, je Groesse eine: Querschnitt, Spannungen,
 #: Vordehnung und Kraft eines Glieds, die Grenzen seiner Spannung, sein
@@ -183,7 +182,7 @@ GESPANNT = "Spannung im Spannglied"
 VORDEHNUNG = "Vordehnung eines Spannglieds"
 SPANNKRAFT = "Spannkraft eines Spannglieds"
 GRENZEN = "Grenzen der Spannung im Spannstahl"
-IM_QUERSCHNITT = "Spannglied im Querschnitt"
+IM_QUERSCHNITT = T("Spannglied im Querschnitt")
 
 
 class Spannwirkung(Wahl):
@@ -240,11 +239,10 @@ class Verbund(Wahl):
     @property
     def erklaerung(self) -> str:
         return {
-            Verbund.MIT: T("Das Glied dehnt sich mit dem Beton an seiner Stelle "
-                           "({REFERENZ_VORDEHNUNG}).", REFERENZ_VORDEHNUNG=REFERENZ_VORDEHNUNG),
-            Verbund.OHNE: T("Es wirkt die Kraft nach allen Verlusten, ohne Zuwachs "
-                            "({REFERENZ_OHNE_VERBUND}).",
-                            REFERENZ_OHNE_VERBUND=REFERENZ_OHNE_VERBUND),
+            Verbund.MIT: T("Das Glied dehnt sich mit dem Beton an seiner Stelle ({referenz}).",
+                           referenz=normstelle(REFERENZ_VORDEHNUNG)),
+            Verbund.OHNE: T("Es wirkt die Kraft nach allen Verlusten, ohne Zuwachs ({referenz}).",
+                            referenz=normstelle(REFERENZ_OHNE_VERBUND)),
         }[self]
 
 
@@ -299,11 +297,13 @@ def grenzen_verletzt(p0: float, pinf: float, f_pk: float, f_p01k: float) -> List
     saetze = []
     grenze = grenze_nach_spannen(f_pk, f_p01k)
     if p0 > grenze * (1.0 + 1e-9):
-        saetze.append(f"σ_p0 = {p0:.0f} N/mm² liegt über min(0.75·f_pk; 0.85·f_p0.1k) "
-                      f"= {grenze:.0f} N/mm² (SIA 262:2025, 4.1.5.2.2, Gl. 22)")
+        saetze.append(T("σ_p0 = {p0:.0f} N/mm² liegt über min(0.75·f_pk; 0.85·f_p0.1k) = "
+                        "{grenze:.0f} N/mm² ({referenz})", p0=p0, grenze=grenze,
+                        referenz=normstelle("SIA 262:2025, 4.1.5.2.2, Gl. 22")))
     if pinf < MINDESTENS_F_PK * f_pk * (1.0 - 1e-9):
-        saetze.append(f"σ_p∞ = {pinf:.0f} N/mm² liegt unter 0.45·f_pk = "
-                      f"{MINDESTENS_F_PK * f_pk:.0f} N/mm² (SIA 262:2025, 4.1.5.2.3)")
+        saetze.append(T("σ_p∞ = {pinf:.0f} N/mm² liegt unter 0.45·f_pk = {grenze:.0f} N/mm² "
+                        "({referenz})", pinf=pinf, grenze=MINDESTENS_F_PK * f_pk,
+                        referenz=normstelle("SIA 262:2025, 4.1.5.2.3")))
     return saetze
 
 
@@ -316,17 +316,18 @@ def was_fehlt(g: Mapping) -> str:
     dem Wechsel zu Y1030, das es nur in Staeben gibt.
     """
     stahl: Baustoff = g["stahl"]
-    nennt = (f"{stahl.name} (Sorte {stahl.sorte})" if stahl.sorte and stahl.sorte != stahl.name
-             else stahl.name)
+    nennt = (T("{name} (Sorte {sorte})", name=stahl.name, sorte=stahl.sorte)
+             if stahl.sorte and stahl.sorte != stahl.name else stahl.name)
     if Flaechenangabe(g["flaechenangabe"]) is Flaechenangabe.FLAECHE:
         art = Erzeugnisart(g["art"])
         if art in erzeugnisarten(stahl.sorte):
             return ""
-        return f"{nennt} gibt es nicht als {art.beschriftung} (Tabelle 7) – eine Art wählen"
+        return T("{nennt} gibt es nicht als {art} ({tabelle}) – eine Art wählen",
+                 nennt=nennt, art=art.beschriftung, tabelle=normstelle("Tabelle 7"))
     if erzeugnis(stahl.sorte, g["durchmesser"]) is not None:
         return ""
-    return (f"{nennt} gibt es nicht mit ⌀{g['durchmesser']:g} mm (Tabelle 7) – "
-            f"einen Durchmesser wählen")
+    return T("{nennt} gibt es nicht mit ⌀{durchmesser:g} mm ({tabelle}) – einen Durchmesser "
+             "wählen", nennt=nennt, durchmesser=g["durchmesser"], tabelle=normstelle("Tabelle 7"))
 
 
 def _stellen(zahl: float) -> int:
@@ -374,7 +375,7 @@ class VorgedehnterSpannstahl(Gesetz):
     WORT = T("mit Vordehnung")
     REFERENZ = f"{REFERENZ_VORDEHNUNG}; {REFERENZ_WIDERSTAND}; 4.2.3.3, Figur 17"
     ROLLEN = ("f_p", "E_p", "eps_ud", "eps_p")
-    WERTTITEL = "Werte des Spannglieds"
+    WERTTITEL = T("Werte des Spannglieds")
 
     stahl: Spannstahlgesetz
     eps_p: float
@@ -461,7 +462,7 @@ class FesteSpannung(Gesetz):
     WORT = T("ohne Verbund")
     REFERENZ = REFERENZ_OHNE_VERBUND
     ROLLEN = ("sigma_pinf",)
-    WERTTITEL = "Werte des Spannglieds"
+    WERTTITEL = T("Werte des Spannglieds")
 
     sigma: float
     """Die feste Spannung in N/m²."""
@@ -478,8 +479,9 @@ class FesteSpannung(Gesetz):
 
     def protokoll(self, p: Protokoll, werte: Werte, *, titel: str, basis: str = "") -> None:
         if self.sigma == 0.0:
-            p.text(f"{titel}: schlaff und ohne Verbund – das Glied trägt über die "
-                   f"angesetzte Vorspannung hinaus nichts ({REFERENZ_OHNE_VERBUND}).")
+            p.text(T("{titel}: schlaff und ohne Verbund – das Glied trägt über die angesetzte "
+                     "Vorspannung hinaus nichts ({referenz}).",
+                     titel=titel, referenz=normstelle(REFERENZ_OHNE_VERBUND)))
             return
         super().protokoll(p, werte, titel=titel, basis=basis)
 
@@ -532,7 +534,8 @@ class Spannglied(Bewehrungselement):
         """Woraus es besteht: «4 × Litze ⌀15.7» -- mit eingegebener Flaeche die Art, «Litzen»."""
         if self.erzeugnis is None:
             return self.art.mehrzahl
-        return f"{self.anzahl} × {self.art.beschriftung} ⌀{self.erzeugnis.durchmesser:g}"
+        return verbunden((f"{self.anzahl} ×", self.art.beschriftung,
+                          f"⌀{self.erzeugnis.durchmesser:g}"), " ")
 
     @property
     def bezeichnung(self) -> str:
@@ -707,22 +710,21 @@ class Spannglieder(Prozedur):
 
     def rechne(self, e: Eingaben, p: Protokoll) -> Dict[str, Groesse]:
         p.erklaerung(
-            "Die Zugkraft im Spannstahl zählt zum Widerstand des Querschnitts; die "
-            "Lastfälle stehen darum ohne Vorspannung da. Mit Verbund dehnt sich ein "
-            "Glied mit dem Beton an seiner Stelle und trägt dazu seine Vordehnung: "
-            "bei der Dehnung null des Querschnitts schon σ_p∞. Ohne Verbund wirkt die "
-            "Kraft nach allen Verlusten, ohne Zuwachs. Schlaff angesetzt – wenn die "
-            "Vorspannung schon als Einwirkung in den Lastfällen steht – trägt ein Glied "
-            "nur, was über σ_p∞ hinausgeht.")
+            T("Die Zugkraft im Spannstahl zählt zum Widerstand des Querschnitts; die Lastfälle "
+              "stehen darum ohne Vorspannung da. Mit Verbund dehnt sich ein Glied mit dem Beton "
+              "an seiner Stelle und trägt dazu seine Vordehnung: bei der Dehnung null des "
+              "Querschnitts schon σ_p∞. Ohne Verbund wirkt die Kraft nach allen Verlusten, ohne "
+              "Zuwachs. Schlaff angesetzt – wenn die Vorspannung schon als Einwirkung in den "
+              "Lastfällen steht – trägt ein Glied nur, was über σ_p∞ hinausgeht."))
         p.ansatz(r"A_p = n \cdot a_p \qquad \varepsilon_p = \frac{\sigma_{p\infty}}{E_p}"
                  r" \qquad P_\infty = A_p \cdot \sigma_{p\infty}",
-                 titel="Querschnitt, Vordehnung und Spannkraft eines Glieds – A_p aus n Drähten, "
-                       "Litzen oder Stäben oder eingegeben",
+                 titel=T("Querschnitt, Vordehnung und Spannkraft eines Glieds – A_p aus n "
+                         "Drähten, Litzen oder Stäben oder eingegeben"),
                  referenz=f"{TABELLE_7}; {REFERENZ_VORDEHNUNG}", name=SPANNKRAFT)
         p.ansatz(r"\sigma_{p0} = k_{p0} \cdot f_{pk} \qquad "
                  r"\sigma_{p\infty} = k_{p\infty} \cdot \sigma_{p0}",
-                 titel="Spannungen nach dem Spannen und nach allen Verlusten, aus den Faktoren "
-                       "des Glieds", name=GESPANNT)
+                 titel=T("Spannungen nach dem Spannen und nach allen Verlusten, aus den Faktoren "
+                         "des Glieds"), name=GESPANNT)
         vorgabe = [g.name for g in self.glieder if g.anteil_pinf == ANTEIL_NACH_VERLUSTEN]
         if vorgabe:
             p.annahme(T("{glieder}: k_p∞ = {anteil:.2f} nach Vorgabe, {verlust:.0f} % Verlust – "
@@ -740,20 +742,21 @@ class Spannglieder(Prozedur):
                         guenstig=REFERENZ_GUENSTIG, unguenstig=REFERENZ_UNGUENSTIG))
         p.ansatz(r"\sigma_{p0} \le \min\left(0.75 \cdot f_{pk};\ 0.85 \cdot f_{p0.1k}\right)"
                  r" \qquad \sigma_{p\infty} \ge 0.45 \cdot f_{pk}",
-                 titel="Grenzen der Spannung nach dem Spannen und nach allen Verlusten",
+                 titel=T("Grenzen der Spannung nach dem Spannen und nach allen Verlusten"),
                  referenz=f"{REFERENZ_NACH_SPANNEN}; {REFERENZ_NACH_VERLUSTEN}", name=GRENZEN)
         ergebnis: Dict[str, Groesse] = {}
         zeilen = [self._glied(e, p, g, ergebnis) for g in self.glieder]
-        kopf = ["Glied", Mathe(formeltext((als_text(T("Lage")), r"\ [\mathrm{mm}]"))), "Spannstahl",
+        kopf = [T("Glied"), Mathe(formeltext((als_text(T("Lage")), r"\ [\mathrm{mm}]"))),
+                T("Spannstahl"),
                 Mathe(r"A_p\ [\mathrm{mm}^2]"), Mathe(r"\sigma_{p\infty}\ [\mathrm{N/mm^2}]"),
                 Mathe(r"\varepsilon_p\ [\text{‰}]"), Mathe(r"P_\infty\ [\mathrm{kN}]"),
-                "Wirkung", "Verbund"]
+                T("Wirkung"), T("Verbund")]
         if any(geneigt(g) for g in self.glieder):
             # Die Neigung nur, wo eine zaehlt -- schlaff steht ein Strich.
             kopf.append(Mathe(r"\beta_p\ [{}^{\circ}]"))
             for g, zeile in zip(self.glieder, zeilen):
                 zeile.append(Mathe(fest(g.neigung, 1)) if g.wirkung.mit_neigung else "–")
-        p.tabelle(kopf=kopf, zeilen=zeilen, titel="Spannglieder",
+        p.tabelle(kopf=kopf, zeilen=zeilen, titel=T("Spannglieder"),
                   ausrichtung="lllrrrrll" + "r" * (len(kopf) - 9))
         return ergebnis
 
@@ -772,15 +775,17 @@ class Spannglieder(Prozedur):
         art = g.art
         A_p = belegt("A_p", Groesse(g.flaeche, MM2))
         if g.erzeugnis is None:
-            p.wert(A_p, titel=f"{g.name}: {art.mehrzahl} aus {stoff.name}, die Fläche eingegeben")
+            p.wert(A_p, titel=T("{name}: {art} aus {stoff}, die Fläche eingegeben",
+                                name=g.name, art=art.mehrzahl, stoff=stoff.name))
         else:
             p.formel(A_p, r"@n \cdot @a_p",
-                     {"n": werte.zahl("n", "n", g.anzahl, "Anzahl der Drähte, Litzen oder Stäbe",
+                     {"n": werte.zahl("n", "n", g.anzahl, T("Anzahl der Drähte, Litzen oder Stäbe"),
                                       stellen=0),
                       "a_p": werte.flaeche("a_p", "a_p", g.erzeugnis.flaeche * 1e-6,
-                                           "Querschnitt eines Drahts, einer Litze oder eines "
-                                           "Stabs", stellen=1)},
-                     titel=f"{g.name}: {g.stuecke} aus {stoff.name}", name=FLAECHE)
+                                           T("Querschnitt eines Drahts, einer Litze oder eines "
+                                             "Stabs"), stellen=1)},
+                     titel=T("{name}: {stuecke} aus {stoff}", name=g.name, stuecke=g.stuecke,
+                             stoff=stoff.name), name=FLAECHE)
 
         p0_si, pinf_si = vorspannung(f_pk.groesse.si, g.anteil_p0, g.anteil_pinf)
         index = self.index(g)
@@ -789,33 +794,36 @@ class Spannglieder(Prozedur):
             return werte.zahl(kurz, f"k_{{{symbol}{index}}}", zahl, beschreibung,
                               stellen=_stellen(zahl))
 
-        def woher(zahl: float, vorgabe: float) -> Tuple[str, Optional[str]]:
-            """Was der Titel nach dem Faktor sagt, und die Stelle -- bei der Vorgabe diese."""
-            return (", nach Vorgabe", NACH_VORGABE) if zahl == vorgabe else ("", None)
+        def woher(zahl: float, vorgabe: float) -> Tuple[bool, Optional[str]]:
+            """Ob der Faktor die Vorgabe ist, und die Stelle -- bei der Vorgabe diese."""
+            return (True, NACH_VORGABE) if zahl == vorgabe else (False, None)
 
-        nachsatz, stelle = woher(g.anteil_p0, ANTEIL_SPANNEN)
+        vorgabe, stelle = woher(g.anteil_p0, ANTEIL_SPANNEN)
         p0 = belegt("sigma_p0", Groesse.aus_si(p0_si, N_PRO_MM2))
         p.formel(p0, r"@k \cdot @f_pk",
-                 {"k": faktor("k_p0", "p0", g.anteil_p0, "Anteil von f_pk nach dem Spannen"),
+                 {"k": faktor("k_p0", "p0", g.anteil_p0, T("Anteil von f_pk nach dem Spannen")),
                   "f_pk": f_pk},
-                 titel=f"{g.name}: nach dem Spannen{nachsatz}", referenz=stelle, name=GESPANNT)
-        nachsatz, stelle = woher(g.anteil_pinf, ANTEIL_NACH_VERLUSTEN)
+                 titel=(T("{name}: nach dem Spannen, nach Vorgabe", name=g.name) if vorgabe
+                        else T("{name}: nach dem Spannen", name=g.name)),
+                 referenz=stelle, name=GESPANNT)
+        vorgabe, stelle = woher(g.anteil_pinf, ANTEIL_NACH_VERLUSTEN)
         pinf = belegt("sigma_pinf", Groesse.aus_si(pinf_si, N_PRO_MM2))
         p.formel(pinf, r"@k \cdot @p0",
                  {"k": faktor("k_pinf", r"p\infty", g.anteil_pinf,
-                              "Anteil von σ_p0 nach allen Verlusten"), "p0": p0},
-                 titel=f"{g.name}: nach allen Verlusten{nachsatz}",
+                              T("Anteil von σ_p0 nach allen Verlusten")), "p0": p0},
+                 titel=(T("{name}: nach allen Verlusten, nach Vorgabe", name=g.name) if vorgabe
+                        else T("{name}: nach allen Verlusten", name=g.name)),
                  referenz=stelle or REFERENZ_VERLUSTE, name=GESPANNT)
 
         grenze = werte.spannung("grenze", r"\sigma_{p,max}", grenze_nach_spannen(
             f_pk.groesse.si, f_p01k.groesse.si))
         p.formel(grenze, r"\min\left(0.75 \cdot @f_pk;\ 0.85 \cdot @f_p01k\right)",
-                 {"f_pk": f_pk, "f_p01k": f_p01k}, titel=f"{g.name}: Grenze nach dem Spannen",
+                 {"f_pk": f_pk, "f_p01k": f_p01k}, titel=T("{name}: Grenze nach dem Spannen", name=g.name),
                  referenz=REFERENZ_NACH_SPANNEN, name=GRENZEN,
                  nachsatz=vergleich(r"\ge", angabe(p0), p0_si <= grenze.groesse.si * (1 + 1e-9)))
         unten = werte.spannung("mindestens", r"\sigma_{p,min}", MINDESTENS_F_PK * f_pk.groesse.si)
         p.formel(unten, r"0.45 \cdot @f_pk", {"f_pk": f_pk},
-                 titel=f"{g.name}: Mindestspannung nach allen Verlusten",
+                 titel=T("{name}: Mindestspannung nach allen Verlusten", name=g.name),
                  referenz=REFERENZ_NACH_VERLUSTEN, name=GRENZEN,
                  nachsatz=vergleich(r"\le", angabe(pinf),
                                     pinf_si >= unten.groesse.si * (1 - 1e-9)))
@@ -825,11 +833,12 @@ class Spannglieder(Prozedur):
 
         eps_p = belegt("eps_p", Groesse.aus_si(pinf_si / E_p.groesse.si, PROMILLE))
         p.formel(eps_p, r"\frac{@pinf}{@E_p}", {"pinf": pinf, "E_p": E_p},
-                 titel=f"{g.name}: Vordehnung, mit dem Modul der {art.mehrzahl}",
+                 titel=T("{name}: Vordehnung, mit dem Modul der {art}", name=g.name,
+                         art=art.mehrzahl),
                  referenz=REFERENZ_VORDEHNUNG, name=VORDEHNUNG)
         P = belegt("P_inf", Groesse.aus_si(g.flaeche * 1e-6 * pinf_si, KN))
         p.formel(P, r"@A_p \cdot @pinf", {"A_p": A_p, "pinf": pinf},
-                 titel=f"{g.name}: Spannkraft nach allen Verlusten", name=SPANNKRAFT)
+                 titel=T("{name}: Spannkraft nach allen Verlusten", name=g.name), name=SPANNKRAFT)
         return [g.name, g.lage, f"{g.stuecke}, {stoff.name}", Mathe(fest(g.flaeche, 0)),
                 Mathe(fest(pinf_si / 1e6, 0)), Mathe(fest(eps_p.groesse.si * 1e3, 2)),
                 Mathe(fest(P.groesse.si / 1e3, 1)), g.wirkung.beschriftung,

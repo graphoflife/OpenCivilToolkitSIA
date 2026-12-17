@@ -43,7 +43,7 @@ if TYPE_CHECKING:
     from opencivil.decke.werk import Deckenbefund, Deckensystem
 
 #: Was die FEM annimmt.
-ANNAHME = (
+ANNAHME = T(
     "FEM: die ganze Platte linear elastisch und ungerissen, mit E_cm und ν_c ihres Betons "
     "(SIA 262:2025, 4.1.4.1.1 und 4.1.4.1.3; ν_c nach 3.1.2.3.5), als dünne Platte nach Kirchhoff "
     "aus Dreiecken DKT (Batoz, Bathe und Ho 1980). Die Lager halten, wie sie gezeichnet sind: ein "
@@ -72,14 +72,14 @@ TRAEGER = (
     r"\end{aligned}")
 
 #: Wie die Kraft längs eines Linienlagers verteilt ist, in der FEM (:mod:`~opencivil.decke.fem.rechnung`).
-LAENGS = (
+LAENGS = T(
     "Längs eines Linienlagers gehört zu jedem Knoten das Stück bis zur Mitte der Kanten daneben; was er "
     "trägt, verteilt sich gleichmässig darüber, ausgeglichen mit seinen Nachbarn mitten im Lager. An den "
     "Enden, an einer Ecke und wo ein anderes Lager anstösst, greift die Kraft im Punkt an.")
 
 #: Wo die grössten Werte gesucht sind.
-WO = ("Gesucht an jedem Knoten des Netzes: über ein Dreieck ist jede Grösse linear, das Grösste liegt "
-      "also an einer Ecke.")
+WO = T("Gesucht an jedem Knoten des Netzes: über ein Dreieck ist jede Grösse linear, das Grösste "
+       "liegt also an einer Ecke.")
 
 #: Die Grössen der Platte im Bericht, mit der Durchbiegung.
 GROESSEN = (*SCHNITTKRAEFTE, ("w", "w", "mm", 1e3))
@@ -100,10 +100,12 @@ def schreiben(p: Protokoll, system: "Deckensystem", befund: "Deckenbefund") -> N
     e = befund.ergebnis
     if e is None or e.netz is None:
         return
-    p.text(f"Das Netz hat {len(e.netz.knoten)} Knoten und {len(e.netz.dreiecke)} Dreiecke, ihre Seiten "
-           f"höchstens {fest(decke.netzweite, 2)} m lang. Es folgt den Rändern der Platten, den "
-           "Linienlagern, den Trägern und den Linienlasten; jede Stütze ist einer seiner Knoten.")
-    faelle(p, e, ausser="auf einem Teil, der sich frei bewegen könnte")
+    p.text(T("Das Netz hat {knoten} Knoten und {dreiecke} Dreiecke, ihre Seiten höchstens {weite} m "
+             "lang. Es folgt den Rändern der Platten, den Linienlagern, den Trägern und den "
+             "Linienlasten; jede Stütze ist einer seiner Knoten.", knoten=len(e.netz.knoten),
+             dreiecke=len(e.netz.dreiecke), weite=fest(decke.netzweite, 2)))
+    faelle(p, e, T("Die Lager tragen die ganze Last ausser dem, was neben den Platten liegt oder auf "
+                   "einem Teil, der sich frei bewegen könnte."))
     if not e.faelle:
         return
     _ansaetze(p, e)
@@ -127,27 +129,29 @@ def _platten(p: Protokoll, system: "Deckensystem", decke: Decke) -> None:
                    T("Beton"),
                    Mathe(r"E_{cm}\ [\mathrm{N/mm}^{2}]"), Mathe(r"\nu_c"), Mathe(r"D\ [\mathrm{MNm}]"),
                    Mathe(r"g_k\ [\mathrm{kN/m}^{2}]")], zeilen, titel=T("Platten"))
-        p.text("Das Eigengewicht je m² ist ρ · g · h, mit der Dichte des Stahlbetons und g = 10 m/s².")
+        p.text(T("Das Eigengewicht je m² ist ρ · g · h, mit der Dichte des Stahlbetons und "
+                 "g = 10 m/s²."))
 
 
 def _lager(p: Protokoll, decke: Decke, e: Optional[Femergebnis]) -> None:
     """Stützen als Punkte, Träger mit der Biegesteifigkeit ihres Balkens -- wie das System sie rechnet."""
     if decke.stuetzen:
-        p.tabelle([T("Stütze"), "Ort", Mathe(r"b_x \times b_y\ [\mathrm{mm}]")],
+        p.tabelle([T("Stütze"), T("Ort"), Mathe(r"b_x \times b_y\ [\mathrm{mm}]")],
                   [[s.name, als_ort(s.ort), f"{fest(s.bx * 1e3, 0)} × {fest(s.by * 1e3, 0)}"]
                    for s in decke.stuetzen], titel=T("Stützen"))
-        p.text("Eine Stütze hält die Platte in ihrer Mitte, als Punkt; ihr Querschnitt zählt dabei nicht.")
+        p.text(T("Eine Stütze hält die Platte in ihrer Mitte, als Punkt; ihr Querschnitt zählt dabei "
+                 "nicht."))
     eigene = [u for u in decke.traeger if not u.von_selbst]
     if eigene:
         zeilen = []
         for u in eigene:
             EI = sorted({fest(b.EI / 1e6, 1) for b in (e.system.balken if e and e.system else ())
                          if b.traeger == u.name})
-            steif = ("in der Platte" if u.hoehe <= 0.0 else "–" if not EI
+            steif = (T("in der Platte") if u.hoehe <= 0.0 else "–" if not EI
                      else Mathe(EI[0] if len(EI) == 1 else f"{EI[0]} \\ldots {EI[-1]}"))
             zeilen.append([u.name, als_ort(u.a), als_ort(u.b), Mathe(fest(u.breite, 2)),
                            Mathe(fest(u.hoehe * 1e3, 0)), steif])
-        p.tabelle([T("Träger"), "von", "bis", Mathe(r"b\ [\mathrm{m}]"),
+        p.tabelle([T("Träger"), T("von"), T("bis"), Mathe(r"b\ [\mathrm{m}]"),
                    Mathe(r"h_T\ [\mathrm{mm}]"),
                    Mathe(r"EI\ [\mathrm{MNm}^{2}]")], zeilen, titel=T("Träger"))
 
@@ -155,27 +159,28 @@ def _lager(p: Protokoll, decke: Decke, e: Optional[Femergebnis]) -> None:
 def _ansaetze(p: Protokoll, e: Femergebnis) -> None:
     """Die Platte, ihre Querkräfte, die Träger und die Fliessbedingung -- je einmal, was die Decke braucht."""
     decke = e.decke
-    p.ansatz(PLATTE, titel="Die Momente der Platte aus ihrer Krümmung, nach Kirchhoff",
+    p.ansatz(PLATTE, titel=T("Die Momente der Platte aus ihrer Krümmung, nach Kirchhoff"),
              name="Momente der Platte nach Kirchhoff")
-    p.text("w ist die Durchbiegung, nach unten positiv; m_x > 0 zieht unten. Im Dreieck DKT ändern sich "
-           "die Neigungen von w quadratisch, die Krümmungen und Momente also linear. An jedem Knoten gilt "
-           "das Mittel der Dreiecke um ihn, nach ihrer Fläche – ausser über ein Lager, einen Träger, eine "
-           "Linienlast oder die Fuge zweier verschieden steifer Platten hinweg: dort behält jede Seite "
-           "ihren Wert (nach Vorgabe, nicht nachgeschlagen).")
-    p.ansatz(QUERKRAEFTE, titel="Die Querkräfte aus dem Gefälle der Momente",
+    p.text(T("w ist die Durchbiegung, nach unten positiv; m_x > 0 zieht unten. Im Dreieck DKT ändern "
+             "sich die Neigungen von w quadratisch, die Krümmungen und Momente also linear. An jedem "
+             "Knoten gilt das Mittel der Dreiecke um ihn, nach ihrer Fläche – ausser über ein Lager, "
+             "einen Träger, eine Linienlast oder die Fuge zweier verschieden steifer Platten hinweg: "
+             "dort behält jede Seite ihren Wert (nach Vorgabe, nicht nachgeschlagen)."))
+    p.ansatz(QUERKRAEFTE, titel=T("Die Querkräfte aus dem Gefälle der Momente"),
              name="Querkräfte aus den Momenten der Platte")
-    p.text("Das Gefälle der gemittelten Momente je Dreieck gibt die Querkräfte, an den Knoten ebenso "
-           "gemittelt. An einem Rand, einem Lager und einer Stütze sind sie mit einem groben Netz "
-           "ungenauer als im Feld.")
+    p.text(T("Das Gefälle der gemittelten Momente je Dreieck gibt die Querkräfte, an den Knoten "
+             "ebenso gemittelt. An einem Rand, einem Lager und einer Stütze sind sie mit einem groben "
+             "Netz ungenauer als im Feld."))
     if decke.traeger:
-        p.ansatz(TRAEGER, titel="Ein Träger: Balken in der Mittelebene und Platte über seine Breite b",
+        p.ansatz(TRAEGER, titel=T("Ein Träger: Balken in der Mittelebene und Platte über seine Breite b"),
                  name="Träger in der Platte")
-        p.text("Der Balken ist so steif wie das Rechteck b × (h + h_T) ohne den Teil, den die Platte schon "
-               "trägt. M und V des Trägers sind die des Balkens und die der Platte über seine Breite: "
-               "b mal das Mittel von m_t und v_t quer zu ihm, in seiner Richtung (nach Vorgabe, nicht "
-               "nachgeschlagen). Die Querkraft des Balkens ist je Stück zwischen zwei Knoten fest; an "
-               "einem Lager ist sie aus den zwei Stücken daneben linear bis zu ihm verlängert.")
-    p.ansatz(FLIESSBEDINGUNG, titel="Erforderliche Biegewiderstände, linearisierte Fliessbedingung",
+        p.text(T("Der Balken ist so steif wie das Rechteck b × (h + h_T) ohne den Teil, den die Platte "
+                 "schon trägt. M und V des Trägers sind die des Balkens und die der Platte über seine "
+                 "Breite: b mal das Mittel von m_t und v_t quer zu ihm, in seiner Richtung (nach "
+                 "Vorgabe, nicht nachgeschlagen). Die Querkraft des Balkens ist je Stück zwischen zwei "
+                 "Knoten fest; an einem Lager ist sie aus den zwei Stücken daneben linear bis zu ihm "
+                 "verlängert."))
+    p.ansatz(FLIESSBEDINGUNG, titel=T("Erforderliche Biegewiderstände, linearisierte Fliessbedingung"),
              referenz="SIA 262:2025, 4.3.2.6, (34)", name="Linearisierte Fliessbedingung")
     if decke.stuetzen:
         p.hinweis(T("Eine Stütze hält als Punkt: über ihr wachsen die Momente mit feinerem Netz "
@@ -185,15 +190,16 @@ def _ansaetze(p: Protokoll, e: Femergebnis) -> None:
 def _fall(p: Protokoll, e: Femergebnis, f: Femfall) -> None:
     """Ein Lastfall oder eine Kombination: Lager, Platte, Biegewiderstände, Träger."""
     kombination = any(k.name == f.name for k in e.decke.kombinationen)
-    p.titel(f"{'Kombination' if kombination else 'Lastfall'} «{f.name}»", ebene=3)
+    p.titel(T("Kombination «{name}»", name=f.name) if kombination
+            else T("Lastfall «{name}»", name=f.name), ebene=3)
     if not f.summe:
-        p.text("Ohne Last.")
+        p.text(T("Ohne Last."))
         return
     lagerkraefte(p, e, f, LAENGS)
     proben = auswertung.proben(e, f)
     if proben:
         schnittkraefte(p, proben, GROESSEN, WO)
-        widerstaende(p, proben, titel="Erforderliche Biegewiderstände")
+        widerstaende(p, proben, titel=T("Erforderliche Biegewiderstände"))
     _traeger(p, e, f)
 
 
@@ -214,9 +220,9 @@ def _traeger(p: Protokoll, e: Femergebnis, f: Femfall) -> None:
         p.tabelle([T("Träger"), Mathe(r"M_{\min}\ [\mathrm{kNm}]"), Mathe(r"u\ [\mathrm{m}]"),
                    Mathe(r"M_{\max}\ [\mathrm{kNm}]"), Mathe(r"u\ [\mathrm{m}]"),
                    Mathe(r"V\ [\mathrm{kN}]"), Mathe(r"u\ [\mathrm{m}]")], zeilen,
-                  titel="Träger, über ihre ganze Breite")
-        p.text("u misst längs des Trägers ab seinem Anfang. V ist die Querkraft mit dem grössten Betrag, "
-               "positiv, wo das Moment längs u wächst.")
+                  titel=T("Träger, über ihre ganze Breite"))
+        p.text(T("u misst längs des Trägers ab seinem Anfang. V ist die Querkraft mit dem grössten "
+                 "Betrag, positiv, wo das Moment längs u wächst."))
 
 
 def _stelle(u: float, wert: float) -> str:

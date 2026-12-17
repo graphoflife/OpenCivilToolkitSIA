@@ -43,6 +43,7 @@ from dataclasses import dataclass
 from operator import mul
 from typing import Dict, List, Sequence, Tuple
 
+from opencivil.core.sprache import T
 from opencivil.decke import geometrie as geo
 from opencivil.decke.geometrie import Punkt
 from opencivil.fachwerkmodell.modell import Modell
@@ -172,14 +173,15 @@ def netz(modell: Modell, weite: float) -> Netz:
     """
     (x0, y0), nx, ny = raster(modell, weite)
     if nx * ny > 4 * HOECHSTENS_ELEMENTE:
-        raise NetzFehler(_zu_viele(modell, weite, f"weit über {HOECHSTENS_ELEMENTE}"))
+        raise NetzFehler(_zu_viele(modell, weite, T("weit über {HOECHSTENS_ELEMENTE}",
+                                                    HOECHSTENS_ELEMENTE=HOECHSTENS_ELEMENTE)))
     elemente = [(i, j) for j in range(ny) for i in range(nx)
                 if modell.im_material((x0 + (i + 0.5) * weite, y0 + (j + 0.5) * weite))]
     if len(elemente) > HOECHSTENS_ELEMENTE:
         raise NetzFehler(_zu_viele(modell, weite, str(len(elemente))))
     if not elemente:
-        raise NetzFehler(f"Mit der Netzweite {weite:g} m liegt kein Element in der Scheibe – bitte "
-                         f"eine kleinere wählen.")
+        raise NetzFehler(T("Mit der Netzweite {weite:g} m liegt kein Element in der Scheibe – "
+                           "bitte eine kleinere wählen.", weite=weite))
     ecken = [((i, j), (i + 1, j), (i + 1, j + 1), (i, j + 1)) for i, j in elemente]
     knoten = sorted({k for e in ecken for k in e}, key=lambda k: (k[1], k[0]))
     nachbarn: Dict[Tuple[int, int], set] = {k: set() for k in knoten}
@@ -249,9 +251,10 @@ def _zu_viele(modell: Modell, weite: float, anzahl: str) -> str:
     """Der Satz, wenn das Netz zu fein ist -- mit einer Netzweite, die passt, auf 1 cm genau."""
     flaeche = sum(abs(geo.flaeche(s.ecken)) for s in modell.scheiben)
     passt = max(math.ceil(100.0 * math.sqrt(flaeche / HOECHSTENS_ELEMENTE)) / 100.0, weite + 0.01)
-    return (f"Mit der Netzweite {weite:g} m lägen {anzahl} Elemente in der Scheibe – mehr als "
-            f"{HOECHSTENS_ELEMENTE} rechnet das Werkzeug nicht. Bitte die Netzweite mindestens "
-            f"{passt:g} m wählen.")
+    return T("Mit der Netzweite {weite:g} m lägen {anzahl} Elemente in der Scheibe – mehr als "
+             "{HOECHSTENS_ELEMENTE} rechnet das Werkzeug nicht. Bitte die Netzweite mindestens "
+             "{passt:g} m wählen.", weite=weite, anzahl=anzahl,
+             HOECHSTENS_ELEMENTE=HOECHSTENS_ELEMENTE, passt=passt)
 
 
 def _filter(elemente: Sequence[Tuple[int, int]], radius: float):
@@ -297,8 +300,8 @@ def schritt(n: Netz, x: Sequence[float], volumen: float) -> Schritt:
             zeilen[zeile][spalte] += s * wert
     z = Zerlegung(K)
     if z.singulaer:
-        raise NetzFehler(f"Mit der Netzweite {n.weite:g} m hängt ein Teil der Scheibe an keinem "
-                         f"Lager – er könnte sich frei bewegen.")
+        raise NetzFehler(T("Mit der Netzweite {weite:g} m hängt ein Teil der Scheibe an keinem "
+                           "Lager – er könnte sich frei bewegen.", weite=n.weite))
     u = z.loese(n.last)
     u.append(0.0)  # an -1: wo ein Lager hält
     energie = []

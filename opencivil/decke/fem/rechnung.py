@@ -36,7 +36,7 @@ import math
 from dataclasses import dataclass, field
 from typing import Dict, List, Optional, Sequence, Set, Tuple
 
-from opencivil.core.sprache import T
+from opencivil.core.sprache import T, verbunden
 from opencivil.decke import feld
 from opencivil.decke import geometrie as geo
 from opencivil.decke.feld import Schnittkraefte
@@ -186,12 +186,12 @@ def rechnen(decke: Decke) -> Femergebnis:
         lasten[k.name] = summe
     faelle = [_fall(name, l, decke, system, glaettung, teile) for name, l in lasten.items()]
     for f in faelle:
-        f.probe("auf den Platten")
+        f.probe(T("auf den Platten"))
     return Femergebnis(decke, faelle, meldungen, netz, system, glaettung, raster)
 
 
 def _namen(namen: Sequence[str]) -> str:
-    return ", ".join(f"«{n}»" for n in namen)
+    return verbunden([T("«{name}»", name=n) for n in namen], ", ")
 
 
 def _weite_fuer(decke: Decke) -> float:
@@ -258,10 +258,13 @@ def _fall(name: str, lasten: Knotenlasten, decke: Decke, system: System, glaettu
         F = sum(lasten.kraefte[k] for k in teil)
         heraus.nicht_getragen += F
         if F:
-            grund = (f"Die Platte «{platten[0]}» ist nicht genug gehalten – sie könnte sich frei bewegen."
+            grund = (T("Die Platte «{name}» ist nicht genug gehalten – sie könnte sich frei bewegen.",
+                       name=platten[0])
                      if len(platten) == 1 else
-                     f"Die Platten {_namen(platten)} sind nicht genug gehalten – sie könnten sich frei bewegen.")
-            heraus.meldungen.append(Ausfall(f"{grund} {kn(F)} kN fallen aus.", platten, grund=grund, F=F))
+                     T("Die Platten {namen} sind nicht genug gehalten – sie könnten sich frei "
+                       "bewegen.", namen=_namen(platten)))
+            heraus.meldungen.append(Ausfall(verbunden((grund, T("{kraft} kN fallen aus.", kraft=kn(F))),
+                                                      " "), platten, grund=grund, F=F))
     return heraus
 
 

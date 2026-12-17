@@ -17,6 +17,7 @@ from typing import (
 )
 
 from opencivil.core.protokoll import Protokoll, StillesProtokoll
+from opencivil.core.sprache import T
 from opencivil.querschnitt.analyse import Querschnittsanalyse
 from opencivil.querschnitt.bauweise import Bauweise
 from opencivil.querschnitt.gesetzwahl import Rechenwahl
@@ -142,14 +143,14 @@ _BAUTEILARTEN = (
         richtung_text=lambda richtung: richtung.value,
         raender=lambda richtung: Zugseite.UNTEN.raender,
         ohne_bewehrung=lambda richtung: (
-            f"In {richtung.beschriftung} liegt keine Bewehrung – ohne sie gibt es "
-            f"keinen Querschnitt zum Auswerten.")),
+            T("In {richtung} liegt keine Bewehrung – ohne sie gibt es keinen Querschnitt zum "
+              "Auswerten.", richtung=richtung.beschriftung))),
     _Bauteilart(
         teile=lambda aufbau: aufbau.querschnittsanalysen, paar=_paar_am_schnitt,
         richtung_text=lambda seite: seite.beschriftung,
         raender=lambda seite: seite.raender,
         ohne_bewehrung=lambda seite: (
-            "Der Querschnitt hat keine Bewehrung – ohne sie gibt es nichts zum Auswerten.")),
+            T("Der Querschnitt hat keine Bewehrung – ohne sie gibt es nichts zum Auswerten."))),
 )
 
 

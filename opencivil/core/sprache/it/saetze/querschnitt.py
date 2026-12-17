@@ -27,10 +27,10 @@ SAETZE: Dict[str, str] = {
     "Bruttoquerschnitt": "[Querschnitt:Sg] lorda",
     "Bügelteilung in x-Richtung": "[Teilung:Sg] [Bügel:dei] in direzione x",
     "Bügelzahl über die betrachtete Breite": "Numero di [Bügel:pl] sulla larghezza considerata",
-    "Das Glied dehnt sich mit dem Beton an seiner Stelle ({REFERENZ_VORDEHNUNG}).":
+    "Das Glied dehnt sich mit dem Beton an seiner Stelle ({referenz}).":
         (
             "[Spannglied:Il] si allunga insieme [Beton:al] nella sua posizione "
-            "({REFERENZ_VORDEHNUNG})."),
+            "({referenz})."),
     "Dicke Obergurt": "Spessore [Flansch:del] superiore",
     "Dicke Untergurt": "Spessore [Flansch:del] inferiore",
     "Dicke oben": "Spessore superiore",
@@ -59,8 +59,8 @@ SAETZE: Dict[str, str] = {
             "[Vorspannung:il] è trascurato ({NACH_VORGABE})."),
     "Durchmesser {name}": "Diametro {name}",
     "Erzeugnis": "Prodotto",
-    "Es wirkt die Kraft nach allen Verlusten, ohne Zuwachs ({REFERENZ_OHNE_VERBUND}).":
-        "Agisce la forza dopo tutte le perdite, senza incremento ({REFERENZ_OHNE_VERBUND}).",
+    "Es wirkt die Kraft nach allen Verlusten, ohne Zuwachs ({referenz}).":
+        "Agisce la forza dopo tutte le perdite, senza incremento ({referenz}).",
     "Flanschbreite": "Larghezza [Flansch:del]",
     "Flanschdicke": "Spessore [Flansch:del]",
     "Fläche des Bruttoquerschnitts": "Area [Querschnitt:del] lorda",
@@ -251,4 +251,312 @@ SAETZE: Dict[str, str] = {
     "verschmiert:": "distribuito:",
     "Querschnittsanalyse: {name}": "[Querschnittsanalyse:Sg]: {name}",
     "Plattenanalyse: {name}": "Analisi [Platte:del]: {name}",
+    "1 Stab": "1 barra",
+    "Anteil von f_pk nach dem Spannen": "Quota di f_pk dopo la tesatura",
+    "Anteil von σ_p0 nach allen Verlusten": "Quota di σ_p0 dopo tutte le perdite",
+    "Anzahl der Drähte, Litzen oder Stäbe": "Numero di fili, [Litze:pl] o barre",
+    "Auf der Linie bleibt kein Stab: ein Feld, beide Enden frei.":
+        "Sulla linea non resta alcuna barra: un solo intervallo, entrambe le estremità libere.",
+    "Baustahl, elastisch-plastisch": "[Baustahl:Sg], elastico-plastico",
+    (
+        "Bei einem Spannglied ist ε die Dehnung des Betons an seiner Stelle: mit Verbund ist der "
+        "Stahl um seine Vordehnung ε_p mehr gedehnt, ohne Verbund hängt seine Spannung nicht an ε."):
+        (
+            "Per [Spannglied:un], ε è [Dehnung:il] [Beton:del] nella sua posizione: con "
+            "[Verbund:sg] l’acciaio è allungato in più del suo pre-allungamento ε_p, senza "
+            "[Verbund:sg] la sua [Spannung:sg] non dipende da ε."),
+    "Beiwert der Parabel": "Coefficiente della parabola",
+    "Beton ungerissen, in Druck und Zug": "[Beton:Sg] non fessurato, in compressione e in trazione",
+    "Beton, Parabel-Rechteck": "[Beton:Sg], parabola-rettangolo",
+    "Beton, Spannungsblock {BLOCKANTEIL}·x": "[Beton:Sg], [Spannungsblock:sg] {BLOCKANTEIL}·x",
+    "Beton, linear in Druck und Zug": "[Beton:Sg], lineare in compressione e in trazione",
+    "Betonstahl nur auf Zug": "[Betonstahl:Sg] solo a trazione",
+    "Bewehrung nur auf einer Seite → keine Distanzhalter.":
+        "[Bewehrung:Sg] su un solo lato → nessun distanziatore.",
+    "Bewehrungslagen": "[Bewehrungslage:Pl]",
+    "Bewehrungsquerschnitt aus der Stabzahl": "Area [Bewehrung:del] dal numero di barre",
+    "Bilineare Beziehung des Betonstahls": "Legame bilineare [Betonstahl:del]",
+    "Bilineare Beziehung des Spannstahls": "Legame bilineare [Spannstahl:del]",
+    "Blechverbundquerschnitt": "[Querschnitt:Sg] di [Blechverbunddecke:sg]",
+    "Das Polygon hat keine Fläche.": "Il poligono non ha area.",
+    "Der Flansch h_f muss dünner sein als die Höhe h.":
+        "[Flansch:Il] h_f deve essere più sottile dell’altezza h.",
+    "Die Stablinie hat keine Länge.": "La linea di barre non ha lunghezza.",
+    "Die Stabzahl der Linie muss ganz sein.": "Il numero di barre della linea deve essere intero.",
+    "Die Stabzahl der Linie muss grösser als null sein.":
+        "Il numero di barre della linea deve essere maggiore di zero.",
+    "Die Stahlfläche der Linie muss grösser als null sein.":
+        "L’area d’acciaio della linea deve essere maggiore di zero.",
+    (
+        "Die Stäbe {l.name} liegen ineinander – ihr Abstand {abstand:.0f} mm ist kleiner als ihr "
+        "Durchmesser {d:g} mm."):
+        (
+            "Le barre {l.name} si sovrappongono – la loro distanza {abstand:.0f} mm è minore del "
+            "loro diametro {d:g} mm."),
+    "Die beiden Gitter": "Le due griglie",
+    "Doppel-T": "Doppio T",
+    (
+        "Ein einzelner Stab kann nicht zugleich am Anfang und am Ende liegen. Starteisen oder "
+        "Endeisen ausschalten."):
+        (
+            "Una sola barra non può trovarsi contemporaneamente all’inizio e alla fine. "
+            "Disattivare la barra iniziale o finale."),
+    "Elastisch-plastische Beziehung des Baustahls": "Legame elastico-plastico [Baustahl:del]",
+    "Elastisch-plastische Beziehung des Holzes": "Legame elastico-plastico [Holz:del]",
+    "Elastisch-plastische Beziehung des Profilblechstahls":
+        "Legame elastico-plastico [Profilblechstahl:del]",
+    "Es gibt kein Polygon mit Material – nichts, was trägt.":
+        "Non c’è alcun poligono con [Material:sg] – nulla che porti.",
+    "Fläche und Schwerpunkt eines Polygons (Satz von Gauss)":
+        "Area e [Schwerpunkt:sg] di un poligono (teorema di Gauss)",
+    "Gitter": "Griglia",
+    "Grenzen der Spannung nach dem Spannen und nach allen Verlusten":
+        "Limiti della [Spannung:sg] dopo la tesatura e dopo tutte le perdite",
+    "Holz, auf Druck elastisch-plastisch": "[Holz:Sg], elastico-plastico in compressione",
+    "Holz, linear": "[Holz:Sg], lineare",
+    "Holzquerschnitt": "[Querschnitt:Sg] in [Holz:sg]",
+    "Kein Betonstahl gezeichnet.": "Nessun [Betonstahl:sg] disegnato.",
+    "Keine Bewehrung gezeichnet.": "[Bewehrung:Nessun] disegnata.",
+    "Keine Vorlage '{schluessel}' (bekannt sind: {bekannt}).":
+        "Nessun [Vorlage:sg] «{schluessel}» (noti: {bekannt}).",
+    "Lineare Beziehung des Holzes": "Legame lineare [Holz:del]",
+    "Noch nichts mit Material gezeichnet.": "Ancora nulla disegnato con [Material:un].",
+    "Parabel-Rechteck-Beziehung des Betons": "Legame parabola-rettangolo [Beton:del]",
+    "Profilblechstahl, elastisch-plastisch": "[Profilblechstahl:Sg], elastico-plastico",
+    "Querschnitt eines Drahts, einer Litze oder eines Stabs":
+        "Area di un filo, di [Litze:un] o di una barra",
+    "Rand ohne Bewehrung": "[Rand:Sg] senza [Bewehrung:sg]",
+    "Randabstand [mm]": "Distanza dal [Rand:sg] [mm]",
+    "Randabstände, Tiefen ab Oberkante und Bewehrungsquerschnitte":
+        "Distanze dal [Rand:sg], profondità dal lembo superiore e aree di [Bewehrung:sg]",
+    "Spannglied im Querschnitt": "[Spannglied:Sg] nella [Querschnitt:sg]",
+    "Spannstahl, bilinear": "[Spannstahl:Sg], bilineare",
+    "Spannungen nach dem Spannen und nach allen Verlusten, aus den Faktoren des Glieds":
+        "[Spannung:Pl] dopo la tesatura e dopo tutte le perdite, dai fattori [Spannglied:del]",
+    "Spannungsblock des Betons": "[Spannungsblock:Sg] [Beton:del]",
+    "Stahl, bilinear": "Acciaio, bilineare",
+    "Stahl, nur auf Zug": "Acciaio, solo a trazione",
+    "Stahlbetonquerschnitt": "[Querschnitt:Sg] in [Stahlbeton:sg]",
+    "Teilung einer Stablinie: gleiche Felder, auf die Länge gerundet":
+        "[Teilung:Sg] di una linea di barre: intervalli uguali, arrotondati alla lunghezza",
+    "Trägheitsmomente eines Polygons, bezogen auf den Schwerpunkt":
+        "[Trägheitsmoment:Pl] di un poligono, rispetto al [Schwerpunkt:sg]",
+    "Verschmierte Stäbe: ⌀ im Abstand s über die Länge L":
+        "Barre distribuite: ⌀ alla distanza s sulla lunghezza L",
+    "Werkstoffgesetz {name}, {rechenart}": "[Werkstoffgesetz:Sg] {name}, {rechenart}",
+    "Werte des Betons": "Valori [Beton:del]",
+    "Werte des Holzes": "Valori [Holz:del]",
+    "Werte des Spannglieds": "Valori [Spannglied:del]",
+    "Werte des Spannstahls": "Valori [Spannstahl:del]",
+    "Werte des Stahls": "Valori dell’acciaio",
+    "Wirkung": "Effetto",
+    "Zellen": "Celle",
+    "elastisch-plastisch": "elastico-plastico",
+    "er hat keine Länge": "non ha lunghezza",
+    "er trennt nirgends Material von Material – er muss durch den Querschnitt gehen":
+        (
+            "non separa da nessuna parte [Material:sg] da [Material:sg] – deve attraversare la "
+            "[Querschnitt:sg]"),
+    "fein": "fine",
+    "grob": "grossolana",
+    "liegt in": "giace in",
+    "linear": "lineare",
+    "mit Material": "con [Material:sg]",
+    "nach links": "verso sinistra",
+    "nach links oben": "verso l’alto a sinistra",
+    "nach links unten": "verso il basso a sinistra",
+    "nach oben": "verso l’alto",
+    "nach rechts": "verso destra",
+    "nach rechts oben": "verso l’alto a destra",
+    "nach rechts unten": "verso il basso a destra",
+    "nach unten": "verso il basso",
+    "Statische Höhe der Lage unten, ab dem gedrückten Rand oben":
+        "[statische Höhe:Sg] dello strato inferiore, dal [Rand:sg] superiore compresso",
+    "Statische Höhe der Lage oben, ab dem gedrückten Rand unten":
+        "[statische Höhe:Sg] dello strato superiore, dal [Rand:sg] inferiore compresso",
+    "Statische Höhe der Lage links, ab dem gedrückten Rand rechts":
+        "[statische Höhe:Sg] dello strato sinistro, dal [Rand:sg] destro compresso",
+    "Statische Höhe der Lage rechts, ab dem gedrückten Rand links":
+        "[statische Höhe:Sg] dello strato destro, dal [Rand:sg] sinistro compresso",
+    "{anteil}·x-Vereinfachung": "Semplificazione {anteil}·x",
+    (
+        "{a} und {b} überlappen sich teilweise. Polygone dürfen sich berühren oder ganz ineinander"
+        " liegen, aber nicht teilweise überlappen."):
+        (
+            "{a} e {b} si sovrappongono parzialmente. I poligoni possono toccarsi o giacere "
+            "interamente l’uno nell’altro, ma non sovrapporsi parzialmente."),
+    "{heisst} muss eine Zahl sein, nicht {wert:g}.":
+        "{heisst} deve essere un numero, non {wert:g}.",
+    "{n:g} Stk": "{n:g} pz",
+    "{name} (Sorte {sorte})": "{name} ([Sorte:sg] {sorte})",
+    (
+        "{name} (y = {y:g}, z = {z:g} mm) liegt nicht ganz im Beton. Ein Spannglied muss im Beton "
+        "liegen."):
+        (
+            "{name} (y = {y:g}, z = {z:g} mm) non giace interamente nel [Beton:sg]. "
+            "[Spannglied:Un] deve giacere nel [Beton:sg]."),
+    "{name} hat keine Länge.": "{name} non ha lunghezza.",
+    (
+        "{name} liegt auf dem Stahl von {stahl} und ersetzte ihn dort. Beton, der ein Rohr füllt, "
+        "liegt ganz in seinem Loch."):
+        (
+            "{name} giace sull’acciaio di {stahl} e lo sostituirebbe lì. [Beton:Il] che riempie "
+            "[Rohr:un] giace interamente nel suo vuoto."),
+    (
+        "{name} liegt in keinem Polygon mit Material. Eine Aussparung nimmt Fläche weg – sie muss "
+        "in einer liegen."):
+        (
+            "{name} non giace in alcun poligono con [Material:sg]. [Aussparung:Un] toglie area – "
+            "deve giacere in un poligono."),
+    "{name} liegt nicht ganz im Beton.": "{name} non giace interamente nel [Beton:sg].",
+    "{name}, {k}. Stab (y = {y:.1f}, z = {z:.1f} mm) liegt nicht ganz im Beton.":
+        "{name}, barra {k} (y = {y:.1f}, z = {z:.1f} mm) non giace interamente nel [Beton:sg].",
+    "{name}: Grenze nach dem Spannen": "{name}: limite dopo la tesatura",
+    "{name}: Mindestspannung nach allen Verlusten":
+        "{name}: [Spannung:sg] minima dopo tutte le perdite",
+    "{name}: Vordehnung, mit dem Modul der {art}":
+        "{name}: pre-allungamento, con il modulo dei {art}",
+    "{name}: das Polygon hat keine Fläche.": "{name}: il poligono non ha area.",
+    "{name}: der Durchmesser der verschmierten Stäbe muss grösser als null sein.":
+        "{name}: il diametro delle barre distribuite deve essere maggiore di zero.",
+    "{name}: der Durchmesser muss grösser als null sein.":
+        "{name}: il diametro deve essere maggiore di zero.",
+    "{name}: die Dicke muss grösser als null sein.":
+        "{name}: lo spessore deve essere maggiore di zero.",
+    (
+        "{name}: die Kanten {i} und {j} kreuzen sich. Ein Polygon darf sich nicht selbst "
+        "überschneiden."):
+        "{name}: [Kante:i] {i} e {j} si incrociano. Un poligono non deve intersecare sé stesso.",
+    (
+        "{name}: die Länge der verschmierten Stäbe muss grösser als null sein – leer gilt die der "
+        "Linie."):
+        (
+            "{name}: la lunghezza delle barre distribuite deve essere maggiore di zero – se vuota "
+            "vale quella della linea."),
+    "{name}: ein Polygon braucht mindestens drei Punkte.":
+        "{name}: un poligono richiede almeno tre punti.",
+    "{name}: nach allen Verlusten": "{name}: dopo tutte le perdite",
+    "{name}: nach allen Verlusten, nach Vorgabe": "{name}: dopo tutte le perdite, per impostazione",
+    "{name}: nach dem Spannen": "{name}: dopo la tesatura",
+    "{name}: nach dem Spannen, nach Vorgabe": "{name}: dopo la tesatura, per impostazione",
+    "{name}: {art} aus {stoff}, die Fläche eingegeben": "{name}: {art} in {stoff}, area inserita",
+    "{name}: {stuecke} aus {stoff}": "{name}: {stuecke} in {stoff}",
+    "{nennt} gibt es nicht als {art} ({tabelle}) – eine Art wählen":
+        "{nennt} non esiste come {art} ({tabelle}) – scegliere un tipo",
+    "{nennt} gibt es nicht mit ⌀{durchmesser:g} mm ({tabelle}) – einen Durchmesser wählen":
+        "{nennt} non esiste con ⌀{durchmesser:g} mm ({tabelle}) – scegliere un diametro",
+    "{nummer}. Lage (oben, {richtung})": "Strato {nummer} (sopra, {richtung})",
+    "{nummer}. Lage (unten, {richtung})": "Strato {nummer} (sotto, {richtung})",
+    "{titel}: Beiwert der Parabel": "{titel}: coefficiente della parabola",
+    (
+        "{titel}: schlaff und ohne Verbund – das Glied trägt über die angesetzte Vorspannung "
+        "hinaus nichts ({referenz})."):
+        (
+            "{titel}: passivo e senza [Verbund:sg] – [Spannglied:il] non porta nulla oltre alla "
+            "[Vorspannung:sg] considerata ({referenz})."),
+    "Überdeckungen": "[Betonüberdeckung:Pl]",
+    (
+        "σ_p0 = {p0:.0f} N/mm² liegt über min(0.75·f_pk; 0.85·f_p0.1k) = {grenze:.0f} N/mm² "
+        "({referenz})"):
+        (
+            "σ_p0 = {p0:.0f} N/mm² supera min(0.75·f_pk; 0.85·f_p0.1k) = {grenze:.0f} N/mm² "
+            "({referenz})"),
+    "σ_p∞ = {pinf:.0f} N/mm² liegt unter 0.45·f_pk = {grenze:.0f} N/mm² ({referenz})":
+        "σ_p∞ = {pinf:.0f} N/mm² è inferiore a 0.45·f_pk = {grenze:.0f} N/mm² ({referenz})",
+    "Bemessungswert der Streckgrenze für t > {DICK_AB:g} mm":
+        "[Bemessungswert:Sg] [Fliessgrenze:del] per t > {DICK_AB:g} mm",
+    "Bemessungswert der Streckgrenze, {name}": "[Bemessungswert:Sg] [Fliessgrenze:del], {name}",
+    "Bügelquerschnitt je Länge einer Schubwand (n Schnitte)":
+        "Area [Bügel:dei] per lunghezza di [Schubwand:sg] (n bracci)",
+    "Der Steg b_w muss schmaler sein als beide Gurte.":
+        "[Steg:Il] b_w deve essere più stretta di entrambe [Flansch:i].",
+    "Der Steg b_w muss schmaler sein als der Flansch b.":
+        "[Steg:Il] b_w deve essere più stretta [Flansch:del] b.",
+    "Die Gurte h_o und h_u müssen zusammen dünner sein als die Höhe h.":
+        "[Flansch:I] h_o e h_u devono insieme essere più sottili dell’altezza h.",
+    "Die Teilung der Linie muss grösser als null sein.":
+        "[Teilung:Il] della linea deve essere maggiore di zero.",
+    "Die Torsion konvergiert nicht in {hoechstens} Schritten.":
+        "[Berechnung:Il] [Torsion:del] non converge in {hoechstens} passi.",
+    "Die Wände müssen dünner sein als die halbe Breite und Höhe.":
+        "[Wand:I] devono essere più sottili della metà della larghezza e dell’altezza.",
+    (
+        "Die Zugkraft im Spannstahl zählt zum Widerstand des Querschnitts; die Lastfälle stehen "
+        "darum ohne Vorspannung da. Mit Verbund dehnt sich ein Glied mit dem Beton an seiner "
+        "Stelle und trägt dazu seine Vordehnung: bei der Dehnung null des Querschnitts schon σ_p∞."
+        " Ohne Verbund wirkt die Kraft nach allen Verlusten, ohne Zuwachs. Schlaff angesetzt – "
+        "wenn die Vorspannung schon als Einwirkung in den Lastfällen steht – trägt ein Glied nur, "
+        "was über σ_p∞ hinausgeht."):
+        (
+            "[Zugkraft:Il] [Spannstahl:nel] conta [Widerstand:nel] [Querschnitt:del]; [Lastfall:i]"
+            " sono quindi dati senza [Vorspannung:sg]. Con [Verbund:sg], [Spannglied:un] si "
+            "allunga con [Beton:il] nella sua posizione e vi aggiunge il suo pre-allungamento: con"
+            " [Dehnung:sg] nulla [Querschnitt:del] porta già σ_p∞. Senza [Verbund:sg] agisce la "
+            "forza dopo tutte le perdite, senza incremento. Considerato passivo – se "
+            "[Vorspannung:il] figura già come [Einwirkung:sg] nei [Lastfall:pl] – [Spannglied:un] "
+            "porta solo ciò che supera σ_p∞."),
+    "Die gefundene Dehnungsebene erzeugt diese Einwirkung nicht.":
+        "La distribuzione piana [Dehnung:dei] trovata non produce questa [Einwirkung:sg].",
+    "Polygone des Querschnitts": "Poligoni [Querschnitt:del]",
+    (
+        "Querschnitt, Vordehnung und Spannkraft eines Glieds – A_p aus n Drähten, Litzen oder "
+        "Stäben oder eingegeben"):
+        (
+            "Area, pre-allungamento e forza di [Vorspannung:sg] [Spannglied:del] – A_p da n fili, "
+            "[Litze:pl] o barre, oppure inserita"),
+    "Spannungsfunktion von Prandtl; am Rand des Hohlraums k ist φ = φ_k":
+        "Funzione di [Spannung:sg] di Prandtl; sul [Rand:sg] della cavità k, φ = φ_k",
+    "T-Balken": "[Balken:Sg] a T",
+    "Torsionsträgheitsmoment aus der Spannungsfunktion":
+        "[Trägheitsmoment:Sg] a [Torsion:sg] dalla funzione di [Spannung:sg]",
+    "Torsionsträgheitsmoment, nach Richardson aus beiden Gittern":
+        "[Trägheitsmoment:Sg] a [Torsion:sg], per estrapolazione di Richardson dalle due griglie",
+    "{name} (y = {y:g}, z = {z:g} mm) liegt nicht ganz im Beton. Bewehrung muss im Beton liegen.":
+        (
+            "{name} (y = {y:g}, z = {z:g} mm) non giace interamente nel [Beton:sg]. [Bewehrung:Il]"
+            " deve giacere nel [Beton:sg]."),
+    "{name} liegt nicht ganz im Beton. Eine Schubwand wird von Gurt zu Gurt im Beton gezeichnet.":
+        (
+            "{name} non giace interamente nel [Beton:sg]. [Schubwand:Un] si disegna da "
+            "[Flansch:sg] a [Flansch:sg] nel [Beton:sg]."),
+    "{name}: Spannkraft nach allen Verlusten":
+        "{name}: forza di [Vorspannung:sg] dopo tutte le perdite",
+    "{name}: die Bügelteilung muss grösser als null sein.":
+        "{name}: [Teilung:il] [Bügel:dei] deve essere maggiore di zero.",
+    "{name}: die Teilung der verschmierten Stäbe muss grösser als null sein.":
+        "{name}: [Teilung:il] delle barre distribuite deve essere maggiore di zero.",
+    "Der Querschnitt hat keine Fläche.": "[Querschnitt:Il] non ha area.",
+    (
+        "Der Querschnitt ist gezeichnet: Polygone, jedes mit seinem Material. Liegt ein Polygon "
+        "ganz in einem anderen, ersetzt es dieses dort – eine Aussparung nimmt die Fläche weg. y "
+        "zeigt nach rechts, z nach oben; alle Masse in Millimetern."):
+        (
+            "[Querschnitt:Il] è disegnata: poligoni, ciascuno con il proprio [Material:sg]. Se un "
+            "poligono giace interamente in un altro, lo sostituisce lì – [Aussparung:un] toglie "
+            "l’area. y punta verso destra, z verso l’alto; tutte le quote in millimetri."),
+    "Der Querschnitt ist zu niedrig für Überdeckung, Bügel und Stäbe oben und unten.":
+        (
+            "[Querschnitt:Il] è troppo bassa per [Betonüberdeckung:il], [Bügel:i] e le barre sopra"
+            " e sotto."),
+    (
+        "Die Stäbe {l.name} passen nicht in den Querschnitt – Überdeckung, Bügel oder Durchmesser "
+        "sind zu gross."):
+        (
+            "Le barre {l.name} non entrano nella [Querschnitt:sg] – [Betonüberdeckung:il], "
+            "[Bügel:i] o il diametro sono troppo grandi."),
+    (
+        "Für ein beliebiges Polygon gibt es keine Formel für I_T. Gerechnet wird mit der "
+        "Spannungsfunktion φ von Prandtl, auf einem Gitter: seine Linien laufen durch jede "
+        "waagrechte und lotrechte Kante, je Zelle gibt es einen Wert, und eine schräge Kante wird "
+        "zwischen zwei Zellmitten genau geschnitten. Am Rand eines Hohlraums ist φ fest, und "
+        "hinaus fliesst so viel, wie der Hohlraum Fläche hat. Der Fehler fällt mit dem Quadrat der"
+        " Zellgrösse; ein zweites Gitter, jede Zelle halbiert, hebt ihn heraus."):
+        (
+            "Per un poligono qualsiasi non esiste una formula per I_T. [Berechnung:Il] usa la "
+            "funzione di [Spannung:sg] φ di Prandtl su una griglia: le sue linee passano per ogni "
+            "[Kante:sg] orizzontale e verticale, ogni cella ha un valore, e [Kante:un] inclinato è"
+            " tagliato esattamente tra due centri di cella. Sul [Rand:sg] di una cavità φ è "
+            "costante, e ne fuoriesce tanto quanto la cavità ha area. L’errore diminuisce con il "
+            "quadrato della dimensione delle celle; una seconda griglia, con ogni cella dimezzata,"
+            " lo elimina."),
 }

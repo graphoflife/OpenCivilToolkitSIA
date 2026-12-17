@@ -205,6 +205,16 @@ def protokoll_schwerpunkt(
     return tiefe
 
 
+#: Der Titel der statischen Hoehe je gezogener Seite -- je Seite ein ganzer
+#: Satz: «Lage {seite}» liesse sich nicht uebersetzen.
+STATISCHE_HOEHE = {
+    Zugseite.UNTEN: T("Statische Höhe der Lage unten, ab dem gedrückten Rand oben"),
+    Zugseite.OBEN: T("Statische Höhe der Lage oben, ab dem gedrückten Rand unten"),
+    Zugseite.LINKS: T("Statische Höhe der Lage links, ab dem gedrückten Rand rechts"),
+    Zugseite.RECHTS: T("Statische Höhe der Lage rechts, ab dem gedrückten Rand links"),
+}
+
+
 def protokoll_statische_hoehe(
     p: Protokoll, d: Wert, *, h: Wert, z: Wert, seite: Zugseite,
 ) -> None:
@@ -215,11 +225,10 @@ def protokoll_statische_hoehe(
     Unterkante, ``d = h - z``. Mehrere Nachweise brauchen diese Zeile -- steht
     sie an einer Stelle, sagt «unten» in allen dasselbe.
     """
-    rand, gezogen = seite.raender
     vorlage, eingaben = (("@z", {"z": z}) if seite is Zugseite.UNTEN
                          else ("@h - @z", {"h": h, "z": z}))
     p.formel(d, vorlage, eingaben,
-             titel=f"Statische Höhe der Lage {gezogen}, ab dem gedrückten Rand {rand}",
+             titel=STATISCHE_HOEHE[seite],
              name="Statische Höhe")
 
 
@@ -252,7 +261,7 @@ class Lagenaufbau(Prozedur):
         posten: Sequence[Postenbezug],
         d_bewehrungsmass: WertDef,
         d_distanzhalter: WertDef,
-        titel: str = "Bewehrungslagen",
+        titel: str = T("Bewehrungslagen"),
         abschnitt: Optional[Abschnitt] = None,
     ) -> None:
         super().__init__(id, ausgaben=ausgaben, bezuege=bezuege, titel=titel,
@@ -284,7 +293,7 @@ class Lagenaufbau(Prozedur):
         if ueber_anzahl:
             p.ansatz(
                 r"A_s = \frac{\pi \cdot \varnothing^{2}}{4} \cdot n",
-                titel="Bewehrungsquerschnitt aus der Stabzahl",
+                titel=T("Bewehrungsquerschnitt aus der Stabzahl"),
                 referenz=REFERENZ_NENNDURCHMESSER)
 
         # Huellen je Seite, von aussen nach innen. Jede Lage kommt nur einmal
@@ -363,7 +372,7 @@ class Lagenaufbau(Prozedur):
         ergebnis.update(self._kennzahlen(p, e, h, b, ergebnis, kanten, breiten))
 
         if not einheitlich:
-            mengenkopf = "Menge"
+            mengenkopf = T("Menge")
         elif ueber_abstand:
             mengenkopf = Mathe(r"s\ [\mathrm{mm}]")
         else:
@@ -372,12 +381,12 @@ class Lagenaufbau(Prozedur):
         kopf = [T("Bewehrung"), T("Richtung"), T("Stahl"),
                 Mathe(r"\varnothing\ [\mathrm{mm}]"), mengenkopf,
                 *([Mathe(r"b\ [\mathrm{mm}]")] if mit_breite else []),
-                "Randabstand [mm]",
+                T("Randabstand [mm]"),
                 Mathe(r"z\ [\mathrm{mm}]"), Mathe(r"A_s\ [\mathrm{mm}^2]")]
         p.tabelle(
             kopf=kopf,
             zeilen=zeilen,
-            titel="Randabstände, Tiefen ab Oberkante und Bewehrungsquerschnitte",
+            titel=T("Randabstände, Tiefen ab Oberkante und Bewehrungsquerschnitte"),
             ausrichtung="lll" + "r" * (len(kopf) - 3),
         )
         return ergebnis
@@ -425,7 +434,7 @@ class Lagenaufbau(Prozedur):
             # Loeser ab. Ohne Bewehrung auf beiden Seiten gibt es nichts
             # abzustuetzen -- null ist hier die richtige Antwort, nicht "fehlt".
             ergebnis[self.d_distanzhalter.id] = Groesse(0, MM)
-            p.text("Bewehrung nur auf einer Seite → keine Distanzhalter.")
+            p.text(T("Bewehrung nur auf einer Seite → keine Distanzhalter."))
             return ergebnis
 
         hoehe = unten[0] - oben[1]

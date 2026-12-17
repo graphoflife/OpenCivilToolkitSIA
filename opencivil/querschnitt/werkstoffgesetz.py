@@ -94,7 +94,7 @@ K_SIGMA_LATEX = r"\max\left(1;\ \frac{@E_c}{400 \cdot @f_c}\right)"
 
 #: Ihre Seite im Notizbuch -- eine fuer jede Herleitung, die sie anschreibt,
 #: mit welchem Modul auch immer.
-K_SIGMA_SEITE = "Beiwert der Parabel"
+K_SIGMA_SEITE = T("Beiwert der Parabel")
 
 
 def k_sigma(E_c: float, f_c: float) -> float:
@@ -115,7 +115,7 @@ def anteil_punkt_c(eps_c1d: float, eps_c2d: float) -> float:
 
 
 #: Die Seite im Notizbuch fuer den Stahl der Handrechnung, der nur Zug traegt.
-STAHL_NUR_ZUG = "Betonstahl nur auf Zug"
+STAHL_NUR_ZUG = T("Betonstahl nur auf Zug")
 
 #: Die Wörter in den Fällen der Gesetze, in jeder Sprache (:func:`als_text`).
 _BRUCHSTAUCHUNG = als_text(T("jenseits der Bruchstauchung"))
@@ -156,7 +156,7 @@ class Gesetz:
     ROLLEN: ClassVar[Tuple[str, ...]] = ()
 
     #: Was die Zeile mit den Werten heisst.
-    WERTTITEL: ClassVar[str] = "Werte des Betons"
+    WERTTITEL: ClassVar[str] = T("Werte des Betons")
 
     mittel: ClassVar[Optional[Callable[[float, float], float]]] = None
 
@@ -213,8 +213,8 @@ class Betongesetz(Gesetz):
     Jenseits von ``eps_c2d`` null -- siehe Dateikopf.
     """
 
-    NAME = "Parabel-Rechteck-Beziehung des Betons"
-    WORT = "Beton, Parabel-Rechteck"
+    NAME = T("Parabel-Rechteck-Beziehung des Betons")
+    WORT = T("Beton, Parabel-Rechteck")
     REFERENZ = "SIA 262:2025, 4.2.1.5, Figur 12; 4.2.1.6, (27)"
     ROLLEN = ("f_c", "eps_c1d", "eps_c2d")
 
@@ -259,7 +259,7 @@ class Betongesetz(Gesetz):
         """Vorab der Beiwert der Parabel, aus dem Modul ``E_c`` der Werte."""
         p.formel(Zwischenwerte(basis).zahl("k_sigma", r"k_{\sigma}", self.k_sigma, stellen=2),
                  K_SIGMA_LATEX, {"E_c": werte["E_c"], "f_c": werte["f_c"]},
-                 titel=f"{titel}: Beiwert der Parabel", name=K_SIGMA_SEITE,
+                 titel=T("{titel}: Beiwert der Parabel", titel=titel), name=K_SIGMA_SEITE,
                  referenz="SIA 262:2025, 4.2.1.6, (27); Untergrenze 1 nach Vorgabe")
         super().protokoll(p, werte, titel=titel, basis=basis)
 
@@ -302,8 +302,8 @@ class Spannungsblock(Gesetz):
     Vorgabe -- die Norm regelt diesen Fall nicht.
     """
 
-    NAME = "Spannungsblock des Betons"
-    WORT = f"Beton, Spannungsblock {BLOCKANTEIL}·x"
+    NAME = T("Spannungsblock des Betons")
+    WORT = T("Beton, Spannungsblock {BLOCKANTEIL}·x", BLOCKANTEIL=BLOCKANTEIL)
     REFERENZ = "SIA 262:2025, 4.2.1.5, Figur 12"
     ROLLEN = ("f_c", "eps_c2d")
 
@@ -376,11 +376,11 @@ class Stahlgesetz(Gesetz):
     haben. Den Stahl, der gedrueckt nichts traegt, rechnet :class:`StahlNurZug`.
     """
 
-    NAME = "Bilineare Beziehung des Betonstahls"
-    WORT = "Stahl, bilinear"
+    NAME = T("Bilineare Beziehung des Betonstahls")
+    WORT = T("Stahl, bilinear")
     REFERENZ = "SIA 262:2025, 4.2.2.2, Figur 16; 4.2.2.5"
     ROLLEN = ("f_s", "f_s_druck", "E_s", "eps_ud")
-    WERTTITEL = "Werte des Stahls"
+    WERTTITEL = T("Werte des Stahls")
 
     E_s: float
     """Elastizitaetsmodul in N/m^2."""
@@ -429,7 +429,7 @@ class StahlNurZug(Stahlgesetz):
     """
 
     NAME = STAHL_NUR_ZUG
-    WORT = "Stahl, nur auf Zug"
+    WORT = T("Stahl, nur auf Zug")
     REFERENZ = ""
     ROLLEN = ("f_s", "E_s", "eps_ud")
 
@@ -471,8 +471,8 @@ class Baustahlgesetz(Stahlgesetz):
     nachgeschlagen (:data:`~opencivil.material.baustahl.DUKTILITAET`).
     """
 
-    NAME = "Elastisch-plastische Beziehung des Baustahls"
-    WORT = "Baustahl, elastisch-plastisch"
+    NAME = T("Elastisch-plastische Beziehung des Baustahls")
+    WORT = T("Baustahl, elastisch-plastisch")
     REFERENZ = "SIA 263:2013, 3.2.2.1; 4.1.1 – die Grenzdehnung nach Vorgabe"
     ROLLEN = ("f_s", "E_s", "eps_ud")
 
@@ -503,8 +503,8 @@ class Profilblechgesetz(Baustahlgesetz):
     (:mod:`opencivil.material.profilblech`).
     """
 
-    NAME = "Elastisch-plastische Beziehung des Profilblechstahls"
-    WORT = "Profilblechstahl, elastisch-plastisch"
+    NAME = T("Elastisch-plastische Beziehung des Profilblechstahls")
+    WORT = T("Profilblechstahl, elastisch-plastisch")
     REFERENZ = "SIA 264:2014, 3.1.1; 4.1.3 – die Grenzdehnung nach Vorgabe"
 
 
@@ -522,11 +522,11 @@ class Spannstahlgesetz(Gesetz):
     195 GPa fuer Litzen (3.3.2.4).
     """
 
-    NAME = "Bilineare Beziehung des Spannstahls"
-    WORT = "Spannstahl, bilinear"
+    NAME = T("Bilineare Beziehung des Spannstahls")
+    WORT = T("Spannstahl, bilinear")
     REFERENZ = "SIA 262:2025, 4.2.3.3, Figur 17; 4.2.3.5"
     ROLLEN = ("f_p", "E_p", "eps_ud")
-    WERTTITEL = "Werte des Spannstahls"
+    WERTTITEL = T("Werte des Spannstahls")
 
     E_p: float
     """Elastizitaetsmodul in N/m^2."""
@@ -572,11 +572,11 @@ class Holzgesetz(Gesetz):
     es nichts mehr. Die Werte sind Bemessungswerte der Tabellen 6 und 7.
     """
 
-    NAME = "Lineare Beziehung des Holzes"
-    WORT = "Holz, linear"
+    NAME = T("Lineare Beziehung des Holzes")
+    WORT = T("Holz, linear")
     REFERENZ = "SIA 265:2012, 3.1.2.1"
     ROLLEN = ("f_t", "f_c", "E")
-    WERTTITEL = "Werte des Holzes"
+    WERTTITEL = T("Werte des Holzes")
 
     E: float
     """Elastizitaetsmodul in Faserrichtung, in N/m^2."""
@@ -632,8 +632,8 @@ class HolzPlastisch(Holzgesetz):
     nachgeschlagen (:data:`~opencivil.material.holz.STAUCHBARKEIT`).
     """
 
-    NAME = "Elastisch-plastische Beziehung des Holzes"
-    WORT = "Holz, auf Druck elastisch-plastisch"
+    NAME = T("Elastisch-plastische Beziehung des Holzes")
+    WORT = T("Holz, auf Druck elastisch-plastisch")
     REFERENZ = "SIA 265:2012, 3.1.2.2 – die Grenzstauchung nach Vorgabe"
     ROLLEN = ("f_t", "f_c", "E", "eps_cu")
 
@@ -712,8 +712,8 @@ class BetonUngerissen(Gesetz):
     des Loesers braucht Monotonie.
     """
 
-    NAME = "Beton ungerissen, in Druck und Zug"
-    WORT = "Beton, linear in Druck und Zug"
+    NAME = T("Beton ungerissen, in Druck und Zug")
+    WORT = T("Beton, linear in Druck und Zug")
     REFERENZ = "SIA 262:2025, 4.1.4.1.4"
     ROLLEN = ("E_c",)
 

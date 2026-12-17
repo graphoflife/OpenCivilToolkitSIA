@@ -23,7 +23,7 @@ import math
 from dataclasses import dataclass
 from typing import List, Mapping, Optional, Sequence, Tuple
 
-from opencivil.core.sprache import meldung_von
+from opencivil.core.sprache import T, meldung_von
 from opencivil.querschnitt import geometrie as geo
 from opencivil.querschnitt.geometrie import GeometrieFehler, Linienart, Punkt
 from opencivil.querschnitt.schubwaende import Wandachse
@@ -88,7 +88,7 @@ class Zeichnung:
         self._leer = not (polygone or staebe or linien or waende or spannglieder)
         self._polygone_pruefen()
         self.staebe = [self._stab(s) for s in staebe]
-        self.spannglieder = [self._stab(s, "Ein Spannglied muss") for s in spannglieder]
+        self.spannglieder = [self._stab(s, spannglied=True) for s in spannglieder]
         self.linien = [self._linie(l) for l in linien]
         self.waende = [self._wand(w) for w in waende]
         self.zellen = self._zellen(waende) if all(self.waende) else []
@@ -107,7 +107,7 @@ class Zeichnung:
 
     def _polygone_pruefen(self) -> None:
         if not any(self.traegt) and not self._leer:
-            self._melden("Es gibt kein Polygon mit Material – nichts, was trägt.", fehler=False)
+            self._melden(T("Es gibt kein Polygon mit Material – nichts, was trägt."), fehler=False)
         gut = True
         for name, ecken in zip(self.namen, self.punkte):
             try:
@@ -124,13 +124,14 @@ class Zeichnung:
             return
         for i, eltern in enumerate(self.eltern):
             if not self.traegt[i] and (eltern is None or not self.traegt[eltern]):
-                self._melden(f"{self.namen[i]} liegt in keinem Polygon mit Material. "
-                             f"Eine Aussparung nimmt Fläche weg – sie muss in "
-                             f"einer liegen.", self.kennungen[i])
+                self._melden(T("{name} liegt in keinem Polygon mit Material. Eine "
+                               "Aussparung nimmt Fläche weg – sie muss in einer liegen.",
+                               name=self.namen[i]), self.kennungen[i])
             elif self.traegt[i] and eltern is not None and self.profil[eltern]:
-                self._melden(f"{self.namen[i]} liegt auf dem Stahl von {self.namen[eltern]} und "
-                             f"ersetzte ihn dort. Beton, der ein Rohr füllt, liegt ganz in "
-                             f"seinem Loch.", self.kennungen[i], self.kennungen[eltern])
+                self._melden(T("{name} liegt auf dem Stahl von {stahl} und ersetzte ihn dort. "
+                               "Beton, der ein Rohr füllt, liegt ganz in seinem Loch.",
+                               name=self.namen[i], stahl=self.namen[eltern]),
+                             self.kennungen[i], self.kennungen[eltern])
         if any(self.traegt) and not self.meldungen:
             self.brutto = geo.summe([(self.gewicht(i), geo.flaechenwerte(p))
                                      for i, p in enumerate(self.punkte)
@@ -150,17 +151,21 @@ class Zeichnung:
 
     # -- Bewehrung ----------------------------------------------------------------------
 
-    def _stab(self, s: Mapping, wer: str = "Bewehrung muss") -> bool:
+    def _stab(self, s: Mapping, spannglied: bool = False) -> bool:
         name, kennung = s["name"], s["kennung"]
         lage, durchmesser = tuple(s["lage"]), s["durchmesser"]
         if durchmesser <= 0:
-            self._melden(f"{name}: der Durchmesser muss grösser als null sein.", kennung)
+            self._melden(T("{name}: der Durchmesser muss grösser als null sein.", name=name),
+                         kennung)
             return False
         if self.eltern is None:
             return False
         if not self._im_beton(lage, durchmesser):
-            self._melden(f"{name} (y = {lage[0]:g}, z = {lage[1]:g} mm) liegt nicht ganz "
-                         f"im Beton. {wer} im Beton liegen.", kennung)
+            y, z = lage
+            self._melden(T("{name} (y = {y:g}, z = {z:g} mm) liegt nicht ganz im Beton. Ein "
+                           "Spannglied muss im Beton liegen.", name=name, y=y, z=z) if spannglied
+                         else T("{name} (y = {y:g}, z = {z:g} mm) liegt nicht ganz im Beton. "
+                                "Bewehrung muss im Beton liegen.", name=name, y=y, z=z), kennung)
             return False
         return True
 
@@ -169,14 +174,17 @@ class Zeichnung:
         name, kennung = l["name"], l["kennung"]
         art = Linienart(l["art"])
         if art is Linienart.FLAECHE and l["verschmiert"] == "staebe":
-            for feld, was in (("durchmesser", "der Durchmesser"), ("teilung", "die Teilung")):
+            for feld, satz in (
+                    ("durchmesser", T("{name}: der Durchmesser der verschmierten Stäbe muss "
+                                      "grösser als null sein.", name=name)),
+                    ("teilung", T("{name}: die Teilung der verschmierten Stäbe muss grösser als "
+                                  "null sein.", name=name))):
                 if l[feld] <= 0:
-                    self._melden(f"{name}: {was} der verschmierten Stäbe muss grösser als "
-                                 f"null sein.", kennung)
+                    self._melden(satz, kennung)
                     return None
             if l["laenge"] is not None and l["laenge"] <= 0:
-                self._melden(f"{name}: die Länge der verschmierten Stäbe muss grösser als "
-                             f"null sein – leer gilt die der Linie.", kennung)
+                self._melden(T("{name}: die Länge der verschmierten Stäbe muss grösser als null "
+                               "sein – leer gilt die der Linie.", name=name), kennung)
                 return None
         laenge = math.hypot(l["bis"][0] - l["von"][0], l["bis"][1] - l["von"][1])
         wert = {Linienart.FLAECHE: geo.linienflaeche(l, laenge, 0), Linienart.ANZAHL: l["anzahl"],
@@ -188,18 +196,19 @@ class Zeichnung:
             self._melden(f"{name}: {fehler}", kennung)
             return None
         if art is not Linienart.FLAECHE and l["durchmesser"] <= 0:
-            self._melden(f"{name}: der Durchmesser muss grösser als null sein.", kennung)
+            self._melden(T("{name}: der Durchmesser muss grösser als null sein.", name=name),
+                         kennung)
             return linie
         if self.eltern is None:
             return linie
         if art is Linienart.FLAECHE:
             if not geo.strecke_liegt_in(linie.von, linie.bis, self.punkte, self.beton):
-                self._melden(f"{name} liegt nicht ganz im Beton.", kennung)
+                self._melden(T("{name} liegt nicht ganz im Beton.", name=name), kennung)
             return linie
         for k, p in enumerate(linie.punkte, start=1):
             if not self._im_beton(p, l["durchmesser"]):
-                self._melden(f"{name}, {k}. Stab (y = {p[0]:.1f}, z = {p[1]:.1f} mm) "
-                             f"liegt nicht ganz im Beton.", kennung)
+                self._melden(T("{name}, {k}. Stab (y = {y:.1f}, z = {z:.1f} mm) liegt nicht ganz "
+                               "im Beton.", name=name, k=k, y=p[0], z=p[1]), kennung)
                 break
         return linie
 
@@ -209,19 +218,20 @@ class Zeichnung:
         name, kennung = w["name"], w["kennung"]
         von, bis = tuple(w["von"]), tuple(w["bis"])
         if math.hypot(bis[0] - von[0], bis[1] - von[1]) <= geo.TOLERANZ:
-            self._melden(f"{name} hat keine Länge.", kennung)
+            self._melden(T("{name} hat keine Länge.", name=name), kennung)
             return False
         gut = True
         if w["dicke"] <= 0:
-            self._melden(f"{name}: die Dicke muss grösser als null sein.", kennung)
+            self._melden(T("{name}: die Dicke muss grösser als null sein.", name=name), kennung)
             gut = False
         if w["durchmesser"] > 0 and w["teilung"] <= 0:
-            self._melden(f"{name}: die Bügelteilung muss grösser als null sein.", kennung)
+            self._melden(T("{name}: die Bügelteilung muss grösser als null sein.", name=name),
+                         kennung)
             gut = False
         if self.eltern is not None and not geo.strecke_liegt_in(
                 von, bis, self.punkte, self.beton):
-            self._melden(f"{name} liegt nicht ganz im Beton. Eine Schubwand wird von "
-                         f"Gurt zu Gurt im Beton gezeichnet.", kennung)
+            self._melden(T("{name} liegt nicht ganz im Beton. Eine Schubwand wird von Gurt zu "
+                           "Gurt im Beton gezeichnet.", name=name), kennung)
             gut = False
         return gut
 

@@ -58,11 +58,11 @@ class Bauweise(Wahl):
     def querschnitt(self) -> str:
         """Wie ein Satz einen Querschnitt dieser Bauweise nennt: «ein Holzquerschnitt»."""
         return {
-            Bauweise.STAHLBETON: "Stahlbetonquerschnitt",
+            Bauweise.STAHLBETON: T("Stahlbetonquerschnitt"),
             Bauweise.STAHL: T("Stahlquerschnitt"),
             Bauweise.VERBUND: T("Verbundquerschnitt"),
-            Bauweise.BLECHVERBUND: "Blechverbundquerschnitt",
-            Bauweise.HOLZ: "Holzquerschnitt",
+            Bauweise.BLECHVERBUND: T("Blechverbundquerschnitt"),
+            Bauweise.HOLZ: T("Holzquerschnitt"),
         }[self]
 
     @property
@@ -80,7 +80,7 @@ class Bauweise(Wahl):
 #: Was ein Querschnitt ohne Baustoff dort sagt, wo seine Nachweise und
 #: Analysen stuenden: ohne Material keine Bauweise, und nach ihr richten sie
 #: sich (:func:`~opencivil.web.zeichengeometrie.geometrie`).
-OHNE_MATERIAL = "Noch nichts mit Material gezeichnet."
+OHNE_MATERIAL = T("Noch nichts mit Material gezeichnet.")
 
 #: Woraus eine Blechverbunddecke sein darf -- Beton muss dabei sein.
 BLECHVERBUND = frozenset({Baustoffart.PROFILBLECH, Baustoffart.BETON, Baustoffart.BETONSTAHL})

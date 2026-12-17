@@ -35,6 +35,7 @@ from typing import TYPE_CHECKING, Callable, Dict, Mapping, Tuple
 
 from opencivil.core.latex import ohne_namen_im_index
 from opencivil.core.protokoll import Protokoll, Zwischenwerte
+from opencivil.core.sprache import T, verbunden
 from opencivil.material.arten import rollen
 from opencivil.material.basis import Baustoff, Baustoffart, mit_index
 from opencivil.material.betonstahl import FLIESSDEHNUNG
@@ -91,7 +92,8 @@ class RissfreiesPaar(AmSchnitt):
     ids: Mapping[str, str] = field(default_factory=dict)
     """Kurzname -> Wert-ID der Eingaben, fuer die Herleitung: A und I."""
 
-    OHNE_FLIESSEN = "Bis zum Bruch fliesst keine Faser: der Querschnitt bleibt linear, bis er bricht."
+    OHNE_FLIESSEN = T("Bis zum Bruch fliesst keine Faser: der Querschnitt bleibt linear, bis er "
+                      "bricht.")
 
     #: Ohne Beton kriecht nichts.
     mit_kriechzahl = False
@@ -135,7 +137,7 @@ class RissfreiesPaar(AmSchnitt):
     @property
     def beschriftung(self) -> str:
         """Die Wahl in Worten: wie das Holz rechnet, dazu der Wertesatz."""
-        return ", ".join(filter(None, (self.rechenart, self.wahl.saetze.kurz)))
+        return verbunden([t for t in (self.rechenart, self.wahl.saetze.kurz) if t], ", ")
 
     @property
     def modulbezug(self) -> Modulbezug:
@@ -147,12 +149,13 @@ class RissfreiesPaar(AmSchnitt):
         return Modulbezug(
             I=self.brutto.traegheit(self.seite.um_y), A=self.A, E=self.E, zeichen=zeichen,
             text=text,
-            erklaerung=(f"Der äquivalente E-Modul ist der Modul, den derselbe Querschnitt "
-                        f"bräuchte, um sich unter der laufenden Kraft linear-elastisch gleich "
-                        f"stark zu verformen. Solange keine Faser fliesst, ist es {text}."),
-            hinweis=(f"E_eq: der E-Modul, den derselbe Querschnitt linear-elastisch bräuchte, "
-                     f"um sich gleich stark zu verformen; gezählt ab dem Zustand ohne laufende "
-                     f"Kraft. Solange keine Faser fliesst, ist es {text}."))
+            erklaerung=(T("Der äquivalente E-Modul ist der Modul, den derselbe Querschnitt "
+                          "bräuchte, um sich unter der laufenden Kraft linear-elastisch gleich "
+                          "stark zu verformen. Solange keine Faser fliesst, ist es {text}.",
+                          text=text)),
+            hinweis=(T("E_eq: der E-Modul, den derselbe Querschnitt linear-elastisch bräuchte, um"
+                       " sich gleich stark zu verformen; gezählt ab dem Zustand ohne laufende "
+                       "Kraft. Solange keine Faser fliesst, ist es {text}.", text=text)))
 
     # -- Die Herleitung ----------------------------------------------------------
 
@@ -166,39 +169,40 @@ class RissfreiesPaar(AmSchnitt):
         """
         wahl = self.wahl
         p.erklaerung(
-            "Ohne Beton reisst der Querschnitt nicht: er hat einen Zustand, und die Linie "
-            "läuft von Anfang an über die Verformung. Zu jeder Krümmung (bei der N-ε-Linie: "
-            "zu jeder Dehnung) wird die Ebene gesucht, die die festgehaltene Grösse trägt.")
+            T("Ohne Beton reisst der Querschnitt nicht: er hat einen Zustand, und die Linie läuft"
+              " von Anfang an über die Verformung. Zu jeder Krümmung (bei der N-ε-Linie: zu jeder"
+              " Dehnung) wird die Ebene gesucht, die die festgehaltene Grösse trägt."))
         fliessen = []
         for gruppe, gesetz in zip(self.gruppen, self.gesetze):
             stoff = gruppe.stoff
             unter = f"{w.basis}.{gruppe.kennung}"
             kennwerte = gesetzwerte(p, werte.__getitem__, gruppe, wahl, unter)
-            titel = f"Werkstoffgesetz {gruppe.name}"
-            if stoff.art is not Baustoffart.HOLZ:
-                titel += f", {wahl.satz(stoff).beschriftung}"
+            titel = (T("Werkstoffgesetz {name}", name=gruppe.name) if stoff.art is Baustoffart.HOLZ
+                     else T("Werkstoffgesetz {name}, {rechenart}", name=gruppe.name,
+                            rechenart=wahl.satz(stoff).beschriftung))
             gesetz.protokoll(p, kennwerte, titel=titel, basis=unter)
             if gesetz.fliessbereich is not None:
                 fliessen.append((gruppe, kennwerte))
         if any(s.art is Baustoffart.HOLZ for s in self.stoffe):
-            p.text("Das Holz rechnet immer mit Bemessungswerten.")
+            p.text(T("Das Holz rechnet immer mit Bemessungswerten."))
         satz = wahl.saetze.einheitlich
         if any(s.art is Baustoffart.BAUSTAHL for s in self.stoffe):
             if satz is Werkstoffsatz.CHARAKTERISTISCH:
-                p.text("Mit charakteristischen Werten: f_y statt f_yd.")
+                p.text(T("Mit charakteristischen Werten: f_y statt f_yd."))
             elif satz is None:
-                p.text("Mit gemischten Werten: jeder Baustahl rechnet mit seinem Wertesatz, wie "
-                       "gewählt. Ein Widerstand heisst darum weder Rd noch Rk, sondern schlicht R.")
+                p.text(T("Mit gemischten Werten: jeder Baustahl rechnet mit seinem Wertesatz, wie"
+                         " gewählt. Ein Widerstand heisst darum weder Rd noch Rk, sondern "
+                         "schlicht R."))
 
-        h = w.laenge("h", "h", self.gerissen.h, "Ausdehnung des Querschnitts in Zugrichtung")
+        h = w.laenge("h", "h", self.gerissen.h, T("Ausdehnung des Querschnitts in Zugrichtung"))
         A, I = ein("A"), ein("I")
         if fliessen:
             p.erklaerung(
-                "Der Fliessbeginn ist der Punkt, an dem die erste Faser ihren elastischen "
-                "Bereich verlässt: Baustahl auf Zug oder Druck, Holz auf Druck. Danach wächst "
-                "die Kraft nur noch wenig, bis eine Grenzdehnung erreicht ist. Im Bild heisst "
-                "die Kraft beim Fliessbeginn M_y bzw. N_y, am Ende M_Rd bzw. N_Rd – mit "
-                "charakteristischen Werten Rk statt Rd.")
+                T("Der Fliessbeginn ist der Punkt, an dem die erste Faser ihren elastischen "
+                  "Bereich verlässt: Baustahl auf Zug oder Druck, Holz auf Druck. Danach wächst "
+                  "die Kraft nur noch wenig, bis eine Grenzdehnung erreicht ist. Im Bild heisst "
+                  "die Kraft beim Fliessbeginn M_y bzw. N_y, am Ende M_Rd bzw. N_Rd – mit "
+                  "charakteristischen Werten Rk statt Rd."))
             for gruppe, kennwerte in fliessen:
                 # Der Baustahl fliesst bei f/E_a, das Holz auf Druck bei f_c,0,d/E_0,mean.
                 stoff = gruppe.stoff
@@ -212,34 +216,33 @@ class RissfreiesPaar(AmSchnitt):
                     symbol = gruppe.zeichen(mit_index(symbol, stoff.symbol_index))
                 p.formel(w.dehnung(kurz, symbol, f.groesse.si / E.groesse.si),
                          r"\frac{@f}{@E}", {"f": f, "E": E},
-                         titel=f"Dehnung bei Fliessbeginn, {gruppe.name}",
+                         titel=T("Dehnung bei Fliessbeginn, {name}", name=gruppe.name),
                          name=FLIESSDEHNUNG if stahl else "")
         else:
             p.erklaerung(
-                "Keine Faser fliesst: das Holz rechnet linear bis zum Bruch, und die Linie "
-                "bleibt gerade bis zu ihrem Ende.")
+                T("Keine Faser fliesst: das Holz rechnet linear bis zum Bruch, und die Linie "
+                  "bleibt gerade bis zu ihrem Ende."))
         p.erklaerung(
-            "Die Linie endet bei der grössten Verformung, zu der es noch ein Gleichgewicht "
-            "gibt – dort erreicht die erste Faser die Grenze ihres Gesetzes, wie oben "
-            "angegeben.")
+            T("Die Linie endet bei der grössten Verformung, zu der es noch ein Gleichgewicht gibt"
+              " – dort erreicht die erste Faser die Grenze ihres Gesetzes, wie oben angegeben."))
         return h, A, I
 
     def herleitung_traegheit(self, p: Protokoll, w: Zwischenwerte, I: "Wert") -> "Wert":
         """Der Bezug ueber dem Moment: der Querschnitt selbst -- gekippt mit ``I - I_yz²/I_quer``."""
         if self.brutto.biegung.einachsig:
-            p.wert(I, titel="Trägheitsmoment des Querschnitts")
+            p.wert(I, titel=T("Trägheitsmoment des Querschnitts"))
             return I
         p.erklaerung(
-            "Unter reiner Biegung kippt die Nulllinie, und senkrecht zur Achse der Biegung "
-            "krümmt sich der Querschnitt darum stärker, als I allein sagt: wie einer mit "
-            "I_red. Sonst zeigte ein unsymmetrischer Querschnitt schon seiner Form wegen "
-            "einen kleineren Modul.")
+            T("Unter reiner Biegung kippt die Nulllinie, und senkrecht zur Achse der Biegung "
+              "krümmt sich der Querschnitt darum stärker, als I allein sagt: wie einer mit I_red."
+              " Sonst zeigte ein unsymmetrischer Querschnitt schon seiner Form wegen einen "
+              "kleineren Modul."))
         return protokoll_traegheit(p, w, self.brutto, self.seite.um_y, I, name="I_red",
-                                   symbol="I_{red}", titel="Trägheitsmoment unter reiner Biegung")
+                                   symbol="I_{red}", titel=T("Trägheitsmoment unter reiner Biegung"))
 
     def herleitung_flaeche(self, p: Protokoll, w: Zwischenwerte, A: "Wert") -> "Wert":
         """Der Bezug ueber der Normalkraft: der Querschnitt selbst."""
-        p.wert(A, titel="Fläche des Querschnitts")
+        p.wert(A, titel=T("Fläche des Querschnitts"))
         return A
 
 

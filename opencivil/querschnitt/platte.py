@@ -48,7 +48,7 @@ from opencivil.core.einheiten import (
 )
 from opencivil.core.protokoll import Abschnitt
 from opencivil.core.rechenobjekt import Rechenobjekt
-from opencivil.core.sprache import T
+from opencivil.core.sprache import T, verbunden
 from opencivil.core.wahl import Wahl
 from opencivil.core.wert import Kennzahl, WertDef, kennung_aus
 from opencivil.material.basis import Baustoff
@@ -223,7 +223,11 @@ class Bewehrungslage:
         yield Postenart.ZULAGE, self.zulage
 
     def beschriftung(self) -> str:
-        return f"{self.nummer}. Lage ({self.seite.value}, {self.richtung.beschriftung})"
+        if self.seite is Zugseite.UNTEN:
+            return T("{nummer}. Lage (unten, {richtung})", nummer=self.nummer,
+                     richtung=self.richtung.beschriftung)
+        return T("{nummer}. Lage (oben, {richtung})", nummer=self.nummer,
+                 richtung=self.richtung.beschriftung)
 
     @property
     def index(self) -> str:
@@ -293,9 +297,9 @@ class Querkraftbewehrung:
         if not self.vorhanden:
             return "—"
         y = (f"{self.abstand_y.formatiert(0)} mm" if self.ueber_abstand_y
-             else f"{self.anzahl_y:g} Stk")
-        return (f"⌀{self.durchmesser.formatiert(0)}, "
-                f"x: {self.abstand_x.formatiert(0)} mm, y: {y}")
+             else T("{n:g} Stk", n=self.anzahl_y))
+        return verbunden((f"⌀{self.durchmesser.formatiert(0)}",
+                          f"x: {self.abstand_x.formatiert(0)} mm", verbunden(("y:", y), " ")), ", ")
 
 
 # ===========================================================================
@@ -307,7 +311,7 @@ class Querkraftbewehrung:
 #: traegt die Betonsorte im Namen: sie ist keine gerechnete Groesse und hat
 #: darum keine eigene Kette, an der sie haengen koennte -- als Aufschrift des
 #: Kastens gilt sie dagegen immer, denn eine Platte hat genau einen Beton.
-UEBERDECKUNGEN = "Überdeckungen"
+UEBERDECKUNGEN = T("Überdeckungen")
 
 
 def stapelhoehe(lagen: Iterable[Bewehrungslage]) -> Groesse:
@@ -612,7 +616,7 @@ class Plattenquerschnitt(Rechenobjekt):
         if buegel is None or not buegel.vorhanden:
             return
 
-        gruppe = "Querkraftbewehrung"
+        gruppe = T("Querkraftbewehrung")
         d_phi = self._def("querkraft.phi", r"\varnothing_{V}", MM,
                           T("Bügeldurchmesser"), 0)
         d_sx = self._def("querkraft.s_x", "s_{V,x}", MM,
