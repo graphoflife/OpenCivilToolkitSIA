@@ -23,11 +23,12 @@ Nichts hier weiss von Staeben oder Lasten.
 from opencivil.algebra.gauss import Loesung, Singulaer, ZuGross, loese
 from opencivil.algebra.nullstellen import Nullstelle, nullstellen
 from opencivil.algebra.polynom import EINS, NULL, NichtTeilbar, Polynom, ggt, inhalt, teilen
-from opencivil.algebra.quotient import Quotient, Unendlich, als_quotient, grenzwert
+from opencivil.algebra.quotient import EINSQ, NULLQ, Quotient, Unendlich, als_quotient, grenzwert
 from opencivil.algebra.zahl import Koeffizient, Zahl, geteilt, koeffizient, vorzeichen, wurzel
 
 __all__ = [
-    "EINS", "Koeffizient", "Loesung", "NULL", "NichtTeilbar", "Nullstelle", "Polynom", "Quotient",
-    "Singulaer", "Unendlich", "Zahl", "ZuGross", "als_quotient", "geteilt", "ggt", "grenzwert",
-    "inhalt", "koeffizient", "loese", "nullstellen", "teilen", "vorzeichen", "wurzel",
+    "EINS", "EINSQ", "Koeffizient", "Loesung", "NULL", "NULLQ", "NichtTeilbar", "Nullstelle",
+    "Polynom", "Quotient", "Singulaer", "Unendlich", "Zahl", "ZuGross", "als_quotient", "geteilt",
+    "ggt", "grenzwert", "inhalt", "koeffizient", "loese", "nullstellen", "teilen", "vorzeichen",
+    "wurzel",
 ]

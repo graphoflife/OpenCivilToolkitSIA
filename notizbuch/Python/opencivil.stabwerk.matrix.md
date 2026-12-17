@@ -1,5 +1,5 @@
 ---
-erzeugt: b96ac222b19f
+erzeugt: 8befefc8d26d
 art: modul
 tags: [modul]
 ---
@@ -195,6 +195,7 @@ Die volle Matrix – fuer die Herleitung kleiner Systeme und fuer Proben.
 
 ## Gebraucht von
 
+- [[opencivil.analytisch.rechnung]]
 - [[opencivil.decke.durchlauftraeger]]
 - [[opencivil.decke.fem.system]]
 - [[opencivil.fachwerkmodell.optimierung]]

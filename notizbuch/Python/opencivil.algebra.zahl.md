@@ -1,5 +1,5 @@
 ---
-erzeugt: f23b58ac50fc
+erzeugt: e3504abff6de
 art: modul
 tags: [modul]
 ---
@@ -33,6 +33,15 @@ mit [[opencivil.algebra.zahl#geteilt|geteilt]] – `1 / 2` gaebe eine Kommazahl.
 steht eine quadratfreie ganze Zahl: √12 ist 2·√3, und √6·√10 = 2·√15.
 
 
+## GANZE ZAHLEN UEBER EINEM NENNER
+
+Gespeichert sind ganze Zahlen vor den Wurzeln und ein gemeinsamer Nenner,
+`(6 + √2)/4` statt `3/2 + √2/4`. Ein Bruch kuerzte nach jedem Schritt
+fuer sich; so wird nach Mal und Plus einmal gekuerzt, und ganze Zahlen
+rechnet Python um ein Vielfaches schneller. Die Glieder als Brueche gibt
+[[opencivil.algebra.zahl#Zahl.glieder|Zahl.glieder]].
+
+
 ## KEHRWERT UND VORZEICHEN
 
 Beide ueber die Konjugierten. Die Zahlen unter den Wurzeln werden dafuer
@@ -55,10 +64,20 @@ sie weit genug von null, steht es schon fest.
 class Zahl
 ```
 
-`Σ c·√m` – je Glied ein Bruch `c` ungleich null vor einer
-quadratfreien Zahl `m`, nach `m` geordnet, mindestens ein `m > 1`.
-Sie entsteht aus [[opencivil.algebra.zahl#wurzel|wurzel]] und beim Rechnen; was dabei rational
-wird, ist ein Bruch.
+`(Σ n·√m)/d` – je Teil eine ganze Zahl `n` ungleich null vor einer
+quadratfreien Zahl `m`, nach `m` geordnet, mindestens ein `m > 1`;
+darunter der Nenner `d > 0`, mit allen `n` zusammen teilerfremd. So
+hat jeder Wert genau eine Form. Sie entsteht aus [[opencivil.algebra.zahl#wurzel|wurzel]] und beim
+Rechnen; was dabei rational wird, ist ein Bruch.
+
+#### Zahl.glieder
+
+```python
+@property
+def glieder(self) -> Tuple[Glied, ...]
+```
+
+Je Wurzel der Bruch davor, `((m, c), …)`, nach `m` geordnet.
 
 #### Zahl.kehrwert
 
@@ -74,7 +93,7 @@ def kehrwert(self) -> 'Koeffizient'
 def _konjugiert(self, b: int) -> 'Zahl'
 ```
 
-Dieselbe Zahl, das Vorzeichen jedes Glieds mit `b` unter der Wurzel gekehrt.
+Dieselbe Zahl, das Vorzeichen jedes Teils mit `b` unter der Wurzel gekehrt.
 
 ### koeffizient
 
@@ -120,21 +139,22 @@ sonst. Jedes Glied ist auf rund 3·10⁻¹⁶ seines Betrags genau, die Summe
 (`fsum`) noch genauer; ein Milliardstel der Summe der Betraege ist
 weit darueber.
 
-### _glieder
+### _teile
 
 ```python
-def _glieder(x) -> Optional[Tuple[Glied, ...]]
+def _teile(x) -> Optional[Tuple[Teile, int]]
 ```
 
-Die Glieder eines Koeffizienten oder einer ganzen Zahl – None fuer alles andere.
+Teile und Nenner eines Koeffizienten oder einer ganzen Zahl – None fuer alles andere.
 
-### _aus
+### _gekuerzt
 
 ```python
-def _aus(glieder: Dict[int, Fraction]) -> Koeffizient
+def _gekuerzt(teile: Dict[int, int], nenner: int) -> Koeffizient
 ```
 
-Aus Wurzel → Bruch: ein Bruch oder eine ganze Zahl, wo keine Wurzel bleibt, sonst eine [[opencivil.algebra.zahl#Zahl|Zahl]].
+`(Σ n·√m)/nenner`, `nenner > 0`, in seiner einen Form: ein Bruch oder
+eine ganze Zahl, wo keine Wurzel bleibt, sonst eine gekuerzte [[opencivil.algebra.zahl#Zahl|Zahl]].
 
 ### _bausteine
 
@@ -162,6 +182,7 @@ hat hoechstens zwei Primfaktoren und ist ein Quadrat oder quadratfrei.
 ## Konstanten
 
 - `Glied = Tuple[int, Fraction]` – Ein Glied einer [[opencivil.algebra.zahl#Zahl|Zahl]]: die quadratfreie Zahl unter der Wurzel und der Bruch davor.
+- `Teile = Tuple[Tuple[int, int], ...]` – Die Teile einer [[opencivil.algebra.zahl#Zahl|Zahl]]: je quadratfreie Zahl unter der Wurzel die ganze Zahl davor.
 - `Koeffizient = Union[int, Fraction, Zahl]` – Ein Koeffizient eines Polynoms: eine ganze Zahl, ein Bruch oder eine [[opencivil.algebra.zahl#Zahl|Zahl]] mit Wurzel.
 
 ## Braucht

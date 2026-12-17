@@ -1,5 +1,5 @@
 ---
-erzeugt: 64e555dcaeaa
+erzeugt: 626a5a01a863
 art: modul
 tags: [modul]
 ---
@@ -383,6 +383,8 @@ gewichteten Lastfaelle. Eben wie raeumlich: eine Last kann `mal`.
 
 ## Gebraucht von
 
+- [[opencivil.analytisch.modell]]
+- [[opencivil.analytisch.rechnung]]
 - [[opencivil.projekt.aufbau.balkensystem]]
 - [[opencivil.projekt.aufbau.balkensystem3d]]
 - [[opencivil.projekt.balkensystem]]

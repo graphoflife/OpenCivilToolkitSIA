@@ -102,16 +102,21 @@ def nullmatrix(n: int, m: int = None) -> Matrix:
 
 
 def steifigkeit(L: float, EA: float, EI: float) -> Matrix:
-    """Die Steifigkeitsmatrix 6 × 6 in den Achsen des Stabs."""
+    """
+    Die Steifigkeitsmatrix 6 × 6 in den Achsen des Stabs -- in Kommazahlen
+    oder genau (:mod:`opencivil.analytisch`): ganze Zahlen geben dieselben
+    Kommazahlen wie ``12.0``, und die Null hat die Art von ``EA``.
+    """
     a = EA / L
-    b12, b6, b4, b2 = 12.0 * EI / L ** 3, 6.0 * EI / L ** 2, 4.0 * EI / L, 2.0 * EI / L
+    b12, b6, b4, b2 = 12 * EI / L ** 3, 6 * EI / L ** 2, 4 * EI / L, 2 * EI / L
+    o = a * 0
     return [
-        [a, 0.0, 0.0, -a, 0.0, 0.0],
-        [0.0, b12, b6, 0.0, -b12, b6],
-        [0.0, b6, b4, 0.0, -b6, b2],
-        [-a, 0.0, 0.0, a, 0.0, 0.0],
-        [0.0, -b12, -b6, 0.0, b12, -b6],
-        [0.0, b6, b2, 0.0, -b6, b4],
+        [a, o, o, -a, o, o],
+        [o, b12, b6, o, -b12, b6],
+        [o, b6, b4, o, -b6, b2],
+        [-a, o, o, a, o, o],
+        [o, -b12, -b6, o, b12, -b6],
+        [o, b6, b2, o, -b6, b4],
     ]
 
 
@@ -205,19 +210,21 @@ def formfunktionen(x: float, L: float) -> Tuple[float, ...]:
     """
     ``(N1, N2, H1, H2, H3, H4)`` an der Stelle ``x``: laengs linear, quer
     nach Hermite -- je eine Funktion zu ``u1, u2`` und ``v1, θ1, v2, θ2``.
+    ``x`` darf ein Polynom sein (:mod:`opencivil.analytisch`): dann sind es
+    die Funktionen selbst.
     """
     t = x / L
     t2, t3 = t * t, t * t * t
-    return (1.0 - t, t,
-            1.0 - 3.0 * t2 + 2.0 * t3, L * (t - 2.0 * t2 + t3),
-            3.0 * t2 - 2.0 * t3, L * (t3 - t2))
+    return (1 - t, t,
+            1 - 3 * t2 + 2 * t3, L * (t - 2 * t2 + t3),
+            3 * t2 - 2 * t3, L * (t3 - t2))
 
 
 def ableitungen(x: float, L: float) -> Tuple[float, float, float, float]:
     """``(H1', H2', H3', H4')`` nach ``x`` -- die Drehung ``θ = v'`` je Einheitsverschiebung."""
     t = x / L
-    return ((6.0 * t * t - 6.0 * t) / L, 1.0 - 4.0 * t + 3.0 * t * t,
-            (6.0 * t - 6.0 * t * t) / L, 3.0 * t * t - 2.0 * t)
+    return ((6 * t * t - 6 * t) / L, 1 - 4 * t + 3 * t * t,
+            (6 * t - 6 * t * t) / L, 3 * t * t - 2 * t)
 
 
 # ===========================================================================

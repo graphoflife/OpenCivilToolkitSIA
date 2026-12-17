@@ -150,6 +150,22 @@ class Polynom:
     def ableitung(self) -> "Polynom":
         return Polynom([i * c for i, c in enumerate(self.k)][1:] or [0.0])
 
+    def verschoben(self, um: float) -> "Polynom":
+        """``q(x) = p(x - um)`` -- nach Horner, ``(…(k_n·(x − um) + k_{n−1})·(x − um) + …)``."""
+        k: List[float] = []
+        for c in reversed(self.k):
+            neu = [0.0] + k
+            for i, a in enumerate(k):
+                neu[i] -= um * a
+            neu[0] += c
+            k = neu
+        return Polynom(k)
+
+    @staticmethod
+    def toleranz(L: float) -> float:
+        """Was zwischen zwei Stellen eines Stabs der Laenge ``L`` nur Rundung ist."""
+        return 1e-12 * L
+
     def nullstellen(self, a: float, b: float, stellen: int = 48) -> List[float]:
         """Wo es in ``(a, b)`` das Vorzeichen wechselt -- abgetastet und halbiert."""
         if len(self.k) <= 1 or b <= a:
@@ -436,19 +452,26 @@ def verlaeufe(fall) -> Dict[str, Stabverlauf]:
 def ebener_verlauf(*, L: float, x0: float, s: Sequence[float], d: Sequence[float],
                    lasten: Sequence[st.Teillast], EA: float = 0.0, EI: float = 0.0,
                    k_quer: Tuple[float, float] = (0.0, 0.0), k_laengs: float = 0.0,
-                   laengs: bool = True, biegung: bool = True) -> List[EbenesIntervall]:
+                   laengs: bool = True, biegung: bool = True, art: Any = Polynom,
+                   dehnstarr: bool = False, biegestarr: bool = False) -> List[EbenesIntervall]:
     """
     Die Intervalle eines ebenen Teils der Laenge ``L``, in x ab dem Anfang
     seines Stabs (``x0``) -- aus den Kraeften ``s`` und Verschiebungen ``d``
     seiner Enden und seinen Lasten. ``EA`` gilt nur, wenn er sich dehnt
     (``laengs``), ``EI`` nur, wenn er sich biegt (``biegung``): sonst bleiben
-    ``u`` und ``theta`` die des Anfangs. Die Bettung quer ``k_quer`` am
-    Anfang und am Ende, dazwischen linear (:func:`~opencivil.stabwerk.stab.bettung`).
+    ``u`` und ``theta`` die des Anfangs -- ebenso, wo er ``dehnstarr`` oder
+    ``biegestarr`` ist. Die Bettung quer ``k_quer`` am Anfang und am Ende,
+    dazwischen linear (:func:`~opencivil.stabwerk.stab.bettung`).
+
+    ``art`` sind die Polynome: :class:`Polynom` in Kommazahlen, oder genaue
+    (:class:`opencivil.analytisch.verlauf.GenauesPolynom`) -- dieselben
+    Regeln, an einer Stelle. Die Null hat die Art von ``L``.
     """
+    null = L - L
     strecken = [l for l in lasten if isinstance(l, st.Strecke) and l.b > l.a]
     punkte = [l for l in lasten if isinstance(l, st.Punkt)]
-    grenzen = sorted({0.0, L} | {g for l in strecken for g in (l.a, l.b) if 0.0 < g < L}
-                     | {p.a for p in punkte if 0.0 < p.a < L})
+    grenzen = sorted({null, L} | {g for l in strecken for g in (l.a, l.b) if null < g < L}
+                     | {p.a for p in punkte if null < p.a < L})
 
     # Die Bettung mal der Biegelinie der Enden -- die Kraft, mit der gerechnet wurde.
     if any(k_quer):
@@ -456,42 +479,43 @@ def ebener_verlauf(*, L: float, x0: float, s: Sequence[float], d: Sequence[float
     if k_laengs:
         gerade = Polynom.durch(0.0, d[0], L, d[3])
 
+    nichts = art((null,))
     N0, V0, M0 = -s[0], s[1], -s[2]
     for p in punkte:
-        if p.a == 0.0:
+        if p.a == null:
             N0, V0, M0 = N0 - p.Px, V0 + p.Py, M0 - p.M
     u0, v0, th0 = d[0], d[1], d[2]
     heraus: List[EbenesIntervall] = []
     for xa, xb in zip(grenzen, grenzen[1:]):
-        if xb - xa <= 1e-12 * L:
+        if xb - xa <= art.toleranz(L):
             continue
-        px, py, m = NULL, NULL, NULL
+        px, py, m = nichts, nichts, nichts
         for l in strecken:
             if l.a <= xa and l.b >= xb:
-                px = px + Polynom.durch(l.a, l.px_a, l.b, l.px_b)
-                py = py + Polynom.durch(l.a, l.py_a, l.b, l.py_b)
-                m = m + Polynom.durch(l.a, l.m_a, l.b, l.m_b)
+                px = px + art.durch(l.a, l.px_a, l.b, l.px_b)
+                py = py + art.durch(l.a, l.py_a, l.b, l.py_b)
+                m = m + art.durch(l.a, l.m_a, l.b, l.m_b)
         if any(k_quer):
             py = py - bettung
         if k_laengs:
             px = px + (-k_laengs) * gerade
         if not laengs:
-            px = NULL
+            px = nichts
         if not biegung:
-            py, m = NULL, NULL
-        N = Polynom((N0,)) - px.stammfunktion(xa)
-        V = Polynom((V0,)) + py.stammfunktion(xa)
-        M = Polynom((M0,)) + (V - m).stammfunktion(xa)
+            py, m = nichts, nichts
+        N = art((N0,)) - px.stammfunktion(xa)
+        V = art((V0,)) + py.stammfunktion(xa)
+        M = art((M0,)) + (V - m).stammfunktion(xa)
         if not laengs:
-            N = NULL
+            N = nichts
         if not biegung:
-            V, M = NULL, NULL
-        u, theta = Polynom((u0,)), Polynom((th0,))
-        if laengs:
-            u = u + (N * (1.0 / EA)).stammfunktion(xa)
-        if biegung:
-            theta = theta + (M * (1.0 / EI)).stammfunktion(xa)
-        v = Polynom((v0,)) + theta.stammfunktion(xa)
+            V, M = nichts, nichts
+        u, theta = art((u0,)), art((th0,))
+        if laengs and not dehnstarr:
+            u = u + (N * (1 / EA)).stammfunktion(xa)
+        if biegung and not biegestarr:
+            theta = theta + (M * (1 / EI)).stammfunktion(xa)
+        v = art((v0,)) + theta.stammfunktion(xa)
         heraus.append(EbenesIntervall(xa, xb, N, V, M, u, v, theta, py))
         N0, V0, M0 = N(xb), V(xb), M(xb)
         u0, v0, th0 = u(xb), v(xb), theta(xb)
@@ -525,17 +549,5 @@ def _verschoben(i: EbenesIntervall, um: float) -> EbenesIntervall:
     """Dasselbe Intervall in x ab dem Anfang des ganzen Stabs."""
     if not um:
         return i
-    return EbenesIntervall(i.x0 + um, i.x1 + um, *(_schieben(p, um) for p in
+    return EbenesIntervall(i.x0 + um, i.x1 + um, *(p.verschoben(um) for p in
                                                    (i.N, i.V, i.M, i.u, i.v, i.theta, i.p_y)))
-
-
-def _schieben(p: Polynom, um: float) -> Polynom:
-    """``q(x) = p(x - um)`` -- nach Horner, ``(…(k_n·(x − um) + k_{n−1})·(x − um) + …)``."""
-    k: List[float] = []
-    for c in reversed(p.k):
-        neu = [0.0] + k
-        for i, a in enumerate(k):
-            neu[i] -= um * a
-        neu[0] += c
-        k = neu
-    return Polynom(k)

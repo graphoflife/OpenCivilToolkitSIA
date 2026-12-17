@@ -1,5 +1,5 @@
 ---
-erzeugt: 92538021c2c6
+erzeugt: 3ee3850f0d3c
 art: modul
 tags: [modul]
 ---
@@ -50,6 +50,7 @@ alldem die Formelsammlung und diese Seiten.
 ## Module
 
 - [[opencivil.algebra]] – genau rechnen, ohne Rundung und ohne fremde Pakete.
+- [[opencivil.analytisch]] – das Balkensystem analytisch: Formeln statt Zahlen.
 - [[opencivil.bericht]] – was aus einer Loesung zu lesen ist.
 - [[opencivil.bewehrungssuche]] – die Bewehrung suchen statt sie zu setzen.
 - [[opencivil.boeschung]] – die Stabilität einer Böschung, im Schnitt.

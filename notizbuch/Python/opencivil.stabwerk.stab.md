@@ -1,5 +1,5 @@
 ---
-erzeugt: 601a3b92acc2
+erzeugt: 5b8d29510b86
 art: modul
 tags: [modul]
 ---
@@ -77,7 +77,9 @@ def nullmatrix(n: int, m: int=None) -> Matrix
 def steifigkeit(L: float, EA: float, EI: float) -> Matrix
 ```
 
-Die Steifigkeitsmatrix 6 × 6 in den Achsen des Stabs.
+Die Steifigkeitsmatrix 6 × 6 in den Achsen des Stabs – in Kommazahlen
+oder genau ([[opencivil.analytisch]]): ganze Zahlen geben dieselben
+Kommazahlen wie `12.0`, und die Null hat die Art von `EA`.
 
 ### bettung
 
@@ -144,6 +146,8 @@ def formfunktionen(x: float, L: float) -> Tuple[float, ...]
 
 `(N1, N2, H1, H2, H3, H4)` an der Stelle `x`: laengs linear, quer
 nach Hermite – je eine Funktion zu `u1, u2` und `v1, θ1, v2, θ2`.
+`x` darf ein Polynom sein ([[opencivil.analytisch]]): dann sind es
+die Funktionen selbst.
 
 ### ableitungen
 
@@ -236,6 +240,8 @@ Die arbeitsgleichen Knotenkraefte `f` (6) in den Achsen des Stabs –
 
 ## Gebraucht von
 
+- [[opencivil.analytisch.rechnung]]
+- [[opencivil.analytisch.verlauf]]
 - [[opencivil.decke.durchlauftraeger]]
 - [[opencivil.pfahl.bettung]]
 - [[opencivil.stabwerk.art]]

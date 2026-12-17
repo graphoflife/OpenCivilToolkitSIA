@@ -7,6 +7,55 @@ Wer das Werkzeug bloss benutzen will, liest [README.md](../../README.md).
 
 ---
 
+## 2026-12-17 · Die Rechnung des Balkensystems analytisch
+
+Teil C des Plans: `opencivil/analytisch/` rechnet ein ebenes Stabwerk in
+Zeichen, noch ohne Oberfläche (die kommt mit Teil E und F). Ein einfacher
+Balken mit q gibt in der Mitte genau q/8, also qL²/8, und 5q/384 als
+Durchbiegung, 5qL⁴/(384 EI).
+
+- **Das Modell** (`modell.py`): Knoten auf Brüchen von L, je Stab ein
+  Faktor von EI und EA oder ∞, Lasten als Vielfache von q, F und M, die
+  Lagerverschiebung als Faktor·L oder in rad. Halt, Lastart, Lastfall und
+  Kombination kommen aus `stabwerk`: dieselben Regeln, keine zweiten.
+- **Ohne Einheiten** mit L = 1 und EI = 1: allgemein bleiben nur die
+  Verhältnisse α = EA·L²/EI, κ = k·L³/EI und κ_φ = k_φ·L/EI; jedes ∞ ist
+  Ω, das Ergebnis sein Grenzwert. Die Zeichen q, F und M stehen linear
+  darin. Gelöst wird je Lastfall und Zeichen mit einer rechten Seite aus
+  Zahlen: die Elimination bleibt in den Verhältnissen allein.
+- **Erst am Ende gekürzt:** die Lösung steht über der Determinante D. Die
+  Kräfte der Stabenden, Verschiebungen und Lagerkräfte werden auf den
+  Zählern über D gerechnet, die Zeichen schon dabei; gekürzt und, wo ein ∞
+  vorkommt, der Grenzwert genommen wird je Wert einmal. Das Gleichgewicht
+  gilt dann schon auf den Zählern, für jedes Ω, genau null.
+- **Die Verläufe** kommen aus derselben Regel wie im Balkensystem:
+  `stabwerk.verlauf.ebener_verlauf` nimmt jetzt jede Art von Koeffizient
+  (`art=`) und kennt dehnstarre und biegestarre Stäbe. Die Zahlen des
+  Balkensystems sind Bit für Bit dieselben (20 000 Zufallsfälle, der
+  Schnappschuss, das Archiv der Werte).
+- **Schneller genau:** der Rahmen der Gegenprobe – schräger Stiel (√10),
+  Federn, Gelenk, alle Lastarten, drei Fälle und eine Kombination, α, κ,
+  κ_φ allgemein – brauchte 26 s. Fast alles war der ggT beim Kürzen. Drei
+  Dinge brachten ihn auf gut 1 s: je Wert einmal kürzen statt nach jeder
+  Summe; eine `Zahl` hält ganze Zahlen über einem gemeinsamen Nenner statt
+  eines Bruchs je Wurzel (halb so lang); und vor dem ggT eine Probe an
+  Bildern in einer Veränderlichen (ERST DIE PROBE in `polynom.py`): sie
+  zeigt meist sicher, dass es keinen gemeinsamen Teiler gibt – nicht nur
+  wahrscheinlich –, und erst sonst rechnet die Restfolge.
+- **Geprüft** (`tests/test_analytisch.py`) an Lehrbuchfällen, genau:
+  einfacher Balken, Kragarm, ein- und beidseits eingespannt (9qL²/128 bei
+  5L/8), Zweifeldträger, Dreieckslast (√3·qL²/27 bei L/√3), Lager um c·L
+  verschoben (6c·EI/L), Gerberträger, Strebe unter 45°, Federlager,
+  Rahmen mit EA = ∞ und mit starrem Riegel. Dazu die Gegenprobe: dieselben
+  Systeme mit erfundenen Zahlen im Balkensystem gerechnet, die Formeln
+  eingesetzt gleich auf 1e-9.
+
+Offen für Teil D: jedes ∞ ist dasselbe Ω – ist ein starrer Teil in sich
+statisch unbestimmt, teilen die starren Stäbe die Kraft, als wären sie
+gleich steif. Die Herleitung soll es als Annahme nennen ([[TODO]]).
+
+---
+
 ## 2026-12-17 · Exakte Algebra für das Balkensystem analytisch
 
 Teil B des Plans: die neue App rechnet ohne Zahlen, und fremde Pakete wie

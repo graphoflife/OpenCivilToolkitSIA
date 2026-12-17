@@ -44,6 +44,17 @@ sicher aufgeht, bis einer null ist; der davor ist er, primitiv gemacht.
 Vorher faellt weg, was alle Glieder gemeinsam haben, ein Monom -- oft ist
 das schon alles.
 
+ERST DIE PROBE:
+Meist haben zwei Polynome keinen gemeinsamen Teiler, und die Restfolge
+braucht lange, das zu zeigen. Schneller geht es an Bildern
+(:func:`_teilerfremd`): je Veraenderliche x die uebrigen durch ganze
+Zahlen ersetzt, bleiben zwei Polynome in x allein. Ein gemeinsamer Teiler
+mit Grad in x teilte beide Bilder, mit demselben Grad, solange kein
+Leitkoeffizient verschwindet -- haben die Bilder keinen, hat der Teiler den
+Grad null in x. Gilt das fuer jede Veraenderliche, ist er eine Zahl:
+sicher, nicht nur wahrscheinlich. Teilen die Bilder einander doch, sagt die
+Probe nichts, und die Restfolge rechnet.
+
 IN EINER VERAENDERLICHEN:
 rechnen Produkt, Teilen und ggT dicht, auf Listen der Koeffizienten: dort
 liegt fast die ganze Zeit eines allgemeinen Gleichungssystems. Der ggT
@@ -624,16 +635,102 @@ def ggt_aller(polynome: Iterable[Polynom]) -> Polynom:
 
 
 def _ggt(a: Polynom, b: Polynom) -> Polynom:
-    """Der ggT zweier Polynome ungleich null, bis auf einen konstanten Faktor."""
+    """
+    Der ggT zweier Polynome ungleich null, bis auf einen konstanten Faktor.
+    Er enthaelt nur Veraenderliche, die beide haben: hat eines welche, die
+    dem anderen fehlen, teilt er jeden seiner Koeffizienten nach ihnen --
+    so wird aus einem ggT in vielen Veraenderlichen einer in wenigen.
+    """
     if a.ist_konstant or b.ist_konstant:
         return EINS
     if a == b:
         return a
+    va, vb = a.variablen, b.variablen
+    if va != vb:
+        teile = [*_koeffizienten(a, va - vb), *_koeffizienten(b, vb - va)]
+        return _inhalt(teile)
     ma, a = _ohne_monom(a)
     mb, b = _ohne_monom(b)
     m = _monom_ggt(ma, mb)
-    g = EINS if a.ist_konstant or b.ist_konstant else _ggt_primitiv(a, b)
+    if a.ist_konstant or b.ist_konstant or _teilerfremd(a, b):
+        g = EINS
+    else:
+        g = _ggt_primitiv(a, b)
     return g * Polynom._roh({m: 1}) if m else g
+
+
+#: Was :func:`_teilerfremd` fuer die uebrigen Veraenderlichen einsetzt, nach dem Alphabet.
+_PUNKT = (3, 5, 7, 11, 13, 17, 19, 23, 29, 31, 37, 41, 43, 47, 53, 59, 61, 67, 71, 73)
+
+
+def _teilerfremd(a: Polynom, b: Polynom) -> bool:
+    """
+    True, wo sicher ist, dass ``a`` und ``b`` keinen gemeinsamen Teiler
+    haben (ERST DIE PROBE) -- False, wo es offen bleibt.
+    """
+    gemeinsam = sorted(a.variablen & b.variablen)
+    if len(gemeinsam) < 2 or len(gemeinsam) > len(_PUNKT):
+        return False  # in einer Veraenderlichen rechnet der ggT schon dicht
+    werte = dict(zip(gemeinsam, _PUNKT))
+    for x in gemeinsam:
+        bilder = []
+        for p in (a, b):
+            bild = _bild(p, x, werte)
+            if bild is None:
+                return False
+            bilder.append(bild)
+        if len(_ggt_einer(*bilder)) > 1:
+            return False
+    return True
+
+
+def _bild(p: Polynom, x: str, werte: Mapping[str, int]) -> Optional[List[Koeffizient]]:
+    """
+    ``p`` als Polynom in ``x`` allein, jede andere Veraenderliche durch ihren
+    Wert ersetzt, eine ohne Wert durch 1 -- None, wo sein Grad in ``x`` dabei
+    sinkt.
+    """
+    sx = _VERSCHIEBUNG[x]
+    loeschen = ~(_FELD << sx)
+    felder = [werte.get(n, 1) for n in _NAMEN]
+    potenzen: Dict[Tuple[int, int], int] = {}
+    dicht: Dict[int, Koeffizient] = {}
+    for m, c in p.terme.items():
+        e = (m >> sx) & _FELD
+        rest = m & loeschen
+        i = 0
+        while rest:
+            k = rest & _FELD
+            if k:
+                v = potenzen.get((i, k))
+                if v is None:
+                    v = potenzen[(i, k)] = felder[i] ** k
+                c = c * v
+            rest >>= _BITS
+            i += 1
+        dicht[e] = dicht.get(e, 0) + c
+    grad = max((m >> sx) & _FELD for m in p.terme)
+    if not dicht.get(grad):
+        return None
+    return [dicht.get(i, 0) for i in range(grad + 1)]
+
+
+def _koeffizienten(p: Polynom, namen: Iterable[str]) -> List[Polynom]:
+    """
+    Die Koeffizienten von ``p`` nach den Veraenderlichen ``namen`` -- je
+    Potenzprodukt in ihnen eines, ein Polynom in den uebrigen. Ohne Namen
+    ``p`` selbst.
+    """
+    maske = 0
+    for n in namen:
+        maske |= _FELD << _VERSCHIEBUNG[n]
+    if not maske:
+        return [p]
+    gruppen: Dict[Monom, Dict[Monom, Koeffizient]] = {}
+    for m, c in p.terme.items():
+        schluessel = m & maske
+        gruppen.setdefault(schluessel, {})[m - schluessel] = c
+    return [Polynom._roh(terme) for terme in gruppen.values()]
 
 
 def _ohne_monom(p: Polynom) -> Tuple[Monom, Polynom]:

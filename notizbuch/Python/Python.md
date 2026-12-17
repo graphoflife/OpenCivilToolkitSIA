@@ -1,5 +1,5 @@
 ---
-erzeugt: 1c1d4340ab4c
+erzeugt: fc4d6afaa8ae
 art: verzeichnis
 tags: [verzeichnis]
 ---
@@ -12,6 +12,10 @@ Je Modul der Bibliothek `opencivil` eine Seite, aus seinen Docstrings: was es ve
     - [[opencivil.algebra.polynom]] – Polynome in mehreren Veraenderlichen, exakt.
     - [[opencivil.algebra.quotient]] – Brueche zweier Polynome, immer gekuerzt.
     - [[opencivil.algebra.zahl]] – exakte Zahlen: Brueche und Quadratwurzeln.
+- [[opencivil.analytisch]] – das Balkensystem analytisch: Formeln statt Zahlen.
+    - [[opencivil.analytisch.modell]] – das ebene Stabwerk in Zeichen: Vielfache von L, EI, EA, k, q, F und M.
+    - [[opencivil.analytisch.rechnung]] – das analytische Balkensystem gerechnet: genau und in Zeichen.
+    - [[opencivil.analytisch.verlauf]] – Polynome mit Formeln als Koeffizienten: Lasten und Verlaeufe eines Stabs.
 - [[opencivil.bericht]] – was aus einer Loesung zu lesen ist.
     - [[opencivil.bericht.formelsammlung]] – jede Formel einmal, ohne Zahlen.
     - [[opencivil.bericht.gliederung]] – der ganze Bericht als Bloecke.

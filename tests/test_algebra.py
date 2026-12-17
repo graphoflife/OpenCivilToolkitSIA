@@ -164,6 +164,42 @@ class TestPolynom(unittest.TestCase):
             geprueft += 1
         self.assertGreater(geprueft, 150)
 
+    def test_ggt_verschiedener_veraenderlicher(self):
+        """Hat eines Veraenderliche, die dem anderen fehlen, teilt der ggT jeden Koeffizienten nach ihnen."""
+        self.assertEqual(ggt((X + 1) * (Y + 2), (X + 1) * Z), X + 1)
+        self.assertEqual(ggt((X + W2) * (Y * Z + 1), (X + W2) * (X - Y)), X + W2)
+        self.assertEqual(ggt(ALPHA * X + ALPHA, ALPHA * Z), ALPHA)
+        self.assertTrue(ggt(X * Y + 1, Z + 3).ist_konstant)
+
+    def test_probe_auf_teilerfremd(self):
+        """
+        Die schnelle Probe (ERST DIE PROBE in polynom.py) sagt «teilerfremd»
+        nie, wo es einen gemeinsamen Teiler gibt -- auch mit Wurzeln --, und
+        der ggT ist mit ihr derselbe wie ohne sie.
+        """
+        from unittest import mock
+        from opencivil.algebra import polynom
+        rng = random.Random(11)
+        erkannt = teilerfremd = 0
+        for _ in range(300):
+            namen = rng.sample([X, Y, Z, ALPHA], rng.randint(2, 4))
+            g, u, v = (_zufallspolynom(rng, namen, 2) for _ in range(3))
+            if rng.random() < 0.3:
+                u = u + W3 * _zufallspolynom(rng, namen, 1)
+            if not (g and u and v):
+                continue
+            if not g.ist_konstant:
+                self.assertFalse(polynom._teilerfremd(g * u, g * v), (g, u, v))
+            schnell = ggt(u, v)
+            with mock.patch.object(polynom, "_teilerfremd", return_value=False):
+                langsam = ggt(u, v)
+            self.assertEqual(schnell, langsam)
+            if langsam.ist_konstant:
+                teilerfremd += 1
+                erkannt += polynom._teilerfremd(u, v)
+        # Die Probe lohnt sich: die meisten teilerfremden Paare erkennt sie.
+        self.assertGreater(erkannt, 0.8 * teilerfremd)
+
     def test_ggt_mit_wurzeln_und_inhalt(self):
         self.assertEqual(ggt((X - W2) * (X + 1), (X - W2) * (X - 3)), X - W2)
         self.assertEqual(ggt((X - 1) * (X + 2) * (ALPHA + 3), (X - 1) * (ALPHA + 3) ** 2 * (X * ALPHA + 1)),

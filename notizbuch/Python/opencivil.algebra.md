@@ -1,5 +1,5 @@
 ---
-erzeugt: 55fdab42c32f
+erzeugt: be4bb5563e33
 art: modul
 tags: [modul]
 ---
@@ -41,3 +41,8 @@ Nichts hier weiss von Staeben oder Lasten.
 - [[opencivil.algebra.polynom]]
 - [[opencivil.algebra.quotient]]
 - [[opencivil.algebra.zahl]]
+
+## Gebraucht von
+
+- [[opencivil.analytisch.rechnung]]
+- [[opencivil.analytisch.verlauf]]

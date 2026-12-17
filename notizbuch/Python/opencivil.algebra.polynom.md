@@ -1,5 +1,5 @@
 ---
-erzeugt: f530356c28f6
+erzeugt: b1498ebed9e0
 art: modul
 tags: [modul]
 ---
@@ -58,6 +58,19 @@ Subresultantenfolge: Pseudoreste, je durch einen Faktor geteilt, der
 sicher aufgeht, bis einer null ist; der davor ist er, primitiv gemacht.
 Vorher faellt weg, was alle Glieder gemeinsam haben, ein Monom – oft ist
 das schon alles.
+
+
+## ERST DIE PROBE
+
+Meist haben zwei Polynome keinen gemeinsamen Teiler, und die Restfolge
+braucht lange, das zu zeigen. Schneller geht es an Bildern
+([[opencivil.algebra.polynom#_teilerfremd|_teilerfremd]]): je Veraenderliche x die uebrigen durch ganze
+Zahlen ersetzt, bleiben zwei Polynome in x allein. Ein gemeinsamer Teiler
+mit Grad in x teilte beide Bilder, mit demselben Grad, solange kein
+Leitkoeffizient verschwindet – haben die Bilder keinen, hat der Teiler den
+Grad null in x. Gilt das fuer jede Veraenderliche, ist er eine Zahl:
+sicher, nicht nur wahrscheinlich. Teilen die Bilder einander doch, sagt die
+Probe nichts, und die Restfolge rechnet.
 
 
 ## IN EINER VERAENDERLICHEN
@@ -330,6 +343,38 @@ def _ggt(a: Polynom, b: Polynom) -> Polynom
 ```
 
 Der ggT zweier Polynome ungleich null, bis auf einen konstanten Faktor.
+Er enthaelt nur Veraenderliche, die beide haben: hat eines welche, die
+dem anderen fehlen, teilt er jeden seiner Koeffizienten nach ihnen –
+so wird aus einem ggT in vielen Veraenderlichen einer in wenigen.
+
+### _teilerfremd
+
+```python
+def _teilerfremd(a: Polynom, b: Polynom) -> bool
+```
+
+True, wo sicher ist, dass `a` und `b` keinen gemeinsamen Teiler
+haben (ERST DIE PROBE) – False, wo es offen bleibt.
+
+### _bild
+
+```python
+def _bild(p: Polynom, x: str, werte: Mapping[str, int]) -> Optional[List[Koeffizient]]
+```
+
+`p` als Polynom in `x` allein, jede andere Veraenderliche durch ihren
+Wert ersetzt, eine ohne Wert durch 1 – None, wo sein Grad in `x` dabei
+sinkt.
+
+### _koeffizienten
+
+```python
+def _koeffizienten(p: Polynom, namen: Iterable[str]) -> List[Polynom]
+```
+
+Die Koeffizienten von `p` nach den Veraenderlichen `namen` – je
+Potenzprodukt in ihnen eines, ein Polynom in den uebrigen. Ohne Namen
+`p` selbst.
 
 ### _ohne_monom
 
@@ -450,6 +495,7 @@ Der Rest von a durch b, beide als Liste ihrer Koeffizienten – leer, wo er null
 - `_WAECHTER = 0`
 - `NULL = Polynom._roh({})`
 - `EINS = Polynom._roh({0: 1})`
+- `_PUNKT = (3, 5, 7, 11, 13, 17, 19, 23, 29, 31, 37, 41, 43, 47, 53, 59, 61, 67,…` – Was [[opencivil.algebra.polynom#_teilerfremd|_teilerfremd]] fuer die uebrigen Veraenderlichen einsetzt, nach dem Alphabet.
 
 ## Braucht
 

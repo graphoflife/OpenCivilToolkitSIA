@@ -1,5 +1,5 @@
 ---
-erzeugt: b1ecfdbc68f3
+erzeugt: 9b31c4990134
 art: modul
 tags: [modul]
 ---
@@ -256,6 +256,7 @@ Eine Last der Ebene im Raum. Ein Moment im Gegenuhrzeigersinn dreht um
 
 ## Gebraucht von
 
+- [[opencivil.analytisch.modell]]
 - [[opencivil.projekt.aufbau.balkensystem]]
 - [[opencivil.projekt.balkensystem]]
 - [[opencivil.stabwerk.art]]

@@ -33,23 +33,20 @@ Lösung ist kein Polynom, oder es fehlt das Material.
       Siehe [[Entwicklung]], 2026-12-17.
 - [x] **Teil B – exakte Algebra**, `opencivil/algebra/`. Siehe
       [[Entwicklung]], 2026-12-17.
-- [ ] **Teil C – die Rechnung**, `opencivil/analytisch/`: ohne Einheiten
-      mit L = 1 und EI = 1; allgemein bleiben α = EA·L²/EI, κ = k·L³/EI,
-      κ_φ = k_φ·L/EI, jedes ∞ ist Ω → ∞. Steifigkeitsverfahren wie im
-      Balkensystem, Ersatzlasten exakt integriert, Gauss über `Quotient`
-      mit je Lastfall und Zeichen einer rechten Seite. `stabwerk/verlauf.py`
-      für jede Art von Koeffizient tauglich machen; die Zahlen des
-      Balkensystems bleiben Byte für Byte.
-      Zu klären, gesehen bei Teil B: ist ein starrer Teil in sich statisch
-      unbestimmt – zwei starre Stäbe nebeneinander –, teilt der Grenzwert
-      mit einem gemeinsamen Ω die Kraft, als wären beide gleich steif;
-      bestimmt ist sie nicht. Melden, oder als Annahme nennen.
+- [x] **Teil C – die Rechnung**, `opencivil/analytisch/`. Siehe
+      [[Entwicklung]], 2026-12-17.
 - [ ] **Teil D – Formeln, Extremstellen, Herleitung**: Ausgabe wieder in
       EI, EA, k, k_φ oder in der Bezugsgrösse, LaTeX und Klartext; die
       Stelle nur, wenn die Glieder aller Zeichen bloss um Zahlen
       auseinanderliegen; «Grösst-/Kleinstwert» nur bei sicherem Vorzeichen;
       Herleitung wie im Balkensystem bis zur exakten Gleichgewichtsprobe;
       im allgemeinen Fall sagt die Zeichnung, womit sie gezeichnet ist.
+      Dort als Annahme nennen, nach Vorgabe, nicht nachgeschlagen (gesehen
+      bei Teil B, gebaut in Teil C): jedes ∞ ist dasselbe Ω. Ist ein starrer
+      Teil in sich statisch unbestimmt – zwei starre Stäbe nebeneinander –,
+      teilen sie die Kraft, als wären sie gleich steif; bestimmt ist sie
+      nicht. Ob man es erkennen und melden kann (mit je einem eigenen Ω
+      gerechnet hängt das Ergebnis vom Verhältnis ab), ist offen.
 - [ ] **Teil E, F – Projekt, Anbindung, Seite, Datenfassung 3**:
       `projekt/balkensystem_analytisch.py` mit eigenen Klassennamen,
       Feldart «bruch», `MitStaeben` geteilt in Geometrie und

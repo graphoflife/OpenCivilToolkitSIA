@@ -1,5 +1,5 @@
 ---
-erzeugt: 2a4df3761fdf
+erzeugt: 9421fdf37ce9
 art: modul
 tags: [modul]
 ---
@@ -126,6 +126,23 @@ def stammfunktion(self, ab: float) -> 'Polynom'
 ```python
 def ableitung(self) -> 'Polynom'
 ```
+
+#### Polynom.verschoben
+
+```python
+def verschoben(self, um: float) -> 'Polynom'
+```
+
+`q(x) = p(x - um)` – nach Horner, `(…(k_n·(x − um) + k_{n−1})·(x − um) + …)`.
+
+#### Polynom.toleranz
+
+```python
+@staticmethod
+def toleranz(L: float) -> float
+```
+
+Was zwischen zwei Stellen eines Stabs der Laenge `L` nur Rundung ist.
 
 #### Polynom.nullstellen
 
@@ -369,15 +386,20 @@ Je Stab sein Verlauf in diesem Fall – aus den Teilstaeben, der Reihe nach.
 ### ebener_verlauf
 
 ```python
-def ebener_verlauf(*, L: float, x0: float, s: Sequence[float], d: Sequence[float], lasten: Sequence[st.Teillast], EA: float=0.0, EI: float=0.0, k_quer: Tuple[float, float]=(0.0, 0.0), k_laengs: float=0.0, laengs: bool=True, biegung: bool=True) -> List[EbenesIntervall]
+def ebener_verlauf(*, L: float, x0: float, s: Sequence[float], d: Sequence[float], lasten: Sequence[st.Teillast], EA: float=0.0, EI: float=0.0, k_quer: Tuple[float, float]=(0.0, 0.0), k_laengs: float=0.0, laengs: bool=True, biegung: bool=True, art: Any=Polynom, dehnstarr: bool=False, biegestarr: bool=False) -> List[EbenesIntervall]
 ```
 
 Die Intervalle eines ebenen Teils der Laenge `L`, in x ab dem Anfang
 seines Stabs (`x0`) – aus den Kraeften `s` und Verschiebungen `d`
 seiner Enden und seinen Lasten. `EA` gilt nur, wenn er sich dehnt
 (`laengs`), `EI` nur, wenn er sich biegt (`biegung`): sonst bleiben
-`u` und `theta` die des Anfangs. Die Bettung quer `k_quer` am
-Anfang und am Ende, dazwischen linear ([[opencivil.stabwerk.stab#bettung|bettung]]).
+`u` und `theta` die des Anfangs – ebenso, wo er `dehnstarr` oder
+`biegestarr` ist. Die Bettung quer `k_quer` am Anfang und am Ende,
+dazwischen linear ([[opencivil.stabwerk.stab#bettung|bettung]]).
+
+`art` sind die Polynome: [[opencivil.stabwerk.verlauf#Polynom|Polynom]] in Kommazahlen, oder genaue
+([[opencivil.analytisch.verlauf#GenauesPolynom|opencivil.analytisch.verlauf.GenauesPolynom]]) – dieselben
+Regeln, an einer Stelle. Die Null hat die Art von `L`.
 
 ### _zusammen
 
@@ -406,14 +428,6 @@ def _verschoben(i: EbenesIntervall, um: float) -> EbenesIntervall
 
 Dasselbe Intervall in x ab dem Anfang des ganzen Stabs.
 
-### _schieben
-
-```python
-def _schieben(p: Polynom, um: float) -> Polynom
-```
-
-`q(x) = p(x - um)` – nach Horner, `(…(k_n·(x − um) + k_{n−1})·(x − um) + …)`.
-
 
 ## Konstanten
 
@@ -430,6 +444,8 @@ def _schieben(p: Polynom, um: float) -> Polynom
 
 ## Gebraucht von
 
+- [[opencivil.analytisch.rechnung]]
+- [[opencivil.analytisch.verlauf]]
 - [[opencivil.decke.durchlauftraeger]]
 - [[opencivil.decke.feld]]
 - [[opencivil.decke.herleitung]]

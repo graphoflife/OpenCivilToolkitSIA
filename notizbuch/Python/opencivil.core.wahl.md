@@ -1,5 +1,5 @@
 ---
-erzeugt: 3870c4811c29
+erzeugt: bf428bcda49a
 art: modul
 tags: [modul]
 ---
@@ -71,6 +71,7 @@ einmal.
 
 ## Gebraucht von
 
+- [[opencivil.analytisch.modell]]
 - [[opencivil.bewehrungssuche.laengs]]
 - [[opencivil.boeschung.erdbeben]]
 - [[opencivil.boeschung.modell]]

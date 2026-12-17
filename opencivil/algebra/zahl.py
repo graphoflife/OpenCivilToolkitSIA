@@ -21,6 +21,13 @@ mit :func:`geteilt` -- ``1 / 2`` gaebe eine Kommazahl.
 UNTER DER WURZEL:
 steht eine quadratfreie ganze Zahl: √12 ist 2·√3, und √6·√10 = 2·√15.
 
+GANZE ZAHLEN UEBER EINEM NENNER:
+Gespeichert sind ganze Zahlen vor den Wurzeln und ein gemeinsamer Nenner,
+``(6 + √2)/4`` statt ``3/2 + √2/4``. Ein Bruch kuerzte nach jedem Schritt
+fuer sich; so wird nach Mal und Plus einmal gekuerzt, und ganze Zahlen
+rechnet Python um ein Vielfaches schneller. Die Glieder als Brueche gibt
+:attr:`Zahl.glieder`.
+
 KEHRWERT UND VORZEICHEN:
 Beide ueber die Konjugierten. Die Zahlen unter den Wurzeln werden dafuer
 nicht in Primzahlen zerlegt, nur in teilerfremde Bausteine
@@ -49,78 +56,104 @@ __all__ = ["Koeffizient", "Zahl", "geteilt", "koeffizient", "vorzeichen", "wurze
 #: Ein Glied einer :class:`Zahl`: die quadratfreie Zahl unter der Wurzel und der Bruch davor.
 Glied = Tuple[int, Fraction]
 
+#: Die Teile einer :class:`Zahl`: je quadratfreie Zahl unter der Wurzel die ganze Zahl davor.
+Teile = Tuple[Tuple[int, int], ...]
+
 
 class Zahl:
     """
-    ``Σ c·√m`` -- je Glied ein Bruch ``c`` ungleich null vor einer
-    quadratfreien Zahl ``m``, nach ``m`` geordnet, mindestens ein ``m > 1``.
-    Sie entsteht aus :func:`wurzel` und beim Rechnen; was dabei rational
-    wird, ist ein Bruch.
+    ``(Σ n·√m)/d`` -- je Teil eine ganze Zahl ``n`` ungleich null vor einer
+    quadratfreien Zahl ``m``, nach ``m`` geordnet, mindestens ein ``m > 1``;
+    darunter der Nenner ``d > 0``, mit allen ``n`` zusammen teilerfremd. So
+    hat jeder Wert genau eine Form. Sie entsteht aus :func:`wurzel` und beim
+    Rechnen; was dabei rational wird, ist ein Bruch.
     """
 
-    __slots__ = ("glieder",)
+    __slots__ = ("teile", "nenner")
 
-    def __init__(self, glieder: Tuple[Glied, ...]) -> None:
-        # Nur aus _aus: geordnet, ohne Null, mit einer Wurzel.
-        self.glieder = glieder
+    def __init__(self, teile: Teile, nenner: int) -> None:
+        # Nur aus _gekuerzt: geordnet, ohne Null, mit einer Wurzel, gekuerzt.
+        self.teile = teile
+        self.nenner = nenner
+
+    @property
+    def glieder(self) -> Tuple[Glied, ...]:
+        """Je Wurzel der Bruch davor, ``((m, c), …)``, nach ``m`` geordnet."""
+        return tuple((m, Fraction(n, self.nenner)) for m, n in self.teile)
 
     # -- Rechnen ----------------------------------------------------------
 
     def __add__(self, anderes):
-        glieder = _glieder(anderes)
-        if glieder is None:
-            return NotImplemented
-        summe: Dict[int, Fraction] = dict(self.glieder)
-        for m, c in glieder:
-            summe[m] = summe.get(m, 0) + c
-        return _aus(summe)
+        return self._summe(anderes, 1)
 
     __radd__ = __add__
 
+    def __sub__(self, anderes):
+        return self._summe(anderes, -1)
+
+    def __rsub__(self, anderes):
+        return (-self)._summe(anderes, 1)
+
+    def _summe(self, anderes, vz: int):
+        o = _teile(anderes)
+        if o is None:
+            return NotImplemented
+        teile, d2 = o
+        d1 = self.nenner
+        if d1 == d2:
+            summe = dict(self.teile)
+            for m, n in teile:
+                summe[m] = summe.get(m, 0) + vz * n
+            return _gekuerzt(summe, d1)
+        summe = {m: n * d2 for m, n in self.teile}
+        for m, n in teile:
+            summe[m] = summe.get(m, 0) + vz * n * d1
+        return _gekuerzt(summe, d1 * d2)
+
     def __neg__(self) -> "Zahl":
-        return Zahl(tuple((m, -c) for m, c in self.glieder))
+        return Zahl(tuple((m, -n) for m, n in self.teile), self.nenner)
 
     def __pos__(self) -> "Zahl":
         return self
 
-    def __sub__(self, anderes):
-        glieder = _glieder(anderes)
-        if glieder is None:
-            return NotImplemented
-        summe: Dict[int, Fraction] = dict(self.glieder)
-        for m, c in glieder:
-            summe[m] = summe.get(m, 0) - c
-        return _aus(summe)
-
-    def __rsub__(self, anderes):
-        return (-self).__add__(anderes)
-
     def __mul__(self, anderes):
-        glieder = _glieder(anderes)
-        if glieder is None:
+        o = _teile(anderes)
+        if o is None:
             return NotImplemented
-        produkt: Dict[int, Fraction] = {}
-        for m1, c1 in self.glieder:
-            for m2, c2 in glieder:
-                t = math.gcd(m1, m2)
-                m = (m1 // t) * (m2 // t)
-                produkt[m] = produkt.get(m, 0) + c1 * c2 * t
-        return _aus(produkt)
+        teile, d2 = o
+        if not teile:
+            return 0
+        produkt: Dict[int, int] = {}
+        for m1, n1 in self.teile:
+            for m2, n2 in teile:
+                if m1 == 1 or m2 == 1:
+                    m, n = m1 * m2, n1 * n2
+                elif m1 == m2:
+                    m, n = 1, n1 * n2 * m1
+                else:
+                    t = math.gcd(m1, m2)
+                    m, n = (m1 // t) * (m2 // t), n1 * n2 * t
+                produkt[m] = produkt.get(m, 0) + n
+        return _gekuerzt(produkt, self.nenner * d2)
 
     __rmul__ = __mul__
 
     def __truediv__(self, anderes):
         if isinstance(anderes, Zahl):
             return self * anderes.kehrwert()
-        glieder = _glieder(anderes)
-        if glieder is None:
+        o = _teile(anderes)
+        if o is None:
             return NotImplemented
-        if not glieder:
+        teile, q = o
+        if not teile:
             raise ZeroDivisionError(T("Durch null geteilt."))
-        return self * (1 / glieder[0][1])
+        p = teile[0][1]  # durch p/q heisst mal q/p, der Nenner positiv
+        if p < 0:
+            p, q = -p, -q
+        return _gekuerzt({m: n * q for m, n in self.teile}, self.nenner * p)
 
     def __rtruediv__(self, anderes):
-        if _glieder(anderes) is None:
+        if _teile(anderes) is None:
             return NotImplemented
         return self.kehrwert() * anderes
 
@@ -143,7 +176,7 @@ class Zahl:
         """``1/x`` -- das Produkt der Konjugierten durch den Bruch, der mit ihnen bleibt."""
         zaehler: Koeffizient = 1
         nenner: Koeffizient = self
-        for b in _bausteine(m for m, _ in self.glieder):
+        for b in _bausteine(m for m, _ in self.teile):
             if not isinstance(nenner, Zahl):
                 break
             konjugiert = nenner._konjugiert(b)
@@ -151,20 +184,20 @@ class Zahl:
         return geteilt(zaehler, nenner)
 
     def _konjugiert(self, b: int) -> "Zahl":
-        """Dieselbe Zahl, das Vorzeichen jedes Glieds mit ``b`` unter der Wurzel gekehrt."""
-        return Zahl(tuple((m, -c if m % b == 0 else c) for m, c in self.glieder))
+        """Dieselbe Zahl, das Vorzeichen jedes Teils mit ``b`` unter der Wurzel gekehrt."""
+        return Zahl(tuple((m, -n if m % b == 0 else n) for m, n in self.teile), self.nenner)
 
     # -- Vergleichen ------------------------------------------------------
 
     def __eq__(self, anderes):
         if isinstance(anderes, Zahl):
-            return self.glieder == anderes.glieder
+            return self.teile == anderes.teile and self.nenner == anderes.nenner
         if isinstance(anderes, (int, Fraction, float)):
             return False  # eine Zahl ist nie rational
         return NotImplemented
 
     def __hash__(self) -> int:
-        return hash(self.glieder)
+        return hash((self.teile, self.nenner))
 
     def __bool__(self) -> bool:
         return True
@@ -193,7 +226,8 @@ class Zahl:
         return -self if vorzeichen(self) < 0 else self
 
     def __float__(self) -> float:
-        return math.fsum(float(c) * math.sqrt(m) for m, c in self.glieder)
+        # n/d teilt ganze Zahlen beliebiger Groesse auf die naechste Kommazahl.
+        return math.fsum(n / self.nenner * math.sqrt(m) for m, n in self.teile)
 
     def __str__(self) -> str:
         teile = []
@@ -249,7 +283,7 @@ def wurzel(x) -> Koeffizient:
     if not x:
         return 0
     s, m = _quadratfrei(x.numerator * x.denominator)
-    return _aus({m: Fraction(s, x.denominator)})
+    return _gekuerzt({m: s}, x.denominator)
 
 
 def vorzeichen(x: Koeffizient) -> int:
@@ -259,9 +293,10 @@ def vorzeichen(x: Koeffizient) -> int:
     genaehert = _vorzeichen_genaehert(x)
     if genaehert:
         return genaehert
-    b = _bausteine(m for m, _ in x.glieder)[0]
-    ohne = _aus({m: c for m, c in x.glieder if m % b})
-    mit = _aus({m // b: c for m, c in x.glieder if m % b == 0})
+    # Der Nenner ist positiv: das Vorzeichen ist das der Teile.
+    b = _bausteine(m for m, _ in x.teile)[0]
+    ohne = _gekuerzt({m: n for m, n in x.teile if m % b}, 1)
+    mit = _gekuerzt({m // b: n for m, n in x.teile if m % b == 0}, 1)
     s_ohne, s_mit = vorzeichen(ohne), vorzeichen(mit)
     if s_mit == 0 or s_ohne == s_mit:
         return s_ohne
@@ -278,7 +313,7 @@ def _vorzeichen_genaehert(x: Zahl) -> int:
     weit darueber.
     """
     try:
-        glieder = [float(c) * math.sqrt(m) for m, c in x.glieder]
+        glieder = [n / x.nenner * math.sqrt(m) for m, n in x.teile]
     except OverflowError:
         return 0
     groesse = math.fsum(abs(g) for g in glieder)
@@ -288,25 +323,31 @@ def _vorzeichen_genaehert(x: Zahl) -> int:
     return 1 if summe > 0 else -1
 
 
-def _glieder(x) -> Optional[Tuple[Glied, ...]]:
-    """Die Glieder eines Koeffizienten oder einer ganzen Zahl -- None fuer alles andere."""
+def _teile(x) -> Optional[Tuple[Teile, int]]:
+    """Teile und Nenner eines Koeffizienten oder einer ganzen Zahl -- None fuer alles andere."""
     if isinstance(x, Zahl):
-        return x.glieder
-    if isinstance(x, Fraction):
-        return ((1, x),) if x else ()
+        return x.teile, x.nenner
     if isinstance(x, int):
-        return ((1, Fraction(x)),) if x else ()
+        return (((1, x),) if x else ()), 1
+    if isinstance(x, Fraction):
+        return (((1, x.numerator),) if x else ()), x.denominator
     return None
 
 
-def _aus(glieder: Dict[int, Fraction]) -> Koeffizient:
-    """Aus Wurzel → Bruch: ein Bruch oder eine ganze Zahl, wo keine Wurzel bleibt, sonst eine :class:`Zahl`."""
-    rein = tuple(sorted((m, Fraction(c)) for m, c in glieder.items() if c))
+def _gekuerzt(teile: Dict[int, int], nenner: int) -> Koeffizient:
+    """
+    ``(Σ n·√m)/nenner``, ``nenner > 0``, in seiner einen Form: ein Bruch oder
+    eine ganze Zahl, wo keine Wurzel bleibt, sonst eine gekuerzte :class:`Zahl`.
+    """
+    rein = sorted((m, n) for m, n in teile.items() if n)
     if not rein:
         return 0
     if rein[-1][0] == 1:
-        return koeffizient(rein[0][1])
-    return Zahl(rein)
+        return geteilt(rein[0][1], nenner)
+    g = math.gcd(nenner, *(n for _, n in rein))
+    if g > 1:
+        return Zahl(tuple((m, n // g) for m, n in rein), nenner // g)
+    return Zahl(tuple(rein), nenner)
 
 
 def _bausteine(zahlen: Iterable[int]) -> List[int]:
