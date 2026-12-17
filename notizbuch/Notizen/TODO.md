@@ -27,8 +27,9 @@ Entschieden (Benutzer, 2026-12-17):
 - Aufräumen: die Normstellen nur angleichen, wo der Wortschatz ein Wort
   nicht kennt; die sechs Meldungen der Bauweise des PDF mit 8.6 übersetzen.
 
-- [ ] 8.1 Messen: die Probe zeigt die Herleitung ohne Wiederholungen, die
-      Sperrklinke zählt `titel=` in f-Strings
+- [x] 8.1 Messen (2026-12-17): die Probe zeigt die Herleitung ohne Wiederholungen
+      (`--zeigen herleitung`, `--nur`); `titel=` in f-Strings zählte die
+      Sperrklinke schon
 - [ ] 8.2 Wörter in Formeln: `als_text` gibt einen Satz, `formeltext`,
       `urteil`, `Mathe` mit Satz, die von Hand gesetzten `\text{…}`
 - [ ] 8.3 Normstellen: `normstelle(text, sprache)` mit Wortschatz, ein Test

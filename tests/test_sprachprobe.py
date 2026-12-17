@@ -36,6 +36,11 @@ class TestLeser(unittest.TestCase):
                           "herleitung": ["Biegung"]})
         self.assertEqual(probe.deutsch_in({"a": "Noch nicht übersetzt"}, herleitung=True),
                          {"oberflaeche": [], "herleitung": ["Noch nicht übersetzt"]})
+        # Mit dem Schlüssel, unter dem die Zeile steht -- für die Arbeitsliste.
+        self.assertEqual(list(probe.deutsche_zeilen(antwort)),
+                         [("oberflaeche", "Titel der Liste", "Decke über EG"),
+                          ("oberflaeche", "zeilen", "Noch nicht übersetzt"),
+                          ("herleitung", "titel", "Biegung")])
 
     def test_gespeichertes_zaehlt_nicht(self):
         """Den Namen gab der Benutzer: er steht in jeder Sprache, wie er ihn schrieb."""

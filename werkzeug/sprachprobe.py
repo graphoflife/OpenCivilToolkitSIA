@@ -26,7 +26,10 @@ Dazu, in Englisch, Französisch und Italienisch, die **Rückfälle**: eine
 Übersetzung, die mit den Werten eines Satzes nicht aufgeht, fällt still auf
 das Deutsche zurück (``T._in``) -- die Probe findet jede.
 ``python3 werkzeug/sprachprobe.py`` zeigt je Anfrage die Zahl, mit
-``--zeigen`` die Zeilen selbst.
+``--zeigen`` die Zeilen der Oberfläche selbst; ``--zeigen herleitung``
+gibt die Arbeitsliste der Herleitung: jede Zeile einmal, Zahlen als «#»,
+mit ihrem Schlüssel und wie oft sie vorkommt. ``--nur rechnen`` fragt nur
+die Anfragen, deren Name so beginnt.
 """
 
 from __future__ import annotations
@@ -36,7 +39,8 @@ import json
 import re
 import sys
 from contextlib import contextmanager
-from dataclasses import dataclass
+from collections import Counter
+from dataclasses import dataclass, field
 from pathlib import Path
 from typing import Any, Callable, Dict, Iterator, List, Optional, Tuple
 
@@ -132,31 +136,38 @@ def _ohne_gespeichertes(zeile: str, texte: Tuple[str, ...]) -> str:
     return zeile
 
 
-def deutsch_in(daten: Any, herleitung: bool = False,
-               texte: Tuple[str, ...] = ()) -> Dict[str, List[str]]:
+def deutsche_zeilen(daten: Any, herleitung: bool = False,
+                    texte: Tuple[str, ...] = ()) -> Iterator[Tuple[str, str, str]]:
     """
-    Die deutschen Zeilen in einer Antwort, ausserhalb von ‹…›, je Teil
-    (:data:`TEILE`) -- über jeden Text darin, nie über die Schlüssel. Mit
-    ``herleitung`` zählt alles zur Herleitung. Was in ``texte`` steht
-    (:func:`gespeichert`), zählt nicht.
+    Je deutsche Zeile in einer Antwort, ausserhalb von ‹…›, ihr Teil
+    (:data:`TEILE`), der Schlüssel, unter dem sie steht, und sie selbst --
+    über jeden Text darin, nie über die Schlüssel. Mit ``herleitung`` zählt
+    alles zur Herleitung. Was in ``texte`` steht (:func:`gespeichert`),
+    zählt nicht.
     """
-    gefunden: Dict[str, List[str]] = {teil: [] for teil in TEILE}
-
-    def gehen(wert: Any, teil: str) -> None:
+    def gehen(wert: Any, teil: str, wo: str) -> Iterator[Tuple[str, str, str]]:
         if isinstance(wert, dict):
             for schluessel, innen in wert.items():
                 if schluessel not in NIE:
-                    gehen(innen, TEILE[1] if schluessel in HERLEITUNG else teil)
+                    yield from gehen(innen, TEILE[1] if schluessel in HERLEITUNG else teil,
+                                     str(schluessel))
         elif isinstance(wert, (list, tuple)):
             for innen in wert:
-                gehen(innen, teil)
+                yield from gehen(innen, teil, wo)
         elif isinstance(wert, str):
-            rest = _ohne_marken(wert)
-            gefunden[teil] += [z.strip() for z in rest.splitlines()
-                               if sprachquellen.deutsch(
-                                   _NORMSTELLE.sub(" ", _ohne_gespeichertes(z, texte)))]
+            for z in _ohne_marken(wert).splitlines():
+                if sprachquellen.deutsch(_NORMSTELLE.sub(" ", _ohne_gespeichertes(z, texte))):
+                    yield teil, wo, z.strip()
 
-    gehen(daten, TEILE[1] if herleitung else TEILE[0])
+    yield from gehen(daten, TEILE[1] if herleitung else TEILE[0], "")
+
+
+def deutsch_in(daten: Any, herleitung: bool = False,
+               texte: Tuple[str, ...] = ()) -> Dict[str, List[str]]:
+    """Die deutschen Zeilen einer Antwort je Teil (:func:`deutsche_zeilen`)."""
+    gefunden: Dict[str, List[str]] = {teil: [] for teil in TEILE}
+    for teil, _, zeile in deutsche_zeilen(daten, herleitung, texte):
+        gefunden[teil].append(zeile)
     return gefunden
 
 
@@ -335,6 +346,9 @@ class Probe:
     rueckfaelle: List[Tuple[str, str]]
     """Je Rückfall auf das Deutsche die Sprache und die übersetzte Vorlage, einmal."""
 
+    schluessel: Counter = field(default_factory=Counter)
+    """Je Schlüssel und Zeile der Herleitung, Zahlen als «#», wie oft sie vorkommt."""
+
     def zahlen(self) -> Dict[str, Dict[str, int]]:
         """Je Anfrage und Teil die Zahl der Zeilen."""
         return {name: {teil: len(z) for teil, z in je.items()} for name, je in self.deutsch.items()}
@@ -354,36 +368,58 @@ def eigennamen() -> tuple:
     return ("Stahl II", *QUELLEN.values())
 
 
-def probe() -> Probe:
-    """Fragt jede Anfrage in der Prüfsprache und, wo es sich lohnt, in jeder Übersetzung."""
+#: Eine Zahl in einer Zeile -- für die Arbeitsliste zählt «Lage 3» wie «Lage 4».
+_ZAHL = re.compile(r"\d+(?:\.\d+)?")
+
+
+def probe(nur: str = "") -> Probe:
+    """
+    Fragt jede Anfrage in der Prüfsprache und, wo es sich lohnt, in jeder
+    Übersetzung -- mit ``nur`` die Anfragen, deren Name so beginnt.
+    """
     from opencivil.projekt import Projekt
     from opencivil.projekt.projekt import SANDBOX
     # Die Sandbox heisst in jedem Projekt so, als gespeicherter Name.
     texte = tuple(sorted({*gespeichert(Projekt.neu(), Projekt.beispiel(), Projekt.jeder_nachweis()),
                           SANDBOX, *eigennamen()}, key=lambda t: (-len(t), t)))
     deutsch = {}
+    schluessel: Counter = Counter()
     with rueckfaelle_gezaehlt() as gefunden:
         for name, rufen in anfragen():
-            deutsch[name] = deutsch_in(rufen(PRUEFSPRACHE), herleitung=name.startswith(
-                ("bericht ", "claude herleitung")), texte=texte)
+            if not name.startswith(nur):
+                continue
+            deutsch[name] = {teil: [] for teil in TEILE}
+            for teil, wo, zeile in deutsche_zeilen(
+                    rufen(PRUEFSPRACHE), texte=texte,
+                    herleitung=name.startswith(("bericht ", "claude herleitung"))):
+                deutsch[name][teil].append(zeile)
+                if teil == TEILE[1]:
+                    schluessel[wo, _ZAHL.sub("#", zeile)] += 1
             if name not in NUR_GEPRUEFT:
                 for sprache in UEBERSETZT:
                     rufen(sprache)
-    return Probe(deutsch, sorted(set(gefunden)))
+    return Probe(deutsch, sorted(set(gefunden)), schluessel)
 
 
 def main(argumente: Optional[List[str]] = None) -> int:
     teile = argparse.ArgumentParser(description=__doc__.split("\n\n")[0])
-    teile.add_argument("--zeigen", action="store_true",
-                       help="die deutschen Zeilen der Oberfläche selbst")
+    teile.add_argument("--zeigen", nargs="?", const="oberflaeche", choices=TEILE,
+                       help="die deutschen Zeilen selbst: die der Oberfläche je Anfrage, "
+                            "mit «herleitung» die der Herleitung ohne Wiederholungen, "
+                            "mit Schlüssel und wie oft")
+    teile.add_argument("--nur", default="", metavar="ANFRAGE",
+                       help="nur die Anfragen, deren Name so beginnt, etwa «rechnen»")
     a = teile.parse_args(argumente)
-    gefunden = probe()
+    gefunden = probe(a.nur)
     print(f"{'Oberfläche':>10}  {'Herleitung':>10}")
     for name, je in gefunden.deutsch.items():
         print(f"{len(je[TEILE[0]]):10d}  {len(je[TEILE[1]]):10d}  {name}")
-        if a.zeigen:
+        if a.zeigen == TEILE[0]:
             for zeile in je[TEILE[0]]:
                 print(f"        {zeile[:110]}")
+    if a.zeigen == TEILE[1]:
+        for (wo, zeile), wie_oft in gefunden.schluessel.most_common():
+            print(f"{wie_oft:6d}  {wo:10.10}  {zeile[:110]}")
     print(f"{gefunden.summe(TEILE[0]):10d}  {gefunden.summe(TEILE[1]):10d}  zusammen")
     for sprache, vorlage in gefunden.rueckfaelle:
         print(f"Rückfall in {sprache}: {vorlage}")
