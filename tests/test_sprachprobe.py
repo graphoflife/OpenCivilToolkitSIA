@@ -67,6 +67,22 @@ class TestLeser(unittest.TestCase):
         self.assertEqual(probe.deutsch_in({"a": "‹Teil ›1‹ des Kerns «›Haus am See‹»›"},
                                           texte=texte)["oberflaeche"], [])
 
+    def test_gespeichertes_auch_maskiert(self):
+        """
+        Im Bericht steht ein Name maskiert, «Ohne L_e» als «Ohne L\\_e»: auch so
+        kommt er vom Benutzer. Ein Kommentar im LaTeX ist Quelltext und zählt
+        nicht, ein Satz daneben schon.
+        """
+        from opencivil.projekt import Projekt
+        projekt = Projekt.beispiel()
+        projekt.name = "Ohne L_e"
+        texte = probe.gespeichert(projekt)
+        antwort = {"markdown": "#### Ohne L\\_e", "tex": "% Spalten umbrechen\nOhne L\\_e",
+                   "latex": r"\alpha_{eff,\text{Ohne L\_e}} = 1"}
+        self.assertEqual(probe.deutsch_in(antwort, herleitung=True, texte=texte)["herleitung"], [])
+        self.assertEqual(probe.deutsch_in({"tex": "Noch nicht übersetzt"},
+                                          herleitung=True)["herleitung"], ["Noch nicht übersetzt"])
+
     def test_eine_normstelle_kommt_uebersetzt(self):
         """
         Seit 2026-12-17 übersetzt der Kern die Wörter einer Normstelle

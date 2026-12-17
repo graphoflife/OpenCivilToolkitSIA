@@ -26,7 +26,7 @@ from dataclasses import dataclass
 from typing import Any, Callable, Dict, List, Optional
 
 from opencivil.core.rechenwerk import Loesung
-from opencivil.core.sprache import T, satzanfang
+from opencivil.core.sprache import T, satzanfang, verbunden
 from opencivil.projekt import Aufbau, Bauteil
 from opencivil.projekt.aufbau import (
     ANALYSE, BALKENSYSTEM, BALKENSYSTEM3D, BAUTEILE, BOESCHUNG, DECKE, DURCHSTANZEN, ERDBEBEN,
@@ -149,7 +149,7 @@ def _analyse(aufbau: Aufbau, kennung: str, loesung: Loesung) -> Dict[str, Any]:
         "system": teil.eintrag.aus_system.system, "name": aus.system,
         "kandidaten": [{"kennung": k, "querschnitt": q} for k, q in aus.kandidaten],
         "staebe": aus.staebe, "hinweise": aus.hinweise,
-        "stellen": [{"name": l.name, "gruende": ", ".join(s.gruende),
+        "stellen": [{"name": l.name, "gruende": verbunden(list(s.gruende), ", "),
                      **{f: getattr(l, f) for f in felder}}
                     for (_, s), l in zip(aus.stellen, aus.lastfaelle)],
     }}

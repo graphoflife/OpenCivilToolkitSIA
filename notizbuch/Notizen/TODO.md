@@ -60,7 +60,8 @@ Entschieden (Benutzer, 2026-12-17):
       Herleitung 24 262 → 23 717 Zeilen
       - [ ] Fürs Gegenlesen: «Herkunft» ist «Origin», «Origine»;
             «vom Benutzer überschrieben» «overridden by the user»
-- [ ] 8.5 Titel und Texte der Herleitung, je App
+- [x] 8.5 Titel und Texte der Herleitung, je App – Herleitung in der Sprachprobe
+      27 472 → 0 Zeilen (2026-12-17); offen nur, was unten fürs Gegenlesen steht
   - [x] nachweis: 762 Vorlagen, von vier Helfern übersetzt, je Stapel eine
         Stichprobe aufgelöst gelesen
       - [ ] Fürs Gegenlesen, von den Helfern gemeldet:
@@ -150,12 +151,13 @@ Entschieden (Benutzer, 2026-12-17):
           fissure / provoca una fessura)
         - Ecke fr «sommet», it «vertice»; Band fr «bande renforcée», it
           «fascia»; fr Träger und Balken beide «poutre»
-  - [ ] Noch deutsch nach 8.5, von den Helfern gefunden:
-        `querschnitt/schubwaende.py` (Meldungen des WandFehler: ein
-        Parameter `T` verdeckt die Vorlage), `qa_holz_stabilitaet.py:271`
-        (f-String um die Holzart), `projekt/aufbau/aus_system.py` (`_WAHL`
-        in der Herleitung der Stellen), Namen der Fälle aus
-        `stabwerk/stellen.py` (gespeichert)
+  - [x] Nachlese: was übersetzte Stücke wieder zu Text klebte (Titel der
+        Werkstoffgesetze, Namen der Bleche, Schubwände, `_WAHL`, Formelzeile)
+  - [ ] Noch deutsch ausserhalb der Herleitung, von den Helfern gefunden:
+        f-Strings in Meldungen von `projekt/aufbau/querschnittsanalyse.py`
+        (403–436, 501), `aufbau/kern.py` (618, 636, 637), `aufbau/faelle.py:45`,
+        `staebe.py` (307, 314), `grundbruch.py:188`; `nachweis/querkraft.py:139`
+        setzt `Zugseite.value` ein (braucht ein Wort je Seite in `zugseite.py`)
       - [ ] `werkzeug/sprache_umschreiben.py` setzt T(…) auch um
         Typverweise, assert-Meldungen und Schlüssel, verdoppelt Klammern in
         Texten, die später `.format` füllt, und übersieht eine lokale

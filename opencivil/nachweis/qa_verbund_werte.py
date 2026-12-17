@@ -235,7 +235,7 @@ def festigkeiten(p: Protokoll, werte: Verbundwerte) -> None:
     ohne = [g.name for g, b in zip(verbund.gruppen, werte.bemessung) if not b]
     if ohne:
         p.text(T("Mit charakteristischen Werten, ohne γ: {namen} – so wählt es die "
-                 "Tragsicherheit.", namen=", ".join(ohne)))
+                 "Tragsicherheit.", namen=verbunden(ohne, ", ")))
 
 
 def klassen(p: Protokoll, zustaende: Sequence[Blechzustand], freie: Sequence[Teil],

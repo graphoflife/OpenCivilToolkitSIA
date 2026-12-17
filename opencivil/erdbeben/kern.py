@@ -175,7 +175,7 @@ class Kern(Prozedur):
                   Mathe(r"y_S\ [\mathrm{m}]"),
                   Mathe(r"z_S\ [\mathrm{m}]"), Mathe(r"I_y\ [\mathrm{m}^4]"),
                   Mathe(r"I_z\ [\mathrm{m}^4]"), Mathe(r"I_{yz}\ [\mathrm{m}^4]")],
-            zeilen=[[str(t.nummer), ", ".join(t.polygone), Mathe(fest(t.werte.A * 1e-6, 3)),
+            zeilen=[[str(t.nummer), verbunden(t.polygone, ", "), Mathe(fest(t.werte.A * 1e-6, 3)),
                      Mathe(fest(t.werte.y_S * 1e-3, 3)), Mathe(fest(t.werte.z_S * 1e-3, 3)),
                      *(Mathe(fest(getattr(t.werte, kurz) * MM4, 4)) for kurz, _, _ in MOMENTE)]
                     for t in teile_],

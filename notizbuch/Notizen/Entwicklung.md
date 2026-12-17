@@ -7,6 +7,38 @@ Wer das Werkzeug bloss benutzen will, liest [README.md](../../README.md).
 
 ---
 
+## 2026-12-17 · Sprachen 8.2–8.7: Herleitung und Bericht in vier Sprachen
+
+Was jede Rechnung über sich schreibt – Titel, Texte, Tabellen, Wörter in
+Formeln und Normstellen – kommt jetzt in der Sprache der Seite. In der
+Prüfsprache sank die Herleitung von 27 472 deutschen Zeilen auf null; was
+die Probe noch findet, sind Namen des Benutzers. Deutsch blieb bei jedem
+Schritt Zeichen für Zeichen gleich (Schnappschuss), die Datenfassung 1.
+
+- **Wörter in Formeln** (8.2): `als_text(T(…))` übersetzt erst und
+  maskiert dann für LaTeX; `formeltext` verbindet Stücke, ohne den Satz zu
+  verlieren. Ein Wort im Index eines Formelzeichens (`M_{Riss}`) ist Teil
+  des Namens und bleibt in jeder Sprache (Benutzer, 2026-12-17); die Probe
+  und die Sperrklinke zählen es nicht.
+- **Normstellen** (8.3): `normstelle(…)` übersetzt nur die Wörter aus einem
+  festen Wortschatz (`NORMSTELLE` je Sprache) – «Tabelle 8» wird «tableau
+  8» –, Nummern, Normen und die Titel in `BLEIBT` stehen, wie sie sind. Am
+  Ausgang wickelt `referenz` jede Normstelle ein; eine Konstante, die auch
+  als Wert in einen Satz geht (die Kapitel des Buchs in `pfahl/buch.py`),
+  ist selbst eine `Normstelle`.
+- **Die Titel und Texte aller Apps** (8.5) machte `sprache_umschreiben.py
+  --alle` zu Vorlagen; Bedingtes wurde von Hand zu ganzen Sätzen. Gut 2 500
+  neue Vorlagen, von Helfern in Stapeln übersetzt; nur was die Prüfungen
+  bestand, kam hinein. Die meiste Nacharbeit machten Stellen, die
+  übersetzte Stücke wieder zu gewöhnlichem Text klebten: `", ".join` von
+  Namen, ein f-String um einen Titel, `" = ".join` in der Formelzeile.
+- **Schnappschüsse je Sprache** (8.7): `beispiel.{en,fr,it}.md` zeigen jede
+  geänderte Übersetzung und sind die Unterlage fürs Gegenlesen.
+- Die Probe nimmt einen gespeicherten Namen auch maskiert aus («Ohne
+  L\_e» im Bericht) und zählt Kommentare im LaTeX nicht.
+
+---
+
 ## 2026-12-17 · Sprachen: die offenen Funde der Durchsicht
 
 Die Seite klebte an zehn Stellen «Name: Wert» selbst zusammen; im

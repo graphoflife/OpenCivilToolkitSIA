@@ -5,11 +5,11 @@
    "oberflaeche": 0
   },
   "bericht jeder nachweis": {
-   "herleitung": 30,
+   "herleitung": 0,
    "oberflaeche": 0
   },
   "bericht startbeispiel": {
-   "herleitung": 10,
+   "herleitung": 0,
    "oberflaeche": 0
   },
   "claude arten": {
@@ -545,11 +545,11 @@
    "oberflaeche": 0
   },
   "rechnen jeder nachweis": {
-   "herleitung": 15,
+   "herleitung": 0,
    "oberflaeche": 0
   },
   "rechnen startbeispiel": {
-   "herleitung": 12,
+   "herleitung": 0,
    "oberflaeche": 0
   }
  },

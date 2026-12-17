@@ -228,7 +228,7 @@ REFERENZ_SPANNSTAHL = "SIA 262:2025, 4.4.2.3.10"
 
 
 def _namen(analyse: Querschnittsanalyse) -> str:
-    return ", ".join(g.name for g in analyse.spannglieder)
+    return verbunden([g.name for g in analyse.spannglieder], ", ")
 
 
 def glieder_im_gleichgewicht(p: Protokoll, analyse: Querschnittsanalyse) -> None:

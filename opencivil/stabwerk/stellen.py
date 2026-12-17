@@ -240,7 +240,7 @@ class Stellenherleitung(Prozedur):
         p.tabelle(
             kopf=[T("Lastfall"), T("massgebend für"),
                   *(Mathe(rf"{k}\ [\mathrm{{{einheit}}}]") for _, k, einheit in SPALTEN)],
-            zeilen=[[name, ", ".join(s.gruende),
+            zeilen=[[name, verbunden(list(s.gruende), ", "),
                      *(Mathe(fest(s.werte[g] / 1e3, 2)) for g, _, _ in SPALTEN)]
                     for name, s in self.stellen],
             titel=T("Die massgebenden Stellen"), ausrichtung="lL" + "r" * len(SPALTEN))

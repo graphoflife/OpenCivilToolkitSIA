@@ -121,6 +121,11 @@ def gespeichert(*projekte: Any) -> Tuple[str, ...]:
 
     for projekt in projekte:
         sammeln(projekt.als_dict())
+    # Im Bericht steht ein Name maskiert: «Ohne L_e» als «Ohne L\_e» im
+    # Markdown, im LaTeX ebenso, in einer Formel als \text{…}.
+    from opencivil.bericht.markdown import text_markdown
+    from opencivil.core.latex import text_latex
+    texte |= {f(t) for t in texte for f in (text_markdown, text_latex)}
     return tuple(sorted(texte, key=lambda t: (-len(t), t)))
 
 
@@ -152,6 +157,10 @@ def deutsche_zeilen(daten: Any, herleitung: bool = False,
                 yield from gehen(innen, teil, wo)
         elif isinstance(wert, str):
             for z in _ohne_marken(wert).splitlines():
+                # Ein Kommentar im LaTeX des Berichts ist Quelltext: gelesen
+                # wird er nicht, er bleibt deutsch wie die Kommentare im Code.
+                if wo == "tex" and z.lstrip().startswith("%"):
+                    continue
                 if sprachquellen.deutsch(_INDEX.sub(" ", _ohne_gespeichertes(z, texte))):
                     yield teil, wo, z.strip()
 
