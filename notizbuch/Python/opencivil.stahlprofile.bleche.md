@@ -1,5 +1,5 @@
 ---
-erzeugt: 7669ed0a9e5d
+erzeugt: 486b8c809189
 art: modul
 tags: [modul]
 ---
@@ -186,6 +186,7 @@ Die Bleche des Profils, wo es in der Zeichnung liegt – siehe Dateikopf.
 
 - `_Roh = Tuple[Tuple[str, ...], Halterung, Punkt, Punkt, float, float, float]` – Ein Blech, wie die Form es zeichnet: sein Name aus Woertern – die Richtungen darin dreht und spiegelt die Lage mit –, die Halterung, die Enden der theoretischen Breite, die Dicke, `c` und `vor`.
 - `_RICHTUNGEN = ('oben', 'unten', 'links', 'rechts')`
+- `_NAMEN = {('steg',): T('Steg'), ('wand',): T('Wand'), ('flansch', 'oben'): T('…` – Je Woerter, wie das Blech heisst – je Fall ein ganzer Name, damit er in jeder Sprache als Ganzes steht; bis 2026-12-17 aus den Woertern zusammengesetzt, und «Flansch oben, links» blieb in jeder Sprache deutsch. Am gedrehten I steht der Flansch links oder rechts, seine Spitze oben oder unten.
 - `_BLECHE = {Bauart.STEG: _steg_und_flansche, Bauart.KASTEN: lambda form, m: _rec…` – Je Bauart, welche Bleche sie hat – bis 2026-12-11 je Form nach dem Schluessel ihrer Vorlage, und welche ein Kasten ist, in einer Liste daneben.
 
 ## Braucht

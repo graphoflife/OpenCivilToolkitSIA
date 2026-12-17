@@ -1,5 +1,5 @@
 ---
-erzeugt: fac7f1882902
+erzeugt: bc286a23d520
 art: modul
 tags: [modul]
 ---
@@ -332,6 +332,7 @@ Setzt die Sprache einer Ausgabe, die keine nennt ([[opencivil.core.sprache#vorga
 - [[opencivil.querschnitt.lagenaufbau]]
 - [[opencivil.querschnitt.plastisch]]
 - [[opencivil.querschnitt.platte]]
+- [[opencivil.querschnitt.schubwaende]]
 - [[opencivil.querschnitt.spannglieder]]
 - [[opencivil.querschnitt.torsion]]
 - [[opencivil.querschnitt.vorlagen]]

@@ -1032,25 +1032,25 @@ $$
 k_{\sigma} = \max\left(1;\ \frac{E_{cm}}{400 \cdot f_{cd}}\right) = \max\left(1;\ \frac{33620\,\mathrm{N}/\mathrm{mm}^{2}}{400 \cdot 20\,\mathrm{N}/\mathrm{mm}^{2}}\right) = 4.2
 $$
 
-**Werkstoffgesetz C30/37, Bemessungswerte: Beton, Parabel-Rechteck** *(SIA 262:2025, 4.2.1.5, figura 12; 4.2.1.6, (27))*
+**Legame costitutivo C30/37, Valori di dimensionamento: Calcestruzzo, parabola-rettangolo** *(SIA 262:2025, 4.2.1.5, figura 12; 4.2.1.6, (27))*
 
 $$
 \sigma_c(\varepsilon_c) = \begin{cases} -f_{cd} \cdot \dfrac{k_\sigma\,\eta - \eta^2}{1 + (k_\sigma - 2)\,\eta} & 0 \le |\varepsilon_c| \le \varepsilon_{c1d},\ \eta = \dfrac{|\varepsilon_c|}{\varepsilon_{c1d}} \\[2ex] -f_{cd} & \varepsilon_{c1d} < |\varepsilon_c| \le \varepsilon_{c2d} \\[1ex] 0 & |\varepsilon_c| > \varepsilon_{c2d} \quad (\text{oltre la deformazione specifica ultima a compressione}) \\[1ex] 0 & \varepsilon_c > 0 \quad (\text{trazione, fessurato}) \end{cases}
 $$
 
-**Werkstoffgesetz C30/37, Bemessungswerte: Werte des Betons**
+**Legame costitutivo C30/37, Valori di dimensionamento: Valori del calcestruzzo**
 
 $$
 f_{cd} = 20\,\mathrm{N}/\mathrm{mm}^{2} \quad \varepsilon_{c1d} = 2\,\text{‰} \quad \varepsilon_{c2d} = 3.5\,\text{‰}
 $$
 
-**Werkstoffgesetz B500B, Bemessungswerte: Stahl, bilinear** *(SIA 262:2025, 4.2.2.2, figura 16; 4.2.2.5)*
+**Legame costitutivo B500B, Valori di dimensionamento: Acciaio, bilineare** *(SIA 262:2025, 4.2.2.2, figura 16; 4.2.2.5)*
 
 $$
 \sigma_s(\varepsilon_s) = \begin{cases} \min(E_s\,\varepsilon_s;\ f_{yd}) & 0 \le \varepsilon_s \le \varepsilon_{ud} \\[1ex] \max(E_s\,\varepsilon_s;\ -f_{yd}^{-}) & -\varepsilon_{ud} \le \varepsilon_s < 0 \\[1ex] 0 & |\varepsilon_s| > \varepsilon_{ud} \quad (\text{oltre l’allungamento a rottura}) \end{cases}
 $$
 
-**Werkstoffgesetz B500B, Bemessungswerte: Werte des Stahls**
+**Legame costitutivo B500B, Valori di dimensionamento: Valori dell’acciaio**
 
 $$
 f_{yd} = 435\,\mathrm{N}/\mathrm{mm}^{2} \quad f_{yd}^{-} = 435\,\mathrm{N}/\mathrm{mm}^{2} \quad E_s = 200000\,\mathrm{N}/\mathrm{mm}^{2} \quad \varepsilon_{ud} = 4.5\,\%
@@ -1424,25 +1424,25 @@ $$
 k_{\sigma} = \max\left(1;\ \frac{E_{cm}}{400 \cdot f_{cd}}\right) = \max\left(1;\ \frac{33620\,\mathrm{N}/\mathrm{mm}^{2}}{400 \cdot 20\,\mathrm{N}/\mathrm{mm}^{2}}\right) = 4.2
 $$
 
-**Werkstoffgesetz C30/37, Bemessungswerte: Beton, Parabel-Rechteck** *(SIA 262:2025, 4.2.1.5, figura 12; 4.2.1.6, (27))*
+**Legame costitutivo C30/37, Valori di dimensionamento: Calcestruzzo, parabola-rettangolo** *(SIA 262:2025, 4.2.1.5, figura 12; 4.2.1.6, (27))*
 
 $$
 \sigma_c(\varepsilon_c) = \begin{cases} -f_{cd} \cdot \dfrac{k_\sigma\,\eta - \eta^2}{1 + (k_\sigma - 2)\,\eta} & 0 \le |\varepsilon_c| \le \varepsilon_{c1d},\ \eta = \dfrac{|\varepsilon_c|}{\varepsilon_{c1d}} \\[2ex] -f_{cd} & \varepsilon_{c1d} < |\varepsilon_c| \le \varepsilon_{c2d} \\[1ex] 0 & |\varepsilon_c| > \varepsilon_{c2d} \quad (\text{oltre la deformazione specifica ultima a compressione}) \\[1ex] 0 & \varepsilon_c > 0 \quad (\text{trazione, fessurato}) \end{cases}
 $$
 
-**Werkstoffgesetz C30/37, Bemessungswerte: Werte des Betons**
+**Legame costitutivo C30/37, Valori di dimensionamento: Valori del calcestruzzo**
 
 $$
 f_{cd} = 20\,\mathrm{N}/\mathrm{mm}^{2} \quad \varepsilon_{c1d} = 2\,\text{‰} \quad \varepsilon_{c2d} = 3.5\,\text{‰}
 $$
 
-**Werkstoffgesetz B500B, Bemessungswerte: Stahl, bilinear** *(SIA 262:2025, 4.2.2.2, figura 16; 4.2.2.5)*
+**Legame costitutivo B500B, Valori di dimensionamento: Acciaio, bilineare** *(SIA 262:2025, 4.2.2.2, figura 16; 4.2.2.5)*
 
 $$
 \sigma_s(\varepsilon_s) = \begin{cases} \min(E_s\,\varepsilon_s;\ f_{yd}) & 0 \le \varepsilon_s \le \varepsilon_{ud} \\[1ex] \max(E_s\,\varepsilon_s;\ -f_{yd}^{-}) & -\varepsilon_{ud} \le \varepsilon_s < 0 \\[1ex] 0 & |\varepsilon_s| > \varepsilon_{ud} \quad (\text{oltre l’allungamento a rottura}) \end{cases}
 $$
 
-**Werkstoffgesetz B500B, Bemessungswerte: Werte des Stahls**
+**Legame costitutivo B500B, Valori di dimensionamento: Valori dell’acciaio**
 
 $$
 f_{yd} = 435\,\mathrm{N}/\mathrm{mm}^{2} \quad f_{yd}^{-} = 435\,\mathrm{N}/\mathrm{mm}^{2} \quad E_s = 200000\,\mathrm{N}/\mathrm{mm}^{2} \quad \varepsilon_{ud} = 4.5\,\%
@@ -1527,13 +1527,13 @@ $$
 
 ### Sistema di travi: Rahmen
 
-**Querschnittsfläche, «Stütze 300×300» (Rechteck)**
+**Area della sezione, «Stütze 300×300» (Rettangolo)**
 
 $$
 A_{\text{Q1}} = b_{\text{Q1}} \cdot h_{\text{Q1}} = 300\,\mathrm{mm} \cdot 300\,\mathrm{mm} = 90000\,\mathrm{mm}^{2}
 $$
 
-**Flächenträgheitsmoment um y, «Stütze 300×300» (Rechteck)**
+**Momento d’inerzia attorno a y, «Stütze 300×300» (Rettangolo)**
 
 $$
 I_{y,\text{Q1}} = \frac{b_{\text{Q1}} \cdot \left(h_{\text{Q1}}\right)^{3}}{12} = \frac{300\,\mathrm{mm} \cdot \left(300\,\mathrm{mm}\right)^{3}}{12} = 675\,\cdot 10^{6}\,\mathrm{mm}^{4}
@@ -2929,25 +2929,25 @@ $$
 k_{\sigma} = \max\left(1;\ \frac{E_{cm}}{400 \cdot f_{cd}}\right) = \max\left(1;\ \frac{33620\,\mathrm{N}/\mathrm{mm}^{2}}{400 \cdot 20\,\mathrm{N}/\mathrm{mm}^{2}}\right) = 4.2
 $$
 
-**Werkstoffgesetz C30/37, Bemessungswerte: Beton, Parabel-Rechteck** *(SIA 262:2025, 4.2.1.5, figura 12; 4.2.1.6, (27))*
+**Legame costitutivo C30/37, Valori di dimensionamento: Calcestruzzo, parabola-rettangolo** *(SIA 262:2025, 4.2.1.5, figura 12; 4.2.1.6, (27))*
 
 $$
 \sigma_c(\varepsilon_c) = \begin{cases} -f_{cd} \cdot \dfrac{k_\sigma\,\eta - \eta^2}{1 + (k_\sigma - 2)\,\eta} & 0 \le |\varepsilon_c| \le \varepsilon_{c1d},\ \eta = \dfrac{|\varepsilon_c|}{\varepsilon_{c1d}} \\[2ex] -f_{cd} & \varepsilon_{c1d} < |\varepsilon_c| \le \varepsilon_{c2d} \\[1ex] 0 & |\varepsilon_c| > \varepsilon_{c2d} \quad (\text{oltre la deformazione specifica ultima a compressione}) \\[1ex] 0 & \varepsilon_c > 0 \quad (\text{trazione, fessurato}) \end{cases}
 $$
 
-**Werkstoffgesetz C30/37, Bemessungswerte: Werte des Betons**
+**Legame costitutivo C30/37, Valori di dimensionamento: Valori del calcestruzzo**
 
 $$
 f_{cd} = 20\,\mathrm{N}/\mathrm{mm}^{2} \quad \varepsilon_{c1d} = 2\,\text{‰} \quad \varepsilon_{c2d} = 3.5\,\text{‰}
 $$
 
-**Werkstoffgesetz B500B, Bemessungswerte: Stahl, bilinear** *(SIA 262:2025, 4.2.2.2, figura 16; 4.2.2.5)*
+**Legame costitutivo B500B, Valori di dimensionamento: Acciaio, bilineare** *(SIA 262:2025, 4.2.2.2, figura 16; 4.2.2.5)*
 
 $$
 \sigma_s(\varepsilon_s) = \begin{cases} \min(E_s\,\varepsilon_s;\ f_{yd}) & 0 \le \varepsilon_s \le \varepsilon_{ud} \\[1ex] \max(E_s\,\varepsilon_s;\ -f_{yd}^{-}) & -\varepsilon_{ud} \le \varepsilon_s < 0 \\[1ex] 0 & |\varepsilon_s| > \varepsilon_{ud} \quad (\text{oltre l’allungamento a rottura}) \end{cases}
 $$
 
-**Werkstoffgesetz B500B, Bemessungswerte: Werte des Stahls**
+**Legame costitutivo B500B, Valori di dimensionamento: Valori dell’acciaio**
 
 $$
 f_{yd} = 435\,\mathrm{N}/\mathrm{mm}^{2} \quad f_{yd}^{-} = 435\,\mathrm{N}/\mathrm{mm}^{2} \quad E_s = 200000\,\mathrm{N}/\mathrm{mm}^{2} \quad \varepsilon_{ud} = 4.5\,\%
@@ -4395,13 +4395,13 @@ $$
 k_{\sigma} = \max\left(1;\ \frac{E_{cm}}{400 \cdot f_{cd}}\right)
 $$
 
-**Werkstoffgesetz C30/37, Bemessungswerte: Beton, Parabel-Rechteck** *(SIA 262:2025, 4.2.1.5, figura 12; 4.2.1.6, (27))*
+**Legame costitutivo C30/37, Valori di dimensionamento: Calcestruzzo, parabola-rettangolo** *(SIA 262:2025, 4.2.1.5, figura 12; 4.2.1.6, (27))*
 
 $$
 \sigma_c(\varepsilon_c) = \begin{cases} -f_{cd} \cdot \dfrac{k_\sigma\,\eta - \eta^2}{1 + (k_\sigma - 2)\,\eta} & 0 \le |\varepsilon_c| \le \varepsilon_{c1d},\ \eta = \dfrac{|\varepsilon_c|}{\varepsilon_{c1d}} \\[2ex] -f_{cd} & \varepsilon_{c1d} < |\varepsilon_c| \le \varepsilon_{c2d} \\[1ex] 0 & |\varepsilon_c| > \varepsilon_{c2d} \quad (\text{oltre la deformazione specifica ultima a compressione}) \\[1ex] 0 & \varepsilon_c > 0 \quad (\text{trazione, fessurato}) \end{cases}
 $$
 
-**Werkstoffgesetz B500B, Bemessungswerte: Stahl, bilinear** *(SIA 262:2025, 4.2.2.2, figura 16; 4.2.2.5)*
+**Legame costitutivo B500B, Valori di dimensionamento: Acciaio, bilineare** *(SIA 262:2025, 4.2.2.2, figura 16; 4.2.2.5)*
 
 $$
 \sigma_s(\varepsilon_s) = \begin{cases} \min(E_s\,\varepsilon_s;\ f_{yd}) & 0 \le \varepsilon_s \le \varepsilon_{ud} \\[1ex] \max(E_s\,\varepsilon_s;\ -f_{yd}^{-}) & -\varepsilon_{ud} \le \varepsilon_s < 0 \\[1ex] 0 & |\varepsilon_s| > \varepsilon_{ud} \quad (\text{oltre l’allungamento a rottura}) \end{cases}
@@ -4473,13 +4473,13 @@ $$
 
 ### Sezioni delle aste
 
-**Querschnittsfläche, «Stütze 300×300» (Rechteck)**
+**Area della sezione, «Stütze 300×300» (Rettangolo)**
 
 $$
 A_{\text{Q1}} = b_{\text{Q1}} \cdot h_{\text{Q1}}
 $$
 
-**Flächenträgheitsmoment um y, «Stütze 300×300» (Rechteck)**
+**Momento d’inerzia attorno a y, «Stütze 300×300» (Rettangolo)**
 
 $$
 I_{y} = \frac{b_{\text{Q1}} \cdot \left(h_{\text{Q1}}\right)^{3}}{12}

@@ -5,11 +5,11 @@
    "oberflaeche": 0
   },
   "bericht jeder nachweis": {
-   "herleitung": 1452,
+   "herleitung": 510,
    "oberflaeche": 0
   },
   "bericht startbeispiel": {
-   "herleitung": 72,
+   "herleitung": 36,
    "oberflaeche": 0
   },
   "claude arten": {
@@ -545,11 +545,11 @@
    "oberflaeche": 0
   },
   "rechnen jeder nachweis": {
-   "herleitung": 1514,
+   "herleitung": 411,
    "oberflaeche": 0
   },
   "rechnen startbeispiel": {
-   "herleitung": 61,
+   "herleitung": 33,
    "oberflaeche": 0
   }
  },
@@ -661,7 +661,6 @@
   "opencivil/querschnitt/interaktion.py": 1,
   "opencivil/querschnitt/platte.py": 2,
   "opencivil/querschnitt/profilblech.py": 1,
-  "opencivil/querschnitt/schubwaende.py": 4,
   "opencivil/querschnitt/spannglieder.py": 5,
   "opencivil/querschnitt/werkstoffgesetz.py": 1,
   "opencivil/querschnitt/widerstandsflaeche.py": 1,

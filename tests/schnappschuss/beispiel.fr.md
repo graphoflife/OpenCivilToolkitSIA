@@ -1032,25 +1032,25 @@ $$
 k_{\sigma} = \max\left(1;\ \frac{E_{cm}}{400 \cdot f_{cd}}\right) = \max\left(1;\ \frac{33620\,\mathrm{N}/\mathrm{mm}^{2}}{400 \cdot 20\,\mathrm{N}/\mathrm{mm}^{2}}\right) = 4.2
 $$
 
-**Werkstoffgesetz C30/37, Bemessungswerte: Beton, Parabel-Rechteck** *(SIA 262:2025, 4.2.1.5, figure 12; 4.2.1.6, (27))*
+**Loi de comportement C30/37, Valeurs de dimensionnement : Béton, parabole-rectangle** *(SIA 262:2025, 4.2.1.5, figure 12; 4.2.1.6, (27))*
 
 $$
 \sigma_c(\varepsilon_c) = \begin{cases} -f_{cd} \cdot \dfrac{k_\sigma\,\eta - \eta^2}{1 + (k_\sigma - 2)\,\eta} & 0 \le |\varepsilon_c| \le \varepsilon_{c1d},\ \eta = \dfrac{|\varepsilon_c|}{\varepsilon_{c1d}} \\[2ex] -f_{cd} & \varepsilon_{c1d} < |\varepsilon_c| \le \varepsilon_{c2d} \\[1ex] 0 & |\varepsilon_c| > \varepsilon_{c2d} \quad (\text{au-delà de la déformation spécifique ultime en compression}) \\[1ex] 0 & \varepsilon_c > 0 \quad (\text{traction, fissuré}) \end{cases}
 $$
 
-**Werkstoffgesetz C30/37, Bemessungswerte: Werte des Betons**
+**Loi de comportement C30/37, Valeurs de dimensionnement : Valeurs du béton**
 
 $$
 f_{cd} = 20\,\mathrm{N}/\mathrm{mm}^{2} \quad \varepsilon_{c1d} = 2\,\text{‰} \quad \varepsilon_{c2d} = 3.5\,\text{‰}
 $$
 
-**Werkstoffgesetz B500B, Bemessungswerte: Stahl, bilinear** *(SIA 262:2025, 4.2.2.2, figure 16; 4.2.2.5)*
+**Loi de comportement B500B, Valeurs de dimensionnement : Acier, bilinéaire** *(SIA 262:2025, 4.2.2.2, figure 16; 4.2.2.5)*
 
 $$
 \sigma_s(\varepsilon_s) = \begin{cases} \min(E_s\,\varepsilon_s;\ f_{yd}) & 0 \le \varepsilon_s \le \varepsilon_{ud} \\[1ex] \max(E_s\,\varepsilon_s;\ -f_{yd}^{-}) & -\varepsilon_{ud} \le \varepsilon_s < 0 \\[1ex] 0 & |\varepsilon_s| > \varepsilon_{ud} \quad (\text{au-delà de l’allongement à la rupture}) \end{cases}
 $$
 
-**Werkstoffgesetz B500B, Bemessungswerte: Werte des Stahls**
+**Loi de comportement B500B, Valeurs de dimensionnement : Valeurs de l’acier**
 
 $$
 f_{yd} = 435\,\mathrm{N}/\mathrm{mm}^{2} \quad f_{yd}^{-} = 435\,\mathrm{N}/\mathrm{mm}^{2} \quad E_s = 200000\,\mathrm{N}/\mathrm{mm}^{2} \quad \varepsilon_{ud} = 4.5\,\%
@@ -1424,25 +1424,25 @@ $$
 k_{\sigma} = \max\left(1;\ \frac{E_{cm}}{400 \cdot f_{cd}}\right) = \max\left(1;\ \frac{33620\,\mathrm{N}/\mathrm{mm}^{2}}{400 \cdot 20\,\mathrm{N}/\mathrm{mm}^{2}}\right) = 4.2
 $$
 
-**Werkstoffgesetz C30/37, Bemessungswerte: Beton, Parabel-Rechteck** *(SIA 262:2025, 4.2.1.5, figure 12; 4.2.1.6, (27))*
+**Loi de comportement C30/37, Valeurs de dimensionnement : Béton, parabole-rectangle** *(SIA 262:2025, 4.2.1.5, figure 12; 4.2.1.6, (27))*
 
 $$
 \sigma_c(\varepsilon_c) = \begin{cases} -f_{cd} \cdot \dfrac{k_\sigma\,\eta - \eta^2}{1 + (k_\sigma - 2)\,\eta} & 0 \le |\varepsilon_c| \le \varepsilon_{c1d},\ \eta = \dfrac{|\varepsilon_c|}{\varepsilon_{c1d}} \\[2ex] -f_{cd} & \varepsilon_{c1d} < |\varepsilon_c| \le \varepsilon_{c2d} \\[1ex] 0 & |\varepsilon_c| > \varepsilon_{c2d} \quad (\text{au-delà de la déformation spécifique ultime en compression}) \\[1ex] 0 & \varepsilon_c > 0 \quad (\text{traction, fissuré}) \end{cases}
 $$
 
-**Werkstoffgesetz C30/37, Bemessungswerte: Werte des Betons**
+**Loi de comportement C30/37, Valeurs de dimensionnement : Valeurs du béton**
 
 $$
 f_{cd} = 20\,\mathrm{N}/\mathrm{mm}^{2} \quad \varepsilon_{c1d} = 2\,\text{‰} \quad \varepsilon_{c2d} = 3.5\,\text{‰}
 $$
 
-**Werkstoffgesetz B500B, Bemessungswerte: Stahl, bilinear** *(SIA 262:2025, 4.2.2.2, figure 16; 4.2.2.5)*
+**Loi de comportement B500B, Valeurs de dimensionnement : Acier, bilinéaire** *(SIA 262:2025, 4.2.2.2, figure 16; 4.2.2.5)*
 
 $$
 \sigma_s(\varepsilon_s) = \begin{cases} \min(E_s\,\varepsilon_s;\ f_{yd}) & 0 \le \varepsilon_s \le \varepsilon_{ud} \\[1ex] \max(E_s\,\varepsilon_s;\ -f_{yd}^{-}) & -\varepsilon_{ud} \le \varepsilon_s < 0 \\[1ex] 0 & |\varepsilon_s| > \varepsilon_{ud} \quad (\text{au-delà de l’allongement à la rupture}) \end{cases}
 $$
 
-**Werkstoffgesetz B500B, Bemessungswerte: Werte des Stahls**
+**Loi de comportement B500B, Valeurs de dimensionnement : Valeurs de l’acier**
 
 $$
 f_{yd} = 435\,\mathrm{N}/\mathrm{mm}^{2} \quad f_{yd}^{-} = 435\,\mathrm{N}/\mathrm{mm}^{2} \quad E_s = 200000\,\mathrm{N}/\mathrm{mm}^{2} \quad \varepsilon_{ud} = 4.5\,\%
@@ -1527,13 +1527,13 @@ $$
 
 ### Système de poutres : Rahmen
 
-**Querschnittsfläche, «Stütze 300×300» (Rechteck)**
+**Aire de la section, « Stütze 300×300 » (Rectangle)**
 
 $$
 A_{\text{Q1}} = b_{\text{Q1}} \cdot h_{\text{Q1}} = 300\,\mathrm{mm} \cdot 300\,\mathrm{mm} = 90000\,\mathrm{mm}^{2}
 $$
 
-**Flächenträgheitsmoment um y, «Stütze 300×300» (Rechteck)**
+**Moment d’inertie autour de y, « Stütze 300×300 » (Rectangle)**
 
 $$
 I_{y,\text{Q1}} = \frac{b_{\text{Q1}} \cdot \left(h_{\text{Q1}}\right)^{3}}{12} = \frac{300\,\mathrm{mm} \cdot \left(300\,\mathrm{mm}\right)^{3}}{12} = 675\,\cdot 10^{6}\,\mathrm{mm}^{4}
@@ -2929,25 +2929,25 @@ $$
 k_{\sigma} = \max\left(1;\ \frac{E_{cm}}{400 \cdot f_{cd}}\right) = \max\left(1;\ \frac{33620\,\mathrm{N}/\mathrm{mm}^{2}}{400 \cdot 20\,\mathrm{N}/\mathrm{mm}^{2}}\right) = 4.2
 $$
 
-**Werkstoffgesetz C30/37, Bemessungswerte: Beton, Parabel-Rechteck** *(SIA 262:2025, 4.2.1.5, figure 12; 4.2.1.6, (27))*
+**Loi de comportement C30/37, Valeurs de dimensionnement : Béton, parabole-rectangle** *(SIA 262:2025, 4.2.1.5, figure 12; 4.2.1.6, (27))*
 
 $$
 \sigma_c(\varepsilon_c) = \begin{cases} -f_{cd} \cdot \dfrac{k_\sigma\,\eta - \eta^2}{1 + (k_\sigma - 2)\,\eta} & 0 \le |\varepsilon_c| \le \varepsilon_{c1d},\ \eta = \dfrac{|\varepsilon_c|}{\varepsilon_{c1d}} \\[2ex] -f_{cd} & \varepsilon_{c1d} < |\varepsilon_c| \le \varepsilon_{c2d} \\[1ex] 0 & |\varepsilon_c| > \varepsilon_{c2d} \quad (\text{au-delà de la déformation spécifique ultime en compression}) \\[1ex] 0 & \varepsilon_c > 0 \quad (\text{traction, fissuré}) \end{cases}
 $$
 
-**Werkstoffgesetz C30/37, Bemessungswerte: Werte des Betons**
+**Loi de comportement C30/37, Valeurs de dimensionnement : Valeurs du béton**
 
 $$
 f_{cd} = 20\,\mathrm{N}/\mathrm{mm}^{2} \quad \varepsilon_{c1d} = 2\,\text{‰} \quad \varepsilon_{c2d} = 3.5\,\text{‰}
 $$
 
-**Werkstoffgesetz B500B, Bemessungswerte: Stahl, bilinear** *(SIA 262:2025, 4.2.2.2, figure 16; 4.2.2.5)*
+**Loi de comportement B500B, Valeurs de dimensionnement : Acier, bilinéaire** *(SIA 262:2025, 4.2.2.2, figure 16; 4.2.2.5)*
 
 $$
 \sigma_s(\varepsilon_s) = \begin{cases} \min(E_s\,\varepsilon_s;\ f_{yd}) & 0 \le \varepsilon_s \le \varepsilon_{ud} \\[1ex] \max(E_s\,\varepsilon_s;\ -f_{yd}^{-}) & -\varepsilon_{ud} \le \varepsilon_s < 0 \\[1ex] 0 & |\varepsilon_s| > \varepsilon_{ud} \quad (\text{au-delà de l’allongement à la rupture}) \end{cases}
 $$
 
-**Werkstoffgesetz B500B, Bemessungswerte: Werte des Stahls**
+**Loi de comportement B500B, Valeurs de dimensionnement : Valeurs de l’acier**
 
 $$
 f_{yd} = 435\,\mathrm{N}/\mathrm{mm}^{2} \quad f_{yd}^{-} = 435\,\mathrm{N}/\mathrm{mm}^{2} \quad E_s = 200000\,\mathrm{N}/\mathrm{mm}^{2} \quad \varepsilon_{ud} = 4.5\,\%
@@ -4395,13 +4395,13 @@ $$
 k_{\sigma} = \max\left(1;\ \frac{E_{cm}}{400 \cdot f_{cd}}\right)
 $$
 
-**Werkstoffgesetz C30/37, Bemessungswerte: Beton, Parabel-Rechteck** *(SIA 262:2025, 4.2.1.5, figure 12; 4.2.1.6, (27))*
+**Loi de comportement C30/37, Valeurs de dimensionnement : Béton, parabole-rectangle** *(SIA 262:2025, 4.2.1.5, figure 12; 4.2.1.6, (27))*
 
 $$
 \sigma_c(\varepsilon_c) = \begin{cases} -f_{cd} \cdot \dfrac{k_\sigma\,\eta - \eta^2}{1 + (k_\sigma - 2)\,\eta} & 0 \le |\varepsilon_c| \le \varepsilon_{c1d},\ \eta = \dfrac{|\varepsilon_c|}{\varepsilon_{c1d}} \\[2ex] -f_{cd} & \varepsilon_{c1d} < |\varepsilon_c| \le \varepsilon_{c2d} \\[1ex] 0 & |\varepsilon_c| > \varepsilon_{c2d} \quad (\text{au-delà de la déformation spécifique ultime en compression}) \\[1ex] 0 & \varepsilon_c > 0 \quad (\text{traction, fissuré}) \end{cases}
 $$
 
-**Werkstoffgesetz B500B, Bemessungswerte: Stahl, bilinear** *(SIA 262:2025, 4.2.2.2, figure 16; 4.2.2.5)*
+**Loi de comportement B500B, Valeurs de dimensionnement : Acier, bilinéaire** *(SIA 262:2025, 4.2.2.2, figure 16; 4.2.2.5)*
 
 $$
 \sigma_s(\varepsilon_s) = \begin{cases} \min(E_s\,\varepsilon_s;\ f_{yd}) & 0 \le \varepsilon_s \le \varepsilon_{ud} \\[1ex] \max(E_s\,\varepsilon_s;\ -f_{yd}^{-}) & -\varepsilon_{ud} \le \varepsilon_s < 0 \\[1ex] 0 & |\varepsilon_s| > \varepsilon_{ud} \quad (\text{au-delà de l’allongement à la rupture}) \end{cases}
@@ -4473,13 +4473,13 @@ $$
 
 ### Sections des barres
 
-**Querschnittsfläche, «Stütze 300×300» (Rechteck)**
+**Aire de la section, « Stütze 300×300 » (Rectangle)**
 
 $$
 A_{\text{Q1}} = b_{\text{Q1}} \cdot h_{\text{Q1}}
 $$
 
-**Flächenträgheitsmoment um y, «Stütze 300×300» (Rechteck)**
+**Moment d’inertie autour de y, « Stütze 300×300 » (Rectangle)**
 
 $$
 I_{y} = \frac{b_{\text{Q1}} \cdot \left(h_{\text{Q1}}\right)^{3}}{12}

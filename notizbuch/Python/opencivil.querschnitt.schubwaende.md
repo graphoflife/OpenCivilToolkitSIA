@@ -1,5 +1,5 @@
 ---
-erzeugt: f6a10b71f1ac
+erzeugt: b92839de7fca
 art: modul
 tags: [modul]
 ---
@@ -408,6 +408,7 @@ die Mitten nicht im Schwerpunkt, gibt das auch Momente:
 ## Braucht
 
 - [[opencivil.core.ebene]]
+- [[opencivil.core.sprache]]
 - [[opencivil.querschnitt.fachwerk]]
 
 ## Gebraucht von
