@@ -7,6 +7,28 @@ Wer das Werkzeug bloss benutzen will, liest [README.md](../../README.md).
 
 ---
 
+## 2026-12-17 · Fassung 1.2
+
+Vom Benutzer freigegeben am 2026-12-17: die vier Sprachen (Oberfläche,
+Meldungen, Herleitung, Bericht, Claude) und der Lastfall der
+Querschnittsanalyse, der wieder Felder für seine Kräfte hat. «Was ist neu»
+in vier Sprachen, `fassungen/1.2.md`, je fünf Sätze; einer sagt, dass die
+deutsche Fassung massgebend ist und noch niemand gegengelesen hat. Die
+Datenfassung bleibt 1.
+
+- **Der erste Lauf** scheiterte unter Windows an einem Test, nicht am
+  Programm: `TestKeinSatzImFString` verglich «opencivil\\mcp\\server.py» mit
+  den Schlüsseln seiner Ausnahmen, die «/» schreiben. Jetzt `as_posix()`;
+  die Marke neu am berichtigten Commit, wie [[Arbeitsweise]] es sagt.
+- **Der zweite Lauf** war auf allen vier Rechnern grün; die Freigabe trägt
+  die vier Pakete, das Programm als Zip und `SHA256SUMS`.
+- **Die Seite im Netz** steht auf 1.2, der Zweig `freigabe` auf `v1.2.0`.
+- **Beim Warten** auf den Lauf brauchte eine Abfrage alle 30 s die 60
+  Anfragen je Stunde auf, die GitHub ohne Anmeldung erlaubt; alle 90 s
+  reicht für einen Lauf von gut 20 Minuten.
+
+---
+
 ## 2026-12-17 · Sprachen: Englisch, Französisch und Italienisch fertig
 
 Der Benutzer wollte die Sprachen veröffentlichen, bevor eine Fachperson sie
