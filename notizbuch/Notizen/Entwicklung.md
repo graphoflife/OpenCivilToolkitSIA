@@ -7,6 +7,19 @@ Wer das Werkzeug bloss benutzen will, liest [README.md](../../README.md).
 
 ---
 
+## 2026-12-17 · Querschnittsanalyse: Lastfälle ohne Felder
+
+Der Benutzer fand einen Lastfall der Tragsicherheit, in den sich keine Kraft
+eingeben liess: nur der Name stand da. Seit dem 2026-12-10 (Kacheln je
+Bauweise) fragte die Seite die Felder eines Lastfalls mit «undefined|false»
+ab, weil nur die Blechverbunddecke `decke` setzt; der Katalog kennt «false|…».
+Betroffen auch Fassung 1.1.1 im Netz. `felderDer` gibt bei einem
+unbekannten Schlüssel still nichts zurück – mit Absicht, für eine Stellung
+aus einer Datei und für die Bauweise vor der ersten Antwort des Kerns.
+Darum fiel es nicht auf; ein Wurf dort hätte diese beiden Fälle getroffen.
+
+---
+
 ## 2026-12-16 · Sprachen: die letzten Reste an der Oberfläche
 
 Die Sprachprobe zählte, was in jeder Sprache deutsch bleiben soll: Namen,
