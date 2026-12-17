@@ -35,6 +35,7 @@ from dataclasses import dataclass, field
 from typing import Iterable, Mapping, Optional, Sequence, Tuple, Union
 
 from opencivil.core.einheiten import EINHEITSLOS, Einheit
+from opencivil.core.sprache.text import Satz, T, Uebersetzbar, auf
 from opencivil.core.wert import Wert
 
 #: ``@name`` oder ``@{name}`` -- auch der Formelbaum liest damit.
@@ -70,15 +71,72 @@ def text_latex(text: str) -> str:
 
 def als_text(text: str) -> str:
     """
-    Verpackt deutschen Klartext fuer die Mathematikumgebung.
+    Verpackt Klartext fuer die Mathematikumgebung.
 
     **Immer hierdurch**, nie ``\\text{...}`` von Hand um eine Zeichenkette
     legen, die nicht buchstabiert im Quelltext steht. Namen kommen aus dem
     Projekt oder aus einer Berechnung und enthalten Zeichen wie ``_``, die auch
     im Textmodus Befehle sind: ``M_Rd(N=0)`` bringt KaTeX zum Abbruch, und
     dann steht im Bericht der rohe Quelltext statt der Beschriftung.
+
+    Ein Satz (:class:`~opencivil.core.sprache.text.Satz`) bleibt einer
+    (:class:`TextInFormel`): in jeder Sprache erst uebersetzt, dann
+    maskiert. Bis 2026-12-17 wurde er hier gewoehnlicher, deutscher Text.
+    Wo er in einer Formel steht, verbindet sie :func:`formeltext`.
     """
+    if isinstance(text, Satz):
+        return TextInFormel(text)
     return rf"\text{{{text_latex(text)}}}"
+
+
+class TextInFormel(Satz):
+    """``\\text{…}`` um einen Satz (:func:`als_text`), in jeder Sprache maskiert."""
+
+    __slots__ = ("satz",)
+
+    satz: Satz
+
+    def __new__(cls, satz: Satz) -> "TextInFormel":
+        neu = super().__new__(cls, rf"\text{{{text_latex(str.__str__(satz))}}}")
+        neu.satz = satz
+        return neu
+
+    def _in(self, sprache: str) -> str:
+        return rf"\text{{{text_latex(self.satz.auf(sprache))}}}"
+
+
+class Formeltext(Satz):
+    """
+    Eine Formel aus Stuecken LaTeX, von denen manche Saetze sind
+    (:func:`formeltext`): in jeder Sprache dieselben Stuecke, die Saetze
+    uebersetzt. Der Rahmen ist keine Vorlage -- er hat keine Woerter.
+    """
+
+    __slots__ = ("teile", "trenner")
+
+    teile: Tuple[str, ...]
+    trenner: str
+
+    def __new__(cls, teile: Sequence[str], trenner: str) -> "Formeltext":
+        neu = super().__new__(cls, trenner.join(teile))
+        neu.teile, neu.trenner = tuple(teile), trenner
+        return neu
+
+    def _in(self, sprache: str) -> str:
+        return self.trenner.join(auf(teil, sprache) for teil in self.teile)
+
+
+def formeltext(teile: Sequence[str], trenner: str = "") -> str:
+    """
+    ``trenner.join(teile)`` fuer LaTeX, das die Saetze darin behaelt -- etwa
+    das Urteil hinter einem Nachweis, ``\\Rightarrow \\text{erfüllt}``. Ein
+    f-String oder ``join`` gaebe gewoehnlichen, deutschen Text. Ohne Satz
+    unter den Teilen gewoehnlicher Text.
+    """
+    teile = tuple(teile)
+    if any(isinstance(teil, Satz) for teil in teile):
+        return Formeltext(teile, trenner)
+    return trenner.join(teile)
 
 
 #: Ein Name im Index: ``\alpha_{eff,x,\text{Feld}}``, ``f_{cd,\text{C30/37}}``.
@@ -117,15 +175,19 @@ def _ersetzen(vorlage: str, ersatz) -> str:
     ``hoch`` sagt, ob hinter dem Platzhalter ein Exponent steht: ``@h^{2}``
     braucht mit Zahl und Einheit eine Klammer, ``(300 mm)^2`` und nicht
     ``300 mm^2``. ``nach_rechenzeichen``, ob davor ein Rechenzeichen steht --
-    dann braucht eine negative Zahl eine.
+    dann braucht eine negative Zahl eine. Ist ein Ersatz ein Satz -- ein
+    Symbol mit einem Wort, ``\\text{OK innere untere Lage}`` --, bleibt die
+    Formel einer (:func:`formeltext`).
     """
-
-    def _treffer(m: re.Match) -> str:
+    teile, ende = [], 0
+    for m in PLATZHALTER.finditer(vorlage):
         davor = vorlage[:m.start()].rstrip()
-        return ersatz(m.group(1) or m.group(2), vorlage.startswith("^", m.end()),
-                      davor.endswith(_RECHENZEICHEN))
-
-    return PLATZHALTER.sub(_treffer, vorlage)
+        teile += [vorlage[ende:m.start()],
+                  ersatz(m.group(1) or m.group(2), vorlage.startswith("^", m.end()),
+                         davor.endswith(_RECHENZEICHEN))]
+        ende = m.end()
+    teile.append(vorlage[ende:])
+    return formeltext(teile)
 
 
 def _pruefe_vollstaendig(vorlage: str, eingaben: Mapping[str, Wert], kontext: str) -> None:
@@ -143,7 +205,7 @@ def platzhalter_symbol(wert: Wert, hoch: bool) -> str:
     Exponenten. Ein Symbol mit eigenem Hochindex vertraegt keinen zweiten.
     """
     symbol = wert.symbol
-    return f"{{{symbol}}}" if hoch and "^" in symbol else symbol
+    return formeltext(("{", symbol, "}")) if hoch and "^" in symbol else symbol
 
 
 def einsetzen_symbolisch(
@@ -211,12 +273,12 @@ def einheitenhinweis(paare: Iterable[Tuple[str, Einheit]]) -> str:
     je ``(Symbol, Einheit)``: ``\\quad \\left(d\\ \\text{in}\\ \\mathrm{mm}\\right)``
     -- am Ende ihrer Zeile, sonst liessen sie sich nicht lesen. Leer ohne.
     """
-    teile = [rf"{symbol}\ \text{{in}}\ {einheit.latex}"
+    teile = [formeltext((symbol, r"\ ", als_text(T("in", zusammenhang="einheit")), r"\ ",
+                         einheit.latex))
              for symbol, einheit in paare if einheit is not EINHEITSLOS]
     if not teile:
         return ""
-    trenner = r",\ "
-    return rf"\quad \left({trenner.join(teile)}\right)"
+    return formeltext((r"\quad \left(", formeltext(teile, r",\ "), r"\right)"))
 
 
 # ===========================================================================
@@ -475,11 +537,11 @@ class Formelzeile:
 
     def _schluss(self) -> str:
         """Was hinter dem Resultat steht: Nachsatz, dann der Einheitenhinweis."""
-        return " ".join(filter(None, [self.nachsatz, self.einheiten]))
+        return formeltext(tuple(filter(None, [self.nachsatz, self.einheiten])), " ")
 
     def einzeilig(self) -> str:
         """``f_{cd} = \\frac{...} = \\frac{...} = 18.7\\,\\mathrm{MPa}``"""
-        return " ".join(filter(None, [" = ".join(self._teile()), self._schluss()]))
+        return formeltext(tuple(filter(None, [" = ".join(self._teile()), self._schluss()])), " ")
 
     def mehrzeilig(self) -> str:
         """Dieselbe Zeile als ``aligned``-Umgebung, fuer lange Formeln."""
@@ -489,9 +551,9 @@ class Formelzeile:
         zeilen = [f"{teile[0]} &= {teile[1]}"]
         zeilen.extend(f"&= {t}" for t in teile[2:])
         if self._schluss():
-            zeilen[-1] += f" {self._schluss()}"
-        inhalt = " \\\\\n  ".join(zeilen)
-        return f"\\begin{{aligned}}\n  {inhalt}\n\\end{{aligned}}"
+            zeilen[-1] = formeltext((zeilen[-1], self._schluss()), " ")
+        inhalt = formeltext(zeilen, " \\\\\n  ")
+        return formeltext(("\\begin{aligned}\n  ", inhalt, "\n\\end{aligned}"))
 
     def darstellen(self) -> str:
         """
@@ -517,8 +579,8 @@ class Formelzeile:
 
 
 def urteil(erfuellt: bool) -> str:
-    """Das Urteil hinter einem Nachweis -- ein Wortlaut fuer alle."""
-    return r"\text{erfüllt}" if erfuellt else r"\text{NICHT erfüllt}"
+    """Das Urteil hinter einem Nachweis -- ein Wortlaut fuer alle, in jeder Sprache."""
+    return als_text(T("erfüllt") if erfuellt else T("NICHT erfüllt"))
 
 
 def angabe(wert: Wert) -> str:
@@ -537,7 +599,7 @@ def vergleichszeichen(soll: str, erfuellt: bool) -> str:
 
 def folgerung(erfuellt: bool) -> str:
     """``⇒ erfüllt`` am Ende einer Zeile -- ein Wortlaut fuer alle."""
-    return rf"\quad \Rightarrow \quad {urteil(erfuellt)}"
+    return formeltext((r"\quad \Rightarrow \quad ", urteil(erfuellt)))
 
 
 def vergleich(soll: str, rechts: str, erfuellt: bool) -> str:
@@ -565,7 +627,7 @@ def bedingung(links: str, soll: str, rechts: str, erfuellt: bool) -> str:
 
 
 @dataclass(frozen=True)
-class Mathe:
+class Mathe(Uebersetzbar):
     """
     Eine Tabellenzelle, die Mathematik ist -- Symbol, Einheit, Formel.
 
@@ -581,9 +643,16 @@ class Mathe:
     die Oberflaeche las den Text per regulaerem Ausdruck wieder heraus.
     Welche Art eine Zelle hat, weiss nur, wer sie schreibt -- also sagt sie
     es.
+
+    Steht ein Wort darin, ist ``latex`` ein Satz (:func:`formeltext`), und
+    die Zelle kommt am Ausgang uebersetzt an (:meth:`auf`).
     """
 
     latex: str
+
+    def auf(self, sprache: str) -> "Mathe":
+        """Die Zelle in ``sprache`` -- sie selbst, wo kein Satz darin steht."""
+        return Mathe(self.latex.auf(sprache)) if isinstance(self.latex, Satz) else self
 
 
 #: Eine Tabellenzelle: Text oder :class:`Mathe`.

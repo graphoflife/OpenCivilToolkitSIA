@@ -84,7 +84,7 @@ from typing import Callable, ClassVar, Dict, List, Mapping, Optional, Sequence, 
 
 from opencivil.core.berechnung import Eingabebezug, Eingaben, Prozedur
 from opencivil.core.einheiten import KN, MM2, N_PRO_MM2, PROMILLE, Groesse, fest
-from opencivil.core.latex import Mathe, Zelle, angabe, vergleich
+from opencivil.core.latex import Mathe, Zelle, als_text, angabe, formeltext, vergleich
 from opencivil.core.protokoll import Abschnitt, Protokoll, Zwischenwerte
 from opencivil.core.sprache import T, verbunden
 from opencivil.core.wahl import Wahl
@@ -101,6 +101,10 @@ from opencivil.querschnitt.werkstoffe import kennwerte, kennzahlen, stoffgesetz
 from opencivil.querschnitt.werkstoffgesetz import (
     RUNDUNG, Gesetz, Spannstahlgesetz, Werte, _gebaut,
 )
+
+#: Die Wörter in den Fällen der Gesetze, in jeder Sprache.
+_ENTSPANNT = als_text(T("entspannt"))
+_BRUCHDEHNUNG = als_text(T("jenseits der Bruchdehnung"))
 
 REFERENZ_WIDERSTAND = "SIA 262:2025, 4.1.5.5.1"
 REFERENZ_VORDEHNUNG = "SIA 262:2025, 4.1.5.1.5"
@@ -405,15 +409,14 @@ class VorgedehnterSpannstahl(Gesetz):
         return self.latex(werte["f_p"].symbol)
 
     def latex(self, zug: str = "f_{pd}") -> str:
-        return (
+        return formeltext((
             r"\sigma_p(\varepsilon) = \begin{cases}"
             rf" \min\left(E_p\,(\varepsilon + \varepsilon_p);\ {zug}\right)"
             r" & -\varepsilon_p < \varepsilon \le \varepsilon_{ud} - \varepsilon_p \\[1ex]"
-            r" 0 & \varepsilon \le -\varepsilon_p \quad (\text{entspannt}) \\[1ex]"
+            r" 0 & \varepsilon \le -\varepsilon_p \quad (", _ENTSPANNT, r") \\[1ex]"
             r" 0 & \varepsilon > \varepsilon_{ud} - \varepsilon_p"
-            r" \quad (\text{jenseits der Bruchdehnung})"
-            r" \end{cases}"
-        )
+            r" \quad (", _BRUCHDEHNUNG, r")"
+            r" \end{cases}"))
 
 
 @dataclass(frozen=True)
@@ -435,15 +438,14 @@ class Restfestigkeit(VorgedehnterSpannstahl):
         return self.sigma_pinf
 
     def latex(self, zug: str = "f_{pd}") -> str:
-        return (
+        return formeltext((
             r"\sigma_p(\varepsilon) = \begin{cases}"
             rf" \min\left(E_p\,(\varepsilon + \varepsilon_p);\ {zug}\right) - \sigma_{{p\infty}}"
             r" & -\varepsilon_p < \varepsilon \le \varepsilon_{ud} - \varepsilon_p \\[1ex]"
-            r" -\sigma_{p\infty} & \varepsilon \le -\varepsilon_p \quad (\text{entspannt}) \\[1ex]"
+            r" -\sigma_{p\infty} & \varepsilon \le -\varepsilon_p \quad (", _ENTSPANNT, r") \\[1ex]"
             r" -\sigma_{p\infty} & \varepsilon > \varepsilon_{ud} - \varepsilon_p"
-            r" \quad (\text{jenseits der Bruchdehnung})"
-            r" \end{cases}"
-        )
+            r" \quad (", _BRUCHDEHNUNG, r")"
+            r" \end{cases}"))
 
 
 @dataclass(frozen=True)
@@ -541,9 +543,9 @@ class Spannglied(Bewehrungselement):
     @property
     def menge(self) -> Zelle:
         if self.erzeugnis is None:
-            return Mathe(rf"\text{{{self.art.mehrzahl}}}")
-        return Mathe(rf"{self.anzahl} \times \text{{{self.art.beschriftung}}}"
-                     rf"\ \varnothing {self.erzeugnis.durchmesser:g}")
+            return Mathe(als_text(self.art.mehrzahl))
+        return Mathe(formeltext((rf"{self.anzahl} \times ", als_text(self.art.beschriftung),
+                                 rf"\ \varnothing {self.erzeugnis.durchmesser:g}")))
 
     @property
     def kurzmenge(self) -> Zelle:
@@ -741,7 +743,7 @@ class Spannglieder(Prozedur):
                  referenz=f"{REFERENZ_NACH_SPANNEN}; {REFERENZ_NACH_VERLUSTEN}", name=GRENZEN)
         ergebnis: Dict[str, Groesse] = {}
         zeilen = [self._glied(e, p, g, ergebnis) for g in self.glieder]
-        kopf = ["Glied", Mathe(r"\text{Lage}\ [\mathrm{mm}]"), "Spannstahl",
+        kopf = ["Glied", Mathe(formeltext((als_text(T("Lage")), r"\ [\mathrm{mm}]"))), "Spannstahl",
                 Mathe(r"A_p\ [\mathrm{mm}^2]"), Mathe(r"\sigma_{p\infty}\ [\mathrm{N/mm^2}]"),
                 Mathe(r"\varepsilon_p\ [\text{‰}]"), Mathe(r"P_\infty\ [\mathrm{kN}]"),
                 "Wirkung", "Verbund"]

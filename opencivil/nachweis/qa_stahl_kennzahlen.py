@@ -45,7 +45,7 @@ from typing import Callable, Dict, Sequence
 
 from opencivil.core.berechnung import Eingabebezug, Eingaben, Kennzahlprozedur
 from opencivil.core.einheiten import CM3, EINHEITSLOS, KN, KNM, MIO_MM4, Groesse, fest
-from opencivil.core.latex import Mathe
+from opencivil.core.latex import Mathe, als_text, formeltext
 from opencivil.core.protokoll import Protokoll, Zwischenwerte
 from opencivil.core.sprache import T, verbunden
 from opencivil.core.wert import Wert
@@ -403,8 +403,8 @@ def querkraft(p: Protokoll, sw: Stahlwerte, stahl: Stahlquerschnitt, richtungen:
                            Mathe(pruefung), Mathe(fest(s.tau, 0)), s.herkunft,
                            Mathe(fest(V, 1))])
         p.tabelle(
-            kopf=[T("Profil"), Mathe(r"A_v\ \text{oder}\ b\, t"), Mathe(r"[\mathrm{mm}^2]"),
-                  Mathe(r"\text{Beulen}"), Mathe(r"\tau\ [\mathrm{N}/\mathrm{mm}^2]"),
+            kopf=[T("Profil"), Mathe(formeltext((r"A_v\ ", als_text(T("oder")), r"\ b\, t"))), Mathe(r"[\mathrm{mm}^2]"),
+                  Mathe(als_text(T("Beulen"))), Mathe(r"\tau\ [\mathrm{N}/\mathrm{mm}^2]"),
                   T("Stelle"), Mathe(r"V_{Rd}\ [\mathrm{kN}]")],
             zeilen=zeilen, titel=T("Querkraft in {r}: je Profil", r=r), ausrichtung="llrrrlr")
         p.wert(belegen(r, summe * 1e3),

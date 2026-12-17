@@ -39,7 +39,7 @@ from typing import Dict, List, Sequence, Tuple
 
 from opencivil.core.berechnung import Ausfuehrung, Eingabebezug, Eingaben, Kennzahlprozedur
 from opencivil.core.einheiten import EINHEITSLOS, KN, KNM, M, Groesse, fest
-from opencivil.core.latex import Mathe
+from opencivil.core.latex import Mathe, als_text, formeltext
 from opencivil.core.nachweis import (
     NICHT_FUEHRBAR, OHNE_EINWIRKUNG, UNBESCHRAENKT, Fallausgang, Nachweis, NachweisUrteil,
     Vergleich, grade_je_fall,
@@ -248,7 +248,8 @@ class KennzahlenBlechQA(Kennzahlprozedur):
         flaechen = verbund.flaechen_je_gruppe()
         p.tabelle(
             kopf=["Werkstoff", Mathe(r"A\ [\mathrm{mm}^2]"),
-                  Mathe(r"\text{gezogen}" + SPANNUNG), Mathe(r"\text{gedrückt}" + SPANNUNG)],
+                  Mathe(formeltext((als_text(T("gezogen")), SPANNUNG))),
+                  Mathe(formeltext((als_text(T("gedrückt")), SPANNUNG)))],
             zeilen=[[gruppe.name, Mathe(fest(A, 0)), Mathe(fest(zug, 1)), Mathe(fest(druck, 1))]
                     for gruppe, A, zug, druck in zip(verbund.gruppen, flaechen, werte.zug,
                                                      werte.druck)],

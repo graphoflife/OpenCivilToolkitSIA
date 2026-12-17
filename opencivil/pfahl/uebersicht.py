@@ -13,7 +13,7 @@ from __future__ import annotations
 from typing import Dict, List, Optional
 
 from opencivil.core.einheiten import fest
-from opencivil.core.latex import Mathe, Zelle, als_text, angabe
+from opencivil.core.latex import Mathe, Zelle, als_text, angabe, formeltext
 from opencivil.core.protokoll import GleichungBlock, TabellenBlock
 from opencivil.core.sprache import T
 from opencivil.core.wert import Wert
@@ -59,5 +59,5 @@ def widerstandstabelle(aussen: Optional[Aussenbefund],
                    [T("Innerer, Bemessungswert"), Mathe("R_{i,d}"), kn(innen.R_id),
                     kn(innen.R_id_zug)]]
     return TabellenBlock(kopf=[T("Widerstand"), "", Mathe(T(r"\text{{Druck}}\ [\mathrm{{kN}}]")),
-                               Mathe(r"\text{Zug}\ [\mathrm{kN}]")],
+                               Mathe(formeltext((als_text(T("Zug")), r"\ [\mathrm{kN}]")))],
                          zeilen=zeilen, titel=T("Widerstände"), ausrichtung="llrr")

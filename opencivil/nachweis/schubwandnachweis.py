@@ -46,7 +46,7 @@ from opencivil.core.nachweis import (
     NICHT_FUEHRBAR, Nachweis, NachweisUrteil, Vergleich, grade_je_fall,
 )
 from opencivil.core.einheiten import GRAD, KN, KNM, MM, Groesse, fest
-from opencivil.core.latex import Mathe
+from opencivil.core.latex import Mathe, als_text, formeltext
 from opencivil.core.protokoll import Protokoll, Zwischenwerte
 from opencivil.core.sprache import T
 from opencivil.core.wert import Wert, WertDef, grad_als_text
@@ -320,13 +320,15 @@ class Schubwandnachweis(Nachweis):
             "Moment der lotrechten Kräfte um den Schwerpunkt. Gleichung (50) schreibt den "
             "mitgetragenen Teil dem Widerstand zu; hier mindert er die Kraft der Wände – an "
             "der Grenze dasselbe, und nur so verteilt er sich auf mehrere Wände.")
-        p.ansatz(r"V_p = \sum_i F_i \cdot \sin\beta_{p,i} \qquad "
-                 r"F_i = P_{\infty,i}\ \text{wo sie}\ V_{z,Ed}\ \text{mitträgt} \qquad "
-                 r"F_i = P_{max,i}\ \text{wo sie entgegen wirkt}",
+        p.ansatz(formeltext((r"V_p = \sum_i F_i \cdot \sin\beta_{p,i} \qquad "
+                             r"F_i = P_{\infty,i}\ ", als_text(T("wo sie")), r"\ V_{z,Ed}\ ",
+                             als_text(T("mitträgt")), r" \qquad F_i = P_{max,i}\ ",
+                             als_text(T("wo sie entgegen wirkt")))),
                  titel="Lotrechte Kraft der Glieder, und welche Kraft im Glied zählt",
                  referenz=REFERENZ_GLIEDER, name=LOTRECHT)
-        p.ansatz(r"P_{max} = A_p \cdot f_{pd}\ \text{mit Verbund} \qquad "
-                 r"P_{max} = A_p \cdot \sigma_{p0}\ \text{ohne Verbund}",
+        p.ansatz(formeltext((r"P_{max} = A_p \cdot f_{pd}\ ", als_text(T("mit Verbund")),
+                             r" \qquad P_{max} = A_p \cdot \sigma_{p0}\ ",
+                             als_text(T("ohne Verbund")))),
                  titel="Die grösste Kraft im Glied: mit Verbund bis zur Fliessgrenze, ohne "
                        "Verbund die nach dem Spannen",
                  referenz=f"{REFERENZ_UNGUENSTIG}; {NACH_VORGABE}", name=GROESSTE_KRAFT)

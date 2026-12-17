@@ -26,7 +26,7 @@ from typing import TYPE_CHECKING, Dict, Iterable, List, Mapping, Optional, Seque
 
 from opencivil.core.berechnung import Eingabebezug, Eingaben, Prozedur
 from opencivil.core.einheiten import KG_PRO_M3, MM, MM2, Groesse
-from opencivil.core.latex import Mathe
+from opencivil.core.latex import Mathe, als_text
 from opencivil.core.protokoll import Abschnitt, Protokoll, Zwischenwerte
 from opencivil.core.sprache import T
 from opencivil.core.wert import Wert, WertDef
@@ -432,7 +432,7 @@ class Lagenaufbau(Prozedur):
         ergebnis[self.d_distanzhalter.id] = Groesse.aus_si(hoehe, MM)
         p.formel(
             self.d_distanzhalter.belegen(Groesse.aus_si(hoehe, MM)), "@OK - @UK",
-            {"OK": werte.laenge("OK", r"\text{OK innere untere Lage}", unten[0]),
-             "UK": werte.laenge("UK", r"\text{UK innere obere Lage}", oben[1])},
+            {"OK": werte.laenge("OK", als_text(T("OK innere untere Lage")), unten[0]),
+             "UK": werte.laenge("UK", als_text(T("UK innere obere Lage")), oben[1])},
             titel=T("Höhe der Distanzhalter"))
         return ergebnis

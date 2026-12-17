@@ -29,7 +29,8 @@ from abc import ABC, abstractmethod
 from dataclasses import dataclass
 from typing import Callable, ClassVar, List, Mapping, Optional, Tuple
 
-from opencivil.core.latex import Mathe, Zelle
+from opencivil.core.latex import Mathe, Zelle, als_text, formeltext
+from opencivil.core.sprache import T, verbunden
 from opencivil.material.basis import Baustoff
 from opencivil.querschnitt import geometrie as geo
 from opencivil.querschnitt.geometrie import Linienart, Punkt
@@ -202,10 +203,11 @@ class Stabreihe(Bewehrungselement):
     @property
     def menge(self) -> Zelle:
         n = len(self.punkte)
-        return Mathe(rf"{n} \varnothing {self.durchmesser:g}"
-                     + (rf"\ @\ {self.linie.teilung:.1f}" if n > 1 else "")
-                     + (rf"\ (\text{{gewählt }} {self.gewaehlt:g})"
-                        if self.gewaehlt is not None else ""))
+        return Mathe(formeltext((
+            rf"{n} \varnothing {self.durchmesser:g}",
+            rf"\ @\ {self.linie.teilung:.1f}" if n > 1 else "",
+            *((r"\ (", als_text(verbunden((T("gewählt"), ""), " ")), rf" {self.gewaehlt:g})")
+              if self.gewaehlt is not None else ()))))
 
     @property
     def kurzmenge(self) -> Zelle:
@@ -241,10 +243,11 @@ class VerschmierteLinie(Bewehrungselement):
     @property
     def menge(self) -> Zelle:
         if self.aus_staeben is None:
-            return "verschmiert"
+            return T("verschmiert")
         d, s, L = self.aus_staeben
-        return Mathe(rf"\text{{verschmiert: }} \varnothing {d:g}\ @\ {s:g}"
-                     rf"\ \text{{auf}}\ {L:.0f}")
+        return Mathe(formeltext((
+            als_text(verbunden((T("verschmiert:"), ""), " ")), rf" \varnothing {d:g}\ @\ {s:g}\ ",
+            als_text(T("auf", zusammenhang="laenge")), rf"\ {L:.0f}")))
 
     @property
     def kurzmenge(self) -> Zelle:

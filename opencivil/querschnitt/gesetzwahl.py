@@ -56,6 +56,7 @@ from __future__ import annotations
 from dataclasses import dataclass
 from typing import Any, FrozenSet, Mapping, Sequence, Tuple
 
+from opencivil.core.latex import als_text, formeltext
 from opencivil.core.sprache import T, verbunden
 from opencivil.core.wahl import Wahl
 from opencivil.material.arten import JE_ART, rollen
@@ -209,9 +210,10 @@ class Rechenart(Wahl):
     def latex(self) -> str:
         """Der Name als Formeltext -- fuer die Zeile «Rechenwahl» der Herleitung."""
         return {
-            Rechenart.HANDRECHNUNG: r"\text{Handrechnung}",
-            Rechenart.BLOCK: rf"{BLOCKANTEIL} \cdot x\text{{-Vereinfachung}}",
-            Rechenart.PARABEL: r"\text{Präzise ohne Vereinfachung}",
+            Rechenart.HANDRECHNUNG: als_text(T("Handrechnung")),
+            Rechenart.BLOCK: formeltext((rf"{BLOCKANTEIL} \cdot x",
+                                         als_text(T("-Vereinfachung")))),
+            Rechenart.PARABEL: als_text(T("Präzise ohne Vereinfachung")),
         }[self]
 
     @property

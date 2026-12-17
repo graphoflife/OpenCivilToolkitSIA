@@ -35,7 +35,7 @@ from opencivil.core.berechnung import (
     Berechnung, Eingabebezug, Eingaben, Prozedur, Vorgabe,
 )
 from opencivil.core.einheiten import EINHEITSLOS, GRAD, MIO_MM4, MM, MM2, Groesse
-from opencivil.core.latex import Mathe, als_text
+from opencivil.core.latex import Mathe, als_text, formeltext
 from opencivil.core.protokoll import (
     Abschnitt, GleichungBlock, Protokoll, TabellenBlock, Zwischenwerte,
 )
@@ -451,8 +451,8 @@ class Querschnittsanalyse(Rechenobjekt):
         p.annahme(T("I_T nach St. Venant am Bruttoquerschnitt, ungerissen und ohne Bewehrung, "
                     "numerisch aus der Spannungsfunktion von Prandtl (nach Vorgabe, nicht "
                     "nachgeschlagen)."))
-        p.ansatz(r"\nabla^2 \phi = -2 \qquad \phi = 0 \ \text{am Rand} \qquad "
-                 r"\oint_k \frac{\partial \phi}{\partial n}\, ds = -2\, A_k",
+        p.ansatz(formeltext((r"\nabla^2 \phi = -2 \qquad \phi = 0 \ ", als_text(T("am Rand")),
+                             r" \qquad \oint_k \frac{\partial \phi}{\partial n}\, ds = -2\, A_k")),
                  titel="Spannungsfunktion von Prandtl; am Rand des Hohlraums k ist φ = φ_k",
                  name="Spannungsfunktion von Prandtl")
         p.ansatz(r"I_T = 2 \int_A \phi\, dA + 2 \sum_k \phi_k\, A_k",

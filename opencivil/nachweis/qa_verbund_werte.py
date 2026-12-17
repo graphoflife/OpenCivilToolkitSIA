@@ -40,7 +40,7 @@ from typing import List, Optional, Sequence, Tuple
 
 from opencivil.core.berechnung import Eingabebezug, Eingaben
 from opencivil.core.einheiten import fest
-from opencivil.core.latex import Mathe
+from opencivil.core.latex import Mathe, als_text, formeltext
 from opencivil.core.protokoll import Protokoll, Zwischenwerte
 from opencivil.core.sprache import T, aufgezaehlt
 from opencivil.core.wert import Wert
@@ -220,7 +220,8 @@ def festigkeiten(p: Protokoll, werte: Verbundwerte) -> None:
              referenz=REFERENZ_FESTIGKEIT, name="Festigkeiten im Verbundquerschnitt")
     p.tabelle(
         kopf=["Werkstoff", "Art", Mathe(r"f_k" + SPANNUNG), Mathe(r"\gamma"),
-              Mathe(r"\text{gezogen}" + SPANNUNG), Mathe(r"\text{gedrückt}" + SPANNUNG)],
+              Mathe(formeltext((als_text(T("gezogen")), SPANNUNG))),
+                  Mathe(formeltext((als_text(T("gedrückt")), SPANNUNG)))],
         zeilen=[[gruppe.name, verbund.art(g).beschriftung, Mathe(fest(werte.kennwert(g), 0)),
                  Mathe(fest(werte.gamma(g), 2)), Mathe(fest(zug, 1)), Mathe(fest(druck, 1))]
                 for g, (gruppe, (zug, druck)) in enumerate(zip(verbund.gruppen,

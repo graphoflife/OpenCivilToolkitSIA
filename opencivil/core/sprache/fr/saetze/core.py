@@ -81,4 +81,5 @@ SAETZE: Dict[str, str] = {
         (
             "« {trenner} » ne s’écrit pas de la même façon dans toutes les langues – utiliser "
             "[Vorlage:un]."),
+    "in|einheit": "en",
 }

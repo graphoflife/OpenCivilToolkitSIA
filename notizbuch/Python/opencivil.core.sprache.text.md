@@ -1,5 +1,5 @@
 ---
-erzeugt: a59805bf3a01
+erzeugt: e6a0b5fb08e8
 art: modul
 tags: [modul]
 ---
@@ -456,6 +456,24 @@ Ob `wort` ein Formelzeichen ist, kein Wort: ein einzelner Buchstabe
 (h, b), eines mit Index (f_ck, α_min) oder eines mit einem griechischen
 Buchstaben (γ, Δt).
 
+### Uebersetzbar
+
+```python
+class Uebersetzbar
+```
+
+Ein Ding ausser einem Satz, das am Ausgang ([[opencivil.core.sprache.text#Uebersetzbar.auf|auf]]) in die Sprache
+kommt: etwa eine Zelle mit Mathematik, in der ein Wort steht
+([[opencivil.core.latex#Mathe|Mathe]]). [[opencivil.core.sprache.text#Uebersetzbar.auf|auf]] gibt es in
+`sprache` zurück – ein neues, oder sich selbst, wo nichts zu
+übersetzen ist.
+
+#### Uebersetzbar.auf
+
+```python
+def auf(self, sprache: str) -> Any
+```
+
 ### auf
 
 ```python
@@ -514,6 +532,7 @@ Text ganz – so kommt er am Ausgang übersetzt an –, sonst ihr Text.
 
 ## Gebraucht von
 
+- [[opencivil.core.latex]]
 - [[opencivil.core.sprache]]
 - [[opencivil.core.sprache.lexikon]]
 - [[opencivil.core.sprache.teile]]

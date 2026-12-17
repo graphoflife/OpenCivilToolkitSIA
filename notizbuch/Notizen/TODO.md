@@ -30,8 +30,14 @@ Entschieden (Benutzer, 2026-12-17):
 - [x] 8.1 Messen (2026-12-17): die Probe zeigt die Herleitung ohne Wiederholungen
       (`--zeigen herleitung`, `--nur`); `titel=` in f-Strings zählte die
       Sperrklinke schon
-- [ ] 8.2 Wörter in Formeln: `als_text` gibt einen Satz, `formeltext`,
-      `urteil`, `Mathe` mit Satz, die von Hand gesetzten `\text{…}`
+- [x] 8.2 Wörter in Formeln (2026-12-17): `als_text` gibt einen Satz
+      (`TextInFormel`), `formeltext` verbindet LaTeX-Stücke, ohne ihn zu
+      verlieren; das Urteil, «in» der Einheiten, die Fälle der
+      Werkstoffgesetze, `Mathe` mit Satz, das Einsetzen der Symbole. Die
+      Probe nimmt den Index eines Zeichens aus. 27 472 → 24 417 Zeilen
+      - [ ] Fürs Gegenlesen: «wo sie V mitträgt» ist «where it carries part
+            of V too», «là où il porte une part de V lui aussi», «dove porta
+            una parte di V anch’esso»; «x-Vereinfachung» «x-simplification»
 - [ ] 8.3 Normstellen: `normstelle(text, sprache)` mit Wortschatz, ein Test
 - [ ] 8.4 Das Gemeinsame: Gliederung, Herkunft, «Verwendete Formeln»,
       Abschnittstitel, Angaben der Karten

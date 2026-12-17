@@ -1,5 +1,5 @@
 ---
-erzeugt: 04f7802333c1
+erzeugt: 8b80bd200372
 art: modul
 tags: [modul]
 ---
@@ -707,7 +707,10 @@ Ergebnis unendlich, was die Auswertung sauber ueberspringt.
 - `K_SIGMA_LATEX = '\\max\\left(1;\\ \\frac{@E_c}{400 \\cdot @f_c}\\right)'` – Dieselbe Regel als Formel, fuer die Herleitung – mit `@E_c` und `@f_c`.
 - `K_SIGMA_SEITE = 'Beiwert der Parabel'` – Ihre Seite im Notizbuch – eine fuer jede Herleitung, die sie anschreibt, mit welchem Modul auch immer.
 - `STAHL_NUR_ZUG = 'Betonstahl nur auf Zug'` – Die Seite im Notizbuch fuer den Stahl der Handrechnung, der nur Zug traegt.
-- `_JENSEITS_BETON = ' 0 & |\\varepsilon_c| > \\varepsilon_{c2d} \\quad (\\text{jenseits d…` – Was jenseits der Bruchstauchung gilt – als Fall in der Formel der Parabel.
+- `_BRUCHSTAUCHUNG = als_text(T('jenseits der Bruchstauchung'))` – Die Wörter in den Fällen der Gesetze, in jeder Sprache ([[opencivil.core.latex#als_text|als_text]]).
+- `_BRUCHDEHNUNG = als_text(T('jenseits der Bruchdehnung'))`
+- `_GEBROCHEN = als_text(T('sonst (gebrochen)'))`
+- `_JENSEITS_BETON = formeltext((' 0 & |\\varepsilon_c| > \\varepsilon_{c2d} \\quad (', _B…` – Was jenseits der Bruchstauchung gilt – als Fall in der Formel der Parabel.
 - `BLOCKANTEIL = 0.85` – Anteil der Druckzonenhoehe, ueber den der Spannungsblock wirkt. Steht hier und nirgends sonst: die Handrechnung der Platte, ihr Duktilitaetsnachweis, das Diagramm der Werkstoffgesetze und der gezeichnete Querschnitt meinen alle denselben Block.
 
 ## Braucht

@@ -5,11 +5,11 @@
    "oberflaeche": 0
   },
   "bericht jeder nachweis": {
-   "herleitung": 13440,
+   "herleitung": 12010,
    "oberflaeche": 0
   },
   "bericht startbeispiel": {
-   "herleitung": 1261,
+   "herleitung": 1139,
    "oberflaeche": 0
   },
   "claude arten": {
@@ -513,7 +513,7 @@
    "oberflaeche": 0
   },
   "claude herleitung": {
-   "herleitung": 120,
+   "herleitung": 106,
    "oberflaeche": 0
   },
   "claude projekte": {
@@ -522,7 +522,7 @@
   },
   "claude rechnen": {
    "herleitung": 0,
-   "oberflaeche": 5
+   "oberflaeche": 4
   },
   "claude sandbox_zuruecksetzen": {
    "herleitung": 0,
@@ -545,11 +545,11 @@
    "oberflaeche": 0
   },
   "rechnen jeder nachweis": {
-   "herleitung": 11795,
+   "herleitung": 10414,
    "oberflaeche": 8
   },
   "rechnen startbeispiel": {
-   "herleitung": 856,
+   "herleitung": 748,
    "oberflaeche": 0
   }
  },
@@ -579,7 +579,7 @@
   "opencivil/core/einheiten.py": 12,
   "opencivil/core/formelbaum.py": 13,
   "opencivil/core/klartext.py": 4,
-  "opencivil/core/latex.py": 11,
+  "opencivil/core/latex.py": 10,
   "opencivil/core/nachweis.py": 3,
   "opencivil/core/protokoll.py": 2,
   "opencivil/core/rechenobjekt.py": 2,
@@ -701,7 +701,7 @@
   "opencivil/nachweis/rissgroessen.py": 34,
   "opencivil/nachweis/risskraftnachweis.py": 2,
   "opencivil/nachweis/schiefe_biegung.py": 19,
-  "opencivil/nachweis/schubwandnachweis.py": 45,
+  "opencivil/nachweis/schubwandnachweis.py": 43,
   "opencivil/nachweis/spannungsbegrenzung.py": 22,
   "opencivil/nachweis/spannungsgrenzen.py": 10,
   "opencivil/nachweis/sproedes_versagen.py": 2,
@@ -770,22 +770,21 @@
   "opencivil/projekt/stabilitaet.py": 2,
   "opencivil/projekt/staebe.py": 4,
   "opencivil/querschnitt/abtrennen.py": 2,
-  "opencivil/querschnitt/analyse.py": 20,
+  "opencivil/querschnitt/analyse.py": 19,
   "opencivil/querschnitt/bauweise.py": 4,
-  "opencivil/querschnitt/bewehrungselemente.py": 1,
   "opencivil/querschnitt/fasern.py": 2,
   "opencivil/querschnitt/geometrie.py": 13,
-  "opencivil/querschnitt/gesetzwahl.py": 4,
+  "opencivil/querschnitt/gesetzwahl.py": 2,
   "opencivil/querschnitt/interaktion.py": 2,
-  "opencivil/querschnitt/lagenaufbau.py": 9,
+  "opencivil/querschnitt/lagenaufbau.py": 7,
   "opencivil/querschnitt/platte.py": 6,
   "opencivil/querschnitt/profilblech.py": 1,
   "opencivil/querschnitt/schubwaende.py": 5,
-  "opencivil/querschnitt/spannglieder.py": 40,
+  "opencivil/querschnitt/spannglieder.py": 37,
   "opencivil/querschnitt/torsion.py": 1,
   "opencivil/querschnitt/vorlagen.py": 11,
   "opencivil/querschnitt/werkstoffe.py": 3,
-  "opencivil/querschnitt/werkstoffgesetz.py": 39,
+  "opencivil/querschnitt/werkstoffgesetz.py": 33,
   "opencivil/querschnitt/widerstandsflaeche.py": 1,
   "opencivil/querschnitt/zeichnung.py": 18,
   "opencivil/spannungsanalyse/analysen.py": 2,

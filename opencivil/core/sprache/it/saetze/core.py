@@ -76,4 +76,5 @@ SAETZE: Dict[str, str] = {
         "{paket}: «{satz}» compare in due parti, una delle quali «{teil}».",
     "«{trenner}» steht nicht in jeder Sprache gleich – dafür eine Vorlage.":
         "«{trenner}» non si scrive allo stesso modo in tutte le lingue – usare [Vorlage:un].",
+    "in|einheit": "in",
 }

@@ -1,5 +1,5 @@
 ---
-erzeugt: 9546822dda49
+erzeugt: 8d6b77fe38e4
 art: modul
 tags: [modul]
 ---
@@ -352,6 +352,7 @@ Eine Stablinie der Beschreibung mit ihren aufgeloesten Staeben `linie`
 ## Braucht
 
 - [[opencivil.core.latex]]
+- [[opencivil.core.sprache]]
 - [[opencivil.material.basis]]
 - [[opencivil.querschnitt.geometrie]]
 - [[opencivil.querschnitt.interaktion]]

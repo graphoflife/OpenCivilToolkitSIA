@@ -1,5 +1,5 @@
 ---
-erzeugt: 00f97d9ed8ab
+erzeugt: 6ec9aa9c3102
 art: modul
 tags: [modul]
 ---
@@ -68,13 +68,52 @@ ein, damit 'Ueberdeckung' auch als 'Überdeckung' gesetzt werden kann.
 def als_text(text: str) -> str
 ```
 
-Verpackt deutschen Klartext fuer die Mathematikumgebung.
+Verpackt Klartext fuer die Mathematikumgebung.
 
 **Immer hierdurch**, nie `\text{...}` von Hand um eine Zeichenkette
 legen, die nicht buchstabiert im Quelltext steht. Namen kommen aus dem
 Projekt oder aus einer Berechnung und enthalten Zeichen wie `_`, die auch
 im Textmodus Befehle sind: `M_Rd(N=0)` bringt KaTeX zum Abbruch, und
 dann steht im Bericht der rohe Quelltext statt der Beschriftung.
+
+Ein Satz ([[opencivil.core.sprache.text#Satz|Satz]]) bleibt einer
+([[opencivil.core.latex#TextInFormel|TextInFormel]]): in jeder Sprache erst uebersetzt, dann
+maskiert. Bis 2026-12-17 wurde er hier gewoehnlicher, deutscher Text.
+Wo er in einer Formel steht, verbindet sie [[opencivil.core.latex#formeltext|formeltext]].
+
+### TextInFormel
+
+```python
+class TextInFormel(Satz)
+```
+
+`\text{…}` um einen Satz ([[opencivil.core.latex#als_text|als_text]]), in jeder Sprache maskiert.
+
+- `satz: Satz`
+
+### Formeltext
+
+```python
+class Formeltext(Satz)
+```
+
+Eine Formel aus Stuecken LaTeX, von denen manche Saetze sind
+([[opencivil.core.latex#formeltext|formeltext]]): in jeder Sprache dieselben Stuecke, die Saetze
+uebersetzt. Der Rahmen ist keine Vorlage – er hat keine Woerter.
+
+- `teile: Tuple[str, ...]`
+- `trenner: str`
+
+### formeltext
+
+```python
+def formeltext(teile: Sequence[str], trenner: str='') -> str
+```
+
+`trenner.join(teile)` fuer LaTeX, das die Saetze darin behaelt – etwa
+das Urteil hinter einem Nachweis, `\Rightarrow \text{erfüllt}`. Ein
+f-String oder `join` gaebe gewoehnlichen, deutschen Text. Ohne Satz
+unter den Teilen gewoehnlicher Text.
 
 ### ohne_namen_im_index
 
@@ -105,7 +144,9 @@ Ersetzt alle Platzhalter mittels `(name, hoch, nach_rechenzeichen) -> str`.
 `hoch` sagt, ob hinter dem Platzhalter ein Exponent steht: `@h^{2}`
 braucht mit Zahl und Einheit eine Klammer, `(300 mm)^2` und nicht
 `300 mm^2`. `nach_rechenzeichen`, ob davor ein Rechenzeichen steht –
-dann braucht eine negative Zahl eine.
+dann braucht eine negative Zahl eine. Ist ein Ersatz ein Satz – ein
+Symbol mit einem Wort, `\text{OK innere untere Lage}` –, bleibt die
+Formel einer ([[opencivil.core.latex#formeltext|formeltext]]).
 
 ### platzhalter_symbol
 
@@ -298,7 +339,7 @@ mitzaehlten.
 def urteil(erfuellt: bool) -> str
 ```
 
-Das Urteil hinter einem Nachweis – ein Wortlaut fuer alle.
+Das Urteil hinter einem Nachweis – ein Wortlaut fuer alle, in jeder Sprache.
 
 ### angabe
 
@@ -358,7 +399,7 @@ Das Urteil steht hinter dem Erfüllungsgrad, wie bei [[opencivil.core.latex#verg
 
 ```python
 @dataclass(frozen=True)
-class Mathe
+class Mathe(Uebersetzbar)
 ```
 
 Eine Tabellenzelle, die Mathematik ist – Symbol, Einheit, Formel.
@@ -376,7 +417,18 @@ die Oberflaeche las den Text per regulaerem Ausdruck wieder heraus.
 Welche Art eine Zelle hat, weiss nur, wer sie schreibt – also sagt sie
 es.
 
+Steht ein Wort darin, ist `latex` ein Satz ([[opencivil.core.latex#formeltext|formeltext]]), und
+die Zelle kommt am Ausgang uebersetzt an ([[opencivil.core.latex#Mathe.auf|auf]]).
+
 - `latex: str`
+
+#### Mathe.auf
+
+```python
+def auf(self, sprache: str) -> 'Mathe'
+```
+
+Die Zelle in `sprache` – sie selbst, wo kein Satz darin steht.
 
 ### zelle_latex
 
@@ -445,6 +497,7 @@ Leser sieht alle Zweige und erkennt, welcher gegriffen hat.
 ## Braucht
 
 - [[opencivil.core.einheiten]]
+- [[opencivil.core.sprache.text]]
 - [[opencivil.core.wert]]
 
 ## Gebraucht von
@@ -511,6 +564,7 @@ Leser sieht alle Zweige und erkennt, welcher gegriffen hat.
 - [[opencivil.pfahl.uebersicht]]
 - [[opencivil.querschnitt.analyse]]
 - [[opencivil.querschnitt.bewehrungselemente]]
+- [[opencivil.querschnitt.gesetzwahl]]
 - [[opencivil.querschnitt.lagenaufbau]]
 - [[opencivil.querschnitt.profilblech]]
 - [[opencivil.querschnitt.spannglieder]]

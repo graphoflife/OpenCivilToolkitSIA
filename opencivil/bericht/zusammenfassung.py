@@ -40,7 +40,7 @@ from typing import TYPE_CHECKING, Any, Callable, Dict, List, Optional, Sequence,
 
 from opencivil.core.nachweis import NachweisUrteil, Stand, gesamturteil
 from opencivil.core.einheiten import MM, MM2, Groesse, fest
-from opencivil.core.latex import Mathe, Zelle, als_text
+from opencivil.core.latex import Mathe, Zelle, als_text, formeltext
 from opencivil.core.protokoll import (
     Block, GleichungBlock, HinweisArt, HinweisBlock, TabellenBlock, TextBlock,
 )
@@ -729,7 +729,7 @@ def bewehrungsuebersicht(qs: Plattenquerschnitt, werte: Dict[str, Wert]) -> Tabe
         # auch hergeleitet wird -- in einer Übersicht ist er nur Ballast;
         # seine Spalte A_s bleibt darum leer (Benutzer, 2026-11-25).
         menge_y = (b.abstand_y.formatiert(0) if b.ueber_abstand_y
-                   else rf"{b.anzahl_y:g}\,\text{{Stk}}")
+                   else formeltext((rf"{b.anzahl_y:g}\,", als_text(T("Stk")))))
         zeilen.append([
             "Querkraftbewehrung",
             "x/y",

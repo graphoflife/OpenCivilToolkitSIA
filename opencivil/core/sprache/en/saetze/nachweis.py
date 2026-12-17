@@ -1037,4 +1037,10 @@ SAETZE: Dict[str, str] = {
     "Schub aus Querkraft und Torsion im Holz":
         "[Schub:Sg] from [Querkraft:sg] and [Torsion:sg] in the [Holz:sg]",
     "{gleichung}, {was}.": "{gleichung}, {was}.",
+    "Beulen": "[Beulen:Sg]",
+    "gezogen": "in tension",
+    "je": "per",
+    "wo sie": "where it carries part of",
+    "wo sie entgegen wirkt": "where it acts against it",
+    "mitträgt": "too",
 }

@@ -699,6 +699,21 @@ def ist_zeichen(wort: str) -> bool:
 _SCHLICHT = frozenset({str, int, float, bool, type(None)})
 
 
+class Uebersetzbar:
+    """
+    Ein Ding ausser einem Satz, das am Ausgang (:func:`auf`) in die Sprache
+    kommt: etwa eine Zelle mit Mathematik, in der ein Wort steht
+    (:class:`~opencivil.core.latex.Mathe`). :meth:`auf` gibt es in
+    ``sprache`` zurück -- ein neues, oder sich selbst, wo nichts zu
+    übersetzen ist.
+    """
+
+    __slots__ = ()
+
+    def auf(self, sprache: str) -> Any:
+        raise NotImplementedError
+
+
 def auf(daten: Any, sprache: str) -> Any:
     """
     ``daten``, wie sie den Kern verlassen: jeder Satz (:class:`Satz`) darin
@@ -715,7 +730,7 @@ def auf(daten: Any, sprache: str) -> Any:
 def _auf(daten: Any, sprache: str) -> Any:
     if type(daten) in _SCHLICHT:
         return daten
-    if isinstance(daten, (Satz, Gemischt)):
+    if isinstance(daten, (Satz, Gemischt, Uebersetzbar)):
         return daten.auf(sprache)
     if isinstance(daten, dict):
         werte = _neu(daten.values(), sprache)

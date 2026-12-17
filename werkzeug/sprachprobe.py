@@ -80,6 +80,10 @@ _NORMTEIL = (r"(?:\d+(?:\.\d+)*|\(\d+\)|Tabellen? \w+(?: und \w+)?|Figur \w+|"
              r"Gl\. \(\d+\)|Anhang \w+)")
 _NORMSTELLE = re.compile(rf"SIA \d{{3}}(?:[-/]\d)?(?::\d{{4}})?(?:[,;] {_NORMTEIL})*")
 
+#: Der Index eines Formelzeichens und ein Name in ``\mathrm{…}``: ``N_{Ed,\text{quasi-ständig}}``,
+#: ``\mathrm{Litze}`` -- ein Formelzeichen bleibt in jeder Sprache (Benutzer, 2026-12-17).
+_INDEX = re.compile(r"_\{(?:[^{}]|\{(?:[^{}]|\{[^{}]*\})*\})*\}|\\mathrm\{[^{}]*\}")
+
 #: Die Sprachen, in denen die Probe Rückfälle sucht.
 UEBERSETZT = tuple(s for s in SPRACHEN if s != "de")
 
@@ -156,7 +160,8 @@ def deutsche_zeilen(daten: Any, herleitung: bool = False,
                 yield from gehen(innen, teil, wo)
         elif isinstance(wert, str):
             for z in _ohne_marken(wert).splitlines():
-                if sprachquellen.deutsch(_NORMSTELLE.sub(" ", _ohne_gespeichertes(z, texte))):
+                if sprachquellen.deutsch(_INDEX.sub(" ", _NORMSTELLE.sub(
+                        " ", _ohne_gespeichertes(z, texte)))):
                     yield teil, wo, z.strip()
 
     yield from gehen(daten, TEILE[1] if herleitung else TEILE[0], "")

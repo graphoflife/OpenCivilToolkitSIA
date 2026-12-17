@@ -1,5 +1,5 @@
 ---
-erzeugt: cc13d9c31271
+erzeugt: a3bab233e0e5
 art: modul
 tags: [modul]
 ---
@@ -585,6 +585,8 @@ Die Werte eines Glieds, hergeleitet – und seine Zeile der Tabelle.
 
 ## Konstanten
 
+- `_ENTSPANNT = als_text(T('entspannt'))` – Die Wörter in den Fällen der Gesetze, in jeder Sprache.
+- `_BRUCHDEHNUNG = als_text(T('jenseits der Bruchdehnung'))`
 - `REFERENZ_WIDERSTAND = 'SIA 262:2025, 4.1.5.5.1'`
 - `REFERENZ_VORDEHNUNG = 'SIA 262:2025, 4.1.5.1.5'`
 - `REFERENZ_OHNE_VERBUND = 'SIA 262:2025, 4.1.5.1.6'`

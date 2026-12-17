@@ -7099,6 +7099,9 @@
         "LatexFehler",
         "text_latex",
         "als_text",
+        "TextInFormel",
+        "Formeltext",
+        "formeltext",
         "ohne_namen_im_index",
         "platzhalter_namen",
         "_ersetzen",
@@ -7125,6 +7128,7 @@
         "vergleich",
         "bedingung",
         "Mathe",
+        "Mathe.auf",
         "zelle_latex",
         "tabelle",
         "fallunterscheidung"
@@ -7473,6 +7477,8 @@
         "satzanfang",
         "_einbuchstabig",
         "ist_zeichen",
+        "Uebersetzbar",
+        "Uebersetzbar.auf",
         "auf",
         "_neu",
         "meldung_von"

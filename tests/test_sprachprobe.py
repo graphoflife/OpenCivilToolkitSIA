@@ -42,6 +42,14 @@ class TestLeser(unittest.TestCase):
                           ("oberflaeche", "zeilen", "Noch nicht übersetzt"),
                           ("herleitung", "titel", "Biegung")])
 
+    def test_der_index_eines_zeichens_zaehlt_nicht(self):
+        """Ein Formelzeichen bleibt in jeder Sprache, auch mit einem Wort im Index."""
+        antwort = {"latex": [r"N_{Ed,\text{quasi-ständig}} = 5\,\mathrm{kN}",
+                             r"\sigma_{\mathrm{Litze}} \le f_{pd}",
+                             r"\sum_{\text{Stäbe}} k = 0 \quad \text{erfüllt}"]}
+        self.assertEqual(probe.deutsch_in(antwort)["herleitung"],
+                         [r"\sum_{\text{Stäbe}} k = 0 \quad \text{erfüllt}"])
+
     def test_gespeichertes_zaehlt_nicht(self):
         """Den Namen gab der Benutzer: er steht in jeder Sprache, wie er ihn schrieb."""
         from opencivil.projekt import Projekt

@@ -57,7 +57,7 @@ import math
 from dataclasses import dataclass, field
 from typing import Callable, ClassVar, Mapping, Optional, Tuple
 
-from opencivil.core.latex import angabe
+from opencivil.core.latex import als_text, angabe, formeltext
 from opencivil.core.protokoll import Protokoll, Zwischenwerte
 from opencivil.core.sprache import T
 from opencivil.core.wert import Wert
@@ -117,9 +117,14 @@ def anteil_punkt_c(eps_c1d: float, eps_c2d: float) -> float:
 #: Die Seite im Notizbuch fuer den Stahl der Handrechnung, der nur Zug traegt.
 STAHL_NUR_ZUG = "Betonstahl nur auf Zug"
 
+#: Die Wörter in den Fällen der Gesetze, in jeder Sprache (:func:`als_text`).
+_BRUCHSTAUCHUNG = als_text(T("jenseits der Bruchstauchung"))
+_BRUCHDEHNUNG = als_text(T("jenseits der Bruchdehnung"))
+_GEBROCHEN = als_text(T("sonst (gebrochen)"))
+
 #: Was jenseits der Bruchstauchung gilt -- als Fall in der Formel der Parabel.
-_JENSEITS_BETON = (r" 0 & |\varepsilon_c| > \varepsilon_{c2d} \quad "
-                   r"(\text{jenseits der Bruchstauchung}) \\[1ex]")
+_JENSEITS_BETON = formeltext((r" 0 & |\varepsilon_c| > \varepsilon_{c2d} \quad (",
+                              _BRUCHSTAUCHUNG, r") \\[1ex]"))
 
 
 def _gebaut(gesetz, funktion: Funktion) -> None:
@@ -260,16 +265,15 @@ class Betongesetz(Gesetz):
 
     def latex(self, f: str = "f_{cd}") -> str:
         """Als Formel -- ``f`` ist das Zeichen der Festigkeit, ``f_{ck}`` bei charakteristischen Werten."""
-        return (
+        return formeltext((
             r"\sigma_c(\varepsilon_c) = \begin{cases}"
             rf" -{f} \cdot \dfrac{{k_\sigma\,\eta - \eta^2}}{{1 + (k_\sigma - 2)\,\eta}}"
             r" & 0 \le |\varepsilon_c| \le \varepsilon_{c1d},\ "
             r"\eta = \dfrac{|\varepsilon_c|}{\varepsilon_{c1d}} \\[2ex]"
-            rf" -{f} & \varepsilon_{{c1d}} < |\varepsilon_c| \le \varepsilon_{{c2d}} \\[1ex]"
-            + _JENSEITS_BETON
-            + r" 0 & \varepsilon_c > 0 \quad (\text{Zug, gerissen})"
-            r" \end{cases}"
-        )
+            rf" -{f} & \varepsilon_{{c1d}} < |\varepsilon_c| \le \varepsilon_{{c2d}} \\[1ex]",
+            _JENSEITS_BETON,
+            r" 0 & \varepsilon_c > 0 \quad (", als_text(T("Zug, gerissen")), r")"
+            r" \end{cases}"))
 
 
 #: Anteil der Druckzonenhoehe, ueber den der Spannungsblock wirkt. Steht hier
@@ -351,15 +355,14 @@ class Spannungsblock(Gesetz):
 
     def latex(self, f: str = "f_{cd}") -> str:
         """Als Formel -- ``f`` ist das Zeichen der Festigkeit, ``f_{ck}`` bei charakteristischen Werten."""
-        return (
+        return formeltext((
             r"\sigma_c(\varepsilon_c) = \begin{cases}"
             r" 0 & \varepsilon_c > -(1 - " + f"{BLOCKANTEIL}" + r") \cdot \varepsilon_{c2d} \\[1ex]"
             rf" -{f} & -\varepsilon_{{c2d}} \le \varepsilon_c \le -(1 - "
             + f"{BLOCKANTEIL}" + r") \cdot \varepsilon_{c2d}"
-            + r" \\[1ex] 0 & \varepsilon_c < -\varepsilon_{c2d} \quad "
-            r"(\text{jenseits der Bruchstauchung})"
-            r" \end{cases}"
-        )
+            + r" \\[1ex] 0 & \varepsilon_c < -\varepsilon_{c2d} \quad (",
+            _BRUCHSTAUCHUNG, r")"
+            r" \end{cases}"))
 
 
 @dataclass(frozen=True)
@@ -408,13 +411,12 @@ class Stahlgesetz(Gesetz):
 
     def latex(self, zug: str = "f_{yd}", druck: str = "f_{yd}^{-}") -> str:
         """Als Formel -- ``zug`` und ``druck`` sind die Zeichen der Plateaus."""
-        return (
+        return formeltext((
             r"\sigma_s(\varepsilon_s) = \begin{cases}"
             rf" \min(E_s\,\varepsilon_s;\ {zug}) & 0 \le \varepsilon_s \le \varepsilon_{{ud}} \\[1ex]"
             rf" \max(E_s\,\varepsilon_s;\ -{druck}) & -\varepsilon_{{ud}} \le \varepsilon_s < 0"
-            r" \\[1ex] 0 & |\varepsilon_s| > \varepsilon_{ud} \quad (\text{jenseits der Bruchdehnung})"
-            r" \end{cases}"
-        )
+            r" \\[1ex] 0 & |\varepsilon_s| > \varepsilon_{ud} \quad (", _BRUCHDEHNUNG, r")"
+            r" \end{cases}"))
 
 
 @dataclass(frozen=True)
@@ -451,13 +453,12 @@ class StahlNurZug(Stahlgesetz):
 
     def latex(self, zug: str = "f_{yd}", druck: str = "") -> str:
         """Als Formel -- ``zug`` ist das Zeichen des Plateaus; ein Druckplateau gibt es nicht."""
-        return (
+        return formeltext((
             r"\sigma_s(\varepsilon_s) = \begin{cases}"
             rf" \min(E_s\,\varepsilon_s;\ {zug}) & 0 < \varepsilon_s \le \varepsilon_{{ud}} \\[1ex]"
-            r" 0 & \varepsilon_s \le 0 \quad (\text{gedrückt: weggelassen})"
-            r" \\[1ex] 0 & \varepsilon_s > \varepsilon_{ud} \quad (\text{jenseits der Bruchdehnung})"
-            r" \end{cases}"
-        )
+            r" 0 & \varepsilon_s \le 0 \quad (", als_text(T("gedrückt: weggelassen")), r")"
+            r" \\[1ex] 0 & \varepsilon_s > \varepsilon_{ud} \quad (", _BRUCHDEHNUNG, r")"
+            r" \end{cases}"))
 
 
 @dataclass(frozen=True)
@@ -485,13 +486,13 @@ class Baustahlgesetz(Stahlgesetz):
 
     def latex(self, zug: str = "f_{yd}", druck: str = "") -> str:
         """Als Formel -- ``zug`` ist das Zeichen der Streckgrenze, auf Druck dieselbe."""
-        return (
+        return formeltext((
             r"\sigma_a(\varepsilon_a) = \begin{cases}"
             rf" \operatorname{{sgn}}(\varepsilon_a) \cdot \min(E_a\,|\varepsilon_a|;\ {zug})"
             r" & |\varepsilon_a| \le \varepsilon_{ud} \\[1ex]"
-            r" 0 & |\varepsilon_a| > \varepsilon_{ud} \quad (\text{jenseits der Grenzdehnung})"
-            r" \end{cases}"
-        )
+            r" 0 & |\varepsilon_a| > \varepsilon_{ud} \quad (",
+            als_text(T("jenseits der Grenzdehnung")), r")"
+            r" \end{cases}"))
 
 
 class Profilblechgesetz(Baustahlgesetz):
@@ -555,13 +556,12 @@ class Spannstahlgesetz(Gesetz):
 
     def latex(self, zug: str = "f_{pd}") -> str:
         """Als Formel -- ``zug`` ist das Zeichen der Fliessgrenze."""
-        return (
+        return formeltext((
             r"\sigma_p(\varepsilon_p) = \begin{cases}"
             rf" \min(E_p\,\varepsilon_p;\ {zug}) & 0 < \varepsilon_p \le \varepsilon_{{ud}} \\[1ex]"
-            r" 0 & \varepsilon_p \le 0 \quad (\text{gedrückt: trägt nicht})"
-            r" \\[1ex] 0 & \varepsilon_p > \varepsilon_{ud} \quad (\text{jenseits der Bruchdehnung})"
-            r" \end{cases}"
-        )
+            r" 0 & \varepsilon_p \le 0 \quad (", als_text(T("gedrückt: trägt nicht")), r")"
+            r" \\[1ex] 0 & \varepsilon_p > \varepsilon_{ud} \quad (", _BRUCHDEHNUNG, r")"
+            r" \end{cases}"))
 
 
 @dataclass(frozen=True)
@@ -617,11 +617,10 @@ class Holzgesetz(Gesetz):
 
     def latex(self, f_t: str = "f_{t,0,d}", f_c: str = "f_{c,0,d}", E: str = "E_{0,mean}") -> str:
         """Als Formel, mit den Zeichen der Festigkeiten und des Moduls."""
-        return (
+        return formeltext((
             r"\sigma(\varepsilon) = \begin{cases}"
             rf" {E}\,\varepsilon & -\frac{{{f_c}}}{{{E}}} \le \varepsilon \le \frac{{{f_t}}}{{{E}}}"
-            r" \\[1ex] 0 & \text{sonst (gebrochen)} \end{cases}"
-        )
+            r" \\[1ex] 0 & ", _GEBROCHEN, r" \end{cases}"))
 
 
 @dataclass(frozen=True)
@@ -671,11 +670,10 @@ class HolzPlastisch(Holzgesetz):
     def latex(self, f_t: str = "f_{t,0,d}", f_c: str = "f_{c,0,d}", E: str = "E_{0,mean}",
               eps_cu: str = r"\varepsilon_{cu}") -> str:
         """Als Formel -- wie :meth:`Holzgesetz.latex`, mit der Grenzstauchung."""
-        return (
+        return formeltext((
             r"\sigma(\varepsilon) = \begin{cases}"
             rf" \max({E}\,\varepsilon;\ -{f_c}) & -{eps_cu} \le \varepsilon \le \frac{{{f_t}}}{{{E}}}"
-            r" \\[1ex] 0 & \text{sonst (gebrochen)} \end{cases}"
-        )
+            r" \\[1ex] 0 & ", _GEBROCHEN, r" \end{cases}"))
 
 
 def _stahlfunktion(E_s: float, f: float, f_druck: float, eps_ud: float) -> Funktion:

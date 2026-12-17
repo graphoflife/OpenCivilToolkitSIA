@@ -51,7 +51,7 @@ from dataclasses import dataclass
 from typing import Callable, Dict, List, Sequence, Tuple
 
 from opencivil.core.berechnung import Eingabebezug, Eingaben
-from opencivil.core.latex import als_text, angabe
+from opencivil.core.latex import als_text, angabe, formeltext
 from opencivil.core.protokoll import Protokoll, Zwischenwerte
 from opencivil.core.sprache import T
 from opencivil.core.suche import HALBIEREN, Suche
@@ -287,18 +287,19 @@ def protokoll_rechenwahl(p: Protokoll, wahl: Rechenwahl, basis: str, stoffe: Seq
     phi = Zwischenwerte(basis).zahl("phi", r"\varphi", wahl.kriechzahl, stellen=2)
     satz = wahl.saetze.einheitlich
     if satz is not None:
-        werte = rf"\text{{{satz.beschriftung}}}\ {satz.beton_zeichen},\ {satz.stahl_zeichen}"
+        werte = formeltext((als_text(satz.beschriftung),
+                            rf"\ {satz.beton_zeichen},\ {satz.stahl_zeichen}"))
     else:
-        werte = r",\ ".join(
-            rf"{als_text(f'{s.name}: {wahl.satz(s).beschriftung}')}\ "
-            rf"{wahl.satz(s).beton_zeichen if s.art is Baustoffart.BETON else wahl.satz(s).stahl_zeichen}"
-            for s in stoffe)
+        werte = formeltext([formeltext((
+            als_text(T("{wo}: {grund}", wo=s.name, grund=wahl.satz(s).beschriftung)), r"\ ",
+            wahl.satz(s).beton_zeichen if s.art is Baustoffart.BETON
+            else wahl.satz(s).stahl_zeichen)) for s in stoffe], r",\ ")
     art = wahl.arten.einheitlich
-    arten = (art.latex if art is not None else r",\ ".join(
-        als_text(f"{s.name}: {wahl.art_von(s).beschriftung}")
-        for s in stoffe if s.art is Baustoffart.BETON))
+    arten = (art.latex if art is not None else formeltext([
+        als_text(T("{wo}: {grund}", wo=s.name, grund=wahl.art_von(s).beschriftung))
+        for s in stoffe if s.art is Baustoffart.BETON], r",\ "))
     teile = ([angabe(phi)] if wahl.arten.mit_kriechzahl else []) + [werte, arten]
-    p.gleichung(r" \qquad ".join(teile), titel=titel)
+    p.gleichung(formeltext(teile, r" \qquad "), titel=titel)
     return phi
 
 

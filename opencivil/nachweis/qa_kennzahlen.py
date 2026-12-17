@@ -44,7 +44,7 @@ from typing import Dict, List, Sequence
 
 from opencivil.core.berechnung import Eingabebezug, Eingaben, Kennzahlprozedur
 from opencivil.core.einheiten import EINHEITSLOS, KG_PRO_M3, KN, KNM, Groesse, fest
-from opencivil.core.latex import Mathe
+from opencivil.core.latex import Mathe, als_text, formeltext
 from opencivil.core.protokoll import Protokoll, Zwischenwerte
 from opencivil.core.sprache import T, verbunden
 from opencivil.material.betonstahl import STAHLDICHTE
@@ -255,7 +255,8 @@ class KennzahlenQA(Kennzahlprozedur):
                    Mathe("\\infty" if math.isinf(t) else fest(t / anzeige, 1))]
                   for w, r, kraft, t in zip(waende, widerstaende, kraefte, traegt)]
         p.tabelle(
-            kopf=[T("Wand"), Mathe(rf"V_1\ [\mathrm{{kN}}\ \text{{je}}\ {einheit.latex}]"),
+            kopf=[T("Wand"), Mathe(formeltext((r"V_1\ [\mathrm{kN}\ ", als_text(T("je")),
+                                     rf"\ {einheit.latex}]"))),
                   Mathe(r"\alpha\ [{}^{\circ}]"), Mathe(r"V_{Rd}\ [\mathrm{kN}]"),
                   Mathe(rf"V_{{Rd}}/V_1\ [{einheit.latex}]")],
             zeilen=zeilen, ausrichtung="lrrrr", titel=f"{beschriftung}: je Wand")
