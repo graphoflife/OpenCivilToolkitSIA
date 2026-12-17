@@ -553,7 +553,6 @@ class TestKeinSatzImFString(unittest.TestCase):
 
     BLEIBT = {
         "opencivil/durchstanzen/kennzahl.py": 1,
-        "opencivil/mauerwerk/querlast.py": 1,
         "opencivil/mcp/server.py": 1,
         "opencivil/nachweis/qa_verbund_werte.py": 2,
         "opencivil/projekt/frueher.py": 4,

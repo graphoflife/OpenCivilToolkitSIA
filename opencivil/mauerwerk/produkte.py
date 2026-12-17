@@ -313,7 +313,7 @@ def _lagerfugen(liste: Stueckliste, wand: Wand, flaeche: Rechteck, t: float) -> 
                   murinox_dicken=MURINOX_DICKEN[0] * 1000.0, murinox_dicken2=MURINOX_DICKEN[1] *
                   1000.0, t=t * 1000.0), fehler=False))
             return
-        produkt, je_meter = f"MURINOX für {t * 1e3:.0f} mm, Edelstahl", None
+        produkt, je_meter = T("MURINOX für {t:.0f} mm, Edelstahl", t=t * 1000.0), None
         quelle = f"{ANCOTECH}; {HANDBUCH}, S. 35"
         liste.meldungen.append(Meldung(
             T("Edelstahl, weil die Wand mit hoher Anforderung im Gebrauch als bewittert gilt – "
@@ -328,13 +328,14 @@ def _lagerfugen(liste: Stueckliste, wand: Wand, flaeche: Rechteck, t: float) -> 
                   t=t * 1000.0, deckung=DECKUNG * 1000.0), fehler=False))
             return
         m = max(passend, key=lambda m: (m.breite, m.draht))
-        produkt, je_meter = f"{m.name}, feuerverzinkt", m.gewicht
+        produkt, je_meter = T("{name}, feuerverzinkt", name=m.name), m.gewicht
         quelle = f"{HANDBUCH}, S. 33–34; SIA 266:2015, 5.2.2.3"
     for y, x0, x1, namen in strecken:
         stueck = math.ceil((x1 - x0) / STAB - 1e-9)
         liste.zeilen.append(Zeile(
-            produkt=produkt, ort="unter " + ", ".join(namen), masse=f"L = {x1 - x0:.2f} m",
-            menge=f"{stueck} {'Stab' if stueck == 1 else 'Stäbe'} à {STAB:.2f} m",
+            produkt=produkt, ort=T("unter {namen}", namen=verbunden(namen, ", ")),
+            masse=f"L = {x1 - x0:.2f} m",
+            menge=T("{stueck} {stueck:Stab|Stäbe} à {STAB:.2f} m", stueck=stueck, STAB=STAB),
             gewicht=None if je_meter is None else stueck * STAB * je_meter, quelle=quelle))
     liste.meldungen.append(Meldung(
         T("Die Lagerfugenbewehrung liegt in der Lagerfuge unter jeder Brüstung und reicht "
@@ -344,7 +345,7 @@ def _lagerfugen(liste: Stueckliste, wand: Wand, flaeche: Rechteck, t: float) -> 
 
 def _anker(liste: Stueckliste, wand: Wand) -> None:
     """An jedem gehaltenen Rand die Anschlussanker."""
-    raender = [seite for seite, rand in (("links", wand.links), ("rechts", wand.rechts))
+    raender = [seite for seite, rand in ((T("links"), wand.links), (T("rechts"), wand.rechts))
                if rand is Seitenrand.GEHALTEN]
     for seite in raender:
         liste.zeilen.append(Zeile(

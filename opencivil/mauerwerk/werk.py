@@ -85,8 +85,8 @@ VORGABEN = (
 KONSTRUKTION = VORGABEN[-1]
 
 #: Was die Kachel «Gebrauch» sagt, solange keine Kombination dem Gebrauch gilt.
-OHNE_GEBRAUCH = ("Noch keine Kombination des Gebrauchs – Rissbreite und Verformungen bleiben "
-                 "ungeprüft. Unter «Lastkombinationen» bei einer die Art «Gebrauch» wählen.")
+OHNE_GEBRAUCH = (T("Noch keine Kombination des Gebrauchs – Rissbreite und Verformungen bleiben "
+                   "ungeprüft. Unter «Lastkombinationen» bei einer die Art «Gebrauch» wählen."))
 
 
 @dataclass
@@ -215,12 +215,12 @@ class Mauerwerkswand(Rechenobjekt):
                                              beschreibung=T("Erdbeschleunigung"), stellen=0)
         self.berechnungen.append(Vorgabe(
             id=g.id, ausgabe=g, groesse=ERDBESCHLEUNIGUNG, abschnitt=self.abschnitt(),
-            titel="Erdbeschleunigung für das Eigengewicht (nach Vorgabe des Benutzers)"))
+            titel=T("Erdbeschleunigung für das Eigengewicht (nach Vorgabe des Benutzers)")))
         self.rechnung = WandProzedur(
             self, id=f"{self.id}.rechnung", ausgaben=[],
             bezuege=[*(Eingabebezug(k, mauerwerk.id_von(k)) for k in (*GELESEN, "rho")),
                      *(Eingabebezug(k, d.id) for k, d in self.definitionen.items())],
-            titel="Mauerwerkswand", abschnitt=self.abschnitt())
+            titel=T("Mauerwerkswand"), abschnitt=self.abschnitt())
         """Die Prozedur, die die Wand rechnet -- ihr Befund ist der :class:`Wandbefund`."""
         self.berechnungen.append(self.rechnung)
 

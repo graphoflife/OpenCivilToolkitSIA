@@ -33,7 +33,7 @@ from typing import TYPE_CHECKING
 from opencivil.core.einheiten import M, Groesse
 from opencivil.core.nachweis import NICHT_FUEHRBAR, Vergleich
 from opencivil.core.protokoll import Protokoll, Zwischenwerte
-from opencivil.core.sprache import T
+from opencivil.core.sprache import T, normstelle
 from opencivil.mauerwerk.nachweise import Bedingung, Stelle, Stellenausgang, Wandnachweis
 
 if TYPE_CHECKING:
@@ -78,9 +78,9 @@ class Mindestdicke(Wandnachweis):
 
     def ansatz(self, p: Protokoll, befund: "Wandbefund") -> None:
         p.erklaerung(
-            "Eine tragende Wand aus Mauerwerk braucht eine kleinste Dicke, absolut und im "
-            "Verhältnis zur Höhe des Stockwerks; eine, die Schub in ihrer Ebene trägt, eine "
-            "grössere.")
+            T("Eine tragende Wand aus Mauerwerk braucht eine kleinste Dicke, absolut und im "
+              "Verhältnis zur Höhe des Stockwerks; eine, die Schub in ihrer Ebene trägt, eine "
+              "grössere."))
         p.annahme(T("Tragend ist eine Wand, die ausser ihrem Eigengewicht Lasten trägt; als "
                     "Stockwerkshöhe gilt die Höhe der Wand h_w – nach Vorgabe, nicht "
                     "nachgeschlagen."))
@@ -89,18 +89,18 @@ class Mindestdicke(Wandnachweis):
         zw = _anfang(p, self, s)
         h = befund.wand.flaeche.hoehe
         t_w = zw.laenge("t_w", "t_w", befund.t, T("Dicke der Wand"), stellen=0)
-        h_w = zw.wert("h_w", "h_w", Groesse.aus_si(h, M), 2, "Höhe der Wand")
-        t_0 = zw.laenge("t_0", "t_0", DICKE_TRAGEND, "Kleinste Dicke einer tragenden Wand",
+        h_w = zw.wert("h_w", "h_w", Groesse.aus_si(h, M), 2, T("Höhe der Wand"))
+        t_0 = zw.laenge("t_0", "t_0", DICKE_TRAGEND, T("Kleinste Dicke einer tragenden Wand"),
                         stellen=0)
         t_min = zw.laenge("t_min", r"t_{min}", max(DICKE_TRAGEND, h / HOEHE_IN_DICKEN),
                           T("Mindestdicke einer tragenden Wand"), stellen=0)
         p.formel(t_min, r"\max\left[@t;\ \frac{@h}{28}\right]", {"t": t_0, "h": h_w},
-                 titel="Die Wand trägt ausser ihrem Eigengewicht Lasten", referenz=REFERENZ_DICKE,
+                 titel=T("Die Wand trägt ausser ihrem Eigengewicht Lasten"), referenz=REFERENZ_DICKE,
                  name="Mindestdicke einer tragenden Wand aus Mauerwerk")
         bedingungen = [Bedingung(T("Tragende Wand"), Vergleich(t_min, t_w), ("t_min", "t_w"))]
         if befund.wand.schubwand:
             t_S = zw.laenge("t_S", "t_S", DICKE_SCHUB, T("Mindestdicke einer Schubwand"), stellen=0)
-            p.wert(t_S, titel="Eine Last schiebt die Wand in ihrer Ebene: eine Schubwand",
+            p.wert(t_S, titel=T("Eine Last schiebt die Wand in ihrer Ebene: eine Schubwand"),
                    referenz=REFERENZ_DICKE)
             bedingungen.append(Bedingung(T("Schubwand"), Vergleich(t_S, t_w), ("t_S", "t_w")))
         return self.strengste(p, s, bedingungen)
@@ -115,9 +115,9 @@ class Ueberbindemass(Wandnachweis):
 
     def ansatz(self, p: Protokoll, befund: "Wandbefund") -> None:
         p.erklaerung(
-            "Die Steine zweier Lagen müssen sich überdecken, damit die Stossfugen nicht "
-            "übereinander liegen und die Wand als Ganzes trägt: längs der Wand um einen Teil "
-            "der Länge eines Steins, im Verband auch quer zur Wand.")
+            T("Die Steine zweier Lagen müssen sich überdecken, damit die Stossfugen nicht "
+              "übereinander liegen und die Wand als Ganzes trägt: längs der Wand um einen Teil "
+              "der Länge eines Steins, im Verband auch quer zur Wand."))
 
     def stelle(self, p: Protokoll, befund: "Wandbefund", s: Stelle) -> Stellenausgang:
         zw = _anfang(p, self, s)
@@ -127,7 +127,7 @@ class Ueberbindemass(Wandnachweis):
         ue_min = zw.laenge("ue_min", r"\ddot{u}_{min}", LAENGS * werte["l_St"],
                            T("Kleinstes Überbindemass"), stellen=0)
         p.formel(ue_min, r"\frac{@l}{5}", {"l": l_St},
-                 titel="Kleinstes Überbindemass längs der Wand", referenz=REFERENZ_LAENGS,
+                 titel=T("Kleinstes Überbindemass längs der Wand"), referenz=REFERENZ_LAENGS,
                  name="Kleinstes Überbindemass im Mauerwerk")
         bedingungen = [Bedingung(T("Längs der Wand"), Vergleich(ue_min, ue), ("ü_min", T("ü")))]
         if "ue_q" in werte:
@@ -135,7 +135,7 @@ class Ueberbindemass(Wandnachweis):
                              stellen=0)
             q_min = zw.laenge("ue_q_min", r"\ddot{u}_{q,min}", QUER,
                               T("Kleinstes Überbindemass quer zur Wand"), stellen=0)
-            p.wert(q_min, titel="Kleinstes Überbindemass quer zur Wand, im Verband",
+            p.wert(q_min, titel=T("Kleinstes Überbindemass quer zur Wand, im Verband"),
                    referenz=REFERENZ_QUER)
             bedingungen.append(Bedingung(T("Quer zur Wand, im Verband"), Vergleich(q_min, ue_q),
                                          ("ü_q,min", "ü_q")))
@@ -151,9 +151,9 @@ class Deckeneinbindung(Wandnachweis):
 
     def ansatz(self, p: Protokoll, befund: "Wandbefund") -> None:
         p.erklaerung(
-            "Liegt eine Decke nur auf einem Teil einer Aussenwand, etwa hinter einer Dämmung am "
-            "Rand, drückt sie die Wand ausmittig. Eine dünne Aussenwand muss die Decke darum "
-            "über ihre ganze Dicke tragen, eine dickere genügend tief.")
+            T("Liegt eine Decke nur auf einem Teil einer Aussenwand, etwa hinter einer Dämmung am"
+              " Rand, drückt sie die Wand ausmittig. Eine dünne Aussenwand muss die Decke darum "
+              "über ihre ganze Dicke tragen, eine dickere genügend tief."))
 
     def stelle(self, p: Protokoll, befund: "Wandbefund", s: Stelle) -> Stellenausgang:
         zw = _anfang(p, self, s)
@@ -161,18 +161,20 @@ class Deckeneinbindung(Wandnachweis):
         a_D = zw.laenge("a_D", "a_D", befund.konstruktion["a_D"], T("Einbindetiefe der Decke"),
                         stellen=0)
         if a_D.groesse.si > befund.t + 1e-9:
-            grund = (f"a_D = {a_D.formatiert()} mm ist grösser als die Wand dick ist, t_w = "
-                     f"{t_w.formatiert()} mm – so tief kann die Decke nicht einbinden.")
+            grund = (T("a_D = {a_D} mm ist grösser als die Wand dick ist, t_w = {t_w} mm – so "
+                       "tief kann die Decke nicht einbinden.",
+                       a_D=a_D.formatiert(), t_w=t_w.formatiert()))
             p.warnung(grund)
             return Stellenausgang(stelle=s, ausgang=NICHT_FUEHRBAR, begruendung=grund)
         if befund.t <= GANZ_BIS + 1e-9:
-            p.text(f"t_w ≤ {GANZ_BIS * 1e3:.0f} mm: die Decke bindet über die ganze Dicke der "
-                   f"Wand ein ({REFERENZ_DECKE}).")
+            p.text(T("t_w ≤ {ganz_bis:.0f} mm: die Decke bindet über die ganze Dicke der Wand ein"
+                     " ({REFERENZ_DECKE}).",
+                     ganz_bis=GANZ_BIS * 1000.0, REFERENZ_DECKE=normstelle(REFERENZ_DECKE)))
             return self.strengste(p, s, [Bedingung(T("Ganz eingebunden"), Vergleich(t_w, a_D),
                                                    ("t_w", "a_D"))])
         a_min = zw.laenge("a_min", r"a_{D,min}", EINBINDUNG, T("Kleinste Einbindetiefe der Decke"),
                           stellen=0)
-        p.wert(a_min, titel=f"t_w > {GANZ_BIS * 1e3:.0f} mm: so tief bindet die Decke in der "
-                            f"Regel mindestens ein", referenz=REFERENZ_DECKE)
+        p.wert(a_min, titel=T("t_w > {ganz_bis:.0f} mm: so tief bindet die Decke in der Regel "
+                              "mindestens ein", ganz_bis=GANZ_BIS * 1000.0), referenz=REFERENZ_DECKE)
         return self.strengste(p, s, [Bedingung(T("Teilweise eingebunden"), Vergleich(a_min, a_D),
                                                ("a_D,min", "a_D"))])

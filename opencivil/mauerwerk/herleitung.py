@@ -26,7 +26,7 @@ from opencivil.core.berechnung import Eingaben
 from opencivil.core.einheiten import KN_PRO_M2, Groesse, fest
 from opencivil.core.latex import Mathe, Zelle
 from opencivil.core.protokoll import Protokoll, Zwischenwerte
-from opencivil.core.sprache import T, aufgezaehlt
+from opencivil.core.sprache import T, aufgezaehlt, normstelle
 from opencivil.mauerwerk.kennwerte import (OHNE_FAKTOR, REFERENZ_VERBAND, Wandwerte, quelle,
                                             tabellenwerte, wertetitel)
 from opencivil.mauerwerk.lasten import SEITEN, Abtrag
@@ -39,50 +39,50 @@ if TYPE_CHECKING:
 
 #: Was die Wand annimmt -- in eigenen Worten nach SIA 266:2015, 4.1.2 und 4.1.4.
 ANNAHME = (
-    "Eine Wand aus unbewehrtem Mauerwerk nach SIA 266:2015, gezeichnet in der Ansicht. Kohäsion "
-    "und Zugfestigkeit des Mauerwerks zählen nicht (4.1.2), und quer zu ihrer Ebene ist die Wand "
-    "gehalten (4.1.4). Die Zeichen der Norm: x steht senkrecht zu den Lagerfugen, also lotrecht, "
-    "y längs der Wand (Figur 1).")
+    T("Eine Wand aus unbewehrtem Mauerwerk nach SIA 266:2015, gezeichnet in der Ansicht. Kohäsion"
+      " und Zugfestigkeit des Mauerwerks zählen nicht (4.1.2), und quer zu ihrer Ebene ist die "
+      "Wand gehalten (4.1.4). Die Zeichen der Norm: x steht senkrecht zu den Lagerfugen, also "
+      "lotrecht, y längs der Wand (Figur 1)."))
 
 #: Wie die Lasten zu den Pfeilern kommen, in eigenen Worten (:mod:`.lasten`).
 ABTRAG = (
-    "Die Lasten gehen lotrecht nach unten. Was über einem Pfeiler liegt, trägt er, samt seinem "
-    "eigenen Gewicht. Was über einer Öffnung liegt, trägt ihr Sturz: über einem seiner Auflager "
-    "ganz dieses, über der Öffnung als einfacher Balken zwischen den Mitten der Auflager. Seine "
-    "Auflagerkräfte gehen weiter nach unten, in den Pfeiler darunter oder auf den nächsten Sturz. "
-    "Was unter einer Öffnung liegt, etwa eine Brüstung, geht neben den Pfeilern in den Fuss. Die "
-    "Ausmitte einer Last wirkt am Kopf der Pfeiler, die sie tragen; ein Sturz wiegt wie "
-    "Mauerwerk. Die Ausmitte am Kopf ist die der Lasten allein: das Eigengewicht kommt erst "
-    "darunter dazu.")
+    T("Die Lasten gehen lotrecht nach unten. Was über einem Pfeiler liegt, trägt er, samt seinem "
+      "eigenen Gewicht. Was über einer Öffnung liegt, trägt ihr Sturz: über einem seiner Auflager"
+      " ganz dieses, über der Öffnung als einfacher Balken zwischen den Mitten der Auflager. "
+      "Seine Auflagerkräfte gehen weiter nach unten, in den Pfeiler darunter oder auf den "
+      "nächsten Sturz. Was unter einer Öffnung liegt, etwa eine Brüstung, geht neben den Pfeilern"
+      " in den Fuss. Die Ausmitte einer Last wirkt am Kopf der Pfeiler, die sie tragen; ein Sturz"
+      " wiegt wie Mauerwerk. Die Ausmitte am Kopf ist die der Lasten allein: das Eigengewicht "
+      "kommt erst darunter dazu."))
 
 #: Woher die Regeln des Lastabtrags kommen.
-ABTRAG_ANNAHME = ("Den Lastabtrag in der Wand regelt die Norm nicht; so verteilt das Werkzeug "
-                  "die Lasten nach Vorgabe, nicht nachgeschlagen.")
+ABTRAG_ANNAHME = (T("Den Lastabtrag in der Wand regelt die Norm nicht; so verteilt das Werkzeug "
+                    "die Lasten nach Vorgabe, nicht nachgeschlagen."))
 
 #: Wie die waagrechten Lasten zu den Pfeilern kommen, in eigenen Worten (:mod:`.scheibe`).
 SCHEIBE = (
-    "Die waagrechten Lasten nimmt die Wand als Scheibe auf. Über den Öffnungen ist sie starr – "
-    "Stürze, Mauerwerk und Decke –, und dort greifen die Lasten an. Jeder Pfeiler ist am Fuss "
-    "der Wand eingespannt und oben an den starren Teil angeschlossen, am oberen Rand der "
-    "höchsten Öffnung neben ihm; Brüstungen zählen nicht. Er wirkt ungerissen, mit E_xd · I auf "
-    "Biegung, G_d · A / 1.2 auf Schub und E_xd · A längs. Steht nur ein Pfeiler da, ist er ein "
-    "Kragarm; mit mehreren kippt die Wand, und die Pfeiler bekommen dazu Normalkräfte – sie "
-    "stehen schon in der Normalkraft am Fuss. Die lotrechten Lasten stehen nicht immer über der "
-    "Mitte der Pfeiler, die sie tragen; ihr Moment M_v um diese Mitten gleicht der starre Teil "
-    "aus und gibt es den Pfeilern nach ihrer Biegesteifigkeit, je b³, an Fuss und Kopf. Am Kopf "
-    "ist das Moment das am Fuss weniger V · h_P. Die Normalkraft am Kopf ist, was von oben in "
-    "den Pfeiler geht: sein eigenes Gewicht kommt erst darunter dazu, ebenso, was der Sturz "
-    "einer tieferen Öffnung abgibt.")
+    T("Die waagrechten Lasten nimmt die Wand als Scheibe auf. Über den Öffnungen ist sie starr – "
+      "Stürze, Mauerwerk und Decke –, und dort greifen die Lasten an. Jeder Pfeiler ist am Fuss "
+      "der Wand eingespannt und oben an den starren Teil angeschlossen, am oberen Rand der "
+      "höchsten Öffnung neben ihm; Brüstungen zählen nicht. Er wirkt ungerissen, mit E_xd · I auf"
+      " Biegung, G_d · A / 1.2 auf Schub und E_xd · A längs. Steht nur ein Pfeiler da, ist er ein"
+      " Kragarm; mit mehreren kippt die Wand, und die Pfeiler bekommen dazu Normalkräfte – sie "
+      "stehen schon in der Normalkraft am Fuss. Die lotrechten Lasten stehen nicht immer über der"
+      " Mitte der Pfeiler, die sie tragen; ihr Moment M_v um diese Mitten gleicht der starre Teil"
+      " aus und gibt es den Pfeilern nach ihrer Biegesteifigkeit, je b³, an Fuss und Kopf. Am "
+      "Kopf ist das Moment das am Fuss weniger V · h_P. Die Normalkraft am Kopf ist, was von oben"
+      " in den Pfeiler geht: sein eigenes Gewicht kommt erst darunter dazu, ebenso, was der Sturz"
+      " einer tieferen Öffnung abgibt."))
 
 #: Woher die Regeln der Scheibe kommen.
-SCHEIBE_ANNAHME = ("Wie die Wand als Scheibe trägt, regelt die Norm nicht; so verteilt das "
-                   "Werkzeug die waagrechten Lasten nach Vorgabe, nicht nachgeschlagen.")
+SCHEIBE_ANNAHME = (T("Wie die Wand als Scheibe trägt, regelt die Norm nicht; so verteilt das "
+                     "Werkzeug die waagrechten Lasten nach Vorgabe, nicht nachgeschlagen."))
 
 #: Wie die Querlasten wirken, in eigenen Worten.
 QUER = (
-    "Eine Querlast wirkt gleichmässig über die ganze Wand, je m² Ansicht. Die von Hand ist "
-    "positiv zur Seite, von der aus man die Ansicht sieht; die des Erdbebens wirkt in beiden "
-    "Richtungen und steht als Betrag da. Was sie bewirkt, sagt der Nachweis «Querlast».")
+    T("Eine Querlast wirkt gleichmässig über die ganze Wand, je m² Ansicht. Die von Hand ist "
+      "positiv zur Seite, von der aus man die Ansicht sieht; die des Erdbebens wirkt in beiden "
+      "Richtungen und steht als Betrag da. Was sie bewirkt, sagt der Nachweis «Querlast»."))
 
 #: Je Wert der Tabelle: Kurzname, Zeichen, Stellen -- die des Gebrauchs nur,
 #: wo eine Kombination ihm gilt.
@@ -117,13 +117,14 @@ def schreiben(p: Protokoll, befund: "Wandbefund", e: Eingaben, basis: str) -> No
 
 def _gemauert(w: Wand) -> str:
     """Wie die Wand gemauert ist, als Satz."""
-    return f"{w.mauerung.beschriftung}, die Stossfugen {w.stossfugen.beschriftung} vermauert."
+    return T("{w.mauerung.beschriftung}, die Stossfugen {w.stossfugen.beschriftung} vermauert.",
+             w=w)
 
 
 def _gehalten(w: Wand) -> str:
     """Wie ihre Ränder gehalten sind, als Satz."""
-    return (f"Kopf {w.kopf.beschriftung}, Fuss {w.fuss.beschriftung}; links "
-            f"{w.links.beschriftung}, rechts {w.rechts.beschriftung}.")
+    return (T("Kopf {w.kopf.beschriftung}, Fuss {w.fuss.beschriftung}; links "
+              "{w.links.beschriftung}, rechts {w.rechts.beschriftung}.", w=w))
 
 
 def _werte(p: Protokoll, befund: "Wandbefund") -> None:
@@ -132,19 +133,20 @@ def _werte(p: Protokoll, befund: "Wandbefund") -> None:
     gebrauch = bool(w.namen(Kombinationsart.GEBRAUCH))
     saetze: List[str] = []
     if w.verband:
-        saetze.append(f"Für Verbandmauerwerk gelten alle Werte der Tabelle 7 mal "
-                      f"{fest(werte.faktor, 2)} ({REFERENZ_VERBAND}); μ_d bleibt.")
+        saetze.append(T("Für Verbandmauerwerk gelten alle Werte der Tabelle 7 mal "
+                        "{faktor} ({REFERENZ_VERBAND}); μ_d bleibt.",
+                        faktor=fest(werte.faktor, 2), REFERENZ_VERBAND=normstelle(REFERENZ_VERBAND)))
         if gebrauch:
-            saetze.append("Für den Gebrauch ebenso E_xk und G_k – nach Vorgabe, nicht "
-                          "nachgeschlagen; φ bleibt.")
+            saetze.append(T("Für den Gebrauch ebenso E_xk und G_k – nach Vorgabe, nicht "
+                            "nachgeschlagen; φ bleibt."))
     if w.vollfugig:
-        saetze.append("Vollfugig vermauert gilt das grössere f_yd der Tabelle 7.")
+        saetze.append(T("Vollfugig vermauert gilt das grössere f_yd der Tabelle 7."))
     if saetze:
         p.text(" ".join(saetze))
     p.tabelle(["", T("Mauerwerk «{befund.mauerwerk}»", befund=befund), T("Wand")],
               [_wertzeile(kurz, symbol, stellen, material, werte, w.vollfugig)
                for kurz, symbol, stellen in tabellenwerte(gebrauch)],
-              titel=f"{wertetitel(gebrauch)}; Festigkeiten und Moduln in N/mm²")
+              titel=T("{titel}; Festigkeiten und Moduln in N/mm²", titel=wertetitel(gebrauch)))
 
 
 def _wertzeile(kurz: str, symbol: str, stellen: int, material: dict, werte: Wandwerte,
@@ -175,7 +177,7 @@ def _oeffnungen(p: Protokoll, w: Wand) -> None:
                    Mathe(r"b\ [\mathrm{m}]"),
                    Mathe(r"h\ [\mathrm{m}]"), T("Sturz"), Mathe(r"h_{St}\ [\mathrm{mm}]"),
                    Mathe(r"a\ [\mathrm{mm}]")], zeilen,
-                  titel="Öffnungen – über jeder ein Sturz, a ist seine Auflagerlänge")
+                  titel=T("Öffnungen – über jeder ein Sturz, a ist seine Auflagerlänge"))
 
 
 def _von_bis(von: float, bis: float) -> str:
@@ -188,11 +190,11 @@ def _pfeiler(p: Protokoll, pfeiler: List[Pfeiler]) -> None:
     def zwischen(e: Pfeiler) -> str:
         links = aufgezaehlt(list(e.links)) if e.links else T("Wandende")
         rechts = aufgezaehlt(list(e.rechts)) if e.rechts else T("Wandende")
-        return "ganze Wand" if not e.links and not e.rechts else f"{links} | {rechts}"
+        return T("ganze Wand") if not e.links and not e.rechts else f"{links} | {rechts}"
 
     p.tabelle([T("Pfeiler"), "links – rechts [m]", Mathe(r"b\ [\mathrm{m}]"), "zwischen"],
               [[e.name, _von_bis(e.x0, e.x1), Mathe(fest(e.b, 2)), zwischen(e)] for e in pfeiler],
-              titel="Pfeiler – zwischen den Öffnungen und an den Enden der Wand")
+              titel=T("Pfeiler – zwischen den Öffnungen und an den Enden der Wand"))
 
 
 def _lasten(p: Protokoll, befund: "Wandbefund", e: Eingaben, basis: str) -> None:
@@ -202,36 +204,36 @@ def _lasten(p: Protokoll, befund: "Wandbefund", e: Eingaben, basis: str) -> None
     Kopf die der Lasten allein und das Moment ihrer Ausmitten, und die
     Kräfte der Sturzauflager.
     """
-    p.titel("Lastabtrag", ebene=3)
+    p.titel(T("Lastabtrag"), ebene=3)
     p.text(ABTRAG)
     p.annahme(ABTRAG_ANNAHME)
     w = befund.wand
     zw = Zwischenwerte(basis)
     erdbeben = [q for lf in w.lastfaelle for q in lf.querlasten if q.erdbeben]
     g_k = zw.wert("g_k", "g_k", Groesse.aus_si(befund.g_k, KN_PRO_M2), 2,
-                  "Eigengewicht der Wand je m² Ansicht")
+                  T("Eigengewicht der Wand je m² Ansicht"))
     if erdbeben or any(lf.eigengewicht for lf in w.lastfaelle):
         p.formel(g_k, r"@rho \cdot @g \cdot @t", {"rho": e["rho"], "g": e["g"], "t": e["t"]},
-                 titel="Eigengewicht der Wand je m² Ansicht, aus der Dichte ihres Mauerwerks")
+                 titel=T("Eigengewicht der Wand je m² Ansicht, aus der Dichte ihres Mauerwerks"))
     faelle: Dict[str, Abtrag] = {**befund.faelle, **befund.kombinationen}
     kopf = ["", *faelle]
-    p.text("Die Lastfälle charakteristisch, die Kombinationen mit ihren Beiwerten.")
+    p.text(T("Die Lastfälle charakteristisch, die Kombinationen mit ihren Beiwerten."))
     _tabelle(p, kopf, faelle, [(pf.name, lambda a, n=pf.name: a.N[n]) for pf in befund.pfeiler]
-             + ([("neben den Pfeilern", lambda a: a.unten)]
+             + ([(T("neben den Pfeilern"), lambda a: a.unten)]
                 if any(abs(a.unten) > 1e-9 for a in faelle.values()) else []),
-             1e-3, 1, "Normalkraft am Fuss der Pfeiler, Druck positiv, in kN")
+             1e-3, 1, T("Normalkraft am Fuss der Pfeiler, Druck positiv, in kN"))
     if any(abs(m) > 1e-9 for a in faelle.values() for m in a.M.values()):
         _tabelle(p, kopf, faelle,
                  [(pf.name, lambda a, n=pf.name: a.N_L[n]) for pf in befund.pfeiler],
-                 1e-3, 1, "Normalkraft aus den Lasten am Kopf der Pfeiler, ohne Eigengewicht, "
-                          "in kN")
+                 1e-3, 1, T("Normalkraft aus den Lasten am Kopf der Pfeiler, ohne Eigengewicht, "
+                            "in kN"))
         _tabelle(p, kopf, faelle,
                  [(pf.name, lambda a, n=pf.name: a.M[n]) for pf in befund.pfeiler],
-                 1e-3, 2, "Moment der Ausmitten am Kopf der Pfeiler, in kNm")
+                 1e-3, 2, T("Moment der Ausmitten am Kopf der Pfeiler, in kNm"))
     auflager = [(o.name, s) for o in w.oeffnungen if o.rechteck is not None for s in SEITEN]
     if auflager:
         _tabelle(p, kopf, faelle, [(f"{o} {s}", lambda a, k=(o, s): a.R[k]) for o, s in auflager],
-                 1e-3, 1, "Kräfte der Sturzauflager, in kN")
+                 1e-3, 1, T("Kräfte der Sturzauflager, in kN"))
     if any(abs(v) > 1e-9 for a in faelle.values() for v in a.V.values()):
         _scheibe(p, befund, kopf, faelle)
     if any(q.wirkt for lf in w.lastfaelle for q in lf.querlasten):
@@ -242,7 +244,7 @@ def _lasten(p: Protokoll, befund: "Wandbefund", e: Eingaben, basis: str) -> None
         _tabelle(p, kopf, faelle, [(name, lesen) for name, lesen in (
             (T("von Hand"), lambda a: a.p), (T("Erdbeben"), lambda a: a.p_E))
             if any(abs(lesen(a)) > 1e-9 for a in faelle.values())], 1e-3, 2,
-                 "Querlast je m² Wand, in kN/m²")
+                 T("Querlast je m² Wand, in kN/m²"))
 
 
 def _scheibe(p: Protokoll, befund: "Wandbefund", kopf: List[str],
@@ -252,7 +254,7 @@ def _scheibe(p: Protokoll, befund: "Wandbefund", kopf: List[str],
     die Momente an Fuss und Kopf -- dazu die Normalkraft am Kopf.
     """
     w = befund.wand
-    p.titel("In der Ebene der Wand", ebene=3)
+    p.titel(T("In der Ebene der Wand"), ebene=3)
     p.text(SCHEIBE)
     p.annahme(SCHEIBE_ANNAHME)
     oben, anteil = koepfe(w.flaeche, w.oeffnungen, befund.pfeiler), anteile(befund.pfeiler)
@@ -260,25 +262,25 @@ def _scheibe(p: Protokoll, befund: "Wandbefund", kopf: List[str],
                Mathe(r"b^3 / \Sigma b^3")],
               [[e.name, Mathe(fest(e.b, 2)), Mathe(fest(oben[e.name] - w.flaeche.y0, 2)),
                 Mathe(fest(anteil[e.name], 3))] for e in befund.pfeiler],
-              titel="Pfeiler der Scheibe – h_P vom Fuss der Wand bis zum starren Teil, "
-                    "dazu ihr Anteil an M_v")
+              titel=T("Pfeiler der Scheibe – h_P vom Fuss der Wand bis zum starren Teil, dazu ihr"
+                      " Anteil an M_v"))
     if any(abs(a.M_v) > 1e-9 for a in faelle.values()):
         _tabelle(p, kopf, faelle, [("M_v", lambda a: a.M_v)], 1e-3, 2,
-                 "Moment der lotrechten Lasten um die Mitten der Pfeiler, die sie tragen, "
-                 "positiv, wenn sie rechts davon stehen, in kNm")
+                 T("Moment der lotrechten Lasten um die Mitten der Pfeiler, die sie tragen, "
+                   "positiv, wenn sie rechts davon stehen, in kNm"))
     namen = [e.name for e in befund.pfeiler]
     _tabelle(p, kopf, faelle, [(n, lambda a, n=n: a.V[n]) for n in namen], 1e-3, 1,
-             "Querkraft in der Wandebene, positiv nach rechts, in kN")
+             T("Querkraft in der Wandebene, positiv nach rechts, in kN"))
     _tabelle(p, kopf, faelle, [(n, lambda a, n=n: a.N_H[n]) for n in namen], 1e-3, 1,
-             "Normalkraft aus den waagrechten Lasten, Druck positiv, in kN – schon in der "
-             "Normalkraft am Fuss")
+             T("Normalkraft aus den waagrechten Lasten, Druck positiv, in kN – schon in der "
+               "Normalkraft am Fuss"))
     _tabelle(p, kopf, faelle, [(n, lambda a, n=n: a.M_z[n]) for n in namen], 1e-3, 2,
-             "Moment in der Wandebene am Fuss der Pfeiler, positiv, wenn es die Resultierende "
-             "nach rechts schiebt, in kNm")
+             T("Moment in der Wandebene am Fuss der Pfeiler, positiv, wenn es die Resultierende "
+               "nach rechts schiebt, in kNm"))
     _tabelle(p, kopf, faelle, [(n, lambda a, n=n: a.M_zo[n]) for n in namen], 1e-3, 2,
-             "Moment in der Wandebene am Kopf der Pfeiler, ebenso gezählt, in kNm")
+             T("Moment in der Wandebene am Kopf der Pfeiler, ebenso gezählt, in kNm"))
     _tabelle(p, kopf, faelle, [(n, lambda a, n=n: a.N_o[n]) for n in namen], 1e-3, 1,
-             "Normalkraft am Kopf der Pfeiler, Druck positiv, in kN")
+             T("Normalkraft am Kopf der Pfeiler, Druck positiv, in kN"))
 
 
 def _tabelle(p: Protokoll, kopf: List[str], faelle: Dict[str, Abtrag],
