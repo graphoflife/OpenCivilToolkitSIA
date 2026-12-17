@@ -330,4 +330,5 @@ SAETZE: Dict[str, str] = {
             "γ_R = 1.0: SIA 267:2013 permits this only for proven, reliable [Verfahren:pl] "
             "(8.5.2.1); otherwise up to 1.2 applies. The book calls the [Grundbruch:sg] formula "
             "[Näherung:a] (ch. 9.2.9)."),
+    "Schicht {nummer}: {name}": "Layer {nummer}: {name}",
 }

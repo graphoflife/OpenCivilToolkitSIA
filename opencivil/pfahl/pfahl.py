@@ -575,7 +575,8 @@ class Pfahl(Rechenobjekt):
         for i, s in enumerate(self.schichten, start=1):
             for gruppe in JE_SCHICHT:
                 for f in gruppe.fuer(s):
-                    yield SCHICHT, f"{SCHICHT} {i}: {s.name}", f.nummeriert(i), getattr(s, f.kurz)
+                    yield (SCHICHT, T("Schicht {nummer}: {name}", nummer=i, name=s.name),
+                           f.nummeriert(i), getattr(s, f.kurz))
 
     def _aufbauen(self) -> None:
         for _, kasten, f, groesse in self._vorgaben():
