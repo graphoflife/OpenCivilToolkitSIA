@@ -600,6 +600,11 @@ def seitendateien() -> List[Path]:
     return [p for p in sorted(JS.glob("*.js")) if p != seitensprache.SPRACHMODUL]
 
 
+#: Der Index eines Formelzeichens und ein Name in ``\\mathrm{…}``: ``N_{Ed,\\text{quasi-ständig}}``,
+#: ``\\mathrm{Litze}`` -- ein Formelzeichen bleibt in jeder Sprache (Benutzer, 2026-12-17).
+INDEX = re.compile(r"_\{(?:[^{}]|\{(?:[^{}]|\{[^{}]*\})*\})*\}|\\mathrm\{[^{}]*\}")
+
+
 def ist_normstelle(text: str) -> bool:
     """
     Ob ``text`` eine Normstelle ist, deren Wörter der Kern am Ausgang
@@ -613,8 +618,12 @@ def ist_normstelle(text: str) -> bool:
 
 
 def _zaehlt(text: str) -> bool:
-    """Ob ``text`` ausserhalb einer Vorlage deutsch ist und so am Ausgang ankäme."""
-    return deutsch(text) and not ist_normstelle(text)
+    """
+    Ob ``text`` ausserhalb einer Vorlage deutsch ist und so am Ausgang ankäme
+    -- ohne den Index seiner Formelzeichen (:data:`INDEX`) und ohne
+    Normstelle.
+    """
+    return deutsch(INDEX.sub(" ", text)) and not ist_normstelle(text)
 
 
 def ausserhalb() -> Dict[str, int]:

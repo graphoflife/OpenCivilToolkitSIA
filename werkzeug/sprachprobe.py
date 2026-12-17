@@ -74,9 +74,7 @@ def _ohne_marken(text: str) -> str:
 
 
 
-#: Der Index eines Formelzeichens und ein Name in ``\mathrm{…}``: ``N_{Ed,\text{quasi-ständig}}``,
-#: ``\mathrm{Litze}`` -- ein Formelzeichen bleibt in jeder Sprache (Benutzer, 2026-12-17).
-_INDEX = re.compile(r"_\{(?:[^{}]|\{(?:[^{}]|\{[^{}]*\})*\})*\}|\\mathrm\{[^{}]*\}")
+_INDEX = sprachquellen.INDEX
 
 #: Die Sprachen, in denen die Probe Rückfälle sucht.
 UEBERSETZT = tuple(s for s in SPRACHEN if s != "de")
