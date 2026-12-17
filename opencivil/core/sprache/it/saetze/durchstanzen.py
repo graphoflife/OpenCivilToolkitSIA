@@ -380,4 +380,618 @@ SAETZE: Dict[str, str] = {
     "ZEUS {art} {s} × {s} mm, h = {h} mm, g = {g} mm":
         "ZEUS {art} {s} × {s} mm, h = {h} mm, g = {g} mm",
     "Durchstanzen: {name}": "[Durchstanzen:Sg]: {name}",
+    "Abstand der Stütze vom Plattenrand": "Distanza [Stütze:del] dal [Plattenrand:sg]",
+    "Abstände ab Pilz": "Distanze dal [Stahlpilz:sg]",
+    "Abstände ab Stufe": "Distanze dal gradino",
+    "Abstände ab Stütze": "Distanze dal [Stütze:sg]",
+    (
+        "An den Ecken grosser gestützter Flächen ballt sich die Querkraft: von einer geraden "
+        "Strecke des Schnitts zählt nur, was höchstens 1.5·d_v von einer Ecke entfernt liegt."):
+        (
+            "Agli [Ecke:pl] delle grandi superfici sostenute la [Querkraft:sg] si concentra: di un"
+            " tratto rettilineo della [Nachweisschnitt:sg] conta solo ciò che dista al massimo "
+            "1.5·d_v da [Ecke:un]."),
+    "An der Stufe von {b.titel}": "Al gradino di {b.titel}",
+    (
+        "An der Stufe von {b.titel} reicht der Beton allein nicht: dazu kommen {system.LEISTEN} "
+        "ausserhalb des Bereichs. Der Bereich ist ihre gestützte Fläche; sie setzen an seiner "
+        "Stufe an wie an einer Stütze und sind so hoch, wie die Platte jenseits dick ist. Es "
+        "gelten die Werte des Schnitts an der Stufe – nach Vorgabe, nicht nachgeschlagen."):
+        (
+            "Al gradino di {b.titel} il [Beton:sg] da solo non basta: si aggiungono "
+            "{system.LEISTEN} all’esterno della zona. La zona è la loro superficie sostenuta; "
+            "partono dal suo gradino come da [Stütze:un] e sono alti quanto è spessa [Platte:il] "
+            "al di là. Valgono i valori della [Nachweisschnitt:sg] al gradino – per impostazione, "
+            "non verificato [Norm:nel]."),
+    (
+        "Angerechnet werden die {system.ELEMENT} zwischen 0.35·d_v und d_v vom Rand der gestützten"
+        " Fläche: {vorschlag.anrechenbar} je Leiste."):
+        (
+            "Sono computati i {system.ELEMENT} tra 0.35·d_v e d_v dal [Rand:sg] della superficie "
+            "sostenuta: {vorschlag.anrechenbar} per listello."),
+    "Anrechenbare Durchstanzbewehrung": "[Durchstanzbewehrung:Sg] computabile",
+    "Ausserhalb der Durchstanzbewehrung": "All’esterno dell’[Durchstanzbewehrung:sg]",
+    "Beitrag der Bewehrung": "Contributo dell’[Bewehrung:sg]",
+    "Beiwert der Momentenübertragung": "Coefficiente di trasmissione del [Moment:sg]",
+    "Beiwert für Bauteilgrösse, Plattenrotation und Grösstkorn":
+        (
+            "Coefficiente per dimensione dell’[Bauteil:sg], [Verdrehung:sg] [Platte:del] e "
+            "[Grösstkorn:sg]"),
+    "Beiwert k_r an der Stufe, mit ihrem d": "Coefficiente k_r al gradino, con il suo d",
+    "Beiwert k_r {wo}, mit dem d dort": "Coefficiente k_r {wo}, con il d in quel punto",
+    "Bemessungswert der Querkraft": "[Bemessungswert:Sg] della [Querkraft:sg]",
+    "Bemessungswert der Querkraft im Nachweisschnitt":
+        "[Bemessungswert:Sg] della [Querkraft:sg] [Nachweisschnitt:nel]",
+    "Beton unter dem Pilz": "[Beton:Sg] sotto il [Stahlpilz:sg]",
+    "Biegewiderstand im Stützstreifen in {k}": "[Biegewiderstand:Sg] [Stützstreifen:nel] in {k}",
+    "Biegungen": "Piegature",
+    "Breite des Randstreifens in {k}: innen die halbe, aussen bis zum zweiten Plattenrand":
+        (
+            "Larghezza della striscia di [Rand:sg] in {k}: all’interno la metà, all’esterno fino "
+            "al secondo [Plattenrand:sg]"),
+    "Breite des Stützstreifens": "Larghezza della [Stützstreifen:sg]",
+    "Breite des Stützstreifens in {k}, senkrecht zum Rand":
+        "Larghezza della [Stützstreifen:sg] in {k}, perpendicolare al [Rand:sg]",
+    "Bügelschenkeln": "bracci [Bügel:dei]",
+    (
+        "Dasselbe gilt an jedem Schnitt, {orte}, je mit seinem ΔV; es gilt die kleinste "
+        "Stützenkraft. Massgebend ist hier der Schnitt {wo}."):
+        (
+            "Lo stesso vale per ogni [Nachweisschnitt:sg], {orte}, ciascuna con il suo ΔV; vale la"
+            " minima forza [Stütze:del]. Qui è determinante la [Nachweisschnitt:sg] {wo}."),
+    (
+        "Der Bereich trägt wie eine grosse gestützte Fläche: von einer Geraden des Schnitts zählt "
+        "nur, was höchstens 1.5·d_v von einer Ecke entfernt liegt – nach Vorgabe, nicht "
+        "nachgeschlagen."):
+        (
+            "La zona porta come una grande superficie sostenuta: di una retta della "
+            "[Nachweisschnitt:sg] conta solo ciò che dista al massimo 1.5·d_v da [Ecke:un] – per "
+            "impostazione, non verificato [Norm:nel]."),
+    (
+        "Der Schnitt endet am Plattenrand: so ist er kürzer als der geschlossene (Figur 22d). Was "
+        "jenseits des Rands läge, zählt nicht."):
+        (
+            "La [Nachweisschnitt:sg] termina al [Plattenrand:sg]: è quindi più corta di quella "
+            "chiusa (figura 22d). Ciò che starebbe oltre il [Rand:sg] non conta."),
+    (
+        "Der erste {self.ELEMENT} steht 0.35·d_v vom Rand, so nah, wie er noch zählt, der zweite "
+        "bei d_v, damit zwei Reihen zählen; danach folgen sie sich im grössten Abstand s_1 nach "
+        "Tabelle 21 (nach Vorgabe, nicht nachgeschlagen; 5.5.3.8). Zwei {self.LINIEN} stehen beim "
+        "zweiten {self.ELEMENT} höchstens 1.5·d_v auseinander (5.5.3.9)."):
+        (
+            "Il primo dei {self.ELEMENT} sta a 0.35·d_v dal [Rand:sg], vicino quanto ancora conta,"
+            " il secondo a d_v, affinché contino due righe; poi si susseguono alla distanza "
+            "massima s_1 secondo la tabella 21 (per impostazione, non verificato [Norm:nel]; "
+            "5.5.3.8). Due {self.LINIEN} distano al massimo 1.5·d_v al secondo dei {self.ELEMENT} "
+            "(5.5.3.9)."),
+    (
+        "Der schwächste Schnitt um die Stütze rechnet überall mit demselben d: er läuft nicht "
+        "durch verschiedene Dicken, und die Schnitte oben decken ihn."):
+        (
+            "La [Nachweisschnitt:sg] più debole attorno al [Stütze:sg] calcola ovunque con lo "
+            "stesso d: non attraversa spessori diversi, e le [Nachweisschnitt:pl] sopra la "
+            "coprono."),
+    (
+        "Der äussere Schnitt läuft durch Stellen verschiedener Dicke: jedes Stück trägt mit k_r "
+        "und d_v,out = d − c_v seiner Stelle, auch wo dort keine {system.ELEMENT} stehen; k_e gilt"
+        " für den ganzen Schnitt – nach Vorgabe, nicht nachgeschlagen."):
+        (
+            "La [Nachweisschnitt:sg] esterna attraversa punti di spessore diverso: ogni tratto "
+            "porta con k_r e d_v,out = d − c_v del suo punto, anche dove non ci sono "
+            "{system.ELEMENT}; k_e vale per tutta la [Nachweisschnitt:sg] – per impostazione, non "
+            "verificato [Norm:nel]."),
+    "Der äussere Schnitt läuft im Abstand 0.5·d_v,out um die äussersten {system.ELEMENT}.":
+        (
+            "La [Nachweisschnitt:sg] esterna corre a distanza 0.5·d_v,out attorno ai "
+            "{system.ELEMENT} più esterni."),
+    "Dicke im {b.titel}": "Spessore in {b.titel}",
+    "Dicke im {b.titel}, Stufe {b.seite.beschriftung}":
+        "Spessore in {b.titel}, gradino {b.seite.beschriftung}",
+    (
+        "Die Abstände sind die der Typen «D» nach dem Gutachten des Herstellers: 0.375·d zum "
+        "ersten Anker, bis zum dritten 0.60·d, danach 0.75·d ({quelle}, nach Vorgabe, nicht "
+        "nachgeschlagen). Zwei Leisten stehen beim zweiten Anker höchstens 1.5·d_v auseinander "
+        "(5.5.3.9)."):
+        (
+            "Le distanze sono quelle dei tipi «D» secondo la perizia del produttore: 0.375·d fino "
+            "al primo piolo, fino al terzo 0.60·d, poi 0.75·d ({quelle}, per impostazione, non "
+            "verificato [Norm:nel]). Due listelli distano al massimo 1.5·d_v al secondo piolo "
+            "(5.5.3.9)."),
+    "Die Bügel umfassen die Biegebewehrung oben und unten und sind dort verankert (5.5.3.10).":
+        (
+            "Le [Bügel:pl] racchiudono [Biegebewehrung:il] sopra e sotto e vi sono ancorate "
+            "(5.5.3.10)."),
+    (
+        "Die Durchmesser nennt der Hersteller ({quelle}); genommen werden die, die Tabelle 21 "
+        "zulässt (5.5.3.12)."):
+        (
+            "I diametri sono indicati dal produttore ({quelle}); si prendono quelli ammessi dalla "
+            "tabella 21 (5.5.3.12)."),
+    (
+        "Die Enden der Stege sind Ecken der gestützten Fläche: von einer Geraden zwischen ihnen "
+        "zählt nur, was höchstens 1.5·d_v von einem Ende entfernt liegt."):
+        (
+            "Le estremità delle [Steg:pl] sono [Ecke:pl] della superficie sostenuta: di una retta "
+            "tra esse conta solo ciò che dista al massimo 1.5·d_v da un’estremità."),
+    "Die Näherung für k_e gilt für die gestützte Fläche, an jedem ihrer Schnitte (4.3.6.2.5).":
+        (
+            "L’[Näherung:sg] per k_e vale per la superficie sostenuta, in ciascuna delle sue "
+            "[Nachweisschnitt:pl] (4.3.6.2.5)."),
+    (
+        "Die Querkraft im Nachweisschnitt um die Stütze, bei der der Schnitt {massgebend.wo} "
+        "gerade hält"):
+        (
+            "La [Querkraft:sg] [Nachweisschnitt:nel] attorno al [Stütze:sg] per cui la "
+            "[Nachweisschnitt:sg] {massgebend.wo} regge appena"),
+    "Die Stütze steht in keinem Plattenbereich: an ihr gilt d der Platte.":
+        (
+            "[Stütze:Il] non si trova in alcuna zona della [Platte:sg]: lì vale il d della "
+            "[Platte:sg]."),
+    (
+        "Die festen Werte für k_e gelten nur für Flachdecken mit regelmässigem Stützenraster und "
+        "ähnlich langen Feldern, deren Stützen biegesteif an die Platte anschliessen, aber keine "
+        "Horizontalkräfte abtragen."):
+        (
+            "I valori fissi di k_e valgono solo per [Platte:pl] piane con maglia regolare di "
+            "[Stütze:pl] e [Feld:pl] di lunghezza simile, i cui [Stütze:pl] sono collegati "
+            "rigidamente alla [Platte:sg] ma non trasmettono forze orizzontali."),
+    "Die grösste Stützenkraft ohne Durchstanzbewehrung":
+        "La massima forza [Stütze:del] senza [Durchstanzbewehrung:sg]",
+    "Die halbe Querkraft": "Metà della [Querkraft:sg]",
+    "Die kleinere Spannweite": "La [Spannweite:sg] minore",
+    (
+        "Die {system.ELEMENT} sind aus {system.STAHL}: in (67) und (69) gilt ihre Fliessgrenze, "
+        "nicht die der Biegebewehrung (4.3.6.5.4)."):
+        (
+            "I {system.ELEMENT} sono in {system.STAHL}: in (67) e (69) vale il loro "
+            "[Fliessgrenze:sg], non quello dell’[Biegebewehrung:sg] (4.3.6.5.4)."),
+    "Durchmesser des flächengleichen Kreises": "Diametro del cerchio di uguale area",
+    "Durchstanzbewehrung an der Fliessgrenze": "[Durchstanzbewehrung:Sg] al [Fliessgrenze:sg]",
+    "Durchstanzwiderstand an der Stufe": "[Durchstanzwiderstand:Sg] al gradino",
+    "Durchstanzwiderstand um den Stahlpilz, ohne Bewehrung":
+        "[Durchstanzwiderstand:Sg] attorno al [Stahlpilz:sg], senza [Bewehrung:sg]",
+    "Eckstützen": "[Stütze:Pl] d’[Ecke:sg]",
+    (
+        "Ein Stahlpilz vergrössert die gestützte Fläche. Gewählt ist der kleinste, der zwischen "
+        "die Überdeckungen passt – unten {unten:.0f} mm, oben {oben:.0f} mm, die Vorgaben der "
+        "Software von AncoTech – und mit dem die Platte ausserhalb hält: {pilz.name} "
+        "({produkte.QUELLE_ZEUS}). Seine gestützte Fläche reicht bis an die Enden der Stege "
+        "(4.3.6.6.2). Den Widerstand des Pilzes selbst (4.3.6.6.1) bestätigt der Hersteller."):
+        (
+            "[Stahlpilz:Un] ingrandisce la superficie sostenuta. È scelto il più piccolo che sta "
+            "tra i [Betonüberdeckung:pl] – sotto {unten:.0f} mm, sopra {oben:.0f} mm, i valori "
+            "predefiniti del software di AncoTech – e con cui [Platte:il] regge all’esterno: "
+            "{pilz.name} ({produkte.QUELLE_ZEUS}). La sua superficie sostenuta arriva fino alle "
+            "estremità delle [Steg:pl] (4.3.6.6.2). La [Widerstand:sg] del [Stahlpilz:sg] stesso "
+            "(4.3.6.6.1) è confermata dal produttore."),
+    "Erfüllungsgrad am Schnitt {weg.NAME}":
+        "[Erfüllungsgrad:Sg] alla [Nachweisschnitt:sg] {weg.NAME}",
+    "Erfüllungsgrad an der Stufe von {b.titel}": "[Erfüllungsgrad:Sg] al gradino di {b.titel}",
+    "Erste Betondruckdiagonale": "Prima [Druckdiagonale:sg] in [Beton:sg]",
+    "Exzentrizität zum Schwerpunkt des Nachweisschnitts":
+        "[Ausmitte:Sg] rispetto al [Schwerpunkt:sg] della [Nachweisschnitt:sg]",
+    "Faktor der Norm in Gleichung (70)": "Fattore [Norm:del] nell’equazione (70)",
+    "Faktor des Produkts: c_v = {c_v:.0f} mm, d/10 = {d:.0f} mm, d/6 = {d2:.0f} mm":
+        "Fattore del prodotto: c_v = {c_v:.0f} mm, d/10 = {d:.0f} mm, d/6 = {d2:.0f} mm",
+    "Fläche innerhalb des Nachweisschnitts": "Superficie all’interno della [Nachweisschnitt:sg]",
+    "Fläche innerhalb des Schnitts, ohne Aussparungen":
+        "Superficie all’interno della [Nachweisschnitt:sg], senza [Aussparung:pl]",
+    (
+        "Für Bügel gilt in Gleichung (70) die 2 der Norm: mehr lässt 4.3.6.5.9 nur für Systeme zu,"
+        " deren gleichwertige Sicherheit Versuche zeigen. Die Obergrenze ist 3.5."):
+        (
+            "Per le [Bügel:pl] nell’equazione (70) vale il 2 [Norm:del]: 4.3.6.5.9 ammette di più "
+            "solo per sistemi la cui sicurezza equivalente è dimostrata da prove. Il limite "
+            "superiore è 3.5."),
+    (
+        "Für HALFEN HDB nennt der Hersteller {produkte.HDB_FAKTOR:g} anstelle der 2 in Gleichung "
+        "(70), nach einem Gutachten. Mehr als die 2 lässt 4.3.6.5.9 nur zu, wo Versuche die "
+        "Sicherheit zeigen, meist mit strengeren Regeln für die Anordnung; beides stünde im "
+        "Gutachten, und es liegt nicht vor. Darum stehen die Anker nach der Norm, und es gilt ihre"
+        " 2. Die Obergrenze ist 3.5."):
+        (
+            "Per HALFEN HDB il produttore indica {produkte.HDB_FAKTOR:g} invece del 2 "
+            "nell’equazione (70), sulla base di una perizia. 4.3.6.5.9 ammette più di 2 solo dove "
+            "prove dimostrano la sicurezza, per lo più con regole più severe per la disposizione; "
+            "entrambe sarebbero nella perizia, che non è disponibile. Perciò i pioli sono disposti"
+            " secondo [Norm:il], e vale il suo 2. Il limite superiore è 3.5."),
+    (
+        "Für diese Platte gibt es kein HALFEN HDB: sie ist zu dünn (d < 140 mm, Tabelle 21), oder "
+        "keine Leiste findet Platz."):
+        (
+            "Per questa [Platte:sg] non c’è HALFEN HDB: è troppo sottile (d < 140 mm, tabella 21),"
+            " o nessun listello trova posto."),
+    (
+        "Für diese Platte gibt es kein ancoPLUS: sie ist zu dünn (d < 160 mm), keine lieferbare "
+        "Höhe passt, oder keine Leiste findet Platz."):
+        (
+            "Per questa [Platte:sg] non c’è ancoPLUS: è troppo sottile (d < 160 mm), nessuna "
+            "altezza disponibile va bene, o nessun listello trova posto."),
+    (
+        "Für diese Platte gibt es keine Bügel: sie ist zu dünn (d < 140 mm, Tabelle 21), oder "
+        "keine Linie findet Platz."):
+        (
+            "Per questa [Platte:sg] non ci sono [Bügel:pl]: è troppo sottile (d < 140 mm, tabella "
+            "21), o nessuna linea trova posto."),
+    "Grenze der Breite des Stützstreifens am Plattenrand":
+        "Limite della larghezza della [Stützstreifen:sg] al [Plattenrand:sg]",
+    (
+        "Grenze der Breite des Stützstreifens in {r.value} am Plattenrand: zwischen den Linien "
+        "unter 45° von den inneren Ecken der Stütze"):
+        (
+            "Limite della larghezza della [Stützstreifen:sg] in {r.value} al [Plattenrand:sg]: tra"
+            " le linee a 45° dagli [Ecke:pl] interni [Stütze:del]"),
+    (
+        "Hinter einer Aussparung, die näher als 5·d_v am Schnitt liegt, zählt nicht, was zwischen "
+        "den beiden Strahlen von der Stützenachse an ihr vorbei liegt."):
+        (
+            "Dietro [Aussparung:un] più vicino di 5·d_v alla [Nachweisschnitt:sg] non conta ciò "
+            "che sta tra i due raggi [Achse:dal] [Stütze:del] che lo sfiorano."),
+    "Höhe der Anker: auf eine lieferbare Höhe abgerundet, die auf 5 mm endet":
+        (
+            "Altezza dei pioli: arrotondata per difetto a un’altezza disponibile che termina con 5"
+            " mm"),
+    "Höhe der Anker: der Platz zwischen den Überdeckungen, auf 5 mm abgerundet":
+        (
+            "Altezza dei pioli: lo spazio tra i [Betonüberdeckung:pl], arrotondato per difetto a 5"
+            " mm"),
+    "Höhe der Bügel: der ganze Platz zwischen den Überdeckungen":
+        "Altezza delle [Bügel:pl]: tutto lo spazio tra i [Betonüberdeckung:pl]",
+    (
+        "Im Schatten einer Aussparung zählt der Nachweisschnitt nicht (Figur 23d) – dort liegt "
+        "auch keine Leiste: Bewehrung, die diesen Teil quert, trüge nichts zur gestützten Fläche."):
+        (
+            "Nell’ombra di [Aussparung:un] la [Nachweisschnitt:sg] non conta (figura 23d) – lì non"
+            " c’è nemmeno un listello: [Bewehrung:un] che attraversa questa parte non porterebbe "
+            "nulla alla superficie sostenuta."),
+    (
+        "In (69) gilt dasselbe ψ wie für V_Rd,c an der Stufe: die Drehung der Platte um die "
+        "Stütze; d ist das an der Stufe – nach Vorgabe, nicht nachgeschlagen."):
+        (
+            "In (69) vale lo stesso ψ di V_Rd,c al gradino: la [Verdrehung:sg] della [Platte:sg] "
+            "attorno al [Stütze:sg]; d è quello al gradino – per impostazione, non verificato "
+            "[Norm:nel]."),
+    (
+        "In (69) gilt dasselbe ψ wie für V_Rd,c: ψ ist die Drehung der Platte um die Stütze; d ist"
+        " das an der Stütze – nach Vorgabe, nicht nachgeschlagen."):
+        (
+            "In (69) vale lo stesso ψ di V_Rd,c: ψ è la [Verdrehung:sg] della [Platte:sg] attorno "
+            "al [Stütze:sg]; d è quello al [Stütze:sg] – per impostazione, non verificato "
+            "[Norm:nel]."),
+    (
+        "In Näherungsstufe 2 wachsen die Momente im Stützstreifen mit der Stützenkraft V_d, mit "
+        "ihnen die Plattenrotation ψ, und V_Rd,c sinkt. Gesucht ist V_d mit V_d − ΔV = "
+        "V_Rd,c(ψ(V_d)), durch Halbieren zwischen 0 und dem Widerstand bei ψ = 0, auf 1 N genau."):
+        (
+            "Al livello di [Näherung:sg] 2 [Moment:i] [Stützstreifen:nel] crescono con la forza "
+            "[Stütze:del] V_d, e con essi la [Verdrehung:sg] [Platte:del] ψ, mentre V_Rd,c "
+            "diminuisce. Si cerca V_d con V_d − ΔV = V_Rd,c(ψ(V_d)), per bisezione tra 0 e la "
+            "[Widerstand:sg] a ψ = 0, con precisione di 1 N."),
+    "Innenstützen": "[Stütze:Pl] interni",
+    (
+        "Jenseits reicht {st.jenseits.titel} nicht d_v über die Stufe hinaus: der Riss endet dort,"
+        " wo die Zugbewehrung höher liegt – nach Vorgabe, nicht nachgeschlagen."):
+        (
+            "Oltre il gradino {st.jenseits.titel} non si estende di d_v: la [Riss:sg] termina dove"
+            " l’[Zugbewehrung:sg] sta più in alto – per impostazione, non verificato [Norm:nel]."),
+    (
+        "Keine Leiste läuft über den Plattenrand oder durch eine Aussparung, auch nicht zwischen "
+        "zwei {system.ELEMENTEN}; zu beiden hält sie die Überdeckung c_nom, sonst endet sie mit "
+        "dem {system.ELEMENT} davor."):
+        (
+            "Nessun listello supera il [Plattenrand:sg] o attraversa [Aussparung:un], nemmeno tra "
+            "due {system.ELEMENTEN}; da entrambi mantiene [Betonüberdeckung:il] c_nom, altrimenti "
+            "termina con l’ultimo dei {system.ELEMENT} prima di essi."),
+    (
+        "Keine Leiste läuft über den Plattenrand, durch eine Aussparung oder über die Stufe eines "
+        "Plattenbereichs, auch nicht zwischen zwei {system.ELEMENTEN}; zu allen hält sie die "
+        "Überdeckung c_nom, sonst endet sie mit dem {system.ELEMENT} davor – an Stufen nach "
+        "Vorgabe, nicht nachgeschlagen."):
+        (
+            "Nessun listello supera il [Plattenrand:sg], attraversa [Aussparung:un] o supera il "
+            "gradino di una zona della [Platte:sg], nemmeno tra due {system.ELEMENTEN}; da tutti "
+            "mantiene [Betonüberdeckung:il] c_nom, altrimenti termina con l’ultimo dei "
+            "{system.ELEMENT} prima di essi – ai gradini per impostazione, non verificato "
+            "[Norm:nel]."),
+    "Kennzahlen – {stelle.name}": "Indicatori – {stelle.name}",
+    "Massgebende Plattenrotation: die grössere":
+        "[Verdrehung:Sg] determinante [Platte:del]: la maggiore",
+    (
+        "Mehr als 2·k_r und 3.5 in Gleichung (70) lässt 4.3.6.5.9 nur für Systeme zu, deren "
+        "gleichwertige Sicherheit Versuche zeigen. Das Gutachten von ancoPLUS lässt für "
+        "Innenstützen und Wandenden 3·k_r zu, wenn die Köpfe auf der Druckseite höchstens d/10 "
+        "tief liegen; bei d/6 gilt wieder 2·k_r, dazwischen linear. Für Rand- und Eckstützen "
+        "bleibt es bei 2·k_r. Die Obergrenze bleibt 3.5."):
+        (
+            "4.3.6.5.9 ammette più di 2·k_r e 3.5 nell’equazione (70) solo per sistemi la cui "
+            "sicurezza equivalente è dimostrata da prove. La perizia di ancoPLUS ammette 3·k_r per"
+            " [Stütze:pl] interni ed estremità di [Wand:sg] se le teste si trovano al massimo a "
+            "d/10 di profondità sul lato compresso; a d/6 vale di nuovo 2·k_r, nel mezzo "
+            "linearmente. Per [Stütze:pl] di [Rand:sg] e d’[Ecke:sg] resta 2·k_r. Il limite "
+            "superiore resta 3.5."),
+    "Mittlere statische Höhe der beiden Lagen der Zugbewehrung":
+        "[statische Höhe:Sg] media dei due strati dell’[Zugbewehrung:sg]",
+    "Mittleres Moment im Stützstreifen in {k}": "[Moment:Sg] medio [Stützstreifen:nel] in {k}",
+    "Momentenübertragung": "Trasmissione del [Moment:sg]",
+    "Nachweisschnitt im Abstand d_v/2": "[Nachweisschnitt:Sg] a distanza d_v/2",
+    "Nachweisschnitt im Abstand d_v/2, soweit er in der Platte liegt":
+        "[Nachweisschnitt:Sg] a distanza d_v/2, in quanto si trova nella [Platte:sg]",
+    "Nachweisschnitt im Abstand d_v/2: zwei Geraden und zwei Halbkreise":
+        "[Nachweisschnitt:Sg] a distanza d_v/2: due rette e due semicerchi",
+    "Nachweisschnitt ohne das, was nicht zählt": "[Nachweisschnitt:Sg] senza ciò che non conta",
+    "Nachweisschnitt um das Wandende: 1.5·d_v entlang der Wand":
+        "[Nachweisschnitt:Sg] attorno all’estremità di [Wand:sg]: 1.5·d_v lungo [Wand:il]",
+    "Nachweisschnitt um die Wandecke: je 1.5·d_v entlang der Wände":
+        "[Nachweisschnitt:Sg] attorno [Ecke:al] di [Wand:sg]: 1.5·d_v lungo ciascuna [Wand:sg]",
+    "Nachweisschnitt, wirksam": "[Nachweisschnitt:Sg], efficace",
+    (
+        "Neben der Stütze liegt ein Bereich mit eigener Dicke: ein Schnitt um sie kann durch "
+        "verschiedene Dicken laufen. Hier steht der schwächste. Jedes Stück zählt mit k_r·d_v "
+        "seiner Stelle, und der Schnitt hält 0.5·d_v Abstand zur Stütze und zu Teilen, die auf der"
+        " Druckseite weiter vorstehen. Die Norm verlangt, alle möglichen Schnitte zu rechnen "
+        "(4.3.6.2.7), regelt diese aber nicht im Einzelnen – nach Vorgabe, nicht nachgeschlagen."):
+        (
+            "Accanto al [Stütze:sg] si trova una zona di spessore proprio: una "
+            "[Nachweisschnitt:sg] attorno a esso può attraversare spessori diversi. Qui è "
+            "riportata la più debole. Ogni tratto conta con k_r·d_v del suo punto, e la "
+            "[Nachweisschnitt:sg] mantiene una distanza di 0.5·d_v dal [Stütze:sg] e dalle parti "
+            "che sporgono di più sul lato compresso. [Norm:Il] richiede di calcolare tutte le "
+            "[Nachweisschnitt:pl] possibili (4.3.6.2.7), ma non le regola nel dettaglio – per "
+            "impostazione, non verificato [Norm:nel]."),
+    (
+        "Nicht geprüft: Einzellasten über 0.2·V_d, die näher als 3·d_v am Nachweisschnitt "
+        "angreifen, verteilen die Querkraft im Schnitt ungleichmässig; das Werkzeug kennt solche "
+        "Lasten nicht (4.3.6.2.3)."):
+        (
+            "Non verificato: [Einzellast:pl] superiori a 0.2·V_d che agiscono a meno di 3·d_v "
+            "dalla [Nachweisschnitt:sg] ripartiscono la [Querkraft:sg] in modo non uniforme lungo "
+            "di essa; lo strumento non conosce tali [Last:pl] (4.3.6.2.3)."),
+    "Nichts mindert den Schnitt": "Nulla riduce la [Nachweisschnitt:sg]",
+    "Näherung für Innenstützen mit grossen Aussparungen in Stützennähe":
+        "[Näherung:Sg] per [Stütze:pl] interni con grandi [Aussparung:pl] vicino al [Stütze:sg]",
+    "Näherung für {self.lage.mehrzahl}": "[Näherung:Sg] per {self.lage.mehrzahl}",
+    "Plattenrotation in {k}": "[Verdrehung:Sg] [Platte:del] in {k}",
+    "Platz für die {system.ELEMENT} zwischen den Überdeckungen":
+        "Spazio per i {system.ELEMENT} tra i [Betonüberdeckung:pl]",
+    "Querkraft ausserhalb": "[Querkraft:Sg] all’esterno",
+    "Querkraft für die Bewehrung gegen ihren Beitrag":
+        "[Querkraft:Sg] per l’[Bewehrung:sg] a fronte del suo contributo",
+    "Querkraft für die Durchstanzbewehrung": "[Querkraft:Sg] per l’[Durchstanzbewehrung:sg]",
+    "Querkraft gegen Durchstanzwiderstand":
+        "[Querkraft:Sg] a fronte della [Durchstanzwiderstand:sg]",
+    "Querkraft gegen den Widerstand am Schnitt {weg.NAME}":
+        "[Querkraft:Sg] a fronte della [Widerstand:sg] alla [Nachweisschnitt:sg] {weg.NAME}",
+    "Querkraft gegen den Widerstand an der Stufe von {st.bereich.titel}":
+        "[Querkraft:Sg] a fronte della [Widerstand:sg] al gradino di {st.bereich.titel}",
+    "Querkraft gegen den Widerstand ausserhalb der Bewehrung":
+        "[Querkraft:Sg] a fronte della [Widerstand:sg] all’esterno dell’[Bewehrung:sg]",
+    "Querkraft gegen den Widerstand um den Stahlpilz":
+        "[Querkraft:Sg] a fronte della [Widerstand:sg] attorno al [Stahlpilz:sg]",
+    "Querkraft gegen die erste Betondruckdiagonale":
+        "[Querkraft:Sg] a fronte della prima [Druckdiagonale:sg] in [Beton:sg]",
+    "Querkraft im Nachweisschnitt am Schnittpunkt":
+        "[Querkraft:Sg] [Nachweisschnitt:nel] al punto di intersezione",
+    "Querkraft im Nachweisschnitt um die Stütze":
+        "[Querkraft:Sg] [Nachweisschnitt:nel] attorno al [Stütze:sg]",
+    "Querkraft im Nachweisschnitt, so gross wie V_Rd,c":
+        "[Querkraft:Sg] [Nachweisschnitt:nel], grande quanto V_Rd,c",
+    "Querkraft im Schnitt": "[Querkraft:Sg] [Nachweisschnitt:nel]",
+    "Querkraft im Schnitt an der Stufe": "[Querkraft:Sg] [Nachweisschnitt:nel] al gradino",
+    "Querkraft im Schnitt um den Stahlpilz":
+        "[Querkraft:Sg] [Nachweisschnitt:nel] attorno al [Stahlpilz:sg]",
+    "Querkraft im Schnitt {NAME}": "[Querkraft:Sg] [Nachweisschnitt:nel] {NAME}",
+    "Querkraft im äusseren Nachweisschnitt": "[Querkraft:Sg] [Nachweisschnitt:nel] esterna",
+    "Querkraft um den Stahlpilz": "[Querkraft:Sg] attorno al [Stahlpilz:sg]",
+    "Randstützen": "[Stütze:Pl] di [Rand:sg]",
+    "Schnitt an der Stufe, soweit er in der Platte liegt":
+        "[Nachweisschnitt:Sg] al gradino, in quanto si trova nella [Platte:sg]",
+    "Schnitt um den Stahlpilz, soweit er in der Platte liegt":
+        "[Nachweisschnitt:Sg] attorno al [Stahlpilz:sg], in quanto si trova nella [Platte:sg]",
+    "Spannung in der Durchstanzbewehrung": "[Spannung:Sg] nell’[Durchstanzbewehrung:sg]",
+    "Statische Höhe": "[statische Höhe:Sg]",
+    "Statische Höhe an der Stufe": "[statische Höhe:Sg] al gradino",
+    "Statische Höhe an der Stütze": "[statische Höhe:Sg] al [Stütze:sg]",
+    "Statische Höhe der Lage in {k} (aussen)": "[statische Höhe:Sg] dello strato in {k} (esterno)",
+    "Statische Höhe der Lage in {k} (innen)": "[statische Höhe:Sg] dello strato in {k} (interno)",
+    "Statische Höhe der Lage in {r.value} für die Plattenrotation":
+        "[statische Höhe:Sg] dello strato in {r.value} per la [Verdrehung:sg] [Platte:del]",
+    "Statische Höhe für die Plattenrotation":
+        "[statische Höhe:Sg] per la [Verdrehung:sg] [Platte:del]",
+    "Stützenkraft am Schnittpunkt": "Forza [Stütze:del] al punto di intersezione",
+    (
+        "Um die Stütze schliesst kein Schnitt durch verschiedene Dicken: auf einem Strahl von ihr "
+        "hält kein Punkt den Abstand zur Stütze und zu dickeren Teilen."):
+        (
+            "Nessuna [Nachweisschnitt:sg] attraverso spessori diversi si chiude attorno al "
+            "[Stütze:sg]: su un raggio da esso nessun punto mantiene la distanza dal [Stütze:sg] e"
+            " dalle parti più spesse."),
+    "Verformungsvermögen: die halbe Querkraft gegen die fliessende Bewehrung":
+        (
+            "[Verformungsvermögen:Sg]: metà della [Querkraft:sg] a fronte dell’[Bewehrung:sg] "
+            "snervata"),
+    (
+        "Von den {anzahl} {system.LEISTEN} queren {vorschlag.zaehlend} den Nachweisschnitt, wo er "
+        "zählt: n_L = {vorschlag.zaehlend}."):
+        (
+            "Dei {anzahl} {system.LEISTEN}, {vorschlag.zaehlend} attraversano la "
+            "[Nachweisschnitt:sg] dove conta: n_L = {vorschlag.zaehlend}."),
+    (
+        "Von einer Geraden zwischen zwei äussersten {system.ELEMENTEN} zählen höchstens "
+        "1.5·d_v,out von jedem Ende (Figur 26)."):
+        (
+            "Di una retta tra due {system.ELEMENTEN} più esterni contano al massimo 1.5·d_v,out da"
+            " ciascuna estremità (figura 26)."),
+    (
+        "Von einer Seite der Stütze zählt nur, was höchstens 1.5·d_v von ihren Ecken liegt, mit "
+        "d_v der Stelle – wie um die Stütze."):
+        (
+            "Di un lato [Stütze:del] conta solo ciò che dista al massimo 1.5·d_v dai suoi "
+            "[Ecke:pl], con d_v del punto – come attorno al [Stütze:sg]."),
+    (
+        "Von einer langen Seite zählt der Nachweisschnitt nur 1.5·d_v von jeder Ecke her (Figur "
+        "23a); ebenso zählen nur die {system.LEISTEN}, die ihn dort queren. Die übrigen stehen "
+        "trotzdem, denn zwei {system.LEISTEN} stehen höchstens e_max auseinander (5.5.3.9)."):
+        (
+            "Lungo un lato lungo la [Nachweisschnitt:sg] conta solo per 1.5·d_v da ciascun "
+            "[Ecke:sg] (figura 23a); allo stesso modo contano solo i {system.LEISTEN} che la "
+            "attraversano lì. Gli altri sono comunque posati, perché due {system.LEISTEN} distano "
+            "al massimo e_max (5.5.3.9)."),
+    "Vorgeschlagen werden Bügel": "Proposta: [Bügel:pl]",
+    "Vorgeschlagen werden Bügel {wo}": "Proposta: [Bügel:pl] {wo}",
+    "Vorgeschlagen wird HALFEN HDB von Leviat": "Proposta: HALFEN HDB di Leviat",
+    "Vorgeschlagen wird HALFEN HDB von Leviat {wo}": "Proposta: HALFEN HDB di Leviat {wo}",
+    "Vorgeschlagen wird ancoPLUS von AncoTech": "Proposta: ancoPLUS di AncoTech",
+    "Vorgeschlagen wird ancoPLUS von AncoTech {wo}": "Proposta: ancoPLUS di AncoTech {wo}",
+    "Wandecken": "[Ecke:Pl] di [Wand:pl]",
+    "Wandenden": "Estremità di [Wand:pl]",
+    "Was hinter Aussparungen nicht zählt": "Ciò che non conta dietro i [Aussparung:pl]",
+    "Was neben den Ecken nicht zählt": "Ciò che non conta accanto agli [Ecke:pl]",
+    "Was vom {schnitt} {wo} zählt": "Ciò che conta della {schnitt} {wo}",
+    "Widerstand am Schnitt {weg.NAME}": "[Widerstand:Sg] alla [Nachweisschnitt:sg] {weg.NAME}",
+    "Widerstand an der Stufe von {b.titel}": "[Widerstand:Sg] al gradino di {b.titel}",
+    "Widerstand ausserhalb": "[Widerstand:Sg] all’esterno",
+    "Widerstand der ersten Betondruckdiagonale an der gestützten Fläche":
+        "[Widerstand:Sg] della prima [Druckdiagonale:sg] in [Beton:sg] alla superficie sostenuta",
+    "Widerstand der ersten Betondruckdiagonale an der gestützten Fläche, um 30 % gemindert":
+        (
+            "[Widerstand:Sg] della prima [Druckdiagonale:sg] in [Beton:sg] alla superficie "
+            "sostenuta, ridotta del 30 %"),
+    "Widerstand ohne Durchstanzbewehrung": "[Widerstand:Sg] senza [Durchstanzbewehrung:sg]",
+    "Widerstand um den Stahlpilz": "[Widerstand:Sg] attorno al [Stahlpilz:sg]",
+    (
+        "Wie viel Querkraft der Schnitt um die Stütze ohne Durchstanzbewehrung trägt, gleich "
+        "welche Einwirkung es gibt: dort, wo die Querkraft so gross ist wie der Widerstand, den "
+        "sie selbst zulässt. Geht die Querkraft eines Nachweises nicht darüber, braucht er keine "
+        "Durchstanzbewehrung."):
+        (
+            "Quanta [Querkraft:sg] porta la [Nachweisschnitt:sg] attorno al [Stütze:sg] senza "
+            "[Durchstanzbewehrung:sg], qualunque sia l’[Einwirkung:sg]: là dove la [Querkraft:sg] "
+            "è grande quanto la [Widerstand:sg] che essa stessa ammette. Se la [Querkraft:sg] di "
+            "[Nachweis:un] non la supera, non serve [Durchstanzbewehrung:sg]."),
+    "Wirksame statische Höhe": "[statische Höhe:Sg] efficace",
+    "Wirksame statische Höhe an der Stufe": "[statische Höhe:Sg] efficace al gradino",
+    "Wirksame statische Höhe bis zur Unterkante des Pilzes":
+        "[statische Höhe:Sg] efficace fino al lato inferiore del [Stahlpilz:sg]",
+    "Wirksame statische Höhe bis zur Verankerung der {system.ELEMENT}":
+        "[statische Höhe:Sg] efficace fino all’[Verankerung:sg] dei {system.ELEMENT}",
+    "Wirksame statische Höhe {wo}, bis zur Verankerung auf der Druckseite":
+        "[statische Höhe:Sg] efficace {wo}, fino all’[Verankerung:sg] sul lato compresso",
+    "Wirksame statische Höhe: die gestützte Fläche reicht nicht in die Platte":
+        "[statische Höhe:Sg] efficace: la superficie sostenuta non entra nella [Platte:sg]",
+    "Wirksamer Umfang des Nachweisschnitts": "Perimetro efficace della [Nachweisschnitt:sg]",
+    "Wirksamer Umfang des Schnitts an der Stufe":
+        "Perimetro efficace della [Nachweisschnitt:sg] al gradino",
+    "Wirksamer Umfang des Schnitts um den Stahlpilz":
+        "Perimetro efficace della [Nachweisschnitt:sg] attorno al [Stahlpilz:sg]",
+    "Wirksamer Umfang des äusseren Nachweisschnitts":
+        "Perimetro efficace della [Nachweisschnitt:sg] esterna",
+    "Wirksamer Umfang {wo}": "Perimetro efficace {wo}",
+    "an der Stufe von {bereich.titel}": "al gradino di {bereich.titel}",
+    "an der Stufe von {self.bereich.titel}": "al gradino di {self.bereich.titel}",
+    "an jeder Stufe": "a ogni gradino",
+    "ausserhalb des Stahlpilzes": "all’esterno del [Stahlpilz:sg]",
+    (
+        "c_v = {c_v:.0f} mm ≤ {grenze}: die {system.ELEMENT} sind auf der Druckseite genügend "
+        "verankert (SIA 262:2025, 5.5.3.11)."):
+        (
+            "c_v = {c_v:.0f} mm ≤ {grenze}: i {system.ELEMENT} sono sufficientemente ancorati sul "
+            "lato compresso (SIA 262:2025, 5.5.3.11)."),
+    "der Platte ausserhalb der Bereiche": "della [Platte:sg] al di fuori delle zone",
+    "die mittleren Momente im Stützstreifen nach den Gleichungen (62) bis (65).":
+        "[Moment:i] medi [Stützstreifen:nel] secondo le equazioni da (62) a (65).",
+    (
+        "e_u ist der Abstand zwischen der Resultierenden der Auflagerkraft – in der Stützenachse, "
+        "verschoben um die Exzentrizität e_x, e_y – und dem Schwerpunkt der zählenden Teile des "
+        "Nachweisschnitts."):
+        (
+            "e_u è la distanza tra la risultante della [Auflagerkraft:sg] – [Achse:sul] "
+            "[Stütze:del], spostata dell’[Ausmitte:sg] e_x, e_y – e il [Schwerpunkt:sg] delle "
+            "parti computate della [Nachweisschnitt:sg]."),
+    (
+        "für regelmässig gestützte Flachdecken mit 0.5 ≤ l_x/l_y ≤ 2 ohne grosse Umlagerung: "
+        "m_sd/m_Rd = 1."):
+        (
+            "per [Platte:pl] piane sostenute regolarmente con 0.5 ≤ l_x/l_y ≤ 2 senza grande "
+            "ridistribuzione: m_sd/m_Rd = 1."),
+    "im {bereich.titel}": "in {bereich.titel}",
+    "im {hoehe.rotation.titel}, der dünnsten Stelle um die Stütze":
+        "in {hoehe.rotation.titel}, il punto più sottile attorno al [Stütze:sg]",
+    "in der Platte": "nella [Platte:sg]",
+    (
+        "k_e nach (57) gilt für jeden Schnitt mit seiner eigenen Fläche und dem Schwerpunkt seiner"
+        " zählenden Teile (4.3.6.2.3, 4.3.6.2.4)."):
+        (
+            "k_e secondo (57) vale per ogni [Nachweisschnitt:sg] con la propria superficie e il "
+            "[Schwerpunkt:sg] delle sue parti computate (4.3.6.2.3, 4.3.6.2.4)."),
+    (
+        "l_min ist hier die kleinere der beiden eingegebenen Spannweiten, je die grössere der "
+        "angrenzenden. Ist ein angrenzendes Feld kürzer, gilt seine Spannweite, und b_s wird "
+        "kleiner (4.3.6.4.6)."):
+        (
+            "Qui l_min è la minore delle due [Spannweite:pl] inserite, ciascuna la maggiore di "
+            "quelle adiacenti. Se [Feld:un] adiacente è più corta, vale la sua [Spannweite:sg], e "
+            "b_s diminuisce (4.3.6.4.6)."),
+    (
+        "m_sd kommt aus der ganzen Auflagerkraft V_d: Die Momente im Stützstreifen entstehen aus "
+        "der ganzen Stützenkraft, wie im Modell des Skripts «Stahlbeton II, 7.4 Platten» (Folie "
+        "28). Die Last innerhalb des Nachweisschnitts zieht nur die Querkraft im Nachweis ab "
+        "(4.3.6.2.6)."):
+        (
+            "m_sd deriva dall’intera [Auflagerkraft:sg] V_d: [Moment:i] [Stützstreifen:nel] "
+            "nascono dall’intera forza [Stütze:del], come nella dispensa «Stahlbeton II, 7.4 "
+            "Platten» (lucido 28). Il [Last:sg] all’interno della [Nachweisschnitt:sg] è dedotto "
+            "solo dalla [Querkraft:sg] [Nachweis:nel] (4.3.6.2.6)."),
+    (
+        "r_s und die mittleren Momente im Stützstreifen aus einer Berechnung nach der "
+        "Elastizitätstheorie; in (60) steht 1.2 statt 1.5 als erster Faktor."):
+        (
+            "r_s e [Moment:i] medi [Stützstreifen:nel] da [Berechnung:un] secondo la teoria "
+            "dell’elasticità; in (60) il primo fattore è 1.2 invece di 1.5."),
+    "um die Stütze": "attorno al [Stütze:sg]",
+    (
+        "{b.titel} ist auf der Gegenseite dicker, wie eine Vertiefung (Figur 24c): ein Riss von "
+        "der Druckseite endet an der Stufe, an der Zugbewehrung {jenseits}. Der Schnitt liegt "
+        "0.5·d_v innerhalb des Bereichs, mit d_v der dünneren Platte; es gilt der schwächere "
+        "Schnitt (4.3.6.2.7)."):
+        (
+            "{b.titel} è più spessa sul lato opposto, come un incavo (figura 24c): [Riss:un] dal "
+            "lato compresso termina al gradino, all’[Zugbewehrung:sg] {jenseits}. La "
+            "[Nachweisschnitt:sg] si trova 0.5·d_v all’interno della zona, con d_v della "
+            "[Platte:sg] più sottile; vale la [Nachweisschnitt:sg] più debole (4.3.6.2.7)."),
+    (
+        "{kopf}: {name} aus {stahl}, {h_A} mm hoch, in Linien vom Rand der gestützten Fläche "
+        "{abstaende} mm."):
+        (
+            "{kopf}: {name} in {stahl}, alti {h_A} mm, in linee dal [Rand:sg] della superficie "
+            "sostenuta {abstaende} mm."),
+    (
+        "{kopf}: {name} – Anker ⌀{phi:.0f} aus {stahl} mit h_A = {h_A} mm, vom Rand der gestützten"
+        " Fläche {abstaende} mm."):
+        (
+            "{kopf}: {name} – pioli ⌀{phi:.0f} in {stahl} con h_A = {h_A} mm, dal [Rand:sg] della "
+            "superficie sostenuta {abstaende} mm."),
+    (
+        "{kopf}: {name}, aus {stahl} mit h_A = {h_A} mm, vom Rand der gestützten Fläche "
+        "{abstaende} mm."):
+        (
+            "{kopf}: {name}, in {stahl} con h_A = {h_A} mm, dal [Rand:sg] della superficie "
+            "sostenuta {abstaende} mm."),
+    "{last} innerhalb des Schnitts an der Stufe":
+        "{last} all’interno della [Nachweisschnitt:sg] al gradino",
+    "{last} innerhalb des Schnitts {NAME}": "{last} all’interno della [Nachweisschnitt:sg] {NAME}",
+    "{linien} Bügelschenkel ⌀{phi:.0f}": "{linien} bracci [Bügel:dei] ⌀{phi:.0f}",
+    "{n.stelle.plattenart.last} innerhalb des Schnitts um den Stahlpilz":
+        (
+            "{n.stelle.plattenart.last} all’interno della [Nachweisschnitt:sg] attorno al "
+            "[Stahlpilz:sg]"),
+    "{n.stelle.plattenart.last} innerhalb des äusseren Schnitts":
+        "{n.stelle.plattenart.last} all’interno della [Nachweisschnitt:sg] esterna",
+    "{titel}, im {b.titel}: d der Platte, um den Unterschied der Dicke verschoben":
+        "{titel}, in {b.titel}: d della [Platte:sg], spostato della differenza di spessore",
+    "{titel}: die Summe der Stellen": "{titel}: la somma dei punti",
+    "{titel}: die der Platte": "{titel}: quella della [Platte:sg]",
+    "{titel}: keine Flächenlast abgezogen": "{titel}: nessun [Flächenlast:sg] dedotto",
+    "Äusserer Nachweisschnitt, soweit er in der Platte liegt":
+        "[Nachweisschnitt:Sg] esterna, in quanto si trova nella [Platte:sg]",
+    "äusseren Schnitt": "[Nachweisschnitt:sg] esterna",
 }

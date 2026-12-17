@@ -43,16 +43,16 @@ def kennwerttabelle(befund: Durchstanzbefund) -> TabellenBlock:
     """
     innen = befund.innen
     zeilen = [
-        _zeile("Wirksame statische Höhe", "d_v", f"{innen.d_v * 1e3:.0f}", "mm"),
-        _zeile("Nachweisschnitt, wirksam", "u", f"{innen.u * 1e3:.0f}", "mm"),
-        _zeile("Momentenübertragung", "k_e", f"{innen.k_e:.3f}", "–"),
+        _zeile(T("Wirksame statische Höhe"), "d_v", f"{innen.d_v * 1e3:.0f}", "mm"),
+        _zeile(T("Nachweisschnitt, wirksam"), "u", f"{innen.u * 1e3:.0f}", "mm"),
+        _zeile(T("Momentenübertragung"), "k_e", f"{innen.k_e:.3f}", "–"),
     ]
     if not befund.ohne_einwirkung:
         zeilen += [
             _zeile(T("Plattenrotation"), r"\psi", f"{befund.psi:.4f}", "–"),
             _zeile(T("Beiwert"), "k_r", f"{befund.k_r:.3f}", "–"),
-            _zeile("Querkraft im Schnitt", "V_d", _kraft(innen.V_d_red), "kN"),
-            _zeile("Widerstand ohne Durchstanzbewehrung", "V_{Rd,c}", _kraft(befund.V_Rd_c), "kN"),
+            _zeile(T("Querkraft im Schnitt"), "V_d", _kraft(innen.V_d_red), "kN"),
+            _zeile(T("Widerstand ohne Durchstanzbewehrung"), "V_{Rd,c}", _kraft(befund.V_Rd_c), "kN"),
         ]
         for x in befund.stufen:
             if x.V_Rd_c is None:
@@ -61,32 +61,32 @@ def kennwerttabelle(befund: Durchstanzbefund) -> TabellenBlock:
             zeilen += [
                 _zeile(T("Querkraft an der Stufe von {b.titel}", b=b), f"V_{{d,{b.name}}}",
                        _kraft(x.stufe.pruefung.V_d_red), "kN"),
-                _zeile(f"Widerstand an der Stufe von {b.titel}", f"V_{{Rd,c,{b.name}}}",
+                _zeile(T("Widerstand an der Stufe von {b.titel}", b=b), f"V_{{Rd,c,{b.name}}}",
                        _kraft(x.V_Rd_c), "kN"),
             ]
         if befund.weg is not None:
             zeilen += [
                 _zeile(T("Querkraft im Schnitt {weg.NAME}", weg=weg), "V_{d,W}",
                        _kraft(befund.weg.schnitt.last.V_d_red), "kN"),
-                _zeile(f"Widerstand am Schnitt {weg.NAME}", "V_{Rd,c,W}",
+                _zeile(T("Widerstand am Schnitt {weg.NAME}", weg=weg), "V_{Rd,c,W}",
                        _kraft(befund.weg.V_Rd_c), "kN"),
             ]
     pilz, leisten = befund.pilz, befund.leisten
     if pilz is not None:
         zeilen += [
             [T("Stahlpilz"), "", pilz.pilz.name, ""],
-            _zeile("Querkraft um den Stahlpilz", "V_{d,P}", _kraft(pilz.pruefung.V_d_red), "kN"),
-            _zeile("Widerstand um den Stahlpilz", "V_{Rd,c,P}", _kraft(pilz.V_Rd_c), "kN"),
+            _zeile(T("Querkraft um den Stahlpilz"), "V_{d,P}", _kraft(pilz.pruefung.V_d_red), "kN"),
+            _zeile(T("Widerstand um den Stahlpilz"), "V_{Rd,c,P}", _kraft(pilz.V_Rd_c), "kN"),
         ]
     if leisten is not None:
         zeilen += _leistenzeilen(leisten, T("Durchstanzbewehrung"),
-                                 "Abstände ab Stütze" if pilz is None else "Abstände ab Pilz")
+                                 T("Abstände ab Stütze") if pilz is None else T("Abstände ab Pilz"))
     for x in befund.stufen:
         if x.leisten is not None:
             b = x.stufe.bereich
             zeilen += _leistenzeilen(x.leisten, T("Durchstanzbewehrung an der Stufe von {b.titel}",
                                                   b=b),
-                                     "Abstände ab Stufe", f",{b.name}")
+                                     T("Abstände ab Stufe"), f",{b.name}")
     return TabellenBlock(kopf=[T("Grösse"), T("Zeichen"), T("Wert"), T("Einheit")], zeilen=zeilen,
                          titel=T("Durchstanzen"), ausrichtung="llrl")
 
@@ -97,10 +97,10 @@ def _leistenzeilen(leisten: Leistenpruefung, titel: str, abstaende: str, ix: str
     return [
         [titel, "", v.name, ""],
         _zeile(abstaende, "s", " / ".join(f"{a * 1e3:.0f}" for a in v.abstaende), "mm"),
-        _zeile("Beitrag der Bewehrung", f"V_{{Rd,s{ix}}}", _kraft(leisten.V_Rd_s), "kN"),
-        _zeile("Erste Betondruckdiagonale", f"V_{{Rd,max{ix}}}", _kraft(leisten.V_Rd_max), "kN"),
-        _zeile("Querkraft ausserhalb", f"V_{{d,out{ix}}}", _kraft(leisten.aussen.V_d_red), "kN"),
-        _zeile("Widerstand ausserhalb", f"V_{{Rd,c,out{ix}}}", _kraft(leisten.V_Rd_c_aussen),
+        _zeile(T("Beitrag der Bewehrung"), f"V_{{Rd,s{ix}}}", _kraft(leisten.V_Rd_s), "kN"),
+        _zeile(T("Erste Betondruckdiagonale"), f"V_{{Rd,max{ix}}}", _kraft(leisten.V_Rd_max), "kN"),
+        _zeile(T("Querkraft ausserhalb"), f"V_{{d,out{ix}}}", _kraft(leisten.aussen.V_d_red), "kN"),
+        _zeile(T("Widerstand ausserhalb"), f"V_{{Rd,c,out{ix}}}", _kraft(leisten.V_Rd_c_aussen),
                "kN"),
     ]
 

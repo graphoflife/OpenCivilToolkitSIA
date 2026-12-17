@@ -52,7 +52,7 @@ from typing import TYPE_CHECKING, Dict, List, Optional, Tuple
 from opencivil.core.berechnung import Eingaben
 from opencivil.core.einheiten import KNM_PRO_M, MM2_PRO_M, Groesse
 from opencivil.core.protokoll import Protokoll, Zwischenwerte
-from opencivil.core.sprache import T
+from opencivil.core.sprache import T, verbunden
 from opencivil.core.wert import Wert
 from opencivil.durchstanzen import stufen
 from opencivil.durchstanzen.flaeche import Mass, Randbreite
@@ -95,15 +95,15 @@ def plattenrotation(stelle: Durchstanzstelle, e: Eingaben, p: Protokoll, w: Zwis
         p.hinweis(T("Für {s.flaeche.lage.mehrzahl} nennt 4.3.6.4.7 keine Momente im "
                     "Stützstreifen: gerechnet wie in {stufe.beschriftung}, mit m_sd/m_Rd = 1.",
                     s=s, stufe=stufe))
-    p.erklaerung(
-        f"{stufe.beschriftung}: "
-        + {Naeherungsstufe.EINS: "für regelmässig gestützte Flachdecken mit "
-                                 "0.5 ≤ l_x/l_y ≤ 2 ohne grosse Umlagerung: m_sd/m_Rd = 1.",
-           Naeherungsstufe.ZWEI: "die mittleren Momente im Stützstreifen nach den "
-                                 "Gleichungen (62) bis (65).",
-           Naeherungsstufe.DREI: "r_s und die mittleren Momente im Stützstreifen aus einer "
-                                 "Berechnung nach der Elastizitätstheorie; in (60) steht "
-                                 "1.2 statt 1.5 als erster Faktor."}[stufe])
+    p.erklaerung(verbunden((
+        stufe.beschriftung,
+        {Naeherungsstufe.EINS: T("für regelmässig gestützte Flachdecken mit 0.5 ≤ l_x/l_y ≤ 2 "
+                                   "ohne grosse Umlagerung: m_sd/m_Rd = 1."),
+           Naeherungsstufe.ZWEI: T("die mittleren Momente im Stützstreifen nach den Gleichungen "
+                                   "(62) bis (65)."),
+           Naeherungsstufe.DREI: T("r_s und die mittleren Momente im Stützstreifen aus einer "
+                                   "Berechnung nach der Elastizitätstheorie; in (60) steht 1.2 "
+                                   "statt 1.5 als erster Faktor.")}[stufe]), ": "))
     f_yd, E_s = e[s.stahl.eingabename("f_yd")], e[s.stahl.eingabename("E_s")]
     r_s: Dict[Richtung, Wert] = {}
     for r in (Richtung.X, Richtung.Y):
@@ -142,7 +142,7 @@ def plattenrotation(stelle: Durchstanzstelle, e: Eingaben, p: Protokoll, w: Zwis
         psi_si = (faktor * r_s[r].groesse.si / d.groesse.si * f_yd.groesse.si / E_s.groesse.si
                   * verhaeltnis ** 1.5)
         psis[r] = w.zahl(f"psi_{k}", rf"\psi_{k}", psi_si, stellen=4)
-        p.formel(psis[r], vorlage, eingaben, titel=f"Plattenrotation in {k}",
+        p.formel(psis[r], vorlage, eingaben, titel=T("Plattenrotation in {k}", k=k),
                  referenz="SIA 262:2025, 4.3.6.4.1, (60)", name="Plattenrotation")
         if m_sd[r] is not None and verhaeltnis > 1.0:
             p.hinweis(T("m_sd > m_Rd in {k}: die Biegebewehrung im Stützstreifen genügt nicht – "
@@ -153,7 +153,7 @@ def plattenrotation(stelle: Durchstanzstelle, e: Eingaben, p: Protokoll, w: Zwis
     psi = w.zahl("psi", r"\psi", max(x.groesse.si for x in psis.values()), stellen=4)
     p.formel(psi, r"\max\left[@psi_x;\ @psi_y\right]",
              {"psi_x": psis[Richtung.X], "psi_y": psis[Richtung.Y]},
-             titel="Massgebende Plattenrotation: die grössere",
+             titel=T("Massgebende Plattenrotation: die grössere"),
              referenz="SIA 262:2025, 4.3.6.4.1")
     return tuple(rotationen), psi
 
@@ -184,7 +184,7 @@ def _m_Rd(s: Durchstanzstelle, e: Eingaben, p: Protokoll, w: Zwischenwerte, r: R
     m = w.wert(f"m_Rd{k}", f"m_{{Rd,{k}}}", Groesse.aus_si(m_si, KNM_PRO_M), 1)
     p.formel(m, rf"@a_s \cdot @f_yd \cdot \left(@d - \frac{{{BLOCKANTEIL} \cdot @x}}{{2}}\right)",
              {"a_s": a_s, "f_yd": f_yd, "d": d_r, "x": x},
-             titel=f"Biegewiderstand im Stützstreifen in {k}",
+             titel=T("Biegewiderstand im Stützstreifen in {k}", k=k),
              referenz="SIA 262:2025, 4.3.6.4.5; 4.2.1.5, Figur 12",
              name="Biegewiderstand im Stützstreifen")
     return m
@@ -199,22 +199,21 @@ def _m_sd(s: Durchstanzstelle, e: Eingaben, p: Protokoll, w: Zwischenwerte,
     """
     l_min = min(e.g("l_x").si, e.g("l_y").si)
     frei = 1.5 * math.sqrt(r_s[Richtung.X].groesse.si * r_s[Richtung.Y].groesse.si)
-    b_s = w.laenge("b_s", "b_s", min(frei, l_min), "Breite des Stützstreifens", stellen=0)
+    b_s = w.laenge("b_s", "b_s", min(frei, l_min), T("Breite des Stützstreifens"), stellen=0)
     p.formel(b_s, r"\min\left[1.5 \cdot \sqrt{@r_sx \cdot @r_sy};\ @l_min\right]",
              {"r_sx": r_s[Richtung.X], "r_sy": r_s[Richtung.Y],
-              "l_min": w.laenge("l_min", "l_{min}", l_min, "Die kleinere Spannweite",
+              "l_min": w.laenge("l_min", "l_{min}", l_min, T("Die kleinere Spannweite"),
                                 stellen=0)},
-             titel="Breite des Stützstreifens", referenz="SIA 262:2025, 4.3.6.4.6, (61)")
+             titel=T("Breite des Stützstreifens"), referenz="SIA 262:2025, 4.3.6.4.6, (61)")
     if l_min < frei:
-        p.text("l_min ist hier die kleinere der beiden eingegebenen Spannweiten, je die "
-               "grössere der angrenzenden. Ist ein angrenzendes Feld kürzer, gilt seine "
-               "Spannweite, und b_s wird kleiner (4.3.6.4.6).")
+        p.text(T("l_min ist hier die kleinere der beiden eingegebenen Spannweiten, je die "
+                 "grössere der angrenzenden. Ist ein angrenzendes Feld kürzer, gilt seine "
+                 "Spannweite, und b_s wird kleiner (4.3.6.4.6)."))
     if e.g("q_d").si > 0.0:
-        p.erklaerung("m_sd kommt aus der ganzen Auflagerkraft V_d: Die Momente im "
-                     "Stützstreifen entstehen aus der ganzen Stützenkraft, wie im Modell "
-                     "des Skripts «Stahlbeton II, 7.4 Platten» (Folie 28). Die Last "
-                     "innerhalb des Nachweisschnitts zieht nur die Querkraft im Nachweis "
-                     "ab (4.3.6.2.6).")
+        p.erklaerung(T("m_sd kommt aus der ganzen Auflagerkraft V_d: Die Momente im Stützstreifen"
+                       " entstehen aus der ganzen Stützenkraft, wie im Modell des Skripts "
+                       "«Stahlbeton II, 7.4 Platten» (Folie 28). Die Last innerhalb des "
+                       "Nachweisschnitts zieht nur die Querkraft im Nachweis ab (4.3.6.2.6)."))
     V = V_d.groesse.si
     ergebnis: Dict[Richtung, Optional[Wert]] = {}
     for r, e_i in ((Richtung.X, e_u[0]), (Richtung.Y, e_u[1])):
@@ -230,7 +229,7 @@ def _m_sd(s: Durchstanzstelle, e: Eingaben, p: Protokoll, w: Zwischenwerte,
         if g.mindest:
             vorlage = rf"\max\left[{vorlage};\ {g.mindest:g} \cdot @V_d\right]"
         p.formel(m, vorlage, {"V_d": V_d, "e": e_w, "b": breite},
-                 titel=f"Mittleres Moment im Stützstreifen in {k}",
+                 titel=T("Mittleres Moment im Stützstreifen in {k}", k=k),
                  referenz=f"SIA 262:2025, 4.3.6.4.7, {g.nummer}",
                  name="Mittleres Moment im Stützstreifen")
         ergebnis[r] = m
@@ -238,7 +237,7 @@ def _m_sd(s: Durchstanzstelle, e: Eingaben, p: Protokoll, w: Zwischenwerte,
 
 
 def _mass(w: Zwischenwerte, mass: Mass) -> Wert:
-    was = ("Abstand der Stütze vom Plattenrand" if mass.name.startswith("a_")
+    was = (T("Abstand der Stütze vom Plattenrand") if mass.name.startswith("a_")
            else T("Abmessung der Stütze"))
     return w.laenge(mass.name, mass.zeichen, mass.wert, was, stellen=0)
 
@@ -248,12 +247,12 @@ def _b_sr(p: Protokoll, w: Zwischenwerte, r: Richtung, rand: Randbreite) -> Wert
     quer, laengs, a = rand.quer, rand.laengs, rand.abstand
     b_sr = w.laenge(f"b_sr{r.value}", f"b_{{sr,{r.value}}}",
                     quer.wert + 2.0 * (laengs.wert + a.wert),
-                    "Grenze der Breite des Stützstreifens am Plattenrand", stellen=0)
+                    T("Grenze der Breite des Stützstreifens am Plattenrand"), stellen=0)
     p.formel(b_sr, r"@quer + 2 \cdot \left(@laengs + @a\right)",
              {"quer": _mass(w, quer), "laengs": _mass(w, laengs),
               "a": _mass(w, a)},
-             titel=f"Grenze der Breite des Stützstreifens in {r.value} am Plattenrand: "
-                   f"zwischen den Linien unter 45° von den inneren Ecken der Stütze",
+             titel=T("Grenze der Breite des Stützstreifens in {r.value} am Plattenrand: zwischen "
+                     "den Linien unter 45° von den inneren Ecken der Stütze", r=r),
              referenz="SIA 262:2025, 4.3.6.4.6, Figur 25",
              name="Breite des Stützstreifens am Plattenrand")
     return b_sr
@@ -272,7 +271,7 @@ def _breite_am_rand(p: Protokoll, w: Zwischenwerte, r: Richtung, b_s: Wert,
         breite = w.laenge(f"b_s{k}", f"b_{{s,{k}}}", 2.0 * halb,
                           T("Breite des Stützstreifens in {k}", k=k), stellen=0)
         p.formel(breite, r"\min\left[@b_s;\ @b_sr\right]", {"b_s": b_s, "b_sr": b_sr},
-                 titel=f"Breite des Stützstreifens in {k}, senkrecht zum Rand",
+                 titel=T("Breite des Stützstreifens in {k}, senkrecht zum Rand", k=k),
                  referenz="SIA 262:2025, 4.3.6.4.6, Figur 25",
                  name="Breite des Stützstreifens senkrecht zum Rand")
         return breite
@@ -284,8 +283,8 @@ def _breite_am_rand(p: Protokoll, w: Zwischenwerte, r: Richtung, b_s: Wert,
     p.formel(breite, rf"{haelfte} + \min\left[{haelfte};\ \frac{{@quer}}{{2}} + @a\right]",
              {"b_s": b_s, "b_sr": b_sr, "quer": _mass(w, quer),
               "a": _mass(w, zweiter)},
-             titel=f"Breite des Randstreifens in {k}: innen die halbe, aussen bis zum "
-                   f"zweiten Plattenrand",
+             titel=T("Breite des Randstreifens in {k}: innen die halbe, aussen bis zum zweiten "
+                     "Plattenrand", k=k),
              referenz="SIA 262:2025, 4.3.6.4.6, Figur 25",
              name="Breite des Randstreifens an der Eckstütze")
     return breite

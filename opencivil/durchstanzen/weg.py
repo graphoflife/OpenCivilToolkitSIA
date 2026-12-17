@@ -296,10 +296,11 @@ class Netz:
     def warum_keiner(self) -> str:
         """Warum :meth:`schnitt` keinen Schnitt gibt -- für die Herleitung."""
         if not self.vollstaendig:
-            return ("Um die Stütze schliesst kein Schnitt durch verschiedene Dicken: auf einem "
-                    "Strahl von ihr hält kein Punkt den Abstand zur Stütze und zu dickeren Teilen.")
-        return ("Der schwächste Schnitt um die Stütze rechnet überall mit demselben d: er läuft "
-                "nicht durch verschiedene Dicken, und die Schnitte oben decken ihn.")
+            return (T("Um die Stütze schliesst kein Schnitt durch verschiedene Dicken: auf einem "
+                      "Strahl von ihr hält kein Punkt den Abstand zur Stütze und zu dickeren "
+                      "Teilen."))
+        return (T("Der schwächste Schnitt um die Stütze rechnet überall mit demselben d: er läuft"
+                  " nicht durch verschiedene Dicken, und die Schnitte oben decken ihn."))
 
     def _kanten(self, k: int) -> Tuple[Tuple[Tuple[float, float], ...], ...]:
         """Je Knoten auf Strahl ``k`` und auf dem nächsten: Länge und Fläche in der Platte."""
@@ -488,19 +489,20 @@ def schreiben(p: Protokoll, w: Zwischenwerte, e: Eingaben, ws: Wegschnitt, *, d:
     """
     p.titel(T("Schnitt {NAME}", NAME=NAME), ebene=3)
     p.erklaerung(
-        "Neben der Stütze liegt ein Bereich mit eigener Dicke: ein Schnitt um sie kann durch "
-        "verschiedene Dicken laufen. Hier steht der schwächste. Jedes Stück zählt mit k_r·d_v "
-        "seiner Stelle, und der Schnitt hält 0.5·d_v Abstand zur Stütze und zu Teilen, die auf "
-        "der Druckseite weiter vorstehen. Die Norm verlangt, alle möglichen Schnitte zu rechnen "
-        "(4.3.6.2.7), regelt diese aber nicht im Einzelnen – nach Vorgabe, nicht nachgeschlagen.")
+        T("Neben der Stütze liegt ein Bereich mit eigener Dicke: ein Schnitt um sie kann durch "
+          "verschiedene Dicken laufen. Hier steht der schwächste. Jedes Stück zählt mit k_r·d_v "
+          "seiner Stelle, und der Schnitt hält 0.5·d_v Abstand zur Stütze und zu Teilen, die auf "
+          "der Druckseite weiter vorstehen. Die Norm verlangt, alle möglichen Schnitte zu rechnen"
+          " (4.3.6.2.7), regelt diese aber nicht im Einzelnen – nach Vorgabe, nicht "
+          "nachgeschlagen."))
     a = ws.last.auswertung
     u_0 = herleitung.rand(p, w, a, ix=INDEX, titel=T("Schnitt {NAME}, soweit er in der Platte "
                                                      "liegt", NAME=NAME),
                           referenz=REFERENZ)
     herleitung.abzuege(
         p, w, a, u_0, ix=INDEX,
-        ecken_text="Von einer Seite der Stütze zählt nur, was höchstens 1.5·d_v von ihren Ecken "
-                   "liegt, mit d_v der Stelle – wie um die Stütze.",
+        ecken_text=T("Von einer Seite der Stütze zählt nur, was höchstens 1.5·d_v von ihren Ecken"
+                     " liegt, mit d_v der Stelle – wie um die Stütze."),
         ecken_referenz="SIA 262:2025, 4.3.6.2.3, Figur 23a")
     k_e = herleitung.k_e(p, w, ws.last, ix=INDEX, an_der_stuetze=k_e_stuetze)
     V_Rd_c = herleitung.stellen(p, w, e, ws.stellen, ix=INDEX, d=d, h_B=h_B, psi=psi, k_g=k_g,
@@ -508,6 +510,7 @@ def schreiben(p: Protokoll, w: Zwischenwerte, e: Eingaben, ws: Wegschnitt, *, d:
                                 titel=T("Durchstanzwiderstand am Schnitt {NAME}", NAME=NAME),
                                 referenz=REFERENZ)
     V = herleitung.querkraft(p, w, e, ws.last, ix=INDEX, V_d=V_d,
-                             titel_last=f"{last} innerhalb des Schnitts {NAME}",
-                             titel=f"Querkraft im Schnitt {NAME}")
+                             titel_last=T("{last} innerhalb des Schnitts {NAME}",
+                                          last=last, NAME=NAME),
+                             titel=T("Querkraft im Schnitt {NAME}", NAME=NAME))
     return V, V_Rd_c

@@ -93,7 +93,8 @@ class Durchstanzkennzahl(Stuetzenrechnung, Kennzahlprozedur):
                    if n not in NUR_IM_NACHWEIS]
         bezuege += [stelle.beton.bezug(k) for k in ("f_ck", "f_cd", "tau_cd")]
         bezuege += [stelle.stahl.bezug(k) for k in ("f_yd", "E_s")]
-        super().__init__(basis, bezuege=bezuege, titel=f"Kennzahlen – {stelle.name}",
+        super().__init__(basis, bezuege=bezuege, titel=T("Kennzahlen – {stelle.name}",
+                                                         stelle=stelle),
                          abschnitt=stelle.abschnitt)
 
     # -- Rechnen ------------------------------------------------------------
@@ -102,19 +103,19 @@ class Durchstanzkennzahl(Stuetzenrechnung, Kennzahlprozedur):
         w = Zwischenwerte(self.id)
         p.titel(T("Durchstanzwiderstand am Schnittpunkt"))
         p.erklaerung(
-            "Wie viel Querkraft der Schnitt um die Stütze ohne Durchstanzbewehrung trägt, "
-            "gleich welche Einwirkung es gibt: dort, wo die Querkraft so gross ist wie der "
-            "Widerstand, den sie selbst zulässt. Geht die Querkraft eines Nachweises nicht "
-            "darüber, braucht er keine Durchstanzbewehrung.")
+            T("Wie viel Querkraft der Schnitt um die Stütze ohne Durchstanzbewehrung trägt, "
+              "gleich welche Einwirkung es gibt: dort, wo die Querkraft so gross ist wie der "
+              "Widerstand, den sie selbst zulässt. Geht die Querkraft eines Nachweises nicht "
+              "darüber, braucht er keine Durchstanzbewehrung."))
         # Die Stützenkraft sucht sie erst: vom Schnitt braucht sie hier nur ΔV.
         g = self._schnitt(e, p, w, 0.0)
-        p.titel("Stützenkraft am Schnittpunkt", ebene=3)
+        p.titel(T("Stützenkraft am Schnittpunkt"), ebene=3)
         if self.stufe is Naeherungsstufe.ZWEI:
             p.text(
-                "In Näherungsstufe 2 wachsen die Momente im Stützstreifen mit der Stützenkraft "
-                "V_d, mit ihnen die Plattenrotation ψ, und V_Rd,c sinkt. Gesucht ist V_d mit "
-                "V_d − ΔV = V_Rd,c(ψ(V_d)), durch Halbieren zwischen 0 und dem Widerstand bei "
-                "ψ = 0, auf 1 N genau.")
+                T("In Näherungsstufe 2 wachsen die Momente im Stützstreifen mit der Stützenkraft "
+                  "V_d, mit ihnen die Plattenrotation ψ, und V_Rd,c sinkt. Gesucht ist V_d mit "
+                  "V_d − ΔV = V_Rd,c(ψ(V_d)), durch Halbieren zwischen 0 und dem Widerstand bei ψ"
+                  " = 0, auf 1 N genau."))
         else:
             p.text(
                 T("In {self.stufe.beschriftung} hängt ψ nicht von der Stützenkraft ab, V_Rd,c "
@@ -122,21 +123,22 @@ class Durchstanzkennzahl(Stuetzenrechnung, Kennzahlprozedur):
                   "Durchstanzbewehrung geht: V_d − ΔV = V_Rd,c.", self=self))
         V_si, massgebend = self._schnittpunkt(e, w, g)
         if g.stufen or g.netz is not None:
-            orte = ["um die Stütze", *(["an jeder Stufe"] if g.stufen else []),
+            orte = [T("um die Stütze"), *([T("an jeder Stufe")] if g.stufen else []),
                     *([weg.NAME] if g.netz is not None else [])]
-            p.text(f"Dasselbe gilt an jedem Schnitt, {aufgezaehlt(orte)}, je mit seinem ΔV; es "
-                   f"gilt die kleinste Stützenkraft. Massgebend ist hier der Schnitt "
-                   f"{'um die Stütze' if massgebend is None else massgebend.wo}.")
-        V_d = w.kraft("V_d", "V_d", V_si, "Stützenkraft am Schnittpunkt")
-        p.wert(V_d, titel="Die grösste Stützenkraft ohne Durchstanzbewehrung", referenz="")
+            p.text(T("Dasselbe gilt an jedem Schnitt, {orte}, je mit seinem ΔV; es gilt die "
+                     "kleinste Stützenkraft. Massgebend ist hier der Schnitt {wo}.",
+                     orte=aufgezaehlt(orte),
+                     wo=T("um die Stütze") if massgebend is None else massgebend.wo))
+        V_d = w.kraft("V_d", "V_d", V_si, T("Stützenkraft am Schnittpunkt"))
+        p.wert(V_d, titel=T("Die grösste Stützenkraft ohne Durchstanzbewehrung"), referenz="")
         definition = self.d["V_Rd_c"]
         r = self._widerstand(e, p, w, g, V_d, ergebnis=definition if massgebend is None else None)
-        p.titel("Querkraft im Nachweisschnitt am Schnittpunkt", ebene=3)
+        p.titel(T("Querkraft im Nachweisschnitt am Schnittpunkt"), ebene=3)
         V = herleitung.querkraft(
             p, w, e, g.innen, ix=STUETZE, V_d=V_d,
             titel_last=T("{self.stelle.plattenart.last} innerhalb des Nachweisschnitts", self=self),
-            titel="Querkraft im Nachweisschnitt, so gross wie V_Rd,c" if massgebend is None
-            else "Querkraft im Nachweisschnitt um die Stütze")
+            titel=T("Querkraft im Nachweisschnitt, so gross wie V_Rd,c") if massgebend is None
+            else T("Querkraft im Nachweisschnitt um die Stütze"))
         for st in g.stufen:
             self._stufe_schreiben(e, p, w, g, r, st, V_d=V_d)
         if g.netz is not None:
@@ -154,8 +156,8 @@ class Durchstanzkennzahl(Stuetzenrechnung, Kennzahlprozedur):
         # Schnittpunkts länger als 100 Zeichen, und die Formelsammlung brach
         # ab (bis 2026-11-28, wo eine Stufe massgebend war).
         p.formel(kennzahl, "@V", {"V": V},
-                 titel=f"Die Querkraft im Nachweisschnitt um die Stütze, bei der der Schnitt "
-                       f"{massgebend.wo} gerade hält",
+                 titel=T("Die Querkraft im Nachweisschnitt um die Stütze, bei der der Schnitt "
+                         "{massgebend.wo} gerade hält", massgebend=massgebend),
                  referenz=REFERENZ, name="Durchstanzwiderstand am Schnittpunkt")
         return {definition.id: kennzahl.groesse}
 

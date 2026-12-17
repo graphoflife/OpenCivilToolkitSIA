@@ -54,8 +54,8 @@ if TYPE_CHECKING:
     from opencivil.durchstanzen.nachweis import Durchstanzen, Stuetzenschnitt, Widerstand
 
 #: Was die Herleitung zu ψ und d in (69) an einer Stufe sagt.
-ZU_69 = ("In (69) gilt dasselbe ψ wie für V_Rd,c an der Stufe: die Drehung der Platte um die "
-         "Stütze; d ist das an der Stufe – nach Vorgabe, nicht nachgeschlagen.")
+ZU_69 = (T("In (69) gilt dasselbe ψ wie für V_Rd,c an der Stufe: die Drehung der Platte um die "
+           "Stütze; d ist das an der Stufe – nach Vorgabe, nicht nachgeschlagen."))
 
 
 def moeglich(bereich: Plattenbereich) -> bool:
@@ -68,7 +68,7 @@ def grade(basis: str, bereich: Plattenbereich) -> Tuple[WertDef, ...]:
     Die vier Grade mit Leisten an der Stufe von ``bereich``, in der Reihe von
     :data:`.mit_bewehrung.FAELLE`.
     """
-    n, wo = bereich.name, f"an der Stufe von {bereich.titel}"
+    n, wo = bereich.name, T("an der Stufe von {bereich.titel}", bereich=bereich)
     return tuple(
         grad_def(f"{basis}.stufe.{n}.{schluessel}.erfuellungsgrad", rf"\alpha_{{eff,DS,{z},{n}}}",
                  T("Erfüllungsgrad {was} {wo}", was=was, wo=wo),
@@ -90,13 +90,13 @@ def nachweisen(n: "Durchstanzen", e: Eingaben, p: Protokoll, w: Zwischenwerte,
     """
     s, f, b = n.stelle, n.stelle.flaeche, st.bereich
     system = s.system.regeln
-    p.titel(f"Durchstanzbewehrung an der Stufe von {b.titel}", ebene=3)
+    p.titel(T("Durchstanzbewehrung an der Stufe von {b.titel}", b=b), ebene=3)
     p.erklaerung(
-        f"An der Stufe von {b.titel} reicht der Beton allein nicht: dazu kommen "
-        f"{system.LEISTEN} ausserhalb des Bereichs. Der Bereich ist ihre gestützte Fläche; sie "
-        f"setzen an seiner Stufe an wie an einer Stütze und sind so hoch, wie die Platte "
-        f"jenseits dick ist. Es gelten die Werte des Schnitts an der Stufe – nach Vorgabe, nicht "
-        f"nachgeschlagen.")
+        T("An der Stufe von {b.titel} reicht der Beton allein nicht: dazu kommen {system.LEISTEN}"
+          " ausserhalb des Bereichs. Der Bereich ist ihre gestützte Fläche; sie setzen an seiner "
+          "Stufe an wie an einer Stütze und sind so hoch, wie die Platte jenseits dick ist. Es "
+          "gelten die Werte des Schnitts an der Stufe – nach Vorgabe, nicht nachgeschlagen.",
+          b=b, system=system))
     huelle = b.huelle
     ort = Ort(st.wo, f"{b.name}_", huelle,
               lambda abstand: kandidaten_stuetze(Stuetzenflaeche(huelle), abstand,

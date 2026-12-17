@@ -151,16 +151,16 @@ class Stuetzenform(Wahl):
         if self is Stuetzenform.RECHTECK:
             return Umfangsformel(wert, r"2 \cdot \left(@b_x + @b_y\right) + \pi \cdot @d_v",
                                  {"b_x": e["b_x"], "b_y": e["b_y"], "d_v": d_v},
-                                 "Nachweisschnitt im Abstand d_v/2",
+                                 T("Nachweisschnitt im Abstand d_v/2"),
                                  "SIA 262:2025, 4.3.6.2.2, Figur 22b")
         if self is Stuetzenform.RUND:
             return Umfangsformel(wert, r"\pi \cdot \left(@D + @d_v\right)",
-                                 {"D": e["D"], "d_v": d_v}, "Nachweisschnitt im Abstand d_v/2",
+                                 {"D": e["D"], "d_v": d_v}, T("Nachweisschnitt im Abstand d_v/2"),
                                  "SIA 262:2025, 4.3.6.2.2, Figur 22a")
         return Umfangsformel(wert, r"2 \cdot \left|@b_x - @b_y\right| + \pi \cdot "
                                    r"\left(\min\left[@b_x;\ @b_y\right] + @d_v\right)",
                              {"b_x": e["b_x"], "b_y": e["b_y"], "d_v": d_v},
-                             "Nachweisschnitt im Abstand d_v/2: zwei Geraden und zwei Halbkreise",
+                             T("Nachweisschnitt im Abstand d_v/2: zwei Geraden und zwei Halbkreise"),
                              "SIA 262:2025, 4.3.6.2.2, Figur 22",
                              name="Nachweisschnitt im Abstand d_v/2")
 
@@ -182,8 +182,8 @@ class Lage(Wahl):
     @property
     def mehrzahl(self) -> str:
         """«Innenstützen», «Wandenden» -- wie die Näherung von 4.3.6.2.5 sie nennt."""
-        return {Lage.INNEN: "Innenstützen", Lage.RAND: "Randstützen", Lage.ECKE: "Eckstützen",
-                Lage.WANDENDE: "Wandenden", Lage.WANDECKE: "Wandecken"}[self]
+        return {Lage.INNEN: T("Innenstützen"), Lage.RAND: T("Randstützen"), Lage.ECKE: T("Eckstützen"),
+                Lage.WANDENDE: T("Wandenden"), Lage.WANDECKE: T("Wandecken")}[self]
 
     def flaeche(self, form: Stuetzenform) -> "GestuetzteFlaeche":
         """Die Art der gestützten Fläche; ``form`` gilt nur für Stützen."""
@@ -254,7 +254,7 @@ class GestuetzteFlaeche(ABC):
 
     def k_e_naeherung(self, a: Auswertung) -> KeNaeherung:
         """Die Näherung für k_e (4.3.6.2.5), am Schnitt ``a`` um die Fläche."""
-        return KeNaeherung(self.k_e, f"Näherung für {self.lage.mehrzahl}")
+        return KeNaeherung(self.k_e, T("Näherung für {self.lage.mehrzahl}", self=self))
 
     def momentengleichung(self, r: Richtung, masse: Masse) -> Momentengleichung:
         """Die Gleichung der Momente im Stützstreifen in ``r`` -- nur, wo :attr:`momente` gilt."""
@@ -317,8 +317,8 @@ class Innenstuetze(Stuetze):
     def k_e_naeherung(self, a: Auswertung) -> KeNaeherung:
         """Mit grossen Aussparungen in Stützennähe gilt 0.7 wie am Rand (4.3.6.2.5)."""
         if a.hinter_aussparungen > 1e-6:
-            return KeNaeherung(0.7, "Näherung für Innenstützen mit grossen Aussparungen in "
-                                    "Stützennähe")
+            return KeNaeherung(0.7, T("Näherung für Innenstützen mit grossen Aussparungen in "
+                                      "Stützennähe"))
         return super().k_e_naeherung(a)
 
     def momentengleichung(self, r: Richtung, masse: Masse) -> Momentengleichung:
@@ -411,7 +411,7 @@ class Wandende(Wand):
         return Umfangsformel(e.g("t").si + 3.0 * dv + math.pi * dv / 2.0,
                              r"@t + 3 \cdot @d_v + \frac{\pi \cdot @d_v}{2}",
                              {"t": e["t"], "d_v": d_v},
-                             "Nachweisschnitt um das Wandende: 1.5·d_v entlang der Wand",
+                             T("Nachweisschnitt um das Wandende: 1.5·d_v entlang der Wand"),
                              "SIA 262:2025, 4.3.6.2.3, Figur 23b")
 
 
@@ -433,5 +433,5 @@ class Wandecke(Wand):
         dv = d_v.groesse.si
         return Umfangsformel(3.0 * dv + math.pi * dv / 4.0,
                              r"3 \cdot @d_v + \frac{\pi \cdot @d_v}{4}", {"d_v": d_v},
-                             "Nachweisschnitt um die Wandecke: je 1.5·d_v entlang der Wände",
+                             T("Nachweisschnitt um die Wandecke: je 1.5·d_v entlang der Wände"),
                              "SIA 262:2025, 4.3.6.2.3, Figur 23c")
