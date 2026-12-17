@@ -79,7 +79,7 @@ from functools import cached_property
 from typing import Callable, Dict, Optional, Sequence, Tuple
 
 from opencivil.core.protokoll import Zwischenwerte
-from opencivil.core.sprache import T
+from opencivil.core.sprache import T, verbunden
 from opencivil.core.suche import HALBIEREN, Suche, eingrenzen
 from opencivil.querschnitt.fasern import FASERN, Dehnungsgrenze, Dehnungsgrenzen, Faserquerschnitt
 from opencivil.querschnitt.gesetzwahl import REFERENZ_KRIECHEN, wirksamer_modul
@@ -231,7 +231,7 @@ def je_seite(lagen: Sequence[Stahllage]) -> Dict[Zugseite, Stahllage]:
         heraus[seite] = Stahllage(
             a_s=a_s, z=z, stahl=teile[0].stahl, sorte=teile[0].sorte,
             stahlname=teile[0].stahlname, nummer=teile[0].nummer,
-            seite=seite, text=" + ".join(l.text for l in teile),
+            seite=seite, text=verbunden([l.text for l in teile], " + "),
             index=gemeinsamer_index(teile), teile=teile)
     return heraus
 

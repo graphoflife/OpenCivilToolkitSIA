@@ -201,7 +201,7 @@ class Verbundwerte:
                            druck=druck) if zug == 0.0 else
                          T("{name} gezogen {zug:.1f} N/mm²", name=name, zug=zug)
                          if druck == 0.0 else
-                         f"{name} {zug:.1f} N/mm²" if zug == druck else
+                         verbunden((name, f"{zug:.1f} N/mm²")) if zug == druck else
                          T("{name} gezogen {zug:.1f}, gedrückt {druck:.1f} N/mm²",
                            name=name, zug=zug, druck=druck))
         return T("Festigkeiten wie in den Kennzahlen: {teile}.", teile=verbunden(teile, ", "))
@@ -252,10 +252,9 @@ def klassen(p: Protokoll, zustaende: Sequence[Blechzustand], freie: Sequence[Tei
                   Mathe(formeltext((als_text(T("Grenzen")), r"\ 1 / 2"))), T("Klasse")],
             zeilen=[_zeile(z) for z in zustaende], titel=titel, ausrichtung="llrrrr")
     if freie:
-        # Die Namen der Flächen sind Namen, keine Sätze.
         p.text(T("Gedrückt und frei gezeichnet: {namen} – wie sie gehalten sind, weiss das "
                  "Werkzeug nicht: über Klasse 2.",
-                 namen=", ".join(f"«{f.flaeche.name}»" for f in freie)))
+                 namen=verbunden([T("«{name}»", name=f.flaeche.name) for f in freie], ", ")))
     return massgebende_klasse(zustaende, freie)
 
 

@@ -54,7 +54,7 @@ from opencivil.core.nachweis import (
     VERFEHLT, Fallausgang, Fallbefund, Nachweis, NachweisUrteil, Vergleich, grad_def,
 )
 from opencivil.core.protokoll import Protokoll, Zwischenwerte
-from opencivil.core.sprache import T
+from opencivil.core.sprache import T, verbunden
 from opencivil.core.wert import Wert, WertDef
 from opencivil.nachweis.querkraft_buegel import buegelteilung_y
 from opencivil.querschnitt.lagenaufbau import Postenbezug
@@ -236,7 +236,7 @@ class KonstruktiveRegeln(Nachweis):
         if self.d_buegel is not None:
             ausgaben.append(self.d_buegel)
         super().__init__(basis, ausgaben=ausgaben, bezuege=bezuege,
-                         titel=f"{self.THEMA} – {q.name}", referenz=REFERENZ_TEILUNG,
+                         titel=verbunden((self.THEMA, q.name), " – "), referenz=REFERENZ_TEILUNG,
                          abschnitt=q.abschnitt)
 
     # -- Rechnen ------------------------------------------------------------

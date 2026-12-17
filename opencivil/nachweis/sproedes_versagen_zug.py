@@ -43,7 +43,7 @@ from opencivil.core.berechnung import Eingabebezug, Eingaben
 from opencivil.core.latex import angabe, vergleich
 from opencivil.core.nachweis import Fallausgang, Nachweis, Vergleich
 from opencivil.core.protokoll import Protokoll, Zwischenwerte
-from opencivil.core.sprache import T
+from opencivil.core.sprache import T, verbunden
 from opencivil.core.wert import Wert
 from opencivil.nachweis.lagennachweis import Lagennachweis
 from opencivil.nachweis.rissgroessen import protokoll_risskraft_platte
@@ -111,7 +111,8 @@ class SproedesVersagenZug(Zugversagen, Lagennachweis):
             querschnitt, [l for l in querschnitt.lagen if l.richtung is richtung],
             richtung=richtung,
             basis=f"{querschnitt.id}.nachweis.sproede_zug.{richtung.value}",
-            titel=f"{self.THEMA} {richtung.beschriftung} – {querschnitt.name}",
+            titel=verbunden((verbunden((self.THEMA, richtung.beschriftung)), querschnitt.name),
+                            " – "),
             bezuege=[
                 Eingabebezug("h", querschnitt.id_von("h")),
                 Eingabebezug("b", querschnitt.id_breite(richtung)),
@@ -123,7 +124,7 @@ class SproedesVersagenZug(Zugversagen, Lagennachweis):
 
     def ansatz(self, e: Eingaben, p: Protokoll) -> Wert:
         """Die Risskraft der gezogenen Querschnittshaelfte, ueber die ganze Dicke."""
-        p.titel(f"{self.THEMA} – {self.richtung.beschriftung}")
+        p.titel(verbunden((self.THEMA, self.richtung.beschriftung), " – "))
         p.erklaerung(self.EINLEITUNG)
         return protokoll_risskraft_platte(p, e, Zwischenwerte(self.id), begrenzt=False,
                                           referenz=self.REFERENZ)

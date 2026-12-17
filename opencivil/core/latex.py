@@ -541,15 +541,16 @@ class Formelzeile:
 
     def einzeilig(self) -> str:
         """``f_{cd} = \\frac{...} = \\frac{...} = 18.7\\,\\mathrm{MPa}``"""
-        return formeltext(tuple(filter(None, [" = ".join(self._teile()), self._schluss()])), " ")
+        return formeltext(tuple(filter(None, [formeltext(self._teile(), " = "), self._schluss()])),
+                          " ")
 
     def mehrzeilig(self) -> str:
         """Dieselbe Zeile als ``aligned``-Umgebung, fuer lange Formeln."""
         teile = self._teile()
         if len(teile) <= 2:
             return self.einzeilig()
-        zeilen = [f"{teile[0]} &= {teile[1]}"]
-        zeilen.extend(f"&= {t}" for t in teile[2:])
+        zeilen = [formeltext((teile[0], teile[1]), " &= ")]
+        zeilen.extend(formeltext(("&= ", t)) for t in teile[2:])
         if self._schluss():
             zeilen[-1] = formeltext((zeilen[-1], self._schluss()), " ")
         inhalt = formeltext(zeilen, " \\\\\n  ")
@@ -585,7 +586,7 @@ def urteil(erfuellt: bool) -> str:
 
 def angabe(wert: Wert) -> str:
     """``Symbol = Zahl Einheit`` -- ein Wert, wie er in einem Vergleich steht."""
-    return f"{wert.symbol} = {wert.zahl_latex()}"
+    return formeltext((wert.symbol, wert.zahl_latex()), " = ")
 
 
 #: Was statt des Sollzeichens dasteht, wenn der Vergleich nicht aufgeht.

@@ -30,7 +30,7 @@ from opencivil.core.berechnung import Eingabebezug, Eingaben
 from opencivil.core.einheiten import fest
 from opencivil.core.latex import Mathe, als_text, formeltext
 from opencivil.core.protokoll import Protokoll
-from opencivil.core.sprache import T
+from opencivil.core.sprache import T, verbunden
 from opencivil.core.wert import Wert
 from opencivil.querschnitt.gesetzwahl import Rechenwahl, Werkstoffsatz
 from opencivil.stahlbau import klasse as kl
@@ -132,9 +132,9 @@ def klassen(p: Protokoll, zustaende: Sequence[Blechzustand], freie: Sequence[Tei
                   Mathe(formeltext((als_text(T("Grenzen")), r"\ 1 / 2 / 3"))), T("Klasse")],
             zeilen=[_zeile(z) for z in zustaende], titel=titel, ausrichtung="llrrrrr")
     if freie:
-        # Die Namen der Flächen sind Namen, keine Sätze.
         p.text(T("Gedrückt und frei gezeichnet: {namen} – höchstens Klasse {klasse}.",
-                 namen=", ".join(f"«{f.flaeche.name}»" for f in freie), klasse=KLASSE_FREI))
+                 namen=verbunden([T("«{name}»", name=f.flaeche.name) for f in freie], ", "),
+                 klasse=KLASSE_FREI))
     return massgebende_klasse(zustaende, freie)
 
 
@@ -149,10 +149,11 @@ def querschnittsklasse(p: Protokoll, wert: Wert, wer: str,
 
 def _zeile(z: Blechzustand) -> List:
     rohr = z.blech.halterung is Halterung.ROHR
-    tabelle = z.blech.halterung.tabelle.replace(T("Tabelle "), "")
+    # Nur die Nummer, «5b»: die Spalte heisst schon nach der Tabelle.
+    tabelle = z.blech.halterung.tabelle.split()[-1]
     if z.frei and z.psi is not None and z.psi < 1.0:
-        tabelle += T(", freier Rand gedrückt")
-    return [z.name, f"{tabelle}, D/t" if rohr else tabelle,
+        tabelle = T("{tabelle}, freier Rand gedrückt", tabelle=tabelle)
+    return [z.name, verbunden((tabelle, "D/t"), ", ") if rohr else tabelle,
             Mathe(rf"{fest(z.blech.c, 1)}/{fest(z.blech.t, 1)} = {fest(z.schlankheit, 1)}"),
             Mathe("–" if rohr else fest(z.alpha, 2)),
             Mathe("–" if rohr or z.psi is None else fest(z.psi, 2)),

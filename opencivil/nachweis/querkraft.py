@@ -113,8 +113,8 @@ def protokoll_hoehen(p: Protokoll, werte: Zwischenwerte, e: Eingaben,
     """
     _, z, _ = lage_aus_posten(e, gezogen)
     tiefe = protokoll_schwerpunkt(p, e, werte, gezogen, z, _hoch("z_s", "z_s", zeichen),
-                                  titel=T("Schwerpunkt der gezogenen Bewehrung, Zug {seite}",
-                                          seite=seite))
+                                  titel=T("Schwerpunkt der gezogenen Bewehrung, {zug}",
+                                          zug=seite.beschriftung))
     hoehe = werte.laenge(*_hoch("d", "d", zeichen), d)
     protokoll_statische_hoehe(p, hoehe, h=e["h"], z=tiefe, seite=seite)
     if d_v is None:

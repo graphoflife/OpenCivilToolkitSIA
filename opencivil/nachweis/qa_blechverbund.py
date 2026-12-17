@@ -266,7 +266,7 @@ class KennzahlenBlechQA(Kennzahlprozedur):
 
     def _biegung(self, p: Protokoll, werte: Verbundwerte, ergebnis: Dict[str, Groesse],
                  seite: Zugseite, bezug: Tuple[float, float]) -> None:
-        p.titel(f"Biegung, {seite.beschriftung}", ebene=3)
+        p.titel(T("Biegung, {seite.beschriftung}", seite=seite), ebene=3)
         zwischen = Zwischenwerte(f"{self.id}.{seite.value}")
         starr, zustand = bd.plastisch(self.verbund, werte.zug, werte.druck, 0.0,
                                       seite.vorzeichen, bezug)
@@ -320,7 +320,7 @@ class KennzahlenBlechQA(Kennzahlprozedur):
                         ls=ls, KACHEL=KACHEL))
             return
         z = Zwischenwerte(f"{self.id}.laengsschub")
-        p.text(f"{ls.feld.erklaerung} {ls.last.erklaerung}")
+        p.text(verbunden((ls.feld.erklaerung, ls.last.erklaerung)))
         if not ls.last.mit_abstand:
             L = z.wert("L", "L", Groesse(ls.L, M), _stellen(ls.L, 3), T("Spannweite"))
             L_s = z.laenge("L_s", "L_s", ls.L_s * 1e-3, T("Schublänge"))

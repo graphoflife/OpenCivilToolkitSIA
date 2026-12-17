@@ -53,7 +53,7 @@ from typing import Callable, Dict, List, Sequence, Tuple
 from opencivil.core.berechnung import Eingabebezug, Eingaben
 from opencivil.core.latex import als_text, angabe, formeltext
 from opencivil.core.protokoll import Protokoll, Zwischenwerte
-from opencivil.core.sprache import T
+from opencivil.core.sprache import T, verbunden
 from opencivil.core.suche import HALBIEREN, Suche
 from opencivil.core.wert import Wert, kennung_aus
 from opencivil.material.basis import Baustoffart
@@ -334,7 +334,7 @@ def protokoll_gesetze(p: Protokoll, wahl: Rechenwahl, e: Eingaben, basis: str, *
         g.stahl(gesetz_von[kennung_aus(stahl.id)]).protokoll(
             p, {rolle: e[stahl.eingabename(name)]
                 for rolle, name in kennwerte(stahl, wahl).items()},
-            titel=titel if len(sorten) == 1 else f"{titel}, {stahl.name}")
+            titel=titel if len(sorten) == 1 else verbunden((titel, stahl.name), ", "))
 
 
 def protokoll_gesetze_nach_wahl(p: Protokoll, e: Eingaben, analyse: Querschnittsanalyse,
@@ -360,9 +360,10 @@ def protokoll_gesetze_nach_wahl(p: Protokoll, e: Eingaben, analyse: Querschnitts
                                           titel=T("Wirksamer Elastizitätsmodul {stoff.name}",
                                                   stoff=stoff))
             werte["E_c"] = wirksamer_modul_wert(werte["E_c"], wahl.kriechzahl, unter)
-        werkstoff.gesetz.protokoll(p, werte, titel=f"{titel}, {gruppe.name}", basis=unter)
+        werkstoff.gesetz.protokoll(p, werte, titel=verbunden((titel, gruppe.name), ", "),
+                                   basis=unter)
     analyse.gliedgesetze_protokollieren(p, e, werkstoffe, wahl, basis=basis,
-                                        titel=lambda g: f"{titel}, {g.name}")
+                                        titel=lambda g: verbunden((titel, g.name), ", "))
 
 
 def gesetze(wahl: Rechenwahl, w: Betonkennwerte, *, ungerissen: bool = False) -> Gesetze:

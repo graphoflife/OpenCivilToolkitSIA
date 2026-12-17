@@ -1476,4 +1476,27 @@ SAETZE: Dict[str, str] = {
             " la cassetta degli attrezzi (polygon, stab, stablinie, …)."),
     "{name}, innen": "{name}, interno",
     "{name}: den Knoten '{knoten}' gibt es nicht.": "{name}: [Knoten:il] ’{knoten}’ non esiste.",
+    "Das Balkensystem «{name}» hat noch keine Kombination.":
+        "[Balkensystem:Il] «{name}» non ha ancora nessuna combinazione.",
+    "Das Balkensystem «{name}» rechnet nicht – warum, steht bei ihm.":
+        "[Balkensystem:Il] «{name}» non si calcola – il motivo vi è indicato.",
+    "Das gewählte Balkensystem gibt es nicht mehr – ein anderes wählen.":
+        "[Balkensystem:Il] scelto non esiste più – sceglierne un altro.",
+    "Im System hat noch kein Stab «{name}» als Querschnitt.":
+        "Nel sistema [Stab:nessun] ha ancora «{name}» come [Querschnitt:sg].",
+    "In keiner Kombination wirkt auf diese Stäbe eine Schnittgrösse.":
+        "In nessuna combinazione agisce [Schnittgrösse:un] su queste [Stab:pl].",
+    "Noch kein Stab gewählt.": "Ancora [Stab:nessun] scelta.",
+    "Stellen aus dem Balkensystem «{system}»": "Punti [Balkensystem:dal] «{system}»",
+    "das Material «{name}»": "[Material:il] «{name}»",
+    "die Stäbe mit dieser Querschnittsanalyse als Querschnitt":
+        "[Stab:i] con questa [Querschnittsanalyse:sg] come [Querschnitt:sg]",
+    "die gewählten Stäbe": "[Stab:i] scelte",
+    "die {welche} «{name}» rechnet nicht ({grund}).": "{welche} «{name}» non si calcola ({grund}).",
+    "{einen} des Projekts": "{einen} [Projekt:del]",
+    "{welche} «{name}»": "{welche} «{name}»",
+    "«{name}» bringt keines mit – das tut nur einer aus einer {quellen}.":
+        (
+            "«{name}» non ne porta nessuno – lo fa solo una [Querschnitt:sg] tratta da una "
+            "{quellen}."),
 }

@@ -125,12 +125,13 @@ class Vergroesserungsfaktor(Prozedur):
         self.d_omega: Dict[Zugseite, WertDef] = {
             seite: WertDef(
                 id=f"{basis}.omega_w_{seite}", symbol=SYMBOL[seite], einheit=EINHEITSLOS,
-                beschreibung=T("Vergrösserungsfaktor der Durchbiegung, Zug {seite}", seite=seite),
+                beschreibung=T("Vergrösserungsfaktor der Durchbiegung, {zug}",
+                               zug=seite.beschriftung),
                 referenz=REFERENZ_FAKTOR, stellen=2)
             for seite in UM_Y if self.posten_je_seite[seite]}
         #: Je Seite mit x-Bewehrung ihr Faktor, mit allen Stellen.
         self.kennzahlen: List[Kennzahl] = [
-            Kennzahl(definition, T("Vergrösserungsfaktor, Zug {seite}", seite=seite),
+            Kennzahl(definition, T("Vergrösserungsfaktor, {zug}", zug=seite.beschriftung),
                      definition.referenz,
                      feste_stellen=True)
             for seite, definition in self.d_omega.items()]
@@ -183,7 +184,7 @@ class Vergroesserungsfaktor(Prozedur):
                                else 0.0, stellen=5)
             if gegen:
                 p.formel(rho_s, r"\frac{@A}{@b \cdot @d}", {"A": gegen[0], "b": b, "d": d},
-                         titel=T("Bewehrungsgehalt der Gegenseite, Zug {seite}", seite=seite),
+                         titel=T("Bewehrungsgehalt der Gegenseite, {zug}", zug=seite.beschriftung),
                          referenz=REFERENZ_FAKTOR, name="Bewehrungsgehalt der Gegenseite")
             zahl = ((1.0 - 20.0 * rho_s.groesse.si) / (10.0 * rho.groesse.si ** 0.7)
                     * (0.75 + 0.1 * phi.groesse.si)
@@ -195,7 +196,7 @@ class Vergroesserungsfaktor(Prozedur):
                 r"\frac{1 - 20 \cdot @rho_s}{10 \cdot @rho^{0.7}} \cdot "
                 r"\left(0.75 + 0.1 \cdot @phi\right) \cdot \left(\frac{@h}{@d}\right)^{3}",
                 {"rho_s": rho_s, "rho": rho, "phi": phi, "h": h, "d": d},
-                titel=T("Vergrösserungsfaktor, Zug {seite}", seite=seite),
+                titel=T("Vergrösserungsfaktor, {zug}", zug=seite.beschriftung),
                 name="Vergrösserungsfaktor der Durchbiegung")
         return ergebnis
 

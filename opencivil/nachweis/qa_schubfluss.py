@@ -62,7 +62,7 @@ from opencivil.core.berechnung import Ausfuehrung, Eingaben, Prozedur
 from opencivil.core.einheiten import KN_PRO_M, MM, N_PRO_MM2, Groesse, fest
 from opencivil.core.latex import Mathe
 from opencivil.core.protokoll import Protokoll, Zwischenwerte
-from opencivil.core.sprache import Normstelle, T
+from opencivil.core.sprache import Normstelle, T, ohne_punkt, verbunden
 from opencivil.core.wert import Wert, WertDef, kennung_aus
 from opencivil.querschnitt.abtrennen import Abgetrennt, Schnitt
 from opencivil.querschnitt.analyse import Querschnittsanalyse
@@ -316,7 +316,7 @@ class SchubflussQA(Prozedur):
             return None
         stand = zustaende(ebenen, fall)
         if isinstance(stand, str):
-            p.text(T("{stand_rstrip} → kein Schubfluss.", stand_rstrip=stand.rstrip('.')))
+            p.text(T("{stand_rstrip} → kein Schubfluss.", stand_rstrip=ohne_punkt(stand)))
             for z in zeilen:
                 belegen(z.v, math.nan)
                 belegen(z.tau, math.nan)
@@ -343,9 +343,9 @@ class SchubflussQA(Prozedur):
             titel=T("Die beiden Dehnungsebenen – ε_m im Schwerpunkt, χ positiv mit Zug unten"),
             ausrichtung="lrrr")
         for z, (s, a), (teil, staebe) in zip(zeilen, self.getrennt, teile):
-            p.text(f"{s.name} trennt ab: "
-                   + ", ".join([*(self.analyse.flaechen[i].name for i in a.polygone), *staebe])
-                   + f" – A′ = {fest(a.flaeche, 0)} mm².")
+            p.text(T("{schnitt} trennt ab: {teile} – A′ = {flaeche} mm².", schnitt=s.name,
+                     teile=verbunden([*(self.analyse.flaechen[i].name for i in a.polygone),
+                                      *staebe], ", "), flaeche=fest(a.flaeche, 0)))
             F_0, F_1 = kraft_im_teil(teil, stand.ebene_0), kraft_im_teil(teil, stand.ebene_1)
             v = belegen(z.v, abs(F_1 - F_0) / DX)
             p.formel(v, r"\frac{\left|@F_1 - @F_0\right|}{@dx}",

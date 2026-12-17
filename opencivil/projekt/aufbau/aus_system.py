@@ -90,7 +90,8 @@ class AusDemSystem:
         (:class:`~opencivil.stabwerk.stellen.Stellenherleitung`) -- ``schwerpunkt``
         die Wert-IDs von ``y_S`` und ``z_S`` der Analyse.
         """
-        titel = "Stellen aus dem Balkensystem" + (f" «{self.system}»" if self.system else "")
+        titel = (T("Stellen aus dem Balkensystem «{system}»", system=self.system) if self.system
+                 else T("Stellen aus dem Balkensystem"))
         return Stellenherleitung(id, system=self.system, staebe=self.staebe,
                                  wahl=_WAHL[self.wahl], stellen=self.stellen,
                                  hinweise=self.hinweise, schwerpunkt=schwerpunkt,
@@ -98,8 +99,13 @@ class AusDemSystem:
 
 
 #: Wie die Herleitung die Wahl der Staebe nennt.
-_WAHL = {Stabwahl.MIT_QUERSCHNITT: "die Stäbe mit dieser Querschnittsanalyse als Querschnitt",
-         Stabwahl.GEWAEHLT: "die gewählten Stäbe"}
+_WAHL = {Stabwahl.MIT_QUERSCHNITT: T("die Stäbe mit dieser Querschnittsanalyse als Querschnitt"),
+         Stabwahl.GEWAEHLT: T("die gewählten Stäbe")}
+
+
+def _rechnet_nicht(name: str) -> str:
+    """Der graue Satz, wenn das Balkensystem ``name`` nicht rechnet."""
+    return T("Das Balkensystem «{name}» rechnet nicht – warum, steht bei ihm.", name=name)
 
 
 def aus_dem_system(eintrag: QuerschnittsanalyseEintrag, aufbau: Aufbau) -> Optional[AusDemSystem]:
@@ -114,32 +120,30 @@ def aus_dem_system(eintrag: QuerschnittsanalyseEintrag, aufbau: Aufbau) -> Optio
     if teil is None:
         unfertig = aufbau.unfertige.get(wahl.system)
         if unfertig is None:
-            return AusDemSystem("", wahl.stabwahl, ohne="Das gewählte Balkensystem gibt es "
-                                                        "nicht mehr – ein anderes wählen.")
-        return AusDemSystem(unfertig.name, wahl.stabwahl,
-                            ohne=f"Das Balkensystem «{unfertig.name}» rechnet nicht – warum, "
-                                 f"steht bei ihm.")
+            return AusDemSystem("", wahl.stabwahl, ohne=T("Das gewählte Balkensystem gibt es "
+                                                          "nicht mehr – ein anderes wählen."))
+        return AusDemSystem(unfertig.name, wahl.stabwahl, ohne=_rechnet_nicht(unfertig.name))
     staebe, fehlen = _staebe(eintrag, teil.eintrag)
     namen = {q.kennung: q.name for q in teil.eintrag.querschnitte}
     aus = AusDemSystem(teil.name, wahl.stabwahl, staebe=staebe, fehlen=fehlen,
                        kandidaten=[(l.kennung, namen.get(l.querschnitt, ""))
                                    for l in teil.eintrag.linien if l.stab])
     if not staebe:
-        aus.ohne = (f"Im System hat noch kein Stab «{eintrag.name}» als Querschnitt."
-                    if wahl.stabwahl is Stabwahl.MIT_QUERSCHNITT else "Noch kein Stab gewählt.")
+        aus.ohne = (T("Im System hat noch kein Stab «{name}» als Querschnitt.", name=eintrag.name)
+                    if wahl.stabwahl is Stabwahl.MIT_QUERSCHNITT else T("Noch kein Stab gewählt."))
         return aus
     befund = aufbau.befund_im_aufbau(teil)
     if befund is None or not befund.ergebnis.faelle:
-        aus.ohne = f"Das Balkensystem «{teil.name}» rechnet nicht – warum, steht bei ihm."
+        aus.ohne = _rechnet_nicht(teil.name)
         return aus
     kombinationen = [(f.name, befund.verlaeufe(f.name))
                      for f in befund.ergebnis.faelle if f.kombination]
     if not kombinationen:
-        aus.ohne = f"Das Balkensystem «{teil.name}» hat noch keine Kombination."
+        aus.ohne = T("Das Balkensystem «{name}» hat noch keine Kombination.", name=teil.name)
         return aus
     stellen = massgebende_stellen(kombinationen, staebe)
     if not stellen:
-        aus.ohne = "In keiner Kombination wirkt auf diese Stäbe eine Schnittgrösse."
+        aus.ohne = T("In keiner Kombination wirkt auf diese Stäbe eine Schnittgrösse.")
         return aus
     aus.stellen = _benannt(stellen, [l.name for l in eintrag.lastfaelle])
     return aus

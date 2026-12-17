@@ -549,8 +549,9 @@ class BiegungNormalkraft(Nachweis):
         return self._verglichen(Auswertung(
             kombination, innerhalb,
             widerstand=(ed.N, rd) if achse is geo.MOMENT else (rd, ed.M),
-            begruendung=(f"{achse.name}_{self.wahl.index} = {_in(rd, achse)} bei "
-                         f"{achse.gegen.name}_Ed = {_in(fest, achse.gegen)}."),
+            begruendung=T("{rd_name}_{index} = {rd} bei {ed_name}_Ed = {ed}.",
+                          rd_name=achse.name, index=self.wahl.index, rd=_in(rd, achse),
+                          ed_name=achse.gegen.name, ed=_in(fest, achse.gegen)),
             achse=achse, ed=gesucht, rd=rd,
             massstab=MASSSTAB[achse.name],
             treffer=treffer, linie=linie))

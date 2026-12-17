@@ -353,7 +353,8 @@ def _darunter(aufbau: "Aufbau", kennung: str, loesung: Loesung) -> List[Karte]:
     if fluss is not None or saetze:
         zeilen = aufbau.bauteil(kennung).schubfluss.zeilen if fluss is not None else ()
         heraus.append(Karte("schubfluss", T("Schubfluss"), (fluss,) if fluss is not None else (),
-                            augen=tuple(Auge(z.v.id, f"{z.schnitt}, {z.fall}") for z in zeilen),
+                            augen=tuple(Auge(z.v.id, verbunden((z.schnitt, z.fall), ", "))
+                                        for z in zeilen),
                             saetze=tuple(Kartensatz(s) for s in saetze)))
     stueckliste, meldungen = produkte(aufbau, kennung, loesung)
     if stueckliste is not None or meldungen:

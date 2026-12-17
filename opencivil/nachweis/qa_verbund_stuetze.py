@@ -157,8 +157,11 @@ class VerbundStuetzeQA(Lastfallnachweis):
             return Fallausgang(ausgang=NICHT_FUEHRBAR, begruendung=x.fehlt)
         r = _Fall(p, werte, q, x, self.kriechzahl)
         name, _ = x.massgebend
+        # Der Schlüssel der Herleitung ist der Satz zum Namen, den die Stütze rechnet.
+        name = next(k for k in r.vergleiche if k == name)
         return Fallausgang(ausgang=r.vergleiche[name],
-                           begruendung=f"{name}, bei N_Ed = {fall.N / 1e3:.1f} kN.")
+                           begruendung=T("{name}, bei N_Ed = {N:.1f} kN.", name=name,
+                                         N=fall.N / 1e3))
 
 
 class _Querschnitt:
@@ -343,13 +346,13 @@ class _Fall:
                    referenz=f"{vs.REFERENZ_KURVE}; SIA 263:2013, Tabelle 8")
             phi = werte.zahl(f"phi_K_{a}", rf"\Phi_{{K,{a}}}", k.phi, T("Beiwert beim Knicken"))
             chi = werte.zahl(f"chi_K_{a}", rf"\chi_{{K,{a}}}", k.chi, T("Abminderung beim Knicken"))
-            protokoll_abminderung(p, phi, chi, alpha, lam, st.LAMBDA_0_KNICKEN, wo=f"um {a}",
+            protokoll_abminderung(p, phi, chi, alpha, lam, st.LAMBDA_0_KNICKEN, wo=T("um {a}", a=a),
                                   referenz=st.REFERENZ_KNICKEN, name="Beiwert Φ beim Knicken")
             N_K = werte.kraft(f"N_K_{a}", rf"N_{{K,{a},Rd}}", k.N_K_Rd, T("Knickwiderstand"))
             p.formel(N_K, r"@chi \cdot @Npl", {"chi": chi, "Npl": q.N_pl_Rd},
                      titel=T("Knickwiderstand um {a}", a=a), referenz=vs.REFERENZ_15,
                      name="Knickwiderstand einer Verbundstütze")
-        self.vergleiche[f"(15) um {a}"] = Vergleich(
+        self.vergleiche[T("(15) um {a}", a=a)] = Vergleich(
             self.N_Ed, werte.kraft(f"N_K_Rd_{a}", rf"N_{{K,{a},Rd}}", -N_K.groesse.si))
 
     # -- Die Achse mit Moment ---------------------------------------------------------
@@ -379,7 +382,7 @@ class _Fall:
                      titel=T("Widerstand um {a} nach (25){hoch}", a=a, hoch=hoch),
                      referenz=vs.REFERENZ_25,
                      name="Widerstand einer Verbundstütze nach (25)")
-            self.vergleiche[f"(25) um {a}"] = Vergleich(M_II, M_Rd)
+            self.vergleiche[T("(25) um {a}", a=a)] = Vergleich(M_II, M_Rd)
         return M_II, mu, M_pl
 
     def _zweite_ordnung(self, b: vs.Biegeachse, M: Wert, M_II: Wert) -> bool:
@@ -400,7 +403,7 @@ class _Fall:
         if b.knickt_aus:
             p.text(T("|N_Ed| erreicht N_cr,eff,{a}: die Stütze knickt aus, k wächst ohne Grenze.",
                      a=a))
-            self.vergleiche[f"(24) um {a}: N_Ed erreicht N_cr,eff"] = Vergleich(
+            self.vergleiche[T("(24) um {a}: N_Ed erreicht N_cr,eff", a=a)] = Vergleich(
                 self.N_Ed, werte.kraft(f"N_cr_eff_{a}_druck", rf"N_{{cr,eff,{a}}}", -b.N_cr_eff))
             return False
         psi = werte.zahl(f"psi_{a}", rf"\psi_{{{a}}}", b.psi, T("Verhältnis der Endmomente"),
@@ -462,4 +465,4 @@ class _Fall:
                       titel=T("Zweiachsig: beide Achsen linear zusammen"),
                       referenz=f"{vs.REFERENZ_ZWEIACHSIG}; {vs.REFERENZ_25}",
                       name="Zweiachsige Biegung einer Verbundstütze")
-        self.vergleiche["(25) zweiachsig"] = Vergleich(summe, self.alpha_M)
+        self.vergleiche[T("(25) zweiachsig")] = Vergleich(summe, self.alpha_M)
