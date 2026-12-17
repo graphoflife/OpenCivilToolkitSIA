@@ -35,4 +35,10 @@ SAETZE: Dict[str, str] = {
     "«{text}» ist keine Zahl – möglich sind etwa 2, 0.25, 1/3 oder 1/3 + 1/4.":
         "« {text} » n’est pas un nombre – possibles sont par exemple 2, 0.25, 1/3 ou 1/3 + 1/4.",
     "«{text}» teilt durch null.": "« {text} » divise par zéro.",
+    (
+        "Die Wurzel aus {x} lässt sich nicht vereinfachen: die Suche nach ihren Teilern dauerte zu"
+        " lange."):
+        (
+            "La racine carrée de {x} ne peut pas être simplifiée : chercher ses diviseurs "
+            "prendrait trop de temps."),
 }

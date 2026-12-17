@@ -6459,6 +6459,7 @@
       "art": "modul",
       "kurz": "exakte Zahlen: Brueche und Quadratwurzeln.",
       "stichworte": [
+        "ZuFein",
         "Zahl",
         "Zahl.glieder",
         "Zahl.kehrwert",
@@ -6630,6 +6631,7 @@
         "_stelle_auf",
         "_kreuzen",
         "_richtung",
+        "_geometrie",
         "_lokal",
         "_mal",
         "_ende",

@@ -70,11 +70,11 @@ from fractions import Fraction
 from typing import Dict, List, Mapping, Optional, Sequence, Tuple, Union
 
 from opencivil.algebra import (
-    EINS, NULL, NULLQ, Koeffizient, Loesung, Polynom, Quotient, Singulaer, Unendlich, ZuGross,
-    als_quotient, geteilt, grenzwert, loese, wurzel,
+    EINS, NULL, NULLQ, Koeffizient, Loesung, Polynom, Quotient, Singulaer, Unendlich, ZuFein,
+    ZuGross, als_quotient, geteilt, grenzwert, loese, wurzel,
 )
 from opencivil.analytisch.modell import (
-    ZEICHEN_DER_LAST, Knotenlast, Lagerverschiebung, Lastart, Lastfall, Lastrichtung, Stab,
+    ZEICHEN_DER_LAST, Knoten, Knotenlast, Lagerverschiebung, Lastart, Lastfall, Lastrichtung, Stab,
     Stablast, System, Vereinfachung,
 )
 from opencivil.analytisch.verlauf import GenauesPolynom, Intervall, intervall, knotenlasten
@@ -408,6 +408,7 @@ class _Rechnung:
 
     def _pruefen(self) -> bool:
         tragende = []
+        self.geometrie: Dict[str, _Geometrie] = {}
         for stab_ in self.system.staebe:
             a, b = self.knoten.get(stab_.a), self.knoten.get(stab_.b)
             if a is None or b is None:
@@ -420,6 +421,14 @@ class _Rechnung:
             if any(f is not None and f <= 0 for f in (stab_.EI, stab_.EA)):
                 self._melden(verbunden((stab_.name, T("Dehn- und Biegesteifigkeit müssen grösser "
                                                       "als null sein.")), ": "), stab_.name)
+                continue
+            try:
+                self.geometrie[stab_.name] = _geometrie(a, b)
+            except ZuFein:
+                self._melden(T("{stab_.name}: seine Länge lässt sich nicht genau rechnen, weil "
+                               "die Koordinaten seiner Knoten zu viele Stellen haben. Kürzere "
+                               "Brüche angeben, etwa 1/3 statt 0.3333333333333333.", stab_=stab_),
+                             stab_.name)
                 continue
             tragende.append(stab_)
         if not tragende and self.ergebnis.gueltig:
@@ -439,9 +448,7 @@ class _Rechnung:
     def _orte_und_teile(self) -> None:
         for stab_ in self.tragende:
             a, b = self.knoten[stab_.a], self.knoten[stab_.b]
-            dx, dz = b.x - a.x, b.z - a.z
-            L = wurzel(dx * dx + dz * dz)
-            c, s = geteilt(dx, L), geteilt(dz, L)
+            L, c, s = self.geometrie[stab_.name]
             stellen = [(Fraction(0), self._ort(a.name)), (Fraction(1), self._ort(b.name))]
             for k in self.knoten.values():
                 if k.name not in (a.name, b.name):
@@ -618,7 +625,7 @@ class _Rechnung:
                 continue
             if stab_.name not in tragend:
                 continue
-            teil = _lokal(last, self.knoten[stab_.a], self.knoten[stab_.b], self.vereinfachung)
+            teil = _lokal(last, self.geometrie[stab_.name], self.vereinfachung)
             if isinstance(teil, str):
                 melde(T("{stab_.name}, Lastfall «{fall.name}»: {teil}", stab_=stab_, fall=fall,
                         teil=teil), stab_.name)
@@ -852,11 +859,26 @@ def _richtung(richtung: Lastrichtung, c, s) -> Tuple[Zahl_, Zahl_]:
     }[richtung]
 
 
-def _lokal(last: Stablast, a, b, vereinfachung: Vereinfachung) -> Union[str, Tuple[str, List[st.Teillast]]]:
+#: Laenge und Richtung eines Stabs: ``(L, cos, sin)``, genau.
+_Geometrie = Tuple[Koeffizient, Koeffizient, Koeffizient]
+
+
+def _geometrie(a: Knoten, b: Knoten) -> _Geometrie:
     """
-    Eine Last in den Achsen ihres Stabs, ueber seine ganze Laenge gezaehlt
-    -- mit dem Zeichen, in dem sie gerechnet wird, die Werte Zahlen. Oder
-    ein Satz, warum nicht.
+    Laenge und Richtung des Stabs von ``a`` nach ``b``, genau --
+    :class:`~opencivil.algebra.zahl.ZuFein`, wo die Wurzel nicht geht.
+    """
+    dx, dz = b.x - a.x, b.z - a.z
+    L = wurzel(dx * dx + dz * dz)
+    return L, geteilt(dx, L), geteilt(dz, L)
+
+
+def _lokal(last: Stablast, geometrie: _Geometrie,
+           vereinfachung: Vereinfachung) -> Union[str, Tuple[str, List[st.Teillast]]]:
+    """
+    Eine Last in den Achsen ihres Stabs (``geometrie``), ueber seine ganze
+    Laenge gezaehlt -- mit dem Zeichen, in dem sie gerechnet wird, die Werte
+    Zahlen. Oder ein Satz, warum nicht.
     """
     zeichen = ZEICHEN_DER_LAST.get(last.art)
     if zeichen is None:
@@ -868,9 +890,7 @@ def _lokal(last: Stablast, a, b, vereinfachung: Vereinfachung) -> Union[str, Tup
                      von=von, bis=bis)
     elif not 0 <= von <= 1:
         return T("die Last steht bei {von} der Stablänge; möglich ist 0 bis 1.", von=von)
-    dx, dz = b.x - a.x, b.z - a.z
-    L = wurzel(dx * dx + dz * dz)
-    c, s = geteilt(dx, L), geteilt(dz, L)
+    L, c, s = geometrie
     zeichen, faktor = vereinfachung.zeichen(zeichen)
     wa = last.wert_a * faktor
     wb = wa if last.wert_b is None else last.wert_b * faktor

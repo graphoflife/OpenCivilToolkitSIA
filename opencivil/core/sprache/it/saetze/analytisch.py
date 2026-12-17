@@ -71,4 +71,11 @@ SAETZE: Dict[str, str] = {
             "numeri decimali."),
     "Balkensystem analytisch": "[Balkensystem:Sg] analitico",
     "Balkensystem analytisch: {name}": "[Balkensystem:Sg] analitico: {name}",
+    (
+        "{stab_.name}: seine Länge lässt sich nicht genau rechnen, weil die Koordinaten seiner "
+        "Knoten zu viele Stellen haben. Kürzere Brüche angeben, etwa 1/3 statt 0.3333333333333333."):
+        (
+            "{stab_.name}: la sua lunghezza non si può calcolare esattamente perché le coordinate "
+            "dei suoi [Knoten:pl] hanno troppi decimali. Inserire frazioni più brevi, ad esempio "
+            "1/3 invece di 0.3333333333333333."),
 }

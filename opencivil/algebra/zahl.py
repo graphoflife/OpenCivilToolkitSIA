@@ -20,10 +20,13 @@ mit :func:`geteilt` -- ``1 / 2`` gaebe eine Kommazahl.
 
 UNTER DER WURZEL:
 steht eine quadratfreie ganze Zahl: √12 ist 2·√3, und √6·√10 = 2·√15.
-Sie zu finden heisst, die Zahl in Primfaktoren zu zerlegen; bei einer
-grossen dauert das Minuten. :func:`wurzel_kurz` sucht darum nur bis
-:data:`KURZ` und gibt sonst auf: eine Wurzel mit neunstelligem Radikanden
-liest ohnehin niemand.
+Sie zu finden heisst, die Zahl in Primfaktoren zu zerlegen, und bei einer
+grossen dauerte das Stunden. Gesucht wird darum nur bis zu einer Grenze:
+:func:`wurzel` bis :data:`SUCHE` -- weiter, und sie meldet :class:`ZuFein`
+--, :func:`wurzel_kurz` bis :data:`KURZ`, und dort gibt sie auch auf, wo
+mehr als KURZ unter der Wurzel bliebe: eine Wurzel mit neunstelligem
+Radikanden liest ohnehin niemand. Ein Quadrat erkennt die Suche sofort,
+wie gross es auch ist: √(Δz²) eines senkrechten Stabs geht immer.
 
 GANZE ZAHLEN UEBER EINEM NENNER:
 Gespeichert sind ganze Zahlen vor den Wurzeln und ein gemeinsamer Nenner,
@@ -55,12 +58,26 @@ from typing import Dict, Iterable, List, Optional, Tuple, Union
 
 from opencivil.core.sprache import T
 
-__all__ = ["KURZ", "Koeffizient", "Zahl", "geteilt", "koeffizient", "vorzeichen", "wurzel",
-           "wurzel_kurz"]
+__all__ = ["KURZ", "Koeffizient", "SUCHE", "Zahl", "ZuFein", "geteilt", "koeffizient",
+           "vorzeichen", "wurzel", "wurzel_kurz"]
 
 #: Der groesste Radikand einer kurzen Wurzel (:func:`wurzel_kurz`): √9973
 #: liest man noch, √144072009 nicht mehr.
 KURZ = 10_000
+
+#: Bis zu diesem Teiler sucht :func:`wurzel` -- eine halbe Million Divisionen,
+#: eine Zehntelsekunde. Damit geht die Wurzel aus jeder Zahl unter 10¹⁸ und
+#: aus jeder, deren Teiler ueber der Grenze ein Quadrat bilden.
+SUCHE = 1_000_000
+
+
+class ZuFein(ArithmeticError):
+    """Die Wurzel aus ``x`` liesse sich nur mit Teilern ueber :data:`SUCHE` vereinfachen."""
+
+    def __init__(self, x) -> None:
+        super().__init__(T("Die Wurzel aus {x} lässt sich nicht vereinfachen: die Suche nach "
+                           "ihren Teilern dauerte zu lange.", x=x))
+        self.x = x
 
 #: Ein Glied einer :class:`Zahl`: die quadratfreie Zahl unter der Wurzel und der Bruch davor.
 Glied = Tuple[int, Fraction]
@@ -283,9 +300,13 @@ def geteilt(a: Koeffizient, b: Koeffizient) -> Koeffizient:
 
 
 def wurzel(x) -> Koeffizient:
-    """``√x`` eines Bruchs ``x ≥ 0`` -- ein Bruch, wo sie aufgeht: √(9/4) = 3/2, √(1/2) = √2/2."""
-    w = _wurzel(x, None)
-    assert w is not None  # ohne Grenze gibt _quadratfrei nie auf
+    """
+    ``√x`` eines Bruchs ``x ≥ 0`` -- ein Bruch, wo sie aufgeht: √(9/4) = 3/2,
+    √(1/2) = √2/2. :class:`ZuFein`, wo die Suche bis :data:`SUCHE` nicht reicht.
+    """
+    w = _wurzel(x, SUCHE)
+    if w is None:
+        raise ZuFein(x)
     return w
 
 
@@ -295,11 +316,14 @@ def wurzel_kurz(x) -> Optional[Koeffizient]:
     dem Kuerzen hoechstens :data:`KURZ` -- sonst None. Gesucht wird nur bis
     dorthin; √(3·10007²) ist 10007·√3 und kurz.
     """
-    return _wurzel(x, KURZ)
+    return _wurzel(x, KURZ, hoechstens=KURZ)
 
 
-def _wurzel(x, bis: Optional[int]) -> Optional[Koeffizient]:
-    """``√x`` mit einem Radikanden hoechstens ``bis`` -- ohne ``bis`` jede; sonst None."""
+def _wurzel(x, suche: int, hoechstens: Optional[int] = None) -> Optional[Koeffizient]:
+    """
+    ``√x`` mit Teilern bis ``suche`` und einem Radikanden hoechstens
+    ``hoechstens`` -- None, wo eines nicht reicht.
+    """
     x = koeffizient(x)
     if isinstance(x, Zahl):
         raise ValueError(T("Eine Wurzel geht hier nur aus einem Bruch, nicht aus {x}.", x=x))
@@ -307,8 +331,8 @@ def _wurzel(x, bis: Optional[int]) -> Optional[Koeffizient]:
         raise ValueError(T("Keine Wurzel aus der negativen Zahl {x}.", x=x))
     if not x:
         return 0
-    zerlegt = _quadratfrei(x.numerator * x.denominator, bis)
-    if zerlegt is None:
+    zerlegt = _quadratfrei(x.numerator * x.denominator, suche)
+    if zerlegt is None or (hoechstens is not None and zerlegt[1] > hoechstens):
         return None
     s, m = zerlegt
     return _gekuerzt({m: s}, x.denominator)
@@ -404,21 +428,24 @@ def _bausteine(zahlen: Iterable[int]) -> List[int]:
 
 
 @lru_cache(maxsize=None)
-def _quadratfrei(n: int, bis: Optional[int] = None) -> Optional[Tuple[int, int]]:
+def _quadratfrei(n: int, suche: int) -> Optional[Tuple[int, int]]:
     """
-    ``n = s²·m`` mit ``m`` quadratfrei, fuer ``n ≥ 1``: ``(s, m)``. Geteilt
-    wird durch jede Zahl p mit p³ hoechstens dem Rest -- was danach bleibt,
-    hat hoechstens zwei Primfaktoren und ist ein Quadrat oder quadratfrei.
+    ``n = s²·m`` mit ``m`` quadratfrei, fuer ``n ≥ 1``: ``(s, m)`` -- None,
+    wo Teiler bis ``suche`` nicht reichen, es zu entscheiden.
 
-    Mit ``bis`` nur durch p ≤ bis, und ``m`` hoechstens ``bis``, sonst None.
-    Bleibt beim Abbruch ein Rest, der kein Quadrat ist, hat er einen
-    Primfaktor ueber ``bis`` in ungerader Potenz, und der steckt in m.
+    Ist der Rest ein Quadrat, ist es entschieden; so endet es bei einem
+    Quadrat sofort. Sonst wird durch jede Zahl p mit p³ hoechstens dem Rest
+    geteilt: was danach bleibt, hat hoechstens zwei Primfaktoren und ist,
+    weil kein Quadrat, quadratfrei. Ueber ``suche`` hinaus koennte im Rest
+    noch ein Quadrat stecken, und es bleibt offen.
     """
     s, m, p = 1, 1, 2
-    while p * p * p <= n:
-        if bis is not None and p > bis:
-            r = math.isqrt(n)
-            return (s * r, m) if r * r == n else None
+    r = math.isqrt(n)
+    while r * r != n:
+        if p * p * p > n:
+            return s, m * n
+        if p > suche:
+            return None
         if n % p == 0:
             e = 0
             while n % p == 0:
@@ -427,10 +454,6 @@ def _quadratfrei(n: int, bis: Optional[int] = None) -> Optional[Tuple[int, int]]
             s *= p ** (e // 2)
             if e % 2:
                 m *= p
+            r = math.isqrt(n)
         p += 1 if p == 2 else 2
-    r = math.isqrt(n)
-    if r * r == n:
-        s *= r
-    else:
-        m *= n
-    return None if bis is not None and m > bis else (s, m)
+    return s * r, m

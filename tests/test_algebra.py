@@ -15,7 +15,7 @@ from opencivil.algebra import (
     geteilt, ggt, grenzwert, inhalt, koeffizient, loese, nullstellen, teilen, vorzeichen,
     wurzel,
 )
-from opencivil.algebra.zahl import KURZ, wurzel_kurz
+from opencivil.algebra.zahl import KURZ, SUCHE, ZuFein, wurzel_kurz
 
 X, Y, Z = (Polynom.variable(n) for n in ("x", "y", "z"))
 ALPHA, OMEGA = Polynom.variable("alpha"), Polynom.variable("Omega")
@@ -58,9 +58,33 @@ class TestZahl(unittest.TestCase):
         self.assertGreater(10007, KURZ)
         self.assertIsNone(wurzel_kurz(10007))
         self.assertIsNone(wurzel_kurz(1_000_000_007 * 998_244_353 * 1_000_000_009))
+        # Ein Quadrat grosser Teiler, darunter kleine Primzahlen, zusammen ueber KURZ.
+        self.assertIsNone(wurzel_kurz(30030 * (10007 * 10009) ** 2))
+        self.assertEqual(wurzel(30030 * (10007 * 10009) ** 2), 10007 * 10009 * wurzel(30030))
         self.assertEqual(wurzel_kurz(0), 0)
         with self.assertRaises(ValueError):
             wurzel_kurz(-1)
+
+    def test_wurzel_zu_fein(self):
+        """
+        Teiler ueber SUCHE, deren Produkt kein Quadrat ist: ob noch ein Quadrat
+        darin steckt, sagte erst eine Suche von Stunden -- ZuFein. Ein Quadrat
+        dagegen geht sofort, wie gross es auch ist: die Laenge eines
+        senkrechten Stabs, dessen Knoten mit sechzehn Stellen getippt ist.
+        """
+        drei = 1_000_000_007 * 998_244_353 * 1_000_000_009
+        self.assertGreater(drei, SUCHE ** 3)
+        with self.assertRaises(ZuFein):
+            wurzel(drei)
+        with self.assertRaises(ZuFein):
+            wurzel(F("0.7071067811865476") ** 2 + 1)
+        lang = F("0.7071067811865476")
+        self.assertEqual(wurzel(lang ** 2), lang)
+        self.assertEqual(wurzel(2 * (10 ** 20 + 39) ** 2), (10 ** 20 + 39) * W2)
+        # Unter SUCHE³ entscheidet die Suche immer: zwei Primzahlen knapp unter 10⁹.
+        zwei = 999_999_937 * 999_999_929
+        self.assertLess(zwei, SUCHE ** 3)
+        self.assertEqual(wurzel(zwei) * wurzel(zwei), zwei)
 
     def test_ganze_bleiben_ganz(self):
         self.assertIs(type(koeffizient(F(4, 2))), int)

@@ -35,4 +35,10 @@ SAETZE: Dict[str, str] = {
     "«{text}» ist keine Zahl – möglich sind etwa 2, 0.25, 1/3 oder 1/3 + 1/4.":
         "“{text}” is not a number – possible are, for example, 2, 0.25, 1/3 or 1/3 + 1/4.",
     "«{text}» teilt durch null.": "“{text}” divides by zero.",
+    (
+        "Die Wurzel aus {x} lässt sich nicht vereinfachen: die Suche nach ihren Teilern dauerte zu"
+        " lange."):
+        (
+            "The square root of {x} cannot be simplified: searching for its divisors would take "
+            "too long."),
 }

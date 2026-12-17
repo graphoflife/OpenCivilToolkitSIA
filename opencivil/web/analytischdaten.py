@@ -34,7 +34,7 @@ from __future__ import annotations
 import math
 from typing import Any, Dict, FrozenSet, List, Optional, Sequence, Tuple
 
-from opencivil.algebra import Quotient, wurzel
+from opencivil.algebra import Quotient, ZuFein, wurzel
 from opencivil.algebra.text import Unlesbar, bruch
 from opencivil.analytisch import darstellung as ds
 from opencivil.analytisch.extremwerte import GROESSEN, UEBERALL, Extreme, Extremwert, Stelle
@@ -410,10 +410,15 @@ def linien(eintrag: BalkensystemAnalytischEintrag) -> Dict[str, Dict[str, Any]]:
         if a is None or b is None or a == b:
             continue
         dx, dz = b[0] - a[0], b[1] - a[1]
-        laenge = wurzel(dx * dx + dz * dz)
+        try:
+            laenge = wurzel(dx * dx + dz * dz)
+            text = ds.laenge(laenge, ds.KLARTEXT)
+        except ZuFein:
+            # Die Rechnung meldet es am Stab; gezeichnet wird er trotzdem.
+            laenge = math.hypot(dx, dz)
+            text = ds.KLARTEXT.ungefaehr(ds.kommazahl(laenge), "L")
         c, s = float(dx) / float(laenge), float(dz) / float(laenge)
-        heraus[l.kennung] = {"achsen": {"x": [c, s], "z": list(faser(c, s))},
-                             "laenge": ds.laenge(laenge, ds.KLARTEXT)}
+        heraus[l.kennung] = {"achsen": {"x": [c, s], "z": list(faser(c, s))}, "laenge": text}
     return heraus
 
 

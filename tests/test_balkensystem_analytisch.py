@@ -278,6 +278,26 @@ class TestGerechnet(unittest.TestCase):
         self.assertTrue(any(not st.genau for st in stellen))
         self.assertTrue(all(0 <= st.naeherung <= 1 for st in stellen))
 
+    def test_koordinate_mit_vielen_stellen(self):
+        """
+        Ein schraeger Stab, dessen Knoten mit sechzehn Stellen getippt ist,
+        etwa √2/2 aus dem Taschenrechner: seine Laenge genau zu rechnen
+        hiesse, nach zehnstelligen Primzahlen zu suchen. Die Rechnung sagt es
+        am Stab, statt zu haengen; gezeichnet wird er mit seiner genaeherten
+        Laenge. Waagrecht geht dieselbe Zahl genau (2026-12-17).
+        """
+        roh = balken().als_dict()
+        roh["knoten"][1].update(x="0.7071067811865476", z="1")
+        s = BalkensystemAnalytischEintrag.aus_dict(roh, "y1")
+        befund, _ = gerechnet(s)
+        self.assertFalse(befund.ergebnis.gueltig)
+        (meldung,) = [m for m in befund.ergebnis.meldungen if "Stellen" in m.text]
+        self.assertEqual((meldung.elemente, meldung.fehler), (("L1",), True))
+        self.assertTrue(analytischdaten.linien(s)["L1"]["laenge"].startswith("≈ 1.225"))
+        roh["knoten"][1].update(x="0.7071067811865476", z="0")
+        befund, _ = gerechnet(BalkensystemAnalytischEintrag.aus_dict(roh, "y1"))
+        self.assertTrue(befund.ergebnis.gueltig)
+
     @staticmethod
     def _zwei_rollen():
         s = BalkensystemAnalytischEintrag.neu("y1", "Balken")

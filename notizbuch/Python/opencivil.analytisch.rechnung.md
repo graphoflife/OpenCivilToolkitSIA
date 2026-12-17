@@ -1,5 +1,5 @@
 ---
-erzeugt: 36fd9b7e7678
+erzeugt: 95e1658e1925
 art: modul
 tags: [modul]
 ---
@@ -320,15 +320,24 @@ def _richtung(richtung: Lastrichtung, c, s) -> Tuple[Zahl_, Zahl_]
 
 `(p_x, p_y)` in den Achsen des Stabs (y links) je Einheit einer Last in dieser Richtung.
 
+### _geometrie
+
+```python
+def _geometrie(a: Knoten, b: Knoten) -> _Geometrie
+```
+
+Laenge und Richtung des Stabs von `a` nach `b`, genau –
+[[opencivil.algebra.zahl#ZuFein|ZuFein]], wo die Wurzel nicht geht.
+
 ### _lokal
 
 ```python
-def _lokal(last: Stablast, a, b, vereinfachung: Vereinfachung) -> Union[str, Tuple[str, List[st.Teillast]]]
+def _lokal(last: Stablast, geometrie: _Geometrie, vereinfachung: Vereinfachung) -> Union[str, Tuple[str, List[st.Teillast]]]
 ```
 
-Eine Last in den Achsen ihres Stabs, ueber seine ganze Laenge gezaehlt
-– mit dem Zeichen, in dem sie gerechnet wird, die Werte Zahlen. Oder
-ein Satz, warum nicht.
+Eine Last in den Achsen ihres Stabs (`geometrie`), ueber seine ganze
+Laenge gezaehlt – mit dem Zeichen, in dem sie gerechnet wird, die Werte
+Zahlen. Oder ein Satz, warum nicht.
 
 ### _mal
 
@@ -391,6 +400,7 @@ nach Gauss-Jordan: die erste Spalte ohne Pivot ist frei.
 - `ZU_GROSS = T('Zu gross für allgemeine Formeln – unter «Vereinfachen» eine Bezugs…`
 - `EINHEIT_DER_ZEICHEN = {'q': ('q', 1, 0), 'F': ('F', 0, 0), 'M': ('M', -1, 0), ZWANG: ('', -…` – Je Zeichen, wofuer es ohne Einheiten steht: `(Zeichen, Potenz von L, Potenz von EI)` – q fuer q·L, M fuer M/L, der Zwang fuer EI/L² (DIE ZEICHEN DER LASTEN).
 - `EINHEIT_DER_ART = {'kraft': (0, 0), 'moment': (1, 0), 'verschiebung': (3, -1), 'verdreh…` – Je Art eines Ergebnisses, womit es aus einer Kraft wird: `(Potenz von L, Potenz von EI)`.
+- `_Geometrie = Tuple[Koeffizient, Koeffizient, Koeffizient]` – Laenge und Richtung eines Stabs: `(L, cos, sin)`, genau.
 
 ## Braucht
 

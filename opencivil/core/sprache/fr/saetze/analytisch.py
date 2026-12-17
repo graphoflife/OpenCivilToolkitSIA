@@ -71,4 +71,11 @@ SAETZE: Dict[str, str] = {
             " entre F et qL ou entre EA et EI. On peut les fixer sous « Simplifier »."),
     "Balkensystem analytisch": "[Balkensystem:Sg] analytique",
     "Balkensystem analytisch: {name}": "[Balkensystem:Sg] analytique : {name}",
+    (
+        "{stab_.name}: seine Länge lässt sich nicht genau rechnen, weil die Koordinaten seiner "
+        "Knoten zu viele Stellen haben. Kürzere Brüche angeben, etwa 1/3 statt 0.3333333333333333."):
+        (
+            "{stab_.name} : sa longueur ne peut pas être calculée exactement, car les coordonnées "
+            "de ses [Knoten:pl] ont trop de décimales. Saisir des fractions plus courtes, par "
+            "exemple 1/3 au lieu de 0.3333333333333333."),
 }

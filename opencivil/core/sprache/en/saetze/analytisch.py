@@ -68,4 +68,11 @@ SAETZE: Dict[str, str] = {
             "numbers."),
     "Balkensystem analytisch": "Analytical [Balkensystem:sg]",
     "Balkensystem analytisch: {name}": "Analytical [Balkensystem:sg]: {name}",
+    (
+        "{stab_.name}: seine Länge lässt sich nicht genau rechnen, weil die Koordinaten seiner "
+        "Knoten zu viele Stellen haben. Kürzere Brüche angeben, etwa 1/3 statt 0.3333333333333333."):
+        (
+            "{stab_.name}: its length cannot be computed exactly because the coordinates of its "
+            "[Knoten:pl] have too many digits. Enter shorter fractions, for example 1/3 instead of"
+            " 0.3333333333333333."),
 }

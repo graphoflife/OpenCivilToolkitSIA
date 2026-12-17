@@ -50,9 +50,20 @@ mit q zeigt im Diagramm M in der Mitte «qL²/8», ein Rahmen u_x als
   durch Probedivision zerlegt. Jetzt steht eine Nullstelle genau nur, wo
   der Radikand höchstens 10 000 ist, sonst genähert («≈ 0.9962·L»), und
   gesucht wird nur bis dorthin. Der Rahmen rechnet in 0.3 s, einer mit 21
-  Stäben in 2 s (CPython; im Browser zwei- bis dreimal länger). Im
-  Prüfprojekt stehen dadurch zwei Extremwerte genähert statt mit einer
-  Wurzel aus 2492563757943.
+  Stäben in 2 s; in Pyodide, wie auf der Seite im Netz, 0.6 s und 3 s
+  (gemessen unter Node mit dem Pyodide aus dem Repo). Im Prüfprojekt
+  stehen dadurch zwei Extremwerte genähert statt mit einer Wurzel aus
+  2492563757943.
+- **Auch die Länge eines Stabs mit Grenze** (`wurzel`, `ZuFein`): ein
+  schräger Stab, dessen Knoten mit sechzehn Stellen getippt ist, etwa
+  0.7071067811865476 für √2/2, war nach einer halben Minute mit seiner
+  Länge nicht fertig, ein senkrechter mit einer solchen Zahl ebenso –
+  erkannt wurde das Quadrat erst nach der ganzen Suche. Jetzt endet die Suche bei einem
+  Quadrat sofort und sonst beim Teiler 10⁶ (eine Zehntelsekunde): was
+  dann offen ist, meldet die Rechnung rot am Stab, «seine Länge lässt sich
+  nicht genau rechnen …», und die Zeichnung nimmt die genäherte Länge.
+  Mit neun Stellen je Koordinate geht es immer, mit elf etwa jedes zweite
+  Mal (je 40 zufällige schräge Stäbe).
 - **Beispiele:** vier Fälle aus dem Lehrbuch in der Sammlung – einfacher
   Balken, Zweifeldträger, Dreieckslast, Rahmen mit starrem Riegel –, und
   ein Test prüft, dass sie zeigen, was das Lehrbuch sagt (9qL²/128 bei
