@@ -93,6 +93,13 @@ class TestSprachprobe(unittest.TestCase):
                          "'python3 -m tests.test_sprachprobe --uebernehmen'.")
 
     def test_fertig_heisst_nichts_deutsch(self):
+        """
+        Eine Zahl für alle Sprachen: was ausserhalb einer Vorlage steht, ist
+        in jeder deutsch. Was je Sprache fehlt -- eine Vorlage ohne
+        Übersetzung --, sagt ``sprachquellen.bereit``. Den Text einer Sprache
+        selbst zu zählen ginge nicht: im Englischen hielte der Zähler jeden
+        grossen Satzanfang für ein deutsches Nomen.
+        """
         if set(FERTIG) - {"de"}:
             for teil in probe.TEILE:
                 self.assertEqual(self.gefunden.summe(teil), 0)

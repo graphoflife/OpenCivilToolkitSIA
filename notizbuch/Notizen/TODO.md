@@ -212,11 +212,12 @@ Entschieden (Benutzer, 2026-12-12):
             Normstellen aus mehreren Teilen, `eigennamen()` («Stahl II», die
             Titel der Unterlagen der Hersteller), den Schlüssel einer Gruppe
             und das Formelzeichen eines Werts
-      - [ ] Die Sprachprobe zählt alle Sprachen zusammen, in `xx`;
-            `test_fertig_heisst_nichts_deutsch` verlangt die Summe null,
-            `sprachquellen.bereit()` urteilt je Sprache. Je Sprache zählen,
-            sonst wird keine Sprache fertig; dazu Formeln mit «ü» nicht als
-            deutsch zählen
+      - [x] Die Sprachprobe zählt alle Sprachen zusammen, in `xx`
+            (2026-12-17): so bleibt es – was ausserhalb einer Vorlage steht,
+            ist in jeder Sprache deutsch, und was je Sprache fehlt, sagt
+            `bereit()`; der Test sagt es jetzt. Formeln mit «ü» («ü = 150 mm
+            ≥ ü_min») zählen nicht mehr als deutsch: ein Umlaut zählt erst
+            in einem Wort von zwei Buchstaben an
       - [ ] Die Produktnamen von ZEUS («Kreuz», «Doppelkreuz», «H-Kreuz»)
             sind jetzt übersetzt, «ZEUS Croix 470 × 470 mm» – prüfen, ob der
             Hersteller sie in Französisch und Italienisch so nennt; sonst

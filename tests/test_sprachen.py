@@ -142,7 +142,9 @@ class TestLeser(unittest.TestCase):
         for text, ist in (("Keine Einwirkung → kein Nachweis.", True), ("über alles", True),
                           ("ist-an knopf", False), ("f_cd = 16.7", False), ("Beton", True),
                           ("häufig", True), ("mitte", False), ("Python", False), ("C30/37", False),
-                          ("SIA 262, 4.3.6", False), ("Kap. 9.2.8", False)):
+                          ("SIA 262, 4.3.6", False), ("Kap. 9.2.8", False),
+                          ("ü = 150 mm ≥ ü_min", False), ("ü", False), ("Δü = 5", False),
+                          ("Bügel ü", True), ("für x", True)):
             with self.subTest(text=text):
                 self.assertEqual(quellen.deutsch(text), ist)
 

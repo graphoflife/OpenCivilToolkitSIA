@@ -76,11 +76,13 @@ BREITE = 100
 # ===========================================================================
 
 _GROSS = re.compile(r"(?<![\w\\])[A-ZÄÖÜ][a-zäöüß]{3,}")
-_UMLAUT = re.compile(r"[äöüßÄÖÜ]")
+#: Ein Umlaut in einem Wort von zwei Buchstaben an -- ein einzelner ist ein
+#: Formelzeichen, «ü = 150 mm ≥ ü_min» (bis 2026-12-17 zählte er als deutsch).
+_UMLAUT = re.compile(r"(?<![^\W\d_])(?=[A-Za-zäöüßÄÖÜ]{2})[A-Za-z]*[äöüßÄÖÜ]")
 
 
 #: Ein einzelnes deutsches Wort: ein Nomen von vier Buchstaben an oder ein Wort mit Umlaut.
-_WORT = re.compile(r"[A-ZÄÖÜ][a-zäöüß]{3,}|[a-zäöüß]*[äöüß][a-zäöüß]*")
+_WORT = re.compile(r"[A-ZÄÖÜ][a-zäöüß]{3,}|(?=[a-zäöüß]{2})[a-zäöüß]*[äöüß][a-zäöüß]*")
 
 #: Einzelne Wörter, die in jeder Sprache so heissen: Namen -- «Open» ist der
 #: Anfang von «OpenCivilToolkitSIA», wo die Seite ihn eigens setzt.

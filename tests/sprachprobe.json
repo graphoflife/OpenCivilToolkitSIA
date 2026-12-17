@@ -546,7 +546,7 @@
   },
   "rechnen jeder nachweis": {
    "herleitung": 11795,
-   "oberflaeche": 16
+   "oberflaeche": 8
   },
   "rechnen startbeispiel": {
    "herleitung": 856,
@@ -712,7 +712,7 @@
   "opencivil/notizbuch/bibliothek.py": 10,
   "opencivil/notizbuch/formelseiten.py": 27,
   "opencivil/notizbuch/lexikonseite.py": 13,
-  "opencivil/notizbuch/namen.py": 3,
+  "opencivil/notizbuch/namen.py": 2,
   "opencivil/notizbuch/tresor.py": 10,
   "opencivil/pfahl/achse.py": 3,
   "opencivil/pfahl/aussen.py": 46,
@@ -837,7 +837,7 @@
   "web/js/kern_arbeiter.js": 5,
   "web/js/kopierleiste.js": 2,
   "web/js/material.js": 1,
-  "web/js/mauerwerk.js": 5,
+  "web/js/mauerwerk.js": 4,
   "web/js/nachweise.js": 1,
   "web/js/pfahl.js": 6,
   "web/js/setzung.js": 3,
