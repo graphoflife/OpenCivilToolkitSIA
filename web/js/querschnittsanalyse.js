@@ -196,7 +196,9 @@ const HILFE = {
  * sich löschen.
  */
 function fallspalten(klasse, analyse, faelle, decke) {
-  return vorgabefelder(klasse, { blechverbund: decke, einachsig: !!analyse.einachsig })
+  // `!!`: die Felder stehen unter «false|…», und eine Bauweise ohne `decke`
+  // fand mit «undefined|…» keine -- bis 2026-12-17 blieb so jede Zeile leer.
+  return vorgabefelder(klasse, { blechverbund: !!decke, einachsig: !!analyse.einachsig })
     .filter((s) => !s.nur_mit_zahl || faelle.some((fall) => fall[s.feld]));
 }
 
