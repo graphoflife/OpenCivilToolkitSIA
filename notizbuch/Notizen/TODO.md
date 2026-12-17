@@ -35,14 +35,10 @@ Lösung ist kein Polynom, oder es fehlt das Material.
       [[Entwicklung]], 2026-12-17.
 - [x] **Teil C – die Rechnung**, `opencivil/analytisch/`. Siehe
       [[Entwicklung]], 2026-12-17.
-- [ ] **Teil D – Formeln, Extremstellen, Herleitung**: Ausgabe wieder in
-      EI, EA, k, k_φ oder in der Bezugsgrösse, LaTeX und Klartext; die
-      Stelle nur, wenn die Glieder aller Zeichen bloss um Zahlen
-      auseinanderliegen; «Grösst-/Kleinstwert» nur bei sicherem Vorzeichen;
-      Herleitung wie im Balkensystem bis zur exakten Gleichgewichtsprobe;
-      im allgemeinen Fall sagt die Zeichnung, womit sie gezeichnet ist.
-      Dort als Annahme nennen, nach Vorgabe, nicht nachgeschlagen (gesehen
-      bei Teil B, gebaut in Teil C): jedes ∞ ist dasselbe Ω. Ist ein starrer
+- [x] **Teil D – Formeln, Extremstellen, Herleitung**. Siehe
+      [[Entwicklung]], 2026-12-17.
+- [ ] **Ein Ω für alle starren Stäbe** – nach Vorgabe, nicht
+      nachgeschlagen; die Herleitung nennt es als Annahme. Ist ein starrer
       Teil in sich statisch unbestimmt – zwei starre Stäbe nebeneinander –,
       teilen sie die Kraft, als wären sie gleich steif; bestimmt ist sie
       nicht. Ob man es erkennen und melden kann (mit je einem eigenen Ω
@@ -53,7 +49,9 @@ Lösung ist kein Polynom, oder es fehlt das Material.
       Querschnitt/Material, Bauteilart `BALKENSYSTEM_ANALYTISCH` mit
       Vorsilbe «y»; die Seite aus dem Zeichenfenster des Balkensystems mit
       Raster in Bruchteilen von L, `analytisch.js` mit «Vereinfachen»,
-      `an_eigenschaften.js`, u_x und u_z als neue Diagramme.
+      `an_eigenschaften.js`, u_x und u_z als neue Diagramme. Im
+      allgemeinen Fall sagt die Zeichnung, womit sie gezeichnet ist
+      («Form mit EA = 1000·EI/L², F = qL»).
 - [ ] **Teil G – Sprachen, Beispiele, Notizen**: jeder Satz in vier
       Sprachen, Lexikon (Dehnsteifigkeit, Wegfeder, Drehfeder,
       Lagerverschiebung, dehnstarr, biegestarr), vier Beispiele, ein System

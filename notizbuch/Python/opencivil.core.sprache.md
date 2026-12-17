@@ -1,5 +1,5 @@
 ---
-erzeugt: bf24e412e23d
+erzeugt: 3016ede29060
 art: modul
 tags: [modul]
 ---
@@ -93,6 +93,7 @@ Setzt die Sprache einer Ausgabe, die keine nennt ([[opencivil.core.sprache#vorga
 - [[opencivil.algebra.polynom]]
 - [[opencivil.algebra.quotient]]
 - [[opencivil.algebra.zahl]]
+- [[opencivil.analytisch.herleitung]]
 - [[opencivil.analytisch.modell]]
 - [[opencivil.analytisch.rechnung]]
 - [[opencivil.analytisch.verlauf]]

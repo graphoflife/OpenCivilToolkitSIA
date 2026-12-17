@@ -1,5 +1,5 @@
 ---
-erzeugt: c237e9c196d2
+erzeugt: 9dbf6cefe4e9
 art: verzeichnis
 tags: [verzeichnis]
 ---
@@ -797,7 +797,7 @@ Jede Formel des Werkzeugs steht auf einer eigenen Seite: die Formel, ihre Normst
 - [[Umfang des Pfahls]] · [[opencivil.pfahl.aussen#AeussererWiderstand._mantel|AeussererWiderstand._mantel]]
 - [[Versatz – Moment der Querkraftanteile um den Schwerpunkt]] · [[opencivil.nachweis.schubwandnachweis#Schubwandnachweis|Schubwandnachweis._ein_fall]]
 - [[Verschmierte Stahlfläche aus Stäben]] · [[opencivil.querschnitt.analyse#Querschnittsanalyse._bewehrung_protokollieren|Querschnittsanalyse._bewehrung_protokollieren]]
-- [[Vorgegebene Verschiebungen der Lager]] · [[opencivil.stabwerk.herleitung|_ansaetze]]
+- [[Vorgegebene Verschiebungen der Lager]] · [[opencivil.stabwerk.herleitung#vorgegeben_ansatz|vorgegeben_ansatz]]
 - [[Was die Zellen tragen]] · [[opencivil.nachweis.schubwandnachweis#Schubwandnachweis|Schubwandnachweis._ein_fall]]
 - [[Widerstand bei festgehaltenem M_Ed]] · [[opencivil.nachweis.resistenzlinie#Handlinie.protokoll_treffer|Handlinie.protokoll_treffer]]
 - [[Widerstand bei festgehaltenem N_Ed]] · [[opencivil.nachweis.resistenzlinie#Handlinie.protokoll_treffer|Handlinie.protokoll_treffer]]

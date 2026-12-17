@@ -338,6 +338,10 @@ class Polynom:
         reihe = self.reihe(name)
         return reihe[-1] if reihe else NULL
 
+    def glieder(self) -> List[Tuple[Dict[str, int], Koeffizient]]:
+        """Je Glied seine Exponenten nach Namen und sein Koeffizient -- zum Schreiben."""
+        return [(dict(_exponenten(m)), c) for m, c in self.terme.items()]
+
     def leitglied(self) -> Tuple[Monom, Koeffizient]:
         """Das lexikographisch groesste Glied (DIE ORDNUNG)."""
         schluessel = _ordnung(self.variablen)

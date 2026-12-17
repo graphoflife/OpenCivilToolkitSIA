@@ -39,7 +39,7 @@ from opencivil.core.latex import Mathe, text_latex
 from opencivil.core.protokoll import Protokoll
 from opencivil.core.sprache import T, verbunden
 from opencivil.stabwerk import stab as st
-from opencivil.stabwerk.art import Art, drehzeichen
+from opencivil.stabwerk.art import Art, Saetze, drehzeichen
 from opencivil.stabwerk.matrix import dicht
 from opencivil.stabwerk.modell import Halt
 from opencivil.stabwerk.system import SUMMEN, UNBESTIMMT, Ergebnis, Fall
@@ -173,18 +173,8 @@ def _ansaetze(p: Protokoll, art: Art, e: Ergebnis, modell: System) -> None:
     p.ansatz(GLEICHUNGSSYSTEM_LATEX, titel=T("Gesamtsteifigkeitsmatrix und Gleichungssystem"),
              name="Gleichungssystem der Steifigkeitsmethode")
     if any(isinstance(l, Lagerverschiebung) for f in modell.lastfaelle for l in f.lasten):
-        p.ansatz(VORGEGEBEN_LATEX, titel=T("Lager, die sich verschieben oder drehen"),
-                 name="Vorgegebene Verschiebungen der Lager")
-        p.text(T("Ein Lager, das sich verschiebt oder dreht, gibt diese Verschiebung u_s vor. "
-                 "Hält es fest, geht sie über die Steifigkeit der Stäbe als Last −K_fs · u_s "
-                 "ein, und die Enden der Stäbe verschieben sich um d_s mehr. An einer Feder "
-                 "verschiebt sich ihr Fusspunkt: sie zieht mit k_F · u_s."))
-    if any(t.gelenk_a or t.gelenk_b for t in e.teilstaebe):
-        p.text(s.gelenk)
-    unbestimmt = e.unbestimmt()
-    if unbestimmt:
-        p.hinweis(verbunden((verbunden((UNBESTIMMT, ", ".join(unbestimmt) + "."), ": "),
-                             s.unbestimmt)))
+        vorgegeben_ansatz(p)
+    gelenke_und_gestrichene(p, s, e)
     if len(e.teilstaebe) <= s.staebe_mit_matrix:
         for t in e.teilstaebe:
             p.gleichung(rf"\mathbf{{k}}_{{\text{{{text_latex(teilname(e, t))}}}}} = "
@@ -195,6 +185,26 @@ def _ansaetze(p: Protokoll, art: Art, e: Ergebnis, modell: System) -> None:
         ansatz.schreiben(p)
 
 
+def vorgegeben_ansatz(p: Protokoll) -> None:
+    """Wie ein Lager, das sich verschiebt oder dreht, in die Rechnung eingeht."""
+    p.ansatz(VORGEGEBEN_LATEX, titel=T("Lager, die sich verschieben oder drehen"),
+             name="Vorgegebene Verschiebungen der Lager")
+    p.text(T("Ein Lager, das sich verschiebt oder dreht, gibt diese Verschiebung u_s vor. "
+             "Hält es fest, geht sie über die Steifigkeit der Stäbe als Last −K_fs · u_s "
+             "ein, und die Enden der Stäbe verschieben sich um d_s mehr. An einer Feder "
+             "verschiebt sich ihr Fusspunkt: sie zieht mit k_F · u_s."))
+
+
+def gelenke_und_gestrichene(p: Protokoll, s: Saetze, e) -> None:
+    """Was ein Gelenk bewirkt -- und welche Drehungen gestrichen sind, weil nichts sie haelt."""
+    if any(t.gelenk_a or t.gelenk_b for t in e.teilstaebe):
+        p.text(s.gelenk)
+    unbestimmt = e.unbestimmt()
+    if unbestimmt:
+        p.hinweis(verbunden((verbunden((UNBESTIMMT, ", ".join(unbestimmt) + "."), ": "),
+                             s.unbestimmt)))
+
+
 def teilname(e: Ergebnis, teil) -> str:
     """Der Name eines Teilstabs: der seines Stabs -- mit Nummer, wenn dieser geteilt ist."""
     stuecke = sum(1 for t in e.teilstaebe if t.stab.name == teil.stab.name)
@@ -202,17 +212,23 @@ def teilname(e: Ergebnis, teil) -> str:
 
 
 def unbekannte(p: Protokoll, e: Ergebnis) -> None:
-    n = len(e.unbekannte)
+    if unbekannte_nennen(p, e.unbekannte, UNBEKANNTE_MIT_MATRIX):
+        p.gleichung(r"\mathbf{K} = " + matrix_latex(dicht(e.K), 1e-3),
+                    titel=T("Gesamtsteifigkeitsmatrix (kN, m)"))
+
+
+def unbekannte_nennen(p: Protokoll, namen: Sequence[str], mit_matrix: int) -> bool:
+    """Die Unbekannten in Worten -- ob es hoechstens ``mit_matrix`` sind, die Matrix also dasteht."""
+    n = len(namen)
     if not n:
         p.text(T("Keine Unbekannte – jeder Knoten ist ganz gehalten."))
-        return
-    if n > UNBEKANNTE_MIT_MATRIX:
+        return False
+    if n > mit_matrix:
         p.text(T("{n} Unbekannte.", n=n))
-        return
+        return False
     p.text(T("{n} Unbekannte: {liste}.", n=n, liste=verbunden(
-        [verbunden((f"{i + 1}.", u), " ") for i, u in enumerate(e.unbekannte)], ", ")))
-    p.gleichung(r"\mathbf{K} = " + matrix_latex(dicht(e.K), 1e-3),
-                titel=T("Gesamtsteifigkeitsmatrix (kN, m)"))
+        [verbunden((f"{i + 1}.", u), " ") for i, u in enumerate(namen)], ", ")))
+    return True
 
 
 # ===========================================================================

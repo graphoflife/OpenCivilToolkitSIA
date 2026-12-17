@@ -1,5 +1,5 @@
 ---
-erzeugt: 55047a340280
+erzeugt: 13d4dc05a437
 art: modul
 tags: [modul]
 ---
@@ -166,4 +166,6 @@ eines dieser App – fuer einen Stab mit der Richtung `(c, s)` im System.
 
 ## Gebraucht von
 
+- [[opencivil.analytisch.darstellung]]
+- [[opencivil.analytisch.extremwerte]]
 - [[opencivil.analytisch.rechnung]]

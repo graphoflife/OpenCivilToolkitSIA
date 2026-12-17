@@ -1,5 +1,5 @@
 ---
-erzeugt: d98a6c9a919c
+erzeugt: 5cd668302fa9
 art: formel
 tags: [formel]
 ---
@@ -14,7 +14,7 @@ $$
 
 ## Im Code
 
-- [[opencivil.stabwerk.herleitung|_ansaetze]]
+- [[opencivil.stabwerk.herleitung#vorgegeben_ansatz|vorgegeben_ansatz]]
 
 ## Themen
 

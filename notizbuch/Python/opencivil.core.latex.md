@@ -1,5 +1,5 @@
 ---
-erzeugt: 6ec9aa9c3102
+erzeugt: d4d7a1c68107
 art: modul
 tags: [modul]
 ---
@@ -502,6 +502,7 @@ Leser sieht alle Zweige und erkennt, welcher gegriffen hat.
 
 ## Gebraucht von
 
+- [[opencivil.analytisch.herleitung]]
 - [[opencivil.bericht.formelsammlung]]
 - [[opencivil.bericht.gliederung]]
 - [[opencivil.bericht.konsole]]

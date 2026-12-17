@@ -7,6 +7,52 @@ Wer das Werkzeug bloss benutzen will, liest [README.md](../../README.md).
 
 ---
 
+## 2026-12-17 · Formeln, Extremstellen und Herleitung des Balkensystems analytisch
+
+Teil D des Plans: was die Rechnung in Zeichen findet, steht jetzt als
+Formel da, mit der Stelle des grössten und kleinsten Werts und einer
+Herleitung wie im Balkensystem. Noch ohne Oberfläche.
+
+- **Mit Einheiten zurück** (`analytisch/darstellung.py`): ein Ergebnis ohne
+  Einheiten wird wieder eines in q, F, M, EI, EA, k, k_φ und L, in LaTeX
+  für Herleitung und Bericht, als Klartext für die Zeichnung: `qL²/8`,
+  `5qL⁴/(384EI)`, `FkL³/(kL³ + 3EI)`. Was alle Glieder gemeinsam haben,
+  steht vor der Klammer; ist der Nenner eine Zahl, steht jedes Zeichen für
+  sich, `qL²/8 + FL/4` statt `L(qL + 2F)/8` – so liest man ab, was von
+  welcher Last kommt. In EA geschrieben ist EI = EA·L²/a.
+- **Ohne Einheiten mit Strich:** die Steifigkeitsmatrix der Herleitung
+  steht, wie sie gerechnet wird, in den Verhältnissen. Geschrieben heissen
+  sie EA̅, k̄ und k̄_φ statt α, κ und κ_φ: α ist in der Herleitung schon der
+  Winkel eines Stabs, in der Drehung, die vom Balkensystem kommt.
+- **Die Stelle nur, wo sie feststeht** (`analytisch/extremwerte.py`): je
+  Stab und Grösse muss der Verlauf S·P(x) sein, S eine Formel, P ein
+  Polynom mit Zahlen. Geprüft wird über Kreuz multipliziert, ohne ggT.
+  Hängt ein Verhältnis an q und F oder an EA und EI, wandert die Stelle –
+  dann steht «–», und ein Satz sagt, dass «Vereinfachen» sie festlegt.
+  Kandidaten sind die Enden der Intervalle und die Nullstellen von P',
+  gesucht im Anteil t = x/ℓ der Stablänge, damit auch ein schräger Stab
+  Brüche als Grenzen hat. Genau, wo es geht (5L/8, √3·L/3,
+  (15 − √33)·L/16), sonst «≈ 0.5193·L». «grösst» und «kleinst» heisst es
+  nur bei sicherem Vorzeichen von S, sonst «Extremwert»; ein Verlauf ohne
+  x heisst «überall».
+- **Die Herleitung** (`analytisch/herleitung.py`) folgt der des
+  Balkensystems und nimmt deren Sätze: was dort für Gelenke, gestrichene
+  Drehungen, Lagerverschiebungen und die Unbekannten stand, ist dafür in
+  eigene Teile gezogen (`vorgegeben_ansatz`, `gelenke_und_gestrichene`,
+  `unbekannte_nennen`); das Balkensystem schreibt Wort für Wort wie
+  vorher. Neu sind die Steifigkeitsmatrix mit der Länge ℓ eines Stabs –
+  L ist hier die Bezugslänge – und die genau integrierten Lasten. Die
+  Matrix steht bis 8 Unbekannte, weniger als im Balkensystem (12): ein
+  Eintrag in Zeichen ist breiter als eine Zahl. Die Gleichgewichtsprobe
+  gibt in jeder Zeile genau 0.
+- **Zu lang zum Lesen:** im Rahmen der Gegenprobe, allgemein gerechnet,
+  hatte die längste Formel 60 000 Zeichen LaTeX. Was länger ist als 2000
+  Zeichen, steht als «⋯», und ein Satz sagt, dass eine Bezugsgrösse unter
+  «Vereinfachen» hilft. Die Herleitung dieses Rahmens braucht gut 1 s.
+- **Ein Ω für alle starren Stäbe** steht als Annahme in der Herleitung,
+  sobald ein Stab ∞ hat; ob man den statisch unbestimmten starren Teil
+  erkennen kann, ist in [[TODO]] offen.
+
 ## 2026-12-17 · Die Rechnung des Balkensystems analytisch
 
 Teil C des Plans: `opencivil/analytisch/` rechnet ein ebenes Stabwerk in

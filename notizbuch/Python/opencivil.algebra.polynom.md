@@ -1,5 +1,5 @@
 ---
-erzeugt: b1498ebed9e0
+erzeugt: 3b608a1c451f
 art: modul
 tags: [modul]
 ---
@@ -218,6 +218,14 @@ def leitkoeffizient(self, name: str) -> 'Polynom'
 ```
 
 Der Koeffizient der hoechsten Potenz von `name` – ein Polynom in den uebrigen.
+
+#### Polynom.glieder
+
+```python
+def glieder(self) -> List[Tuple[Dict[str, int], Koeffizient]]
+```
+
+Je Glied seine Exponenten nach Namen und sein Koeffizient – zum Schreiben.
 
 #### Polynom.leitglied
 

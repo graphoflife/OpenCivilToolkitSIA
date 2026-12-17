@@ -1,5 +1,5 @@
 ---
-erzeugt: aebcd27c4087
+erzeugt: c480fe3113f4
 art: modul
 tags: [modul]
 ---
@@ -465,6 +465,7 @@ print(erg.einheiten)       # {'f_ck': N/mm^2, 'gamma_c': -}
 
 ## Gebraucht von
 
+- [[opencivil.analytisch.herleitung]]
 - [[opencivil.bericht.zusammenfassung]]
 - [[opencivil.bewehrungssuche.bewertung]]
 - [[opencivil.bewehrungssuche.buegel]]

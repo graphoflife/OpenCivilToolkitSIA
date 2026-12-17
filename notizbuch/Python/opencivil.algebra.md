@@ -1,5 +1,5 @@
 ---
-erzeugt: be4bb5563e33
+erzeugt: 8d5db9e6cf82
 art: modul
 tags: [modul]
 ---
@@ -44,5 +44,8 @@ Nichts hier weiss von Staeben oder Lasten.
 
 ## Gebraucht von
 
+- [[opencivil.analytisch.darstellung]]
+- [[opencivil.analytisch.extremwerte]]
+- [[opencivil.analytisch.herleitung]]
 - [[opencivil.analytisch.rechnung]]
 - [[opencivil.analytisch.verlauf]]

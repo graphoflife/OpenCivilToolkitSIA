@@ -22,4 +22,48 @@ SAETZE: Dict[str, str] = {
         "the [Last:sg] acts at {von} of the [Stab:sg] length; only 0 to 1 is possible.",
     "ein Linienmoment gibt es im Balkensystem analytisch nicht.":
         "there is no line [Moment:sg] in the analytical [Balkensystem:sg].",
+    (
+        "Ein unendlich steifer Stab hat die Steifigkeit Ω, und jedes Ergebnis ist der Grenzwert "
+        "für Ω → ∞ – dasselbe Ω für jeden solchen Stab. Sind starre Stäbe unter sich statisch "
+        "unbestimmt, teilen sie die Kraft darum, als wären sie gleich steif."):
+        (
+            "An infinitely stiff [Stab:sg] has the [Steifigkeit:sg] Ω, and every [Ergebnis:sg] is "
+            "the limit for Ω → ∞ – the same Ω for every such [Stab:sg]. Where rigid [Stab:pl] are "
+            "statically indeterminate among themselves, they therefore share the force as if they "
+            "were equally stiff."),
+    "Extremwert": "extreme value",
+    "Gesamtsteifigkeitsmatrix ohne Einheiten":
+        "Global [Steifigkeit:sg] matrix without [Einheit:pl]",
+    "Ohne Einheiten": "Without [Einheit:pl]",
+    "Steifigkeitsmatrix eines Stabs der Länge ℓ, in seinen Achsen":
+        "[Steifigkeit:Sg] matrix of a [Stab:sg] of length ℓ, in its [Achse:pl]",
+    "Vereinfacht": "Simplified",
+    (
+        "Wo «–» steht, hängt die Stelle davon ab, wie die Zeichen zueinander stehen, etwa F zu qL "
+        "oder EA zu EI. Unter «Vereinfachen» lassen sie sich festlegen."):
+        (
+            "Where “–” stands, the location depends on how the symbols relate to each other, such "
+            "as F to qL or EA to EI. They can be fixed under “Simplify”."),
+    (
+        "Wo «⋯» steht, ist die Formel zu lang, um sie zu lesen. Unter «Vereinfachen» eine "
+        "Bezugsgrösse wählen."):
+        (
+            "Where “⋯” stands, the formula is too long to read. Choose a reference quantity under "
+            "“Simplify”."),
+    "{stab}: {von} ≤ x ≤ {bis}": "{stab}: {von} ≤ x ≤ {bis}",
+    "überall": "everywhere",
+    (
+        "Gerechnet wird ohne Einheiten, mit L = 1 und EI = 1. Allgemein bleiben nur Verhältnisse "
+        "wie EA·L²/EI; danach bekommt jedes Ergebnis seine Einheiten zurück."):
+        (
+            "Everything is computed without [Einheit:pl], with L = 1 and EI = 1. Only ratios such "
+            "as EA·L²/EI remain general; afterwards every [Ergebnis:sg] gets its [Einheit:pl] "
+            "back."),
+    (
+        "Gleichgewicht am unverformten System (Theorie 1. Ordnung), ohne Schubverformung. "
+        "Gerechnet wird genau, mit Brüchen und Wurzeln statt Kommazahlen."):
+        (
+            "[Gleichgewicht:Sg] on the undeformed system (first-order theory), without [Schub:sg] "
+            "[Verformung:sg]. The values are exact, with fractions and roots instead of decimal "
+            "numbers."),
 }

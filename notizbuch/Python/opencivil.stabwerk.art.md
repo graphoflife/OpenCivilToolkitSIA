@@ -1,5 +1,5 @@
 ---
-erzeugt: b684d39431bd
+erzeugt: 40dc4351dc50
 art: modul
 tags: [modul]
 ---
@@ -180,6 +180,7 @@ Die Achse des Systems, auf der eine Achse der Art liegt.
 
 ## Gebraucht von
 
+- [[opencivil.analytisch.herleitung]]
 - [[opencivil.stabwerk.herleitung]]
 - [[opencivil.stabwerk.rechnung]]
 - [[opencivil.stabwerk.system]]

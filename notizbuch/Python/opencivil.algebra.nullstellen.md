@@ -1,5 +1,5 @@
 ---
-erzeugt: a0eccf75cfa8
+erzeugt: ffcd81c5d18f
 art: modul
 tags: [modul]
 ---
@@ -169,3 +169,4 @@ Ein Bruch, der mindestens so gross ist wie `|x|` – mit √m hoechstens isqrt(m
 ## Gebraucht von
 
 - [[opencivil.algebra]]
+- [[opencivil.analytisch.extremwerte]]

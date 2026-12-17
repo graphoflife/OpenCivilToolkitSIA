@@ -1,5 +1,5 @@
 ---
-erzeugt: 956751e24804
+erzeugt: 09c9c5e4e3c3
 art: modul
 tags: [modul]
 ---
@@ -75,6 +75,22 @@ def linienlager_text(*richtungen: Tuple[str, Halt]) -> str
 
 Wie ein Stab aufliegt, je Richtung – `("quer", halt), ("längs", halt)`.
 
+### vorgegeben_ansatz
+
+```python
+def vorgegeben_ansatz(p: Protokoll) -> None
+```
+
+Wie ein Lager, das sich verschiebt oder dreht, in die Rechnung eingeht.
+
+### gelenke_und_gestrichene
+
+```python
+def gelenke_und_gestrichene(p: Protokoll, s: Saetze, e) -> None
+```
+
+Was ein Gelenk bewirkt – und welche Drehungen gestrichen sind, weil nichts sie haelt.
+
 ### teilname
 
 ```python
@@ -88,6 +104,14 @@ Der Name eines Teilstabs: der seines Stabs – mit Nummer, wenn dieser geteilt i
 ```python
 def unbekannte(p: Protokoll, e: Ergebnis) -> None
 ```
+
+### unbekannte_nennen
+
+```python
+def unbekannte_nennen(p: Protokoll, namen: Sequence[str], mit_matrix: int) -> bool
+```
+
+Die Unbekannten in Worten – ob es hoechstens `mit_matrix` sind, die Matrix also dasteht.
 
 ### kopf_eines_falls
 
@@ -180,6 +204,7 @@ def matrix_latex(zeilen: Sequence[Sequence[float]], faktor: float) -> str
 
 ## Gebraucht von
 
+- [[opencivil.analytisch.herleitung]]
 - [[opencivil.stabwerk.rechnung]]
 
 ## Formeln aus diesem Modul
@@ -187,4 +212,4 @@ def matrix_latex(zeilen: Sequence[Sequence[float]], faktor: float) -> str
 - [[Arbeitsgleiche Knotenkräfte]] · `_ansaetze`
 - [[Bettung eines Stabs]] · `_ansaetze`
 - [[Gleichungssystem der Steifigkeitsmethode]] · `_ansaetze`
-- [[Vorgegebene Verschiebungen der Lager]] · `_ansaetze`
+- [[Vorgegebene Verschiebungen der Lager]] · `vorgegeben_ansatz`

@@ -26,4 +26,47 @@ SAETZE: Dict[str, str] = {
             "sont possibles."),
     "ein Linienmoment gibt es im Balkensystem analytisch nicht.":
         "il n’y a pas de [Moment:sg] linéique dans le [Balkensystem:sg] analytique.",
+    (
+        "Ein unendlich steifer Stab hat die Steifigkeit Ω, und jedes Ergebnis ist der Grenzwert "
+        "für Ω → ∞ – dasselbe Ω für jeden solchen Stab. Sind starre Stäbe unter sich statisch "
+        "unbestimmt, teilen sie die Kraft darum, als wären sie gleich steif."):
+        (
+            "[Stab:Un] infiniment rigide a pour [Steifigkeit:sg] Ω, et chaque [Ergebnis:sg] est la"
+            " limite pour Ω → ∞ – le même Ω pour chacune de ces [Stab:pl]. Si des [Stab:pl] "
+            "rigides sont hyperstatiques entre elles, elles se partagent donc la force comme si "
+            "elles étaient également rigides."),
+    "Extremwert": "valeur extrême",
+    "Gesamtsteifigkeitsmatrix ohne Einheiten":
+        "Matrice de [Steifigkeit:sg] globale sans [Einheit:pl]",
+    "Ohne Einheiten": "Sans [Einheit:pl]",
+    "Steifigkeitsmatrix eines Stabs der Länge ℓ, in seinen Achsen":
+        "Matrice de [Steifigkeit:sg] d’[Stab:un] de longueur ℓ, dans ses [Achse:pl]",
+    "Vereinfacht": "Simplifié",
+    (
+        "Wo «⋯» steht, ist die Formel zu lang, um sie zu lesen. Unter «Vereinfachen» eine "
+        "Bezugsgrösse wählen."):
+        (
+            "Là où figure « ⋯ », la formule est trop longue pour être lue. Choisir une grandeur de"
+            " référence sous « Simplifier »."),
+    "{stab}: {von} ≤ x ≤ {bis}": "{stab} : {von} ≤ x ≤ {bis}",
+    "überall": "partout",
+    (
+        "Gerechnet wird ohne Einheiten, mit L = 1 und EI = 1. Allgemein bleiben nur Verhältnisse "
+        "wie EA·L²/EI; danach bekommt jedes Ergebnis seine Einheiten zurück."):
+        (
+            "On travaille sans [Einheit:pl], avec L = 1 et EI = 1. Seuls des quotients comme "
+            "EA·L²/EI restent généraux ; ensuite, chaque [Ergebnis:sg] retrouve ses [Einheit:pl]."),
+    (
+        "Gleichgewicht am unverformten System (Theorie 1. Ordnung), ohne Schubverformung. "
+        "Gerechnet wird genau, mit Brüchen und Wurzeln statt Kommazahlen."):
+        (
+            "[Gleichgewicht:Sg] sur le système non déformé (théorie du 1er ordre), sans "
+            "[Verformung:sg] [Schub:de]. Les valeurs sont exactes, avec des fractions et des "
+            "racines au lieu de nombres décimaux."),
+    (
+        "Wo «–» steht, hängt die Stelle davon ab, wie die Zeichen zueinander stehen, etwa F zu qL "
+        "oder EA zu EI. Unter «Vereinfachen» lassen sie sich festlegen."):
+        (
+            "Là où figure « – », la position dépend de la relation entre les symboles, par exemple"
+            " entre F et qL ou entre EA et EI. On peut les fixer sous « Simplifier »."),
 }

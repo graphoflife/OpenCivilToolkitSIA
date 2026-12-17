@@ -85,6 +85,9 @@ class Stab:
     gelenk_a: bool = False
     gelenk_b: bool = False
 
+    #: Jeder Stab traegt -- Linienlager wie im Balkensystem gibt es hier nicht.
+    traegt = True
+
     @property
     def biegestarr(self) -> bool:
         return self.EI is None

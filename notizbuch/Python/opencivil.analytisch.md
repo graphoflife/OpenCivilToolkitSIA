@@ -1,5 +1,5 @@
 ---
-erzeugt: d5c3179e4e2a
+erzeugt: f7a44bb92d71
 art: modul
 tags: [modul]
 ---
@@ -20,6 +20,9 @@ kommen aus [[opencivil.analytisch.verlauf|verlauf]].
 
 ## Module
 
+- [[opencivil.analytisch.darstellung]] – die Ergebnisse als Formeln: LaTeX und Klartext.
+- [[opencivil.analytisch.extremwerte]] – wo ein Verlauf am groessten und am kleinsten ist, wenn das feststeht.
+- [[opencivil.analytisch.herleitung]] – wie das Balkensystem analytisch seine Rechnung aufschreibt.
 - [[opencivil.analytisch.modell]] – das ebene Stabwerk in Zeichen: Vielfache von L, EI, EA, k, q, F und M.
 - [[opencivil.analytisch.rechnung]] – das analytische Balkensystem gerechnet: genau und in Zeichen.
 - [[opencivil.analytisch.verlauf]] – Polynome mit Formeln als Koeffizienten: Lasten und Verlaeufe eines Stabs.

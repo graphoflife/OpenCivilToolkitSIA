@@ -1,5 +1,5 @@
 ---
-erzeugt: 987f624dc5c4
+erzeugt: da647ff2ab1f
 art: modul
 tags: [modul]
 ---
@@ -403,3 +403,8 @@ nach Gauss-Jordan: die erste Spalte ohne Pivot ist frei.
 - [[opencivil.stabwerk.stab]]
 - [[opencivil.stabwerk.system]]
 - [[opencivil.stabwerk.verlauf]]
+
+## Gebraucht von
+
+- [[opencivil.analytisch.darstellung]]
+- [[opencivil.analytisch.herleitung]]

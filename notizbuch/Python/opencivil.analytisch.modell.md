@@ -1,5 +1,5 @@
 ---
-erzeugt: a6147ba63a6f
+erzeugt: 08c40272a8aa
 art: modul
 tags: [modul]
 ---
@@ -84,6 +84,7 @@ das Moment am Ende.
 - `EA: Faktor = Fraction(1)`
 - `gelenk_a: bool = False`
 - `gelenk_b: bool = False`
+- `traegt = True` – Jeder Stab traegt – Linienlager wie im Balkensystem gibt es hier nicht.
 
 #### Stab.biegestarr
 
@@ -301,4 +302,6 @@ def knoten_nach_name(self) -> Dict[str, Knoten]
 
 ## Gebraucht von
 
+- [[opencivil.analytisch.darstellung]]
+- [[opencivil.analytisch.herleitung]]
 - [[opencivil.analytisch.rechnung]]
