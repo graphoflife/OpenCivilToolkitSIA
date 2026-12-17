@@ -1,5 +1,5 @@
 ---
-erzeugt: 9e89212a352e
+erzeugt: ec62911f72b0
 art: modul
 tags: [modul]
 ---
@@ -383,6 +383,7 @@ Die Schichten, wie man sie im Schnitt sieht: Tiefe, M_E-Werte und ihr Beitrag zu
 - [[opencivil.core.protokoll]]
 - [[opencivil.core.rechenobjekt]]
 - [[opencivil.core.sprache]]
+- [[opencivil.core.sprache.normstelle]]
 - [[opencivil.core.vorgaben]]
 - [[opencivil.core.wahl]]
 - [[opencivil.core.wert]]

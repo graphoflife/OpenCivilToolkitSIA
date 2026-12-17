@@ -1,5 +1,5 @@
 ---
-erzeugt: 6d976c3d15ba
+erzeugt: 6bab941fa7cb
 art: modul
 tags: [modul]
 ---
@@ -489,9 +489,9 @@ Die Momente eines Falls je Achse in N mm – aus `Biegung.wirkt` in Nm.
 
 ## Konstanten
 
-- `REFERENZ_ART = 'SIA 264:2014, 5.3.1.1; 5.3.2.1; Tabelle 7'`
+- `REFERENZ_ART = normstelle('SIA 264:2014, 5.3.1.1; 5.3.2.1; Tabelle 7')`
 - `REFERENZ_HB = 'SIA 264:2014, 5.3.2.3'`
-- `REFERENZ_BEULEN = 'SIA 264:2014, 5.3.1.7, Tabelle 6'`
+- `REFERENZ_BEULEN = normstelle('SIA 264:2014, 5.3.1.7, Tabelle 6')`
 - `REFERENZ_BEWEHRUNG = 'SIA 264:2014, 5.3.2.2'`
 - `REFERENZ_N_PL_ROHR = 'SIA 264:2014, 5.3.2.4, (14); 5.3.2.5'` – (14) im gefuellten Rohr – ohne Rohr gilt `qa_verbund_kennzahlen.REFERENZ_14`.
 - `REFERENZ_N_PL_K = 'SIA 264:2014, 5.3.2.7, (16)'`
@@ -523,6 +523,7 @@ Die Momente eines Falls je Achse in N mm – aus `Biegung.wirkt` in Nm.
 ## Braucht
 
 - [[opencivil.core.sprache]]
+- [[opencivil.core.sprache.normstelle]]
 - [[opencivil.material.basis]]
 - [[opencivil.querschnitt.geometrie]]
 - [[opencivil.querschnitt.plastisch]]

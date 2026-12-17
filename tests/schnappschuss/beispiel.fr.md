@@ -2019,7 +2019,7 @@ $$
 \gamma = 21\,\mathrm{kN}/\mathrm{m}^{3}
 $$
 
-**Raumlast des Grundwassers, «Wasser»**
+**Charge volumique de l’eau souterraine, « Eau »**
 
 $$
 \gamma_w = \gamma_{fl} = 10\,\mathrm{kN}/\mathrm{m}^{3}
@@ -2081,7 +2081,7 @@ $$
 
 ### Rupture du sol de fondation
 
-**Erweiterte Tragfähigkeitsformel** *(chap. 9.2.10)*
+**Formule de capacité portante étendue** *(chap. 9.2.10)*
 
 $$
 \sigma_f = c \, N_c s_c d_c i_c g_c b_c + \sigma_{v,0} \, N_q s_q d_q i_q g_q b_q + \tfrac{1}{2} \gamma_G \, b \, N_{\gamma} s_{\gamma} d_{\gamma} i_{\gamma} g_{\gamma} b_{\gamma} \qquad N_{Rd} = \frac{\sigma_f \cdot b \cdot L}{\gamma_R}
@@ -2089,27 +2089,27 @@ $$
 
 #### Facteurs de capacité portante
 
-**Tragfähigkeitsfaktor der seitlichen Auflast** *(chap. 9.2.6)*
+**Facteur de capacité portante de la surcharge latérale** *(chap. 9.2.6)*
 
 $$
 N_q = e^{\pi \tan \varphi_{eff}} \cdot \tan^{2}\left(45^\circ + \frac{\varphi_{eff}}{2}\right) = e^{\pi \tan 27.51{}^{\circ}} \cdot \tan^{2}\left(45^\circ + \frac{27.51{}^{\circ}}{2}\right) = 13.95
 $$
 
-**Tragfähigkeitsfaktor der Kohäsion** *(chap. 9.2.6)*
+**Facteur de capacité portante de la cohésion** *(chap. 9.2.6)*
 
 $$
 N_c = \frac{N_q - 1}{\tan \varphi_{eff}} = \frac{13.95 - 1}{\tan 27.51{}^{\circ}} = 24.86
 $$
 
-**Tragfähigkeitsfaktor des Gleitkörpergewichts** *(chap. 9.2.6)*
+**Facteur de capacité portante du poids de la masse glissante** *(chap. 9.2.6)*
 
 $$
 N_{\gamma} = 1.8 \cdot \left(N_q - 1\right) \cdot \tan \varphi_{eff} = 1.8 \cdot \left(13.95 - 1\right) \cdot \tan 27.51{}^{\circ} = 12.14
 $$
 
-#### Gleitkörper und Grundwasser
+#### Masse glissante et eau souterraine
 
-**Reichweite des Gleitkörpers** *(chap. 9.2.10)*
+**Étendue de la masse glissante** *(chap. 9.2.10)*
 
 $$
 \begin{aligned}
@@ -2119,7 +2119,7 @@ $$
 \end{aligned}
 $$
 
-**Tiefe des Gleitkörpers** *(chap. 9.2.10)*
+**Profondeur de la masse glissante** *(chap. 9.2.10)*
 
 $$
 \begin{aligned}
@@ -2131,13 +2131,13 @@ $$
 
 > **Hypothèse:** Le sol est homogène jusqu’à H\_Gl sous la base de la fondation, comme le suppose le livre (Kap. 9.2.10). En présence de couches, SIA 267:2013, 8.4.4.1, admet des valeurs moyennées avec prudence sur les couches que touche la rupture.
 
-**Überlagerung auf Höhe der Sohle, Grundwasser tiefer** *(chap. 9.2.8)*
+**Poids des terres sus-jacentes au niveau de la base de la fondation, eau souterraine plus profonde** *(chap. 9.2.8)*
 
 $$
 \sigma_{v,0} = \gamma \cdot t + q_{Ed} = 21\,\mathrm{kN}/\mathrm{m}^{3} \cdot 1.2\,\mathrm{m} + 0\,\mathrm{kPa} = 25.2\,\mathrm{kPa}
 $$
 
-**Abstand des Grundwassers unter der Sohle** *(chap. 9.2.8)*
+**Distance de l’eau souterraine sous la base de la fondation** *(chap. 9.2.8)*
 
 $$
 T = t_1 - t = 5\,\mathrm{m} - 1.2\,\mathrm{m} = 3.8\,\mathrm{m}
@@ -2149,45 +2149,45 @@ $$
 T = 3.8\,\mathrm{m} \quad \ge \quad H_{Gl} = 2.92\,\mathrm{m}
 $$
 
-**Raumlast im Gleitkörper, über dem Wasser** *(chap. 9.2.8)*
+**Charge volumique dans la masse glissante, au-dessus de l’eau** *(chap. 9.2.8)*
 
 $$
 \gamma_G = \gamma = 21\,\mathrm{kN}/\mathrm{m}^{3}
 $$
 
-#### Form, Tiefe, Gelände und Sohle
+#### Forme, profondeur, terrain et base
 
-**Formfaktor der Kohäsion** *(chap. 9.2.12)*
+**Facteur de forme de la cohésion** *(chap. 9.2.12)*
 
 $$
 s_c = 1 + \frac{b}{L} \cdot \frac{N_q}{N_c} = 1 + \frac{2\,\mathrm{m}}{2.5\,\mathrm{m}} \cdot \frac{13.95}{24.86} = 1.45
 $$
 
-**Formfaktor der seitlichen Auflast** *(chap. 9.2.12)*
+**Facteur de forme de la surcharge latérale** *(chap. 9.2.12)*
 
 $$
 s_q = 1 + \frac{b}{L} \cdot \tan \varphi_{eff} = 1 + \frac{2\,\mathrm{m}}{2.5\,\mathrm{m}} \cdot \tan 27.51{}^{\circ} = 1.42
 $$
 
-**Formfaktor des Gleitkörpergewichts** *(chap. 9.2.12)*
+**Facteur de forme du poids de la masse glissante** *(chap. 9.2.12)*
 
 $$
 s_{\gamma} = 1 - 0.4 \cdot \frac{b}{L} = 1 - 0.4 \cdot \frac{2\,\mathrm{m}}{2.5\,\mathrm{m}} = 0.68
 $$
 
-**Winkel der Einbindetiefe, in Grad** *(chap. 9.2.13)*
+**Mesure angulaire de la profondeur d’encastrement, en degrés** *(chap. 9.2.13)*
 
 $$
 \vartheta_t = \arctan\frac{t}{b} = \arctan\frac{1.2\,\mathrm{m}}{2\,\mathrm{m}} = 31{}^{\circ}
 $$
 
-**Tiefenfaktor der Kohäsion** *(chap. 9.2.13)*
+**Facteur de profondeur de la cohésion** *(chap. 9.2.13)*
 
 $$
 d_c = 1 + 0.007 \cdot \vartheta_t = 1 + 0.007 \cdot 31 = 1.22 \quad \left(\vartheta_t\ \text{en}\ {}^{\circ}\right)
 $$
 
-**Tiefenfaktor der seitlichen Auflast** *(chap. 9.2.13)*
+**Facteur de profondeur de la surcharge latérale** *(chap. 9.2.13)*
 
 $$
 \begin{aligned}
@@ -2197,39 +2197,39 @@ $$
 \end{aligned}
 $$
 
-**Tiefenfaktor des Gleitkörpergewichts** *(chap. 9.2.13)*
+**Facteur de profondeur du poids de la masse glissante** *(chap. 9.2.13)*
 
 $$
 d_{\gamma} = 1
 $$
 
-**Geländeneigungsfaktor der Kohäsion** *(chap. 9.2.15)*
+**Facteur d’inclinaison du terrain de la cohésion** *(chap. 9.2.15)*
 
 $$
 g_c = 1 - \frac{\beta}{147^\circ} = 1 - \frac{0{}^{\circ}}{147^\circ} = 1
 $$
 
-**Geländeneigungsfaktor der Auflast und des Gleitkörpers** *(chap. 9.2.15)*
+**Facteur d’inclinaison du terrain de la surcharge et de la masse glissante** *(chap. 9.2.15)*
 
 $$
 g_q = \left(1 - 0.5 \cdot \tan \beta\right)^{5} = \left(1 - 0.5 \cdot \tan 0{}^{\circ}\right)^{5} = 1
 $$
 
-Für das Gleitkörpergewicht gilt derselbe Faktor: g\_γ = g\_q.
+Le même facteur s’applique au poids de la masse glissante : g\_γ = g\_q.
 
-**Sohlneigungsfaktor der Kohäsion** *(chap. 9.2.16)*
+**Facteur d’inclinaison de la base de la cohésion** *(chap. 9.2.16)*
 
 $$
 b_c = 1 - \frac{\alpha}{147^\circ} = 1 - \frac{0{}^{\circ}}{147^\circ} = 1
 $$
 
-**Sohlneigungsfaktor der seitlichen Auflast** *(chap. 9.2.16)*
+**Facteur d’inclinaison de la base de la surcharge latérale** *(chap. 9.2.16)*
 
 $$
 b_q = e^{-0.035 \cdot \alpha \cdot \tan \varphi_{eff}} = e^{-0.035 \cdot 0 \cdot \tan 27.51{}^{\circ}} = 1 \quad \left(\alpha\ \text{en}\ {}^{\circ}\right)
 $$
 
-**Sohlneigungsfaktor des Gleitkörpergewichts** *(chap. 9.2.16)*
+**Facteur d’inclinaison de la base du poids de la masse glissante** *(chap. 9.2.16)*
 
 $$
 b_{\gamma} = e^{-0.047 \cdot \alpha \cdot \tan \varphi_{eff}} = e^{-0.047 \cdot 0 \cdot \tan 27.51{}^{\circ}} = 1 \quad \left(\alpha\ \text{en}\ {}^{\circ}\right)
@@ -2239,13 +2239,13 @@ $$
 
 #### Rupture du sol de fondation – Tragsicherheit
 
-**Neigung der Last** *(chap. 9.2.14)*
+**Inclinaison de la charge** *(chap. 9.2.14)*
 
 $$
 \delta_R = \arctan\frac{T_{Ed}}{N_{Ed}} = \arctan\frac{150\,\mathrm{kN}}{1500\,\mathrm{kN}} = 5.7{}^{\circ}
 $$
 
-**Lastneigungsfaktor der seitlichen Auflast** *(chap. 9.2.14)*
+**Facteur d’inclinaison de charge de la surcharge latérale** *(chap. 9.2.14)*
 
 $$
 \begin{aligned}
@@ -2255,13 +2255,13 @@ $$
 \end{aligned}
 $$
 
-**Lastneigungsfaktor der Kohäsion** *(chap. 9.2.14)*
+**Facteur d’inclinaison de charge de la cohésion** *(chap. 9.2.14)*
 
 $$
 i_c = i_q - \frac{1 - i_q}{N_q - 1} = 0.77 - \frac{1 - 0.77}{13.95 - 1} = 0.76
 $$
 
-**Lastneigungsfaktor des Gleitkörpergewichts** *(chap. 9.2.14)*
+**Facteur d’inclinaison de charge du poids de la masse glissante** *(chap. 9.2.14)*
 
 $$
 \begin{aligned}
@@ -2271,7 +2271,7 @@ $$
 \end{aligned}
 $$
 
-**Bruchspannung in der Sohle** *(chap. 9.2.10)*
+**Contrainte de rupture sur la base de la fondation** *(chap. 9.2.10)*
 
 $$
 \begin{aligned}
@@ -2281,13 +2281,13 @@ $$
 \end{aligned}
 $$
 
-**Grundbruchwiderstand** *(chap. 9.2.11; SIA 267:2013, 8.5.2.1, (29); 8.5.3.5)*
+**Résistance à la rupture du sol de fondation** *(chap. 9.2.11; SIA 267:2013, 8.5.2.1, (29); 8.5.3.5)*
 
 $$
 N_{Rd} = \frac{\max\left[0;\ \sigma_f\right] \cdot b \cdot L}{\gamma_R} = \frac{\max\left[0;\ 568.8\,\mathrm{kPa}\right] \cdot 2\,\mathrm{m} \cdot 2.5\,\mathrm{m}}{1.2} = 2369.8\,\mathrm{kN}
 $$
 
-**Einwirkung gegen Widerstand**
+**Action face à la résistance**
 
 $$
 N_{Ed} = 1500\,\mathrm{kN} \quad \le \quad N_{Rd} = 2369.8\,\mathrm{kN}
@@ -2307,13 +2307,13 @@ $$
 
 ### Glissement
 
-**Sohlreibungswinkel, charakteristisch** *(SIA 267:2013, 8.4.1.1, (27), (28))*
+**Frottement à la base, valeur caractéristique** *(SIA 267:2013, 8.4.1.1, (27), (28))*
 
 $$
 \delta_k = \min\left[k_{\delta} \cdot \varphi'_k;\ 35^\circ\right] = \min\left[1 \cdot 32{}^{\circ};\ 35^\circ\right] = 32{}^{\circ}
 $$
 
-**Sohlreibungswinkel, Bemessungswert** *(SIA 267:2013, 8.5.2.2)*
+**Frottement à la base, valeur de dimensionnement** *(SIA 267:2013, 8.5.2.2)*
 
 $$
 \delta_d = \arctan\left(\frac{\tan \delta_k}{\gamma_{\varphi}}\right) = \arctan\left(\frac{\tan 32{}^{\circ}}{1.2}\right) = 27.51{}^{\circ}
@@ -2327,7 +2327,7 @@ $$
 T_{Rd} = \frac{N_{Ed} \cdot \tan \delta_d}{\gamma_R} = \frac{1500\,\mathrm{kN} \cdot \tan 27.51{}^{\circ}}{1.2} = 650.9\,\mathrm{kN}
 $$
 
-**Einwirkung gegen Widerstand**
+**Action face à la résistance**
 
 $$
 T_{Ed} = 150\,\mathrm{kN} \quad \le \quad T_{Rd} = 650.9\,\mathrm{kN}
@@ -2433,29 +2433,29 @@ $$
 
 ### Tassement
 
-**Setzung einer Teilschicht** *(chap. 8.5)*
+**Tassement d’une sous-couche** *(chap. 8.5)*
 
 $$
 \Delta s = \frac{\bar{J} \, q_W \, \Delta z}{M'_E} + \frac{\bar{J} \, q_E \, \Delta z}{M_E} \qquad \bar{J} = \frac{J_o + J_u}{2} \qquad s = \sum \Delta s
 $$
 
-#### Einflussfaktor unter dem Punkt K
+#### Facteur d’influence sous le point K
 
-Starres Fundament: gerechnet wird im kennzeichnenden Punkt K – dort setzt sich die schlaffe Last so stark, wie sich das starre Fundament im Mittel setzt.
+Fondation rigide : on calcule au point caractéristique K – là, la charge souple tasse autant que la fondation rigide tasse en moyenne.
 
-**Distance des Punktes K à l’angle, le long de L** *(chap. 8.10, figure 8.15)*
+**Distance du point K à l’angle, le long de L** *(chap. 8.10, figure 8.15)*
 
 $$
 x_K = 0.13 \cdot L = 0.13 \cdot 2.5\,\mathrm{m} = 0.33\,\mathrm{m}
 $$
 
-**Distance des Punktes K à l’angle, le long de B** *(chap. 8.10, figure 8.15)*
+**Distance du point K à l’angle, le long de B** *(chap. 8.10, figure 8.15)*
 
 $$
 y_K = 0.13 \cdot B = 0.13 \cdot 2\,\mathrm{m} = 0.26\,\mathrm{m}
 $$
 
-**Einflussfaktor nach Boussinesq in der Tiefe z: die vier Rechtecke, die sich im Punkt treffen** *(chap. 3.7, figure 3.15; annexe, tableau A1)*
+**Facteur d’influence selon Boussinesq à la profondeur z : les quatre rectangles qui se rejoignent au point** *(chap. 3.7, figure 3.15; annexe, tableau A1)*
 
 $$
 \begin{aligned} J &= J_E(x, y) + J_E(L - x, y) + J_E(x, B - y) + J_E(L - x, B - y) \\ J_E(a, b) &= \frac{1}{2\pi} \left[\arctan\frac{a \, b}{z \, R} + \frac{a \, b \, z}{R} \left(\frac{1}{a^2 + z^2} + \frac{1}{b^2 + z^2}\right)\right] \qquad R = \sqrt{a^2 + b^2 + z^2} \end{aligned}
@@ -2463,9 +2463,9 @@ $$
 
 #### Sous-couches
 
-Jede Schicht in gleich dicke Teilschichten von höchstens Δz\_max = 0.5 m; J an Ober- und Unterkante, gemittelt (Kap. 8.3, Tabelle 8.4). z ab der Sohle.
+Chaque couche en sous-couches d’égale épaisseur d’au plus Δz\_max = 0.5 m ; J aux limites supérieure et inférieure, moyenné (chap. 8.3, tableau 8.4). z à partir de la base de la fondation.
 
-**Setzung je Teilschicht**
+**Tassement par sous-couche**
 
 | Couche | $z_o\ [\mathrm{m}]$ | $z_u\ [\mathrm{m}]$ | $J_o$ | $J_u$ | $\bar{J}$ | $\Delta s_W\ [\mathrm{mm}]$ | $\Delta s_E\ [\mathrm{mm}]$ |
 | :--- | ---: | ---: | ---: | ---: | ---: | ---: | ---: |
@@ -2488,7 +2488,7 @@ Jede Schicht in gleich dicke Teilschichten von höchstens Δz\_max = 0.5 m; J an
 | Moräne | $8.00$ | $8.50$ | $0.034$ | $0.031$ | $0.032$ | $0.00$ | $0.03$ |
 | Moräne | $8.50$ | $9.00$ | $0.031$ | $0.028$ | $0.029$ | $0.00$ | $0.03$ |
 
-**Setzung je Schicht**
+**Tassement par couche**
 
 | Couche | $z_o\ [\mathrm{m}]$ | $z_u\ [\mathrm{m}]$ | $M'_E\ [\mathrm{MN}/\mathrm{m}^{2}]$ | $M_E\ [\mathrm{MN}/\mathrm{m}^{2}]$ | $s_W\ [\mathrm{mm}]$ | $s_E\ [\mathrm{mm}]$ | $s\ [\mathrm{mm}]$ |
 | :--- | ---: | ---: | ---: | ---: | ---: | ---: | ---: |
@@ -2496,17 +2496,17 @@ Jede Schicht in gleich dicke Teilschichten von höchstens Δz\_max = 0.5 m; J an
 | Silt, tonig | $2.00$ | $5.00$ | $45.0$ | $15.0$ | $0.23$ | $5.75$ | $5.98$ |
 | Moräne | $5.00$ | $9.00$ | $250.0$ | $100.0$ | $0.02$ | $0.37$ | $0.38$ |
 
-Am Fuss der untersten Schicht, z = 9.00 m unter der Sohle, kommt noch J = 0.028 der Pressung an; darunter gilt der Baugrund als unzusammendrückbar (Kap. 8.4).
+Au pied de la couche la plus basse, z = 9.00 m sous la base de la fondation, il parvient encore J = 0.028 de la pression ; en dessous, le terrain de fondation est considéré comme incompressible (chap. 8.4).
 
-#### Setzung gegen zulässige Setzung
+#### Tassement face au tassement admissible
 
-**Setzung aus Wiederbelastung** *(chap. 8.5)*
+**Tassement dû au rechargement** *(chap. 8.5)*
 
 $$
 s_W = \sum \Delta s_W = 0.4\,\mathrm{mm}
 $$
 
-**Setzung aus Erstbelastung** *(chap. 8.5)*
+**Tassement dû au premier chargement** *(chap. 8.5)*
 
 $$
 s_E = \sum \Delta s_E = 9.5\,\mathrm{mm}
@@ -2518,7 +2518,7 @@ $$
 s = s_W + s_E = 0.4\,\mathrm{mm} + 9.5\,\mathrm{mm} = 9.9\,\mathrm{mm}
 $$
 
-**Setzung gegen zulässige Setzung**
+**Tassement face au tassement admissible**
 
 $$
 s = 9.9\,\mathrm{mm} \quad \le \quad s_{zul} = 25\,\mathrm{mm}
@@ -2682,7 +2682,7 @@ $$
 E_{s,k,3} = 120\,\mathrm{MN}/\mathrm{m}^{2}
 $$
 
-**Raumlast des Grundwassers, «Wasser»**
+**Charge volumique de l’eau souterraine, « Eau »**
 
 $$
 \gamma_w = \gamma_{fl} = 10\,\mathrm{kN}/\mathrm{m}^{3}
@@ -2692,19 +2692,19 @@ $$
 
 #### Fût
 
-**Umfang des Pfahls**
+**Périmètre du pieu**
 
 $$
 U = \pi \cdot D = \pi \cdot 900\,\mathrm{mm} = 2.827\,\mathrm{m}
 $$
 
-**Wirksame Spannung aus dem Gewicht des Bodens darüber** *(chap. 12.5)*
+**Contrainte effective due au poids du sol au-dessus** *(chap. 12.5)*
 
 $$
 \sigma'_v(z) = \sum \gamma_i \, t_i - u(z) \qquad u(z) = \gamma_w \cdot \max\left(0;\ z - t_w\right)
 $$
 
-**Mantelreibung drainiert, σ'\_v in der Mitte des Stücks** *(chap. 12.5)*
+**Frottement latéral drainé, σ'\_v au milieu du tronçon** *(chap. 12.5)*
 
 $$
 q_{s,k} = K \cdot \sigma'_v \cdot \tan\delta \qquad \delta = k_{\delta} \cdot \varphi'_k
@@ -2712,7 +2712,7 @@ $$
 
 Le fût s’étend de la tête à 1.50 m jusqu’au pied à 13.50 m sous le terrain ; un tronçon par couche, divisé au niveau de la nappe phréatique. Au-dessus de la tête, le sol n’agit que comme surcharge.
 
-**Mantelreibung je Stück**
+**Frottement latéral par tronçon**
 
 | Couche | $z_o\ [\mathrm{m}]$ | $z_u\ [\mathrm{m}]$ | $h\ [\mathrm{m}]$ | $\sigma'_v\ [\mathrm{kPa}]$ | $q_{s,k}\ [\mathrm{kPa}]$ | $h \cdot q_{s,k}\ [\mathrm{kN/m}]$ |
 | :--- | ---: | ---: | ---: | ---: | ---: | ---: |
@@ -2721,7 +2721,7 @@ Le fût s’étend de la tête à 1.50 m jusqu’au pied à 13.50 m sous le terr
 | 2: Kies, sandig | $3.00$ | $8.00$ | $5.00$ | $86.5$ | $25.7$ | $128.4$ |
 | 3: Moräne | $8.00$ | $13.50$ | $5.50$ | $147.0$ | $43.8$ | $240.8$ |
 
-**Mantelwiderstand** *(chap. 12.5; SIA 267:2013, 9.4.4.1.1)*
+**Résistance du fût** *(chap. 12.5; SIA 267:2013, 9.4.4.1.1)*
 
 $$
 R_{s,k} = U \cdot \sum h \, q_{s,k} = 2.827\,\mathrm{m} \cdot 383.6\,\mathrm{kN}/\mathrm{m} = 1085\,\mathrm{kN}
@@ -2729,63 +2729,63 @@ $$
 
 #### Pied
 
-**Fläche des Fusses**
+**Aire du pied**
 
 $$
 A_b = \frac{\pi \cdot D^{2}}{4} = \frac{\pi \cdot \left(900\,\mathrm{mm}\right)^{2}}{4} = 0.636\,\mathrm{m}^{2}
 $$
 
-Der Fuss steht in 13.50 m unter Terrain in Schicht 3, Moräne; sie reicht noch 9.50 m tiefer.
+Le pied se trouve à 13.50 m sous le terrain dans la couche 3, Moräne ; elle s’étend encore 9.50 m plus bas.
 
-> **Hypothèse:** La couche sous le pied est assez épaisse pour que le pied ne la poinçonne pas – la condition préalable de la résistance de pointe (Kap. 12.5).
+> **Hypothèse:** La couche sous le pied est assez épaisse pour que le pied ne la poinçonne pas – la condition préalable de la résistance de pointe (chap. 12.5).
 
-Örtliches Abscheren: bis der Boden am Fuss ganz bricht, müsste sich der Pfahl stark setzen. Darum zählen nur 2/3 von φ'\_k und c'\_k (Kap. 9.2.7, 12.5).
+Cisaillement local : avant que le sol au pied ne rompe entièrement, le pieu devrait tasser fortement. C’est pourquoi seuls 2/3 de φ'\_k et c'\_k comptent (chap. 9.2.7, 12.5).
 
 > **Hypothèse:** Le livre ne prévoit ensuite aucune sécurité supplémentaire sur la résistance de pointe ; ici, η\_a et γ\_M,a de la norme s’appliquent malgré tout. X est lu avec φ'\_k, et non avec 2/3 de celui-ci – les deux par défaut, non vérifiés dans la norme.
 
-**Reibungswinkel für örtliches Abscheren** *(chap. 9.2.7, 12.5)*
+**Angle de frottement interne pour le cisaillement local** *(chap. 9.2.7, 12.5)*
 
 $$
 \varphi^{*} = \tfrac{2}{3} \cdot \varphi'_{k,3} = \tfrac{2}{3} \cdot 36{}^{\circ} = 24{}^{\circ}
 $$
 
-**Kohäsion für örtliches Abscheren** *(chap. 9.2.7, 12.5)*
+**Cohésion pour le cisaillement local** *(chap. 9.2.7, 12.5)*
 
 $$
 c^{*} = \tfrac{2}{3} \cdot c'_{k,3} = \tfrac{2}{3} \cdot 5\,\mathrm{kPa} = 3.3\,\mathrm{kPa}
 $$
 
-**Tragfähigkeitsfaktor der seitlichen Auflast** *(chap. 9.2.6)*
+**Facteur de capacité portante de la surcharge latérale** *(chap. 9.2.6)*
 
 $$
 N_q = e^{\pi \tan \varphi^{*}} \cdot \tan^{2}\left(45^\circ + \frac{\varphi^{*}}{2}\right) = e^{\pi \tan 24{}^{\circ}} \cdot \tan^{2}\left(45^\circ + \frac{24{}^{\circ}}{2}\right) = 9.6
 $$
 
-**Tragfähigkeitsfaktor der Kohäsion** *(chap. 9.2.6)*
+**Facteur de capacité portante de la cohésion** *(chap. 9.2.6)*
 
 $$
 N_c = \frac{N_q - 1}{\tan \varphi^{*}} = \frac{9.6 - 1}{\tan 24{}^{\circ}} = 19.32
 $$
 
-**Einbindung in die Schicht am Fuss** *(chap. 12.4, figure 12.3)*
+**Pénétration dans la couche au pied** *(chap. 12.4, figure 12.3)*
 
 $$
 h = z_F - z_{o,3} = 13.5\,\mathrm{m} - 8\,\mathrm{m} = 5.5\,\mathrm{m}
 $$
 
-**Form- und Tiefenfaktor, abgelesen nach φ'\_k und h/D** *(chap. 12.5, figure 12.4)*
+**Facteur de forme et de profondeur, lu d’après φ'\_k et h/D** *(chap. 12.5, figure 12.4)*
 
 $$
 X = X\left(\varphi'_{k,3}, \tfrac{h}{D}\right) = X\left(36{}^{\circ}, \tfrac{5.5\,\mathrm{m}}{900\,\mathrm{mm}}\right) = 2.63
 $$
 
-**Wirksame Spannung am Fuss** *(chap. 12.5)*
+**Contrainte effective au pied** *(chap. 12.5)*
 
 $$
 \sigma'_{v,F} = \sum \gamma_i \, t_i - u = 180\,\mathrm{kPa}
 $$
 
-**Spitzendruck, drainiert** *(chap. 12.5, figure 12.4)*
+**Résistance de pointe, drainée** *(chap. 12.5, figure 12.4)*
 
 $$
 \begin{aligned}
@@ -2795,29 +2795,29 @@ $$
 \end{aligned}
 $$
 
-**Spitzenwiderstand** *(chap. 12.5, figure 12.4; SIA 267:2013, 9.4.4.1.1)*
+**Résistance au pied** *(chap. 12.5, figure 12.4; SIA 267:2013, 9.4.4.1.1)*
 
 $$
 R_{b,k} = A_b \cdot q_{b,k} = 0.636\,\mathrm{m}^{2} \cdot 4714\,\mathrm{kPa} = 2999\,\mathrm{kN}
 $$
 
-#### Charakteristischer äusserer Widerstand
+#### Résistance externe caractéristique
 
-**Äusserer Widerstand auf Druck, charakteristisch** *(SIA 267:2013, 9.4.4.1.1, (41); 9.4.4.1.6)*
+**Résistance externe en compression, caractéristique** *(SIA 267:2013, 9.4.4.1.1, (41); 9.4.4.1.6)*
 
 $$
 R_{a,k} = R_{b,k} + R_{s,k} = 2999\,\mathrm{kN} + 1085\,\mathrm{kN} = 4084\,\mathrm{kN}
 $$
 
-**Äusserer Widerstand auf Zug, charakteristisch: nur der Mantel** *(SIA 267:2013, 9.4.4.1.1)*
+**Résistance externe en traction, caractéristique : fût seulement** *(SIA 267:2013, 9.4.4.1.1)*
 
 $$
 R_{a,k,Z} = R_{s,k} = 1085\,\mathrm{kN}
 $$
 
-> **Hypothèse:** Auf Zug trägt nur der Mantel, mit derselben Mantelreibung wie auf Druck – nach Vorgabe, nicht nachgeschlagen. Ein Zugpfahl muss die Zugkraft über seine ganze Länge tragen (SIA 267:2013, 9.5.3.4.2).
+> **Hypothèse:** En traction, seul le fût porte, avec le frottement latéral même qu’en compression – par défaut, non vérifié dans la norme. Un pieu en traction doit reprendre la force de traction sur toute sa longueur (SIA 267:2013, 9.5.3.4.2).
 
-#### Bemessungswert auf Druck
+#### Valeur de dimensionnement en compression
 
 > **Hypothèse:** η\_a est la valeur limite pour « Calcul ». La valeur limite s’applique si R\_a,k est déterminée de façon très fiable ; sinon, η\_a est plus petit (SIA 267:2013, 9.5.2.2.6).
 
@@ -2833,7 +2833,7 @@ $$
 R_{a,d} = \frac{\eta_a \cdot R_{a,k}}{\gamma_{M,a}} = \frac{0.7 \cdot 4084\,\mathrm{kN}}{1.3} = 2199\,\mathrm{kN}
 $$
 
-#### Bemessungswert auf Zug
+#### Valeur de dimensionnement en traction
 
 **Coefficient de résistance en traction** *(SIA 267:2013, 9.5.2.2.4, (44))*
 
@@ -2849,7 +2849,7 @@ $$
 
 #### Äusserer Widerstand – Tragsicherheit
 
-**Einwirkung gegen Widerstand auf Druck**
+**Action face à la résistance en compression**
 
 $$
 N_{Ed} = 2000\,\mathrm{kN} \quad \le \quad R_{a,d} = 2199\,\mathrm{kN}
@@ -2899,29 +2899,29 @@ $$
 
 ### Résistance interne
 
-Einzugeben ist der kleinste Querschnitt längs des Pfahls (SIA 267:2013, 9.5.2.4.5).
+Il faut saisir la plus petite section le long du pieu (SIA 267:2013, 9.5.2.4.5).
 
 #### Section
 
-**Fläche des Pfahlquerschnitts** *(SIA 267:2013, 9.5.2.4.7)*
+**Aire de la section du pieu** *(SIA 267:2013, 9.5.2.4.7)*
 
 $$
 A_c = \frac{\pi \cdot D^{2}}{4} = \frac{\pi \cdot \left(900\,\mathrm{mm}\right)^{2}}{4} = 636173\,\mathrm{mm}^{2}
 $$
 
-**Fläche der Längsbewehrung**
+**Aire de l’armature longitudinale**
 
 $$
 A_s = n \cdot \frac{\pi \cdot \varnothing_l^{2}}{4} = 12 \cdot \frac{\pi \cdot \left(20\,\mathrm{mm}\right)^{2}}{4} = 3770\,\mathrm{mm}^{2}
 $$
 
-**Radius des Kreises, auf dem die Längsstäbe liegen**
+**Rayon du cercle sur lequel se trouvent les barres longitudinales**
 
 $$
 r_s = \frac{D}{2} - c - \varnothing_w - \frac{\varnothing_l}{2} = \frac{900\,\mathrm{mm}}{2} - 75\,\mathrm{mm} - 10\,\mathrm{mm} - \frac{20\,\mathrm{mm}}{2} = 355\,\mathrm{mm}
 $$
 
-Die 12 Stäbe liegen gleichmässig auf diesem Kreis; sie verdrängen den Beton, in dem sie liegen.
+Les 12 barres sont réparties uniformément sur ce cercle ; elles déplacent le béton dans lequel elles se trouvent.
 
 **Werkstoffgesetz C30/37, Bemessungswerte: Beiwert der Parabel** *(SIA 262:2025, 4.2.1.6, (27); borne inférieure 1 par défaut)*
 
@@ -2953,27 +2953,27 @@ $$
 f_{yd} = 435\,\mathrm{N}/\mathrm{mm}^{2} \quad f_{yd}^{-} = 435\,\mathrm{N}/\mathrm{mm}^{2} \quad E_s = 200000\,\mathrm{N}/\mathrm{mm}^{2} \quad \varepsilon_{ud} = 4.5\,\%
 $$
 
-#### Materialwiderstand auf Druck
+#### Résistance du matériau en compression
 
-**Dehnung im Bruchzustand auf Druck, über den Querschnitt gleich**
+**Déformation spécifique à la rupture en compression, uniforme sur la section**
 
 $$
 \varepsilon = -2\,\text{‰}
 $$
 
-**Contrainte dans l’acier en Compression, en valeur absolue**
+**Contrainte dans l’acier en compression, en valeur absolue**
 
 $$
 \sigma_s = 400\,\mathrm{N}/\mathrm{mm}^{2}
 $$
 
-**Spannung im Beton auf Druck, als Betrag**
+**Contrainte dans le béton en compression, en valeur absolue**
 
 $$
 \sigma_c = 20\,\mathrm{N}/\mathrm{mm}^{2}
 $$
 
-**Materialwiderstand auf Druck: Beton ohne die Stäbe, dazu die Stäbe** *(SIA 267:2013, 9.5.2.4.2)*
+**Résistance du matériau en compression : béton sans les barres, plus les barres** *(SIA 267:2013, 9.5.2.4.2)*
 
 $$
 \begin{aligned}
@@ -2983,23 +2983,23 @@ $$
 \end{aligned}
 $$
 
-#### Materialwiderstand auf Zug
+#### Résistance du matériau en traction
 
-**Dehnung im Bruchzustand auf Zug, über den Querschnitt gleich**
+**Déformation spécifique à la rupture en traction, uniforme sur la section**
 
 $$
 \varepsilon = 45\,\text{‰}
 $$
 
-**Contrainte dans l’acier en Zug, en valeur absolue**
+**Contrainte dans l’acier en traction, en valeur absolue**
 
 $$
 \sigma_s = 435\,\mathrm{N}/\mathrm{mm}^{2}
 $$
 
-Auf Zug trägt der Beton nichts.
+En traction, le béton ne porte rien.
 
-**Materialwiderstand auf Zug: nur der Stahl** *(SIA 267:2013, 9.5.2.4.2)*
+**Résistance du matériau en traction : acier seulement** *(SIA 267:2013, 9.5.2.4.2)*
 
 $$
 R_{mat,d,Z} = A_s \cdot \sigma_s = 3770\,\mathrm{mm}^{2} \cdot 435\,\mathrm{N}/\mathrm{mm}^{2} = 1639\,\mathrm{kN}
@@ -3007,13 +3007,13 @@ $$
 
 #### Valeur de dimensionnement
 
-**Résistance interne en Compression, valeur de dimensionnement** *(SIA 267:2013, 9.5.2.4.1, (50))*
+**Résistance interne en compression, valeur de dimensionnement** *(SIA 267:2013, 9.5.2.4.1, (50))*
 
 $$
 R_{i,d} = \eta_i \cdot R_{mat,d} = 0.8 \cdot 14156\,\mathrm{kN} = 11325\,\mathrm{kN}
 $$
 
-**Résistance interne en Zug, valeur de dimensionnement** *(SIA 267:2013, 9.5.2.4.1, (50))*
+**Résistance interne en traction, valeur de dimensionnement** *(SIA 267:2013, 9.5.2.4.1, (50))*
 
 $$
 R_{i,d,Z} = \eta_i \cdot R_{mat,d,Z} = 0.8 \cdot 1639\,\mathrm{kN} = 1311\,\mathrm{kN}
@@ -3023,7 +3023,7 @@ $$
 
 #### Innerer Widerstand – Tragsicherheit
 
-**Einwirkung gegen Widerstand auf Druck**
+**Action face à la résistance en compression**
 
 $$
 N_{Ed} = 2000\,\mathrm{kN} \quad \le \quad R_{i,d} = 11325\,\mathrm{kN}
@@ -3053,13 +3053,13 @@ $$
 
 > **Hypothèse:** Le béton non fissuré et sans l’armature, avec E\_cm – par défaut, non vérifié dans la norme. Fissuré, le pieu est plus souple : les déplacements augmentent, les moments diminuent un peu.
 
-**Dehnsteifigkeit des Pfahls**
+**Rigidité axiale du pieu**
 
 $$
 EA = E_{cm} \cdot \frac{\pi \cdot D^{2}}{4} = 33620\,\mathrm{N}/\mathrm{mm}^{2} \cdot \frac{\pi \cdot \left(900\,\mathrm{mm}\right)^{2}}{4} = 21388\,\mathrm{MN}
 $$
 
-**Biegesteifigkeit des Pfahls**
+**Rigidité à la flexion du pieu**
 
 $$
 EI = E_{cm} \cdot \frac{\pi \cdot D^{4}}{64} = 33620\,\mathrm{N}/\mathrm{mm}^{2} \cdot \frac{\pi \cdot \left(900\,\mathrm{mm}\right)^{4}}{64} = 1082.8\,\mathrm{MNm}^{2}
@@ -3067,27 +3067,27 @@ $$
 
 #### Appui élastique
 
-**Feder am Mantel je Meter Pfahl, für Bohrpfähle** *(chap. 12.8, figure 12.9)*
+**Ressort sur le fût par mètre de pieu, pour les pieux forés** *(chap. 12.8, figure 12.9)*
 
 $$
 k_l = B \cdot \pi \cdot D \qquad B = 0.42 \cdot E_{s,k}
 $$
 
-**Bettung quer, je Meter Pfahl** *(SIA 267:2013, 9.5.4.5, (53))*
+**Appui élastique transversal, par mètre de pieu** *(SIA 267:2013, 9.5.4.5, (53))*
 
 $$
 k_s = \frac{E_{s,k}}{D} \qquad k_s \cdot D = E_{s,k}
 $$
 
-**Bettung quer nahe dem Terrain abgemindert, z ab Terrain** *(SIA 267:2013, 9.5.4.5)*
+**Appui élastique transversal réduit près du terrain, z depuis le terrain** *(SIA 267:2013, 9.5.4.5)*
 
 $$
 k_s(z) = k_s \cdot \min\left(1;\ \frac{z}{t_{red}}\right)
 $$
 
-> **Hypothèse:** La norme ne dit pas comment l’appui élastique diminue près du terrain ; ici, linéaire de zéro au terrain jusqu’à la pleine valeur en t\_red – par défaut, non vérifié dans la norme. À la surface, le sol ne retient pas le pieu (Kap. 12.10, Bild 12.14).
+> **Hypothèse:** La norme ne dit pas comment l’appui élastique diminue près du terrain ; ici, linéaire de zéro au terrain jusqu’à la pleine valeur en t\_red – par défaut, non vérifié dans la norme. À la surface, le sol ne retient pas le pieu (chap. 12.10, figure 12.14).
 
-**Federn je Schicht, charakteristisch, ohne Abminderung**
+**Ressorts par couche, caractéristiques, sans réduction**
 
 | Couche | $z_o\ [\mathrm{m}]$ | $z_u\ [\mathrm{m}]$ | $E_{s,k}\ [\mathrm{MN/m^2}]$ | $k_l\ [\mathrm{MN/m^2}]$ | $k_s\ [\mathrm{MN/m^3}]$ |
 | :--- | ---: | ---: | ---: | ---: | ---: |
@@ -3095,27 +3095,27 @@ $$
 | 2: Kies, sandig | $2.00$ | $8.00$ | $60$ | $71.3$ | $66.7$ |
 | 3: Moräne | $8.00$ | $13.50$ | $120$ | $142.5$ | $133.3$ |
 
-Couche 1 : le frottement latéral est saisi nul, le fût n’y porte pas – pas de ressort axial non plus. Cassan ne compte que la couche dans laquelle le pieu porte (Kap. 12.8, fig. 12.9).
+Couche 1 : le frottement latéral est saisi nul, le fût n’y porte pas – pas de ressort axial non plus. Cassan ne compte que la couche dans laquelle le pieu porte (chap. 12.8, figure 12.9).
 
-**Feder am Fuss, in Schicht 3: A\_b · R / D mit R = 4.5 · E\_s,k** *(chap. 12.8, figure 12.9)*
+**Ressort au pied, dans la couche 3 : A\_b · R / D avec R = 4.5 · E\_s,k** *(chap. 12.8, figure 12.9)*
 
 $$
 K_b = \frac{\pi \cdot D \cdot 4.5 \cdot E_{s,k,3}}{4} = \frac{\pi \cdot 900\,\mathrm{mm} \cdot 4.5 \cdot 120\,\mathrm{MN}/\mathrm{m}^{2}}{4} = 381.7\,\mathrm{MN}/\mathrm{m}
 $$
 
-Der Fuss drückt nur: auf Zug hat er keine Feder.
+Le pied ne fait que comprimer : en traction, il n’a pas de ressort.
 
-#### Federn am Kopf
+#### Ressorts en tête
 
-**Gebetteter Stab: längs die Setzung w, quer die Verschiebung y** *(chap. 12.8, figure 12.9; chap. 12.10, figure 12.14)*
+**Barre sur un appui élastique : axialement le tassement w, transversalement le déplacement y** *(chap. 12.8, figure 12.9; chap. 12.10, figure 12.14)*
 
 $$
 EA \cdot w'' = k_l \cdot w \qquad EI \cdot y'''' = -k_s \cdot D \cdot y
 $$
 
-Gelöst mit finiten Elementen: Knoten an jeder Grenze einer Schicht und bei t\_red, dazwischen gleich weit, längs mit linearem, quer mit kubischem Ansatz; die abgeminderte Bettung wächst in jedem Element linear. Mit dem charakteristischen Verformungsmodul (SIA 267:2013, 5.3.2.8), unter einer Probelast von 1 MN am Kopf – das System ist linear, jede Last gibt dieselbe Feder.
+Résolu par éléments finis : des nœuds à chaque limite de couche et à t\_red, équidistants entre eux, avec des fonctions de forme linéaires axialement et cubiques transversalement ; l’appui élastique réduit croît linéairement dans chaque élément. Avec le module de déformation caractéristique (SIA 267:2013, 5.3.2.8), sous une charge d’essai de 1 MN en tête – le système est linéaire, toute charge donne le même ressort.
 
-**Länge der Elemente, höchstens**
+**Longueur des éléments, au plus**
 
 $$
 \Delta z = 0.1\,\mathrm{m}
@@ -3145,7 +3145,7 @@ $$
 k_{v,Z} = \frac{1\,\mathrm{MN}}{w_{0,Z}} = \frac{1\,\mathrm{MN}}{1.069\,\mathrm{mm}} = 936\,\mathrm{MN}/\mathrm{m}
 $$
 
-**Verschiebung des frei drehbaren Kopfs unter H = 1 MN**
+**Déplacement de la tête libre de tourner sous H = 1 MN**
 
 $$
 y_0 = 15.092\,\mathrm{mm}
@@ -3157,13 +3157,13 @@ $$
 k_h = \frac{1\,\mathrm{MN}}{y_0} = \frac{1\,\mathrm{MN}}{15.092\,\mathrm{mm}} = 66.26\,\mathrm{MN}/\mathrm{m}
 $$
 
-**Verschiebung des eingespannten Kopfs unter H = 1 MN**
+**Déplacement de la tête encastrée sous H = 1 MN**
 
 $$
 y_{0,E} = 6.67\,\mathrm{mm}
 $$
 
-**Moment am eingespannten Kopf unter H = 1 MN**
+**Moment en tête encastrée sous H = 1 MN**
 
 $$
 M_{0,E} = -1.663\,\mathrm{MNm}
@@ -3175,23 +3175,23 @@ $$
 K_{HH} = \frac{1\,\mathrm{MN}}{y_{0,E}} = \frac{1\,\mathrm{MN}}{6.67\,\mathrm{mm}} = 149.93\,\mathrm{MN}/\mathrm{m}
 $$
 
-**Kopplung: das Moment am eingespannten Kopf je Verschiebung** *(chap. 12.10, figure 12.14)*
+**Couplage : le moment en tête encastrée par déplacement unitaire** *(chap. 12.10, figure 12.14)*
 
 $$
 K_{HM} = \frac{M_{0,E}}{y_{0,E}} = \frac{-1.663\,\mathrm{MNm}}{6.67\,\mathrm{mm}} = -249.35\,\mathrm{MN}
 $$
 
-**Drehfeder, Kopf nicht verschoben: aus k\_h = K\_HH − K\_HM² / K\_MM**
+**Ressort rotationnel, tête non déplacée : d’après k\_h = K\_HH − K\_HM² / K\_MM**
 
 $$
 K_{MM} = \frac{K_{HM}^{2}}{K_{HH} - k_h} = \frac{\left(-249.35\,\mathrm{MN}\right)^{2}}{149.93\,\mathrm{MN}/\mathrm{m} - 66.26\,\mathrm{MN}/\mathrm{m}} = 743.14\,\mathrm{MNm}/\mathrm{rad}
 $$
 
-K\_HH, K\_HM und K\_MM bilden die Steifigkeitsmatrix des Kopfs: H = K\_HH · y + K\_HM · θ, M = K\_HM · y + K\_MM · θ. Das Moment dreht wie H, wenn es über dem Kopf angreift; K\_HM ist darum negativ.
+K\_HH, K\_HM et K\_MM forment la matrice de rigidité de la tête : H = K\_HH · y + K\_HM · θ, M = K\_HM · y + K\_MM · θ. Le moment tourne dans le même sens que H lorsqu’il agit au-dessus de la tête ; K\_HM est donc négatif.
 
-#### Verformungen und Schnittkräfte je Kombination
+#### Déformations et efforts intérieurs par combinaison
 
-**Verformungsmodul der Tragsicherheit: hier führt zu wenig Steifigkeit zum Versagen** *(SIA 267:2013, 5.3.2.5)*
+**Module de déformation pour la sécurité structurale : ici, une rigidité trop faible conduit à la rupture** *(SIA 267:2013, 5.3.2.5)*
 
 $$
 E_{s,d} = \frac{E_{s,k}}{\gamma_E} \qquad \gamma_E = 1.5
@@ -3201,13 +3201,13 @@ $$
 
 > **Hypothèse:** Axial et transversal séparés : l’effort normal n’amplifie pas la flexion. Si l’effet ne croît pas en proportion de la charge, par exemple par des effets du second ordre, la norme exige une étude spécifique (SIA 267:2013, 9.5.3.4.3) – ici par défaut, non vérifié dans la norme, sans elle.
 
-**Längs: Setzung des Kopfs und Kraft am Fuss**
+**Axial : tassement de la tête et force au pied**
 
 | Combinaison | $N_{Ed}\ [\mathrm{kN}]$ | $w_0\ [\mathrm{mm}]$ | $N_b\ [\mathrm{kN}]$ |
 | :--- | ---: | ---: | ---: |
 | Tragsicherheit | $2000$ | $2.46$ | $436$ |
 
-**Quer: am Kopf und die grössten Werte über die Tiefe, z ab Terrain**
+**Transversal : en tête et les plus grandes valeurs sur la profondeur, z depuis le terrain**
 
 | Combinaison | $H_{Ed}\ [\mathrm{kN}]$ | $M_{Ed}\ [\mathrm{kNm}]$ | $y_0\ [\mathrm{mm}]$ | $\theta_0\ [\mathrm{mrad}]$ | $M_{max}\ [\mathrm{kNm}]$ | $z\ [\mathrm{m}]$ | $\vert V\vert _{max}\ [\mathrm{kN}]$ | $\vert p\vert _{max}\ [\mathrm{kN/m^2}]$ |
 | :--- | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: |
@@ -3217,13 +3217,13 @@ $$
 
 #### Butée
 
-**Erddruck drainiert, vorne passiv und hinten aktiv: wirksame Spannungen, ohne Reibung am Pfahl** *(chap. 9.3.5)*
+**Pression des terres drainée, passive devant et active derrière : contraintes effectives, sans frottement sur le pieu** *(chap. 9.3.5)*
 
 $$
 e_p = K_p \cdot \sigma'_v + 2 \cdot c' \cdot \sqrt{K_p} \qquad e_a = \frac{\sigma'_v}{K_p} - \frac{2 \cdot c'}{\sqrt{K_p}} \qquad K_p = \frac{1 + \sin\varphi'}{1 - \sin\varphi'}
 $$
 
-**Erdwiderstand je Meter Pfahl: vor dem schmalen Pfahl auf der dreifachen Breite** *(chap. 10.8)*
+**Butée par mètre de pieu : devant le pieu étroit, sur trois fois sa largeur** *(chap. 10.8)*
 
 $$
 p_{E,k} = b' \cdot \left(e_p - \max\left(0;\ e_a\right)\right) \qquad b' = 3 \cdot D
@@ -3231,7 +3231,7 @@ $$
 
 > **Hypothèse:** À l’arrière, le sol pousse activement là où e\_a est positif, sinon un vide s’ouvre ; les deux pressions agissent sur 3 · D – par défaut, non vérifié dans la norme. Le livre indique cette largeur pour la pression passive devant une poutre étroite. Ainsi, en conditions non drainées, σ\_v s’annule entre l’avant et l’arrière, et p\_E,k ne croît pas sans limite avec la profondeur.
 
-**Erdwiderstand am Pfahl, charakteristisch, z ab Terrain – geteilt an den Schichten, am Wasser und wo e\_a null wird**
+**Butée sur le pieu, caractéristique, z depuis le terrain – subdivisée aux couches, à l’eau et là où e\_a s’annule**
 
 | Couche | $z_o\ [\mathrm{m}]$ | $z_u\ [\mathrm{m}]$ | $p_{E,k,o}\ [\mathrm{kN/m}]$ | $p_{E,k,u}\ [\mathrm{kN/m}]$ |
 | :--- | ---: | ---: | ---: | ---: |
@@ -3240,42 +3240,42 @@ $$
 | 2: Kies, sandig | $3.00$ | $8.00$ | $518$ | $1002$ |
 | 3: Moräne | $8.00$ | $13.50$ | $1172$ | $1813$ |
 
-#### Brüche
+#### Ruptures
 
-**Frei drehbarer Kopf: der ganze Pfahl um s\_r gedreht, oder ein Gelenk in s\_h; s ab Kopf, e = M\_Ed / H\_Ed** *(SIA 267:2013, 9.4.4.2.2)*
+**Tête libre de tourner : tout le pieu tourné autour de s\_r, ou une articulation en s\_h ; s depuis la tête, e = M\_Ed / H\_Ed** *(SIA 267:2013, 9.4.4.2.2)*
 
 $$
 H \cdot \left|s_r + e\right| = \int_0^L p_{E,k} \cdot \left|s - s_r\right| ds \qquad H \cdot \left|s_h + e\right| = M_R + \int_0^{s_h} p_{E,k} \cdot \left(s_h - s\right) ds
 $$
 
-**Der ganze Pfahl verschoben** *(SIA 267:2013, 9.4.4.2.2)*
+**Tout le pieu déplacé** *(SIA 267:2013, 9.4.4.2.2)*
 
 $$
 H = \int_0^L p_{E,k}\, ds
 $$
 
-Je Mechanismus leistet die Last dieselbe Arbeit, die Boden und Gelenke verzehren. s\_r und s\_h liegen dort, wo H am kleinsten wird, gesucht auf Knoten höchstens 1 cm auseinander; unter einem Gelenk steht der Pfahl still. Der kleinste Bruch ist R\_tr,k.
+Pour chaque mécanisme, la charge fournit le même travail que celui dissipé par le sol et les articulations. s\_r et s\_h se trouvent là où H devient minimal, recherchés sur des nœuds distants d’au plus 1 cm ; sous une articulation, le pieu reste immobile. La rupture la plus petite est R\_tr,k.
 
 > **Hypothèse:** Les mécanismes, usuels pour les pieux courts et longs, sont choisis par défaut, non vérifiés dans la norme : la norme exige seulement de déterminer R\_tr,k à partir de la butée et de la résistance interne. La résistance à la flexion y compte comme valeur caractéristique, multipliée par η\_i.
 
 > **Hypothèse:** γ\_M,a = 1.4 est, transversalement, en règle générale la plus petite valeur ; la norme demande de déterminer la valeur de dimensionnement au cas par cas. La réaction du sol est comparée à la butée avec les mêmes coefficients – les deux par défaut, non vérifiés dans la norme.
 
-#### Äusserer Widerstand quer – Tragsicherheit
+#### Résistance externe transversale – Tragsicherheit
 
-**Biegewiderstand des Pfahls im Bruch, mit f\_ck und f\_yk**
+**Résistance à la flexion du pieu à la rupture, avec f\_ck et f\_yk**
 
 | Position | $N\ [\mathrm{kN}]$ | $\eta_i \cdot M_{R,k}(N / \eta_i)\ [\mathrm{kNm}]$ |
 | :--- | ---: | ---: |
 | Tête | $2000$ | $1100.4$ |
 | Pied | $436$ | $687.5$ |
 
-**Biegewiderstand im Bruch, der kleinere: dazwischen ist er nicht kleiner, die Fläche der Widerstände ist konvex** *(SIA 267:2013, 9.4.4.2.2; 9.5.2.4.1, (50))*
+**Résistance à la flexion à la rupture, la plus petite : entre les deux, elle n’est pas plus petite, la surface des résistances est convexe** *(SIA 267:2013, 9.4.4.2.2; 9.5.2.4.1, (50))*
 
 $$
 M_R = 687.5\,\mathrm{kNm}
 $$
 
-**Die Brüche an ihrer ungünstigsten Lage, s ab Kopf**
+**Les ruptures à leur position la plus défavorable, s depuis la tête**
 
 | Rupture | $s\ [\mathrm{m}]$ | $H\ [\mathrm{kN}]$ |
 | :--- | ---: | ---: |
@@ -3283,7 +3283,7 @@ $$
 | Articulation dans le pieu | $1.75$ | $677.9$ |
 | Déplacement de tout le pieu | – | $12555.0$ |
 
-**Der kleinste Bruch: Gelenk im Pfahl** *(SIA 267:2013, 9.4.4.2.2)*
+**La rupture la plus petite : Articulation dans le pieu** *(SIA 267:2013, 9.4.4.2.2)*
 
 $$
 R_{tr,k} = 677.9\,\mathrm{kN}
@@ -3295,7 +3295,7 @@ $$
 R_{tr,d} = \frac{\eta_{a,tr} \cdot R_{tr,k}}{\gamma_{M,a}} = \frac{0.7 \cdot 677.9\,\mathrm{kN}}{1.4} = 338.9\,\mathrm{kN}
 $$
 
-**Querkraft gegen Widerstand quer**
+**Effort tranchant face à la résistance transversale**
 
 $$
 H_{Ed} = 100\,\mathrm{kN} \quad \le \quad R_{tr,d} = 338.9\,\mathrm{kN}
@@ -3307,13 +3307,13 @@ $$
 \alpha_{eff,tr,\text{Tragsicherheit}} = \frac{R_{tr,d}}{H_{Ed}} = \frac{338.9\,\mathrm{kN}}{100\,\mathrm{kN}} = 3.39 \quad \Rightarrow \quad \text{satisfait}
 $$
 
-**Tiefe unter Terrain, wo die Bettungskraft dem Erdwiderstand am nächsten kommt**
+**Profondeur sous le terrain où la réaction du sol s’approche le plus de la butée**
 
 $$
 z = 2\,\mathrm{m}
 $$
 
-**Erdwiderstand dort, charakteristisch** *(chap. 10.8)*
+**Butée à cet endroit, caractéristique** *(chap. 10.8)*
 
 $$
 p_{E,k} = 274\,\mathrm{kN}/\mathrm{m}
@@ -3331,7 +3331,7 @@ $$
 q_d = 68\,\mathrm{kN}/\mathrm{m}
 $$
 
-**Bettungskraft gegen Erdwiderstand**
+**Réaction du sol face à la butée**
 
 $$
 q_d = 68\,\mathrm{kN}/\mathrm{m} \quad \le \quad p_{E,d} = 137\,\mathrm{kN}/\mathrm{m}
@@ -3343,31 +3343,31 @@ $$
 \alpha_{eff,E,\text{Tragsicherheit}} = \frac{p_{E,d}}{q_d} = \frac{137\,\mathrm{kN}/\mathrm{m}}{68\,\mathrm{kN}/\mathrm{m}} = 2.02 \quad \Rightarrow \quad \text{satisfait}
 $$
 
-### Innerer Widerstand quer
+### Résistance interne transversale
 
 #### Résistance à l’effort tranchant
 
-Der Pfahl trägt die Querkraft wie der Steg eines Balkens: schräge Druckdiagonalen im Beton, die Wendel als Zugglied, die Längsstäbe als Gurt.
+Le pieu reprend l’effort tranchant comme l’âme d’une poutre : des bielles de compression inclinées dans le béton, la spirale comme tirant, les barres longitudinales comme membrure.
 
-**Radius des Kreises, auf dem die Längsstäbe liegen – aus dem inneren Widerstand**
+**Rayon du cercle sur lequel se trouvent les barres longitudinales – d’après la résistance interne**
 
 $$
 r_s = 355\,\mathrm{mm}
 $$
 
-**Statische Höhe: bis zum Schwerpunkt der Stäbe in der gezogenen Hälfte** *(SIA 262:2025, 4.3.3.4.2)*
+**Hauteur statique : jusqu’au centre de gravité des barres dans la moitié tendue** *(SIA 262:2025, 4.3.3.4.2)*
 
 $$
 d = \frac{D}{2} + \frac{2 \cdot r_s}{\pi} = \frac{900\,\mathrm{mm}}{2} + \frac{2 \cdot 355\,\mathrm{mm}}{\pi} = 676\,\mathrm{mm}
 $$
 
-**Hebelarm der inneren Kräfte** *(SIA 262:2025, 4.3.3.4.2)*
+**Bras de levier des forces intérieures** *(SIA 262:2025, 4.3.3.4.2)*
 
 $$
 z = 0.9 \cdot d = 0.9 \cdot 676\,\mathrm{mm} = 608.4\,\mathrm{mm}
 $$
 
-**Breite des Stegs: die Sehne des Kreises auf der Höhe des Druckgurts, die kleinste zwischen den Gurten**
+**Largeur de l’âme : la corde du cercle au niveau de la membrure comprimée, la plus petite entre les membrures**
 
 $$
 \begin{aligned}
@@ -3377,7 +3377,7 @@ $$
 \end{aligned}
 $$
 
-**Querschnitt der Wendel: sie kreuzt den Schnitt zweimal**
+**Section de la spirale : elle traverse la coupe deux fois**
 
 $$
 A_{sw} = 2 \cdot \frac{\pi \cdot \varnothing_w^{2}}{4} = 2 \cdot \frac{\pi \cdot \left(10\,\mathrm{mm}\right)^{2}}{4} = 157\,\mathrm{mm}^{2}
@@ -3397,7 +3397,7 @@ $$
 \alpha = 30{}^{\circ}
 $$
 
-**Widerstand der Wendel: 70 % senkrechter Bügel** *(SIA 262:2025, 4.3.3.4.3, (45); 4.3.3.4.4)*
+**Résistance de la spirale : 70 % des étriers verticaux** *(SIA 262:2025, 4.3.3.4.3, (45); 4.3.3.4.4)*
 
 $$
 \begin{aligned}
@@ -3407,7 +3407,7 @@ $$
 \end{aligned}
 $$
 
-**Widerstand der Druckdiagonalen** *(SIA 262:2025, 4.3.3.4.6, (47))*
+**Résistance des bielles de compression** *(SIA 262:2025, 4.3.3.4.6, (47))*
 
 $$
 \begin{aligned}
@@ -3423,9 +3423,9 @@ $$
 V_{Rd} = \eta_i \cdot \min\left[V_{Rd,s};\ V_{Rd,c}\right] = 0.8 \cdot \min\left[335.9\,\mathrm{kN};\ 1374.8\,\mathrm{kN}\right] = 268.7\,\mathrm{kN}
 $$
 
-#### Innerer Widerstand quer – Tragsicherheit
+#### Résistance interne transversale – Tragsicherheit
 
-**Biegewiderstand an Stützstellen der Normalkraft, dazwischen linear: er ist in N konkav, die Gerade liegt darunter**
+**Résistance à la flexion aux points d’interpolation de l’effort normal, linéaire entre eux : elle est concave en N, la droite se trouve en dessous**
 
 | $N_V\ [\mathrm{kN}]$ | $\eta_i \cdot M_{Rd}(N_V / \eta_i)\ [\mathrm{kNm}]$ |
 | ---: | ---: |
@@ -3437,13 +3437,13 @@ $$
 | $1603$ | $876.9$ |
 | $1836$ | $923.4$ |
 
-**Tiefe unter Terrain, wo das Moment dem Biegewiderstand am nächsten kommt**
+**Profondeur sous le terrain où le moment s’approche le plus de la résistance à la flexion**
 
 $$
 z = 4.3\,\mathrm{m}
 $$
 
-**Normalkraft dort, Druck positiv**
+**Effort normal à cet endroit, compression positive**
 
 $$
 N = 1747.1\,\mathrm{kN}
@@ -3455,13 +3455,13 @@ $$
 \left|V\right| = 4.6\,\mathrm{kN}
 $$
 
-**Längszugkraft aus der Querkraft, je zur Hälfte an beiden Gurten: ein Zug in der Achse** *(SIA 262:2025, 4.3.3.4.11, (51))*
+**Force de traction longitudinale due à l’effort tranchant, pour moitié à chaque membrure : une traction dans l’axe** *(SIA 262:2025, 4.3.3.4.11, (51))*
 
 $$
 F_{tVd} = \left|V\right| \cdot \cot \alpha = 4.6\,\mathrm{kN} \cdot \cot 30{}^{\circ} = 8\,\mathrm{kN}
 $$
 
-**Normalkraft, mit der der Querschnitt biegt**
+**Effort normal avec lequel la section fléchit**
 
 $$
 N_V = N - F_{tVd} = 1747.1\,\mathrm{kN} - 8\,\mathrm{kN} = 1739.1\,\mathrm{kN}
@@ -3473,13 +3473,13 @@ $$
 \left|M\right| = 132.2\,\mathrm{kNm}
 $$
 
-**Biegewiderstand dort, η\_i · M\_Rd(N\_V / η\_i), zwischen den Stützstellen gelesen** *(SIA 267:2013, 9.5.2.4.1, (50))*
+**Résistance à la flexion à cet endroit, η\_i · M\_Rd(N\_V / η\_i), lue entre les points d’interpolation** *(SIA 267:2013, 9.5.2.4.1, (50))*
 
 $$
 M_{Rd} = 904\,\mathrm{kNm}
 $$
 
-**Moment gegen Biegewiderstand**
+**Moment face à la résistance à la flexion**
 
 $$
 \left|M\right| = 132.2\,\mathrm{kNm} \quad \le \quad M_{Rd} = 904\,\mathrm{kNm}
@@ -3491,7 +3491,7 @@ $$
 \alpha_{eff,M,\text{Tragsicherheit}} = \frac{M_{Rd}}{\left|M\right|} = \frac{904\,\mathrm{kNm}}{132.2\,\mathrm{kNm}} = 6.84 \quad \Rightarrow \quad \text{satisfait}
 $$
 
-**Tiefe unter Terrain, wo die Querkraft dem Widerstand am nächsten kommt**
+**Profondeur sous le terrain où l’effort tranchant s’approche le plus de la résistance**
 
 $$
 z = 1.5\,\mathrm{m}
@@ -3503,7 +3503,7 @@ $$
 \left|V\right| = 100\,\mathrm{kN}
 $$
 
-**Querkraft gegen Querkraftwiderstand**
+**Effort tranchant face à la résistance à l’effort tranchant**
 
 $$
 \left|V\right| = 100\,\mathrm{kN} \quad \le \quad V_{Rd} = 268.7\,\mathrm{kN}
@@ -4555,7 +4555,7 @@ $$
 c_{eff} = \frac{c'_k}{\gamma_c}
 $$
 
-**Raumlast des Grundwassers, «Wasser»**
+**Charge volumique de l’eau souterraine, « Eau »**
 
 $$
 \gamma_w = \gamma_{fl}
@@ -4577,159 +4577,159 @@ $$
 
 ### Rupture du sol de fondation
 
-Unter der Sohle bildet sich beim Grundbruch ein Gleitkörper, der den Boden seitlich hinaus und nach oben drückt. Die erweiterte Tragfähigkeitsformel setzt seinen Widerstand aus drei Teilen zusammen: der Kohäsion, der seitlichen Auflast neben dem Fundament und dem Gewicht des Gleitkörpers – je mit einem Tragfähigkeitsfaktor und den Korrekturen für Form, Tiefe, Lastneigung, Geländeneigung und Sohlneigung.
+Lors de la rupture du sol de fondation, une masse glissante se forme sous la base de la fondation et repousse le sol latéralement et vers le haut. La formule de capacité portante étendue compose sa résistance de trois parties : la cohésion, la surcharge latérale à côté de la fondation et le poids de la masse glissante – chacune avec un facteur de capacité portante et les corrections de forme, de profondeur, d’inclinaison de charge, d’inclinaison du terrain et d’inclinaison de la base.
 
-**Erweiterte Tragfähigkeitsformel** *(chap. 9.2.10)*
+**Formule de capacité portante étendue** *(chap. 9.2.10)*
 
 $$
 \sigma_f = c \, N_c s_c d_c i_c g_c b_c + \sigma_{v,0} \, N_q s_q d_q i_q g_q b_q + \tfrac{1}{2} \gamma_G \, b \, N_{\gamma} s_{\gamma} d_{\gamma} i_{\gamma} g_{\gamma} b_{\gamma} \qquad N_{Rd} = \frac{\sigma_f \cdot b \cdot L}{\gamma_R}
 $$
 
-**Tragfähigkeitsfaktor der seitlichen Auflast** *(chap. 9.2.6)*
+**Facteur de capacité portante de la surcharge latérale** *(chap. 9.2.6)*
 
 $$
 N_q = e^{\pi \tan \varphi_{eff}} \cdot \tan^{2}\left(45^\circ + \frac{\varphi_{eff}}{2}\right)
 $$
 
-**Tragfähigkeitsfaktor der Kohäsion** *(chap. 9.2.6)*
+**Facteur de capacité portante de la cohésion** *(chap. 9.2.6)*
 
 $$
 N_c = \frac{N_q - 1}{\tan \varphi_{eff}}
 $$
 
-**Tragfähigkeitsfaktor des Gleitkörpergewichts** *(chap. 9.2.6)*
+**Facteur de capacité portante du poids de la masse glissante** *(chap. 9.2.6)*
 
 $$
 N_{\gamma} = 1.8 \cdot \left(N_q - 1\right) \cdot \tan \varphi_{eff}
 $$
 
-**Reichweite des Gleitkörpers** *(chap. 9.2.10)*
+**Étendue de la masse glissante** *(chap. 9.2.10)*
 
 $$
 L_{Gl} = b \cdot \tan\left(45^\circ + \frac{\varphi_{eff}}{2}\right) \cdot e^{\frac{\pi}{2} \tan \varphi_{eff}}
 $$
 
-**Tiefe des Gleitkörpers** *(chap. 9.2.10)*
+**Profondeur de la masse glissante** *(chap. 9.2.10)*
 
 $$
 H_{Gl} = b \cdot \frac{\cos \varphi_{eff}}{2 \cos\left(45^\circ + \frac{\varphi_{eff}}{2}\right)} \cdot e^{\frac{\pi}{180^\circ}\left(45^\circ + \frac{\varphi_{eff}}{2}\right) \tan \varphi_{eff}}
 $$
 
-**Überlagerung auf Höhe der Sohle, Grundwasser tiefer** *(chap. 9.2.8)*
+**Poids des terres sus-jacentes au niveau de la base de la fondation, eau souterraine plus profonde** *(chap. 9.2.8)*
 
 $$
 \sigma_{v,0} = \gamma \cdot t + q_{Ed}
 $$
 
-**Abstand des Grundwassers unter der Sohle** *(chap. 9.2.8)*
+**Distance de l’eau souterraine sous la base de la fondation** *(chap. 9.2.8)*
 
 $$
 T = t_1 - t
 $$
 
-**Raumlast im Gleitkörper, über dem Wasser** *(chap. 9.2.8)*
+**Charge volumique dans la masse glissante, au-dessus de l’eau** *(chap. 9.2.8)*
 
 $$
 \gamma_G = \gamma
 $$
 
-**Formfaktor der Kohäsion** *(chap. 9.2.12)*
+**Facteur de forme de la cohésion** *(chap. 9.2.12)*
 
 $$
 s_c = 1 + \frac{b}{L} \cdot \frac{N_q}{N_c}
 $$
 
-**Formfaktor der seitlichen Auflast** *(chap. 9.2.12)*
+**Facteur de forme de la surcharge latérale** *(chap. 9.2.12)*
 
 $$
 s_q = 1 + \frac{b}{L} \cdot \tan \varphi_{eff}
 $$
 
-**Formfaktor des Gleitkörpergewichts** *(chap. 9.2.12)*
+**Facteur de forme du poids de la masse glissante** *(chap. 9.2.12)*
 
 $$
 s_{\gamma} = 1 - 0.4 \cdot \frac{b}{L}
 $$
 
-**Winkel der Einbindetiefe, in Grad** *(chap. 9.2.13)*
+**Mesure angulaire de la profondeur d’encastrement, en degrés** *(chap. 9.2.13)*
 
 $$
 \vartheta_t = \arctan\frac{t}{b}
 $$
 
-**Tiefenfaktor der Kohäsion** *(chap. 9.2.13)*
+**Facteur de profondeur de la cohésion** *(chap. 9.2.13)*
 
 $$
 d_c = 1 + 0.007 \cdot \vartheta_t \quad \left(\vartheta_t\ \text{en}\ {}^{\circ}\right)
 $$
 
-**Tiefenfaktor der seitlichen Auflast** *(chap. 9.2.13)*
+**Facteur de profondeur de la surcharge latérale** *(chap. 9.2.13)*
 
 $$
 d_q = 1 + 0.035 \cdot \tan \varphi_{eff} \cdot \left(1 - \sin \varphi_{eff}\right)^{2} \cdot \vartheta_t \quad \left(\vartheta_t\ \text{en}\ {}^{\circ}\right)
 $$
 
-**Geländeneigungsfaktor der Kohäsion** *(chap. 9.2.15)*
+**Facteur d’inclinaison du terrain de la cohésion** *(chap. 9.2.15)*
 
 $$
 g_c = 1 - \frac{\beta}{147^\circ}
 $$
 
-**Geländeneigungsfaktor der Auflast und des Gleitkörpers** *(chap. 9.2.15)*
+**Facteur d’inclinaison du terrain de la surcharge et de la masse glissante** *(chap. 9.2.15)*
 
 $$
 g_q = \left(1 - 0.5 \cdot \tan \beta\right)^{5}
 $$
 
-**Sohlneigungsfaktor der Kohäsion** *(chap. 9.2.16)*
+**Facteur d’inclinaison de la base de la cohésion** *(chap. 9.2.16)*
 
 $$
 b_c = 1 - \frac{\alpha}{147^\circ}
 $$
 
-**Sohlneigungsfaktor der seitlichen Auflast** *(chap. 9.2.16)*
+**Facteur d’inclinaison de la base de la surcharge latérale** *(chap. 9.2.16)*
 
 $$
 b_q = e^{-0.035 \cdot \alpha \cdot \tan \varphi_{eff}} \quad \left(\alpha\ \text{en}\ {}^{\circ}\right)
 $$
 
-**Sohlneigungsfaktor des Gleitkörpergewichts** *(chap. 9.2.16)*
+**Facteur d’inclinaison de la base du poids de la masse glissante** *(chap. 9.2.16)*
 
 $$
 b_{\gamma} = e^{-0.047 \cdot \alpha \cdot \tan \varphi_{eff}} \quad \left(\alpha\ \text{en}\ {}^{\circ}\right)
 $$
 
-**Neigung der Last** *(chap. 9.2.14)*
+**Inclinaison de la charge** *(chap. 9.2.14)*
 
 $$
 \delta_R = \arctan\frac{T_{Ed}}{N_{Ed}}
 $$
 
-**Lastneigungsfaktor der seitlichen Auflast** *(chap. 9.2.14)*
+**Facteur d’inclinaison de charge de la surcharge latérale** *(chap. 9.2.14)*
 
 $$
 i_q = \left[1 - \frac{0.5 \cdot T_{Ed}}{N_{Ed} + b \cdot L \cdot c_{eff} \cdot \cot \varphi_{eff}}\right]^{5}
 $$
 
-**Lastneigungsfaktor der Kohäsion** *(chap. 9.2.14)*
+**Facteur d’inclinaison de charge de la cohésion** *(chap. 9.2.14)*
 
 $$
 i_c = i_q - \frac{1 - i_q}{N_q - 1}
 $$
 
-**Lastneigungsfaktor des Gleitkörpergewichts** *(chap. 9.2.14)*
+**Facteur d’inclinaison de charge du poids de la masse glissante** *(chap. 9.2.14)*
 
 $$
 i_{\gamma} = \left[1 - \frac{\left(0.7 - \frac{\alpha}{450^\circ}\right) \cdot T_{Ed}}{N_{Ed} + b \cdot L \cdot c_{eff} \cdot \cot \varphi_{eff}}\right]^{5}
 $$
 
-**Bruchspannung in der Sohle** *(chap. 9.2.10)*
+**Contrainte de rupture sur la base de la fondation** *(chap. 9.2.10)*
 
 $$
 \sigma_f = c_{eff} \cdot N_c \cdot s_c \cdot d_c \cdot i_c \cdot g_c \cdot b_c + \sigma_{v,0} \cdot N_q \cdot s_q \cdot d_q \cdot i_q \cdot g_q \cdot b_q + \tfrac{1}{2} \cdot \gamma_G \cdot b \cdot N_{\gamma} \cdot s_{\gamma} \cdot d_{\gamma} \cdot i_{\gamma} \cdot g_q \cdot b_{\gamma}
 $$
 
-**Grundbruchwiderstand** *(chap. 9.2.11; SIA 267:2013, 8.5.2.1, (29); 8.5.3.5)*
+**Résistance à la rupture du sol de fondation** *(chap. 9.2.11; SIA 267:2013, 8.5.2.1, (29); 8.5.3.5)*
 
 $$
 N_{Rd} = \frac{\max\left[0;\ \sigma_f\right] \cdot b \cdot L}{\gamma_R}
@@ -4737,15 +4737,15 @@ $$
 
 ### Glissement
 
-Die Kraft T in der Sohle muss die Sohlfuge aufnehmen: drainiert durch Reibung zwischen Fundament und Boden, undrainiert durch die Scherfestigkeit des Bodens. Ein Erdwiderstand vor dem Fundament wird nicht angesetzt.
+Le joint de la base doit reprendre la force T sur la base de la fondation : en conditions drainées par frottement entre la fondation et le sol, en conditions non drainées par la résistance au cisaillement du sol. La butée devant la fondation n’est pas prise en compte.
 
-**Sohlreibungswinkel, charakteristisch** *(SIA 267:2013, 8.4.1.1, (27), (28))*
+**Frottement à la base, valeur caractéristique** *(SIA 267:2013, 8.4.1.1, (27), (28))*
 
 $$
 \delta_k = \min\left[k_{\delta} \cdot \varphi'_k;\ 35^\circ\right]
 $$
 
-**Sohlreibungswinkel, Bemessungswert** *(SIA 267:2013, 8.5.2.2)*
+**Frottement à la base, valeur de dimensionnement** *(SIA 267:2013, 8.5.2.2)*
 
 $$
 \delta_d = \arctan\left(\frac{\tan \delta_k}{\gamma_{\varphi}}\right)
@@ -4759,39 +4759,39 @@ $$
 
 ### Tassement
 
-Unter der Last drückt sich das Korngerüst des Bodens zusammen. Je Teilschicht zählt die Zusatzspannung, die von der Pressung in der Sohle in ihrer Tiefe noch ankommt, und der M\_E-Wert ihrer Schicht: was den Boden nur wieder so stark belastet, wie er schon einmal belastet war, mit dem Modul der Wiederbelastung M'\_E, was darüber hinausgeht, mit dem der Erstbelastung M\_E. Unter der untersten Schicht gilt der Baugrund als unzusammendrückbar.
+Sous la charge, le squelette granulaire du sol se comprime. Pour chaque sous-couche comptent la contrainte supplémentaire qui parvient encore à sa profondeur depuis la pression sur la base de la fondation, et la valeur M\_E de sa couche : ce qui ne recharge le sol que jusqu’au niveau qu’il a déjà supporté, avec le module de rechargement M'\_E ; ce qui va au-delà, avec celui du premier chargement M\_E. Sous la couche la plus basse, le terrain de fondation est considéré comme incompressible.
 
-**Setzung einer Teilschicht** *(chap. 8.5)*
+**Tassement d’une sous-couche** *(chap. 8.5)*
 
 $$
 \Delta s = \frac{\bar{J} \, q_W \, \Delta z}{M'_E} + \frac{\bar{J} \, q_E \, \Delta z}{M_E} \qquad \bar{J} = \frac{J_o + J_u}{2} \qquad s = \sum \Delta s
 $$
 
-**Distance des Punktes K à l’angle, le long de L** *(chap. 8.10, figure 8.15)*
+**Distance du point K à l’angle, le long de L** *(chap. 8.10, figure 8.15)*
 
 $$
 x_K = 0.13 \cdot L
 $$
 
-**Distance des Punktes K à l’angle, le long de B** *(chap. 8.10, figure 8.15)*
+**Distance du point K à l’angle, le long de B** *(chap. 8.10, figure 8.15)*
 
 $$
 y_K = 0.13 \cdot B
 $$
 
-**Einflussfaktor nach Boussinesq in der Tiefe z: die vier Rechtecke, die sich im Punkt treffen** *(chap. 3.7, figure 3.15; annexe, tableau A1)*
+**Facteur d’influence selon Boussinesq à la profondeur z : les quatre rectangles qui se rejoignent au point** *(chap. 3.7, figure 3.15; annexe, tableau A1)*
 
 $$
 \begin{aligned} J &= J_E(x, y) + J_E(L - x, y) + J_E(x, B - y) + J_E(L - x, B - y) \\ J_E(a, b) &= \frac{1}{2\pi} \left[\arctan\frac{a \, b}{z \, R} + \frac{a \, b \, z}{R} \left(\frac{1}{a^2 + z^2} + \frac{1}{b^2 + z^2}\right)\right] \qquad R = \sqrt{a^2 + b^2 + z^2} \end{aligned}
 $$
 
-**Setzung aus Wiederbelastung** *(chap. 8.5)*
+**Tassement dû au rechargement** *(chap. 8.5)*
 
 $$
 s_W = \sum \Delta s_W
 $$
 
-**Setzung aus Erstbelastung** *(chap. 8.5)*
+**Tassement dû au premier chargement** *(chap. 8.5)*
 
 $$
 s_E = \sum \Delta s_E
@@ -4805,87 +4805,87 @@ $$
 
 ### Résistance externe du pieu
 
-Der Pfahl gibt seine Last über den Mantel und den Fuss an den Boden ab. Am Mantel reibt er an jeder Schicht, durch die er geht; am Fuss drückt er auf die Schicht, in der er steht. Die Summe ist der charakteristische äussere Widerstand. Auf Zug trägt nur der Mantel. Der Bemessungswert folgt mit zwei Faktoren der Norm: der Umrechnungsfaktor η\_a sagt, wie verlässlich der Widerstand bestimmt ist – aus einer Berechnung am wenigsten, aus einem statischen Versuch am meisten –, der Widerstandsbeiwert γ\_M,a deckt die Streuung des Bodens und der Ausführung.
+Le pieu transmet sa charge au sol par le fût et le pied. Le long du fût, il frotte contre chaque couche qu’il traverse ; au pied, il appuie sur la couche dans laquelle il se trouve. La somme est la résistance externe caractéristique. En traction, seul le fût porte. La valeur de dimensionnement découle de deux facteurs de la norme : le facteur de conversion η\_a indique la fiabilité avec laquelle la résistance est déterminée – la plus faible pour un calcul, la plus grande pour un essai statique –, le coefficient de résistance γ\_M,a couvre la dispersion du sol et de l’exécution.
 
-**Umfang des Pfahls**
+**Périmètre du pieu**
 
 $$
 U = \pi \cdot D
 $$
 
-**Wirksame Spannung aus dem Gewicht des Bodens darüber** *(chap. 12.5)*
+**Contrainte effective due au poids du sol au-dessus** *(chap. 12.5)*
 
 $$
 \sigma'_v(z) = \sum \gamma_i \, t_i - u(z) \qquad u(z) = \gamma_w \cdot \max\left(0;\ z - t_w\right)
 $$
 
-**Mantelreibung drainiert, σ'\_v in der Mitte des Stücks** *(chap. 12.5)*
+**Frottement latéral drainé, σ'\_v au milieu du tronçon** *(chap. 12.5)*
 
 $$
 q_{s,k} = K \cdot \sigma'_v \cdot \tan\delta \qquad \delta = k_{\delta} \cdot \varphi'_k
 $$
 
-**Mantelwiderstand** *(chap. 12.5; SIA 267:2013, 9.4.4.1.1)*
+**Résistance du fût** *(chap. 12.5; SIA 267:2013, 9.4.4.1.1)*
 
 $$
 R_{s,k} = U \cdot \sum h \, q_{s,k}
 $$
 
-**Fläche des Fusses**
+**Aire du pied**
 
 $$
 A_b = \frac{\pi \cdot D^{2}}{4}
 $$
 
-**Reibungswinkel für örtliches Abscheren** *(chap. 9.2.7, 12.5)*
+**Angle de frottement interne pour le cisaillement local** *(chap. 9.2.7, 12.5)*
 
 $$
 \varphi^{*} = \tfrac{2}{3} \cdot \varphi'_{k,3}
 $$
 
-**Kohäsion für örtliches Abscheren** *(chap. 9.2.7, 12.5)*
+**Cohésion pour le cisaillement local** *(chap. 9.2.7, 12.5)*
 
 $$
 c^{*} = \tfrac{2}{3} \cdot c'_{k,3}
 $$
 
-**Einbindung in die Schicht am Fuss** *(chap. 12.4, figure 12.3)*
+**Pénétration dans la couche au pied** *(chap. 12.4, figure 12.3)*
 
 $$
 h = z_F - z_{o,3}
 $$
 
-**Form- und Tiefenfaktor, abgelesen nach φ'\_k und h/D** *(chap. 12.5, figure 12.4)*
+**Facteur de forme et de profondeur, lu d’après φ'\_k et h/D** *(chap. 12.5, figure 12.4)*
 
 $$
 X = X\left(\varphi'_{k,3}, \tfrac{h}{D}\right)
 $$
 
-**Wirksame Spannung am Fuss** *(chap. 12.5)*
+**Contrainte effective au pied** *(chap. 12.5)*
 
 $$
 \sigma'_{v,F} = \sum \gamma_i \, t_i - u
 $$
 
-**Spitzendruck, drainiert** *(chap. 12.5, figure 12.4)*
+**Résistance de pointe, drainée** *(chap. 12.5, figure 12.4)*
 
 $$
 q_{b,k} = \left(c^{*} \cdot N_c + \sigma'_{v,F} \cdot N_q\right) \cdot X
 $$
 
-**Spitzenwiderstand** *(chap. 12.5, figure 12.4; SIA 267:2013, 9.4.4.1.1)*
+**Résistance au pied** *(chap. 12.5, figure 12.4; SIA 267:2013, 9.4.4.1.1)*
 
 $$
 R_{b,k} = A_b \cdot q_{b,k}
 $$
 
-**Äusserer Widerstand auf Druck, charakteristisch** *(SIA 267:2013, 9.4.4.1.1, (41); 9.4.4.1.6)*
+**Résistance externe en compression, caractéristique** *(SIA 267:2013, 9.4.4.1.1, (41); 9.4.4.1.6)*
 
 $$
 R_{a,k} = R_{b,k} + R_{s,k}
 $$
 
-**Äusserer Widerstand auf Zug, charakteristisch: nur der Mantel** *(SIA 267:2013, 9.4.4.1.1)*
+**Résistance externe en traction, caractéristique : fût seulement** *(SIA 267:2013, 9.4.4.1.1)*
 
 $$
 R_{a,k,Z} = R_{s,k}
@@ -4899,79 +4899,79 @@ $$
 
 ### Résistance interne du pieu
 
-Der Pfahl selbst muss die Kraft tragen, die er an den Boden abgibt. Sein Querschnitt trägt sie nach SIA 262: ganz gestaucht oder ganz gedehnt, jeder Werkstoff mit seinem Gesetz und bis zu seiner Grenze. Ganz gedrückt darf der Beton nur bis −ε\_c1d gestaucht werden, und der Stahl darin nicht weiter. Der Umrechnungsfaktor η\_i deckt, was die Herstellung im Boden dem Querschnitt antun kann, ohne dass man es sieht: Fehlstellen im Beton, verschobene Bewehrung.
+Le pieu lui-même doit porter la force qu’il transmet au sol. Sa section la porte selon la SIA 262 : entièrement raccourcie ou entièrement allongée, chaque matériau avec sa loi et jusqu’à sa limite. Entièrement comprimé, le béton ne peut être raccourci que jusqu’à −ε\_c1d, et l’acier qu’il contient pas davantage. Le facteur de conversion η\_i couvre ce que la mise en place dans le sol peut infliger à la section sans que cela se voie : défauts dans le béton, armature déplacée.
 
-**Fläche der Längsbewehrung**
+**Aire de l’armature longitudinale**
 
 $$
 A_s = n \cdot \frac{\pi \cdot \varnothing_l^{2}}{4}
 $$
 
-**Radius des Kreises, auf dem die Längsstäbe liegen**
+**Rayon du cercle sur lequel se trouvent les barres longitudinales**
 
 $$
 r_s = \frac{D}{2} - c - \varnothing_w - \frac{\varnothing_l}{2}
 $$
 
-**Materialwiderstand auf Druck: Beton ohne die Stäbe, dazu die Stäbe** *(SIA 267:2013, 9.5.2.4.2)*
+**Résistance du matériau en compression : béton sans les barres, plus les barres** *(SIA 267:2013, 9.5.2.4.2)*
 
 $$
 R_{mat,d} = \left(A_c - A_s\right) \cdot \sigma_c + A_s \cdot \sigma_s
 $$
 
-**Materialwiderstand auf Zug: nur der Stahl** *(SIA 267:2013, 9.5.2.4.2)*
+**Résistance du matériau en traction : acier seulement** *(SIA 267:2013, 9.5.2.4.2)*
 
 $$
 R_{mat,d,Z} = A_s \cdot \sigma_s
 $$
 
-**Résistance interne en Compression, valeur de dimensionnement** *(SIA 267:2013, 9.5.2.4.1, (50))*
+**Résistance interne en compression, valeur de dimensionnement** *(SIA 267:2013, 9.5.2.4.1, (50))*
 
 $$
 R_{i,d} = \eta_i \cdot R_{mat,d}
 $$
 
-### Pfahlsteifigkeit
+### Rigidité du pieu
 
-Der Pfahl steht im Boden wie ein Stab auf Federn. Längs halten ihn die Reibung am Mantel und der Druck am Fuss, quer drückt er gegen den Boden neben sich. Wie stark die Federn sind, folgt aus dem Verformungsmodul der Schichten: am Mantel und am Fuss nach Cassan, quer nach der Norm. Die Federn am Kopf – wie weit er sich unter einer Last setzt, verschiebt und dreht – braucht das Modell des Tragwerks darüber; sie gelten mit dem charakteristischen Modul. Für die Schnittkräfte rechnet die Norm mit einem kleineren: in weicherem Boden weicht der Pfahl weiter aus und biegt sich stärker.
+Le pieu se tient dans le sol comme une barre sur des ressorts. Axialement, il est retenu par le frottement sur le fût et la pression au pied ; transversalement, il presse contre le sol à côté de lui. La raideur des ressorts découle du module de déformation des couches : au fût et au pied selon Cassan, transversalement selon la norme. Les ressorts en tête – de combien elle tasse, se déplace et tourne sous une charge – sont nécessaires à la modélisation de la structure porteuse au-dessus ; ils valent avec le module caractéristique. Pour les efforts intérieurs, la norme utilise un module plus petit : dans un sol plus mou, le pieu s’écarte davantage et fléchit plus.
 
-**Dehnsteifigkeit des Pfahls**
+**Rigidité axiale du pieu**
 
 $$
 EA = E_{cm} \cdot \frac{\pi \cdot D^{2}}{4}
 $$
 
-**Biegesteifigkeit des Pfahls**
+**Rigidité à la flexion du pieu**
 
 $$
 EI = E_{cm} \cdot \frac{\pi \cdot D^{4}}{64}
 $$
 
-**Feder am Mantel je Meter Pfahl, für Bohrpfähle** *(chap. 12.8, figure 12.9)*
+**Ressort sur le fût par mètre de pieu, pour les pieux forés** *(chap. 12.8, figure 12.9)*
 
 $$
 k_l = B \cdot \pi \cdot D \qquad B = 0.42 \cdot E_{s,k}
 $$
 
-**Bettung quer, je Meter Pfahl** *(SIA 267:2013, 9.5.4.5, (53))*
+**Appui élastique transversal, par mètre de pieu** *(SIA 267:2013, 9.5.4.5, (53))*
 
 $$
 k_s = \frac{E_{s,k}}{D} \qquad k_s \cdot D = E_{s,k}
 $$
 
-**Bettung quer nahe dem Terrain abgemindert, z ab Terrain** *(SIA 267:2013, 9.5.4.5)*
+**Appui élastique transversal réduit près du terrain, z depuis le terrain** *(SIA 267:2013, 9.5.4.5)*
 
 $$
 k_s(z) = k_s \cdot \min\left(1;\ \frac{z}{t_{red}}\right)
 $$
 
-**Feder am Fuss, in Schicht 3: A\_b · R / D mit R E\_s,k** *(chap. 12.8, figure 12.9)*
+**Ressort au pied, dans la couche 3 : A\_b · R / D avec R E\_s,k** *(chap. 12.8, figure 12.9)*
 
 $$
 K_b = \frac{\pi \cdot D \cdot 4.5 \cdot E_{s,k,3}}{4}
 $$
 
-**Gebetteter Stab: längs die Setzung w, quer die Verschiebung y** *(chap. 12.8, figure 12.9; chap. 12.10, figure 12.14)*
+**Barre sur un appui élastique : axialement le tassement w, transversalement le déplacement y** *(chap. 12.8, figure 12.9; chap. 12.10, figure 12.14)*
 
 $$
 EA \cdot w'' = k_l \cdot w \qquad EI \cdot y'''' = -k_s \cdot D \cdot y
@@ -4995,19 +4995,19 @@ $$
 K_{HH} = \frac{1\,\mathrm{MN}}{y_{0,E}}
 $$
 
-**Kopplung: das Moment am eingespannten Kopf je Verschiebung** *(chap. 12.10, figure 12.14)*
+**Couplage : le moment en tête encastrée par déplacement unitaire** *(chap. 12.10, figure 12.14)*
 
 $$
 K_{HM} = \frac{M_{0,E}}{y_{0,E}}
 $$
 
-**Drehfeder, Kopf nicht verschoben: aus k\_h = K\_HH − K\_HM² / K\_MM**
+**Ressort rotationnel, tête non déplacée : d’après k\_h = K\_HH − K\_HM² / K\_MM**
 
 $$
 K_{MM} = \frac{K_{HM}^{2}}{K_{HH} - k_h}
 $$
 
-**Verformungsmodul der Tragsicherheit: hier führt zu wenig Steifigkeit zum Versagen** *(SIA 267:2013, 5.3.2.5)*
+**Module de déformation pour la sécurité structurale : ici, une rigidité trop faible conduit à la rupture** *(SIA 267:2013, 5.3.2.5)*
 
 $$
 E_{s,d} = \frac{E_{s,k}}{\gamma_E} \qquad \gamma_E = 1.5
@@ -5015,27 +5015,27 @@ $$
 
 ### Résistance externe transversale du pieu
 
-Quer zur Achse hält den Pfahl der Boden neben ihm. Gibt der Boden nach, dreht oder verschiebt sich der ganze Pfahl, oder er knickt in einem Gelenk, wo das Moment so gross wird, wie er tragen kann. Die Querkraft, bei der das zuerst geschieht, ist der charakteristische Widerstand quer; der Bemessungswert folgt wie längs mit η\_a und γ\_M,a. Dazu darf der Pfahl den Boden nirgends stärker drücken, als dieser hält: die Bettungskraft aus der Steifigkeit gegen den Erdwiderstand, in jeder Tiefe.
+Transversalement à l’axe, le pieu est retenu par le sol à côté de lui. Si le sol cède, tout le pieu tourne ou se déplace, ou il se plie en une articulation là où le moment atteint ce qu’il peut porter. L’effort tranchant pour lequel cela se produit en premier est la résistance transversale caractéristique ; la valeur de dimensionnement s’en déduit comme en direction axiale avec η\_a et γ\_M,a. De plus, le pieu ne doit nulle part presser le sol plus fort que celui-ci ne le supporte : la réaction du sol issue de la rigidité face à la butée, à chaque profondeur.
 
-**Erddruck drainiert, vorne passiv und hinten aktiv: wirksame Spannungen, ohne Reibung am Pfahl** *(chap. 9.3.5)*
+**Pression des terres drainée, passive devant et active derrière : contraintes effectives, sans frottement sur le pieu** *(chap. 9.3.5)*
 
 $$
 e_p = K_p \cdot \sigma'_v + 2 \cdot c' \cdot \sqrt{K_p} \qquad e_a = \frac{\sigma'_v}{K_p} - \frac{2 \cdot c'}{\sqrt{K_p}} \qquad K_p = \frac{1 + \sin\varphi'}{1 - \sin\varphi'}
 $$
 
-**Erdwiderstand je Meter Pfahl: vor dem schmalen Pfahl auf der dreifachen Breite** *(chap. 10.8)*
+**Butée par mètre de pieu : devant le pieu étroit, sur trois fois sa largeur** *(chap. 10.8)*
 
 $$
 p_{E,k} = b' \cdot \left(e_p - \max\left(0;\ e_a\right)\right) \qquad b' = 3 \cdot D
 $$
 
-**Frei drehbarer Kopf: der ganze Pfahl um s\_r gedreht, oder ein Gelenk in s\_h; s ab Kopf, e = M\_Ed / H\_Ed** *(SIA 267:2013, 9.4.4.2.2)*
+**Tête libre de tourner : tout le pieu tourné autour de s\_r, ou une articulation en s\_h ; s depuis la tête, e = M\_Ed / H\_Ed** *(SIA 267:2013, 9.4.4.2.2)*
 
 $$
 H \cdot \left|s_r + e\right| = \int_0^L p_{E,k} \cdot \left|s - s_r\right| ds \qquad H \cdot \left|s_h + e\right| = M_R + \int_0^{s_h} p_{E,k} \cdot \left(s_h - s\right) ds
 $$
 
-**Der ganze Pfahl verschoben** *(SIA 267:2013, 9.4.4.2.2)*
+**Tout le pieu déplacé** *(SIA 267:2013, 9.4.4.2.2)*
 
 $$
 H = \int_0^L p_{E,k}\, ds
@@ -5047,41 +5047,41 @@ $$
 p_{E,d} = \frac{\eta_{a,tr} \cdot p_{E,k}}{\gamma_{M,a}}
 $$
 
-### Innerer Pfahlwiderstand quer
+### Résistance interne transversale du pieu
 
 Chargé transversalement, le pieu fléchit : à chaque profondeur agissent un moment et un effort tranchant, tels que la rigidité les a calculés. La section doit reprendre les deux – le moment avec l’effort normal à la même profondeur, l’effort tranchant dans le béton avec la spirale ou dans l’acier de l’élément porteur. η\_i réduit les deux résistances, comme dans le sens longitudinal.
 
-**Statische Höhe: bis zum Schwerpunkt der Stäbe in der gezogenen Hälfte** *(SIA 262:2025, 4.3.3.4.2)*
+**Hauteur statique : jusqu’au centre de gravité des barres dans la moitié tendue** *(SIA 262:2025, 4.3.3.4.2)*
 
 $$
 d = \frac{D}{2} + \frac{2 \cdot r_s}{\pi}
 $$
 
-**Hebelarm der inneren Kräfte** *(SIA 262:2025, 4.3.3.4.2)*
+**Bras de levier des forces intérieures** *(SIA 262:2025, 4.3.3.4.2)*
 
 $$
 z = 0.9 \cdot d
 $$
 
-**Breite des Stegs: die Sehne des Kreises auf der Höhe des Druckgurts, die kleinste zwischen den Gurten**
+**Largeur de l’âme : la corde du cercle au niveau de la membrure comprimée, la plus petite entre les membrures**
 
 $$
 b_w = 2 \cdot \sqrt{\left(\frac{D}{2}\right)^{2} - \left(\frac{D}{2} - d + z\right)^{2}}
 $$
 
-**Querschnitt der Wendel: sie kreuzt den Schnitt zweimal**
+**Section de la spirale : elle traverse la coupe deux fois**
 
 $$
 A_{sw} = 2 \cdot \frac{\pi \cdot \varnothing_w^{2}}{4}
 $$
 
-**Widerstand der Wendel: 70 % senkrechter Bügel** *(SIA 262:2025, 4.3.3.4.3, (45); 4.3.3.4.4)*
+**Résistance de la spirale : 70 % des étriers verticaux** *(SIA 262:2025, 4.3.3.4.3, (45); 4.3.3.4.4)*
 
 $$
 V_{Rd,s} = 0.7 \cdot \frac{A_{sw}}{s_w} \cdot z \cdot f_{yd} \cdot \cot \alpha
 $$
 
-**Widerstand der Druckdiagonalen** *(SIA 262:2025, 4.3.3.4.6, (47))*
+**Résistance des bielles de compression** *(SIA 262:2025, 4.3.3.4.6, (47))*
 
 $$
 V_{Rd,c} = b_w \cdot z \cdot k_c \cdot f_{cd} \cdot \sin \alpha \cdot \cos \alpha
@@ -5093,13 +5093,13 @@ $$
 V_{Rd} = \eta_i \cdot \min\left[V_{Rd,s};\ V_{Rd,c}\right]
 $$
 
-**Längszugkraft aus der Querkraft, je zur Hälfte an beiden Gurten: ein Zug in der Achse** *(SIA 262:2025, 4.3.3.4.11, (51))*
+**Force de traction longitudinale due à l’effort tranchant, pour moitié à chaque membrure : une traction dans l’axe** *(SIA 262:2025, 4.3.3.4.11, (51))*
 
 $$
 F_{tVd} = \left|V\right| \cdot \cot \alpha
 $$
 
-**Normalkraft, mit der der Querschnitt biegt**
+**Effort normal avec lequel la section fléchit**
 
 $$
 N_V = N - F_{tVd}
@@ -5325,7 +5325,7 @@ $$
 **Données de la fondation**
 
 $$
-B = 2\,\mathrm{m} \qquad L = 2.5\,\mathrm{m} \qquad q_W = 24\,\mathrm{kN}/\mathrm{m}^{2} \qquad q_E = 196\,\mathrm{kN}/\mathrm{m}^{2} \qquad \text{starr, Punkt K}
+B = 2\,\mathrm{m} \qquad L = 2.5\,\mathrm{m} \qquad q_W = 24\,\mathrm{kN}/\mathrm{m}^{2} \qquad q_E = 196\,\mathrm{kN}/\mathrm{m}^{2} \qquad \text{rigide, point K}
 $$
 
 **Couches**

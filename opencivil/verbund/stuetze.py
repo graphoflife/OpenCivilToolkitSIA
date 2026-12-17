@@ -76,7 +76,7 @@ from enum import Enum
 from functools import cached_property
 from typing import Dict, List, Mapping, Optional, Sequence, Tuple
 
-from opencivil.core.sprache import T
+from opencivil.core.sprache import T, normstelle
 from opencivil.material.basis import Baustoffart
 from opencivil.querschnitt import geometrie as geo
 from opencivil.querschnitt.geometrie import Punkt
@@ -87,9 +87,9 @@ from opencivil.stahlprofile import tabelle
 from opencivil.stahlprofile.formen import I_PROFIL, Bauart
 from opencivil.verbund.querschnitt import NEBEN, Verbundquerschnitt
 
-REFERENZ_ART = "SIA 264:2014, 5.3.1.1; 5.3.2.1; Tabelle 7"
+REFERENZ_ART = normstelle("SIA 264:2014, 5.3.1.1; 5.3.2.1; Tabelle 7")
 REFERENZ_HB = "SIA 264:2014, 5.3.2.3"
-REFERENZ_BEULEN = "SIA 264:2014, 5.3.1.7, Tabelle 6"
+REFERENZ_BEULEN = normstelle("SIA 264:2014, 5.3.1.7, Tabelle 6")
 REFERENZ_BEWEHRUNG = "SIA 264:2014, 5.3.2.2"
 #: (14) im gefuellten Rohr -- ohne Rohr gilt ``qa_verbund_kennzahlen.REFERENZ_14``.
 REFERENZ_N_PL_ROHR = "SIA 264:2014, 5.3.2.4, (14); 5.3.2.5"

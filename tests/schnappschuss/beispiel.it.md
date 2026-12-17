@@ -2019,7 +2019,7 @@ $$
 \gamma = 21\,\mathrm{kN}/\mathrm{m}^{3}
 $$
 
-**Raumlast des Grundwassers, «Wasser»**
+**Carico volumico dell’acqua sotterranea, «Acqua»**
 
 $$
 \gamma_w = \gamma_{fl} = 10\,\mathrm{kN}/\mathrm{m}^{3}
@@ -2081,7 +2081,7 @@ $$
 
 ### Rottura del terreno di fondazione
 
-**Erweiterte Tragfähigkeitsformel** *(cap. 9.2.10)*
+**Formula estesa della capacità portante** *(cap. 9.2.10)*
 
 $$
 \sigma_f = c \, N_c s_c d_c i_c g_c b_c + \sigma_{v,0} \, N_q s_q d_q i_q g_q b_q + \tfrac{1}{2} \gamma_G \, b \, N_{\gamma} s_{\gamma} d_{\gamma} i_{\gamma} g_{\gamma} b_{\gamma} \qquad N_{Rd} = \frac{\sigma_f \cdot b \cdot L}{\gamma_R}
@@ -2089,27 +2089,27 @@ $$
 
 #### Fattori di capacità portante
 
-**Tragfähigkeitsfaktor der seitlichen Auflast** *(cap. 9.2.6)*
+**Fattore di capacità portante del sovraccarico laterale** *(cap. 9.2.6)*
 
 $$
 N_q = e^{\pi \tan \varphi_{eff}} \cdot \tan^{2}\left(45^\circ + \frac{\varphi_{eff}}{2}\right) = e^{\pi \tan 27.51{}^{\circ}} \cdot \tan^{2}\left(45^\circ + \frac{27.51{}^{\circ}}{2}\right) = 13.95
 $$
 
-**Tragfähigkeitsfaktor der Kohäsion** *(cap. 9.2.6)*
+**Fattore di capacità portante della coesione** *(cap. 9.2.6)*
 
 $$
 N_c = \frac{N_q - 1}{\tan \varphi_{eff}} = \frac{13.95 - 1}{\tan 27.51{}^{\circ}} = 24.86
 $$
 
-**Tragfähigkeitsfaktor des Gleitkörpergewichts** *(cap. 9.2.6)*
+**Fattore di capacità portante del peso della massa scivolante** *(cap. 9.2.6)*
 
 $$
 N_{\gamma} = 1.8 \cdot \left(N_q - 1\right) \cdot \tan \varphi_{eff} = 1.8 \cdot \left(13.95 - 1\right) \cdot \tan 27.51{}^{\circ} = 12.14
 $$
 
-#### Gleitkörper und Grundwasser
+#### Massa scivolante e acqua sotterranea
 
-**Reichweite des Gleitkörpers** *(cap. 9.2.10)*
+**Estensione della massa scivolante** *(cap. 9.2.10)*
 
 $$
 \begin{aligned}
@@ -2119,7 +2119,7 @@ $$
 \end{aligned}
 $$
 
-**Tiefe des Gleitkörpers** *(cap. 9.2.10)*
+**Profondità della massa scivolante** *(cap. 9.2.10)*
 
 $$
 \begin{aligned}
@@ -2131,13 +2131,13 @@ $$
 
 > **Ipotesi:** Il terreno è omogeneo fino a H\_Gl sotto il piano di posa della fondazione, come presuppone il libro (Kap. 9.2.10). In presenza di strati, SIA 267:2013, 8.4.4.1, ammette valori mediati con prudenza sugli strati interessati dalla rottura.
 
-**Überlagerung auf Höhe der Sohle, Grundwasser tiefer** *(cap. 9.2.8)*
+**Sovrapressione litostatica alla quota del piano di posa della fondazione, acqua sotterranea più profonda** *(cap. 9.2.8)*
 
 $$
 \sigma_{v,0} = \gamma \cdot t + q_{Ed} = 21\,\mathrm{kN}/\mathrm{m}^{3} \cdot 1.2\,\mathrm{m} + 0\,\mathrm{kPa} = 25.2\,\mathrm{kPa}
 $$
 
-**Abstand des Grundwassers unter der Sohle** *(cap. 9.2.8)*
+**Distanza dell’acqua sotterranea sotto il piano di posa della fondazione** *(cap. 9.2.8)*
 
 $$
 T = t_1 - t = 5\,\mathrm{m} - 1.2\,\mathrm{m} = 3.8\,\mathrm{m}
@@ -2149,45 +2149,45 @@ $$
 T = 3.8\,\mathrm{m} \quad \ge \quad H_{Gl} = 2.92\,\mathrm{m}
 $$
 
-**Raumlast im Gleitkörper, über dem Wasser** *(cap. 9.2.8)*
+**Carico volumico nella massa scivolante, sopra falda** *(cap. 9.2.8)*
 
 $$
 \gamma_G = \gamma = 21\,\mathrm{kN}/\mathrm{m}^{3}
 $$
 
-#### Form, Tiefe, Gelände und Sohle
+#### Forma, profondità, terreno e base
 
-**Formfaktor der Kohäsion** *(cap. 9.2.12)*
+**Fattore di forma della coesione** *(cap. 9.2.12)*
 
 $$
 s_c = 1 + \frac{b}{L} \cdot \frac{N_q}{N_c} = 1 + \frac{2\,\mathrm{m}}{2.5\,\mathrm{m}} \cdot \frac{13.95}{24.86} = 1.45
 $$
 
-**Formfaktor der seitlichen Auflast** *(cap. 9.2.12)*
+**Fattore di forma del sovraccarico laterale** *(cap. 9.2.12)*
 
 $$
 s_q = 1 + \frac{b}{L} \cdot \tan \varphi_{eff} = 1 + \frac{2\,\mathrm{m}}{2.5\,\mathrm{m}} \cdot \tan 27.51{}^{\circ} = 1.42
 $$
 
-**Formfaktor des Gleitkörpergewichts** *(cap. 9.2.12)*
+**Fattore di forma del peso della massa scivolante** *(cap. 9.2.12)*
 
 $$
 s_{\gamma} = 1 - 0.4 \cdot \frac{b}{L} = 1 - 0.4 \cdot \frac{2\,\mathrm{m}}{2.5\,\mathrm{m}} = 0.68
 $$
 
-**Winkel der Einbindetiefe, in Grad** *(cap. 9.2.13)*
+**Misura angolare della profondità di incastro, in gradi** *(cap. 9.2.13)*
 
 $$
 \vartheta_t = \arctan\frac{t}{b} = \arctan\frac{1.2\,\mathrm{m}}{2\,\mathrm{m}} = 31{}^{\circ}
 $$
 
-**Tiefenfaktor der Kohäsion** *(cap. 9.2.13)*
+**Fattore di profondità della coesione** *(cap. 9.2.13)*
 
 $$
 d_c = 1 + 0.007 \cdot \vartheta_t = 1 + 0.007 \cdot 31 = 1.22 \quad \left(\vartheta_t\ \text{in}\ {}^{\circ}\right)
 $$
 
-**Tiefenfaktor der seitlichen Auflast** *(cap. 9.2.13)*
+**Fattore di profondità del sovraccarico laterale** *(cap. 9.2.13)*
 
 $$
 \begin{aligned}
@@ -2197,39 +2197,39 @@ $$
 \end{aligned}
 $$
 
-**Tiefenfaktor des Gleitkörpergewichts** *(cap. 9.2.13)*
+**Fattore di profondità del peso della massa scivolante** *(cap. 9.2.13)*
 
 $$
 d_{\gamma} = 1
 $$
 
-**Geländeneigungsfaktor der Kohäsion** *(cap. 9.2.15)*
+**Fattore di inclinazione del terreno della coesione** *(cap. 9.2.15)*
 
 $$
 g_c = 1 - \frac{\beta}{147^\circ} = 1 - \frac{0{}^{\circ}}{147^\circ} = 1
 $$
 
-**Geländeneigungsfaktor der Auflast und des Gleitkörpers** *(cap. 9.2.15)*
+**Fattore di inclinazione del terreno del sovraccarico e della massa scivolante** *(cap. 9.2.15)*
 
 $$
 g_q = \left(1 - 0.5 \cdot \tan \beta\right)^{5} = \left(1 - 0.5 \cdot \tan 0{}^{\circ}\right)^{5} = 1
 $$
 
-Für das Gleitkörpergewicht gilt derselbe Faktor: g\_γ = g\_q.
+Per il peso della massa scivolante vale lo stesso fattore: g\_γ = g\_q.
 
-**Sohlneigungsfaktor der Kohäsion** *(cap. 9.2.16)*
+**Fattore di inclinazione della base della coesione** *(cap. 9.2.16)*
 
 $$
 b_c = 1 - \frac{\alpha}{147^\circ} = 1 - \frac{0{}^{\circ}}{147^\circ} = 1
 $$
 
-**Sohlneigungsfaktor der seitlichen Auflast** *(cap. 9.2.16)*
+**Fattore di inclinazione della base del sovraccarico laterale** *(cap. 9.2.16)*
 
 $$
 b_q = e^{-0.035 \cdot \alpha \cdot \tan \varphi_{eff}} = e^{-0.035 \cdot 0 \cdot \tan 27.51{}^{\circ}} = 1 \quad \left(\alpha\ \text{in}\ {}^{\circ}\right)
 $$
 
-**Sohlneigungsfaktor des Gleitkörpergewichts** *(cap. 9.2.16)*
+**Fattore di inclinazione della base del peso della massa scivolante** *(cap. 9.2.16)*
 
 $$
 b_{\gamma} = e^{-0.047 \cdot \alpha \cdot \tan \varphi_{eff}} = e^{-0.047 \cdot 0 \cdot \tan 27.51{}^{\circ}} = 1 \quad \left(\alpha\ \text{in}\ {}^{\circ}\right)
@@ -2239,13 +2239,13 @@ $$
 
 #### Rottura del terreno di fondazione – Tragsicherheit
 
-**Neigung der Last** *(cap. 9.2.14)*
+**Inclinazione del carico** *(cap. 9.2.14)*
 
 $$
 \delta_R = \arctan\frac{T_{Ed}}{N_{Ed}} = \arctan\frac{150\,\mathrm{kN}}{1500\,\mathrm{kN}} = 5.7{}^{\circ}
 $$
 
-**Lastneigungsfaktor der seitlichen Auflast** *(cap. 9.2.14)*
+**Fattore di inclinazione del carico del sovraccarico laterale** *(cap. 9.2.14)*
 
 $$
 \begin{aligned}
@@ -2255,13 +2255,13 @@ $$
 \end{aligned}
 $$
 
-**Lastneigungsfaktor der Kohäsion** *(cap. 9.2.14)*
+**Fattore di inclinazione del carico della coesione** *(cap. 9.2.14)*
 
 $$
 i_c = i_q - \frac{1 - i_q}{N_q - 1} = 0.77 - \frac{1 - 0.77}{13.95 - 1} = 0.76
 $$
 
-**Lastneigungsfaktor des Gleitkörpergewichts** *(cap. 9.2.14)*
+**Fattore di inclinazione del carico del peso della massa scivolante** *(cap. 9.2.14)*
 
 $$
 \begin{aligned}
@@ -2271,7 +2271,7 @@ $$
 \end{aligned}
 $$
 
-**Bruchspannung in der Sohle** *(cap. 9.2.10)*
+**Tensione di rottura sul piano di posa della fondazione** *(cap. 9.2.10)*
 
 $$
 \begin{aligned}
@@ -2281,13 +2281,13 @@ $$
 \end{aligned}
 $$
 
-**Grundbruchwiderstand** *(cap. 9.2.11; SIA 267:2013, 8.5.2.1, (29); 8.5.3.5)*
+**Resistenza alla rottura del terreno di fondazione** *(cap. 9.2.11; SIA 267:2013, 8.5.2.1, (29); 8.5.3.5)*
 
 $$
 N_{Rd} = \frac{\max\left[0;\ \sigma_f\right] \cdot b \cdot L}{\gamma_R} = \frac{\max\left[0;\ 568.8\,\mathrm{kPa}\right] \cdot 2\,\mathrm{m} \cdot 2.5\,\mathrm{m}}{1.2} = 2369.8\,\mathrm{kN}
 $$
 
-**Einwirkung gegen Widerstand**
+**Azione rispetto alla resistenza**
 
 $$
 N_{Ed} = 1500\,\mathrm{kN} \quad \le \quad N_{Rd} = 2369.8\,\mathrm{kN}
@@ -2307,13 +2307,13 @@ $$
 
 ### Scorrimento
 
-**Sohlreibungswinkel, charakteristisch** *(SIA 267:2013, 8.4.1.1, (27), (28))*
+**Attrito alla base, valore caratteristico** *(SIA 267:2013, 8.4.1.1, (27), (28))*
 
 $$
 \delta_k = \min\left[k_{\delta} \cdot \varphi'_k;\ 35^\circ\right] = \min\left[1 \cdot 32{}^{\circ};\ 35^\circ\right] = 32{}^{\circ}
 $$
 
-**Sohlreibungswinkel, Bemessungswert** *(SIA 267:2013, 8.5.2.2)*
+**Attrito alla base, valore di dimensionamento** *(SIA 267:2013, 8.5.2.2)*
 
 $$
 \delta_d = \arctan\left(\frac{\tan \delta_k}{\gamma_{\varphi}}\right) = \arctan\left(\frac{\tan 32{}^{\circ}}{1.2}\right) = 27.51{}^{\circ}
@@ -2327,7 +2327,7 @@ $$
 T_{Rd} = \frac{N_{Ed} \cdot \tan \delta_d}{\gamma_R} = \frac{1500\,\mathrm{kN} \cdot \tan 27.51{}^{\circ}}{1.2} = 650.9\,\mathrm{kN}
 $$
 
-**Einwirkung gegen Widerstand**
+**Azione rispetto alla resistenza**
 
 $$
 T_{Ed} = 150\,\mathrm{kN} \quad \le \quad T_{Rd} = 650.9\,\mathrm{kN}
@@ -2433,29 +2433,29 @@ $$
 
 ### Cedimento
 
-**Setzung einer Teilschicht** *(cap. 8.5)*
+**Cedimento di uno strato parziale** *(cap. 8.5)*
 
 $$
 \Delta s = \frac{\bar{J} \, q_W \, \Delta z}{M'_E} + \frac{\bar{J} \, q_E \, \Delta z}{M_E} \qquad \bar{J} = \frac{J_o + J_u}{2} \qquad s = \sum \Delta s
 $$
 
-#### Einflussfaktor unter dem Punkt K
+#### Fattore d’influenza sotto il punto K
 
-Starres Fundament: gerechnet wird im kennzeichnenden Punkt K – dort setzt sich die schlaffe Last so stark, wie sich das starre Fundament im Mittel setzt.
+Fondazione rigida: si calcola nel punto caratteristico K – lì il carico flessibile cede quanto cede in media la fondazione rigida.
 
-**Distanza des Punktes K dall’angolo, lungo L** *(cap. 8.10, figura 8.15)*
+**Distanza del punto K dall’angolo, lungo L** *(cap. 8.10, figura 8.15)*
 
 $$
 x_K = 0.13 \cdot L = 0.13 \cdot 2.5\,\mathrm{m} = 0.33\,\mathrm{m}
 $$
 
-**Distanza des Punktes K dall’angolo, lungo B** *(cap. 8.10, figura 8.15)*
+**Distanza del punto K dall’angolo, lungo B** *(cap. 8.10, figura 8.15)*
 
 $$
 y_K = 0.13 \cdot B = 0.13 \cdot 2\,\mathrm{m} = 0.26\,\mathrm{m}
 $$
 
-**Einflussfaktor nach Boussinesq in der Tiefe z: die vier Rechtecke, die sich im Punkt treffen** *(cap. 3.7, figura 3.15; allegato, tabella A1)*
+**Fattore d’influenza secondo Boussinesq alla profondità z: i quattro rettangoli che si incontrano nel punto** *(cap. 3.7, figura 3.15; allegato, tabella A1)*
 
 $$
 \begin{aligned} J &= J_E(x, y) + J_E(L - x, y) + J_E(x, B - y) + J_E(L - x, B - y) \\ J_E(a, b) &= \frac{1}{2\pi} \left[\arctan\frac{a \, b}{z \, R} + \frac{a \, b \, z}{R} \left(\frac{1}{a^2 + z^2} + \frac{1}{b^2 + z^2}\right)\right] \qquad R = \sqrt{a^2 + b^2 + z^2} \end{aligned}
@@ -2463,9 +2463,9 @@ $$
 
 #### Strati parziali
 
-Jede Schicht in gleich dicke Teilschichten von höchstens Δz\_max = 0.5 m; J an Ober- und Unterkante, gemittelt (Kap. 8.3, Tabelle 8.4). z ab der Sohle.
+Ogni strato in strati parziali di uguale spessore di al massimo Δz\_max = 0.5 m; J al limite superiore e inferiore, mediato (cap. 8.3, tabella 8.4). z a partire dal piano di posa della fondazione.
 
-**Setzung je Teilschicht**
+**Cedimento per strato parziale**
 
 | Strato | $z_o\ [\mathrm{m}]$ | $z_u\ [\mathrm{m}]$ | $J_o$ | $J_u$ | $\bar{J}$ | $\Delta s_W\ [\mathrm{mm}]$ | $\Delta s_E\ [\mathrm{mm}]$ |
 | :--- | ---: | ---: | ---: | ---: | ---: | ---: | ---: |
@@ -2488,7 +2488,7 @@ Jede Schicht in gleich dicke Teilschichten von höchstens Δz\_max = 0.5 m; J an
 | Moräne | $8.00$ | $8.50$ | $0.034$ | $0.031$ | $0.032$ | $0.00$ | $0.03$ |
 | Moräne | $8.50$ | $9.00$ | $0.031$ | $0.028$ | $0.029$ | $0.00$ | $0.03$ |
 
-**Setzung je Schicht**
+**Cedimento per strato**
 
 | Strato | $z_o\ [\mathrm{m}]$ | $z_u\ [\mathrm{m}]$ | $M'_E\ [\mathrm{MN}/\mathrm{m}^{2}]$ | $M_E\ [\mathrm{MN}/\mathrm{m}^{2}]$ | $s_W\ [\mathrm{mm}]$ | $s_E\ [\mathrm{mm}]$ | $s\ [\mathrm{mm}]$ |
 | :--- | ---: | ---: | ---: | ---: | ---: | ---: | ---: |
@@ -2496,17 +2496,17 @@ Jede Schicht in gleich dicke Teilschichten von höchstens Δz\_max = 0.5 m; J an
 | Silt, tonig | $2.00$ | $5.00$ | $45.0$ | $15.0$ | $0.23$ | $5.75$ | $5.98$ |
 | Moräne | $5.00$ | $9.00$ | $250.0$ | $100.0$ | $0.02$ | $0.37$ | $0.38$ |
 
-Am Fuss der untersten Schicht, z = 9.00 m unter der Sohle, kommt noch J = 0.028 der Pressung an; darunter gilt der Baugrund als unzusammendrückbar (Kap. 8.4).
+Alla base dello strato più profondo, z = 9.00 m sotto il piano di posa della fondazione, arriva ancora J = 0.028 della pressione; al di sotto il terreno di fondazione è considerato incomprimibile (cap. 8.4).
 
-#### Setzung gegen zulässige Setzung
+#### Cedimento rispetto al cedimento ammissibile
 
-**Setzung aus Wiederbelastung** *(cap. 8.5)*
+**Cedimento da ricarico** *(cap. 8.5)*
 
 $$
 s_W = \sum \Delta s_W = 0.4\,\mathrm{mm}
 $$
 
-**Setzung aus Erstbelastung** *(cap. 8.5)*
+**Cedimento da primo carico** *(cap. 8.5)*
 
 $$
 s_E = \sum \Delta s_E = 9.5\,\mathrm{mm}
@@ -2518,7 +2518,7 @@ $$
 s = s_W + s_E = 0.4\,\mathrm{mm} + 9.5\,\mathrm{mm} = 9.9\,\mathrm{mm}
 $$
 
-**Setzung gegen zulässige Setzung**
+**Cedimento rispetto al cedimento ammissibile**
 
 $$
 s = 9.9\,\mathrm{mm} \quad \le \quad s_{zul} = 25\,\mathrm{mm}
@@ -2682,7 +2682,7 @@ $$
 E_{s,k,3} = 120\,\mathrm{MN}/\mathrm{m}^{2}
 $$
 
-**Raumlast des Grundwassers, «Wasser»**
+**Carico volumico dell’acqua sotterranea, «Acqua»**
 
 $$
 \gamma_w = \gamma_{fl} = 10\,\mathrm{kN}/\mathrm{m}^{3}
@@ -2692,19 +2692,19 @@ $$
 
 #### Fusto
 
-**Umfang des Pfahls**
+**Perimetro del palo**
 
 $$
 U = \pi \cdot D = \pi \cdot 900\,\mathrm{mm} = 2.827\,\mathrm{m}
 $$
 
-**Wirksame Spannung aus dem Gewicht des Bodens darüber** *(cap. 12.5)*
+**Tensione efficace dovuta al peso del terreno soprastante** *(cap. 12.5)*
 
 $$
 \sigma'_v(z) = \sum \gamma_i \, t_i - u(z) \qquad u(z) = \gamma_w \cdot \max\left(0;\ z - t_w\right)
 $$
 
-**Mantelreibung drainiert, σ'\_v in der Mitte des Stücks** *(cap. 12.5)*
+**Attrito laterale drenato, σ'\_v al centro del tratto** *(cap. 12.5)*
 
 $$
 q_{s,k} = K \cdot \sigma'_v \cdot \tan\delta \qquad \delta = k_{\delta} \cdot \varphi'_k
@@ -2712,7 +2712,7 @@ $$
 
 Il fusto va dalla testa a 1.50 m fino al piede a 13.50 m sotto la superficie del terreno; un tratto per strato, diviso al livello della falda. Sopra la testa il terreno agisce solo come sovraccarico.
 
-**Mantelreibung je Stück**
+**Attrito laterale per tratto**
 
 | Strato | $z_o\ [\mathrm{m}]$ | $z_u\ [\mathrm{m}]$ | $h\ [\mathrm{m}]$ | $\sigma'_v\ [\mathrm{kPa}]$ | $q_{s,k}\ [\mathrm{kPa}]$ | $h \cdot q_{s,k}\ [\mathrm{kN/m}]$ |
 | :--- | ---: | ---: | ---: | ---: | ---: | ---: |
@@ -2721,7 +2721,7 @@ Il fusto va dalla testa a 1.50 m fino al piede a 13.50 m sotto la superficie del
 | 2: Kies, sandig | $3.00$ | $8.00$ | $5.00$ | $86.5$ | $25.7$ | $128.4$ |
 | 3: Moräne | $8.00$ | $13.50$ | $5.50$ | $147.0$ | $43.8$ | $240.8$ |
 
-**Mantelwiderstand** *(cap. 12.5; SIA 267:2013, 9.4.4.1.1)*
+**Resistenza del fusto** *(cap. 12.5; SIA 267:2013, 9.4.4.1.1)*
 
 $$
 R_{s,k} = U \cdot \sum h \, q_{s,k} = 2.827\,\mathrm{m} \cdot 383.6\,\mathrm{kN}/\mathrm{m} = 1085\,\mathrm{kN}
@@ -2729,63 +2729,63 @@ $$
 
 #### Piede
 
-**Fläche des Fusses**
+**Area del piede**
 
 $$
 A_b = \frac{\pi \cdot D^{2}}{4} = \frac{\pi \cdot \left(900\,\mathrm{mm}\right)^{2}}{4} = 0.636\,\mathrm{m}^{2}
 $$
 
-Der Fuss steht in 13.50 m unter Terrain in Schicht 3, Moräne; sie reicht noch 9.50 m tiefer.
+Il piede si trova 13.50 m sotto la superficie del terreno nello strato 3, Moräne; esso prosegue ancora 9.50 m più in basso.
 
-> **Ipotesi:** Lo strato sotto il piede è abbastanza spesso perché il piede non lo punzoni – il presupposto della resistenza alla punta (Kap. 12.5).
+> **Ipotesi:** Lo strato sotto il piede è abbastanza spesso perché il piede non lo punzoni – il presupposto della resistenza alla punta (cap. 12.5).
 
-Örtliches Abscheren: bis der Boden am Fuss ganz bricht, müsste sich der Pfahl stark setzen. Darum zählen nur 2/3 von φ'\_k und c'\_k (Kap. 9.2.7, 12.5).
+Taglio locale: prima che il terreno al piede si rompa del tutto, il palo dovrebbe cedere fortemente. Per questo contano solo 2/3 di φ'\_k e c'\_k (cap. 9.2.7, 12.5).
 
 > **Ipotesi:** Il libro non prevede poi alcuna ulteriore sicurezza sulla resistenza alla punta; qui valgono comunque η\_a e γ\_M,a della norma. X viene letto con φ'\_k, non con i suoi 2/3 – entrambi per impostazione, non verificati nella norma.
 
-**Reibungswinkel für örtliches Abscheren** *(cap. 9.2.7, 12.5)*
+**Angolo di attrito interno per il taglio locale** *(cap. 9.2.7, 12.5)*
 
 $$
 \varphi^{*} = \tfrac{2}{3} \cdot \varphi'_{k,3} = \tfrac{2}{3} \cdot 36{}^{\circ} = 24{}^{\circ}
 $$
 
-**Kohäsion für örtliches Abscheren** *(cap. 9.2.7, 12.5)*
+**Coesione per il taglio locale** *(cap. 9.2.7, 12.5)*
 
 $$
 c^{*} = \tfrac{2}{3} \cdot c'_{k,3} = \tfrac{2}{3} \cdot 5\,\mathrm{kPa} = 3.3\,\mathrm{kPa}
 $$
 
-**Tragfähigkeitsfaktor der seitlichen Auflast** *(cap. 9.2.6)*
+**Fattore di capacità portante del sovraccarico laterale** *(cap. 9.2.6)*
 
 $$
 N_q = e^{\pi \tan \varphi^{*}} \cdot \tan^{2}\left(45^\circ + \frac{\varphi^{*}}{2}\right) = e^{\pi \tan 24{}^{\circ}} \cdot \tan^{2}\left(45^\circ + \frac{24{}^{\circ}}{2}\right) = 9.6
 $$
 
-**Tragfähigkeitsfaktor der Kohäsion** *(cap. 9.2.6)*
+**Fattore di capacità portante della coesione** *(cap. 9.2.6)*
 
 $$
 N_c = \frac{N_q - 1}{\tan \varphi^{*}} = \frac{9.6 - 1}{\tan 24{}^{\circ}} = 19.32
 $$
 
-**Einbindung in die Schicht am Fuss** *(cap. 12.4, figura 12.3)*
+**Penetrazione nello strato al piede** *(cap. 12.4, figura 12.3)*
 
 $$
 h = z_F - z_{o,3} = 13.5\,\mathrm{m} - 8\,\mathrm{m} = 5.5\,\mathrm{m}
 $$
 
-**Form- und Tiefenfaktor, abgelesen nach φ'\_k und h/D** *(cap. 12.5, figura 12.4)*
+**Fattore di forma e di profondità, letto in funzione di φ'\_k e h/D** *(cap. 12.5, figura 12.4)*
 
 $$
 X = X\left(\varphi'_{k,3}, \tfrac{h}{D}\right) = X\left(36{}^{\circ}, \tfrac{5.5\,\mathrm{m}}{900\,\mathrm{mm}}\right) = 2.63
 $$
 
-**Wirksame Spannung am Fuss** *(cap. 12.5)*
+**Tensione efficace al piede** *(cap. 12.5)*
 
 $$
 \sigma'_{v,F} = \sum \gamma_i \, t_i - u = 180\,\mathrm{kPa}
 $$
 
-**Spitzendruck, drainiert** *(cap. 12.5, figura 12.4)*
+**Resistenza alla punta, drenata** *(cap. 12.5, figura 12.4)*
 
 $$
 \begin{aligned}
@@ -2795,29 +2795,29 @@ $$
 \end{aligned}
 $$
 
-**Spitzenwiderstand** *(cap. 12.5, figura 12.4; SIA 267:2013, 9.4.4.1.1)*
+**Resistenza al piede** *(cap. 12.5, figura 12.4; SIA 267:2013, 9.4.4.1.1)*
 
 $$
 R_{b,k} = A_b \cdot q_{b,k} = 0.636\,\mathrm{m}^{2} \cdot 4714\,\mathrm{kPa} = 2999\,\mathrm{kN}
 $$
 
-#### Charakteristischer äusserer Widerstand
+#### Resistenza esterna caratteristica
 
-**Äusserer Widerstand auf Druck, charakteristisch** *(SIA 267:2013, 9.4.4.1.1, (41); 9.4.4.1.6)*
+**Resistenza esterna a compressione, caratteristica** *(SIA 267:2013, 9.4.4.1.1, (41); 9.4.4.1.6)*
 
 $$
 R_{a,k} = R_{b,k} + R_{s,k} = 2999\,\mathrm{kN} + 1085\,\mathrm{kN} = 4084\,\mathrm{kN}
 $$
 
-**Äusserer Widerstand auf Zug, charakteristisch: nur der Mantel** *(SIA 267:2013, 9.4.4.1.1)*
+**Resistenza esterna a trazione, caratteristica: solo il fusto** *(SIA 267:2013, 9.4.4.1.1)*
 
 $$
 R_{a,k,Z} = R_{s,k} = 1085\,\mathrm{kN}
 $$
 
-> **Ipotesi:** Auf Zug trägt nur der Mantel, mit derselben Mantelreibung wie auf Druck – nach Vorgabe, nicht nachgeschlagen. Ein Zugpfahl muss die Zugkraft über seine ganze Länge tragen (SIA 267:2013, 9.5.3.4.2).
+> **Ipotesi:** A trazione porta solo il fusto, con lo stesso attrito laterale che a compressione – per impostazione, non verificato nella norma. Un palo a trazione deve portare la forza di trazione su tutta la sua lunghezza (SIA 267:2013, 9.5.3.4.2).
 
-#### Bemessungswert auf Druck
+#### Valore di dimensionamento a compressione
 
 > **Ipotesi:** η\_a è il valore limite per «Calcolo». Il valore limite vale se R\_a,k è determinato in modo molto affidabile; altrimenti η\_a è minore (SIA 267:2013, 9.5.2.2.6).
 
@@ -2833,7 +2833,7 @@ $$
 R_{a,d} = \frac{\eta_a \cdot R_{a,k}}{\gamma_{M,a}} = \frac{0.7 \cdot 4084\,\mathrm{kN}}{1.3} = 2199\,\mathrm{kN}
 $$
 
-#### Bemessungswert auf Zug
+#### Valore di dimensionamento a trazione
 
 **Coefficiente di resistenza a trazione** *(SIA 267:2013, 9.5.2.2.4, (44))*
 
@@ -2849,7 +2849,7 @@ $$
 
 #### Äusserer Widerstand – Tragsicherheit
 
-**Einwirkung gegen Widerstand auf Druck**
+**Azione rispetto alla resistenza a compressione**
 
 $$
 N_{Ed} = 2000\,\mathrm{kN} \quad \le \quad R_{a,d} = 2199\,\mathrm{kN}
@@ -2899,29 +2899,29 @@ $$
 
 ### Resistenza interna
 
-Einzugeben ist der kleinste Querschnitt längs des Pfahls (SIA 267:2013, 9.5.2.4.5).
+Va inserita la sezione minima lungo il palo (SIA 267:2013, 9.5.2.4.5).
 
 #### Sezione
 
-**Fläche des Pfahlquerschnitts** *(SIA 267:2013, 9.5.2.4.7)*
+**Area della sezione del palo** *(SIA 267:2013, 9.5.2.4.7)*
 
 $$
 A_c = \frac{\pi \cdot D^{2}}{4} = \frac{\pi \cdot \left(900\,\mathrm{mm}\right)^{2}}{4} = 636173\,\mathrm{mm}^{2}
 $$
 
-**Fläche der Längsbewehrung**
+**Area dell’armatura longitudinale**
 
 $$
 A_s = n \cdot \frac{\pi \cdot \varnothing_l^{2}}{4} = 12 \cdot \frac{\pi \cdot \left(20\,\mathrm{mm}\right)^{2}}{4} = 3770\,\mathrm{mm}^{2}
 $$
 
-**Radius des Kreises, auf dem die Längsstäbe liegen**
+**Raggio del cerchio su cui si trovano le barre longitudinali**
 
 $$
 r_s = \frac{D}{2} - c - \varnothing_w - \frac{\varnothing_l}{2} = \frac{900\,\mathrm{mm}}{2} - 75\,\mathrm{mm} - 10\,\mathrm{mm} - \frac{20\,\mathrm{mm}}{2} = 355\,\mathrm{mm}
 $$
 
-Die 12 Stäbe liegen gleichmässig auf diesem Kreis; sie verdrängen den Beton, in dem sie liegen.
+Le 12 barre sono distribuite uniformemente su questo cerchio; esse sostituiscono il calcestruzzo in cui si trovano.
 
 **Werkstoffgesetz C30/37, Bemessungswerte: Beiwert der Parabel** *(SIA 262:2025, 4.2.1.6, (27); limite inferiore 1 per impostazione)*
 
@@ -2953,27 +2953,27 @@ $$
 f_{yd} = 435\,\mathrm{N}/\mathrm{mm}^{2} \quad f_{yd}^{-} = 435\,\mathrm{N}/\mathrm{mm}^{2} \quad E_s = 200000\,\mathrm{N}/\mathrm{mm}^{2} \quad \varepsilon_{ud} = 4.5\,\%
 $$
 
-#### Materialwiderstand auf Druck
+#### Resistenza del materiale a compressione
 
-**Dehnung im Bruchzustand auf Druck, über den Querschnitt gleich**
+**Deformazione specifica a rottura a compressione, uniforme sulla sezione**
 
 $$
 \varepsilon = -2\,\text{‰}
 $$
 
-**Tensione nell’acciaio a Compressione, in valore assoluto**
+**Tensione nell’acciaio a compressione, in valore assoluto**
 
 $$
 \sigma_s = 400\,\mathrm{N}/\mathrm{mm}^{2}
 $$
 
-**Spannung im Beton auf Druck, als Betrag**
+**Tensione nel calcestruzzo a compressione, in valore assoluto**
 
 $$
 \sigma_c = 20\,\mathrm{N}/\mathrm{mm}^{2}
 $$
 
-**Materialwiderstand auf Druck: Beton ohne die Stäbe, dazu die Stäbe** *(SIA 267:2013, 9.5.2.4.2)*
+**Resistenza del materiale a compressione: calcestruzzo senza le barre, più le barre** *(SIA 267:2013, 9.5.2.4.2)*
 
 $$
 \begin{aligned}
@@ -2983,23 +2983,23 @@ $$
 \end{aligned}
 $$
 
-#### Materialwiderstand auf Zug
+#### Resistenza del materiale a trazione
 
-**Dehnung im Bruchzustand auf Zug, über den Querschnitt gleich**
+**Deformazione specifica a rottura a trazione, uniforme sulla sezione**
 
 $$
 \varepsilon = 45\,\text{‰}
 $$
 
-**Tensione nell’acciaio a Zug, in valore assoluto**
+**Tensione nell’acciaio a trazione, in valore assoluto**
 
 $$
 \sigma_s = 435\,\mathrm{N}/\mathrm{mm}^{2}
 $$
 
-Auf Zug trägt der Beton nichts.
+A trazione il calcestruzzo non porta nulla.
 
-**Materialwiderstand auf Zug: nur der Stahl** *(SIA 267:2013, 9.5.2.4.2)*
+**Resistenza del materiale a trazione: solo l’acciaio** *(SIA 267:2013, 9.5.2.4.2)*
 
 $$
 R_{mat,d,Z} = A_s \cdot \sigma_s = 3770\,\mathrm{mm}^{2} \cdot 435\,\mathrm{N}/\mathrm{mm}^{2} = 1639\,\mathrm{kN}
@@ -3007,13 +3007,13 @@ $$
 
 #### Valore di dimensionamento
 
-**Resistenza interna a Compressione, valore di dimensionamento** *(SIA 267:2013, 9.5.2.4.1, (50))*
+**Resistenza interna a compressione, valore di dimensionamento** *(SIA 267:2013, 9.5.2.4.1, (50))*
 
 $$
 R_{i,d} = \eta_i \cdot R_{mat,d} = 0.8 \cdot 14156\,\mathrm{kN} = 11325\,\mathrm{kN}
 $$
 
-**Resistenza interna a Zug, valore di dimensionamento** *(SIA 267:2013, 9.5.2.4.1, (50))*
+**Resistenza interna a trazione, valore di dimensionamento** *(SIA 267:2013, 9.5.2.4.1, (50))*
 
 $$
 R_{i,d,Z} = \eta_i \cdot R_{mat,d,Z} = 0.8 \cdot 1639\,\mathrm{kN} = 1311\,\mathrm{kN}
@@ -3023,7 +3023,7 @@ $$
 
 #### Innerer Widerstand – Tragsicherheit
 
-**Einwirkung gegen Widerstand auf Druck**
+**Azione rispetto alla resistenza a compressione**
 
 $$
 N_{Ed} = 2000\,\mathrm{kN} \quad \le \quad R_{i,d} = 11325\,\mathrm{kN}
@@ -3053,13 +3053,13 @@ $$
 
 > **Ipotesi:** Il calcestruzzo non fessurato e senza l’armatura, con E\_cm – per impostazione, non verificato nella norma. Fessurato, il palo è più cedevole: gli spostamenti aumentano, i momenti diminuiscono leggermente.
 
-**Dehnsteifigkeit des Pfahls**
+**Rigidezza assiale del palo**
 
 $$
 EA = E_{cm} \cdot \frac{\pi \cdot D^{2}}{4} = 33620\,\mathrm{N}/\mathrm{mm}^{2} \cdot \frac{\pi \cdot \left(900\,\mathrm{mm}\right)^{2}}{4} = 21388\,\mathrm{MN}
 $$
 
-**Biegesteifigkeit des Pfahls**
+**Rigidezza flessionale del palo**
 
 $$
 EI = E_{cm} \cdot \frac{\pi \cdot D^{4}}{64} = 33620\,\mathrm{N}/\mathrm{mm}^{2} \cdot \frac{\pi \cdot \left(900\,\mathrm{mm}\right)^{4}}{64} = 1082.8\,\mathrm{MNm}^{2}
@@ -3067,27 +3067,27 @@ $$
 
 #### Fondazione elastica
 
-**Feder am Mantel je Meter Pfahl, für Bohrpfähle** *(cap. 12.8, figura 12.9)*
+**Molla sul fusto per metro di palo, per i pali trivellati** *(cap. 12.8, figura 12.9)*
 
 $$
 k_l = B \cdot \pi \cdot D \qquad B = 0.42 \cdot E_{s,k}
 $$
 
-**Bettung quer, je Meter Pfahl** *(SIA 267:2013, 9.5.4.5, (53))*
+**Fondazione elastica trasversale, per metro di palo** *(SIA 267:2013, 9.5.4.5, (53))*
 
 $$
 k_s = \frac{E_{s,k}}{D} \qquad k_s \cdot D = E_{s,k}
 $$
 
-**Bettung quer nahe dem Terrain abgemindert, z ab Terrain** *(SIA 267:2013, 9.5.4.5)*
+**Fondazione elastica trasversale ridotta vicino alla superficie del terreno, z dalla superficie del terreno** *(SIA 267:2013, 9.5.4.5)*
 
 $$
 k_s(z) = k_s \cdot \min\left(1;\ \frac{z}{t_{red}}\right)
 $$
 
-> **Ipotesi:** La norma non dice come la fondazione elastica diminuisca vicino alla superficie del terreno; qui lineare da zero in superficie fino al valore pieno in t\_red – per impostazione, non verificato nella norma. In superficie il terreno non trattiene il palo (Kap. 12.10, Bild 12.14).
+> **Ipotesi:** La norma non dice come la fondazione elastica diminuisca vicino alla superficie del terreno; qui lineare da zero in superficie fino al valore pieno in t\_red – per impostazione, non verificato nella norma. In superficie il terreno non trattiene il palo (cap. 12.10, figura 12.14).
 
-**Federn je Schicht, charakteristisch, ohne Abminderung**
+**Molle per strato, caratteristiche, senza riduzione**
 
 | Strato | $z_o\ [\mathrm{m}]$ | $z_u\ [\mathrm{m}]$ | $E_{s,k}\ [\mathrm{MN/m^2}]$ | $k_l\ [\mathrm{MN/m^2}]$ | $k_s\ [\mathrm{MN/m^3}]$ |
 | :--- | ---: | ---: | ---: | ---: | ---: |
@@ -3095,27 +3095,27 @@ $$
 | 2: Kies, sandig | $2.00$ | $8.00$ | $60$ | $71.3$ | $66.7$ |
 | 3: Moräne | $8.00$ | $13.50$ | $120$ | $142.5$ | $133.3$ |
 
-Strato 1: l’attrito laterale è inserito pari a zero, il fusto lì non porta – nemmeno una molla assiale. Cassan conta solo lo strato in cui il palo porta (Kap. 12.8, fig. 12.9).
+Strato 1: l’attrito laterale è inserito pari a zero, il fusto lì non porta – nemmeno una molla assiale. Cassan conta solo lo strato in cui il palo porta (cap. 12.8, figura 12.9).
 
-**Feder am Fuss, in Schicht 3: A\_b · R / D mit R = 4.5 · E\_s,k** *(cap. 12.8, figura 12.9)*
+**Molla al piede, nello strato 3: A\_b · R / D con R = 4.5 · E\_s,k** *(cap. 12.8, figura 12.9)*
 
 $$
 K_b = \frac{\pi \cdot D \cdot 4.5 \cdot E_{s,k,3}}{4} = \frac{\pi \cdot 900\,\mathrm{mm} \cdot 4.5 \cdot 120\,\mathrm{MN}/\mathrm{m}^{2}}{4} = 381.7\,\mathrm{MN}/\mathrm{m}
 $$
 
-Der Fuss drückt nur: auf Zug hat er keine Feder.
+Il piede lavora solo a compressione: a trazione non ha alcuna molla.
 
-#### Federn am Kopf
+#### Molle in testa
 
-**Gebetteter Stab: längs die Setzung w, quer die Verschiebung y** *(cap. 12.8, figura 12.9; cap. 12.10, figura 12.14)*
+**Asta su una fondazione elastica: in senso assiale il cedimento w, in senso trasversale lo spostamento y** *(cap. 12.8, figura 12.9; cap. 12.10, figura 12.14)*
 
 $$
 EA \cdot w'' = k_l \cdot w \qquad EI \cdot y'''' = -k_s \cdot D \cdot y
 $$
 
-Gelöst mit finiten Elementen: Knoten an jeder Grenze einer Schicht und bei t\_red, dazwischen gleich weit, längs mit linearem, quer mit kubischem Ansatz; die abgeminderte Bettung wächst in jedem Element linear. Mit dem charakteristischen Verformungsmodul (SIA 267:2013, 5.3.2.8), unter einer Probelast von 1 MN am Kopf – das System ist linear, jede Last gibt dieselbe Feder.
+Risolto con elementi finiti: nodi a ogni limite di strato e a t\_red, equidistanti nel mezzo, con funzioni di forma lineari in senso assiale e cubiche in senso trasversale; la fondazione elastica ridotta cresce linearmente in ogni elemento. Con il modulo di deformazione caratteristico (SIA 267:2013, 5.3.2.8), sotto un carico di prova di 1 MN in testa – il sistema è lineare, ogni carico dà la stessa molla.
 
-**Länge der Elemente, höchstens**
+**Lunghezza degli elementi, al massimo**
 
 $$
 \Delta z = 0.1\,\mathrm{m}
@@ -3145,7 +3145,7 @@ $$
 k_{v,Z} = \frac{1\,\mathrm{MN}}{w_{0,Z}} = \frac{1\,\mathrm{MN}}{1.069\,\mathrm{mm}} = 936\,\mathrm{MN}/\mathrm{m}
 $$
 
-**Verschiebung des frei drehbaren Kopfs unter H = 1 MN**
+**Spostamento della testa libera di ruotare sotto H = 1 MN**
 
 $$
 y_0 = 15.092\,\mathrm{mm}
@@ -3157,13 +3157,13 @@ $$
 k_h = \frac{1\,\mathrm{MN}}{y_0} = \frac{1\,\mathrm{MN}}{15.092\,\mathrm{mm}} = 66.26\,\mathrm{MN}/\mathrm{m}
 $$
 
-**Verschiebung des eingespannten Kopfs unter H = 1 MN**
+**Spostamento della testa incastrata sotto H = 1 MN**
 
 $$
 y_{0,E} = 6.67\,\mathrm{mm}
 $$
 
-**Moment am eingespannten Kopf unter H = 1 MN**
+**Momento in testa incastrata sotto H = 1 MN**
 
 $$
 M_{0,E} = -1.663\,\mathrm{MNm}
@@ -3175,23 +3175,23 @@ $$
 K_{HH} = \frac{1\,\mathrm{MN}}{y_{0,E}} = \frac{1\,\mathrm{MN}}{6.67\,\mathrm{mm}} = 149.93\,\mathrm{MN}/\mathrm{m}
 $$
 
-**Kopplung: das Moment am eingespannten Kopf je Verschiebung** *(cap. 12.10, figura 12.14)*
+**Accoppiamento: il momento in testa incastrata per spostamento unitario** *(cap. 12.10, figura 12.14)*
 
 $$
 K_{HM} = \frac{M_{0,E}}{y_{0,E}} = \frac{-1.663\,\mathrm{MNm}}{6.67\,\mathrm{mm}} = -249.35\,\mathrm{MN}
 $$
 
-**Drehfeder, Kopf nicht verschoben: aus k\_h = K\_HH − K\_HM² / K\_MM**
+**Molla rotazionale, testa non spostata: da k\_h = K\_HH − K\_HM² / K\_MM**
 
 $$
 K_{MM} = \frac{K_{HM}^{2}}{K_{HH} - k_h} = \frac{\left(-249.35\,\mathrm{MN}\right)^{2}}{149.93\,\mathrm{MN}/\mathrm{m} - 66.26\,\mathrm{MN}/\mathrm{m}} = 743.14\,\mathrm{MNm}/\mathrm{rad}
 $$
 
-K\_HH, K\_HM und K\_MM bilden die Steifigkeitsmatrix des Kopfs: H = K\_HH · y + K\_HM · θ, M = K\_HM · y + K\_MM · θ. Das Moment dreht wie H, wenn es über dem Kopf angreift; K\_HM ist darum negativ.
+K\_HH, K\_HM e K\_MM formano la matrice di rigidezza della testa: H = K\_HH · y + K\_HM · θ, M = K\_HM · y + K\_MM · θ. Il momento ruota nello stesso verso di H quando agisce sopra la testa; K\_HM è quindi negativo.
 
-#### Verformungen und Schnittkräfte je Kombination
+#### Deformazioni e sollecitazioni per combinazione
 
-**Verformungsmodul der Tragsicherheit: hier führt zu wenig Steifigkeit zum Versagen** *(SIA 267:2013, 5.3.2.5)*
+**Modulo di deformazione per la sicurezza strutturale: qui una rigidezza troppo bassa porta alla rottura** *(SIA 267:2013, 5.3.2.5)*
 
 $$
 E_{s,d} = \frac{E_{s,k}}{\gamma_E} \qquad \gamma_E = 1.5
@@ -3201,13 +3201,13 @@ $$
 
 > **Ipotesi:** Assiale e trasversale separati: lo sforzo normale non amplifica la flessione. Se l’effetto non cresce in proporzione al carico, ad esempio per effetti del secondo ordine, la norma richiede un’indagine specifica (SIA 267:2013, 9.5.3.4.3) – qui per impostazione, non verificato nella norma, senza di essa.
 
-**Längs: Setzung des Kopfs und Kraft am Fuss**
+**Assiale: cedimento della testa e forza al piede**
 
 | Combinazione | $N_{Ed}\ [\mathrm{kN}]$ | $w_0\ [\mathrm{mm}]$ | $N_b\ [\mathrm{kN}]$ |
 | :--- | ---: | ---: | ---: |
 | Tragsicherheit | $2000$ | $2.46$ | $436$ |
 
-**Quer: am Kopf und die grössten Werte über die Tiefe, z ab Terrain**
+**Trasversale: in testa e i valori massimi lungo la profondità, z dalla superficie del terreno**
 
 | Combinazione | $H_{Ed}\ [\mathrm{kN}]$ | $M_{Ed}\ [\mathrm{kNm}]$ | $y_0\ [\mathrm{mm}]$ | $\theta_0\ [\mathrm{mrad}]$ | $M_{max}\ [\mathrm{kNm}]$ | $z\ [\mathrm{m}]$ | $\vert V\vert _{max}\ [\mathrm{kN}]$ | $\vert p\vert _{max}\ [\mathrm{kN/m^2}]$ |
 | :--- | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: |
@@ -3217,13 +3217,13 @@ $$
 
 #### Spinta passiva
 
-**Erddruck drainiert, vorne passiv und hinten aktiv: wirksame Spannungen, ohne Reibung am Pfahl** *(cap. 9.3.5)*
+**Spinta delle terre drenata, passiva davanti e attiva dietro: tensioni efficaci, senza attrito sul palo** *(cap. 9.3.5)*
 
 $$
 e_p = K_p \cdot \sigma'_v + 2 \cdot c' \cdot \sqrt{K_p} \qquad e_a = \frac{\sigma'_v}{K_p} - \frac{2 \cdot c'}{\sqrt{K_p}} \qquad K_p = \frac{1 + \sin\varphi'}{1 - \sin\varphi'}
 $$
 
-**Erdwiderstand je Meter Pfahl: vor dem schmalen Pfahl auf der dreifachen Breite** *(cap. 10.8)*
+**Spinta passiva per metro di palo: davanti al palo stretto, su una larghezza tripla** *(cap. 10.8)*
 
 $$
 p_{E,k} = b' \cdot \left(e_p - \max\left(0;\ e_a\right)\right) \qquad b' = 3 \cdot D
@@ -3231,7 +3231,7 @@ $$
 
 > **Ipotesi:** Dietro, il terreno spinge attivamente dove e\_a è positivo, altrimenti si apre un distacco; entrambe le pressioni agiscono su 3 · D – per impostazione, non verificato nella norma. Il libro indica questa larghezza per la pressione passiva davanti a una trave stretta. Così, in condizioni non drenate, σ\_v si annulla tra davanti e dietro, e p\_E,k non cresce senza limite con la profondità.
 
-**Erdwiderstand am Pfahl, charakteristisch, z ab Terrain – geteilt an den Schichten, am Wasser und wo e\_a null wird**
+**Spinta passiva sul palo, caratteristica, z dalla superficie del terreno – suddivisa agli strati, all’acqua e dove e\_a si annulla**
 
 | Strato | $z_o\ [\mathrm{m}]$ | $z_u\ [\mathrm{m}]$ | $p_{E,k,o}\ [\mathrm{kN/m}]$ | $p_{E,k,u}\ [\mathrm{kN/m}]$ |
 | :--- | ---: | ---: | ---: | ---: |
@@ -3240,42 +3240,42 @@ $$
 | 2: Kies, sandig | $3.00$ | $8.00$ | $518$ | $1002$ |
 | 3: Moräne | $8.00$ | $13.50$ | $1172$ | $1813$ |
 
-#### Brüche
+#### Rotture
 
-**Frei drehbarer Kopf: der ganze Pfahl um s\_r gedreht, oder ein Gelenk in s\_h; s ab Kopf, e = M\_Ed / H\_Ed** *(SIA 267:2013, 9.4.4.2.2)*
+**Testa libera di ruotare: tutto il palo ruotato attorno a s\_r, oppure una cerniera in s\_h; s dalla testa, e = M\_Ed / H\_Ed** *(SIA 267:2013, 9.4.4.2.2)*
 
 $$
 H \cdot \left|s_r + e\right| = \int_0^L p_{E,k} \cdot \left|s - s_r\right| ds \qquad H \cdot \left|s_h + e\right| = M_R + \int_0^{s_h} p_{E,k} \cdot \left(s_h - s\right) ds
 $$
 
-**Der ganze Pfahl verschoben** *(SIA 267:2013, 9.4.4.2.2)*
+**Tutto il palo spostato** *(SIA 267:2013, 9.4.4.2.2)*
 
 $$
 H = \int_0^L p_{E,k}\, ds
 $$
 
-Je Mechanismus leistet die Last dieselbe Arbeit, die Boden und Gelenke verzehren. s\_r und s\_h liegen dort, wo H am kleinsten wird, gesucht auf Knoten höchstens 1 cm auseinander; unter einem Gelenk steht der Pfahl still. Der kleinste Bruch ist R\_tr,k.
+Per ogni meccanismo il carico compie lo stesso lavoro che il terreno e le cerniere dissipano. s\_r e s\_h si trovano dove H diventa minimo, cercati su nodi distanti al massimo 1 cm; sotto una cerniera il palo resta fermo. La rottura minima è R\_tr,k.
 
 > **Ipotesi:** I meccanismi, usuali per i pali corti e lunghi, sono scelti per impostazione, non verificati nella norma: la norma chiede solo di determinare R\_tr,k dalla spinta passiva e dalla resistenza interna. La resistenza alla flessione vi conta come valore caratteristico, moltiplicata per η\_i.
 
 > **Ipotesi:** γ\_M,a = 1.4 è, trasversalmente, di regola il valore minimo; la norma chiede di determinare il valore di dimensionamento caso per caso. La reazione del terreno è confrontata con la spinta passiva con gli stessi coefficienti – entrambi per impostazione, non verificati nella norma.
 
-#### Äusserer Widerstand quer – Tragsicherheit
+#### Resistenza esterna trasversale – Tragsicherheit
 
-**Biegewiderstand des Pfahls im Bruch, mit f\_ck und f\_yk**
+**Resistenza alla flessione del palo a rottura, con f\_ck e f\_yk**
 
 | Posizione | $N\ [\mathrm{kN}]$ | $\eta_i \cdot M_{R,k}(N / \eta_i)\ [\mathrm{kNm}]$ |
 | :--- | ---: | ---: |
 | Testa | $2000$ | $1100.4$ |
 | Piede | $436$ | $687.5$ |
 
-**Biegewiderstand im Bruch, der kleinere: dazwischen ist er nicht kleiner, die Fläche der Widerstände ist konvex** *(SIA 267:2013, 9.4.4.2.2; 9.5.2.4.1, (50))*
+**Resistenza alla flessione a rottura, la minore: nel mezzo non è minore, la superficie delle resistenze è convessa** *(SIA 267:2013, 9.4.4.2.2; 9.5.2.4.1, (50))*
 
 $$
 M_R = 687.5\,\mathrm{kNm}
 $$
 
-**Die Brüche an ihrer ungünstigsten Lage, s ab Kopf**
+**Le rotture nella loro posizione più sfavorevole, s dalla testa**
 
 | Rottura | $s\ [\mathrm{m}]$ | $H\ [\mathrm{kN}]$ |
 | :--- | ---: | ---: |
@@ -3283,7 +3283,7 @@ $$
 | Cerniera nel palo | $1.75$ | $677.9$ |
 | Spostamento di tutto il palo | – | $12555.0$ |
 
-**Der kleinste Bruch: Gelenk im Pfahl** *(SIA 267:2013, 9.4.4.2.2)*
+**La rottura minima: Cerniera nel palo** *(SIA 267:2013, 9.4.4.2.2)*
 
 $$
 R_{tr,k} = 677.9\,\mathrm{kN}
@@ -3295,7 +3295,7 @@ $$
 R_{tr,d} = \frac{\eta_{a,tr} \cdot R_{tr,k}}{\gamma_{M,a}} = \frac{0.7 \cdot 677.9\,\mathrm{kN}}{1.4} = 338.9\,\mathrm{kN}
 $$
 
-**Querkraft gegen Widerstand quer**
+**Forza di taglio rispetto alla resistenza trasversale**
 
 $$
 H_{Ed} = 100\,\mathrm{kN} \quad \le \quad R_{tr,d} = 338.9\,\mathrm{kN}
@@ -3307,13 +3307,13 @@ $$
 \alpha_{eff,tr,\text{Tragsicherheit}} = \frac{R_{tr,d}}{H_{Ed}} = \frac{338.9\,\mathrm{kN}}{100\,\mathrm{kN}} = 3.39 \quad \Rightarrow \quad \text{soddisfatto}
 $$
 
-**Tiefe unter Terrain, wo die Bettungskraft dem Erdwiderstand am nächsten kommt**
+**Profondità sotto la superficie del terreno dove la reazione del terreno si avvicina di più alla spinta passiva**
 
 $$
 z = 2\,\mathrm{m}
 $$
 
-**Erdwiderstand dort, charakteristisch** *(cap. 10.8)*
+**Spinta passiva in quel punto, caratteristica** *(cap. 10.8)*
 
 $$
 p_{E,k} = 274\,\mathrm{kN}/\mathrm{m}
@@ -3331,7 +3331,7 @@ $$
 q_d = 68\,\mathrm{kN}/\mathrm{m}
 $$
 
-**Bettungskraft gegen Erdwiderstand**
+**Reazione del terreno rispetto alla spinta passiva**
 
 $$
 q_d = 68\,\mathrm{kN}/\mathrm{m} \quad \le \quad p_{E,d} = 137\,\mathrm{kN}/\mathrm{m}
@@ -3343,31 +3343,31 @@ $$
 \alpha_{eff,E,\text{Tragsicherheit}} = \frac{p_{E,d}}{q_d} = \frac{137\,\mathrm{kN}/\mathrm{m}}{68\,\mathrm{kN}/\mathrm{m}} = 2.02 \quad \Rightarrow \quad \text{soddisfatto}
 $$
 
-### Innerer Widerstand quer
+### Resistenza interna trasversale
 
 #### Resistenza al taglio
 
-Der Pfahl trägt die Querkraft wie der Steg eines Balkens: schräge Druckdiagonalen im Beton, die Wendel als Zugglied, die Längsstäbe als Gurt.
+Il palo porta la forza di taglio come l’anima di una trave: diagonali compresse inclinate nel calcestruzzo, la spirale come tirante, le barre longitudinali come corrente.
 
-**Radius des Kreises, auf dem die Längsstäbe liegen – aus dem inneren Widerstand**
+**Raggio del cerchio su cui si trovano le barre longitudinali – dalla resistenza interna**
 
 $$
 r_s = 355\,\mathrm{mm}
 $$
 
-**Statische Höhe: bis zum Schwerpunkt der Stäbe in der gezogenen Hälfte** *(SIA 262:2025, 4.3.3.4.2)*
+**Altezza statica: fino al baricentro delle barre nella metà tesa** *(SIA 262:2025, 4.3.3.4.2)*
 
 $$
 d = \frac{D}{2} + \frac{2 \cdot r_s}{\pi} = \frac{900\,\mathrm{mm}}{2} + \frac{2 \cdot 355\,\mathrm{mm}}{\pi} = 676\,\mathrm{mm}
 $$
 
-**Hebelarm der inneren Kräfte** *(SIA 262:2025, 4.3.3.4.2)*
+**Braccio di leva delle forze interne** *(SIA 262:2025, 4.3.3.4.2)*
 
 $$
 z = 0.9 \cdot d = 0.9 \cdot 676\,\mathrm{mm} = 608.4\,\mathrm{mm}
 $$
 
-**Breite des Stegs: die Sehne des Kreises auf der Höhe des Druckgurts, die kleinste zwischen den Gurten**
+**Larghezza dell’anima: la corda del cerchio all’altezza del corrente compresso, la minore tra i correnti**
 
 $$
 \begin{aligned}
@@ -3377,7 +3377,7 @@ $$
 \end{aligned}
 $$
 
-**Querschnitt der Wendel: sie kreuzt den Schnitt zweimal**
+**Sezione della spirale: essa taglia la sezione in due punti**
 
 $$
 A_{sw} = 2 \cdot \frac{\pi \cdot \varnothing_w^{2}}{4} = 2 \cdot \frac{\pi \cdot \left(10\,\mathrm{mm}\right)^{2}}{4} = 157\,\mathrm{mm}^{2}
@@ -3397,7 +3397,7 @@ $$
 \alpha = 30{}^{\circ}
 $$
 
-**Widerstand der Wendel: 70 % senkrechter Bügel** *(SIA 262:2025, 4.3.3.4.3, (45); 4.3.3.4.4)*
+**Resistenza della spirale: 70 % di staffe verticali** *(SIA 262:2025, 4.3.3.4.3, (45); 4.3.3.4.4)*
 
 $$
 \begin{aligned}
@@ -3407,7 +3407,7 @@ $$
 \end{aligned}
 $$
 
-**Widerstand der Druckdiagonalen** *(SIA 262:2025, 4.3.3.4.6, (47))*
+**Resistenza delle diagonali compresse** *(SIA 262:2025, 4.3.3.4.6, (47))*
 
 $$
 \begin{aligned}
@@ -3423,9 +3423,9 @@ $$
 V_{Rd} = \eta_i \cdot \min\left[V_{Rd,s};\ V_{Rd,c}\right] = 0.8 \cdot \min\left[335.9\,\mathrm{kN};\ 1374.8\,\mathrm{kN}\right] = 268.7\,\mathrm{kN}
 $$
 
-#### Innerer Widerstand quer – Tragsicherheit
+#### Resistenza interna trasversale – Tragsicherheit
 
-**Biegewiderstand an Stützstellen der Normalkraft, dazwischen linear: er ist in N konkav, die Gerade liegt darunter**
+**Resistenza alla flessione nei punti di interpolazione dello sforzo normale, lineare nel mezzo: è concava in N, la retta sta al di sotto**
 
 | $N_V\ [\mathrm{kN}]$ | $\eta_i \cdot M_{Rd}(N_V / \eta_i)\ [\mathrm{kNm}]$ |
 | ---: | ---: |
@@ -3437,13 +3437,13 @@ $$
 | $1603$ | $876.9$ |
 | $1836$ | $923.4$ |
 
-**Tiefe unter Terrain, wo das Moment dem Biegewiderstand am nächsten kommt**
+**Profondità sotto la superficie del terreno dove il momento si avvicina di più alla resistenza alla flessione**
 
 $$
 z = 4.3\,\mathrm{m}
 $$
 
-**Normalkraft dort, Druck positiv**
+**Sforzo normale in quel punto, compressione positiva**
 
 $$
 N = 1747.1\,\mathrm{kN}
@@ -3455,13 +3455,13 @@ $$
 \left|V\right| = 4.6\,\mathrm{kN}
 $$
 
-**Längszugkraft aus der Querkraft, je zur Hälfte an beiden Gurten: ein Zug in der Achse** *(SIA 262:2025, 4.3.3.4.11, (51))*
+**Forza di trazione longitudinale dovuta alla forza di taglio, per metà a ciascun corrente: una trazione nell’asse** *(SIA 262:2025, 4.3.3.4.11, (51))*
 
 $$
 F_{tVd} = \left|V\right| \cdot \cot \alpha = 4.6\,\mathrm{kN} \cdot \cot 30{}^{\circ} = 8\,\mathrm{kN}
 $$
 
-**Normalkraft, mit der der Querschnitt biegt**
+**Sforzo normale con cui la sezione si inflette**
 
 $$
 N_V = N - F_{tVd} = 1747.1\,\mathrm{kN} - 8\,\mathrm{kN} = 1739.1\,\mathrm{kN}
@@ -3473,13 +3473,13 @@ $$
 \left|M\right| = 132.2\,\mathrm{kNm}
 $$
 
-**Biegewiderstand dort, η\_i · M\_Rd(N\_V / η\_i), zwischen den Stützstellen gelesen** *(SIA 267:2013, 9.5.2.4.1, (50))*
+**Resistenza alla flessione in quel punto, η\_i · M\_Rd(N\_V / η\_i), letta tra i punti di interpolazione** *(SIA 267:2013, 9.5.2.4.1, (50))*
 
 $$
 M_{Rd} = 904\,\mathrm{kNm}
 $$
 
-**Moment gegen Biegewiderstand**
+**Momento rispetto alla resistenza alla flessione**
 
 $$
 \left|M\right| = 132.2\,\mathrm{kNm} \quad \le \quad M_{Rd} = 904\,\mathrm{kNm}
@@ -3491,7 +3491,7 @@ $$
 \alpha_{eff,M,\text{Tragsicherheit}} = \frac{M_{Rd}}{\left|M\right|} = \frac{904\,\mathrm{kNm}}{132.2\,\mathrm{kNm}} = 6.84 \quad \Rightarrow \quad \text{soddisfatto}
 $$
 
-**Tiefe unter Terrain, wo die Querkraft dem Widerstand am nächsten kommt**
+**Profondità sotto la superficie del terreno dove la forza di taglio si avvicina di più alla resistenza**
 
 $$
 z = 1.5\,\mathrm{m}
@@ -3503,7 +3503,7 @@ $$
 \left|V\right| = 100\,\mathrm{kN}
 $$
 
-**Querkraft gegen Querkraftwiderstand**
+**Forza di taglio rispetto alla resistenza al taglio**
 
 $$
 \left|V\right| = 100\,\mathrm{kN} \quad \le \quad V_{Rd} = 268.7\,\mathrm{kN}
@@ -4555,7 +4555,7 @@ $$
 c_{eff} = \frac{c'_k}{\gamma_c}
 $$
 
-**Raumlast des Grundwassers, «Wasser»**
+**Carico volumico dell’acqua sotterranea, «Acqua»**
 
 $$
 \gamma_w = \gamma_{fl}
@@ -4577,159 +4577,159 @@ $$
 
 ### Rottura del terreno di fondazione
 
-Unter der Sohle bildet sich beim Grundbruch ein Gleitkörper, der den Boden seitlich hinaus und nach oben drückt. Die erweiterte Tragfähigkeitsformel setzt seinen Widerstand aus drei Teilen zusammen: der Kohäsion, der seitlichen Auflast neben dem Fundament und dem Gewicht des Gleitkörpers – je mit einem Tragfähigkeitsfaktor und den Korrekturen für Form, Tiefe, Lastneigung, Geländeneigung und Sohlneigung.
+Nella rottura del terreno di fondazione si forma sotto il piano di posa della fondazione una massa scivolante che spinge il terreno lateralmente e verso l’alto. La formula estesa della capacità portante compone la sua resistenza di tre parti: la coesione, il sovraccarico laterale accanto alla fondazione e il peso della massa scivolante – ciascuna con un fattore di capacità portante e le correzioni per forma, profondità, inclinazione del carico, inclinazione del terreno e inclinazione della base.
 
-**Erweiterte Tragfähigkeitsformel** *(cap. 9.2.10)*
+**Formula estesa della capacità portante** *(cap. 9.2.10)*
 
 $$
 \sigma_f = c \, N_c s_c d_c i_c g_c b_c + \sigma_{v,0} \, N_q s_q d_q i_q g_q b_q + \tfrac{1}{2} \gamma_G \, b \, N_{\gamma} s_{\gamma} d_{\gamma} i_{\gamma} g_{\gamma} b_{\gamma} \qquad N_{Rd} = \frac{\sigma_f \cdot b \cdot L}{\gamma_R}
 $$
 
-**Tragfähigkeitsfaktor der seitlichen Auflast** *(cap. 9.2.6)*
+**Fattore di capacità portante del sovraccarico laterale** *(cap. 9.2.6)*
 
 $$
 N_q = e^{\pi \tan \varphi_{eff}} \cdot \tan^{2}\left(45^\circ + \frac{\varphi_{eff}}{2}\right)
 $$
 
-**Tragfähigkeitsfaktor der Kohäsion** *(cap. 9.2.6)*
+**Fattore di capacità portante della coesione** *(cap. 9.2.6)*
 
 $$
 N_c = \frac{N_q - 1}{\tan \varphi_{eff}}
 $$
 
-**Tragfähigkeitsfaktor des Gleitkörpergewichts** *(cap. 9.2.6)*
+**Fattore di capacità portante del peso della massa scivolante** *(cap. 9.2.6)*
 
 $$
 N_{\gamma} = 1.8 \cdot \left(N_q - 1\right) \cdot \tan \varphi_{eff}
 $$
 
-**Reichweite des Gleitkörpers** *(cap. 9.2.10)*
+**Estensione della massa scivolante** *(cap. 9.2.10)*
 
 $$
 L_{Gl} = b \cdot \tan\left(45^\circ + \frac{\varphi_{eff}}{2}\right) \cdot e^{\frac{\pi}{2} \tan \varphi_{eff}}
 $$
 
-**Tiefe des Gleitkörpers** *(cap. 9.2.10)*
+**Profondità della massa scivolante** *(cap. 9.2.10)*
 
 $$
 H_{Gl} = b \cdot \frac{\cos \varphi_{eff}}{2 \cos\left(45^\circ + \frac{\varphi_{eff}}{2}\right)} \cdot e^{\frac{\pi}{180^\circ}\left(45^\circ + \frac{\varphi_{eff}}{2}\right) \tan \varphi_{eff}}
 $$
 
-**Überlagerung auf Höhe der Sohle, Grundwasser tiefer** *(cap. 9.2.8)*
+**Sovrapressione litostatica alla quota del piano di posa della fondazione, acqua sotterranea più profonda** *(cap. 9.2.8)*
 
 $$
 \sigma_{v,0} = \gamma \cdot t + q_{Ed}
 $$
 
-**Abstand des Grundwassers unter der Sohle** *(cap. 9.2.8)*
+**Distanza dell’acqua sotterranea sotto il piano di posa della fondazione** *(cap. 9.2.8)*
 
 $$
 T = t_1 - t
 $$
 
-**Raumlast im Gleitkörper, über dem Wasser** *(cap. 9.2.8)*
+**Carico volumico nella massa scivolante, sopra falda** *(cap. 9.2.8)*
 
 $$
 \gamma_G = \gamma
 $$
 
-**Formfaktor der Kohäsion** *(cap. 9.2.12)*
+**Fattore di forma della coesione** *(cap. 9.2.12)*
 
 $$
 s_c = 1 + \frac{b}{L} \cdot \frac{N_q}{N_c}
 $$
 
-**Formfaktor der seitlichen Auflast** *(cap. 9.2.12)*
+**Fattore di forma del sovraccarico laterale** *(cap. 9.2.12)*
 
 $$
 s_q = 1 + \frac{b}{L} \cdot \tan \varphi_{eff}
 $$
 
-**Formfaktor des Gleitkörpergewichts** *(cap. 9.2.12)*
+**Fattore di forma del peso della massa scivolante** *(cap. 9.2.12)*
 
 $$
 s_{\gamma} = 1 - 0.4 \cdot \frac{b}{L}
 $$
 
-**Winkel der Einbindetiefe, in Grad** *(cap. 9.2.13)*
+**Misura angolare della profondità di incastro, in gradi** *(cap. 9.2.13)*
 
 $$
 \vartheta_t = \arctan\frac{t}{b}
 $$
 
-**Tiefenfaktor der Kohäsion** *(cap. 9.2.13)*
+**Fattore di profondità della coesione** *(cap. 9.2.13)*
 
 $$
 d_c = 1 + 0.007 \cdot \vartheta_t \quad \left(\vartheta_t\ \text{in}\ {}^{\circ}\right)
 $$
 
-**Tiefenfaktor der seitlichen Auflast** *(cap. 9.2.13)*
+**Fattore di profondità del sovraccarico laterale** *(cap. 9.2.13)*
 
 $$
 d_q = 1 + 0.035 \cdot \tan \varphi_{eff} \cdot \left(1 - \sin \varphi_{eff}\right)^{2} \cdot \vartheta_t \quad \left(\vartheta_t\ \text{in}\ {}^{\circ}\right)
 $$
 
-**Geländeneigungsfaktor der Kohäsion** *(cap. 9.2.15)*
+**Fattore di inclinazione del terreno della coesione** *(cap. 9.2.15)*
 
 $$
 g_c = 1 - \frac{\beta}{147^\circ}
 $$
 
-**Geländeneigungsfaktor der Auflast und des Gleitkörpers** *(cap. 9.2.15)*
+**Fattore di inclinazione del terreno del sovraccarico e della massa scivolante** *(cap. 9.2.15)*
 
 $$
 g_q = \left(1 - 0.5 \cdot \tan \beta\right)^{5}
 $$
 
-**Sohlneigungsfaktor der Kohäsion** *(cap. 9.2.16)*
+**Fattore di inclinazione della base della coesione** *(cap. 9.2.16)*
 
 $$
 b_c = 1 - \frac{\alpha}{147^\circ}
 $$
 
-**Sohlneigungsfaktor der seitlichen Auflast** *(cap. 9.2.16)*
+**Fattore di inclinazione della base del sovraccarico laterale** *(cap. 9.2.16)*
 
 $$
 b_q = e^{-0.035 \cdot \alpha \cdot \tan \varphi_{eff}} \quad \left(\alpha\ \text{in}\ {}^{\circ}\right)
 $$
 
-**Sohlneigungsfaktor des Gleitkörpergewichts** *(cap. 9.2.16)*
+**Fattore di inclinazione della base del peso della massa scivolante** *(cap. 9.2.16)*
 
 $$
 b_{\gamma} = e^{-0.047 \cdot \alpha \cdot \tan \varphi_{eff}} \quad \left(\alpha\ \text{in}\ {}^{\circ}\right)
 $$
 
-**Neigung der Last** *(cap. 9.2.14)*
+**Inclinazione del carico** *(cap. 9.2.14)*
 
 $$
 \delta_R = \arctan\frac{T_{Ed}}{N_{Ed}}
 $$
 
-**Lastneigungsfaktor der seitlichen Auflast** *(cap. 9.2.14)*
+**Fattore di inclinazione del carico del sovraccarico laterale** *(cap. 9.2.14)*
 
 $$
 i_q = \left[1 - \frac{0.5 \cdot T_{Ed}}{N_{Ed} + b \cdot L \cdot c_{eff} \cdot \cot \varphi_{eff}}\right]^{5}
 $$
 
-**Lastneigungsfaktor der Kohäsion** *(cap. 9.2.14)*
+**Fattore di inclinazione del carico della coesione** *(cap. 9.2.14)*
 
 $$
 i_c = i_q - \frac{1 - i_q}{N_q - 1}
 $$
 
-**Lastneigungsfaktor des Gleitkörpergewichts** *(cap. 9.2.14)*
+**Fattore di inclinazione del carico del peso della massa scivolante** *(cap. 9.2.14)*
 
 $$
 i_{\gamma} = \left[1 - \frac{\left(0.7 - \frac{\alpha}{450^\circ}\right) \cdot T_{Ed}}{N_{Ed} + b \cdot L \cdot c_{eff} \cdot \cot \varphi_{eff}}\right]^{5}
 $$
 
-**Bruchspannung in der Sohle** *(cap. 9.2.10)*
+**Tensione di rottura sul piano di posa della fondazione** *(cap. 9.2.10)*
 
 $$
 \sigma_f = c_{eff} \cdot N_c \cdot s_c \cdot d_c \cdot i_c \cdot g_c \cdot b_c + \sigma_{v,0} \cdot N_q \cdot s_q \cdot d_q \cdot i_q \cdot g_q \cdot b_q + \tfrac{1}{2} \cdot \gamma_G \cdot b \cdot N_{\gamma} \cdot s_{\gamma} \cdot d_{\gamma} \cdot i_{\gamma} \cdot g_q \cdot b_{\gamma}
 $$
 
-**Grundbruchwiderstand** *(cap. 9.2.11; SIA 267:2013, 8.5.2.1, (29); 8.5.3.5)*
+**Resistenza alla rottura del terreno di fondazione** *(cap. 9.2.11; SIA 267:2013, 8.5.2.1, (29); 8.5.3.5)*
 
 $$
 N_{Rd} = \frac{\max\left[0;\ \sigma_f\right] \cdot b \cdot L}{\gamma_R}
@@ -4737,15 +4737,15 @@ $$
 
 ### Scorrimento
 
-Die Kraft T in der Sohle muss die Sohlfuge aufnehmen: drainiert durch Reibung zwischen Fundament und Boden, undrainiert durch die Scherfestigkeit des Bodens. Ein Erdwiderstand vor dem Fundament wird nicht angesetzt.
+Il giunto alla base deve assorbire la forza T sul piano di posa della fondazione: in condizioni drenate per attrito tra fondazione e terreno, in condizioni non drenate per la resistenza al taglio del terreno. Non si considera nessuna spinta passiva davanti alla fondazione.
 
-**Sohlreibungswinkel, charakteristisch** *(SIA 267:2013, 8.4.1.1, (27), (28))*
+**Attrito alla base, valore caratteristico** *(SIA 267:2013, 8.4.1.1, (27), (28))*
 
 $$
 \delta_k = \min\left[k_{\delta} \cdot \varphi'_k;\ 35^\circ\right]
 $$
 
-**Sohlreibungswinkel, Bemessungswert** *(SIA 267:2013, 8.5.2.2)*
+**Attrito alla base, valore di dimensionamento** *(SIA 267:2013, 8.5.2.2)*
 
 $$
 \delta_d = \arctan\left(\frac{\tan \delta_k}{\gamma_{\varphi}}\right)
@@ -4759,39 +4759,39 @@ $$
 
 ### Cedimento
 
-Unter der Last drückt sich das Korngerüst des Bodens zusammen. Je Teilschicht zählt die Zusatzspannung, die von der Pressung in der Sohle in ihrer Tiefe noch ankommt, und der M\_E-Wert ihrer Schicht: was den Boden nur wieder so stark belastet, wie er schon einmal belastet war, mit dem Modul der Wiederbelastung M'\_E, was darüber hinausgeht, mit dem der Erstbelastung M\_E. Unter der untersten Schicht gilt der Baugrund als unzusammendrückbar.
+Sotto il carico lo scheletro granulare del terreno si comprime. Per ogni strato parziale contano la tensione aggiuntiva che arriva ancora alla sua profondità dalla pressione sul piano di posa della fondazione, e il valore M\_E del suo strato: ciò che ricarica il terreno solo fino al livello già sopportato, con il modulo di ricarico M'\_E; ciò che va oltre, con quello di primo carico M\_E. Sotto lo strato più profondo il terreno di fondazione è considerato incomprimibile.
 
-**Setzung einer Teilschicht** *(cap. 8.5)*
+**Cedimento di uno strato parziale** *(cap. 8.5)*
 
 $$
 \Delta s = \frac{\bar{J} \, q_W \, \Delta z}{M'_E} + \frac{\bar{J} \, q_E \, \Delta z}{M_E} \qquad \bar{J} = \frac{J_o + J_u}{2} \qquad s = \sum \Delta s
 $$
 
-**Distanza des Punktes K dall’angolo, lungo L** *(cap. 8.10, figura 8.15)*
+**Distanza del punto K dall’angolo, lungo L** *(cap. 8.10, figura 8.15)*
 
 $$
 x_K = 0.13 \cdot L
 $$
 
-**Distanza des Punktes K dall’angolo, lungo B** *(cap. 8.10, figura 8.15)*
+**Distanza del punto K dall’angolo, lungo B** *(cap. 8.10, figura 8.15)*
 
 $$
 y_K = 0.13 \cdot B
 $$
 
-**Einflussfaktor nach Boussinesq in der Tiefe z: die vier Rechtecke, die sich im Punkt treffen** *(cap. 3.7, figura 3.15; allegato, tabella A1)*
+**Fattore d’influenza secondo Boussinesq alla profondità z: i quattro rettangoli che si incontrano nel punto** *(cap. 3.7, figura 3.15; allegato, tabella A1)*
 
 $$
 \begin{aligned} J &= J_E(x, y) + J_E(L - x, y) + J_E(x, B - y) + J_E(L - x, B - y) \\ J_E(a, b) &= \frac{1}{2\pi} \left[\arctan\frac{a \, b}{z \, R} + \frac{a \, b \, z}{R} \left(\frac{1}{a^2 + z^2} + \frac{1}{b^2 + z^2}\right)\right] \qquad R = \sqrt{a^2 + b^2 + z^2} \end{aligned}
 $$
 
-**Setzung aus Wiederbelastung** *(cap. 8.5)*
+**Cedimento da ricarico** *(cap. 8.5)*
 
 $$
 s_W = \sum \Delta s_W
 $$
 
-**Setzung aus Erstbelastung** *(cap. 8.5)*
+**Cedimento da primo carico** *(cap. 8.5)*
 
 $$
 s_E = \sum \Delta s_E
@@ -4805,87 +4805,87 @@ $$
 
 ### Resistenza esterna del palo
 
-Der Pfahl gibt seine Last über den Mantel und den Fuss an den Boden ab. Am Mantel reibt er an jeder Schicht, durch die er geht; am Fuss drückt er auf die Schicht, in der er steht. Die Summe ist der charakteristische äussere Widerstand. Auf Zug trägt nur der Mantel. Der Bemessungswert folgt mit zwei Faktoren der Norm: der Umrechnungsfaktor η\_a sagt, wie verlässlich der Widerstand bestimmt ist – aus einer Berechnung am wenigsten, aus einem statischen Versuch am meisten –, der Widerstandsbeiwert γ\_M,a deckt die Streuung des Bodens und der Ausführung.
+Il palo trasmette il suo carico al terreno attraverso il fusto e il piede. Lungo il fusto attrita contro ogni strato che attraversa; al piede preme sullo strato in cui si trova. La somma è la resistenza esterna caratteristica. A trazione porta solo il fusto. Il valore di dimensionamento risulta da due fattori della norma: il fattore di conversione η\_a dice quanto affidabilmente è determinata la resistenza – meno da un calcolo, più da una prova statica –, il coefficiente di resistenza γ\_M,a copre la dispersione del terreno e dell’esecuzione.
 
-**Umfang des Pfahls**
+**Perimetro del palo**
 
 $$
 U = \pi \cdot D
 $$
 
-**Wirksame Spannung aus dem Gewicht des Bodens darüber** *(cap. 12.5)*
+**Tensione efficace dovuta al peso del terreno soprastante** *(cap. 12.5)*
 
 $$
 \sigma'_v(z) = \sum \gamma_i \, t_i - u(z) \qquad u(z) = \gamma_w \cdot \max\left(0;\ z - t_w\right)
 $$
 
-**Mantelreibung drainiert, σ'\_v in der Mitte des Stücks** *(cap. 12.5)*
+**Attrito laterale drenato, σ'\_v al centro del tratto** *(cap. 12.5)*
 
 $$
 q_{s,k} = K \cdot \sigma'_v \cdot \tan\delta \qquad \delta = k_{\delta} \cdot \varphi'_k
 $$
 
-**Mantelwiderstand** *(cap. 12.5; SIA 267:2013, 9.4.4.1.1)*
+**Resistenza del fusto** *(cap. 12.5; SIA 267:2013, 9.4.4.1.1)*
 
 $$
 R_{s,k} = U \cdot \sum h \, q_{s,k}
 $$
 
-**Fläche des Fusses**
+**Area del piede**
 
 $$
 A_b = \frac{\pi \cdot D^{2}}{4}
 $$
 
-**Reibungswinkel für örtliches Abscheren** *(cap. 9.2.7, 12.5)*
+**Angolo di attrito interno per il taglio locale** *(cap. 9.2.7, 12.5)*
 
 $$
 \varphi^{*} = \tfrac{2}{3} \cdot \varphi'_{k,3}
 $$
 
-**Kohäsion für örtliches Abscheren** *(cap. 9.2.7, 12.5)*
+**Coesione per il taglio locale** *(cap. 9.2.7, 12.5)*
 
 $$
 c^{*} = \tfrac{2}{3} \cdot c'_{k,3}
 $$
 
-**Einbindung in die Schicht am Fuss** *(cap. 12.4, figura 12.3)*
+**Penetrazione nello strato al piede** *(cap. 12.4, figura 12.3)*
 
 $$
 h = z_F - z_{o,3}
 $$
 
-**Form- und Tiefenfaktor, abgelesen nach φ'\_k und h/D** *(cap. 12.5, figura 12.4)*
+**Fattore di forma e di profondità, letto in funzione di φ'\_k e h/D** *(cap. 12.5, figura 12.4)*
 
 $$
 X = X\left(\varphi'_{k,3}, \tfrac{h}{D}\right)
 $$
 
-**Wirksame Spannung am Fuss** *(cap. 12.5)*
+**Tensione efficace al piede** *(cap. 12.5)*
 
 $$
 \sigma'_{v,F} = \sum \gamma_i \, t_i - u
 $$
 
-**Spitzendruck, drainiert** *(cap. 12.5, figura 12.4)*
+**Resistenza alla punta, drenata** *(cap. 12.5, figura 12.4)*
 
 $$
 q_{b,k} = \left(c^{*} \cdot N_c + \sigma'_{v,F} \cdot N_q\right) \cdot X
 $$
 
-**Spitzenwiderstand** *(cap. 12.5, figura 12.4; SIA 267:2013, 9.4.4.1.1)*
+**Resistenza al piede** *(cap. 12.5, figura 12.4; SIA 267:2013, 9.4.4.1.1)*
 
 $$
 R_{b,k} = A_b \cdot q_{b,k}
 $$
 
-**Äusserer Widerstand auf Druck, charakteristisch** *(SIA 267:2013, 9.4.4.1.1, (41); 9.4.4.1.6)*
+**Resistenza esterna a compressione, caratteristica** *(SIA 267:2013, 9.4.4.1.1, (41); 9.4.4.1.6)*
 
 $$
 R_{a,k} = R_{b,k} + R_{s,k}
 $$
 
-**Äusserer Widerstand auf Zug, charakteristisch: nur der Mantel** *(SIA 267:2013, 9.4.4.1.1)*
+**Resistenza esterna a trazione, caratteristica: solo il fusto** *(SIA 267:2013, 9.4.4.1.1)*
 
 $$
 R_{a,k,Z} = R_{s,k}
@@ -4899,79 +4899,79 @@ $$
 
 ### Resistenza interna del palo
 
-Der Pfahl selbst muss die Kraft tragen, die er an den Boden abgibt. Sein Querschnitt trägt sie nach SIA 262: ganz gestaucht oder ganz gedehnt, jeder Werkstoff mit seinem Gesetz und bis zu seiner Grenze. Ganz gedrückt darf der Beton nur bis −ε\_c1d gestaucht werden, und der Stahl darin nicht weiter. Der Umrechnungsfaktor η\_i deckt, was die Herstellung im Boden dem Querschnitt antun kann, ohne dass man es sieht: Fehlstellen im Beton, verschobene Bewehrung.
+Il palo stesso deve portare la forza che trasmette al terreno. La sua sezione la porta secondo la SIA 262: interamente accorciata o interamente allungata, ogni materiale con la sua legge e fino al suo limite. Interamente compresso, il calcestruzzo può essere accorciato solo fino a −ε\_c1d, e l’acciaio al suo interno non oltre. Il fattore di conversione η\_i copre ciò che la realizzazione nel terreno può causare alla sezione senza che lo si veda: difetti nel calcestruzzo, armatura spostata.
 
-**Fläche der Längsbewehrung**
+**Area dell’armatura longitudinale**
 
 $$
 A_s = n \cdot \frac{\pi \cdot \varnothing_l^{2}}{4}
 $$
 
-**Radius des Kreises, auf dem die Längsstäbe liegen**
+**Raggio del cerchio su cui si trovano le barre longitudinali**
 
 $$
 r_s = \frac{D}{2} - c - \varnothing_w - \frac{\varnothing_l}{2}
 $$
 
-**Materialwiderstand auf Druck: Beton ohne die Stäbe, dazu die Stäbe** *(SIA 267:2013, 9.5.2.4.2)*
+**Resistenza del materiale a compressione: calcestruzzo senza le barre, più le barre** *(SIA 267:2013, 9.5.2.4.2)*
 
 $$
 R_{mat,d} = \left(A_c - A_s\right) \cdot \sigma_c + A_s \cdot \sigma_s
 $$
 
-**Materialwiderstand auf Zug: nur der Stahl** *(SIA 267:2013, 9.5.2.4.2)*
+**Resistenza del materiale a trazione: solo l’acciaio** *(SIA 267:2013, 9.5.2.4.2)*
 
 $$
 R_{mat,d,Z} = A_s \cdot \sigma_s
 $$
 
-**Resistenza interna a Compressione, valore di dimensionamento** *(SIA 267:2013, 9.5.2.4.1, (50))*
+**Resistenza interna a compressione, valore di dimensionamento** *(SIA 267:2013, 9.5.2.4.1, (50))*
 
 $$
 R_{i,d} = \eta_i \cdot R_{mat,d}
 $$
 
-### Pfahlsteifigkeit
+### Rigidezza del palo
 
-Der Pfahl steht im Boden wie ein Stab auf Federn. Längs halten ihn die Reibung am Mantel und der Druck am Fuss, quer drückt er gegen den Boden neben sich. Wie stark die Federn sind, folgt aus dem Verformungsmodul der Schichten: am Mantel und am Fuss nach Cassan, quer nach der Norm. Die Federn am Kopf – wie weit er sich unter einer Last setzt, verschiebt und dreht – braucht das Modell des Tragwerks darüber; sie gelten mit dem charakteristischen Modul. Für die Schnittkräfte rechnet die Norm mit einem kleineren: in weicherem Boden weicht der Pfahl weiter aus und biegt sich stärker.
+Il palo sta nel terreno come un’asta su molle. In senso assiale lo trattengono l’attrito sul fusto e la pressione al piede; in senso trasversale preme contro il terreno accanto. La rigidità delle molle deriva dal modulo di deformazione degli strati: al fusto e al piede secondo Cassan, in senso trasversale secondo la norma. Le molle in testa – quanto essa cede, si sposta e ruota sotto un carico – servono alla modellazione della struttura portante soprastante; valgono con il modulo caratteristico. Per le sollecitazioni la norma usa un modulo minore: in un terreno più tenero il palo cede di più e si inflette maggiormente.
 
-**Dehnsteifigkeit des Pfahls**
+**Rigidezza assiale del palo**
 
 $$
 EA = E_{cm} \cdot \frac{\pi \cdot D^{2}}{4}
 $$
 
-**Biegesteifigkeit des Pfahls**
+**Rigidezza flessionale del palo**
 
 $$
 EI = E_{cm} \cdot \frac{\pi \cdot D^{4}}{64}
 $$
 
-**Feder am Mantel je Meter Pfahl, für Bohrpfähle** *(cap. 12.8, figura 12.9)*
+**Molla sul fusto per metro di palo, per i pali trivellati** *(cap. 12.8, figura 12.9)*
 
 $$
 k_l = B \cdot \pi \cdot D \qquad B = 0.42 \cdot E_{s,k}
 $$
 
-**Bettung quer, je Meter Pfahl** *(SIA 267:2013, 9.5.4.5, (53))*
+**Fondazione elastica trasversale, per metro di palo** *(SIA 267:2013, 9.5.4.5, (53))*
 
 $$
 k_s = \frac{E_{s,k}}{D} \qquad k_s \cdot D = E_{s,k}
 $$
 
-**Bettung quer nahe dem Terrain abgemindert, z ab Terrain** *(SIA 267:2013, 9.5.4.5)*
+**Fondazione elastica trasversale ridotta vicino alla superficie del terreno, z dalla superficie del terreno** *(SIA 267:2013, 9.5.4.5)*
 
 $$
 k_s(z) = k_s \cdot \min\left(1;\ \frac{z}{t_{red}}\right)
 $$
 
-**Feder am Fuss, in Schicht 3: A\_b · R / D mit R E\_s,k** *(cap. 12.8, figura 12.9)*
+**Molla al piede, nello strato 3: A\_b · R / D con R E\_s,k** *(cap. 12.8, figura 12.9)*
 
 $$
 K_b = \frac{\pi \cdot D \cdot 4.5 \cdot E_{s,k,3}}{4}
 $$
 
-**Gebetteter Stab: längs die Setzung w, quer die Verschiebung y** *(cap. 12.8, figura 12.9; cap. 12.10, figura 12.14)*
+**Asta su una fondazione elastica: in senso assiale il cedimento w, in senso trasversale lo spostamento y** *(cap. 12.8, figura 12.9; cap. 12.10, figura 12.14)*
 
 $$
 EA \cdot w'' = k_l \cdot w \qquad EI \cdot y'''' = -k_s \cdot D \cdot y
@@ -4995,19 +4995,19 @@ $$
 K_{HH} = \frac{1\,\mathrm{MN}}{y_{0,E}}
 $$
 
-**Kopplung: das Moment am eingespannten Kopf je Verschiebung** *(cap. 12.10, figura 12.14)*
+**Accoppiamento: il momento in testa incastrata per spostamento unitario** *(cap. 12.10, figura 12.14)*
 
 $$
 K_{HM} = \frac{M_{0,E}}{y_{0,E}}
 $$
 
-**Drehfeder, Kopf nicht verschoben: aus k\_h = K\_HH − K\_HM² / K\_MM**
+**Molla rotazionale, testa non spostata: da k\_h = K\_HH − K\_HM² / K\_MM**
 
 $$
 K_{MM} = \frac{K_{HM}^{2}}{K_{HH} - k_h}
 $$
 
-**Verformungsmodul der Tragsicherheit: hier führt zu wenig Steifigkeit zum Versagen** *(SIA 267:2013, 5.3.2.5)*
+**Modulo di deformazione per la sicurezza strutturale: qui una rigidezza troppo bassa porta alla rottura** *(SIA 267:2013, 5.3.2.5)*
 
 $$
 E_{s,d} = \frac{E_{s,k}}{\gamma_E} \qquad \gamma_E = 1.5
@@ -5015,27 +5015,27 @@ $$
 
 ### Resistenza esterna trasversale del palo
 
-Quer zur Achse hält den Pfahl der Boden neben ihm. Gibt der Boden nach, dreht oder verschiebt sich der ganze Pfahl, oder er knickt in einem Gelenk, wo das Moment so gross wird, wie er tragen kann. Die Querkraft, bei der das zuerst geschieht, ist der charakteristische Widerstand quer; der Bemessungswert folgt wie längs mit η\_a und γ\_M,a. Dazu darf der Pfahl den Boden nirgends stärker drücken, als dieser hält: die Bettungskraft aus der Steifigkeit gegen den Erdwiderstand, in jeder Tiefe.
+Trasversalmente all’asse, il palo è trattenuto dal terreno accanto. Se il terreno cede, tutto il palo ruota o si sposta, oppure si piega in una cerniera dove il momento raggiunge quanto può portare. La forza di taglio alla quale ciò avviene per primo è la resistenza trasversale caratteristica; il valore di dimensionamento segue come in senso assiale con η\_a e γ\_M,a. Inoltre il palo non deve premere in nessun punto il terreno più di quanto esso regga: la reazione del terreno dalla rigidezza rispetto alla spinta passiva, a ogni profondità.
 
-**Erddruck drainiert, vorne passiv und hinten aktiv: wirksame Spannungen, ohne Reibung am Pfahl** *(cap. 9.3.5)*
+**Spinta delle terre drenata, passiva davanti e attiva dietro: tensioni efficaci, senza attrito sul palo** *(cap. 9.3.5)*
 
 $$
 e_p = K_p \cdot \sigma'_v + 2 \cdot c' \cdot \sqrt{K_p} \qquad e_a = \frac{\sigma'_v}{K_p} - \frac{2 \cdot c'}{\sqrt{K_p}} \qquad K_p = \frac{1 + \sin\varphi'}{1 - \sin\varphi'}
 $$
 
-**Erdwiderstand je Meter Pfahl: vor dem schmalen Pfahl auf der dreifachen Breite** *(cap. 10.8)*
+**Spinta passiva per metro di palo: davanti al palo stretto, su una larghezza tripla** *(cap. 10.8)*
 
 $$
 p_{E,k} = b' \cdot \left(e_p - \max\left(0;\ e_a\right)\right) \qquad b' = 3 \cdot D
 $$
 
-**Frei drehbarer Kopf: der ganze Pfahl um s\_r gedreht, oder ein Gelenk in s\_h; s ab Kopf, e = M\_Ed / H\_Ed** *(SIA 267:2013, 9.4.4.2.2)*
+**Testa libera di ruotare: tutto il palo ruotato attorno a s\_r, oppure una cerniera in s\_h; s dalla testa, e = M\_Ed / H\_Ed** *(SIA 267:2013, 9.4.4.2.2)*
 
 $$
 H \cdot \left|s_r + e\right| = \int_0^L p_{E,k} \cdot \left|s - s_r\right| ds \qquad H \cdot \left|s_h + e\right| = M_R + \int_0^{s_h} p_{E,k} \cdot \left(s_h - s\right) ds
 $$
 
-**Der ganze Pfahl verschoben** *(SIA 267:2013, 9.4.4.2.2)*
+**Tutto il palo spostato** *(SIA 267:2013, 9.4.4.2.2)*
 
 $$
 H = \int_0^L p_{E,k}\, ds
@@ -5047,41 +5047,41 @@ $$
 p_{E,d} = \frac{\eta_{a,tr} \cdot p_{E,k}}{\gamma_{M,a}}
 $$
 
-### Innerer Pfahlwiderstand quer
+### Resistenza interna trasversale del palo
 
 Caricato trasversalmente, il palo si flette: a ogni profondità agiscono un momento e una forza di taglio, come li ha calcolati la rigidezza. La sezione deve portare entrambi – il momento insieme allo sforzo normale alla stessa profondità, la forza di taglio nel calcestruzzo con la spirale o nell’acciaio dell’elemento portante. η\_i riduce entrambe le resistenze, come in direzione longitudinale.
 
-**Statische Höhe: bis zum Schwerpunkt der Stäbe in der gezogenen Hälfte** *(SIA 262:2025, 4.3.3.4.2)*
+**Altezza statica: fino al baricentro delle barre nella metà tesa** *(SIA 262:2025, 4.3.3.4.2)*
 
 $$
 d = \frac{D}{2} + \frac{2 \cdot r_s}{\pi}
 $$
 
-**Hebelarm der inneren Kräfte** *(SIA 262:2025, 4.3.3.4.2)*
+**Braccio di leva delle forze interne** *(SIA 262:2025, 4.3.3.4.2)*
 
 $$
 z = 0.9 \cdot d
 $$
 
-**Breite des Stegs: die Sehne des Kreises auf der Höhe des Druckgurts, die kleinste zwischen den Gurten**
+**Larghezza dell’anima: la corda del cerchio all’altezza del corrente compresso, la minore tra i correnti**
 
 $$
 b_w = 2 \cdot \sqrt{\left(\frac{D}{2}\right)^{2} - \left(\frac{D}{2} - d + z\right)^{2}}
 $$
 
-**Querschnitt der Wendel: sie kreuzt den Schnitt zweimal**
+**Sezione della spirale: essa taglia la sezione in due punti**
 
 $$
 A_{sw} = 2 \cdot \frac{\pi \cdot \varnothing_w^{2}}{4}
 $$
 
-**Widerstand der Wendel: 70 % senkrechter Bügel** *(SIA 262:2025, 4.3.3.4.3, (45); 4.3.3.4.4)*
+**Resistenza della spirale: 70 % di staffe verticali** *(SIA 262:2025, 4.3.3.4.3, (45); 4.3.3.4.4)*
 
 $$
 V_{Rd,s} = 0.7 \cdot \frac{A_{sw}}{s_w} \cdot z \cdot f_{yd} \cdot \cot \alpha
 $$
 
-**Widerstand der Druckdiagonalen** *(SIA 262:2025, 4.3.3.4.6, (47))*
+**Resistenza delle diagonali compresse** *(SIA 262:2025, 4.3.3.4.6, (47))*
 
 $$
 V_{Rd,c} = b_w \cdot z \cdot k_c \cdot f_{cd} \cdot \sin \alpha \cdot \cos \alpha
@@ -5093,13 +5093,13 @@ $$
 V_{Rd} = \eta_i \cdot \min\left[V_{Rd,s};\ V_{Rd,c}\right]
 $$
 
-**Längszugkraft aus der Querkraft, je zur Hälfte an beiden Gurten: ein Zug in der Achse** *(SIA 262:2025, 4.3.3.4.11, (51))*
+**Forza di trazione longitudinale dovuta alla forza di taglio, per metà a ciascun corrente: una trazione nell’asse** *(SIA 262:2025, 4.3.3.4.11, (51))*
 
 $$
 F_{tVd} = \left|V\right| \cdot \cot \alpha
 $$
 
-**Normalkraft, mit der der Querschnitt biegt**
+**Sforzo normale con cui la sezione si inflette**
 
 $$
 N_V = N - F_{tVd}
@@ -5325,7 +5325,7 @@ $$
 **Dati della fondazione**
 
 $$
-B = 2\,\mathrm{m} \qquad L = 2.5\,\mathrm{m} \qquad q_W = 24\,\mathrm{kN}/\mathrm{m}^{2} \qquad q_E = 196\,\mathrm{kN}/\mathrm{m}^{2} \qquad \text{starr, Punkt K}
+B = 2\,\mathrm{m} \qquad L = 2.5\,\mathrm{m} \qquad q_W = 24\,\mathrm{kN}/\mathrm{m}^{2} \qquad q_E = 196\,\mathrm{kN}/\mathrm{m}^{2} \qquad \text{rigida, punto K}
 $$
 
 **Strati**

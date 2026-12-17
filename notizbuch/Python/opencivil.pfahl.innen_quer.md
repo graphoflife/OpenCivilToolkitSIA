@@ -1,5 +1,5 @@
 ---
-erzeugt: 787c8a52a052
+erzeugt: d4dc403f563c
 art: modul
 tags: [modul]
 ---
@@ -154,7 +154,7 @@ class InnererQuerwiderstand(Nachweis)
 
 Siehe Dateikopf.
 
-- `THEMA = 'Innerer Pfahlwiderstand quer'`
+- `THEMA = T('Innerer Pfahlwiderstand quer')`
 - `ART = 'M-N'`
 
 #### InnererQuerwiderstand.pruefe

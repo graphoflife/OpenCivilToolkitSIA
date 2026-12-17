@@ -5,11 +5,11 @@
    "oberflaeche": 0
   },
   "bericht jeder nachweis": {
-   "herleitung": 4816,
+   "herleitung": 3216,
    "oberflaeche": 0
   },
   "bericht startbeispiel": {
-   "herleitung": 806,
+   "herleitung": 346,
    "oberflaeche": 0
   },
   "claude arten": {
@@ -522,7 +522,7 @@
   },
   "claude rechnen": {
    "herleitung": 0,
-   "oberflaeche": 3
+   "oberflaeche": 2
   },
   "claude sandbox_zuruecksetzen": {
    "herleitung": 0,
@@ -545,11 +545,11 @@
    "oberflaeche": 0
   },
   "rechnen jeder nachweis": {
-   "herleitung": 4376,
+   "herleitung": 3230,
    "oberflaeche": 0
   },
   "rechnen startbeispiel": {
-   "herleitung": 587,
+   "herleitung": 324,
    "oberflaeche": 0
   }
  },
@@ -562,17 +562,7 @@
   "opencivil/bewehrungssuche/buegel.py": 3,
   "opencivil/bewehrungssuche/dicke.py": 1,
   "opencivil/bewehrungssuche/laengs.py": 15,
-  "opencivil/boeschung/erdbeben.py": 6,
-  "opencivil/boeschung/halt.py": 7,
-  "opencivil/boeschung/herleitung.py": 13,
-  "opencivil/boeschung/lamellen.py": 5,
-  "opencivil/boeschung/nachweis.py": 71,
-  "opencivil/boeschung/polygonsuche.py": 2,
-  "opencivil/boeschung/pruefen.py": 14,
-  "opencivil/boeschung/suche.py": 5,
-  "opencivil/boeschung/unendlich.py": 14,
-  "opencivil/boeschung/verfahren.py": 1,
-  "opencivil/boeschung/werk.py": 6,
+  "opencivil/boeschung/herleitung.py": 1,
   "opencivil/core/berechnung.py": 11,
   "opencivil/core/einheiten.py": 12,
   "opencivil/core/formelbaum.py": 13,
@@ -616,13 +606,7 @@
   "opencivil/fachwerkmodell/skelett.py": 1,
   "opencivil/fachwerkmodell/werk.py": 2,
   "opencivil/fassung.py": 12,
-  "opencivil/geotechnik/fundament.py": 4,
-  "opencivil/geotechnik/gleiten.py": 7,
-  "opencivil/geotechnik/grundbruch.py": 79,
-  "opencivil/geotechnik/setzung.py": 19,
-  "opencivil/geotechnik/tragfaehigkeit.py": 4,
-  "opencivil/geotechnik/verhalten.py": 3,
-  "opencivil/geotechnik/wasser.py": 1,
+  "opencivil/geotechnik/fundament.py": 1,
   "opencivil/haftung.py": 2,
   "opencivil/konsole/dienst.py": 1,
   "opencivil/konsole/sitzung.py": 1,
@@ -644,16 +628,10 @@
   "opencivil/notizbuch/lexikonseite.py": 13,
   "opencivil/notizbuch/namen.py": 2,
   "opencivil/notizbuch/tresor.py": 10,
-  "opencivil/pfahl/achse.py": 3,
-  "opencivil/pfahl/aussen.py": 46,
-  "opencivil/pfahl/bettung.py": 1,
-  "opencivil/pfahl/boden.py": 1,
-  "opencivil/pfahl/buch.py": 2,
-  "opencivil/pfahl/innen.py": 23,
-  "opencivil/pfahl/innen_quer.py": 37,
+  "opencivil/pfahl/aussen.py": 5,
+  "opencivil/pfahl/innen.py": 1,
+  "opencivil/pfahl/innen_quer.py": 1,
   "opencivil/pfahl/pfahl.py": 1,
-  "opencivil/pfahl/quer.py": 30,
-  "opencivil/pfahl/steifigkeit.py": 30,
   "opencivil/pfahl/uebersicht.py": 1,
   "opencivil/programm/aktualisieren.py": 1,
   "opencivil/programm/arbeitsstand.py": 1,

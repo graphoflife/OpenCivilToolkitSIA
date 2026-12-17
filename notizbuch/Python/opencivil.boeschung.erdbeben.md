@@ -1,5 +1,5 @@
 ---
-erzeugt: 080f00e0af7e
+erzeugt: 706065bebc07
 art: modul
 tags: [modul]
 ---
@@ -174,8 +174,8 @@ Gl. (23) mit den Zahlen.
 - `REFERENZ_Q_A = 'SIA 267:2013, 7.5.2.2, Tabelle 2'` – Woher q_a und q_h kommen.
 - `REFERENZ_Q_H = 'SIA 267:2013, 7.5.2.2, Tabelle 3'`
 - `REFERENZ_PSI_2 = 'SIA 260:2013, 4.4.3.5, Gl. (17); Anhang A, Tabelle 2'` – Wie die veränderlichen Lasten im Erdbeben zählen.
-- `WIDERSTAND = 'Den lotrechten Anteil lässt das Werkzeug weg, wie es SIA 267:2013, 7…` – Was im Erdbeben für jede Böschung gilt, gezeichnet oder unendlich lang, in eigenen Worten.
-- `ANNAHME = 'Im Erdbeben trägt jede Lamelle waagrecht die Ersatzkraft A = k_h · G…` – Worauf die Ersatzkraft in der gezeichneten Böschung wirkt und was im Erdbeben sonst gilt – siehe Dateikopf.
+- `WIDERSTAND = T('Den lotrechten Anteil lässt das Werkzeug weg, wie es SIA 267:2013,…` – Was im Erdbeben für jede Böschung gilt, gezeichnet oder unendlich lang, in eigenen Worten.
+- `ANNAHME = verbunden((T('Im Erdbeben trägt jede Lamelle waagrecht die Ersatzkraf…` – Worauf die Ersatzkraft in der gezeichneten Böschung wirkt und was im Erdbeben sonst gilt – siehe Dateikopf.
 - `VORGABEN = (Gruppe(T('Erdbeben'), lambda erdbeben, art: (Feld('q_h', 'q_h', EINH…` – Die Zahlen des Erdbebens, in der Maske in der Kachel «Erdbeben» – nur mit Erdbeben, ψ_2 nur in der gezeichneten Böschung: die unendlich lange hat keine Lasten.
 
 ## Braucht

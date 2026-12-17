@@ -1,5 +1,5 @@
 ---
-erzeugt: 530500d50a8e
+erzeugt: 39f94f983e4a
 art: modul
 tags: [modul]
 ---
@@ -79,6 +79,16 @@ Die Rechnung des Pfahls rechnet in denselben Zahlen: sie kennt keine Einheit.
 
 ## Inhalt
 
+### bruchart
+
+```python
+def bruchart(i: int, lage: str) -> str
+```
+
+Wie der Bruch `i` einer Wand heisst, in der Folge, in der [[opencivil.pfahl.erdwiderstand#brueche|brueche]]
+sie gibt – ein Satzteil hinter «sie», `lage` die Lage des Bruchs unter
+der Gleitfläche, in m.
+
 ### Ankerhalt
 
 ```python
@@ -147,7 +157,7 @@ Der Teil einer Wand unter der Gleitfläche als Dübel: sein Erdwiderstand und se
 - `tiefe: float` – Wie tief die Gleitfläche die Wand unter ihm kreuzt, in m – negativ darüber.
 - `linien: Tuple[Linie, ...]` – p_d über die Tiefe, je Stück linear, in kN/m je m Wand.
 - `bruch: Bruch` – Der kleinste Bruch: S_d = [[opencivil.pfahl.erdwiderstand#Bruch|Bruch.H]].
-- `art: str` – Wie er bricht, als Satzteil hinter «sie», die Wand ([[opencivil.boeschung.halt#Konstanten|BRUECHE]]).
+- `art: str` – Wie er bricht, als Satzteil hinter «sie», die Wand ([[opencivil.boeschung.halt#bruchart|bruchart]]).
 
 ### Halt
 
@@ -229,14 +239,14 @@ Stück mit seiner Festigkeit, charakteristisch.
 - `REFERENZ_ANKER = 'SIA 267:2013, 10.5.2.2.3, Gl. (58) bis (60)'` – Was ein Anker im Grenzzustand Typ 3 hält.
 - `REFERENZ_VERANKERUNG = 'SIA 267:2013, 10.5.4.2'`
 - `SCHRITT = 0.05` – Wie fein die Lage eines Bruchs der Wand gesucht wird, in m – gröber als beim Pfahl: die Suche fragt nach jeder Kreuzung neu, und S ändert sich nahe seinem kleinsten Wert kaum.
-- `BRUECHE = ('dreht sich unter der Gleitfläche als Ganzes, um einen Punkt {lage} …` – Wie die Brüche einer Wand heissen, in der Folge, in der [[opencivil.pfahl.erdwiderstand#brueche|brueche]] sie gibt – je ein Satzteil hinter «sie», `{lage}` die Lage des Bruchs unter der Gleitfläche, in m.
-- `OHNE_BODEN = 'hat unter der Gleitfläche keinen Boden vor sich'` – Wie es heisst, wo vor ihr unter der Gleitfläche kein Boden liegt: dort hält sie nichts.
+- `OHNE_BODEN = T('hat unter der Gleitfläche keinen Boden vor sich')` – Wie es heisst, wo vor ihr unter der Gleitfläche kein Boden liegt: dort hält sie nichts.
 - `Haltekraft = Union[Wandhalt, Ankerhalt]` – Was ein Gleitkörper von einer Wand oder einem Anker hält.
 
 ## Braucht
 
 - [[opencivil.boeschung.lamellen]]
 - [[opencivil.boeschung.modell]]
+- [[opencivil.core.sprache]]
 - [[opencivil.geotechnik.verhalten]]
 - [[opencivil.pfahl.boden]]
 - [[opencivil.pfahl.erdwiderstand]]

@@ -1,5 +1,5 @@
 ---
-erzeugt: f753e28b6417
+erzeugt: d739d06de24b
 art: modul
 tags: [modul]
 ---
@@ -245,9 +245,9 @@ Die Ecke `p`, halb zum `ziel` gerückt.
 - `HOECHSTENS = 400`
 - `STELLEN = 2` – Auf wie viele Stellen nach dem Komma, in m, ein Kreis zum Ausschliessen gerundet wird.
 - `SCHNITTRAND = 0.01` – Wie nahe ein Gleitkörper dem Rand des Schnitts kommt, ehe er als dort gilt, in m.
-- `RAND_MITTE = 'sein Mittelpunkt auf einer Seite des Rasters'` – Was am Rand des Rasters liegen kann, je als Satzteil.
-- `RAND_KLEIN = 'sein Radius der kleinste'`
-- `RAND_GROSS = 'sein Radius der grösste'`
+- `RAND_MITTE = T('sein Mittelpunkt auf einer Seite des Rasters')` – Was am Rand des Rasters liegen kann, je als Satzteil.
+- `RAND_KLEIN = T('sein Radius der kleinste')`
+- `RAND_GROSS = T('sein Radius der grösste')`
 - `Ecke = Tuple[Tuple[float, ...], float]` – Eine Ecke des Simplex: die Stelle und f dort.
 
 ## Braucht

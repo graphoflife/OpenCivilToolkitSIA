@@ -1,5 +1,5 @@
 ---
-erzeugt: e4ce28a6626b
+erzeugt: fb0c6f4ceb37
 art: modul
 tags: [modul]
 ---
@@ -287,10 +287,10 @@ Was F mit charakteristischen Werten ist, im selben Lastfall – zur Auskunft.
 - `KAP_HANG_ALLGEMEIN = 'Buch, Kap. 9.1.8 und 9.1.9'`
 - `DELTA_X = 1.0` – Wie breit die Lamelle ist, in m – siehe Dateikopf.
 - `NAME = T('Hang')` – Wie der Fall des Nachweises heisst: der Hang hat nur diesen einen.
-- `ANNAHME_BEBEN = 'Im Erdbeben trägt die Lamelle waagrecht die Ersatzkraft A = k_h · G_…` – Worauf die Ersatzkraft im Hang wirkt – statt der Annahme der gezeichneten Böschung.
-- `ANNAHME = 'Eine unendlich lange Böschung: ein Hang, der sich nach beiden Seiten…` – Was das Werkzeug annimmt, in eigenen Worten.
-- `ERKLAERUNG = 'Der Boden über der Gleitfläche gleitet parallel zum Hang. Weil sich …` – Wie sich der Hang bewegt und wann er hält, in eigenen Worten.
-- `OHNE_REIBUNG = 'Das Erdbeben hebt die Lamelle stärker, als sie auf die Gleitfläche d…` – Was gilt, wo die Lamelle rechnerisch nicht auf die Gleitfläche drückt – nach Vorgabe, nicht nachgeschlagen.
+- `ANNAHME_BEBEN = verbunden((T('Im Erdbeben trägt die Lamelle waagrecht die Ersatzkraft…` – Worauf die Ersatzkraft im Hang wirkt – statt der Annahme der gezeichneten Böschung.
+- `ANNAHME = T('Eine unendlich lange Böschung: ein Hang, der sich nach beiden Seit…` – Was das Werkzeug annimmt, in eigenen Worten.
+- `ERKLAERUNG = T('Der Boden über der Gleitfläche gleitet parallel zum Hang. Weil sic…` – Wie sich der Hang bewegt und wann er hält, in eigenen Worten.
+- `OHNE_REIBUNG = T('Das Erdbeben hebt die Lamelle stärker, als sie auf die Gleitfläche…` – Was gilt, wo die Lamelle rechnerisch nicht auf die Gleitfläche drückt – nach Vorgabe, nicht nachgeschlagen.
 
 ## Braucht
 

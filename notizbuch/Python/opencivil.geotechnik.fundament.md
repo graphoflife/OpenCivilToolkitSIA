@@ -1,5 +1,5 @@
 ---
-erzeugt: d19162041601
+erzeugt: 583aa4070558
 art: modul
 tags: [modul]
 ---
@@ -176,7 +176,7 @@ Zeile wären es acht Angaben – breiter als die Spalte.
 - `REFERENZ_GAMMA_R = 'SIA 267:2013, 8.5.2.1, (29), (30)'` – Der Widerstandsbeiwert beider Widerstände, Grundbruch und Gleiten.
 - `_FESTIGKEIT = {'phi_k': (Feld('phi_k', "\\varphi'_k", GRAD, T('Reibungswinkel, char…` – Je Feld der Festigkeit seine Vorgabe und ihr Partialfaktor; welche gelten, sagt das Verhalten ([[opencivil.geotechnik.verhalten#Verhalten.festigkeiten|festigkeiten]]).
 - `VORGABEN = (Gruppe(T('Boden'), _boden, nach=('verhalten',)), Gruppe(T('Fundament…` – Die Vorgaben des Grundbruchs, je Kasten der Herleitung und Karte der Maske ([[opencivil.core.vorgaben]]). Die Sohlreibung hängt am Reibungswinkel: undrainiert gilt sie nicht.
-- `MIT_GAMMA_R_EINS = 'γ_R = 1.0: SIA 267:2013 lässt das nur bei bewährten, zuverlässigen V…` – Steht in der Herleitung, wo γ_R = 1.0 gewählt ist: die Norm lässt das nur bei bewährten Verfahren zu, und die Formel des Buches ist eine Näherung.
+- `MIT_GAMMA_R_EINS = T('γ_R = 1.0: SIA 267:2013 lässt das nur bei bewährten, zuverlässigen…` – Steht in der Herleitung, wo γ_R = 1.0 gewählt ist: die Norm lässt das nur bei bewährten Verfahren zu, und die Formel des Buches ist eine Näherung.
 
 ## Braucht
 

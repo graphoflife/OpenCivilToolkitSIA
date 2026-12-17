@@ -1,5 +1,5 @@
 ---
-erzeugt: e5ece3499255
+erzeugt: 286086e32c27
 art: modul
 tags: [modul]
 ---
@@ -188,7 +188,7 @@ class Pfahlsteifigkeit(Kennzahlprozedur)
 
 Siehe Dateikopf.
 
-- `THEMA = 'Pfahlsteifigkeit'`
+- `THEMA = T('Pfahlsteifigkeit')`
 
 #### Pfahlsteifigkeit.kennung
 

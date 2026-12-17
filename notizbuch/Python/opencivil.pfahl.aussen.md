@@ -1,5 +1,5 @@
 ---
-erzeugt: 40532e318ccc
+erzeugt: e96d642c5f13
 art: modul
 tags: [modul]
 ---
@@ -136,7 +136,7 @@ Grenzwert der Grundlage, sagt es eine Annahme einmal, auf Druck.
 ## Konstanten
 
 - `GAMMA_M = {True: (1.3, 'SIA 267:2013, 9.5.2.2.4, (43)'), False: (1.6, 'SIA 267:…` – Die Widerstandsbeiwerte des äusseren axialen Widerstands, auf Druck und auf Zug, mit ihrer Stelle (SIA 267:2013, 9.5.2.2.4).
-- `ZUG_WIE_DRUCK = 'Auf Zug trägt nur der Mantel, mit derselben Mantelreibung wie auf Dr…` – Was beide Richtungen annehmen – siehe Dateikopf.
+- `ZUG_WIE_DRUCK = T('Auf Zug trägt nur der Mantel, mit derselben Mantelreibung wie auf …` – Was beide Richtungen annehmen – siehe Dateikopf.
 
 ## Braucht
 
@@ -145,6 +145,7 @@ Grenzwert der Grundlage, sagt es eine Annahme einmal, auf Druck.
 - [[opencivil.core.latex]]
 - [[opencivil.core.protokoll]]
 - [[opencivil.core.sprache]]
+- [[opencivil.core.sprache.normstelle]]
 - [[opencivil.core.wert]]
 - [[opencivil.geotechnik.tragfaehigkeit]]
 - [[opencivil.pfahl.achse]]

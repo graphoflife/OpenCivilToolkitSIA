@@ -1,5 +1,5 @@
 ---
-erzeugt: 4707cb6ce0dc
+erzeugt: 8c57ae0e4dfa
 art: modul
 tags: [modul]
 ---
@@ -210,9 +210,9 @@ F auf zwei Stellen – ∞, wo nichts treibt.
 ## Konstanten
 
 - `Befund = Union['Boeschungsbefund', Hangbefund]` – Ein Befund der Böschung: der gezeichneten oder der unendlich langen.
-- `ANNAHME = 'Eine Böschung im Schnitt, eben gerechnet: je Meter quer zum Schnitt.…` – Was das Werkzeug annimmt, in eigenen Worten.
+- `ANNAHME = T('Eine Böschung im Schnitt, eben gerechnet: je Meter quer zum Schnit…` – Was das Werkzeug annimmt, in eigenen Worten.
 - `SPALTEN = (('gamma', '\\gamma\\ [\\mathrm{kN/m^3}]', 1), ('gamma_g', '\\gamma_g…` – Die Spalten der Bodenwerte: Feld, Kopf der Tabelle, Stellen.
-- `ABSENKUNG = 'Das freie Wasser sinkt bis dorthin, das Wasser im Boden folgt nicht …` – Was nach einer raschen Absenkung im Boden gilt, in eigenen Worten – nach Vorgabe, nicht nachgeschlagen.
+- `ABSENKUNG = T('Das freie Wasser sinkt bis dorthin, das Wasser im Boden folgt nich…` – Was nach einer raschen Absenkung im Boden gilt, in eigenen Worten – nach Vorgabe, nicht nachgeschlagen.
 
 ## Braucht
 

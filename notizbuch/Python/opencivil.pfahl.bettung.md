@@ -1,5 +1,5 @@
 ---
-erzeugt: b6ccaf34b73e
+erzeugt: 6e7f9b6904aa
 art: modul
 tags: [modul]
 ---
@@ -182,6 +182,7 @@ des Stabs, φ = dy/dz seine Drehung.
 
 ## Braucht
 
+- [[opencivil.core.sprache]]
 - [[opencivil.stabwerk.matrix]]
 - [[opencivil.stabwerk.stab]]
 - [[opencivil.stabwerk.verlauf]]

@@ -1,5 +1,5 @@
 ---
-erzeugt: 0a53c07daa3f
+erzeugt: d1f6f329089d
 art: modul
 tags: [modul]
 ---
@@ -82,17 +82,17 @@ Unter den Grenzen ist der Wert am Rand zu gross, über ihnen zu klein.
 
 ## Konstanten
 
-- `KAP_RUHEDRUCK = 'Kap. 2.7'`
-- `KAP_LASTTRANSPORT = 'Kap. 12.4, Bild 12.3'`
-- `KAP_SPITZE = T('Kap. 12.5, Bild 12.4')`
-- `KAP_SPITZE_UNDRAINIERT = T('Kap. 12.5, Bild 12.5')`
-- `KAP_MANTEL = 'Kap. 12.5'`
-- `KAP_ABSCHEREN = 'Kap. 9.2.7, 12.5'`
-- `KAP_FEDERN = T('Kap. 12.8, Bild 12.9')`
-- `KAP_QUER = 'Kap. 12.10, Bild 12.14'`
-- `KAP_ERDDRUCK = 'Kap. 9.3.5'`
-- `KAP_ERDDRUCK_UNDRAINIERT = 'Kap. 9.3.6'`
-- `KAP_SCHMAL = 'Kap. 10.8'`
+- `KAP_RUHEDRUCK = normstelle('Kap. 2.7')`
+- `KAP_LASTTRANSPORT = normstelle('Kap. 12.4, Bild 12.3')`
+- `KAP_SPITZE = normstelle('Kap. 12.5, Bild 12.4')`
+- `KAP_SPITZE_UNDRAINIERT = normstelle('Kap. 12.5, Bild 12.5')`
+- `KAP_MANTEL = normstelle('Kap. 12.5')`
+- `KAP_ABSCHEREN = normstelle('Kap. 9.2.7, 12.5')`
+- `KAP_FEDERN = normstelle('Kap. 12.8, Bild 12.9')`
+- `KAP_QUER = normstelle('Kap. 12.10, Bild 12.14')`
+- `KAP_ERDDRUCK = normstelle('Kap. 9.3.5')`
+- `KAP_ERDDRUCK_UNDRAINIERT = normstelle('Kap. 9.3.6')`
+- `KAP_SCHMAL = normstelle('Kap. 10.8')`
 - `X_H_D = (2.5, 3.0, 4.0, 5.0, 7.5, 10.0, 12.5, 15.0, 20.0, 25.0, 30.0)`
 - `X_PHI = (15.0, 25.0, 30.0, 32.5, 35.0, 37.5, 40.0)`
 - `X_WERTE = ((1.6, 1.63, 1.68, 1.73, 1.8, 1.83, 1.84, 1.85, 1.87, 1.89, 1.91), (1…`
@@ -106,6 +106,7 @@ Unter den Grenzen ist der Wert am Rand zu gross, über ihnen zu klein.
 ## Braucht
 
 - [[opencivil.core.sprache]]
+- [[opencivil.core.sprache.normstelle]]
 
 ## Gebraucht von
 

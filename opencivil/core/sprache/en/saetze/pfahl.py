@@ -173,9 +173,6 @@ SAETZE: Dict[str, str] = {
     "Innerer Widerstand auf {was}, Bemessungswert":
         "Internal [Widerstand:sg] in {was}, [Bemessungswert:sg]",
     "Innerer, Bemessungswert": "Internal, [Bemessungswert:sg]",
-    "Kap. 12.5, Bild 12.4": "Kap. 12.5, Fig. 12.4",
-    "Kap. 12.5, Bild 12.5": "Kap. 12.5, Fig. 12.5",
-    "Kap. 12.8, Bild 12.9": "Kap. 12.8, Fig. 12.9",
     (
         "Knicken ist nicht nachgewiesen. Ein schlanker Pfahl, der seitlich nicht oder nur schwach "
         "gebettet ist – in sehr weichem Boden, frei über dem Terrain –, kann knicken (SIA "

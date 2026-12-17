@@ -2019,7 +2019,7 @@ $$
 \gamma = 21\,\mathrm{kN}/\mathrm{m}^{3}
 $$
 
-**Raumlast des Grundwassers, «Wasser»**
+**Volume load of the groundwater, “Water”**
 
 $$
 \gamma_w = \gamma_{fl} = 10\,\mathrm{kN}/\mathrm{m}^{3}
@@ -2081,7 +2081,7 @@ $$
 
 ### Bearing capacity failure
 
-**Erweiterte Tragfähigkeitsformel** *(ch. 9.2.10)*
+**Extended bearing capacity failure formula** *(ch. 9.2.10)*
 
 $$
 \sigma_f = c \, N_c s_c d_c i_c g_c b_c + \sigma_{v,0} \, N_q s_q d_q i_q g_q b_q + \tfrac{1}{2} \gamma_G \, b \, N_{\gamma} s_{\gamma} d_{\gamma} i_{\gamma} g_{\gamma} b_{\gamma} \qquad N_{Rd} = \frac{\sigma_f \cdot b \cdot L}{\gamma_R}
@@ -2089,27 +2089,27 @@ $$
 
 #### Bearing capacity factors
 
-**Tragfähigkeitsfaktor der seitlichen Auflast** *(ch. 9.2.6)*
+**Bearing capacity factor for the lateral surcharge** *(ch. 9.2.6)*
 
 $$
 N_q = e^{\pi \tan \varphi_{eff}} \cdot \tan^{2}\left(45^\circ + \frac{\varphi_{eff}}{2}\right) = e^{\pi \tan 27.51{}^{\circ}} \cdot \tan^{2}\left(45^\circ + \frac{27.51{}^{\circ}}{2}\right) = 13.95
 $$
 
-**Tragfähigkeitsfaktor der Kohäsion** *(ch. 9.2.6)*
+**Bearing capacity factor for cohesion** *(ch. 9.2.6)*
 
 $$
 N_c = \frac{N_q - 1}{\tan \varphi_{eff}} = \frac{13.95 - 1}{\tan 27.51{}^{\circ}} = 24.86
 $$
 
-**Tragfähigkeitsfaktor des Gleitkörpergewichts** *(ch. 9.2.6)*
+**Bearing capacity factor for the weight of the sliding mass** *(ch. 9.2.6)*
 
 $$
 N_{\gamma} = 1.8 \cdot \left(N_q - 1\right) \cdot \tan \varphi_{eff} = 1.8 \cdot \left(13.95 - 1\right) \cdot \tan 27.51{}^{\circ} = 12.14
 $$
 
-#### Gleitkörper und Grundwasser
+#### Sliding mass and groundwater
 
-**Reichweite des Gleitkörpers** *(ch. 9.2.10)*
+**Extent of the sliding mass** *(ch. 9.2.10)*
 
 $$
 \begin{aligned}
@@ -2119,7 +2119,7 @@ $$
 \end{aligned}
 $$
 
-**Tiefe des Gleitkörpers** *(ch. 9.2.10)*
+**Depth of the sliding mass** *(ch. 9.2.10)*
 
 $$
 \begin{aligned}
@@ -2131,13 +2131,13 @@ $$
 
 > **Assumption:** The soil is uniform down to H\_Gl below the foundation base, as the book assumes (Kap. 9.2.10). For layered soil, SIA 267:2013, 8.4.4.1, allows cautiously averaged values over the layers affected by the failure.
 
-**Überlagerung auf Höhe der Sohle, Grundwasser tiefer** *(ch. 9.2.8)*
+**Overburden at the level of the foundation base, groundwater deeper** *(ch. 9.2.8)*
 
 $$
 \sigma_{v,0} = \gamma \cdot t + q_{Ed} = 21\,\mathrm{kN}/\mathrm{m}^{3} \cdot 1.2\,\mathrm{m} + 0\,\mathrm{kPa} = 25.2\,\mathrm{kPa}
 $$
 
-**Abstand des Grundwassers unter der Sohle** *(ch. 9.2.8)*
+**Distance of the groundwater below the foundation base** *(ch. 9.2.8)*
 
 $$
 T = t_1 - t = 5\,\mathrm{m} - 1.2\,\mathrm{m} = 3.8\,\mathrm{m}
@@ -2149,45 +2149,45 @@ $$
 T = 3.8\,\mathrm{m} \quad \ge \quad H_{Gl} = 2.92\,\mathrm{m}
 $$
 
-**Raumlast im Gleitkörper, über dem Wasser** *(ch. 9.2.8)*
+**Volume load in the sliding mass, above water** *(ch. 9.2.8)*
 
 $$
 \gamma_G = \gamma = 21\,\mathrm{kN}/\mathrm{m}^{3}
 $$
 
-#### Form, Tiefe, Gelände und Sohle
+#### Shape, depth, terrain and base
 
-**Formfaktor der Kohäsion** *(ch. 9.2.12)*
+**Shape factor for cohesion** *(ch. 9.2.12)*
 
 $$
 s_c = 1 + \frac{b}{L} \cdot \frac{N_q}{N_c} = 1 + \frac{2\,\mathrm{m}}{2.5\,\mathrm{m}} \cdot \frac{13.95}{24.86} = 1.45
 $$
 
-**Formfaktor der seitlichen Auflast** *(ch. 9.2.12)*
+**Shape factor for the lateral surcharge** *(ch. 9.2.12)*
 
 $$
 s_q = 1 + \frac{b}{L} \cdot \tan \varphi_{eff} = 1 + \frac{2\,\mathrm{m}}{2.5\,\mathrm{m}} \cdot \tan 27.51{}^{\circ} = 1.42
 $$
 
-**Formfaktor des Gleitkörpergewichts** *(ch. 9.2.12)*
+**Shape factor for the weight of the sliding mass** *(ch. 9.2.12)*
 
 $$
 s_{\gamma} = 1 - 0.4 \cdot \frac{b}{L} = 1 - 0.4 \cdot \frac{2\,\mathrm{m}}{2.5\,\mathrm{m}} = 0.68
 $$
 
-**Winkel der Einbindetiefe, in Grad** *(ch. 9.2.13)*
+**Angle of the embedment depth, in degrees** *(ch. 9.2.13)*
 
 $$
 \vartheta_t = \arctan\frac{t}{b} = \arctan\frac{1.2\,\mathrm{m}}{2\,\mathrm{m}} = 31{}^{\circ}
 $$
 
-**Tiefenfaktor der Kohäsion** *(ch. 9.2.13)*
+**Depth factor for cohesion** *(ch. 9.2.13)*
 
 $$
 d_c = 1 + 0.007 \cdot \vartheta_t = 1 + 0.007 \cdot 31 = 1.22 \quad \left(\vartheta_t\ \text{in}\ {}^{\circ}\right)
 $$
 
-**Tiefenfaktor der seitlichen Auflast** *(ch. 9.2.13)*
+**Depth factor for the lateral surcharge** *(ch. 9.2.13)*
 
 $$
 \begin{aligned}
@@ -2197,39 +2197,39 @@ $$
 \end{aligned}
 $$
 
-**Tiefenfaktor des Gleitkörpergewichts** *(ch. 9.2.13)*
+**Depth factor for the weight of the sliding mass** *(ch. 9.2.13)*
 
 $$
 d_{\gamma} = 1
 $$
 
-**Geländeneigungsfaktor der Kohäsion** *(ch. 9.2.15)*
+**Terrain inclination factor for cohesion** *(ch. 9.2.15)*
 
 $$
 g_c = 1 - \frac{\beta}{147^\circ} = 1 - \frac{0{}^{\circ}}{147^\circ} = 1
 $$
 
-**Geländeneigungsfaktor der Auflast und des Gleitkörpers** *(ch. 9.2.15)*
+**Terrain inclination factor for the surcharge and the sliding mass** *(ch. 9.2.15)*
 
 $$
 g_q = \left(1 - 0.5 \cdot \tan \beta\right)^{5} = \left(1 - 0.5 \cdot \tan 0{}^{\circ}\right)^{5} = 1
 $$
 
-Für das Gleitkörpergewicht gilt derselbe Faktor: g\_γ = g\_q.
+The same factor applies to the weight of the sliding mass: g\_γ = g\_q.
 
-**Sohlneigungsfaktor der Kohäsion** *(ch. 9.2.16)*
+**Base inclination factor for cohesion** *(ch. 9.2.16)*
 
 $$
 b_c = 1 - \frac{\alpha}{147^\circ} = 1 - \frac{0{}^{\circ}}{147^\circ} = 1
 $$
 
-**Sohlneigungsfaktor der seitlichen Auflast** *(ch. 9.2.16)*
+**Base inclination factor for the lateral surcharge** *(ch. 9.2.16)*
 
 $$
 b_q = e^{-0.035 \cdot \alpha \cdot \tan \varphi_{eff}} = e^{-0.035 \cdot 0 \cdot \tan 27.51{}^{\circ}} = 1 \quad \left(\alpha\ \text{in}\ {}^{\circ}\right)
 $$
 
-**Sohlneigungsfaktor des Gleitkörpergewichts** *(ch. 9.2.16)*
+**Base inclination factor for the weight of the sliding mass** *(ch. 9.2.16)*
 
 $$
 b_{\gamma} = e^{-0.047 \cdot \alpha \cdot \tan \varphi_{eff}} = e^{-0.047 \cdot 0 \cdot \tan 27.51{}^{\circ}} = 1 \quad \left(\alpha\ \text{in}\ {}^{\circ}\right)
@@ -2239,13 +2239,13 @@ $$
 
 #### Bearing capacity failure – Tragsicherheit
 
-**Neigung der Last** *(ch. 9.2.14)*
+**Inclination of the load** *(ch. 9.2.14)*
 
 $$
 \delta_R = \arctan\frac{T_{Ed}}{N_{Ed}} = \arctan\frac{150\,\mathrm{kN}}{1500\,\mathrm{kN}} = 5.7{}^{\circ}
 $$
 
-**Lastneigungsfaktor der seitlichen Auflast** *(ch. 9.2.14)*
+**Load inclination factor for the lateral surcharge** *(ch. 9.2.14)*
 
 $$
 \begin{aligned}
@@ -2255,13 +2255,13 @@ $$
 \end{aligned}
 $$
 
-**Lastneigungsfaktor der Kohäsion** *(ch. 9.2.14)*
+**Load inclination factor for cohesion** *(ch. 9.2.14)*
 
 $$
 i_c = i_q - \frac{1 - i_q}{N_q - 1} = 0.77 - \frac{1 - 0.77}{13.95 - 1} = 0.76
 $$
 
-**Lastneigungsfaktor des Gleitkörpergewichts** *(ch. 9.2.14)*
+**Load inclination factor for the weight of the sliding mass** *(ch. 9.2.14)*
 
 $$
 \begin{aligned}
@@ -2271,7 +2271,7 @@ $$
 \end{aligned}
 $$
 
-**Bruchspannung in der Sohle** *(ch. 9.2.10)*
+**Failure stress at the foundation base** *(ch. 9.2.10)*
 
 $$
 \begin{aligned}
@@ -2281,13 +2281,13 @@ $$
 \end{aligned}
 $$
 
-**Grundbruchwiderstand** *(ch. 9.2.11; SIA 267:2013, 8.5.2.1, (29); 8.5.3.5)*
+**Bearing capacity failure resistance** *(ch. 9.2.11; SIA 267:2013, 8.5.2.1, (29); 8.5.3.5)*
 
 $$
 N_{Rd} = \frac{\max\left[0;\ \sigma_f\right] \cdot b \cdot L}{\gamma_R} = \frac{\max\left[0;\ 568.8\,\mathrm{kPa}\right] \cdot 2\,\mathrm{m} \cdot 2.5\,\mathrm{m}}{1.2} = 2369.8\,\mathrm{kN}
 $$
 
-**Einwirkung gegen Widerstand**
+**Action against resistance**
 
 $$
 N_{Ed} = 1500\,\mathrm{kN} \quad \le \quad N_{Rd} = 2369.8\,\mathrm{kN}
@@ -2307,13 +2307,13 @@ $$
 
 ### Sliding
 
-**Sohlreibungswinkel, charakteristisch** *(SIA 267:2013, 8.4.1.1, (27), (28))*
+**Base friction angle, characteristic** *(SIA 267:2013, 8.4.1.1, (27), (28))*
 
 $$
 \delta_k = \min\left[k_{\delta} \cdot \varphi'_k;\ 35^\circ\right] = \min\left[1 \cdot 32{}^{\circ};\ 35^\circ\right] = 32{}^{\circ}
 $$
 
-**Sohlreibungswinkel, Bemessungswert** *(SIA 267:2013, 8.5.2.2)*
+**Base friction angle, design value** *(SIA 267:2013, 8.5.2.2)*
 
 $$
 \delta_d = \arctan\left(\frac{\tan \delta_k}{\gamma_{\varphi}}\right) = \arctan\left(\frac{\tan 32{}^{\circ}}{1.2}\right) = 27.51{}^{\circ}
@@ -2327,7 +2327,7 @@ $$
 T_{Rd} = \frac{N_{Ed} \cdot \tan \delta_d}{\gamma_R} = \frac{1500\,\mathrm{kN} \cdot \tan 27.51{}^{\circ}}{1.2} = 650.9\,\mathrm{kN}
 $$
 
-**Einwirkung gegen Widerstand**
+**Action against resistance**
 
 $$
 T_{Ed} = 150\,\mathrm{kN} \quad \le \quad T_{Rd} = 650.9\,\mathrm{kN}
@@ -2433,29 +2433,29 @@ $$
 
 ### Settlement
 
-**Setzung einer Teilschicht** *(ch. 8.5)*
+**Settlement of a sublayer** *(ch. 8.5)*
 
 $$
 \Delta s = \frac{\bar{J} \, q_W \, \Delta z}{M'_E} + \frac{\bar{J} \, q_E \, \Delta z}{M_E} \qquad \bar{J} = \frac{J_o + J_u}{2} \qquad s = \sum \Delta s
 $$
 
-#### Einflussfaktor unter dem Punkt K
+#### Influence factor below point K
 
-Starres Fundament: gerechnet wird im kennzeichnenden Punkt K – dort setzt sich die schlaffe Last so stark, wie sich das starre Fundament im Mittel setzt.
+Rigid foundation: it is calculated at the characteristic point K – there the flexible load settles as much as the rigid foundation settles on average.
 
-**Distance des Punktes K from the corner, along L** *(ch. 8.10, figure 8.15)*
+**Distance of point K from the corner, along L** *(ch. 8.10, figure 8.15)*
 
 $$
 x_K = 0.13 \cdot L = 0.13 \cdot 2.5\,\mathrm{m} = 0.33\,\mathrm{m}
 $$
 
-**Distance des Punktes K from the corner, along B** *(ch. 8.10, figure 8.15)*
+**Distance of point K from the corner, along B** *(ch. 8.10, figure 8.15)*
 
 $$
 y_K = 0.13 \cdot B = 0.13 \cdot 2\,\mathrm{m} = 0.26\,\mathrm{m}
 $$
 
-**Einflussfaktor nach Boussinesq in der Tiefe z: die vier Rechtecke, die sich im Punkt treffen** *(ch. 3.7, figure 3.15; Annex, table A1)*
+**Influence factor according to Boussinesq at depth z: the four rectangles meeting at the point** *(ch. 3.7, figure 3.15; Annex, table A1)*
 
 $$
 \begin{aligned} J &= J_E(x, y) + J_E(L - x, y) + J_E(x, B - y) + J_E(L - x, B - y) \\ J_E(a, b) &= \frac{1}{2\pi} \left[\arctan\frac{a \, b}{z \, R} + \frac{a \, b \, z}{R} \left(\frac{1}{a^2 + z^2} + \frac{1}{b^2 + z^2}\right)\right] \qquad R = \sqrt{a^2 + b^2 + z^2} \end{aligned}
@@ -2463,9 +2463,9 @@ $$
 
 #### Sublayers
 
-Jede Schicht in gleich dicke Teilschichten von höchstens Δz\_max = 0.5 m; J an Ober- und Unterkante, gemittelt (Kap. 8.3, Tabelle 8.4). z ab der Sohle.
+Each layer in sublayers of equal thickness of at most Δz\_max = 0.5 m; J at the top and bottom, averaged (ch. 8.3, table 8.4). z from the foundation base.
 
-**Setzung je Teilschicht**
+**Settlement per sublayer**
 
 | Layer | $z_o\ [\mathrm{m}]$ | $z_u\ [\mathrm{m}]$ | $J_o$ | $J_u$ | $\bar{J}$ | $\Delta s_W\ [\mathrm{mm}]$ | $\Delta s_E\ [\mathrm{mm}]$ |
 | :--- | ---: | ---: | ---: | ---: | ---: | ---: | ---: |
@@ -2488,7 +2488,7 @@ Jede Schicht in gleich dicke Teilschichten von höchstens Δz\_max = 0.5 m; J an
 | Moräne | $8.00$ | $8.50$ | $0.034$ | $0.031$ | $0.032$ | $0.00$ | $0.03$ |
 | Moräne | $8.50$ | $9.00$ | $0.031$ | $0.028$ | $0.029$ | $0.00$ | $0.03$ |
 
-**Setzung je Schicht**
+**Settlement per layer**
 
 | Layer | $z_o\ [\mathrm{m}]$ | $z_u\ [\mathrm{m}]$ | $M'_E\ [\mathrm{MN}/\mathrm{m}^{2}]$ | $M_E\ [\mathrm{MN}/\mathrm{m}^{2}]$ | $s_W\ [\mathrm{mm}]$ | $s_E\ [\mathrm{mm}]$ | $s\ [\mathrm{mm}]$ |
 | :--- | ---: | ---: | ---: | ---: | ---: | ---: | ---: |
@@ -2496,17 +2496,17 @@ Jede Schicht in gleich dicke Teilschichten von höchstens Δz\_max = 0.5 m; J an
 | Silt, tonig | $2.00$ | $5.00$ | $45.0$ | $15.0$ | $0.23$ | $5.75$ | $5.98$ |
 | Moräne | $5.00$ | $9.00$ | $250.0$ | $100.0$ | $0.02$ | $0.37$ | $0.38$ |
 
-Am Fuss der untersten Schicht, z = 9.00 m unter der Sohle, kommt noch J = 0.028 der Pressung an; darunter gilt der Baugrund als unzusammendrückbar (Kap. 8.4).
+At the bottom of the lowest layer, z = 9.00 m below the foundation base, J = 0.028 of the contact pressure still arrives; below that, the ground is taken as incompressible (ch. 8.4).
 
-#### Setzung gegen zulässige Setzung
+#### Settlement against admissible settlement
 
-**Setzung aus Wiederbelastung** *(ch. 8.5)*
+**Settlement from reloading** *(ch. 8.5)*
 
 $$
 s_W = \sum \Delta s_W = 0.4\,\mathrm{mm}
 $$
 
-**Setzung aus Erstbelastung** *(ch. 8.5)*
+**Settlement from first loading** *(ch. 8.5)*
 
 $$
 s_E = \sum \Delta s_E = 9.5\,\mathrm{mm}
@@ -2518,7 +2518,7 @@ $$
 s = s_W + s_E = 0.4\,\mathrm{mm} + 9.5\,\mathrm{mm} = 9.9\,\mathrm{mm}
 $$
 
-**Setzung gegen zulässige Setzung**
+**Settlement against admissible settlement**
 
 $$
 s = 9.9\,\mathrm{mm} \quad \le \quad s_{zul} = 25\,\mathrm{mm}
@@ -2682,7 +2682,7 @@ $$
 E_{s,k,3} = 120\,\mathrm{MN}/\mathrm{m}^{2}
 $$
 
-**Raumlast des Grundwassers, «Wasser»**
+**Volume load of the groundwater, “Water”**
 
 $$
 \gamma_w = \gamma_{fl} = 10\,\mathrm{kN}/\mathrm{m}^{3}
@@ -2692,19 +2692,19 @@ $$
 
 #### Shaft
 
-**Umfang des Pfahls**
+**Perimeter of the pile**
 
 $$
 U = \pi \cdot D = \pi \cdot 900\,\mathrm{mm} = 2.827\,\mathrm{m}
 $$
 
-**Wirksame Spannung aus dem Gewicht des Bodens darüber** *(ch. 12.5)*
+**Effective stress from the weight of the soil above** *(ch. 12.5)*
 
 $$
 \sigma'_v(z) = \sum \gamma_i \, t_i - u(z) \qquad u(z) = \gamma_w \cdot \max\left(0;\ z - t_w\right)
 $$
 
-**Mantelreibung drainiert, σ'\_v in der Mitte des Stücks** *(ch. 12.5)*
+**Drained shaft friction, σ'\_v at the middle of the segment** *(ch. 12.5)*
 
 $$
 q_{s,k} = K \cdot \sigma'_v \cdot \tan\delta \qquad \delta = k_{\delta} \cdot \varphi'_k
@@ -2712,7 +2712,7 @@ $$
 
 The shaft extends from the head at 1.50 m to the toe at 13.50 m below the soil surface; one segment per layer, divided at the groundwater table. Above the head the soil acts only as a surcharge.
 
-**Mantelreibung je Stück**
+**Shaft friction per segment**
 
 | Layer | $z_o\ [\mathrm{m}]$ | $z_u\ [\mathrm{m}]$ | $h\ [\mathrm{m}]$ | $\sigma'_v\ [\mathrm{kPa}]$ | $q_{s,k}\ [\mathrm{kPa}]$ | $h \cdot q_{s,k}\ [\mathrm{kN/m}]$ |
 | :--- | ---: | ---: | ---: | ---: | ---: | ---: |
@@ -2721,7 +2721,7 @@ The shaft extends from the head at 1.50 m to the toe at 13.50 m below the soil s
 | 2: Kies, sandig | $3.00$ | $8.00$ | $5.00$ | $86.5$ | $25.7$ | $128.4$ |
 | 3: Moräne | $8.00$ | $13.50$ | $5.50$ | $147.0$ | $43.8$ | $240.8$ |
 
-**Mantelwiderstand** *(ch. 12.5; SIA 267:2013, 9.4.4.1.1)*
+**Shaft resistance** *(ch. 12.5; SIA 267:2013, 9.4.4.1.1)*
 
 $$
 R_{s,k} = U \cdot \sum h \, q_{s,k} = 2.827\,\mathrm{m} \cdot 383.6\,\mathrm{kN}/\mathrm{m} = 1085\,\mathrm{kN}
@@ -2729,63 +2729,63 @@ $$
 
 #### Toe
 
-**Fläche des Fusses**
+**Area of the toe**
 
 $$
 A_b = \frac{\pi \cdot D^{2}}{4} = \frac{\pi \cdot \left(900\,\mathrm{mm}\right)^{2}}{4} = 0.636\,\mathrm{m}^{2}
 $$
 
-Der Fuss steht in 13.50 m unter Terrain in Schicht 3, Moräne; sie reicht noch 9.50 m tiefer.
+The toe stands 13.50 m below the soil surface in layer 3, Moräne; it extends a further 9.50 m down.
 
-> **Assumption:** The layer below the toe is thick enough that the toe does not punch through it – the prerequisite for the base resistance (Kap. 12.5).
+> **Assumption:** The layer below the toe is thick enough that the toe does not punch through it – the prerequisite for the base resistance (ch. 12.5).
 
-Örtliches Abscheren: bis der Boden am Fuss ganz bricht, müsste sich der Pfahl stark setzen. Darum zählen nur 2/3 von φ'\_k und c'\_k (Kap. 9.2.7, 12.5).
+Local shear: before the soil at the toe fails completely, the pile would have to settle considerably. Therefore only 2/3 of φ'\_k and c'\_k count (ch. 9.2.7, 12.5).
 
 > **Assumption:** According to the book, no further safety margin applies to the base resistance; here η\_a and γ\_M,a of the standard apply nonetheless. X is read with φ'\_k, not with 2/3 of it – both by default, not looked up.
 
-**Reibungswinkel für örtliches Abscheren** *(ch. 9.2.7, 12.5)*
+**Angle of internal friction for local shear** *(ch. 9.2.7, 12.5)*
 
 $$
 \varphi^{*} = \tfrac{2}{3} \cdot \varphi'_{k,3} = \tfrac{2}{3} \cdot 36{}^{\circ} = 24{}^{\circ}
 $$
 
-**Kohäsion für örtliches Abscheren** *(ch. 9.2.7, 12.5)*
+**Cohesion for local shear** *(ch. 9.2.7, 12.5)*
 
 $$
 c^{*} = \tfrac{2}{3} \cdot c'_{k,3} = \tfrac{2}{3} \cdot 5\,\mathrm{kPa} = 3.3\,\mathrm{kPa}
 $$
 
-**Tragfähigkeitsfaktor der seitlichen Auflast** *(ch. 9.2.6)*
+**Bearing capacity factor for the lateral surcharge** *(ch. 9.2.6)*
 
 $$
 N_q = e^{\pi \tan \varphi^{*}} \cdot \tan^{2}\left(45^\circ + \frac{\varphi^{*}}{2}\right) = e^{\pi \tan 24{}^{\circ}} \cdot \tan^{2}\left(45^\circ + \frac{24{}^{\circ}}{2}\right) = 9.6
 $$
 
-**Tragfähigkeitsfaktor der Kohäsion** *(ch. 9.2.6)*
+**Bearing capacity factor for cohesion** *(ch. 9.2.6)*
 
 $$
 N_c = \frac{N_q - 1}{\tan \varphi^{*}} = \frac{9.6 - 1}{\tan 24{}^{\circ}} = 19.32
 $$
 
-**Einbindung in die Schicht am Fuss** *(ch. 12.4, figure 12.3)*
+**Embedment in the layer at the toe** *(ch. 12.4, figure 12.3)*
 
 $$
 h = z_F - z_{o,3} = 13.5\,\mathrm{m} - 8\,\mathrm{m} = 5.5\,\mathrm{m}
 $$
 
-**Form- und Tiefenfaktor, abgelesen nach φ'\_k und h/D** *(ch. 12.5, figure 12.4)*
+**Shape and depth factor, read from φ'\_k and h/D** *(ch. 12.5, figure 12.4)*
 
 $$
 X = X\left(\varphi'_{k,3}, \tfrac{h}{D}\right) = X\left(36{}^{\circ}, \tfrac{5.5\,\mathrm{m}}{900\,\mathrm{mm}}\right) = 2.63
 $$
 
-**Wirksame Spannung am Fuss** *(ch. 12.5)*
+**Effective stress at the toe** *(ch. 12.5)*
 
 $$
 \sigma'_{v,F} = \sum \gamma_i \, t_i - u = 180\,\mathrm{kPa}
 $$
 
-**Spitzendruck, drainiert** *(ch. 12.5, figure 12.4)*
+**Base resistance, drained** *(ch. 12.5, figure 12.4)*
 
 $$
 \begin{aligned}
@@ -2795,29 +2795,29 @@ $$
 \end{aligned}
 $$
 
-**Spitzenwiderstand** *(ch. 12.5, figure 12.4; SIA 267:2013, 9.4.4.1.1)*
+**Toe resistance** *(ch. 12.5, figure 12.4; SIA 267:2013, 9.4.4.1.1)*
 
 $$
 R_{b,k} = A_b \cdot q_{b,k} = 0.636\,\mathrm{m}^{2} \cdot 4714\,\mathrm{kPa} = 2999\,\mathrm{kN}
 $$
 
-#### Charakteristischer äusserer Widerstand
+#### Characteristic external resistance
 
-**Äusserer Widerstand auf Druck, charakteristisch** *(SIA 267:2013, 9.4.4.1.1, (41); 9.4.4.1.6)*
+**External resistance in compression, characteristic** *(SIA 267:2013, 9.4.4.1.1, (41); 9.4.4.1.6)*
 
 $$
 R_{a,k} = R_{b,k} + R_{s,k} = 2999\,\mathrm{kN} + 1085\,\mathrm{kN} = 4084\,\mathrm{kN}
 $$
 
-**Äusserer Widerstand auf Zug, charakteristisch: nur der Mantel** *(SIA 267:2013, 9.4.4.1.1)*
+**External resistance in tension, characteristic: shaft only** *(SIA 267:2013, 9.4.4.1.1)*
 
 $$
 R_{a,k,Z} = R_{s,k} = 1085\,\mathrm{kN}
 $$
 
-> **Assumption:** Auf Zug trägt nur der Mantel, mit derselben Mantelreibung wie auf Druck – nach Vorgabe, nicht nachgeschlagen. Ein Zugpfahl muss die Zugkraft über seine ganze Länge tragen (SIA 267:2013, 9.5.3.4.2).
+> **Assumption:** In tension, only the shaft carries, with the same shaft friction as in compression – by default, not looked up. A tension pile must carry the tensile force over its whole length (SIA 267:2013, 9.5.3.4.2).
 
-#### Bemessungswert auf Druck
+#### Design value in compression
 
 > **Assumption:** η\_a is the limit for “Calculation”. The limit applies if R\_a,k is determined very reliably; otherwise η\_a is smaller (SIA 267:2013, 9.5.2.2.6).
 
@@ -2833,7 +2833,7 @@ $$
 R_{a,d} = \frac{\eta_a \cdot R_{a,k}}{\gamma_{M,a}} = \frac{0.7 \cdot 4084\,\mathrm{kN}}{1.3} = 2199\,\mathrm{kN}
 $$
 
-#### Bemessungswert auf Zug
+#### Design value in tension
 
 **Resistance factor in tension** *(SIA 267:2013, 9.5.2.2.4, (44))*
 
@@ -2849,7 +2849,7 @@ $$
 
 #### Äusserer Widerstand – Tragsicherheit
 
-**Einwirkung gegen Widerstand auf Druck**
+**Action against resistance in compression**
 
 $$
 N_{Ed} = 2000\,\mathrm{kN} \quad \le \quad R_{a,d} = 2199\,\mathrm{kN}
@@ -2899,29 +2899,29 @@ $$
 
 ### Internal resistance
 
-Einzugeben ist der kleinste Querschnitt längs des Pfahls (SIA 267:2013, 9.5.2.4.5).
+The smallest cross-section along the pile is to be entered (SIA 267:2013, 9.5.2.4.5).
 
 #### Cross-section
 
-**Fläche des Pfahlquerschnitts** *(SIA 267:2013, 9.5.2.4.7)*
+**Area of the pile cross-section** *(SIA 267:2013, 9.5.2.4.7)*
 
 $$
 A_c = \frac{\pi \cdot D^{2}}{4} = \frac{\pi \cdot \left(900\,\mathrm{mm}\right)^{2}}{4} = 636173\,\mathrm{mm}^{2}
 $$
 
-**Fläche der Längsbewehrung**
+**Area of the longitudinal reinforcement**
 
 $$
 A_s = n \cdot \frac{\pi \cdot \varnothing_l^{2}}{4} = 12 \cdot \frac{\pi \cdot \left(20\,\mathrm{mm}\right)^{2}}{4} = 3770\,\mathrm{mm}^{2}
 $$
 
-**Radius des Kreises, auf dem die Längsstäbe liegen**
+**Radius of the circle on which the longitudinal bars lie**
 
 $$
 r_s = \frac{D}{2} - c - \varnothing_w - \frac{\varnothing_l}{2} = \frac{900\,\mathrm{mm}}{2} - 75\,\mathrm{mm} - 10\,\mathrm{mm} - \frac{20\,\mathrm{mm}}{2} = 355\,\mathrm{mm}
 $$
 
-Die 12 Stäbe liegen gleichmässig auf diesem Kreis; sie verdrängen den Beton, in dem sie liegen.
+The 12 bars lie evenly spaced on this circle; they displace the concrete in which they lie.
 
 **Werkstoffgesetz C30/37, Bemessungswerte: Beiwert der Parabel** *(SIA 262:2025, 4.2.1.6, (27); lower bound 1 by default)*
 
@@ -2953,27 +2953,27 @@ $$
 f_{yd} = 435\,\mathrm{N}/\mathrm{mm}^{2} \quad f_{yd}^{-} = 435\,\mathrm{N}/\mathrm{mm}^{2} \quad E_s = 200000\,\mathrm{N}/\mathrm{mm}^{2} \quad \varepsilon_{ud} = 4.5\,\%
 $$
 
-#### Materialwiderstand auf Druck
+#### Material resistance in compression
 
-**Dehnung im Bruchzustand auf Druck, über den Querschnitt gleich**
+**Strain at failure in compression, uniform over the cross-section**
 
 $$
 \varepsilon = -2\,\text{‰}
 $$
 
-**Stress in the steel in Compression, absolute value**
+**Stress in the steel in compression, absolute value**
 
 $$
 \sigma_s = 400\,\mathrm{N}/\mathrm{mm}^{2}
 $$
 
-**Spannung im Beton auf Druck, als Betrag**
+**Stress in the concrete in compression, absolute value**
 
 $$
 \sigma_c = 20\,\mathrm{N}/\mathrm{mm}^{2}
 $$
 
-**Materialwiderstand auf Druck: Beton ohne die Stäbe, dazu die Stäbe** *(SIA 267:2013, 9.5.2.4.2)*
+**Material resistance in compression: concrete without the bars, plus the bars** *(SIA 267:2013, 9.5.2.4.2)*
 
 $$
 \begin{aligned}
@@ -2983,23 +2983,23 @@ $$
 \end{aligned}
 $$
 
-#### Materialwiderstand auf Zug
+#### Material resistance in tension
 
-**Dehnung im Bruchzustand auf Zug, über den Querschnitt gleich**
+**Strain at failure in tension, uniform over the cross-section**
 
 $$
 \varepsilon = 45\,\text{‰}
 $$
 
-**Stress in the steel in Zug, absolute value**
+**Stress in the steel in tension, absolute value**
 
 $$
 \sigma_s = 435\,\mathrm{N}/\mathrm{mm}^{2}
 $$
 
-Auf Zug trägt der Beton nichts.
+In tension, the concrete carries nothing.
 
-**Materialwiderstand auf Zug: nur der Stahl** *(SIA 267:2013, 9.5.2.4.2)*
+**Material resistance in tension: steel only** *(SIA 267:2013, 9.5.2.4.2)*
 
 $$
 R_{mat,d,Z} = A_s \cdot \sigma_s = 3770\,\mathrm{mm}^{2} \cdot 435\,\mathrm{N}/\mathrm{mm}^{2} = 1639\,\mathrm{kN}
@@ -3007,13 +3007,13 @@ $$
 
 #### Design value
 
-**Internal resistance in Compression, design value** *(SIA 267:2013, 9.5.2.4.1, (50))*
+**Internal resistance in compression, design value** *(SIA 267:2013, 9.5.2.4.1, (50))*
 
 $$
 R_{i,d} = \eta_i \cdot R_{mat,d} = 0.8 \cdot 14156\,\mathrm{kN} = 11325\,\mathrm{kN}
 $$
 
-**Internal resistance in Zug, design value** *(SIA 267:2013, 9.5.2.4.1, (50))*
+**Internal resistance in tension, design value** *(SIA 267:2013, 9.5.2.4.1, (50))*
 
 $$
 R_{i,d,Z} = \eta_i \cdot R_{mat,d,Z} = 0.8 \cdot 1639\,\mathrm{kN} = 1311\,\mathrm{kN}
@@ -3023,7 +3023,7 @@ $$
 
 #### Innerer Widerstand – Tragsicherheit
 
-**Einwirkung gegen Widerstand auf Druck**
+**Action against resistance in compression**
 
 $$
 N_{Ed} = 2000\,\mathrm{kN} \quad \le \quad R_{i,d} = 11325\,\mathrm{kN}
@@ -3053,13 +3053,13 @@ $$
 
 > **Assumption:** The concrete uncracked and without the reinforcement, with E\_cm – by default, not looked up. Once cracked, the pile is softer: the displacements become larger, the moments somewhat smaller.
 
-**Dehnsteifigkeit des Pfahls**
+**Axial stiffness of the pile**
 
 $$
 EA = E_{cm} \cdot \frac{\pi \cdot D^{2}}{4} = 33620\,\mathrm{N}/\mathrm{mm}^{2} \cdot \frac{\pi \cdot \left(900\,\mathrm{mm}\right)^{2}}{4} = 21388\,\mathrm{MN}
 $$
 
-**Biegesteifigkeit des Pfahls**
+**Flexural stiffness of the pile**
 
 $$
 EI = E_{cm} \cdot \frac{\pi \cdot D^{4}}{64} = 33620\,\mathrm{N}/\mathrm{mm}^{2} \cdot \frac{\pi \cdot \left(900\,\mathrm{mm}\right)^{4}}{64} = 1082.8\,\mathrm{MNm}^{2}
@@ -3067,27 +3067,27 @@ $$
 
 #### Elastic foundation
 
-**Feder am Mantel je Meter Pfahl, für Bohrpfähle** *(ch. 12.8, figure 12.9)*
+**Spring on the shaft per metre of pile, for bored piles** *(ch. 12.8, figure 12.9)*
 
 $$
 k_l = B \cdot \pi \cdot D \qquad B = 0.42 \cdot E_{s,k}
 $$
 
-**Bettung quer, je Meter Pfahl** *(SIA 267:2013, 9.5.4.5, (53))*
+**Lateral elastic foundation, per metre of pile** *(SIA 267:2013, 9.5.4.5, (53))*
 
 $$
 k_s = \frac{E_{s,k}}{D} \qquad k_s \cdot D = E_{s,k}
 $$
 
-**Bettung quer nahe dem Terrain abgemindert, z ab Terrain** *(SIA 267:2013, 9.5.4.5)*
+**Lateral elastic foundation reduced near the soil surface, z from the soil surface** *(SIA 267:2013, 9.5.4.5)*
 
 $$
 k_s(z) = k_s \cdot \min\left(1;\ \frac{z}{t_{red}}\right)
 $$
 
-> **Assumption:** The standard does not say how the elastic foundation decreases near the soil surface; here linear from zero at the soil surface to the full value at t\_red – by default, not looked up. At the surface, the soil does not hold the pile (Kap. 12.10, Bild 12.14).
+> **Assumption:** The standard does not say how the elastic foundation decreases near the soil surface; here linear from zero at the soil surface to the full value at t\_red – by default, not looked up. At the surface, the soil does not hold the pile (ch. 12.10, figure 12.14).
 
-**Federn je Schicht, charakteristisch, ohne Abminderung**
+**Springs per layer, characteristic, without reduction**
 
 | Layer | $z_o\ [\mathrm{m}]$ | $z_u\ [\mathrm{m}]$ | $E_{s,k}\ [\mathrm{MN/m^2}]$ | $k_l\ [\mathrm{MN/m^2}]$ | $k_s\ [\mathrm{MN/m^3}]$ |
 | :--- | ---: | ---: | ---: | ---: | ---: |
@@ -3095,27 +3095,27 @@ $$
 | 2: Kies, sandig | $2.00$ | $8.00$ | $60$ | $71.3$ | $66.7$ |
 | 3: Moräne | $8.00$ | $13.50$ | $120$ | $142.5$ | $133.3$ |
 
-Layer 1: the shaft friction is entered as zero, the shaft does not carry there – no axial spring either. Cassan counts only the layer in which the pile carries (Kap. 12.8, Fig. 12.9).
+Layer 1: the shaft friction is entered as zero, the shaft does not carry there – no axial spring either. Cassan counts only the layer in which the pile carries (ch. 12.8, figure 12.9).
 
-**Feder am Fuss, in Schicht 3: A\_b · R / D mit R = 4.5 · E\_s,k** *(ch. 12.8, figure 12.9)*
+**Spring at the toe, in layer 3: A\_b · R / D with R = 4.5 · E\_s,k** *(ch. 12.8, figure 12.9)*
 
 $$
 K_b = \frac{\pi \cdot D \cdot 4.5 \cdot E_{s,k,3}}{4} = \frac{\pi \cdot 900\,\mathrm{mm} \cdot 4.5 \cdot 120\,\mathrm{MN}/\mathrm{m}^{2}}{4} = 381.7\,\mathrm{MN}/\mathrm{m}
 $$
 
-Der Fuss drückt nur: auf Zug hat er keine Feder.
+The toe only presses: in tension it has no spring.
 
-#### Federn am Kopf
+#### Springs at the head
 
-**Gebetteter Stab: längs die Setzung w, quer die Verschiebung y** *(ch. 12.8, figure 12.9; ch. 12.10, figure 12.14)*
+**Member on an elastic foundation: axially the settlement w, laterally the displacement y** *(ch. 12.8, figure 12.9; ch. 12.10, figure 12.14)*
 
 $$
 EA \cdot w'' = k_l \cdot w \qquad EI \cdot y'''' = -k_s \cdot D \cdot y
 $$
 
-Gelöst mit finiten Elementen: Knoten an jeder Grenze einer Schicht und bei t\_red, dazwischen gleich weit, längs mit linearem, quer mit kubischem Ansatz; die abgeminderte Bettung wächst in jedem Element linear. Mit dem charakteristischen Verformungsmodul (SIA 267:2013, 5.3.2.8), unter einer Probelast von 1 MN am Kopf – das System ist linear, jede Last gibt dieselbe Feder.
+Solved with finite elements: nodes at every layer boundary and at t\_red, equally spaced in between, with linear shape functions axially and cubic ones laterally; the reduced elastic foundation grows linearly in each element. With the characteristic deformation modulus (SIA 267:2013, 5.3.2.8), under a test load of 1 MN at the head – the system is linear, every load gives the same spring.
 
-**Länge der Elemente, höchstens**
+**Length of the elements, at most**
 
 $$
 \Delta z = 0.1\,\mathrm{m}
@@ -3145,7 +3145,7 @@ $$
 k_{v,Z} = \frac{1\,\mathrm{MN}}{w_{0,Z}} = \frac{1\,\mathrm{MN}}{1.069\,\mathrm{mm}} = 936\,\mathrm{MN}/\mathrm{m}
 $$
 
-**Verschiebung des frei drehbaren Kopfs unter H = 1 MN**
+**Displacement of the head free to rotate under H = 1 MN**
 
 $$
 y_0 = 15.092\,\mathrm{mm}
@@ -3157,13 +3157,13 @@ $$
 k_h = \frac{1\,\mathrm{MN}}{y_0} = \frac{1\,\mathrm{MN}}{15.092\,\mathrm{mm}} = 66.26\,\mathrm{MN}/\mathrm{m}
 $$
 
-**Verschiebung des eingespannten Kopfs unter H = 1 MN**
+**Displacement of the fixed head under H = 1 MN**
 
 $$
 y_{0,E} = 6.67\,\mathrm{mm}
 $$
 
-**Moment am eingespannten Kopf unter H = 1 MN**
+**Moment at the fixed head under H = 1 MN**
 
 $$
 M_{0,E} = -1.663\,\mathrm{MNm}
@@ -3175,23 +3175,23 @@ $$
 K_{HH} = \frac{1\,\mathrm{MN}}{y_{0,E}} = \frac{1\,\mathrm{MN}}{6.67\,\mathrm{mm}} = 149.93\,\mathrm{MN}/\mathrm{m}
 $$
 
-**Kopplung: das Moment am eingespannten Kopf je Verschiebung** *(ch. 12.10, figure 12.14)*
+**Coupling: the moment at the fixed head per displacement** *(ch. 12.10, figure 12.14)*
 
 $$
 K_{HM} = \frac{M_{0,E}}{y_{0,E}} = \frac{-1.663\,\mathrm{MNm}}{6.67\,\mathrm{mm}} = -249.35\,\mathrm{MN}
 $$
 
-**Drehfeder, Kopf nicht verschoben: aus k\_h = K\_HH − K\_HM² / K\_MM**
+**Rotational spring, head not displaced: from k\_h = K\_HH − K\_HM² / K\_MM**
 
 $$
 K_{MM} = \frac{K_{HM}^{2}}{K_{HH} - k_h} = \frac{\left(-249.35\,\mathrm{MN}\right)^{2}}{149.93\,\mathrm{MN}/\mathrm{m} - 66.26\,\mathrm{MN}/\mathrm{m}} = 743.14\,\mathrm{MNm}/\mathrm{rad}
 $$
 
-K\_HH, K\_HM und K\_MM bilden die Steifigkeitsmatrix des Kopfs: H = K\_HH · y + K\_HM · θ, M = K\_HM · y + K\_MM · θ. Das Moment dreht wie H, wenn es über dem Kopf angreift; K\_HM ist darum negativ.
+K\_HH, K\_HM and K\_MM form the stiffness matrix of the head: H = K\_HH · y + K\_HM · θ, M = K\_HM · y + K\_MM · θ. The moment turns in the same sense as H when it acts above the head; K\_HM is therefore negative.
 
-#### Verformungen und Schnittkräfte je Kombination
+#### Deformations and internal forces per combination
 
-**Verformungsmodul der Tragsicherheit: hier führt zu wenig Steifigkeit zum Versagen** *(SIA 267:2013, 5.3.2.5)*
+**Deformation modulus for structural safety: here too little stiffness leads to failure** *(SIA 267:2013, 5.3.2.5)*
 
 $$
 E_{s,d} = \frac{E_{s,k}}{\gamma_E} \qquad \gamma_E = 1.5
@@ -3201,13 +3201,13 @@ $$
 
 > **Assumption:** Axial and lateral separately: the axial force does not amplify the bending. If the effect does not grow in proportion to the load, for instance through second-order effects, the standard requires a separate investigation (SIA 267:2013, 9.5.3.4.3) – here by default, not looked up, without it.
 
-**Längs: Setzung des Kopfs und Kraft am Fuss**
+**Axial: settlement of the head and force at the toe**
 
 | Combination | $N_{Ed}\ [\mathrm{kN}]$ | $w_0\ [\mathrm{mm}]$ | $N_b\ [\mathrm{kN}]$ |
 | :--- | ---: | ---: | ---: |
 | Tragsicherheit | $2000$ | $2.46$ | $436$ |
 
-**Quer: am Kopf und die grössten Werte über die Tiefe, z ab Terrain**
+**Lateral: at the head and the largest values over the depth, z from the soil surface**
 
 | Combination | $H_{Ed}\ [\mathrm{kN}]$ | $M_{Ed}\ [\mathrm{kNm}]$ | $y_0\ [\mathrm{mm}]$ | $\theta_0\ [\mathrm{mrad}]$ | $M_{max}\ [\mathrm{kNm}]$ | $z\ [\mathrm{m}]$ | $\vert V\vert _{max}\ [\mathrm{kN}]$ | $\vert p\vert _{max}\ [\mathrm{kN/m^2}]$ |
 | :--- | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: |
@@ -3217,13 +3217,13 @@ $$
 
 #### Passive earth pressure
 
-**Erddruck drainiert, vorne passiv und hinten aktiv: wirksame Spannungen, ohne Reibung am Pfahl** *(ch. 9.3.5)*
+**Drained earth pressure, passive in front and active behind: effective stresses, without friction on the pile** *(ch. 9.3.5)*
 
 $$
 e_p = K_p \cdot \sigma'_v + 2 \cdot c' \cdot \sqrt{K_p} \qquad e_a = \frac{\sigma'_v}{K_p} - \frac{2 \cdot c'}{\sqrt{K_p}} \qquad K_p = \frac{1 + \sin\varphi'}{1 - \sin\varphi'}
 $$
 
-**Erdwiderstand je Meter Pfahl: vor dem schmalen Pfahl auf der dreifachen Breite** *(ch. 10.8)*
+**Passive earth pressure per metre of pile: in front of the narrow pile, over three times its width** *(ch. 10.8)*
 
 $$
 p_{E,k} = b' \cdot \left(e_p - \max\left(0;\ e_a\right)\right) \qquad b' = 3 \cdot D
@@ -3231,7 +3231,7 @@ $$
 
 > **Assumption:** At the back, the soil follows with active pressure where e\_a is positive, otherwise a gap opens; both pressures act on 3 · D – by default, not looked up. The book gives this width for the passive pressure in front of a narrow girder. Thus, undrained, σ\_v cancels out between front and back, and p\_E,k does not grow without limit with depth.
 
-**Erdwiderstand am Pfahl, charakteristisch, z ab Terrain – geteilt an den Schichten, am Wasser und wo e\_a null wird**
+**Passive earth pressure on the pile, characteristic, z from the soil surface – divided at the layers, at the water and where e\_a becomes zero**
 
 | Layer | $z_o\ [\mathrm{m}]$ | $z_u\ [\mathrm{m}]$ | $p_{E,k,o}\ [\mathrm{kN/m}]$ | $p_{E,k,u}\ [\mathrm{kN/m}]$ |
 | :--- | ---: | ---: | ---: | ---: |
@@ -3240,42 +3240,42 @@ $$
 | 2: Kies, sandig | $3.00$ | $8.00$ | $518$ | $1002$ |
 | 3: Moräne | $8.00$ | $13.50$ | $1172$ | $1813$ |
 
-#### Brüche
+#### Failures
 
-**Frei drehbarer Kopf: der ganze Pfahl um s\_r gedreht, oder ein Gelenk in s\_h; s ab Kopf, e = M\_Ed / H\_Ed** *(SIA 267:2013, 9.4.4.2.2)*
+**Head free to rotate: the whole pile rotated about s\_r, or a hinge at s\_h; s from the head, e = M\_Ed / H\_Ed** *(SIA 267:2013, 9.4.4.2.2)*
 
 $$
 H \cdot \left|s_r + e\right| = \int_0^L p_{E,k} \cdot \left|s - s_r\right| ds \qquad H \cdot \left|s_h + e\right| = M_R + \int_0^{s_h} p_{E,k} \cdot \left(s_h - s\right) ds
 $$
 
-**Der ganze Pfahl verschoben** *(SIA 267:2013, 9.4.4.2.2)*
+**The whole pile displaced** *(SIA 267:2013, 9.4.4.2.2)*
 
 $$
 H = \int_0^L p_{E,k}\, ds
 $$
 
-Je Mechanismus leistet die Last dieselbe Arbeit, die Boden und Gelenke verzehren. s\_r und s\_h liegen dort, wo H am kleinsten wird, gesucht auf Knoten höchstens 1 cm auseinander; unter einem Gelenk steht der Pfahl still. Der kleinste Bruch ist R\_tr,k.
+For each mechanism, the load does the same work that the soil and the hinges dissipate. s\_r and s\_h lie where H becomes smallest, searched on nodes at most 1 cm apart; below a hinge the pile stands still. The smallest failure is R\_tr,k.
 
 > **Assumption:** The mechanisms, as usual for short and long piles, are chosen by default, not looked up: the standard only requires R\_tr,k to be determined from the passive earth pressure and the internal resistance. The bending resistance counts as a characteristic value, multiplied by η\_i.
 
 > **Assumption:** γ\_M,a = 1.4 is, laterally, as a rule the smallest value; the standard wants the design value determined case by case. The soil reaction is compared with the passive earth pressure using the same factors – both by default, not looked up.
 
-#### Äusserer Widerstand quer – Tragsicherheit
+#### Lateral external resistance – Tragsicherheit
 
-**Biegewiderstand des Pfahls im Bruch, mit f\_ck und f\_yk**
+**Bending resistance of the pile at failure, with f\_ck and f\_yk**
 
 | Position | $N\ [\mathrm{kN}]$ | $\eta_i \cdot M_{R,k}(N / \eta_i)\ [\mathrm{kNm}]$ |
 | :--- | ---: | ---: |
 | Head | $2000$ | $1100.4$ |
 | Toe | $436$ | $687.5$ |
 
-**Biegewiderstand im Bruch, der kleinere: dazwischen ist er nicht kleiner, die Fläche der Widerstände ist konvex** *(SIA 267:2013, 9.4.4.2.2; 9.5.2.4.1, (50))*
+**Bending resistance at failure, the smaller one: in between it is not smaller, the surface of the resistances is convex** *(SIA 267:2013, 9.4.4.2.2; 9.5.2.4.1, (50))*
 
 $$
 M_R = 687.5\,\mathrm{kNm}
 $$
 
-**Die Brüche an ihrer ungünstigsten Lage, s ab Kopf**
+**The failures at their most unfavourable position, s from the head**
 
 | Failure | $s\ [\mathrm{m}]$ | $H\ [\mathrm{kN}]$ |
 | :--- | ---: | ---: |
@@ -3283,7 +3283,7 @@ $$
 | Hinge in the pile | $1.75$ | $677.9$ |
 | Displacement of the whole pile | – | $12555.0$ |
 
-**Der kleinste Bruch: Gelenk im Pfahl** *(SIA 267:2013, 9.4.4.2.2)*
+**The smallest failure: Hinge in the pile** *(SIA 267:2013, 9.4.4.2.2)*
 
 $$
 R_{tr,k} = 677.9\,\mathrm{kN}
@@ -3295,7 +3295,7 @@ $$
 R_{tr,d} = \frac{\eta_{a,tr} \cdot R_{tr,k}}{\gamma_{M,a}} = \frac{0.7 \cdot 677.9\,\mathrm{kN}}{1.4} = 338.9\,\mathrm{kN}
 $$
 
-**Querkraft gegen Widerstand quer**
+**Shear force against lateral resistance**
 
 $$
 H_{Ed} = 100\,\mathrm{kN} \quad \le \quad R_{tr,d} = 338.9\,\mathrm{kN}
@@ -3307,13 +3307,13 @@ $$
 \alpha_{eff,tr,\text{Tragsicherheit}} = \frac{R_{tr,d}}{H_{Ed}} = \frac{338.9\,\mathrm{kN}}{100\,\mathrm{kN}} = 3.39 \quad \Rightarrow \quad \text{satisfied}
 $$
 
-**Tiefe unter Terrain, wo die Bettungskraft dem Erdwiderstand am nächsten kommt**
+**Depth below the soil surface where the soil reaction comes closest to the passive earth pressure**
 
 $$
 z = 2\,\mathrm{m}
 $$
 
-**Erdwiderstand dort, charakteristisch** *(ch. 10.8)*
+**Passive earth pressure there, characteristic** *(ch. 10.8)*
 
 $$
 p_{E,k} = 274\,\mathrm{kN}/\mathrm{m}
@@ -3331,7 +3331,7 @@ $$
 q_d = 68\,\mathrm{kN}/\mathrm{m}
 $$
 
-**Bettungskraft gegen Erdwiderstand**
+**Soil reaction against passive earth pressure**
 
 $$
 q_d = 68\,\mathrm{kN}/\mathrm{m} \quad \le \quad p_{E,d} = 137\,\mathrm{kN}/\mathrm{m}
@@ -3343,31 +3343,31 @@ $$
 \alpha_{eff,E,\text{Tragsicherheit}} = \frac{p_{E,d}}{q_d} = \frac{137\,\mathrm{kN}/\mathrm{m}}{68\,\mathrm{kN}/\mathrm{m}} = 2.02 \quad \Rightarrow \quad \text{satisfied}
 $$
 
-### Innerer Widerstand quer
+### Lateral internal resistance
 
 #### Shear resistance
 
-Der Pfahl trägt die Querkraft wie der Steg eines Balkens: schräge Druckdiagonalen im Beton, die Wendel als Zugglied, die Längsstäbe als Gurt.
+The pile carries the shear force like the web of a beam: inclined compression diagonals in the concrete, the spiral as a tie, the longitudinal bars as a chord.
 
-**Radius des Kreises, auf dem die Längsstäbe liegen – aus dem inneren Widerstand**
+**Radius of the circle on which the longitudinal bars lie – from the internal resistance**
 
 $$
 r_s = 355\,\mathrm{mm}
 $$
 
-**Statische Höhe: bis zum Schwerpunkt der Stäbe in der gezogenen Hälfte** *(SIA 262:2025, 4.3.3.4.2)*
+**Effective depth: to the centroid of the bars in the tension half** *(SIA 262:2025, 4.3.3.4.2)*
 
 $$
 d = \frac{D}{2} + \frac{2 \cdot r_s}{\pi} = \frac{900\,\mathrm{mm}}{2} + \frac{2 \cdot 355\,\mathrm{mm}}{\pi} = 676\,\mathrm{mm}
 $$
 
-**Hebelarm der inneren Kräfte** *(SIA 262:2025, 4.3.3.4.2)*
+**Lever arm of the internal forces** *(SIA 262:2025, 4.3.3.4.2)*
 
 $$
 z = 0.9 \cdot d = 0.9 \cdot 676\,\mathrm{mm} = 608.4\,\mathrm{mm}
 $$
 
-**Breite des Stegs: die Sehne des Kreises auf der Höhe des Druckgurts, die kleinste zwischen den Gurten**
+**Width of the web: the chord of the circle at the level of the compression chord, the smallest between the chords**
 
 $$
 \begin{aligned}
@@ -3377,7 +3377,7 @@ $$
 \end{aligned}
 $$
 
-**Querschnitt der Wendel: sie kreuzt den Schnitt zweimal**
+**Cross-section of the spiral: it crosses the section twice**
 
 $$
 A_{sw} = 2 \cdot \frac{\pi \cdot \varnothing_w^{2}}{4} = 2 \cdot \frac{\pi \cdot \left(10\,\mathrm{mm}\right)^{2}}{4} = 157\,\mathrm{mm}^{2}
@@ -3397,7 +3397,7 @@ $$
 \alpha = 30{}^{\circ}
 $$
 
-**Widerstand der Wendel: 70 % senkrechter Bügel** *(SIA 262:2025, 4.3.3.4.3, (45); 4.3.3.4.4)*
+**Resistance of the spiral: 70 % of vertical stirrups** *(SIA 262:2025, 4.3.3.4.3, (45); 4.3.3.4.4)*
 
 $$
 \begin{aligned}
@@ -3407,7 +3407,7 @@ $$
 \end{aligned}
 $$
 
-**Widerstand der Druckdiagonalen** *(SIA 262:2025, 4.3.3.4.6, (47))*
+**Resistance of the compression diagonals** *(SIA 262:2025, 4.3.3.4.6, (47))*
 
 $$
 \begin{aligned}
@@ -3423,9 +3423,9 @@ $$
 V_{Rd} = \eta_i \cdot \min\left[V_{Rd,s};\ V_{Rd,c}\right] = 0.8 \cdot \min\left[335.9\,\mathrm{kN};\ 1374.8\,\mathrm{kN}\right] = 268.7\,\mathrm{kN}
 $$
 
-#### Innerer Widerstand quer – Tragsicherheit
+#### Lateral internal resistance – Tragsicherheit
 
-**Biegewiderstand an Stützstellen der Normalkraft, dazwischen linear: er ist in N konkav, die Gerade liegt darunter**
+**Bending resistance at interpolation points of the axial force, linear in between: it is concave in N, the straight line lies below it**
 
 | $N_V\ [\mathrm{kN}]$ | $\eta_i \cdot M_{Rd}(N_V / \eta_i)\ [\mathrm{kNm}]$ |
 | ---: | ---: |
@@ -3437,13 +3437,13 @@ $$
 | $1603$ | $876.9$ |
 | $1836$ | $923.4$ |
 
-**Tiefe unter Terrain, wo das Moment dem Biegewiderstand am nächsten kommt**
+**Depth below the soil surface where the moment comes closest to the bending resistance**
 
 $$
 z = 4.3\,\mathrm{m}
 $$
 
-**Normalkraft dort, Druck positiv**
+**Axial force there, compression positive**
 
 $$
 N = 1747.1\,\mathrm{kN}
@@ -3455,13 +3455,13 @@ $$
 \left|V\right| = 4.6\,\mathrm{kN}
 $$
 
-**Längszugkraft aus der Querkraft, je zur Hälfte an beiden Gurten: ein Zug in der Achse** *(SIA 262:2025, 4.3.3.4.11, (51))*
+**Longitudinal tensile force from the shear force, half at each chord: a tension in the axis** *(SIA 262:2025, 4.3.3.4.11, (51))*
 
 $$
 F_{tVd} = \left|V\right| \cdot \cot \alpha = 4.6\,\mathrm{kN} \cdot \cot 30{}^{\circ} = 8\,\mathrm{kN}
 $$
 
-**Normalkraft, mit der der Querschnitt biegt**
+**Axial force with which the cross-section bends**
 
 $$
 N_V = N - F_{tVd} = 1747.1\,\mathrm{kN} - 8\,\mathrm{kN} = 1739.1\,\mathrm{kN}
@@ -3473,13 +3473,13 @@ $$
 \left|M\right| = 132.2\,\mathrm{kNm}
 $$
 
-**Biegewiderstand dort, η\_i · M\_Rd(N\_V / η\_i), zwischen den Stützstellen gelesen** *(SIA 267:2013, 9.5.2.4.1, (50))*
+**Bending resistance there, η\_i · M\_Rd(N\_V / η\_i), read between the interpolation points** *(SIA 267:2013, 9.5.2.4.1, (50))*
 
 $$
 M_{Rd} = 904\,\mathrm{kNm}
 $$
 
-**Moment gegen Biegewiderstand**
+**Moment against bending resistance**
 
 $$
 \left|M\right| = 132.2\,\mathrm{kNm} \quad \le \quad M_{Rd} = 904\,\mathrm{kNm}
@@ -3491,7 +3491,7 @@ $$
 \alpha_{eff,M,\text{Tragsicherheit}} = \frac{M_{Rd}}{\left|M\right|} = \frac{904\,\mathrm{kNm}}{132.2\,\mathrm{kNm}} = 6.84 \quad \Rightarrow \quad \text{satisfied}
 $$
 
-**Tiefe unter Terrain, wo die Querkraft dem Widerstand am nächsten kommt**
+**Depth below the soil surface where the shear force comes closest to the resistance**
 
 $$
 z = 1.5\,\mathrm{m}
@@ -3503,7 +3503,7 @@ $$
 \left|V\right| = 100\,\mathrm{kN}
 $$
 
-**Querkraft gegen Querkraftwiderstand**
+**Shear force against shear resistance**
 
 $$
 \left|V\right| = 100\,\mathrm{kN} \quad \le \quad V_{Rd} = 268.7\,\mathrm{kN}
@@ -4555,7 +4555,7 @@ $$
 c_{eff} = \frac{c'_k}{\gamma_c}
 $$
 
-**Raumlast des Grundwassers, «Wasser»**
+**Volume load of the groundwater, “Water”**
 
 $$
 \gamma_w = \gamma_{fl}
@@ -4577,159 +4577,159 @@ $$
 
 ### Bearing capacity failure
 
-Unter der Sohle bildet sich beim Grundbruch ein Gleitkörper, der den Boden seitlich hinaus und nach oben drückt. Die erweiterte Tragfähigkeitsformel setzt seinen Widerstand aus drei Teilen zusammen: der Kohäsion, der seitlichen Auflast neben dem Fundament und dem Gewicht des Gleitkörpers – je mit einem Tragfähigkeitsfaktor und den Korrekturen für Form, Tiefe, Lastneigung, Geländeneigung und Sohlneigung.
+In a bearing capacity failure, a sliding mass forms below the foundation base and pushes the soil sideways and upwards. The extended bearing capacity failure formula composes its resistance from three parts: the cohesion, the lateral surcharge beside the foundation and the weight of the sliding mass – each with a bearing capacity factor and the corrections for shape, depth, load inclination, terrain inclination and base inclination.
 
-**Erweiterte Tragfähigkeitsformel** *(ch. 9.2.10)*
+**Extended bearing capacity failure formula** *(ch. 9.2.10)*
 
 $$
 \sigma_f = c \, N_c s_c d_c i_c g_c b_c + \sigma_{v,0} \, N_q s_q d_q i_q g_q b_q + \tfrac{1}{2} \gamma_G \, b \, N_{\gamma} s_{\gamma} d_{\gamma} i_{\gamma} g_{\gamma} b_{\gamma} \qquad N_{Rd} = \frac{\sigma_f \cdot b \cdot L}{\gamma_R}
 $$
 
-**Tragfähigkeitsfaktor der seitlichen Auflast** *(ch. 9.2.6)*
+**Bearing capacity factor for the lateral surcharge** *(ch. 9.2.6)*
 
 $$
 N_q = e^{\pi \tan \varphi_{eff}} \cdot \tan^{2}\left(45^\circ + \frac{\varphi_{eff}}{2}\right)
 $$
 
-**Tragfähigkeitsfaktor der Kohäsion** *(ch. 9.2.6)*
+**Bearing capacity factor for cohesion** *(ch. 9.2.6)*
 
 $$
 N_c = \frac{N_q - 1}{\tan \varphi_{eff}}
 $$
 
-**Tragfähigkeitsfaktor des Gleitkörpergewichts** *(ch. 9.2.6)*
+**Bearing capacity factor for the weight of the sliding mass** *(ch. 9.2.6)*
 
 $$
 N_{\gamma} = 1.8 \cdot \left(N_q - 1\right) \cdot \tan \varphi_{eff}
 $$
 
-**Reichweite des Gleitkörpers** *(ch. 9.2.10)*
+**Extent of the sliding mass** *(ch. 9.2.10)*
 
 $$
 L_{Gl} = b \cdot \tan\left(45^\circ + \frac{\varphi_{eff}}{2}\right) \cdot e^{\frac{\pi}{2} \tan \varphi_{eff}}
 $$
 
-**Tiefe des Gleitkörpers** *(ch. 9.2.10)*
+**Depth of the sliding mass** *(ch. 9.2.10)*
 
 $$
 H_{Gl} = b \cdot \frac{\cos \varphi_{eff}}{2 \cos\left(45^\circ + \frac{\varphi_{eff}}{2}\right)} \cdot e^{\frac{\pi}{180^\circ}\left(45^\circ + \frac{\varphi_{eff}}{2}\right) \tan \varphi_{eff}}
 $$
 
-**Überlagerung auf Höhe der Sohle, Grundwasser tiefer** *(ch. 9.2.8)*
+**Overburden at the level of the foundation base, groundwater deeper** *(ch. 9.2.8)*
 
 $$
 \sigma_{v,0} = \gamma \cdot t + q_{Ed}
 $$
 
-**Abstand des Grundwassers unter der Sohle** *(ch. 9.2.8)*
+**Distance of the groundwater below the foundation base** *(ch. 9.2.8)*
 
 $$
 T = t_1 - t
 $$
 
-**Raumlast im Gleitkörper, über dem Wasser** *(ch. 9.2.8)*
+**Volume load in the sliding mass, above water** *(ch. 9.2.8)*
 
 $$
 \gamma_G = \gamma
 $$
 
-**Formfaktor der Kohäsion** *(ch. 9.2.12)*
+**Shape factor for cohesion** *(ch. 9.2.12)*
 
 $$
 s_c = 1 + \frac{b}{L} \cdot \frac{N_q}{N_c}
 $$
 
-**Formfaktor der seitlichen Auflast** *(ch. 9.2.12)*
+**Shape factor for the lateral surcharge** *(ch. 9.2.12)*
 
 $$
 s_q = 1 + \frac{b}{L} \cdot \tan \varphi_{eff}
 $$
 
-**Formfaktor des Gleitkörpergewichts** *(ch. 9.2.12)*
+**Shape factor for the weight of the sliding mass** *(ch. 9.2.12)*
 
 $$
 s_{\gamma} = 1 - 0.4 \cdot \frac{b}{L}
 $$
 
-**Winkel der Einbindetiefe, in Grad** *(ch. 9.2.13)*
+**Angle of the embedment depth, in degrees** *(ch. 9.2.13)*
 
 $$
 \vartheta_t = \arctan\frac{t}{b}
 $$
 
-**Tiefenfaktor der Kohäsion** *(ch. 9.2.13)*
+**Depth factor for cohesion** *(ch. 9.2.13)*
 
 $$
 d_c = 1 + 0.007 \cdot \vartheta_t \quad \left(\vartheta_t\ \text{in}\ {}^{\circ}\right)
 $$
 
-**Tiefenfaktor der seitlichen Auflast** *(ch. 9.2.13)*
+**Depth factor for the lateral surcharge** *(ch. 9.2.13)*
 
 $$
 d_q = 1 + 0.035 \cdot \tan \varphi_{eff} \cdot \left(1 - \sin \varphi_{eff}\right)^{2} \cdot \vartheta_t \quad \left(\vartheta_t\ \text{in}\ {}^{\circ}\right)
 $$
 
-**Geländeneigungsfaktor der Kohäsion** *(ch. 9.2.15)*
+**Terrain inclination factor for cohesion** *(ch. 9.2.15)*
 
 $$
 g_c = 1 - \frac{\beta}{147^\circ}
 $$
 
-**Geländeneigungsfaktor der Auflast und des Gleitkörpers** *(ch. 9.2.15)*
+**Terrain inclination factor for the surcharge and the sliding mass** *(ch. 9.2.15)*
 
 $$
 g_q = \left(1 - 0.5 \cdot \tan \beta\right)^{5}
 $$
 
-**Sohlneigungsfaktor der Kohäsion** *(ch. 9.2.16)*
+**Base inclination factor for cohesion** *(ch. 9.2.16)*
 
 $$
 b_c = 1 - \frac{\alpha}{147^\circ}
 $$
 
-**Sohlneigungsfaktor der seitlichen Auflast** *(ch. 9.2.16)*
+**Base inclination factor for the lateral surcharge** *(ch. 9.2.16)*
 
 $$
 b_q = e^{-0.035 \cdot \alpha \cdot \tan \varphi_{eff}} \quad \left(\alpha\ \text{in}\ {}^{\circ}\right)
 $$
 
-**Sohlneigungsfaktor des Gleitkörpergewichts** *(ch. 9.2.16)*
+**Base inclination factor for the weight of the sliding mass** *(ch. 9.2.16)*
 
 $$
 b_{\gamma} = e^{-0.047 \cdot \alpha \cdot \tan \varphi_{eff}} \quad \left(\alpha\ \text{in}\ {}^{\circ}\right)
 $$
 
-**Neigung der Last** *(ch. 9.2.14)*
+**Inclination of the load** *(ch. 9.2.14)*
 
 $$
 \delta_R = \arctan\frac{T_{Ed}}{N_{Ed}}
 $$
 
-**Lastneigungsfaktor der seitlichen Auflast** *(ch. 9.2.14)*
+**Load inclination factor for the lateral surcharge** *(ch. 9.2.14)*
 
 $$
 i_q = \left[1 - \frac{0.5 \cdot T_{Ed}}{N_{Ed} + b \cdot L \cdot c_{eff} \cdot \cot \varphi_{eff}}\right]^{5}
 $$
 
-**Lastneigungsfaktor der Kohäsion** *(ch. 9.2.14)*
+**Load inclination factor for cohesion** *(ch. 9.2.14)*
 
 $$
 i_c = i_q - \frac{1 - i_q}{N_q - 1}
 $$
 
-**Lastneigungsfaktor des Gleitkörpergewichts** *(ch. 9.2.14)*
+**Load inclination factor for the weight of the sliding mass** *(ch. 9.2.14)*
 
 $$
 i_{\gamma} = \left[1 - \frac{\left(0.7 - \frac{\alpha}{450^\circ}\right) \cdot T_{Ed}}{N_{Ed} + b \cdot L \cdot c_{eff} \cdot \cot \varphi_{eff}}\right]^{5}
 $$
 
-**Bruchspannung in der Sohle** *(ch. 9.2.10)*
+**Failure stress at the foundation base** *(ch. 9.2.10)*
 
 $$
 \sigma_f = c_{eff} \cdot N_c \cdot s_c \cdot d_c \cdot i_c \cdot g_c \cdot b_c + \sigma_{v,0} \cdot N_q \cdot s_q \cdot d_q \cdot i_q \cdot g_q \cdot b_q + \tfrac{1}{2} \cdot \gamma_G \cdot b \cdot N_{\gamma} \cdot s_{\gamma} \cdot d_{\gamma} \cdot i_{\gamma} \cdot g_q \cdot b_{\gamma}
 $$
 
-**Grundbruchwiderstand** *(ch. 9.2.11; SIA 267:2013, 8.5.2.1, (29); 8.5.3.5)*
+**Bearing capacity failure resistance** *(ch. 9.2.11; SIA 267:2013, 8.5.2.1, (29); 8.5.3.5)*
 
 $$
 N_{Rd} = \frac{\max\left[0;\ \sigma_f\right] \cdot b \cdot L}{\gamma_R}
@@ -4737,15 +4737,15 @@ $$
 
 ### Sliding
 
-Die Kraft T in der Sohle muss die Sohlfuge aufnehmen: drainiert durch Reibung zwischen Fundament und Boden, undrainiert durch die Scherfestigkeit des Bodens. Ein Erdwiderstand vor dem Fundament wird nicht angesetzt.
+The base joint must resist the force T at the foundation base: drained through friction between foundation and soil, undrained through the shear strength of the soil. No passive earth pressure in front of the foundation is considered.
 
-**Sohlreibungswinkel, charakteristisch** *(SIA 267:2013, 8.4.1.1, (27), (28))*
+**Base friction angle, characteristic** *(SIA 267:2013, 8.4.1.1, (27), (28))*
 
 $$
 \delta_k = \min\left[k_{\delta} \cdot \varphi'_k;\ 35^\circ\right]
 $$
 
-**Sohlreibungswinkel, Bemessungswert** *(SIA 267:2013, 8.5.2.2)*
+**Base friction angle, design value** *(SIA 267:2013, 8.5.2.2)*
 
 $$
 \delta_d = \arctan\left(\frac{\tan \delta_k}{\gamma_{\varphi}}\right)
@@ -4759,39 +4759,39 @@ $$
 
 ### Settlement
 
-Unter der Last drückt sich das Korngerüst des Bodens zusammen. Je Teilschicht zählt die Zusatzspannung, die von der Pressung in der Sohle in ihrer Tiefe noch ankommt, und der M\_E-Wert ihrer Schicht: was den Boden nur wieder so stark belastet, wie er schon einmal belastet war, mit dem Modul der Wiederbelastung M'\_E, was darüber hinausgeht, mit dem der Erstbelastung M\_E. Unter der untersten Schicht gilt der Baugrund als unzusammendrückbar.
+Under the load, the soil skeleton compresses. For each sublayer, what counts is the additional stress that still arrives at its depth from the contact pressure at the foundation base, and the M\_E value of its layer: whatever only reloads the soil to the level it has already carried, with the reloading modulus M'\_E; whatever goes beyond that, with the first-loading modulus M\_E. Below the lowest layer, the ground is taken as incompressible.
 
-**Setzung einer Teilschicht** *(ch. 8.5)*
+**Settlement of a sublayer** *(ch. 8.5)*
 
 $$
 \Delta s = \frac{\bar{J} \, q_W \, \Delta z}{M'_E} + \frac{\bar{J} \, q_E \, \Delta z}{M_E} \qquad \bar{J} = \frac{J_o + J_u}{2} \qquad s = \sum \Delta s
 $$
 
-**Distance des Punktes K from the corner, along L** *(ch. 8.10, figure 8.15)*
+**Distance of point K from the corner, along L** *(ch. 8.10, figure 8.15)*
 
 $$
 x_K = 0.13 \cdot L
 $$
 
-**Distance des Punktes K from the corner, along B** *(ch. 8.10, figure 8.15)*
+**Distance of point K from the corner, along B** *(ch. 8.10, figure 8.15)*
 
 $$
 y_K = 0.13 \cdot B
 $$
 
-**Einflussfaktor nach Boussinesq in der Tiefe z: die vier Rechtecke, die sich im Punkt treffen** *(ch. 3.7, figure 3.15; Annex, table A1)*
+**Influence factor according to Boussinesq at depth z: the four rectangles meeting at the point** *(ch. 3.7, figure 3.15; Annex, table A1)*
 
 $$
 \begin{aligned} J &= J_E(x, y) + J_E(L - x, y) + J_E(x, B - y) + J_E(L - x, B - y) \\ J_E(a, b) &= \frac{1}{2\pi} \left[\arctan\frac{a \, b}{z \, R} + \frac{a \, b \, z}{R} \left(\frac{1}{a^2 + z^2} + \frac{1}{b^2 + z^2}\right)\right] \qquad R = \sqrt{a^2 + b^2 + z^2} \end{aligned}
 $$
 
-**Setzung aus Wiederbelastung** *(ch. 8.5)*
+**Settlement from reloading** *(ch. 8.5)*
 
 $$
 s_W = \sum \Delta s_W
 $$
 
-**Setzung aus Erstbelastung** *(ch. 8.5)*
+**Settlement from first loading** *(ch. 8.5)*
 
 $$
 s_E = \sum \Delta s_E
@@ -4805,87 +4805,87 @@ $$
 
 ### External resistance of the pile
 
-Der Pfahl gibt seine Last über den Mantel und den Fuss an den Boden ab. Am Mantel reibt er an jeder Schicht, durch die er geht; am Fuss drückt er auf die Schicht, in der er steht. Die Summe ist der charakteristische äussere Widerstand. Auf Zug trägt nur der Mantel. Der Bemessungswert folgt mit zwei Faktoren der Norm: der Umrechnungsfaktor η\_a sagt, wie verlässlich der Widerstand bestimmt ist – aus einer Berechnung am wenigsten, aus einem statischen Versuch am meisten –, der Widerstandsbeiwert γ\_M,a deckt die Streuung des Bodens und der Ausführung.
+The pile transfers its load to the soil through the shaft and the toe. Along the shaft it rubs against every layer it passes through; at the toe it presses on the layer in which it stands. The sum is the characteristic external resistance. In tension, only the shaft carries. The design value follows with two factors of the standard: the conversion factor η\_a states how reliably the resistance is determined – least from a calculation, most from a static test –, the resistance factor γ\_M,a covers the scatter of the soil and of the execution.
 
-**Umfang des Pfahls**
+**Perimeter of the pile**
 
 $$
 U = \pi \cdot D
 $$
 
-**Wirksame Spannung aus dem Gewicht des Bodens darüber** *(ch. 12.5)*
+**Effective stress from the weight of the soil above** *(ch. 12.5)*
 
 $$
 \sigma'_v(z) = \sum \gamma_i \, t_i - u(z) \qquad u(z) = \gamma_w \cdot \max\left(0;\ z - t_w\right)
 $$
 
-**Mantelreibung drainiert, σ'\_v in der Mitte des Stücks** *(ch. 12.5)*
+**Drained shaft friction, σ'\_v at the middle of the segment** *(ch. 12.5)*
 
 $$
 q_{s,k} = K \cdot \sigma'_v \cdot \tan\delta \qquad \delta = k_{\delta} \cdot \varphi'_k
 $$
 
-**Mantelwiderstand** *(ch. 12.5; SIA 267:2013, 9.4.4.1.1)*
+**Shaft resistance** *(ch. 12.5; SIA 267:2013, 9.4.4.1.1)*
 
 $$
 R_{s,k} = U \cdot \sum h \, q_{s,k}
 $$
 
-**Fläche des Fusses**
+**Area of the toe**
 
 $$
 A_b = \frac{\pi \cdot D^{2}}{4}
 $$
 
-**Reibungswinkel für örtliches Abscheren** *(ch. 9.2.7, 12.5)*
+**Angle of internal friction for local shear** *(ch. 9.2.7, 12.5)*
 
 $$
 \varphi^{*} = \tfrac{2}{3} \cdot \varphi'_{k,3}
 $$
 
-**Kohäsion für örtliches Abscheren** *(ch. 9.2.7, 12.5)*
+**Cohesion for local shear** *(ch. 9.2.7, 12.5)*
 
 $$
 c^{*} = \tfrac{2}{3} \cdot c'_{k,3}
 $$
 
-**Einbindung in die Schicht am Fuss** *(ch. 12.4, figure 12.3)*
+**Embedment in the layer at the toe** *(ch. 12.4, figure 12.3)*
 
 $$
 h = z_F - z_{o,3}
 $$
 
-**Form- und Tiefenfaktor, abgelesen nach φ'\_k und h/D** *(ch. 12.5, figure 12.4)*
+**Shape and depth factor, read from φ'\_k and h/D** *(ch. 12.5, figure 12.4)*
 
 $$
 X = X\left(\varphi'_{k,3}, \tfrac{h}{D}\right)
 $$
 
-**Wirksame Spannung am Fuss** *(ch. 12.5)*
+**Effective stress at the toe** *(ch. 12.5)*
 
 $$
 \sigma'_{v,F} = \sum \gamma_i \, t_i - u
 $$
 
-**Spitzendruck, drainiert** *(ch. 12.5, figure 12.4)*
+**Base resistance, drained** *(ch. 12.5, figure 12.4)*
 
 $$
 q_{b,k} = \left(c^{*} \cdot N_c + \sigma'_{v,F} \cdot N_q\right) \cdot X
 $$
 
-**Spitzenwiderstand** *(ch. 12.5, figure 12.4; SIA 267:2013, 9.4.4.1.1)*
+**Toe resistance** *(ch. 12.5, figure 12.4; SIA 267:2013, 9.4.4.1.1)*
 
 $$
 R_{b,k} = A_b \cdot q_{b,k}
 $$
 
-**Äusserer Widerstand auf Druck, charakteristisch** *(SIA 267:2013, 9.4.4.1.1, (41); 9.4.4.1.6)*
+**External resistance in compression, characteristic** *(SIA 267:2013, 9.4.4.1.1, (41); 9.4.4.1.6)*
 
 $$
 R_{a,k} = R_{b,k} + R_{s,k}
 $$
 
-**Äusserer Widerstand auf Zug, charakteristisch: nur der Mantel** *(SIA 267:2013, 9.4.4.1.1)*
+**External resistance in tension, characteristic: shaft only** *(SIA 267:2013, 9.4.4.1.1)*
 
 $$
 R_{a,k,Z} = R_{s,k}
@@ -4899,79 +4899,79 @@ $$
 
 ### Internal resistance of the pile
 
-Der Pfahl selbst muss die Kraft tragen, die er an den Boden abgibt. Sein Querschnitt trägt sie nach SIA 262: ganz gestaucht oder ganz gedehnt, jeder Werkstoff mit seinem Gesetz und bis zu seiner Grenze. Ganz gedrückt darf der Beton nur bis −ε\_c1d gestaucht werden, und der Stahl darin nicht weiter. Der Umrechnungsfaktor η\_i deckt, was die Herstellung im Boden dem Querschnitt antun kann, ohne dass man es sieht: Fehlstellen im Beton, verschobene Bewehrung.
+The pile itself must carry the force it transfers to the soil. Its cross-section carries it according to SIA 262: fully compressed or fully elongated, each material with its law and up to its limit. Under full compression, the concrete may only be shortened to −ε\_c1d, and the steel within it no further. The conversion factor η\_i covers what the installation in the soil can do to the cross-section without it being visible: defects in the concrete, displaced reinforcement.
 
-**Fläche der Längsbewehrung**
+**Area of the longitudinal reinforcement**
 
 $$
 A_s = n \cdot \frac{\pi \cdot \varnothing_l^{2}}{4}
 $$
 
-**Radius des Kreises, auf dem die Längsstäbe liegen**
+**Radius of the circle on which the longitudinal bars lie**
 
 $$
 r_s = \frac{D}{2} - c - \varnothing_w - \frac{\varnothing_l}{2}
 $$
 
-**Materialwiderstand auf Druck: Beton ohne die Stäbe, dazu die Stäbe** *(SIA 267:2013, 9.5.2.4.2)*
+**Material resistance in compression: concrete without the bars, plus the bars** *(SIA 267:2013, 9.5.2.4.2)*
 
 $$
 R_{mat,d} = \left(A_c - A_s\right) \cdot \sigma_c + A_s \cdot \sigma_s
 $$
 
-**Materialwiderstand auf Zug: nur der Stahl** *(SIA 267:2013, 9.5.2.4.2)*
+**Material resistance in tension: steel only** *(SIA 267:2013, 9.5.2.4.2)*
 
 $$
 R_{mat,d,Z} = A_s \cdot \sigma_s
 $$
 
-**Internal resistance in Compression, design value** *(SIA 267:2013, 9.5.2.4.1, (50))*
+**Internal resistance in compression, design value** *(SIA 267:2013, 9.5.2.4.1, (50))*
 
 $$
 R_{i,d} = \eta_i \cdot R_{mat,d}
 $$
 
-### Pfahlsteifigkeit
+### Pile stiffness
 
-Der Pfahl steht im Boden wie ein Stab auf Federn. Längs halten ihn die Reibung am Mantel und der Druck am Fuss, quer drückt er gegen den Boden neben sich. Wie stark die Federn sind, folgt aus dem Verformungsmodul der Schichten: am Mantel und am Fuss nach Cassan, quer nach der Norm. Die Federn am Kopf – wie weit er sich unter einer Last setzt, verschiebt und dreht – braucht das Modell des Tragwerks darüber; sie gelten mit dem charakteristischen Modul. Für die Schnittkräfte rechnet die Norm mit einem kleineren: in weicherem Boden weicht der Pfahl weiter aus und biegt sich stärker.
+The pile stands in the soil like a member on springs. Axially it is held by the friction on the shaft and the pressure at the toe; laterally it presses against the soil beside it. How stiff the springs are follows from the deformation modulus of the layers: at the shaft and the toe according to Cassan, laterally according to the standard. The springs at the head – how far it settles, moves and rotates under a load – are needed by the model of the structure above; they apply with the characteristic modulus. For the internal forces the standard uses a smaller one: in softer soil the pile gives way further and bends more.
 
-**Dehnsteifigkeit des Pfahls**
+**Axial stiffness of the pile**
 
 $$
 EA = E_{cm} \cdot \frac{\pi \cdot D^{2}}{4}
 $$
 
-**Biegesteifigkeit des Pfahls**
+**Flexural stiffness of the pile**
 
 $$
 EI = E_{cm} \cdot \frac{\pi \cdot D^{4}}{64}
 $$
 
-**Feder am Mantel je Meter Pfahl, für Bohrpfähle** *(ch. 12.8, figure 12.9)*
+**Spring on the shaft per metre of pile, for bored piles** *(ch. 12.8, figure 12.9)*
 
 $$
 k_l = B \cdot \pi \cdot D \qquad B = 0.42 \cdot E_{s,k}
 $$
 
-**Bettung quer, je Meter Pfahl** *(SIA 267:2013, 9.5.4.5, (53))*
+**Lateral elastic foundation, per metre of pile** *(SIA 267:2013, 9.5.4.5, (53))*
 
 $$
 k_s = \frac{E_{s,k}}{D} \qquad k_s \cdot D = E_{s,k}
 $$
 
-**Bettung quer nahe dem Terrain abgemindert, z ab Terrain** *(SIA 267:2013, 9.5.4.5)*
+**Lateral elastic foundation reduced near the soil surface, z from the soil surface** *(SIA 267:2013, 9.5.4.5)*
 
 $$
 k_s(z) = k_s \cdot \min\left(1;\ \frac{z}{t_{red}}\right)
 $$
 
-**Feder am Fuss, in Schicht 3: A\_b · R / D mit R E\_s,k** *(ch. 12.8, figure 12.9)*
+**Spring at the toe, in layer 3: A\_b · R / D with R E\_s,k** *(ch. 12.8, figure 12.9)*
 
 $$
 K_b = \frac{\pi \cdot D \cdot 4.5 \cdot E_{s,k,3}}{4}
 $$
 
-**Gebetteter Stab: längs die Setzung w, quer die Verschiebung y** *(ch. 12.8, figure 12.9; ch. 12.10, figure 12.14)*
+**Member on an elastic foundation: axially the settlement w, laterally the displacement y** *(ch. 12.8, figure 12.9; ch. 12.10, figure 12.14)*
 
 $$
 EA \cdot w'' = k_l \cdot w \qquad EI \cdot y'''' = -k_s \cdot D \cdot y
@@ -4995,19 +4995,19 @@ $$
 K_{HH} = \frac{1\,\mathrm{MN}}{y_{0,E}}
 $$
 
-**Kopplung: das Moment am eingespannten Kopf je Verschiebung** *(ch. 12.10, figure 12.14)*
+**Coupling: the moment at the fixed head per displacement** *(ch. 12.10, figure 12.14)*
 
 $$
 K_{HM} = \frac{M_{0,E}}{y_{0,E}}
 $$
 
-**Drehfeder, Kopf nicht verschoben: aus k\_h = K\_HH − K\_HM² / K\_MM**
+**Rotational spring, head not displaced: from k\_h = K\_HH − K\_HM² / K\_MM**
 
 $$
 K_{MM} = \frac{K_{HM}^{2}}{K_{HH} - k_h}
 $$
 
-**Verformungsmodul der Tragsicherheit: hier führt zu wenig Steifigkeit zum Versagen** *(SIA 267:2013, 5.3.2.5)*
+**Deformation modulus for structural safety: here too little stiffness leads to failure** *(SIA 267:2013, 5.3.2.5)*
 
 $$
 E_{s,d} = \frac{E_{s,k}}{\gamma_E} \qquad \gamma_E = 1.5
@@ -5015,27 +5015,27 @@ $$
 
 ### Lateral external resistance of the pile
 
-Quer zur Achse hält den Pfahl der Boden neben ihm. Gibt der Boden nach, dreht oder verschiebt sich der ganze Pfahl, oder er knickt in einem Gelenk, wo das Moment so gross wird, wie er tragen kann. Die Querkraft, bei der das zuerst geschieht, ist der charakteristische Widerstand quer; der Bemessungswert folgt wie längs mit η\_a und γ\_M,a. Dazu darf der Pfahl den Boden nirgends stärker drücken, als dieser hält: die Bettungskraft aus der Steifigkeit gegen den Erdwiderstand, in jeder Tiefe.
+Transverse to its axis, the pile is held by the soil beside it. If the soil gives way, the whole pile rotates or moves, or it kinks at a hinge where the moment becomes as large as it can carry. The shear force at which this happens first is the characteristic lateral resistance; the design value follows as for the axial case with η\_a and γ\_M,a. In addition, the pile must nowhere press the soil harder than it can hold: the soil reaction from the stiffness against the passive earth pressure, at every depth.
 
-**Erddruck drainiert, vorne passiv und hinten aktiv: wirksame Spannungen, ohne Reibung am Pfahl** *(ch. 9.3.5)*
+**Drained earth pressure, passive in front and active behind: effective stresses, without friction on the pile** *(ch. 9.3.5)*
 
 $$
 e_p = K_p \cdot \sigma'_v + 2 \cdot c' \cdot \sqrt{K_p} \qquad e_a = \frac{\sigma'_v}{K_p} - \frac{2 \cdot c'}{\sqrt{K_p}} \qquad K_p = \frac{1 + \sin\varphi'}{1 - \sin\varphi'}
 $$
 
-**Erdwiderstand je Meter Pfahl: vor dem schmalen Pfahl auf der dreifachen Breite** *(ch. 10.8)*
+**Passive earth pressure per metre of pile: in front of the narrow pile, over three times its width** *(ch. 10.8)*
 
 $$
 p_{E,k} = b' \cdot \left(e_p - \max\left(0;\ e_a\right)\right) \qquad b' = 3 \cdot D
 $$
 
-**Frei drehbarer Kopf: der ganze Pfahl um s\_r gedreht, oder ein Gelenk in s\_h; s ab Kopf, e = M\_Ed / H\_Ed** *(SIA 267:2013, 9.4.4.2.2)*
+**Head free to rotate: the whole pile rotated about s\_r, or a hinge at s\_h; s from the head, e = M\_Ed / H\_Ed** *(SIA 267:2013, 9.4.4.2.2)*
 
 $$
 H \cdot \left|s_r + e\right| = \int_0^L p_{E,k} \cdot \left|s - s_r\right| ds \qquad H \cdot \left|s_h + e\right| = M_R + \int_0^{s_h} p_{E,k} \cdot \left(s_h - s\right) ds
 $$
 
-**Der ganze Pfahl verschoben** *(SIA 267:2013, 9.4.4.2.2)*
+**The whole pile displaced** *(SIA 267:2013, 9.4.4.2.2)*
 
 $$
 H = \int_0^L p_{E,k}\, ds
@@ -5047,41 +5047,41 @@ $$
 p_{E,d} = \frac{\eta_{a,tr} \cdot p_{E,k}}{\gamma_{M,a}}
 $$
 
-### Innerer Pfahlwiderstand quer
+### Lateral internal resistance of the pile
 
 Loaded laterally, the pile bends: at every depth a moment and a shear force act, as the stiffness analysis has computed them. The cross-section must carry both – the moment together with the axial force at the same depth, the shear force in the concrete with the spiral or in the steel element. η\_i reduces both resistances, as in the longitudinal direction.
 
-**Statische Höhe: bis zum Schwerpunkt der Stäbe in der gezogenen Hälfte** *(SIA 262:2025, 4.3.3.4.2)*
+**Effective depth: to the centroid of the bars in the tension half** *(SIA 262:2025, 4.3.3.4.2)*
 
 $$
 d = \frac{D}{2} + \frac{2 \cdot r_s}{\pi}
 $$
 
-**Hebelarm der inneren Kräfte** *(SIA 262:2025, 4.3.3.4.2)*
+**Lever arm of the internal forces** *(SIA 262:2025, 4.3.3.4.2)*
 
 $$
 z = 0.9 \cdot d
 $$
 
-**Breite des Stegs: die Sehne des Kreises auf der Höhe des Druckgurts, die kleinste zwischen den Gurten**
+**Width of the web: the chord of the circle at the level of the compression chord, the smallest between the chords**
 
 $$
 b_w = 2 \cdot \sqrt{\left(\frac{D}{2}\right)^{2} - \left(\frac{D}{2} - d + z\right)^{2}}
 $$
 
-**Querschnitt der Wendel: sie kreuzt den Schnitt zweimal**
+**Cross-section of the spiral: it crosses the section twice**
 
 $$
 A_{sw} = 2 \cdot \frac{\pi \cdot \varnothing_w^{2}}{4}
 $$
 
-**Widerstand der Wendel: 70 % senkrechter Bügel** *(SIA 262:2025, 4.3.3.4.3, (45); 4.3.3.4.4)*
+**Resistance of the spiral: 70 % of vertical stirrups** *(SIA 262:2025, 4.3.3.4.3, (45); 4.3.3.4.4)*
 
 $$
 V_{Rd,s} = 0.7 \cdot \frac{A_{sw}}{s_w} \cdot z \cdot f_{yd} \cdot \cot \alpha
 $$
 
-**Widerstand der Druckdiagonalen** *(SIA 262:2025, 4.3.3.4.6, (47))*
+**Resistance of the compression diagonals** *(SIA 262:2025, 4.3.3.4.6, (47))*
 
 $$
 V_{Rd,c} = b_w \cdot z \cdot k_c \cdot f_{cd} \cdot \sin \alpha \cdot \cos \alpha
@@ -5093,13 +5093,13 @@ $$
 V_{Rd} = \eta_i \cdot \min\left[V_{Rd,s};\ V_{Rd,c}\right]
 $$
 
-**Längszugkraft aus der Querkraft, je zur Hälfte an beiden Gurten: ein Zug in der Achse** *(SIA 262:2025, 4.3.3.4.11, (51))*
+**Longitudinal tensile force from the shear force, half at each chord: a tension in the axis** *(SIA 262:2025, 4.3.3.4.11, (51))*
 
 $$
 F_{tVd} = \left|V\right| \cdot \cot \alpha
 $$
 
-**Normalkraft, mit der der Querschnitt biegt**
+**Axial force with which the cross-section bends**
 
 $$
 N_V = N - F_{tVd}
@@ -5325,7 +5325,7 @@ $$
 **Foundation data**
 
 $$
-B = 2\,\mathrm{m} \qquad L = 2.5\,\mathrm{m} \qquad q_W = 24\,\mathrm{kN}/\mathrm{m}^{2} \qquad q_E = 196\,\mathrm{kN}/\mathrm{m}^{2} \qquad \text{starr, Punkt K}
+B = 2\,\mathrm{m} \qquad L = 2.5\,\mathrm{m} \qquad q_W = 24\,\mathrm{kN}/\mathrm{m}^{2} \qquad q_E = 196\,\mathrm{kN}/\mathrm{m}^{2} \qquad \text{rigid, point K}
 $$
 
 **Layers**

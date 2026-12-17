@@ -106,6 +106,27 @@ Entschieden (Benutzer, 2026-12-17):
           die Klasse fr «durée», it «durata»
       - Bewusst deutsch: Quellen der Hersteller (`mauerwerk/produkte.py`,
         `durchstanzen/produkte.py`, QUELLE_*), wie in Schritt 7
+  - [x] Pfahl (157 Vorlagen), Böschung (157), Grundbruch und Setzung (80),
+        von einem Helfer. Die Kapitel des Buchs (`pfahl/buch.py`) und zwei
+        Normstellen der Verbundstütze sind jetzt Normstellen: auch als Wert
+        in einem Satz kommt «Kap.» als «chap.»
+      - [ ] Fürs Gegenlesen, vom Helfer gemeldet:
+        - fr «angle», it «angolo» meint im Lexikon die Ecke: darum
+          «Sohlreibungswinkel» → «Frottement à la base» / «Attrito alla
+          base», «Winkel der Einbindetiefe» → «Mesure angulaire …»
+        - «Überlagerung auf Höhe der Sohle»: «Poids des terres
+          sus-jacentes …» / «Sovrapressione litostatica …»
+        - Pfahl: Spitzenwiderstand «Toe resistance» / «résistance au pied»;
+          Gurt chord / membrure / corrente; Einbindung pénétration /
+          penetrazione
+        - Böschung: Verankerungskörper anchor body / bulbe de scellement /
+          bulbo d’ancoraggio
+        - Ältere Sätze in `geotechnik` schreiben «Kap.» noch als Wort in der
+          Übersetzung – auf «chap.»/«cap.» angleichen
+      - [ ] `werkzeug/sprache_umschreiben.py` setzt T(…) auch um
+        Typverweise, assert-Meldungen und Schlüssel, verdoppelt Klammern in
+        Texten, die später `.format` füllt, und übersieht eine lokale
+        Variable `T` – nachbessern
 - [ ] 8.6 Bericht als PDF in jeder Sprache
   - [x] Die sechs Meldungen beim Bauen des PDF übersetzt
   - [ ] Das PDF selbst je Sprache bauen: auf diesem Rechner ist keine

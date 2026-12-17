@@ -1,5 +1,5 @@
 ---
-erzeugt: 789b39c1bf90
+erzeugt: 18f811db5784
 art: modul
 tags: [modul]
 ---
@@ -46,6 +46,7 @@ dieselben Formeln ([[opencivil.pfahl.aussen]]). `phi` grösser als null.
 ## Braucht
 
 - [[opencivil.core.protokoll]]
+- [[opencivil.core.sprache]]
 - [[opencivil.core.wert]]
 
 ## Gebraucht von

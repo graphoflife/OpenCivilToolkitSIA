@@ -1,5 +1,5 @@
 ---
-erzeugt: 7ba97f7d5fa5
+erzeugt: fab98745dbb2
 art: modul
 tags: [modul]
 ---
@@ -195,7 +195,7 @@ Jede Linie, die nicht über die ganze Breite des Schnitts reicht.
 
 ## Konstanten
 
-- `KEINE_SCHICHT = 'Noch keine Schicht – ihre Oberkante mit dem Werkzeug «Schicht» zeich…` – Was der Zeichnung fehlt, solange sie keine Schicht hat.
+- `KEINE_SCHICHT = T('Noch keine Schicht – ihre Oberkante mit dem Werkzeug «Schicht» zei…` – Was der Zeichnung fehlt, solange sie keine Schicht hat.
 
 ## Braucht
 

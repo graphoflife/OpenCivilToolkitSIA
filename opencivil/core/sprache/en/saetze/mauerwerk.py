@@ -785,7 +785,6 @@ SAETZE: Dict[str, str] = {
             "A loadbearing [Wand:sg] of [Mauerwerk:sg] needs a minimum thickness, absolute and "
             "relative to the height of the [Geschoss:sg]; one carrying [Schub:sg] in its plane "
             "needs a larger one."),
-    "Einwirkung gegen Widerstand": "[Einwirkung:Sg] versus [Widerstand:sg]",
     "Elastizitätsmodul der Wand": "[Elastizitätsmodul:Sg] of the [Wand:sg]",
     "Erdbeben quer zur Wand – {q.name}": "[Erdbeben:Sg] perpendicular to the [Wand:sg] – {q.name}",
     "Erdbeschleunigung für das Eigengewicht (nach Vorgabe des Benutzers)":

@@ -1,5 +1,5 @@
 ---
-erzeugt: 2519bda50a45
+erzeugt: ff5e407dc0e1
 art: modul
 tags: [modul]
 ---
@@ -127,6 +127,7 @@ Ob der Zug nach unten gewölbt ist: seine Neigung nimmt von links nach rechts ni
 - [[opencivil.boeschung.rechner]]
 - [[opencivil.boeschung.suche]]
 - [[opencivil.boeschung.verfahren]]
+- [[opencivil.core.sprache]]
 
 ## Gebraucht von
 

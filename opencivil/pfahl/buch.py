@@ -30,19 +30,21 @@ import math
 from bisect import bisect_right
 from typing import List, Sequence, Tuple
 
-from opencivil.core.sprache import T
+from opencivil.core.sprache import T, normstelle
 
-KAP_RUHEDRUCK = "Kap. 2.7"
-KAP_LASTTRANSPORT = "Kap. 12.4, Bild 12.3"
-KAP_SPITZE = T("Kap. 12.5, Bild 12.4")
-KAP_SPITZE_UNDRAINIERT = T("Kap. 12.5, Bild 12.5")
-KAP_MANTEL = "Kap. 12.5"
-KAP_ABSCHEREN = "Kap. 9.2.7, 12.5"
-KAP_FEDERN = T("Kap. 12.8, Bild 12.9")
-KAP_QUER = "Kap. 12.10, Bild 12.14"
-KAP_ERDDRUCK = "Kap. 9.3.5"
-KAP_ERDDRUCK_UNDRAINIERT = "Kap. 9.3.6"
-KAP_SCHMAL = "Kap. 10.8"
+# Normstellen, keine Sätze: auch eingesetzt in eine Vorlage kommen ihre
+# Wörter («Kap.», «Bild») in der Sprache der Seite.
+KAP_RUHEDRUCK = normstelle("Kap. 2.7")
+KAP_LASTTRANSPORT = normstelle("Kap. 12.4, Bild 12.3")
+KAP_SPITZE = normstelle("Kap. 12.5, Bild 12.4")
+KAP_SPITZE_UNDRAINIERT = normstelle("Kap. 12.5, Bild 12.5")
+KAP_MANTEL = normstelle("Kap. 12.5")
+KAP_ABSCHEREN = normstelle("Kap. 9.2.7, 12.5")
+KAP_FEDERN = normstelle("Kap. 12.8, Bild 12.9")
+KAP_QUER = normstelle("Kap. 12.10, Bild 12.14")
+KAP_ERDDRUCK = normstelle("Kap. 9.3.5")
+KAP_ERDDRUCK_UNDRAINIERT = normstelle("Kap. 9.3.6")
+KAP_SCHMAL = normstelle("Kap. 10.8")
 
 # -- Bild 12.4: X über h/D, je Kurve φ' -------------------------------------------
 X_H_D: Tuple[float, ...] = (2.5, 3.0, 4.0, 5.0, 7.5, 10.0, 12.5, 15.0, 20.0, 25.0, 30.0)

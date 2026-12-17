@@ -1,5 +1,5 @@
 ---
-erzeugt: ee68247ca115
+erzeugt: 4789a15282ed
 art: modul
 tags: [modul]
 ---
@@ -410,16 +410,17 @@ Richtung des ganzen Körpers. Die Lasten je nach Art: ständig zum Wasser
 
 - `LAMELLEN = 20` – In wie viele Lamellen der Gleitkörper mindestens geteilt wird – siehe Dateikopf.
 - `Gleitflaeche = Union[Gleitkreis, Linie]` – Eine Gleitfläche: ein Gleitkreis oder ein Gleitpolygon, ein Polygonzug.
-- `KEIN_SCHNITT = 'schneidet das Gelände nicht'` – Warum eine Gleitfläche keinen Gleitkörper schneidet – je ein Satzteil hinter «Der Gleitkreis G1» oder «Das Gleitpolygon P1».
-- `MEHRFACH = 'schneidet das Gelände an mehr als zwei Stellen – der Gleitkörper zer…`
-- `OFFEN = 'tritt höher als sein Mittelpunkt aus dem Gelände – der Mittelpunkt m…`
-- `UNTER_GELAENDE = 'endet unter dem Gelände – der Gleitkörper wäre offen: seine Enden mü…`
-- `RAND = 'reicht über den Rand des Schnitts hinaus'`
+- `KEIN_SCHNITT = T('schneidet das Gelände nicht')` – Warum eine Gleitfläche keinen Gleitkörper schneidet – je ein Satzteil hinter «Der Gleitkreis G1» oder «Das Gleitpolygon P1».
+- `MEHRFACH = T('schneidet das Gelände an mehr als zwei Stellen – der Gleitkörper z…`
+- `OFFEN = T('tritt höher als sein Mittelpunkt aus dem Gelände – der Mittelpunkt…`
+- `UNTER_GELAENDE = T('endet unter dem Gelände – der Gleitkörper wäre offen: seine Enden …`
+- `RAND = T('reicht über den Rand des Schnitts hinaus')`
 - `Wasserrohling = Tuple[float, float, float, int, bool]` – Ein Wasserdruck, noch ohne Richtung des Körpers: Ende, H, wo es angreift, wohin es drückt, ob im Riss.
 
 ## Braucht
 
 - [[opencivil.boeschung.modell]]
+- [[opencivil.core.sprache]]
 
 ## Gebraucht von
 

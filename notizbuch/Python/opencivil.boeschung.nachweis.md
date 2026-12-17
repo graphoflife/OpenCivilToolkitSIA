@@ -1,5 +1,5 @@
 ---
-erzeugt: ef65f7b14c4a
+erzeugt: ba7832a5258c
 art: modul
 tags: [modul]
 ---
@@ -112,7 +112,7 @@ Die unendlich lange Böschung: ihre Lamelle je Lastfall, welcher zählt, und das
 #### Gelaendebruch._urteil
 
 ```python
-def _urteil(self, p: Protokoll, name: str, gamma_R: float, E: float, R: float, *, titel_E: str, titel_R: str, R_als: Tuple[str, str]=('\\sum R_i', 'Scherwiderstand der Lamellen'), halt: Optional[float]=None) -> Tuple[Vergleich, str]
+def _urteil(self, p: Protokoll, name: str, gamma_R: float, E: float, R: float, *, titel_E: str, titel_R: str, R_als: Tuple[str, str]=('\\sum R_i', T('Scherwiderstand der Lamellen')), halt: Optional[float]=None) -> Tuple[Vergleich, str]
 ```
 
 E_d gegen R_d = R / γ_R – mit `halt`, was Wände und Anker halten,
@@ -289,13 +289,13 @@ Eine Kraft in kN/m auf eine Stelle, mit echtem Minus.
 
 ## Konstanten
 
-- `SUCHE = f'Von dort suchte ein Simplex nach Nelder und Mead weiter: vier Kreis…` – Wie die Suche weitergeht, in eigenen Worten – nach Vorgabe, nicht nachgeschlagen.
-- `POLYGONSUCHE = 'Die Suche verschob dann mit einem Simplex wie beim Kreis beide Enden…` – Wie die Polygonsuche weitergeht – ebenso.
+- `SUCHE = T('Von dort suchte ein Simplex nach Nelder und Mead weiter: vier Krei…` – Wie die Suche weitergeht, in eigenen Worten – nach Vorgabe, nicht nachgeschlagen.
+- `POLYGONSUCHE = T('Die Suche verschob dann mit einem Simplex wie beim Kreis beide End…` – Wie die Polygonsuche weitergeht – ebenso.
 - `KAP_FELLENIUS = 'Buch, Kap. 9.1.3'` – Wo die Formeln der Verfahren stehen.
 - `KAP_BISHOP = 'Buch, Kap. 9.1.5'`
 - `KAP_JANBU = 'Buch, Kap. 9.1.6'`
-- `ERKLAERUNG = 'Ein Gleitkörper auf einem Kreis dreht sich um dessen Mittelpunkt; ei…` – Wie sich ein Gleitkörper bewegt und wann er hält – ein Text für jede Böschung, ob mit Kreisen, Polygonen oder beiden: so steht er unter den verwendeten Formeln nur einmal.
-- `OHNE_F0 = 'Den Korrekturfaktor f_0 nach Bild 9.1.16 des Buchs, der abschätzt, w…` – Was das Werkzeug an Janbu weglässt – nach Vorgabe, nicht nachgeschlagen.
+- `ERKLAERUNG = T('Ein Gleitkörper auf einem Kreis dreht sich um dessen Mittelpunkt; …` – Wie sich ein Gleitkörper bewegt und wann er hält – ein Text für jede Böschung, ob mit Kreisen, Polygonen oder beiden: so steht er unter den verwendeten Formeln nur einmal.
+- `OHNE_F0 = T('Den Korrekturfaktor f_0 nach Bild 9.1.16 des Buchs, der abschätzt,…` – Was das Werkzeug an Janbu weglässt – nach Vorgabe, nicht nachgeschlagen.
 - `ZAHLWORT = {2: T('Zwei'), 3: T('Drei'), 4: T('Vier')}` – Wie viele Lastfälle, als Wort.
 
 ## Braucht
