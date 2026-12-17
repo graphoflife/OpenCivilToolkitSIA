@@ -32,6 +32,7 @@ BLEIBT: Tuple[str, ...] = (
     "Stahlbeton II, 7.2 Platten",   # das Skript von Kaufmann, ETH Zürich
     "He, Gilbert & Song",
     "Andreassen et al.",
+    "Xia, Langelaar & Hendriks",
     "SIA",
 )
 

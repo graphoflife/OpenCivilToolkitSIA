@@ -208,7 +208,7 @@ $$
 
 $$
 \begin{aligned}
-  h_{Dist} &= \text{OK innere untere Lage} - \text{UK innere obere Lage} \\
+  h_{Dist} &= \text{Lembo superiore dello strato di armatura inferiore interno} - \text{Lembo inferiore dello strato di armatura superiore interno} \\
   &= 235\,\mathrm{mm} - 59\,\mathrm{mm} \\
   &= 176\,\mathrm{mm}
 \end{aligned}
@@ -232,7 +232,7 @@ $$
 \text{Valori di dimensionamento}\ f_{cd},\ f_{yd} \qquad \text{Calcolo manuale}
 $$
 
-**Baricentro dello strato riunito – 2. Lage Grundbewehrung + 2. Lage Zulage**
+**Baricentro dello strato riunito – strato 2 Armatura di base + strato 2 Armatura aggiuntiva**
 
 $$
 \begin{aligned}
@@ -252,8 +252,8 @@ $$
 
 | Lato | $A_s\ [\mathrm{mm}^2]$ | $z\ [\mathrm{mm}]$ | $f_{yd}\ [\mathrm{N/mm^2}]$ |
 | :--- | ---: | ---: | ---: |
-| 2. Lage Grundbewehrung + 2. Lage Zulage | $2450$ | $243.1$ | $435$ |
-| 3. Lage Grundbewehrung | $754$ | $53.0$ | $435$ |
+| strato 2 Armatura di base + strato 2 Armatura aggiuntiva | $2450$ | $243.1$ | $435$ |
+| strato 3 Armatura di base | $754$ | $53.0$ | $435$ |
 
 #### Forza di compressione massima
 
@@ -559,13 +559,13 @@ $$
 \rho_{o} = \frac{A_{s,3,x,g}}{b \cdot d_{3,x,g}} = \frac{754\,\mathrm{mm}^{2}}{1000\,\mathrm{mm} \cdot 247\,\mathrm{mm}} = 0.00305
 $$
 
-**Percentuale di armatura del lato opposto, trazione unten** *(SIA 262:2025, 4.4.3.2.5, (104))*
+**Percentuale di armatura del lato opposto, Trazione in basso** *(SIA 262:2025, 4.4.3.2.5, (104))*
 
 $$
 \rho'_{u} = \frac{A_{s,3,x,g}}{b \cdot d_{2,x}} = \frac{754\,\mathrm{mm}^{2}}{1000\,\mathrm{mm} \cdot 243.1\,\mathrm{mm}} = 0.0031
 $$
 
-**Fattore di amplificazione, trazione unten** *(SIA 262:2025, 4.4.3.2.5, (104))*
+**Fattore di amplificazione, Trazione in basso** *(SIA 262:2025, 4.4.3.2.5, (104))*
 
 $$
 \begin{aligned}
@@ -575,13 +575,13 @@ $$
 \end{aligned}
 $$
 
-**Percentuale di armatura del lato opposto, trazione oben** *(SIA 262:2025, 4.4.3.2.5, (104))*
+**Percentuale di armatura del lato opposto, Trazione in alto** *(SIA 262:2025, 4.4.3.2.5, (104))*
 
 $$
 \rho'_{o} = \frac{A_{s,2,x}}{b \cdot d_{3,x,g}} = \frac{2450\,\mathrm{mm}^{2}}{1000\,\mathrm{mm} \cdot 247\,\mathrm{mm}} = 0.00992
 $$
 
-**Fattore di amplificazione, trazione oben** *(SIA 262:2025, 4.4.3.2.5, (104))*
+**Fattore di amplificazione, Trazione in alto** *(SIA 262:2025, 4.4.3.2.5, (104))*
 
 $$
 \begin{aligned}
@@ -747,7 +747,7 @@ $$
 \alpha_{eff,KR,a,4} = \frac{a_{4,y}}{a_{min,4,y}} = \frac{138\,\mathrm{mm}}{32\,\mathrm{mm}} = 4.31 \quad \Rightarrow \quad \text{soddisfatto}
 $$
 
-Massgebend: Lichter Abstand 2. Lage (kleinster Erfüllungsgrad).
+Determinante: Distanza libera strato 2 (il grado di conformità minimo).
 
 ### Indicatori
 
@@ -761,7 +761,7 @@ $$
 M_{Rd}^{+}(N_{Ed} = 0) = M_{Rd}(N_{Ed}=0)^{+} = 230.6\,\mathrm{kNm}
 $$
 
-**Altezza della zona compressa relativa con N\_Ed = 0, trazione unten**
+**Altezza della zona compressa relativa con N\_Ed = 0, Trazione in basso**
 
 $$
 \left(x/d\right)^{+} = \frac{x^{+}}{d_{2,x}} = \frac{62.7\,\mathrm{mm}}{243.1\,\mathrm{mm}} = 0.258
@@ -773,13 +773,13 @@ $$
 M_{Rd}^{-}(N_{Ed} = 0) = M_{Rd}(N_{Ed}=0)^{-} = -78.3\,\mathrm{kNm}
 $$
 
-**Altezza della zona compressa relativa con N\_Ed = 0, trazione oben**
+**Altezza della zona compressa relativa con N\_Ed = 0, Trazione in alto**
 
 $$
 \left(x/d\right)^{-} = \frac{x^{-}}{d_{3,x}} = \frac{19.3\,\mathrm{mm}}{247\,\mathrm{mm}} = 0.078
 $$
 
-**Zugwiderstand bei M\_Ed = 0**
+**Resistenza a trazione con M\_Ed = 0**
 
 $$
 \begin{aligned}
@@ -796,7 +796,7 @@ $$
 | $N_{Rd}^{+}$ | $67.4$ | $1393.2$ |
 | $M_{Rd}(N_{Ed}=0)^{-}$ | $-78.3$ | $0.0$ |
 
-**Druckwiderstand bei M\_Ed = 0**
+**Resistenza a compressione con M\_Ed = 0**
 
 $$
 N_{Rd}^{-}(M_{Ed} = 0) = N_{Rd}^{-} = -6000\,\mathrm{kN}
@@ -814,7 +814,7 @@ $$
 \end{aligned}
 $$
 
-**Baricentro dell’armatura tesa, trazione unten**
+**Baricentro dell’armatura tesa, Trazione in basso**
 
 $$
 \begin{aligned}
@@ -836,13 +836,13 @@ $$
 d_v^{+} = d^{+} = 243.1\,\mathrm{mm}
 $$
 
-**Zug unten, M\_Ed = 0: ε\_v = 0, k\_d = 1** *(SIA 262:2025, 4.3.3.2.1, (35), (36))*
+**Trazione in basso, M\_Ed = 0: ε\_v = 0, k\_d = 1** *(SIA 262:2025, 4.3.3.2.1, (35), (36))*
 
 $$
 V_{Rd}^{+}(M_{Ed} = 0) = \tau_{cd} \cdot d_v^{+} = 1.0954\,\mathrm{N}/\mathrm{mm}^{2} \cdot 243.1\,\mathrm{mm} = 266.3\,\mathrm{kN}/\mathrm{m}
 $$
 
-**Trazione unten, M\_Ed = M\_Rd: deformazione specifica all’inizio dello snervamento** *(SIA 262:2025, 4.3.3.2.2, (38))*
+**Trazione in basso, M\_Ed = M\_Rd: deformazione specifica all’inizio dello snervamento** *(SIA 262:2025, 4.3.3.2.2, (38))*
 
 $$
 \varepsilon_v^{+} = \frac{f_{yd}}{E_s} = \frac{435\,\mathrm{N}/\mathrm{mm}^{2}}{200000\,\mathrm{N}/\mathrm{mm}^{2}} = 2.174\,\text{‰}
@@ -854,7 +854,7 @@ $$
 k_d^{+} = \frac{1}{1 + \varepsilon_v^{+} \cdot d^{+} \cdot k_g} = \frac{1}{1 + 2.174\,\text{‰} \cdot 243.1 \cdot 1.2} = 0.612 \quad \left(d^{+}\ \text{in}\ \mathrm{mm}\right)
 $$
 
-**Zug unten, M\_Ed = M\_Rd** *(SIA 262:2025, 4.3.3.2.1, (35))*
+**Trazione in basso, M\_Ed = M\_Rd** *(SIA 262:2025, 4.3.3.2.1, (35))*
 
 $$
 \begin{aligned}
@@ -876,13 +876,13 @@ $$
 d_v^{-} = d^{-} = 247\,\mathrm{mm}
 $$
 
-**Zug oben, M\_Ed = 0: ε\_v = 0, k\_d = 1** *(SIA 262:2025, 4.3.3.2.1, (35), (36))*
+**Trazione in alto, M\_Ed = 0: ε\_v = 0, k\_d = 1** *(SIA 262:2025, 4.3.3.2.1, (35), (36))*
 
 $$
 V_{Rd}^{-}(M_{Ed} = 0) = \tau_{cd} \cdot d_v^{-} = 1.0954\,\mathrm{N}/\mathrm{mm}^{2} \cdot 247\,\mathrm{mm} = 270.6\,\mathrm{kN}/\mathrm{m}
 $$
 
-**Trazione oben, M\_Ed = M\_Rd: deformazione specifica all’inizio dello snervamento** *(SIA 262:2025, 4.3.3.2.2, (38))*
+**Trazione in alto, M\_Ed = M\_Rd: deformazione specifica all’inizio dello snervamento** *(SIA 262:2025, 4.3.3.2.2, (38))*
 
 $$
 \varepsilon_v^{-} = \frac{f_{yd}}{E_s} = \frac{435\,\mathrm{N}/\mathrm{mm}^{2}}{200000\,\mathrm{N}/\mathrm{mm}^{2}} = 2.174\,\text{‰}
@@ -894,7 +894,7 @@ $$
 k_d^{-} = \frac{1}{1 + \varepsilon_v^{-} \cdot d^{-} \cdot k_g} = \frac{1}{1 + 2.174\,\text{‰} \cdot 247 \cdot 1.2} = 0.6081 \quad \left(d^{-}\ \text{in}\ \mathrm{mm}\right)
 $$
 
-**Zug oben, M\_Ed = M\_Rd** *(SIA 262:2025, 4.3.3.2.1, (35))*
+**Trazione in alto, M\_Ed = M\_Rd** *(SIA 262:2025, 4.3.3.2.1, (35))*
 
 $$
 \begin{aligned}
@@ -904,7 +904,7 @@ $$
 \end{aligned}
 $$
 
-**Resistenza al taglio senza staffe bei M\_Ed = 0, la minore dei due lati** *(SIA 262:2025, 4.3.3.2.1, (35), (36))*
+**Resistenza al taglio senza staffe con M\_Ed = 0, la minore dei due lati** *(SIA 262:2025, 4.3.3.2.1, (35), (36))*
 
 $$
 \begin{aligned}
@@ -914,7 +914,7 @@ $$
 \end{aligned}
 $$
 
-**Resistenza al taglio senza staffe bei M\_Ed = M\_Rd, la minore dei due lati** *(SIA 262:2025, 4.3.3.2.1, (35), (36); 4.3.3.2.2, (38))*
+**Resistenza al taglio senza staffe con M\_Ed = M\_Rd, la minore dei due lati** *(SIA 262:2025, 4.3.3.2.1, (35), (36); 4.3.3.2.2, (38))*
 
 $$
 \begin{aligned}
@@ -1286,7 +1286,7 @@ $$
 | Parete 3 | $0.000$ | $30$ | $78.9$ | $\infty$ |
 | Parete 4 | $0.500$ | $30$ | $197.2$ | $394.3$ |
 
-**Querkraftwiderstand in z, allein – massgebend Wand 2** *(SIA 262:2025, 4.3.3.4.3, (45); 4.3.3.4.6, (47))*
+**Resistenza al taglio in z, da solo – determinante Parete 2** *(SIA 262:2025, 4.3.3.4.3, (45); 4.3.3.4.6, (47))*
 
 $$
 V_{z,Rd} = 394.3\,\mathrm{kN}
@@ -1301,7 +1301,7 @@ $$
 | Parete 3 | $0.500$ | $30$ | $78.9$ | $157.7$ |
 | Parete 4 | $0.000$ | $30$ | $197.2$ | $\infty$ |
 
-**Querkraftwiderstand in y, allein – massgebend Wand 1** *(SIA 262:2025, 4.3.3.4.3, (45); 4.3.3.4.6, (47))*
+**Resistenza al taglio in y, da solo – determinante Parete 1** *(SIA 262:2025, 4.3.3.4.3, (45); 4.3.3.4.6, (47))*
 
 $$
 V_{y,Rd} = 157.7\,\mathrm{kN}
@@ -1316,7 +1316,7 @@ $$
 | Parete 3 | $1.000$ | $30$ | $78.9$ | $78.9$ |
 | Parete 4 | $2.500$ | $30$ | $197.2$ | $78.9$ |
 
-**Torsionswiderstand, allein – massgebend Wand 1** *(SIA 262:2025, 4.3.5.2, (55); 4.3.5.5; 4.3.3.4.3, (45); 4.3.3.4.6, (47))*
+**Resistenza alla torsione, da solo – determinante Parete 1** *(SIA 262:2025, 4.3.5.2, (55); 4.3.5.5; 4.3.3.4.3, (45); 4.3.3.4.6, (47))*
 
 $$
 T_{Rd} = 78.9\,\mathrm{kNm}
@@ -4081,7 +4081,7 @@ $$
 
 Zona compressa come un diagramma rettangolare delle tensioni di altezza 0.85·x con f\_cd costante; l’acciaio compresso non è considerato. L’armatura è riunita in un solo strato per lato, e il momento è riferito a metà altezza della sezione.
 
-**Baricentro dello strato riunito – 2. Lage Grundbewehrung + 2. Lage Zulage**
+**Baricentro dello strato riunito – strato 2 Armatura di base + strato 2 Armatura aggiuntiva**
 
 $$
 z_{2,x} = \frac{A_{s,2,x,g} \cdot z_{2,x,g} + A_{s,2,x,z} \cdot z_{2,x,z}}{A_{s,2,x,g} + A_{s,2,x,z}}
@@ -4203,13 +4203,13 @@ $$
 \rho_{u} = \frac{A_{s,2,x}}{b \cdot d_{2,x}}
 $$
 
-**Percentuale di armatura del lato opposto, trazione unten** *(SIA 262:2025, 4.4.3.2.5, (104))*
+**Percentuale di armatura del lato opposto, Trazione in basso** *(SIA 262:2025, 4.4.3.2.5, (104))*
 
 $$
 \rho'_{u} = \frac{A_{s,3,x,g}}{b \cdot d_{2,x}}
 $$
 
-**Fattore di amplificazione, trazione unten** *(SIA 262:2025, 4.4.3.2.5, (104))*
+**Fattore di amplificazione, Trazione in basso** *(SIA 262:2025, 4.4.3.2.5, (104))*
 
 $$
 \omega_w = \frac{1 - 20 \cdot \rho'_{u}}{10 \cdot \rho_{u}^{0.7}} \cdot \left(0.75 + 0.1 \cdot \varphi\right) \cdot \left(\frac{h}{d_{2,x}}\right)^{3}
@@ -4277,19 +4277,19 @@ Ciò che la sezione riprende, senza riferimento a un caso di carico: la quantit�
 
 Ogni carico da solo, senza sforzo normale, ripartito sulle pareti di taglio come nella verifica. La ripartizione è lineare: una parete con resistenza V\_Rd, sulla quale per carico unitario cade la forza V₁, porta V\_Rd/V₁. È determinante la parete che raggiunge per prima la sua resistenza.
 
-**Altezza della zona compressa relativa con N\_Ed = 0, trazione unten**
+**Altezza della zona compressa relativa con N\_Ed = 0, Trazione in basso**
 
 $$
 \left(x/d\right)^{+} = \frac{x^{+}}{d_{2,x}}
 $$
 
-**Zugwiderstand bei M\_Ed = 0**
+**Resistenza a trazione con M\_Ed = 0**
 
 $$
 N_{Rd}^{+}(M_{Ed} = 0) = N_1 + \frac{M_{Ed} - M_1}{M_2 - M_1} \cdot \left(N_2 - N_1\right)
 $$
 
-**Druckwiderstand bei M\_Ed = 0**
+**Resistenza a compressione con M\_Ed = 0**
 
 $$
 N_{Rd}^{-}(M_{Ed} = 0) = N_{Rd}^{-}
@@ -4307,13 +4307,13 @@ $$
 d_v^{+} = d^{+}
 $$
 
-**Zug unten, M\_Ed = 0: ε\_v = 0, k\_d = 1** *(SIA 262:2025, 4.3.3.2.1, (35), (36))*
+**Trazione in basso, M\_Ed = 0: ε\_v = 0, k\_d = 1** *(SIA 262:2025, 4.3.3.2.1, (35), (36))*
 
 $$
 V_{Rd}^{+}(M_{Ed} = 0) = \tau_{cd} \cdot d_v^{+}
 $$
 
-**Trazione unten, M\_Ed = M\_Rd: deformazione specifica all’inizio dello snervamento** *(SIA 262:2025, 4.3.3.2.2, (38))*
+**Trazione in basso, M\_Ed = M\_Rd: deformazione specifica all’inizio dello snervamento** *(SIA 262:2025, 4.3.3.2.2, (38))*
 
 $$
 \varepsilon_v^{+} = \frac{f_{yd}}{E_s}
@@ -4325,13 +4325,13 @@ $$
 k_d^{+} = \frac{1}{1 + \varepsilon_v^{+} \cdot d^{+} \cdot k_g} \quad \left(d^{+}\ \text{in}\ \mathrm{mm}\right)
 $$
 
-**Zug unten, M\_Ed = M\_Rd** *(SIA 262:2025, 4.3.3.2.1, (35))*
+**Trazione in basso, M\_Ed = M\_Rd** *(SIA 262:2025, 4.3.3.2.1, (35))*
 
 $$
 V_{Rd}^{+}(M_{Ed} = M_{Rd}^{+}) = k_d^{+} \cdot \tau_{cd} \cdot d_v^{+}
 $$
 
-**Resistenza al taglio senza staffe bei M\_Ed = 0, la minore dei due lati** *(SIA 262:2025, 4.3.3.2.1, (35), (36))*
+**Resistenza al taglio senza staffe con M\_Ed = 0, la minore dei due lati** *(SIA 262:2025, 4.3.3.2.1, (35), (36))*
 
 $$
 V_{Rd,max} = \min\left[V_{Rd}^{+}(M_{Ed} = 0);\ V_{Rd}^{-}(M_{Ed} = 0)\right]
@@ -5222,14 +5222,14 @@ $$
 | :--- | :--- | ---: |
 | Quantità di armatura | $\mu_s$ | $123\,\mathrm{kg}/\mathrm{m}^{3}$ |
 | Altezza dei distanziatori | $h_{Dist}$ | $176\,\mathrm{mm}$ |
-| Fattore di amplificazione, trazione unten | $\omega_w$ | $4.18$ |
-| Fattore di amplificazione, trazione oben | $\omega_w'$ | $7.86$ |
+| Fattore di amplificazione, Trazione in basso | $\omega_w$ | $4.18$ |
+| Fattore di amplificazione, Trazione in alto | $\omega_w'$ | $7.86$ |
 | Momento resistente, trazione sotto | $M_{Rd}^{+}(N_{Ed} = 0)$ | $230.6\,\mathrm{kNm}$ |
 | Momento resistente, trazione sopra | $M_{Rd}^{-}(N_{Ed} = 0)$ | $-78.3\,\mathrm{kNm}$ |
 | Resistenza a trazione | $N_{Rd}^{+}(M_{Ed} = 0)$ | $748.8\,\mathrm{kN}$ |
 | Resistenza a compressione | $N_{Rd}^{-}(M_{Ed} = 0)$ | $-6000\,\mathrm{kN}$ |
-| Altezza della zona compressa relativa, trazione unten | $\left(x/d\right)^{+}$ | $0.258$ |
-| Altezza della zona compressa relativa, trazione oben | $\left(x/d\right)^{-}$ | $0.078$ |
+| Altezza della zona compressa relativa, Trazione in basso | $\left(x/d\right)^{+}$ | $0.258$ |
+| Altezza della zona compressa relativa, Trazione in alto | $\left(x/d\right)^{-}$ | $0.078$ |
 | Resistenza al taglio senza staffe, massima | $V_{Rd,max}$ | $266.3\,\mathrm{kN}/\mathrm{m}$ |
 | Resistenza al taglio senza staffe, minima con armatura elastica | $V_{Rd,min}$ | $162.9\,\mathrm{kN}/\mathrm{m}$ |
 
@@ -5559,8 +5559,8 @@ Tutte le verifiche eseguite sono soddisfatte.
 | Resistenza a trazione con M\_Ed = 0 | $N_{Rd}^{+}(M_{Ed} = 0)$ | $748.8$ | kN | calcolato |
 | Resistenza al taglio senza staffe con M\_Ed = 0 e N\_Ed = 0 | $V_{Rd,max}$ | $266.3$ | kN/m | calcolato |
 | Resistenza al taglio senza staffe con M\_Ed = M\_Rd e N\_Ed = 0 | $V_{Rd,min}$ | $162.9$ | kN/m | calcolato |
-| Altezza della zona compressa relativa con N\_Ed = 0, trazione oben | $\left(x/d\right)^{-}$ | $0.078$ |  | calcolato |
-| Altezza della zona compressa relativa con N\_Ed = 0, trazione unten | $\left(x/d\right)^{+}$ | $0.258$ |  | calcolato |
+| Altezza della zona compressa relativa con N\_Ed = 0, Trazione in alto | $\left(x/d\right)^{-}$ | $0.078$ |  | calcolato |
+| Altezza della zona compressa relativa con N\_Ed = 0, Trazione in basso | $\left(x/d\right)^{+}$ | $0.258$ |  | calcolato |
 | Sezione di armatura strato 1 Armatura di base | $A_{s,1,y,g}$ | $754$ | mm² | calcolato |
 | Diametro della barra strato 1 Armatura di base | $\varnothing_{1,y,g}$ | $12$ | mm | Valore predefinito |
 | Interasse strato 1 Armatura di base | $s_{1,y,g}$ | $150$ | mm | Valore predefinito |
@@ -5615,8 +5615,8 @@ Tutte le verifiche eseguite sono soddisfatte.
 | Grado di conformità, deformazione – Feld | $\alpha_{eff,w,\text{Feld}}$ | $1.17$ |  | calcolato |
 | Grado di conformità, Coazione a flessione – strato 2 x | $\alpha_{eff,ZB,2,x}$ | $6.49$ |  | calcolato |
 | Grado di conformità, Coazione a flessione – strato 3 x | $\alpha_{eff,ZB,3,x}$ | $2.12$ |  | calcolato |
-| Fattore di amplificazione della freccia, trazione oben | $\omega_w'$ | $7.86$ |  | calcolato |
-| Fattore di amplificazione della freccia, trazione unten | $\omega_w$ | $4.18$ |  | calcolato |
+| Fattore di amplificazione della freccia, Trazione in alto | $\omega_w'$ | $7.86$ |  | calcolato |
+| Fattore di amplificazione della freccia, Trazione in basso | $\omega_w$ | $4.18$ |  | calcolato |
 | Area della sezione lorda | $A$ | $180000$ | mm² | calcolato |
 | Area d’acciaio dell’armatura | $A_{s,tot}$ | $1169$ | mm² | calcolato |
 | Momento d’inerzia attorno a y | $I_y$ | $5400$ | ·10⁶ mm⁴ | calcolato |

@@ -1,5 +1,5 @@
 ---
-erzeugt: dfab13cca28c
+erzeugt: 390994e95c87
 art: modul
 tags: [modul]
 ---
@@ -85,6 +85,14 @@ Ihre Herleitung, als Prozedur ohne Ausgabe
 ([[opencivil.stabwerk.stellen#Stellenherleitung|Stellenherleitung]]) – `schwerpunkt`
 die Wert-IDs von `y_S` und `z_S` der Analyse.
 
+### _rechnet_nicht
+
+```python
+def _rechnet_nicht(name: str) -> str
+```
+
+Der graue Satz, wenn das Balkensystem `name` nicht rechnet.
+
 ### aus_dem_system
 
 ```python
@@ -117,7 +125,7 @@ gaebe es die schon, bekommt er eine Nummer dazu.
 
 ## Konstanten
 
-- `_WAHL = {Stabwahl.MIT_QUERSCHNITT: 'die Stäbe mit dieser Querschnittsanalyse …` – Wie die Herleitung die Wahl der Staebe nennt.
+- `_WAHL = {Stabwahl.MIT_QUERSCHNITT: T('die Stäbe mit dieser Querschnittsanalys…` – Wie die Herleitung die Wahl der Staebe nennt.
 
 ## Braucht
 

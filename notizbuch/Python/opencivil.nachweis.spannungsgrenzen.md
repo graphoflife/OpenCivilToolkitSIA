@@ -1,5 +1,5 @@
 ---
-erzeugt: 086d1207534a
+erzeugt: 734bc2a704bd
 art: modul
 tags: [modul]
 ---
@@ -287,7 +287,7 @@ Querschnitt je Stab den eigenen.
 - `art = 'σ_s,w'`
 - `langname = T('Risse: Quasi-ständige Lastfälle')`
 - `thema = T('Stahlspannung aus Rissbreite')`
-- `einwirkung = 'quasi-ständiger'`
+- `einwirkung = T('quasi-ständiger')`
 - `lastindex = '\\text{quasi-ständig}'`
 - `fallwort = T('Quasi-ständiger Lastfall')`
 - `referenz = REFERENZ_RISSBREITE`

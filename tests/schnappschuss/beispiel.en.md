@@ -208,7 +208,7 @@ $$
 
 $$
 \begin{aligned}
-  h_{Dist} &= \text{OK innere untere Lage} - \text{UK innere obere Lage} \\
+  h_{Dist} &= \text{Top of inner bottom layer of reinforcement} - \text{Bottom of inner top layer of reinforcement} \\
   &= 235\,\mathrm{mm} - 59\,\mathrm{mm} \\
   &= 176\,\mathrm{mm}
 \end{aligned}
@@ -232,7 +232,7 @@ $$
 \text{Design values}\ f_{cd},\ f_{yd} \qquad \text{Hand calculation}
 $$
 
-**Centroid of the combined layer – 2. Lage Grundbewehrung + 2. Lage Zulage**
+**Centroid of the combined layer – layer 2 Basic reinforcement + layer 2 Additional reinforcement**
 
 $$
 \begin{aligned}
@@ -252,8 +252,8 @@ $$
 
 | Side | $A_s\ [\mathrm{mm}^2]$ | $z\ [\mathrm{mm}]$ | $f_{yd}\ [\mathrm{N/mm^2}]$ |
 | :--- | ---: | ---: | ---: |
-| 2. Lage Grundbewehrung + 2. Lage Zulage | $2450$ | $243.1$ | $435$ |
-| 3. Lage Grundbewehrung | $754$ | $53.0$ | $435$ |
+| layer 2 Basic reinforcement + layer 2 Additional reinforcement | $2450$ | $243.1$ | $435$ |
+| layer 3 Basic reinforcement | $754$ | $53.0$ | $435$ |
 
 #### Maximum compressive force
 
@@ -559,13 +559,13 @@ $$
 \rho_{o} = \frac{A_{s,3,x,g}}{b \cdot d_{3,x,g}} = \frac{754\,\mathrm{mm}^{2}}{1000\,\mathrm{mm} \cdot 247\,\mathrm{mm}} = 0.00305
 $$
 
-**Reinforcement ratio of the opposite side, tension at unten** *(SIA 262:2025, 4.4.3.2.5, (104))*
+**Reinforcement ratio of the opposite side, Tension at bottom** *(SIA 262:2025, 4.4.3.2.5, (104))*
 
 $$
 \rho'_{u} = \frac{A_{s,3,x,g}}{b \cdot d_{2,x}} = \frac{754\,\mathrm{mm}^{2}}{1000\,\mathrm{mm} \cdot 243.1\,\mathrm{mm}} = 0.0031
 $$
 
-**Amplification factor, tension unten** *(SIA 262:2025, 4.4.3.2.5, (104))*
+**Amplification factor, Tension at bottom** *(SIA 262:2025, 4.4.3.2.5, (104))*
 
 $$
 \begin{aligned}
@@ -575,13 +575,13 @@ $$
 \end{aligned}
 $$
 
-**Reinforcement ratio of the opposite side, tension at oben** *(SIA 262:2025, 4.4.3.2.5, (104))*
+**Reinforcement ratio of the opposite side, Tension at top** *(SIA 262:2025, 4.4.3.2.5, (104))*
 
 $$
 \rho'_{o} = \frac{A_{s,2,x}}{b \cdot d_{3,x,g}} = \frac{2450\,\mathrm{mm}^{2}}{1000\,\mathrm{mm} \cdot 247\,\mathrm{mm}} = 0.00992
 $$
 
-**Amplification factor, tension oben** *(SIA 262:2025, 4.4.3.2.5, (104))*
+**Amplification factor, Tension at top** *(SIA 262:2025, 4.4.3.2.5, (104))*
 
 $$
 \begin{aligned}
@@ -747,7 +747,7 @@ $$
 \alpha_{eff,KR,a,4} = \frac{a_{4,y}}{a_{min,4,y}} = \frac{138\,\mathrm{mm}}{32\,\mathrm{mm}} = 4.31 \quad \Rightarrow \quad \text{satisfied}
 $$
 
-Massgebend: Lichter Abstand 2. Lage (kleinster Erfüllungsgrad).
+Governing: Clear spacing layer 2 (smallest degree of compliance).
 
 ### Key figures
 
@@ -761,7 +761,7 @@ $$
 M_{Rd}^{+}(N_{Ed} = 0) = M_{Rd}(N_{Ed}=0)^{+} = 230.6\,\mathrm{kNm}
 $$
 
-**Relative depth of the compression zone at N\_Ed = 0, tension unten**
+**Relative depth of the compression zone at N\_Ed = 0, Tension at bottom**
 
 $$
 \left(x/d\right)^{+} = \frac{x^{+}}{d_{2,x}} = \frac{62.7\,\mathrm{mm}}{243.1\,\mathrm{mm}} = 0.258
@@ -773,13 +773,13 @@ $$
 M_{Rd}^{-}(N_{Ed} = 0) = M_{Rd}(N_{Ed}=0)^{-} = -78.3\,\mathrm{kNm}
 $$
 
-**Relative depth of the compression zone at N\_Ed = 0, tension oben**
+**Relative depth of the compression zone at N\_Ed = 0, Tension at top**
 
 $$
 \left(x/d\right)^{-} = \frac{x^{-}}{d_{3,x}} = \frac{19.3\,\mathrm{mm}}{247\,\mathrm{mm}} = 0.078
 $$
 
-**Zugwiderstand bei M\_Ed = 0**
+**Tensile resistance at M\_Ed = 0**
 
 $$
 \begin{aligned}
@@ -796,7 +796,7 @@ $$
 | $N_{Rd}^{+}$ | $67.4$ | $1393.2$ |
 | $M_{Rd}(N_{Ed}=0)^{-}$ | $-78.3$ | $0.0$ |
 
-**Druckwiderstand bei M\_Ed = 0**
+**Compressive resistance at M\_Ed = 0**
 
 $$
 N_{Rd}^{-}(M_{Ed} = 0) = N_{Rd}^{-} = -6000\,\mathrm{kN}
@@ -814,7 +814,7 @@ $$
 \end{aligned}
 $$
 
-**Centroid of the tension reinforcement, tension at unten**
+**Centroid of the tension reinforcement, Tension at bottom**
 
 $$
 \begin{aligned}
@@ -836,13 +836,13 @@ $$
 d_v^{+} = d^{+} = 243.1\,\mathrm{mm}
 $$
 
-**Zug unten, M\_Ed = 0: ε\_v = 0, k\_d = 1** *(SIA 262:2025, 4.3.3.2.1, (35), (36))*
+**Tension at bottom, M\_Ed = 0: ε\_v = 0, k\_d = 1** *(SIA 262:2025, 4.3.3.2.1, (35), (36))*
 
 $$
 V_{Rd}^{+}(M_{Ed} = 0) = \tau_{cd} \cdot d_v^{+} = 1.0954\,\mathrm{N}/\mathrm{mm}^{2} \cdot 243.1\,\mathrm{mm} = 266.3\,\mathrm{kN}/\mathrm{m}
 $$
 
-**Tension unten, M\_Ed = M\_Rd: strain at the onset of yielding** *(SIA 262:2025, 4.3.3.2.2, (38))*
+**Tension at bottom, M\_Ed = M\_Rd: strain at the onset of yielding** *(SIA 262:2025, 4.3.3.2.2, (38))*
 
 $$
 \varepsilon_v^{+} = \frac{f_{yd}}{E_s} = \frac{435\,\mathrm{N}/\mathrm{mm}^{2}}{200000\,\mathrm{N}/\mathrm{mm}^{2}} = 2.174\,\text{‰}
@@ -854,7 +854,7 @@ $$
 k_d^{+} = \frac{1}{1 + \varepsilon_v^{+} \cdot d^{+} \cdot k_g} = \frac{1}{1 + 2.174\,\text{‰} \cdot 243.1 \cdot 1.2} = 0.612 \quad \left(d^{+}\ \text{in}\ \mathrm{mm}\right)
 $$
 
-**Zug unten, M\_Ed = M\_Rd** *(SIA 262:2025, 4.3.3.2.1, (35))*
+**Tension at bottom, M\_Ed = M\_Rd** *(SIA 262:2025, 4.3.3.2.1, (35))*
 
 $$
 \begin{aligned}
@@ -876,13 +876,13 @@ $$
 d_v^{-} = d^{-} = 247\,\mathrm{mm}
 $$
 
-**Zug oben, M\_Ed = 0: ε\_v = 0, k\_d = 1** *(SIA 262:2025, 4.3.3.2.1, (35), (36))*
+**Tension at top, M\_Ed = 0: ε\_v = 0, k\_d = 1** *(SIA 262:2025, 4.3.3.2.1, (35), (36))*
 
 $$
 V_{Rd}^{-}(M_{Ed} = 0) = \tau_{cd} \cdot d_v^{-} = 1.0954\,\mathrm{N}/\mathrm{mm}^{2} \cdot 247\,\mathrm{mm} = 270.6\,\mathrm{kN}/\mathrm{m}
 $$
 
-**Tension oben, M\_Ed = M\_Rd: strain at the onset of yielding** *(SIA 262:2025, 4.3.3.2.2, (38))*
+**Tension at top, M\_Ed = M\_Rd: strain at the onset of yielding** *(SIA 262:2025, 4.3.3.2.2, (38))*
 
 $$
 \varepsilon_v^{-} = \frac{f_{yd}}{E_s} = \frac{435\,\mathrm{N}/\mathrm{mm}^{2}}{200000\,\mathrm{N}/\mathrm{mm}^{2}} = 2.174\,\text{‰}
@@ -894,7 +894,7 @@ $$
 k_d^{-} = \frac{1}{1 + \varepsilon_v^{-} \cdot d^{-} \cdot k_g} = \frac{1}{1 + 2.174\,\text{‰} \cdot 247 \cdot 1.2} = 0.6081 \quad \left(d^{-}\ \text{in}\ \mathrm{mm}\right)
 $$
 
-**Zug oben, M\_Ed = M\_Rd** *(SIA 262:2025, 4.3.3.2.1, (35))*
+**Tension at top, M\_Ed = M\_Rd** *(SIA 262:2025, 4.3.3.2.1, (35))*
 
 $$
 \begin{aligned}
@@ -904,7 +904,7 @@ $$
 \end{aligned}
 $$
 
-**Shear resistance without stirrups bei M\_Ed = 0, the smaller of both sides** *(SIA 262:2025, 4.3.3.2.1, (35), (36))*
+**Shear resistance without stirrups at M\_Ed = 0, the smaller of both sides** *(SIA 262:2025, 4.3.3.2.1, (35), (36))*
 
 $$
 \begin{aligned}
@@ -914,7 +914,7 @@ $$
 \end{aligned}
 $$
 
-**Shear resistance without stirrups bei M\_Ed = M\_Rd, the smaller of both sides** *(SIA 262:2025, 4.3.3.2.1, (35), (36); 4.3.3.2.2, (38))*
+**Shear resistance without stirrups at M\_Ed = M\_Rd, the smaller of both sides** *(SIA 262:2025, 4.3.3.2.1, (35), (36); 4.3.3.2.2, (38))*
 
 $$
 \begin{aligned}
@@ -1286,7 +1286,7 @@ $$
 | Wall 3 | $0.000$ | $30$ | $78.9$ | $\infty$ |
 | Wall 4 | $0.500$ | $30$ | $197.2$ | $394.3$ |
 
-**Querkraftwiderstand in z, allein – massgebend Wand 2** *(SIA 262:2025, 4.3.3.4.3, (45); 4.3.3.4.6, (47))*
+**Shear resistance in z, alone – governing Wall 2** *(SIA 262:2025, 4.3.3.4.3, (45); 4.3.3.4.6, (47))*
 
 $$
 V_{z,Rd} = 394.3\,\mathrm{kN}
@@ -1301,7 +1301,7 @@ $$
 | Wall 3 | $0.500$ | $30$ | $78.9$ | $157.7$ |
 | Wall 4 | $0.000$ | $30$ | $197.2$ | $\infty$ |
 
-**Querkraftwiderstand in y, allein – massgebend Wand 1** *(SIA 262:2025, 4.3.3.4.3, (45); 4.3.3.4.6, (47))*
+**Shear resistance in y, alone – governing Wall 1** *(SIA 262:2025, 4.3.3.4.3, (45); 4.3.3.4.6, (47))*
 
 $$
 V_{y,Rd} = 157.7\,\mathrm{kN}
@@ -1316,7 +1316,7 @@ $$
 | Wall 3 | $1.000$ | $30$ | $78.9$ | $78.9$ |
 | Wall 4 | $2.500$ | $30$ | $197.2$ | $78.9$ |
 
-**Torsionswiderstand, allein – massgebend Wand 1** *(SIA 262:2025, 4.3.5.2, (55); 4.3.5.5; 4.3.3.4.3, (45); 4.3.3.4.6, (47))*
+**Torsional resistance, alone – governing Wall 1** *(SIA 262:2025, 4.3.5.2, (55); 4.3.5.5; 4.3.3.4.3, (45); 4.3.3.4.6, (47))*
 
 $$
 T_{Rd} = 78.9\,\mathrm{kNm}
@@ -4081,7 +4081,7 @@ $$
 
 Compression zone as a rectangular stress block of depth 0.85·x with f\_cd throughout; steel in compression is disregarded. The reinforcement is combined into one layer per side, and the moment refers to half the depth of the cross-section.
 
-**Centroid of the combined layer – 2. Lage Grundbewehrung + 2. Lage Zulage**
+**Centroid of the combined layer – layer 2 Basic reinforcement + layer 2 Additional reinforcement**
 
 $$
 z_{2,x} = \frac{A_{s,2,x,g} \cdot z_{2,x,g} + A_{s,2,x,z} \cdot z_{2,x,z}}{A_{s,2,x,g} + A_{s,2,x,z}}
@@ -4203,13 +4203,13 @@ $$
 \rho_{u} = \frac{A_{s,2,x}}{b \cdot d_{2,x}}
 $$
 
-**Reinforcement ratio of the opposite side, tension at unten** *(SIA 262:2025, 4.4.3.2.5, (104))*
+**Reinforcement ratio of the opposite side, Tension at bottom** *(SIA 262:2025, 4.4.3.2.5, (104))*
 
 $$
 \rho'_{u} = \frac{A_{s,3,x,g}}{b \cdot d_{2,x}}
 $$
 
-**Amplification factor, tension unten** *(SIA 262:2025, 4.4.3.2.5, (104))*
+**Amplification factor, Tension at bottom** *(SIA 262:2025, 4.4.3.2.5, (104))*
 
 $$
 \omega_w = \frac{1 - 20 \cdot \rho'_{u}}{10 \cdot \rho_{u}^{0.7}} \cdot \left(0.75 + 0.1 \cdot \varphi\right) \cdot \left(\frac{h}{d_{2,x}}\right)^{3}
@@ -4277,19 +4277,19 @@ What the cross-section resists, without reference to a load case: the reinforcem
 
 Each load alone, without axial force, distributed to the shear walls as in the verification. The distribution is linear: a wall with the resistance V\_Rd that receives the force V₁ under a load of magnitude 1 carries V\_Rd/V₁. The wall that first reaches its resistance governs.
 
-**Relative depth of the compression zone at N\_Ed = 0, tension unten**
+**Relative depth of the compression zone at N\_Ed = 0, Tension at bottom**
 
 $$
 \left(x/d\right)^{+} = \frac{x^{+}}{d_{2,x}}
 $$
 
-**Zugwiderstand bei M\_Ed = 0**
+**Tensile resistance at M\_Ed = 0**
 
 $$
 N_{Rd}^{+}(M_{Ed} = 0) = N_1 + \frac{M_{Ed} - M_1}{M_2 - M_1} \cdot \left(N_2 - N_1\right)
 $$
 
-**Druckwiderstand bei M\_Ed = 0**
+**Compressive resistance at M\_Ed = 0**
 
 $$
 N_{Rd}^{-}(M_{Ed} = 0) = N_{Rd}^{-}
@@ -4307,13 +4307,13 @@ $$
 d_v^{+} = d^{+}
 $$
 
-**Zug unten, M\_Ed = 0: ε\_v = 0, k\_d = 1** *(SIA 262:2025, 4.3.3.2.1, (35), (36))*
+**Tension at bottom, M\_Ed = 0: ε\_v = 0, k\_d = 1** *(SIA 262:2025, 4.3.3.2.1, (35), (36))*
 
 $$
 V_{Rd}^{+}(M_{Ed} = 0) = \tau_{cd} \cdot d_v^{+}
 $$
 
-**Tension unten, M\_Ed = M\_Rd: strain at the onset of yielding** *(SIA 262:2025, 4.3.3.2.2, (38))*
+**Tension at bottom, M\_Ed = M\_Rd: strain at the onset of yielding** *(SIA 262:2025, 4.3.3.2.2, (38))*
 
 $$
 \varepsilon_v^{+} = \frac{f_{yd}}{E_s}
@@ -4325,13 +4325,13 @@ $$
 k_d^{+} = \frac{1}{1 + \varepsilon_v^{+} \cdot d^{+} \cdot k_g} \quad \left(d^{+}\ \text{in}\ \mathrm{mm}\right)
 $$
 
-**Zug unten, M\_Ed = M\_Rd** *(SIA 262:2025, 4.3.3.2.1, (35))*
+**Tension at bottom, M\_Ed = M\_Rd** *(SIA 262:2025, 4.3.3.2.1, (35))*
 
 $$
 V_{Rd}^{+}(M_{Ed} = M_{Rd}^{+}) = k_d^{+} \cdot \tau_{cd} \cdot d_v^{+}
 $$
 
-**Shear resistance without stirrups bei M\_Ed = 0, the smaller of both sides** *(SIA 262:2025, 4.3.3.2.1, (35), (36))*
+**Shear resistance without stirrups at M\_Ed = 0, the smaller of both sides** *(SIA 262:2025, 4.3.3.2.1, (35), (36))*
 
 $$
 V_{Rd,max} = \min\left[V_{Rd}^{+}(M_{Ed} = 0);\ V_{Rd}^{-}(M_{Ed} = 0)\right]
@@ -5222,14 +5222,14 @@ $$
 | :--- | :--- | ---: |
 | Reinforcement quantity | $\mu_s$ | $123\,\mathrm{kg}/\mathrm{m}^{3}$ |
 | Height of the spacers | $h_{Dist}$ | $176\,\mathrm{mm}$ |
-| Amplification factor, tension unten | $\omega_w$ | $4.18$ |
-| Amplification factor, tension oben | $\omega_w'$ | $7.86$ |
+| Amplification factor, Tension at bottom | $\omega_w$ | $4.18$ |
+| Amplification factor, Tension at top | $\omega_w'$ | $7.86$ |
 | Moment resistance, tension at bottom | $M_{Rd}^{+}(N_{Ed} = 0)$ | $230.6\,\mathrm{kNm}$ |
 | Moment resistance, tension at top | $M_{Rd}^{-}(N_{Ed} = 0)$ | $-78.3\,\mathrm{kNm}$ |
 | Tensile resistance | $N_{Rd}^{+}(M_{Ed} = 0)$ | $748.8\,\mathrm{kN}$ |
 | Compressive resistance | $N_{Rd}^{-}(M_{Ed} = 0)$ | $-6000\,\mathrm{kN}$ |
-| Relative depth of the compression zone, tension unten | $\left(x/d\right)^{+}$ | $0.258$ |
-| Relative depth of the compression zone, tension oben | $\left(x/d\right)^{-}$ | $0.078$ |
+| Relative depth of the compression zone, Tension at bottom | $\left(x/d\right)^{+}$ | $0.258$ |
+| Relative depth of the compression zone, Tension at top | $\left(x/d\right)^{-}$ | $0.078$ |
 | Shear resistance without stirrups, maximum | $V_{Rd,max}$ | $266.3\,\mathrm{kN}/\mathrm{m}$ |
 | Shear resistance without stirrups, minimum with elastic reinforcement | $V_{Rd,min}$ | $162.9\,\mathrm{kN}/\mathrm{m}$ |
 
@@ -5559,8 +5559,8 @@ All verifications performed are satisfied.
 | Tensile resistance at M\_Ed = 0 | $N_{Rd}^{+}(M_{Ed} = 0)$ | $748.8$ | kN | calculated |
 | Shear resistance without stirrups at M\_Ed = 0 and N\_Ed = 0 | $V_{Rd,max}$ | $266.3$ | kN/m | calculated |
 | Shear resistance without stirrups at M\_Ed = M\_Rd and N\_Ed = 0 | $V_{Rd,min}$ | $162.9$ | kN/m | calculated |
-| Relative depth of the compression zone at N\_Ed = 0, tension oben | $\left(x/d\right)^{-}$ | $0.078$ |  | calculated |
-| Relative depth of the compression zone at N\_Ed = 0, tension unten | $\left(x/d\right)^{+}$ | $0.258$ |  | calculated |
+| Relative depth of the compression zone at N\_Ed = 0, Tension at top | $\left(x/d\right)^{-}$ | $0.078$ |  | calculated |
+| Relative depth of the compression zone at N\_Ed = 0, Tension at bottom | $\left(x/d\right)^{+}$ | $0.258$ |  | calculated |
 | Reinforcement area layer 1 Basic reinforcement | $A_{s,1,y,g}$ | $754$ | mm² | calculated |
 | Bar diameter layer 1 Basic reinforcement | $\varnothing_{1,y,g}$ | $12$ | mm | Default |
 | Bar spacing layer 1 Basic reinforcement | $s_{1,y,g}$ | $150$ | mm | Default |
@@ -5615,8 +5615,8 @@ All verifications performed are satisfied.
 | Degree of compliance, deformation – Feld | $\alpha_{eff,w,\text{Feld}}$ | $1.17$ |  | calculated |
 | Degree of compliance, Restraint in bending – layer 2 x | $\alpha_{eff,ZB,2,x}$ | $6.49$ |  | calculated |
 | Degree of compliance, Restraint in bending – layer 3 x | $\alpha_{eff,ZB,3,x}$ | $2.12$ |  | calculated |
-| Amplification factor of the deflection, tension oben | $\omega_w'$ | $7.86$ |  | calculated |
-| Amplification factor of the deflection, tension unten | $\omega_w$ | $4.18$ |  | calculated |
+| Amplification factor of the deflection, Tension at top | $\omega_w'$ | $7.86$ |  | calculated |
+| Amplification factor of the deflection, Tension at bottom | $\omega_w$ | $4.18$ |  | calculated |
 | Area of the gross cross-section | $A$ | $180000$ | mm² | calculated |
 | Steel area of the reinforcement | $A_{s,tot}$ | $1169$ | mm² | calculated |
 | Second moment of area about y | $I_y$ | $5400$ | ·10⁶ mm⁴ | calculated |

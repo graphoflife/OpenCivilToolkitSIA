@@ -208,7 +208,7 @@ $$
 
 $$
 \begin{aligned}
-  h_{Dist} &= \text{OK innere untere Lage} - \text{UK innere obere Lage} \\
+  h_{Dist} &= \text{Face supérieure de la nappe d’armature inférieure intérieure} - \text{Face inférieure de la nappe d’armature supérieure intérieure} \\
   &= 235\,\mathrm{mm} - 59\,\mathrm{mm} \\
   &= 176\,\mathrm{mm}
 \end{aligned}
@@ -232,7 +232,7 @@ $$
 \text{Valeurs de dimensionnement}\ f_{cd},\ f_{yd} \qquad \text{Calcul manuel}
 $$
 
-**Centre de gravité de la nappe regroupée – 2. Lage Grundbewehrung + 2. Lage Zulage**
+**Centre de gravité de la nappe regroupée – nappe 2 Armature de base + nappe 2 Armature complémentaire**
 
 $$
 \begin{aligned}
@@ -252,8 +252,8 @@ $$
 
 | Côté | $A_s\ [\mathrm{mm}^2]$ | $z\ [\mathrm{mm}]$ | $f_{yd}\ [\mathrm{N/mm^2}]$ |
 | :--- | ---: | ---: | ---: |
-| 2. Lage Grundbewehrung + 2. Lage Zulage | $2450$ | $243.1$ | $435$ |
-| 3. Lage Grundbewehrung | $754$ | $53.0$ | $435$ |
+| nappe 2 Armature de base + nappe 2 Armature complémentaire | $2450$ | $243.1$ | $435$ |
+| nappe 3 Armature de base | $754$ | $53.0$ | $435$ |
 
 #### Force de compression maximale
 
@@ -559,13 +559,13 @@ $$
 \rho_{o} = \frac{A_{s,3,x,g}}{b \cdot d_{3,x,g}} = \frac{754\,\mathrm{mm}^{2}}{1000\,\mathrm{mm} \cdot 247\,\mathrm{mm}} = 0.00305
 $$
 
-**Taux d’armature du côté opposé, traction en unten** *(SIA 262:2025, 4.4.3.2.5, (104))*
+**Taux d’armature du côté opposé, Traction en bas** *(SIA 262:2025, 4.4.3.2.5, (104))*
 
 $$
 \rho'_{u} = \frac{A_{s,3,x,g}}{b \cdot d_{2,x}} = \frac{754\,\mathrm{mm}^{2}}{1000\,\mathrm{mm} \cdot 243.1\,\mathrm{mm}} = 0.0031
 $$
 
-**Facteur d’amplification, traction unten** *(SIA 262:2025, 4.4.3.2.5, (104))*
+**Facteur d’amplification, Traction en bas** *(SIA 262:2025, 4.4.3.2.5, (104))*
 
 $$
 \begin{aligned}
@@ -575,13 +575,13 @@ $$
 \end{aligned}
 $$
 
-**Taux d’armature du côté opposé, traction en oben** *(SIA 262:2025, 4.4.3.2.5, (104))*
+**Taux d’armature du côté opposé, Traction en haut** *(SIA 262:2025, 4.4.3.2.5, (104))*
 
 $$
 \rho'_{o} = \frac{A_{s,2,x}}{b \cdot d_{3,x,g}} = \frac{2450\,\mathrm{mm}^{2}}{1000\,\mathrm{mm} \cdot 247\,\mathrm{mm}} = 0.00992
 $$
 
-**Facteur d’amplification, traction oben** *(SIA 262:2025, 4.4.3.2.5, (104))*
+**Facteur d’amplification, Traction en haut** *(SIA 262:2025, 4.4.3.2.5, (104))*
 
 $$
 \begin{aligned}
@@ -747,7 +747,7 @@ $$
 \alpha_{eff,KR,a,4} = \frac{a_{4,y}}{a_{min,4,y}} = \frac{138\,\mathrm{mm}}{32\,\mathrm{mm}} = 4.31 \quad \Rightarrow \quad \text{satisfait}
 $$
 
-Massgebend: Lichter Abstand 2. Lage (kleinster Erfüllungsgrad).
+Déterminant : Distance libre nappe 2 (le degré de conformité le plus faible).
 
 ### Indicateurs
 
@@ -761,7 +761,7 @@ $$
 M_{Rd}^{+}(N_{Ed} = 0) = M_{Rd}(N_{Ed}=0)^{+} = 230.6\,\mathrm{kNm}
 $$
 
-**Hauteur de la zone comprimée relative pour N\_Ed = 0, traction unten**
+**Hauteur de la zone comprimée relative pour N\_Ed = 0, Traction en bas**
 
 $$
 \left(x/d\right)^{+} = \frac{x^{+}}{d_{2,x}} = \frac{62.7\,\mathrm{mm}}{243.1\,\mathrm{mm}} = 0.258
@@ -773,13 +773,13 @@ $$
 M_{Rd}^{-}(N_{Ed} = 0) = M_{Rd}(N_{Ed}=0)^{-} = -78.3\,\mathrm{kNm}
 $$
 
-**Hauteur de la zone comprimée relative pour N\_Ed = 0, traction oben**
+**Hauteur de la zone comprimée relative pour N\_Ed = 0, Traction en haut**
 
 $$
 \left(x/d\right)^{-} = \frac{x^{-}}{d_{3,x}} = \frac{19.3\,\mathrm{mm}}{247\,\mathrm{mm}} = 0.078
 $$
 
-**Zugwiderstand bei M\_Ed = 0**
+**Résistance en traction pour M\_Ed = 0**
 
 $$
 \begin{aligned}
@@ -796,7 +796,7 @@ $$
 | $N_{Rd}^{+}$ | $67.4$ | $1393.2$ |
 | $M_{Rd}(N_{Ed}=0)^{-}$ | $-78.3$ | $0.0$ |
 
-**Druckwiderstand bei M\_Ed = 0**
+**Résistance en compression pour M\_Ed = 0**
 
 $$
 N_{Rd}^{-}(M_{Ed} = 0) = N_{Rd}^{-} = -6000\,\mathrm{kN}
@@ -814,7 +814,7 @@ $$
 \end{aligned}
 $$
 
-**Centre de gravité de l’armature tendue, traction en unten**
+**Centre de gravité de l’armature tendue, Traction en bas**
 
 $$
 \begin{aligned}
@@ -836,13 +836,13 @@ $$
 d_v^{+} = d^{+} = 243.1\,\mathrm{mm}
 $$
 
-**Zug unten, M\_Ed = 0: ε\_v = 0, k\_d = 1** *(SIA 262:2025, 4.3.3.2.1, (35), (36))*
+**Traction en bas, M\_Ed = 0 : ε\_v = 0, k\_d = 1** *(SIA 262:2025, 4.3.3.2.1, (35), (36))*
 
 $$
 V_{Rd}^{+}(M_{Ed} = 0) = \tau_{cd} \cdot d_v^{+} = 1.0954\,\mathrm{N}/\mathrm{mm}^{2} \cdot 243.1\,\mathrm{mm} = 266.3\,\mathrm{kN}/\mathrm{m}
 $$
 
-**Traction unten, M\_Ed = M\_Rd : déformation spécifique au début de l’écoulement** *(SIA 262:2025, 4.3.3.2.2, (38))*
+**Traction en bas, M\_Ed = M\_Rd : déformation spécifique au début de l’écoulement** *(SIA 262:2025, 4.3.3.2.2, (38))*
 
 $$
 \varepsilon_v^{+} = \frac{f_{yd}}{E_s} = \frac{435\,\mathrm{N}/\mathrm{mm}^{2}}{200000\,\mathrm{N}/\mathrm{mm}^{2}} = 2.174\,\text{‰}
@@ -854,7 +854,7 @@ $$
 k_d^{+} = \frac{1}{1 + \varepsilon_v^{+} \cdot d^{+} \cdot k_g} = \frac{1}{1 + 2.174\,\text{‰} \cdot 243.1 \cdot 1.2} = 0.612 \quad \left(d^{+}\ \text{en}\ \mathrm{mm}\right)
 $$
 
-**Zug unten, M\_Ed = M\_Rd** *(SIA 262:2025, 4.3.3.2.1, (35))*
+**Traction en bas, M\_Ed = M\_Rd** *(SIA 262:2025, 4.3.3.2.1, (35))*
 
 $$
 \begin{aligned}
@@ -876,13 +876,13 @@ $$
 d_v^{-} = d^{-} = 247\,\mathrm{mm}
 $$
 
-**Zug oben, M\_Ed = 0: ε\_v = 0, k\_d = 1** *(SIA 262:2025, 4.3.3.2.1, (35), (36))*
+**Traction en haut, M\_Ed = 0 : ε\_v = 0, k\_d = 1** *(SIA 262:2025, 4.3.3.2.1, (35), (36))*
 
 $$
 V_{Rd}^{-}(M_{Ed} = 0) = \tau_{cd} \cdot d_v^{-} = 1.0954\,\mathrm{N}/\mathrm{mm}^{2} \cdot 247\,\mathrm{mm} = 270.6\,\mathrm{kN}/\mathrm{m}
 $$
 
-**Traction oben, M\_Ed = M\_Rd : déformation spécifique au début de l’écoulement** *(SIA 262:2025, 4.3.3.2.2, (38))*
+**Traction en haut, M\_Ed = M\_Rd : déformation spécifique au début de l’écoulement** *(SIA 262:2025, 4.3.3.2.2, (38))*
 
 $$
 \varepsilon_v^{-} = \frac{f_{yd}}{E_s} = \frac{435\,\mathrm{N}/\mathrm{mm}^{2}}{200000\,\mathrm{N}/\mathrm{mm}^{2}} = 2.174\,\text{‰}
@@ -894,7 +894,7 @@ $$
 k_d^{-} = \frac{1}{1 + \varepsilon_v^{-} \cdot d^{-} \cdot k_g} = \frac{1}{1 + 2.174\,\text{‰} \cdot 247 \cdot 1.2} = 0.6081 \quad \left(d^{-}\ \text{en}\ \mathrm{mm}\right)
 $$
 
-**Zug oben, M\_Ed = M\_Rd** *(SIA 262:2025, 4.3.3.2.1, (35))*
+**Traction en haut, M\_Ed = M\_Rd** *(SIA 262:2025, 4.3.3.2.1, (35))*
 
 $$
 \begin{aligned}
@@ -904,7 +904,7 @@ $$
 \end{aligned}
 $$
 
-**Résistance à l’effort tranchant sans étriers bei M\_Ed = 0, la plus faible des deux côtés** *(SIA 262:2025, 4.3.3.2.1, (35), (36))*
+**Résistance à l’effort tranchant sans étriers pour M\_Ed = 0, la plus faible des deux côtés** *(SIA 262:2025, 4.3.3.2.1, (35), (36))*
 
 $$
 \begin{aligned}
@@ -914,7 +914,7 @@ $$
 \end{aligned}
 $$
 
-**Résistance à l’effort tranchant sans étriers bei M\_Ed = M\_Rd, la plus faible des deux côtés** *(SIA 262:2025, 4.3.3.2.1, (35), (36); 4.3.3.2.2, (38))*
+**Résistance à l’effort tranchant sans étriers pour M\_Ed = M\_Rd, la plus faible des deux côtés** *(SIA 262:2025, 4.3.3.2.1, (35), (36); 4.3.3.2.2, (38))*
 
 $$
 \begin{aligned}
@@ -1286,7 +1286,7 @@ $$
 | Paroi 3 | $0.000$ | $30$ | $78.9$ | $\infty$ |
 | Paroi 4 | $0.500$ | $30$ | $197.2$ | $394.3$ |
 
-**Querkraftwiderstand in z, allein – massgebend Wand 2** *(SIA 262:2025, 4.3.3.4.3, (45); 4.3.3.4.6, (47))*
+**Résistance à l’effort tranchant en z, seul – déterminant Paroi 2** *(SIA 262:2025, 4.3.3.4.3, (45); 4.3.3.4.6, (47))*
 
 $$
 V_{z,Rd} = 394.3\,\mathrm{kN}
@@ -1301,7 +1301,7 @@ $$
 | Paroi 3 | $0.500$ | $30$ | $78.9$ | $157.7$ |
 | Paroi 4 | $0.000$ | $30$ | $197.2$ | $\infty$ |
 
-**Querkraftwiderstand in y, allein – massgebend Wand 1** *(SIA 262:2025, 4.3.3.4.3, (45); 4.3.3.4.6, (47))*
+**Résistance à l’effort tranchant en y, seul – déterminant Paroi 1** *(SIA 262:2025, 4.3.3.4.3, (45); 4.3.3.4.6, (47))*
 
 $$
 V_{y,Rd} = 157.7\,\mathrm{kN}
@@ -1316,7 +1316,7 @@ $$
 | Paroi 3 | $1.000$ | $30$ | $78.9$ | $78.9$ |
 | Paroi 4 | $2.500$ | $30$ | $197.2$ | $78.9$ |
 
-**Torsionswiderstand, allein – massgebend Wand 1** *(SIA 262:2025, 4.3.5.2, (55); 4.3.5.5; 4.3.3.4.3, (45); 4.3.3.4.6, (47))*
+**Résistance à la torsion, seul – déterminant Paroi 1** *(SIA 262:2025, 4.3.5.2, (55); 4.3.5.5; 4.3.3.4.3, (45); 4.3.3.4.6, (47))*
 
 $$
 T_{Rd} = 78.9\,\mathrm{kNm}
@@ -4081,7 +4081,7 @@ $$
 
 Zone comprimée représentée par un diagramme rectangulaire des contraintes de hauteur 0.85·x avec f\_cd sur toute sa hauteur ; l’acier comprimé n’est pas pris en compte. L’armature est regroupée en une seule nappe par côté, et le moment se rapporte à la mi-hauteur de la section.
 
-**Centre de gravité de la nappe regroupée – 2. Lage Grundbewehrung + 2. Lage Zulage**
+**Centre de gravité de la nappe regroupée – nappe 2 Armature de base + nappe 2 Armature complémentaire**
 
 $$
 z_{2,x} = \frac{A_{s,2,x,g} \cdot z_{2,x,g} + A_{s,2,x,z} \cdot z_{2,x,z}}{A_{s,2,x,g} + A_{s,2,x,z}}
@@ -4203,13 +4203,13 @@ $$
 \rho_{u} = \frac{A_{s,2,x}}{b \cdot d_{2,x}}
 $$
 
-**Taux d’armature du côté opposé, traction en unten** *(SIA 262:2025, 4.4.3.2.5, (104))*
+**Taux d’armature du côté opposé, Traction en bas** *(SIA 262:2025, 4.4.3.2.5, (104))*
 
 $$
 \rho'_{u} = \frac{A_{s,3,x,g}}{b \cdot d_{2,x}}
 $$
 
-**Facteur d’amplification, traction unten** *(SIA 262:2025, 4.4.3.2.5, (104))*
+**Facteur d’amplification, Traction en bas** *(SIA 262:2025, 4.4.3.2.5, (104))*
 
 $$
 \omega_w = \frac{1 - 20 \cdot \rho'_{u}}{10 \cdot \rho_{u}^{0.7}} \cdot \left(0.75 + 0.1 \cdot \varphi\right) \cdot \left(\frac{h}{d_{2,x}}\right)^{3}
@@ -4277,19 +4277,19 @@ Ce que la section reprend, sans référence à un cas de charge : la quantité
 
 Chaque charge seule, sans effort normal, répartie sur les parois de contreventement comme dans la vérification. La répartition est linéaire : une paroi de résistance V\_Rd, qui reçoit la force V₁ par charge unitaire, porte V\_Rd/V₁. Est déterminante la paroi qui atteint la première sa résistance.
 
-**Hauteur de la zone comprimée relative pour N\_Ed = 0, traction unten**
+**Hauteur de la zone comprimée relative pour N\_Ed = 0, Traction en bas**
 
 $$
 \left(x/d\right)^{+} = \frac{x^{+}}{d_{2,x}}
 $$
 
-**Zugwiderstand bei M\_Ed = 0**
+**Résistance en traction pour M\_Ed = 0**
 
 $$
 N_{Rd}^{+}(M_{Ed} = 0) = N_1 + \frac{M_{Ed} - M_1}{M_2 - M_1} \cdot \left(N_2 - N_1\right)
 $$
 
-**Druckwiderstand bei M\_Ed = 0**
+**Résistance en compression pour M\_Ed = 0**
 
 $$
 N_{Rd}^{-}(M_{Ed} = 0) = N_{Rd}^{-}
@@ -4307,13 +4307,13 @@ $$
 d_v^{+} = d^{+}
 $$
 
-**Zug unten, M\_Ed = 0: ε\_v = 0, k\_d = 1** *(SIA 262:2025, 4.3.3.2.1, (35), (36))*
+**Traction en bas, M\_Ed = 0 : ε\_v = 0, k\_d = 1** *(SIA 262:2025, 4.3.3.2.1, (35), (36))*
 
 $$
 V_{Rd}^{+}(M_{Ed} = 0) = \tau_{cd} \cdot d_v^{+}
 $$
 
-**Traction unten, M\_Ed = M\_Rd : déformation spécifique au début de l’écoulement** *(SIA 262:2025, 4.3.3.2.2, (38))*
+**Traction en bas, M\_Ed = M\_Rd : déformation spécifique au début de l’écoulement** *(SIA 262:2025, 4.3.3.2.2, (38))*
 
 $$
 \varepsilon_v^{+} = \frac{f_{yd}}{E_s}
@@ -4325,13 +4325,13 @@ $$
 k_d^{+} = \frac{1}{1 + \varepsilon_v^{+} \cdot d^{+} \cdot k_g} \quad \left(d^{+}\ \text{en}\ \mathrm{mm}\right)
 $$
 
-**Zug unten, M\_Ed = M\_Rd** *(SIA 262:2025, 4.3.3.2.1, (35))*
+**Traction en bas, M\_Ed = M\_Rd** *(SIA 262:2025, 4.3.3.2.1, (35))*
 
 $$
 V_{Rd}^{+}(M_{Ed} = M_{Rd}^{+}) = k_d^{+} \cdot \tau_{cd} \cdot d_v^{+}
 $$
 
-**Résistance à l’effort tranchant sans étriers bei M\_Ed = 0, la plus faible des deux côtés** *(SIA 262:2025, 4.3.3.2.1, (35), (36))*
+**Résistance à l’effort tranchant sans étriers pour M\_Ed = 0, la plus faible des deux côtés** *(SIA 262:2025, 4.3.3.2.1, (35), (36))*
 
 $$
 V_{Rd,max} = \min\left[V_{Rd}^{+}(M_{Ed} = 0);\ V_{Rd}^{-}(M_{Ed} = 0)\right]
@@ -5222,14 +5222,14 @@ $$
 | :--- | :--- | ---: |
 | Quantité d’armature | $\mu_s$ | $123\,\mathrm{kg}/\mathrm{m}^{3}$ |
 | Hauteur des distanceurs | $h_{Dist}$ | $176\,\mathrm{mm}$ |
-| Facteur d’amplification, traction unten | $\omega_w$ | $4.18$ |
-| Facteur d’amplification, traction oben | $\omega_w'$ | $7.86$ |
+| Facteur d’amplification, Traction en bas | $\omega_w$ | $4.18$ |
+| Facteur d’amplification, Traction en haut | $\omega_w'$ | $7.86$ |
 | Moment résistant, traction en bas | $M_{Rd}^{+}(N_{Ed} = 0)$ | $230.6\,\mathrm{kNm}$ |
 | Moment résistant, traction en haut | $M_{Rd}^{-}(N_{Ed} = 0)$ | $-78.3\,\mathrm{kNm}$ |
 | Résistance en traction | $N_{Rd}^{+}(M_{Ed} = 0)$ | $748.8\,\mathrm{kN}$ |
 | Résistance en compression | $N_{Rd}^{-}(M_{Ed} = 0)$ | $-6000\,\mathrm{kN}$ |
-| Hauteur de la zone comprimée relative, traction unten | $\left(x/d\right)^{+}$ | $0.258$ |
-| Hauteur de la zone comprimée relative, traction oben | $\left(x/d\right)^{-}$ | $0.078$ |
+| Hauteur de la zone comprimée relative, Traction en bas | $\left(x/d\right)^{+}$ | $0.258$ |
+| Hauteur de la zone comprimée relative, Traction en haut | $\left(x/d\right)^{-}$ | $0.078$ |
 | Résistance à l’effort tranchant sans étriers, maximale | $V_{Rd,max}$ | $266.3\,\mathrm{kN}/\mathrm{m}$ |
 | Résistance à l’effort tranchant sans étriers, minimale avec armature élastique | $V_{Rd,min}$ | $162.9\,\mathrm{kN}/\mathrm{m}$ |
 
@@ -5559,8 +5559,8 @@ Toutes les vérifications effectuées sont satisfaites.
 | Résistance en traction pour M\_Ed = 0 | $N_{Rd}^{+}(M_{Ed} = 0)$ | $748.8$ | kN | calculé |
 | Résistance à l’effort tranchant sans étriers pour M\_Ed = 0 et N\_Ed = 0 | $V_{Rd,max}$ | $266.3$ | kN/m | calculé |
 | Résistance à l’effort tranchant sans étriers pour M\_Ed = M\_Rd et N\_Ed = 0 | $V_{Rd,min}$ | $162.9$ | kN/m | calculé |
-| Hauteur de la zone comprimée relative pour N\_Ed = 0, traction oben | $\left(x/d\right)^{-}$ | $0.078$ |  | calculé |
-| Hauteur de la zone comprimée relative pour N\_Ed = 0, traction unten | $\left(x/d\right)^{+}$ | $0.258$ |  | calculé |
+| Hauteur de la zone comprimée relative pour N\_Ed = 0, Traction en haut | $\left(x/d\right)^{-}$ | $0.078$ |  | calculé |
+| Hauteur de la zone comprimée relative pour N\_Ed = 0, Traction en bas | $\left(x/d\right)^{+}$ | $0.258$ |  | calculé |
 | Section d’armature nappe 1 Armature de base | $A_{s,1,y,g}$ | $754$ | mm² | calculé |
 | Diamètre de barre nappe 1 Armature de base | $\varnothing_{1,y,g}$ | $12$ | mm | Valeur par défaut |
 | Espacement nappe 1 Armature de base | $s_{1,y,g}$ | $150$ | mm | Valeur par défaut |
@@ -5615,8 +5615,8 @@ Toutes les vérifications effectuées sont satisfaites.
 | Degré de conformité, déformation – Feld | $\alpha_{eff,w,\text{Feld}}$ | $1.17$ |  | calculé |
 | Degré de conformité, Déformation imposée en flexion – nappe 2 x | $\alpha_{eff,ZB,2,x}$ | $6.49$ |  | calculé |
 | Degré de conformité, Déformation imposée en flexion – nappe 3 x | $\alpha_{eff,ZB,3,x}$ | $2.12$ |  | calculé |
-| Facteur d’amplification de la flèche, traction oben | $\omega_w'$ | $7.86$ |  | calculé |
-| Facteur d’amplification de la flèche, traction unten | $\omega_w$ | $4.18$ |  | calculé |
+| Facteur d’amplification de la flèche, Traction en haut | $\omega_w'$ | $7.86$ |  | calculé |
+| Facteur d’amplification de la flèche, Traction en bas | $\omega_w$ | $4.18$ |  | calculé |
 | Aire de la section brute | $A$ | $180000$ | mm² | calculé |
 | Aire d’acier de l’armature | $A_{s,tot}$ | $1169$ | mm² | calculé |
 | Moment d’inertie autour de y | $I_y$ | $5400$ | ·10⁶ mm⁴ | calculé |

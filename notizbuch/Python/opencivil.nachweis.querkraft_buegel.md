@@ -1,5 +1,5 @@
 ---
-erzeugt: 52aaee386d6d
+erzeugt: ab5db6fb896d
 art: modul
 tags: [modul]
 ---
@@ -119,7 +119,7 @@ betrachtete Breite `b`. Die Formel kennt nur Teilungen.
 ### protokoll_mit_buegeln
 
 ```python
-def protokoll_mit_buegeln(p: Protokoll, werte: Zwischenwerte, widerstand: Wert, q: Buegelpunkt, *, e: Eingaben, s_y: Wert, d: Wert, alpha_min: int, alpha_max: int, seite: str='', zeichen: str='') -> None
+def protokoll_mit_buegeln(p: Protokoll, werte: Zwischenwerte, widerstand: Wert, q: Buegelpunkt, *, e: Eingaben, s_y: Wert, d: Wert, alpha_min: int, alpha_max: int, seite: Optional[Zugseite]=None, zeichen: str='') -> None
 ```
 
 Der Widerstand mit Buegeln bei der guenstigsten Neigung `q`: welche es

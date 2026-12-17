@@ -5,11 +5,11 @@
    "oberflaeche": 0
   },
   "bericht jeder nachweis": {
-   "herleitung": 510,
+   "herleitung": 30,
    "oberflaeche": 0
   },
   "bericht startbeispiel": {
-   "herleitung": 36,
+   "herleitung": 10,
    "oberflaeche": 0
   },
   "claude arten": {
@@ -513,7 +513,7 @@
    "oberflaeche": 0
   },
   "claude herleitung": {
-   "herleitung": 10,
+   "herleitung": 0,
    "oberflaeche": 0
   },
   "claude projekte": {
@@ -545,11 +545,11 @@
    "oberflaeche": 0
   },
   "rechnen jeder nachweis": {
-   "herleitung": 411,
+   "herleitung": 15,
    "oberflaeche": 0
   },
   "rechnen startbeispiel": {
-   "herleitung": 33,
+   "herleitung": 12,
    "oberflaeche": 0
   }
  },
@@ -564,7 +564,7 @@
   "opencivil/core/formelbaum.py": 13,
   "opencivil/core/klartext.py": 4,
   "opencivil/core/latex.py": 10,
-  "opencivil/core/nachweis.py": 3,
+  "opencivil/core/nachweis.py": 2,
   "opencivil/core/protokoll.py": 2,
   "opencivil/core/rechenobjekt.py": 2,
   "opencivil/core/rechenwerk.py": 8,
@@ -619,8 +619,7 @@
   "opencivil/programm/starter.py": 12,
   "opencivil/programm/system.py": 14,
   "opencivil/projekt/aufbau/__init__.py": 12,
-  "opencivil/projekt/aufbau/aus_system.py": 10,
-  "opencivil/projekt/aufbau/balkensystem.py": 8,
+  "opencivil/projekt/aufbau/balkensystem.py": 6,
   "opencivil/projekt/aufbau/boeschung.py": 2,
   "opencivil/projekt/aufbau/faelle.py": 1,
   "opencivil/projekt/aufbau/kern.py": 6,
