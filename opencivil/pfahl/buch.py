@@ -119,11 +119,17 @@ def ausserhalb(phi_grad: float, h_durch_d: float) -> List[str]:
     """
     saetze = []
     if not X_PHI[0] <= phi_grad <= X_PHI[-1]:
-        saetze.append(f"φ'_k = {phi_grad:.1f}° liegt ausserhalb von Bild 12.4 "
-                      f"({X_PHI[0]:g}° bis {X_PHI[-1]:g}°): X gilt am Rand"
-                      + (", zu gross." if phi_grad < X_PHI[0] else "."))
+        werte = dict(phi=phi_grad, von=X_PHI[0], bis=X_PHI[-1])
+        saetze.append(
+            T("φ'_k = {phi:.1f}° liegt ausserhalb von Bild 12.4 ({von:g}° bis {bis:g}°): X gilt "
+              "am Rand, zu gross.", **werte) if phi_grad < X_PHI[0] else
+            T("φ'_k = {phi:.1f}° liegt ausserhalb von Bild 12.4 ({von:g}° bis {bis:g}°): X gilt "
+              "am Rand.", **werte))
     if not X_H_D[0] <= h_durch_d <= X_H_D[-1]:
-        saetze.append(f"h/D = {h_durch_d:.2f} liegt ausserhalb von Bild 12.4 "
-                      f"({X_H_D[0]:g} bis {X_H_D[-1]:g}): X gilt am Rand"
-                      + (", zu gross." if h_durch_d < X_H_D[0] else "."))
+        werte = dict(h_d=h_durch_d, von=X_H_D[0], bis=X_H_D[-1])
+        saetze.append(
+            T("h/D = {h_d:.2f} liegt ausserhalb von Bild 12.4 ({von:g} bis {bis:g}): X gilt am "
+              "Rand, zu gross.", **werte) if h_durch_d < X_H_D[0] else
+            T("h/D = {h_d:.2f} liegt ausserhalb von Bild 12.4 ({von:g} bis {bis:g}): X gilt am "
+              "Rand.", **werte))
     return saetze

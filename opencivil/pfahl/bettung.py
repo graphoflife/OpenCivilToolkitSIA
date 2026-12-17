@@ -45,6 +45,7 @@ from __future__ import annotations
 from dataclasses import dataclass
 from typing import List, Sequence, Tuple
 
+from opencivil.core.sprache import T
 from opencivil.stabwerk import stab as st
 from opencivil.stabwerk.matrix import Profilmatrix, Zerlegung
 from opencivil.stabwerk.verlauf import EbenesIntervall, ebener_verlauf
@@ -237,5 +238,5 @@ def _verlauf(l: float, k: st.Matrix, d: Sequence[float], **verlauf) -> EbenesInt
 def _loese(K: Profilmatrix, f: Sequence[float]) -> List[float]:
     zerlegt = Zerlegung(K)
     if zerlegt.singulaer:
-        raise ValueError("Der Pfahl ist nicht gehalten: keine Bettung und keine Feder am Fuss.")
+        raise ValueError(T("Der Pfahl ist nicht gehalten: keine Bettung und keine Feder am Fuss."))
     return zerlegt.loese(f)

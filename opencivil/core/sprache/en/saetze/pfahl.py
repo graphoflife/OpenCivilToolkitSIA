@@ -374,7 +374,6 @@ SAETZE: Dict[str, str] = {
     "Zugkraft am Kopf": "[Zugkraft:Sg] at the head",
     "Zuschlag für die Korrosion statt weiteren Schutzes":
         "Allowance for corrosion instead of further protection",
-    "\\text{{Druck}}\\ [\\mathrm{{kN}}]": "\\text{{Compression}}\\ [\\mathrm{{kN}}]",
     (
         "ab Oberkante Terrain bis zum höchsten Grundwasserspiegel; darunter zählt in den Schichten"
         " γ − γ_w"):
@@ -632,4 +631,419 @@ SAETZE: Dict[str, str] = {
     "Gelenk am Kopf, darunter Drehung": "[Gelenk:Sg] at the head, [Verdrehung:sg] below",
     "Verschiebung des ganzen Pfahls": "[Verschiebung:Sg] of the whole [Pfahl:sg]",
     "Pfahl: {name}": "[Pfahl:Sg]: {name}",
+    ", unter Druck": ", in compression",
+    ", unter Zug": ", in tension",
+    "Allgemeines Abscheren: mit φ'_k und c'_k.": "General [Schub:sg]: with φ'_k and c'_k.",
+    "Auf Zug trägt der Beton nichts.": "In tension, the [Beton:sg] carries nothing.",
+    (
+        "Auf Zug trägt nur der Mantel, mit derselben Mantelreibung wie auf Druck – nach Vorgabe, "
+        "nicht nachgeschlagen. Ein Zugpfahl muss die Zugkraft über seine ganze Länge tragen (SIA "
+        "267:2013, 9.5.3.4.2)."):
+        (
+            "In tension, only the shaft carries, with the same [Mantelreibung:sg] as in "
+            "compression – by default, not looked up. A tension [Pfahl:sg] must carry the "
+            "[Zugkraft:sg] over its whole length (SIA 267:2013, 9.5.3.4.2)."),
+    "Bemessungswert auf Druck": "[Bemessungswert:Sg] in compression",
+    "Bemessungswert auf Zug": "[Bemessungswert:Sg] in tension",
+    "Bettung quer nahe dem Terrain abgemindert, z ab Terrain":
+        "Lateral [Bettung:sg] reduced near the soil surface, z from the soil surface",
+    "Bettung quer, je Meter Pfahl": "Lateral [Bettung:sg], per metre of [Pfahl:sg]",
+    "Bettungskraft gegen Erdwiderstand": "Soil reaction against [Erdwiderstand:sg]",
+    "Biegesteifigkeit des Pfahls": "[Biegesteifigkeit:Sg] of the [Pfahl:sg]",
+    (
+        "Biegewiderstand an Stützstellen der Normalkraft, dazwischen linear: er ist in N konkav, "
+        "die Gerade liegt darunter"):
+        (
+            "[Biegewiderstand:Sg] at interpolation points of the [Normalkraft:sg], linear in "
+            "between: it is concave in N, the straight line lies below it"),
+    "Biegewiderstand des Pfahls im Bruch": "[Biegewiderstand:Sg] of the [Pfahl:sg] at [Bruch:sg]",
+    "Biegewiderstand des Pfahls im Bruch, mit f_ck und f_yk":
+        "[Biegewiderstand:Sg] of the [Pfahl:sg] at [Bruch:sg], with f_ck and f_yk",
+    "Biegewiderstand dort, η_i · M_Rd({mit} / η_i), zwischen den Stützstellen gelesen":
+        (
+            "[Biegewiderstand:Sg] there, η_i · M_Rd({mit} / η_i), read between the interpolation "
+            "points"),
+    (
+        "Biegewiderstand im Bruch, der kleinere: dazwischen ist er nicht kleiner, die Fläche der "
+        "Widerstände ist konvex"):
+        (
+            "[Biegewiderstand:Sg] at [Bruch:sg], the smaller one: in between it is not smaller, "
+            "the surface of the [Widerstand:pl] is convex"),
+    "Breite des Stegs": "Width of the [Steg:sg]",
+    (
+        "Breite des Stegs: die Sehne des Kreises auf der Höhe des Druckgurts, die kleinste "
+        "zwischen den Gurten"):
+        (
+            "Width of the [Steg:sg]: the chord of the circle at the level of the compression "
+            "chord, the smallest between the chords"),
+    "Brüche": "[Bruch:Pl]",
+    "Charakteristischer äusserer Widerstand": "Characteristic external [Widerstand:sg]",
+    "Dehnsteifigkeit des Pfahls": "Axial [Steifigkeit:sg] of the [Pfahl:sg]",
+    "Dehnung im Bruchzustand auf {was}": "[Dehnung:Sg] at [Bruch:sg] in {was}",
+    "Dehnung im Bruchzustand auf {was}, über den Querschnitt gleich":
+        "[Dehnung:Sg] at [Bruch:sg] in {was}, uniform over the [Querschnitt:sg]",
+    "Der Fuss drückt nur: auf Zug hat er keine Feder.":
+        "The toe only presses: in tension it has no spring.",
+    (
+        "Der Fuss steht in {tiefe} m unter Terrain in Schicht {nummer}, {schicht.name}; sie reicht"
+        " noch {rest} m tiefer."):
+        (
+            "The toe stands {tiefe} m below the soil surface in layer {nummer}, {schicht.name}; it"
+            " extends a further {rest} m down."),
+    "Der Fuss trägt nicht: er hat keine Feder.": "The toe does not carry: it has no spring.",
+    "Der Fuss trägt nicht: nur der Mantel.": "The toe does not carry: only the shaft.",
+    (
+        "Der Pfahl gibt seine Last über den Mantel und den Fuss an den Boden ab. Am Mantel reibt "
+        "er an jeder Schicht, durch die er geht; am Fuss drückt er auf die Schicht, in der er "
+        "steht. Die Summe ist der charakteristische äussere Widerstand. Auf Zug trägt nur der "
+        "Mantel. Der Bemessungswert folgt mit zwei Faktoren der Norm: der Umrechnungsfaktor η_a "
+        "sagt, wie verlässlich der Widerstand bestimmt ist – aus einer Berechnung am wenigsten, "
+        "aus einem statischen Versuch am meisten –, der Widerstandsbeiwert γ_M,a deckt die "
+        "Streuung des Bodens und der Ausführung."):
+        (
+            "The [Pfahl:sg] transfers its [Last:sg] to the soil through the shaft and the toe. "
+            "Along the shaft it rubs against every layer it passes through; at the toe it presses "
+            "on the layer in which it stands. The sum is the characteristic external "
+            "[Widerstand:sg]. In tension, only the shaft carries. The [Bemessungswert:sg] follows "
+            "with two factors of the [Norm:sg]: the conversion factor η_a states how reliably the "
+            "[Widerstand:sg] is determined – least from [Berechnung:a], most from a static test –,"
+            " the [Widerstandsbeiwert:sg] γ_M,a covers the scatter of the soil and of the "
+            "execution."),
+    "Der Pfahl ist nicht gehalten: keine Bettung und keine Feder am Fuss.":
+        "The [Pfahl:sg] is not restrained: no [Bettung:sg] and no spring at the toe.",
+    (
+        "Der Pfahl steht im Boden wie ein Stab auf Federn. Längs halten ihn die Reibung am Mantel "
+        "und der Druck am Fuss, quer drückt er gegen den Boden neben sich. Wie stark die Federn "
+        "sind, folgt aus dem Verformungsmodul der Schichten: am Mantel und am Fuss nach Cassan, "
+        "quer nach der Norm. Die Federn am Kopf – wie weit er sich unter einer Last setzt, "
+        "verschiebt und dreht – braucht das Modell des Tragwerks darüber; sie gelten mit dem "
+        "charakteristischen Modul. Für die Schnittkräfte rechnet die Norm mit einem kleineren: in "
+        "weicherem Boden weicht der Pfahl weiter aus und biegt sich stärker."):
+        (
+            "The [Pfahl:sg] stands in the soil like [Stab:a] on springs. Axially it is held by the"
+            " friction on the shaft and the pressure at the toe; laterally it presses against the "
+            "soil beside it. How stiff the springs are follows from the [Verformung:sg] modulus of"
+            " the layers: at the shaft and the toe according to Cassan, laterally according to the"
+            " [Norm:sg]. The springs at the head – how far it settles, moves and rotates under "
+            "[Last:a] – are needed by the model of the [Tragwerk:sg] above; they apply with the "
+            "characteristic modulus. For the [Schnittgrösse:pl] the [Norm:sg] uses a smaller one: "
+            "in softer soil the [Pfahl:sg] gives way further and bends more."),
+    (
+        "Der Pfahl trägt die Querkraft wie der Steg eines Balkens: schräge Druckdiagonalen im "
+        "Beton, die Wendel als Zugglied, die Längsstäbe als Gurt."):
+        (
+            "The [Pfahl:sg] carries the [Querkraft:sg] like the [Steg:sg] of [Balken:a]: inclined "
+            "[Druckdiagonale:pl] in the [Beton:sg], the spiral as a tie, the longitudinal bars as "
+            "a chord."),
+    "Der ganze Pfahl verschoben": "The whole [Pfahl:sg] displaced",
+    "Der kleinste Bruch: {bruch.was}": "The smallest [Bruch:sg]: {bruch.was}",
+    "Die Brüche an ihrer ungünstigsten Lage, s ab Kopf":
+        "The [Bruch:pl] at their most unfavourable position, s from the head",
+    (
+        "Die {zahl} Stäbe liegen gleichmässig auf diesem Kreis; sie verdrängen den Beton, in dem "
+        "sie liegen."):
+        (
+            "The {zahl} bars lie evenly spaced on this circle; they displace the [Beton:sg] in "
+            "which they lie."),
+    "Drehfeder, Kopf nicht verschoben: aus k_h = K_HH − K_HM² / K_MM":
+        "Rotational spring, head not displaced: from k_h = K_HH − K_HM² / K_MM",
+    "Druck|richtung": "compression",
+    "Zug|richtung": "tension",
+    "Ein Pfahlnachweis braucht mindestens eine Kombination.":
+        "[Nachweis:A] of a [Pfahl:sg] needs at least one combination.",
+    "Einbindung in die Schicht am Fuss": "Embedment in the layer at the toe",
+    (
+        "Eingespannter Kopf: ein Gelenk am Kopf und darunter der Pfahl um s_r gedreht, oder ein "
+        "zweites Gelenk in s_h; s ab Kopf"):
+        (
+            "Fixed head: [Gelenk:a] at the head and below it the [Pfahl:sg] rotated about s_r, or "
+            "a second [Gelenk:sg] at s_h; s from the head"),
+    "Einwirkung gegen Widerstand auf {was}": "[Einwirkung:Sg] against [Widerstand:sg] in {was}",
+    "Einzugeben ist der kleinste Querschnitt längs des Pfahls (SIA 267:2013, 9.5.2.4.5).":
+        (
+            "The smallest [Querschnitt:sg] along the [Pfahl:sg] is to be entered (SIA 267:2013, "
+            "9.5.2.4.5)."),
+    (
+        "Erddruck drainiert, vorne passiv und hinten aktiv: wirksame Spannungen, ohne Reibung am "
+        "Pfahl"):
+        (
+            "Drained [Erddruck:sg], passive in front and active behind: effective [Spannung:pl], "
+            "without friction on the [Pfahl:sg]"),
+    "Erddruck undrainiert, vorne passiv und hinten aktiv: totale Spannungen":
+        "Undrained [Erddruck:sg], passive in front and active behind: total [Spannung:pl]",
+    (
+        "Erdwiderstand am Pfahl, charakteristisch, z ab Terrain – geteilt an den Schichten, am "
+        "Wasser und wo e_a null wird"):
+        (
+            "[Erdwiderstand:Sg] on the [Pfahl:sg], characteristic, z from the soil surface – "
+            "divided at the layers, at the water and where e_a becomes zero"),
+    "Erdwiderstand dort, charakteristisch": "[Erdwiderstand:Sg] there, characteristic",
+    "Erdwiderstand je Meter Pfahl: vor dem schmalen Pfahl auf der dreifachen Breite":
+        (
+            "[Erdwiderstand:Sg] per metre of [Pfahl:sg]: in front of the narrow [Pfahl:sg], over "
+            "three times its width"),
+    (
+        "Es trägt nur das Tragglied aus Stahl, aussen um die Abrostung Δt verkleinert (SIA "
+        "267:2013, 9.5.2.4.8; 9.6.1.5.2)."):
+        (
+            "Only the steel element carries, reduced on the outside by the [Abrostung:sg] Δt (SIA "
+            "267:2013, 9.5.2.4.8; 9.6.1.5.2)."),
+    "Feder am Fuss": "Spring at the toe",
+    "Feder am Fuss, in Schicht {nummer}: A_b · R / D mit R = {R} · E_s,k":
+        "Spring at the toe, in layer {nummer}: A_b · R / D with R = {R} · E_s,k",
+    "Feder am Mantel je Meter Pfahl, für Bohrpfähle":
+        "Spring on the shaft per metre of [Pfahl:sg], for [Bohrpfahl:pl]",
+    "Federn am Kopf": "Springs at the head",
+    "Federn je Schicht, charakteristisch, ohne Abminderung":
+        "Springs per layer, characteristic, without reduction",
+    "Fläche der Längsbewehrung": "Area of the [Längsbewehrung:sg]",
+    "Fläche des Fusses": "Area of the toe",
+    "Fläche des Pfahlquerschnitts": "Area of the [Pfahl:sg] [Querschnitt:sg]",
+    "Fläche des Tragrohrs": "Area of the [Rohr:sg]",
+    "Fläche des Tragrohrs nach der Abrostung": "Area of the [Rohr:sg] after [Abrostung:sg]",
+    "Fläche des Tragstabs": "Area of the solid bar",
+    "Fläche des Tragstabs nach der Abrostung": "Area of the solid bar after [Abrostung:sg]",
+    "Form- und Tiefenfaktor": "Shape and depth factor",
+    "Form- und Tiefenfaktor, abgelesen nach φ'_k und h/D":
+        "Shape and depth factor, read from φ'_k and h/D",
+    (
+        "Frei drehbarer Kopf: der ganze Pfahl um s_r gedreht, oder ein Gelenk in s_h; s ab Kopf, e"
+        " = M_Ed / H_Ed"):
+        (
+            "Head free to rotate: the whole [Pfahl:sg] rotated about s_r, or [Gelenk:a] at s_h; s "
+            "from the head, e = M_Ed / H_Ed"),
+    "Gebetteter Stab: längs die Setzung w, quer die Verschiebung y":
+        "[Stab:Sg] on [Bettung:a]: axially the [Setzung:sg] w, laterally the [Verschiebung:sg] y",
+    (
+        "Gelöst mit finiten Elementen: Knoten an jeder Grenze einer Schicht und bei t_red, "
+        "dazwischen gleich weit, längs mit linearem, quer mit kubischem Ansatz; die abgeminderte "
+        "Bettung wächst in jedem Element linear. Mit dem charakteristischen Verformungsmodul (SIA "
+        "267:2013, 5.3.2.8), unter einer Probelast von 1 MN am Kopf – das System ist linear, jede "
+        "Last gibt dieselbe Feder."):
+        (
+            "Solved with finite elements: [Knoten:pl] at every layer boundary and at t_red, "
+            "equally spaced in between, with linear shape functions axially and cubic ones "
+            "laterally; the reduced [Bettung:sg] grows linearly in each element. With the "
+            "characteristic [Verformung:sg] modulus (SIA 267:2013, 5.3.2.8), under a test "
+            "[Last:sg] of 1 MN at the head – the system is linear, every [Last:sg] gives the same "
+            "spring."),
+    "H_Ed ist negativ: der Widerstand quer gilt in beide Richtungen, es zählt der Betrag.":
+        (
+            "H_Ed is negative: the lateral [Widerstand:sg] applies in both directions, the "
+            "absolute value counts."),
+    "Innerer Pfahlwiderstand quer": "Lateral internal [Widerstand:sg] of the [Pfahl:sg]",
+    "Innerer Widerstand quer": "Lateral internal [Widerstand:sg]",
+    "Innerer Widerstand quer – {k.name}": "Lateral internal [Widerstand:sg] – {k.name}",
+    "Innerer Widerstand quer – {pfahl.name}": "Lateral internal [Widerstand:sg] – {pfahl.name}",
+    (
+        "Je Mechanismus leistet die Last dieselbe Arbeit, die Boden und Gelenke verzehren. s_r und"
+        " s_h liegen dort, wo H am kleinsten wird, gesucht auf Knoten höchstens 1 cm auseinander; "
+        "unter einem Gelenk steht der Pfahl still. Der kleinste Bruch ist R_tr,k."):
+        (
+            "For each mechanism, the [Last:sg] does the same work that the soil and the "
+            "[Gelenk:pl] dissipate. s_r and s_h lie where H becomes smallest, searched on "
+            "[Knoten:pl] at most 1 cm apart; below [Gelenk:a] the [Pfahl:sg] stands still. The "
+            "smallest [Bruch:sg] is R_tr,k."),
+    (
+        "K_HH, K_HM und K_MM bilden die Steifigkeitsmatrix des Kopfs: H = K_HH · y + K_HM · θ, M ="
+        " K_HM · y + K_MM · θ. Das Moment dreht wie H, wenn es über dem Kopf angreift; K_HM ist "
+        "darum negativ."):
+        (
+            "K_HH, K_HM and K_MM form the [Steifigkeit:sg] matrix of the head: H = K_HH · y + K_HM"
+            " · θ, M = K_HM · y + K_MM · θ. The [Moment:sg] turns in the same sense as H when it "
+            "acts above the head; K_HM is therefore negative."),
+    "Kohäsion am Fuss": "[Kohäsion:Sg] at the toe",
+    "Kohäsion für örtliches Abscheren": "[Kohäsion:Sg] for local [Schub:sg]",
+    "Länge der Elemente, höchstens": "Length of the elements, at most",
+    "Längs: Setzung des Kopfs und Kraft am Fuss":
+        "Axial: [Setzung:sg] of the head and force at the toe",
+    "Längszugkraft aus der Querkraft": "Longitudinal [Zugkraft:sg] from the [Querkraft:sg]",
+    "Längszugkraft aus der Querkraft, je zur Hälfte an beiden Gurten: ein Zug in der Achse":
+        (
+            "Longitudinal [Zugkraft:sg] from the [Querkraft:sg], half at each chord: a tension in "
+            "the [Achse:sg]"),
+    "Mantelreibung drainiert, σ'_v in der Mitte des Stücks":
+        "Drained [Mantelreibung:sg], σ'_v at the middle of the segment",
+    "Mantelreibung je Stück": "[Mantelreibung:Sg] per segment",
+    "Mantelreibung undrainiert": "Undrained [Mantelreibung:sg]",
+    "Mantelreibung über die Länge": "[Mantelreibung:Sg] over the length",
+    "Mantelwiderstand": "Shaft [Widerstand:sg]",
+    "Materialwiderstand auf Druck: Beton ohne die Stäbe, dazu die Stäbe":
+        (
+            "[Material:Sg] [Widerstand:sg] in compression: [Beton:sg] without the bars, plus the "
+            "bars"),
+    "Materialwiderstand auf {was}": "[Material:Sg] [Widerstand:sg] in {was}",
+    "Materialwiderstand auf {was}: nur der Stahl":
+        "[Material:Sg] [Widerstand:sg] in {was}: steel only",
+    "Moment am eingespannten Kopf unter H = 1 MN": "[Moment:Sg] at the fixed head under H = 1 MN",
+    "Moment gegen Biegewiderstand": "[Moment:Sg] against [Biegewiderstand:sg]",
+    "N_Ed ist negativ: der Pfahl wird gezogen, mit Z_Ed = −N_Ed.":
+        "N_Ed is negative: the [Pfahl:sg] is in tension, with Z_Ed = −N_Ed.",
+    "Normalkraft dort, Druck positiv": "[Normalkraft:Sg] there, compression positive",
+    "Normalkraft mit der Längszugkraft": "[Normalkraft:Sg] with the longitudinal [Zugkraft:sg]",
+    "Normalkraft, mit der der Querschnitt biegt":
+        "[Normalkraft:Sg] with which the [Querschnitt:sg] bends",
+    "Oberkante der Schicht {i}": "Top of layer {i}",
+    "Ohne Querkraft am Kopf kein Widerstand quer: das Moment allein prüft nur die Bettungskraft.":
+        (
+            "Without [Querkraft:a] at the head, no lateral [Widerstand:sg]: the [Moment:sg] alone "
+            "checks only the soil reaction."),
+    "Pfahlsteifigkeit": "[Pfahl:Sg] [Steifigkeit:sg]",
+    (
+        "Quer zur Achse hält den Pfahl der Boden neben ihm. Gibt der Boden nach, dreht oder "
+        "verschiebt sich der ganze Pfahl, oder er knickt in einem Gelenk, wo das Moment so gross "
+        "wird, wie er tragen kann. Die Querkraft, bei der das zuerst geschieht, ist der "
+        "charakteristische Widerstand quer; der Bemessungswert folgt wie längs mit η_a und γ_M,a. "
+        "Dazu darf der Pfahl den Boden nirgends stärker drücken, als dieser hält: die "
+        "Bettungskraft aus der Steifigkeit gegen den Erdwiderstand, in jeder Tiefe."):
+        (
+            "Transverse to its [Achse:sg], the [Pfahl:sg] is held by the soil beside it. If the "
+            "soil gives way, the whole [Pfahl:sg] rotates or moves, or it kinks at [Gelenk:a] "
+            "where the [Moment:sg] becomes as large as it can carry. The [Querkraft:sg] at which "
+            "this happens first is the characteristic lateral [Widerstand:sg]; the "
+            "[Bemessungswert:sg] follows as for the axial case with η_a and γ_M,a. In addition, "
+            "the [Pfahl:sg] must nowhere press the soil harder than it can hold: the soil reaction"
+            " from the [Steifigkeit:sg] against the [Erdwiderstand:sg], at every depth."),
+    "Quer: am Kopf und die grössten Werte über die Tiefe, z ab Terrain":
+        "Lateral: at the head and the largest values over the depth, z from the soil surface",
+    "Querkraft am Kopf, als Betrag": "[Querkraft:Sg] at the head, absolute value",
+    "Querkraft gegen Querkraftwiderstand": "[Querkraft:Sg] against [Querkraftwiderstand:sg]",
+    "Querkraft gegen Widerstand quer": "[Querkraft:Sg] against lateral [Widerstand:sg]",
+    "Querkraftwiderstand des Tragglieds: der Stahl fliesst auf Schub bei f_yd / √3":
+        (
+            "[Querkraftwiderstand:Sg] of the steel element: the steel yields in [Schub:sg] at f_yd"
+            " / √3"),
+    "Querschnitt der Wendel": "[Querschnitt:Sg] of the spiral",
+    "Querschnitt der Wendel: sie kreuzt den Schnitt zweimal":
+        "[Querschnitt:Sg] of the spiral: it crosses the [Schnitt:sg] twice",
+    "Querschnitt des Tragglieds": "[Querschnitt:Sg] of the steel element",
+    "Querschnitt des Tragglieds nach der Abrostung – aus dem inneren Widerstand":
+        (
+            "[Querschnitt:Sg] of the steel element after [Abrostung:sg] – from the internal "
+            "[Widerstand:sg]"),
+    (
+        "R_a,k ist eingegeben, Grundlage: {grundlage}. Er ist der kleinste gemessene Wert (SIA "
+        "267:2013, 9.4.4.1.6)."):
+        (
+            "R_a,k is entered, basis: {grundlage}. It is the smallest measured value (SIA "
+            "267:2013, 9.4.4.1.6)."),
+    "Radius des Bewehrungskreises": "Radius of the [Bewehrung:sg] circle",
+    "Radius des Kreises, auf dem die Längsstäbe liegen":
+        "Radius of the circle on which the longitudinal bars lie",
+    "Radius des Kreises, auf dem die Längsstäbe liegen – aus dem inneren Widerstand":
+        (
+            "Radius of the circle on which the longitudinal bars lie – from the internal "
+            "[Widerstand:sg]"),
+    "Reibungswinkel am Fuss": "[Reibungswinkel:Sg] at the toe",
+    "Reibungswinkel für örtliches Abscheren": "[Reibungswinkel:Sg] for local [Schub:sg]",
+    "Spannung im Beton auf Druck, als Betrag":
+        "[Spannung:Sg] in the [Beton:sg] in compression, absolute value",
+    "Spitzendruck, drainiert": "[Spitzendruck:Sg], drained",
+    "Spitzendruck, undrainiert": "[Spitzendruck:Sg], undrained",
+    "Spitzenwiderstand": "Toe [Widerstand:sg]",
+    "Statische Höhe des Pfahls": "[statische Höhe:Sg] of the [Pfahl:sg]",
+    "Statische Höhe: bis zum Schwerpunkt der Stäbe in der gezogenen Hälfte":
+        "[statische Höhe:Sg]: to the [Schwerpunkt:sg] of the bars in the tension half",
+    "Steifigkeit – {pfahl.name}": "[Steifigkeit:Sg] – {pfahl.name}",
+    "Tiefe des Fusses": "Depth of the toe",
+    "Tiefe unter Terrain, wo das Moment dem Biegewiderstand am nächsten kommt":
+        (
+            "Depth below the soil surface where the [Moment:sg] comes closest to the "
+            "[Biegewiderstand:sg]"),
+    "Tiefe unter Terrain, wo die Bettungskraft dem Erdwiderstand am nächsten kommt":
+        (
+            "Depth below the soil surface where the soil reaction comes closest to the "
+            "[Erdwiderstand:sg]"),
+    "Tiefe unter Terrain, wo die Querkraft dem Widerstand am nächsten kommt":
+        (
+            "Depth below the soil surface where the [Querkraft:sg] comes closest to the "
+            "[Widerstand:sg]"),
+    "Tragfähigkeitsfaktor undrainiert, abgelesen nach L/D, höchstens 9":
+        "Undrained [Tragfähigkeitsfaktor:sg], read from L/D, at most 9",
+    "Tragfähigkeitsfaktor, undrainiert": "[Tragfähigkeitsfaktor:Sg], undrained",
+    "Umfang des Pfahls": "Perimeter of the [Pfahl:sg]",
+    "Verformungen und Schnittkräfte je Kombination":
+        "[Verformung:Pl] and [Schnittgrösse:pl] per combination",
+    "Verformungsmodul der Tragsicherheit: hier führt zu wenig Steifigkeit zum Versagen":
+        (
+            "[Verformung:Sg] modulus for [Tragsicherheit:sg]: here too little [Steifigkeit:sg] "
+            "leads to [Bruch:sg]"),
+    "Verschiebung des eingespannten Kopfs unter H = 1 MN":
+        "[Verschiebung:Sg] of the fixed head under H = 1 MN",
+    "Verschiebung des frei drehbaren Kopfs unter H = 1 MN":
+        "[Verschiebung:Sg] of the head free to rotate under H = 1 MN",
+    "Widerstand der Druckdiagonalen": "[Widerstand:Sg] of the [Druckdiagonale:pl]",
+    "Widerstand der Druckdiagonalen{wo}": "[Widerstand:Sg] of the [Druckdiagonale:pl]{wo}",
+    "Widerstand der Wendel": "[Widerstand:Sg] of the spiral",
+    "Widerstand der Wendel{wo}: 70 % senkrechter Bügel":
+        "[Widerstand:Sg] of the spiral{wo}: 70 % of vertical [Bügel:pl]",
+    "Widerstandsbeiwert quer": "Lateral [Widerstandsbeiwert:sg]",
+    "Wirksame Schubfläche": "Effective [Schub:sg] area",
+    "Wirksame Schubfläche des runden Tragglieds":
+        "Effective [Schub:sg] area of the round steel element",
+    "Wirksame Spannung am Fuss": "Effective [Spannung:sg] at the toe",
+    "Wirksame Spannung aus dem Gewicht des Bodens darüber":
+        "Effective [Spannung:sg] from the weight of the soil above",
+    (
+        "h/D = {h_d:.2f} liegt ausserhalb von Bild 12.4 ({von:g} bis {bis:g}): X gilt am Rand, zu "
+        "gross."):
+        (
+            "h/D = {h_d:.2f} lies outside Fig. 12.4 ({von:g} to {bis:g}): X applies at the "
+            "boundary, too large."),
+    "h/D = {h_d:.2f} liegt ausserhalb von Bild 12.4 ({von:g} bis {bis:g}): X gilt am Rand.":
+        "h/D = {h_d:.2f} lies outside Fig. 12.4 ({von:g} to {bis:g}): X applies at the boundary.",
+    (
+        "φ'_k = {phi:.1f}° liegt ausserhalb von Bild 12.4 ({von:g}° bis {bis:g}°): X gilt am Rand,"
+        " zu gross."):
+        (
+            "φ'_k = {phi:.1f}° lies outside Fig. 12.4 ({von:g}° to {bis:g}°): X applies at the "
+            "boundary, too large."),
+    "φ'_k = {phi:.1f}° liegt ausserhalb von Bild 12.4 ({von:g}° bis {bis:g}°): X gilt am Rand.":
+        (
+            "φ'_k = {phi:.1f}° lies outside Fig. 12.4 ({von:g}° to {bis:g}°): X applies at the "
+            "boundary."),
+    "z = {z:g} m liegt unter der untersten Schicht.": "z = {z:g} m lies below the lowest layer.",
+    "Äusserer Widerstand auf Druck, charakteristisch":
+        "External [Widerstand:sg] in compression, characteristic",
+    "Äusserer Widerstand auf Zug, charakteristisch: nur der Mantel":
+        "External [Widerstand:sg] in tension, characteristic: shaft only",
+    "Äusserer Widerstand quer – {k.name}": "Lateral external [Widerstand:sg] – {k.name}",
+    "Äusserer Widerstand quer – {pfahl.name}": "Lateral external [Widerstand:sg] – {pfahl.name}",
+    "Äusserer Widerstand quer, charakteristisch":
+        "Lateral external [Widerstand:sg], characteristic",
+    (
+        "Örtliches Abscheren: bis der Boden am Fuss ganz bricht, müsste sich der Pfahl stark "
+        "setzen. Darum zählen nur 2/3 von φ'_k und c'_k ({kap})."):
+        (
+            "Local [Schub:sg]: before the soil at the toe fails completely, the [Pfahl:sg] would "
+            "have to settle considerably. Therefore only 2/3 of φ'_k and c'_k count ({kap})."),
+    (
+        "Der Pfahl selbst muss die Kraft tragen, die er an den Boden abgibt. Sein Querschnitt "
+        "trägt sie nach SIA 262: ganz gestaucht oder ganz gedehnt, jeder Werkstoff mit seinem "
+        "Gesetz und bis zu seiner Grenze. Ganz gedrückt darf der Beton nur bis −ε_c1d gestaucht "
+        "werden, und der Stahl darin nicht weiter. Der Umrechnungsfaktor η_i deckt, was die "
+        "Herstellung im Boden dem Querschnitt antun kann, ohne dass man es sieht: Fehlstellen im "
+        "Beton, verschobene Bewehrung."):
+        (
+            "The [Pfahl:sg] itself must carry the force it transfers to the soil. Its "
+            "[Querschnitt:sg] carries it according to SIA 262: fully compressed or fully "
+            "elongated, each [Werkstoff:sg] with its law and up to its limit. Under full "
+            "compression, the [Beton:sg] may only be shortened to −ε_c1d, and the steel within it "
+            "no further. The conversion factor η_i covers what the installation in the soil can do"
+            " to the [Querschnitt:sg] without it being visible: defects in the [Beton:sg], "
+            "displaced [Bewehrung:sg]."),
+    "Der innere Widerstand quer braucht eine Kombination, die den Pfahl quer belastet.":
+        (
+            "The lateral internal [Widerstand:sg] needs a combination that acts laterally on the "
+            "[Pfahl:sg]."),
+    "Der äussere Widerstand quer braucht eine Kombination, die den Pfahl quer belastet.":
+        (
+            "The lateral external [Widerstand:sg] needs a combination that acts laterally on the "
+            "[Pfahl:sg]."),
+    "Hebel des Moments über dem Kopf": "[Hebelarm:Sg] of the [Moment:sg] above the head",
+    "Hebelarm der inneren Kräfte": "[Hebelarm:Sg] of the [Schnittgrösse:pl]",
+    "Keine Kombination belastet den Pfahl quer.":
+        "No combination acts laterally on the [Pfahl:sg].",
+    "Kopplung: das Moment am eingespannten Kopf je Verschiebung":
+        "Coupling: the [Moment:sg] at the fixed head per [Verschiebung:sg]",
 }

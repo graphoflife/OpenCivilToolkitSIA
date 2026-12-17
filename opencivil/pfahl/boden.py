@@ -163,7 +163,7 @@ class Profil:
         for i, (_, unten) in enumerate(self.grenzen):
             if z < unten:
                 return i
-        raise ValueError(f"z = {z:g} m liegt unter der untersten Schicht.")
+        raise ValueError(T("z = {z:g} m liegt unter der untersten Schicht.", z=z))
 
     def sigma_v(self, z: float) -> float:
         """Die totale Spannung aus dem Gewicht des Bodens darüber."""

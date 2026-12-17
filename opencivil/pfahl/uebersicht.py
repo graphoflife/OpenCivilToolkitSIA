@@ -58,6 +58,6 @@ def widerstandstabelle(aussen: Optional[Aussenbefund],
         zeilen += [[T("Querschnitt"), Mathe("R_{mat,d}"), kn(innen.R_mat), kn(innen.R_mat_zug)],
                    [T("Innerer, Bemessungswert"), Mathe("R_{i,d}"), kn(innen.R_id),
                     kn(innen.R_id_zug)]]
-    return TabellenBlock(kopf=[T("Widerstand"), "", Mathe(T(r"\text{{Druck}}\ [\mathrm{{kN}}]")),
+    return TabellenBlock(kopf=[T("Widerstand"), "", Mathe(formeltext((als_text(T("Druck")), r"\ [\mathrm{kN}]"))),
                                Mathe(formeltext((als_text(T("Zug")), r"\ [\mathrm{kN}]")))],
                          zeilen=zeilen, titel=T("Widerstände"), ausrichtung="llrr")
