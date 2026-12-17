@@ -5,6 +5,42 @@ gelernt wurde, steht in [[Entwicklung]].
 
 ---
 
+## Schritt 8 – Herleitung und Bericht in vier Sprachen (Plan vom 2026-12-17)
+
+Vom Benutzer am 2026-12-17 freigegeben, mit den Empfehlungen. Übersetzt
+wird, was jede Rechnung über sich schreibt, und der Bericht (Markdown,
+LaTeX, PDF). Rund 2 300 verschiedene Texte, etwa 2 000 Vorlagen, drei
+Sitzungen. Deutsch bleibt Zeichen für Zeichen, die Datenfassung bleibt 1.
+
+Entschieden (Benutzer, 2026-12-17):
+
+- Ein Wort im Index eines Formelzeichens (`M_{Riss}`, `N_{Ed,häufig}`,
+  `\mathrm{Litze}`) bleibt in jeder Sprache; die Sprachprobe zählt es
+  nicht. Fürs Gegenlesen kommt eine Liste der Indizes hierher; stört eines,
+  wird es in allen Sprachen umbenannt, auch im Deutschen.
+- Normstellen: nur die Wörter werden übersetzt (Tabelle, Figur, Gl., Kap.,
+  Anhang, «nach Vorgabe, nicht nachgeschlagen»), aus einem festen
+  Wortschatz; Nummern, Titel und Namen bleiben.
+- Der Bericht des Startbeispiels kommt in jeder Sprache in den
+  Schnappschuss – auch als Vorlage fürs Gegenlesen.
+- `FERTIG` wird erst nach dem Gegenlesen umgestellt, mit Fassung 1.2.
+- Aufräumen: die Normstellen nur angleichen, wo der Wortschatz ein Wort
+  nicht kennt; die sechs Meldungen der Bauweise des PDF mit 8.6 übersetzen.
+
+- [ ] 8.1 Messen: die Probe zeigt die Herleitung ohne Wiederholungen, die
+      Sperrklinke zählt `titel=` in f-Strings
+- [ ] 8.2 Wörter in Formeln: `als_text` gibt einen Satz, `formeltext`,
+      `urteil`, `Mathe` mit Satz, die von Hand gesetzten `\text{…}`
+- [ ] 8.3 Normstellen: `normstelle(text, sprache)` mit Wortschatz, ein Test
+- [ ] 8.4 Das Gemeinsame: Gliederung, Herkunft, «Verwendete Formeln»,
+      Abschnittstitel, Angaben der Karten
+- [ ] 8.5 Titel und Texte der Herleitung, je App
+- [ ] 8.6 Bericht als PDF in jeder Sprache
+- [ ] 8.7 Schnappschüsse je Sprache
+- [ ] 8.8 Durchsicht und Notizen
+
+---
+
 ## Schritt 7 – Oberfläche und Meldungen in vier Sprachen (Plan vom 2026-12-12)
 
 Vom Benutzer am 2026-12-12 freigegeben, mit den Empfehlungen. Übersetzt
