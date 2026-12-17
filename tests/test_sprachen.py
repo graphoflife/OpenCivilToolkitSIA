@@ -560,7 +560,7 @@ class TestKeinSatzImFString(unittest.TestCase):
     def test_kein_satz_im_f_string(self) -> None:
         gefunden: dict = {}
         for pfad in sorted((WURZEL / "opencivil").rglob("*.py")):
-            datei = str(pfad.relative_to(WURZEL))
+            datei = pfad.relative_to(WURZEL).as_posix()
             if datei.startswith("opencivil/core/sprache/"):
                 continue
             for knoten in ast.walk(ast.parse(pfad.read_text(encoding="utf-8"))):
