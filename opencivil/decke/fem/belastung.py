@@ -122,7 +122,7 @@ def belasten(decke: Decke, netz: Netz, raster: Raster, lastfall: Lastfall) -> Kn
             stuecke = geo.dreiecke(f.ecken)
             gesamt = f.q * sum(abs(geo.flaeche(s)) for s in stuecke)
             getragen = sum(_flaeche_verteilen(heraus.kraefte, netz, raster, s, f.q) for s in stuecke)
-        _summe(heraus, f.name, "Die Last", gesamt, getragen)
+        _summe(heraus, f.name, T("Die Last"), gesamt, getragen)
     kanten = netz.kanten()
     for last in [*lastfall.lasten, *(stege(decke) if lastfall.eigengewicht else ())]:
         if isinstance(last, Linienlast) and last.wert and math.dist(last.a, last.b) > geo.TOLERANZ:
@@ -133,7 +133,7 @@ def belasten(decke: Decke, netz: Netz, raster: Raster, lastfall: Lastfall) -> Kn
                 getragen += F
                 heraus.kraefte[p] += F / 2.0
                 heraus.kraefte[q] += F / 2.0
-            _summe(heraus, last.name, "Die Linienlast", last.wert * linie.laenge, getragen)
+            _summe(heraus, last.name, T("Die Linienlast"), last.wert * linie.laenge, getragen)
     return heraus
 
 

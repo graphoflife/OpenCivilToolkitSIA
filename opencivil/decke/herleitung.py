@@ -37,6 +37,7 @@ from typing import TYPE_CHECKING, List, Optional, Sequence, Tuple
 from opencivil.core.einheiten import fest
 from opencivil.core.latex import Mathe
 from opencivil.core.protokoll import Protokoll
+from opencivil.core.sprache import T, verbunden
 from opencivil.decke import feld
 from opencivil.decke import geometrie as geo
 from opencivil.decke.aufteilung import GANZ_AB
@@ -51,7 +52,7 @@ if TYPE_CHECKING:
     from opencivil.decke.werk import Deckenbefund, Deckensystem
 
 #: Was die Streifenmethode annimmt.
-ANNAHME = (
+ANNAHME = T(
     "Streifenmethode (Stahlbeton II, 7.2 Platten, Folien 27 bis 39): jede Last geht in Streifen "
     "zweier Richtungen zu den Lagern; die Streifen selbst tragen ohne Drillmoment. Das ist eine "
     "Gleichgewichtslösung nach der statischen Methode und damit ein unterer Grenzwert der "
@@ -61,25 +62,37 @@ ANNAHME = (
     "als Flächenlager mit gleichmässiger Pressung über seine Breite (Folie 33).")
 
 #: Die automatische Aufteilung in Worten -- die Regel steht in :mod:`~opencivil.decke.aufteilung`.
-AUTOMATISCH = (
+AUTOMATISCH = T(
     "Automatisch, nach Folie 31 verallgemeinert: je Zelle zweier Feldstreifen trägt die Richtung, "
     "die Lager hat; trägt keine, fällt die Last dort aus. Tragen beide, geht die Last zum nahen "
     "Rand, wenn sie näher als ein Viertel der kürzeren Spannweite an einem Lager liegt, nahe zweier "
     "Ränder je zur Hälfte. Sonst geht sie mehr in die kürzere Spannweite: bei gleichen je zur "
-    f"Hälfte, ab dem Verhältnis {fest(GANZ_AB, 1)} ganz, dazwischen geradlinig. Ein Kragarm zählt "
+    "Hälfte, ab dem Verhältnis {ganz_ab} ganz, dazwischen geradlinig. Ein Kragarm zählt "
     "doppelt (nach Vorgabe; die Norm lässt jede Aufteilung zu, die im Gleichgewicht ist, "
-    "SIA 262:2025, 4.1.4.2.2).")
+    "SIA 262:2025, 4.1.4.2.2).", ganz_ab=fest(GANZ_AB, 1))
 
-#: Wie eine Platte ihre Richtungen selbst wählt -- die Regel steht in :mod:`~opencivil.decke.richtungen`.
-VON_SELBST = (
-    "Die Richtungen {platten} wählt die Rechnung selbst, entlang der Ränder: Richtung 1 läuft "
-    "parallel zu den meisten Metern Rand – ein Rand quer dazu zählt mit, denn Richtung 2 steht "
-    "rechtwinklig darauf. Platten, die aneinanderstossen, bekommen dieselben Richtungen, damit "
-    "die Streifen über die Fuge laufen (nach Vorgabe; die Norm lässt jede Aufteilung zu, die im "
-    "Gleichgewicht ist, SIA 262:2025, 4.1.4.2.2).")
+#: Wie eine Platte ihre Richtungen selbst wählt -- die Regel steht in :mod:`~opencivil.decke.richtungen`;
+#: ein ganzer Satz je Zahl der Platten, die es tun.
+def von_selbst(platten: Sequence[str]) -> str:
+    namen = verbunden([T("«{name}»", name=name) for name in platten], ", ")
+    if len(platten) == 1:
+        return T(
+            "Die Richtungen der Platte {platten} wählt die Rechnung selbst, entlang der Ränder: "
+            "Richtung 1 läuft parallel zu den meisten Metern Rand – ein Rand quer dazu zählt mit, "
+            "denn Richtung 2 steht rechtwinklig darauf. Platten, die aneinanderstossen, bekommen "
+            "dieselben Richtungen, damit die Streifen über die Fuge laufen (nach Vorgabe; die Norm "
+            "lässt jede Aufteilung zu, die im Gleichgewicht ist, SIA 262:2025, 4.1.4.2.2).",
+            platten=namen)
+    return T(
+        "Die Richtungen der Platten {platten} wählt die Rechnung selbst, entlang der Ränder: "
+        "Richtung 1 läuft parallel zu den meisten Metern Rand – ein Rand quer dazu zählt mit, "
+        "denn Richtung 2 steht rechtwinklig darauf. Platten, die aneinanderstossen, bekommen "
+        "dieselben Richtungen, damit die Streifen über die Fuge laufen (nach Vorgabe; die Norm "
+        "lässt jede Aufteilung zu, die im Gleichgewicht ist, SIA 262:2025, 4.1.4.2.2).",
+        platten=namen)
 
 #: Wo die Rechnung Bänder legt -- die Regel steht in :mod:`~opencivil.decke.baender`.
-BAENDER = (
+BAENDER = T(
     "Die Bänder legt die Rechnung selbst, weil sie automatisch aufteilt: durch jede Stütze in den "
     "Richtungen der Platte, von Lager zu Lager, und innen an jedem offenen Rand – einem freien "
     "Rand, einem Lochrand, einer Fuge zu einer Platte mit anderen Richtungen –, wo die Streifen "
@@ -108,12 +121,22 @@ FLIESSBEDINGUNG = (
     r"\begin{aligned} & m_{xu} \ge m_x + |m_{xy}| \qquad m_{yu} \ge m_y + |m_{xy}| \\ "
     r"& m'_{xu} \ge -m_x + |m_{xy}| \qquad m'_{yu} \ge -m_y + |m_{xy}| \end{aligned}")
 
-#: Trägt eine Platte schief zu x und y -- nach den Platten, die es tun.
-SCHIEF = (
-    "{platten} schief zu x und y: ihre Streifen geben Drillmomente m_xy, bei 45° halb so gross wie "
-    "das Moment des Streifens. Die linearisierte Fliessbedingung gilt nur näherungsweise und nur, "
-    "solange die Drillmomente mässig bleiben (SIA 262:2025, 4.3.2.6); wo die Hauptmomente deutlich "
-    "schräg zur Bewehrung in x und y stehen, gehört das eigens in die Bemessung (4.3.2.5).")
+#: Trägt eine Platte schief zu x und y -- nach den Platten, die es tun, je Zahl ein ganzer Satz.
+def schief(platten: Sequence[str]) -> str:
+    namen = verbunden([T("«{name}»", name=name) for name in platten], ", ")
+    if len(platten) == 1:
+        return T(
+            "Die Platte {platten} trägt schief zu x und y: ihre Streifen geben Drillmomente m_xy, bei "
+            "45° halb so gross wie das Moment des Streifens. Die linearisierte Fliessbedingung gilt "
+            "nur näherungsweise und nur, solange die Drillmomente mässig bleiben (SIA 262:2025, "
+            "4.3.2.6); wo die Hauptmomente deutlich schräg zur Bewehrung in x und y stehen, gehört das "
+            "eigens in die Bemessung (4.3.2.5).", platten=namen)
+    return T(
+        "Die Platten {platten} tragen schief zu x und y: ihre Streifen geben Drillmomente m_xy, bei "
+        "45° halb so gross wie das Moment des Streifens. Die linearisierte Fliessbedingung gilt nur "
+        "näherungsweise und nur, solange die Drillmomente mässig bleiben (SIA 262:2025, 4.3.2.6); wo "
+        "die Hauptmomente deutlich schräg zur Bewehrung in x und y stehen, gehört das eigens in die "
+        "Bemessung (4.3.2.5).", platten=namen)
 
 #: Was ein Lastverteilelement zusätzlich braucht (:class:`~opencivil.decke.feld.Lastverteilelement`).
 LASTVERTEILELEMENT = (
@@ -128,18 +151,21 @@ SCHNITTKRAEFTE = (("m_x", "m_x", "kNm/m", 1e-3), ("m_y", "m_y", "kNm/m", 1e-3),
                   ("v_y", "v_y", "kN/m", 1e-3), ("v_0", "v_0", "kN/m", 1e-3))
 
 #: Wie die Kraft längs eines Linienlagers verteilt ist, in der Streifenmethode.
-LAENGS = ("Längs eines Linienlagers gibt jeder Durchlaufträger seine Kraft gleichmässig über das "
-          "Stück ab, über das er geht; wo zwei dasselbe Stück tragen, zählen beide.")
+LAENGS = T("Längs eines Linienlagers gibt jeder Durchlaufträger seine Kraft gleichmässig über das "
+           "Stück ab, über das er geht; wo zwei dasselbe Stück tragen, zählen beide.")
 
 #: Was ein eingespanntes Linienlager im Bericht über sein Moment sagt -- in beiden Verfahren.
-EINGESPANNT = (
-    " Ebenso m_max, das Moment, das ein eingespanntes Lager hält, mit dem Vorzeichen der Platte: "
+EINGESPANNT = T(
+    "Ebenso m_max, das Moment, das ein eingespanntes Lager hält, mit dem Vorzeichen der Platte: "
     "negativ, wo es oben zieht. Liegt Platte zu beiden Seiten, hält es nur den Unterschied "
     "ihrer Momente; dann gilt das Vorzeichen der Seite, die stärker zieht.")
 
 #: Die Biegewiderstände: Grösse aus :data:`~opencivil.decke.feld.WIDERSTANDSGROESSEN`, Zeichen, Bedeutung.
-WIDERSTAENDE = (("m_xu", "m_{xu}", "unten, in x"), ("m_yu", "m_{yu}", "unten, in y"),
-                ("m_xu_oben", "m'_{xu}", "oben, in x"), ("m_yu_oben", "m'_{yu}", "oben, in y"))
+WIDERSTAENDE = (("m_xu", "m_{xu}", T("unten, in x")), ("m_yu", "m_{yu}", T("unten, in y")),
+                ("m_xu_oben", "m'_{xu}", T("oben, in x")), ("m_yu_oben", "m'_{yu}", T("oben, in y")))
+
+#: Ja und nein in den Tabellen.
+JA = {True: T("ja"), False: T("nein")}
 
 
 def schreiben(p: Protokoll, system: "Deckensystem", befund: "Deckenbefund") -> None:
@@ -184,25 +210,24 @@ def _platten(p: Protokoll, system: "Deckensystem", decke: Decke) -> None:
             Mathe(f"{fest(r1, 1)},\\ {fest(r2, 1)}"),
         ])
     if zeilen:
-        p.tabelle(["Platte", Mathe(r"A\ [\mathrm{m}^{2}]"), Mathe(r"h\ [\mathrm{mm}]"), "Beton",
+        p.tabelle([T("Platte"), Mathe(r"A\ [\mathrm{m}^{2}]"), Mathe(r"h\ [\mathrm{mm}]"), T("Beton"),
                    Mathe(r"E_{cm}\ [\mathrm{N/mm}^{2}]"), Mathe(r"g_k\ [\mathrm{kN/m}^{2}]"),
-                   Mathe(r"\varphi_1,\ \varphi_2\ [°]")], zeilen, titel="Platten")
-        p.text("Das Eigengewicht je m² ist ρ · g · h, mit der Dichte des Stahlbetons und "
-               "g = 10 m/s².")
-    selbst = [f"«{platte.name}»" for platte in decke.platten if platte.von_selbst]
+                   Mathe(r"\varphi_1,\ \varphi_2\ [°]")], zeilen, titel=T("Platten"))
+        p.text(T("Das Eigengewicht je m² ist ρ · g · h, mit der Dichte des Stahlbetons und "
+                 "g = 10 m/s²."))
+    selbst = [platte.name for platte in decke.platten if platte.von_selbst]
     if selbst:
-        p.text(VON_SELBST.format(platten=(f"der Platte {selbst[0]}" if len(selbst) == 1
-                                          else f"der Platten {', '.join(selbst)}")))
+        p.text(von_selbst(selbst))
 
 
 def linienlager(p: Protokoll, decke: Decke) -> None:
     """Die Linienlager, wie sie gezeichnet sind -- in beiden Verfahren gleich."""
-    ja = {True: "ja", False: "nein"}
     if decke.linienlager:
-        p.tabelle(["Linienlager", "von", "bis", Mathe(r"L\ [\mathrm{m}]"), "vertikal", "eingespannt"],
+        p.tabelle([T("Linienlager"), T("von"), T("bis"), Mathe(r"L\ [\mathrm{m}]"), T("vertikal"),
+                   T("eingespannt")],
                   [[l.name, als_ort(l.a), als_ort(l.b), Mathe(fest(math.dist(l.a, l.b), 2)),
-                    ja[l.vertikal], ja[l.eingespannt]] for l in decke.linienlager],
-                  titel="Linienlager")
+                    JA[l.vertikal], JA[l.eingespannt]] for l in decke.linienlager],
+                  titel=T("Linienlager"))
 
 
 def _lager(p: Protokoll, decke: Decke, e: Optional[Ergebnis]) -> None:
@@ -219,19 +244,20 @@ def _lager(p: Protokoll, decke: Decke, e: Optional[Ergebnis]) -> None:
             else:
                 masse = "–"
             zeilen.append([s.name, als_ort(s.ort), f"{fest(s.bx * 1e3, 0)} × {fest(s.by * 1e3, 0)}",
-                           masse, "von Hand" if s.lx is not None else "von selbst"])
-        p.tabelle(["Stütze", "Ort", Mathe(r"b_x \times b_y\ [\mathrm{mm}]"),
-                   Mathe(r"l_x \times l_y\ [\mathrm{m}]"), "Stützenbereich"], zeilen, titel="Stützen")
+                           masse, T("von Hand") if s.lx is not None else T("von selbst")])
+        p.tabelle([T("Stütze"), T("Ort"), Mathe(r"b_x \times b_y\ [\mathrm{mm}]"),
+                   Mathe(r"l_x \times l_y\ [\mathrm{m}]"), T("Stützenbereich")], zeilen,
+                  titel=T("Stützen"))
     eigene = [u for u in decke.traeger if not u.von_selbst]
     if eigene:
-        p.tabelle(["Träger", "von", "bis", Mathe(r"b\ [\mathrm{m}]"), "Stufe"],
+        p.tabelle([T("Träger"), T("von"), T("bis"), Mathe(r"b\ [\mathrm{m}]"), T("Stufe")],
                   [[u.name, als_ort(u.a), als_ort(u.b), Mathe(fest(u.breite, 2)), f"{u.stufe:g}"]
-                   for u in eigene], titel="Träger")
+                   for u in eigene], titel=T("Träger"))
     baender = [u for u in decke.traeger if u.von_selbst]
     if baender:
-        p.tabelle(["Band", "von", "bis", Mathe(r"b\ [\mathrm{m}]"), "wo"],
+        p.tabelle([T("Band"), T("von"), T("bis"), Mathe(r"b\ [\mathrm{m}]"), T("wo")],
                   [[u.name, als_ort(u.a), als_ort(u.b), Mathe(fest(u.breite, 2)), art(u)] for u in baender],
-                  titel="Bänder, von der Rechnung gelegt")
+                  titel=T("Bänder, von der Rechnung gelegt"))
         p.text(BAENDER)
 
 
@@ -243,30 +269,33 @@ def lasten(p: Protokoll, decke: Decke) -> None:
     zeilen = []
     for lf in decke.lastfaelle:
         if lf.eigengewicht:
-            zeilen.append([lf.name, "Eigengewicht", "jede Platte", Mathe(r"\rho \cdot g \cdot h")])
+            zeilen.append([lf.name, T("Eigengewicht"), T("jede Platte"), Mathe(r"\rho \cdot g \cdot h")])
             zeilen.extend([lf.name, *_last(steg)] for steg in stege(decke))
         zeilen.extend([lf.name, *_last(last)] for last in lf.lasten)
     if zeilen:
-        p.tabelle(["Lastfall", "Last", "wo", "Wert"], zeilen, titel="Lasten, nach unten positiv")
-    leer = [f"«{lf.name}»" for lf in decke.lastfaelle if not (lf.lasten or lf.eigengewicht)]
+        p.tabelle([T("Lastfall"), T("Last"), T("wo"), T("Wert")], zeilen,
+                  titel=T("Lasten, nach unten positiv"))
+    leer = [T("«{name}»", name=lf.name) for lf in decke.lastfaelle if not (lf.lasten or lf.eigengewicht)]
     if leer:
-        p.text(f"Ohne Last: {', '.join(leer)}.")
+        p.text(T("Ohne Last: {namen}.", namen=verbunden(leer, ", ")))
     for k in decke.kombinationen:
-        p.text(f"Kombination «{k.name}»: "
-               + (" + ".join(f"{beiwert:g} · «{lf}»" for lf, beiwert in k.faktoren.items())
-                  or "keine Beiwerte – sie ist leer."))
+        summe = verbunden([T("{beiwert:g} · «{name}»", beiwert=beiwert, name=lf)
+                           for lf, beiwert in k.faktoren.items()], " + ")
+        p.text(T("Kombination «{name}»: {summe}", name=k.name, summe=summe) if k.faktoren
+               else T("Kombination «{name}»: keine Beiwerte – sie ist leer.", name=k.name))
 
 
 def _last(last: Last) -> list:
     """Name, Ort und Wert einer Last für die Tabelle."""
     if isinstance(last, Flaechenlast):
-        wo = ("die ganze Platte" if last.platte
+        wo = (T("die ganze Platte") if last.platte
               else f"A = {fest(abs(geo.flaeche(list(last.ecken))), 2)} m²")
         return [last.name, wo, Mathe(f"{fest(last.wert / 1e3, 2)}" + r"\ \mathrm{kN/m^{2}}")]
     if isinstance(last, Linienlast):
         return [last.name, f"{als_ort(last.a)} – {als_ort(last.b)}",
                 Mathe(f"{fest(last.wert / 1e3, 2)}" + r"\ \mathrm{kN/m}")]
-    return [last.name, f"{als_ort(last.ort)}, verteilt über {fest(last.lx, 2)} × {fest(last.ly, 2)} m",
+    return [last.name, T("{ort}, verteilt über {lx} × {ly} m", ort=als_ort(last.ort), lx=fest(last.lx, 2),
+                         ly=fest(last.ly, 2)),
             Mathe(f"{fest(last.wert / 1e3, 1)}" + r"\ \mathrm{kN}")]
 
 
@@ -281,57 +310,73 @@ def _streifen(p: Protokoll, e: Ergebnis) -> None:
         zeilen.append([r.name, Mathe(fest(math.degrees(r.winkel), 1)), str(len(feld)),
                        Mathe(f"{fest(min(breiten), 3)} \\ldots {fest(max(breiten), 3)}"),
                        f"{feld[0].name} … {feld[-1].name}"])
-    p.tabelle(["Richtung", Mathe(r"\varphi\ [°]"), "Feldstreifen", Mathe(r"b\ [\mathrm{m}]"), "Namen"],
-              zeilen, titel="Streifen")
-    p.text(f"Je Richtung sind die Streifen höchstens {fest(e.decke.streifenbreite, 2)} m breit; "
-           "geteilt wird an jeder Ecke einer Platte, jedem Rand eines Trägers und Stützenbereichs "
-           "und jedem Ende eines Linienlagers.")
+    p.tabelle([T("Richtung"), Mathe(r"\varphi\ [°]"), T("Feldstreifen"), Mathe(r"b\ [\mathrm{m}]"),
+               T("Namen")], zeilen, titel=T("Streifen"))
+    p.text(T("Je Richtung sind die Streifen höchstens {breite} m breit; geteilt wird an jeder Ecke "
+             "einer Platte, jedem Rand eines Trägers und Stützenbereichs und jedem Ende eines "
+             "Linienlagers.", breite=fest(e.decke.streifenbreite, 2)))
     if z.traeger:
-        reihe = [f"{u.name} ({_stufe(u.traeger)})" for u in sorted(z.traeger, key=lambda s: s.stufe)]
-        was = " und ".join(x for x, da in (("die Bänder", True), ("die Träger", False))
-                           if any(u.traeger.von_selbst is da for u in z.traeger))
-        p.text(f"Gerechnet wird von unten nach oben: zuerst die Feldstreifen, dann {was}, die "
-               "tiefere Stufe zuerst: " + ", ".join(reihe) + ". Was ein Durchlaufträger an "
-               "Lagerkraft abgibt, ist die Last dessen, auf dem er liegt.")
+        reihe = verbunden([T("{name} ({stufe})", name=u.name, stufe=_stufe(u.traeger))
+                           for u in sorted(z.traeger, key=lambda s: s.stufe)], ", ")
+        baender = any(u.traeger.von_selbst for u in z.traeger)
+        traeger = any(not u.traeger.von_selbst for u in z.traeger)
+        if baender and traeger:
+            p.text(T("Gerechnet wird von unten nach oben: zuerst die Feldstreifen, dann die Bänder "
+                     "und die Träger, die tiefere Stufe zuerst: {reihe}. Was ein Durchlaufträger an "
+                     "Lagerkraft abgibt, ist die Last dessen, auf dem er liegt.", reihe=reihe))
+        elif baender:
+            p.text(T("Gerechnet wird von unten nach oben: zuerst die Feldstreifen, dann die Bänder, "
+                     "die tiefere Stufe zuerst: {reihe}. Was ein Durchlaufträger an Lagerkraft "
+                     "abgibt, ist die Last dessen, auf dem er liegt.", reihe=reihe))
+        else:
+            p.text(T("Gerechnet wird von unten nach oben: zuerst die Feldstreifen, dann die Träger, "
+                     "die tiefere Stufe zuerst: {reihe}. Was ein Durchlaufträger an Lagerkraft "
+                     "abgibt, ist die Last dessen, auf dem er liegt.", reihe=reihe))
 
 
 def _stufe(u: Traeger) -> str:
     """Die Stufe eines Trägers -- ein Band sagt stattdessen, wo es liegt."""
-    return f"Band {art(u)}" if u.von_selbst else f"Stufe {u.stufe:g}"
+    return T("Band {art}", art=art(u)) if u.von_selbst else T("Stufe {stufe:g}", stufe=u.stufe)
 
 
 def _aufteilung(p: Protokoll, decke: Decke) -> None:
     if decke.aufteilung is Aufteilung.FEST:
-        p.text(f"Aufteilung fest: {fest(decke.anteil * 100.0, 0)} % der Last in Richtung 1, "
-               f"{fest((1.0 - decke.anteil) * 100.0, 0)} % in Richtung 2.")
+        p.text(T("Aufteilung fest: {eins} % der Last in Richtung 1, {zwei} % in Richtung 2.",
+                 eins=fest(decke.anteil * 100.0, 0), zwei=fest((1.0 - decke.anteil) * 100.0, 0)))
     else:
         p.text(AUTOMATISCH)
-        p.gleichung(MITTE, titel="Fern der Lager, in die kürzere Spannweite")
+        p.gleichung(MITTE, titel=T("Fern der Lager, in die kürzere Spannweite"))
     if decke.zonen:
-        p.tabelle(["Zone", Mathe(r"A\ [\mathrm{m}^{2}]"), "in Richtung 1", "in Richtung 2"],
+        p.tabelle([T("Zone"), Mathe(r"A\ [\mathrm{m}^{2}]"), T("in Richtung 1"), T("in Richtung 2")],
                   [[zone.name, Mathe(fest(abs(geo.flaeche(list(zone.ecken))), 2)),
                     f"{fest(zone.anteil * 100.0, 0)} %", f"{fest((1.0 - zone.anteil) * 100.0, 0)} %"]
-                   for zone in decke.zonen], titel="Zonen – sie gehen der Aufteilung vor")
+                   for zone in decke.zonen], titel=T("Zonen – sie gehen der Aufteilung vor"))
     richtungen = {richtungen_der_platte(pl)[0].name + " / " + richtungen_der_platte(pl)[1].name
                   for pl in decke.platten}
     if len(richtungen) > 1:
-        p.text("Die Platten tragen in verschiedenen Richtungen: "
-               + "; ".join(sorted(richtungen)) + ". Die Aufteilung gilt je Platte in ihren zwei Richtungen.")
+        p.text(T("Die Platten tragen in verschiedenen Richtungen: {richtungen}. Die Aufteilung gilt "
+                 "je Platte in ihren zwei Richtungen.", richtungen="; ".join(sorted(richtungen))))
 
 
-def faelle(p: Protokoll, e, ausser: str = "auf einem Streifen, der nicht trägt") -> None:
+#: Was die Lager tragen, in der Streifenmethode.
+GETRAGEN = T("Die Lager tragen die ganze Last ausser dem, was neben den Platten liegt oder auf "
+             "einem Streifen, der nicht trägt.")
+
+
+def faelle(p: Protokoll, e, getragen: str = GETRAGEN) -> None:
     """
     Je Lastfall und Kombination die Last und was die Lager tragen -- die
-    Probe --, und die Meldungen der Fälle. ``ausser``: wo, ausser neben den
-    Platten, Last liegt, die nicht getragen wird.
+    Probe --, und die Meldungen der Fälle. ``getragen`` sagt, was die Lager
+    tragen: alles ausser dem, was neben den Platten liegt, und dem, was das
+    Verfahren nicht trägt.
     """
     if not e.faelle:
         return
-    p.tabelle(["Fall", Mathe(r"Q\ [\mathrm{kN}]"), Mathe(r"Q_{\mathrm{daneben}}\ [\mathrm{kN}]"),
+    p.tabelle([T("Fall"), Mathe(r"Q\ [\mathrm{kN}]"), Mathe(r"Q_{\mathrm{daneben}}\ [\mathrm{kN}]"),
                Mathe(r"Q_{\mathrm{nicht\ getragen}}\ [\mathrm{kN}]"), Mathe(r"\sum R\ [\mathrm{kN}]")],
               [[f.name, *(Mathe(fest(w / 1e3, 1)) for w in (f.summe, f.daneben, f.nicht_getragen, f.lagerkraft))]
-               for f in e.faelle], titel="Last und Lagerkräfte je Fall")
-    p.text(f"Die Lager tragen die ganze Last ausser dem, was neben den Platten liegt oder {ausser}.")
+               for f in e.faelle], titel=T("Last und Lagerkräfte je Fall"))
+    p.text(getragen)
     for m in e.fallmeldungen():
         (p.warnung if m.fehler else p.hinweis)(m.text)
 
@@ -344,29 +389,28 @@ def faelle(p: Protokoll, e, ausser: str = "auf einem Streifen, der nicht trägt"
 def _ansaetze(p: Protokoll, e: Ergebnis) -> None:
     """Wie aus den Durchlaufträgern die Platte wird -- je einmal, was die Decke braucht."""
     decke = e.decke
-    p.ansatz(STREIFEN_IN_XY, titel="Vom Streifen zur Platte: je Meter, in den Achsen x und y",
+    p.ansatz(STREIFEN_IN_XY, titel=T("Vom Streifen zur Platte: je Meter, in den Achsen x und y"),
              referenz="Stahlbeton II, 7.2 Platten, Folie 14", name="Schnittkräfte eines Streifens in x und y")
-    p.text("Ein Streifen der Breite b in der Richtung φ gegen x trägt mit M und V; je Meter sind das "
-           "m und v. An einer Stelle zählen alle Streifen über ihr: je Richtung ein Feldstreifen und "
-           "jeder Träger, in dessen Fläche sie liegt.")
+    p.text(T("Ein Streifen der Breite b in der Richtung φ gegen x trägt mit M und V; je Meter sind "
+             "das m und v. An einer Stelle zählen alle Streifen über ihr: je Richtung ein "
+             "Feldstreifen und jeder Träger, in dessen Fläche sie liegt."))
     if decke.traeger or decke.stuetzen:
-        p.ansatz(FLAECHENLAGER, titel="Ein Flächenlager drückt gleichmässig über seine Breite l",
+        p.ansatz(FLAECHENLAGER, titel=T("Ein Flächenlager drückt gleichmässig über seine Breite l"),
                  referenz="Stahlbeton II, 7.2 Platten, Folie 33", name="Pressung eines Flächenlagers")
-        p.text("Ein Träger oder Stützenbereich trägt einen Streifen nicht in einem Punkt: seine "
-               "Lagerkraft R drückt gleichmässig über die Breite l, die beide teilen. Beim Träger "
-               "wird diese Pressung zu seiner Last.")
-    p.ansatz(FLIESSBEDINGUNG, titel="Erforderliche Biegewiderstände, linearisierte Fliessbedingung",
+        p.text(T("Ein Träger oder Stützenbereich trägt einen Streifen nicht in einem Punkt: seine "
+                 "Lagerkraft R drückt gleichmässig über die Breite l, die beide teilen. Beim Träger "
+                 "wird diese Pressung zu seiner Last."))
+    p.ansatz(FLIESSBEDINGUNG, titel=T("Erforderliche Biegewiderstände, linearisierte Fliessbedingung"),
              referenz="SIA 262:2025, 4.3.2.6, (34)", name="Linearisierte Fliessbedingung")
-    schief = [f"«{pl.name}»" for pl in decke.platten if any(r.schief for r in richtungen_der_platte(pl))]
-    if schief:
-        p.hinweis(SCHIEF.format(platten=(f"Die Platte {schief[0]} trägt" if len(schief) == 1
-                                         else f"Die Platten {', '.join(schief)} tragen")))
+    schraeg = [pl.name for pl in decke.platten if any(r.schief for r in richtungen_der_platte(pl))]
+    if schraeg:
+        p.hinweis(schief(schraeg))
     if decke.stuetzen or any(isinstance(l, Punktlast) for lf in decke.lastfaelle for l in lf.lasten):
-        p.ansatz(LASTVERTEILELEMENT, titel="Was ein Lastverteilelement l_x × l_y zusätzlich braucht",
+        p.ansatz(LASTVERTEILELEMENT, titel=T("Was ein Lastverteilelement l_x × l_y zusätzlich braucht"),
                  referenz="Stahlbeton II, 7.2 Platten, Folie 38", name="Lastverteilelement")
-        p.text("Über einer Stütze nehmen die Streifen die Stützenkraft Q als gleichmässige Pressung "
-               "im Stützenbereich ab; damit sie als Punkt hineinpasst, braucht der Bereich die "
-               "Widerstände oben. Unter einer Einzellast Q tauschen oben und unten.")
+        p.text(T("Über einer Stütze nehmen die Streifen die Stützenkraft Q als gleichmässige "
+                 "Pressung im Stützenbereich ab; damit sie als Punkt hineinpasst, braucht der Bereich "
+                 "die Widerstände oben. Unter einer Einzellast Q tauschen oben und unten."))
 
 
 def _fall(p: Protokoll, e: Ergebnis, f: Fallergebnis, zellen: Sequence[Sequence[geo.Punkt]]) -> None:
@@ -375,9 +419,10 @@ def _fall(p: Protokoll, e: Ergebnis, f: Fallergebnis, zellen: Sequence[Sequence[
     Biegewiderstände, Lastverteilelemente.
     """
     kombination = any(k.name == f.name for k in e.decke.kombinationen)
-    p.titel(f"{'Kombination' if kombination else 'Lastfall'} «{f.name}»", ebene=3)
+    p.titel(T("Kombination «{name}»", name=f.name) if kombination
+            else T("Lastfall «{name}»", name=f.name), ebene=3)
     if not f.durchlauftraeger:
-        p.text("Nichts trägt in diesem Fall.")
+        p.text(T("Nichts trägt in diesem Fall."))
         return
     _durchlauftraeger(p, e, f)
     lagerkraefte(p, e, f, LAENGS)
@@ -410,16 +455,16 @@ def _durchlauftraeger(p: Protokoll, e: Ergebnis, f: Fallergebnis) -> None:
             zeilen[-1][0].append(t.name)
         else:
             zeilen.append(([t.name], werte, gruppe))
-    p.tabelle(["Durchlaufträger", Mathe(r"b\ [\mathrm{m}]"), Mathe(r"L\ [\mathrm{m}]"),
-               Mathe(r"Q/b\ [\mathrm{kN/m}]"), "Lager [kN/m]", Mathe(r"m_{\min}\ [\mathrm{kNm/m}]"),
+    p.tabelle([T("Durchlaufträger"), Mathe(r"b\ [\mathrm{m}]"), Mathe(r"L\ [\mathrm{m}]"),
+               Mathe(r"Q/b\ [\mathrm{kN/m}]"), T("Lager [kN/m]"), Mathe(r"m_{\min}\ [\mathrm{kNm/m}]"),
                Mathe(r"s\ [\mathrm{m}]"), Mathe(r"m_{\max}\ [\mathrm{kNm/m}]"), Mathe(r"s\ [\mathrm{m}]")],
               [[namen[0] if len(namen) == 1 else f"{namen[0]} … {namen[-1]}", *map(zahl, werte[:3]),
                 werte[3], *map(zahl, werte[4:])] for namen, werte, _ in zeilen],
-              titel="Durchlaufträger, je Meter ihrer Breite")
-    p.text("Q ist die Last auf dem Durchlaufträger, mit dem, was tiefere Durchlaufträger in ihn geben. "
-           "s misst längs der Richtung φ des Durchlaufträgers, s = x · cos φ + y · sin φ: in x ist "
-           "s = x, in y ist s = y. Nebeneinander liegende Durchlaufträger, die dasselbe tragen, stehen "
-           "in einer Zeile.")
+              titel=T("Durchlaufträger, je Meter ihrer Breite"))
+    p.text(T("Q ist die Last auf dem Durchlaufträger, mit dem, was tiefere Durchlaufträger in ihn "
+             "geben. s misst längs der Richtung φ des Durchlaufträgers, s = x · cos φ + y · sin φ: in "
+             "x ist s = x, in y ist s = y. Nebeneinander liegende Durchlaufträger, die dasselbe "
+             "tragen, stehen in einer Zeile."))
 
 
 def _reihe(z: Zerlegung) -> List[Tuple[Streifen, int, Durchlauftraeger]]:
@@ -457,24 +502,26 @@ def lagerkraefte(p: Protokoll, e, f, wie: str) -> None:
     eingespannt = any(l.eingespannt for l in e.decke.linienlager)
     zeilen = []
     for s in e.decke.stuetzen:
-        zeilen.append([f"{s.name} · Stütze", Mathe(fest(f.stuetzenkraft(s.name) / 1e3, 1)), "–"]
+        zeilen.append([verbunden((s.name, T("Stütze")), " · "), Mathe(fest(f.stuetzenkraft(s.name) / 1e3, 1)), "–"]
                       + (["–"] if eingespannt else []))
     for l in e.decke.linienlager:
         r_max, m_max = spitzen(f.lagerstufen(l))
-        zeilen.append([f"{l.name} · Linienlager", Mathe(fest(f.wandkraft(l.name) / 1e3, 1)),
+        zeilen.append([verbunden((l.name, T("Linienlager")), " · "), Mathe(fest(f.wandkraft(l.name) / 1e3, 1)),
                        Mathe(fest(r_max / 1e3, 1))]
                       + ([Mathe(fest(m_max / 1e3, 1)) if l.eingespannt else "–"] if eingespannt else []))
     if not zeilen:
         return
-    p.tabelle(["Lager", Mathe(r"F\ [\mathrm{kN}]"), Mathe(r"r_{\max}\ [\mathrm{kN/m}]")]
+    p.tabelle([T("Lager"), Mathe(r"F\ [\mathrm{kN}]"), Mathe(r"r_{\max}\ [\mathrm{kN/m}]")]
               + ([Mathe(r"m_{\max}\ [\mathrm{kNm/m}]")] if eingespannt else []),
-              zeilen, titel="Lagerkräfte")
-    p.text(f"{wie} r_max ist der Wert mit dem grössten Betrag." + (EINGESPANNT if eingespannt else ""))
+              zeilen, titel=T("Lagerkräfte"))
+    p.text(verbunden((wie, T("r_max ist der Wert mit dem grössten Betrag."),
+                      *((EINGESPANNT,) if eingespannt else ())), " "))
 
 
 def schnittkraefte(p: Protokoll, proben: Sequence[feld.Probe], groessen=SCHNITTKRAEFTE,
-                   wo: str = "Gesucht am Schwerpunkt jeder Zelle der Bilder und an den Stellen, an denen "
-                             "ein Durchlaufträger springt oder Querkraft oder Last null werden.") -> None:
+                   wo: str = T("Gesucht am Schwerpunkt jeder Zelle der Bilder und an den Stellen, an "
+                               "denen ein Durchlaufträger springt oder Querkraft oder Last null "
+                               "werden.")) -> None:
     """Die grössten und kleinsten Schnittkräfte der Platte, mit Ort -- ``wo`` sagt, wo gesucht ist."""
     zeilen = []
     for groesse, zeichen, einheit, faktor in groessen:
@@ -483,19 +530,20 @@ def schnittkraefte(p: Protokoll, proben: Sequence[feld.Probe], groessen=SCHNITTK
                        ort_von(ort_klein, klein * faktor),
                        Mathe(f"{fest(gross * faktor, 1)}\\ \\mathrm{{{einheit}}}"),
                        ort_von(ort_gross, gross * faktor)])
-    p.tabelle(["Grösse", "kleinst", "Ort", "grösst", "Ort"], zeilen, titel="Schnittkräfte der Platte, je Meter")
-    p.text(f"{wo} Momente positiv mit Zug unten.")
+    p.tabelle([T("Grösse"), T("kleinst"), T("Ort"), T("grösst"), T("Ort")], zeilen,
+              titel=T("Schnittkräfte der Platte, je Meter"))
+    p.text(verbunden((wo, T("Momente positiv mit Zug unten.")), " "))
 
 
 def widerstaende(p: Protokoll, proben: Sequence[feld.Probe],
-                 titel: str = "Erforderliche Biegewiderstände, ohne Lastverteilelemente") -> None:
+                 titel: str = T("Erforderliche Biegewiderstände, ohne Lastverteilelemente")) -> None:
     """Die grössten erforderlichen Biegewiderstände, mit Ort."""
     zeilen = []
     for groesse, zeichen, wo in WIDERSTAENDE:
         _, (stelle, wert) = feld.extrem(proben, lambda k, n=groesse: k.groesse(n))
         zeilen.append([Mathe(zeichen), wo, Mathe(fest(wert / 1e3, 1) + r"\ \mathrm{kNm/m}"),
                        ort_von(stelle, wert / 1e3)])
-    p.tabelle(["Widerstand", "Seite", "erforderlich", "Ort"], zeilen, titel=titel)
+    p.tabelle([T("Widerstand"), T("Seite"), T("erforderlich"), T("Ort")], zeilen, titel=titel)
 
 
 def ort_von(stelle: geo.Punkt, wert: float) -> str:
@@ -511,9 +559,9 @@ def _lastverteilelemente(p: Protokoll, e: Ergebnis, f: Fallergebnis) -> None:
     zeilen = []
     for l in elemente:
         (oben_x, unten_x), (oben_y, unten_y) = l.zusatz()
-        zeilen.append([f"{l.name} · {'Stütze' if l.art == 'stuetze' else 'Einzellast'}",
+        zeilen.append([verbunden((l.name, T("Stütze") if l.art == "stuetze" else T("Einzellast")), " · "),
                        Mathe(fest(l.Q / 1e3, 1)), Mathe(f"{fest(l.lx, 2)} \\times {fest(l.ly, 2)}"),
                        *(Mathe(fest(w / 1e3, 1)) for w in (-oben_x, unten_x, -oben_y, unten_y))])
-    p.tabelle(["Element", Mathe(r"Q\ [\mathrm{kN}]"), Mathe(r"l_x \times l_y\ [\mathrm{m}]"),
+    p.tabelle([T("Element"), Mathe(r"Q\ [\mathrm{kN}]"), Mathe(r"l_x \times l_y\ [\mathrm{m}]"),
                *(Mathe(f"{m}\\ [\\mathrm{{kNm/m}}]") for m in ("m'_{xu}", "m_{xu}", "m'_{yu}", "m_{yu}"))],
-              zeilen, titel="Lastverteilelemente: was der Bereich zusätzlich braucht")
+              zeilen, titel=T("Lastverteilelemente: was der Bereich zusätzlich braucht"))

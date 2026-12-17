@@ -179,7 +179,7 @@ class Warum(NamedTuple):
 
 
 #: Wo an einer Stelle kein Durchlaufträger ist.
-AUF_NICHTS = Warum("er liegt auf nichts.", "sie liegen auf nichts.", "liegt sie auf nichts")
+AUF_NICHTS = Warum(T("er liegt auf nichts."), T("sie liegen auf nichts."), T("liegt sie auf nichts"))
 
 
 @dataclass
@@ -237,12 +237,12 @@ class Durchlauftraeger:
         if not self.auflager:
             return AUF_NICHTS
         if not hoehe:
-            return Warum("nichts hält ihn in der Höhe.", "nichts hält sie in der Höhe.",
-                         "hält sie nichts in der Höhe")
-        lager = f"«{hoehe[0].name}»"
-        return Warum(f"er liegt nur auf {lager}, und nichts hält seine Drehung.",
-                     f"sie liegen nur auf {lager}, und nichts hält ihre Drehung.",
-                     f"liegt sie nur auf {lager}, und nichts hält ihre Drehung")
+            return Warum(T("nichts hält ihn in der Höhe."), T("nichts hält sie in der Höhe."),
+                         T("hält sie nichts in der Höhe"))
+        lager = hoehe[0].name
+        return Warum(T("er liegt nur auf «{lager}», und nichts hält seine Drehung.", lager=lager),
+                     T("sie liegen nur auf «{lager}», und nichts hält ihre Drehung.", lager=lager),
+                     T("liegt sie nur auf «{lager}», und nichts hält ihre Drehung", lager=lager))
 
 
 @dataclass

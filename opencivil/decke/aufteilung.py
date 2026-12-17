@@ -61,7 +61,7 @@ from dataclasses import dataclass
 from typing import Dict, List, Optional, Sequence, Tuple
 
 from opencivil.core.einheiten import fest
-from opencivil.core.sprache import T
+from opencivil.core.sprache import T, aufgezaehlt, verbunden
 from opencivil.decke import geometrie as geo
 from opencivil.decke.geometrie import Punkt
 from opencivil.decke.modell import Aufteilung, Decke, Platte
@@ -237,9 +237,9 @@ def _ausfall(decke: Decke, gruppe: Gruppe, zellen: Sequence[Zelle]) -> List[Meld
             continue
         zone = next((zone for zone in decke.zonen if geo.innen(z.mitte, zone.ecken)), None)
         if zone is not None:
-            wer, anteil = f"die Zone {zone.name}", zone.anteil
+            wer, anteil = T("die Zone {name}", name=zone.name), zone.anteil
         elif decke.aufteilung is Aufteilung.FEST:
-            wer, anteil = "die feste Aufteilung", decke.anteil
+            wer, anteil = T("die feste Aufteilung"), decke.anteil
         else:
             continue
         if not z.lage_1.traegt and anteil > 0.0:
@@ -269,7 +269,8 @@ def _wo(je_richtung: Dict[str, List[str]]) -> str:
     for r, liste in je_richtung.items():
         for warum in liste:
             richtungen.setdefault(warum, []).append(r)
-    return "; ".join(f"in {' und '.join(rs)} {warum}" for warum, rs in richtungen.items())
+    return verbunden([T("in {richtungen} {warum}", richtungen=aufgezaehlt(rs), warum=warum)
+                      for warum, rs in richtungen.items()], "; ")
 
 
 def _zusammengelegt(band: Sequence[Punkt], quer: Sequence[Streifen],

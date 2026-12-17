@@ -63,7 +63,7 @@ class Art:
 VERFAHREN = {
     Verfahren.STREIFEN: Art(T("Streifenmethode"), T("Streifenmethode"), rechnung.rechnen,
                             herleitung.schreiben),
-    Verfahren.FEM: Art("FEM der Decke", "FEM", fem_rechnung.rechnen, fem_herleitung.schreiben, True),
+    Verfahren.FEM: Art(T("FEM der Decke"), "FEM", fem_rechnung.rechnen, fem_herleitung.schreiben, True),
 }
 
 
@@ -139,7 +139,7 @@ class Deckensystem(Rechenobjekt):
             self.definitionen["g"] = g
             self.berechnungen.append(Vorgabe(
                 id=g.id, ausgabe=g, groesse=ERDBESCHLEUNIGUNG, abschnitt=self.abschnitt(),
-                titel="Erdbeschleunigung für das Eigengewicht (nach Vorgabe des Benutzers)"))
+                titel=T("Erdbeschleunigung für das Eigengewicht (nach Vorgabe des Benutzers)")))
             bezuege.append(Eingabebezug("g", g.id))
         self.rechnung = DeckenProzedur(
             self, id=f"{self.id}.rechnung", ausgaben=[], bezuege=bezuege,
