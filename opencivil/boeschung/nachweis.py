@@ -65,7 +65,7 @@ from opencivil.core.nachweis import (
     OHNE_EINWIRKUNG, UNBESCHRAENKT, Fallausgang, Fallbefund, Teilnachweis, Vergleich, fallgrad,
 )
 from opencivil.core.protokoll import Protokoll, Zwischenwerte
-from opencivil.core.sprache import T, verbunden
+from opencivil.core.sprache import T, aufgezaehlt, verbunden
 from opencivil.core.wert import kennung_aus
 
 if TYPE_CHECKING:
@@ -73,16 +73,16 @@ if TYPE_CHECKING:
     from opencivil.boeschung.werk import Boeschungsbefund, Boeschungsobjekt, Fall, Gleitergebnis
 
 #: Wie die Suche weitergeht, in eigenen Worten -- nach Vorgabe, nicht nachgeschlagen.
-SUCHE = (f"Von dort suchte ein Simplex nach Nelder und Mead weiter: vier Kreise, deren "
-         f"ungünstigster immer wieder durch einen besseren ersetzt wird, bis sie weniger als "
-         f"{FEIN * 1e3:.0f} mm auseinander liegen; danach noch einmal vom besten aus, halb so "
-         f"weit – nach Vorgabe, nicht nachgeschlagen. So ändern sich Mittelpunkt und Radius "
-         f"gemeinsam.")
+SUCHE = (T("Von dort suchte ein Simplex nach Nelder und Mead weiter: vier Kreise, deren "
+           "ungünstigster immer wieder durch einen besseren ersetzt wird, bis sie weniger als "
+           "{fein:.0f} mm auseinander liegen; danach noch einmal vom besten aus, halb so weit – "
+           "nach Vorgabe, nicht nachgeschlagen. So ändern sich Mittelpunkt und Radius gemeinsam.",
+           fein=FEIN * 1000.0))
 
 #: Wie die Polygonsuche weitergeht -- ebenso.
-POLYGONSUCHE = ("Die Suche verschob dann mit einem Simplex wie beim Kreis beide Enden längs des "
-                "Geländes und die Punkte dazwischen lotrecht, solange der Zug nach unten gewölbt "
-                "blieb – nach Vorgabe, nicht nachgeschlagen.")
+POLYGONSUCHE = (T("Die Suche verschob dann mit einem Simplex wie beim Kreis beide Enden längs des"
+                  " Geländes und die Punkte dazwischen lotrecht, solange der Zug nach unten "
+                  "gewölbt blieb – nach Vorgabe, nicht nachgeschlagen."))
 
 #: Wo die Formeln der Verfahren stehen.
 KAP_FELLENIUS = "Buch, Kap. 9.1.3"
@@ -92,18 +92,18 @@ KAP_JANBU = "Buch, Kap. 9.1.6"
 #: Wie sich ein Gleitkörper bewegt und wann er hält -- ein Text für jede Böschung, ob mit
 #: Kreisen, Polygonen oder beiden: so steht er unter den verwendeten Formeln nur einmal.
 ERKLAERUNG = (
-    "Ein Gleitkörper auf einem Kreis dreht sich um dessen Mittelpunkt; einer auf einem "
-    "Polygonzug gleitet, ohne zu drehen, und nach Janbu zählen dort die waagrechten Kräfte. "
-    "Jeder hält, solange die Kräfte, die ihn treiben, nicht grösser sind als der Scherwiderstand "
-    "längs der Gleitfläche. F sagt, durch wie viel sich die Festigkeit noch teilen liesse, bis "
-    "er rutscht; mit den Bemessungswerten der Festigkeit ist R_d = F · E_d / γ_R, der "
-    "Erfüllungsgrad also F / γ_R.")
+    T("Ein Gleitkörper auf einem Kreis dreht sich um dessen Mittelpunkt; einer auf einem "
+      "Polygonzug gleitet, ohne zu drehen, und nach Janbu zählen dort die waagrechten Kräfte. "
+      "Jeder hält, solange die Kräfte, die ihn treiben, nicht grösser sind als der "
+      "Scherwiderstand längs der Gleitfläche. F sagt, durch wie viel sich die Festigkeit noch "
+      "teilen liesse, bis er rutscht; mit den Bemessungswerten der Festigkeit ist R_d = F · E_d /"
+      " γ_R, der Erfüllungsgrad also F / γ_R."))
 
 #: Was das Werkzeug an Janbu weglässt -- nach Vorgabe, nicht nachgeschlagen.
-OHNE_F0 = ("Den Korrekturfaktor f_0 nach Bild 9.1.16 des Buchs, der abschätzt, was das "
-           "vereinfachte Verfahren an Kräften zwischen den Lamellen weglässt, setzt das Werkzeug "
-           "nicht ein – nach Vorgabe, nicht nachgeschlagen: er hebt F um einige Prozent, ohne ihn "
-           "liegt F auf der sicheren Seite.")
+OHNE_F0 = (T("Den Korrekturfaktor f_0 nach Bild 9.1.16 des Buchs, der abschätzt, was das "
+             "vereinfachte Verfahren an Kräften zwischen den Lamellen weglässt, setzt das "
+             "Werkzeug nicht ein – nach Vorgabe, nicht nachgeschlagen: er hebt F um einige "
+             "Prozent, ohne ihn liegt F auf der sicheren Seite."))
 
 
 @dataclass(kw_only=True)
@@ -124,8 +124,8 @@ class Gelaendebruch(Teilnachweis):
     def __init__(self, objekt: "Boeschungsobjekt", faelle: Sequence[str]) -> None:
         """``faelle``: die Namen der Gleitkreise und Gleitpolygone von Hand, der Suchraster und ihrer Polygonsuchen."""
         if not faelle:
-            raise ValueError("Der Geländebruch braucht mindestens einen Gleitkreis, ein Gleitpolygon "
-                             "oder ein Raster.")
+            raise ValueError(T("Der Geländebruch braucht mindestens einen Gleitkreis, ein "
+                               "Gleitpolygon oder ein Raster."))
         self.objekt = objekt
         self.faelle = list(faelle)
         basis = f"{objekt.id}.nachweis.{self.FELD}"
@@ -134,7 +134,7 @@ class Gelaendebruch(Teilnachweis):
                              for name in self.faelle}
         super().__init__(basis, ausgaben=list(self.d_ausnutzung.values()),
                          befunde=[Befundbezug("boeschung", objekt.rechnung.id)],
-                         titel=f"{self.LANGNAME} – {objekt.name}", abschnitt=objekt.abschnitt())
+                         titel=verbunden((self.LANGNAME, objekt.name), " – "), abschnitt=objekt.abschnitt())
 
     def teilname(self, teil: str) -> str:
         return teil
@@ -144,7 +144,7 @@ class Gelaendebruch(Teilnachweis):
         p.titel(self.LANGNAME)
         if not befund.bereit:
             erste = next(m for m in befund.meldungen if m.haelt_an)
-            grund = f"Die Böschung rechnet nicht: {erste.text}"
+            grund = T("Die Böschung rechnet nicht: {erste.text}", erste=erste)
             p.hinweis(grund)
             return self.je_teil(p, self.faelle,
                                 lambda n: Gleitausgang(fall=n, begruendung=grund),
@@ -168,7 +168,7 @@ class Gelaendebruch(Teilnachweis):
         """
         hang, beben = isinstance(befund, Hangbefund), befund.ersatzkraft is not None
         p.erklaerung(unendlich.ERKLAERUNG if hang else ERKLAERUNG)
-        p.ansatz(r"E_d \le R_d + \Delta R_d", titel="Bemessungskriterium des Grenzzustands Typ 3",
+        p.ansatz(r"E_d \le R_d + \Delta R_d", titel=T("Bemessungskriterium des Grenzzustands Typ 3"),
                  referenz=REFERENZ_GL_19, name="Geländebruch, Grenzzustand Typ 3")
         if hang:
             unendlich.ansatz(p, beben)
@@ -180,7 +180,7 @@ class Gelaendebruch(Teilnachweis):
         Ein Fall unter seinem Namen aufgeschrieben: ein Raster, seine
         Polygonsuche, ein Gleitkörper von Hand -- oder der Hang.
         """
-        p.titel(f"{self.LANGNAME} – {fall.name}", ebene=3)
+        p.titel(verbunden((self.LANGNAME, fall.name), " – "), ebene=3)
         if isinstance(fall, Hangergebnis):
             return self.hang(p, befund, fall)
         if isinstance(fall, Suchergebnis):
@@ -196,20 +196,24 @@ class Gelaendebruch(Teilnachweis):
         kopf, zeilen = unendlich.lastfalltabelle(erg)
         p.tabelle(kopf, zeilen, titel=T("Lamelle je Lastfall") if mehrere else T("Lamelle"))
         if mehrere:
-            p.text(f"Es zählt der ungünstigere, {erg.lastfall(s)}; für ihn gelten die Zahlen hier.")
+            p.text(T("Es zählt der ungünstigere, {lastfall}; für ihn gelten die Zahlen hier.",
+                     lastfall=erg.lastfall(s)))
         if any(x.ohne_reibung for x in erg.lastfaelle):
             p.hinweis(unendlich.OHNE_REIBUNG)
         v, satz = self._urteil(p, erg.name, befund.gamma_R, s.T, s.R,
-                               titel_E="Was die Lamelle längs der Gleitfläche treibt, T aus der Tabelle",
-                               titel_R="Scherwiderstand längs der Gleitfläche, R aus der Tabelle durch γ_R",
-                               R_als=("R", "Scherwiderstand der Lamelle"))
+                               titel_E=T("Was die Lamelle längs der Gleitfläche treibt, T aus der"
+                                         " Tabelle"),
+                               titel_R=T("Scherwiderstand längs der Gleitfläche, R aus der "
+                                         "Tabelle durch γ_R"),
+                               R_als=("R", T("Scherwiderstand der Lamelle")))
         p.text(unendlich.auskunft(erg))
         return Gleitausgang(fall=erg.name, ausgang=v,
                             begruendung=T("{satz}, unendlich lange Böschung mit F = {s.F:.2f}.",
                                           satz=satz, s=s))
 
     def _urteil(self, p: Protokoll, name: str, gamma_R: float, E: float, R: float, *, titel_E: str,
-                titel_R: str, R_als: Tuple[str, str] = (r"\sum R_i", "Scherwiderstand der Lamellen"),
+                titel_R: str, R_als: Tuple[str, str] = (r"\sum R_i", T("Scherwiderstand der "
+                                                                       "Lamellen")),
                 halt: Optional[float] = None) -> Tuple[Vergleich, str]:
         """
         E_d gegen R_d = R / γ_R -- mit ``halt``, was Wände und Anker halten,
@@ -230,12 +234,13 @@ class Gelaendebruch(Teilnachweis):
                  referenz="SIA 267:2013, 5.3.5.1, Gl. (11)", name="Scherwiderstand längs der Gleitfläche")
         einwirkung = E_d
         if halt is not None:
-            dR = zw.wert("delta_R", r"\Delta R_d", Groesse(halt, KN_PRO_M), 1, "Was Wände und Anker halten")
-            p.wert(dR, titel="Was Wände und Anker halten, Summe ihrer ΔR_d", referenz=REFERENZ_GL_19)
+            dR = zw.wert("delta_R", r"\Delta R_d", Groesse(halt, KN_PRO_M), 1, T("Was Wände und "
+                                                                                 "Anker halten"))
+            p.wert(dR, titel=T("Was Wände und Anker halten, Summe ihrer ΔR_d"), referenz=REFERENZ_GL_19)
             einwirkung = zw.wert("E_netto", r"E_d - \Delta R_d", Groesse(E - halt, KN_PRO_M), 1,
                                  T("Treibende Kräfte, ohne was Wände und Anker halten"))
         v = Vergleich(einwirkung, R_d)
-        v.bedingung(p, "Einwirkung gegen Widerstand")
+        v.bedingung(p, T("Einwirkung gegen Widerstand"))
         v.zeile(p, self.d_ausnutzung[name])
         wer = "E_d" if halt is None else "E_d − ΔR_d"
         return v, (f"R_d = {R_d.formatiert()} kN/m {'≥' if v.erfuellt else '<'} {wer} = "
@@ -259,16 +264,17 @@ class Gelaendebruch(Teilnachweis):
             p.warnung(s.grund)
             return Gleitausgang(fall=name, begruendung=s.grund)
         (xm, ym), r = suche.bester.mitte, suche.bester.r
-        p.text(f"Im Raster am ungünstigsten: Mittelpunkt bei x = {ort(xm)} m, y = {ort(ym)} m, "
-               f"Radius R = {r:.2f} m, F = {_f(suche.F_raster)}.")
+        p.text(T("Im Raster am ungünstigsten: Mittelpunkt bei x = {x} m, y = {y} m, "
+                 "Radius R = {r:.2f} m, F = {F}.", x=ort(xm), y=ort(ym), r=r, F=_f(suche.F_raster)))
         if suche.am_rand:
             p.hinweis(am_rand(suche))
         if suche.gerechnet:
-            p.text(f"{SUCHE} Sie rechnete {suche.gerechnet} Kreise und fand F = {_f(suche.F)}.")
+            p.text(verbunden((SUCHE, T("Sie rechnete {n} Kreise und fand F = {F}.",
+                                       n=suche.gerechnet, F=_f(suche.F))), " "))
         if suche.angehalten:
             p.hinweis(angehalten(name, suche.gerechnet, T("Kreisen")))
         elif not s.raster.suchen:
-            p.text("Ohne Suche: es gilt der ungünstigste Kreis des Rasters.")
+            p.text(T("Ohne Suche: es gilt der ungünstigste Kreis des Rasters."))
         if s.schnittrand:
             p.hinweis(schnittrand(s))
         return self._gleitkoerper(p, befund, s.kreis)
@@ -284,14 +290,14 @@ class Gelaendebruch(Teilnachweis):
             p.hinweis(s.grund)
             return Gleitausgang(fall=s.name, begruendung=s.grund)
         v = kreis.bemessung
-        start = (f"nach Janbu F = {_f(suche.F_start)}" if suche.F_start is not None
-                 else f"er zählt nicht, {suche.grund_start}")
-        p.text(f"Vom Kreis aus, den das Suchraster {s.raster.name} fand – nach "
-               f"{v.verfahren.beschriftung} F = {_f(v.F)} –, beginnt ein Polygonzug durch seine "
-               f"Enden im Gelände und {ECKEN} Punkte auf seinem Bogen, gleich weit auseinander: "
-               f"{start}.")
-        p.text(f"{POLYGONSUCHE} Sie rechnete {suche.gerechnet} Polygonzüge und fand "
-               f"F = {_f(suche.F)}.")
+        start = (T("nach Janbu F = {F}", F=_f(suche.F_start)) if suche.F_start is not None
+                 else T("er zählt nicht, {suche.grund_start}", suche=suche))
+        p.text(T("Vom Kreis aus, den das Suchraster {s.raster.name} fand – nach "
+                 "{v.verfahren.beschriftung} F = {F} –, beginnt ein Polygonzug durch seine "
+                 "Enden im Gelände und {ECKEN} Punkte auf seinem Bogen, gleich weit auseinander: "
+                 "{start}.", s=s, v=v, F=_f(v.F), ECKEN=ECKEN, start=start))
+        p.text(verbunden((POLYGONSUCHE, T("Sie rechnete {n} Polygonzüge und fand F = {F}.",
+                                          n=suche.gerechnet, F=_f(suche.F))), " "))
         if suche.angehalten:
             p.hinweis(angehalten(s.raster.name, suche.gerechnet, T("Polygonzügen")))
         if s.grund:
@@ -305,19 +311,22 @@ class Gelaendebruch(Teilnachweis):
         name = k.name
         p.text(_lage(k.flaeche))
         if k.koerper is None:
-            grund = f"{k.wer} {k.grund}."
+            grund = T("{wer} {grund}.", wer=k.wer, grund=k.grund)
             p.warnung(grund)
             return Gleitausgang(fall=name, begruendung=grund)
         koerper, s = k.koerper, k.bemessung
-        wohin = "links" if koerper.richtung < 0 else "rechts"
-        p.text(f"Der Gleitkörper reicht von x = {ort(koerper.ein[0])} bis {ort(koerper.aus[0])} m "
-               f"und rutscht nach {wohin}; {len(koerper.lamellen)} Lamellen.")
+        werte = dict(ein=ort(koerper.ein[0]), aus=ort(koerper.aus[0]), n=len(koerper.lamellen))
+        p.text(T("Der Gleitkörper reicht von x = {ein} bis {aus} m und rutscht nach links; {n} "
+                 "Lamellen.", **werte) if koerper.richtung < 0 else
+               T("Der Gleitkörper reicht von x = {ein} bis {aus} m und rutscht nach rechts; {n} "
+                 "Lamellen.", **werte))
         for w in koerper.wasserdruecke:
             p.text(_wasser(koerper, w))
         if len(k.lastfaelle) > 1:
             p.text(_lastfaelle(k, befund.rechner))
         kopf, zeilen = lamellentabelle(koerper, s)
-        p.tabelle(kopf, zeilen, titel=f"Lamellen von {name}, {s.verfahren.beschriftung}")
+        p.tabelle(kopf, zeilen, titel=T("Lamellen von {name}, {s.verfahren.beschriftung}",
+                                        name=name, s=s))
         _grenzen(p, s)
         for h in k.halt:
             p.text(_haltetext(koerper, h))
@@ -331,7 +340,8 @@ class Gelaendebruch(Teilnachweis):
             return Gleitausgang(fall=name, ausgang=UNBESCHRAENKT, begruendung=grund)
         v, satz = self._urteil(p, name, befund.gamma_R, s.E, s.R,
                                titel_E=_treibend(koerper, s.faktoren.erdbeben),
-                               titel_R="Scherwiderstand längs der Gleitfläche, Summe der Spalte R_i durch γ_R",
+                               titel_R=T("Scherwiderstand längs der Gleitfläche, Summe der Spalte"
+                                         " R_i durch γ_R"),
                                halt=s.halt if k.halt else None)
         p.text(_auskunft(k, befund.boeschung.mit_veraenderlichen))
         return Gleitausgang(fall=name, ausgang=v,
@@ -350,23 +360,27 @@ def _schnittansatz(p: Protokoll, befund: "Boeschungsbefund", beben: bool) -> Non
         _kreisansatz(p, befund.verfahren, beben)
     if b.mit_polygonen:
         p.ansatz(r"E = \sum (G + V) \cdot \tan\alpha" + (r" + \sum A" if beben else "") + r" + \sum H",
-                 titel="Was den Gleitkörper waagrecht treibt, nach Janbu", referenz=KAP_JANBU,
+                 titel=T("Was den Gleitkörper waagrecht treibt, nach Janbu"), referenz=KAP_JANBU,
                  name="Treibende Kräfte eines Gleitpolygons")
         p.ansatz(r"F = \frac{1}{E - \Delta R_d} \sum \frac{c \cdot \Delta x + (G + V - u \cdot "
                  r"\Delta x) \cdot \tan\varphi}{n_{\alpha}} \qquad n_{\alpha} = \cos^2\alpha \cdot "
                  r"\left(1 + \frac{\tan\varphi \cdot \tan\alpha}{F}\right)",
-                 titel="Vereinfachtes Verfahren nach Janbu", referenz=KAP_JANBU,
+                 titel=T("Vereinfachtes Verfahren nach Janbu"), referenz=KAP_JANBU,
                  name="Sicherheit eines Gleitpolygons nach Janbu")
         p.text(OHNE_F0)
-    p.text("c und tan φ sind die Bemessungswerte der Schicht an der Sohle der Lamelle: "
-           "drainiert c'_k / γ_c und tan φ'_k / γ_φ, undrainiert s_u,k / γ_cu und φ = 0, "
-           "dort ohne Porenwasserdruck. Ohne Wand und Anker ist ΔR_d = 0.")
+    p.text(T("c und tan φ sind die Bemessungswerte der Schicht an der Sohle der Lamelle: "
+             "drainiert c'_k / γ_c und tan φ'_k / γ_φ, undrainiert s_u,k / γ_cu und φ = 0, dort "
+             "ohne Porenwasserdruck. Ohne Wand und Anker ist ΔR_d = 0."))
     if b.lasten:
-        p.text("V ist alles, was auf einer Lamelle lastet: das Wasser über dem Gelände, die "
-               "ständigen Lasten 1.0-fach und die veränderlichen γ_Q-fach"
-               + (", im Erdbeben ψ_2-fach" if beben else "") + ". Ist ein Gleitkörper "
-               "ohne die veränderlichen ungünstiger, zählt dieser Lastfall – alle zusammen oder "
-               "keine, nach Vorgabe, nicht nachgeschlagen.")
+        p.text(T("V ist alles, was auf einer Lamelle lastet: das Wasser über dem Gelände, die "
+                 "ständigen Lasten 1.0-fach und die veränderlichen γ_Q-fach, im Erdbeben "
+                 "ψ_2-fach. Ist ein Gleitkörper ohne die veränderlichen ungünstiger, zählt dieser "
+                 "Lastfall – alle zusammen oder keine, nach Vorgabe, nicht nachgeschlagen.")
+               if beben else
+               T("V ist alles, was auf einer Lamelle lastet: das Wasser über dem Gelände, die "
+                 "ständigen Lasten 1.0-fach und die veränderlichen γ_Q-fach. Ist ein Gleitkörper "
+                 "ohne die veränderlichen ungünstiger, zählt dieser Lastfall – alle zusammen oder "
+                 "keine, nach Vorgabe, nicht nachgeschlagen."))
     if beben:
         _bebenansatz(p)
     _haltansatz(p, b.anker, b.waende)
@@ -376,60 +390,65 @@ def _kreisansatz(p: Protokoll, verfahren: Lamellenverfahren, beben: bool) -> Non
     """Die Formeln der Gleitkreise: was treibt und das gewählte Verfahren -- ``beben``: mit Erdbeben."""
     p.ansatz(r"E = \sum (G + V) \cdot \sin\alpha" + (r" + \sum A \cdot \frac{a_A}{R}" if beben else "")
              + r" + \sum H \cdot \frac{a}{R}",
-             titel="Was den Gleitkörper längs der Gleitfläche treibt",
+             titel=T("Was den Gleitkörper längs der Gleitfläche treibt"),
              referenz=KAP_FELLENIUS, name="Treibende Kräfte eines Gleitkreises")
     if verfahren is Lamellenverfahren.BISHOP:
         p.ansatz(r"F = \frac{1}{E - \Delta R_d} \sum \frac{c \cdot \Delta x + (G + V - u \cdot "
                  r"\Delta x) \cdot \tan\varphi}{m_{\alpha}} \qquad m_{\alpha} = \cos\alpha \cdot "
                  r"\left(1 + \frac{\tan\varphi \cdot \tan\alpha}{F}\right)",
-                 titel="Vereinfachtes Verfahren nach Bishop", referenz=KAP_BISHOP,
+                 titel=T("Vereinfachtes Verfahren nach Bishop"), referenz=KAP_BISHOP,
                  name="Sicherheit eines Gleitkreises nach Bishop")
     else:
         quer = r" - A \cdot \sin\alpha" if beben else ""
         p.ansatz(r"F = \frac{1}{E - \Delta R_d} \sum \left[c \cdot \Delta l + \left((G + V) "
                  rf"\cdot \cos\alpha{quer} - u \cdot \Delta l\right) \cdot \tan\varphi\right] \qquad "
                  r"\Delta l = \frac{\Delta x}{\cos\alpha}",
-                 titel="Schwedische Methode nach Fellenius", referenz=KAP_FELLENIUS,
+                 titel=T("Schwedische Methode nach Fellenius"), referenz=KAP_FELLENIUS,
                  name="Sicherheit eines Gleitkreises nach Fellenius")
 
 
 def _bebenansatz(p: Protokoll) -> None:
     """Wie das Erdbeben an einer Lamelle zählt -- einmal vor den Gleitkörpern."""
-    p.ansatz(r"A = k_h \cdot G + k_h \cdot V_A", titel="Waagrechte Ersatzkraft einer Lamelle im Erdbeben",
+    p.ansatz(r"A = k_h \cdot G + k_h \cdot V_A", titel=T("Waagrechte Ersatzkraft einer Lamelle im"
+                                                         " Erdbeben"),
              referenz=REFERENZ_GL_23, name="Ersatzkraft einer Lamelle im Erdbeben")
-    p.text("Im Erdbeben rechnet jeder Gleitkörper zusätzlich so: jede Lamelle trägt waagrecht A, in "
-           "der Richtung, in die er rutscht – k_h · G im Schwerpunkt ihres Bodens, k_h · V_A am "
-           "Gelände, V_A die Lasten auf ihr ohne das Wasser über dem Gelände. Beim Kreis zählt ihr "
-           "Moment um den Mittelpunkt, A · a_A / R. Bishop und Janbu halten jede Lamelle lotrecht im "
-           "Gleichgewicht, dort treibt A nur; nach Fellenius zählt A auch quer zur Gleitfläche.")
+    p.text(T("Im Erdbeben rechnet jeder Gleitkörper zusätzlich so: jede Lamelle trägt waagrecht "
+             "A, in der Richtung, in die er rutscht – k_h · G im Schwerpunkt ihres Bodens, k_h · "
+             "V_A am Gelände, V_A die Lasten auf ihr ohne das Wasser über dem Gelände. Beim Kreis"
+             " zählt ihr Moment um den Mittelpunkt, A · a_A / R. Bishop und Janbu halten jede "
+             "Lamelle lotrecht im Gleichgewicht, dort treibt A nur; nach Fellenius zählt A auch "
+             "quer zur Gleitfläche."))
 
 
 def _haltansatz(p: Protokoll, anker: Sequence, waende: Sequence) -> None:
     """Wie Anker und Wände halten -- einmal vor den Gleitkörpern, wo es sie gibt."""
     if anker:
         p.ansatz(r"R_d = \gamma_A \cdot P_0 \le \frac{R_k}{\gamma_M}",
-                 titel="Was ein Anker hält, wenn das Tragwerk versagt, ehe er ganz gedehnt ist",
+                 titel=T("Was ein Anker hält, wenn das Tragwerk versagt, ehe er ganz gedehnt ist"),
                  referenz=REFERENZ_ANKER, name="Tragwiderstand eines Ankers im Geländebruch")
-        p.text(f"Je Meter Böschung zählt R_d / s, s der Abstand der Anker. Kreuzt die Gleitfläche den "
-               f"Verankerungskörper, zählt die Kraft linear weniger, bis null an seinem Ende "
-               f"({REFERENZ_VERANKERUNG}). Ein Anker hält, was seine Kraft T am Kopf vom Treiben "
-               f"abzieht: beim Kreis ihr Moment um den Mittelpunkt durch R, nach Janbu ihre waagrechte "
-               f"Kraft und ihre lotrechte mal tan α. Die Reibung, die sie quer zur Gleitfläche weckt, "
-               f"zählt nicht – nach Vorgabe, nicht nachgeschlagen, auf der sicheren Seite.")
+        p.text(T("Je Meter Böschung zählt R_d / s, s der Abstand der Anker. Kreuzt die "
+                 "Gleitfläche den Verankerungskörper, zählt die Kraft linear weniger, bis null an"
+                 " seinem Ende ({REFERENZ_VERANKERUNG}). Ein Anker hält, was seine Kraft T am "
+                 "Kopf vom Treiben abzieht: beim Kreis ihr Moment um den Mittelpunkt durch R, "
+                 "nach Janbu ihre waagrechte Kraft und ihre lotrechte mal tan α. Die Reibung, die"
+                 " sie quer zur Gleitfläche weckt, zählt nicht – nach Vorgabe, nicht "
+                 "nachgeschlagen, auf der sicheren Seite.",
+                 REFERENZ_VERANKERUNG=REFERENZ_VERANKERUNG))
     if waende:
         p.ansatz(r"p_d = \eta \cdot \frac{e_p - \max(0;\ e_a)}{\gamma_M}",
-                 titel="Erdwiderstand vor einer Wand unter der Gleitfläche, je Meter",
+                 titel=T("Erdwiderstand vor einer Wand unter der Gleitfläche, je Meter"),
                  referenz=REFERENZ_ERDWIDERSTAND, name="Erdwiderstand vor einer Wand im Geländebruch")
         p.ansatz(r"\Delta R_d = \min(S_d;\ V_{Rd})",
-                 titel="Was eine Wand hält: der kleinere Widerstand von Boden und Wand",
+                 titel=T("Was eine Wand hält: der kleinere Widerstand von Boden und Wand"),
                  referenz=REFERENZ_DUEBEL, name="Widerstand einer Wand im Geländebruch")
-        p.text(f"Unter der Gleitfläche wirkt eine Wand wie ein Dübel, frei drehbar an ihr: S_d ist "
-               f"ihr leichtester Bruch – sie dreht sich als Ganzes, knickt in einem Gelenk, wo das "
-               f"Moment M_Rd erreicht, oder verschiebt sich. e_p und e_a nach Rankine, ohne "
-               f"Wandreibung, mit γ_M = {GAMMA_M:.1f} und η = {ETA:.1f}, aus dem Boden auf der Seite, "
-               f"auf die der Gleitkörper rutscht; die Tiefen zählen lotrecht ab dem Gelände dort – "
-               f"nach Vorgabe, nicht nachgeschlagen. Mit langem Fuss und gleichförmigem p_d ist "
-               f"S_d = √(2 · p_d · M_Rd), wie im Buch. Von Hand eingegeben ist ΔR_d = R_d.")
+        p.text(T("Unter der Gleitfläche wirkt eine Wand wie ein Dübel, frei drehbar an ihr: S_d "
+                 "ist ihr leichtester Bruch – sie dreht sich als Ganzes, knickt in einem Gelenk, "
+                 "wo das Moment M_Rd erreicht, oder verschiebt sich. e_p und e_a nach Rankine, "
+                 "ohne Wandreibung, mit γ_M = {GAMMA_M:.1f} und η = {ETA:.1f}, aus dem Boden auf "
+                 "der Seite, auf die der Gleitkörper rutscht; die Tiefen zählen lotrecht ab dem "
+                 "Gelände dort – nach Vorgabe, nicht nachgeschlagen. Mit langem Fuss und "
+                 "gleichförmigem p_d ist S_d = √(2 · p_d · M_Rd), wie im Buch. Von Hand "
+                 "eingegeben ist ΔR_d = R_d.", GAMMA_M=GAMMA_M, ETA=ETA))
 
 
 def _haltetext(k: Gleitkoerper, h: Haltekraft) -> str:
@@ -443,14 +462,17 @@ def _ankertext(k: Gleitkoerper, h: Ankerhalt) -> str:
     """Was ein Anker hält: R_d, wo die Gleitfläche ihn kreuzt, welcher Teil zählt und ΔR_d."""
     a = h.anker
     if h.grund:
-        return f"Der Anker {a.name} hält nichts: {h.grund}."
-    wo = ("vor dem Verankerungskörper: es zählt die ganze Kraft" if h.anteil >= 1.0
-          else f"im Verankerungskörper: es zählt der Anteil (L − c) / l_v = {h.anteil:.2f}")
-    wie = "ihr Moment um den Mittelpunkt durch R" if k.kreis else "ihre Kraft waagrecht und lotrecht mal tan α"
-    return (f"Der Anker {a.name}: R_d = min(γ_A · P_0; R_k / γ_M) = min({a.gamma_A * a.P_0:.1f}; "
-            f"{a.R_k / a.gamma_M:.1f}) = {a.R_d:.1f} kN, je Meter R_d / s = {a.je_meter:.1f} kN/m. Die "
-            f"Gleitfläche kreuzt ihn c = {h.c:.2f} m hinter dem Kopf, {wo}, T = {h.T:.1f} kN/m. Er hält "
-            f"ΔR_d = {_kn(h.delta_R)} kN/m, {wie}.")
+        return T("Der Anker {a.name} hält nichts: {h.grund}.", a=a, h=h)
+    wo = (T("vor dem Verankerungskörper: es zählt die ganze Kraft") if h.anteil >= 1.0
+          else T("im Verankerungskörper: es zählt der Anteil (L − c) / l_v = {h.anteil:.2f}", h=h))
+    wie = T("ihr Moment um den Mittelpunkt durch R") if k.kreis else T("ihre Kraft waagrecht und "
+                                                                    "lotrecht mal tan α")
+    return (T("Der Anker {a.name}: R_d = min(γ_A · P_0; R_k / γ_M) = min({gamma_P:.1f}; "
+              "{R_durch_gamma:.1f}) = {a.R_d:.1f} kN, je Meter R_d / s = {a.je_meter:.1f} kN/m."
+              " Die Gleitfläche kreuzt ihn c = {h.c:.2f} m hinter dem Kopf, {wo}, T = {h.T:.1f} "
+              "kN/m. Er hält ΔR_d = {delta_R} kN/m, {wie}.",
+              a=a, gamma_P=a.gamma_A * a.P_0, R_durch_gamma=a.R_k / a.gamma_M, h=h, wo=wo,
+              delta_R=_kn(h.delta_R), wie=wie))
 
 
 def _wandtext(h: Wandhalt) -> str:
@@ -463,14 +485,16 @@ def _wandtext(h: Wandhalt) -> str:
                 "{h.einbindung:.2f} m über ihrem Fuss", w=w, ort_x=ort(x), ort_y=ort(y), h=h))
     d = h.duebel
     if d is None:
-        return f"{kreuzt}. Ihr Widerstand ist von Hand eingegeben: ΔR_d = R_d = {w.R_d:.1f} kN/m."
-    tief = (f"{d.tiefe:.2f} m unter dem Gelände vor ihr" if d.tiefe >= 0.0
-            else f"{-d.tiefe:.2f} m über dem Gelände vor ihr")
+        return T("{kreuzt}. Ihr Widerstand ist von Hand eingegeben: ΔR_d = R_d = {w.R_d:.1f} "
+                 "kN/m.", kreuzt=kreuzt, w=w)
+    tief = (T("{d.tiefe:.2f} m unter dem Gelände vor ihr", d=d) if d.tiefe >= 0.0
+            else T("{hoehe:.2f} m über dem Gelände vor ihr", hoehe=-d.tiefe))
     if not d.linien:
-        return f"{kreuzt}, {tief}. Sie {OHNE_BODEN}: ΔR_d = 0."
-    return (f"{kreuzt}, {tief}. Als Dübel bricht sie am leichtesten so: sie {d.art}, S_d = "
-            f"{d.bruch.H:.1f} kN/m. Mit V_Rd = {w.V_Rd:.1f} kN/m hält sie ΔR_d = min(S_d; V_Rd) = "
-            f"{h.delta_R:.1f} kN/m.")
+        return T("{kreuzt}, {tief}. Sie {OHNE_BODEN}: ΔR_d = 0.", kreuzt=kreuzt, tief=tief,
+                 OHNE_BODEN=OHNE_BODEN)
+    return (T("{kreuzt}, {tief}. Als Dübel bricht sie am leichtesten so: sie {d.art}, S_d = "
+              "{d.bruch.H:.1f} kN/m. Mit V_Rd = {w.V_Rd:.1f} kN/m hält sie ΔR_d = min(S_d; V_Rd) "
+              "= {h.delta_R:.1f} kN/m.", kreuzt=kreuzt, tief=tief, d=d, w=w, h=h))
 
 
 #: Wie viele Lastfälle, als Wort.
@@ -486,11 +510,12 @@ def _lastfaelle(k: "Gleitergebnis", rechner: "Rechner") -> str:
     """
     namen = [rechner.lastfall(s.faktoren) for s in k.lastfaelle]
     zaehlt = next(n for n, s in zip(namen, k.lastfaelle) if s is k.bemessung)
-    liste = "; ".join(f"{n}: F = {_f(s.F)}" for n, s in zip(namen, k.lastfaelle))
+    liste = verbunden([verbunden((n, f"F = {_f(s.F)}"), ": ")
+                       for n, s in zip(namen, k.lastfaelle)], "; ")
     welcher = T("ungünstigere") if len(namen) == 2 else T("ungünstigste")
-    return (T("{zahlwort_len_namen} Lastfälle – {liste}. Es zählt der {welcher}, {zaehlt}; für "
-              "ihn gelten die Zahlen hier.",
-              zahlwort_len_namen=ZAHLWORT[len(namen)], liste=liste, welcher=welcher, zaehlt=zaehlt))
+    return (T("{zahlwort} Lastfälle – {liste}. Es zählt der {welcher}, {zaehlt}; für ihn gelten "
+              "die Zahlen hier.",
+              zahlwort=ZAHLWORT[len(namen)], liste=liste, welcher=welcher, zaehlt=zaehlt))
 
 
 
@@ -498,33 +523,43 @@ def _lage(f: Gleitflaeche) -> str:
     """Wo die Gleitfläche liegt: Mittelpunkt und Radius des Kreises, die Punkte des Polygonzugs."""
     if isinstance(f, Gleitkreis):
         (xm, ym), r = f.mitte, f.r
-        return f"Mittelpunkt bei x = {ort(xm)} m, y = {ort(ym)} m, Radius R = {r:.2f} m."
-    return f"Der Polygonzug geht durch {punkte(f.punkte)}, x und y in m."
+        return T("Mittelpunkt bei x = {x} m, y = {y} m, Radius R = {r:.2f} m.",
+                 x=ort(xm), y=ort(ym), r=r)
+    return T("Der Polygonzug geht durch {punkte}, x und y in m.", punkte=punkte(f.punkte))
 
 
 def _wasser(k: Gleitkoerper, w: Wasserdruck) -> str:
     """Was das Wasser an einem Ende des Gleitkörpers tut -- beim Kreis mit seinem Hebelarm."""
-    ende, (_, y) = ("linken", k.ein) if w.nach > 0 else ("rechten", k.aus)
+    am_ende, (_, y) = (T("Am linken Ende"), k.ein) if w.nach > 0 else (T("Am rechten Ende"), k.aus)
     if k.kreis:
-        wie = f"Hebelarm um den Mittelpunkt a = {ort(k.hebel(w.ort, w.kraft))} m"
+        wie = T("Hebelarm um den Mittelpunkt a = {a} m", a=ort(k.hebel(w.ort, w.kraft)))
+    elif w.nach * k.richtung > 0:
+        wie = T("in die Richtung der Bewegung")
     else:
-        wie = f"{'in' if w.nach * k.richtung > 0 else 'gegen'} die Richtung der Bewegung"
+        wie = T("gegen die Richtung der Bewegung")
+    wo = T("in einem Riss") if w.im_riss else T("über dem Gelände")
     # Es greift auf einem Drittel seiner Höhe an.
-    return (f"Am {ende} Ende steht Wasser {'in einem Riss' if w.im_riss else 'über dem Gelände'}, "
-            f"{ort(3.0 * (w.y - y))} m hoch über der Gleitfläche, und drückt waagrecht mit "
-            f"H = {w.H:.1f} kN/m, angreifend auf y = {ort(w.y)} m, {wie}.")
+    return T("{am_ende} steht Wasser {wo}, {hoehe} m hoch über der Gleitfläche, und drückt "
+             "waagrecht mit H = {w.H:.1f} kN/m, angreifend auf y = {y} m, {wie}.",
+             am_ende=am_ende, wo=wo, hoehe=ort(3.0 * (w.y - y)), w=w, y=ort(w.y), wie=wie)
 
 
 def _treibend(k: Gleitkoerper, beben: bool) -> str:
     """Woher die treibenden Kräfte kommen: aus welchen Spalten der Tabelle, und das Wasser."""
     if k.kreis:
-        return ("Treibende Scherkräfte, Summe der Spalte (G + V) · sin α"
-                + (" und der Spalte A · a_A / R" if beben else "")
-                + (", dazu H · a / R des Wassers an den Enden" if k.wasserdruecke else ""))
-    return ("Treibende Kräfte, waagrecht, Summe der Spalte (G + V) · tan α"
-            + (" und der Spalte A" if beben else "")
-            + (", dazu H des Wassers an den Enden, gegen die Bewegung negativ"
-               if k.wasserdruecke else ""))
+        titel = T("Treibende Scherkräfte, Summe der Spalte (G + V) · sin α")
+        if beben:
+            titel = T("{titel} und der Spalte A · a_A / R", titel=titel)
+        if k.wasserdruecke:
+            titel = T("{titel}, dazu H · a / R des Wassers an den Enden", titel=titel)
+        return titel
+    titel = T("Treibende Kräfte, waagrecht, Summe der Spalte (G + V) · tan α")
+    if beben:
+        titel = T("{titel} und der Spalte A", titel=titel)
+    if k.wasserdruecke:
+        titel = T("{titel}, dazu H des Wassers an den Enden, gegen die Bewegung negativ",
+                  titel=titel)
+    return titel
 
 
 def lamellentabelle(k: Gleitkoerper, s: Sicherheit) -> tuple:
@@ -582,9 +617,10 @@ def _grenzen(p: Protokoll, s: Sicherheit) -> None:
     # Ohne Schritte treibt nichts, oder Wände und Anker halten allein: gesucht wurde kein F.
     if s.verfahren is not Lamellenverfahren.FELLENIUS and s.schritte:
         folge = ", ".join(f"{F:.4f}" for F in s.schritte[1:])
-        beginn = (f"Janbu beginnt mit n_α = 1, F = {s.schritte[0]:.4f}," if janbu
-                  else f"Bishop beginnt mit F = {s.schritte[0]:.4f} nach Fellenius")
-        p.text(f"{beginn} und setzt ein, bis sich F um weniger als 0.0001 ändert: {folge}.")
+        beginn = (T("Janbu beginnt mit n_α = 1, F = {s.schritte[0]:.4f},", s=s) if janbu
+                  else T("Bishop beginnt mit F = {s.schritte[0]:.4f} nach Fellenius", s=s))
+        p.text(T("{beginn} und setzt ein, bis sich F um weniger als 0.0001 ändert: {folge}.",
+                 beginn=beginn, folge=folge))
         if not s.gefunden:
             p.warnung(T("{s.verfahren.beschriftung} hat nach 100 Schritten kein festes F gefunden"
                         " – die letzte Zahl gilt.", s=s))
@@ -614,7 +650,7 @@ def _lamellen(nummern: List[int]) -> str:
     """«Lamelle 3» oder «den Lamellen 1, 2 und 7»."""
     if len(nummern) == 1:
         return T("Lamelle {nummern[0]}", nummern=nummern)
-    return f"den Lamellen {', '.join(map(str, nummern[:-1]))} und {nummern[-1]}"
+    return T("den Lamellen {nummern}", nummern=aufgezaehlt([str(n) for n in nummern]))
 
 
 def _auskunft(k: "Gleitergebnis", veraenderliche: bool) -> str:
@@ -624,14 +660,18 @@ def _auskunft(k: "Gleitergebnis", veraenderliche: bool) -> str:
     sie im Nachweis zählen.
     """
     s, c, v = k.bemessung, k.charakteristisch, k.vergleich
-    anderes = (f"; mit Bemessungswerten nach {v.verfahren.beschriftung} F = {_f(v.F)}"
+    anderes = (T("; mit Bemessungswerten nach {v.verfahren.beschriftung} F = {F}", v=v, F=_f(v.F))
                if v is not None else "")
     beben = s.faktoren.erdbeben
-    lasten = " und der Lasten" if veraenderliche and not beben else ""
-    wie = [s.verfahren.beschriftung, *(["im Erdbeben, die Lasten wie im Nachweis"] if beben else []),
-           *(["Wände und Anker wie im Nachweis"] if k.halt else [])]
-    return (f"Zur Auskunft: mit charakteristischen Werten der Festigkeit{lasten} F = {_f(c.F)} "
-            f"({', '.join(wie)}){anderes}.")
+    wie = verbunden([s.verfahren.beschriftung,
+                     *([T("im Erdbeben, die Lasten wie im Nachweis")] if beben else []),
+                     *([T("Wände und Anker wie im Nachweis")] if k.halt else [])], ", ")
+    werte = dict(F=_f(c.F), wie=wie, anderes=anderes)
+    if veraenderliche and not beben:
+        return T("Zur Auskunft: mit charakteristischen Werten der Festigkeit und der Lasten "
+                 "F = {F} ({wie}){anderes}.", **werte)
+    return T("Zur Auskunft: mit charakteristischen Werten der Festigkeit F = {F} ({wie}){anderes}.",
+             **werte)
 
 
 def _f(F: float) -> str:

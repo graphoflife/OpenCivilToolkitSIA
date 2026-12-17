@@ -49,10 +49,9 @@ class Gleiten(Fundamentnachweis):
     def pruefe(self, e: Eingaben, p: Protokoll) -> Ausfuehrung:
         p.titel(T("Gleiten"))
         p.erklaerung(
-            "Die Kraft T in der Sohle muss die Sohlfuge aufnehmen: drainiert durch "
-            "Reibung zwischen Fundament und Boden, undrainiert durch die "
-            "Scherfestigkeit des Bodens. Ein Erdwiderstand vor dem Fundament wird "
-            "nicht angesetzt."
+            T("Die Kraft T in der Sohle muss die Sohlfuge aufnehmen: drainiert durch Reibung "
+              "zwischen Fundament und Boden, undrainiert durch die Scherfestigkeit des Bodens. "
+              "Ein Erdwiderstand vor dem Fundament wird nicht angesetzt.")
         )
         delta = (self._sohlreibung(e, p)
                  if self.fundament.verhalten is Verhalten.DRAINIERT else None)
@@ -74,20 +73,20 @@ class Gleiten(Fundamentnachweis):
         phi_k, k_delta, gamma_phi = e["phi_k"], e["delta_faktor"], e["gamma_phi"]
         delta_k = werte.wert("delta_k", r"\delta_k", Groesse.aus_si(min(
             k_delta.groesse.si * phi_k.groesse.si, math.radians(SOHLREIBUNG_GRENZE)), GRAD), 2,
-            "Sohlreibungswinkel, charakteristisch")
+            T("Sohlreibungswinkel, charakteristisch"))
         p.formel(delta_k, rf"\min\left[@k \cdot @phi_k;\ {SOHLREIBUNG_GRENZE:g}^\circ\right]",
-                 {"k": k_delta, "phi_k": phi_k}, titel="Sohlreibungswinkel, charakteristisch",
+                 {"k": k_delta, "phi_k": phi_k}, titel=T("Sohlreibungswinkel, charakteristisch"),
                  referenz="SIA 267:2013, 8.4.1.1, (27), (28)", name="Reibungswinkel der Sohlfuge")
         delta_d = werte.wert("delta_d", r"\delta_d", Groesse.aus_si(
             math.atan(math.tan(delta_k.groesse.si) / gamma_phi.groesse.si), GRAD), 2,
-            "Sohlreibungswinkel, Bemessungswert")
+            T("Sohlreibungswinkel, Bemessungswert"))
         p.formel(delta_d, r"\arctan\left(\frac{\tan @delta_k}{@gamma_phi}\right)",
                  {"delta_k": delta_k, "gamma_phi": gamma_phi},
-                 titel="Sohlreibungswinkel, Bemessungswert", referenz="SIA 267:2013, 8.5.2.2",
+                 titel=T("Sohlreibungswinkel, Bemessungswert"), referenz="SIA 267:2013, 8.5.2.2",
                  name="Bemessungswert des Sohlreibungswinkels")
         if e.g("c_eff").si > 0.0:
-            p.text("Die Kohäsion zählt in der Sohlfuge nicht: SIA 267:2013, 8.4.1.2, lässt sie "
-                   "nur zu, wo sicher ist, dass sie dauerhaft bleibt.")
+            p.text(T("Die Kohäsion zählt in der Sohlfuge nicht: SIA 267:2013, 8.4.1.2, lässt sie "
+                     "nur zu, wo sicher ist, dass sie dauerhaft bleibt."))
         return delta_d
 
     def _widerstand(self, e: Eingaben, p: Protokoll, zw: Zwischenwerte, N: Wert,
@@ -100,7 +99,7 @@ class Gleiten(Fundamentnachweis):
             b, L, s_u = e["b"], e["L"], e["s_u_d"]
             return self.geteilt(p, zw, "T_Rd", b.groesse.si * L.groesse.si * s_u.groesse.si,
                                 r"@b \cdot @L \cdot @s_u", {"b": b, "L": L, "s_u": s_u},
-                                e["gamma_R"], titel="Gleitwiderstand, undrainiert",
+                                e["gamma_R"], titel=T("Gleitwiderstand, undrainiert"),
                                 referenz="SIA 267:2013, 8.5.2.2, (32)", name="Gleitwiderstand")
         return self.geteilt(p, zw, "T_Rd", N.groesse.si * math.tan(delta.groesse.si),
                             r"@N \cdot \tan @delta", {"N": N, "delta": delta}, e["gamma_R"],

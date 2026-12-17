@@ -39,7 +39,7 @@ class Achsnachweis(Nachweis):
     def __init__(self, pfahl: Pfahl, kombinationen: Sequence[Kombination], *, basis: str,
                  bezuege: Sequence[Eingabebezug]) -> None:
         if not kombinationen:
-            raise ValueError("Ein Pfahlnachweis braucht mindestens eine Kombination.")
+            raise ValueError(T("Ein Pfahlnachweis braucht mindestens eine Kombination."))
         self.pfahl = pfahl
         self.kombinationen = list(kombinationen)
         self.d_ausnutzung = grade_je_fall(basis, self.kombinationen, f"eff,{self.INDEX}",
@@ -59,13 +59,13 @@ class Achsnachweis(Nachweis):
         N = k.N_Ed.si
         if N >= 0.0:
             E = werte.kraft("N_Ed", "N_{Ed}", N, T("Druckkraft am Kopf"))
-            R, was, namen = R_druck, T("Druck"), ("N_Ed", f"R_{self.INDEX},d")
+            R, was, namen = R_druck, T("Druck", zusammenhang="richtung"), ("N_Ed", f"R_{self.INDEX},d")
         else:
-            p.text("N_Ed ist negativ: der Pfahl wird gezogen, mit Z_Ed = −N_Ed.")
+            p.text(T("N_Ed ist negativ: der Pfahl wird gezogen, mit Z_Ed = −N_Ed."))
             E = werte.kraft("Z_Ed", "Z_{Ed}", -N, T("Zugkraft am Kopf"))
-            R, was, namen = R_zug, "Zug", ("Z_Ed", f"R_{self.INDEX},d,Z")
+            R, was, namen = R_zug, T("Zug", zusammenhang="richtung"), ("Z_Ed", f"R_{self.INDEX},d,Z")
         v = Vergleich(E, R)
-        v.bedingung(p, f"Einwirkung gegen Widerstand auf {was}")
+        v.bedingung(p, T("Einwirkung gegen Widerstand auf {was}", was=was))
         v.zeile(p, self.d_ausnutzung[k.name])
         return self.urteil(self.d_ausnutzung[k.name], k.name, v,
                            f"{namen[0]} = {E.formatiert()} kN {'≤' if v.erfuellt else '>'} "

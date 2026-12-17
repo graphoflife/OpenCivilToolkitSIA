@@ -377,7 +377,6 @@ SAETZE: Dict[str, str] = {
     "Zugkraft am Kopf": "[Zugkraft:Sg] in testa",
     "Zuschlag für die Korrosion statt weiteren Schutzes":
         "Sovraspessore per la corrosione invece di un’ulteriore protezione",
-    "\\text{{Druck}}\\ [\\mathrm{{kN}}]": "\\text{{Compressione}}\\ [\\mathrm{{kN}}]",
     (
         "ab Oberkante Terrain bis zum höchsten Grundwasserspiegel; darunter zählt in den Schichten"
         " γ − γ_w"):
@@ -640,4 +639,421 @@ SAETZE: Dict[str, str] = {
     "Gelenk am Kopf, darunter Drehung": "[Gelenk:Sg] in testa, [Verdrehung:sg] al di sotto",
     "Verschiebung des ganzen Pfahls": "[Verschiebung:Sg] di tutto [Pfahl:il]",
     "Pfahl: {name}": "[Pfahl:Sg]: {name}",
+    ", unter Druck": ", a compressione",
+    ", unter Zug": ", a trazione",
+    "Allgemeines Abscheren: mit φ'_k und c'_k.": "[Schub:Sg] generale: con φ'_k e c'_k.",
+    "Auf Zug trägt der Beton nichts.": "A trazione [Beton:il] non porta nulla.",
+    "Bemessungswert auf Druck": "[Bemessungswert:Sg] a compressione",
+    "Bemessungswert auf Zug": "[Bemessungswert:Sg] a trazione",
+    "Bettung quer nahe dem Terrain abgemindert, z ab Terrain":
+        (
+            "[Bettung:Sg] trasversale ridotta vicino alla superficie del terreno, z dalla "
+            "superficie del terreno"),
+    "Bettung quer, je Meter Pfahl": "[Bettung:Sg] trasversale, per metro di [Pfahl:sg]",
+    "Bettungskraft gegen Erdwiderstand": "Reazione del terreno rispetto alla [Erdwiderstand:sg]",
+    "Biegesteifigkeit des Pfahls": "[Biegesteifigkeit:Sg] [Pfahl:del]",
+    (
+        "Biegewiderstand an Stützstellen der Normalkraft, dazwischen linear: er ist in N konkav, "
+        "die Gerade liegt darunter"):
+        (
+            "[Biegewiderstand:Sg] nei punti di interpolazione [Normalkraft:del], lineare nel "
+            "mezzo: è concava in N, la retta sta al di sotto"),
+    "Biegewiderstand des Pfahls im Bruch": "[Biegewiderstand:Sg] [Pfahl:del] a [Bruch:sg]",
+    "Biegewiderstand des Pfahls im Bruch, mit f_ck und f_yk":
+        "[Biegewiderstand:Sg] [Pfahl:del] a [Bruch:sg], con f_ck e f_yk",
+    "Biegewiderstand dort, η_i · M_Rd({mit} / η_i), zwischen den Stützstellen gelesen":
+        (
+            "[Biegewiderstand:Sg] in quel punto, η_i · M_Rd({mit} / η_i), letta tra i punti di "
+            "interpolazione"),
+    (
+        "Biegewiderstand im Bruch, der kleinere: dazwischen ist er nicht kleiner, die Fläche der "
+        "Widerstände ist konvex"):
+        (
+            "[Biegewiderstand:Sg] a [Bruch:sg], la minore: nel mezzo non è minore, la superficie "
+            "delle [Widerstand:pl] è convessa"),
+    "Breite des Stegs": "Larghezza [Steg:del]",
+    (
+        "Breite des Stegs: die Sehne des Kreises auf der Höhe des Druckgurts, die kleinste "
+        "zwischen den Gurten"):
+        (
+            "Larghezza [Steg:del]: la corda del cerchio all’altezza del corrente compresso, la "
+            "minore tra i correnti"),
+    "Brüche": "[Bruch:Pl]",
+    "Charakteristischer äusserer Widerstand": "[Widerstand:Sg] esterna caratteristica",
+    "Dehnsteifigkeit des Pfahls": "[Steifigkeit:Sg] assiale [Pfahl:del]",
+    "Dehnung im Bruchzustand auf {was}": "[Dehnung:Sg] a [Bruch:sg] a {was}",
+    "Dehnung im Bruchzustand auf {was}, über den Querschnitt gleich":
+        "[Dehnung:Sg] a [Bruch:sg] a {was}, uniforme sulla [Querschnitt:sg]",
+    "Der Fuss drückt nur: auf Zug hat er keine Feder.":
+        "Il piede lavora solo a compressione: a trazione non ha alcuna molla.",
+    (
+        "Der Fuss steht in {tiefe} m unter Terrain in Schicht {nummer}, {schicht.name}; sie reicht"
+        " noch {rest} m tiefer."):
+        (
+            "Il piede si trova {tiefe} m sotto la superficie del terreno nello strato {nummer}, "
+            "{schicht.name}; esso prosegue ancora {rest} m più in basso."),
+    "Der Fuss trägt nicht: er hat keine Feder.": "Il piede non porta: non ha alcuna molla.",
+    "Der Fuss trägt nicht: nur der Mantel.": "Il piede non porta: solo il fusto.",
+    (
+        "Der Pfahl gibt seine Last über den Mantel und den Fuss an den Boden ab. Am Mantel reibt "
+        "er an jeder Schicht, durch die er geht; am Fuss drückt er auf die Schicht, in der er "
+        "steht. Die Summe ist der charakteristische äussere Widerstand. Auf Zug trägt nur der "
+        "Mantel. Der Bemessungswert folgt mit zwei Faktoren der Norm: der Umrechnungsfaktor η_a "
+        "sagt, wie verlässlich der Widerstand bestimmt ist – aus einer Berechnung am wenigsten, "
+        "aus einem statischen Versuch am meisten –, der Widerstandsbeiwert γ_M,a deckt die "
+        "Streuung des Bodens und der Ausführung."):
+        (
+            "[Pfahl:Il] trasmette il suo [Last:sg] al terreno attraverso il fusto e il piede. "
+            "Lungo il fusto attrita contro ogni strato che attraversa; al piede preme sullo strato"
+            " in cui si trova. La somma è la [Widerstand:sg] esterna caratteristica. A trazione "
+            "porta solo il fusto. [Bemessungswert:Il] risulta da due fattori [Norm:del]: il "
+            "fattore di conversione η_a dice quanto affidabilmente è determinata la "
+            "[Widerstand:sg] – meno da [Berechnung:un], più da una prova statica –, "
+            "[Widerstandsbeiwert:il] γ_M,a copre la dispersione del terreno e dell’esecuzione."),
+    "Der Pfahl ist nicht gehalten: keine Bettung und keine Feder am Fuss.":
+        "[Pfahl:Il] non è trattenuto: [Bettung:nessun] e nessuna molla al piede.",
+    (
+        "Der Pfahl selbst muss die Kraft tragen, die er an den Boden abgibt. Sein Querschnitt "
+        "trägt sie nach SIA 262: ganz gestaucht oder ganz gedehnt, jeder Werkstoff mit seinem "
+        "Gesetz und bis zu seiner Grenze. Ganz gedrückt darf der Beton nur bis −ε_c1d gestaucht "
+        "werden, und der Stahl darin nicht weiter. Der Umrechnungsfaktor η_i deckt, was die "
+        "Herstellung im Boden dem Querschnitt antun kann, ohne dass man es sieht: Fehlstellen im "
+        "Beton, verschobene Bewehrung."):
+        (
+            "[Pfahl:Il] stesso deve portare la forza che trasmette al terreno. La sua "
+            "[Querschnitt:sg] la porta secondo la SIA 262: interamente accorciata o interamente "
+            "allungata, ogni [Werkstoff:sg] con la sua legge e fino al suo limite. Interamente "
+            "compresso, [Beton:il] può essere accorciato solo fino a −ε_c1d, e l’acciaio al suo "
+            "interno non oltre. Il fattore di conversione η_i copre ciò che la realizzazione nel "
+            "terreno può causare alla [Querschnitt:sg] senza che lo si veda: difetti [Beton:nel], "
+            "[Bewehrung:sg] spostata."),
+    (
+        "Der Pfahl trägt die Querkraft wie der Steg eines Balkens: schräge Druckdiagonalen im "
+        "Beton, die Wendel als Zugglied, die Längsstäbe als Gurt."):
+        (
+            "[Pfahl:Il] porta la [Querkraft:sg] come [Steg:il] di [Balken:un]: [Druckdiagonale:pl]"
+            " inclinate [Beton:nel], la spirale come tirante, le barre longitudinali come "
+            "corrente."),
+    "Der ganze Pfahl verschoben": "Tutto [Pfahl:il] spostato",
+    "Der innere Widerstand quer braucht eine Kombination, die den Pfahl quer belastet.":
+        (
+            "La [Widerstand:sg] interna trasversale richiede una combinazione che solleciti "
+            "[Pfahl:il] trasversalmente."),
+    "Der kleinste Bruch: {bruch.was}": "La [Bruch:sg] minima: {bruch.was}",
+    "Der äussere Widerstand quer braucht eine Kombination, die den Pfahl quer belastet.":
+        (
+            "La [Widerstand:sg] esterna trasversale richiede una combinazione che solleciti "
+            "[Pfahl:il] trasversalmente."),
+    "Die Brüche an ihrer ungünstigsten Lage, s ab Kopf":
+        "Le [Bruch:pl] nella loro posizione più sfavorevole, s dalla testa",
+    (
+        "Die {zahl} Stäbe liegen gleichmässig auf diesem Kreis; sie verdrängen den Beton, in dem "
+        "sie liegen."):
+        (
+            "Le {zahl} barre sono distribuite uniformemente su questo cerchio; esse sostituiscono "
+            "[Beton:il] in cui si trovano."),
+    "Drehfeder, Kopf nicht verschoben: aus k_h = K_HH − K_HM² / K_MM":
+        "Molla rotazionale, testa non spostata: da k_h = K_HH − K_HM² / K_MM",
+    "Druck|richtung": "compressione",
+    "Zug|richtung": "trazione",
+    "Ein Pfahlnachweis braucht mindestens eine Kombination.":
+        "[Nachweis:Un] di [Pfahl:sg] richiede almeno una combinazione.",
+    "Einbindung in die Schicht am Fuss": "Penetrazione nello strato al piede",
+    (
+        "Eingespannter Kopf: ein Gelenk am Kopf und darunter der Pfahl um s_r gedreht, oder ein "
+        "zweites Gelenk in s_h; s ab Kopf"):
+        (
+            "Testa incastrata: [Gelenk:un] in testa e sotto [Pfahl:il] ruotato attorno a s_r, "
+            "oppure una seconda [Gelenk:sg] in s_h; s dalla testa"),
+    "Einwirkung gegen Widerstand auf {was}":
+        "[Einwirkung:Sg] rispetto alla [Widerstand:sg] a {was}",
+    "Einzugeben ist der kleinste Querschnitt längs des Pfahls (SIA 267:2013, 9.5.2.4.5).":
+        "Va inserita la [Querschnitt:sg] minima lungo [Pfahl:il] (SIA 267:2013, 9.5.2.4.5).",
+    (
+        "Erddruck drainiert, vorne passiv und hinten aktiv: wirksame Spannungen, ohne Reibung am "
+        "Pfahl"):
+        (
+            "[Erddruck:Sg] drenata, passiva davanti e attiva dietro: [Spannung:pl] efficaci, senza"
+            " attrito [Pfahl:sul]"),
+    "Erddruck undrainiert, vorne passiv und hinten aktiv: totale Spannungen":
+        "[Erddruck:Sg] non drenata, passiva davanti e attiva dietro: [Spannung:pl] totali",
+    (
+        "Erdwiderstand am Pfahl, charakteristisch, z ab Terrain – geteilt an den Schichten, am "
+        "Wasser und wo e_a null wird"):
+        (
+            "[Erdwiderstand:Sg] [Pfahl:sul], caratteristica, z dalla superficie del terreno – "
+            "suddivisa agli strati, all’acqua e dove e_a si annulla"),
+    "Erdwiderstand dort, charakteristisch": "[Erdwiderstand:Sg] in quel punto, caratteristica",
+    (
+        "Es trägt nur das Tragglied aus Stahl, aussen um die Abrostung Δt verkleinert (SIA "
+        "267:2013, 9.5.2.4.8; 9.6.1.5.2)."):
+        (
+            "Porta solo l’elemento portante in acciaio, ridotto all’esterno [Abrostung:del] Δt "
+            "(SIA 267:2013, 9.5.2.4.8; 9.6.1.5.2)."),
+    "Feder am Fuss": "Molla al piede",
+    "Feder am Fuss, in Schicht {nummer}: A_b · R / D mit R = {R} · E_s,k":
+        "Molla al piede, nello strato {nummer}: A_b · R / D con R = {R} · E_s,k",
+    "Feder am Mantel je Meter Pfahl, für Bohrpfähle":
+        "Molla sul fusto per metro di [Pfahl:sg], per [Bohrpfahl:i]",
+    "Federn am Kopf": "Molle in testa",
+    "Federn je Schicht, charakteristisch, ohne Abminderung":
+        "Molle per strato, caratteristiche, senza riduzione",
+    "Fläche der Längsbewehrung": "Area [Längsbewehrung:del]",
+    "Fläche des Fusses": "Area del piede",
+    "Fläche des Pfahlquerschnitts": "Area [Querschnitt:del] [Pfahl:del]",
+    "Fläche des Tragrohrs": "Area [Rohr:del]",
+    "Fläche des Tragrohrs nach der Abrostung": "Area [Rohr:del] dopo la [Abrostung:sg]",
+    "Fläche des Tragstabs": "Area della barra piena",
+    "Fläche des Tragstabs nach der Abrostung": "Area della barra piena dopo la [Abrostung:sg]",
+    "Form- und Tiefenfaktor": "Fattore di forma e di profondità",
+    "Form- und Tiefenfaktor, abgelesen nach φ'_k und h/D":
+        "Fattore di forma e di profondità, letto in funzione di φ'_k e h/D",
+    (
+        "Frei drehbarer Kopf: der ganze Pfahl um s_r gedreht, oder ein Gelenk in s_h; s ab Kopf, e"
+        " = M_Ed / H_Ed"):
+        (
+            "Testa libera di ruotare: tutto [Pfahl:il] ruotato attorno a s_r, oppure [Gelenk:un] "
+            "in s_h; s dalla testa, e = M_Ed / H_Ed"),
+    "Gebetteter Stab: längs die Setzung w, quer die Verschiebung y":
+        (
+            "[Stab:Sg] su [Bettung:un]: in senso assiale [Setzung:il] w, in senso trasversale "
+            "[Verschiebung:il] y"),
+    (
+        "Gelöst mit finiten Elementen: Knoten an jeder Grenze einer Schicht und bei t_red, "
+        "dazwischen gleich weit, längs mit linearem, quer mit kubischem Ansatz; die abgeminderte "
+        "Bettung wächst in jedem Element linear. Mit dem charakteristischen Verformungsmodul (SIA "
+        "267:2013, 5.3.2.8), unter einer Probelast von 1 MN am Kopf – das System ist linear, jede "
+        "Last gibt dieselbe Feder."):
+        (
+            "Risolto con elementi finiti: [Knoten:pl] a ogni limite di strato e a t_red, "
+            "equidistanti nel mezzo, con funzioni di forma lineari in senso assiale e cubiche in "
+            "senso trasversale; la [Bettung:sg] ridotta cresce linearmente in ogni elemento. Con "
+            "il modulo di [Verformung:sg] caratteristico (SIA 267:2013, 5.3.2.8), sotto [Last:un] "
+            "di prova di 1 MN in testa – il sistema è lineare, ogni [Last:sg] dà la stessa molla."),
+    "H_Ed ist negativ: der Widerstand quer gilt in beide Richtungen, es zählt der Betrag.":
+        (
+            "H_Ed è negativo: la [Widerstand:sg] trasversale vale in entrambe le direzioni, conta "
+            "il valore assoluto."),
+    "Hebelarm der inneren Kräfte": "[Hebelarm:Sg] delle forze interne",
+    "Innerer Pfahlwiderstand quer": "[Widerstand:Sg] interna trasversale [Pfahl:del]",
+    "Innerer Widerstand quer": "[Widerstand:Sg] interna trasversale",
+    "Innerer Widerstand quer – {k.name}": "[Widerstand:Sg] interna trasversale – {k.name}",
+    "Innerer Widerstand quer – {pfahl.name}": "[Widerstand:Sg] interna trasversale – {pfahl.name}",
+    (
+        "Je Mechanismus leistet die Last dieselbe Arbeit, die Boden und Gelenke verzehren. s_r und"
+        " s_h liegen dort, wo H am kleinsten wird, gesucht auf Knoten höchstens 1 cm auseinander; "
+        "unter einem Gelenk steht der Pfahl still. Der kleinste Bruch ist R_tr,k."):
+        (
+            "Per ogni meccanismo [Last:il] compie lo stesso lavoro che il terreno e [Gelenk:i] "
+            "dissipano. s_r e s_h si trovano dove H diventa minimo, cercati su [Knoten:pl] "
+            "distanti al massimo 1 cm; sotto [Gelenk:un] [Pfahl:il] resta fermo. La [Bruch:sg] "
+            "minima è R_tr,k."),
+    (
+        "K_HH, K_HM und K_MM bilden die Steifigkeitsmatrix des Kopfs: H = K_HH · y + K_HM · θ, M ="
+        " K_HM · y + K_MM · θ. Das Moment dreht wie H, wenn es über dem Kopf angreift; K_HM ist "
+        "darum negativ."):
+        (
+            "K_HH, K_HM e K_MM formano la matrice di [Steifigkeit:sg] della testa: H = K_HH · y + "
+            "K_HM · θ, M = K_HM · y + K_MM · θ. [Moment:Il] ruota nello stesso verso di H quando "
+            "agisce sopra la testa; K_HM è quindi negativo."),
+    "Keine Kombination belastet den Pfahl quer.":
+        "Nessuna combinazione sollecita [Pfahl:il] trasversalmente.",
+    "Kohäsion am Fuss": "[Kohäsion:Sg] al piede",
+    "Kohäsion für örtliches Abscheren": "[Kohäsion:Sg] per [Schub:il] locale",
+    "Kopplung: das Moment am eingespannten Kopf je Verschiebung":
+        "Accoppiamento: [Moment:il] in testa incastrata per [Verschiebung:sg] unitario",
+    "Länge der Elemente, höchstens": "Lunghezza degli elementi, al massimo",
+    "Längs: Setzung des Kopfs und Kraft am Fuss":
+        "Assiale: [Setzung:sg] della testa e forza al piede",
+    "Längszugkraft aus der Querkraft": "[Zugkraft:Sg] longitudinale dovuta alla [Querkraft:sg]",
+    "Längszugkraft aus der Querkraft, je zur Hälfte an beiden Gurten: ein Zug in der Achse":
+        (
+            "[Zugkraft:Sg] longitudinale dovuta alla [Querkraft:sg], per metà a ciascun corrente: "
+            "una trazione [Achse:nel]"),
+    "Mantelreibung drainiert, σ'_v in der Mitte des Stücks":
+        "[Mantelreibung:Sg] drenato, σ'_v al centro del tratto",
+    "Mantelreibung je Stück": "[Mantelreibung:Sg] per tratto",
+    "Mantelreibung undrainiert": "[Mantelreibung:Sg] non drenato",
+    "Mantelreibung über die Länge": "[Mantelreibung:Sg] lungo la lunghezza",
+    "Mantelwiderstand": "[Widerstand:Sg] del fusto",
+    "Materialwiderstand auf Druck: Beton ohne die Stäbe, dazu die Stäbe":
+        "[Widerstand:Sg] [Material:del] a compressione: [Beton:sg] senza le barre, più le barre",
+    "Materialwiderstand auf {was}": "[Widerstand:Sg] [Material:del] a {was}",
+    "Materialwiderstand auf {was}: nur der Stahl":
+        "[Widerstand:Sg] [Material:del] a {was}: solo l’acciaio",
+    "Moment am eingespannten Kopf unter H = 1 MN": "[Moment:Sg] in testa incastrata sotto H = 1 MN",
+    "Moment gegen Biegewiderstand": "[Moment:Sg] rispetto alla [Biegewiderstand:sg]",
+    "N_Ed ist negativ: der Pfahl wird gezogen, mit Z_Ed = −N_Ed.":
+        "N_Ed è negativo: [Pfahl:il] è teso, con Z_Ed = −N_Ed.",
+    "Normalkraft dort, Druck positiv": "[Normalkraft:Sg] in quel punto, compressione positiva",
+    "Normalkraft mit der Längszugkraft": "[Normalkraft:Sg] con la [Zugkraft:sg] longitudinale",
+    "Normalkraft, mit der der Querschnitt biegt":
+        "[Normalkraft:Sg] con cui la [Querschnitt:sg] si inflette",
+    "Oberkante der Schicht {i}": "Limite superiore dello strato {i}",
+    "Pfahlsteifigkeit": "[Steifigkeit:Sg] [Pfahl:del]",
+    (
+        "Quer zur Achse hält den Pfahl der Boden neben ihm. Gibt der Boden nach, dreht oder "
+        "verschiebt sich der ganze Pfahl, oder er knickt in einem Gelenk, wo das Moment so gross "
+        "wird, wie er tragen kann. Die Querkraft, bei der das zuerst geschieht, ist der "
+        "charakteristische Widerstand quer; der Bemessungswert folgt wie längs mit η_a und γ_M,a. "
+        "Dazu darf der Pfahl den Boden nirgends stärker drücken, als dieser hält: die "
+        "Bettungskraft aus der Steifigkeit gegen den Erdwiderstand, in jeder Tiefe."):
+        (
+            "Trasversalmente [Achse:al], [Pfahl:il] è trattenuto dal terreno accanto. Se il "
+            "terreno cede, tutto [Pfahl:il] ruota o si sposta, oppure si piega in [Gelenk:un] dove"
+            " [Moment:il] raggiunge quanto può portare. La [Querkraft:sg] alla quale ciò avviene "
+            "per primo è la [Widerstand:sg] trasversale caratteristica; [Bemessungswert:il] segue "
+            "come in senso assiale con η_a e γ_M,a. Inoltre [Pfahl:il] non deve premere in nessun "
+            "punto il terreno più di quanto esso regga: la reazione del terreno dalla "
+            "[Steifigkeit:sg] rispetto alla [Erdwiderstand:sg], a ogni profondità."),
+    "Quer: am Kopf und die grössten Werte über die Tiefe, z ab Terrain":
+        (
+            "Trasversale: in testa e i valori massimi lungo la profondità, z dalla superficie del "
+            "terreno"),
+    "Querkraft am Kopf, als Betrag": "[Querkraft:Sg] in testa, in valore assoluto",
+    "Querkraft gegen Querkraftwiderstand": "[Querkraft:Sg] rispetto alla [Querkraftwiderstand:sg]",
+    "Querkraft gegen Widerstand quer": "[Querkraft:Sg] rispetto alla [Widerstand:sg] trasversale",
+    "Querkraftwiderstand des Tragglieds: der Stahl fliesst auf Schub bei f_yd / √3":
+        (
+            "[Querkraftwiderstand:Sg] dell’elemento portante: l’acciaio snerva a [Schub:sg] a f_yd"
+            " / √3"),
+    "Querschnitt der Wendel": "[Querschnitt:Sg] della spirale",
+    "Querschnitt des Tragglieds": "[Querschnitt:Sg] dell’elemento portante",
+    "Querschnitt des Tragglieds nach der Abrostung – aus dem inneren Widerstand":
+        (
+            "[Querschnitt:Sg] dell’elemento portante dopo la [Abrostung:sg] – dalla "
+            "[Widerstand:sg] interna"),
+    (
+        "R_a,k ist eingegeben, Grundlage: {grundlage}. Er ist der kleinste gemessene Wert (SIA "
+        "267:2013, 9.4.4.1.6)."):
+        (
+            "R_a,k è inserito, base: {grundlage}. È il valore minimo misurato (SIA 267:2013, "
+            "9.4.4.1.6)."),
+    "Radius des Bewehrungskreises": "Raggio del cerchio [Bewehrung:del]",
+    "Radius des Kreises, auf dem die Längsstäbe liegen":
+        "Raggio del cerchio su cui si trovano le barre longitudinali",
+    "Radius des Kreises, auf dem die Längsstäbe liegen – aus dem inneren Widerstand":
+        (
+            "Raggio del cerchio su cui si trovano le barre longitudinali – dalla [Widerstand:sg] "
+            "interna"),
+    "Reibungswinkel am Fuss": "[Reibungswinkel:Sg] al piede",
+    "Reibungswinkel für örtliches Abscheren": "[Reibungswinkel:Sg] per [Schub:il] locale",
+    "Spannung im Beton auf Druck, als Betrag":
+        "[Spannung:Sg] [Beton:nel] a compressione, in valore assoluto",
+    "Spitzendruck, drainiert": "[Spitzendruck:Sg], drenata",
+    "Spitzendruck, undrainiert": "[Spitzendruck:Sg], non drenata",
+    "Spitzenwiderstand": "[Widerstand:Sg] al piede",
+    "Statische Höhe des Pfahls": "[statische Höhe:Sg] [Pfahl:del]",
+    "Statische Höhe: bis zum Schwerpunkt der Stäbe in der gezogenen Hälfte":
+        "[statische Höhe:Sg]: fino [Schwerpunkt:al] delle barre nella metà tesa",
+    "Steifigkeit – {pfahl.name}": "[Steifigkeit:Sg] – {pfahl.name}",
+    "Tiefe des Fusses": "Profondità del piede",
+    "Tiefe unter Terrain, wo das Moment dem Biegewiderstand am nächsten kommt":
+        (
+            "Profondità sotto la superficie del terreno dove [Moment:il] si avvicina di più alla "
+            "[Biegewiderstand:sg]"),
+    "Tiefe unter Terrain, wo die Bettungskraft dem Erdwiderstand am nächsten kommt":
+        (
+            "Profondità sotto la superficie del terreno dove la reazione del terreno si avvicina "
+            "di più alla [Erdwiderstand:sg]"),
+    "Tiefe unter Terrain, wo die Querkraft dem Widerstand am nächsten kommt":
+        (
+            "Profondità sotto la superficie del terreno dove la [Querkraft:sg] si avvicina di più "
+            "alla [Widerstand:sg]"),
+    "Tragfähigkeitsfaktor undrainiert, abgelesen nach L/D, höchstens 9":
+        "[Tragfähigkeitsfaktor:Sg] non drenato, letto in funzione di L/D, al massimo 9",
+    "Tragfähigkeitsfaktor, undrainiert": "[Tragfähigkeitsfaktor:Sg], non drenato",
+    "Umfang des Pfahls": "Perimetro [Pfahl:del]",
+    "Verformungen und Schnittkräfte je Kombination":
+        "[Verformung:Pl] e [Schnittgrösse:pl] per combinazione",
+    "Verformungsmodul der Tragsicherheit: hier führt zu wenig Steifigkeit zum Versagen":
+        (
+            "Modulo di [Verformung:sg] per la [Tragsicherheit:sg]: qui una [Steifigkeit:sg] troppo"
+            " bassa porta [Bruch:al]"),
+    "Verschiebung des eingespannten Kopfs unter H = 1 MN":
+        "[Verschiebung:Sg] della testa incastrata sotto H = 1 MN",
+    "Verschiebung des frei drehbaren Kopfs unter H = 1 MN":
+        "[Verschiebung:Sg] della testa libera di ruotare sotto H = 1 MN",
+    "Widerstand der Druckdiagonalen": "[Widerstand:Sg] [Druckdiagonale:dei]",
+    "Widerstand der Druckdiagonalen{wo}": "[Widerstand:Sg] [Druckdiagonale:dei]{wo}",
+    "Widerstand der Wendel": "[Widerstand:Sg] della spirale",
+    "Widerstand der Wendel{wo}: 70 % senkrechter Bügel":
+        "[Widerstand:Sg] della spirale{wo}: 70 % di [Bügel:pl] verticali",
+    "Widerstandsbeiwert quer": "[Widerstandsbeiwert:Sg] trasversale",
+    "Wirksame Schubfläche": "Area di [Schub:sg] efficace",
+    "Wirksame Schubfläche des runden Tragglieds":
+        "Area di [Schub:sg] efficace dell’elemento portante circolare",
+    "Wirksame Spannung am Fuss": "[Spannung:Sg] efficace al piede",
+    "Wirksame Spannung aus dem Gewicht des Bodens darüber":
+        "[Spannung:Sg] efficace dovuta al peso del terreno soprastante",
+    (
+        "h/D = {h_d:.2f} liegt ausserhalb von Bild 12.4 ({von:g} bis {bis:g}): X gilt am Rand, zu "
+        "gross."):
+        (
+            "h/D = {h_d:.2f} è al di fuori della fig. 12.4 (da {von:g} a {bis:g}): X vale al "
+            "limite, troppo grande."),
+    "h/D = {h_d:.2f} liegt ausserhalb von Bild 12.4 ({von:g} bis {bis:g}): X gilt am Rand.":
+        "h/D = {h_d:.2f} è al di fuori della fig. 12.4 (da {von:g} a {bis:g}): X vale al limite.",
+    (
+        "φ'_k = {phi:.1f}° liegt ausserhalb von Bild 12.4 ({von:g}° bis {bis:g}°): X gilt am Rand,"
+        " zu gross."):
+        (
+            "φ'_k = {phi:.1f}° è al di fuori della fig. 12.4 (da {von:g}° a {bis:g}°): X vale al "
+            "limite, troppo grande."),
+    "φ'_k = {phi:.1f}° liegt ausserhalb von Bild 12.4 ({von:g}° bis {bis:g}°): X gilt am Rand.":
+        (
+            "φ'_k = {phi:.1f}° è al di fuori della fig. 12.4 (da {von:g}° a {bis:g}°): X vale al "
+            "limite."),
+    "z = {z:g} m liegt unter der untersten Schicht.":
+        "z = {z:g} m si trova sotto lo strato più profondo.",
+    "Äusserer Widerstand auf Druck, charakteristisch":
+        "[Widerstand:Sg] esterna a compressione, caratteristica",
+    "Äusserer Widerstand auf Zug, charakteristisch: nur der Mantel":
+        "[Widerstand:Sg] esterna a trazione, caratteristica: solo il fusto",
+    "Äusserer Widerstand quer – {k.name}": "[Widerstand:Sg] esterna trasversale – {k.name}",
+    "Äusserer Widerstand quer – {pfahl.name}": "[Widerstand:Sg] esterna trasversale – {pfahl.name}",
+    "Äusserer Widerstand quer, charakteristisch":
+        "[Widerstand:Sg] esterna trasversale, caratteristica",
+    (
+        "Örtliches Abscheren: bis der Boden am Fuss ganz bricht, müsste sich der Pfahl stark "
+        "setzen. Darum zählen nur 2/3 von φ'_k und c'_k ({kap})."):
+        (
+            "[Schub:Sg] locale: prima che il terreno al piede si rompa del tutto, [Pfahl:il] "
+            "dovrebbe cedere fortemente. Per questo contano solo 2/3 di φ'_k e c'_k ({kap})."),
+    (
+        "Auf Zug trägt nur der Mantel, mit derselben Mantelreibung wie auf Druck – nach Vorgabe, "
+        "nicht nachgeschlagen. Ein Zugpfahl muss die Zugkraft über seine ganze Länge tragen (SIA "
+        "267:2013, 9.5.3.4.2)."):
+        (
+            "A trazione porta solo il fusto, con lo stesso [Mantelreibung:sg] che a compressione –"
+            " per impostazione, non verificato [Norm:nel]. [Pfahl:Un] a trazione deve portare "
+            "[Zugkraft:il] su tutta la sua lunghezza (SIA 267:2013, 9.5.3.4.2)."),
+    (
+        "Der Pfahl steht im Boden wie ein Stab auf Federn. Längs halten ihn die Reibung am Mantel "
+        "und der Druck am Fuss, quer drückt er gegen den Boden neben sich. Wie stark die Federn "
+        "sind, folgt aus dem Verformungsmodul der Schichten: am Mantel und am Fuss nach Cassan, "
+        "quer nach der Norm. Die Federn am Kopf – wie weit er sich unter einer Last setzt, "
+        "verschiebt und dreht – braucht das Modell des Tragwerks darüber; sie gelten mit dem "
+        "charakteristischen Modul. Für die Schnittkräfte rechnet die Norm mit einem kleineren: in "
+        "weicherem Boden weicht der Pfahl weiter aus und biegt sich stärker."):
+        (
+            "[Pfahl:Il] sta nel terreno come [Stab:un] su molle. In senso assiale lo trattengono "
+            "l’attrito sul fusto e la pressione al piede; in senso trasversale preme contro il "
+            "terreno accanto. La rigidità delle molle deriva dal modulo di [Verformung:sg] degli "
+            "strati: al fusto e al piede secondo Cassan, in senso trasversale secondo [Norm:il]. "
+            "Le molle in testa – quanto essa cede, si sposta e ruota sotto [Last:un] – servono "
+            "alla modellazione [Tragwerk:del] soprastante; valgono con il modulo caratteristico. "
+            "Per [Schnittgrösse:i] [Norm:il] usa un modulo minore: in un terreno più tenero "
+            "[Pfahl:il] cede di più e si inflette maggiormente."),
+    "Erdwiderstand je Meter Pfahl: vor dem schmalen Pfahl auf der dreifachen Breite":
+        (
+            "[Erdwiderstand:Sg] per metro di [Pfahl:sg]: davanti [Pfahl:al] stretto, su una "
+            "larghezza tripla"),
+    "Hebel des Moments über dem Kopf": "[Hebelarm:Sg] [Moment:del] sopra la testa",
+    "Ohne Querkraft am Kopf kein Widerstand quer: das Moment allein prüft nur die Bettungskraft.":
+        (
+            "Senza [Querkraft:sg] in testa, [Widerstand:nessun] trasversale: [Moment:il] da solo "
+            "controlla solo la reazione del terreno."),
+    "Querschnitt der Wendel: sie kreuzt den Schnitt zweimal":
+        "[Querschnitt:Sg] della spirale: essa taglia la [Schnitt:sg] in due punti",
 }

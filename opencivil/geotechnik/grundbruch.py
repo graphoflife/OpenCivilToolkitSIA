@@ -204,19 +204,18 @@ class Grundbruch(Fundamentnachweis):
 
     def _drainiert(self, e: Eingaben, p: Protokoll) -> Grundbruchbefund:
         p.erklaerung(
-            "Unter der Sohle bildet sich beim Grundbruch ein Gleitkörper, der den "
-            "Boden seitlich hinaus und nach oben drückt. Die erweiterte "
-            "Tragfähigkeitsformel setzt seinen Widerstand aus drei Teilen zusammen: "
-            "der Kohäsion, der seitlichen Auflast neben dem Fundament und dem "
-            "Gewicht des Gleitkörpers – je mit einem Tragfähigkeitsfaktor und den "
-            "Korrekturen für Form, Tiefe, Lastneigung, Geländeneigung und "
-            "Sohlneigung."
+            T("Unter der Sohle bildet sich beim Grundbruch ein Gleitkörper, der den Boden "
+              "seitlich hinaus und nach oben drückt. Die erweiterte Tragfähigkeitsformel setzt "
+              "seinen Widerstand aus drei Teilen zusammen: der Kohäsion, der seitlichen Auflast "
+              "neben dem Fundament und dem Gewicht des Gleitkörpers – je mit einem "
+              "Tragfähigkeitsfaktor und den Korrekturen für Form, Tiefe, Lastneigung, "
+              "Geländeneigung und Sohlneigung.")
         )
         p.ansatz(
             r"\sigma_f = c \, N_c s_c d_c i_c g_c b_c + \sigma_{v,0} \, N_q s_q d_q i_q g_q b_q"
             r" + \tfrac{1}{2} \gamma_G \, b \, N_{\gamma} s_{\gamma} d_{\gamma} i_{\gamma}"
             r" g_{\gamma} b_{\gamma} \qquad N_{Rd} = \frac{\sigma_f \cdot b \cdot L}{\gamma_R}",
-            titel="Erweiterte Tragfähigkeitsformel", referenz=KAP_FORMEL,
+            titel=T("Erweiterte Tragfähigkeitsformel"), referenz=KAP_FORMEL,
             name="Erweiterte Tragfähigkeitsformel")
         werte = Zwischenwerte(self.id)
         phi, b, L, t = e["phi_eff"], e["b"], e["L"], e["t"]
@@ -227,28 +226,28 @@ class Grundbruch(Fundamentnachweis):
         N_q, N_c = tragfaehigkeitsfaktoren(p, werte, phi)
         n_q = N_q.groesse.si
         N_g = werte.zahl("N_gamma", r"N_{\gamma}", 1.8 * (n_q - 1.0) * tan_phi,
-                         "Tragfähigkeitsfaktor des Gleitkörpergewichts", stellen=2)
+                         T("Tragfähigkeitsfaktor des Gleitkörpergewichts"), stellen=2)
         p.formel(N_g, r"1.8 \cdot \left(@N_q - 1\right) \cdot \tan @phi",
-                 {"N_q": N_q, "phi": phi}, titel="Tragfähigkeitsfaktor des Gleitkörpergewichts",
+                 {"N_q": N_q, "phi": phi}, titel=T("Tragfähigkeitsfaktor des Gleitkörpergewichts"),
                  referenz=KAP_FAKTOREN, name="Tragfähigkeitsfaktor N_γ")
 
         # -- Gleitkörper und Grundwasser ----------------------------------------
-        p.titel("Gleitkörper und Grundwasser", ebene=3)
+        p.titel(T("Gleitkörper und Grundwasser"), ebene=3)
         halb = math.pi / 4 + phi.groesse.si / 2
         L_gl = werte.wert("L_gl", "L_{Gl}", Groesse.aus_si(
             b.groesse.si * math.tan(halb) * math.exp(math.pi / 2 * tan_phi), M), 2,
-            "Reichweite des Gleitkörpers neben dem Fundament")
+            T("Reichweite des Gleitkörpers neben dem Fundament"))
         p.formel(L_gl, r"@b \cdot \tan\left(45^\circ + \frac{@phi}{2}\right) \cdot "
                        r"e^{\frac{\pi}{2} \tan @phi}", {"b": b, "phi": phi},
-                 titel="Reichweite des Gleitkörpers", referenz=KAP_FORMEL,
+                 titel=T("Reichweite des Gleitkörpers"), referenz=KAP_FORMEL,
                  name="Reichweite des Gleitkörpers")
         H_gl = werte.wert("H_gl", "H_{Gl}", Groesse.aus_si(
             b.groesse.si * math.cos(phi.groesse.si) / (2.0 * math.cos(halb))
-            * math.exp(halb * tan_phi), M), 2, "Tiefe des Gleitkörpers unter der Sohle")
+            * math.exp(halb * tan_phi), M), 2, T("Tiefe des Gleitkörpers unter der Sohle"))
         p.formel(H_gl, r"@b \cdot \frac{\cos @phi}{2 \cos\left(45^\circ + \frac{@phi}{2}\right)}"
                        r" \cdot e^{\frac{\pi}{180^\circ}\left(45^\circ + \frac{@phi}{2}\right)"
                        r" \tan @phi}", {"b": b, "phi": phi},
-                 titel="Tiefe des Gleitkörpers", referenz=KAP_FORMEL,
+                 titel=T("Tiefe des Gleitkörpers"), referenz=KAP_FORMEL,
                  name="Tiefe des Gleitkörpers")
         p.annahme(T("Der Boden ist bis H_Gl unter der Sohle einheitlich, wie das Buch es "
                     "voraussetzt (Kap. 9.2.10). Bei Schichten erlaubt SIA 267:2013, 8.4.4.1, "
@@ -256,70 +255,70 @@ class Grundbruch(Fundamentnachweis):
         sigma0, gamma_G, grundwasser = self._grundwasser(e, p, werte, H_gl)
 
         # -- Korrekturfaktoren --------------------------------------------------
-        p.titel("Form, Tiefe, Gelände und Sohle", ebene=3)
+        p.titel(T("Form, Tiefe, Gelände und Sohle"), ebene=3)
         bl = b.groesse.si / L.groesse.si
         s_c = werte.zahl("s_c", "s_c", 1.0 + bl * N_q.groesse.si / N_c.groesse.si,
-                         "Formfaktor der Kohäsion", stellen=2)
+                         T("Formfaktor der Kohäsion"), stellen=2)
         p.formel(s_c, r"1 + \frac{@b}{@L} \cdot \frac{@N_q}{@N_c}",
-                 {"b": b, "L": L, "N_q": N_q, "N_c": N_c}, titel="Formfaktor der Kohäsion",
+                 {"b": b, "L": L, "N_q": N_q, "N_c": N_c}, titel=T("Formfaktor der Kohäsion"),
                  referenz=KAP_FORM, name="Formfaktor s_c")
         s_q = werte.zahl("s_q", "s_q", 1.0 + bl * tan_phi,
-                         "Formfaktor der seitlichen Auflast", stellen=2)
+                         T("Formfaktor der seitlichen Auflast"), stellen=2)
         p.formel(s_q, r"1 + \frac{@b}{@L} \cdot \tan @phi", {"b": b, "L": L, "phi": phi},
-                 titel="Formfaktor der seitlichen Auflast", referenz=KAP_FORM,
+                 titel=T("Formfaktor der seitlichen Auflast"), referenz=KAP_FORM,
                  name="Formfaktor s_q")
         s_g = werte.zahl("s_gamma", r"s_{\gamma}", 1.0 - 0.4 * bl,
-                         "Formfaktor des Gleitkörpergewichts", stellen=2)
+                         T("Formfaktor des Gleitkörpergewichts"), stellen=2)
         p.formel(s_g, r"1 - 0.4 \cdot \frac{@b}{@L}", {"b": b, "L": L},
-                 titel="Formfaktor des Gleitkörpergewichts", referenz=KAP_FORM,
+                 titel=T("Formfaktor des Gleitkörpergewichts"), referenz=KAP_FORM,
                  name="Formfaktor s_γ")
 
         theta = self._einbindewinkel(p, werte, t, b)
         d_c = werte.zahl("d_c", "d_c", 1.0 + 0.007 * grad(theta.groesse),
-                         "Tiefenfaktor der Kohäsion", stellen=2)
+                         T("Tiefenfaktor der Kohäsion"), stellen=2)
         p.formel(d_c, r"1 + 0.007 \cdot @theta", {"theta": theta}, empirisch=IN_GRAD,
-                 titel="Tiefenfaktor der Kohäsion", referenz=KAP_TIEFE, name="Tiefenfaktor d_c")
+                 titel=T("Tiefenfaktor der Kohäsion"), referenz=KAP_TIEFE, name="Tiefenfaktor d_c")
         d_q = werte.zahl("d_q", "d_q", 1.0 + 0.035 * tan_phi
                          * (1.0 - math.sin(phi.groesse.si)) ** 2 * grad(theta.groesse),
-                         "Tiefenfaktor der seitlichen Auflast", stellen=2)
+                         T("Tiefenfaktor der seitlichen Auflast"), stellen=2)
         p.formel(d_q, r"1 + 0.035 \cdot \tan @phi \cdot \left(1 - \sin @phi\right)^{2}"
                       r" \cdot @theta", {"phi": phi, "theta": theta}, empirisch=IN_GRAD,
-                 titel="Tiefenfaktor der seitlichen Auflast", referenz=KAP_TIEFE,
+                 titel=T("Tiefenfaktor der seitlichen Auflast"), referenz=KAP_TIEFE,
                  name="Tiefenfaktor d_q")
-        d_g = werte.zahl("d_gamma", r"d_{\gamma}", 1.0, "Tiefenfaktor des Gleitkörpergewichts",
+        d_g = werte.zahl("d_gamma", r"d_{\gamma}", 1.0, T("Tiefenfaktor des Gleitkörpergewichts"),
                          stellen=2)
-        p.wert(d_g, titel="Tiefenfaktor des Gleitkörpergewichts", referenz=KAP_TIEFE)
+        p.wert(d_g, titel=T("Tiefenfaktor des Gleitkörpergewichts"), referenz=KAP_TIEFE)
 
         beta = e["beta"]
         g_c = werte.zahl("g_c", "g_c", 1.0 - grad(beta.groesse) / 147.0,
-                         "Geländeneigungsfaktor der Kohäsion", stellen=2)
+                         T("Geländeneigungsfaktor der Kohäsion"), stellen=2)
         p.formel(g_c, r"1 - \frac{@beta}{147^\circ}", {"beta": beta},
-                 titel="Geländeneigungsfaktor der Kohäsion", referenz=KAP_GELAENDE,
+                 titel=T("Geländeneigungsfaktor der Kohäsion"), referenz=KAP_GELAENDE,
                  name="Geländeneigungsfaktor g_c")
         g_q = werte.zahl("g_q", "g_q", _hoch5(1.0 - 0.5 * math.tan(beta.groesse.si)),
-                         "Geländeneigungsfaktor der Auflast und des Gleitkörpers", stellen=2)
+                         T("Geländeneigungsfaktor der Auflast und des Gleitkörpers"), stellen=2)
         p.formel(g_q, r"\left(1 - 0.5 \cdot \tan @beta\right)^{5}", {"beta": beta},
-                 titel="Geländeneigungsfaktor der Auflast und des Gleitkörpers",
+                 titel=T("Geländeneigungsfaktor der Auflast und des Gleitkörpers"),
                  referenz=KAP_GELAENDE, name="Geländeneigungsfaktor g_q")
-        p.text("Für das Gleitkörpergewicht gilt derselbe Faktor: g_γ = g_q.")
+        p.text(T("Für das Gleitkörpergewicht gilt derselbe Faktor: g_γ = g_q."))
 
         alpha = e["alpha"]
         b_c = werte.zahl("b_c", "b_c", 1.0 - grad(alpha.groesse) / 147.0,
-                         "Sohlneigungsfaktor der Kohäsion", stellen=2)
+                         T("Sohlneigungsfaktor der Kohäsion"), stellen=2)
         p.formel(b_c, r"1 - \frac{@alpha}{147^\circ}", {"alpha": alpha},
-                 titel="Sohlneigungsfaktor der Kohäsion", referenz=KAP_SOHLE,
+                 titel=T("Sohlneigungsfaktor der Kohäsion"), referenz=KAP_SOHLE,
                  name="Sohlneigungsfaktor b_c")
         b_q = werte.zahl("b_q", "b_q", math.exp(-0.035 * grad(alpha.groesse) * tan_phi),
-                         "Sohlneigungsfaktor der seitlichen Auflast", stellen=2)
+                         T("Sohlneigungsfaktor der seitlichen Auflast"), stellen=2)
         p.formel(b_q, r"e^{-0.035 \cdot @alpha \cdot \tan @phi}", {"alpha": alpha, "phi": phi},
-                 empirisch=IN_GRAD, titel="Sohlneigungsfaktor der seitlichen Auflast",
+                 empirisch=IN_GRAD, titel=T("Sohlneigungsfaktor der seitlichen Auflast"),
                  referenz=KAP_SOHLE,
                  name="Sohlneigungsfaktor b_q")
         b_g = werte.zahl("b_gamma", r"b_{\gamma}",
                          math.exp(-0.047 * grad(alpha.groesse) * tan_phi),
-                         "Sohlneigungsfaktor des Gleitkörpergewichts", stellen=2)
+                         T("Sohlneigungsfaktor des Gleitkörpergewichts"), stellen=2)
         p.formel(b_g, r"e^{-0.047 \cdot @alpha \cdot \tan @phi}", {"alpha": alpha, "phi": phi},
-                 empirisch=IN_GRAD, titel="Sohlneigungsfaktor des Gleitkörpergewichts",
+                 empirisch=IN_GRAD, titel=T("Sohlneigungsfaktor des Gleitkörpergewichts"),
                  referenz=KAP_SOHLE,
                  name="Sohlneigungsfaktor b_γ")
         p.annahme(T("b_γ mit tan φ wie in Tabelle 9.2.18 – im Text des Kapitels steht tan α; die "
@@ -341,7 +340,7 @@ class Grundbruch(Fundamentnachweis):
         """Überlagerung auf Höhe der Sohle und Raumlast im Gleitkörper, je nach Wasser."""
         t, t1, q = e["t"], e["t1"], e["q_Ed"]
         gamma, gamma_a = e["gamma"], e["gamma_auftrieb"]
-        sigma0_def = ("sigma_v0", r"\sigma_{v,0}", "Überlagerung auf Höhe der Sohle")
+        sigma0_def = ("sigma_v0", r"\sigma_{v,0}", T("Überlagerung auf Höhe der Sohle"))
         if t1.groesse.si <= t.groesse.si:
             lage = (T("Lage 1: Grundwasser über der Sohle") if t1.groesse.si < t.groesse.si
                     else T("Lage 2: Grundwasser auf Höhe der Sohle"))
@@ -351,34 +350,34 @@ class Grundbruch(Fundamentnachweis):
                 1, sigma0_def[2])
             p.formel(sigma0, r"@gamma \cdot @t1 + @gamma_a \cdot \left(@t - @t1\right) + @q",
                      {"gamma": gamma, "t1": t1, "gamma_a": gamma_a, "t": t, "q": q},
-                     titel=f"Überlagerung auf Höhe der Sohle, {lage}",
+                     titel=T("Überlagerung auf Höhe der Sohle, {lage}", lage=lage),
                      referenz=KAP_GRUNDWASSER, name="Überlagerung auf Höhe der Sohle")
             gamma_G = werte.wert("gamma_G", r"\gamma_G", gamma_a.groesse, 1,
-                                 "Raumlast im Gleitkörper")
+                                 T("Raumlast im Gleitkörper"))
             p.formel(gamma_G, "@gamma_a", {"gamma_a": gamma_a},
-                     titel="Raumlast im Gleitkörper, unter Wasser", referenz=KAP_GRUNDWASSER,
+                     titel=T("Raumlast im Gleitkörper, unter Wasser"), referenz=KAP_GRUNDWASSER,
                      name="Raumlast im Gleitkörper")
             return sigma0, gamma_G, lage
 
         sigma0 = werte.wert(sigma0_def[0], sigma0_def[1], Groesse.aus_si(
             gamma.groesse.si * t.groesse.si + q.groesse.si, KPA), 1, sigma0_def[2])
         p.formel(sigma0, r"@gamma \cdot @t + @q", {"gamma": gamma, "t": t, "q": q},
-                 titel="Überlagerung auf Höhe der Sohle, Grundwasser tiefer",
+                 titel=T("Überlagerung auf Höhe der Sohle, Grundwasser tiefer"),
                  referenz=KAP_GRUNDWASSER, name="Überlagerung auf Höhe der Sohle")
         tief = t1.groesse.si - t.groesse.si
         T_w = werte.wert("T_w", "T", Groesse.aus_si(tief, M), 2,
-                         "Abstand des Grundwasserspiegels unter der Sohle")
+                         T("Abstand des Grundwasserspiegels unter der Sohle"))
         p.formel(T_w, r"@t1 - @t", {"t1": t1, "t": t},
-                 titel="Abstand des Grundwassers unter der Sohle", referenz=KAP_GRUNDWASSER,
+                 titel=T("Abstand des Grundwassers unter der Sohle"), referenz=KAP_GRUNDWASSER,
                  name="Abstand des Grundwassers unter der Sohle")
         if tief >= H_gl.groesse.si:
             lage = T("Lage 3: Grundwasser tiefer als der Gleitkörper")
             p.gleichung(bedingung(angabe(T_w), r"\ge", angabe(H_gl), True),
                         titel=lage)
             gamma_G = werte.wert("gamma_G", r"\gamma_G", gamma.groesse, 1,
-                                 "Raumlast im Gleitkörper")
+                                 T("Raumlast im Gleitkörper"))
             p.formel(gamma_G, "@gamma", {"gamma": gamma},
-                     titel="Raumlast im Gleitkörper, über dem Wasser",
+                     titel=T("Raumlast im Gleitkörper, über dem Wasser"),
                      referenz=KAP_GRUNDWASSER, name="Raumlast im Gleitkörper")
             return sigma0, gamma_G, lage
         lage = T("Grundwasser im Gleitkörper, unter der Sohle")
@@ -388,9 +387,9 @@ class Grundbruch(Fundamentnachweis):
                     "dafür eine Stabilitätsberechnung; gerechnet wird mit γ' wie in Lage 2, auf "
                     "der sicheren Seite."))
         gamma_G = werte.wert("gamma_G", r"\gamma_G", gamma_a.groesse, 1,
-                             "Raumlast im Gleitkörper")
+                             T("Raumlast im Gleitkörper"))
         p.formel(gamma_G, "@gamma_a", {"gamma_a": gamma_a},
-                 titel="Raumlast im Gleitkörper, unter Wasser", referenz=KAP_GRUNDWASSER,
+                 titel=T("Raumlast im Gleitkörper, unter Wasser"), referenz=KAP_GRUNDWASSER,
                  name="Raumlast im Gleitkörper")
         return sigma0, gamma_G, lage
 
@@ -399,9 +398,9 @@ class Grundbruch(Fundamentnachweis):
         """arctan(t/b) in Grad -- so steht er in den Tiefenfaktoren."""
         theta = werte.wert("theta_t", r"\vartheta_t",
                            Groesse.aus_si(math.atan(t.groesse.si / b.groesse.si), GRAD), 1,
-                           "Winkel der Einbindetiefe")
+                           T("Winkel der Einbindetiefe"))
         p.formel(theta, r"\arctan\frac{@t}{@b}", {"t": t, "b": b},
-                 titel="Winkel der Einbindetiefe, in Grad", referenz=KAP_TIEFE,
+                 titel=T("Winkel der Einbindetiefe, in Grad"), referenz=KAP_TIEFE,
                  name="Winkel der Einbindetiefe")
         return theta
 
@@ -413,38 +412,38 @@ class Grundbruch(Fundamentnachweis):
         phi, c, b, L, alpha = e["phi_eff"], e["c_eff"], e["b"], e["L"], e["alpha"]
         tan_phi = math.tan(phi.groesse.si)
         N = werte.kraft("N_Ed", "N_{Ed}", k.N_Ed.si, T("Einwirkung normal zur Sohle"))
-        T_Ed = werte.kraft("T_Ed", "T_{Ed}", k.T_Ed.si, "Einwirkung in der Sohle")
+        T_Ed = werte.kraft("T_Ed", "T_{Ed}", k.T_Ed.si, T("Einwirkung in der Sohle"))
         erg = Fallergebnis(kombination=k, delta_R=math.atan2(k.T_Ed.si, k.N_Ed.si))
 
         delta = werte.wert("delta_R", r"\delta_R", Groesse.aus_si(erg.delta_R, GRAD), 1,
-                           "Neigung der Last")
-        p.formel(delta, r"\arctan\frac{@T}{@N}", {"T": T_Ed, "N": N}, titel="Neigung der Last",
+                           T("Neigung der Last"))
+        p.formel(delta, r"\arctan\frac{@T}{@N}", {"T": T_Ed, "N": N}, titel=T("Neigung der Last"),
                  referenz=KAP_LAST, name="Neigung der Last")
 
         nenner = N.groesse.si + b.groesse.si * L.groesse.si * c.groesse.si / tan_phi
         x = k.T_Ed.si / nenner
         roh_q = 1.0 - 0.5 * x
-        i_q = werte.zahl("i_q", "i_q", _hoch5(roh_q), "Lastneigungsfaktor der seitlichen Auflast",
+        i_q = werte.zahl("i_q", "i_q", _hoch5(roh_q), T("Lastneigungsfaktor der seitlichen Auflast"),
                          stellen=2)
         p.formel(i_q, r"\left[1 - \frac{0.5 \cdot @T}{@N + @b \cdot @L \cdot @c \cdot "
                       r"\cot @phi}\right]^{5}",
                  {"T": T_Ed, "N": N, "b": b, "L": L, "c": c, "phi": phi},
-                 titel="Lastneigungsfaktor der seitlichen Auflast", referenz=KAP_LAST,
+                 titel=T("Lastneigungsfaktor der seitlichen Auflast"), referenz=KAP_LAST,
                  name="Lastneigungsfaktor i_q")
         N_q = spalten["q"].N
         i_c = werte.zahl("i_c", "i_c", i_q.groesse.si
                          - (1.0 - i_q.groesse.si) / (N_q.groesse.si - 1.0),
-                         "Lastneigungsfaktor der Kohäsion", stellen=2)
+                         T("Lastneigungsfaktor der Kohäsion"), stellen=2)
         p.formel(i_c, r"@i_q - \frac{1 - @i_q}{@N_q - 1}", {"i_q": i_q, "N_q": N_q},
-                 titel="Lastneigungsfaktor der Kohäsion", referenz=KAP_LAST,
+                 titel=T("Lastneigungsfaktor der Kohäsion"), referenz=KAP_LAST,
                  name="Lastneigungsfaktor i_c")
         roh_g = 1.0 - (0.7 - grad(alpha.groesse) / 450.0) * x
         i_g = werte.zahl("i_gamma", r"i_{\gamma}", _hoch5(roh_g),
-                         "Lastneigungsfaktor des Gleitkörpergewichts", stellen=2)
+                         T("Lastneigungsfaktor des Gleitkörpergewichts"), stellen=2)
         p.formel(i_g, r"\left[1 - \frac{\left(0.7 - \frac{@alpha}{450^\circ}\right) \cdot @T}"
                       r"{@N + @b \cdot @L \cdot @c \cdot \cot @phi}\right]^{5}",
                  {"alpha": alpha, "T": T_Ed, "N": N, "b": b, "L": L, "c": c, "phi": phi},
-                 titel="Lastneigungsfaktor des Gleitkörpergewichts", referenz=KAP_LAST,
+                 titel=T("Lastneigungsfaktor des Gleitkörpergewichts"), referenz=KAP_LAST,
                  name="Lastneigungsfaktor i_γ")
         if roh_q < 0.0 or roh_g < 0.0:
             p.annahme(T("Ist die Klammer eines Lastneigungsfaktors kleiner als null, gilt null: "
@@ -458,7 +457,7 @@ class Grundbruch(Fundamentnachweis):
             c.groesse.si * kohaesion.produkt(i_c)
             + sigma0.groesse.si * auflast.produkt(i_q)
             + 0.5 * gamma_G.groesse.si * b.groesse.si * gewicht.produkt(i_g), KPA), 1,
-            "Bruchspannung in der Sohle")
+            T("Bruchspannung in der Sohle"))
         (vorlage_c, ein_c), (vorlage_q, ein_q), (vorlage_g, ein_g) = (
             kohaesion.vorlage(i_c), auflast.vorlage(i_q), gewicht.vorlage(i_g))
         p.formel(sigma_f,
@@ -466,7 +465,7 @@ class Grundbruch(Fundamentnachweis):
                  rf" + \tfrac{{1}}{{2}} \cdot @gamma_G \cdot @b \cdot {vorlage_g}",
                  {"c": c, "sigma0": sigma0, "gamma_G": gamma_G, "b": b,
                   **ein_c, **ein_q, **ein_g},
-                 titel="Bruchspannung in der Sohle", referenz=KAP_FORMEL,
+                 titel=T("Bruchspannung in der Sohle"), referenz=KAP_FORMEL,
                  name="Bruchspannung in der Sohle")
         erg.sigma_f = sigma_f.groesse.si
         return self._widerstand(p, werte, erg, sigma_f, b, L, N, e["gamma_R"])
@@ -475,57 +474,57 @@ class Grundbruch(Fundamentnachweis):
 
     def _undrainiert(self, e: Eingaben, p: Protokoll) -> Grundbruchbefund:
         p.erklaerung(
-            "Wird ein gesättigter Ton schnell belastet, kann das Porenwasser nicht "
-            "entweichen: es gilt φ = 0, und an die Stelle der Kohäsion tritt die "
-            "undrainierte Scherfestigkeit s_u. Die Korrekturen stehen dann nicht als "
-            "Faktoren, sondern als Summanden in der Klammer."
+            T("Wird ein gesättigter Ton schnell belastet, kann das Porenwasser nicht entweichen: "
+              "es gilt φ = 0, und an die Stelle der Kohäsion tritt die undrainierte "
+              "Scherfestigkeit s_u. Die Korrekturen stehen dann nicht als Faktoren, sondern als "
+              "Summanden in der Klammer.")
         )
         p.ansatz(r"\sigma_f = 5.1 \, s_u \left(1 + s_c + d_c - i_c - b_c - g_c\right)"
                  r" + \left(\gamma t + q\right) \qquad N_{Rd} = \frac{\sigma_f \cdot b \cdot L}{\gamma_R}",
-                 titel="Tragfähigkeitsformel undrainiert", referenz=KAP_UNDRAINIERT,
+                 titel=T("Tragfähigkeitsformel undrainiert"), referenz=KAP_UNDRAINIERT,
                  name="Tragfähigkeitsformel undrainiert")
         werte = Zwischenwerte(self.id)
         b, L, t = e["b"], e["L"], e["t"]
 
         s_c = werte.zahl("s_c", "s_c", 0.2 * b.groesse.si / L.groesse.si,
-                         "Formfaktor, undrainiert", stellen=2)
+                         T("Formfaktor, undrainiert"), stellen=2)
         p.formel(s_c, r"0.2 \cdot \frac{@b}{@L}", {"b": b, "L": L},
-                 titel="Formfaktor, undrainiert", referenz=KAP_UNDRAINIERT,
+                 titel=T("Formfaktor, undrainiert"), referenz=KAP_UNDRAINIERT,
                  name="Formfaktor s_c")
         if t.groesse.si < b.groesse.si:
             d_c = werte.zahl("d_c", "d_c", 0.4 * t.groesse.si / b.groesse.si,
-                             "Tiefenfaktor, undrainiert", stellen=2)
+                             T("Tiefenfaktor, undrainiert"), stellen=2)
             p.formel(d_c, r"0.4 \cdot \frac{@t}{@b}", {"t": t, "b": b},
-                     titel="Tiefenfaktor, undrainiert, t < b", referenz=KAP_UNDRAINIERT,
+                     titel=T("Tiefenfaktor, undrainiert, t < b"), referenz=KAP_UNDRAINIERT,
                      name="Tiefenfaktor d_c")
         else:
             theta = self._einbindewinkel(p, werte, t, b)
             d_c = werte.zahl("d_c", "d_c", 0.007 * grad(theta.groesse),
-                             "Tiefenfaktor, undrainiert", stellen=2)
+                             T("Tiefenfaktor, undrainiert"), stellen=2)
             p.formel(d_c, r"0.007 \cdot @theta", {"theta": theta}, empirisch=IN_GRAD,
-                     titel="Tiefenfaktor, undrainiert, t ≥ b", referenz=KAP_UNDRAINIERT,
+                     titel=T("Tiefenfaktor, undrainiert, t ≥ b"), referenz=KAP_UNDRAINIERT,
                      name="Tiefenfaktor d_c")
         beta, alpha = e["beta"], e["alpha"]
         g_c = werte.zahl("g_c", "g_c", grad(beta.groesse) / 147.0,
-                         "Geländeneigungsfaktor, undrainiert", stellen=2)
+                         T("Geländeneigungsfaktor, undrainiert"), stellen=2)
         p.formel(g_c, r"\frac{@beta}{147^\circ}", {"beta": beta},
-                 titel="Geländeneigungsfaktor, undrainiert", referenz=KAP_UNDRAINIERT,
+                 titel=T("Geländeneigungsfaktor, undrainiert"), referenz=KAP_UNDRAINIERT,
                  name="Geländeneigungsfaktor g_c")
         b_c = werte.zahl("b_c", "b_c", grad(alpha.groesse) / 147.0,
-                         "Sohlneigungsfaktor, undrainiert", stellen=2)
+                         T("Sohlneigungsfaktor, undrainiert"), stellen=2)
         p.formel(b_c, r"\frac{@alpha}{147^\circ}", {"alpha": alpha},
-                 titel="Sohlneigungsfaktor, undrainiert", referenz=KAP_UNDRAINIERT,
+                 titel=T("Sohlneigungsfaktor, undrainiert"), referenz=KAP_UNDRAINIERT,
                  name="Sohlneigungsfaktor b_c")
         gamma, q = e["gamma"], e["q_Ed"]
         sigma0 = werte.wert("sigma_v0", r"\sigma_{v,0}", Groesse.aus_si(
             gamma.groesse.si * t.groesse.si + q.groesse.si, KPA), 1,
-            "Überlagerung auf Höhe der Sohle")
+            T("Überlagerung auf Höhe der Sohle"))
         p.formel(sigma0, r"@gamma \cdot @t + @q", {"gamma": gamma, "t": t, "q": q},
-                 titel="Überlagerung auf Höhe der Sohle, totale Spannung",
+                 titel=T("Überlagerung auf Höhe der Sohle, totale Spannung"),
                  referenz=KAP_UNDRAINIERT, name="Überlagerung auf Höhe der Sohle")
 
         # N_c ist die feste Zahl der Formel, 5.1 -- im Ansatz und unten in sigma_f.
-        N_c = werte.zahl("N_c", "N_c", N_C_UNDRAINIERT, "Tragfähigkeitsfaktor, undrainiert",
+        N_c = werte.zahl("N_c", "N_c", N_C_UNDRAINIERT, T("Tragfähigkeitsfaktor, undrainiert"),
                          stellen=2)
         spalte = Spalte("c", N_c, s_c, d_c, g_c, b_c)
         befund = Grundbruchbefund(
@@ -541,7 +540,7 @@ class Grundbruch(Fundamentnachweis):
         p.titel(T("Grundbruch – {k.name}", k=k), ebene=3)
         s_u, b, L = e["s_u_d"], e["b"], e["L"]
         N = werte.kraft("N_Ed", "N_{Ed}", k.N_Ed.si, T("Einwirkung normal zur Sohle"))
-        T_Ed = werte.kraft("T_Ed", "T_{Ed}", k.T_Ed.si, "Einwirkung in der Sohle")
+        T_Ed = werte.kraft("T_Ed", "T_{Ed}", k.T_Ed.si, T("Einwirkung in der Sohle"))
         erg = Fallergebnis(kombination=k, delta_R=math.atan2(k.T_Ed.si, k.N_Ed.si))
         x = k.T_Ed.si / (s_u.groesse.si * b.groesse.si * L.groesse.si)
         if x > 1.0:
@@ -553,10 +552,10 @@ class Grundbruch(Fundamentnachweis):
             p.text(erg.begruendung)
             return erg
         i_c = werte.zahl("i_c", "i_c", 0.5 - 0.5 * math.sqrt(1.0 - x),
-                         "Lastneigungsfaktor, undrainiert", stellen=2)
+                         T("Lastneigungsfaktor, undrainiert"), stellen=2)
         p.formel(i_c, r"0.5 - \frac{1}{2} \sqrt{1 - \frac{@T}{@s_u \cdot @b \cdot @L}}",
                  {"T": T_Ed, "s_u": s_u, "b": b, "L": L},
-                 titel="Lastneigungsfaktor, undrainiert", referenz=KAP_UNDRAINIERT,
+                 titel=T("Lastneigungsfaktor, undrainiert"), referenz=KAP_UNDRAINIERT,
                  name="Lastneigungsfaktor i_c")
         erg.i = {"c": i_c.groesse.si}
         # Undrainiert sind die Korrekturen Summanden, nicht Faktoren (Kap. 9.2.17).
@@ -564,11 +563,11 @@ class Grundbruch(Fundamentnachweis):
                  - spalte.b.groesse.si - spalte.g.groesse.si)
         sigma_f = werte.wert("sigma_f", r"\sigma_f", Groesse.aus_si(
             spalte.N.groesse.si * s_u.groesse.si * summe + sigma0.groesse.si, KPA), 1,
-            "Bruchspannung in der Sohle")
+            T("Bruchspannung in der Sohle"))
         p.formel(sigma_f, r"5.1 \cdot @s_u \cdot \left(1 + @s_c + @d_c - @i_c - @b_c - @g_c\right)"
                           r" + @sigma0", {"s_u": s_u, "i_c": i_c, "s_c": spalte.s, "d_c": spalte.d,
                                           "b_c": spalte.b, "g_c": spalte.g, "sigma0": sigma0},
-                 titel="Bruchspannung in der Sohle, undrainiert", referenz=KAP_UNDRAINIERT,
+                 titel=T("Bruchspannung in der Sohle, undrainiert"), referenz=KAP_UNDRAINIERT,
                  name="Bruchspannung in der Sohle")
         erg.sigma_f = sigma_f.groesse.si
         return self._widerstand(p, werte, erg, sigma_f, b, L, N, e["gamma_R"])
@@ -581,12 +580,12 @@ class Grundbruch(Fundamentnachweis):
         # Begrenzung auf null steht in der Formel (Benutzer, 2026-11-19). Das
         # Buch sagt dazu nichts -- nach Vorgabe, nicht nachgeschlagen.
         if sigma_f.groesse.si < 0.0:
-            p.text("σ_f ist negativ: die Formel gibt keinen Widerstand, N_Rd ist null "
-                   "(nach Vorgabe, nicht nachgeschlagen).")
+            p.text(T("σ_f ist negativ: die Formel gibt keinen Widerstand, N_Rd ist null (nach "
+                     "Vorgabe, nicht nachgeschlagen)."))
         N_Rd = self.geteilt(
             p, werte, "N_Rd", max(0.0, sigma_f.groesse.si) * b.groesse.si * L.groesse.si,
             r"\max\left[0;\ @sigma_f\right] \cdot @b \cdot @L",
-            {"sigma_f": sigma_f, "b": b, "L": L}, gamma_R, titel="Grundbruchwiderstand",
+            {"sigma_f": sigma_f, "b": b, "L": L}, gamma_R, titel=T("Grundbruchwiderstand"),
             referenz="Kap. 9.2.11; SIA 267:2013, 8.5.2.1, (29); 8.5.3.5",
             name="Grundbruchwiderstand")
         erg.N_Rd = N_Rd.groesse.si

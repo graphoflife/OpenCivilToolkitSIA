@@ -193,7 +193,7 @@ def _extrem(z: Sequence[float], werte: Sequence[float]) -> Tuple[float, float]:
 class Pfahlsteifigkeit(Kennzahlprozedur):
     """Siehe Dateikopf."""
 
-    THEMA = "Pfahlsteifigkeit"
+    THEMA = T("Pfahlsteifigkeit")
 
     @staticmethod
     def kennung(pfahl: Pfahl) -> str:
@@ -217,20 +217,19 @@ class Pfahlsteifigkeit(Kennzahlprozedur):
         super().__init__(basis,
                          bezuege=[Eingabebezug(n, pfahl.id_von(n)) for n in namen]
                          + [self.stoff.bezug(self.modul)],
-                         titel=f"Steifigkeit – {pfahl.name}", abschnitt=pfahl.abschnitt)
+                         titel=T("Steifigkeit – {pfahl.name}", pfahl=pfahl), abschnitt=pfahl.abschnitt)
 
     def rechne(self, e: Eingaben, p: Protokoll) -> Ausfuehrung:
         p.titel(T("Steifigkeit"))
         p.erklaerung(
-            "Der Pfahl steht im Boden wie ein Stab auf Federn. Längs halten ihn die "
-            "Reibung am Mantel und der Druck am Fuss, quer drückt er gegen den Boden "
-            "neben sich. Wie stark die Federn sind, folgt aus dem Verformungsmodul der "
-            "Schichten: am Mantel und am Fuss nach Cassan, quer nach der Norm. Die Federn "
-            "am Kopf – wie weit er sich unter einer Last setzt, verschiebt und dreht – "
-            "braucht das Modell des Tragwerks darüber; sie gelten mit dem "
-            "charakteristischen Modul. Für die Schnittkräfte rechnet die Norm mit einem "
-            "kleineren: in weicherem Boden weicht der Pfahl weiter aus und biegt sich "
-            "stärker.")
+            T("Der Pfahl steht im Boden wie ein Stab auf Federn. Längs halten ihn die Reibung am "
+              "Mantel und der Druck am Fuss, quer drückt er gegen den Boden neben sich. Wie stark"
+              " die Federn sind, folgt aus dem Verformungsmodul der Schichten: am Mantel und am "
+              "Fuss nach Cassan, quer nach der Norm. Die Federn am Kopf – wie weit er sich unter "
+              "einer Last setzt, verschiebt und dreht – braucht das Modell des Tragwerks darüber;"
+              " sie gelten mit dem charakteristischen Modul. Für die Schnittkräfte rechnet die "
+              "Norm mit einem kleineren: in weicherem Boden weicht der Pfahl weiter aus und biegt"
+              " sich stärker."))
         werte = Zwischenwerte(self.id)
         EA, EI = self._querschnitt(e, p, werte)
         n = len(self.pfahl.schichten)
@@ -286,12 +285,12 @@ class Pfahlsteifigkeit(Kennzahlprozedur):
             p.annahme(T("Es trägt nur das Tragglied, nach der Abrostung; der Mörtel zählt nicht –"
                         " nach Vorgabe, nicht nachgeschlagen, wie beim inneren Widerstand."))
         EA = werte.wert("EA", "EA", Groesse.aus_si(E.groesse.si * a, MN), 0,
-                        "Dehnsteifigkeit des Pfahls")
-        p.formel(EA, vorlagen[0], eingaben, titel="Dehnsteifigkeit des Pfahls", referenz="",
+                        T("Dehnsteifigkeit des Pfahls"))
+        p.formel(EA, vorlagen[0], eingaben, titel=T("Dehnsteifigkeit des Pfahls"), referenz="",
                  name="Dehnsteifigkeit des Pfahls")
         EI = werte.wert("EI", "EI", Groesse.aus_si(E.groesse.si * i, MNM2), 1,
-                        "Biegesteifigkeit des Pfahls")
-        p.formel(EI, vorlagen[1], eingaben, titel="Biegesteifigkeit des Pfahls", referenz="",
+                        T("Biegesteifigkeit des Pfahls"))
+        p.formel(EI, vorlagen[1], eingaben, titel=T("Biegesteifigkeit des Pfahls"), referenz="",
                  name="Biegesteifigkeit des Pfahls")
         return EA, EI
 
@@ -302,13 +301,13 @@ class Pfahlsteifigkeit(Kennzahlprozedur):
         p.titel(T("Bettung"), ebene=3)
         p.ansatz(rf"k_l = B \cdot \pi \cdot D \qquad B = {knapp(buch.CASSAN_MANTEL, 3)} \cdot "
                  r"E_{s,k}",
-                 titel="Feder am Mantel je Meter Pfahl, für Bohrpfähle",
+                 titel=T("Feder am Mantel je Meter Pfahl, für Bohrpfähle"),
                  referenz=buch.KAP_FEDERN, name="Feder am Pfahlmantel")
         p.ansatz(r"k_s = \frac{E_{s,k}}{D} \qquad k_s \cdot D = E_{s,k}",
-                 titel="Bettung quer, je Meter Pfahl", referenz="SIA 267:2013, 9.5.4.5, (53)",
+                 titel=T("Bettung quer, je Meter Pfahl"), referenz="SIA 267:2013, 9.5.4.5, (53)",
                  name="Bettungsmodul quer zum Pfahl")
         p.ansatz(r"k_s(z) = k_s \cdot \min\left(1;\ \frac{z}{t_{red}}\right)",
-                 titel="Bettung quer nahe dem Terrain abgemindert, z ab Terrain",
+                 titel=T("Bettung quer nahe dem Terrain abgemindert, z ab Terrain"),
                  referenz="SIA 267:2013, 9.5.4.5", name="Abgeminderte Bettung am Terrain")
         p.annahme(T("Wie die Bettung nahe dem Terrain abnimmt, sagt die Norm nicht; hier linear "
                     "von null am Terrain bis zum vollen Wert in t_red – nach Vorgabe, nicht "
@@ -328,7 +327,7 @@ class Pfahlsteifigkeit(Kennzahlprozedur):
         p.tabelle(kopf=[T("Schicht"), Mathe(r"z_o\ [\mathrm{m}]"), Mathe(r"z_u\ [\mathrm{m}]"),
                         Mathe(r"E_{s,k}\ [\mathrm{MN/m^2}]"), Mathe(r"k_l\ [\mathrm{MN/m^2}]"),
                         Mathe(r"k_s\ [\mathrm{MN/m^3}]")],
-                  zeilen=zeilen, titel="Federn je Schicht, charakteristisch, ohne Abminderung",
+                  zeilen=zeilen, titel=T("Federn je Schicht, charakteristisch, ohne Abminderung"),
                   ausrichtung="lrrrrr")
         ohne = [str(i + 1) for i, _, _ in stuecke if not grund.mantel[i]]
         if ohne:
@@ -338,37 +337,38 @@ class Pfahlsteifigkeit(Kennzahlprozedur):
                      "Pfahl trägt ({kapitel}).", schichten=", ".join(ohne),
                      kapitel=buch.KAP_FEDERN))
         if not self.pfahl.fuss_traegt:
-            p.text("Der Fuss trägt nicht: er hat keine Feder.")
+            p.text(T("Der Fuss trägt nicht: er hat keine Feder."))
             return
         j = grund.schicht_am_fuss()
         K_b = werte.wert("K_b", "K_b", Groesse.aus_si(grund.fussfeder(1.0), MN_PRO_M), 1,
-                         "Feder am Fuss")
+                         T("Feder am Fuss"))
         R = knapp(buch.CASSAN_FUSS, 3)
         p.formel(K_b, rf"\frac{{\pi \cdot @D \cdot {R} \cdot @E}}{{4}}",
                  {"D": e["D"], "E": e[f"E_s_{j + 1}"]},
-                 titel=f"Feder am Fuss, in Schicht {j + 1}: A_b · R / D mit R = {R} · E_s,k",
+                 titel=T("Feder am Fuss, in Schicht {nummer}: A_b · R / D mit R = {R} · E_s,k",
+                         nummer=j + 1, R=R),
                  referenz=buch.KAP_FEDERN, name="Feder am Pfahlfuss")
         if self.pfahl.grundlage.aus_versuch:
             p.annahme(T("R_a,k kommt aus einem Versuch: der Fuss zählt mit seiner Feder mit – "
                         "nach Vorgabe, nicht nachgeschlagen."))
-        p.text("Der Fuss drückt nur: auf Zug hat er keine Feder.")
+        p.text(T("Der Fuss drückt nur: auf Zug hat er keine Feder."))
 
     # -- Die Federn am Kopf -------------------------------------------------------
 
     def _federn(self, p: Protokoll, werte: Zwischenwerte, grund: Baugrund, EA: float, EI: float,
                 schritt: float, ergebnis: Dict[str, Groesse]) -> None:
-        p.titel("Federn am Kopf", ebene=3)
+        p.titel(T("Federn am Kopf"), ebene=3)
         p.ansatz(r"EA \cdot w'' = k_l \cdot w \qquad EI \cdot y'''' = -k_s \cdot D \cdot y",
-                 titel="Gebetteter Stab: längs die Setzung w, quer die Verschiebung y",
+                 titel=T("Gebetteter Stab: längs die Setzung w, quer die Verschiebung y"),
                  referenz=f"{buch.KAP_FEDERN}; {buch.KAP_QUER}", name="Gebetteter Pfahl")
-        p.text("Gelöst mit finiten Elementen: Knoten an jeder Grenze einer Schicht und bei "
-               "t_red, dazwischen gleich weit, längs mit linearem, quer mit kubischem Ansatz; "
-               "die abgeminderte Bettung wächst in jedem Element linear. Mit dem "
-               "charakteristischen Verformungsmodul (SIA 267:2013, 5.3.2.8), unter einer "
-               "Probelast von 1 MN am Kopf – das System ist linear, jede Last gibt dieselbe "
-               "Feder.")
+        p.text(T("Gelöst mit finiten Elementen: Knoten an jeder Grenze einer Schicht und bei "
+                 "t_red, dazwischen gleich weit, längs mit linearem, quer mit kubischem Ansatz; "
+                 "die abgeminderte Bettung wächst in jedem Element linear. Mit dem "
+                 "charakteristischen Verformungsmodul (SIA 267:2013, 5.3.2.8), unter einer "
+                 "Probelast von 1 MN am Kopf – das System ist linear, jede Last gibt dieselbe "
+                 "Feder."))
         p.wert(werte.wert("dz", r"\Delta z", Groesse.aus_si(schritt, M), 3,
-                          "Länge der Elemente, höchstens"), referenz="")
+                          T("Länge der Elemente, höchstens")), referenz="")
         strecken = grund.strecken(1.0)
         K_b = grund.fussfeder(1.0) if self.pfahl.fuss_traegt else 0.0
         eins = r"\frac{1\,\mathrm{MN}}{@w}"
@@ -384,16 +384,16 @@ class Pfahlsteifigkeit(Kennzahlprozedur):
         frei = bettung.quer(strecken, EI, PROBE, 0.0, eingespannt=False, schritt=schritt)
         starr = bettung.quer(strecken, EI, PROBE, 0.0, eingespannt=True, schritt=schritt)
         y_frei = werte.wert("y_frei", "y_0", Groesse.aus_si(frei.y[0], MM), 3,
-                            "Verschiebung des frei drehbaren Kopfs unter H = 1 MN")
+                            T("Verschiebung des frei drehbaren Kopfs unter H = 1 MN"))
         p.wert(y_frei, referenz="")
         k_h = self._belegen(ergebnis, "k_h", PROBE / frei.y[0])
         p.formel(k_h, r"\frac{1\,\mathrm{MN}}{@y}", {"y": y_frei},
                  titel=T("Querfeder, Kopf frei drehbar"), referenz=buch.KAP_QUER,
                  name="Querfeder des frei drehbaren Pfahlkopfs")
         y_fest = werte.wert("y_fest", "y_{0,E}", Groesse.aus_si(starr.y[0], MM), 3,
-                            "Verschiebung des eingespannten Kopfs unter H = 1 MN")
+                            T("Verschiebung des eingespannten Kopfs unter H = 1 MN"))
         M_fest = werte.wert("M_fest", "M_{0,E}", Groesse.aus_si(starr.M[0], MNM), 3,
-                            "Moment am eingespannten Kopf unter H = 1 MN")
+                            T("Moment am eingespannten Kopf unter H = 1 MN"))
         p.wert(y_fest, referenz="")
         p.wert(M_fest, referenz="")
         K_HH = self._belegen(ergebnis, "K_HH", PROBE / starr.y[0])
@@ -402,27 +402,27 @@ class Pfahlsteifigkeit(Kennzahlprozedur):
                  name="Querfeder des eingespannten Pfahlkopfs")
         K_HM = self._belegen(ergebnis, "K_HM", starr.M[0] / starr.y[0])
         p.formel(K_HM, r"\frac{@M}{@y}", {"M": M_fest, "y": y_fest},
-                 titel="Kopplung: das Moment am eingespannten Kopf je Verschiebung",
+                 titel=T("Kopplung: das Moment am eingespannten Kopf je Verschiebung"),
                  referenz=buch.KAP_QUER, name="Kopplung am Pfahlkopf")
         K_MM = self._belegen(ergebnis, "K_MM", K_HM.groesse.si ** 2
                              / (K_HH.groesse.si - k_h.groesse.si))
         p.formel(K_MM, r"\frac{@K_HM^{2}}{@K_HH - @k_h}",
                  {"K_HM": K_HM, "K_HH": K_HH, "k_h": k_h},
-                 titel="Drehfeder, Kopf nicht verschoben: aus k_h = K_HH − K_HM² / K_MM",
+                 titel=T("Drehfeder, Kopf nicht verschoben: aus k_h = K_HH − K_HM² / K_MM"),
                  referenz="", name="Drehfeder des Pfahlkopfs")
-        p.text("K_HH, K_HM und K_MM bilden die Steifigkeitsmatrix des Kopfs: H = K_HH · y + "
-               "K_HM · θ, M = K_HM · y + K_MM · θ. Das Moment dreht wie H, wenn es über dem "
-               "Kopf angreift; K_HM ist darum negativ.")
+        p.text(T("K_HH, K_HM und K_MM bilden die Steifigkeitsmatrix des Kopfs: H = K_HH · y + "
+                 "K_HM · θ, M = K_HM · y + K_MM · θ. Das Moment dreht wie H, wenn es über dem "
+                 "Kopf angreift; K_HM ist darum negativ."))
 
     # -- Je Kombination -----------------------------------------------------------
 
     def _kombinationen(self, p: Protokoll, grund: Baugrund, EA: float, EI: float,
                        schritt: float, befund: Steifigkeitsbefund) -> None:
         """Die Verläufe mit E_s,d = E_s,k / γ_E: längs immer, quer, wo eine Last quer wirkt."""
-        p.titel("Verformungen und Schnittkräfte je Kombination", ebene=3)
+        p.titel(T("Verformungen und Schnittkräfte je Kombination"), ebene=3)
         p.ansatz(r"E_{s,d} = \frac{E_{s,k}}{\gamma_E} \qquad \gamma_E = " + knapp(GAMMA_E, 3),
-                 titel="Verformungsmodul der Tragsicherheit: hier führt zu wenig Steifigkeit "
-                       "zum Versagen", referenz=GAMMA_E_REFERENZ,
+                 titel=T("Verformungsmodul der Tragsicherheit: hier führt zu wenig Steifigkeit "
+                         "zum Versagen"), referenz=GAMMA_E_REFERENZ,
                  name="Bemessungswert des Verformungsmoduls")
         p.annahme(T("γ_E = {knapp_gamma_e} ist der kleinste Wert, den die Norm zulässt; sie "
                     "verlangt ihn objektbezogen – nach Vorgabe, nicht nachgeschlagen.",
@@ -457,10 +457,10 @@ class Pfahlsteifigkeit(Kennzahlprozedur):
                         Mathe(r"w_0\ [\mathrm{mm}]"), Mathe(r"N_b\ [\mathrm{kN}]")],
                   zeilen=[[v.name, Mathe(fest(v.N_Ed / 1e3, 0)), Mathe(fest(v.w[0] * 1e3, 2)),
                            Mathe(fest(v.N_b / 1e3, 0))] for v in befund.verlaeufe],
-                  titel="Längs: Setzung des Kopfs und Kraft am Fuss", ausrichtung="lrrr")
+                  titel=T("Längs: Setzung des Kopfs und Kraft am Fuss"), ausrichtung="lrrr")
         quer = [v for v in befund.verlaeufe if v.quer]
         if not quer:
-            p.text("Keine Kombination belastet den Pfahl quer.")
+            p.text(T("Keine Kombination belastet den Pfahl quer."))
             return
         zeilen: List[List[Zelle]] = []
         for v in quer:
@@ -477,5 +477,5 @@ class Pfahlsteifigkeit(Kennzahlprozedur):
                         Mathe(r"\theta_0\ [\mathrm{mrad}]"), Mathe(r"M_{max}\ [\mathrm{kNm}]"),
                         Mathe(r"z\ [\mathrm{m}]"), Mathe(r"|V|_{max}\ [\mathrm{kN}]"),
                         Mathe(r"|p|_{max}\ [\mathrm{kN/m^2}]")],
-                  zeilen=zeilen, titel="Quer: am Kopf und die grössten Werte über die Tiefe, "
-                                       "z ab Terrain", ausrichtung="lrrrrrrrr")
+                  zeilen=zeilen, titel=T("Quer: am Kopf und die grössten Werte über die Tiefe, z "
+                                         "ab Terrain"), ausrichtung="lrrrrrrrr")

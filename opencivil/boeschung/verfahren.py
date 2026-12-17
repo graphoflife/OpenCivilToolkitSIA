@@ -145,9 +145,9 @@ class Lamellenverfahren(Wahl):
             Lamellenverfahren.FELLENIUS: T("Schwedische Methode: jede Lamelle für sich, ohne "
                                            "Kräfte zwischen ihnen – einfacher, F meist etwas "
                                            "kleiner"),
-            Lamellenverfahren.JANBU: "Vereinfacht nach Janbu: der Körper gleitet, ohne zu "
-                                     "drehen, die Lamellen stützen einander waagrecht – für "
-                                     "Gleitpolygone",
+            Lamellenverfahren.JANBU: T("Vereinfacht nach Janbu: der Körper gleitet, ohne zu "
+                                       "drehen, die Lamellen stützen einander waagrecht – für "
+                                       "Gleitpolygone"),
         }[self]
 
     @property

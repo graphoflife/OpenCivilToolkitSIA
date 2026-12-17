@@ -136,9 +136,8 @@ VORGABEN = (
 #: Steht in der Herleitung, wo γ_R = 1.0 gewählt ist: die Norm lässt das nur
 #: bei bewährten Verfahren zu, und die Formel des Buches ist eine Näherung.
 MIT_GAMMA_R_EINS = (
-    "γ_R = 1.0: SIA 267:2013 lässt das nur bei bewährten, zuverlässigen Verfahren zu "
-    "(8.5.2.1), sonst gilt bis 1.2. Die Tragfähigkeitsformel nennt das Buch eine Näherung "
-    "(Kap. 9.2.9).")
+    T("γ_R = 1.0: SIA 267:2013 lässt das nur bei bewährten, zuverlässigen Verfahren zu (8.5.2.1),"
+      " sonst gilt bis 1.2. Die Tragfähigkeitsformel nennt das Buch eine Näherung (Kap. 9.2.9)."))
 
 
 @dataclass
@@ -297,7 +296,8 @@ class Fundamentnachweis(Teilnachweis):
 
     def __init__(self, fundament: Fundament, kombinationen: Sequence[Kombination]) -> None:
         if not kombinationen:
-            raise ValueError(f"Der Nachweis «{self.THEMA}» braucht mindestens eine Kombination.")
+            raise ValueError(T("Der Nachweis «{thema}» braucht mindestens eine Kombination.",
+                               thema=self.THEMA))
         self.fundament = fundament
         self.kombinationen = list(kombinationen)
         basis = f"{fundament.id}.nachweis.{self.FELD}"
@@ -332,7 +332,7 @@ class Fundamentnachweis(Teilnachweis):
         «N_Rd = 812.3 kN ≥ N_Ed = 600.0 kN.»; ``namen`` sind die von E und R.
         """
         v = Vergleich(E, R)
-        v.bedingung(p, "Einwirkung gegen Widerstand")
+        v.bedingung(p, T("Einwirkung gegen Widerstand"))
         v.zeile(p, self.d_ausnutzung[k.name])
         return v, (f"{namen[1]} = {R.formatiert()} kN {'≥' if v.erfuellt else '<'} "
                    f"{namen[0]} = {E.formatiert()} kN.")

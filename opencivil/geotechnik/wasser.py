@@ -30,7 +30,7 @@ def raumlast(praefix: str, abschnitt: Abschnitt, wasser: Baustoff) -> Tuple[Wert
         id=d.id, ausgabe=d, abschnitt=abschnitt,
         eingaben={"gamma_fl": wasser.id_von("gamma_fl")},
         vorlage="@gamma_fl", funktion=_raumlast,
-        titel=f"Raumlast des Grundwassers, «{wasser.name}»",
+        titel=T("Raumlast des Grundwassers, «{name}»", name=wasser.name),
         name="Raumlast des Grundwassers")
 
 

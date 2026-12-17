@@ -34,9 +34,9 @@ from opencivil.boeschung.modell import (
 from opencivil.boeschung.unendlich import Hang, Hangbefund
 from opencivil.boeschung.verfahren import Lamellenverfahren
 from opencivil.core.einheiten import fest
-from opencivil.core.latex import Mathe, Zelle, als_text
+from opencivil.core.latex import Mathe, Zelle, als_text, formeltext
 from opencivil.core.protokoll import GleichungBlock, Protokoll, TabellenBlock, Zwischenwerte
-from opencivil.core.sprache import T
+from opencivil.core.sprache import T, aufgezaehlt, verbunden
 
 if TYPE_CHECKING:
     from opencivil.boeschung.werk import Boeschungsbefund, Gleitergebnis
@@ -46,9 +46,9 @@ Befund = Union["Boeschungsbefund", Hangbefund]
 
 #: Was das Werkzeug annimmt, in eigenen Worten.
 ANNAHME = (
-    "Eine Böschung im Schnitt, eben gerechnet: je Meter quer zum Schnitt. Jede Schicht ist "
-    "durch die Linie ihrer Oberkante gezeichnet und reicht bis zur nächsten Linie darunter, "
-    "die unterste ohne Ende; die oberste Linie ist das Gelände.")
+    T("Eine Böschung im Schnitt, eben gerechnet: je Meter quer zum Schnitt. Jede Schicht ist "
+      "durch die Linie ihrer Oberkante gezeichnet und reicht bis zur nächsten Linie darunter, die"
+      " unterste ohne Ende; die oberste Linie ist das Gelände."))
 
 #: Die Spalten der Bodenwerte: Feld, Kopf der Tabelle, Stellen.
 SPALTEN = (("gamma", r"\gamma\ [\mathrm{kN/m^3}]", 1),
@@ -92,19 +92,20 @@ def _schnitt(p: Protokoll, b: Boeschung) -> None:
         kopf, zeilen = schichttabelle(b)
         p.tabelle(kopf, zeilen, titel=T("Schichten"))
     p.text(_grundwasser(b))
-    for kreise, titel in ((b.gleitkreise, "Gleitkreise von Hand"),
-                          (b.ausschluesse, "Ausgeschlossene Gleitkreise")):
+    for kreise, titel in ((b.gleitkreise, T("Gleitkreise von Hand")),
+                          (b.ausschluesse, T("Ausgeschlossene Gleitkreise"))):
         if kreise:
             p.tabelle([T("Gleitkreis"), Mathe(r"x_M\ [\mathrm{m}]"), Mathe(r"y_M\ [\mathrm{m}]"),
                        Mathe(r"R\ [\mathrm{m}]")],
                       [[k.name, Mathe(fest(k.mitte[0], 2)), Mathe(fest(k.mitte[1], 2)),
                         Mathe(fest(k.r, 2))] for k in kreise], titel=titel)
     if b.ausschluesse:
-        p.text("Jeder Gleitkörper, der mit der Hälfte seiner Fläche oder mehr in dem eines "
-               "ausgeschlossenen Kreises liegt, fällt aus der Suche.")
+        p.text(T("Jeder Gleitkörper, der mit der Hälfte seiner Fläche oder mehr in dem eines "
+                 "ausgeschlossenen Kreises liegt, fällt aus der Suche."))
     if b.polygone:
         p.tabelle([T("Gleitpolygon"), Mathe(r"(x;\ y)\ [\mathrm{m}]")],
-                  [[z.name, punkte(z.punkte)] for z in b.polygone], titel="Gleitpolygone von Hand")
+                  [[z.name, punkte(z.punkte)] for z in b.polygone], titel=T("Gleitpolygone von "
+                                                                            "Hand"))
     if b.raster:
         p.tabelle([T("Suchraster"), Mathe(r"x\ [\mathrm{m}]"), Mathe(r"y\ [\mathrm{m}]"),
                    Mathe(r"n_x \times n_y"), Mathe(r"r\ [\mathrm{m}]"), Mathe("n_r"),
@@ -118,7 +119,7 @@ def _teile(p: Protokoll, b: Boeschung) -> None:
     if b.lasten:
         p.tabelle([T("Last"), Mathe(r"x\ [\mathrm{m}]"), Mathe(r"q\ [\mathrm{kPa}]"), "Art"],
                   [[l.name, _von_bis(l.x0, l.x1), Mathe(fest(l.q, 1)), l.art.beschriftung]
-                   for l in b.lasten], titel="Lasten auf dem Gelände")
+                   for l in b.lasten], titel=T("Lasten auf dem Gelände"))
     if b.waende:
         p.tabelle([T("Wand"), Mathe(T(r"Kopf\ (x;\ y)\ [\mathrm{{m}}]")), Mathe(T(r"Fuss\ (x;\ y)\ "
                                                                           r"[\mathrm{{m}}]")),
@@ -150,15 +151,16 @@ def _rasterzeile(r: Suchraster) -> List[Zelle]:
     xs, ys = [x for x, _ in r.ecken] or [0.0], [y for _, y in r.ecken] or [0.0]
     return [r.name, _von_bis(min(xs), max(xs)), _von_bis(min(ys), max(ys)),
             Mathe(rf"{r.n_x} \times {r.n_y}"), _von_bis(r.r_min, r.r_max), Mathe(str(r.n_r)),
-            Mathe(fest(r.t_min, 2)), "ja" if r.suchen else "nein", "ja" if r.polygon else "nein"]
+            Mathe(fest(r.t_min, 2)), T("ja") if r.suchen else T("nein"),
+            T("ja") if r.polygon else T("nein")]
 
 
 def punkte(punkte: tuple) -> str:
     """Die Punkte eines Polygonzugs: «(0.00; 4.00), (3.00; 1.20) und (9.00; 6.00)», in m -- «keine» ohne."""
     teile = [f"({ort(x)}; {ort(y)})" for x, y in punkte]
     if len(teile) < 2:
-        return teile[0] if teile else "keine"
-    return f"{', '.join(teile[:-1])} und {teile[-1]}"
+        return teile[0] if teile else T("keine")
+    return aufgezaehlt(teile)
 
 
 def ort(x: float) -> str:
@@ -213,20 +215,20 @@ def _hoehen(linie: Linie) -> Zelle:
 
 #: Was nach einer raschen Absenkung im Boden gilt, in eigenen Worten -- nach Vorgabe, nicht nachgeschlagen.
 ABSENKUNG = (
-    "Das freie Wasser sinkt bis dorthin, das Wasser im Boden folgt nicht so rasch. Der "
-    "Porenwasserdruck gilt darum vom Gelände an, wo dieses zwischen den beiden Spiegeln liegt; "
-    "tiefer vom abgesenkten Spiegel, höher vom Spiegel vor der Absenkung (nach Vorgabe, nicht "
-    "nachgeschlagen). Gerechnet ist nur der Zustand nach der Absenkung.")
+    T("Das freie Wasser sinkt bis dorthin, das Wasser im Boden folgt nicht so rasch. Der "
+      "Porenwasserdruck gilt darum vom Gelände an, wo dieses zwischen den beiden Spiegeln liegt; "
+      "tiefer vom abgesenkten Spiegel, höher vom Spiegel vor der Absenkung (nach Vorgabe, nicht "
+      "nachgeschlagen). Gerechnet ist nur der Zustand nach der Absenkung."))
 
 
 def _grundwasser(b: Boeschung) -> str:
     """Ob und wo das Grundwasser steht, als Satz -- mit der raschen Absenkung, wo sie gezeichnet ist."""
     if not b.grundwasser:
-        return "Ohne Grundwasser."
-    satz = T("Grundwasserspiegel {_spiegel_b_grundwasser}.",
-             _spiegel_b_grundwasser=_spiegel(b.grundwasser[0]))
+        return T("Ohne Grundwasser.")
+    satz = T("Grundwasserspiegel {spiegel}.", spiegel=_spiegel(b.grundwasser[0]))
     if b.absenkung:
-        satz += f" Rasch abgesenkt auf {_spiegel(b.absenkung[0])}: {ABSENKUNG}"
+        return verbunden((satz, T("Rasch abgesenkt auf {spiegel}: {ABSENKUNG}",
+                                  spiegel=_spiegel(b.absenkung[0]), ABSENKUNG=ABSENKUNG)), " ")
     return satz
 
 
@@ -235,9 +237,9 @@ def _spiegel(w: Linie) -> str:
     ys = [y for _, y in w.punkte]
     if not ys:
         return w.name
-    wo = (f"auf y = {ort(min(ys))} m" if max(ys) - min(ys) < 0.005
-          else f"zwischen y = {ort(min(ys))} und {ort(max(ys))} m")
-    return f"{w.name}, {wo}"
+    wo = (T("auf y = {y} m", y=ort(min(ys))) if max(ys) - min(ys) < 0.005
+          else T("zwischen y = {von} und {bis} m", von=ort(min(ys)), bis=ort(max(ys))))
+    return verbunden((w.name, wo), ", ")
 
 
 def angaben(befund: Befund) -> GleichungBlock:
@@ -252,18 +254,20 @@ def angaben(befund: Befund) -> GleichungBlock:
     else:
         b = befund.boeschung
         kreise, janbu = befund.verfahren.beschriftung, Lamellenverfahren.JANBU.beschriftung
-        verfahren = (f"Kreise nach {kreise}, Polygone nach {janbu}" if b.mit_kreisen and b.mit_polygonen
-                     else janbu if b.mit_polygonen else kreise)
+        verfahren = (T("Kreise nach {kreise}, Polygone nach {janbu}", kreise=kreise, janbu=janbu)
+                     if b.mit_kreisen and b.mit_polygonen else janbu if b.mit_polygonen else kreise)
         veraenderliche = b.mit_veraenderlichen
-    text = f"{verfahren}, Festigkeit mit Bemessungswerten" + (", auch im Erdbeben" if e else "")
+    text = (T("{verfahren}, Festigkeit mit Bemessungswerten, auch im Erdbeben", verfahren=verfahren)
+            if e else T("{verfahren}, Festigkeit mit Bemessungswerten", verfahren=verfahren))
     lasten = rf"\gamma_Q = {f.gamma_Q:.2f} \quad " if veraenderliche else ""
     beben = ""
     if e is not None:
         beben = rf" \quad k_h = {e.k_h:.3f}" + (rf" \quad \psi_2 = {e.psi_2:.2f}" if veraenderliche else "")
     return GleichungBlock(
-        latex=(rf"{als_text(text)} \qquad \gamma_{{\varphi}} = {f.gamma_phi:.2f} \quad "
-               rf"\gamma_c = {f.gamma_c:.2f} \quad \gamma_{{cu}} = {f.gamma_cu:.2f} \quad "
-               rf"{lasten}\gamma_R = {befund.gamma_R:.2f}{beben}"),
+        latex=formeltext((als_text(text),
+                          rf" \qquad \gamma_{{\varphi}} = {f.gamma_phi:.2f} \quad "
+                          rf"\gamma_c = {f.gamma_c:.2f} \quad \gamma_{{cu}} = {f.gamma_cu:.2f} \quad "
+                          rf"{lasten}\gamma_R = {befund.gamma_R:.2f}{beben}")),
         titel=T("Angaben zur Böschung"))
 
 
@@ -281,7 +285,7 @@ def gleittabelle(befund: Befund) -> Optional[TabellenBlock]:
     faelle: List[Tuple[str, Optional["Gleitergebnis"]]] = [
         (k.name, k) for k in [*befund.kreise, *befund.polygone]]
     for r in befund.raster:
-        faelle.append((f"{r.name}, gesucht", r.kreis))
+        faelle.append((verbunden((r.name, T("gesucht")), ", "), r.kreis))
         if r.polygon is not None:
             faelle.append((r.polygon.name, r.polygon.polygon))
     if not faelle:
@@ -289,7 +293,7 @@ def gleittabelle(befund: Befund) -> Optional[TabellenBlock]:
     zeilen = [[name, *_kreisort(k), *_sicherheiten(k)] for name, k in faelle]
     return TabellenBlock(
         kopf=[T("Gleitfläche"), "x_M [m]", "y_M [m]", "R [m]", T("Verfahren"), "F_d",
-              f"F_d {befund.verfahren.anderes.beschriftung}", "F_k"],
+              verbunden(("F_d", befund.verfahren.anderes.beschriftung), " "), "F_k"],
         zeilen=zeilen, titel=T("Gleitflächen"), ausrichtung="lrrrlrrr")
 
 

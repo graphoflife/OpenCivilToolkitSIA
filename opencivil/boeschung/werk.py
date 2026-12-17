@@ -76,7 +76,7 @@ from opencivil.core.berechnung import Ausfuehrung, Eingabebezug, Eingaben, Proze
 from opencivil.core.einheiten import Groesse
 from opencivil.core.protokoll import Abschnitt, Protokoll
 from opencivil.core.rechenobjekt import Rechenobjekt
-from opencivil.core.sprache import T
+from opencivil.core.sprache import T, aufgezaehlt, verbunden
 from opencivil.core.wert import WertDef
 from opencivil.geotechnik.wasser import raumlast
 from opencivil.material.basis import Baustoff
@@ -147,7 +147,7 @@ class Kreisergebnis(Gleitergebnis):
     @property
     def wer(self) -> str:
         """Wie ein Satz über ihn beginnt: «Der Gleitkreis G1»."""
-        return f"Der Gleitkreis {self.kreis.name}"
+        return T("Der Gleitkreis {self.kreis.name}", self=self)
 
 
 @dataclass
@@ -163,7 +163,7 @@ class Polygonergebnis(Gleitergebnis):
     @property
     def wer(self) -> str:
         """Wie ein Satz über es beginnt: «Das Gleitpolygon P1»."""
-        return f"Das Gleitpolygon {self.polygon.name}"
+        return T("Das Gleitpolygon {self.polygon.name}", self=self)
 
 
 @dataclass
@@ -478,14 +478,15 @@ class Boeschungsobjekt(Rechenobjekt):
         """Vom Kreis aus, den das Raster fand, das ungünstigste Gleitpolygon -- siehe :class:`Polygonsuchergebnis`."""
         raster = s.raster
         if not s.zaehlt:
-            return Polygonsuchergebnis(raster, grund=f"Ohne Kreis aus dem Suchraster {raster.name} "
-                                                     f"sucht es kein Gleitpolygon.")
+            return Polygonsuchergebnis(raster, grund=T("Ohne Kreis aus dem Suchraster "
+                                                       "{raster.name} sucht es kein Gleitpolygon.",
+                                                       raster=raster))
         suche = polygon_suchen(befund.rechner, s.kreis.koerper, raster.polygonfall, raster.t_min,
                                aussen)
         if not suche.zaehlt:
             return Polygonsuchergebnis(raster, suche, s.kreis, grund=(
-                f"Vom Kreis aus, den das Suchraster {raster.name} fand, fand die Suche kein "
-                f"Gleitpolygon, das zählt."))
+                T("Vom Kreis aus, den das Suchraster {raster.name} fand, fand die Suche kein "
+                  "Gleitpolygon, das zählt.", raster=raster)))
         return Polygonsuchergebnis(raster, suche, s.kreis, cls._polygon(befund, suche.gefunden))
 
 
@@ -504,13 +505,13 @@ def _rechnen(befund: Boeschungsbefund, erg: Gleitergebnis, verfahren: Lamellenve
 
 def _ohne_kreis(suche: Rasterergebnis) -> str:
     """Warum im Raster kein Kreis zählt, als Satz -- je Grund, wie viele."""
-    return (f"Im Suchraster {suche.raster.name} zählt keiner der {suche.anzahl} Kreise: "
-            f"{', '.join(gruende(suche))}.")
+    return T("Im Suchraster {name} zählt keiner der {anzahl} Kreise: {gruende}.",
+             name=suche.raster.name, anzahl=suche.anzahl, gruende=verbunden(gruende(suche), ", "))
 
 
 def _an_flaechen(befund: Boeschungsbefund) -> List[Meldung]:
     """Die Meldungen an den Kreisen, Polygonen und Rastern -- siehe :attr:`Boeschungsbefund.zu_teilen`."""
-    meldungen = [Meldung(f"{k.wer} {k.grund}.", (k.name,))
+    meldungen = [Meldung(T("{wer} {grund}.", wer=k.wer, grund=k.grund), (k.name,))
                  for k in [*befund.kreise, *befund.polygone] if k.grund]
     meldungen += [Meldung(T("Der ausgeschlossene Gleitkreis {k.kreis.name} {k.grund} – er "
                             "schliesst nichts aus.", k=k), (k.kreis.name,))
@@ -557,6 +558,6 @@ def schnittrand(s: Suchergebnis) -> str:
 
 def am_rand(suche: Rasterergebnis) -> str:
     """Der Hinweis, wo der ungünstigste Kreis eines Rasters an dessen Rand liegt."""
-    return (f"Im Suchraster {suche.raster.name} liegt der ungünstigste Kreis am Rand: "
-            f"{' und '.join(suche.am_rand)}. Ausserhalb kann ein ungünstigerer liegen – das "
-            f"Raster verschieben oder grösser wählen.")
+    return T("Im Suchraster {name} liegt der ungünstigste Kreis am Rand: {wo}. Ausserhalb kann "
+             "ein ungünstigerer liegen – das Raster verschieben oder grösser wählen.",
+             name=suche.raster.name, wo=aufgezaehlt(suche.am_rand))

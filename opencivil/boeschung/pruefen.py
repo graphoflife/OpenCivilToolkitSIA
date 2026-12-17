@@ -59,17 +59,17 @@ from opencivil.geotechnik.verhalten import fehlende_festigkeit
 from opencivil.stabwerk.system import Meldung
 
 #: Was der Zeichnung fehlt, solange sie keine Schicht hat.
-KEINE_SCHICHT = ("Noch keine Schicht – ihre Oberkante mit dem Werkzeug «Schicht» zeichnen, "
-                 "von einem Rand des Schnitts zum anderen.")
+KEINE_SCHICHT = (T("Noch keine Schicht – ihre Oberkante mit dem Werkzeug «Schicht» zeichnen, von "
+                   "einem Rand des Schnitts zum anderen."))
 
 
 def zeichnung_pruefen(b: Boeschung) -> List[Meldung]:
     """Was an den Linien nicht stimmt oder fehlt, siehe Dateikopf -- leer, wenn sie taugen."""
     if not b.schichten:
         return [Meldung(KEINE_SCHICHT, fehler=False, unfertig=True)]
-    linien = [(f"Die Schicht {s.name}", s.linie) for s in b.schichten]
-    linien += [(f"Der Grundwasserspiegel {w.name}", w) for w in b.grundwasser]
-    linien += [(f"Die Absenkung {w.name}", w) for w in b.absenkung]
+    linien = [(T("Die Schicht {s.name}", s=s), s.linie) for s in b.schichten]
+    linien += [(T("Der Grundwasserspiegel {w.name}", w=w), w) for w in b.grundwasser]
+    linien += [(T("Die Absenkung {w.name}", w=w), w) for w in b.absenkung]
     meldungen = [m for wer, linie in linien if (m := _linie(wer, linie)) is not None]
     if not meldungen:
         meldungen += _breite(b, linien)
@@ -109,21 +109,23 @@ def _absenkung(vorher: Linie, nachher: Linie) -> List[Meldung]:
 def raster_fehler(r: Suchraster) -> Optional[str]:
     """Was am Viereck eines Suchrasters nicht stimmt, als Satz -- None, wenn es taugt."""
     if len(r.ecken) != 4:
-        return f"Das Suchraster {r.name} hat {len(r.ecken)} Ecken – ein Raster ist ein Viereck."
+        return T("Das Suchraster {r.name} hat {n} Ecken – ein Raster ist ein Viereck.",
+                 r=r, n=len(r.ecken))
     if not _konvex(r.ecken):
-        return (f"Das Suchraster {r.name} hat eine einspringende Ecke oder keine Fläche – seine "
-                f"vier Ecken müssen ein Viereck umschliessen.")
+        return (T("Das Suchraster {r.name} hat eine einspringende Ecke oder keine Fläche – seine "
+                  "vier Ecken müssen ein Viereck umschliessen.", r=r))
     return None
 
 
 def polygon_fehler(zug: Linie) -> Optional[str]:
     """Was an einem Gleitpolygon nicht stimmt, als Satzteil hinter seinem Namen -- None, wenn es taugt."""
     if len(zug.punkte) < 2:
-        return f"hat {'nur einen' if zug.punkte else 'keinen'} Punkt – ein Polygonzug braucht zwei"
+        return (T("hat nur einen Punkt – ein Polygonzug braucht zwei") if zug.punkte
+                else T("hat keinen Punkt – ein Polygonzug braucht zwei"))
     zurueck = zug.ruecklauf()
     if zurueck is not None:
-        return (f"läuft bei x = {ort(zurueck[0])} m zurück – senkrecht springen darf es, zurück "
-                f"laufen nicht: der Gleitkörper läge sonst doppelt über ihm")
+        return (T("läuft bei x = {x} m zurück – senkrecht springen darf es, zurück laufen "
+                  "nicht: der Gleitkörper läge sonst doppelt über ihm", x=ort(zurueck[0])))
     return None
 
 
@@ -164,8 +166,9 @@ def teile_pruefen(b: Boeschung) -> Tuple[Boeschung, List[Meldung]]:
 def _last(l: Last) -> Optional[str]:
     """Was an einer Last nicht stimmt -- None, wenn sie taugt."""
     if l.x1 - l.x0 <= TOLERANZ:
-        return (f"Die Last {l.name} hat keine Breite: sie liegt lotrecht auf dem Gelände zwischen den "
-                f"x ihrer Enden – die Enden nebeneinander zeichnen, nicht übereinander.")
+        return (T("Die Last {l.name} hat keine Breite: sie liegt lotrecht auf dem Gelände "
+                  "zwischen den x ihrer Enden – die Enden nebeneinander zeichnen, nicht "
+                  "übereinander.", l=l))
     return None
 
 
@@ -182,10 +185,11 @@ def _wand(w: Wand) -> Optional[str]:
 def _anker(a: Anker) -> Optional[str]:
     """Was an einem Anker nicht stimmt -- None, wenn er taugt."""
     if a.laenge <= TOLERANZ:
-        return f"Der Anker {a.name} hat keine Länge – er braucht einen Kopf und ein Ende."
+        return T("Der Anker {a.name} hat keine Länge – er braucht einen Kopf und ein Ende.", a=a)
     if a.l_v > a.laenge + TOLERANZ:
-        return (f"Der Verankerungskörper des Ankers {a.name} ist mit l_v = {a.l_v:.2f} m länger als "
-                f"der Anker mit {a.laenge:.2f} m – l_v kürzer wählen oder den Anker länger zeichnen.")
+        return (T("Der Verankerungskörper des Ankers {a.name} ist mit l_v = {a.l_v:.2f} m länger "
+                  "als der Anker mit {a.laenge:.2f} m – l_v kürzer wählen oder den Anker länger "
+                  "zeichnen.", a=a))
     return None
 
 
@@ -287,11 +291,12 @@ def _breite(b: Boeschung, linien: List[Tuple[str, Linie]]) -> List[Meldung]:
     for wer, linie in linien:
         links, rechts = linie.x0 > x0 + TOLERANZ, linie.x1 < x1 - TOLERANZ
         if links and rechts:
-            wo = f"die Linie reicht nur von x = {ort(linie.x0)} bis {ort(linie.x1)} m"
+            wo = T("die Linie reicht nur von x = {ort_linie_x0} bis {ort_linie_x1} m",
+                   ort_linie_x0=ort(linie.x0), ort_linie_x1=ort(linie.x1))
         elif links:
-            wo = f"die Linie beginnt erst bei x = {ort(linie.x0)} m"
+            wo = T("die Linie beginnt erst bei x = {ort_linie_x0} m", ort_linie_x0=ort(linie.x0))
         elif rechts:
-            wo = f"die Linie endet schon bei x = {ort(linie.x1)} m"
+            wo = T("die Linie endet schon bei x = {ort_linie_x1} m", ort_linie_x1=ort(linie.x1))
         else:
             continue
         meldungen.append(Meldung(T("{wer} reicht nicht über die ganze Breite des Schnitts, von x "

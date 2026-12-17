@@ -176,15 +176,14 @@ class InnererWiderstand(Achsnachweis):
         f = self.pfahl
         p.titel(T("Innerer Widerstand"))
         p.erklaerung(
-            "Der Pfahl selbst muss die Kraft tragen, die er an den Boden abgibt. Sein "
-            "Querschnitt trägt sie nach SIA 262: ganz gestaucht oder ganz gedehnt, "
-            "jeder Werkstoff mit seinem Gesetz und bis zu seiner Grenze. Ganz "
-            "gedrückt darf der Beton nur bis −ε_c1d gestaucht werden, und der Stahl "
-            "darin nicht weiter. Der Umrechnungsfaktor η_i deckt, was die "
-            "Herstellung im Boden dem Querschnitt antun kann, ohne dass man es "
-            "sieht: Fehlstellen im Beton, verschobene Bewehrung.")
-        p.text("Einzugeben ist der kleinste Querschnitt längs des Pfahls "
-               "(SIA 267:2013, 9.5.2.4.5).")
+            T("Der Pfahl selbst muss die Kraft tragen, die er an den Boden abgibt. Sein "
+              "Querschnitt trägt sie nach SIA 262: ganz gestaucht oder ganz gedehnt, jeder "
+              "Werkstoff mit seinem Gesetz und bis zu seiner Grenze. Ganz gedrückt darf der Beton"
+              " nur bis −ε_c1d gestaucht werden, und der Stahl darin nicht weiter. Der "
+              "Umrechnungsfaktor η_i deckt, was die Herstellung im Boden dem Querschnitt antun "
+              "kann, ohne dass man es sieht: Fehlstellen im Beton, verschobene Bewehrung."))
+        p.text(T("Einzugeben ist der kleinste Querschnitt längs des Pfahls (SIA 267:2013, "
+                 "9.5.2.4.5)."))
         werte = Zwischenwerte(self.id)
         p.titel(T("Querschnitt"), ebene=3)
         masse, A_s, A_c = (self._bohrpfahl(e, p, werte) if f.bohrpfahl
@@ -215,24 +214,25 @@ class InnererWiderstand(Achsnachweis):
                    werte: Zwischenwerte) -> Tuple[Masse, Wert, Optional[Wert]]:
         D, n, phi_l, c, phi_w = e["D"], e["n"], e["phi_l"], e["c"], e["phi_w"]
         A_c = werte.flaeche("A_c", "A_c", math.pi * D.groesse.si ** 2 / 4.0,
-                            "Fläche des Pfahlquerschnitts")
-        p.formel(A_c, r"\frac{\pi \cdot @D^{2}}{4}", {"D": D}, titel="Fläche des Pfahlquerschnitts",
+                            T("Fläche des Pfahlquerschnitts"))
+        p.formel(A_c, r"\frac{\pi \cdot @D^{2}}{4}", {"D": D}, titel=T("Fläche des "
+                                                                       "Pfahlquerschnitts"),
                  referenz="SIA 267:2013, 9.5.2.4.7", name="Fläche des Pfahlquerschnitts")
         zahl = round(n.groesse.si)
         A_s = werte.flaeche("A_s", "A_s", zahl * math.pi * phi_l.groesse.si ** 2 / 4.0,
-                            "Fläche der Längsbewehrung")
+                            T("Fläche der Längsbewehrung"))
         p.formel(A_s, r"@n \cdot \frac{\pi \cdot @phi^{2}}{4}", {"n": n, "phi": phi_l},
-                 titel="Fläche der Längsbewehrung", referenz="",
+                 titel=T("Fläche der Längsbewehrung"), referenz="",
                  name="Fläche der Längsbewehrung")
         r_s = werte.laenge("r_s", "r_s", bewehrungsradius(D.groesse.si, c.groesse.si,
                                                          phi_w.groesse.si, phi_l.groesse.si),
-                           "Radius des Bewehrungskreises")
+                           T("Radius des Bewehrungskreises"))
         p.formel(r_s, r"\frac{@D}{2} - @c - @phi_w - \frac{@phi_l}{2}",
                  {"D": D, "c": c, "phi_w": phi_w, "phi_l": phi_l},
-                 titel="Radius des Kreises, auf dem die Längsstäbe liegen", referenz="",
+                 titel=T("Radius des Kreises, auf dem die Längsstäbe liegen"), referenz="",
                  name="Radius des Bewehrungskreises")
-        p.text(f"Die {zahl} Stäbe liegen gleichmässig auf diesem Kreis; sie verdrängen den "
-               f"Beton, in dem sie liegen.")
+        p.text(T("Die {zahl} Stäbe liegen gleichmässig auf diesem Kreis; sie verdrängen den "
+                 "Beton, in dem sie liegen.", zahl=zahl))
         masse = Masse(D=D.groesse.si, r_s=r_s.groesse.si, n=zahl, phi_l=phi_l.groesse.si)
         return masse, A_s, A_c
 
@@ -240,16 +240,17 @@ class InnererWiderstand(Achsnachweis):
                     werte: Zwischenwerte) -> Tuple[Masse, Wert, Optional[Wert]]:
         d_a, dt = e["d_a"], e["dt"]
         d_aussen = nach_abrostung(d_a.groesse.si, dt.groesse.si)
-        p.text("Es trägt nur das Tragglied aus Stahl, aussen um die Abrostung Δt "
-               "verkleinert (SIA 267:2013, 9.5.2.4.8; 9.6.1.5.2).")
+        p.text(T("Es trägt nur das Tragglied aus Stahl, aussen um die Abrostung Δt verkleinert "
+                 "(SIA 267:2013, 9.5.2.4.8; 9.6.1.5.2)."))
         if self.pfahl.tragglied is Tragglied.ROHR:
             t = e["t_r"]
             d_innen = d_a.groesse.si - 2.0 * t.groesse.si
             A_s = werte.flaeche("A_s", "A_s", math.pi * (d_aussen ** 2 - d_innen ** 2) / 4.0,
-                                "Fläche des Tragrohrs")
+                                T("Fläche des Tragrohrs"))
             p.formel(A_s, r"\frac{\pi \cdot \left(\left(@d_a - 2 \cdot @dt\right)^{2}"
                           r" - \left(@d_a - 2 \cdot @t\right)^{2}\right)}{4}",
-                     {"d_a": d_a, "dt": dt, "t": t}, titel="Fläche des Tragrohrs nach der Abrostung",
+                     {"d_a": d_a, "dt": dt, "t": t}, titel=T("Fläche des Tragrohrs nach der "
+                                                             "Abrostung"),
                      referenz="SIA 267:2013, 9.6.1.5.2", name="Fläche des Tragrohrs nach Abrostung")
             p.annahme(T("Der Mörtel im Rohr zählt nicht – nach Vorgabe, nicht nachgeschlagen. SIA"
                         " 267:2013, 9.5.2.4.8, liesse ihn zu; nach SIA 262 gerechnet, endete mit "
@@ -257,9 +258,9 @@ class InnererWiderstand(Achsnachweis):
         else:
             d_innen = 0.0
             A_s = werte.flaeche("A_s", "A_s", math.pi * d_aussen ** 2 / 4.0,
-                                "Fläche des Tragstabs")
+                                T("Fläche des Tragstabs"))
             p.formel(A_s, r"\frac{\pi \cdot \left(@d - 2 \cdot @dt\right)^{2}}{4}",
-                     {"d": d_a, "dt": dt}, titel="Fläche des Tragstabs nach der Abrostung",
+                     {"d": d_a, "dt": dt}, titel=T("Fläche des Tragstabs nach der Abrostung"),
                      referenz="SIA 267:2013, 9.6.1.5.2", name="Fläche des Tragstabs nach Abrostung")
         p.annahme(T("Das Tragglied rechnet als Stahl nach SIA 262, mit dessen γ_s – nach Vorgabe,"
                     " nicht nachgeschlagen; SIA 263 für Baustahl ist nicht eingearbeitet."))
@@ -277,13 +278,14 @@ class InnererWiderstand(Achsnachweis):
         2026-12-10 kam die Kraft aus den Fasern der Interaktion, um ein
         Hunderttausendstel anders als ihre Formel.
         """
-        was = "Zug" if zug else T("Druck")
+        was = T("Zug", zusammenhang="richtung") if zug else T("Druck", zusammenhang="richtung")
         z = "_zug" if zug else ""
-        p.titel(f"Materialwiderstand auf {was}", ebene=3)
+        p.titel(T("Materialwiderstand auf {was}", was=was), ebene=3)
         punkt = q.reine_normalkraft(zug)
         eps = werte.dehnung(f"eps{z}", r"\varepsilon", punkt.eps_m,
-                            f"Dehnung im Bruchzustand auf {was}")
-        p.wert(eps, titel=f"Dehnung im Bruchzustand auf {was}, über den Querschnitt gleich",
+                            T("Dehnung im Bruchzustand auf {was}", was=was))
+        p.wert(eps, titel=T("Dehnung im Bruchzustand auf {was}, über den Querschnitt gleich",
+                            was=was),
                referenz="")
         stahl = werkstoffe[-1]
         sigma_s = werte.spannung(f"sigma_s{z}", r"\sigma_s", abs(stahl.gesetz(punkt.eps_m)),
@@ -294,28 +296,28 @@ class InnererWiderstand(Achsnachweis):
         if beton:
             sigma_c = werte.spannung("sigma_c", r"\sigma_c",
                                      abs(werkstoffe[0].gesetz(punkt.eps_m)),
-                                     "Spannung im Beton auf Druck, als Betrag", stellen=1)
+                                     T("Spannung im Beton auf Druck, als Betrag"), stellen=1)
             R_si += (A_c.groesse.si - A_s.groesse.si) * sigma_c.groesse.si
         R = werte.kraft(f"R_mat{z}", "R_{mat,d,Z}" if zug else "R_{mat,d}", R_si,
-                        f"Materialwiderstand auf {was}", stellen=0)
+                        T("Materialwiderstand auf {was}", was=was), stellen=0)
         if beton:
             p.wert(sigma_c, referenz="")
             p.formel(R, r"\left(@A_c - @A_s\right) \cdot @sigma_c + @A_s \cdot @sigma_s",
                      {"A_c": A_c, "A_s": A_s, "sigma_c": sigma_c, "sigma_s": sigma_s},
-                     titel="Materialwiderstand auf Druck: Beton ohne die Stäbe, dazu die Stäbe",
+                     titel=T("Materialwiderstand auf Druck: Beton ohne die Stäbe, dazu die Stäbe"),
                      referenz="SIA 267:2013, 9.5.2.4.2", name="Materialwiderstand auf Druck")
         else:
             if A_c is not None:
-                p.text("Auf Zug trägt der Beton nichts.")
+                p.text(T("Auf Zug trägt der Beton nichts."))
             p.formel(R, r"@A_s \cdot @sigma_s", {"A_s": A_s, "sigma_s": sigma_s},
-                     titel=f"Materialwiderstand auf {was}: nur der Stahl",
+                     titel=T("Materialwiderstand auf {was}: nur der Stahl", was=was),
                      referenz="SIA 267:2013, 9.5.2.4.2", name="Materialwiderstand des Stahls")
         return R
 
     def _bemessung(self, e: Eingaben, p: Protokoll, werte: Zwischenwerte, R_mat: Wert, *,
                    zug: bool) -> Wert:
         """R_i,d = η_i · R_mat,d (50)."""
-        was = "Zug" if zug else T("Druck")
+        was = T("Zug", zusammenhang="richtung") if zug else T("Druck", zusammenhang="richtung")
         R_id = werte.kraft("R_id_zug" if zug else "R_id", "R_{i,d,Z}" if zug else "R_{i,d}",
                            e.g("eta_i").si * R_mat.groesse.si,
                            T("Innerer Widerstand auf {was}", was=was), stellen=0)

@@ -48,7 +48,7 @@ from typing import List
 from opencivil.boeschung.modell import Boeschung, Boeschungsart, Wandwiderstand
 from opencivil.core.einheiten import EINHEITSLOS, Groesse
 from opencivil.core.protokoll import Protokoll, Zwischenwerte
-from opencivil.core.sprache import T
+from opencivil.core.sprache import T, verbunden
 from opencivil.core.vorgaben import Feld, Gruppe
 from opencivil.core.wahl import Wahl
 from opencivil.erdbeben.ersatzkraft import NACH_VORGABE
@@ -119,15 +119,16 @@ class Verhaltensbeiwert(Wahl):
 
 #: Was im Erdbeben für jede Böschung gilt, gezeichnet oder unendlich lang, in eigenen Worten.
 WIDERSTAND = (
-    "Den lotrechten Anteil lässt das Werkzeug weg, wie es SIA 267:2013, 7.5.2.1 in der Regel erlaubt. Der "
-    "Widerstand zählt wie ohne Erdbeben, mit denselben Partialfaktoren und demselben γ_R (7.5.3.1).")
+    T("Den lotrechten Anteil lässt das Werkzeug weg, wie es SIA 267:2013, 7.5.2.1 in der Regel "
+      "erlaubt. Der Widerstand zählt wie ohne Erdbeben, mit denselben Partialfaktoren und "
+      "demselben γ_R (7.5.3.1)."))
 
 #: Worauf die Ersatzkraft in der gezeichneten Böschung wirkt und was im Erdbeben sonst gilt -- siehe Dateikopf.
-ANNAHME = (
-    "Im Erdbeben trägt jede Lamelle waagrecht die Ersatzkraft A = k_h · G_k, in der Richtung, in die "
-    "der Gleitkörper rutscht: ihr Boden, unter dem Grundwasser gesättigt, und die Lasten auf ihr, die "
-    "veränderlichen ψ_2-fach; das Wasser über dem Gelände schwingt nicht mit (nach Vorgabe, nicht "
-    "nachgeschlagen). " + WIDERSTAND)
+ANNAHME = verbunden((
+    T("Im Erdbeben trägt jede Lamelle waagrecht die Ersatzkraft A = k_h · G_k, in der Richtung, in "
+      "die der Gleitkörper rutscht: ihr Boden, unter dem Grundwasser gesättigt, und die Lasten auf "
+      "ihr, die veränderlichen ψ_2-fach; das Wasser über dem Gelände schwingt nicht mit (nach "
+      "Vorgabe, nicht nachgeschlagen)."), WIDERSTAND), " ")
 
 
 #: Die Zahlen des Erdbebens, in der Maske in der Kachel «Erdbeben» -- nur mit Erdbeben, ψ_2 nur in
@@ -194,12 +195,13 @@ def schreiben(p: Protokoll, zw: Zwischenwerte, e: Ersatzkraft, annahme: str) -> 
     w = e.wahl
     werte = w.standort.schreiben(p, zw)
     werte["g"] = zw.wert("g", "g", ERDBESCHLEUNIGUNG, 0, T("Erdbeschleunigung"))
-    p.wert(werte["g"], titel="Erdbeschleunigung, wie beim Eigengewicht", referenz=NACH_VORGABE)
+    p.wert(werte["g"], titel=T("Erdbeschleunigung, wie beim Eigengewicht"), referenz=NACH_VORGABE)
     werte["q_a"] = zw.wert("q_a", "q_a", Groesse(w.q_a.q_a, EINHEITSLOS), 1, T("Verhaltensbeiwert"))
-    p.wert(werte["q_a"], titel="Verhaltensbeiwert, wie gewählt", referenz=REFERENZ_Q_A)
+    p.wert(werte["q_a"], titel=T("Verhaltensbeiwert, wie gewählt"), referenz=REFERENZ_Q_A)
     werte["q_h"] = zw.wert("q_h", "q_h", Groesse(e.q_h, EINHEITSLOS), 1,
                            T("Beiwert für die Ausdehnung des Bruchkörpers"))
-    k_h = zw.wert("k_h", "k_h", Groesse(e.k_h, EINHEITSLOS), 3, "Beiwert der Ersatzkraft des Erdbebens")
+    k_h = zw.wert("k_h", "k_h", Groesse(e.k_h, EINHEITSLOS), 3, T("Beiwert der Ersatzkraft des "
+                                                                  "Erdbebens"))
     p.formel(k_h, r"\frac{@gamma_f \cdot @a_gd \cdot @S}{@g \cdot @q_a \cdot @q_h}", werte,
-             titel="Beiwert der waagrechten Ersatzkraft A = k_h · G_k", referenz=REFERENZ_GL_23,
+             titel=T("Beiwert der waagrechten Ersatzkraft A = k_h · G_k"), referenz=REFERENZ_GL_23,
              name="Erdbebenbeiwert einer Böschung")
