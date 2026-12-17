@@ -232,8 +232,13 @@ def deutsche_zeilen(daten: Any, herleitung: bool = False,
                     continue
                 # «⸢…⸣»: das Wort einer Wahl, in eine Vorlage eingesetzt (siehe
                 # ``_feld`` in opencivil/core/sprache/text.py) -- deutsch in jeder Sprache.
-                if "⸢" in z or deutsch_am_ausgang(_INDEX.sub(" ", _ohne_gespeichertes(z, texte)),
-                                                  any(c.isspace() for c in z.strip())):
+                # Ohne Leerzeichen ist die Zeile ein Schlüssel oder eine Kennung
+                # («q1.nachweis.holz.Feld.M_Rd»): daraus nimmt die Probe nur, was
+                # ein Benutzer schrieb; ein Name der Schnittstelle bliebe sonst
+                # als Lücke stehen, und die Teile hiessen Wörter.
+                satz = any(c.isspace() for c in z.strip())
+                weg = texte if satz else tuple(t for t in texte if t not in (*schnittstelle(), *ERFUNDEN))
+                if "⸢" in z or deutsch_am_ausgang(_INDEX.sub(" ", _ohne_gespeichertes(z, weg)), satz):
                     yield teil, wo, z.strip()
 
     yield from gehen(daten, TEILE[1] if herleitung else TEILE[0], "")
@@ -445,6 +450,26 @@ def eigennamen() -> tuple:
     return ("Stahl II", *QUELLEN.values())
 
 
+#: Was die Probe Claude falsch fragt (:func:`_claude`): ihre eigene Eingabe,
+#: die in der Antwort wiederkehrt.
+ERFUNDEN = ("gibt es nicht", "gibt_es_nicht")
+
+
+@lru_cache(maxsize=None)
+def schnittstelle() -> tuple:
+    """
+    Die Namen der Schnittstelle für Claude, die in jeder Sprache gleich sind,
+    weil Claude sie so schreiben muss: die Listen der Apps («querschnitte»),
+    die Namen ihrer Felder («querschnitt») und die Arten der Materialien
+    («betonstahl»); dazu der Ordner des Programms im Befehl der Einrichtung.
+    Wie die Schlüssel im gespeicherten Projekt sind sie Namen, keine Sätze.
+    """
+    from opencivil.material.arten import MATERIALARTEN
+    from opencivil.mcp.sitzung import LISTEN
+    from opencivil.projekt.feldkatalog import katalogname
+    return (*LISTEN, *(katalogname(k) for k in LISTEN.values()), *MATERIALARTEN, "OpenCivil")
+
+
 #: Eine Zahl in einer Zeile -- für die Arbeitsliste zählt «Lage 3» wie «Lage 4».
 _ZAHL = re.compile(r"\d+(?:\.\d+)?")
 
@@ -458,7 +483,8 @@ def probe(nur: str = "") -> Probe:
     from opencivil.projekt.projekt import SANDBOX
     # Die Sandbox heisst in jedem Projekt so, als gespeicherter Name.
     texte = tuple(sorted({*gespeichert(Projekt.neu(), Projekt.beispiel(), Projekt.jeder_nachweis()),
-                          SANDBOX, *eigennamen()}, key=lambda t: (-len(t), t)))
+                          SANDBOX, *eigennamen(), *schnittstelle(), *ERFUNDEN},
+                         key=lambda t: (-len(t), t)))
     deutsch = {}
     schluessel: Counter = Counter()
     with rueckfaelle_gezaehlt() as gefunden:

@@ -43,8 +43,10 @@ from opencivil.core.sprache.text import (
     ist_zeichen,
     maengel, meldung_von, ohne_punkt, satzanfang, sprachmodul, uebersetzungen, verbunden)
 
-#: Die Sprachen, die fertig sind; bei Fassung 1.2 alle vier.
-FERTIG = ("de",)
+#: Die Sprachen, die fertig sind: alle vier seit dem 2026-12-17 – auf Wunsch
+#: des Benutzers vor dem Gegenlesen durch eine Fachperson; was dafür ansteht,
+#: steht in TODO.
+FERTIG = ("de", "en", "fr", "it")
 
 #: Je Faden und je Aufgabe eigen: setzte ein Faden des Servers sie, sähe ein
 #: anderer, der gleichzeitig rechnet, nicht seine Sprache (bis 2026-12-17 eine

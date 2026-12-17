@@ -7,6 +7,21 @@ Wer das Werkzeug bloss benutzen will, liest [README.md](../../README.md).
 
 ---
 
+## 2026-12-17 · Sprachen: Englisch, Französisch und Italienisch fertig
+
+Der Benutzer wollte die Sprachen veröffentlichen, bevor eine Fachperson sie
+gegengelesen hat. `FERTIG` nennt jetzt alle vier: der Schalter bietet sie
+ohne `?sprachen=alle` an, und beim ersten Besuch gilt die Sprache des
+Browsers. Dafür musste die Probe null sein (`test_fertig_heisst_nichts_deutsch`):
+die letzten 29 Zeilen waren Namen der Schnittstelle für Claude
+(«querschnitte», «betonstahl»), die Claude so schreiben muss, eine
+erfundene falsche Eingabe der Probe und der Ordner im Befehl der
+Einrichtung. Sie nimmt sie jetzt aus Sätzen aus – nicht aus Kennungen wie
+`a5.nachweis.holz.Druck_mit_Biegung`, wo die Lücke sonst aus dem Rest
+Wörter machte.
+
+---
+
 ## 2026-12-17 · Sprachen 8.8: was die Probe nicht sah
 
 Im Browser, Platte, Pfahl und Durchstanzen in Englisch, Französisch und

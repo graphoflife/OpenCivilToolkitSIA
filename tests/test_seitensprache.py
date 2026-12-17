@@ -12,7 +12,7 @@ import re
 import unittest
 from unittest import mock
 
-from opencivil.core.sprache import SPRACHEN, T, aufgezaehlt, sprachmodul, uebersetzungen
+from opencivil.core.sprache import FERTIG, SPRACHEN, T, aufgezaehlt, sprachmodul, uebersetzungen
 from opencivil.core.sprache.text import _saetze, schluessel
 from opencivil.web import bruecke, seitensprache
 from tests.node import NODE, ausfuehren
@@ -129,7 +129,7 @@ class TestWieImKern(unittest.TestCase):
     def test_in_node_deutsch(self):
         s = self.seite
         self.assertEqual((s["sprache"], s["angeboten"], s["fertig"], s["t"]),
-                         ("de", ["de"], ["de"], "1 Lage"))
+                         ("de", list(FERTIG), list(FERTIG), "1 Lage"))
         self.assertEqual(s["sprachen"], SPRACHEN)
         self.assertIn("«b»", s["fehlt"])
 

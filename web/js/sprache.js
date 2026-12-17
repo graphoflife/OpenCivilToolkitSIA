@@ -29,7 +29,7 @@
 
 // Sprachen: geschrieben von «python3 -m opencivil.web.bruecke», nicht von Hand ändern
 export const SPRACHEN = {"de": "Deutsch", "en": "English", "fr": "Français", "it": "Italiano"};
-export const FERTIG = ["de"];
+export const FERTIG = ["de", "en", "fr", "it"];
 // Ende der Sprachen
 
 /** Wo sich der Browser die Wahl merkt -- unter der Vorsilbe von ablage.js. */

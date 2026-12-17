@@ -23,7 +23,10 @@ Entschieden (Benutzer, 2026-12-17):
   Wortschatz; Nummern, Titel und Namen bleiben.
 - Der Bericht des Startbeispiels kommt in jeder Sprache in den
   Schnappschuss – auch als Vorlage fürs Gegenlesen.
-- `FERTIG` wird erst nach dem Gegenlesen umgestellt, mit Fassung 1.2.
+- ~~`FERTIG` wird erst nach dem Gegenlesen umgestellt, mit Fassung 1.2.~~
+  Ersetzt am 2026-12-17: der Benutzer wollte die Sprachen gleich
+  veröffentlichen; `FERTIG` sind alle vier, das Gegenlesen folgt. «Was ist
+  neu» von 1.2 sagt, dass die deutsche Fassung massgebend ist.
 - Aufräumen: die Normstellen nur angleichen, wo der Wortschatz ein Wort
   nicht kennt; die sechs Meldungen der Bauweise des PDF mit 8.6 übersetzen.
 
@@ -248,6 +251,11 @@ Entschieden (Benutzer, 2026-12-17):
       sind fast eine Klasse
     - `gespeichert()` nimmt Namen des Beispiels («Zug», «Feld») überall als
       ganzes Wort aus, auch wo sie Text des Codes sind
+  - [x] Die Probe ist null in Oberfläche und Herleitung; die Namen der
+        Schnittstelle für Claude (`schnittstelle()`) und ihre erfundenen
+        Eingaben nimmt sie aus Sätzen aus, nicht aus Kennungen
+  - [ ] `starter.sprache_merken`: die Meldung zu einer unbekannten Sprache
+        ist ein f-String (sieht nur, wer die Schnittstelle falsch ruft)
   - [ ] Fürs Gegenlesen: «trazione sotto/sopra» und «trazione in basso/in
         alto» standen nebeneinander, jetzt überall «in basso/in alto»;
         «nappe extrême» für die äusserste Lage; «Rand links» en «Left edge»,

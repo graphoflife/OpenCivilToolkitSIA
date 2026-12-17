@@ -14,11 +14,11 @@
   },
   "claude arten": {
    "herleitung": 0,
-   "oberflaeche": 20
+   "oberflaeche": 0
   },
   "claude eintraege": {
    "herleitung": 0,
-   "oberflaeche": 5
+   "oberflaeche": 0
   },
   "claude eintrag_anlegen": {
    "herleitung": 0,
@@ -42,15 +42,15 @@
   },
   "claude falsch eintrag": {
    "herleitung": 0,
-   "oberflaeche": 1
+   "oberflaeche": 0
   },
   "claude falsch feld": {
    "herleitung": 0,
-   "oberflaeche": 1
+   "oberflaeche": 0
   },
   "claude falsch projekt": {
    "herleitung": 0,
-   "oberflaeche": 1
+   "oberflaeche": 0
   },
   "claude felder absenkung": {
    "herleitung": 0,
@@ -538,7 +538,7 @@
   },
   "programm einrichtung": {
    "herleitung": 0,
-   "oberflaeche": 1
+   "oberflaeche": 0
   },
   "programm ohne paket": {
    "herleitung": 0,

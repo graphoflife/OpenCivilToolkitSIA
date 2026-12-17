@@ -42,7 +42,7 @@
     "opencivil/core/protokoll.py": "6b6acd71ac6c",
     "opencivil/core/rechenobjekt.py": "776bd02c7876",
     "opencivil/core/rechenwerk.py": "a9f007e760ce",
-    "opencivil/core/sprache/__init__.py": "4a4727d03f87",
+    "opencivil/core/sprache/__init__.py": "ea09f57cd509",
     "opencivil/core/sprache/de.py": "e4e8b041f738",
     "opencivil/core/sprache/en/__init__.py": "94e6d54242a6",
     "opencivil/core/sprache/en/saetze/__init__.py": "e54f63fed6d7",

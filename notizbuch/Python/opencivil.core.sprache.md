@@ -1,5 +1,5 @@
 ---
-erzeugt: be0e7a1d9380
+erzeugt: 6c292dbd01f1
 art: modul
 tags: [modul]
 ---
@@ -77,7 +77,7 @@ Setzt die Sprache einer Ausgabe, die keine nennt ([[opencivil.core.sprache#vorga
 
 ## Konstanten
 
-- `FERTIG = ('de',)` – Die Sprachen, die fertig sind; bei Fassung 1.2 alle vier.
+- `FERTIG = ('de', 'en', 'fr', 'it')` – Die Sprachen, die fertig sind: alle vier seit dem 2026-12-17 – auf Wunsch des Benutzers vor dem Gegenlesen durch eine Fachperson; was dafür ansteht, steht in TODO.
 - `_vorgabe = ContextVar('sprache_vorgabe', default='de')` – Je Faden und je Aufgabe eigen: setzte ein Faden des Servers sie, sähe ein anderer, der gleichzeitig rechnet, nicht seine Sprache (bis 2026-12-17 eine Variable des Moduls).
 
 ## Braucht
