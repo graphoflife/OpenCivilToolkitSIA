@@ -117,7 +117,7 @@ def _schnitt(p: Protokoll, b: Boeschung) -> None:
 def _teile(p: Protokoll, b: Boeschung) -> None:
     """Die Lasten, Wände und Anker als Tabellen -- je nur, wo es sie gibt."""
     if b.lasten:
-        p.tabelle([T("Last"), Mathe(r"x\ [\mathrm{m}]"), Mathe(r"q\ [\mathrm{kPa}]"), "Art"],
+        p.tabelle([T("Last"), Mathe(r"x\ [\mathrm{m}]"), Mathe(r"q\ [\mathrm{kPa}]"), T("Art")],
                   [[l.name, _von_bis(l.x0, l.x1), Mathe(fest(l.q, 1)), l.art.beschriftung]
                    for l in b.lasten], titel=T("Lasten auf dem Gelände"))
     if b.waende:

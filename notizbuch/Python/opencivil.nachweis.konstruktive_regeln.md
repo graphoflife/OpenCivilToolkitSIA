@@ -1,5 +1,5 @@
 ---
-erzeugt: 8e3f705ccba8
+erzeugt: 4157bc6b851e
 art: modul
 tags: [modul]
 ---
@@ -233,7 +233,7 @@ Die Bewehrung einer Richtung auf einer Seite, je Meter Breite.
 - `TEILUNG_HOECHSTENS = 0.3` – ... und hoechstens so viel, in m.
 - `REFERENZ_ABSTAND = 'SIA 262:2025, 5.2.3.2'`
 - `ABSTAND_MINDESTENS = 0.02` – Der lichte Abstand zweier Staebe wenigstens, in m – dazu Groesstkorn und Durchmesser.
-- `REFERENZ_BUEGEL = 'SIA 262:2025, 5.5.3.4; 5.5.2.2, Gl. (116)'`
+- `REFERENZ_BUEGEL = normstelle('SIA 262:2025, 5.5.3.4; 5.5.2.2, Gl. (116)')`
 - `GEHALT_GRUNDWERT = 0.001` – Gl. (116): der kleinste Gehalt bei f_ck = 30 N/mm² und f_yk = 500 N/mm².
 - `F_CK_BEZUG = 30000000.0`
 - `F_YK_BEZUG = 500000000.0`
@@ -252,6 +252,7 @@ Die Bewehrung einer Richtung auf einer Seite, je Meter Breite.
 - [[opencivil.core.nachweis]]
 - [[opencivil.core.protokoll]]
 - [[opencivil.core.sprache]]
+- [[opencivil.core.sprache.normstelle]]
 - [[opencivil.core.wert]]
 - [[opencivil.nachweis.querkraft_buegel]]
 - [[opencivil.querschnitt.lagenaufbau]]

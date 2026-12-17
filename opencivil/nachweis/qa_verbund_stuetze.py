@@ -376,10 +376,11 @@ class _Fall:
         if len(x.biegung) == 1:
             M_Rd = werte.moment(f"M_Rd_{a}", rf"M_{{{a},Rd}}", x.alpha_M * b.mu * b.M_pl * 1e-3,
                                 T("Widerstand nach (25)"))
-            hoch = ", S420 oder S460: 0.8" if x.alpha_M == vs.ALPHA_M_HOCHFEST else ""
+            titel = (T("Widerstand um {a} nach (25), S420 oder S460: 0.8", a=a)
+                     if x.alpha_M == vs.ALPHA_M_HOCHFEST else T("Widerstand um {a} nach (25)", a=a))
             p.formel(M_Rd, r"@alpha \cdot @mu \cdot @M",
                      {"alpha": self.alpha_M, "mu": mu, "M": M_pl},
-                     titel=T("Widerstand um {a} nach (25){hoch}", a=a, hoch=hoch),
+                     titel=titel,
                      referenz=vs.REFERENZ_25,
                      name="Widerstand einer Verbundstütze nach (25)")
             self.vergleiche[T("(25) um {a}", a=a)] = Vergleich(M_II, M_Rd)

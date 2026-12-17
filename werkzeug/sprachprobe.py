@@ -39,10 +39,11 @@ import json
 import re
 import sys
 from contextlib import contextmanager
+from functools import lru_cache
 from collections import Counter
 from dataclasses import dataclass, field
 from pathlib import Path
-from typing import Any, Callable, Dict, Iterator, List, Optional, Tuple
+from typing import Any, Callable, Dict, FrozenSet, Iterator, List, Optional, Tuple
 
 sys.path.insert(0, str(Path(__file__).resolve().parent))
 
@@ -142,17 +143,46 @@ KURZE_WOERTER = frozenset({
 _WOERTER = re.compile(r"(?<![\\\w])[^\W\d_]+")
 
 
-def deutsch_am_ausgang(zeile: str) -> bool:
+@lru_cache(maxsize=1)
+def wortschatz() -> FrozenSet[str]:
+    """
+    Die Wörter der deutschen Vorlagen, die in keiner Übersetzung stehen
+    (klein, von drei Buchstaben an): «drainiert», «zwischen», «Zug». Ein
+    Wort, das auch eine andere Sprache braucht («Moment», «max»), zählt
+    nicht. Vorschlag der Durchsicht vom 2026-12-17: ein Wort ist deutsch,
+    weil es eines ist, nicht weil es aussieht wie ein Nomen.
+    """
+    from opencivil.core.sprache import sprachmodul
+    wort = re.compile(r"[^\W\d_]{3,}")
+    feld, begriff = re.compile(r"\{[^{}]*\}"), re.compile(r"\[[^\[\]]*\]")
+    deutsch_, fremd = set(), set()
+    for sprache in UEBERSETZT:
+        modul = sprachmodul(sprache)
+        for vorlage, uebersetzung in modul.SAETZE.items():
+            deutsch_.update(w.lower() for w in wort.findall(feld.sub(" ", vorlage.split("|")[0])))
+            fremd.update(w.lower() for w in wort.findall(
+                feld.sub(" ", begriff.sub(" ", uebersetzung))))
+        fremd.update(w.lower() for w in wort.findall(" ".join(map(str, modul.NORMSTELLE.values()))))
+    return frozenset(deutsch_ - fremd)
+
+
+def deutsch_am_ausgang(zeile: str, satz: Optional[bool] = None) -> bool:
     """
     Ob ``zeile`` deutsch ist (:func:`sprachquellen.deutsch`), auch an einem
     kurzen Wort (:data:`KURZE_WOERTER`) in einem Text mit Leerzeichen oder an einem Teil eines Worts mit
-    Bindestrich («Momenten-Krümmungs-Linie»).
+    Bindestrich («Momenten-Krümmungs-Linie»). ``satz``: ob die Zeile, wie sie
+    ankam, ein Leerzeichen hatte – ohne gespeicherte Namen stünde in einer
+    Kennung wie «q1.nachweis.Feld.d» eines, wo der Name war.
     """
+    if satz is None:
+        satz = any(z.isspace() for z in zeile.strip())
     if sprachquellen.deutsch(zeile):
         return True
     woerter = _WOERTER.findall(zeile)
+    if satz and any(w.lower() in wortschatz() for w in woerter):
+        return True
     # Allein ist ein kurzes Wort ein Schlüssel, die Stellung «unten» eines Schalters.
-    return ((any(z.isspace() for z in zeile.strip()) and any(w in KURZE_WOERTER for w in woerter))
+    return ((satz and any(w in KURZE_WOERTER for w in woerter))
             or any(sprachquellen.deutsch(teil) for wort in re.findall(r"\S+", zeile)
                    if "-" in wort for teil in wort.split("-")))
 
@@ -184,6 +214,17 @@ def deutsche_zeilen(daten: Any, herleitung: bool = False,
             for innen in wert:
                 yield from gehen(innen, teil, wo)
         elif isinstance(wert, str):
+            # Eine Antwort an Claude ist JSON als Text: gelesen werden ihre
+            # Werte, nicht die Schlüssel («art», «heisst», «von») – die sind
+            # Namen der Schnittstelle wie im gespeicherten Projekt.
+            if wert.lstrip().startswith(("{", "[")):
+                try:
+                    innen = json.loads(wert)
+                except ValueError:
+                    innen = None
+                if isinstance(innen, (dict, list)):
+                    yield from gehen(innen, teil, wo)
+                    return
             for z in _ohne_marken(wert).splitlines():
                 # Ein Kommentar im LaTeX des Berichts ist Quelltext: gelesen
                 # wird er nicht, er bleibt deutsch wie die Kommentare im Code.
@@ -191,7 +232,8 @@ def deutsche_zeilen(daten: Any, herleitung: bool = False,
                     continue
                 # «⸢…⸣»: das Wort einer Wahl, in eine Vorlage eingesetzt (siehe
                 # ``_feld`` in opencivil/core/sprache/text.py) -- deutsch in jeder Sprache.
-                if "⸢" in z or deutsch_am_ausgang(_INDEX.sub(" ", _ohne_gespeichertes(z, texte))):
+                if "⸢" in z or deutsch_am_ausgang(_INDEX.sub(" ", _ohne_gespeichertes(z, texte)),
+                                                  any(c.isspace() for c in z.strip())):
                     yield teil, wo, z.strip()
 
     yield from gehen(daten, TEILE[1] if herleitung else TEILE[0], "")

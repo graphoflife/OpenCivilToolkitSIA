@@ -152,8 +152,6 @@ SAETZE: Dict[str, str] = {
         "Il n’y a [Bauteil:aucun] « {kennung} » dans l’assemblage.",
     "Ein Bauteil '{kennung}' gibt es im Projekt nicht.":
         "Il n’y a [Bauteil:aucun] « {kennung} » dans [Projekt:le].",
-    "Ein Querschnitt kommt aus einer {arten}, nicht aus «{art}».":
-        "[Querschnitt:Un] provient d’une {arten}, pas de « {art} ».",
     "Einbindetiefe a_D": "[Einbindetiefe:Sg] a_D",
     "Eine App mit der Liste '{liste}' gibt es nicht. Möglich sind: {moeglich}.":
         "Il n’existe pas d’app avec la liste « {liste} ». Valeurs possibles : {moeglich}.",
@@ -1521,4 +1519,15 @@ SAETZE: Dict[str, str] = {
         (
             "« {name} » n’en apporte aucun – seule une [Querschnitt:sg] issue d’une {quellen} en "
             "apporte un."),
+    "R_a,k auf Zug": "R_a,k en traction",
+    "um y – stark": "autour de y – fort",
+    "um z – schwach": "autour de z – faible",
+    "Ein Querschnitt kommt aus einer «{erste}» oder einer «{zweite}», nicht aus «{art}».":
+        (
+            "Une [Querschnitt:sg] provient d’une « {erste} » ou d’une « {zweite} », pas de "
+            "« {art} »."),
+    "ein Mass «{mass}» gibt es bei «{vorlage}» nicht. Möglich sind: {moeglich}.":
+        "la cote « {mass} » n’existe pas pour « {vorlage} ». Sont possibles : {moeglich}.",
+    "einen Kennwert «{kennwert}» gibt es nicht. Möglich sind: {moeglich}.":
+        "la caractéristique « {kennwert} » n’existe pas. Sont possibles : {moeglich}.",
 }

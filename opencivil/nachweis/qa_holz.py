@@ -68,7 +68,7 @@ REFERENZ_SCHUB = "SIA 265:2012, 4.2.5"
 #: Formelsammlung -- f_d steht fuer η·f_d der Tabelle.
 _MOMENTE = r"\frac{\sigma_{m,y,d}}{f_{m,y,d}} + \frac{\sigma_{m,z,d}}{f_{m,z,d}}"
 ANSAETZE = {
-    "(6)": (r"\sigma_{t,0,d} \le f_{t,0,d}", "Zug allein", T("Zug im Holz")),
+    "(6)": (r"\sigma_{t,0,d} \le f_{t,0,d}", T("Zug allein"), T("Zug im Holz")),
     "(10)": (r"\sigma_{c,0,d} \le f_{c,0,d}", T("Druck allein, ohne Knicken"),
              T("Druck im Holz, ohne Knicken")),
     "(14)": (_MOMENTE + r" \le 1", T("Biegung, ohne Normalkraft"), T("Biegung im Holz")),

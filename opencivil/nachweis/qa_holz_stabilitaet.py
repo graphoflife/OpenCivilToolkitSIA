@@ -302,7 +302,7 @@ class _Herleitung:
                    referenz=gl.REFERENZ_K_M)
         elif rel <= 1.4:
             p.formel(k_m, r"1.56 - 0.75 \cdot @lam", {"lam": lam},
-                     titel="λ_rel,m zwischen 0.75 und 1.4", referenz=gl.REFERENZ_K_M,
+                     titel=T("λ_rel,m zwischen 0.75 und 1.4"), referenz=gl.REFERENZ_K_M,
                      name="Kippbeiwert des Holzes")
         else:
             p.formel(k_m, r"\frac{1}{@lam^2}", {"lam": lam}, titel=T("λ_rel,m über 1.4"),

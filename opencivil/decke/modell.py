@@ -75,7 +75,7 @@ class Aufteilung(Wahl):
 
     @property
     def beschriftung(self) -> str:
-        return {Aufteilung.AUTOMATISCH: "automatisch", Aufteilung.FEST: "fest"}[self]
+        return {Aufteilung.AUTOMATISCH: T("automatisch"), Aufteilung.FEST: T("fest")}[self]
 
     @property
     def erklaerung(self) -> str:

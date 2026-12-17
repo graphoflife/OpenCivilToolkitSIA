@@ -109,7 +109,8 @@ class Hangwasser(Wahl):
 
     @property
     def beschriftung(self) -> str:
-        return self.value
+        return {Hangwasser.OHNE: T("ohne", zusammenhang="wasser"),
+                Hangwasser.HANGPARALLEL: T("hangparallel")}[self]
 
     @property
     def erklaerung(self) -> str:

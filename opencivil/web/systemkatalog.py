@@ -53,12 +53,12 @@ _DIAGRAMME = {
 #: seiner Bettung --, was sein Schalter erklaert und in welcher Achse des
 #: Stabs es haelt: quer in der Ebene zur gestrichelten Faser, in z.
 _LINIENLAGER = {
-    "quer": (T("Lager quer"), "quer", "⊥",
+    "quer": (T("Lager quer"), T("quer"), "⊥",
              T("Quer zur Linie, auf der Seite der gestrichelten Faser: fest – der Stab biegt sich"
                " nicht –, oder gebettet"), "z"),
-    "quer_y": (T("Lager quer y"), "quer y", "⊥y",
+    "quer_y": (T("Lager quer y"), T("quer y"), "⊥y",
                T("Quer zur Linie, in y des Stabs: fest oder gebettet"), "y"),
-    "quer_z": (T("Lager quer z"), "quer z", "⊥z",
+    "quer_z": (T("Lager quer z"), T("quer z"), "⊥z",
                T("Quer zur Linie, in z des Stabs – zur gestrichelten Faser: fest oder gebettet"),
                "z"),
     "laengs": (T("Lager längs"), T("längs"), "∥", T("Längs der Linie: fest oder gebettet"), "x"),

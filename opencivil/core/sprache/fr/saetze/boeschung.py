@@ -874,4 +874,6 @@ SAETZE: Dict[str, str] = {
     "schneidet das Gelände nicht": "n’intersecte pas le terrain",
     "{titel} und der Spalte A": "{titel} et des A",
     "{titel} und der Spalte A · a_A / R": "{titel} et des A · a_A / R",
+    "ohne|wasser": "aucune",
+    "hangparallel": "parallèle [Böschung:au]",
 }

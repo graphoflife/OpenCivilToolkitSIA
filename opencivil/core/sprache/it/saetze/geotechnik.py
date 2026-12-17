@@ -336,4 +336,6 @@ SAETZE: Dict[str, str] = {
             "Il terreno è omogeneo fino a H_Gl sotto [Fundamentsohle:il], come presuppone il libro"
             " (cap. 9.2.10). In presenza di strati, SIA 267:2013, 8.4.4.1, ammette valori mediati "
             "con prudenza sugli strati interessati [Bruch:dal]."),
+    "drainiert": "drenato",
+    "nur, wo sie dauerhaft wirkt ({stelle})": "solo dove agisce in modo permanente ({stelle})",
 }

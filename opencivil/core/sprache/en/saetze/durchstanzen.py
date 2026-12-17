@@ -987,4 +987,8 @@ SAETZE: Dict[str, str] = {
         "{b.titel} is {mehr:.0f} mm thicker than {wo} around it.",
     "{b.titel} ist {weniger:.0f} mm dünner als {wo} um ihn.":
         "{b.titel} is {weniger:.0f} mm thinner than {wo} around it.",
+    "oben|platte": "at the top",
+    "unten|platte": "at the bottom",
+    "in x": "in x",
+    "in y": "in y",
 }

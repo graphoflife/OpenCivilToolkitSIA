@@ -1,5 +1,5 @@
 ---
-erzeugt: 9a16e18e2c11
+erzeugt: aaaed7fc500b
 art: modul
 tags: [modul]
 ---
@@ -220,7 +220,7 @@ def _querkraft(self, p: Protokoll, e: Eingaben, werte: Zwischenwerte, V: Dict[st
 - `REFERENZ_BIEGUNG = 'SIA 265:2012, 4.2.1–4.2.4'`
 - `REFERENZ_SCHUB = 'SIA 265:2012, 4.2.5'`
 - `_MOMENTE = '\\frac{\\sigma_{m,y,d}}{f_{m,y,d}} + \\frac{\\sigma_{m,z,d}}{f_{m,z,…` – Die Gleichungen ohne Zahlen, je mit ihrem Titel und ihrem Namen in der Formelsammlung – f_d steht fuer η·f_d der Tabelle.
-- `ANSAETZE = {'(6)': ('\\sigma_{t,0,d} \\le f_{t,0,d}', 'Zug allein', T('Zug im Ho…`
+- `ANSAETZE = {'(6)': ('\\sigma_{t,0,d} \\le f_{t,0,d}', T('Zug allein'), T('Zug im…`
 
 ## Braucht
 

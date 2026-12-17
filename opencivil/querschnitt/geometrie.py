@@ -553,7 +553,7 @@ class Linienart(Wahl):
     def beschriftung(self) -> str:
         # «Fläche» ist im Zeichenfenster die Betonfläche -- die Stahlfläche
         # einer Linie heisst darum «verschmiert».
-        return {Linienart.FLAECHE: "verschmiert", Linienart.ANZAHL: T("Anzahl"),
+        return {Linienart.FLAECHE: T("verschmiert"), Linienart.ANZAHL: T("Anzahl"),
                 Linienart.TEILUNG: T("Teilung")}[self]
 
 

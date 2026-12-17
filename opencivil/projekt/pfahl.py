@@ -145,7 +145,7 @@ class PfahlEintrag(BauteilEintrag):
     """
 
     R_ak: float = bereich(1000.0, heisst=T("R_a,k auf Druck"), einheit=KN, ab=0.0)
-    R_ak_zug: float = bereich(500.0, heisst="R_a,k auf Zug", einheit=KN, ab=0.0)
+    R_ak_zug: float = bereich(500.0, heisst=T("R_a,k auf Zug"), einheit=KN, ab=0.0)
     spitze: Spitze = Spitze.EINGEBEN
     abscheren: Abscheren = Abscheren.OERTLICH
     q_b: float = bereich(2000.0, heisst="q_b,k", einheit=KPA, ab=0.0)

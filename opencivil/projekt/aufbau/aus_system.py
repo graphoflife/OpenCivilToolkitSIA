@@ -33,7 +33,7 @@ from __future__ import annotations
 from dataclasses import dataclass, field
 from typing import Any, List, Optional, Tuple
 
-from opencivil.core.sprache import T, aufgezaehlt
+from opencivil.core.sprache import T, aufgezaehlt, verbunden
 from opencivil.core.wert import kennung_aus
 from opencivil.projekt.aus_system import Stabwahl
 from opencivil.projekt.qa_lastfaelle import QALastfallEintrag
@@ -178,7 +178,7 @@ def _benannt(stellen: List[Stelle], vergeben: List[str]) -> List[Tuple[str, Stel
         name, n = s.name, 1
         while kennung_aus(name) in belegt:
             n += 1
-            name = f"{s.name} ({n})"
+            name = verbunden((s.name, f"({n})"), " ")
         belegt.add(kennung_aus(name))
         heraus.append((name, s))
     return heraus

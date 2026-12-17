@@ -29,6 +29,7 @@ from opencivil.core.protokoll import (
     TitelBlock, darstellen, gesetzt,
 )
 from opencivil.core.rechenwerk import Loesung
+from opencivil.core.sprache import T
 from opencivil.core.wert import Wert
 from opencivil.projekt import BAUTEILE, Aufbau
 from opencivil.web import diagrammdaten, werkstoffkurven
@@ -242,7 +243,7 @@ def obergrenzen(projekt) -> Dict[str, str]:
     ohne selbst zu rechnen.
     """
     def text(grenze: float) -> str:
-        return f"{grenze:.0f} mm²/m" if math.isfinite(grenze) else "keine"
+        return f"{grenze:.0f} mm²/m" if math.isfinite(grenze) else T("keine")
 
     return {q.kennung: text(q.automatik_grenze.je_meter) for q in projekt.querschnitte}
 

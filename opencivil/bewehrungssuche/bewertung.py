@@ -21,7 +21,7 @@ from dataclasses import dataclass
 from typing import Optional
 
 from opencivil.core.einheiten import MM, Groesse
-from opencivil.core.sprache import T, normstelle
+from opencivil.core.sprache import T, meldung_von, normstelle
 from opencivil.nachweis.konstruktive_regeln import (
     REFERENZ_TEILUNG, Stabreihe, groesste_teilung, kleinster_lichter_abstand, lagenabstaende,
 )
@@ -116,7 +116,7 @@ def bewerte(projekt) -> Bewertung:
     try:
         aufbau = projekt.aufbauen(schnell=True)
     except ProjektFehler as fehler:
-        return Bewertung(math.inf, 0.0, "", 0, str(fehler))
+        return Bewertung(math.inf, 0.0, "", 0, meldung_von(fehler))
     for unfertig in aufbau.unfertige.values():
         return Bewertung(math.inf, 0.0, "", 0, unfertig.meldung)
     loesung = aufbau.werk.loese(*aufbau.alle_nachweisziele(), ohne_herleitung=True)

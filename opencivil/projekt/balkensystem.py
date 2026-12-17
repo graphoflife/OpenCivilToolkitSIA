@@ -79,7 +79,8 @@ class Lagerhalt(Wahl):
 
     @property
     def beschriftung(self) -> str:
-        return T("Feder") if self is Lagerhalt.FEDER else self.value
+        return {Lagerhalt.FREI: T("frei"), Lagerhalt.FEST: T("fest"),
+                Lagerhalt.FEDER: T("Feder")}[self]
 
     @property
     def an_linie(self) -> str:
@@ -165,7 +166,7 @@ class Profilachse(Wahl):
     @property
     def kurz(self) -> str:
         """Fuer den Schalter -- der lange Name steht in seinem Titel."""
-        return "um y – stark" if self is Profilachse.Y else "um z – schwach"
+        return T("um y – stark") if self is Profilachse.Y else T("um z – schwach")
 
     @property
     def traegheit(self) -> str:

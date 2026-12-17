@@ -3121,25 +3121,25 @@ $$
 \Delta z = 0.1\,\mathrm{m}
 $$
 
-**Cedimento della testa sotto 1 MN Compressione**
+**Cedimento della testa sotto 1 MN compressione**
 
 $$
 w_0 = 0.913\,\mathrm{mm}
 $$
 
-**Molla assiale a Compressione** *(cap. 12.8, figura 12.9)*
+**Molla assiale a compressione** *(cap. 12.8, figura 12.9)*
 
 $$
 k_v = \frac{1\,\mathrm{MN}}{w_0} = \frac{1\,\mathrm{MN}}{0.913\,\mathrm{mm}} = 1095\,\mathrm{MN}/\mathrm{m}
 $$
 
-**Cedimento della testa sotto 1 MN Zug**
+**Cedimento della testa sotto 1 MN trazione**
 
 $$
 w_{0,Z} = 1.069\,\mathrm{mm}
 $$
 
-**Molla assiale a Zug** *(cap. 12.8, figura 12.9)*
+**Molla assiale a trazione** *(cap. 12.8, figura 12.9)*
 
 $$
 k_{v,Z} = \frac{1\,\mathrm{MN}}{w_{0,Z}} = \frac{1\,\mathrm{MN}}{1.069\,\mathrm{mm}} = 936\,\mathrm{MN}/\mathrm{m}
@@ -4977,7 +4977,7 @@ $$
 EA \cdot w'' = k_l \cdot w \qquad EI \cdot y'''' = -k_s \cdot D \cdot y
 $$
 
-**Molla assiale a Compressione** *(cap. 12.8, figura 12.9)*
+**Molla assiale a compressione** *(cap. 12.8, figura 12.9)*
 
 $$
 k_v = \frac{1\,\mathrm{MN}}{w_0}

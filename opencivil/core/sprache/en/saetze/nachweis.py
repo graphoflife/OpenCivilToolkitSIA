@@ -571,7 +571,6 @@ SAETZE: Dict[str, str] = {
     "Werte": "Values",
     "Widerstand": "[Widerstand:Sg]",
     "Widerstand nach (25)": "[Widerstand:Sg] to (25)",
-    "Widerstand um {a} nach (25){hoch}": "[Widerstand:Sg] about {a} to (25){hoch}",
     "Widerstandsmoment": "[Widerstandsmoment:Sg]",
     "Widerstandsmoment um {a}": "[Widerstandsmoment:Sg] about {a}",
     "Widerstandsmoment um {a}, bis zur weitesten Faser":
@@ -3374,4 +3373,9 @@ SAETZE: Dict[str, str] = {
         "to the outermost fibre, without [Kippen:sg], with k_h, {klasse}",
     "bis zur weitesten Faser, ohne Kippen, {klasse}":
         "to the outermost fibre, without [Kippen:sg], {klasse}",
+    "Widerstand um {a} nach (25)": "[Widerstand:Sg] about {a} to (25)",
+    "Widerstand um {a} nach (25), S420 oder S460: 0.8":
+        "[Widerstand:Sg] about {a} to (25), S420 or S460: 0.8",
+    "Zug allein": "Tension alone",
+    "λ_rel,m zwischen 0.75 und 1.4": "λ_rel,m between 0.75 and 1.4",
 }

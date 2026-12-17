@@ -26,6 +26,13 @@ dabei auffiel, fand die Probe nicht, weil es nicht wie Deutsch aussah:
   jetzt auch kurze Wörter in einem Text mit Leerzeichen und Teile mit
   Bindestrich; ein einzelnes kleines Wort bleibt eine Lücke ([[TODO]]).
 - **«Kap.» in Übersetzungen**: 13 je Sprache, aus dem Wortschatz ersetzt.
+- **Eine Durchsicht ohne meine Begründungen** fand gut zwanzig weitere
+  Stellen («Ressort axial en Zug», «drainiert», «Enrobage … oben», die
+  Beschriftungen vieler Schalter, Meldungen mit f-Strings). Sie sind
+  behoben, und die Probe kennt die deutschen Wörter jetzt aus den Vorlagen
+  selbst: deutsch ist ein Wort, das in einer deutschen Vorlage und in
+  keiner Übersetzung steht. Offen bleibt, was [[TODO]] unter 8.8 nennt –
+  vor allem der Fallname im Index eines Erfüllungsgrads.
 
 ## 2026-12-17 · Sprachen 8.2–8.7: Herleitung und Bericht in vier Sprachen
 

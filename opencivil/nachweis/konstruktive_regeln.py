@@ -54,7 +54,7 @@ from opencivil.core.nachweis import (
     VERFEHLT, Fallausgang, Fallbefund, Nachweis, NachweisUrteil, Vergleich, grad_def,
 )
 from opencivil.core.protokoll import Protokoll, Zwischenwerte
-from opencivil.core.sprache import T, verbunden
+from opencivil.core.sprache import T, normstelle, verbunden
 from opencivil.core.wert import Wert, WertDef
 from opencivil.nachweis.querkraft_buegel import buegelteilung_y
 from opencivil.querschnitt.lagenaufbau import Postenbezug
@@ -76,7 +76,7 @@ REFERENZ_ABSTAND = "SIA 262:2025, 5.2.3.2"
 #: Der lichte Abstand zweier Staebe wenigstens, in m -- dazu Groesstkorn und Durchmesser.
 ABSTAND_MINDESTENS = 0.020
 
-REFERENZ_BUEGEL = "SIA 262:2025, 5.5.3.4; 5.5.2.2, Gl. (116)"
+REFERENZ_BUEGEL = normstelle("SIA 262:2025, 5.5.3.4; 5.5.2.2, Gl. (116)")
 #: Gl. (116): der kleinste Gehalt bei f_ck = 30 N/mm² und f_yk = 500 N/mm².
 GEHALT_GRUNDWERT = 0.001
 F_CK_BEZUG = 30e6

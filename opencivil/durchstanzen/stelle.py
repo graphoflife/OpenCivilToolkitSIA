@@ -82,7 +82,8 @@ class Plattenart(Wahl):
     @property
     def zugseite(self) -> str:
         """Wo die Zugbewehrung über der gestützten Fläche liegt."""
-        return "oben" if self is Plattenart.DECKE else "unten"
+        return (T("oben", zusammenhang="platte") if self is Plattenart.DECKE
+                else T("unten", zusammenhang="platte"))
 
     @property
     def druckseite(self) -> str:
@@ -260,9 +261,9 @@ VORGABEN = (
     )),
     Gruppe(T("Einwirkung"), _einwirkung, nach=("plattenart",)),
     Gruppe(T("Exzentrizität der Auflagerkraft"), lambda: (
-        Feld("e_x", "e_x", MM, T("Exzentrizität der Auflagerkraft in x"), 0, beschriftung="in x",
+        Feld("e_x", "e_x", MM, T("Exzentrizität der Auflagerkraft in x"), 0, beschriftung=T("in x"),
              schritt=10),
-        Feld("e_y", "e_y", MM, T("Exzentrizität der Auflagerkraft in y"), 0, beschriftung="in y",
+        Feld("e_y", "e_y", MM, T("Exzentrizität der Auflagerkraft in y"), 0, beschriftung=T("in y"),
              schritt=10),
     )),
     Gruppe(T("Durchstanzbewehrung"), _durchstanzbewehrung, nach=("plattenart", "system")),

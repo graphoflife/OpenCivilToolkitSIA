@@ -147,4 +147,5 @@ SAETZE: Dict[str, str] = {
     "(25) um {achse}": "(25) about {achse}",
     "h/b = {h:.0f}/{b:.0f} = {hb:.2f} liegt nicht zwischen {ab:g} und {bis:g} (5.3.2.3).":
         "h/b = {h:.0f}/{b:.0f} = {hb:.2f} is not between {ab:g} and {bis:g} (5.3.2.3).",
+    "voll angenommen": "assumed full",
 }

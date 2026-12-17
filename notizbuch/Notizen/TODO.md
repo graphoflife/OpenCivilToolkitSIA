@@ -200,6 +200,54 @@ Entschieden (Benutzer, 2026-12-17):
         `bericht/markdown.py` und `bericht/konsole.py` setzen den
         Doppelpunkt selbst, ohne die Sprache zu kennen); im PDF setzt babel
         es
+  - [x] Durchsicht eines Helfers (2026-12-17), behoben: «Zug allein»,
+        «λ_rel,m zwischen 0.75 und 1.4», «Ressort axial en Zug»,
+        «drainiert», Kopf «Art» zweier Tabellen, «Enrobage … oben» (die
+        Seite der Platte ist ein Satz, «oben|platte»), REFERENZ_BUEGEL eine
+        Normstelle, «S420 oder S460: 0.8»; Meldungen der Zeichnung und der
+        Spannglieder, `str(fehler)` der Bewehrungssuche, Grundbruch
+        «{satz}.», Fallnamen mit «(2)», die Meldungen der Stabvorlagen,
+        «keine», «gemischt»; die Beschriftungen von Hangwasser, Aufteilung,
+        Spitze, Abscheren, Lagerhalt, Pfeilseite, Halterung, Richtung «in
+        x», «verschmiert», Verbund «mit/ohne», Kopf «frei drehbar»,
+        «R_a,k auf Zug», Profilachse, «quer y», «voll angenommen»,
+        «γ_M,a quer», «rau etwa 1», Kohäsion «nur, wo sie dauerhaft wirkt»
+  - [x] Die Probe kennt die deutschen Wörter jetzt aus den Vorlagen
+        (`wortschatz()`: was in keiner Übersetzung vorkommt) – «Zug»,
+        «drainiert», «zwischen» –, in Texten mit Leerzeichen. Eine Antwort
+        an Claude, die JSON ist, liest sie als Werte, nicht als Text mit
+        Schlüsseln; eine Kennung, in der ein gespeicherter Name stand, gilt
+        nicht als Satz. Stand: Oberfläche 29, Herleitung 0 – die 29 sind
+        Namen der Schnittstelle für Claude (Apps, Materialarten), eine
+        erfundene falsche Eingabe und der Befehl der Einrichtung
+  - [ ] Offen aus der Durchsicht:
+    - Ein Fallname im Index eines Erfüllungsgrads bleibt deutsch:
+      `α_{eff,x/d,\text{Zug unten}}`, `α_{eff,V,\text{Tragsicherheit, L7 bei
+      x = 3.77 m}}` (`core/nachweis.py` `fallgrad`, f-String). Nach
+      Entscheid 1 bleibt ein Index; ist es dem Benutzer recht, dass auch ein
+      Fallname aus dem Code darin deutsch steht? Sonst braucht es einen
+      Baustein für Formelzeichen (`zeichen(basis, *index)` → `formeltext`)
+      und `bedingung`, `vergleich`, `_groesse`, `zahlformel`, `urteil`,
+      `formelbaum._setzen` mit `formeltext`
+    - `lastindex = T("häufig")` (`nachweis/spannungsgrenzen.py:248`) geht in
+      einem rf-String unter und steht als `M_{Ed,häufig}` mit Umlaut im
+      Mathemodus – pdflatex bricht daran wohl, KaTeX streng auch;
+      `quasi-ständig` steht in `\text{}`. Angleichen, wie Entscheid 1 sagt
+    - `\sum_{\text{Stäbe}}` (`stabwerk/herleitung.py:58`): Index, bleibt?
+    - `Stand` und `Bauweise` haben als Beschriftung ihren Schlüssel
+      («erfuellt», «stahlbeton»): nachsehen, ob die Seite ihn zeigt
+    - Ein Test, dass jede Beschriftung einer Wahl mit Buchstaben ein Satz
+      ist, ausser Kürzeln (Z1a, SIMP, FEM, I–III, ancoPLUS)
+    - Französisch: Zellen `f"{i}: {name}"` (Erdbeben, Pfahl) und die
+      Normstellen der Kurzform, mit «; » verbunden, ohne schmales
+      Leerzeichen
+    - Bau: sieben Unterklassen von Satz wenden je eine Umformung nach dem
+      Übersetzen an (Satzanfang, OhnePunkt, OhneZahlenangabe, TextInFormel,
+      Normstelle, Eingesetzt, Beschriftung) – ein allgemeines
+      `umgeformt(text, funktion)` täte es; `Verbunden` und `Formeltext`
+      sind fast eine Klasse
+    - `gespeichert()` nimmt Namen des Beispiels («Zug», «Feld») überall als
+      ganzes Wort aus, auch wo sie Text des Codes sind
   - [ ] Fürs Gegenlesen: «trazione sotto/sopra» und «trazione in basso/in
         alto» standen nebeneinander, jetzt überall «in basso/in alto»;
         «nappe extrême» für die äusserste Lage; «Rand links» en «Left edge»,

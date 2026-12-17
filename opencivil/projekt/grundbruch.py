@@ -183,4 +183,4 @@ class GrundbruchEintrag(Festigkeitswerte, BauteilEintrag):
                   "mindestens so gross sein wie die Breite b = {self.b:g} m.", self=self), wo=wo,
                                 falsch=True)
         if (satz := fehlende_festigkeit(self)) is not None:
-            yield ProjektFehler(f"{satz}.", wo=wo, falsch=True)
+            yield ProjektFehler(T("{satz}.", satz=satz), wo=wo, falsch=True)

@@ -62,6 +62,12 @@ class Halterung(Wahl):
     ROHR = T("Rundrohr")
 
     @property
+    def beschriftung(self) -> str:
+        # Der Wert einer Wahl ist gewöhnlicher Text: auch «Rundrohr» oben.
+        return {Halterung.BEIDSEITIG: T("beidseitig"), Halterung.EINSEITIG: T("einseitig"),
+                Halterung.ROHR: T("Rundrohr")}[self]
+
+    @property
     def tabelle(self) -> str:
         """Wo seine Grenzen stehen: Tabelle 5a fuer beidseitig gestuetzte Scheiben und Rohre, sonst 5b."""
         return "Tabelle 5b" if self is Halterung.EINSEITIG else "Tabelle 5a"

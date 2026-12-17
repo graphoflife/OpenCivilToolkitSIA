@@ -1000,4 +1000,8 @@ SAETZE: Dict[str, str] = {
         "{b.titel} è più spessa di {mehr:.0f} mm in confronto con {wo} attorno a essa.",
     "{b.titel} ist {weniger:.0f} mm dünner als {wo} um ihn.":
         "{b.titel} è più sottile di {weniger:.0f} mm in confronto con {wo} attorno a essa.",
+    "oben|platte": "superiore",
+    "unten|platte": "inferiore",
+    "in x": "in x",
+    "in y": "in y",
 }

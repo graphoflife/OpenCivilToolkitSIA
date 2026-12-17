@@ -3121,25 +3121,25 @@ $$
 \Delta z = 0.1\,\mathrm{m}
 $$
 
-**Settlement of the head under 1 MN Compression**
+**Settlement of the head under 1 MN compression**
 
 $$
 w_0 = 0.913\,\mathrm{mm}
 $$
 
-**Axial spring in Compression** *(ch. 12.8, figure 12.9)*
+**Axial spring in compression** *(ch. 12.8, figure 12.9)*
 
 $$
 k_v = \frac{1\,\mathrm{MN}}{w_0} = \frac{1\,\mathrm{MN}}{0.913\,\mathrm{mm}} = 1095\,\mathrm{MN}/\mathrm{m}
 $$
 
-**Settlement of the head under 1 MN Zug**
+**Settlement of the head under 1 MN tension**
 
 $$
 w_{0,Z} = 1.069\,\mathrm{mm}
 $$
 
-**Axial spring in Zug** *(ch. 12.8, figure 12.9)*
+**Axial spring in tension** *(ch. 12.8, figure 12.9)*
 
 $$
 k_{v,Z} = \frac{1\,\mathrm{MN}}{w_{0,Z}} = \frac{1\,\mathrm{MN}}{1.069\,\mathrm{mm}} = 936\,\mathrm{MN}/\mathrm{m}
@@ -4977,7 +4977,7 @@ $$
 EA \cdot w'' = k_l \cdot w \qquad EI \cdot y'''' = -k_s \cdot D \cdot y
 $$
 
-**Axial spring in Compression** *(ch. 12.8, figure 12.9)*
+**Axial spring in compression** *(ch. 12.8, figure 12.9)*
 
 $$
 k_v = \frac{1\,\mathrm{MN}}{w_0}

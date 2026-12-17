@@ -127,7 +127,7 @@ HILFE: Dict[str, dict] = {
             ["η_a,tr", T("Umrechnungsfaktor quer: R_tr,k wird immer gerechnet, also höchstens "
                           "{_eta_grundlage_berechnung} (SIA 267:2013, 9.5.2.3.2, 9.5.2.2.5)",
                           _eta_grundlage_berechnung=_eta(Grundlage.BERECHNUNG))],
-            ["γ_M,a quer", T("{GAMMA_M_QUER:.1f}, der kleinste Wert der Norm "
+            [T("γ_M,a quer"), T("{GAMMA_M_QUER:.1f}, der kleinste Wert der Norm "
                               "({GAMMA_M_QUER_REFERENZ}) – fest, keine Eingabe",
                               GAMMA_M_QUER=GAMMA_M_QUER,
                              GAMMA_M_QUER_REFERENZ=GAMMA_M_QUER_REFERENZ)],

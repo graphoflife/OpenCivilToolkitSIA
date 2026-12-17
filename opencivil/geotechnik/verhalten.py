@@ -37,7 +37,7 @@ class Verhalten(Wahl):
 
     @property
     def beschriftung(self) -> str:
-        return {Verhalten.DRAINIERT: "drainiert", Verhalten.UNDRAINIERT: "undrainiert"}[self]
+        return {Verhalten.DRAINIERT: T("drainiert"), Verhalten.UNDRAINIERT: T("undrainiert")}[self]
 
     @property
     def erklaerung(self) -> str:

@@ -175,7 +175,7 @@ class Spitze(Wahl):
 
     @property
     def beschriftung(self) -> str:
-        return {Spitze.RECHNEN: "gerechnet", Spitze.EINGEBEN: "eingegeben",
+        return {Spitze.RECHNEN: T("gerechnet"), Spitze.EINGEBEN: T("eingegeben"),
                 Spitze.KEINE: T("trägt nicht")}[self]
 
     @property
@@ -198,7 +198,7 @@ class Abscheren(Wahl):
 
     @property
     def beschriftung(self) -> str:
-        return {Abscheren.OERTLICH: T("örtlich"), Abscheren.ALLGEMEIN: "allgemein"}[self]
+        return {Abscheren.OERTLICH: T("örtlich"), Abscheren.ALLGEMEIN: T("allgemein")}[self]
 
     @property
     def erklaerung(self) -> str:
@@ -231,7 +231,7 @@ class Kopf(Wahl):
 
     @property
     def beschriftung(self) -> str:
-        return {Kopf.FREI: "frei drehbar", Kopf.EINGESPANNT: "eingespannt"}[self]
+        return {Kopf.FREI: T("frei drehbar"), Kopf.EINGESPANNT: T("eingespannt")}[self]
 
     @property
     def erklaerung(self) -> str:
@@ -414,7 +414,7 @@ def _mantel(verhalten: Verhalten, mantel: Mantel) -> Tuple[Feld, ...]:
                  hinweis=T("an einem Bohrpfahl höchstens etwa K₀ = 1 − sin φ'_k")),
             Feld("delta_faktor", r"k_{\delta}", EINHEITSLOS,
                  T("Reibungswinkel Pfahl–Boden in der #, als Teil von φ'_k"), 2, buch.KAP_MANTEL,
-                 beschriftung=T("Wandreibung"), schritt=0.05, hinweis="rau etwa 1"))
+                 beschriftung=T("Wandreibung"), schritt=0.05, hinweis=T("rau etwa 1")))
 
 
 #: Die Vorgaben jeder Schicht, je mit ihrer Nummer -- in der Herleitung ein

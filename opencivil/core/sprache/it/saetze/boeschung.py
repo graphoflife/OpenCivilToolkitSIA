@@ -867,4 +867,6 @@ SAETZE: Dict[str, str] = {
         (
             "torna indietro a x = {x} m – può saltare in verticale, ma non tornare indietro: "
             "altrimenti [Gleitkörper:il] lo coprirebbe doppiamente"),
+    "hangparallel": "parallela al pendio",
+    "ohne|wasser": "nessuna",
 }

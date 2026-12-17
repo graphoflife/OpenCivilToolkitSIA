@@ -221,7 +221,7 @@ def festigkeiten(p: Protokoll, werte: Verbundwerte) -> None:
                      blech=blech),
              referenz=REFERENZ_FESTIGKEIT, name="Festigkeiten im Verbundquerschnitt")
     p.tabelle(
-        kopf=[T("Werkstoff"), "Art", Mathe(r"f_k" + SPANNUNG), Mathe(r"\gamma"),
+        kopf=[T("Werkstoff"), T("Art"), Mathe(r"f_k" + SPANNUNG), Mathe(r"\gamma"),
               Mathe(formeltext((als_text(T("gezogen")), SPANNUNG))),
                   Mathe(formeltext((als_text(T("gedrückt")), SPANNUNG)))],
         zeilen=[[gruppe.name, verbund.art(g).beschriftung, Mathe(fest(werte.kennwert(g), 0)),

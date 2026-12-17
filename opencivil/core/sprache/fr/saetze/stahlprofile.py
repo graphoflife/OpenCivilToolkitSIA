@@ -75,4 +75,5 @@ SAETZE: Dict[str, str] = {
     "Wand rechts": "[Wand:Sg] droite",
     "gespiegelt": "en miroir",
     "um {grad}° gedreht": "tourné de {grad}°",
+    "einseitig": "d’un côté",
 }

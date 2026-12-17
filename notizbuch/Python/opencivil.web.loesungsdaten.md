@@ -1,5 +1,5 @@
 ---
-erzeugt: 79619f921c2a
+erzeugt: 19bfd726c082
 art: modul
 tags: [modul]
 ---
@@ -136,6 +136,7 @@ Querschnitt und Material EA und EI.
 - [[opencivil.core.kurzform]]
 - [[opencivil.core.protokoll]]
 - [[opencivil.core.rechenwerk]]
+- [[opencivil.core.sprache]]
 - [[opencivil.core.wert]]
 - [[opencivil.projekt]]
 - [[opencivil.web.anzeige]]

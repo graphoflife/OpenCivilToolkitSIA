@@ -145,4 +145,5 @@ SAETZE: Dict[str, str] = {
     "h/b = {h:.0f}/{b:.0f} = {hb:.2f} liegt nicht zwischen {ab:g} und {bis:g} (5.3.2.3).":
         "h/b = {h:.0f}/{b:.0f} = {hb:.2f} n’est pas compris entre {ab:g} et {bis:g} (5.3.2.3).",
     "(24) um {achse}: N_Ed erreicht N_cr,eff": "(24) autour de {achse} : N_Ed atteint N_cr,eff",
+    "voll angenommen": "supposé complet",
 }

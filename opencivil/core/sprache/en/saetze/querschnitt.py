@@ -582,4 +582,7 @@ SAETZE: Dict[str, str] = {
     "{art}, äusserste Lage unten": "{art}, outermost layer at bottom",
     "{art}, äusserste Lage links": "{art}, outermost layer on the left",
     "{art}, äusserste Lage rechts": "{art}, outermost layer on the right",
+    "gemischt": "mixed",
+    "mit|verbund": "bonded",
+    "ohne|verbund": "unbonded",
 }

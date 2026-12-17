@@ -374,4 +374,5 @@ SAETZE: Dict[str, str] = {
         "{kombination}, {stab} a x = {x:.2f} m a sinistra",
     "{kombination}, {stab} bei x = {x:.2f} m rechts":
         "{kombination}, {stab} a x = {x:.2f} m a destra",
+    "in z": "in z",
 }

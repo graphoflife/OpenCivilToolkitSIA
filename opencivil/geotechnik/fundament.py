@@ -41,7 +41,7 @@ from opencivil.core.latex import angabe
 from opencivil.core.nachweis import Teilnachweis, Vergleich, grade_je_fall
 from opencivil.core.protokoll import Abschnitt, GleichungBlock, Protokoll, Zwischenwerte
 from opencivil.core.rechenobjekt import Rechenobjekt
-from opencivil.core.sprache import T, verbunden
+from opencivil.core.sprache import T, normstelle, verbunden
 from opencivil.core.vorgaben import Feld, Gruppe
 from opencivil.core.wert import Wert, WertDef, kennung_aus
 from opencivil.geotechnik.wasser import raumlast
@@ -67,7 +67,8 @@ _FESTIGKEIT = {
                    T("Partialfaktor des Reibungswinkels"), 2, _TABELLE_1,
                    beschriftung=T("Partialfaktor"), schritt=0.05)),
     "c_k": (Feld("c_k", "c'_k", KPA, T("Kohäsion, charakteristisch"), 1, beschriftung=T("Kohäsion"),
-                 hinweis="nur, wo sie dauerhaft wirkt (SIA 267:2013, 8.5.1.6)"),
+                 hinweis=T("nur, wo sie dauerhaft wirkt ({stelle})",
+                           stelle=normstelle("SIA 267:2013, 8.5.1.6"))),
             Feld("gamma_c", r"\gamma_c", EINHEITSLOS, T("Partialfaktor der Kohäsion"), 2,
                  _TABELLE_1,
                  beschriftung=T("Partialfaktor"), schritt=0.05)),

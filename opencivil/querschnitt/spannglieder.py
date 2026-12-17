@@ -234,7 +234,8 @@ class Verbund(Wahl):
     @property
     def kurz(self) -> str:
         """Im Schalter hinter dem Wort «Verbund»."""
-        return {Verbund.MIT: "mit", Verbund.OHNE: "ohne"}[self]
+        return {Verbund.MIT: T("mit", zusammenhang="verbund"),
+                Verbund.OHNE: T("ohne", zusammenhang="verbund")}[self]
 
     @property
     def erklaerung(self) -> str:

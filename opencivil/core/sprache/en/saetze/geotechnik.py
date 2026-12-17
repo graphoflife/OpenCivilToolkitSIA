@@ -330,4 +330,6 @@ SAETZE: Dict[str, str] = {
             "The soil is uniform down to H_Gl below the [Fundamentsohle:sg], as the book assumes "
             "(ch. 9.2.10). For layered soil, SIA 267:2013, 8.4.4.1, allows cautiously averaged "
             "values over the layers affected by the [Bruch:sg]."),
+    "drainiert": "drained",
+    "nur, wo sie dauerhaft wirkt ({stelle})": "only where it acts permanently ({stelle})",
 }

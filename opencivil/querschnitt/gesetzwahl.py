@@ -321,7 +321,7 @@ class Wertesaetze(JeBaustoff):
     def kurz(self) -> str:
         """Fuer Legenden: «Bemessung», «charakteristisch» -- oder «gemischt»."""
         satz = self.einheitlich
-        return satz.kurz if satz else "gemischt"
+        return satz.kurz if satz else T("gemischt")
 
     @property
     def beschriftung(self) -> str:

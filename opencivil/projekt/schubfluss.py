@@ -41,6 +41,10 @@ class Pfeilseite(Wahl):
     LINKS = "links"
     RECHTS = "rechts"
 
+    @property
+    def beschriftung(self) -> str:
+        return {Pfeilseite.LINKS: T("links"), Pfeilseite.RECHTS: T("rechts")}[self]
+
 
 @dataclass
 class SchnittEintrag(Beschreibung):

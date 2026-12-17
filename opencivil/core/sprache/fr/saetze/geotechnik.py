@@ -338,4 +338,6 @@ SAETZE: Dict[str, str] = {
             "Le sol est homogène jusqu’à H_Gl sous [Fundamentsohle:le], comme le suppose le livre "
             "(chap. 9.2.10). En présence de couches, SIA 267:2013, 8.4.4.1, admet des valeurs "
             "moyennées avec prudence sur les couches que touche [Bruch:le]."),
+    "drainiert": "drainé",
+    "nur, wo sie dauerhaft wirkt ({stelle})": "seulement là où elle agit durablement ({stelle})",
 }

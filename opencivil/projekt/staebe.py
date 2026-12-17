@@ -38,7 +38,7 @@ from dataclasses import dataclass, field, replace
 from typing import Any, ClassVar, Dict, Iterator, List, Mapping, Optional, Sequence, Tuple
 
 from opencivil.core.einheiten import KN, KNM
-from opencivil.core.sprache import T
+from opencivil.core.sprache import T, verbunden
 from opencivil.core.wahl import Wahl
 from opencivil.nachweis.rechenwahl import FASERARTEN
 from opencivil.projekt.eintraege import Beschreibung, JeMaterial
@@ -304,15 +304,16 @@ class StabquerschnittBasis(Beschreibung):
             vorlage = self.stabvorlage()
             fremd = [k for k in self.masse if k not in vorlage.vorgaben()]
             if fremd:
-                return (f"ein Mass «{fremd[0]}» gibt es bei «{vorlage.name}» nicht. "
-                        f"Möglich sind: {', '.join(vorlage.vorgaben())}.")
+                return T("ein Mass «{mass}» gibt es bei «{vorlage}» nicht. Möglich sind: "
+                         "{moeglich}.", mass=fremd[0], vorlage=vorlage.name,
+                         moeglich=verbunden(list(vorlage.vorgaben()), ", "))
             return vorlage.pruefen(self.masse_mit_vorgaben())
         if self.art is Querschnittsart.KENNWERTE:
             namen = [k.kurzname for k in self.KENNWERTE]
             fremd = [k for k in kennwerte if k not in namen]
             if fremd:
-                return (f"einen Kennwert «{fremd[0]}» gibt es nicht. "
-                        f"Möglich sind: {', '.join(namen)}.")
+                return T("einen Kennwert «{kennwert}» gibt es nicht. Möglich sind: {moeglich}.",
+                         kennwert=fremd[0], moeglich=verbunden(namen, ", "))
             for k in self.KENNWERTE:
                 if k.kurzname in kennwerte and (grund := k.bereich.grund(kennwerte[k.kurzname])):
                     return grund
@@ -596,9 +597,10 @@ class MitStaeben:
         # Eine Wahl ist ihr Text: «platte» findet die Platte.
         quelle = QUELLEN.get(art)
         if quelle is None:
-            arten = " oder einer ".join(f"«{a.value}»" for a in QUELLEN)
-            raise ProjektFehler(T("Ein Querschnitt kommt aus einer {arten}, nicht aus «{art}».",
-                                  arten=arten, art=art))
+            erste, zweite = (a.value for a in QUELLEN)
+            raise ProjektFehler(T("Ein Querschnitt kommt aus einer «{erste}» oder einer "
+                                  "«{zweite}», nicht aus «{art}».", erste=erste, zweite=zweite,
+                                  art=art))
         eintrag = self.QUERSCHNITT(kennung=self._neue_kennung("querschnitte"),
                                    name=name, art=art, **{quelle.feld: kennung_von(bezug)})
         if E_eq is not None:

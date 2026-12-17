@@ -146,8 +146,6 @@ SAETZE: Dict[str, str] = {
         "There is no [Bauteil:sg] “{kennung}” in the assembly.",
     "Ein Bauteil '{kennung}' gibt es im Projekt nicht.":
         "There is no [Bauteil:sg] “{kennung}” in the [Projekt:sg].",
-    "Ein Querschnitt kommt aus einer {arten}, nicht aus «{art}».":
-        "A [Querschnitt:sg] comes from a {arten}, not from “{art}”.",
     "Einbindetiefe a_D": "[Einbindetiefe:Sg] a_D",
     "Eine App mit der Liste '{liste}' gibt es nicht. Möglich sind: {moeglich}.":
         "There is no app with the list “{liste}”. Possible values: {moeglich}.",
@@ -1499,4 +1497,13 @@ SAETZE: Dict[str, str] = {
     "{welche} «{name}»": "{welche} “{name}”",
     "«{name}» bringt keines mit – das tut nur einer aus einer {quellen}.":
         "“{name}” brings none – only one from a {quellen} does.",
+    "R_a,k auf Zug": "R_a,k in tension",
+    "um y – stark": "about y – strong",
+    "um z – schwach": "about z – weak",
+    "Ein Querschnitt kommt aus einer «{erste}» oder einer «{zweite}», nicht aus «{art}».":
+        "A [Querschnitt:sg] comes from a “{erste}” or a “{zweite}”, not from “{art}”.",
+    "ein Mass «{mass}» gibt es bei «{vorlage}» nicht. Möglich sind: {moeglich}.":
+        "there is no dimension “{mass}” for “{vorlage}”. Possible are: {moeglich}.",
+    "einen Kennwert «{kennwert}» gibt es nicht. Möglich sind: {moeglich}.":
+        "there is no [Querschnitt:sg] value “{kennwert}”. Possible are: {moeglich}.",
 }

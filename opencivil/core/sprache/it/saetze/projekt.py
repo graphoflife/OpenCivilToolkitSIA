@@ -151,8 +151,6 @@ SAETZE: Dict[str, str] = {
         "Nell’assemblaggio non c’è [Bauteil:nessun] «{kennung}».",
     "Ein Bauteil '{kennung}' gibt es im Projekt nicht.":
         "[Projekt:Nel] non c’è [Bauteil:nessun] «{kennung}».",
-    "Ein Querschnitt kommt aus einer {arten}, nicht aus «{art}».":
-        "[Querschnitt:Un] proviene da una {arten}, non da «{art}».",
     "Einbindetiefe a_D": "[Einbindetiefe:Sg] a_D",
     "Eine App mit der Liste '{liste}' gibt es nicht. Möglich sind: {moeglich}.":
         "Non esiste un’app con la lista «{liste}». Valori possibili: {moeglich}.",
@@ -1499,4 +1497,13 @@ SAETZE: Dict[str, str] = {
         (
             "«{name}» non ne porta nessuno – lo fa solo una [Querschnitt:sg] tratta da una "
             "{quellen}."),
+    "R_a,k auf Zug": "R_a,k a trazione",
+    "um y – stark": "attorno a y – forte",
+    "um z – schwach": "attorno a z – debole",
+    "Ein Querschnitt kommt aus einer «{erste}» oder einer «{zweite}», nicht aus «{art}».":
+        "Una [Querschnitt:sg] proviene da una «{erste}» o da una «{zweite}», non da «{art}».",
+    "ein Mass «{mass}» gibt es bei «{vorlage}» nicht. Möglich sind: {moeglich}.":
+        "la quota «{mass}» non esiste per «{vorlage}». Sono possibili: {moeglich}.",
+    "einen Kennwert «{kennwert}» gibt es nicht. Möglich sind: {moeglich}.":
+        "la caratteristica «{kennwert}» non esiste. Sono possibili: {moeglich}.",
 }

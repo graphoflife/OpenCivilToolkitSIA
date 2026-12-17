@@ -595,4 +595,7 @@ SAETZE: Dict[str, str] = {
     "{art}, äusserste Lage unten": "{art}, nappe extrême en bas",
     "{art}, äusserste Lage links": "{art}, nappe extrême à gauche",
     "{art}, äusserste Lage rechts": "{art}, nappe extrême à droite",
+    "gemischt": "mixte",
+    "mit|verbund": "adhérent",
+    "ohne|verbund": "non adhérent",
 }

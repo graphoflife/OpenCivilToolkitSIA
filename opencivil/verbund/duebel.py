@@ -105,7 +105,7 @@ class Verduebelung(Wahl):
 
     @property
     def beschriftung(self) -> str:
-        return {Verduebelung.VOLL: "voll angenommen",
+        return {Verduebelung.VOLL: T("voll angenommen"),
                 Verduebelung.KOPFBOLZEN: T("Kopfbolzendübel")}[self]
 
     @property

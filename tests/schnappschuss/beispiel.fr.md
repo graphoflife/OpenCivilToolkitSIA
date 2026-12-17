@@ -3121,25 +3121,25 @@ $$
 \Delta z = 0.1\,\mathrm{m}
 $$
 
-**Tassement de la tête sous 1 MN Compression**
+**Tassement de la tête sous 1 MN compression**
 
 $$
 w_0 = 0.913\,\mathrm{mm}
 $$
 
-**Ressort axial en Compression** *(chap. 12.8, figure 12.9)*
+**Ressort axial en compression** *(chap. 12.8, figure 12.9)*
 
 $$
 k_v = \frac{1\,\mathrm{MN}}{w_0} = \frac{1\,\mathrm{MN}}{0.913\,\mathrm{mm}} = 1095\,\mathrm{MN}/\mathrm{m}
 $$
 
-**Tassement de la tête sous 1 MN Zug**
+**Tassement de la tête sous 1 MN traction**
 
 $$
 w_{0,Z} = 1.069\,\mathrm{mm}
 $$
 
-**Ressort axial en Zug** *(chap. 12.8, figure 12.9)*
+**Ressort axial en traction** *(chap. 12.8, figure 12.9)*
 
 $$
 k_{v,Z} = \frac{1\,\mathrm{MN}}{w_{0,Z}} = \frac{1\,\mathrm{MN}}{1.069\,\mathrm{mm}} = 936\,\mathrm{MN}/\mathrm{m}
@@ -4977,7 +4977,7 @@ $$
 EA \cdot w'' = k_l \cdot w \qquad EI \cdot y'''' = -k_s \cdot D \cdot y
 $$
 
-**Ressort axial en Compression** *(chap. 12.8, figure 12.9)*
+**Ressort axial en compression** *(chap. 12.8, figure 12.9)*
 
 $$
 k_v = \frac{1\,\mathrm{MN}}{w_0}

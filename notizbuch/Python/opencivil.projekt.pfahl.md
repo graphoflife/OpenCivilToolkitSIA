@@ -1,5 +1,5 @@
 ---
-erzeugt: 17c2ecb5c871
+erzeugt: faf6ad6fa060
 art: modul
 tags: [modul]
 ---
@@ -112,7 +112,7 @@ Ein Einzelpfahl in seinem Baugrund, mit seinen Einwirkungen – siehe Dateikopf.
 - `umrechnung: Umrechnung = Umrechnung.GRUNDLAGE` – Ob η_a der Grenzwert der Grundlage ist oder [[opencivil.projekt.pfahl#PfahlEintrag|eta_a]] von Hand.
 - `eta_a: float = bereich(0.7, heisst='η_a', ueber=0.0, bis=1.0)` – Von Hand höchstens der Grenzwert der Grundlage – das weist schon die Maske ab und prüft [[opencivil.projekt.pfahl#PfahlEintrag.regeln|regeln]]. Aus der Grundlage zählt er nicht.
 - `R_ak: float = bereich(1000.0, heisst=T('R_a,k auf Druck'), einheit=KN, ab=0.0)`
-- `R_ak_zug: float = bereich(500.0, heisst='R_a,k auf Zug', einheit=KN, ab=0.0)`
+- `R_ak_zug: float = bereich(500.0, heisst=T('R_a,k auf Zug'), einheit=KN, ab=0.0)`
 - `spitze: Spitze = Spitze.EINGEBEN`
 - `abscheren: Abscheren = Abscheren.OERTLICH`
 - `q_b: float = bereich(2000.0, heisst='q_b,k', einheit=KPA, ab=0.0)`

@@ -1,5 +1,5 @@
 ---
-erzeugt: e2693aa4d609
+erzeugt: 1814e03b5b19
 art: modul
 tags: [modul]
 ---
@@ -41,6 +41,13 @@ Zu welcher Seite der Strecke der Pfeil zeigt – von ihrem Anfang zu ihrem Ende 
 
 - `LINKS = 'links'`
 - `RECHTS = 'rechts'`
+
+#### Pfeilseite.beschriftung
+
+```python
+@property
+def beschriftung(self) -> str
+```
 
 ### SchnittEintrag
 

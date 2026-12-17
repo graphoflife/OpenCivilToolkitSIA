@@ -27,7 +27,7 @@ from typing import Any, Dict, List, Mapping, NamedTuple, Optional, Sequence, Tup
 
 from opencivil.core.protokoll import Abschnitt
 from opencivil.core.rechenwerk import Rechenwerk
-from opencivil.core.sprache import T
+from opencivil.core.sprache import T, verbunden
 from opencivil.material.basis import Baustoff, Baustoffart
 from opencivil.projekt.aufbau.kern import baustoff_im_werk, materialgrund
 from opencivil.projekt.aufbau.querschnittsanalyse import ohne_analysen, ohne_nachweise
@@ -414,7 +414,7 @@ def _spannglieder(roh: Sequence[Mapping], projekt) -> _Glieder:
         mit_stahl = {**g, "stahl": stahl}
         grund = was_fehlt(mit_stahl)
         if grund:
-            fehlt.append({"text": f"{g['name']}: {grund}.", "elemente": [g["kennung"]],
+            fehlt.append({"text": verbunden((g["name"], T("{satz}.", satz=grund)), ": "), "elemente": [g["kennung"]],
                           "fehler": False})
             continue
         glieder[g["kennung"]] = aus_glied(mit_stahl)
@@ -435,7 +435,7 @@ def _spannglieder(roh: Sequence[Mapping], projekt) -> _Glieder:
     werte, grenzen = {}, []
     for kennung, g in glieder.items():
         je = {kurz: zahl(g, kurz) for kurz in ("A_p", "sigma_p0", "sigma_pinf", "eps_p", "P_inf")}
-        grenzen += [{"text": f"{g.name}: {satz}.", "elemente": [kennung], "fehler": True}
+        grenzen += [{"text": verbunden((g.name, T("{satz}.", satz=satz)), ": "), "elemente": [kennung], "fehler": True}
                     for satz in grenzen_verletzt(je["sigma_p0"], je["sigma_pinf"],
                                                  kennwert(g, "f_pk"), kennwert(g, "f_p01k"))]
         werte[kennung] = {**je, "bezeichnung": g.bezeichnung}

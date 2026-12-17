@@ -12955,6 +12955,7 @@
       "kurz": "Schnitte und Lastfaelle des Schubflusses, wie beschrieben.",
       "stichworte": [
         "Pfeilseite",
+        "Pfeilseite.beschriftung",
         "SchnittEintrag",
         "SchubflussfallEintrag"
       ]
@@ -14682,6 +14683,7 @@
       "kurz": "die Bleche eines Stahlprofils, fuer seine Querschnittsklasse.",
       "stichworte": [
         "Halterung",
+        "Halterung.beschriftung",
         "Halterung.tabelle",
         "Blech",
         "Blech.b",

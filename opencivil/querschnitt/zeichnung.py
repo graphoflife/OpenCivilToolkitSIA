@@ -23,7 +23,7 @@ import math
 from dataclasses import dataclass
 from typing import List, Mapping, Optional, Sequence, Tuple
 
-from opencivil.core.sprache import T, meldung_von
+from opencivil.core.sprache import T, meldung_von, verbunden
 from opencivil.querschnitt import geometrie as geo
 from opencivil.querschnitt.geometrie import GeometrieFehler, Linienart, Punkt
 from opencivil.querschnitt.schubwaende import Wandachse
@@ -193,7 +193,7 @@ class Zeichnung:
             linie = geo.stablinie(tuple(l["von"]), tuple(l["bis"]), art, wert,
                                   starteisen=l["starteisen"], endeisen=l["endeisen"])
         except GeometrieFehler as fehler:
-            self._melden(f"{name}: {fehler}", kennung)
+            self._melden(verbunden((name, meldung_von(fehler)), ": "), kennung)
             return None
         if art is not Linienart.FLAECHE and l["durchmesser"] <= 0:
             self._melden(T("{name}: der Durchmesser muss grösser als null sein.", name=name),

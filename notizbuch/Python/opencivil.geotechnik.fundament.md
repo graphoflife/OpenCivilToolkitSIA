@@ -1,5 +1,5 @@
 ---
-erzeugt: 583aa4070558
+erzeugt: c1337a064580
 art: modul
 tags: [modul]
 ---
@@ -187,6 +187,7 @@ Zeile wären es acht Angaben – breiter als die Spalte.
 - [[opencivil.core.protokoll]]
 - [[opencivil.core.rechenobjekt]]
 - [[opencivil.core.sprache]]
+- [[opencivil.core.sprache.normstelle]]
 - [[opencivil.core.vorgaben]]
 - [[opencivil.core.wert]]
 - [[opencivil.geotechnik.verhalten]]

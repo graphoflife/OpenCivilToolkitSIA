@@ -5,7 +5,7 @@
    "oberflaeche": 0
   },
   "bericht jeder nachweis": {
-   "herleitung": 36,
+   "herleitung": 0,
    "oberflaeche": 0
   },
   "bericht startbeispiel": {
@@ -14,11 +14,11 @@
   },
   "claude arten": {
    "herleitung": 0,
-   "oberflaeche": 0
+   "oberflaeche": 20
   },
   "claude eintraege": {
    "herleitung": 0,
-   "oberflaeche": 0
+   "oberflaeche": 5
   },
   "claude eintrag_anlegen": {
    "herleitung": 0,
@@ -30,7 +30,7 @@
   },
   "claude eintrag_lesen": {
    "herleitung": 0,
-   "oberflaeche": 3
+   "oberflaeche": 0
   },
   "claude falsch art": {
    "herleitung": 0,
@@ -46,7 +46,7 @@
   },
   "claude falsch feld": {
    "herleitung": 0,
-   "oberflaeche": 0
+   "oberflaeche": 1
   },
   "claude falsch projekt": {
    "herleitung": 0,
@@ -54,35 +54,35 @@
   },
   "claude felder absenkung": {
    "herleitung": 0,
-   "oberflaeche": 1
+   "oberflaeche": 0
   },
   "claude felder aussparung": {
    "herleitung": 0,
-   "oberflaeche": 1
+   "oberflaeche": 0
   },
   "claude felder aussystem": {
    "herleitung": 0,
-   "oberflaeche": 2
+   "oberflaeche": 0
   },
   "claude felder balkensystem": {
    "herleitung": 0,
-   "oberflaeche": 10
+   "oberflaeche": 0
   },
   "claude felder balkensystem3d": {
    "herleitung": 0,
-   "oberflaeche": 10
+   "oberflaeche": 0
   },
   "claude felder blechdecke": {
    "herleitung": 0,
-   "oberflaeche": 1
+   "oberflaeche": 0
   },
   "claude felder boeschung": {
    "herleitung": 0,
-   "oberflaeche": 14
+   "oberflaeche": 0
   },
   "claude felder boeschungsanker": {
    "herleitung": 0,
-   "oberflaeche": 4
+   "oberflaeche": 0
   },
   "claude felder boeschungsknoten": {
    "herleitung": 0,
@@ -90,19 +90,19 @@
   },
   "claude felder boeschungslast": {
    "herleitung": 0,
-   "oberflaeche": 4
+   "oberflaeche": 0
   },
   "claude felder boeschungsschicht": {
    "herleitung": 0,
-   "oberflaeche": 2
+   "oberflaeche": 0
   },
   "claude felder boeschungswand": {
    "herleitung": 0,
-   "oberflaeche": 4
+   "oberflaeche": 0
   },
   "claude felder decke": {
    "herleitung": 0,
-   "oberflaeche": 15
+   "oberflaeche": 0
   },
   "claude felder deckendiagramm": {
    "herleitung": 0,
@@ -114,23 +114,23 @@
   },
   "claude felder deckenplatte": {
    "herleitung": 0,
-   "oberflaeche": 4
+   "oberflaeche": 0
   },
   "claude felder deckenschnitt": {
    "herleitung": 0,
-   "oberflaeche": 4
+   "oberflaeche": 0
   },
   "claude felder durchstanz": {
    "herleitung": 0,
-   "oberflaeche": 4
+   "oberflaeche": 0
   },
   "claude felder erdbeben": {
    "herleitung": 0,
-   "oberflaeche": 2
+   "oberflaeche": 0
   },
   "claude felder fachwerkmodell": {
    "herleitung": 0,
-   "oberflaeche": 9
+   "oberflaeche": 0
   },
   "claude felder fachwerkpunkt": {
    "herleitung": 0,
@@ -138,15 +138,15 @@
   },
   "claude felder fachwerkstab": {
    "herleitung": 0,
-   "oberflaeche": 6
+   "oberflaeche": 0
   },
   "claude felder flaeche": {
    "herleitung": 0,
-   "oberflaeche": 1
+   "oberflaeche": 0
   },
   "claude felder flaechenlast": {
    "herleitung": 0,
-   "oberflaeche": 1
+   "oberflaeche": 0
   },
   "claude felder gebrauchsfall": {
    "herleitung": 0,
@@ -154,19 +154,19 @@
   },
   "claude felder gebrauchsliste": {
    "herleitung": 0,
-   "oberflaeche": 4
+   "oberflaeche": 0
   },
   "claude felder gebrauchswahl": {
    "herleitung": 0,
-   "oberflaeche": 2
+   "oberflaeche": 0
   },
   "claude felder gefundenesfachwerk": {
    "herleitung": 0,
-   "oberflaeche": 4
+   "oberflaeche": 0
   },
   "claude felder geschoss": {
    "herleitung": 0,
-   "oberflaeche": 2
+   "oberflaeche": 0
   },
   "claude felder gleitkreis": {
    "herleitung": 0,
@@ -174,11 +174,11 @@
   },
   "claude felder gleitpolygon": {
    "herleitung": 0,
-   "oberflaeche": 1
+   "oberflaeche": 0
   },
   "claude felder grundbruch": {
    "herleitung": 0,
-   "oberflaeche": 5
+   "oberflaeche": 0
   },
   "claude felder grundbruchkombination": {
    "herleitung": 0,
@@ -190,15 +190,15 @@
   },
   "claude felder grundwasser": {
    "herleitung": 0,
-   "oberflaeche": 1
+   "oberflaeche": 0
   },
   "claude felder hang": {
    "herleitung": 0,
-   "oberflaeche": 3
+   "oberflaeche": 0
   },
   "claude felder hilfslinie": {
    "herleitung": 0,
-   "oberflaeche": 4
+   "oberflaeche": 0
   },
   "claude felder knick": {
    "herleitung": 0,
@@ -206,11 +206,11 @@
   },
   "claude felder knickverformungswahl": {
    "herleitung": 0,
-   "oberflaeche": 2
+   "oberflaeche": 0
   },
   "claude felder knickwiderstandswahl": {
    "herleitung": 0,
-   "oberflaeche": 2
+   "oberflaeche": 0
   },
   "claude felder knoten": {
    "herleitung": 0,
@@ -238,31 +238,31 @@
   },
   "claude felder lastkombination": {
    "herleitung": 0,
-   "oberflaeche": 1
+   "oberflaeche": 0
   },
   "claude felder linienlager": {
    "herleitung": 0,
-   "oberflaeche": 4
+   "oberflaeche": 0
   },
   "claude felder linienlast": {
    "herleitung": 0,
-   "oberflaeche": 4
+   "oberflaeche": 0
   },
   "claude felder loch": {
    "herleitung": 0,
-   "oberflaeche": 1
+   "oberflaeche": 0
   },
   "claude felder material": {
    "herleitung": 0,
-   "oberflaeche": 2
+   "oberflaeche": 0
   },
   "claude felder mauerwerk": {
    "herleitung": 0,
-   "oberflaeche": 15
+   "oberflaeche": 0
   },
   "claude felder modul": {
    "herleitung": 0,
-   "oberflaeche": 2
+   "oberflaeche": 0
   },
   "claude felder obergrenze": {
    "herleitung": 0,
@@ -270,11 +270,11 @@
   },
   "claude felder oeffnung": {
    "herleitung": 0,
-   "oberflaeche": 1
+   "oberflaeche": 0
   },
   "claude felder pfahl": {
    "herleitung": 0,
-   "oberflaeche": 6
+   "oberflaeche": 0
   },
   "claude felder pfahlkombination": {
    "herleitung": 0,
@@ -282,11 +282,11 @@
   },
   "claude felder pfahlschicht": {
    "herleitung": 0,
-   "oberflaeche": 3
+   "oberflaeche": 0
   },
   "claude felder plattenbereich": {
    "herleitung": 0,
-   "oberflaeche": 1
+   "oberflaeche": 0
   },
   "claude felder plattenlast": {
    "herleitung": 0,
@@ -302,7 +302,7 @@
   },
   "claude felder projekt": {
    "herleitung": 0,
-   "oberflaeche": 17
+   "oberflaeche": 0
   },
   "claude felder punktlast": {
    "herleitung": 0,
@@ -314,15 +314,15 @@
   },
   "claude felder qagebrauchsliste": {
    "herleitung": 0,
-   "oberflaeche": 4
+   "oberflaeche": 0
   },
   "claude felder qagebrauchswahl": {
    "herleitung": 0,
-   "oberflaeche": 2
+   "oberflaeche": 0
   },
   "claude felder qaknick": {
    "herleitung": 0,
-   "oberflaeche": 1
+   "oberflaeche": 0
   },
   "claude felder qalastfall": {
    "herleitung": 0,
@@ -330,23 +330,23 @@
   },
   "claude felder qaspannungsfall": {
    "herleitung": 0,
-   "oberflaeche": 4
+   "oberflaeche": 0
   },
   "claude felder qastabilitaet": {
    "herleitung": 0,
-   "oberflaeche": 4
+   "oberflaeche": 0
   },
   "claude felder querkraftbewehrung": {
    "herleitung": 0,
-   "oberflaeche": 2
+   "oberflaeche": 0
   },
   "claude felder querschnitt": {
    "herleitung": 0,
-   "oberflaeche": 10
+   "oberflaeche": 0
   },
   "claude felder querschnittsanalyse": {
    "herleitung": 0,
-   "oberflaeche": 27
+   "oberflaeche": 0
   },
   "claude felder raumdiagramm": {
    "herleitung": 0,
@@ -366,7 +366,7 @@
   },
   "claude felder raumlinie": {
    "herleitung": 0,
-   "oberflaeche": 5
+   "oberflaeche": 0
   },
   "claude felder raummaterial": {
    "herleitung": 0,
@@ -374,19 +374,19 @@
   },
   "claude felder raumquerschnitt": {
    "herleitung": 0,
-   "oberflaeche": 2
+   "oberflaeche": 0
   },
   "claude felder raumstablast": {
    "herleitung": 0,
-   "oberflaeche": 1
+   "oberflaeche": 0
   },
   "claude felder rechenwahl": {
    "herleitung": 0,
-   "oberflaeche": 2
+   "oberflaeche": 0
   },
   "claude felder scheibe": {
    "herleitung": 0,
-   "oberflaeche": 1
+   "oberflaeche": 0
   },
   "claude felder scheibenknoten": {
    "herleitung": 0,
@@ -406,31 +406,31 @@
   },
   "claude felder schnitt": {
    "herleitung": 0,
-   "oberflaeche": 5
+   "oberflaeche": 0
   },
   "claude felder schubflussfall": {
    "herleitung": 0,
-   "oberflaeche": 3
+   "oberflaeche": 0
   },
   "claude felder schubwand": {
    "herleitung": 0,
-   "oberflaeche": 4
+   "oberflaeche": 0
   },
   "claude felder setzung": {
    "herleitung": 0,
-   "oberflaeche": 2
+   "oberflaeche": 0
   },
   "claude felder skript": {
    "herleitung": 0,
-   "oberflaeche": 1
+   "oberflaeche": 0
   },
   "claude felder spannglied": {
    "herleitung": 0,
-   "oberflaeche": 4
+   "oberflaeche": 0
   },
   "claude felder spannungsfall": {
    "herleitung": 0,
-   "oberflaeche": 3
+   "oberflaeche": 0
   },
   "claude felder stab": {
    "herleitung": 0,
@@ -438,11 +438,11 @@
   },
   "claude felder stablast": {
    "herleitung": 0,
-   "oberflaeche": 1
+   "oberflaeche": 0
   },
   "claude felder stablinie": {
    "herleitung": 0,
-   "oberflaeche": 4
+   "oberflaeche": 0
   },
   "claude felder stabmaterial": {
    "herleitung": 0,
@@ -450,7 +450,7 @@
   },
   "claude felder stabquerschnitt": {
    "herleitung": 0,
-   "oberflaeche": 2
+   "oberflaeche": 0
   },
   "claude felder statikdiagramm": {
    "herleitung": 0,
@@ -462,7 +462,7 @@
   },
   "claude felder suchraster": {
    "herleitung": 0,
-   "oberflaeche": 4
+   "oberflaeche": 0
   },
   "claude felder systemknoten": {
    "herleitung": 0,
@@ -470,23 +470,23 @@
   },
   "claude felder systemlinie": {
    "herleitung": 0,
-   "oberflaeche": 5
+   "oberflaeche": 0
   },
   "claude felder traeger": {
    "herleitung": 0,
-   "oberflaeche": 4
+   "oberflaeche": 0
   },
   "claude felder verformung": {
    "herleitung": 0,
-   "oberflaeche": 1
+   "oberflaeche": 0
   },
   "claude felder verformungsfall": {
    "herleitung": 0,
-   "oberflaeche": 1
+   "oberflaeche": 0
   },
   "claude felder wand": {
    "herleitung": 0,
-   "oberflaeche": 1
+   "oberflaeche": 0
   },
   "claude felder wandknoten": {
    "herleitung": 0,
@@ -494,11 +494,11 @@
   },
   "claude felder wandkombination": {
    "herleitung": 0,
-   "oberflaeche": 1
+   "oberflaeche": 0
   },
   "claude felder wandlinienlast": {
    "herleitung": 0,
-   "oberflaeche": 4
+   "oberflaeche": 0
   },
   "claude felder wandpunktlast": {
    "herleitung": 0,
@@ -506,11 +506,11 @@
   },
   "claude felder wandquerlast": {
    "herleitung": 0,
-   "oberflaeche": 1
+   "oberflaeche": 0
   },
   "claude felder zone": {
    "herleitung": 0,
-   "oberflaeche": 2
+   "oberflaeche": 0
   },
   "claude herleitung": {
    "herleitung": 0,
@@ -530,7 +530,7 @@
   },
   "katalog": {
    "herleitung": 0,
-   "oberflaeche": 48
+   "oberflaeche": 0
   },
   "programm aktualisierung": {
    "herleitung": 0,
@@ -545,7 +545,7 @@
    "oberflaeche": 0
   },
   "rechnen jeder nachweis": {
-   "herleitung": 10,
+   "herleitung": 0,
    "oberflaeche": 0
   },
   "rechnen startbeispiel": {
@@ -653,7 +653,7 @@
   "opencivil/projekt/schubfluss.py": 2,
   "opencivil/projekt/skript.py": 1,
   "opencivil/projekt/stabilitaet.py": 2,
-  "opencivil/projekt/staebe.py": 4,
+  "opencivil/projekt/staebe.py": 2,
   "opencivil/querschnitt/fasern.py": 2,
   "opencivil/querschnitt/gesetzwahl.py": 1,
   "opencivil/querschnitt/interaktion.py": 1,

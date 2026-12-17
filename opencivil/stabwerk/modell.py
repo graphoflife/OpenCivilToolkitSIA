@@ -121,9 +121,9 @@ class Richtung(Wahl):
     def beschriftung(self) -> str:
         return {
             Richtung.SENKRECHT: T("↓ senkrecht"),
-            Richtung.X: "in x",
-            Richtung.Y: "in y",
-            Richtung.Z: "in z",
+            Richtung.X: T("in x"),
+            Richtung.Y: T("in y"),
+            Richtung.Z: T("in z"),
             Richtung.LAENGS: T("längs zum Stab"),
             Richtung.QUER_Y: T("quer, in y des Stabs"),
             Richtung.QUER_Z: T("quer, in z des Stabs"),

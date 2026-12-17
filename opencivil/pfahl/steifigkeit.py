@@ -60,7 +60,7 @@ from opencivil.core.einheiten import (
 )
 from opencivil.core.latex import Mathe, Zelle
 from opencivil.core.protokoll import Protokoll, Zwischenwerte
-from opencivil.core.sprache import T
+from opencivil.core.sprache import T, beschriftung
 from opencivil.core.wert import Wert
 from opencivil.pfahl import bettung, buch
 from opencivil.pfahl.bettung import Strecke
@@ -372,8 +372,8 @@ class Pfahlsteifigkeit(Kennzahlprozedur):
         strecken = grund.strecken(1.0)
         K_b = grund.fussfeder(1.0) if self.pfahl.fuss_traegt else 0.0
         eins = r"\frac{1\,\mathrm{MN}}{@w}"
-        for kurz, mit_fuss, zeichen, was in (("k_v", True, "w_0", T("Druck")),
-                                             ("k_v_zug", False, "w_{0,Z}", "Zug")):
+        for kurz, mit_fuss, zeichen, was in (("k_v", True, "w_0", beschriftung(T("Druck"))),
+                                             ("k_v_zug", False, "w_{0,Z}", beschriftung(T("Zug")))):
             w = bettung.laengs(strecken, EA, K_b if mit_fuss else 0.0, PROBE, schritt).w[0]
             w0 = werte.wert(f"w_{kurz}", zeichen, Groesse.aus_si(w, MM), 3,
                             T("Setzung des Kopfs unter 1 MN {was}", was=was))

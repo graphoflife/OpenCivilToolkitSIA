@@ -1057,4 +1057,8 @@ SAETZE: Dict[str, str] = {
     "eingegeben": "inserito",
     "q_s,k = K · σ'_v · tan δ oder α · s_u,k ({kap})":
         "q_s,k = K · σ'_v · tan δ o α · s_u,k ({kap})",
+    "frei drehbar": "libero di ruotare",
+    "rau etwa 1": "ruvido circa 1",
+    "γ_M,a quer": "γ_M,a trasversale",
+    "allgemein": "generale",
 }

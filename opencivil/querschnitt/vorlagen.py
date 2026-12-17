@@ -634,7 +634,8 @@ def _nichts(m: Mapping[str, float], a: Abstand) -> Optional[str]:
 
 def _unten_oben(unten: Tuple[float, float], oben: Tuple[float, float]) -> Tuple[Lage, Lage]:
     """Die Lagen unten und oben, je ⌀ und s nach der Vorgabe ihrer Vorlage."""
-    return lage("unten", "unten", *unten), lage("oben", "oben", *oben)
+    return (lage("unten", T("unten", zusammenhang="rand"), *unten),
+            lage("oben", T("oben", zusammenhang="rand"), *oben))
 
 
 VORLAGEN: Tuple[Vorlage, ...] = (

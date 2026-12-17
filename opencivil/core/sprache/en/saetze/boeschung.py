@@ -862,4 +862,6 @@ SAETZE: Dict[str, str] = {
     "{titel} und der Spalte A · a_A / R": "{titel} and over A · a_A / R",
     "Treibende Scherkräfte, Summe der Spalte (G + V) · sin α":
         "Driving [Schub:sg] forces, sum over (G + V) · sin α",
+    "ohne|wasser": "none",
+    "hangparallel": "parallel to the [Böschung:sg]",
 }
