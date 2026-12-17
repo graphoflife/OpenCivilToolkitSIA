@@ -51,7 +51,7 @@ UEBLICHE_DICKEN: Dict[str, Tuple[int, ...]] = {
     "MPL": (100, 125, 150, 175, 200, 240, 250, 300, 365),
 }
 
-KEIN_RECHTECK = "ist kein Rechteck mit waagrechten und senkrechten Seiten"
+KEIN_RECHTECK = T("ist kein Rechteck mit waagrechten und senkrechten Seiten")
 
 
 def pruefen(wand: Wand) -> List[Meldung]:

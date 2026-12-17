@@ -81,11 +81,12 @@ def d_im_bereich(p: Protokoll, w: Zwischenwerte, e: Eingaben, h_B: Dict[str, Wer
     """
     if b is None:
         ergebnis = w.laenge(name, symbol, d.groesse.si)
-        p.formel(ergebnis, "@d", {"d": d}, titel=f"{titel}: die der Platte", referenz=referenz)
+        p.formel(ergebnis, "@d", {"d": d}, titel=T("{titel}: die der Platte", titel=titel), referenz=referenz)
         return ergebnis
     ergebnis = w.laenge(name, symbol, d.groesse.si + b.h - e.g("h").si)
     p.formel(ergebnis, "@d + @h_B - @h", {"d": d, "h_B": h_B[b.name], "h": e["h"]},
-             titel=f"{titel}, im {b.titel}: d der Platte, um den Unterschied der Dicke verschoben",
+             titel=T("{titel}, im {b.titel}: d der Platte, um den Unterschied der Dicke "
+                     "verschoben", titel=titel, b=b),
              referenz=referenz, name="Statische Höhe in einem Plattenbereich")
     return ergebnis
 
@@ -110,21 +111,21 @@ def abzuege(p: Protokoll, w: Zwischenwerte, a: Auswertung, u_0: Wert, *, ix: Ind
     if ecken and a.an_ecken > 1e-6:
         du_E = w.laenge(ix.name("du_E"), rf"\Delta {ix.symbol('u', 'E')}", a.an_ecken, stellen=0)
         p.erklaerung(ecken_text)
-        p.wert(du_E, titel="Was neben den Ecken nicht zählt", referenz=ecken_referenz)
+        p.wert(du_E, titel=T("Was neben den Ecken nicht zählt"), referenz=ecken_referenz)
         teile.append(("du_E", du_E))
     if a.hinter_aussparungen > 1e-6:
         du_A = w.laenge(ix.name("du_A"), rf"\Delta {ix.symbol('u', 'A')}", a.hinter_aussparungen,
                         stellen=0)
         p.erklaerung(
-            "Hinter einer Aussparung, die näher als 5·d_v am Schnitt liegt, zählt nicht, "
-            "was zwischen den beiden Strahlen von der Stützenachse an ihr vorbei liegt.")
-        p.wert(du_A, titel="Was hinter Aussparungen nicht zählt",
+            T("Hinter einer Aussparung, die näher als 5·d_v am Schnitt liegt, zählt nicht, was "
+              "zwischen den beiden Strahlen von der Stützenachse an ihr vorbei liegt."))
+        p.wert(du_A, titel=T("Was hinter Aussparungen nicht zählt"),
                referenz="SIA 262:2025, 4.3.6.2.3, Figur 23d")
         teile.append(("du_A", du_A))
     u_red = w.laenge(ix.name("u_red"), ix.symbol("u", "red"), a.u, stellen=0)
     p.formel(u_red, " - ".join(f"@{n}" for n, _ in teile), dict(teile),
-             titel="Nachweisschnitt ohne das, was nicht zählt" if len(teile) > 1
-             else "Nichts mindert den Schnitt",
+             titel=T("Nachweisschnitt ohne das, was nicht zählt") if len(teile) > 1
+             else T("Nichts mindert den Schnitt"),
              referenz="SIA 262:2025, 4.3.6.2.3", name="Nachweisschnitt ohne das, was nicht zählt")
     return u_red
 
@@ -140,34 +141,34 @@ def k_e(p: Protokoll, w: Zwischenwerte, s: Schnittlast, *, ix: Index,
     regel, a = s.regel, s.auswertung
     if isinstance(regel, KeNaeherung):
         if an_der_stuetze is not None:
-            p.erklaerung("Die Näherung für k_e gilt für die gestützte Fläche, an jedem ihrer "
-                         "Schnitte (4.3.6.2.5).")
+            p.erklaerung(T("Die Näherung für k_e gilt für die gestützte Fläche, an jedem ihrer "
+                           "Schnitte (4.3.6.2.5)."))
             return an_der_stuetze
         p.erklaerung(
-            "Die festen Werte für k_e gelten nur für Flachdecken mit regelmässigem "
-            "Stützenraster und ähnlich langen Feldern, deren Stützen biegesteif an die "
-            "Platte anschliessen, aber keine Horizontalkräfte abtragen.")
+            T("Die festen Werte für k_e gelten nur für Flachdecken mit regelmässigem "
+              "Stützenraster und ähnlich langen Feldern, deren Stützen biegesteif an die Platte "
+              "anschliessen, aber keine Horizontalkräfte abtragen."))
         ergebnis = w.zahl(ix.name("k_e"), ix.symbol("k", "e"), s.k_e, stellen=2)
         p.wert(ergebnis, titel=regel.titel, referenz="SIA 262:2025, 4.3.6.2.5")
         return ergebnis
     p.erklaerung(
-        "e_u ist der Abstand zwischen der Resultierenden der Auflagerkraft – in der "
-        "Stützenachse, verschoben um die Exzentrizität e_x, e_y – und dem Schwerpunkt der "
-        "zählenden Teile des Nachweisschnitts." if an_der_stuetze is None else
-        "k_e nach (57) gilt für jeden Schnitt mit seiner eigenen Fläche und dem Schwerpunkt "
-        "seiner zählenden Teile (4.3.6.2.3, 4.3.6.2.4).")
+        T("e_u ist der Abstand zwischen der Resultierenden der Auflagerkraft – in der "
+          "Stützenachse, verschoben um die Exzentrizität e_x, e_y – und dem Schwerpunkt der "
+          "zählenden Teile des Nachweisschnitts.") if an_der_stuetze is None else
+        T("k_e nach (57) gilt für jeden Schnitt mit seiner eigenen Fläche und dem Schwerpunkt "
+          "seiner zählenden Teile (4.3.6.2.3, 4.3.6.2.4)."))
     A = w.wert(ix.name("A_u"), ix.symbol("A", "u"), Groesse.aus_si(a.flaeche, M2), 3,
-               "Fläche innerhalb des Nachweisschnitts")
-    p.wert(A, titel="Fläche innerhalb des Nachweisschnitts", referenz="SIA 262:2025, Figur 22")
+               T("Fläche innerhalb des Nachweisschnitts"))
+    p.wert(A, titel=T("Fläche innerhalb des Nachweisschnitts"), referenz="SIA 262:2025, Figur 22")
     b = w.laenge(ix.name("b"), ix.symbol("b"), kreisdurchmesser(a.flaeche), stellen=0)
     p.formel(b, r"\sqrt{\frac{4 \cdot @A_u}{\pi}}", {"A_u": A},
-             titel="Durchmesser des flächengleichen Kreises", referenz="SIA 262:2025, 4.3.6.2.4")
+             titel=T("Durchmesser des flächengleichen Kreises"), referenz="SIA 262:2025, 4.3.6.2.4")
     e_u = w.laenge(ix.name("e_u"), ix.symbol("e", "u"), math.hypot(*regel.e_u(a)), stellen=0)
-    p.wert(e_u, titel="Exzentrizität zum Schwerpunkt des Nachweisschnitts",
+    p.wert(e_u, titel=T("Exzentrizität zum Schwerpunkt des Nachweisschnitts"),
            referenz="SIA 262:2025, 4.3.6.2.4")
     ergebnis = w.zahl(ix.name("k_e"), ix.symbol("k", "e"), s.k_e, stellen=3)
     p.formel(ergebnis, r"\frac{1}{1 + \frac{@e_u}{@b}}", {"e_u": e_u, "b": b},
-             titel="Beiwert der Momentenübertragung", referenz="SIA 262:2025, 4.3.6.2.4, (57)")
+             titel=T("Beiwert der Momentenübertragung"), referenz="SIA 262:2025, 4.3.6.2.4, (57)")
     return ergebnis
 
 
@@ -192,13 +193,14 @@ def querkraft(p: Protokoll, w: Zwischenwerte, e: Eingaben, s: Schnittlast, *, ix
     symbol = ix.symbol("V", "d") if ix.zeichen else "V_{d,red}"
     if q_d.groesse.si <= 0.0:
         ergebnis = w.kraft(ix.name("V_d_red"), symbol, V_d.groesse.si)
-        p.formel(ergebnis, "@V_d", {"V_d": V_d}, titel=f"{titel}: keine Flächenlast abgezogen",
+        p.formel(ergebnis, "@V_d", {"V_d": V_d}, titel=T("{titel}: keine Flächenlast abgezogen",
+                                                         titel=titel),
                  referenz="SIA 262:2025, 4.3.6.2.6",
                  name="Bemessungswert der Querkraft im Nachweisschnitt")
         return ergebnis
     A = w.wert(ix.name("A_q"), ix.symbol("A", "q"), Groesse.aus_si(s.flaeche, M2), 3,
-               "Fläche innerhalb des Schnitts, ohne Aussparungen")
-    p.wert(A, titel="Fläche innerhalb des Schnitts, ohne Aussparungen")
+               T("Fläche innerhalb des Schnitts, ohne Aussparungen"))
+    p.wert(A, titel=T("Fläche innerhalb des Schnitts, ohne Aussparungen"))
     dV = w.kraft(ix.name("dV"), rf"\Delta {ix.symbol('V', 'd')}", s.abzug)
     p.formel(dV, r"@q_d \cdot @A_q", {"q_d": q_d, "A_q": A}, titel=titel_last,
              referenz="SIA 262:2025, 4.3.6.2.6", name="Flächenlast innerhalb des Nachweisschnitts")
@@ -260,7 +262,7 @@ def stellen(p: Protokoll, w: Zwischenwerte, e: Eingaben, anteile: Sequence[Antei
     V = w.kraft(ix.name("V_Rd_c"), ix.symbol("V", "Rd", "c"),
                 sum(t.groesse.si for t in teile.values()), titel)
     p.formel(V, " + ".join(f"@{n}" for n in teile), teile,
-             titel=f"{titel}: die Summe der Stellen", referenz=referenz,
+             titel=T("{titel}: die Summe der Stellen", titel=titel), referenz=referenz,
              name="Durchstanzwiderstand durch verschiedene Dicken")
     return V
 
@@ -270,21 +272,22 @@ def _anteil(p: Protokoll, w: Zwischenwerte, e: Eingaben, a: Anteil, *, ix: Index
             referenz: str, c_v: Optional[Wert]) -> Wert:
     """Was der Schnitt an einer Stelle trägt: (58) mit ihrem d und ihrem Teil des Schnitts."""
     ix = Index(f"{ix.zeichen},{'Pl' if a.wo is None else a.wo.name}", ix.vorsilbe)
-    wo = "in der Platte" if a.wo is None else f"im {a.wo.titel}"
+    wo = T("in der Platte") if a.wo is None else T("im {bereich.titel}", bereich=a.wo)
     d_s = d if a.wo is None else d_im_bereich(
-        p, w, e, h_B, d, a.wo, ix.name("d"), ix.symbol("d"), titel="Statische Höhe",
+        p, w, e, h_B, d, a.wo, ix.name("d"), ix.symbol("d"), titel=T("Statische Höhe"),
         referenz=referenz)
     d_v = d_s
     if c_v is not None:
         d_v = w.laenge(ix.name("d_v"), ix.symbol("d", "v"), d_s.groesse.si - c_v.groesse.si)
         p.formel(d_v, "@d - @c_v", {"d": d_s, "c_v": c_v},
-                 titel=f"Wirksame statische Höhe {wo}, bis zur Verankerung auf der Druckseite",
+                 titel=T("Wirksame statische Höhe {wo}, bis zur Verankerung auf der Druckseite",
+                         wo=wo),
                  referenz="SIA 262:2025, 4.3.6.5.10, Figur 26",
                  name="Wirksame statische Höhe im äusseren Nachweisschnitt")
     u_red = w.laenge(ix.name("u_red"), ix.symbol("u", "red"), a.u_red, stellen=0)
-    p.wert(u_red, titel=f"Was vom {schnitt} {wo} zählt", referenz=referenz)
-    u = wirksam(p, w, k_e, u_red, ix=ix, titel=f"Wirksamer Umfang {wo}")
-    k_r_dort = k_r(p, w, psi, d_s, k_g, ix=ix, titel=f"Beiwert k_r {wo}, mit dem d dort")
+    p.wert(u_red, titel=T("Was vom {schnitt} {wo} zählt", schnitt=schnitt, wo=wo), referenz=referenz)
+    u = wirksam(p, w, k_e, u_red, ix=ix, titel=T("Wirksamer Umfang {wo}", wo=wo))
+    k_r_dort = k_r(p, w, psi, d_s, k_g, ix=ix, titel=T("Beiwert k_r {wo}, mit dem d dort", wo=wo))
     V = w.kraft(ix.name("V_Rd_c"), ix.symbol("V", "Rd", "c"),
                 k_r_dort.groesse.si * tau_cd.groesse.si * d_v.groesse.si * u.groesse.si,
                 T("Durchstanzwiderstand {wo}", wo=wo))

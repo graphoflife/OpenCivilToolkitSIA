@@ -91,8 +91,8 @@ class Stossfugen(Wahl):
 
     @property
     def beschriftung(self) -> str:
-        return {Stossfugen.NICHT_VOLLFUGIG: "nicht vollfugig",
-                Stossfugen.VOLLFUGIG: "vollfugig"}[self]
+        return {Stossfugen.NICHT_VOLLFUGIG: T("nicht vollfugig"),
+                Stossfugen.VOLLFUGIG: T("vollfugig")}[self]
 
     @property
     def erklaerung(self) -> str:
@@ -110,7 +110,7 @@ class Halterung(Wahl):
 
     @property
     def beschriftung(self) -> str:
-        return {Halterung.GELENKIG: "gelenkig", Halterung.EINGESPANNT: "eingespannt"}[self]
+        return {Halterung.GELENKIG: T("gelenkig"), Halterung.EINGESPANNT: T("eingespannt")}[self]
 
     @property
     def erklaerung(self) -> str:
@@ -127,7 +127,7 @@ class Seitenrand(Wahl):
 
     @property
     def beschriftung(self) -> str:
-        return {Seitenrand.FREI: "frei", Seitenrand.GEHALTEN: "gehalten"}[self]
+        return {Seitenrand.FREI: T("frei"), Seitenrand.GEHALTEN: T("gehalten")}[self]
 
     @property
     def erklaerung(self) -> str:
@@ -145,7 +145,7 @@ class Sturzart(Wahl):
 
     @property
     def beschriftung(self) -> str:
-        return {Sturzart.BETON: T("Betonsturz"), Sturzart.VORFABRIZIERT: "vorfabriziert"}[self]
+        return {Sturzart.BETON: T("Betonsturz"), Sturzart.VORFABRIZIERT: T("vorfabriziert")}[self]
 
     @property
     def erklaerung(self) -> str:
@@ -246,7 +246,7 @@ class Anforderung(Wahl):
 
     @property
     def beschriftung(self) -> str:
-        return {Anforderung.NORMAL: "normal", Anforderung.HOCH: "hoch"}[self]
+        return {Anforderung.NORMAL: T("normal"), Anforderung.HOCH: T("hoch")}[self]
 
     @property
     def erklaerung(self) -> str:
@@ -274,8 +274,8 @@ class Deckenauflager(Wahl):
 
     @property
     def beschriftung(self) -> str:
-        return {Deckenauflager.INNEN: T("Innenwand"), Deckenauflager.GANZ: "aussen, ganz",
-                Deckenauflager.TEILWEISE: "aussen, teilweise"}[self]
+        return {Deckenauflager.INNEN: T("Innenwand"), Deckenauflager.GANZ: T("aussen, ganz"),
+                Deckenauflager.TEILWEISE: T("aussen, teilweise")}[self]
 
     @property
     def erklaerung(self) -> str:
@@ -306,7 +306,7 @@ class Feuerwiderstand(Wahl):
 
     @property
     def beschriftung(self) -> str:
-        return "keiner" if self is Feuerwiderstand.KEINER else self.value
+        return T("keiner") if self is Feuerwiderstand.KEINER else self.value
 
     @property
     def erklaerung(self) -> str:
@@ -323,7 +323,7 @@ class Raumabschluss(Wahl):
 
     @property
     def beschriftung(self) -> str:
-        return {Raumabschluss.NEIN: "nein", Raumabschluss.JA: "ja"}[self]
+        return {Raumabschluss.NEIN: T("nein"), Raumabschluss.JA: T("ja")}[self]
 
     @property
     def erklaerung(self) -> str:
@@ -341,7 +341,7 @@ class Verputz(Wahl):
 
     @property
     def beschriftung(self) -> str:
-        return {Verputz.OHNE: "ohne", Verputz.BEIDSEITIG: "beidseitig"}[self]
+        return {Verputz.OHNE: T("ohne", zusammenhang="verputz"), Verputz.BEIDSEITIG: T("beidseitig")}[self]
 
     @property
     def erklaerung(self) -> str:

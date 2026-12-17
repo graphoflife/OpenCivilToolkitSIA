@@ -23,7 +23,7 @@ from __future__ import annotations
 from dataclasses import dataclass
 from typing import List, Mapping, Tuple
 
-from opencivil.core.sprache import T
+from opencivil.core.sprache import T, normstelle
 from opencivil.material.mauerwerk import MINDESTWERTE, REFERENZ_MINDESTWERTE, VERBAND
 from opencivil.stabwerk.system import Meldung
 
@@ -104,6 +104,6 @@ def unter_mindestwerten(werte: Mapping[str, float], name: str) -> List[Meldung]:
     return [Meldung(T("Das Mauerwerk «{name}» hat {kurz} = {werte_kurz:g} N/mm² – "
                       "{REFERENZ_MINDESTWERTE} verlangt mindestens {mindest:g} N/mm².",
                       name=name, kurz=kurz, werte_kurz=werte[kurz],
-                      REFERENZ_MINDESTWERTE=REFERENZ_MINDESTWERTE,
+                      REFERENZ_MINDESTWERTE=normstelle(REFERENZ_MINDESTWERTE),
                       mindest=mindest))
             for kurz, _, mindest in MINDESTWERTE if werte[kurz] < mindest]

@@ -77,9 +77,9 @@ ROTATION_MINDEST = 0.020
 
 #: Was der Nachweis nicht prueft, weil er die Lasten um die Stuetze nicht
 #: kennt (SIA 262:2025, 4.3.6.2.3, vierter Fall).
-EINZELLASTEN = ("Nicht geprüft: Einzellasten über 0.2·V_d, die näher als 3·d_v am "
-                "Nachweisschnitt angreifen, verteilen die Querkraft im Schnitt "
-                "ungleichmässig; das Werkzeug kennt solche Lasten nicht (4.3.6.2.3).")
+EINZELLASTEN = (T("Nicht geprüft: Einzellasten über 0.2·V_d, die näher als 3·d_v am "
+                  "Nachweisschnitt angreifen, verteilen die Querkraft im Schnitt ungleichmässig; "
+                  "das Werkzeug kennt solche Lasten nicht (4.3.6.2.3)."))
 
 
 @dataclass(frozen=True)
@@ -262,7 +262,7 @@ class Stuetzenrechnung:
         d_S = d if bereiche is None else bereiche.d_S
         d_v = w.laenge("d_v", "d_v", d_S.groesse.si)
         p.formel(d_v, "@d", {"d": d_S},
-                 titel="Wirksame statische Höhe: die gestützte Fläche reicht nicht in die Platte",
+                 titel=T("Wirksame statische Höhe: die gestützte Fläche reicht nicht in die Platte"),
                  referenz="SIA 262:2025, 4.3.6.2.1, Figur 21", name="Wirksame Höhe ohne Abzug")
         dv = d_v.groesse.si
         schnitt = nachweisschnitt(f.kandidaten(masse, dv / 2.0, dv), d_v=dv,
@@ -273,10 +273,10 @@ class Stuetzenrechnung:
         regel = (f.k_e_naeherung(a) if s.ke is KeArt.NAEHERUNG
                  else KeExzentrizitaet(resultierende))
         innen = Schnittpruefung(schnitt, regel, V_d, e.g("q_d").si, d_v=dv)
-        p.titel("Momentenübertragung", ebene=3)
+        p.titel(T("Momentenübertragung"), ebene=3)
         k_e = herleitung.k_e(p, w, innen, ix=STUETZE)
         u = herleitung.wirksam(p, w, k_e, u_red, ix=STUETZE,
-                               titel="Wirksamer Umfang des Nachweisschnitts")
+                               titel=T("Wirksamer Umfang des Nachweisschnitts"))
         um_stufen: Tuple[Stufe, ...] = ()
         netz: Optional[weg.Netz] = None
         if hoehe is not None:
@@ -341,7 +341,7 @@ class Stuetzenrechnung:
         p.titel(T("Durchstanzwiderstand"), ebene=3)
         k_g = beiwert_k_g(p, self.id, e["D_max"], e[self.stelle.beton.eingabename("f_ck")])
         k_r = herleitung.k_r(p, w, psi, g.d, k_g, ix=STUETZE,
-                             titel="Beiwert für Bauteilgrösse, Plattenrotation und Grösstkorn")
+                             titel=T("Beiwert für Bauteilgrösse, Plattenrotation und Grösstkorn"))
         tau = e[self.stelle.beton.eingabename("tau_cd")]
         tau_cd = w.wert("tau_cd", tau.symbol, tau.groesse, 4)
         V_Rd_c = herleitung.widerstand(p, w, g.innen, ix=STUETZE, k_r=k_r, tau_cd=tau_cd,
@@ -385,11 +385,12 @@ class Stuetzenrechnung:
             lage = T("äusseren") if r is aussen else "inneren"
             p.formel(hoehen[r], vorlage, {"h": e["h"], "c": e["c"], "phi_x": e["phi_x"],
                                           "phi_y": e["phi_y"]},
-                     titel=f"Statische Höhe der Lage in {k} ({'aussen' if r is aussen else 'innen'})",
+                     titel=(T("Statische Höhe der Lage in {k} (aussen)", k=k) if r is aussen
+                            else T("Statische Höhe der Lage in {k} (innen)", k=k)),
                      name=f"Statische Höhe der {lage} Lage")
         d = w.laenge("d", "d", mittlere_hoehe({r: v.groesse.si for r, v in hoehen.items()}))
         p.formel(d, r"\frac{@d_x + @d_y}{2}", {"d_x": hoehen[Richtung.X], "d_y": hoehen[Richtung.Y]},
-                 titel="Mittlere statische Höhe der beiden Lagen der Zugbewehrung",
+                 titel=T("Mittlere statische Höhe der beiden Lagen der Zugbewehrung"),
                  referenz="SIA 262:2025, 4.3.6.2.1")
         return d, hoehen
 
@@ -413,16 +414,17 @@ class Stuetzenrechnung:
         else:
             if a.kandidat.raender:
                 p.erklaerung(
-                    "Der Schnitt endet am Plattenrand: so ist er kürzer als der geschlossene "
-                    "(Figur 22d). Was jenseits des Rands läge, zählt nicht.")
+                    T("Der Schnitt endet am Plattenrand: so ist er kürzer als der geschlossene "
+                      "(Figur 22d). Was jenseits des Rands läge, zählt nicht."))
             u_0 = herleitung.rand(p, w, a, ix=STUETZE,
-                                  titel="Nachweisschnitt im Abstand d_v/2, soweit er in der Platte liegt",
+                                  titel=T("Nachweisschnitt im Abstand d_v/2, soweit er in der "
+                                          "Platte liegt"),
                                   referenz="SIA 262:2025, 4.3.6.2.2, Figur 22")
         return herleitung.abzuege(
             p, w, a, u_0, ix=STUETZE, ecken=f.ecken_abziehen,
-            ecken_text="An den Ecken grosser gestützter Flächen ballt sich die Querkraft: von "
-                       "einer geraden Strecke des Schnitts zählt nur, was höchstens 1.5·d_v von "
-                       "einer Ecke entfernt liegt.",
+            ecken_text=T("An den Ecken grosser gestützter Flächen ballt sich die Querkraft: von "
+                         "einer geraden Strecke des Schnitts zählt nur, was höchstens 1.5·d_v von"
+                         " einer Ecke entfernt liegt."),
             ecken_referenz="SIA 262:2025, 4.3.6.2.3, Figur 23a")
 
     def _resultierende(self, e: Eingaben, masse: Masse) -> Punkt:
@@ -469,7 +471,7 @@ class Durchstanzen(Stuetzenrechnung, Nachweis):
         # hat, fällt kein Urteil.
         self.d_stufen: Dict[str, WertDef] = {b.name: grad_def(
             f"{basis}.stufe.{b.name}.erfuellungsgrad", rf"\alpha_{{eff,DS,{b.name}}}",
-            f"Erfüllungsgrad an der Stufe von {b.titel}", stufen.REFERENZ)
+            T("Erfüllungsgrad an der Stufe von {b.titel}", b=b), stufen.REFERENZ)
             for b in stelle.bereiche}
         # Je Bereich zur Stütze hin die vier Grade mit Leisten an seiner Stufe.
         self.d_stufenleisten: Dict[str, Tuple[WertDef, ...]] = {
@@ -478,7 +480,7 @@ class Durchstanzen(Stuetzenrechnung, Nachweis):
         # Am Schnitt durch verschiedene Dicken; ohne Bereich neben der Stütze kein Urteil.
         self.d_weg: WertDef = grad_def(
             f"{basis}.weg.erfuellungsgrad", r"\alpha_{eff,DS,W}",
-            f"Erfüllungsgrad am Schnitt {weg.NAME}", weg.REFERENZ)
+            T("Erfüllungsgrad am Schnitt {weg.NAME}", weg=weg), weg.REFERENZ)
         bezuege = [Eingabebezug(n, stelle.id_von(n)) for n in stelle.eingaben()]
         bezuege += [stelle.beton.bezug(k) for k in ("f_ck", "f_ctm", "f_cd", "tau_cd")]
         bezuege += [stelle.stahl.bezug(k) for k in ("f_yd", "E_s")]
@@ -548,7 +550,7 @@ class Durchstanzen(Stuetzenrechnung, Nachweis):
             return [], None
         V, V_Rd_c = self._weg_schreiben(e, p, w, g, r, ws)
         v = Vergleich(V, V_Rd_c)
-        v.bedingung(p, f"Querkraft gegen den Widerstand am Schnitt {weg.NAME}")
+        v.bedingung(p, T("Querkraft gegen den Widerstand am Schnitt {weg.NAME}", weg=weg))
         v.zeile(p, self.d_weg)
         urteil = self.urteil(self.d_weg, T("am Schnitt {weg.NAME}", weg=weg), v,
                              T("V_d = {v_formatiert} kN {if_v_erfuellt_else} V_Rd,c = "
@@ -603,11 +605,11 @@ class Durchstanzen(Stuetzenrechnung, Nachweis):
               " Stütze verdreht: je grösser die Rotation ψ, desto breiter der kritische Schubriss"
               " und desto kleiner k_r.", f=f, s=s))
         g = self._schnitt(e, p, w, e.g("V_d").si)
-        p.titel("Bemessungswert der Querkraft", ebene=3)
+        p.titel(T("Bemessungswert der Querkraft"), ebene=3)
         V_d = herleitung.querkraft(p, w, e, g.innen, ix=STUETZE,
                                    titel_last=T("{s.plattenart.last} innerhalb des "
                                                 "Nachweisschnitts", s=s),
-                                   titel="Bemessungswert der Querkraft im Nachweisschnitt")
+                                   titel=T("Bemessungswert der Querkraft im Nachweisschnitt"))
         r = self._widerstand(e, p, w, g, e["V_d"])
         psi, V_Rd_c = r.psi, r.V_Rd_c
         umriss = tuple(f.umriss(g.masse, g.d_v.groesse.si))
@@ -629,7 +631,7 @@ class Durchstanzen(Stuetzenrechnung, Nachweis):
                                                 UNBESCHRAENKT, OHNE_EINWIRKUNG)], befund)
         p.hinweis(EINZELLASTEN)
         v = Vergleich(V_d, V_Rd_c)
-        v.bedingung(p, "Querkraft gegen Durchstanzwiderstand")
+        v.bedingung(p, T("Querkraft gegen Durchstanzwiderstand"))
         v.zeile(p, self.d_ohne)
         an_stufen = self._stufen_pruefen(e, p, w, g, r)
         an_weg, wegbefund = self._weg_pruefen(e, p, w, g, r)

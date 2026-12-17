@@ -552,8 +552,6 @@ class TestKeinSatzImFString(unittest.TestCase):
               "eingesetzt", "meldung_von"}
 
     BLEIBT = {
-        "opencivil/durchstanzen/kennzahl.py": 1,
-        "opencivil/mauerwerk/querlast.py": 1,
         "opencivil/mcp/server.py": 1,
         "opencivil/projekt/frueher.py": 4,
         "opencivil/web/dienst.py": 1,

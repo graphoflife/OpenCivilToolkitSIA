@@ -127,7 +127,7 @@ class Stufe:
     @property
     def wo(self) -> str:
         """Wo der Schnitt liegt, für Sätze: «der Schnitt an der Stufe von Bereich B1»."""
-        return f"an der Stufe von {self.bereich.titel}"
+        return T("an der Stufe von {self.bereich.titel}", self=self)
 
     def V_Rd_c(self, psi: float, k_g: float, tau_cd: float) -> float:
         """Der Widerstand an der Stufe, still: k_r (59) mit ihrem d -- für die Kennzahl."""
@@ -226,19 +226,19 @@ def bereiche_schreiben(p: Protokoll, w: Zwischenwerte, e: Eingaben, dicken: Dick
     """
     p.titel(T("Plattenbereiche"), ebene=3)
     alle = (*hoehe.um, *(b for b in dicken.bereiche if b not in hoehe.um))
-    werte = {b.name: w.laenge(f"h_{b.name}", f"h_{{{b.name}}}", b.h, f"Dicke im {b.titel}",
+    werte = {b.name: w.laenge(f"h_{b.name}", f"h_{{{b.name}}}", b.h, T("Dicke im {b.titel}", b=b),
                               stellen=0) for b in alle}
     for b in alle:
         jenseits = dicken.aussen(b)
         wo = T("die Platte") if jenseits is None else jenseits.titel
-        p.wert(werte[b.name], titel=f"Dicke im {b.titel}, Stufe {b.seite.beschriftung}",
+        p.wert(werte[b.name], titel=T("Dicke im {b.titel}, Stufe {b.seite.beschriftung}", b=b),
                referenz=f"SIA 262:2025, 4.3.6.2.7, {b.seite.figur}")
         mehr = b.h - dicken.h_von(jenseits)
         if abs(mehr) > 1e-9:
             p.text(f"{b.titel} ist {abs(mehr) * 1e3:.0f} mm {'dicker' if mehr > 0 else 'dünner'} "
                    f"als {wo} um ihn.")
     if not hoehe.um:
-        p.text("Die Stütze steht in keinem Plattenbereich: an ihr gilt d der Platte.")
+        p.text(T("Die Stütze steht in keinem Plattenbereich: an ihr gilt d der Platte."))
         return Bereichswerte(werte, d, d)
     innerster = hoehe.um[0]
     if hoehe.wirksam is not innerster:
@@ -252,15 +252,15 @@ def bereiche_schreiben(p: Protokoll, w: Zwischenwerte, e: Eingaben, dicken: Dick
               "liegt. An der Stütze gilt darum d im {wirksam} – nach Vorgabe, nicht "
               "nachgeschlagen.", innen=innerster.titel, wirksam=hoehe.wirksam.titel))
     d_S = herleitung.d_im_bereich(p, w, e, werte, d, hoehe.wirksam, "d_S", "d_S",
-                                  titel="Statische Höhe an der Stütze", referenz=REFERENZ)
+                                  titel=T("Statische Höhe an der Stütze"), referenz=REFERENZ)
     if hoehe.rotation is None:
         return Bereichswerte(werte, d, d_S)
     d_psi = d_S if hoehe.rotation is hoehe.wirksam else herleitung.d_im_bereich(
         p, w, e, werte, d, hoehe.rotation, "d_psi", r"d_{\psi}",
-        titel="Statische Höhe für die Plattenrotation", referenz=REFERENZ)
+        titel=T("Statische Höhe für die Plattenrotation"), referenz=REFERENZ)
     lagen_psi = {r: herleitung.d_im_bereich(
         p, w, e, werte, lagen[r], hoehe.rotation, f"d_{r.value}_psi", rf"d_{{{r.value},\psi}}",
-        titel=f"Statische Höhe der Lage in {r.value} für die Plattenrotation", referenz=REFERENZ)
+        titel=T("Statische Höhe der Lage in {r.value} für die Plattenrotation", r=r), referenz=REFERENZ)
         for r in (Richtung.X, Richtung.Y)}
     return Bereichswerte(werte, d, d_S, d_psi, lagen_psi)
 
@@ -269,8 +269,8 @@ def rotation_schreiben(p: Protokoll, hoehe: Stuetzenhoehe) -> None:
     """Der Satz, mit welchem d ψ rechnet -- nur, wo die Stütze in Bereichen steht."""
     if not hoehe.um:
         return
-    wo = ("der Platte ausserhalb der Bereiche" if hoehe.rotation is None
-          else f"im {hoehe.rotation.titel}, der dünnsten Stelle um die Stütze")
+    wo = (T("der Platte ausserhalb der Bereiche") if hoehe.rotation is None
+          else T("im {hoehe.rotation.titel}, der dünnsten Stelle um die Stütze", hoehe=hoehe))
     p.erklaerung(T("ψ rechnet mit d {wo}: mit der kleinsten statischen Höhe dreht sich die Platte"
                    " am meisten – das liegt auf der sicheren Seite. Dasselbe ψ gilt an jedem "
                    "Schnitt; k_r rechnet je Schnitt mit dessen d.", wo=wo))
@@ -285,8 +285,8 @@ def stufe_schreiben(p: Protokoll, w: Zwischenwerte, e: Eingaben, st: Stufe, *, d
     Stützenkraft, wo es nicht die eingegebene ist (die Kennzahl).
     """
     b, ix = st.bereich, st.index
-    jenseits = T("der Platte") if st.jenseits is None else f"im {st.jenseits.titel}"
-    p.titel(f"An der Stufe von {b.titel}", ebene=3)
+    jenseits = T("der Platte") if st.jenseits is None else T("im {bereich.titel}", bereich=st.jenseits)
+    p.titel(T("An der Stufe von {b.titel}", b=b), ebene=3)
     if st.pruefung is None:
         p.erklaerung(
             T("{b.titel} ist auf der Gegenseite dicker (Figur 24c), reicht aber nicht d_v über "
@@ -302,41 +302,42 @@ def stufe_schreiben(p: Protokoll, w: Zwischenwerte, e: Eingaben, st: Stufe, *, d
               "Platte; es gilt der schwächere Schnitt (4.3.6.2.7).", b=b, jenseits=jenseits))
     else:
         p.erklaerung(
-            f"{b.titel} ist auf der Gegenseite dicker, wie eine Vertiefung (Figur 24c): ein Riss "
-            f"von der Druckseite endet an der Stufe, an der Zugbewehrung {jenseits}. Der Schnitt "
-            f"liegt 0.5·d_v innerhalb des Bereichs, mit d_v der dünneren Platte; es gilt der "
-            f"schwächere Schnitt (4.3.6.2.7).")
+            T("{b.titel} ist auf der Gegenseite dicker, wie eine Vertiefung (Figur 24c): ein Riss"
+              " von der Druckseite endet an der Stufe, an der Zugbewehrung {jenseits}. Der "
+              "Schnitt liegt 0.5·d_v innerhalb des Bereichs, mit d_v der dünneren Platte; es gilt"
+              " der schwächere Schnitt (4.3.6.2.7).", b=b, jenseits=jenseits))
     d_st = (d if st.wirksam is None
             else herleitung.d_im_bereich(p, w, e, werte.dicken, d, st.wirksam, ix.name("d"),
-                                         ix.symbol("d"), titel="Statische Höhe an der Stufe",
+                                         ix.symbol("d"), titel=T("Statische Höhe an der Stufe"),
                                          referenz=REFERENZ))
     if st.wirksam is not st.jenseits:
-        p.erklaerung(f"Jenseits reicht {st.jenseits.titel} nicht d_v über die Stufe hinaus: der "
-                     f"Riss endet dort, wo die Zugbewehrung höher liegt – nach Vorgabe, nicht "
-                     f"nachgeschlagen.")
+        p.erklaerung(T("Jenseits reicht {st.jenseits.titel} nicht d_v über die Stufe hinaus: der "
+                       "Riss endet dort, wo die Zugbewehrung höher liegt – nach Vorgabe, nicht "
+                       "nachgeschlagen.", st=st))
     d_v = w.laenge(ix.name("d_v"), ix.symbol("d", "v"), st.d)
-    p.formel(d_v, "@d", {"d": d_st}, titel="Wirksame statische Höhe an der Stufe",
+    p.formel(d_v, "@d", {"d": d_st}, titel=T("Wirksame statische Höhe an der Stufe"),
              referenz=f"SIA 262:2025, 4.3.6.2.7, {b.seite.figur}",
              name="Wirksame statische Höhe an einer Stufe")
     a = st.pruefung.auswertung
     u_0 = herleitung.rand(p, w, a, ix=ix,
-                          titel="Schnitt an der Stufe, soweit er in der Platte liegt",
+                          titel=T("Schnitt an der Stufe, soweit er in der Platte liegt"),
                           referenz=f"SIA 262:2025, 4.3.6.2.7, {b.seite.figur}")
     u_red = herleitung.abzuege(
         p, w, a, u_0, ix=ix,
-        ecken_text="Der Bereich trägt wie eine grosse gestützte Fläche: von einer Geraden des "
-                   "Schnitts zählt nur, was höchstens 1.5·d_v von einer Ecke entfernt liegt – "
-                   "nach Vorgabe, nicht nachgeschlagen.",
+        ecken_text=T("Der Bereich trägt wie eine grosse gestützte Fläche: von einer Geraden des "
+                     "Schnitts zählt nur, was höchstens 1.5·d_v von einer Ecke entfernt liegt – "
+                     "nach Vorgabe, nicht nachgeschlagen."),
         ecken_referenz="SIA 262:2025, 4.3.6.2.3, Figur 23a")
     k_e = herleitung.k_e(p, w, st.pruefung, ix=ix, an_der_stuetze=k_e_stuetze)
     u = herleitung.wirksam(p, w, k_e, u_red, ix=ix,
-                           titel="Wirksamer Umfang des Schnitts an der Stufe")
+                           titel=T("Wirksamer Umfang des Schnitts an der Stufe"))
     V = herleitung.querkraft(p, w, e, st.pruefung, ix=ix, V_d=V_d,
-                             titel_last=f"{last} innerhalb des Schnitts an der Stufe",
-                             titel="Querkraft im Schnitt an der Stufe")
-    k_r = herleitung.k_r(p, w, psi, d_st, k_g, ix=ix, titel="Beiwert k_r an der Stufe, mit ihrem d")
+                             titel_last=T("{last} innerhalb des Schnitts an der Stufe", last=last),
+                             titel=T("Querkraft im Schnitt an der Stufe"))
+    k_r = herleitung.k_r(p, w, psi, d_st, k_g, ix=ix, titel=T("Beiwert k_r an der Stufe, mit "
+                                                              "ihrem d"))
     V_Rd_c = herleitung.widerstand(p, w, st.pruefung, ix=ix, k_r=k_r, tau_cd=tau_cd, d_v=d_v,
-                                   u=u, titel="Durchstanzwiderstand an der Stufe",
+                                   u=u, titel=T("Durchstanzwiderstand an der Stufe"),
                                    referenz="SIA 262:2025, 4.3.6.2.7, (58)")
     return Stufenwerte(d_st, d_v, k_e, u, k_r, V, V_Rd_c)
 
@@ -344,5 +345,5 @@ def stufe_schreiben(p: Protokoll, w: Zwischenwerte, e: Eingaben, st: Stufe, *, d
 def vergleich_schreiben(p: Protokoll, st: Stufe, V: Wert, V_Rd_c: Wert) -> Vergleich:
     """Der Vergleich an der Stufe -- sein Urteil gibt der Nachweis."""
     v = Vergleich(V, V_Rd_c)
-    v.bedingung(p, f"Querkraft gegen den Widerstand an der Stufe von {st.bereich.titel}")
+    v.bedingung(p, T("Querkraft gegen den Widerstand an der Stufe von {st.bereich.titel}", st=st))
     return v

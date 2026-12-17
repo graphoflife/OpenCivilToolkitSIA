@@ -48,7 +48,7 @@ from typing import TYPE_CHECKING, Dict, List, Optional, Sequence, Tuple
 
 from opencivil.core.nachweis import NICHT_FUEHRBAR, UNBESCHRAENKT, Vergleich
 from opencivil.core.protokoll import Protokoll, StillesProtokoll, Zwischenwerte
-from opencivil.core.sprache import T
+from opencivil.core.sprache import T, normstelle
 from opencivil.core.wert import Wert
 from opencivil.mauerwerk.modell import Kombinationsart, Pfeiler, Raumabschluss, Verputz, Wand
 from opencivil.mauerwerk.nachweise import (
@@ -111,8 +111,8 @@ BREITE_IN_T_F = 2.5
 SCHLANKHEIT = {True: 28.0, False: 40.0}
 
 #: Was eine tragende Wand braucht, solange keine Kombination dem Gebrauch gilt.
-OHNE_LASTEN = ("Noch keine Kombination des Gebrauchs – sie gibt die Lasten im Brand. Unter "
-               "«Lastkombinationen» bei einer die Art «Gebrauch» wählen.")
+OHNE_LASTEN = (T("Noch keine Kombination des Gebrauchs – sie gibt die Lasten im Brand. Unter "
+                 "«Lastkombinationen» bei einer die Art «Gebrauch» wählen."))
 
 
 def bauteil(wand: Wand) -> Optional[str]:
@@ -207,13 +207,16 @@ class Feuerwiderstandsnachweis(Wandnachweis):
     def ansatz(self, p: Protokoll, befund: "Wandbefund") -> None:
         w = befund.wand
         p.erklaerung(
-            "Im Brand erwärmt sich die Wand von einer Seite oder von beiden. Wie dick sie sein "
-            "muss, damit sie die geforderte Zeit trägt oder Flammen und Hitze zurückhält, nennt "
-            "Tabelle 10 je Art der Steine, mit und ohne Verputz.")
+            T("Im Brand erwärmt sich die Wand von einer Seite oder von beiden. Wie dick sie sein "
+              "muss, damit sie die geforderte Zeit trägt oder Flammen und Hitze zurückhält, nennt"
+              " Tabelle 10 je Art der Steine, mit und ohne Verputz."))
         zeile = ZEILENNAME[ZEILE[befund.sorte]]
-        wo = "" if zeile == befund.mauerwerk else f", Zeile {zeile}"
-        p.text(f"Gefordert: {klasse(w)}, nach der Zeile «{_bauteilname(bauteil(w))}» "
-               f"({REFERENZ_BAUTEILE}). Mauerwerk {befund.mauerwerk}{wo}, {_verputztext(w)}.")
+        wo = "" if zeile == befund.mauerwerk else T(", Zeile {zeile}", zeile=zeile)
+        p.text(T("Gefordert: {klasse}, nach der Zeile «{bauteil}» ({REFERENZ_BAUTEILE}). "
+                 "Mauerwerk {befund.mauerwerk}{wo}, {verputz}.",
+                 klasse=klasse(w), bauteil=_bauteilname(bauteil(w)),
+                 REFERENZ_BAUTEILE=normstelle(REFERENZ_BAUTEILE), befund=befund, wo=wo,
+                 verputz=_verputztext(w)))
         if w.tragend:
             p.annahme(
                 T("Die Lasten im Brand sind die einer Kombination des Gebrauchs: quasi-ständig, "
@@ -223,7 +226,7 @@ class Feuerwiderstandsnachweis(Wandnachweis):
                   "Pfeiler nach 4.6.1.3 – Zeile R, auch in einer raumabschliessenden Wand –, und "
                   "Gl. (25) und (26) gelten mit dem t_F, das nach 4.6.2.2 gilt; ein verputzter "
                   "Pfeiler gilt als allseitig verputzt – nach Vorgabe, nicht nachgeschlagen.",
-                  REFERENZ_LASTEN=REFERENZ_LASTEN))
+                  REFERENZ_LASTEN=normstelle(REFERENZ_LASTEN)))
 
     def stelle(self, p: Protokoll, befund: "Wandbefund", s: Stelle) -> Stellenausgang:
         w = befund.wand
@@ -232,9 +235,11 @@ class Feuerwiderstandsnachweis(Wandnachweis):
         h, t = w.flaeche.hoehe, befund.t
         grenze = SCHLANKHEIT[w.tragend]
         if h > grenze * t + 1e-9:
-            grund = (f"h_w = {h:.2f} m > {grenze:g} · t_w = {grenze * t:.2f} m: für so schlanke "
-                     f"Wände gilt Tabelle 10 nicht ({REFERENZ_SCHLANKHEIT}) – der Feuerwiderstand "
-                     f"ist anders nachzuweisen, etwa mit einer Prüfung.")
+            grund = (T("h_w = {h:.2f} m > {grenze:g} · t_w = {grenze_t:.2f} m: für so schlanke "
+                       "Wände gilt Tabelle 10 nicht ({REFERENZ_SCHLANKHEIT}) – der "
+                       "Feuerwiderstand ist anders nachzuweisen, etwa mit einer Prüfung.",
+                       h=h, grenze=grenze, grenze_t=grenze * t,
+                       REFERENZ_SCHLANKHEIT=normstelle(REFERENZ_SCHLANKHEIT)))
             p.warnung(grund)
             return Stellenausgang(stelle=s, ausgang=NICHT_FUEHRBAR, begruendung=grund)
         pf = pfeiler_von(befund, s.ort) if s.kombination else None
@@ -242,13 +247,16 @@ class Feuerwiderstandsnachweis(Wandnachweis):
         zeile = "R" if schmal else bauteil(w)
         minuten = w.feuerwiderstand.minuten
         if schmal:
-            p.text(f"{pf.name} ist {pf.b * 1e3:.0f} mm breit, schmaler als 1 m: ein Pfeiler, "
-                   f"Zeile R ({REFERENZ_PFEILER}).")
+            p.text(T("{pf.name} ist {pf_b:.0f} mm breit, schmaler als 1 m: ein Pfeiler, Zeile R "
+                     "({REFERENZ_PFEILER}).",
+                     pf=pf, pf_b=pf.b * 1000.0, REFERENZ_PFEILER=normstelle(REFERENZ_PFEILER)))
         t_w = zw.laenge("t_w", "t_w", t, T("Dicke der Wand"), stellen=0)
         dicke = zw.laenge("t_F", "t_F", t_F(zeile, befund.sorte, verputzt(w), minuten),
                           T("Mindestdicke im Brand"), stellen=0)
-        p.wert(dicke, titel=f"Mindestdicke für {zeile} {minuten}, Zeile "
-                            f"{ZEILENNAME[ZEILE[befund.sorte]]}, {_verputztext(w)}",
+        p.wert(dicke, titel=T("Mindestdicke für {zeile} {minuten}, Zeile {tabellenzeile}, "
+                              "{verputz}", zeile=zeile, minuten=minuten,
+                              tabellenzeile=ZEILENNAME[ZEILE[befund.sorte]],
+                              verputz=_verputztext(w)),
                referenz=REFERENZ_TABELLE_10)
         if s.kombination:
             dicke = self._ausgenutzt(p, zw, befund, s, zeile, dicke)
@@ -266,28 +274,31 @@ class Feuerwiderstandsnachweis(Wandnachweis):
         """
         eta = self.ausnutzung(p, zw, befund, s)
         if eta < AUSNUTZUNG:
-            p.text(f"E_d/R_d < {AUSNUTZUNG}: t_F gilt, wie es in der Tabelle steht.")
+            p.text(T("E_d/R_d < {AUSNUTZUNG}: t_F gilt, wie es in der Tabelle steht.",
+                     AUSNUTZUNG=AUSNUTZUNG))
             return dicke
         w, minuten = befund.wand, befund.wand.feuerwiderstand.minuten
-        zuschlag = zw.laenge("Delta_t", r"\Delta t", ZUSCHLAG, "Zuschlag zur Dicke", stellen=0)
+        zuschlag = zw.laenge("Delta_t", r"\Delta t", ZUSCHLAG, T("Zuschlag zur Dicke"), stellen=0)
         i = DAUERN.index(minuten)
         if i + 1 == len(DAUERN):
-            p.text(f"E_d/R_d ≥ {AUSNUTZUNG} und keine höhere Klasse: t_F + 25 mm.")
+            p.text(T("E_d/R_d ≥ {AUSNUTZUNG} und keine höhere Klasse: t_F + 25 mm.",
+                     AUSNUTZUNG=AUSNUTZUNG))
             erf = zw.laenge("t_F_erf", r"t_{F,erf}", dicke.groesse.si + ZUSCHLAG,
-                            "Mindestdicke im Brand, ausgenutzt", stellen=0)
+                            T("Mindestdicke im Brand, ausgenutzt"), stellen=0)
             p.formel(erf, r"@t + @z", {"t": dicke, "z": zuschlag}, referenz=REFERENZ_AUSNUTZUNG)
             return erf
         naechste = DAUERN[i + 1]
         n = zw.laenge("t_F_n", rf"t_{{F,{naechste}}}",
                       t_F(zeile, befund.sorte, verputzt(w), naechste),
-                      "Mindestdicke der nächsthöheren Klasse", stellen=0)
-        p.wert(n, titel=f"Mindestdicke für {zeile} {naechste}, die nächsthöhere Klasse",
+                      T("Mindestdicke der nächsthöheren Klasse"), stellen=0)
+        p.wert(n, titel=T("Mindestdicke für {zeile} {naechste}, die nächsthöhere Klasse",
+                          zeile=zeile, naechste=naechste),
                referenz=REFERENZ_TABELLE_10)
         erf = zw.laenge("t_F_erf", r"t_{F,erf}", min(n.groesse.si, dicke.groesse.si + ZUSCHLAG),
-                        "Mindestdicke im Brand, ausgenutzt", stellen=0)
+                        T("Mindestdicke im Brand, ausgenutzt"), stellen=0)
         p.formel(erf, r"\min\left[@n;\ @t + @z\right]", {"n": n, "t": dicke, "z": zuschlag},
-                 titel=f"E_d/R_d ≥ {AUSNUTZUNG}: die nächsthöhere Klasse oder 25 mm mehr – "
-                       f"das Kleinere genügt",
+                 titel=T("E_d/R_d ≥ {AUSNUTZUNG}: die nächsthöhere Klasse oder 25 mm mehr – das "
+                         "Kleinere genügt", AUSNUTZUNG=AUSNUTZUNG),
                  referenz=REFERENZ_AUSNUTZUNG, name="Mindestdicke einer ausgenutzten Wand im Brand")
         return erf
 
@@ -297,26 +308,26 @@ class Feuerwiderstandsnachweis(Wandnachweis):
         aus = self.normalkraft.stelle(StillesProtokoll(), befund, s)
         v = aus.ausgang
         if v is UNBESCHRAENKT:
-            p.text("Am Fuss des Pfeilers wirkt keine Normalkraft: E_d/R_d = 0.")
+            p.text(T("Am Fuss des Pfeilers wirkt keine Normalkraft: E_d/R_d = 0."))
             return 0.0
         if not isinstance(v, Vergleich):
-            p.text(f"E_d/R_d lässt sich nicht bestimmen – {aus.begruendung} Das Werkzeug nimmt "
-                   f"an, der Grad liege nicht unter {AUSNUTZUNG}.")
+            p.text(T("E_d/R_d lässt sich nicht bestimmen – {aus.begruendung} Das Werkzeug nimmt "
+                     "an, der Grad liege nicht unter {AUSNUTZUNG}.", aus=aus, AUSNUTZUNG=AUSNUTZUNG))
             return math.inf
         E_d = zw.kraft("E_d", "E_d", v.einwirkung.groesse.si,
-                       "Normalkraft im Brand am Fuss des Pfeilers")
-        p.wert(E_d, titel="Normalkraft am Fuss des Pfeilers in dieser Kombination, aus dem "
-                          "Lastabtrag", referenz=REFERENZ_LASTEN)
+                       T("Normalkraft im Brand am Fuss des Pfeilers"))
+        p.wert(E_d, titel=T("Normalkraft am Fuss des Pfeilers in dieser Kombination, aus dem "
+                            "Lastabtrag"), referenz=REFERENZ_LASTEN)
         R_d = zw.kraft("R_d", "R_d", v.widerstand.groesse.si, T("Normalkraftwiderstand des "
                                                                 "Pfeilers"))
-        p.wert(R_d, titel="Ihr Widerstand, gerechnet wie im Nachweis der Normalkraft, mit den "
-                          "Ausmitten dieser Kombination")
+        p.wert(R_d, titel=T("Ihr Widerstand, gerechnet wie im Nachweis der Normalkraft, mit den "
+                            "Ausmitten dieser Kombination"))
         if R_d.groesse.si <= 0.0:
-            p.text(f"R_d = 0: der Pfeiler trägt diese Last nicht – E_d/R_d liegt über "
-                   f"{AUSNUTZUNG}.")
+            p.text(T("R_d = 0: der Pfeiler trägt diese Last nicht – E_d/R_d liegt über "
+                     "{AUSNUTZUNG}.", AUSNUTZUNG=AUSNUTZUNG))
             return math.inf
         eta = zw.zahl("eta_fi", r"\eta_{fi}", E_d.groesse.si / R_d.groesse.si,
-                      "Ausnutzungsgrad im Brand", stellen=2)
+                      T("Ausnutzungsgrad im Brand"), stellen=2)
         p.formel(eta, r"\frac{@E}{@R}", {"E": E_d, "R": R_d}, referenz=REFERENZ_AUSNUTZUNG,
                  name="Ausnutzungsgrad einer Wand aus Mauerwerk im Brand")
         return eta.groesse.si
@@ -325,22 +336,24 @@ class Feuerwiderstandsnachweis(Wandnachweis):
 def _pfeiler(p: Protokoll, zw: Zwischenwerte, befund: "Wandbefund", pf: Pfeiler, dicke: Wert,
              t_w: Wert) -> List[Bedingung]:
     """Gl. (25) und (26) für einen Pfeiler unter 1 m Breite (4.6.2.5)."""
-    b = zw.laenge("b", "b", pf.b, "Breite des Pfeilers", stellen=0)
+    b = zw.laenge("b", "b", pf.b, T("Breite des Pfeilers"), stellen=0)
     b_min = zw.laenge("b_min", r"b_{min}", BREITE_IN_T_F * dicke.groesse.si,
-                      "Mindestbreite des Pfeilers im Brand", stellen=0)
+                      T("Mindestbreite des Pfeilers im Brand"), stellen=0)
     p.formel(b_min, r"2.5 \cdot @t", {"t": dicke}, referenz=f"{REFERENZ_PFEILER}, Gl. (25)",
              name="Mindestbreite eines Pfeilers aus Mauerwerk im Brand")
     mit_verputz = verputzt(befund.wand)
-    bezug = zw.laenge("b_F", "b_F", b_F(befund.sorte, mit_verputz), "Bezugsbreite im Brand",
+    bezug = zw.laenge("b_F", "b_F", b_F(befund.sorte, mit_verputz), T("Bezugsbreite im Brand"),
                       stellen=0)
-    p.wert(bezug, titel=f"Bezugsbreite eines Pfeilers aus {befund.sorte}, "
-                        f"{'allseitig verputzt' if mit_verputz else 'unverputzt'}",
+    p.wert(bezug, titel=(T("Bezugsbreite eines Pfeilers aus {befund.sorte}, allseitig verputzt",
+                           befund=befund) if mit_verputz
+                         else T("Bezugsbreite eines Pfeilers aus {befund.sorte}, unverputzt",
+                                befund=befund)),
            referenz=REFERENZ_PFEILER)
-    A = zw.flaeche("A", "A", pf.b * befund.t, "Fläche des Pfeilers")
-    p.formel(A, r"@b \cdot @t", {"b": b, "t": t_w}, titel="Fläche des Pfeilers",
+    A = zw.flaeche("A", "A", pf.b * befund.t, T("Fläche des Pfeilers"))
+    p.formel(A, r"@b \cdot @t", {"b": b, "t": t_w}, titel=T("Fläche des Pfeilers"),
              name="Fläche eines Pfeilers aus Mauerwerk")
     A_F = zw.flaeche("A_F", "A_F", bezug.groesse.si * dicke.groesse.si,
-                     "Mindestfläche des Pfeilers im Brand")
+                     T("Mindestfläche des Pfeilers im Brand"))
     p.formel(A_F, r"@b \cdot @t", {"b": bezug, "t": dicke},
              referenz=f"{REFERENZ_PFEILER}, Gl. (26)", name="Fläche eines Pfeilers aus Mauerwerk")
     return [Bedingung(T("Breite des Pfeilers, Gl. (25)"), Vergleich(b_min, b), ("b_min", "b")),
@@ -349,14 +362,15 @@ def _pfeiler(p: Protokoll, zw: Zwischenwerte, befund: "Wandbefund", pf: Pfeiler,
 
 def _bauteilname(b: Optional[str]) -> str:
     """Wie die Zeile der Tabelle heisst: «tragend, raumabschliessend»."""
-    return {"R": "tragend, nicht raumabschliessend", "REI": "tragend, raumabschliessend",
-            "EI": "unbelastet, raumabschliessend"}.get(b or "", "")
+    return {"R": T("tragend, nicht raumabschliessend"), "REI": T("tragend, raumabschliessend"),
+            "EI": T("unbelastet, raumabschliessend")}.get(b or "", "")
 
 
 def _verputztext(w: Wand) -> str:
     """«mit Verputz» -- oder warum ohne."""
     if verputzt(w):
-        return "mit Verputz"
+        return T("mit Verputz")
     if w.verputz is Verputz.BEIDSEITIG:
-        return f"ohne Verputz – er zählt nur mit vollfugigen Stossfugen ({REFERENZ_VERPUTZ})"
-    return "ohne Verputz"
+        return T("ohne Verputz – er zählt nur mit vollfugigen Stossfugen ({REFERENZ_VERPUTZ})",
+                 REFERENZ_VERPUTZ=normstelle(REFERENZ_VERPUTZ))
+    return T("ohne Verputz")

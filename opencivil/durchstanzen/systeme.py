@@ -209,7 +209,7 @@ class AncoPlus(System):
 
     @property
     def hoehentext(self) -> str:
-        return "Höhe der Anker: auf eine lieferbare Höhe abgerundet, die auf 5 mm endet"
+        return T("Höhe der Anker: auf eine lieferbare Höhe abgerundet, die auf 5 mm endet")
 
     def abstaende(self, d: float, d_v: float, anzahl: int) -> Tuple[float, ...]:
         return produkte.abstaende(d, anzahl)
@@ -219,15 +219,16 @@ class AncoPlus(System):
 
     @property
     def k_sys_text(self) -> str:
-        return ("Mehr als 2·k_r und 3.5 in Gleichung (70) lässt 4.3.6.5.9 nur für Systeme zu, "
-                "deren gleichwertige Sicherheit Versuche zeigen. Das Gutachten von ancoPLUS lässt "
-                "für Innenstützen und Wandenden 3·k_r zu, wenn die Köpfe auf der Druckseite "
-                "höchstens d/10 tief liegen; bei d/6 gilt wieder 2·k_r, dazwischen linear. Für "
-                "Rand- und Eckstützen bleibt es bei 2·k_r. Die Obergrenze bleibt 3.5.")
+        return (T("Mehr als 2·k_r und 3.5 in Gleichung (70) lässt 4.3.6.5.9 nur für Systeme zu, "
+                  "deren gleichwertige Sicherheit Versuche zeigen. Das Gutachten von ancoPLUS "
+                  "lässt für Innenstützen und Wandenden 3·k_r zu, wenn die Köpfe auf der "
+                  "Druckseite höchstens d/10 tief liegen; bei d/6 gilt wieder 2·k_r, dazwischen "
+                  "linear. Für Rand- und Eckstützen bleibt es bei 2·k_r. Die Obergrenze bleibt "
+                  "3.5."))
 
     def k_sys_titel(self, c_v: float, d: float) -> str:
-        return (f"Faktor des Produkts: c_v = {c_v * 1e3:.0f} mm, d/10 = {d * 1e2:.0f} mm, "
-                f"d/6 = {d * 1e3 / 6:.0f} mm")
+        return (T("Faktor des Produkts: c_v = {c_v:.0f} mm, d/10 = {d:.0f} mm, d/6 = {d2:.0f} mm",
+                  c_v=c_v * 1000.0, d=d * 100.0, d2=d * 1000.0 / 6))
 
     def name(self, vorschlag: "Vorschlag") -> str:
         """«12 × ancoPLUS DA3-0215», mit gekürzten Leisten «… + 2 × ancoPLUS DA2-0215»."""
@@ -236,18 +237,22 @@ class AncoPlus(System):
 
     def regeln(self, vorschlag: "Vorschlag", h_A: str, wo: str) -> str:
         abstaende = " / ".join(f"{a * 1e3:.0f}" for a in vorschlag.abstaende)
-        return (f"Vorgeschlagen wird ancoPLUS von AncoTech{wo and ' ' + wo}: {self.name(vorschlag)} – "
-                f"Anker ⌀{vorschlag.typ.durchmesser * 1e3:.0f} aus {self.STAHL} mit h_A = {h_A} mm, "
-                f"vom Rand der gestützten Fläche {abstaende} mm. Die Abstände sind die der Typen "
-                f"«D» nach dem Gutachten des Herstellers: 0.375·d zum ersten Anker, bis zum dritten "
-                f"0.60·d, danach 0.75·d ({produkte.QUELLE_ANCOPLUS}, nach Vorgabe, nicht "
-                f"nachgeschlagen). Zwei Leisten stehen beim zweiten Anker höchstens 1.5·d_v "
-                f"auseinander (5.5.3.9).")
+        kopf = (T("Vorgeschlagen wird ancoPLUS von AncoTech {wo}", wo=wo) if wo
+                else T("Vorgeschlagen wird ancoPLUS von AncoTech"))
+        return verbunden((
+            T("{kopf}: {name} – Anker ⌀{phi:.0f} aus {stahl} mit h_A = {h_A} mm, vom Rand der "
+              "gestützten Fläche {abstaende} mm.", kopf=kopf, name=self.name(vorschlag),
+              phi=vorschlag.typ.durchmesser * 1e3, stahl=self.STAHL, h_A=h_A,
+              abstaende=abstaende),
+            T("Die Abstände sind die der Typen «D» nach dem Gutachten des Herstellers: 0.375·d "
+              "zum ersten Anker, bis zum dritten 0.60·d, danach 0.75·d ({quelle}, nach Vorgabe, "
+              "nicht nachgeschlagen). Zwei Leisten stehen beim zweiten Anker höchstens 1.5·d_v "
+              "auseinander (5.5.3.9).", quelle=produkte.QUELLE_ANCOPLUS)), " ")
 
     @property
     def warum_keines(self) -> str:
-        return ("Für diese Platte gibt es kein ancoPLUS: sie ist zu dünn (d < 160 mm), keine "
-                "lieferbare Höhe passt, oder keine Leiste findet Platz.")
+        return (T("Für diese Platte gibt es kein ancoPLUS: sie ist zu dünn (d < 160 mm), keine "
+                  "lieferbare Höhe passt, oder keine Leiste findet Platz."))
 
 
 class NachNorm(System):
@@ -276,15 +281,15 @@ class NachNorm(System):
         return produkte.K_SYS_NORM
 
     def k_sys_titel(self, c_v: float, d: float) -> str:
-        return "Faktor der Norm in Gleichung (70)"
+        return T("Faktor der Norm in Gleichung (70)")
 
     def anordnung(self) -> str:
         """Die Sätze der Herleitung, wie die Elemente nach der Norm stehen -- siehe Dateikopf."""
-        return (f"Der erste {self.ELEMENT} steht 0.35·d_v vom Rand, so nah, wie er noch zählt, der "
-                f"zweite bei d_v, damit zwei Reihen zählen; danach folgen sie sich im grössten "
-                f"Abstand s_1 nach Tabelle 21 (nach Vorgabe, nicht nachgeschlagen; 5.5.3.8). Zwei "
-                f"{self.LINIEN} stehen beim zweiten {self.ELEMENT} höchstens 1.5·d_v auseinander "
-                f"(5.5.3.9).")
+        return (T("Der erste {self.ELEMENT} steht 0.35·d_v vom Rand, so nah, wie er noch zählt, "
+                  "der zweite bei d_v, damit zwei Reihen zählen; danach folgen sie sich im "
+                  "grössten Abstand s_1 nach Tabelle 21 (nach Vorgabe, nicht nachgeschlagen; "
+                  "5.5.3.8). Zwei {self.LINIEN} stehen beim zweiten {self.ELEMENT} höchstens "
+                  "1.5·d_v auseinander (5.5.3.9).", self=self))
 
 
 class Buegel(NachNorm):
@@ -292,13 +297,13 @@ class Buegel(NachNorm):
 
     NAME = T("Bügel")
     ELEMENT = T("Bügelschenkel")
-    ELEMENTEN = "Bügelschenkeln"
+    ELEMENTEN = T("Bügelschenkeln")
     VERANKERUNG = T("Bügel")
     LEISTEN = T("Bügel")
     LEISTE = T("Linie")
     LINIEN = T("Linien")
     FORM = "buegel"
-    ENDEN = "Biegungen"
+    ENDEN = T("Biegungen")
     KEINES = T("Keine Bügel passen in diese Platte.")
     KEINES_REICHT = T("Keine Bügel erfüllen alle Bedingungen; gerechnet ist der stärkste Versuch.")
     DURCHMESSER = BUEGELDURCHMESSER
@@ -308,30 +313,36 @@ class Buegel(NachNorm):
 
     @property
     def hoehentext(self) -> str:
-        return "Höhe der Bügel: der ganze Platz zwischen den Überdeckungen"
+        return T("Höhe der Bügel: der ganze Platz zwischen den Überdeckungen")
 
     @property
     def k_sys_text(self) -> str:
-        return ("Für Bügel gilt in Gleichung (70) die 2 der Norm: mehr lässt 4.3.6.5.9 nur für "
-                "Systeme zu, deren gleichwertige Sicherheit Versuche zeigen. Die Obergrenze ist "
-                "3.5.")
+        return (T("Für Bügel gilt in Gleichung (70) die 2 der Norm: mehr lässt 4.3.6.5.9 nur für "
+                  "Systeme zu, deren gleichwertige Sicherheit Versuche zeigen. Die Obergrenze ist"
+                  " 3.5."))
 
     def name(self, vorschlag: "Vorschlag") -> str:
         """«12 × 3 + 2 × 2 Bügelschenkel ⌀10»: je Länge der Linien, wie viele es sind."""
         linien = " + ".join(f"{n} × {anzahl}" for anzahl, n in vorschlag.gruppen)
-        return f"{linien} Bügelschenkel ⌀{vorschlag.typ.durchmesser * 1e3:.0f}"
+        return T("{linien} Bügelschenkel ⌀{phi:.0f}", linien=linien,
+                 phi=vorschlag.typ.durchmesser * 1000.0)
 
     def regeln(self, vorschlag: "Vorschlag", h_A: str, wo: str) -> str:
         abstaende = " / ".join(f"{a * 1e3:.0f}" for a in vorschlag.abstaende)
-        return (f"Vorgeschlagen werden Bügel{wo and ' ' + wo}: {self.name(vorschlag)} aus "
-                f"{self.STAHL}, {h_A} mm hoch, in Linien vom Rand der gestützten Fläche "
-                f"{abstaende} mm. {self.anordnung()} Die Bügel umfassen die Biegebewehrung oben "
-                f"und unten und sind dort verankert (5.5.3.10).")
+        kopf = (T("Vorgeschlagen werden Bügel {wo}", wo=wo) if wo
+                else T("Vorgeschlagen werden Bügel"))
+        return verbunden((
+            T("{kopf}: {name} aus {stahl}, {h_A} mm hoch, in Linien vom Rand der gestützten "
+              "Fläche {abstaende} mm.", kopf=kopf, name=self.name(vorschlag), stahl=self.STAHL,
+              h_A=h_A, abstaende=abstaende),
+            self.anordnung(),
+            T("Die Bügel umfassen die Biegebewehrung oben und unten und sind dort verankert "
+              "(5.5.3.10).")), " ")
 
     @property
     def warum_keines(self) -> str:
-        return ("Für diese Platte gibt es keine Bügel: sie ist zu dünn (d < 140 mm, Tabelle 21), "
-                "oder keine Linie findet Platz.")
+        return (T("Für diese Platte gibt es keine Bügel: sie ist zu dünn (d < 140 mm, Tabelle "
+                  "21), oder keine Linie findet Platz."))
 
 
 class HalfenHdb(NachNorm):
@@ -355,15 +366,16 @@ class HalfenHdb(NachNorm):
 
     @property
     def hoehentext(self) -> str:
-        return "Höhe der Anker: der Platz zwischen den Überdeckungen, auf 5 mm abgerundet"
+        return T("Höhe der Anker: der Platz zwischen den Überdeckungen, auf 5 mm abgerundet")
 
     @property
     def k_sys_text(self) -> str:
-        return (f"Für HALFEN HDB nennt der Hersteller {produkte.HDB_FAKTOR:g} anstelle der 2 in "
-                f"Gleichung (70), nach einem Gutachten. Mehr als die 2 lässt 4.3.6.5.9 nur zu, wo "
-                f"Versuche die Sicherheit zeigen, meist mit strengeren Regeln für die Anordnung; "
-                f"beides stünde im Gutachten, und es liegt nicht vor. Darum stehen die Anker nach "
-                f"der Norm, und es gilt ihre 2. Die Obergrenze ist 3.5.")
+        return (T("Für HALFEN HDB nennt der Hersteller {produkte.HDB_FAKTOR:g} anstelle der 2 in "
+                  "Gleichung (70), nach einem Gutachten. Mehr als die 2 lässt 4.3.6.5.9 nur zu, "
+                  "wo Versuche die Sicherheit zeigen, meist mit strengeren Regeln für die "
+                  "Anordnung; beides stünde im Gutachten, und es liegt nicht vor. Darum stehen "
+                  "die Anker nach der Norm, und es gilt ihre 2. Die Obergrenze ist 3.5.",
+                  produkte=produkte))
 
     def name(self, vorschlag: "Vorschlag") -> str:
         """
@@ -376,16 +388,20 @@ class HalfenHdb(NachNorm):
 
     def regeln(self, vorschlag: "Vorschlag", h_A: str, wo: str) -> str:
         abstaende = " / ".join(f"{a * 1e3:.0f}" for a in vorschlag.abstaende)
-        return (f"Vorgeschlagen wird HALFEN HDB von Leviat{wo and ' ' + wo}: "
-                f"{self.name(vorschlag)}, aus {self.STAHL} mit h_A = {h_A} mm, vom Rand der "
-                f"gestützten Fläche {abstaende} mm. Die Durchmesser nennt der Hersteller "
-                f"({produkte.QUELLE_HDB}); genommen werden die, die Tabelle 21 zulässt (5.5.3.12). "
-                f"{self.anordnung()}")
+        kopf = (T("Vorgeschlagen wird HALFEN HDB von Leviat {wo}", wo=wo) if wo
+                else T("Vorgeschlagen wird HALFEN HDB von Leviat"))
+        return verbunden((
+            T("{kopf}: {name}, aus {stahl} mit h_A = {h_A} mm, vom Rand der gestützten Fläche "
+              "{abstaende} mm.", kopf=kopf, name=self.name(vorschlag), stahl=self.STAHL,
+              h_A=h_A, abstaende=abstaende),
+            T("Die Durchmesser nennt der Hersteller ({quelle}); genommen werden die, die "
+              "Tabelle 21 zulässt (5.5.3.12).", quelle=produkte.QUELLE_HDB),
+            self.anordnung()), " ")
 
     @property
     def warum_keines(self) -> str:
-        return ("Für diese Platte gibt es kein HALFEN HDB: sie ist zu dünn (d < 140 mm, "
-                "Tabelle 21), oder keine Leiste findet Platz.")
+        return (T("Für diese Platte gibt es kein HALFEN HDB: sie ist zu dünn (d < 140 mm, Tabelle"
+                  " 21), oder keine Leiste findet Platz."))
 
 
 class Durchstanzsystem(Wahl):
