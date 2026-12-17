@@ -247,4 +247,5 @@ SAETZE: Dict[str, str] = {
         (
             "{n} separate parts – polygons that share no [Kante:sg]: each counts about its own "
             "[Schwerpunkt:sg]."),
+    "Geschoss {nummer}: {name}": "[Geschoss:Sg] {nummer}: {name}",
 }

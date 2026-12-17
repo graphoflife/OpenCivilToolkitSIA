@@ -308,7 +308,8 @@ class Gebaeude(Rechenobjekt):
         for i, geschoss in enumerate(self.geschosse, start=1):
             for gruppe in JE_GESCHOSS:
                 for f in gruppe.fuer(geschoss):
-                    self._vorgabe(f.nummeriert(i), f"{GESCHOSS} {i}: {geschoss.name}",
+                    self._vorgabe(f.nummeriert(i), T("Geschoss {nummer}: {name}", nummer=i,
+                                                       name=geschoss.name),
                                   getattr(geschoss, f.kurz))
         for kennung, daten in self.kerne.items():
             self.kernrechnungen[kennung] = Kern(f"{self.id}.kern.{kennung}", daten,

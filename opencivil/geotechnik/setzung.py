@@ -255,7 +255,8 @@ class Setzungsfundament(Rechenobjekt):
         for i, schicht in enumerate(self.schichten, start=1):
             for gruppe in JE_SCHICHT:
                 for f in gruppe.fuer(schicht):
-                    self._vorgabe(f.nummeriert(i), f"{SCHICHT} {i}: {schicht.name}",
+                    self._vorgabe(f.nummeriert(i), T("Schicht {nummer}: {name}", nummer=i,
+                                                       name=schicht.name),
                                   getattr(schicht, f.kurz))
 
     def _vorgabe(self, f: Feld, gruppe: str, groesse: Groesse) -> None:
