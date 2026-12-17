@@ -7,6 +7,49 @@ Wer das Werkzeug bloss benutzen will, liest [README.md](../../README.md).
 
 ---
 
+## 2026-12-17 · Exakte Algebra für das Balkensystem analytisch
+
+Teil B des Plans: die neue App rechnet ohne Zahlen, und fremde Pakete wie
+sympy sind ausgeschlossen. `opencivil/algebra/` rechnet darum selbst
+genau, ohne Rundung – noch ohne Oberfläche; die App kommt mit Teil C bis G.
+
+- **Zahlen mit Wurzeln** (`Zahl`): ein schräger Stab unter 45° ist √2·L
+  lang. Was rational ist, bleibt ein Bruch oder eine ganze Zahl; eine
+  `Zahl` trägt immer eine Wurzel. Das Vorzeichen ist genau: wo die
+  Kommazahl nicht sicher entscheidet, wird a + b√p über a² gegen b²·p
+  verglichen, rekursiv.
+- **Polynome** in mehreren Veränderlichen, etwa ξ längs des Stabs,
+  α = EA·L²/EI und Ω für eine unendliche Steifigkeit. Ein Monom ist eine
+  ganze Zahl mit einem Feld von 16 Bit je Veränderliche: Malnehmen ist
+  Addieren. Als Tupel aus Namen kostete das Mischen zwei Drittel der Zeit.
+  Die feste Form (der Koeffizient des Leitglieds positiv) folgt dem
+  Alphabet, nicht der Folge der Felder – sonst hinge eine Formel davon ab,
+  was vorher gerechnet wurde.
+- **ggT**: in einer Veränderlichen dicht auf ganzen Zahlen, in mehreren
+  über die Subresultantenfolge. Die primitive Restfolge kostete dort je
+  Schritt einen ggT in den übrigen Veränderlichen.
+- **Brüche** (`Quotient`) sind immer gekürzt, mit ganzen, teilerfremden
+  Koeffizienten; ein konstanter Nenner ist 1. Dazu der Grenzwert Ω → ∞ und
+  ein sicheres Vorzeichen, wo alle Koeffizienten gleich gerichtet sind.
+- **Gleichungen** (`loese`): ohne Brüche nach Bareiss, eine Zeile wird erst
+  nachgezogen, wenn sie gebraucht wird – die Steifigkeitsmatrix ist dünn.
+  Die Lösung steht über einem Nenner, der Determinante, und wird erst am
+  Ende gekürzt: der Grenzwert Ω → ∞ braucht nur die Leitkoeffizienten,
+  gekürzt vorher kostete es einen ggT in Ω und allen anderen. Hat ein
+  Ausdruck unterwegs zu viele Glieder, bricht die Rechnung mit einer
+  Meldung ab, statt die Seite anzuhalten.
+- **Nullstellen** für die Stelle eines Extremwerts: rationale genau, die
+  einer Quadratgleichung als Wurzel – auch geschachtelt aufgelöst,
+  √(3 + 2√2) = 1 + √2 –, sonst eingeschlossen nach Sturm, «≈ 0.4226».
+
+Gemessen an einem Rahmen mit 3 Feldern und 2 Geschossen, 24 Unbekannte:
+mit α allgemein 0.08 s statt 1.35 s im ersten Entwurf, mit starren Riegeln
+(Ω) dazu 0.57 s, mit Zahlen 0.01 s. Die allgemeine Lösung mit α = 1000
+eingesetzt gibt genau, was die Zahlen direkt geben. Prüfung in
+`tests/test_algebra.py`, auch K·x − f = 0 genau an zufälligen Systemen.
+
+---
+
 ## 2026-12-17 · Lager, die sich verschieben oder drehen; Datenfassung 2
 
 Der Benutzer wünschte sich eine aufgezwungene Verschiebung am Lager, im

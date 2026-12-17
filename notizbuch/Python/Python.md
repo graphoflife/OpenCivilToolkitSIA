@@ -1,11 +1,17 @@
 ---
-erzeugt: 53e55f7b43c7
+erzeugt: 1c1d4340ab4c
 art: verzeichnis
 tags: [verzeichnis]
 ---
 Je Modul der Bibliothek `opencivil` eine Seite, aus seinen Docstrings: was es verantwortet, seine Klassen und Funktionen, was es braucht und wer es braucht, und welche Formeln es schreibt. Wie alles zusammen rechnet, sagt [[opencivil]].
 
 - [[opencivil]] – Nachweise nach SIA 262, jede Zahl mit ihrer Herleitung.
+- [[opencivil.algebra]] – genau rechnen, ohne Rundung und ohne fremde Pakete.
+    - [[opencivil.algebra.gauss]] – lineare Gleichungen mit Polynomen, genau.
+    - [[opencivil.algebra.nullstellen]] – wo ein Polynom in einer Veraenderlichen null wird.
+    - [[opencivil.algebra.polynom]] – Polynome in mehreren Veraenderlichen, exakt.
+    - [[opencivil.algebra.quotient]] – Brueche zweier Polynome, immer gekuerzt.
+    - [[opencivil.algebra.zahl]] – exakte Zahlen: Brueche und Quadratwurzeln.
 - [[opencivil.bericht]] – was aus einer Loesung zu lesen ist.
     - [[opencivil.bericht.formelsammlung]] – jede Formel einmal, ohne Zahlen.
     - [[opencivil.bericht.gliederung]] – der ganze Bericht als Bloecke.

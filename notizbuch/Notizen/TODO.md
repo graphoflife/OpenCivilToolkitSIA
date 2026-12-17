@@ -31,14 +31,8 @@ Lösung ist kein Polynom, oder es fehlt das Material.
 
 - [x] **Teil A – Lager, die sich verschieben oder drehen; Datenfassung 2.**
       Siehe [[Entwicklung]], 2026-12-17.
-- [ ] **Teil B – exakte Algebra**, `opencivil/algebra/`, ohne fremde
-      Pakete: `Zahl` (Brüche mit Quadratwurzeln, für schräge Stäbe √2·L;
-      exaktes Vorzeichen), `Polynom` in mehreren Veränderlichen mit ggT über
-      eine primitive Restfolge, `Quotient` immer gekürzt, mit Grenzwert
-      Ω → ∞ und sicherem Vorzeichen, `nullstellen` (rational exakt,
-      quadratisch als Wurzel, sonst Sturm und «≈ 0.4226»). Wird die
-      allgemeine Rechnung zu gross, sagt es eine Meldung, statt dass die
-      Seite hängt.
+- [x] **Teil B – exakte Algebra**, `opencivil/algebra/`. Siehe
+      [[Entwicklung]], 2026-12-17.
 - [ ] **Teil C – die Rechnung**, `opencivil/analytisch/`: ohne Einheiten
       mit L = 1 und EI = 1; allgemein bleiben α = EA·L²/EI, κ = k·L³/EI,
       κ_φ = k_φ·L/EI, jedes ∞ ist Ω → ∞. Steifigkeitsverfahren wie im
@@ -46,6 +40,10 @@ Lösung ist kein Polynom, oder es fehlt das Material.
       mit je Lastfall und Zeichen einer rechten Seite. `stabwerk/verlauf.py`
       für jede Art von Koeffizient tauglich machen; die Zahlen des
       Balkensystems bleiben Byte für Byte.
+      Zu klären, gesehen bei Teil B: ist ein starrer Teil in sich statisch
+      unbestimmt – zwei starre Stäbe nebeneinander –, teilt der Grenzwert
+      mit einem gemeinsamen Ω die Kraft, als wären beide gleich steif;
+      bestimmt ist sie nicht. Melden, oder als Annahme nennen.
 - [ ] **Teil D – Formeln, Extremstellen, Herleitung**: Ausgabe wieder in
       EI, EA, k, k_φ oder in der Bezugsgrösse, LaTeX und Klartext; die
       Stelle nur, wenn die Glieder aller Zeichen bloss um Zahlen

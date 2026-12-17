@@ -1,5 +1,5 @@
 ---
-erzeugt: f390eb4e71ac
+erzeugt: 16c3637b4b90
 art: modul
 tags: [modul]
 ---
@@ -88,6 +88,11 @@ Setzt die Sprache einer Ausgabe, die keine nennt ([[opencivil.core.sprache#vorga
 
 ## Gebraucht von
 
+- [[opencivil.algebra.gauss]]
+- [[opencivil.algebra.nullstellen]]
+- [[opencivil.algebra.polynom]]
+- [[opencivil.algebra.quotient]]
+- [[opencivil.algebra.zahl]]
 - [[opencivil.bericht.formelsammlung]]
 - [[opencivil.bericht.gliederung]]
 - [[opencivil.bericht.konsole]]
