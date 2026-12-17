@@ -198,7 +198,8 @@ def _knoten(modell: Modell, weite: float, drin: Callable[[Punkt], bool]
     nx = int(math.floor((max(xs) - x0) / weite + 1e-9))
     ny = int(math.floor((max(ys) - y0) / weite + 1e-9))
     if (nx + 1) * (ny + 1) > HOECHSTENS_RASTERPUNKTE:
-        raise ZuVieleKnoten(_zu_viele(modell, weite, f"weit über {HOECHSTENS_KNOTEN}"))
+        raise ZuVieleKnoten(_zu_viele(modell, weite, T("weit über {HOECHSTENS_KNOTEN}",
+                                                       HOECHSTENS_KNOTEN=HOECHSTENS_KNOTEN)))
     knoten: List[Punkt] = []
     raster: List[Optional[Tuple[int, int]]] = []
     for j in range(ny + 1):
@@ -230,9 +231,10 @@ def _zu_viele(modell: Modell, weite: float, anzahl: str) -> str:
     """Der Satz, wenn das Raster zu fein ist -- mit einer Rasterweite, die passt, auf 5 cm genau."""
     flaeche = sum(abs(geo.flaeche(s.ecken)) for s in modell.scheiben)
     passt = max(math.ceil(20.0 * math.sqrt(flaeche / HOECHSTENS_KNOTEN)) / 20.0, weite + 0.05)
-    return (f"Mit der Rasterweite {weite:g} m lägen {anzahl} Knoten in der Scheibe – mehr als "
-            f"{HOECHSTENS_KNOTEN} sucht das Werkzeug nicht. Bitte die Rasterweite mindestens "
-            f"{passt:g} m wählen.")
+    return T("Mit der Rasterweite {weite:g} m lägen {anzahl} Knoten in der Scheibe – mehr als "
+             "{HOECHSTENS_KNOTEN} sucht das Werkzeug nicht. Bitte die Rasterweite mindestens "
+             "{passt:g} m wählen.", weite=weite, anzahl=anzahl, HOECHSTENS_KNOTEN=HOECHSTENS_KNOTEN,
+             passt=passt)
 
 
 def _staebe(knoten: Sequence[Punkt], raster: Sequence[Optional[Tuple[int, int]]],

@@ -58,11 +58,10 @@ def pruefen(modell: Modell) -> List[Meldung]:
                                 "weg.", l=l),
                               (l.name,), fehler=False)
                       for l in modell.loecher if not any(_ueberlappen(l, s) for s in modell.scheiben)]
-        for teil, was in [*((l, "Das Lager") for l in modell.lager),
-                          *((f, "Die Last") for f in modell.lasten)]:
-            grund = _ohne_material(modell, teil.ort)
-            if grund:
-                meldungen.append(Meldung(f"{was} {teil.name} liegt {grund}.", (teil.name,)))
+        for teil in [*modell.lager, *modell.lasten]:
+            satz = _ohne_material(modell, teil)
+            if satz:
+                meldungen.append(Meldung(satz, (teil.name,)))
     if not modell.lager:
         meldungen.append(Meldung(T("Noch kein Lager – die Scheibe an einem Punkt halten."),
                                  fehler=False, unfertig=True))
@@ -87,12 +86,19 @@ def _umriss(u: Umriss) -> Optional[Meldung]:
     return None
 
 
-def _ohne_material(modell: Modell, ort: geo.Punkt) -> str:
-    """Warum bei ``ort`` kein Material ist, als Satzteil -- leer, wenn welches da ist."""
-    if not modell.in_scheibe(ort):
-        return f"bei {als_ort(ort)} neben der Scheibe"
-    loch = modell.loch_bei(ort)
-    return f"im Loch {loch.name}" if loch is not None else ""
+def _ohne_material(modell: Modell, teil) -> str:
+    """Dass ein Lager oder eine Last ``teil`` ohne Material liegt, und warum -- leer, wenn welches da ist."""
+    lager = isinstance(teil, Lager)
+    if not modell.in_scheibe(teil.ort):
+        return (T("Das Lager {name} liegt bei {ort} neben der Scheibe.", name=teil.name,
+                  ort=als_ort(teil.ort)) if lager else
+                T("Die Last {name} liegt bei {ort} neben der Scheibe.", name=teil.name,
+                  ort=als_ort(teil.ort)))
+    loch = modell.loch_bei(teil.ort)
+    if loch is None:
+        return ""
+    return (T("Das Lager {name} liegt im Loch {loch}.", name=teil.name, loch=loch.name) if lager
+            else T("Die Last {name} liegt im Loch {loch}.", name=teil.name, loch=loch.name))
 
 
 def _ueberlappen(a: Umriss, b: Umriss) -> bool:
@@ -115,14 +121,15 @@ def beweglich(lager: Sequence[Lager]) -> str:
     if rang == 3:
         return ""
     if rang < 2 or frei is None:
-        return "verschieben und drehen"
+        return T("verschieben und drehen")
     u, v, theta = frei
     if abs(theta) <= SCHRANKE * max(abs(u), abs(v)):
         if abs(v) <= SCHRANKE * abs(u):
-            return "in x verschieben"
+            return T("in x verschieben")
         if abs(u) <= SCHRANKE * abs(v):
-            return "in y verschieben"
-        return f"schräg verschieben, in Richtung {als_ort((u / math.hypot(u, v), v / math.hypot(u, v)))}"
+            return T("in y verschieben")
+        return T("schräg verschieben, in Richtung {richtung}",
+                 richtung=als_ort((u / math.hypot(u, v), v / math.hypot(u, v))))
     pol = (mitte[0] - v / theta * gross, mitte[1] + u / theta * gross)
     an = next((l.name for l in lager if math.dist(l.ort, pol) <= geo.TOLERANZ * max(gross, 1.0)), None)
     return T("um das Lager {an} drehen", an=an) if an else T("um den Punkt {als_ort_pol} drehen",

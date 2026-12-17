@@ -62,12 +62,14 @@ VERALTET = T("Das Fachwerk gehört zu einem früheren Stand: Scheibe, Lager, Las
 UNLESBAR = T("Das gespeicherte Fachwerk lässt sich nicht lesen – neu suchen {IM_FENSTER}.",
              IM_FENSTER=IM_FENSTER)
 
-#: Was ein angehaltenes Fachwerk ist, je Verfahren -- ``{n}`` die letzte Runde oder der letzte Schritt.
+#: Was ein angehaltenes Fachwerk ist, je Verfahren -- ``n`` die letzte Runde oder der letzte Schritt.
 ANGEHALTEN = {
-    Verfahren.GROUND_STRUCTURE: "Die Suche wurde nach Runde {n} angehalten: das Fachwerk trägt die "
-                                "Lasten, ist aber womöglich nicht das leichteste.",
-    Verfahren.SIMP: "Die Form wurde nach Schritt {n} angehalten: das Fachwerk aus ihr trägt die "
-                    "Lasten, sie ist aber womöglich noch nicht die steifste.",
+    Verfahren.GROUND_STRUCTURE: lambda n: T(
+        "Die Suche wurde nach Runde {n} angehalten: das Fachwerk trägt die Lasten, ist aber "
+        "womöglich nicht das leichteste.", n=n),
+    Verfahren.SIMP: lambda n: T(
+        "Die Form wurde nach Schritt {n} angehalten: das Fachwerk aus ihr trägt die Lasten, sie ist "
+        "aber womöglich noch nicht die steifste.", n=n),
 }
 
 
@@ -111,18 +113,22 @@ def offen_meldungen(n: Nachrechnung, einstellung: Verfahrenseinstellung) -> List
     trägt, eine Meldung -- mit «Zug nur waagrecht und senkrecht» sagt sie
     es, denn ohne geht es oft.
     """
-    mit = f" mit {ZUG_ACHSPARALLEL}" if einstellung.zug_achsparallel else ""
+    mit = einstellung.zug_achsparallel
     meldungen = []
     for last, ort, betrag in n.offen:
         if last is not None:
-            meldungen.append(Meldung(T("Die Last {last.name} lässt sich{mit} nicht ganz zu den "
-                                       "Lagern tragen: {betrag:.1f} kN bleiben offen.",
-                                       last=last, mit=mit, betrag=betrag / 1000.0),
-                                     (last.name,)))
+            werte = dict(name=last.name, wahl=ZUG_ACHSPARALLEL, betrag=betrag / 1000.0)
+            meldungen.append(Meldung(
+                T("Die Last {name} lässt sich mit {wahl} nicht ganz zu den Lagern tragen: "
+                  "{betrag:.1f} kN bleiben offen.", **werte) if mit else
+                T("Die Last {name} lässt sich nicht ganz zu den Lagern tragen: {betrag:.1f} kN "
+                  "bleiben offen.", **werte), (last.name,)))
         else:
-            meldungen.append(Meldung(T("Bei {als_ort_ort} geht das Gleichgewicht{mit} um "
-                                       "{betrag:.1f} kN nicht auf.",
-                                       als_ort_ort=als_ort(ort), mit=mit, betrag=betrag / 1000.0)))
+            werte = dict(ort=als_ort(ort), wahl=ZUG_ACHSPARALLEL, betrag=betrag / 1000.0)
+            meldungen.append(Meldung(
+                T("Bei {ort} geht das Gleichgewicht mit {wahl} um {betrag:.1f} kN nicht auf.",
+                  **werte) if mit else
+                T("Bei {ort} geht das Gleichgewicht um {betrag:.1f} kN nicht auf.", **werte)))
     return meldungen
 
 
@@ -228,7 +234,7 @@ class Fachwerksystem(Rechenobjekt):
                           for i, (a, b, N) in enumerate(fw.staebe, start=1)
                           if N > 0.0 and not liegt_achsparallel(fw.knoten[a], fw.knoten[b])]
         if not gefunden.fertig:
-            meldungen.append(Meldung(ANGEHALTEN[self.verfahren].format(n=gefunden.runden), fehler=False))
+            meldungen.append(Meldung(ANGEHALTEN[self.verfahren](gefunden.runden), fehler=False))
         kraefte = [abs(N) for _, _, N in fw.staebe]
         if kraefte and min(kraefte) < 0.999 * self.einstellung.N_min * max(kraefte):
             meldungen.append(Meldung(

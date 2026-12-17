@@ -197,7 +197,7 @@ class TestDienst(unittest.TestCase):
         roh["fachwerkmodelle"][0]["fachwerk"] = daten["gefunden"]
         u = dienst.bearbeite("zeichnung", {"projekt": roh, "kennung": "f1"}).daten["zeichnung"]
         self.assertEqual(u["stand"], "gefunden")
-        self.assertIn(ANGEHALTEN[Verfahren.SIMP].format(n=1), [m["text"] for m in u["zum_fachwerk"]])
+        self.assertIn(ANGEHALTEN[Verfahren.SIMP](1), [m["text"] for m in u["zum_fachwerk"]])
 
     def test_zustand_des_anderen_verfahrens(self):
         """Wer mitten in der Suche das Verfahren wechselt, sucht im neuen von vorn."""
