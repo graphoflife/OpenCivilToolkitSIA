@@ -14,7 +14,6 @@ from opencivil.decke.modell import Flaechenlast, Linienlast, Punktlast
 from opencivil.projekt import BalkensystemEintrag, DeckeEintrag, Projekt, ProjektFehler, beispiele
 from opencivil.projekt.aufbau.decke import modell_von
 from opencivil.web import dienst
-from tests.frueher import alt_oeffnen
 from tests.unfertig import meldung
 
 
@@ -85,45 +84,6 @@ class TestBeschreibung(unittest.TestCase):
                           for liste in ("platten", "linienlager", "stuetzen", "traeger", "zonen")],
                          [["P1", "P2"], ["L1", "L2", "L3", "L4"], ["S1"], ["T1"], ["Z1"]])
         self.assertEqual(d.materialien(), ["b1"])
-
-    def test_eine_datei_mit_unterzuegen(self):
-        """
-        Bis 2026-11-27 hiessen die Träger Unterzüge: ``unterzuege`` und
-        ``U1`` werden ``traeger`` und ``T1`` -- auch im Bild, das in ihm
-        schneidet, und in der Zählung: auf einen gelöschten U3 folgt T4.
-        """
-        p = zwei_felder()
-        d = p.decken[0]
-        d.diagramm(d.standardfaelle(), "M", d.traeger[0])
-        roh = p.als_dict()
-        alt = roh["decken"][0]
-        alt["unterzuege"] = alt.pop("traeger")
-        alt["unterzuege"][0]["kennung"] = "U1"
-        alt["diagramme"][-1]["schnitt"] = "U1"
-        alt["vergeben"]["U"] = 3
-        del alt["vergeben"]["T"]
-        gelesen, saetze = alt_oeffnen(roh)
-        self.assertEqual(Projekt.aus_dict(gelesen.als_dict()), gelesen)
-        self.assertEqual(saetze, ["Projekt 'Decke', Decke 'Zwei Felder': die Unterzüge heissen jetzt "
-                                  "Träger – U1 wird T1."])
-        neu = gelesen.decken[0]
-        self.assertEqual([t.kennung for t in neu.traeger], ["T1"])
-        self.assertEqual(neu.diagramme[-1].schnitt, "T1")
-        self.assertNotIn("U", neu.vergeben)
-        self.assertEqual(neu.traeger_legen((0, 1), (4, 1)).kennung, "T4")
-
-    def test_eine_kennung_die_es_schon_gibt_nimmt_kein_traeger(self):
-        """Heisst schon etwas der Decke T1, behält der Unterzug U1 seine Kennung."""
-        roh = zwei_felder().als_dict()
-        alt = roh["decken"][0]
-        alt["unterzuege"] = alt.pop("traeger")
-        alt["unterzuege"][0]["kennung"] = "U1"
-        alt["zonen"][0]["kennung"] = "T1"
-        gelesen, saetze = alt_oeffnen(roh)
-        neu = gelesen.decken[0]
-        self.assertEqual(([t.kennung for t in neu.traeger], [z.kennung for z in neu.zonen]), (["U1"], ["T1"]))
-        self.assertEqual(saetze, ["Projekt 'Decke', Decke 'Zwei Felder': die Unterzüge heissen jetzt "
-                                  "Träger."])
 
     def test_neu_hat_die_lastfaelle_eines_frischen_balkensystems_ohne_gzg(self):
         """
@@ -197,32 +157,6 @@ class TestRichtungen(unittest.TestCase):
         self.assertEqual([p.richtungen_von_hand for p in d.platten], [False, False])
         decke, _ = modell_von(d)
         self.assertEqual([p.von_selbst for p in decke.platten], [True, True])
-
-    def test_eine_datei_von_frueher(self):
-        """
-        0° und 90° waren bis 2026-11-26 nur die Vorgabe: eine solche Platte
-        wählt nun selbst. Andere Winkel bleiben die des Benutzers, von Hand.
-        Je Platte sagt es ein Satz; bis 2026-12-10 setzte den Schalter still
-        der Leser, der heute nur liest, was dasteht.
-        """
-        roh = zwei_felder().als_dict()
-        platten = roh["decken"][0]["platten"]
-        for platte in platten:
-            del platte["richtungen_von_hand"]
-        platten[1].update(richtung_1=30.0, richtung_2=120.0)
-        gelesen, saetze = alt_oeffnen(roh)
-        d = gelesen.decken[0]
-        self.assertEqual([p.richtungen_von_hand for p in d.platten], [False, True])
-        self.assertEqual((d.platten[1].richtung_1, d.platten[1].richtung_2), (30.0, 120.0))
-        self.assertEqual(saetze, [
-            "Projekt 'Decke', Decke 'Zwei Felder', P1: statt 0° und 90°, der Vorgabe von damals, "
-            "legt die Platte ihre Richtungen jetzt selbst entlang ihrer Ränder – der neue Schalter "
-            "«Richtungen» steht auf «automatisch».",
-            "Projekt 'Decke', Decke 'Zwei Felder', P2: Richtungen 30° und 120° – der neue Schalter "
-            "«Richtungen» steht auf «von Hand».",
-        ])
-        streng = Projekt.aus_dict(roh).decken[0]
-        self.assertEqual([p.richtungen_von_hand for p in streng.platten], [False, False])
 
     def test_wer_einen_winkel_angibt_meint_ihn(self):
         """

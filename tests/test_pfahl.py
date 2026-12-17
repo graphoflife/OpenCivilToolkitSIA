@@ -16,7 +16,6 @@ from opencivil.pfahl import buch
 from opencivil.projekt import PfahlEintrag, Projekt, ProjektFehler
 from opencivil.web import dienst
 from opencivil.web.katalogdaten import katalog
-from tests.frueher import alt_oeffnen
 from tests.unfertig import meldung
 
 #: f_yd von B500B in N/mm², f_cd von C30/37, E_s -- die Handrechnung nimmt sie so.
@@ -308,31 +307,6 @@ class TestEintrag(unittest.TestCase):
         self.assertAlmostEqual(aussen.q_b / 1e3, 2000.0)
         self.assertAlmostEqual(aussen.R_b / 1e3, math.pi / 4.0 * 0.81 * 2000.0)
         self.assertAlmostEqual(aussen.R_ad, 0.7 * (aussen.R_b + aussen.R_s) / 1.3)
-
-    def test_eine_datei_von_frueher_rechnet_mit_ihrem_eta_a(self):
-        """
-        Ohne den Schalter von 2026-11-27: eine Zahl unter dem Grenzwert bleibt
-        von Hand, eine gleich dem Grenzwert kommt aus der Grundlage, ohne Zahl
-        gilt die Vorgabe von damals, 0.7 -- auch nach einem statischen Versuch.
-        """
-        faelle = (("berechnung", 0.6, "hand", 0.6), ("berechnung", 0.7, "grundlage", 0.7),
-                  ("statisch", 1.0, "grundlage", 1.0), ("statisch", None, "hand", 0.7))
-        p = Projekt(name="Probe")
-        for i, (grundlage, eta, _, _) in enumerate(faelle):
-            p.pfahl(f"P{i}", stahl="", grundlage=grundlage)
-        roh = p.als_dict()
-        for t, (_, eta, _, _) in zip(roh["pfaehle"], faelle):
-            del t["umrechnung"]
-            if eta is None:
-                del t["eta_a"]
-            else:
-                t["eta_a"] = eta
-        wieder, saetze = alt_oeffnen(roh)
-        self.assertEqual([(t.umrechnung, t.eta_a) for t in wieder.pfaehle],
-                         [(wahl, eta) for _, _, wahl, eta in faelle])
-        self.assertEqual(saetze[0], "Projekt 'Probe', Pfahl 'P0': η_a = 0.6 – der neue Schalter "
-                                    "für η_a steht auf «von Hand».")
-        self.assertEqual(len(saetze), len(faelle))
 
     def test_hin_und_zurueck(self):
         p = beispiel_17_15()

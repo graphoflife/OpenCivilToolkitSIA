@@ -1,10 +1,10 @@
 ---
-erzeugt: 14ed79c63e8c
+erzeugt: cb5fed109ef5
 art: thema
 tags: [thema]
 ---
 > [!abstract] Balkensysteme
-> 11 Formeln, in der Folge, in der gerechnet wird.
+> 12 Formeln, in der Folge, in der gerechnet wird.
 
 ## Formeln
 
@@ -15,10 +15,11 @@ tags: [thema]
 5. [[Schnittgrössen längs eines Stabs]]
 6. [[Biegelinie eines Stabs]]
 7. [[Bettung eines Stabs]]
-8. [[Zerlegung eines Stabs im Raum]]
-9. [[Achsen eines Stabs im Raum]]
-10. [[Schnittgrössen eines Stabs im Raum]]
-11. [[Biegelinie eines Stabs im Raum]]
+8. [[Vorgegebene Verschiebungen der Lager]]
+9. [[Zerlegung eines Stabs im Raum]]
+10. [[Achsen eines Stabs im Raum]]
+11. [[Schnittgrössen eines Stabs im Raum]]
+12. [[Biegelinie eines Stabs im Raum]]
 
 <!-- Ab hier von Hand: bleibt beim Neuerzeugen erhalten -->
 

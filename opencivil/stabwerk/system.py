@@ -90,10 +90,10 @@ from opencivil.stabwerk.art import Art, Werte
 from opencivil.stabwerk.matrix import Profilmatrix, Zerlegung, nummerierung
 from opencivil.stabwerk.modell import Lastfall, kombiniert
 from opencivil.stabwerk import raumstab as st3
-from opencivil.stabwerk.modell import Knotenlast, Stab, Stablast, System
+from opencivil.stabwerk.modell import Knotenlast, Lagerverschiebung, Stab, Stablast, System
 from opencivil.stabwerk.raum import (
     ACHSEN, NULL, TOLERANZ, Vektor, addiere, betrag, im_system, in_achsen, kreuzen, mal, minus,
-    orthonormal, plus, punkt, skalar, stelle_auf,
+    orthonormal, plus, projektion, punkt, skalar, stelle_auf,
 )
 
 __all__ = ["SUMMEN", "UNBESTIMMT", "Ergebnis", "Fall", "Meldung", "Ort", "Teilstab", "rechnen"]
@@ -318,6 +318,26 @@ class Fall:
     gleichgewicht: Werte
     """Was in den Summen der Kraefte und der Momente um den Ursprung uebrig bleibt -- null bis auf Rundung."""
 
+    vorgegeben: Dict[str, Werte] = field(default_factory=dict)
+    """
+    Je Knoten, dessen Lager sich in diesem Fall verschiebt oder dreht, um
+    wie viel -- in den Achsen der Art (:class:`~opencivil.stabwerk.modell.Lagerverschiebung`).
+    """
+
+
+@dataclass
+class _Rechts:
+    """Was ein Fall auf die rechte Seite gibt, und was die Auswertung davon wieder braucht."""
+
+    F: List[float]
+    teile: List[Tuple[st3.Lasten, List[float], List[float]]]
+    """Je Teilstab seine Lasten, ihre arbeitsgleichen Knotenkraefte und die Verschiebungen seiner Enden, die die Lager vorgeben."""
+
+    je_stab: Dict[str, st3.Lasten]
+    knotenlasten: Dict[str, Tuple[Vektor, Vektor]]
+    vorgegeben: Dict[str, Tuple[Vektor, Vektor]]
+    """Je Ort, wie weit seine Lager ihn verschieben und drehen -- im System, Federn inbegriffen."""
+
 
 @dataclass
 class Ergebnis:
@@ -407,10 +427,9 @@ class _Rechnung:
         if zerlegung.singulaer:
             self._beweglich(zerlegung)
             return
-        for (fall, kombination), (F, teile_f, je_stab, knotenlasten) in zip(faelle, rechte):
-            x = zerlegung.loese(F)
+        for (fall, kombination), rechts in zip(faelle, rechte):
             self.ergebnis.faelle.append(
-                self._auswerten(fall, kombination, F, x, teile_f, je_stab, knotenlasten))
+                self._auswerten(fall, kombination, rechts, zerlegung.loese(rechts.F)))
 
     # -- Pruefen ----------------------------------------------------------
 
@@ -689,21 +708,36 @@ class _Rechnung:
             je_stab.setdefault(stab_.name, st3.Lasten()).dazu(teil)
         return je_stab
 
-    def _rechte_seite(self, fall: Lastfall, melden: bool = True):
+    def _rechte_seite(self, fall: Lastfall, melden: bool = True) -> _Rechts:
+        """
+        Der Lastvektor eines Falls. Was ein Lager vorgibt, das sich verschiebt,
+        geht als Last ein: je Teilstab ``-k · d₀`` seiner Enden, und eine
+        Feder, deren Fusspunkt wandert, zieht mit ``k · u₀``.
+        """
         F = [0.0] * len(self.ergebnis.unbekannte)
         je_stab = self._stablasten(fall, melden)
         melde = self._melden if melden else (lambda *_, **__: None)
-        teile_f = []
+        vorgegeben = self._vorgegeben(fall, melde)
+        teile = []
         for t in self.ergebnis.teilstaebe:
             lasten = st3.aufteilen(je_stab.get(t.stab.name, st3.Lasten()), t.x0, t.x1,
                                    ende=t.x1 == t.L_stab)
             f = st3.knotenlasten(t.L, lasten)
             for i in t.gesperrt:
                 f[i] = 0.0
+            d0 = _vorgegeben_lokal(t, vorgegeben)
+            rechts = [w - kd for w, kd in zip(f, st.mal(t.k, d0))] if any(d0) else f
             for l, eintrag in enumerate(t.abbildung):
                 for i, b in eintrag:
-                    F[i] += b * f[l]
-            teile_f.append((lasten, f))
+                    F[i] += b * rechts[l]
+            teile.append((lasten, f, d0))
+        for name, (u0, phi0) in vorgegeben.items():
+            ort = self.ergebnis.orte[name]
+            for federn, wert, indizes, richtungen in (
+                    (ort.feder, u0, ort.verschiebung, ort.frei),
+                    (ort.drehfeder, phi0, ort.drehung, ort.dreh_frei)):
+                for i, q in zip(indizes, richtungen):
+                    F[i] += sum(k * w * a for k, w, a in zip(federn, wert, q))
         knotenlasten: Dict[str, Tuple[Vektor, Vektor]] = {}
         for last in fall.lasten:
             if not isinstance(last, Knotenlast):
@@ -724,7 +758,37 @@ class _Rechnung:
                 F[i] += skalar(q, last.F)
             for i, r in zip(ort.drehung, ort.dreh_frei):
                 F[i] += skalar(r, last.M)
-        return F, teile_f, je_stab, knotenlasten
+        return _Rechts(F, teile, je_stab, knotenlasten, vorgegeben)
+
+    def _vorgegeben(self, fall: Lastfall, melde) -> Dict[str, Tuple[Vektor, Vektor]]:
+        """
+        Je Ort, wie weit seine Lager ihn in diesem Fall verschieben und drehen
+        -- alle seine Lasten :class:`Lagerverschiebung` zusammen. Vorgeben kann
+        das nur ein Lager, das in dieser Richtung haelt, fest oder mit einer
+        Feder; sonst bliebe es ohne Wirkung, und es ist gemeldet.
+        """
+        heraus: Dict[str, Tuple[Vektor, Vektor]] = {}
+        for last in fall.lasten:
+            if not isinstance(last, Lagerverschiebung):
+                continue
+            ort = self.ergebnis.orte.get(last.knoten)
+            if ort is None:
+                melde(T("Lagerverschiebung am Knoten {last.knoten} (Fall «{fall.name}»): dort "
+                        "ist kein Stab, den sie verschiebt.", last=last, fall=fall), last.knoten)
+                continue
+            if not _haelt(last.u, ort.fest, ort.feder):
+                melde(T("Lagerverschiebung am Knoten {last.knoten} (Fall «{fall.name}»): dort "
+                        "hält kein Lager in dieser Richtung, fest oder mit einer Feder.",
+                        last=last, fall=fall), last.knoten)
+                continue
+            if not _haelt(last.phi, ort.dreh_fest, ort.drehfeder):
+                melde(T("Lagerverdrehung am Knoten {last.knoten} (Fall «{fall.name}»): dort "
+                        "hält kein Lager die Drehung, fest oder mit einer Feder.",
+                        last=last, fall=fall), last.knoten)
+                continue
+            u, phi = heraus.get(ort.name, (NULL, NULL))
+            heraus[ort.name] = (plus(u, last.u), plus(phi, last.phi))
+        return heraus
 
     # -- Beweglich ----------------------------------------------------------
 
@@ -761,14 +825,20 @@ class _Rechnung:
 
     # -- Auswerten ----------------------------------------------------------
 
-    def _auswerten(self, fall: Lastfall, kombination: bool, F: List[float], x: List[float],
-                   teile_f, je_stab: Dict[str, st3.Lasten], knotenlasten) -> Fall:
-        """Alles im Raum gerechnet -- und in den Achsen der Art abgegeben."""
+    def _auswerten(self, fall: Lastfall, kombination: bool, rechts: _Rechts,
+                   x: List[float]) -> Fall:
+        """
+        Alles im Raum gerechnet -- und in den Achsen der Art abgegeben. Wo ein
+        Lager fest haelt und sich verschiebt, ist das die Verschiebung des
+        Orts; eine Feder gibt nur ihren Fusspunkt vor.
+        """
         orte = self.ergebnis.orte
         art = self.art
+        je_stab, knotenlasten = rechts.je_stab, rechts.knotenlasten
         verschiebungen = {}
         for name, ort in orte.items():
-            u, phi = NULL, NULL
+            u0, phi0 = rechts.vorgegeben.get(name, (NULL, NULL))
+            u, phi = projektion(u0, ort.fest), projektion(phi0, ort.dreh_fest)
             for i, q in zip(ort.verschiebung, ort.frei):
                 u = plus(u, mal(x[i], q))
             for i, r in zip(ort.drehung, ort.dreh_frei):
@@ -777,8 +847,8 @@ class _Rechnung:
         teile: List[Teilergebnis] = []
         summen: Dict[str, List[float]] = {name: [0.0] * 6 for name in orte}
         bettung: Dict[str, List[float]] = {}
-        for t, (lasten, f) in zip(self.ergebnis.teilstaebe, teile_f):
-            d = t.lokal(x)
+        for t, (lasten, f, d0) in zip(self.ergebnis.teilstaebe, rechts.teile):
+            d = [a + b for a, b in zip(t.lokal(x), d0)]
             kd = st.mal(t.k, d)
             s = [kd[i] - f[i] for i in range(12)]
             teile.append(Teilergebnis(teil=t, lasten=lasten, f=f, d=d, s=s))
@@ -816,12 +886,13 @@ class _Rechnung:
         def sechs(werte: Sequence[float]) -> Werte:
             return art.werte(werte[:3], werte[3:])
 
-        return Fall(name=fall.name, kombination=kombination, F=F, x=x, teile=teile,
+        return Fall(name=fall.name, kombination=kombination, F=rechts.F, x=x, teile=teile,
                     verschiebungen=verschiebungen,
                     lagerkraefte={k: art.werte(*v) for k, v in lager.items()},
                     linienlast={k: sechs(v) for k, v in linienlast.items()},
                     bettung={k: sechs(v) for k, v in bettung.items()},
-                    lastsumme=sechs(lastsumme), gleichgewicht=sechs(rest))
+                    lastsumme=sechs(lastsumme), gleichgewicht=sechs(rest),
+                    vorgegeben={k: art.werte(*v) for k, v in rechts.vorgegeben.items()})
 
     def _ins_linienlager(self, je_stab: Dict[str, st3.Lasten]) -> Dict[str, List[float]]:
         """
@@ -855,6 +926,34 @@ class _Rechnung:
             for i, w in enumerate(st3.resultierende(lasten, anfang, achsen)):
                 summe[i] += w
         return summe
+
+
+def _haelt(wert: Vektor, fest: Sequence[Vektor], federn: Sequence[float]) -> bool:
+    """
+    Ob ein Lager die Verschiebung oder Drehung ``wert`` vorgeben kann: was
+    nicht in einer festen Richtung liegt, haelt eine Feder.
+    """
+    rest = minus(wert, projektion(wert, fest))
+    return all(abs(r) <= 1e-9 * betrag(wert) or k for r, k in zip(rest, federn))
+
+
+def _vorgegeben_lokal(t: Teilstab, vorgegeben: Dict[str, Tuple[Vektor, Vektor]]) -> List[float]:
+    """
+    Die Verschiebungen seiner Enden, die die Lager vorgeben, in seinen Achsen
+    -- nur was fest gehalten ist: eine Feder gibt ihren Fusspunkt vor, nicht
+    den Ort. Ein Gelenkende dreht sich frei, und was er nicht traegt
+    (:attr:`Teilstab.gesperrt`), bleibt null.
+    """
+    d0 = [0.0] * 12
+    for ort, gelenk, o in ((t.a, t.gelenk_a, 0), (t.b, t.gelenk_b, 6)):
+        if ort.name not in vorgegeben:
+            continue
+        u, phi = vorgegeben[ort.name]
+        u, phi = projektion(u, ort.fest), NULL if gelenk else projektion(phi, ort.dreh_fest)
+        d0[o:o + 6] = [*(skalar(a, u) for a in t.achsen), *(skalar(a, phi) for a in t.achsen)]
+    for i in t.gesperrt:
+        d0[i] = 0.0
+    return d0
 
 
 def _ende(t: Teilstab, ende: str) -> List[List[Tuple[int, float]]]:

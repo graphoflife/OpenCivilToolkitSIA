@@ -103,6 +103,7 @@ const TEXTE = {
     kraftrichtung: t('Positiv in Pfeilrichtung: senkrecht nach unten, quer zur gestrichelten Faser, '
       + 'längs vom Anfang zum Ende'),
     momentsinn: t('Ein Moment positiv im Gegenuhrzeigersinn'),
+    drehsinn: t('Eine Lagerverdrehung positiv im Gegenuhrzeigersinn'),
     projiziert: t('Senkrecht und waagrecht je Meter Projektion statt je Meter Stab'),
     gelenk: t('Kein Moment'),
     hilfe: {
@@ -158,6 +159,7 @@ const TEXTE = {
     momentrichtung: t('Um welche Achse das Moment dreht: senkrecht nach unten, x, y oder z des Systems, '
       + 'längs – ein Torsionsmoment – oder quer in y oder z des Stabs'),
     momentsinn: t('Ein Moment positiv im Rechtssinn um seine Drehachse'),
+    drehsinn: t('Eine Lagerverdrehung positiv im Rechtssinn um ihre Drehachse'),
     projiziert: t('In einer Richtung des Systems je Meter Projektion statt je Meter Stab – '
       + 'wie Schnee auf einem geneigten Dach'),
     gelenk: t('Keine Momente, wie ein Kugelgelenk'),

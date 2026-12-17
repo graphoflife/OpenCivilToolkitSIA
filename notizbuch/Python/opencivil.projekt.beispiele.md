@@ -1,5 +1,5 @@
 ---
-erzeugt: 418d5bd46e10
+erzeugt: 186aad7410be
 art: modul
 tags: [modul]
 ---
@@ -244,7 +244,8 @@ Beton und ein Baustahl des Projekts und ein eigenes Material, ein
 weicherer Beton; ein Stab mit dem Material gemäss Querschnitt; Gelenke
 und ein Knoten, dessen Drehung keine Steifigkeit hat; Federn am Lager,
 Bettung, feste Linienlager mit und ohne Stab; jede Lastart, auch
-projiziert.
+projiziert; Lager, die sich verschieben und drehen – an einer Feder
+deren Fusspunkt, am festen Lager die Verschiebung selbst.
 
 ### _beweglich
 

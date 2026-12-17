@@ -111,9 +111,11 @@ Kopie der Datei mit der Endung `.mjs`.
 
 ## Ändert sich, was gespeichert wird
 
-Jede gespeicherte Datei trägt ihre Datenfassung, heute 1
+Jede gespeicherte Datei trägt ihre Datenfassung, heute 2
 (`opencivil/projekt/datenfassung.py`; Benutzer, 2026-12-04). Eine Datei
-jeder älteren geht auf, und keine Zahl darin wird umgedeutet. Wird
+jeder älteren geht auf, und keine Zahl darin wird umgedeutet – ausser einer
+ohne Nummer, von vor dem 2026-12-04: sie geht nicht mehr auf, und die
+Meldung sagt, dass Fassung 1.2 sie noch öffnet (Benutzer, 2026-12-17). Wird
 `tests.test_datenfassungen` rot, weil sich die gespeicherte Form geändert
 hat – ein Feld neu, weg oder umbenannt, eine Stellung eines Schalters, eine
 Einheit –, dann:
@@ -138,9 +140,10 @@ fehlt, meldet der Test der hochgebrachten Dateien. Skripte der App
 «Python» gehören nicht dazu.
 
 Nur der letzte Übergang darf mit dem Code von heute lesen; ein Test wacht
-darüber. Vor dem ersten Übergang 1 → 2 den Benutzer fragen, ob Dateien ohne
-Nummer (von vor dem 2026-12-04) weiter aufgehen sollen: dann braucht der
-Übergang 0 → 1 eigenen Code für die Form von damals.
+darüber. Liest einer so und kommt ein neuer dazu, den Benutzer fragen, ob
+Dateien seiner Datenfassung weiter aufgehen sollen: dann braucht er eigenen
+Code für die Form von damals. Für die ohne Nummer entschied er am
+2026-12-17: sie gehen nicht mehr auf.
 
 ## Veröffentlichung
 

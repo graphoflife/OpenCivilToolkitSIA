@@ -161,6 +161,29 @@ class TestRechnen(unittest.TestCase):
         for ist, soll in zip(zeile.werte, (0.0, -5e3, 10e3, -2e3, -40e3, -20e3)):
             self.assertAlmostEqual(ist, soll, places=6)
 
+    def test_ein_lager_das_sich_verschiebt_und_dreht(self):
+        """
+        Beidseits eingespannt, das Ende 10 mm nach unten, 2 mm in y und
+        0.001 rad um x: je Richtung 12·EI·Δ/L³, die Verdrillung GI_T·θ/L.
+        """
+        s = kragarm()
+        s.lager_an((4, 0, 0), "eingespannt")
+        lf = s.lastfall("S")
+        s.knotenlast(lf, (4, 0, 0), 10.0, art="verschiebung")
+        s.knotenlast(lf, (4, 0, 0), 2.0, art="verschiebung", richtung="y")
+        s.knotenlast(lf, (4, 0, 0), 0.001, art="verdrehung", richtung="x")
+        befund, _ = gerechnet(self.projekt, s)
+        self.assertTrue(befund.ergebnis.gueltig, befund.ergebnis.meldungen)
+        self.assertEqual(befund.ergebnis.fall("S").verschiebungen["K2"],
+                         (0.0, 0.002, -0.01, 0.001, 0.0, 0.0))
+        E, G, L = 210000e6, 81000e6, 4.0
+        _, zeile = befund.lagerkraefte(befund.ergebnis.fall("S"))
+        self.assertEqual(zeile.wo, "A2 (K2)")
+        for ist, soll in zip(zeile.werte[:4], (0.0, 12 * E * 50e-6 * 2e-3 / L**3,
+                                               -12 * E * 100e-6 * 1e-2 / L**3,
+                                               G * 20e-6 * 1e-3 / L)):
+            self.assertAlmostEqual(ist, soll, places=6)
+
     def test_steifigkeiten_aus_dem_baustahl(self):
         _, loesung = gerechnet(self.projekt, kragarm())
         for kurz, soll in (("EA", 210000e6 * 0.01), ("EI_y", 210000e6 * 100e-6),

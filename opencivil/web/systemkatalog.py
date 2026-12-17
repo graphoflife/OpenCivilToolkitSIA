@@ -91,6 +91,20 @@ def _lastangaben(lastart: Callable[[Any], Lastart],
             "gerichtet": lambda a: lastart(a).kraft or um_mehrere}
 
 
+def _knotenlastangaben(rechnung: type) -> Dict[str, Callable[[Any], Any]]:
+    """
+    Was eine Art einer Last an einem Knoten mehr sagt als ihr Wort -- wie
+    :func:`_lastangaben`: ``kraft`` heisst, sie wirkt entlang einer Richtung
+    und nicht um eine Achse, auch wenn ein Lager sich so verschiebt.
+    """
+    um_mehrere = len(rechnung.ART.drehungen) > 1
+    return {"verteilt": lambda a: False, "kraft": lambda a: not a.dreht,
+            "einheit": lambda a: a.einheit.beschriftung,
+            "gerichtet": lambda a: not a.dreht or um_mehrere,
+            "auf_stab": lambda a: a.auf_stab.value if a.auf_stab else None,
+            "zwang": lambda a: a.zwang, "vorgabe": lambda a: a.vorgabe}
+
+
 def _bezug(art: Querschnittsart) -> Optional[Dict[str, str]]:
     """
     Worauf ein Querschnitt der Art ``art`` zeigt, je fuer :func:`stellungen`:
@@ -171,10 +185,11 @@ def katalog(eintrag: type, rechnung: type, darstellung: Darstellung) -> Dict[str
                              for wert in wahl_von(eintrag.DIAGRAMM, "groesse")],
         "lastarten": stellungen(wahl_von(eintrag.STABLAST, "art"),
                                 **_lastangaben(lambda a: a, rechnung)),
-        # An einem Knoten wie dieselbe Last auf einem Stab, mit eigenem Namen.
+        # An einem Knoten wie dieselbe Last auf einem Stab, mit eigenem Namen
+        # -- oder ein Lager, das sich verschiebt oder dreht: das gibt es nur
+        # an einem Knoten (``zwang``), und es beginnt mit seiner ``vorgabe``.
         "knotenlastarten": stellungen(wahl_von(eintrag.KNOTENLAST, "art"),
-                                      **_lastangaben(lambda a: a.auf_stab, rechnung),
-                                      auf_stab=lambda a: a.auf_stab.value),
+                                      **_knotenlastangaben(rechnung)),
         # Je Richtung einer Last: im System mit ihrem Vektor, sonst die
         # Achse des Stabs, in der sie liegt.
         "richtungen": stellungen(wahl_von(eintrag.STABLAST, "richtung"),

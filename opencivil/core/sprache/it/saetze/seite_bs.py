@@ -150,12 +150,6 @@ SAETZE: Dict[str, str] = {
         "Scegliere [Lastfall:un] o una combinazione in «Analisi statica».",
     "Verschiedene Arten – ihre Werte einzeln bearbeiten.":
         "Tipi diversi – modificarne i valori singolarmente.",
-    (
-        "Verteilt liegt eine Last auf der ganzen Linie; einzeln dort, wo geklickt wird, oder an "
-        "einem Knoten"):
-        (
-            "[Last:Un] distribuito copre tutta la linea; uno singolo va dove si clicca, o su "
-            "[Knoten:un]"),
     "Wert am Ende der Linie – leer: wie am Anfang":
         "Valore alla fine della linea – vuoto: come all’inizio",
     (
@@ -353,4 +347,21 @@ SAETZE: Dict[str, str] = {
     "– kein Stab –": "– [Stab:nessun] –",
     "– kein Stab: noch kein Querschnitt –": "– [Stab:nessun]: ancora [Querschnitt:nessun] –",
     "– noch kein Material im System –": "– ancora [Material:nessun] nel sistema –",
+    "Ein Lager, das sich verschiebt oder dreht, gehört an einen Knoten – dort klicken.":
+        "[Auflager:Un] che si sposta o ruota va su [Knoten:un] – cliccare lì.",
+    "Eine Lagerverdrehung positiv im Gegenuhrzeigersinn":
+        "Una [Verdrehung:sg] [Auflager:del] è positiva in senso antiorario",
+    "Eine Lagerverdrehung positiv im Rechtssinn um ihre Drehachse":
+        (
+            "Una [Verdrehung:sg] [Auflager:del] è positiva secondo la regola della mano destra "
+            "attorno al suo [Achse:sg] di [Verdrehung:sg]"),
+    (
+        "Verteilt liegt eine Last auf der ganzen Linie; einzeln dort, wo geklickt wird, oder an "
+        "einem Knoten. Ein Lager, das sich verschiebt oder dreht, an seinem Knoten."):
+        (
+            "[Last:Un] distribuito copre tutta la linea; uno singolo va dove si clicca, o su "
+            "[Knoten:un]. [Auflager:Un] che si sposta o ruota, sul suo [Knoten:sg]."),
+    "{was}: auf eine Linie klicken": "{was}: cliccare su una linea",
+    "{was}: auf eine Linie oder einen Knoten klicken": "{was}: cliccare su una linea o [Knoten:un]",
+    "{was}: auf einen Knoten mit Lager klicken": "{was}: cliccare su [Knoten:un] con [Auflager:un]",
 }

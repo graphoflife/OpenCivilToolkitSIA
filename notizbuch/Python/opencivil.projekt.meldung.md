@@ -1,5 +1,5 @@
 ---
-erzeugt: 7c7ba4233f9e
+erzeugt: b23b1c0eafd5
 art: modul
 tags: [modul]
 ---
@@ -272,7 +272,6 @@ def _benannt(bezeichnung: str, name: Any, kennung: Any) -> Optional[str]
 - [[opencivil.projekt.fachwerkmodell]]
 - [[opencivil.projekt.faelle]]
 - [[opencivil.projekt.fallnamen]]
-- [[opencivil.projekt.frueher]]
 - [[opencivil.projekt.grundbruch]]
 - [[opencivil.projekt.lesen]]
 - [[opencivil.projekt.mappe]]

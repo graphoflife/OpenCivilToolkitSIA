@@ -633,7 +633,11 @@ class MitStaeben:
         return eintrag
 
     def knotenlast(self, lastfall: Any, ort: Ort, wert: float = 10.0, **felder: Any) -> Any:
-        """Eine Last an einem Knoten -- eine Kraft oder, ``art="moment"``, ein Moment; Felder wie ihre Klasse."""
+        """
+        Eine Last an einem Knoten -- eine Kraft oder, ``art="moment"``, ein
+        Moment; ``art="verschiebung"`` (mm) oder ``"verdrehung"`` (rad) ein
+        Lager, das sich bewegt. Felder wie ihre Klasse.
+        """
         eintrag = self._gelesen(self.KNOTENLAST, {
             "kennung": self._neue_kennung("knotenlasten"),
             "knoten": self._knoten(self.netz(), ort), "lastfall": kennung_von(lastfall),

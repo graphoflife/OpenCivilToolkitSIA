@@ -1,5 +1,5 @@
 ---
-erzeugt: f45764ff554e
+erzeugt: 421c5096a192
 art: modul
 tags: [modul]
 ---
@@ -21,7 +21,8 @@ Fassung des Werkzeugs geht nicht auf ([[opencivil.projekt.datenfassung#datenfass
 Seit 2026-12-04: das Werkzeug ist kein Prototyp mehr, bei dem alte
 Speicherstaende nicht weiter gehen muessen (Benutzer, 2026-12-04; die Regel
 galt seit 2026-10-11). Was davor gespeichert ist, traegt keine Nummer –
-Datenfassung 0.
+Datenfassung 0 –, und seit der Datenfassung 2 geht es nicht mehr auf
+(Benutzer, 2026-12-17; [[opencivil.projekt.datenfassung#ohne_nummer|ohne_nummer]]).
 
 
 ## EINE NEUE FORM, SCHRITT FUER SCHRITT
@@ -46,13 +47,14 @@ einer anderen Einheit: die Form kennt nur die Einheit, die ein Feld nennt.
 
 ## NUR DER LETZTE UEBERGANG DARF MIT DEM CODE VON HEUTE LESEN
 
-Der Uebergang 0 → 1 ist der Leser, wie er bis 2026-12-04 alte Dateien
-oeffnete ([[opencivil.projekt.frueher#bis_datenfassung_1|bis_datenfassung_1]]): er liest
-mit dem Modell von heute und schreibt, was es schreibt. Mit einer
-Datenfassung 2 schriebe er deren Form unter der Nummer 1. Ein Test haelt
-darum an, sobald ein Uebergang so liest ([[opencivil.projekt.datenfassung#Uebergang|Uebergang.mit_heutigem_code]])
-und nicht der letzte ist. Dann entscheidet der Benutzer, ob Dateien ohne
-Nummer weiter aufgehen (Plan vom 2026-12-04, Punkt 19).
+Ein Uebergang, der mit dem Modell von heute liest, schreibt, was es
+schreibt: mit einer neueren Datenfassung deren Form unter seiner Nummer.
+Ein Test haelt darum an, sobald einer so liest
+([[opencivil.projekt.datenfassung#Uebergang|Uebergang.mit_heutigem_code]]) und nicht der letzte ist. So las bis
+2026-12-17 der Uebergang 0 → 1, der Leser, wie er bis 2026-12-04 alte
+Dateien oeffnete (`frueher.py`). Vor der Datenfassung 2 entschied der
+Benutzer, dass Dateien ohne Nummer nicht mehr aufgehen, statt ihn fuer die
+Form von damals neu zu schreiben (Benutzer, 2026-12-17).
 
 ## Inhalt
 
@@ -76,6 +78,29 @@ def wohin(self, pfad: str) -> Optional[str]
 ```
 
 Wo der Wert an `pfad` nach dem Schritt steht – `None`, wo er nicht bleibt.
+
+### ohne_nummer
+
+```python
+def ohne_nummer(roh: Any) -> Tuple[Any, List[str]]
+```
+
+Der Uebergang 0 → 1: eine Datei ohne Datenfassung geht nicht auf, und
+die Meldung sagt, wie doch (Benutzer, 2026-12-17). Ohne Nummer ist sie
+vor dem 2026-12-04 gespeichert – auch ein einzelnes Projekt, wie bis
+2026-11-20 – oder keine Datei des Werkzeugs. Was kein JSON-Objekt ist,
+laesst er durch: das sagt dann das Lesen.
+
+### lager_die_sich_bewegen
+
+```python
+def lager_die_sich_bewegen(roh: Any) -> Tuple[Any, List[str]]
+```
+
+Der Uebergang 1 → 2 (2026-12-17): eine Last an einem Knoten eines
+Balkensystems kann auch ein Lager sein, das sich verschiebt oder dreht
+([[opencivil.projekt.balkensystem#Knotenlastart|Knotenlastart]]). Was es gab,
+bleibt, wie es ist.
 
 ### angegebene_datenfassung
 
@@ -112,14 +137,13 @@ einer Datei, die so nie geschrieben wurde, sagt es ein
 ## Konstanten
 
 - `Verbleib = Tuple[Tuple[str, Optional[str]], ...]` – Wohin ein Wert geht: je ein Muster fuer seinen Pfad und was an dessen Stelle tritt, `None`, wo er nicht bleibt ([[opencivil.projekt.datenfassung#Uebergang|Uebergang.verbleib]]).
-- `UEBERGAENGE = (Uebergang(frueher.bis_datenfassung_1, frueher.VERBLEIB, mit_heutigem…` – Die Uebergaenge, der erste von Datenfassung 0 nach 1.
+- `UEBERGAENGE = (Uebergang(ohne_nummer), Uebergang(lager_die_sich_bewegen))` – Die Uebergaenge, der erste von Datenfassung 0 nach 1.
 - `DATENFASSUNG = len(UEBERGAENGE)` – Die Datenfassung von heute – so viele Uebergaenge gibt es.
 - `_UNERWARTET = (ArithmeticError, AttributeError, LookupError, TypeError, ValueError)` – Was ein Uebergang an einer Datei wirft, die so nie geschrieben wurde – von Hand veraendert etwa, mit einer Liste, wo ein Text steht.
 
 ## Braucht
 
 - [[opencivil.core.sprache]]
-- [[opencivil.projekt.frueher]]
 - [[opencivil.projekt.meldung]]
 
 ## Gebraucht von

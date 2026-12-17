@@ -13,7 +13,6 @@ sieht.
 
 import json
 import math
-import re
 import unittest
 
 from opencivil.bericht.zusammenfassung import angaben, nachweistabelle, zusammenfassen
@@ -29,7 +28,6 @@ from opencivil.projekt import ErdbebenEintrag, Projekt, ProjektFehler, Querschni
 from opencivil.querschnitt import geometrie as geo
 from opencivil.web import dienst, speicher
 from opencivil.web.katalogdaten import katalog
-from tests.frueher import alt_oeffnen
 from tests.unfertig import meldung
 
 #: Eine Wand des Hauses in m: lang in y ihrer Analyse, dünn in z.
@@ -766,119 +764,6 @@ class TestWasDieOberflaecheSieht(unittest.TestCase):
         self.assertEqual([z[:2] for z in nachweistabelle(teil).zeilen],
                          [["Ersatzkraftverfahren", "Richtung x"],
                           ["Ersatzkraftverfahren", "Richtung y"]])
-
-
-class TestVonFrueher(unittest.TestCase):
-    """
-    Eine Datei von früher, deren Gebäude Wände trug statt Kerne: sie öffnet
-    sich, die Wände werden ein Kern, und das Haus rechnet wie zuvor.
-    """
-
-    def datei(self, *waende, schwingzeit="waende"):
-        """
-        Das Haus von Hand als Datei von früher: seine Analyse ist eine Wand
-        5000 × 250 mm mit einem Stab und einer Stablinie, die Geschosse ohne
-        Kern und ohne η_EI, dazu die Wände ``waende``, je ein dict -- die
-        Kennung der Analyse steht dort als ``"wand"``.
-        """
-        p, h = haus(polygone=(RECHTECK,))
-        a = p.querschnittsanalysen[0]
-        stahl = p.stahl("B500B").kennung
-        a.stab(100.0, 125.0, durchmesser=20.0, stahl=stahl)
-        a.stablinie([50.0, 50.0], [4950.0, 50.0], art="teilung", durchmesser=12.0,
-                    teilung=150.0, stahl=stahl)
-        roh = p.als_dict()
-        gebaeude = roh["erdbeben"][0]
-        for g in gebaeude["geschosse"]:
-            del g["kern"], g["eta_EI"]
-        gebaeude["schwingzeit"] = schwingzeit
-        gebaeude["waende"] = [{"name": f"Wand {i}", **w,
-                               "analyse": a.kennung if w["analyse"] == "wand" else w["analyse"]}
-                              for i, w in enumerate(waende, 1)]
-        return roh
-
-    @staticmethod
-    def ecken(analyse, element):
-        """Die Ecken eines Elements der Analyse in mm, wie gezeichnet."""
-        orte = {k.kennung: (k.y, k.z) for k in analyse.knoten}
-        return [orte[k] for k in element]
-
-    def test_zwei_waende_werden_ein_kern_und_rechnen_wie_zuvor(self):
-        """
-        Zwei Wände in x, n = 2: im Kern zwei Teile, 1 m auseinander -- jede
-        um ihren eigenen Schwerpunkt, wie das Haus von Hand.
-        """
-        p, saetze = alt_oeffnen(self.datei({"analyse": "wand", "lage": "0", "n": 2, "eta_EI": 0.5}))
-        self.assertEqual(saetze, ["Projekt 'Probe', Erdbeben 'Haus': aus den Wänden ist der Kern "
-                                  "«Kern Haus» geworden, eine neue Querschnittsanalyse; jedes Geschoss "
-                                  "nimmt ihn."])
-        h = p.erdbeben[0]
-        kern = p.querschnittsanalysen[-1]
-        self.assertEqual((kern.name, len(p.querschnittsanalysen)), ("Kern Haus", 2))
-        self.assertEqual(h.schwingzeit.value, "kern")
-        self.assertEqual({(g.kern, g.eta_EI) for g in h.geschosse}, {(kern.kennung, 0.5)})
-        self.assertEqual([self.ecken(kern, f.knoten)[0] for f in kern.flaechen],
-                         [(0.0, 0.0), (6000.0, 0.0)])
-        self.assertEqual((len(kern.staebe), len(kern.stablinien)), (2, 2))
-        _, befund, _ = rechnen(p, h)
-        x, _ = befund.richtungen
-        self.assertAlmostEqual(x.T1, 0.4035, places=4)
-        self.assertAlmostEqual(x.F_d / 1e3, 2970.5, delta=0.1)
-        self.assertEqual([round(t.anteil, 9) for t in x.teile], [0.5, 0.5])
-
-    def test_eine_gedrehte_wand_liegt_in_y(self):
-        """In 90° gedreht: die Wand steht in y, ihr Stab und ihre Linie mit ihr."""
-        p, saetze = alt_oeffnen(self.datei({"analyse": "wand", "lage": "90", "n": 1, "eta_EI": 0.4}))
-        self.assertIn("aus der Wand ist der Kern «Kern Haus» geworden", saetze[0])
-        kern = p.querschnittsanalysen[-1]
-        flaeche, = kern.flaechen
-        self.assertEqual(self.ecken(kern, flaeche.knoten),
-                         [(250.0, 0.0), (250.0, 5000.0), (0.0, 5000.0), (0.0, 0.0)])
-        self.assertEqual(self.ecken(kern, [kern.staebe[0].knoten]), [(125.0, 100.0)])
-        linie, = kern.stablinien
-        self.assertEqual(self.ecken(kern, [linie.von, linie.bis]),
-                         [(200.0, 50.0), (200.0, 4950.0)])
-        self.assertEqual((linie.durchmesser, linie.teilung), (12.0, 150.0))
-        self.assertEqual({g.eta_EI for g in p.erdbeben[0].geschosse}, {0.4})
-
-    def test_waende_ohne_analyse_fallen_weg(self):
-        """Sie trugen nichts bei: das Gebäude hat danach keinen Kern und sagt es."""
-        p, saetze = alt_oeffnen(self.datei({"analyse": "", "lage": "0", "n": 1, "eta_EI": 0.5}))
-        self.assertEqual(saetze, ["Projekt 'Probe', Erdbeben 'Haus': 1 Wand ohne "
-                                  "Querschnittsanalyse ist weggefallen – sie trug nichts bei."])
-        h = p.erdbeben[0]
-        self.assertEqual(len(p.querschnittsanalysen), 1)
-        self.assertEqual({g.kern for g in h.geschosse}, {""})
-        self.assertIn("noch kein Kern", warum_nicht(p, h))
-
-    def test_von_hand_bleibt_von_hand(self):
-        p, _ = alt_oeffnen(self.datei({"analyse": "wand", "lage": "0", "n": 1, "eta_EI": 0.5},
-                                      schwingzeit="hand"))
-        self.assertEqual(p.erdbeben[0].schwingzeit.value, "hand")
-
-    def test_was_nicht_ohne_rueckfrage_geht_meldet_sich(self):
-        """Verschiedene η_EI oder eine Analyse, die es nicht gibt: die Datei sagt, warum sie nicht aufgeht."""
-        for waende, grund in (
-                ([{"analyse": "wand", "lage": "0", "n": 1, "eta_EI": 0.5},
-                  {"analyse": "wand", "lage": "90", "n": 1, "eta_EI": 0.4}],
-                 "die Wände haben verschiedene η_EI (0.4 und 0.5), ein Kern hat eines je Geschoss"),
-                ([{"analyse": "a99", "lage": "0", "n": 1, "eta_EI": 0.5}],
-                 "die Wand 'Wand 1' nimmt eine Querschnittsanalyse, die es nicht gibt")):
-            with self.subTest(waende=waende), self.assertRaisesRegex(
-                    ProjektFehler, f"^Projekt 'Probe', Erdbeben 'Haus': {re.escape(grund)}"):
-                alt_oeffnen(self.datei(*waende))
-
-    def test_ein_element_ohne_seinen_knoten_rechnete_nie_mit(self):
-        """Ein Stab der Wand auf einem Knoten, den es nicht gibt: er kommt nicht in den Kern."""
-        roh = self.datei({"analyse": "wand", "lage": "0", "n": 1, "eta_EI": 0.5})
-        wand = roh["querschnittsanalysen"][0]
-        wand["staebe"].append({**wand["staebe"][0], "kennung": "k99", "knoten": "weg"})
-        p, _ = alt_oeffnen(roh)
-        self.assertEqual(len(p.querschnittsanalysen[-1].staebe), 1)
-
-    def test_eine_neue_datei_bleibt_wie_sie_ist(self):
-        p, _ = haus()
-        self.assertEqual(Projekt.aus_dict(p.als_dict()).als_dict(), p.als_dict())
 
 
 if __name__ == "__main__":

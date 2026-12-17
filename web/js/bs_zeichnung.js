@@ -71,7 +71,7 @@ import {
 } from './bs_symbole.js';
 import {
   elemente, knotenlastart, lagertext, lastart, lastrichtung, lastVon, naechsteLast, systemart,
-  systemkatalog, systemliste,
+  systemkatalog, systemliste, werkzeuglastart,
 } from './bs_teile.js';
 import { el, melden, svgEl, wegDurch } from './dom.js';
 import { aktiverLastfall, lastfallFuerNeue, lastfallLeiste } from './lastfaelle.js';
@@ -167,6 +167,7 @@ function adapter(kennung) {
     punktAnlegen: () => null,
     linieAnlegen,
     anhangAnlegen: lastAnlegen,
+    anhangFrage: lastFrage,
     zeichnen,
     waehlbar: (art) => art.liste === 'linien',
     anhaenge: {
@@ -206,7 +207,6 @@ function elementname(a, kennung) {
 
 function neuText(a, werkzeug) {
   if (werkzeug === 'linie') return vorgabeQuerschnitt(a, a.adapter.zeichnung()) ? t('Stab') : t('Linie');
-  if (werkzeug === 'last') return lastart(a.bs.art, a.bs.vorgaben.last.art).beschriftung;
   return t('Knoten');
 }
 
@@ -237,8 +237,33 @@ function linieAnlegen(a, z, von, bis) {
 // ===========================================================================
 
 /**
+ * Wohin die Last des Werkzeugs gehört: an einen Knoten, auf eine Linie oder
+ * beides. An einen Knoten nur, was dort eine Richtung hat: «quer» und
+ * «längs» beziehen sich auf einen Stab, die Last kommt dann auf die Linie.
+ * Bis 2026-11-19 wurde sie an einem Knoten still «senkrecht». Ein Moment in
+ * der Ebene hat keine Richtung -- es dreht um dieselbe Achse wie jedes. Ein
+ * Lager, das sich bewegt, gibt es nur an einem Knoten (`zwang`).
+ */
+function lastZiel(a) {
+  const v = a.bs.vorgaben.last;
+  const art = werkzeuglastart(a.bs.art, v.art);
+  const knoten = art.zwang || (!art.verteilt && (!art.gerichtet
+    || systemkatalog(a.bs.art, 'knotenrichtungen').includes(v.richtung)));
+  return { art, knoten, linie: !art.zwang };
+}
+
+/** Was das Werkzeug «Last» fragt: wohin die gewählte Art gehört. */
+function lastFrage(a) {
+  const { art, knoten, linie } = lastZiel(a);
+  const was = art.beschriftung;
+  if (!linie) return t('{was}: auf einen Knoten mit Lager klicken', { was });
+  if (!knoten) return t('{was}: auf eine Linie klicken', { was });
+  return t('{was}: auf eine Linie oder einen Knoten klicken', { was });
+}
+
+/**
  * Eine Last, wo geklickt wurde -- im gewählten Lastfall, nach den Vorgaben
- * des Werkzeugs. Eine Einzellast oder ein Moment an einem Knoten, wenn er
+ * des Werkzeugs (:func:`lastZiel`). Eine Einzellast oder ein Moment an einem Knoten, wenn er
  * getroffen ist; sonst auf der nächsten Linie: verteilt auf der ganzen,
  * einzeln dort, wo geklickt wurde. Getroffen wird im Bild, wie beim Wählen:
  * im Raum zählt, was man an der Stelle sieht. Gibt die Kennung zurück, oder
@@ -248,16 +273,11 @@ function lastAnlegen(a, z, erg) {
   const lf = lastfallFuerNeue(a.bs);
   if (!lf) return null;
   const v = a.bs.vorgaben.last;
-  const art = lastart(a.bs.art, v.art);
+  const { art, knoten: amKnoten, linie: aufLinie } = lastZiel(a);
   const lagen = a.modell.lagen(z);
   const bild = (k) => (lagen.get(k) ? nachBild(a.v, lagen.get(k)) : null);
   const geklickt = nachBild(a.v, erg.p);
-  // An einen Knoten nur, was dort eine Richtung hat: «quer» und «längs»
-  // beziehen sich auf einen Stab, die Last kommt dann auf die Linie. Bis
-  // 2026-11-19 wurde sie an einem Knoten still «senkrecht». Ein Moment in
-  // der Ebene hat keine Richtung -- es dreht um dieselbe Achse wie jedes.
-  const amKnoten = !art.gerichtet || systemkatalog(a.bs.art, 'knotenrichtungen').includes(v.richtung);
-  if (!art.verteilt && amKnoten) {
+  if (amKnoten) {
     const knoten = erg.knoten || z.knoten.find((k) => {
       const p = bild(k.kennung);
       return p && abstand(p, geklickt) <= NAEHE;
@@ -266,12 +286,16 @@ function lastAnlegen(a, z, erg) {
       const kennung = naechsteLast(a.bs.art, z);
       z.knotenlasten.push({
         ...ausVorlage(a.bs.klassen.knotenlast), kennung, knoten, lastfall: lf,
-        art: systemkatalog(a.bs.art, 'knotenlastarten').find((x) => x.auf_stab === v.art).wert,
+        art: art.zwang ? art.wert : systemkatalog(a.bs.art, 'knotenlastarten').find((x) => x.auf_stab === v.art).wert,
         richtung: systemkatalog(a.bs.art, 'knotenrichtungen').includes(v.richtung) ? v.richtung : 'senkrecht',
         wert: v.wert_a,
       });
       return kennung;
     }
+  }
+  if (!aufLinie) {
+    melden(t('Ein Lager, das sich verschiebt oder dreht, gehört an einen Knoten – dort klicken.'));
+    return null;
   }
   let beste = null;
   for (const l of z.linien) {
@@ -550,8 +574,9 @@ function lastenZeichnen(a, z, lf, lagen) {
     const { vektor } = lastrichtung(a.bs.art, p.richtung);
     if (!q || !vektor) continue;
     const ort = nachBild(a.v, q);
-    const klasse = 'bs-last bs-knotenlast';
     const art = knotenlastart(a.bs.art, p.art);
+    // Ein Lager, das sich bewegt, gestrichelt -- im Pfeil die Richtung, im Text mm oder rad.
+    const klasse = art.zwang ? 'bs-last bs-knotenlast bs-zwang' : 'bs-last bs-knotenlast';
     if (art.kraft) {
       ablegen(p.kennung, kraft(ort, imBild(a.v, vektor), p.wert, 40, wertText(Math.abs(p.wert), art.einheit), klasse));
     } else {

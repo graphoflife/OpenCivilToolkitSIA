@@ -5718,6 +5718,15 @@
       ]
     },
     {
+      "name": "Vorgegebene Verschiebungen der Lager",
+      "pfad": "Formelsammlung/Formeln/Vorgegebene Verschiebungen der Lager.md",
+      "art": "formel",
+      "zeichen": [],
+      "themen": [
+        "Steifigkeitsmethode"
+      ]
+    },
+    {
       "name": "Was die Dübel tragen",
       "pfad": "Formelsammlung/Formeln/Was die Dübel tragen.md",
       "art": "formel",
@@ -12097,7 +12106,10 @@
         "Knotenlastart",
         "Knotenlastart.beschriftung",
         "Knotenlastart.auf_stab",
+        "Knotenlastart.zwang",
+        "Knotenlastart.dreht",
         "Knotenlastart.einheit",
+        "Knotenlastart.vorgabe",
         "Profilachse",
         "Profilachse.beschriftung",
         "Profilachse.kurz",
@@ -12357,6 +12369,8 @@
       "stichworte": [
         "Uebergang",
         "Uebergang.wohin",
+        "ohne_nummer",
+        "lager_die_sich_bewegen",
         "angegebene_datenfassung",
         "datenfassung_von",
         "hochbringen"
@@ -12577,36 +12591,6 @@
         "_ohne_katalog",
         "katalogname",
         "eintragsklassen"
-      ]
-    },
-    {
-      "name": "opencivil.projekt.frueher",
-      "pfad": "Python/opencivil.projekt.frueher.md",
-      "art": "modul",
-      "kurz": "der Uebergang 0 → 1: Dateien von vor dem 2026-12-04.",
-      "stichworte": [
-        "gamma_w_heraus",
-        "wasser_einsetzen",
-        "_alt",
-        "umrechnung_setzen",
-        "_umrechnung",
-        "spannungen_als_faktoren",
-        "_faktorsatz",
-        "_zugfestigkeiten",
-        "_faktoren",
-        "traeger_umbenennen",
-        "_traeger",
-        "richtungen_setzen",
-        "_richtungen",
-        "_winkel",
-        "_richtungssatz",
-        "waende_heraus",
-        "_waende",
-        "kern_einsetzen",
-        "_kopieren",
-        "_ohne",
-        "bis_datenfassung_1",
-        "_projekt"
       ]
     },
     {
@@ -14151,6 +14135,8 @@
         "Stablast.mal",
         "Knotenlast",
         "Knotenlast.mal",
+        "Lagerverschiebung",
+        "Lagerverschiebung.mal",
         "System",
         "im_raum",
         "_last_im_raum"
@@ -14169,6 +14155,7 @@
         "teilname",
         "unbekannte",
         "kopf_eines_falls",
+        "_vorgegeben",
         "_verschiebungen",
         "_stabenden",
         "_extremwerte",
@@ -14229,6 +14216,8 @@
         "Stablast.mal",
         "Knotenlast",
         "Knotenlast.mal",
+        "Lagerverschiebung",
+        "Lagerverschiebung.mal",
         "Lastfall",
         "Kombination",
         "System",
@@ -14273,6 +14262,7 @@
         "im_system",
         "addiere",
         "orthonormal",
+        "projektion",
         "in_achsen",
         "stelle_auf",
         "kreuzen"
@@ -14441,6 +14431,7 @@
         "Teilstab.bettungsmatrix",
         "Teilergebnis",
         "Fall",
+        "_Rechts",
         "Ergebnis",
         "Ergebnis.gueltig",
         "Ergebnis.fall",
@@ -14448,6 +14439,8 @@
         "_name",
         "_traegt_torsion",
         "rechnen",
+        "_haelt",
+        "_vorgegeben_lokal",
         "_ende"
       ]
     },
@@ -15365,6 +15358,7 @@
       "stichworte": [
         "_zeichen",
         "_lastangaben",
+        "_knotenlastangaben",
         "_bezug",
         "katalog"
       ]

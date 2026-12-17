@@ -3,8 +3,9 @@ Das raeumliche Stabwerk als Ganzes -- gegen Handrechnungen und gegen die Ebene.
 
 Kragarm in alle Richtungen, Kragarm um die Ecke, Traegerrost, Dreibein aus
 Gelenkstaeben, Balken mit und ohne Gabel, Bettung, feste Linienlager,
-Federn, T-Stoss, Kombinationen -- und ein ebener Rahmen, der im Raum genau
-das ergibt, was das 2D-Balkensystem rechnet.
+Federn, T-Stoss, Kombinationen, Lager, die sich verschieben und drehen --
+und ein ebener Rahmen, der im Raum genau das ergibt, was das
+2D-Balkensystem rechnet.
 
 Vorzeichen des Systems: x und y waagrecht, z nach oben, Drehungen im
 Rechtssinn; eine Lagerkraft nach oben ist positiv.
@@ -19,7 +20,7 @@ from opencivil.stabwerk.art import EBENE, RAUM
 from opencivil.stabwerk.modell import FEST, FREI, Kombination, Lastart, Lastfall, feder
 from opencivil.stabwerk.verlauf import verlaeufe
 from opencivil.stabwerk.modell import (
-    Knoten, Knotenlast, Lager, Richtung, Stab, Stablast, System,
+    Knoten, Knotenlast, Lager, Lagerverschiebung, Richtung, Stab, Stablast, System,
 )
 
 EA, EI_y, EI_z, GI_T = 5e9, 50e6, 20e6, 10e6
@@ -191,6 +192,8 @@ class TestEbenerRahmen(Rechnung):
             m2.Stablast("L3", Lastart.MOMENT, 7e3, None, von=1.5),
             m2.Stablast("L2", Lastart.LINIENMOMENT, 1e3, None),
             m2.Knotenlast("K5", Fx=2e3, Fz=-1e3, M=3e3),
+            m2.Lagerverschiebung("K4", ux=2e-3, uz=-5e-3),
+            m2.Lagerverschiebung("K1", phi=1e-3),
         ]
         eben = m2.System([m2.Knoten(n, x, z) for n, x, z in self.knoten],
                          [m2.Stab(n, a, b, EA=EA, EI=EI_y, **f) for n, a, b, f in self.staebe],
@@ -211,6 +214,8 @@ class TestEbenerRahmen(Rechnung):
         """Die Last der Ebene im Raum -- ein Moment im Gegenuhrzeigersinn dreht um -y."""
         if isinstance(last, m2.Knotenlast):
             return Knotenlast(last.knoten, F=(last.Fx, 0.0, last.Fz), M=(0.0, -last.M, 0.0))
+        if isinstance(last, m2.Lagerverschiebung):
+            return Lagerverschiebung(last.knoten, u=(last.ux, 0.0, last.uz), phi=(0.0, -last.phi, 0.0))
         richtung = {m2.Lastrichtung.SENKRECHT: Richtung.SENKRECHT,
                     m2.Lastrichtung.WAAGRECHT: Richtung.X,
                     m2.Lastrichtung.QUER: Richtung.QUER_Z,
@@ -253,6 +258,26 @@ class TestEbenerRahmen(Rechnung):
                                            msg=(name, x, g))
                 for g3 in ("V_y", "M_z", "T", "uy"):
                     self.assertAlmostEqual(b[g3], 0.0, places=6, msg=(name, x, g3))
+
+
+class TestLagerverschiebung(Rechnung):
+    """
+    Ein Lager, das sich verschiebt und dreht, am beidseits eingespannten
+    Balken längs x: je Richtung die Formel der Ebene mit ihrer Steifigkeit,
+    12·EI·Δ/L³ und 6·EI·Δ/L², die Verdrillung GI_T·θ/L.
+    """
+
+    def test_beidseits_eingespannt(self):
+        L, dy, dz, theta = 4.0, 2e-3, -1e-2, 1e-3
+        f = self.gerechnet(system(
+            [("A", 0, 0, 0), ("B", L, 0, 0)], [stab("L1", "A", "B")],
+            [eingespannt("A1", "A"), eingespannt("A2", "B")],
+            Lastfall("S", [Lagerverschiebung("B", u=(0.0, dy, dz), phi=(theta, 0.0, 0.0))]))).faelle[0]
+        self.assertEqual(f.verschiebungen["B"], (0.0, dy, dz, theta, 0.0, 0.0))
+        soll = (0.0, 12 * EI_z * dy / L**3, 12 * EI_y * dz / L**3, GI_T * theta / L,
+                6 * EI_y * dz / L**2, -6 * EI_z * dy / L**2)
+        for ist, wert in zip(f.lagerkraefte["B"], soll):
+            self.nahe(ist, wert)
 
 
 class TestRaeumlicherRahmen(Rechnung):

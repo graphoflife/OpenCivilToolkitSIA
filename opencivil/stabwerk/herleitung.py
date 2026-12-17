@@ -44,7 +44,7 @@ from opencivil.stabwerk.matrix import dicht
 from opencivil.stabwerk.modell import Halt
 from opencivil.stabwerk.system import SUMMEN, UNBESTIMMT, Ergebnis, Fall
 from opencivil.stabwerk.verlauf import grenzwerte, massgebender
-from opencivil.stabwerk.modell import Stablast, System
+from opencivil.stabwerk.modell import Lagerverschiebung, Stablast, System
 from opencivil.stabwerk.raum import betrag, minus, punkt, skalar
 
 if TYPE_CHECKING:
@@ -57,6 +57,13 @@ UNBEKANNTE_MIT_MATRIX = 12
 GLEICHUNGSSYSTEM_LATEX = (
     r"\mathbf{K} = \sum_{\text{Stäbe}} \mathbf{T}^{\mathsf{T}} \cdot \mathbf{k} \cdot "
     r"\mathbf{T} \qquad \mathbf{K} \cdot \mathbf{x} = \mathbf{F}"
+)
+
+#: Ein Lager, das sich verschiebt: fest gehalten geht seine Verschiebung
+#: ueber die Steifigkeit der Staebe ein, an einer Feder mit ihrem Fusspunkt.
+VORGEGEBEN_LATEX = (
+    r"\mathbf{F} = \mathbf{F}_L - \mathbf{K}_{fs} \cdot \mathbf{u}_s"
+    r" + \mathbf{k}_F \cdot \mathbf{u}_s \qquad \mathbf{d} = \mathbf{d}_x + \mathbf{d}_s"
 )
 
 #: Je Schnittgroesse im Raum ihre Einheit -- Kraefte in kN, Momente in kNm.
@@ -165,6 +172,13 @@ def _ansaetze(p: Protokoll, art: Art, e: Ergebnis, modell: System) -> None:
         p.ansatz(st.LASTEN_LATEX, titel=s.lasten, name="Arbeitsgleiche Knotenkräfte")
     p.ansatz(GLEICHUNGSSYSTEM_LATEX, titel=T("Gesamtsteifigkeitsmatrix und Gleichungssystem"),
              name="Gleichungssystem der Steifigkeitsmethode")
+    if any(isinstance(l, Lagerverschiebung) for f in modell.lastfaelle for l in f.lasten):
+        p.ansatz(VORGEGEBEN_LATEX, titel=T("Lager, die sich verschieben oder drehen"),
+                 name="Vorgegebene Verschiebungen der Lager")
+        p.text(T("Ein Lager, das sich verschiebt oder dreht, gibt diese Verschiebung u_s vor. "
+                 "Hält es fest, geht sie über die Steifigkeit der Stäbe als Last −K_fs · u_s "
+                 "ein, und die Enden der Stäbe verschieben sich um d_s mehr. An einer Feder "
+                 "verschiebt sich ihr Fusspunkt: sie zieht mit k_F · u_s."))
     if any(t.gelenk_a or t.gelenk_b for t in e.teilstaebe):
         p.text(s.gelenk)
     unbestimmt = e.unbestimmt()
@@ -189,6 +203,9 @@ def teilname(e: Ergebnis, teil) -> str:
 
 def unbekannte(p: Protokoll, e: Ergebnis) -> None:
     n = len(e.unbekannte)
+    if not n:
+        p.text(T("Keine Unbekannte – jeder Knoten ist ganz gehalten."))
+        return
     if n > UNBEKANNTE_MIT_MATRIX:
         p.text(T("{n} Unbekannte.", n=n))
         return
@@ -222,11 +239,25 @@ def kopf_eines_falls(p: Protokoll, befund: "Systembefund", fall) -> None:
         k = next(k for k in modell.kombinationen if k.name == fall.name)
         p.text(" + ".join(f"{beiwert:g} · {lf}" for lf, beiwert in k.faktoren.items())
                or T("Keine Beiwerte – die Kombination ist leer."))
-    if len(befund.ergebnis.unbekannte) <= UNBEKANNTE_MIT_MATRIX:
+    if fall.vorgegeben:
+        _vorgegeben(p, befund.ergebnis.art, fall)
+    if 0 < len(befund.ergebnis.unbekannte) <= UNBEKANNTE_MIT_MATRIX:
         p.gleichung(r"\mathbf{F} = " + matrix_latex([[f] for f in fall.F], 1e-3)
                     + r" \qquad \mathbf{x} = \mathbf{K}^{-1} \cdot \mathbf{F} = "
                     + matrix_latex([[x] for x in fall.x], 1.0),
                     titel=T("Lastvektor (kN, kNm) und Lösung (m, rad)"))
+
+
+def _vorgegeben(p: Protokoll, art: Art, fall: Fall) -> None:
+    """Je Knoten, dessen Lager sich in diesem Fall bewegt, um wie viel -- in mm und mrad."""
+    n = len(art.verschiebungen)
+    zeilen = [[knoten, *(Mathe(fest(u * 1e3, 2)) for u in werte[:n]),
+               *(Mathe(fest(phi * 1e3, 3)) for phi in werte[n:])]
+              for knoten, werte in fall.vorgegeben.items()]
+    p.tabelle([T("Knoten"), *(Mathe(rf"u_{{s,{a}}}\ [\mathrm{{mm}}]") for a, _ in art.verschiebungen),
+               *(Mathe(rf"\varphi_{{s,{a}}}\ [\mathrm{{mrad}}]" if a else r"\varphi_s\ [\mathrm{mrad}]")
+                 for a, _ in art.drehungen)],
+              zeilen, titel=T("Vorgegebene Verschiebungen der Lager"))
 
 
 def _verschiebungen(p: Protokoll, art: Art, befund: "Systembefund", fall: Fall) -> None:

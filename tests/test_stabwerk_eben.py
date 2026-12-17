@@ -36,6 +36,8 @@ UEBERTRAGUNG = {
                     "projiziert": lambda r: r.projiziert},
     eben.Knotenlast: {"knoten": lambda r: r.knoten, "Fx": lambda r: r.F[0],
                       "Fz": lambda r: r.F[2], "M": lambda r: -r.M[1]},
+    eben.Lagerverschiebung: {"knoten": lambda r: r.knoten, "ux": lambda r: r.u[0],
+                             "uz": lambda r: r.u[2], "phi": lambda r: -r.phi[1]},
     eben.System: {"knoten": lambda r: len(r.knoten), "staebe": lambda r: len(r.staebe),
                   "lager": lambda r: len(r.lager), "lastfaelle": lambda r: len(r.lastfaelle),
                   "kombinationen": lambda r: r.kombinationen},
@@ -48,19 +50,21 @@ STAB = eben.Stab("S1", "K1", "K2", EA=4e9, EI=3e7, traegt=False, gelenk_a=True, 
 STABLAST = eben.Stablast("S1", Lastart.EINZELLAST, 2e3, 4e3, eben.Lastrichtung.WAAGRECHT,
                          von=0.5, bis=2.0, projiziert=True)
 KNOTENLAST = eben.Knotenlast("K2", Fx=1e3, Fz=-2e3, M=3e3)
+VERSCHIEBUNG = eben.Lagerverschiebung("K2", ux=1e-3, uz=-2e-3, phi=3e-3)
 KOMBINATION = Kombination("K", {"G": 1.35})
 SYSTEM = eben.System(knoten=[eben.Knoten("K1", 0.0, 0.0), KNOTEN], staebe=[STAB],
-                     lager=[LAGER], lastfaelle=[Lastfall("G", [STABLAST, KNOTENLAST])],
+                     lager=[LAGER], lastfaelle=[Lastfall("G", [STABLAST, KNOTENLAST, VERSCHIEBUNG])],
                      kombinationen=[KOMBINATION])
 
 
 def _im_raum():
     """Je Klasse der Ebene ihr Beispiel und sein Gegenstück im Raum."""
     raum = eben.im_raum(SYSTEM)
-    stablast, knotenlast = raum.lastfaelle[0].lasten
+    stablast, knotenlast, verschiebung = raum.lastfaelle[0].lasten
     return {eben.Knoten: (KNOTEN, raum.knoten[1]), eben.Lager: (LAGER, raum.lager[0]),
             eben.Stab: (STAB, raum.staebe[0]), eben.Stablast: (STABLAST, stablast),
-            eben.Knotenlast: (KNOTENLAST, knotenlast), eben.System: (SYSTEM, raum)}
+            eben.Knotenlast: (KNOTENLAST, knotenlast),
+            eben.Lagerverschiebung: (VERSCHIEBUNG, verschiebung), eben.System: (SYSTEM, raum)}
 
 
 def _in_der_ebene(klasse, feld, wert):

@@ -5,6 +5,74 @@ gelernt wurde, steht in [[Entwicklung]].
 
 ---
 
+## Balkensystem analytisch (Plan vom 2026-12-17)
+
+Vom Benutzer am 2026-12-17 gewünscht und als Plan freigegeben: das
+2D-Balkensystem ohne Zahlen. Knoten auf Vielfachen von L, je Stab ein
+Vielfaches von EI und EA oder ∞, Lasten als Vielfache von q (auch Trapez
+und Dreieck), F und M, Federn k und k_φ. Die Ergebnisse sind Formeln – N,
+V, M, u_x, u_z, φ –, beim einfachen Balken in der Mitte qL²/8; die Stelle
+eines Extremwerts nur, wo sie nicht vom Verhältnis zweier Zeichen abhängt.
+«Vereinfachen» drückt alles in EI oder EA aus (EA = a·EI/L²) und alle
+Lasten in q, F oder M (F = b·qL), oder lässt es allgemein. Freigegeben wird
+erst auf sein Wort, als Fassung 1.3.
+
+Entschieden (Benutzer, 2026-12-17): Dateien ohne Datenfassung gehen nicht
+mehr auf, mit klarer Meldung; ein neuer Stab hat 1·EI und 1·EA, ∞ ist
+starr; die aufgezwungene Verschiebung ist eine Last in einem Lastfall –
+mit Zahlen in mm und rad (Vorgabe 1 und 1), analytisch als Faktor·L und in
+rad (Vorgabe 0.001), ohne eigene Zeichen; der Name «Balkensystem
+analytisch» (en «Analytical beam system», fr «Système de poutres
+analytique», it «Sistema di travi analitico»). Festgelegt im Plan: Achsen
+wie im Balkensystem (x rechts, z oben); Lastfälle und Kombinationen wie
+dort; Eingaben als Brüche («1/3», «0.25», «1/3 + 1/4»), gespeichert als
+Text; ohne Bettung, Linienlager, Eigengewicht und Linienmomente – ihre
+Lösung ist kein Polynom, oder es fehlt das Material.
+
+- [x] **Teil A – Lager, die sich verschieben oder drehen; Datenfassung 2.**
+      Siehe [[Entwicklung]], 2026-12-17.
+- [ ] **Teil B – exakte Algebra**, `opencivil/algebra/`, ohne fremde
+      Pakete: `Zahl` (Brüche mit Quadratwurzeln, für schräge Stäbe √2·L;
+      exaktes Vorzeichen), `Polynom` in mehreren Veränderlichen mit ggT über
+      eine primitive Restfolge, `Quotient` immer gekürzt, mit Grenzwert
+      Ω → ∞ und sicherem Vorzeichen, `nullstellen` (rational exakt,
+      quadratisch als Wurzel, sonst Sturm und «≈ 0.4226»). Wird die
+      allgemeine Rechnung zu gross, sagt es eine Meldung, statt dass die
+      Seite hängt.
+- [ ] **Teil C – die Rechnung**, `opencivil/analytisch/`: ohne Einheiten
+      mit L = 1 und EI = 1; allgemein bleiben α = EA·L²/EI, κ = k·L³/EI,
+      κ_φ = k_φ·L/EI, jedes ∞ ist Ω → ∞. Steifigkeitsverfahren wie im
+      Balkensystem, Ersatzlasten exakt integriert, Gauss über `Quotient`
+      mit je Lastfall und Zeichen einer rechten Seite. `stabwerk/verlauf.py`
+      für jede Art von Koeffizient tauglich machen; die Zahlen des
+      Balkensystems bleiben Byte für Byte.
+- [ ] **Teil D – Formeln, Extremstellen, Herleitung**: Ausgabe wieder in
+      EI, EA, k, k_φ oder in der Bezugsgrösse, LaTeX und Klartext; die
+      Stelle nur, wenn die Glieder aller Zeichen bloss um Zahlen
+      auseinanderliegen; «Grösst-/Kleinstwert» nur bei sicherem Vorzeichen;
+      Herleitung wie im Balkensystem bis zur exakten Gleichgewichtsprobe;
+      im allgemeinen Fall sagt die Zeichnung, womit sie gezeichnet ist.
+- [ ] **Teil E, F – Projekt, Anbindung, Seite, Datenfassung 3**:
+      `projekt/balkensystem_analytisch.py` mit eigenen Klassennamen,
+      Feldart «bruch», `MitStaeben` geteilt in Geometrie und
+      Querschnitt/Material, Bauteilart `BALKENSYSTEM_ANALYTISCH` mit
+      Vorsilbe «y»; die Seite aus dem Zeichenfenster des Balkensystems mit
+      Raster in Bruchteilen von L, `analytisch.js` mit «Vereinfachen»,
+      `an_eigenschaften.js`, u_x und u_z als neue Diagramme.
+- [ ] **Teil G – Sprachen, Beispiele, Notizen**: jeder Satz in vier
+      Sprachen, Lexikon (Dehnsteifigkeit, Wegfeder, Drehfeder,
+      Lagerverschiebung, dehnstarr, biegestarr), vier Beispiele, ein System
+      in «Jeder Nachweis einmal», README.
+- [ ] **Gesehen bei Teil A, nicht Teil des Plans: die Kopfzeile zählt die
+      Meldungen eines Balkensystems nicht.** Hält bei einer Lagerverdrehung
+      kein Lager die Drehung oder ist ein System beweglich, meldet das
+      System es rot; oben steht trotzdem «alle Nachweise erfüllt». Die
+      Kopfzeile zählt Nachweise, fehlende Eingaben und falsche Einträge,
+      nicht die Meldungen der Rechnung (`app.js`, Zustand oben). Vorschlag:
+      eine rote Meldung der Rechnung zählt wie ein falscher Eintrag.
+
+---
+
 ## Schritt 8 – Herleitung und Bericht in vier Sprachen (Plan vom 2026-12-17)
 
 Vom Benutzer am 2026-12-17 freigegeben, mit den Empfehlungen. Übersetzt

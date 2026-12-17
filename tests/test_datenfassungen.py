@@ -5,10 +5,12 @@ Die Form einer Datei von heute ist je Datenfassung eingefroren,
 ``tests/datenfassungen/form/<n>.json`` (:meth:`Mappe.form`). Weicht sie ab,
 ist eine neue Datenfassung mit ihrem Uebergang faellig, und der Test sagt,
 was sich geaendert hat. Im Archiv, ``tests/datenfassungen/archiv/<n>/``,
-liegen Dateien jeder Datenfassung, auch eine echte von vor der ersten: jede
-geht auf, baut und behaelt jeden Wert. Wie eine aus einer aelteren
-aufgeht, steht unter ``tests/datenfassungen/hochgebracht/<n>/``, was das
-Oeffnen an ihr anpasst, in ``tests/datenfassungen/angepasst.txt``.
+liegen Dateien jeder Datenfassung: jede geht auf, baut und behaelt jeden
+Wert. Wie eine aus einer aelteren aufgeht, steht unter
+``tests/datenfassungen/hochgebracht/<n>/``, was das Oeffnen an ihr
+anpasst, in ``tests/datenfassungen/angepasst.txt``. Eine Datei ohne
+Nummer, von vor der ersten, geht seit der Datenfassung 2 nicht mehr auf
+(Benutzer, 2026-12-17): bis dahin lag im Archiv auch eine echte.
 
     python3 -m tests.test_datenfassungen                 # pruefen
     python3 -m tests.test_datenfassungen --uebernehmen   # festhalten
@@ -135,18 +137,17 @@ class TestForm(unittest.TestCase):
               f"python3 -m tests.test_datenfassungen --uebernehmen."))
 
     def test_jede_datenfassung_ist_festgehalten(self):
-        """Mit Form und Archiv -- ab der ersten; die Dateien ohne Nummer haben keine Form."""
+        """Mit Form und Archiv -- ab der ersten: eine Datei ohne Nummer geht nicht mehr auf."""
         for fassung in range(1, DATENFASSUNG + 1):
             self.assertTrue(formdatei(fassung).exists(), fassung)
-        for fassung in range(DATENFASSUNG + 1):
             self.assertTrue(list((ARCHIV / str(fassung)).glob("*.json")), fassung)
 
     def test_nur_der_letzte_uebergang_liest_mit_dem_code_von_heute(self):
         """
-        Der Uebergang 0 → 1 liest mit dem Modell von heute. Mit Datenfassung 2
-        schriebe er deren Form unter der Nummer 1 -- dann den Benutzer fragen,
-        ob er eingefroren wird oder Dateien ohne Nummer nicht mehr aufgehen
-        (Plan vom 2026-12-04, Punkt 19).
+        Einer, der mit dem Modell von heute liest, schriebe mit einer neueren
+        Datenfassung deren Form unter seiner Nummer -- dann den Benutzer
+        fragen, ob er eingefroren wird oder Dateien seiner Datenfassung nicht
+        mehr aufgehen. So entschied er am 2026-12-17 fuer die ohne Nummer.
         """
         for von, uebergang in enumerate(UEBERGAENGE[:-1]):
             self.assertFalse(uebergang.mit_heutigem_code, (
@@ -262,10 +263,18 @@ class TestHochbringen(unittest.TestCase):
         heute = Mappe([Projekt.beispiel()]).als_dict()
         self.assertEqual(hochbringen(heute), (heute, []))
 
-    def test_ein_einzelnes_projekt_von_frueher_wird_eine_mappe(self):
-        """So stehen die Dateien bis 2026-11-20 da -- und die Ablage im Browser."""
-        alt = Projekt.beispiel().als_dict()
-        self.assertEqual(hochbringen(alt), ({"datenfassung": DATENFASSUNG, "projekte": [alt]}, []))
+    def test_eine_ohne_nummer_geht_nicht_auf(self):
+        """
+        Gespeichert vor dem 2026-12-04 -- eine Mappe, ein einzelnes Projekt wie
+        bis 2026-11-20 --, oder keine Datei des Werkzeugs: die Meldung sagt,
+        wie sie doch aufgeht (Benutzer, 2026-12-17).
+        """
+        projekt = Projekt.beispiel().als_dict()
+        for alt in (projekt, {"projekte": [projekt]}, {}, {"einkaufsliste": ["Brot"]}):
+            with self.subTest(alt=list(alt)), self.assertRaisesRegex(
+                    ProjektFehler, "^Diese Datei trägt keine Datenfassung: sie ist vor dem 4. "
+                                   "Dezember 2026 gespeichert.*Fassung 1.2 öffnet sie noch"):
+                Mappe.oeffnen(alt)
 
     def test_was_keine_mappe_ist_meldet_das_lesen(self):
         for fremd in ([1, 2], "text", None):

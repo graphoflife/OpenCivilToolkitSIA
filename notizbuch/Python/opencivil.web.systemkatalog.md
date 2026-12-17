@@ -1,5 +1,5 @@
 ---
-erzeugt: 014048248b62
+erzeugt: b6484a112105
 art: modul
 tags: [modul]
 ---
@@ -42,6 +42,16 @@ wählt: eine Kraft immer, ein Moment nur, wo `rechnung` um mehr als eine
 Achse dreht ([[opencivil.stabwerk.art#Art|drehungen]]) – in der
 Ebene dreht jedes um dieselbe. Bis 2026-12-11 schrieb die Seite diese
 Regel dreimal selbst, «Kraft oder im Raum».
+
+### _knotenlastangaben
+
+```python
+def _knotenlastangaben(rechnung: type) -> Dict[str, Callable[[Any], Any]]
+```
+
+Was eine Art einer Last an einem Knoten mehr sagt als ihr Wort – wie
+[[opencivil.web.systemkatalog#_lastangaben|_lastangaben]]: `kraft` heisst, sie wirkt entlang einer Richtung
+und nicht um eine Achse, auch wenn ein Lager sich so verschiebt.
 
 ### _bezug
 

@@ -17,16 +17,17 @@ einem Knoten als Vektor, ein Profil, das sich um beide Achsen biegt.
 from __future__ import annotations
 
 import math
-from typing import TYPE_CHECKING
+from typing import TYPE_CHECKING, Union
 
 from opencivil.projekt.aufbau.balkensystem import (
     Modell, Uebersetzung, stabquerschnitt_von, stabwerk_bauen,
 )
 from opencivil.projekt.aufbau.kern import Aufbau, Bauteil
-from opencivil.projekt.balkensystem import Knotenlastart
 from opencivil.projekt.balkensystem3d import Balkensystem3dEintrag, RaumknotenlastEintrag
 from opencivil.projekt.staebe import MATERIAL_DES_QUERSCHNITTS
-from opencivil.stabwerk.modell import Knoten, Knotenlast, Lager, Stab, Stablast, System
+from opencivil.stabwerk.modell import (
+    Knoten, Knotenlast, Lager, Lagerverschiebung, Stab, Stablast, System,
+)
 from opencivil.stabwerk.raum import ACHSEN, mal
 from opencivil.stabwerk.rechnung import Balkensystem3d
 
@@ -44,12 +45,16 @@ def modell_von(eintrag: Balkensystem3dEintrag) -> Modell:
     return u.modell(System, Knoten, staebe, lager)
 
 
-def _knotenlast(p: RaumknotenlastEintrag, wert: float) -> Knotenlast:
-    """Eine Kraft in ihre Richtung oder ein Moment um sie -- in den Achsen des Systems."""
+def _knotenlast(p: RaumknotenlastEintrag, wert: float) -> Union[Knotenlast, Lagerverschiebung]:
+    """
+    Eine Kraft in ihre Richtung oder ein Moment um sie -- oder ein Lager, das
+    sich so verschiebt oder dreht --, in den Achsen des Systems.
+    """
     vektor = mal(wert, p.richtung.vektor(ACHSEN))
-    if p.art is Knotenlastart.MOMENT:
-        return Knotenlast(p.knoten, M=vektor)
-    return Knotenlast(p.knoten, F=vektor)
+    if p.art.zwang:
+        return (Lagerverschiebung(p.knoten, phi=vektor) if p.art.dreht
+                else Lagerverschiebung(p.knoten, u=vektor))
+    return Knotenlast(p.knoten, M=vektor) if p.art.dreht else Knotenlast(p.knoten, F=vektor)
 
 
 def bauen(art: "Bauteilart", eintrag: Balkensystem3dEintrag, aufbau: Aufbau) -> Bauteil:

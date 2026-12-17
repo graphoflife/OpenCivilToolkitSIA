@@ -1,5 +1,5 @@
 ---
-erzeugt: d8fa1d2de42a
+erzeugt: 255536b648e0
 art: modul
 tags: [modul]
 ---
@@ -636,7 +636,6 @@ Die Werte eines Glieds, hergeleitet – und seine Zeile der Tabelle.
 - [[opencivil.nachweis.schiefe_biegung]]
 - [[opencivil.nachweis.schubwandnachweis]]
 - [[opencivil.projekt.aufbau.querschnittsanalyse]]
-- [[opencivil.projekt.frueher]]
 - [[opencivil.projekt.spannglieder]]
 - [[opencivil.querschnitt.analyse]]
 - [[opencivil.spannungsanalyse.bild]]

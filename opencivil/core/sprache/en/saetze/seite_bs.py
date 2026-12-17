@@ -146,12 +146,6 @@ SAETZE: Dict[str, str] = {
         "Choose [Lastfall:a] or a combination under “Static analysis”.",
     "Verschiedene Arten – ihre Werte einzeln bearbeiten.":
         "Different types – edit their values individually.",
-    (
-        "Verteilt liegt eine Last auf der ganzen Linie; einzeln dort, wo geklickt wird, oder an "
-        "einem Knoten"):
-        (
-            "A distributed [Last:sg] lies on the whole line; a single one where you click, or at "
-            "[Knoten:a]"),
     "Wert am Ende der Linie – leer: wie am Anfang":
         "Value at the end of the line – empty: as at the start",
     (
@@ -351,4 +345,21 @@ SAETZE: Dict[str, str] = {
     "– kein Stab –": "– no [Stab:sg] –",
     "– kein Stab: noch kein Querschnitt –": "– no [Stab:sg]: no [Querschnitt:sg] yet –",
     "– noch kein Material im System –": "– no [Material:sg] in the system yet –",
+    "Ein Lager, das sich verschiebt oder dreht, gehört an einen Knoten – dort klicken.":
+        "[Auflager:A] that moves or rotates belongs at [Knoten:a] – click there.",
+    "Eine Lagerverdrehung positiv im Gegenuhrzeigersinn":
+        "A [Auflager:sg] [Verdrehung:sg] is positive counter-clockwise",
+    "Eine Lagerverdrehung positiv im Rechtssinn um ihre Drehachse":
+        (
+            "A [Auflager:sg] [Verdrehung:sg] is positive right-handed about its [Achse:sg] of "
+            "[Verdrehung:sg]"),
+    (
+        "Verteilt liegt eine Last auf der ganzen Linie; einzeln dort, wo geklickt wird, oder an "
+        "einem Knoten. Ein Lager, das sich verschiebt oder dreht, an seinem Knoten."):
+        (
+            "A distributed [Last:sg] lies on the whole line; a single one where you click, or at "
+            "[Knoten:a]. [Auflager:A] that moves or rotates, at its [Knoten:sg]."),
+    "{was}: auf eine Linie klicken": "{was}: click on a line",
+    "{was}: auf eine Linie oder einen Knoten klicken": "{was}: click on a line or [Knoten:a]",
+    "{was}: auf einen Knoten mit Lager klicken": "{was}: click on [Knoten:a] with [Auflager:a]",
 }

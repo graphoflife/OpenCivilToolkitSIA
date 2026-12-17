@@ -22,7 +22,7 @@ import {
   VAR, gemeinsam, mitVar, wahlBlock, wahlSchalter,
 } from './bausteine.js';
 import {
-  knotenlastart, lastart, lastVon, materialname, systemkatalog,
+  knotenlastart, lastart, lastVon, materialname, systemkatalog, werkzeuglastart, werkzeuglastarten,
 } from './bs_teile.js';
 import { texte } from './bs_texte.js';
 import {
@@ -159,10 +159,10 @@ function materialWahl(art, z, bringt, gewaehlt, setzen) {
 function lastFelder(a, wert, setzen, ort) {
   const amKnoten = ort === 'knoten';
   const aufLinie = ort === 'linie';
-  const art = (amKnoten ? knotenlastart : lastart)(a.bs.art, wert('art'));
+  const art = (amKnoten ? knotenlastart : aufLinie ? lastart : werkzeuglastart)(a.bs.art, wert('art'));
   const alle = systemkatalog(a.bs.art, 'richtungen');
   const knotenrichtungen = systemkatalog(a.bs.art, 'knotenrichtungen');
-  const richtungen = amKnoten ? alle.filter((x) => knotenrichtungen.includes(x.wert)) : alle;
+  const richtungen = amKnoten || art.zwang ? alle.filter((x) => knotenrichtungen.includes(x.wert)) : alle;
   const wertFeld = amKnoten ? 'wert' : 'wert_a';
   const text = texte(a.bs.art);
   return [
@@ -172,7 +172,7 @@ function lastFelder(a, wert, setzen, ort) {
     })) : null,
     cadZeile(art.verteilt ? t('Anfang') : t('Wert'), zahlfeldMitVar({
       wert: wert(wertFeld), schritt: 5,
-      titel: art.kraft ? t('Positiv in Pfeilrichtung') : text.momentsinn,
+      titel: art.kraft ? t('Positiv in Pfeilrichtung') : art.zwang ? text.drehsinn : text.momentsinn,
       beiAenderung: setzen(wertFeld),
     }), art.einheit),
     art.verteilt ? cadZeile(t('Ende'), zahlfeldMitVar({
@@ -187,6 +187,22 @@ function lastFelder(a, wert, setzen, ort) {
       ? schalterzeile(t('projiziert'), jaNein(wert('projiziert'), setzen('projiziert'),
         text.projiziert), t('je m Projektion')) : null,
   ];
+}
+
+/**
+ * Wechselt das Werkzeug «Last» zwischen einer Last und einem Lager, das sich
+ * bewegt, beginnt der Wert bei der Vorgabe der neuen Art -- 1 mm, 1 rad
+ * (Benutzer, 2026-12-17) oder wie eine neue Last --, und die Richtung ist
+ * eine, die es an einem Knoten gibt: 10 kN/m würden sonst 10 mm.
+ */
+function lastartWechseln(a, v, wert) {
+  const vorher = werkzeuglastart(a.bs.art, v.art);
+  const neu = werkzeuglastart(a.bs.art, wert);
+  if (Boolean(vorher?.zwang) === Boolean(neu.zwang)) return;
+  const vorlage = ausVorlage(a.bs.klassen.stablast);
+  v.wert_a = neu.zwang ? neu.vorgabe : vorlage.wert_a;
+  v.wert_b = vorlage.wert_b;
+  if (!systemkatalog(a.bs.art, 'knotenrichtungen').includes(v.richtung)) v.richtung = vorlage.richtung;
 }
 
 /** Die Felder für das, was ein Werkzeug als Nächstes anlegt. */
@@ -207,18 +223,19 @@ export function neuEigenschaften(a, werkzeug) {
         vorgabeMaterial(a, z), (w) => { v.material = w; neu(); })) : null,
     ];
   } else if (werkzeug === 'last') {
-    const { wert, setzen } = vorgabe(a, a.bs.vorgaben.last);
+    const v = a.bs.vorgaben.last;
+    const { wert, setzen } = vorgabe(a, v);
     // Der Lastfall steht oben neben «Last»; hier nur, wenn keiner gewählt ist.
     inhalt = [
       aktiverLastfall(a.bs) ? null : el('p.cad-hinweis-klein', {
         text: t('Kein Lastfall gewählt – oben neben «Last» einen wählen.'),
       }),
       wahlBlock(t('Art'), wahlSchalter({
-        werte: systemkatalog(a.bs.art, 'lastarten').map((x) => ({
+        werte: werkzeuglastarten(a.bs.art).map((x) => ({
           wert: x.wert, beschriftung: x.beschriftung, titel: t('{art} in {einheit}', { art: x.beschriftung, einheit: x.einheit }),
         })),
-        gewaehlt: wert('art'), setzen: setzen('art'), klasse: '.ist-umbruch',
-        titel: t('Verteilt liegt eine Last auf der ganzen Linie; einzeln dort, wo geklickt wird, oder an einem Knoten'),
+        gewaehlt: wert('art'), setzen: (w) => { lastartWechseln(a, v, w); setzen('art')(w); }, klasse: '.ist-umbruch',
+        titel: t('Verteilt liegt eine Last auf der ganzen Linie; einzeln dort, wo geklickt wird, oder an einem Knoten. Ein Lager, das sich verschiebt oder dreht, an seinem Knoten.'),
       })),
       ...lastFelder(a, wert, setzen, null),
     ];

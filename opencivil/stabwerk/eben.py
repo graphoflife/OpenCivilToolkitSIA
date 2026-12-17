@@ -29,7 +29,8 @@ Ein Knoten ``(x, z)`` liegt bei ``(x, 0, z)``; ``EI`` wird ``EI_y``,
 ``EI_z`` und ``GI_T`` bleiben null, und ein Linienlager quer haelt in z des
 Stabs. Ein Lager haelt die Drehung um y. Eine Kraft bleibt, wohin sie
 zeigt -- quer heisst quer in z des Stabs --, ein Moment im
-Gegenuhrzeigersinn dreht um ``-y``. Was die Ebene nicht kennt, bleibt
+Gegenuhrzeigersinn dreht um ``-y``, ebenso die Drehung eines Lagers, das
+sich bewegt (:class:`Lagerverschiebung`). Was die Ebene nicht kennt, bleibt
 null; die :data:`~opencivil.stabwerk.art.EBENE` rechnet es nicht.
 """
 
@@ -163,7 +164,23 @@ class Knotenlast:
         return replace(self, Fx=self.Fx * faktor, Fz=self.Fz * faktor, M=self.M * faktor)
 
 
-Last = Union[Stablast, Knotenlast]
+@dataclass(frozen=True)
+class Lagerverschiebung:
+    """
+    Ein Lager, das sich verschiebt und dreht, in den Achsen des Systems: m, m
+    und rad, die Drehung im Gegenuhrzeigersinn (:class:`modell.Lagerverschiebung`).
+    """
+
+    knoten: str
+    ux: float = 0.0
+    uz: float = 0.0
+    phi: float = 0.0
+
+    def mal(self, faktor: float) -> "Lagerverschiebung":
+        return replace(self, ux=self.ux * faktor, uz=self.uz * faktor, phi=self.phi * faktor)
+
+
+Last = Union[Stablast, Knotenlast, Lagerverschiebung]
 
 
 @dataclass
@@ -206,6 +223,9 @@ def _last_im_raum(last: Last) -> modell.Last:
     """
     if isinstance(last, Knotenlast):
         return modell.Knotenlast(last.knoten, F=(last.Fx, 0.0, last.Fz), M=(0.0, -last.M, 0.0))
+    if isinstance(last, Lagerverschiebung):
+        return modell.Lagerverschiebung(last.knoten, u=(last.ux, 0.0, last.uz),
+                                        phi=(0.0, -last.phi, 0.0))
     richtung = _RICHTUNG_IM_RAUM[last.richtung] if last.art.kraft else modell.Richtung.QUER_Y
     return modell.Stablast(last.stab, last.art, last.wert_a, last.wert_b, richtung, last.von,
                            last.bis, last.projiziert)

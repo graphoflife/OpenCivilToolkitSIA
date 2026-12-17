@@ -377,8 +377,6 @@ SAETZE: Dict[str, str] = {
     "Reibungswinkel φ'_k": "[Reibungswinkel:Sg] φ'_k",
     "Richtung 1": "Direction 1",
     "Richtung 2": "Direction 2",
-    "Richtungen {winkel} – der neue Schalter «Richtungen» steht auf «von Hand».":
-        "Directions {winkel} – le nouveau sélecteur « Directions » est sur « à la main ».",
     "Rippe oben b_o": "[Rippe:Sg], en haut b_o",
     "Rippe unten b_u": "[Rippe:Sg], en bas b_u",
     "Rippen n": "[Rippe:Pl] n",
@@ -505,7 +503,6 @@ SAETZE: Dict[str, str] = {
             "D = {self.D:g} mm."),
     "das gewählte Material gibt es nicht mehr – eines wählen":
         "[Material:le] choisi n’existe plus – en choisir un",
-    "den Wänden": "[Wand:les]",
     (
         "der Fuss liegt in {fuss:g} m, die Schichten reichen bis {bis:g} m – unter dem Fuss fehlt "
         "noch Boden, der ihn trägt."):
@@ -520,7 +517,6 @@ SAETZE: Dict[str, str] = {
             " autre."),
     "der Querschnitt «{q.name}»: {grund.args[0]}":
         "[Querschnitt:le] « {q.name} » : {grund.args[0]}",
-    "der Wand": "[Wand:le]",
     "die Abrostung Δt = {self.dt:g} mm frisst den ganzen Stab ⌀ {self.d_a:g} mm.":
         "[Abrostung:le] Δt = {self.dt:g} mm ronge entièrement [Stab:le] ⌀ {self.d_a:g} mm.",
     "die Abrostung Δt = {self.dt:g} mm frisst die ganze Wand t = {self.t_r:g} mm.":
@@ -562,21 +558,8 @@ SAETZE: Dict[str, str] = {
         (
             "[Stab:les] n’ont pas la place – D/2 = {radius:g} mm ne suffit pas pour "
             "[Betonüberdeckung:le], la spirale et la moitié [Stab:du]."),
-    (
-        "die Wand '{wand}' nimmt eine Querschnittsanalyse, die es nicht gibt – aus ihr lässt sich "
-        "kein Kern bauen."):
-        (
-            "[Wand:le] « {wand} » utilise [Querschnittsanalyse:un] qui n’existe pas – on ne peut "
-            "en construire [Kern:aucun]."),
     "die Wand t = {self.t_r:g} mm ist zu dick für ein Rohr mit d_a = {self.d_a:g} mm.":
         "[Wand:le] t = {self.t_r:g} mm est trop épaisse pour [Rohr:un] de d_a = {self.d_a:g} mm.",
-    (
-        "die Wände haben verschiedene η_EI ({werte}), ein Kern hat eines je Geschoss – in der "
-        "Datei allen Wänden dasselbe geben."):
-        (
-            "[Wand:les] ont des η_EI différents ({werte}), [Kern:un] en a un par [Geschoss:sg] – "
-            "dans [Datei:le], donner la même valeur à toutes [Wand:les]."),
-    "die Wände von früher lassen sich nicht lesen.": "[Wand:les] d’avant ne peuvent pas être lues.",
     "die gewählte Querschnittsanalyse gibt es nicht mehr – eine andere wählen":
         "[Querschnittsanalyse:le] choisie n’existe plus – en choisir une autre",
     (
@@ -1530,4 +1513,16 @@ SAETZE: Dict[str, str] = {
         "la cote « {mass} » n’existe pas pour « {vorlage} ». Sont possibles : {moeglich}.",
     "einen Kennwert «{kennwert}» gibt es nicht. Möglich sind: {moeglich}.":
         "la caractéristique « {kennwert} » n’existe pas. Sont possibles : {moeglich}.",
+    (
+        "Diese Datei trägt keine Datenfassung: sie ist vor dem 4. Dezember 2026 gespeichert, vor "
+        "Fassung 1.0 des Werkzeugs, oder stammt nicht von ihm. So alte Dateien öffnet es nicht "
+        "mehr. Fassung 1.2 öffnet sie noch: dort öffnen und speichern, dann geht sie auch hier "
+        "auf."):
+        (
+            "Ce [Datei:sg] ne porte aucune version des données : il a été enregistré avant le 4 "
+            "décembre 2026, avant la version 1.0 de l’outil, ou ne provient pas de lui. L’outil "
+            "n’ouvre plus des [Datei:pl] aussi anciens. La version 1.2 l’ouvre encore : l’ouvrir "
+            "et l’enregistrer là-bas, il s’ouvrira alors aussi ici."),
+    "Lagerverdrehung": "[Verdrehung:Sg] [Auflager:de]",
+    "Lagerverschiebung": "[Verschiebung:Sg] [Auflager:de]",
 }

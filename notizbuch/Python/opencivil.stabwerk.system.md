@@ -1,5 +1,5 @@
 ---
-erzeugt: 7e81ede4da54
+erzeugt: 66a4765c5aae
 art: modul
 tags: [modul]
 ---
@@ -305,6 +305,22 @@ je Drehachse eine Drehung oder ein Moment.
 - `bettung: Dict[str, Werte]` – Je gebetteten Stab die Summe der Bettungskraefte auf das Tragwerk – ebenso.
 - `lastsumme: Werte`
 - `gleichgewicht: Werte` – Was in den Summen der Kraefte und der Momente um den Ursprung uebrig bleibt – null bis auf Rundung.
+- `vorgegeben: Dict[str, Werte] = field(default_factory=dict)` – Je Knoten, dessen Lager sich in diesem Fall verschiebt oder dreht, um wie viel – in den Achsen der Art ([[opencivil.stabwerk.modell#Lagerverschiebung|Lagerverschiebung]]).
+
+### _Rechts
+
+```python
+@dataclass
+class _Rechts
+```
+
+Was ein Fall auf die rechte Seite gibt, und was die Auswertung davon wieder braucht.
+
+- `F: List[float]`
+- `teile: List[Tuple[st3.Lasten, List[float], List[float]]]` – Je Teilstab seine Lasten, ihre arbeitsgleichen Knotenkraefte und die Verschiebungen seiner Enden, die die Lager vorgeben.
+- `je_stab: Dict[str, st3.Lasten]`
+- `knotenlasten: Dict[str, Tuple[Vektor, Vektor]]`
+- `vorgegeben: Dict[str, Tuple[Vektor, Vektor]]` – Je Ort, wie weit seine Lager ihn verschieben und drehen – im System, Federn inbegriffen.
 
 ### Ergebnis
 
@@ -366,6 +382,26 @@ def rechnen(system: Any, art: Art) -> Ergebnis
 ```
 
 Ein System dieser Art, gerechnet – oder, wo das nicht geht, die Meldungen dazu.
+
+### _haelt
+
+```python
+def _haelt(wert: Vektor, fest: Sequence[Vektor], federn: Sequence[float]) -> bool
+```
+
+Ob ein Lager die Verschiebung oder Drehung `wert` vorgeben kann: was
+nicht in einer festen Richtung liegt, haelt eine Feder.
+
+### _vorgegeben_lokal
+
+```python
+def _vorgegeben_lokal(t: Teilstab, vorgegeben: Dict[str, Tuple[Vektor, Vektor]]) -> List[float]
+```
+
+Die Verschiebungen seiner Enden, die die Lager vorgeben, in seinen Achsen
+– nur was fest gehalten ist: eine Feder gibt ihren Fusspunkt vor, nicht
+den Ort. Ein Gelenkende dreht sich frei, und was er nicht traegt
+([[opencivil.stabwerk.system#Teilstab.gesperrt|Teilstab.gesperrt]]), bleibt null.
 
 ### _ende
 

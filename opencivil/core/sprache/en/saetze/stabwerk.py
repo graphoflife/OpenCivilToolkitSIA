@@ -380,4 +380,36 @@ SAETZE: Dict[str, str] = {
     "{kombination}, {stab} bei x = {x:.2f} m rechts":
         "{kombination}, {stab} at x = {x:.2f} m right",
     "in z": "in z",
+    (
+        "Ein Lager, das sich verschiebt oder dreht, gibt diese Verschiebung u_s vor. Hält es fest,"
+        " geht sie über die Steifigkeit der Stäbe als Last −K_fs · u_s ein, und die Enden der "
+        "Stäbe verschieben sich um d_s mehr. An einer Feder verschiebt sich ihr Fusspunkt: sie "
+        "zieht mit k_F · u_s."):
+        (
+            "[Auflager:A] that moves or rotates prescribes this [Verschiebung:sg] u_s. If it is "
+            "fixed, the [Verschiebung:sg] enters through the [Steifigkeit:sg] of the [Stab:pl] as "
+            "a [Last:sg] −K_fs · u_s, and the ends of the [Stab:pl] move by d_s more. At a spring,"
+            " its base moves: it pulls with k_F · u_s."),
+    "Keine Unbekannte – jeder Knoten ist ganz gehalten.":
+        "No unknowns – every [Knoten:sg] is fully held.",
+    "Lager, die sich verschieben oder drehen": "[Auflager:Pl] that move or rotate",
+    (
+        "Lagerverdrehung am Knoten {last.knoten} (Fall «{fall.name}»): dort hält kein Lager die "
+        "Drehung, fest oder mit einer Feder."):
+        (
+            "[Auflager:Sg] [Verdrehung:sg] at [Knoten:sg] {last.knoten} (case “{fall.name}”): no "
+            "[Auflager:sg] there holds the [Verdrehung:sg], fixed or with a spring."),
+    (
+        "Lagerverschiebung am Knoten {last.knoten} (Fall «{fall.name}»): dort hält kein Lager in "
+        "dieser Richtung, fest oder mit einer Feder."):
+        (
+            "[Auflager:Sg] [Verschiebung:sg] at [Knoten:sg] {last.knoten} (case “{fall.name}”): no"
+            " [Auflager:sg] there holds in this direction, fixed or with a spring."),
+    (
+        "Lagerverschiebung am Knoten {last.knoten} (Fall «{fall.name}»): dort ist kein Stab, den "
+        "sie verschiebt."):
+        (
+            "[Auflager:Sg] [Verschiebung:sg] at [Knoten:sg] {last.knoten} (case “{fall.name}”): "
+            "there is no [Stab:sg] there for it to move."),
+    "Vorgegebene Verschiebungen der Lager": "Prescribed [Verschiebung:pl] of the [Auflager:pl]",
 }

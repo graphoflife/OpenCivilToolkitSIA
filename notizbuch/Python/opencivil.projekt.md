@@ -1,5 +1,5 @@
 ---
-erzeugt: c185b85053a7
+erzeugt: 65bb9078f601
 art: modul
 tags: [modul]
 ---
@@ -114,7 +114,6 @@ geschieht erst beim Aufbau, ueber die [[opencivil.core.einheiten#Groesse|Groesse
 - [[opencivil.projekt.fallnamen]] – Die Namen der Faelle eines Bauteils – je Liste verschieden, auch als Kennung.
 - [[opencivil.projekt.felder]] – was an einem Feld einer Beschreibung steht.
 - [[opencivil.projekt.feldkatalog]] – die Felder, wie Masken, Zugang und Datenfassung sie sehen.
-- [[opencivil.projekt.frueher]] – der Uebergang 0 → 1: Dateien von vor dem 2026-12-04.
 - [[opencivil.projekt.grundbruch]] – ein Grundbruchnachweis, wie die Oberflaeche ihn beschreibt.
 - [[opencivil.projekt.lesen]] – was in einer Projektdatei stehen darf, und wie es gelesen wird.
 - [[opencivil.projekt.mappe]] – mehrere Projekte in einer Datei.

@@ -20826,6 +20826,14 @@ $$
 \mathbf{K} = \sum_{\text{Stäbe}} \mathbf{T}^{\mathsf{T}} \cdot \mathbf{k} \cdot \mathbf{T} \qquad \mathbf{K} \cdot \mathbf{x} = \mathbf{F}
 $$
 
+**Lager, die sich verschieben oder drehen**
+
+$$
+\mathbf{F} = \mathbf{F}_L - \mathbf{K}_{fs} \cdot \mathbf{u}_s + \mathbf{k}_F \cdot \mathbf{u}_s \qquad \mathbf{d} = \mathbf{d}_x + \mathbf{d}_s
+$$
+
+Ein Lager, das sich verschiebt oder dreht, gibt diese Verschiebung u\_s vor. Hält es fest, geht sie über die Steifigkeit der Stäbe als Last −K\_fs · u\_s ein, und die Enden der Stäbe verschieben sich um d\_s mehr. An einer Feder verschiebt sich ihr Fusspunkt: sie zieht mit k\_F · u\_s.
+
 Ein Gelenk gibt dem Stabende eine eigene Drehung als Unbekannte; der Knoten dreht sich unabhängig davon.
 
 > **Hinweis:** Verdrehung nicht bestimmbar, da keine Steifigkeit: K5. Alle Stäbe sind dort gelenkig angeschlossen; die Drehung ist gestrichen und null gesetzt.
@@ -21020,6 +21028,101 @@ Grösste Durchbiegung gegen die Sehne eines Stabs: L1, w = -0.36 mm bei x = 5.53
 | $\sum F_x$ | $18.000$ | $-18.000$ | $0.000$ | kN |
 | $\sum F_z$ | $-12.000$ | $12.000$ | $0.000$ | kN |
 | $\sum M_0$ | $-158.000$ | $158.000$ | $0.000$ | kNm |
+
+#### Lastfall «u\_s»
+
+**Vorgegebene Verschiebungen der Lager**
+
+| Knoten | $u_{s,x}\ [\mathrm{mm}]$ | $u_{s,z}\ [\mathrm{mm}]$ | $\varphi_s\ [\mathrm{mrad}]$ |
+| ---: | ---: | ---: | ---: |
+| K1 | $2.00$ | $-10.00$ | $1.000$ |
+| K5 | $0.00$ | $-5.00$ | $0.000$ |
+
+**Verschiebungen der Knoten**
+
+| Knoten | $u_x\ [\mathrm{mm}]$ | $u_z\ [\mathrm{mm}]$ | $\varphi\ [\mathrm{mrad}]$ |
+| ---: | ---: | ---: | ---: |
+| K1 | $2.00$ | $-6.87$ | $3.018$ |
+| K2 | $2.00$ | $-0.23$ | $-0.419$ |
+| K3 | $4.34$ | $-0.23$ | $-1.143$ |
+| K4 | $6.72$ | $-4.99$ | $-1.214$ |
+| K5 | $0.00$ | $-5.00$ | nicht bestimmbar |
+| K6 | $0.00$ | $0.00$ | $0.000$ |
+| K7 | $0.00$ | $0.00$ | $0.000$ |
+| K9 | $0.00$ | $0.00$ | $0.000$ |
+| K10 | $0.00$ | $0.00$ | $0.000$ |
+
+**Schnittgrössen an den Stabenden**
+
+| Stab | $N_{a}\ [\mathrm{kN}]$ | $V_{a}\ [\mathrm{kN}]$ | $M_{a}\ [\mathrm{kNm}]$ | $N_{b}\ [\mathrm{kN}]$ | $V_{b}\ [\mathrm{kN}]$ | $M_{b}\ [\mathrm{kNm}]$ |
+| ---: | ---: | ---: | ---: | ---: | ---: | ---: |
+| L1 | $0.0$ | $-156.3$ | $20.2$ | $0.0$ | $2.5$ | $-10.2$ |
+| L2 | $-2.5$ | $0.0$ | $-10.2$ | $-2.5$ | $0.0$ | $-10.2$ |
+| L3 | $-1.1$ | $2.3$ | $-10.2$ | $-1.1$ | $2.3$ | $0.0$ |
+| L4 | $2.5$ | $0.0$ | $0.0$ | $2.5$ | $0.0$ | $0.0$ |
+| L5 | $0.0$ | $-29.4$ | $0.0$ | $0.0$ | $-29.4$ | $-88.1$ |
+| L6 | $0.0$ | $0.0$ | $0.0$ | $0.0$ | $0.0$ | $0.0$ |
+| L8 | $0.0$ | $0.0$ | $0.0$ | $0.0$ | $0.0$ | $0.0$ |
+| L9 | $0.0$ | $0.0$ | $0.0$ | $0.0$ | $0.0$ | $0.0$ |
+
+**Lagerkräfte, auf das Tragwerk**
+
+| Lager | $R_x\ [\mathrm{kN}]$ | $R_z\ [\mathrm{kN}]$ | $M\ [\mathrm{kNm}]$ |
+| ---: | ---: | ---: | ---: |
+| A1 (K1) | $0.0$ | $-156.3$ | $-20.2$ |
+| A2 (K5) | $0.0$ | $-31.9$ | $0.0$ |
+| K6 | $0.0$ | $29.4$ | $-88.1$ |
+| K7 | $0.0$ | $0.0$ | $0.0$ |
+| L1: Bettung, Summe | $0.0$ | $158.8$ | $50.8$ |
+
+Bei Linienlagern und Bettung steht die Summe; ihr Moment um den Ursprung.
+
+**Extremwerte**
+
+| Stab | Grösse | kleinst | $x\ [\mathrm{m}]$ | grösst | $x\ [\mathrm{m}]$ |
+| ---: | ---: | ---: | ---: | ---: | ---: |
+| L1 | $N$ | $0.0\ \mathrm{kN}$ | $0.42$ | $0.0\ \mathrm{kN}$ | $7.58$ |
+| L1 | $V$ | $-156.3\ \mathrm{kN}$ | $0.00$ | $27.3\ \mathrm{kN}$ | $3.41$ |
+| L1 | $M$ | $-95.2\ \mathrm{kNm}$ | $1.82$ | $20.2\ \mathrm{kNm}$ | $0.00$ |
+| L1 | $w$ | $-4.05\ \mathrm{mm}$ | $3.20$ | $0.00\ \mathrm{mm}$ | $0.00$ |
+| L2 | $N$ | $-2.5\ \mathrm{kN}$ | $0.00$ | $-2.5\ \mathrm{kN}$ | $0.00$ |
+| L2 | $V$ | $0.0\ \mathrm{kN}$ | $0.00$ | $0.0\ \mathrm{kN}$ | $0.00$ |
+| L2 | $M$ | $-10.2\ \mathrm{kNm}$ | $0.00$ | $-10.2\ \mathrm{kNm}$ | $0.00$ |
+| L2 | $w$ | $-0.27\ \mathrm{mm}$ | $1.50$ | $0.00\ \mathrm{mm}$ | $0.00$ |
+| L3 | $N$ | $-1.1\ \mathrm{kN}$ | $0.00$ | $-1.1\ \mathrm{kN}$ | $0.00$ |
+| L3 | $V$ | $2.3\ \mathrm{kN}$ | $0.00$ | $2.3\ \mathrm{kN}$ | $0.00$ |
+| L3 | $M$ | $-10.2\ \mathrm{kNm}$ | $0.00$ | $0.0\ \mathrm{kNm}$ | $4.47$ |
+| L3 | $w$ | $-0.04\ \mathrm{mm}$ | $1.89$ | $0.00\ \mathrm{mm}$ | $0.00$ |
+| L4 | $N$ | $2.5\ \mathrm{kN}$ | $0.00$ | $2.5\ \mathrm{kN}$ | $0.00$ |
+| L4 | $V$ | $0.0\ \mathrm{kN}$ | $0.00$ | $0.0\ \mathrm{kN}$ | $0.00$ |
+| L4 | $M$ | $0.0\ \mathrm{kNm}$ | $0.00$ | $0.0\ \mathrm{kNm}$ | $0.00$ |
+| L4 | $w$ | $0.00\ \mathrm{mm}$ | $0.00$ | $0.00\ \mathrm{mm}$ | $0.00$ |
+| L5 | $N$ | $0.0\ \mathrm{kN}$ | $0.00$ | $0.0\ \mathrm{kN}$ | $0.00$ |
+| L5 | $V$ | $-29.4\ \mathrm{kN}$ | $0.00$ | $-29.4\ \mathrm{kN}$ | $0.00$ |
+| L5 | $M$ | $-88.1\ \mathrm{kNm}$ | $3.00$ | $0.0\ \mathrm{kNm}$ | $0.00$ |
+| L5 | $w$ | $-0.96\ \mathrm{mm}$ | $1.73$ | $0.00\ \mathrm{mm}$ | $0.00$ |
+| L6 | $N$ | $0.0\ \mathrm{kN}$ | $0.00$ | $0.0\ \mathrm{kN}$ | $0.00$ |
+| L6 | $V$ | $0.0\ \mathrm{kN}$ | $0.00$ | $0.0\ \mathrm{kN}$ | $0.00$ |
+| L6 | $M$ | $0.0\ \mathrm{kNm}$ | $0.00$ | $0.0\ \mathrm{kNm}$ | $0.00$ |
+| L6 | $w$ | $0.00\ \mathrm{mm}$ | $0.00$ | $0.00\ \mathrm{mm}$ | $0.00$ |
+| L8 | $N$ | $0.0\ \mathrm{kN}$ | $0.00$ | $0.0\ \mathrm{kN}$ | $0.00$ |
+| L8 | $V$ | $0.0\ \mathrm{kN}$ | $0.00$ | $0.0\ \mathrm{kN}$ | $0.00$ |
+| L8 | $M$ | $0.0\ \mathrm{kNm}$ | $0.00$ | $0.0\ \mathrm{kNm}$ | $0.00$ |
+| L8 | $w$ | $0.00\ \mathrm{mm}$ | $0.00$ | $0.00\ \mathrm{mm}$ | $0.00$ |
+| L9 | $N$ | $0.0\ \mathrm{kN}$ | $0.00$ | $0.0\ \mathrm{kN}$ | $0.00$ |
+| L9 | $V$ | $0.0\ \mathrm{kN}$ | $0.00$ | $0.0\ \mathrm{kN}$ | $0.00$ |
+| L9 | $M$ | $0.0\ \mathrm{kNm}$ | $0.00$ | $0.0\ \mathrm{kNm}$ | $0.00$ |
+| L9 | $w$ | $0.00\ \mathrm{mm}$ | $0.00$ | $0.00\ \mathrm{mm}$ | $0.00$ |
+
+Grösste Durchbiegung gegen die Sehne eines Stabs: L1, w = -4.05 mm bei x = 3.20 m.
+
+**Gleichgewichtsprobe (Moment um den Ursprung)**
+
+|  | Lasten | Lager | Summe |  |
+| ---: | ---: | ---: | ---: | ---: |
+| $\sum F_x$ | $0.000$ | $0.000$ | $0.000$ | kN |
+| $\sum F_z$ | $0.000$ | $0.000$ | $0.000$ | kN |
+| $\sum M_0$ | $0.000$ | $0.000$ | $0.000$ | kNm |
 
 #### Kombination «Tragsicherheit»
 
@@ -44035,6 +44138,12 @@ $$
 
 $$
 \mathbf{K} = \sum_{\text{Stäbe}} \mathbf{T}^{\mathsf{T}} \cdot \mathbf{k} \cdot \mathbf{T} \qquad \mathbf{K} \cdot \mathbf{x} = \mathbf{F}
+$$
+
+**Lager, die sich verschieben oder drehen**
+
+$$
+\mathbf{F} = \mathbf{F}_L - \mathbf{K}_{fs} \cdot \mathbf{u}_s + \mathbf{k}_F \cdot \mathbf{u}_s \qquad \mathbf{d} = \mathbf{d}_x + \mathbf{d}_s
 $$
 
 **Schnittgrössen aus den Kräften an den Stabenden**

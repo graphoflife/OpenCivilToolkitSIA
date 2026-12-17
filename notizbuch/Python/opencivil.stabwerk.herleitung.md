@@ -1,5 +1,5 @@
 ---
-erzeugt: 89fa298cb5a7
+erzeugt: 956751e24804
 art: modul
 tags: [modul]
 ---
@@ -97,6 +97,14 @@ def kopf_eines_falls(p: Protokoll, befund: 'Systembefund', fall) -> None
 
 Titel, Beiwerte einer Kombination, Lastvektor und Loesung.
 
+### _vorgegeben
+
+```python
+def _vorgegeben(p: Protokoll, art: Art, fall: Fall) -> None
+```
+
+Je Knoten, dessen Lager sich in diesem Fall bewegt, um wie viel – in mm und mrad.
+
 ### _verschiebungen
 
 ```python
@@ -152,6 +160,7 @@ def matrix_latex(zeilen: Sequence[Sequence[float]], faktor: float) -> str
 
 - `UNBEKANNTE_MIT_MATRIX = 12` – Bis zu so vielen Unbekannten stehen Gesamtmatrix, Lastvektor und Loesung mit Zahlen da.
 - `GLEICHUNGSSYSTEM_LATEX = '\\mathbf{K} = \\sum_{\\text{Stäbe}} \\mathbf{T}^{\\mathsf{T}} \\cdot…` – Das Gleichungssystem in Zeichen.
+- `VORGEGEBEN_LATEX = '\\mathbf{F} = \\mathbf{F}_L - \\mathbf{K}_{fs} \\cdot \\mathbf{u}_s …` – Ein Lager, das sich verschiebt: fest gehalten geht seine Verschiebung ueber die Steifigkeit der Staebe ein, an einer Feder mit ihrem Fusspunkt.
 - `EINHEITEN = {'N': 'kN', 'V_y': 'kN', 'V_z': 'kN', 'T': 'kNm', 'M_y': 'kNm', 'M_z'…` – Je Schnittgroesse im Raum ihre Einheit – Kraefte in kN, Momente in kNm.
 
 ## Braucht
@@ -178,3 +187,4 @@ def matrix_latex(zeilen: Sequence[Sequence[float]], faktor: float) -> str
 - [[Arbeitsgleiche Knotenkräfte]] · `_ansaetze`
 - [[Bettung eines Stabs]] · `_ansaetze`
 - [[Gleichungssystem der Steifigkeitsmethode]] · `_ansaetze`
+- [[Vorgegebene Verschiebungen der Lager]] · `_ansaetze`

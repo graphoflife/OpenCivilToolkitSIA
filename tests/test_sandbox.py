@@ -10,7 +10,7 @@ Material noch eine Platte bleibt ihretwegen stehen.
 import copy
 import unittest
 
-from opencivil.projekt import Projekt, ProjektFehler
+from opencivil.projekt import Mappe, Projekt, ProjektFehler
 from opencivil.projekt.projekt import APPLISTEN, SANDBOX
 from opencivil.projekt.staebe import Querschnittsart
 from opencivil.web import dienst
@@ -248,8 +248,8 @@ class TestPruefen(unittest.TestCase):
 
 class TestOeffnen(unittest.TestCase):
     def test_fehlende_kommen_dazu(self):
-        """Eine Datei von vor der Sandbox -- und eine neue Vorlage."""
-        alt = Projekt.beispiel().als_dict()
+        """Eine Datei ohne Sandbox -- und eine neue Vorlage."""
+        alt = Mappe([Projekt.beispiel()]).als_dict()
         mappe = dienst.bearbeite("mappe_oeffnen", {"mappe": alt}).daten["mappe"]
         self.assertEqual(set(mappe["projekte"][0]["sandboxen"]), set(APPLISTEN))
 
@@ -257,7 +257,7 @@ class TestOeffnen(unittest.TestCase):
         """Öffnen stellt sie her, wie gespeichert; die Seite lädt sie frisch."""
         projekt = mit_sandboxen()
         projekt.querschnitte[0].h = 444.0
-        roh = {"projekte": [projekt.als_dict()]}
+        roh = Mappe([projekt]).als_dict()
         wie, frisch = (dienst.bearbeite("mappe_oeffnen", {"mappe": roh, "frisch": f})
                        .daten["mappe"]["projekte"][0] for f in (False, True))
         self.assertEqual((wie["querschnitte"][0]["h"], frisch["querschnitte"][0]["h"]),

@@ -1,5 +1,5 @@
 ---
-erzeugt: 67916912680e
+erzeugt: 1d7213fe8f94
 art: modul
 tags: [modul]
 ---
@@ -348,7 +348,6 @@ jede Art diesen Rahmen selbst.
 - [[opencivil.projekt.aufbau.querschnittsanalyse]]
 - [[opencivil.projekt.balkensystem]]
 - [[opencivil.projekt.eintraege]]
-- [[opencivil.projekt.frueher]]
 - [[opencivil.projekt.platte]]
 - [[opencivil.querschnitt.analyse]]
 - [[opencivil.querschnitt.bauweise]]

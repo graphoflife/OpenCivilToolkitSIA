@@ -14,7 +14,8 @@ Fassung des Werkzeugs geht nicht auf (:func:`datenfassung_von`).
 Seit 2026-12-04: das Werkzeug ist kein Prototyp mehr, bei dem alte
 Speicherstaende nicht weiter gehen muessen (Benutzer, 2026-12-04; die Regel
 galt seit 2026-10-11). Was davor gespeichert ist, traegt keine Nummer --
-Datenfassung 0.
+Datenfassung 0 --, und seit der Datenfassung 2 geht es nicht mehr auf
+(Benutzer, 2026-12-17; :func:`ohne_nummer`).
 
 EINE NEUE FORM, SCHRITT FUER SCHRITT:
 1. ``tests/test_datenfassungen.py`` vergleicht die Form von heute
@@ -35,13 +36,14 @@ Auch eine andere Bedeutung bei gleicher Form zaehlt, etwa eine Zahl in
 einer anderen Einheit: die Form kennt nur die Einheit, die ein Feld nennt.
 
 NUR DER LETZTE UEBERGANG DARF MIT DEM CODE VON HEUTE LESEN:
-Der Uebergang 0 → 1 ist der Leser, wie er bis 2026-12-04 alte Dateien
-oeffnete (:func:`~opencivil.projekt.frueher.bis_datenfassung_1`): er liest
-mit dem Modell von heute und schreibt, was es schreibt. Mit einer
-Datenfassung 2 schriebe er deren Form unter der Nummer 1. Ein Test haelt
-darum an, sobald ein Uebergang so liest (:attr:`Uebergang.mit_heutigem_code`)
-und nicht der letzte ist. Dann entscheidet der Benutzer, ob Dateien ohne
-Nummer weiter aufgehen (Plan vom 2026-12-04, Punkt 19).
+Ein Uebergang, der mit dem Modell von heute liest, schreibt, was es
+schreibt: mit einer neueren Datenfassung deren Form unter seiner Nummer.
+Ein Test haelt darum an, sobald einer so liest
+(:attr:`Uebergang.mit_heutigem_code`) und nicht der letzte ist. So las bis
+2026-12-17 der Uebergang 0 → 1, der Leser, wie er bis 2026-12-04 alte
+Dateien oeffnete (``frueher.py``). Vor der Datenfassung 2 entschied der
+Benutzer, dass Dateien ohne Nummer nicht mehr aufgehen, statt ihn fuer die
+Form von damals neu zu schreiben (Benutzer, 2026-12-17).
 """
 
 from __future__ import annotations
@@ -52,7 +54,6 @@ from dataclasses import dataclass
 from typing import Any, Callable, List, Mapping, Optional, Tuple
 
 from opencivil.core.sprache import T, meldung_von
-from opencivil.projekt import frueher
 from opencivil.projekt.meldung import ProjektFehler
 
 #: Wohin ein Wert geht: je ein Muster fuer seinen Pfad und was an dessen
@@ -95,9 +96,37 @@ class Uebergang:
         return pfad
 
 
+def ohne_nummer(roh: Any) -> Tuple[Any, List[str]]:
+    """
+    Der Uebergang 0 → 1: eine Datei ohne Datenfassung geht nicht auf, und
+    die Meldung sagt, wie doch (Benutzer, 2026-12-17). Ohne Nummer ist sie
+    vor dem 2026-12-04 gespeichert -- auch ein einzelnes Projekt, wie bis
+    2026-11-20 -- oder keine Datei des Werkzeugs. Was kein JSON-Objekt ist,
+    laesst er durch: das sagt dann das Lesen.
+    """
+    if isinstance(roh, Mapping):
+        raise ProjektFehler(T("Diese Datei trägt keine Datenfassung: sie ist vor dem 4. Dezember "
+                              "2026 gespeichert, vor Fassung 1.0 des Werkzeugs, oder stammt "
+                              "nicht von ihm. So alte Dateien öffnet es nicht mehr. Fassung 1.2 "
+                              "öffnet sie noch: dort öffnen und speichern, dann geht sie auch "
+                              "hier auf."))
+    return roh, []
+
+
+def lager_die_sich_bewegen(roh: Any) -> Tuple[Any, List[str]]:
+    """
+    Der Uebergang 1 → 2 (2026-12-17): eine Last an einem Knoten eines
+    Balkensystems kann auch ein Lager sein, das sich verschiebt oder dreht
+    (:class:`~opencivil.projekt.balkensystem.Knotenlastart`). Was es gab,
+    bleibt, wie es ist.
+    """
+    return roh, []
+
+
 #: Die Uebergaenge, der erste von Datenfassung 0 nach 1.
 UEBERGAENGE: Tuple[Uebergang, ...] = (
-    Uebergang(frueher.bis_datenfassung_1, frueher.VERBLEIB, mit_heutigem_code=True),
+    Uebergang(ohne_nummer),
+    Uebergang(lager_die_sich_bewegen),
 )
 
 #: Die Datenfassung von heute -- so viele Uebergaenge gibt es.

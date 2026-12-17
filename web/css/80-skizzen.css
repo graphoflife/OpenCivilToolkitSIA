@@ -36,6 +36,9 @@
 .bs-lastgruppe.ist-gewaehlt .bs-last:not(text) { stroke: var(--blau); stroke-width: 2; }
 .bs-lastgruppe.ist-gewaehlt .bs-spitze { fill: var(--blau); }
 .bs-lastgruppe.ist-gewaehlt text { fill: var(--blau); }
+/* Ein Lager, das sich verschiebt oder dreht: gestrichelt, damit es nicht
+   wie eine Kraft aussieht -- seine Zahl bleibt durchgezogen. */
+.bs-zwang:not(text) { stroke-dasharray: 4 3; }
 /* Das Eigengewicht: grau, es kommt von selbst und ist nicht zu wählen. */
 .bs-eigengewicht:not(text) { stroke: var(--schrift-zart); }
 .bs-eigengewicht.bs-spitze { fill: var(--schrift-zart); }

@@ -1,5 +1,5 @@
 ---
-erzeugt: 00acf0153408
+erzeugt: 2a987a96d1b0
 art: modul
 tags: [modul]
 ---
@@ -112,8 +112,16 @@ Oberflaeche las Einheit und Bild von Hand aus ihm: was nicht «kraft»
 hiess, war im Feld ein Moment, was nicht «moment» hiess, in Liste und
 Zeichnung eine Kraft.
 
+Dazu, nur an einem Knoten, ein Lager, das sich verschiebt oder dreht –
+eine Setzung etwa ([[opencivil.projekt.balkensystem#Knotenlastart.zwang|zwang]]; Benutzer, 2026-12-17): in mm, positiv
+in Pfeilrichtung wie eine Kraft, und in rad, positiv im
+Gegenuhrzeigersinn wie ein Moment. Es wirkt, wo ein Lager in dieser
+Richtung haelt, fest oder mit einer Feder; sonst meldet es das System.
+
 - `KRAFT = 'kraft'`
 - `MOMENT = 'moment'`
+- `VERSCHIEBUNG = 'verschiebung'`
+- `VERDREHUNG = 'verdrehung'`
 
 #### Knotenlastart.beschriftung
 
@@ -126,10 +134,29 @@ def beschriftung(self) -> str
 
 ```python
 @property
-def auf_stab(self) -> Lastart
+def auf_stab(self) -> Optional[Lastart]
 ```
 
-Was dieselbe Last auf einem Stab ist – an einer Stelle, nicht verteilt.
+Was dieselbe Last auf einem Stab ist – an einer Stelle, nicht
+verteilt. Ein Lager, das sich bewegt, gibt es nur an einem Knoten.
+
+#### Knotenlastart.zwang
+
+```python
+@property
+def zwang(self) -> bool
+```
+
+Ob ein Lager sich verschiebt oder dreht – statt einer Kraft oder eines Moments.
+
+#### Knotenlastart.dreht
+
+```python
+@property
+def dreht(self) -> bool
+```
+
+Ob sie um eine Achse wirkt, wie ein Moment – sonst entlang einer Richtung.
 
 #### Knotenlastart.einheit
 
@@ -138,7 +165,19 @@ Was dieselbe Last auf einem Stab ist – an einer Stelle, nicht verteilt.
 def einheit(self) -> Einheit
 ```
 
-kN oder kNm: die ihrer Last auf einem Stab ([[opencivil.projekt.balkensystem#Konstanten|EINHEIT_DER_LAST]]).
+kN oder kNm: die ihrer Last auf einem Stab ([[opencivil.projekt.balkensystem#Konstanten|EINHEIT_DER_LAST]]);
+ein Lager verschiebt sich in mm und dreht sich in rad.
+
+#### Knotenlastart.vorgabe
+
+```python
+@property
+def vorgabe(self) -> Optional[float]
+```
+
+Womit eine neue beginnt: ein Lager, das sich bewegt, mit 1 mm oder
+1 rad (Benutzer, 2026-12-17); eine Kraft und ein Moment wie die Last
+auf einem Stab.
 
 ### Profilachse
 
@@ -277,14 +316,15 @@ class KnotenlastEintrag(Beschreibung)
 ```
 
 Eine Last an einem Knoten, in einem Lastfall: eine Kraft mit Richtung
-oder ein Moment. Ihre Kennung zaehlt mit denen der Stablasten (`P1`).
+oder ein Moment – oder ein Lager, das sich verschiebt oder dreht. Ihre
+Kennung zaehlt mit denen der Stablasten (`P1`).
 
 - `kennung: str = ''`
 - `knoten: str = ''`
 - `lastfall: str = ''`
 - `art: Knotenlastart = Knotenlastart.KRAFT`
 - `richtung: Lastrichtung = einer_von(KNOTENRICHTUNGEN, Lastrichtung.SENKRECHT)`
-- `wert: float = bereich(10.0, heisst=T('Wert'))` – kN oder kNm, nach der Art ([[opencivil.projekt.balkensystem#Knotenlastart.einheit|Knotenlastart.einheit]]); ohne Grenze wie jede Last.
+- `wert: float = bereich(10.0, heisst=T('Wert'))` – kN, kNm, mm oder rad, nach der Art ([[opencivil.projekt.balkensystem#Knotenlastart.einheit|Knotenlastart.einheit]]); ohne Grenze wie jede Last.
 
 ### StabmaterialEintrag
 
@@ -442,7 +482,6 @@ Ein Stahlprofil aus der Tabelle, «HEB 300» – gebogen um `achse`, y die stark
 - [[opencivil.projekt]]
 - [[opencivil.projekt.aufbau]]
 - [[opencivil.projekt.aufbau.balkensystem]]
-- [[opencivil.projekt.aufbau.balkensystem3d]]
 - [[opencivil.projekt.balkensystem3d]]
 - [[opencivil.projekt.baukasten]]
 - [[opencivil.projekt.beispiele]]

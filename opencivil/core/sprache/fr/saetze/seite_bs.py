@@ -155,12 +155,6 @@ SAETZE: Dict[str, str] = {
         "Choisir [Lastfall:un] ou une combinaison sous « Analyse statique ».",
     "Verschiedene Arten – ihre Werte einzeln bearbeiten.":
         "Types différents – modifier leurs valeurs une à une.",
-    (
-        "Verteilt liegt eine Last auf der ganzen Linie; einzeln dort, wo geklickt wird, oder an "
-        "einem Knoten"):
-        (
-            "[Last:Un] répartie couvre toute la ligne ; une isolée se place là où l’on clique, ou "
-            "sur [Knoten:un]"),
     "Wert am Ende der Linie – leer: wie am Anfang":
         "Valeur à la fin de la ligne – vide : comme au début",
     (
@@ -363,4 +357,23 @@ SAETZE: Dict[str, str] = {
     "– kein Stab –": "– [Stab:aucun] –",
     "– kein Stab: noch kein Querschnitt –": "– [Stab:aucun] : pas encore [Querschnitt:de] –",
     "– noch kein Material im System –": "– pas encore [Material:de] dans le système –",
+    "Ein Lager, das sich verschiebt oder dreht, gehört an einen Knoten – dort klicken.":
+        "[Auflager:Un] qui se déplace ou tourne se place sur [Knoten:un] – y cliquer.",
+    "Eine Lagerverdrehung positiv im Gegenuhrzeigersinn":
+        "Une [Verdrehung:sg] [Auflager:de] est positive dans le sens antihoraire",
+    "Eine Lagerverdrehung positiv im Rechtssinn um ihre Drehachse":
+        (
+            "Une [Verdrehung:sg] [Auflager:de] est positive selon la règle de la main droite "
+            "autour de son [Achse:sg] de [Verdrehung:sg]"),
+    (
+        "Verteilt liegt eine Last auf der ganzen Linie; einzeln dort, wo geklickt wird, oder an "
+        "einem Knoten. Ein Lager, das sich verschiebt oder dreht, an seinem Knoten."):
+        (
+            "[Last:Un] répartie couvre toute la ligne ; une isolée se place là où l’on clique, ou "
+            "sur [Knoten:un]. [Auflager:Un] qui se déplace ou tourne, sur son [Knoten:sg]."),
+    "{was}: auf eine Linie klicken": "{was} : cliquer sur une ligne",
+    "{was}: auf eine Linie oder einen Knoten klicken":
+        "{was} : cliquer sur une ligne ou [Knoten:un]",
+    "{was}: auf einen Knoten mit Lager klicken":
+        "{was} : cliquer sur [Knoten:un] avec [Auflager:un]",
 }

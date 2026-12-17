@@ -27,13 +27,13 @@ oder eine Querschnittsanalyse.
 from __future__ import annotations
 
 from dataclasses import dataclass, field, replace
-from typing import TYPE_CHECKING, Any, Callable, Dict, List, Mapping, Optional, Sequence, Tuple
+from typing import TYPE_CHECKING, Any, Callable, Dict, List, Mapping, Optional, Sequence, Tuple, Union
 
 from opencivil.core.einheiten import Groesse
 from opencivil.material.arten import MATERIALARTEN
 from opencivil.material.basis import Baustoff
 from opencivil.projekt.balkensystem import (
-    EINHEIT_DER_LAST, BalkensystemEintrag, Knotenlastart, StabmaterialEintrag,
+    EINHEIT_DER_LAST, BalkensystemEintrag, StabmaterialEintrag,
 )
 from opencivil.core.sprache import T, aufgezaehlt, verbunden
 from opencivil.projekt.felder import als_groesse
@@ -47,7 +47,9 @@ from opencivil.stabwerk.rechnung import Balkensystem, Materialkennwert, Stabmate
 from opencivil.stabwerk.stabquerschnitt import (
     AusAnalyse, AusPlatte, NachVorlage, Stabquerschnitt, VonHand,
 )
-from opencivil.stabwerk.eben import Knoten, Knotenlast, Lager, Lastrichtung, Stab, Stablast, System
+from opencivil.stabwerk.eben import (
+    Knoten, Knotenlast, Lager, Lagerverschiebung, Stab, Stablast, System,
+)
 from opencivil.stabwerk.modell import FEST, FREI, Halt, Kombination, Lastfall, feder
 from opencivil.stabwerk.system import Meldung
 
@@ -226,13 +228,18 @@ def modell_von(eintrag: BalkensystemEintrag) -> Modell:
     return u.modell(System, Knoten, staebe, lager)
 
 
-def _knotenlast(p: Any, wert: float) -> Knotenlast:
-    """Ein Moment, eine Kraft waagrecht nach rechts oder senkrecht nach unten."""
-    if p.art is Knotenlastart.MOMENT:
-        return Knotenlast(p.knoten, M=wert)
-    if p.richtung is Lastrichtung.WAAGRECHT:
-        return Knotenlast(p.knoten, Fx=wert)
-    return Knotenlast(p.knoten, Fz=-wert)
+def _knotenlast(p: Any, wert: float) -> Union[Knotenlast, Lagerverschiebung]:
+    """
+    Ein Moment, eine Kraft waagrecht nach rechts oder senkrecht nach unten --
+    oder ein Lager, das sich so dreht oder verschiebt.
+    """
+    if p.art.dreht:
+        return (Lagerverschiebung(p.knoten, phi=wert) if p.art.zwang
+                else Knotenlast(p.knoten, M=wert))
+    x, z = (wert * r for r in p.richtung.systemvektor)
+    if p.art.zwang:
+        return Lagerverschiebung(p.knoten, ux=x, uz=z)
+    return Knotenlast(p.knoten, Fx=x, Fz=z)
 
 
 

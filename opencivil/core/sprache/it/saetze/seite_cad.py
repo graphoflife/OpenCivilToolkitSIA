@@ -141,7 +141,6 @@ SAETZE: Dict[str, str] = {
     "{was}: Anfangspunkt": "{was}: punto iniziale",
     "{was}: Endpunkt": "{was}: punto finale",
     "{was}: Punkt setzen": "{was}: inserire il punto",
-    "{was}: auf eine Linie oder einen Knoten klicken": "{was}: cliccare su una linea o [Knoten:un]",
     "{was}: erste Ecke des Rechtecks": "{was}: primo [Ecke:sg] del rettangolo",
     "{was}: erster Punkt": "{was}: primo punto",
 }

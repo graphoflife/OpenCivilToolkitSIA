@@ -541,10 +541,9 @@ class TestKeinSatzImFString(unittest.TestCase):
     {grund}"`` gibt gewöhnlichen Text, und am Ausgang bleibt er deutsch.
     Die Sperrklinke im Quelltext sieht es nicht, wo der f-String kein
     deutsches Wort hat -- die Durchsicht vom 2026-12-14 fand so gut dreissig
-    Stellen. Was es noch gibt, steht in :data:`BLEIBT`: die Herleitung, die
-    mit Schritt 8 kommt, die Meldungen alter Dateien, die Anleitung an Claude
-    und der Fehler 500 des Dienstes, der schon übersetzt einsetzt. Die Zahl
-    je Datei darf nur sinken.
+    Stellen. Was es noch gibt, steht in :data:`BLEIBT`: die Anleitung an
+    Claude und der Fehler 500 des Dienstes, der schon übersetzt einsetzt.
+    Die Zahl je Datei darf nur sinken.
     """
 
     #: Was einen Satz gibt -- ein Aufruf davon in einem f-String verliert ihn.
@@ -553,7 +552,6 @@ class TestKeinSatzImFString(unittest.TestCase):
 
     BLEIBT = {
         "opencivil/mcp/server.py": 1,
-        "opencivil/projekt/frueher.py": 4,
         "opencivil/web/dienst.py": 1,
     }
 

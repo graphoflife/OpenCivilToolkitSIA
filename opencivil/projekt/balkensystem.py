@@ -47,8 +47,8 @@ from dataclasses import dataclass, field
 from typing import Any, List, Optional
 
 from opencivil.core.einheiten import (
-    KG_PRO_M3, KN, KN_PRO_M, KN_PRO_M2, KNM, KNM_PRO_M, KNM_PRO_RAD, M, N_PRO_MM2, PROZENT,
-    Einheit,
+    KG_PRO_M3, KN, KN_PRO_M, KN_PRO_M2, KNM, KNM_PRO_M, KNM_PRO_RAD, M, MM, N_PRO_MM2, PROZENT,
+    RAD, Einheit,
 )
 from opencivil.core.sprache import T
 from opencivil.core.wahl import Wahl
@@ -124,24 +124,65 @@ class Knotenlastart(Wahl):
     Oberflaeche las Einheit und Bild von Hand aus ihm: was nicht «kraft»
     hiess, war im Feld ein Moment, was nicht «moment» hiess, in Liste und
     Zeichnung eine Kraft.
+
+    Dazu, nur an einem Knoten, ein Lager, das sich verschiebt oder dreht --
+    eine Setzung etwa (:attr:`zwang`; Benutzer, 2026-12-17): in mm, positiv
+    in Pfeilrichtung wie eine Kraft, und in rad, positiv im
+    Gegenuhrzeigersinn wie ein Moment. Es wirkt, wo ein Lager in dieser
+    Richtung haelt, fest oder mit einer Feder; sonst meldet es das System.
     """
 
     KRAFT = "kraft"
     MOMENT = "moment"
+    VERSCHIEBUNG = "verschiebung"
+    VERDREHUNG = "verdrehung"
 
     @property
     def beschriftung(self) -> str:
-        return {Knotenlastart.KRAFT: T("Kraft"), Knotenlastart.MOMENT: T("Moment")}[self]
+        return {
+            Knotenlastart.KRAFT: T("Kraft"),
+            Knotenlastart.MOMENT: T("Moment"),
+            Knotenlastart.VERSCHIEBUNG: T("Lagerverschiebung"),
+            Knotenlastart.VERDREHUNG: T("Lagerverdrehung"),
+        }[self]
 
     @property
-    def auf_stab(self) -> Lastart:
-        """Was dieselbe Last auf einem Stab ist -- an einer Stelle, nicht verteilt."""
-        return {Knotenlastart.KRAFT: Lastart.EINZELLAST, Knotenlastart.MOMENT: Lastart.MOMENT}[self]
+    def auf_stab(self) -> Optional[Lastart]:
+        """
+        Was dieselbe Last auf einem Stab ist -- an einer Stelle, nicht
+        verteilt. Ein Lager, das sich bewegt, gibt es nur an einem Knoten.
+        """
+        return {Knotenlastart.KRAFT: Lastart.EINZELLAST,
+                Knotenlastart.MOMENT: Lastart.MOMENT}.get(self)
+
+    @property
+    def zwang(self) -> bool:
+        """Ob ein Lager sich verschiebt oder dreht -- statt einer Kraft oder eines Moments."""
+        return self.auf_stab is None
+
+    @property
+    def dreht(self) -> bool:
+        """Ob sie um eine Achse wirkt, wie ein Moment -- sonst entlang einer Richtung."""
+        return self in (Knotenlastart.MOMENT, Knotenlastart.VERDREHUNG)
 
     @property
     def einheit(self) -> Einheit:
-        """kN oder kNm: die ihrer Last auf einem Stab (:data:`EINHEIT_DER_LAST`)."""
+        """
+        kN oder kNm: die ihrer Last auf einem Stab (:data:`EINHEIT_DER_LAST`);
+        ein Lager verschiebt sich in mm und dreht sich in rad.
+        """
+        if self.zwang:
+            return RAD if self.dreht else MM
         return EINHEIT_DER_LAST[self.auf_stab]
+
+    @property
+    def vorgabe(self) -> Optional[float]:
+        """
+        Womit eine neue beginnt: ein Lager, das sich bewegt, mit 1 mm oder
+        1 rad (Benutzer, 2026-12-17); eine Kraft und ein Moment wie die Last
+        auf einem Stab.
+        """
+        return 1.0 if self.zwang else None
 
 
 #: Wohin eine Kraft an einem Knoten zeigt -- nur senkrecht oder waagrecht.
@@ -288,7 +329,8 @@ class LagerEintrag(Beschreibung):
 class KnotenlastEintrag(Beschreibung):
     """
     Eine Last an einem Knoten, in einem Lastfall: eine Kraft mit Richtung
-    oder ein Moment. Ihre Kennung zaehlt mit denen der Stablasten (``P1``).
+    oder ein Moment -- oder ein Lager, das sich verschiebt oder dreht. Ihre
+    Kennung zaehlt mit denen der Stablasten (``P1``).
     """
 
     kennung: str = ""
@@ -297,7 +339,7 @@ class KnotenlastEintrag(Beschreibung):
     art: Knotenlastart = Knotenlastart.KRAFT
     richtung: Lastrichtung = einer_von(KNOTENRICHTUNGEN, Lastrichtung.SENKRECHT)
     wert: float = bereich(10.0, heisst=T("Wert"))
-    """kN oder kNm, nach der Art (:attr:`Knotenlastart.einheit`); ohne Grenze wie jede Last."""
+    """kN, kNm, mm oder rad, nach der Art (:attr:`Knotenlastart.einheit`); ohne Grenze wie jede Last."""
 
 
 @dataclass

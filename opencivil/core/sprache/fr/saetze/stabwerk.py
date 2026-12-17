@@ -377,4 +377,36 @@ SAETZE: Dict[str, str] = {
         "{kombination}, {stab} à x = {x:.2f} m à droite",
     "{beschreibung}, «{name}» ({herkunft})": "{beschreibung}, « {name} » ({herkunft})",
     "in z": "en z",
+    (
+        "Ein Lager, das sich verschiebt oder dreht, gibt diese Verschiebung u_s vor. Hält es fest,"
+        " geht sie über die Steifigkeit der Stäbe als Last −K_fs · u_s ein, und die Enden der "
+        "Stäbe verschieben sich um d_s mehr. An einer Feder verschiebt sich ihr Fusspunkt: sie "
+        "zieht mit k_F · u_s."):
+        (
+            "[Auflager:Un] qui se déplace ou tourne impose ce [Verschiebung:sg] u_s. S’il est "
+            "fixe, le [Verschiebung:sg] entre par [Steifigkeit:le] [Stab:des] comme [Last:sg] "
+            "−K_fs · u_s, et les extrémités [Stab:des] se déplacent de d_s en plus. Sur un "
+            "ressort, son pied se déplace : il tire avec k_F · u_s."),
+    "Keine Unbekannte – jeder Knoten ist ganz gehalten.":
+        "Aucune inconnue – chaque [Knoten:sg] est entièrement retenu.",
+    "Lager, die sich verschieben oder drehen": "[Auflager:Pl] qui se déplacent ou tournent",
+    (
+        "Lagerverdrehung am Knoten {last.knoten} (Fall «{fall.name}»): dort hält kein Lager die "
+        "Drehung, fest oder mit einer Feder."):
+        (
+            "[Verdrehung:Sg] [Auflager:de] au [Knoten:sg] {last.knoten} (cas « {fall.name} ») : "
+            "[Auflager:aucun] n’y retient [Verdrehung:le], fixe ou avec un ressort."),
+    (
+        "Lagerverschiebung am Knoten {last.knoten} (Fall «{fall.name}»): dort hält kein Lager in "
+        "dieser Richtung, fest oder mit einer Feder."):
+        (
+            "[Verschiebung:Sg] [Auflager:de] au [Knoten:sg] {last.knoten} (cas « {fall.name} ») : "
+            "[Auflager:aucun] n’y retient dans cette direction, fixe ou avec un ressort."),
+    (
+        "Lagerverschiebung am Knoten {last.knoten} (Fall «{fall.name}»): dort ist kein Stab, den "
+        "sie verschiebt."):
+        (
+            "[Verschiebung:Sg] [Auflager:de] au [Knoten:sg] {last.knoten} (cas « {fall.name} ») : "
+            "il n’y a là [Stab:aucun] à déplacer."),
+    "Vorgegebene Verschiebungen der Lager": "[Verschiebung:Pl] imposés [Auflager:des]",
 }

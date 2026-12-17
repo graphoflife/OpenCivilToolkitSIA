@@ -120,8 +120,10 @@ export function ablegen(mappe, gewaehlt, gesichert) {
  *
  * Dabei steht immer der Rohtext, wie er dalag: lässt sich der Stand nicht
  * öffnen, wird genau er aufbewahrt. Ist er kein JSON, sagt `fehler` es.
- * Liegt nur das einzelne Projekt von früher da, ist `mappe` dieses Projekt:
- * der Kern liest es als Mappe mit ihm.
+ * Liegt nur das einzelne Projekt von früher da, ist `mappe` dieses Projekt.
+ * Seit 2026-12-17 öffnet der Kern es nicht mehr -- es trägt keine
+ * Datenfassung --, und es bleibt aufbewahrt wie jeder Stand, der sich nicht
+ * öffnen lässt: als Datei heruntergeladen, öffnet es Fassung 1.2.
  *
  * @returns {{roh: string, mappe?: Object, gewaehlt?: number, gesichert?: boolean,
  *   fehler?: string}|null}

@@ -1,5 +1,5 @@
 ---
-erzeugt: 6eb18d926c47
+erzeugt: 5978770b38d4
 art: modul
 tags: [modul]
 ---
@@ -143,6 +143,5 @@ Kennung einer Querschnittsanalyse.
 - [[opencivil.projekt.aufbau.erdbeben]]
 - [[opencivil.projekt.baukasten]]
 - [[opencivil.projekt.boeschung]]
-- [[opencivil.projekt.frueher]]
 - [[opencivil.projekt.mauerwerk]]
 - [[opencivil.projekt.projekt]]

@@ -1,5 +1,5 @@
 ---
-erzeugt: 701b3f5cc871
+erzeugt: a5052aaafb04
 art: modul
 tags: [modul]
 ---
@@ -90,6 +90,14 @@ def orthonormal(vektoren: Sequence[Sequence[float]], gegen: Sequence[Vektor]=())
 ```
 
 Die Richtungen von `vektoren` orthonormal, ohne was in `gegen` liegt (Gram-Schmidt).
+
+### projektion
+
+```python
+def projektion(v: Sequence[float], basis: Sequence[Vektor]) -> Vektor
+```
+
+Was von `v` in dem Raum liegt, den die orthonormalen `basis` aufspannen.
 
 ### in_achsen
 

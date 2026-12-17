@@ -1,5 +1,5 @@
 ---
-erzeugt: 214d3565b193
+erzeugt: 64e555dcaeaa
 art: modul
 tags: [modul]
 ---
@@ -297,6 +297,30 @@ Eine Last an einem Knoten, in den Achsen des Systems: N und Nm.
 
 ```python
 def mal(self, faktor: float) -> 'Knotenlast'
+```
+
+### Lagerverschiebung
+
+```python
+@dataclass(frozen=True)
+class Lagerverschiebung
+```
+
+Ein Lager, das sich um `u` verschiebt und um `phi` dreht, in den
+Achsen des Systems: m und rad – eine Setzung etwa. Es wirkt nur, wo das
+Lager haelt: fest gibt es die Verschiebung dem Tragwerk vor, eine Feder
+verschiebt ihren Fusspunkt (Benutzer, 2026-12-17: als Last in einem
+Lastfall, damit jeder Fall eine eigene hat und eine Kombination sie mit
+ihrem Beiwert nimmt).
+
+- `knoten: str`
+- `u: Vektor = (0.0, 0.0, 0.0)`
+- `phi: Vektor = (0.0, 0.0, 0.0)`
+
+#### Lagerverschiebung.mal
+
+```python
+def mal(self, faktor: float) -> 'Lagerverschiebung'
 ```
 
 ### Lastfall

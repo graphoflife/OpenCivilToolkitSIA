@@ -28,12 +28,13 @@ class TestLesen(unittest.TestCase):
         roh = zwei()
         self.assertEqual(Mappe.aus_dict(roh).als_dict(), roh)
 
-    def test_ein_einzelnes_projekt_ist_eine_mappe_mit_ihm(self):
-        """So stehen die Dateien bis 2026-11-20 da -- ohne Datenfassung, wie alle bis 2026-12-04."""
-        alt = Projekt.beispiel().als_dict()
-        mappe, angepasst = Mappe.oeffnen(alt)
-        self.assertEqual(mappe.als_dict(), {"datenfassung": DATENFASSUNG, "projekte": [alt]})
-        self.assertEqual(angepasst, [])
+    def test_ein_einzelnes_projekt_ohne_nummer_geht_nicht_auf(self):
+        """
+        So stehen die Dateien bis 2026-11-20 da -- ohne Datenfassung, wie alle
+        bis 2026-12-04: seit 2026-12-17 gehen sie nicht mehr auf.
+        """
+        with self.assertRaisesRegex(ProjektFehler, "keine Datenfassung"):
+            Mappe.oeffnen(Projekt.beispiel().als_dict())
 
     def test_jedes_projekt_heisst_anders(self):
         roh = zwei()
@@ -126,21 +127,16 @@ class TestProjektdatei(unittest.TestCase):
             Projekt.neu(" ").speichern(self.datei)
         self.assertFalse(self.datei.exists())
 
-    def test_eine_aeltere_sagt_was_angepasst_ist(self):
-        """Ein Pfahl ohne den Schalter für η_a, wie vor dem 2026-11-27: eine Warnung sagt es."""
-        alt = Projekt.neu("Halle")
-        alt.pfahl("P", stahl="")
-        roh = alt.als_dict()
-        del roh["pfaehle"][0]["umrechnung"]
-        self.datei.write_text(json.dumps(roh), encoding="utf-8")
-        with self.assertWarnsRegex(UserWarning, "stammt aus einer älteren Fassung; beim Öffnen "
-                                                "angepasst:\n- Projekt 'Halle', Pfahl 'P': η_a"):
+    def test_eine_ohne_nummer_geht_nicht_auf(self):
+        """Ein Projekt, wie vor dem 2026-12-04 gespeichert: die Meldung sagt, wie es doch aufgeht."""
+        self.datei.write_text(json.dumps(Projekt.neu("Halle").als_dict()), encoding="utf-8")
+        with self.assertRaisesRegex(ProjektFehler, "Fassung 1.2 öffnet sie noch"):
             Projekt.laden(self.datei)
 
 
 class TestDienst(unittest.TestCase):
     def test_gibt_die_mappe_aufgeraeumt_zurueck(self):
-        antwort = dienst.bearbeite("mappe_oeffnen", {"mappe": Projekt.beispiel().als_dict()})
+        antwort = dienst.bearbeite("mappe_oeffnen", {"mappe": Mappe([Projekt.beispiel()]).als_dict()})
         self.assertEqual(antwort.status, 200)
         self.assertEqual([p["name"] for p in antwort.daten["mappe"]["projekte"]],
                          [Projekt.beispiel().name])

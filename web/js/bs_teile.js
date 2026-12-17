@@ -45,9 +45,27 @@ export function lastart(art, wert) {
   return stellung(systemkatalog(art, 'lastarten'), wert);
 }
 
-/** Die Art einer Last an einem Knoten -- Kraft oder Moment -- mit denselben Angaben. */
+/**
+ * Die Art einer Last an einem Knoten -- Kraft oder Moment, oder ein Lager,
+ * das sich verschiebt oder dreht (`zwang`) -- mit denselben Angaben.
+ */
 export function knotenlastart(art, wert) {
   return stellung(systemkatalog(art, 'knotenlastarten'), wert);
+}
+
+/**
+ * Was das Werkzeug «Last» anlegen kann: jede Last auf einem Stab -- an
+ * einem Knoten wird sie zu Kraft oder Moment -- und, was es nur an einem
+ * Knoten gibt, ein Lager, das sich verschiebt oder dreht.
+ */
+export function werkzeuglastarten(art) {
+  return [...systemkatalog(art, 'lastarten'),
+    ...systemkatalog(art, 'knotenlastarten').filter((x) => x.zwang)];
+}
+
+/** Eine Art des Werkzeugs «Last» (`werkzeuglastarten`). */
+export function werkzeuglastart(art, wert) {
+  return stellung(werkzeuglastarten(art), wert);
 }
 
 /** Eine Richtung einer Last nach dem Katalog -- mit Vektor im System oder der Achse des Stabs. */

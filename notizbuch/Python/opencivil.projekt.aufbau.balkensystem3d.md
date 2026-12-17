@@ -1,5 +1,5 @@
 ---
-erzeugt: c37be243fd79
+erzeugt: 5f230283f4bf
 art: modul
 tags: [modul]
 ---
@@ -33,10 +33,11 @@ Das Stabwerk zum Rechnen, in SI ([[opencivil.stabwerk.modell]]).
 ### _knotenlast
 
 ```python
-def _knotenlast(p: RaumknotenlastEintrag, wert: float) -> Knotenlast
+def _knotenlast(p: RaumknotenlastEintrag, wert: float) -> Union[Knotenlast, Lagerverschiebung]
 ```
 
-Eine Kraft in ihre Richtung oder ein Moment um sie – in den Achsen des Systems.
+Eine Kraft in ihre Richtung oder ein Moment um sie – oder ein Lager, das
+sich so verschiebt oder dreht –, in den Achsen des Systems.
 
 ### bauen
 
@@ -52,7 +53,6 @@ Ein 3D-Balkensystem – seine Querschnitte aufgeloest wie in der Ebene.
 - [[opencivil.projekt.aufbau]]
 - [[opencivil.projekt.aufbau.balkensystem]]
 - [[opencivil.projekt.aufbau.kern]]
-- [[opencivil.projekt.balkensystem]]
 - [[opencivil.projekt.balkensystem3d]]
 - [[opencivil.projekt.staebe]]
 - [[opencivil.stabwerk.modell]]

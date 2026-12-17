@@ -649,7 +649,8 @@ def _alles_einmal(p: Projekt, decke: QuerschnittEintrag,
     weicherer Beton; ein Stab mit dem Material gemäss Querschnitt; Gelenke
     und ein Knoten, dessen Drehung keine Steifigkeit hat; Federn am Lager,
     Bettung, feste Linienlager mit und ohne Stab; jede Lastart, auch
-    projiziert.
+    projiziert; Lager, die sich verschieben und drehen -- an einer Feder
+    deren Fusspunkt, am festen Lager die Verschiebung selbst.
     """
     s = p.balkensystem("Alles einmal")
     beton = s.beton("b1")
@@ -700,11 +701,19 @@ def _alles_einmal(p: Projekt, decke: QuerschnittEintrag,
     s.stablast(w, stuetze, art="einzellast", wert=8.0, stelle=50.0, richtung="quer")
     s.stablast(w, stahl, art="moment", wert=4.0, stelle=50.0)
     s.knotenlast(w, (8, 3), 10.0, richtung="waagrecht")
+    # Benannt wie die vorgegebenen Verschiebungen u_s der Herleitung: ein
+    # Name, der in jeder Sprache gilt.
+    setzung = s.lastfall("u_s")
+    s.knotenlast(setzung, (0, 0), 10.0, art="verschiebung")
+    s.knotenlast(setzung, (0, 0), 0.001, art="verdrehung")
+    s.knotenlast(setzung, (0, 0), 2.0, art="verschiebung", richtung="waagrecht")
+    s.knotenlast(setzung, (12, 0), 5.0, art="verschiebung")
     tragsicherheit = s.kombination("Tragsicherheit", (g, 1.35), (w, 1.5))
     # Jede Grösse einmal, eine auch für einen Lastfall allein.
     for groesse in DIAGRAMMGROESSEN:
         s.diagramm(tragsicherheit, groesse)
     s.diagramm(w, "M")
+    s.diagramm(setzung, "M")
 
 
 def _beweglich(p: Projekt) -> None:

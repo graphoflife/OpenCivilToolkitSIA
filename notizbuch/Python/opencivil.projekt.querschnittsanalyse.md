@@ -1,5 +1,5 @@
 ---
-erzeugt: bf5f4110a780
+erzeugt: 74ed4d44c50a
 art: modul
 tags: [modul]
 ---
@@ -462,5 +462,4 @@ Feldmoment; das Rechteck gibt es als Vorlage im Zeichenfenster.
 - [[opencivil.projekt.beispiele_analysen]]
 - [[opencivil.projekt.beispiele_einfach]]
 - [[opencivil.projekt.beispiele_verbund]]
-- [[opencivil.projekt.frueher]]
 - [[opencivil.projekt.projekt]]

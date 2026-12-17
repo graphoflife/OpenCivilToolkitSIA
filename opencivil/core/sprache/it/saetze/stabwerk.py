@@ -375,4 +375,36 @@ SAETZE: Dict[str, str] = {
     "{kombination}, {stab} bei x = {x:.2f} m rechts":
         "{kombination}, {stab} a x = {x:.2f} m a destra",
     "in z": "in z",
+    (
+        "Ein Lager, das sich verschiebt oder dreht, gibt diese Verschiebung u_s vor. Hält es fest,"
+        " geht sie über die Steifigkeit der Stäbe als Last −K_fs · u_s ein, und die Enden der "
+        "Stäbe verschieben sich um d_s mehr. An einer Feder verschiebt sich ihr Fusspunkt: sie "
+        "zieht mit k_F · u_s."):
+        (
+            "[Auflager:Un] che si sposta o ruota impone questo [Verschiebung:sg] u_s. Se è fisso, "
+            "lo [Verschiebung:sg] entra attraverso [Steifigkeit:il] [Stab:dei] come [Last:sg] "
+            "−K_fs · u_s, e le estremità [Stab:dei] si spostano di d_s in più. Su una molla, il "
+            "suo piede si sposta: tira con k_F · u_s."),
+    "Keine Unbekannte – jeder Knoten ist ganz gehalten.":
+        "Nessuna incognita – ogni [Knoten:sg] è completamente vincolato.",
+    "Lager, die sich verschieben oder drehen": "[Auflager:Pl] che si spostano o ruotano",
+    (
+        "Lagerverdrehung am Knoten {last.knoten} (Fall «{fall.name}»): dort hält kein Lager die "
+        "Drehung, fest oder mit einer Feder."):
+        (
+            "[Verdrehung:Sg] [Auflager:del] [Knoten:nel] {last.knoten} (caso «{fall.name}»): lì "
+            "[Auflager:nessun] trattiene [Verdrehung:il], fisso o con una molla."),
+    (
+        "Lagerverschiebung am Knoten {last.knoten} (Fall «{fall.name}»): dort hält kein Lager in "
+        "dieser Richtung, fest oder mit einer Feder."):
+        (
+            "[Verschiebung:Sg] [Auflager:del] [Knoten:nel] {last.knoten} (caso «{fall.name}»): lì "
+            "[Auflager:nessun] trattiene in questa direzione, fisso o con una molla."),
+    (
+        "Lagerverschiebung am Knoten {last.knoten} (Fall «{fall.name}»): dort ist kein Stab, den "
+        "sie verschiebt."):
+        (
+            "[Verschiebung:Sg] [Auflager:del] [Knoten:nel] {last.knoten} (caso «{fall.name}»): lì "
+            "non c’è [Stab:nessun] da spostare."),
+    "Vorgegebene Verschiebungen der Lager": "[Verschiebung:Pl] imposti [Auflager:dei]",
 }

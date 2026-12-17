@@ -1,5 +1,5 @@
 ---
-erzeugt: 12f36bdcae70
+erzeugt: 0e7bf2906cfb
 art: modul
 tags: [modul]
 ---
@@ -147,10 +147,11 @@ siehe [[opencivil.projekt.aufbau.balkensystem#Uebersetzung|Uebersetzung]].
 ### _knotenlast
 
 ```python
-def _knotenlast(p: Any, wert: float) -> Knotenlast
+def _knotenlast(p: Any, wert: float) -> Union[Knotenlast, Lagerverschiebung]
 ```
 
-Ein Moment, eine Kraft waagrecht nach rechts oder senkrecht nach unten.
+Ein Moment, eine Kraft waagrecht nach rechts oder senkrecht nach unten –
+oder ein Lager, das sich so dreht oder verschiebt.
 
 ### bauen
 

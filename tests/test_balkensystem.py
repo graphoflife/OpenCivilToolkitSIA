@@ -14,6 +14,7 @@ from opencivil.projekt import (
 )
 from opencivil.projekt.aufbau.balkensystem import modell_von
 from opencivil.projekt.mappe import projekt_aus_datei
+from opencivil.stabwerk.eben import Lagerverschiebung
 from opencivil.web import dienst, katalogdaten, speicher
 from tests.traeger import traeger
 from tests.unfertig import meldung
@@ -300,15 +301,23 @@ class TestKnotenlastartenVomKern(unittest.TestCase):
                 self.assertEqual([(x["wert"], x["beschriftung"], x["einheit"], x["auf_stab"])
                                   for x in knoten],
                                  [("kraft", "Kraft", "kN", "einzellast"),
-                                  ("moment", "Moment", "kNm", "moment")])
-                # Bis auf Wert und Namen wie dieselbe Last auf einem Stab.
+                                  ("moment", "Moment", "kNm", "moment"),
+                                  ("verschiebung", "Lagerverschiebung", "mm", None),
+                                  ("verdrehung", "Lagerverdrehung", "rad", None)])
+                # Bis auf Wert und Namen wie dieselbe Last auf einem Stab; ein
+                # Lager, das sich bewegt, gibt es nur an einem Knoten.
                 for x in knoten:
+                    if x["zwang"]:
+                        self.assertEqual((x["auf_stab"], x["vorgabe"]), (None, 1.0))
+                        continue
                     gleich = stab[x["auf_stab"]]
                     self.assertEqual({**x, "wert": gleich["wert"], "beschriftung": gleich["beschriftung"]},
-                                     {**gleich, "auf_stab": gleich["wert"]})
+                                     {**gleich, "auf_stab": gleich["wert"], "zwang": False,
+                                      "vorgabe": None})
 
     def test_eine_art_die_es_nicht_gibt(self):
-        with self.assertRaisesRegex(ProjektFehler, "'druck' gibt es als 'art' nicht. Möglich sind: kraft, moment."):
+        with self.assertRaisesRegex(ProjektFehler, "'druck' gibt es als 'art' nicht. Möglich sind: kraft, "
+                                                   "moment, verschiebung, verdrehung."):
             KnotenlastEintrag.aus_dict({"art": "druck"})
 
     def test_welche_last_eine_richtung_waehlt(self):
@@ -324,7 +333,8 @@ class TestKnotenlastartenVomKern(unittest.TestCase):
                                  {"linienlast": True, "einzellast": True,
                                   "moment": momente, "linienmoment": momente})
                 self.assertEqual({x["wert"]: x["gerichtet"] for x in k[art]["knotenlastarten"]},
-                                 {"kraft": True, "moment": momente})
+                                 {"kraft": True, "moment": momente, "verschiebung": True,
+                                  "verdrehung": momente})
 
 
 class TestLagerUndKennwerteVomKern(unittest.TestCase):
@@ -525,6 +535,68 @@ class TestModell(unittest.TestCase):
         self.assertTrue(modell.gueltig)
         self.assertIn("keinem Lastfall", modell.meldungen[0].text)
         self.assertEqual(modell.system.lastfaelle[0].lasten, [])
+
+
+class TestLagerverschiebung(unittest.TestCase):
+    """
+    Ein Lager, das sich verschiebt oder dreht (Benutzer, 2026-12-17): eine
+    Last am Knoten seines Lagers, in mm und rad, positiv wie Kraft und
+    Moment -- senkrecht nach unten, die Drehung im Gegenuhrzeigersinn.
+    """
+
+    def balken(self, rechts="eingespannt"):
+        """6 m, 300 × 600 mm, E = 200 000 N/mm²: EI = 1.08·10⁹ Nm²; links eingespannt."""
+        p = Projekt(name="Setzung")
+        s = p.balkensystem("Balken")
+        q = s.querschnitt("Rechteck", "rechteck", b=300.0, h=600.0)
+        s.linie((0, 0), (6, 0), querschnitt=q,
+                material=s.eigenes_material("Stahl", E=200000.0, rho=7850.0))
+        s.lager_an((0, 0), "eingespannt")
+        s.lager_an((6, 0), rechts)
+        return p, s, s.lastfall("Setzung")
+
+    def test_im_modell_in_metern_und_rad(self):
+        _, s, lf = self.balken()
+        s.knotenlast(lf, (6, 0), 10.0, art="verschiebung")
+        s.knotenlast(lf, (6, 0), 5.0, art="verschiebung", richtung="waagrecht")
+        s.knotenlast(lf, (6, 0), 0.002, art="verdrehung")
+        self.assertEqual(modell_von(s).system.lastfaelle[0].lasten,
+                         [Lagerverschiebung("K2", uz=-0.01), Lagerverschiebung("K2", ux=0.005),
+                          Lagerverschiebung("K2", phi=0.002)])
+
+    def test_beidseits_eingespannt_gegen_die_formel(self):
+        """Eine Setzung von 10 mm: R = 12·EI·Δ/L³ = 600 kN, M = 6·EI·Δ/L² = 1800 kNm."""
+        p, s, lf = self.balken()
+        s.knotenlast(lf, (6, 0), 10.0, art="verschiebung")
+        system = p.rechnen().balkensystem("Balken")
+        fall = system.ergebnis.fall("Setzung")
+        for ist, soll in ((fall.lagerkraefte["K1"], (0.0, 600e3, 1800e3)),
+                          (fall.lagerkraefte["K2"], (0.0, -600e3, 1800e3))):
+            for a, b in zip(ist, soll):
+                self.assertAlmostEqual(a, b, delta=1e-3)
+        verlauf = system.verlaeufe("Setzung")["L1"]
+        # Links zieht es oben, rechts unten.
+        for x, uz, M in ((0.0, 0.0, -1800e3), (3.0, -0.005, 0.0), (6.0, -0.01, 1800e3)):
+            self.assertAlmostEqual(verlauf.bei(x)["uz"], uz, places=12)
+            self.assertAlmostEqual(verlauf.bei(x)["M_y"], M, delta=1e-3)
+
+    def test_ohne_lager_in_der_richtung_steht_es_rot(self):
+        """Rechts verschieblich: dort hält nichts waagrecht."""
+        p, s, lf = self.balken(rechts="verschieblich")
+        s.knotenlast(lf, (6, 0), 5.0, art="verschiebung", richtung="waagrecht")
+        ergebnis = p.rechnen().balkensystem("Balken").ergebnis
+        self.assertFalse(ergebnis.gueltig)
+        self.assertEqual([(m.text, m.fehler) for m in ergebnis.meldungen],
+                         [("Lagerverschiebung am Knoten K2 (Fall «Setzung»): dort hält kein Lager "
+                           "in dieser Richtung, fest oder mit einer Feder.", True)])
+
+    def test_die_herleitung_nennt_sie(self):
+        p, s, lf = self.balken()
+        s.knotenlast(lf, (6, 0), 10.0, art="verschiebung")
+        bericht = str(p.rechnen().bericht())
+        for text in ("Lager, die sich verschieben oder drehen", "Vorgegebene Verschiebungen der Lager",
+                     r"\mathbf{F} = \mathbf{F}_L - \mathbf{K}_{fs} \cdot \mathbf{u}_s"):
+            self.assertIn(text, bericht)
 
 
 class TestRechnen(unittest.TestCase):

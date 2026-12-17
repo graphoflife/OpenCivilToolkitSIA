@@ -87,6 +87,14 @@ def orthonormal(vektoren: Sequence[Sequence[float]],
     return basis
 
 
+def projektion(v: Sequence[float], basis: Sequence[Vektor]) -> Vektor:
+    """Was von ``v`` in dem Raum liegt, den die orthonormalen ``basis`` aufspannen."""
+    heraus = NULL
+    for b in basis:
+        heraus = plus(heraus, mal(skalar(v, b), b))
+    return heraus
+
+
 def in_achsen(raum: Sequence[Vektor], achsen: Sequence[Vektor] = ACHSEN) -> List[Vektor]:
     """
     Eine orthonormale Basis des Raums, den die orthonormalen ``raum``

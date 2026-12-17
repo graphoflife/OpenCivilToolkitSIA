@@ -271,7 +271,27 @@ class Knotenlast:
                        M=tuple(m * faktor for m in self.M))
 
 
-Last = Union[Stablast, Knotenlast]
+@dataclass(frozen=True)
+class Lagerverschiebung:
+    """
+    Ein Lager, das sich um ``u`` verschiebt und um ``phi`` dreht, in den
+    Achsen des Systems: m und rad -- eine Setzung etwa. Es wirkt nur, wo das
+    Lager haelt: fest gibt es die Verschiebung dem Tragwerk vor, eine Feder
+    verschiebt ihren Fusspunkt (Benutzer, 2026-12-17: als Last in einem
+    Lastfall, damit jeder Fall eine eigene hat und eine Kombination sie mit
+    ihrem Beiwert nimmt).
+    """
+
+    knoten: str
+    u: Vektor = (0.0, 0.0, 0.0)
+    phi: Vektor = (0.0, 0.0, 0.0)
+
+    def mal(self, faktor: float) -> "Lagerverschiebung":
+        return replace(self, u=tuple(v * faktor for v in self.u),
+                       phi=tuple(v * faktor for v in self.phi))
+
+
+Last = Union[Stablast, Knotenlast, Lagerverschiebung]
 
 
 @dataclass

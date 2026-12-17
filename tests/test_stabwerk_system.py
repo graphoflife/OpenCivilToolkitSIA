@@ -2,7 +2,8 @@
 Das Stabwerk als Ganzes -- gegen Handrechnungen.
 
 Einfeldträger, Kragarm, Zweifeldträger, Rahmen, Dreigelenkrahmen, Fachwerk,
-Federn, Bettung, feste Linienlager, T-Stoss, Kombinationen -- und was
+Federn, Bettung, feste Linienlager, T-Stoss, Kombinationen, Lager, die sich
+verschieben oder drehen -- und was
 geschieht, wenn das System beweglich ist oder ein Knoten nur an Gelenken
 hängt.
 
@@ -15,7 +16,8 @@ Baustatik, am Anfang a dessen Gegenteil.
 import math
 import unittest
 
-from opencivil.stabwerk.eben import Knoten, Knotenlast, Lager, Lastrichtung, Stab, Stablast, System
+from opencivil.stabwerk.eben import (Knoten, Knotenlast, Lager, Lagerverschiebung, Lastrichtung,
+                                     Stab, Stablast, System)
 from opencivil.stabwerk.modell import FEST, Kombination, Lastart, Lastfall, feder
 from opencivil.stabwerk import system as kern
 from opencivil.stabwerk.art import EBENE
@@ -254,6 +256,78 @@ class TestFedern(Rechnung):
                    Lastfall("M", [Knotenlast("C", M=5e3)]))
         e = self.gerechnet(s)
         self.assertAlmostEqual(e.faelle[0].verschiebungen["C"][2], 5e3 / 1e5, places=12)
+
+
+class TestLagerverschiebung(Rechnung):
+    """
+    Ein Lager, das sich verschiebt oder dreht (Benutzer, 2026-12-17), am
+    beidseits eingespannten Balken gegen die Formeln der Baustatik: eine
+    Setzung Δ gibt 12·EI·Δ/L³ und 6·EI·Δ/L², eine Verdrehung θ 6·EI·θ/L²,
+    2·EI·θ/L und 4·EI·θ/L.
+    """
+
+    L, D, THETA = 4.0, -0.01, 0.001
+
+    def zwei(self, lager_b, *lasten, kombinationen=()):
+        return system([("A", 0, 0), ("B", self.L, 0)], [stab("L1", "A", "B")],
+                      [eingespannt("A1", "A"), lager_b], Lastfall("S", list(lasten)),
+                      kombinationen=kombinationen)
+
+    def test_eine_setzung(self):
+        f = self.gerechnet(self.zwei(eingespannt("A2", "B"), Lagerverschiebung("B", uz=self.D))).faelle[0]
+        R, M = 12 * EI * self.D / self.L**3, 6 * EI * self.D / self.L**2
+        self.assertEqual(f.verschiebungen["B"], (0.0, self.D, 0.0))
+        for ist, soll in ((f.lagerkraefte["A"], (0, -R, -M)), (f.lagerkraefte["B"], (0, R, -M))):
+            for a, b in zip(ist, soll):
+                self.assertAlmostEqual(a, b, delta=1e-9 * abs(M))
+        self.assertEqual(f.vorgegeben, {"B": (0.0, self.D, 0.0)})
+
+    def test_eine_verdrehung(self):
+        f = self.gerechnet(self.zwei(eingespannt("A2", "B"),
+                                     Lagerverschiebung("B", phi=self.THETA))).faelle[0]
+        R, M = 6 * EI * self.THETA / self.L**2, 2 * EI * self.THETA / self.L
+        self.assertEqual(f.verschiebungen["B"], (0.0, 0.0, self.THETA))
+        for ist, soll in ((f.lagerkraefte["A"], (0, R, M)), (f.lagerkraefte["B"], (0, -R, 2 * M))):
+            for a, b in zip(ist, soll):
+                self.assertAlmostEqual(a, b, delta=1e-9 * abs(M))
+
+    def test_an_einer_feder_verschiebt_sich_ihr_fusspunkt(self):
+        """Eine Feder so steif wie der Balken: der Knoten geht den halben Weg, sie zieht mit k·Δ/2."""
+        k = 12 * EI / self.L**3
+        f = self.gerechnet(self.zwei(Lager("A2", "B", x=FEST, z=feder(k), phi=FEST),
+                                     Lagerverschiebung("B", uz=self.D))).faelle[0]
+        self.assertAlmostEqual(f.verschiebungen["B"][1], self.D / 2, places=15)
+        self.assertAlmostEqual(f.lagerkraefte["B"][1], k * self.D / 2, places=6)
+
+    def test_in_einer_kombination_mit_ihrem_faktor(self):
+        e = self.gerechnet(self.zwei(eingespannt("A2", "B"), Lagerverschiebung("B", uz=self.D),
+                                     kombinationen=[Kombination("K", {"S": 1.5})]))
+        for a, b in zip(e.fall("S").lagerkraefte["B"], e.fall("K").lagerkraefte["B"]):
+            self.assertAlmostEqual(1.5 * a, b, places=6)
+        self.assertEqual(e.fall("K").verschiebungen["B"][1], 1.5 * self.D)
+
+    def test_wo_kein_lager_haelt_steht_es_rot(self):
+        for lager, last, text in (
+                (rolle("A2", "B"), Lagerverschiebung("B", ux=self.D),
+                 "Lagerverschiebung am Knoten B (Fall «S»): dort hält kein Lager in dieser "
+                 "Richtung, fest oder mit einer Feder."),
+                (gelenkig("A2", "B"), Lagerverschiebung("B", phi=self.THETA),
+                 "Lagerverdrehung am Knoten B (Fall «S»): dort hält kein Lager die Drehung, fest "
+                 "oder mit einer Feder.")):
+            with self.subTest(text=text):
+                e = rechnen(self.zwei(lager, last))
+                self.assertFalse(e.gueltig)
+                self.assertEqual([(m.text, m.elemente, m.fehler) for m in e.meldungen],
+                                 [(text, ("B",), True)])
+
+    def test_ohne_stab_steht_es_rot(self):
+        e = rechnen(system([("A", 0, 0), ("B", self.L, 0), ("C", 9, 9)], [stab("L1", "A", "B")],
+                           [eingespannt("A1", "A"), eingespannt("A2", "B"), eingespannt("A3", "C")],
+                           Lastfall("S", [Lagerverschiebung("C", uz=self.D)])))
+        self.assertFalse(e.gueltig)
+        self.assertIn(("Lagerverschiebung am Knoten C (Fall «S»): dort ist kein Stab, den sie "
+                       "verschiebt.", ("C",), True),
+                      [(m.text, m.elemente, m.fehler) for m in e.meldungen])
 
 
 class TestKombination(Rechnung):

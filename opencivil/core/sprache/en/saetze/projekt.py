@@ -369,8 +369,6 @@ SAETZE: Dict[str, str] = {
     "Reibungswinkel φ'_k": "[Reibungswinkel:Sg] φ'_k",
     "Richtung 1": "Direction 1",
     "Richtung 2": "Direction 2",
-    "Richtungen {winkel} – der neue Schalter «Richtungen» steht auf «von Hand».":
-        "Directions {winkel} – the new switch “Directions” is set to “by hand”.",
     "Rippe oben b_o": "[Rippe:Sg], top b_o",
     "Rippe unten b_u": "[Rippe:Sg], bottom b_u",
     "Rippen n": "[Rippe:Pl] n",
@@ -498,7 +496,6 @@ SAETZE: Dict[str, str] = {
             "{self.D:g} mm."),
     "das gewählte Material gibt es nicht mehr – eines wählen":
         "the selected [Material:sg] no longer exists – select one",
-    "den Wänden": "the [Wand:pl]",
     (
         "der Fuss liegt in {fuss:g} m, die Schichten reichen bis {bis:g} m – unter dem Fuss fehlt "
         "noch Boden, der ihn trägt."):
@@ -513,7 +510,6 @@ SAETZE: Dict[str, str] = {
             "another one."),
     "der Querschnitt «{q.name}»: {grund.args[0]}":
         "the [Querschnitt:sg] “{q.name}”: {grund.args[0]}",
-    "der Wand": "the [Wand:sg]",
     "die Abrostung Δt = {self.dt:g} mm frisst den ganzen Stab ⌀ {self.d_a:g} mm.":
         "the [Abrostung:sg] Δt = {self.dt:g} mm consumes the entire bar ⌀ {self.d_a:g} mm.",
     "die Abrostung Δt = {self.dt:g} mm frisst die ganze Wand t = {self.t_r:g} mm.":
@@ -555,21 +551,8 @@ SAETZE: Dict[str, str] = {
         (
             "the bars do not fit – D/2 = {radius:g} mm is not enough for cover, spiral and half a "
             "bar."),
-    (
-        "die Wand '{wand}' nimmt eine Querschnittsanalyse, die es nicht gibt – aus ihr lässt sich "
-        "kein Kern bauen."):
-        (
-            "the [Wand:sg] “{wand}” uses [Querschnittsanalyse:a] that does not exist – no "
-            "[Kern:sg] can be built from it."),
     "die Wand t = {self.t_r:g} mm ist zu dick für ein Rohr mit d_a = {self.d_a:g} mm.":
         "the [Wand:sg] t = {self.t_r:g} mm is too thick for [Rohr:a] with d_a = {self.d_a:g} mm.",
-    (
-        "die Wände haben verschiedene η_EI ({werte}), ein Kern hat eines je Geschoss – in der "
-        "Datei allen Wänden dasselbe geben."):
-        (
-            "the [Wand:pl] have different η_EI ({werte}), [Kern:a] has one per [Geschoss:sg] – "
-            "give all [Wand:pl] the same value in the [Datei:sg]."),
-    "die Wände von früher lassen sich nicht lesen.": "the [Wand:pl] from before cannot be read.",
     "die gewählte Querschnittsanalyse gibt es nicht mehr – eine andere wählen":
         "the selected [Querschnittsanalyse:sg] no longer exists – select another one",
     (
@@ -1506,4 +1489,16 @@ SAETZE: Dict[str, str] = {
         "there is no dimension “{mass}” for “{vorlage}”. Possible are: {moeglich}.",
     "einen Kennwert «{kennwert}» gibt es nicht. Möglich sind: {moeglich}.":
         "there is no [Querschnitt:sg] value “{kennwert}”. Possible are: {moeglich}.",
+    (
+        "Diese Datei trägt keine Datenfassung: sie ist vor dem 4. Dezember 2026 gespeichert, vor "
+        "Fassung 1.0 des Werkzeugs, oder stammt nicht von ihm. So alte Dateien öffnet es nicht "
+        "mehr. Fassung 1.2 öffnet sie noch: dort öffnen und speichern, dann geht sie auch hier "
+        "auf."):
+        (
+            "This [Datei:sg] carries no data version: it was saved before 4 December 2026, before "
+            "version 1.0 of the tool, or does not come from it. The tool no longer opens "
+            "[Datei:pl] this old. Version 1.2 still opens it: open and save it there, then it "
+            "opens here too."),
+    "Lagerverdrehung": "[Auflager:Sg] [Verdrehung:sg]",
+    "Lagerverschiebung": "[Auflager:Sg] [Verschiebung:sg]",
 }

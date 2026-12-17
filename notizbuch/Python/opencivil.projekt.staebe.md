@@ -1,5 +1,5 @@
 ---
-erzeugt: 9c8aa26fad35
+erzeugt: ece7b7ba05e1
 art: modul
 tags: [modul]
 ---
@@ -521,7 +521,9 @@ Eine Last auf einer Linie – `wert` ist `wert_a`; Felder wie die Klasse der Sta
 def knotenlast(self, lastfall: Any, ort: Ort, wert: float=10.0, **felder: Any) -> Any
 ```
 
-Eine Last an einem Knoten – eine Kraft oder, `art="moment"`, ein Moment; Felder wie ihre Klasse.
+Eine Last an einem Knoten – eine Kraft oder, `art="moment"`, ein
+Moment; `art="verschiebung"` (mm) oder `"verdrehung"` (rad) ein
+Lager, das sich bewegt. Felder wie ihre Klasse.
 
 #### MitStaeben.teilen
 

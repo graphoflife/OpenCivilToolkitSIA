@@ -99,7 +99,7 @@ export function anhangBefehl(werkzeug) {
   return {
     name: werkzeug,
     neu: werkzeug,
-    frage: (a) => t('{was}: auf eine Linie oder einen Knoten klicken', { was: a.adapter.neuText(a, werkzeug) }),
+    frage: (a) => a.adapter.anhangFrage(a, werkzeug),
     punkt(a, erg) {
       let neu = null;
       a.aendern((z) => {

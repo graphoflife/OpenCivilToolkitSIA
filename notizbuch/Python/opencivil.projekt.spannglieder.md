@@ -1,5 +1,5 @@
 ---
-erzeugt: 983bbfa8581e
+erzeugt: 9e8d3e2334ec
 art: modul
 tags: [modul]
 ---
@@ -91,6 +91,5 @@ Ein Spannglied an einem Knoten – siehe Dateikopf.
 ## Gebraucht von
 
 - [[opencivil.projekt.aufbau.querschnittsanalyse]]
-- [[opencivil.projekt.frueher]]
 - [[opencivil.projekt.querschnittsanalyse]]
 - [[opencivil.web.zeichengeometrie]]

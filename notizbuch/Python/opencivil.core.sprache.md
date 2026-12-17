@@ -1,5 +1,5 @@
 ---
-erzeugt: 6c292dbd01f1
+erzeugt: f390eb4e71ac
 art: modul
 tags: [modul]
 ---
@@ -301,7 +301,6 @@ Setzt die Sprache einer Ausgabe, die keine nennt ([[opencivil.core.sprache#vorga
 - [[opencivil.projekt.fachwerkmodell]]
 - [[opencivil.projekt.faelle]]
 - [[opencivil.projekt.fallnamen]]
-- [[opencivil.projekt.frueher]]
 - [[opencivil.projekt.grundbruch]]
 - [[opencivil.projekt.lesen]]
 - [[opencivil.projekt.mappe]]

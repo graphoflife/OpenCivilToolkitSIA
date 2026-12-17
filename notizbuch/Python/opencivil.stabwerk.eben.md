@@ -1,5 +1,5 @@
 ---
-erzeugt: 1055afc0d9e5
+erzeugt: b1ecfdbc68f3
 art: modul
 tags: [modul]
 ---
@@ -42,7 +42,8 @@ Ein Knoten `(x, z)` liegt bei `(x, 0, z)`; `EI` wird `EI_y`,
 `EI_z` und `GI_T` bleiben null, und ein Linienlager quer haelt in z des
 Stabs. Ein Lager haelt die Drehung um y. Eine Kraft bleibt, wohin sie
 zeigt – quer heisst quer in z des Stabs –, ein Moment im
-Gegenuhrzeigersinn dreht um `-y`. Was die Ebene nicht kennt, bleibt
+Gegenuhrzeigersinn dreht um `-y`, ebenso die Drehung eines Lagers, das
+sich bewegt ([[opencivil.stabwerk.eben#Lagerverschiebung|Lagerverschiebung]]). Was die Ebene nicht kennt, bleibt
 null; die [[opencivil.stabwerk.art#Konstanten|EBENE]] rechnet es nicht.
 
 ## Inhalt
@@ -188,6 +189,27 @@ Eine Last an einem Knoten, in den Achsen des Systems: N, N, Nm.
 
 ```python
 def mal(self, faktor: float) -> 'Knotenlast'
+```
+
+### Lagerverschiebung
+
+```python
+@dataclass(frozen=True)
+class Lagerverschiebung
+```
+
+Ein Lager, das sich verschiebt und dreht, in den Achsen des Systems: m, m
+und rad, die Drehung im Gegenuhrzeigersinn ([[opencivil.stabwerk.modell#Lagerverschiebung|modell.Lagerverschiebung]]).
+
+- `knoten: str`
+- `ux: float = 0.0`
+- `uz: float = 0.0`
+- `phi: float = 0.0`
+
+#### Lagerverschiebung.mal
+
+```python
+def mal(self, faktor: float) -> 'Lagerverschiebung'
 ```
 
 ### System

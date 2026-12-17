@@ -7,6 +7,41 @@ Wer das Werkzeug bloss benutzen will, liest [README.md](../../README.md).
 
 ---
 
+## 2026-12-17 · Lager, die sich verschieben oder drehen; Datenfassung 2
+
+Der Benutzer wünschte sich eine aufgezwungene Verschiebung am Lager, im
+Balkensystem mit Zahlen wie in der kommenden App «Balkensystem
+analytisch». Entschieden hat er: eine Last in einem Lastfall, in mm und
+rad, Vorgabe 1 mm und 1 rad. Dies ist Teil A des Plans für die neue App.
+
+- **Am Knoten** gibt es neben Kraft und Moment die Lagerverschiebung
+  (senkrecht oder waagrecht, positiv nach unten wie die Kraft) und die
+  Lagerverdrehung (im Gegenuhrzeigersinn wie das Moment; im Raum je Achse).
+  Gezeichnet gestrichelt, mit «1 mm» oder «1 rad». Das Werkzeug fragt nach
+  einem Knoten mit Lager; die Regel, wohin eine Last gehört, steht jetzt an
+  einer Stelle (`lastZiel`), und auch die Linienlast fragt nur nach einer
+  Linie.
+- **Gerechnet** wie in der Baustatik: der vorgegebene Teil $d_s$ geht über
+  $-K_{fs} \cdot u_s$ auf die rechte Seite, die Stabenden verschieben sich um ihn
+  mehr. An einer Feder verschiebt sich ihr Fusspunkt, sie zieht mit
+  $k \cdot u_s$. Vorgegeben wird nur, was das Lager hält; hält in der Richtung
+  keins, steht es rot. Die Herleitung zeigt den Ansatz und je Fall eine
+  Tabelle. Geprüft gegen $12EI\Delta/L^3$, $6EI\Delta/L^2$, $4EI\theta/L$,
+  eine Feder so steif wie der Balken (halber Weg) und im Raum je Richtung.
+- **«Jeder Nachweis einmal»** hat im System «Alles einmal» einen Lastfall
+  «u_s»: Feder und Drehfeder bei K1 verschoben, das feste Lager bei K5
+  gesetzt. Benannt wie in der Herleitung, weil «Setzung» die Sperrklinke
+  der Sprachen um eins hob – Namen der Beispiele sind deutsch, und ihre
+  Zahl darf nur sinken.
+- **Datenfassung 2.** Der Übergang 1 → 2 ändert nichts: die neuen
+  Stellungen kommen nur dazu. Der Übergang 0 → 1 weist jetzt jede Datei
+  ohne Nummer ab (Benutzer: «Nein, mit klarer Meldung»); die Meldung sagt,
+  dass Fassung 1.2 sie noch öffnet. Damit fallen `frueher.py`, sein Archiv,
+  seine Tests und seine Übersetzungen weg. Ein alter Stand im Browser bleibt
+  aufbewahrt und lässt sich als Datei herunterladen.
+
+---
+
 ## 2026-12-17 · Fassung 1.2
 
 Vom Benutzer freigegeben am 2026-12-17: die vier Sprachen (Oberfläche,

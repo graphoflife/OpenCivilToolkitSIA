@@ -1,5 +1,5 @@
 ---
-erzeugt: faf6ad6fa060
+erzeugt: dc316a217e87
 art: modul
 tags: [modul]
 ---
@@ -266,5 +266,4 @@ Das Tragglied muss nach der Abrostung noch Stahl haben und im Verpresskörper li
 - [[opencivil.projekt.aufbau]]
 - [[opencivil.projekt.aufbau.pfahl]]
 - [[opencivil.projekt.baukasten]]
-- [[opencivil.projekt.frueher]]
 - [[opencivil.projekt.projekt]]

@@ -235,20 +235,17 @@ class TestWerkzeuge(unittest.TestCase):
         self.assertEqual(json.loads(fremd.read_text(encoding="utf-8"))["projekte"][0]
                          ["querschnitte"][1]["h"], 280)
 
-    def test_eine_datei_von_frueher_bleibt_als_sicherung(self):
+    def test_eine_datei_einer_aelteren_datenfassung_bleibt_als_sicherung(self):
         """
-        Eine Datei ohne Datenfassung, wie bis 2026-12-04: datei_oeffnen sagt,
-        was es angepasst hat, datei_speichern schreibt die Form von heute und
-        lässt die alte daneben -- eine ältere Fassung des Werkzeugs öffnet sie.
+        Eine Datei der Datenfassung 1, wie vom 2026-12-04 bis 2026-12-17:
+        datei_speichern schreibt die Form von heute und lässt die alte daneben
+        -- eine ältere Fassung des Werkzeugs öffnet sie.
         """
-        alt = WURZEL / "tests" / "datenfassungen" / "archiv" / "0" / "mappe-2026-11-26.json"
+        alt = WURZEL / "tests" / "datenfassungen" / "archiv" / "1" / "beispiele.json"
         datei = self.ordner / "Halle.json"
         datei.write_bytes(alt.read_bytes())
-        text = self.gut("datei_oeffnen", pfad=str(datei), verwerfen=True)
-        self.assertIn("Die Datei stammt aus einer älteren Fassung. Beim Öffnen angepasst", text)
-        self.assertIn("\n- Projekt 'OCT Projekt', Grundbruch 'Fundament Stütze': statt γ_w = 10 kN/m³ "
-                      "ist jetzt das Material «Wasser» gewählt.\n", text)
-        sicherung = self.ordner / "Halle (Datenfassung 0).json"
+        self.gut("datei_oeffnen", pfad=str(datei), verwerfen=True)
+        sicherung = self.ordner / "Halle (Datenfassung 1).json"
         self.assertEqual(self.gut("datei_speichern"),
                          f"Gespeichert: {datei}. Die Datei, die dort stand, stammt aus einer älteren "
                          f"Fassung; sie bleibt als Sicherung: {sicherung}.")
@@ -261,16 +258,37 @@ class TestWerkzeuge(unittest.TestCase):
         from opencivil.projekt import Projekt
 
         datei = self.ordner / "Halle.json"
-        erste, zweite = (json.dumps(Projekt.neu(name).als_dict()) for name in ("Halle", "Hof"))
+        erste, zweite = (json.dumps({"datenfassung": 1, "projekte": [Projekt.neu(name).als_dict()]})
+                         for name in ("Halle", "Hof"))
         for inhalt, nummer in ((erste, ""), (erste, ""), (zweite, " 2")):
             datei.write_text(inhalt, encoding="utf-8")
             self.gut("datei_oeffnen", pfad=str(datei), verwerfen=True)
-            sicherung = self.ordner / f"Halle (Datenfassung 0){nummer}.json"
+            sicherung = self.ordner / f"Halle (Datenfassung 1){nummer}.json"
             self.assertIn(f"als Sicherung: {sicherung}.", self.gut("datei_speichern"))
             self.assertEqual(sicherung.read_text(encoding="utf-8"), inhalt)
         self.assertEqual(sorted(p.name for p in self.ordner.iterdir()),
-                         ["Halle (Datenfassung 0) 2.json", "Halle (Datenfassung 0).json",
+                         ["Halle (Datenfassung 1) 2.json", "Halle (Datenfassung 1).json",
                           "Halle.json"])
+
+    def test_was_das_oeffnen_angepasst_hat(self):
+        """
+        Je Satz eines Übergangs eine Zeile, unter dem Hinweis auf die Sicherung;
+        ohne einen nichts. Heute sagt kein Übergang etwas, darum hier für sich.
+        """
+        from opencivil.mcp.ausgabe import angepasst
+
+        self.assertEqual(angepasst([]), "")
+        self.assertEqual(angepasst(["Statt A steht B."]),
+                         "Die Datei stammt aus einer älteren Fassung. Beim Öffnen angepasst – "
+                         "gespeichert wird in der heutigen Form, die alte Datei bleibt dann als "
+                         "Sicherung:\n- Statt A steht B.")
+
+    def test_eine_datei_ohne_datenfassung_geht_nicht_auf(self):
+        """Seit 2026-12-17: die Meldung sagt, welche Fassung sie noch öffnet."""
+        datei = self.ordner / "alt.json"
+        datei.write_text('{"projekte": []}', encoding="utf-8")
+        self.assertIn("Fassung 1.2 öffnet sie noch",
+                      self.schlecht("datei_oeffnen", pfad=str(datei), verwerfen=True))
 
     def test_eine_datei_aus_einer_neueren_fassung_bleibt_wie_sie_ist(self):
         """Diese Fassung öffnet sie nicht und überschreibt sie nicht, auch nicht auf Wunsch."""

@@ -1,5 +1,5 @@
 ---
-erzeugt: f55a6e81159a
+erzeugt: eaa2a58df144
 art: modul
 tags: [modul]
 ---
@@ -208,7 +208,6 @@ Abweichungen und Index wie bei [[opencivil.material.basis#erzeuge|erzeuge]].
 ## Gebraucht von
 
 - [[opencivil.material.arten]]
-- [[opencivil.projekt.frueher]]
 - [[opencivil.projekt.spannglieder]]
 - [[opencivil.querschnitt.spannglieder]]
 - [[opencivil.web.katalogdaten]]

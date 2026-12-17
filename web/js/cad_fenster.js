@@ -33,7 +33,7 @@
  * wird (`loeschen`) und wo es im Bild liegt (`rahmen`). Verschoben und
  * kopiert wird es nicht; es geht mit seinem Element. Angelegt wird es mit
  * einem Werkzeug der Form «anhang»: ein Klick auf ein Element oder einen
- * Knoten (`anhangAnlegen`).
+ * Knoten (`anhangAnlegen`); wohin, sagt seine Frage (`anhangFrage`).
  *
  * WENIGE KNÖPFE:
  * Oben stehen die Werkzeuge der App, je mit Zeichen (sinnbilder.js) -- im

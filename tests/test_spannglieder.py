@@ -36,7 +36,6 @@ Stelle wie ein Stab -- A = 300 · 600 = 180 000 mm²:
     mit Vordehnung, ohne        N_Rd^- = −f_cd · (A − A_p) + P∞  = −2923.98 kN
 """
 
-import copy
 import math
 import unittest
 
@@ -44,7 +43,6 @@ from opencivil.material.spannstahl import SPANNSTAHLSORTEN
 from opencivil.nachweis.gebrauchsebene import gebrauchsebene
 from opencivil.nachweis.rissgroessen import bruttoquerschnitt, rissmoment
 from opencivil.nachweis.spannungsbegrenzung import VORGABE
-from opencivil.projekt import ProjektFehler
 from opencivil.projekt.projekt import Projekt
 from opencivil.projekt.querschnittsanalyse import QuerschnittsanalyseEintrag
 from opencivil.projekt.spannglieder import SpanngliedEintrag
@@ -57,7 +55,6 @@ from opencivil.querschnitt.spannglieder import (
 from opencivil.querschnitt.werkstoffgesetz import Spannstahlgesetz
 from opencivil.web import dienst, katalogdaten
 from tests import unfertig
-from tests.frueher import alt_oeffnen
 
 F_PD = 1600e6 / 1.15
 SIGMA_PINF = 0.85 * 0.70 * 1860e6
@@ -624,67 +621,6 @@ class TestEintrag(unittest.TestCase):
                          [("σ_p0 =", "anteil_p0", "· f_pk", "sigma_p0"),
                           ("σ_p∞ =", "anteil_pinf", "· σ_p0", "sigma_pinf")])
 
-
-
-class TestVonFrueher(unittest.TestCase):
-    """
-    Eine Datei von vor 2026-11-27, mit den Spannungen σ_p0 und σ_p∞ in N/mm²
-    statt der Faktoren, öffnet sich und rechnet wie zuvor -- durch den
-    Übergang 0 → 1 (opencivil.projekt.frueher).
-    """
-
-    def alt(self, sigma_p0, sigma_pinf, **spannstahl) -> Projekt:
-        return self.alt_mit_saetzen(sigma_p0, sigma_pinf, **spannstahl)[0]
-
-    def alt_mit_saetzen(self, sigma_p0, sigma_pinf, **spannstahl):
-        roh = copy.deepcopy(projekt().als_dict())
-        next(m for m in roh["materialien"] if m["kennung"] == "sp1").update(spannstahl)
-        g = roh["querschnittsanalysen"][0]["spannglieder"][0]
-        del g["anteil_p0"], g["anteil_pinf"]
-        g["sigma_p0"], g["sigma_pinf"] = sigma_p0, sigma_pinf
-        return alt_oeffnen(roh)
-
-    def spannungen(self, p: Projekt):
-        e = p.rechnen()
-        return tuple(e.wert(f"querschnittsanalyse.a1.P1.{k}").groesse.si / 1e6
-                     for k in ("sigma_p0", "sigma_pinf"))
-
-    def test_leer_wird_die_vorgabe(self):
-        """Ohne einen Satz: an der Vorgabe hat sich nichts geändert."""
-        p, saetze = self.alt_mit_saetzen(None, None)
-        g = p.querschnittsanalysen[0].spannglieder[0]
-        self.assertEqual((g.anteil_p0, g.anteil_pinf), (ANTEIL_SPANNEN, ANTEIL_NACH_VERLUSTEN))
-        self.assertEqual(saetze, [])
-
-    def test_eine_zahl_wird_ihr_faktor(self):
-        """1350 und 1100 N/mm² bei f_pk = 1860: k_p0 = 0.7258…, dieselben Spannungen."""
-        p, saetze = self.alt_mit_saetzen(1350.0, 1100.0)
-        self.assertAlmostEqual(p.querschnittsanalysen[0].spannglieder[0].anteil_p0, 1350.0 / 1860.0)
-        for ist, soll in zip(self.spannungen(p), (1350.0, 1100.0)):
-            self.assertAlmostEqual(ist, soll)
-        name = p.querschnittsanalysen[0].name
-        self.assertEqual(saetze, [
-            f"Projekt '{p.name}', Querschnittsanalyse '{name}', Spannglied 1: statt σ_p0 = 1350 "
-            f"N/mm² gilt jetzt σ_p0/f_pk = 0.725806 und statt σ_p∞ = 1100 N/mm² gilt jetzt "
-            f"σ_p∞/σ_p0 = 0.814815."])
-
-    def test_sigma_pinf_allein_misst_sich_an_der_vorgabe(self):
-        """Leer war σ_p0 = 0.70 · 1860 = 1302: σ_p∞ = 1000 gibt k_p∞ = 1000/1302."""
-        for ist, soll in zip(self.spannungen(self.alt(None, 1000.0)), (1302.0, 1000.0)):
-            self.assertAlmostEqual(ist, soll)
-
-    def test_mit_der_zugfestigkeit_eines_eigenen_spannstahls(self):
-        p = self.alt(1350.0, None, eigenstaendig=True, name="SP1", abweichungen={"f_pk": 1770.0})
-        for ist, soll in zip(self.spannungen(p), (1350.0, 0.85 * 1350.0)):
-            self.assertAlmostEqual(ist, soll)
-
-    def test_was_keine_zahl_ist_meldet_sich(self):
-        with self.assertRaisesRegex(ProjektFehler, "ein Feld 'sigma_p0' gibt es nicht"):
-            self.alt("hoch", None)
-
-    def test_eine_neue_datei_bleibt_wie_sie_ist(self):
-        p = projekt()
-        self.assertEqual(Projekt.aus_dict(p.als_dict()).als_dict(), p.als_dict())
 
 
 if __name__ == "__main__":
