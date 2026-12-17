@@ -139,8 +139,9 @@ PROFILBLECH_VORLAGEN: tuple[KennwertVorlage, ...] = (
         eingaben=("eps_yp",),
         vorlage_latex=rf"{DUKTILITAET:g} \cdot @eps_yp",
         funktion=lambda eps_yp: DUKTILITAET * eps_yp,
-        begruendung=("Nach Vorgabe, nicht nachgeschlagen: die Norm nennt keine Grenzdehnung. "
-                     f"Die Linie endet wie beim Baustahl bei {DUKTILITAET:g} Fliessdehnungen."),
+        begruendung=T("Nach Vorgabe, nicht nachgeschlagen: die Norm nennt keine Grenzdehnung. "
+                      "Die Linie endet wie beim Baustahl bei {duktilitaet:g} Fliessdehnungen.",
+                      duktilitaet=DUKTILITAET),
     ),
 )
 

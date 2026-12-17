@@ -93,9 +93,9 @@ REFERENZ_MINDESTWERTE = "SIA 266:2015, 3.1.3.1"
 class Bindung(Enum):
     """Wie die Steine gebunden sind -- das sagt den Endkriechwert (Tabelle 2)."""
 
-    GEBRANNT = "gebrannte Steine"
-    ZEMENT = "zementgebundene Steine"
-    HYDROTHERMISCH = "hydrothermisch gebundene Steine"
+    GEBRANNT = T("gebrannte Steine")
+    ZEMENT = T("zementgebundene Steine")
+    HYDROTHERMISCH = T("hydrothermisch gebundene Steine")
 
     @property
     def phi(self) -> float:
@@ -132,13 +132,13 @@ class Mauerwerkssorte(Sorte):
 
 
 MAUERWERKSSORTEN: Dict[str, Mauerwerkssorte] = {
-    "MB": Mauerwerkssorte("Backsteine", 7.0, 0.15, 1.1, 1.6, Bindung.GEBRANNT, 13.0),
-    "MBL": Mauerwerkssorte("Leichtbacksteine", 1.8, 0.10, 0.3, 0.5, Bindung.GEBRANNT, 13.0),
-    "MC": Mauerwerkssorte("Zementsteine", 7.0, 0.25, 1.8, 2.6, Bindung.ZEMENT, 18.0),
-    "MCL": Mauerwerkssorte("Leichtzementsteine", 1.8, 0.10, 0.5, 0.7, Bindung.ZEMENT, 18.0),
-    "MK": Mauerwerkssorte("Kalksandsteine", 7.0, 0.15, 1.1, 1.6, Bindung.HYDROTHERMISCH, 18.0),
-    "MP": Mauerwerkssorte("Porenbetonsteine", 3.0, 0.25, 0.5, 0.7, Bindung.HYDROTHERMISCH, 7.0),
-    "MPL": Mauerwerkssorte("Porenbetonleichtsteine", 1.8, 0.15, 0.3, 0.4,
+    "MB": Mauerwerkssorte(T("Backsteine"), 7.0, 0.15, 1.1, 1.6, Bindung.GEBRANNT, 13.0),
+    "MBL": Mauerwerkssorte(T("Leichtbacksteine"), 1.8, 0.10, 0.3, 0.5, Bindung.GEBRANNT, 13.0),
+    "MC": Mauerwerkssorte(T("Zementsteine"), 7.0, 0.25, 1.8, 2.6, Bindung.ZEMENT, 18.0),
+    "MCL": Mauerwerkssorte(T("Leichtzementsteine"), 1.8, 0.10, 0.5, 0.7, Bindung.ZEMENT, 18.0),
+    "MK": Mauerwerkssorte(T("Kalksandsteine"), 7.0, 0.15, 1.1, 1.6, Bindung.HYDROTHERMISCH, 18.0),
+    "MP": Mauerwerkssorte(T("Porenbetonsteine"), 3.0, 0.25, 0.5, 0.7, Bindung.HYDROTHERMISCH, 7.0),
+    "MPL": Mauerwerkssorte(T("Porenbetonleichtsteine"), 1.8, 0.15, 0.3, 0.4,
                            Bindung.HYDROTHERMISCH, 6.0),
 }
 

@@ -211,7 +211,7 @@ class Baustoff(Rechenobjekt):
         loesung = werk.loese(c30.id_von("f_cd"))
     """
 
-    WAS = "Baustoff"
+    WAS = T("Baustoff")
 
     id: str
     """Namensraum, z.B. ``beton.C30_37``."""
@@ -253,7 +253,8 @@ class Baustoff(Rechenobjekt):
 
     def kurzname_pruefen(self, kurzname: str) -> str:
         if kurzname not in self.definitionen:
-            raise KeyError(f"Baustoff '{self.name}' kennt keinen Kennwert '{kurzname}'.")
+            raise KeyError(T("Baustoff '{name}' kennt keinen Kennwert '{kurzname}'.",
+                             name=self.name, kurzname=kurzname))
         return kurzname
 
     @property
@@ -338,8 +339,8 @@ def erzeuge(art: Baustoffart, sorten: Mapping[str, Sorte], vorlagen: Sequence[Ke
     jede Art diesen Rahmen selbst.
     """
     if sorte not in sorten:
-        raise ValueError(f"Unbekannte Sorte '{sorte}' für {art.beschriftung}. "
-                         f"Verfügbar: {', '.join(sorten)}.")
+        raise ValueError(T("Unbekannte Sorte '{sorte}' für {art}. Verfügbar: {liste}.",
+                           sorte=sorte, art=art.beschriftung, liste=verbunden(sorten, ", ")))
     zeile = sorten[sorte]
     eigene = dict(zeile.referenzen)
     vorlagen = tuple(replace(v, referenz=eigene[v.kurzname]) if v.kurzname in eigene else v
@@ -360,8 +361,8 @@ def erzeuge(art: Baustoffart, sorten: Mapping[str, Sorte], vorlagen: Sequence[Ke
             fehlend = [e for e in vorlage.eingaben if e not in definitionen]
             if fehlend:
                 raise ValueError(
-                    f"Kennwert '{vorlage.kurzname}' von '{name}' verweist auf "
-                    f"unbekannte Kennwerte {fehlend}."
+                    T("Kennwert '{kurzname}' von '{name}' verweist auf unbekannte Kennwerte {fehlend}.",
+                      kurzname=vorlage.kurzname, name=name, fehlend=fehlend)
                 )
             berechnungen.append(
                 Formel(
@@ -382,8 +383,8 @@ def erzeuge(art: Baustoffart, sorten: Mapping[str, Sorte], vorlagen: Sequence[Ke
         groesse = werte.get(vorlage.kurzname, vorlage.festwert)
         if groesse is None:
             raise ValueError(
-                f"Fuer '{name}' fehlt der Zahlenwert des Kennwerts "
-                f"'{vorlage.kurzname}'."
+                T("Fuer '{name}' fehlt der Zahlenwert des Kennwerts '{kurzname}'.",
+                  name=name, kurzname=vorlage.kurzname)
             )
         berechnungen.append(
             Vorgabe(

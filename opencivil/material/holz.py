@@ -70,7 +70,7 @@ from functools import partial
 from typing import Any, Dict
 
 from opencivil.core.einheiten import EINHEITSLOS, KG_PRO_M3, N_PRO_MM2, PROMILLE, Groesse
-from opencivil.core.sprache import T
+from opencivil.core.sprache import T, normstelle
 from opencivil.core.wahl import Wahl
 from opencivil.material.basis import (
     Baustoff, Baustoffart, KennwertVorlage, Sorte, erzeuge, tabellenwert,
@@ -115,9 +115,9 @@ STAUCHBARKEIT = 3.0
 class Holzart(Enum):
     """Woraus eine Sorte ist -- das sagt den Beiwert und die Dichte."""
 
-    NADELHOLZ = "Vollholz aus Nadelholz"
-    LAUBHOLZ = "Vollholz aus Laubholz"
-    BRETTSCHICHTHOLZ = "Brettschichtholz aus Nadelholz"
+    NADELHOLZ = T("Vollholz aus Nadelholz")
+    LAUBHOLZ = T("Vollholz aus Laubholz")
+    BRETTSCHICHTHOLZ = T("Brettschichtholz aus Nadelholz")
 
     @property
     def gamma_M_eta_M(self) -> float:
@@ -257,8 +257,9 @@ def zugglied_grund(stoff: Baustoff) -> str:
     """
     if stoff.sorte not in OHNE_ZUGGLIED:
         return ""
-    return (f"Ein Zugglied aus {stoff.sorte} lässt SIA 265 nicht zu (Tabelle 6, Fussnote 2): "
-            f"mit Zug ist «{stoff.name}» hier eines.")
+    return T("Ein Zugglied aus {sorte} lässt SIA 265 nicht zu ({stelle}): mit Zug ist «{name}» "
+             "hier eines.", sorte=stoff.sorte, stelle=normstelle("Tabelle 6, Fussnote 2"),
+             name=stoff.name)
 
 
 _tabellenwert = partial(tabellenwert, referenz=TABELLEN, stellen=1)
@@ -338,9 +339,10 @@ HOLZ_VORLAGEN: tuple[KennwertVorlage, ...] = (
         eingaben=("eps_c_0_d",),
         vorlage_latex=rf"{STAUCHBARKEIT:g} \cdot @eps_c_0_d",
         funktion=lambda eps_c_0_d: STAUCHBARKEIT * eps_c_0_d,
-        begruendung=("Nach Vorgabe, nicht nachgeschlagen: die Norm lässt den Druck fliessen, "
-                     "wo das Bauteil plastisch stauchen kann, und nennt keine Grenze. Die Linie "
-                     f"endet bei {STAUCHBARKEIT:g} Stauchungen an der Druckgrenze."),
+        begruendung=T("Nach Vorgabe, nicht nachgeschlagen: die Norm lässt den Druck fliessen, "
+                      "wo das Bauteil plastisch stauchen kann, und nennt keine Grenze. Die Linie "
+                      "endet bei {stauchbarkeit:g} Stauchungen an der Druckgrenze.",
+                      stauchbarkeit=STAUCHBARKEIT),
     ),
 )
 
