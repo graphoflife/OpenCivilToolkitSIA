@@ -1,5 +1,5 @@
 ---
-erzeugt: 7434b50f8891
+erzeugt: 4a97109f72c8
 art: modul
 tags: [modul]
 ---
@@ -21,7 +21,10 @@ Was ein Feld annehmen darf, steht an ihm selbst:
 * ein Text ohne Vorgabe ist Pflicht und darf nicht leer sein – ausser einem
   Namen: ohne ihn haelt erst das Rechnen sein Bauteil an
   ([[opencivil.projekt.lesen#inhalt_pruefen|inhalt_pruefen]]);
-* ein Bereich ([[opencivil.projekt.felder#bereich|bereich]]) – wo seine Zahl liegen muss.
+* ein Bereich ([[opencivil.projekt.felder#bereich|bereich]]) – wo seine Zahl liegen muss;
+* eine genaue Zahl als Text ([[opencivil.projekt.felder#bruchfeld|bruchfeld]]) – «1/3», «0.25», wo es
+  geht «∞»; der Kern liest sie ohne Rundung
+  ([[opencivil.algebra.text#bruch|bruch]]).
 
 Hier stehen die Merkmale und wie man sie liest: Typen, Wahlen, Bereiche und
 Vorgaben, je Klasse einmal gesucht ([[opencivil.projekt.felder#feld_von|feld_von]]). Was der Leser daraus
@@ -124,6 +127,49 @@ uebersteigt, `unter_feld` eines, unter dessen Zahl sie bleibt
 ([[opencivil.core.bereich#Bereich|Bereich.bis_offen]]) – wie `bis` und `unter`. `zeichen`
 steht in einer engen Maske statt des Namens, der dann ihr Titel ist:
 «h_p» statt «Höhe der Rippe h_p» ([[opencivil.projekt.feldkatalog#feldangaben|feldangaben]]).
+
+### Bruchfeld
+
+```python
+@dataclasses.dataclass(frozen=True)
+class Bruchfeld
+```
+
+Was an einem Feld fuer eine genaue Zahl steht ([[opencivil.projekt.felder#bruchfeld|bruchfeld]]): wie
+es heisst und wo seine Zahl liegen muss, als [[opencivil.core.bereich#Bereich|Bereich]] ohne
+Einheit – und ob es «∞» nimmt.
+
+- `bereich: Bereich`
+- `unendlich: bool = False`
+
+#### Bruchfeld.heisst
+
+```python
+@property
+def heisst(self) -> str
+```
+
+#### Bruchfeld.angabe
+
+```python
+def angabe(self) -> Dict[str, Any]
+```
+
+Fuer die Masken: ein Textfeld, das Brueche nimmt – und, wo es geht, «∞».
+
+### bruchfeld
+
+```python
+def bruchfeld(vorgabe: Optional[str], *, heisst: str, unendlich: bool=False, ueber: Optional[float]=None, ab: Optional[float]=None, bis: Optional[float]=None) -> Any
+```
+
+Ein Feld fuer eine genaue Zahl, als Text gespeichert: «1/3» bleibt ein
+Drittel, in der Datei wie in der Rechnung ([[opencivil.algebra.text]]).
+`unendlich`: es nimmt auch «∞». Die Grenzen wie bei [[opencivil.projekt.felder#bereich|bereich]];
+geprueft wird vor dem Rechnen
+([[opencivil.projekt.lesen#widersprueche|widersprueche]]) – und vom Feld, bevor
+es einen Text nimmt (`eintrag_pruefen` im Dienst). Ein `Optional`
+darf leer bleiben, `None`.
 
 ### als_groesse
 
@@ -246,6 +292,7 @@ Was fuer ein Feld es ist: `optional`, `liste`, `zuordnung`,
 - [[opencivil.projekt.aufbau.setzung]]
 - [[opencivil.projekt.balkensystem]]
 - [[opencivil.projekt.balkensystem3d]]
+- [[opencivil.projekt.balkensystem_analytisch]]
 - [[opencivil.projekt.blechdecken]]
 - [[opencivil.projekt.boden]]
 - [[opencivil.projekt.boeschung]]

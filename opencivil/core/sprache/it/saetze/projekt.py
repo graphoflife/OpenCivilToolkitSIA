@@ -1501,4 +1501,15 @@ SAETZE: Dict[str, str] = {
             "aprirlo e salvarlo lì, poi si apre anche qui."),
     "Lagerverdrehung": "[Verdrehung:Sg] [Auflager:del]",
     "Lagerverschiebung": "[Verschiebung:Sg] [Auflager:del]",
+    (
+        "Ein Eigengewicht gibt es hier nicht – ohne Material wiegt kein Stab etwas; {faelle} "
+        "{n:bekommt|bekommen} keines."):
+        (
+            "Qui non c’è [Eigengewicht:sg] – senza [Material:sg], [Stab:nessun] ha un peso; "
+            "{faelle} non ne {n:riceve|ricevono}."),
+    "Wert am Anfang": "Valore all’inizio",
+    "Wert am Ende": "Valore alla fine",
+    "Zahl": "Numero",
+    "{linie.kennung} lässt sich nur zwischen Anfang und Ende teilen.":
+        "{linie.kennung} si può dividere solo tra il suo inizio e la sua fine.",
 }

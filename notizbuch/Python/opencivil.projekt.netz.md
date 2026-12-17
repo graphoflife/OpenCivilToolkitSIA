@@ -1,5 +1,5 @@
 ---
-erzeugt: a65f52053733
+erzeugt: 57ac1621142e
 art: modul
 tags: [modul]
 ---
@@ -104,12 +104,15 @@ Jeder Knoten hat `kennung` und seine Koordinaten – wie sie
 heissen, sagt `achsen`: `y` und `z` im Querschnitt, `x` und `z`
 im Balkensystem, `x`, `y` und `z` im 3D-Balkensystem. `neu` baut
 einen aus Kennung und Lage – so bleibt der Baukasten bei der Klasse, die
-die Beschreibung speichert, ohne sie zu kennen.
+die Beschreibung speichert, ohne sie zu kennen. `zahl` macht aus einer
+Koordinate, wie sie gespeichert ist, die Zahl, die verglichen wird: eine
+Kommazahl – im Balkensystem analytisch einen Bruch aus «1/3», und
+«0.5» ist dort derselbe Ort wie «1/2».
 
 #### Netz.an
 
 ```python
-def an(self, *koordinaten: float) -> str
+def an(self, *koordinaten: Any) -> str
 ```
 
 Die Kennung des Knotens an diesen Koordinaten – angelegt, wenn es dort noch keinen gibt.
@@ -117,7 +120,7 @@ Die Kennung des Knotens an diesen Koordinaten – angelegt, wenn es dort noch ke
 #### Netz.lage
 
 ```python
-def lage(self, kennung: str) -> Optional[Tuple[float, ...]]
+def lage(self, kennung: str) -> Optional[Tuple[Any, ...]]
 ```
 
 Wo der Knoten liegt – `None`, wenn es ihn nicht gibt.

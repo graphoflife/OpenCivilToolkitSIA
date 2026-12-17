@@ -1,5 +1,5 @@
 ---
-erzeugt: 893df9078549
+erzeugt: 77cae89a67a3
 art: modul
 tags: [modul]
 ---
@@ -50,10 +50,12 @@ Wo eine Zahl liegen muss – jede Grenze darf fehlen, `ueber` und
 #### Bereich.grund
 
 ```python
-def grund(self, wert: float) -> str
+def grund(self, wert: float, text: Optional[str]=None) -> str
 ```
 
-Was an `wert` nicht geht, als Satz mit Punkt – leer, wenn er im Bereich liegt.
+Was an `wert` nicht geht, als Satz mit Punkt – leer, wenn er im
+Bereich liegt. `text`: wie die Zahl dasteht, wo sie nicht als
+Kommazahl eingegeben ist – «-1/3» ([[opencivil.projekt.felder#bruchfeld|bruchfeld]]).
 
 #### Bereich.grund_ganz
 

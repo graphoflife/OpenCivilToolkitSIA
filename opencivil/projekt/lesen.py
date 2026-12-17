@@ -48,12 +48,14 @@ import dataclasses
 import math
 from typing import Any, Dict, Iterable, Iterator, Mapping
 
+from opencivil.algebra.text import Unlesbar, bruch
 from opencivil.core.sprache import T
 from opencivil.projekt.felder import (
-    KEINE, art_von, bereiche_der_felder, im_ort, ist_wahl, typen_der_felder, vorgabe_von,
+    KEINE, Bruchfeld, art_von, bereiche_der_felder, im_ort, ist_wahl, typen_der_felder,
+    vorgabe_von,
 )
 from opencivil.projekt.meldung import (
-    ProjektFehler, element_ort, falsch_wenn, gebauter_ort, ort_unter, unbekanntes_feld,
+    ProjektFehler, element_ort, falsch_wenn, gebauter_ort, gemeldet, ort_unter, unbekanntes_feld,
 )
 
 
@@ -291,9 +293,28 @@ def widersprueche(eintrag: Any, wo: str, ohne: Iterable[str] = ()) -> Iterator[P
             feld = bereich_.quer_zu[0]
             quer = bereich_.grund_quer(wert, bereiche[feld], getattr(eintrag, feld))
             yield from falsch_wenn(quer, wo)
+        bruch_ = f.metadata.get("bruch")
+        if bruch_ is not None and wert is not None:
+            yield from _bruch_widersprueche(bruch_, wert, wo)
     for liste in eintrag.fallnamen():
         yield from liste.widersprueche(wo)
     yield from eintrag.regeln(wo)
+
+
+def _bruch_widersprueche(feld: Bruchfeld, text: str, wo: str) -> Iterator[ProjektFehler]:
+    """
+    Was an einer genauen Zahl nicht geht (:func:`~opencivil.projekt.felder.bruchfeld`):
+    leer fehlt sie nur -- grau --, was dasteht und sich nicht lesen laesst,
+    ist falsch, ebenso eine Zahl ausserhalb ihres Bereichs. Die Meldung
+    nennt sie, wie sie dasteht: «-1/3», nicht -0.333333.
+    """
+    try:
+        wert = bruch(text, unendlich=feld.unendlich)
+    except Unlesbar as fehler:
+        yield ProjektFehler(gemeldet(feld.heisst, fehler.grund), wo=wo, falsch=bool(text.strip()))
+        return
+    if wert is not None:
+        yield from falsch_wenn(feld.bereich.grund(wert, text.strip()), wo)
 
 
 def _ist_name(f: dataclasses.Field) -> bool:

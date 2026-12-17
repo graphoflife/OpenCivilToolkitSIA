@@ -66,4 +66,6 @@ SAETZE: Dict[str, str] = {
             "[Gleichgewicht:Sg] on the undeformed system (first-order theory), without [Schub:sg] "
             "[Verformung:sg]. The values are exact, with fractions and roots instead of decimal "
             "numbers."),
+    "Balkensystem analytisch": "Analytical [Balkensystem:sg]",
+    "Balkensystem analytisch: {name}": "Analytical [Balkensystem:sg]: {name}",
 }

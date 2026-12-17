@@ -1,5 +1,5 @@
 ---
-erzeugt: 65bb9078f601
+erzeugt: c61261c161d1
 art: modul
 tags: [modul]
 ---
@@ -92,6 +92,7 @@ geschieht erst beim Aufbau, ueber die [[opencivil.core.einheiten#Groesse|Groesse
 - [[opencivil.projekt.aus_system]] – was eine Querschnittsanalyse aus einem Balkensystem nimmt.
 - [[opencivil.projekt.balkensystem]] – ein 2D-Balkensystem, wie die Oberflaeche es beschreibt.
 - [[opencivil.projekt.balkensystem3d]] – ein 3D-Balkensystem, wie die Oberflaeche es beschreibt.
+- [[opencivil.projekt.balkensystem_analytisch]] – ein Balkensystem in Zeichen, wie die Oberflaeche es beschreibt.
 - [[opencivil.projekt.baukasten]] – Projekte in Python bauen, ohne Oberflaeche.
 - [[opencivil.projekt.beispiele]] – die Prüfprojekte: das Beispiel und «Jeder Nachweis».
 - [[opencivil.projekt.beispiele_analysen]] – die gezeichneten Querschnitte des Pruefprojekts.

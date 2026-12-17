@@ -1,5 +1,5 @@
 ---
-erzeugt: e03f3816588d
+erzeugt: 86dfafe908c0
 art: modul
 tags: [modul]
 ---
@@ -299,6 +299,7 @@ def beschreibung(self) -> str
 
 ## Gebraucht von
 
+- [[opencivil.analytisch.werk]]
 - [[opencivil.bericht.gliederung]]
 - [[opencivil.bericht.zusammenfassung]]
 - [[opencivil.boeschung.nachweis]]

@@ -1,5 +1,5 @@
 ---
-erzeugt: b23b1c0eafd5
+erzeugt: b235bab2225e
 art: modul
 tags: [modul]
 ---
@@ -262,6 +262,7 @@ def _benannt(bezeichnung: str, name: Any, kennung: Any) -> Optional[str]
 - [[opencivil.projekt.aufbau.pfahl]]
 - [[opencivil.projekt.aufbau.platte]]
 - [[opencivil.projekt.aufbau.querschnittsanalyse]]
+- [[opencivil.projekt.balkensystem_analytisch]]
 - [[opencivil.projekt.baukasten]]
 - [[opencivil.projekt.beispielsammlung]]
 - [[opencivil.projekt.datei]]

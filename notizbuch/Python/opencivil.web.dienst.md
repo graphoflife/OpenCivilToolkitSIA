@@ -1,5 +1,5 @@
 ---
-erzeugt: 4e0b37af13e8
+erzeugt: 4fc648fc8100
 art: modul
 tags: [modul]
 ---
@@ -420,10 +420,11 @@ Bild sagt dann, warum.
 ### _balkensystem
 
 ```python
-def _balkensystem(projekt: Projekt, kennung: str) -> MitStaeben
+def _balkensystem(projekt: Projekt, kennung: str) -> MitStabnetz
 ```
 
-Ein Balkensystem, eben oder im Raum – beide bedienen dieselben Anfragen.
+Ein Balkensystem, eben, im Raum oder analytisch – alle bedienen dieselben
+Anfragen.
 
 ### fachwerk_suchen
 
@@ -464,7 +465,9 @@ kann.
 `teilen`: `linie` und die Stelle – `stelle` in m ab dem Anfang,
 ein `anteil` der Laenge (0.5: in der Mitte) oder ein `punkt` mit
 einer Koordinate je Achse – [x, z] in der Ebene, [x, y, z] im Raum –,
-der auf die Linie gelotet wird.
+der auf die Linie gelotet wird. Im Balkensystem analytisch sind Anteil
+und Punkt genaue Zahlen, gern als Text: «1/3»; eine Stelle in m hat es
+nicht.
 `umkehren`: `linien`, eine oder mehrere.
 
 ### _vorlagenwahl

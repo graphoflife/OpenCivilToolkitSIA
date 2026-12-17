@@ -1,5 +1,5 @@
 ---
-erzeugt: f7a44bb92d71
+erzeugt: 18d7606e647f
 art: modul
 tags: [modul]
 ---
@@ -26,3 +26,4 @@ kommen aus [[opencivil.analytisch.verlauf|verlauf]].
 - [[opencivil.analytisch.modell]] – das ebene Stabwerk in Zeichen: Vielfache von L, EI, EA, k, q, F und M.
 - [[opencivil.analytisch.rechnung]] – das analytische Balkensystem gerechnet: genau und in Zeichen.
 - [[opencivil.analytisch.verlauf]] – Polynome mit Formeln als Koeffizienten: Lasten und Verlaeufe eines Stabs.
+- [[opencivil.analytisch.werk]] – das Balkensystem analytisch im Rechenwerk.

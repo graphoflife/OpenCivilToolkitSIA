@@ -1,5 +1,5 @@
 ---
-erzeugt: e2cd4e478f1e
+erzeugt: 8f2e971a404f
 art: modul
 tags: [modul]
 ---
@@ -30,10 +30,12 @@ die Lasten mit der Laenge ℓ eines Stabs – hier ist L die Bezugslaenge.
 ### schreiben
 
 ```python
-def schreiben(p: Protokoll, system: System, e: Ergebnis) -> None
+def schreiben(p: Protokoll, system: System, e: Ergebnis, extreme: Optional[Callable[[str], Dict[str, Dict[str, Extreme]]]]=None) -> None
 ```
 
-Die ganze Herleitung eines gerechneten Systems.
+Die ganze Herleitung eines gerechneten Systems. `extreme` gibt je Fall,
+nach seinem Namen, die Extremwerte – wer sie schon hat, rechnet sie
+nicht zweimal ([[opencivil.analytisch.werk#AnalytischerBefund|AnalytischerBefund]]).
 
 ### _zeichen_der_last
 
@@ -168,3 +170,7 @@ Vier gueltige Ziffern – fuer eine Stelle oder einen Wert, der nur genaehert is
 - [[opencivil.stabwerk.art]]
 - [[opencivil.stabwerk.herleitung]]
 - [[opencivil.stabwerk.modell]]
+
+## Gebraucht von
+
+- [[opencivil.analytisch.werk]]

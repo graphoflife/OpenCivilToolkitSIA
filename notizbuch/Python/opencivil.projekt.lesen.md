@@ -1,5 +1,5 @@
 ---
-erzeugt: 2e5b1457001c
+erzeugt: b5c5de42e514
 art: modul
 tags: [modul]
 ---
@@ -151,6 +151,17 @@ Jeder Grund, nicht nur der erste: hinter einem Widerspruch, der schon
 dastand, saehe sonst keiner einen neuen (`eintrag_pruefen` im Dienst).
 Bis 2026-12-11 hielt die Pruefung beim ersten an.
 
+### _bruch_widersprueche
+
+```python
+def _bruch_widersprueche(feld: Bruchfeld, text: str, wo: str) -> Iterator[ProjektFehler]
+```
+
+Was an einer genauen Zahl nicht geht ([[opencivil.projekt.felder#bruchfeld|bruchfeld]]):
+leer fehlt sie nur – grau –, was dasteht und sich nicht lesen laesst,
+ist falsch, ebenso eine Zahl ausserhalb ihres Bereichs. Die Meldung
+nennt sie, wie sie dasteht: «-1/3», nicht -0.333333.
+
 ### _ist_name
 
 ```python
@@ -174,6 +185,7 @@ Ein Wert, wie er in einer Meldung steht – ein Text in Anfuehrungszeichen.
 
 ## Braucht
 
+- [[opencivil.algebra.text]]
 - [[opencivil.core.sprache]]
 - [[opencivil.projekt.felder]]
 - [[opencivil.projekt.meldung]]

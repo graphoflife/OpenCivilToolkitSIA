@@ -1,5 +1,5 @@
 ---
-erzeugt: 806817be2a1d
+erzeugt: 33eda907912b
 art: modul
 tags: [modul]
 ---
@@ -171,6 +171,7 @@ Lastfall mit 1.0 (Benutzer, 2026-10-23).
 - [[opencivil.projekt.aufbau.faelle]]
 - [[opencivil.projekt.balkensystem]]
 - [[opencivil.projekt.balkensystem3d]]
+- [[opencivil.projekt.balkensystem_analytisch]]
 - [[opencivil.projekt.decke]]
 - [[opencivil.projekt.mauerwerk]]
 - [[opencivil.projekt.staebe]]

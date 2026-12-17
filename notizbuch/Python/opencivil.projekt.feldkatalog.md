@@ -1,5 +1,5 @@
 ---
-erzeugt: 33c791fc1f75
+erzeugt: 41dafe481208
 art: modul
 tags: [modul]
 ---
@@ -61,7 +61,8 @@ def feldtypen(cls: type) -> Dict[str, Dict[str, Any]]
 
 Was jedes Feld einer Klasse von Eintraegen haelt – fuer wer ohne Maske
 schreibt, den MCP-Zugang ([[opencivil.mcp]]). `art` ist `zahl`,
-`ganz`, `text`, `ja/nein`, `wahl` (mit `wahl`: was sie annehmen
+`ganz`, `text`, `bruch` (eine genaue Zahl als Text, «1/3» – mit
+`unendlich`, wo es auch «∞» nimmt), `ja/nein`, `wahl` (mit `wahl`: was sie annehmen
 kann, [[opencivil.projekt.felder#wahl_von|wahl_von]]), `eintrag` (mit
 `klasse`: ihr Name im Katalog, [[opencivil.projekt.feldkatalog#katalogname|katalogname]]), `liste` oder
 `zuordnung` (mit `von`: was darin steht). `leer`, wo statt eines

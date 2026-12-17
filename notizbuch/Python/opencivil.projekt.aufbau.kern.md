@@ -1,5 +1,5 @@
 ---
-erzeugt: b5c2f0531c63
+erzeugt: c0bd998e6f1a
 art: modul
 tags: [modul]
 ---
@@ -741,6 +741,7 @@ Feldes; `mehr` fuer die Analyse.
 - [[opencivil.projekt.aufbau.aus_system]]
 - [[opencivil.projekt.aufbau.balkensystem]]
 - [[opencivil.projekt.aufbau.balkensystem3d]]
+- [[opencivil.projekt.aufbau.balkensystem_analytisch]]
 - [[opencivil.projekt.aufbau.boeschung]]
 - [[opencivil.projekt.aufbau.decke]]
 - [[opencivil.projekt.aufbau.durchstanzen]]

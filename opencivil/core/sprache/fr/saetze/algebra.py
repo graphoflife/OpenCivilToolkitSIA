@@ -30,4 +30,9 @@ SAETZE: Dict[str, str] = {
             "termes, {grenze} au plus sont admis."),
     "Genau rechnet nur ein Bruch oder eine Wurzel, nicht {x}.":
         "Pour rester exact, il faut une fraction ou une racine, pas {x}.",
+    "noch keine Zahl.": "pas encore de nombre.",
+    "unendlich («∞») geht hier nicht.": "l’infini (« ∞ ») n’est pas admis ici.",
+    "«{text}» ist keine Zahl – möglich sind etwa 2, 0.25, 1/3 oder 1/3 + 1/4.":
+        "« {text} » n’est pas un nombre – possibles sont par exemple 2, 0.25, 1/3 ou 1/3 + 1/4.",
+    "«{text}» teilt durch null.": "« {text} » divise par zéro.",
 }

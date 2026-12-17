@@ -13,6 +13,15 @@ Beschreibung, die ihn nimmt
 :class:`~opencivil.projekt.balkensystem3d.Balkensystem3dEintrag`). Bis
 2026-11-15 stand er im 2D-Balkensystem allein.
 
+GEOMETRIE FUER SICH:
+Das Balkensystem analytisch
+(:class:`~opencivil.projekt.balkensystem_analytisch.BalkensystemAnalytischEintrag`)
+hat weder Material noch Querschnitt. Es nimmt nur den Teil, der von Knoten,
+Linien, Lagern und Lasten handelt (:class:`MitStabnetz`), und rechnet mit
+genauen Bruechen statt mit Kommazahlen: wie eine gespeicherte Zahl zur
+Zahl wird, mit der er rechnet, und zurueck, sagt jede Beschreibung selbst
+(:meth:`MitStabnetz._zahl`, :meth:`MitStabnetz._gespeichert`).
+
 TEILEN UND UMKEHREN:
 Die Lasten gehen mit ihrer Linie. Beim Teilen liegt eine verteilte Last
 danach auf beiden Haelften, mit dem Wert an der Schnittstelle; eine
@@ -320,32 +329,46 @@ class StabquerschnittBasis(Beschreibung):
         return None
 
 
-def stabteile(linie: type, lager: type, knotenlast: type, material: type,
-              querschnitt: type) -> Tuple[Teilart, ...]:
+def netzteile(linie: type, lager: type, knotenlast: type) -> Tuple[Teilart, ...]:
     """
-    Die Teile eines Stabwerks mit Kennung (:attr:`MitStaeben.TEILE`), aus den
-    Klassen seiner Art -- eben und im Raum mit denselben Vorsilben und Namen.
-    Im Zeichenfenster sind es Linien, Lager und Lasten an Knoten; eine Last
-    auf einer Linie zaehlt mit diesen und hat ihre Vorsilbe
-    (:meth:`MitStaeben.teile_der`). Bis 2026-12-11 schrieben Kern und Seite
-    die Vorsilben je selbst, an 13 und an 9 Stellen.
+    Die Teile eines gezeichneten Stabwerks mit Kennung (:attr:`MitStabnetz.TEILE`),
+    aus den Klassen seiner Art -- eben, im Raum und analytisch mit denselben
+    Vorsilben und Namen. Im Zeichenfenster sind es Linien, Lager und Lasten
+    an Knoten; eine Last auf einer Linie zaehlt mit diesen und hat ihre
+    Vorsilbe (:meth:`MitStabnetz.teile_der`). Bis 2026-12-11 schrieben Kern
+    und Seite die Vorsilben je selbst, an 13 und an 9 Stellen.
     """
     return (
         Teilart("linien", linie, "L", T("Linie"), T("Linien"), LINIE),
         Teilart("lager", lager, "A", T("Lager"),
                 T("Lager", zusammenhang="mehrzahl"), PUNKT),
         Teilart("knotenlasten", knotenlast, "P", T("Last"), T("Lasten"), PUNKT),
+    )
+
+
+def stabteile(linie: type, lager: type, knotenlast: type, material: type,
+              querschnitt: type) -> Tuple[Teilart, ...]:
+    """
+    Die Teile eines Stabwerks mit Material und Querschnitt
+    (:attr:`MitStaeben.TEILE`): die des gezeichneten Netzes
+    (:func:`netzteile`), dazu Materialien und Querschnitte, die man nicht
+    zeichnet.
+    """
+    return (
+        *netzteile(linie, lager, knotenlast),
         Teilart("stabmaterialien", material, "M", T("Material"), T("Materialien"), None),
         Teilart("querschnitte", querschnitt, "Q", T("Querschnitt"), T("Querschnitte"), None),
     )
 
 
-class MitStaeben:
+class MitStabnetz:
     """
-    Der Baukasten eines Stabwerks -- fuer eine Beschreibung mit ``knoten``,
-    ``linien``, ``lager``, ``knotenlasten``, ``stabmaterialien``,
-    ``querschnitte`` und ``diagramme``. Die Klassen ihrer Teile, die Achsen
-    und die Arten der Lager stehen in ihr als Klassenattribute.
+    Der Baukasten eines gezeichneten Stabwerks ohne Material und
+    Querschnitt -- fuer eine Beschreibung mit ``knoten``, ``linien``,
+    ``lager``, ``knotenlasten`` und ``diagramme``. Die Klassen ihrer Teile,
+    die Achsen und die Arten der Lager stehen in ihr als Klassenattribute;
+    wie sie ihre Zahlen speichert, sagen :meth:`_zahl` und
+    :meth:`_gespeichert` (siehe Dateikopf).
     """
 
     BEZEICHNUNG: str
@@ -385,42 +408,40 @@ class MitStaeben:
     LAGER: type
     STABLAST: type
     KNOTENLAST: type
-    MATERIAL: type
-    QUERSCHNITT: type
     DIAGRAMM: type
+
+    STELLE_GANZ: Any = 100.0
+    """
+    Wo eine Last am Ende ihrer Linie steht: bei 100 % -- im Balkensystem
+    analytisch bei 1, die Stelle ist dort ein Anteil der Laenge.
+    """
 
     name: str
     knoten: List[Any]
     linien: List[Any]
     lager: List[Any]
     knotenlasten: List[Any]
-    stabmaterialien: List[Any]
-    querschnitte: List[Any]
     diagramme: List[Any]
 
-    @classmethod
-    def neu(cls, kennung: str = "", name: str = "", *, sprache: str = "de") -> Any:
+    # -- Zahlen ---------------------------------------------------------------
+
+    def _zahl(self, wert: Any) -> Any:
         """
-        Ein frisches System, wie der Benutzer es angelegt bekommt: ohne
-        Knoten, Linie, Lager und Querschnitt (Benutzer, 2026-10-19), aber mit
-        den Lastfaellen Eigengewicht -- es kommt von selbst --, Auflast und
-        Nutzlast, die beiden ohne Last, und den Kombinationen GZT mit 1.35,
-        1.35 und 1.5 und GZG mit je 1.0 (Benutzer, 2026-10-23), dazwischen
-        «GZT günstig» mit 0.80 auf den staendigen Lasten (Benutzer,
-        2026-11-27). Dazu die Diagramme :attr:`NEUE_DIAGRAMME` der GZT und die
-        Verschiebung der GZG, und das Material M1, ein Beton -- der erste des
-        Projekts, damit ein gezeichneter Stab gleich eines hat
-        (:func:`~opencivil.projekt.materialfelder.ersten_setzen`).
+        Eine gespeicherte Zahl -- eine Koordinate, ein Lastwert, eine Stelle
+        --, wie gerechnet wird: hier als Kommazahl.
         """
-        s = cls(kennung=kennung, name=name)
-        s.stabmaterialien.append(cls.MATERIAL(kennung=s._neue_kennung("stabmaterialien"),
-                                              art="beton"))
-        gzt = s.standardfaelle(sprache)
-        gzg = s.gebrauchskombination(sprache)
-        for groesse in cls.NEUE_DIAGRAMME:
-            s.diagramm(gzt, groesse)
-        s.diagramm(gzg, "verschiebung")
-        return s
+        return float(wert)
+
+    def _gespeichert(self, zahl: Any) -> Any:
+        """Eine gerechnete Zahl, wie sie gespeichert wird -- hier, wie sie ist."""
+        return zahl
+
+    def _mal(self, wert: Any, faktor: int) -> Any:
+        """
+        Eine gespeicherte Zahl mal 1 oder -1 -- mal 1 bleibt sie, wie sie
+        dasteht: ein «0.25» wird nicht zu «1/4».
+        """
+        return wert if faktor == 1 else self._gespeichert(faktor * self._zahl(wert))
 
     # -- Zugriff -------------------------------------------------------------
 
@@ -436,7 +457,7 @@ class MitStaeben:
         raise ProjektFehler(T("eine Linie «{kennung}» gibt es nicht.", kennung=kennung), wo=self.wo)
 
     def enden(self, linie: Any) -> Tuple[Punkt, Punkt]:
-        """Anfang und Ende einer Linie, in m."""
+        """Anfang und Ende einer Linie, in den Zahlen, mit denen gerechnet wird (:meth:`_zahl`)."""
         netz = self.netz()
         a, b = netz.lage(linie.von), netz.lage(linie.bis)
         if a is None or b is None:
@@ -447,16 +468,27 @@ class MitStaeben:
     def laenge(self, linie: Any) -> float:
         return math.dist(*self.enden(linie))
 
-    def stelle_auf(self, kennung: str, punkt: Sequence[float]) -> float:
-        """Wo ein Punkt auf einer Linie liegt, in m ab ihrem Anfang -- auf die Linie gelotet."""
+    def anteil_auf(self, kennung: str, punkt: Sequence[Any]) -> Any:
+        """
+        Wo ein Punkt auf einer Linie liegt, als Anteil ihrer Laenge ab dem
+        Anfang -- auf die Linie gelotet. Im Balkensystem analytisch genau:
+        ein Bruch, auch auf einer schraegen Linie.
+        """
         a, b = self.enden(self.linie_von(kennung))
-        L = math.dist(a, b)
-        return sum((p - pa) * (pb - pa) for p, pa, pb in zip(punkt, a, b)) / L if L else 0.0
+        d = [pb - pa for pa, pb in zip(a, b)]
+        n = sum(x * x for x in d)
+        if not n:
+            return 0 * n
+        return sum((self._zahl(p) - pa) * x for p, pa, x in zip(punkt, a, d)) / n
 
     # -- Zeichnen ohne Oberflaeche --------------------------------------------
 
     def netz(self) -> Netz:
-        return Netz(self, neu=self.KNOTEN, achsen=self.ACHSEN)
+        return Netz(self, neu=self._neuer_knoten, achsen=self.ACHSEN, zahl=self._zahl)
+
+    def _neuer_knoten(self, kennung: str, *lage: Any) -> Any:
+        """Ein neuer Knoten an ``lage``, in den Zahlen, mit denen gerechnet wird."""
+        return self.KNOTEN(kennung, *(self._gespeichert(c) for c in lage))
 
     def _knoten(self, netz: Netz, ort: Ort) -> str:
         return ort if isinstance(ort, str) else netz.an(*ort)
@@ -486,20 +518,12 @@ class MitStaeben:
         """
         return cls.aus_dict(roh, element_ort(roh, cls, self.wo, liste, len(neben)))
 
-    def linie(self, von: Ort, bis: Ort, *, querschnitt: Any = None, material: Any = None,
-              **felder: Any) -> Any:
-        """
-        Eine Linie von ``von`` nach ``bis`` -- ein Stab, sobald ``querschnitt``
-        und ``material`` dastehen: ein Material des Systems (:meth:`beton`,
-        :meth:`baustahl`, :meth:`eigenes_material`). Weitere Felder wie die
-        Klasse der Linien.
-        """
+    def linie(self, von: Ort, bis: Ort, **felder: Any) -> Any:
+        """Eine Linie von ``von`` nach ``bis`` -- weitere Felder wie die Klasse der Linien."""
         netz = self.netz()
         eintrag = self._gelesen(self.LINIE, {
             "kennung": self._neue_kennung("linien"),
-            "von": self._knoten(netz, von), "bis": self._knoten(netz, bis),
-            "querschnitt": kennung_von(querschnitt) if querschnitt is not None else "",
-            "material": kennung_von(material) if material is not None else "", **felder},
+            "von": self._knoten(netz, von), "bis": self._knoten(netz, bis), **felder},
             "linien", self.linien)
         self.linien.append(eintrag)
         return eintrag
@@ -516,6 +540,175 @@ class MitStaeben:
             "lager", self.lager)
         self.lager.append(eintrag)
         return eintrag
+
+    def diagramm(self, fall: Any, groesse: str) -> Any:
+        """Ein Diagramm der Statik-Analyse -- ``fall`` ein Lastfall oder eine Kombination."""
+        eintrag = self._gelesen(self.DIAGRAMM, {"fall": kennung_von(fall), "groesse": groesse},
+                                "diagramme", self.diagramme)
+        self.diagramme.append(eintrag)
+        return eintrag
+
+    def stablast(self, lastfall: Any, linie: Any, art: Lastart = Lastart.LINIENLAST,
+                 wert: Any = None, **felder: Any) -> Any:
+        """
+        Eine Last auf einer Linie -- ``wert`` ist ``wert_a``, ohne ihn die
+        Vorgabe der Klasse; Felder wie die Klasse der Stablasten.
+        """
+        ziel = self.linie_von(kennung_von(linie))
+        eintrag = self._gelesen(self.STABLAST, {
+            "kennung": self._neue_kennung("knotenlasten"),
+            "lastfall": kennung_von(lastfall), "art": art,
+            **({} if wert is None else {"wert_a": wert}), **felder},
+            "lasten", ziel.lasten)
+        ziel.lasten.append(eintrag)
+        return eintrag
+
+    def knotenlast(self, lastfall: Any, ort: Ort, wert: Any = None, **felder: Any) -> Any:
+        """
+        Eine Last an einem Knoten -- eine Kraft oder, ``art="moment"``, ein
+        Moment; ``art="verschiebung"`` oder ``"verdrehung"`` ein Lager, das
+        sich bewegt. Ohne ``wert`` die Vorgabe der Klasse; Felder wie sie.
+        """
+        eintrag = self._gelesen(self.KNOTENLAST, {
+            "kennung": self._neue_kennung("knotenlasten"),
+            "knoten": self._knoten(self.netz(), ort), "lastfall": kennung_von(lastfall),
+            **({} if wert is None else {"wert": wert}), **felder},
+            "knotenlasten", self.knotenlasten)
+        self.knotenlasten.append(eintrag)
+        return eintrag
+
+    # -- Teilen und Umkehren ----------------------------------------------------
+
+    def teilen_bei(self, kennung: str, anteil: Any) -> Any:
+        """
+        Teilt eine Linie bei ``anteil`` ihrer Laenge ab dem Anfang (0.5: in
+        der Mitte) -- siehe :meth:`_geteilt`. Gibt die neue zweite Haelfte
+        zurueck.
+        """
+        linie = self.linie_von(kennung)
+        a, b = self.enden(linie)
+        if not 0 < anteil < 1:
+            raise ProjektFehler(T("{linie.kennung} lässt sich nur zwischen Anfang und Ende "
+                                  "teilen.", linie=linie), wo=self.wo)
+        return self._geteilt(linie, anteil, tuple(pa + (pb - pa) * anteil
+                                                  for pa, pb in zip(a, b)))
+
+    def _geteilt(self, linie: Any, anteil: Any, schnitt: Sequence[Any]) -> Any:
+        """
+        Teilt ``linie`` bei ``anteil`` ihrer Laenge, am Punkt ``schnitt``: sie
+        endet dort, und eine neue laeuft weiter zum alten Ende -- mit ihren
+        Eigenschaften. Die Lasten gehen mit: eine verteilte liegt danach auf
+        beiden Haelften, mit dem Wert an der Schnittstelle, die auf der
+        zweiten mit einer eigenen Kennung; eine Einzellast bleibt dort, wo
+        sie steht, ihre Stelle bezogen auf die neue Haelfte. Das Gelenk am
+        Ende wandert mit ans neue Ende; an der Schnittstelle ist die Linie
+        durchlaufend.
+        """
+        knoten = self._knoten(self.netz(), tuple(schnitt))
+        zweite = copy.deepcopy(linie)
+        zweite.kennung = self._neue_kennung("linien")
+        zweite.von, zweite.gelenk_anfang = knoten, False
+        linie.bis, linie.gelenk_ende = knoten, False
+        ganz = self.STELLE_GANZ
+        erste_lasten, zweite_lasten = [], []
+        for last in linie.lasten:
+            if not last.verteilt:
+                stelle = self._zahl(last.stelle)
+                if stelle <= ganz * anteil:
+                    erste_lasten.append(replace(last, stelle=self._gespeichert(stelle / anteil)))
+                else:
+                    zweite_lasten.append(replace(last, stelle=self._gespeichert(
+                        (stelle - ganz * anteil) / (1 - anteil))))
+                continue
+            mitte = None
+            if last.wert_b is not None:
+                wa = self._zahl(last.wert_a)
+                mitte = self._gespeichert(wa + (self._zahl(last.wert_b) - wa) * anteil)
+            neue = self._neue_kennung("knotenlasten")
+            erste_lasten.append(replace(last, wert_b=mitte))
+            zweite_lasten.append(replace(last, kennung=neue,
+                                         wert_a=last.wert_a if mitte is None else mitte))
+        linie.lasten, zweite.lasten = erste_lasten, zweite_lasten
+        self.linien.insert(self.linien.index(linie) + 1, zweite)
+        return zweite
+
+    def umkehren(self, kennung: str) -> None:
+        """
+        Tauscht Anfang und Ende einer Linie, mit ihren Gelenken. Die Lasten
+        bleiben, wo sie wirken: ihre Stellen gespiegelt, Anfangs- und Endwert
+        getauscht, und mit umgekehrtem Vorzeichen, wo ihre Richtung an der
+        Linie haengt (:meth:`_kehrt_um`).
+        """
+        linie = self.linie_von(kennung)
+        linie.von, linie.bis = linie.bis, linie.von
+        linie.gelenk_anfang, linie.gelenk_ende = linie.gelenk_ende, linie.gelenk_anfang
+        neu = []
+        for last in linie.lasten:
+            vorzeichen = -1 if self._kehrt_um(last) else 1
+            if not last.verteilt:
+                neu.append(replace(
+                    last, stelle=self._gespeichert(self.STELLE_GANZ - self._zahl(last.stelle)),
+                    wert_a=self._mal(last.wert_a, vorzeichen)))
+                continue
+            wb = last.wert_a if last.wert_b is None else last.wert_b
+            neu.append(replace(
+                last, wert_a=self._mal(wb, vorzeichen),
+                wert_b=None if last.wert_b is None else self._mal(last.wert_a, vorzeichen)))
+        linie.lasten = neu
+
+    def _kehrt_um(self, last: Any) -> bool:
+        """Ob eine Last ihr Vorzeichen wechselt, wenn ihre Linie umgekehrt wird."""
+        raise NotImplementedError
+
+
+class MitStaeben(MitStabnetz):
+    """
+    Der Baukasten eines Stabwerks mit Material und Querschnitt -- fuer eine
+    Beschreibung mit dazu ``stabmaterialien`` und ``querschnitte``: das 2D-
+    und das 3D-Balkensystem.
+    """
+
+    MATERIAL: type
+    QUERSCHNITT: type
+
+    stabmaterialien: List[Any]
+    querschnitte: List[Any]
+
+    @classmethod
+    def neu(cls, kennung: str = "", name: str = "", *, sprache: str = "de") -> Any:
+        """
+        Ein frisches System, wie der Benutzer es angelegt bekommt: ohne
+        Knoten, Linie, Lager und Querschnitt (Benutzer, 2026-10-19), aber mit
+        den Lastfaellen Eigengewicht -- es kommt von selbst --, Auflast und
+        Nutzlast, die beiden ohne Last, und den Kombinationen GZT mit 1.35,
+        1.35 und 1.5 und GZG mit je 1.0 (Benutzer, 2026-10-23), dazwischen
+        «GZT günstig» mit 0.80 auf den staendigen Lasten (Benutzer,
+        2026-11-27). Dazu die Diagramme :attr:`NEUE_DIAGRAMME` der GZT und die
+        Verschiebung der GZG, und das Material M1, ein Beton -- der erste des
+        Projekts, damit ein gezeichneter Stab gleich eines hat
+        (:func:`~opencivil.projekt.materialfelder.ersten_setzen`).
+        """
+        s = cls(kennung=kennung, name=name)
+        s.stabmaterialien.append(cls.MATERIAL(kennung=s._neue_kennung("stabmaterialien"),
+                                              art="beton"))
+        gzt = s.standardfaelle(sprache)
+        gzg = s.gebrauchskombination(sprache)
+        for groesse in cls.NEUE_DIAGRAMME:
+            s.diagramm(gzt, groesse)
+        s.diagramm(gzg, "verschiebung")
+        return s
+
+    def linie(self, von: Ort, bis: Ort, *, querschnitt: Any = None, material: Any = None,
+              **felder: Any) -> Any:
+        """
+        Eine Linie von ``von`` nach ``bis`` -- ein Stab, sobald ``querschnitt``
+        und ``material`` dastehen: ein Material des Systems (:meth:`beton`,
+        :meth:`baustahl`, :meth:`eigenes_material`). Weitere Felder wie die
+        Klasse der Linien.
+        """
+        return super().linie(von, bis, **felder, **{
+            "querschnitt": kennung_von(querschnitt) if querschnitt is not None else "",
+            "material": kennung_von(material) if material is not None else ""})
 
     def beton(self, beton: Any) -> Any:
         """
@@ -614,49 +807,10 @@ class MitStaeben:
         """Die Platten und Querschnittsanalysen, deren Querschnitt ein Stab nimmt."""
         return sorted({q.bezug for q in self.querschnitte if q.bezug})
 
-    def diagramm(self, fall: Any, groesse: str) -> Any:
-        """Ein Diagramm der Statik-Analyse -- ``fall`` ein Lastfall oder eine Kombination."""
-        eintrag = self._gelesen(self.DIAGRAMM, {"fall": kennung_von(fall), "groesse": groesse},
-                                "diagramme", self.diagramme)
-        self.diagramme.append(eintrag)
-        return eintrag
-
-    def stablast(self, lastfall: Any, linie: Any, art: Lastart = Lastart.LINIENLAST,
-                 wert: float = 10.0, **felder: Any) -> Any:
-        """Eine Last auf einer Linie -- ``wert`` ist ``wert_a``; Felder wie die Klasse der Stablasten."""
-        ziel = self.linie_von(kennung_von(linie))
-        eintrag = self._gelesen(self.STABLAST, {
-            "kennung": self._neue_kennung("knotenlasten"),
-            "lastfall": kennung_von(lastfall), "art": art, "wert_a": wert, **felder},
-            "lasten", ziel.lasten)
-        ziel.lasten.append(eintrag)
-        return eintrag
-
-    def knotenlast(self, lastfall: Any, ort: Ort, wert: float = 10.0, **felder: Any) -> Any:
-        """
-        Eine Last an einem Knoten -- eine Kraft oder, ``art="moment"``, ein
-        Moment; ``art="verschiebung"`` (mm) oder ``"verdrehung"`` (rad) ein
-        Lager, das sich bewegt. Felder wie ihre Klasse.
-        """
-        eintrag = self._gelesen(self.KNOTENLAST, {
-            "kennung": self._neue_kennung("knotenlasten"),
-            "knoten": self._knoten(self.netz(), ort), "lastfall": kennung_von(lastfall),
-            "wert": wert, **felder},
-            "knotenlasten", self.knotenlasten)
-        self.knotenlasten.append(eintrag)
-        return eintrag
-
-    # -- Teilen und Umkehren ----------------------------------------------------
-
     def teilen(self, kennung: str, stelle: float) -> Any:
         """
-        Teilt eine Linie bei ``stelle`` m ab ihrem Anfang: sie endet dort, und
-        eine neue laeuft weiter zum alten Ende -- mit ihren Eigenschaften. Die
-        Lasten gehen mit: eine verteilte liegt danach auf beiden Haelften, mit
-        dem Wert an der Schnittstelle, die auf der zweiten mit einer eigenen
-        Kennung; eine Einzellast bleibt dort, wo sie steht, ihre Stelle in %
-        der neuen Haelfte. Das Gelenk am Ende wandert mit ans neue Ende; an der
-        Schnittstelle ist die Linie durchlaufend.
+        Teilt eine Linie bei ``stelle`` m ab ihrem Anfang -- siehe
+        :meth:`~MitStabnetz._geteilt`.
         """
         linie = self.linie_von(kennung)
         a, b = self.enden(linie)
@@ -664,55 +818,5 @@ class MitStaeben:
         if not 0.0 < stelle < L:
             raise ProjektFehler(f"{linie.kennung} ist {L:.3f} m lang – geteilt werden kann nur "
                                 f"dazwischen, nicht bei {stelle:g} m.")
-        schnitt = self._knoten(self.netz(), tuple(pa + (pb - pa) * stelle / L
-                                                  for pa, pb in zip(a, b)))
-        zweite = copy.deepcopy(linie)
-        zweite.kennung = self._neue_kennung("linien")
-        zweite.von, zweite.gelenk_anfang = schnitt, False
-        linie.bis, linie.gelenk_ende = schnitt, False
-        anteil = stelle / L
-        erste_lasten, zweite_lasten = [], []
-        for last in linie.lasten:
-            if not last.verteilt:
-                if last.stelle <= 100.0 * anteil:
-                    erste_lasten.append(replace(last, stelle=last.stelle / anteil))
-                else:
-                    zweite_lasten.append(replace(
-                        last, stelle=(last.stelle - 100.0 * anteil) / (1.0 - anteil)))
-                continue
-            mitte = None if last.wert_b is None else \
-                last.wert_a + (last.wert_b - last.wert_a) * anteil
-            neue = self._neue_kennung("knotenlasten")
-            erste_lasten.append(replace(last, wert_b=mitte))
-            zweite_lasten.append(replace(last, kennung=neue,
-                                         wert_a=last.wert_a if mitte is None else mitte))
-        linie.lasten, zweite.lasten = erste_lasten, zweite_lasten
-        self.linien.insert(self.linien.index(linie) + 1, zweite)
-        return zweite
-
-    def umkehren(self, kennung: str) -> None:
-        """
-        Tauscht Anfang und Ende einer Linie, mit ihren Gelenken. Die Lasten
-        bleiben, wo sie wirken: ihre Stellen gespiegelt, Anfangs- und Endwert
-        getauscht, und mit umgekehrtem Vorzeichen, wo ihre Richtung an der
-        Linie haengt (:meth:`_kehrt_um`).
-        """
-        linie = self.linie_von(kennung)
-        linie.von, linie.bis = linie.bis, linie.von
-        linie.gelenk_anfang, linie.gelenk_ende = linie.gelenk_ende, linie.gelenk_anfang
-        neu = []
-        for last in linie.lasten:
-            vorzeichen = -1.0 if self._kehrt_um(last) else 1.0
-            if not last.verteilt:
-                neu.append(replace(last, stelle=100.0 - last.stelle,
-                                   wert_a=vorzeichen * last.wert_a))
-                continue
-            wb = last.wert_a if last.wert_b is None else last.wert_b
-            neu.append(replace(
-                last, wert_a=vorzeichen * wb,
-                wert_b=None if last.wert_b is None else vorzeichen * last.wert_a))
-        linie.lasten = neu
-
-    def _kehrt_um(self, last: Any) -> bool:
-        """Ob eine Last ihr Vorzeichen wechselt, wenn ihre Linie umgekehrt wird."""
-        raise NotImplementedError
+        return self._geteilt(linie, stelle / L, tuple(pa + (pb - pa) * stelle / L
+                                                      for pa, pb in zip(a, b)))

@@ -81,14 +81,18 @@ class Bereich:
     Felder (:meth:`grund_quer`).
     """
 
-    def grund(self, wert: float) -> str:
-        """Was an ``wert`` nicht geht, als Satz mit Punkt -- leer, wenn er im Bereich liegt."""
+    def grund(self, wert: float, text: Optional[str] = None) -> str:
+        """
+        Was an ``wert`` nicht geht, als Satz mit Punkt -- leer, wenn er im
+        Bereich liegt. ``text``: wie die Zahl dasteht, wo sie nicht als
+        Kommazahl eingegeben ist -- «-1/3» (:func:`~opencivil.projekt.felder.bruchfeld`).
+        """
         if ((self.ueber is None or wert > self.ueber) and (self.ab is None or wert >= self.ab)
                 and (self.bis is None or wert <= self.bis)
                 and (self.unter is None or wert < self.unter)):
             return ""
         return T("{heisst} {verlangt}, angegeben ist {zahl}.", heisst=self.heisst,
-                 verlangt=self.verlangt, zahl=self.zahl(wert))
+                 verlangt=self.verlangt, zahl=self.zahl(wert) if text is None else text)
 
     def grund_ganz(self, wert: float) -> str:
         """

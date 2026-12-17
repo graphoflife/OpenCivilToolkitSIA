@@ -60,7 +60,7 @@ from opencivil.projekt.faelle import MitFaellen
 from opencivil.projekt.felder import art_von, typen_der_felder
 from opencivil.projekt.lesen import inhalt_pruefen, widersprueche
 from opencivil.projekt.meldung import ort, ort_von
-from opencivil.projekt.staebe import MitStaeben
+from opencivil.projekt.staebe import MitStabnetz, MitStaeben
 from opencivil.querschnitt import profilblech, vorlagen
 from opencivil.querschnitt.widerstandsflaeche import GROESSEN
 from opencivil.stahlprofile import lage as profillage
@@ -575,10 +575,13 @@ def zeichnung(projekt: Projekt, kennung: str, fall: str = "") -> Dict[str, Any]:
     return {"zeichnung": daten, "im_fall": art.im_fall.bilder(teil, befund, fall)}
 
 
-def _balkensystem(projekt: Projekt, kennung: str) -> MitStaeben:
-    """Ein Balkensystem, eben oder im Raum -- beide bedienen dieselben Anfragen."""
+def _balkensystem(projekt: Projekt, kennung: str) -> MitStabnetz:
+    """
+    Ein Balkensystem, eben, im Raum oder analytisch -- alle bedienen dieselben
+    Anfragen.
+    """
     eintrag = projekt.bauteil(kennung)
-    if not isinstance(eintrag, MitStaeben):
+    if not isinstance(eintrag, MitStabnetz):
         raise DienstFehler(400, T("'{kennung}' ist kein Balkensystem.", kennung=kennung))
     return eintrag
 
@@ -621,7 +624,9 @@ def balkensystem_bearbeiten(projekt: Projekt, kennung: str, aktion: str, linie: 
     ``teilen``: ``linie`` und die Stelle -- ``stelle`` in m ab dem Anfang,
     ein ``anteil`` der Laenge (0.5: in der Mitte) oder ein ``punkt`` mit
     einer Koordinate je Achse -- [x, z] in der Ebene, [x, y, z] im Raum --,
-    der auf die Linie gelotet wird.
+    der auf die Linie gelotet wird. Im Balkensystem analytisch sind Anteil
+    und Punkt genaue Zahlen, gern als Text: «1/3»; eine Stelle in m hat es
+    nicht.
     ``umkehren``: ``linien``, eine oder mehrere.
     """
     eintrag = _balkensystem(projekt, kennung)
@@ -631,13 +636,14 @@ def balkensystem_bearbeiten(projekt: Projekt, kennung: str, aktion: str, linie: 
             if len(punkt) != len(eintrag.ACHSEN):
                 raise DienstFehler(400, T("Ein Punkt zum Teilen hat hier {soll} Zahlen, nicht "
                                           "{ist}.", soll=len(eintrag.ACHSEN), ist=len(punkt)))
-            stelle = eintrag.stelle_auf(linie, tuple(punkt))
+            neu.append(eintrag.teilen_bei(linie, eintrag.anteil_auf(linie, tuple(punkt))).kennung)
         elif anteil is not None:
-            stelle = anteil * eintrag.laenge(eintrag.linie_von(linie))
-        elif stelle is None:
+            neu.append(eintrag.teilen_bei(linie, eintrag._zahl(anteil)).kennung)
+        elif stelle is not None and isinstance(eintrag, MitStaeben):
+            neu.append(eintrag.teilen(linie, stelle).kennung)
+        else:
             raise DienstFehler(400, T("Zum Teilen fehlt die Stelle: «stelle», «anteil» oder "
                                       "«punkt»."))
-        neu.append(eintrag.teilen(linie, stelle).kennung)
     elif aktion == "umkehren":
         for gewaehlt in linien:
             eintrag.umkehren(gewaehlt)

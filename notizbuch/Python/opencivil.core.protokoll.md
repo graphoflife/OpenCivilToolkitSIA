@@ -1,5 +1,5 @@
 ---
-erzeugt: 500cae349bcf
+erzeugt: 4a184955d370
 art: modul
 tags: [modul]
 ---
@@ -620,6 +620,7 @@ so von selbst übersetzt an. Der deutsche bleibt erreichbar
 ## Gebraucht von
 
 - [[opencivil.analytisch.herleitung]]
+- [[opencivil.analytisch.werk]]
 - [[opencivil.bericht.formelsammlung]]
 - [[opencivil.bericht.gliederung]]
 - [[opencivil.bericht.konsole]]

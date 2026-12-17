@@ -69,4 +69,6 @@ SAETZE: Dict[str, str] = {
         (
             "Là où figure « – », la position dépend de la relation entre les symboles, par exemple"
             " entre F et qL ou entre EA et EI. On peut les fixer sous « Simplifier »."),
+    "Balkensystem analytisch": "[Balkensystem:Sg] analytique",
+    "Balkensystem analytisch: {name}": "[Balkensystem:Sg] analytique : {name}",
 }

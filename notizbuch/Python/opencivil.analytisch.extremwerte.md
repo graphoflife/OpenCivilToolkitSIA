@@ -1,5 +1,5 @@
 ---
-erzeugt: ff966842fd94
+erzeugt: 2cd599d30571
 art: modul
 tags: [modul]
 ---
@@ -210,3 +210,4 @@ Die Stellen, an denen P `wert` hat – jede einmal, der Lage nach.
 ## Gebraucht von
 
 - [[opencivil.analytisch.herleitung]]
+- [[opencivil.analytisch.werk]]

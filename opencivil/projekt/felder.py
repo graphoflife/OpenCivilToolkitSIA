@@ -14,7 +14,10 @@ Was ein Feld annehmen darf, steht an ihm selbst:
 * ein Text ohne Vorgabe ist Pflicht und darf nicht leer sein -- ausser einem
   Namen: ohne ihn haelt erst das Rechnen sein Bauteil an
   (:func:`~opencivil.projekt.lesen.inhalt_pruefen`);
-* ein Bereich (:func:`bereich`) -- wo seine Zahl liegen muss.
+* ein Bereich (:func:`bereich`) -- wo seine Zahl liegen muss;
+* eine genaue Zahl als Text (:func:`bruchfeld`) -- «1/3», «0.25», wo es
+  geht «∞»; der Kern liest sie ohne Rundung
+  (:func:`~opencivil.algebra.text.bruch`).
 
 Hier stehen die Merkmale und wie man sie liest: Typen, Wahlen, Bereiche und
 Vorgaben, je Klasse einmal gesucht (:func:`feld_von`). Was der Leser daraus
@@ -124,6 +127,43 @@ def bereich(vorgabe: Any = dataclasses.MISSING, *, heisst: str,
     if fabrik is not None:
         return dataclasses.field(default_factory=fabrik, metadata=metadata)
     return dataclasses.field(default=vorgabe, metadata=metadata)
+
+
+@dataclasses.dataclass(frozen=True)
+class Bruchfeld:
+    """
+    Was an einem Feld fuer eine genaue Zahl steht (:func:`bruchfeld`): wie
+    es heisst und wo seine Zahl liegen muss, als :class:`Bereich` ohne
+    Einheit -- und ob es «∞» nimmt.
+    """
+
+    bereich: Bereich
+    unendlich: bool = False
+
+    @property
+    def heisst(self) -> str:
+        return self.bereich.heisst
+
+    def angabe(self) -> Dict[str, Any]:
+        """Fuer die Masken: ein Textfeld, das Brueche nimmt -- und, wo es geht, «∞»."""
+        return {"bruch": True, "heisst": self.heisst,
+                **({"unendlich": True} if self.unendlich else {})}
+
+
+def bruchfeld(vorgabe: Optional[str], *, heisst: str, unendlich: bool = False,
+              ueber: Optional[float] = None, ab: Optional[float] = None,
+              bis: Optional[float] = None) -> Any:
+    """
+    Ein Feld fuer eine genaue Zahl, als Text gespeichert: «1/3» bleibt ein
+    Drittel, in der Datei wie in der Rechnung (:mod:`opencivil.algebra.text`).
+    ``unendlich``: es nimmt auch «∞». Die Grenzen wie bei :func:`bereich`;
+    geprueft wird vor dem Rechnen
+    (:func:`~opencivil.projekt.lesen.widersprueche`) -- und vom Feld, bevor
+    es einen Text nimmt (``eintrag_pruefen`` im Dienst). Ein ``Optional``
+    darf leer bleiben, ``None``.
+    """
+    return dataclasses.field(default=vorgabe, metadata={
+        "bruch": Bruchfeld(Bereich(heisst, ueber=ueber, ab=ab, bis=bis), unendlich)})
 
 
 def als_groesse(eintrag: Any, feld: str) -> Groesse:

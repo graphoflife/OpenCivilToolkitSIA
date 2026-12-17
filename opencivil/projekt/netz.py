@@ -136,29 +136,34 @@ class Netz:
     heissen, sagt ``achsen``: ``y`` und ``z`` im Querschnitt, ``x`` und ``z``
     im Balkensystem, ``x``, ``y`` und ``z`` im 3D-Balkensystem. ``neu`` baut
     einen aus Kennung und Lage -- so bleibt der Baukasten bei der Klasse, die
-    die Beschreibung speichert, ohne sie zu kennen.
+    die Beschreibung speichert, ohne sie zu kennen. ``zahl`` macht aus einer
+    Koordinate, wie sie gespeichert ist, die Zahl, die verglichen wird: eine
+    Kommazahl -- im Balkensystem analytisch einen Bruch aus «1/3», und
+    «0.5» ist dort derselbe Ort wie «1/2».
     """
 
     def __init__(self, besitzer: Any, neu: Callable[..., Any], vorsilbe: str = "K",
-                 achsen: Tuple[str, ...] = ("y", "z")) -> None:
+                 achsen: Tuple[str, ...] = ("y", "z"),
+                 zahl: Callable[[Any], Any] = float) -> None:
         self.besitzer = besitzer
         self.knoten: List[Any] = besitzer.knoten
         self.neu = neu
         self.vorsilbe = vorsilbe
         self.achsen = achsen
-        self._an: Dict[Tuple[float, ...], str] = {}
-        self._lage: Dict[str, Tuple[float, ...]] = {}
+        self.zahl = zahl
+        self._an: Dict[Tuple[Any, ...], str] = {}
+        self._lage: Dict[str, Tuple[Any, ...]] = {}
         for k in self.knoten:
             self._merken(k)
 
     def _merken(self, k: Any) -> None:
-        lage = tuple(float(getattr(k, achse)) for achse in self.achsen)
+        lage = tuple(self.zahl(getattr(k, achse)) for achse in self.achsen)
         self._an.setdefault(lage, k.kennung)
         self._lage[k.kennung] = lage
 
-    def an(self, *koordinaten: float) -> str:
+    def an(self, *koordinaten: Any) -> str:
         """Die Kennung des Knotens an diesen Koordinaten -- angelegt, wenn es dort noch keinen gibt."""
-        lage = tuple(float(c) for c in koordinaten)
+        lage = tuple(self.zahl(c) for c in koordinaten)
         if len(lage) != len(self.achsen):
             raise ValueError(f"Ein Knoten hat {len(self.achsen)} Koordinaten "
                              f"({', '.join(self.achsen)}), nicht {len(lage)}.")
@@ -168,7 +173,7 @@ class Netz:
             self._merken(k)
         return self._an[lage]
 
-    def lage(self, kennung: str) -> Optional[Tuple[float, ...]]:
+    def lage(self, kennung: str) -> Optional[Tuple[Any, ...]]:
         """Wo der Knoten liegt -- ``None``, wenn es ihn nicht gibt."""
         return self._lage.get(kennung)
 

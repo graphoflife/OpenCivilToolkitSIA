@@ -65,6 +65,8 @@ def feldangaben(cls: type) -> Dict[str, Dict[str, Any]]:
                 angabe["wirkt"] = f.metadata["wirkt"].als_liste()
         if "zeichen" in f.metadata:
             angabe.update(zeichen=f.metadata["zeichen"], heisst=b.heisst)
+        if "bruch" in f.metadata:
+            angabe.update(f.metadata["bruch"].angabe())
         if "je_material" in f.metadata:
             angabe["vorgabe"] = f.metadata["je_material"]
             if "wahl" in f.metadata:
@@ -82,7 +84,8 @@ def feldtypen(cls: type) -> Dict[str, Dict[str, Any]]:
     """
     Was jedes Feld einer Klasse von Eintraegen haelt -- fuer wer ohne Maske
     schreibt, den MCP-Zugang (:mod:`opencivil.mcp`). ``art`` ist ``zahl``,
-    ``ganz``, ``text``, ``ja/nein``, ``wahl`` (mit ``wahl``: was sie annehmen
+    ``ganz``, ``text``, ``bruch`` (eine genaue Zahl als Text, «1/3» -- mit
+    ``unendlich``, wo es auch «∞» nimmt), ``ja/nein``, ``wahl`` (mit ``wahl``: was sie annehmen
     kann, :func:`~opencivil.projekt.felder.wahl_von`), ``eintrag`` (mit
     ``klasse``: ihr Name im Katalog, :func:`katalogname`), ``liste`` oder
     ``zuordnung`` (mit ``von``: was darin steht). ``leer``, wo statt eines
@@ -107,6 +110,8 @@ def _feldtyp(typ: Any, f: dataclasses.Field) -> Dict[str, Any]:
         return {"art": "wahl", "wahl": [m.value for m in f.metadata.get("wahl") or innen]}
     if "stoffe" in f.metadata:
         return {"art": "text", "stoffe": list(f.metadata["stoffe"])}
+    if "bruch" in f.metadata:
+        return {"art": "bruch", **({"unendlich": True} if f.metadata["bruch"].unendlich else {})}
     return {"art": _BLAETTER.get(innen, "wert")}
 
 

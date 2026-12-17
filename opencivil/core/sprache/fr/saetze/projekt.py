@@ -1525,4 +1525,15 @@ SAETZE: Dict[str, str] = {
             "et l’enregistrer là-bas, il s’ouvrira alors aussi ici."),
     "Lagerverdrehung": "[Verdrehung:Sg] [Auflager:de]",
     "Lagerverschiebung": "[Verschiebung:Sg] [Auflager:de]",
+    (
+        "Ein Eigengewicht gibt es hier nicht – ohne Material wiegt kein Stab etwas; {faelle} "
+        "{n:bekommt|bekommen} keines."):
+        (
+            "Il n’y a pas [Eigengewicht:de] ici – sans [Material:sg], [Stab:aucun] ne pèse quoi "
+            "que ce soit ; {faelle} n’en {n:reçoit|reçoivent} pas."),
+    "Wert am Anfang": "Valeur au début",
+    "Wert am Ende": "Valeur à la fin",
+    "Zahl": "Nombre",
+    "{linie.kennung} lässt sich nur zwischen Anfang und Ende teilen.":
+        "{linie.kennung} ne peut être divisée qu’entre son début et sa fin.",
 }

@@ -30,4 +30,9 @@ SAETZE: Dict[str, str] = {
         (
             "The formulas grow too large: an intermediate expression has {glieder} terms, only "
             "{grenze} are allowed."),
+    "noch keine Zahl.": "no number yet.",
+    "unendlich («∞») geht hier nicht.": "infinity (“∞”) is not allowed here.",
+    "«{text}» ist keine Zahl – möglich sind etwa 2, 0.25, 1/3 oder 1/3 + 1/4.":
+        "“{text}” is not a number – possible are, for example, 2, 0.25, 1/3 or 1/3 + 1/4.",
+    "«{text}» teilt durch null.": "“{text}” divides by zero.",
 }

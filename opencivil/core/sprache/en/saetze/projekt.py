@@ -1501,4 +1501,15 @@ SAETZE: Dict[str, str] = {
             "opens here too."),
     "Lagerverdrehung": "[Auflager:Sg] [Verdrehung:sg]",
     "Lagerverschiebung": "[Auflager:Sg] [Verschiebung:sg]",
+    (
+        "Ein Eigengewicht gibt es hier nicht – ohne Material wiegt kein Stab etwas; {faelle} "
+        "{n:bekommt|bekommen} keines."):
+        (
+            "There is no [Eigengewicht:sg] here – without [Material:a], no [Stab:sg] weighs "
+            "anything; {faelle} {n:gets|get} none."),
+    "Wert am Anfang": "Value at the start",
+    "Wert am Ende": "Value at the end",
+    "Zahl": "Number",
+    "{linie.kennung} lässt sich nur zwischen Anfang und Ende teilen.":
+        "{linie.kennung} can only be split between its start and its end.",
 }

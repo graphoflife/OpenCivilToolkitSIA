@@ -20,12 +20,12 @@ die Lasten mit der Laenge ℓ eines Stabs -- hier ist L die Bezugslaenge.
 from __future__ import annotations
 
 import math
-from typing import List, Sequence
+from typing import Callable, Dict, List, Optional, Sequence
 
 from opencivil.algebra import NULL
 from opencivil.analytisch import darstellung as ds
 from opencivil.analytisch.extremwerte import (
-    EXTREM, GROESSEN, GROESST, KLEINST, UEBERALL, Extremwert, extreme_des_falls,
+    EXTREM, GROESSEN, GROESST, KLEINST, UEBERALL, Extreme, Extremwert, extreme_des_falls,
 )
 from opencivil.analytisch.modell import (
     ZEICHEN_DER_LAST, Knotenlast, Lagerverschiebung, Stablast, System,
@@ -85,8 +85,16 @@ _ART = {feld: art for feld, art, _ in GROESSEN}
 _ZEICHEN = {feld: zeichen for feld, _, zeichen in GROESSEN}
 
 
-def schreiben(p: Protokoll, system: System, e: Ergebnis) -> None:
-    """Die ganze Herleitung eines gerechneten Systems."""
+def schreiben(p: Protokoll, system: System, e: Ergebnis,
+              extreme: Optional[Callable[[str], Dict[str, Dict[str, Extreme]]]] = None) -> None:
+    """
+    Die ganze Herleitung eines gerechneten Systems. ``extreme`` gibt je Fall,
+    nach seinem Namen, die Extremwerte -- wer sie schon hat, rechnet sie
+    nicht zweimal (:class:`~opencivil.analytisch.werk.AnalytischerBefund`).
+    """
+    if extreme is None:
+        def extreme(name: str) -> Dict[str, Dict[str, Extreme]]:
+            return extreme_des_falls(e.fall(name).verlaeufe)
     _annahmen(p, e)
     _vereinfachung(p, system)
     _knoten(p, system, e)
@@ -99,7 +107,7 @@ def schreiben(p: Protokoll, system: System, e: Ergebnis) -> None:
     _ansaetze(p, system, e)
     _unbekannte(p, e)
     for fall in e.faelle:
-        _Fall(p, system, fall).schreiben()
+        _Fall(p, system, fall, extreme(fall.name)).schreiben()
 
 
 # ===========================================================================
@@ -238,8 +246,10 @@ def _matrix(zeilen: Sequence[Sequence[str]]) -> str:
 class _Fall:
     """Was ein Fall aufschreibt -- und ob eine Formel zu lang war, um dazustehen."""
 
-    def __init__(self, p: Protokoll, system: System, fall: Fall) -> None:
+    def __init__(self, p: Protokoll, system: System, fall: Fall,
+                 extreme: Dict[str, Dict[str, Extreme]]) -> None:
         self.p, self.system, self.fall, self.v = p, system, fall, system.vereinfachung
+        self.extreme = extreme
         self.zu_lang = False
 
     def kurz(self, latex: str) -> str:
@@ -323,7 +333,7 @@ class _Fall:
     def extremwerte(self) -> None:
         zeilen = []
         unklar = False
-        for stab, je in extreme_des_falls(self.fall.verlaeufe).items():
+        for stab, je in self.extreme.items():
             for feld, art, zeichen in GROESSEN:
                 x = je[feld]
                 if x.null:

@@ -1,5 +1,5 @@
 ---
-erzeugt: 94042cfdb17e
+erzeugt: edc2a045ed50
 art: verzeichnis
 tags: [verzeichnis]
 ---
@@ -11,6 +11,7 @@ Je Modul der Bibliothek `opencivil` eine Seite, aus seinen Docstrings: was es ve
     - [[opencivil.algebra.nullstellen]] – wo ein Polynom in einer Veraenderlichen null wird.
     - [[opencivil.algebra.polynom]] – Polynome in mehreren Veraenderlichen, exakt.
     - [[opencivil.algebra.quotient]] – Brueche zweier Polynome, immer gekuerzt.
+    - [[opencivil.algebra.text]] – eine genaue Zahl als Text, und zurueck.
     - [[opencivil.algebra.zahl]] – exakte Zahlen: Brueche und Quadratwurzeln.
 - [[opencivil.analytisch]] – das Balkensystem analytisch: Formeln statt Zahlen.
     - [[opencivil.analytisch.darstellung]] – die Ergebnisse als Formeln: LaTeX und Klartext.
@@ -19,6 +20,7 @@ Je Modul der Bibliothek `opencivil` eine Seite, aus seinen Docstrings: was es ve
     - [[opencivil.analytisch.modell]] – das ebene Stabwerk in Zeichen: Vielfache von L, EI, EA, k, q, F und M.
     - [[opencivil.analytisch.rechnung]] – das analytische Balkensystem gerechnet: genau und in Zeichen.
     - [[opencivil.analytisch.verlauf]] – Polynome mit Formeln als Koeffizienten: Lasten und Verlaeufe eines Stabs.
+    - [[opencivil.analytisch.werk]] – das Balkensystem analytisch im Rechenwerk.
 - [[opencivil.bericht]] – was aus einer Loesung zu lesen ist.
     - [[opencivil.bericht.formelsammlung]] – jede Formel einmal, ohne Zahlen.
     - [[opencivil.bericht.gliederung]] – der ganze Bericht als Bloecke.
@@ -285,6 +287,7 @@ Je Modul der Bibliothek `opencivil` eine Seite, aus seinen Docstrings: was es ve
       - [[opencivil.projekt.aufbau.aus_system]] – die Lastfaelle einer Querschnittsanalyse aus einem Balkensystem.
       - [[opencivil.projekt.aufbau.balkensystem]] – ein Balkensystem wird Rechnung.
       - [[opencivil.projekt.aufbau.balkensystem3d]] – ein 3D-Balkensystem wird Rechnung.
+      - [[opencivil.projekt.aufbau.balkensystem_analytisch]] – ein Balkensystem in Zeichen wird Rechnung.
       - [[opencivil.projekt.aufbau.boeschung]] – eine Böschung wird Rechnung.
       - [[opencivil.projekt.aufbau.decke]] – eine Decke wird Rechnung.
       - [[opencivil.projekt.aufbau.durchstanzen]] – eine Durchstanzstelle wird Rechnung.
@@ -302,6 +305,7 @@ Je Modul der Bibliothek `opencivil` eine Seite, aus seinen Docstrings: was es ve
     - [[opencivil.projekt.aus_system]] – was eine Querschnittsanalyse aus einem Balkensystem nimmt.
     - [[opencivil.projekt.balkensystem]] – ein 2D-Balkensystem, wie die Oberflaeche es beschreibt.
     - [[opencivil.projekt.balkensystem3d]] – ein 3D-Balkensystem, wie die Oberflaeche es beschreibt.
+    - [[opencivil.projekt.balkensystem_analytisch]] – ein Balkensystem in Zeichen, wie die Oberflaeche es beschreibt.
     - [[opencivil.projekt.baukasten]] – Projekte in Python bauen, ohne Oberflaeche.
     - [[opencivil.projekt.beispiele]] – die Prüfprojekte: das Beispiel und «Jeder Nachweis».
     - [[opencivil.projekt.beispiele_analysen]] – die gezeichneten Querschnitte des Pruefprojekts.

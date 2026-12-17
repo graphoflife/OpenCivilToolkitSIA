@@ -1,5 +1,5 @@
 ---
-erzeugt: ece7b7ba05e1
+erzeugt: aace912561e7
 art: modul
 tags: [modul]
 ---
@@ -21,6 +21,17 @@ Beschreibung, die ihn nimmt
 2026-11-15 stand er im 2D-Balkensystem allein.
 
 
+## GEOMETRIE FUER SICH
+
+Das Balkensystem analytisch
+([[opencivil.projekt.balkensystem_analytisch#BalkensystemAnalytischEintrag|BalkensystemAnalytischEintrag]])
+hat weder Material noch Querschnitt. Es nimmt nur den Teil, der von Knoten,
+Linien, Lagern und Lasten handelt ([[opencivil.projekt.staebe#MitStabnetz|MitStabnetz]]), und rechnet mit
+genauen Bruechen statt mit Kommazahlen: wie eine gespeicherte Zahl zur
+Zahl wird, mit der er rechnet, und zurueck, sagt jede Beschreibung selbst
+([[opencivil.projekt.staebe#MitStabnetz._zahl|MitStabnetz._zahl]], [[opencivil.projekt.staebe#MitStabnetz._gespeichert|MitStabnetz._gespeichert]]).
+
+
 ## TEILEN UND UMKEHREN
 
 Die Lasten gehen mit ihrer Linie. Beim Teilen liegt eine verteilte Last
@@ -28,7 +39,7 @@ danach auf beiden Haelften, mit dem Wert an der Schnittstelle; eine
 Einzellast bleibt, wo sie steht. Beim Umkehren bleiben die Lasten, wo sie
 wirken: ihre Stellen gespiegelt, Anfangs- und Endwert getauscht, und eine
 Richtung, die an der Linie haengt, mit umgekehrtem Vorzeichen – welche,
-sagt die Beschreibung ([[opencivil.projekt.staebe#MitStaeben._kehrt_um|MitStaeben._kehrt_um]]).
+sagt die Beschreibung ([[opencivil.projekt.staebe#MitStaeben|MitStaeben._kehrt_um]]).
 
 
 ## QUERSCHNITTE
@@ -255,34 +266,47 @@ alles geht. Ein Mass, das die Vorlage nicht kennt, ist ein
 Tippfehler: bis 2026-10-16 stand `B=500` still da, und gerechnet
 wurde mit b = 300.
 
+### netzteile
+
+```python
+def netzteile(linie: type, lager: type, knotenlast: type) -> Tuple[Teilart, ...]
+```
+
+Die Teile eines gezeichneten Stabwerks mit Kennung ([[opencivil.projekt.staebe#MitStabnetz|MitStabnetz.TEILE]]),
+aus den Klassen seiner Art – eben, im Raum und analytisch mit denselben
+Vorsilben und Namen. Im Zeichenfenster sind es Linien, Lager und Lasten
+an Knoten; eine Last auf einer Linie zaehlt mit diesen und hat ihre
+Vorsilbe ([[opencivil.projekt.staebe#MitStabnetz.teile_der|MitStabnetz.teile_der]]). Bis 2026-12-11 schrieben Kern
+und Seite die Vorsilben je selbst, an 13 und an 9 Stellen.
+
 ### stabteile
 
 ```python
 def stabteile(linie: type, lager: type, knotenlast: type, material: type, querschnitt: type) -> Tuple[Teilart, ...]
 ```
 
-Die Teile eines Stabwerks mit Kennung ([[opencivil.projekt.staebe#MitStaeben|MitStaeben.TEILE]]), aus den
-Klassen seiner Art – eben und im Raum mit denselben Vorsilben und Namen.
-Im Zeichenfenster sind es Linien, Lager und Lasten an Knoten; eine Last
-auf einer Linie zaehlt mit diesen und hat ihre Vorsilbe
-([[opencivil.projekt.staebe#MitStaeben.teile_der|MitStaeben.teile_der]]). Bis 2026-12-11 schrieben Kern und Seite
-die Vorsilben je selbst, an 13 und an 9 Stellen.
+Die Teile eines Stabwerks mit Material und Querschnitt
+([[opencivil.projekt.staebe#MitStaeben|MitStaeben.TEILE]]): die des gezeichneten Netzes
+([[opencivil.projekt.staebe#netzteile|netzteile]]), dazu Materialien und Querschnitte, die man nicht
+zeichnet.
 
-### MitStaeben
+### MitStabnetz
 
 ```python
-class MitStaeben
+class MitStabnetz
 ```
 
-Der Baukasten eines Stabwerks – fuer eine Beschreibung mit `knoten`,
-`linien`, `lager`, `knotenlasten`, `stabmaterialien`,
-`querschnitte` und `diagramme`. Die Klassen ihrer Teile, die Achsen
-und die Arten der Lager stehen in ihr als Klassenattribute.
+Der Baukasten eines gezeichneten Stabwerks ohne Material und
+Querschnitt – fuer eine Beschreibung mit `knoten`, `linien`,
+`lager`, `knotenlasten` und `diagramme`. Die Klassen ihrer Teile,
+die Achsen und die Arten der Lager stehen in ihr als Klassenattribute;
+wie sie ihre Zahlen speichert, sagen [[opencivil.projekt.staebe#MitStabnetz._zahl|_zahl]] und
+[[opencivil.projekt.staebe#MitStabnetz._gespeichert|_gespeichert]] (siehe Dateikopf).
 
 - `BEZEICHNUNG: str`
 - `ACHSEN: Tuple[str, ...]` – Wie die Koordinaten eines Knotens heissen – `("x", "z")` in der Ebene.
 - `LASTEN = ('linien.lasten', 'knotenlasten')` – Wo seine Lasten stehen ([[opencivil.projekt.faelle#MitFaellen|LASTEN]]).
-- `LAGERFELDER: Tuple[str, ...]` – Die Richtungen eines Lagers, in der Folge der Vorwahlen in [[opencivil.projekt.staebe#MitStaeben|LAGERARTEN]] – Felder des Lagers wie des Lagers im Rechenkern.
+- `LAGERFELDER: Tuple[str, ...]` – Die Richtungen eines Lagers, in der Folge der Vorwahlen in [[opencivil.projekt.staebe#MitStabnetz|LAGERARTEN]] – Felder des Lagers wie des Lagers im Rechenkern.
 - `LAGERARTEN: Mapping[str, Tuple[str, ...]]` – Die Vorwahlen eines Lagers – je Richtung frei oder fest.
 - `LINIENLAGER: Tuple[str, ...]` – Die Richtungen eines Linienlagers – Felder der Linie wie des Stabs im Rechenkern.
 - `NEUE_DIAGRAMME: Tuple[str, ...]` – Was ein frisches System von der GZT zeigt – dazu die Verschiebung der GZG.
@@ -293,17 +317,231 @@ und die Arten der Lager stehen in ihr als Klassenattribute.
 - `LAGER: type`
 - `STABLAST: type`
 - `KNOTENLAST: type`
-- `MATERIAL: type`
-- `QUERSCHNITT: type`
 - `DIAGRAMM: type`
+- `STELLE_GANZ: Any = 100.0` – Wo eine Last am Ende ihrer Linie steht: bei 100 % – im Balkensystem analytisch bei 1, die Stelle ist dort ein Anteil der Laenge.
 - `name: str`
 - `knoten: List[Any]`
 - `linien: List[Any]`
 - `lager: List[Any]`
 - `knotenlasten: List[Any]`
+- `diagramme: List[Any]`
+
+#### MitStabnetz._zahl
+
+```python
+def _zahl(self, wert: Any) -> Any
+```
+
+Eine gespeicherte Zahl – eine Koordinate, ein Lastwert, eine Stelle
+–, wie gerechnet wird: hier als Kommazahl.
+
+#### MitStabnetz._gespeichert
+
+```python
+def _gespeichert(self, zahl: Any) -> Any
+```
+
+Eine gerechnete Zahl, wie sie gespeichert wird – hier, wie sie ist.
+
+#### MitStabnetz._mal
+
+```python
+def _mal(self, wert: Any, faktor: int) -> Any
+```
+
+Eine gespeicherte Zahl mal 1 oder -1 – mal 1 bleibt sie, wie sie
+dasteht: ein «0.25» wird nicht zu «1/4».
+
+#### MitStabnetz.wo
+
+```python
+@property
+def wo(self) -> str
+```
+
+Wie das System in einer Meldung heisst: «Balkensystem 'Rahmen'».
+
+#### MitStabnetz.linie_von
+
+```python
+def linie_von(self, kennung: str) -> Any
+```
+
+#### MitStabnetz.enden
+
+```python
+def enden(self, linie: Any) -> Tuple[Punkt, Punkt]
+```
+
+Anfang und Ende einer Linie, in den Zahlen, mit denen gerechnet wird ([[opencivil.projekt.staebe#MitStabnetz._zahl|_zahl]]).
+
+#### MitStabnetz.laenge
+
+```python
+def laenge(self, linie: Any) -> float
+```
+
+#### MitStabnetz.anteil_auf
+
+```python
+def anteil_auf(self, kennung: str, punkt: Sequence[Any]) -> Any
+```
+
+Wo ein Punkt auf einer Linie liegt, als Anteil ihrer Laenge ab dem
+Anfang – auf die Linie gelotet. Im Balkensystem analytisch genau:
+ein Bruch, auch auf einer schraegen Linie.
+
+#### MitStabnetz.netz
+
+```python
+def netz(self) -> Netz
+```
+
+#### MitStabnetz._neuer_knoten
+
+```python
+def _neuer_knoten(self, kennung: str, *lage: Any) -> Any
+```
+
+Ein neuer Knoten an `lage`, in den Zahlen, mit denen gerechnet wird.
+
+#### MitStabnetz.teilart
+
+```python
+def teilart(self, liste: str) -> Teilart
+```
+
+Die Art der Teile der Liste `liste`.
+
+#### MitStabnetz.teile_der
+
+```python
+def teile_der(self, art: Teilart) -> List[Any]
+```
+
+Die Teile einer Art – bei den Lasten auch die auf den Linien: sie
+zaehlen mit denen an Knoten und tragen dieselbe Vorsilbe.
+
+#### MitStabnetz._neue_kennung
+
+```python
+def _neue_kennung(self, liste: str) -> str
+```
+
+Die Kennung eines neuen Teils der Liste `liste` – eine Last: `knotenlasten`.
+
+#### MitStabnetz._gelesen
+
+```python
+def _gelesen(self, cls: type, roh: Dict[str, Any], liste: str, neben: Sequence[Any]) -> Any
+```
+
+Ein neues Element der Liste `liste` aus `roh`, gelesen wie aus der
+Datei – und gemeldet, wie die Datei es nennte: «L3», «Material
+'Beton'» ([[opencivil.projekt.meldung#element_ort|element_ort]]). `neben` sind
+die Elemente, zu denen es kommt.
+
+#### MitStabnetz.linie
+
+```python
+def linie(self, von: Ort, bis: Ort, **felder: Any) -> Any
+```
+
+Eine Linie von `von` nach `bis` – weitere Felder wie die Klasse der Linien.
+
+#### MitStabnetz.lager_an
+
+```python
+def lager_an(self, ort: Ort, art: str='gelenkig', **felder: Any) -> Any
+```
+
+Ein Lager – eine der [[opencivil.projekt.staebe#MitStabnetz|LAGERARTEN]], einzelne Felder darueber.
+
+#### MitStabnetz.diagramm
+
+```python
+def diagramm(self, fall: Any, groesse: str) -> Any
+```
+
+Ein Diagramm der Statik-Analyse – `fall` ein Lastfall oder eine Kombination.
+
+#### MitStabnetz.stablast
+
+```python
+def stablast(self, lastfall: Any, linie: Any, art: Lastart=Lastart.LINIENLAST, wert: Any=None, **felder: Any) -> Any
+```
+
+Eine Last auf einer Linie – `wert` ist `wert_a`, ohne ihn die
+Vorgabe der Klasse; Felder wie die Klasse der Stablasten.
+
+#### MitStabnetz.knotenlast
+
+```python
+def knotenlast(self, lastfall: Any, ort: Ort, wert: Any=None, **felder: Any) -> Any
+```
+
+Eine Last an einem Knoten – eine Kraft oder, `art="moment"`, ein
+Moment; `art="verschiebung"` oder `"verdrehung"` ein Lager, das
+sich bewegt. Ohne `wert` die Vorgabe der Klasse; Felder wie sie.
+
+#### MitStabnetz.teilen_bei
+
+```python
+def teilen_bei(self, kennung: str, anteil: Any) -> Any
+```
+
+Teilt eine Linie bei `anteil` ihrer Laenge ab dem Anfang (0.5: in
+der Mitte) – siehe [[opencivil.projekt.staebe#MitStabnetz._geteilt|_geteilt]]. Gibt die neue zweite Haelfte
+zurueck.
+
+#### MitStabnetz._geteilt
+
+```python
+def _geteilt(self, linie: Any, anteil: Any, schnitt: Sequence[Any]) -> Any
+```
+
+Teilt `linie` bei `anteil` ihrer Laenge, am Punkt `schnitt`: sie
+endet dort, und eine neue laeuft weiter zum alten Ende – mit ihren
+Eigenschaften. Die Lasten gehen mit: eine verteilte liegt danach auf
+beiden Haelften, mit dem Wert an der Schnittstelle, die auf der
+zweiten mit einer eigenen Kennung; eine Einzellast bleibt dort, wo
+sie steht, ihre Stelle bezogen auf die neue Haelfte. Das Gelenk am
+Ende wandert mit ans neue Ende; an der Schnittstelle ist die Linie
+durchlaufend.
+
+#### MitStabnetz.umkehren
+
+```python
+def umkehren(self, kennung: str) -> None
+```
+
+Tauscht Anfang und Ende einer Linie, mit ihren Gelenken. Die Lasten
+bleiben, wo sie wirken: ihre Stellen gespiegelt, Anfangs- und Endwert
+getauscht, und mit umgekehrtem Vorzeichen, wo ihre Richtung an der
+Linie haengt ([[opencivil.projekt.staebe#MitStabnetz._kehrt_um|_kehrt_um]]).
+
+#### MitStabnetz._kehrt_um
+
+```python
+def _kehrt_um(self, last: Any) -> bool
+```
+
+Ob eine Last ihr Vorzeichen wechselt, wenn ihre Linie umgekehrt wird.
+
+### MitStaeben
+
+```python
+class MitStaeben(MitStabnetz)
+```
+
+Der Baukasten eines Stabwerks mit Material und Querschnitt – fuer eine
+Beschreibung mit dazu `stabmaterialien` und `querschnitte`: das 2D-
+und das 3D-Balkensystem.
+
+- `MATERIAL: type`
+- `QUERSCHNITT: type`
 - `stabmaterialien: List[Any]`
 - `querschnitte: List[Any]`
-- `diagramme: List[Any]`
 
 #### MitStaeben.neu
 
@@ -323,85 +561,6 @@ Verschiebung der GZG, und das Material M1, ein Beton – der erste des
 Projekts, damit ein gezeichneter Stab gleich eines hat
 ([[opencivil.projekt.materialfelder#ersten_setzen|ersten_setzen]]).
 
-#### MitStaeben.wo
-
-```python
-@property
-def wo(self) -> str
-```
-
-Wie das System in einer Meldung heisst: «Balkensystem 'Rahmen'».
-
-#### MitStaeben.linie_von
-
-```python
-def linie_von(self, kennung: str) -> Any
-```
-
-#### MitStaeben.enden
-
-```python
-def enden(self, linie: Any) -> Tuple[Punkt, Punkt]
-```
-
-Anfang und Ende einer Linie, in m.
-
-#### MitStaeben.laenge
-
-```python
-def laenge(self, linie: Any) -> float
-```
-
-#### MitStaeben.stelle_auf
-
-```python
-def stelle_auf(self, kennung: str, punkt: Sequence[float]) -> float
-```
-
-Wo ein Punkt auf einer Linie liegt, in m ab ihrem Anfang – auf die Linie gelotet.
-
-#### MitStaeben.netz
-
-```python
-def netz(self) -> Netz
-```
-
-#### MitStaeben.teilart
-
-```python
-def teilart(self, liste: str) -> Teilart
-```
-
-Die Art der Teile der Liste `liste`.
-
-#### MitStaeben.teile_der
-
-```python
-def teile_der(self, art: Teilart) -> List[Any]
-```
-
-Die Teile einer Art – bei den Lasten auch die auf den Linien: sie
-zaehlen mit denen an Knoten und tragen dieselbe Vorsilbe.
-
-#### MitStaeben._neue_kennung
-
-```python
-def _neue_kennung(self, liste: str) -> str
-```
-
-Die Kennung eines neuen Teils der Liste `liste` – eine Last: `knotenlasten`.
-
-#### MitStaeben._gelesen
-
-```python
-def _gelesen(self, cls: type, roh: Dict[str, Any], liste: str, neben: Sequence[Any]) -> Any
-```
-
-Ein neues Element der Liste `liste` aus `roh`, gelesen wie aus der
-Datei – und gemeldet, wie die Datei es nennte: «L3», «Material
-'Beton'» ([[opencivil.projekt.meldung#element_ort|element_ort]]). `neben` sind
-die Elemente, zu denen es kommt.
-
 #### MitStaeben.linie
 
 ```python
@@ -412,14 +571,6 @@ Eine Linie von `von` nach `bis` – ein Stab, sobald `querschnitt`
 und `material` dastehen: ein Material des Systems ([[opencivil.projekt.staebe#MitStaeben.beton|beton]],
 [[opencivil.projekt.staebe#MitStaeben.baustahl|baustahl]], [[opencivil.projekt.staebe#MitStaeben.eigenes_material|eigenes_material]]). Weitere Felder wie die
 Klasse der Linien.
-
-#### MitStaeben.lager_an
-
-```python
-def lager_an(self, ort: Ort, art: str='gelenkig', **felder: Any) -> Any
-```
-
-Ein Lager – eine der [[opencivil.projekt.staebe#MitStaeben|LAGERARTEN]], einzelne Felder darueber.
 
 #### MitStaeben.beton
 
@@ -499,64 +650,14 @@ def bezuege(self) -> List[str]
 
 Die Platten und Querschnittsanalysen, deren Querschnitt ein Stab nimmt.
 
-#### MitStaeben.diagramm
-
-```python
-def diagramm(self, fall: Any, groesse: str) -> Any
-```
-
-Ein Diagramm der Statik-Analyse – `fall` ein Lastfall oder eine Kombination.
-
-#### MitStaeben.stablast
-
-```python
-def stablast(self, lastfall: Any, linie: Any, art: Lastart=Lastart.LINIENLAST, wert: float=10.0, **felder: Any) -> Any
-```
-
-Eine Last auf einer Linie – `wert` ist `wert_a`; Felder wie die Klasse der Stablasten.
-
-#### MitStaeben.knotenlast
-
-```python
-def knotenlast(self, lastfall: Any, ort: Ort, wert: float=10.0, **felder: Any) -> Any
-```
-
-Eine Last an einem Knoten – eine Kraft oder, `art="moment"`, ein
-Moment; `art="verschiebung"` (mm) oder `"verdrehung"` (rad) ein
-Lager, das sich bewegt. Felder wie ihre Klasse.
-
 #### MitStaeben.teilen
 
 ```python
 def teilen(self, kennung: str, stelle: float) -> Any
 ```
 
-Teilt eine Linie bei `stelle` m ab ihrem Anfang: sie endet dort, und
-eine neue laeuft weiter zum alten Ende – mit ihren Eigenschaften. Die
-Lasten gehen mit: eine verteilte liegt danach auf beiden Haelften, mit
-dem Wert an der Schnittstelle, die auf der zweiten mit einer eigenen
-Kennung; eine Einzellast bleibt dort, wo sie steht, ihre Stelle in %
-der neuen Haelfte. Das Gelenk am Ende wandert mit ans neue Ende; an der
-Schnittstelle ist die Linie durchlaufend.
-
-#### MitStaeben.umkehren
-
-```python
-def umkehren(self, kennung: str) -> None
-```
-
-Tauscht Anfang und Ende einer Linie, mit ihren Gelenken. Die Lasten
-bleiben, wo sie wirken: ihre Stellen gespiegelt, Anfangs- und Endwert
-getauscht, und mit umgekehrtem Vorzeichen, wo ihre Richtung an der
-Linie haengt ([[opencivil.projekt.staebe#MitStaeben._kehrt_um|_kehrt_um]]).
-
-#### MitStaeben._kehrt_um
-
-```python
-def _kehrt_um(self, last: Any) -> bool
-```
-
-Ob eine Last ihr Vorzeichen wechselt, wenn ihre Linie umgekehrt wird.
+Teilt eine Linie bei `stelle` m ab ihrem Anfang – siehe
+[[opencivil.projekt.staebe#MitStabnetz._geteilt|_geteilt]].
 
 
 ## Konstanten
@@ -590,6 +691,7 @@ Ob eine Last ihr Vorzeichen wechselt, wenn ihre Linie umgekehrt wird.
 - [[opencivil.projekt.aufbau.balkensystem3d]]
 - [[opencivil.projekt.balkensystem]]
 - [[opencivil.projekt.balkensystem3d]]
+- [[opencivil.projekt.balkensystem_analytisch]]
 - [[opencivil.projekt.beispiele]]
 - [[opencivil.web.dienst]]
 - [[opencivil.web.systemkatalog]]

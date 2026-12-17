@@ -6404,6 +6404,17 @@
       ]
     },
     {
+      "name": "opencivil.algebra.text",
+      "pfad": "Python/opencivil.algebra.text.md",
+      "art": "modul",
+      "kurz": "eine genaue Zahl als Text, und zurueck.",
+      "stichworte": [
+        "Unlesbar",
+        "bruch",
+        "bruchtext"
+      ]
+    },
+    {
       "name": "opencivil.algebra.zahl",
       "pfad": "Python/opencivil.algebra.zahl.md",
       "art": "modul",
@@ -6597,6 +6608,22 @@
         "Intervall",
         "bei",
         "intervall"
+      ]
+    },
+    {
+      "name": "opencivil.analytisch.werk",
+      "pfad": "Python/opencivil.analytisch.werk.md",
+      "art": "modul",
+      "kurz": "das Balkensystem analytisch im Rechenwerk.",
+      "stichworte": [
+        "AnalytischerBefund",
+        "AnalytischerBefund.extreme",
+        "AnalytischeProzedur",
+        "AnalytischeProzedur.rechne",
+        "AnalytischesSystem",
+        "AnalytischesSystem.abschnitt",
+        "AnalytischesSystem.ziele",
+        "AnalytischesSystem.rechnen_und_schreiben"
       ]
     },
     {
@@ -12183,6 +12210,18 @@
       ]
     },
     {
+      "name": "opencivil.projekt.aufbau.balkensystem_analytisch",
+      "pfad": "Python/opencivil.projekt.aufbau.balkensystem_analytisch.md",
+      "art": "modul",
+      "kurz": "ein Balkensystem in Zeichen wird Rechnung.",
+      "stichworte": [
+        "modell_von",
+        "_lager",
+        "_knotenlast",
+        "bauen"
+      ]
+    },
+    {
       "name": "opencivil.projekt.aufbau.boeschung",
       "pfad": "Python/opencivil.projekt.aufbau.boeschung.md",
       "art": "modul",
@@ -12470,6 +12509,30 @@
         "Balkensystem3dEintrag",
         "Balkensystem3dEintrag._kehrt_um",
         "Balkensystem3dEintrag.umkehren"
+      ]
+    },
+    {
+      "name": "opencivil.projekt.balkensystem_analytisch",
+      "pfad": "Python/opencivil.projekt.balkensystem_analytisch.md",
+      "art": "modul",
+      "kurz": "ein Balkensystem in Zeichen, wie die Oberflaeche es beschreibt.",
+      "stichworte": [
+        "_ist_zahl",
+        "AnalytischerKnotenEintrag",
+        "AnalytischeStablastEintrag",
+        "AnalytischeStablastEintrag.verteilt",
+        "AnalytischeLinieEintrag",
+        "AnalytischesLagerEintrag",
+        "AnalytischeKnotenlastEintrag",
+        "AnalytischesDiagrammEintrag",
+        "BalkensystemAnalytischEintrag",
+        "BalkensystemAnalytischEintrag.neu",
+        "BalkensystemAnalytischEintrag._zahl",
+        "BalkensystemAnalytischEintrag._gespeichert",
+        "BalkensystemAnalytischEintrag._gelesen",
+        "BalkensystemAnalytischEintrag.knotenlast",
+        "BalkensystemAnalytischEintrag._kehrt_um",
+        "BalkensystemAnalytischEintrag.teilen"
       ]
     },
     {
@@ -12888,6 +12951,10 @@
         "je_material",
         "vorgabe_je_material",
         "bereich",
+        "Bruchfeld",
+        "Bruchfeld.heisst",
+        "Bruchfeld.angabe",
+        "bruchfeld",
         "als_groesse",
         "bereiche_der_felder",
         "vorgabe_von",
@@ -12944,6 +13011,7 @@
         "_blatt_pruefen",
         "inhalt_pruefen",
         "widersprueche",
+        "_bruch_widersprueche",
         "_ist_name",
         "_zeigen"
       ]
@@ -13333,21 +13401,35 @@
         "StabquerschnittBasis.fehler",
         "StabquerschnittBasis.regeln",
         "StabquerschnittBasis._widerspruch",
+        "netzteile",
         "stabteile",
+        "MitStabnetz",
+        "MitStabnetz._zahl",
+        "MitStabnetz._gespeichert",
+        "MitStabnetz._mal",
+        "MitStabnetz.wo",
+        "MitStabnetz.linie_von",
+        "MitStabnetz.enden",
+        "MitStabnetz.laenge",
+        "MitStabnetz.anteil_auf",
+        "MitStabnetz.netz",
+        "MitStabnetz._neuer_knoten",
+        "MitStabnetz.teilart",
+        "MitStabnetz.teile_der",
+        "MitStabnetz._neue_kennung",
+        "MitStabnetz._gelesen",
+        "MitStabnetz.linie",
+        "MitStabnetz.lager_an",
+        "MitStabnetz.diagramm",
+        "MitStabnetz.stablast",
+        "MitStabnetz.knotenlast",
+        "MitStabnetz.teilen_bei",
+        "MitStabnetz._geteilt",
+        "MitStabnetz.umkehren",
+        "MitStabnetz._kehrt_um",
         "MitStaeben",
         "MitStaeben.neu",
-        "MitStaeben.wo",
-        "MitStaeben.linie_von",
-        "MitStaeben.enden",
-        "MitStaeben.laenge",
-        "MitStaeben.stelle_auf",
-        "MitStaeben.netz",
-        "MitStaeben.teilart",
-        "MitStaeben.teile_der",
-        "MitStaeben._neue_kennung",
-        "MitStaeben._gelesen",
         "MitStaeben.linie",
-        "MitStaeben.lager_an",
         "MitStaeben.beton",
         "MitStaeben.baustahl",
         "MitStaeben.holz",
@@ -13357,12 +13439,7 @@
         "MitStaeben.querschnitt_mit_kennwerten",
         "MitStaeben.querschnitt_aus",
         "MitStaeben.bezuege",
-        "MitStaeben.diagramm",
-        "MitStaeben.stablast",
-        "MitStaeben.knotenlast",
-        "MitStaeben.teilen",
-        "MitStaeben.umkehren",
-        "MitStaeben._kehrt_um"
+        "MitStaeben.teilen"
       ]
     },
     {

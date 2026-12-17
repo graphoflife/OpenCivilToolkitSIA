@@ -54,7 +54,8 @@ class TestBeschreibung(unittest.TestCase):
                          [(0.0, 0.0, 0.0), (0.0, 0.0, 3.0), (4.0, 2.0, 3.0)])
         self.assertEqual(s.linien[1].von, s.linien[0].bis)
         self.assertAlmostEqual(s.laenge(s.linien[1]), math.sqrt(20.0))
-        self.assertAlmostEqual(s.stelle_auf("L2", (2, 1, 5)), math.sqrt(5.0))
+        # Auf die Linie gelotet: in der Mitte, die Haelfte ihrer Laenge.
+        self.assertAlmostEqual(s.anteil_auf("L2", (2, 1, 5)), 0.5)
 
     def test_lagerarten_halten_im_raum(self):
         s = Balkensystem3dEintrag(kennung="u1", name="S")

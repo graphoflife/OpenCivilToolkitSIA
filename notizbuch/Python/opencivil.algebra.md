@@ -1,5 +1,5 @@
 ---
-erzeugt: 8d5db9e6cf82
+erzeugt: c2829a479b86
 art: modul
 tags: [modul]
 ---
@@ -32,6 +32,7 @@ Nichts hier weiss von Staeben oder Lasten.
 - [[opencivil.algebra.nullstellen]] – wo ein Polynom in einer Veraenderlichen null wird.
 - [[opencivil.algebra.polynom]] – Polynome in mehreren Veraenderlichen, exakt.
 - [[opencivil.algebra.quotient]] – Brueche zweier Polynome, immer gekuerzt.
+- [[opencivil.algebra.text]] – eine genaue Zahl als Text, und zurueck.
 - [[opencivil.algebra.zahl]] – exakte Zahlen: Brueche und Quadratwurzeln.
 
 ## Braucht

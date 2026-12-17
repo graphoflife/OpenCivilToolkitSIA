@@ -1,5 +1,5 @@
 ---
-erzeugt: 2f5242d7db80
+erzeugt: c9608a9e9e26
 art: modul
 tags: [modul]
 ---
@@ -431,6 +431,7 @@ Wie u, v, w und θx, θy, θz eines Stabendes an den Unbekannten haengen.
 ## Gebraucht von
 
 - [[opencivil.analytisch.rechnung]]
+- [[opencivil.analytisch.werk]]
 - [[opencivil.bericht.zusammenfassung]]
 - [[opencivil.boeschung.erdbeben]]
 - [[opencivil.boeschung.pruefen]]
@@ -454,6 +455,7 @@ Wie u, v, w und θx, θy, θz eines Stabendes an den Unbekannten haengen.
 - [[opencivil.mauerwerk.uebersicht]]
 - [[opencivil.mauerwerk.werk]]
 - [[opencivil.projekt.aufbau.balkensystem]]
+- [[opencivil.projekt.aufbau.balkensystem_analytisch]]
 - [[opencivil.projekt.aufbau.boeschung]]
 - [[opencivil.projekt.aufbau.decke]]
 - [[opencivil.projekt.aufbau.fachwerkmodell]]

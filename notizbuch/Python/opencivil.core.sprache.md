@@ -1,5 +1,5 @@
 ---
-erzeugt: 3016ede29060
+erzeugt: b1f3aa46ccd9
 art: modul
 tags: [modul]
 ---
@@ -92,11 +92,13 @@ Setzt die Sprache einer Ausgabe, die keine nennt ([[opencivil.core.sprache#vorga
 - [[opencivil.algebra.nullstellen]]
 - [[opencivil.algebra.polynom]]
 - [[opencivil.algebra.quotient]]
+- [[opencivil.algebra.text]]
 - [[opencivil.algebra.zahl]]
 - [[opencivil.analytisch.herleitung]]
 - [[opencivil.analytisch.modell]]
 - [[opencivil.analytisch.rechnung]]
 - [[opencivil.analytisch.verlauf]]
+- [[opencivil.analytisch.werk]]
 - [[opencivil.bericht.formelsammlung]]
 - [[opencivil.bericht.gliederung]]
 - [[opencivil.bericht.konsole]]
@@ -280,6 +282,7 @@ Setzt die Sprache einer Ausgabe, die keine nennt ([[opencivil.core.sprache#vorga
 - [[opencivil.projekt.aufbau]]
 - [[opencivil.projekt.aufbau.aus_system]]
 - [[opencivil.projekt.aufbau.balkensystem]]
+- [[opencivil.projekt.aufbau.balkensystem_analytisch]]
 - [[opencivil.projekt.aufbau.boeschung]]
 - [[opencivil.projekt.aufbau.decke]]
 - [[opencivil.projekt.aufbau.durchstanzen]]
@@ -296,6 +299,7 @@ Setzt die Sprache einer Ausgabe, die keine nennt ([[opencivil.core.sprache#vorga
 - [[opencivil.projekt.aus_system]]
 - [[opencivil.projekt.balkensystem]]
 - [[opencivil.projekt.balkensystem3d]]
+- [[opencivil.projekt.balkensystem_analytisch]]
 - [[opencivil.projekt.baukasten]]
 - [[opencivil.projekt.beispielsammlung]]
 - [[opencivil.projekt.blechdecken]]
