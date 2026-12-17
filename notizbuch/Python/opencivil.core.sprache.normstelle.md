@@ -1,5 +1,5 @@
 ---
-erzeugt: 56c8efec211f
+erzeugt: 61ee43f7795c
 art: modul
 tags: [modul]
 ---
@@ -89,6 +89,11 @@ Wortschatzes) noch in [[opencivil.core.sprache.normstelle#Konstanten|BLEIBT]] st
 - [[opencivil.core.sprache]]
 - [[opencivil.core.vorgaben]]
 - [[opencivil.core.wert]]
+- [[opencivil.mauerwerk.brand]]
+- [[opencivil.mauerwerk.herleitung]]
+- [[opencivil.mauerwerk.kennwerte]]
+- [[opencivil.mauerwerk.konstruktion]]
+- [[opencivil.mauerwerk.querlast]]
 - [[opencivil.nachweis.qa_verbund_werte]]
 - [[opencivil.querschnitt.spannglieder]]
 - [[opencivil.web.katalogdaten]]

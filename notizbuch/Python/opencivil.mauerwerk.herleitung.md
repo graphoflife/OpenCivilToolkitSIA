@@ -1,5 +1,5 @@
 ---
-erzeugt: 1b0b5d90985f
+erzeugt: c3cdde4b0579
 art: modul
 tags: [modul]
 ---
@@ -125,12 +125,12 @@ Je Zeile ihr Name und je Fall die Zahl, die `lesen` aus seinem Abtrag liest, in 
 
 ## Konstanten
 
-- `ANNAHME = 'Eine Wand aus unbewehrtem Mauerwerk nach SIA 266:2015, gezeichnet in…` – Was die Wand annimmt – in eigenen Worten nach SIA 266:2015, 4.1.2 und 4.1.4.
-- `ABTRAG = 'Die Lasten gehen lotrecht nach unten. Was über einem Pfeiler liegt, …` – Wie die Lasten zu den Pfeilern kommen, in eigenen Worten ([[opencivil.mauerwerk.lasten|.lasten]]).
-- `ABTRAG_ANNAHME = 'Den Lastabtrag in der Wand regelt die Norm nicht; so verteilt das We…` – Woher die Regeln des Lastabtrags kommen.
-- `SCHEIBE = 'Die waagrechten Lasten nimmt die Wand als Scheibe auf. Über den Öffn…` – Wie die waagrechten Lasten zu den Pfeilern kommen, in eigenen Worten ([[opencivil.mauerwerk.scheibe|.scheibe]]).
-- `SCHEIBE_ANNAHME = 'Wie die Wand als Scheibe trägt, regelt die Norm nicht; so verteilt d…` – Woher die Regeln der Scheibe kommen.
-- `QUER = 'Eine Querlast wirkt gleichmässig über die ganze Wand, je m² Ansicht.…` – Wie die Querlasten wirken, in eigenen Worten.
+- `ANNAHME = T('Eine Wand aus unbewehrtem Mauerwerk nach SIA 266:2015, gezeichnet …` – Was die Wand annimmt – in eigenen Worten nach SIA 266:2015, 4.1.2 und 4.1.4.
+- `ABTRAG = T('Die Lasten gehen lotrecht nach unten. Was über einem Pfeiler liegt…` – Wie die Lasten zu den Pfeilern kommen, in eigenen Worten ([[opencivil.mauerwerk.lasten|.lasten]]).
+- `ABTRAG_ANNAHME = T('Den Lastabtrag in der Wand regelt die Norm nicht; so verteilt das …` – Woher die Regeln des Lastabtrags kommen.
+- `SCHEIBE = T('Die waagrechten Lasten nimmt die Wand als Scheibe auf. Über den Öf…` – Wie die waagrechten Lasten zu den Pfeilern kommen, in eigenen Worten ([[opencivil.mauerwerk.scheibe|.scheibe]]).
+- `SCHEIBE_ANNAHME = T('Wie die Wand als Scheibe trägt, regelt die Norm nicht; so verteilt…` – Woher die Regeln der Scheibe kommen.
+- `QUER = T('Eine Querlast wirkt gleichmässig über die ganze Wand, je m² Ansich…` – Wie die Querlasten wirken, in eigenen Worten.
 
 ## Braucht
 
@@ -139,6 +139,7 @@ Je Zeile ihr Name und je Fall die Zahl, die `lesen` aus seinem Abtrag liest, in 
 - [[opencivil.core.latex]]
 - [[opencivil.core.protokoll]]
 - [[opencivil.core.sprache]]
+- [[opencivil.core.sprache.normstelle]]
 - [[opencivil.mauerwerk.kennwerte]]
 - [[opencivil.mauerwerk.lasten]]
 - [[opencivil.mauerwerk.modell]]

@@ -1,5 +1,5 @@
 ---
-erzeugt: ab0dcb47aabb
+erzeugt: 670e53457171
 art: modul
 tags: [modul]
 ---
@@ -347,13 +347,13 @@ Bügel nach SIA 262:2025, 5.5.3 – siehe Dateikopf.
 
 - `NAME = T('Bügel')`
 - `ELEMENT = T('Bügelschenkel')`
-- `ELEMENTEN = 'Bügelschenkeln'`
+- `ELEMENTEN = T('Bügelschenkeln')`
 - `VERANKERUNG = T('Bügel')`
 - `LEISTEN = T('Bügel')`
 - `LEISTE = T('Linie')`
 - `LINIEN = T('Linien')`
 - `FORM = 'buegel'`
-- `ENDEN = 'Biegungen'`
+- `ENDEN = T('Biegungen')`
 - `KEINES = T('Keine Bügel passen in diese Platte.')`
 - `KEINES_REICHT = T('Keine Bügel erfüllen alle Bedingungen; gerechnet ist der stärkste …`
 - `DURCHMESSER = BUEGELDURCHMESSER`

@@ -1,5 +1,5 @@
 ---
-erzeugt: 82095ff84297
+erzeugt: 1a0798eb47fc
 art: modul
 tags: [modul]
 ---
@@ -290,6 +290,7 @@ def stelle(self, p: Protokoll, befund: 'Wandbefund', s: Stelle) -> Stellenausgan
 - [[opencivil.core.einheiten]]
 - [[opencivil.core.protokoll]]
 - [[opencivil.core.sprache]]
+- [[opencivil.core.sprache.normstelle]]
 - [[opencivil.core.wert]]
 - [[opencivil.erdbeben.standort]]
 - [[opencivil.mauerwerk.knicken]]

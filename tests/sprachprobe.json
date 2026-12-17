@@ -5,7 +5,7 @@
    "oberflaeche": 0
   },
   "bericht jeder nachweis": {
-   "herleitung": 7676,
+   "herleitung": 4816,
    "oberflaeche": 0
   },
   "bericht startbeispiel": {
@@ -545,7 +545,7 @@
    "oberflaeche": 0
   },
   "rechnen jeder nachweis": {
-   "herleitung": 6892,
+   "herleitung": 4376,
    "oberflaeche": 0
   },
   "rechnen startbeispiel": {
@@ -601,19 +601,10 @@
   "opencivil/decke/rechnung.py": 7,
   "opencivil/decke/streifen.py": 6,
   "opencivil/decke/werk.py": 2,
-  "opencivil/durchstanzen/flaeche.py": 14,
-  "opencivil/durchstanzen/herleitung.py": 26,
-  "opencivil/durchstanzen/kennwerte.py": 16,
-  "opencivil/durchstanzen/kennzahl.py": 13,
-  "opencivil/durchstanzen/mit_bewehrung.py": 44,
-  "opencivil/durchstanzen/nachweis.py": 16,
+  "opencivil/durchstanzen/flaeche.py": 2,
   "opencivil/durchstanzen/produkte.py": 3,
-  "opencivil/durchstanzen/rotation.py": 17,
   "opencivil/durchstanzen/schnitt.py": 4,
-  "opencivil/durchstanzen/stufen.py": 23,
-  "opencivil/durchstanzen/stufenleisten.py": 4,
-  "opencivil/durchstanzen/systeme.py": 18,
-  "opencivil/durchstanzen/weg.py": 6,
+  "opencivil/durchstanzen/stufen.py": 1,
   "opencivil/erdbeben/ersatzkraft.py": 28,
   "opencivil/erdbeben/kern.py": 8,
   "opencivil/erdbeben/standort.py": 6,
@@ -643,17 +634,9 @@
   "opencivil/material/holz.py": 5,
   "opencivil/material/mauerwerk.py": 11,
   "opencivil/material/profilblech.py": 1,
-  "opencivil/mauerwerk/brand.py": 32,
-  "opencivil/mauerwerk/gebrauch.py": 25,
-  "opencivil/mauerwerk/herleitung.py": 33,
-  "opencivil/mauerwerk/konstruktion.py": 12,
-  "opencivil/mauerwerk/nachweise.py": 57,
-  "opencivil/mauerwerk/produkte.py": 7,
-  "opencivil/mauerwerk/pruefen.py": 1,
-  "opencivil/mauerwerk/querlast.py": 40,
+  "opencivil/mauerwerk/nachweise.py": 1,
+  "opencivil/mauerwerk/produkte.py": 6,
   "opencivil/mauerwerk/scheibe.py": 1,
-  "opencivil/mauerwerk/schub.py": 20,
-  "opencivil/mauerwerk/werk.py": 3,
   "opencivil/mcp/server.py": 1,
   "opencivil/mcp/werkzeuge.py": 64,
   "opencivil/notizbuch/bibliothek.py": 10,

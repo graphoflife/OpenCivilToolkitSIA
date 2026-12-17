@@ -1,5 +1,5 @@
 ---
-erzeugt: 1b05885825a4
+erzeugt: b77a34ba75ff
 art: modul
 tags: [modul]
 ---
@@ -366,7 +366,7 @@ def pruefe(self, e: Eingaben, p: Protokoll) -> Ausfuehrung
 ## Konstanten
 
 - `ROTATION_MINDEST = 0.02` – Unter dieser Plattenrotation fehlt Verformungsvermögen, wenn keine Durchstanzbewehrung nach (67) liegt (SIA 262:2025, 4.3.6.1.2).
-- `EINZELLASTEN = 'Nicht geprüft: Einzellasten über 0.2·V_d, die näher als 3·d_v am Nac…` – Was der Nachweis nicht prueft, weil er die Lasten um die Stuetze nicht kennt (SIA 262:2025, 4.3.6.2.3, vierter Fall).
+- `EINZELLASTEN = T('Nicht geprüft: Einzellasten über 0.2·V_d, die näher als 3·d_v am N…` – Was der Nachweis nicht prueft, weil er die Lasten um die Stuetze nicht kennt (SIA 262:2025, 4.3.6.2.3, vierter Fall).
 
 ## Braucht
 

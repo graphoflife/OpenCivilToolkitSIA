@@ -1,5 +1,5 @@
 ---
-erzeugt: c385e6618f69
+erzeugt: 6faf40f1b184
 art: modul
 tags: [modul]
 ---
@@ -89,7 +89,7 @@ Stufe weder enthalten noch in ihm liegen.
 
 ## Konstanten
 
-- `ZU_69 = 'In (69) gilt dasselbe ψ wie für V_Rd,c an der Stufe: die Drehung der…` – Was die Herleitung zu ψ und d in (69) an einer Stufe sagt.
+- `ZU_69 = T('In (69) gilt dasselbe ψ wie für V_Rd,c an der Stufe: die Drehung d…` – Was die Herleitung zu ψ und d in (69) an einer Stufe sagt.
 
 ## Braucht
 

@@ -1,5 +1,5 @@
 ---
-erzeugt: 70397e44a1c9
+erzeugt: 58ece44745a4
 art: modul
 tags: [modul]
 ---
@@ -377,7 +377,7 @@ def stelle(self, p: Protokoll, befund: 'Wandbefund', s: Stelle) -> Stellenausgan
 - `REFERENZ_GL_17 = 'SIA 266:2015, 4.3.3.1, Gl. (17)'`
 - `NULL = 1e-09` – Unter diesem Betrag in SI ist eine Kraft, ein Moment oder eine Ausmitte null.
 - `WAND = T('Wand')` – Wo ein Nachweis für die ganze Wand urteilt, ohne Kombination – etwa die Mindestdicke.
-- `AN_BEIDEN_ENDEN = 'Geprüft wird am Fuss und am Kopf des Pfeilers, je mit ihrer Normalkr…` – Was ein Nachweis an beiden Enden ([[opencivil.mauerwerk.nachweise#enden|enden]]) über sie sagt, in eigenen Worten.
+- `AN_BEIDEN_ENDEN = T('Geprüft wird am Fuss und am Kopf des Pfeilers, je mit ihrer Normal…` – Was ein Nachweis an beiden Enden ([[opencivil.mauerwerk.nachweise#enden|enden]]) über sie sagt, in eigenen Worten.
 
 ## Braucht
 

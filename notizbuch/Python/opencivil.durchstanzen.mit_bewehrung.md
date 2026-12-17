@@ -1,5 +1,5 @@
 ---
-erzeugt: e7a1eacc558a
+erzeugt: c6c23ee44dde
 art: modul
 tags: [modul]
 ---
@@ -150,15 +150,6 @@ denen die Herleitung ihn zeigt.
 - `u: Optional[Wert] = None`
 - `V_d: Optional[Wert] = None`
 - `V_Rd_c: Optional[Wert] = None` – Wie die Herleitung den Schnitt zeigt – fehlt nur in der stummen Suche nach dem Pilz.
-
-#### Ort.anhang
-
-```python
-@property
-def anhang(self) -> str
-```
-
-Was an den Namen eines Falls kommt: nichts an der Stütze, sonst « um den Stahlpilz».
 
 #### Ort.fall
 
@@ -375,7 +366,7 @@ Schritten wie um die Stütze, ohne Leisten oder mit Leisten um ihn.
 ## Konstanten
 
 - `FAELLE = (T('mit Durchstanzbewehrung'), T('Verformungsvermögen'), T('Betondruc…` – Die Fälle der vier Nachweise mit Durchstanzbewehrung (4.3.6.5.1), in der Reihe von [[opencivil.durchstanzen.mit_bewehrung#Ort|Ort.ziele]] – an einem anderen Ort als der Stütze folgt ihm sein [[opencivil.durchstanzen.mit_bewehrung#Ort|Ort.zusatz]].
-- `ZU_69_STUETZE = 'In (69) gilt dasselbe ψ wie für V_Rd,c: ψ ist die Drehung der Platte…` – Was die Herleitung zu ψ und d in (69) sagt, wo die Stütze in einem Bereich steht.
+- `ZU_69_STUETZE = T('In (69) gilt dasselbe ψ wie für V_Rd,c: ψ ist die Drehung der Plat…` – Was die Herleitung zu ψ und d in (69) sagt, wo die Stütze in einem Bereich steht.
 - `Teil = Tuple[Vergleich, str]` – Ein Nachweis mit Leisten: sein Vergleich und der Satz seines Urteils.
 
 ## Braucht

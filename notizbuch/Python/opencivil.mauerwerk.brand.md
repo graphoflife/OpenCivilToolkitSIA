@@ -1,5 +1,5 @@
 ---
-erzeugt: 6eb3296724e5
+erzeugt: 682bda385f96
 art: modul
 tags: [modul]
 ---
@@ -209,13 +209,14 @@ def _verputztext(w: Wand) -> str
 - `PFEILERBREITE = 1.0` – Unter dieser Breite in m gilt ein tragender Pfeiler als Pfeiler (4.6.2.5).
 - `BREITE_IN_T_F = 2.5` – Gl. (25): so viele t_F breit ist ein Pfeiler mindestens.
 - `SCHLANKHEIT = {True: 28.0, False: 40.0}` – Bis zu so vielen Dicken Höhe gilt Tabelle 10 – tragend oder unbelastet (4.6.2.3).
-- `OHNE_LASTEN = 'Noch keine Kombination des Gebrauchs – sie gibt die Lasten im Brand.…` – Was eine tragende Wand braucht, solange keine Kombination dem Gebrauch gilt.
+- `OHNE_LASTEN = T('Noch keine Kombination des Gebrauchs – sie gibt die Lasten im Bran…` – Was eine tragende Wand braucht, solange keine Kombination dem Gebrauch gilt.
 
 ## Braucht
 
 - [[opencivil.core.nachweis]]
 - [[opencivil.core.protokoll]]
 - [[opencivil.core.sprache]]
+- [[opencivil.core.sprache.normstelle]]
 - [[opencivil.core.wert]]
 - [[opencivil.mauerwerk.modell]]
 - [[opencivil.mauerwerk.nachweise]]

@@ -1,5 +1,5 @@
 ---
-erzeugt: 00eba589f375
+erzeugt: c1c6f1eee73e
 art: modul
 tags: [modul]
 ---
@@ -103,7 +103,7 @@ Ein Hinweis, wenn `t_mm` keine übliche Dicke der Steine der Sorte
 ## Konstanten
 
 - `UEBLICHE_DICKEN = {'MB': (100, 125, 150, 175, 200, 250, 300), 'MBL': (100, 125, 150, 17…` – In welchen Dicken die Steine einer Sorte üblich sind, in mm – siehe Dateikopf.
-- `KEIN_RECHTECK = 'ist kein Rechteck mit waagrechten und senkrechten Seiten'`
+- `KEIN_RECHTECK = T('ist kein Rechteck mit waagrechten und senkrechten Seiten')`
 
 ## Braucht
 

@@ -91,6 +91,21 @@ Entschieden (Benutzer, 2026-12-17):
           angenähert; «Tabelle 17, Fussnote 1»: «annotazione 1»
         - fr «Résistance à la flexion plastique» holprig; besser
           «résistance plastique à …», braucht eigene Lexikonformen
+  - [x] Mauerwerk (222 Vorlagen) und Durchstanzen (196), von einem Helfer
+      - [ ] Fürs Gegenlesen, vom Helfer gemeldet:
+        - fr: die Sätze mit `{system.ELEMENT}` stimmen männlich ab
+          («goujons … ancrés»); bei Bügeln, «branches d’étriers», weiblich,
+          lesen sie sich falsch – je System ganze Sätze oder ein Geschlecht
+          im Lexikon
+        - «Gutachten» des Herstellers: expert opinion / expertise / perizia
+        - Stufe eines Plattenbereichs: fr «ressaut», teils schon «palier» –
+          angleichen; it «gradino»
+        - Einspringende Wandecke nur «angle de paroi» / «angolo di parete»
+        - Mauerwerk: Brandschutz «tragend, raumabschliessend»
+          loadbearing/separating, porteur/séparant, portante/separante;
+          die Klasse fr «durée», it «durata»
+      - Bewusst deutsch: Quellen der Hersteller (`mauerwerk/produkte.py`,
+        `durchstanzen/produkte.py`, QUELLE_*), wie in Schritt 7
 - [ ] 8.6 Bericht als PDF in jeder Sprache
   - [x] Die sechs Meldungen beim Bauen des PDF übersetzt
   - [ ] Das PDF selbst je Sprache bauen: auf diesem Rechner ist keine

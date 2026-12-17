@@ -1,5 +1,5 @@
 ---
-erzeugt: 4fa28aeb87ba
+erzeugt: 09382f427dfd
 art: modul
 tags: [modul]
 ---
@@ -149,7 +149,7 @@ Je Lastfall und Kombination, was Pfeiler und Stürze tragen – in den Befund.
 - `THEMA = T('Mauerwerk')` – Unter welchem Thema ihre Herleitung in der Formelsammlung steht.
 - `VORGABEN = (Gruppe(T('Mauerwerk'), lambda: (Feld('t', 't_w', MM, T('Dicke der Wa…` – Was die Wand aus ihrer Beschreibung liest ([[opencivil.core.vorgaben]]) – die Ausmitte am Fuss nur, wo er sich drehen kann, die Einbindetiefe der Decke nur, wo sie teilweise einbindet, das Überbindemass quer nur im Verband.
 - `KONSTRUKTION = VORGABEN[-1]` – Die Gruppe der Regeln für das Mauern und die Decke ([[opencivil.mauerwerk.konstruktion|.konstruktion]]).
-- `OHNE_GEBRAUCH = 'Noch keine Kombination des Gebrauchs – Rissbreite und Verformungen b…` – Was die Kachel «Gebrauch» sagt, solange keine Kombination dem Gebrauch gilt.
+- `OHNE_GEBRAUCH = T('Noch keine Kombination des Gebrauchs – Rissbreite und Verformungen…` – Was die Kachel «Gebrauch» sagt, solange keine Kombination dem Gebrauch gilt.
 
 ## Braucht
 

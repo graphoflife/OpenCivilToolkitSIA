@@ -1,5 +1,5 @@
 ---
-erzeugt: 88ffeb2a82fc
+erzeugt: 44ce1971cd34
 art: modul
 tags: [modul]
 ---
@@ -137,6 +137,7 @@ def stelle(self, p: Protokoll, befund: 'Wandbefund', s: Stelle) -> Stellenausgan
 - [[opencivil.core.nachweis]]
 - [[opencivil.core.protokoll]]
 - [[opencivil.core.sprache]]
+- [[opencivil.core.sprache.normstelle]]
 - [[opencivil.mauerwerk.nachweise]]
 - [[opencivil.mauerwerk.werk]]
 
