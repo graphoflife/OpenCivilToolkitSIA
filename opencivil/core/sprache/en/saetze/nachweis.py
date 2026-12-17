@@ -27,12 +27,9 @@ SAETZE: Dict[str, str] = {
     "Bewehrungsmass": "[Bewehrung:Sg] quantity",
     "Bewehrungsmass je Kubikmeter Beton": "[Bewehrung:Sg] quantity per cubic metre of [Beton:sg]",
     "Bezogene Druckzonenhöhe": "Relative [Druckzonenhöhe:sg]",
-    "Bezogene Druckzonenhöhe bei N_Ed = 0, Zug {seite}":
-        "Relative [Druckzonenhöhe:sg] at N_Ed = 0, tension {seite}",
     "Bezogene Druckzonenhöhe bei N_Ed = 0, {seite.beschriftung}":
         "Relative [Druckzonenhöhe:sg] at N_Ed = 0, {seite.beschriftung}",
     "Bezogene Druckzonenhöhe – {l.nummer}. Lage": "Relative [Druckzonenhöhe:sg] – layer {l.nummer}",
-    "Bezogene Druckzonenhöhe, Zug {seite}": "Relative [Druckzonenhöhe:sg], tension {seite}",
     "Bezogene Druckzonenhöhe, {seite.beschriftung}":
         "Relative [Druckzonenhöhe:sg], {seite.beschriftung}",
     "Bezogene Schlankheit um {a}, höchstens {vs.LAMBDA_BIS:g}":
@@ -285,8 +282,6 @@ SAETZE: Dict[str, str] = {
     "Kippen eines Holzträgers": "[Kippen:Sg] of a [Holz:sg] [Balken:sg]",
     "Kipplänge": "[Kipplänge:Sg]",
     "Klasse": "Class",
-    "Klasse {x.klasse}, massgebend {massgebend}{bei}.":
-        "Class {x.klasse}, governing {massgebend}{bei}.",
     "Klasse {x.klasse}, ohne Moment.": "Class {x.klasse}, without [Moment:sg].",
     "Klasse {x.klasse}, {if_vier_else}, bei N_Ed = {x_n:.1f} kN.":
         "Class {x.klasse}, {if_vier_else}, at N_Ed = {x_n:.1f} kN.",
@@ -434,8 +429,6 @@ SAETZE: Dict[str, str] = {
         "[Querkraftwiderstand:Sg] without [Bügel:pl] at M_Ed = 0 and N_Ed = 0",
     "Querkraftwiderstand ohne Bügel bei M_Ed = M_Rd und N_Ed = 0":
         "[Querkraftwiderstand:Sg] without [Bügel:pl] at M_Ed = M_Rd and N_Ed = 0",
-    "Querkraftwiderstand ohne Bügel {titel}, das Kleinere beider Seiten":
-        "[Querkraftwiderstand:Sg] without [Bügel:pl] {titel}, the smaller of both sides",
     "Querkraftwiderstand ohne Bügel, grösster":
         "[Querkraftwiderstand:Sg] without [Bügel:pl], maximum",
     "Querkraftwiderstand ohne Bügel, kleinster bei elastischer Bewehrung":
@@ -546,7 +539,6 @@ SAETZE: Dict[str, str] = {
             "{ort.name}"),
     "Ständiger Anteil der Normalkraft": "Permanent part of the [Normalkraft:sg]",
     "Tabelle": "Table",
-    "Tabelle ": "Table ",
     "Teil": "Part",
     "Teilung – {n}. Lage": "[Teilung:Sg] – layer {n}",
     "Teilverdübelt": "Partial [Verdübelung:sg]",
@@ -567,9 +559,6 @@ SAETZE: Dict[str, str] = {
     "Verformung – {querschnitt.name}": "[Verformung:Sg] – {querschnitt.name}",
     "Vergrösserungsfaktor": "Amplification factor",
     "Vergrösserungsfaktor der Durchbiegung": "Amplification factor of the [Durchbiegung:sg]",
-    "Vergrösserungsfaktor der Durchbiegung, Zug {seite}":
-        "Amplification factor of the [Durchbiegung:sg], tension {seite}",
-    "Vergrösserungsfaktor, Zug {seite}": "Amplification factor, tension {seite}",
     "Verhältnis der Endmomente": "Ratio of the end [Moment:pl]",
     "Verlangter Verdübelungsgrad": "Required degree of [Verdübelung:sg]",
     "Versagen des Dübels": "[Bruch:Sg] of the [Dübel:sg]",
@@ -774,8 +763,6 @@ SAETZE: Dict[str, str] = {
             "[Bewehrungslage:sg] {lagen} has none."),
     "Beiwert der Gesteinskörnung": "Aggregate factor",
     "Beiwert für den Querkraftwiderstand": "Factor for the [Querkraftwiderstand:sg]",
-    "Bewehrungsgehalt der Gegenseite, Zug {seite}":
-        "[Bewehrung:Sg] ratio of the opposite side, tension at {seite}",
     "Bewehrungsgehalt {seite}": "[Bewehrung:Sg] ratio at {seite}",
     "Bewehrungsmass je Kubikmeter Beton, ohne Bügel":
         "[Bewehrung:Sg] quantity per cubic metre of [Beton:sg], without [Bügel:pl]",
@@ -945,8 +932,6 @@ SAETZE: Dict[str, str] = {
         (
             "[Querschnitt:Sg] “{querschnitt.name}”: without [Bewehrung:sg] in the x direction, no "
             "[Knicken:sg] [Nachweis:sg] is possible."),
-    "Schwerpunkt der gezogenen Bewehrung, Zug {seite}":
-        "[Schwerpunkt:Sg] of the [Zugbewehrung:sg], tension at {seite}",
     "Teilung der Hauptbewehrung": "[Teilung:Sg] of the main [Bewehrung:sg]",
     (
         "Torsion weist das Werkzeug bei der Blechverbunddecke nicht nach: sie trägt in Richtung "
@@ -1057,10 +1042,8 @@ SAETZE: Dict[str, str] = {
     "(50): wie weit die Momente wachsen dürfen": "(50): how far the [Moment:pl] may grow",
     "(51): wie weit die Momente wachsen dürfen – es gilt die günstigere von (50) und (51)":
         "(51): how far the [Moment:pl] may grow – the more favourable of (50) and (51) applies",
-    ", Zug {seite}": ", tension {seite}",
     ", am ganzen Querschnitt": ", on the entire [Querschnitt:sg]",
     ", das Blech nur gezogen": ", the [Blech:sg] in tension only",
-    ", freier Rand gedrückt": ", free [Rand:sg] in compression",
     ", jede mit ihrer mittleren Spannung": ", each with its mean [Spannung:sg]",
     "Abgeminderter Widerstand um die schwache Achse":
         "Reduced [Widerstand:sg] about the weak [Achse:sg]",
@@ -3046,13 +3029,6 @@ SAETZE: Dict[str, str] = {
         (
             "Tension {fall.zugseite} without [Bewehrung:sg] in x → no amplification factor, no "
             "[Nachweis:sg]."),
-    "Zug {seite}": "Tension {seite}",
-    "Zug {seite} ohne x-Bewehrung → kein d, kein Widerstand dieser Seite.":
-        "Tension {seite} without [Bewehrung:sg] in x → no d, no [Widerstand:sg] on this side.",
-    "Zug {seite} ohne x-Bewehrung → kein d, kein x/d dieser Seite.":
-        "Tension {seite} without [Bewehrung:sg] in x → no d, no x/d on this side.",
-    "Zug {seite}, M_Ed = M_Rd: Dehnung beim Fliessbeginn":
-        "Tension {seite}, M_Ed = M_Rd: [Dehnung:sg] at the onset of yielding",
     "Zugehöriges Moment": "Associated [Moment:sg]",
     "Zugfestigkeit des Dübels, höchstens 500 N/mm²":
         "[Zugfestigkeit:Sg] of the [Dübel:sg], at most 500 N/mm²",
@@ -3337,4 +3313,65 @@ SAETZE: Dict[str, str] = {
     "mit {faktor:g} f_ck": "with {faktor:g} f_ck",
     "{querkraft}: {V_Ed} kN ≤ 0.5 · {V_Rd} kN – sie mindert nichts.":
         "{querkraft}: {V_Ed} kN ≤ 0.5 · {V_Rd} kN – it reduces nothing.",
+    "(15) um {a}": "(15) about {a}",
+    "(24) um {a}: N_Ed erreicht N_cr,eff": "(24) about {a}: N_Ed reaches N_cr,eff",
+    "(25) um {a}": "(25) about {a}",
+    "(25) zweiachsig": "(25) biaxial",
+    "(62) und (63)": "(62) and (63)",
+    "Betonstauchung, {name}": "[Beton:Sg] crushing, {name}",
+    "Biegung, {seite.beschriftung}": "[Biegung:Sg], {seite.beschriftung}",
+    "Druckwiderstand, {wie}": "Compressive [Widerstand:sg], {wie}",
+    "Zugwiderstand, {wie}": "Tensile [Widerstand:sg], {wie}",
+    "Klasse {klasse}, massgebend {massgebend}, bei N_Ed = {N:.1f} kN.":
+        "Class {klasse}, governing {massgebend}, at N_Ed = {N:.1f} kN.",
+    "Klasse {klasse}, massgebend {massgebend}.": "Class {klasse}, governing {massgebend}.",
+    "M_{a} (nachgewiesen)": "M_{a} (verified)",
+    "N (nachgewiesen)": "N (verified)",
+    "N_Ed = {N} kN (Zug) → α_min = {alpha_min}°, α_max = {alpha_max}°.":
+        "N_Ed = {N} kN (tension) → α_min = {alpha_min}°, α_max = {alpha_max}°.",
+    "Querkraftwiderstand ohne Bügel bei M_Ed = 0, das Kleinere beider Seiten":
+        "[Querkraftwiderstand:Sg] without [Bügel:pl] at M_Ed = 0, the smaller of both sides",
+    "Querkraftwiderstand ohne Bügel bei M_Ed = M_Rd, das Kleinere beider Seiten":
+        "[Querkraftwiderstand:Sg] without [Bügel:pl] at M_Ed = M_Rd, the smaller of both sides",
+    "Um {a}": "About {a}",
+    "um {a}": "about {a}",
+    "Widerstand, {seite.beschriftung}": "[Widerstand:Sg], {seite.beschriftung}",
+    "Widerstandsmoment, {seite.beschriftung}": "[Widerstandsmoment:Sg], {seite.beschriftung}",
+    "m_{index}(N_Ed) = {m_Rd:.1f} kNm ≤ m_Dd = {m_Dd:.1f} kNm → V_Rd nicht bestimmbar.":
+        "m_{index}(N_Ed) = {m_Rd:.1f} kNm ≤ m_Dd = {m_Dd:.1f} kNm → V_Rd indeterminable.",
+    "|m_Ed| = {m_Ed} kNm ≤ m_Dd = {m_Dd} kNm → ungerissen, ε_v = 0.":
+        "|m_Ed| = {m_Ed} kNm ≤ m_Dd = {m_Dd} kNm → uncracked, ε_v = 0.",
+    "quasi-ständiger": "quasi-permanent",
+    "wirkt V_z entgegen → P_max": "acts against V_z → P_max",
+    "x/d = {verhaeltnis:.3f} gegen {grenze:.3f}.": "x/d = {verhaeltnis:.3f} against {grenze:.3f}.",
+    "{beschriftung}, allein – massgebend {wand}": "{beschriftung}, alone – governing {wand}",
+    "{gleichung} um {a}, bei N_Ed = {N:.1f} kN.": "{gleichung} about {a}, at N_Ed = {N:.1f} kN.",
+    "{gleichung} um {a}.": "{gleichung} about {a}.",
+    "{glieder}.": "{glieder}.",
+    "{name} (y = {y:.0f} mm, z = {z:.0f} mm)": "{name} (y = {y:.0f} mm, z = {z:.0f} mm)",
+    "{name}, bei N_Ed = {N:.1f} kN.": "{name}, at N_Ed = {N:.1f} kN.",
+    "{rd_name}_{index} = {rd} bei {ed_name}_Ed = {ed}.":
+        "{rd_name}_{index} = {rd} at {ed_name}_Ed = {ed}.",
+    "{schnitt} trennt ab: {teile} – A′ = {flaeche} mm².":
+        "{schnitt} cuts off: {teile} – A′ = {flaeche} mm².",
+    "{tabelle}, freier Rand gedrückt": "{tabelle}, free [Rand:sg] in compression",
+    "{titel}, zusammen": "{titel}, combined",
+    "η = {eta:.2f}, verlangt {verlangt:.2f}.": "η = {eta:.2f}, required {verlangt:.2f}.",
+    "Bezogene Druckzonenhöhe bei N_Ed = 0, {zug}":
+        "Relative [Druckzonenhöhe:sg] at N_Ed = 0, {zug}",
+    "Bezogene Druckzonenhöhe, {zug}": "Relative [Druckzonenhöhe:sg], {zug}",
+    "{zug} ohne x-Bewehrung → kein d, kein x/d dieser Seite.":
+        "{zug} without [Bewehrung:sg] in x → no d, no x/d on this side.",
+    "{zug} ohne x-Bewehrung → kein d, kein Widerstand dieser Seite.":
+        "{zug} without [Bewehrung:sg] in x → no d, no [Widerstand:sg] on this side.",
+    "{zug}, M_Ed = 0: ε_v = 0, k_d = 1": "{zug}, M_Ed = 0: ε_v = 0, k_d = 1",
+    "{zug}, M_Ed = M_Rd: Dehnung beim Fliessbeginn":
+        "{zug}, M_Ed = M_Rd: [Dehnung:sg] at the onset of yielding",
+    "{zug}, M_Ed = M_Rd": "{zug}, M_Ed = M_Rd",
+    "Vergrösserungsfaktor der Durchbiegung, {zug}":
+        "Amplification factor of the [Durchbiegung:sg], {zug}",
+    "Bewehrungsgehalt der Gegenseite, {zug}": "[Bewehrung:Sg] ratio of the opposite side, {zug}",
+    "Vergrösserungsfaktor, {zug}": "Amplification factor, {zug}",
+    "Schwerpunkt der gezogenen Bewehrung, {zug}":
+        "[Schwerpunkt:Sg] of the [Zugbewehrung:sg], {zug}",
 }

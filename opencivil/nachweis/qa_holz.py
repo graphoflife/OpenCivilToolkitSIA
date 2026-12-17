@@ -48,7 +48,7 @@ from opencivil.core.berechnung import Eingabebezug, Eingaben
 from opencivil.core.einheiten import fest
 from opencivil.core.nachweis import NICHT_FUEHRBAR, Fallausgang, Vergleich
 from opencivil.core.protokoll import Protokoll, Zwischenwerte
-from opencivil.core.sprache import T
+from opencivil.core.sprache import T, verbunden
 from opencivil.core.wert import Wert
 from opencivil.holzbau import gleichungen as gl
 from opencivil.material.holz import REFERENZ_ETA, eta_t, zugglied_grund
@@ -98,7 +98,7 @@ def ansaetze(p: Protokoll, gleichungen: AbstractSet[str]) -> None:
     """Die Gleichungen, die die Faelle brauchen, ohne Zahlen -- in der Folge der Norm."""
     for g, (latex, titel, name) in ANSAETZE.items():
         if g in gleichungen:
-            p.ansatz(latex, titel=f"{g}: {titel}", referenz=gl.REFERENZEN[g], name=name)
+            p.ansatz(latex, titel=verbunden((g, titel), ": "), referenz=gl.REFERENZEN[g], name=name)
 
 
 def bemessungswerte(p: Protokoll) -> None:
@@ -370,7 +370,7 @@ class HolzSchubQA(Lastfallnachweis):
         else:
             E = tau if s.gleichung == "(23)" else tau_tor
             v = Vergleich(E, f_v)
-            v.bedingung(p, titel=f"{s.gleichung}: {ANSAETZE[s.gleichung][1]}")
+            v.bedingung(p, titel=verbunden((s.gleichung, ANSAETZE[s.gleichung][1]), ": "))
             text = T("{gleichung}, {was}.", gleichung=s.gleichung, was=ANSAETZE[s.gleichung][1])
         return Fallausgang(ausgang=v, begruendung=text)
 

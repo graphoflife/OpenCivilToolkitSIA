@@ -306,7 +306,7 @@ class GrenzeAusRissbreite(Spannungsgrenze):
     art = "σ_s,w"
     langname = T("Risse: Quasi-ständige Lastfälle")
     thema = T("Stahlspannung aus Rissbreite")
-    einwirkung = "quasi-ständiger"
+    einwirkung = T("quasi-ständiger")
     lastindex = r"\text{quasi-ständig}"
     fallwort = T("Quasi-ständiger Lastfall")
     referenz = REFERENZ_RISSBREITE

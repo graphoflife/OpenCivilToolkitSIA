@@ -286,8 +286,8 @@ class SchiefeBiegung(Nachweis):
             dM = [e.g(f"dM_{a}_{fall.kennung}").si for a in ("y", "z")]
             zeilen.append([T("ΔN aus Querkraft und Torsion"), Mathe(fest(dN / 1e3, 1)), "kN"])
             zeilen += [[f"ΔM_{a}", Mathe(fest(m / 1e3, 1)), "kNm"] for a, m in momente(*dM)]
-            zeilen.append(["N (nachgewiesen)", Mathe(fest(N / 1e3, 1)), "kN"])
-            zeilen += [[f"M_{a} (nachgewiesen)", Mathe(fest(m / 1e3, 1)), "kNm"]
+            zeilen.append([T("N (nachgewiesen)"), Mathe(fest(N / 1e3, 1)), "kN"])
+            zeilen += [[T("M_{a} (nachgewiesen)", a=a), Mathe(fest(m / 1e3, 1)), "kNm"]
                        for a, m in momente(M_y, M_z)]
         p.tabelle(kopf=[T("Einwirkung"), T("Wert"), ""], zeilen=zeilen,
                   titel=T("Einwirkung"), ausrichtung="lrl")

@@ -223,8 +223,8 @@ def widerstand(
     elif nenner <= 0.0:
         return Widerstandspunkt(
             m_Dd=m_Dd, eps_v=0.0, k_d=0.0, v_Rd=0.0,
-            grund=(f"m_{index}(N_Ed) = {m_Rd / 1e3:.1f} kNm ≤ m_Dd = {m_Dd / 1e3:.1f} kNm "
-                   f"→ V_Rd nicht bestimmbar."))
+            grund=T("m_{index}(N_Ed) = {m_Rd:.1f} kNm ≤ m_Dd = {m_Dd:.1f} kNm → V_Rd nicht "
+                    "bestimmbar.", index=index, m_Rd=m_Rd / 1e3, m_Dd=m_Dd / 1e3))
     elif abs(M_Ed) > m_Rd:
         eps_v = PLASTISCH * f_yd / E_s
         plastisch = True
@@ -590,8 +590,8 @@ class QuerkraftOhneBuegel(Querkraft):
         f_yd, E_s = self.zugstahl(e, Zugseite.aus_moment(M_Ed))
         stahl = {"f_yd": f_yd, "E_s": E_s}
         if erg.eps_v == 0.0:
-            p.text(f"|m_Ed| = {Groesse.aus_si(abs(M_Ed), KNM).formatiert(1)} kNm "
-                   f"≤ m_Dd = {m_Dd.formatiert()} kNm → ungerissen, ε_v = 0.")
+            p.text(T("|m_Ed| = {m_Ed} kNm ≤ m_Dd = {m_Dd} kNm → ungerissen, ε_v = 0.",
+                     m_Ed=Groesse.aus_si(abs(M_Ed), KNM).formatiert(1), m_Dd=m_Dd.formatiert()))
         elif erg.plastisch:
             # Die Dehnung folgt hier nicht der Formel darüber -- sie ist fest.
             # Stünde die Formel mit den Zahlen da, ergäbe sie etwas anderes

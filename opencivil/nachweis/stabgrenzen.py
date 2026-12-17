@@ -46,7 +46,7 @@ from opencivil.core.berechnung import Eingaben
 from opencivil.core.einheiten import fest
 from opencivil.core.latex import Mathe
 from opencivil.core.protokoll import Protokoll, Zwischenwerte
-from opencivil.core.sprache import T
+from opencivil.core.sprache import T, verbunden
 from opencivil.core.wert import Wert, kennung_aus
 from opencivil.material.basis import Baustoff
 from opencivil.nachweis.mindestbewehrung import (
@@ -94,8 +94,8 @@ class Stabangabe:
     @property
     def ort(self) -> str:
         """Wie er in einem Satz heisst: Element und Lage, in mm."""
-        return (f"{self.element.name} (y = {self.lage[0] * 1e3:.0f} mm, "
-                f"z = {self.lage[1] * 1e3:.0f} mm)")
+        return T("{name} (y = {y:.0f} mm, z = {z:.0f} mm)", name=self.element.name,
+                 y=self.lage[0] * 1e3, z=self.lage[1] * 1e3)
 
 
 def stabangaben(analyse: Querschnittsanalyse, q: Querschnitt,
@@ -224,7 +224,8 @@ def _tabelle_grenzen(p: Protokoll, staebe: Sequence[Stabangabe], grenzen: Grenze
     """Welche Elemente zu welcher Grenze gehoeren."""
     zeilen = []
     for gruppe in grenzen.gruppen:
-        elemente = ", ".join(dict.fromkeys(staebe[i].element.name for i in gruppe.stellen))
+        elemente = verbunden(list(dict.fromkeys(staebe[i].element.name for i in gruppe.stellen)),
+                             ", ")
         zeilen.append([Mathe(gruppe.wert.symbol), elemente,
                        Mathe(fest(gruppe.sigma / 1e6, 0))])
     p.tabelle(kopf=[T("Grenze"), T("Elemente"), Mathe(r"\sigma_{s,adm}\ [\mathrm{N/mm^2}]")],

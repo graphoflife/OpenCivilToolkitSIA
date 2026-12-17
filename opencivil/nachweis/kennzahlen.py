@@ -67,7 +67,7 @@ from typing import Dict, List, Optional, Tuple
 from opencivil.core.berechnung import BerechnungsFehler, Eingaben, Kennzahlprozedur
 from opencivil.core.einheiten import EINHEITSLOS, KN, KN_PRO_M, KNM, Groesse
 from opencivil.core.protokoll import Protokoll, Zwischenwerte
-from opencivil.core.sprache import T
+from opencivil.core.sprache import T, verbunden
 from opencivil.core.wert import Wert
 from opencivil.material.betonstahl import FLIESSDEHNUNG
 from opencivil.nachweis import linie as geo
@@ -121,9 +121,9 @@ class Plattenkennzahlen(Kennzahlprozedur):
         for seite in UM_Y:
             if seite in gezogen:
                 dazu(f"x_d_{seite.marke}", rf"\left(x/d\right)^{{{seite.zeichen}}}",
-                     EINHEITSLOS, T("Bezogene Druckzonenhöhe bei N_Ed = 0, Zug {seite}",
-                                    seite=seite),
-                     T("Bezogene Druckzonenhöhe, Zug {seite}", seite=seite), HAND, stellen=3)
+                     EINHEITSLOS, T("Bezogene Druckzonenhöhe bei N_Ed = 0, {zug}",
+                                    zug=seite.beschriftung),
+                     T("Bezogene Druckzonenhöhe, {zug}", zug=seite.beschriftung), HAND, stellen=3)
         # Welcher Ansatz gilt, entscheidet sich hier, einmal: er bestimmt die
         # Kennzahlen der Querkraft und ihre Rechnung.
         if querkraft.buegel is None:
@@ -194,20 +194,20 @@ class Plattenkennzahlen(Kennzahlprozedur):
                                                       "{seite}", seite=seite))
             momente[seite] = abs(m)
             if f"x_d_{kurz}" not in self.d:
-                p.text(T("Zug {seite} ohne x-Bewehrung → kein d, kein x/d dieser Seite.",
-                         seite=seite))
+                p.text(T("{zug} ohne x-Bewehrung → kein d, kein x/d dieser Seite.",
+                         zug=seite.beschriftung))
                 continue
             punkt = eckpunkt[f"n0_{kurz}"]
             p.formel(self._belegen(ergebnis, f"x_d_{kurz}",
                                    punkt.x.groesse.si / punkt.d.groesse.si),
                      r"\frac{@x}{@d}", {"x": punkt.x, "d": punkt.d},
-                     titel=T("Bezogene Druckzonenhöhe bei N_Ed = 0, Zug {seite}", seite=seite),
+                     titel=T("Bezogene Druckzonenhöhe bei N_Ed = 0, {zug}", zug=seite.beschriftung),
                      name="Bezogene Druckzonenhöhe")
 
-        for positiv, kurz, wie in ((True, "zug", T("Zugwiderstand")),
-                                   (False, "druck", T("Druckwiderstand"))):
+        for positiv, kurz, titel in ((True, "zug", T("Zugwiderstand bei M_Ed = 0")),
+                                     (False, "druck", T("Druckwiderstand bei M_Ed = 0"))):
             self._auf_der_linie(p, linie, ergebnis, geo.NORMALKRAFT, positiv,
-                                f"N_Rd_{kurz}", f"{wie} bei M_Ed = 0")
+                                f"N_Rd_{kurz}", titel)
         return momente
 
     def _auf_der_linie(self, p: Protokoll, linie, ergebnis: Dict[str, Groesse],
@@ -257,8 +257,8 @@ class Plattenkennzahlen(Kennzahlprozedur):
             hoch = seite.zeichen
             hoehen = w.hoehen(seite)
             if hoehen is None:
-                p.text(T("Zug {seite} ohne x-Bewehrung → kein d, kein Widerstand dieser Seite.",
-                         seite=seite))
+                p.text(T("{zug} ohne x-Bewehrung → kein d, kein Widerstand dieser Seite.",
+                         zug=seite.beschriftung))
                 continue
             d, d_v = self._hoehen(e, werte, p, seite, *hoehen)
             m_Rd = momente[seite]
@@ -274,28 +274,30 @@ class Plattenkennzahlen(Kennzahlprozedur):
             # Reicht die Einlage ueber d, bleibt dieser Seite nichts -- und
             # das Kleinere beider Seiten ist null.
             if null.grund:
-                p.text(f"Zug {seite}: {null.grund}")
+                p.text(verbunden((seite.beschriftung, null.grund), ": "))
                 continue
 
             p.formel(v_null, r"@tau_cd \cdot @d_v", {"tau_cd": tau_cd, "d_v": d_v},
-                     titel=f"Zug {seite}, M_Ed = 0: ε_v = 0, k_d = 1",
+                     titel=T("{zug}, M_Ed = 0: ε_v = 0, k_d = 1", zug=seite.beschriftung),
                      referenz=f"{REFERENZ_OHNE_BUEGEL}, (36)",
                      name="Querkraftwiderstand ohne Bügel bei M_Ed = 0")
             f_yd, E_s = self.querkraft.zugstahl(e, seite)
             eps_v = werte.dehnung(f"eps_v_{hoch}", rf"\varepsilon_v^{{{hoch}}}", voll.eps_v,
                                   stellen=3)
             p.formel(eps_v, r"\frac{@f_yd}{@E_s}", {"f_yd": f_yd, "E_s": E_s},
-                     titel=T("Zug {seite}, M_Ed = M_Rd: Dehnung beim Fliessbeginn", seite=seite),
+                     titel=T("{zug}, M_Ed = M_Rd: Dehnung beim Fliessbeginn",
+                             zug=seite.beschriftung),
                      referenz="SIA 262:2025, 4.3.3.2.2, (38)", name=FLIESSDEHNUNG)
             protokoll_ohne_buegel(p, werte, v_voll, k_d=voll.k_d, eps_v=eps_v, d=d, d_v=d_v,
-                                  k_g=k_g, tau_cd=tau_cd, titel=f"Zug {seite}, M_Ed = M_Rd",
+                                  k_g=k_g, tau_cd=tau_cd, titel=T("{zug}, M_Ed = M_Rd", zug=seite.beschriftung),
                                   zeichen=hoch)
 
-        for kurz, teile, titel in (("V_Rd_max", bei_null, "bei M_Ed = 0"),
-                                   ("V_Rd_min", beim_widerstand, "bei M_Ed = M_Rd")):
-            self._kleinstes(p, ergebnis, kurz, teile,
-                            T("Querkraftwiderstand ohne Bügel {titel}, das Kleinere beider Seiten",
-                              titel=titel))
+        for kurz, teile, titel in (
+                ("V_Rd_max", bei_null,
+                 T("Querkraftwiderstand ohne Bügel bei M_Ed = 0, das Kleinere beider Seiten")),
+                ("V_Rd_min", beim_widerstand,
+                 T("Querkraftwiderstand ohne Bügel bei M_Ed = M_Rd, das Kleinere beider Seiten"))):
+            self._kleinstes(p, ergebnis, kurz, teile, titel)
 
     def _mit_buegeln(self, e: Eingaben, p: Protokoll, werte: Zwischenwerte,
                      ergebnis: Dict[str, Groesse], _momente: Dict[Zugseite, float]) -> None:
@@ -315,8 +317,8 @@ class Plattenkennzahlen(Kennzahlprozedur):
         for seite in UM_Y:
             hoch = seite.zeichen
             if seite not in hoehen:
-                p.text(T("Zug {seite} ohne x-Bewehrung → kein d, kein Widerstand dieser Seite.",
-                         seite=seite))
+                p.text(T("{zug} ohne x-Bewehrung → kein d, kein Widerstand dieser Seite.",
+                         zug=seite.beschriftung))
                 continue
             d, _ = self._hoehen(e, werte, p, seite, hoehen[seite])
             suche = w.suche(hoehen[seite], zugkraft=False)

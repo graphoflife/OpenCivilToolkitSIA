@@ -188,7 +188,7 @@ class KennzahlenVerbundQA(Kennzahlprozedur):
                              T("Schubwiderstand, Betonstauchung"))
         p.formel(P_c, r"\frac{0.29 \cdot @d^{2}}{@g} \cdot \sqrt{@f_ck \cdot @E_cm}",
                  {"d": d, "g": gamma_v, "f_ck": f_ck, "E_cm": E_cm},
-                 titel=f"Betonstauchung, {self.verbund.gruppen[g].name}",
+                 titel=T("Betonstauchung, {name}", name=self.verbund.gruppen[g].name),
                  referenz="SIA 264:2014, 6.1.2.1, (30)",
                  name="Schubwiderstand eines Kopfbolzendübels – Betonstauchung")
         if k.f_u > vd.F_U_HOECHSTENS:
@@ -209,7 +209,7 @@ class KennzahlenVerbundQA(Kennzahlprozedur):
     def _hinweise(self, p: Protokoll, e: Eingaben) -> None:
         freie = self.stahl.freie
         if freie:
-            namen = ", ".join(f"«{t.flaeche.name}»" for t in freie)
+            namen = verbunden([T("«{name}»", name=t.flaeche.name) for t in freie], ", ")
             p.hinweis(T("Frei gezeichnet aus Baustahl: {namen}. Wie diese Flächen gehalten sind, "
                         "weiss das Werkzeug nicht: wo sie gedrückt sind, liegen sie über Klasse "
                         "2, und der Verbundquerschnitt rechnet dort nicht plastisch. Querkraft "
@@ -222,7 +222,7 @@ class KennzahlenVerbundQA(Kennzahlprozedur):
         if text:
             p.hinweis(text)
         p.annahme(VOLLE_VERDUEBELUNG if self.duebel is None
-                  else f"{VOLLE_VERDUEBELUNG} {MIT_DUEBELN}")
+                  else verbunden((VOLLE_VERDUEBELUNG, MIT_DUEBELN)))
 
     # -- Normalkraft --------------------------------------------------------------
 
@@ -239,7 +239,7 @@ class KennzahlenVerbundQA(Kennzahlprozedur):
                     for gruppe, A, f in zip(self.verbund.gruppen, flaechen, festigkeit)],
             titel=T("{titel}: je Werkstoff", titel=titel), ausrichtung="lrrr")
         summe = vorzeichen * sum(f * A for f, A in zip(festigkeit, flaechen))
-        p.wert(self._belegen(ergebnis, kurz, summe), titel=f"{titel}, zusammen",
+        p.wert(self._belegen(ergebnis, kurz, summe), titel=T("{titel}, zusammen", titel=titel),
                referenz=referenz)
 
     def _normalkraft(self, p: Protokoll, werte: Verbundwerte,
@@ -265,7 +265,7 @@ class KennzahlenVerbundQA(Kennzahlprozedur):
 
     def _biegung(self, p: Protokoll, werte: Verbundwerte, ergebnis: Dict[str, Groesse],
                  seite: Zugseite, bezug) -> None:
-        p.titel(f"Biegung, {seite.beschriftung}", ebene=3)
+        p.titel(T("Biegung, {seite.beschriftung}", seite=seite), ebene=3)
         zwischen = Zwischenwerte(f"{self.id}.{seite.value}")
         x = vw.biegewiderstand(self.verbund, werte.zug, werte.druck, werte.eps, seite, bezug,
                                werte.hochfest)
@@ -277,7 +277,7 @@ class KennzahlenVerbundQA(Kennzahlprozedur):
         klassen(p, x.zustaende, x.freie, T("Bleche bei Biegung, {seite.beschriftung}", seite=seite))
         kurz = f"M_Rd_{seite.value}"
         if x.grund:
-            p.hinweis(f"{x.grund} {AUF_NULL}")
+            p.hinweis(verbunden((x.grund, AUF_NULL)))
             p.wert(self._belegen(ergebnis, kurz, 0.0), titel=T("Momentenwiderstand"))
             return
         bloecke = x.starr.bloecke(x.linie)

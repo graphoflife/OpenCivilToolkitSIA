@@ -135,7 +135,7 @@ def buegelteilung_y(buegel, b: float, menge_y: float) -> float:
 
 def protokoll_mit_buegeln(p: Protokoll, werte: Zwischenwerte, widerstand: Wert,
                           q: Buegelpunkt, *, e: Eingaben, s_y: Wert, d: Wert,
-                          alpha_min: int, alpha_max: int, seite: str = "",
+                          alpha_min: int, alpha_max: int, seite: Optional[Zugseite] = None,
                           zeichen: str = "") -> None:
     """
     Der Widerstand mit Buegeln bei der guenstigsten Neigung ``q``: welche es
@@ -143,10 +143,10 @@ def protokoll_mit_buegeln(p: Protokoll, werte: Zwischenwerte, widerstand: Wert,
     ``widerstand`` ist der Wert, der dabei herauskommt; ``seite`` steht in
     den Titeln, wo zwei Seiten nebeneinander stehen.
     """
-    zug = T(", Zug {seite}", seite=seite) if seite else ""
+    zug = verbunden(("", seite.beschriftung), ", ") if seite else ""
     neigung = T("α = {alpha_min}° … {alpha_max}° ganzgradig → grösster Widerstand bei "
                 "α = {alpha}°.", alpha_min=alpha_min, alpha_max=alpha_max, alpha=q.alpha)
-    p.text(verbunden((T("Zug {seite}", seite=seite), neigung), ": ") if seite else neigung)
+    p.text(verbunden((seite.beschriftung, neigung), ": ") if seite else neigung)
     alpha = werte.wert(*_hoch("alpha", r"\alpha", zeichen), Groesse(q.alpha, GRAD), 0)
     buegel = werte.wert(*_hoch("V_Rd_s", "V_{Rd,s}", zeichen),
                         Groesse.aus_si(q.V_Rd_s, KN_PRO_M))
@@ -384,8 +384,9 @@ class QuerkraftMitBuegeln(Querkraft):
                                 seite=Zugseite.aus_moment(fall.M_Ed.si))
 
         if erg.zug_hebt_alpha:
-            p.text(f"N_Ed = {fall.N_Ed.formatiert(1, KN)} kN (Zug) → "
-                   f"α_min = {erg.alpha_min}°, α_max = {erg.alpha_max}°.")
+            p.text(T("N_Ed = {N} kN (Zug) → α_min = {alpha_min}°, α_max = {alpha_max}°.",
+                     N=fall.N_Ed.formatiert(1, KN), alpha_min=erg.alpha_min,
+                     alpha_max=erg.alpha_max))
         protokoll_mit_buegeln(p, werte, self._widerstand(erg), erg.massgebend, e=e, s_y=s_y,
                               d=d, alpha_min=erg.alpha_min, alpha_max=erg.alpha_max)
 

@@ -161,7 +161,7 @@ class KennzahlenStahlQA(Kennzahlprozedur):
     def _hinweise(self, p: Protokoll, e: Eingaben) -> None:
         freie = self.stahl.freie
         if freie:
-            namen = ", ".join(f"«{t.flaeche.name}»" for t in freie)
+            namen = verbunden([T("«{name}»", name=t.flaeche.name) for t in freie], ", ")
             schub_satz = (T("Querkraft tragen nur die Profile.") if self.stahl.profile else
                           T("Querkraft tragen nur Profile – ohne Profil steht kein "
                             "Querkraftwiderstand da."))
@@ -176,11 +176,11 @@ class KennzahlenStahlQA(Kennzahlprozedur):
                     " nur genähert."))
         if text:
             p.hinweis(text)
-        voll = [f"«{t.name}»" for t in self.stahl.profile if not t.bleche]
+        voll = [T("«{name}»", name=t.name) for t in self.stahl.profile if not t.bleche]
         if voll:
             p.annahme(T("Vollstahl hat keine Bleche, die beulen: {voll} {n:zählt|zählen} in "
                         "Klasse 1 und {n:trägt|tragen} die Querkraft mit dem ganzen Querschnitt, "
-                        "A_v = A – nach Vorgabe, nicht nachgeschlagen.", voll=", ".join(voll),
+                        "A_v = A – nach Vorgabe, nicht nachgeschlagen.", voll=verbunden(voll, ", "),
                         n=len(voll)))
         p.annahme(T("Den Nettoquerschnitt nach (39) prüft das Werkzeug nicht: gerechnet wird der "
                     "gezeichnete Querschnitt nach (38) – nach Vorgabe, nicht nachgeschlagen."))
@@ -248,7 +248,7 @@ class KennzahlenStahlQA(Kennzahlprozedur):
                      Mathe(fest(sw.f[g] * groessen[g] * (1e-6 if moment else 1e-3), 1))]
                     for g, gruppe in enumerate(self.stahl.gruppen)],
             titel=T("{titel}: je Baustahl", titel=titel), ausrichtung="lrrrr")
-        p.wert(wert, titel=f"{titel}, zusammen", referenz=referenz)
+        p.wert(wert, titel=T("{titel}, zusammen", titel=titel), referenz=referenz)
 
     # -- Klassen ----------------------------------------------------------------
 
@@ -290,7 +290,7 @@ class KennzahlenStahlQA(Kennzahlprozedur):
 
     def _biegung(self, p: Protokoll, sw: Stahlwerte, werte: Zwischenwerte,
                  ergebnis: Dict[str, Groesse], seite: Zugseite) -> None:
-        p.titel(f"Biegung, {seite.beschriftung}", ebene=3)
+        p.titel(T("Biegung, {seite.beschriftung}", seite=seite), ebene=3)
         n = normale(seite)
         quer = "z" if seite.um_y else "y"
         v_pl = self.stahl.starr(sw.f).nulllinie(n)
@@ -349,11 +349,10 @@ class KennzahlenStahlQA(Kennzahlprozedur):
                          stahl=self.stahl.gruppen[g_min].name) if len(gruppen) > 1
                  else T("Widerstandsmoment bis zur weitesten Faser"), name=WIDERSTANDSMOMENT)
         if len(gruppen) > 1:
-            # Je Stahl sein Name und eine Zahl: keine Sätze.
             p.text(T("Mit mehreren Stählen fliesst zuerst die Faser mit dem kleinsten f_y/z: "
-                     "{werte} N/mm³.", werte=", ".join(
-                         f"{self.stahl.gruppen[g].name} {fest(sw.f[g] / el.abstaende[g], 3)}"
-                         for g in gruppen)))
+                     "{werte} N/mm³.", werte=verbunden([
+                         verbunden((self.stahl.gruppen[g].name,
+                                    fest(sw.f[g] / el.abstaende[g], 3))) for g in gruppen], ", ")))
         vorlage, eingaben = sw.formel(g_min, "@W")
         p.formel(self._belegen(ergebnis, kurz, seite.vorzeichen * moment * 1e-3),
                  ("-" if seite.vorzeichen < 0 else "") + vorlage, {**eingaben, "W": w},

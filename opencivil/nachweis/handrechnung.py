@@ -566,5 +566,5 @@ def seiten(lagen: Sequence[Stahllage], *, saetze: Mapping[str, Werkstoffsatz],
                     stahl_index=stahl_index[s.sorte], teile=s.teile, satz=saetze[s.sorte])
         for seite, s in gefunden.items()}
     eine = next(iter(gebaut.values()))
-    leer = Lage(0.0, 0.0, eine.f_yd, eine.E_s, "keine", satz=eine.satz)
+    leer = Lage(0.0, 0.0, eine.f_yd, eine.E_s, T("keine"), satz=eine.satz)
     return gebaut.get(Zugseite.UNTEN, leer), gebaut.get(Zugseite.OBEN, leer)

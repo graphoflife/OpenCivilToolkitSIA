@@ -80,7 +80,7 @@ from opencivil.core.nachweis import Fallausgang, Vergleich
 from opencivil.core.einheiten import fest
 from opencivil.core.latex import Mathe, angabe, bedingung
 from opencivil.core.protokoll import Protokoll, Zwischenwerte
-from opencivil.core.sprache import T
+from opencivil.core.sprache import T, verbunden
 from opencivil.core.suche import illinois
 from opencivil.core.wert import Wert, kennung_aus
 from opencivil.nachweis.gebrauchsebene import (
@@ -332,7 +332,7 @@ class ZwaengungBiegungQA(Biegezwang, Richtungsnachweis):
                                            analyse)
         super().__init__(basis, ausgaben=list(self.d_ausnutzung.values()),
                          bezuege=analyse.grundbezuege() + rissbezuege(analyse),
-                         titel=f"{self.THEMA} – {analyse.name}",
+                         titel=verbunden((self.THEMA, analyse.name), " – "),
                          referenz=self.REFERENZ, abschnitt=analyse.abschnitt)
 
     def pruefe(self, e: Eingaben, p: Protokoll):

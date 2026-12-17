@@ -28,13 +28,10 @@ SAETZE: Dict[str, str] = {
     "Bewehrungsmass": "Quantità di [Bewehrung:sg]",
     "Bewehrungsmass je Kubikmeter Beton": "Quantità di [Bewehrung:sg] per metro cubo di [Beton:sg]",
     "Bezogene Druckzonenhöhe": "[Druckzonenhöhe:Sg] relativa",
-    "Bezogene Druckzonenhöhe bei N_Ed = 0, Zug {seite}":
-        "[Druckzonenhöhe:Sg] relativa con N_Ed = 0, trazione {seite}",
     "Bezogene Druckzonenhöhe bei N_Ed = 0, {seite.beschriftung}":
         "[Druckzonenhöhe:Sg] relativa con N_Ed = 0, {seite.beschriftung}",
     "Bezogene Druckzonenhöhe – {l.nummer}. Lage":
         "[Druckzonenhöhe:Sg] relativa – strato {l.nummer}",
-    "Bezogene Druckzonenhöhe, Zug {seite}": "[Druckzonenhöhe:Sg] relativa, trazione {seite}",
     "Bezogene Druckzonenhöhe, {seite.beschriftung}":
         "[Druckzonenhöhe:Sg] relativa, {seite.beschriftung}",
     "Bezogene Schlankheit um {a}, höchstens {vs.LAMBDA_BIS:g}":
@@ -293,8 +290,6 @@ SAETZE: Dict[str, str] = {
     "Kippen eines Holzträgers": "[Kippen:Sg] di [Träger:un] in [Holz:sg]",
     "Kipplänge": "[Kipplänge:Sg]",
     "Klasse": "[Sorte:Sg]",
-    "Klasse {x.klasse}, massgebend {massgebend}{bei}.":
-        "[Sorte:Sg] {x.klasse}, determinante {massgebend}{bei}.",
     "Klasse {x.klasse}, ohne Moment.": "[Sorte:Sg] {x.klasse}, senza [Moment:sg].",
     "Klasse {x.klasse}, {if_vier_else}, bei N_Ed = {x_n:.1f} kN.":
         "[Sorte:Sg] {x.klasse}, {if_vier_else}, con N_Ed = {x_n:.1f} kN.",
@@ -448,8 +443,6 @@ SAETZE: Dict[str, str] = {
         "[Querkraftwiderstand:Sg] senza [Bügel:pl] con M_Ed = 0 e N_Ed = 0",
     "Querkraftwiderstand ohne Bügel bei M_Ed = M_Rd und N_Ed = 0":
         "[Querkraftwiderstand:Sg] senza [Bügel:pl] con M_Ed = M_Rd e N_Ed = 0",
-    "Querkraftwiderstand ohne Bügel {titel}, das Kleinere beider Seiten":
-        "[Querkraftwiderstand:Sg] senza [Bügel:pl] {titel}, la minore dei due lati",
     "Querkraftwiderstand ohne Bügel, grösster":
         "[Querkraftwiderstand:Sg] senza [Bügel:pl], massima",
     "Querkraftwiderstand ohne Bügel, kleinster bei elastischer Bewehrung":
@@ -562,7 +555,6 @@ SAETZE: Dict[str, str] = {
             "{grenze.einwirkung}{ort.beschriftung} – {ort.name}"),
     "Ständiger Anteil der Normalkraft": "Quota permanente [Normalkraft:del]",
     "Tabelle": "Tabella",
-    "Tabelle ": "Tabella ",
     "Teil": "Parte",
     "Teilung – {n}. Lage": "[Teilung:Sg] – strato {n}",
     "Teilverdübelt": "[Verdübelung:Sg] parziale",
@@ -584,9 +576,6 @@ SAETZE: Dict[str, str] = {
     "Verformung – {querschnitt.name}": "[Verformung:Sg] – {querschnitt.name}",
     "Vergrösserungsfaktor": "Fattore di amplificazione",
     "Vergrösserungsfaktor der Durchbiegung": "Fattore di amplificazione [Durchbiegung:del]",
-    "Vergrösserungsfaktor der Durchbiegung, Zug {seite}":
-        "Fattore di amplificazione [Durchbiegung:del], trazione {seite}",
-    "Vergrösserungsfaktor, Zug {seite}": "Fattore di amplificazione, trazione {seite}",
     "Verhältnis der Endmomente": "Rapporto [Moment:dei] d’estremità",
     "Verlangter Verdübelungsgrad": "Grado di [Verdübelung:sg] richiesto",
     "Versagen des Dübels": "[Bruch:Sg] [Dübel:del]",
@@ -788,8 +777,6 @@ SAETZE: Dict[str, str] = {
             "[Bewehrungslage:sg] {lagen} non ne ha."),
     "Beiwert der Gesteinskörnung": "Coefficiente dell’aggregato",
     "Beiwert für den Querkraftwiderstand": "Coefficiente per [Querkraftwiderstand:il]",
-    "Bewehrungsgehalt der Gegenseite, Zug {seite}":
-        "Percentuale di [Bewehrung:sg] del lato opposto, trazione {seite}",
     "Bewehrungsgehalt {seite}": "Percentuale di [Bewehrung:sg] {seite}",
     "Bewehrungsmass je Kubikmeter Beton, ohne Bügel":
         "Quantità di [Bewehrung:sg] per metro cubo di [Beton:sg], senza [Bügel:pl]",
@@ -957,8 +944,6 @@ SAETZE: Dict[str, str] = {
         (
             "[Querschnitt:Sg] «{querschnitt.name}»: senza [Bewehrung:sg] in direzione x non è "
             "possibile [Nachweis:nessun] [Knicken:del]."),
-    "Schwerpunkt der gezogenen Bewehrung, Zug {seite}":
-        "[Schwerpunkt:Sg] [Zugbewehrung:del], trazione {seite}",
     "Teilung der Hauptbewehrung": "[Teilung:Sg] [Bewehrung:del] principale",
     (
         "Torsion weist das Werkzeug bei der Blechverbunddecke nicht nach: sie trägt in Richtung "
@@ -1071,10 +1056,8 @@ SAETZE: Dict[str, str] = {
     "(50): wie weit die Momente wachsen dürfen": "(50): fin dove possono crescere [Moment:i]",
     "(51): wie weit die Momente wachsen dürfen – es gilt die günstigere von (50) und (51)":
         "(51): fin dove possono crescere [Moment:i] – vale la più favorevole tra (50) e (51)",
-    ", Zug {seite}": ", trazione {seite}",
     ", am ganzen Querschnitt": ", sull’intera [Querschnitt:sg]",
     ", das Blech nur gezogen": ", [Blech:il] solo tesa",
-    ", freier Rand gedrückt": ", [Rand:sg] libero compresso",
     ", jede mit ihrer mittleren Spannung": ", ognuna con la sua [Spannung:sg] media",
     "Abgeminderter Widerstand um die schwache Achse":
         "[Widerstand:Sg] ridotta attorno [Achse:al] debole",
@@ -3039,15 +3022,6 @@ SAETZE: Dict[str, str] = {
         (
             "Trazione {fall.zugseite} senza [Bewehrung:sg] in x → nessun fattore di "
             "amplificazione, [Nachweis:nessun]."),
-    "Zug {seite}": "Trazione {seite}",
-    "Zug {seite} ohne x-Bewehrung → kein d, kein Widerstand dieser Seite.":
-        (
-            "Trazione {seite} senza [Bewehrung:sg] in x → nessun d, [Widerstand:nessun] su questo "
-            "lato."),
-    "Zug {seite} ohne x-Bewehrung → kein d, kein x/d dieser Seite.":
-        "Trazione {seite} senza [Bewehrung:sg] in x → nessun d, nessun x/d su questo lato.",
-    "Zug {seite}, M_Ed = M_Rd: Dehnung beim Fliessbeginn":
-        "Trazione {seite}, M_Ed = M_Rd: [Dehnung:sg] all’inizio dello snervamento",
     "Zugehöriges Moment": "[Moment:Sg] associato",
     "Zugfestigkeit des Dübels, höchstens 500 N/mm²":
         "[Zugfestigkeit:Sg] [Dübel:del], al massimo 500 N/mm²",
@@ -3335,4 +3309,67 @@ SAETZE: Dict[str, str] = {
     "mit {faktor:g} f_ck": "con {faktor:g} f_ck",
     "{querkraft}: {V_Ed} kN ≤ 0.5 · {V_Rd} kN – sie mindert nichts.":
         "{querkraft}: {V_Ed} kN ≤ 0.5 · {V_Rd} kN – non riduce nulla.",
+    "(15) um {a}": "(15) attorno a {a}",
+    "(24) um {a}: N_Ed erreicht N_cr,eff": "(24) attorno a {a}: N_Ed raggiunge N_cr,eff",
+    "(25) um {a}": "(25) attorno a {a}",
+    "(25) zweiachsig": "(25) biassiale",
+    "(62) und (63)": "(62) e (63)",
+    "Betonstauchung, {name}": "Schiacciamento [Beton:del], {name}",
+    "Biegung, {seite.beschriftung}": "[Biegung:Sg], {seite.beschriftung}",
+    "Druckwiderstand, {wie}": "[Widerstand:Sg] a compressione, {wie}",
+    "Zugwiderstand, {wie}": "[Widerstand:Sg] a trazione, {wie}",
+    "Klasse {klasse}, massgebend {massgebend}, bei N_Ed = {N:.1f} kN.":
+        "[Sorte:Sg] {klasse}, determinante {massgebend}, con N_Ed = {N:.1f} kN.",
+    "Klasse {klasse}, massgebend {massgebend}.": "[Sorte:Sg] {klasse}, determinante {massgebend}.",
+    "M_{a} (nachgewiesen)": "M_{a} (verificato)",
+    "N (nachgewiesen)": "N (verificato)",
+    "N_Ed = {N} kN (Zug) → α_min = {alpha_min}°, α_max = {alpha_max}°.":
+        "N_Ed = {N} kN (trazione) → α_min = {alpha_min}°, α_max = {alpha_max}°.",
+    "Querkraftwiderstand ohne Bügel bei M_Ed = 0, das Kleinere beider Seiten":
+        "[Querkraftwiderstand:Sg] senza [Bügel:pl] con M_Ed = 0, la minore dei due lati",
+    "Querkraftwiderstand ohne Bügel bei M_Ed = M_Rd, das Kleinere beider Seiten":
+        "[Querkraftwiderstand:Sg] senza [Bügel:pl] con M_Ed = M_Rd, la minore dei due lati",
+    "Um {a}": "Attorno a {a}",
+    "um {a}": "attorno a {a}",
+    "Widerstand, {seite.beschriftung}": "[Widerstand:Sg], {seite.beschriftung}",
+    "Widerstandsmoment, {seite.beschriftung}": "[Widerstandsmoment:Sg], {seite.beschriftung}",
+    "m_{index}(N_Ed) = {m_Rd:.1f} kNm ≤ m_Dd = {m_Dd:.1f} kNm → V_Rd nicht bestimmbar.":
+        "m_{index}(N_Ed) = {m_Rd:.1f} kNm ≤ m_Dd = {m_Dd:.1f} kNm → V_Rd non determinabile.",
+    "|m_Ed| = {m_Ed} kNm ≤ m_Dd = {m_Dd} kNm → ungerissen, ε_v = 0.":
+        "|m_Ed| = {m_Ed} kNm ≤ m_Dd = {m_Dd} kNm → non fessurato, ε_v = 0.",
+    "quasi-ständiger": "quasi permanente",
+    "wirkt V_z entgegen → P_max": "agisce contro V_z → P_max",
+    "x/d = {verhaeltnis:.3f} gegen {grenze:.3f}.":
+        "x/d = {verhaeltnis:.3f} rispetto a {grenze:.3f}.",
+    "{beschriftung}, allein – massgebend {wand}": "{beschriftung}, da solo – determinante {wand}",
+    "{gleichung} um {a}, bei N_Ed = {N:.1f} kN.":
+        "{gleichung} attorno a {a}, con N_Ed = {N:.1f} kN.",
+    "{gleichung} um {a}.": "{gleichung} attorno a {a}.",
+    "{glieder}.": "{glieder}.",
+    "{name} (y = {y:.0f} mm, z = {z:.0f} mm)": "{name} (y = {y:.0f} mm, z = {z:.0f} mm)",
+    "{name}, bei N_Ed = {N:.1f} kN.": "{name}, con N_Ed = {N:.1f} kN.",
+    "{rd_name}_{index} = {rd} bei {ed_name}_Ed = {ed}.":
+        "{rd_name}_{index} = {rd} con {ed_name}_Ed = {ed}.",
+    "{schnitt} trennt ab: {teile} – A′ = {flaeche} mm².":
+        "{schnitt} separa: {teile} – A′ = {flaeche} mm².",
+    "{tabelle}, freier Rand gedrückt": "{tabelle}, [Rand:sg] libero compresso",
+    "{titel}, zusammen": "{titel}, insieme",
+    "η = {eta:.2f}, verlangt {verlangt:.2f}.": "η = {eta:.2f}, richiesto {verlangt:.2f}.",
+    "Bezogene Druckzonenhöhe bei N_Ed = 0, {zug}":
+        "[Druckzonenhöhe:Sg] relativa con N_Ed = 0, {zug}",
+    "Bezogene Druckzonenhöhe, {zug}": "[Druckzonenhöhe:Sg] relativa, {zug}",
+    "{zug} ohne x-Bewehrung → kein d, kein x/d dieser Seite.":
+        "{zug} senza [Bewehrung:sg] in x → nessun d, nessun x/d su questo lato.",
+    "{zug} ohne x-Bewehrung → kein d, kein Widerstand dieser Seite.":
+        "{zug} senza [Bewehrung:sg] in x → nessun d, [Widerstand:nessun] su questo lato.",
+    "{zug}, M_Ed = 0: ε_v = 0, k_d = 1": "{zug}, M_Ed = 0: ε_v = 0, k_d = 1",
+    "{zug}, M_Ed = M_Rd: Dehnung beim Fliessbeginn":
+        "{zug}, M_Ed = M_Rd: [Dehnung:sg] all’inizio dello snervamento",
+    "{zug}, M_Ed = M_Rd": "{zug}, M_Ed = M_Rd",
+    "Vergrösserungsfaktor der Durchbiegung, {zug}":
+        "Fattore di amplificazione [Durchbiegung:del], {zug}",
+    "Bewehrungsgehalt der Gegenseite, {zug}":
+        "Percentuale di [Bewehrung:sg] del lato opposto, {zug}",
+    "Vergrösserungsfaktor, {zug}": "Fattore di amplificazione, {zug}",
+    "Schwerpunkt der gezogenen Bewehrung, {zug}": "[Schwerpunkt:Sg] [Zugbewehrung:del], {zug}",
 }

@@ -214,7 +214,8 @@ class StahlBiegungQA(Lastfallnachweis):
             w = x.elastisch
             N_Rd = werte.kraft("N_Rd", "N_{Rd}^{+}" if zug else "N_{Rd}^{-}",
                                w.N_zug if zug else -w.N_druck)
-            p.wert(N_Rd, titel=f"{'Zug' if zug else 'Druck'}widerstand, {self._wie(sw)}",
+            p.wert(N_Rd, titel=(T("Zugwiderstand, {wie}", wie=self._wie(sw)) if zug
+                               else T("Druckwiderstand, {wie}", wie=self._wie(sw))),
                    referenz="SIA 263:2013, 5.1.2.1, (38)")
         return Fallausgang(ausgang=Vergleich(N_Ed, N_Rd), begruendung=T("Reine Normalkraft."))
 
@@ -285,7 +286,7 @@ class StahlBiegungQA(Lastfallnachweis):
             vorlage, eingaben = sw.formel(g.gruppe, "@W")
             p.formel(werte.moment(f"M_eff_{kurz}", rf"M_{{{_achse(seite)},Rd}}^{{{seite.zeichen}}}",
                                   w.widerstaende.M[seite] / 1e3),
-                     vorlage, {**eingaben, "W": W}, titel=f"Widerstand, {seite.beschriftung}",
+                     vorlage, {**eingaben, "W": W}, titel=T("Widerstand, {seite.beschriftung}", seite=seite),
                      referenz=wd.REFERENZ_60, name=ELASTISCH)
 
     def _seiten(self, x: wd.Fall) -> List[Zugseite]:

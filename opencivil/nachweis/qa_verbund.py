@@ -306,7 +306,8 @@ class VerbundBiegungQA(Lastfallnachweis):
         verlangt = self._verlangt(p, werte, zwischen, x, self._abschnitt(fall))
         u = (urteil(NICHT_FUEHRBAR, OHNE_L_E) if verlangt is None else
              urteil(Vergleich(verlangt, eta),
-                    f"η = {eta.groesse.si:.2f}, verlangt {verlangt.groesse.si:.2f}."))
+                    T("η = {eta:.2f}, verlangt {verlangt:.2f}.", eta=eta.groesse.si,
+                      verlangt=verlangt.groesse.si)))
         if x.teil is None:
             return u, None
         return u, self._teilverduebelt(p, x, bezug, fall, N, P_Rd, teile)

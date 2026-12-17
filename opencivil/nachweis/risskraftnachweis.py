@@ -33,7 +33,7 @@ from opencivil.core.berechnung import Ausfuehrung, Eingaben
 from opencivil.core.latex import angabe, vergleich
 from opencivil.core.nachweis import NICHT_FUEHRBAR, Ausgang, Nachweis, Vergleich, grad_def
 from opencivil.core.protokoll import Protokoll, Zwischenwerte
-from opencivil.core.sprache import T
+from opencivil.core.sprache import T, verbunden
 from opencivil.core.wert import Wert
 from opencivil.nachweis.rissgroessen import protokoll_risskraft_querschnitt
 from opencivil.nachweis.spannungsbegrenzung import VORGABE
@@ -89,7 +89,7 @@ class Risskraftnachweis(Nachweis):
                                T("Erfüllungsgrad {self.BENENNUNG} – ganzer Querschnitt", self=self),
                                self.REFERENZ)
         super().__init__(basis, ausgaben=[self.d_grad], bezuege=analyse.grundbezuege(),
-                         titel=f"{self.THEMA} – {analyse.name}",
+                         titel=verbunden((self.THEMA, analyse.name), " – "),
                          referenz=self.REFERENZ, abschnitt=analyse.abschnitt)
 
     @abstractmethod
@@ -102,9 +102,10 @@ class Risskraftnachweis(Nachweis):
         werte = Zwischenwerte(self.id)
         p.titel(self.THEMA)
         p.erklaerung(self.EINLEITUNG)
-        p.erklaerung(f"{self.AM_QUERSCHNITT} {RISSAKTIVE_DICKE}")
+        p.erklaerung(verbunden((self.AM_QUERSCHNITT, RISSAKTIVE_DICKE)))
         if a.spannglieder:
-            p.hinweis(f"{', '.join(g.name for g in a.spannglieder)}: {self.SPANNGLIEDER}")
+            p.hinweis(verbunden((verbunden([g.name for g in a.spannglieder], ", "),
+                                  self.SPANNGLIEDER), ": "))
         N_Riss = protokoll_risskraft_querschnitt(p, e, werte, a, begrenzt=self.begrenzt,
                                                  referenz=self.REFERENZ)
 

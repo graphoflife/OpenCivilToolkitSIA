@@ -738,7 +738,7 @@ class Spannungsbegrenzung(Teilnachweis):
         """Was fuer alle Faelle gilt -- und die Grenzen, die dabei entstehen."""
         g, ort, wahl = self.grenze, self.ort, self.wahl
         p.titel(T("Stahlspannung unter {g.einwirkung} Einwirkung{ort.titelzusatz}", g=g, ort=ort))
-        p.erklaerung(f"{g.einleitung} {ort.messung}")
+        p.erklaerung(verbunden((g.einleitung, ort.messung)))
         if self.anteil is not None:
             p.annahme(aus_der_tragsicherheit(self.anteil))
         phi = protokoll_rechenwahl(p, wahl, self.id, ort.baustoffe)
@@ -755,7 +755,7 @@ class Spannungsbegrenzung(Teilnachweis):
     def _protokoll_fall(self, p: Protokoll, e: Eingaben, zustand: Stahlzustand,
                         grenzen: Grenzen, erg: Fallergebnis) -> None:
         fall = erg.fall
-        p.titel(f"{self.grenze.fallwort} – {fall.name}", ebene=3)
+        p.titel(verbunden((self.grenze.fallwort, fall.name), " – "), ebene=3)
         self.ort.protokoll_einwirkung(p, fall, self.grenze.lastindex)
         if not erg.machbar:
             p.text(erg.begruendung)

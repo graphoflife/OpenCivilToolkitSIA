@@ -264,4 +264,5 @@ class KennzahlenQA(Kennzahlprozedur):
                                                         beschriftung=beschriftung))
         k = sw.schwaechste(traegt)
         p.wert(self._belegen(ergebnis, kurz, traegt[k]),
-               titel=f"{beschriftung}, allein – massgebend {waende[k].name}")
+               titel=T("{beschriftung}, allein – massgebend {wand}", beschriftung=beschriftung,
+                       wand=waende[k].name))

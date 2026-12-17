@@ -48,7 +48,7 @@ from opencivil.core.nachweis import (
 from opencivil.core.einheiten import GRAD, KN, KNM, MM, Groesse, fest
 from opencivil.core.latex import Mathe, als_text, formeltext
 from opencivil.core.protokoll import Protokoll, Zwischenwerte
-from opencivil.core.sprache import T, verbunden
+from opencivil.core.sprache import T, meldung_von, verbunden
 from opencivil.core.wert import Wert, WertDef, grad_als_text
 from opencivil.querschnitt import schubwaende as sw
 from opencivil.querschnitt.analyse import Lastfall, Querschnittsanalyse
@@ -225,7 +225,7 @@ class Schubwandnachweis(Nachweis):
             v = sw.verteilen(befund.modell, V_y=V_y, V_z=V_z.groesse.si, T=T_ed.groesse.si,
                              bezug=bezug)
         except sw.WandFehler as fehler:
-            return self._ohne(p, befund, fall, str(fehler))
+            return self._ohne(p, befund, fall, meldung_von(fehler))
         befund.verteilungen[fall.name] = v
 
         # -- Verteilung ---------------------------------------------------------
@@ -383,10 +383,10 @@ class Schubwandnachweis(Nachweis):
         T_ed = werte.moment("T", r"T_{Ed}", fall.T)
         if not geneigte:
             return V_z, T_ed
-        p.text("; ".join(
-            f"{x.glied.name}: " + (T("trägt V_z mit → P∞") if guenstig(x.glied.neigung, fall.V_z)
-                                   else "wirkt V_z entgegen → P_max")
-            for x in geneigte) + ".")
+        p.text(T("{glieder}.", glieder=verbunden([
+            verbunden((x.glied.name, T("trägt V_z mit → P∞") if guenstig(x.glied.neigung, fall.V_z)
+                       else T("wirkt V_z entgegen → P_max")), ": ")
+            for x in geneigte], "; ")))
 
         def summe(glieder: Sequence[GeneigtesGlied], je_glied) -> Tuple[str, Dict[str, Wert]]:
             """Die Vorlage einer Summe über ``glieder`` und ihre Belegung."""

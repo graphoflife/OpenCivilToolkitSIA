@@ -150,7 +150,8 @@ class DuktilitaetQA(Richtungsnachweis):
                      nachsatz=vergleich(r"\le", angabe(g), v.erfuellt))
             v.zeile(p, d_grad)
             return Fallausgang(ausgang=v,
-                               begruendung=f"x/d = {verhaeltnis:.3f} gegen {grenze:.3f}.")
+                               begruendung=T("x/d = {verhaeltnis:.3f} gegen {grenze:.3f}.",
+                                             verhaeltnis=verhaeltnis, grenze=grenze))
 
         return self.je_seite(p, eine_seite)
 

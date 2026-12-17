@@ -52,7 +52,7 @@ from opencivil.core.berechnung import Eingabebezug, Eingaben
 from opencivil.core.nachweis import Fallausgang, Nachweis, Vergleich
 from opencivil.core.latex import angabe, vergleich
 from opencivil.core.protokoll import Protokoll, Zwischenwerte
-from opencivil.core.sprache import T
+from opencivil.core.sprache import T, verbunden
 from opencivil.core.wert import Wert
 from opencivil.nachweis.lagennachweis import Lagennachweis
 from opencivil.nachweis.rissgroessen import (
@@ -236,7 +236,8 @@ class ZwaengungNormalkraft(Normalzwang, Lagennachweis):
             querschnitt, [l for l in querschnitt.lagen if l.richtung is richtung],
             richtung=richtung,
             basis=f"{querschnitt.id}.nachweis.rissnormalkraft.{richtung.value}",
-            titel=f"{self.THEMA} {richtung.beschriftung} – {querschnitt.name}",
+            titel=verbunden((verbunden((self.THEMA, richtung.beschriftung)), querschnitt.name),
+                            " – "),
             bezuege=[
                 Eingabebezug("h", querschnitt.id_von("h")),
                 Eingabebezug("b", querschnitt.id_breite(richtung)),
@@ -248,7 +249,7 @@ class ZwaengungNormalkraft(Normalzwang, Lagennachweis):
 
     def ansatz(self, e: Eingaben, p: Protokoll) -> Wert:
         """Die Risskraft der gezogenen Querschnittshälfte -- und ihre Herleitung."""
-        p.titel(f"{self.THEMA} – {self.richtung.beschriftung}")
+        p.titel(verbunden((self.THEMA, self.richtung.beschriftung), " – "))
         p.erklaerung(self.EINLEITUNG)
         return protokoll_risskraft_platte(p, e, Zwischenwerte(self.id), begrenzt=self.begrenzt,
                                           referenz=self.REFERENZ)
@@ -403,7 +404,8 @@ class ZwaengungBiegung(Biegezwang, Lagennachweis):
         super().__init__(
             querschnitt, self.lagen_waehlen(querschnitt, richtung, lagen), richtung=richtung,
             basis=f"{querschnitt.id}.nachweis.zwang_biegung.{richtung.value}",
-            titel=f"{self.THEMA} {richtung.beschriftung} – {querschnitt.name}",
+            titel=verbunden((verbunden((self.THEMA, richtung.beschriftung)), querschnitt.name),
+                            " – "),
             bezuege=[
                 Eingabebezug("h", querschnitt.id_von("h")),
                 Eingabebezug("b", querschnitt.id_breite(richtung)),
@@ -461,7 +463,7 @@ class ZwaengungBiegung(Biegezwang, Lagennachweis):
 
     def _protokoll_ansatz(self, p: Protokoll, e: Eingaben,
                           groessen: RissmomentRechteck) -> None:
-        p.titel(f"{self.THEMA} – {self.richtung.beschriftung}")
+        p.titel(verbunden((self.THEMA, self.richtung.beschriftung), " – "))
         p.erklaerung(self.EINLEITUNG)
         protokoll_rissmoment_rechteck(p, e, groessen, basis=self.id, referenz=self.REFERENZ)
         p.erklaerung(

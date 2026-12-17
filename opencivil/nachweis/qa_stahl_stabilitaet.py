@@ -187,14 +187,15 @@ class StahlStabilitaetQA(Lastfallnachweis):
         M = self.analyse.biegung.betrag(x.M["y"], x.M["z"])
         M_Ed = werte.moment("M_Ed", "M_{Ed}", M / 1e3)
         M_Rd = richtungswiderstand(p, werte, M_Ed, x.alpha)
-        massgebend = ("(62) und (63)" if x.g62 else
+        massgebend = (T("(62) und (63)") if x.g62 else
                       "(51)" if x.g51 is not None and x.alpha == x.g51.alpha else "(50)")
         if x.alpha_9 is not None and x.alpha == x.alpha_9:
             massgebend = T("Kippen nach (9)")
-        bei = f", bei N_Ed = {x.N / 1e3:.1f} kN" if x.N else ""
-        return Fallausgang(ausgang=Vergleich(M_Ed, M_Rd),
-                           begruendung=T("Klasse {x.klasse}, massgebend {massgebend}{bei}.",
-                                         x=x, massgebend=massgebend, bei=bei))
+        begruendung = (T("Klasse {klasse}, massgebend {massgebend}, bei N_Ed = {N:.1f} kN.",
+                         klasse=x.klasse, massgebend=massgebend, N=x.N / 1e3) if x.N
+                       else T("Klasse {klasse}, massgebend {massgebend}.", klasse=x.klasse,
+                              massgebend=massgebend))
+        return Fallausgang(ausgang=Vergleich(M_Ed, M_Rd), begruendung=begruendung)
 
 
 class _Herleitung:
@@ -283,7 +284,8 @@ class _Herleitung:
                                    Groesse.aus_si(I.groesse.si / (z * 1e-3), CM3),
                                    beschreibung=T("Widerstandsmoment"))
         p.formel(self.W[seite], r"\frac{@I}{@z}", {"I": I, "z": z_w},
-                 titel=f"Widerstandsmoment, {seite.beschriftung}", name=WIDERSTANDSMOMENT)
+                 titel=T("Widerstandsmoment, {seite.beschriftung}", seite=seite),
+                 name=WIDERSTANDSMOMENT)
         vorlage, eingaben = sw.formel(0, "@W")
         p.formel(M_Rd, vorlage, {**eingaben, "W": self.W[seite]}, titel=titel,
                  referenz=wd.REFERENZ_60 if x.klasse == 4 else wd.REFERENZ_54, name=ELASTISCH)
@@ -333,7 +335,7 @@ class _Herleitung:
         phi = werte.zahl(f"phi_K_{achse}", rf"\Phi_{{K,{achse}}}", k.phi, T("Beiwert beim Knicken"))
         chi = werte.zahl(f"chi_K_{achse}", rf"\chi_{{K,{achse}}}", k.chi,
                          T("Abminderung beim Knicken"))
-        protokoll_abminderung(p, phi, chi, alpha, lam, st.LAMBDA_0_KNICKEN, wo=f"um {achse}",
+        protokoll_abminderung(p, phi, chi, alpha, lam, st.LAMBDA_0_KNICKEN, wo=T("um {a}", a=achse),
                               referenz=st.REFERENZ_KNICKEN, name="Beiwert Φ beim Knicken")
         p.formel(werte.kraft(f"N_K_{achse}", rf"N_{{K,{achse},Rd}}", k.N_K_Rd,
                              T("Knickwiderstand")),

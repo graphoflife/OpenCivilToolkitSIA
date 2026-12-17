@@ -164,18 +164,20 @@ class HolzStabilitaetQA(Lastfallnachweis):
         """Der Vergleich der massgebenden Achse: die Momente gegen ihren Widerstand, ohne Druck."""
         a, x = massgebend
         N_Ed = werte.kraft("N_Ed", "N_{Ed}", fall.N)
-        bei = f", bei N_Ed = {fall.N / 1e3:.1f} kN" if fall.N else ""
+        begruendung = (T("{gleichung} um {a}, bei N_Ed = {N:.1f} kN.", gleichung=x.gleichung, a=a,
+                         N=fall.N / 1e3) if fall.N
+                       else T("{gleichung} um {a}.", gleichung=x.gleichung, a=a))
         if x.nur_druck:
             if x.biegung:
                 p.text(T("Um {a} trägt schon die Druckkraft allein nicht: so weit müsste sie "
                          "kleiner sein.", a=a))
             return Fallausgang(ausgang=Vergleich(N_Ed, r.knickwiderstand(a, fall.N * x.alpha)),
-                               begruendung=f"{x.gleichung} um {a}{bei}.")
+                               begruendung=begruendung)
         M_Ed = werte.moment(f"M_{a}_Ed", rf"M_{{{a},Ed}}", abs(r.M[a]))
         M_Rd = richtungswiderstand(p, werte, M_Ed, x.alpha, kurz=f"M_{a}_Rd",
                                    symbol=rf"M_{{{a},Rd}}")
         return Fallausgang(ausgang=Vergleich(M_Ed, M_Rd),
-                           begruendung=f"{x.gleichung} um {a}{bei}.")
+                           begruendung=begruendung)
 
 
 class _Herleitung:
@@ -207,7 +209,7 @@ class _Herleitung:
     def achse(self, a: str, knickt: bool, kippt: bool) -> Tuple[str, gl.Stabachse]:
         """Knicken, Kippen und die Gleichung um ``a`` -- ihr Ergebnis mit der Achse."""
         p = self.p
-        p.titel(f"Um {a}", ebene=4)
+        p.titel(T("Um {a}", a=a), ebene=4)
         k_c = self._knicken(a) if knickt else 1.0
         k_m = self._kippen(a) if kippt else 1.0
         sigma_m = self._biegespannung(a)
