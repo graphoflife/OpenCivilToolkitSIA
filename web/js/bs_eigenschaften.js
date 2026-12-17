@@ -317,7 +317,7 @@ function knotenEigenschaften(a, z, knoten) {
       ...lagefelder(a, z, knoten),
       ...lagerFelder(a, z, knoten),
       ...knoten.filter((k) => u?.unbestimmt?.includes(k))
-        .map((k) => el('p.cad-hinweis-klein', { text: `${k}: ${u.unbestimmt_text}.` })),
+        .map((k) => el('p.cad-hinweis-klein', { text: t('{wo}: {grund}.', { wo: k, grund: u.unbestimmt_text }) })),
       ...meldungszeilen(a, [...knoten, ...lager]),
     ].filter(Boolean),
   };

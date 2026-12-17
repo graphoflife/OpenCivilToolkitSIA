@@ -367,7 +367,9 @@ function diagrammKarte(kennung, system, zeile) {
     // Linienlager oder Bettung --, steht unter dem Bild. Ohne sie ginge das
     // Gleichgewicht am Bildschirm nicht auf.
     unten.push(...lager.filter((l) => !l.knoten).map((l) => el('p.bs-einheiten', {
-      text: `${l.wo}: ${e.lagerkraefte.map((g) => wertText(g, l[g.zeichen])).join(' · ')}`,
+      text: t('{wo}: {grund}', {
+        wo: l.wo, grund: e.lagerkraefte.map((g) => wertText(g, l[g.zeichen])).join(' · '),
+      }),
     })));
     if (lager.some((l) => l.summe)) unten.push(el('p.bs-einheiten', { text: antwort.uebersicht.summen_text }));
   } else {

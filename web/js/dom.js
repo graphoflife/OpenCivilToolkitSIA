@@ -302,12 +302,3 @@ export function melden(text, istFehler = false) {
 export function leerzustand(...zeilen) {
   return el('div.leer', {}, zeilen.map((z) => el('p', { text: z })));
 }
-
-/**
- * «A und I», «A, I_y, I_z und I_T» -- Namen in einem Satz; mit `bindewort`
- * «Beton, Baustahl oder Holz». Ohne `bindewort` mit dem «und» der Sprache
- * der Seite, wie `aufzaehlen` (sprache.js).
- */
-export function undListe(namen, bindewort = t('und')) {
-  return namen.length > 1 ? `${namen.slice(0, -1).join(', ')} ${bindewort} ${namen.at(-1)}` : namen.join('');
-}

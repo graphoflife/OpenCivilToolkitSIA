@@ -133,7 +133,7 @@ function gleitkoerper(v, k, titel) {
   g.append(mitTitel(svgEl('path', { d: pfad(v, k.linie, false), class: 'bo-gleitflaeche' }), titel));
   for (const h of k.halt || []) {
     const [x, y] = nachBild(v, h.ort);
-    const wort = `${h.name}: ΔR_d = ${mitMinus(h.delta_R, 1)} kN/m`;
+    const wort = t('{name}: ΔR_d = {wert} kN/m', { name: h.name, wert: mitMinus(h.delta_R, 1) });
     g.append(mitTitel(svgEl('circle', { cx: x.toFixed(1), cy: y.toFixed(1), r: 3.5, class: 'bo-halt' }),
       [t('{wort} – so viel hält {teil} dem Gleitkörper {koerper} entgegen', {
         wort, teil: h.name, koerper: k.name,

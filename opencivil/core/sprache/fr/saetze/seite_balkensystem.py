@@ -81,4 +81,5 @@ SAETZE: Dict[str, str] = {
     "«{name}» trägt noch {staebe}.": "« {name} » est encore utilisé par {staebe}.",
     "– nicht gewählt –": "– non choisi –",
     "← alle Querschnitte": "← toutes [Querschnitt:les]",
+    "{wo}: –": "{wo} : –",
 }

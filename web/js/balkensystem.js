@@ -399,7 +399,7 @@ function querschnittZeile(system, q, i) {
         setzen: (name) => eintragAendern(system.kennung, (s) => { s.querschnitte[i].name = name; }),
       }),
       werte ? el('div.bs-kennwerte', { text: werte })
-        : el('div.bs-qfehler', { text: fehler?.text || `${kennwertnamen(art)}: –`, title: fehler?.text || '' }),
+        : el('div.bs-qfehler', { text: fehler?.text || t('{wo}: –', { wo: kennwertnamen(art) }), title: fehler?.text || '' }),
       el('div.bs-benutzt', {
         text: `${herkunftText(system, q)} · ${benutzt.length ? t('trägt {staebe}', { staebe: benutzt.join(', ') }) : t('trägt keinen Stab')}`,
       }),

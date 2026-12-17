@@ -533,4 +533,7 @@ SAETZE: Dict[str, str] = {
             "distribuita"),
     "Punktbewehrung: ein Stab je Klick": "[Bewehrung:Sg] puntuale: una barra per clic",
     "Wie die Bewehrung gezeichnet wird": "Come viene disegnata [Bewehrung:il]",
+    "{name}: V_Ed = {V_Ed} kN, V_Rd = {V_Rd} kN, α_eff = {grad} (α = {alpha}°)":
+        "{name}: V_Ed = {V_Ed} kN, V_Rd = {V_Rd} kN, α_eff = {grad} (α = {alpha}°)",
+    "{name}: ⌀{d} {stahl}": "{name}: ⌀{d} {stahl}",
 }

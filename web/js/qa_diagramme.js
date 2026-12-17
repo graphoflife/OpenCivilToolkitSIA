@@ -246,7 +246,7 @@ function querschnittbild(z) {
   for (const p of [...z.polygone].sort((a, b) => a.tiefe - b.tiefe)) {
     g.append(mitTitel(svgEl('path', {
       d: pfad(bild, p.punkte), class: p.material ? `cad-${p.material}` : 'cad-loch',
-    }), [`${p.name}: ${p.stoff || t('Aussparung')}`]));
+    }), [t('{wo}: {grund}', { wo: p.name, grund: p.stoff || t('Aussparung') })]));
   }
   // Die Achsen durch den Schwerpunkt, etwas über den Schnitt hinaus.
   const [sx, sy] = bild(z.schwerpunkt);
@@ -269,13 +269,13 @@ function querschnittbild(z) {
     const [x, y] = bild([s.y, s.z]);
     g.append(mitTitel(svgEl('circle', {
       cx: x.toFixed(1), cy: y.toFixed(1), r: Math.max(2.4, (m * s.d) / 2).toFixed(1), class: 'cad-stab',
-    }), [`${s.name}: ⌀${s.d} ${s.stahl}`]));
+    }), [t('{name}: ⌀{d} {stahl}', { name: s.name, d: s.d, stahl: s.stahl })]));
   }
   for (const s of z.spannglieder) {
     const [x, y] = bild([s.y, s.z]);
     g.append(mitTitel(svgEl('circle', {
       cx: x.toFixed(1), cy: y.toFixed(1), r: Math.max(2.4, (m * s.d) / 2).toFixed(1), class: 'cad-spannglied',
-    }), [`${s.name}: ${s.stahl}`]));
+    }), [t('{wo}: {grund}', { wo: s.name, grund: s.stahl })]));
   }
   aussenmasse(g, z, bild);
   schwerpunktZeichnen(g, z, bild);
@@ -438,8 +438,10 @@ function schubbild(daten, fall) {
       // Je Wand ihre ganze Kraft gegen ihren Widerstand, nicht je Meter.
       ...s.waende.map((w) => el('span', {
         style: { color: verfehlt(w) ? `var(--stand-${w.stand})` : 'inherit' },
-        text: `${w.name}: V_Ed = ${w.V_Ed.toFixed(1)} kN, V_Rd = ${w.V_Rd.toFixed(1)} kN, `
-          + `α_eff = ${w.grad_text} (α = ${w.alpha}°)`,
+        text: t('{name}: V_Ed = {V_Ed} kN, V_Rd = {V_Rd} kN, α_eff = {grad} (α = {alpha}°)', {
+          name: w.name, V_Ed: w.V_Ed.toFixed(1), V_Rd: w.V_Rd.toFixed(1), grad: w.grad_text,
+          alpha: w.alpha,
+        }),
       })),
     ]),
   ]);

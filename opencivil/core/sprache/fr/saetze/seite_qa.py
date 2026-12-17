@@ -536,4 +536,7 @@ SAETZE: Dict[str, str] = {
             "répartie"),
     "Punktbewehrung: ein Stab je Klick": "[Bewehrung:Sg] ponctuelle : une [Stab:sg] par clic",
     "Wie die Bewehrung gezeichnet wird": "Comment [Bewehrung:le] est dessinée",
+    "{name}: V_Ed = {V_Ed} kN, V_Rd = {V_Rd} kN, α_eff = {grad} (α = {alpha}°)":
+        "{name} : V_Ed = {V_Ed} kN, V_Rd = {V_Rd} kN, α_eff = {grad} (α = {alpha}°)",
+    "{name}: ⌀{d} {stahl}": "{name} : ⌀{d} {stahl}",
 }

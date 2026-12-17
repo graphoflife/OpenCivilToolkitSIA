@@ -67,7 +67,9 @@ def ansicht(aufbau: Aufbau, kennung: str, loesung: Loesung) -> Dict[str, Any]:
     eintrag = teil.eintrag
     befunde = kerne(eintrag, aufbau)
     # Mit der Analyse, zu der der Grund gehoert: nach einer anderen Wahl gilt er nicht mehr.
-    je_geschoss = [{"analyse": s.kern, "grund": b.text, "fehler": b.falsch}
+    # Als ganzer Satz -- die Seite setzt ihn nicht zusammen.
+    je_geschoss = [{"analyse": s.kern, "satz": sprache.T("{grund}.", grund=satzanfang(b.text)),
+                    "fehler": b.falsch}
                    if isinstance(b, Grund) else None
                    for s, b in zip(eintrag.geschosse, befunde)]
     grundrisse = {b.kennung: _grundriss(b, aufbau.querschnittsanalysen[b.kennung])

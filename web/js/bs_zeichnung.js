@@ -456,7 +456,7 @@ function zeichnen(a, g) {
         schieben: verschiebungen.map((f) => lager[f]), drehen: drehungen.map((f) => lager[f]),
       }, unten.f > 0.2 ? unten.r : [0, 1], klasse)
       : lagerSymbol(p, lager, klasse);
-    g.append(mitTitel(symbol, [`${lager.kennung}: ${lagertext(a.bs.art, lager)}`, ...texte(lager.kennung)]));
+    g.append(mitTitel(symbol, [t('{wo}: {grund}', { wo: lager.kennung, grund: lagertext(a.bs.art, lager) }), ...texte(lager.kennung)]));
   }
 
   // Die Lasten des gewählten Lastfalls.
@@ -467,7 +467,7 @@ function zeichnen(a, g) {
   // Knoten ohne Drehsteifigkeit, bewegliche Knoten.
   for (const k of u?.unbestimmt || []) {
     const p = bild(k);
-    if (p) g.append(unbestimmtSymbol(p, `${k}: ${u.unbestimmt_text}`));
+    if (p) g.append(unbestimmtSymbol(p, t('{wo}: {grund}', { wo: k, grund: u.unbestimmt_text })));
   }
   for (const k of z.knoten) {
     const p = bild(k.kennung);

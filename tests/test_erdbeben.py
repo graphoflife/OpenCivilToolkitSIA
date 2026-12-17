@@ -699,7 +699,7 @@ class TestWasDieOberflaecheSieht(unittest.TestCase):
         h.geschosse[3].kern = ""
         d = self.ansicht(p, h)
         self.assertEqual(d["kerne"], [None, None, None, {
-            "analyse": "", "fehler": False, "grund": "noch keine Querschnittsanalyse gewählt"}])
+            "analyse": "", "fehler": False, "satz": "Noch keine Querschnittsanalyse gewählt."}])
         self.assertEqual(d["meldungen"], [{"text": "«Dach»: noch keine Querschnittsanalyse "
                                                    "gewählt.", "fehler": False}])
         self.assertEqual(d["richtungen"], [])
@@ -713,9 +713,9 @@ class TestWasDieOberflaecheSieht(unittest.TestCase):
         p, h = haus()
         p.querschnittsanalysen[0].flaechen[1].material = p.beton("C30/37").kennung
         d = self.ansicht(p, h)
-        self.assertEqual({(k["fehler"], k["grund"]) for k in d["kerne"]}, {(
-            True, "die Querschnittsanalyse «Kern» hat mehr als einen Beton («C25/30», «C30/37») – "
-                  "für E_cm braucht es genau einen")})
+        self.assertEqual({(k["fehler"], k["satz"]) for k in d["kerne"]}, {(
+            True, "Die Querschnittsanalyse «Kern» hat mehr als einen Beton («C25/30», «C30/37») – "
+                  "für E_cm braucht es genau einen.")})
 
     def test_die_massen_auch_ohne_rechnung(self):
         """Wer Geschosse eingibt, sieht ihre Massen, auch bevor ein Kern gewählt ist."""

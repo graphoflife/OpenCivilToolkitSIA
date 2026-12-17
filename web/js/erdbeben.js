@@ -231,7 +231,7 @@ function kernmeldung(h, i) {
   const m = kernbefund(h, i);
   if (!m) return null;
   return el('div.qa-meldung', {
-    text: `${m.grund[0].toUpperCase()}${m.grund.slice(1)}.`, class: m.fehler ? '' : 'ist-hinweis',
+    text: m.satz, class: m.fehler ? '' : 'ist-hinweis',
   });
 }
 

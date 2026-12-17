@@ -231,4 +231,5 @@ SAETZE: Dict[str, str] = {
     "{wort} – so viel hält {teil} dem Gleitkörper {koerper} entgegen":
         "{wort} – this much {teil} holds against the [Gleitkörper:sg] {koerper}",
     "Über dem Grundwasserspiegel, feucht": "Above the [Grundwasserspiegel:sg], moist",
+    "{name}: ΔR_d = {wert} kN/m": "{name}: ΔR_d = {wert} kN/m",
 }

@@ -26,7 +26,7 @@
  * startet -- gerade dann kann ein Neubeginn helfen.
  */
 
-import { el, undListe } from './dom.js';
+import { el } from './dom.js';
 import { dialogFenster, rueckfrage } from './fenster.js';
 import { allesZuruecksetzen, arbeitsstandAufDerPlatte, gerettete } from './ablage.js';
 import { wahlSchalter, zweiSchalter } from './bausteine.js';
@@ -36,7 +36,7 @@ import { aktualisierungAbschnitt } from './aktualisierung.js';
 import { fassungszeile } from './fassung.js';
 import { imProgramm, spracheSagen } from './programm.js';
 import {
-  angeboten, SPRACHE, SPRACHEN, spracheMerken, t,
+  angeboten, aufzaehlen, SPRACHE, SPRACHEN, spracheMerken, t,
 } from './sprache.js';
 import { ablegenJetzt, aendern, zustand } from './zustand.js';
 
@@ -185,13 +185,12 @@ function darstellungWahl() {
  */
 function wasWeggeht() {
   const namen = (zustand.mappe?.projekte ?? []).map((p) => t('«{name}»', { name: p.name }));
-  const und = (teile) => undListe(teile, t('und'));
   let projekte = t('alle Projekte mit ihren Sandboxen');
   if (namen.length === 1) {
     projekte = t('das Projekt {name} mit seinen Sandboxen', { name: namen[0] });
   } else if (namen.length) {
     projekte = t('die {n} Projekte {namen} mit ihren Sandboxen',
-      { n: namen.length, namen: und(namen) });
+      { n: namen.length, namen: aufzaehlen(namen) });
   }
   const n = gerettete().length;
   const aufbewahrt = [];
@@ -203,9 +202,9 @@ function wasWeggeht() {
   const was = datei
     ? t('Löscht den Arbeitsstand in {datei}: {projekte}. Dazu alles, was diese Seite in '
       + 'deinem Browser abgelegt hat: {rest}.',
-    { datei, projekte, rest: und([...aufbewahrt, einstellungen]) })
+    { datei, projekte, rest: aufzaehlen([...aufbewahrt, einstellungen]) })
     : t('Löscht alles, was diese Seite in deinem Browser abgelegt hat: {alles}.',
-      { alles: und([projekte, ...aufbewahrt, einstellungen]) });
+      { alles: aufzaehlen([projekte, ...aufbewahrt, einstellungen]) });
   return `${was} ${t('Danach beginnt die Seite wie beim ersten Besuch, hell und mit dem Beispiel.')}`;
 }
 
