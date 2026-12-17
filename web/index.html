@@ -161,7 +161,7 @@
       "./js/zeichnen.js": "./js/zeichnen.js?v=82915fe1c068",
       "./js/zustand.js": "./js/zustand.js?v=61901577cbd7",
       "./kern/notizbuch.json": "./kern/notizbuch.json?v=c0fe9ab7b70f",
-      "./kern/quellen.json": "./kern/quellen.json?v=98734c73338f",
+      "./kern/quellen.json": "./kern/quellen.json?v=e1def1da156e",
       "./sprachen/en.json": "./sprachen/en.json?v=c6661bf16a60",
       "./sprachen/fr.json": "./sprachen/fr.json?v=3db5fc2e8939",
       "./sprachen/it.json": "./sprachen/it.json?v=2458b4df75b8"
@@ -249,35 +249,43 @@
      in «Über» und die Einstellungen und zeigt nach einer Freigabe einmal,
      was neu ist. -->
 <!-- Fassung: geschrieben von «python3 -m opencivil.web.bruecke», nicht von Hand ändern -->
-<template id="fassung" data-fassung="1.2" data-datenfassung="3">
+<template id="fassung" data-fassung="1.3" data-datenfassung="3">
   <a href="https://github.com/graphoflife/OpenCivilToolkitSIA/releases" target="_blank" rel="noopener noreferrer">alle Fassungen</a>
   <ul lang="de">
-    <li>Das Werkzeug spricht jetzt auch Englisch, Französisch und Italienisch: die Oberfläche, die Meldungen, die Herleitung jeder Rechnung und der Bericht. Die Sprache wählt man unter «Einstellungen»; beim ersten Besuch gilt die des Browsers.</li>
-    <li>Normstellen erscheinen in der gewählten Sprache, etwa «tableau 8» statt «Tabelle 8»; Nummern und Formelzeichen bleiben in jeder Sprache gleich.</li>
-    <li>Claude antwortet über MCP in der Sprache, die man im Programm gewählt hat.</li>
-    <li>Massgebend ist die deutsche Fassung. Die Übersetzungen hat noch keine Fachperson gegengelesen; wer einen falschen Begriff findet, meldet ihn bitte auf GitHub.</li>
-    <li>Querschnittsanalyse: Ein Lastfall der Tragsicherheit zeigt wieder seine Felder für die Kräfte; in den Fassungen 1.1 und 1.1.1 stand dort nur sein Name.</li>
+    <li>Neue App «Balkensysteme analytisch»: ein ebenes Stabwerk ohne Zahlenwerte. Knoten liegen auf Vielfachen von L, jeder Stab hat ein Vielfaches von EI und EA, die Lasten sind Vielfache von q, F und M. Heraus kommen Formeln, etwa qL²/8 in der Mitte des einfachen Balkens.</li>
+    <li>Normalkraft, Querkraft, Moment, die Verschiebungen u_x und u_z und die Verdrehung φ stehen als Formel und als Diagramm; wo der grösste oder kleinste Wert eindeutig liegt, steht auch seine Stelle, etwa x = L/2.</li>
+    <li>Unter «Vereinfachen» lässt sich alles in einer Steifigkeit (EI oder EA) und einer Last (q, F oder M) ausdrücken; so bleiben auch grössere Systeme lesbar.</li>
+    <li>Lasten können als Dreieck oder Trapez verlaufen; Lager halten fest, frei oder über eine Feder k bzw. k_φ; ein unendlich steifer Stab (∞) geht auch.</li>
+    <li>Sechs Beispiele zeigen die neue App, etwa der Zweifeldträger mit −qL²/8 über der Stütze.</li>
+    <li>2D Balkensysteme: Ein Lager lässt sich jetzt auch verschieben (in mm) oder verdrehen (in rad), als Last in einem Lastfall; in der analytischen App als Vielfaches von L.</li>
+    <li>Dateien, die vor Fassung 1.0 gespeichert wurden, öffnet das Werkzeug nicht mehr; die Meldung sagt, dass Fassung 1.2 sie noch öffnet.</li>
   </ul>
   <ul lang="en">
-    <li>The toolkit now also speaks English, French and Italian: the interface, the messages, the derivation of every calculation and the report. You choose the language under “Settings”; on the first visit, the browser’s language applies.</li>
-    <li>Code references appear in the chosen language, for example “table 8” instead of “Tabelle 8”; numbers and formula symbols stay the same in every language.</li>
-    <li>Claude answers via MCP in the language you chose in the program.</li>
-    <li>The German version is authoritative. No specialist has proofread the translations yet; if you find a wrong term, please report it on GitHub.</li>
-    <li>Cross-section analysis: a structural safety load case shows its fields for the forces again; in versions 1.1 and 1.1.1 only its name was shown.</li>
+    <li>New app “Analytical beam systems”: a plane frame without numerical values. Nodes lie on multiples of L, each member has a multiple of EI and EA, and the loads are multiples of q, F and M. The results are formulas, for example qL²/8 at midspan of a simply supported beam.</li>
+    <li>Normal force, shear force, moment, the displacements u_x and u_z and the rotation φ appear as formulas and as diagrams; where the largest or smallest value lies unambiguously, its position is shown too, for example x = L/2.</li>
+    <li>Under “Simplify”, everything can be expressed in one stiffness (EI or EA) and one load (q, F or M); this keeps larger systems readable too.</li>
+    <li>Loads can be triangular or trapezoidal; supports are fixed, free or elastic with a spring k or k_φ; an infinitely stiff member (∞) is possible too.</li>
+    <li>Six examples show the new app, for example the two-span beam with −qL²/8 over the middle support.</li>
+    <li>2D beam systems: a support can now also be displaced (in mm) or rotated (in rad), as a load in a load case; in the analytical app, as a multiple of L.</li>
+    <li>Files saved before version 1.0 no longer open; the message says that version 1.2 still opens them.</li>
   </ul>
   <ul lang="fr">
-    <li>L’outil parle désormais aussi anglais, français et italien : l’interface, les messages, la dérivation de chaque calcul et le rapport. La langue se choisit sous « Paramètres » ; lors de la première visite, c’est celle du navigateur qui s’applique.</li>
-    <li>Les références aux normes apparaissent dans la langue choisie, par exemple « tableau 8 » au lieu de « Tabelle 8 » ; les numéros et les symboles des formules restent les mêmes dans toutes les langues.</li>
-    <li>Claude répond via MCP dans la langue choisie dans le programme.</li>
-    <li>La version allemande fait foi. Aucun spécialiste n’a encore relu les traductions ; si vous trouvez un terme erroné, merci de le signaler sur GitHub.</li>
-    <li>Analyse de section : un cas de charge de sécurité structurale affiche à nouveau ses champs pour les efforts ; dans les versions 1.1 et 1.1.1, seul son nom apparaissait.</li>
+    <li>Nouvelle application « Systèmes de poutres analytiques » : une structure plane sans valeurs numériques. Les nœuds se placent sur des multiples de L, chaque barre a un multiple de EI et de EA, et les charges sont des multiples de q, F et M. Les résultats sont des formules, par exemple qL²/8 au milieu d’une poutre simple.</li>
+    <li>L’effort normal, l’effort tranchant, le moment, les déplacements u_x et u_z et la rotation φ apparaissent sous forme de formules et de diagrammes ; là où la plus grande ou la plus petite valeur se trouve sans ambiguïté, sa position est aussi indiquée, par exemple x = L/2.</li>
+    <li>Sous « Simplifier », tout peut s’exprimer avec une seule rigidité (EI ou EA) et une seule charge (q, F ou M) ; ainsi, même les systèmes plus grands restent lisibles.</li>
+    <li>Les charges peuvent être triangulaires ou trapézoïdales ; les appuis sont fixes, libres ou élastiques avec un ressort k ou k_φ ; une barre infiniment rigide (∞) est aussi possible.</li>
+    <li>Six exemples présentent la nouvelle application, par exemple la poutre à deux travées avec −qL²/8 sur l’appui central.</li>
+    <li>Systèmes de poutres 2D : un appui peut désormais aussi être déplacé (en mm) ou tourné (en rad), comme charge d’un cas de charge ; dans l’application analytique, comme multiple de L.</li>
+    <li>Les fichiers enregistrés avant la version 1.0 ne s’ouvrent plus ; le message indique que la version 1.2 les ouvre encore.</li>
   </ul>
   <ul lang="it">
-    <li>Lo strumento parla ora anche inglese, francese e italiano: l’interfaccia, i messaggi, la derivazione di ogni calcolo e il rapporto. La lingua si sceglie in «Impostazioni»; alla prima visita vale quella del browser.</li>
-    <li>I riferimenti alle norme compaiono nella lingua scelta, per esempio «tabella 8» invece di «Tabelle 8»; numeri e simboli delle formule restano uguali in ogni lingua.</li>
-    <li>Claude risponde tramite MCP nella lingua scelta nel programma.</li>
-    <li>Fa fede la versione tedesca. Nessuno specialista ha ancora riletto le traduzioni; se trovate un termine errato, segnalatelo per favore su GitHub.</li>
-    <li>Analisi della sezione: un caso di carico della sicurezza strutturale mostra di nuovo i suoi campi per le forze; nelle versioni 1.1 e 1.1.1 vi compariva solo il suo nome.</li>
+    <li>Nuova app «Sistemi di travi analitici»: una struttura piana senza valori numerici. I nodi si trovano su multipli di L, ogni asta ha un multiplo di EI e di EA, e i carichi sono multipli di q, F e M. I risultati sono formule, per esempio qL²/8 in mezzeria di una trave semplicemente appoggiata.</li>
+    <li>Sforzo normale, taglio, momento, gli spostamenti u_x e u_z e la rotazione φ compaiono come formule e come diagrammi; dove il valore massimo o minimo si trova in modo univoco, ne è indicata anche la posizione, per esempio x = L/2.</li>
+    <li>In «Semplifica» tutto si può esprimere con una sola rigidezza (EI o EA) e un solo carico (q, F o M); così anche i sistemi più grandi restano leggibili.</li>
+    <li>I carichi possono essere triangolari o trapezoidali; gli appoggi sono fissi, liberi o elastici con una molla k o k_φ; è possibile anche un’asta infinitamente rigida (∞).</li>
+    <li>Sei esempi mostrano la nuova app, per esempio la trave su due campate con −qL²/8 sull’appoggio centrale.</li>
+    <li>Sistemi di travi 2D: un appoggio può ora anche essere spostato (in mm) o ruotato (in rad), come carico in un caso di carico; nell’app analitica come multiplo di L.</li>
+    <li>I file salvati prima della versione 1.0 non si aprono più; il messaggio indica che la versione 1.2 li apre ancora.</li>
   </ul>
 </template>
 <!-- Ende der Fassung -->

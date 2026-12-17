@@ -414,7 +414,7 @@
     "opencivil/fachwerkmodell/suche.py": "06c6296ef5f9",
     "opencivil/fachwerkmodell/verfahren.py": "40f0f4154f57",
     "opencivil/fachwerkmodell/werk.py": "c0618228a00e",
-    "opencivil/fassung.py": "42ea5f8eb58d",
+    "opencivil/fassung.py": "dcd9a16c0013",
     "opencivil/geotechnik/__init__.py": "a767920c2f3a",
     "opencivil/geotechnik/fundament.py": "f1e231bdb51c",
     "opencivil/geotechnik/gleiten.py": "debd57156aa7",
