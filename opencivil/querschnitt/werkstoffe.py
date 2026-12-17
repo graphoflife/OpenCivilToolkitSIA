@@ -226,9 +226,9 @@ def gesetzwerte(p: Protokoll, wert: Callable[[str], Wert], gruppe: Gruppe, wahl:
     gamma = wert(stoff.id_von(teiler))
     f_yd = Zwischenwerte(basis).spannung(
         "f_yd", gruppe.zeichen("f_{yd}"), f_y.groesse.si / gamma.groesse.si,
-        f"Bemessungswert der Streckgrenze für t > {DICK_AB:g} mm")
+        T("Bemessungswert der Streckgrenze für t > {DICK_AB:g} mm", DICK_AB=DICK_AB))
     p.formel(f_yd, r"\frac{@f_y}{@gamma_M1}", {"f_y": f_y, "gamma_M1": gamma},
-             titel=f"Bemessungswert der Streckgrenze, {gruppe.name}",
+             titel=T("Bemessungswert der Streckgrenze, {name}", name=gruppe.name),
              referenz="SIA 263:2013, 4.1.1, (1); 4.1.3; Tabelle 1")
     werte["f_s"] = f_yd
     return werte
@@ -243,5 +243,6 @@ def gesetz_protokollieren(p: Protokoll, e: Eingaben, gruppe: Gruppe, gesetz: Ges
     """
     unter = f"{basis}.{gruppe.kennung}"
     gesetz.protokoll(p, gesetzwerte(p, e.nach_id(), gruppe, wahl, unter),
-                     titel=f"Werkstoffgesetz {gruppe.name}, {wahl.satz(gruppe.stoff).beschriftung}",
+                     titel=T("Werkstoffgesetz {name}, {rechenart}", name=gruppe.name,
+                             rechenart=wahl.satz(gruppe.stoff).beschriftung),
                      basis=unter)

@@ -96,7 +96,7 @@ class Werkstoffsatz(Wahl):
 
     @property
     def beschriftung(self) -> str:
-        return T("Bemessungswerte") if self is Werkstoffsatz.BEMESSUNG else "charakteristisch"
+        return T("Bemessungswerte") if self is Werkstoffsatz.BEMESSUNG else T("charakteristisch")
 
     @property
     def kurz(self) -> str:
@@ -178,8 +178,8 @@ class Holzrechnung(Wahl):
     @property
     def kurz(self) -> str:
         """Fuer schmale Zeilen -- im Schalter unter dem Holz."""
-        return {Holzrechnung.LINEAR: "linear",
-                Holzrechnung.PLASTISCH: "elastisch-plastisch"}[self]
+        return {Holzrechnung.LINEAR: T("linear"),
+                Holzrechnung.PLASTISCH: T("elastisch-plastisch")}[self]
 
 
 class Rechenart(Wahl):
@@ -193,7 +193,7 @@ class Rechenart(Wahl):
     def beschriftung(self) -> str:
         return {
             Rechenart.HANDRECHNUNG: T("Handrechnung"),
-            Rechenart.BLOCK: f"{BLOCKANTEIL}·x-Vereinfachung",
+            Rechenart.BLOCK: T("{anteil}·x-Vereinfachung", anteil=BLOCKANTEIL),
             Rechenart.PARABEL: T("Präzise ohne Vereinfachung"),
         }[self]
 
@@ -237,7 +237,7 @@ class Rechenart(Wahl):
         if self.mit_block:
             return (T("Mit der {self.beschriftung} gibt es zu dieser Einwirkung keine "
                       "Dehnungsebene – präzise rechnen.", self=self))
-        return "Die gefundene Dehnungsebene erzeugt diese Einwirkung nicht."
+        return T("Die gefundene Dehnungsebene erzeugt diese Einwirkung nicht.")
 
 
 @dataclass(frozen=True)

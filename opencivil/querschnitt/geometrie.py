@@ -129,7 +129,7 @@ def flaechenwerte(punkte: Sequence[Punkt]) -> Flaechenwerte:
         i_yz += (y1 * z2 + 2.0 * y1 * z1 + 2.0 * y2 * z2 + y2 * z1) * c
     A /= 2.0
     if abs(A) <= TOLERANZ:
-        raise GeometrieFehler("Das Polygon hat keine Fläche.")
+        raise GeometrieFehler(T("Das Polygon hat keine Fläche."))
     y_S = s_z / 6.0 / A
     z_S = s_y / 6.0 / A
     vorzeichen = 1.0 if A > 0 else -1.0
@@ -163,7 +163,7 @@ def summe(teile: Sequence[Tuple[float, Flaechenwerte]]) -> Flaechenwerte:
         i_zz += gewicht * w.I_z + a * w.y_S * w.y_S
         i_yz += gewicht * w.I_yz + a * w.y_S * w.z_S
     if A <= TOLERANZ:
-        raise GeometrieFehler("Der Querschnitt hat keine Fläche.")
+        raise GeometrieFehler(T("Der Querschnitt hat keine Fläche."))
     y_S, z_S = s_z / A, s_y / A
     return Flaechenwerte(A=A, y_S=y_S, z_S=z_S,
                          I_y=i_yy - A * z_S * z_S,
@@ -245,7 +245,7 @@ def polygon_pruefen(punkte: Sequence[Punkt], name: str) -> None:
     mit einem Satz, der sagt, was nicht stimmt.
     """
     if len(punkte) < 3:
-        raise GeometrieFehler(f"{name}: ein Polygon braucht mindestens drei Punkte.",
+        raise GeometrieFehler(T("{name}: ein Polygon braucht mindestens drei Punkte.", name=name),
                               (name,))
     for i, (a, b) in enumerate(kanten(punkte)):
         if math.hypot(b[0] - a[0], b[1] - a[1]) <= TOLERANZ:
@@ -258,10 +258,10 @@ def polygon_pruefen(punkte: Sequence[Punkt], name: str) -> None:
     if kreuzung is not None:
         i, j = kreuzung
         raise GeometrieFehler(
-            f"{name}: die Kanten {i + 1} und {j + 1} kreuzen sich. Ein Polygon "
-            f"darf sich nicht selbst überschneiden.", (name,))
+            T("{name}: die Kanten {i} und {j} kreuzen sich. Ein Polygon darf sich nicht selbst "
+              "überschneiden.", name=name, i=i + 1, j=j + 1), (name,))
     if abs(flaeche(punkte)) <= TOLERANZ:
-        raise GeometrieFehler(f"{name}: das Polygon hat keine Fläche.", (name,))
+        raise GeometrieFehler(T("{name}: das Polygon hat keine Fläche.", name=name), (name,))
 
 
 def schnitt_mit_gerade(
@@ -446,9 +446,9 @@ def verschachteln(
             b = beziehung(polygone[i], polygone[j])
             if b is Beziehung.UEBERLAPPEND:
                 raise GeometrieFehler(
-                    f"{namen[i]} und {namen[j]} überlappen sich teilweise. "
-                    f"Polygone dürfen sich berühren oder ganz ineinander "
-                    f"liegen, aber nicht teilweise überlappen.", (namen[i], namen[j]))
+                    T("{a} und {b} überlappen sich teilweise. Polygone dürfen sich berühren oder "
+                      "ganz ineinander liegen, aber nicht teilweise überlappen.",
+                      a=namen[i], b=namen[j]), (namen[i], namen[j]))
             if b is Beziehung.ERSTES_IM_ZWEITEN:
                 enthaelt[j][i] = True
             elif b is Beziehung.ZWEITES_IM_ERSTEN:
@@ -598,12 +598,12 @@ def stablinie(
     """
     laenge = math.hypot(bis[0] - von[0], bis[1] - von[1])
     if laenge <= TOLERANZ:
-        raise GeometrieFehler("Die Stablinie hat keine Länge.")
+        raise GeometrieFehler(T("Die Stablinie hat keine Länge."))
     if wert <= 0:
         raise GeometrieFehler({
-            Linienart.FLAECHE: "Die Stahlfläche der Linie muss grösser als null sein.",
-            Linienart.ANZAHL: "Die Stabzahl der Linie muss grösser als null sein.",
-            Linienart.TEILUNG: "Die Teilung der Linie muss grösser als null sein.",
+            Linienart.FLAECHE: T("Die Stahlfläche der Linie muss grösser als null sein."),
+            Linienart.ANZAHL: T("Die Stabzahl der Linie muss grösser als null sein."),
+            Linienart.TEILUNG: T("Die Teilung der Linie muss grösser als null sein."),
         }[art])
     if art is Linienart.FLAECHE:
         return Stablinie(von=von, bis=bis, laenge=laenge, felder=0,
@@ -612,12 +612,12 @@ def stablinie(
     frei = (0 if starteisen else 1) + (0 if endeisen else 1)
     if art is Linienart.ANZAHL:
         if wert != int(wert):
-            raise GeometrieFehler("Die Stabzahl der Linie muss ganz sein.")
+            raise GeometrieFehler(T("Die Stabzahl der Linie muss ganz sein."))
         felder = int(wert) - 1 + frei
         if felder < 1:
             raise GeometrieFehler(
-                "Ein einzelner Stab kann nicht zugleich am Anfang und am Ende "
-                "liegen. Starteisen oder Endeisen ausschalten.")
+                T("Ein einzelner Stab kann nicht zugleich am Anfang und am Ende liegen. "
+                  "Starteisen oder Endeisen ausschalten."))
     else:
         felder = max(1, _halb_auf(laenge / wert))
 
@@ -625,7 +625,7 @@ def stablinie(
     letzter = felder if endeisen else felder - 1
     if letzter < erster:
         raise GeometrieFehler(
-            "Auf der Linie bleibt kein Stab: ein Feld, beide Enden frei.")
+            T("Auf der Linie bleibt kein Stab: ein Feld, beide Enden frei."))
     punkte = tuple(
         (von[0] + (bis[0] - von[0]) * k / felder,
          von[1] + (bis[1] - von[1]) * k / felder)

@@ -50,16 +50,16 @@ from opencivil.querschnitt.geometrie import TOLERANZ, Punkt, flaeche, tiefen
 
 #: Warum ein Schnitt nichts abtrennt -- Satzteile ohne Punkt, fuer die
 #: Zeichnung und die Herleitung.
-OHNE_LAENGE = "er hat keine Länge"
-OHNE_MATERIAL = "er trennt nirgends Material von Material – er muss durch den Querschnitt gehen"
+OHNE_LAENGE = T("er hat keine Länge")
+OHNE_MATERIAL = T("er trennt nirgends Material von Material – er muss durch den Querschnitt gehen")
 NICHT_GETRENNT = (T("der Teil auf der Seite des Pfeils hängt noch ausserhalb der Strecke am Rest "
                     "– sie muss ganz durch den Querschnitt gehen"))
 
 
 #: Wie eine Richtung im Bild heisst, je Achtel des Kreises ab y, gegen den
 #: Uhrzeigersinn -- z zeigt nach oben.
-RICHTUNGEN = ("nach rechts", "nach rechts oben", "nach oben", "nach links oben", "nach links",
-              "nach links unten", "nach unten", "nach rechts unten")
+RICHTUNGEN = (T("nach rechts"), T("nach rechts oben"), T("nach oben"), T("nach links oben"),
+              T("nach links"), T("nach links unten"), T("nach unten"), T("nach rechts unten"))
 
 
 @dataclass(frozen=True)

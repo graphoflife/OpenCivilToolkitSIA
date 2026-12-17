@@ -558,7 +558,7 @@ class Querschnitt:
             for v in {min(alle), max(alle)}:
                 grenzen.append(Dehnungsgrenze(arm=v, eps_min=-math.inf,
                                               eps_max=EPS_ZUG_OHNE_GRENZE,
-                                              name="Rand ohne Bewehrung"))
+                                              name=T("Rand ohne Bewehrung")))
         return grenzen, beton, fliessen
 
     # -- Der Faecher ----------------------------------------------------------

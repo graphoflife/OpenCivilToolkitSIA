@@ -178,6 +178,10 @@ class Herleitungsteil(Prozedur):
         return self.schreiben(p)
 
 
+#: Wie die beiden Gitter der Torsion in ihrer Tabelle heissen.
+GITTER = {"grob": T("grob"), "fein": T("fein")}
+
+
 class Querschnittsanalyse(Rechenobjekt):
     """Ein gezeichneter Querschnitt, fertig fuer das Rechenwerk und die Nachweise."""
 
@@ -379,10 +383,9 @@ class Querschnittsanalyse(Rechenobjekt):
 
     def aufbau_protokollieren(self, p: Protokoll) -> Dict[str, Groesse]:
         p.erklaerung(
-            "Der Querschnitt ist gezeichnet: Polygone, jedes mit seinem Material. "
-            "Liegt ein Polygon ganz in einem anderen, ersetzt es dieses dort – "
-            "eine Aussparung nimmt die Fläche weg. y zeigt nach rechts, z nach "
-            "oben; alle Masse in Millimetern.")
+            T("Der Querschnitt ist gezeichnet: Polygone, jedes mit seinem Material. Liegt ein "
+              "Polygon ganz in einem anderen, ersetzt es dieses dort – eine Aussparung nimmt die "
+              "Fläche weg. y zeigt nach rechts, z nach oben; alle Masse in Millimetern."))
         if any(f.herkunft for f in self.flaechen):
             p.erklaerung(profillage.IM_BERICHT)
         p.ansatz(
@@ -390,12 +393,12 @@ class Querschnittsanalyse(Rechenobjekt):
             r"y_S = \frac{1}{6A} \sum_i (y_i + y_{i+1})\, c_i \qquad "
             r"z_S = \frac{1}{6A} \sum_i (z_i + z_{i+1})\, c_i \qquad "
             r"c_i = y_i\, z_{i+1} - y_{i+1}\, z_i",
-            titel="Fläche und Schwerpunkt eines Polygons (Satz von Gauss)")
+            titel=T("Fläche und Schwerpunkt eines Polygons (Satz von Gauss)"))
         p.ansatz(
             r"I_y = \frac{1}{12} \sum_i (z_i^2 + z_i z_{i+1} + z_{i+1}^2)\, c_i - A\, z_S^2"
             r"\qquad I_z = \frac{1}{12} \sum_i (y_i^2 + y_i y_{i+1} + y_{i+1}^2)\, c_i"
             r" - A\, y_S^2",
-            titel="Trägheitsmomente eines Polygons, bezogen auf den Schwerpunkt")
+            titel=T("Trägheitsmomente eines Polygons, bezogen auf den Schwerpunkt"))
 
         zeilen = []
         for i, f in enumerate(self.flaechen):
@@ -409,10 +412,10 @@ class Querschnittsanalyse(Rechenobjekt):
                 Mathe(_zehntel(w.y_S)), Mathe(_zehntel(w.z_S)),
             ])
         p.tabelle(
-            kopf=[T("Polygon"), T("Material"), "liegt in", T("Ecken"),
+            kopf=[T("Polygon"), T("Material"), T("liegt in"), T("Ecken"),
                   Mathe(r"\pm A\ [\mathrm{mm}^2]"), Mathe(r"y_S\ [\mathrm{mm}]"),
                   Mathe(r"z_S\ [\mathrm{mm}]")],
-            zeilen=zeilen, titel="Polygone des Querschnitts", ausrichtung="lllrrrr")
+            zeilen=zeilen, titel=T("Polygone des Querschnitts"), ausrichtung="lllrrrr")
 
         b = self.brutto
         werte = {
@@ -441,32 +444,32 @@ class Querschnittsanalyse(Rechenobjekt):
         t = torsion(z.punkte, z.traegt, z.eltern)
         p.titel(T("Torsionsträgheitsmoment"))
         p.erklaerung(
-            "Für ein beliebiges Polygon gibt es keine Formel für I_T. Gerechnet wird mit der "
-            "Spannungsfunktion φ von Prandtl, auf einem Gitter: seine Linien laufen durch jede "
-            "waagrechte und lotrechte Kante, je Zelle gibt es einen Wert, und eine schräge "
-            "Kante wird zwischen zwei Zellmitten genau geschnitten. Am Rand eines Hohlraums "
-            "ist φ fest, und hinaus fliesst so viel, wie der Hohlraum Fläche hat. Der Fehler "
-            "fällt mit dem Quadrat der Zellgrösse; ein zweites Gitter, jede Zelle halbiert, "
-            "hebt ihn heraus.")
+            T("Für ein beliebiges Polygon gibt es keine Formel für I_T. Gerechnet wird mit der "
+              "Spannungsfunktion φ von Prandtl, auf einem Gitter: seine Linien laufen durch jede "
+              "waagrechte und lotrechte Kante, je Zelle gibt es einen Wert, und eine schräge "
+              "Kante wird zwischen zwei Zellmitten genau geschnitten. Am Rand eines Hohlraums ist"
+              " φ fest, und hinaus fliesst so viel, wie der Hohlraum Fläche hat. Der Fehler fällt"
+              " mit dem Quadrat der Zellgrösse; ein zweites Gitter, jede Zelle halbiert, hebt ihn"
+              " heraus."))
         p.annahme(T("I_T nach St. Venant am Bruttoquerschnitt, ungerissen und ohne Bewehrung, "
                     "numerisch aus der Spannungsfunktion von Prandtl (nach Vorgabe, nicht "
                     "nachgeschlagen)."))
         p.ansatz(formeltext((r"\nabla^2 \phi = -2 \qquad \phi = 0 \ ", als_text(T("am Rand")),
                              r" \qquad \oint_k \frac{\partial \phi}{\partial n}\, ds = -2\, A_k")),
-                 titel="Spannungsfunktion von Prandtl; am Rand des Hohlraums k ist φ = φ_k",
+                 titel=T("Spannungsfunktion von Prandtl; am Rand des Hohlraums k ist φ = φ_k"),
                  name="Spannungsfunktion von Prandtl")
         p.ansatz(r"I_T = 2 \int_A \phi\, dA + 2 \sum_k \phi_k\, A_k",
-                 titel="Torsionsträgheitsmoment aus der Spannungsfunktion")
+                 titel=T("Torsionsträgheitsmoment aus der Spannungsfunktion"))
         p.tabelle(
-            kopf=["Gitter", "Zellen", "mit Material", Mathe(r"A_k\ [\mathrm{mm}^2]"),
+            kopf=[T("Gitter"), T("Zellen"), T("mit Material"), Mathe(r"A_k\ [\mathrm{mm}^2]"),
                   Mathe(r"I_T\ [10^6\,\mathrm{mm}^4]")],
-            zeilen=[[name, Mathe(rf"{lauf.spalten} \times {lauf.zeilen}"),
+            zeilen=[[GITTER[name], Mathe(rf"{lauf.spalten} \times {lauf.zeilen}"),
                      Mathe(f"{lauf.zellen}"),
                      Mathe(", ".join(f"{a:.0f}" for a in lauf.hohlraeume))
                      if lauf.hohlraeume else "–",
                      Mathe(f"{lauf.I_T * 1e-6:.1f}")]
                     for name, lauf in (("grob", t.grob), ("fein", t.fein))],
-            titel="Die beiden Gitter", ausrichtung="lrrrr")
+            titel=T("Die beiden Gitter"), ausrichtung="lrrrr")
         werte = Zwischenwerte(self.d_torsion.id)
         grob, fein = (werte.wert(name, rf"I_{{T,{name}}}",
                                  Groesse.aus_si(lauf.I_T * 1e-12, MIO_MM4))
@@ -474,7 +477,7 @@ class Querschnittsanalyse(Rechenobjekt):
         groesse = Groesse.aus_si(t.I_T * 1e-12, MIO_MM4)
         p.formel(self.d_torsion.belegen(groesse), r"\frac{4 \cdot @fein - @grob}{3}",
                  {"fein": fein, "grob": grob},
-                 titel="Torsionsträgheitsmoment, nach Richardson aus beiden Gittern")
+                 titel=T("Torsionsträgheitsmoment, nach Richardson aus beiden Gittern"))
         return {self.d_torsion.id: groesse}
 
     def _bewehrung_protokollieren(self, p: Protokoll) -> float:
@@ -486,14 +489,14 @@ class Querschnittsanalyse(Rechenobjekt):
                       titel=T("Profilblech"), ausrichtung="lllr")
         staebe = [g for g in self.bewehrungselemente if g not in self.bleche]
         if not staebe:
-            p.text("Kein Betonstahl gezeichnet." if self.spannglieder or self.bleche
-                   else "Keine Bewehrung gezeichnet.")
+            p.text(T("Kein Betonstahl gezeichnet.") if self.spannglieder or self.bleche
+                   else T("Keine Bewehrung gezeichnet."))
             return 0.0
         p.ansatz(r"s = \frac{L}{m} \qquad m = \mathrm{runde}\left(\frac{L}{s_{gewählt}}\right)",
-                 titel="Teilung einer Stablinie: gleiche Felder, auf die Länge gerundet")
+                 titel=T("Teilung einer Stablinie: gleiche Felder, auf die Länge gerundet"))
         if any(g.verschmiert and not g.fiktiv for g in staebe):
             p.ansatz(r"A_s = \frac{L}{s} \cdot \frac{\pi\, \varnothing^2}{4}",
-                     titel="Verschmierte Stäbe: ⌀ im Abstand s über die Länge L",
+                     titel=T("Verschmierte Stäbe: ⌀ im Abstand s über die Länge L"),
                      name="Verschmierte Stahlfläche aus Stäben")
         zeilen = [[g.name, g.lage, g.menge, g.stahl.name, Mathe(f"{g.flaeche:.0f}")]
                   for g in staebe]
@@ -504,7 +507,7 @@ class Querschnittsanalyse(Rechenobjekt):
 
     def _waende_protokollieren(self, p: Protokoll) -> None:
         p.ansatz(r"\frac{A_{sw}}{s} = \frac{n \cdot \pi\, \varnothing^2 / 4}{s}",
-                 titel="Bügelquerschnitt je Länge einer Schubwand (n Schnitte)")
+                 titel=T("Bügelquerschnitt je Länge einer Schubwand (n Schnitte)"))
         zeilen = []
         for w in self.waende:
             zeilen.append([
@@ -610,7 +613,8 @@ class Querschnittsanalyse(Rechenobjekt):
             gesetz_protokollieren(p, e, gruppe, w.gesetz, self.wahl, basis)
         self.gliedgesetze_protokollieren(
             p, e, werkstoffe, self.wahl, basis=basis,
-            titel=lambda g: f"Werkstoffgesetz {g.name}, {self.wahl.satz(g.stahl).beschriftung}")
+            titel=lambda g: T("Werkstoffgesetz {name}, {rechenart}", name=g.name,
+                              rechenart=self.wahl.satz(g.stahl).beschriftung))
 
     def gliedgesetze_protokollieren(self, p: Protokoll, e: Eingaben,
                                     werkstoffe: Sequence[Werkstoff], wahl: Rechenwahl, *,
