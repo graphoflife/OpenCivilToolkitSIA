@@ -68,7 +68,7 @@ from typing import Dict, List, Mapping, Optional, Sequence, Tuple
 
 from opencivil.core.berechnung import Ausfuehrung, Berechnung, Eingabebezug, Eingaben
 from opencivil.core.einheiten import EINHEITSLOS, KN, KNM, M, MM, S, Groesse, fest
-from opencivil.core.latex import Mathe, Zelle, als_text
+from opencivil.core.latex import Mathe, Zelle, als_text, formeltext
 from opencivil.core.nachweis import (
     NICHT_FUEHRBAR, OHNE_EINWIRKUNG, UNBESCHRAENKT, Nachweis, NachweisUrteil, Vergleich, grad_def,
 )
@@ -308,7 +308,8 @@ class Gebaeude(Rechenobjekt):
         for i, geschoss in enumerate(self.geschosse, start=1):
             for gruppe in JE_GESCHOSS:
                 for f in gruppe.fuer(geschoss):
-                    self._vorgabe(f.nummeriert(i), f"{GESCHOSS} {i}: {geschoss.name}",
+                    self._vorgabe(f.nummeriert(i),
+                                  T("Geschoss {nummer}: {name}", nummer=i, name=geschoss.name),
                                   getattr(geschoss, f.kurz))
         for kennung, daten in self.kerne.items():
             self.kernrechnungen[kennung] = Kern(f"{self.id}.kern.{kennung}", daten,
@@ -862,8 +863,8 @@ def angaben(gebaeude: Gebaeude, werte: Dict[str, Wert]) -> GleichungBlock:
              rf"\gamma_f = {fest(s.bauwerksklasse.gamma_f, 1)}"]
     unten += [rf"q_{r} = {fest(werte[gebaeude.id_von(f'q_{r}')].groesse.si, 1)}"
               for r in RICHTUNGEN if gebaeude.id_von(f"q_{r}") in werte]
-    return GleichungBlock(latex=(r"\begin{aligned} & " + oben + r" \\ & "
-                                 + r" \qquad ".join(unten) + r" \end{aligned}"),
+    return GleichungBlock(latex=formeltext((r"\begin{aligned} & ", oben, r" \\ & ",
+                                            r" \qquad ".join(unten), r" \end{aligned}")),
                           titel=T("Angaben zum Gebäude"))
 
 
