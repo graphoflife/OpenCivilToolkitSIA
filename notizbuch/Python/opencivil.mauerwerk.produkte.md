@@ -1,5 +1,5 @@
 ---
-erzeugt: 86d5b3270456
+erzeugt: 08c05337b4df
 art: modul
 tags: [modul]
 ---
@@ -94,18 +94,12 @@ def lager(self) -> Tuple[float, ...]
 class Murfor
 ```
 
-Ein Typ Murfor, feuerverzinkt: Breite und Längsdraht in m, Gewicht in kg/m.
+Ein Typ Murfor, feuerverzinkt: Breite und Längsdraht in m, Gewicht in
+kg/m. Sein Name, «Murfor 5/100», steht im Satz der Stückliste.
 
 - `breite: float`
 - `draht: float`
 - `gewicht: float`
-
-#### Murfor.name
-
-```python
-@property
-def name(self) -> str
-```
 
 ### Zeile
 

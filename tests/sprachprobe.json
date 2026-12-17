@@ -5,11 +5,11 @@
    "oberflaeche": 0
   },
   "bericht jeder nachweis": {
-   "herleitung": 1742,
+   "herleitung": 1452,
    "oberflaeche": 0
   },
   "bericht startbeispiel": {
-   "herleitung": 80,
+   "herleitung": 72,
    "oberflaeche": 0
   },
   "claude arten": {
@@ -522,7 +522,7 @@
   },
   "claude rechnen": {
    "herleitung": 0,
-   "oberflaeche": 2
+   "oberflaeche": 0
   },
   "claude sandbox_zuruecksetzen": {
    "herleitung": 0,
@@ -545,11 +545,11 @@
    "oberflaeche": 0
   },
   "rechnen jeder nachweis": {
-   "herleitung": 1784,
+   "herleitung": 1514,
    "oberflaeche": 0
   },
   "rechnen startbeispiel": {
-   "herleitung": 116,
+   "herleitung": 61,
    "oberflaeche": 0
   }
  },
@@ -581,7 +581,7 @@
   "opencivil/decke/geometrie.py": 1,
   "opencivil/decke/rechnung.py": 1,
   "opencivil/durchstanzen/flaeche.py": 2,
-  "opencivil/durchstanzen/produkte.py": 3,
+  "opencivil/durchstanzen/produkte.py": 1,
   "opencivil/durchstanzen/schnitt.py": 4,
   "opencivil/durchstanzen/stufen.py": 1,
   "opencivil/ergebnis.py": 2,
@@ -598,7 +598,7 @@
   "opencivil/material/holz.py": 1,
   "opencivil/material/mauerwerk.py": 1,
   "opencivil/mauerwerk/nachweise.py": 1,
-  "opencivil/mauerwerk/produkte.py": 6,
+  "opencivil/mauerwerk/produkte.py": 5,
   "opencivil/mauerwerk/scheibe.py": 1,
   "opencivil/mcp/server.py": 1,
   "opencivil/mcp/werkzeuge.py": 64,

@@ -2847,7 +2847,7 @@ $$
 R_{a,d,Z} = \frac{\eta_a \cdot R_{a,k,Z}}{\gamma_{M,a}} = \frac{0.7 \cdot 1085\,\mathrm{kN}}{1.6} = 475\,\mathrm{kN}
 $$
 
-#### Äusserer Widerstand – Tragsicherheit
+#### External resistance – Tragsicherheit
 
 **Action against resistance in compression**
 
@@ -3021,7 +3021,7 @@ $$
 
 > **Note:** Flexural buckling is not verified. A slender pile that is not, or only weakly, embedded laterally – in very soft soil, free above the soil surface –, can buckle (SIA 267:2013, 9.5.1.1).
 
-#### Innerer Widerstand – Tragsicherheit
+#### Internal resistance – Tragsicherheit
 
 **Action against resistance in compression**
 
@@ -5345,7 +5345,7 @@ $$
 **Pile data**
 
 $$
-\begin{aligned} & \text{Bohrpfahl} \qquad D = 900\,\mathrm{mm} \qquad L = 12\,\mathrm{m} \qquad t_K = 1.5\,\mathrm{m} \qquad t_w = 3\,\mathrm{m} \\ & n = 12 \qquad \varnothing_l = 20\,\mathrm{mm} \qquad c = 75\,\mathrm{mm} \qquad \varnothing_w = 10\,\mathrm{mm} \qquad s_w = 150\,\mathrm{mm} \qquad \eta_i = 0.8 \qquad \text{Berechnung} \qquad \eta_a = 0.7 \end{aligned}
+\begin{aligned} & \text{Bored pile} \qquad D = 900\,\mathrm{mm} \qquad L = 12\,\mathrm{m} \qquad t_K = 1.5\,\mathrm{m} \qquad t_w = 3\,\mathrm{m} \\ & n = 12 \qquad \varnothing_l = 20\,\mathrm{mm} \qquad c = 75\,\mathrm{mm} \qquad \varnothing_w = 10\,\mathrm{mm} \qquad s_w = 150\,\mathrm{mm} \qquad \eta_i = 0.8 \qquad \text{Calculation} \qquad \eta_a = 0.7 \end{aligned}
 $$
 
 **Resistances**
@@ -5384,7 +5384,7 @@ $$
 **Building data**
 
 $$
-\begin{aligned} & \text{Zone Z1b, Baugrund C, BWK I} \\ & a_{gd} = 0.8\ \mathrm{m/s^2} \qquad \gamma_f = 1.0 \qquad q_x = 1.5 \qquad q_y = 1.5 \end{aligned}
+\begin{aligned} & \text{Zone Z1b, subsoil class C, structure class I} \\ & a_{gd} = 0.8\ \mathrm{m/s^2} \qquad \gamma_f = 1.0 \qquad q_x = 1.5 \qquad q_y = 1.5 \end{aligned}
 $$
 
 **Equivalent static forces**

@@ -1,5 +1,5 @@
 ---
-erzeugt: 8b8d7b4e2996
+erzeugt: c1d383ff55ec
 art: modul
 tags: [modul]
 ---
@@ -54,6 +54,15 @@ Die Lasten selbst beschreibt [[opencivil.mauerwerk.modell|modell]].
 SI: N, m und N·m; Druck positiv.
 
 ## Inhalt
+
+### auflagername
+
+```python
+def auflagername(oeffnung: str, seite: str) -> str
+```
+
+Wie ein Sturzauflager heisst, «O1 links»: als Satz, deutsch derselbe
+Text, mit dem Teilflächen und Lastabtrag es finden.
 
 ### Abtrag
 

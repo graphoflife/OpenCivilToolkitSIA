@@ -1,5 +1,5 @@
 ---
-erzeugt: 6d0be334ddbe
+erzeugt: f112bf22a850
 art: modul
 tags: [modul]
 ---
@@ -166,8 +166,8 @@ umschliessen die gestützte Fläche ausserhalb des Pilzes
 
 ## Konstanten
 
-- `QUELLE_ANCOPLUS = 'AncoTech, Gutachten Muttoni / Fernández Ruiz 2007 (07-A05-R1c) und P…` – Woher die Regeln von ancoPLUS stammen – so steht es in der Herleitung.
-- `QUELLE_ZEUS = 'AncoTech, Preisliste ZEUS 12.2018'`
+- `QUELLE_ANCOPLUS = T('AncoTech, Gutachten Muttoni / Fernández Ruiz 2007 (07-A05-R1c) und…` – Woher die Regeln von ancoPLUS stammen – so steht es in der Herleitung, in der Sprache der Seite; Namen, Jahr und Nummer bleiben.
+- `QUELLE_ZEUS = T('AncoTech, Preisliste ZEUS 12.2018')`
 - `QUELLE_HDB = 'Leviat, Produktinformation Technik Halfen HDB, 09/2026'`
 - `ANKERTYPEN = (Element(0.01, 0.125, 0.295, 'X'), Element(0.012, 0.125, 0.315, 'A'),…` – Die Typen von ancoPLUS mit ihren Höhen h_A (Preisliste ancoPLUS, S. 6). Bei 22, 25 und 28 mm nennt die Liste mehrere Buchstaben und für 25/28 auch 26/30 mm; genommen ist der erste Buchstabe und der kleinere Durchmesser.
 - `ANKER_JE_LEISTE = range(2, 10)` – So viele Anker trägt eine Leiste – nur ganze Elemente sind lieferbar.

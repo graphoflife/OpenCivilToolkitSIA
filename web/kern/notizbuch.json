@@ -9610,6 +9610,7 @@
       "art": "modul",
       "kurz": "wie die Lasten einer Wand zu ihren Pfeilern kommen.",
       "stichworte": [
+        "auflagername",
         "Abtrag",
         "Abtrag.je_pfeiler",
         "leer",
@@ -9759,7 +9760,6 @@
         "Sturzbrett.name",
         "Sturzbrett.lager",
         "Murfor",
-        "Murfor.name",
         "Zeile",
         "Stueckliste",
         "Stueckliste.quellen",
