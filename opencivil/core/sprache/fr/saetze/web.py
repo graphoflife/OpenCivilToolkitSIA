@@ -326,10 +326,6 @@ SAETZE: Dict[str, str] = {
         "[Querkraft:Le] et [Torsion:le] ne sont pas vérifiés → [Schubfluss:aucun].",
     "Richtung {r}: {vergleich}{urteil}{grad} (39).":
         "Direction {r} : {vergleich}{urteil}{grad} (39).",
-    "Schlaff: gerechnet unter der Mitte – dort ist die Setzung am grössten (Kap. 8.10).":
-        (
-            "Souple : calculé sous le centre – c’est là que [Setzung:le] est le plus grand (Kap. "
-            "8.10)."),
     (
         "Schnitt an der Stufe von {bereich} ({farbe}) im Abstand {abstand} ausserhalb des "
         "Bereichs, mit {d_v} der dünneren Platte."):
@@ -357,13 +353,6 @@ SAETZE: Dict[str, str] = {
             "[Steg:des] ; [Schnitt:le] qui l’entoure (en violet) se trouve {abstand} plus à "
             "l’extérieur. [Widerstand:Le] de [Stahlpilz:le] elle-même est confirmée par le "
             "fabricant."),
-    (
-        "Starr: gerechnet im Punkt K, {x} längs {L} und {y} längs {B} von einer Ecke – seine "
-        "Setzung ist die mittlere des Fundaments (Kap. 8.10, Bild 8.15)."):
-        (
-            "Rigide : calculé au point K, {x} le long de {L} et {y} le long de {B} depuis "
-            "[Ecke:un] – son [Setzung:sg] est [Setzung:le] moyen de [Fundament:le] (Kap. 8.10, "
-            "figure 8.15)."),
     (
         "Tragsicherheit, mit {E_sd}; der Kopf eingespannt. Die Tiefe z ab Terrain, die Querkraft H"
         " in Richtung von y, das Moment dreht wie H über dem Kopf."):
@@ -422,4 +411,15 @@ SAETZE: Dict[str, str] = {
     "{stellung}, η_w = {eta_w:g}": "{stellung}, η_w = {eta_w:g}",
     "η_t = {eta:g}: stossartig, {beispiele} ({referenz})":
         "η_t = {eta:g} : de type choc, {beispiele} ({referenz})",
+    "Schlaff: gerechnet unter der Mitte – dort ist die Setzung am grössten (Kap. 8.10).":
+        (
+            "Souple : calculé sous le centre – c’est là que [Setzung:le] est le plus grand (chap. "
+            "8.10)."),
+    (
+        "Starr: gerechnet im Punkt K, {x} längs {L} und {y} längs {B} von einer Ecke – seine "
+        "Setzung ist die mittlere des Fundaments (Kap. 8.10, Bild 8.15)."):
+        (
+            "Rigide : calculé au point K, {x} le long de {L} et {y} le long de {B} depuis "
+            "[Ecke:un] – son [Setzung:sg] est [Setzung:le] moyen de [Fundament:le] (chap. 8.10, "
+            "figure 8.15)."),
 }

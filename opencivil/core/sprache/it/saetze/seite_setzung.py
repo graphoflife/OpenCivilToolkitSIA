@@ -6,8 +6,6 @@ from typing import Dict
 SAETZE: Dict[str, str] = {
     "Bezeichnung der Schicht": "Designazione dello strato",
     "Modul der Erstbelastung – rechnet mit q_E": "Modulo di primo caricamento – calcola con q_E",
-    "Modul der Wiederbelastung – rechnet mit q_W; grob das 8- bis 10-Fache von M_E (Kap. 5.3)":
-        "Modulo di ricarico – calcola con q_W; circa 8–10 × M_E (Kap. 5.3)",
     "Pressung aus Erstbelastung: was darüber hinausgeht":
         "Pressione da primo caricamento: ciò che va oltre",
     (
@@ -21,14 +19,6 @@ SAETZE: Dict[str, str] = {
     "die Seiten der Lastfläche": "i lati della superficie caricata",
     "gerechnet im Punkt K, 0.13 L und 0.13 B von einer Ecke (Bild 8.15): die mittlere Setzung":
         "calcolato nel punto K, a 0.13 L e 0.13 B da [Ecke:un] (figura 8.15): [Setzung:il] medio",
-    "gerechnet unter der Mitte: die grösste Setzung (Kap. 8.10)":
-        "calcolato sotto il centro: [Setzung:il] massimo (Kap. 8.10)",
-    (
-        "je Bauwerk festzulegen, eine allgemeine Zahl gibt es nicht (SIA 267:2013, 8.5.4.1; Kap. "
-        "8.12)"):
-        (
-            "da fissare per ogni [Bauwerk:sg], non esiste un valore generale (SIA 267:2013, "
-            "8.5.4.1; Kap. 8.12)"),
     "jede Schicht wird in gleich dicke Teilschichten geteilt, höchstens so dick":
         (
             "ogni strato viene diviso in sottostrati di uguale spessore, al massimo di questo "
@@ -40,4 +30,14 @@ SAETZE: Dict[str, str] = {
             "[Fundamentsohle:dal] verso il basso; sotto l’ultimo, [Baugrund:il] è considerato "
             "incomprimibile"),
     "{nummer}. Schicht unter der Sohle": "Strato {nummer} sotto [Fundamentsohle:il]",
+    "Modul der Wiederbelastung – rechnet mit q_W; grob das 8- bis 10-Fache von M_E (Kap. 5.3)":
+        "Modulo di ricarico – calcola con q_W; circa 8–10 × M_E (cap. 5.3)",
+    "gerechnet unter der Mitte: die grösste Setzung (Kap. 8.10)":
+        "calcolato sotto il centro: [Setzung:il] massimo (cap. 8.10)",
+    (
+        "je Bauwerk festzulegen, eine allgemeine Zahl gibt es nicht (SIA 267:2013, 8.5.4.1; Kap. "
+        "8.12)"):
+        (
+            "da fissare per ogni [Bauwerk:sg], non esiste un valore generale (SIA 267:2013, "
+            "8.5.4.1; cap. 8.12)"),
 }

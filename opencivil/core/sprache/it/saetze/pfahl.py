@@ -420,13 +420,6 @@ SAETZE: Dict[str, str] = {
             "libera di ruotare: [Moment:un] in testa è [Einwirkung:un]; incastrata, ad esempio in "
             "un plinto rigido su [Pfahl:pl]: la testa non ruota, [Moment:il] in quel punto è una "
             "reazione"),
-    (
-        "für die Federn: am Mantel {knapp_buch_cassan_mantel}·E, am Fuss "
-        "{knapp_buch_cassan_fuss}·E (Cassan, Kap. 12.8), quer E/D (SIA 267:2013, (53))"):
-        (
-            "per le molle: sul fusto {knapp_buch_cassan_mantel}·E, al piede "
-            "{knapp_buch_cassan_fuss}·E (Cassan, Kap. 12.8), trasversalmente E/D (SIA 267:2013, "
-            "(53))"),
     "höchstens {Grundlage.BERECHNUNG.eta_grenze:.1f}: R_tr,k wird immer gerechnet":
         "al massimo {Grundlage.BERECHNUNG.eta_grenze:.1f}: R_tr,k è sempre calcolato",
     "höchstens {grenze:.1f} {fuer}": "al massimo {grenze:.1f} {fuer}",
@@ -450,7 +443,6 @@ SAETZE: Dict[str, str] = {
             "a nessuna profondità la reazione del terreno dei profili può superare "
             "[Erdwiderstand:il] p_E,d = η_a,tr·p_E,k/{GAMMA_M_QUER:.1f} (SIA 267:2013, 9.5.4.5)"),
     "innerer Widerstand": "[Widerstand:sg] interna",
-    "q_b,k aus der Schicht am Fuss (Kap. 12.5)": "q_b,k dallo strato al piede (Kap. 12.5)",
     "q_b,k eingegeben, etwa aus dem geotechnischen Bericht":
         "q_b,k inserito, ad esempio [Bericht:dal] geotecnica",
     (
@@ -511,8 +503,6 @@ SAETZE: Dict[str, str] = {
         "[Widerstand:Sg] esterna trasversale, [Bemessungswert:sg]",
     "Äusserer, Bemessungswert": "Esterna, [Bemessungswert:sg]",
     "Äusserer, charakteristisch": "Esterna, caratteristica",
-    "Örtliches Abscheren: 2/3 von φ'_k und c'_k (Kap. 9.2.7, 12.5)":
-        "[Schub:Sg] locale: 2/3 di φ'_k e c'_k (Kap. 9.2.7, 12.5)",
     "Überdeckung der Wendel": "[Betonüberdeckung:Sg] della spirale",
     "äusserer Widerstand": "[Widerstand:sg] esterna",
     "örtlich": "locale",
@@ -1053,4 +1043,18 @@ SAETZE: Dict[str, str] = {
             "controlla solo la reazione del terreno."),
     "Querschnitt der Wendel: sie kreuzt den Schnitt zweimal":
         "[Querschnitt:Sg] della spirale: essa taglia la [Schnitt:sg] in due punti",
+    (
+        "für die Federn: am Mantel {knapp_buch_cassan_mantel}·E, am Fuss "
+        "{knapp_buch_cassan_fuss}·E (Cassan, Kap. 12.8), quer E/D (SIA 267:2013, (53))"):
+        (
+            "per le molle: sul fusto {knapp_buch_cassan_mantel}·E, al piede "
+            "{knapp_buch_cassan_fuss}·E (Cassan, cap. 12.8), trasversalmente E/D (SIA 267:2013, "
+            "(53))"),
+    "q_b,k aus der Schicht am Fuss (Kap. 12.5)": "q_b,k dallo strato al piede (cap. 12.5)",
+    "Örtliches Abscheren: 2/3 von φ'_k und c'_k (Kap. 9.2.7, 12.5)":
+        "[Schub:Sg] locale: 2/3 di φ'_k e c'_k (cap. 9.2.7, 12.5)",
+    "N_Ed ≤ R_a,d und N_Ed ≤ R_i,d": "N_Ed ≤ R_a,d e N_Ed ≤ R_i,d",
+    "eingegeben": "inserito",
+    "q_s,k = K · σ'_v · tan δ oder α · s_u,k ({kap})":
+        "q_s,k = K · σ'_v · tan δ o α · s_u,k ({kap})",
 }

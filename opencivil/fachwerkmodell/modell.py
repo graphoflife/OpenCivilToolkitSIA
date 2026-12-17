@@ -52,7 +52,7 @@ class Halt(Wahl):
 
     @property
     def beschriftung(self) -> str:
-        return {Halt.XY: "x und y", Halt.X: "nur x", Halt.Y: "nur y"}[self]
+        return {Halt.XY: T("x und y"), Halt.X: T("nur x"), Halt.Y: T("nur y")}[self]
 
     @property
     def erklaerung(self) -> str:

@@ -1,5 +1,5 @@
 ---
-erzeugt: ec62911f72b0
+erzeugt: c63eeb94b6cd
 art: modul
 tags: [modul]
 ---
@@ -368,7 +368,7 @@ Die Schichten, wie man sie im Schnitt sieht: Tiefe, M_E-Werte und ihr Beitrag zu
 - `KAP_TABELLE = 'Kap. 8.3, Tabelle 8.4'`
 - `KAP_EINFLUSSTIEFE = 'Kap. 8.4'`
 - `KAP_WIEDERBELASTUNG = 'Kap. 8.5'`
-- `KAP_STEIFIGKEIT = T('Kap. 8.10, Bild 8.15')`
+- `KAP_STEIFIGKEIT = 'Kap. 8.10, Bild 8.15'`
 - `MODUL = MN_PRO_M2.latex` – Die Einheit der M_E-Werte in den Köpfen der Tabellen.
 - `VORGABEN = (Gruppe(T('Fundament'), lambda: (Feld('B', 'B', M, T('Breite des Fund…` – Die Vorgaben der Setzung, je Kasten der Herleitung und Karte der Maske ([[opencivil.core.vorgaben]]).
 - `_MODUL = 'Kap. 5.3, 8.5; SIA 267:2013, 5.3.2.8'` – Im Gebrauch ohne Partialfaktor (SIA 267:2013, 5.3.2.8): M_E, wie gemessen.

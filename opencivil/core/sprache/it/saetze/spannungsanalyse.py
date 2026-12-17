@@ -463,4 +463,8 @@ SAETZE: Dict[str, str] = {
         (
             "già [Normalkraft:il] da solo provoca [Riss:un] [Querschnitt:nel] – senza [Moment:sg] "
             "non c’è E_eq."),
+    "Aus N und M": "Da N e M",
+    "Normalkraft-Dehnungs-Linie": "Curva [Normalkraft:sg]–[Dehnung:sg]",
+    "ε oben/unten": "ε sopra/sotto",
+    "Momenten-Krümmungs-Linie": "Curva [Moment:sg]–[Krümmung:sg]",
 }

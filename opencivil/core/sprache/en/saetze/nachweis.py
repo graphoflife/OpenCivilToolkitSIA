@@ -362,8 +362,6 @@ SAETZE: Dict[str, str] = {
         "[Moment:Sg] [Widerstand:sg] at N_Ed = 0, tension at top",
     "Momentenwiderstand bei N_Ed = 0, Zug unten":
         "[Moment:Sg] [Widerstand:sg] at N_Ed = 0, tension at bottom",
-    "Momentenwiderstand bei N_Ed = 0, Zug {seite}":
-        "[Moment:Sg] [Widerstand:sg] at N_Ed = 0, tension {seite}",
     "Momentenwiderstand bei N_Ed = 0, {seite.beschriftung}":
         "[Moment:Sg] [Widerstand:sg] at N_Ed = 0, {seite.beschriftung}",
     "Momentenwiderstand bei N_Ed = {n_ed:.1f} kN":
@@ -591,8 +589,6 @@ SAETZE: Dict[str, str] = {
     "am gezeichneten Querschnitt": "on the drawn [Querschnitt:sg]",
     "am gezeichneten Querschnitt, {klasse}": "on the drawn [Querschnitt:sg], {klasse}",
     "am wirksamen Querschnitt": "on the effective [Querschnitt:sg]",
-    "bis zur weitesten Faser, ohne Kippen{mit}, {klasse}":
-        "to the outermost fibre, without [Kippen:sg]{mit}, {klasse}",
     "bis {bd.SCHLANKHEIT:g} muss die Durchbiegung nicht gerechnet werden":
         "up to {bd.SCHLANKHEIT:g} the [Durchbiegung:sg] need not be calculated",
     (
@@ -763,7 +759,6 @@ SAETZE: Dict[str, str] = {
             "[Bewehrungslage:sg] {lagen} has none."),
     "Beiwert der Gesteinskörnung": "Aggregate factor",
     "Beiwert für den Querkraftwiderstand": "Factor for the [Querkraftwiderstand:sg]",
-    "Bewehrungsgehalt {seite}": "[Bewehrung:Sg] ratio at {seite}",
     "Bewehrungsmass je Kubikmeter Beton, ohne Bügel":
         "[Bewehrung:Sg] quantity per cubic metre of [Beton:sg], without [Bügel:pl]",
     "Biegung im Holz": "[Biegung:Sg] in [Holz:sg]",
@@ -985,8 +980,6 @@ SAETZE: Dict[str, str] = {
     "Widerstand bei festgehaltenem {lauf.name}_Ed": "[Widerstand:Sg] at fixed {lauf.name}_Ed",
     "Widerstand bei festgehaltenem {lauf.name}_Ed = {_k_fest} {lauf.einheit.beschriftung}":
         "[Widerstand:Sg] at fixed {lauf.name}_Ed = {_k_fest} {lauf.einheit.beschriftung}",
-    "Wirksame Durchbiegung, Zug {fall.zugseite}":
-        "Effective [Durchbiegung:sg], tension at {fall.zugseite}",
     "Wirksame Höhe (Einlage nicht massgebend)":
         "Effective [Schub:sg] depth (embedded item not governing)",
     "Zu N und M gibt es keine Gleichgewichtslage: der Querschnitt nimmt sie nicht auf.":
@@ -3025,17 +3018,11 @@ SAETZE: Dict[str, str] = {
             "sought; its [Krümmung:sg] gives the next [Ausmitte:sg]. The iteration starts with "
             "e_2d = 0, i.e. without [Verformung:sg]."),
     "Zug im Holz": "Tension in [Holz:sg]",
-    "Zug {fall.zugseite} ohne x-Bewehrung → kein Vergrösserungsfaktor, kein Nachweis.":
-        (
-            "Tension {fall.zugseite} without [Bewehrung:sg] in x → no amplification factor, no "
-            "[Nachweis:sg]."),
     "Zugehöriges Moment": "Associated [Moment:sg]",
     "Zugfestigkeit des Dübels, höchstens 500 N/mm²":
         "[Zugfestigkeit:Sg] of the [Dübel:sg], at most 500 N/mm²",
     "Zugrichtung n = ({n[0]:.3f}; {n[1]:.3f}), {winkel:.1f}° gegen die y-Achse":
         "Tension direction n = ({n[0]:.3f}; {n[1]:.3f}), {winkel:.1f}° to the y [Achse:sg]",
-    "Zugseite ({zugseite_aus_moment_m_ed}) ohne Bewehrung → kein d, V_Rd = 0.":
-        "Tension side ({zugseite_aus_moment_m_ed}) without [Bewehrung:sg] → no d, V_Rd = 0.",
     "Zugspannung": "Tensile [Spannung:sg]",
     "Zugwiderstand der Bewehrung": "Tensile [Widerstand:sg] of the [Bewehrung:sg]",
     "Zugwiderstand der Lage": "Tensile [Widerstand:sg] of the layer",
@@ -3374,4 +3361,17 @@ SAETZE: Dict[str, str] = {
     "Vergrösserungsfaktor, {zug}": "Amplification factor, {zug}",
     "Schwerpunkt der gezogenen Bewehrung, {zug}":
         "[Schwerpunkt:Sg] of the [Zugbewehrung:sg], {zug}",
+    "Bewehrungsgehalt unten": "[Bewehrung:Sg] ratio at bottom",
+    "Bewehrungsgehalt oben": "[Bewehrung:Sg] ratio at top",
+    "{zug} ohne x-Bewehrung → kein Vergrösserungsfaktor, kein Nachweis.":
+        "{zug} without x [Bewehrung:sg] → no amplification factor, no [Nachweis:sg].",
+    "Wirksame Durchbiegung, {zug}": "Effective [Durchbiegung:sg], {zug}",
+    "Zugseite (unten) ohne Bewehrung → kein d, V_Rd = 0.":
+        "Tension side (bottom) without [Bewehrung:sg] → no d, V_Rd = 0.",
+    "Zugseite (oben) ohne Bewehrung → kein d, V_Rd = 0.":
+        "Tension side (top) without [Bewehrung:sg] → no d, V_Rd = 0.",
+    "bis zur weitesten Faser, ohne Kippen, mit k_h, {klasse}":
+        "to the outermost fibre, without [Kippen:sg], with k_h, {klasse}",
+    "bis zur weitesten Faser, ohne Kippen, {klasse}":
+        "to the outermost fibre, without [Kippen:sg], {klasse}",
 }

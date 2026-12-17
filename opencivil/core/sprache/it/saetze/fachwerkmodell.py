@@ -270,4 +270,7 @@ SAETZE: Dict[str, str] = {
             "costa fino al fattore {neben:g} rispetto a una al suo interno. La stessa "
             "ottimizzazione lineare della Ground Structure sceglie le forze in [Gleichgewicht:sg] "
             "con il V minimo."),
+    "x und y": "x e y",
+    "nur x": "solo x",
+    "nur y": "solo y",
 }

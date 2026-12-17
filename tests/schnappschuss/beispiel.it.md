@@ -291,7 +291,7 @@ $$
 \end{aligned}
 $$
 
-#### Momento positivo (Trazione in basso)
+#### Momento positivo (trazione in basso)
 
 **Altezza statica dello strato inferiore, dal bordo superiore compresso**
 
@@ -357,7 +357,7 @@ $$
 \end{aligned}
 $$
 
-#### Momento negativo (Trazione in alto)
+#### Momento negativo (trazione in alto)
 
 **Altezza statica dello strato superiore, dal bordo inferiore compresso**
 
@@ -541,7 +541,7 @@ $$
 d_{2,x} = z_{2,x} = 243.1\,\mathrm{mm}
 $$
 
-**Percentuale di armatura unten** *(SIA 262:2025, 4.4.3.2.5, (104))*
+**Percentuale di armatura in basso** *(SIA 262:2025, 4.4.3.2.5, (104))*
 
 $$
 \rho_{u} = \frac{A_{s,2,x}}{b \cdot d_{2,x}} = \frac{2450\,\mathrm{mm}^{2}}{1000\,\mathrm{mm} \cdot 243.1\,\mathrm{mm}} = 0.01008
@@ -553,19 +553,19 @@ $$
 d_{3,x,g} = h - z_{3,x,g} = 300\,\mathrm{mm} - 53\,\mathrm{mm} = 247\,\mathrm{mm}
 $$
 
-**Percentuale di armatura oben** *(SIA 262:2025, 4.4.3.2.5, (104))*
+**Percentuale di armatura in alto** *(SIA 262:2025, 4.4.3.2.5, (104))*
 
 $$
 \rho_{o} = \frac{A_{s,3,x,g}}{b \cdot d_{3,x,g}} = \frac{754\,\mathrm{mm}^{2}}{1000\,\mathrm{mm} \cdot 247\,\mathrm{mm}} = 0.00305
 $$
 
-**Percentuale di armatura del lato opposto, Trazione in basso** *(SIA 262:2025, 4.4.3.2.5, (104))*
+**Percentuale di armatura del lato opposto, trazione in basso** *(SIA 262:2025, 4.4.3.2.5, (104))*
 
 $$
 \rho'_{u} = \frac{A_{s,3,x,g}}{b \cdot d_{2,x}} = \frac{754\,\mathrm{mm}^{2}}{1000\,\mathrm{mm} \cdot 243.1\,\mathrm{mm}} = 0.0031
 $$
 
-**Fattore di amplificazione, Trazione in basso** *(SIA 262:2025, 4.4.3.2.5, (104))*
+**Fattore di amplificazione, trazione in basso** *(SIA 262:2025, 4.4.3.2.5, (104))*
 
 $$
 \begin{aligned}
@@ -575,13 +575,13 @@ $$
 \end{aligned}
 $$
 
-**Percentuale di armatura del lato opposto, Trazione in alto** *(SIA 262:2025, 4.4.3.2.5, (104))*
+**Percentuale di armatura del lato opposto, trazione in alto** *(SIA 262:2025, 4.4.3.2.5, (104))*
 
 $$
 \rho'_{o} = \frac{A_{s,2,x}}{b \cdot d_{3,x,g}} = \frac{2450\,\mathrm{mm}^{2}}{1000\,\mathrm{mm} \cdot 247\,\mathrm{mm}} = 0.00992
 $$
 
-**Fattore di amplificazione, Trazione in alto** *(SIA 262:2025, 4.4.3.2.5, (104))*
+**Fattore di amplificazione, trazione in alto** *(SIA 262:2025, 4.4.3.2.5, (104))*
 
 $$
 \begin{aligned}
@@ -597,7 +597,7 @@ $$
 
 #### Deformazione – Feld
 
-**Freccia efficace, trazione unten** *(SIA 262:2025, 4.4.3.2.5, (104))*
+**Freccia efficace, trazione in basso** *(SIA 262:2025, 4.4.3.2.5, (104))*
 
 $$
 w_{eff} = \omega_w \cdot w = 4.18 \cdot 3.5\,\mathrm{mm} = 14.6\,\mathrm{mm}
@@ -755,25 +755,25 @@ I vertici provengono dal calcolo manuale per la sicurezza strutturale – esso c
 
 #### Flessione e sforzo normale
 
-**Momento resistente con N\_Ed = 0, trazione unten**
+**Momento resistente con N\_Ed = 0, trazione in basso**
 
 $$
 M_{Rd}^{+}(N_{Ed} = 0) = M_{Rd}(N_{Ed}=0)^{+} = 230.6\,\mathrm{kNm}
 $$
 
-**Altezza della zona compressa relativa con N\_Ed = 0, Trazione in basso**
+**Altezza della zona compressa relativa con N\_Ed = 0, trazione in basso**
 
 $$
 \left(x/d\right)^{+} = \frac{x^{+}}{d_{2,x}} = \frac{62.7\,\mathrm{mm}}{243.1\,\mathrm{mm}} = 0.258
 $$
 
-**Momento resistente con N\_Ed = 0, trazione oben**
+**Momento resistente con N\_Ed = 0, trazione in alto**
 
 $$
 M_{Rd}^{-}(N_{Ed} = 0) = M_{Rd}(N_{Ed}=0)^{-} = -78.3\,\mathrm{kNm}
 $$
 
-**Altezza della zona compressa relativa con N\_Ed = 0, Trazione in alto**
+**Altezza della zona compressa relativa con N\_Ed = 0, trazione in alto**
 
 $$
 \left(x/d\right)^{-} = \frac{x^{-}}{d_{3,x}} = \frac{19.3\,\mathrm{mm}}{247\,\mathrm{mm}} = 0.078
@@ -814,7 +814,7 @@ $$
 \end{aligned}
 $$
 
-**Baricentro dell’armatura tesa, Trazione in basso**
+**Baricentro dell’armatura tesa, trazione in basso**
 
 $$
 \begin{aligned}
@@ -1215,25 +1215,25 @@ $$
 
 #### Flessione e sforzo normale
 
-**Momento resistente con N\_Ed = 0, Trazione in basso**
+**Momento resistente con N\_Ed = 0, trazione in basso**
 
 $$
 M_{y,Rd}^{+}(N_{Ed} = 0) = 211.8\,\mathrm{kNm}
 $$
 
-**Altezza della zona compressa relativa con N\_Ed = 0, Trazione in basso**
+**Altezza della zona compressa relativa con N\_Ed = 0, trazione in basso**
 
 $$
 \left(x/d\right)_{y}^{+} = \frac{x}{d} = \frac{70.6\,\mathrm{mm}}{550\,\mathrm{mm}} = 0.128
 $$
 
-**Momento resistente con N\_Ed = 0, Trazione in alto**
+**Momento resistente con N\_Ed = 0, trazione in alto**
 
 $$
 M_{y,Rd}^{-}(N_{Ed} = 0) = -56.1\,\mathrm{kNm}
 $$
 
-**Altezza della zona compressa relativa con N\_Ed = 0, Trazione in alto**
+**Altezza della zona compressa relativa con N\_Ed = 0, trazione in alto**
 
 $$
 \left(x/d\right)_{y}^{-} = \frac{x}{d} = \frac{42.2\,\mathrm{mm}}{550\,\mathrm{mm}} = 0.077
@@ -1465,25 +1465,25 @@ $$
 
 #### Flessione e sforzo normale
 
-**Momento resistente con N\_Ed = 0, Trazione in basso**
+**Momento resistente con N\_Ed = 0, trazione in basso**
 
 $$
 M_{y,Rd}^{+}(N_{Ed} = 0) = 65766.6\,\mathrm{kNm}
 $$
 
-**Altezza della zona compressa relativa con N\_Ed = 0, Trazione in basso**
+**Altezza della zona compressa relativa con N\_Ed = 0, trazione in basso**
 
 $$
 \left(x/d\right)_{y}^{+} = \frac{x}{d} = \frac{184.4\,\mathrm{mm}}{8068.6\,\mathrm{mm}} = 0.023
 $$
 
-**Momento resistente con N\_Ed = 0, Trazione in alto**
+**Momento resistente con N\_Ed = 0, trazione in alto**
 
 $$
 M_{y,Rd}^{-}(N_{Ed} = 0) = -65766.6\,\mathrm{kNm}
 $$
 
-**Altezza della zona compressa relativa con N\_Ed = 0, Trazione in alto**
+**Altezza della zona compressa relativa con N\_Ed = 0, trazione in alto**
 
 $$
 \left(x/d\right)_{y}^{-} = \frac{x}{d} = \frac{184.4\,\mathrm{mm}}{8068.6\,\mathrm{mm}} = 0.023
@@ -2129,7 +2129,7 @@ $$
 \end{aligned}
 $$
 
-> **Ipotesi:** Il terreno è omogeneo fino a H\_Gl sotto il piano di posa della fondazione, come presuppone il libro (Kap. 9.2.10). In presenza di strati, SIA 267:2013, 8.4.4.1, ammette valori mediati con prudenza sugli strati interessati dalla rottura.
+> **Ipotesi:** Il terreno è omogeneo fino a H\_Gl sotto il piano di posa della fondazione, come presuppone il libro (cap. 9.2.10). In presenza di strati, SIA 267:2013, 8.4.4.1, ammette valori mediati con prudenza sugli strati interessati dalla rottura.
 
 **Sovrapressione litostatica alla quota del piano di posa della fondazione, acqua sotterranea più profonda** *(cap. 9.2.8)*
 
@@ -4197,25 +4197,25 @@ $$
 \omega_w = \frac{w}{w_c} = \frac{1 - 20 \cdot \rho'}{10 \cdot \rho^{0.7}} \cdot \left(0.75 + 0.1 \cdot \varphi\right) \cdot \left(\frac{h}{d}\right)^{3} \qquad \rho = \frac{A_s}{b \cdot d} \qquad \rho' = \frac{A_s'}{b \cdot d}
 $$
 
-**Percentuale di armatura unten** *(SIA 262:2025, 4.4.3.2.5, (104))*
+**Percentuale di armatura in basso** *(SIA 262:2025, 4.4.3.2.5, (104))*
 
 $$
 \rho_{u} = \frac{A_{s,2,x}}{b \cdot d_{2,x}}
 $$
 
-**Percentuale di armatura del lato opposto, Trazione in basso** *(SIA 262:2025, 4.4.3.2.5, (104))*
+**Percentuale di armatura del lato opposto, trazione in basso** *(SIA 262:2025, 4.4.3.2.5, (104))*
 
 $$
 \rho'_{u} = \frac{A_{s,3,x,g}}{b \cdot d_{2,x}}
 $$
 
-**Fattore di amplificazione, Trazione in basso** *(SIA 262:2025, 4.4.3.2.5, (104))*
+**Fattore di amplificazione, trazione in basso** *(SIA 262:2025, 4.4.3.2.5, (104))*
 
 $$
 \omega_w = \frac{1 - 20 \cdot \rho'_{u}}{10 \cdot \rho_{u}^{0.7}} \cdot \left(0.75 + 0.1 \cdot \varphi\right) \cdot \left(\frac{h}{d_{2,x}}\right)^{3}
 $$
 
-**Freccia efficace, trazione unten** *(SIA 262:2025, 4.4.3.2.5, (104))*
+**Freccia efficace, trazione in basso** *(SIA 262:2025, 4.4.3.2.5, (104))*
 
 $$
 w_{eff} = \omega_w \cdot w
@@ -4277,7 +4277,7 @@ Ciò che la sezione riprende, senza riferimento a un caso di carico: la quantit�
 
 Ogni carico da solo, senza sforzo normale, ripartito sulle pareti di taglio come nella verifica. La ripartizione è lineare: una parete con resistenza V\_Rd, sulla quale per carico unitario cade la forza V₁, porta V\_Rd/V₁. È determinante la parete che raggiunge per prima la sua resistenza.
 
-**Altezza della zona compressa relativa con N\_Ed = 0, Trazione in basso**
+**Altezza della zona compressa relativa con N\_Ed = 0, trazione in basso**
 
 $$
 \left(x/d\right)^{+} = \frac{x^{+}}{d_{2,x}}
@@ -5222,14 +5222,14 @@ $$
 | :--- | :--- | ---: |
 | Quantità di armatura | $\mu_s$ | $123\,\mathrm{kg}/\mathrm{m}^{3}$ |
 | Altezza dei distanziatori | $h_{Dist}$ | $176\,\mathrm{mm}$ |
-| Fattore di amplificazione, Trazione in basso | $\omega_w$ | $4.18$ |
-| Fattore di amplificazione, Trazione in alto | $\omega_w'$ | $7.86$ |
-| Momento resistente, trazione sotto | $M_{Rd}^{+}(N_{Ed} = 0)$ | $230.6\,\mathrm{kNm}$ |
-| Momento resistente, trazione sopra | $M_{Rd}^{-}(N_{Ed} = 0)$ | $-78.3\,\mathrm{kNm}$ |
+| Fattore di amplificazione, trazione in basso | $\omega_w$ | $4.18$ |
+| Fattore di amplificazione, trazione in alto | $\omega_w'$ | $7.86$ |
+| Momento resistente, trazione in basso | $M_{Rd}^{+}(N_{Ed} = 0)$ | $230.6\,\mathrm{kNm}$ |
+| Momento resistente, trazione in alto | $M_{Rd}^{-}(N_{Ed} = 0)$ | $-78.3\,\mathrm{kNm}$ |
 | Resistenza a trazione | $N_{Rd}^{+}(M_{Ed} = 0)$ | $748.8\,\mathrm{kN}$ |
 | Resistenza a compressione | $N_{Rd}^{-}(M_{Ed} = 0)$ | $-6000\,\mathrm{kN}$ |
-| Altezza della zona compressa relativa, Trazione in basso | $\left(x/d\right)^{+}$ | $0.258$ |
-| Altezza della zona compressa relativa, Trazione in alto | $\left(x/d\right)^{-}$ | $0.078$ |
+| Altezza della zona compressa relativa, trazione in basso | $\left(x/d\right)^{+}$ | $0.258$ |
+| Altezza della zona compressa relativa, trazione in alto | $\left(x/d\right)^{-}$ | $0.078$ |
 | Resistenza al taglio senza staffe, massima | $V_{Rd,max}$ | $266.3\,\mathrm{kN}/\mathrm{m}$ |
 | Resistenza al taglio senza staffe, minima con armatura elastica | $V_{Rd,min}$ | $162.9\,\mathrm{kN}/\mathrm{m}$ |
 
@@ -5262,14 +5262,14 @@ $$
 | Indicatore | Simbolo | Valore |
 | :--- | :--- | ---: |
 | Quantità di armatura | $\mu_s$ | $51\,\mathrm{kg}/\mathrm{m}^{3}$ |
-| Momento resistente, Trazione in basso | $M_{y,Rd}^{+}(N_{Ed} = 0)$ | $211.8\,\mathrm{kNm}$ |
-| Momento resistente, Trazione in alto | $M_{y,Rd}^{-}(N_{Ed} = 0)$ | $-56.1\,\mathrm{kNm}$ |
+| Momento resistente, trazione in basso | $M_{y,Rd}^{+}(N_{Ed} = 0)$ | $211.8\,\mathrm{kNm}$ |
+| Momento resistente, trazione in alto | $M_{y,Rd}^{-}(N_{Ed} = 0)$ | $-56.1\,\mathrm{kNm}$ |
 | Momento resistente, trazione a sinistra | $M_{z,Rd}^{+}(N_{Ed} = 0)$ | $60.8\,\mathrm{kNm}$ |
 | Momento resistente, trazione a destra | $M_{z,Rd}^{-}(N_{Ed} = 0)$ | $-60.8\,\mathrm{kNm}$ |
 | Resistenza a trazione | $N_{Rd}^{+}$ | $508.1\,\mathrm{kN}$ |
 | Resistenza a compressione | $N_{Rd}^{-}$ | $-4044.1\,\mathrm{kN}$ |
-| Altezza della zona compressa relativa, Trazione in basso | $\left(x/d\right)_{y}^{+}$ | $0.128$ |
-| Altezza della zona compressa relativa, Trazione in alto | $\left(x/d\right)_{y}^{-}$ | $0.077$ |
+| Altezza della zona compressa relativa, trazione in basso | $\left(x/d\right)_{y}^{+}$ | $0.128$ |
+| Altezza della zona compressa relativa, trazione in alto | $\left(x/d\right)_{y}^{-}$ | $0.077$ |
 | Altezza della zona compressa relativa, trazione a sinistra | $\left(x/d\right)_{z}^{+}$ | $0.25$ |
 | Altezza della zona compressa relativa, trazione a destra | $\left(x/d\right)_{z}^{-}$ | $0.25$ |
 | Resistenza al taglio in z | $V_{z,Rd}$ | $394.3\,\mathrm{kN}$ |
@@ -5285,14 +5285,14 @@ Nessuna verifica eseguita.
 | Indicatore | Simbolo | Valore |
 | :--- | :--- | ---: |
 | Quantità di armatura | $\mu_s$ | $48\,\mathrm{kg}/\mathrm{m}^{3}$ |
-| Momento resistente, Trazione in basso | $M_{y,Rd}^{+}(N_{Ed} = 0)$ | $65766.6\,\mathrm{kNm}$ |
-| Momento resistente, Trazione in alto | $M_{y,Rd}^{-}(N_{Ed} = 0)$ | $-65766.6\,\mathrm{kNm}$ |
+| Momento resistente, trazione in basso | $M_{y,Rd}^{+}(N_{Ed} = 0)$ | $65766.6\,\mathrm{kNm}$ |
+| Momento resistente, trazione in alto | $M_{y,Rd}^{-}(N_{Ed} = 0)$ | $-65766.6\,\mathrm{kNm}$ |
 | Momento resistente, trazione a sinistra | $M_{z,Rd}^{+}(N_{Ed} = 0)$ | $79089.7\,\mathrm{kNm}$ |
 | Momento resistente, trazione a destra | $M_{z,Rd}^{-}(N_{Ed} = 0)$ | $-79089.7\,\mathrm{kNm}$ |
 | Resistenza a trazione | $N_{Rd}^{+}$ | $13375\,\mathrm{kN}$ |
 | Resistenza a compressione | $N_{Rd}^{-}$ | $-111689.7\,\mathrm{kN}$ |
-| Altezza della zona compressa relativa, Trazione in basso | $\left(x/d\right)_{y}^{+}$ | $0.023$ |
-| Altezza della zona compressa relativa, Trazione in alto | $\left(x/d\right)_{y}^{-}$ | $0.023$ |
+| Altezza della zona compressa relativa, trazione in basso | $\left(x/d\right)_{y}^{+}$ | $0.023$ |
+| Altezza della zona compressa relativa, trazione in alto | $\left(x/d\right)_{y}^{-}$ | $0.023$ |
 | Altezza della zona compressa relativa, trazione a sinistra | $\left(x/d\right)_{z}^{+}$ | $0.021$ |
 | Altezza della zona compressa relativa, trazione a destra | $\left(x/d\right)_{z}^{-}$ | $0.021$ |
 
@@ -5553,14 +5553,14 @@ Tutte le verifiche eseguite sono soddisfatte.
 | Altezza dei distanziatori (dal lato superiore dello strato inferiore interno al lato inferiore dello strato superiore interno) | $h_{Dist}$ | $176$ | mm | calcolato |
 | Dimensione massima dell’elemento annegato (larghezza o altezza) | $e_{Einlage}$ | $0$ | mm | Valore predefinito |
 | Spessore della piastra | $h$ | $300$ | mm | Valore predefinito |
-| Momento resistente con N\_Ed = 0, trazione sopra | $M_{Rd}^{-}(N_{Ed} = 0)$ | $-78.3$ | kNm | calcolato |
-| Momento resistente con N\_Ed = 0, trazione sotto | $M_{Rd}^{+}(N_{Ed} = 0)$ | $230.6$ | kNm | calcolato |
+| Momento resistente con N\_Ed = 0, trazione in alto | $M_{Rd}^{-}(N_{Ed} = 0)$ | $-78.3$ | kNm | calcolato |
+| Momento resistente con N\_Ed = 0, trazione in basso | $M_{Rd}^{+}(N_{Ed} = 0)$ | $230.6$ | kNm | calcolato |
 | Resistenza a compressione con M\_Ed = 0 | $N_{Rd}^{-}(M_{Ed} = 0)$ | $-6000$ | kN | calcolato |
 | Resistenza a trazione con M\_Ed = 0 | $N_{Rd}^{+}(M_{Ed} = 0)$ | $748.8$ | kN | calcolato |
 | Resistenza al taglio senza staffe con M\_Ed = 0 e N\_Ed = 0 | $V_{Rd,max}$ | $266.3$ | kN/m | calcolato |
 | Resistenza al taglio senza staffe con M\_Ed = M\_Rd e N\_Ed = 0 | $V_{Rd,min}$ | $162.9$ | kN/m | calcolato |
-| Altezza della zona compressa relativa con N\_Ed = 0, Trazione in alto | $\left(x/d\right)^{-}$ | $0.078$ |  | calcolato |
-| Altezza della zona compressa relativa con N\_Ed = 0, Trazione in basso | $\left(x/d\right)^{+}$ | $0.258$ |  | calcolato |
+| Altezza della zona compressa relativa con N\_Ed = 0, trazione in alto | $\left(x/d\right)^{-}$ | $0.078$ |  | calcolato |
+| Altezza della zona compressa relativa con N\_Ed = 0, trazione in basso | $\left(x/d\right)^{+}$ | $0.258$ |  | calcolato |
 | Sezione di armatura strato 1 Armatura di base | $A_{s,1,y,g}$ | $754$ | mm² | calcolato |
 | Diametro della barra strato 1 Armatura di base | $\varnothing_{1,y,g}$ | $12$ | mm | Valore predefinito |
 | Interasse strato 1 Armatura di base | $s_{1,y,g}$ | $150$ | mm | Valore predefinito |
@@ -5615,8 +5615,8 @@ Tutte le verifiche eseguite sono soddisfatte.
 | Grado di conformità, deformazione – Feld | $\alpha_{eff,w,\text{Feld}}$ | $1.17$ |  | calcolato |
 | Grado di conformità, Coazione a flessione – strato 2 x | $\alpha_{eff,ZB,2,x}$ | $6.49$ |  | calcolato |
 | Grado di conformità, Coazione a flessione – strato 3 x | $\alpha_{eff,ZB,3,x}$ | $2.12$ |  | calcolato |
-| Fattore di amplificazione della freccia, Trazione in alto | $\omega_w'$ | $7.86$ |  | calcolato |
-| Fattore di amplificazione della freccia, Trazione in basso | $\omega_w$ | $4.18$ |  | calcolato |
+| Fattore di amplificazione della freccia, trazione in alto | $\omega_w'$ | $7.86$ |  | calcolato |
+| Fattore di amplificazione della freccia, trazione in basso | $\omega_w$ | $4.18$ |  | calcolato |
 | Area della sezione lorda | $A$ | $180000$ | mm² | calcolato |
 | Area d’acciaio dell’armatura | $A_{s,tot}$ | $1169$ | mm² | calcolato |
 | Momento d’inerzia attorno a y | $I_y$ | $5400$ | ·10⁶ mm⁴ | calcolato |
@@ -5626,9 +5626,9 @@ Tutte le verifiche eseguite sono soddisfatte.
 | Inclinazione minima delle diagonali compresse | $\alpha_{min}$ | $30$ | ° | Valore predefinito |
 | Riduzione della resistenza alla compressione del calcestruzzo nelle diagonali compresse | $k_c$ | $0.55$ |  | Valore predefinito |
 | Momento resistente con N\_Ed = 0, trazione a sinistra | $M_{z,Rd}^{+}(N_{Ed} = 0)$ | $60.8$ | kNm | calcolato |
-| Momento resistente con N\_Ed = 0, Trazione in alto | $M_{y,Rd}^{-}(N_{Ed} = 0)$ | $-56.1$ | kNm | calcolato |
+| Momento resistente con N\_Ed = 0, trazione in alto | $M_{y,Rd}^{-}(N_{Ed} = 0)$ | $-56.1$ | kNm | calcolato |
 | Momento resistente con N\_Ed = 0, trazione a destra | $M_{z,Rd}^{-}(N_{Ed} = 0)$ | $-60.8$ | kNm | calcolato |
-| Momento resistente con N\_Ed = 0, Trazione in basso | $M_{y,Rd}^{+}(N_{Ed} = 0)$ | $211.8$ | kNm | calcolato |
+| Momento resistente con N\_Ed = 0, trazione in basso | $M_{y,Rd}^{+}(N_{Ed} = 0)$ | $211.8$ | kNm | calcolato |
 | Resistenza a compressione con deformazione specifica uniforme | $N_{Rd}^{-}$ | $-4044.1$ | kN | calcolato |
 | Resistenza a trazione con deformazione specifica uniforme | $N_{Rd}^{+}$ | $508.1$ | kN | calcolato |
 | Resistenza alla torsione delle pareti di taglio, da sole | $T_{Rd}$ | $78.9$ | kNm | calcolato |
@@ -5636,28 +5636,28 @@ Tutte le verifiche eseguite sono soddisfatte.
 | Resistenza al taglio in z delle pareti di taglio, da sole | $V_{z,Rd}$ | $394.3$ | kN | calcolato |
 | Quantità di armatura per metro cubo di calcestruzzo | $\mu_s$ | $51$ | kg/m³ | calcolato |
 | Altezza della zona compressa relativa con N\_Ed = 0, trazione a sinistra | $\left(x/d\right)_{z}^{+}$ | $0.25$ |  | calcolato |
-| Altezza della zona compressa relativa con N\_Ed = 0, Trazione in alto | $\left(x/d\right)_{y}^{-}$ | $0.077$ |  | calcolato |
+| Altezza della zona compressa relativa con N\_Ed = 0, trazione in alto | $\left(x/d\right)_{y}^{-}$ | $0.077$ |  | calcolato |
 | Altezza della zona compressa relativa con N\_Ed = 0, trazione a destra | $\left(x/d\right)_{z}^{-}$ | $0.25$ |  | calcolato |
-| Altezza della zona compressa relativa con N\_Ed = 0, Trazione in basso | $\left(x/d\right)_{y}^{+}$ | $0.128$ |  | calcolato |
+| Altezza della zona compressa relativa con N\_Ed = 0, trazione in basso | $\left(x/d\right)_{y}^{+}$ | $0.128$ |  | calcolato |
 | Grado di conformità, duttilità – trazione a sinistra | $\alpha_{eff,x/d,\text{Zug links}}$ | $1.40$ |  | calcolato |
-| Grado di conformità, duttilità – Trazione in alto | $\alpha_{eff,x/d,\text{Zug oben}}$ | $4.56$ |  | calcolato |
+| Grado di conformità, duttilità – trazione in alto | $\alpha_{eff,x/d,\text{Zug oben}}$ | $4.56$ |  | calcolato |
 | Grado di conformità, duttilità – trazione a destra | $\alpha_{eff,x/d,\text{Zug rechts}}$ | $1.40$ |  | calcolato |
-| Grado di conformità, duttilità – Trazione in basso | $\alpha_{eff,x/d,\text{Zug unten}}$ | $2.73$ |  | calcolato |
+| Grado di conformità, duttilità – trazione in basso | $\alpha_{eff,x/d,\text{Zug unten}}$ | $2.73$ |  | calcolato |
 | Grado di conformità, flessione e sforzo normale – Feld | $\alpha_{eff,\text{Feld}}$ | $1.41$ |  | calcolato |
 | Forza di compressione massima sopportabile | $N_{Rd}^{-}$ | $-4044.1$ | kN | calcolato |
 | Forza di trazione massima sopportabile | $N_{Rd}^{+}$ | $508.1$ | kN | calcolato |
 | Grado di conformità, Sforzo normale di fessurazione – sezione intera | $\alpha_{eff,NR}$ | $1.29$ |  | calcolato |
 | Grado di conformità, Tensione nell’acciaio in base all’ampiezza delle fessure – Feld (60 %) | $\alpha_{eff,\sigma,w,\text{Feld (60 \%)}}$ | $2.67$ |  | calcolato |
 | Grado di conformità, rottura fragile – trazione a sinistra | $\alpha_{eff,Riss,\text{Zug links}}$ | $2.45$ |  | calcolato |
-| Grado di conformità, rottura fragile – Trazione in alto | $\alpha_{eff,Riss,\text{Zug oben}}$ | $1.18$ |  | calcolato |
+| Grado di conformità, rottura fragile – trazione in alto | $\alpha_{eff,Riss,\text{Zug oben}}$ | $1.18$ |  | calcolato |
 | Grado di conformità, rottura fragile – trazione a destra | $\alpha_{eff,Riss,\text{Zug rechts}}$ | $2.45$ |  | calcolato |
-| Grado di conformità, rottura fragile – Trazione in basso | $\alpha_{eff,Riss,\text{Zug unten}}$ | $4.46$ |  | calcolato |
+| Grado di conformità, rottura fragile – trazione in basso | $\alpha_{eff,Riss,\text{Zug unten}}$ | $4.46$ |  | calcolato |
 | Grado di conformità, rottura fragile a trazione – sezione intera | $\alpha_{eff,SZ}$ | $1.12$ |  | calcolato |
 | Grado di conformità, forza di taglio e torsione – Feld | $\alpha_{eff,V,\text{Feld}}$ | $1.75$ |  | calcolato |
 | Grado di conformità, Coazione a flessione – trazione a sinistra | $\alpha_{eff,ZB,\text{Zug links}}$ | $2.00$ |  | calcolato |
-| Grado di conformità, Coazione a flessione – Trazione in alto | $\alpha_{eff,ZB,\text{Zug oben}}$ | $1.26$ |  | calcolato |
+| Grado di conformità, Coazione a flessione – trazione in alto | $\alpha_{eff,ZB,\text{Zug oben}}$ | $1.26$ |  | calcolato |
 | Grado di conformità, Coazione a flessione – trazione a destra | $\alpha_{eff,ZB,\text{Zug rechts}}$ | $2.00$ |  | calcolato |
-| Grado di conformità, Coazione a flessione – Trazione in basso | $\alpha_{eff,ZB,\text{Zug unten}}$ | $5.07$ |  | calcolato |
+| Grado di conformità, Coazione a flessione – trazione in basso | $\alpha_{eff,ZB,\text{Zug unten}}$ | $5.07$ |  | calcolato |
 | Baricentro, y | $y_S$ | $150$ | mm | calcolato |
 | Baricentro, z | $z_S$ | $300$ | mm | calcolato |
 | Area della sezione lorda | $A$ | $5000000$ | mm² | calcolato |
@@ -5669,32 +5669,32 @@ Tutte le verifiche eseguite sono soddisfatte.
 | Inclinazione minima delle diagonali compresse | $\alpha_{min}$ | $30$ | ° | Valore predefinito |
 | Riduzione della resistenza alla compressione del calcestruzzo nelle diagonali compresse | $k_c$ | $0.55$ |  | Valore predefinito |
 | Momento resistente con N\_Ed = 0, trazione a sinistra | $M_{z,Rd}^{+}(N_{Ed} = 0)$ | $79089.7$ | kNm | calcolato |
-| Momento resistente con N\_Ed = 0, Trazione in alto | $M_{y,Rd}^{-}(N_{Ed} = 0)$ | $-65766.6$ | kNm | calcolato |
+| Momento resistente con N\_Ed = 0, trazione in alto | $M_{y,Rd}^{-}(N_{Ed} = 0)$ | $-65766.6$ | kNm | calcolato |
 | Momento resistente con N\_Ed = 0, trazione a destra | $M_{z,Rd}^{-}(N_{Ed} = 0)$ | $-79089.7$ | kNm | calcolato |
-| Momento resistente con N\_Ed = 0, Trazione in basso | $M_{y,Rd}^{+}(N_{Ed} = 0)$ | $65766.6$ | kNm | calcolato |
+| Momento resistente con N\_Ed = 0, trazione in basso | $M_{y,Rd}^{+}(N_{Ed} = 0)$ | $65766.6$ | kNm | calcolato |
 | Resistenza a compressione con deformazione specifica uniforme | $N_{Rd}^{-}$ | $-111689.7$ | kN | calcolato |
 | Resistenza a trazione con deformazione specifica uniforme | $N_{Rd}^{+}$ | $13375$ | kN | calcolato |
 | Quantità di armatura per metro cubo di calcestruzzo | $\mu_s$ | $48$ | kg/m³ | calcolato |
 | Altezza della zona compressa relativa con N\_Ed = 0, trazione a sinistra | $\left(x/d\right)_{z}^{+}$ | $0.021$ |  | calcolato |
-| Altezza della zona compressa relativa con N\_Ed = 0, Trazione in alto | $\left(x/d\right)_{y}^{-}$ | $0.023$ |  | calcolato |
+| Altezza della zona compressa relativa con N\_Ed = 0, trazione in alto | $\left(x/d\right)_{y}^{-}$ | $0.023$ |  | calcolato |
 | Altezza della zona compressa relativa con N\_Ed = 0, trazione a destra | $\left(x/d\right)_{z}^{-}$ | $0.021$ |  | calcolato |
-| Altezza della zona compressa relativa con N\_Ed = 0, Trazione in basso | $\left(x/d\right)_{y}^{+}$ | $0.023$ |  | calcolato |
+| Altezza della zona compressa relativa con N\_Ed = 0, trazione in basso | $\left(x/d\right)_{y}^{+}$ | $0.023$ |  | calcolato |
 | Grado di conformità, duttilità – trazione a sinistra | $\alpha_{eff,x/d,\text{Zug links}}$ | $17.06$ |  | calcolato |
-| Grado di conformità, duttilità – Trazione in alto | $\alpha_{eff,x/d,\text{Zug oben}}$ | $15.32$ |  | calcolato |
+| Grado di conformità, duttilità – trazione in alto | $\alpha_{eff,x/d,\text{Zug oben}}$ | $15.32$ |  | calcolato |
 | Grado di conformità, duttilità – trazione a destra | $\alpha_{eff,x/d,\text{Zug rechts}}$ | $17.06$ |  | calcolato |
-| Grado di conformità, duttilità – Trazione in basso | $\alpha_{eff,x/d,\text{Zug unten}}$ | $15.32$ |  | calcolato |
+| Grado di conformità, duttilità – trazione in basso | $\alpha_{eff,x/d,\text{Zug unten}}$ | $15.32$ |  | calcolato |
 | Forza di compressione massima sopportabile | $N_{Rd}^{-}$ | $-111689.7$ | kN | calcolato |
 | Forza di trazione massima sopportabile | $N_{Rd}^{+}$ | $13375$ | kN | calcolato |
 | Grado di conformità, Sforzo normale di fessurazione – sezione intera | $\alpha_{eff,NR}$ | $6.36$ |  | calcolato |
 | Grado di conformità, rottura fragile – trazione a sinistra | $\alpha_{eff,Riss,\text{Zug links}}$ | $5.36$ |  | calcolato |
-| Grado di conformità, rottura fragile – Trazione in alto | $\alpha_{eff,Riss,\text{Zug oben}}$ | $4.68$ |  | calcolato |
+| Grado di conformità, rottura fragile – trazione in alto | $\alpha_{eff,Riss,\text{Zug oben}}$ | $4.68$ |  | calcolato |
 | Grado di conformità, rottura fragile – trazione a destra | $\alpha_{eff,Riss,\text{Zug rechts}}$ | $5.36$ |  | calcolato |
-| Grado di conformità, rottura fragile – Trazione in basso | $\alpha_{eff,Riss,\text{Zug unten}}$ | $4.68$ |  | calcolato |
+| Grado di conformità, rottura fragile – trazione in basso | $\alpha_{eff,Riss,\text{Zug unten}}$ | $4.68$ |  | calcolato |
 | Grado di conformità, rottura fragile a trazione – sezione intera | $\alpha_{eff,SZ}$ | $5.53$ |  | calcolato |
 | Grado di conformità, Coazione a flessione – trazione a sinistra | $\alpha_{eff,ZB,\text{Zug links}}$ | $4.58$ |  | calcolato |
-| Grado di conformità, Coazione a flessione – Trazione in alto | $\alpha_{eff,ZB,\text{Zug oben}}$ | $4.02$ |  | calcolato |
+| Grado di conformità, Coazione a flessione – trazione in alto | $\alpha_{eff,ZB,\text{Zug oben}}$ | $4.02$ |  | calcolato |
 | Grado di conformità, Coazione a flessione – trazione a destra | $\alpha_{eff,ZB,\text{Zug rechts}}$ | $4.58$ |  | calcolato |
-| Grado di conformità, Coazione a flessione – Trazione in basso | $\alpha_{eff,ZB,\text{Zug unten}}$ | $4.02$ |  | calcolato |
+| Grado di conformità, Coazione a flessione – trazione in basso | $\alpha_{eff,ZB,\text{Zug unten}}$ | $4.02$ |  | calcolato |
 | Baricentro, y | $y_S$ | $6000$ | mm | calcolato |
 | Baricentro, z | $z_S$ | $5000$ | mm | calcolato |
 | Larghezza della fondazione | $B$ | $2$ | m | Valore predefinito |

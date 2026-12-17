@@ -469,4 +469,8 @@ SAETZE: Dict[str, str] = {
             "l’analyse [Spannung:sg]-[Dehnung:sg] : non fissurée jusqu’au [Rissmoment:sg], "
             "fissurée au-delà, comptée à partir de [Krümmung:le] sans [Moment:sg]. Il vaut pour EA"
             " et EI de chaque [Stab:sg] avec cette [Querschnitt:sg] et son [Material:sg]."),
+    "Aus N und M": "À partir de N et M",
+    "Normalkraft-Dehnungs-Linie": "Courbe [Normalkraft:sg]–[Dehnung:sg]",
+    "ε oben/unten": "ε haut/bas",
+    "Momenten-Krümmungs-Linie": "Courbe [Moment:sg]–[Krümmung:sg]",
 }

@@ -347,11 +347,11 @@ def _lagerfugen(liste: Stueckliste, wand: Wand, flaeche: Rechteck, t: float) -> 
 
 def _anker(liste: Stueckliste, wand: Wand) -> None:
     """An jedem gehaltenen Rand die Anschlussanker."""
-    raender = [seite for seite, rand in ((T("links"), wand.links), (T("rechts"), wand.rechts))
+    raender = [ort for ort, rand in ((T("Rand links"), wand.links), (T("Rand rechts"), wand.rechts))
                if rand is Seitenrand.GEHALTEN]
-    for seite in raender:
+    for ort in raender:
         liste.zeilen.append(Zeile(
-            produkt=T("Anschlussanker AM, AB oder AS"), ort=T("Rand {seite}", seite=seite),
+            produkt=T("Anschlussanker AM, AB oder AS"), ort=ort,
             masse=f"L = {ANKERLAENGE * 1e3:.0f} mm", menge=T("{ANKER_JE_RAND} Stück",
                                                              ANKER_JE_RAND=ANKER_JE_RAND),
             gewicht=None, quelle=T("Handbuch, S. 30 und 67")))

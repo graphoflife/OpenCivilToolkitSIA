@@ -291,7 +291,7 @@ $$
 \end{aligned}
 $$
 
-#### Positive moment (Tension at bottom)
+#### Positive moment (tension at bottom)
 
 **Effective depth of the bottom layer, from the compressed top edge**
 
@@ -357,7 +357,7 @@ $$
 \end{aligned}
 $$
 
-#### Negative moment (Tension at top)
+#### Negative moment (tension at top)
 
 **Effective depth of the top layer, from the compressed bottom edge**
 
@@ -541,7 +541,7 @@ $$
 d_{2,x} = z_{2,x} = 243.1\,\mathrm{mm}
 $$
 
-**Reinforcement ratio at unten** *(SIA 262:2025, 4.4.3.2.5, (104))*
+**Reinforcement ratio at bottom** *(SIA 262:2025, 4.4.3.2.5, (104))*
 
 $$
 \rho_{u} = \frac{A_{s,2,x}}{b \cdot d_{2,x}} = \frac{2450\,\mathrm{mm}^{2}}{1000\,\mathrm{mm} \cdot 243.1\,\mathrm{mm}} = 0.01008
@@ -553,19 +553,19 @@ $$
 d_{3,x,g} = h - z_{3,x,g} = 300\,\mathrm{mm} - 53\,\mathrm{mm} = 247\,\mathrm{mm}
 $$
 
-**Reinforcement ratio at oben** *(SIA 262:2025, 4.4.3.2.5, (104))*
+**Reinforcement ratio at top** *(SIA 262:2025, 4.4.3.2.5, (104))*
 
 $$
 \rho_{o} = \frac{A_{s,3,x,g}}{b \cdot d_{3,x,g}} = \frac{754\,\mathrm{mm}^{2}}{1000\,\mathrm{mm} \cdot 247\,\mathrm{mm}} = 0.00305
 $$
 
-**Reinforcement ratio of the opposite side, Tension at bottom** *(SIA 262:2025, 4.4.3.2.5, (104))*
+**Reinforcement ratio of the opposite side, tension at bottom** *(SIA 262:2025, 4.4.3.2.5, (104))*
 
 $$
 \rho'_{u} = \frac{A_{s,3,x,g}}{b \cdot d_{2,x}} = \frac{754\,\mathrm{mm}^{2}}{1000\,\mathrm{mm} \cdot 243.1\,\mathrm{mm}} = 0.0031
 $$
 
-**Amplification factor, Tension at bottom** *(SIA 262:2025, 4.4.3.2.5, (104))*
+**Amplification factor, tension at bottom** *(SIA 262:2025, 4.4.3.2.5, (104))*
 
 $$
 \begin{aligned}
@@ -575,13 +575,13 @@ $$
 \end{aligned}
 $$
 
-**Reinforcement ratio of the opposite side, Tension at top** *(SIA 262:2025, 4.4.3.2.5, (104))*
+**Reinforcement ratio of the opposite side, tension at top** *(SIA 262:2025, 4.4.3.2.5, (104))*
 
 $$
 \rho'_{o} = \frac{A_{s,2,x}}{b \cdot d_{3,x,g}} = \frac{2450\,\mathrm{mm}^{2}}{1000\,\mathrm{mm} \cdot 247\,\mathrm{mm}} = 0.00992
 $$
 
-**Amplification factor, Tension at top** *(SIA 262:2025, 4.4.3.2.5, (104))*
+**Amplification factor, tension at top** *(SIA 262:2025, 4.4.3.2.5, (104))*
 
 $$
 \begin{aligned}
@@ -597,7 +597,7 @@ $$
 
 #### Deformation – Feld
 
-**Effective deflection, tension at unten** *(SIA 262:2025, 4.4.3.2.5, (104))*
+**Effective deflection, tension at bottom** *(SIA 262:2025, 4.4.3.2.5, (104))*
 
 $$
 w_{eff} = \omega_w \cdot w = 4.18 \cdot 3.5\,\mathrm{mm} = 14.6\,\mathrm{mm}
@@ -755,25 +755,25 @@ The vertices come from the hand calculation for structural safety – it calcula
 
 #### Bending and axial force
 
-**Moment resistance at N\_Ed = 0, tension unten**
+**Moment resistance at N\_Ed = 0, tension at bottom**
 
 $$
 M_{Rd}^{+}(N_{Ed} = 0) = M_{Rd}(N_{Ed}=0)^{+} = 230.6\,\mathrm{kNm}
 $$
 
-**Relative depth of the compression zone at N\_Ed = 0, Tension at bottom**
+**Relative depth of the compression zone at N\_Ed = 0, tension at bottom**
 
 $$
 \left(x/d\right)^{+} = \frac{x^{+}}{d_{2,x}} = \frac{62.7\,\mathrm{mm}}{243.1\,\mathrm{mm}} = 0.258
 $$
 
-**Moment resistance at N\_Ed = 0, tension oben**
+**Moment resistance at N\_Ed = 0, tension at top**
 
 $$
 M_{Rd}^{-}(N_{Ed} = 0) = M_{Rd}(N_{Ed}=0)^{-} = -78.3\,\mathrm{kNm}
 $$
 
-**Relative depth of the compression zone at N\_Ed = 0, Tension at top**
+**Relative depth of the compression zone at N\_Ed = 0, tension at top**
 
 $$
 \left(x/d\right)^{-} = \frac{x^{-}}{d_{3,x}} = \frac{19.3\,\mathrm{mm}}{247\,\mathrm{mm}} = 0.078
@@ -814,7 +814,7 @@ $$
 \end{aligned}
 $$
 
-**Centroid of the tension reinforcement, Tension at bottom**
+**Centroid of the tension reinforcement, tension at bottom**
 
 $$
 \begin{aligned}
@@ -1215,25 +1215,25 @@ $$
 
 #### Bending and axial force
 
-**Moment resistance at N\_Ed = 0, Tension at bottom**
+**Moment resistance at N\_Ed = 0, tension at bottom**
 
 $$
 M_{y,Rd}^{+}(N_{Ed} = 0) = 211.8\,\mathrm{kNm}
 $$
 
-**Relative depth of the compression zone at N\_Ed = 0, Tension at bottom**
+**Relative depth of the compression zone at N\_Ed = 0, tension at bottom**
 
 $$
 \left(x/d\right)_{y}^{+} = \frac{x}{d} = \frac{70.6\,\mathrm{mm}}{550\,\mathrm{mm}} = 0.128
 $$
 
-**Moment resistance at N\_Ed = 0, Tension at top**
+**Moment resistance at N\_Ed = 0, tension at top**
 
 $$
 M_{y,Rd}^{-}(N_{Ed} = 0) = -56.1\,\mathrm{kNm}
 $$
 
-**Relative depth of the compression zone at N\_Ed = 0, Tension at top**
+**Relative depth of the compression zone at N\_Ed = 0, tension at top**
 
 $$
 \left(x/d\right)_{y}^{-} = \frac{x}{d} = \frac{42.2\,\mathrm{mm}}{550\,\mathrm{mm}} = 0.077
@@ -1465,25 +1465,25 @@ $$
 
 #### Bending and axial force
 
-**Moment resistance at N\_Ed = 0, Tension at bottom**
+**Moment resistance at N\_Ed = 0, tension at bottom**
 
 $$
 M_{y,Rd}^{+}(N_{Ed} = 0) = 65766.6\,\mathrm{kNm}
 $$
 
-**Relative depth of the compression zone at N\_Ed = 0, Tension at bottom**
+**Relative depth of the compression zone at N\_Ed = 0, tension at bottom**
 
 $$
 \left(x/d\right)_{y}^{+} = \frac{x}{d} = \frac{184.4\,\mathrm{mm}}{8068.6\,\mathrm{mm}} = 0.023
 $$
 
-**Moment resistance at N\_Ed = 0, Tension at top**
+**Moment resistance at N\_Ed = 0, tension at top**
 
 $$
 M_{y,Rd}^{-}(N_{Ed} = 0) = -65766.6\,\mathrm{kNm}
 $$
 
-**Relative depth of the compression zone at N\_Ed = 0, Tension at top**
+**Relative depth of the compression zone at N\_Ed = 0, tension at top**
 
 $$
 \left(x/d\right)_{y}^{-} = \frac{x}{d} = \frac{184.4\,\mathrm{mm}}{8068.6\,\mathrm{mm}} = 0.023
@@ -2129,7 +2129,7 @@ $$
 \end{aligned}
 $$
 
-> **Assumption:** The soil is uniform down to H\_Gl below the foundation base, as the book assumes (Kap. 9.2.10). For layered soil, SIA 267:2013, 8.4.4.1, allows cautiously averaged values over the layers affected by the failure.
+> **Assumption:** The soil is uniform down to H\_Gl below the foundation base, as the book assumes (ch. 9.2.10). For layered soil, SIA 267:2013, 8.4.4.1, allows cautiously averaged values over the layers affected by the failure.
 
 **Overburden at the level of the foundation base, groundwater deeper** *(ch. 9.2.8)*
 
@@ -4197,25 +4197,25 @@ $$
 \omega_w = \frac{w}{w_c} = \frac{1 - 20 \cdot \rho'}{10 \cdot \rho^{0.7}} \cdot \left(0.75 + 0.1 \cdot \varphi\right) \cdot \left(\frac{h}{d}\right)^{3} \qquad \rho = \frac{A_s}{b \cdot d} \qquad \rho' = \frac{A_s'}{b \cdot d}
 $$
 
-**Reinforcement ratio at unten** *(SIA 262:2025, 4.4.3.2.5, (104))*
+**Reinforcement ratio at bottom** *(SIA 262:2025, 4.4.3.2.5, (104))*
 
 $$
 \rho_{u} = \frac{A_{s,2,x}}{b \cdot d_{2,x}}
 $$
 
-**Reinforcement ratio of the opposite side, Tension at bottom** *(SIA 262:2025, 4.4.3.2.5, (104))*
+**Reinforcement ratio of the opposite side, tension at bottom** *(SIA 262:2025, 4.4.3.2.5, (104))*
 
 $$
 \rho'_{u} = \frac{A_{s,3,x,g}}{b \cdot d_{2,x}}
 $$
 
-**Amplification factor, Tension at bottom** *(SIA 262:2025, 4.4.3.2.5, (104))*
+**Amplification factor, tension at bottom** *(SIA 262:2025, 4.4.3.2.5, (104))*
 
 $$
 \omega_w = \frac{1 - 20 \cdot \rho'_{u}}{10 \cdot \rho_{u}^{0.7}} \cdot \left(0.75 + 0.1 \cdot \varphi\right) \cdot \left(\frac{h}{d_{2,x}}\right)^{3}
 $$
 
-**Effective deflection, tension at unten** *(SIA 262:2025, 4.4.3.2.5, (104))*
+**Effective deflection, tension at bottom** *(SIA 262:2025, 4.4.3.2.5, (104))*
 
 $$
 w_{eff} = \omega_w \cdot w
@@ -4277,7 +4277,7 @@ What the cross-section resists, without reference to a load case: the reinforcem
 
 Each load alone, without axial force, distributed to the shear walls as in the verification. The distribution is linear: a wall with the resistance V\_Rd that receives the force V₁ under a load of magnitude 1 carries V\_Rd/V₁. The wall that first reaches its resistance governs.
 
-**Relative depth of the compression zone at N\_Ed = 0, Tension at bottom**
+**Relative depth of the compression zone at N\_Ed = 0, tension at bottom**
 
 $$
 \left(x/d\right)^{+} = \frac{x^{+}}{d_{2,x}}
@@ -5222,14 +5222,14 @@ $$
 | :--- | :--- | ---: |
 | Reinforcement quantity | $\mu_s$ | $123\,\mathrm{kg}/\mathrm{m}^{3}$ |
 | Height of the spacers | $h_{Dist}$ | $176\,\mathrm{mm}$ |
-| Amplification factor, Tension at bottom | $\omega_w$ | $4.18$ |
-| Amplification factor, Tension at top | $\omega_w'$ | $7.86$ |
+| Amplification factor, tension at bottom | $\omega_w$ | $4.18$ |
+| Amplification factor, tension at top | $\omega_w'$ | $7.86$ |
 | Moment resistance, tension at bottom | $M_{Rd}^{+}(N_{Ed} = 0)$ | $230.6\,\mathrm{kNm}$ |
 | Moment resistance, tension at top | $M_{Rd}^{-}(N_{Ed} = 0)$ | $-78.3\,\mathrm{kNm}$ |
 | Tensile resistance | $N_{Rd}^{+}(M_{Ed} = 0)$ | $748.8\,\mathrm{kN}$ |
 | Compressive resistance | $N_{Rd}^{-}(M_{Ed} = 0)$ | $-6000\,\mathrm{kN}$ |
-| Relative depth of the compression zone, Tension at bottom | $\left(x/d\right)^{+}$ | $0.258$ |
-| Relative depth of the compression zone, Tension at top | $\left(x/d\right)^{-}$ | $0.078$ |
+| Relative depth of the compression zone, tension at bottom | $\left(x/d\right)^{+}$ | $0.258$ |
+| Relative depth of the compression zone, tension at top | $\left(x/d\right)^{-}$ | $0.078$ |
 | Shear resistance without stirrups, maximum | $V_{Rd,max}$ | $266.3\,\mathrm{kN}/\mathrm{m}$ |
 | Shear resistance without stirrups, minimum with elastic reinforcement | $V_{Rd,min}$ | $162.9\,\mathrm{kN}/\mathrm{m}$ |
 
@@ -5262,14 +5262,14 @@ $$
 | Key figure | Symbol | Value |
 | :--- | :--- | ---: |
 | Reinforcement quantity | $\mu_s$ | $51\,\mathrm{kg}/\mathrm{m}^{3}$ |
-| Moment resistance, Tension at bottom | $M_{y,Rd}^{+}(N_{Ed} = 0)$ | $211.8\,\mathrm{kNm}$ |
-| Moment resistance, Tension at top | $M_{y,Rd}^{-}(N_{Ed} = 0)$ | $-56.1\,\mathrm{kNm}$ |
+| Moment resistance, tension at bottom | $M_{y,Rd}^{+}(N_{Ed} = 0)$ | $211.8\,\mathrm{kNm}$ |
+| Moment resistance, tension at top | $M_{y,Rd}^{-}(N_{Ed} = 0)$ | $-56.1\,\mathrm{kNm}$ |
 | Moment resistance, tension on the left | $M_{z,Rd}^{+}(N_{Ed} = 0)$ | $60.8\,\mathrm{kNm}$ |
 | Moment resistance, tension on the right | $M_{z,Rd}^{-}(N_{Ed} = 0)$ | $-60.8\,\mathrm{kNm}$ |
 | Tensile resistance | $N_{Rd}^{+}$ | $508.1\,\mathrm{kN}$ |
 | Compressive resistance | $N_{Rd}^{-}$ | $-4044.1\,\mathrm{kN}$ |
-| Relative depth of the compression zone, Tension at bottom | $\left(x/d\right)_{y}^{+}$ | $0.128$ |
-| Relative depth of the compression zone, Tension at top | $\left(x/d\right)_{y}^{-}$ | $0.077$ |
+| Relative depth of the compression zone, tension at bottom | $\left(x/d\right)_{y}^{+}$ | $0.128$ |
+| Relative depth of the compression zone, tension at top | $\left(x/d\right)_{y}^{-}$ | $0.077$ |
 | Relative depth of the compression zone, tension on the left | $\left(x/d\right)_{z}^{+}$ | $0.25$ |
 | Relative depth of the compression zone, tension on the right | $\left(x/d\right)_{z}^{-}$ | $0.25$ |
 | Shear resistance in z | $V_{z,Rd}$ | $394.3\,\mathrm{kN}$ |
@@ -5285,14 +5285,14 @@ No verification carried out.
 | Key figure | Symbol | Value |
 | :--- | :--- | ---: |
 | Reinforcement quantity | $\mu_s$ | $48\,\mathrm{kg}/\mathrm{m}^{3}$ |
-| Moment resistance, Tension at bottom | $M_{y,Rd}^{+}(N_{Ed} = 0)$ | $65766.6\,\mathrm{kNm}$ |
-| Moment resistance, Tension at top | $M_{y,Rd}^{-}(N_{Ed} = 0)$ | $-65766.6\,\mathrm{kNm}$ |
+| Moment resistance, tension at bottom | $M_{y,Rd}^{+}(N_{Ed} = 0)$ | $65766.6\,\mathrm{kNm}$ |
+| Moment resistance, tension at top | $M_{y,Rd}^{-}(N_{Ed} = 0)$ | $-65766.6\,\mathrm{kNm}$ |
 | Moment resistance, tension on the left | $M_{z,Rd}^{+}(N_{Ed} = 0)$ | $79089.7\,\mathrm{kNm}$ |
 | Moment resistance, tension on the right | $M_{z,Rd}^{-}(N_{Ed} = 0)$ | $-79089.7\,\mathrm{kNm}$ |
 | Tensile resistance | $N_{Rd}^{+}$ | $13375\,\mathrm{kN}$ |
 | Compressive resistance | $N_{Rd}^{-}$ | $-111689.7\,\mathrm{kN}$ |
-| Relative depth of the compression zone, Tension at bottom | $\left(x/d\right)_{y}^{+}$ | $0.023$ |
-| Relative depth of the compression zone, Tension at top | $\left(x/d\right)_{y}^{-}$ | $0.023$ |
+| Relative depth of the compression zone, tension at bottom | $\left(x/d\right)_{y}^{+}$ | $0.023$ |
+| Relative depth of the compression zone, tension at top | $\left(x/d\right)_{y}^{-}$ | $0.023$ |
 | Relative depth of the compression zone, tension on the left | $\left(x/d\right)_{z}^{+}$ | $0.021$ |
 | Relative depth of the compression zone, tension on the right | $\left(x/d\right)_{z}^{-}$ | $0.021$ |
 
@@ -5559,8 +5559,8 @@ All verifications performed are satisfied.
 | Tensile resistance at M\_Ed = 0 | $N_{Rd}^{+}(M_{Ed} = 0)$ | $748.8$ | kN | calculated |
 | Shear resistance without stirrups at M\_Ed = 0 and N\_Ed = 0 | $V_{Rd,max}$ | $266.3$ | kN/m | calculated |
 | Shear resistance without stirrups at M\_Ed = M\_Rd and N\_Ed = 0 | $V_{Rd,min}$ | $162.9$ | kN/m | calculated |
-| Relative depth of the compression zone at N\_Ed = 0, Tension at top | $\left(x/d\right)^{-}$ | $0.078$ |  | calculated |
-| Relative depth of the compression zone at N\_Ed = 0, Tension at bottom | $\left(x/d\right)^{+}$ | $0.258$ |  | calculated |
+| Relative depth of the compression zone at N\_Ed = 0, tension at top | $\left(x/d\right)^{-}$ | $0.078$ |  | calculated |
+| Relative depth of the compression zone at N\_Ed = 0, tension at bottom | $\left(x/d\right)^{+}$ | $0.258$ |  | calculated |
 | Reinforcement area layer 1 Basic reinforcement | $A_{s,1,y,g}$ | $754$ | mm² | calculated |
 | Bar diameter layer 1 Basic reinforcement | $\varnothing_{1,y,g}$ | $12$ | mm | Default |
 | Bar spacing layer 1 Basic reinforcement | $s_{1,y,g}$ | $150$ | mm | Default |
@@ -5615,8 +5615,8 @@ All verifications performed are satisfied.
 | Degree of compliance, deformation – Feld | $\alpha_{eff,w,\text{Feld}}$ | $1.17$ |  | calculated |
 | Degree of compliance, Restraint in bending – layer 2 x | $\alpha_{eff,ZB,2,x}$ | $6.49$ |  | calculated |
 | Degree of compliance, Restraint in bending – layer 3 x | $\alpha_{eff,ZB,3,x}$ | $2.12$ |  | calculated |
-| Amplification factor of the deflection, Tension at top | $\omega_w'$ | $7.86$ |  | calculated |
-| Amplification factor of the deflection, Tension at bottom | $\omega_w$ | $4.18$ |  | calculated |
+| Amplification factor of the deflection, tension at top | $\omega_w'$ | $7.86$ |  | calculated |
+| Amplification factor of the deflection, tension at bottom | $\omega_w$ | $4.18$ |  | calculated |
 | Area of the gross cross-section | $A$ | $180000$ | mm² | calculated |
 | Steel area of the reinforcement | $A_{s,tot}$ | $1169$ | mm² | calculated |
 | Second moment of area about y | $I_y$ | $5400$ | ·10⁶ mm⁴ | calculated |
@@ -5626,9 +5626,9 @@ All verifications performed are satisfied.
 | Smallest inclination of the compression diagonals | $\alpha_{min}$ | $30$ | ° | Default |
 | Reduction of the concrete compressive strength in the compression diagonals | $k_c$ | $0.55$ |  | Default |
 | Moment resistance at N\_Ed = 0, tension on the left | $M_{z,Rd}^{+}(N_{Ed} = 0)$ | $60.8$ | kNm | calculated |
-| Moment resistance at N\_Ed = 0, Tension at top | $M_{y,Rd}^{-}(N_{Ed} = 0)$ | $-56.1$ | kNm | calculated |
+| Moment resistance at N\_Ed = 0, tension at top | $M_{y,Rd}^{-}(N_{Ed} = 0)$ | $-56.1$ | kNm | calculated |
 | Moment resistance at N\_Ed = 0, tension on the right | $M_{z,Rd}^{-}(N_{Ed} = 0)$ | $-60.8$ | kNm | calculated |
-| Moment resistance at N\_Ed = 0, Tension at bottom | $M_{y,Rd}^{+}(N_{Ed} = 0)$ | $211.8$ | kNm | calculated |
+| Moment resistance at N\_Ed = 0, tension at bottom | $M_{y,Rd}^{+}(N_{Ed} = 0)$ | $211.8$ | kNm | calculated |
 | Compressive resistance at uniform strain | $N_{Rd}^{-}$ | $-4044.1$ | kN | calculated |
 | Tensile resistance at uniform strain | $N_{Rd}^{+}$ | $508.1$ | kN | calculated |
 | Torsional resistance of the shear walls, alone | $T_{Rd}$ | $78.9$ | kNm | calculated |
@@ -5636,28 +5636,28 @@ All verifications performed are satisfied.
 | Shear resistance in z of the shear walls, alone | $V_{z,Rd}$ | $394.3$ | kN | calculated |
 | Reinforcement quantity per cubic metre of concrete | $\mu_s$ | $51$ | kg/m³ | calculated |
 | Relative depth of the compression zone at N\_Ed = 0, tension on the left | $\left(x/d\right)_{z}^{+}$ | $0.25$ |  | calculated |
-| Relative depth of the compression zone at N\_Ed = 0, Tension at top | $\left(x/d\right)_{y}^{-}$ | $0.077$ |  | calculated |
+| Relative depth of the compression zone at N\_Ed = 0, tension at top | $\left(x/d\right)_{y}^{-}$ | $0.077$ |  | calculated |
 | Relative depth of the compression zone at N\_Ed = 0, tension on the right | $\left(x/d\right)_{z}^{-}$ | $0.25$ |  | calculated |
-| Relative depth of the compression zone at N\_Ed = 0, Tension at bottom | $\left(x/d\right)_{y}^{+}$ | $0.128$ |  | calculated |
+| Relative depth of the compression zone at N\_Ed = 0, tension at bottom | $\left(x/d\right)_{y}^{+}$ | $0.128$ |  | calculated |
 | Degree of compliance, ductility – tension on the left | $\alpha_{eff,x/d,\text{Zug links}}$ | $1.40$ |  | calculated |
-| Degree of compliance, ductility – Tension at top | $\alpha_{eff,x/d,\text{Zug oben}}$ | $4.56$ |  | calculated |
+| Degree of compliance, ductility – tension at top | $\alpha_{eff,x/d,\text{Zug oben}}$ | $4.56$ |  | calculated |
 | Degree of compliance, ductility – tension on the right | $\alpha_{eff,x/d,\text{Zug rechts}}$ | $1.40$ |  | calculated |
-| Degree of compliance, ductility – Tension at bottom | $\alpha_{eff,x/d,\text{Zug unten}}$ | $2.73$ |  | calculated |
+| Degree of compliance, ductility – tension at bottom | $\alpha_{eff,x/d,\text{Zug unten}}$ | $2.73$ |  | calculated |
 | Degree of compliance, bending and axial force – Feld | $\alpha_{eff,\text{Feld}}$ | $1.41$ |  | calculated |
 | Maximum compressive force that can be resisted | $N_{Rd}^{-}$ | $-4044.1$ | kN | calculated |
 | Maximum tensile force that can be resisted | $N_{Rd}^{+}$ | $508.1$ | kN | calculated |
 | Degree of compliance, Cracking axial force – whole cross-section | $\alpha_{eff,NR}$ | $1.29$ |  | calculated |
 | Degree of compliance, Steel stress from crack width – Feld (60 %) | $\alpha_{eff,\sigma,w,\text{Feld (60 \%)}}$ | $2.67$ |  | calculated |
 | Degree of compliance, brittle failure – tension on the left | $\alpha_{eff,Riss,\text{Zug links}}$ | $2.45$ |  | calculated |
-| Degree of compliance, brittle failure – Tension at top | $\alpha_{eff,Riss,\text{Zug oben}}$ | $1.18$ |  | calculated |
+| Degree of compliance, brittle failure – tension at top | $\alpha_{eff,Riss,\text{Zug oben}}$ | $1.18$ |  | calculated |
 | Degree of compliance, brittle failure – tension on the right | $\alpha_{eff,Riss,\text{Zug rechts}}$ | $2.45$ |  | calculated |
-| Degree of compliance, brittle failure – Tension at bottom | $\alpha_{eff,Riss,\text{Zug unten}}$ | $4.46$ |  | calculated |
+| Degree of compliance, brittle failure – tension at bottom | $\alpha_{eff,Riss,\text{Zug unten}}$ | $4.46$ |  | calculated |
 | Degree of compliance, brittle failure in tension – whole cross-section | $\alpha_{eff,SZ}$ | $1.12$ |  | calculated |
 | Degree of compliance, shear force and torsion – Feld | $\alpha_{eff,V,\text{Feld}}$ | $1.75$ |  | calculated |
 | Degree of compliance, Restraint in bending – tension on the left | $\alpha_{eff,ZB,\text{Zug links}}$ | $2.00$ |  | calculated |
-| Degree of compliance, Restraint in bending – Tension at top | $\alpha_{eff,ZB,\text{Zug oben}}$ | $1.26$ |  | calculated |
+| Degree of compliance, Restraint in bending – tension at top | $\alpha_{eff,ZB,\text{Zug oben}}$ | $1.26$ |  | calculated |
 | Degree of compliance, Restraint in bending – tension on the right | $\alpha_{eff,ZB,\text{Zug rechts}}$ | $2.00$ |  | calculated |
-| Degree of compliance, Restraint in bending – Tension at bottom | $\alpha_{eff,ZB,\text{Zug unten}}$ | $5.07$ |  | calculated |
+| Degree of compliance, Restraint in bending – tension at bottom | $\alpha_{eff,ZB,\text{Zug unten}}$ | $5.07$ |  | calculated |
 | Centroid, y | $y_S$ | $150$ | mm | calculated |
 | Centroid, z | $z_S$ | $300$ | mm | calculated |
 | Area of the gross cross-section | $A$ | $5000000$ | mm² | calculated |
@@ -5669,32 +5669,32 @@ All verifications performed are satisfied.
 | Smallest inclination of the compression diagonals | $\alpha_{min}$ | $30$ | ° | Default |
 | Reduction of the concrete compressive strength in the compression diagonals | $k_c$ | $0.55$ |  | Default |
 | Moment resistance at N\_Ed = 0, tension on the left | $M_{z,Rd}^{+}(N_{Ed} = 0)$ | $79089.7$ | kNm | calculated |
-| Moment resistance at N\_Ed = 0, Tension at top | $M_{y,Rd}^{-}(N_{Ed} = 0)$ | $-65766.6$ | kNm | calculated |
+| Moment resistance at N\_Ed = 0, tension at top | $M_{y,Rd}^{-}(N_{Ed} = 0)$ | $-65766.6$ | kNm | calculated |
 | Moment resistance at N\_Ed = 0, tension on the right | $M_{z,Rd}^{-}(N_{Ed} = 0)$ | $-79089.7$ | kNm | calculated |
-| Moment resistance at N\_Ed = 0, Tension at bottom | $M_{y,Rd}^{+}(N_{Ed} = 0)$ | $65766.6$ | kNm | calculated |
+| Moment resistance at N\_Ed = 0, tension at bottom | $M_{y,Rd}^{+}(N_{Ed} = 0)$ | $65766.6$ | kNm | calculated |
 | Compressive resistance at uniform strain | $N_{Rd}^{-}$ | $-111689.7$ | kN | calculated |
 | Tensile resistance at uniform strain | $N_{Rd}^{+}$ | $13375$ | kN | calculated |
 | Reinforcement quantity per cubic metre of concrete | $\mu_s$ | $48$ | kg/m³ | calculated |
 | Relative depth of the compression zone at N\_Ed = 0, tension on the left | $\left(x/d\right)_{z}^{+}$ | $0.021$ |  | calculated |
-| Relative depth of the compression zone at N\_Ed = 0, Tension at top | $\left(x/d\right)_{y}^{-}$ | $0.023$ |  | calculated |
+| Relative depth of the compression zone at N\_Ed = 0, tension at top | $\left(x/d\right)_{y}^{-}$ | $0.023$ |  | calculated |
 | Relative depth of the compression zone at N\_Ed = 0, tension on the right | $\left(x/d\right)_{z}^{-}$ | $0.021$ |  | calculated |
-| Relative depth of the compression zone at N\_Ed = 0, Tension at bottom | $\left(x/d\right)_{y}^{+}$ | $0.023$ |  | calculated |
+| Relative depth of the compression zone at N\_Ed = 0, tension at bottom | $\left(x/d\right)_{y}^{+}$ | $0.023$ |  | calculated |
 | Degree of compliance, ductility – tension on the left | $\alpha_{eff,x/d,\text{Zug links}}$ | $17.06$ |  | calculated |
-| Degree of compliance, ductility – Tension at top | $\alpha_{eff,x/d,\text{Zug oben}}$ | $15.32$ |  | calculated |
+| Degree of compliance, ductility – tension at top | $\alpha_{eff,x/d,\text{Zug oben}}$ | $15.32$ |  | calculated |
 | Degree of compliance, ductility – tension on the right | $\alpha_{eff,x/d,\text{Zug rechts}}$ | $17.06$ |  | calculated |
-| Degree of compliance, ductility – Tension at bottom | $\alpha_{eff,x/d,\text{Zug unten}}$ | $15.32$ |  | calculated |
+| Degree of compliance, ductility – tension at bottom | $\alpha_{eff,x/d,\text{Zug unten}}$ | $15.32$ |  | calculated |
 | Maximum compressive force that can be resisted | $N_{Rd}^{-}$ | $-111689.7$ | kN | calculated |
 | Maximum tensile force that can be resisted | $N_{Rd}^{+}$ | $13375$ | kN | calculated |
 | Degree of compliance, Cracking axial force – whole cross-section | $\alpha_{eff,NR}$ | $6.36$ |  | calculated |
 | Degree of compliance, brittle failure – tension on the left | $\alpha_{eff,Riss,\text{Zug links}}$ | $5.36$ |  | calculated |
-| Degree of compliance, brittle failure – Tension at top | $\alpha_{eff,Riss,\text{Zug oben}}$ | $4.68$ |  | calculated |
+| Degree of compliance, brittle failure – tension at top | $\alpha_{eff,Riss,\text{Zug oben}}$ | $4.68$ |  | calculated |
 | Degree of compliance, brittle failure – tension on the right | $\alpha_{eff,Riss,\text{Zug rechts}}$ | $5.36$ |  | calculated |
-| Degree of compliance, brittle failure – Tension at bottom | $\alpha_{eff,Riss,\text{Zug unten}}$ | $4.68$ |  | calculated |
+| Degree of compliance, brittle failure – tension at bottom | $\alpha_{eff,Riss,\text{Zug unten}}$ | $4.68$ |  | calculated |
 | Degree of compliance, brittle failure in tension – whole cross-section | $\alpha_{eff,SZ}$ | $5.53$ |  | calculated |
 | Degree of compliance, Restraint in bending – tension on the left | $\alpha_{eff,ZB,\text{Zug links}}$ | $4.58$ |  | calculated |
-| Degree of compliance, Restraint in bending – Tension at top | $\alpha_{eff,ZB,\text{Zug oben}}$ | $4.02$ |  | calculated |
+| Degree of compliance, Restraint in bending – tension at top | $\alpha_{eff,ZB,\text{Zug oben}}$ | $4.02$ |  | calculated |
 | Degree of compliance, Restraint in bending – tension on the right | $\alpha_{eff,ZB,\text{Zug rechts}}$ | $4.58$ |  | calculated |
-| Degree of compliance, Restraint in bending – Tension at bottom | $\alpha_{eff,ZB,\text{Zug unten}}$ | $4.02$ |  | calculated |
+| Degree of compliance, Restraint in bending – tension at bottom | $\alpha_{eff,ZB,\text{Zug unten}}$ | $4.02$ |  | calculated |
 | Centroid, y | $y_S$ | $6000$ | mm | calculated |
 | Centroid, z | $z_S$ | $5000$ | mm | calculated |
 | Width of the foundation | $B$ | $2$ | m | Default |

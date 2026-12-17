@@ -1,5 +1,5 @@
 ---
-erzeugt: 0298ba2ea11d
+erzeugt: d5da12164070
 art: modul
 tags: [modul]
 ---
@@ -252,6 +252,14 @@ def _feld(wert: Any, umwandlung: Optional[str], angabe: str, sprache: str, gramm
 
 Ein eingesetzter Wert, wie ihn ein f-String setzte – übersetzt, wo er ein Satz ist.
 
+### _wahlwort
+
+```python
+def _wahlwort(wert: Any) -> bool
+```
+
+Ob `wert` die Stellung einer Wahl ist, deren Wert ein Wort ist (kein Kürzel wie GZT).
+
 ### _setzen
 
 ```python
@@ -325,6 +333,27 @@ class Satzanfang(Satz)
 Ein Satz mit grossem Anfang ([[opencivil.core.sprache.text#satzanfang|satzanfang]]), in jeder Sprache.
 
 - `satz: Satz`
+
+### Beschriftung
+
+```python
+class Beschriftung(Satz)
+```
+
+Ein Satz, der für sich mit grossem Anfang steht, eingesetzt aber mitten in
+einem anderen ([[opencivil.core.sprache.text#beschriftung|beschriftung]]).
+
+- `satz: Satz`
+
+### _im_satz
+
+```python
+def _im_satz(wert: Any, text: str, davor: str, sprache: str) -> str
+```
+
+`text`, der übersetzte `wert`, mit kleinem Anfang, wo er eine
+[[opencivil.core.sprache.text#Beschriftung|Beschriftung]] ist und nicht am Anfang eines Satzes steht – ausser
+auf Deutsch und in der Prüfsprache.
 
 ### Verbunden
 
@@ -436,6 +465,19 @@ von …». Ein Formelzeichen am Anfang bleibt, wie es ist ([[opencivil.core.spra
 aus η_a würde sonst Η_a, aus h ein H – ein anderes Zeichen. Bis
 2026-12-11 wurde jedes gross, und am Feld stand «Η_a = 0.8 liegt über 0.7».
 Ein Satz ([[opencivil.core.sprache.text#Satz|Satz]]) bekommt den grossen Anfang in jeder Sprache.
+
+### beschriftung
+
+```python
+def beschriftung(text: str) -> str
+```
+
+Ein Satz, der für sich steht und auch mitten in einem anderen: «Zug
+unten» als Titel, aber «Vergrösserungsfaktor, Zug unten». Auf Deutsch
+bleibt er, wie er ist – ein Nomen bleibt gross –, eingesetzt mitten in
+einen Satz beginnt er sonst klein: «Facteur d’amplification, traction en
+bas», nicht «…, Traction en bas» ([[opencivil.core.sprache.text#_im_satz|_im_satz]]). Ein Formelzeichen
+und eine Abkürzung (GZT, SIA) bleiben.
 
 ### _einbuchstabig
 

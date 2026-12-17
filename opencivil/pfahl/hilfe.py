@@ -171,8 +171,8 @@ HILFE: Dict[str, dict] = {
             ["H_Ed", T("Querkraft am Pfahlkopf")],
             ["M_Ed", T("Moment am frei drehbaren Kopf, positiv, wenn es dreht wie H_Ed über dem "
                        "Kopf; am eingespannten Kopf ist das Moment Reaktion")],
-            [T("Druck"), "N_Ed ≤ R_a,d und N_Ed ≤ R_i,d"],
-            ["Zug", T("Z_Ed = −N_Ed ≤ R_a,d,Z (nur der Mantel) und ≤ R_i,d,Z (nur der Stahl)")],
+            [T("Druck"), T("N_Ed ≤ R_a,d und N_Ed ≤ R_i,d")],
+            [T("Zug"), T("Z_Ed = −N_Ed ≤ R_a,d,Z (nur der Mantel) und ≤ R_i,d,Z (nur der Stahl)")],
             [T("Quer"), T("|H_Ed| ≤ R_tr,d, dazu in jeder Tiefe die Bettungskraft ≤ p_E,d; ein "
                        "Moment ohne Querkraft prüft nur die Bettungskraft")],
         ],

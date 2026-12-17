@@ -67,6 +67,11 @@ class TestLeser(unittest.TestCase):
         self.assertEqual(probe.deutsch_in({"a": "‹Teil ›1‹ des Kerns «›Haus am See‹»›"},
                                           texte=texte)["oberflaeche"], [])
 
+    def test_das_wort_einer_wahl_zaehlt(self):
+        """Ein Wort aus einer Wahl, «⸢unten⸣», ist deutsch, auch allein."""
+        self.assertEqual(probe.deutsch_in({"a": "‹Bewehrungsgehalt ›⸢unten⸣"})["oberflaeche"],
+                         ["⸢unten⸣"])
+
     def test_gespeichertes_auch_maskiert(self):
         """
         Im Bericht steht ein Name maskiert, «Ohne L_e» als «Ohne L\\_e»: auch so

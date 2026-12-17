@@ -264,4 +264,7 @@ SAETZE: Dict[str, str] = {
             "grid of spacing h = {weite:g} m, plus the points of the [Auflager:pl] and [Last:pl] "
             "and the [Ecke:pl] of the outlines; any two [Knoten:pl] a possible [Stab:sg] if it "
             "lies entirely within the [Material:sg] – {moeglich} [Stab:pl]."),
+    "x und y": "x and y",
+    "nur x": "x only",
+    "nur y": "y only",
 }

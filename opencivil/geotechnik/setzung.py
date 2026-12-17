@@ -76,7 +76,7 @@ KAP_EINFLUSSFAKTOR = "Kap. 3.7, Bild 3.15; Anhang, Tabelle A1"
 KAP_TABELLE = "Kap. 8.3, Tabelle 8.4"
 KAP_EINFLUSSTIEFE = "Kap. 8.4"
 KAP_WIEDERBELASTUNG = "Kap. 8.5"
-KAP_STEIFIGKEIT = T("Kap. 8.10, Bild 8.15")
+KAP_STEIFIGKEIT = "Kap. 8.10, Bild 8.15"
 
 #: Die Einheit der M_E-Werte in den Köpfen der Tabellen.
 MODUL = MN_PRO_M2.latex

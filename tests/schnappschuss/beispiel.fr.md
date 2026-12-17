@@ -291,7 +291,7 @@ $$
 \end{aligned}
 $$
 
-#### Moment positif (Traction en bas)
+#### Moment positif (traction en bas)
 
 **Hauteur statique de la nappe inférieure, depuis le bord supérieur comprimé**
 
@@ -357,7 +357,7 @@ $$
 \end{aligned}
 $$
 
-#### Moment négatif (Traction en haut)
+#### Moment négatif (traction en haut)
 
 **Hauteur statique de la nappe supérieure, depuis le bord inférieur comprimé**
 
@@ -541,7 +541,7 @@ $$
 d_{2,x} = z_{2,x} = 243.1\,\mathrm{mm}
 $$
 
-**Taux d’armature en unten** *(SIA 262:2025, 4.4.3.2.5, (104))*
+**Taux d’armature en bas** *(SIA 262:2025, 4.4.3.2.5, (104))*
 
 $$
 \rho_{u} = \frac{A_{s,2,x}}{b \cdot d_{2,x}} = \frac{2450\,\mathrm{mm}^{2}}{1000\,\mathrm{mm} \cdot 243.1\,\mathrm{mm}} = 0.01008
@@ -553,19 +553,19 @@ $$
 d_{3,x,g} = h - z_{3,x,g} = 300\,\mathrm{mm} - 53\,\mathrm{mm} = 247\,\mathrm{mm}
 $$
 
-**Taux d’armature en oben** *(SIA 262:2025, 4.4.3.2.5, (104))*
+**Taux d’armature en haut** *(SIA 262:2025, 4.4.3.2.5, (104))*
 
 $$
 \rho_{o} = \frac{A_{s,3,x,g}}{b \cdot d_{3,x,g}} = \frac{754\,\mathrm{mm}^{2}}{1000\,\mathrm{mm} \cdot 247\,\mathrm{mm}} = 0.00305
 $$
 
-**Taux d’armature du côté opposé, Traction en bas** *(SIA 262:2025, 4.4.3.2.5, (104))*
+**Taux d’armature du côté opposé, traction en bas** *(SIA 262:2025, 4.4.3.2.5, (104))*
 
 $$
 \rho'_{u} = \frac{A_{s,3,x,g}}{b \cdot d_{2,x}} = \frac{754\,\mathrm{mm}^{2}}{1000\,\mathrm{mm} \cdot 243.1\,\mathrm{mm}} = 0.0031
 $$
 
-**Facteur d’amplification, Traction en bas** *(SIA 262:2025, 4.4.3.2.5, (104))*
+**Facteur d’amplification, traction en bas** *(SIA 262:2025, 4.4.3.2.5, (104))*
 
 $$
 \begin{aligned}
@@ -575,13 +575,13 @@ $$
 \end{aligned}
 $$
 
-**Taux d’armature du côté opposé, Traction en haut** *(SIA 262:2025, 4.4.3.2.5, (104))*
+**Taux d’armature du côté opposé, traction en haut** *(SIA 262:2025, 4.4.3.2.5, (104))*
 
 $$
 \rho'_{o} = \frac{A_{s,2,x}}{b \cdot d_{3,x,g}} = \frac{2450\,\mathrm{mm}^{2}}{1000\,\mathrm{mm} \cdot 247\,\mathrm{mm}} = 0.00992
 $$
 
-**Facteur d’amplification, Traction en haut** *(SIA 262:2025, 4.4.3.2.5, (104))*
+**Facteur d’amplification, traction en haut** *(SIA 262:2025, 4.4.3.2.5, (104))*
 
 $$
 \begin{aligned}
@@ -597,7 +597,7 @@ $$
 
 #### Déformation – Feld
 
-**Flèche effective, traction en unten** *(SIA 262:2025, 4.4.3.2.5, (104))*
+**Flèche effective, traction en bas** *(SIA 262:2025, 4.4.3.2.5, (104))*
 
 $$
 w_{eff} = \omega_w \cdot w = 4.18 \cdot 3.5\,\mathrm{mm} = 14.6\,\mathrm{mm}
@@ -755,25 +755,25 @@ Les sommets proviennent du calcul manuel de la sécurité structurale – il cal
 
 #### Flexion et effort normal
 
-**Moment résistant pour N\_Ed = 0, traction unten**
+**Moment résistant pour N\_Ed = 0, traction en bas**
 
 $$
 M_{Rd}^{+}(N_{Ed} = 0) = M_{Rd}(N_{Ed}=0)^{+} = 230.6\,\mathrm{kNm}
 $$
 
-**Hauteur de la zone comprimée relative pour N\_Ed = 0, Traction en bas**
+**Hauteur de la zone comprimée relative pour N\_Ed = 0, traction en bas**
 
 $$
 \left(x/d\right)^{+} = \frac{x^{+}}{d_{2,x}} = \frac{62.7\,\mathrm{mm}}{243.1\,\mathrm{mm}} = 0.258
 $$
 
-**Moment résistant pour N\_Ed = 0, traction oben**
+**Moment résistant pour N\_Ed = 0, traction en haut**
 
 $$
 M_{Rd}^{-}(N_{Ed} = 0) = M_{Rd}(N_{Ed}=0)^{-} = -78.3\,\mathrm{kNm}
 $$
 
-**Hauteur de la zone comprimée relative pour N\_Ed = 0, Traction en haut**
+**Hauteur de la zone comprimée relative pour N\_Ed = 0, traction en haut**
 
 $$
 \left(x/d\right)^{-} = \frac{x^{-}}{d_{3,x}} = \frac{19.3\,\mathrm{mm}}{247\,\mathrm{mm}} = 0.078
@@ -814,7 +814,7 @@ $$
 \end{aligned}
 $$
 
-**Centre de gravité de l’armature tendue, Traction en bas**
+**Centre de gravité de l’armature tendue, traction en bas**
 
 $$
 \begin{aligned}
@@ -1215,25 +1215,25 @@ $$
 
 #### Flexion et effort normal
 
-**Moment résistant pour N\_Ed = 0, Traction en bas**
+**Moment résistant pour N\_Ed = 0, traction en bas**
 
 $$
 M_{y,Rd}^{+}(N_{Ed} = 0) = 211.8\,\mathrm{kNm}
 $$
 
-**Hauteur de la zone comprimée relative pour N\_Ed = 0, Traction en bas**
+**Hauteur de la zone comprimée relative pour N\_Ed = 0, traction en bas**
 
 $$
 \left(x/d\right)_{y}^{+} = \frac{x}{d} = \frac{70.6\,\mathrm{mm}}{550\,\mathrm{mm}} = 0.128
 $$
 
-**Moment résistant pour N\_Ed = 0, Traction en haut**
+**Moment résistant pour N\_Ed = 0, traction en haut**
 
 $$
 M_{y,Rd}^{-}(N_{Ed} = 0) = -56.1\,\mathrm{kNm}
 $$
 
-**Hauteur de la zone comprimée relative pour N\_Ed = 0, Traction en haut**
+**Hauteur de la zone comprimée relative pour N\_Ed = 0, traction en haut**
 
 $$
 \left(x/d\right)_{y}^{-} = \frac{x}{d} = \frac{42.2\,\mathrm{mm}}{550\,\mathrm{mm}} = 0.077
@@ -1465,25 +1465,25 @@ $$
 
 #### Flexion et effort normal
 
-**Moment résistant pour N\_Ed = 0, Traction en bas**
+**Moment résistant pour N\_Ed = 0, traction en bas**
 
 $$
 M_{y,Rd}^{+}(N_{Ed} = 0) = 65766.6\,\mathrm{kNm}
 $$
 
-**Hauteur de la zone comprimée relative pour N\_Ed = 0, Traction en bas**
+**Hauteur de la zone comprimée relative pour N\_Ed = 0, traction en bas**
 
 $$
 \left(x/d\right)_{y}^{+} = \frac{x}{d} = \frac{184.4\,\mathrm{mm}}{8068.6\,\mathrm{mm}} = 0.023
 $$
 
-**Moment résistant pour N\_Ed = 0, Traction en haut**
+**Moment résistant pour N\_Ed = 0, traction en haut**
 
 $$
 M_{y,Rd}^{-}(N_{Ed} = 0) = -65766.6\,\mathrm{kNm}
 $$
 
-**Hauteur de la zone comprimée relative pour N\_Ed = 0, Traction en haut**
+**Hauteur de la zone comprimée relative pour N\_Ed = 0, traction en haut**
 
 $$
 \left(x/d\right)_{y}^{-} = \frac{x}{d} = \frac{184.4\,\mathrm{mm}}{8068.6\,\mathrm{mm}} = 0.023
@@ -2129,7 +2129,7 @@ $$
 \end{aligned}
 $$
 
-> **Hypothèse:** Le sol est homogène jusqu’à H\_Gl sous la base de la fondation, comme le suppose le livre (Kap. 9.2.10). En présence de couches, SIA 267:2013, 8.4.4.1, admet des valeurs moyennées avec prudence sur les couches que touche la rupture.
+> **Hypothèse:** Le sol est homogène jusqu’à H\_Gl sous la base de la fondation, comme le suppose le livre (chap. 9.2.10). En présence de couches, SIA 267:2013, 8.4.4.1, admet des valeurs moyennées avec prudence sur les couches que touche la rupture.
 
 **Poids des terres sus-jacentes au niveau de la base de la fondation, eau souterraine plus profonde** *(chap. 9.2.8)*
 
@@ -4197,25 +4197,25 @@ $$
 \omega_w = \frac{w}{w_c} = \frac{1 - 20 \cdot \rho'}{10 \cdot \rho^{0.7}} \cdot \left(0.75 + 0.1 \cdot \varphi\right) \cdot \left(\frac{h}{d}\right)^{3} \qquad \rho = \frac{A_s}{b \cdot d} \qquad \rho' = \frac{A_s'}{b \cdot d}
 $$
 
-**Taux d’armature en unten** *(SIA 262:2025, 4.4.3.2.5, (104))*
+**Taux d’armature en bas** *(SIA 262:2025, 4.4.3.2.5, (104))*
 
 $$
 \rho_{u} = \frac{A_{s,2,x}}{b \cdot d_{2,x}}
 $$
 
-**Taux d’armature du côté opposé, Traction en bas** *(SIA 262:2025, 4.4.3.2.5, (104))*
+**Taux d’armature du côté opposé, traction en bas** *(SIA 262:2025, 4.4.3.2.5, (104))*
 
 $$
 \rho'_{u} = \frac{A_{s,3,x,g}}{b \cdot d_{2,x}}
 $$
 
-**Facteur d’amplification, Traction en bas** *(SIA 262:2025, 4.4.3.2.5, (104))*
+**Facteur d’amplification, traction en bas** *(SIA 262:2025, 4.4.3.2.5, (104))*
 
 $$
 \omega_w = \frac{1 - 20 \cdot \rho'_{u}}{10 \cdot \rho_{u}^{0.7}} \cdot \left(0.75 + 0.1 \cdot \varphi\right) \cdot \left(\frac{h}{d_{2,x}}\right)^{3}
 $$
 
-**Flèche effective, traction en unten** *(SIA 262:2025, 4.4.3.2.5, (104))*
+**Flèche effective, traction en bas** *(SIA 262:2025, 4.4.3.2.5, (104))*
 
 $$
 w_{eff} = \omega_w \cdot w
@@ -4277,7 +4277,7 @@ Ce que la section reprend, sans référence à un cas de charge : la quantité
 
 Chaque charge seule, sans effort normal, répartie sur les parois de contreventement comme dans la vérification. La répartition est linéaire : une paroi de résistance V\_Rd, qui reçoit la force V₁ par charge unitaire, porte V\_Rd/V₁. Est déterminante la paroi qui atteint la première sa résistance.
 
-**Hauteur de la zone comprimée relative pour N\_Ed = 0, Traction en bas**
+**Hauteur de la zone comprimée relative pour N\_Ed = 0, traction en bas**
 
 $$
 \left(x/d\right)^{+} = \frac{x^{+}}{d_{2,x}}
@@ -5222,14 +5222,14 @@ $$
 | :--- | :--- | ---: |
 | Quantité d’armature | $\mu_s$ | $123\,\mathrm{kg}/\mathrm{m}^{3}$ |
 | Hauteur des distanceurs | $h_{Dist}$ | $176\,\mathrm{mm}$ |
-| Facteur d’amplification, Traction en bas | $\omega_w$ | $4.18$ |
-| Facteur d’amplification, Traction en haut | $\omega_w'$ | $7.86$ |
+| Facteur d’amplification, traction en bas | $\omega_w$ | $4.18$ |
+| Facteur d’amplification, traction en haut | $\omega_w'$ | $7.86$ |
 | Moment résistant, traction en bas | $M_{Rd}^{+}(N_{Ed} = 0)$ | $230.6\,\mathrm{kNm}$ |
 | Moment résistant, traction en haut | $M_{Rd}^{-}(N_{Ed} = 0)$ | $-78.3\,\mathrm{kNm}$ |
 | Résistance en traction | $N_{Rd}^{+}(M_{Ed} = 0)$ | $748.8\,\mathrm{kN}$ |
 | Résistance en compression | $N_{Rd}^{-}(M_{Ed} = 0)$ | $-6000\,\mathrm{kN}$ |
-| Hauteur de la zone comprimée relative, Traction en bas | $\left(x/d\right)^{+}$ | $0.258$ |
-| Hauteur de la zone comprimée relative, Traction en haut | $\left(x/d\right)^{-}$ | $0.078$ |
+| Hauteur de la zone comprimée relative, traction en bas | $\left(x/d\right)^{+}$ | $0.258$ |
+| Hauteur de la zone comprimée relative, traction en haut | $\left(x/d\right)^{-}$ | $0.078$ |
 | Résistance à l’effort tranchant sans étriers, maximale | $V_{Rd,max}$ | $266.3\,\mathrm{kN}/\mathrm{m}$ |
 | Résistance à l’effort tranchant sans étriers, minimale avec armature élastique | $V_{Rd,min}$ | $162.9\,\mathrm{kN}/\mathrm{m}$ |
 
@@ -5262,14 +5262,14 @@ $$
 | Indicateur | Symbole | Valeur |
 | :--- | :--- | ---: |
 | Quantité d’armature | $\mu_s$ | $51\,\mathrm{kg}/\mathrm{m}^{3}$ |
-| Moment résistant, Traction en bas | $M_{y,Rd}^{+}(N_{Ed} = 0)$ | $211.8\,\mathrm{kNm}$ |
-| Moment résistant, Traction en haut | $M_{y,Rd}^{-}(N_{Ed} = 0)$ | $-56.1\,\mathrm{kNm}$ |
+| Moment résistant, traction en bas | $M_{y,Rd}^{+}(N_{Ed} = 0)$ | $211.8\,\mathrm{kNm}$ |
+| Moment résistant, traction en haut | $M_{y,Rd}^{-}(N_{Ed} = 0)$ | $-56.1\,\mathrm{kNm}$ |
 | Moment résistant, traction à gauche | $M_{z,Rd}^{+}(N_{Ed} = 0)$ | $60.8\,\mathrm{kNm}$ |
 | Moment résistant, traction à droite | $M_{z,Rd}^{-}(N_{Ed} = 0)$ | $-60.8\,\mathrm{kNm}$ |
 | Résistance en traction | $N_{Rd}^{+}$ | $508.1\,\mathrm{kN}$ |
 | Résistance en compression | $N_{Rd}^{-}$ | $-4044.1\,\mathrm{kN}$ |
-| Hauteur de la zone comprimée relative, Traction en bas | $\left(x/d\right)_{y}^{+}$ | $0.128$ |
-| Hauteur de la zone comprimée relative, Traction en haut | $\left(x/d\right)_{y}^{-}$ | $0.077$ |
+| Hauteur de la zone comprimée relative, traction en bas | $\left(x/d\right)_{y}^{+}$ | $0.128$ |
+| Hauteur de la zone comprimée relative, traction en haut | $\left(x/d\right)_{y}^{-}$ | $0.077$ |
 | Hauteur de la zone comprimée relative, traction à gauche | $\left(x/d\right)_{z}^{+}$ | $0.25$ |
 | Hauteur de la zone comprimée relative, traction à droite | $\left(x/d\right)_{z}^{-}$ | $0.25$ |
 | Résistance à l’effort tranchant en z | $V_{z,Rd}$ | $394.3\,\mathrm{kN}$ |
@@ -5285,14 +5285,14 @@ Aucune vérification effectuée.
 | Indicateur | Symbole | Valeur |
 | :--- | :--- | ---: |
 | Quantité d’armature | $\mu_s$ | $48\,\mathrm{kg}/\mathrm{m}^{3}$ |
-| Moment résistant, Traction en bas | $M_{y,Rd}^{+}(N_{Ed} = 0)$ | $65766.6\,\mathrm{kNm}$ |
-| Moment résistant, Traction en haut | $M_{y,Rd}^{-}(N_{Ed} = 0)$ | $-65766.6\,\mathrm{kNm}$ |
+| Moment résistant, traction en bas | $M_{y,Rd}^{+}(N_{Ed} = 0)$ | $65766.6\,\mathrm{kNm}$ |
+| Moment résistant, traction en haut | $M_{y,Rd}^{-}(N_{Ed} = 0)$ | $-65766.6\,\mathrm{kNm}$ |
 | Moment résistant, traction à gauche | $M_{z,Rd}^{+}(N_{Ed} = 0)$ | $79089.7\,\mathrm{kNm}$ |
 | Moment résistant, traction à droite | $M_{z,Rd}^{-}(N_{Ed} = 0)$ | $-79089.7\,\mathrm{kNm}$ |
 | Résistance en traction | $N_{Rd}^{+}$ | $13375\,\mathrm{kN}$ |
 | Résistance en compression | $N_{Rd}^{-}$ | $-111689.7\,\mathrm{kN}$ |
-| Hauteur de la zone comprimée relative, Traction en bas | $\left(x/d\right)_{y}^{+}$ | $0.023$ |
-| Hauteur de la zone comprimée relative, Traction en haut | $\left(x/d\right)_{y}^{-}$ | $0.023$ |
+| Hauteur de la zone comprimée relative, traction en bas | $\left(x/d\right)_{y}^{+}$ | $0.023$ |
+| Hauteur de la zone comprimée relative, traction en haut | $\left(x/d\right)_{y}^{-}$ | $0.023$ |
 | Hauteur de la zone comprimée relative, traction à gauche | $\left(x/d\right)_{z}^{+}$ | $0.021$ |
 | Hauteur de la zone comprimée relative, traction à droite | $\left(x/d\right)_{z}^{-}$ | $0.021$ |
 
@@ -5559,8 +5559,8 @@ Toutes les vérifications effectuées sont satisfaites.
 | Résistance en traction pour M\_Ed = 0 | $N_{Rd}^{+}(M_{Ed} = 0)$ | $748.8$ | kN | calculé |
 | Résistance à l’effort tranchant sans étriers pour M\_Ed = 0 et N\_Ed = 0 | $V_{Rd,max}$ | $266.3$ | kN/m | calculé |
 | Résistance à l’effort tranchant sans étriers pour M\_Ed = M\_Rd et N\_Ed = 0 | $V_{Rd,min}$ | $162.9$ | kN/m | calculé |
-| Hauteur de la zone comprimée relative pour N\_Ed = 0, Traction en haut | $\left(x/d\right)^{-}$ | $0.078$ |  | calculé |
-| Hauteur de la zone comprimée relative pour N\_Ed = 0, Traction en bas | $\left(x/d\right)^{+}$ | $0.258$ |  | calculé |
+| Hauteur de la zone comprimée relative pour N\_Ed = 0, traction en haut | $\left(x/d\right)^{-}$ | $0.078$ |  | calculé |
+| Hauteur de la zone comprimée relative pour N\_Ed = 0, traction en bas | $\left(x/d\right)^{+}$ | $0.258$ |  | calculé |
 | Section d’armature nappe 1 Armature de base | $A_{s,1,y,g}$ | $754$ | mm² | calculé |
 | Diamètre de barre nappe 1 Armature de base | $\varnothing_{1,y,g}$ | $12$ | mm | Valeur par défaut |
 | Espacement nappe 1 Armature de base | $s_{1,y,g}$ | $150$ | mm | Valeur par défaut |
@@ -5615,8 +5615,8 @@ Toutes les vérifications effectuées sont satisfaites.
 | Degré de conformité, déformation – Feld | $\alpha_{eff,w,\text{Feld}}$ | $1.17$ |  | calculé |
 | Degré de conformité, Déformation imposée en flexion – nappe 2 x | $\alpha_{eff,ZB,2,x}$ | $6.49$ |  | calculé |
 | Degré de conformité, Déformation imposée en flexion – nappe 3 x | $\alpha_{eff,ZB,3,x}$ | $2.12$ |  | calculé |
-| Facteur d’amplification de la flèche, Traction en haut | $\omega_w'$ | $7.86$ |  | calculé |
-| Facteur d’amplification de la flèche, Traction en bas | $\omega_w$ | $4.18$ |  | calculé |
+| Facteur d’amplification de la flèche, traction en haut | $\omega_w'$ | $7.86$ |  | calculé |
+| Facteur d’amplification de la flèche, traction en bas | $\omega_w$ | $4.18$ |  | calculé |
 | Aire de la section brute | $A$ | $180000$ | mm² | calculé |
 | Aire d’acier de l’armature | $A_{s,tot}$ | $1169$ | mm² | calculé |
 | Moment d’inertie autour de y | $I_y$ | $5400$ | ·10⁶ mm⁴ | calculé |
@@ -5626,9 +5626,9 @@ Toutes les vérifications effectuées sont satisfaites.
 | Inclinaison minimale des bielles de compression | $\alpha_{min}$ | $30$ | ° | Valeur par défaut |
 | Réduction de la résistance à la compression du béton dans les bielles de compression | $k_c$ | $0.55$ |  | Valeur par défaut |
 | Moment résistant pour N\_Ed = 0, traction à gauche | $M_{z,Rd}^{+}(N_{Ed} = 0)$ | $60.8$ | kNm | calculé |
-| Moment résistant pour N\_Ed = 0, Traction en haut | $M_{y,Rd}^{-}(N_{Ed} = 0)$ | $-56.1$ | kNm | calculé |
+| Moment résistant pour N\_Ed = 0, traction en haut | $M_{y,Rd}^{-}(N_{Ed} = 0)$ | $-56.1$ | kNm | calculé |
 | Moment résistant pour N\_Ed = 0, traction à droite | $M_{z,Rd}^{-}(N_{Ed} = 0)$ | $-60.8$ | kNm | calculé |
-| Moment résistant pour N\_Ed = 0, Traction en bas | $M_{y,Rd}^{+}(N_{Ed} = 0)$ | $211.8$ | kNm | calculé |
+| Moment résistant pour N\_Ed = 0, traction en bas | $M_{y,Rd}^{+}(N_{Ed} = 0)$ | $211.8$ | kNm | calculé |
 | Résistance en compression pour une déformation spécifique uniforme | $N_{Rd}^{-}$ | $-4044.1$ | kN | calculé |
 | Résistance en traction pour une déformation spécifique uniforme | $N_{Rd}^{+}$ | $508.1$ | kN | calculé |
 | Résistance à la torsion des parois de contreventement, seules | $T_{Rd}$ | $78.9$ | kNm | calculé |
@@ -5636,28 +5636,28 @@ Toutes les vérifications effectuées sont satisfaites.
 | Résistance à l’effort tranchant en z des parois de contreventement, seules | $V_{z,Rd}$ | $394.3$ | kN | calculé |
 | Quantité d’armature par mètre cube de béton | $\mu_s$ | $51$ | kg/m³ | calculé |
 | Hauteur de la zone comprimée relative pour N\_Ed = 0, traction à gauche | $\left(x/d\right)_{z}^{+}$ | $0.25$ |  | calculé |
-| Hauteur de la zone comprimée relative pour N\_Ed = 0, Traction en haut | $\left(x/d\right)_{y}^{-}$ | $0.077$ |  | calculé |
+| Hauteur de la zone comprimée relative pour N\_Ed = 0, traction en haut | $\left(x/d\right)_{y}^{-}$ | $0.077$ |  | calculé |
 | Hauteur de la zone comprimée relative pour N\_Ed = 0, traction à droite | $\left(x/d\right)_{z}^{-}$ | $0.25$ |  | calculé |
-| Hauteur de la zone comprimée relative pour N\_Ed = 0, Traction en bas | $\left(x/d\right)_{y}^{+}$ | $0.128$ |  | calculé |
+| Hauteur de la zone comprimée relative pour N\_Ed = 0, traction en bas | $\left(x/d\right)_{y}^{+}$ | $0.128$ |  | calculé |
 | Degré de conformité, ductilité – traction à gauche | $\alpha_{eff,x/d,\text{Zug links}}$ | $1.40$ |  | calculé |
-| Degré de conformité, ductilité – Traction en haut | $\alpha_{eff,x/d,\text{Zug oben}}$ | $4.56$ |  | calculé |
+| Degré de conformité, ductilité – traction en haut | $\alpha_{eff,x/d,\text{Zug oben}}$ | $4.56$ |  | calculé |
 | Degré de conformité, ductilité – traction à droite | $\alpha_{eff,x/d,\text{Zug rechts}}$ | $1.40$ |  | calculé |
-| Degré de conformité, ductilité – Traction en bas | $\alpha_{eff,x/d,\text{Zug unten}}$ | $2.73$ |  | calculé |
+| Degré de conformité, ductilité – traction en bas | $\alpha_{eff,x/d,\text{Zug unten}}$ | $2.73$ |  | calculé |
 | Degré de conformité, flexion et effort normal – Feld | $\alpha_{eff,\text{Feld}}$ | $1.41$ |  | calculé |
 | Force de compression maximale pouvant être reprise | $N_{Rd}^{-}$ | $-4044.1$ | kN | calculé |
 | Force de traction maximale pouvant être reprise | $N_{Rd}^{+}$ | $508.1$ | kN | calculé |
 | Degré de conformité, Effort normal de fissuration – section entière | $\alpha_{eff,NR}$ | $1.29$ |  | calculé |
 | Degré de conformité, Contrainte dans l’acier selon l’ouverture des fissures – Feld (60 %) | $\alpha_{eff,\sigma,w,\text{Feld (60 \%)}}$ | $2.67$ |  | calculé |
 | Degré de conformité, rupture fragile – traction à gauche | $\alpha_{eff,Riss,\text{Zug links}}$ | $2.45$ |  | calculé |
-| Degré de conformité, rupture fragile – Traction en haut | $\alpha_{eff,Riss,\text{Zug oben}}$ | $1.18$ |  | calculé |
+| Degré de conformité, rupture fragile – traction en haut | $\alpha_{eff,Riss,\text{Zug oben}}$ | $1.18$ |  | calculé |
 | Degré de conformité, rupture fragile – traction à droite | $\alpha_{eff,Riss,\text{Zug rechts}}$ | $2.45$ |  | calculé |
-| Degré de conformité, rupture fragile – Traction en bas | $\alpha_{eff,Riss,\text{Zug unten}}$ | $4.46$ |  | calculé |
+| Degré de conformité, rupture fragile – traction en bas | $\alpha_{eff,Riss,\text{Zug unten}}$ | $4.46$ |  | calculé |
 | Degré de conformité, rupture fragile en traction – section entière | $\alpha_{eff,SZ}$ | $1.12$ |  | calculé |
 | Degré de conformité, effort tranchant et torsion – Feld | $\alpha_{eff,V,\text{Feld}}$ | $1.75$ |  | calculé |
 | Degré de conformité, Déformation imposée en flexion – traction à gauche | $\alpha_{eff,ZB,\text{Zug links}}$ | $2.00$ |  | calculé |
-| Degré de conformité, Déformation imposée en flexion – Traction en haut | $\alpha_{eff,ZB,\text{Zug oben}}$ | $1.26$ |  | calculé |
+| Degré de conformité, Déformation imposée en flexion – traction en haut | $\alpha_{eff,ZB,\text{Zug oben}}$ | $1.26$ |  | calculé |
 | Degré de conformité, Déformation imposée en flexion – traction à droite | $\alpha_{eff,ZB,\text{Zug rechts}}$ | $2.00$ |  | calculé |
-| Degré de conformité, Déformation imposée en flexion – Traction en bas | $\alpha_{eff,ZB,\text{Zug unten}}$ | $5.07$ |  | calculé |
+| Degré de conformité, Déformation imposée en flexion – traction en bas | $\alpha_{eff,ZB,\text{Zug unten}}$ | $5.07$ |  | calculé |
 | Centre de gravité, y | $y_S$ | $150$ | mm | calculé |
 | Centre de gravité, z | $z_S$ | $300$ | mm | calculé |
 | Aire de la section brute | $A$ | $5000000$ | mm² | calculé |
@@ -5669,32 +5669,32 @@ Toutes les vérifications effectuées sont satisfaites.
 | Inclinaison minimale des bielles de compression | $\alpha_{min}$ | $30$ | ° | Valeur par défaut |
 | Réduction de la résistance à la compression du béton dans les bielles de compression | $k_c$ | $0.55$ |  | Valeur par défaut |
 | Moment résistant pour N\_Ed = 0, traction à gauche | $M_{z,Rd}^{+}(N_{Ed} = 0)$ | $79089.7$ | kNm | calculé |
-| Moment résistant pour N\_Ed = 0, Traction en haut | $M_{y,Rd}^{-}(N_{Ed} = 0)$ | $-65766.6$ | kNm | calculé |
+| Moment résistant pour N\_Ed = 0, traction en haut | $M_{y,Rd}^{-}(N_{Ed} = 0)$ | $-65766.6$ | kNm | calculé |
 | Moment résistant pour N\_Ed = 0, traction à droite | $M_{z,Rd}^{-}(N_{Ed} = 0)$ | $-79089.7$ | kNm | calculé |
-| Moment résistant pour N\_Ed = 0, Traction en bas | $M_{y,Rd}^{+}(N_{Ed} = 0)$ | $65766.6$ | kNm | calculé |
+| Moment résistant pour N\_Ed = 0, traction en bas | $M_{y,Rd}^{+}(N_{Ed} = 0)$ | $65766.6$ | kNm | calculé |
 | Résistance en compression pour une déformation spécifique uniforme | $N_{Rd}^{-}$ | $-111689.7$ | kN | calculé |
 | Résistance en traction pour une déformation spécifique uniforme | $N_{Rd}^{+}$ | $13375$ | kN | calculé |
 | Quantité d’armature par mètre cube de béton | $\mu_s$ | $48$ | kg/m³ | calculé |
 | Hauteur de la zone comprimée relative pour N\_Ed = 0, traction à gauche | $\left(x/d\right)_{z}^{+}$ | $0.021$ |  | calculé |
-| Hauteur de la zone comprimée relative pour N\_Ed = 0, Traction en haut | $\left(x/d\right)_{y}^{-}$ | $0.023$ |  | calculé |
+| Hauteur de la zone comprimée relative pour N\_Ed = 0, traction en haut | $\left(x/d\right)_{y}^{-}$ | $0.023$ |  | calculé |
 | Hauteur de la zone comprimée relative pour N\_Ed = 0, traction à droite | $\left(x/d\right)_{z}^{-}$ | $0.021$ |  | calculé |
-| Hauteur de la zone comprimée relative pour N\_Ed = 0, Traction en bas | $\left(x/d\right)_{y}^{+}$ | $0.023$ |  | calculé |
+| Hauteur de la zone comprimée relative pour N\_Ed = 0, traction en bas | $\left(x/d\right)_{y}^{+}$ | $0.023$ |  | calculé |
 | Degré de conformité, ductilité – traction à gauche | $\alpha_{eff,x/d,\text{Zug links}}$ | $17.06$ |  | calculé |
-| Degré de conformité, ductilité – Traction en haut | $\alpha_{eff,x/d,\text{Zug oben}}$ | $15.32$ |  | calculé |
+| Degré de conformité, ductilité – traction en haut | $\alpha_{eff,x/d,\text{Zug oben}}$ | $15.32$ |  | calculé |
 | Degré de conformité, ductilité – traction à droite | $\alpha_{eff,x/d,\text{Zug rechts}}$ | $17.06$ |  | calculé |
-| Degré de conformité, ductilité – Traction en bas | $\alpha_{eff,x/d,\text{Zug unten}}$ | $15.32$ |  | calculé |
+| Degré de conformité, ductilité – traction en bas | $\alpha_{eff,x/d,\text{Zug unten}}$ | $15.32$ |  | calculé |
 | Force de compression maximale pouvant être reprise | $N_{Rd}^{-}$ | $-111689.7$ | kN | calculé |
 | Force de traction maximale pouvant être reprise | $N_{Rd}^{+}$ | $13375$ | kN | calculé |
 | Degré de conformité, Effort normal de fissuration – section entière | $\alpha_{eff,NR}$ | $6.36$ |  | calculé |
 | Degré de conformité, rupture fragile – traction à gauche | $\alpha_{eff,Riss,\text{Zug links}}$ | $5.36$ |  | calculé |
-| Degré de conformité, rupture fragile – Traction en haut | $\alpha_{eff,Riss,\text{Zug oben}}$ | $4.68$ |  | calculé |
+| Degré de conformité, rupture fragile – traction en haut | $\alpha_{eff,Riss,\text{Zug oben}}$ | $4.68$ |  | calculé |
 | Degré de conformité, rupture fragile – traction à droite | $\alpha_{eff,Riss,\text{Zug rechts}}$ | $5.36$ |  | calculé |
-| Degré de conformité, rupture fragile – Traction en bas | $\alpha_{eff,Riss,\text{Zug unten}}$ | $4.68$ |  | calculé |
+| Degré de conformité, rupture fragile – traction en bas | $\alpha_{eff,Riss,\text{Zug unten}}$ | $4.68$ |  | calculé |
 | Degré de conformité, rupture fragile en traction – section entière | $\alpha_{eff,SZ}$ | $5.53$ |  | calculé |
 | Degré de conformité, Déformation imposée en flexion – traction à gauche | $\alpha_{eff,ZB,\text{Zug links}}$ | $4.58$ |  | calculé |
-| Degré de conformité, Déformation imposée en flexion – Traction en haut | $\alpha_{eff,ZB,\text{Zug oben}}$ | $4.02$ |  | calculé |
+| Degré de conformité, Déformation imposée en flexion – traction en haut | $\alpha_{eff,ZB,\text{Zug oben}}$ | $4.02$ |  | calculé |
 | Degré de conformité, Déformation imposée en flexion – traction à droite | $\alpha_{eff,ZB,\text{Zug rechts}}$ | $4.58$ |  | calculé |
-| Degré de conformité, Déformation imposée en flexion – Traction en bas | $\alpha_{eff,ZB,\text{Zug unten}}$ | $4.02$ |  | calculé |
+| Degré de conformité, Déformation imposée en flexion – traction en bas | $\alpha_{eff,ZB,\text{Zug unten}}$ | $4.02$ |  | calculé |
 | Centre de gravité, y | $y_S$ | $6000$ | mm | calculé |
 | Centre de gravité, z | $z_S$ | $5000$ | mm | calculé |
 | Largeur de la fondation | $B$ | $2$ | m | Valeur par défaut |

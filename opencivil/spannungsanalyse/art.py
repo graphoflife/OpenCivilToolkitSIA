@@ -28,10 +28,10 @@ class Analyseart(Wahl):
     @property
     def beschriftung(self) -> str:
         return {
-            Analyseart.SCHNITTGROESSEN: "Aus N und M",
+            Analyseart.SCHNITTGROESSEN: T("Aus N und M"),
             Analyseart.DEHNUNGEN: T("Aus Randdehnungen"),
-            Analyseart.MOMENT_KRUEMMUNG: "Momenten-Krümmungs-Linie",
-            Analyseart.NORMALKRAFT_DEHNUNG: "Normalkraft-Dehnungs-Linie",
+            Analyseart.MOMENT_KRUEMMUNG: T("Momenten-Krümmungs-Linie"),
+            Analyseart.NORMALKRAFT_DEHNUNG: T("Normalkraft-Dehnungs-Linie"),
             Analyseart.MOMENT_EMODUL: T("Äquivalenter E-Modul über dem Moment"),
             Analyseart.NORMALKRAFT_EMODUL: T("Äquivalenter E-Modul über der Normalkraft"),
         }[self]
@@ -41,7 +41,7 @@ class Analyseart(Wahl):
         """Fuer die Auswahl in der Zeile."""
         return {
             Analyseart.SCHNITTGROESSEN: "N, M",
-            Analyseart.DEHNUNGEN: "ε oben/unten",
+            Analyseart.DEHNUNGEN: T("ε oben/unten"),
             Analyseart.MOMENT_KRUEMMUNG: "M–χ",
             Analyseart.NORMALKRAFT_DEHNUNG: "N–ε",
             Analyseart.MOMENT_EMODUL: "M–E_eq",

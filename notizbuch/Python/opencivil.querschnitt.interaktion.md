@@ -1,5 +1,5 @@
 ---
-erzeugt: ec2f7fcf3e3d
+erzeugt: dbe00f0dff53
 art: modul
 tags: [modul]
 ---
@@ -489,6 +489,8 @@ Bild neben dem Kern ein zweites Mal her.
 - `EPS_ZUG_OHNE_GRENZE = 0.045` – Groesste Zugdehnung, wo kein Werkstoff eine nennt – ein Querschnitt ganz ohne Bewehrung. Beton traegt keinen Zug; die Grenze legt nur fest, wo der Faecher beginnt.
 - `WINKEL_SCHRANKE = 1e-07` – Wann zwei Richtungen des Moments als gleich gelten, im Bogenmass. Ein Zehnmillionstel verschiebt den Widerstand um weniger, als je gedruckt wird.
 - `LINIENSTUECK = 0.02` – Teile einer verschmierten Stablinie: alle so viele Meter ein Stueck.
+- `_AM_RAND = {'oben': lambda art: T('{art}, Rand oben', art=art), 'unten': lambda …` – Der Name einer Dehnungsgrenze am Rand einer Fläche, je Seite ein ganzer Satz: «Rand {seite}» setzte ein deutsches «oben» in jede Sprache.
+- `_AUSSEN = {'oben': lambda art: T('{art}, äusserste Lage oben', art=art), 'unten…` – Ebenso an der äussersten Lage einer Bewehrung.
 
 ## Braucht
 

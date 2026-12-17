@@ -72,6 +72,10 @@ GRENZE = 350.0
 REFERENZ_FAKTOR = "SIA 262:2025, 4.4.3.2.5, (104)"
 REFERENZ_GRENZE = "SIA 260:2013, Anhang A, Tabelle 3"
 
+#: Der Titel des Bewehrungsgehalts je Seite, ein ganzer Satz: «{seite}»
+#: setzte ein deutsches «unten» in jede Sprache.
+_GEHALT = {Zugseite.UNTEN: T("Bewehrungsgehalt unten"), Zugseite.OBEN: T("Bewehrungsgehalt oben")}
+
 #: Wie der Faktor einer Seite heisst: omega_w fuer Zug unten, omega_w' fuer
 #: Zug oben (Benutzer, 2026-10-16). Ziehen kann ein Fall die Seiten der
 #: Platte, :data:`~opencivil.querschnitt.zugseite.UM_Y`: unten im Feld, oben
@@ -223,7 +227,7 @@ class Vergroesserungsfaktor(Prozedur):
             r = werte.zahl(f"rho_{k}", rf"\rho_{{{k}}}", a_s / (b.groesse.si * d.groesse.si),
                            stellen=5)
             p.formel(r, r"\frac{@A}{@b \cdot @d}", {"A": A, "b": b, "d": d},
-                     titel=T("Bewehrungsgehalt {seite}", seite=seite), name="Bewehrungsgehalt",
+                     titel=_GEHALT[seite], name="Bewehrungsgehalt",
                      referenz=REFERENZ_FAKTOR)
             gehalte[seite] = (A, r, d)
         return gehalte
@@ -276,8 +280,8 @@ class Verformung(Teilnachweis):
         p.titel(T("Verformung – {fall.name}", fall=fall), ebene=3)
         if omega is None:
             erg.begruendung = (
-                T("Zug {fall.zugseite} ohne x-Bewehrung → kein Vergrösserungsfaktor, kein "
-                  "Nachweis.", fall=fall))
+                T("{zug} ohne x-Bewehrung → kein Vergrösserungsfaktor, kein Nachweis.",
+                  zug=fall.zugseite.beschriftung))
             p.text(erg.begruendung)
             return erg
 
@@ -295,7 +299,7 @@ class Verformung(Teilnachweis):
                              T("Einwirkung"))
         w_max = werte.laenge("w_max", "w_{max}", fall.laenge.si / GRENZE, T("Widerstand"))
         p.formel(w_eff, r"@omega \cdot @w", {"omega": omega, "w": w},
-                 titel=T("Wirksame Durchbiegung, Zug {fall.zugseite}", fall=fall),
+                 titel=T("Wirksame Durchbiegung, {zug}", zug=fall.zugseite.beschriftung),
                  name="Wirksame Durchbiegung", referenz=REFERENZ_FAKTOR)
         p.formel(w_max, rf"\frac{{@L}}{{{GRENZE:g}}}", {"L": L},
                  titel=T("Grenzwert der Durchbiegung"),

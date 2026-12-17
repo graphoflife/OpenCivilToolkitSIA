@@ -319,8 +319,6 @@ SAETZE: Dict[str, str] = {
         "[Querkraft:Sg] and [Torsion:sg] are not verified → no [Schubfluss:sg].",
     "Richtung {r}: {vergleich}{urteil}{grad} (39).":
         "Direction {r}: {vergleich}{urteil}{grad} (39).",
-    "Schlaff: gerechnet unter der Mitte – dort ist die Setzung am grössten (Kap. 8.10).":
-        "Flexible: calculated below the centre – the [Setzung:sg] is greatest there (Kap. 8.10).",
     (
         "Schnitt an der Stufe von {bereich} ({farbe}) im Abstand {abstand} ausserhalb des "
         "Bereichs, mit {d_v} der dünneren Platte."):
@@ -347,12 +345,6 @@ SAETZE: Dict[str, str] = {
             "[Stahlpilz:Sg]: {pilz}. Its supported area extends to the ends of the [Steg:pl]; the "
             "[Schnitt:sg] around it (violet) lies {abstand} further out. The [Widerstand:sg] of "
             "the [Stahlpilz:sg] itself is confirmed by the manufacturer."),
-    (
-        "Starr: gerechnet im Punkt K, {x} längs {L} und {y} längs {B} von einer Ecke – seine "
-        "Setzung ist die mittlere des Fundaments (Kap. 8.10, Bild 8.15)."):
-        (
-            "Rigid: calculated at point K, {x} along {L} and {y} along {B} from a [Ecke:sg] – its "
-            "[Setzung:sg] is the mean [Setzung:sg] of the [Fundament:sg] (Kap. 8.10, Figure 8.15)."),
     (
         "Tragsicherheit, mit {E_sd}; der Kopf eingespannt. Die Tiefe z ab Terrain, die Querkraft H"
         " in Richtung von y, das Moment dreht wie H über dem Kopf."):
@@ -413,4 +405,12 @@ SAETZE: Dict[str, str] = {
     "{stellung}, η_w = {eta_w:g}": "{stellung}, η_w = {eta_w:g}",
     "η_t = {eta:g}: stossartig, {beispiele} ({referenz})":
         "η_t = {eta:g}: impact-like, {beispiele} ({referenz})",
+    "Schlaff: gerechnet unter der Mitte – dort ist die Setzung am grössten (Kap. 8.10).":
+        "Flexible: calculated below the centre – the [Setzung:sg] is greatest there (ch. 8.10).",
+    (
+        "Starr: gerechnet im Punkt K, {x} längs {L} und {y} längs {B} von einer Ecke – seine "
+        "Setzung ist die mittlere des Fundaments (Kap. 8.10, Bild 8.15)."):
+        (
+            "Rigid: calculated at point K, {x} along {L} and {y} along {B} from a [Ecke:sg] – its "
+            "[Setzung:sg] is the mean [Setzung:sg] of the [Fundament:sg] (ch. 8.10, Figure 8.15)."),
 }

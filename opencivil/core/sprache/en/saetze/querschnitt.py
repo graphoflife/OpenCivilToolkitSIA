@@ -164,8 +164,6 @@ SAETZE: Dict[str, str] = {
     "ohne Verbund": "without [Verbund:sg]",
     "präzise": "precise",
     "schlaff mit Restfestigkeit": "unstressed with residual strength",
-    "{art}, Rand {seite}": "{art}, [Rand:sg] {seite}",
-    "{art}, äusserste Lage {seite}": "{art}, outermost layer {seite}",
     (
         "{glieder}: k_p∞ = {anteil:.2f} nach Vorgabe, {verlust:.0f} % Verlust – die Verluste "
         "hängen am Bauwerk ({referenz}), die Vorgabe ersetzt ihre Rechnung nicht."):
@@ -576,4 +574,12 @@ SAETZE: Dict[str, str] = {
     "{name} ({herkunft})": "{name} ({herkunft})",
     "{name}.{teil}": "{name}.{teil}",
     "schlaff|spannglied": "unstressed",
+    "{art}, Rand oben": "{art}, top [Rand:sg]",
+    "{art}, Rand unten": "{art}, bottom [Rand:sg]",
+    "{art}, Rand links": "{art}, left [Rand:sg]",
+    "{art}, Rand rechts": "{art}, right [Rand:sg]",
+    "{art}, äusserste Lage oben": "{art}, outermost layer at top",
+    "{art}, äusserste Lage unten": "{art}, outermost layer at bottom",
+    "{art}, äusserste Lage links": "{art}, outermost layer on the left",
+    "{art}, äusserste Lage rechts": "{art}, outermost layer on the right",
 }

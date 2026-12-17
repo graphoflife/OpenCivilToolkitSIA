@@ -68,6 +68,7 @@ ebenso. Eine Übersetzung kostet so nie eine Antwort.
 
 from __future__ import annotations
 
+import enum
 import importlib
 import numbers
 import re
@@ -345,9 +346,20 @@ def _feld(wert: Any, umwandlung: Optional[str], angabe: str, sprache: str,
         return wert.gesetzt(umwandlung, angabe, sprache, grammatik)
     if "|" in angabe and not ist_formatangabe(angabe):
         return _zahlform(wert, angabe, sprache, grammatik)
+    gewaehlt = _wahlwort(wert)
     if umwandlung:
         wert = _FORMATIERER.convert_field(wert, umwandlung)
-    return format(wert, angabe)
+    text = format(wert, angabe)
+    # In der Prüfsprache sichtbar, was eine Wahl als Wort einsetzt: «unten»
+    # aus einer Zugseite bliebe in jeder Sprache deutsch (bis 2026-12-17 in
+    # «traction unten»). Die Sprachprobe zählt es als deutsch.
+    return f"⸢{text}⸣" if gewaehlt and sprache == PRUEFSPRACHE else text
+
+
+def _wahlwort(wert: Any) -> bool:
+    """Ob ``wert`` die Stellung einer Wahl ist, deren Wert ein Wort ist (kein Kürzel wie GZT)."""
+    return (isinstance(wert, enum.Enum) and isinstance(wert.value, str)
+            and bool(re.search(r"[^\W\d_]{3}", wert.value)) and not wert.value.isupper())
 
 
 def _setzen(vorlage: str, werte: Mapping[str, Any], sprache: str, grammatik: str) -> str:
@@ -367,7 +379,9 @@ def _setzen(vorlage: str, werte: Mapping[str, Any], sprache: str, grammatik: str
         if feld is not None:
             if "{" in angabe:
                 angabe = _GELESEN.vformat(angabe, (), werte)
-            teile.append(_feld(werte[feld], umwandlung, angabe, sprache, grammatik))
+            wert = werte[feld]
+            teile.append(_im_satz(wert, _feld(wert, umwandlung, angabe, sprache, grammatik),
+                                  "".join(teile), sprache))
     return "".join(teile)
 
 
@@ -483,6 +497,37 @@ class Satzanfang(Satz):
         return _gross(self.satz.auf(sprache), sprache)
 
 
+class Beschriftung(Satz):
+    """
+    Ein Satz, der für sich mit grossem Anfang steht, eingesetzt aber mitten in
+    einem anderen (:func:`beschriftung`).
+    """
+
+    __slots__ = ("satz",)
+
+    satz: Satz
+
+    def __new__(cls, satz: Satz) -> "Beschriftung":
+        neu = super().__new__(cls, str.__str__(satz))
+        neu.satz = satz
+        return neu
+
+    def _in(self, sprache: str) -> str:
+        return self.satz.auf(sprache)
+
+
+def _im_satz(wert: Any, text: str, davor: str, sprache: str) -> str:
+    """
+    ``text``, der übersetzte ``wert``, mit kleinem Anfang, wo er eine
+    :class:`Beschriftung` ist und nicht am Anfang eines Satzes steht – ausser
+    auf Deutsch und in der Prüfsprache.
+    """
+    if not isinstance(wert, Beschriftung) or sprache in ("de", PRUEFSPRACHE):
+        return text
+    davor = davor.rstrip()
+    return text if not davor or davor[-1] in ".!?\n" else _klein(text)
+
+
 class Verbunden(Satz):
     """
     Teile mit einem Trenner dazwischen, der in jeder Sprache derselbe ist
@@ -501,8 +546,12 @@ class Verbunden(Satz):
         return satz
 
     def _in(self, sprache: str) -> str:
-        return self.trenner.join(teil.auf(sprache) if isinstance(teil, Satz) else teil
-                                 for teil in self.teile)
+        teile: List[str] = []
+        for teil in self.teile:
+            text = teil.auf(sprache) if isinstance(teil, Satz) else teil
+            davor = self.trenner.join(teile) + (self.trenner if teile else "")
+            teile.append(_im_satz(teil, text, davor, sprache))
+        return self.trenner.join(teile)
 
 
 #: Was zwischen Teilen in jeder Sprache gleich steht.
@@ -665,6 +714,25 @@ def satzanfang(text: str) -> str:
     Ein Satz (:class:`Satz`) bekommt den grossen Anfang in jeder Sprache.
     """
     return Satzanfang(text) if isinstance(text, Satz) else _gross(text)
+
+
+def beschriftung(text: str) -> str:
+    """
+    Ein Satz, der für sich steht und auch mitten in einem anderen: «Zug
+    unten» als Titel, aber «Vergrösserungsfaktor, Zug unten». Auf Deutsch
+    bleibt er, wie er ist – ein Nomen bleibt gross –, eingesetzt mitten in
+    einen Satz beginnt er sonst klein: «Facteur d’amplification, traction en
+    bas», nicht «…, Traction en bas» (:func:`_im_satz`). Ein Formelzeichen
+    und eine Abkürzung (GZT, SIA) bleiben.
+    """
+    return Beschriftung(text) if isinstance(text, Satz) else text
+
+
+def _klein(text: str) -> str:
+    wort = text.split(maxsplit=1)[0].rstrip(",.;:") if text.strip() else ""
+    if not wort or ist_zeichen(wort) or wort[1:2].isupper():
+        return text
+    return text[:1].lower() + text[1:]
 
 
 def _gross(text: str, sprache: str = "de") -> str:

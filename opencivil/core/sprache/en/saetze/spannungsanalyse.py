@@ -468,4 +468,8 @@ SAETZE: Dict[str, str] = {
         (
             "the [Normalkraft:sg] alone already produces [Riss:a] in the [Querschnitt:sg] – "
             "without [Moment:sg] there is no E_eq."),
+    "Aus N und M": "From N and M",
+    "Normalkraft-Dehnungs-Linie": "[Normalkraft:Sg]–[Dehnung:sg] curve",
+    "ε oben/unten": "ε top/bottom",
+    "Momenten-Krümmungs-Linie": "[Moment:Sg]–[Krümmung:sg] curve",
 }

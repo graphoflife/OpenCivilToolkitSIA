@@ -156,8 +156,8 @@ Entschieden (Benutzer, 2026-12-17):
   - [ ] Noch deutsch ausserhalb der Herleitung, von den Helfern gefunden:
         f-Strings in Meldungen von `projekt/aufbau/querschnittsanalyse.py`
         (403–436, 501), `aufbau/kern.py` (618, 636, 637), `aufbau/faelle.py:45`,
-        `staebe.py` (307, 314), `grundbruch.py:188`; `nachweis/querkraft.py:139`
-        setzt `Zugseite.value` ein (braucht ein Wort je Seite in `zugseite.py`)
+        `staebe.py` (307, 314), `grundbruch.py:188`. `nachweis/querkraft.py`
+        mit `Zugseite.value`: behoben in 8.8, ein Satz je Seite
       - [ ] `werkzeug/sprache_umschreiben.py` setzt T(…) auch um
         Typverweise, assert-Meldungen und Schlüssel, verdoppelt Klammern in
         Texten, die später `.format` füllt, und übersieht eine lokale
@@ -169,6 +169,54 @@ Entschieden (Benutzer, 2026-12-17):
 - [x] 8.7 Schnappschüsse je Sprache: `tests/schnappschuss/beispiel.{en,fr,it}.md`;
       nach jedem weiteren Teil von 8.5 neu festhalten
 - [ ] 8.8 Durchsicht und Notizen
+  - [x] Im Browser (2026-12-17, 8081, `?sprachen=alle`): Platte, Pfahl,
+        Durchstanzen in en, fr, it – kein Fehler in KaTeX, Normstellen
+        übersetzt («tableau 18», «chap. 12.5»), «⇒ satisfait»
+  - [x] Die Seite «Zug unten» (`Zugseite.beschriftung`) ist eine
+        `beschriftung(…)`: für sich gross, mitten im Satz ausser auf Deutsch
+        klein – «Facteur d’amplification, traction en bas»
+  - [x] Eine Wahl als Wort in einer Vorlage («Zug {seite}» → «traction
+        unten»): fünf Stellen behoben (Kennzahlen, Verformung, Querkraft,
+        Ränder der Interaktion und des Mauerwerks). Die Prüfsprache setzt
+        das Wort einer Wahl in «⸢…⸣», die Probe zählt es; `.value` sieht sie
+        nicht – eine Suche nach `.value` in `T(…)` fand nur Kürzel und
+        Wahlen, deren Wert schon ein Satz ist
+  - [x] Die Probe sieht am Ausgang auch kurze Wörter («Aus N und M»,
+        «ε oben/unten») und Teile mit Bindestrich
+        («Momenten-Krümmungs-Linie») – `deutsch_am_ausgang`
+  - [x] Übersetzungen mit «Kap.», «Bild» statt der Wörter der Sprache: 13 je
+        Sprache aus dem Wortschatz `NORMSTELLE` ersetzt («(ch. 12.5)»);
+        `geotechnik/setzung.py` `KAP_STEIFIGKEIT` ist wieder eine Normstelle
+  - [x] Die Probe sah kleingeschriebene deutsche Wörter nicht («gerechnet»,
+        «x und y», «nur x»): auf der Seite behoben – Halt des
+        Fachwerkmodells, Mantel des Pfahls, Hilfe des Pfahls, Holz «mit k_h»,
+        die Analysearten der Spannungsanalyse
+  - [ ] Die Probe erkennt ein einzelnes kleingeschriebenes deutsches Wort
+        ohne Umlaut noch immer nicht («gerechnet»): mit Leerzeichen nur über
+        `KURZE_WOERTER`. Ein Wörterbuch oder eine Liste der Schlüssel der
+        Schalter, die die Probe auslässt, wäre der nächste Schritt
+  - [ ] Französisch: im Markdown des Berichts und in der Konsole steht
+        «**Hypothèse:**» ohne schmales Leerzeichen vor «:» (`_hinweis` in
+        `bericht/markdown.py` und `bericht/konsole.py` setzen den
+        Doppelpunkt selbst, ohne die Sprache zu kennen); im PDF setzt babel
+        es
+  - [ ] Fürs Gegenlesen: «trazione sotto/sopra» und «trazione in basso/in
+        alto» standen nebeneinander, jetzt überall «in basso/in alto»;
+        «nappe extrême» für die äusserste Lage; «Rand links» en «Left edge»,
+        fr «Bord gauche», it «Bordo sinistro»
+  - [ ] Fürs Gegenlesen, Entscheid 1 – Wörter im Index eines
+        Formelzeichens, die aus dem Code kommen (die übrigen sind Namen
+        des Beispiels, «Feld mit Druck»): `_{Riss}`, `_{gewählt}`,
+        `_{Ed,häufig}`, `_{Ed,\text{quasi-ständig}}`, `_{Einlage}`,
+        `_{Dist}`, `_{Zellen}`, `_{\text{Stäbe}}`, `_{oben}`, `_{unten}`,
+        `_{T,fein}`, `_{T,grob}`, `_{fikt}`, `_{frei}`, `_{\text{Rand}}`,
+        `_{d,\mathrm{Tab}}`, `\mathrm{Litze}`, `\mathrm{runde}`,
+        `\mathrm{vollfugig}`, `_{\mathrm{Balken}}`, `_{\mathrm{Lager}}`,
+        `_{\mathrm{daneben}}`, `_{\mathrm{nicht\ getragen}}`,
+        `_{\mathrm{kurz}}`, `_{\mathrm{lang}}`,
+        `_{\mathrm{Beton,\ Betonstahl}}`; dazu die Seite im Erfüllungsgrad,
+        `η_{eff,Riss,\text{Zug unten}}`, `η_{eff,x/d,\text{Zug oben}}`.
+        Gesammelt aus den deutschen Schnappschüssen
 
 ---
 

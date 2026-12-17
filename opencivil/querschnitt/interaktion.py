@@ -123,6 +123,20 @@ WINKEL_SCHRANKE = 1e-7
 LINIENSTUECK = 0.02
 
 
+#: Der Name einer Dehnungsgrenze am Rand einer Fläche, je Seite ein ganzer
+#: Satz: «Rand {seite}» setzte ein deutsches «oben» in jede Sprache.
+_AM_RAND = {"oben": lambda art: T("{art}, Rand oben", art=art),
+            "unten": lambda art: T("{art}, Rand unten", art=art),
+            "links": lambda art: T("{art}, Rand links", art=art),
+            "rechts": lambda art: T("{art}, Rand rechts", art=art)}
+
+#: Ebenso an der äussersten Lage einer Bewehrung.
+_AUSSEN = {"oben": lambda art: T("{art}, äusserste Lage oben", art=art),
+           "unten": lambda art: T("{art}, äusserste Lage unten", art=art),
+           "links": lambda art: T("{art}, äusserste Lage links", art=art),
+           "rechts": lambda art: T("{art}, äusserste Lage rechts", art=art)}
+
+
 # ===========================================================================
 # Beschreibung des Querschnitts
 # ===========================================================================
@@ -532,10 +546,7 @@ class Querschnitt:
                 # nur unten --, sagt ihre Lage zum Bezugspunkt die Seite.
                 gross = v > v_min if v_min < v_max else v > 0.0
                 seite = seiten[1] if gross else seiten[0]
-                name = stoff.grenzname or (T("{art}, Rand {seite}", art=art,
-                                             seite=seite) if w in flaechen
-                                           else T("{art}, äusserste Lage {seite}",
-                                                  art=art, seite=seite))
+                name = stoff.grenzname or (_AM_RAND if w in flaechen else _AUSSEN)[seite](art)
                 grenzen.append(Dehnungsgrenze(
                     arm=v, eps_min=stoff.eps_min, eps_max=stoff.eps_max, name=name))
                 if bereich is not None:

@@ -25,14 +25,6 @@ SAETZE: Dict[str, str] = {
     "ab Oberkante Terrain bis zur Sohle": "dalla superficie del terreno fino [Fundamentsohle:al]",
     "arctan(tan φ'_k / γ_φ) nach SIA 267:2013, 5.3.2.1; γ_φ nach 5.3.2.2, Tabelle 1":
         "arctan(tan φ'_k / γ_φ) secondo SIA 267:2013, 5.3.2.1; γ_φ secondo 5.3.2.2, tabella 1",
-    (
-        "b ist die kürzere Seite; ein Streifenfundament ist ein sehr langes. Eine Ausmitte rechnet"
-        " das Werkzeug nicht: bei ausmittiger Last die wirksamen Masse b − 2e und L − 2e eingeben "
-        "(Kap. 9.2.11; SIA 267:2013, Figur 4)"):
-        (
-            "b è il lato più corto; [Fundament:un] nastriforme ne è una molto lunga. Lo strumento "
-            "non calcola [Ausmitte:il]: con [Last:un] eccentrico inserire le dimensioni efficaci b"
-            " − 2e e L − 2e (Kap. 9.2.11; SIA 267:2013, figura 4)"),
     "c'_k / γ_c – die Kohäsion nur, wo sie dauerhaft wirkt (SIA 267:2013, 8.5.1.6)":
         "c'_k / γ_c – [Kohäsion:il] solo dove agisce in modo permanente (SIA 267:2013, 8.5.1.6)",
     (
@@ -41,12 +33,6 @@ SAETZE: Dict[str, str] = {
         (
             "drenato: [Grundwasser:il], [Flüssigkeit:un] tra [Material:i]; γ_w è il suo "
             "[Raumlast:sg], per l’acqua 10 kN/m³"),
-    (
-        "eine Raumlast über und unter dem Wasser; das Buch nimmt unter ihm die gesättigte (Kap. "
-        "1.4), mit der feuchten wird γ' etwas kleiner, auf der sicheren Seite"):
-        (
-            "un solo [Raumlast:sg] sopra e sotto l’acqua; il libro prende sotto di essa quello "
-            "saturo (Kap. 1.4), con quello umido γ' diventa un po’ minore, a favore di sicurezza"),
     "gleitet das Fundament im Boden: T_Rd = b · L · s_u,d / γ_R, Gl. (32) – ohne Sohlreibung":
         (
             "[Fundament:il] scivola nel terreno: T_Rd = b · L · s_u,d / γ_R, eq. (32) – senza "
@@ -70,6 +56,9 @@ SAETZE: Dict[str, str] = {
             "[Fundament:del] e del rinterro con γ_G,inf = 1.0 (SIA 267:2013, 8.5.2.4)"),
     "s_u,k / γ_cu, undrainiert; γ_cu nach SIA 267:2013, 5.3.2.2, Tabelle 1":
         "s_u,k / γ_cu, non drenato; γ_cu secondo SIA 267:2013, 5.3.2.2, tabella 1",
+    "undrainiert": "non drenato",
+    "{n} {n:Kombination|Kombinationen}": "{n} {n:combinazione|combinazioni}",
+    "· aus der Rechnung davor": "· [Berechnung:dal] precedente",
     (
         "teilt beide Widerstände; in der Regel 1.0 bis 1.2, 1.0 nur bei bewährten, zuverlässigen "
         "Verfahren (SIA 267:2013, 8.5.2.1) – die Tragfähigkeitsformel ist eine Näherung (Kap. "
@@ -77,8 +66,19 @@ SAETZE: Dict[str, str] = {
         (
             "divide entrambe le [Widerstand:pl]; di regola da 1.0 a 1.2, 1.0 solo per "
             "[Verfahren:pl] collaudati e affidabili (SIA 267:2013, 8.5.2.1) – la formula con "
-            "[Tragfähigkeitsfaktor:i] è [Näherung:un] (Kap. 9.2.9)"),
-    "undrainiert": "non drenato",
-    "{n} {n:Kombination|Kombinationen}": "{n} {n:combinazione|combinazioni}",
-    "· aus der Rechnung davor": "· [Berechnung:dal] precedente",
+            "[Tragfähigkeitsfaktor:i] è [Näherung:un] (cap. 9.2.9)"),
+    (
+        "b ist die kürzere Seite; ein Streifenfundament ist ein sehr langes. Eine Ausmitte rechnet"
+        " das Werkzeug nicht: bei ausmittiger Last die wirksamen Masse b − 2e und L − 2e eingeben "
+        "(Kap. 9.2.11; SIA 267:2013, Figur 4)"):
+        (
+            "b è il lato più corto; [Fundament:un] nastriforme ne è una molto lunga. Lo strumento "
+            "non calcola [Ausmitte:il]: con [Last:un] eccentrico inserire le dimensioni efficaci b"
+            " − 2e e L − 2e (cap. 9.2.11; SIA 267:2013, figura 4)"),
+    (
+        "eine Raumlast über und unter dem Wasser; das Buch nimmt unter ihm die gesättigte (Kap. "
+        "1.4), mit der feuchten wird γ' etwas kleiner, auf der sicheren Seite"):
+        (
+            "un solo [Raumlast:sg] sopra e sotto l’acqua; il libro prende sotto di essa quello "
+            "saturo (cap. 1.4), con quello umido γ' diventa un po’ minore, a favore di sicurezza"),
 }

@@ -17,14 +17,6 @@ SAETZE: Dict[str, str] = {
     "Breite des Fundaments": "Largeur [Fundament:du]",
     "Dauernde Auflast neben dem Fundament": "[Auflast:Sg] permanente à côté [Fundament:du]",
     (
-        "Der Boden ist bis H_Gl unter der Sohle einheitlich, wie das Buch es voraussetzt (Kap. "
-        "9.2.10). Bei Schichten erlaubt SIA 267:2013, 8.4.4.1, vorsichtig gemittelte Werte über "
-        "die Schichten, die der Bruch erfasst."):
-        (
-            "Le sol est homogène jusqu’à H_Gl sous [Fundamentsohle:le], comme le suppose le livre "
-            "(Kap. 9.2.10). En présence de couches, SIA 267:2013, 8.4.4.1, admet des valeurs "
-            "moyennées avec prudence sur les couches que touche [Bruch:le]."),
-    (
         "Der Grundwasserspiegel liegt im Gleitkörper (T < H). Das Kapitel verlangt dafür eine "
         "Stabilitätsberechnung; gerechnet wird mit γ' wie in Lage 2, auf der sicheren Seite."):
         (
@@ -54,7 +46,6 @@ SAETZE: Dict[str, str] = {
             "Si la parenthèse d’un facteur d’inclinaison de [Last:le] est inférieure à zéro, on "
             "prend zéro : [Last:le] est si fortement inclinée que [Auflast:le] ou le poids "
             "[Gleitkörper:du] ne porte plus rien."),
-    "Kap. 8.10, Bild 8.15": "Kap. 8.10, figure 8.15",
     "Kohäsion": "[Kohäsion:Sg]",
     "Kohäsion, Bemessungswert": "[Kohäsion:Sg], [Bemessungswert:sg]",
     "Kohäsion, charakteristisch": "[Kohäsion:Sg], caractéristique",
@@ -339,4 +330,12 @@ SAETZE: Dict[str, str] = {
     "Überlagerung auf Höhe der Sohle, {lage}":
         "Poids des terres sus-jacentes au niveau de [Fundamentsohle:le], {lage}",
     "Schicht {nummer}: {name}": "Couche {nummer} : {name}",
+    (
+        "Der Boden ist bis H_Gl unter der Sohle einheitlich, wie das Buch es voraussetzt (Kap. "
+        "9.2.10). Bei Schichten erlaubt SIA 267:2013, 8.4.4.1, vorsichtig gemittelte Werte über "
+        "die Schichten, die der Bruch erfasst."):
+        (
+            "Le sol est homogène jusqu’à H_Gl sous [Fundamentsohle:le], comme le suppose le livre "
+            "(chap. 9.2.10). En présence de couches, SIA 267:2013, 8.4.4.1, admet des valeurs "
+            "moyennées avec prudence sur les couches que touche [Bruch:le]."),
 }

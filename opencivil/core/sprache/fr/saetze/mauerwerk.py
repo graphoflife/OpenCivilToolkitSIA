@@ -46,7 +46,6 @@ SAETZE: Dict[str, str] = {
     "Querlast der Kombination, {seite}": "[Querlast:Sg] de la combinaison, {seite}",
     "Querlast der Kombination, {seite} – die massgebende Richtung":
         "[Querlast:Sg] de la combinaison, {seite} – la direction déterminante",
-    "Rand {seite}": "[Rand:Sg] {seite}",
     "Randdehnung": "[Dehnung:Sg] [Rand:au]",
     "Randzugdehnung {ende.wo}": "[Dehnung:Sg] de traction [Rand:au] {ende.wo}",
     "Rechnerische Rissbreite": "[Rissbreite:Sg] calculée",
@@ -1316,4 +1315,6 @@ SAETZE: Dict[str, str] = {
         (
             "|e_z| ≤ t_w/6 = {grenze:.1f} mm – [Lagerfuge:le] reste entièrement comprimé, pas "
             "[Riss:de]."),
+    "Rand links": "[Rand:Sg] gauche",
+    "Rand rechts": "[Rand:Sg] droit",
 }

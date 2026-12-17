@@ -21,7 +21,7 @@ from unittest import mock
 from opencivil import fassung
 from opencivil.core import sprache
 from opencivil.core.sprache import (
-    FERTIG, PRUEFSPRACHE, SPRACHEN, Gemischt, T, auf, aufgezaehlt, eingesetzt, maengel,
+    FERTIG, PRUEFSPRACHE, SPRACHEN, Gemischt, T, auf, aufgezaehlt, beschriftung, eingesetzt, maengel,
     meldung_von, ohne_punkt, satzanfang, verbunden)
 from opencivil.core.sprache import en, fr, it
 
@@ -226,6 +226,14 @@ class TestPruefsprache(unittest.TestCase):
         satz = T("{grund}", grund=f"die Platte {'P1'} ist zu dünn")
         self.assertEqual(satz.auf(PRUEFSPRACHE), "die Platte P1 ist zu dünn")
 
+    def test_das_wort_einer_wahl_ist_markiert(self):
+        """«unten» aus einer Zugseite bliebe in jeder Sprache deutsch: die Probe soll es sehen."""
+        from opencivil.querschnitt.zugseite import Zugseite
+        satz = T("Bewehrungsgehalt {seite}", seite=Zugseite.UNTEN)
+        self.assertEqual(satz, "Bewehrungsgehalt unten")
+        self.assertEqual(satz.auf(PRUEFSPRACHE), "‹Bewehrungsgehalt ›⸢unten⸣")
+        self.assertEqual(T("{s}", s=Zugseite.UNTEN.beschriftung).auf(PRUEFSPRACHE), "‹Zug unten›")
+
 
 class TestAufzaehlung(unittest.TestCase):
 
@@ -333,6 +341,34 @@ class TestGemischt(unittest.TestCase):
     def test_als_json(self):
         self.assertEqual(json.loads(json.dumps(self.gemischt)),
                          ["Schnitt im Abstand ", ["formel", "d/2"], " um die Stütze, Teile."])
+
+
+class TestBeschriftung(unittest.TestCase):
+    """Eine Beschriftung steht für sich gross und beginnt mitten in einem Satz klein."""
+
+    UEBERSETZT = {"Zug unten": "Traction en bas", "Vergrösserungsfaktor, {zug}":
+                  "Facteur d’amplification, {zug}", "{zug}, M_Ed = 0": "{zug}, M_Ed = 0",
+                  "SIA-Lage": "SIA-Lage"}
+
+    def test_mitten_im_satz_klein(self):
+        zug = beschriftung(T("Zug unten"))
+        with uebersetzt(fr, self.UEBERSETZT):
+            self.assertEqual(zug.auf("fr"), "Traction en bas")
+            self.assertEqual(T("Vergrösserungsfaktor, {zug}", zug=zug).auf("fr"),
+                             "Facteur d’amplification, traction en bas")
+            self.assertEqual(verbunden((T("Vergrösserungsfaktor, {zug}", zug="x"), zug), " – ")
+                             .auf("fr"), "Facteur d’amplification, x – traction en bas")
+            self.assertEqual(T("{zug}, M_Ed = 0", zug=zug).auf("fr"), "Traction en bas, M_Ed = 0")
+
+    def test_deutsch_bleibt(self):
+        zug = beschriftung(T("Zug unten"))
+        self.assertEqual(T("Vergrösserungsfaktor, {zug}", zug=zug), "Vergrösserungsfaktor, Zug unten")
+        self.assertIs(type(beschriftung("Zug unten")), str)
+
+    def test_abkuerzung_bleibt(self):
+        with uebersetzt(fr, self.UEBERSETZT):
+            self.assertEqual(T("Vergrösserungsfaktor, {zug}", zug=beschriftung(T("SIA-Lage")))
+                             .auf("fr"), "Facteur d’amplification, SIA-Lage")
 
 
 class TestSatzanfang(unittest.TestCase):

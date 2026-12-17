@@ -39,7 +39,8 @@ from contextvars import ContextVar
 from opencivil.core.sprache.lexikon import Begriff, Begriffe
 from opencivil.core.sprache.normstelle import Normstelle, normstelle
 from opencivil.core.sprache.text import (
-    PRUEFSPRACHE, SPRACHEN, Gemischt, Satz, T, auf, aufgezaehlt, eingesetzt, gueltig, ist_zeichen,
+    PRUEFSPRACHE, SPRACHEN, Gemischt, Satz, T, auf, aufgezaehlt, beschriftung, eingesetzt, gueltig,
+    ist_zeichen,
     maengel, meldung_von, ohne_punkt, satzanfang, sprachmodul, uebersetzungen, verbunden)
 
 #: Die Sprachen, die fertig sind; bei Fassung 1.2 alle vier.
@@ -66,7 +67,7 @@ def vorgabe_setzen(sprache: str) -> None:
 
 
 __all__ = ["Begriff", "Begriffe", "FERTIG", "Gemischt", "Normstelle", "PRUEFSPRACHE", "SPRACHEN",
-           "Satz", "T", "auf", "aufgezaehlt", "eingesetzt", "gueltig", "ist_zeichen", "maengel",
+           "Satz", "T", "auf", "aufgezaehlt", "beschriftung", "eingesetzt", "gueltig", "ist_zeichen", "maengel",
            "meldung_von", "normstelle", "ohne_punkt",
            "satzanfang", "sprachmodul", "uebersetzungen", "verbunden", "vorgabe",
            "vorgabe_setzen"]

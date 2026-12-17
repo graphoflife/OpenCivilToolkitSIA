@@ -7,6 +7,26 @@ Wer das Werkzeug bloss benutzen will, liest [README.md](../../README.md).
 
 ---
 
+## 2026-12-17 · Sprachen 8.8: was die Probe nicht sah
+
+Im Browser, Platte, Pfahl und Durchstanzen in Englisch, Französisch und
+Italienisch: KaTeX ohne Fehler, Normstellen übersetzt, «⇒ satisfait». Was
+dabei auffiel, fand die Probe nicht, weil es nicht wie Deutsch aussah:
+
+- **Eine Wahl als Wort im Satz.** «Bewehrungsgehalt {seite}» setzte die
+  Zugseite ein, deren Wert «unten» ist: «Taux d’armature en unten», so
+  stand es im Schnappschuss. Fünf Stellen sind jetzt je Stellung ein
+  ganzer Satz oder setzen die Beschriftung ein. Die Prüfsprache markiert
+  das Wort einer Wahl («⸢unten⸣»), und die Probe zählt es.
+- **Die Beschriftung mitten im Satz.** «Zug unten» steht als Titel gross,
+  im Satz hiess es «Facteur d’amplification, Traction en bas».
+  `beschriftung(T(…))` beginnt mitten im Satz ausser auf Deutsch klein.
+- **Kurze Wörter.** «Aus N und M», «ε oben/unten», «x und y» und
+  «gerechnet» blieben deutsch; die Probe sucht Nomen und Umlaute. Sie sieht
+  jetzt auch kurze Wörter in einem Text mit Leerzeichen und Teile mit
+  Bindestrich; ein einzelnes kleines Wort bleibt eine Lücke ([[TODO]]).
+- **«Kap.» in Übersetzungen**: 13 je Sprache, aus dem Wortschatz ersetzt.
+
 ## 2026-12-17 · Sprachen 8.2–8.7: Herleitung und Bericht in vier Sprachen
 
 Was jede Rechnung über sich schreibt – Titel, Texte, Tabellen, Wörter in

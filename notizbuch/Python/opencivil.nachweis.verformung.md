@@ -1,5 +1,5 @@
 ---
-erzeugt: 1324833d09f7
+erzeugt: 9cf0f7656dab
 art: modul
 tags: [modul]
 ---
@@ -150,6 +150,7 @@ def pruefe(self, e: Eingaben, p: Protokoll) -> Ausfuehrung
 - `GRENZE = 350.0` – `w_max = L / GRENZE` – SIA 260:2013, Anhang A, Tabelle 3 (siehe Dateikopf). Daneben stehen dort L/500 (selten, sproede Einbauten) und L/300 (quasi-staendig, Aussehen).
 - `REFERENZ_FAKTOR = 'SIA 262:2025, 4.4.3.2.5, (104)'` – Woher Faktor und Grenzwert kommen.
 - `REFERENZ_GRENZE = 'SIA 260:2013, Anhang A, Tabelle 3'`
+- `_GEHALT = {Zugseite.UNTEN: T('Bewehrungsgehalt unten'), Zugseite.OBEN: T('Beweh…` – Der Titel des Bewehrungsgehalts je Seite, ein ganzer Satz: «{seite}» setzte ein deutsches «unten» in jede Sprache.
 - `SYMBOL = {Zugseite.UNTEN: '\\omega_w', Zugseite.OBEN: "\\omega_w'"}` – Wie der Faktor einer Seite heisst: omega_w fuer Zug unten, omega_w' fuer Zug oben (Benutzer, 2026-10-16). Ziehen kann ein Fall die Seiten der Platte, [[opencivil.querschnitt.zugseite#Konstanten|UM_Y]]: unten im Feld, oben am Kragarm oder ueber der Stuetze.
 
 ## Braucht

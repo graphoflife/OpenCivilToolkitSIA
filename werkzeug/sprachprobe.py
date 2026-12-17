@@ -129,6 +129,34 @@ def gespeichert(*projekte: Any) -> Tuple[str, ...]:
     return tuple(sorted(texte, key=lambda t: (-len(t), t)))
 
 
+#: Kurze deutsche Wörter, die :func:`sprachquellen.deutsch` nicht sieht – es
+#: sucht Nomen von vier Buchstaben an und Umlaute. Am Ausgang ist ausserhalb
+#: von ‹…› nur, was durch keine Vorlage ging: dort ist «und» oder «unten»
+#: deutsch («Aus N und M», «ε oben/unten», bis 2026-12-17 ungezählt). Im
+#: Quelltext zählt die Liste nicht: dort ist «unten» oft ein Schlüssel.
+KURZE_WOERTER = frozenset({
+    "aus", "bei", "bis", "das", "dem", "den", "der", "die", "ein", "eine", "für", "im",
+    "kein", "keine", "links", "mit", "nach", "nicht", "oben", "oder", "ohne", "rechts",
+    "über", "und", "unten", "unter", "vom", "von", "zum", "zur"})
+
+_WOERTER = re.compile(r"(?<![\\\w])[^\W\d_]+")
+
+
+def deutsch_am_ausgang(zeile: str) -> bool:
+    """
+    Ob ``zeile`` deutsch ist (:func:`sprachquellen.deutsch`), auch an einem
+    kurzen Wort (:data:`KURZE_WOERTER`) in einem Text mit Leerzeichen oder an einem Teil eines Worts mit
+    Bindestrich («Momenten-Krümmungs-Linie»).
+    """
+    if sprachquellen.deutsch(zeile):
+        return True
+    woerter = _WOERTER.findall(zeile)
+    # Allein ist ein kurzes Wort ein Schlüssel, die Stellung «unten» eines Schalters.
+    return ((any(z.isspace() for z in zeile.strip()) and any(w in KURZE_WOERTER for w in woerter))
+            or any(sprachquellen.deutsch(teil) for wort in re.findall(r"\S+", zeile)
+                   if "-" in wort for teil in wort.split("-")))
+
+
 def _ohne_gespeichertes(zeile: str, texte: Tuple[str, ...]) -> str:
     """``zeile`` ohne die gespeicherten ``texte`` -- ein Name ganz, nie ein Stück eines Worts."""
     for text in texte:
@@ -161,7 +189,9 @@ def deutsche_zeilen(daten: Any, herleitung: bool = False,
                 # wird er nicht, er bleibt deutsch wie die Kommentare im Code.
                 if wo == "tex" and z.lstrip().startswith("%"):
                     continue
-                if sprachquellen.deutsch(_INDEX.sub(" ", _ohne_gespeichertes(z, texte))):
+                # «⸢…⸣»: das Wort einer Wahl, in eine Vorlage eingesetzt (siehe
+                # ``_feld`` in opencivil/core/sprache/text.py) -- deutsch in jeder Sprache.
+                if "⸢" in z or deutsch_am_ausgang(_INDEX.sub(" ", _ohne_gespeichertes(z, texte))):
                     yield teil, wo, z.strip()
 
     yield from gehen(daten, TEILE[1] if herleitung else TEILE[0], "")

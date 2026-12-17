@@ -1,5 +1,5 @@
 ---
-erzeugt: 0ac3c6511b0e
+erzeugt: d8094c20a65e
 art: modul
 tags: [modul]
 ---
@@ -203,6 +203,7 @@ Der Mantel von `oben` bis `unten` in Stücken, je Schicht und Seite des Wassers.
 - [[opencivil.core.sprache]]
 - [[opencivil.core.wahl]]
 - [[opencivil.geotechnik.verhalten]]
+- [[opencivil.pfahl.buch]]
 
 ## Gebraucht von
 

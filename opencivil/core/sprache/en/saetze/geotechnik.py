@@ -18,14 +18,6 @@ SAETZE: Dict[str, str] = {
     "Breite des Fundaments": "Width of the [Fundament:sg]",
     "Dauernde Auflast neben dem Fundament": "Permanent [Auflast:sg] beside the [Fundament:sg]",
     (
-        "Der Boden ist bis H_Gl unter der Sohle einheitlich, wie das Buch es voraussetzt (Kap. "
-        "9.2.10). Bei Schichten erlaubt SIA 267:2013, 8.4.4.1, vorsichtig gemittelte Werte über "
-        "die Schichten, die der Bruch erfasst."):
-        (
-            "The soil is uniform down to H_Gl below the [Fundamentsohle:sg], as the book assumes "
-            "(Kap. 9.2.10). For layered soil, SIA 267:2013, 8.4.4.1, allows cautiously averaged "
-            "values over the layers affected by the [Bruch:sg]."),
-    (
         "Der Grundwasserspiegel liegt im Gleitkörper (T < H). Das Kapitel verlangt dafür eine "
         "Stabilitätsberechnung; gerechnet wird mit γ' wie in Lage 2, auf der sicheren Seite."):
         (
@@ -55,7 +47,6 @@ SAETZE: Dict[str, str] = {
             "If the bracket of a [Last:sg] inclination factor is less than zero, zero applies: the"
             " [Last:sg] is so strongly inclined that the [Auflast:sg] or the weight of the "
             "[Gleitkörper:sg] no longer carries anything."),
-    "Kap. 8.10, Bild 8.15": "Kap. 8.10, Figure 8.15",
     "Kohäsion": "[Kohäsion:Sg]",
     "Kohäsion, Bemessungswert": "[Kohäsion:Sg], [Bemessungswert:sg]",
     "Kohäsion, charakteristisch": "[Kohäsion:Sg], characteristic",
@@ -331,4 +322,12 @@ SAETZE: Dict[str, str] = {
             "(8.5.2.1); otherwise up to 1.2 applies. The book calls the [Grundbruch:sg] formula "
             "[Näherung:a] (ch. 9.2.9)."),
     "Schicht {nummer}: {name}": "Layer {nummer}: {name}",
+    (
+        "Der Boden ist bis H_Gl unter der Sohle einheitlich, wie das Buch es voraussetzt (Kap. "
+        "9.2.10). Bei Schichten erlaubt SIA 267:2013, 8.4.4.1, vorsichtig gemittelte Werte über "
+        "die Schichten, die der Bruch erfasst."):
+        (
+            "The soil is uniform down to H_Gl below the [Fundamentsohle:sg], as the book assumes "
+            "(ch. 9.2.10). For layered soil, SIA 267:2013, 8.4.4.1, allows cautiously averaged "
+            "values over the layers affected by the [Bruch:sg]."),
 }

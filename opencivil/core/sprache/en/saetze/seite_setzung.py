@@ -6,8 +6,6 @@ from typing import Dict
 SAETZE: Dict[str, str] = {
     "Bezeichnung der Schicht": "Name of the layer",
     "Modul der Erstbelastung – rechnet mit q_E": "Modulus for first loading – calculates with q_E",
-    "Modul der Wiederbelastung – rechnet mit q_W; grob das 8- bis 10-Fache von M_E (Kap. 5.3)":
-        "Modulus for reloading – calculates with q_W; roughly 8 to 10 times M_E (Kap. 5.3)",
     "Pressung aus Erstbelastung: was darüber hinausgeht":
         "Contact pressure from first loading: what goes beyond that",
     (
@@ -23,14 +21,6 @@ SAETZE: Dict[str, str] = {
         (
             "calculated at point K, 0.13 L and 0.13 B from [Ecke:a] (Figure 8.15): the mean "
             "[Setzung:sg]"),
-    "gerechnet unter der Mitte: die grösste Setzung (Kap. 8.10)":
-        "calculated under the centre: the largest [Setzung:sg] (Kap. 8.10)",
-    (
-        "je Bauwerk festzulegen, eine allgemeine Zahl gibt es nicht (SIA 267:2013, 8.5.4.1; Kap. "
-        "8.12)"):
-        (
-            "to be set per [Bauwerk:sg], there is no general figure (SIA 267:2013, 8.5.4.1; Kap. "
-            "8.12)"),
     "jede Schicht wird in gleich dicke Teilschichten geteilt, höchstens so dick":
         "every layer is divided into sublayers of equal thickness, at most this thick",
     "schlaff": "flexible",
@@ -40,4 +30,14 @@ SAETZE: Dict[str, str] = {
             "from the [Fundamentsohle:sg] downwards; below the last one the [Baugrund:sg] is taken"
             " as incompressible"),
     "{nummer}. Schicht unter der Sohle": "Layer {nummer} below the [Fundamentsohle:sg]",
+    "Modul der Wiederbelastung – rechnet mit q_W; grob das 8- bis 10-Fache von M_E (Kap. 5.3)":
+        "Modulus for reloading – calculates with q_W; roughly 8 to 10 times M_E (ch. 5.3)",
+    "gerechnet unter der Mitte: die grösste Setzung (Kap. 8.10)":
+        "calculated under the centre: the largest [Setzung:sg] (ch. 8.10)",
+    (
+        "je Bauwerk festzulegen, eine allgemeine Zahl gibt es nicht (SIA 267:2013, 8.5.4.1; Kap. "
+        "8.12)"):
+        (
+            "to be set per [Bauwerk:sg], there is no general figure (SIA 267:2013, 8.5.4.1; ch. "
+            "8.12)"),
 }

@@ -136,8 +136,10 @@ def protokoll_hoehen(p: Protokoll, werte: Zwischenwerte, e: Eingaben,
 
 def _ohne_zugbewehrung(M_Ed: float) -> str:
     """Die Begruendung, wenn die gezogene Seite keinen Stahl hat -- fuer beide Ansaetze."""
-    return T("Zugseite ({zugseite_aus_moment_m_ed}) ohne Bewehrung → kein d, V_Rd = 0.",
-             zugseite_aus_moment_m_ed=Zugseite.aus_moment(M_Ed).value)
+    # Je Seite ein ganzer Satz: «({seite})» setzte ein deutsches «unten» in jede Sprache.
+    if Zugseite.aus_moment(M_Ed) is Zugseite.UNTEN:
+        return T("Zugseite (unten) ohne Bewehrung → kein d, V_Rd = 0.")
+    return T("Zugseite (oben) ohne Bewehrung → kein d, V_Rd = 0.")
 
 
 @dataclass(frozen=True)

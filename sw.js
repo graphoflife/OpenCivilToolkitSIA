@@ -187,11 +187,11 @@ const VORRAT = {
     "web/js/variablen.js?v=7af545f1ee32",
     "web/js/zeichnen.js?v=82915fe1c068",
     "web/js/zustand.js?v=61901577cbd7",
-    "web/kern/notizbuch.json?v=f59ee9535359",
-    "web/kern/quellen.json?v=29a713486c58",
-    "web/sprachen/en.json?v=7af28d14f90e",
-    "web/sprachen/fr.json?v=7c48fd02901d",
-    "web/sprachen/it.json?v=9fd666a26ccf"
+    "web/kern/notizbuch.json?v=e0abe6d8b781",
+    "web/kern/quellen.json?v=f39e0dbdf700",
+    "web/sprachen/en.json?v=8d1a14fa3691",
+    "web/sprachen/fr.json?v=6159d1003855",
+    "web/sprachen/it.json?v=1d4d442ce48f"
   ],
   "fremd": {
     "web/vendor/jetbrains-mono/": {

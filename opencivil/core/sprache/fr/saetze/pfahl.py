@@ -418,13 +418,6 @@ SAETZE: Dict[str, str] = {
             "libre de tourner : [Moment:un] en tête est [Einwirkung:un] ; encastrée, par exemple "
             "dans une semelle rigide sur [Pfahl:pl] : la tête ne tourne pas, [Moment:le] y est une"
             " réaction"),
-    (
-        "für die Federn: am Mantel {knapp_buch_cassan_mantel}·E, am Fuss "
-        "{knapp_buch_cassan_fuss}·E (Cassan, Kap. 12.8), quer E/D (SIA 267:2013, (53))"):
-        (
-            "pour les ressorts : sur le fût {knapp_buch_cassan_mantel}·E, au pied "
-            "{knapp_buch_cassan_fuss}·E (Cassan, Kap. 12.8), transversalement E/D (SIA 267:2013, "
-            "(53))"),
     "höchstens {Grundlage.BERECHNUNG.eta_grenze:.1f}: R_tr,k wird immer gerechnet":
         "au plus {Grundlage.BERECHNUNG.eta_grenze:.1f} : R_tr,k est toujours calculé",
     "höchstens {grenze:.1f} {fuer}": "au plus {grenze:.1f} {fuer}",
@@ -448,7 +441,6 @@ SAETZE: Dict[str, str] = {
             "à aucune profondeur, la réaction du sol des profils ne doit dépasser "
             "[Erdwiderstand:le] p_E,d = η_a,tr·p_E,k/{GAMMA_M_QUER:.1f} (SIA 267:2013, 9.5.4.5)"),
     "innerer Widerstand": "[Widerstand:sg] interne",
-    "q_b,k aus der Schicht am Fuss (Kap. 12.5)": "q_b,k d’après la couche au pied (Kap. 12.5)",
     "q_b,k eingegeben, etwa aus dem geotechnischen Bericht":
         "q_b,k saisi, par exemple d’après [Bericht:le] géotechnique",
     (
@@ -508,8 +500,6 @@ SAETZE: Dict[str, str] = {
         "[Widerstand:Sg] externe transversale, [Bemessungswert:sg]",
     "Äusserer, Bemessungswert": "Externe, [Bemessungswert:sg]",
     "Äusserer, charakteristisch": "Externe, caractéristique",
-    "Örtliches Abscheren: 2/3 von φ'_k und c'_k (Kap. 9.2.7, 12.5)":
-        "[Schub:Sg] local : 2/3 de φ'_k et c'_k (Kap. 9.2.7, 12.5)",
     "Überdeckung der Wendel": "[Betonüberdeckung:Sg] de la spirale",
     "äusserer Widerstand": "[Widerstand:sg] externe",
     "örtlich": "local",
@@ -1053,4 +1043,18 @@ SAETZE: Dict[str, str] = {
             " module plus petit : dans un sol plus mou, [Pfahl:le] s’écarte davantage et fléchit "
             "plus."),
     "Hebel des Moments über dem Kopf": "[Hebelarm:Sg] [Moment:du] au-dessus de la tête",
+    (
+        "für die Federn: am Mantel {knapp_buch_cassan_mantel}·E, am Fuss "
+        "{knapp_buch_cassan_fuss}·E (Cassan, Kap. 12.8), quer E/D (SIA 267:2013, (53))"):
+        (
+            "pour les ressorts : sur le fût {knapp_buch_cassan_mantel}·E, au pied "
+            "{knapp_buch_cassan_fuss}·E (Cassan, chap. 12.8), transversalement E/D (SIA 267:2013, "
+            "(53))"),
+    "q_b,k aus der Schicht am Fuss (Kap. 12.5)": "q_b,k d’après la couche au pied (chap. 12.5)",
+    "Örtliches Abscheren: 2/3 von φ'_k und c'_k (Kap. 9.2.7, 12.5)":
+        "[Schub:Sg] local : 2/3 de φ'_k et c'_k (chap. 9.2.7, 12.5)",
+    "N_Ed ≤ R_a,d und N_Ed ≤ R_i,d": "N_Ed ≤ R_a,d et N_Ed ≤ R_i,d",
+    "eingegeben": "saisi",
+    "q_s,k = K · σ'_v · tan δ oder α · s_u,k ({kap})":
+        "q_s,k = K · σ'_v · tan δ ou α · s_u,k ({kap})",
 }

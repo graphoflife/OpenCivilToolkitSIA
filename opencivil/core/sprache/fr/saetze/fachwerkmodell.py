@@ -273,4 +273,7 @@ SAETZE: Dict[str, str] = {
             "« {wahl} » : {betrag:.1f} kN restent non repris."),
     "{wahl}: ein geneigter Stab trägt nur Druck.":
         "« {wahl} » : [Stab:un] inclinée ne reprend que de la compression.",
+    "x und y": "x et y",
+    "nur x": "x seulement",
+    "nur y": "y seulement",
 }

@@ -415,12 +415,6 @@ SAETZE: Dict[str, str] = {
         (
             "free to rotate: a [Moment:sg] at the head is [Einwirkung:a]; fixed, for instance in a"
             " stiff [Pfahl:sg] cap: the head does not rotate, the [Moment:sg] there is a reaction"),
-    (
-        "für die Federn: am Mantel {knapp_buch_cassan_mantel}·E, am Fuss "
-        "{knapp_buch_cassan_fuss}·E (Cassan, Kap. 12.8), quer E/D (SIA 267:2013, (53))"):
-        (
-            "for the springs: on the shaft {knapp_buch_cassan_mantel}·E, at the toe "
-            "{knapp_buch_cassan_fuss}·E (Cassan, Kap. 12.8), lateral E/D (SIA 267:2013, (53))"),
     "höchstens {Grundlage.BERECHNUNG.eta_grenze:.1f}: R_tr,k wird immer gerechnet":
         "at most {Grundlage.BERECHNUNG.eta_grenze:.1f}: R_tr,k is always calculated",
     "höchstens {grenze:.1f} {fuer}": "at most {grenze:.1f} {fuer}",
@@ -444,7 +438,6 @@ SAETZE: Dict[str, str] = {
             "at no depth may the soil reaction from the profiles exceed the [Erdwiderstand:sg] "
             "p_E,d = η_a,tr·p_E,k/{GAMMA_M_QUER:.1f} (SIA 267:2013, 9.5.4.5)"),
     "innerer Widerstand": "internal [Widerstand:sg]",
-    "q_b,k aus der Schicht am Fuss (Kap. 12.5)": "q_b,k from the layer at the toe (Kap. 12.5)",
     "q_b,k eingegeben, etwa aus dem geotechnischen Bericht":
         "q_b,k entered, for instance from the geotechnical [Bericht:sg]",
     (
@@ -504,8 +497,6 @@ SAETZE: Dict[str, str] = {
         "Lateral external [Widerstand:sg], [Bemessungswert:sg]",
     "Äusserer, Bemessungswert": "External, [Bemessungswert:sg]",
     "Äusserer, charakteristisch": "External, characteristic",
-    "Örtliches Abscheren: 2/3 von φ'_k und c'_k (Kap. 9.2.7, 12.5)":
-        "Local [Schub:sg]: 2/3 of φ'_k and c'_k (Kap. 9.2.7, 12.5)",
     "Überdeckung der Wendel": "[Betonüberdeckung:Sg] of the spiral",
     "äusserer Widerstand": "external [Widerstand:sg]",
     "örtlich": "local",
@@ -1043,4 +1034,17 @@ SAETZE: Dict[str, str] = {
         "No combination acts laterally on the [Pfahl:sg].",
     "Kopplung: das Moment am eingespannten Kopf je Verschiebung":
         "Coupling: the [Moment:sg] at the fixed head per [Verschiebung:sg]",
+    (
+        "für die Federn: am Mantel {knapp_buch_cassan_mantel}·E, am Fuss "
+        "{knapp_buch_cassan_fuss}·E (Cassan, Kap. 12.8), quer E/D (SIA 267:2013, (53))"):
+        (
+            "for the springs: on the shaft {knapp_buch_cassan_mantel}·E, at the toe "
+            "{knapp_buch_cassan_fuss}·E (Cassan, ch. 12.8), lateral E/D (SIA 267:2013, (53))"),
+    "q_b,k aus der Schicht am Fuss (Kap. 12.5)": "q_b,k from the layer at the toe (ch. 12.5)",
+    "Örtliches Abscheren: 2/3 von φ'_k und c'_k (Kap. 9.2.7, 12.5)":
+        "Local [Schub:sg]: 2/3 of φ'_k and c'_k (ch. 9.2.7, 12.5)",
+    "N_Ed ≤ R_a,d und N_Ed ≤ R_i,d": "N_Ed ≤ R_a,d and N_Ed ≤ R_i,d",
+    "eingegeben": "entered",
+    "q_s,k = K · σ'_v · tan δ oder α · s_u,k ({kap})":
+        "q_s,k = K · σ'_v · tan δ or α · s_u,k ({kap})",
 }

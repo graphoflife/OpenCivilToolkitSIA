@@ -317,8 +317,6 @@ SAETZE: Dict[str, str] = {
         "[Querkraft:Il] e [Torsion:il] non sono verificate → [Schubfluss:nessun].",
     "Richtung {r}: {vergleich}{urteil}{grad} (39).":
         "Direzione {r}: {vergleich}{urteil}{grad} (39).",
-    "Schlaff: gerechnet unter der Mitte – dort ist die Setzung am grössten (Kap. 8.10).":
-        "Flessibile: calcolato sotto il centro – lì [Setzung:il] è massimo (Kap. 8.10).",
     (
         "Schnitt an der Stufe von {bereich} ({farbe}) im Abstand {abstand} ausserhalb des "
         "Bereichs, mit {d_v} der dünneren Platte."):
@@ -345,12 +343,6 @@ SAETZE: Dict[str, str] = {
             "[Stahlpilz:Sg]: {pilz}. La sua superficie d’[Auflager:sg] arriva fino alle estremità "
             "[Steg:dei]; [Schnitt:il] attorno ad essa (viola) si trova {abstand} più all’esterno. "
             "[Widerstand:Il] [Stahlpilz:del] stesso è confermata dal produttore."),
-    (
-        "Starr: gerechnet im Punkt K, {x} längs {L} und {y} längs {B} von einer Ecke – seine "
-        "Setzung ist die mittlere des Fundaments (Kap. 8.10, Bild 8.15)."):
-        (
-            "Rigida: calcolato nel punto K, {x} lungo {L} e {y} lungo {B} da [Ecke:un] – il suo "
-            "[Setzung:sg] è [Setzung:il] medio [Fundament:del] (Kap. 8.10, figura 8.15)."),
     (
         "Tragsicherheit, mit {E_sd}; der Kopf eingespannt. Die Tiefe z ab Terrain, die Querkraft H"
         " in Richtung von y, das Moment dreht wie H über dem Kopf."):
@@ -409,4 +401,12 @@ SAETZE: Dict[str, str] = {
     "{stellung}, η_w = {eta_w:g}": "{stellung}, η_w = {eta_w:g}",
     "η_t = {eta:g}: stossartig, {beispiele} ({referenz})":
         "η_t = {eta:g}: di tipo impulsivo, {beispiele} ({referenz})",
+    "Schlaff: gerechnet unter der Mitte – dort ist die Setzung am grössten (Kap. 8.10).":
+        "Flessibile: calcolato sotto il centro – lì [Setzung:il] è massimo (cap. 8.10).",
+    (
+        "Starr: gerechnet im Punkt K, {x} längs {L} und {y} längs {B} von einer Ecke – seine "
+        "Setzung ist die mittlere des Fundaments (Kap. 8.10, Bild 8.15)."):
+        (
+            "Rigida: calcolato nel punto K, {x} lungo {L} e {y} lungo {B} da [Ecke:un] – il suo "
+            "[Setzung:sg] è [Setzung:il] medio [Fundament:del] (cap. 8.10, figura 8.15)."),
 }

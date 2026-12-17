@@ -371,17 +371,15 @@ SAETZE: Dict[str, str] = {
         "[Moment:Sg] resistente con N_Ed ({richtung.beschriftung}) – {k.name}",
     "Momentenwiderstand bei N_Ed = 0": "[Moment:Sg] resistente con N_Ed = 0",
     "Momentenwiderstand bei N_Ed = 0, Zug oben":
-        "[Moment:Sg] resistente con N_Ed = 0, trazione sopra",
+        "[Moment:Sg] resistente con N_Ed = 0, trazione in alto",
     "Momentenwiderstand bei N_Ed = 0, Zug unten":
-        "[Moment:Sg] resistente con N_Ed = 0, trazione sotto",
-    "Momentenwiderstand bei N_Ed = 0, Zug {seite}":
-        "[Moment:Sg] resistente con N_Ed = 0, trazione {seite}",
+        "[Moment:Sg] resistente con N_Ed = 0, trazione in basso",
     "Momentenwiderstand bei N_Ed = 0, {seite.beschriftung}":
         "[Moment:Sg] resistente con N_Ed = 0, {seite.beschriftung}",
     "Momentenwiderstand bei N_Ed = {n_ed:.1f} kN":
         "[Moment:Sg] resistente con N_Ed = {n_ed:.1f} kN",
-    "Momentenwiderstand, Zug oben": "[Moment:Sg] resistente, trazione sopra",
-    "Momentenwiderstand, Zug unten": "[Moment:Sg] resistente, trazione sotto",
+    "Momentenwiderstand, Zug oben": "[Moment:Sg] resistente, trazione in alto",
+    "Momentenwiderstand, Zug unten": "[Moment:Sg] resistente, trazione in basso",
     "N_Ed = 0 – wie im Nachweis der Duktilität":
         "N_Ed = 0 – come [Nachweis:nel] di [Duktilität:sg]",
     "N_Ed = 0, Dehnungsfächer mit der Rechenwahl der Tragsicherheit":
@@ -607,8 +605,6 @@ SAETZE: Dict[str, str] = {
     "am gezeichneten Querschnitt": "[Querschnitt:sul] disegnata",
     "am gezeichneten Querschnitt, {klasse}": "[Querschnitt:sul] disegnata, {klasse}",
     "am wirksamen Querschnitt": "[Querschnitt:sul] efficace",
-    "bis zur weitesten Faser, ohne Kippen{mit}, {klasse}":
-        "fino alla fibra più lontana, senza [Kippen:sg]{mit}, {klasse}",
     "bis {bd.SCHLANKHEIT:g} muss die Durchbiegung nicht gerechnet werden":
         "fino a {bd.SCHLANKHEIT:g} non occorre calcolare [Durchbiegung:il]",
     (
@@ -777,7 +773,6 @@ SAETZE: Dict[str, str] = {
             "[Bewehrungslage:sg] {lagen} non ne ha."),
     "Beiwert der Gesteinskörnung": "Coefficiente dell’aggregato",
     "Beiwert für den Querkraftwiderstand": "Coefficiente per [Querkraftwiderstand:il]",
-    "Bewehrungsgehalt {seite}": "Percentuale di [Bewehrung:sg] {seite}",
     "Bewehrungsmass je Kubikmeter Beton, ohne Bügel":
         "Quantità di [Bewehrung:sg] per metro cubo di [Beton:sg], senza [Bügel:pl]",
     "Biegung im Holz": "[Biegung:Sg] [Holz:nel]",
@@ -996,8 +991,6 @@ SAETZE: Dict[str, str] = {
     "Widerstand bei festgehaltenem {lauf.name}_Ed": "[Widerstand:Sg] con {lauf.name}_Ed fissato",
     "Widerstand bei festgehaltenem {lauf.name}_Ed = {_k_fest} {lauf.einheit.beschriftung}":
         "[Widerstand:Sg] con {lauf.name}_Ed fissato = {_k_fest} {lauf.einheit.beschriftung}",
-    "Wirksame Durchbiegung, Zug {fall.zugseite}":
-        "[Durchbiegung:Sg] efficace, trazione {fall.zugseite}",
     "Wirksame Höhe (Einlage nicht massgebend)": "Altezza efficace (inserto non determinante)",
     "Zu N und M gibt es keine Gleichgewichtslage: der Querschnitt nimmt sie nicht auf.":
         (
@@ -3018,17 +3011,11 @@ SAETZE: Dict[str, str] = {
             " [Gleichgewicht:sg]; dalla sua [Krümmung:sg] segue [Ausmitte:il] successiva. Si "
             "comincia con e_2d = 0, cioè senza [Verformung:sg]."),
     "Zug im Holz": "Trazione [Holz:nel]",
-    "Zug {fall.zugseite} ohne x-Bewehrung → kein Vergrösserungsfaktor, kein Nachweis.":
-        (
-            "Trazione {fall.zugseite} senza [Bewehrung:sg] in x → nessun fattore di "
-            "amplificazione, [Nachweis:nessun]."),
     "Zugehöriges Moment": "[Moment:Sg] associato",
     "Zugfestigkeit des Dübels, höchstens 500 N/mm²":
         "[Zugfestigkeit:Sg] [Dübel:del], al massimo 500 N/mm²",
     "Zugrichtung n = ({n[0]:.3f}; {n[1]:.3f}), {winkel:.1f}° gegen die y-Achse":
         "Direzione di trazione n = ({n[0]:.3f}; {n[1]:.3f}), {winkel:.1f}° rispetto [Achse:al] y",
-    "Zugseite ({zugseite_aus_moment_m_ed}) ohne Bewehrung → kein d, V_Rd = 0.":
-        "Lato teso ({zugseite_aus_moment_m_ed}) senza [Bewehrung:sg] → nessun d, V_Rd = 0.",
     "Zugspannung": "[Spannung:Sg] di trazione",
     "Zugwiderstand der Bewehrung": "[Widerstand:Sg] a trazione [Bewehrung:del]",
     "Zugwiderstand der Lage": "[Widerstand:Sg] a trazione dello strato",
@@ -3372,4 +3359,17 @@ SAETZE: Dict[str, str] = {
         "Percentuale di [Bewehrung:sg] del lato opposto, {zug}",
     "Vergrösserungsfaktor, {zug}": "Fattore di amplificazione, {zug}",
     "Schwerpunkt der gezogenen Bewehrung, {zug}": "[Schwerpunkt:Sg] [Zugbewehrung:del], {zug}",
+    "Bewehrungsgehalt unten": "Percentuale di [Bewehrung:sg] in basso",
+    "Bewehrungsgehalt oben": "Percentuale di [Bewehrung:sg] in alto",
+    "{zug} ohne x-Bewehrung → kein Vergrösserungsfaktor, kein Nachweis.":
+        "{zug} senza [Bewehrung:sg] x → nessun fattore di amplificazione, nessuna [Nachweis:sg].",
+    "Wirksame Durchbiegung, {zug}": "[Durchbiegung:Sg] efficace, {zug}",
+    "Zugseite (unten) ohne Bewehrung → kein d, V_Rd = 0.":
+        "Lato teso (in basso) senza [Bewehrung:sg] → nessun d, V_Rd = 0.",
+    "Zugseite (oben) ohne Bewehrung → kein d, V_Rd = 0.":
+        "Lato teso (in alto) senza [Bewehrung:sg] → nessun d, V_Rd = 0.",
+    "bis zur weitesten Faser, ohne Kippen, mit k_h, {klasse}":
+        "fino alla fibra più lontana, senza [Kippen:sg], con k_h, {klasse}",
+    "bis zur weitesten Faser, ohne Kippen, {klasse}":
+        "fino alla fibra più lontana, senza [Kippen:sg], {klasse}",
 }

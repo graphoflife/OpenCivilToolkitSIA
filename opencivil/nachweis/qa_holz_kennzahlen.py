@@ -58,10 +58,11 @@ class KennzahlenHolzQA(Kennzahlprozedur):
              T("Druckwiderstand"), T("ohne Knicken, {klasse}", klasse=klasse),
              referenz=gl.REFERENZ_10)
         for a in werte.achsen:
-            mit = ", mit k_h" if self._mit_k_h(a) else ""
+            wie = (T("bis zur weitesten Faser, ohne Kippen, mit k_h, {klasse}", klasse=klasse)
+                   if self._mit_k_h(a) else
+                   T("bis zur weitesten Faser, ohne Kippen, {klasse}", klasse=klasse))
             dazu(f"M_{a}_Rd", rf"M_{{{a},Rd}}", KNM, T("Biegewiderstand um {a}", a=a),
-                 T("Biegewiderstand um {a}", a=a), T("bis zur weitesten Faser, ohne Kippen{mit}, "
-                                              "{klasse}", mit=mit, klasse=klasse),
+                 T("Biegewiderstand um {a}", a=a), wie,
                  referenz=gl.REFERENZ_14)
         for r in werte.richtungen:
             dazu(f"V_{r}_Rd", rf"V_{{{r},Rd}}", KN, T("Querkraftwiderstand in {r}, allein", r=r),

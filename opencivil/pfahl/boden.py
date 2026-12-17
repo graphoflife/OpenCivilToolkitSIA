@@ -37,6 +37,7 @@ from typing import List, Sequence, Tuple
 
 from opencivil.core.einheiten import Groesse
 from opencivil.core.sprache import T
+from opencivil.pfahl.buch import KAP_MANTEL
 from opencivil.core.wahl import Wahl
 from opencivil.geotechnik.verhalten import Verhalten
 
@@ -49,11 +50,11 @@ class Mantel(Wahl):
 
     @property
     def beschriftung(self) -> str:
-        return {Mantel.RECHNEN: "gerechnet", Mantel.EINGEBEN: "eingegeben"}[self]
+        return {Mantel.RECHNEN: T("gerechnet"), Mantel.EINGEBEN: T("eingegeben")}[self]
 
     @property
     def erklaerung(self) -> str:
-        return {Mantel.RECHNEN: "q_s,k = K · σ'_v · tan δ oder α · s_u,k (Kap. 12.5)",
+        return {Mantel.RECHNEN: T("q_s,k = K · σ'_v · tan δ oder α · s_u,k ({kap})", kap=KAP_MANTEL),
                 Mantel.EINGEBEN: T("q_s,k eingegeben, etwa aus dem geotechnischen Bericht")}[self]
 
 

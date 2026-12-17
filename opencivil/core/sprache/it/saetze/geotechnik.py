@@ -17,14 +17,6 @@ SAETZE: Dict[str, str] = {
     "Breite des Fundaments": "Larghezza [Fundament:del]",
     "Dauernde Auflast neben dem Fundament": "[Auflast:Sg] permanente accanto [Fundament:al]",
     (
-        "Der Boden ist bis H_Gl unter der Sohle einheitlich, wie das Buch es voraussetzt (Kap. "
-        "9.2.10). Bei Schichten erlaubt SIA 267:2013, 8.4.4.1, vorsichtig gemittelte Werte über "
-        "die Schichten, die der Bruch erfasst."):
-        (
-            "Il terreno è omogeneo fino a H_Gl sotto [Fundamentsohle:il], come presuppone il libro"
-            " (Kap. 9.2.10). In presenza di strati, SIA 267:2013, 8.4.4.1, ammette valori mediati "
-            "con prudenza sugli strati interessati [Bruch:dal]."),
-    (
         "Der Grundwasserspiegel liegt im Gleitkörper (T < H). Das Kapitel verlangt dafür eine "
         "Stabilitätsberechnung; gerechnet wird mit γ' wie in Lage 2, auf der sicheren Seite."):
         (
@@ -54,7 +46,6 @@ SAETZE: Dict[str, str] = {
             "Se la parentesi di un fattore di inclinazione [Last:del] è minore di zero, vale zero:"
             " [Last:il] è così inclinato che [Auflast:il] o il peso [Gleitkörper:del] non porta "
             "più nulla."),
-    "Kap. 8.10, Bild 8.15": "Kap. 8.10, figura 8.15",
     "Kohäsion": "[Kohäsion:Sg]",
     "Kohäsion, Bemessungswert": "[Kohäsion:Sg], [Bemessungswert:sg]",
     "Kohäsion, charakteristisch": "[Kohäsion:Sg], caratteristica",
@@ -337,4 +328,12 @@ SAETZE: Dict[str, str] = {
     "Winkel der Einbindetiefe, in Grad": "Misura angolare [Einbindetiefe:del], in gradi",
     "Sohlreibungswinkel, charakteristisch": "Attrito alla base, [charakteristischer Wert:sg]",
     "Schicht {nummer}: {name}": "Strato {nummer}: {name}",
+    (
+        "Der Boden ist bis H_Gl unter der Sohle einheitlich, wie das Buch es voraussetzt (Kap. "
+        "9.2.10). Bei Schichten erlaubt SIA 267:2013, 8.4.4.1, vorsichtig gemittelte Werte über "
+        "die Schichten, die der Bruch erfasst."):
+        (
+            "Il terreno è omogeneo fino a H_Gl sotto [Fundamentsohle:il], come presuppone il libro"
+            " (cap. 9.2.10). In presenza di strati, SIA 267:2013, 8.4.4.1, ammette valori mediati "
+            "con prudenza sugli strati interessati [Bruch:dal]."),
 }

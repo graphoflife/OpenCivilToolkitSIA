@@ -190,8 +190,8 @@ class Plattenkennzahlen(Kennzahlprozedur):
         for seite in UM_Y:
             kurz = seite.marke
             m = self._auf_der_linie(p, linie, ergebnis, geo.MOMENT, seite.positiv,
-                                    f"M_Rd_{kurz}", T("Momentenwiderstand bei N_Ed = 0, Zug "
-                                                      "{seite}", seite=seite))
+                                    f"M_Rd_{kurz}", T("Momentenwiderstand bei N_Ed = 0, "
+                                                      "{seite.beschriftung}", seite=seite))
             momente[seite] = abs(m)
             if f"x_d_{kurz}" not in self.d:
                 p.text(T("{zug} ohne x-Bewehrung → kein d, kein x/d dieser Seite.",

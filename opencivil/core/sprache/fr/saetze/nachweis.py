@@ -369,8 +369,6 @@ SAETZE: Dict[str, str] = {
         "[Moment:Sg] résistant pour N_Ed = 0, traction en haut",
     "Momentenwiderstand bei N_Ed = 0, Zug unten":
         "[Moment:Sg] résistant pour N_Ed = 0, traction en bas",
-    "Momentenwiderstand bei N_Ed = 0, Zug {seite}":
-        "[Moment:Sg] résistant pour N_Ed = 0, traction {seite}",
     "Momentenwiderstand bei N_Ed = 0, {seite.beschriftung}":
         "[Moment:Sg] résistant pour N_Ed = 0, {seite.beschriftung}",
     "Momentenwiderstand bei N_Ed = {n_ed:.1f} kN":
@@ -600,8 +598,6 @@ SAETZE: Dict[str, str] = {
     "am gezeichneten Querschnitt": "sur [Querschnitt:le] dessinée",
     "am gezeichneten Querschnitt, {klasse}": "sur [Querschnitt:le] dessinée, {klasse}",
     "am wirksamen Querschnitt": "sur [Querschnitt:le] efficace",
-    "bis zur weitesten Faser, ohne Kippen{mit}, {klasse}":
-        "jusqu’à la fibre la plus éloignée, sans [Kippen:sg]{mit}, {klasse}",
     "bis {bd.SCHLANKHEIT:g} muss die Durchbiegung nicht gerechnet werden":
         "jusqu’à {bd.SCHLANKHEIT:g}, [Durchbiegung:le] n’a pas besoin d’être calculée",
     (
@@ -773,7 +769,6 @@ SAETZE: Dict[str, str] = {
             "l’acier – la [Bewehrungslage:sg] {lagen} n’en a pas."),
     "Beiwert der Gesteinskörnung": "Coefficient du granulat",
     "Beiwert für den Querkraftwiderstand": "Coefficient pour [Querkraftwiderstand:le]",
-    "Bewehrungsgehalt {seite}": "Taux [Bewehrung:de] en {seite}",
     "Bewehrungsmass je Kubikmeter Beton, ohne Bügel":
         "Quantité [Bewehrung:de] par mètre cube [Beton:de], sans [Bügel:pl]",
     "Biegung im Holz": "[Biegung:Sg] dans [Holz:le]",
@@ -997,8 +992,6 @@ SAETZE: Dict[str, str] = {
     "Widerstand bei festgehaltenem {lauf.name}_Ed": "[Widerstand:Sg] à {lauf.name}_Ed fixé",
     "Widerstand bei festgehaltenem {lauf.name}_Ed = {_k_fest} {lauf.einheit.beschriftung}":
         "[Widerstand:Sg] à {lauf.name}_Ed fixé = {_k_fest} {lauf.einheit.beschriftung}",
-    "Wirksame Durchbiegung, Zug {fall.zugseite}":
-        "[Durchbiegung:Sg] effective, traction en {fall.zugseite}",
     "Wirksame Höhe (Einlage nicht massgebend)": "Hauteur efficace (insert non déterminant)",
     "Zu N und M gibt es keine Gleichgewichtslage: der Querschnitt nimmt sie nicht auf.":
         (
@@ -3046,17 +3039,11 @@ SAETZE: Dict[str, str] = {
             "[Gleichgewicht:sg] ; sa [Krümmung:sg] donne [Ausmitte:le] suivante. On commence avec "
             "e_2d = 0, donc sans [Verformung:sg]."),
     "Zug im Holz": "Traction dans [Holz:le]",
-    "Zug {fall.zugseite} ohne x-Bewehrung → kein Vergrösserungsfaktor, kein Nachweis.":
-        (
-            "Traction {fall.zugseite} sans [Bewehrung:sg] en x → pas de facteur d’amplification, "
-            "[Nachweis:aucun]."),
     "Zugehöriges Moment": "[Moment:Sg] associé",
     "Zugfestigkeit des Dübels, höchstens 500 N/mm²":
         "[Zugfestigkeit:Sg] [Dübel:du], au plus 500 N/mm²",
     "Zugrichtung n = ({n[0]:.3f}; {n[1]:.3f}), {winkel:.1f}° gegen die y-Achse":
         "Direction de traction n = ({n[0]:.3f} ; {n[1]:.3f}), {winkel:.1f}° avec [Achse:le] y",
-    "Zugseite ({zugseite_aus_moment_m_ed}) ohne Bewehrung → kein d, V_Rd = 0.":
-        "Côté tendu ({zugseite_aus_moment_m_ed}) sans [Bewehrung:sg] → pas de d, V_Rd = 0.",
     "Zugspannung": "[Spannung:Sg] de traction",
     "Zugwiderstand der Bewehrung": "[Widerstand:Sg] en traction [Bewehrung:du]",
     "Zugwiderstand der Lage": "[Widerstand:Sg] en traction de la nappe",
@@ -3403,4 +3390,17 @@ SAETZE: Dict[str, str] = {
     "Bewehrungsgehalt der Gegenseite, {zug}": "Taux [Bewehrung:de] du côté opposé, {zug}",
     "Vergrösserungsfaktor, {zug}": "Facteur d’amplification, {zug}",
     "Schwerpunkt der gezogenen Bewehrung, {zug}": "[Schwerpunkt:Sg] de [Zugbewehrung:le], {zug}",
+    "Bewehrungsgehalt unten": "Taux [Bewehrung:de] en bas",
+    "Bewehrungsgehalt oben": "Taux [Bewehrung:de] en haut",
+    "{zug} ohne x-Bewehrung → kein Vergrösserungsfaktor, kein Nachweis.":
+        "{zug} sans [Bewehrung:sg] x → pas de facteur d’amplification, pas de [Nachweis:sg].",
+    "Wirksame Durchbiegung, {zug}": "[Durchbiegung:Sg] effective, {zug}",
+    "Zugseite (unten) ohne Bewehrung → kein d, V_Rd = 0.":
+        "Côté tendu (bas) sans [Bewehrung:sg] → pas de d, V_Rd = 0.",
+    "Zugseite (oben) ohne Bewehrung → kein d, V_Rd = 0.":
+        "Côté tendu (haut) sans [Bewehrung:sg] → pas de d, V_Rd = 0.",
+    "bis zur weitesten Faser, ohne Kippen, mit k_h, {klasse}":
+        "jusqu’à la fibre la plus éloignée, sans [Kippen:sg], avec k_h, {klasse}",
+    "bis zur weitesten Faser, ohne Kippen, {klasse}":
+        "jusqu’à la fibre la plus éloignée, sans [Kippen:sg], {klasse}",
 }

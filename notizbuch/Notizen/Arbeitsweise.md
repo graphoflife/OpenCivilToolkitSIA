@@ -29,7 +29,11 @@ Italienisch:
   `gemeldet(wo, grund)` für «{wo}: {grund}», ein `Ort` mit seinen Stufen,
   `satzanfang`, `eingesetzt`, `meldung_von(fehler)`; die Mehrzahl in der
   Vorlage, `T("{n} {n:Stab|Stäbe}", n=…)`, auch für Verben (`{n:fehlt|
-  fehlen}`). `TestKeinSatzImFString` wacht darüber. In der Seite dasselbe:
+  fehlen}`). `TestKeinSatzImFString` wacht darüber. Eine Wahl kommt nie
+  als Wort in einen Satz («Zug {seite}» gäbe «traction unten»): ihre
+  `beschriftung`, oder je Stellung ein ganzer Satz. Eine Beschriftung, die
+  für sich steht und auch mitten im Satz, ist `beschriftung(T(…))`: dort
+  beginnt sie ausser auf Deutsch klein. In der Seite dasselbe:
   ein `t()` mit Werten, nie Stücke; ein fett gesetzter Anfang ist ein
   eigenes `t`.
 - **Ein Wort, zwei Bedeutungen:** `T("Feld", zusammenhang="maske")`, in der
