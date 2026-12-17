@@ -362,7 +362,7 @@ class Boeschungsobjekt(Rechenobjekt):
         return (self.wasser,) if self.wasser is not None else ()
 
     def abschnitt(self) -> Abschnitt:
-        return Abschnitt(f"Böschung: {self.name}", self.id, thema=THEMA)
+        return Abschnitt(T("Böschung: {name}", name=self.name), self.id, thema=THEMA)
 
     def ziele(self) -> List[str]:
         """Was ein Lauf rechnen muss: die Böschung."""

@@ -178,7 +178,7 @@ class Fachwerksystem(Rechenobjekt):
         self.berechnungen.append(self.rechnung)
 
     def abschnitt(self) -> Abschnitt:
-        return Abschnitt(f"Fachwerkmodell: {self.name}", self.id, thema=THEMA)
+        return Abschnitt(T("Fachwerkmodell: {name}", name=self.name), self.id, thema=THEMA)
 
     def ziele(self) -> List[str]:
         """Was ein Lauf rechnen muss: das Modell."""

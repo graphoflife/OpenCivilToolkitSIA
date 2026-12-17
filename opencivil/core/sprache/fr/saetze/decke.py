@@ -128,4 +128,5 @@ SAETZE: Dict[str, str] = {
             "En chaque point selon ses [Auflager:pl] : vers [Rand:le] proche, sinon davantage dans"
             " [Spannweite:le] la plus courte (diapositive 31) – avec des bandes renforcées à "
             "travers [Stütze:les] et [Rand:aux] ouverts"),
+    "Decke: {name}": "[Decke:Sg] : {name}",
 }

@@ -77,4 +77,6 @@ SAETZE: Dict[str, str] = {
     "«{trenner}» steht nicht in jeder Sprache gleich – dafür eine Vorlage.":
         "«{trenner}» non si scrive allo stesso modo in tutte le lingue – usare [Vorlage:un].",
     "in|einheit": "in",
+    "berechnet": "calcolato",
+    "vom Benutzer überschrieben": "sovrascritto dall’utente",
 }

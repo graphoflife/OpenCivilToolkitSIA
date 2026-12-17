@@ -23,7 +23,7 @@ from __future__ import annotations
 import re
 from typing import TYPE_CHECKING, List, Optional
 
-from opencivil.bericht.gliederung import bericht
+from opencivil.bericht.gliederung import BERECHNUNG, bericht
 from opencivil.core.latex import Mathe, Zelle
 from opencivil.core.protokoll import (
     Block, GleichungBlock, HinweisBlock, Protokoll, TabellenBlock, Tafel,
@@ -157,7 +157,7 @@ def block_markdown(block: Block) -> str:
 
 def als_markdown(
     loesung: Loesung,
-    titel: str = "Berechnung",
+    titel: str = BERECHNUNG,
     untertitel: str = "",
     *,
     aufbau: Optional["Aufbau"] = None,

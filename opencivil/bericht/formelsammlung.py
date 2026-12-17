@@ -56,10 +56,11 @@ import re
 from dataclasses import dataclass, field
 from typing import Dict, List, Optional, Set, Tuple
 
-from opencivil.core.latex import ohne_namen_im_index
+from opencivil.core.latex import formeltext, ohne_namen_im_index
 from opencivil.core.protokoll import (
     Block, GleichungBlock, Protokoll, TextBlock, TitelBlock,
 )
+from opencivil.core.sprache import Satz
 from opencivil.notizbuch.namen import seitenname
 
 
@@ -85,8 +86,28 @@ _ZAHLENANGABE = re.compile(r"\s*=\s*-?\d[\d,]*\.\d+(?:\s*[^\s–,;)]+)?")
 
 
 def ohne_zahlenangabe(titel: str) -> str:
-    """«Widerstand bei festgehaltenem N_Ed = -300.0 kN» ohne die Zahl."""
-    return _ZAHLENANGABE.sub("", titel)
+    """
+    «Widerstand bei festgehaltenem N_Ed = -300.0 kN» ohne die Zahl -- ein
+    Satz in jeder Sprache (:class:`OhneZahlenangabe`). Bis 2026-12-17 gab es
+    gewöhnlichen Text: unter «Verwendete Formeln» stand der Titel deutsch.
+    """
+    return OhneZahlenangabe(titel) if isinstance(titel, Satz) else _ZAHLENANGABE.sub("", titel)
+
+
+class OhneZahlenangabe(Satz):
+    """Ein Titel ohne seine Zahlenangabe (:func:`ohne_zahlenangabe`), in jeder Sprache."""
+
+    __slots__ = ("satz",)
+
+    satz: Satz
+
+    def __new__(cls, satz: Satz) -> "OhneZahlenangabe":
+        neu = super().__new__(cls, _ZAHLENANGABE.sub("", str.__str__(satz)))
+        neu.satz = satz
+        return neu
+
+    def _in(self, sprache: str) -> str:
+        return _ZAHLENANGABE.sub("", self.satz.auf(sprache))
 
 
 #: Das Grundzeichen eines Ergebnisses: ``\sigma_{s,adm,2,x}`` -> ``\sigma``.
@@ -149,8 +170,13 @@ def symbolisch(block: GleichungBlock) -> GleichungBlock:
         zeile = block.formelzeile
         symbol = _FALLWERTE.sub("", zeile.symbol)
         # Die Sammlung meint die Formel, nicht den Fall und nicht die Sorte.
-        latex = ohne_namen_im_index(" ".join(filter(None, [
-            f"{symbol} = {zeile.analytisch}", zeile.einheiten])))
+        # Ein Satz in der Formel -- ein Wort als Symbol -- bleibt einer; der
+        # Name im Index steht dann nicht in ihm, sondern im Symbol davor.
+        analytisch = zeile.analytisch
+        if not isinstance(analytisch, Satz):
+            analytisch = ohne_namen_im_index(analytisch)
+        latex = formeltext([s for s in (ohne_namen_im_index(f"{symbol} = "), analytisch,
+                                        " " if zeile.einheiten else "", zeile.einheiten) if s])
     return GleichungBlock(latex=latex, titel=ohne_zahlenangabe(block.titel), referenz=block.referenz,
                           thema=block.thema, name=block.name,
                           codestelle=block.codestelle)

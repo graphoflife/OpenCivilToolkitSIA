@@ -350,7 +350,7 @@ class Stabwerksrechnung(Rechenobjekt):
 
     def abschnitt(self, thema: str = STEIFIGKEITSMETHODE) -> Abschnitt:
         """Ein Abschnitt fuer alles -- das Thema sagt nur, wo die Formeln gesammelt stehen."""
-        return Abschnitt(f"{self.WAS}: {self.name}", self.id, thema=thema)
+        return Abschnitt(verbunden((self.WAS, self.name), ": "), self.id, thema=thema)
 
     def _def(self, kurzname: str, symbol: str, einheit, beschreibung: str,
              stellen: int) -> WertDef:
@@ -630,7 +630,7 @@ class Balkensystem(Stabwerksrechnung):
 class Balkensystem3d(Stabwerksrechnung):
     """Ein 3D-Balkensystem, fertig fuer das Rechenwerk."""
 
-    WAS = "3D-Balkensystem"
+    WAS = T("3D-Balkensystem")
     KENNWERTE = RAEUMLICH
     STEIFIGKEITEN = (
         DEHNSTEIFIGKEIT,

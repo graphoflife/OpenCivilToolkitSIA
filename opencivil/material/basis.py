@@ -34,7 +34,7 @@ from opencivil.core.einheiten import EINHEITSLOS, M_PRO_S2, N_PRO_MM2, Einheit, 
 from opencivil.core.latex import text_latex
 from opencivil.core.protokoll import Abschnitt
 from opencivil.core.rechenobjekt import Rechenobjekt
-from opencivil.core.sprache import T
+from opencivil.core.sprache import T, verbunden
 from opencivil.core.wahl import Wahl
 from opencivil.core.wert import Quelle, WertDef, kennung_aus
 
@@ -349,7 +349,7 @@ def erzeuge(art: Baustoffart, sorten: Mapping[str, Sorte], vorlagen: Sequence[Ke
     namensraum = praefix or f"{art.value}.{kennung_aus(sorte)}"
     definitionen = {v.kurzname: v.definition(namensraum, symbol_index) for v in vorlagen}
     berechnungen: List[Berechnung] = []
-    abschnitt = Abschnitt(f"{art.beschriftung}: {name}", namensraum,
+    abschnitt = Abschnitt(verbunden((art.beschriftung, name), ": "), namensraum,
                           thema=art.beschriftung)
 
     for vorlage in vorlagen:

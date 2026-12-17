@@ -636,4 +636,5 @@ SAETZE: Dict[str, str] = {
     "Verschiebung des ganzen Pfahls": "[Verschiebung:Sg] de tout [Pfahl:le]",
     "für «{grundlage}»": "pour « {grundlage} »",
     "q_s,k = α·s_u,k; {adhaesion} ({kapitel})": "q_s,k = α·s_u,k ; {adhaesion} ({kapitel})",
+    "Pfahl: {name}": "[Pfahl:Sg] : {name}",
 }

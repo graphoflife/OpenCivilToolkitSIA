@@ -245,7 +245,7 @@ class Setzungsfundament(Rechenobjekt):
     @property
     def abschnitt(self) -> Abschnitt:
         """Ueberschrift, unter der das Fundament in der Herleitung steht."""
-        return Abschnitt(f"Setzung: {self.name}", self.id, thema=T("Setzung"))
+        return Abschnitt(T("Setzung: {name}", name=self.name), self.id, thema=T("Setzung"))
 
     def _aufbauen(self) -> None:
         # Je Gruppe ein Kasten in der Herleitung, je Schicht einer -- wie beim Grundbruch.

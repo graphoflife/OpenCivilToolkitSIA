@@ -330,4 +330,5 @@ SAETZE: Dict[str, str] = {
         "{mitten}, {je}: {kreise} {kreise:cerchio|cerchi}",
     "ohne die veränderlichen Lasten": "senza [Last:i] variabili",
     "{satz}, {verfahren} mit F = {F:.2f}.": "{satz}, {verfahren} con F = {F:.2f}.",
+    "Böschung: {name}": "[Böschung:Sg]: {name}",
 }

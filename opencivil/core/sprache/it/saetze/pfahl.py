@@ -639,4 +639,5 @@ SAETZE: Dict[str, str] = {
     "Drehung des ganzen Pfahls": "[Verdrehung:Sg] di tutto [Pfahl:il]",
     "Gelenk am Kopf, darunter Drehung": "[Gelenk:Sg] in testa, [Verdrehung:sg] al di sotto",
     "Verschiebung des ganzen Pfahls": "[Verschiebung:Sg] di tutto [Pfahl:il]",
+    "Pfahl: {name}": "[Pfahl:Sg]: {name}",
 }

@@ -150,4 +150,6 @@ SAETZE: Dict[str, str] = {
             " 1.0 to 1.2, 1.0 only for proven, reliable [Verfahren:pl]"),
     "schlaff, Mitte": "flexible, centre",
     "starr, Punkt K": "rigid, point K",
+    "Grundbruch: {name}": "[Grundbruch:Sg]: {name}",
+    "Setzung: {name}": "[Setzung:Sg]: {name}",
 }

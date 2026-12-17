@@ -158,4 +158,5 @@ SAETZE: Dict[str, str] = {
     "der Aufriss ist nicht regelmässig (16.5.1.4)":
         "the [Gebäude:sg] is not regular in elevation (16.5.1.4)",
     "{gruende}.": "{gruende}.",
+    "Erdbeben: {name}": "[Erdbeben:Sg]: {name}",
 }

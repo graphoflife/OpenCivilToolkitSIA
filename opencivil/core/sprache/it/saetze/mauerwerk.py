@@ -516,4 +516,5 @@ SAETZE: Dict[str, str] = {
     "{typ} {wo}, V = {v:.1f} kN, Z = {z:.1f} kN": "{typ} {wo}, V = {v:.1f} kN, Z = {z:.1f} kN",
     "an Mauerwerk": "[Mauerwerk:al]",
     "Quellen: {quellen}.": "Fonti: {quellen}.",
+    "Mauerwerk: {name}": "[Mauerwerk:Sg]: {name}",
 }

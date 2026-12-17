@@ -22,7 +22,7 @@ from __future__ import annotations
 import shutil
 from typing import TYPE_CHECKING, Callable, Iterable, List, Optional, TextIO
 
-from opencivil.bericht.gliederung import bericht
+from opencivil.bericht.gliederung import BERECHNUNG, bericht
 from opencivil.core.klartext import klartext
 from opencivil.core.protokoll import (
     GleichungBlock, HinweisArt, HinweisBlock, Protokoll, TabellenBlock, Tafel,
@@ -30,7 +30,7 @@ from opencivil.core.protokoll import (
 )
 from opencivil.core.latex import Mathe, Zelle
 from opencivil.core.rechenwerk import Loesung
-from opencivil.core.sprache import auf
+from opencivil.core.sprache import T, auf
 
 if TYPE_CHECKING:
     from opencivil.bericht.zusammenfassung import Karte, Zusammenfassung
@@ -176,7 +176,8 @@ def zusammenfassung(zusammenfassung: "Zusammenfassung", sprache: str = "de") -> 
     if zusammenfassung.gefuehrt:
         zeilen.append(auf(zusammenfassung.satz, sprache))
     if zusammenfassung.warnungen:
-        zeilen += ["", "Hinweise:"] + [f"  - {w}" for w in auf(zusammenfassung.warnungen, sprache)]
+        zeilen += ["", auf(T("Hinweise:"), sprache)]
+        zeilen += [f"  - {w}" for w in auf(zusammenfassung.warnungen, sprache)]
     return "\n".join(zeilen).rstrip() + "\n"
 
 
@@ -213,7 +214,7 @@ def _klarzelle(zelle: Zelle) -> str:
 
 def als_text(
     loesung: Loesung,
-    titel: str = "Berechnung",
+    titel: str = BERECHNUNG,
     *,
     aufbau: Optional["Aufbau"] = None,
     sprache: str = "de",
@@ -226,7 +227,7 @@ def als_text(
 
 def drucke(
     loesung: Loesung,
-    titel: str = "Berechnung",
+    titel: str = BERECHNUNG,
     datei: Optional[TextIO] = None,
     *,
     aufbau: Optional["Aufbau"] = None,

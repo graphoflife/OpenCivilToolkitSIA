@@ -329,7 +329,7 @@ class Gebaeude(Rechenobjekt):
     @property
     def abschnitt(self) -> Abschnitt:
         """Ueberschrift, unter der das Gebaeude in der Herleitung steht."""
-        return Abschnitt(f"Erdbeben: {self.name}", self.id, thema=T("Erdbeben"))
+        return Abschnitt(T("Erdbeben: {name}", name=self.name), self.id, thema=T("Erdbeben"))
 
     def _vorgabe(self, f: Feld, gruppe: str, groesse: Groesse) -> None:
         d, vorgabe = f.vorgabe(self.id, self.abschnitt, gruppe, groesse)

@@ -249,4 +249,6 @@ SAETZE: Dict[str, str] = {
     "sonst (gebrochen)": "altrimenti (rotto)",
     "verschmiert": "distribuito",
     "verschmiert:": "distribuito:",
+    "Querschnittsanalyse: {name}": "[Querschnittsanalyse:Sg]: {name}",
+    "Plattenanalyse: {name}": "Analisi [Platte:del]: {name}",
 }

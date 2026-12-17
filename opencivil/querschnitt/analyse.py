@@ -297,7 +297,7 @@ class Querschnittsanalyse(Rechenobjekt):
 
     @property
     def abschnitt(self) -> Abschnitt:
-        return Abschnitt(f"Querschnittsanalyse: {self.name}", self.id,
+        return Abschnitt(T("Querschnittsanalyse: {name}", name=self.name), self.id,
                          thema=T("Querschnittsanalyse"))
 
     def _def(self, kurzname: str, symbol: str, einheit, beschreibung: str,

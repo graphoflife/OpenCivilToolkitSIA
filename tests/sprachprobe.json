@@ -5,11 +5,11 @@
    "oberflaeche": 0
   },
   "bericht jeder nachweis": {
-   "herleitung": 11992,
+   "herleitung": 11633,
    "oberflaeche": 0
   },
   "bericht startbeispiel": {
-   "herleitung": 1131,
+   "herleitung": 1004,
    "oberflaeche": 0
   },
   "claude arten": {
@@ -513,7 +513,7 @@
    "oberflaeche": 0
   },
   "claude herleitung": {
-   "herleitung": 106,
+   "herleitung": 67,
    "oberflaeche": 0
   },
   "claude projekte": {
@@ -522,7 +522,7 @@
   },
   "claude rechnen": {
    "herleitung": 0,
-   "oberflaeche": 4
+   "oberflaeche": 3
   },
   "claude sandbox_zuruecksetzen": {
    "herleitung": 0,
@@ -545,21 +545,19 @@
    "oberflaeche": 0
   },
   "rechnen jeder nachweis": {
-   "herleitung": 10305,
+   "herleitung": 10287,
    "oberflaeche": 0
   },
   "rechnen startbeispiel": {
-   "herleitung": 728,
+   "herleitung": 726,
    "oberflaeche": 0
   }
  },
  "ausserhalb": {
   "opencivil/bericht/formelsammlung.py": 2,
-  "opencivil/bericht/gliederung.py": 17,
-  "opencivil/bericht/konsole.py": 2,
-  "opencivil/bericht/latex_dokument.py": 6,
-  "opencivil/bericht/markdown.py": 1,
-  "opencivil/bericht/zusammenfassung.py": 2,
+  "opencivil/bericht/gliederung.py": 1,
+  "opencivil/bericht/latex_dokument.py": 4,
+  "opencivil/bericht/zusammenfassung.py": 1,
   "opencivil/bewehrungssuche/bewertung.py": 1,
   "opencivil/bewehrungssuche/buegel.py": 3,
   "opencivil/bewehrungssuche/dicke.py": 1,
@@ -590,7 +588,7 @@
   "opencivil/core/suche.py": 2,
   "opencivil/core/vorgaben.py": 1,
   "opencivil/core/wahl.py": 1,
-  "opencivil/core/wert.py": 6,
+  "opencivil/core/wert.py": 5,
   "opencivil/decke/aufteilung.py": 2,
   "opencivil/decke/durchlauftraeger.py": 1,
   "opencivil/decke/feld.py": 1,

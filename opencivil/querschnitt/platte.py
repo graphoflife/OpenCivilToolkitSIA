@@ -453,7 +453,7 @@ class Plattenquerschnitt(Rechenobjekt):
     @property
     def abschnitt(self) -> Abschnitt:
         """Ueberschrift, unter der die ganze Platte in der Herleitung steht."""
-        return Abschnitt(f"Plattenanalyse: {self.name}", self.id, thema=T("Querschnitt"))
+        return Abschnitt(T("Plattenanalyse: {name}", name=self.name), self.id, thema=T("Querschnitt"))
 
     def _aufbauen(self) -> None:
         d_h = self._def("h", "h", MM, T("Plattendicke"), 0)

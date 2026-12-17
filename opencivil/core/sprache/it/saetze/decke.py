@@ -125,4 +125,5 @@ SAETZE: Dict[str, str] = {
             "In ogni punto secondo i suoi [Auflager:pl]: verso [Rand:il] vicino, altrimenti di più"
             " [Spannweite:nel] più corta (lucido 31) – con fasce attraverso [Stütze:i] e [Rand:ai]"
             " aperti"),
+    "Decke: {name}": "[Decke:Sg]: {name}",
 }

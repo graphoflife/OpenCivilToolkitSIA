@@ -1,5 +1,5 @@
 ---
-erzeugt: 004b0579dff2
+erzeugt: 4b1063c59d0b
 art: modul
 tags: [modul]
 ---
@@ -41,7 +41,7 @@ print("\n".join(protokoll_zeilen(bericht(loesung, titel="Decke"))))
 ### bericht
 
 ```python
-def bericht(loesung: Loesung, *, titel: str='Berechnung', aufbau: Optional['Aufbau']=None) -> Protokoll
+def bericht(loesung: Loesung, *, titel: str=BERECHNUNG, aufbau: Optional['Aufbau']=None) -> Protokoll
 ```
 
 Der vollstaendige Bericht einer Loesung; `titel` wird sein Kopftitel.
@@ -64,7 +64,8 @@ Mit eigenem Namensraum: jede Darstellung ordnet die Bloecke nach
 Abschnitten ([[opencivil.core.protokoll#Protokoll.nach_abschnitten|Protokoll.nach_abschnitten]]), und ein Titel ohne
 Namensraum gehoerte zum letzten Bauteil der Herleitung – die Werte
 stuenden dann mitten in dessen Abschnitt, sobald es darin zweimal
-vorkommt.
+vorkommt. Der Namensraum nimmt den deutschen Titel (`lower` gibt ihn
+als gewöhnlichen Text): er ist in jeder Sprache derselbe.
 
 ### _nachweise
 
@@ -98,6 +99,10 @@ es nicht gibt (NaN): ein Schubfluss ohne Gleichgewichtslage – warum,
 steht unter seiner Tabelle.
 
 
+## Konstanten
+
+- `BERECHNUNG = T('Berechnung')` – Der Kopftitel eines Berichts, der keinen bekommt.
+
 ## Braucht
 
 - [[opencivil.bericht.formelsammlung]]
@@ -105,6 +110,7 @@ steht unter seiner Tabelle.
 - [[opencivil.core.latex]]
 - [[opencivil.core.protokoll]]
 - [[opencivil.core.rechenwerk]]
+- [[opencivil.core.sprache]]
 - [[opencivil.core.wert]]
 - [[opencivil.projekt]]
 

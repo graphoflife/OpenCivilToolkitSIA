@@ -1,5 +1,5 @@
 ---
-erzeugt: 0dc15b6e0ea8
+erzeugt: f2aea4e16ee5
 art: modul
 tags: [modul]
 ---
@@ -88,6 +88,8 @@ Setzt die Sprache einer Ausgabe, die keine nennt ([[opencivil.core.sprache#vorga
 
 ## Gebraucht von
 
+- [[opencivil.bericht.formelsammlung]]
+- [[opencivil.bericht.gliederung]]
 - [[opencivil.bericht.konsole]]
 - [[opencivil.bericht.latex_dokument]]
 - [[opencivil.bericht.markdown]]

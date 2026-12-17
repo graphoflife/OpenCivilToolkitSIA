@@ -650,13 +650,14 @@ def plattenangaben(qs: Plattenquerschnitt) -> GleichungBlock:
     buegel = qs.querkraftbewehrung if qs.hat_buegel else None
     stahle = dict.fromkeys([lage.stahl.name for lage in qs.lagen if lage.stahl]
                            + ([buegel.stahl.name] if buegel and buegel.stahl else []))
-    stahl = rf"{als_text('Betonstahl ' + ', '.join(stahle))} \qquad " if stahle else ""
-    latex = (rf"{als_text('Beton ' + qs.beton.name)} \qquad {stahl}"
-             rf"h = {qs.h.als_latex(0, MM)} \qquad "
-             rf"b_x = {qs.b.als_latex(0, MM)}")
+    teile = [als_text(T("Beton {name}", name=qs.beton.name))]
+    if stahle:
+        # Die Namen der Stähle sind Namen, keine Sätze.
+        teile.append(als_text(T("Betonstahl {namen}", namen=", ".join(stahle))))
+    teile += [rf"h = {qs.h.als_latex(0, MM)}", rf"b_x = {qs.b.als_latex(0, MM)}"]
     if abs(qs.b.si - BREITE_Y_MM / 1000.0) > 1e-9:
-        latex += rf" \qquad b_y = {Groesse(BREITE_Y_MM, MM).als_latex(0, MM)}"
-    return GleichungBlock(latex=latex, titel=T("Angaben zur Platte"))
+        teile.append(rf"b_y = {Groesse(BREITE_Y_MM, MM).als_latex(0, MM)}")
+    return GleichungBlock(latex=formeltext(teile, r" \qquad "), titel=T("Angaben zur Platte"))
 
 
 def bewehrungsuebersicht(qs: Plattenquerschnitt, werte: Dict[str, Wert]) -> TabellenBlock:
@@ -731,10 +732,10 @@ def bewehrungsuebersicht(qs: Plattenquerschnitt, werte: Dict[str, Wert]) -> Tabe
         menge_y = (b.abstand_y.formatiert(0) if b.ueber_abstand_y
                    else formeltext((rf"{b.anzahl_y:g}\,", als_text(T("Stk")))))
         zeilen.append([
-            "Querkraftbewehrung",
+            T("Querkraftbewehrung"),
             "x/y",
-            Mathe(rf"\varnothing {b.durchmesser.formatiert(0)}"
-                  rf"@{b.abstand_x.formatiert(0)}@{menge_y}"),
+            Mathe(formeltext((rf"\varnothing {b.durchmesser.formatiert(0)}"
+                              rf"@{b.abstand_x.formatiert(0)}@", menge_y))),
             strich,
             strich,
         ])

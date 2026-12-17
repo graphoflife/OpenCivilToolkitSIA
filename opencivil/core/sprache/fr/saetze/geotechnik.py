@@ -149,4 +149,6 @@ SAETZE: Dict[str, str] = {
             " seulement pour [Verfahren:des] éprouvées et fiables"),
     "schlaff, Mitte": "souple, centre",
     "starr, Punkt K": "rigide, point K",
+    "Grundbruch: {name}": "[Grundbruch:Sg] : {name}",
+    "Setzung: {name}": "[Setzung:Sg] : {name}",
 }

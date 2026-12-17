@@ -35,7 +35,11 @@ from opencivil.bericht.zusammenfassung import Zusammenfassung, zusammenfassen
 from opencivil.core.latex import Mathe
 from opencivil.core.protokoll import Protokoll, TabellenBlock
 from opencivil.core.rechenwerk import Loesung
+from opencivil.core.sprache import T, verbunden
 from opencivil.core.wert import Wert
+
+#: Der Kopftitel eines Berichts, der keinen bekommt.
+BERECHNUNG = T("Berechnung")
 
 if TYPE_CHECKING:
     from opencivil.projekt import Aufbau
@@ -44,7 +48,7 @@ if TYPE_CHECKING:
 def bericht(
     loesung: Loesung,
     *,
-    titel: str = "Berechnung",
+    titel: str = BERECHNUNG,
     aufbau: Optional["Aufbau"] = None,
 ) -> Protokoll:
     """
@@ -57,17 +61,17 @@ def bericht(
     Tabelle ohne Plattenueberschrift.
     """
     p = Protokoll(titel)
-    p.text(f"{len(loesung.reihenfolge)} Berechnungen ausgeführt, "
-           f"{len(loesung.werte)} Werte bestimmt.")
+    p.text(T("{n} {n:Berechnung|Berechnungen} ausgeführt, {m} {m:Wert|Werte} bestimmt.",
+             n=len(loesung.reihenfolge), m=len(loesung.werte)))
     if not loesung.protokoll.ist_leer:
-        _abschnitt(p, "Herleitung")
+        _abschnitt(p, T("Herleitung"))
         vorn = [s.id for s in aufbau.geordnete_baustoffe()] if aufbau is not None else []
         p.anfuegen(*loesung.protokoll.nach_abschnitten(vorn))
     # Nur, was dieser Lauf rechnet: die ganze Formelsammlung steht in der
     # Oberflaeche, hier die Formeln und Erklaerungen zu diesem Bericht.
     themen = formelsammlung(loesung.protokoll)
     if themen:
-        _abschnitt(p, "Verwendete Formeln")
+        _abschnitt(p, T("Verwendete Formeln"))
         formelsammlung_anfuegen(p, themen)
     _nachweise(p, zusammenfassen(aufbau, loesung))
     _werte(p, loesung)
@@ -83,7 +87,8 @@ def _abschnitt(p: Protokoll, titel: str) -> None:
     Abschnitten (:meth:`Protokoll.nach_abschnitten`), und ein Titel ohne
     Namensraum gehoerte zum letzten Bauteil der Herleitung -- die Werte
     stuenden dann mitten in dessen Abschnitt, sobald es darin zweimal
-    vorkommt.
+    vorkommt. Der Namensraum nimmt den deutschen Titel (``lower`` gibt ihn
+    als gewöhnlichen Text): er ist in jeder Sprache derselbe.
     """
     p.titel(titel, ebene=1, raum=f"bericht.{titel.lower()}")
 
@@ -103,7 +108,7 @@ def _nachweise(p: Protokoll, zusammenfassung: Zusammenfassung) -> None:
             and not zusammenfassung.warnungen:
         return
 
-    _abschnitt(p, "Nachweise")
+    _abschnitt(p, T("Nachweise"))
     for bauteil in zusammenfassung.bauteile:
         if bauteil.name:
             p.titel(bauteil.name)
@@ -145,9 +150,9 @@ def _werte(p: Protokoll, loesung: Loesung) -> None:
                        wert.quelle.beschriftung])
     if not zeilen:
         return
-    _abschnitt(p, "Werte")
+    _abschnitt(p, T("Werte"))
     p.anfuegen(TabellenBlock(
-        kopf=["Bezeichnung", "Symbol", "Wert", "Einheit", "Herkunft"],
+        kopf=[T("Bezeichnung"), T("Symbol"), T("Wert"), T("Einheit"), T("Herkunft")],
         zeilen=zeilen,
         ausrichtung="Llrll",
     ))
@@ -156,25 +161,27 @@ def _werte(p: Protokoll, loesung: Loesung) -> None:
 def _luecken(p: Protokoll, loesung: Loesung) -> None:
     if loesung.vollstaendig:
         return
-    _abschnitt(p, "Fehlende Eingaben")
+    _abschnitt(p, T("Fehlende Eingaben"))
 
     if loesung.fehlende:
-        p.text("Damit weitergerechnet werden kann, werden gebraucht:")
+        p.text(T("Damit weitergerechnet werden kann, werden gebraucht:"))
         for fehlend in loesung.fehlende:
-            einheit = ""
+            wo = fehlend.id
             if fehlend.definition is not None:
                 e = fehlend.definition.einheit
-                einheit = f" [{e.beschriftung}]" if e.name not in ("", "-") else ""
-            satz = f"{fehlend.id}{einheit}: {fehlend.beschreibung}"
+                if e.name not in ("", "-"):
+                    wo = f"{fehlend.id} [{e.beschriftung}]"
+            satz = verbunden((wo, fehlend.beschreibung), ": ")
             if fehlend.pfad:
-                satz += f" – benötigt für {' → '.join(fehlend.pfad)}"
+                # Der Pfad sind Kennungen, keine Sätze.
+                satz = T("{satz} – benötigt für {pfad}", satz=satz, pfad=" → ".join(fehlend.pfad))
             p.text(satz)
 
     nicht_erreicht = [z for z in loesung.nicht_berechenbar
                       if z not in loesung.werte]
     if nicht_erreicht:
-        p.text("Nicht berechenbare Ziele:")
+        p.text(T("Nicht berechenbare Ziele:"))
         for ziel in nicht_erreicht:
             varianten = loesung.nicht_berechenbar[ziel].verworfene_varianten
-            p.text(ziel + "".join(f" – Variante '{bid}': {grund}"
-                                  for bid, grund in varianten))
+            p.text(verbunden([ziel, *(T("Variante «{bid}»: {grund}", bid=bid, grund=grund)
+                                      for bid, grund in varianten)], " – "))

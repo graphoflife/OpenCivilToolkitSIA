@@ -118,7 +118,7 @@ class Deckensystem(Rechenobjekt):
         self._aufbauen()
 
     def abschnitt(self) -> Abschnitt:
-        return Abschnitt(f"Decke: {self.name}", self.id, thema=self.art.thema)
+        return Abschnitt(T("Decke: {name}", name=self.name), self.id, thema=self.art.thema)
 
     @property
     def baustoffe(self) -> List[Baustoff]:

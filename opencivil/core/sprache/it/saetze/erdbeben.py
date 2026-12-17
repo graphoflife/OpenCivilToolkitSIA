@@ -157,4 +157,5 @@ SAETZE: Dict[str, str] = {
     "{was}: {gruende}": "{was}: {gruende}",
     "der Aufriss ist nicht regelmässig (16.5.1.4)": "il prospetto non è regolare (16.5.1.4)",
     "{gruende}.": "{gruende}.",
+    "Erdbeben: {name}": "[Erdbeben:Sg]: {name}",
 }

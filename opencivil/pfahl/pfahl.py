@@ -524,7 +524,7 @@ class Pfahl(Rechenobjekt):
     @property
     def abschnitt(self) -> Abschnitt:
         """Ueberschrift, unter der der Pfahl in der Herleitung steht."""
-        return Abschnitt(f"Pfahl: {self.name}", self.id, thema=T("Pfahl"))
+        return Abschnitt(T("Pfahl: {name}", name=self.name), self.id, thema=T("Pfahl"))
 
     @property
     def bohrpfahl(self) -> bool:

@@ -26,7 +26,7 @@ from dataclasses import dataclass
 from pathlib import Path
 from typing import TYPE_CHECKING, List, Optional, Sequence
 
-from opencivil.bericht.gliederung import bericht
+from opencivil.bericht.gliederung import BERECHNUNG, bericht
 from opencivil.core.latex import tabelle, text_latex
 from opencivil.core.protokoll import (
     GleichungBlock, HinweisBlock, Protokoll, TabellenBlock, Tafel, TextBlock,
@@ -164,7 +164,7 @@ TAFEL: Tafel[List[str]] = {
 
 def als_tex(
     loesung: Loesung,
-    titel: str = "Berechnung",
+    titel: str = BERECHNUNG,
     untertitel: str = "",
     *,
     aufbau: Optional["Aufbau"] = None,
@@ -251,7 +251,7 @@ def schreibe(
     loesung: Loesung,
     pfad: str | Path,
     *,
-    titel: str = "Berechnung",
+    titel: str = BERECHNUNG,
     untertitel: str = "",
     pdf: bool = True,
     aufbau: Optional["Aufbau"] = None,

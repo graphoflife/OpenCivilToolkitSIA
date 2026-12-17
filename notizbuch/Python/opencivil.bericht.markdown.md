@@ -1,5 +1,5 @@
 ---
-erzeugt: 0cca1792647e
+erzeugt: e420644da5ed
 art: modul
 tags: [modul]
 ---
@@ -104,7 +104,7 @@ Dokument dasselbe liefern.
 ### als_markdown
 
 ```python
-def als_markdown(loesung: Loesung, titel: str='Berechnung', untertitel: str='', *, aufbau: Optional['Aufbau']=None, sprache: str='de') -> str
+def als_markdown(loesung: Loesung, titel: str=BERECHNUNG, untertitel: str='', *, aufbau: Optional['Aufbau']=None, sprache: str='de') -> str
 ```
 
 Der ganze Bericht als Markdown – mit `aufbau` die Nachweise je Platte.

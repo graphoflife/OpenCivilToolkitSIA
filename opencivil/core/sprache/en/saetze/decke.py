@@ -124,4 +124,5 @@ SAETZE: Dict[str, str] = {
             "At each point according to its [Auflager:pl]: towards the near [Rand:sg], otherwise "
             "more into the shorter [Spannweite:sg] (slide 31) – with bands through the [Stütze:pl]"
             " and at open [Rand:pl]"),
+    "Decke: {name}": "[Decke:Sg]: {name}",
 }

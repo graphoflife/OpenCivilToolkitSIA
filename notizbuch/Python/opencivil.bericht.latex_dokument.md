@@ -1,5 +1,5 @@
 ---
-erzeugt: 2748994a4717
+erzeugt: 1d1190fca187
 art: modul
 tags: [modul]
 ---
@@ -70,7 +70,7 @@ Die Gliederungsstufe; tiefer als die letzte geht es nicht.
 ### als_tex
 
 ```python
-def als_tex(loesung: Loesung, titel: str='Berechnung', untertitel: str='', *, aufbau: Optional['Aufbau']=None, sprache: str='de') -> str
+def als_tex(loesung: Loesung, titel: str=BERECHNUNG, untertitel: str='', *, aufbau: Optional['Aufbau']=None, sprache: str='de') -> str
 ```
 
 Baut das vollstaendige LaTeX-Dokument – mit `aufbau` die Nachweise je Platte.
@@ -101,7 +101,7 @@ nicht. Dort endet der Weg beim `.tex`.
 ### schreibe
 
 ```python
-def schreibe(loesung: Loesung, pfad: str | Path, *, titel: str='Berechnung', untertitel: str='', pdf: bool=True, aufbau: Optional['Aufbau']=None, sprache: str='de') -> Ausgabeergebnis
+def schreibe(loesung: Loesung, pfad: str | Path, *, titel: str=BERECHNUNG, untertitel: str='', pdf: bool=True, aufbau: Optional['Aufbau']=None, sprache: str='de') -> Ausgabeergebnis
 ```
 
 Schreibt das `.tex` und uebersetzt es, wenn moeglich, zu PDF.

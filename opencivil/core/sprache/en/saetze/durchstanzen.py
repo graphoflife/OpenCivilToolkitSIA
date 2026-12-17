@@ -373,4 +373,5 @@ SAETZE: Dict[str, str] = {
     "ZEUS {art} {s} × {s} mm, h = {h} mm": "ZEUS {art} {s} × {s} mm, h = {h} mm",
     "ZEUS {art} {s} × {s} mm, h = {h} mm, g = {g} mm":
         "ZEUS {art} {s} × {s} mm, h = {h} mm, g = {g} mm",
+    "Durchstanzen: {name}": "[Durchstanzen:Sg]: {name}",
 }

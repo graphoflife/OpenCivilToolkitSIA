@@ -53,8 +53,13 @@ Entschieden (Benutzer, 2026-12-17):
             der Zeichnungen ab (Pfahl, Geschosse; `voll.json` 33 Stellen),
             nicht in Zahlen: nachsehen, ob ein Übergang oder ein neuer
             Abdruck fehlt
-- [ ] 8.4 Das Gemeinsame: Gliederung, Herkunft, «Verwendete Formeln»,
-      Abschnittstitel, Angaben der Karten
+- [x] 8.4 Das Gemeinsame (2026-12-17): die Abschnitte des Berichts und
+      der Kopf der Wertetabelle, die Herkunft eines Werts, die Titel unter
+      «Verwendete Formeln» (`OhneZahlenangabe`), «Hinweise:» der Konsole,
+      die Abschnitte je Bauteil («Pfahl: {name}»), die Angaben der Platte.
+      Herleitung 24 262 → 23 717 Zeilen
+      - [ ] Fürs Gegenlesen: «Herkunft» ist «Origin», «Origine»;
+            «vom Benutzer überschrieben» «overridden by the user»
 - [ ] 8.5 Titel und Texte der Herleitung, je App
 - [ ] 8.6 Bericht als PDF in jeder Sprache
 - [ ] 8.7 Schnappschüsse je Sprache

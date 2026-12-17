@@ -367,7 +367,7 @@ class Durchstanzstelle(Rechenobjekt):
 
     @property
     def abschnitt(self) -> Abschnitt:
-        return Abschnitt(f"Durchstanzen: {self.name}", self.id, thema=T("Durchstanzen"))
+        return Abschnitt(T("Durchstanzen: {name}", name=self.name), self.id, thema=T("Durchstanzen"))
 
     def eingaben(self) -> Tuple[str, ...]:
         """Die Kurznamen, die der Nachweis liest -- siehe :func:`eingaben_fuer`."""

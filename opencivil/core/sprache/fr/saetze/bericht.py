@@ -19,4 +19,20 @@ SAETZE: Dict[str, str] = {
     "{name}: nicht erfüllt (α_eff = {grad}), ausgeschaltet.":
         "{name} : non satisfaite (α_eff = {grad}), désactivée.",
     "{name}: nicht erfüllt, ausgeschaltet.": "{name} : non satisfaite, désactivée.",
+    "Beton {name}": "[Beton:Sg] {name}",
+    "Betonstahl {namen}": "[Betonstahl:Sg] {namen}",
+    "Herkunft": "Origine",
+    "Nicht berechenbare Ziele:": "Objectifs non calculables :",
+    "Querkraftbewehrung": "[Querkraftbewehrung:Sg]",
+    "Symbol": "Symbole",
+    "Variante «{bid}»: {grund}": "Variante « {bid} » : {grund}",
+    "Verwendete Formeln": "Formules utilisées",
+    "{n} {n:Berechnung|Berechnungen} ausgeführt, {m} {m:Wert|Werte} bestimmt.":
+        (
+            "{n} {n:calcul effectué|calculs effectués}, {m} {m:valeur déterminée|valeurs "
+            "déterminées}."),
+    "{satz} – benötigt für {pfad}": "{satz} – nécessaire pour {pfad}",
+    "Damit weitergerechnet werden kann, werden gebraucht:":
+        "Pour poursuivre [Berechnung:le], il faut :",
+    "Hinweise:": "[Hinweis:Pl] :",
 }

@@ -1,5 +1,5 @@
 ---
-erzeugt: ec90803ab00a
+erzeugt: 2e485bd86742
 art: modul
 tags: [modul]
 ---
@@ -386,7 +386,7 @@ class Balkensystem3d(Stabwerksrechnung)
 
 Ein 3D-Balkensystem, fertig fuer das Rechenwerk.
 
-- `WAS = '3D-Balkensystem'`
+- `WAS = T('3D-Balkensystem')`
 - `KENNWERTE = RAEUMLICH`
 - `STEIFIGKEITEN = (DEHNSTEIFIGKEIT, Steifigkeitsformel('EI_y', KNM2, T('Biegesteifigkei…`
 - `MATERIALKENNWERTE = (E_MODUL, DICHTE, SCHUBMODUL)`

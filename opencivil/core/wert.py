@@ -69,8 +69,8 @@ class Quelle(str, Enum):
         return {
             Quelle.EINGABE: T("Eingabe"),
             Quelle.VORGABE: T("Vorgabe"),
-            Quelle.BERECHNET: "berechnet",
-            Quelle.UEBERSCHRIEBEN: "vom Benutzer überschrieben",
+            Quelle.BERECHNET: T("berechnet"),
+            Quelle.UEBERSCHRIEBEN: T("vom Benutzer überschrieben"),
         }[self]
 
     @property

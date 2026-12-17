@@ -102,4 +102,5 @@ SAETZE: Dict[str, str] = {
     "Noch kein Fachwerk gesucht – {IM_FENSTER}.": "No [Fachwerk:sg] searched yet – {IM_FENSTER}.",
     "im Fenster «Verfahren» mit «Fachwerk suchen»":
         "in the “[Verfahren:Sg]” window with “Find [Fachwerk:sg]”",
+    "Fachwerkmodell: {name}": "[Fachwerkmodell:Sg]: {name}",
 }

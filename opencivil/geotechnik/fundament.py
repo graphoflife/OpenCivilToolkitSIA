@@ -186,7 +186,7 @@ class Fundament(Rechenobjekt):
     @property
     def abschnitt(self) -> Abschnitt:
         """Ueberschrift, unter der das Fundament in der Herleitung steht."""
-        return Abschnitt(f"Grundbruch: {self.name}", self.id, thema=T("Fundament"))
+        return Abschnitt(T("Grundbruch: {name}", name=self.name), self.id, thema=T("Fundament"))
 
     def _def(self, kurzname: str, symbol: str, einheit, beschreibung: str,
              stellen: int = 2, referenz: str = "") -> WertDef:

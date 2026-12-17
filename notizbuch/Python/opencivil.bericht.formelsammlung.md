@@ -1,5 +1,5 @@
 ---
-erzeugt: 89d0f5512ecb
+erzeugt: 3842761ec91f
 art: modul
 tags: [modul]
 ---
@@ -92,7 +92,19 @@ Wie das Thema dasteht, im Bericht und am Bildschirm: erst das Warum.
 def ohne_zahlenangabe(titel: str) -> str
 ```
 
-«Widerstand bei festgehaltenem N_Ed = -300.0 kN» ohne die Zahl.
+«Widerstand bei festgehaltenem N_Ed = -300.0 kN» ohne die Zahl – ein
+Satz in jeder Sprache ([[opencivil.bericht.formelsammlung#OhneZahlenangabe|OhneZahlenangabe]]). Bis 2026-12-17 gab es
+gewöhnlichen Text: unter «Verwendete Formeln» stand der Titel deutsch.
+
+### OhneZahlenangabe
+
+```python
+class OhneZahlenangabe(Satz)
+```
+
+Ein Titel ohne seine Zahlenangabe ([[opencivil.bericht.formelsammlung#ohne_zahlenangabe|ohne_zahlenangabe]]), in jeder Sprache.
+
+- `satz: Satz`
 
 ### schluessel
 
@@ -198,6 +210,7 @@ Fuer den Bericht: je Thema ein Titel, die Erklaerungen, dann die Formeln.
 
 - [[opencivil.core.latex]]
 - [[opencivil.core.protokoll]]
+- [[opencivil.core.sprache]]
 - [[opencivil.notizbuch.namen]]
 - [[opencivil.projekt]]
 - [[opencivil.spannungsanalyse]]

@@ -502,4 +502,5 @@ SAETZE: Dict[str, str] = {
     "an eine Betonwand, die Schiene einbetoniert": "to [Wand:a] of [Beton:sg], rail cast in",
     "{typ} {wo}, V = {v:.1f} kN, Z = {z:.1f} kN": "{typ} {wo}, V = {v:.1f} kN, Z = {z:.1f} kN",
     "Quellen: {quellen}.": "Sources: {quellen}.",
+    "Mauerwerk: {name}": "[Mauerwerk:Sg]: {name}",
 }

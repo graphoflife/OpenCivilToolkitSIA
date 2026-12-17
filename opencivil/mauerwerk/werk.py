@@ -229,7 +229,7 @@ class Mauerwerkswand(Rechenobjekt):
         return (self.mauerwerk,)
 
     def abschnitt(self) -> Abschnitt:
-        return Abschnitt(f"Mauerwerk: {self.name}", self.id, thema=THEMA)
+        return Abschnitt(T("Mauerwerk: {name}", name=self.name), self.id, thema=THEMA)
 
     def ziele(self) -> List[str]:
         """Was ein Lauf rechnen muss: die Wand."""

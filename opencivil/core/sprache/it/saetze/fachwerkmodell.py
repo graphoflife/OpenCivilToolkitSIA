@@ -108,4 +108,5 @@ SAETZE: Dict[str, str] = {
         "Nessuna ricerca [Fachwerk:del] finora – {IM_FENSTER}.",
     "im Fenster «Verfahren» mit «Fachwerk suchen»":
         "nella finestra «[Verfahren:Sg]» con «Cerca [Fachwerk:sg]»",
+    "Fachwerkmodell: {name}": "[Fachwerkmodell:Sg]: {name}",
 }
