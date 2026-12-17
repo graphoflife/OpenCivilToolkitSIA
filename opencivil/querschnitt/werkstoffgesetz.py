@@ -59,7 +59,7 @@ from typing import Callable, ClassVar, Mapping, Optional, Tuple
 
 from opencivil.core.latex import als_text, angabe, formeltext
 from opencivil.core.protokoll import Protokoll, Zwischenwerte
-from opencivil.core.sprache import T
+from opencivil.core.sprache import T, verbunden
 from opencivil.core.wert import Wert
 
 Funktion = Callable[[float], float]
@@ -190,10 +190,10 @@ class Gesetz:
         Zeichen von ``werte`` und danach diese Werte. ``basis`` ordnet die
         Zwischenwerte zu, wo ein Gesetz welche hat.
         """
-        p.ansatz(self.formel(werte), titel=f"{titel}: {self.WORT}", referenz=self.REFERENZ,
+        p.ansatz(self.formel(werte), titel=verbunden((titel, self.WORT), ": "), referenz=self.REFERENZ,
                  name=self.NAME)
         p.gleichung(r" \quad ".join(angabe(werte[r]) for r in self.ROLLEN),
-                    titel=f"{titel}: {self.WERTTITEL}")
+                    titel=verbunden((titel, self.WERTTITEL), ": "))
 
 
 @dataclass(frozen=True)

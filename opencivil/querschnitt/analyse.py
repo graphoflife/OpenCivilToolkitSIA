@@ -404,7 +404,7 @@ class Querschnittsanalyse(Rechenobjekt):
         for i, f in enumerate(self.flaechen):
             w = geo.flaechenwerte(f.punkte)
             zeilen.append([
-                f"{f.name} ({f.herkunft})" if f.herkunft else f.name,
+                T("{name} ({herkunft})", name=f.name, herkunft=f.herkunft) if f.herkunft else f.name,
                 f.stoff.name if f.stoff is not None else "–",
                 self.flaechen[self.eltern[i]].name if self.eltern[i] is not None else "–",
                 Mathe(f"{len(f.punkte)}"),

@@ -84,7 +84,7 @@ from __future__ import annotations
 from dataclasses import dataclass, field
 from typing import Any, Dict, List, Optional, Sequence, Tuple
 
-from opencivil.core.sprache import T, aufgezaehlt, eingesetzt
+from opencivil.core.sprache import T, aufgezaehlt, eingesetzt, verbunden
 from opencivil.stabwerk import stab as st
 from opencivil.stabwerk.art import Art, Werte
 from opencivil.stabwerk.matrix import Profilmatrix, Zerlegung, nummerierung
@@ -430,7 +430,7 @@ class _Rechnung:
                 continue
             if stab_.traegt:
                 if min(getattr(stab_, s) for s in self.art.steifigkeiten) <= 0.0:
-                    self._melden(f"{stab_.name}: {self.art.ohne_steifigkeit}", stab_.name)
+                    self._melden(verbunden((stab_.name, self.art.ohne_steifigkeit), ": "), stab_.name)
                     continue
                 tragende.append(stab_)
             elif any(h.feder > 0.0 for h in (stab_.laengs, stab_.quer_y, stab_.quer_z)):

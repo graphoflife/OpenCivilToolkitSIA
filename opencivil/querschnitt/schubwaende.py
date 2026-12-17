@@ -86,6 +86,8 @@ from dataclasses import dataclass, replace
 from typing import Dict, Generic, List, Optional, Sequence, Tuple, TypeVar
 
 from opencivil.core import ebene
+# Als Modul: ``T`` heisst hier auch die Torsion, ein Parameter verdeckte die Vorlage.
+from opencivil.core import sprache
 from opencivil.core.ebene import Punkt
 from opencivil.querschnitt.fachwerk import Buegelpunkt, fachwerk, guenstigste
 
@@ -252,7 +254,8 @@ def einzeln(gezeichnet: Sequence[A]) -> List[A]:
         teile = [(a, b) for a, b in zip(punkte, punkte[1:])
                  if math.hypot(b[0] - a[0], b[1] - a[1]) > KNOTEN_TOLERANZ]
         for k, (a, b) in enumerate(teile, start=1):
-            waende.append(w if len(teile) == 1 else replace(w, name=f"{w.name}.{k}", von=a, bis=b))
+            name = sprache.T("{name}.{teil}", name=w.name, teil=k)
+            waende.append(w if len(teile) == 1 else replace(w, name=name, von=a, bis=b))
     return waende
 
 
@@ -451,7 +454,7 @@ def verteilen(modell: Zellenmodell, *, V_y: float, V_z: float, T: float,
     """
     waende = modell.waende
     if not waende:
-        raise WandFehler("Es gibt keine Schubwand.")
+        raise WandFehler(sprache.T("Es gibt keine Schubwand."))
     if modell.zellen:
         kraefte = _verschieben(waende, V_y, V_z)
         versatz = sum(V * _hebel(w, bezug) for V, w in zip(kraefte, waende))
@@ -493,8 +496,8 @@ def _verschieben(waende: Sequence[Wand], V_y: float, V_z: float) -> List[float]:
     _pruefen((V_y, V_z),
              (sum(V * w.richtung[0] for V, w in zip(kraefte, waende)),
               sum(V * w.richtung[1] for V, w in zip(kraefte, waende))),
-             "Die Querkraft quer zu allen Schubwänden kann keine Wand "
-             "aufnehmen. Eine Wand in dieser Richtung zeichnen.")
+             sprache.T("Die Querkraft quer zu allen Schubwänden kann keine Wand "
+                       "aufnehmen. Eine Wand in dieser Richtung zeichnen."))
     return kraefte
 
 
@@ -514,11 +517,11 @@ def _verschieben_und_drehen(waende: Sequence[Wand], V_y: float, V_z: float,
            sum(V * w.richtung[1] for V, w in zip(kraefte, waende)),
            sum(V * _hebel(w, bezug) for V, w in zip(kraefte, waende)))
     _pruefen((V_y, V_z), ist[:2],
-             "Die Querkraft quer zu allen Schubwänden kann keine Wand "
-             "aufnehmen. Eine Wand in dieser Richtung zeichnen.")
+             sprache.T("Die Querkraft quer zu allen Schubwänden kann keine Wand "
+                       "aufnehmen. Eine Wand in dieser Richtung zeichnen."))
     _pruefen((T,), ist[2:],
-             "Die Torsion braucht Schubwände, die eine Zelle umschliessen, "
-             "oder mindestens drei Wände, die sich nicht in einem Punkt treffen.")
+             sprache.T("Die Torsion braucht Schubwände, die eine Zelle umschliessen, "
+                       "oder mindestens drei Wände, die sich nicht in einem Punkt treffen."))
     return kraefte
 
 

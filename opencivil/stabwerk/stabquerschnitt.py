@@ -199,7 +199,8 @@ class Stabquerschnitt(ABC):
             berechnungen.append(Formel(
                 id=d.id, ausgabe=d, funktion=f.funktion, vorlage=f.vorlage,
                 eingaben={n: quellen[n] for n in platzhalter_namen(f.vorlage)},
-                titel=f"{f.beschreibung}, «{self.name}» ({self.herkunft})", name=f.name,
+                titel=T("{beschreibung}, «{name}» ({herkunft})", beschreibung=f.beschreibung,
+                        name=self.name, herkunft=self.herkunft), name=f.name,
                 abschnitt=abschnitt))
             quellen[f.kurzname] = d.id
         return berechnungen, {k.kurzname: quellen[traegheit if k.kurzname == "I" else k.kurzname]

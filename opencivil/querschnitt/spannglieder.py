@@ -200,7 +200,7 @@ class Spannwirkung(Wahl):
     def kurz(self) -> str:
         """Im Schalter des Zeichenfensters, wo der Platz knapp ist."""
         return {Spannwirkung.VORDEHNUNG: T("Vordehnung"),
-                Spannwirkung.RESTFESTIGKEIT: "schlaff"}[self]
+                Spannwirkung.RESTFESTIGKEIT: T("schlaff", zusammenhang="spannglied")}[self]
 
     @property
     def mit_neigung(self) -> bool:
@@ -588,7 +588,7 @@ def aus_glied(g: Mapping) -> Spannglied:
     else:
         gewaehlt = erzeugnis(g["stahl"].sorte, g["durchmesser"])
         if gewaehlt is None:
-            raise ValueError(f"{g['name']}: {was_fehlt(g)}.")
+            raise ValueError(T("{wo}: {grund}.", wo=g["name"], grund=was_fehlt(g)))
         art, flaeche = gewaehlt.art, g["anzahl"] * gewaehlt.flaeche
     return Spannglied(
         name=g["name"], kennung=g["kennung"], stahl=g["stahl"], von=lage, bis=lage,
@@ -729,7 +729,7 @@ class Spannglieder(Prozedur):
         if vorgabe:
             p.annahme(T("{glieder}: k_p∞ = {anteil:.2f} nach Vorgabe, {verlust:.0f} % Verlust – "
                         "die Verluste hängen am Bauwerk ({referenz}), die Vorgabe ersetzt ihre "
-                        "Rechnung nicht.", glieder=", ".join(vorgabe), anteil=ANTEIL_NACH_VERLUSTEN,
+                        "Rechnung nicht.", glieder=verbunden(vorgabe, ", "), anteil=ANTEIL_NACH_VERLUSTEN,
                         verlust=(1.0 - ANTEIL_NACH_VERLUSTEN) * 100, referenz=REFERENZ_VERLUSTE))
         p.annahme(T("Die Vordehnung ist σ_p∞/E_p: die Stauchung des Betons beim Vorspannen fällt "
                     "weg ({NACH_VORGABE}).", NACH_VORGABE=NACH_VORGABE))
@@ -829,7 +829,7 @@ class Spannglieder(Prozedur):
                                     pinf_si >= unten.groesse.si * (1 - 1e-9)))
         for satz in grenzen_verletzt(p0_si / 1e6, pinf_si / 1e6, f_pk.groesse.si / 1e6,
                                      f_p01k.groesse.si / 1e6):
-            p.warnung(f"{g.name}: {satz}.")
+            p.warnung(T("{wo}: {grund}.", wo=g.name, grund=satz))
 
         eps_p = belegt("eps_p", Groesse.aus_si(pinf_si / E_p.groesse.si, PROMILLE))
         p.formel(eps_p, r"\frac{@pinf}{@E_p}", {"pinf": pinf, "E_p": E_p},
@@ -839,7 +839,7 @@ class Spannglieder(Prozedur):
         P = belegt("P_inf", Groesse.aus_si(g.flaeche * 1e-6 * pinf_si, KN))
         p.formel(P, r"@A_p \cdot @pinf", {"A_p": A_p, "pinf": pinf},
                  titel=T("{name}: Spannkraft nach allen Verlusten", name=g.name), name=SPANNKRAFT)
-        return [g.name, g.lage, f"{g.stuecke}, {stoff.name}", Mathe(fest(g.flaeche, 0)),
+        return [g.name, g.lage, verbunden((g.stuecke, stoff.name), ", "), Mathe(fest(g.flaeche, 0)),
                 Mathe(fest(pinf_si / 1e6, 0)), Mathe(fest(eps_p.groesse.si * 1e3, 2)),
                 Mathe(fest(P.groesse.si / 1e3, 1)), g.wirkung.beschriftung,
                 g.verbund.beschriftung]

@@ -468,7 +468,7 @@ def holz_text(wahl: Rechenwahl, hoelzer: Sequence) -> str:
     gewaehlt = {wahl.holz_von(h) for h in hoelzer}
     if len(gewaehlt) == 1:
         return next(iter(gewaehlt)).beschriftung
-    return ", ".join(f"{h.name} {wahl.holz_von(h).kurz}" for h in hoelzer)
+    return verbunden([verbunden((h.name, wahl.holz_von(h).kurz)) for h in hoelzer], ", ")
 
 
 def holzgesetz(rechnung: Holzrechnung, *, E: float, f_t: float, f_c: float,

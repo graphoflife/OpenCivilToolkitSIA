@@ -94,8 +94,12 @@ class Stelle:
         Sprung «GZT, L3 bei x = 2.50 m links». Warum sie massgebend ist,
         sagt die Herleitung.
         """
-        seite = f" {self.seite}" if self.seite else ""
-        return f"{self.kombination}, {self.stab} bei x = {self.x:.2f} m{seite}"
+        werte = dict(kombination=self.kombination, stab=self.stab, x=self.x)
+        if self.seite == "links":
+            return T("{kombination}, {stab} bei x = {x:.2f} m links", **werte)
+        if self.seite == "rechts":
+            return T("{kombination}, {stab} bei x = {x:.2f} m rechts", **werte)
+        return T("{kombination}, {stab} bei x = {x:.2f} m", **werte)
 
 
 def massgebende_stellen(kombinationen: Sequence[Tuple[str, Mapping[str, Stabverlauf]]],
