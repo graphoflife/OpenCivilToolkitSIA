@@ -158,7 +158,7 @@
       "./js/zeichnen.js": "./js/zeichnen.js?v=82915fe1c068",
       "./js/zustand.js": "./js/zustand.js?v=61901577cbd7",
       "./kern/notizbuch.json": "./kern/notizbuch.json?v=387cb729eaba",
-      "./kern/quellen.json": "./kern/quellen.json?v=ad86c754ee74",
+      "./kern/quellen.json": "./kern/quellen.json?v=13c3b6da53e5",
       "./sprachen/en.json": "./sprachen/en.json?v=8d1a14fa3691",
       "./sprachen/fr.json": "./sprachen/fr.json?v=6159d1003855",
       "./sprachen/it.json": "./sprachen/it.json?v=1d4d442ce48f"
@@ -246,23 +246,35 @@
      in «Über» und die Einstellungen und zeigt nach einer Freigabe einmal,
      was neu ist. -->
 <!-- Fassung: geschrieben von «python3 -m opencivil.web.bruecke», nicht von Hand ändern -->
-<template id="fassung" data-fassung="1.1.1" data-datenfassung="1">
+<template id="fassung" data-fassung="1.2" data-datenfassung="1">
   <a href="https://github.com/graphoflife/OpenCivilToolkitSIA/releases" target="_blank" rel="noopener noreferrer">alle Fassungen</a>
   <ul lang="de">
-    <li>Durchstanzen: Hat die Platte Bereiche verschiedener Dicke, wird der Nachweisschnitt jetzt genau an ihren Grenzen auf die Dicken aufgeteilt, statt in Stücken von 1 mm; die Zahlen ändern sich nur wenig.</li>
-    <li>Findet das Programm auf GitHub eine neue Fassung, zeigt es jetzt schon vor dem Holen, was sie neu bringt; die Fassungen 1.0 und 1.1 konnten diesen Text nicht lesen und zeigten nichts davon.</li>
+    <li>Das Werkzeug spricht jetzt auch Englisch, Französisch und Italienisch: die Oberfläche, die Meldungen, die Herleitung jeder Rechnung und der Bericht. Die Sprache wählt man unter «Einstellungen»; beim ersten Besuch gilt die des Browsers.</li>
+    <li>Normstellen erscheinen in der gewählten Sprache, etwa «tableau 8» statt «Tabelle 8»; Nummern und Formelzeichen bleiben in jeder Sprache gleich.</li>
+    <li>Claude antwortet über MCP in der Sprache, die man im Programm gewählt hat.</li>
+    <li>Massgebend ist die deutsche Fassung. Die Übersetzungen hat noch keine Fachperson gegengelesen; wer einen falschen Begriff findet, meldet ihn bitte auf GitHub.</li>
+    <li>Querschnittsanalyse: Ein Lastfall der Tragsicherheit zeigt wieder seine Felder für die Kräfte; in den Fassungen 1.1 und 1.1.1 stand dort nur sein Name.</li>
   </ul>
   <ul lang="en">
-    <li>Punching shear: where the slab has areas of different thickness, the control perimeter is now divided between the thicknesses exactly at their boundaries, instead of in pieces of 1 mm; the numbers change only slightly.</li>
-    <li>When the program finds a new version on GitHub, it now shows what it brings before fetching it; versions 1.0 and 1.1 could not read this text and showed none of it.</li>
+    <li>The toolkit now also speaks English, French and Italian: the interface, the messages, the derivation of every calculation and the report. You choose the language under “Settings”; on the first visit, the browser’s language applies.</li>
+    <li>Code references appear in the chosen language, for example “table 8” instead of “Tabelle 8”; numbers and formula symbols stay the same in every language.</li>
+    <li>Claude answers via MCP in the language you chose in the program.</li>
+    <li>The German version is authoritative. No specialist has proofread the translations yet; if you find a wrong term, please report it on GitHub.</li>
+    <li>Cross-section analysis: a structural safety load case shows its fields for the forces again; in versions 1.1 and 1.1.1 only its name was shown.</li>
   </ul>
   <ul lang="fr">
-    <li>Poinçonnement : là où la dalle a des zones d&#x27;épaisseurs différentes, le périmètre de contrôle est désormais réparti entre les épaisseurs exactement à leurs limites, plutôt que par morceaux de 1 mm ; les nombres ne changent que peu.</li>
-    <li>Quand le programme trouve une nouvelle version sur GitHub, il montre désormais ce qu&#x27;elle apporte avant de la récupérer ; les versions 1.0 et 1.1 ne pouvaient pas lire ce texte et n&#x27;en montraient rien.</li>
+    <li>L’outil parle désormais aussi anglais, français et italien : l’interface, les messages, la dérivation de chaque calcul et le rapport. La langue se choisit sous « Paramètres » ; lors de la première visite, c’est celle du navigateur qui s’applique.</li>
+    <li>Les références aux normes apparaissent dans la langue choisie, par exemple « tableau 8 » au lieu de « Tabelle 8 » ; les numéros et les symboles des formules restent les mêmes dans toutes les langues.</li>
+    <li>Claude répond via MCP dans la langue choisie dans le programme.</li>
+    <li>La version allemande fait foi. Aucun spécialiste n’a encore relu les traductions ; si vous trouvez un terme erroné, merci de le signaler sur GitHub.</li>
+    <li>Analyse de section : un cas de charge de sécurité structurale affiche à nouveau ses champs pour les efforts ; dans les versions 1.1 et 1.1.1, seul son nom apparaissait.</li>
   </ul>
   <ul lang="it">
-    <li>Punzonamento: dove la piastra ha zone di spessore diverso, il perimetro di verifica è ora ripartito tra gli spessori esattamente ai loro confini, invece che a pezzi di 1 mm; i numeri cambiano solo di poco.</li>
-    <li>Quando il programma trova una nuova versione su GitHub, mostra ora, prima di scaricarla, che cosa porta di nuovo; le versioni 1.0 e 1.1 non potevano leggere questo testo e non ne mostravano nulla.</li>
+    <li>Lo strumento parla ora anche inglese, francese e italiano: l’interfaccia, i messaggi, la derivazione di ogni calcolo e il rapporto. La lingua si sceglie in «Impostazioni»; alla prima visita vale quella del browser.</li>
+    <li>I riferimenti alle norme compaiono nella lingua scelta, per esempio «tabella 8» invece di «Tabelle 8»; numeri e simboli delle formule restano uguali in ogni lingua.</li>
+    <li>Claude risponde tramite MCP nella lingua scelta nel programma.</li>
+    <li>Fa fede la versione tedesca. Nessuno specialista ha ancora riletto le traduzioni; se trovate un termine errato, segnalatelo per favore su GitHub.</li>
+    <li>Analisi della sezione: un caso di carico della sicurezza strutturale mostra di nuovo i suoi campi per le forze; nelle versioni 1.1 e 1.1.1 vi compariva solo il suo nome.</li>
   </ul>
 </template>
 <!-- Ende der Fassung -->
