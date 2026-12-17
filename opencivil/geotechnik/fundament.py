@@ -41,7 +41,7 @@ from opencivil.core.latex import angabe
 from opencivil.core.nachweis import Teilnachweis, Vergleich, grade_je_fall
 from opencivil.core.protokoll import Abschnitt, GleichungBlock, Protokoll, Zwischenwerte
 from opencivil.core.rechenobjekt import Rechenobjekt
-from opencivil.core.sprache import T
+from opencivil.core.sprache import T, verbunden
 from opencivil.core.vorgaben import Feld, Gruppe
 from opencivil.core.wert import Wert, WertDef, kennung_aus
 from opencivil.geotechnik.wasser import raumlast
@@ -307,7 +307,7 @@ class Fundamentnachweis(Teilnachweis):
         bezuege = [Eingabebezug(n, fundament.id_von(n))
                    for n in (*self.BODEN[fundament.verhalten], *self.MASSE, "gamma_R")]
         super().__init__(basis, ausgaben=list(self.d_ausnutzung.values()), bezuege=bezuege,
-                         titel=f"{self.THEMA} – {fundament.name}",
+                         titel=verbunden((self.THEMA, fundament.name), " – "),
                          abschnitt=fundament.abschnitt)
 
     @staticmethod

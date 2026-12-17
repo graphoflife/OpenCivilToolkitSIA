@@ -131,7 +131,7 @@ class Rissbreite(_Gebrauchsnachweis):
         pf = pfeiler_von(befund, s.ort)
         a = befund.kombinationen[s.kombination]
         zw = Zwischenwerte(f"{self.id}.{s.kennung}")
-        p.titel(f"{self.LANGNAME} – {s.name}", ebene=3)
+        p.titel(verbunden((self.LANGNAME, s.name), " – "), ebene=3)
         if a.N[pf.name] == 0.0:
             return ohne_einwirkung(p, s)
         ohne_druck = zug(p, s, pf, a)
@@ -169,7 +169,8 @@ class Rissbreite(_Gebrauchsnachweis):
             return Stellenausgang(stelle=s, ausgang=NICHT_FUEHRBAR, begruendung=grund)
         if u <= KERN:
             grund = T("Die Lagerfuge bleibt ganz gedrückt, kein Riss.")
-            p.text(f"|e_z| ≤ t_w/6 = {t / 6.0 * 1e3:.1f} mm – {grund[0].lower()}{grund[1:]}")
+            p.text(T("|e_z| ≤ t_w/6 = {grenze:.1f} mm – die Lagerfuge bleibt ganz gedrückt, kein "
+                     "Riss.", grenze=t / 6.0 * 1e3))
             return Stellenausgang(stelle=s, ausgang=UNBESCHRAENKT, begruendung=grund)
         k = zw.zahl("k_r", "k_r", k_r(u), T("Beiwert der Rissbreite"), stellen=2)
         p.formel(k, r"\frac{12 \cdot 4.1}{\pi^{2}} \cdot \tan\left(2.4 \cdot \frac{@e}{@t}\right) "
@@ -237,7 +238,7 @@ class Stockwerksverschiebung(_Gebrauchsnachweis):
         pf = pfeiler_von(befund, s.ort)
         a = befund.kombinationen[s.kombination]
         zw = Zwischenwerte(f"{self.id}.{s.kennung}")
-        p.titel(f"{self.LANGNAME} – {s.name}", ebene=3)
+        p.titel(verbunden((self.LANGNAME, s.name), " – "), ebene=3)
         if abs(a.V[pf.name]) <= NULL and abs(a.M_z[pf.name]) <= NULL:
             return ohne_einwirkung(p, s)
         r = befund.wand.flaeche
@@ -285,7 +286,7 @@ class Randdehnung(_Gebrauchsnachweis):
         pf = pfeiler_von(befund, s.ort)
         a = befund.kombinationen[s.kombination]
         zw = Zwischenwerte(f"{self.id}.{s.kennung}")
-        p.titel(f"{self.LANGNAME} – {s.name}", ebene=3)
+        p.titel(verbunden((self.LANGNAME, s.name), " – "), ebene=3)
         if all(abs(ende.M_z) <= NULL for ende in enden(a, pf)):
             return ohne_einwirkung(p, s)
         werte = self.werte(zw, befund, pf)

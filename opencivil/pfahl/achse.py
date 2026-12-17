@@ -19,7 +19,7 @@ from typing import List, Sequence
 from opencivil.core.berechnung import Eingabebezug
 from opencivil.core.nachweis import Nachweis, NachweisUrteil, Vergleich, grade_je_fall
 from opencivil.core.protokoll import Protokoll, Zwischenwerte
-from opencivil.core.sprache import T
+from opencivil.core.sprache import T, verbunden
 from opencivil.core.wert import Wert
 from opencivil.pfahl.pfahl import Kombination, Pfahl
 
@@ -45,7 +45,7 @@ class Achsnachweis(Nachweis):
         self.d_ausnutzung = grade_je_fall(basis, self.kombinationen, f"eff,{self.INDEX}",
                                           T("Erfüllungsgrad {self.WORT}", self=self))
         super().__init__(basis, ausgaben=list(self.d_ausnutzung.values()),
-                         bezuege=list(bezuege), titel=f"{self.TITEL} – {pfahl.name}",
+                         bezuege=list(bezuege), titel=verbunden((self.TITEL, pfahl.name), " – "),
                          abschnitt=pfahl.abschnitt)
 
     def faelle(self, p: Protokoll, R: Wert, R_zug: Wert) -> List[NachweisUrteil]:
@@ -55,7 +55,7 @@ class Achsnachweis(Nachweis):
     def _fall(self, p: Protokoll, k: Kombination, R_druck: Wert,
               R_zug: Wert) -> NachweisUrteil:
         werte = Zwischenwerte(f"{self.id}.{k.kennung}")
-        p.titel(f"{self.TITEL} – {k.name}", ebene=3)
+        p.titel(verbunden((self.TITEL, k.name), " – "), ebene=3)
         N = k.N_Ed.si
         if N >= 0.0:
             E = werte.kraft("N_Ed", "N_{Ed}", N, T("Druckkraft am Kopf"))

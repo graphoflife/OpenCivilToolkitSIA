@@ -18,7 +18,7 @@ from __future__ import annotations
 from typing import List, Optional, Tuple
 
 from opencivil.core.einheiten import EINHEITSLOS
-from opencivil.core.latex import Mathe, als_text
+from opencivil.core.latex import Mathe, als_text, formeltext
 from opencivil.core.protokoll import GleichungBlock, TabellenBlock
 from opencivil.core.sprache import T, verbunden
 from opencivil.mauerwerk import produkte
@@ -34,11 +34,15 @@ def angaben(befund: Wandbefund) -> GleichungBlock:
     seinem Faktor, den μ_d nicht trägt --, Stossfugen und Dicke.
     """
     w = befund.wand
-    verband = (f" – f, E und G mal {befund.werte.faktor:.2f}" if befund.werte.faktor != 1 else "")
-    text = (T("Mauerwerk {befund.mauerwerk}, {w.mauerung.beschriftung}{verband}, Stossfugen "
-              "{w.stossfugen.beschriftung}", befund=befund, w=w, verband=verband))
-    return GleichungBlock(latex=rf"{als_text(text)} \qquad t_w = {befund.t * 1e3:.0f}"
-                                r"~\mathrm{mm}", titel=T("Angaben zur Wand"))
+    if befund.werte.faktor != 1:
+        text = T("Mauerwerk {befund.mauerwerk}, {w.mauerung.beschriftung} – f, E und G mal "
+                 "{faktor:.2f}, Stossfugen {w.stossfugen.beschriftung}",
+                 befund=befund, w=w, faktor=befund.werte.faktor)
+    else:
+        text = T("Mauerwerk {befund.mauerwerk}, {w.mauerung.beschriftung}, Stossfugen "
+                 "{w.stossfugen.beschriftung}", befund=befund, w=w)
+    return GleichungBlock(latex=formeltext((als_text(text), rf" \qquad t_w = {befund.t * 1e3:.0f}"
+                                            r"~\mathrm{mm}")), titel=T("Angaben zur Wand"))
 
 
 def wertetabelle(wand: Mauerwerkswand, befund: Wandbefund) -> TabellenBlock:

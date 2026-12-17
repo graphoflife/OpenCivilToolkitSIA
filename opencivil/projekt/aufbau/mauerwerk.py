@@ -39,7 +39,7 @@ from opencivil.mauerwerk import brand
 from opencivil.mauerwerk.brand import Feuerwiderstandsnachweis
 from opencivil.mauerwerk.gebrauch import Randdehnung, Rissbreite, Stockwerksverschiebung
 from opencivil.mauerwerk.konstruktion import Deckeneinbindung, Mindestdicke, Ueberbindemass
-from opencivil.mauerwerk.lasten import SEITEN
+from opencivil.mauerwerk.lasten import SEITEN, auflagername
 from opencivil.mauerwerk.modell import (
     TOLERANZ, Deckenauflager, Erdbebenquer, Kombination, Kombinationsart, Lastfall, Oeffnung,
     Querlast, Querlastart, Umriss, Verhaltensbeiwert, Wand, Wandlast, pfeiler,
@@ -179,7 +179,7 @@ def _nachweise(teil: Bauteil, objekt: Mauerwerkswand, wand: Wand, aufbau: Aufbau
     Brand (Dateikopf). Ein Nachweis ohne Stelle fehlt.
     """
     alle = pfeiler(wand.flaeche, wand.oeffnungen)
-    auflager = [f"{o.name} {s}" for o in wand.oeffnungen for s in SEITEN]
+    auflager = [auflagername(o.name, s) for o in wand.oeffnungen for s in SEITEN]
     namen = wand.namen()
     gebrauch = wand.namen(Kombinationsart.GEBRAUCH)
     schiebend = [Stelle(pf.name, k) for pf in alle for k in wand.schiebende()]

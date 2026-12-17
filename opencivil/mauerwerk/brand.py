@@ -48,7 +48,7 @@ from typing import TYPE_CHECKING, Dict, List, Optional, Sequence, Tuple
 
 from opencivil.core.nachweis import NICHT_FUEHRBAR, UNBESCHRAENKT, Vergleich
 from opencivil.core.protokoll import Protokoll, StillesProtokoll, Zwischenwerte
-from opencivil.core.sprache import T, normstelle
+from opencivil.core.sprache import T, normstelle, verbunden
 from opencivil.core.wert import Wert
 from opencivil.mauerwerk.modell import Kombinationsart, Pfeiler, Raumabschluss, Verputz, Wand
 from opencivil.mauerwerk.nachweise import (
@@ -231,7 +231,7 @@ class Feuerwiderstandsnachweis(Wandnachweis):
     def stelle(self, p: Protokoll, befund: "Wandbefund", s: Stelle) -> Stellenausgang:
         w = befund.wand
         zw = Zwischenwerte(f"{self.id}.{s.kennung}")
-        p.titel(f"{self.LANGNAME} – {s.name}", ebene=3)
+        p.titel(verbunden((self.LANGNAME, s.name), " – "), ebene=3)
         h, t = w.flaeche.hoehe, befund.t
         grenze = SCHLANKHEIT[w.tragend]
         if h > grenze * t + 1e-9:

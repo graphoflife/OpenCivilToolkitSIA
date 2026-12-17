@@ -8,12 +8,6 @@ SAETZE: Dict[str, str] = {
     "Länge eines Steins": "Lunghezza di [Mauerstein:un]",
     "Längs der Wand": "Lungo [Wand:il]",
     "Masse": "Dimensioni",
-    (
-        "Mauerwerk {befund.mauerwerk}, {w.mauerung.beschriftung}{verband}, Stossfugen "
-        "{w.stossfugen.beschriftung}"):
-        (
-            "[Mauerwerk:Sg] {befund.mauerwerk}, {w.mauerung.beschriftung}{verband}, [Stossfuge:pl]"
-            " {w.stossfugen.beschriftung}"),
     "Mauerwerk «{befund.mauerwerk}»": "[Mauerwerk:Sg] «{befund.mauerwerk}»",
     "Meist so dick, wie die Steine der Sorte sind – eine andere Dicke geht auch.":
         (
@@ -1266,7 +1260,6 @@ SAETZE: Dict[str, str] = {
             "w_d > 0.002 · L = {grenze:.2f} mm: l’eq. (20) non vale, [Gewölbe:il] orizzontale non "
             "conta – per impostazione, non verificato [Norm:nel]."),
     "{hoehe:.2f} m über dem Fuss": "{hoehe:.2f} m sopra il piede",
-    "{name}, feuerverzinkt": "{name}, zincato a caldo",
     (
         "{pf.name} ist {pf_b:.0f} mm breit, schmaler als 1 m: ein Pfeiler, Zeile R "
         "({REFERENZ_PFEILER})."):
@@ -1285,4 +1278,33 @@ SAETZE: Dict[str, str] = {
         "Oltre k_N = {k} [Wand:il] non trova più [Gleichgewicht:sg]: si instabilizza.",
     "Über p_Rd,v findet die Wand kein Gleichgewicht mehr.":
         "Oltre p_Rd,v [Wand:il] non trova più [Gleichgewicht:sg].",
+    "AGZ; Handbuch, S. 21": "AGZ; manuale, pag. 21",
+    "Ancotech; Handbuch, S. 35": "Ancotech; manuale, pag. 35",
+    "Handbuch, S. 30 und 67": "manuale, pagg. 30 e 67",
+    "Handbuch, S. 33–34; SIA 266:2015, 5.2.2.3": "manuale, pagg. 33–34; SIA 266:2015, 5.2.2.3",
+    (
+        "Mauerwerk {befund.mauerwerk}, {w.mauerung.beschriftung} – f, E und G mal {faktor:.2f}, "
+        "Stossfugen {w.stossfugen.beschriftung}"):
+        (
+            "[Mauerwerk:Sg] {befund.mauerwerk}, {w.mauerung.beschriftung} – f, E e G moltiplicati "
+            "per {faktor:.2f}, [Stossfuge:pl] {w.stossfugen.beschriftung}"),
+    (
+        "Mauerwerk {befund.mauerwerk}, {w.mauerung.beschriftung}, Stossfugen "
+        "{w.stossfugen.beschriftung}"):
+        (
+            "[Mauerwerk:Sg] {befund.mauerwerk}, {w.mauerung.beschriftung}, [Stossfuge:pl] "
+            "{w.stossfugen.beschriftung}"),
+    "Murfor {draht:.0f}/{breite:.0f}, feuerverzinkt":
+        "Murfor {draht:.0f}/{breite:.0f}, zincato a caldo",
+    "Stahlton-Sturzbrett {formate}": "Tavola [Sturz:del] Stahlton {formate}",
+    "links – rechts [m]": "sinistra – destra [m]",
+    "unten – oben [m]": "basso – alto [m]",
+    "zwischen": "tra",
+    "{links} | {rechts}": "{links} | {rechts}",
+    "{oeffnung} links": "{oeffnung} sinistra",
+    "{oeffnung} rechts": "{oeffnung} destra",
+    "|e_z| ≤ t_w/6 = {grenze:.1f} mm – die Lagerfuge bleibt ganz gedrückt, kein Riss.":
+        (
+            "|e_z| ≤ t_w/6 = {grenze:.1f} mm – [Lagerfuge:il] resta interamente compresso, "
+            "[Riss:nessun]."),
 }

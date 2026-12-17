@@ -245,4 +245,5 @@ SAETZE: Dict[str, str] = {
         (
             "{n} parti separate – poligoni che non condividono [Kante:nessun]: ciascuna conta "
             "attorno al proprio [Schwerpunkt:sg]."),
+    "Geschoss {nummer}: {name}": "[Geschoss:Sg] {nummer}: {name}",
 }

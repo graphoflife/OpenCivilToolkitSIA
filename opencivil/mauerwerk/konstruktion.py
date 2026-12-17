@@ -33,7 +33,7 @@ from typing import TYPE_CHECKING
 from opencivil.core.einheiten import M, Groesse
 from opencivil.core.nachweis import NICHT_FUEHRBAR, Vergleich
 from opencivil.core.protokoll import Protokoll, Zwischenwerte
-from opencivil.core.sprache import T, normstelle
+from opencivil.core.sprache import T, normstelle, verbunden
 from opencivil.mauerwerk.nachweise import Bedingung, Stelle, Stellenausgang, Wandnachweis
 
 if TYPE_CHECKING:
@@ -65,7 +65,7 @@ EINBINDUNG = 0.120
 
 def _anfang(p: Protokoll, nachweis: Wandnachweis, s: Stelle) -> Zwischenwerte:
     """Der Titel der Stelle in die Herleitung, ihre Zwischenwerte zurück."""
-    p.titel(f"{nachweis.LANGNAME} – {s.name}", ebene=3)
+    p.titel(verbunden((nachweis.LANGNAME, s.name), " – "), ebene=3)
     return Zwischenwerte(f"{nachweis.id}.{s.kennung}")
 
 

@@ -338,4 +338,5 @@ SAETZE: Dict[str, str] = {
         "Poids des terres sus-jacentes au niveau de [Fundamentsohle:le], [Spannung:sg] totale",
     "Überlagerung auf Höhe der Sohle, {lage}":
         "Poids des terres sus-jacentes au niveau de [Fundamentsohle:le], {lage}",
+    "Schicht {nummer}: {name}": "Couche {nummer} : {name}",
 }

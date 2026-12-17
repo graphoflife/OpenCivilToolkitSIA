@@ -336,4 +336,5 @@ SAETZE: Dict[str, str] = {
     "Winkel der Einbindetiefe": "Misura angolare [Einbindetiefe:del]",
     "Winkel der Einbindetiefe, in Grad": "Misura angolare [Einbindetiefe:del], in gradi",
     "Sohlreibungswinkel, charakteristisch": "Attrito alla base, [charakteristischer Wert:sg]",
+    "Schicht {nummer}: {name}": "Strato {nummer}: {name}",
 }

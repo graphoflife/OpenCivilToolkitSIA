@@ -1016,4 +1016,13 @@ SAETZE: Dict[str, str] = {
     "Äusserer Nachweisschnitt, soweit er in der Platte liegt":
         "[Nachweisschnitt:Sg] extérieure, pour autant qu’elle se trouve dans [Platte:le]",
     "äusseren Schnitt": "[Nachweisschnitt:sg] extérieure",
+    "AncoTech, Gutachten Muttoni / Fernández Ruiz 2007 (07-A05-R1c) und Preisliste ancoPLUS":
+        (
+            "AncoTech, expertise Muttoni / Fernández Ruiz 2007 (07-A05-R1c) et liste de prix "
+            "ancoPLUS"),
+    "AncoTech, Preisliste ZEUS 12.2018": "AncoTech, liste de prix ZEUS 12.2018",
+    "{b.titel} ist {mehr:.0f} mm dicker als {wo} um ihn.":
+        "{b.titel} est plus épaisse de {mehr:.0f} mm que {wo} autour d’elle.",
+    "{b.titel} ist {weniger:.0f} mm dünner als {wo} um ihn.":
+        "{b.titel} est plus mince de {weniger:.0f} mm que {wo} autour d’elle.",
 }

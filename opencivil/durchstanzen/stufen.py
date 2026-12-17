@@ -235,8 +235,10 @@ def bereiche_schreiben(p: Protokoll, w: Zwischenwerte, e: Eingaben, dicken: Dick
                referenz=f"SIA 262:2025, 4.3.6.2.7, {b.seite.figur}")
         mehr = b.h - dicken.h_von(jenseits)
         if abs(mehr) > 1e-9:
-            p.text(f"{b.titel} ist {abs(mehr) * 1e3:.0f} mm {'dicker' if mehr > 0 else 'dünner'} "
-                   f"als {wo} um ihn.")
+            p.text(T("{b.titel} ist {mehr:.0f} mm dicker als {wo} um ihn.", b=b, wo=wo,
+                     mehr=mehr * 1e3) if mehr > 0 else
+                   T("{b.titel} ist {weniger:.0f} mm dünner als {wo} um ihn.", b=b, wo=wo,
+                     weniger=-mehr * 1e3))
     if not hoehe.um:
         p.text(T("Die Stütze steht in keinem Plattenbereich: an ihr gilt d der Platte."))
         return Bereichswerte(werte, d, d)

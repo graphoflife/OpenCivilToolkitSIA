@@ -34,8 +34,8 @@ def angaben(pfahl: Pfahl, werte: Dict[str, Wert]) -> GleichungBlock:
     unten = [*teile(pfahl.kurznamen("Querschnitt")),
              als_text(pfahl.grundlage.beschriftung), *teile(["eta_a"])]
     return GleichungBlock(
-        latex=(r"\begin{aligned} & " + r" \qquad ".join(oben) + r" \\ & "
-               + r" \qquad ".join(unten) + r" \end{aligned}"),
+        latex=formeltext((r"\begin{aligned} & ", formeltext(oben, r" \qquad "), r" \\ & ",
+                          formeltext(unten, r" \qquad "), r" \end{aligned}")),
         titel=T("Angaben zum Pfahl"))
 
 
