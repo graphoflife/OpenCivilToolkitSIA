@@ -186,7 +186,7 @@ class Wandnachweis(Teilnachweis):
                                           T("Erfüllungsgrad {self.LANGNAME}", self=self))
         super().__init__(basis, ausgaben=list(self.d_ausnutzung.values()),
                          befunde=[Befundbezug("wand", wand.rechnung.id)],
-                         titel=f"{self.LANGNAME} – {wand.name}", abschnitt=wand.abschnitt())
+                         titel=verbunden((self.LANGNAME, wand.name), " – "), abschnitt=wand.abschnitt())
 
     def pruefe(self, e: Eingaben, p: Protokoll) -> Ausfuehrung:
         befund: Wandbefund = e.befund("wand")
@@ -297,7 +297,7 @@ class Normalkraft(Wandnachweis):
         pf = pfeiler_von(befund, s.ort)
         a = befund.kombinationen[s.kombination]
         zw = Zwischenwerte(f"{self.id}.{s.kennung}")
-        p.titel(f"{self.LANGNAME} – {s.name}", ebene=3)
+        p.titel(verbunden((self.LANGNAME, s.name), " – "), ebene=3)
         N = zw.kraft("N_xd", "N_{xd}", a.N[pf.name], T("Normalkraft am Fuss des Pfeilers"))
         p.wert(N, titel=T("Normalkraft am Fuss des Pfeilers, aus dem Lastabtrag"))
         if N.groesse.si == 0.0:
@@ -533,7 +533,7 @@ class Teilflaechen(Wandnachweis):
         o_name, seite = s.ort.rsplit(" ", 1)
         o = next(x for x in befund.wand.oeffnungen if x.name == o_name)
         zw = Zwischenwerte(f"{self.id}.{s.kennung}")
-        p.titel(f"{self.LANGNAME} – {s.name}", ebene=3)
+        p.titel(verbunden((self.LANGNAME, s.name), " – "), ebene=3)
         R = zw.kraft("R_d", "R_d", befund.kombinationen[s.kombination].R[(o_name, seite)],
                      T("Kraft des Sturzauflagers"))
         p.wert(R, titel=T("Kraft des Sturzauflagers, aus dem Lastabtrag"))

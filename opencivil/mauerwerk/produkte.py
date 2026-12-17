@@ -127,15 +127,14 @@ MURINOX_DICKEN = (0.070, 0.280)
 
 @dataclass(frozen=True)
 class Murfor:
-    """Ein Typ Murfor, feuerverzinkt: Breite und Längsdraht in m, Gewicht in kg/m."""
+    """
+    Ein Typ Murfor, feuerverzinkt: Breite und Längsdraht in m, Gewicht in
+    kg/m. Sein Name, «Murfor 5/100», steht im Satz der Stückliste.
+    """
 
     breite: float
     draht: float
     gewicht: float
-
-    @property
-    def name(self) -> str:
-        return f"Murfor {self.draht * 1e3:.0f}/{self.breite * 1e3:.0f}"
 
 
 #: Die Typen nach dem Handbuch, S. 34; der Stahl fliesst bei 520 N/mm².
@@ -246,7 +245,8 @@ def _sturzbretter(liste: Stueckliste, wand: Wand, t: float) -> None:
               gedeckt=gedeckt * 1000.0, t=t * 1000.0),
             fehler=False))
     namen = [f.name for f in formate]
-    produkt = ("Stahlton-Sturzbrett " + (namen[0] if len(set(namen)) == 1 else " + ".join(namen)))
+    produkt = T("Stahlton-Sturzbrett {formate}",
+                formate=namen[0] if len(set(namen)) == 1 else " + ".join(namen))
     for o in oeffnungen:
         b = o.rechteck.breite
         if o.a < AUFLAGER - 1e-9:
@@ -269,7 +269,7 @@ def _sturzbretter(liste: Stueckliste, wand: Wand, t: float) -> None:
             produkt=produkt, ort=o.name, masse=f"L = {L:.2f} m",
             menge=T("{len_formate} Stück", len_formate=len(formate)),
                                   gewicht=sum(f.gewicht for f in formate) * L,
-            quelle=f"{AGZ}; {HANDBUCH}, S. 21"))
+            quelle=T("AGZ; Handbuch, S. 21")))
     liste.meldungen.append(Meldung(
         T("Über den Sturzbrettern trägt das Mauerwerk mit: dort auch die Stossfugen voll "
           "vermörteln (SIA 266:2015, 5.3.4; Handbuch, S. 21) und die Bretter, bis die "
@@ -314,7 +314,7 @@ def _lagerfugen(liste: Stueckliste, wand: Wand, flaeche: Rechteck, t: float) -> 
                   1000.0, t=t * 1000.0), fehler=False))
             return
         produkt, je_meter = T("MURINOX für {t:.0f} mm, Edelstahl", t=t * 1000.0), None
-        quelle = f"{ANCOTECH}; {HANDBUCH}, S. 35"
+        quelle = T("Ancotech; Handbuch, S. 35")
         liste.meldungen.append(Meldung(
             T("Edelstahl, weil die Wand mit hoher Anforderung im Gebrauch als bewittert gilt – "
               "nach Vorgabe, nicht nachgeschlagen; dort rät SIA 266:2015, 5.2.2.2 zu nicht "
@@ -328,8 +328,10 @@ def _lagerfugen(liste: Stueckliste, wand: Wand, flaeche: Rechteck, t: float) -> 
                   t=t * 1000.0, deckung=DECKUNG * 1000.0), fehler=False))
             return
         m = max(passend, key=lambda m: (m.breite, m.draht))
-        produkt, je_meter = T("{name}, feuerverzinkt", name=m.name), m.gewicht
-        quelle = f"{HANDBUCH}, S. 33–34; SIA 266:2015, 5.2.2.3"
+        produkt = T("Murfor {draht:.0f}/{breite:.0f}, feuerverzinkt", draht=m.draht * 1e3,
+                    breite=m.breite * 1e3)
+        je_meter = m.gewicht
+        quelle = T("Handbuch, S. 33–34; SIA 266:2015, 5.2.2.3")
     for y, x0, x1, namen in strecken:
         stueck = math.ceil((x1 - x0) / STAB - 1e-9)
         liste.zeilen.append(Zeile(
@@ -352,7 +354,7 @@ def _anker(liste: Stueckliste, wand: Wand) -> None:
             produkt=T("Anschlussanker AM, AB oder AS"), ort=T("Rand {seite}", seite=seite),
             masse=f"L = {ANKERLAENGE * 1e3:.0f} mm", menge=T("{ANKER_JE_RAND} Stück",
                                                              ANKER_JE_RAND=ANKER_JE_RAND),
-            gewicht=None, quelle=f"{HANDBUCH}, S. 30 und 67"))
+            gewicht=None, quelle=T("Handbuch, S. 30 und 67")))
     if raender:
         typen = verbunden([T("{typ} {wo}, V = {v:.1f} kN, Z = {z:.1f} kN", typ=typ, wo=wo, v=v, z=z)
                            for typ, wo, v, z in ANKER], "; ")

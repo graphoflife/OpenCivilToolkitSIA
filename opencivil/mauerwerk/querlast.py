@@ -265,7 +265,7 @@ class Querlastnachweis(Wandnachweis):
         pf = pfeiler_von(befund, s.ort)
         a = befund.kombinationen[s.kombination]
         zw = Zwischenwerte(f"{self.id}.{s.kennung}")
-        p.titel(f"{self.LANGNAME} – {s.name}", ebene=3)
+        p.titel(verbunden((self.LANGNAME, s.name), " – "), ebene=3)
         lasten = einwirkungen(a)
         if not lasten:
             return ohne_einwirkung(p, s)
@@ -449,7 +449,7 @@ class Normalkraftniveau(Wandnachweis):
         pf = pfeiler_von(befund, s.ort)
         a = befund.kombinationen[s.kombination]
         zw = Zwischenwerte(f"{self.id}.{s.kennung}")
-        p.titel(f"{self.LANGNAME} – {s.name}", ebene=3)
+        p.titel(verbunden((self.LANGNAME, s.name), " – "), ebene=3)
         N = zw.kraft("N_xd", "N_{xd}", a.N[pf.name], T("Normalkraft am Fuss des Pfeilers"))
         p.wert(N, titel=T("Normalkraft am Fuss des Pfeilers, aus dem Lastabtrag"))
         if N.groesse.si <= NULL:

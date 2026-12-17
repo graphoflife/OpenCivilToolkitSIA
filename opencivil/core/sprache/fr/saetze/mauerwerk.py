@@ -8,12 +8,6 @@ SAETZE: Dict[str, str] = {
     "Länge eines Steins": "Longueur d’[Mauerstein:un]",
     "Längs der Wand": "Le long de [Wand:le]",
     "Masse": "Dimensions",
-    (
-        "Mauerwerk {befund.mauerwerk}, {w.mauerung.beschriftung}{verband}, Stossfugen "
-        "{w.stossfugen.beschriftung}"):
-        (
-            "[Mauerwerk:Sg] {befund.mauerwerk}, {w.mauerung.beschriftung}{verband}, [Stossfuge:pl]"
-            " {w.stossfugen.beschriftung}"),
     "Mauerwerk «{befund.mauerwerk}»": "[Mauerwerk:Sg] « {befund.mauerwerk} »",
     "Meist so dick, wie die Steine der Sorte sind – eine andere Dicke geht auch.":
         (
@@ -1274,7 +1268,6 @@ SAETZE: Dict[str, str] = {
             "w_d > 0.002 · L = {grenze:.2f} mm : l’éq. (20) ne s’applique pas, [Gewölbe:le] "
             "horizontale ne compte pas – par défaut, non vérifié dans [Norm:le]."),
     "{hoehe:.2f} m über dem Fuss": "{hoehe:.2f} m au-dessus du pied",
-    "{name}, feuerverzinkt": "{name}, galvanisé à chaud",
     (
         "{pf.name} ist {pf_b:.0f} mm breit, schmaler als 1 m: ein Pfeiler, Zeile R "
         "({REFERENZ_PFEILER})."):
@@ -1294,4 +1287,33 @@ SAETZE: Dict[str, str] = {
         "Au-delà de k_N = {k}, [Wand:le] ne trouve plus d’[Gleichgewicht:sg] : elle flambe.",
     "Über p_Rd,v findet die Wand kein Gleichgewicht mehr.":
         "Au-delà de p_Rd,v, [Wand:le] ne trouve plus d’[Gleichgewicht:sg].",
+    "AGZ; Handbuch, S. 21": "AGZ ; manuel, p. 21",
+    "Ancotech; Handbuch, S. 35": "Ancotech ; manuel, p. 35",
+    "Handbuch, S. 30 und 67": "manuel, p. 30 et 67",
+    "Handbuch, S. 33–34; SIA 266:2015, 5.2.2.3": "manuel, p. 33–34 ; SIA 266:2015, 5.2.2.3",
+    (
+        "Mauerwerk {befund.mauerwerk}, {w.mauerung.beschriftung} – f, E und G mal {faktor:.2f}, "
+        "Stossfugen {w.stossfugen.beschriftung}"):
+        (
+            "[Mauerwerk:Sg] {befund.mauerwerk}, {w.mauerung.beschriftung} – f, E et G multipliés "
+            "par {faktor:.2f}, [Stossfuge:pl] {w.stossfugen.beschriftung}"),
+    (
+        "Mauerwerk {befund.mauerwerk}, {w.mauerung.beschriftung}, Stossfugen "
+        "{w.stossfugen.beschriftung}"):
+        (
+            "[Mauerwerk:Sg] {befund.mauerwerk}, {w.mauerung.beschriftung}, [Stossfuge:pl] "
+            "{w.stossfugen.beschriftung}"),
+    "Murfor {draht:.0f}/{breite:.0f}, feuerverzinkt":
+        "Murfor {draht:.0f}/{breite:.0f}, galvanisé à chaud",
+    "Stahlton-Sturzbrett {formate}": "Planche [Sturz:de] Stahlton {formate}",
+    "links – rechts [m]": "gauche – droite [m]",
+    "unten – oben [m]": "bas – haut [m]",
+    "zwischen": "entre",
+    "{links} | {rechts}": "{links} | {rechts}",
+    "{oeffnung} links": "{oeffnung} gauche",
+    "{oeffnung} rechts": "{oeffnung} droite",
+    "|e_z| ≤ t_w/6 = {grenze:.1f} mm – die Lagerfuge bleibt ganz gedrückt, kein Riss.":
+        (
+            "|e_z| ≤ t_w/6 = {grenze:.1f} mm – [Lagerfuge:le] reste entièrement comprimé, pas "
+            "[Riss:de]."),
 }

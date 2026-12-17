@@ -82,7 +82,7 @@ class Schubnachweis(Wandnachweis):
         pf = pfeiler_von(befund, s.ort)
         a = befund.kombinationen[s.kombination]
         zw = Zwischenwerte(f"{self.id}.{s.kennung}")
-        p.titel(f"{self.LANGNAME} – {s.name}", ebene=3)
+        p.titel(verbunden((self.LANGNAME, s.name), " – "), ebene=3)
         V = zw.kraft("V_d", "V_d", abs(a.V[pf.name]), T("Querkraft in der Wandebene, Betrag"))
         p.wert(V, titel=T("Querkraft des Pfeilers in der Wandebene, aus dem Lastabtrag – ihr "
                           "Betrag"))

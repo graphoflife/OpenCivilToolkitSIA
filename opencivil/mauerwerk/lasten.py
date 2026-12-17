@@ -59,6 +59,16 @@ from opencivil.mauerwerk.modell import (
 SEITEN = ("links", "rechts")
 
 
+def auflagername(oeffnung: str, seite: str) -> str:
+    """
+    Wie ein Sturzauflager heisst, «O1 links»: als Satz, deutsch derselbe
+    Text, mit dem Teilflächen und Lastabtrag es finden.
+    """
+    if seite == "links":
+        return T("{oeffnung} links", oeffnung=oeffnung)
+    return T("{oeffnung} rechts", oeffnung=oeffnung)
+
+
 @dataclass
 class Abtrag:
     """
