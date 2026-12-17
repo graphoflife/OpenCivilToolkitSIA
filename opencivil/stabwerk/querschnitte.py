@@ -176,13 +176,22 @@ def _seiten(name: str, teil: str, nummer: str, a: Seite, b: Seite) -> Tuple[Kenn
     haengt am Zeichen.
     """
     (za, ra), (zb, rb) = a, b
-    wo = f" {teil}" if teil else ""
+    # Der Name der Formel ist ein Schluessel: er bleibt deutsch, aus der
+    # deutschen Beschreibung.
     return tuple(
-        Kennformel(f"{zeichen}{nummer}", f"{zeichen}{nummer}", MM, 1, T("{wort} Seite{wo}",
-                                                                        wort=wort, wo=wo),
+        Kennformel(f"{zeichen}{nummer}", f"{zeichen}{nummer}", MM, 1, beschreibung,
                    rf"\{wahl.__name__}\left({za}, {zb}\right)",
-                   lambda wahl=wahl, **m: wahl(ra(m), rb(m)), f"{wort} Seite{wo} eines {name}")
-        for zeichen, wort, wahl in (("t", T("Kürzere"), min), ("s", T("Längere"), max)))
+                   lambda wahl=wahl, **m: wahl(ra(m), rb(m)), f"{beschreibung} eines {name}")
+        for zeichen, wahl, beschreibung in zip(("t", "s"), (min, max), _SEITEN[teil]))
+
+
+#: Die kuerzere und die laengere Seite eines Rechtecks, je Teil -- ganze Saetze.
+_SEITEN = {
+    "": (T("Kürzere Seite"), T("Längere Seite")),
+    "des Flanschs": (T("Kürzere Seite des Flanschs"), T("Längere Seite des Flanschs")),
+    "eines Flanschs": (T("Kürzere Seite eines Flanschs"), T("Längere Seite eines Flanschs")),
+    "des Stegs": (T("Kürzere Seite des Stegs"), T("Längere Seite des Stegs")),
+}
 
 
 def _torsion(name: str, teile: Tuple[Tuple[int, str], ...]) -> Kennformel:
@@ -254,7 +263,7 @@ KREISRING = Stabvorlage(
         *_wie_um_y("Kreisrings"),
     ),
     pruefung=lambda m: (None if 2.0 * m["t"] < m["D"]
-                        else "Die Wand t ist zu dick: 2·t muss kleiner als D sein."),
+                        else T("Die Wand t ist zu dick: 2·t muss kleiner als D sein.")),
     umriss=lambda m: [kreispunkte((m["D"] / 2, m["D"] / 2), m["D"] / 2),
                       kreispunkte((m["D"] / 2, m["D"] / 2), m["D"] / 2 - m["t"])],
 )
@@ -276,23 +285,23 @@ RECHTECKROHR = Stabvorlage(
             r"\frac{@h \cdot \left(@b\right)^{3} - \left(@h - 2 \cdot @t\right) \cdot "
             r"\left(@b - 2 \cdot @t\right)^{3}}{12}",
             lambda b, h, t: (h * b ** 3 - (h - 2.0 * t) * (b - 2.0 * t) ** 3) / 12.0),
-        Kennformel("p_m", "p_m", MM, 1, "Umfang der Mittellinie",
+        Kennformel("p_m", "p_m", MM, 1, T("Umfang der Mittellinie"),
                    r"2 \cdot \left(@b + @h - 2 \cdot @t\right)",
                    lambda b, h, t: 2 * (b + h - 2 * t), "Umfang der Mittellinie eines Rechteckrohrs"),
-        Kennformel("A_m", "A_m", MM2, 0, "von der Mittellinie umschlossene Fläche",
+        Kennformel("A_m", "A_m", MM2, 0, T("von der Mittellinie umschlossene Fläche"),
                    r"\left(@b - @t\right) \cdot \left(@h - @t\right)",
                    lambda b, h, t: (b - t) * (h - t), "Umschlossene Fläche eines Rechteckrohrs"),
         formel_it("Rechteckrohrs", *ROHRTORSION),
     ),
     pruefung=lambda m: (None if 2.0 * m["t"] < min(m["b"], m["h"])
-                        else "Die Wand t ist zu dick: 2·t muss kleiner als b und h sein."),
+                        else T("Die Wand t ist zu dick: 2·t muss kleiner als b und h sein.")),
     umriss=lambda m: [rechteckpunkte(m["b"], m["h"]),
                       rechteckpunkte(m["b"] - 2 * m["t"], m["h"] - 2 * m["t"], m["t"], m["t"])],
 )
 
 #: T-Querschnitt, Flansch oben: b breit, h hoch, Steg b_w, Flansch h_f.
 T_QUERSCHNITT = Stabvorlage(
-    schluessel="t", name="T-Querschnitt",
+    schluessel="t", name=T("T-Querschnitt"),
     masse=(Mass("b", "b", T("Flanschbreite"), 1000.0), Mass("h", "h", T("Höhe"), 600.0),
            Mass("b_w", "b_w", T("Stegbreite"), 300.0), Mass("h_f", "h_f", T("Flanschdicke"),
                                                             200.0)),
@@ -329,7 +338,7 @@ T_QUERSCHNITT = Stabvorlage(
 
 #: Doppel-T, symmetrisch: b breit, h hoch, Flansche t_f, Steg t_w.
 DOPPEL_T = Stabvorlage(
-    schluessel="doppel_t", name="Doppel-T",
+    schluessel="doppel_t", name=T("Doppel-T"),
     masse=(Mass("b", "b", T("Flanschbreite"), 200.0), Mass("h", "h", T("Höhe"), 400.0),
            Mass("t_f", "t_f", T("Flanschdicke"), 16.0), Mass("t_w", "t_w", T("Stegdicke"), 9.0)),
     formeln=(
@@ -352,8 +361,8 @@ DOPPEL_T = Stabvorlage(
         _torsion("Doppel-T-Querschnitts", ((2, "_1"), (1, "_2"))),
     ),
     pruefung=lambda m: (
-        "Der Steg t_w ist breiter als der Flansch b." if m["t_w"] > m["b"]
-        else "Die Flansche sind zusammen dicker als die Höhe h." if 2 * m["t_f"] >= m["h"]
+        T("Der Steg t_w ist breiter als der Flansch b.") if m["t_w"] > m["b"]
+        else T("Die Flansche sind zusammen dicker als die Höhe h.") if 2 * m["t_f"] >= m["h"]
         else None),
     umriss=lambda m: [[(0.0, 0.0), (m["b"], 0.0), (m["b"], m["t_f"]),
                        ((m["b"] + m["t_w"]) / 2, m["t_f"]), ((m["b"] + m["t_w"]) / 2, m["h"] - m["t_f"]),
@@ -380,7 +389,7 @@ TRAPEZ = Stabvorlage(
             r"\frac{@h \cdot \left(@b_o + @b_u\right) \cdot \left(\left(@b_o\right)^{2} + "
             r"\left(@b_u\right)^{2}\right)}{48}",
             lambda b_o, b_u, h: h * (b_o + b_u) * (b_o ** 2 + b_u ** 2) / 48.0),
-        Kennformel("b_m", "b_m", MM, 1, "Mittlere Breite", r"\frac{@b_o + @b_u}{2}",
+        Kennformel("b_m", "b_m", MM, 1, T("Mittlere Breite"), r"\frac{@b_o + @b_u}{2}",
                    lambda b_o, b_u: (b_o + b_u) / 2, "Mittlere Breite eines Trapezes"),
         *_seiten("Trapezes", "", "", ("@b_m", lambda m: m["b_m"]), ("@h", lambda m: m["h"])),
         _torsion("Trapezes", ((1, ""),)),
@@ -400,5 +409,5 @@ def vorlage(schluessel: str) -> Stabvorlage:
     for v in VORLAGEN:
         if v.schluessel == schluessel:
             return v
-    raise KeyError(f"Eine Vorlage «{schluessel}» gibt es nicht. Möglich sind: "
-                   f"{', '.join(v.schluessel for v in VORLAGEN)}.")
+    raise KeyError(T("Eine Vorlage «{schluessel}» gibt es nicht. Möglich sind: {moeglich}.",
+                     schluessel=schluessel, moeglich=", ".join(v.schluessel for v in VORLAGEN)))

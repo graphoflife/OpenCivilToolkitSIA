@@ -42,6 +42,8 @@ from typing import (
     Hashable, Iterable, List, Mapping, Optional, Sequence, Tuple, TypeVar,
 )
 
+from opencivil.core.sprache import T
+
 #: Unter diesem Anteil seiner eigenen Steifigkeit gilt ein Pivot als null.
 #: Zehn Groessenordnungen: so weit liegen Dehn- und Biegesteifigkeit eines
 #: schlanken Stabs nie auseinander, eine echte Bewegung aber immer -- dort
@@ -59,10 +61,11 @@ class Profilmatrix:
 
     def __init__(self, n: int, erste: Sequence[int]) -> None:
         if len(erste) != n:
-            raise ValueError("Je Zeile eine erste Spalte.")
+            raise ValueError(T("Je Zeile eine erste Spalte."))
         for i, m in enumerate(erste):
             if not 0 <= m <= i:
-                raise ValueError(f"Zeile {i}: die erste Spalte {m} liegt nicht vor der Diagonale.")
+                raise ValueError(T("Zeile {i}: die erste Spalte {m} liegt nicht vor der "
+                                   "Diagonale.", i=i, m=m))
         self.n = n
         self.erste: List[int] = list(erste)
         self.zeilen: List[List[float]] = [[0.0] * (i - m + 1) for i, m in enumerate(erste)]
@@ -89,7 +92,8 @@ class Profilmatrix:
             i, j = j, i
         m = self.erste[i]
         if j < m:
-            raise IndexError(f"({i}, {j}) liegt ausserhalb des Profils (Zeile {i} beginnt bei {m}).")
+            raise IndexError(T("({i}, {j}) liegt ausserhalb des Profils (Zeile {i} beginnt bei "
+                               "{m}).", i=i, j=j, m=m))
         return i, j - m
 
     def addiere(self, i: int, j: int, wert: float) -> None:
@@ -104,7 +108,7 @@ class Profilmatrix:
         zaehlte ein Wert doppelt.
         """
         if len(set(indizes)) != len(indizes):
-            raise ValueError("Ein Block braucht verschiedene Unbekannte.")
+            raise ValueError(T("Ein Block braucht verschiedene Unbekannte."))
         for p, i in enumerate(indizes):
             reihe = block[p]
             for q in range(p + 1):
@@ -207,7 +211,7 @@ class Zerlegung:
         n = self.K.n
         erste = self.K.erste
         if len(f) != n:
-            raise ValueError(f"Die rechte Seite hat {len(f)} statt {n} Zahlen.")
+            raise ValueError(T("Die rechte Seite hat {len_f} statt {n} Zahlen.", len_f=len(f), n=n))
         y = [0.0] * n
         for i in range(n):
             if i in self._gestrichen:

@@ -42,9 +42,7 @@ SAETZE: Dict[str, str] = {
     "Gelenk": "[Gelenk:Sg]",
     "Kreises": "cercle",
     "Kreisring": "Anneau circulaire",
-    "Kürzere": "plus court",
     "Linienmoment": "[Moment:Sg] linéique",
-    "Längere": "plus long",
     "Querschnitt «{name}»: kein E_eq – {befund.grund}":
         "[Querschnitt:Sg] « {name} » : pas d’E_eq – {befund.grund}",
     "Querschnitt «{q.name}»: {q.fehler}": "[Querschnitt:Sg] « {q.name} » : {q.fehler}",
@@ -75,7 +73,6 @@ SAETZE: Dict[str, str] = {
             " vaut {anteil} de min(I_y ; I_z) = {_traegheit_kleiner}. I_yz est négligé ; en "
             "réalité, [Moment:un] autour de [Achse:le] le plus rigide {was} produit aussi "
             "[Krümmung:un] autour de l’autre, à raison de {anteil}. {folge}"),
-    "{wort} Seite{wo}": "Côté {wort}{wo}",
     (
         "Aus dem Balkensystem «{self.system}»: {self.wahl}, {aufgezaehlt_self_staebe}. Je "
         "Kombination über diese Stäbe zusammen die Stellen mit {regel} – was überall null ist, "
@@ -120,4 +117,263 @@ SAETZE: Dict[str, str] = {
             "4.1.3.2.3, (17) peut être introduite comme [Last:un] horizontale."),
     "Verformungen und Schnittgrössen sind darum nur genähert.":
         "[Verformung:Les] et [Schnittgrösse:les] ne sont donc qu’approchés.",
+    "({i}, {j}) liegt ausserhalb des Profils (Zeile {i} beginnt bei {m}).":
+        "({i}, {j}) se trouve hors de la ligne de ciel (la ligne {i} commence à {m}).",
+    "Alle Stäbe sind dort gelenkig angeschlossen; die Drehung ist gestrichen und null gesetzt.":
+        "Toutes [Stab:les] y sont articulées ; [Verdrehung:le] est supprimée et mise à zéro.",
+    "Arbeitsgleiche Knotenkräfte der Lasten auf einem Stab":
+        "Forces nodales équivalentes en travail [Last:des] sur [Stab:un]",
+    "Arbeitsgleiche Knotenkräfte der Lasten, je Ebene":
+        "Forces nodales équivalentes en travail [Last:des], par plan",
+    "Aus dem Balkensystem kommt kein Lastfall.": "[Balkensystem:Le] ne fournit [Lastfall:aucun].",
+    "Bettung eines Stabs, je Ebene quer und längs":
+        "[Bettung:Sg] d’[Stab:un], par plan, transversal et longitudinal",
+    "Bettung eines Stabs, quer und längs": "[Bettung:Sg] d’[Stab:un], transversal et longitudinal",
+    "Bettung {feder:g} {einheit}": "[Bettung:Sg] {feder:g} {einheit}",
+    "Biegelinie und Längsverschiebung": "Déformée et [Verschiebung:sg] longitudinal",
+    "Biegelinien, Längsverschiebung und Verdrillung":
+        "Déformées, [Verschiebung:sg] longitudinal et [Verdrehung:sg] de [Torsion:sg]",
+    (
+        "Dabei verschiebt sich nichts: Stäbe drehen sich um ihre Achse, und nichts hält sie "
+        "dagegen. Das behebt ein Lager, das diese Drehung festhält – oder ein Gelenk an beiden "
+        "Enden: dann trägt der Stab keine Torsion."):
+        (
+            "Rien ne se déplace : des [Stab:pl] tournent autour de leur [Achse:sg], et rien ne les"
+            " retient. On y remédie par [Lager:un] qui bloque cette [Verdrehung:sg] – ou par "
+            "[Gelenk:un] aux deux extrémités : [Stab:le] ne reprend alors [Torsion:aucun]."),
+    "Dehn- und Biegesteifigkeit müssen grösser als null sein.":
+        "[Steifigkeit:Les] axiale et à [Biegung:le] doivent être supérieures à zéro.",
+    "Dehn-, Biege- und Torsionssteifigkeit müssen grösser als null sein.":
+        (
+            "[Steifigkeit:Les] axiale, à [Biegung:le] et à [Torsion:le] doivent être supérieures à"
+            " zéro."),
+    (
+        "Der Drehwinkel β dreht y und z des Stabs im Rechtssinn um seine x-Achse. Bei einem "
+        "lotrechten Stab ist y vor der Drehung die Achse −Y des Systems."):
+        (
+            "L’angle β fait tourner y et z [Stab:du] dans le sens horaire autour de son [Achse:sg]"
+            " x. Pour [Stab:un] verticale, y est, avant [Verdrehung:le], [Achse:le] −Y du système."),
+    "Der Steg t_w ist breiter als der Flansch b.":
+        "[Steg:Le] t_w est plus large que [Flansch:le] b.",
+    (
+        "Die Durchbiegung w misst jeder Stab gegen die Gerade zwischen seinen Enden. Die Norm "
+        "misst gegenüber den Auflagern (SIA 262:2025, 4.4.3.1.1), beim Kragarm über die doppelte "
+        "Länge (SIA 260:2013, 1.2.2): dasselbe nur, wo ein Stab von Auflager zu Auflager reicht – "
+        "ein Knoten im Feld oder ein Kragarm geben hier weniger. Und w gilt kurzzeitig am "
+        "ungerissenen Querschnitt, die untere Grenze (SIA 262:2025, 4.4.3.2.2); Risse und Kriechen"
+        " fehlen."):
+        (
+            "Chaque [Stab:sg] mesure [Durchbiegung:le] w depuis la droite entre ses extrémités. "
+            "[Norm:Le] la mesure depuis [Auflager:les] (SIA 262:2025, 4.4.3.1.1), pour "
+            "[Kragarm:un] sur le double de la longueur (SIA 260:2013, 1.2.2) : c’est pareil "
+            "seulement là où [Stab:un] va d’[Auflager:sg] en [Auflager:sg] – [Knoten:un] dans "
+            "[Feld:le] ou [Kragarm:un] donnent ici moins. Et w vaut à court terme pour "
+            "[Querschnitt:le] non fissurée, la borne inférieure (SIA 262:2025, 4.4.3.2.2) ; "
+            "[Riss:les] et [Kriechen:le] ne sont pas pris en compte."),
+    (
+        "Die Durchbiegungen f_y und f_z misst jeder Stab gegen die Gerade zwischen seinen Enden, "
+        "in y und z seiner Achsen. Die Norm misst gegenüber den Auflagern (SIA 262:2025, "
+        "4.4.3.1.1): dasselbe nur, wo ein Stab von Auflager zu Auflager reicht. Und sie gelten "
+        "kurzzeitig am ungerissenen Querschnitt; Risse und Kriechen fehlen."):
+        (
+            "Chaque [Stab:sg] mesure [Durchbiegung:les] f_y et f_z depuis la droite entre ses "
+            "extrémités, en y et z de ses [Achse:pl]. [Norm:Le] les mesure depuis [Auflager:les] "
+            "(SIA 262:2025, 4.4.3.1.1) : c’est pareil seulement là où [Stab:un] va d’[Auflager:sg]"
+            " en [Auflager:sg]. Et elles valent à court terme pour [Querschnitt:le] non fissurée ;"
+            " [Riss:les] et [Kriechen:le] ne sont pas pris en compte."),
+    "Die Flansche sind zusammen dicker als die Höhe h.":
+        "Ensemble, [Flansch:les] sont plus épaisses que la hauteur h.",
+    "Die Wand t ist zu dick: 2·t muss kleiner als D sein.":
+        "L’épaisseur t est trop grande : 2·t doit être inférieur à D.",
+    "Die Wand t ist zu dick: 2·t muss kleiner als b und h sein.":
+        "L’épaisseur t est trop grande : 2·t doit être inférieur à b et à h.",
+    "Die massgebenden Stellen": "Les endroits déterminants",
+    "Die rechte Seite hat {len_f} statt {n} Zahlen.":
+        "Le second membre a {len_f} nombres au lieu de {n}.",
+    "Doppel-T": "[Querschnitt:Sg] en I",
+    "Eigengewicht, «{name}» aus {m.name}": "[Eigengewicht:Sg], « {name} » en {m.name}",
+    "Ein Block braucht verschiedene Unbekannte.": "Un bloc exige des inconnues distinctes.",
+    (
+        "Ein Gelenk gibt dem Stabende eine eigene Drehung als Unbekannte; der Knoten dreht sich "
+        "unabhängig davon."):
+        (
+            "[Gelenk:Un] donne à l’extrémité [Stab:du] sa propre [Verdrehung:sg] comme inconnue ; "
+            "[Knoten:le] tourne indépendamment."),
+    (
+        "Ein Gelenk löst am Stabende alle drei Momente, wie ein Kugelgelenk (nach Vorgabe, nicht "
+        "nachgeschlagen): das Stabende bekommt eigene Drehungen als Unbekannte. Mit Gelenken an "
+        "beiden Enden trägt ein Stab keine Torsion."):
+        (
+            "[Gelenk:Un] libère les trois [Moment:pl] à l’extrémité [Stab:du], comme une rotule "
+            "sphérique (par défaut, non vérifié dans [Norm:le]) : l’extrémité [Stab:du] reçoit ses"
+            " propres [Verdrehung:pl] comme inconnues. Avec des [Gelenk:pl] aux deux extrémités, "
+            "[Stab:un] ne reprend [Torsion:aucun]."),
+    "Ein Stab im Raum: drei ebene Stäbe": "[Stab:Un] dans l’espace : trois [Stab:pl] planes",
+    "Eine Last im Fall «{fall.name}» liegt auf «{last.stab}», den es nicht gibt.":
+        "[Last:Un] du cas « {fall.name} » se trouve sur « {last.stab} », qui n’existe pas.",
+    "Eine Vorlage «{schluessel}» gibt es nicht. Möglich sind: {moeglich}.":
+        "Il n’existe pas de [Vorlage:sg] « {schluessel} ». Possibles : {moeglich}.",
+    "Erdbeschleunigung für das Eigengewicht (nach Vorgabe des Benutzers)":
+        "Accélération de la pesanteur pour [Eigengewicht:le] (selon le choix de l’utilisateur)",
+    "Extremwerte": "Valeurs extrêmes",
+    "Gesamtsteifigkeitsmatrix (kN, m)": "Matrice de [Steifigkeit:sg] globale (kN, m)",
+    "Gesamtsteifigkeitsmatrix und Gleichungssystem":
+        "Matrice de [Steifigkeit:sg] globale et système d’équations",
+    "Gleichgewichtsprobe (Moment um den Ursprung)":
+        "Contrôle [Gleichgewicht:du] ([Moment:sg] autour de l’origine)",
+    (
+        "Grösste Durchbiegung gegen die Sehne eines Stabs: {w.stab}, {zeichen} = {w_wert:.2f} mm "
+        "bei x = {w.x:.2f} m."):
+        (
+            "Plus grande [Durchbiegung:sg] mesurée depuis la corde d’[Stab:un] : {w.stab}, "
+            "{zeichen} = {w_wert:.2f} mm à x = {w.x:.2f} m."),
+    "Je Zeile eine erste Spalte.": "Une position de départ par ligne.",
+    (
+        "Kein Stab – es gibt nichts zu rechnen. Eine Linie wird zum Stab, sobald sie Querschnitt "
+        "und Material hat."):
+        (
+            "[Stab:Aucun] – il n’y a rien à calculer. Une ligne devient [Stab:un] dès qu’elle a "
+            "[Querschnitt:un] et [Material:un]."),
+    "Keine Beiwerte – die Kombination ist leer.": "Aucun coefficient – la combinaison est vide.",
+    (
+        "Knotenlast am Knoten {last.knoten} (Fall «{fall.name}»): dort ist kein Stab, der sie "
+        "aufnimmt."):
+        (
+            "[Last:Sg] nodale au [Knoten:sg] {last.knoten} (cas « {fall.name} ») : il n’y a là "
+            "[Stab:aucun] pour la reprendre."),
+    "Kombination «{name}»": "Combinaison « {name} »",
+    "Kürzere Seite": "Côté le plus court",
+    "Kürzere Seite des Flanschs": "Côté le plus court [Flansch:du]",
+    "Kürzere Seite des Stegs": "Côté le plus court [Steg:du]",
+    "Kürzere Seite eines Flanschs": "Côté le plus court d’[Flansch:un]",
+    "Lagerkräfte, auf das Tragwerk": "[Auflagerkraft:Pl], agissant sur [Tragwerk:le]",
+    "Lastvektor (kN, kNm) und Lösung (m, rad)":
+        "Vecteur des [Last:pl] (kN, kNm) et solution (m, rad)",
+    "Längere Seite": "Côté le plus long",
+    "Längere Seite des Flanschs": "Côté le plus long [Flansch:du]",
+    "Längere Seite des Stegs": "Côté le plus long [Steg:du]",
+    "Längere Seite eines Flanschs": "Côté le plus long d’[Flansch:un]",
+    "Mittlere Breite": "Largeur moyenne",
+    (
+        "Moment am Knoten {last.knoten} (Fall «{fall.name}»): alle Stäbe sind dort gelenkig "
+        "angeschlossen, nichts nimmt es auf."):
+        (
+            "[Moment:Sg] au [Knoten:sg] {last.knoten} (cas « {fall.name} ») : toutes [Stab:les] y "
+            "sont articulées, rien ne le reprend."),
+    "Schnittgrössen an den Stabenden": "[Schnittgrösse:Pl] aux extrémités [Stab:des]",
+    "Schnittgrössen aus den Kräften an den Stabenden":
+        "[Schnittgrösse:Pl] à partir des forces aux extrémités [Stab:du]",
+    "Schnittgrössen in den Achsen des Stabs": "[Schnittgrösse:Pl] dans [Achse:les] [Stab:du]",
+    "Stabquerschnitte": "[Querschnitt:Pl] [Stab:des]",
+    (
+        "Steifigkeit: E_cm und G_cm des Betons, E_a und G_a des Baustahls oder E und G eines "
+        "eigenen Materials, am ungerissenen Querschnitt ohne Bewehrung und ohne Schubverformung. "
+        "Bei einem Querschnitt aus einer Platte oder Querschnittsanalyse wahlweise sein E_eq bei N"
+        " und M, eine Sekantensteifigkeit (SIA 262:2025, 4.1.4.1.2): es gilt für EA, EI_y und "
+        "EI_z, die Torsion behält G_cm. y und z gelten als Hauptachsen des Querschnitts; das "
+        "Deviationsmoment einer Querschnittsanalyse bleibt aussen vor, ab {kopplung:.0f} % von "
+        "min(I_y; I_z) mit einem Hinweis (beides nach Vorgabe, nicht nachgeschlagen). Die Torsion "
+        "nach St. Venant, ohne Wölbkrafttorsion und ohne den Abstand von Schubmittelpunkt und "
+        "Schwerpunkt (nach Vorgabe, nicht nachgeschlagen). Beim Beton ungerissen auch die Torsion:"
+        " Abminderungen für Risse und Kriechen lässt die Norm zu, sie können aber günstig oder "
+        "ungünstig wirken (SIA 262:2025, 4.1.4.1.3). Gleichgewicht am unverformten System (Theorie"
+        " 1. Ordnung): das gilt, solange die Wirkungen 2. Ordnung klein bleiben (4.1.3.2.2); "
+        "Kippen und Knicken sind nachzuweisen."):
+        (
+            "[Steifigkeit:Sg] : E_cm et G_cm [Beton:du], E_a et G_a [Baustahl:du] ou E et G "
+            "d’[Material:un] propre, sur [Querschnitt:le] non fissurée sans [Bewehrung:sg] et sans"
+            " [Verformung:sg] due au [Schub:sg]. Pour [Querschnitt:un] issue d’[Platte:un] ou "
+            "d’[Querschnittsanalyse:un], au choix son E_eq sous N et M, une [Steifigkeit:sg] "
+            "sécante (SIA 262:2025, 4.1.4.1.2) : il vaut pour EA, EI_y et EI_z, [Torsion:le] garde"
+            " G_cm. y et z sont pris comme [Achse:pl] principaux [Querschnitt:du] ; [Moment:le] "
+            "produit d’[Querschnittsanalyse:un] est négligé, avec [Hinweis:un] dès {kopplung:.0f} "
+            "% de min(I_y ; I_z) (les deux par défaut, non vérifié dans [Norm:le]). [Torsion:Le] "
+            "selon Saint-Venant, sans [Torsion:sg] de gauchissement et sans la distance entre "
+            "centre de [Schub:sg] et [Schwerpunkt:sg] (par défaut, non vérifié dans [Norm:le]). "
+            "Pour [Beton:le], [Torsion:le] aussi est non fissurée : [Norm:le] admet des réductions"
+            " pour [Riss:les] et [Kriechen:le], mais elles peuvent agir favorablement ou "
+            "défavorablement (SIA 262:2025, 4.1.4.1.3). [Gleichgewicht:Sg] sur le système non "
+            "déformé (théorie du 1er ordre) : cela vaut tant que les effets du 2e ordre restent "
+            "faibles (4.1.3.2.2) ; [Kippen:le] et [Knicken:le] sont à vérifier."),
+    "Steifigkeitsmatrix eines Stabs, in seinen Achsen":
+        "Matrice de [Steifigkeit:sg] d’[Stab:un], dans ses [Achse:pl]",
+    "Steifigkeitsmatrix eines ebenen Stabs, in seinen Achsen":
+        "Matrice de [Steifigkeit:sg] d’[Stab:un] plane, dans ses [Achse:pl]",
+    "Steifigkeitsmethode": "[Verfahren:Sg] des [Verschiebung:pl]",
+    "Stellen aus dem Balkensystem": "Endroits issus [Balkensystem:du]",
+    "T-Querschnitt": "[Querschnitt:Sg] en T",
+    "Um mindestens eine Achse hält dort nichts die Drehung; sie ist gestrichen und null gesetzt.":
+        (
+            "Autour d’au moins un [Achse:sg], rien n’y retient [Verdrehung:le] ; elle est "
+            "supprimée et mise à zéro."),
+    "Umfang der Mittellinie": "Périmètre de la ligne moyenne",
+    (
+        "V_z = dM_y/dx und V_y = dM_z/dx gelten, wo kein verteiltes Moment liegt. M_z zieht wie "
+        "M_y an der Faser auf der positiven Seite seiner Achse (nach Vorgabe, nicht "
+        "nachgeschlagen)."):
+        (
+            "V_z = dM_y/dx et V_y = dM_z/dx valent là où n’agit aucun [Moment:sg] réparti. Comme "
+            "M_y, M_z tend la fibre du côté positif de son [Achse:sg] (par défaut, non vérifié "
+            "dans [Norm:le])."),
+    "Verschiebungen der Knoten": "[Verschiebung:Pl] [Knoten:des]",
+    "Von den Achsen des Systems in die des Stabs": "Des [Achse:pl] du système à ceux [Stab:du]",
+    "Zeile {i}: die erste Spalte {m} liegt nicht vor der Diagonale.":
+        "Ligne {i} : la position de départ {m} ne se trouve pas avant la diagonale.",
+    "beide": "les deux",
+    "den Stab": "[Stab:le]",
+    "die Last reicht von {von:g} bis {bis:g} m, der Stab ist aber {L:.3f} m lang.":
+        "[Last:le] va de {von:g} à {bis:g} m, mais [Stab:le] ne mesure que {L:.3f} m.",
+    "die Last steht bei {von:g} m, der Stab ist aber {L:.3f} m lang.":
+        "[Last:le] se trouve à {von:g} m, mais [Stab:le] ne mesure que {L:.3f} m.",
+    "ein Teil": "une partie",
+    "frei": "libre",
+    "kleinst": "plus petit",
+    "nicht bestimmbar": "indéterminable",
+    "quer": "transversal",
+    "quer y": "transversal y",
+    "quer z": "transversal z",
+    "von der Mittellinie umschlossene Fläche": "aire délimitée par la ligne moyenne",
+    "{k.beschreibung}, «{m.name}» (von Hand)": "{k.beschreibung}, « {m.name} » (saisie manuelle)",
+    "{k.beschreibung}, «{self.name}» (Bruttoquerschnitt der {self.herkunft})":
+        "{k.beschreibung}, « {self.name} » ([Querschnitt:sg] brute de {self.herkunft})",
+    "{k.beschreibung}, «{self.name}» (von Hand)":
+        "{k.beschreibung}, « {self.name} » (saisie manuelle)",
+    "{lager.name} am Knoten {lager.knoten}: dort ist kein Stab – das Lager hält nichts.":
+        (
+            "{lager.name} au [Knoten:sg] {lager.knoten} : il n’y a là [Stab:aucun] – [Lager:le] ne"
+            " retient rien."),
+    "{n} Unbekannte.": "{n} {n:inconnue|inconnues}.",
+    "{n} Unbekannte: {liste}.": "{n} {n:inconnue|inconnues} : {liste}.",
+    "{ort.stab} bei {ort.stelle:.3f} m": "{ort.stab} à {ort.stelle:.3f} m",
+    "{s.beschreibung}, «{name}» aus {m.name}": "{s.beschreibung}, « {name} » en {m.name}",
+    "{s.beschreibung}, «{name}» mit E_eq": "{s.beschreibung}, « {name} » avec E_eq",
+    "{s1.name} und {s2.name} kreuzen sich ohne Knoten – sie sind dort nicht verbunden.":
+        "{s1.name} et {s2.name} se croisent sans [Knoten:sg] – elles n’y sont pas reliées.",
+    "{stab_.name} hat die Länge null.": "{stab_.name} a une longueur nulle.",
+    (
+        "{stab_.name} ist kein Stab: eine Last darauf trägt nichts. Die Linie braucht Querschnitt "
+        "und Material."):
+        (
+            "{stab_.name} n’est pas [Stab:un] : [Last:un] qui y est appliquée ne porte rien. La "
+            "ligne a besoin d’[Querschnitt:un] et d’[Material:un]."),
+    (
+        "{stab_.name}, Lastfall «{fall.name}»: das Moment um die Stabachse hat keinen Halt. Mit "
+        "Gelenken an beiden Enden trägt der Stab keine Torsion."):
+        (
+            "{stab_.name}, [Lastfall:sg] « {fall.name} » : [Moment:le] autour de [Achse:le] "
+            "[Stab:du] n’est pas retenu. Avec des [Gelenk:pl] aux deux extrémités, [Stab:le] ne "
+            "reprend [Torsion:aucun]."),
+    "{stab_.name}, Lastfall «{fall.name}»: {teil}":
+        "{stab_.name}, [Lastfall:sg] « {fall.name} » : {teil}",
+    "{stab_.name}: der Knoten «{knoten}» fehlt.": "{stab_.name} : [Knoten:le] « {knoten} » manque.",
+    (
+        "{stab_.name}: die Bettung ist so steif, dass {teile} Stücke nötig wären; gerechnet mit "
+        "{hoechstens}. Die Biegelinie ist dort nur genähert."):
+        (
+            "{stab_.name} : [Bettung:le] est si rigide qu’il faudrait {teile} morceaux ; calculé "
+            "avec {hoechstens}. La déformée n’y est qu’approchée."),
+    "{stab_.name}: ein federndes Linienlager braucht einen Stab, der darauf liegt.":
+        "{stab_.name} : [Auflager:un] linéaire élastique a besoin d’[Stab:un] qui y repose.",
+    "→ waagrecht": "→ horizontal",
+    "↓ senkrecht": "↓ vertical",
 }

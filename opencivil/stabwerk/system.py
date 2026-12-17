@@ -84,7 +84,7 @@ from __future__ import annotations
 from dataclasses import dataclass, field
 from typing import Any, Dict, List, Optional, Sequence, Tuple
 
-from opencivil.core.sprache import T
+from opencivil.core.sprache import T, aufgezaehlt, eingesetzt
 from opencivil.stabwerk import stab as st
 from opencivil.stabwerk.art import Art, Werte
 from opencivil.stabwerk.matrix import Profilmatrix, Zerlegung, nummerierung
@@ -422,11 +422,11 @@ class _Rechnung:
         for stab_ in self.system.staebe:
             a, b = self.knoten.get(stab_.a), self.knoten.get(stab_.b)
             if a is None or b is None:
-                self._melden(f"{stab_.name}: der Knoten "
-                             f"«{stab_.a if a is None else stab_.b}» fehlt.", stab_.name)
+                self._melden(T("{stab_.name}: der Knoten «{knoten}» fehlt.", stab_=stab_,
+                               knoten=stab_.a if a is None else stab_.b), stab_.name)
                 continue
             if _laenge(a, b) <= TOLERANZ:
-                self._melden(f"{stab_.name} hat die Länge null.", stab_.name)
+                self._melden(T("{stab_.name} hat die Länge null.", stab_=stab_), stab_.name)
                 continue
             if stab_.traegt:
                 if min(getattr(stab_, s) for s in self.art.steifigkeiten) <= 0.0:
@@ -434,11 +434,11 @@ class _Rechnung:
                     continue
                 tragende.append(stab_)
             elif any(h.feder > 0.0 for h in (stab_.laengs, stab_.quer_y, stab_.quer_z)):
-                self._melden(f"{stab_.name}: ein federndes Linienlager braucht einen Stab, "
-                             f"der darauf liegt.", stab_.name)
+                self._melden(T("{stab_.name}: ein federndes Linienlager braucht einen Stab, der "
+                               "darauf liegt.", stab_=stab_), stab_.name)
         if not tragende and self.ergebnis.gueltig:
-            self._melden("Kein Stab – es gibt nichts zu rechnen. Eine Linie wird "
-                         "zum Stab, sobald sie Querschnitt und Material hat.")
+            self._melden(T("Kein Stab – es gibt nichts zu rechnen. Eine Linie wird zum Stab, "
+                           "sobald sie Querschnitt und Material hat."))
         self.tragende = tragende
         return self.ergebnis.gueltig
 
@@ -480,9 +480,10 @@ class _Rechnung:
             for (x0, o0), (x1, o1) in zip(stellen, stellen[1:]):
                 teile = st.stuecke(x1 - x0, schritt)
                 if teile > TEILE_HOECHSTENS:
-                    self._melden(f"{stab_.name}: die Bettung ist so steif, dass {teile} Stücke "
-                                 f"nötig wären; gerechnet mit {TEILE_HOECHSTENS}. Die Biegelinie "
-                                 f"ist dort nur genähert.", stab_.name, fehler=False)
+                    self._melden(T("{stab_.name}: die Bettung ist so steif, dass {teile} Stücke "
+                                   "nötig wären; gerechnet mit {hoechstens}. Die Biegelinie"
+                                   " ist dort nur genähert.", stab_=stab_, teile=teile,
+                                   hoechstens=TEILE_HOECHSTENS), stab_.name, fehler=False)
                     teile = TEILE_HOECHSTENS
                 punkte = [(x0, o0)]
                 for i in range(1, teile):
@@ -509,8 +510,9 @@ class _Rechnung:
             for s2 in self.tragende[i + 1:]:
                 if kreuzen(self.knoten[s1.a], self.knoten[s1.b],
                            self.knoten[s2.a], self.knoten[s2.b]):
-                    self._melden(f"{s1.name} und {s2.name} kreuzen sich ohne Knoten – sie sind "
-                                 f"dort nicht verbunden.", s1.name, s2.name, fehler=False)
+                    self._melden(T("{s1.name} und {s2.name} kreuzen sich ohne Knoten – sie sind "
+                                   "dort nicht verbunden.", s1=s1, s2=s2),
+                                 s1.name, s2.name, fehler=False)
 
     # -- Halt: Lager, Federn, feste Linienlager ---------------------------
 
@@ -519,8 +521,8 @@ class _Rechnung:
         for lager in self.system.lager:
             ort = orte.get(lager.knoten)
             if ort is None:
-                self._melden(f"{lager.name} am Knoten {lager.knoten}: dort ist kein Stab – das "
-                             f"Lager hält nichts.", lager.name, fehler=False)
+                self._melden(T("{lager.name} am Knoten {lager.knoten}: dort ist kein Stab – das "
+                               "Lager hält nichts.", lager=lager), lager.name, fehler=False)
                 continue
             for i, (verschiebung, drehung) in enumerate(zip(lager.verschiebungen,
                                                             lager.drehungen)):
@@ -604,8 +606,9 @@ class _Rechnung:
                 for achse, traegt in ((0, t.torsion), (1, t.biegung_z), (2, t.biegung_y)):
                     if traegt:
                         t.gelenkindizes[ende, achse] = len(namen)
-                        namen.append(self.art.gelenk.format(stab=t.stab.name, ende=wort,
-                                                            achse="xyz"[achse]))
+                        # Das Ende kommt in der Sprache der Seite: eingesetzt.
+                        namen.append(eingesetzt(self.art.gelenk.format(
+                            stab=t.stab.name, ende="@ende", achse="xyz"[achse]), "@ende", wort))
         for t in self.ergebnis.teilstaebe:
             t.abbildung = [*_ende(t, "a"), *_ende(t, "b")]
             k = st.summe(st3.steifigkeit(t.L, t.EA, t.EI_y, t.EI_z, t.GI_T), t.bettungsmatrix())
@@ -661,8 +664,8 @@ class _Rechnung:
                 continue
             stab_ = self.staebe.get(last.stab)
             if stab_ is None:
-                melde(f"Eine Last im Fall «{fall.name}» liegt auf «{last.stab}», den es "
-                      f"nicht gibt.")
+                melde(T("Eine Last im Fall «{fall.name}» liegt auf «{last.stab}», den es nicht "
+                        "gibt.", fall=fall, last=last))
                 continue
             geometrie = self._geometrie(stab_)
             if geometrie is None:
@@ -670,15 +673,17 @@ class _Rechnung:
             _, L, achsen = geometrie
             teil = st3.lokal(last, L, achsen)
             if isinstance(teil, str):
-                melde(f"{stab_.name}, Lastfall «{fall.name}»: {teil}", stab_.name)
+                melde(T("{stab_.name}, Lastfall «{fall.name}»: {teil}",
+                        stab_=stab_, fall=fall, teil=teil), stab_.name)
                 continue
             if not stab_.traegt and not _hat_festes_linienlager(stab_):
-                melde(f"{stab_.name} ist kein Stab: eine Last darauf trägt nichts. Die "
-                      f"Linie braucht Querschnitt und Material.", stab_.name)
+                melde(T("{stab_.name} ist kein Stab: eine Last darauf trägt nichts. Die Linie "
+                        "braucht Querschnitt und Material.", stab_=stab_), stab_.name)
                 continue
             if stab_.traegt and not _traegt_torsion(stab_) and teil.mit_torsion:
-                melde(f"{stab_.name}, Lastfall «{fall.name}»: das Moment um die Stabachse hat "
-                      f"keinen Halt. Mit Gelenken an beiden Enden trägt der Stab keine Torsion.",
+                melde(T("{stab_.name}, Lastfall «{fall.name}»: das Moment um die Stabachse hat "
+                        "keinen Halt. Mit Gelenken an beiden Enden trägt der Stab keine Torsion.",
+                        stab_=stab_, fall=fall),
                       stab_.name)
                 continue
             je_stab.setdefault(stab_.name, st3.Lasten()).dazu(teil)
@@ -705,12 +710,13 @@ class _Rechnung:
                 continue
             ort = self.ergebnis.orte.get(last.knoten)
             if ort is None:
-                melde(f"Knotenlast am Knoten {last.knoten} (Fall «{fall.name}»): dort ist "
-                      f"kein Stab, der sie aufnimmt.", last.knoten)
+                melde(T("Knotenlast am Knoten {last.knoten} (Fall «{fall.name}»): dort ist kein "
+                        "Stab, der sie aufnimmt.", last=last, fall=fall), last.knoten)
                 continue
             if any(abs(skalar(last.M, r)) > 1e-9 * betrag(last.M) for r in ort.offen):
-                melde(f"Moment am Knoten {last.knoten} (Fall «{fall.name}»): alle Stäbe "
-                      f"sind dort gelenkig angeschlossen, nichts nimmt es auf.", last.knoten)
+                melde(T("Moment am Knoten {last.knoten} (Fall «{fall.name}»): alle Stäbe sind "
+                        "dort gelenkig angeschlossen, nichts nimmt es auf.", last=last,
+                        fall=fall), last.knoten)
                 continue
             kraft, moment = knotenlasten.get(ort.name, (NULL, NULL))
             knotenlasten[ort.name] = (plus(kraft, last.F), plus(moment, last.M))
@@ -740,15 +746,14 @@ class _Rechnung:
             if t.stab.name not in bewegt and bewegt_sich(t.gelenkindizes.values()):
                 bewegt.append(t.stab.name)
         self.ergebnis.beweglich = bewegt
-        liste = ", ".join(bewegt[:-1]) + (" und " if len(bewegt) > 1 else "") + bewegt[-1] \
-            if bewegt else "ein Teil"
+        liste = aufgezaehlt(bewegt) if bewegt else T("ein Teil")
         if verschoben:
             rat = T("Es fehlt ein Lager, ein Stab oder ein Gelenk ist zu viel.")
         else:
             # Nur im Raum: in der Ebene haelt jede Drehung ein Stab mit 4EI/L.
-            rat = ("Dabei verschiebt sich nichts: Stäbe drehen sich um ihre Achse, und nichts "
-                   "hält sie dagegen. Das behebt ein Lager, das diese Drehung festhält – oder "
-                   "ein Gelenk an beiden Enden: dann trägt der Stab keine Torsion.")
+            rat = (T("Dabei verschiebt sich nichts: Stäbe drehen sich um ihre Achse, und nichts "
+                     "hält sie dagegen. Das behebt ein Lager, das diese Drehung festhält – oder "
+                     "ein Gelenk an beiden Enden: dann trägt der Stab keine Torsion."))
         self._melden(
             T("Das System ist beweglich – die Steifigkeitsmatrix ist singulär und lässt sich "
               "nicht invertieren. Ohne Widerstand bewegen sich: {liste}. {rat}",

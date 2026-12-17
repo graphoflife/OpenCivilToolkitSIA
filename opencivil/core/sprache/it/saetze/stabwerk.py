@@ -42,9 +42,7 @@ SAETZE: Dict[str, str] = {
     "Gelenk": "[Gelenk:Sg]",
     "Kreises": "cerchio",
     "Kreisring": "Corona circolare",
-    "Kürzere": "più corto",
     "Linienmoment": "[Moment:Sg] lineare",
-    "Längere": "più lungo",
     "Querschnitt «{name}»: kein E_eq – {befund.grund}":
         "[Querschnitt:Sg] «{name}»: nessun E_eq – {befund.grund}",
     "Querschnitt «{q.name}»: {q.fehler}": "[Querschnitt:Sg] «{q.name}»: {q.fehler}",
@@ -75,7 +73,6 @@ SAETZE: Dict[str, str] = {
             "{anteil} di min(I_y; I_z) = {_traegheit_kleiner}. Si trascura I_yz; in realtà "
             "[Moment:un] attorno [Achse:al] più rigido {was} produce anche [Krümmung:un] attorno "
             "all’altro, nella misura del {anteil}. {folge}"),
-    "{wort} Seite{wo}": "Lato {wort}{wo}",
     (
         "Aus dem Balkensystem «{self.system}»: {self.wahl}, {aufgezaehlt_self_staebe}. Je "
         "Kombination über diese Stäbe zusammen die Stellen mit {regel} – was überall null ist, "
@@ -120,4 +117,261 @@ SAETZE: Dict[str, str] = {
             "applicare come [Last:un] orizzontale."),
     "Verformungen und Schnittgrössen sind darum nur genähert.":
         "[Verformung:I] e [Schnittgrösse:i] sono quindi solo approssimate.",
+    "({i}, {j}) liegt ausserhalb des Profils (Zeile {i} beginnt bei {m}).":
+        "({i}, {j}) è fuori dal profilo a skyline (la riga {i} inizia a {m}).",
+    "Alle Stäbe sind dort gelenkig angeschlossen; die Drehung ist gestrichen und null gesetzt.":
+        "Tutte [Stab:i] vi sono incernierate; [Verdrehung:il] è eliminata e posta a zero.",
+    "Arbeitsgleiche Knotenkräfte der Lasten auf einem Stab":
+        "Forze nodali equivalenti in lavoro [Last:dei] su [Stab:un]",
+    "Arbeitsgleiche Knotenkräfte der Lasten, je Ebene":
+        "Forze nodali equivalenti in lavoro [Last:dei], per ciascuna direzione",
+    "Aus dem Balkensystem kommt kein Lastfall.":
+        "[Balkensystem:Il] non fornisce [Lastfall:nessun].",
+    "Bettung eines Stabs, je Ebene quer und längs":
+        "[Bettung:Sg] di [Stab:un], per ciascuna direzione, trasversale e longitudinale",
+    "Bettung eines Stabs, quer und längs": "[Bettung:Sg] di [Stab:un], trasversale e longitudinale",
+    "Bettung {feder:g} {einheit}": "[Bettung:Sg] {feder:g} {einheit}",
+    "Biegelinie und Längsverschiebung": "Linea elastica e [Verschiebung:sg] longitudinale",
+    "Biegelinien, Längsverschiebung und Verdrillung":
+        "Linee elastiche, [Verschiebung:sg] longitudinale e [Verdrehung:sg] di [Torsion:sg]",
+    (
+        "Dabei verschiebt sich nichts: Stäbe drehen sich um ihre Achse, und nichts hält sie "
+        "dagegen. Das behebt ein Lager, das diese Drehung festhält – oder ein Gelenk an beiden "
+        "Enden: dann trägt der Stab keine Torsion."):
+        (
+            "Nulla si sposta: delle [Stab:pl] ruotano attorno al proprio [Achse:sg] e nulla le "
+            "trattiene. Vi rimedia [Lager:un] che blocca questa [Verdrehung:sg] – oppure "
+            "[Gelenk:un] a entrambe le estremità: allora [Stab:il] non porta [Torsion:nessun]."),
+    "Dehn- und Biegesteifigkeit müssen grösser als null sein.":
+        "[Steifigkeit:I] assiale e flessionale devono essere maggiori di zero.",
+    "Dehn-, Biege- und Torsionssteifigkeit müssen grösser als null sein.":
+        "[Steifigkeit:I] assiale, flessionale e torsionale devono essere maggiori di zero.",
+    (
+        "Der Drehwinkel β dreht y und z des Stabs im Rechtssinn um seine x-Achse. Bei einem "
+        "lotrechten Stab ist y vor der Drehung die Achse −Y des Systems."):
+        (
+            "L’angolo β ruota y e z [Stab:del] in senso orario attorno al suo [Achse:sg] x. Per "
+            "[Stab:un] verticale, y è, prima [Verdrehung:del], [Achse:il] −Y del sistema."),
+    "Der Steg t_w ist breiter als der Flansch b.": "[Steg:Il] t_w è più larga [Flansch:del] b.",
+    (
+        "Die Durchbiegung w misst jeder Stab gegen die Gerade zwischen seinen Enden. Die Norm "
+        "misst gegenüber den Auflagern (SIA 262:2025, 4.4.3.1.1), beim Kragarm über die doppelte "
+        "Länge (SIA 260:2013, 1.2.2): dasselbe nur, wo ein Stab von Auflager zu Auflager reicht – "
+        "ein Knoten im Feld oder ein Kragarm geben hier weniger. Und w gilt kurzzeitig am "
+        "ungerissenen Querschnitt, die untere Grenze (SIA 262:2025, 4.4.3.2.2); Risse und Kriechen"
+        " fehlen."):
+        (
+            "Ogni [Stab:sg] misura [Durchbiegung:il] w rispetto alla retta tra le sue estremità. "
+            "[Norm:Il] la misura dagli [Auflager:pl] (SIA 262:2025, 4.4.3.1.1), per [Kragarm:un] "
+            "sul doppio della lunghezza (SIA 260:2013, 1.2.2): è lo stesso solo dove [Stab:un] va "
+            "da [Auflager:sg] ad [Auflager:sg] – [Knoten:un] [Feld:nel] o [Kragarm:un] danno qui "
+            "meno. E w vale a breve termine per [Querschnitt:il] non fessurata, il limite "
+            "inferiore (SIA 262:2025, 4.4.3.2.2); [Riss:i] e [Kriechen:il] non sono considerate."),
+    (
+        "Die Durchbiegungen f_y und f_z misst jeder Stab gegen die Gerade zwischen seinen Enden, "
+        "in y und z seiner Achsen. Die Norm misst gegenüber den Auflagern (SIA 262:2025, "
+        "4.4.3.1.1): dasselbe nur, wo ein Stab von Auflager zu Auflager reicht. Und sie gelten "
+        "kurzzeitig am ungerissenen Querschnitt; Risse und Kriechen fehlen."):
+        (
+            "Ogni [Stab:sg] misura [Durchbiegung:i] f_y e f_z rispetto alla retta tra le sue "
+            "estremità, in y e z dei suoi [Achse:pl]. [Norm:Il] le misura dagli [Auflager:pl] (SIA"
+            " 262:2025, 4.4.3.1.1): è lo stesso solo dove [Stab:un] va da [Auflager:sg] ad "
+            "[Auflager:sg]. E valgono a breve termine per [Querschnitt:il] non fessurata; [Riss:i]"
+            " e [Kriechen:il] non sono considerate."),
+    "Die Flansche sind zusammen dicker als die Höhe h.":
+        "Insieme, [Flansch:i] sono più spesse dell’altezza h.",
+    "Die Wand t ist zu dick: 2·t muss kleiner als D sein.":
+        "Lo spessore t è troppo grande: 2·t deve essere minore di D.",
+    "Die Wand t ist zu dick: 2·t muss kleiner als b und h sein.":
+        "Lo spessore t è troppo grande: 2·t deve essere minore di b e di h.",
+    "Die massgebenden Stellen": "I punti determinanti",
+    "Die rechte Seite hat {len_f} statt {n} Zahlen.":
+        "Il termine noto ha {len_f} numeri invece di {n}.",
+    "Doppel-T": "[Querschnitt:Sg] a doppio T",
+    "Eigengewicht, «{name}» aus {m.name}": "[Eigengewicht:Sg], «{name}» in {m.name}",
+    "Ein Block braucht verschiedene Unbekannte.": "Un blocco richiede incognite distinte.",
+    (
+        "Ein Gelenk gibt dem Stabende eine eigene Drehung als Unbekannte; der Knoten dreht sich "
+        "unabhängig davon."):
+        (
+            "[Gelenk:Un] dà all’estremità [Stab:del] una propria [Verdrehung:sg] come incognita; "
+            "[Knoten:il] ruota indipendentemente."),
+    (
+        "Ein Gelenk löst am Stabende alle drei Momente, wie ein Kugelgelenk (nach Vorgabe, nicht "
+        "nachgeschlagen): das Stabende bekommt eigene Drehungen als Unbekannte. Mit Gelenken an "
+        "beiden Enden trägt ein Stab keine Torsion."):
+        (
+            "[Gelenk:Un] svincola tutti e tre [Moment:i] all’estremità [Stab:del], come uno snodo "
+            "sferico (per impostazione, non verificato [Norm:nel]): l’estremità [Stab:del] riceve "
+            "proprie [Verdrehung:pl] come incognite. Con [Gelenk:pl] a entrambe le estremità, "
+            "[Stab:un] non porta [Torsion:nessun]."),
+    "Ein Stab im Raum: drei ebene Stäbe": "[Stab:Un] nello spazio: tre [Stab:pl] piane",
+    "Eine Last im Fall «{fall.name}» liegt auf «{last.stab}», den es nicht gibt.":
+        "[Last:Un] nel caso «{fall.name}» si trova su «{last.stab}», che non esiste.",
+    "Eine Vorlage «{schluessel}» gibt es nicht. Möglich sind: {moeglich}.":
+        "Non esiste [Vorlage:nessun] «{schluessel}». Possibili: {moeglich}.",
+    "Erdbeschleunigung für das Eigengewicht (nach Vorgabe des Benutzers)":
+        "Accelerazione di gravità per [Eigengewicht:il] (secondo la scelta dell’utente)",
+    "Extremwerte": "Valori estremi",
+    "Gesamtsteifigkeitsmatrix (kN, m)": "Matrice di [Steifigkeit:sg] globale (kN, m)",
+    "Gesamtsteifigkeitsmatrix und Gleichungssystem":
+        "Matrice di [Steifigkeit:sg] globale e sistema di equazioni",
+    "Gleichgewichtsprobe (Moment um den Ursprung)":
+        "Controllo dell’[Gleichgewicht:sg] ([Moment:sg] rispetto all’origine)",
+    (
+        "Grösste Durchbiegung gegen die Sehne eines Stabs: {w.stab}, {zeichen} = {w_wert:.2f} mm "
+        "bei x = {w.x:.2f} m."):
+        (
+            "[Durchbiegung:Sg] massima rispetto alla corda di [Stab:un]: {w.stab}, {zeichen} = "
+            "{w_wert:.2f} mm a x = {w.x:.2f} m."),
+    "Je Zeile eine erste Spalte.": "Una prima colonna per riga.",
+    (
+        "Kein Stab – es gibt nichts zu rechnen. Eine Linie wird zum Stab, sobald sie Querschnitt "
+        "und Material hat."):
+        (
+            "[Stab:Nessun] – non c’è nulla da calcolare. Una linea diventa [Stab:un] appena ha "
+            "[Querschnitt:un] e [Material:un]."),
+    "Keine Beiwerte – die Kombination ist leer.": "Nessun coefficiente – la combinazione è vuota.",
+    (
+        "Knotenlast am Knoten {last.knoten} (Fall «{fall.name}»): dort ist kein Stab, der sie "
+        "aufnimmt."):
+        (
+            "[Last:Sg] nodale [Knoten:nel] {last.knoten} (caso «{fall.name}»): lì non c’è "
+            "[Stab:nessun] che lo riprenda."),
+    "Kombination «{name}»": "Combinazione «{name}»",
+    "Kürzere Seite": "Lato più corto",
+    "Kürzere Seite des Flanschs": "Lato più corto [Flansch:del]",
+    "Kürzere Seite des Stegs": "Lato più corto [Steg:del]",
+    "Kürzere Seite eines Flanschs": "Lato più corto di [Flansch:un]",
+    "Lagerkräfte, auf das Tragwerk": "[Auflagerkraft:Pl], agenti [Tragwerk:sul]",
+    "Lastvektor (kN, kNm) und Lösung (m, rad)":
+        "Vettore dei [Last:pl] (kN, kNm) e soluzione (m, rad)",
+    "Längere Seite": "Lato più lungo",
+    "Längere Seite des Flanschs": "Lato più lungo [Flansch:del]",
+    "Längere Seite des Stegs": "Lato più lungo [Steg:del]",
+    "Längere Seite eines Flanschs": "Lato più lungo di [Flansch:un]",
+    "Mittlere Breite": "Larghezza media",
+    (
+        "Moment am Knoten {last.knoten} (Fall «{fall.name}»): alle Stäbe sind dort gelenkig "
+        "angeschlossen, nichts nimmt es auf."):
+        (
+            "[Moment:Sg] [Knoten:nel] {last.knoten} (caso «{fall.name}»): tutte [Stab:i] vi sono "
+            "incernierate, nulla lo riprende."),
+    "Schnittgrössen an den Stabenden": "[Schnittgrösse:Pl] alle estremità [Stab:dei]",
+    "Schnittgrössen aus den Kräften an den Stabenden":
+        "[Schnittgrösse:Pl] dalle forze alle estremità [Stab:del]",
+    "Schnittgrössen in den Achsen des Stabs": "[Schnittgrösse:Pl] [Achse:nei] [Stab:del]",
+    "Stabquerschnitte": "[Querschnitt:Pl] [Stab:dei]",
+    (
+        "Steifigkeit: E_cm und G_cm des Betons, E_a und G_a des Baustahls oder E und G eines "
+        "eigenen Materials, am ungerissenen Querschnitt ohne Bewehrung und ohne Schubverformung. "
+        "Bei einem Querschnitt aus einer Platte oder Querschnittsanalyse wahlweise sein E_eq bei N"
+        " und M, eine Sekantensteifigkeit (SIA 262:2025, 4.1.4.1.2): es gilt für EA, EI_y und "
+        "EI_z, die Torsion behält G_cm. y und z gelten als Hauptachsen des Querschnitts; das "
+        "Deviationsmoment einer Querschnittsanalyse bleibt aussen vor, ab {kopplung:.0f} % von "
+        "min(I_y; I_z) mit einem Hinweis (beides nach Vorgabe, nicht nachgeschlagen). Die Torsion "
+        "nach St. Venant, ohne Wölbkrafttorsion und ohne den Abstand von Schubmittelpunkt und "
+        "Schwerpunkt (nach Vorgabe, nicht nachgeschlagen). Beim Beton ungerissen auch die Torsion:"
+        " Abminderungen für Risse und Kriechen lässt die Norm zu, sie können aber günstig oder "
+        "ungünstig wirken (SIA 262:2025, 4.1.4.1.3). Gleichgewicht am unverformten System (Theorie"
+        " 1. Ordnung): das gilt, solange die Wirkungen 2. Ordnung klein bleiben (4.1.3.2.2); "
+        "Kippen und Knicken sind nachzuweisen."):
+        (
+            "[Steifigkeit:Sg]: E_cm e G_cm [Beton:del], E_a e G_a [Baustahl:del] o E e G di "
+            "[Material:un] proprio, sulla [Querschnitt:sg] non fessurata senza [Bewehrung:sg] e "
+            "senza [Verformung:sg] da [Schub:sg]. Per [Querschnitt:un] da [Platte:un] o da "
+            "[Querschnittsanalyse:un], a scelta il suo E_eq con N e M, una [Steifigkeit:sg] "
+            "secante (SIA 262:2025, 4.1.4.1.2): vale per EA, EI_y e EI_z, [Torsion:il] mantiene "
+            "G_cm. y e z sono assunti come [Achse:pl] principali [Querschnitt:del]; [Moment:il] "
+            "centrifugo di [Querschnittsanalyse:un] è trascurato, con [Hinweis:un] da "
+            "{kopplung:.0f} % di min(I_y; I_z) (entrambi per impostazione, non verificato "
+            "[Norm:nel]). [Torsion:Il] secondo de Saint-Venant, senza [Torsion:sg] da ingobbamento"
+            " e senza la distanza tra centro di [Schub:sg] e [Schwerpunkt:sg] (per impostazione, "
+            "non verificato [Norm:nel]). Per [Beton:il], anche [Torsion:il] è non fessurata: "
+            "[Norm:il] ammette riduzioni per [Riss:i] e [Kriechen:il], ma possono agire in modo "
+            "favorevole o sfavorevole (SIA 262:2025, 4.1.4.1.3). [Gleichgewicht:Sg] sul sistema "
+            "indeformato (teoria del 1° ordine): vale finché gli effetti del 2° ordine restano "
+            "piccoli (4.1.3.2.2); [Kippen:il] e [Knicken:il] vanno verificati."),
+    "Steifigkeitsmatrix eines Stabs, in seinen Achsen":
+        "Matrice di [Steifigkeit:sg] di [Stab:un], nei suoi [Achse:pl]",
+    "Steifigkeitsmatrix eines ebenen Stabs, in seinen Achsen":
+        "Matrice di [Steifigkeit:sg] di [Stab:un] piana, nei suoi [Achse:pl]",
+    "Steifigkeitsmethode": "[Verfahren:Sg] degli [Verschiebung:pl]",
+    "Stellen aus dem Balkensystem": "Punti [Balkensystem:dal]",
+    "T-Querschnitt": "[Querschnitt:Sg] a T",
+    "Um mindestens eine Achse hält dort nichts die Drehung; sie ist gestrichen und null gesetzt.":
+        (
+            "Attorno ad almeno un [Achse:sg] nulla vi trattiene [Verdrehung:il]; è eliminata e "
+            "posta a zero."),
+    "Umfang der Mittellinie": "Perimetro della linea media",
+    (
+        "V_z = dM_y/dx und V_y = dM_z/dx gelten, wo kein verteiltes Moment liegt. M_z zieht wie "
+        "M_y an der Faser auf der positiven Seite seiner Achse (nach Vorgabe, nicht "
+        "nachgeschlagen)."):
+        (
+            "V_z = dM_y/dx e V_y = dM_z/dx valgono dove non agisce [Moment:nessun] distribuito. "
+            "Come M_y, M_z tende la fibra sul lato positivo del suo [Achse:sg] (per impostazione, "
+            "non verificato [Norm:nel])."),
+    "Verschiebungen der Knoten": "[Verschiebung:Pl] [Knoten:dei]",
+    "Von den Achsen des Systems in die des Stabs":
+        "Dagli [Achse:pl] del sistema a quelli [Stab:del]",
+    "Zeile {i}: die erste Spalte {m} liegt nicht vor der Diagonale.":
+        "Riga {i}: la prima colonna {m} non si trova prima della diagonale.",
+    "beide": "entrambi",
+    "den Stab": "[Stab:il]",
+    "die Last reicht von {von:g} bis {bis:g} m, der Stab ist aber {L:.3f} m lang.":
+        "[Last:il] va da {von:g} a {bis:g} m, ma [Stab:il] è lunga {L:.3f} m.",
+    "die Last steht bei {von:g} m, der Stab ist aber {L:.3f} m lang.":
+        "[Last:il] si trova a {von:g} m, ma [Stab:il] è lunga {L:.3f} m.",
+    "ein Teil": "una parte",
+    "frei": "libero",
+    "kleinst": "minimo",
+    "nicht bestimmbar": "non determinabile",
+    "quer": "trasversale",
+    "quer y": "trasversale y",
+    "quer z": "trasversale z",
+    "von der Mittellinie umschlossene Fläche": "area racchiusa dalla linea media",
+    "{k.beschreibung}, «{m.name}» (von Hand)": "{k.beschreibung}, «{m.name}» (inserimento manuale)",
+    "{k.beschreibung}, «{self.name}» (Bruttoquerschnitt der {self.herkunft})":
+        "{k.beschreibung}, «{self.name}» ([Querschnitt:sg] lorda di {self.herkunft})",
+    "{k.beschreibung}, «{self.name}» (von Hand)":
+        "{k.beschreibung}, «{self.name}» (inserimento manuale)",
+    "{lager.name} am Knoten {lager.knoten}: dort ist kein Stab – das Lager hält nichts.":
+        (
+            "{lager.name} [Knoten:nel] {lager.knoten}: lì non c’è [Stab:nessun] – [Lager:il] non "
+            "trattiene nulla."),
+    "{n} Unbekannte.": "{n} {n:incognita|incognite}.",
+    "{n} Unbekannte: {liste}.": "{n} {n:incognita|incognite}: {liste}.",
+    "{ort.stab} bei {ort.stelle:.3f} m": "{ort.stab} a {ort.stelle:.3f} m",
+    "{s.beschreibung}, «{name}» aus {m.name}": "{s.beschreibung}, «{name}» in {m.name}",
+    "{s.beschreibung}, «{name}» mit E_eq": "{s.beschreibung}, «{name}» con E_eq",
+    "{s1.name} und {s2.name} kreuzen sich ohne Knoten – sie sind dort nicht verbunden.":
+        "{s1.name} e {s2.name} si incrociano senza [Knoten:sg] – lì non sono collegate.",
+    "{stab_.name} hat die Länge null.": "{stab_.name} ha lunghezza nulla.",
+    (
+        "{stab_.name} ist kein Stab: eine Last darauf trägt nichts. Die Linie braucht Querschnitt "
+        "und Material."):
+        (
+            "{stab_.name} non è [Stab:un]: [Last:un] su di essa non porta nulla. La linea ha "
+            "bisogno di [Querschnitt:un] e di [Material:un]."),
+    (
+        "{stab_.name}, Lastfall «{fall.name}»: das Moment um die Stabachse hat keinen Halt. Mit "
+        "Gelenken an beiden Enden trägt der Stab keine Torsion."):
+        (
+            "{stab_.name}, [Lastfall:sg] «{fall.name}»: [Moment:il] attorno [Achse:al] [Stab:del] "
+            "non è trattenuto. Con [Gelenk:pl] a entrambe le estremità, [Stab:il] non porta "
+            "[Torsion:nessun]."),
+    "{stab_.name}, Lastfall «{fall.name}»: {teil}":
+        "{stab_.name}, [Lastfall:sg] «{fall.name}»: {teil}",
+    "{stab_.name}: der Knoten «{knoten}» fehlt.": "{stab_.name}: manca [Knoten:il] «{knoten}».",
+    (
+        "{stab_.name}: die Bettung ist so steif, dass {teile} Stücke nötig wären; gerechnet mit "
+        "{hoechstens}. Die Biegelinie ist dort nur genähert."):
+        (
+            "{stab_.name}: [Bettung:il] è così rigida che servirebbero {teile} pezzi; calcolato "
+            "con {hoechstens}. La linea elastica vi è solo approssimata."),
+    "{stab_.name}: ein federndes Linienlager braucht einen Stab, der darauf liegt.":
+        "{stab_.name}: [Auflager:un] lineare elastico ha bisogno di [Stab:un] che vi poggi.",
+    "→ waagrecht": "→ orizzontale",
+    "↓ senkrecht": "↓ verticale",
 }

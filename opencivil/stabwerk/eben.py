@@ -55,8 +55,8 @@ class Lastrichtung(Wahl):
     @property
     def beschriftung(self) -> str:
         return {
-            Lastrichtung.SENKRECHT: "↓ senkrecht",
-            Lastrichtung.WAAGRECHT: "→ waagrecht",
+            Lastrichtung.SENKRECHT: T("↓ senkrecht"),
+            Lastrichtung.WAAGRECHT: T("→ waagrecht"),
             Lastrichtung.QUER: T("quer zum Stab"),
             Lastrichtung.LAENGS: T("längs zum Stab"),
         }[self]

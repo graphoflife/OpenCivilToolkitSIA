@@ -206,67 +206,67 @@ RAUM = Art(
     drehungen=tuple(zip("xyz", ACHSEN)),
     raeumlich=True,
     steifigkeiten=("EA", "EI_y", "EI_z", "GI_T"),
-    ohne_steifigkeit="Dehn-, Biege- und Torsionssteifigkeit müssen grösser als null sein.",
+    ohne_steifigkeit=T("Dehn-, Biege- und Torsionssteifigkeit müssen grösser als null sein."),
     gelenk="θ_{achse}({stab}, {ende})",
     achsen=st3.achsen,
     im_raum=lambda system: system,
     schnittgroessen=SCHNITTGROESSEN,
     durchbiegungen=("f_y", "f_z"),
     stabwinkel=(r"\beta", lambda stab, richtung: stab.drehung),
-    linienlager=(("quer y", "quer_y"), ("quer z", "quer_z"), (T("längs"), "laengs")),
+    linienlager=((T("quer y"), "quer_y"), (T("quer z"), "quer_z"), (T("längs"), "laengs")),
     saetze=Saetze(
         annahme=(
-            "Steifigkeit: E_cm und G_cm des Betons, E_a und G_a des Baustahls oder E und G "
-            "eines eigenen Materials, am ungerissenen Querschnitt ohne Bewehrung und ohne "
-            "Schubverformung. Bei einem Querschnitt aus einer Platte oder Querschnittsanalyse "
-            "wahlweise sein E_eq bei N und M, eine Sekantensteifigkeit (SIA 262:2025, "
-            "4.1.4.1.2): es gilt für EA, EI_y und EI_z, die Torsion behält G_cm. y und z gelten "
-            "als Hauptachsen des Querschnitts; das Deviationsmoment einer Querschnittsanalyse "
-            f"bleibt aussen vor, ab {100 * KOPPLUNG:.0f} % von min(I_y; I_z) mit einem "
-            "Hinweis (beides nach Vorgabe, nicht nachgeschlagen). Die Torsion "
-            "nach St. Venant, ohne Wölbkrafttorsion und ohne den "
-            "Abstand von Schubmittelpunkt und Schwerpunkt (nach Vorgabe, nicht nachgeschlagen). "
-            "Beim Beton ungerissen auch die Torsion: Abminderungen für Risse und Kriechen "
-            "lässt die Norm zu, sie können aber günstig oder ungünstig wirken (SIA 262:2025, "
-            "4.1.4.1.3). Gleichgewicht am unverformten System (Theorie 1. Ordnung): das gilt, "
-            "solange die Wirkungen 2. Ordnung klein bleiben (4.1.3.2.2); Kippen und Knicken "
-            "sind nachzuweisen."),
+            T("Steifigkeit: E_cm und G_cm des Betons, E_a und G_a des Baustahls oder E und G "
+              "eines eigenen Materials, am ungerissenen Querschnitt ohne Bewehrung und ohne "
+              "Schubverformung. Bei einem Querschnitt aus einer Platte oder Querschnittsanalyse "
+              "wahlweise sein E_eq bei N und M, eine Sekantensteifigkeit (SIA 262:2025, "
+              "4.1.4.1.2): es gilt für EA, EI_y und EI_z, die Torsion behält G_cm. y und z gelten"
+              " als Hauptachsen des Querschnitts; das Deviationsmoment einer Querschnittsanalyse "
+              "bleibt aussen vor, ab {kopplung:.0f} % von min(I_y; I_z) mit einem Hinweis (beides"
+              " nach Vorgabe, nicht nachgeschlagen). Die Torsion nach St. Venant, ohne "
+              "Wölbkrafttorsion und ohne den Abstand von Schubmittelpunkt und Schwerpunkt (nach "
+              "Vorgabe, nicht nachgeschlagen). Beim Beton ungerissen auch die Torsion: "
+              "Abminderungen für Risse und Kriechen lässt die Norm zu, sie können aber günstig "
+              "oder ungünstig wirken (SIA 262:2025, 4.1.4.1.3). Gleichgewicht am unverformten "
+              "System (Theorie 1. Ordnung): das gilt, solange die Wirkungen 2. Ordnung klein "
+              "bleiben (4.1.3.2.2); Kippen und Knicken sind nachzuweisen.", kopplung=100 * KOPPLUNG)),
         durchbiegung=(
-            "Die Durchbiegungen f_y und f_z misst jeder Stab gegen die Gerade zwischen "
-            "seinen Enden, in y und z seiner Achsen. Die Norm misst gegenüber den "
-            "Auflagern (SIA 262:2025, 4.4.3.1.1): dasselbe nur, wo ein Stab von Auflager zu "
-            "Auflager reicht. Und sie gelten kurzzeitig am ungerissenen Querschnitt; Risse "
-            "und Kriechen fehlen."),
+            T("Die Durchbiegungen f_y und f_z misst jeder Stab gegen die Gerade zwischen seinen "
+              "Enden, in y und z seiner Achsen. Die Norm misst gegenüber den Auflagern (SIA "
+              "262:2025, 4.4.3.1.1): dasselbe nur, wo ein Stab von Auflager zu Auflager reicht. "
+              "Und sie gelten kurzzeitig am ungerissenen Querschnitt; Risse und Kriechen fehlen.")),
         stab=(
-            Ansatz(st3.ZERLEGUNG_LATEX, "Ein Stab im Raum: drei ebene Stäbe",
+            Ansatz(st3.ZERLEGUNG_LATEX, T("Ein Stab im Raum: drei ebene Stäbe"),
                    "Zerlegung eines Stabs im Raum"),
-            Ansatz(st.STEIFIGKEIT_LATEX, "Steifigkeitsmatrix eines ebenen Stabs, in seinen Achsen",
+            Ansatz(st.STEIFIGKEIT_LATEX, T("Steifigkeitsmatrix eines ebenen Stabs, in seinen "
+                                           "Achsen"),
                    "Steifigkeitsmatrix eines Stabs"),
-            Ansatz(st3.DREHUNG_LATEX, "Von den Achsen des Systems in die des Stabs",
+            Ansatz(st3.DREHUNG_LATEX, T("Von den Achsen des Systems in die des Stabs"),
                    "Achsen eines Stabs im Raum",
-                   "Der Drehwinkel β dreht y und z des Stabs im Rechtssinn um seine x-Achse. Bei "
-                   "einem lotrechten Stab ist y vor der Drehung die Achse −Y des Systems."),
+                   T("Der Drehwinkel β dreht y und z des Stabs im Rechtssinn um seine x-Achse. "
+                     "Bei einem lotrechten Stab ist y vor der Drehung die Achse −Y des Systems.")),
         ),
-        bettung="Bettung eines Stabs, je Ebene quer und längs",
-        lasten="Arbeitsgleiche Knotenkräfte der Lasten, je Ebene",
-        gelenk=("Ein Gelenk löst am Stabende alle drei Momente, wie ein Kugelgelenk (nach "
-                "Vorgabe, nicht nachgeschlagen): das Stabende bekommt eigene Drehungen als "
-                "Unbekannte. Mit Gelenken an beiden Enden trägt ein Stab keine Torsion."),
-        unbestimmt=("Um mindestens eine Achse hält dort nichts die Drehung; sie ist gestrichen "
-                    "und null gesetzt."),
+        bettung=T("Bettung eines Stabs, je Ebene quer und längs"),
+        lasten=T("Arbeitsgleiche Knotenkräfte der Lasten, je Ebene"),
+        gelenk=(T("Ein Gelenk löst am Stabende alle drei Momente, wie ein Kugelgelenk (nach "
+                  "Vorgabe, nicht nachgeschlagen): das Stabende bekommt eigene Drehungen als "
+                  "Unbekannte. Mit Gelenken an beiden Enden trägt ein Stab keine Torsion.")),
+        unbestimmt=(T("Um mindestens eine Achse hält dort nichts die Drehung; sie ist gestrichen "
+                      "und null gesetzt.")),
         staebe_mit_matrix=2,
         stabmatrix=lambda k: k,
         verlauf=(
             Ansatz(r"\sigma = \frac{N}{A} + \frac{M_y \cdot z}{I_y} + \frac{M_z \cdot y}{I_z} "
                    r"\qquad V_z = \frac{\mathrm{d}M_y}{\mathrm{d}x} \qquad "
                    r"V_y = \frac{\mathrm{d}M_z}{\mathrm{d}x}",
-                   "Schnittgrössen in den Achsen des Stabs", "Schnittgrössen eines Stabs im Raum",
-                   "V_z = dM_y/dx und V_y = dM_z/dx gelten, wo kein verteiltes Moment liegt. M_z "
-                   "zieht wie M_y an der Faser auf der positiven Seite seiner Achse (nach Vorgabe, "
-                   "nicht nachgeschlagen)."),
+                   T("Schnittgrössen in den Achsen des Stabs"),
+                   "Schnittgrössen eines Stabs im Raum",
+                   T("V_z = dM_y/dx und V_y = dM_z/dx gelten, wo kein verteiltes Moment liegt. "
+                     "M_z zieht wie M_y an der Faser auf der positiven Seite seiner Achse (nach "
+                     "Vorgabe, nicht nachgeschlagen).")),
             Ansatz(r"w'' = -\frac{M_y}{EI_y} \qquad v'' = -\frac{M_z}{EI_z} \qquad "
                    r"u' = \frac{N}{EA} \qquad \theta_x' = \frac{T}{GI_T}",
-                   "Biegelinien, Längsverschiebung und Verdrillung",
+                   T("Biegelinien, Längsverschiebung und Verdrillung"),
                    "Biegelinie eines Stabs im Raum"),
         ),
     ),
@@ -278,14 +278,14 @@ EBENE = Art(
     drehungen=(("", (0.0, -1.0, 0.0)),),
     raeumlich=False,
     steifigkeiten=("EA", "EI_y"),
-    ohne_steifigkeit="Dehn- und Biegesteifigkeit müssen grösser als null sein.",
+    ohne_steifigkeit=T("Dehn- und Biegesteifigkeit müssen grösser als null sein."),
     gelenk="φ({stab}, {ende})",
     achsen=lambda a, b, drehung: st3.achsen_eben(a, b),
     im_raum=eben.im_raum,
     schnittgroessen=("N", "V", "M"),
     durchbiegungen=("w",),
     stabwinkel=(r"\alpha", lambda stab, richtung: math.atan2(richtung[2], richtung[0])),
-    linienlager=(("quer", "quer_z"), (T("längs"), "laengs")),
+    linienlager=((T("quer"), "quer_z"), (T("längs"), "laengs")),
     saetze=Saetze(
         annahme=(
             T("Steifigkeit: E_cm des Betons, E_a des Baustahls oder das E eines eigenen "
@@ -298,24 +298,24 @@ EBENE = Art(
               "4.3.7 nachzuweisen; eine Schiefstellung nach 4.1.3.2.3, (17) lässt sich als "
               "waagrechte Last ansetzen.")),
         durchbiegung=(
-            "Die Durchbiegung w misst jeder Stab gegen die Gerade zwischen seinen Enden. "
-            "Die Norm misst gegenüber den Auflagern (SIA 262:2025, 4.4.3.1.1), beim "
-            "Kragarm über die doppelte Länge (SIA 260:2013, 1.2.2): dasselbe nur, wo ein "
-            "Stab von Auflager zu Auflager reicht – ein Knoten im Feld oder ein Kragarm "
-            "geben hier weniger. Und w gilt kurzzeitig am ungerissenen Querschnitt, die "
-            "untere Grenze (SIA 262:2025, 4.4.3.2.2); Risse und Kriechen fehlen."),
+            T("Die Durchbiegung w misst jeder Stab gegen die Gerade zwischen seinen Enden. Die "
+              "Norm misst gegenüber den Auflagern (SIA 262:2025, 4.4.3.1.1), beim Kragarm über "
+              "die doppelte Länge (SIA 260:2013, 1.2.2): dasselbe nur, wo ein Stab von Auflager "
+              "zu Auflager reicht – ein Knoten im Feld oder ein Kragarm geben hier weniger. Und w"
+              " gilt kurzzeitig am ungerissenen Querschnitt, die untere Grenze (SIA 262:2025, "
+              "4.4.3.2.2); Risse und Kriechen fehlen.")),
         stab=(
-            Ansatz(st.STEIFIGKEIT_LATEX, "Steifigkeitsmatrix eines Stabs, in seinen Achsen",
+            Ansatz(st.STEIFIGKEIT_LATEX, T("Steifigkeitsmatrix eines Stabs, in seinen Achsen"),
                    "Steifigkeitsmatrix eines Stabs"),
-            Ansatz(st.DREHUNG_LATEX, "Von den Achsen des Systems in die des Stabs",
+            Ansatz(st.DREHUNG_LATEX, T("Von den Achsen des Systems in die des Stabs"),
                    "Drehung in die Achsen des Stabs"),
         ),
-        bettung="Bettung eines Stabs, quer und längs",
-        lasten="Arbeitsgleiche Knotenkräfte der Lasten auf einem Stab",
-        gelenk=("Ein Gelenk gibt dem Stabende eine eigene Drehung als Unbekannte; der Knoten "
-                "dreht sich unabhängig davon."),
-        unbestimmt=("Alle Stäbe sind dort gelenkig angeschlossen; die Drehung ist gestrichen und "
-                    "null gesetzt."),
+        bettung=T("Bettung eines Stabs, quer und längs"),
+        lasten=T("Arbeitsgleiche Knotenkräfte der Lasten auf einem Stab"),
+        gelenk=(T("Ein Gelenk gibt dem Stabende eine eigene Drehung als Unbekannte; der Knoten "
+                  "dreht sich unabhängig davon.")),
+        unbestimmt=(T("Alle Stäbe sind dort gelenkig angeschlossen; die Drehung ist gestrichen "
+                      "und null gesetzt.")),
         staebe_mit_matrix=6,
         stabmatrix=lambda k: st3.eben_matrix(k, st3.EBENE_Z),
         verlauf=(
@@ -323,10 +323,10 @@ EBENE = Art(
                    r"\frac{\mathrm{d}N}{\mathrm{d}x} = -p_x \qquad "
                    r"\frac{\mathrm{d}V}{\mathrm{d}x} = p_y "
                    r"\qquad \frac{\mathrm{d}M}{\mathrm{d}x} = V - m",
-                   "Schnittgrössen aus den Kräften an den Stabenden",
+                   T("Schnittgrössen aus den Kräften an den Stabenden"),
                    "Schnittgrössen längs eines Stabs"),
             Ansatz(r"v'' = \frac{M}{EI} \qquad u' = \frac{N}{EA}",
-                   "Biegelinie und Längsverschiebung", "Biegelinie eines Stabs"),
+                   T("Biegelinie und Längsverschiebung"), "Biegelinie eines Stabs"),
         ),
     ),
     # In der Ebene heissen die Groessen eines Stabs wie von Hand: z liegt auf

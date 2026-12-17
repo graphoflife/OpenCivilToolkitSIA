@@ -120,7 +120,7 @@ class Richtung(Wahl):
     @property
     def beschriftung(self) -> str:
         return {
-            Richtung.SENKRECHT: "↓ senkrecht",
+            Richtung.SENKRECHT: T("↓ senkrecht"),
             Richtung.X: "in x",
             Richtung.Y: "in y",
             Richtung.Z: "in z",
