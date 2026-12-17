@@ -634,7 +634,7 @@ class HolzPlastisch(Holzgesetz):
 
     NAME = "Elastisch-plastische Beziehung des Holzes"
     WORT = "Holz, auf Druck elastisch-plastisch"
-    REFERENZ = T("SIA 265:2012, 3.1.2.2 – die Grenzstauchung nach Vorgabe")
+    REFERENZ = "SIA 265:2012, 3.1.2.2 – die Grenzstauchung nach Vorgabe"
     ROLLEN = ("f_t", "f_c", "E", "eps_cu")
 
     eps_cu: float

@@ -1,5 +1,5 @@
 ---
-erzeugt: 40026e942fd0
+erzeugt: ffd824f568ab
 art: modul
 tags: [modul]
 ---
@@ -193,6 +193,7 @@ Wie eine Stellung im Katalog heisst: ihr Wert – ja und nein wie in JavaScript.
 - [[opencivil.core.einheiten]]
 - [[opencivil.core.protokoll]]
 - [[opencivil.core.sprache]]
+- [[opencivil.core.sprache.normstelle]]
 - [[opencivil.core.wert]]
 
 ## Gebraucht von

@@ -1,5 +1,5 @@
 ---
-erzeugt: 7c3d760c801b
+erzeugt: 5cedafc00aa4
 art: modul
 tags: [modul]
 ---
@@ -93,6 +93,7 @@ Ein Erzeugnis einer Sorte: Art, ⌀ in mm, Fläche in mm², Bezeichnung und sein
 - [[opencivil.bewehrungssuche]]
 - [[opencivil.core.nachweis]]
 - [[opencivil.core.sprache]]
+- [[opencivil.core.sprache.normstelle]]
 - [[opencivil.core.wahl]]
 - [[opencivil.decke.modell]]
 - [[opencivil.decke.schnitt]]

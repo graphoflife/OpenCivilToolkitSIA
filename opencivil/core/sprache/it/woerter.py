@@ -1288,3 +1288,29 @@ WOERTER: Dict[str, Wort] = {
                    "multimodale dello spettro di risposta»)"),
         unsicher="Für einen Ablauf «procedimento» (m) oder «procedura» (f)."),
 }
+
+
+#: Die Wörter und Wendungen einer Normstelle
+#: (:mod:`opencivil.core.sprache.normstelle`), je nach dem deutschen.
+NORMSTELLE: Dict[str, str] = {
+    "nach Vorgabe, nicht nachgeschlagen": "per impostazione, non verificato nella norma",
+    "nach Vorgabe": "per impostazione",
+    "die Grenzdehnung nach Vorgabe": "la deformazione limite per impostazione",
+    "als Grenzdehnung nach Vorgabe": "come deformazione limite per impostazione",
+    "die Grenzstauchung nach Vorgabe": "l’accorciamento limite per impostazione",
+    "die Grenze nach Vorgabe": "il limite per impostazione",
+    "Untergrenze 1 nach Vorgabe": "limite inferiore 1 per impostazione",
+    "Tabellen": "tabelle",
+    "Tabelle": "tabella",
+    "Figur": "figura",
+    "Bild": "figura",
+    "Kap.": "cap.",
+    "Gl.": "eq.",
+    "Anhang": "allegato",
+    "Abschnitt": "sezione",
+    "Folie": "diapositiva",
+    "Buch": "Libro",
+    "und": "e",
+    "bis": "a",
+    "mit": "con",
+}

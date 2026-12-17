@@ -62,7 +62,7 @@ from opencivil.core.berechnung import Ausfuehrung, Eingaben, Prozedur
 from opencivil.core.einheiten import KN_PRO_M, MM, N_PRO_MM2, Groesse, fest
 from opencivil.core.latex import Mathe
 from opencivil.core.protokoll import Protokoll, Zwischenwerte
-from opencivil.core.sprache import T
+from opencivil.core.sprache import Normstelle, T
 from opencivil.core.wert import Wert, WertDef, kennung_aus
 from opencivil.querschnitt.abtrennen import Abgetrennt, Schnitt
 from opencivil.querschnitt.analyse import Querschnittsanalyse
@@ -85,7 +85,7 @@ PSI = Zugseite.UNTEN.psi
 _MM = MM.faktor
 
 #: Woher die Regel kommt: keine Norm nennt sie (siehe Dateikopf).
-VORGABE = T("nach Vorgabe, nicht nachgeschlagen")
+VORGABE = Normstelle("nach Vorgabe, nicht nachgeschlagen")
 
 #: Warum es zu einem Fall kein ``v`` gibt, wo der Querschnitt ihn nicht aufnimmt.
 KEINE_LAGE = (T("Zu N und M gibt es keine Gleichgewichtslage: der Querschnitt nimmt sie nicht auf."))

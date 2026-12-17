@@ -1,5 +1,5 @@
 ---
-erzeugt: cb25f64c5c62
+erzeugt: bc62c18d8f31
 art: modul
 tags: [modul]
 ---
@@ -614,6 +614,7 @@ so von selbst übersetzt an. Der deutsche bleibt erreichbar
 - [[opencivil.core.einheiten]]
 - [[opencivil.core.latex]]
 - [[opencivil.core.sprache]]
+- [[opencivil.core.sprache.normstelle]]
 - [[opencivil.core.wert]]
 
 ## Gebraucht von

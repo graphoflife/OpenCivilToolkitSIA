@@ -1,5 +1,5 @@
 ---
-erzeugt: a16d44a175bd
+erzeugt: cf6799809e3f
 art: modul
 tags: [modul]
 ---
@@ -189,7 +189,7 @@ Ein Fall in jedem Schnitt – ohne Schubfluss der Grund, sonst nichts.
 - `DX = 0.01` – Wie weit der zweite Zustand laengs des Bauteils vom ersten liegt, in m – nach Vorgabe, nicht nachgeschlagen (siehe Dateikopf).
 - `PSI = Zugseite.UNTEN.psi` – Die Nulllinie waagrecht, positives Moment zieht unten: so ist das Moment der Fasern `M_y`.
 - `_MM = MM.faktor` – Was in mm steht, in m.
-- `VORGABE = T('nach Vorgabe, nicht nachgeschlagen')` – Woher die Regel kommt: keine Norm nennt sie (siehe Dateikopf).
+- `VORGABE = Normstelle('nach Vorgabe, nicht nachgeschlagen')` – Woher die Regel kommt: keine Norm nennt sie (siehe Dateikopf).
 - `KEINE_LAGE = T('Zu N und M gibt es keine Gleichgewichtslage: der Querschnitt nimmt…` – Warum es zu einem Fall kein `v` gibt, wo der Querschnitt ihn nicht aufnimmt.
 
 ## Braucht

@@ -1,5 +1,5 @@
 ---
-erzeugt: 576472430690
+erzeugt: d55075882cc2
 art: modul
 tags: [modul]
 ---
@@ -220,6 +220,7 @@ hierher.
 - [[opencivil.core.latex]]
 - [[opencivil.core.protokoll]]
 - [[opencivil.core.sprache]]
+- [[opencivil.core.sprache.normstelle]]
 - [[opencivil.core.wert]]
 - [[opencivil.material.arten]]
 - [[opencivil.material.basis]]

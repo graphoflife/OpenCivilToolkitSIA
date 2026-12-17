@@ -36,7 +36,7 @@ from opencivil.core import latex as tex
 from opencivil.core.einheiten import (
     EINHEITSLOS, KN, KNM, MM, MM2, N_PRO_MM2, PRO_M, PROMILLE, Einheit, Groesse,
 )
-from opencivil.core.sprache import T, auf
+from opencivil.core.sprache import T, auf, normstelle
 from opencivil.core.wert import Wert, WertDef
 
 
@@ -220,6 +220,10 @@ class GleichungBlock(Block):
 
     kurz: Optional[Kurz] = None
     """Was die Formel in der Kurzform des Nachweises ist (:class:`Kurz`)."""
+
+    def __post_init__(self) -> None:
+        # Am Ausgang mit den Wörtern in der Sprache der Seite (:func:`uebersetzt`).
+        self.referenz = normstelle(self.referenz)
 
 
 @dataclass

@@ -28,7 +28,7 @@ from enum import Enum
 from typing import Optional
 
 from opencivil.core.einheiten import EINHEITSLOS, Einheit, Groesse, fest
-from opencivil.core.sprache import T
+from opencivil.core.sprache import T, normstelle
 
 
 def kennung_aus(text: str) -> str:
@@ -223,7 +223,8 @@ class Wert:
 
     @property
     def referenz(self) -> str:
-        return self.definition.referenz
+        """Die Normstelle, am Ausgang mit den Wörtern in der Sprache der Seite."""
+        return normstelle(self.definition.referenz)
 
     def in_einheit(self, ziel: Einheit) -> float:
         return self.groesse.in_einheit(ziel)

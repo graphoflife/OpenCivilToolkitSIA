@@ -1,5 +1,5 @@
 ---
-erzeugt: 7af7bf8c9f37
+erzeugt: 48c368030cdd
 art: verzeichnis
 tags: [verzeichnis]
 ---
@@ -59,6 +59,7 @@ Je Modul der Bibliothek `opencivil` eine Seite, aus seinen Docstrings: was es ve
       - [[opencivil.core.sprache.it.saetze]] – die Sätze auf Italienisch, je Gebiet ein Teil.
         - [[opencivil.core.sprache.it.woerter]] – die Fachbegriffe auf Italienisch.
       - [[opencivil.core.sprache.lexikon]] – die Fachbegriffe, damit jeder Satz
+      - [[opencivil.core.sprache.normstelle]] – eine Normstelle in der Sprache der Seite.
       - [[opencivil.core.sprache.teile]] – die Sätze einer Sprache, aus ihren Teilen.
       - [[opencivil.core.sprache.text]] – ein Satz, der deutsch ist und weiss, wie
     - [[opencivil.core.suche]] – wo eine steigende Funktion null wird.

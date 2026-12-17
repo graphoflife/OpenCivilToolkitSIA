@@ -42,7 +42,7 @@ from opencivil.core.berechnung import Eingabebezug, Eingaben
 from opencivil.core.einheiten import fest
 from opencivil.core.latex import Mathe, als_text, formeltext
 from opencivil.core.protokoll import Protokoll, Zwischenwerte
-from opencivil.core.sprache import T, aufgezaehlt
+from opencivil.core.sprache import T, aufgezaehlt, normstelle
 from opencivil.core.wert import Wert
 from opencivil.material.arten import rollen
 from opencivil.material.basis import Baustoffart
@@ -262,7 +262,7 @@ def klasse_text(klasse: int) -> str:
 def _zeile(z: Blechzustand) -> List:
     rohr = z.blech.halterung is Halterung.ROHR
     tabelle = z.tabelle or f"SIA 263, {z.blech.halterung.tabelle}" + (", D/t" if rohr else "")
-    return [z.name, tabelle,
+    return [z.name, normstelle(tabelle),
             Mathe(rf"{fest(z.blech.c, 1)}/{fest(z.blech.t, 1)} = {fest(z.schlankheit, 1)}"),
             Mathe("–" if rohr else fest(z.alpha, 2)),
             Mathe(" / ".join("–" if math.isinf(g) else fest(g, 1) for g in z.grenzen.werte[:2])),

@@ -135,6 +135,75 @@ class TestBegriffe(unittest.TestCase):
                     self.assertEqual(quellen.begriffe_als_wort(vorlage, sprache), [])
 
 
+def normstellen_im_code() -> list:
+    """
+    Jede Normstelle im Code, als (Datei:Zeile, Text): was an ``referenz=``
+    steht oder einer Konstante ``…REFERENZ…``, ``…TABELLE…``, ``…KAP…``
+    zugewiesen wird, dazu jeder Text, der mit «SIA 26x» oder «Kap.» beginnt.
+    Aus einem f-String die festen Stücke.
+    """
+    anfang = re.compile(r"(SIA \d{3}[ :,]|Kap\. |Buch, |nach Vorgabe)")
+    gefunden = []
+    for datei in sorted((WURZEL / "opencivil").rglob("*.py")):
+        if "sprache" in datei.parts:
+            continue
+        baum = ast.parse(datei.read_text(encoding="utf-8"))
+        # Ein Docstring nennt die Stelle für den Leser des Codes, nicht am Ausgang.
+        doku = {id(k.value) for k in ast.walk(baum) if isinstance(k, ast.Expr)}
+        stellen = []
+        for knoten in ast.walk(baum):
+            if id(knoten) in doku:
+                continue
+            if isinstance(knoten, ast.keyword) and knoten.arg == "referenz":
+                stellen.append(knoten.value)
+            elif isinstance(knoten, ast.Assign) and any(
+                    isinstance(z, ast.Name) and re.search(r"REFERENZ|TABELLE|KAP|ZIFFER", z.id)
+                    for z in knoten.targets):
+                stellen.append(knoten.value)
+            elif (isinstance(knoten, ast.Constant) and isinstance(knoten.value, str)
+                  and anfang.match(knoten.value) and len(knoten.value) < 120):
+                stellen.append(knoten)
+        for stelle in stellen:
+            for teil in ast.walk(stelle):
+                if isinstance(teil, ast.Constant) and isinstance(teil.value, str) and teil.value:
+                    gefunden.append((f"{datei.relative_to(WURZEL)}:{teil.lineno}", teil.value))
+    return gefunden
+
+
+class TestNormstellen(unittest.TestCase):
+    """
+    Die Wörter einer Normstelle kommen aus dem Wortschatz der Normstellen
+    (:mod:`opencivil.core.sprache.normstelle`), in jeder Sprache derselbe.
+    """
+
+    def test_jede_sprache_kennt_dieselben_woerter(self):
+        deutsch = set(sprachmodul("en").NORMSTELLE)
+        for sprache in SPRACHEN:
+            if sprache != "de":
+                with self.subTest(sprache=sprache):
+                    self.assertEqual(set(sprachmodul(sprache).NORMSTELLE), deutsch)
+
+    def test_jedes_wort_im_code_steht_im_wortschatz(self):
+        from opencivil.core.sprache.normstelle import unbekannte_woerter
+        deutsch = set(sprachmodul("en").NORMSTELLE)
+        stellen = normstellen_im_code()
+        self.assertGreater(len(stellen), 300)
+        for wo, text in stellen:
+            if re.match(r"(SIA \d{3}|Kap\. |Buch, |nach Vorgabe)", text.strip(" ;,")):
+                with self.subTest(wo=wo, text=text):
+                    self.assertEqual(unbekannte_woerter(text, deutsch), [])
+
+    def test_uebersetzt(self):
+        from opencivil.core.sprache import auf, normstelle
+        stelle = normstelle("SIA 262:2025, Anhang A, Tabelle 8; Buch, Kap. 9.1.8 und 9.1.9")
+        self.assertEqual(str(stelle), "SIA 262:2025, Anhang A, Tabelle 8; Buch, Kap. 9.1.8 und 9.1.9")
+        self.assertEqual(auf(stelle, "fr"),
+                         "SIA 262:2025, annexe A, tableau 8; Livre, chap. 9.1.8 et 9.1.9")
+        # Ein Wort im Wort bleibt: «Grund» ist nicht «und».
+        self.assertEqual(auf(normstelle("SIA 267:2013, Grund"), "en"), "SIA 267:2013, Grund")
+        self.assertEqual(normstelle(""), "")
+
+
 class TestLeser(unittest.TestCase):
     """Was die Sperrklinke zählt, und was nicht."""
 
@@ -154,7 +223,7 @@ class TestLeser(unittest.TestCase):
                 '    """Eine Funktion."""\n'
                 '    a = T("Die Platte {x}", x=x)\n'
                 '    b = f"Die Wand {x} ist {x:.2f} mm dick"\n'
-                '    c = Regel(referenz="SIA 262 Ziffer Vier")\n'
+                '    c = Regel(referenz="SIA 262 Ziffer Vier", quelle="SIA 262:2025, Tabelle 8")\n'
                 '    d = {"Beton": x["Wasser"], "titel": "Bewehrung"}\n'
                 '    e: "Platte" = x == "Lager"\n'
                 '    return "Noch ein Satz"\n'
@@ -164,8 +233,8 @@ class TestLeser(unittest.TestCase):
             pfad.write_text(code, encoding="utf-8")
             with mock.patch.object(quellen, "WURZEL", Path(ordner)):
                 self.assertEqual(quellen.ausserhalb_in(pfad),
-                                 [(5, "Die Wand  ist  mm dick"), (7, "Bewehrung"),
-                                  (9, "Noch ein Satz")])
+                                 [(5, "Die Wand  ist  mm dick"), (6, "SIA 262 Ziffer Vier"),
+                                  (7, "Bewehrung"), (9, "Noch ein Satz")])
 
     def test_javascript(self):
         code = ("import { el } from './dom.js';\n"

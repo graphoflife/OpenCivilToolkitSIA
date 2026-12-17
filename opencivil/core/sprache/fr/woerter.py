@@ -1286,3 +1286,29 @@ WOERTER: Dict[str, Wort] = {
                    "multimodale du spectre de réponse»)"),
         unsicher="Für einen Ablauf «procédure» (f)."),
 }
+
+
+#: Die Wörter und Wendungen einer Normstelle
+#: (:mod:`opencivil.core.sprache.normstelle`), je nach dem deutschen.
+NORMSTELLE: Dict[str, str] = {
+    "nach Vorgabe, nicht nachgeschlagen": "par défaut, non vérifié dans la norme",
+    "nach Vorgabe": "par défaut",
+    "die Grenzdehnung nach Vorgabe": "la déformation limite par défaut",
+    "als Grenzdehnung nach Vorgabe": "comme déformation limite par défaut",
+    "die Grenzstauchung nach Vorgabe": "le raccourcissement limite par défaut",
+    "die Grenze nach Vorgabe": "la limite par défaut",
+    "Untergrenze 1 nach Vorgabe": "borne inférieure 1 par défaut",
+    "Tabellen": "tableaux",
+    "Tabelle": "tableau",
+    "Figur": "figure",
+    "Bild": "figure",
+    "Kap.": "chap.",
+    "Gl.": "éq.",
+    "Anhang": "annexe",
+    "Abschnitt": "section",
+    "Folie": "diapositive",
+    "Buch": "Livre",
+    "und": "et",
+    "bis": "à",
+    "mit": "avec",
+}

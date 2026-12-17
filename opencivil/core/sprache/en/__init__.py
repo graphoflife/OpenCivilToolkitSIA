@@ -17,7 +17,7 @@ from __future__ import annotations
 
 from typing import Dict, FrozenSet
 
-from opencivil.core.sprache.en.woerter import WOERTER
+from opencivil.core.sprache.en.woerter import NORMSTELLE, WOERTER
 from opencivil.core.sprache.teile import saetze_aus
 
 #: Einzahl nur bei 1 (:data:`opencivil.core.sprache.text.EINZAHL`).
@@ -36,4 +36,4 @@ SAETZE: Dict[str, str] = saetze_aus(__name__)
 #: Sprache erst, wenn hier nichts mehr steht.
 ZU_PRUEFEN: FrozenSet[str] = frozenset()
 
-__all__ = ["EINBUCHSTABIG", "EINZAHL", "SAETZE", "WOERTER", "ZU_PRUEFEN"]
+__all__ = ["EINBUCHSTABIG", "EINZAHL", "NORMSTELLE", "SAETZE", "WOERTER", "ZU_PRUEFEN"]

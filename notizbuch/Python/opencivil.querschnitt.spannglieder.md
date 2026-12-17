@@ -1,5 +1,5 @@
 ---
-erzeugt: a3bab233e0e5
+erzeugt: a0f1d3bfd33f
 art: modul
 tags: [modul]
 ---
@@ -596,7 +596,7 @@ Die Werte eines Glieds, hergeleitet – und seine Zeile der Tabelle.
 - `REFERENZ_VERLUSTE = 'SIA 262:2025, 4.1.5.3'`
 - `REFERENZ_GUENSTIG = 'SIA 262:2025, 4.3.3.4.8, (50)'`
 - `REFERENZ_UNGUENSTIG = 'SIA 262:2025, 4.3.3.4.9'`
-- `NACH_VORGABE = T('nach Vorgabe, nicht nachgeschlagen')`
+- `NACH_VORGABE = Normstelle('nach Vorgabe, nicht nachgeschlagen')`
 - `ANTEIL_SPANNEN = 0.7` – `k_p0`, womit ein neues Glied beginnt: `sigma_p0 = 0.70 f_pk` – nach Vorgabe, nicht nachgeschlagen (Benutzer, 2026-11-25).
 - `ANTEIL_NACH_VERLUSTEN = 0.85` – `k_pinf`, womit ein neues Glied beginnt: `sigma_pinf = 0.85 sigma_p0` – nach Vorgabe, nicht nachgeschlagen (Benutzer, 2026-11-25).
 - `FAKTOREN = ({'feld': 'anteil_p0', 'vor': 'σ_p0 =', 'nach': '· f_pk', 'spannung':…` – Wie die Faktoren im Zeichenfenster stehen – «σ_p0 = [0.70] · f_pk = 1302 N/mm²»: vor und nach dem Feld, und welche Spannung des Glieds die Zeile dahinter nennt, sobald der Kern sie kennt.
@@ -621,6 +621,7 @@ Die Werte eines Glieds, hergeleitet – und seine Zeile der Tabelle.
 - [[opencivil.core.latex]]
 - [[opencivil.core.protokoll]]
 - [[opencivil.core.sprache]]
+- [[opencivil.core.sprache.normstelle]]
 - [[opencivil.core.wahl]]
 - [[opencivil.core.wert]]
 - [[opencivil.material.basis]]

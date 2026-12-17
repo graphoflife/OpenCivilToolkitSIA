@@ -1,5 +1,5 @@
 ---
-erzeugt: 043989e07622
+erzeugt: 86b028caa235
 art: modul
 tags: [modul]
 ---
@@ -99,7 +99,7 @@ def rechne(self, e: Eingaben, p: Protokoll) -> Dict[str, Groesse]
 
 ## Konstanten
 
-- `NACH_VORGABE = T('nach Vorgabe, nicht nachgeschlagen')`
+- `NACH_VORGABE = Normstelle('nach Vorgabe, nicht nachgeschlagen')`
 - `MOMENTE = (('I_y', 'I_y', T('Trägheitsmoment um y')), ('I_z', 'I_z', T('Träghei…` – Die Traegheitsmomente des Kerns, je mit ihrem Zeichen und was sie sind.
 - `JE_TEIL = ('I_y', 'I_z')` – Was je Teil ins Rechenwerk geht: das, wonach sich die Kraefte am Fuss verteilen.
 - `_WAS = {kurz: was for kurz, _, was in MOMENTE}`

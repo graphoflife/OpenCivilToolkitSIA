@@ -678,7 +678,6 @@ SAETZE: Dict[str, str] = {
         (
             "secondo le opzioni di [Berechnung:sg] → E_c,eff = E_cm / (1 + φ), solo "
             "{Rechenart.PARABEL.kurz}"),
-    "nach Vorgabe, nicht nachgeschlagen": "per impostazione, non verificato [Norm:nel]",
     "ohne Kippen – plastisch, elastisch oder wirksam nach der Klasse{nachsatz}":
         "senza [Kippen:sg] – plastico, elastico o efficace secondo [Sorte:il]{nachsatz}",
     "ohne Knicken, in Klasse 4 am wirksamen Querschnitt{nachsatz}":

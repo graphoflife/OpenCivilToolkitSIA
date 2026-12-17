@@ -20,7 +20,7 @@ from typing import Callable, Dict, Optional
 
 from opencivil.core.einheiten import N_PRO_MM2, PROMILLE
 from opencivil.core.rechenwerk import Loesung
-from opencivil.core.sprache import T
+from opencivil.core.sprache import T, normstelle
 from opencivil.material.basis import Baustoff, Baustoffart
 from opencivil.material.spannstahl import SPANNSTAHLSORTEN, Erzeugnisart
 from opencivil.projekt import Aufbau
@@ -107,7 +107,7 @@ def _betonkurve(stoff: Baustoff, wert: Kennwert, schritte: int = 80) -> Optional
         "x_titel": "ε [‰]",
         "y_titel": "σ [N/mm²]",
         "titel": T("Beton – Parabel-Rechteck-Beziehung"),
-        "referenz": Betongesetz.REFERENZ,
+        "referenz": normstelle(Betongesetz.REFERENZ),
         "marken": [
             {"eps": zahl(-eps_c1d, PROMILLE), "sigma": zahl(-f_cd, N_PRO_MM2), "text": "ε_c1d"},
             {"eps": zahl(-eps_c2d, PROMILLE), "sigma": zahl(-f_cd, N_PRO_MM2), "text": "ε_c2d"},
@@ -165,7 +165,7 @@ def _knickkurve(stoff: Baustoff, wert: Kennwert, *, titel: str,
         "x_titel": "ε [‰]",
         "y_titel": "σ [N/mm²]",
         "titel": titel,
-        "referenz": gesetz.REFERENZ,
+        "referenz": normstelle(gesetz.REFERENZ),
         "marken": [
             {"eps": zahl(eps_yd, PROMILLE), "sigma": zahl(f, N_PRO_MM2), "text": fliessen},
             {"eps": zahl(eps_ud, PROMILLE), "sigma": zahl(f, N_PRO_MM2), "text": "ε_ud"},
@@ -190,7 +190,7 @@ def _spannstahlkurve(stoff: Baustoff, wert: Kennwert) -> Optional[dict]:
         "x_titel": "ε [‰]",
         "y_titel": "σ [N/mm²]",
         "titel": T("Spannstahl – bilineare Beziehung"),
-        "referenz": gesetz.REFERENZ,
+        "referenz": normstelle(gesetz.REFERENZ),
         "marken": [
             {"eps": zahl(gesetz.eps_pd, PROMILLE), "sigma": zahl(f_pd, N_PRO_MM2), "text": "ε_pd"},
             {"eps": zahl(eps_ud, PROMILLE), "sigma": zahl(f_pd, N_PRO_MM2), "text": "ε_ud"},
@@ -224,7 +224,7 @@ def _holzkurve(stoff: Baustoff, wert: Kennwert) -> Optional[dict]:
         "x_titel": "ε [‰]",
         "y_titel": "σ [N/mm²]",
         "titel": T("Holz – linear bis zum Bruch"),
-        "referenz": linear.REFERENZ,
+        "referenz": normstelle(linear.REFERENZ),
         "marken": [
             {"eps": zahl(linear.eps_t, PROMILLE), "sigma": zahl(f_t, N_PRO_MM2), "text": "ε_t,0,d"},
             {"eps": zahl(-linear.eps_c, PROMILLE), "sigma": zahl(-f_c, N_PRO_MM2), "text": "ε_c,0,d"},
@@ -234,7 +234,7 @@ def _holzkurve(stoff: Baustoff, wert: Kennwert) -> Optional[dict]:
                              (plastisch.eps_t, f_t)]),
             "titel": T("auf Druck elastisch-plastisch"),
             "beschreibung": T("Wo das Bauteil plastisch stauchen kann ({referenz}): bei f_c,0,d "
-                              "waagrecht bis ε_cu = {eps_cu:.2f} ‰.", referenz=plastisch.REFERENZ,
+                              "waagrecht bis ε_cu = {eps_cu:.2f} ‰.", referenz=normstelle(plastisch.REFERENZ),
                               eps_cu=zahl(plastisch.eps_cu, PROMILLE)),
         },
     }

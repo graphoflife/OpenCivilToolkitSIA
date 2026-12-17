@@ -56,6 +56,7 @@ if str(WURZEL) not in sys.path:
     sys.path.insert(0, str(WURZEL))
 
 from opencivil.core.sprache import SPRACHEN, maengel, sprachmodul  # noqa: E402
+from opencivil.core.sprache.normstelle import BLEIBT, unbekannte_woerter  # noqa: E402
 from opencivil.core.sprache.text import schluessel  # noqa: E402
 from opencivil.web import seitensprache  # noqa: E402
 
@@ -376,8 +377,7 @@ def _aufgerufen(aufruf: ast.Call) -> str:
 
 def _ausgenommen(alle: List[ast.AST]) -> Set[int]:
     """
-    Was nicht zählt: Docstrings, die Vorlage eines ``T``, eine Normstelle
-    (``referenz=``) -- sie bleibt in jeder Sprache gleich --, ein Schlüssel:
+    Was nicht zählt: Docstrings, die Vorlage eines ``T``, ein Schlüssel:
     eines ``dict``, in eckigen Klammern, in einem Vergleich, der Name einer
     Formel (:data:`NAME_IST_SCHLUESSEL`) -- und Namen des Codes: eine
     Typangabe in Anführungszeichen, ``__all__``.
@@ -393,8 +393,6 @@ def _ausgenommen(alle: List[ast.AST]) -> Set[int]:
             ids.update(id(k) for k in ast.walk(knoten.value))
         if _ist_t(knoten) and knoten.args:
             ids.add(id(knoten.args[0]))
-        if isinstance(knoten, ast.keyword) and knoten.arg == "referenz":
-            ids.update(id(k) for k in ast.walk(knoten.value))
         if isinstance(knoten, ast.Call) and _aufgerufen(knoten) in NAME_IST_SCHLUESSEL:
             for kw in knoten.keywords:
                 if kw.arg == "name":
@@ -602,11 +600,28 @@ def seitendateien() -> List[Path]:
     return [p for p in sorted(JS.glob("*.js")) if p != seitensprache.SPRACHMODUL]
 
 
+def ist_normstelle(text: str) -> bool:
+    """
+    Ob ``text`` eine Normstelle ist, deren Wörter der Kern am Ausgang
+    übersetzt (:mod:`opencivil.core.sprache.normstelle`): mit einer Nummer
+    oder «nach Vorgabe», und jedes Wort im Wortschatz -- oder einer der
+    Namen, die bleiben (:data:`~opencivil.core.sprache.normstelle.BLEIBT`). Bis 2026-12-17 zählte
+    nicht, was an ``referenz=`` stand -- auch was der Wortschatz nicht kennt.
+    """
+    return text in BLEIBT or (bool(re.search(r"\d|nach Vorgabe", text))
+            and not unbekannte_woerter(text, set(sprachmodul("en").NORMSTELLE)))
+
+
+def _zaehlt(text: str) -> bool:
+    """Ob ``text`` ausserhalb einer Vorlage deutsch ist und so am Ausgang ankäme."""
+    return deutsch(text) and not ist_normstelle(text)
+
+
 def ausserhalb() -> Dict[str, int]:
     """Je Modul mit deutschen Texten ausserhalb einer Vorlage, wie viele es sind."""
     zahlen = {}
     for pfad in kerndateien():
-        n = sum(1 for _, text in _texte_python(pfad) if deutsch(text))
+        n = sum(1 for _, text in _texte_python(pfad) if _zaehlt(text))
         if n:
             zahlen[_relativ(pfad)] = n
     for pfad in [*seitendateien(), SEITE]:
@@ -624,7 +639,7 @@ def _texte(pfad: Path) -> Iterator[Tuple[int, str]]:
 
 def ausserhalb_in(pfad: Path) -> List[Tuple[int, str]]:
     """Die deutschen Texte eines Moduls ausserhalb einer Vorlage, mit ihrer Zeile."""
-    return sorted((zeile, text) for zeile, text in _texte(pfad) if deutsch(text))
+    return sorted((zeile, text) for zeile, text in _texte(pfad) if _zaehlt(text))
 
 
 # ===========================================================================

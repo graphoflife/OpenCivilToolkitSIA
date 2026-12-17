@@ -1,5 +1,5 @@
 ---
-erzeugt: 4b797ec55813
+erzeugt: e03f3816588d
 art: modul
 tags: [modul]
 ---
@@ -212,6 +212,8 @@ def beschreibung(self) -> str
 def referenz(self) -> str
 ```
 
+Die Normstelle, am Ausgang mit den Wörtern in der Sprache der Seite.
+
 #### Wert.in_einheit
 
 ```python
@@ -293,6 +295,7 @@ def beschreibung(self) -> str
 
 - [[opencivil.core.einheiten]]
 - [[opencivil.core.sprache]]
+- [[opencivil.core.sprache.normstelle]]
 
 ## Gebraucht von
 

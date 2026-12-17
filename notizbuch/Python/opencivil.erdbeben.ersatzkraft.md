@@ -1,5 +1,5 @@
 ---
-erzeugt: afcd4e77af00
+erzeugt: 1482c3a1c76a
 art: modul
 tags: [modul]
 ---
@@ -468,7 +468,7 @@ Je Richtung T_1, S_d, F_d und das Kippmoment – mit q und mit q = 1.0.
 - `ZIFFER_F_DI = f'{SIA}, 16.5.2.5, (42)'`
 - `ZIFFER_KIPPEN = f'{SIA}, 16.5.1.9'`
 - `ZIFFER_STEIFIGKEIT = f'{SIA}, 16.5.5.2'`
-- `NACH_VORGABE = T('nach Vorgabe, nicht nachgeschlagen')`
+- `NACH_VORGABE = Normstelle('nach Vorgabe, nicht nachgeschlagen')`
 - `RICHTUNGEN = ('x', 'y')` – Die Hauptrichtungen des Gebaeudes, in denen gerechnet wird.
 - `NICHT_ZULAESSIG = T('nicht zulässig – Antwortspektrenverfahren (16.5.3.1)')` – Was gilt, wo das Ersatzkraftverfahren nicht gilt (16.5.3.1).
 - `REGELMAESSIGKEIT = T('Regelmässigkeit')` – Das Urteil, das nur steht, wo Grund- oder Aufriss nicht regelmaessig sind.

@@ -86,7 +86,7 @@ from opencivil.core.berechnung import Eingabebezug, Eingaben, Prozedur
 from opencivil.core.einheiten import KN, MM2, N_PRO_MM2, PROMILLE, Groesse, fest
 from opencivil.core.latex import Mathe, Zelle, als_text, angabe, formeltext, vergleich
 from opencivil.core.protokoll import Abschnitt, Protokoll, Zwischenwerte
-from opencivil.core.sprache import T, verbunden
+from opencivil.core.sprache import Normstelle, T, normstelle, verbunden
 from opencivil.core.wahl import Wahl
 from opencivil.core.wert import Wert, WertDef
 from opencivil.material.basis import Baustoff
@@ -115,7 +115,7 @@ REFERENZ_NACH_VERLUSTEN = "SIA 262:2025, 4.1.5.2.3"
 REFERENZ_VERLUSTE = "SIA 262:2025, 4.1.5.3"
 REFERENZ_GUENSTIG = "SIA 262:2025, 4.3.3.4.8, (50)"
 REFERENZ_UNGUENSTIG = "SIA 262:2025, 4.3.3.4.9"
-NACH_VORGABE = T("nach Vorgabe, nicht nachgeschlagen")
+NACH_VORGABE = Normstelle("nach Vorgabe, nicht nachgeschlagen")
 
 #: ``k_p0``, womit ein neues Glied beginnt: ``sigma_p0 = 0.70 f_pk`` -- nach
 #: Vorgabe, nicht nachgeschlagen (Benutzer, 2026-11-25).
@@ -264,7 +264,8 @@ class Flaechenangabe(Wahl):
         return {
             Flaechenangabe.ERZEUGNIS:
                 T("Drähte, Litzen oder Stäbe, die Tabelle 7 für die Sorte nennt, je mit ihrer "
-                  "Fläche aus der Tabelle, und wie viele davon ({TABELLE_7}).", TABELLE_7=TABELLE_7),
+                  "Fläche aus der Tabelle, und wie viele davon ({TABELLE_7}).",
+                  TABELLE_7=normstelle(TABELLE_7)),
             Flaechenangabe.FLAECHE:
                 T("Die Fläche A_p eingegeben, dazu nur die Art: von ihr hängt E_p ab (SIA "
                   "262:2025, 3.3.2.4)."),

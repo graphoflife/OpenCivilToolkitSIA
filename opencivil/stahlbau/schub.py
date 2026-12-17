@@ -49,7 +49,7 @@ import math
 from dataclasses import dataclass
 from typing import Callable, Dict, List, Optional, Tuple
 
-from opencivil.core.sprache import T
+from opencivil.core.sprache import Normstelle, T
 from opencivil.querschnitt import geometrie as geo
 from opencivil.stahlprofile import tabelle
 from opencivil.stahlprofile.bleche import Punkt, bleche
@@ -60,7 +60,7 @@ REFERENZ_SCHUB = "SIA 263:2013, 5.1.4.1, (41)"
 REFERENZ_41A = "SIA 263:2013, 5.1.4.1, (41a)"
 REFERENZ_42 = "SIA 263:2013, 5.1.4.2, (42)"
 REFERENZ_BEULEN = "SIA 263:2013, 4.5.4.1, (13); Figur 8"
-NACH_VORGABE = T("nach Vorgabe, nicht nachgeschlagen")
+NACH_VORGABE = Normstelle("nach Vorgabe, nicht nachgeschlagen")
 
 #: Der Schubbeulwert des langen Felds ohne Quersteifen (Figur 8, α gross) --
 #: siehe Dateikopf.

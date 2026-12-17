@@ -1078,3 +1078,29 @@ WOERTER: Dict[str, Wort] = {
         "method", "methods", "",
         quelle="Wikidata (wbgetentities, Labels/Sitelinks) (Method)"),
 }
+
+
+#: Die Wörter und Wendungen einer Normstelle
+#: (:mod:`opencivil.core.sprache.normstelle`), je nach dem deutschen.
+NORMSTELLE: Dict[str, str] = {
+    "nach Vorgabe, nicht nachgeschlagen": "by default, not looked up",
+    "nach Vorgabe": "by default",
+    "die Grenzdehnung nach Vorgabe": "the ultimate strain by default",
+    "als Grenzdehnung nach Vorgabe": "as ultimate strain by default",
+    "die Grenzstauchung nach Vorgabe": "the ultimate compressive strain by default",
+    "die Grenze nach Vorgabe": "the limit by default",
+    "Untergrenze 1 nach Vorgabe": "lower bound 1 by default",
+    "Tabellen": "tables",
+    "Tabelle": "table",
+    "Figur": "figure",
+    "Bild": "figure",
+    "Kap.": "ch.",
+    "Gl.": "eq.",
+    "Anhang": "Annex",
+    "Abschnitt": "section",
+    "Folie": "slide",
+    "Buch": "Book",
+    "und": "and",
+    "bis": "to",
+    "mit": "with",
+}

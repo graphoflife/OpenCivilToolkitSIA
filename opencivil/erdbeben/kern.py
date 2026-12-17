@@ -36,11 +36,11 @@ from opencivil.core.berechnung import Eingaben, Prozedur
 from opencivil.core.einheiten import M4, Groesse, fest
 from opencivil.core.latex import Mathe
 from opencivil.core.protokoll import Abschnitt, Protokoll
-from opencivil.core.sprache import T, verbunden
+from opencivil.core.sprache import Normstelle, T, verbunden
 from opencivil.core.wert import WertDef
 from opencivil.querschnitt import geometrie as geo
 
-NACH_VORGABE = T("nach Vorgabe, nicht nachgeschlagen")
+NACH_VORGABE = Normstelle("nach Vorgabe, nicht nachgeschlagen")
 
 #: Die Traegheitsmomente des Kerns, je mit ihrem Zeichen und was sie sind.
 MOMENTE = (("I_y", "I_y", T("Trägheitsmoment um y")), ("I_z", "I_z", T("Trägheitsmoment um z")),

@@ -38,7 +38,21 @@ Entschieden (Benutzer, 2026-12-17):
       - [ ] Fürs Gegenlesen: «wo sie V mitträgt» ist «where it carries part
             of V too», «là où il porte une part de V lui aussi», «dove porta
             una parte di V anch’esso»; «x-Vereinfachung» «x-simplification»
-- [ ] 8.3 Normstellen: `normstelle(text, sprache)` mit Wortschatz, ein Test
+- [x] 8.3 Normstellen (2026-12-17): `Normstelle`, ein Satz, dessen Wörter
+      aus dem Wortschatz `NORMSTELLE` in `<sprache>/woerter.py` kommen; an
+      Formeln, Werten, Kurven, Katalog und Vorgaben. «Tabelle 8» wird
+      «tableau 8». `TestNormstellen` liest jede Normstelle im Code. Kein
+      Angleichen nötig: die Wendungen («als Grenzdehnung nach Vorgabe»)
+      stehen ganz im Wortschatz. Der Katalog ist ganz übersetzt
+      - [ ] Fürs Gegenlesen: «nach Vorgabe» ist «by default», «par défaut»,
+            «per impostazione»; «Bild» (Buch) wie «Figur»; «Buch» «Book»,
+            «Livre», «Libro»
+      - [ ] Eine Normstelle als Wert in einem Satz (`{referenz}`) braucht
+            `normstelle(…)`; die Probe findet sie in 8.5
+      - [ ] Der Werteabdruck weicht schon vor Schritt 8 in den Legenden
+            der Zeichnungen ab (Pfahl, Geschosse; `voll.json` 33 Stellen),
+            nicht in Zahlen: nachsehen, ob ein Übergang oder ein neuer
+            Abdruck fehlt
 - [ ] 8.4 Das Gemeinsame: Gliederung, Herkunft, «Verwendete Formeln»,
       Abschnittstitel, Angaben der Karten
 - [ ] 8.5 Titel und Texte der Herleitung, je App

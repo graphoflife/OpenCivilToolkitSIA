@@ -1,5 +1,5 @@
 ---
-erzeugt: 3ae4d2062f85
+erzeugt: 82c36c5d3dd8
 art: modul
 tags: [modul]
 ---
@@ -157,7 +157,7 @@ diesem Anteil, das Loch mit dem negativen; beim Vollstahl der ganze Umriss.
 - `REFERENZ_41A = 'SIA 263:2013, 5.1.4.1, (41a)'`
 - `REFERENZ_42 = 'SIA 263:2013, 5.1.4.2, (42)'`
 - `REFERENZ_BEULEN = 'SIA 263:2013, 4.5.4.1, (13); Figur 8'`
-- `NACH_VORGABE = T('nach Vorgabe, nicht nachgeschlagen')`
+- `NACH_VORGABE = Normstelle('nach Vorgabe, nicht nachgeschlagen')`
 - `K_TAU = 5.34` – Der Schubbeulwert des langen Felds ohne Quersteifen (Figur 8, α gross) – siehe Dateikopf.
 - `_WIDERSTAND = {Bauart.STEG: _steg_und_flansche, Bauart.KASTEN: _waende, Bauart.RUND…` – Je Bauart ihre Schubflaeche – siehe Dateikopf. Bis 2026-12-11 eine Kette nach dem Schluessel der Vorlage, an deren Ende jede andere Form wie ein U rechnete.
 

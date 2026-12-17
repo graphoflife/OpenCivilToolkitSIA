@@ -51,6 +51,13 @@ Italienisch:
   wird umschrieben. Je Stapel eine Stichprobe aufgelöst lesen
   (`lexikon.aufgeloest`), und was fürs Gegenlesen auffiel, kommt in
   [[TODO]].
+- **Eine Normstelle** bleibt im Code gewöhnlicher Text; wo sie den Kern
+  verlässt, wird sie `normstelle(…)`, und ihre Wörter («Tabelle», «Kap.»,
+  «nach Vorgabe») kommen aus `NORMSTELLE` in `<sprache>/woerter.py`. Ein
+  neues Wort dort in allen drei Sprachen; `TestNormstellen` wacht darüber.
+- **Ein Wort in einer Formel** ist `als_text(T("…"))`, mehrere Stücke
+  verbindet `formeltext((…))`, nie ein f-String; der Index eines
+  Formelzeichens (`N_{Ed,häufig}`) bleibt in jeder Sprache.
 - **Die Schrift:** im Englischen “…”, im Französischen «␣…␣» mit schmalem
   festem Leerzeichen, auch vor «:», «;», «!» und «?», im Italienischen
   «…»; der Apostroph ist ’. `tests/test_sprachen.py` prüft es.

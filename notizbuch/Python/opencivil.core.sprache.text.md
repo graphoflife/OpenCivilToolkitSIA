@@ -1,5 +1,5 @@
 ---
-erzeugt: e6a0b5fb08e8
+erzeugt: 0298ba2ea11d
 art: modul
 tags: [modul]
 ---
@@ -535,6 +535,7 @@ Text ganz – so kommt er am Ausgang übersetzt an –, sonst ihr Text.
 - [[opencivil.core.latex]]
 - [[opencivil.core.sprache]]
 - [[opencivil.core.sprache.lexikon]]
+- [[opencivil.core.sprache.normstelle]]
 - [[opencivil.core.sprache.teile]]
 - [[opencivil.projekt.meldung]]
 - [[opencivil.web.seitensprache]]

@@ -19,7 +19,7 @@ from typing import Any, Dict, List
 
 from opencivil.bewehrungssuche import DURCHMESSER, Suchmodus
 from opencivil.core.nachweis import Stand
-from opencivil.core.sprache import T
+from opencivil.core.sprache import T, normstelle
 from opencivil.core.wahl import stellungen
 from opencivil.decke.modell import Aufteilung, Verfahren
 from opencivil.decke.schnitt import BALKENGROESSEN
@@ -195,7 +195,7 @@ def katalog(sprache: str = "de") -> dict:
                    "kennwerte": [_vorlage_dict(v) for v in a.vorlagen],
                    "erzeugnisse": {sorte: [_erzeugnis_dict(e, sorte) for e in liste]
                                    for sorte, liste in a.erzeugnisse.items()},
-                   "erzeugnisquelle": a.erzeugnisquelle}
+                   "erzeugnisquelle": normstelle(a.erzeugnisquelle)}
             for name, a in MATERIALARTEN.items()
         },
         # Der graue Satz zum Kriechen im Fenster des Knickens, je nachdem, ob
@@ -337,7 +337,8 @@ def katalog(sprache: str = "de") -> dict:
             "feuchteklassen": stellungen(
                 Feuchteklasse, bild="feuchteklasse",
                 titel=lambda k: T("{erklaerung} η_w = {eta_w:g} ({tabelle}).",
-                                  erklaerung=k.erklaerung, eta_w=k.eta_w, tabelle=TABELLE_4),
+                                  erklaerung=k.erklaerung, eta_w=k.eta_w,
+                                  tabelle=normstelle(TABELLE_4)),
                 stand=lambda k: T("{stellung}, η_w = {eta_w:g}", stellung=k.beschriftung,
                                   eta_w=k.eta_w)),
             "einwirkungsdauern": [
@@ -346,7 +347,7 @@ def katalog(sprache: str = "de") -> dict:
                             eta=eta_t(False))},
                 {"wert": True, "beschriftung": T("stossartig"),
                  "titel": T("η_t = {eta:g}: stossartig, {beispiele} ({referenz})", eta=eta_t(True),
-                            beispiele=STOSSARTIG, referenz=REFERENZ_ETA_T)},
+                            beispiele=STOSSARTIG, referenz=normstelle(REFERENZ_ETA_T))},
             ],
             # Das Stahlprofil: der Schluessel, unter dem die Anfrage
             # ``vorlage`` es skizziert, und die Stellungen der Drehung.
@@ -454,7 +455,7 @@ def _vorlage_dict(vorlage) -> dict:
         "einheit": vorlage.einheit.beschriftung,
         "einheit_latex": vorlage.einheit.latex or "",
         "beschreibung": vorlage.beschreibung,
-        "referenz": vorlage.referenz,
+        "referenz": normstelle(vorlage.referenz),
         "stellen": vorlage.stellen,
         "berechnet": vorlage.ist_berechnet,
         "aus_sorte": not vorlage.ist_berechnet and not vorlage.ist_festwert,

@@ -63,7 +63,7 @@ from typing import Any, Callable, Dict, Mapping, Optional, Sequence, Tuple
 from opencivil.core.berechnung import Vorgabe
 from opencivil.core.einheiten import Einheit, Groesse
 from opencivil.core.protokoll import Abschnitt
-from opencivil.core.sprache import T, eingesetzt
+from opencivil.core.sprache import T, eingesetzt, normstelle
 from opencivil.core.wert import WertDef
 
 #: Wofür «#» in der Beschreibung eines wiederholten Feldes steht.
@@ -171,7 +171,7 @@ class Feld:
         beschreibung = eingesetzt(self.beschreibung, "#", SCHICHT)
         angabe = {"feld": self.kurz, "zeichen": self.zeichen,
                   "beschriftung": self.beschriftung or beschreibung, "beschreibung": beschreibung,
-                  "referenz": self.referenz, "schritt": self.schritt, "hinweis": self.hinweis}
+                  "referenz": normstelle(self.referenz), "schritt": self.schritt, "hinweis": self.hinweis}
         if self.bis is not None:
             angabe["bis"] = self.bis
         if self.fest:

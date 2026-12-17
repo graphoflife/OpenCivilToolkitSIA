@@ -127,8 +127,6 @@ SAETZE: Dict[str, str] = {
     "Querschnitt des Spannstahls": "[Querschnitt:Sg] [Spannstahl:du]",
     "Querschnitt eines Bügelschenkels": "[Querschnitt:Sg] d’une branche [Bügel:de]",
     "Rechteck": "Rectangle",
-    "SIA 265:2012, 3.1.2.2 – die Grenzstauchung nach Vorgabe":
-        "SIA 265:2012, 3.1.2.2 – le raccourcissement limite par défaut",
     "Schlaff zählt die Neigung nicht: sie steht mit der Vorspannung in den Lastfällen.":
         (
             "Non précontraint, l’inclinaison ne compte pas : elle figure avec [Vorspannung:le] "

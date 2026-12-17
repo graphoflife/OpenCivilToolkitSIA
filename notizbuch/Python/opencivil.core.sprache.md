@@ -1,5 +1,5 @@
 ---
-erzeugt: 42699f623f9d
+erzeugt: 0dc15b6e0ea8
 art: modul
 tags: [modul]
 ---
@@ -50,6 +50,7 @@ freigeben, auch mitten in der Arbeit an den Sprachen (Benutzer, 2026-12-12).
 - [[opencivil.core.sprache.fr]] – die Sätze auf Französisch.
 - [[opencivil.core.sprache.it]] – die Sätze auf Italienisch.
 - [[opencivil.core.sprache.lexikon]] – die Fachbegriffe, damit jeder Satz
+- [[opencivil.core.sprache.normstelle]] – eine Normstelle in der Sprache der Seite.
 - [[opencivil.core.sprache.teile]] – die Sätze einer Sprache, aus ihren Teilen.
 - [[opencivil.core.sprache.text]] – ein Satz, der deutsch ist und weiss, wie
 
@@ -82,6 +83,7 @@ Setzt die Sprache einer Ausgabe, die keine nennt ([[opencivil.core.sprache#vorga
 ## Braucht
 
 - [[opencivil.core.sprache.lexikon]]
+- [[opencivil.core.sprache.normstelle]]
 - [[opencivil.core.sprache.text]]
 
 ## Gebraucht von

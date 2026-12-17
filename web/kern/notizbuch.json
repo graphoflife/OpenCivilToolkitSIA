@@ -7425,6 +7425,19 @@
       ]
     },
     {
+      "name": "opencivil.core.sprache.normstelle",
+      "pfad": "Python/opencivil.core.sprache.normstelle.md",
+      "art": "modul",
+      "kurz": "eine Normstelle in der Sprache der Seite.",
+      "stichworte": [
+        "Normstelle",
+        "normstelle",
+        "normstelle_in",
+        "_wortschatz",
+        "unbekannte_woerter"
+      ]
+    },
+    {
       "name": "opencivil.core.sprache.teile",
       "pfad": "Python/opencivil.core.sprache.teile.md",
       "art": "modul",

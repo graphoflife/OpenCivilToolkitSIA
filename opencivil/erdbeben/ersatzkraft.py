@@ -76,7 +76,7 @@ from opencivil.core.protokoll import (
     Abschnitt, GleichungBlock, Protokoll, TabellenBlock, Zwischenwerte,
 )
 from opencivil.core.rechenobjekt import Rechenobjekt
-from opencivil.core.sprache import T, aufgezaehlt, satzanfang, verbunden
+from opencivil.core.sprache import Normstelle, T, aufgezaehlt, satzanfang, verbunden
 from opencivil.core.vorgaben import Feld, Gruppe
 from opencivil.core.wahl import Wahl
 from opencivil.core.wert import Wert, WertDef
@@ -93,7 +93,7 @@ ZIFFER_F_D = f"{SIA}, 16.5.2.4, (41)"
 ZIFFER_F_DI = f"{SIA}, 16.5.2.5, (42)"
 ZIFFER_KIPPEN = f"{SIA}, 16.5.1.9"
 ZIFFER_STEIFIGKEIT = f"{SIA}, 16.5.5.2"
-NACH_VORGABE = T("nach Vorgabe, nicht nachgeschlagen")
+NACH_VORGABE = Normstelle("nach Vorgabe, nicht nachgeschlagen")
 
 #: Die Hauptrichtungen des Gebaeudes, in denen gerechnet wird.
 RICHTUNGEN = ("x", "y")

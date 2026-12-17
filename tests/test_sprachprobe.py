@@ -28,7 +28,7 @@ class TestLeser(unittest.TestCase):
 
     def test_deutsch_in(self):
         antwort = {"Titel der Liste": ["‹Die Platte ›Decke über EG‹ ist zu dünn.›",
-                                       "f_cd = 16.7", "SIA 262:2025, 4.1.4, Tabelle 3"],
+                                       "f_cd = 16.7", "SIA 262:2025, 4.1.4, ‹Tabelle› 3"],
                    "art": "‹Hinweis›", "zeilen": "‹Eins›\nNoch nicht übersetzt\n‹Zwei›",
                    "protokoll": [{"titel": "Biegung"}], "formelseite": "Biegewiderstand"}
         self.assertEqual(probe.deutsch_in(antwort),
@@ -67,13 +67,16 @@ class TestLeser(unittest.TestCase):
         self.assertEqual(probe.deutsch_in({"a": "‹Teil ›1‹ des Kerns «›Haus am See‹»›"},
                                           texte=texte)["oberflaeche"], [])
 
-    def test_normstelle_zaehlt_nicht(self):
-        """Eine Normstelle steht in jeder Sprache gleich, auch aus mehreren Teilen."""
-        antwort = {"a": "SIA 265:2012, 3.3.2, Tabelle 6; 3.4.2.2, Tabelle 7",
-                   "b": "‹Drähte: E_p = ›200000‹ N/mm² (›SIA 262:2025, 3.3.2.4.1‹)›",
-                   "c": "SIA 263:2013, 3.2.2.4; als Grenzdehnung nach Vorgabe"}
-        self.assertEqual(probe.deutsch_in(antwort)["oberflaeche"],
-                         ["SIA 263:2013, 3.2.2.4; als Grenzdehnung nach Vorgabe"])
+    def test_eine_normstelle_kommt_uebersetzt(self):
+        """
+        Seit 2026-12-17 übersetzt der Kern die Wörter einer Normstelle
+        (:class:`~opencivil.core.sprache.Normstelle`); die Probe nimmt keine
+        mehr aus. Eine deutsche zählt, eine übersetzte nicht.
+        """
+        from opencivil.core.sprache import auf, normstelle
+        stelle = "SIA 265:2012, 3.3.2, Tabelle 6; 3.4.2.2, Tabelle 7"
+        self.assertEqual(probe.deutsch_in({"a": stelle})["oberflaeche"], [stelle])
+        self.assertEqual(probe.deutsch_in({"a": auf(normstelle(stelle), "xx")})["oberflaeche"], [])
 
     def test_nicht_schlicht(self):
         self.assertEqual(probe.nicht_schlicht({"a": [T("Lage"), "Lage"], "b": {"c": T("x")}}),
