@@ -1,5 +1,5 @@
 ---
-erzeugt: 1d1190fca187
+erzeugt: 0828489f66b5
 art: modul
 tags: [modul]
 ---
@@ -58,6 +58,15 @@ Was beim Schreiben (und allenfalls Uebersetzen) herauskam.
 @property
 def hat_pdf(self) -> bool
 ```
+
+#### Ausgabeergebnis.satz
+
+```python
+@property
+def satz(self) -> str
+```
+
+Was herauskam, als Satz – am Ausgang in der Sprache der Seite.
 
 ### _stufe
 

@@ -1,5 +1,5 @@
 ---
-erzeugt: 1c3aaa107fa4
+erzeugt: 52aaee386d6d
 art: modul
 tags: [modul]
 ---
@@ -211,11 +211,11 @@ nur, was es auch herleitet.
 
 ## Konstanten
 
-- `MIT_BUEGELN = 'Querkraftwiderstand mit Querkraftbewehrung'`
+- `MIT_BUEGELN = T('Querkraftwiderstand mit Querkraftbewehrung')`
 - `REFERENZ_BUEGEL = 'SIA 262:2025, 4.3.3.4.3, (45)'` – Wo die Gleichungen stehen, je eine Stelle.
 - `REFERENZ_DIAGONALE = 'SIA 262:2025, 4.3.3.4.6, (47)'`
 - `REFERENZ = 'SIA 262:2025, 4.3.3.4.2; 4.3.3.4.3, (45); 4.3.3.4.6, (47)'` – Der Ansatz als Ganzes: der Hebelarm 0.9 · d und beide Gleichungen.
-- `OHNE_EINWIRKUNG = Querkraftfall(name='ohne Einwirkung', V_Ed=Groesse(0.0, KN_PRO_M), M_…` – Was der Nachweis mit Buegeln ohne Lastfall rechnet, nur fuer sein Bild (siehe [[opencivil.nachweis.querkraft_buegel#BefundMitBuegeln|BefundMitBuegeln.ohne_einwirkung]]).
+- `OHNE_EINWIRKUNG = Querkraftfall(name=T('ohne Einwirkung'), V_Ed=Groesse(0.0, KN_PRO_M),…` – Was der Nachweis mit Buegeln ohne Lastfall rechnet, nur fuer sein Bild (siehe [[opencivil.nachweis.querkraft_buegel#BefundMitBuegeln|BefundMitBuegeln.ohne_einwirkung]]).
 
 ## Braucht
 

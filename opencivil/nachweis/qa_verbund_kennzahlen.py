@@ -60,15 +60,15 @@ REFERENZ_14 = "SIA 264:2014, 5.3.2.4, (14)"
 
 #: (14) als Ansatz und sein Name -- die Verbundstuetze schreibt ihn auch.
 ANSATZ_14 = r"N_{pl,Rd} = A_a\, f_{yd} + A_c\, 0.85\, f_{cd} + A_s\, f_{sd}"
-NAME_14 = "Plastischer Normalkraftwiderstand im Verbund"
+NAME_14 = T("Plastischer Normalkraftwiderstand im Verbund")
 
 #: Was in den Kennzahlen fehlt, wo ein Widerstand plastisch nicht gilt -- siehe Dateikopf.
-AUF_NULL = "Der Widerstand steht darum auf null."
+AUF_NULL = T("Der Widerstand steht darum auf null.")
 
 #: Die Annahme hinter den Momentenwiderstaenden der Kennzahlen -- und mit Duebeln der Satz dazu.
-VOLLE_VERDUEBELUNG = ("Gerechnet mit voller Verdübelung, wie 5.1.2.1 es annimmt: Stahl und Beton "
-                      "tragen zusammen, ohne Schlupf.")
-MIT_DUEBELN = "Was die Dübel eines Lastfalls erlauben, rechnet sein Nachweis."
+VOLLE_VERDUEBELUNG = (T("Gerechnet mit voller Verdübelung, wie 5.1.2.1 es annimmt: Stahl und "
+                        "Beton tragen zusammen, ohne Schlupf."))
+MIT_DUEBELN = T("Was die Dübel eines Lastfalls erlauben, rechnet sein Nachweis.")
 
 
 def _achse(seite: Zugseite) -> str:
@@ -129,7 +129,8 @@ class KennzahlenVerbundQA(Kennzahlprozedur):
         if duebel is not None:
             bezuege += [self.verbund.gruppen[g].stoff.bezug("E_cm")
                         for g in self.verbund.gruppen_der(Baustoffart.BETON)]
-        super().__init__(basis, bezuege=bezuege, titel=f"Kennzahlen – {analyse.name}",
+        super().__init__(basis, bezuege=bezuege, titel=T("Kennzahlen – {analyse.name}",
+                                                         analyse=analyse),
                          abschnitt=analyse.abschnitt)
 
     # -- Rechnen ------------------------------------------------------------
@@ -137,15 +138,16 @@ class KennzahlenVerbundQA(Kennzahlprozedur):
     def rechne(self, e: Eingaben, p: Protokoll) -> Dict[str, Groesse]:
         p.titel(T("Kennzahlen"))
         p.erklaerung(
-            "Was der Verbundquerschnitt aufnimmt, ohne Bezug auf einen Lastfall: die "
-            "Widerstände gegen Zug, Druck und Biegung, plastisch nach SIA 264, und mit Profilen "
-            "gegen Querkraft – die trägt der Stahl allein (4.3.2.2). Mit Kopfbolzendübeln dazu, "
-            "was einer trägt. Knicken und Kippen gehören dem Träger und sind hier nicht dabei.")
+            T("Was der Verbundquerschnitt aufnimmt, ohne Bezug auf einen Lastfall: die "
+              "Widerstände gegen Zug, Druck und Biegung, plastisch nach SIA 264, und mit Profilen"
+              " gegen Querkraft – die trägt der Stahl allein (4.3.2.2). Mit Kopfbolzendübeln "
+              "dazu, was einer trägt. Knicken und Kippen gehören dem Träger und sind hier nicht "
+              "dabei."))
         ergebnis: Dict[str, Groesse] = {}
         werte = Verbundwerte(self.verbund, e, self.analyse.wahl)
         bezug = (e.g("y_S").si * 1e3, e.g("z_S").si * 1e3)
         self._hinweise(p, e)
-        p.titel("Festigkeiten", ebene=3)
+        p.titel(T("Festigkeiten"), ebene=3)
         festigkeiten(p, werte)
         self._normalkraft(p, werte, ergebnis)
         for seite in self.analyse.zugseiten:
@@ -164,12 +166,13 @@ class KennzahlenVerbundQA(Kennzahlprozedur):
         """``P_Rd`` nach (30) und (31) -- siehe Dateikopf."""
         p.titel(T("Kopfbolzendübel"), ebene=3)
         zwischen = Zwischenwerte(f"{self.id}.duebel")
-        p.text(f"Kopfbolzendübel ⌀{k.d:g} mm, h_D = {k.h:g} mm – mindestens 4 d = "
-               f"{vd.LAENGE_IN_D * k.d:g} mm: verformungsfähig ({vd.REFERENZ_LAENGE}).")
-        d = zwischen.laenge("d", "d", k.d * 1e-3, "Schaftdurchmesser des Kopfbolzendübels")
+        p.text(T("Kopfbolzendübel ⌀{k.d:g} mm, h_D = {k.h:g} mm – mindestens 4 d = "
+                 "{vd_laenge_in_d_k_d:g} mm: verformungsfähig ({vd.REFERENZ_LAENGE}).",
+                 k=k, vd_laenge_in_d_k_d=vd.LAENGE_IN_D * k.d, vd=vd))
+        d = zwischen.laenge("d", "d", k.d * 1e-3, T("Schaftdurchmesser des Kopfbolzendübels"))
         gamma_v = zwischen.zahl("gamma_v", r"\gamma_v", vd.GAMMA_V,
-                                "Widerstandsbeiwert der Verdübelung")
-        p.wert(gamma_v, titel="Widerstandsbeiwert, auch mit charakteristischen Werten",
+                                T("Widerstandsbeiwert der Verdübelung"))
+        p.wert(gamma_v, titel=T("Widerstandsbeiwert, auch mit charakteristischen Werten"),
                referenz="SIA 264:2014, 6.1.2.1")
         betone = self.verbund.gruppen_der(Baustoffart.BETON)
         werte = {g: (e[self.verbund.gruppen[g].stoff.eingabename("f_ck")],
@@ -177,23 +180,24 @@ class KennzahlenVerbundQA(Kennzahlprozedur):
         g = min(betone, key=lambda g: werte[g][0].groesse.si * werte[g][1].groesse.si)
         f_ck, E_cm = werte[g]
         if len(betone) > 1:
-            p.text(f"Mehrere Betone: (30) mit {self.verbund.gruppen[g].name}, der am wenigsten "
-                   f"trägt (nach Vorgabe, nicht nachgeschlagen).")
+            p.text(T("Mehrere Betone: (30) mit {self_verbund_gruppen_g}, der am wenigsten trägt "
+                     "(nach Vorgabe, nicht nachgeschlagen).",
+                     self_verbund_gruppen_g=self.verbund.gruppen[g].name))
         P_c = zwischen.kraft("P_Rd_c", r"P_{Rd,c}",
                              k.betonstauchung(f_ck.groesse.si / 1e6, E_cm.groesse.si / 1e6),
-                             "Schubwiderstand, Betonstauchung")
+                             T("Schubwiderstand, Betonstauchung"))
         p.formel(P_c, r"\frac{0.29 \cdot @d^{2}}{@g} \cdot \sqrt{@f_ck \cdot @E_cm}",
                  {"d": d, "g": gamma_v, "f_ck": f_ck, "E_cm": E_cm},
                  titel=f"Betonstauchung, {self.verbund.gruppen[g].name}",
                  referenz="SIA 264:2014, 6.1.2.1, (30)",
                  name="Schubwiderstand eines Kopfbolzendübels – Betonstauchung")
         if k.f_u > vd.F_U_HOECHSTENS:
-            p.text(f"f_u = {k.f_u:g} N/mm² angegeben; (31) rechnet mit höchstens "
-                   f"{vd.F_U_HOECHSTENS:g} N/mm² (6.1.2.1).")
+            p.text(T("f_u = {k.f_u:g} N/mm² angegeben; (31) rechnet mit höchstens "
+                     "{vd.F_U_HOECHSTENS:g} N/mm² (6.1.2.1).", k=k, vd=vd))
         f_u = zwischen.spannung("f_u", "f_u", k.f_u_wirksam * 1e6,
-                                "Zugfestigkeit des Dübels, höchstens 500 N/mm²")
+                                T("Zugfestigkeit des Dübels, höchstens 500 N/mm²"))
         P_s = zwischen.kraft("P_Rd_s", r"P_{Rd,s}", k.schaft(),
-                             "Schubwiderstand, Versagen des Dübels")
+                             T("Schubwiderstand, Versagen des Dübels"))
         p.formel(P_s, r"\frac{0.8 \cdot @f_u}{@g} \cdot \frac{\pi \cdot @d^{2}}{4}",
                  {"f_u": f_u, "d": d, "g": gamma_v}, titel=T("Versagen des Dübels"),
                  referenz="SIA 264:2014, 6.1.2.1, (31)",
@@ -212,9 +216,9 @@ class KennzahlenVerbundQA(Kennzahlprozedur):
                         "tragen nur Profile.", namen=namen))
         text = keine_hauptachsen(
             T("Querschnittsanalyse «{self.analyse.name}»", self=self),
-            *(e.g(k).si for k in ("I_y", "I_z", "I_yz")), was="den Querschnitt",
-            folge="Die Widerstände gelten mit der Nulllinie parallel zu y oder z und sind "
-                  "darum nur genähert.")
+            *(e.g(k).si for k in ("I_y", "I_z", "I_yz")), was=T("den Querschnitt"),
+            folge=T("Die Widerstände gelten mit der Nulllinie parallel zu y oder z und sind darum"
+                    " nur genähert."))
         if text:
             p.hinweis(text)
         p.annahme(VOLLE_VERDUEBELUNG if self.duebel is None
@@ -228,12 +232,12 @@ class KennzahlenVerbundQA(Kennzahlprozedur):
         """``Σ f A`` je Werkstoff als Tabelle, die Summe als Kennzahl."""
         flaechen = self.verbund.flaechen_je_gruppe()
         p.tabelle(
-            kopf=["Werkstoff", Mathe(r"A\ [\mathrm{mm}^2]"), Mathe("f" + SPANNUNG),
+            kopf=[T("Werkstoff"), Mathe(r"A\ [\mathrm{mm}^2]"), Mathe("f" + SPANNUNG),
                   Mathe(r"f\, A\ [\mathrm{kN}]")],
             zeilen=[[gruppe.name, Mathe(fest(A, 0)), Mathe(fest(f, 1)),
                      Mathe(fest(f * A * 1e-3, 1))]
                     for gruppe, A, f in zip(self.verbund.gruppen, flaechen, festigkeit)],
-            titel=f"{titel}: je Werkstoff", ausrichtung="lrrr")
+            titel=T("{titel}: je Werkstoff", titel=titel), ausrichtung="lrrr")
         summe = vorzeichen * sum(f * A for f, A in zip(festigkeit, flaechen))
         p.wert(self._belegen(ergebnis, kurz, summe), titel=f"{titel}, zusammen",
                referenz=referenz)
@@ -241,21 +245,21 @@ class KennzahlenVerbundQA(Kennzahlprozedur):
     def _normalkraft(self, p: Protokoll, werte: Verbundwerte,
                      ergebnis: Dict[str, Groesse]) -> None:
         p.titel(T("Normalkraft"), ebene=3)
-        p.text("Der Beton trägt keinen Zug; die Fläche des Betons ist ohne das, was Stahl und "
-               "Stäbe in ihm einnehmen.")
+        p.text(T("Der Beton trägt keinen Zug; die Fläche des Betons ist ohne das, was Stahl und "
+                 "Stäbe in ihm einnehmen."))
         self._summe(p, werte, ergebnis, "N_Rd_zug", werte.zug, vorzeichen=1.0,
                     titel=T("Zugwiderstand"), referenz=REFERENZ_ZUG)
         klasse, wer = klassen(p, self.verbund.zustaende(DRUCK, werte.eps),
-                              self.verbund.freie_gedrueckt(DRUCK), "Bleche bei Druck")
+                              self.verbund.freie_gedrueckt(DRUCK), T("Bleche bei Druck"))
         if klasse > 2:
             p.hinweis(T("{vw.UEBER_KLASSE_2} Massgebend: {wer}. {AUF_NULL}",
                         vw=vw, wer=wer, AUF_NULL=AUF_NULL))
             p.wert(self._belegen(ergebnis, "N_Rd_druck", 0.0), titel=T("Druckwiderstand"))
             return
-        p.ansatz(ANSATZ_14, titel="Plastischer Normalkraftwiderstand, Teil für Teil",
+        p.ansatz(ANSATZ_14, titel=T("Plastischer Normalkraftwiderstand, Teil für Teil"),
                  referenz=REFERENZ_14, name=NAME_14)
         self._summe(p, werte, ergebnis, "N_Rd_druck", werte.druck, vorzeichen=-1.0,
-                    titel=f"Druckwiderstand in Klasse {klasse}", referenz=REFERENZ_14)
+                    titel=T("Druckwiderstand in Klasse {klasse}", klasse=klasse), referenz=REFERENZ_14)
 
     # -- Biegung ----------------------------------------------------------------------
 
@@ -268,9 +272,9 @@ class KennzahlenVerbundQA(Kennzahlprozedur):
         n = normale(seite)
         quer = "z" if seite.um_y else "y"
         p.wert(zwischen.laenge(f"{quer}_pl", rf"{quer}_{{pl}}", x.linie.v * (n[0] + n[1]) * 1e-3,
-                               "Lage der plastischen Nulllinie"),
-               titel="Plastische Nulllinie bei N = 0: so viel Kraft gezogen wie gedrückt")
-        klassen(p, x.zustaende, x.freie, f"Bleche bei Biegung, {seite.beschriftung}")
+                               T("Lage der plastischen Nulllinie")),
+               titel=T("Plastische Nulllinie bei N = 0: so viel Kraft gezogen wie gedrückt"))
+        klassen(p, x.zustaende, x.freie, T("Bleche bei Biegung, {seite.beschriftung}", seite=seite))
         kurz = f"M_Rd_{seite.value}"
         if x.grund:
             p.hinweis(f"{x.grund} {AUF_NULL}")
@@ -278,18 +282,18 @@ class KennzahlenVerbundQA(Kennzahlprozedur):
             return
         bloecke = x.starr.bloecke(x.linie)
         krafttabelle(p, zwischen, bloecke, self.verbund.namen, x.plastisch.linien,
-                     titel=f"Kräfte im plastischen Zustand, {seite.beschriftung}")
+                     titel=T("Kräfte im plastischen Zustand, {seite.beschriftung}", seite=seite))
         achse = _achse(seite)
         M = momentsummen(bloecke, bezug)[achse]
         M_pl = zwischen.moment(f"M_{achse}_int", f"M_{{{achse},pl,Rd}}", M,
-                               "Plastischer Momentenwiderstand, ohne β")
-        p.formel(M_pl, MOMENT_UM[achse], {}, titel=f"Probe: Moment um {achse}")
+                               T("Plastischer Momentenwiderstand, ohne β"))
+        p.formel(M_pl, MOMENT_UM[achse], {}, titel=T("Probe: Moment um {achse}", achse=achse))
         b = beta(p, zwischen, x.beta) if x.beta is not None else None
         if b is None:
             p.wert(self._belegen(ergebnis, kurz, M),
-                   titel=f"Plastischer Momentenwiderstand, {seite.beschriftung}",
+                   titel=T("Plastischer Momentenwiderstand, {seite.beschriftung}", seite=seite),
                    referenz=vw.REFERENZ_PLASTISCH)
             return
         p.formel(self._belegen(ergebnis, kurz, b.groesse.si * M), r"@beta \cdot @M",
-                 {"beta": b, "M": M_pl}, titel="Plastischer Momentenwiderstand, mit β gemindert",
+                 {"beta": b, "M": M_pl}, titel=T("Plastischer Momentenwiderstand, mit β gemindert"),
                  referenz=vw.REFERENZ_BETA, name=MIT_BETA)

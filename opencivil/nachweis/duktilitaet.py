@@ -90,7 +90,7 @@ HOECHSTE_FESTIGKEIT = 50e6
 
 #: Die Seite im Notizbuch: die Bedingung der Platte und die des gezeichneten
 #: Querschnitts sind dieselbe.
-DUKTILITAETSBEDINGUNG = "Bedingung der Duktilität"
+DUKTILITAETSBEDINGUNG = T("Bedingung der Duktilität")
 
 #: Die Bedingung -- fuer beide dieselbe, wie die Zeile ihrer Grenze
 #: (:func:`protokoll_grenze`).
@@ -128,16 +128,15 @@ def hindernis(staehle: Sequence[Baustoff], f_ck: float) -> str:
 
 def protokoll_bedingung(p: Protokoll, beiwert: float) -> None:
     """Die Bedingung, was sie voraussetzt, und ein abweichender Beiwert."""
-    p.ansatz(BEDINGUNG, titel="Bedingung", referenz=REFERENZ, name=DUKTILITAETSBEDINGUNG)
+    p.ansatz(BEDINGUNG, titel=T("Bedingung"), referenz=REFERENZ, name=DUKTILITAETSBEDINGUNG)
     p.erklaerung(
-        "Die Grenze hängt an der Fliessgrenze: mit der Vorgabe k = 0.35 ist "
-        "sie bei B500 0.35, bei B700B 0.25. Ohne Nachweis des "
-        "Verformungsvermögens gilt sie nur mit einem Stahl der "
-        "Duktilitätsklasse B oder C und mit Beton bis C50/60. "
-        f"Mehr als k = {HOECHSTENS:g} lässt das Werkzeug nicht zu, darüber rät "
-        "4.1.4.2.6 ab.")
+        T("Die Grenze hängt an der Fliessgrenze: mit der Vorgabe k = 0.35 ist sie bei B500 0.35, "
+          "bei B700B 0.25. Ohne Nachweis des Verformungsvermögens gilt sie nur mit einem Stahl "
+          "der Duktilitätsklasse B oder C und mit Beton bis C50/60. Mehr als k = {HOECHSTENS:g} "
+          "lässt das Werkzeug nicht zu, darüber rät 4.1.4.2.6 ab.", HOECHSTENS=HOECHSTENS))
     if abs(beiwert - BEIWERT) > 1e-12:
-        p.text(f"Beiwert eingegeben: k = {beiwert:.2f} statt der Vorgabe {BEIWERT:.2f}.")
+        p.text(T("Beiwert eingegeben: k = {beiwert:.2f} statt der Vorgabe {BEIWERT:.2f}.",
+                 beiwert=beiwert, BEIWERT=BEIWERT))
 
 
 def protokoll_grenze(p: Protokoll, werte: Zwischenwerte, grenzwert: Wert, *,
@@ -212,12 +211,12 @@ class Duktilitaet(Lagennachweis):
     ) -> None:
         if not 0.0 < beiwert <= HOECHSTENS:
             raise ValueError(
-                f"Der Beiwert k der Grenze muss grösser als null und höchstens "
-                f"{HOECHSTENS:g} sein, angegeben ist {beiwert:g}.")
+                T("Der Beiwert k der Grenze muss grösser als null und höchstens {HOECHSTENS:g} "
+                  "sein, angegeben ist {beiwert:g}.", HOECHSTENS=HOECHSTENS, beiwert=beiwert))
         self.beiwert = beiwert
         gewaehlt = sorted(set(lagen))
         if not gewaehlt:
-            raise ValueError("Der Duktilitätsnachweis braucht mindestens eine Lage.")
+            raise ValueError(T("Der Duktilitätsnachweis braucht mindestens eine Lage."))
         unbekannt = [n for n in gewaehlt
                      if not any(l.nummer == n for l in querschnitt.lagen)]
         if unbekannt:
@@ -239,7 +238,7 @@ class Duktilitaet(Lagennachweis):
         }
         super().__init__(
             querschnitt, lagen_, basis=basis,
-            titel=f"Duktilitätsnachweis – {querschnitt.name}",
+            titel=T("Duktilitätsnachweis – {querschnitt.name}", querschnitt=querschnitt),
             bezuege=[
                 Eingabebezug("h", querschnitt.id_von("h")),
                 # Zwei Breiten, weil zwei Lagen verschiedene Richtungen tragen
@@ -299,10 +298,10 @@ class Duktilitaet(Lagennachweis):
     def _protokoll_ansatz(self, p: Protokoll, e: Eingaben) -> None:
         p.titel(T("Duktilität"))
         p.erklaerung(
-            "Die Druckzone muss klein bleiben, damit der Stahl lange fliesst, "
-            "bevor der Beton versagt: dann lassen sich Schnittgrössen umlagern. "
-            "Gerechnet wird die Druckzonenhöhe bei reiner Biegung, je Lage "
-            "einzeln, mit dem Spannungsblock und ohne Druckbewehrung."
+            T("Die Druckzone muss klein bleiben, damit der Stahl lange fliesst, bevor der Beton "
+              "versagt: dann lassen sich Schnittgrössen umlagern. Gerechnet wird die "
+              "Druckzonenhöhe bei reiner Biegung, je Lage einzeln, mit dem Spannungsblock und "
+              "ohne Druckbewehrung.")
         )
         f_cd = e["f_cd"].symbol
         p.ansatz(
@@ -310,14 +309,13 @@ class Duktilitaet(Lagennachweis):
             r" \qquad \Rightarrow \qquad "
             rf"x = \frac{{A_s \cdot f_{{yd}}}}"
             rf"{{{BLOCKANTEIL} \cdot b \cdot {f_cd}}}",
-            titel="Kräftegleichgewicht bei M_Ed = 0",
+            titel=T("Kräftegleichgewicht bei M_Ed = 0"),
             referenz="SIA 262:2025, 4.1.4.2.5; 4.2.1.5, Figur 12")
         protokoll_bedingung(p, self.beiwert)
         p.erklaerung(
-            "d wird von der gedrückten Randfaser aus gemessen: bei den unteren "
-            "Lagen von der Oberkante, bei den oberen von der Unterkante. "
-            "Grundbewehrung und Zulage einer Lage zählen mit ihrem gemeinsamen "
-            "Schwerpunkt."
+            T("d wird von der gedrückten Randfaser aus gemessen: bei den unteren Lagen von der "
+              "Oberkante, bei den oberen von der Unterkante. Grundbewehrung und Zulage einer Lage"
+              " zählen mit ihrem gemeinsamen Schwerpunkt.")
         )
 
     def protokoll_lage(self, p: Protokoll, e: Eingaben, erg: Lagenergebnis,
@@ -342,7 +340,7 @@ class Duktilitaet(Lagennachweis):
             x,
             rf"\frac{{@A_s \cdot @f_yd}}{{{BLOCKANTEIL} \cdot @b \cdot @f_cd}}",
             {"A_s": a_s, "b": e[breite], "f_cd": e["f_cd"], "f_yd": f_yd},
-            titel="Druckzonenhöhe bei reiner Biegung",
+            titel=T("Druckzonenhöhe bei reiner Biegung"),
             referenz="SIA 262:2025, 4.2.1.5, Figur 12",
             name="Druckzonenhöhe aus dem Kräftegleichgewicht")
 

@@ -109,7 +109,7 @@ class Lagennachweis(Teilnachweis):
     @staticmethod
     def ohne_bewehrung(nummer: int) -> str:
         """Die Begruendung einer Lage ohne Stahl."""
-        return f"{nummer}. Lage ohne Bewehrung → kein Nachweis."
+        return T("{nummer}. Lage ohne Bewehrung → kein Nachweis.", nummer=nummer)
 
     # -- Rechnen ------------------------------------------------------------
 

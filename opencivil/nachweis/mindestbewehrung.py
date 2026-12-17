@@ -114,7 +114,7 @@ def protokoll_zulaessige_stahlspannung(
     w_nom = anforderung.rissbreite
     if w_nom is None or durchmesser.groesse.si <= 0.0:
         p.formel(sigma, "@f_yk", {"f_yk": f_yk},
-                 titel="Zulässige Stahlspannung (normale Anforderung)",
+                 titel=T("Zulässige Stahlspannung (normale Anforderung)"),
                  referenz=REFERENZ_TABELLE)
         return
     w = Zwischenwerte(basis).laenge("w_nom", "w_{nom}", w_nom)
@@ -122,7 +122,8 @@ def protokoll_zulaessige_stahlspannung(
         sigma,
         r"\min\left[\sqrt{\frac{9 \cdot @E_s \cdot @f_ctm \cdot @w_nom}{@dm}};\ @f_yk\right]",
         {"E_s": E_s, "f_ctm": f_ctm, "w_nom": w, "dm": durchmesser, "f_yk": f_yk},
-        titel=f"Zulässige Stahlspannung (Rissbreite w_nom = {w.formatiert()} mm)",
+        titel=T("Zulässige Stahlspannung (Rissbreite w_nom = {w_formatiert} mm)",
+                w_formatiert=w.formatiert()),
         referenz=REFERENZ_WURZELFORMEL)
 
 
@@ -149,7 +150,7 @@ def _protokoll_stahlspannung(
             glieder = r";\ ".join(f"@d{i}" for i in range(len(staebe)))
             p.formel(durchmesser, rf"\max\left[{glieder}\right]",
                      {f"d{i}": s for i, s in enumerate(staebe)},
-                     titel="Dickster Stab der Lage")
+                     titel=T("Dickster Stab der Lage"))
     stahl = erg.lage.stahl
     sigma = werte.spannung("sigma_s_adm", rf"\sigma_{{s,adm,{lage}}}",
                            erg.sigma_s_adm)
@@ -187,7 +188,7 @@ class Normalzwang(Nachweis):
     die Risskraft des ganzen Betons.
     """
 
-    THEMA = "Zwängung auf Normalkraft"
+    THEMA = T("Zwängung auf Normalkraft")
     LANGNAME = T("Risse: Zwängung Normalkraft")
     REFERENZ = REFERENZ_RISSBREITE
     ART = "N_Riss"
@@ -197,11 +198,11 @@ class Normalzwang(Nachweis):
 
     #: Der erste Satz der Herleitung.
     EINLEITUNG = (
-        "Eine aufgezwungene oder behinderte Verkürzung zieht den Querschnitt, bis "
-        "er reisst. Die Kraft, die der Beton dabei abgibt, muss die Bewehrung "
-        "übernehmen – ohne über die zulässige Stahlspannung zu kommen; so bleiben "
-        "die Risse fein. Nicht zu verwechseln mit dem Nachweis gegen sprödes "
-        "Versagen: dort steht der Widerstand gegen die Rissbeanspruchung."
+        T("Eine aufgezwungene oder behinderte Verkürzung zieht den Querschnitt, bis er reisst. "
+          "Die Kraft, die der Beton dabei abgibt, muss die Bewehrung übernehmen – ohne über die "
+          "zulässige Stahlspannung zu kommen; so bleiben die Risse fein. Nicht zu verwechseln mit"
+          " dem Nachweis gegen sprödes Versagen: dort steht der Widerstand gegen die "
+          "Rissbeanspruchung.")
     )
 
 
@@ -304,7 +305,7 @@ class ZwaengungNormalkraft(Normalzwang, Lagennachweis):
 
         v = erg.ausgang
         p.formel(v.widerstand, r"@A_s \cdot @sigma", {"A_s": a_s, "sigma": sigma},
-                 titel="Aufnehmbare Risskraft", referenz=REFERENZ_TABELLE,
+                 titel=T("Aufnehmbare Risskraft"), referenz=REFERENZ_TABELLE,
                  nachsatz=vergleich(r"\ge", angabe(v.einwirkung), v.erfuellt))
         v.zeile(p, self.d_ausnutzung[nummer])
 
@@ -367,11 +368,10 @@ class Biegezwang(Nachweis):
 
     #: Der erste Satz der Herleitung.
     EINLEITUNG = (
-        "Eine aufgezwungene Krümmung erzeugt beim Reissen ein Moment, das "
-        "die Bewehrung übernehmen muss – ohne über die zulässige "
-        "Stahlspannung zu kommen. Nicht zu verwechseln mit dem Nachweis "
-        "gegen sprödes Versagen: dort steht der Biegewiderstand gegen das "
-        "Rissmoment, hier die Stahlspannung gegen ihre Grenze."
+        T("Eine aufgezwungene Krümmung erzeugt beim Reissen ein Moment, das die Bewehrung "
+          "übernehmen muss – ohne über die zulässige Stahlspannung zu kommen. Nicht zu "
+          "verwechseln mit dem Nachweis gegen sprödes Versagen: dort steht der Biegewiderstand "
+          "gegen das Rissmoment, hier die Stahlspannung gegen ihre Grenze.")
     )
 
 
@@ -465,11 +465,10 @@ class ZwaengungBiegung(Biegezwang, Lagennachweis):
         p.erklaerung(self.EINLEITUNG)
         protokoll_rissmoment_rechteck(p, e, groessen, basis=self.id, referenz=self.REFERENZ)
         p.erklaerung(
-            "Das Rissmoment gilt für den ungerissenen Bruttoquerschnitt – den "
-            "Zustand vor dem Riss. Der Widerstand dagegen wird am gerissenen "
-            "Querschnitt bestimmt, also für den Augenblick danach. Dass zwei "
-            "verschiedene Querschnitte auftreten, ist genau die Frage: reicht "
-            "die Bewehrung für das, was der Beton abgibt?"
+            T("Das Rissmoment gilt für den ungerissenen Bruttoquerschnitt – den Zustand vor dem "
+              "Riss. Der Widerstand dagegen wird am gerissenen Querschnitt bestimmt, also für den"
+              " Augenblick danach. Dass zwei verschiedene Querschnitte auftreten, ist genau die "
+              "Frage: reicht die Bewehrung für das, was der Beton abgibt?")
         )
         E_s = _erster_E_s(e, self.lagen)
         if E_s is not None:
@@ -479,11 +478,11 @@ class ZwaengungBiegung(Biegezwang, Lagennachweis):
                      r"\frac{@E_s}{@E_cm} \cdot \left(1 + @phi\right)",
                      {"E_s": E_s, "E_cm": e["E_cm"],
                       "phi": werte.zahl("phi", r"\varphi", self.kriechzahl, stellen=2)},
-                     titel="Wertigkeit im gerissenen Zustand", referenz=REFERENZ_KRIECHEN)
+                     titel=T("Wertigkeit im gerissenen Zustand"), referenz=REFERENZ_KRIECHEN)
         p.erklaerung(
-            "Das Kriechen weicht den Beton auf: E_c,eff = E_cm/(1+φ), und die "
-            "Wertigkeit ist E_s/E_c,eff. Ein grösseres φ senkt damit den "
-            "Hebelarm und liegt auf der sicheren Seite."
+            T("Das Kriechen weicht den Beton auf: E_c,eff = E_cm/(1+φ), und die Wertigkeit ist "
+              "E_s/E_c,eff. Ein grösseres φ senkt damit den Hebelarm und liegt auf der sicheren "
+              "Seite.")
         )
 
     def protokoll_lage(self, p: Protokoll, e: Eingaben, erg: Momentlagenergebnis,
@@ -501,23 +500,22 @@ class ZwaengungBiegung(Biegezwang, Lagennachweis):
         rho = werte.laenge("rho", r"\rho", erg.rho, stellen=2)
         p.formel(rho, r"\frac{@n \cdot @A_s}{@b}",
                  {"n": werte.zahl("n", "n", erg.n, stellen=2), "A_s": a_s, "b": e["b"]},
-                 titel="Hilfsgrösse der Nulllinie")
+                 titel=T("Hilfsgrösse der Nulllinie"))
         x = werte.laenge("x", "x", erg.x)
         p.formel(x, r"\sqrt{@rho^{2} + 2 \cdot @d \cdot @rho} - @rho",
-                 {"rho": rho, "d": d}, titel="Nulllinie des gerissenen Querschnitts")
+                 {"rho": rho, "d": d}, titel=T("Nulllinie des gerissenen Querschnitts"))
         hebelarm = werte.laenge("hebelarm", "z", erg.hebelarm)
         p.formel(hebelarm, r"@d - \frac{@x}{3}", {"d": d, "x": x},
-                 titel="Innerer Hebelarm")
+                 titel=T("Innerer Hebelarm"))
         p.erklaerung(
-            "Die Betondruckspannung verläuft dreieckig – null in der Nulllinie, "
-            "am grössten an der gedrückten Kante. Ihre Resultierende liegt "
-            "deshalb bei x/3 von dieser Kante."
+            T("Die Betondruckspannung verläuft dreieckig – null in der Nulllinie, am grössten an "
+              "der gedrückten Kante. Ihre Resultierende liegt deshalb bei x/3 von dieser Kante.")
         )
 
         v = erg.ausgang
         p.formel(v.widerstand, r"@sigma \cdot @A_s \cdot @z",
                  {"sigma": sigma, "A_s": a_s, "z": hebelarm},
-                 titel="Aufnehmbares Moment der Bewehrung", referenz=REFERENZ_TABELLE,
+                 titel=T("Aufnehmbares Moment der Bewehrung"), referenz=REFERENZ_TABELLE,
                  nachsatz=vergleich(r"\ge", angabe(v.einwirkung), v.erfuellt))
         v.zeile(p, self.d_ausnutzung[nummer])
 

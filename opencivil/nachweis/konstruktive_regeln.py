@@ -296,7 +296,7 @@ class KonstruktiveRegeln(Nachweis):
             teilung = werte.laenge(f"s_{q.marke}", f"s_{{{q.index}}}",
                                    breite.groesse.si / anzahl)
             p.formel(teilung, r"\frac{@breite}{@anzahl}", {"breite": breite, "anzahl": n},
-                     titel=f"Teilung aus der Stabzahl – {q.bezeichnung}",
+                     titel=T("Teilung aus der Stabzahl – {q.bezeichnung}", q=q),
                      name="Teilung aus der Stabzahl")
         return _Reihe(q, teilung, Stabreihe(e.g(q.name("phi")).si, teilung.groesse.si))
 
@@ -354,8 +354,9 @@ class KonstruktiveRegeln(Nachweis):
         if licht <= 0.0:
             # Ein Vergleich gaebe hier nichts her: mit negativem Abstand wuerde
             # der Grad unendlich.
-            begruendung = (f"{n}. Lage: zwischen den Stäben bleibt kein Platz, lichter "
-                           f"Abstand {_mm(licht)} mm ({REFERENZ_ABSTAND}).")
+            begruendung = (T("{n}. Lage: zwischen den Stäben bleibt kein Platz, lichter Abstand "
+                             "{_mm_licht} mm ({REFERENZ_ABSTAND}).",
+                             n=n, _mm_licht=_mm(licht), REFERENZ_ABSTAND=REFERENZ_ABSTAND))
             p.text(begruendung)
             return Regelfall(regel=T("Lichter Abstand"), lage=n, ausgang=VERFEHLT,
                              begruendung=begruendung)
@@ -393,7 +394,7 @@ class KonstruktiveRegeln(Nachweis):
             vorlage = r"\frac{@A \cdot @n}{@s_x \cdot @b}"
             eingaben = {"A": A, "n": menge, "s_x": s_x, "b": e["b"]}
         rho = werte.wert("rho_w", r"\rho_w", Groesse.aus_si(gehalt, PROZENT), 3)
-        p.formel(rho, vorlage, eingaben, titel="Querkraftbewehrungsgehalt",
+        p.formel(rho, vorlage, eingaben, titel=T("Querkraftbewehrungsgehalt"),
                  name="Querkraftbewehrungsgehalt einer Platte")
 
         f_ck = e[self.querschnitt.beton.eingabename("f_ck")]
@@ -405,7 +406,7 @@ class KonstruktiveRegeln(Nachweis):
                  rf"{GEHALT_GRUNDWERT:g} \cdot \sqrt{{\frac{{@f_ck}}"
                  rf"{{{F_CK_BEZUG / 1e6:g}\ \mathrm{{N}}/\mathrm{{mm}}^{{2}}}}}} \cdot "
                  rf"\frac{{{F_YK_BEZUG / 1e6:g}\ \mathrm{{N}}/\mathrm{{mm}}^{{2}}}}{{@f_yk}}",
-                 {"f_ck": f_ck, "f_yk": f_yk}, titel="Kleinster Querkraftbewehrungsgehalt",
+                 {"f_ck": f_ck, "f_yk": f_yk}, titel=T("Kleinster Querkraftbewehrungsgehalt"),
                  referenz=REFERENZ_BUEGEL, nachsatz=vergleich(r"\le", angabe(rho), v.erfuellt))
         v.zeile(p, self.d_buegel)
         return Regelfall(
@@ -446,10 +447,14 @@ class KonstruktiveRegeln(Nachweis):
                 continue
             # Abgerundet: 19.96 % hiesse gerundet «20 %» neben «mindestens 20 %».
             anteil = math.floor(quer / haupt * 1000.0) / 10.0
-            was = ("keine Querbewehrung y" if quer <= 0.0 else
-                   f"Querbewehrung y {anteil:.1f} % der Hauptbewehrung x")
-            hinweise.append(f"{seite.value.capitalize()}: {was} – die Norm sieht mindestens "
-                            f"{QUER_ANTEIL * 100:.0f} % vor ({REFERENZ_QUER}).")
+            was = (T("keine Querbewehrung y") if quer <= 0.0 else
+                   T("Querbewehrung y {anteil:.1f} % der Hauptbewehrung x", anteil=anteil))
+            werte = dict(was=was, quer_anteil=QUER_ANTEIL * 100, REFERENZ_QUER=REFERENZ_QUER)
+            hinweise.append(
+                T("Unten: {was} – die Norm sieht mindestens {quer_anteil:.0f} % vor "
+                  "({REFERENZ_QUER}).", **werte) if seite is Zugseite.UNTEN else
+                T("Oben: {was} – die Norm sieht mindestens {quer_anteil:.0f} % vor "
+                  "({REFERENZ_QUER}).", **werte))
         return hinweise
 
     def _je_meter(self, e: Eingaben, seite: Zugseite, richtung: Richtung) -> float:

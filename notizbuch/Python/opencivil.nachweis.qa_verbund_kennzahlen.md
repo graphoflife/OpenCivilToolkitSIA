@@ -1,5 +1,5 @@
 ---
-erzeugt: f7c2e7a33378
+erzeugt: 3a950f88ea66
 art: modul
 tags: [modul]
 ---
@@ -95,10 +95,10 @@ def _summe(self, p: Protokoll, werte: Verbundwerte, ergebnis: Dict[str, Groesse]
 - `REFERENZ_ZUG = 'SIA 264:2014, 4.3.2.1; 5.1.2.1'`
 - `REFERENZ_14 = 'SIA 264:2014, 5.3.2.4, (14)'`
 - `ANSATZ_14 = 'N_{pl,Rd} = A_a\\, f_{yd} + A_c\\, 0.85\\, f_{cd} + A_s\\, f_{sd}'` – (14) als Ansatz und sein Name – die Verbundstuetze schreibt ihn auch.
-- `NAME_14 = 'Plastischer Normalkraftwiderstand im Verbund'`
-- `AUF_NULL = 'Der Widerstand steht darum auf null.'` – Was in den Kennzahlen fehlt, wo ein Widerstand plastisch nicht gilt – siehe Dateikopf.
-- `VOLLE_VERDUEBELUNG = 'Gerechnet mit voller Verdübelung, wie 5.1.2.1 es annimmt: Stahl und …` – Die Annahme hinter den Momentenwiderstaenden der Kennzahlen – und mit Duebeln der Satz dazu.
-- `MIT_DUEBELN = 'Was die Dübel eines Lastfalls erlauben, rechnet sein Nachweis.'`
+- `NAME_14 = T('Plastischer Normalkraftwiderstand im Verbund')`
+- `AUF_NULL = T('Der Widerstand steht darum auf null.')` – Was in den Kennzahlen fehlt, wo ein Widerstand plastisch nicht gilt – siehe Dateikopf.
+- `VOLLE_VERDUEBELUNG = T('Gerechnet mit voller Verdübelung, wie 5.1.2.1 es annimmt: Stahl un…` – Die Annahme hinter den Momentenwiderstaenden der Kennzahlen – und mit Duebeln der Satz dazu.
+- `MIT_DUEBELN = T('Was die Dübel eines Lastfalls erlauben, rechnet sein Nachweis.')`
 
 ## Braucht
 

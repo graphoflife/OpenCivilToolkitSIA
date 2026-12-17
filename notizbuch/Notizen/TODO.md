@@ -61,7 +61,40 @@ Entschieden (Benutzer, 2026-12-17):
       - [ ] Fürs Gegenlesen: «Herkunft» ist «Origin», «Origine»;
             «vom Benutzer überschrieben» «overridden by the user»
 - [ ] 8.5 Titel und Texte der Herleitung, je App
+  - [x] nachweis: 762 Vorlagen, von vier Helfern übersetzt, je Stapel eine
+        Stichprobe aufgelöst gelesen
+      - [ ] Fürs Gegenlesen, von den Helfern gemeldet:
+        - «Mitwirkende Breite» (Stahl, Klasse 4): largeur efficace oder
+          «largeur participante»? larghezza efficace
+        - «Rissaktive Dicke»: épaisseur active pour la fissuration /
+          spessore attivo per la fessurazione – in zwei Fassungen, angleichen
+        - «Schlupf» (Verbund): einmal glissement relatif / scorrimento
+          relativo, einmal mouvement relatif / movimento relativo –
+          angleichen; das Lexikon meint mit «Gleiten» das Fundament
+        - «Ungewollte Ausmitte»: excentricité non intentionnelle /
+          eccentricità non intenzionale – sagt die SIA «involontaire»?
+        - «Wertigkeit» n: modular ratio / coefficient d’équivalence /
+          coefficiente di omogeneizzazione
+        - «Kammerbeton» umschrieben: béton entre les ailes / calcestruzzo
+          tra le ali; «Kopfbolzendübel»: connecteur goujon à tête /
+          connettore a piolo con testa
+        - «ideelle Kippspannung», «ideale Knicklast»: fr/it «critique /
+          critico», en «ideal»
+        - «Schublänge»: luce di taglio (it unüblich); «Sicken»: raidisseurs
+          emboutis / irrigidimenti stampati; «hinterschnitten»: en queue
+          d’aronde / a coda di rondine
+        - «Spalte EE» (SIA 263, Fig. 3): en «case EE», fr «cas EE», weil
+          column/colonne im Lexikon die Stütze sind
+        - «Stab» der Bewehrung: en «bar», it «barra» als Wort; das Lexikon
+          meint mit «Stab» member/asta
+        - it «Knicken aus der Ebene»: «instabilità flessionale laterale» nur
+          angenähert; «Tabelle 17, Fussnote 1»: «annotazione 1»
+        - fr «Résistance à la flexion plastique» holprig; besser
+          «résistance plastique à …», braucht eigene Lexikonformen
 - [ ] 8.6 Bericht als PDF in jeder Sprache
+  - [x] Die sechs Meldungen beim Bauen des PDF übersetzt
+  - [ ] Das PDF selbst je Sprache bauen: auf diesem Rechner ist keine
+        TeX-Maschine; babel je Sprache steht bereit
 - [ ] 8.7 Schnappschüsse je Sprache
 - [ ] 8.8 Durchsicht und Notizen
 

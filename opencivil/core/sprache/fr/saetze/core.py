@@ -84,4 +84,7 @@ SAETZE: Dict[str, str] = {
     "in|einheit": "en",
     "berechnet": "calculé",
     "vom Benutzer überschrieben": "remplacé par l’utilisateur",
+    "durch Halbieren": "par dichotomie",
+    "mit dem Illinois-Verfahren, einer Sekante, die abwechselnd von beiden Seiten herankommt":
+        "avec [Verfahren:le] Illinois, une sécante qui s’approche alternativement des deux côtés",
 }

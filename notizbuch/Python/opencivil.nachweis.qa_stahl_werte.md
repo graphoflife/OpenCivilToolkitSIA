@@ -1,5 +1,5 @@
 ---
-erzeugt: b1602de8cd51
+erzeugt: 2fd937fc833c
 art: modul
 tags: [modul]
 ---
@@ -145,12 +145,12 @@ Die mitwirkenden Breiten der Bleche in Klasse 4, als Tabelle mit ihren Formeln.
 
 - `KENNWERTE = ('f_y', 'f_y_dick', 'tau_y', 'tau_y_dick', 'gamma_M1', 'E_a')` – Was Kennzahlen und Nachweise je Baustahl lesen.
 - `_JEDE_DICKE = ('gamma_M1', 'E_a', 'G_a')` – Was in jeder Dicke gilt – die anderen Kennwerte haben einen Wert ueber 40 mm. `G_a` liest nur das Kippen ([[opencivil.nachweis.qa_stahl_stabilitaet]]).
-- `ROHR_KLASSE_4 = f'{wd.ROHR_KLASSE_4} Der Widerstand steht darum auf null.'` – Warum ein Rundrohr der Klasse 4 nichts traegt.
+- `ROHR_KLASSE_4 = T('{wd.ROHR_KLASSE_4} Der Widerstand steht darum auf null.', wd=wd)` – Warum ein Rundrohr der Klasse 4 nichts traegt.
 - `SPANNUNG = Mathe('f_y\\ [\\mathrm{N}/\\mathrm{mm}^2]')`
-- `WIDERSTANDSMOMENT = 'Widerstandsmoment bis zur weitesten Faser'` – Namen der Formeln, die Kennzahlen und Nachweise beide schreiben: eine Formel, ein Name in der Formelsammlung, gleich in welcher Klasse.
-- `ELASTISCH = 'Biegewiderstand bis zum ersten Fliessen'`
-- `NORMALKRAFT = 'Normalkraftwiderstand eines Stahlquerschnitts'`
-- `PLASTISCH = 'Plastischer Biegewiderstand eines Stahlquerschnitts'`
+- `WIDERSTANDSMOMENT = T('Widerstandsmoment bis zur weitesten Faser')` – Namen der Formeln, die Kennzahlen und Nachweise beide schreiben: eine Formel, ein Name in der Formelsammlung, gleich in welcher Klasse.
+- `ELASTISCH = T('Biegewiderstand bis zum ersten Fliessen')`
+- `NORMALKRAFT = T('Normalkraftwiderstand eines Stahlquerschnitts')`
+- `PLASTISCH = T('Plastischer Biegewiderstand eines Stahlquerschnitts')`
 
 ## Braucht
 

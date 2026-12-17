@@ -33,7 +33,7 @@ from opencivil.core.protokoll import (
     TitelBlock, darstellen,
 )
 from opencivil.core.rechenwerk import Loesung
-from opencivil.core.sprache import auf
+from opencivil.core.sprache import T, auf, vorgabe
 
 if TYPE_CHECKING:
     from opencivil.projekt import Aufbau
@@ -101,10 +101,18 @@ class Ausgabeergebnis:
     def hat_pdf(self) -> bool:
         return self.pdf_pfad is not None and self.pdf_pfad.exists()
 
-    def __str__(self) -> str:
+    @property
+    def satz(self) -> str:
+        """Was herauskam, als Satz -- am Ausgang in der Sprache der Seite."""
         if self.hat_pdf:
-            return f"PDF erzeugt mit {self.maschine}: {self.pdf_pfad}"
-        return f"LaTeX geschrieben: {self.tex_pfad} ({self.meldung})"
+            return T("PDF erzeugt mit {maschine}: {pfad}", maschine=self.maschine,
+                     pfad=str(self.pdf_pfad))
+        return T("LaTeX geschrieben: {pfad} ({meldung})", pfad=str(self.tex_pfad),
+                 meldung=self.meldung)
+
+    def __str__(self) -> str:
+        """In der App «Python» die Sprache der Seite (:func:`~opencivil.core.sprache.vorgabe`)."""
+        return auf(self.satz, vorgabe())
 
 
 # ===========================================================================
@@ -216,11 +224,9 @@ def uebersetze(tex_pfad: str | Path) -> Ausgabeergebnis:
     if maschine is None:
         return Ausgabeergebnis(
             tex_pfad=tex_pfad,
-            meldung=(
-                "keine TeX-Maschine gefunden (gesucht wurde nach "
-                + ", ".join(name for name, _ in TEX_MASCHINEN)
-                + "); das .tex lässt sich unverändert in Overleaf einfügen"
-            ),
+            meldung=T("keine TeX-Maschine gefunden (gesucht wurde nach {maschinen}); das .tex "
+                      "lässt sich unverändert in Overleaf einfügen",
+                      maschinen=", ".join(name for name, _ in TEX_MASCHINEN)),
         )
 
     name, befehl = maschine
@@ -233,7 +239,8 @@ def uebersetze(tex_pfad: str | Path) -> Ausgabeergebnis:
         )
     except (OSError, subprocess.TimeoutExpired) as exc:
         return Ausgabeergebnis(
-            tex_pfad=tex_pfad, maschine=name, meldung=f"{name} nicht ausführbar: {exc}"
+            tex_pfad=tex_pfad, maschine=name,
+            meldung=T("{name} nicht ausführbar: {fehler}", name=name, fehler=str(exc))
         )
 
     pdf_pfad = tex_pfad.with_suffix(".pdf")
@@ -243,7 +250,8 @@ def uebersetze(tex_pfad: str | Path) -> Ausgabeergebnis:
     return Ausgabeergebnis(
         tex_pfad=tex_pfad,
         maschine=name,
-        meldung=f"{name} lieferte kein PDF: {letzte[-1] if letzte else 'keine Ausgabe'}",
+        meldung=(T("{name} lieferte kein PDF: {zeile}", name=name, zeile=letzte[-1]) if letzte
+                 else T("{name} lieferte kein PDF: keine Ausgabe", name=name)),
     )
 
 
@@ -264,5 +272,5 @@ def schreibe(
                         encoding="utf-8")
 
     if not pdf:
-        return Ausgabeergebnis(tex_pfad=tex_pfad, meldung="PDF war nicht verlangt.")
+        return Ausgabeergebnis(tex_pfad=tex_pfad, meldung=T("PDF war nicht verlangt."))
     return uebersetze(tex_pfad)

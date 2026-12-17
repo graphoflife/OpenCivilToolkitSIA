@@ -138,11 +138,10 @@ class AnalyseStellen(Stahlspannungsort):
     «einachsig» bleibt sie waagrecht.
     """
 
-    messung = ("Gerechnet wird am gerissenen Querschnitt: der Beton nimmt keinen "
-               "Zug auf (SIA 262:2025, 4.1.4.1.4), die Bewehrung wirkt auf Zug und "
-               "auf Druck. Jeder gezogene "
-               "Stab hält gegen seine Grenze; massgebend ist der mit dem kleinsten "
-               "Erfüllungsgrad.")
+    messung = (T("Gerechnet wird am gerissenen Querschnitt: der Beton nimmt keinen Zug auf (SIA "
+                 "262:2025, 4.1.4.1.4), die Bewehrung wirkt auf Zug und auf Druck. Jeder gezogene"
+                 " Stab hält gegen seine Grenze; massgebend ist der mit dem kleinsten "
+                 "Erfüllungsgrad."))
     regel_der_rissbreite = GRENZE_JE_STAB
 
     def __init__(self, analyse: Querschnittsanalyse) -> None:
@@ -196,7 +195,7 @@ class AnalyseStellen(Stahlspannungsort):
     def protokoll_gesetze(self, p: Protokoll, e: Eingaben, zustand: _Analysezustand,
                           wahl: Rechenwahl, basis: str) -> None:
         protokoll_gesetze_nach_wahl(p, e, self.analyse, wahl, basis,
-                                    titel="Werkstoffgesetze im Gebrauchszustand")
+                                    titel=T("Werkstoffgesetze im Gebrauchszustand"))
 
     def protokoll_verfahren(self, p: Protokoll, zustand: _Analysezustand,
                             wahl: Rechenwahl) -> None:
@@ -215,10 +214,11 @@ class AnalyseStellen(Stahlspannungsort):
                         grenzen: Grenzen, erg: Fallergebnis) -> None:
         protokoll_ebene(p, werte, erg.ebene, self.analyse.biegung)
         if erg.eps_s <= 0.0:
-            p.text("Kein Stab ist gezogen – es gibt keine Zugspannung zu begrenzen.")
+            p.text(T("Kein Stab ist gezogen – es gibt keine Zugspannung zu begrenzen."))
             return
         _tabelle_gezogen(p, zustand.staebe, grenzen, erg.ebene)
-        p.text(f"Massgebend: {zustand.staebe[erg.stelle].ort}.")
+        p.text(T("Massgebend: {zustand_staebe_erg_stelle}.",
+                 zustand_staebe_erg_stelle=zustand.staebe[erg.stelle].ort))
 
 
 #: Wo die Norm den Spannstahl in der Rissbreite mitzaehlen laesst: sein
@@ -266,7 +266,7 @@ def _tabelle_gezogen(p: Protokoll, staebe: Sequence[Stabangabe], grenzen: Grenze
     p.tabelle(kopf=[T("Element"), Mathe(r"\varepsilon_s\ [‰]"),
                     Mathe(r"\sigma_s\ [\mathrm{N/mm^2}]"),
                     Mathe(r"\sigma_{s,adm}\ [\mathrm{N/mm^2}]")],
-              zeilen=zeilen, titel="Gezogene Bewehrung, je Element der ungünstigste Stab",
+              zeilen=zeilen, titel=T("Gezogene Bewehrung, je Element der ungünstigste Stab"),
               ausrichtung="lrrr")
 
 
@@ -282,13 +282,13 @@ class ZwaengungNormalkraftQA(Normalzwang, Risskraftnachweis):
     (:class:`~opencivil.nachweis.risskraftnachweis.Risskraftnachweis`).
     """
 
-    AM_QUERSCHNITT = ("Am gezeichneten Querschnitt reisst der ganze Beton, und alle Stäbe "
-                      "teilen sich seine Risskraft, jeder bis zu seiner zulässigen Spannung.")
-    SPANNGLIEDER = (f"hier nicht mitgezählt – N_Riss gilt ohne Vorspannung, N_s,adm nur mit "
-                    f"dem Betonstahl. Den Spannstahl mitzuzählen liesse {REFERENZ_SPANNSTAHL} "
-                    f"zu; das Werkzeug tut es noch nicht.")
+    AM_QUERSCHNITT = (T("Am gezeichneten Querschnitt reisst der ganze Beton, und alle Stäbe "
+                        "teilen sich seine Risskraft, jeder bis zu seiner zulässigen Spannung."))
+    SPANNGLIEDER = (T("hier nicht mitgezählt – N_Riss gilt ohne Vorspannung, N_s,adm nur mit dem "
+                      "Betonstahl. Den Spannstahl mitzuzählen liesse {REFERENZ_SPANNSTAHL} zu; "
+                      "das Werkzeug tut es noch nicht.", REFERENZ_SPANNSTAHL=REFERENZ_SPANNSTAHL))
     WIDERSTAND = ("N_s_adm", r"N_{s,adm}", "N_s,adm")
-    TITEL_WIDERSTAND = "Aufnehmbare Risskraft"
+    TITEL_WIDERSTAND = T("Aufnehmbare Risskraft")
     REFERENZ_WIDERSTAND = REFERENZ_TABELLE
 
     def __init__(self, analyse: Querschnittsanalyse, *, anforderung: Rissanforderung,
@@ -359,12 +359,13 @@ class ZwaengungBiegungQA(Biegezwang, Richtungsnachweis):
             M_Riss = protokoll_rissmoment(p, e, a, werte, brutto, riss, M_y, M_z,
                                           referenz=self.REFERENZ)
             M_s_adm = werte.moment("M_s_adm", r"M_{s,adm}", M_s_adm_si, T("Widerstand"))
-            p.wert(M_s_adm, titel="Moment, bei dem der erste gezogene Stab σ_s,adm erreicht")
+            p.wert(M_s_adm, titel=T("Moment, bei dem der erste gezogene Stab σ_s,adm erreicht"))
             protokoll_ebene(p, werte, ebene, self.analyse.biegung)
             gruppe = grenzen.gruppe(stab)
             sigma_s = werte.spannung("sigma_s", r"\sigma_s", ebene.sigma_s[stab])
             p.gleichung(rf"{angabe(sigma_s)} = {angabe(gruppe.wert)}",
-                        titel=f"An der Grenze: {staebe[stab].ort}")
+                        titel=T("An der Grenze: {staebe_stab_ort}",
+                                staebe_stab_ort=staebe[stab].ort))
             v = Vergleich(M_Riss, M_s_adm)
             p.gleichung(bedingung(angabe(M_s_adm), r"\ge", angabe(M_Riss), v.erfuellt),
                         titel=self.THEMA)
@@ -439,19 +440,19 @@ class ZwaengungBiegungQA(Biegezwang, Richtungsnachweis):
         p.titel(self.THEMA)
         p.erklaerung(self.EINLEITUNG)
         p.erklaerung(
-            "Am gezeichneten Querschnitt je Richtung: dasselbe Rissmoment wie beim "
-            "spröden Versagen, gehalten gegen das Moment, bei dem der erste gezogene "
-            "Stab seine zulässige Spannung erreicht. Das Rissmoment gehört dem "
-            "ungerissenen Bruttoquerschnitt, das Moment der Bewehrung dem gerissenen – "
-            "präzise, ohne Normalkraft, mit der Kriechzahl dieses Nachweises; die "
-            "gedrückte Bewehrung wirkt mit.")
-        p.ansatz(r"\max_i \frac{\sigma_{s,i}(M_{s,adm})}{\sigma_{s,adm,i}} = 1"
-                 r"\qquad M_{s,adm} \ge M_{Riss}",
-                 titel=f"{self.THEMA}, je Stab", referenz=self.REFERENZ,
+            T("Am gezeichneten Querschnitt je Richtung: dasselbe Rissmoment wie beim spröden "
+              "Versagen, gehalten gegen das Moment, bei dem der erste gezogene Stab seine "
+              "zulässige Spannung erreicht. Das Rissmoment gehört dem ungerissenen "
+              "Bruttoquerschnitt, das Moment der Bewehrung dem gerissenen – präzise, ohne "
+              "Normalkraft, mit der Kriechzahl dieses Nachweises; die gedrückte Bewehrung wirkt "
+              "mit."))
+        p.ansatz(r"\max_i \frac{\sigma_{s,i}(M_{s,adm})}{\sigma_{s,adm,i}} = 1\qquad "
+                 r"M_{s,adm} \ge M_{Riss}",
+                 titel=T("{self.THEMA}, je Stab", self=self), referenz=self.REFERENZ,
                  name="Moment der Bewehrung bei zulässiger Stahlspannung")
         protokoll_spannung_ungerissen(p, self.analyse.biegung)
         protokoll_rechenwahl(p, self.wahl, self.id, self.analyse.baustoffe)
         protokoll_gesetze_nach_wahl(p, e, self.analyse, self.wahl, self.id,
-                          titel="Werkstoffgesetze im gerissenen Zustand")
+                          titel=T("Werkstoffgesetze im gerissenen Zustand"))
         p.erklaerung(GRENZE_JE_STAB)
         glieder_im_gleichgewicht(p, self.analyse)

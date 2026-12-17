@@ -35,4 +35,16 @@ SAETZE: Dict[str, str] = {
     "Damit weitergerechnet werden kann, werden gebraucht:":
         "Pour poursuivre [Berechnung:le], il faut :",
     "Hinweise:": "[Hinweis:Pl] :",
+    "PDF erzeugt mit {maschine}: {pfad}": "PDF créé avec {maschine} : {pfad}",
+    "LaTeX geschrieben: {pfad} ({meldung})": "LaTeX écrit : {pfad} ({meldung})",
+    (
+        "keine TeX-Maschine gefunden (gesucht wurde nach {maschinen}); das .tex lässt sich "
+        "unverändert in Overleaf einfügen"):
+        (
+            "aucun moteur TeX trouvé (recherchés : {maschinen}) ; le .tex peut être collé tel quel"
+            " dans Overleaf"),
+    "{name} nicht ausführbar: {fehler}": "{name} ne peut pas être exécuté : {fehler}",
+    "{name} lieferte kein PDF: {zeile}": "{name} n’a produit aucun PDF : {zeile}",
+    "{name} lieferte kein PDF: keine Ausgabe": "{name} n’a produit aucun PDF : aucune sortie",
+    "PDF war nicht verlangt.": "Aucun PDF n’était demandé.",
 }

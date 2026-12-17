@@ -1,5 +1,5 @@
 ---
-erzeugt: cc80d6031dbc
+erzeugt: 2885c5cdb9f7
 art: modul
 tags: [modul]
 ---
@@ -59,7 +59,7 @@ class HolzStabilitaetQA(Lastfallnachweis)
 
 Knicken und Kippen eines Holzstabs, je Fall – siehe Dateikopf.
 
-- `THEMA = 'Knicken und Kippen eines Holzstabs'`
+- `THEMA = T('Knicken und Kippen eines Holzstabs')`
 - `LANGNAME = T('Knicken und Kippen')`
 - `ART = T('Stab')`
 - `KURZ = 'holz_stab'`
@@ -172,8 +172,8 @@ def knickwiderstand(self, a: str, si: float) -> Wert
 
 ## Konstanten
 
-- `KIPPEN_NUR_RECHTECK = 'Kippen weist das Werkzeug beim Holz nur für ein Rechteck nach, mit (…` – Warum ein Querschnitt, der kein Rechteck ist, beim Kippen grau steht.
-- `NICHTS_ZU_PRUEFEN = 'Kein Knicken und kein Kippen: der Stab ist nicht gedrückt, wo er ein…` – Was ein Fall sagt, in dem weder Knicken noch Kippen zaehlt.
+- `KIPPEN_NUR_RECHTECK = T('Kippen weist das Werkzeug beim Holz nur für ein Rechteck nach, mit…` – Warum ein Querschnitt, der kein Rechteck ist, beim Kippen grau steht.
+- `NICHTS_ZU_PRUEFEN = T('Kein Knicken und kein Kippen: der Stab ist nicht gedrückt, wo er e…` – Was ein Fall sagt, in dem weder Knicken noch Kippen zaehlt.
 - `REFERENZ = 'SIA 265:2012, 4.2.8; 4.2.9'`
 
 ## Braucht

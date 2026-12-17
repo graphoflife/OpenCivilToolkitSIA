@@ -1,5 +1,5 @@
 ---
-erzeugt: 0a47398fa5c1
+erzeugt: 9a16e18e2c11
 art: modul
 tags: [modul]
 ---
@@ -111,7 +111,7 @@ class HolzBiegungQA(Lastfallnachweis)
 
 Biegung und Normalkraft eines Holzquerschnitts, je Lastfall – siehe Dateikopf.
 
-- `THEMA = 'Holzquerschnitt'`
+- `THEMA = T('Holzquerschnitt')`
 - `LANGNAME = T('Biegung und Normalkraft')`
 - `ART = 'M-N'`
 - `KURZ = 'holz'`
@@ -174,7 +174,7 @@ class HolzSchubQA(Lastfallnachweis)
 
 Schub aus Querkraft und Torsion eines Holzquerschnitts, je Lastfall – siehe Dateikopf.
 
-- `THEMA = 'Holzquerschnitt'`
+- `THEMA = T('Holzquerschnitt')`
 - `LANGNAME = T('Schub und Torsion')`
 - `ART = 'V+T'`
 - `KURZ = 'holz_v'`
@@ -220,7 +220,7 @@ def _querkraft(self, p: Protokoll, e: Eingaben, werte: Zwischenwerte, V: Dict[st
 - `REFERENZ_BIEGUNG = 'SIA 265:2012, 4.2.1–4.2.4'`
 - `REFERENZ_SCHUB = 'SIA 265:2012, 4.2.5'`
 - `_MOMENTE = '\\frac{\\sigma_{m,y,d}}{f_{m,y,d}} + \\frac{\\sigma_{m,z,d}}{f_{m,z,…` – Die Gleichungen ohne Zahlen, je mit ihrem Titel und ihrem Namen in der Formelsammlung – f_d steht fuer η·f_d der Tabelle.
-- `ANSAETZE = {'(6)': ('\\sigma_{t,0,d} \\le f_{t,0,d}', 'Zug allein', 'Zug im Holz…`
+- `ANSAETZE = {'(6)': ('\\sigma_{t,0,d} \\le f_{t,0,d}', 'Zug allein', T('Zug im Ho…`
 
 ## Braucht
 

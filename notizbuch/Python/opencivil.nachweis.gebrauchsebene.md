@@ -1,5 +1,5 @@
 ---
-erzeugt: c12c2abbf4d0
+erzeugt: 12df2fa80a6e
 art: modul
 tags: [modul]
 ---
@@ -183,6 +183,7 @@ Die gefundene Ebene und ihre Probe.
 - [[opencivil.core.einheiten]]
 - [[opencivil.core.latex]]
 - [[opencivil.core.protokoll]]
+- [[opencivil.core.sprache]]
 - [[opencivil.core.suche]]
 - [[opencivil.nachweis.querschnittsloeser]]
 - [[opencivil.querschnitt.biegung]]

@@ -1,5 +1,5 @@
 ---
-erzeugt: e5c066dbb393
+erzeugt: f460d4415b92
 art: modul
 tags: [modul]
 ---
@@ -439,7 +439,7 @@ Mit der Linie der Tragsicherheit: was das Knicken waehlt und woher sein Widersta
 - `ALPHA_UNTEN = 1.0 / 300.0` – Riegel der Schiefstellung, SIA 262:2025, 4.1.3.2.3, (17).
 - `ALPHA_OBEN = 1.0 / 200.0`
 - `KRIECHEN = {'ohne': T('Ohne Kriechen gerechnet, φ = 0: SIA 262:2025, 4.3.7.2 ver…` – Was beim Knicken zum Kriechen dasteht – immer, mit oder ohne (Benutzer, 2026-12-03: Vorgabe φ = 2, «aber mit Hinweis so oder so»). Dieselben Sätze in der Herleitung ([[opencivil.nachweis.knicken#Knickverfahren.protokoll_kriechen|Knickverfahren.protokoll_kriechen]]) und grau im Fenster des Knickens (`katalog.knicken.kriechen`). SIA 262:2025, 4.3.7.2, 3.1.2.5.1 und 3.1.2.6.2 am Scan geprüft.
-- `VERFORMUNG_NACH_WAHL = 'Die Verformung rechnet präzise, mit der Parabel und mit dem Bemessun…` – Warum die Wahl der Verformung zaehlt – fuer jeden Knicknachweis derselbe Satz.
+- `VERFORMUNG_NACH_WAHL = T('Die Verformung rechnet präzise, mit der Parabel und mit dem Bemess…` – Warum die Wahl der Verformung zaehlt – fuer jeden Knicknachweis derselbe Satz.
 
 ## Braucht
 

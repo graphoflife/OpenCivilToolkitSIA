@@ -68,22 +68,22 @@ REFERENZ_SCHUB = "SIA 265:2012, 4.2.5"
 #: Formelsammlung -- f_d steht fuer η·f_d der Tabelle.
 _MOMENTE = r"\frac{\sigma_{m,y,d}}{f_{m,y,d}} + \frac{\sigma_{m,z,d}}{f_{m,z,d}}"
 ANSAETZE = {
-    "(6)": (r"\sigma_{t,0,d} \le f_{t,0,d}", "Zug allein", "Zug im Holz"),
-    "(10)": (r"\sigma_{c,0,d} \le f_{c,0,d}", "Druck allein, ohne Knicken",
-             "Druck im Holz, ohne Knicken"),
+    "(6)": (r"\sigma_{t,0,d} \le f_{t,0,d}", "Zug allein", T("Zug im Holz")),
+    "(10)": (r"\sigma_{c,0,d} \le f_{c,0,d}", T("Druck allein, ohne Knicken"),
+             T("Druck im Holz, ohne Knicken")),
     "(14)": (_MOMENTE + r" \le 1", T("Biegung, ohne Normalkraft"), T("Biegung im Holz")),
-    "(21)": (r"\frac{\sigma_{t,0,d}}{f_{t,0,d}} + " + _MOMENTE + r" \le 1", "Biegung und Zug",
-             "Biegung und Zug im Holz"),
+    "(21)": (r"\frac{\sigma_{t,0,d}}{f_{t,0,d}} + " + _MOMENTE + r" \le 1", T("Biegung und Zug"),
+             T("Biegung und Zug im Holz")),
     "(22)": (r"\left(\frac{\sigma_{c,0,d}}{f_{c,0,d}}\right)^2 + " + _MOMENTE + r" \le 1",
-             "Biegung und Druck", "Biegung und Druck im Holz"),
+             T("Biegung und Druck"), T("Biegung und Druck im Holz")),
     "(23)": (r"\tau_d \le f_{v,d}", T("Schub aus Querkraft"), T("Schub aus Querkraft im Holz")),
     "(24)": (r"\tau_{tor,d} \le f_{v,d}", T("Schub aus Torsion"), T("Schub aus Torsion im Holz")),
     "(25)": (r"\frac{\tau_{tor,d}}{f_{v,d}} + \left(\frac{\tau_d}{f_{v,d}}\right)^2 \le 1",
              T("Schub aus Querkraft und Torsion"), T("Schub aus Querkraft und Torsion im Holz")),
-    "(29)": (r"\sigma_{c,0,d} \le k_c \cdot f_{c,0,d}", "Knicken unter zentrischem Druck",
-             "Knicken eines Holzstabs unter Druck"),
+    "(29)": (r"\sigma_{c,0,d} \le k_c \cdot f_{c,0,d}", T("Knicken unter zentrischem Druck"),
+             T("Knicken eines Holzstabs unter Druck")),
     "(37)": (r"\frac{\sigma_{c,0,d}}{k_c \cdot f_{c,0,d}} + \frac{\sigma_{m,d}}{k_m \cdot f_{m,d}} "
-             r"\le 1", "Knicken mit Biegung, je Achse", "Knicken und Biegung eines Holzstabs"),
+             r"\le 1", T("Knicken mit Biegung, je Achse"), T("Knicken und Biegung eines Holzstabs")),
     "(38)": (r"\sigma_{m,d} \le k_m \cdot f_{m,d}", T("Kippen"), T("Kippen eines Holzträgers")),
 }
 
@@ -104,8 +104,8 @@ def ansaetze(p: Protokoll, gleichungen: AbstractSet[str]) -> None:
 def bemessungswerte(p: Protokoll) -> None:
     """Wie die Bemessungswerte der Tabellen in die Gleichungen kommen."""
     p.ansatz(r"f_d = \eta \cdot f_{d,\mathrm{Tab}} \qquad \eta = \eta_w \cdot \eta_t",
-             titel="Die Bemessungswerte der Tabellen 6 und 7 gelten für Feuchteklasse 1 und "
-                   "ohne stossartige Einwirkung",
+             titel=T("Die Bemessungswerte der Tabellen 6 und 7 gelten für Feuchteklasse 1 und "
+                     "ohne stossartige Einwirkung"),
              referenz=REFERENZ_ETA, name="Bemessungswerte des Holzes")
 
 
@@ -146,7 +146,7 @@ class _Fall:
 class HolzBiegungQA(Lastfallnachweis):
     """Biegung und Normalkraft eines Holzquerschnitts, je Lastfall -- siehe Dateikopf."""
 
-    THEMA = "Holzquerschnitt"
+    THEMA = T("Holzquerschnitt")
     LANGNAME = T("Biegung und Normalkraft")
     ART = "M-N"
     KURZ = "holz"
@@ -170,9 +170,9 @@ class HolzBiegungQA(Lastfallnachweis):
     def pruefe(self, e: Eingaben, p: Protokoll):
         p.titel(self.langname)
         p.erklaerung(
-            "Je Lastfall die Spannungen am Bruttoquerschnitt, linear: aus der Normalkraft "
-            "σ = N/A, aus jedem Moment σ_m = M/W. Dann die Gleichung, die der Lastfall braucht. "
-            "Die Normalkraft bleibt, die Momente wachsen um λ, bis die Gleichung aufgeht.")
+            T("Je Lastfall die Spannungen am Bruttoquerschnitt, linear: aus der Normalkraft σ = "
+              "N/A, aus jedem Moment σ_m = M/W. Dann die Gleichung, die der Lastfall braucht. Die"
+              " Normalkraft bleibt, die Momente wachsen um λ, bis die Gleichung aufgeht."))
         faelle = {fall.name: self._rechnen(e, fall)
                   for fall in self.faelle if self.belastet(fall)}
         bemessungswerte(p)
@@ -218,18 +218,18 @@ class HolzBiegungQA(Lastfallnachweis):
             if b.m == 0.0:
                 zeichen = r"\le" if b.n <= 1.0 else ">"
                 p.gleichung(rf"{links} = {fest(b.n, 3)} {zeichen} 1",
-                            titel=f"{b.gleichung}: Normalkraft allein", referenz=referenz)
+                            titel=T("{b.gleichung}: Normalkraft allein", b=b), referenz=referenz)
                 text = T("{b.gleichung}, Normalkraft allein.", b=b)
             else:
                 nur_normalkraft(p, links, b.n, referenz)
-                text = f"{b.gleichung}: schon N_Ed allein überschreitet die Gleichung."
+                text = T("{b.gleichung}: schon N_Ed allein überschreitet die Gleichung.", b=b)
             return Fallausgang(
                 ausgang=Vergleich(N_Ed, self._normalkraftwiderstand(p, e, werte, eta, zug)),
                 begruendung=text)
         mit_lambda = [rf"\lambda \cdot {m}" for m in momente]
         p.gleichung(rf"{' + '.join(glieder + mit_lambda)} = 1 \quad\Rightarrow\quad "
                     rf"\lambda = {fest(b.alpha, 3)}",
-                    titel=f"{b.gleichung}: wie weit die Momente wachsen dürfen", referenz=referenz)
+                    titel=T("{b.gleichung}: wie weit die Momente wachsen dürfen", b=b), referenz=referenz)
         M_Ed = werte.moment("M_Ed", "M_{Ed}", math.hypot(x.M["y"], x.M["z"]))
         M_Rd = richtungswiderstand(p, werte, M_Ed, b.alpha)
         bei = T("bei N_Ed = {N:.1f} kN", N=x.N / 1e3) if x.N else T("ohne Normalkraft")
@@ -243,10 +243,10 @@ class HolzBiegungQA(Lastfallnachweis):
         """σ = |N|/A in die Herleitung -- und ihr Glied mit Zahlen, in (22) im Quadrat."""
         art = "t" if zug else "c"
         sigma = werte.spannung("sigma_N", rf"\sigma_{{{art},0,d}}", abs(x.sigma_N) * 1e6,
-                               "Normalspannung", stellen=2)
+                               T("Normalspannung"), stellen=2)
         p.formel(sigma, r"\frac{@N}{@A}",
                  {"N": werte.kraft("N_betrag", r"|N_{Ed}|", abs(x.N)), "A": e["A"]},
-                 titel="Zugspannung" if zug else "Druckspannung", name="Normalspannung im Holz")
+                 titel=T("Zugspannung") if zug else T("Druckspannung"), name="Normalspannung im Holz")
         f = kennwert(e, self.werte.stoff, f"f_{art}_0_d").groesse.si / 1e6
         bruch = _bruch(fest(abs(x.sigma_N), 2), x.eta, f)
         return rf"\left({bruch}\right)^2" if x.biegung.gleichung == "(22)" else bruch
@@ -255,11 +255,11 @@ class HolzBiegungQA(Lastfallnachweis):
                        a: str) -> str:
         """σ_m = |M|/W um ``a`` in die Herleitung -- und ihr Glied, mit Zahlen."""
         sigma = werte.spannung(f"sigma_m_{a}", rf"\sigma_{{m,{a},d}}", x.sigma_m[a] * 1e6,
-                               f"Biegespannung um {a}", stellen=2)
+                               T("Biegespannung um {a}", a=a), stellen=2)
         p.formel(sigma, r"\frac{@M}{@W}",
                  {"M": werte.moment(f"M_{a}_betrag", rf"|M_{{{a},Ed}}|", abs(x.M[a])),
                   "W": e[f"W_{a}"]},
-                 titel=f"Biegespannung um {a}, an der weitesten Faser",
+                 titel=T("Biegespannung um {a}, an der weitesten Faser", a=a),
                  name="Biegespannung im Holz")
         f_m_d = kennwert(e, self.werte.stoff, "f_m_d").groesse.si / 1e6
         k_h = x.f_m[a] / f_m_d
@@ -288,7 +288,7 @@ class HolzBiegungQA(Lastfallnachweis):
 class HolzSchubQA(Lastfallnachweis):
     """Schub aus Querkraft und Torsion eines Holzquerschnitts, je Lastfall -- siehe Dateikopf."""
 
-    THEMA = "Holzquerschnitt"
+    THEMA = T("Holzquerschnitt")
     LANGNAME = T("Schub und Torsion")
     ART = "V+T"
     KURZ = "holz_v"
@@ -314,9 +314,9 @@ class HolzSchubQA(Lastfallnachweis):
     def pruefe(self, e: Eingaben, p: Protokoll):
         p.titel(self.langname)
         p.erklaerung(
-            "Je Lastfall die Schubspannung aus Querkraft nach Jourawski, τ = V/A_V, und aus "
-            "Torsion am Rechteck, τ_tor = T/W_T. Dann die Gleichung, die der Lastfall braucht; "
-            "mit beidem wachsen Querkraft und Torsion zusammen um λ.")
+            T("Je Lastfall die Schubspannung aus Querkraft nach Jourawski, τ = V/A_V, und aus "
+              "Torsion am Rechteck, τ_tor = T/W_T. Dann die Gleichung, die der Lastfall braucht; "
+              "mit beidem wachsen Querkraft und Torsion zusammen um λ."))
         bemessungswerte(p)
         gleichungen = set()
         for fall in self.faelle:
@@ -342,7 +342,7 @@ class HolzSchubQA(Lastfallnachweis):
         f_v = werte.spannung("f_v", r"\eta f_{v,d}", eta.groesse.si * f_v_d.groesse.si,
                              T("Schubfestigkeit im Lastfall"), stellen=2)
         p.formel(f_v, r"@eta \cdot @f", {"eta": eta, "f": f_v_d},
-                 titel="Schubfestigkeit, mit η", referenz=REFERENZ_ETA,
+                 titel=T("Schubfestigkeit, mit η"), referenz=REFERENZ_ETA,
                  name="Schubfestigkeit des Holzes im Lastfall")
         tau = self._querkraft(p, e, werte, {r: v for r, v in self._schub(fall).items() if v})
         tau_tor = self._torsion(p, e, werte, fall.T) if fall.T else None
@@ -357,13 +357,13 @@ class HolzSchubQA(Lastfallnachweis):
                        rf"{{{fest(fv, 2)}}}\right)^2")
             p.gleichung(rf"{t_glied} + {v_glied} = 1 \quad\Rightarrow\quad "
                         rf"\lambda = {fest(s.alpha, 3)}",
-                        titel="(25): wie weit Querkraft und Torsion zusammen wachsen dürfen",
+                        titel=T("(25): wie weit Querkraft und Torsion zusammen wachsen dürfen"),
                         referenz=referenz)
             R = werte.spannung("tau_Rd", r"\tau_{Rd}", s.alpha * tau.groesse.si,
                                T("Schubspannung aus Querkraft, bis (25) aufgeht"), stellen=2)
             p.formel(R, r"@lam \cdot @tau",
                      {"lam": werte.zahl("lambda", r"\lambda", s.alpha), "tau": tau},
-                     titel="So weit darf τ_d wachsen, mit der Torsion zusammen",
+                     titel=T("So weit darf τ_d wachsen, mit der Torsion zusammen"),
                      name="Schubwiderstand neben Torsion im Holz")
             v = Vergleich(tau, R)
             text = T("(25), Querkraft und Torsion zusammen.")
@@ -393,7 +393,7 @@ class HolzSchubQA(Lastfallnachweis):
         tau = werte.spannung("tau_d", r"\tau_d", math.hypot(*(t.groesse.si for t in taus.values())),
                              T("Schubspannung aus beiden Querkräften"), stellen=2)
         p.formel(tau, r"\sqrt{@ty^2 + @tz^2}", {"ty": taus["y"], "tz": taus["z"]},
-                 titel="Beide Querkräfte zusammen", name="Schubspannung aus zwei Querkräften")
+                 titel=T("Beide Querkräfte zusammen"), name="Schubspannung aus zwei Querkräften")
         return tau
 
     def _torsion(self, p: Protokoll, e: Eingaben, werte: Zwischenwerte, T_Ed: float) -> Wert:
@@ -401,6 +401,6 @@ class HolzSchubQA(Lastfallnachweis):
                              T("Schubspannung aus Torsion"), stellen=2)
         p.formel(tau, r"\frac{@T}{@W}",
                  {"T": werte.moment("T_betrag", r"|T_{Ed}|", abs(T_Ed)), "W": e["W_T"]},
-                 titel="Schubspannung aus Torsion, in der Mitte der langen Seite",
+                 titel=T("Schubspannung aus Torsion, in der Mitte der langen Seite"),
                  name="Schubspannung aus Torsion im Holz")
         return tau

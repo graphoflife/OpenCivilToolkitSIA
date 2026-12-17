@@ -42,6 +42,8 @@ from __future__ import annotations
 import math
 from dataclasses import dataclass
 
+from opencivil.core.sprache import T
+
 
 @dataclass(frozen=True)
 class Zustand2:
@@ -80,8 +82,8 @@ def gerissen(*, n: float, a_s: float, b: float, d: float) -> Zustand2:
     """
     if a_s <= 0.0 or b <= 0.0 or d <= 0.0:
         raise ValueError(
-            "Der gerissene Querschnitt braucht Bewehrung, Breite und statische "
-            "Höhe; ohne sie gibt es keine Nulllinie.")
+            T("Der gerissene Querschnitt braucht Bewehrung, Breite und statische Höhe; ohne sie "
+              "gibt es keine Nulllinie."))
     rho = n * a_s / b
     x = math.sqrt(rho * rho + 2.0 * d * rho) - rho
     return Zustand2(n=n, rho=rho, x=x, z=d - x / 3.0)

@@ -213,17 +213,15 @@ def kriechsatz(kriechzahl: float) -> str:
 
 #: Warum die Wahl der Verformung zaehlt -- fuer jeden Knicknachweis derselbe Satz.
 VERFORMUNG_NACH_WAHL = (
-    "Die Verformung rechnet präzise, mit der Parabel und mit dem "
-    "Bemessungswert des Elastizitätsmoduls E_cd = E_cm/γ_cE: für Druckglieder "
-    "mit Einflüssen 2. Ordnung nennt SIA 262:2025, 4.2.1.17 als Regelwert "
-    "γ_cE = 1.2. Kriechzahl und Werte wählt das Kapitel. Das Kriechen weicht "
-    "den Beton auf: er verformt sich mehr, die Ausmitte zweiter Ordnung wächst, und der Stab knickt früher – "
-    "φ = 0 läge dann auf der unsicheren Seite. Im Bereich der Gebrauchslasten "
-    "unterscheidet sich die Parabel kaum vom linearen Gesetz, in der Nähe der "
-    "Grenzlast erheblich, und genau dort entscheidet sich, ob es noch eine "
-    "Gleichgewichtslage gibt. Den Spannungsblock gibt es hier nicht: mit ihm "
-    "trüge auf flachen Stücken jede Krümmung dasselbe Moment, und die "
-    "Ausmitte wäre nicht eindeutig."
+    T("Die Verformung rechnet präzise, mit der Parabel und mit dem Bemessungswert des "
+      "Elastizitätsmoduls E_cd = E_cm/γ_cE: für Druckglieder mit Einflüssen 2. Ordnung nennt SIA "
+      "262:2025, 4.2.1.17 als Regelwert γ_cE = 1.2. Kriechzahl und Werte wählt das Kapitel. Das "
+      "Kriechen weicht den Beton auf: er verformt sich mehr, die Ausmitte zweiter Ordnung wächst,"
+      " und der Stab knickt früher – φ = 0 läge dann auf der unsicheren Seite. Im Bereich der "
+      "Gebrauchslasten unterscheidet sich die Parabel kaum vom linearen Gesetz, in der Nähe der "
+      "Grenzlast erheblich, und genau dort entscheidet sich, ob es noch eine Gleichgewichtslage "
+      "gibt. Den Spannungsblock gibt es hier nicht: mit ihm trüge auf flachen Stücken jede "
+      "Krümmung dasselbe Moment, und die Ausmitte wäre nicht eindeutig.")
 )
 
 
@@ -395,7 +393,7 @@ class Knickverfahren(Teilnachweis):
         anlegen. Bis 2026-11-21 schrieb jeder der beiden das selbst ab.
         """
         if not faelle:
-            raise ValueError("Der Knicknachweis braucht mindestens einen Fall.")
+            raise ValueError(T("Der Knicknachweis braucht mindestens einen Fall."))
         self.faelle = list(faelle)
         self.verformung = verformungswahl(verformung)
         self.widerstand = widerstand
@@ -417,7 +415,7 @@ class Knickverfahren(Teilnachweis):
         self.d_ausnutzung = grade_je_fall(basis, self.faelle, "eff,K", T("Erfüllungsgrad Knicken"),
                                           REFERENZ)
         super().__init__(basis, ausgaben=list(self.d_ausnutzung.values()), bezuege=bezuege,
-                         befunde=befunde, titel=f"Knicknachweis – {bauteil.name}",
+                         befunde=befunde, titel=T("Knicknachweis – {bauteil.name}", bauteil=bauteil),
                          referenz=REFERENZ, abschnitt=bauteil.abschnitt)
 
     # -- Was das Bauteil sagt -----------------------------------------------
@@ -438,7 +436,7 @@ class Knickverfahren(Teilnachweis):
 
         if N_Ed >= 0.0:
             erg.ausgang = UNBESCHRAENKT
-            erg.begruendung = "N_Ed ≥ 0, kein Druck → kein Knicknachweis."
+            erg.begruendung = T("N_Ed ≥ 0, kein Druck → kein Knicknachweis.")
             return erg
 
         # Die statische Hoehe -- daraus die Mindestausmitte.
@@ -489,7 +487,7 @@ class Knickverfahren(Teilnachweis):
                   f"{'≥' if erg.erfuellt else '<'} "
                   f"|N_Ed| = {abs(erg.fall.N_Ed.si) / 1e3:.1f} kN.")
         if not gg.stabil:
-            return f"Ausmitte läuft nicht ein → knickt. {grenze}"
+            return T("Ausmitte läuft nicht ein → knickt. {grenze}", grenze=grenze)
         return (T("Stabil nach {len_gg_schritte} Durchläufen: e_0d + e_1d + e_2d = {erg_e_0d:.1f}"
                   " + {erg_e_1d:.1f} + {erg_e_2d:.1f} mm → M_Ed,II = {erg_m_ges:.1f} kNm, M_{idx}"
                   " = {erg_m_rd:.1f} kNm. {grenze}",
@@ -610,31 +608,30 @@ class Knickverfahren(Teilnachweis):
         """Was jeder Knicknachweis vorweg schreibt: das Verfahren und seine Ausmitten."""
         p.titel(T("Knicken"))
         p.erklaerung(
-            "Nachgewiesen wird am verformten System. Die Ausmitte zweiter "
-            "Ordnung hängt von der Krümmung ab, die Krümmung vom Moment und "
-            "das Moment wieder von der Ausmitte – also wird die Folge so "
-            "lange durchlaufen, bis sie einläuft. Läuft sie nicht ein, gibt es "
-            "keine Gleichgewichtslage: das System knickt."
+            T("Nachgewiesen wird am verformten System. Die Ausmitte zweiter Ordnung hängt von der"
+              " Krümmung ab, die Krümmung vom Moment und das Moment wieder von der Ausmitte – "
+              "also wird die Folge so lange durchlaufen, bis sie einläuft. Läuft sie nicht ein, "
+              "gibt es keine Gleichgewichtslage: das System knickt.")
         )
         p.erklaerung(
-            "Der Erfüllungsgrad ist ein Verhältnis von Normalkräften: N_Rd "
-            "ist die grösste Druckkraft, unter der der Stab noch steht. Über "
-            "Momente zu vergleichen ginge nur, solange es ein Gleichgewicht "
-            "gibt – beim Knicken ist gerade das der Fall, der fehlt."
+            T("Der Erfüllungsgrad ist ein Verhältnis von Normalkräften: N_Rd ist die grösste "
+              "Druckkraft, unter der der Stab noch steht. Über Momente zu vergleichen ginge nur, "
+              "solange es ein Gleichgewicht gibt – beim Knicken ist gerade das der Fall, der "
+              "fehlt.")
         )
         p.ansatz(
             r"\alpha_i = \min\left[\max\left(\frac{0.01}{\sqrt{l}};\ "
             rf"\frac{{1}}{{300}}\right);\ \frac{{1}}{{200}}\right] \qquad "
             r"e_{0d} = \max\left(\frac{d}{30};\ "
             r"\frac{\alpha_i \cdot l_{cr}}{2}\right)",
-            titel="Ungewollte Ausmitte – allgemein",
+            titel=T("Ungewollte Ausmitte – allgemein"),
             referenz="SIA 262:2025, 4.1.3.2.3, (17); 4.3.7.5, (75)")
         p.ansatz(
             r"e_{1d} = \left|\frac{M_{Ed,1}}{N_{Ed}}\right| \qquad "
             r"e_{2d} = \left|\chi\right| \cdot \frac{l_{cr}^{2}}{\pi^{2}} "
             r"\qquad M_{Ed,II} = \left|N_{Ed}\right| \cdot "
             r"\left(e_{0d} + e_{1d} + e_{2d}\right)",
-            titel="Gewollte Ausmitte und Ausmitte 2. Ordnung – allgemein",
+            titel=T("Gewollte Ausmitte und Ausmitte 2. Ordnung – allgemein"),
             referenz="SIA 262:2025, 4.3.7.6, (76); 4.3.7.7, (77); 4.3.7.12, (81); "
                      "4.3.7.3, (73); 4.3.7.4, (74)")
 
@@ -646,7 +643,7 @@ class Knickverfahren(Teilnachweis):
             rf"M_{{Ed,1}} = {fall.M_Ed_1.als_latex(1, KNM)} \qquad "
             rf"l = {fall.laenge.als_latex(2)} \qquad "
             rf"l_{{cr}} = {fall.knicklaenge.als_latex(2)}",
-            titel="Einwirkung und System")
+            titel=T("Einwirkung und System"))
 
         if fall.N_Ed.si >= 0.0:
             p.text(erg.begruendung)
@@ -665,18 +662,17 @@ class Knickverfahren(Teilnachweis):
                  r"\max\left(\frac{@d}{30};\ \frac{@alpha_i \cdot @l_cr}{2}\right)",
                  {"d": werte.laenge("d", "d", erg.d), "alpha_i": alpha_i,
                   "l_cr": werte.wert("l_cr", "l_{cr}", fall.knicklaenge, 2)},
-                 titel="Ungewollte Ausmitte", referenz="SIA 262:2025, 4.3.7.5, (75)")
+                 titel=T("Ungewollte Ausmitte"), referenz="SIA 262:2025, 4.3.7.5, (75)")
         p.formel(werte.laenge("e_1d", "e_{1d}", erg.e_1d),
                  r"\left|\frac{@M_Ed_1}{@N_Ed}\right|",
                  {"M_Ed_1": werte.moment("M_Ed_1", "M_{Ed,1}", fall.M_Ed_1.si),
                   "N_Ed": werte.kraft("N_Ed", "N_{Ed}", fall.N_Ed.si)},
-                 titel="Gewollte Ausmitte", referenz="SIA 262:2025, 4.3.7.6, (76)")
+                 titel=T("Gewollte Ausmitte"), referenz="SIA 262:2025, 4.3.7.6, (76)")
 
         self._protokoll_iteration(p, erg)
 
         if not erg.stabil:
-            p.text("Folge läuft nicht ein → keine Gleichgewichtslage unter "
-                   "dieser Druckkraft.")
+            p.text(T("Folge läuft nicht ein → keine Gleichgewichtslage unter dieser Druckkraft."))
         else:
             p.gleichung(
                 r" \qquad ".join([
@@ -685,13 +681,13 @@ class Knickverfahren(Teilnachweis):
                     angabe(werte.kraft("N_int", "N_{int}", erg.N_int)) + r" \;\checkmark",
                     angabe(werte.moment("M_int", "M_{int}", erg.M_int)) + r" \;\checkmark",
                 ]),
-                titel="Probe: die gefundene Ebene erzeugt die Schnittgrössen")
+                titel=T("Probe: die gefundene Ebene erzeugt die Schnittgrössen"))
             p.gleichung(
                 bedingung(angabe(werte.moment("M_Rd", self._m_rd_symbol(erg), erg.M_Rd)),
                           r"\ge",
                           angabe(werte.moment("M_II", "M_{Ed,II}", abs(erg.M_ges))),
                           erg.M_Rd >= abs(erg.M_ges)),
-                titel="Querschnitt am verformten System")
+                titel=T("Querschnitt am verformten System"))
 
         self._protokoll_grenzkraft(p, erg)
 
@@ -710,14 +706,14 @@ class Knickverfahren(Teilnachweis):
             r"\frac{l_{cr}^{2}}{\pi^{2}} \qquad "
             r"M_{Ed,II}^{(k)} = \left|N_{Ed}\right| \cdot \left(e_{0d} + "
             r"e_{1d} + e_{2d}^{(k-1)}\right)",
-            titel="Das Verfahren",
+            titel=T("Das Verfahren"),
             referenz="SIA 262:2025, 4.3.7.2; 4.3.7.3, (73); 4.3.7.4, (74); 4.3.7.7, (77); "
                      "4.3.7.12, (81)",
             name="Iteration der Ausmitte 2. Ordnung")
         p.erklaerung(
-            "Zu jedem Moment wird die Dehnungsebene gesucht, die es im "
-            "Gleichgewicht hält; aus deren Krümmung folgt die nächste "
-            "Ausmitte. Begonnen wird mit e_2d = 0, also ohne Verformung."
+            T("Zu jedem Moment wird die Dehnungsebene gesucht, die es im Gleichgewicht hält; aus "
+              "deren Krümmung folgt die nächste Ausmitte. Begonnen wird mit e_2d = 0, also ohne "
+              "Verformung.")
         )
         zeilen = []
         for s in erg.schritte:
@@ -726,7 +722,7 @@ class Knickverfahren(Teilnachweis):
                 Mathe(str(s.nummer)),
                 Mathe(f"{s.e_2d_vorher * 1e3:.2f}"),
                 Mathe(f"{s.M_ziel / 1e3:.2f}"),
-                Mathe(f"{s.chi:.5f}") if gibts else "kein Gleichgewicht",
+                Mathe(f"{s.chi:.5f}") if gibts else T("kein Gleichgewicht"),
                 Mathe(f"{s.e_2d * 1e3:.2f}") if gibts else "–",
             ])
         p.tabelle(
@@ -735,7 +731,7 @@ class Knickverfahren(Teilnachweis):
                   Mathe(r"\chi^{(k)}\ [\mathrm{m}^{-1}]"),
                   Mathe(r"e_{2d}^{(k)}\ [\mathrm{mm}]")],
             zeilen=zeilen,
-            titel=f"Ausmitten-Iteration bei N_Ed = {N / 1e3:.1f} kN",
+            titel=T("Ausmitten-Iteration bei N_Ed = {n:.1f} kN", n=N / 1000.0),
             ausrichtung="rrrrr",
         )
 
@@ -748,17 +744,16 @@ class Knickverfahren(Teilnachweis):
         dreissig Tabellen fuer eine einzige Zahl zu zeigen.
         """
         p.erklaerung(
-            "Gesucht wird die grösste Druckkraft mit Gleichgewichtslage. Die "
-            "gewollte Ausmitte e_1d bleibt dabei fest – sie gehört zum System "
-            "und nicht zur Last, M_Ed,1 wächst also mit. Bei N = 0 trägt der "
-            "Stab immer; von dort aus wird das Fenster halbiert, bis "
-            "getragene und nicht getragene Kraft zusammenfallen."
+            T("Gesucht wird die grösste Druckkraft mit Gleichgewichtslage. Die gewollte Ausmitte "
+              "e_1d bleibt dabei fest – sie gehört zum System und nicht zur Last, M_Ed,1 wächst "
+              "also mit. Bei N = 0 trägt der Stab immer; von dort aus wird das Fenster halbiert, "
+              "bis getragene und nicht getragene Kraft zusammenfallen.")
         )
         # In der Herleitung mit Betragsstrichen: darueber steht N_Ed mit Vorzeichen.
         v = erg.ausgang.benannt(einwirkung=Zwischenwerte(f"{self.id}.{erg.fall.kennung}").kraft(
             "N_Ed_betrag", r"\left|N_{Ed}\right|", erg.ausgang.einwirkung.groesse.si))
         p.gleichung(bedingung(angabe(v.widerstand), r"\ge", angabe(v.einwirkung), v.erfuellt),
-                    titel="Grenzkraft des Stabes")
+                    titel=T("Grenzkraft des Stabes"))
         v.zeile(p, self.d_ausnutzung[erg.fall.name])
 
 
@@ -840,8 +835,8 @@ class Knicken(Knickverfahren):
         # mit Knickfall eine ganze genaue Linie, seit die Handrechnung hier
         # nicht mehr zur Wahl steht.
         linie = self.linienquelle.linie(
-            e, p, basis=f"{self.id}.widerstand", vorsatz="Widerstand: ",
-            wahltitel="Rechenwahl – Widerstand (N_Rd)", wenn_geteilt=self._protokoll_geteilt,
+            e, p, basis=f"{self.id}.widerstand", vorsatz=T("Widerstand"),
+            wahltitel=T("Rechenwahl – Widerstand (N_Rd)"), wenn_geteilt=self._protokoll_geteilt,
             schritte=SCHRITTE_SUCHE if self.schnell else SCHRITTE)
         stab = self.stab(loeser, linie)
         return self._faelle(p, lambda _: stab, befund=Knickbefund(linie=linie, loeser=loeser))
@@ -852,9 +847,9 @@ class Knicken(Knickverfahren):
         """Mit der Linie der Tragsicherheit: was das Knicken waehlt und woher sein Widerstand kommt."""
         p.titel(T("Widerstand"), ebene=3)
         protokoll_rechenwahl(p, self.widerstand, f"{self.id}.widerstand",
-                             self.querschnitt.baustoffe, titel="Rechenwahl – Widerstand (N_Rd)")
-        p.text("Dieselbe Wahl wie die Tragsicherheit: der Momentenwiderstand bei "
-               "der Druckkraft kommt aus deren Resistenzlinie.")
+                             self.querschnitt.baustoffe, titel=T("Rechenwahl – Widerstand (N_Rd)"))
+        p.text(T("Dieselbe Wahl wie die Tragsicherheit: der Momentenwiderstand bei der Druckkraft"
+                 " kommt aus deren Resistenzlinie."))
 
     def _protokoll_ansatz(self, p: Protokoll, e: Eingaben, *, eps_c2d: float,
                           verdraengt: bool, suche: Suche) -> None:
@@ -863,19 +858,19 @@ class Knicken(Knickverfahren):
         wahl, basis = self.verformung, f"{self.id}.verformung"
         beton = self.querschnitt.beton
         phi = protokoll_rechenwahl(p, wahl, basis, self.querschnitt.baustoffe,
-                                   titel="Rechenwahl – Verformung (e_2d)")
+                                   titel=T("Rechenwahl – Verformung (e_2d)"))
         if wahl.arten.mit_kriechzahl:
             protokoll_wirksamer_modul(p, e[wahl.modul], phi, basis,
-                                      titel="Steifigkeit des Betons",
+                                      titel=T("Steifigkeit des Betons"),
                                       nachsatz=rf"\qquad {angabe(e[wahl.satz(beton).beton])}")
-        protokoll_gesetze(p, wahl, e, basis, titel="Werkstoffgesetze der Verformung",
+        protokoll_gesetze(p, wahl, e, basis, titel=T("Werkstoffgesetze der Verformung"),
                           beton=beton, posten=self.posten)
         p.erklaerung(VERFORMUNG_NACH_WAHL)
         self.protokoll_kriechen(p)
-        p.titel("Wie die Dehnungsebene gefunden wird", ebene=3)
+        p.titel(T("Wie die Dehnungsebene gefunden wird"), ebene=3)
         protokoll_verfahren(p, eps_c2d=eps_c2d, verdraengt=verdraengt, suche=suche)
         p.erklaerung(
-            "Die Ausmitten-Iteration darüber steht dagegen vollständig da, "
-            "Durchlauf für Durchlauf: sie ist das Verfahren selbst, und dass "
-            "sie einläuft, ist die Aussage des Nachweises."
+            T("Die Ausmitten-Iteration darüber steht dagegen vollständig da, Durchlauf für "
+              "Durchlauf: sie ist das Verfahren selbst, und dass sie einläuft, ist die Aussage "
+              "des Nachweises.")
         )

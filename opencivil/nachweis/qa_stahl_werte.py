@@ -28,7 +28,7 @@ from typing import Dict, List, Sequence, Tuple
 
 from opencivil.core.berechnung import Eingabebezug, Eingaben
 from opencivil.core.einheiten import fest
-from opencivil.core.latex import Mathe
+from opencivil.core.latex import Mathe, als_text, formeltext
 from opencivil.core.protokoll import Protokoll
 from opencivil.core.sprache import T
 from opencivil.core.wert import Wert
@@ -48,16 +48,16 @@ KENNWERTE = ("f_y", "f_y_dick", "tau_y", "tau_y_dick", "gamma_M1", "E_a")
 _JEDE_DICKE = ("gamma_M1", "E_a", "G_a")
 
 #: Warum ein Rundrohr der Klasse 4 nichts traegt.
-ROHR_KLASSE_4 = f"{wd.ROHR_KLASSE_4} Der Widerstand steht darum auf null."
+ROHR_KLASSE_4 = T("{wd.ROHR_KLASSE_4} Der Widerstand steht darum auf null.", wd=wd)
 
 SPANNUNG = Mathe(r"f_y\ [\mathrm{N}/\mathrm{mm}^2]")
 
 #: Namen der Formeln, die Kennzahlen und Nachweise beide schreiben: eine Formel, ein Name in der
 #: Formelsammlung, gleich in welcher Klasse.
-WIDERSTANDSMOMENT = "Widerstandsmoment bis zur weitesten Faser"
-ELASTISCH = "Biegewiderstand bis zum ersten Fliessen"
-NORMALKRAFT = "Normalkraftwiderstand eines Stahlquerschnitts"
-PLASTISCH = "Plastischer Biegewiderstand eines Stahlquerschnitts"
+WIDERSTANDSMOMENT = T("Widerstandsmoment bis zur weitesten Faser")
+ELASTISCH = T("Biegewiderstand bis zum ersten Fliessen")
+NORMALKRAFT = T("Normalkraftwiderstand eines Stahlquerschnitts")
+PLASTISCH = T("Plastischer Biegewiderstand eines Stahlquerschnitts")
 
 
 def stoffbezuege(stahl: Stahlquerschnitt) -> List[Eingabebezug]:
@@ -129,12 +129,12 @@ def klassen(p: Protokoll, zustaende: Sequence[Blechzustand], freie: Sequence[Tei
     if zustaende:
         p.tabelle(
             kopf=[T("Blech"), T("Tabelle"), Mathe(r"c/t"), Mathe(r"\alpha"), Mathe(r"\psi"),
-                  Mathe(T(r"\text{{Grenzen}}\ 1 / 2 / 3")), T("Klasse")],
+                  Mathe(formeltext((als_text(T("Grenzen")), r"\ 1 / 2 / 3"))), T("Klasse")],
             zeilen=[_zeile(z) for z in zustaende], titel=titel, ausrichtung="llrrrrr")
     if freie:
-        p.text("Gedrückt und frei gezeichnet: "
-               + ", ".join(f"«{f.flaeche.name}»" for f in freie)
-               + f" – höchstens Klasse {KLASSE_FREI}.")
+        # Die Namen der Flächen sind Namen, keine Sätze.
+        p.text(T("Gedrückt und frei gezeichnet: {namen} – höchstens Klasse {klasse}.",
+                 namen=", ".join(f"«{f.flaeche.name}»" for f in freie), klasse=KLASSE_FREI))
     return massgebende_klasse(zustaende, freie)
 
 
@@ -151,7 +151,7 @@ def _zeile(z: Blechzustand) -> List:
     rohr = z.blech.halterung is Halterung.ROHR
     tabelle = z.blech.halterung.tabelle.replace(T("Tabelle "), "")
     if z.frei and z.psi is not None and z.psi < 1.0:
-        tabelle += ", freier Rand gedrückt"
+        tabelle += T(", freier Rand gedrückt")
     return [z.name, f"{tabelle}, D/t" if rohr else tabelle,
             Mathe(rf"{fest(z.blech.c, 1)}/{fest(z.blech.t, 1)} = {fest(z.schlankheit, 1)}"),
             Mathe("–" if rohr else fest(z.alpha, 2)),
@@ -164,11 +164,11 @@ def breiten(p: Protokoll, wirksam: Sequence[Wirksam], titel: str) -> None:
     """Die mitwirkenden Breiten der Bleche in Klasse 4, als Tabelle mit ihren Formeln."""
     p.ansatz(r"\bar{\lambda}_p = \frac{b/t}{28.4\, \varepsilon \sqrt{k}} \qquad "
              r"\rho = \frac{0.9}{\bar{\lambda}_p} \le 1 \qquad b_{eff} = \rho\, b_c",
-             titel="Mitwirkende Breite, b zwischen den theoretischen Scheibenschnittlinien",
+             titel=T("Mitwirkende Breite, b zwischen den theoretischen Scheibenschnittlinien"),
              referenz=kl.REFERENZ_BREITE, name="Mitwirkende Breite eines Blechs")
     if any(w.zustand.blech.kasten for w in wirksam):
         p.ansatz(r"\rho = \frac{\bar{\lambda}_p - 0.055\,(3 + \psi)}{\bar{\lambda}_p^2} \le 1",
-                 titel="Im Kasten, hier im Rechteckrohr", referenz=kl.REFERENZ_KASTEN)
+                 titel=T("Im Kasten, hier im Rechteckrohr"), referenz=kl.REFERENZ_KASTEN)
     p.tabelle(
         kopf=[T("Blech"), Mathe(r"b\ [\mathrm{mm}]"), Mathe(r"\psi"), Mathe("k"),
               Mathe(r"\bar{\lambda}_p"), Mathe(r"\rho"), Mathe(r"b_c\ [\mathrm{mm}]"),

@@ -1,5 +1,5 @@
 ---
-erzeugt: 49a1a23c5ceb
+erzeugt: 48321a466d67
 art: modul
 tags: [modul]
 ---
@@ -95,7 +95,7 @@ Platte, siehe Dateikopf – die Dicke `h`.
 ### protokoll_zugfestigkeit
 
 ```python
-def protokoll_zugfestigkeit(p: Protokoll, werte: Zwischenwerte, *, k_t: float, f_ct_eff: float, h: Wert, f_ctm: Wert, teiler: float, titel: str='Beiwert für die Plattendicke') -> Wert
+def protokoll_zugfestigkeit(p: Protokoll, werte: Zwischenwerte, *, k_t: float, f_ct_eff: float, h: Wert, f_ctm: Wert, teiler: float, titel: str=T('Beiwert für die Plattendicke')) -> Wert
 ```
 
 Beiwert fuer die Dicke und wirksame Zugfestigkeit, hergeleitet.
@@ -519,7 +519,7 @@ mitwirken; `referenz` steht an der Risskraft.
 - `DICKENGRENZE = 0.5` – Groesste rissaktive Dicke unter Zug, in m – wo die Begrenzung eingeschaltet ist: massige Bauteile, je gezogenem Rand 250 mm (SIA 262:2025, 4.4.2.3.7).
 - `REFERENZ_DICKE = 'SIA 262:2025, 4.4.1.3'` – Die rissaktive Dicke unter Zug, ohne und mit der Begrenzung massiger Bauteile.
 - `REFERENZ_RANDZONE = 'SIA 262:2025, 4.4.2.3.7'`
-- `RANDZONE = 'Massiges Bauteil: es wirkt nur der Beton bis 250 mm vom Rand mit, un…` – Was die Begrenzung fuer massige Bauteile aendert – im Bericht.
+- `RANDZONE = T('Massiges Bauteil: es wirkt nur der Beton bis 250 mm vom Rand mit, …` – Was die Begrenzung fuer massige Bauteile aendert – im Bericht.
 
 ## Braucht
 

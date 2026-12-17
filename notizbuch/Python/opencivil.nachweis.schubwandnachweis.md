@@ -1,5 +1,5 @@
 ---
-erzeugt: d16554b2bd69
+erzeugt: 02ff0712bb9b
 art: modul
 tags: [modul]
 ---
@@ -153,13 +153,13 @@ geneigten Glieder und ihr Moment um den Schwerpunkt.
 
 ## Konstanten
 
-- `GROESSTE_KRAFT = 'Grösste Kraft eines geneigten Spannglieds'` – Die Seiten im Notizbuch, je Groesse eine.
-- `LOTRECHT = 'Lotrechte Kraft der geneigten Spannglieder'`
-- `QUERKRAFT_DER_WAENDE = 'Querkraft der Wände neben geneigten Spanngliedern'`
-- `MOMENT_DER_GLIEDER = 'Torsion aus der lotrechten Kraft der Spannglieder'`
-- `TORSION_DER_WAENDE = 'Torsion der Wände neben geneigten Spanngliedern'`
+- `GROESSTE_KRAFT = T('Grösste Kraft eines geneigten Spannglieds')` – Die Seiten im Notizbuch, je Groesse eine.
+- `LOTRECHT = T('Lotrechte Kraft der geneigten Spannglieder')`
+- `QUERKRAFT_DER_WAENDE = T('Querkraft der Wände neben geneigten Spanngliedern')`
+- `MOMENT_DER_GLIEDER = T('Torsion aus der lotrechten Kraft der Spannglieder')`
+- `TORSION_DER_WAENDE = T('Torsion der Wände neben geneigten Spanngliedern')`
 - `REFERENZ_GLIEDER = f'{REFERENZ_GUENSTIG}; {REFERENZ_UNGUENSTIG}'` – Wo die lotrechte Kraft der Glieder steht: mittragend und entgegen.
-- `OHNE_SCHUB = 'Keine Querkraft und keine Torsion → kein Schubfluss.'` – Warum ein Lastfall ohne Querkraft und Torsion keinen Schubfluss hat – das Diagramm zeigt den Satz an Stelle des Bildes.
+- `OHNE_SCHUB = T('Keine Querkraft und keine Torsion → kein Schubfluss.')` – Warum ein Lastfall ohne Querkraft und Torsion keinen Schubfluss hat – das Diagramm zeigt den Satz an Stelle des Bildes.
 
 ## Braucht
 

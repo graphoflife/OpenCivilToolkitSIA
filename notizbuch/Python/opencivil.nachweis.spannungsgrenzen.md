@@ -1,5 +1,5 @@
 ---
-erzeugt: d559485d1add
+erzeugt: 086d1207534a
 art: modul
 tags: [modul]
 ---
@@ -229,11 +229,11 @@ Aufbau fragt [[opencivil.nachweis.spannungsgrenzen#GrenzeGegenFliessen.gilt_bei|
 - `art = 'σ_s'`
 - `langname = T('Risse: Häufige Lastfälle')`
 - `thema = T('Stahlspannung gegen Fliessen')`
-- `einwirkung = 'häufiger'`
-- `lastindex = 'häufig'`
-- `fallwort = 'Häufiger Lastfall'`
+- `einwirkung = T('häufiger')`
+- `lastindex = T('häufig')`
+- `fallwort = T('Häufiger Lastfall')`
 - `referenz = 'SIA 262:2025, Tabelle 17'`
-- `einleitung = 'Unter häufiger Einwirkung darf die Bewehrung nicht fliessen – sonst …`
+- `einleitung = T('Unter häufiger Einwirkung darf die Bewehrung nicht fliessen – sons…`
 
 #### GrenzeGegenFliessen.gilt_bei
 
@@ -289,9 +289,9 @@ Querschnitt je Stab den eigenen.
 - `thema = T('Stahlspannung aus Rissbreite')`
 - `einwirkung = 'quasi-ständiger'`
 - `lastindex = '\\text{quasi-ständig}'`
-- `fallwort = 'Quasi-ständiger Lastfall'`
+- `fallwort = T('Quasi-ständiger Lastfall')`
 - `referenz = REFERENZ_RISSBREITE`
-- `einleitung = 'Unter quasi-ständiger Einwirkung begrenzt die Stahlspannung die Riss…`
+- `einleitung = T('Unter quasi-ständiger Einwirkung begrenzt die Stahlspannung die Ri…`
 
 #### GrenzeAusRissbreite.bezuege
 
@@ -318,7 +318,7 @@ def festlegung(cls, p: Protokoll, ort: 'Stahlspannungsort', anforderung: Rissanf
 ## Konstanten
 
 - `FLIESSABSTAND = 80000000.0` – Abstand zur Bemessungsfliessgrenze, in Pa. SIA 262:2025, Tabelle 17.
-- `FUSSNOTE_RISSBREITE = 'Die Grenze nach Gl. (102) gilt für den Augenblick, in dem der Riss e…` – Was die Grenze aus der Rissbreite nicht deckt: SIA 262:2025, Tabelle 17, Fussnote 1 zu Zeile 2 – in eigenen Worten. Nur wo eine Rissbreite verlangt ist; bei normaler Anforderung gilt f_yk ohne sie.
+- `FUSSNOTE_RISSBREITE = T('Die Grenze nach Gl. (102) gilt für den Augenblick, in dem der Riss…` – Was die Grenze aus der Rissbreite nicht deckt: SIA 262:2025, Tabelle 17, Fussnote 1 zu Zeile 2 – in eigenen Worten. Nur wo eine Rissbreite verlangt ist; bei normaler Anforderung gilt f_yk ohne sie.
 
 ## Braucht
 

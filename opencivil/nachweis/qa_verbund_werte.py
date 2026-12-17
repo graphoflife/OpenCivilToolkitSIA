@@ -42,7 +42,7 @@ from opencivil.core.berechnung import Eingabebezug, Eingaben
 from opencivil.core.einheiten import fest
 from opencivil.core.latex import Mathe, als_text, formeltext
 from opencivil.core.protokoll import Protokoll, Zwischenwerte
-from opencivil.core.sprache import T, aufgezaehlt, normstelle
+from opencivil.core.sprache import T, aufgezaehlt, normstelle, verbunden
 from opencivil.core.wert import Wert
 from opencivil.material.arten import rollen
 from opencivil.material.basis import Baustoffart
@@ -77,7 +77,7 @@ _ANSATZ = {
 
 #: Je Art, was in der Tabelle der Festigkeiten ``f_k`` und ``γ`` sind.
 _ZEICHEN = {
-    Baustoffart.BAUSTAHL: ("f_y in der Dicke der Gruppe", "γ_a = γ_M1 des Baustahls"),
+    Baustoffart.BAUSTAHL: (T("f_y in der Dicke der Gruppe"), T("γ_a = γ_M1 des Baustahls")),
     Baustoffart.BETON: ("f_ck", "γ_c"),
     Baustoffart.BETONSTAHL: ("f_sk", "γ_s"),
     Baustoffart.PROFILBLECH: ("f_yp", "γ_ap"),
@@ -86,7 +86,7 @@ _ZEICHEN = {
 SPANNUNG = r"\ [\mathrm{N}/\mathrm{mm}^2]"
 
 #: Wie die Formel mit ``β`` in der Formelsammlung heisst -- in den Kennzahlen und je Lastfall.
-MIT_BETA = "Plastischer Biegewiderstand mit β"
+MIT_BETA = T("Plastischer Biegewiderstand mit β")
 
 
 def stoffbezuege(verbund: Verbundquerschnitt) -> List[Eingabebezug]:
@@ -199,11 +199,12 @@ class Verbundwerte:
             name = self.verbund.gruppen[g].name
             teile.append(T("{name} gedrückt {druck:.1f} N/mm²", name=name,
                            druck=druck) if zug == 0.0 else
-                         f"{name} gezogen {zug:.1f} N/mm²" if druck == 0.0 else
+                         T("{name} gezogen {zug:.1f} N/mm²", name=name, zug=zug)
+                         if druck == 0.0 else
                          f"{name} {zug:.1f} N/mm²" if zug == druck else
                          T("{name} gezogen {zug:.1f}, gedrückt {druck:.1f} N/mm²",
                            name=name, zug=zug, druck=druck))
-        return "Festigkeiten wie in den Kennzahlen: " + ", ".join(teile) + "."
+        return T("Festigkeiten wie in den Kennzahlen: {teile}.", teile=verbunden(teile, ", "))
 
 
 def festigkeiten(p: Protokoll, werte: Verbundwerte) -> None:
@@ -214,25 +215,27 @@ def festigkeiten(p: Protokoll, werte: Verbundwerte) -> None:
     for art in arten:
         mit, ohne = _ANSATZ[art]
         teile.append(mit if any(werte.bemessung[g] for g in verbund.gruppen_der(art)) else ohne)
-    blech = ", das Blech nur gezogen" if Baustoffart.PROFILBLECH in arten else ""
+    blech = T(", das Blech nur gezogen") if Baustoffart.PROFILBLECH in arten else ""
     p.ansatz(r" \qquad ".join(teile),
-             titel=f"Festigkeiten im plastischen Zustand – der Beton nur gedrückt{blech}",
+             titel=T("Festigkeiten im plastischen Zustand – der Beton nur gedrückt{blech}",
+                     blech=blech),
              referenz=REFERENZ_FESTIGKEIT, name="Festigkeiten im Verbundquerschnitt")
     p.tabelle(
-        kopf=["Werkstoff", "Art", Mathe(r"f_k" + SPANNUNG), Mathe(r"\gamma"),
+        kopf=[T("Werkstoff"), "Art", Mathe(r"f_k" + SPANNUNG), Mathe(r"\gamma"),
               Mathe(formeltext((als_text(T("gezogen")), SPANNUNG))),
                   Mathe(formeltext((als_text(T("gedrückt")), SPANNUNG)))],
         zeilen=[[gruppe.name, verbund.art(g).beschriftung, Mathe(fest(werte.kennwert(g), 0)),
                  Mathe(fest(werte.gamma(g), 2)), Mathe(fest(zug, 1)), Mathe(fest(druck, 1))]
                 for g, (gruppe, (zug, druck)) in enumerate(zip(verbund.gruppen,
                                                                werte.festigkeiten))],
-        titel="Festigkeiten je Werkstoff", ausrichtung="llrrrr")
-    p.text(f"f_k ist {aufgezaehlt([_ZEICHEN[a][0] for a in arten], 'oder')}; "
-           f"γ ist {aufgezaehlt([_ZEICHEN[a][1] for a in arten], 'oder')}.")
+        titel=T("Festigkeiten je Werkstoff"), ausrichtung="llrrrr")
+    p.text(T("f_k ist {kennwerte}; γ ist {beiwerte}.",
+             kennwerte=aufgezaehlt([_ZEICHEN[a][0] for a in arten], "oder"),
+             beiwerte=aufgezaehlt([_ZEICHEN[a][1] for a in arten], "oder")))
     ohne = [g.name for g, b in zip(verbund.gruppen, werte.bemessung) if not b]
     if ohne:
-        p.text(f"Mit charakteristischen Werten, ohne γ: {', '.join(ohne)} – so wählt es die "
-               f"Tragsicherheit.")
+        p.text(T("Mit charakteristischen Werten, ohne γ: {namen} – so wählt es die "
+                 "Tragsicherheit.", namen=", ".join(ohne)))
 
 
 def klassen(p: Protokoll, zustaende: Sequence[Blechzustand], freie: Sequence[Teil],
@@ -246,11 +249,13 @@ def klassen(p: Protokoll, zustaende: Sequence[Blechzustand], freie: Sequence[Tei
     if zustaende:
         p.tabelle(
             kopf=[T("Blech"), T("Grenzen nach"), Mathe(r"c/t"), Mathe(r"\alpha"),
-                  Mathe(T(r"\text{{Grenzen}}\ 1 / 2")), T("Klasse")],
+                  Mathe(formeltext((als_text(T("Grenzen")), r"\ 1 / 2"))), T("Klasse")],
             zeilen=[_zeile(z) for z in zustaende], titel=titel, ausrichtung="llrrrr")
     if freie:
-        p.text("Gedrückt und frei gezeichnet: " + ", ".join(f"«{f.flaeche.name}»" for f in freie)
-               + " – wie sie gehalten sind, weiss das Werkzeug nicht: über Klasse 2.")
+        # Die Namen der Flächen sind Namen, keine Sätze.
+        p.text(T("Gedrückt und frei gezeichnet: {namen} – wie sie gehalten sind, weiss das "
+                 "Werkzeug nicht: über Klasse 2.",
+                 namen=", ".join(f"«{f.flaeche.name}»" for f in freie)))
     return massgebende_klasse(zustaende, freie)
 
 
@@ -277,15 +282,15 @@ def beta(p: Protokoll, werte: Zwischenwerte, b: vw.Beta) -> Optional[Wert]:
     hierher.
     """
     if b.verhaeltnis <= vw.BETA_AB:
-        p.text(f"Ein Baustahl ist S420 oder S460, aber x_p/h = {b.x_p:.1f}/{b.h:.1f} = "
-               f"{b.verhaeltnis:.3f} ≤ {vw.BETA_AB:g}: β = 1.")
+        p.text(T("Ein Baustahl ist S420 oder S460, aber x_p/h = {b.x_p:.1f}/{b.h:.1f} = "
+                 "{b.verhaeltnis:.3f} ≤ {vw.BETA_AB:g}: β = 1.", b=b, vw=vw))
         return None
     x_p = werte.laenge("x_p", "x_p", b.x_p * 1e-3,
-                       "Abstand der Nulllinie vom gedrückten Rand des Betons")
-    h = werte.laenge("h", "h", b.h * 1e-3, "Höhe des Querschnitts quer zur Nulllinie")
-    wert = werte.zahl("beta", r"\beta", b.beta, "Abminderungsbeiwert für S420 und S460")
+                       T("Abstand der Nulllinie vom gedrückten Rand des Betons"))
+    h = werte.laenge("h", "h", b.h * 1e-3, T("Höhe des Querschnitts quer zur Nulllinie"))
+    wert = werte.zahl("beta", r"\beta", b.beta, T("Abminderungsbeiwert für S420 und S460"))
     p.formel(wert, rf"1 - {1.0 - vw.BETA_ENDE:g} \cdot \frac{{@x_p / @h - {vw.BETA_AB:g}}}"
                    rf"{{{vw.BETA_BIS:g} - {vw.BETA_AB:g}}}", {"x_p": x_p, "h": h},
-             titel=f"Abminderung für S420 und S460, x_p/h über {vw.BETA_AB:g}",
+             titel=T("Abminderung für S420 und S460, x_p/h über {vw.BETA_AB:g}", vw=vw),
              referenz=vw.REFERENZ_BETA, name="Abminderungsbeiwert β nach Figur 1")
     return wert

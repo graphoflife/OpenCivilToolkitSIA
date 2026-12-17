@@ -1,5 +1,5 @@
 ---
-erzeugt: cce57cede404
+erzeugt: 537768b553f9
 art: modul
 tags: [modul]
 ---
@@ -471,11 +471,12 @@ mit ihrer Probe, die auch verfehlt sein kann ([[opencivil.nachweis.querschnittsl
 - `EPS_SCHRANKE = 1e-11` – Wann das Dehnungsfenster eng genug ist. Der Startbereich ist rund 0.05 breit; 1e-11 ist ein Zehntausendstel eines Promille und liegt weit unter allem, was eine Eingabe hergibt. Ohne diese Schranke lief die Bisektion stur sechzig Mal – die letzten zehn Durchlaeufe aendern in doppelter Genauigkeit nichts mehr und kosten doch jedesmal einen Faserdurchgang.
 - `CHI_SCHRANKE = 1e-10` – Dasselbe fuer die Kruemmung, in 1/m.
 - `PROBE_SCHRANKE = 1e-06` – Wie genau die gefundene Ebene ihre Schnittgroessen treffen muss – als Teil der Druckkraft des ganzen Querschnitts bei seiner Grenzstauchung, beim Moment mal seiner Hoehe ([[opencivil.nachweis.querschnittsloeser#probenschranken|probenschranken]]). Die Suchen treffen weit genauer: in den beiden Pruefprojekten bleiben 1684 Ebenen unter 0.4 % der Schranke (2026-10-15). Eine Ebene, die an einem Sprung des Spannungsblocks haengen bleibt, liegt um Hunderte Kilonewton daneben.
-- `VERFEHLTE_EBENE = 'Erzeugt die gefundene Ebene die Einwirkung nicht, gibt es zu ihr kei…` – Was die Mitschrift ueber eine verfehlte Ebene sagt ([[opencivil.nachweis.querschnittsloeser#Ebene|Ebene.verfehlt]]) – bei der Platte wie am gezeichneten Querschnitt.
+- `VERFEHLTE_EBENE = T('Erzeugt die gefundene Ebene die Einwirkung nicht, gibt es zu ihr k…` – Was die Mitschrift ueber eine verfehlte Ebene sagt ([[opencivil.nachweis.querschnittsloeser#Ebene|Ebene.verfehlt]]) – bei der Platte wie am gezeichneten Querschnitt.
 
 ## Braucht
 
 - [[opencivil.core.protokoll]]
+- [[opencivil.core.sprache]]
 - [[opencivil.core.suche]]
 - [[opencivil.querschnitt.fasern]]
 - [[opencivil.querschnitt.gesetzwahl]]

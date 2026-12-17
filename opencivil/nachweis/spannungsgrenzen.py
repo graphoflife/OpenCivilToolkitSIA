@@ -156,7 +156,7 @@ def gegen_fliessen(zustand: Stahlzustand, e: Eingaben, p: Protokoll, basis: str)
         name, symbol = je_stahl("sigma_s_adm", r"\sigma_{s,adm}", gruppe.stahl, zustand.staehle)
         gruppe.wert = Zwischenwerte(basis).spannung(name, symbol, gruppe.sigma, T("Widerstand"))
         p.formel(gruppe.wert, f"@f_yd - {abstand}", {"f_yd": e[gruppe.stahl.eingabename("f_yd")]},
-                 titel="Zulässige Stahlspannung", referenz=GrenzeGegenFliessen.referenz)
+                 titel=T("Zulässige Stahlspannung"), referenz=GrenzeGegenFliessen.referenz)
     return grenzen
 
 
@@ -244,12 +244,12 @@ class GrenzeGegenFliessen(Spannungsgrenze):
     art = "σ_s"
     langname = T("Risse: Häufige Lastfälle")
     thema = T("Stahlspannung gegen Fliessen")
-    einwirkung = "häufiger"
-    lastindex = "häufig"
-    fallwort = "Häufiger Lastfall"
+    einwirkung = T("häufiger")
+    lastindex = T("häufig")
+    fallwort = T("Häufiger Lastfall")
     referenz = "SIA 262:2025, Tabelle 17"
-    einleitung = ("Unter häufiger Einwirkung darf die Bewehrung nicht "
-                  "fliessen – sonst bleiben Risse und Durchbiegung dauerhaft.")
+    einleitung = (T("Unter häufiger Einwirkung darf die Bewehrung nicht fliessen – sonst bleiben "
+                    "Risse und Durchbiegung dauerhaft."))
 
     @classmethod
     def gilt_bei(cls, anforderung: Rissanforderung) -> bool:
@@ -268,11 +268,10 @@ class GrenzeGegenFliessen(Spannungsgrenze):
     def festlegung(cls, p: Protokoll, ort: "Stahlspannungsort",
                    anforderung: Rissanforderung) -> None:
         p.erklaerung(
-            "Drittens die Grenze: σ_s,adm = f_yd − 80 N/mm², mit dem "
-            "Bemessungswert, wie ihn die Norm in Tabelle 17 ausdrücklich nennt – "
-            "für B500 sind das 355 N/mm². Das ist etwas anderes als das "
-            "Fliessplateau oben: dort geht es darum, was der Stahl tut, hier "
-            "darum, wie viel Abstand man davon verlangt."
+            T("Drittens die Grenze: σ_s,adm = f_yd − 80 N/mm², mit dem Bemessungswert, wie ihn "
+              "die Norm in Tabelle 17 ausdrücklich nennt – für B500 sind das 355 N/mm². Das ist "
+              "etwas anderes als das Fliessplateau oben: dort geht es darum, was der Stahl tut, "
+              "hier darum, wie viel Abstand man davon verlangt.")
         )
 
 
@@ -280,12 +279,10 @@ class GrenzeGegenFliessen(Spannungsgrenze):
 #: Fussnote 1 zu Zeile 2 -- in eigenen Worten. Nur wo eine Rissbreite
 #: verlangt ist; bei normaler Anforderung gilt f_yk ohne sie.
 FUSSNOTE_RISSBREITE = (
-    "Die Grenze nach Gl. (102) gilt für den Augenblick, in dem der Riss "
-    "entsteht. Liegt die quasi-ständige Beanspruchung darüber – bei einer "
-    "Platte im Feld der Regelfall –, hält die Bewehrung die verlangte "
-    "Rissbreite nach Tabelle 17, Fussnote 1 nur mit mehr Stahl ein, als die "
-    "Formel verlangt; wie viel, sagt die Norm nicht. Das Werkzeug prüft das "
-    "nicht.")
+    T("Die Grenze nach Gl. (102) gilt für den Augenblick, in dem der Riss entsteht. Liegt die "
+      "quasi-ständige Beanspruchung darüber – bei einer Platte im Feld der Regelfall –, hält die "
+      "Bewehrung die verlangte Rissbreite nach Tabelle 17, Fussnote 1 nur mit mehr Stahl ein, als"
+      " die Formel verlangt; wie viel, sagt die Norm nicht. Das Werkzeug prüft das nicht."))
 
 
 class GrenzeAusRissbreite(Spannungsgrenze):
@@ -311,12 +308,11 @@ class GrenzeAusRissbreite(Spannungsgrenze):
     thema = T("Stahlspannung aus Rissbreite")
     einwirkung = "quasi-ständiger"
     lastindex = r"\text{quasi-ständig}"
-    fallwort = "Quasi-ständiger Lastfall"
+    fallwort = T("Quasi-ständiger Lastfall")
     referenz = REFERENZ_RISSBREITE
-    einleitung = ("Unter quasi-ständiger Einwirkung begrenzt die "
-                  "Stahlspannung die Rissbreite – dieselbe Grenze wie bei der "
-                  "Zwängung, nur dass die Spannung hier aus den Lasten kommt "
-                  "und nicht aus einer aufgezwungenen Verformung.")
+    einleitung = (T("Unter quasi-ständiger Einwirkung begrenzt die Stahlspannung die Rissbreite –"
+                    " dieselbe Grenze wie bei der Zwängung, nur dass die Spannung hier aus den "
+                    "Lasten kommt und nicht aus einer aufgezwungenen Verformung."))
 
     @classmethod
     def bezuege(cls, ort: "Stahlspannungsort") -> List[Eingabebezug]:

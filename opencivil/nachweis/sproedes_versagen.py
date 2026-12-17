@@ -134,10 +134,10 @@ class SproedesVersagen(Lagennachweis):
     def _protokoll_ansatz(self, p: Protokoll, e: Eingaben, groessen: RissmomentRechteck) -> None:
         p.titel(T("Sprödes Versagen – {self.richtung.beschriftung}", self=self))
         p.erklaerung(
-            "Ein zu schwach bewehrter Querschnitt reisst und versagt im selben "
-            "Augenblick. Nachgewiesen wird deshalb, dass der bewehrte "
-            "Querschnitt mehr trägt als der unbewehrte im Augenblick des "
-            f"Risses: M_{self.mn.wahl.index}(N_Ed = 0) ≥ M_Riss."
+            T("Ein zu schwach bewehrter Querschnitt reisst und versagt im selben Augenblick. "
+              "Nachgewiesen wird deshalb, dass der bewehrte Querschnitt mehr trägt als der "
+              "unbewehrte im Augenblick des Risses: M_{self.mn.wahl.index}(N_Ed = 0) ≥ M_Riss.",
+              self=self)
         )
         protokoll_rissmoment_rechteck(p, e, groessen, basis=self.id, referenz=self.REFERENZ)
 
@@ -149,5 +149,5 @@ class SproedesVersagen(Lagennachweis):
 
         v = erg.ausgang
         p.gleichung(bedingung(angabe(v.widerstand), r"\ge", angabe(v.einwirkung), v.erfuellt),
-                    titel="Biegewiderstand gegen Rissmoment")
+                    titel=T("Biegewiderstand gegen Rissmoment"))
         v.zeile(p, self.d_ausnutzung[nummer])

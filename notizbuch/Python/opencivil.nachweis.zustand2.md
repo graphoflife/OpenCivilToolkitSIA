@@ -1,5 +1,5 @@
 ---
-erzeugt: 93e20372b3c3
+erzeugt: a7f817029229
 art: modul
 tags: [modul]
 ---
@@ -92,6 +92,10 @@ Nulllinie und Hebelarm bei reiner Biegung.
 `a_s` ist die Bewehrung der **gezogenen** Seite; die gedrueckte bleibt
 unberuecksichtigt.
 
+
+## Braucht
+
+- [[opencivil.core.sprache]]
 
 ## Gebraucht von
 

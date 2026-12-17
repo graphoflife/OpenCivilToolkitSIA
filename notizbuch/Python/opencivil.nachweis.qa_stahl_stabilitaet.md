@@ -1,5 +1,5 @@
 ---
-erzeugt: 7cd1485c5edf
+erzeugt: 7469e92d8e22
 art: modul
 tags: [modul]
 ---
@@ -183,8 +183,8 @@ def gleichungen_62(self) -> None
 
 ## Konstanten
 
-- `ABMINDERUNG = 'Abminderungsfaktor beim Knicken und Kippen'` – Der Name der Formel, die Knicken und Kippen beide schreiben.
-- `_WIE = {1: 'plastisch', 2: 'plastisch', 3: 'elastisch (5.2.9)', 4: T('am wir…` – Wie die Klassen rechnen.
+- `ABMINDERUNG = T('Abminderungsfaktor beim Knicken und Kippen')` – Der Name der Formel, die Knicken und Kippen beide schreiben.
+- `_WIE = {1: T('plastisch'), 2: T('plastisch'), 3: T('elastisch (5.2.9)'), 4: …` – Wie die Klassen rechnen.
 
 ## Braucht
 

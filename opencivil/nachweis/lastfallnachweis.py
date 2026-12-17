@@ -82,7 +82,7 @@ def einwirkungstabelle(p: Protokoll, biegung: Biegung, fall: Any, groessen: Sequ
 
 def ansatz_erfuellungsgrad(p: Protokoll) -> None:
     """Der Ansatz des Erfuellungsgrads: die Normalkraft bleibt, die Momente wachsen gerichtet."""
-    p.ansatz(ERFUELLUNGSGRAD, titel="Erfüllungsgrad bei fester Normalkraft und fester Richtung")
+    p.ansatz(ERFUELLUNGSGRAD, titel=T("Erfüllungsgrad bei fester Normalkraft und fester Richtung"))
 
 
 def richtungswiderstand(p: Protokoll, werte: Zwischenwerte, M_Ed: Wert, faktor: float, *,
@@ -94,14 +94,14 @@ def richtungswiderstand(p: Protokoll, werte: Zwischenwerte, M_Ed: Wert, faktor: 
     M_Rd = werte.moment(kurz, symbol, faktor * M_Ed.groesse.si)
     p.formel(M_Rd, r"@lam \cdot @M", {"lam": werte.zahl("lambda", r"\lambda", faktor),
                                       "M": M_Ed},
-             titel="Widerstand in der Richtung der Einwirkung")
+             titel=T("Widerstand in der Richtung der Einwirkung"))
     return M_Rd
 
 
 def nur_normalkraft(p: Protokoll, links: str, wert: float, referenz: str) -> None:
     """Wo schon die Normalkraft allein nicht traegt: die Gleichung bei ``λ = 0``, mit ihrem Wert."""
     p.gleichung(rf"\lambda = 0: \quad {links} = {fest(wert, 3)} > 1",
-                titel="Schon die Normalkraft allein trägt nicht", referenz=referenz)
+                titel=T("Schon die Normalkraft allein trägt nicht"), referenz=referenz)
 
 
 class Lastfallnachweis(Teilnachweis):

@@ -40,6 +40,7 @@ from typing import Callable, Optional, Tuple, TypeVar
 from opencivil.core.einheiten import fest
 from opencivil.core.latex import angabe
 from opencivil.core.protokoll import Protokoll, Zwischenwerte
+from opencivil.core.sprache import T
 from opencivil.core.suche import ILLINOIS, illinois
 from opencivil.nachweis.querschnittsloeser import Faserloeser, probenschranken, wie_gesucht
 from opencivil.querschnitt.biegung import Biegung
@@ -280,20 +281,19 @@ def suche_der_ebene(q: Querschnitt) -> str:
     """
     suche = _loeser(q.richtung(0.0)).suche
     return (
-        f"Gesucht wird die Ebene, die N, M_y und M_z zugleich trägt. Zu einer "
-        f"festen Zugrichtung n ist es dieselbe Aufgabe wie bei der Platte: zwei "
-        f"geschachtelte Suchen finden ε_0 und κ, mit denen N und das Moment um "
-        f"die Nulllinie stimmen, {wie_gesucht(suche)}. Übrig bleibt das Moment "
-        f"entlang der Nulllinie; die Zugrichtung wird gedreht, bis auch es "
-        f"stimmt – bei einem symmetrischen Querschnitt steht sie senkrecht zum "
-        f"Moment, bei einem unsymmetrischen nicht. Nachgewiesen wird das "
-        f"Ergebnis: die Probe, dass die Ebene die Einwirkung erzeugt.")
+        T("Gesucht wird die Ebene, die N, M_y und M_z zugleich trägt. Zu einer festen Zugrichtung"
+          " n ist es dieselbe Aufgabe wie bei der Platte: zwei geschachtelte Suchen finden ε_0 "
+          "und κ, mit denen N und das Moment um die Nulllinie stimmen, {wie_gesucht_suche}. Übrig"
+          " bleibt das Moment entlang der Nulllinie; die Zugrichtung wird gedreht, bis auch es "
+          "stimmt – bei einem symmetrischen Querschnitt steht sie senkrecht zum Moment, bei einem"
+          " unsymmetrischen nicht. Nachgewiesen wird das Ergebnis: die Probe, dass die Ebene die "
+          "Einwirkung erzeugt.", wie_gesucht_suche=wie_gesucht(suche)))
 
 def verfahren_der_ebene(q: Querschnitt, biegung: Biegung) -> str:
     """Wie die Ebene unter Gebrauchslast gefunden wird -- einachsig ohne Suche der Zugrichtung."""
     if biegung.einachsig:
-        return ("Einachsig bleibt die Nulllinie waagrecht, und M_z zählt nicht – wie in "
-                "der Tragsicherheit.")
+        return (T("Einachsig bleibt die Nulllinie waagrecht, und M_z zählt nicht – wie in der "
+                  "Tragsicherheit."))
     return suche_der_ebene(q)
 
 
@@ -304,10 +304,9 @@ def protokoll_ebene(p: Protokoll, werte: Zwischenwerte, ebene: Gebrauchsebene,
     kappa = werte.kruemmung("kappa", r"\kappa", ebene.chi)
     p.gleichung(rf"\psi = {fest(math.degrees(ebene.psi), 1)}^\circ \qquad {angabe(eps)}"
                 rf" \qquad {angabe(kappa)}",
-                titel="Gefundene Dehnungsebene: Zugrichtung, Dehnung im Schwerpunkt, "
-                      "Krümmung")
+                titel=T("Gefundene Dehnungsebene: Zugrichtung, Dehnung im Schwerpunkt, Krümmung"))
     probe = [werte.kraft("N_int", "N_{int}", ebene.N)] + [
         werte.moment(f"M_{a}_int", f"M_{{{a},int}}", m)
         for a, m in biegung.momente(ebene.M_y, ebene.M_z)]
     p.gleichung(r" \qquad ".join(rf"{angabe(w)} \;\checkmark" for w in probe),
-                titel="Probe: die Ebene erzeugt die Einwirkung")
+                titel=T("Probe: die Ebene erzeugt die Einwirkung"))

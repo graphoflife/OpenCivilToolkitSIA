@@ -79,6 +79,7 @@ from functools import cached_property
 from typing import Callable, Dict, Optional, Sequence, Tuple
 
 from opencivil.core.protokoll import Zwischenwerte
+from opencivil.core.sprache import T
 from opencivil.core.suche import HALBIEREN, Suche, eingrenzen
 from opencivil.querschnitt.fasern import FASERN, Dehnungsgrenze, Dehnungsgrenzen, Faserquerschnitt
 from opencivil.querschnitt.gesetzwahl import REFERENZ_KRIECHEN, wirksamer_modul
@@ -209,17 +210,23 @@ def je_seite(lagen: Sequence[Stahllage]) -> Dict[Zugseite, Stahllage]:
     ohne = [l.nummer for l in lagen if l.seite is None]
     if ohne:
         raise ValueError(
-            f"Je Seite zusammenfassen geht nur mit Lagen, die ihre Seite kennen – "
-            f"{len(ohne)} kennen sie nicht.")
+            T("Je Seite zusammenfassen geht nur mit Lagen, die ihre Seite kennen – {len_ohne} "
+              "kennen sie nicht.", len_ohne=len(ohne)))
     heraus: Dict[Zugseite, Stahllage] = {}
     for seite in Zugseite:
         teile = tuple(l for l in lagen if l.seite is seite and l.a_s > 0.0)
         if not teile:
             continue
         if any(l.stahl != teile[0].stahl for l in teile):
-            raise ValueError(
-                f"{seite.value.capitalize()} liegen verschiedene Stähle – je Seite eine Lage "
-                f"im Schwerpunkt gibt es nur mit einem.")
+            raise ValueError({
+                Zugseite.UNTEN: T("Unten liegen verschiedene Stähle – je Seite eine Lage im "
+                                  "Schwerpunkt gibt es nur mit einem."),
+                Zugseite.OBEN: T("Oben liegen verschiedene Stähle – je Seite eine Lage im "
+                                 "Schwerpunkt gibt es nur mit einem."),
+                Zugseite.LINKS: T("Links liegen verschiedene Stähle – je Seite eine Lage im "
+                                  "Schwerpunkt gibt es nur mit einem."),
+                Zugseite.RECHTS: T("Rechts liegen verschiedene Stähle – je Seite eine Lage im "
+                                   "Schwerpunkt gibt es nur mit einem.")}[seite])
         a_s, z = schwerpunkt((l.a_s, l.z) for l in teile)
         heraus[seite] = Stahllage(
             a_s=a_s, z=z, stahl=teile[0].stahl, sorte=teile[0].sorte,
@@ -303,11 +310,10 @@ def protokoll_verfahren(p, *, eps_c2d: float, suche: Suche,
     auch wo mit Illinois gesucht wurde.
     """
     p.erklaerung(
-        "Die Dehnungsebene wird gesucht, nicht hergeleitet. Eine ebene "
-        "Dehnungsverteilung hat zwei Unbekannte – die Dehnung in der "
-        "Mittelebene ε_m und die Krümmung χ – und ihnen stehen zwei "
-        "Gleichgewichtsbedingungen gegenüber: N und M. Geschlossen auflösen "
-        "lässt sich das nicht, weil die Werkstoffgesetze nichtlinear sind."
+        T("Die Dehnungsebene wird gesucht, nicht hergeleitet. Eine ebene Dehnungsverteilung hat "
+          "zwei Unbekannte – die Dehnung in der Mittelebene ε_m und die Krümmung χ – und ihnen "
+          "stehen zwei Gleichgewichtsbedingungen gegenüber: N und M. Geschlossen auflösen lässt "
+          "sich das nicht, weil die Werkstoffgesetze nichtlinear sind.")
     )
     p.ansatz(
         r"\varepsilon(z) = \varepsilon_m + \chi \cdot \left(z - \frac{h}{2}"
@@ -316,32 +322,29 @@ def protokoll_verfahren(p, *, eps_c2d: float, suche: Suche,
         r"\qquad "
         r"M_{int} = \int_A \sigma\left(\varepsilon\right) \cdot "
         r"\left(z - \frac{h}{2}\right)\,\mathrm{d}A",
-        titel="Dehnungsebene und innere Kräfte", referenz="SIA 262:2025, 4.3.2.3")
+        titel=T("Dehnungsebene und innere Kräfte"), referenz="SIA 262:2025, 4.3.2.3")
     p.erklaerung(
-        f"Das Integral über den Beton wird als Summe über {fasern} Fasern "
-        f"gleicher Dicke gebildet, jede mit der Spannung in ihrer Mitte; der "
-        f"Stahl kommt Lage für Lage dazu, und die von ihm verdrängte "
-        f"Betonfläche wird abgezogen, damit dieselbe Fläche nicht zweimal "
-        f"zählt." if verdraengt else
-        f"Das Integral über den Beton wird als Summe über {fasern} Fasern "
-        f"gleicher Dicke gebildet; der Stahl kommt Lage für Lage dazu. Wie in "
-        f"der Handrechnung zählt der Beton auch dort, wo der Stahl liegt."
+        T("Das Integral über den Beton wird als Summe über {fasern} Fasern gleicher Dicke "
+          "gebildet, jede mit der Spannung in ihrer Mitte; der Stahl kommt Lage für Lage dazu, "
+          "und die von ihm verdrängte Betonfläche wird abgezogen, damit dieselbe Fläche nicht "
+          "zweimal zählt.", fasern=fasern) if verdraengt else
+        T("Das Integral über den Beton wird als Summe über {fasern} Fasern gleicher Dicke "
+          "gebildet; der Stahl kommt Lage für Lage dazu. Wie in der Handrechnung zählt der Beton "
+          "auch dort, wo der Stahl liegt.", fasern=fasern)
     )
     p.erklaerung(verfahren(suche))
     p.erklaerung(
-        f"Das Suchfenster bleibt dabei innerhalb der Grenzdehnungen der "
-        f"Gesetze: der Beton an den Rändern bis {-eps_c2d * 1e3:.1f} ‰ und, "
-        f"ist der ganze Querschnitt gedrückt, im Punkt C bis ε_c1d; jeder "
-        f"Stahl an seiner Lage bis zu seiner Bruchdehnung ε_ud. Jenseits "
-        f"davon geben die Werkstoffgesetze null zurück, die Kraft wäre nicht "
-        f"mehr monoton, und die Suche liefe auf eine beliebige Stelle "
-        f"zu. Passt zu einer Krümmung kein Fenster mehr, gibt es keine "
-        f"Gleichgewichtslage – dann sagt der Nachweis das und rät nicht."
+        T("Das Suchfenster bleibt dabei innerhalb der Grenzdehnungen der Gesetze: der Beton an "
+          "den Rändern bis {eps_c2d:.1f} ‰ und, ist der ganze Querschnitt gedrückt, im Punkt C "
+          "bis ε_c1d; jeder Stahl an seiner Lage bis zu seiner Bruchdehnung ε_ud. Jenseits davon "
+          "geben die Werkstoffgesetze null zurück, die Kraft wäre nicht mehr monoton, und die "
+          "Suche liefe auf eine beliebige Stelle zu. Passt zu einer Krümmung kein Fenster mehr, "
+          "gibt es keine Gleichgewichtslage – dann sagt der Nachweis das und rät nicht.",
+          eps_c2d=-eps_c2d * 1000.0)
     )
     p.erklaerung(
-        "Nachgewiesen wird deshalb nicht der Weg, sondern das Ergebnis: dass "
-        "die gefundene Ebene genau die angegebenen Schnittgrössen erzeugt. "
-        "Diese Probe steht bei jedem Fall."
+        T("Nachgewiesen wird deshalb nicht der Weg, sondern das Ergebnis: dass die gefundene "
+          "Ebene genau die angegebenen Schnittgrössen erzeugt. Diese Probe steht bei jedem Fall.")
     )
     p.erklaerung(VERFEHLTE_EBENE)
 
@@ -349,11 +352,10 @@ def protokoll_verfahren(p, *, eps_c2d: float, suche: Suche,
 #: Was die Mitschrift ueber eine verfehlte Ebene sagt (:attr:`Ebene.verfehlt`)
 #: -- bei der Platte wie am gezeichneten Querschnitt.
 VERFEHLTE_EBENE = (
-    "Erzeugt die gefundene Ebene die Einwirkung nicht, gibt es zu ihr keine "
-    "Ebene, und der Nachweis sagt das, statt die Probe abzuhaken. Das kommt "
-    "vor, wo ein Gesetz springt wie der Spannungsblock: bei viel Druck und "
-    "wenig Moment liegt der Block immer ganz an einem Rand und gibt mehr "
-    "Moment, als einwirkt."
+    T("Erzeugt die gefundene Ebene die Einwirkung nicht, gibt es zu ihr keine Ebene, und der "
+      "Nachweis sagt das, statt die Probe abzuhaken. Das kommt vor, wo ein Gesetz springt wie der"
+      " Spannungsblock: bei viel Druck und wenig Moment liegt der Block immer ganz an einem Rand "
+      "und gibt mehr Moment, als einwirkt.")
 )
 
 
@@ -381,21 +383,19 @@ def wie_gesucht(suche: Suche) -> str:
     zuletzt gefundenen Ebene beginnen.
     """
     if suche.vom_letzten:
-        return (f"beide {suche.wie}; beide beginnen bei der Ebene, die zuletzt "
-                f"gefunden wurde, und grenzen die Stelle von dort mit wachsenden "
-                f"Schritten ein")
-    return f"beide {suche.wie}"
+        return (T("beide {suche.wie}; beide beginnen bei der Ebene, die zuletzt gefunden wurde, "
+                  "und grenzen die Stelle von dort mit wachsenden Schritten ein", suche=suche))
+    return T("beide {suche.wie}", suche=suche)
 
 
 def verfahren(suche: Suche) -> str:
     """Wie ein Loeser mit dieser Suche die Ebene findet, in Worten -- fuer die Mitschrift."""
     return (
-        f"Gesucht wird in zwei geschachtelten Suchen, {wie_gesucht(suche)}. "
-        f"Innen: zu einer festgehaltenen Krümmung χ wird ε_m gesucht, bis N_int "
-        f"die verlangte Normalkraft trifft – das geht sicher, weil mehr Dehnung "
-        f"immer mehr Zug bedeutet. Aussen: mit diesem ε_m bleibt ein Moment "
-        f"übrig, und χ wird gesucht, bis auch M_int stimmt – hier trägt die "
-        f"Monotonie, dass mehr Krümmung mehr Moment heisst.")
+        T("Gesucht wird in zwei geschachtelten Suchen, {wie_gesucht_suche}. Innen: zu einer "
+          "festgehaltenen Krümmung χ wird ε_m gesucht, bis N_int die verlangte Normalkraft trifft"
+          " – das geht sicher, weil mehr Dehnung immer mehr Zug bedeutet. Aussen: mit diesem ε_m "
+          "bleibt ein Moment übrig, und χ wird gesucht, bis auch M_int stimmt – hier trägt die "
+          "Monotonie, dass mehr Krümmung mehr Moment heisst.", wie_gesucht_suche=wie_gesucht(suche)))
 
 
 class Faserloeser:

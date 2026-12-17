@@ -1,5 +1,5 @@
 ---
-erzeugt: 3385479fda9a
+erzeugt: 62a57d5c159a
 art: modul
 tags: [modul]
 ---
@@ -143,7 +143,7 @@ class BlechSchubQA(Nachweis)
 Querkraft und Laengsschub einer Blechverbunddecke, je Lastfall – siehe Dateikopf.
 
 - `THEMA = T('Blechverbunddecke')`
-- `LANGNAME = 'Querkraft und Längsschub'`
+- `LANGNAME = T('Querkraft und Längsschub')`
 - `ART = 'V'`
 
 #### BlechSchubQA.pruefe
@@ -157,15 +157,15 @@ def pruefe(self, e: Eingaben, p: Protokoll)
 
 - `EINE_RICHTUNG = T('Eine Blechverbunddecke trägt in Richtung ihrer Rippen (5.4.1.1): n…` – Was eine Blechverbunddecke traegt – siehe Dateikopf.
 - `OHNE_TORSION = T('Torsion weist das Werkzeug bei der Blechverbunddecke nicht nach: s…`
-- `NICHT_GERECHNET = 'Nicht gerechnet: das Durchstanzen unter Einzellasten (27), die Endve…` – Was das Werkzeug an der Decke nicht rechnet.
-- `OHNE_BLECH = 'Bei negativem Moment zählt das Blech nicht, auch gezogen nicht (5.4.…` – Warum bei negativem Moment das Blech fehlt – und was folgt, wo dann nichts Zug traegt.
+- `NICHT_GERECHNET = T('Nicht gerechnet: das Durchstanzen unter Einzellasten (27), die End…` – Was das Werkzeug an der Decke nicht rechnet.
+- `OHNE_BLECH = T('Bei negativem Moment zählt das Blech nicht, auch gezogen nicht (5.…` – Warum bei negativem Moment das Blech fehlt – und was folgt, wo dann nichts Zug traegt.
 - `OHNE_ZUG = T('Nichts trägt hier Zug: der Beton nicht, das Blech zählt bei negati…`
-- `GEGENRICHTUNG = 'Bei dieser Normalkraft zeigt selbst das grösste Moment, das die Deck…`
-- `DICKE = 'Das Blech ist gleich dick, seine Fläche gleichmässig über die Abwick…` – Die Dicke des Blechs ([[opencivil.querschnitt.profilblech]]).
-- `TAU_BEMESSUNG = 'τ_cd bleibt ein Bemessungswert, auch wo die Tragsicherheit den Beton…` – (26) mit charakteristischen Werten.
-- `KACHEL = 'in der Kachel «Längsschub»'` – Wo die Angaben zum Laengsschub stehen.
-- `RIPPENBREITE = 'Rippenbreite einer Blechverbunddecke'` – Die Namen der Formeln in der Formelsammlung – in jeder Fassung derselbe.
-- `SCHUBLAENGE = 'Schublänge einer Blechverbunddecke'`
+- `GEGENRICHTUNG = T('Bei dieser Normalkraft zeigt selbst das grösste Moment, das die De…`
+- `DICKE = T('Das Blech ist gleich dick, seine Fläche gleichmässig über die Abwi…` – Die Dicke des Blechs ([[opencivil.querschnitt.profilblech]]).
+- `TAU_BEMESSUNG = T('τ_cd bleibt ein Bemessungswert, auch wo die Tragsicherheit den Bet…` – (26) mit charakteristischen Werten.
+- `KACHEL = T('in der Kachel «Längsschub»')` – Wo die Angaben zum Laengsschub stehen.
+- `RIPPENBREITE = T('Rippenbreite einer Blechverbunddecke')` – Die Namen der Formeln in der Formelsammlung – in jeder Fassung derselbe.
+- `SCHUBLAENGE = T('Schublänge einer Blechverbunddecke')`
 - `SEITEN = (Zugseite.UNTEN, Zugseite.OBEN)` – Die Seiten, die ein Moment der Decke zieht – unten mit dem Blech, oben ohne (5.4.3.2).
 
 ## Braucht

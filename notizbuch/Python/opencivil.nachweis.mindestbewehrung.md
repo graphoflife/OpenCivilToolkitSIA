@@ -1,5 +1,5 @@
 ---
-erzeugt: 779f31699ff2
+erzeugt: b7ae9b6c656b
 art: modul
 tags: [modul]
 ---
@@ -137,13 +137,13 @@ Gerechnet wird verschieden: die Platte je Lage mit der Risskraft der
 gezogenen Haelfte, der gezeichnete Querschnitt mit allen Staeben gegen
 die Risskraft des ganzen Betons.
 
-- `THEMA = 'Zwängung auf Normalkraft'`
+- `THEMA = T('Zwängung auf Normalkraft')`
 - `LANGNAME = T('Risse: Zwängung Normalkraft')`
 - `REFERENZ = REFERENZ_RISSBREITE`
 - `ART = 'N_Riss'`
 - `KUERZEL = 'NR'` – Im Zeichen des Erfuellungsgrads, und wie er heisst.
 - `BENENNUNG = T('Rissnormalkraft')`
-- `EINLEITUNG = 'Eine aufgezwungene oder behinderte Verkürzung zieht den Querschnitt,…` – Der erste Satz der Herleitung.
+- `EINLEITUNG = T('Eine aufgezwungene oder behinderte Verkürzung zieht den Querschnit…` – Der erste Satz der Herleitung.
 
 ### ZwaengungNormalkraft
 
@@ -236,7 +236,7 @@ fast nur weitergereicht (Benutzer, 2026-10-17).
 - `ART = 'ZB'`
 - `KUERZEL = 'ZB'` – Im Zeichen des Erfuellungsgrads, und wie er heisst.
 - `BENENNUNG = THEMA`
-- `EINLEITUNG = 'Eine aufgezwungene Krümmung erzeugt beim Reissen ein Moment, das die…` – Der erste Satz der Herleitung.
+- `EINLEITUNG = T('Eine aufgezwungene Krümmung erzeugt beim Reissen ein Moment, das d…` – Der erste Satz der Herleitung.
 
 ### ZwaengungBiegung
 

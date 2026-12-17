@@ -235,10 +235,10 @@ class Handrechnung:
     def _ansatz(self, p: Protokoll) -> None:
         # Den Titel setzt der Nachweis, mit der Rechenwahl darunter.
         p.erklaerung(
-            f"Druckzone als Spannungsblock der Höhe 0.85·x mit durchgehend "
-            f"{self.beton_satz.beton}; gedrückter Stahl bleibt unberücksichtigt. Die "
-            f"Bewehrung ist je Seite zu einer Lage zusammengefasst, das Moment "
-            f"bezieht sich auf die halbe Querschnittshöhe."
+            T("Druckzone als Spannungsblock der Höhe 0.85·x mit durchgehend "
+              "{self.beton_satz.beton}; gedrückter Stahl bleibt unberücksichtigt. Die Bewehrung "
+              "ist je Seite zu einer Lage zusammengefasst, das Moment bezieht sich auf die halbe "
+              "Querschnittshöhe.", self=self)
         )
 
         # Wo eine Seite aus mehreren Posten besteht, muss dastehen, wie ihr
@@ -270,7 +270,7 @@ class Handrechnung:
                    Mathe(f"{lage.f_yd / 1e6:.0f}")]
                 for lage in seiten
             ],
-            titel="Zusammengefasste Bewehrung",
+            titel=T("Zusammengefasste Bewehrung"),
             ausrichtung="ll rrr".replace(" ", "") if mit_stahl else "lrrr",
         )
 
@@ -293,17 +293,17 @@ class Handrechnung:
         p.formel(
             self.werte.laenge(f"z_{lage.index}", lage.symbol_z, lage.z),
             rf"\frac{{{momente}}}{{{summe}}}",
-            eingaben, titel=f"Schwerpunkt der zusammengefassten Lage – {lage.text}",
+            eingaben, titel=T("Schwerpunkt der zusammengefassten Lage – {lage.text}", lage=lage),
             name="Schwerpunkt der zusammengefassten Lage")
         p.formel(
             self.werte.flaeche(f"A_s_{lage.index}", lage.symbol_flaeche, lage.a_s),
             summe, eingaben,
-            titel="Bewehrungsquerschnitt der zusammengefassten Lage")
+            titel=T("Bewehrungsquerschnitt der zusammengefassten Lage"))
 
     def _groesste_druckkraft(self, p: Protokoll) -> Eckpunkt:
         """Reiner Beton ohne Stahl -- die einfachste aller Grenzen."""
         N = -self.b * self.h * self.f_cd
-        p.titel("Grösste Druckkraft", ebene=3)
+        p.titel(T("Grösste Druckkraft"), ebene=3)
         w_N = self.werte.kraft("N_Rd_druck", f"N_{{{self.R}}}^{{-}}", N,
                                T("Grösste aufnehmbare Druckkraft"))
         p.formel(
@@ -314,10 +314,10 @@ class Handrechnung:
                 "h": self.werte.laenge("h", "h", self.h),
                 "f_cd": self.w_f_cd,
             },
-            titel="Gleichmässiger Druck, ohne Bewehrung", referenz="SIA 262:2025, 4.2.1.5, Figur 12",
+            titel=T("Gleichmässiger Druck, ohne Bewehrung"), referenz="SIA 262:2025, 4.2.1.5, Figur 12",
         )
         w_M = self.werte.moment("M_druck", f"M_{{{self.R}}}(N_{{{self.R}}}^{{-}})", 0.0)
-        p.wert(w_M, titel="Zugehöriges Moment")
+        p.wert(w_M, titel=T("Zugehöriges Moment"))
         return Eckpunkt("druck", w_N.symbol, T("grösste Druckkraft"), N, 0.0,
                         werte={"N": w_N, "M": w_M})
 
@@ -334,7 +334,7 @@ class Handrechnung:
         # positiv; die Hebelarme haben verschiedene Vorzeichen.
         M = u.a_s * u.f_yd * (u.z - self.h / 2) + o.a_s * o.f_yd * (o.z - self.h / 2)
 
-        p.titel("Grösste Zugkraft", ebene=3)
+        p.titel(T("Grösste Zugkraft"), ebene=3)
         eingaben = {
             "A_s": self.werte.flaeche("As_u", u.symbol_flaeche, u.a_s),
             "A_s2": self.werte.flaeche("As_o", o.symbol_flaeche, o.a_s),
@@ -347,10 +347,10 @@ class Handrechnung:
             w_N,
             r"@A_s \cdot @f_yd + @A_s2 \cdot @f_yd2",
             eingaben,
-            titel="Beide Lagen fliessen auf Zug", referenz="SIA 262:2025, 4.2.2.2, Figur 16",
+            titel=T("Beide Lagen fliessen auf Zug"), referenz="SIA 262:2025, 4.2.2.2, Figur 16",
         )
         w_M = self.werte.moment("M_Rd_zug", f"M_{{{self.R}}}(N_{{{self.R}}}^{{+}})", M,
-                                "Moment bei grösster Zugkraft")
+                                T("Moment bei grösster Zugkraft"))
         p.formel(
             w_M,
             r"@A_s \cdot @f_yd \cdot \left(@z - \tfrac{@h}{2}\right) "
@@ -361,7 +361,7 @@ class Handrechnung:
                 "z2": self.werte.laenge("z_o", o.symbol_z, o.z),
                 "h": self.werte.laenge("h", "h", self.h),
             },
-            titel="Kräfte mal Hebelarm um die halbe Höhe",
+            titel=T("Kräfte mal Hebelarm um die halbe Höhe"),
         )
         return Eckpunkt("zug", w_N.symbol, T("grösste Zugkraft"), N, M,
                         werte={"N": w_N, "M": w_M})
@@ -372,8 +372,8 @@ class Handrechnung:
         zug = self.unten if unten else self.oben
         marke = seite.marke
 
-        p.titel(f"{'Positives' if seite.positiv else 'Negatives'} Moment "
-                f"({seite.beschriftung})", ebene=3)
+        p.titel(T("Positives Moment ({seite})", seite=seite.beschriftung) if seite.positiv
+                else T("Negatives Moment ({seite})", seite=seite.beschriftung), ebene=3)
         # d wird ab der gedrueckten Randfaser gemessen -- die wechselt mit dem
         # Vorzeichen des Moments die Seite.
         d = self.werte.laenge(f"d_{marke}", zug.symbol_d, statische_hoehe(zug.z, self.h, seite))
@@ -398,7 +398,7 @@ class Handrechnung:
         # eine Gleichung da, deren rechte Seite nicht ihr eigenes Ergebnis ist.
         minus = "" if seite.positiv else "-"
 
-        w_x = self.werte.laenge(f"x_{marke}", f"x^{{{hoch}}}", x, "Höhe der Druckzone")
+        w_x = self.werte.laenge(f"x_{marke}", f"x^{{{hoch}}}", x, T("Höhe der Druckzone"))
         eingaben = {
             "A_s": self.werte.flaeche(f"As_{marke}", zug.symbol_flaeche, zug.a_s),
             "f_yd": self.werte.spannung(f"fyd_{marke}", zug.symbol_f_yd, zug.f_yd),
@@ -409,7 +409,7 @@ class Handrechnung:
             w_x,
             rf"\frac{{@A_s \cdot @f_yd}}{{{BLOCKANTEIL} \cdot @b \cdot @f_cd}}",
             eingaben,
-            titel="Druckzonenhöhe aus dem Kräftegleichgewicht", referenz="SIA 262:2025, 4.2.1.5, Figur 12",
+            titel=T("Druckzonenhöhe aus dem Kräftegleichgewicht"), referenz="SIA 262:2025, 4.2.1.5, Figur 12",
             kurz=Kurz.EINSETZEN,
         )
         w_M = self.werte.moment(f"M_Rd_N0_{marke}", rf"M_{{{self.R}}}(N_{{Ed}}=0)^{{{hoch}}}",
@@ -419,7 +419,7 @@ class Handrechnung:
             rf"{minus}@A_s \cdot @f_yd \cdot "
             rf"\left(@d - \frac{{{BLOCKANTEIL} \cdot @x}}{{2}}\right)",
             {**eingaben, "d": d, "x": w_x},
-            titel="Momentenwiderstand bei reiner Biegung", kurz=Kurz.ZEILE,
+            titel=T("Momentenwiderstand bei reiner Biegung"), kurz=Kurz.ZEILE,
         )
         return Eckpunkt(f"n0_{marke}", w_M.symbol, f"M_{self.R}(N_Ed=0) {hoch}",
                         0.0, vz * M, x=w_x, d=d, werte={"M": w_M})
@@ -471,10 +471,10 @@ class Handrechnung:
             w_x,
             r"\frac{@h}{2}",
             {"h": self.werte.laenge("h", "h", self.h)},
-            titel="Nulllinie auf halber Höhe",
+            titel=T("Nulllinie auf halber Höhe"),
         )
         w_eps = self.werte.dehnung(f"eps_s_{marke}", rf"\varepsilon_s^{{{hoch}}}",
-                                   eps_s, "Dehnung der Zugbewehrung")
+                                   eps_s, T("Dehnung der Zugbewehrung"))
         p.formel(
             w_eps,
             r"\left(@d - @x\right) \cdot \frac{@eps_c2d}{@x}",
@@ -484,7 +484,7 @@ class Handrechnung:
                 "eps_c2d": self.werte.dehnung("eps_c2d", self.s_eps_c2d,
                                               self.eps_c2d),
             },
-            titel="Dehnung der Zugbewehrung",
+            titel=T("Dehnung der Zugbewehrung"),
             referenz="SIA 262:2025, 4.3.2.3; 4.2.1.4, Tabelle 8",
         )
         w_sigma = self.werte.spannung(
@@ -498,7 +498,7 @@ class Handrechnung:
                 "f_yd": self.werte.spannung(f"fyd_{marke}", zug.symbol_f_yd,
                                             zug.f_yd),
             },
-            titel="Stahlspannung, höchstens die Fliessgrenze", referenz="SIA 262:2025, 4.2.2.2, Figur 16",
+            titel=T("Stahlspannung, höchstens die Fliessgrenze"), referenz="SIA 262:2025, 4.2.2.2, Figur 16",
         )
 
         eingaben = {
@@ -509,15 +509,15 @@ class Handrechnung:
             "sigma_sd": w_sigma,
         }
         w_N = self.werte.kraft(f"N_halb_{marke}", rf"N_{{{self.R}}}^{{{hoch}}}", N,
-                               "Normalkraft in diesem Punkt")
+                               T("Normalkraft in diesem Punkt"))
         p.formel(
             w_N,
             rf"-@f_cd \cdot @b \cdot {BLOCKANTEIL} \cdot @x + @A_s \cdot @sigma_sd",
             eingaben,
-            titel="Kräftegleichgewicht",
+            titel=T("Kräftegleichgewicht"),
         )
         w_M = self.werte.moment(f"M_halb_{marke}", rf"M_{{{self.R}}}^{{{hoch}}}", vz * M,
-                                "Moment in diesem Punkt")
+                                T("Moment in diesem Punkt"))
         p.formel(
             w_M,
             rf"{minus}\left[@f_cd \cdot @b \cdot {BLOCKANTEIL} \cdot @x \cdot "
@@ -528,19 +528,19 @@ class Handrechnung:
                 "h": self.werte.laenge("h", "h", self.h),
                 "d": w_d,
             },
-            titel="Momentengleichgewicht um die halbe Höhe",
+            titel=T("Momentengleichgewicht um die halbe Höhe"),
         )
         return Eckpunkt(f"halb_{marke}", rf"M_{{{self.R}}}(x=\tfrac{{h}}{{2}})^{{{hoch}}}",
                         f"x = h/2 {hoch}", N, vz * M, werte={"N": w_N, "M": w_M})
 
     def _uebersicht(self, p: Protokoll, punkte: List[Eckpunkt]) -> None:
         p.tabelle(
-            kopf=["Eckpunkt", Mathe(r"N\ [\mathrm{kN}]"), Mathe(r"M\ [\mathrm{kNm}]")],
+            kopf=[T("Eckpunkt"), Mathe(r"N\ [\mathrm{kN}]"), Mathe(r"M\ [\mathrm{kNm}]")],
             zeilen=[
                 [Mathe(q.symbol), Mathe(f"{q.N / 1e3:.1f}"), Mathe(f"{q.M / 1e3:.1f}")]
                 for q in punkte
             ],
-            titel="Eckpunkte der Resistenzlinie aus Handrechnung",
+            titel=T("Eckpunkte der Resistenzlinie aus Handrechnung"),
             ausrichtung="lrr",
         )
 
@@ -560,7 +560,7 @@ def seiten(lagen: Sequence[Stahllage], *, saetze: Mapping[str, Werkstoffsatz],
     """
     gefunden = je_seite(lagen)
     if not gefunden:
-        raise ValueError("Ohne Bewehrung lässt sich nichts von Hand rechnen.")
+        raise ValueError(T("Ohne Bewehrung lässt sich nichts von Hand rechnen."))
     gebaut = {
         seite: Lage(s.a_s, s.z, s.stahl.f_yd, s.stahl.E_s, s.text, index=s.index,
                     stahl_index=stahl_index[s.sorte], teile=s.teile, satz=saetze[s.sorte])

@@ -1,5 +1,5 @@
 ---
-erzeugt: 50da18c7b5ff
+erzeugt: 965a4883dbe8
 art: modul
 tags: [modul]
 ---
@@ -315,8 +315,8 @@ nicht nachrechnen konnte.
 - `REFERENZ_DEHNUNG = 'SIA 262:2025, 4.3.3.2.2, (39); 4.3.3.2.6'`
 - `REFERENZ_PLASTISCH = 'SIA 262:2025, 4.3.3.2.3, (41)'`
 - `REFERENZ_DEKOMPRESSION = 'SIA 262:2025, 4.3.3.2.6'`
-- `DEHNUNG = 'Nominelle Dehnung der Zugbewehrung'` – Was eps_v ist: die Dehnung, mit der die Norm den Widerstand bemisst.
-- `OHNE_BUEGEL = 'Querkraftwiderstand ohne Querkraftbewehrung'` – Die Seite des Widerstands im Notizbuch – Ansatz und Rechnung stehen darauf.
+- `DEHNUNG = T('Nominelle Dehnung der Zugbewehrung')` – Was eps_v ist: die Dehnung, mit der die Norm den Widerstand bemisst.
+- `OHNE_BUEGEL = T('Querkraftwiderstand ohne Querkraftbewehrung')` – Die Seite des Widerstands im Notizbuch – Ansatz und Rechnung stehen darauf.
 - `KURVENPUNKTE = 50` – Stuetzstellen der M_Ed-v_Rd-Kurve.
 - `KURVENZUGABE = 20000.0` – Wie weit die Kurve ueber `m_Rd` hinaus gezeichnet wird, in Nm.
 - `SPRUNGSCHRITT = 0.001` – Abstand der beiden Stellen, zwischen denen der Sprung bei `m_Rd` liegt, in Nm. Nur damit der Absatz senkrecht gezeichnet wird – 1 mNm.

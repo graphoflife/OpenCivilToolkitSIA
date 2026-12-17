@@ -42,7 +42,7 @@ from opencivil.core.einheiten import CM3, MIO_MM4, Groesse, fest
 from opencivil.core.latex import Mathe
 from opencivil.core.nachweis import NICHT_FUEHRBAR, Fallausgang, Vergleich
 from opencivil.core.protokoll import Protokoll, Zwischenwerte
-from opencivil.core.sprache import T
+from opencivil.core.sprache import T, satzanfang, verbunden
 from opencivil.core.wert import Wert
 from opencivil.nachweis.lastfallnachweis import (
     Lastfallnachweis, ansatz_erfuellungsgrad, einwirkungstabelle, nur_normalkraft,
@@ -62,8 +62,8 @@ from opencivil.stahlbau import widerstand as wd
 from opencivil.stahlbau.querschnitt import Stahlquerschnitt
 
 #: Warum es mit diesem N keinen plastischen Zustand gibt.
-JENSEITS = ("Die Normalkraft liegt jenseits dessen, was der Querschnitt ganz gezogen oder ganz "
-            "gedrückt aufnimmt – es gibt keinen Zustand mit diesem N.")
+JENSEITS = (T("Die Normalkraft liegt jenseits dessen, was der Querschnitt ganz gezogen oder ganz "
+              "gedrückt aufnimmt – es gibt keinen Zustand mit diesem N."))
 
 #: Warum Torsion nicht nachgewiesen wird -- siehe Dateikopf.
 OHNE_TORSION = (T("Torsion weist das Werkzeug beim Stahlquerschnitt nicht nach: SIA 263 nennt in "
@@ -71,10 +71,10 @@ OHNE_TORSION = (T("Torsion weist das Werkzeug beim Stahlquerschnitt nicht nach: 
                   "nachgeschlagen)."))
 
 #: Warum ohne Profil keine Querkraft getragen wird.
-OHNE_PROFIL = "Querkraft tragen nur Profile – der Querschnitt hat keines."
+OHNE_PROFIL = T("Querkraft tragen nur Profile – der Querschnitt hat keines.")
 
 #: Der Name von (54) und (60) in der Formelsammlung: als Ansatz dieselbe Gleichung.
-LINEAR = "Lineares Zusammenwirken im Stahlquerschnitt"
+LINEAR = T("Lineares Zusammenwirken im Stahlquerschnitt")
 
 
 def _bezuege(analyse: Querschnittsanalyse, stahl: Stahlquerschnitt,
@@ -161,30 +161,30 @@ class StahlBiegungQA(Lastfallnachweis):
 
     def _ansatz(self, p: Protokoll, klassen_: set) -> None:
         p.erklaerung(
-            "Je Lastfall zuerst die Klasse: jedes Blech jedes Profils, plastisch an der "
-            "Nulllinie, an der der Querschnitt bei N_Ed versagt, elastisch an den Spannungen, "
-            "bei denen (54) gerade aufgeht. Dann der Widerstand nach der Klasse – plastisch, "
-            "elastisch nach (54) oder am wirksamen Querschnitt nach (60). Die Normalkraft "
-            "bleibt, das Moment wächst in seiner Richtung, bis der Widerstand erreicht ist.")
+            T("Je Lastfall zuerst die Klasse: jedes Blech jedes Profils, plastisch an der "
+              "Nulllinie, an der der Querschnitt bei N_Ed versagt, elastisch an den Spannungen, "
+              "bei denen (54) gerade aufgeht. Dann der Widerstand nach der Klasse – plastisch, "
+              "elastisch nach (54) oder am wirksamen Querschnitt nach (60). Die Normalkraft "
+              "bleibt, das Moment wächst in seiner Richtung, bis der Widerstand erreicht ist."))
         p.annahme(T("Die Klasse je Lastfall aus diesen beiden Zuständen – nach Vorgabe, nicht "
                     "nachgeschlagen: die Norm sagt nicht, bei welcher Laststufe α und ψ gelten."))
         ansatz_erfuellungsgrad(p)
         linear = (r"\frac{|N_{Ed}|}{N_{Rd}} + \frac{|\lambda M_{y,Ed} + e_z N_{Ed}|}{M_{y,Rd}} + "
                   r"\frac{|\lambda M_{z,Ed} + e_y N_{Ed}|}{M_{z,Rd}} \le 1")
         if 3 in klassen_:
-            p.ansatz(linear, titel="Klasse 3, (54): elastisch, bis die erste Faser fliesst – mit "
-                                   "e, wo der Schwerpunkt neben dem Bezugspunkt liegt",
+            p.ansatz(linear, titel=T("Klasse 3, (54): elastisch, bis die erste Faser fliesst – "
+                                     "mit e, wo der Schwerpunkt neben dem Bezugspunkt liegt"),
                      referenz=wd.REFERENZ_54, name=LINEAR)
         if 4 in klassen_:
-            p.ansatz(linear, titel="Klasse 4, (60) als Widerstände: am wirksamen Querschnitt, "
-                                   "e vom Schwerpunkt seiner Fläche bei Druck",
+            p.ansatz(linear, titel=T("Klasse 4, (60) als Widerstände: am wirksamen Querschnitt, e"
+                                     " vom Schwerpunkt seiner Fläche bei Druck"),
                      referenz=wd.REFERENZ_60, name=LINEAR)
 
     def _ein_fall(self, p: Protokoll, werte: Zwischenwerte, sw: Stahlwerte,
                   bezug: Tuple[float, float], fall: Lastfall, x: wd.Fall) -> Fallausgang:
         minderung(p, werte, x.querkraefte, x.abgemindert, self.stahl,
                   referenz=wd.REFERENZ_QUERKRAFT)
-        _, wer = klassen(p, x.zustaende, x.freie, "Bleche im Lastfall")
+        _, wer = klassen(p, x.zustaende, x.freie, T("Bleche im Lastfall"))
         querschnittsklasse(p, werte.zahl("klasse", r"\mathrm{QK}", float(x.klasse), stellen=0),
                            wer)
         N_Ed = werte.kraft("N_Ed", "N_{Ed}", fall.N)
@@ -206,9 +206,9 @@ class StahlBiegungQA(Lastfallnachweis):
                      N_Ed: Wert) -> Fallausgang:
         zug = x.N > 0.0
         if x.klasse == 4:
-            breiten(p, x.wirksam.druck, "Mitwirkende Breiten bei Druck")
+            breiten(p, x.wirksam.druck, T("Mitwirkende Breiten bei Druck"))
             N_Rd = werte.kraft("N_Rd", "N_{Rd}^{-}", -x.wirksam.widerstaende.N_druck)
-            p.wert(N_Rd, titel="Druckwiderstand am wirksamen Querschnitt",
+            p.wert(N_Rd, titel=T("Druckwiderstand am wirksamen Querschnitt"),
                    referenz=wd.REFERENZ_55)
         else:
             w = x.elastisch
@@ -241,8 +241,8 @@ class StahlBiegungQA(Lastfallnachweis):
               "Richtung der Einwirkung zeigt; nachgewiesen wird ihre Probe."))
         M_Rd = probe(p, werte, x.abgemindert.stahl.starr(sw.f).bloecke(pl.linie),
                      [t.name for t in self.stahl.teile], bezug, self.analyse.biegung, pl,
-                     titel="Kräfte im plastischen Zustand – je Teil und Zone, mit f_y je "
-                           "Baustahl", referenz=wd.REFERENZ_PLASTISCH)
+                     titel=T("Kräfte im plastischen Zustand – je Teil und Zone, mit f_y je "
+                             "Baustahl"), referenz=wd.REFERENZ_PLASTISCH)
         return Fallausgang(ausgang=Vergleich(M_Ed, M_Rd),
                            begruendung=T("Plastisch, Klasse {x.klasse}, bei N_Ed = {x_n:.1f} kN.",
                                          x=x, x_n=x.N / 1000.0))
@@ -254,32 +254,33 @@ class StahlBiegungQA(Lastfallnachweis):
         """Der wirksame Querschnitt der Klasse 4: bei Druck und zu jeder Seite, die zaehlt."""
         w = x.wirksam
         p.erklaerung(
-            "Klasse 4: (60) am wirksamen Querschnitt – A_eff und die Verschiebung e_N seines "
-            "Schwerpunkts bei reinem Druck, W_eff bei reiner Biegung zur Seite, die das Moment "
-            "zieht. Bei Zug zählt der ganze Querschnitt.")
+            T("Klasse 4: (60) am wirksamen Querschnitt – A_eff und die Verschiebung e_N seines "
+              "Schwerpunkts bei reinem Druck, W_eff bei reiner Biegung zur Seite, die das Moment "
+              "zieht. Bei Zug zählt der ganze Querschnitt."))
         if x.N < 0.0:
             if w.druck:
-                breiten(p, w.druck, "Mitwirkende Breiten bei Druck")
-            p.wert(werte.flaeche("A_eff", "A_{eff}", w.A_eff * 1e-6, "Wirksame Fläche"),
-                   titel="Wirksame Fläche bei Druck", referenz=wd.REFERENZ_55)
+                breiten(p, w.druck, T("Mitwirkende Breiten bei Druck"))
+            p.wert(werte.flaeche("A_eff", "A_{eff}", w.A_eff * 1e-6, T("Wirksame Fläche")),
+                   titel=T("Wirksame Fläche bei Druck"), referenz=wd.REFERENZ_55)
             mitte = w.widerstaende.druck
             for achse, i in (("y", 0), ("z", 1)):
                 e_N = mitte[i] - bezug[i]
                 if abs(e_N) > 1e-6:
                     p.wert(werte.laenge(f"e_N{achse}", f"e_{{N,{achse}}}", e_N * 1e-3),
-                           titel=f"Verschiebung des Schwerpunkts in {achse}")
+                           titel=T("Verschiebung des Schwerpunkts in {achse}", achse=achse))
         for seite in self._seiten(x):
             g = w.biegung[seite]
             if g.breiten:
-                breiten(p, g.breiten, f"Mitwirkende Breiten bei Biegung, {seite.beschriftung}")
+                breiten(p, g.breiten, T("Mitwirkende Breiten bei Biegung, {seite.beschriftung}",
+                                        seite=seite))
             kurz = seite.value
             I = werte.wert(f"I_eff_{kurz}", r"I_{eff}", Groesse.aus_si(g.I * 1e-12, MIO_MM4),
-                           beschreibung="Wirksames Trägheitsmoment")
-            z = werte.laenge(f"z_{kurz}", "z", g.abstand * 1e-3, "Weiteste Faser")
+                           beschreibung=T("Wirksames Trägheitsmoment"))
+            z = werte.laenge(f"z_{kurz}", "z", g.abstand * 1e-3, T("Weiteste Faser"))
             W = werte.wert(f"W_eff_{kurz}", r"W_{eff}", Groesse.aus_si(g.I / g.abstand * 1e-9, CM3),
-                           beschreibung="Wirksames Widerstandsmoment")
+                           beschreibung=T("Wirksames Widerstandsmoment"))
             p.formel(W, r"\frac{@I}{@z}", {"I": I, "z": z},
-                     titel=f"Wirksames Widerstandsmoment, {seite.beschriftung}",
+                     titel=T("Wirksames Widerstandsmoment, {seite.beschriftung}", seite=seite),
                      name=WIDERSTANDSMOMENT)
             vorlage, eingaben = sw.formel(g.gruppe, "@W")
             p.formel(werte.moment(f"M_eff_{kurz}", rf"M_{{{_achse(seite)},Rd}}^{{{seite.zeichen}}}",
@@ -319,7 +320,7 @@ class StahlBiegungQA(Lastfallnachweis):
                                              "{if_vier_else}.",
                                              x=x, if_vier_else='(60)' if vier else '(54)'))
         p.gleichung(rf"{links} = 1 \quad\Rightarrow\quad \lambda = {fest(faktor, 3)}",
-                    titel="Wie weit das Moment wachsen darf", referenz=referenz)
+                    titel=T("Wie weit das Moment wachsen darf"), referenz=referenz)
         M_Rd = richtungswiderstand(p, werte, M_Ed, faktor)
         return Fallausgang(ausgang=Vergleich(M_Ed, M_Rd),
                            begruendung=T("Klasse {x.klasse}, {if_vier_else}, bei N_Ed = {x_n:.1f}"
@@ -338,19 +339,22 @@ def minderung(p: Protokoll, werte: Zwischenwerte, kraefte: Sequence[wd.Querkraft
         V_Ed = werte.kraft(f"{kurz}_Ed", q.symbol("Ed"), abs(q.V_Ed), T("Querkraft, Betrag"))
         V_Rd = werte.kraft(f"{kurz}_Rd", q.symbol("Rd"), q.V_Rd, T("Querkraftwiderstand"))
         if q.gewicht == 0.0:
-            p.text(f"{q.name.capitalize()}: {V_Ed.formatiert()} kN ≤ 0.5 · "
-                   f"{V_Rd.formatiert()} kN – sie mindert nichts.")
+            p.text(T("{querkraft}: {V_Ed} kN ≤ 0.5 · {V_Rd} kN – sie mindert nichts.",
+                     querkraft=satzanfang(q.name), V_Ed=V_Ed.formatiert(),
+                     V_Rd=V_Rd.formatiert()))
             continue
         p.formel(werte.zahl(f"rho_{kurz}", rf"\rho_{{{q.richtung}}}" if not q.resultierend
                             else r"\rho", q.gewicht),
                  r"\left(\frac{@V}{@R}\right)^2", {"V": V_Ed, "R": V_Rd},
-                 titel=f"{q.name.capitalize()} über der Hälfte von V_Rd: was die Bleche, in "
-                       f"denen sie steht, für Normalkraft und Biegung verlieren",
+                 titel=T("{querkraft} über der Hälfte von V_Rd: was die Bleche, in denen "
+                         "sie steht, für Normalkraft und Biegung verlieren",
+                         querkraft=satzanfang(q.name)),
                  referenz=referenz, name="Minderung durch grosse Querkraft")
     if abgemindert.weg:
-        namen = sorted({f"{stahl.teile[i].flaeche.name}: {blech}" for i, blech in abgemindert.weg})
-        p.text("Gemindert: " + ", ".join(namen) + ". Ein Teil eines Blechs zählt mit "
-               "1 − ρ; in den Tabellen steht, was die Querkraft nimmt, mit negativer Kraft.")
+        namen = sorted({verbunden((stahl.teile[i].flaeche.name, blech), ": ")
+                        for i, blech in abgemindert.weg})
+        p.text(T("Gemindert: {namen}. Ein Teil eines Blechs zählt mit 1 − ρ; in den Tabellen "
+                 "steht, was die Querkraft nimmt, mit negativer Kraft.", namen=verbunden(namen, ", ")))
         p.annahme(T("Dieselbe Minderung für jedes Profil und jede Richtung, auch für die "
                     "Normalkraft, und in den Klassen 3 und 4 statt der Vergleichsspannung – nach "
                     "Vorgabe, nicht nachgeschlagen."))
@@ -367,22 +371,24 @@ def krafttabelle(p: Protokoll, werte: Zwischenwerte, bloecke: Sequence[Block],
     Teilverduebelung zwei, mit derselben Zugrichtung.
     """
     n = linien[0][1].n
-    richtung = (f"Zugrichtung n = ({n[0]:.3f}; {n[1]:.3f}), "
-                f"{math.degrees(math.atan2(n[1], n[0])):.1f}° gegen die y-Achse")
+    richtung = (T("Zugrichtung n = ({n[0]:.3f}; {n[1]:.3f}), {winkel:.1f}° gegen die y-Achse",
+                  n=n, winkel=math.degrees(math.atan2(n[1], n[0]))))
     if len(linien) == 1:
-        p.text(f"Nulllinie: {richtung}; gezogen ist, wo n_y y + n_z z > {linien[0][1].v:.1f} mm.")
+        p.text(T("Nulllinie: {richtung}; gezogen ist, wo n_y y + n_z z > {linien[0][1].v:.1f} mm.",
+                 richtung=richtung, linien=linien))
     else:
-        p.text(f"Nulllinien, beide mit {richtung}: " + "; ".join(
-            f"{wo} gezogen, wo n_y y + n_z z > {l.v:.1f} mm" for wo, l in linien) + ".")
+        p.text(T("Nulllinien, beide mit {richtung}: {linien}.", richtung=richtung, linien=verbunden(
+            [T("{wo} gezogen, wo n_y y + n_z z > {v:.1f} mm", wo=wo, v=l.v) for wo, l in linien],
+            "; ")))
     p.tabelle(
         kopf=[T("Teil"), T("Zone"), Mathe(r"F\ [\mathrm{kN}]"), Mathe(r"y\ [\mathrm{mm}]"),
               Mathe(r"z\ [\mathrm{mm}]")],
-        zeilen=[[f"{namen[b.teil]}{', ' + b.was if b.was else ''}", b.zone,
+        zeilen=[[verbunden((namen[b.teil], b.was), ", ") if b.was else namen[b.teil], b.zone,
                  Mathe(fest(b.F / 1e3, 1)), Mathe(fest(b.punkt[0], 1)),
                  Mathe(fest(b.punkt[1], 1))] for b in bloecke],
         titel=titel, ausrichtung="llrrr")
     p.formel(werte.kraft("N_int", "N_{Rd}", sum(b.F for b in bloecke)), r"\sum F_i", {},
-             titel="Probe: Normalkraft")
+             titel=T("Probe: Normalkraft"))
 
 
 def momentsummen(bloecke: Sequence[Block], bezug: Tuple[float, float]) -> Dict[str, float]:
@@ -410,15 +416,17 @@ def probe(p: Protokoll, werte: Zwischenwerte, bloecke: Sequence[Block], namen: S
     momente = {}
     for achse, M in biegung.momente(summen["y"], summen["z"]):
         momente[achse] = werte.moment(f"M_{achse}_int", f"M_{{{achse},Rd}}", M)
-        p.formel(momente[achse], MOMENT_UM[achse], {}, titel=f"Probe: Moment um {achse}")
+        p.formel(momente[achse], MOMENT_UM[achse], {}, titel=T("Probe: Moment um {achse}",
+                                                               achse=achse))
     M_Rd = werte.moment("M_Rd", symbol, biegung.betrag(pl.M_y, pl.M_z) / 1e3)
     if biegung.einachsig:
         if abs(pl.M_z) > 1e-3 * max(abs(pl.M_y), 1.0):
-            p.text(f"Einachsig: nachgewiesen wird M_y. Das M_z = {pl.M_z / 1e6:.1f} kNm, das "
-                   f"der unsymmetrische Querschnitt dabei weckt, wird übergangen.")
+            p.text(T("Einachsig: nachgewiesen wird M_y. Das M_z = {pl_m_z:.1f} kNm, das der "
+                     "unsymmetrische Querschnitt dabei weckt, wird übergangen.",
+                     pl_m_z=pl.M_z / 1000000.0))
     else:
         p.formel(M_Rd, r"\sqrt{@My^{2} + @Mz^{2}}", {"My": momente["y"], "Mz": momente["z"]},
-                 titel="Widerstand in der Richtung der Einwirkung", referenz=referenz)
+                 titel=T("Widerstand in der Richtung der Einwirkung"), referenz=referenz)
     return M_Rd
 
 
@@ -463,9 +471,9 @@ class StahlQuerkraftQA(Lastfallnachweis):
     def pruefe(self, e: Eingaben, p: Protokoll):
         p.titel(self.langname)
         p.erklaerung(
-            "Je Richtung die Querkraft gegen den Widerstand der Profile aus den Kennzahlen. "
-            "In einem Querschnitt aus Rundrohren zählt die Resultierende: ein Rundrohr trägt "
-            "in jeder Richtung gleich.")
+            T("Je Richtung die Querkraft gegen den Widerstand der Profile aus den Kennzahlen. In "
+              "einem Querschnitt aus Rundrohren zählt die Resultierende: ein Rundrohr trägt in "
+              "jeder Richtung gleich."))
         return self.je_fall(p, lambda fall, werte: self._ein_fall(p, werte, e, fall))
 
     def _ein_fall(self, p: Protokoll, werte: Zwischenwerte, e: Eingaben,
@@ -479,13 +487,13 @@ class StahlQuerkraftQA(Lastfallnachweis):
                      {"Vy": werte.kraft("V_y_Ed", "V_{y,Ed}",
                                         self.analyse.biegung.querkraft_y(fall.V_y)),
                       "Vz": werte.kraft("V_z_Ed", "V_{z,Ed}", fall.V_z)},
-                     titel="Resultierende Querkraft im Rundrohr")
+                     titel=T("Resultierende Querkraft im Rundrohr"))
         massgebend: Optional[Vergleich] = None
         for q in (q for q in kraefte if q.V_Ed != 0.0):
             kurz = "V" if q.resultierend else f"V_{q.richtung}"
             v = Vergleich(werte.kraft(f"{kurz}_Ed_betrag", q.symbol("Ed"), abs(q.V_Ed)),
                           werte.kraft(f"{kurz}_Rd", q.symbol("Rd"), q.V_Rd))
-            v.bedingung(p, titel=q.name.capitalize())
+            v.bedingung(p, titel=satzanfang(q.name))
             if massgebend is None or v.grad < massgebend.grad:
                 massgebend = v
         return Fallausgang(ausgang=massgebend, begruendung=T("Je Richtung gegen V_Rd der Profile."))

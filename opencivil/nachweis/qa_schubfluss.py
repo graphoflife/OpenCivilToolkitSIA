@@ -159,8 +159,8 @@ def zustaende(ebenen: FesteNulllinie, fall: Schubflussfall) -> Union[Zustaende, 
         zweite = ebenen.zu_kraeften(fall.N, M_1)
         if zweite is not None and not zweite.verfehlt:
             return Zustaende(fall.M, M_1, erste, zweite, zurueck)
-    return ("Neben M gibt es keine Gleichgewichtslage mehr: der Querschnitt nimmt N und M "
-            "gerade noch auf.")
+    return (T("Neben M gibt es keine Gleichgewichtslage mehr: der Querschnitt nimmt N und M "
+              "gerade noch auf."))
 
 
 def teilquerschnitt(q: Querschnitt, herkunft: Sequence[Bewehrungselement],
@@ -246,21 +246,21 @@ class SchubflussQA(Prozedur):
                             referenz=VORGABE)))
         ausgaben = list(self.breiten.values()) + [d for z in self.zeilen for d in (z.v, z.tau)]
         super().__init__(basis, ausgaben=ausgaben, bezuege=analyse.grundbezuege(),
-                         titel=f"Schubfluss – {analyse.name}", abschnitt=analyse.abschnitt)
+                         titel=T("Schubfluss – {analyse.name}", analyse=analyse), abschnitt=analyse.abschnitt)
 
     # -- Rechnen ------------------------------------------------------------
 
     def rechne(self, e: Eingaben, p: Protokoll) -> Ausfuehrung:
         p.titel(T("Schubfluss"))
         p.erklaerung(
-            "Wächst das Moment längs des Bauteils, wächst auch die Kraft im Teil, den ein "
-            "Schnitt abtrennt. Was sie auf einer Länge Δx gewinnt, kommt durch den Schnitt: "
-            "der Schubfluss v = ΔF′/Δx, mit ΔM = V·Δx. F′ ist die Kraft im abgetrennten Teil, "
-            "aus zwei Dehnungsebenen des ganzen Querschnitts – gerissen, mit waagrechter "
-            "Nulllinie und der Rechenwahl des Falls. Elastisch ist das V·S′/I.")
+            T("Wächst das Moment längs des Bauteils, wächst auch die Kraft im Teil, den ein "
+              "Schnitt abtrennt. Was sie auf einer Länge Δx gewinnt, kommt durch den Schnitt: der"
+              " Schubfluss v = ΔF′/Δx, mit ΔM = V·Δx. F′ ist die Kraft im abgetrennten Teil, aus "
+              "zwei Dehnungsebenen des ganzen Querschnitts – gerissen, mit waagrechter Nulllinie "
+              "und der Rechenwahl des Falls. Elastisch ist das V·S′/I."))
         p.ansatz(r"v = \frac{\left|F'(M + \Delta M) - F'(M)\right|}{\Delta x}, \qquad "
                  r"\Delta M = V \cdot \Delta x, \qquad \tau = \frac{v}{b_i}",
-                 titel="Schubfluss aus der Kraft im abgetrennten Teil", referenz=VORGABE,
+                 titel=T("Schubfluss aus der Kraft im abgetrennten Teil"), referenz=VORGABE,
                  name="Schubfluss im Schnitt")
         p.annahme(T("Δx = 10 mm, ΔM mit dem Vorzeichen von M, ohne Moment positiv; ohne "
                     "Gleichgewichtslage bei M + ΔM der Schritt zurück (nach Vorgabe, nicht "
@@ -281,11 +281,12 @@ class SchubflussQA(Prozedur):
         breiten = {s.kennung: belegen(self.breiten[s.kennung], a.breite * _MM)
                    for s, a in self.getrennt}
         for s, _ in self.getrennt:
-            p.wert(breiten[s.kennung], titel=f"{s.name}: so lang trennt er Material von Material")
+            p.wert(breiten[s.kennung], titel=T("{s.name}: so lang trennt er Material von Material",
+                                               s=s))
         # Je Rechenwahl einmal der Querschnitt, seine Ebenen und die abgetrennten Teile.
         gerechnet: Dict[Rechenwahl, tuple] = {}
         dx = werte.laenge("dx", r"\Delta x", DX,
-                          "Abstand der beiden Zustände längs des Bauteils, nach Vorgabe")
+                          T("Abstand der beiden Zustände längs des Bauteils, nach Vorgabe"))
         for fall in self.faelle:
             if fall.wahl not in gerechnet:
                 q, herkunft, staehle = self.analyse.querschnitt(e.si_nach_id(), fall.wahl)
@@ -307,29 +308,29 @@ class SchubflussQA(Prozedur):
         p.text(f"N = {fest(fall.N / 1e3, 1)} kN, V_z = {fest(fall.V / 1e3, 1)} kN, "
                f"M_y = {fest(fall.M / 1e3, 1)} kNm.".replace("-", "−"))
         if fall.V == 0.0:
-            p.text("Ohne Querkraft ändert sich das Moment längs des Bauteils nicht: "
-                   "v = 0 in jedem Schnitt.")
+            p.text(T("Ohne Querkraft ändert sich das Moment längs des Bauteils nicht: v = 0 in "
+                     "jedem Schnitt."))
             for z in zeilen:
                 belegen(z.v, 0.0)
                 belegen(z.tau, 0.0)
             return None
         stand = zustaende(ebenen, fall)
         if isinstance(stand, str):
-            p.text(f"{stand.rstrip('.')} → kein Schubfluss.")
+            p.text(T("{stand_rstrip} → kein Schubfluss.", stand_rstrip=stand.rstrip('.')))
             for z in zeilen:
                 belegen(z.v, math.nan)
                 belegen(z.tau, math.nan)
             return stand
         dM = werte.moment(f"{k}.dM", r"\Delta M", abs(stand.M_1 - stand.M_0),
-                          "Zuwachs des Moments über Δx")
+                          T("Zuwachs des Moments über Δx"))
         p.formel(dM, r"@V \cdot @dx",
-                 {"V": werte.kraft(f"{k}.V", "V_z", abs(fall.V), "Querkraft des Falls"),
+                 {"V": werte.kraft(f"{k}.V", "V_z", abs(fall.V), T("Querkraft des Falls")),
                   "dx": dx},
-                 titel="Das Moment ändert sich über Δx um", referenz=VORGABE,
+                 titel=T("Das Moment ändert sich über Δx um"), referenz=VORGABE,
                  name="Zuwachs des Moments über Δx")
         if stand.zurueck:
-            p.text("Bei M + ΔM gibt es keine Gleichgewichtslage mehr: verglichen wird mit "
-                   "M − ΔM.")
+            p.text(T("Bei M + ΔM gibt es keine Gleichgewichtslage mehr: verglichen wird mit M − "
+                     "ΔM."))
         p.tabelle(
             kopf=[T("Ebene"), Mathe(r"M_y\ [\mathrm{kNm}]"), Mathe(r"\varepsilon_m\ [‰]"),
                   Mathe(r"\chi\ [\mathrm{1/km}]")],
@@ -339,7 +340,7 @@ class SchubflussQA(Prozedur):
                         ("M", stand.M_0, stand.ebene_0),
                         (r"M - \Delta M" if stand.zurueck else r"M + \Delta M", stand.M_1,
                          stand.ebene_1))],
-            titel="Die beiden Dehnungsebenen – ε_m im Schwerpunkt, χ positiv mit Zug unten",
+            titel=T("Die beiden Dehnungsebenen – ε_m im Schwerpunkt, χ positiv mit Zug unten"),
             ausrichtung="lrrr")
         for z, (s, a), (teil, staebe) in zip(zeilen, self.getrennt, teile):
             p.text(f"{s.name} trennt ab: "
@@ -349,13 +350,13 @@ class SchubflussQA(Prozedur):
             v = belegen(z.v, abs(F_1 - F_0) / DX)
             p.formel(v, r"\frac{\left|@F_1 - @F_0\right|}{@dx}",
                      {"F_1": werte.kraft(f"{s.kennung}.{k}.F_1", "F'_1", F_1, stellen=2,
-                                         beschreibung="Kraft im abgetrennten Teil daneben, "
-                                                      "Zug positiv"),
+                                         beschreibung=T("Kraft im abgetrennten Teil daneben, Zug "
+                                                        "positiv")),
                       "F_0": werte.kraft(f"{s.kennung}.{k}.F_0", "F'_0", F_0, stellen=2,
-                                         beschreibung="Kraft im abgetrennten Teil bei M, "
-                                                      "Zug positiv"),
+                                         beschreibung=T("Kraft im abgetrennten Teil bei M, Zug "
+                                                        "positiv")),
                       "dx": dx},
-                     titel="Schubfluss – die Kraft im abgetrennten Teil bei M und daneben",
+                     titel=T("Schubfluss – die Kraft im abgetrennten Teil bei M und daneben"),
                      name="Schubfluss im Schnitt")
             p.formel(belegen(z.tau, abs(F_1 - F_0) / DX / (a.breite * _MM)), r"\frac{@v}{@b}",
                      {"v": v, "b": breiten[s.kennung]},

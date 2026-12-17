@@ -37,6 +37,8 @@ from __future__ import annotations
 import math
 from typing import Callable, Optional, Protocol, Tuple, TypeVar
 
+from opencivil.core.sprache import T
+
 #: Hoechstzahl der Schritte einer Suche. Erreicht wird sie nicht: abgebrochen
 #: wird an der Schranke. Die Zahl steht nur da, damit keine Schleife ewig
 #: laeuft.
@@ -81,7 +83,7 @@ class Halbieren:
 
     vom_letzten = False
     auch_bei_sprung = True
-    wie = "durch Halbieren"
+    wie = T("durch Halbieren")
 
     def finde(self, f: Callable[[float], Wert], unten: float, oben: float, schranke: float,
               f_unten: Wert = None, f_oben: Wert = None) -> Wert:
@@ -126,8 +128,8 @@ class Illinois:
     (:data:`ILLINOIS_VON_VORN`).
     """
 
-    wie = ("mit dem Illinois-Verfahren, einer Sekante, die abwechselnd von beiden "
-           "Seiten herankommt")
+    wie = T("mit dem Illinois-Verfahren, einer Sekante, die abwechselnd von beiden "
+            "Seiten herankommt")
 
     def __init__(self, *, auch_bei_sprung: bool = False, vom_letzten: bool = True) -> None:
         self.auch_bei_sprung = auch_bei_sprung

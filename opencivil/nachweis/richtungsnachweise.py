@@ -82,7 +82,7 @@ class Richtungsnachweis(Teilnachweis):
             p.titel(seite.beschriftung, ebene=3)
             erg = eine_seite(seite)
             if erg is None:
-                p.text("Keine Bewehrung auf der gezogenen Seite → kein Nachweis.")
+                p.text(T("Keine Bewehrung auf der gezogenen Seite → kein Nachweis."))
             return erg
 
         return self.je_teil(p, self.analyse.zugseiten, ein_teil)
@@ -94,7 +94,7 @@ class Richtungsnachweis(Teilnachweis):
 class DuktilitaetQA(Richtungsnachweis):
     """``x/d <= k * 435 N/mm^2 / f_yd`` bei reiner Biegung, je Richtung."""
 
-    THEMA = "Duktilität je Richtung"
+    THEMA = T("Duktilität je Richtung")
     LANGNAME = T("Duktilität")
     ART = "x/d"
 
@@ -112,14 +112,12 @@ class DuktilitaetQA(Richtungsnachweis):
     def pruefe(self, e: Eingaben, p: Protokoll):
         q, _ = self.analyse.interaktion(e)
         p.erklaerung(
-            "Ein Querschnitt kann Schnittgrössen umlagern, wenn die Bewehrung "
-            "fliesst, bevor der Beton bricht – dann ist die Druckzone klein. "
-            "Gemessen wird das an x/d bei reiner Biegung: x ist der Abstand der "
-            "Nulllinie vom gedrücktesten Betonpunkt, d der des Schwerpunkts der "
-            "Zugbewehrung, beide senkrecht zur Nulllinie. Zur Zugbewehrung "
-            "zählen die gedehnten Stäbe auf der gezogenen Seite des "
-            "Schwerpunkts; liegen dort verschiedene Stähle, gilt die Grenze des "
-            "festesten.")
+            T("Ein Querschnitt kann Schnittgrössen umlagern, wenn die Bewehrung fliesst, bevor "
+              "der Beton bricht – dann ist die Druckzone klein. Gemessen wird das an x/d bei "
+              "reiner Biegung: x ist der Abstand der Nulllinie vom gedrücktesten Betonpunkt, d "
+              "der des Schwerpunkts der Zugbewehrung, beide senkrecht zur Nulllinie. Zur "
+              "Zugbewehrung zählen die gedehnten Stäbe auf der gezogenen Seite des Schwerpunkts; "
+              "liegen dort verschiedene Stähle, gilt die Grenze des festesten."))
         duktilitaet.protokoll_bedingung(p, self.beiwert)
         f_ck = max((self.analyse.kennwert(e, s, "f_ck") for s in self.analyse.baustoffe
                     if s.art is Baustoffart.BETON), default=0.0)
@@ -148,7 +146,7 @@ class DuktilitaetQA(Richtungsnachweis):
             v = Vergleich(x_d, g)
             p.formel(x_d, r"\frac{@x}{@d}",
                      {"x": werte.laenge("x", "x", x), "d": werte.laenge("d", "d", d)},
-                     titel="Bezogene Druckzonenhöhe bei reiner Biegung",
+                     titel=T("Bezogene Druckzonenhöhe bei reiner Biegung"),
                      nachsatz=vergleich(r"\le", angabe(g), v.erfuellt))
             v.zeile(p, d_grad)
             return Fallausgang(ausgang=v,
@@ -160,7 +158,7 @@ class DuktilitaetQA(Richtungsnachweis):
 class SproedesVersagenQA(Richtungsnachweis):
     """``M_Rd(N = 0) >= M_Riss`` je Richtung."""
 
-    THEMA = "Sprödes Versagen je Richtung"
+    THEMA = T("Sprödes Versagen je Richtung")
     LANGNAME = T("Sprödes Versagen")
     ART = T("Riss")
 
@@ -177,12 +175,10 @@ class SproedesVersagenQA(Richtungsnachweis):
     def pruefe(self, e: Eingaben, p: Protokoll):
         q, _ = self.analyse.interaktion(e)
         p.erklaerung(
-            "Ein zu schwach bewehrter Querschnitt reisst und versagt im selben "
-            "Augenblick. Darum muss der bewehrte Querschnitt mehr tragen als der "
-            "unbewehrte im Augenblick des Risses: M_Rd bei N = 0 mindestens das "
-            "Rissmoment. Das Rissmoment gehört dem ungerissenen "
-            "Bruttoquerschnitt; bei unsymmetrischer Form mit dem "
-            "Deviationsmoment.")
+            T("Ein zu schwach bewehrter Querschnitt reisst und versagt im selben Augenblick. "
+              "Darum muss der bewehrte Querschnitt mehr tragen als der unbewehrte im Augenblick "
+              "des Risses: M_Rd bei N = 0 mindestens das Rissmoment. Das Rissmoment gehört dem "
+              "ungerissenen Bruttoquerschnitt; bei unsymmetrischer Form mit dem Deviationsmoment."))
         protokoll_spannung_ungerissen(p, self.analyse.biegung)
         p.ansatz(r"M_{Rd}(N = 0) \ge M_{Riss} = f_{ct,eff} \cdot W",
                  titel=T("Sprödes Versagen"), referenz=SproedesVersagen.REFERENZ,
@@ -204,7 +200,7 @@ class SproedesVersagenQA(Richtungsnachweis):
                                           referenz=SproedesVersagen.REFERENZ)
             M_Rd_si = self.analyse.biegung.betrag(punkt.M_y, punkt.M_z)
             M_Rd = werte.moment("M_Rd", "M_{Rd}", M_Rd_si)
-            p.wert(M_Rd, titel="Biegewiderstand bei N = 0 in dieser Richtung")
+            p.wert(M_Rd, titel=T("Biegewiderstand bei N = 0 in dieser Richtung"))
             v = Vergleich(M_Riss, M_Rd)
             v.zeile(p, d_grad)
             return Fallausgang(ausgang=v, begruendung=T("M_Rd bei N = 0 gegen das Rissmoment."))

@@ -35,4 +35,16 @@ SAETZE: Dict[str, str] = {
     "{satz} – benötigt für {pfad}": "{satz} – necessario per {pfad}",
     "Damit weitergerechnet werden kann, werden gebraucht:":
         "Per proseguire [Berechnung:il] servono:",
+    "PDF erzeugt mit {maschine}: {pfad}": "PDF creato con {maschine}: {pfad}",
+    "LaTeX geschrieben: {pfad} ({meldung})": "LaTeX scritto: {pfad} ({meldung})",
+    (
+        "keine TeX-Maschine gefunden (gesucht wurde nach {maschinen}); das .tex lässt sich "
+        "unverändert in Overleaf einfügen"):
+        (
+            "nessun motore TeX trovato (cercati: {maschinen}); il .tex si può incollare così com’è"
+            " in Overleaf"),
+    "{name} nicht ausführbar: {fehler}": "{name} non eseguibile: {fehler}",
+    "{name} lieferte kein PDF: {zeile}": "{name} non ha prodotto alcun PDF: {zeile}",
+    "{name} lieferte kein PDF: keine Ausgabe": "{name} non ha prodotto alcun PDF: nessun output",
+    "PDF war nicht verlangt.": "Nessun PDF era richiesto.",
 }

@@ -1,5 +1,5 @@
 ---
-erzeugt: 994580daad19
+erzeugt: 98ce812ca8dd
 art: modul
 tags: [modul]
 ---
@@ -76,7 +76,7 @@ Funktion springt: die Stelle haengt nur am Fenster.
 
 - `vom_letzten = False`
 - `auch_bei_sprung = True`
-- `wie = 'durch Halbieren'`
+- `wie = T('durch Halbieren')`
 
 #### Halbieren.finde
 
@@ -113,7 +113,7 @@ Ohne `vom_letzten` sucht es jede Frage im ganzen Fenster: langsamer als
 von der letzten Stelle aus, aber die Antwort haengt allein an der Frage
 ([[opencivil.core.suche#Konstanten|ILLINOIS_VON_VORN]]).
 
-- `wie = 'mit dem Illinois-Verfahren, einer Sekante, die abwechselnd von beide…`
+- `wie = T('mit dem Illinois-Verfahren, einer Sekante, die abwechselnd von bei…`
 
 #### Illinois.finde
 
@@ -210,6 +210,10 @@ gefundenen Ebene: dort ist das Fenster in wenigen Schritten eng.
 - `HALBIEREN = Halbieren()` – Die beiden Suchen, wie sie meist gebraucht werden. Ohne eigenen Zustand – wo eine Suche bei der zuletzt gefundenen Stelle anfaengt, merkt sich die Stelle, wer sucht.
 - `ILLINOIS = Illinois()`
 - `ILLINOIS_VON_VORN = Illinois(vom_letzten=False)` – Illinois ohne Gedaechtnis: jede Suche im ganzen Fenster – fuer einen Loeser, der viele Fragen beantwortet und dessen Antworten nicht an ihrer Reihenfolge haengen sollen.
+
+## Braucht
+
+- [[opencivil.core.sprache]]
 
 ## Gebraucht von
 

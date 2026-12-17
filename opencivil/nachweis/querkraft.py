@@ -127,7 +127,7 @@ def protokoll_hoehen(p: Protokoll, werte: Zwischenwerte, e: Eingaben,
                  groesse_aus_si_d_mm=Groesse.aus_si(d / 6.0, MM).formatiert(1)))
     if d_v < d:
         p.formel(wirksam, "@d - @e", {"d": hoehe, "e": einlage},
-                 titel="Wirksame Höhe, um die Einlage vermindert", referenz=REFERENZ_EINLAGE)
+                 titel=T("Wirksame Höhe, um die Einlage vermindert"), referenz=REFERENZ_EINLAGE)
     else:
         p.formel(wirksam, "@d", {"d": hoehe}, titel=T("Wirksame Höhe (Einlage nicht massgebend)"),
                  referenz=REFERENZ_EINLAGE, name="Wirksame Höhe ohne Abzug")
@@ -136,7 +136,8 @@ def protokoll_hoehen(p: Protokoll, werte: Zwischenwerte, e: Eingaben,
 
 def _ohne_zugbewehrung(M_Ed: float) -> str:
     """Die Begruendung, wenn die gezogene Seite keinen Stahl hat -- fuer beide Ansaetze."""
-    return f"Zugseite ({Zugseite.aus_moment(M_Ed).value}) ohne Bewehrung → kein d, V_Rd = 0."
+    return T("Zugseite ({zugseite_aus_moment_m_ed}) ohne Bewehrung → kein d, V_Rd = 0.",
+             zugseite_aus_moment_m_ed=Zugseite.aus_moment(M_Ed).value)
 
 
 @dataclass(frozen=True)
@@ -254,7 +255,8 @@ class Querkraft(Teilnachweis):
             ausgaben=list(self.d_ausnutzung.values()) + list(self.d_v_rd.values()),
             bezuege=self.bezuege_ohne_faelle + self._fallbezuege(),
             befunde=self._befunde(),
-            titel=f"Querkraftnachweis {richtung.beschriftung} – {querschnitt.name}",
+            titel=T("Querkraftnachweis {richtung.beschriftung} – {querschnitt.name}",
+                    richtung=richtung, querschnitt=querschnitt),
             referenz=self.REFERENZ,
             # Der Nachweis gehoert zu seiner Platte. Ohne diese Angabe stuende
             # er unter der Ueberschrift, die zufaellig zuletzt offen war -- und

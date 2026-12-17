@@ -1,5 +1,5 @@
 ---
-erzeugt: 17087795d826
+erzeugt: 45bc54fc6d95
 art: modul
 tags: [modul]
 ---
@@ -166,10 +166,10 @@ def _zweiachsig(self, teile: Dict[str, Tuple[Wert, Wert, Wert]]) -> None
 ## Konstanten
 
 - `REFERENZ = 'SIA 264:2014, 5.3'`
-- `ERKLAERUNG = 'Die Stütze hat den gezeichneten Querschnitt und ist an ihren Enden s…`
-- `ANNAHME = f'Doppelsymmetrisch heisst: je Werkstoff liegt der Schwerpunkt höchst…`
+- `ERKLAERUNG = T('Die Stütze hat den gezeichneten Querschnitt und ist an ihren Enden…`
+- `ANNAHME = T('Doppelsymmetrisch heisst: je Werkstoff liegt der Schwerpunkt höchs…`
 - `ANSATZ_ROHR = 'N_{pl,Rd} = A_a\\, f_{yd} + A_c\\, 1.0\\, f_{cd} + A_s\\, f_{sd}'` – (14) im gefuellten Rohr, mit 1.0 statt 0.85 (5.3.2.5) – eine eigene Formel.
-- `NAME_ROHR = 'Plastischer Normalkraftwiderstand eines gefüllten Rohrs'`
+- `NAME_ROHR = T('Plastischer Normalkraftwiderstand eines gefüllten Rohrs')`
 - `NICHT_GEDRUECKT = T('Nicht gedrückt: die Stütze knickt nicht. Biegung allein weist die …` – Was ein Fall ohne Druck sagt.
 - `_KUERZEL = {Baustoffart.BAUSTAHL: 'a', Baustoffart.BETON: 'c', Baustoffart.BETON…` – Das Kuerzel je Art, an den Zeichen der Gruppen: A_a, I_c, E_s.
 

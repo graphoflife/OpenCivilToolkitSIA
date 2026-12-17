@@ -191,8 +191,8 @@ def bezuege_vereinen(*listen: Sequence[Eingabebezug]) -> List[Eingabebezug]:
                 heraus.append(b)
             elif vorhanden[b.name] != b.wert_id:
                 raise ValueError(
-                    f"Die Eingabe '{b.name}' steht einmal als {vorhanden[b.name]} "
-                    f"und einmal als {b.wert_id} da.")
+                    T("Die Eingabe '{b.name}' steht einmal als {vorhanden_b_name} und einmal als "
+                      "{b.wert_id} da.", b=b, vorhanden_b_name=vorhanden[b.name]))
     return heraus
 
 
@@ -320,11 +320,10 @@ def protokoll_gesetze(p: Protokoll, wahl: Rechenwahl, e: Eingaben, basis: str, *
     g = gesetze(wahl, Betonkennwerte.aus_eingaben(e, wahl, beton))
     if wahl.art is Rechenart.HANDRECHNUNG:
         p.erklaerung(
-            "Mit der Handrechnung rechnet der Querschnitt wie die Resistenzlinie "
-            "aus Handrechnung: der Beton als Spannungsblock, die gedrückte "
-            "Bewehrung weggelassen, die Bewehrung jeder Seite zu einer Lage in "
-            "ihrem Schwerpunkt zusammengefasst, und der Beton auch dort gezählt, "
-            "wo der Stahl liegt.")
+            T("Mit der Handrechnung rechnet der Querschnitt wie die Resistenzlinie aus "
+              "Handrechnung: der Beton als Spannungsblock, die gedrückte Bewehrung weggelassen, "
+              "die Bewehrung jeder Seite zu einer Lage in ihrem Schwerpunkt zusammengefasst, und "
+              "der Beton auch dort gezählt, wo der Stahl liegt."))
     werte = {rolle: e[name] for rolle, name in kennwerte(beton, wahl).items()}
     werte["E_c"] = wirksamer_modul_wert(werte["E_c"], wahl.kriechzahl, basis)
     g.beton.protokoll(p, werte, titel=titel, basis=basis)
@@ -358,7 +357,8 @@ def protokoll_gesetze_nach_wahl(p: Protokoll, e: Eingaben, analyse: Querschnitts
         if stoff.art is Baustoffart.BETON:
             if wahl.art_von(stoff).mit_kriechzahl:
                 protokoll_wirksamer_modul(p, werte["E_c"], phi, unter,
-                                          titel=f"Wirksamer Elastizitätsmodul {stoff.name}")
+                                          titel=T("Wirksamer Elastizitätsmodul {stoff.name}",
+                                                  stoff=stoff))
             werte["E_c"] = wirksamer_modul_wert(werte["E_c"], wahl.kriechzahl, unter)
         werkstoff.gesetz.protokoll(p, werte, titel=f"{titel}, {gruppe.name}", basis=unter)
     analyse.gliedgesetze_protokollieren(p, e, werkstoffe, wahl, basis=basis,

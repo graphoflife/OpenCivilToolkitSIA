@@ -1,5 +1,5 @@
 ---
-erzeugt: 2be84f094cbe
+erzeugt: bd7b50d769a1
 art: modul
 tags: [modul]
 ---
@@ -66,7 +66,7 @@ Zwaengung.
 - `ART = 'SZ'`
 - `KUERZEL = 'SZ'` – Im Zeichen des Erfuellungsgrads, und wie er heisst.
 - `BENENNUNG = T('sprödes Versagen unter Zug')`
-- `EINLEITUNG = 'Unter Zug reisst ein zu schwach bewehrter Querschnitt und versagt im…` – Der erste Satz der Herleitung.
+- `EINLEITUNG = T('Unter Zug reisst ein zu schwach bewehrter Querschnitt und versagt …` – Der erste Satz der Herleitung.
 
 ### Zuglage
 
@@ -139,10 +139,10 @@ class SproedesVersagenZugQA(Zugversagen, Risskraftnachweis)
 Der ganze Querschnitt reisst unter Zug: seine Risskraft gegen Σ A_s·f_yd
 aller Staebe ([[opencivil.nachweis.risskraftnachweis#Risskraftnachweis|Risskraftnachweis]]).
 
-- `AM_QUERSCHNITT = 'Am gezeichneten Querschnitt reisst der ganze Beton, und alle Stäbe z…`
-- `SPANNGLIEDER = f'nicht mitgezählt, weder ihre Vorspannung in N_Riss noch ihr Widerst…`
+- `AM_QUERSCHNITT = T('Am gezeichneten Querschnitt reisst der ganze Beton, und alle Stäbe…`
+- `SPANNGLIEDER = T('nicht mitgezählt, weder ihre Vorspannung in N_Riss noch ihr Widers…`
 - `WIDERSTAND = ('N_Rd', 'N_{Rd}', 'N_Rd')`
-- `TITEL_WIDERSTAND = 'Zugwiderstand der Bewehrung'`
+- `TITEL_WIDERSTAND = T('Zugwiderstand der Bewehrung')`
 - `REFERENZ_WIDERSTAND = Zugversagen.REFERENZ`
 
 #### SproedesVersagenZugQA.glieder

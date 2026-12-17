@@ -1,5 +1,5 @@
 ---
-erzeugt: d55075882cc2
+erzeugt: a0ffc99b1992
 art: modul
 tags: [modul]
 ---
@@ -209,9 +209,9 @@ hierher.
 - `BETON_FAKTOR = 0.85` – Der Umrechnungsfaktor der Betondruckfestigkeit im plastischen Widerstand (5.1.2.1).
 - `_KENNWERTE = {Baustoffart.BAUSTAHL: KENNWERTE, Baustoffart.BETON: ('f_ck', 'gamma_…` – Was je Material gelesen wird, nach seiner Art.
 - `_ANSATZ = {Baustoffart.BAUSTAHL: ('f_{yd} = \\frac{f_y}{\\gamma_a}', 'f_{yd} = …` – Je Art der Teil des Ansatzes, mit und ohne Beiwert.
-- `_ZEICHEN = {Baustoffart.BAUSTAHL: ('f_y in der Dicke der Gruppe', 'γ_a = γ_M1 de…` – Je Art, was in der Tabelle der Festigkeiten `f_k` und `γ` sind.
+- `_ZEICHEN = {Baustoffart.BAUSTAHL: (T('f_y in der Dicke der Gruppe'), T('γ_a = γ_…` – Je Art, was in der Tabelle der Festigkeiten `f_k` und `γ` sind.
 - `SPANNUNG = '\\ [\\mathrm{N}/\\mathrm{mm}^2]'`
-- `MIT_BETA = 'Plastischer Biegewiderstand mit β'` – Wie die Formel mit `β` in der Formelsammlung heisst – in den Kennzahlen und je Lastfall.
+- `MIT_BETA = T('Plastischer Biegewiderstand mit β')` – Wie die Formel mit `β` in der Formelsammlung heisst – in den Kennzahlen und je Lastfall.
 
 ## Braucht
 

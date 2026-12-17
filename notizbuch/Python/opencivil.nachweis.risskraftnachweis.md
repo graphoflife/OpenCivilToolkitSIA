@@ -1,5 +1,5 @@
 ---
-erzeugt: b2cec829b027
+erzeugt: 968daf20bb66
 art: modul
 tags: [modul]
 ---
@@ -69,8 +69,8 @@ def pruefe(self, e: Eingaben, p: Protokoll) -> Ausfuehrung
 
 ## Konstanten
 
-- `RISSAKTIVE_DICKE = 'Die rissaktive Dicke t ist die kleinere Abmessung des umschreibenden…` – Wie dick der gezeichnete Querschnitt unter Zug reisst – im Bericht.
-- `OHNE_BETONSTAHL = 'Ohne Betonstahl → kein Nachweis.'` – Ohne Stab kein Widerstand – im Bericht und als Begruendung.
+- `RISSAKTIVE_DICKE = T('Die rissaktive Dicke t ist die kleinere Abmessung des umschreibend…` – Wie dick der gezeichnete Querschnitt unter Zug reisst – im Bericht.
+- `OHNE_BETONSTAHL = T('Ohne Betonstahl → kein Nachweis.')` – Ohne Stab kein Widerstand – im Bericht und als Begruendung.
 
 ## Braucht
 

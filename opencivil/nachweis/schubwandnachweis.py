@@ -48,7 +48,7 @@ from opencivil.core.nachweis import (
 from opencivil.core.einheiten import GRAD, KN, KNM, MM, Groesse, fest
 from opencivil.core.latex import Mathe, als_text, formeltext
 from opencivil.core.protokoll import Protokoll, Zwischenwerte
-from opencivil.core.sprache import T
+from opencivil.core.sprache import T, verbunden
 from opencivil.core.wert import Wert, WertDef, grad_als_text
 from opencivil.querschnitt import schubwaende as sw
 from opencivil.querschnitt.analyse import Lastfall, Querschnittsanalyse
@@ -60,11 +60,11 @@ from opencivil.querschnitt.spannglieder import (
 )
 
 #: Die Seiten im Notizbuch, je Groesse eine.
-GROESSTE_KRAFT = "Grösste Kraft eines geneigten Spannglieds"
-LOTRECHT = "Lotrechte Kraft der geneigten Spannglieder"
-QUERKRAFT_DER_WAENDE = "Querkraft der Wände neben geneigten Spanngliedern"
-MOMENT_DER_GLIEDER = "Torsion aus der lotrechten Kraft der Spannglieder"
-TORSION_DER_WAENDE = "Torsion der Wände neben geneigten Spanngliedern"
+GROESSTE_KRAFT = T("Grösste Kraft eines geneigten Spannglieds")
+LOTRECHT = T("Lotrechte Kraft der geneigten Spannglieder")
+QUERKRAFT_DER_WAENDE = T("Querkraft der Wände neben geneigten Spanngliedern")
+MOMENT_DER_GLIEDER = T("Torsion aus der lotrechten Kraft der Spannglieder")
+TORSION_DER_WAENDE = T("Torsion der Wände neben geneigten Spanngliedern")
 
 #: Wo die lotrechte Kraft der Glieder steht: mittragend und entgegen.
 REFERENZ_GLIEDER = f"{REFERENZ_GUENSTIG}; {REFERENZ_UNGUENSTIG}"
@@ -81,7 +81,7 @@ def schub_belastet(biegung: Biegung, fall: Lastfall) -> bool:
 
 #: Warum ein Lastfall ohne Querkraft und Torsion keinen Schubfluss hat -- das
 #: Diagramm zeigt den Satz an Stelle des Bildes.
-OHNE_SCHUB = "Keine Querkraft und keine Torsion → kein Schubfluss."
+OHNE_SCHUB = T("Keine Querkraft und keine Torsion → kein Schubfluss.")
 
 
 @dataclass
@@ -219,8 +219,8 @@ class Schubwandnachweis(Nachweis):
         ], titel=T("Einwirkung"), ausrichtung="lrl")
         V_z, T_ed = self._ohne_glieder(p, werte, befund, fall, geneigte)
         if not befund.waende:
-            return self._ohne(p, befund, fall, "Es gibt keine Schubwand, die Querkraft oder "
-                                       "Torsion aufnehmen könnte.")
+            return self._ohne(p, befund, fall, T("Es gibt keine Schubwand, die Querkraft oder "
+                                                 "Torsion aufnehmen könnte."))
         try:
             v = sw.verteilen(befund.modell, V_y=V_y, V_z=V_z.groesse.si, T=T_ed.groesse.si,
                              bezug=bezug)
@@ -230,22 +230,22 @@ class Schubwandnachweis(Nachweis):
 
         # -- Verteilung ---------------------------------------------------------
         if v.mit_drehung:
-            p.text("Keine geschlossene Zelle: Querkraft und Torsion tragen die "
-                   "Federn gemeinsam, mit Verschiebung und Drehung.")
+            p.text(T("Keine geschlossene Zelle: Querkraft und Torsion tragen die Federn "
+                     "gemeinsam, mit Verschiebung und Drehung."))
         else:
             p.formel(werte.moment("dT", r"\Delta T", v.versatz),
                      r"\sum_i V_i \cdot r_i", {},
-                     titel="Versatz: Moment der Querkraftanteile um den Schwerpunkt")
+                     titel=T("Versatz: Moment der Querkraftanteile um den Schwerpunkt"))
             p.formel(werte.moment("T_Zellen", r"T_{Zellen}", T_ed.groesse.si - v.versatz),
                      r"@T - @dT", {"T": T_ed, "dT": werte.moment("dT", r"\Delta T", v.versatz)},
-                     titel="Was die Zellen tragen")
-            p.tabelle(kopf=["Zelle", Mathe(r"A_k\ [\mathrm{mm}^2]"),
+                     titel=T("Was die Zellen tragen"))
+            p.tabelle(kopf=[T("Zelle"), Mathe(r"A_k\ [\mathrm{mm}^2]"),
                             Mathe(r"q_k\ [\mathrm{kN/m}]")],
-                      zeilen=[[f"Zelle {k + 1}", Mathe(fest(z.flaeche * 1e6, 0)),
+                      zeilen=[[T("Zelle {k}", k=k + 1), Mathe(fest(z.flaeche * 1e6, 0)),
                                Mathe(fest(q / 1e3, 1))]
                               for k, (z, q) in enumerate(zip(befund.modell.zellen,
                                                              v.zellenfluss))],
-                      titel="Umlauf-Schubfluss der Zellen (Bredt)", ausrichtung="lrr")
+                      titel=T("Umlauf-Schubfluss der Zellen (Bredt)"), ausrichtung="lrr")
 
         # -- Je Wand: ihre ganze Kraft gegen ihren Widerstand ---------------------
         zugkraft = fall.N > 0.0
@@ -274,14 +274,14 @@ class Schubwandnachweis(Nachweis):
                   Mathe(r"V_{Rd,c}\ [\mathrm{kN}]"), Mathe(r"V_{Rd}\ [\mathrm{kN}]"),
                   Mathe(r"\alpha_{eff}")],
             zeilen=zeilen, ausrichtung="lrrrrrrr",
-            titel="Je Wand: Kraft der Feder, ganze Kraft, Widerstand")
+            titel=T("Je Wand: Kraft der Feder, ganze Kraft, Widerstand"))
         if zugkraft:
-            p.text(f"Normalzug: die Druckdiagonalen steilen sich auf, α mindestens "
-                   f"{ALPHA_ZUG}° (SIA 262:2025, 4.3.3.3.3).")
+            p.text(T("Normalzug: die Druckdiagonalen steilen sich auf, α mindestens {ALPHA_ZUG}° "
+                     "(SIA 262:2025, 4.3.3.3.3).", ALPHA_ZUG=ALPHA_ZUG))
 
         i = sw.schwaechste([vergleich.grad for vergleich in vergleiche])
         w, r, massgebend = befund.waende[i], widerstaende[i], vergleiche[i]
-        p.text(f"Massgebend: {w.name}.")
+        p.text(T("Massgebend: {w.name}.", w=w))
         massgebend.zeile(p, self.d_ausnutzung[fall.name])
 
         laengs = None
@@ -293,9 +293,10 @@ class Schubwandnachweis(Nachweis):
                  Mathe(fest(laengs.M_y / 1e3, 1)), "kNm"],
                 [Mathe(r"\Delta M_z = -\sum \Delta N_i (y_i - y_S)"),
                  Mathe(fest(laengs.M_z / 1e3, 1)), "kNm"],
-            ], titel="Längszugkraft aus dem Druckfeld der Wände, je Wand in ihrer Mitte",
+            ], titel=T("Längszugkraft aus dem Druckfeld der Wände, je Wand in ihrer Mitte"),
                 ausrichtung="lrl")
-            p.text(f"Je Wand ΔN_i = |q|·l·cot α, halb in jedem Gurt ({sw.REFERENZ_LAENGSZUG}).")
+            p.text(T("Je Wand ΔN_i = |q|·l·cot α, halb in jedem Gurt ({sw.REFERENZ_LAENGSZUG}).",
+                     sw=sw))
 
         glieder = (T(" Geneigte Spannglieder: V_p = {befund_glieder_fall_name:.1f} kN.",
                      befund_glieder_fall_name=befund.glieder[fall.name] / 1000.0)
@@ -312,29 +313,29 @@ class Schubwandnachweis(Nachweis):
             return []
         p.titel(T("Geneigte Spannglieder"), ebene=3)
         p.erklaerung(
-            "Ein geneigtes Spannglied trägt mit seiner lotrechten Kraft F·sin β_p einen Teil "
-            "der Querkraft V_z; ist β_p positiv, wirkt sie wie ein positives V_z. Wirkt sie "
-            "in einem Lastfall wie dessen V_z, trägt sie es mit, mit der Kraft nach allen "
-            "Verlusten P∞; wirkt sie entgegen, kommt sie dazu, mit der grössten Kraft im "
-            "Glied P_max. Die Wände tragen den Rest, und in der Torsion fehlt ihnen das "
-            "Moment der lotrechten Kräfte um den Schwerpunkt. Gleichung (50) schreibt den "
-            "mitgetragenen Teil dem Widerstand zu; hier mindert er die Kraft der Wände – an "
-            "der Grenze dasselbe, und nur so verteilt er sich auf mehrere Wände.")
+            T("Ein geneigtes Spannglied trägt mit seiner lotrechten Kraft F·sin β_p einen Teil "
+              "der Querkraft V_z; ist β_p positiv, wirkt sie wie ein positives V_z. Wirkt sie in "
+              "einem Lastfall wie dessen V_z, trägt sie es mit, mit der Kraft nach allen "
+              "Verlusten P∞; wirkt sie entgegen, kommt sie dazu, mit der grössten Kraft im Glied "
+              "P_max. Die Wände tragen den Rest, und in der Torsion fehlt ihnen das Moment der "
+              "lotrechten Kräfte um den Schwerpunkt. Gleichung (50) schreibt den mitgetragenen "
+              "Teil dem Widerstand zu; hier mindert er die Kraft der Wände – an der Grenze "
+              "dasselbe, und nur so verteilt er sich auf mehrere Wände."))
         p.ansatz(formeltext((r"V_p = \sum_i F_i \cdot \sin\beta_{p,i} \qquad "
                              r"F_i = P_{\infty,i}\ ", als_text(T("wo sie")), r"\ V_{z,Ed}\ ",
                              als_text(T("mitträgt")), r" \qquad F_i = P_{max,i}\ ",
                              als_text(T("wo sie entgegen wirkt")))),
-                 titel="Lotrechte Kraft der Glieder, und welche Kraft im Glied zählt",
+                 titel=T("Lotrechte Kraft der Glieder, und welche Kraft im Glied zählt"),
                  referenz=REFERENZ_GLIEDER, name=LOTRECHT)
         p.ansatz(formeltext((r"P_{max} = A_p \cdot f_{pd}\ ", als_text(T("mit Verbund")),
                              r" \qquad P_{max} = A_p \cdot \sigma_{p0}\ ",
                              als_text(T("ohne Verbund")))),
-                 titel="Die grösste Kraft im Glied: mit Verbund bis zur Fliessgrenze, ohne "
-                       "Verbund die nach dem Spannen",
+                 titel=T("Die grösste Kraft im Glied: mit Verbund bis zur Fliessgrenze, ohne "
+                         "Verbund die nach dem Spannen"),
                  referenz=f"{REFERENZ_UNGUENSTIG}; {NACH_VORGABE}", name=GROESSTE_KRAFT)
         p.ansatz(r"V_{z,w} = V_{z,Ed} - V_p \qquad "
                  r"T_w = T_{Ed} - \sum_i F_i \cdot \sin\beta_{p,i} \cdot (y_i - y_S)",
-                 titel="Was die Wände tragen: die Last ohne die lotrechte Kraft der Glieder",
+                 titel=T("Was die Wände tragen: die Last ohne die lotrechte Kraft der Glieder"),
                  referenz=f"{REFERENZ_GLIEDER}; {NACH_VORGABE}", name=QUERKRAFT_DER_WAENDE)
         glieder, werte = self.analyse.glieder, Zwischenwerte(f"{self.id}.glieder")
         heraus = []
@@ -344,22 +345,22 @@ class Schubwandnachweis(Nachweis):
             if g.verbund is Verbund.MIT:
                 spannung = e[g.stahl.eingabename(
                     self.analyse.wahl.satz(g.stahl).festigkeit(g.stahl.art))]
-                wie = "mit Verbund bis zur Fliessgrenze"
+                wie = T("mit Verbund bis zur Fliessgrenze")
             else:
                 spannung = e[f"sigma_p0__{k}"]
-                wie = "ohne Verbund die Kraft nach dem Spannen"
+                wie = T("ohne Verbund die Kraft nach dem Spannen")
             P_max = werte.kraft(f"P_max_{k}", rf"P_{{max{index}}}",
                                 A_p.groesse.si * spannung.groesse.si,
-                                f"Grösste Kraft im Glied, {g.name}")
+                                T("Grösste Kraft im Glied, {g.name}", g=g))
             p.formel(P_max, r"@A_p \cdot @f", {"A_p": A_p, "f": spannung},
-                     titel=f"{g.name}: {wie}",
+                     titel=verbunden((g.name, wie), ": "),
                      referenz=f"{REFERENZ_UNGUENSTIG}; {NACH_VORGABE}", name=GROESSTE_KRAFT)
             heraus.append(GeneigtesGlied(
                 glied=g, P_inf=e[f"P_inf__{k}"], P_max=P_max,
                 beta=werte.wert(f"beta_{k}", rf"\beta_{{p{index}}}", Groesse(g.neigung, GRAD),
-                                1, f"Neigung, {g.name}"),
+                                1, T("Neigung, {name}", name=g.name)),
                 hebel=werte.laenge(f"e_{k}", rf"e_{{p{index}}}", g.von[0] * MM.faktor - bezug[0],
-                                   f"Lage neben dem Schwerpunkt, y - y_S, {g.name}")))
+                                   T("Lage neben dem Schwerpunkt, y - y_S, {g.name}", g=g))))
         p.tabelle(
             kopf=[T("Glied"), Mathe(r"\beta_p\ [{}^{\circ}]"), Mathe(r"y - y_S\ [\mathrm{mm}]"),
                   Mathe(r"P_\infty\ [\mathrm{kN}]"), Mathe(r"P_{max}\ [\mathrm{kN}]"),
@@ -383,7 +384,7 @@ class Schubwandnachweis(Nachweis):
         if not geneigte:
             return V_z, T_ed
         p.text("; ".join(
-            f"{x.glied.name}: " + ("trägt V_z mit → P∞" if guenstig(x.glied.neigung, fall.V_z)
+            f"{x.glied.name}: " + (T("trägt V_z mit → P∞") if guenstig(x.glied.neigung, fall.V_z)
                                    else "wirkt V_z entgegen → P_max")
             for x in geneigte) + ".")
 
@@ -397,68 +398,66 @@ class Schubwandnachweis(Nachweis):
             return " + ".join(vorlage), belegung
 
         V_p = werte.kraft("V_p", "V_p", sum(x.lotrecht(fall.V_z) for x in geneigte),
-                          "Lotrechte Kraft der geneigten Spannglieder")
+                          T("Lotrechte Kraft der geneigten Spannglieder"))
         befund.glieder[fall.name] = V_p.groesse.si
         p.formel(V_p, *summe(geneigte, lambda i, x: (rf"@F{i} \cdot \sin @b{i}",
                                            {f"F{i}": x.kraft(fall.V_z), f"b{i}": x.beta})),
-                 titel="Lotrechte Kraft der geneigten Spannglieder", referenz=REFERENZ_GLIEDER,
+                 titel=T("Lotrechte Kraft der geneigten Spannglieder"), referenz=REFERENZ_GLIEDER,
                  name=LOTRECHT)
         V_z_w = werte.kraft("V_z_w", r"V_{z,w}", fall.V_z - V_p.groesse.si,
-                            "Querkraft der Wände")
+                            T("Querkraft der Wände"))
         p.formel(V_z_w, r"@V_z - @V_p", {"V_z": V_z, "V_p": V_p},
-                 titel="Was die Wände von V_z tragen", name=QUERKRAFT_DER_WAENDE)
+                 titel=T("Was die Wände von V_z tragen"), name=QUERKRAFT_DER_WAENDE)
         neben = [x for x in geneigte if abs(x.hebel.groesse.si) > sw.KNOTEN_TOLERANZ]
         if not neben:
             return V_z_w, T_ed
         T_p = werte.moment("T_p", "T_p", sum(x.lotrecht(fall.V_z) * x.hebel.groesse.si
                                              for x in neben),
-                           "Moment der lotrechten Kraft der Glieder um den Schwerpunkt")
+                           T("Moment der lotrechten Kraft der Glieder um den Schwerpunkt"))
         p.formel(T_p, *summe(neben, lambda i, x: (
             rf"@F{i} \cdot \sin @b{i} \cdot @e{i}",
             {f"F{i}": x.kraft(fall.V_z), f"b{i}": x.beta, f"e{i}": x.hebel})),
-                 titel="Ihr Moment um den Schwerpunkt", name=MOMENT_DER_GLIEDER)
-        T_w = werte.moment("T_w", "T_w", fall.T - T_p.groesse.si, "Torsion der Wände")
+                 titel=T("Ihr Moment um den Schwerpunkt"), name=MOMENT_DER_GLIEDER)
+        T_w = werte.moment("T_w", "T_w", fall.T - T_p.groesse.si, T("Torsion der Wände"))
         p.formel(T_w, r"@T - @T_p", {"T": T_ed, "T_p": T_p},
-                 titel="Was die Wände von T tragen", name=TORSION_DER_WAENDE)
+                 titel=T("Was die Wände von T tragen"), name=TORSION_DER_WAENDE)
         return V_z_w, T_w
 
     # -- Mitschrift ----------------------------------------------------------------
 
     def _protokoll_ansatz(self, p: Protokoll, e: Eingaben, befund: Schubbefund) -> None:
         p.erklaerung(
-            "Jede Schubwand trägt eine Kraft entlang ihrer Achse; ihre Länge ist "
-            "der Hebelarm des Fachwerks. Verteilt wird elastisch: der Querschnitt "
-            "verschiebt sich, und jede Wand wehrt sich wie eine Feder mit der "
-            "Steifigkeit b_w·l. Das Moment dieser Querkraftanteile um den "
-            "Schwerpunkt ist der Versatz ΔT; den Rest der Torsion tragen die "
-            "geschlossenen Zellen als Umlauf-Schubfluss nach Bredt, mehrzellig "
-            "mit gleicher Verdrillung aller Zellen. Ohne Zelle trägt die Torsion "
-            "über dieselben Federn mit Drehung. Die Wandkräfte ergeben so immer "
-            "V_y, V_z und um den Schwerpunkt T. Eine gezeichnete Wand ist dort "
-            "geteilt, wo eine andere auf ihr endet oder sie kreuzt (Wand 1.1, "
-            "Wand 1.2 …): jede trägt so überall denselben Fluss und wird für sich "
-            "nachgewiesen, mit ihrer ganzen Kraft, nicht je Meter – bei einer "
-            "Zelle die Kraft aus der Querkraft und die aus der Torsion zusammen. "
-            "In der Zusammenfassung steht die massgebende Wand.")
+            T("Jede Schubwand trägt eine Kraft entlang ihrer Achse; ihre Länge ist der Hebelarm "
+              "des Fachwerks. Verteilt wird elastisch: der Querschnitt verschiebt sich, und jede "
+              "Wand wehrt sich wie eine Feder mit der Steifigkeit b_w·l. Das Moment dieser "
+              "Querkraftanteile um den Schwerpunkt ist der Versatz ΔT; den Rest der Torsion "
+              "tragen die geschlossenen Zellen als Umlauf-Schubfluss nach Bredt, mehrzellig mit "
+              "gleicher Verdrillung aller Zellen. Ohne Zelle trägt die Torsion über dieselben "
+              "Federn mit Drehung. Die Wandkräfte ergeben so immer V_y, V_z und um den "
+              "Schwerpunkt T. Eine gezeichnete Wand ist dort geteilt, wo eine andere auf ihr "
+              "endet oder sie kreuzt (Wand 1.1, Wand 1.2 …): jede trägt so überall denselben "
+              "Fluss und wird für sich nachgewiesen, mit ihrer ganzen Kraft, nicht je Meter – bei"
+              " einer Zelle die Kraft aus der Querkraft und die aus der Torsion zusammen. In der "
+              "Zusammenfassung steht die massgebende Wand."))
         p.ansatz(r"k_i = b_{w,i} \cdot l_i \qquad \sum_i k_i\, e_i e_i^T\, u = V "
                  r"\qquad V_i = k_i\, e_i \cdot u \qquad \Delta T = \sum_i V_i\, r_i",
-                 titel="Querkraft über die Federn der Wände")
+                 titel=T("Querkraft über die Federn der Wände"))
         p.ansatz(r"T - \Delta T = \sum_k 2 A_k\, q_k \qquad "
                  r"\oint_k \frac{q}{b_w}\, \mathrm{d}s = 2 A_k\, \theta",
-                 titel="Torsion in den Zellen (Bredt, mehrzellig)", referenz=sw.REFERENZ_ZELLE)
+                 titel=T("Torsion in den Zellen (Bredt, mehrzellig)"), referenz=sw.REFERENZ_ZELLE)
         p.ansatz(r"V_{Ed} = |q| \cdot l",
-                 titel="Kraft einer Wand: ihr Schubfluss über ihre Länge",
+                 titel=T("Kraft einer Wand: ihr Schubfluss über ihre Länge"),
                  referenz=sw.REFERENZ_KRAFT)
         p.ansatz(r"V_{Rd,s} = \frac{A_{sw}}{s}\, l\, f_{yd} \cot\alpha \qquad "
                  r"V_{Rd,c} = b_w\, l\, k_c\, f_{cd} \sin\alpha \cos\alpha \qquad "
                  r"V_{Rd} = \max_\alpha \min(V_{Rd,s};\ V_{Rd,c})",
-                 titel="Widerstand einer Wand (Fachwerk, ihre Länge l als Hebelarm)",
+                 titel=T("Widerstand einer Wand (Fachwerk, ihre Länge l als Hebelarm)"),
                  referenz=sw.REFERENZ_WAND)
         p.tabelle(kopf=[T("Grenze"), T("Wert")], zeilen=[
             [Mathe(r"\alpha_{min}"), Mathe(e["alpha_min"].zahl_latex())],
             [Mathe(r"\alpha_{max}"), Mathe(e["alpha_max"].zahl_latex())],
             [Mathe("k_c"), Mathe(e["k_c"].zahl_latex())],
-        ], titel="Druckfeld", ausrichtung="lr")
+        ], titel=T("Druckfeld"), ausrichtung="lr")
         if befund.waende:
             zellen_von: Dict[int, List[int]] = {}
             for k, z in enumerate(befund.modell.zellen):
@@ -467,9 +466,9 @@ class Schubwandnachweis(Nachweis):
             p.tabelle(
                 kopf=[T("Wand"), Mathe(r"l\ [\mathrm{mm}]"), Mathe(r"b_w\ [\mathrm{mm}]"),
                       Mathe(r"k = b_w l\ [\mathrm{mm}^2]"),
-                      Mathe(r"A_{sw}/s\ [\mathrm{mm^2/m}]"), "Zelle"],
+                      Mathe(r"A_{sw}/s\ [\mathrm{mm^2/m}]"), T("Zelle")],
                 zeilen=[[w.name, Mathe(fest(w.laenge * 1e3, 0)), Mathe(fest(w.b_w * 1e3, 0)),
                          Mathe(fest(w.steifigkeit * 1e6, 0)), Mathe(fest(w.a_sw_s * 1e6, 0)),
                          ", ".join(str(k) for k in sorted(set(zellen_von.get(i, [])))) or "–"]
                         for i, w in enumerate(befund.waende)],
-                titel="Schubwände und ihre Steifigkeit", ausrichtung="lrrrrl")
+                titel=T("Schubwände und ihre Steifigkeit"), ausrichtung="lrrrrl")

@@ -63,8 +63,8 @@ TORSION_NUR_RECHTECK = (T("Torsion weist das Werkzeug beim Holz nur für ein Rec
 
 #: Die Widerstaende gegen Normalkraft, die Kennzahlen und Nachweise beide schreiben: je
 #: Vorlage ein Name in der Formelsammlung. ``@eta`` ist η_w oder, stossartig, η_w·η_t.
-ZUG = (r"@eta \cdot @f_t \cdot @A", "Zugwiderstand eines Holzquerschnitts")
-DRUCK = (r"-@eta \cdot @f_c \cdot @A", "Druckwiderstand eines Holzquerschnitts")
+ZUG = (r"@eta \cdot @f_t \cdot @A", T("Zugwiderstand eines Holzquerschnitts"))
+DRUCK = (r"-@eta \cdot @f_c \cdot @A", T("Druckwiderstand eines Holzquerschnitts"))
 
 #: Die Reihen von Saint-Venant fuer k_2 = β/c, b die kurze Seite.
 K_2 = (r"\frac{1 - \frac{192}{\pi^5} \cdot \frac{@b}{@h} \sum_{n = 1, 3, 5, \ldots}"
@@ -100,11 +100,11 @@ def beiwert(p: Protokoll, werte: Zwischenwerte, eta_w: Wert, stossartig: bool) -
     """
     if not stossartig:
         return eta_w
-    t = werte.zahl("eta_t", r"\eta_t", eta_t(True), "Beiwert der Einwirkungsdauer", stellen=1)
+    t = werte.zahl("eta_t", r"\eta_t", eta_t(True), T("Beiwert der Einwirkungsdauer"), stellen=1)
     eta = werte.zahl("eta", r"\eta", eta_w.groesse.zahl * t.groesse.zahl,
-                     "Beiwert der Bemessungswerte", stellen=2)
+                     T("Beiwert der Bemessungswerte"), stellen=2)
     p.formel(eta, r"@w \cdot @t", {"w": eta_w, "t": t},
-             titel="Stossartige Einwirkung: η_t = 1.4 hebt die Bemessungswerte",
+             titel=T("Stossartige Einwirkung: η_t = 1.4 hebt die Bemessungswerte"),
              referenz=f"{REFERENZ_ETA_T}; {REFERENZ_ETA}",
              name="Beiwert der Bemessungswerte des Holzes")
     return eta
@@ -113,7 +113,7 @@ def beiwert(p: Protokoll, werte: Zwischenwerte, eta_w: Wert, stossartig: bool) -
 class HolzwerteQA(Prozedur):
     """Die Werte eines Holzquerschnitts, die seine Nachweise lesen -- siehe Dateikopf."""
 
-    THEMA = "Holzquerschnitt"
+    THEMA = T("Holzquerschnitt")
 
     def __init__(self, analyse: Querschnittsanalyse, feuchte: Feuchteklasse) -> None:
         self.analyse = analyse
@@ -151,7 +151,7 @@ class HolzwerteQA(Prozedur):
         super().__init__(basis, ausgaben=list(self.d.values()),
                          bezuege=[Eingabebezug(k, analyse.id_von(k))
                                   for k in ("A", "I_y", "I_z", "I_yz")],
-                         titel=f"Holzquerschnitt – {analyse.name}", abschnitt=analyse.abschnitt)
+                         titel=T("Holzquerschnitt – {analyse.name}", analyse=analyse), abschnitt=analyse.abschnitt)
 
     @property
     def brettschicht(self) -> bool:
@@ -164,16 +164,16 @@ class HolzwerteQA(Prozedur):
     # -- Rechnen ------------------------------------------------------------------------
 
     def rechne(self, e: Eingaben, p: Protokoll) -> Dict[str, Groesse]:
-        p.titel("Werte des Holzquerschnitts")
+        p.titel(T("Werte des Holzquerschnitts"))
         p.erklaerung(
-            "Holz rechnet linear (SIA 265, 4.1.2): die Spannungen sind elastisch, am "
-            "Bruttoquerschnitt. Was die Nachweise der Lastfälle, die Kennzahlen und der Stab "
-            "daraus lesen, steht hier einmal.")
+            T("Holz rechnet linear (SIA 265, 4.1.2): die Spannungen sind elastisch, am "
+              "Bruttoquerschnitt. Was die Nachweise der Lastfälle, die Kennzahlen und der Stab "
+              "daraus lesen, steht hier einmal."))
         text = keine_hauptachsen(
             T("Querschnittsanalyse «{self.analyse.name}»", self=self),
-            *(e.g(k).si for k in ("I_y", "I_z", "I_yz")), was="den Querschnitt",
-            folge="Die Spannungen gelten mit der Nulllinie parallel zu y oder z und sind darum "
-                  "nur genähert.")
+            *(e.g(k).si for k in ("I_y", "I_z", "I_yz")), was=T("den Querschnitt"),
+            folge=T("Die Spannungen gelten mit der Nulllinie parallel zu y oder z und sind darum "
+                    "nur genähert."))
         if text:
             p.hinweis(text)
         werte = Zwischenwerte(self.id)
@@ -202,7 +202,8 @@ class HolzwerteQA(Prozedur):
         for a in self.achsen:
             quer = "z" if a == "y" else "y"
             faser = werte.laenge(f"e_{quer}", f"e_{quer}", self.holz.faser(a) * 1e-3,
-                                 f"Abstand der weitesten Faser vom Schwerpunkt, in {quer}")
+                                 T("Abstand der weitesten Faser vom Schwerpunkt, in {quer}",
+                                   quer=quer))
             I = e[f"I_{a}"]
             p.formel(belegen(f"W_{a}", I.groesse.si / faser.groesse.si), r"\frac{@I}{@z}",
                      {"I": I, "z": faser}, titel=T("Widerstandsmoment um {a}", a=a),
@@ -210,14 +211,14 @@ class HolzwerteQA(Prozedur):
         if not self.brettschicht:
             return
         hoehe = self.holz.hoehe("y")
-        h = werte.laenge("h", "h", hoehe * 1e-3, "Höhe des Brettschichtholzes, in z")
+        h = werte.laenge("h", "h", hoehe * 1e-3, T("Höhe des Brettschichtholzes, in z"))
         if hoehe >= gl.K_H_AB:
-            p.wert(belegen("k_h", 1.0), titel=f"Höhe {h.formatiert()} mm, nicht unter 600 mm: "
-                                              f"k_h = 1", referenz=gl.REFERENZ_K_H)
+            p.wert(belegen("k_h", 1.0), titel=T("Höhe {h_formatiert} mm, nicht unter 600 mm: k_h "
+                                                "= 1", h_formatiert=h.formatiert()), referenz=gl.REFERENZ_K_H)
         else:
             p.formel(belegen("k_h", gl.k_h(hoehe)),
                      r"\min\left(\left(\frac{600\ \mathrm{mm}}{@h}\right)^{0.1};\ 1.1\right)",
-                     {"h": h}, titel="Höhenbeiwert unter 600 mm Höhe, für die Biegung um y",
+                     {"h": h}, titel=T("Höhenbeiwert unter 600 mm Höhe, für die Biegung um y"),
                      referenz=gl.REFERENZ_K_H, name="Höhenbeiwert des Brettschichtholzes")
         p.annahme(T("Die Lamellen liegen parallel zu y: k_h gilt für die Biegung um y, mit der "
                     "Höhe in z – nach Vorgabe, nicht nachgeschlagen. k_sys nimmt das Werkzeug "
@@ -226,31 +227,32 @@ class HolzwerteQA(Prozedur):
     def _schub(self, p: Protokoll, e: Eingaben, werte: Zwischenwerte, belegen) -> None:
         p.ansatz(r"\tau = \frac{V \cdot S}{I \cdot b} = \frac{V}{A_V} \qquad "
                  r"A_V = \frac{I \cdot b}{S}",
-                 titel="Schubspannung nach Jourawski – auf dem Schnitt quer zur Querkraft, auf "
-                       "dem S/b am grössten ist; S ist das statische Moment jenseits davon, "
-                       "b seine Breite", name="Schubspannung aus Querkraft nach Jourawski")
+                 titel=T("Schubspannung nach Jourawski – auf dem Schnitt quer zur Querkraft, auf "
+                         "dem S/b am grössten ist; S ist das statische Moment jenseits davon, b "
+                         "seine Breite"), name="Schubspannung aus Querkraft nach Jourawski")
         for r in self.richtungen:
             schnitt = self.holz.schubschnitt(r)
             achse = "y" if r == "z" else "z"
             S = werte.wert(f"S_{r}", rf"S_{{V,{r}}}", Groesse.aus_si(schnitt.S * 1e-9, CM3),
-                           beschreibung="Statisches Moment jenseits des Schnitts")
+                           beschreibung=T("Statisches Moment jenseits des Schnitts"))
             b = werte.laenge(f"b_{r}", rf"b_{{V,{r}}}", schnitt.b * 1e-3,
-                             "Breite des Holzes auf dem Schnitt")
+                             T("Breite des Holzes auf dem Schnitt"))
             I = e[f"I_{achse}"]
             p.formel(belegen(f"A_V_{r}", I.groesse.si * b.groesse.si / S.groesse.si),
                      r"\frac{@I \cdot @b}{@S}", {"I": I, "b": b, "S": S},
-                     titel=f"Schubfläche für V_{r}: der Schnitt bei {r} = {schnitt.lage:.1f} mm",
+                     titel=T("Schubfläche für V_{r}: der Schnitt bei {r} = {schnitt.lage:.1f} mm",
+                             r=r, schnitt=schnitt),
                      name="Schubfläche nach Jourawski")
 
     def _torsion(self, p: Protokoll, werte: Zwischenwerte, belegen) -> None:
         kurz, lang = self.holz.seiten
-        b = werte.laenge("b_T", "b", kurz * 1e-3, "Kurze Seite des Rechtecks")
-        h = werte.laenge("h_T", "h", lang * 1e-3, "Lange Seite des Rechtecks")
-        k = werte.zahl("k_2", "k_2", k_2(lang / kurz), "Torsionsbeiwert des Rechtecks")
+        b = werte.laenge("b_T", "b", kurz * 1e-3, T("Kurze Seite des Rechtecks"))
+        h = werte.laenge("h_T", "h", lang * 1e-3, T("Lange Seite des Rechtecks"))
+        k = werte.zahl("k_2", "k_2", k_2(lang / kurz), T("Torsionsbeiwert des Rechtecks"))
         p.formel(k, K_2, {"b": b, "h": h},
-                 titel="Torsionsbeiwert nach Saint-Venant: die grösste Schubspannung liegt in der "
-                       "Mitte der langen Seite", name="Torsionsbeiwert des Rechtecks")
+                 titel=T("Torsionsbeiwert nach Saint-Venant: die grösste Schubspannung liegt in "
+                         "der Mitte der langen Seite"), name="Torsionsbeiwert des Rechtecks")
         p.formel(belegen("W_T", k.groesse.zahl * h.groesse.si * b.groesse.si ** 2),
                  r"@k \cdot @h \cdot @b^2", {"k": k, "h": h, "b": b},
-                 titel="Torsionswiderstandsmoment: τ_tor = T/W_T",
+                 titel=T("Torsionswiderstandsmoment: τ_tor = T/W_T"),
                  name="Torsionswiderstandsmoment des Rechtecks")

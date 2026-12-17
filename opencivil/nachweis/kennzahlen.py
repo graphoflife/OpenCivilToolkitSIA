@@ -178,8 +178,8 @@ class Plattenkennzahlen(Kennzahlprozedur):
                       ergebnis: Dict[str, Groesse]) -> Dict[Zugseite, float]:
         """M_Rd und x/d bei N = 0, N_Rd bei M = 0 -- aus der Linie der Handrechnung."""
         linie = self.linienquelle.linie(
-            e, p, basis=f"{self.id}.hand", vorsatz="Kennzahlen: ",
-            wahltitel="Rechenwahl – Kennzahlen",
+            e, p, basis=f"{self.id}.hand", vorsatz=T("Kennzahlen"),
+            wahltitel=T("Rechenwahl – Kennzahlen"),
             wenn_geteilt=lambda p: p.text(
                 T("Die Eckpunkte stammen aus der Handrechnung der Tragsicherheit – sie rechnet "
                   "ebenso, von Hand mit Bemessungswerten.")))
@@ -194,7 +194,8 @@ class Plattenkennzahlen(Kennzahlprozedur):
                                                       "{seite}", seite=seite))
             momente[seite] = abs(m)
             if f"x_d_{kurz}" not in self.d:
-                p.text(f"Zug {seite} ohne x-Bewehrung → kein d, kein x/d dieser Seite.")
+                p.text(T("Zug {seite} ohne x-Bewehrung → kein d, kein x/d dieser Seite.",
+                         seite=seite))
                 continue
             punkt = eckpunkt[f"n0_{kurz}"]
             p.formel(self._belegen(ergebnis, f"x_d_{kurz}",
@@ -223,7 +224,8 @@ class Plattenkennzahlen(Kennzahlprozedur):
         treffer = linie.kante(achse, 0.0, positiv=positiv)
         if treffer is None:
             raise BerechnungsFehler(
-                self.id, f"{titel}: die Linie trifft {achse.gegen.name} = 0 nicht.")
+                self.id, T("{titel}: die Linie trifft {achse.gegen.name} = 0 nicht.",
+                           titel=titel, achse=achse))
         wert = self._belegen(ergebnis, kurz, treffer.wert)
         linie.protokoll_treffer(p, treffer, achse=achse, fest=0.0,
                                 basis=f"{self.id}.{kurz}", titel=titel, ergebnis=wert)
@@ -255,7 +257,8 @@ class Plattenkennzahlen(Kennzahlprozedur):
             hoch = seite.zeichen
             hoehen = w.hoehen(seite)
             if hoehen is None:
-                p.text(f"Zug {seite} ohne x-Bewehrung → kein d, kein Widerstand dieser Seite.")
+                p.text(T("Zug {seite} ohne x-Bewehrung → kein d, kein Widerstand dieser Seite.",
+                         seite=seite))
                 continue
             d, d_v = self._hoehen(e, werte, p, seite, *hoehen)
             m_Rd = momente[seite]
@@ -282,7 +285,7 @@ class Plattenkennzahlen(Kennzahlprozedur):
             eps_v = werte.dehnung(f"eps_v_{hoch}", rf"\varepsilon_v^{{{hoch}}}", voll.eps_v,
                                   stellen=3)
             p.formel(eps_v, r"\frac{@f_yd}{@E_s}", {"f_yd": f_yd, "E_s": E_s},
-                     titel=f"Zug {seite}, M_Ed = M_Rd: Dehnung beim Fliessbeginn",
+                     titel=T("Zug {seite}, M_Ed = M_Rd: Dehnung beim Fliessbeginn", seite=seite),
                      referenz="SIA 262:2025, 4.3.3.2.2, (38)", name=FLIESSDEHNUNG)
             protokoll_ohne_buegel(p, werte, v_voll, k_d=voll.k_d, eps_v=eps_v, d=d, d_v=d_v,
                                   k_g=k_g, tau_cd=tau_cd, titel=f"Zug {seite}, M_Ed = M_Rd",
@@ -297,11 +300,11 @@ class Plattenkennzahlen(Kennzahlprozedur):
     def _mit_buegeln(self, e: Eingaben, p: Protokoll, werte: Zwischenwerte,
                      ergebnis: Dict[str, Groesse], _momente: Dict[Zugseite, float]) -> None:
         """Mit Buegeln haengt der Widerstand nicht am Moment, nur an der gezogenen Seite."""
-        p.titel("Querkraftwiderstand mit Bügeln bei N_Ed = 0", ebene=3)
+        p.titel(T("Querkraftwiderstand mit Bügeln bei N_Ed = 0"), ebene=3)
         p.erklaerung(
-            "Mit Bügeln trägt das Fachwerk; gesucht wird ganzgradig zwischen "
-            "α_min und α_max die Neigung mit dem grössten Widerstand. Ohne "
-            "Normalkraft bleiben die Grenzen, wie sie eingegeben sind."
+            T("Mit Bügeln trägt das Fachwerk; gesucht wird ganzgradig zwischen α_min und α_max "
+              "die Neigung mit dem grössten Widerstand. Ohne Normalkraft bleiben die Grenzen, wie"
+              " sie eingegeben sind.")
         )
         w = self.querkraft.buegelwerte(e)
         s_y = self.querkraft.teilung_y(werte, e, w.s_y)
@@ -312,7 +315,8 @@ class Plattenkennzahlen(Kennzahlprozedur):
         for seite in UM_Y:
             hoch = seite.zeichen
             if seite not in hoehen:
-                p.text(f"Zug {seite} ohne x-Bewehrung → kein d, kein Widerstand dieser Seite.")
+                p.text(T("Zug {seite} ohne x-Bewehrung → kein d, kein Widerstand dieser Seite.",
+                         seite=seite))
                 continue
             d, _ = self._hoehen(e, werte, p, seite, hoehen[seite])
             suche = w.suche(hoehen[seite], zugkraft=False)
@@ -323,7 +327,7 @@ class Plattenkennzahlen(Kennzahlprozedur):
                                   seite=seite, zeichen=hoch)
             teile.append(seite_wert)
         self._kleinstes(p, ergebnis, "V_Rd_buegel", teile,
-                        "Querkraftwiderstand mit Bügeln, das Kleinere beider Seiten")
+                        T("Querkraftwiderstand mit Bügeln, das Kleinere beider Seiten"))
 
     def _kleinstes(self, p: Protokoll, ergebnis: Dict[str, Groesse], kurz: str,
                    teile: List[Wert], titel: str) -> None:

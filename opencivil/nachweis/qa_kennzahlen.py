@@ -148,7 +148,8 @@ class KennzahlenQA(Kennzahlprozedur):
 
         bezuege = (list(analyse.grundbezuege()) + analyse.schubbezuege()
                    + [Eingabebezug(k, analyse.id_von(k)) for k in ("A", "A_s")])
-        super().__init__(basis, bezuege=bezuege, titel=f"Kennzahlen – {analyse.name}",
+        super().__init__(basis, bezuege=bezuege, titel=T("Kennzahlen – {analyse.name}",
+                                                         analyse=analyse),
                          abschnitt=analyse.abschnitt)
 
     def _bewehrt(self, seite: Zugseite) -> bool:
@@ -206,7 +207,7 @@ class KennzahlenQA(Kennzahlprozedur):
             if d <= 0.0:
                 # Nur, wenn die Nulllinie im Bruch anders liegt als am
                 # Schwerpunkt gedacht: dann zieht kein Stab.
-                p.text(f"{seite.beschriftung}: kein gezogener Stab → x/d null.")
+                p.text(T("{seite.beschriftung}: kein gezogener Stab → x/d null.", seite=seite))
                 self._belegen(ergebnis, f"x_d_{seite.value}", 0.0)
                 continue
             p.formel(self._belegen(ergebnis, f"x_d_{seite.value}", x / d), r"\frac{@x}{@d}",
@@ -218,17 +219,17 @@ class KennzahlenQA(Kennzahlprozedur):
 
         zug, druck = q.normalkraft_grenzen()
         p.wert(self._belegen(ergebnis, "N_Rd_zug", zug),
-               titel="Reiner Zug, gleichmässig gedehnt")
+               titel=T("Reiner Zug, gleichmässig gedehnt"))
         p.wert(self._belegen(ergebnis, "N_Rd_druck", druck),
-               titel="Reiner Druck, gleichmässig gedehnt")
+               titel=T("Reiner Druck, gleichmässig gedehnt"))
 
     def _schub(self, e: Eingaben, p: Protokoll, ergebnis: Dict[str, Groesse]) -> None:
-        p.titel("Querkraft und Torsion der Schubwände", ebene=3)
+        p.titel(T("Querkraft und Torsion der Schubwände"), ebene=3)
         p.erklaerung(
-            "Jede Last allein, ohne Normalkraft, auf die Schubwände verteilt wie im "
-            "Nachweis. Die Verteilung ist linear: eine Wand mit dem Widerstand "
-            "V_Rd, auf die je Einheitslast die Kraft V₁ fällt, trägt V_Rd/V₁. "
-            "Massgebend ist die Wand, die zuerst ihren Widerstand erreicht.")
+            T("Jede Last allein, ohne Normalkraft, auf die Schubwände verteilt wie im Nachweis. "
+              "Die Verteilung ist linear: eine Wand mit dem Widerstand V_Rd, auf die je "
+              "Einheitslast die Kraft V₁ fällt, trägt V_Rd/V₁. Massgebend ist die Wand, die "
+              "zuerst ihren Widerstand erreicht."))
         modell = sw.zellen(self.analyse.schubwaende_mit(e))
         bezug = (e.g("y_S").si, e.g("z_S").si)
         alpha_min, alpha_max = self.analyse.neigungsgrenzen(e)
@@ -259,7 +260,8 @@ class KennzahlenQA(Kennzahlprozedur):
                                      rf"\ {einheit.latex}]"))),
                   Mathe(r"\alpha\ [{}^{\circ}]"), Mathe(r"V_{Rd}\ [\mathrm{kN}]"),
                   Mathe(rf"V_{{Rd}}/V_1\ [{einheit.latex}]")],
-            zeilen=zeilen, ausrichtung="lrrrr", titel=f"{beschriftung}: je Wand")
+            zeilen=zeilen, ausrichtung="lrrrr", titel=T("{beschriftung}: je Wand",
+                                                        beschriftung=beschriftung))
         k = sw.schwaechste(traegt)
         p.wert(self._belegen(ergebnis, kurz, traegt[k]),
                titel=f"{beschriftung}, allein – massgebend {waende[k].name}")

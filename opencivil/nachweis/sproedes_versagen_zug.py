@@ -74,13 +74,12 @@ class Zugversagen(Nachweis):
 
     #: Der erste Satz der Herleitung.
     EINLEITUNG = (
-        "Unter Zug reisst ein zu schwach bewehrter Querschnitt und versagt im "
-        "selben Augenblick: die Kraft, die der Beton beim Reissen abgibt, kann "
-        "die Bewehrung nicht übernehmen. Nachgewiesen wird darum, dass ihr "
-        "Widerstand die Risskraft übertrifft – mit f_yd, nicht mit der "
-        "zulässigen Spannung der Zwängung. Die Begrenzung massiger Bauteile auf "
-        "500 mm gilt der Rissbreite (SIA 262:2025, 4.4.2.3.7), nicht dem "
-        "Widerstand: hier reisst der ganze Querschnitt.")
+        T("Unter Zug reisst ein zu schwach bewehrter Querschnitt und versagt im selben "
+          "Augenblick: die Kraft, die der Beton beim Reissen abgibt, kann die Bewehrung nicht "
+          "übernehmen. Nachgewiesen wird darum, dass ihr Widerstand die Risskraft übertrifft – "
+          "mit f_yd, nicht mit der zulässigen Spannung der Zwängung. Die Begrenzung massiger "
+          "Bauteile auf 500 mm gilt der Rissbreite (SIA 262:2025, 4.4.2.3.7), nicht dem "
+          "Widerstand: hier reisst der ganze Querschnitt."))
 
 
 @dataclass
@@ -163,7 +162,7 @@ class SproedesVersagenZug(Zugversagen, Lagennachweis):
         v = erg.ausgang
         p.formel(v.widerstand, r"@A_s \cdot @f_yd",
                  {"A_s": a_s, "f_yd": e[erg.lage.stahl.eingabename("f_yd")]},
-                 titel="Zugwiderstand der Lage", referenz=self.REFERENZ,
+                 titel=T("Zugwiderstand der Lage"), referenz=self.REFERENZ,
                  nachsatz=vergleich(r"\ge", angabe(v.einwirkung), v.erfuellt))
         v.zeile(p, self.d_ausnutzung[nummer])
 
@@ -174,12 +173,13 @@ class SproedesVersagenZugQA(Zugversagen, Risskraftnachweis):
     aller Staebe (:class:`~opencivil.nachweis.risskraftnachweis.Risskraftnachweis`).
     """
 
-    AM_QUERSCHNITT = ("Am gezeichneten Querschnitt reisst der ganze Beton, und alle Stäbe "
-                      "zusammen tragen seine Risskraft, jeder bis zu seinem f_yd.")
-    SPANNGLIEDER = (f"nicht mitgezählt, weder ihre Vorspannung in N_Riss noch ihr Widerstand. "
-                    f"Beides liesse {Zugversagen.REFERENZ} zu; das Werkzeug tut es noch nicht.")
+    AM_QUERSCHNITT = (T("Am gezeichneten Querschnitt reisst der ganze Beton, und alle Stäbe "
+                        "zusammen tragen seine Risskraft, jeder bis zu seinem f_yd."))
+    SPANNGLIEDER = (T("nicht mitgezählt, weder ihre Vorspannung in N_Riss noch ihr Widerstand. "
+                      "Beides liesse {Zugversagen.REFERENZ} zu; das Werkzeug tut es noch nicht.",
+                      Zugversagen=Zugversagen))
     WIDERSTAND = ("N_Rd", "N_{Rd}", "N_Rd")
-    TITEL_WIDERSTAND = "Zugwiderstand der Bewehrung"
+    TITEL_WIDERSTAND = T("Zugwiderstand der Bewehrung")
     REFERENZ_WIDERSTAND = Zugversagen.REFERENZ
 
     def __init__(self, analyse: Querschnittsanalyse) -> None:

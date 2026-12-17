@@ -42,12 +42,12 @@ from opencivil.querschnitt.analyse import Querschnittsanalyse
 
 #: Wie dick der gezeichnete Querschnitt unter Zug reisst -- im Bericht.
 RISSAKTIVE_DICKE = (
-    "Die rissaktive Dicke t ist die kleinere Abmessung des umschreibenden "
-    "Rechtecks. Die Norm nimmt die kleinste Abmessung des gezogenen Teils: "
-    "bei einem Rechteck dasselbe, bei anderen Formen ist es eine Annahme.")
+    T("Die rissaktive Dicke t ist die kleinere Abmessung des umschreibenden Rechtecks. Die Norm "
+      "nimmt die kleinste Abmessung des gezogenen Teils: bei einem Rechteck dasselbe, bei anderen"
+      " Formen ist es eine Annahme."))
 
 #: Ohne Stab kein Widerstand -- im Bericht und als Begruendung.
-OHNE_BETONSTAHL = "Ohne Betonstahl → kein Nachweis."
+OHNE_BETONSTAHL = T("Ohne Betonstahl → kein Nachweis.")
 
 
 class Risskraftnachweis(Nachweis):

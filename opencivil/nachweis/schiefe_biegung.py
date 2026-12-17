@@ -78,10 +78,10 @@ class Fallergebnis(Fallausgang):
 #: Warum ein Lastfall keinen Bruchzustand hat -- dieselben Saetze in
 #: Herleitung, Zusammenfassung und Diagramm; ohne Einwirkung der Satz aller
 #: Nachweise (:data:`~opencivil.core.nachweis.OHNE_EINWIRKUNG`).
-OHNE_MOMENT = ("Ohne Moment gibt es keinen Bruchzustand im Schnitt: nachgewiesen wird die "
-               "Normalkraft gegen die gleichmässige Dehnung.")
-JENSEITS = ("Die Normalkraft liegt jenseits dessen, was der Querschnitt gleichmässig "
-            "gedehnt aufnimmt – es gibt keinen Bruchzustand mit diesem N.")
+OHNE_MOMENT = (T("Ohne Moment gibt es keinen Bruchzustand im Schnitt: nachgewiesen wird die "
+                 "Normalkraft gegen die gleichmässige Dehnung."))
+JENSEITS = (T("Die Normalkraft liegt jenseits dessen, was der Querschnitt gleichmässig gedehnt "
+              "aufnimmt – es gibt keinen Bruchzustand mit diesem N."))
 
 
 @dataclass
@@ -102,19 +102,18 @@ def protokoll_dehnungsebene(p: Protokoll) -> None:
     Nachweis, der am gezeichneten Querschnitt eine Ebene sucht.
     """
     p.erklaerung(
-        "Der Querschnitt bleibt eben (Bernoulli). Die Dehnung hängt nur vom "
-        "Abstand v in Zugrichtung n ab, gemessen ab dem Schwerpunkt; die "
-        "Nulllinie steht senkrecht zu n und darf schräg liegen. Zu jeder "
-        "Dehnungsebene ergeben sich N, M_y und M_z durch Integration über "
-        "die Fläche – als Summe über Streifen quer zu n, deren Grenzen auf "
-        "jede Polygonecke fallen, und Stab für Stab.")
+        T("Der Querschnitt bleibt eben (Bernoulli). Die Dehnung hängt nur vom Abstand v in "
+          "Zugrichtung n ab, gemessen ab dem Schwerpunkt; die Nulllinie steht senkrecht zu n und "
+          "darf schräg liegen. Zu jeder Dehnungsebene ergeben sich N, M_y und M_z durch "
+          "Integration über die Fläche – als Summe über Streifen quer zu n, deren Grenzen auf "
+          "jede Polygonecke fallen, und Stab für Stab."))
     p.ansatz(
         r"\varepsilon(y, z) = \varepsilon_0 + \kappa \cdot v \qquad "
         r"v = n_y (y - y_S) + n_z (z - z_S) \qquad "
         r"N = \int_A \sigma\,\mathrm{d}A \qquad "
         r"M_y = -\int_A \sigma\,(z - z_S)\,\mathrm{d}A \qquad "
         r"M_z = -\int_A \sigma\,(y - y_S)\,\mathrm{d}A",
-        titel="Dehnungsebene und innere Kräfte", referenz="SIA 262:2025, 4.3.2.3")
+        titel=T("Dehnungsebene und innere Kräfte"), referenz="SIA 262:2025, 4.3.2.3")
 
 
 class SchiefeBiegung(Nachweis):
@@ -123,7 +122,7 @@ class SchiefeBiegung(Nachweis):
     #: In der Formelsammlung ein eigenes Thema: gerechnet wird anders als
     #: bei der Platte, gegen den Dehnungsfaecher statt gegen eine Handrechnung.
     #: In der Zusammenfassung heisst er wie dort.
-    THEMA = "Schiefe Biegung"
+    THEMA = T("Schiefe Biegung")
     LANGNAME = T("Biegung und Normalkraft")
     ART = "M-N"
 
@@ -168,8 +167,8 @@ class SchiefeBiegung(Nachweis):
         zug, druck = q.normalkraft_grenzen()
         werte = Zwischenwerte(self.id)
         p.tabelle(kopf=[T("Grenze"), T("Wert")], zeilen=[
-            ["reiner Zug, gleichmässig", Mathe(f"N_{{Rd}}^{{+}} = {zug / 1e3:.1f}\\,\\mathrm{{kN}}")],
-            ["reiner Druck, gleichmässig", Mathe(f"N_{{Rd}}^{{-}} = {druck / 1e3:.1f}\\,\\mathrm{{kN}}")],
+            [T("reiner Zug, gleichmässig"), Mathe(f"N_{{Rd}}^{{+}} = {zug / 1e3:.1f}\\,\\mathrm{{kN}}")],
+            [T("reiner Druck, gleichmässig"), Mathe(f"N_{{Rd}}^{{-}} = {druck / 1e3:.1f}\\,\\mathrm{{kN}}")],
         ], titel=T("Reine Normalkraft"), ausrichtung="lr")
         ergebnis = {
             self.d_eckwerte["N_Rd_zug"].id: Groesse.aus_si(zug, KN),
@@ -234,7 +233,7 @@ class SchiefeBiegung(Nachweis):
                                             grenze))
             v.zeile(p, d_grad)
             return (self.urteil(d_grad, fall.name, v,
-                                "N_Ed jenseits der reinen Normalkraft-Tragfähigkeit."),
+                                T("N_Ed jenseits der reinen Normalkraft-Tragfähigkeit.")),
                     Fallergebnis(fall, N, M_y, M_z, None, ausgang=v, ohne_bruch=JENSEITS))
 
         # -- Der Bruchzustand -------------------------------------------------
@@ -247,14 +246,14 @@ class SchiefeBiegung(Nachweis):
             # Nur sagen, was zutrifft: beim symmetrischen Querschnitt entsteht
             # gar kein M_z, das man uebergehen koennte.
             if abs(punkt.M_z) > 1e-3 * max(M_Rd_si, 1.0):
-                p.text(f"Einachsig: nachgewiesen wird M_y. Das M_z = "
-                       f"{punkt.M_z / 1e3:.1f} kNm, das der unsymmetrische Querschnitt "
-                       f"dabei weckt, wird übergangen.")
+                p.text(T("Einachsig: nachgewiesen wird M_y. Das M_z = {punkt_m_z:.1f} kNm, das "
+                         "der unsymmetrische Querschnitt dabei weckt, wird übergangen.",
+                         punkt_m_z=punkt.M_z / 1000.0))
         else:
             p.formel(M_Rd, r"\sqrt{@My^{2} + @Mz^{2}}",
                      {"My": werte.moment("M_y_Rd", "M_{y,Rd}", punkt.M_y),
                       "Mz": werte.moment("M_z_Rd", "M_{z,Rd}", punkt.M_z)},
-                     titel="Widerstand in der Richtung der Einwirkung")
+                     titel=T("Widerstand in der Richtung der Einwirkung"))
         v = Vergleich(M_Ed, M_Rd)
         v.zeile(p, d_grad)
         return (self.urteil(d_grad, fall.name, v,
@@ -266,13 +265,12 @@ class SchiefeBiegung(Nachweis):
     def _protokoll_ansatz(self, p: Protokoll, e: Eingaben, q: Querschnitt) -> None:
         protokoll_dehnungsebene(p)
         p.erklaerung(
-            "Der Bruchzustand: jede Dehnungsebene, bei der ein Werkstoff an "
-            "seiner Grenze steht und keiner darüber. Der Beton wird an seinem "
-            "gedrücktesten Punkt bis -ε_c2d gestaucht, ganz gedrückt am C-Punkt "
-            "bis -ε_c1d; die Bewehrung bis ±ε_ud. Gesucht wird die Ebene mit "
-            "N = N_Ed, deren Moment in die Richtung der Einwirkung zeigt. "
-            "Nachgewiesen wird nicht die Suche, sondern ihre Probe: die Kräfte "
-            "jedes Teils und ihre Summen.")
+            T("Der Bruchzustand: jede Dehnungsebene, bei der ein Werkstoff an seiner Grenze steht"
+              " und keiner darüber. Der Beton wird an seinem gedrücktesten Punkt bis -ε_c2d "
+              "gestaucht, ganz gedrückt am C-Punkt bis -ε_c1d; die Bewehrung bis ±ε_ud. Gesucht "
+              "wird die Ebene mit N = N_Ed, deren Moment in die Richtung der Einwirkung zeigt. "
+              "Nachgewiesen wird nicht die Suche, sondern ihre Probe: die Kräfte jedes Teils und "
+              "ihre Summen."))
         ansatz_erfuellungsgrad(p)
         self.analyse.werkstoffe_protokollieren(p, e, self.id)
 
@@ -286,7 +284,7 @@ class SchiefeBiegung(Nachweis):
         if self.laengszug is not None:
             dN = e.g(f"dN_{fall.kennung}").si
             dM = [e.g(f"dM_{a}_{fall.kennung}").si for a in ("y", "z")]
-            zeilen.append(["ΔN aus Querkraft und Torsion", Mathe(fest(dN / 1e3, 1)), "kN"])
+            zeilen.append([T("ΔN aus Querkraft und Torsion"), Mathe(fest(dN / 1e3, 1)), "kN"])
             zeilen += [[f"ΔM_{a}", Mathe(fest(m / 1e3, 1)), "kNm"] for a, m in momente(*dM)]
             zeilen.append(["N (nachgewiesen)", Mathe(fest(N / 1e3, 1)), "kN"])
             zeilen += [[f"M_{a} (nachgewiesen)", Mathe(fest(m / 1e3, 1)), "kNm"]
@@ -300,16 +298,17 @@ class SchiefeBiegung(Nachweis):
         richtung = math.degrees(math.atan2(n[1], n[0]))
         if punkt.chi > 0.0:
             nulllinie = -punkt.eps_m / punkt.chi * 1e3
-            lage = (f"Die Nulllinie steht senkrecht zur Zugrichtung, {abs(nulllinie):.1f} mm "
-                    f"{'auf der Zugseite' if nulllinie > 0 else 'auf der Druckseite'} "
-                    f"des Schwerpunkts.")
+            lage = (T("Die Nulllinie steht senkrecht zur Zugrichtung, {abstand:.1f} mm auf der "
+                      "Zugseite des Schwerpunkts.", abstand=abs(nulllinie)) if nulllinie > 0 else
+                    T("Die Nulllinie steht senkrecht zur Zugrichtung, {abstand:.1f} mm auf der "
+                      "Druckseite des Schwerpunkts.", abstand=abs(nulllinie)))
         else:
-            lage = "Die Dehnung ist gleichmässig – keine Nulllinie."
-        p.text(f"Bruchzustand: Zugrichtung n = ({n[0]:.3f}; {n[1]:.3f}), "
-               f"{richtung:.1f}° gegen die y-Achse. {lage}")
+            lage = T("Die Dehnung ist gleichmässig – keine Nulllinie.")
+        p.text(T("Bruchzustand: Zugrichtung n = ({n[0]:.3f}; {n[1]:.3f}), {richtung:.1f}° gegen "
+                 "die y-Achse. {lage}", n=n, richtung=richtung, lage=lage))
         p.tabelle(kopf=[Mathe(r"\varepsilon_0\ [\text{‰}]"), Mathe(r"\kappa\ [\mathrm{1/m}]")],
                   zeilen=[[Mathe(fest(punkt.eps_m * 1e3, 3)), Mathe(fest(punkt.chi, 5))]],
-                  titel="Dehnungsebene", ausrichtung="rr")
+                  titel=T("Dehnungsebene"), ausrichtung="rr")
 
         anteile = q.anteile(punkt)
         zeilen = []
@@ -343,12 +342,12 @@ class SchiefeBiegung(Nachweis):
                   Mathe(r"z\ [\mathrm{mm}]"), Mathe(r"\varepsilon\ [\text{‰}]"),
                   Mathe(r"\sigma\ [\mathrm{N/mm^2}]")],
             zeilen=zeilen, ausrichtung="lrrrrr",
-            titel="Kräfte im Bruchzustand – Beton als Resultierende, Bewehrung je Element")
+            titel=T("Kräfte im Bruchzustand – Beton als Resultierende, Bewehrung je Element"))
         if self.analyse.spannglieder:
             p.text(DEHNUNG_AM_GLIED)
         y_S, z_S = q.bezug
         p.formel(werte.kraft("N_int", "N_{Rd}", sum(a.N for a in anteile)), r"\sum F_i", {},
-                 titel="Probe: Normalkraft")
+                 titel=T("Probe: Normalkraft"))
         # Je Moment, das zaehlt, seine Probe: um y mit den Abstaenden in z, um z mit denen in y.
         M_int = (sum(-a.N * (a.z - z_S) for a in anteile),
                  sum(-a.N * (a.y - y_S) for a in anteile))
@@ -356,4 +355,4 @@ class SchiefeBiegung(Nachweis):
             quer = "z" if achse == "y" else "y"
             p.formel(werte.moment(f"M_{achse}_int", f"M_{{{achse},Rd}}", M),
                      rf"-\sum F_i \cdot ({quer}_i - {quer}_S)", {},
-                     titel=f"Probe: Moment um {achse}")
+                     titel=T("Probe: Moment um {achse}", achse=achse))

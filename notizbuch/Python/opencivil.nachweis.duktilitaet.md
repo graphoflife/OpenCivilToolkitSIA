@@ -1,5 +1,5 @@
 ---
-erzeugt: 0e6a77e2dd1a
+erzeugt: 302acc780ded
 art: modul
 tags: [modul]
 ---
@@ -205,7 +205,7 @@ Symbolen da, die Fassung mit Zahlen und Einheiten entsteht daraus.
 - `HOECHSTENS = 0.5` – So weit laesst sich der Beiwert hoechstens anheben: darueber raet SIA 262:2025, 4.1.4.2.6 ab.
 - `BEZUG_F_YD = 435000000.0` – Die Fliessgrenze, auf die sich der Beiwert bezieht, in Pa: f_yd von B500, so gerundet, wie die Norm sie in die Grenze schreibt.
 - `HOECHSTE_FESTIGKEIT = 50000000.0` – Bis zu dieser Festigkeit f_ck, in Pa, gilt die Grenze: C50/60.
-- `DUKTILITAETSBEDINGUNG = 'Bedingung der Duktilität'` – Die Seite im Notizbuch: die Bedingung der Platte und die des gezeichneten Querschnitts sind dieselbe.
+- `DUKTILITAETSBEDINGUNG = T('Bedingung der Duktilität')` – Die Seite im Notizbuch: die Bedingung der Platte und die des gezeichneten Querschnitts sind dieselbe.
 - `BEDINGUNG = '\\frac{x}{d} \\le k \\cdot \\frac{435\\,\\mathrm{N/mm^2}}{f_{yd}}'` – Die Bedingung – fuer beide dieselbe, wie die Zeile ihrer Grenze ([[opencivil.nachweis.duktilitaet#protokoll_grenze|protokoll_grenze]]).
 
 ## Braucht

@@ -37,8 +37,8 @@ from opencivil.nachweis.qa_holz_werte import (
 from opencivil.querschnitt.analyse import Querschnittsanalyse
 
 #: Die Biegung, je mit und ohne k_h -- eine Vorlage, ein Name.
-BIEGUNG = (r"@eta \cdot @f_m \cdot @W", "Biegewiderstand eines Holzquerschnitts")
-BIEGUNG_K_H = (r"@eta \cdot @k_h \cdot @f_m \cdot @W", "Biegewiderstand des Brettschichtholzes")
+BIEGUNG = (r"@eta \cdot @f_m \cdot @W", T("Biegewiderstand eines Holzquerschnitts"))
+BIEGUNG_K_H = (r"@eta \cdot @k_h \cdot @f_m \cdot @W", T("Biegewiderstand des Brettschichtholzes"))
 
 
 class KennzahlenHolzQA(Kennzahlprozedur):
@@ -75,7 +75,8 @@ class KennzahlenHolzQA(Kennzahlprozedur):
                  referenz=gl.REFERENZ_24)
         bezuege = ([Eingabebezug("A", analyse.id_von("A"))] + werte.als_eingaben()
                    + stoffbezuege(werte.stoff))
-        super().__init__(basis, bezuege=bezuege, titel=f"Kennzahlen – {analyse.name}",
+        super().__init__(basis, bezuege=bezuege, titel=T("Kennzahlen – {analyse.name}",
+                                                         analyse=analyse),
                          abschnitt=analyse.abschnitt)
 
     def _mit_k_h(self, achse: str) -> bool:
@@ -87,10 +88,10 @@ class KennzahlenHolzQA(Kennzahlprozedur):
     def rechne(self, e: Eingaben, p: Protokoll) -> Dict[str, Groesse]:
         p.titel(T("Kennzahlen"))
         p.erklaerung(
-            "Was der Holzquerschnitt aufnimmt, ohne Bezug auf einen Lastfall: je Beanspruchung "
-            "allein, linear, mit den Bemessungswerten der Tabellen und η_w der Feuchteklasse – "
-            "ohne stossartige Einwirkung. Knicken und Kippen gehören dem Stab und sind hier "
-            "nicht dabei.")
+            T("Was der Holzquerschnitt aufnimmt, ohne Bezug auf einen Lastfall: je Beanspruchung "
+              "allein, linear, mit den Bemessungswerten der Tabellen und η_w der Feuchteklasse – "
+              "ohne stossartige Einwirkung. Knicken und Kippen gehören dem Stab und sind hier "
+              "nicht dabei."))
         ergebnis: Dict[str, Groesse] = {}
         stoff = self.werte.stoff
         eta, A = e["eta_w"], e["A"]
@@ -112,7 +113,7 @@ class KennzahlenHolzQA(Kennzahlprozedur):
             p.hinweis(grund)
         p.formel(belegen("N_Rd_druck", eta, f("f_c_0_d"), A, vorzeichen=-1.0), DRUCK[0],
                  {"eta": eta, "f_c": f("f_c_0_d"), "A": A},
-                 titel="Druckwiderstand, ohne Knicken", referenz=gl.REFERENZ_10, name=DRUCK[1])
+                 titel=T("Druckwiderstand, ohne Knicken"), referenz=gl.REFERENZ_10, name=DRUCK[1])
 
         p.titel(T("Biegung"), ebene=3)
         for a in self.werte.achsen:

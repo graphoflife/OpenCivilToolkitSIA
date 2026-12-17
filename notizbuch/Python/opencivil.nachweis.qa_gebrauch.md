@@ -1,5 +1,5 @@
 ---
-erzeugt: 97f288242393
+erzeugt: 53594f1510e9
 art: modul
 tags: [modul]
 ---
@@ -114,7 +114,7 @@ Grenze (siehe Dateikopf). Die Ebene eines Lastfalls traegt N, M_y und M_z
 mit gedrehter Nulllinie ([[opencivil.nachweis.gebrauchsebene#gebrauchsebene|gebrauchsebene]]);
 «einachsig» bleibt sie waagrecht.
 
-- `messung = 'Gerechnet wird am gerissenen Querschnitt: der Beton nimmt keinen Zug…`
+- `messung = T('Gerechnet wird am gerissenen Querschnitt: der Beton nimmt keinen Z…`
 - `regel_der_rissbreite = GRENZE_JE_STAB`
 
 #### AnalyseStellen.basis
@@ -219,10 +219,10 @@ Der ganze Querschnitt reisst: seine Risskraft gegen alle Staebe zusammen,
 je Gruppe bis zu ihrer zulaessigen Spannung
 ([[opencivil.nachweis.risskraftnachweis#Risskraftnachweis|Risskraftnachweis]]).
 
-- `AM_QUERSCHNITT = 'Am gezeichneten Querschnitt reisst der ganze Beton, und alle Stäbe t…`
-- `SPANNGLIEDER = f'hier nicht mitgezählt – N_Riss gilt ohne Vorspannung, N_s,adm nur m…`
+- `AM_QUERSCHNITT = T('Am gezeichneten Querschnitt reisst der ganze Beton, und alle Stäbe…`
+- `SPANNGLIEDER = T('hier nicht mitgezählt – N_Riss gilt ohne Vorspannung, N_s,adm nur …`
 - `WIDERSTAND = ('N_s_adm', 'N_{s,adm}', 'N_s,adm')`
-- `TITEL_WIDERSTAND = 'Aufnehmbare Risskraft'`
+- `TITEL_WIDERSTAND = T('Aufnehmbare Risskraft')`
 - `REFERENZ_WIDERSTAND = REFERENZ_TABELLE`
 
 #### ZwaengungNormalkraftQA.glieder

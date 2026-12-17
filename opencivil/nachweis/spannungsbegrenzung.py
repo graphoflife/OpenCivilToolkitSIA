@@ -194,62 +194,54 @@ def protokoll_festlegungen(p: Protokoll, wahl: Rechenwahl) -> None:
     die Grenze selbst (:meth:`Spannungsgrenze.festlegung`). Fuer die Platte
     und den gezeichneten Querschnitt dieselben Absaetze.
     """
-    p.titel("Welche Werte angesetzt werden", ebene=3)
+    p.titel(T("Welche Werte angesetzt werden"), ebene=3)
     p.erklaerung(
-        "Drei Festlegungen stecken in jeder Zahl unten, und alle drei "
-        "sind Auslegung der Norm und nicht Rechnung. Erstens das "
-        "Kriechen: angesetzt wird das φ dieses Kapitels. Ein grösseres φ "
-        "weicht den Beton auf, die Druckzone wächst, der Hebelarm wird "
-        "kleiner und die Stahlspannung damit grösser; mit φ = 0 gehen die "
-        "Spannungen zurück, und der Nachweis geht leichter auf. Mit dem "
-        "Spannungsblock hängt kein Gesetz am Modul – dort wirkt φ nicht."
+        T("Drei Festlegungen stecken in jeder Zahl unten, und alle drei sind Auslegung der Norm "
+          "und nicht Rechnung. Erstens das Kriechen: angesetzt wird das φ dieses Kapitels. Ein "
+          "grösseres φ weicht den Beton auf, die Druckzone wächst, der Hebelarm wird kleiner und "
+          "die Stahlspannung damit grösser; mit φ = 0 gehen die Spannungen zurück, und der "
+          "Nachweis geht leichter auf. Mit dem Spannungsblock hängt kein Gesetz am Modul – dort "
+          "wirkt φ nicht.")
     )
     satz = wahl.saetze.einheitlich
     if satz is Werkstoffsatz.CHARAKTERISTISCH:
         p.erklaerung(
-            "Zweitens die Werkstoffgesetze: sie rechnen ohne "
-            "Teilsicherheitsbeiwerte. Der Stahl ist linear bis f_yk und "
-            "fliesst dann, der Beton trägt höchstens f_ck. Die Norm verlangt im "
-            "Gebrauch Mittelwerte (SIA 262:2025, 4.4.1.2). Einen Mittelwert der "
-            "Fliessgrenze nennt sie nicht, darum f_yk. Beim Beton wäre es f_cm, "
-            "das höher liegt: mit f_ck kommt der Beton früher an seine Grenze, "
-            "und die Stahlspannung wird eher grösser – das liegt auf der "
-            "sicheren Seite. Läge das Plateau des Stahls bei f_yd, bliebe jede "
-            "Stahlspannung darunter, und eine Grenze darüber könnte nie "
-            "überschritten werden."
+            T("Zweitens die Werkstoffgesetze: sie rechnen ohne Teilsicherheitsbeiwerte. Der Stahl"
+              " ist linear bis f_yk und fliesst dann, der Beton trägt höchstens f_ck. Die Norm "
+              "verlangt im Gebrauch Mittelwerte (SIA 262:2025, 4.4.1.2). Einen Mittelwert der "
+              "Fliessgrenze nennt sie nicht, darum f_yk. Beim Beton wäre es f_cm, das höher "
+              "liegt: mit f_ck kommt der Beton früher an seine Grenze, und die Stahlspannung wird"
+              " eher grösser – das liegt auf der sicheren Seite. Läge das Plateau des Stahls bei "
+              "f_yd, bliebe jede Stahlspannung darunter, und eine Grenze darüber könnte nie "
+              "überschritten werden.")
         )
     elif satz is Werkstoffsatz.BEMESSUNG:
         p.erklaerung(
-            "Zweitens die Werkstoffgesetze: sie rechnen hier mit den "
-            "Bemessungswerten f_cd und f_yd. Das Plateau des Stahls liegt "
-            "damit bei f_yd – eine Stahlspannung darüber gibt es nicht, und "
-            "eine Grenze darüber kann nicht überschritten werden."
+            T("Zweitens die Werkstoffgesetze: sie rechnen hier mit den Bemessungswerten f_cd und "
+              "f_yd. Das Plateau des Stahls liegt damit bei f_yd – eine Stahlspannung darüber "
+              "gibt es nicht, und eine Grenze darüber kann nicht überschritten werden.")
         )
     else:
         p.erklaerung(
-            "Zweitens die Werkstoffgesetze: jeder Baustoff rechnet mit seinen "
-            "Werten, wie oben gewählt – charakteristisch ohne "
-            "Teilsicherheitsbeiwerte, mit Bemessungswerten mit ihnen. Ein Stahl "
-            "mit f_yd hat sein Plateau dort: eine Stahlspannung darüber gibt es "
-            "bei ihm nicht, und eine Grenze darüber kann nicht überschritten werden."
+            T("Zweitens die Werkstoffgesetze: jeder Baustoff rechnet mit seinen Werten, wie oben "
+              "gewählt – charakteristisch ohne Teilsicherheitsbeiwerte, mit Bemessungswerten mit "
+              "ihnen. Ein Stahl mit f_yd hat sein Plateau dort: eine Stahlspannung darüber gibt "
+              "es bei ihm nicht, und eine Grenze darüber kann nicht überschritten werden.")
         )
     if wahl.arten.mit_block:
         p.erklaerung(
-            "Mit dem Spannungsblock trägt der Beton unter (1 − 0.85)·ε_c2d "
-            "nichts. Unter Gebrauchslast liegt die Druckresultierende damit "
-            "am Rand, und der Hebelarm wird beinahe d – die Stahlspannung "
-            "kleiner, als der Querschnitt sie hat. Der Block ist ein Modell "
-            "für den Bruch.")
+            T("Mit dem Spannungsblock trägt der Beton unter (1 − 0.85)·ε_c2d nichts. Unter "
+              "Gebrauchslast liegt die Druckresultierende damit am Rand, und der Hebelarm wird "
+              "beinahe d – die Stahlspannung kleiner, als der Querschnitt sie hat. Der Block ist "
+              "ein Modell für den Bruch."))
 
 
 #: Was verglichen wird, wenn die Bewehrung fliesst -- siehe Dateikopf.
 VERGLEICH_BEIM_FLIESSEN = (
-    "Fliesst die Bewehrung, bleibt ihre Spannung am Plateau stehen, "
-    "während die Dehnung weiterwächst. Verglichen wird dann die "
-    "Dehnung: ε_s gegen ε_s,adm = σ_s,adm / E_s. Solange der Stahl "
-    "elastisch bleibt, ist das genau der Spannungsvergleich; fliesst "
-    "er, fällt der Nachweis durch, und zwar um so deutlicher, je "
-    "weiter er gedehnt ist."
+    T("Fliesst die Bewehrung, bleibt ihre Spannung am Plateau stehen, während die Dehnung "
+      "weiterwächst. Verglichen wird dann die Dehnung: ε_s gegen ε_s,adm = σ_s,adm / E_s. Solange"
+      " der Stahl elastisch bleibt, ist das genau der Spannungsvergleich; fliesst er, fällt der "
+      "Nachweis durch, und zwar um so deutlicher, je weiter er gedehnt ist.")
 )
 
 
@@ -451,11 +443,10 @@ class PlattenStellen(Stahlspannungsort):
     """
 
     regel_der_rissbreite = (
-        "Massgebend ist der dickste Stab der Tragrichtung. Welche Lage die "
-        "grösste Zugspannung trägt, wechselt mit dem Lastfall – bei einem "
-        "Feldmoment die untere, bei einem Stützmoment die obere –, und der "
-        "dickste Stab gibt die kleinste zulässige Spannung. Das liegt für "
-        "beide auf der sicheren Seite.")
+        T("Massgebend ist der dickste Stab der Tragrichtung. Welche Lage die grösste Zugspannung "
+          "trägt, wechselt mit dem Lastfall – bei einem Feldmoment die untere, bei einem "
+          "Stützmoment die obere –, und der dickste Stab gibt die kleinste zulässige Spannung. "
+          "Das liegt für beide auf der sicheren Seite."))
 
     def __init__(self, querschnitt, richtung: Richtung) -> None:
         self.posten = querschnitt.posten_in_richtung(richtung)
@@ -479,15 +470,13 @@ class PlattenStellen(Stahlspannungsort):
         self.beschriftung = verbunden(("", richtung.beschriftung), " ")
         self.titelzusatz = verbunden(("", richtung.beschriftung), " – ")
         self.stahlindex = f"{{s,{r}}}"
-        mehrere = (" Liegen unten und oben verschiedene Stähle, hat jeder seine "
-                   "Grenze, und massgebend ist die gezogene Lage mit dem kleinsten "
-                   "Erfüllungsgrad." if len(self.staehle) > 1 else "")
+        mehrere = (T(" Liegen unten und oben verschiedene Stähle, hat jeder seine Grenze, und "
+                     "massgebend ist die gezogene Lage mit dem kleinsten Erfüllungsgrad.") if len(self.staehle) > 1 else "")
         self.messung = (
-            f"Gerechnet wird am gerissenen Querschnitt: der Beton nimmt "
-            f"keinen Zug auf (SIA 262:2025, 4.1.4.1.4). Die Bewehrung wirkt "
-            f"auf Zug und auf Druck – nur in der Handrechnung zählt die "
-            f"gedrückte nicht. Gemessen wird an der am stärksten gezogenen "
-            f"Lage.{mehrere}")
+            T("Gerechnet wird am gerissenen Querschnitt: der Beton nimmt keinen Zug auf (SIA "
+              "262:2025, 4.1.4.1.4). Die Bewehrung wirkt auf Zug und auf Druck – nur in der "
+              "Handrechnung zählt die gedrückte nicht. Gemessen wird an der am stärksten "
+              "gezogenen Lage.{mehrere}", mehrere=mehrere))
 
     def basis(self, grenze: Type[Spannungsgrenze]) -> str:
         return f"{self.querschnitt.id}.nachweis.{grenze.idteil}.{self.richtung.value}"
@@ -524,7 +513,7 @@ class PlattenStellen(Stahlspannungsort):
         werte = Zwischenwerte(basis)
         dm = werte.laenge("dm_max", r"\varnothing_{max}", durchmesser, stellen=0)
         if anforderung.rissbreite is not None:
-            p.wert(dm, titel="Dickster Stab der Tragrichtung")
+            p.wert(dm, titel=T("Dickster Stab der Tragrichtung"))
 
         grenzen = nach_stahl(zustand, lambda stahl: zulaessige_stahlspannung(
             anforderung=anforderung, f_yk=e.g(stahl.eingabename("f_yk")).si,
@@ -558,11 +547,11 @@ class PlattenStellen(Stahlspannungsort):
                                   wahl: Rechenwahl, phi: Wert, basis: str) -> None:
         if wahl.arten.mit_kriechzahl:
             protokoll_wirksamer_modul(p, e["E_cm"], phi, basis,
-                                      titel="Wirksamer Elastizitätsmodul")
+                                      titel=T("Wirksamer Elastizitätsmodul"))
 
     def protokoll_gesetze(self, p: Protokoll, e: Eingaben, zustand: Stahlzustand,
                           wahl: Rechenwahl, basis: str) -> None:
-        protokoll_gesetze(p, wahl, e, basis, titel="Werkstoffgesetze im Gebrauchszustand",
+        protokoll_gesetze(p, wahl, e, basis, titel=T("Werkstoffgesetze im Gebrauchszustand"),
                           beton=self.querschnitt.beton, posten=self.posten)
 
     def protokoll_verfahren(self, p: Protokoll, zustand: _Plattenzustand,
@@ -585,12 +574,12 @@ class PlattenStellen(Stahlspannungsort):
         p.gleichung(
             rf"{angabe(eps_m)} \qquad {angabe(chi)} \qquad "
             r"\varepsilon(z) = \varepsilon_m + \chi \cdot \left(z - \tfrac{h}{2}\right)",
-            titel="Gefundene Dehnungsebene")
+            titel=T("Gefundene Dehnungsebene"))
         N_int = werte.kraft("N_int", "N_{int}", ebene.N_int)
         M_int = werte.moment("M_int", "M_{int}", ebene.M_int)
         p.gleichung(
             rf"{angabe(N_int)} \;\checkmark \qquad {angabe(M_int)} \;\checkmark",
-            titel="Probe: die Ebene erzeugt die Einwirkung")
+            titel=T("Probe: die Ebene erzeugt die Einwirkung"))
 
 
 # ===========================================================================
@@ -627,7 +616,7 @@ class Spannungsbegrenzung(Teilnachweis):
         anteil: Optional[float] = None,
     ) -> None:
         if not faelle:
-            raise ValueError("Ohne Lastfall gibt es nichts zu begrenzen.")
+            raise ValueError(T("Ohne Lastfall gibt es nichts zu begrenzen."))
         self.ort = ort
         self.richtung = ort.richtung
         self.faelle = list(faelle)
@@ -680,7 +669,7 @@ class Spannungsbegrenzung(Teilnachweis):
         erg = Fallergebnis(fall=fall)
         stellen = zustand.stellen
         if not stellen:
-            erg.begruendung = "Ohne Betonstahl → kein Nachweis."
+            erg.begruendung = T("Ohne Betonstahl → kein Nachweis.")
             return erg
         erg.ebene = ebene = self.ort.ebene(zustand, fall)
         # Nur gezogene Bewehrung: eine gedrueckte Stelle hat keine
@@ -759,7 +748,7 @@ class Spannungsbegrenzung(Teilnachweis):
         ort.protokoll_gesetze(p, e, zustand, wahl, self.id)
         g.festlegung(p, ort, self.anforderung)
         p.erklaerung(VERGLEICH_BEIM_FLIESSEN)
-        p.titel("Wie die Dehnungsebene gefunden wird", ebene=3)
+        p.titel(T("Wie die Dehnungsebene gefunden wird"), ebene=3)
         ort.protokoll_verfahren(p, zustand, wahl)
         return grenzen
 
@@ -779,7 +768,7 @@ class Spannungsbegrenzung(Teilnachweis):
             self._protokoll_fliessen(p, e, erg, grenzen, werte, wirkt, grenze)
         else:
             p.gleichung(bedingung(angabe(wirkt), r"\le", angabe(grenze), erg.erfuellt),
-                        titel="Grösste Zugspannung in der Bewehrung")
+                        titel=T("Grösste Zugspannung in der Bewehrung"))
         erg.ausgang.zeile(p, self.d_ausnutzung[fall.name])
 
     def _protokoll_fliessen(self, p: Protokoll, e: Eingaben, erg: Fallergebnis,
@@ -787,14 +776,14 @@ class Spannungsbegrenzung(Teilnachweis):
                             grenze: Wert) -> None:
         """Der Fall, in dem die Spannung am Plateau stehen bleibt."""
         E_s = e[erg.stahl.eingabename("E_s")]
-        p.text(f"Stahl fliesst (σ_s = {erg.sigma_s / 1e6:.0f} N/mm²) → "
-               f"Vergleich über die Dehnung.")
+        p.text(T("Stahl fliesst (σ_s = {erg_sigma_s:.0f} N/mm²) → Vergleich über die Dehnung.",
+                 erg_sigma_s=erg.sigma_s / 1000000.0))
         p.formel(werte.dehnung("eps_y", r"\varepsilon_y", erg.eps_y),
                  r"\frac{@f_s}{@E_s}", {"f_s": e[erg.stahl.eingabename(self.wahl.satz(erg.stahl).stahl)],
                                         "E_s": E_s},
-                 titel="Grösste Zugdehnung in der Bewehrung", name=FLIESSDEHNUNG,
+                 titel=T("Grösste Zugdehnung in der Bewehrung"), name=FLIESSDEHNUNG,
                  nachsatz=rf"\quad < \quad {angabe(wirkt)}")
         p.formel(grenze, r"\frac{@sigma}{@E_s}",
                  {"sigma": grenzen.gruppe(erg.stelle).wert, "E_s": E_s},
-                 titel="Zulässige Dehnung",
+                 titel=T("Zulässige Dehnung"),
                  nachsatz=vergleich(r"\ge", angabe(wirkt), erg.erfuellt))

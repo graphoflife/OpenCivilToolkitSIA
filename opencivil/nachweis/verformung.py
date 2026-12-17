@@ -241,7 +241,7 @@ class Verformung(Teilnachweis):
     def __init__(self, querschnitt, faelle: Sequence[Verformungsfall], *,
                  faktor: Vergroesserungsfaktor) -> None:
         if not faelle:
-            raise ValueError("Der Verformungsnachweis braucht mindestens einen Fall.")
+            raise ValueError(T("Der Verformungsnachweis braucht mindestens einen Fall."))
         self.querschnitt = querschnitt
         self.richtung = Richtung.X
         self.faelle = list(faelle)
@@ -275,20 +275,20 @@ class Verformung(Teilnachweis):
         p.titel(T("Verformung – {fall.name}", fall=fall), ebene=3)
         if omega is None:
             erg.begruendung = (
-                f"Zug {fall.zugseite} ohne x-Bewehrung → kein Vergrösserungsfaktor, "
-                f"kein Nachweis.")
+                T("Zug {fall.zugseite} ohne x-Bewehrung → kein Vergrösserungsfaktor, kein "
+                  "Nachweis.", fall=fall))
             p.text(erg.begruendung)
             return erg
 
         if omega.groesse.si <= 0.0:
             erg.begruendung = (
-                f"{omega.symbol} = {omega.groesse.si:.2f}: ab ρ′ = 5 % gibt (104) keinen "
-                f"positiven Faktor → kein Nachweis.")
+                T("{omega.symbol} = {omega.groesse.si:.2f}: ab ρ′ = 5 % gibt (104) keinen "
+                  "positiven Faktor → kein Nachweis.", omega=omega))
             p.text(erg.begruendung)
             return erg
 
         werte = Zwischenwerte(f"{self.id}.{fall.kennung}")
-        w = werte.laenge("w", "w", fall.w.si, "Durchbiegung mit E_cm")
+        w = werte.laenge("w", "w", fall.w.si, T("Durchbiegung mit E_cm"))
         L = werte.wert("L", "L", fall.laenge, 2, T("Spannweite"))
         w_eff = werte.laenge("w_eff", "w_{eff}", omega.groesse.si * fall.w.si,
                              T("Einwirkung"))

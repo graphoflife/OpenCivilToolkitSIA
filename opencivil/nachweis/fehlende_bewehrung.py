@@ -79,7 +79,7 @@ class FehlendeBewehrung(Nachweis):
     ) -> None:
         if not faelle:
             raise ValueError(
-                "Ohne ausgefallene Nachweise gibt es nichts zu melden.")
+                T("Ohne ausgefallene Nachweise gibt es nichts zu melden."))
         self.querschnitt = querschnitt
         self.richtung = richtung
         self.faelle = list(faelle)
@@ -111,7 +111,7 @@ class FehlendeBewehrung(Nachweis):
                   self=self))
 
     def pruefe(self, e: Eingaben, p: Protokoll):
-        p.titel(f"Ohne Bewehrung – {self.richtung.beschriftung}")
+        p.titel(T("Ohne Bewehrung – {self.richtung.beschriftung}", self=self))
         p.text(self.grund)
 
         urteile: List[NachweisUrteil] = []

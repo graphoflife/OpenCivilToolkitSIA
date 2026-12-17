@@ -50,7 +50,7 @@ from opencivil.core.berechnung import Eingaben
 from opencivil.core.einheiten import Groesse
 from opencivil.core.latex import Mathe
 from opencivil.core.protokoll import Protokoll, Zwischenwerte
-from opencivil.core.sprache import T
+from opencivil.core.sprache import T, aufgezaehlt
 from opencivil.core.suche import illinois
 from opencivil.core.wert import Wert
 from opencivil.nachweis import linie as geo
@@ -238,9 +238,9 @@ class Handlinie(Widerstandslinie):
             if punkt is None:
                 punkt = wert("P", genau.symbol, ziel.von(genau), ziel)
             p.formel(rd, "@P", {"P": punkt},
-                     titel=titel or (f"Widerstand bei {lauf.name}_Ed = "
-                                     f"{_k(fest)} {lauf.einheit.beschriftung} – "
-                                     f"ein Eckpunkt liegt genau dort"), name=name)
+                     titel=titel or (T("Widerstand bei {lauf.name}_Ed = {_k_fest} "
+                                       "{lauf.einheit.beschriftung} – ein Eckpunkt liegt genau "
+                                       "dort", lauf=lauf, _k_fest=_k(fest))), name=name)
             return
 
         p.formel(
@@ -261,7 +261,7 @@ class Handlinie(Widerstandslinie):
                 [Mathe(q.symbol), Mathe(_k(lauf.von(q))), Mathe(_k(ziel.von(q)))]
                 for q in (a, b)
             ],
-            titel="Stützpunkte der Interpolation",
+            titel=T("Stützpunkte der Interpolation"),
             ausrichtung="lrr",
         )
 
@@ -440,29 +440,30 @@ class Ebenenlinie(Widerstandslinie):
         """
         wahl = self.wahl
         p.erklaerung(
-            "Der Querschnitt bleibt eben (Bernoulli). Zu jeder Dehnungsebene ergeben "
-            "sich Normalkraft und Moment aus den Spannungen über die Höhe; Zug ist "
-            "positiv, das Moment bezieht sich auf die halbe Querschnittshöhe. Die "
-            "Resistenzlinie ist der Rand aller zulässigen Ebenen: an ihm erreicht der "
-            "Stahl ε_ud, der Beton am gedrückten Rand −ε_c2d oder, wenn der ganze "
-            "Querschnitt gedrückt ist, im Punkt C −ε_c1d."
+            T("Der Querschnitt bleibt eben (Bernoulli). Zu jeder Dehnungsebene ergeben sich "
+              "Normalkraft und Moment aus den Spannungen über die Höhe; Zug ist positiv, das "
+              "Moment bezieht sich auf die halbe Querschnittshöhe. Die Resistenzlinie ist der "
+              "Rand aller zulässigen Ebenen: an ihm erreicht der Stahl ε_ud, der Beton am "
+              "gedrückten Rand −ε_c2d oder, wenn der ganze Querschnitt gedrückt ist, im Punkt C "
+              "−ε_c1d.")
         )
         if wahl.art is Rechenart.PARABEL:
             protokoll_wirksamer_modul(p, e["E_cm"], phi, basis,
-                                      titel="Wirksamer Modul der Parabel")
-        protokoll_gesetze(p, wahl, e, basis, titel="Werkstoffgesetze", beton=beton, posten=posten)
+                                      titel=T("Wirksamer Modul der Parabel"))
+        protokoll_gesetze(p, wahl, e, basis, titel=T("Werkstoffgesetze"), beton=beton, posten=posten)
         p.ansatz(
             r"N = \int_A \sigma\,\mathrm{d}A \qquad "
             r"M = \int_A \sigma \cdot \left(z - \tfrac{h}{2}\right)\,\mathrm{d}A",
-            titel="Schnittgrössen aus der Spannungsverteilung", referenz="SIA 262:2025, 4.3.2.3",
+            titel=T("Schnittgrössen aus der Spannungsverteilung"), referenz="SIA 262:2025, 4.3.2.3",
         )
-        mittel = ", jede mit ihrer mittleren Spannung" if wahl.art.mit_block else ""
+        mittel = T(", jede mit ihrer mittleren Spannung") if wahl.art.mit_block else ""
         p.erklaerung(
-            f"Der Beton ist in {self.streifen} Fasern über die Höhe geteilt{mittel}, die "
-            f"Bewehrung zählt Lage für Lage, und an ihrer Stelle zählt der Stahl statt "
-            f"des Betons – auch die gedrückte Bewehrung wirkt mit. Den Widerstand bei "
-            f"einer Einwirkung sucht die Rechnung auf dem Rand selbst, zwischen zwei "
-            f"benachbarten Ebenen; was dort gilt, zeigt bei jeder Kombination die Probe."
+            T("Der Beton ist in {self.streifen} Fasern über die Höhe geteilt{mittel}, die "
+              "Bewehrung zählt Lage für Lage, und an ihrer Stelle zählt der Stahl statt des "
+              "Betons – auch die gedrückte Bewehrung wirkt mit. Den Widerstand bei einer "
+              "Einwirkung sucht die Rechnung auf dem Rand selbst, zwischen zwei benachbarten "
+              "Ebenen; was dort gilt, zeigt bei jeder Kombination die Probe.",
+              self=self, mittel=mittel)
         )
         # Rechnen alle Staehle im selben Wertesatz, steht sein Zeichen im
         # Kopf -- sonst schlicht die Fliessgrenze, wie in der Handrechnung.
@@ -474,7 +475,7 @@ class Ebenenlinie(Widerstandslinie):
             zeilen=[[l.text, Mathe(f"{l.a_s * 1e6:.0f}"), Mathe(f"{l.z * 1e3:.1f}"),
                      Mathe(f"{l.stahl.f_yd / 1e6:.0f}")]
                     for l in self.lagen],
-            titel="Berücksichtigte Bewehrungslagen",
+            titel=T("Berücksichtigte Bewehrungslagen"),
             ausrichtung="lrrr",
         )
 
@@ -496,8 +497,9 @@ class Ebenenlinie(Widerstandslinie):
                                   stellen=3)
         p.gleichung(rf"{eps_oben.symbol} = {eps_oben.zahl_latex()} \qquad "
                     rf"{eps_unten.symbol} = {eps_unten.zahl_latex()}",
-                    titel=titel or (f"Bruchzustand bei {lauf.name}_Ed = {_k(fest)} "
-                                    f"{lauf.einheit.beschriftung} – die Dehnungsebene"))
+                    titel=titel or (T("Bruchzustand bei {lauf.name}_Ed = {_k_fest} "
+                                      "{lauf.einheit.beschriftung} – die Dehnungsebene",
+                                      lauf=lauf, _k_fest=_k(fest))))
 
         chi = (treffer.eps_unten - treffer.eps_oben) / self.h
         N, M = self.kraefte(treffer.eps_oben, treffer.eps_unten)
@@ -513,13 +515,13 @@ class Ebenenlinie(Widerstandslinie):
             kopf=[T("Teil"), Mathe(r"\varepsilon\ [‰]"), Mathe(r"\sigma\ [\mathrm{N/mm^2}]"),
                   Mathe(r"A\ [\mathrm{mm}^2]"), Mathe(r"F\ [\mathrm{kN}]"),
                   Mathe(r"z\ [\mathrm{mm}]")],
-            zeilen=[["Beton, Resultierende", Mathe("–"), Mathe("–"), Mathe("–"),
+            zeilen=[[T("Beton, Resultierende"), Mathe("–"), Mathe("–"), Mathe("–"),
                      Mathe(f"{F_c / 1e3:.1f}"),
                      Mathe("–" if z_c != z_c else f"{z_c * 1e3:.1f}")]]
             + [[text, Mathe(f"{eps * 1e3:.3f}"), Mathe(f"{sigma / 1e6:.1f}"),
                 Mathe(f"{a_s * 1e6:.0f}"), Mathe(f"{F / 1e3:.1f}"), Mathe(f"{z * 1e3:.1f}")]
                for text, eps, sigma, a_s, F, z in stahl],
-            titel="Kräfte in diesem Bruchzustand – Zug positiv, z ab Oberkante",
+            titel=T("Kräfte in diesem Bruchzustand – Zug positiv, z ab Oberkante"),
             ausrichtung="lrrrrr",
         )
 
@@ -530,15 +532,16 @@ class Ebenenlinie(Widerstandslinie):
         probe = werte.wert("probe", f"{lauf.name}_{{Ed}}",
                            Groesse.aus_si(summen[lauf][1], lauf.einheit))
         p.gleichung(rf"{summen[lauf][0]} = {probe.zahl_latex()} = {probe.symbol}",
-                    titel="Probe: die Ebene trägt genau die Einwirkung")
+                    titel=T("Probe: die Ebene trägt genau die Einwirkung"))
         rd = ergebnis if ergebnis is not None else werte.wert(
             "Rd", f"{achse.name}_{{{self.wahl.index}}}",
             Groesse.aus_si(summen[achse][1], achse.einheit))
         p.gleichung(rf"{rd.symbol} = {summen[achse][0]} = {rd.zahl_latex()}",
-                    titel=f"{achse.widerstand} aus den Teilkräften")
+                    titel=T("{achse.widerstand} aus den Teilkräften", achse=achse))
         erreicht = self.erreicht(treffer.eps_oben, treffer.eps_unten)
         if erreicht:
-            p.text(f"Massgebend: {' und '.join(erreicht)} auf der Grenzdehnung.")
+            p.text(T("Massgebend: {grenzen} auf der Grenzdehnung.",
+                     grenzen=aufgezaehlt(erreicht)))
 
 
 def _trifft(a: float, b: float) -> bool:

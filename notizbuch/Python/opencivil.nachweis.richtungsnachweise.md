@@ -1,5 +1,5 @@
 ---
-erzeugt: 95cf7e4c0561
+erzeugt: cadcef37fa0c
 art: modul
 tags: [modul]
 ---
@@ -80,7 +80,7 @@ class DuktilitaetQA(Richtungsnachweis)
 
 `x/d <= k * 435 N/mm^2 / f_yd` bei reiner Biegung, je Richtung.
 
-- `THEMA = 'Duktilität je Richtung'`
+- `THEMA = T('Duktilität je Richtung')`
 - `LANGNAME = T('Duktilität')`
 - `ART = 'x/d'`
 
@@ -98,7 +98,7 @@ class SproedesVersagenQA(Richtungsnachweis)
 
 `M_Rd(N = 0) >= M_Riss` je Richtung.
 
-- `THEMA = 'Sprödes Versagen je Richtung'`
+- `THEMA = T('Sprödes Versagen je Richtung')`
 - `LANGNAME = T('Sprödes Versagen')`
 - `ART = T('Riss')`
 

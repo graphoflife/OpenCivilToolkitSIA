@@ -33,4 +33,16 @@ SAETZE: Dict[str, str] = {
     "Hinweise:": "[Hinweis:Pl]:",
     "Damit weitergerechnet werden kann, werden gebraucht:":
         "To continue the [Berechnung:sg], these are needed:",
+    "PDF erzeugt mit {maschine}: {pfad}": "PDF created with {maschine}: {pfad}",
+    "LaTeX geschrieben: {pfad} ({meldung})": "LaTeX written: {pfad} ({meldung})",
+    (
+        "keine TeX-Maschine gefunden (gesucht wurde nach {maschinen}); das .tex lässt sich "
+        "unverändert in Overleaf einfügen"):
+        (
+            "no TeX engine found (looked for {maschinen}); the .tex can be pasted into Overleaf as"
+            " it is"),
+    "{name} nicht ausführbar: {fehler}": "{name} cannot be run: {fehler}",
+    "{name} lieferte kein PDF: {zeile}": "{name} produced no PDF: {zeile}",
+    "{name} lieferte kein PDF: keine Ausgabe": "{name} produced no PDF: no output",
+    "PDF war nicht verlangt.": "No PDF was requested.",
 }

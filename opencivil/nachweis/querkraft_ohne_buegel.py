@@ -76,10 +76,10 @@ REFERENZ_PLASTISCH = "SIA 262:2025, 4.3.3.2.3, (41)"
 REFERENZ_DEKOMPRESSION = "SIA 262:2025, 4.3.3.2.6"
 
 #: Was eps_v ist: die Dehnung, mit der die Norm den Widerstand bemisst.
-DEHNUNG = "Nominelle Dehnung der Zugbewehrung"
+DEHNUNG = T("Nominelle Dehnung der Zugbewehrung")
 
 #: Die Seite des Widerstands im Notizbuch -- Ansatz und Rechnung stehen darauf.
-OHNE_BUEGEL = "Querkraftwiderstand ohne Querkraftbewehrung"
+OHNE_BUEGEL = T("Querkraftwiderstand ohne Querkraftbewehrung")
 
 #: Stuetzstellen der M_Ed-v_Rd-Kurve.
 KURVENPUNKTE = 50
@@ -212,8 +212,8 @@ def widerstand(
     if d_v <= 0.0:
         return Widerstandspunkt(
             m_Dd=m_Dd, eps_v=0.0, k_d=0.0, v_Rd=0.0,
-            grund=(f"d_v = {d_v * 1e3:.1f} mm ≤ 0 – die Einlage reicht über die ganze "
-                   f"statische Höhe → ohne Bügel kein Querkraftwiderstand."))
+            grund=(T("d_v = {d_v:.1f} mm ≤ 0 – die Einlage reicht über die ganze statische Höhe →"
+                     " ohne Bügel kein Querkraftwiderstand.", d_v=d_v * 1000.0)))
     zaehler = abs(M_Ed) - m_Dd
     nenner = m_Rd - m_Dd
     plastisch = False
@@ -506,9 +506,9 @@ class QuerkraftOhneBuegel(Querkraft):
     def _protokoll_ansatz(self, p: Protokoll, e: Eingaben) -> None:
         p.titel(T("Querkraft – {self.richtung.beschriftung}", self=self))
         p.erklaerung(
-            "Querkraftwiderstand ohne Querkraftbewehrung. Massgebend sind die "
-            "statische Höhe der gezogenen Bewehrung, die Grösstkorngrösse und "
-            "die nominelle Dehnung der Zugbewehrung."
+            T("Querkraftwiderstand ohne Querkraftbewehrung. Massgebend sind die statische Höhe "
+              "der gezogenen Bewehrung, die Grösstkorngrösse und die nominelle Dehnung der "
+              "Zugbewehrung.")
         )
         # Bei einem Stahl mit seinem Zeichen; bei zweien das allgemeine --
         # welcher gilt, steht bei jedem Fall.
@@ -519,18 +519,18 @@ class QuerkraftOhneBuegel(Querkraft):
         p.ansatz(
             rf"V_{{Rd}} = k_d \cdot {s['tau_cd']} \cdot d_v \qquad "
             r"k_d = \frac{1}{1 + \varepsilon_v \cdot d \cdot k_g}",
-            titel="Ansatz", referenz="SIA 262:2025, 4.3.3.2.1, (35), (36)", name=OHNE_BUEGEL)
+            titel=T("Ansatz"), referenz="SIA 262:2025, 4.3.3.2.1, (35), (36)", name=OHNE_BUEGEL)
         p.ansatz(
             r"m_{Dd} = -\frac{N_{Ed} \cdot h}{6} \qquad "
             rf"\varepsilon_v = \frac{{{s['f_yd']} \cdot \left(\left|m_{{Ed}}\right| "
             r"- m_{Dd}\right)}"
             rf"{{{s['E_s']} \cdot \left(\left|m_{{Rd}}(N_{{Ed}})\right| - m_{{Dd}}\right)}}",
-            titel="Dekompressionsmoment und Dehnung", referenz=REFERENZ_DEHNUNG)
+            titel=T("Dekompressionsmoment und Dehnung"), referenz=REFERENZ_DEHNUNG)
         p.erklaerung(
-            "N_Ed zählt mit Vorzeichen, Zug positiv: Druck hebt das "
-            "Dekompressionsmoment und entlastet, Zug macht es negativ und "
-            "vergrössert die Dehnung. Da der Widerstand über m_Ed und N_Ed von "
-            "der Einwirkung abhängt, wird er für jede Kombination einzeln bestimmt."
+            T("N_Ed zählt mit Vorzeichen, Zug positiv: Druck hebt das Dekompressionsmoment und "
+              "entlastet, Zug macht es negativ und vergrössert die Dehnung. Da der Widerstand "
+              "über m_Ed und N_Ed von der Einwirkung abhängt, wird er für jede Kombination "
+              "einzeln bestimmt.")
         )
         # Grösstkorn und Einlage gehen nur hier ein. Sie stehen darum
         # hier und nicht am Anfang der Plattenanalyse, wo sie zwischen
@@ -552,7 +552,7 @@ class QuerkraftOhneBuegel(Querkraft):
         fall = erg.fall
         M_Ed, N_Ed = fall.M_Ed.si, fall.N_Ed.si
 
-        p.titel(f"Querkraftnachweis – {fall.name}", ebene=3)
+        p.titel(T("Querkraftnachweis – {fall.name}", fall=fall), ebene=3)
         self._protokoll_einwirkung(p, fall)
 
         # Ohne Bewehrung auf der gezogenen Seite gibt es kein d -- und nichts
@@ -568,7 +568,7 @@ class QuerkraftOhneBuegel(Querkraft):
         m_Dd = werte.moment("m_Dd", "m_{Dd}", erg.m_Dd)
         p.formel(m_Dd, r"-\frac{@N_Ed \cdot @h}{6}",
                  {"N_Ed": werte.kraft("N_Ed", "N_{Ed}", N_Ed), "h": e["h"]},
-                 titel="Dekompressionsmoment", referenz=REFERENZ_DEKOMPRESSION)
+                 titel=T("Dekompressionsmoment"), referenz=REFERENZ_DEKOMPRESSION)
 
         if not erg.machbar:
             p.text(erg.begruendung)
@@ -596,9 +596,10 @@ class QuerkraftOhneBuegel(Querkraft):
             # Die Dehnung folgt hier nicht der Formel darüber -- sie ist fest.
             # Stünde die Formel mit den Zahlen da, ergäbe sie etwas anderes
             # als das Resultat daneben.
-            p.text(f"|m_Ed| = {Groesse.aus_si(abs(M_Ed), KNM).formatiert(1)} kNm "
-                   f"> m_{idx}(N_Ed) = {m_Rd.formatiert()} kNm → Bewehrung fliesst, "
-                   f"ε_v fest.")
+            p.text(T("|m_Ed| = {groesse_aus_si_abs_m_ed} kNm > m_{idx}(N_Ed) = {m_rd_formatiert} "
+                     "kNm → Bewehrung fliesst, ε_v fest.",
+                     groesse_aus_si_abs_m_ed=Groesse.aus_si(abs(M_Ed), KNM).formatiert(1), idx=idx,
+                     m_rd_formatiert=m_Rd.formatiert()))
             p.formel(eps_v, rf"{PLASTISCH} \cdot \frac{{@f_yd}}{{@E_s}}", stahl,
                      titel=DEHNUNG, referenz=REFERENZ_PLASTISCH, kurz=Kurz.EINSETZEN)
         else:

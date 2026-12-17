@@ -1,5 +1,5 @@
 ---
-erzeugt: c2c63efc9204
+erzeugt: 47ff93bfb5d5
 art: modul
 tags: [modul]
 ---
@@ -92,7 +92,7 @@ class HolzwerteQA(Prozedur)
 
 Die Werte eines Holzquerschnitts, die seine Nachweise lesen – siehe Dateikopf.
 
-- `THEMA = 'Holzquerschnitt'`
+- `THEMA = T('Holzquerschnitt')`
 
 #### HolzwerteQA.brettschicht
 
@@ -121,8 +121,8 @@ def rechne(self, e: Eingaben, p: Protokoll) -> Dict[str, Groesse]
 - `KENNWERTE = ('f_m_d', 'f_t_0_d', 'f_c_0_d', 'f_v_d')` – Was die Nachweise je Holz lesen – die Bemessungswerte der Tabellen 6 und 7.
 - `KENNWERTE_STAB = ('f_m_k', 'f_c_0_k', 'E_0_05')` – Was der Stab dazu liest – Anhang B und die Biegefestigkeit.
 - `TORSION_NUR_RECHTECK = T('Torsion weist das Werkzeug beim Holz nur für ein Rechteck nach, di…` – Warum Torsion nur beim Rechteck nachgewiesen wird – siehe [[opencivil.holzbau.querschnitt]].
-- `ZUG = ('@eta \\cdot @f_t \\cdot @A', 'Zugwiderstand eines Holzquerschnitts')` – Die Widerstaende gegen Normalkraft, die Kennzahlen und Nachweise beide schreiben: je Vorlage ein Name in der Formelsammlung. `@eta` ist η_w oder, stossartig, η_w·η_t.
-- `DRUCK = ('-@eta \\cdot @f_c \\cdot @A', 'Druckwiderstand eines Holzquerschnit…`
+- `ZUG = ('@eta \\cdot @f_t \\cdot @A', T('Zugwiderstand eines Holzquerschnitt…` – Die Widerstaende gegen Normalkraft, die Kennzahlen und Nachweise beide schreiben: je Vorlage ein Name in der Formelsammlung. `@eta` ist η_w oder, stossartig, η_w·η_t.
+- `DRUCK = ('-@eta \\cdot @f_c \\cdot @A', T('Druckwiderstand eines Holzquerschn…`
 - `K_2 = '\\frac{1 - \\frac{192}{\\pi^5} \\cdot \\frac{@b}{@h} \\sum_{n = 1, 3…` – Die Reihen von Saint-Venant fuer k_2 = β/c, b die kurze Seite.
 
 ## Braucht

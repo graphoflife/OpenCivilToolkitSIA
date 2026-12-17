@@ -30,7 +30,7 @@ from opencivil.core.berechnung import Eingabebezug, Eingaben
 from opencivil.core.nachweis import Vergleich
 from opencivil.core.einheiten import GRAD, KN, KN_PRO_M, KNM, Groesse
 from opencivil.core.protokoll import Kurz, Protokoll, Zwischenwerte
-from opencivil.core.sprache import T
+from opencivil.core.sprache import T, verbunden
 from opencivil.core.wert import Wert
 from opencivil.nachweis.querkraft import (
     Querkraft, Querkraftergebnis, Querkraftfall, _hoch, _ohne_zugbewehrung, protokoll_hoehen,
@@ -42,7 +42,7 @@ from opencivil.querschnitt.fachwerk import (
 from opencivil.querschnitt.platte import Richtung
 from opencivil.querschnitt.zugseite import Zugseite
 
-MIT_BUEGELN = "Querkraftwiderstand mit Querkraftbewehrung"
+MIT_BUEGELN = T("Querkraftwiderstand mit Querkraftbewehrung")
 
 #: Wo die Gleichungen stehen, je eine Stelle.
 REFERENZ_BUEGEL = "SIA 262:2025, 4.3.3.4.3, (45)"
@@ -143,9 +143,10 @@ def protokoll_mit_buegeln(p: Protokoll, werte: Zwischenwerte, widerstand: Wert,
     ``widerstand`` ist der Wert, der dabei herauskommt; ``seite`` steht in
     den Titeln, wo zwei Seiten nebeneinander stehen.
     """
-    zug = f", Zug {seite}" if seite else ""
-    p.text(f"{f'Zug {seite}: ' if seite else ''}α = {alpha_min}° … {alpha_max}° ganzgradig "
-           f"→ grösster Widerstand bei α = {q.alpha}°.")
+    zug = T(", Zug {seite}", seite=seite) if seite else ""
+    neigung = T("α = {alpha_min}° … {alpha_max}° ganzgradig → grösster Widerstand bei "
+                "α = {alpha}°.", alpha_min=alpha_min, alpha_max=alpha_max, alpha=q.alpha)
+    p.text(verbunden((T("Zug {seite}", seite=seite), neigung), ": ") if seite else neigung)
     alpha = werte.wert(*_hoch("alpha", r"\alpha", zeichen), Groesse(q.alpha, GRAD), 0)
     buegel = werte.wert(*_hoch("V_Rd_s", "V_{Rd,s}", zeichen),
                         Groesse.aus_si(q.V_Rd_s, KN_PRO_M))
@@ -155,12 +156,12 @@ def protokoll_mit_buegeln(p: Protokoll, werte: Zwischenwerte, widerstand: Wert,
              r"\frac{@A}{@s_x \cdot @s_y} \cdot 0.9 \cdot @d \cdot @f_yd \cdot \cot @alpha",
              {"A": e["a_s_V"], "s_x": e["s_x"], "s_y": s_y, "d": d,
               "f_yd": e["f_yd_V"], "alpha": alpha},
-             titel=f"Widerstand der Bügel{zug}", referenz=REFERENZ_BUEGEL,
+             titel=T("Widerstand der Bügel{zug}", zug=zug), referenz=REFERENZ_BUEGEL,
              name="Widerstand der Bügel", kurz=Kurz.ZEILE)
     p.formel(diagonale,
              r"0.9 \cdot @d \cdot @k_c \cdot @f_cd \cdot \sin @alpha \cdot \cos @alpha",
              {"d": d, "k_c": e["k_c"], "f_cd": e["f_cd"], "alpha": alpha},
-             titel=f"Widerstand der Druckdiagonalen{zug}", referenz=REFERENZ_DIAGONALE,
+             titel=T("Widerstand der Druckdiagonalen{zug}", zug=zug), referenz=REFERENZ_DIAGONALE,
              name="Widerstand der Druckdiagonalen", kurz=Kurz.ZEILE)
     p.formel(widerstand, r"\min\left[@s;\ @c\right]", {"s": buegel, "c": diagonale},
              titel=T("Querkraftwiderstand{zug}", zug=zug), name=MIT_BUEGELN, kurz=Kurz.EINSETZEN)
@@ -208,7 +209,7 @@ class ErgebnisMitBuegeln(Querkraftergebnis):
 
 #: Was der Nachweis mit Buegeln ohne Lastfall rechnet, nur fuer sein Bild
 #: (siehe :attr:`BefundMitBuegeln.ohne_einwirkung`).
-OHNE_EINWIRKUNG = Querkraftfall(name="ohne Einwirkung", V_Ed=Groesse(0.0, KN_PRO_M),
+OHNE_EINWIRKUNG = Querkraftfall(name=T("ohne Einwirkung"), V_Ed=Groesse(0.0, KN_PRO_M),
                                 M_Ed=Groesse(0.0, KNM), N_Ed=Groesse(0.0, KN))
 
 
@@ -274,7 +275,7 @@ class QuerkraftMitBuegeln(Querkraft):
         """Die Zeile ``s_y = b/n``, wenn die Teilung aus der Stabzahl kommt."""
         if not self.buegel.ueber_abstand_y:
             p.formel(s_y, r"\frac{@b}{@n}", {"b": e["b"], "n": e["menge_y"]},
-                     titel="Teilung in y aus der Stabzahl")
+                     titel=T("Teilung in y aus der Stabzahl"))
 
     # -- Rechnen ------------------------------------------------------------
 
@@ -313,8 +314,7 @@ class QuerkraftMitBuegeln(Querkraft):
         # laengs der Traglinie mit und die Formel haette keinen Bezug mehr.
         if not self.buegel.ueber_abstand_y and self.richtung is Richtung.Y:
             erg.begruendung = (
-                "Bügel in y als Stabzahl → kein Widerstand in y. Für y: Teilung "
-                "in mm.")
+                T("Bügel in y als Stabzahl → kein Widerstand in y. Für y: Teilung in mm."))
             return erg
 
         seite = Zugseite.aus_moment(M_Ed)
@@ -347,10 +347,10 @@ class QuerkraftMitBuegeln(Querkraft):
     ) -> None:
         p.titel(T("Querkraft – {self.richtung.beschriftung}", self=self))
         p.erklaerung(
-            "Querkraftwiderstand mit Querkraftbewehrung, Fachwerkmodell mit "
-            "veränderlicher Neigung der Druckdiagonalen. Massgebend ist das "
-            "Kleinere aus dem Widerstand der Bügel und dem der Druckdiagonalen; "
-            "der Betonanteil ohne Bügel geht nicht zusätzlich ein."
+            T("Querkraftwiderstand mit Querkraftbewehrung, Fachwerkmodell mit veränderlicher "
+              "Neigung der Druckdiagonalen. Massgebend ist das Kleinere aus dem Widerstand der "
+              "Bügel und dem der Druckdiagonalen; der Betonanteil ohne Bügel geht nicht "
+              "zusätzlich ein.")
         )
         s = {name: e[name].symbol for name in ("a_s_V", "s_x", "f_yd_V", "k_c", "f_cd")}
         p.ansatz(
@@ -358,14 +358,13 @@ class QuerkraftMitBuegeln(Querkraft):
             rf"\cdot 0.9 \cdot d \cdot {s['f_yd_V']} \cdot \cot\alpha \qquad "
             rf"V_{{Rd,c}} = 0.9 \cdot d \cdot {s['k_c']} \cdot {s['f_cd']} "
             r"\cdot \sin\alpha \cdot \cos\alpha",
-            titel="Ansatz", referenz=REFERENZ, name=MIT_BUEGELN)
+            titel=T("Ansatz"), referenz=REFERENZ, name=MIT_BUEGELN)
         p.erklaerung(
-            "Beide Anteile gelten je Laufmeter, wie die Querkraft selbst; der "
-            "Hebelarm der inneren Kräfte ist 0.9 · d. Gesucht wird ganzgradig "
-            "zwischen α_min und α_max die Neigung mit dem grössten Widerstand "
-            f"V_Rd = min(V_Rd,s; V_Rd,c). Bei einer Normalzugkraft steilt sich die "
-            f"Druckdiagonale auf: α_min ist dann mindestens {ALPHA_ZUG}°, und α_max "
-            f"wird notfalls mitgehoben."
+            T("Beide Anteile gelten je Laufmeter, wie die Querkraft selbst; der Hebelarm der "
+              "inneren Kräfte ist 0.9 · d. Gesucht wird ganzgradig zwischen α_min und α_max die "
+              "Neigung mit dem grössten Widerstand V_Rd = min(V_Rd,s; V_Rd,c). Bei einer "
+              "Normalzugkraft steilt sich die Druckdiagonale auf: α_min ist dann mindestens "
+              "{ALPHA_ZUG}°, und α_max wird notfalls mitgehoben.", ALPHA_ZUG=ALPHA_ZUG)
         )
         self.protokoll_teilung_y(p, e, s_y)
 
@@ -373,7 +372,7 @@ class QuerkraftMitBuegeln(Querkraft):
         self, p: Protokoll, e: Eingaben, erg: ErgebnisMitBuegeln, s_y: Wert,
     ) -> None:
         fall = erg.fall
-        p.titel(f"Nachweis – {fall.name}", ebene=3)
+        p.titel(T("Nachweis – {fall.name}", fall=fall), ebene=3)
         self._protokoll_einwirkung(p, fall)
 
         if erg.massgebend is None:

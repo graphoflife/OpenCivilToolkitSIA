@@ -72,9 +72,10 @@ REFERENZ_56 = "SIA 263:2013, 5.3.3, (56); 4.5.3"
 
 
 #: Was die Querschnittswerte bedeuten, nach ihrem Symbol.
-_BEDEUTUNG = {"A": "Fläche aus Baustahl", "A_{eff}": "Wirksame Fläche",
-              "W_{pl}": "Plastisches Widerstandsmoment", "W_{el}": "Elastisches Widerstandsmoment",
-              "W_{eff}": "Wirksames Widerstandsmoment"}
+_BEDEUTUNG = {"A": T("Fläche aus Baustahl"), "A_{eff}": T("Wirksame Fläche"),
+              "W_{pl}": T("Plastisches Widerstandsmoment"), "W_{el}": T("Elastisches "
+                                                                     "Widerstandsmoment"),
+              "W_{eff}": T("Wirksames Widerstandsmoment")}
 
 
 def _ohne_klammern(symbol: str) -> str:
@@ -107,7 +108,7 @@ class KennzahlenStahlQA(Kennzahlprozedur):
                  verbunden((T("Querschnittsklasse"), seite.beschriftung), ", "), T("das ungünstigste gedrückte Blech"),
                  stellen=0, referenz=kl.REFERENZ_KLASSE)
         rohr = any(b.halterung is Halterung.ROHR for t in self.stahl.profile for b in t.bleche)
-        nachsatz = " – ein Rundrohr der Klasse 4: null" if rohr else ""
+        nachsatz = T(" – ein Rundrohr der Klasse 4: null") if rohr else ""
         dazu("N_Rd_zug", r"N_{Rd}^{+}", KN, T("Zugwiderstand des Querschnitts"), T("Zugwiderstand"),
              T("am gezeichneten Querschnitt"), referenz=REFERENZ_38)
         dazu("N_Rd_druck", r"N_{Rd}^{-}", KN, T("Druckwiderstand des Querschnitts, ohne Knicken"),
@@ -130,7 +131,8 @@ class KennzahlenStahlQA(Kennzahlprozedur):
 
         bezuege = ([Eingabebezug(k, analyse.id_von(k)) for k in ("A", "I_y", "I_z", "I_yz")]
                    + stoffbezuege(self.stahl))
-        super().__init__(basis, bezuege=bezuege, titel=f"Kennzahlen – {analyse.name}",
+        super().__init__(basis, bezuege=bezuege, titel=T("Kennzahlen – {analyse.name}",
+                                                         analyse=analyse),
                          abschnitt=analyse.abschnitt)
 
     # -- Rechnen ------------------------------------------------------------
@@ -138,10 +140,10 @@ class KennzahlenStahlQA(Kennzahlprozedur):
     def rechne(self, e: Eingaben, p: Protokoll) -> Dict[str, Groesse]:
         p.titel(T("Kennzahlen"))
         p.erklaerung(
-            "Was der Stahlquerschnitt aufnimmt, ohne Bezug auf einen Lastfall: die "
-            "Querschnittsklasse bei Druck und bei Biegung, die Widerstände des Querschnitts "
-            "gegen Zug, Druck und Biegung und, mit Profilen, gegen Querkraft. Knicken und "
-            "Kippen gehören dem Stab und sind hier nicht dabei.")
+            T("Was der Stahlquerschnitt aufnimmt, ohne Bezug auf einen Lastfall: die "
+              "Querschnittsklasse bei Druck und bei Biegung, die Widerstände des Querschnitts "
+              "gegen Zug, Druck und Biegung und, mit Profilen, gegen Querkraft. Knicken und "
+              "Kippen gehören dem Stab und sind hier nicht dabei."))
         werte = Zwischenwerte(self.id)
         ergebnis: Dict[str, Groesse] = {}
         sw = Stahlwerte(self.stahl, e, self.analyse.wahl)
@@ -160,18 +162,18 @@ class KennzahlenStahlQA(Kennzahlprozedur):
         freie = self.stahl.freie
         if freie:
             namen = ", ".join(f"«{t.flaeche.name}»" for t in freie)
-            schub_satz = ("Querkraft tragen nur die Profile." if self.stahl.profile else
-                          "Querkraft tragen nur Profile – ohne Profil steht kein "
-                          "Querkraftwiderstand da.")
+            schub_satz = (T("Querkraft tragen nur die Profile.") if self.stahl.profile else
+                          T("Querkraft tragen nur Profile – ohne Profil steht kein "
+                            "Querkraftwiderstand da."))
             p.hinweis(T("Frei gezeichnet: {namen}. Wie diese Flächen gehalten sind, weiss das "
                         "Werkzeug nicht: wo sie gedrückt sind, rechnet der Querschnitt höchstens "
                         "elastisch, in Klasse 3, und ihr Beulen ist nicht geprüft. {schub_satz}",
                         namen=namen, schub_satz=schub_satz))
         text = keine_hauptachsen(
             T("Querschnittsanalyse «{self.analyse.name}»", self=self),
-            *(e.g(k).si for k in ("I_y", "I_z", "I_yz")), was="den Querschnitt",
-            folge="Die Widerstände gelten mit der Nulllinie parallel zu y oder z und sind "
-                  "darum nur genähert.")
+            *(e.g(k).si for k in ("I_y", "I_z", "I_yz")), was=T("den Querschnitt"),
+            folge=T("Die Widerstände gelten mit der Nulllinie parallel zu y oder z und sind darum"
+                    " nur genähert."))
         if text:
             p.hinweis(text)
         voll = [f"«{t.name}»" for t in self.stahl.profile if not t.bleche]
@@ -184,17 +186,17 @@ class KennzahlenStahlQA(Kennzahlprozedur):
                     "gezeichnete Querschnitt nach (38) – nach Vorgabe, nicht nachgeschlagen."))
 
     def _teile(self, p: Protokoll, sw: Stahlwerte) -> None:
-        p.titel("Teile", ebene=3)
+        p.titel(T("Teile"), ebene=3)
         p.erklaerung(
-            "Jedes Teil rechnet mit der Fliessgrenze seiner Dicke: ein Profil mit der seines "
-            "dicksten Blechs, Vollstahl und eine frei gezeichnete Fläche mit der ihrer kleinsten "
-            "Breite. Über 40 mm gilt die rechte Spalte der Tabelle 1, auch über 100 mm, wo sie "
-            "endet.")
+            T("Jedes Teil rechnet mit der Fliessgrenze seiner Dicke: ein Profil mit der seines "
+              "dicksten Blechs, Vollstahl und eine frei gezeichnete Fläche mit der ihrer "
+              "kleinsten Breite. Über 40 mm gilt die rechte Spalte der Tabelle 1, auch über 100 "
+              "mm, wo sie endet."))
         p.annahme(T("Ein Profil rechnet ganz mit der Fliessgrenze seines dicksten Blechs, "
                     "Vollstahl und eine frei gezeichnete Fläche mit der ihrer kleinsten Breite – "
                     "nach Vorgabe, nicht nachgeschlagen."))
         p.ansatz(r"\varepsilon = \sqrt{\frac{235}{f_y}}",
-                 titel="Beiwert der Grenzschlankheiten, f_y in N/mm²", referenz=kl.REFERENZ_EPSILON,
+                 titel=T("Beiwert der Grenzschlankheiten, f_y in N/mm²"), referenz=kl.REFERENZ_EPSILON,
                  name="Beiwert ε der Grenzschlankheiten")
         p.tabelle(
             kopf=[T("Teil"), T("Baustahl"), Mathe(r"t\ [\mathrm{mm}]"), SPANNUNG,
@@ -205,11 +207,11 @@ class KennzahlenStahlQA(Kennzahlprozedur):
                      Mathe(fest(sw.zahl(t.gruppe, "tau_y"), 0)),
                      Mathe(fest(sw.eps[t.gruppe], 3)), Mathe(fest(t.netto, 0))]
                     for t in self.stahl.teile],
-            titel="Teile aus Baustahl", ausrichtung="llrrrrr")
+            titel=T("Teile aus Baustahl"), ausrichtung="llrrrrr")
         ohne = [g.name for g, b in zip(self.stahl.gruppen, sw.bemessung) if not b]
         if ohne:
-            p.text(f"Mit charakteristischen Werten, ohne γ_M1: {', '.join(ohne)} – so wählt es "
-                   f"die Tragsicherheit.")
+            p.text(T("Mit charakteristischen Werten, ohne γ_M1: {namen} – so wählt es die "
+                     "Tragsicherheit.", namen=", ".join(ohne)))
 
     # -- Summen je Gruppe -----------------------------------------------------
 
@@ -245,7 +247,7 @@ class KennzahlenStahlQA(Kennzahlprozedur):
                      Mathe(fest(groessen[g] * (1e-3 if moment else 1.0), 1 if moment else 0)),
                      Mathe(fest(sw.f[g] * groessen[g] * (1e-6 if moment else 1e-3), 1))]
                     for g, gruppe in enumerate(self.stahl.gruppen)],
-            titel=f"{titel}: je Baustahl", ausrichtung="lrrrr")
+            titel=T("{titel}: je Baustahl", titel=titel), ausrichtung="lrrrr")
         p.wert(wert, titel=f"{titel}, zusammen", referenz=referenz)
 
     # -- Klassen ----------------------------------------------------------------
@@ -264,13 +266,13 @@ class KennzahlenStahlQA(Kennzahlprozedur):
         p.titel(T("Normalkraft"), ebene=3)
         flaechen = self.stahl.flaechen()
         self._summe(p, sw, werte, ergebnis, "N_Rd_zug", flaechen, "A",
-                    titel="Zugwiderstand, am gezeichneten Querschnitt", referenz=REFERENZ_38)
+                    titel=T("Zugwiderstand, am gezeichneten Querschnitt"), referenz=REFERENZ_38)
         zustaende = self.stahl.zustaende(DRUCK, DRUCK, sw.eps)
         klasse = self._klasse(p, ergebnis, "klasse_druck", zustaende,
-                              self.stahl.freie_gedrueckt(DRUCK, DRUCK), "Bleche bei Druck")
+                              self.stahl.freie_gedrueckt(DRUCK, DRUCK), T("Bleche bei Druck"))
         if klasse < 4:
             self._summe(p, sw, werte, ergebnis, "N_Rd_druck", flaechen, "A", vorzeichen=-1.0,
-                        titel=f"Druckwiderstand in Klasse {klasse}", referenz=REFERENZ_38)
+                        titel=T("Druckwiderstand in Klasse {klasse}", klasse=klasse), referenz=REFERENZ_38)
             return
         gefunden = self.stahl.wirksamer(zustaende, DRUCK, sw.eps)
         if gefunden is None:
@@ -278,9 +280,10 @@ class KennzahlenStahlQA(Kennzahlprozedur):
             p.wert(self._belegen(ergebnis, "N_Rd_druck", 0.0), titel=T("Druckwiderstand"))
             return
         wirksam, netto = gefunden
-        breiten(p, wirksam, "Mitwirkende Breiten in Klasse 4")
+        breiten(p, wirksam, T("Mitwirkende Breiten in Klasse 4"))
         self._summe(p, sw, werte, ergebnis, "N_Rd_druck", netto.flaechen(), "A_{eff}",
-                    vorzeichen=-1.0, titel="Druckwiderstand in Klasse 4, am wirksamen Querschnitt",
+                    vorzeichen=-1.0, titel=T("Druckwiderstand in Klasse 4, am wirksamen "
+                                             "Querschnitt"),
                     referenz=REFERENZ_55)
 
     # -- Biegung ----------------------------------------------------------------------
@@ -293,22 +296,22 @@ class KennzahlenStahlQA(Kennzahlprozedur):
         v_pl = self.stahl.starr(sw.f).nulllinie(n)
         brutto = self.stahl.elastisch(n)
         p.wert(werte.laenge(f"{quer}_pl_{seite.value}", rf"{quer}_{{pl}}",
-                            v_pl * (n[0] + n[1]) * 1e-3, "Lage der plastischen Nulllinie"),
-               titel="Plastische Nulllinie bei N = 0: so viel Kraft gezogen wie gedrückt")
+                            v_pl * (n[0] + n[1]) * 1e-3, T("Lage der plastischen Nulllinie")),
+               titel=T("Plastische Nulllinie bei N = 0: so viel Kraft gezogen wie gedrückt"))
         pl = Linie(n, v_pl)
         zustaende = self.stahl.zustaende(pl, brutto.linie, sw.eps)
         klasse = self._klasse(p, ergebnis, f"klasse_{seite.value}", zustaende,
                               self.stahl.freie_gedrueckt(pl, brutto.linie),
-                              f"Bleche bei Biegung, {seite.beschriftung}")
+                              T("Bleche bei Biegung, {seite.beschriftung}", seite=seite))
         kurz = f"M_Rd_{seite.value}"
         if klasse <= 2:
             self._summe(p, sw, werte, ergebnis, kurz, self.stahl.plastisch(n, v_pl), "W_{pl}",
                         vorzeichen=seite.vorzeichen,
-                        titel=f"Plastischer Widerstand in Klasse {klasse}", referenz=REFERENZ_40)
+                        titel=T("Plastischer Widerstand in Klasse {klasse}", klasse=klasse), referenz=REFERENZ_40)
             return
         if klasse == 3:
             self._elastisch(p, sw, werte, ergebnis, kurz, brutto, sw.e[f"I_{_achse(seite)}"],
-                            seite, "W_{el}", "Elastischer Widerstand in Klasse 3", REFERENZ_52)
+                            seite, "W_{el}", T("Elastischer Widerstand in Klasse 3"), REFERENZ_52)
             return
         gefunden = self.stahl.wirksamer(zustaende, brutto.linie, sw.eps)
         if gefunden is None:
@@ -316,15 +319,16 @@ class KennzahlenStahlQA(Kennzahlprozedur):
             p.wert(self._belegen(ergebnis, kurz, 0.0), titel=T("Momentenwiderstand"))
             return
         wirksam, wirksamer = gefunden
-        breiten(p, wirksam, "Mitwirkende Breiten in Klasse 4")
+        breiten(p, wirksam, T("Mitwirkende Breiten in Klasse 4"))
         netto = wirksamer.elastisch(n)
         p.wert(werte.laenge(f"e_{seite.value}", rf"e_{{{quer}}}",
                             (netto.v - brutto.v) * (n[0] + n[1]) * 1e-3,
-                            "Verschiebung des Schwerpunkts im wirksamen Querschnitt"))
+                            T("Verschiebung des Schwerpunkts im wirksamen Querschnitt")))
         I = werte.wert(f"I_eff_{seite.value}", r"I_{eff}",
-                       Groesse.aus_si(netto.I * 1e-12, MIO_MM4), beschreibung="Wirksames Trägheitsmoment")
+                       Groesse.aus_si(netto.I * 1e-12, MIO_MM4), beschreibung=T("Wirksames "
+                                                                                "Trägheitsmoment"))
         self._elastisch(p, sw, werte, ergebnis, kurz, netto, I, seite, "W_{eff}",
-                        "Widerstand in Klasse 4, am wirksamen Querschnitt", REFERENZ_56)
+                        T("Widerstand in Klasse 4, am wirksamen Querschnitt"), REFERENZ_56)
 
     def _elastisch(self, p: Protokoll, sw: Stahlwerte, werte: Zwischenwerte,
                    ergebnis: Dict[str, Groesse], kurz: str, el: Elastisch, I: Wert,
@@ -337,16 +341,19 @@ class KennzahlenStahlQA(Kennzahlprozedur):
         moment, g_min = el.moment(sw.f)
         tag = f"{seite.value}_{_ohne_klammern(symbol)}"
         z = werte.laenge(f"z_{tag}", "z", el.abstaende[g_min] * 1e-3,
-                         "Weiteste Faser von der Nulllinie")
+                         T("Weiteste Faser von der Nulllinie"))
         w = werte.wert(f"W_{tag}", symbol, Groesse.aus_si(el.I / el.abstaende[g_min] * 1e-9, CM3),
                        beschreibung=_BEDEUTUNG[symbol])
-        wer = f", {self.stahl.gruppen[g_min].name}" if len(gruppen) > 1 else ""
         p.formel(w, r"\frac{@I}{@z}", {"I": I, "z": z},
-                 titel=f"Widerstandsmoment bis zur weitesten Faser{wer}", name=WIDERSTANDSMOMENT)
+                 titel=T("Widerstandsmoment bis zur weitesten Faser, {stahl}",
+                         stahl=self.stahl.gruppen[g_min].name) if len(gruppen) > 1
+                 else T("Widerstandsmoment bis zur weitesten Faser"), name=WIDERSTANDSMOMENT)
         if len(gruppen) > 1:
-            p.text("Mit mehreren Stählen fliesst zuerst die Faser mit dem kleinsten f_y/z: "
-                   + ", ".join(f"{self.stahl.gruppen[g].name} {fest(sw.f[g] / el.abstaende[g], 3)}"
-                               for g in gruppen) + " N/mm³.")
+            # Je Stahl sein Name und eine Zahl: keine Sätze.
+            p.text(T("Mit mehreren Stählen fliesst zuerst die Faser mit dem kleinsten f_y/z: "
+                     "{werte} N/mm³.", werte=", ".join(
+                         f"{self.stahl.gruppen[g].name} {fest(sw.f[g] / el.abstaende[g], 3)}"
+                         for g in gruppen)))
         vorlage, eingaben = sw.formel(g_min, "@W")
         p.formel(self._belegen(ergebnis, kurz, seite.vorzeichen * moment * 1e-3),
                  ("-" if seite.vorzeichen < 0 else "") + vorlage, {**eingaben, "W": w},
@@ -369,20 +376,20 @@ def querkraft(p: Protokoll, sw: Stahlwerte, stahl: Stahlquerschnitt, richtungen:
     """
     p.titel(T("Querkraft"), ebene=3)
     p.erklaerung(
-        "Je Profil allein, ohne Normalkraft und Biegung: kein Blech ist gedrückt, der "
-        "Querschnitt rechnet plastisch. Beim I und beim U prüft (42), ob der Steg beulen "
-        "kann; tut er es, trägt er nach (13). Die Wände eines Rechteckrohrs tragen je "
-        "nach (13), Vollstahl mit dem ganzen Querschnitt. Zusammen tragen die Profile die "
-        "Summe; frei gezeichnete Flächen tragen nichts.")
+        T("Je Profil allein, ohne Normalkraft und Biegung: kein Blech ist gedrückt, der "
+          "Querschnitt rechnet plastisch. Beim I und beim U prüft (42), ob der Steg beulen kann; "
+          "tut er es, trägt er nach (13). Die Wände eines Rechteckrohrs tragen je nach (13), "
+          "Vollstahl mit dem ganzen Querschnitt. Zusammen tragen die Profile die Summe; frei "
+          "gezeichnete Flächen tragen nichts."))
     p.ansatz("V_{Rd} = " + sw.bruch(r"\tau_y\, A_v"), titel=T("Querkraftwiderstand"),
              referenz=schub.REFERENZ_SCHUB, name="Querkraftwiderstand eines Stahlprofils")
     p.ansatz(r"\frac{h - t_f}{t_w} \le \sqrt{\frac{4 E}{f_y}}",
-             titel="Beim I und beim U beult der Steg nicht, solange", referenz=schub.REFERENZ_42,
+             titel=T("Beim I und beim U beult der Steg nicht, solange"), referenz=schub.REFERENZ_42,
              name="Steg ohne Schubbeulen")
     p.ansatz("V_{Rd} = " + sw.bruch(r"0.9 \sqrt{\tau_{cr}\, \tau_y}\, b\, t") + r" \le "
              + sw.bruch(r"\tau_y\, b\, t") + r" \qquad \tau_{cr} = k_\tau\, 0.9\, E "
              r"\left(\frac{t}{b}\right)^2 \qquad k_\tau = 5.34",
-             titel="Schubbeulen des Blechs, ohne Quersteifen", referenz=schub.REFERENZ_BEULEN)
+             titel=T("Schubbeulen des Blechs, ohne Quersteifen"), referenz=schub.REFERENZ_BEULEN)
     for r in richtungen:
         zeilen = []
         summe = 0.0

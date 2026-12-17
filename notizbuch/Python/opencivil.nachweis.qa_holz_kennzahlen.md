@@ -1,5 +1,5 @@
 ---
-erzeugt: 2a25c3d29c4e
+erzeugt: 8585ad85c0c3
 art: modul
 tags: [modul]
 ---
@@ -54,8 +54,8 @@ def rechne(self, e: Eingaben, p: Protokoll) -> Dict[str, Groesse]
 
 ## Konstanten
 
-- `BIEGUNG = ('@eta \\cdot @f_m \\cdot @W', 'Biegewiderstand eines Holzquerschnitt…` – Die Biegung, je mit und ohne k_h – eine Vorlage, ein Name.
-- `BIEGUNG_K_H = ('@eta \\cdot @k_h \\cdot @f_m \\cdot @W', 'Biegewiderstand des Brett…`
+- `BIEGUNG = ('@eta \\cdot @f_m \\cdot @W', T('Biegewiderstand eines Holzquerschni…` – Die Biegung, je mit und ohne k_h – eine Vorlage, ein Name.
+- `BIEGUNG_K_H = ('@eta \\cdot @k_h \\cdot @f_m \\cdot @W', T('Biegewiderstand des Bre…`
 
 ## Braucht
 

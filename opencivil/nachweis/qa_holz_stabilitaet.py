@@ -62,13 +62,13 @@ from opencivil.querschnitt.analyse import Querschnittsanalyse
 from opencivil.stahlbau.stabilitaet import Stabfall
 
 #: Warum ein Querschnitt, der kein Rechteck ist, beim Kippen grau steht.
-KIPPEN_NUR_RECHTECK = ("Kippen weist das Werkzeug beim Holz nur für ein Rechteck nach, mit (41). "
-                       "Ist der Stab seitlich gehalten, gilt die Kipplänge L_D = 0.")
+KIPPEN_NUR_RECHTECK = (T("Kippen weist das Werkzeug beim Holz nur für ein Rechteck nach, mit "
+                         "(41). Ist der Stab seitlich gehalten, gilt die Kipplänge L_D = 0."))
 
 #: Was ein Fall sagt, in dem weder Knicken noch Kippen zaehlt.
-NICHTS_ZU_PRUEFEN = ("Kein Knicken und kein Kippen: der Stab ist nicht gedrückt, wo er eine "
-                     "Knicklänge hat, und kein Moment um die starke Achse wirkt über eine "
-                     "Kipplänge.")
+NICHTS_ZU_PRUEFEN = (T("Kein Knicken und kein Kippen: der Stab ist nicht gedrückt, wo er eine "
+                       "Knicklänge hat, und kein Moment um die starke Achse wirkt über eine "
+                       "Kipplänge."))
 
 REFERENZ = "SIA 265:2012, 4.2.8; 4.2.9"
 
@@ -76,7 +76,7 @@ REFERENZ = "SIA 265:2012, 4.2.8; 4.2.9"
 class HolzStabilitaetQA(Lastfallnachweis):
     """Knicken und Kippen eines Holzstabs, je Fall -- siehe Dateikopf."""
 
-    THEMA = "Knicken und Kippen eines Holzstabs"
+    THEMA = T("Knicken und Kippen eines Holzstabs")
     LANGNAME = T("Knicken und Kippen")
     ART = T("Stab")
     KURZ = "holz_stab"
@@ -94,19 +94,20 @@ class HolzStabilitaetQA(Lastfallnachweis):
 
     def einwirkung(self, p: Protokoll, fall: Stabfall) -> None:
         einwirkungstabelle(p, self.analyse.biegung, fall,
-                           ("N", "M_y", "M_z", "L_K_y", "L_K_z", "L_D"), kopf="Einwirkung und Stab",
-                           titel="Einwirkung und Stab – eine Länge null heisst gehalten")
+                           ("N", "M_y", "M_z", "L_K_y", "L_K_z", "L_D"), kopf=T("Einwirkung und "
+                                                                                "Stab"),
+                           titel=T("Einwirkung und Stab – eine Länge null heisst gehalten"))
 
     # -- Pruefen ----------------------------------------------------------------
 
     def pruefe(self, e: Eingaben, p: Protokoll):
         p.titel(self.langname)
         p.erklaerung(
-            "Der Stab hat den gezeichneten Querschnitt. Je Achse für sich: wo er gedrückt ist "
-            "und eine Knicklänge hat, mindert k_c die Druckfestigkeit; um die starke Achse, wo "
-            "ein Moment über eine Kipplänge wirkt, mindert k_m die Biegefestigkeit. Dann (37) "
-            "mit Druck, (38) ohne. Die Normalkraft bleibt, die Momente wachsen um λ, bis die "
-            "Gleichung aufgeht.")
+            T("Der Stab hat den gezeichneten Querschnitt. Je Achse für sich: wo er gedrückt ist "
+              "und eine Knicklänge hat, mindert k_c die Druckfestigkeit; um die starke Achse, wo "
+              "ein Moment über eine Kipplänge wirkt, mindert k_m die Biegefestigkeit. Dann (37) "
+              "mit Druck, (38) ohne. Die Normalkraft bleibt, die Momente wachsen um λ, bis die "
+              "Gleichung aufgeht."))
         p.annahme(T("Die relative Schlankheit beim Knicken und beim Kippen mit f_c,0,k, f_m,k und"
                     " E_0,05 aus Anhang B, ohne η_w; beim Brettschichtholz mindert k_h auch in "
                     "(37) und (38) – nach Vorgabe, nicht nachgeschlagen."))
@@ -150,8 +151,8 @@ class HolzStabilitaetQA(Lastfallnachweis):
         if not achsen:
             return Fallausgang(ausgang=UNBESCHRAENKT, begruendung=NICHTS_ZU_PRUEFEN)
         if any(M[a] and fall.psi(a) != 1.0 for a in ("y", "z")):
-            p.text("ψ zählt beim Holz nicht: (37) und (38) nehmen das grösste Moment im Stab, "
-                   "wie es oben steht.")
+            p.text(T("ψ zählt beim Holz nicht: (37) und (38) nehmen das grösste Moment im Stab, "
+                     "wie es oben steht."))
         r = _Herleitung(p, e, werte, self.werte, beiwert(p, werte, e["eta_w"],
                                                          fall.name in self.stossartig),
                         fall, M, eta_t(fall.name in self.stossartig))
@@ -166,8 +167,8 @@ class HolzStabilitaetQA(Lastfallnachweis):
         bei = f", bei N_Ed = {fall.N / 1e3:.1f} kN" if fall.N else ""
         if x.nur_druck:
             if x.biegung:
-                p.text(f"Um {a} trägt schon die Druckkraft allein nicht: so weit müsste sie "
-                       f"kleiner sein.")
+                p.text(T("Um {a} trägt schon die Druckkraft allein nicht: so weit müsste sie "
+                         "kleiner sein.", a=a))
             return Fallausgang(ausgang=Vergleich(N_Ed, r.knickwiderstand(a, fall.N * x.alpha)),
                                begruendung=f"{x.gleichung} um {a}{bei}.")
         M_Ed = werte.moment(f"M_{a}_Ed", rf"M_{{{a},Ed}}", abs(r.M[a]))
@@ -188,10 +189,10 @@ class _Herleitung:
         self.sigma_c: Optional[Wert] = None
         if fall.N < 0.0:
             self.sigma_c = werte.spannung("sigma_c", r"\sigma_{c,0,d}", -fall.N / e.g("A").si,
-                                          "Druckspannung", stellen=2)
+                                          T("Druckspannung"), stellen=2)
             p.formel(self.sigma_c, r"\frac{@N}{@A}",
                      {"N": werte.kraft("N_betrag", r"|N_{Ed}|", -fall.N), "A": e["A"]},
-                     titel="Druckspannung", name="Normalspannung im Holz")
+                     titel=T("Druckspannung"), name="Normalspannung im Holz")
         self.k_c: Dict[str, Wert] = {}
 
     def kennwert(self, kurz: str) -> Wert:
@@ -226,83 +227,83 @@ class _Herleitung:
             return 0.0
         sigma = self.werte.spannung(f"sigma_m_{a}", rf"\sigma_{{m,{a},d}}",
                                     abs(self.M[a]) / self.e.g(f"W_{a}").si,
-                                    f"Biegespannung um {a}", stellen=2)
+                                    T("Biegespannung um {a}", a=a), stellen=2)
         self.p.formel(sigma, r"\frac{@M}{@W}",
                       {"M": self.werte.moment(f"M_{a}_betrag", rf"|M_{{{a},Ed}}|",
                                               abs(self.M[a])),
                        "W": self.e[f"W_{a}"]},
-                      titel=f"Biegespannung um {a}, an der weitesten Faser",
+                      titel=T("Biegespannung um {a}, an der weitesten Faser", a=a),
                       name="Biegespannung im Holz")
         return sigma.groesse.si / 1e6
 
     def _knicken(self, a: str) -> float:
         p, werte, e = self.p, self.werte, self.e
         i = werte.laenge(f"i_{a}", rf"i_{a}", math.sqrt(e.g(f"I_{a}").si / e.g("A").si),
-                         "Trägheitsradius")
+                         T("Trägheitsradius"))
         p.formel(i, r"\sqrt{\frac{@I}{@A}}", {"I": e[f"I_{a}"], "A": e["A"]},
-                 titel=f"Trägheitsradius um {a}", name="Trägheitsradius")
+                 titel=T("Trägheitsradius um {a}", a=a), name="Trägheitsradius")
         L = werte.laenge(f"L_K_{a}", rf"L_{{K,{a}}}", self.fall.knicklaenge(a) * 1e-3,
                          T("Knicklänge"))
         lam = werte.zahl(f"lam_{a}", rf"\lambda_{a}", L.groesse.si / i.groesse.si,
                          T("Schlankheit"), stellen=1)
-        p.formel(lam, r"\frac{@L}{@i}", {"L": L, "i": i}, titel=f"Schlankheit um {a}",
+        p.formel(lam, r"\frac{@L}{@i}", {"L": L, "i": i}, titel=T("Schlankheit um {a}", a=a),
                  referenz=gl.REFERENZ_SCHLANKHEIT, name="Schlankheit eines Holzstabs")
         rel = gl.lambda_rel(lam.groesse.zahl, self.zahl("f_c_0_k"), self.zahl("E_0_05"))
         lam_rel = werte.zahl(f"lam_rel_{a}", rf"\lambda_{{rel,{a}}}", rel,
-                             "Relative Schlankheit beim Knicken")
+                             T("Relative Schlankheit beim Knicken"))
         p.formel(lam_rel, r"\frac{@lam}{\pi} \cdot \sqrt{\frac{@f}{@E}}",
                  {"lam": lam, "f": self.kennwert("f_c_0_k"), "E": self.kennwert("E_0_05")},
-                 titel=f"Relative Schlankheit um {a}", referenz=gl.REFERENZ_LAMBDA,
+                 titel=T("Relative Schlankheit um {a}", a=a), referenz=gl.REFERENZ_LAMBDA,
                  name="Relative Schlankheit beim Knicken von Holz")
         k_c = self.k_c[a] = werte.zahl(f"k_c_{a}", rf"k_{{c,{a}}}",
-                                       gl.k_c(rel, self.holz.art.beta_c), "Knickbeiwert")
+                                       gl.k_c(rel, self.holz.art.beta_c), T("Knickbeiwert"))
         if rel <= gl.LAMBDA_0:
-            p.wert(k_c, titel=f"λ_rel,{a} nicht über {knapp(gl.LAMBDA_0, 3)}: der Stab knickt "
-                              f"nicht, k_c = 1",
+            p.wert(k_c, titel=T("λ_rel,{a} nicht über {knapp_gl_lambda_0}: der Stab knickt nicht,"
+                                " k_c = 1", a=a, knapp_gl_lambda_0=knapp(gl.LAMBDA_0, 3)),
                    referenz=gl.REFERENZ_K_C)
             return 1.0
         beta = werte.zahl("beta_c", r"\beta_c", self.holz.art.beta_c,
-                          "Beiwert der Geradheit", stellen=1)
+                          T("Beiwert der Geradheit"), stellen=1)
         k = werte.zahl(f"k_{a}", rf"k_{a}", 0.5 * (1.0 + beta.groesse.zahl * (rel - gl.LAMBDA_0)
-                                                    + rel * rel), "Hilfswert beim Knicken")
+                                                    + rel * rel), T("Hilfswert beim Knicken"))
         p.formel(k, rf"0.5 \cdot \left(1 + @beta \cdot \left(@lam - {knapp(gl.LAMBDA_0, 3)}"
                     r"\right) + @lam^2\right)",
                  {"beta": beta, "lam": lam_rel},
-                 titel=f"Hilfswert um {a}, β_c für {self.holz.art.value}",
+                 titel=T("Hilfswert um {a}, β_c für {self.holz.art.value}", a=a, self=self),
                  referenz=gl.REFERENZ_K_C, name="Hilfswert beim Knicken von Holz")
         p.formel(k_c, r"\frac{1}{@k + \sqrt{@k^2 - @lam^2}}", {"k": k, "lam": lam_rel},
-                 titel=f"Knickbeiwert um {a}", referenz=gl.REFERENZ_K_C,
+                 titel=T("Knickbeiwert um {a}", a=a), referenz=gl.REFERENZ_K_C,
                  name="Knickbeiwert des Holzes")
         return k_c.groesse.zahl
 
     def _kippen(self, a: str) -> float:
         p, werte, holz = self.p, self.werte, self.holz.holz
-        b = werte.laenge("b_D", "b", holz.breite(a) * 1e-3, "Breite des Rechtecks")
-        h = werte.laenge("h_D", "h", holz.hoehe(a) * 1e-3, "Höhe des Rechtecks")
+        b = werte.laenge("b_D", "b", holz.breite(a) * 1e-3, T("Breite des Rechtecks"))
+        h = werte.laenge("h_D", "h", holz.hoehe(a) * 1e-3, T("Höhe des Rechtecks"))
         L = werte.laenge("L_D", "a", self.fall.L_D, T("Abstand der seitlichen Halterungen"))
         krit = werte.spannung("sigma_crit", r"\sigma_{m,crit}",
                               gl.sigma_m_crit(L.groesse.si * 1e3, b.groesse.si * 1e3,
                                               h.groesse.si * 1e3, self.zahl("E_0_05")) * 1e6,
-                              "Kippspannung", stellen=1)
+                              T("Kippspannung"), stellen=1)
         p.formel(krit, r"\frac{0.75 \cdot @E \cdot @b^2}{@a \cdot @h}",
                  {"E": self.kennwert("E_0_05"), "b": b, "a": L, "h": h},
-                 titel=f"Kippspannung des Rechtecks, Biegung um {a}", referenz=gl.REFERENZ_KIPPEN,
+                 titel=T("Kippspannung des Rechtecks, Biegung um {a}", a=a), referenz=gl.REFERENZ_KIPPEN,
                  name="Kippspannung eines Rechtecks aus Holz")
         rel = gl.lambda_rel_m(self.zahl("f_m_k"), krit.groesse.si / 1e6)
-        lam = werte.zahl("lam_rel_m", r"\lambda_{rel,m}", rel, "Relative Schlankheit beim Kippen")
+        lam = werte.zahl("lam_rel_m", r"\lambda_{rel,m}", rel, T("Relative Schlankheit beim Kippen"))
         p.formel(lam, r"\sqrt{\frac{@f}{@s}}", {"f": self.kennwert("f_m_k"), "s": krit},
-                 titel="Relative Schlankheit beim Kippen", referenz=gl.REFERENZ_KIPPEN,
+                 titel=T("Relative Schlankheit beim Kippen"), referenz=gl.REFERENZ_KIPPEN,
                  name="Relative Schlankheit beim Kippen von Holz")
-        k_m = werte.zahl("k_m", "k_m", gl.k_m(rel), "Kippbeiwert")
+        k_m = werte.zahl("k_m", "k_m", gl.k_m(rel), T("Kippbeiwert"))
         if rel <= 0.75:
-            p.wert(k_m, titel="λ_rel,m nicht über 0.75: der Stab kippt nicht, k_m = 1",
+            p.wert(k_m, titel=T("λ_rel,m nicht über 0.75: der Stab kippt nicht, k_m = 1"),
                    referenz=gl.REFERENZ_K_M)
         elif rel <= 1.4:
             p.formel(k_m, r"1.56 - 0.75 \cdot @lam", {"lam": lam},
                      titel="λ_rel,m zwischen 0.75 und 1.4", referenz=gl.REFERENZ_K_M,
                      name="Kippbeiwert des Holzes")
         else:
-            p.formel(k_m, r"\frac{1}{@lam^2}", {"lam": lam}, titel="λ_rel,m über 1.4",
+            p.formel(k_m, r"\frac{1}{@lam^2}", {"lam": lam}, titel=T("λ_rel,m über 1.4"),
                      referenz=gl.REFERENZ_K_M, name="Kippbeiwert des Holzes")
         return k_m.groesse.zahl
 
@@ -325,13 +326,14 @@ class _Herleitung:
         referenz = gl.REFERENZEN[x.gleichung]
         if not x.nur_druck:
             self.p.gleichung(rf"{links} = 1 \quad\Rightarrow\quad \lambda = {fest(x.alpha, 3)}",
-                             titel=f"{x.gleichung} um {a}: wie weit die Momente wachsen dürfen",
+                             titel=T("{x.gleichung} um {a}: wie weit die Momente wachsen dürfen",
+                                     x=x, a=a),
                              referenz=referenz)
             return
         wert = x.druck + x.biegung
         zeichen = r"\le" if wert <= 1.0 else ">"
-        titel = (f"{x.gleichung} um {a}: die Druckkraft allein" if x.biegung == 0.0
-                 else f"{x.gleichung} um {a}: schon die Druckkraft allein trägt nicht")
+        titel = (T("{x.gleichung} um {a}: die Druckkraft allein", x=x, a=a) if x.biegung == 0.0
+                 else T("{x.gleichung} um {a}: schon die Druckkraft allein trägt nicht", x=x, a=a))
         self.p.gleichung(rf"{links} = {fest(wert, 3)} {zeichen} 1", titel=titel,
                          referenz=referenz)
 
@@ -344,6 +346,6 @@ class _Herleitung:
         self.p.formel(R, r"-@k \cdot @eta \cdot @f_c \cdot @A",
                       {"k": self.k_c[a], "eta": self.eta, "f_c": self.kennwert("f_c_0_d"),
                        "A": self.e["A"]},
-                      titel=f"Knickwiderstand um {a}", referenz=gl.REFERENZ_29,
+                      titel=T("Knickwiderstand um {a}", a=a), referenz=gl.REFERENZ_29,
                       name="Knickwiderstand eines Holzstabs")
         return R

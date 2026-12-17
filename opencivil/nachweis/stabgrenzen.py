@@ -155,14 +155,13 @@ def grenzen_aus_rissbreite(analyse: Querschnittsanalyse, e: Eingaben,
 
 #: Wie die Grenze aus der Rissbreite hier gemessen wird.
 GRENZE_JE_STAB = (
-    "Jeder gezogene Stab hält gegen seine eigene Grenze, mit seinem "
-    "Durchmesser und dem f_ctm des Betons, in dem er liegt; massgebend ist "
-    "der Stab mit dem kleinsten Erfüllungsgrad.")
+    T("Jeder gezogene Stab hält gegen seine eigene Grenze, mit seinem Durchmesser und dem f_ctm "
+      "des Betons, in dem er liegt; massgebend ist der Stab mit dem kleinsten Erfüllungsgrad."))
 
 #: Woher eine verschmierte Linie ihren Durchmesser hat.
-FIKTIV = ("Eine verschmierte Linie mit ihrer Fläche von Hand hat keinen Durchmesser – "
-          "sie bekommt einen fiktiven, als lägen ihre Stäbe 150 mm auseinander "
-          "(Annahme). Eine aus ⌀ und Teilung behält ihren ⌀.")
+FIKTIV = (T("Eine verschmierte Linie mit ihrer Fläche von Hand hat keinen Durchmesser – sie "
+            "bekommt einen fiktiven, als lägen ihre Stäbe 150 mm auseinander (Annahme). Eine aus "
+            "⌀ und Teilung behält ihren ⌀."))
 
 
 def protokoll_rissbreitengrenzen(p: Protokoll, e: Eingaben, analyse: Querschnittsanalyse,
@@ -212,11 +211,11 @@ def _protokoll_fiktiv(p: Protokoll, s: Stabangabe, basis: str) -> Wert:
     laenge = math.hypot(g.bis[0] - g.von[0], g.bis[1] - g.von[1]) * 1e-3
     durchmesser = w.laenge("dm", r"\varnothing_{fikt}", s.durchmesser)
     p.formel(durchmesser, r"\sqrt{\frac{4}{\pi} \cdot \frac{@A_s}{@l} \cdot @s}",
-             {"A_s": w.flaeche("A_s", "A_s", g.flaeche * 1e-6, "Stahlfläche der Linie"),
-              "l": w.laenge("l", "l", laenge, "Länge der Linie", stellen=0),
-              "s": w.laenge("s", "s", TEILUNG_VERSCHMIERT * 1e-3, "Angenommene Teilung",
+             {"A_s": w.flaeche("A_s", "A_s", g.flaeche * 1e-6, T("Stahlfläche der Linie")),
+              "l": w.laenge("l", "l", laenge, T("Länge der Linie"), stellen=0),
+              "s": w.laenge("s", "s", TEILUNG_VERSCHMIERT * 1e-3, T("Angenommene Teilung"),
                             stellen=0)},
-             titel=f"{g.name}: verschmiert, als Stäbe mit 150 mm Teilung",
+             titel=T("{g.name}: verschmiert, als Stäbe mit 150 mm Teilung", g=g),
              name="Fiktiver Durchmesser einer verschmierten Linie")
     return durchmesser
 
@@ -229,4 +228,4 @@ def _tabelle_grenzen(p: Protokoll, staebe: Sequence[Stabangabe], grenzen: Grenze
         zeilen.append([Mathe(gruppe.wert.symbol), elemente,
                        Mathe(fest(gruppe.sigma / 1e6, 0))])
     p.tabelle(kopf=[T("Grenze"), T("Elemente"), Mathe(r"\sigma_{s,adm}\ [\mathrm{N/mm^2}]")],
-              zeilen=zeilen, titel="Welche Stäbe welche Grenze haben", ausrichtung="llr")
+              zeilen=zeilen, titel=T("Welche Stäbe welche Grenze haben"), ausrichtung="llr")

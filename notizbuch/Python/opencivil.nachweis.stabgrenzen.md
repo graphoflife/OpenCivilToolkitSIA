@@ -1,5 +1,5 @@
 ---
-erzeugt: 11ad5387f9a5
+erzeugt: 5859f02a9a0b
 art: modul
 tags: [modul]
 ---
@@ -152,8 +152,8 @@ Welche Elemente zu welcher Grenze gehoeren.
 
 ## Konstanten
 
-- `GRENZE_JE_STAB = 'Jeder gezogene Stab hält gegen seine eigene Grenze, mit seinem Durch…` – Wie die Grenze aus der Rissbreite hier gemessen wird.
-- `FIKTIV = 'Eine verschmierte Linie mit ihrer Fläche von Hand hat keinen Durchme…` – Woher eine verschmierte Linie ihren Durchmesser hat.
+- `GRENZE_JE_STAB = T('Jeder gezogene Stab hält gegen seine eigene Grenze, mit seinem Dur…` – Wie die Grenze aus der Rissbreite hier gemessen wird.
+- `FIKTIV = T('Eine verschmierte Linie mit ihrer Fläche von Hand hat keinen Durch…` – Woher eine verschmierte Linie ihren Durchmesser hat.
 
 ## Braucht
 

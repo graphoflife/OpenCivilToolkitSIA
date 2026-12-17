@@ -117,29 +117,28 @@ class KnickenQA(Knickverfahren):
     def _protokoll_ansatz(self, p: Protokoll, e: Eingaben) -> None:
         self._protokoll_verfahren(p)
         p.erklaerung(
-            "Am gezeichneten Querschnitt gilt jeder Knickfall in einer Richtung: der "
-            "Zugseite, zu der sich der Stab biegt. Die Nulllinie bleibt dabei parallel "
-            "zur Achse; das Moment um die andere Achse, das ein unsymmetrischer "
-            "Querschnitt weckt, zählt nicht. d reicht vom gedrückten Rand bis zum "
-            "entferntesten Stab in Zugrichtung.")
-        for titel, wahl, teil in (("Verformung (e_2d)", self.verformung, "verformung"),
-                                  ("Widerstand (N_Rd)", self.widerstand, "widerstand")):
-            p.titel(titel.split(" ")[0], ebene=3)
+            T("Am gezeichneten Querschnitt gilt jeder Knickfall in einer Richtung: der Zugseite, "
+              "zu der sich der Stab biegt. Die Nulllinie bleibt dabei parallel zur Achse; das "
+              "Moment um die andere Achse, das ein unsymmetrischer Querschnitt weckt, zählt "
+              "nicht. d reicht vom gedrückten Rand bis zum entferntesten Stab in Zugrichtung."))
+        for kurz, titel, wahl, teil in (
+                (T("Verformung"), T("Verformung (e_2d)"), self.verformung, "verformung"),
+                (T("Widerstand"), T("Widerstand (N_Rd)"), self.widerstand, "widerstand")):
+            p.titel(kurz, ebene=3)
             basis = f"{self.id}.{teil}"
             protokoll_rechenwahl(p, wahl, basis, self.analyse.baustoffe,
-                                 titel=f"Rechenwahl – {titel}")
+                                 titel=T("Rechenwahl – {titel}", titel=titel))
             protokoll_gesetze_nach_wahl(p, e, self.analyse, wahl, basis,
-                                        titel=f"Werkstoffgesetze – {titel.split(' ')[0]}")
+                                        titel=T("Werkstoffgesetze – {titel}", titel=kurz))
         p.erklaerung(VERFORMUNG_NACH_WAHL)
         self.protokoll_kriechen(p)
         p.erklaerung(
-            "Der Momentenwiderstand bei einer Druckkraft ist der Bruchzustand des "
-            "Querschnitts in Biegerichtung, mit den Gesetzen des Widerstands – wie in "
-            "der Tragsicherheit, mit der Nulllinie parallel zur Achse.")
+            T("Der Momentenwiderstand bei einer Druckkraft ist der Bruchzustand des Querschnitts "
+              "in Biegerichtung, mit den Gesetzen des Widerstands – wie in der Tragsicherheit, "
+              "mit der Nulllinie parallel zur Achse."))
         p.erklaerung(
-            "Die Dehnung wächst linear in Zugrichtung, ε = ε_m + χ·v mit v ab dem "
-            "Schwerpunkt. Zu jeder Druckkraft und jedem Moment finden zwei "
-            "geschachtelte Suchen ε_m und χ, wie bei der Platte. Die "
-            "Ausmitten-Iteration darüber steht vollständig da, Durchlauf für "
-            "Durchlauf: sie ist das Verfahren selbst, und dass sie einläuft, ist die "
-            "Aussage des Nachweises.")
+            T("Die Dehnung wächst linear in Zugrichtung, ε = ε_m + χ·v mit v ab dem Schwerpunkt. "
+              "Zu jeder Druckkraft und jedem Moment finden zwei geschachtelte Suchen ε_m und χ, "
+              "wie bei der Platte. Die Ausmitten-Iteration darüber steht vollständig da, "
+              "Durchlauf für Durchlauf: sie ist das Verfahren selbst, und dass sie einläuft, ist "
+              "die Aussage des Nachweises."))

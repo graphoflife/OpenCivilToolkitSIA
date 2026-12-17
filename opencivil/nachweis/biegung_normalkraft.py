@@ -54,7 +54,7 @@ from opencivil.core.nachweis import (
 from opencivil.core.einheiten import KN, KNM, Groesse
 from opencivil.core.latex import als_text, angabe
 from opencivil.core.protokoll import Protokoll, StillesProtokoll, Zwischenwerte
-from opencivil.core.sprache import T
+from opencivil.core.sprache import T, verbunden
 from opencivil.core.wahl import Wahl
 from opencivil.core.wert import Wert, WertDef
 from opencivil.core.wert import kennung_aus
@@ -291,10 +291,10 @@ class BiegungNormalkraft(Nachweis):
                   querschnitt=querschnitt, richtung=richtung)
             )
         if wahl.art not in RECHENARTEN:
-            raise ValueError(
-                f"Eine Resistenzlinie gibt es mit "
-                f"{', '.join(a.beschriftung for a in RECHENARTEN)} – "
-                f"nicht mit «{wahl.art.beschriftung}».")
+            raise ValueError(T(
+                "Eine Resistenzlinie gibt es mit {arten} – nicht mit «{art}».",
+                arten=verbunden([a.beschriftung for a in RECHENARTEN], ", "),
+                art=wahl.art.beschriftung))
         self.querschnitt = querschnitt
         self.richtung = richtung
         self.kombinationen = list(kombinationen)
@@ -517,7 +517,7 @@ class BiegungNormalkraft(Nachweis):
             # «nicht geführt» (bis 2026-12-11), es fehlt ja nichts.
             return Auswertung(
                 kombination, innerhalb, None, ausgang=VERFEHLT,
-                begruendung="Kein Schnitt mit der Resistenzlinie → Einwirkung ausserhalb.",
+                begruendung=T("Kein Schnitt mit der Resistenzlinie → Einwirkung ausserhalb."),
                 massstab=self._massstab(art))
         return min(gueltig, key=lambda g: g.erfuellungsgrad)
 
@@ -598,7 +598,7 @@ class BiegungNormalkraft(Nachweis):
     def _protokoll_kombination(self, p: Protokoll, auswertung: Auswertung,
                                eckwerte: Mapping[str, float]) -> None:
         k = auswertung.schnittgroessen
-        p.titel(f"Nachweis – {k.name}", ebene=3)
+        p.titel(T("Nachweis – {k.name}", k=k), ebene=3)
         p.gleichung(
             rf"M_{{Ed}} = {k.M_Ed.als_latex(1, KNM)} \qquad "
             rf"N_{{Ed}} = {k.N_Ed.als_latex(1, KN)}",
@@ -638,10 +638,10 @@ class BiegungNormalkraft(Nachweis):
         M_ref = werte.moment("M_ref", "M_{ref}", n.M_ref)
         p.formel(N_ref, r"\max\left(\left|@a\right|;\ \left|@b\right|\right)",
                  {"a": eck["N_Rd_zug"], "b": eck["N_Rd_druck"]},
-                 titel="Bezugsgrösse der Normalkraft")
+                 titel=T("Bezugsgrösse der Normalkraft"))
         p.formel(M_ref, r"\max\left(\left|@a\right|;\ \left|@b\right|\right)",
                  {"a": eck["M_Rd_max"], "b": eck["M_Rd_min"]},
-                 titel="Bezugsgrösse des Moments")
+                 titel=T("Bezugsgrösse des Moments"))
 
         einwirkung, widerstand = auswertung.ausgang.einwirkung, auswertung.ausgang.widerstand
         N_Ed = werte.kraft("N_Ed", "N_{Ed}", k.N_Ed.si)
@@ -650,23 +650,23 @@ class BiegungNormalkraft(Nachweis):
                  r"\sqrt{\left(\frac{@N_Ed}{@N_ref}\right)^{2} + "
                  r"\left(\frac{@M_Ed}{@M_ref}\right)^{2}}",
                  {"N_Ed": N_Ed, "M_Ed": M_Ed, "N_ref": N_ref, "M_ref": M_ref},
-                 titel="Einwirkung im normierten Diagramm")
+                 titel=T("Einwirkung im normierten Diagramm"))
 
         N_P = werte.kraft("N_P", "N_P", auswertung.widerstand[0])
         M_P = werte.moment("M_P", "M_P", auswertung.widerstand[1])
         p.gleichung(rf"{angabe(N_P)} \qquad {angabe(M_P)}",
-                    titel="Nächster Punkt P der Resistenzlinie")
+                    titel=T("Nächster Punkt P der Resistenzlinie"))
         abstand = werte.zahl("a", "a", n.abstand)
         p.formel(abstand,
                  r"\sqrt{\left(\frac{@N_Ed - @N_P}{@N_ref}\right)^{2} + "
                  r"\left(\frac{@M_Ed - @M_P}{@M_ref}\right)^{2}}",
                  {"N_Ed": N_Ed, "M_Ed": M_Ed, "N_P": N_P, "M_P": M_P,
                   "N_ref": N_ref, "M_ref": M_ref},
-                 titel="Kürzester Abstand zur Resistenzlinie")
+                 titel=T("Kürzester Abstand zur Resistenzlinie"))
         # Innerhalb liegt der Rand um a weiter aussen, ausserhalb um a innen.
         vorlage = "@E + @a" if auswertung.innerhalb else r"\max\left(@E - @a;\ 0\right)"
         p.formel(widerstand, vorlage, {"E": einwirkung, "a": abstand},
-                 titel="Widerstand im normierten Diagramm")
+                 titel=T("Widerstand im normierten Diagramm"))
 
 
 def linienbezuege(querschnitt: Plattenquerschnitt, posten, richtung: Richtung,
@@ -699,8 +699,9 @@ def resistenzlinie(
     das Knicken seine, wenn es anders waehlt.
     """
     hand = wahl.art is Rechenart.HANDRECHNUNG
-    p.titel(f"{vorsatz}Resistenzlinie aus {'Handrechnung' if hand else 'Dehnungsebenen'} – "
-            f"{richtung.beschriftung}", ebene=ebene)
+    titel = verbunden((T("Resistenzlinie aus Handrechnung") if hand
+                       else T("Resistenzlinie aus Dehnungsebenen"), richtung.beschriftung), " – ")
+    p.titel(verbunden((vorsatz, titel), ": ") if vorsatz else titel, ebene=ebene)
     phi = protokoll_rechenwahl(p, wahl, basis, querschnitt.baustoffe, titel=wahltitel)
     beton_satz = wahl.satz(querschnitt.beton)
     h, b = e.g("h").si, e.g("b").si

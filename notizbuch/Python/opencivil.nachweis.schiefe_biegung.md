@@ -1,5 +1,5 @@
 ---
-erzeugt: 163e8d37cfef
+erzeugt: 5f7b7deccb19
 art: modul
 tags: [modul]
 ---
@@ -92,7 +92,7 @@ class SchiefeBiegung(Nachweis)
 
 Biegung und Normalkraft, je Lastfall gegen den Dehnungsfaecher.
 
-- `THEMA = 'Schiefe Biegung'` – In der Formelsammlung ein eigenes Thema: gerechnet wird anders als bei der Platte, gegen den Dehnungsfaecher statt gegen eine Handrechnung. In der Zusammenfassung heisst er wie dort.
+- `THEMA = T('Schiefe Biegung')` – In der Formelsammlung ein eigenes Thema: gerechnet wird anders als bei der Platte, gegen den Dehnungsfaecher statt gegen eine Handrechnung. In der Zusammenfassung heisst er wie dort.
 - `LANGNAME = T('Biegung und Normalkraft')`
 - `ART = 'M-N'`
 
@@ -114,8 +114,8 @@ Die Einwirkung, wie nachgewiesen: mit der Laengszugkraft, wo sie zaehlt.
 ## Konstanten
 
 - `KEIN_MOMENT = 1e-06` – Ab welchem Moment ein Lastfall als Biegung gilt, in Nm. Darunter ist es reine Normalkraft – eine Richtung des Moments gibt es dann nicht.
-- `OHNE_MOMENT = 'Ohne Moment gibt es keinen Bruchzustand im Schnitt: nachgewiesen wir…` – Warum ein Lastfall keinen Bruchzustand hat – dieselben Saetze in Herleitung, Zusammenfassung und Diagramm; ohne Einwirkung der Satz aller Nachweise ([[opencivil.core.nachweis#Konstanten|OHNE_EINWIRKUNG]]).
-- `JENSEITS = 'Die Normalkraft liegt jenseits dessen, was der Querschnitt gleichmäs…`
+- `OHNE_MOMENT = T('Ohne Moment gibt es keinen Bruchzustand im Schnitt: nachgewiesen w…` – Warum ein Lastfall keinen Bruchzustand hat – dieselben Saetze in Herleitung, Zusammenfassung und Diagramm; ohne Einwirkung der Satz aller Nachweise ([[opencivil.core.nachweis#Konstanten|OHNE_EINWIRKUNG]]).
+- `JENSEITS = T('Die Normalkraft liegt jenseits dessen, was der Querschnitt gleichm…`
 
 ## Braucht
 

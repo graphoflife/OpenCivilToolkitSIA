@@ -5,11 +5,11 @@
    "oberflaeche": 0
   },
   "bericht jeder nachweis": {
-   "herleitung": 11633,
+   "herleitung": 7676,
    "oberflaeche": 0
   },
   "bericht startbeispiel": {
-   "herleitung": 1004,
+   "herleitung": 806,
    "oberflaeche": 0
   },
   "claude arten": {
@@ -513,7 +513,7 @@
    "oberflaeche": 0
   },
   "claude herleitung": {
-   "herleitung": 67,
+   "herleitung": 20,
    "oberflaeche": 0
   },
   "claude projekte": {
@@ -545,18 +545,18 @@
    "oberflaeche": 0
   },
   "rechnen jeder nachweis": {
-   "herleitung": 10287,
+   "herleitung": 6892,
    "oberflaeche": 0
   },
   "rechnen startbeispiel": {
-   "herleitung": 726,
+   "herleitung": 587,
    "oberflaeche": 0
   }
  },
  "ausserhalb": {
   "opencivil/bericht/formelsammlung.py": 2,
   "opencivil/bericht/gliederung.py": 1,
-  "opencivil/bericht/latex_dokument.py": 4,
+  "opencivil/bericht/latex_dokument.py": 1,
   "opencivil/bericht/zusammenfassung.py": 1,
   "opencivil/bewehrungssuche/bewertung.py": 1,
   "opencivil/bewehrungssuche/buegel.py": 3,
@@ -585,7 +585,6 @@
   "opencivil/core/sprache/formen.py": 2,
   "opencivil/core/sprache/lexikon.py": 4,
   "opencivil/core/sprache/text.py": 11,
-  "opencivil/core/suche.py": 2,
   "opencivil/core/vorgaben.py": 1,
   "opencivil/core/wahl.py": 1,
   "opencivil/core/wert.py": 5,
@@ -657,52 +656,6 @@
   "opencivil/mauerwerk/werk.py": 3,
   "opencivil/mcp/server.py": 1,
   "opencivil/mcp/werkzeuge.py": 64,
-  "opencivil/nachweis/biegung_normalkraft.py": 10,
-  "opencivil/nachweis/duktilitaet.py": 11,
-  "opencivil/nachweis/fehlende_bewehrung.py": 2,
-  "opencivil/nachweis/gebrauchsebene.py": 4,
-  "opencivil/nachweis/handrechnung.py": 26,
-  "opencivil/nachweis/kennzahlen.py": 9,
-  "opencivil/nachweis/knicken.py": 29,
-  "opencivil/nachweis/konstruktive_regeln.py": 7,
-  "opencivil/nachweis/lagennachweis.py": 1,
-  "opencivil/nachweis/lastfallnachweis.py": 3,
-  "opencivil/nachweis/mindestbewehrung.py": 15,
-  "opencivil/nachweis/qa_blechverbund.py": 58,
-  "opencivil/nachweis/qa_gebrauch.py": 13,
-  "opencivil/nachweis/qa_holz.py": 29,
-  "opencivil/nachweis/qa_holz_kennzahlen.py": 5,
-  "opencivil/nachweis/qa_holz_stabilitaet.py": 36,
-  "opencivil/nachweis/qa_holz_werte.py": 24,
-  "opencivil/nachweis/qa_kennzahlen.py": 7,
-  "opencivil/nachweis/qa_knicken.py": 7,
-  "opencivil/nachweis/qa_schubfluss.py": 16,
-  "opencivil/nachweis/qa_stahl.py": 32,
-  "opencivil/nachweis/qa_stahl_kennzahlen.py": 38,
-  "opencivil/nachweis/qa_stahl_stabilitaet.py": 97,
-  "opencivil/nachweis/qa_stahl_werte.py": 10,
-  "opencivil/nachweis/qa_verbund.py": 29,
-  "opencivil/nachweis/qa_verbund_kennzahlen.py": 32,
-  "opencivil/nachweis/qa_verbund_stuetze.py": 58,
-  "opencivil/nachweis/qa_verbund_werte.py": 16,
-  "opencivil/nachweis/querkraft.py": 3,
-  "opencivil/nachweis/querkraft_buegel.py": 11,
-  "opencivil/nachweis/querkraft_ohne_buegel.py": 10,
-  "opencivil/nachweis/querschnittsloeser.py": 11,
-  "opencivil/nachweis/rechenwahl.py": 3,
-  "opencivil/nachweis/resistenzlinie.py": 15,
-  "opencivil/nachweis/richtungsnachweise.py": 7,
-  "opencivil/nachweis/rissgroessen.py": 34,
-  "opencivil/nachweis/risskraftnachweis.py": 2,
-  "opencivil/nachweis/schiefe_biegung.py": 19,
-  "opencivil/nachweis/schubwandnachweis.py": 43,
-  "opencivil/nachweis/spannungsbegrenzung.py": 22,
-  "opencivil/nachweis/spannungsgrenzen.py": 9,
-  "opencivil/nachweis/sproedes_versagen.py": 2,
-  "opencivil/nachweis/sproedes_versagen_zug.py": 5,
-  "opencivil/nachweis/stabgrenzen.py": 7,
-  "opencivil/nachweis/verformung.py": 4,
-  "opencivil/nachweis/zustand2.py": 1,
   "opencivil/notizbuch/bibliothek.py": 10,
   "opencivil/notizbuch/formelseiten.py": 27,
   "opencivil/notizbuch/lexikonseite.py": 13,

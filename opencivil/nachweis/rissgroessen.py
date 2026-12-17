@@ -125,7 +125,7 @@ def rissaktive_dicke(*, h: float, b: float = math.inf, zug: bool,
 
 def protokoll_zugfestigkeit(
     p: Protokoll, werte: Zwischenwerte, *, k_t: float, f_ct_eff: float,
-    h: Wert, f_ctm: Wert, teiler: float, titel: str = "Beiwert für die Plattendicke",
+    h: Wert, f_ctm: Wert, teiler: float, titel: str = T("Beiwert für die Plattendicke"),
 ) -> Wert:
     """
     Beiwert fuer die Dicke und wirksame Zugfestigkeit, hergeleitet.
@@ -141,7 +141,7 @@ def protokoll_zugfestigkeit(
              name="Beiwert für die Dicke")
     wirksam = werte.spannung("f_ct_eff", "f_{ct,eff}", f_ct_eff, stellen=2)
     p.formel(wirksam, r"@k_t \cdot @f_ctm", {"k_t": beiwert, "f_ctm": f_ctm},
-             titel="Wirksame Zugfestigkeit", referenz=REFERENZ_ZUGFESTIGKEIT)
+             titel=T("Wirksame Zugfestigkeit"), referenz=REFERENZ_ZUGFESTIGKEIT)
     return wirksam
 
 
@@ -191,7 +191,7 @@ def protokoll_rissmoment_rechteck(
         f_ctm=e["f_ctm"], teiler=MOMENTENTEILER)
     p.formel(rissmoment_wert(basis, g), r"@f_ct_eff \cdot \frac{@h^{2} \cdot @b}{6}",
              {"f_ct_eff": f_ct_eff, "h": e["h"], "b": e["b"]},
-             titel="Rissmoment des ungerissenen Querschnitts", referenz=referenz)
+             titel=T("Rissmoment des ungerissenen Querschnitts"), referenz=referenz)
 
 
 @dataclass(frozen=True)
@@ -236,16 +236,16 @@ def protokoll_risskraft_platte(p: Protokoll, e: Eingaben, werte: Zwischenwerte, 
     if begrenzt:
         grenze = Groesse.aus_si(DICKENGRENZE, MM).als_latex(0)
         p.formel(h_eff, rf"\min\left[{grenze};\ @h\right]", {"h": e["h"]},
-                 titel="Rissaktive Plattendicke", referenz=REFERENZ_RANDZONE)
+                 titel=T("Rissaktive Plattendicke"), referenz=REFERENZ_RANDZONE)
     else:
-        p.formel(h_eff, "@h", {"h": e["h"]}, titel="Rissaktive Plattendicke",
+        p.formel(h_eff, "@h", {"h": e["h"]}, titel=T("Rissaktive Plattendicke"),
                  referenz=REFERENZ_DICKE)
     f_ct_eff = protokoll_zugfestigkeit(
         p, werte, k_t=g.k_t, f_ct_eff=g.f_ct_eff, h=h_eff, f_ctm=e["f_ctm"], teiler=1)
     N_Riss = werte.kraft("N_Riss", "N_{Riss}", g.N_Riss, T("Einwirkung"))
     p.formel(N_Riss, r"\frac{@h_eff}{2} \cdot @b \cdot @f_ct_eff",
              {"h_eff": h_eff, "b": e["b"], "f_ct_eff": f_ct_eff},
-             titel="Risskraft der gezogenen Querschnittshälfte", referenz=referenz)
+             titel=T("Risskraft der gezogenen Querschnittshälfte"), referenz=referenz)
     return N_Riss
 
 
@@ -513,12 +513,12 @@ def protokoll_spannung_ungerissen(p: Protokoll, biegung: Biegung) -> None:
     """Wie der ungerissene Querschnitt Spannung traegt -- der Ansatz des Rissmoments."""
     if biegung.einachsig:
         p.ansatz(r"\sigma(z) = -\frac{M_y \cdot z'}{I_y} \qquad z' = z - z_S",
-                 titel="Spannung im ungerissenen Querschnitt, Nulllinie waagrecht")
+                 titel=T("Spannung im ungerissenen Querschnitt, Nulllinie waagrecht"))
         return
     p.ansatz(r"\sigma(y, z) = -\frac{M_y\,(I_z z' - I_{yz} y') + "
              r"M_z\,(I_y y' - I_{yz} z')}{I_y I_z - I_{yz}^2}"
              r"\qquad y' = y - y_S,\ z' = z - z_S",
-             titel="Spannung im ungerissenen Querschnitt")
+             titel=T("Spannung im ungerissenen Querschnitt"))
 
 
 def protokoll_traegheit(p: Protokoll, werte: Zwischenwerte, q: Bruttoquerschnitt, um_y: bool,
@@ -536,7 +536,7 @@ def protokoll_traegheit(p: Protokoll, werte: Zwischenwerte, q: Bruttoquerschnitt
     p.formel(bezug, r"@I - \frac{@Iyz^{2}}{@quer}",
              {"I": I, "Iyz": werte.wert("Iyz", "I_{yz}", Groesse.aus_si(q.I_yz, MIO_MM4), 1),
               "quer": quer},
-             titel=f"{titel}, Nulllinie gekippt")
+             titel=T("{titel}, Nulllinie gekippt", titel=titel))
     return bezug
 
 
@@ -557,8 +557,9 @@ def protokoll_widerstandsmoment(p: Protokoll, werte: Zwischenwerte, q: Bruttoque
     if q.biegung.einachsig:
         p.formel(W, r"\frac{@Iy}{@v}", {
             "Iy": I_y,
-            "v": werte.laenge("v", "v", -M_y * ecke.z, "Abstand des gezogenen Rands vom Schwerpunkt"),
-        }, titel="Widerstandsmoment zum gezogenen Rand, Nulllinie waagrecht")
+            "v": werte.laenge("v", "v", -M_y * ecke.z, T("Abstand des gezogenen Rands vom "
+                                                         "Schwerpunkt")),
+        }, titel=T("Widerstandsmoment zum gezogenen Rand, Nulllinie waagrecht"))
     else:
         p.formel(W, _w_vorlage(M_y, M_z), {
             "Iy": I_y,
@@ -566,7 +567,7 @@ def protokoll_widerstandsmoment(p: Protokoll, werte: Zwischenwerte, q: Bruttoque
             "Iyz": werte.wert("Iyz", "I_{yz}", Groesse.aus_si(q.I_yz, MIO_MM4), 1),
             "y": werte.laenge("y", "y'", ecke.y),
             "z": werte.laenge("z", "z'", ecke.z),
-        }, titel="Widerstandsmoment zum gezogensten Betonpunkt")
+        }, titel=T("Widerstandsmoment zum gezogensten Betonpunkt"))
     return W
 
 
@@ -581,35 +582,35 @@ def protokoll_vorspannung(p: Protokoll, werte: Zwischenwerte, q: Bruttoquerschni
     if v is None:
         return None
     p.erklaerung(
-        "Die Spannglieder mit Vordehnung drücken den Beton schon ohne Last, je mit "
-        "ihrer Kraft nach allen Verlusten an ihrer Stelle: am Bruttoquerschnitt eine "
-        "Normalkraft und ein Moment. Ihre Spannung an der Ecke, die reisst, kommt zu der "
-        "aus der Einwirkung.")
+        T("Die Spannglieder mit Vordehnung drücken den Beton schon ohne Last, je mit ihrer Kraft "
+          "nach allen Verlusten an ihrer Stelle: am Bruttoquerschnitt eine Normalkraft und ein "
+          "Moment. Ihre Spannung an der Ecke, die reisst, kommt zu der aus der Einwirkung."))
     mehrere = len(v.glieder) > 1
     kraefte = {f"P{i}": ein(g.P_id) for i, g in enumerate(v.glieder)}
-    N_p = werte.kraft("N_p", "N_p", v.N, "Normalkraft aus der Vorspannung, Druck negativ")
+    N_p = werte.kraft("N_p", "N_p", v.N, T("Normalkraft aus der Vorspannung, Druck negativ"))
     p.formel(N_p, "-" + _summe([f"@P{i}" for i in range(len(v.glieder))]), kraefte,
-             titel="Normalkraft aus der Vorspannung", referenz=REFERENZ_VORSPANNUNG)
+             titel=T("Normalkraft aus der Vorspannung"), referenz=REFERENZ_VORSPANNUNG)
     momente = {}
     for achse, M in q.biegung.momente(v.M_y, v.M_z):
         quer = "z" if achse == "y" else "y"
         abstaende = {f"a{i}": werte.laenge(
             f"{quer}_p{i + 1}", rf"{quer}'_{{p{f',{i + 1}' if mehrere else ''}}}",
-            getattr(g, quer), f"Lage von {g.name}, vom Schwerpunkt aus")
+            getattr(g, quer), T("Lage von {g.name}, vom Schwerpunkt aus", g=g))
             for i, g in enumerate(v.glieder)}
         momente[achse] = werte.moment(f"M_p_{achse}", f"M_{{p,{achse}}}", M,
-                                      f"Moment aus der Vorspannung um {achse}")
+                                      T("Moment aus der Vorspannung um {achse}", achse=achse))
         p.formel(momente[achse],
                  _summe([rf"@P{i} \cdot @a{i}" for i in range(len(v.glieder))]),
-                 {**kraefte, **abstaende}, titel=f"Moment aus der Vorspannung um {achse}",
+                 {**kraefte, **abstaende}, titel=T("Moment aus der Vorspannung um {achse}",
+                                                   achse=achse),
                  referenz=REFERENZ_VORSPANNUNG, name="Moment aus der Vorspannung")
     sigma_p = werte.spannung("sigma_p", r"\sigma_p", q.vorspannung_an(ecke),
-                             "aus der Vorspannung, an der Ecke", stellen=2)
+                             T("aus der Vorspannung, an der Ecke"), stellen=2)
     traeg = lambda kurz, symbol, si, was: werte.wert(kurz, symbol, Groesse.aus_si(si, MIO_MM4), 1,
                                                      T("{was} des Bruttoquerschnitts", was=was))
     teile = {"N": N_p, "A": ein(v.A_id), "Iy": traeg("Iy", "I_y", q.I_y, T("Trägheitsmoment um y")),
-             "z": werte.laenge("z", "z'", ecke.z, "Lage der Ecke, vom Schwerpunkt aus")}
-    titel = "Spannung aus der Vorspannung an der Ecke"
+             "z": werte.laenge("z", "z'", ecke.z, T("Lage der Ecke, vom Schwerpunkt aus"))}
+    titel = T("Spannung aus der Vorspannung an der Ecke")
     if q.biegung.einachsig:
         p.formel(sigma_p, r"\frac{@N}{@A} - \frac{@My \cdot @z}{@Iy}",
                  {**teile, "My": momente["y"]}, titel=titel, referenz=REFERENZ_VORSPANNUNG)
@@ -620,7 +621,7 @@ def protokoll_vorspannung(p: Protokoll, werte: Zwischenwerte, q: Bruttoquerschni
              {**teile, "My": momente["y"], "Mz": momente["z"],
               "Iz": traeg("Iz", "I_z", q.I_z, T("Trägheitsmoment um z")),
               "Iyz": traeg("Iyz", "I_{yz}", q.I_yz, T("Deviationsmoment")),
-              "y": werte.laenge("y", "y'", ecke.y, "Lage der Ecke, vom Schwerpunkt aus")},
+              "y": werte.laenge("y", "y'", ecke.y, T("Lage der Ecke, vom Schwerpunkt aus"))},
              titel=titel, referenz=REFERENZ_VORSPANNUNG)
     return sigma_p
 
@@ -643,17 +644,17 @@ def protokoll_rissmoment(p: Protokoll, e: Eingaben, analyse: Querschnittsanalyse
     f_ct_eff = protokoll_zugfestigkeit(
         p, werte, k_t=riss.k_t, f_ct_eff=riss.f_ct_eff, h=h,
         f_ctm=e[ecke.stoff.eingabename("f_ctm")], teiler=MOMENTENTEILER,
-        titel="Beiwert für die Höhe in Biegerichtung")
+        titel=T("Beiwert für die Höhe in Biegerichtung"))
     W = protokoll_widerstandsmoment(p, werte, q, ecke, riss.W, M_y, M_z)
     M_Riss = werte.moment("M_Riss", "M_{Riss}", riss.M_Riss)
     sigma_p = protokoll_vorspannung(p, werte, q, ecke, e.nach_id())
     if sigma_p is None:
         p.formel(M_Riss, r"@f \cdot @W", {"f": f_ct_eff, "W": W},
-                 titel="Rissmoment des ungerissenen Querschnitts", referenz=referenz)
+                 titel=T("Rissmoment des ungerissenen Querschnitts"), referenz=referenz)
     else:
         p.formel(M_Riss, r"\left(@f - @sp\right) \cdot @W",
                  {"f": f_ct_eff, "sp": sigma_p, "W": W},
-                 titel="Rissmoment des ungerissenen, vorgespannten Querschnitts",
+                 titel=T("Rissmoment des ungerissenen, vorgespannten Querschnitts"),
                  referenz=referenz)
     return M_Riss
 
@@ -677,10 +678,9 @@ def _w_vorlage(M_y: float, M_z: float) -> str:
 
 #: Was die Begrenzung fuer massige Bauteile aendert -- im Bericht.
 RANDZONE = (
-    "Massiges Bauteil: es wirkt nur der Beton bis 250 mm vom Rand mit, und "
-    "k_t gilt für höchstens 500 mm (SIA 262:2025, 4.4.2.3.7). Unter "
-    "zentrischem Zug sind alle Ränder gezogen, auch die einer Aussparung; wo "
-    "zwei Betone aneinandergrenzen, ist kein Rand.")
+    T("Massiges Bauteil: es wirkt nur der Beton bis 250 mm vom Rand mit, und k_t gilt für "
+      "höchstens 500 mm (SIA 262:2025, 4.4.2.3.7). Unter zentrischem Zug sind alle Ränder "
+      "gezogen, auch die einer Aussparung; wo zwei Betone aneinandergrenzen, ist kein Rand."))
 
 
 def betonflaechen(analyse: Querschnittsanalyse,
@@ -729,10 +729,10 @@ def protokoll_risskraft_querschnitt(p: Protokoll, e: Eingaben, werte: Zwischenwe
         grenze = Groesse.aus_si(DICKENGRENZE, MM).als_latex(0) + r";\ "
     t = werte.laenge("t", "t", rissaktive_dicke(h=h, b=b, zug=True, begrenzt=begrenzt))
     p.formel(t, rf"\min\left[{grenze}@b;\ @h\right]",
-             {"b": werte.laenge("b", "b", b, "Ausdehnung des Betons in y"),
-              "h": werte.laenge("h", "h", h, "Ausdehnung des Betons in z")},
-             titel=("Rissaktive Dicke: die kleinere Abmessung, höchstens 500 mm"
-                    if begrenzt else "Rissaktive Dicke: die kleinere Abmessung"),
+             {"b": werte.laenge("b", "b", b, T("Ausdehnung des Betons in y")),
+              "h": werte.laenge("h", "h", h, T("Ausdehnung des Betons in z"))},
+             titel=(T("Rissaktive Dicke: die kleinere Abmessung, höchstens 500 mm")
+                    if begrenzt else T("Rissaktive Dicke: die kleinere Abmessung")),
              name="Rissaktive Dicke des gezeichneten Querschnitts",
              referenz=REFERENZ_RANDZONE if begrenzt else REFERENZ_DICKE)
     k_t = beiwert_dicke(t.groesse.si)
@@ -748,18 +748,18 @@ def protokoll_risskraft_querschnitt(p: Protokoll, e: Eingaben, werte: Zwischenwe
         f_ctm = e[stoff.eingabename("f_ctm")]
         f_ct_eff = protokoll_zugfestigkeit(
             p, unter, k_t=k_t, f_ct_eff=k_t * abs(f_ctm.groesse.si), h=t, f_ctm=f_ctm,
-            teiler=1, titel=f"Beiwert für die rissaktive Dicke, {stoff.name}")
+            teiler=1, titel=T("Beiwert für die rissaktive Dicke, {stoff.name}", stoff=stoff))
         flaeche = (unter.flaeche("A_c_eff", mit_index("A_{c,eff}", stoff.symbol_index), A_c,
-                                 f"Betonfläche bis 250 mm vom Rand, {stoff.name}")
+                                 T("Betonfläche bis 250 mm vom Rand, {stoff.name}", stoff=stoff))
                    if massig else
                    unter.flaeche("A_c", mit_index("A_c", stoff.symbol_index), A_c,
-                                 f"Betonfläche {stoff.name}"))
+                                 T("Betonfläche {stoff.name}", stoff=stoff)))
         glieder.append((flaeche, f_ct_eff))
     N_Riss = werte.kraft("N_Riss", "N_{Riss}",
                          sum(A.groesse.si * f.groesse.si for A, f in glieder), T("Einwirkung"))
     p.formel(N_Riss, " + ".join(f"@A{i} \\cdot @f{i}" for i in range(len(glieder))),
              {**{f"A{i}": A for i, (A, _) in enumerate(glieder)},
               **{f"f{i}": f for i, (_, f) in enumerate(glieder)}},
-             titel="Risskraft des ganzen Querschnitts",
+             titel=T("Risskraft des ganzen Querschnitts"),
              name="Risskraft des ganzen Querschnitts", referenz=referenz)
     return N_Riss

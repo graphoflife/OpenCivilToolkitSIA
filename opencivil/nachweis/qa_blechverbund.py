@@ -72,33 +72,33 @@ OHNE_TORSION = (T("Torsion weist das Werkzeug bei der Blechverbunddecke nicht na
                   "Richtung ihrer Rippen (5.4.1.1)."))
 
 #: Was das Werkzeug an der Decke nicht rechnet.
-NICHT_GERECHNET = ("Nicht gerechnet: das Durchstanzen unter Einzellasten (27), die Endverankerung "
-                   "(5.4.3.6), der Bauzustand (5.4.4.4), die Mindestbewehrung über den Stützen "
-                   "(5.4.4.6) und die Schwingungen (5.4.4.7).")
+NICHT_GERECHNET = (T("Nicht gerechnet: das Durchstanzen unter Einzellasten (27), die "
+                     "Endverankerung (5.4.3.6), der Bauzustand (5.4.4.4), die Mindestbewehrung "
+                     "über den Stützen (5.4.4.6) und die Schwingungen (5.4.4.7)."))
 
 #: Warum bei negativem Moment das Blech fehlt -- und was folgt, wo dann nichts Zug traegt.
-OHNE_BLECH = "Bei negativem Moment zählt das Blech nicht, auch gezogen nicht (5.4.3.2)."
+OHNE_BLECH = T("Bei negativem Moment zählt das Blech nicht, auch gezogen nicht (5.4.3.2).")
 OHNE_ZUG = (T("Nichts trägt hier Zug: der Beton nicht, das Blech zählt bei negativem Moment nicht"
               " (5.4.3.2), und Betonstahl liegt keiner in der Decke. Der Widerstand ist null."))
-GEGENRICHTUNG = ("Bei dieser Normalkraft zeigt selbst das grösste Moment, das die Decke mit dieser "
-                 "Zugseite trägt, in die Gegenrichtung: in Richtung der Einwirkung trägt sie "
-                 "keines. Der Widerstand ist null.")
+GEGENRICHTUNG = (T("Bei dieser Normalkraft zeigt selbst das grösste Moment, das die Decke mit "
+                   "dieser Zugseite trägt, in die Gegenrichtung: in Richtung der Einwirkung trägt"
+                   " sie keines. Der Widerstand ist null."))
 
 #: Die Dicke des Blechs (:mod:`opencivil.querschnitt.profilblech`).
-DICKE = ("Das Blech ist gleich dick, seine Fläche gleichmässig über die Abwicklung verteilt; "
-         "Sicken und Ausrundungen zählen nicht (nach Vorgabe, nicht nachgeschlagen).")
+DICKE = (T("Das Blech ist gleich dick, seine Fläche gleichmässig über die Abwicklung verteilt; "
+           "Sicken und Ausrundungen zählen nicht (nach Vorgabe, nicht nachgeschlagen)."))
 
 #: (26) mit charakteristischen Werten.
-TAU_BEMESSUNG = ("τ_cd bleibt ein Bemessungswert, auch wo die Tragsicherheit den Beton "
-                 "charakteristisch rechnet: (26) nennt nur ihn (nach Vorgabe, nicht "
-                 "nachgeschlagen).")
+TAU_BEMESSUNG = (T("τ_cd bleibt ein Bemessungswert, auch wo die Tragsicherheit den Beton "
+                   "charakteristisch rechnet: (26) nennt nur ihn (nach Vorgabe, nicht "
+                   "nachgeschlagen)."))
 
 #: Wo die Angaben zum Laengsschub stehen.
-KACHEL = "in der Kachel «Längsschub»"
+KACHEL = T("in der Kachel «Längsschub»")
 
 #: Die Namen der Formeln in der Formelsammlung -- in jeder Fassung derselbe.
-RIPPENBREITE = "Rippenbreite einer Blechverbunddecke"
-SCHUBLAENGE = "Schublänge einer Blechverbunddecke"
+RIPPENBREITE = T("Rippenbreite einer Blechverbunddecke")
+SCHUBLAENGE = T("Schublänge einer Blechverbunddecke")
 
 #: Die Seiten, die ein Moment der Decke zieht -- unten mit dem Blech, oben ohne (5.4.3.2).
 SEITEN = (Zugseite.UNTEN, Zugseite.OBEN)
@@ -163,7 +163,8 @@ class KennzahlenBlechQA(Kennzahlprozedur):
 
         bezuege = ([Eingabebezug(k, analyse.id_von(k)) for k in ("y_S", "z_S")]
                    + stoffbezuege(self.verbund) + [self.beton.bezug("tau_cd")])
-        super().__init__(basis, bezuege=bezuege, titel=f"Kennzahlen – {analyse.name}",
+        super().__init__(basis, bezuege=bezuege, titel=T("Kennzahlen – {analyse.name}",
+                                                         analyse=analyse),
                          abschnitt=analyse.abschnitt)
 
     # -- Rechnen ------------------------------------------------------------
@@ -171,15 +172,15 @@ class KennzahlenBlechQA(Kennzahlprozedur):
     def rechne(self, e: Eingaben, p: Protokoll) -> Dict[str, Groesse]:
         p.titel(T("Kennzahlen"))
         p.erklaerung(
-            "Was die Blechverbunddecke aufnimmt, ohne Bezug auf einen Lastfall: die Widerstände "
-            "gegen Zug, Druck und Biegung, plastisch wie im Verbundträger, gegen Querkraft und "
-            "gegen den Längsschub zwischen Blech und Beton nach der m-k-Methode – alle über die "
-            "ganze gezeichnete Breite b. Dazu die Schlankheit L/d_p: bis 26 muss die "
-            "Durchbiegung nicht gerechnet werden.")
+            T("Was die Blechverbunddecke aufnimmt, ohne Bezug auf einen Lastfall: die Widerstände"
+              " gegen Zug, Druck und Biegung, plastisch wie im Verbundträger, gegen Querkraft und"
+              " gegen den Längsschub zwischen Blech und Beton nach der m-k-Methode – alle über "
+              "die ganze gezeichnete Breite b. Dazu die Schlankheit L/d_p: bis 26 muss die "
+              "Durchbiegung nicht gerechnet werden."))
         ergebnis: Dict[str, Groesse] = {}
         werte = Verbundwerte(self.verbund, e, self.analyse.wahl)
         p.annahme(EINE_RICHTUNG)
-        p.titel("Festigkeiten", ebene=3)
+        p.titel(T("Festigkeiten"), ebene=3)
         festigkeiten(p, werte)
         form = self._form(p)
         self._normalkraft(p, werte, ergebnis)
@@ -196,46 +197,47 @@ class KennzahlenBlechQA(Kennzahlprozedur):
         f = self.form
         z = Zwischenwerte(f"{self.id}.blech")
         w = {
-            "h": z.laenge("h", "h", f.h * 1e-3, "Dicke der Decke"),
+            "h": z.laenge("h", "h", f.h * 1e-3, T("Dicke der Decke")),
             "b_s": z.laenge("b_s", "b_s", f.b_s * 1e-3, T("Rippenabstand")),
-            "b_o": z.laenge("b_o", "b_o", f.b_o * 1e-3, "Breite einer Rippe oben"),
-            "b_u": z.laenge("b_u", "b_u", f.b_u * 1e-3, "Breite einer Rippe unten"),
-            "L_w": z.laenge("L_w", "L_w", f.L_w * 1e-3, "Länge eines Stegs"),
-            "s": z.laenge("s", "s", f.s * 1e-3, "Abgewickelte Länge des Blechs je Rippe"),
-            "t": z.laenge("t", "t", f.t * 1e-3, "Dicke des Blechs", stellen=2),
-            "e": z.laenge("e", "e", f.e * 1e-3, "Schwerpunkt des Blechs über seiner Unterkante"),
-            "h_c": z.laenge("h_c", "h_c", f.h_c * 1e-3, "Beton über den Rippen"),
-            "b": z.laenge("b", "b", f.breite * 1e-3, "Breite der Decke, n · b_s"),
-            "A_p": z.flaeche("A_p", "A_p", f.flaeche * 1e-6, "Fläche des Blechs über die Breite b"),
+            "b_o": z.laenge("b_o", "b_o", f.b_o * 1e-3, T("Breite einer Rippe oben")),
+            "b_u": z.laenge("b_u", "b_u", f.b_u * 1e-3, T("Breite einer Rippe unten")),
+            "L_w": z.laenge("L_w", "L_w", f.L_w * 1e-3, T("Länge eines Stegs")),
+            "s": z.laenge("s", "s", f.s * 1e-3, T("Abgewickelte Länge des Blechs je Rippe")),
+            "t": z.laenge("t", "t", f.t * 1e-3, T("Dicke des Blechs"), stellen=2),
+            "e": z.laenge("e", "e", f.e * 1e-3, T("Schwerpunkt des Blechs über seiner Unterkante")),
+            "h_c": z.laenge("h_c", "h_c", f.h_c * 1e-3, T("Beton über den Rippen")),
+            "b": z.laenge("b", "b", f.breite * 1e-3, T("Breite der Decke, n · b_s")),
+            "A_p": z.flaeche("A_p", "A_p", f.flaeche * 1e-6, T("Fläche des Blechs über die Breite"
+                                                               " b")),
         }
         p.titel(T("Profilblech"), ebene=3)
-        p.text(f"{f.rippen} Rippen im Abstand b_s = {f.b_s:g} mm, "
-               f"{'hinterschnitten' if f.hinterschnitten else 'offen'}; h = {f.h:g} mm, "
-               f"h_p = {f.h_p:g} mm, b_o = {f.b_o:g} mm, b_u = {f.b_u:g} mm, "
-               f"A_p = {f.A_p:g} mm² je m nach dem Datenblatt.")
+        p.text(T("{f.rippen} Rippen im Abstand b_s = {f.b_s:g} mm, {hinterschnitten_if_f}; h = "
+                 "{f.h:g} mm, h_p = {f.h_p:g} mm, b_o = {f.b_o:g} mm, b_u = {f.b_u:g} mm, A_p = "
+                 "{f.A_p:g} mm² je m nach dem Datenblatt.",
+                 f=f, hinterschnitten_if_f=T("hinterschnitten") if f.hinterschnitten else T("offen")))
         p.ansatz(r"L_w = \sqrt{h_p^2 + \left(\frac{b_o - b_u}{2}\right)^2} \qquad "
                  r"s = b_s - b_o + 2\, L_w + b_u \qquad t = \frac{A_p\, b_s}{s} \qquad "
                  r"e = \frac{h_p\, (L_w + b_s - b_o)}{s}",
-                 titel="Das Blech je Rippe: Steg, Abwicklung, Dicke und Schwerpunkt",
+                 titel=T("Das Blech je Rippe: Steg, Abwicklung, Dicke und Schwerpunkt"),
                  name="Kennwerte eines Profilblechs")
         p.tabelle(kopf=[T("Grösse"), T("Bedeutung"), T("Wert")],
                   zeilen=[[Mathe(w[k].symbol), w[k].beschreibung, Mathe(w[k].zahl_latex())]
                           for k in ("L_w", "s", "t", "e", "h_c", "b", "A_p")],
-                  titel="Das Blech aus seinen Massen", ausrichtung="llr")
+                  titel=T("Das Blech aus seinen Massen"), ausrichtung="llr")
         p.annahme(DICKE)
-        d_p = z.laenge("d_p", "d_p", f.d_p * 1e-3, "Statische Höhe der Decke")
+        d_p = z.laenge("d_p", "d_p", f.d_p * 1e-3, T("Statische Höhe der Decke"))
         p.formel(d_p, "@h - @e", {"h": w["h"], "e": w["e"]},
-                 titel="Statische Höhe – bis zum Schwerpunkt des Blechs",
+                 titel=T("Statische Höhe – bis zum Schwerpunkt des Blechs"),
                  referenz=bd.REFERENZ_STATISCHE_HOEHE,
                  name="Statische Höhe einer Blechverbunddecke")
-        b_0 = z.laenge("b_0", "b_0", f.b_0 * 1e-3, "Rippenbreite")
+        b_0 = z.laenge("b_0", "b_0", f.b_0 * 1e-3, T("Rippenbreite"))
         if f.hinterschnitten:
             p.formel(b_0, "@b_o", {"b_o": w["b_o"]},
-                     titel="Rippenbreite, hinterschnitten: oben, wo die Rippe am schmalsten ist",
+                     titel=T("Rippenbreite, hinterschnitten: oben, wo die Rippe am schmalsten ist"),
                      referenz=bd.REFERENZ_FORM, name=RIPPENBREITE)
         else:
             p.formel(b_0, r"\frac{@b_o + @b_u}{2}", {"b_o": w["b_o"], "b_u": w["b_u"]},
-                     titel="Rippenbreite, offen: auf halber Höhe der Rippe",
+                     titel=T("Rippenbreite, offen: auf halber Höhe der Rippe"),
                      referenz=bd.REFERENZ_FORM, name=RIPPENBREITE)
         return {**w, "d_p": d_p, "b_0": b_0}
 
@@ -247,20 +249,20 @@ class KennzahlenBlechQA(Kennzahlprozedur):
         verbund = self.verbund
         flaechen = verbund.flaechen_je_gruppe()
         p.tabelle(
-            kopf=["Werkstoff", Mathe(r"A\ [\mathrm{mm}^2]"),
+            kopf=[T("Werkstoff"), Mathe(r"A\ [\mathrm{mm}^2]"),
                   Mathe(formeltext((als_text(T("gezogen")), SPANNUNG))),
                   Mathe(formeltext((als_text(T("gedrückt")), SPANNUNG)))],
             zeilen=[[gruppe.name, Mathe(fest(A, 0)), Mathe(fest(zug, 1)), Mathe(fest(druck, 1))]
                     for gruppe, A, zug, druck in zip(verbund.gruppen, flaechen, werte.zug,
                                                      werte.druck)],
-            titel="Fläche und Festigkeit je Werkstoff", ausrichtung="lrrr")
-        p.text("Die Fläche des Betons ist ohne die Stäbe in ihm; das Blech liegt an seinem Rand.")
+            titel=T("Fläche und Festigkeit je Werkstoff"), ausrichtung="lrrr")
+        p.text(T("Die Fläche des Betons ist ohne die Stäbe in ihm; das Blech liegt an seinem Rand."))
         p.wert(self._belegen(ergebnis, "N_Rd_zug",
                              sum(f * A for f, A in zip(werte.zug, flaechen))),
-               titel="Zugwiderstand: Σ A · f gezogen", referenz=bd.REFERENZ_BIEGUNG)
+               titel=T("Zugwiderstand: Σ A · f gezogen"), referenz=bd.REFERENZ_BIEGUNG)
         p.wert(self._belegen(ergebnis, "N_Rd_druck",
                              -sum(f * A for f, A in zip(werte.druck, flaechen))),
-               titel="Druckwiderstand: Σ A · f gedrückt", referenz=bd.REFERENZ_BIEGUNG)
+               titel=T("Druckwiderstand: Σ A · f gedrückt"), referenz=bd.REFERENZ_BIEGUNG)
 
     def _biegung(self, p: Protokoll, werte: Verbundwerte, ergebnis: Dict[str, Groesse],
                  seite: Zugseite, bezug: Tuple[float, float]) -> None:
@@ -277,12 +279,12 @@ class KennzahlenBlechQA(Kennzahlprozedur):
             p.wert(self._belegen(ergebnis, kurz, 0.0), titel=T("Momentenwiderstand"))
             return
         krafttabelle(p, zwischen, bloecke, self.verbund.namen, zustand.linien,
-                     titel=f"Kräfte im plastischen Zustand, {seite.beschriftung}")
+                     titel=T("Kräfte im plastischen Zustand, {seite.beschriftung}", seite=seite))
         M = momentsummen(bloecke, bezug)["y"]
         M_pl = zwischen.moment("M_y_int", r"M_{y,pl,Rd}", M, T("Plastischer Momentenwiderstand"))
-        p.formel(M_pl, MOMENT_UM["y"], {}, titel="Probe: Moment um y")
+        p.formel(M_pl, MOMENT_UM["y"], {}, titel=T("Probe: Moment um y"))
         p.wert(self._belegen(ergebnis, kurz, M),
-               titel=f"Plastischer Momentenwiderstand, {seite.beschriftung}",
+               titel=T("Plastischer Momentenwiderstand, {seite.beschriftung}", seite=seite),
                referenz=bd.REFERENZ_BIEGUNG)
 
     # -- Querkraft, Laengsschub, Schlankheit ------------------------------------------
@@ -299,19 +301,19 @@ class KennzahlenBlechQA(Kennzahlprozedur):
         if self.analyse.wahl.satz(self.beton) is not Werkstoffsatz.BEMESSUNG:
             p.text(TAU_BEMESSUNG)
         z = Zwischenwerte(f"{self.id}.querkraft")
-        k_d = z.zahl("k_d", "k_d", bd.K_D, f"Beiwert für d_p bis {bd.D_P_BIS:g} mm", stellen=1)
+        k_d = z.zahl("k_d", "k_d", bd.K_D, T("Beiwert für d_p bis {bd.D_P_BIS:g} mm", bd=bd), stellen=1)
         tau = e[self.beton.eingabename("tau_cd")]
         V = bd.querkraft(tau.groesse.si / 1e6, f.d_p, f.b_0, f.b_s) * f.breite
         p.formel(self._belegen(ergebnis, "V_Rd", V),
                  r"@k_d \cdot @tau \cdot @d_p \cdot \frac{@b_0}{@b_s} \cdot @b",
                  {"k_d": k_d, "tau": tau, "d_p": form["d_p"], "b_0": form["b_0"],
                   "b_s": form["b_s"], "b": form["b"]},
-                 titel="Querkraftwiderstand über die Breite b: (26) mal b",
+                 titel=T("Querkraftwiderstand über die Breite b: (26) mal b"),
                  referenz=bd.REFERENZ_QUERKRAFT, name="Querkraftwiderstand einer Blechverbunddecke")
 
     def _laengsschub(self, p: Protokoll, form: Dict[str, Wert],
                      ergebnis: Dict[str, Groesse]) -> None:
-        p.titel("Längsschub – m-k-Methode", ebene=3)
+        p.titel(T("Längsschub – m-k-Methode"), ebene=3)
         ls = self.laengsschub
         if ls.fehlt:
             p.hinweis(T("Für den Längsschub fehlt noch {ls.fehlt_in_worten} – {KACHEL}.",
@@ -324,19 +326,19 @@ class KennzahlenBlechQA(Kennzahlprozedur):
             L_s = z.laenge("L_s", "L_s", ls.L_s * 1e-3, T("Schublänge"))
             faktor = "" if ls.feld is bd.Feld.EINFELD else rf"{ls.feld.faktor:g} \cdot "
             p.formel(L_s, rf"\frac{{{faktor}@L}}{{4}}", {"L": L},
-                     titel=f"Schublänge, gleichmässig verteilt – {ls.feld.beschriftung}",
+                     titel=T("Schublänge, gleichmässig verteilt – {ls.feld.beschriftung}", ls=ls),
                      referenz=bd.REFERENZ_SCHUBLAENGE, name=SCHUBLAENGE)
         else:
             L_s = z.laenge("L_s", "L_s", ls.L_s * 1e-3, T("Schublänge"), stellen=_stellen(ls.L_s))
-            p.wert(L_s, titel="Schublänge – der Abstand a der Einzellasten vom nächsten Auflager",
+            p.wert(L_s, titel=T("Schublänge – der Abstand a der Einzellasten vom nächsten Auflager"),
                    referenz=bd.REFERENZ_SCHUBLAENGE)
             if ls.feld is not bd.Feld.EINFELD:
-                p.text("Der Abstand a gilt im gleichwertigen Einfeld, wie eingegeben (nach "
-                       "Vorgabe, nicht nachgeschlagen).")
-        m = z.spannung("m", "m", ls.m * 1e6, "Beiwert m aus Versuchen", stellen=_stellen(ls.m))
-        k = z.spannung("k", "k", ls.k * 1e6, "Beiwert k aus Versuchen", stellen=_stellen(ls.k))
-        g_v = z.zahl("gamma_v", r"\gamma_v", GAMMA_V, "Widerstandsbeiwert für Verbund", stellen=2)
-        p.wert(g_v, titel="Widerstandsbeiwert für Verbund, auch mit charakteristischen Werten",
+                p.text(T("Der Abstand a gilt im gleichwertigen Einfeld, wie eingegeben (nach "
+                         "Vorgabe, nicht nachgeschlagen)."))
+        m = z.spannung("m", "m", ls.m * 1e6, T("Beiwert m aus Versuchen"), stellen=_stellen(ls.m))
+        k = z.spannung("k", "k", ls.k * 1e6, T("Beiwert k aus Versuchen"), stellen=_stellen(ls.k))
+        g_v = z.zahl("gamma_v", r"\gamma_v", GAMMA_V, T("Widerstandsbeiwert für Verbund"), stellen=2)
+        p.wert(g_v, titel=T("Widerstandsbeiwert für Verbund, auch mit charakteristischen Werten"),
                referenz=bd.REFERENZ_LAENGSSCHUB)
         f = self.form
         V_L = bd.laengsschub(f.breite, f.d_p, f.flaeche, ls.L_s, ls.m, ls.k)
@@ -344,7 +346,7 @@ class KennzahlenBlechQA(Kennzahlprozedur):
                  r"@b \cdot @d_p \cdot \frac{@m \cdot \frac{@A_p}{@b \cdot @L_s} + @k}{@g}",
                  {"b": form["b"], "d_p": form["d_p"], "m": m, "A_p": form["A_p"],
                   "L_s": L_s, "k": k, "g": g_v},
-                 titel="Längsschubwiderstand zwischen Blech und Beton",
+                 titel=T("Längsschubwiderstand zwischen Blech und Beton"),
                  referenz=bd.REFERENZ_LAENGSSCHUB, name="Längsschubwiderstand nach der "
                                                           "m-k-Methode")
 
@@ -364,8 +366,8 @@ class KennzahlenBlechQA(Kennzahlprozedur):
                  titel=T("Schlankheit der Decke"), referenz=bd.REFERENZ_SCHLANKHEIT,
                  name="Schlankheit einer Blechverbunddecke")
         if wert.groesse.si <= bd.SCHLANKHEIT:
-            p.text(f"L/d_p ≤ {bd.SCHLANKHEIT:g}: die Durchbiegung muss nicht gerechnet werden "
-                   f"(5.4.4.3).")
+            p.text(T("L/d_p ≤ {bd.SCHLANKHEIT:g}: die Durchbiegung muss nicht gerechnet werden "
+                     "(5.4.4.3).", bd=bd))
         else:
             p.hinweis(T("L/d_p liegt über {bd.SCHLANKHEIT:g}: die Durchbiegung ist zu rechnen "
                         "(5.4.4.2) – das Werkzeug rechnet sie für die Decke noch nicht.", bd=bd))
@@ -402,14 +404,14 @@ class BlechBiegungQA(Lastfallnachweis):
         p.titel(self.langname)
         werte = Verbundwerte(self.verbund, e, self.analyse.wahl)
         p.erklaerung(
-            "Je Lastfall der plastische Zustand bei N_Ed, dessen Moment die Seite von M_y,Ed "
-            "zieht – wie im Verbundträger: Blech und Betonstahl ganz gezogen, der Beton nur "
-            "gedrückt, mit 0.85 f_cd über die ganze Druckzone. Bei negativem Moment zählt das "
-            "Blech nicht. Die Normalkraft bleibt, das Moment wächst, bis der Widerstand "
-            "erreicht ist.")
+            T("Je Lastfall der plastische Zustand bei N_Ed, dessen Moment die Seite von M_y,Ed "
+              "zieht – wie im Verbundträger: Blech und Betonstahl ganz gezogen, der Beton nur "
+              "gedrückt, mit 0.85 f_cd über die ganze Druckzone. Bei negativem Moment zählt das "
+              "Blech nicht. Die Normalkraft bleibt, das Moment wächst, bis der Widerstand "
+              "erreicht ist."))
         p.text(werte.kurz())
         p.ansatz(r"\alpha_{eff} = \frac{M_{Rd}}{M_{Ed}} \qquad M_{Ed} = |M_{y,Ed}|",
-                 titel="Erfüllungsgrad bei fester Normalkraft – einachsig um y",
+                 titel=T("Erfüllungsgrad bei fester Normalkraft – einachsig um y"),
                  referenz=bd.REFERENZ_EINACHSIG)
         bezug = _bezug(e)
         return self.je_fall(p, lambda fall, zwischen: self._ein_fall(
@@ -438,7 +440,7 @@ class BlechBiegungQA(Lastfallnachweis):
             begruendung = OHNE_ZUG
         else:
             M_Rd = probe(p, zwischen, bloecke, self.verbund.namen, bezug, EINACHSIG, zustand,
-                         titel="Kräfte im plastischen Zustand – je Teil und Zone",
+                         titel=T("Kräfte im plastischen Zustand – je Teil und Zone"),
                          referenz=bd.REFERENZ_BIEGUNG, symbol=r"M_{pl,Rd}")
             if zustand.M_y * fall.M_y < 0.0:
                 p.hinweis(GEGENRICHTUNG)
@@ -453,7 +455,8 @@ class BlechBiegungQA(Lastfallnachweis):
         N_Ed = zwischen.kraft("N_Ed", "N_{Ed}", fall.N)
         N_Rd = zwischen.kraft("N_Rd", "N_{pl,Rd}^{+}" if zug else "N_{pl,Rd}^{-}",
                               starr.zugkraft if zug else -starr.druckkraft)
-        p.wert(N_Rd, titel=f"{'Zug' if zug else 'Druck'}widerstand, Σ A · f je Werkstoff",
+        p.wert(N_Rd, titel=T("Zugwiderstand, Σ A · f je Werkstoff") if zug
+               else T("Druckwiderstand, Σ A · f je Werkstoff"),
                referenz=bd.REFERENZ_BIEGUNG)
         return Fallausgang(ausgang=Vergleich(N_Ed, N_Rd), begruendung=text)
 
@@ -462,7 +465,7 @@ class BlechSchubQA(Nachweis):
     """Querkraft und Laengsschub einer Blechverbunddecke, je Lastfall -- siehe Dateikopf."""
 
     THEMA = T("Blechverbunddecke")
-    LANGNAME = "Querkraft und Längsschub"
+    LANGNAME = T("Querkraft und Längsschub")
     ART = "V"
 
     def __init__(self, analyse: Querschnittsanalyse, lastfaelle: Sequence[Lastfall],
@@ -482,15 +485,15 @@ class BlechSchubQA(Nachweis):
         super().__init__(basis, ausgaben=[*self.d_querkraft.values(),
                                           *self.d_laengsschub.values()],
                          bezuege=[Eingabebezug(k, kennzahlen.d[k].id) for k in self.lesen],
-                         titel=f"Querkraft und Längsschub – {analyse.name}",
+                         titel=T("Querkraft und Längsschub – {analyse.name}", analyse=analyse),
                          referenz="SIA 264:2014, 5.4.3.3; 5.4.3.5", abschnitt=analyse.abschnitt)
 
     def pruefe(self, e: Eingaben, p: Protokoll):
         p.titel(self.langname)
         p.erklaerung(
-            "Je Lastfall die Querkraft V_z,Ed über die ganze Breite der Decke, gegen ihren "
-            "Querkraftwiderstand und gegen den Längsschubwiderstand zwischen Blech und Beton – "
-            "beide aus den Kennzahlen.")
+            T("Je Lastfall die Querkraft V_z,Ed über die ganze Breite der Decke, gegen ihren "
+              "Querkraftwiderstand und gegen den Längsschubwiderstand zwischen Blech und Beton – "
+              "beide aus den Kennzahlen."))
         urteile: List[NachweisUrteil] = []
         for fall in self.lastfaelle:
             urteile += self._ein_fall(p, e, fall)
@@ -512,7 +515,7 @@ class BlechSchubQA(Nachweis):
                     laengsschub(UNBESCHRAENKT, OHNE_EINWIRKUNG)]
         zwischen = Zwischenwerte(f"{self.id}.{fall.kennung}")
         V_Ed = zwischen.kraft("V_Ed", r"V_{z,Ed}", abs(fall.V_z))
-        p.wert(V_Ed, titel="Querkraft über die ganze Breite der Decke, als Betrag")
+        p.wert(V_Ed, titel=T("Querkraft über die ganze Breite der Decke, als Betrag"))
         p.titel(T("Querkraft"), ebene=4)
         if "V_Rd" in self.lesen:
             v = Vergleich(V_Ed, e["V_Rd"])
@@ -530,8 +533,9 @@ class BlechSchubQA(Nachweis):
             v.zeile(p, dl)
             urteile.append(laengsschub(v, T("V_L,Rd nach der m-k-Methode (28).")))
         else:
-            text = (f"Für den Längsschub fehlt noch "
-                    f"{self.kennzahlen.laengsschub.fehlt_in_worten} – {KACHEL}.")
+            text = (T("Für den Längsschub fehlt noch "
+                      "{self.kennzahlen.laengsschub.fehlt_in_worten} – {KACHEL}.",
+                      self=self, KACHEL=KACHEL))
             p.hinweis(text)
             urteile.append(laengsschub(NICHT_FUEHRBAR, text))
         return urteile
