@@ -39,6 +39,9 @@ AUS_KONSTANTEN = {
     "Hilfswert beim Knicken von Holz", "Feder am Pfahlfuss", "Tiefenfaktor d_c",
 }
 
+#: Die Sprachen, in denen das Startbeispiel zusätzlich festgehalten wird.
+SPRACHEN = ("en", "fr", "it")
+
 #: Feste Breite für den Konsolenbericht.
 #:
 #: `konsole._BREITE` liest beim Import die Terminalbreite -- unter einem
@@ -84,6 +87,13 @@ def berichte() -> dict:
                                                       aufbau=aufbau)
             dateien[f"{name}.tex"] = als_tex(loesung, titel=titel, aufbau=aufbau)
             dateien[f"{name}.md"] = als_markdown(loesung, titel=titel, aufbau=aufbau)
+        # Das Startbeispiel auch in den übrigen Sprachen: jede geänderte
+        # Übersetzung zeigt sich im Vergleich, und wer gegenliest, hat je
+        # Sprache eine lesbare Datei.
+        aufbau, loesung = _gerechnet()["beispiel"]
+        for sprache in SPRACHEN:
+            dateien[f"beispiel.{sprache}.md"] = als_markdown(
+                loesung, titel="Beispiel", aufbau=aufbau, sprache=sprache)
         return dateien
     finally:
         konsole._BREITE = vorher

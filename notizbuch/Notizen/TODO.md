@@ -95,7 +95,8 @@ Entschieden (Benutzer, 2026-12-17):
   - [x] Die sechs Meldungen beim Bauen des PDF übersetzt
   - [ ] Das PDF selbst je Sprache bauen: auf diesem Rechner ist keine
         TeX-Maschine; babel je Sprache steht bereit
-- [ ] 8.7 Schnappschüsse je Sprache
+- [x] 8.7 Schnappschüsse je Sprache: `tests/schnappschuss/beispiel.{en,fr,it}.md`;
+      nach jedem weiteren Teil von 8.5 neu festhalten
 - [ ] 8.8 Durchsicht und Notizen
 
 ---

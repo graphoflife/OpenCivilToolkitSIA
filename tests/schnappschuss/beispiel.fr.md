@@ -1,0 +1,5715 @@
+# Beispiel
+
+192 calculs effectués, 309 valeurs déterminées.
+
+## Développement
+
+### Béton : C30/37
+
+**Valeur caractéristique de la résistance à la compression sur cylindre** *(SIA 262:2025, 3.1.2.2.1, tableau 3)*
+
+$$
+f_{ck} = 30\,\mathrm{N}/\mathrm{mm}^{2}
+$$
+
+**Coefficient tenant compte de la réduction de la résistance** *(SIA 262:2025, 4.2.1.2, (26))*
+
+$$
+\eta_{fc} = \min\left[\left(\frac{40\,\mathrm{N}/\mathrm{mm}^{2}}{f_{ck}}\right)^{1/3};\ 1.0\right] = \min\left[\left(\frac{40\,\mathrm{N}/\mathrm{mm}^{2}}{30\,\mathrm{N}/\mathrm{mm}^{2}}\right)^{1/3};\ 1.0\right] = 1
+$$
+
+**Coefficient pour la durée de l’action** *(SIA 262:2025, 4.2.1.3)*
+
+$$
+\eta_t = 1
+$$
+
+**Facteur partiel pour le béton** *(SIA 262:2025, 2.4.2.6)*
+
+$$
+\gamma_c = 1.5
+$$
+
+**Valeur de dimensionnement de la résistance à la compression du béton** *(SIA 262:2025, 2.4.2.3, (2))*
+
+$$
+f_{cd} = \frac{\eta_{fc} \cdot \eta_t \cdot f_{ck}}{\gamma_c} = \frac{1 \cdot 1 \cdot 30\,\mathrm{N}/\mathrm{mm}^{2}}{1.5} = 20\,\mathrm{N}/\mathrm{mm}^{2}
+$$
+
+**Déformation spécifique à la fin de la branche ascendante** *(SIA 262:2025, 4.2.1.4, tableau 8)*
+
+$$
+\varepsilon_{c1d} = 2\,\text{‰}
+$$
+
+**Déformation spécifique ultime du béton** *(SIA 262:2025, 4.2.1.4, tableau 8)*
+
+$$
+\varepsilon_{c2d} = 3.5\,\text{‰}
+$$
+
+**Coefficient du module d’élasticité selon le granulat** *(SIA 262:2025, 3.1.2.3.3, (10))*
+
+$$
+k_E = 10000
+$$
+
+**Valeur moyenne de la résistance à la compression sur cylindre** *(SIA 262:2025, 3.1.2.2.2, (6))*
+
+$$
+f_{cm} = f_{ck} + 8\,\mathrm{N}/\mathrm{mm}^{2} = 30\,\mathrm{N}/\mathrm{mm}^{2} + 8\,\mathrm{N}/\mathrm{mm}^{2} = 38\,\mathrm{N}/\mathrm{mm}^{2}
+$$
+
+**Valeur moyenne du module d’élasticité** *(SIA 262:2025, 3.1.2.3.3, (10))*
+
+$$
+E_{cm} = k_E \cdot \sqrt[3]{f_{cm}} = 10000 \cdot \sqrt[3]{38} = 33620\,\mathrm{N}/\mathrm{mm}^{2} \quad \left(f_{cm}\ \text{en}\ \mathrm{N}/\mathrm{mm}^{2}\right)
+$$
+
+**Valeur de dimensionnement de la contrainte limite de cisaillement** *(SIA 262:2025, 2.4.2.4, (3))*
+
+$$
+\tau_{cd} = \frac{0.3 \cdot \sqrt{f_{ck}}}{\gamma_c} = \frac{0.3 \cdot \sqrt{30}}{1.5} = 1.1\,\mathrm{N}/\mathrm{mm}^{2} \quad \left(f_{ck}\ \text{en}\ \mathrm{N}/\mathrm{mm}^{2}\right)
+$$
+
+**Valeur moyenne de la résistance à la traction** *(SIA 262:2025, 3.1.2.2.4, tableau 3)*
+
+$$
+f_{ctm} = 2.9\,\mathrm{N}/\mathrm{mm}^{2}
+$$
+
+**Facteur partiel pour le module d’élasticité, éléments comprimés avec effets du second ordre** *(SIA 262:2025, 4.2.1.17)*
+
+$$
+\gamma_{cE} = 1.2
+$$
+
+**Valeur de dimensionnement du module d’élasticité** *(SIA 262:2025, 4.2.1.15, (33))*
+
+$$
+E_{cd} = \frac{E_{cm}}{\gamma_{cE}} = \frac{33620\,\mathrm{N}/\mathrm{mm}^{2}}{1.2} = 28016\,\mathrm{N}/\mathrm{mm}^{2}
+$$
+
+**Masse volumique du béton armé**
+
+$$
+\rho_{sb} = 2500\,\mathrm{kg}/\mathrm{m}^{3}
+$$
+
+### Acier d’armature : B500B
+
+**Module d’élasticité de l’acier d’armature** *(SIA 262:2025, 3.2.2.4)*
+
+$$
+E_s = 200000\,\mathrm{N}/\mathrm{mm}^{2}
+$$
+
+**Valeur caractéristique de la limite d’écoulement** *(SIA 262:2025, 3.2.2.2, tableau 5)*
+
+$$
+f_{yk} = 500\,\mathrm{N}/\mathrm{mm}^{2}
+$$
+
+**Facteur partiel pour l’acier d’armature** *(SIA 262:2025, 2.4.2.6)*
+
+$$
+\gamma_s = 1.15
+$$
+
+**Valeur de dimensionnement de la limite d’écoulement** *(SIA 262:2025, 2.4.2.5, (4))*
+
+$$
+f_{yd} = \frac{f_{yk}}{\gamma_s} = \frac{500\,\mathrm{N}/\mathrm{mm}^{2}}{1.15} = 435\,\mathrm{N}/\mathrm{mm}^{2}
+$$
+
+**Valeur caractéristique de la limite d’écoulement en compression** *(SIA 262:2025, 4.2.2.2, figure 16)*
+
+$$
+f_{yk}^{-} = 500\,\mathrm{N}/\mathrm{mm}^{2}
+$$
+
+**Valeur de dimensionnement de la limite d’écoulement en compression** *(SIA 262:2025, 2.4.2.5, (4))*
+
+$$
+f_{yd}^{-} = \frac{f_{yk}^{-}}{\gamma_s} = \frac{500\,\mathrm{N}/\mathrm{mm}^{2}}{1.15} = 435\,\mathrm{N}/\mathrm{mm}^{2}
+$$
+
+**Valeur de dimensionnement de la déformation spécifique sous charge maximale** *(SIA 262:2025, 4.2.2.1, tableau 9)*
+
+$$
+\varepsilon_{ud} = 4.5\,\%
+$$
+
+### Liquide : Eau
+
+**Masse volumique du liquide**
+
+$$
+\rho_{fl} = 1000\,\mathrm{kg}/\mathrm{m}^{3}
+$$
+
+**Accélération de la pesanteur**
+
+$$
+g = 10\,\mathrm{m}/\mathrm{s}^{2}
+$$
+
+**Charge volumique du liquide**
+
+$$
+\gamma_{fl} = \rho_{fl} \cdot g = 1000\,\mathrm{kg}/\mathrm{m}^{3} \cdot 10\,\mathrm{m}/\mathrm{s}^{2} = 10\,\mathrm{kN}/\mathrm{m}^{3}
+$$
+
+### Analyse de la dalle : Decke über EG
+
+**Épaisseur de la dalle**
+
+$$
+h = 300\,\mathrm{mm}
+$$
+
+**Largeur considérée (x)**
+
+$$
+b = 1000\,\mathrm{mm}
+$$
+
+**Largeur considérée (y)**
+
+$$
+b_y = 1000\,\mathrm{mm}
+$$
+
+**Enrobage inférieur** *(SIA 262:2025, 5.2.2.1; 5.2.2.4, tableau 18)*
+
+$$
+c_{nom,u} = 35\,\mathrm{mm}
+$$
+
+**Enrobage supérieur** *(SIA 262:2025, 5.2.2.1; 5.2.2.4, tableau 18)*
+
+$$
+c_{nom,o} = 35\,\mathrm{mm}
+$$
+
+**Section d’armature sur la largeur b** *(SIA 262:2025, 4.2.2.4)*
+
+$$
+A_s = \frac{\pi \cdot \varnothing^{2}}{4} \cdot \frac{b}{s}
+$$
+
+**Quantité d’armature par mètre cube de béton**
+
+$$
+\mu_s = \frac{A_{s,tot} \cdot 7850\,\mathrm{kg}/\mathrm{m}^{3}}{b \cdot h} = \frac{4712\,\mathrm{mm}^{2} \cdot 7850\,\mathrm{kg}/\mathrm{m}^{3}}{1000\,\mathrm{mm} \cdot 300\,\mathrm{mm}} = 123\,\mathrm{kg}/\mathrm{m}^{3}
+$$
+
+**Hauteur des distanceurs**
+
+$$
+\begin{aligned}
+  h_{Dist} &= \text{OK innere untere Lage} - \text{UK innere obere Lage} \\
+  &= 235\,\mathrm{mm} - 59\,\mathrm{mm} \\
+  &= 176\,\mathrm{mm}
+\end{aligned}
+$$
+
+**Randabstände, Tiefen ab Oberkante und Bewehrungsquerschnitte**
+
+| Armature | Direction | Acier | $\varnothing\ [\mathrm{mm}]$ | $s\ [\mathrm{mm}]$ | Randabstand [mm] | $z\ [\mathrm{mm}]$ | $A_s\ [\mathrm{mm}^2]$ |
+| :--- | :--- | :--- | ---: | ---: | ---: | ---: | ---: |
+| nappe 1 Armature de base | y | B500B | $12$ | $150$ | $41$ | $259$ | $754$ |
+| nappe 2 Armature de base | x | B500B | $18$ | $150$ | $56$ | $244$ | $1696$ |
+| nappe 2 Armature complémentaire | x | B500B | $12$ | $150$ | $59$ | $241$ | $754$ |
+| nappe 3 Armature de base | x | B500B | $12$ | $150$ | $53$ | $53$ | $754$ |
+| nappe 4 Armature de base | y | B500B | $12$ | $150$ | $41$ | $41$ | $754$ |
+
+### Courbe d’interaction par calcul manuel – direction x
+
+**Options de calcul**
+
+$$
+\text{Valeurs de dimensionnement}\ f_{cd},\ f_{yd} \qquad \text{Calcul manuel}
+$$
+
+**Centre de gravité de la nappe regroupée – 2. Lage Grundbewehrung + 2. Lage Zulage**
+
+$$
+\begin{aligned}
+  z_{2,x} &= \frac{A_{s,2,x,g} \cdot z_{2,x,g} + A_{s,2,x,z} \cdot z_{2,x,z}}{A_{s,2,x,g} + A_{s,2,x,z}} \\
+  &= \frac{1696\,\mathrm{mm}^{2} \cdot 244\,\mathrm{mm} + 754\,\mathrm{mm}^{2} \cdot 241\,\mathrm{mm}}{1696\,\mathrm{mm}^{2} + 754\,\mathrm{mm}^{2}} \\
+  &= 243.1\,\mathrm{mm}
+\end{aligned}
+$$
+
+**Aire d’armature de la nappe regroupée**
+
+$$
+A_{s,2,x} = A_{s,2,x,g} + A_{s,2,x,z} = 1696\,\mathrm{mm}^{2} + 754\,\mathrm{mm}^{2} = 2450\,\mathrm{mm}^{2}
+$$
+
+**Armature regroupée**
+
+| Côté | $A_s\ [\mathrm{mm}^2]$ | $z\ [\mathrm{mm}]$ | $f_{yd}\ [\mathrm{N/mm^2}]$ |
+| :--- | ---: | ---: | ---: |
+| 2. Lage Grundbewehrung + 2. Lage Zulage | $2450$ | $243.1$ | $435$ |
+| 3. Lage Grundbewehrung | $754$ | $53.0$ | $435$ |
+
+#### Force de compression maximale
+
+**Compression uniforme, sans armature** *(SIA 262:2025, 4.2.1.5, figure 12)*
+
+$$
+N_{Rd}^{-} = -b \cdot h \cdot f_{cd} = -1000\,\mathrm{mm} \cdot 300\,\mathrm{mm} \cdot 20\,\mathrm{N}/\mathrm{mm}^{2} = -6000\,\mathrm{kN}
+$$
+
+**Moment associé**
+
+$$
+M_{Rd}(N_{Rd}^{-}) = 0\,\mathrm{kNm}
+$$
+
+#### Force de traction maximale
+
+**Les deux nappes plastifient en traction** *(SIA 262:2025, 4.2.2.2, figure 16)*
+
+$$
+\begin{aligned}
+  N_{Rd}^{+} &= A_{s,2,x} \cdot f_{yd} + A_{s,3,x} \cdot f_{yd} \\
+  &= 2450\,\mathrm{mm}^{2} \cdot 435\,\mathrm{N}/\mathrm{mm}^{2} + 754\,\mathrm{mm}^{2} \cdot 435\,\mathrm{N}/\mathrm{mm}^{2} \\
+  &= 1393.2\,\mathrm{kN}
+\end{aligned}
+$$
+
+**Forces fois bras de levier autour de la mi-hauteur**
+
+$$
+\begin{aligned}
+  M_{Rd}(N_{Rd}^{+}) &= A_{s,2,x} \cdot f_{yd} \cdot \left(z_{2,x} - \tfrac{h}{2}\right) + A_{s,3,x} \cdot f_{yd} \cdot \left(z_{3,x} - \tfrac{h}{2}\right) \\
+  &= 2450\,\mathrm{mm}^{2} \cdot 435\,\mathrm{N}/\mathrm{mm}^{2} \cdot \left(243.1\,\mathrm{mm} - \tfrac{300\,\mathrm{mm}}{2}\right) + 754\,\mathrm{mm}^{2} \cdot 435\,\mathrm{N}/\mathrm{mm}^{2} \cdot \left(53\,\mathrm{mm} - \tfrac{300\,\mathrm{mm}}{2}\right) \\
+  &= 67.4\,\mathrm{kNm}
+\end{aligned}
+$$
+
+#### Moment positif (Traction en bas)
+
+**Statische Höhe der Lage unten, ab dem gedrückten Rand oben**
+
+$$
+d_{2,x} = z_{2,x} = 243.1\,\mathrm{mm}
+$$
+
+**Hauteur de la zone comprimée à partir de l’équilibre des forces** *(SIA 262:2025, 4.2.1.5, figure 12)*
+
+$$
+x^{+} = \frac{A_{s,2,x} \cdot f_{yd}}{0.85 \cdot b \cdot f_{cd}} = \frac{2450\,\mathrm{mm}^{2} \cdot 435\,\mathrm{N}/\mathrm{mm}^{2}}{0.85 \cdot 1000\,\mathrm{mm} \cdot 20\,\mathrm{N}/\mathrm{mm}^{2}} = 62.7\,\mathrm{mm}
+$$
+
+**Moment résistant en flexion pure**
+
+$$
+\begin{aligned}
+  M_{Rd}(N_{Ed}=0)^{+} &= A_{s,2,x} \cdot f_{yd} \cdot \left(d_{2,x} - \frac{0.85 \cdot x^{+}}{2}\right) \\
+  &= 2450\,\mathrm{mm}^{2} \cdot 435\,\mathrm{N}/\mathrm{mm}^{2} \cdot \left(243.1\,\mathrm{mm} - \frac{0.85 \cdot 62.7\,\mathrm{mm}}{2}\right) \\
+  &= 230.6\,\mathrm{kNm}
+\end{aligned}
+$$
+
+**Axe neutre à mi-hauteur**
+
+$$
+x^{+} = \frac{h}{2} = \frac{300\,\mathrm{mm}}{2} = 150\,\mathrm{mm}
+$$
+
+**Déformation spécifique de l’armature tendue** *(SIA 262:2025, 4.3.2.3; 4.2.1.4, tableau 8)*
+
+$$
+\varepsilon_s^{+} = \left(d_{2,x} - x^{+}\right) \cdot \frac{\varepsilon_{c2d}}{x^{+}} = \left(243.1\,\mathrm{mm} - 150\,\mathrm{mm}\right) \cdot \frac{3.5\,\text{‰}}{150\,\mathrm{mm}} = 2.17\,\text{‰}
+$$
+
+**Contrainte dans l’acier, au plus la limite d’écoulement** *(SIA 262:2025, 4.2.2.2, figure 16)*
+
+$$
+\begin{aligned}
+  \sigma_{sd} &= \min\left[E_s \cdot \varepsilon_s^{+};\ f_{yd}\right] \\
+  &= \min\left[200000\,\mathrm{N}/\mathrm{mm}^{2} \cdot 2.17\,\text{‰};\ 435\,\mathrm{N}/\mathrm{mm}^{2}\right] \\
+  &= 434\,\mathrm{N}/\mathrm{mm}^{2}
+\end{aligned}
+$$
+
+**Équilibre des forces**
+
+$$
+\begin{aligned}
+  N_{Rd}^{+} &= -f_{cd} \cdot b \cdot 0.85 \cdot x^{+} + A_{s,2,x} \cdot \sigma_{sd} \\
+  &= -20\,\mathrm{N}/\mathrm{mm}^{2} \cdot 1000\,\mathrm{mm} \cdot 0.85 \cdot 150\,\mathrm{mm} + 2450\,\mathrm{mm}^{2} \cdot 434\,\mathrm{N}/\mathrm{mm}^{2} \\
+  &= -1485.6\,\mathrm{kN}
+\end{aligned}
+$$
+
+**Équilibre des moments autour de la mi-hauteur**
+
+$$
+\begin{aligned}
+  M_{Rd}^{+} &= \left[f_{cd} \cdot b \cdot 0.85 \cdot x^{+} \cdot \left(\tfrac{h}{2} - \tfrac{0.85 \cdot x^{+}}{2}\right) + A_{s,2,x} \cdot \sigma_{sd} \cdot \left(d_{2,x} - \tfrac{h}{2}\right)\right] \\
+  &= \left[20\,\mathrm{N}/\mathrm{mm}^{2} \cdot 1000\,\mathrm{mm} \cdot 0.85 \cdot 150\,\mathrm{mm} \cdot \left(\tfrac{300\,\mathrm{mm}}{2} - \tfrac{0.85 \cdot 150\,\mathrm{mm}}{2}\right) + 2450\,\mathrm{mm}^{2} \cdot 434\,\mathrm{N}/\mathrm{mm}^{2} \cdot \left(243.1\,\mathrm{mm} - \tfrac{300\,\mathrm{mm}}{2}\right)\right] \\
+  &= 319\,\mathrm{kNm}
+\end{aligned}
+$$
+
+#### Moment négatif (Traction en haut)
+
+**Statische Höhe der Lage oben, ab dem gedrückten Rand unten**
+
+$$
+d_{3,x} = h - z_{3,x} = 300\,\mathrm{mm} - 53\,\mathrm{mm} = 247\,\mathrm{mm}
+$$
+
+**Hauteur de la zone comprimée à partir de l’équilibre des forces** *(SIA 262:2025, 4.2.1.5, figure 12)*
+
+$$
+x^{-} = \frac{A_{s,3,x} \cdot f_{yd}}{0.85 \cdot b \cdot f_{cd}} = \frac{754\,\mathrm{mm}^{2} \cdot 435\,\mathrm{N}/\mathrm{mm}^{2}}{0.85 \cdot 1000\,\mathrm{mm} \cdot 20\,\mathrm{N}/\mathrm{mm}^{2}} = 19.3\,\mathrm{mm}
+$$
+
+**Moment résistant en flexion pure**
+
+$$
+\begin{aligned}
+  M_{Rd}(N_{Ed}=0)^{-} &= -A_{s,3,x} \cdot f_{yd} \cdot \left(d_{3,x} - \frac{0.85 \cdot x^{-}}{2}\right) \\
+  &= -754\,\mathrm{mm}^{2} \cdot 435\,\mathrm{N}/\mathrm{mm}^{2} \cdot \left(247\,\mathrm{mm} - \frac{0.85 \cdot 19.3\,\mathrm{mm}}{2}\right) \\
+  &= -78.3\,\mathrm{kNm}
+\end{aligned}
+$$
+
+**Axe neutre à mi-hauteur**
+
+$$
+x^{-} = \frac{h}{2} = \frac{300\,\mathrm{mm}}{2} = 150\,\mathrm{mm}
+$$
+
+**Déformation spécifique de l’armature tendue** *(SIA 262:2025, 4.3.2.3; 4.2.1.4, tableau 8)*
+
+$$
+\varepsilon_s^{-} = \left(d_{3,x} - x^{-}\right) \cdot \frac{\varepsilon_{c2d}}{x^{-}} = \left(247\,\mathrm{mm} - 150\,\mathrm{mm}\right) \cdot \frac{3.5\,\text{‰}}{150\,\mathrm{mm}} = 2.26\,\text{‰}
+$$
+
+**Contrainte dans l’acier, au plus la limite d’écoulement** *(SIA 262:2025, 4.2.2.2, figure 16)*
+
+$$
+\begin{aligned}
+  \sigma_{sd} &= \min\left[E_s \cdot \varepsilon_s^{-};\ f_{yd}\right] \\
+  &= \min\left[200000\,\mathrm{N}/\mathrm{mm}^{2} \cdot 2.26\,\text{‰};\ 435\,\mathrm{N}/\mathrm{mm}^{2}\right] \\
+  &= 435\,\mathrm{N}/\mathrm{mm}^{2}
+\end{aligned}
+$$
+
+**Équilibre des forces**
+
+$$
+\begin{aligned}
+  N_{Rd}^{-} &= -f_{cd} \cdot b \cdot 0.85 \cdot x^{-} + A_{s,3,x} \cdot \sigma_{sd} \\
+  &= -20\,\mathrm{N}/\mathrm{mm}^{2} \cdot 1000\,\mathrm{mm} \cdot 0.85 \cdot 150\,\mathrm{mm} + 754\,\mathrm{mm}^{2} \cdot 435\,\mathrm{N}/\mathrm{mm}^{2} \\
+  &= -2222.2\,\mathrm{kN}
+\end{aligned}
+$$
+
+**Équilibre des moments autour de la mi-hauteur**
+
+$$
+\begin{aligned}
+  M_{Rd}^{-} &= -\left[f_{cd} \cdot b \cdot 0.85 \cdot x^{-} \cdot \left(\tfrac{h}{2} - \tfrac{0.85 \cdot x^{-}}{2}\right) + A_{s,3,x} \cdot \sigma_{sd} \cdot \left(d_{3,x} - \tfrac{h}{2}\right)\right] \\
+  &= -\left[20\,\mathrm{N}/\mathrm{mm}^{2} \cdot 1000\,\mathrm{mm} \cdot 0.85 \cdot 150\,\mathrm{mm} \cdot \left(\tfrac{300\,\mathrm{mm}}{2} - \tfrac{0.85 \cdot 150\,\mathrm{mm}}{2}\right) + 754\,\mathrm{mm}^{2} \cdot 435\,\mathrm{N}/\mathrm{mm}^{2} \cdot \left(247\,\mathrm{mm} - \tfrac{300\,\mathrm{mm}}{2}\right)\right] \\
+  &= -251.7\,\mathrm{kNm}
+\end{aligned}
+$$
+
+**Sommets de la courbe d’interaction selon le calcul manuel**
+
+| Sommet | $N\ [\mathrm{kN}]$ | $M\ [\mathrm{kNm}]$ |
+| :--- | ---: | ---: |
+| $N_{Rd}^{-}$ | $-6000.0$ | $0.0$ |
+| $M_{Rd}(x=\tfrac{h}{2})^{+}$ | $-1485.6$ | $319.0$ |
+| $M_{Rd}(N_{Ed}=0)^{+}$ | $0.0$ | $230.6$ |
+| $N_{Rd}^{+}$ | $1393.2$ | $67.4$ |
+| $M_{Rd}(N_{Ed}=0)^{-}$ | $0.0$ | $-78.3$ |
+| $M_{Rd}(x=\tfrac{h}{2})^{-}$ | $-2222.2$ | $-251.7$ |
+
+#### Vérification – Feld
+
+**Action**
+
+$$
+M_{Ed} = 100\,\mathrm{kNm} \qquad N_{Ed} = 0\,\mathrm{kN}
+$$
+
+**Résistance pour N\_Ed = 0.0 kN – un sommet s’y trouve exactement**
+
+$$
+M_{Rd} = M_{Rd}(N_{Ed}=0)^{+} = 230.6\,\mathrm{kNm}
+$$
+
+**Degré de conformité**
+
+$$
+\alpha_{eff,x,\text{Feld}} = \frac{M_{Rd}}{M_{Ed}} = \frac{230.6\,\mathrm{kNm}}{100\,\mathrm{kNm}} = 2.31 \quad \Rightarrow \quad \text{satisfait}
+$$
+
+#### Vérification – Feld mit Druck
+
+**Action**
+
+$$
+M_{Ed} = 100\,\mathrm{kNm} \qquad N_{Ed} = -300\,\mathrm{kN}
+$$
+
+**Résistance à N\_Ed fixé = -300.0 kN**
+
+$$
+\begin{aligned}
+  M_{Rd} &= M_1 + \frac{N_{Ed} - N_1}{N_2 - N_1} \cdot \left(M_2 - M_1\right) \\
+  &= 319\,\mathrm{kNm} + \frac{-300\,\mathrm{kN} - \left(-1485.6\,\mathrm{kN}\right)}{0\,\mathrm{kN} - \left(-1485.6\,\mathrm{kN}\right)} \cdot \left(230.6\,\mathrm{kNm} - 319\,\mathrm{kNm}\right) \\
+  &= 248.5\,\mathrm{kNm}
+\end{aligned}
+$$
+
+**Points d’interpolation**
+
+| Point | $N\ [\mathrm{kN}]$ | $M\ [\mathrm{kNm}]$ |
+| :--- | ---: | ---: |
+| $M_{Rd}(x=\tfrac{h}{2})^{+}$ | $-1485.6$ | $319.0$ |
+| $M_{Rd}(N_{Ed}=0)^{+}$ | $0.0$ | $230.6$ |
+
+**Degré de conformité**
+
+$$
+\alpha_{eff,x,\text{Feld mit Druck}} = \frac{M_{Rd}}{M_{Ed}} = \frac{248.5\,\mathrm{kNm}}{100\,\mathrm{kNm}} = 2.48 \quad \Rightarrow \quad \text{satisfait}
+$$
+
+#### Vérification – Stütze
+
+**Action**
+
+$$
+M_{Ed} = -50\,\mathrm{kNm} \qquad N_{Ed} = 0\,\mathrm{kN}
+$$
+
+**Résistance pour N\_Ed = 0.0 kN – un sommet s’y trouve exactement**
+
+$$
+M_{Rd} = M_{Rd}(N_{Ed}=0)^{-} = -78.3\,\mathrm{kNm}
+$$
+
+**Degré de conformité**
+
+$$
+\alpha_{eff,x,\text{Stütze}} = \frac{M_{Rd}}{M_{Ed}} = \frac{-78.3\,\mathrm{kNm}}{-50\,\mathrm{kNm}} = 1.57 \quad \Rightarrow \quad \text{satisfait}
+$$
+
+### Facteur d’amplification de la flèche
+
+**Facteur d’amplification de la flèche – général** *(SIA 262:2025, 4.4.3.2.5, (104))*
+
+$$
+\omega_w = \frac{w}{w_c} = \frac{1 - 20 \cdot \rho'}{10 \cdot \rho^{0.7}} \cdot \left(0.75 + 0.1 \cdot \varphi\right) \cdot \left(\frac{h}{d}\right)^{3} \qquad \rho = \frac{A_s}{b \cdot d} \qquad \rho' = \frac{A_s'}{b \cdot d}
+$$
+
+**Coefficient de fluage** *(SIA 262:2025, 3.1.2.6)*
+
+$$
+\varphi = 2
+$$
+
+**Armature de la nappe**
+
+$$
+A_{s,2,x} = A_{s,2,x,g} + A_{s,2,x,z} = 1696\,\mathrm{mm}^{2} + 754\,\mathrm{mm}^{2} = 2450\,\mathrm{mm}^{2}
+$$
+
+**Centre de gravité commun de la nappe**
+
+$$
+\begin{aligned}
+  z_{2,x} &= \frac{A_{s,2,x,g} \cdot z_{2,x,g} + A_{s,2,x,z} \cdot z_{2,x,z}}{A_{s,2,x,g} + A_{s,2,x,z}} \\
+  &= \frac{1696\,\mathrm{mm}^{2} \cdot 244\,\mathrm{mm} + 754\,\mathrm{mm}^{2} \cdot 241\,\mathrm{mm}}{1696\,\mathrm{mm}^{2} + 754\,\mathrm{mm}^{2}} \\
+  &= 243.1\,\mathrm{mm}
+\end{aligned}
+$$
+
+**Statische Höhe der Lage unten, ab dem gedrückten Rand oben**
+
+$$
+d_{2,x} = z_{2,x} = 243.1\,\mathrm{mm}
+$$
+
+**Taux d’armature en unten** *(SIA 262:2025, 4.4.3.2.5, (104))*
+
+$$
+\rho_{u} = \frac{A_{s,2,x}}{b \cdot d_{2,x}} = \frac{2450\,\mathrm{mm}^{2}}{1000\,\mathrm{mm} \cdot 243.1\,\mathrm{mm}} = 0.01008
+$$
+
+**Statische Höhe der Lage oben, ab dem gedrückten Rand unten**
+
+$$
+d_{3,x,g} = h - z_{3,x,g} = 300\,\mathrm{mm} - 53\,\mathrm{mm} = 247\,\mathrm{mm}
+$$
+
+**Taux d’armature en oben** *(SIA 262:2025, 4.4.3.2.5, (104))*
+
+$$
+\rho_{o} = \frac{A_{s,3,x,g}}{b \cdot d_{3,x,g}} = \frac{754\,\mathrm{mm}^{2}}{1000\,\mathrm{mm} \cdot 247\,\mathrm{mm}} = 0.00305
+$$
+
+**Taux d’armature du côté opposé, traction en unten** *(SIA 262:2025, 4.4.3.2.5, (104))*
+
+$$
+\rho'_{u} = \frac{A_{s,3,x,g}}{b \cdot d_{2,x}} = \frac{754\,\mathrm{mm}^{2}}{1000\,\mathrm{mm} \cdot 243.1\,\mathrm{mm}} = 0.0031
+$$
+
+**Facteur d’amplification, traction unten** *(SIA 262:2025, 4.4.3.2.5, (104))*
+
+$$
+\begin{aligned}
+  \omega_w &= \frac{1 - 20 \cdot \rho'_{u}}{10 \cdot \rho_{u}^{0.7}} \cdot \left(0.75 + 0.1 \cdot \varphi\right) \cdot \left(\frac{h}{d_{2,x}}\right)^{3} \\
+  &= \frac{1 - 20 \cdot 0.0031}{10 \cdot 0.01008^{0.7}} \cdot \left(0.75 + 0.1 \cdot 2\right) \cdot \left(\frac{300\,\mathrm{mm}}{243.1\,\mathrm{mm}}\right)^{3} \\
+  &= 4.18
+\end{aligned}
+$$
+
+**Taux d’armature du côté opposé, traction en oben** *(SIA 262:2025, 4.4.3.2.5, (104))*
+
+$$
+\rho'_{o} = \frac{A_{s,2,x}}{b \cdot d_{3,x,g}} = \frac{2450\,\mathrm{mm}^{2}}{1000\,\mathrm{mm} \cdot 247\,\mathrm{mm}} = 0.00992
+$$
+
+**Facteur d’amplification, traction oben** *(SIA 262:2025, 4.4.3.2.5, (104))*
+
+$$
+\begin{aligned}
+  \omega_w' &= \frac{1 - 20 \cdot \rho'_{o}}{10 \cdot \rho_{o}^{0.7}} \cdot \left(0.75 + 0.1 \cdot \varphi\right) \cdot \left(\frac{h}{d_{3,x,g}}\right)^{3} \\
+  &= \frac{1 - 20 \cdot 0.00992}{10 \cdot 0.00305^{0.7}} \cdot \left(0.75 + 0.1 \cdot 2\right) \cdot \left(\frac{300\,\mathrm{mm}}{247\,\mathrm{mm}}\right)^{3} \\
+  &= 7.86
+\end{aligned}
+$$
+
+### Déformation
+
+> **Hypothèse:** w est déterminé avec la rigidité E\_cm, donc avec γ\_cE = 1.0 (SIA 262:2025, 4.2.1.16). Valeur limite w\_max = L/350 selon SIA 260:2013, annexe A, tableau 3 : sous charge fréquente, pour l’aptitude fonctionnelle et le confort. Le tableau ne vise là qu’une partie de la flèche, ce qui s’ajoute après la mise en place ou ce que provoquent les charges variables ; on limite la totalité, fluage compris, ce qui est du côté de la sécurité. Le critère applicable est fixé par le projet (SIA 262:2025, 4.4.3.2.1).
+
+#### Déformation – Feld
+
+**Flèche effective, traction en unten** *(SIA 262:2025, 4.4.3.2.5, (104))*
+
+$$
+w_{eff} = \omega_w \cdot w = 4.18 \cdot 3.5\,\mathrm{mm} = 14.6\,\mathrm{mm}
+$$
+
+**Valeur limite de la flèche** *(SIA 260:2013, annexe A, tableau 3)*
+
+$$
+w_{max} = \frac{L}{350} = \frac{6\,\mathrm{m}}{350} = 17.1\,\mathrm{mm}
+$$
+
+**Flèche comparée à la valeur limite**
+
+$$
+w_{eff} = 14.6\,\mathrm{mm} \quad \le \quad w_{max} = 17.1\,\mathrm{mm}
+$$
+
+**Degré de conformité**
+
+$$
+\alpha_{eff,w,\text{Feld}} = \frac{w_{max}}{w_{eff}} = \frac{17.1\,\mathrm{mm}}{14.6\,\mathrm{mm}} = 1.17 \quad \Rightarrow \quad \text{satisfait}
+$$
+
+### Règles constructives
+
+> **Hypothèse:** Armature de base et armature complémentaire alternent : chaque barre de la rangée la plus espacée se trouve au milieu entre deux barres de la rangée la plus serrée – par défaut, non vérifié dans la norme.
+
+#### Espacement de l’armature principale
+
+**Espacement maximal de l’armature principale** *(SIA 262:2025, 5.5.3.1)*
+
+$$
+s_{max} = \min\left(1.2 \cdot h;\ 300\ \mathrm{mm}\right) = \min\left(1.2 \cdot 300\,\mathrm{mm};\ 300\ \mathrm{mm}\right) = 300\,\mathrm{mm}
+$$
+
+**Entraxe maximal – nappe 2**
+
+$$
+s_{2,x} = \frac{s_{2,x,g}}{2} = \frac{150\,\mathrm{mm}}{2} = 75\,\mathrm{mm} \quad \le \quad s_{max} = 300\,\mathrm{mm}
+$$
+
+**Degré de conformité**
+
+$$
+\alpha_{eff,KR,s,2} = \frac{s_{max}}{s_{2,x}} = \frac{300\,\mathrm{mm}}{75\,\mathrm{mm}} = 4.00 \quad \Rightarrow \quad \text{satisfait}
+$$
+
+**Espacement – nappe 3**
+
+$$
+s_{3,x,g} = 150\,\mathrm{mm} \quad \le \quad s_{max} = 300\,\mathrm{mm}
+$$
+
+**Degré de conformité**
+
+$$
+\alpha_{eff,KR,s,3} = \frac{s_{max}}{s_{3,x,g}} = \frac{300\,\mathrm{mm}}{150\,\mathrm{mm}} = 2.00 \quad \Rightarrow \quad \text{satisfait}
+$$
+
+#### Distance libre
+
+**Distance libre – nappe 1**
+
+$$
+a_{1,y} = s_{1,y,g} - \varnothing_{1,y,g} = 150\,\mathrm{mm} - 12\,\mathrm{mm} = 138\,\mathrm{mm}
+$$
+
+**Distance libre minimale – nappe 1** *(SIA 262:2025, 5.2.3.2)*
+
+$$
+\begin{aligned}
+  a_{min,1,y} &= \max\left(D_{max};\ \varnothing_{1,y,g};\ 20\ \mathrm{mm}\right) \\
+  &= \max\left(32\,\mathrm{mm};\ 12\,\mathrm{mm};\ 20\ \mathrm{mm}\right) \\
+  &= 32\,\mathrm{mm} \quad \le \quad a_{1,y} = 138\,\mathrm{mm}
+\end{aligned}
+$$
+
+**Degré de conformité**
+
+$$
+\alpha_{eff,KR,a,1} = \frac{a_{1,y}}{a_{min,1,y}} = \frac{138\,\mathrm{mm}}{32\,\mathrm{mm}} = 4.31 \quad \Rightarrow \quad \text{satisfait}
+$$
+
+**Distance libre – nappe 2**
+
+$$
+a_{2,x} = \frac{s_{2,x,g}}{2} - \frac{\varnothing_{2,x,g} + \varnothing_{2,x,z}}{2} = \frac{150\,\mathrm{mm}}{2} - \frac{18\,\mathrm{mm} + 12\,\mathrm{mm}}{2} = 60\,\mathrm{mm}
+$$
+
+**Distance libre minimale – nappe 2** *(SIA 262:2025, 5.2.3.2)*
+
+$$
+\begin{aligned}
+  a_{min,2,x} &= \max\left(D_{max};\ \varnothing_{2,x,g};\ \varnothing_{2,x,z};\ 20\ \mathrm{mm}\right) \\
+  &= \max\left(32\,\mathrm{mm};\ 18\,\mathrm{mm};\ 12\,\mathrm{mm};\ 20\ \mathrm{mm}\right) \\
+  &= 32\,\mathrm{mm} \quad \le \quad a_{2,x} = 60\,\mathrm{mm}
+\end{aligned}
+$$
+
+**Degré de conformité**
+
+$$
+\alpha_{eff,KR,a,2} = \frac{a_{2,x}}{a_{min,2,x}} = \frac{60\,\mathrm{mm}}{32\,\mathrm{mm}} = 1.88 \quad \Rightarrow \quad \text{satisfait}
+$$
+
+**Distance libre – nappe 3**
+
+$$
+a_{3,x} = s_{3,x,g} - \varnothing_{3,x,g} = 150\,\mathrm{mm} - 12\,\mathrm{mm} = 138\,\mathrm{mm}
+$$
+
+**Distance libre minimale – nappe 3** *(SIA 262:2025, 5.2.3.2)*
+
+$$
+\begin{aligned}
+  a_{min,3,x} &= \max\left(D_{max};\ \varnothing_{3,x,g};\ 20\ \mathrm{mm}\right) \\
+  &= \max\left(32\,\mathrm{mm};\ 12\,\mathrm{mm};\ 20\ \mathrm{mm}\right) \\
+  &= 32\,\mathrm{mm} \quad \le \quad a_{3,x} = 138\,\mathrm{mm}
+\end{aligned}
+$$
+
+**Degré de conformité**
+
+$$
+\alpha_{eff,KR,a,3} = \frac{a_{3,x}}{a_{min,3,x}} = \frac{138\,\mathrm{mm}}{32\,\mathrm{mm}} = 4.31 \quad \Rightarrow \quad \text{satisfait}
+$$
+
+**Distance libre – nappe 4**
+
+$$
+a_{4,y} = s_{4,y,g} - \varnothing_{4,y,g} = 150\,\mathrm{mm} - 12\,\mathrm{mm} = 138\,\mathrm{mm}
+$$
+
+**Distance libre minimale – nappe 4** *(SIA 262:2025, 5.2.3.2)*
+
+$$
+\begin{aligned}
+  a_{min,4,y} &= \max\left(D_{max};\ \varnothing_{4,y,g};\ 20\ \mathrm{mm}\right) \\
+  &= \max\left(32\,\mathrm{mm};\ 12\,\mathrm{mm};\ 20\ \mathrm{mm}\right) \\
+  &= 32\,\mathrm{mm} \quad \le \quad a_{4,y} = 138\,\mathrm{mm}
+\end{aligned}
+$$
+
+**Degré de conformité**
+
+$$
+\alpha_{eff,KR,a,4} = \frac{a_{4,y}}{a_{min,4,y}} = \frac{138\,\mathrm{mm}}{32\,\mathrm{mm}} = 4.31 \quad \Rightarrow \quad \text{satisfait}
+$$
+
+Massgebend: Lichter Abstand 2. Lage (kleinster Erfüllungsgrad).
+
+### Indicateurs
+
+Les sommets proviennent du calcul manuel de la sécurité structurale – il calcule de la même manière, à la main avec des valeurs de dimensionnement.
+
+#### Flexion et effort normal
+
+**Moment résistant pour N\_Ed = 0, traction unten**
+
+$$
+M_{Rd}^{+}(N_{Ed} = 0) = M_{Rd}(N_{Ed}=0)^{+} = 230.6\,\mathrm{kNm}
+$$
+
+**Hauteur de la zone comprimée relative pour N\_Ed = 0, traction unten**
+
+$$
+\left(x/d\right)^{+} = \frac{x^{+}}{d_{2,x}} = \frac{62.7\,\mathrm{mm}}{243.1\,\mathrm{mm}} = 0.258
+$$
+
+**Moment résistant pour N\_Ed = 0, traction oben**
+
+$$
+M_{Rd}^{-}(N_{Ed} = 0) = M_{Rd}(N_{Ed}=0)^{-} = -78.3\,\mathrm{kNm}
+$$
+
+**Hauteur de la zone comprimée relative pour N\_Ed = 0, traction oben**
+
+$$
+\left(x/d\right)^{-} = \frac{x^{-}}{d_{3,x}} = \frac{19.3\,\mathrm{mm}}{247\,\mathrm{mm}} = 0.078
+$$
+
+**Zugwiderstand bei M\_Ed = 0**
+
+$$
+\begin{aligned}
+  N_{Rd}^{+}(M_{Ed} = 0) &= N_1 + \frac{M_{Ed} - M_1}{M_2 - M_1} \cdot \left(N_2 - N_1\right) \\
+  &= 1393.2\,\mathrm{kN} + \frac{0\,\mathrm{kNm} - 67.4\,\mathrm{kNm}}{-78.3\,\mathrm{kNm} - 67.4\,\mathrm{kNm}} \cdot \left(0\,\mathrm{kN} - 1393.2\,\mathrm{kN}\right) \\
+  &= 748.8\,\mathrm{kN}
+\end{aligned}
+$$
+
+**Points d’interpolation**
+
+| Point | $M\ [\mathrm{kNm}]$ | $N\ [\mathrm{kN}]$ |
+| :--- | ---: | ---: |
+| $N_{Rd}^{+}$ | $67.4$ | $1393.2$ |
+| $M_{Rd}(N_{Ed}=0)^{-}$ | $-78.3$ | $0.0$ |
+
+**Druckwiderstand bei M\_Ed = 0**
+
+$$
+N_{Rd}^{-}(M_{Ed} = 0) = N_{Rd}^{-} = -6000\,\mathrm{kN}
+$$
+
+#### Résistance à l’effort tranchant sans étriers pour N\_Ed = 0
+
+**Coefficient du granulat** *(SIA 262:2025, 4.3.3.2.1, (37))*
+
+$$
+\begin{aligned}
+  k_g &= \max\left[1.20;\ \frac{48}{16 + D_{max} \cdot \min\left[1.0;\ \left(\frac{60}{f_{ck}}\right)^{2}\right]}\right] \\
+  &= \max\left[1.20;\ \frac{48}{16 + 32 \cdot \min\left[1.0;\ \left(\frac{60}{30}\right)^{2}\right]}\right] \\
+  &= 1.2 \quad \left(D_{max}\ \text{en}\ \mathrm{mm},\ f_{ck}\ \text{en}\ \mathrm{N}/\mathrm{mm}^{2}\right)
+\end{aligned}
+$$
+
+**Centre de gravité de l’armature tendue, traction en unten**
+
+$$
+\begin{aligned}
+  z_s^{+} &= \frac{A_{s,2,x,g} \cdot z_{2,x,g} + A_{s,2,x,z} \cdot z_{2,x,z}}{A_{s,2,x,g} + A_{s,2,x,z}} \\
+  &= \frac{1696\,\mathrm{mm}^{2} \cdot 244\,\mathrm{mm} + 754\,\mathrm{mm}^{2} \cdot 241\,\mathrm{mm}}{1696\,\mathrm{mm}^{2} + 754\,\mathrm{mm}^{2}} \\
+  &= 243.1\,\mathrm{mm}
+\end{aligned}
+$$
+
+**Statische Höhe der Lage unten, ab dem gedrückten Rand oben**
+
+$$
+d^{+} = z_s^{+} = 243.1\,\mathrm{mm}
+$$
+
+**Hauteur efficace (insert non déterminant)** *(SIA 262:2025, 4.3.3.2.9)*
+
+$$
+d_v^{+} = d^{+} = 243.1\,\mathrm{mm}
+$$
+
+**Zug unten, M\_Ed = 0: ε\_v = 0, k\_d = 1** *(SIA 262:2025, 4.3.3.2.1, (35), (36))*
+
+$$
+V_{Rd}^{+}(M_{Ed} = 0) = \tau_{cd} \cdot d_v^{+} = 1.0954\,\mathrm{N}/\mathrm{mm}^{2} \cdot 243.1\,\mathrm{mm} = 266.3\,\mathrm{kN}/\mathrm{m}
+$$
+
+**Traction unten, M\_Ed = M\_Rd : déformation spécifique au début de l’écoulement** *(SIA 262:2025, 4.3.3.2.2, (38))*
+
+$$
+\varepsilon_v^{+} = \frac{f_{yd}}{E_s} = \frac{435\,\mathrm{N}/\mathrm{mm}^{2}}{200000\,\mathrm{N}/\mathrm{mm}^{2}} = 2.174\,\text{‰}
+$$
+
+**Coefficient pour la résistance à l’effort tranchant** *(SIA 262:2025, 4.3.3.2.1, (36))*
+
+$$
+k_d^{+} = \frac{1}{1 + \varepsilon_v^{+} \cdot d^{+} \cdot k_g} = \frac{1}{1 + 2.174\,\text{‰} \cdot 243.1 \cdot 1.2} = 0.612 \quad \left(d^{+}\ \text{en}\ \mathrm{mm}\right)
+$$
+
+**Zug unten, M\_Ed = M\_Rd** *(SIA 262:2025, 4.3.3.2.1, (35))*
+
+$$
+\begin{aligned}
+  V_{Rd}^{+}(M_{Ed} = M_{Rd}^{+}) &= k_d^{+} \cdot \tau_{cd} \cdot d_v^{+} \\
+  &= 0.612 \cdot 1.0954\,\mathrm{N}/\mathrm{mm}^{2} \cdot 243.1\,\mathrm{mm} \\
+  &= 162.9\,\mathrm{kN}/\mathrm{m}
+\end{aligned}
+$$
+
+**Statische Höhe der Lage oben, ab dem gedrückten Rand unten**
+
+$$
+d^{-} = h - z_{3,x,g} = 300\,\mathrm{mm} - 53\,\mathrm{mm} = 247\,\mathrm{mm}
+$$
+
+**Hauteur efficace (insert non déterminant)** *(SIA 262:2025, 4.3.3.2.9)*
+
+$$
+d_v^{-} = d^{-} = 247\,\mathrm{mm}
+$$
+
+**Zug oben, M\_Ed = 0: ε\_v = 0, k\_d = 1** *(SIA 262:2025, 4.3.3.2.1, (35), (36))*
+
+$$
+V_{Rd}^{-}(M_{Ed} = 0) = \tau_{cd} \cdot d_v^{-} = 1.0954\,\mathrm{N}/\mathrm{mm}^{2} \cdot 247\,\mathrm{mm} = 270.6\,\mathrm{kN}/\mathrm{m}
+$$
+
+**Traction oben, M\_Ed = M\_Rd : déformation spécifique au début de l’écoulement** *(SIA 262:2025, 4.3.3.2.2, (38))*
+
+$$
+\varepsilon_v^{-} = \frac{f_{yd}}{E_s} = \frac{435\,\mathrm{N}/\mathrm{mm}^{2}}{200000\,\mathrm{N}/\mathrm{mm}^{2}} = 2.174\,\text{‰}
+$$
+
+**Coefficient pour la résistance à l’effort tranchant** *(SIA 262:2025, 4.3.3.2.1, (36))*
+
+$$
+k_d^{-} = \frac{1}{1 + \varepsilon_v^{-} \cdot d^{-} \cdot k_g} = \frac{1}{1 + 2.174\,\text{‰} \cdot 247 \cdot 1.2} = 0.6081 \quad \left(d^{-}\ \text{en}\ \mathrm{mm}\right)
+$$
+
+**Zug oben, M\_Ed = M\_Rd** *(SIA 262:2025, 4.3.3.2.1, (35))*
+
+$$
+\begin{aligned}
+  V_{Rd}^{-}(M_{Ed} = M_{Rd}^{-}) &= k_d^{-} \cdot \tau_{cd} \cdot d_v^{-} \\
+  &= 0.6081 \cdot 1.0954\,\mathrm{N}/\mathrm{mm}^{2} \cdot 247\,\mathrm{mm} \\
+  &= 164.5\,\mathrm{kN}/\mathrm{m}
+\end{aligned}
+$$
+
+**Résistance à l’effort tranchant sans étriers bei M\_Ed = 0, la plus faible des deux côtés** *(SIA 262:2025, 4.3.3.2.1, (35), (36))*
+
+$$
+\begin{aligned}
+  V_{Rd,max} &= \min\left[V_{Rd}^{+}(M_{Ed} = 0);\ V_{Rd}^{-}(M_{Ed} = 0)\right] \\
+  &= \min\left[266.3\,\mathrm{kN}/\mathrm{m};\ 270.6\,\mathrm{kN}/\mathrm{m}\right] \\
+  &= 266.3\,\mathrm{kN}/\mathrm{m}
+\end{aligned}
+$$
+
+**Résistance à l’effort tranchant sans étriers bei M\_Ed = M\_Rd, la plus faible des deux côtés** *(SIA 262:2025, 4.3.3.2.1, (35), (36); 4.3.3.2.2, (38))*
+
+$$
+\begin{aligned}
+  V_{Rd,min} &= \min\left[V_{Rd}^{+}(M_{Ed} = M_{Rd}^{+});\ V_{Rd}^{-}(M_{Ed} = M_{Rd}^{-})\right] \\
+  &= \min\left[162.9\,\mathrm{kN}/\mathrm{m};\ 164.5\,\mathrm{kN}/\mathrm{m}\right] \\
+  &= 162.9\,\mathrm{kN}/\mathrm{m}
+\end{aligned}
+$$
+
+### Analyse de section : Unterzug
+
+**Fläche und Schwerpunkt eines Polygons (Satz von Gauss)**
+
+$$
+A = \frac{1}{2} \sum_i c_i \qquad y_S = \frac{1}{6A} \sum_i (y_i + y_{i+1})\, c_i \qquad z_S = \frac{1}{6A} \sum_i (z_i + z_{i+1})\, c_i \qquad c_i = y_i\, z_{i+1} - y_{i+1}\, z_i
+$$
+
+**Trägheitsmomente eines Polygons, bezogen auf den Schwerpunkt**
+
+$$
+I_y = \frac{1}{12} \sum_i (z_i^2 + z_i z_{i+1} + z_{i+1}^2)\, c_i - A\, z_S^2\qquad I_z = \frac{1}{12} \sum_i (y_i^2 + y_i y_{i+1} + y_{i+1}^2)\, c_i - A\, y_S^2
+$$
+
+**Polygone des Querschnitts**
+
+| Polygone | Matériau | liegt in | Angles | $\pm A\ [\mathrm{mm}^2]$ | $y_S\ [\mathrm{mm}]$ | $z_S\ [\mathrm{mm}]$ |
+| :--- | :--- | :--- | ---: | ---: | ---: | ---: |
+| Polygone 1 | C30/37 | – | $4$ | $180000$ | $150.0$ | $300.0$ |
+
+**Aire de la section brute**
+
+$$
+A = 180000\,\mathrm{mm}^{2}
+$$
+
+**Centre de gravité, y**
+
+$$
+y_S = 150\,\mathrm{mm}
+$$
+
+**Centre de gravité, z**
+
+$$
+z_S = 300\,\mathrm{mm}
+$$
+
+**Moment d’inertie autour de y**
+
+$$
+I_y = 5400\,\cdot 10^{6}\,\mathrm{mm}^{4}
+$$
+
+**Moment d’inertie autour de z**
+
+$$
+I_z = 1350\,\cdot 10^{6}\,\mathrm{mm}^{4}
+$$
+
+**Produit d’inertie**
+
+$$
+I_{yz} = 0\,\cdot 10^{6}\,\mathrm{mm}^{4}
+$$
+
+**Teilung einer Stablinie: gleiche Felder, auf die Länge gerundet**
+
+$$
+s = \frac{L}{m} \qquad m = \mathrm{runde}\left(\frac{L}{s_{gewählt}}\right)
+$$
+
+**Armature**
+
+| Élément | $\text{Position}\ [\mathrm{mm}]$ | Armature | Acier | $A_s\ [\mathrm{mm}^2]$ |
+| :--- | :--- | :--- | ---: | ---: |
+| Ligne 1 | $(50;\ 50) \rightarrow (250;\ 50)$ | $3 \varnothing 20\ @\ 100.0$ | B500B | $942$ |
+| Ligne 2 | $(50;\ 550) \rightarrow (250;\ 550)$ | $2 \varnothing 12\ @\ 200.0$ | B500B | $226$ |
+
+**Aire d’acier de l’armature**
+
+$$
+A_{s,tot} = 1169\,\mathrm{mm}^{2}
+$$
+
+**Bügelquerschnitt je Länge einer Schubwand (n Schnitte)**
+
+$$
+\frac{A_{sw}}{s} = \frac{n \cdot \pi\, \varnothing^2 / 4}{s}
+$$
+
+**Parois de contreventement**
+
+| Paroi | $\text{Axe}\ [\mathrm{mm}]$ | $l\ [\mathrm{mm}]$ | $b_w\ [\mathrm{mm}]$ | Étriers | $A_{sw}/s\ [\mathrm{mm}^2/\mathrm{m}]$ |
+| :--- | :--- | ---: | ---: | :--- | ---: |
+| Paroi 1 | $(50;\ 50) \rightarrow (250;\ 50)$ | $200$ | $100$ | $1 \times \varnothing 10\ @\ 150$ | $524$ |
+| Paroi 2 | $(250;\ 50) \rightarrow (250;\ 550)$ | $500$ | $100$ | $1 \times \varnothing 10\ @\ 150$ | $524$ |
+| Paroi 3 | $(250;\ 550) \rightarrow (50;\ 550)$ | $200$ | $100$ | $1 \times \varnothing 10\ @\ 150$ | $524$ |
+| Paroi 4 | $(50;\ 550) \rightarrow (50;\ 50)$ | $500$ | $100$ | $1 \times \varnothing 10\ @\ 150$ | $524$ |
+
+**Plan des déformations spécifiques et forces intérieures** *(SIA 262:2025, 4.3.2.3)*
+
+$$
+\varepsilon(y, z) = \varepsilon_0 + \kappa \cdot v \qquad v = n_y (y - y_S) + n_z (z - z_S) \qquad N = \int_A \sigma\,\mathrm{d}A \qquad M_y = -\int_A \sigma\,(z - z_S)\,\mathrm{d}A \qquad M_z = -\int_A \sigma\,(y - y_S)\,\mathrm{d}A
+$$
+
+**Degré de conformité à effort normal fixe et direction fixe**
+
+$$
+\alpha_{eff} = \frac{M_{Rd}}{M_{Ed}} \qquad M = \sqrt{M_y^2 + M_z^2}
+$$
+
+**Werkstoffgesetz C30/37, Bemessungswerte: Beiwert der Parabel** *(SIA 262:2025, 4.2.1.6, (27); borne inférieure 1 par défaut)*
+
+$$
+k_{\sigma} = \max\left(1;\ \frac{E_{cm}}{400 \cdot f_{cd}}\right) = \max\left(1;\ \frac{33620\,\mathrm{N}/\mathrm{mm}^{2}}{400 \cdot 20\,\mathrm{N}/\mathrm{mm}^{2}}\right) = 4.2
+$$
+
+**Werkstoffgesetz C30/37, Bemessungswerte: Beton, Parabel-Rechteck** *(SIA 262:2025, 4.2.1.5, figure 12; 4.2.1.6, (27))*
+
+$$
+\sigma_c(\varepsilon_c) = \begin{cases} -f_{cd} \cdot \dfrac{k_\sigma\,\eta - \eta^2}{1 + (k_\sigma - 2)\,\eta} & 0 \le |\varepsilon_c| \le \varepsilon_{c1d},\ \eta = \dfrac{|\varepsilon_c|}{\varepsilon_{c1d}} \\[2ex] -f_{cd} & \varepsilon_{c1d} < |\varepsilon_c| \le \varepsilon_{c2d} \\[1ex] 0 & |\varepsilon_c| > \varepsilon_{c2d} \quad (\text{au-delà de la déformation spécifique ultime en compression}) \\[1ex] 0 & \varepsilon_c > 0 \quad (\text{traction, fissuré}) \end{cases}
+$$
+
+**Werkstoffgesetz C30/37, Bemessungswerte: Werte des Betons**
+
+$$
+f_{cd} = 20\,\mathrm{N}/\mathrm{mm}^{2} \quad \varepsilon_{c1d} = 2\,\text{‰} \quad \varepsilon_{c2d} = 3.5\,\text{‰}
+$$
+
+**Werkstoffgesetz B500B, Bemessungswerte: Stahl, bilinear** *(SIA 262:2025, 4.2.2.2, figure 16; 4.2.2.5)*
+
+$$
+\sigma_s(\varepsilon_s) = \begin{cases} \min(E_s\,\varepsilon_s;\ f_{yd}) & 0 \le \varepsilon_s \le \varepsilon_{ud} \\[1ex] \max(E_s\,\varepsilon_s;\ -f_{yd}^{-}) & -\varepsilon_{ud} \le \varepsilon_s < 0 \\[1ex] 0 & |\varepsilon_s| > \varepsilon_{ud} \quad (\text{au-delà de l’allongement à la rupture}) \end{cases}
+$$
+
+**Werkstoffgesetz B500B, Bemessungswerte: Werte des Stahls**
+
+$$
+f_{yd} = 435\,\mathrm{N}/\mathrm{mm}^{2} \quad f_{yd}^{-} = 435\,\mathrm{N}/\mathrm{mm}^{2} \quad E_s = 200000\,\mathrm{N}/\mathrm{mm}^{2} \quad \varepsilon_{ud} = 4.5\,\%
+$$
+
+**Effort normal pur**
+
+| Limite | Valeur |
+| :--- | ---: |
+| traction pure, uniforme | $N_{Rd}^{+} = 508.1\,\mathrm{kN}$ |
+| compression pure, uniforme | $N_{Rd}^{-} = -4044.1\,\mathrm{kN}$ |
+
+#### Feld
+
+**Action**
+
+| Action | Valeur |  |
+| :--- | ---: | :--- |
+| N\_Ed | $0.0$ | kN |
+| M\_y,Ed | $150.0$ | kNm |
+| M\_z,Ed | $0.0$ | kNm |
+
+État de rupture : direction de traction n = (0.000 ; -1.000), -90.0° à partir de l’axe y. L’axe neutre est perpendiculaire à la direction de traction, à 229.4 mm du côté comprimé du centre de gravité.
+
+**Plan des déformations spécifiques**
+
+| $\varepsilon_0\ [\text{‰}]$ | $\kappa\ [\mathrm{1/m}]$ |
+| ---: | ---: |
+| $11.371$ | $0.04957$ |
+
+**Forces à l’état de rupture – béton comme résultante, armature par élément**
+
+| Partie | $F\ [\mathrm{kN}]$ | $y\ [\mathrm{mm}]$ | $z\ [\mathrm{mm}]$ | $\varepsilon\ [\text{‰}]$ | $\sigma\ [\mathrm{N/mm^2}]$ |
+| :--- | ---: | ---: | ---: | ---: | ---: |
+| C30/37 | $-367.6$ | $150.0$ | $568.8$ | – | – |
+| Ligne 1 | $409.8$ | $150.0$ | $50.0$ | $23.76$ | $435$ |
+| Ligne 2 | $-42.2$ | $150.0$ | $550.0$ | $-1.02$ | $-204$ |
+
+**Contrôle : effort normal**
+
+$$
+N_{Rd} = \sum F_i = 0\,\mathrm{kN}
+$$
+
+**Contrôle : moment autour de y**
+
+$$
+M_{y,Rd} = -\sum F_i \cdot (z_i - z_S) = 211.8\,\mathrm{kNm}
+$$
+
+**Contrôle : moment autour de z**
+
+$$
+M_{z,Rd} = -\sum F_i \cdot (y_i - y_S) = 0\,\mathrm{kNm}
+$$
+
+**Résistance dans la direction de l’action**
+
+$$
+M_{Rd} = \sqrt{M_{y,Rd}^{2} + M_{z,Rd}^{2}} = \sqrt{\left(211.8\,\mathrm{kNm}\right)^{2} + \left(0\,\mathrm{kNm}\right)^{2}} = 211.8\,\mathrm{kNm}
+$$
+
+**Degré de conformité**
+
+$$
+\alpha_{eff,\text{Feld}} = \frac{M_{Rd}}{M_{Ed}} = \frac{211.8\,\mathrm{kNm}}{150\,\mathrm{kNm}} = 1.41 \quad \Rightarrow \quad \text{satisfait}
+$$
+
+**Effort tranchant via les ressorts des parois**
+
+$$
+k_i = b_{w,i} \cdot l_i \qquad \sum_i k_i\, e_i e_i^T\, u = V \qquad V_i = k_i\, e_i \cdot u \qquad \Delta T = \sum_i V_i\, r_i
+$$
+
+**Torsion dans les cellules (Bredt, multicellulaire)** *(SIA 262:2025, 4.3.5.2, (55), figure 20)*
+
+$$
+T - \Delta T = \sum_k 2 A_k\, q_k \qquad \oint_k \frac{q}{b_w}\, \mathrm{d}s = 2 A_k\, \theta
+$$
+
+**Force d’une paroi : son flux de cisaillement sur sa longueur** *(SIA 262:2025, 4.3.5.2, (55); 4.3.5.5)*
+
+$$
+V_{Ed} = |q| \cdot l
+$$
+
+**Résistance d’une paroi (treillis, sa longueur l comme bras de levier)** *(SIA 262:2025, 4.3.3.4.3, (45); 4.3.3.4.6, (47))*
+
+$$
+V_{Rd,s} = \frac{A_{sw}}{s}\, l\, f_{yd} \cot\alpha \qquad V_{Rd,c} = b_w\, l\, k_c\, f_{cd} \sin\alpha \cos\alpha \qquad V_{Rd} = \max_\alpha \min(V_{Rd,s};\ V_{Rd,c})
+$$
+
+**Champ de compression**
+
+| Limite | Valeur |
+| :--- | ---: |
+| $\alpha_{min}$ | $30{}^{\circ}$ |
+| $\alpha_{max}$ | $45{}^{\circ}$ |
+| $k_c$ | $0.55$ |
+
+**Parois de contreventement et leur rigidité**
+
+| Paroi | $l\ [\mathrm{mm}]$ | $b_w\ [\mathrm{mm}]$ | $k = b_w l\ [\mathrm{mm}^2]$ | $A_{sw}/s\ [\mathrm{mm^2/m}]$ | Cellule |
+| :--- | ---: | ---: | ---: | ---: | :--- |
+| Paroi 1 | $200$ | $100$ | $20000$ | $524$ | 1 |
+| Paroi 2 | $500$ | $100$ | $50000$ | $524$ | 1 |
+| Paroi 3 | $200$ | $100$ | $20000$ | $524$ | 1 |
+| Paroi 4 | $500$ | $100$ | $50000$ | $524$ | 1 |
+
+#### Feld
+
+**Action**
+
+| Action | Valeur |  |
+| :--- | ---: | :--- |
+| V\_y,Ed | $0.0$ | kN |
+| V\_z,Ed | $150.0$ | kN |
+| T\_Ed | $15.0$ | kNm |
+
+**Décalage : moment des composantes de l’effort tranchant autour du centre de gravité**
+
+$$
+\Delta T = \sum_i V_i \cdot r_i = 0\,\mathrm{kNm}
+$$
+
+**Ce que reprennent les cellules**
+
+$$
+T_{Zellen} = T_{Ed} - \Delta T = 15\,\mathrm{kNm} - 0\,\mathrm{kNm} = 15\,\mathrm{kNm}
+$$
+
+**Flux de cisaillement de circulation des cellules (Bredt)**
+
+| Cellule | $A_k\ [\mathrm{mm}^2]$ | $q_k\ [\mathrm{kN/m}]$ |
+| :--- | ---: | ---: |
+| Cellule 1 | $100000$ | $75.0$ |
+
+**Pour chaque paroi : force du ressort, force totale, résistance**
+
+| Paroi | $V_i\ [\mathrm{kN}]$ | $V_{Ed}\ [\mathrm{kN}]$ | $\alpha\ [{}^{\circ}]$ | $V_{Rd,s}\ [\mathrm{kN}]$ | $V_{Rd,c}\ [\mathrm{kN}]$ | $V_{Rd}\ [\mathrm{kN}]$ | $\alpha_{eff}$ |
+| :--- | ---: | ---: | ---: | ---: | ---: | ---: | ---: |
+| Paroi 1 | $0.0$ | $15.0$ | $30$ | $78.9$ | $95.3$ | $78.9$ | $5.26$ |
+| Paroi 2 | $75.0$ | $112.5$ | $30$ | $197.2$ | $238.2$ | $197.2$ | $1.75$ |
+| Paroi 3 | $0.0$ | $15.0$ | $30$ | $78.9$ | $95.3$ | $78.9$ | $5.26$ |
+| Paroi 4 | $-75.0$ | $37.5$ | $30$ | $197.2$ | $238.2$ | $197.2$ | $5.26$ |
+
+Déterminant : Paroi 2.
+
+**Degré de conformité**
+
+$$
+\alpha_{eff,V,\text{Feld}} = \frac{V_{Rd}}{V_{Ed}} = \frac{197.2\,\mathrm{kN}}{112.5\,\mathrm{kN}} = 1.75 \quad \Rightarrow \quad \text{satisfait}
+$$
+
+### Indicateurs
+
+**Quantité d’armature par mètre cube de béton, sans étriers**
+
+$$
+\mu_s = \frac{A_{s,tot} \cdot 7850\,\mathrm{kg}/\mathrm{m}^{3}}{A} = \frac{1169\,\mathrm{mm}^{2} \cdot 7850\,\mathrm{kg}/\mathrm{m}^{3}}{180000\,\mathrm{mm}^{2}} = 51\,\mathrm{kg}/\mathrm{m}^{3}
+$$
+
+#### Flexion et effort normal
+
+**Moment résistant pour N\_Ed = 0, Traction en bas**
+
+$$
+M_{y,Rd}^{+}(N_{Ed} = 0) = 211.8\,\mathrm{kNm}
+$$
+
+**Hauteur de la zone comprimée relative pour N\_Ed = 0, Traction en bas**
+
+$$
+\left(x/d\right)_{y}^{+} = \frac{x}{d} = \frac{70.6\,\mathrm{mm}}{550\,\mathrm{mm}} = 0.128
+$$
+
+**Moment résistant pour N\_Ed = 0, Traction en haut**
+
+$$
+M_{y,Rd}^{-}(N_{Ed} = 0) = -56.1\,\mathrm{kNm}
+$$
+
+**Hauteur de la zone comprimée relative pour N\_Ed = 0, Traction en haut**
+
+$$
+\left(x/d\right)_{y}^{-} = \frac{x}{d} = \frac{42.2\,\mathrm{mm}}{550\,\mathrm{mm}} = 0.077
+$$
+
+**Moment résistant pour N\_Ed = 0, traction à gauche**
+
+$$
+M_{z,Rd}^{+}(N_{Ed} = 0) = 60.8\,\mathrm{kNm}
+$$
+
+**Hauteur de la zone comprimée relative pour N\_Ed = 0, traction à gauche**
+
+$$
+\left(x/d\right)_{z}^{+} = \frac{x}{d} = \frac{66.8\,\mathrm{mm}}{267.4\,\mathrm{mm}} = 0.25
+$$
+
+**Moment résistant pour N\_Ed = 0, traction à droite**
+
+$$
+M_{z,Rd}^{-}(N_{Ed} = 0) = -60.8\,\mathrm{kNm}
+$$
+
+**Hauteur de la zone comprimée relative pour N\_Ed = 0, traction à droite**
+
+$$
+\left(x/d\right)_{z}^{-} = \frac{x}{d} = \frac{66.8\,\mathrm{mm}}{267.4\,\mathrm{mm}} = 0.25
+$$
+
+**Traction pure, déformation spécifique uniforme**
+
+$$
+N_{Rd}^{+} = 508.1\,\mathrm{kN}
+$$
+
+**Compression pure, déformation spécifique uniforme**
+
+$$
+N_{Rd}^{-} = -4044.1\,\mathrm{kN}
+$$
+
+#### Effort tranchant et torsion des parois de contreventement
+
+**Résistance à l’effort tranchant en z : par paroi**
+
+| Paroi | $V_1\ [\mathrm{kN}\ \text{par}\ \mathrm{kN}]$ | $\alpha\ [{}^{\circ}]$ | $V_{Rd}\ [\mathrm{kN}]$ | $V_{Rd}/V_1\ [\mathrm{kN}]$ |
+| :--- | ---: | ---: | ---: | ---: |
+| Paroi 1 | $0.000$ | $30$ | $78.9$ | $\infty$ |
+| Paroi 2 | $0.500$ | $30$ | $197.2$ | $394.3$ |
+| Paroi 3 | $0.000$ | $30$ | $78.9$ | $\infty$ |
+| Paroi 4 | $0.500$ | $30$ | $197.2$ | $394.3$ |
+
+**Querkraftwiderstand in z, allein – massgebend Wand 2** *(SIA 262:2025, 4.3.3.4.3, (45); 4.3.3.4.6, (47))*
+
+$$
+V_{z,Rd} = 394.3\,\mathrm{kN}
+$$
+
+**Résistance à l’effort tranchant en y : par paroi**
+
+| Paroi | $V_1\ [\mathrm{kN}\ \text{par}\ \mathrm{kN}]$ | $\alpha\ [{}^{\circ}]$ | $V_{Rd}\ [\mathrm{kN}]$ | $V_{Rd}/V_1\ [\mathrm{kN}]$ |
+| :--- | ---: | ---: | ---: | ---: |
+| Paroi 1 | $0.500$ | $30$ | $78.9$ | $157.7$ |
+| Paroi 2 | $0.000$ | $30$ | $197.2$ | $\infty$ |
+| Paroi 3 | $0.500$ | $30$ | $78.9$ | $157.7$ |
+| Paroi 4 | $0.000$ | $30$ | $197.2$ | $\infty$ |
+
+**Querkraftwiderstand in y, allein – massgebend Wand 1** *(SIA 262:2025, 4.3.3.4.3, (45); 4.3.3.4.6, (47))*
+
+$$
+V_{y,Rd} = 157.7\,\mathrm{kN}
+$$
+
+**Résistance à la torsion : par paroi**
+
+| Paroi | $V_1\ [\mathrm{kN}\ \text{par}\ \mathrm{kNm}]$ | $\alpha\ [{}^{\circ}]$ | $V_{Rd}\ [\mathrm{kN}]$ | $V_{Rd}/V_1\ [\mathrm{kNm}]$ |
+| :--- | ---: | ---: | ---: | ---: |
+| Paroi 1 | $1.000$ | $30$ | $78.9$ | $78.9$ |
+| Paroi 2 | $2.500$ | $30$ | $197.2$ | $78.9$ |
+| Paroi 3 | $1.000$ | $30$ | $78.9$ | $78.9$ |
+| Paroi 4 | $2.500$ | $30$ | $197.2$ | $78.9$ |
+
+**Torsionswiderstand, allein – massgebend Wand 1** *(SIA 262:2025, 4.3.5.2, (55); 4.3.5.5; 4.3.3.4.3, (45); 4.3.3.4.6, (47))*
+
+$$
+T_{Rd} = 78.9\,\mathrm{kNm}
+$$
+
+### Analyse de section : Kern aus vier Wänden
+
+**Fläche und Schwerpunkt eines Polygons (Satz von Gauss)**
+
+$$
+A = \frac{1}{2} \sum_i c_i \qquad y_S = \frac{1}{6A} \sum_i (y_i + y_{i+1})\, c_i \qquad z_S = \frac{1}{6A} \sum_i (z_i + z_{i+1})\, c_i \qquad c_i = y_i\, z_{i+1} - y_{i+1}\, z_i
+$$
+
+**Trägheitsmomente eines Polygons, bezogen auf den Schwerpunkt**
+
+$$
+I_y = \frac{1}{12} \sum_i (z_i^2 + z_i z_{i+1} + z_{i+1}^2)\, c_i - A\, z_S^2\qquad I_z = \frac{1}{12} \sum_i (y_i^2 + y_i y_{i+1} + y_{i+1}^2)\, c_i - A\, y_S^2
+$$
+
+**Polygone des Querschnitts**
+
+| Polygone | Matériau | liegt in | Angles | $\pm A\ [\mathrm{mm}^2]$ | $y_S\ [\mathrm{mm}]$ | $z_S\ [\mathrm{mm}]$ |
+| :--- | :--- | :--- | ---: | ---: | ---: | ---: |
+| Polygone 1 | C30/37 | – | $4$ | $1250000$ | $6000.0$ | $125.0$ |
+| Polygone 2 | C30/37 | – | $4$ | $1250000$ | $6000.0$ | $9875.0$ |
+| Polygone 3 | C30/37 | – | $4$ | $1250000$ | $125.0$ | $5000.0$ |
+| Polygone 4 | C30/37 | – | $4$ | $1250000$ | $11875.0$ | $5000.0$ |
+
+**Aire de la section brute**
+
+$$
+A = 5000000\,\mathrm{mm}^{2}
+$$
+
+**Centre de gravité, y**
+
+$$
+y_S = 6000\,\mathrm{mm}
+$$
+
+**Centre de gravité, z**
+
+$$
+z_S = 5000\,\mathrm{mm}
+$$
+
+**Moment d’inertie autour de y**
+
+$$
+I_y = 64635416.7\,\cdot 10^{6}\,\mathrm{mm}^{4}
+$$
+
+**Moment d’inertie autour de z**
+
+$$
+I_z = 91510416.7\,\cdot 10^{6}\,\mathrm{mm}^{4}
+$$
+
+**Produit d’inertie**
+
+$$
+I_{yz} = 0\,\cdot 10^{6}\,\mathrm{mm}^{4}
+$$
+
+**Teilung einer Stablinie: gleiche Felder, auf die Länge gerundet**
+
+$$
+s = \frac{L}{m} \qquad m = \mathrm{runde}\left(\frac{L}{s_{gewählt}}\right)
+$$
+
+**Armature**
+
+| Élément | $\text{Position}\ [\mathrm{mm}]$ | Armature | Acier | $A_s\ [\mathrm{mm}^2]$ |
+| :--- | :--- | :--- | ---: | ---: |
+| Ligne 1 | $(3550;\ 50) \rightarrow (8450;\ 50)$ | $34 \varnothing 12\ @\ 148.5\ (\text{choisie } 150)$ | B500B | $3845$ |
+| Ligne 2 | $(3550;\ 200) \rightarrow (8450;\ 200)$ | $34 \varnothing 12\ @\ 148.5\ (\text{choisie } 150)$ | B500B | $3845$ |
+| Ligne 3 | $(3550;\ 9800) \rightarrow (8450;\ 9800)$ | $34 \varnothing 12\ @\ 148.5\ (\text{choisie } 150)$ | B500B | $3845$ |
+| Ligne 4 | $(3550;\ 9950) \rightarrow (8450;\ 9950)$ | $34 \varnothing 12\ @\ 148.5\ (\text{choisie } 150)$ | B500B | $3845$ |
+| Ligne 5 | $(50;\ 2550) \rightarrow (50;\ 7450)$ | $34 \varnothing 12\ @\ 148.5\ (\text{choisie } 150)$ | B500B | $3845$ |
+| Ligne 6 | $(200;\ 2550) \rightarrow (200;\ 7450)$ | $34 \varnothing 12\ @\ 148.5\ (\text{choisie } 150)$ | B500B | $3845$ |
+| Ligne 7 | $(11800;\ 2550) \rightarrow (11800;\ 7450)$ | $34 \varnothing 12\ @\ 148.5\ (\text{choisie } 150)$ | B500B | $3845$ |
+| Ligne 8 | $(11950;\ 2550) \rightarrow (11950;\ 7450)$ | $34 \varnothing 12\ @\ 148.5\ (\text{choisie } 150)$ | B500B | $3845$ |
+
+**Aire d’acier de l’armature**
+
+$$
+A_{s,tot} = 30762\,\mathrm{mm}^{2}
+$$
+
+**Plan des déformations spécifiques et forces intérieures** *(SIA 262:2025, 4.3.2.3)*
+
+$$
+\varepsilon(y, z) = \varepsilon_0 + \kappa \cdot v \qquad v = n_y (y - y_S) + n_z (z - z_S) \qquad N = \int_A \sigma\,\mathrm{d}A \qquad M_y = -\int_A \sigma\,(z - z_S)\,\mathrm{d}A \qquad M_z = -\int_A \sigma\,(y - y_S)\,\mathrm{d}A
+$$
+
+**Degré de conformité à effort normal fixe et direction fixe**
+
+$$
+\alpha_{eff} = \frac{M_{Rd}}{M_{Ed}} \qquad M = \sqrt{M_y^2 + M_z^2}
+$$
+
+**Werkstoffgesetz C30/37, Bemessungswerte: Beiwert der Parabel** *(SIA 262:2025, 4.2.1.6, (27); borne inférieure 1 par défaut)*
+
+$$
+k_{\sigma} = \max\left(1;\ \frac{E_{cm}}{400 \cdot f_{cd}}\right) = \max\left(1;\ \frac{33620\,\mathrm{N}/\mathrm{mm}^{2}}{400 \cdot 20\,\mathrm{N}/\mathrm{mm}^{2}}\right) = 4.2
+$$
+
+**Werkstoffgesetz C30/37, Bemessungswerte: Beton, Parabel-Rechteck** *(SIA 262:2025, 4.2.1.5, figure 12; 4.2.1.6, (27))*
+
+$$
+\sigma_c(\varepsilon_c) = \begin{cases} -f_{cd} \cdot \dfrac{k_\sigma\,\eta - \eta^2}{1 + (k_\sigma - 2)\,\eta} & 0 \le |\varepsilon_c| \le \varepsilon_{c1d},\ \eta = \dfrac{|\varepsilon_c|}{\varepsilon_{c1d}} \\[2ex] -f_{cd} & \varepsilon_{c1d} < |\varepsilon_c| \le \varepsilon_{c2d} \\[1ex] 0 & |\varepsilon_c| > \varepsilon_{c2d} \quad (\text{au-delà de la déformation spécifique ultime en compression}) \\[1ex] 0 & \varepsilon_c > 0 \quad (\text{traction, fissuré}) \end{cases}
+$$
+
+**Werkstoffgesetz C30/37, Bemessungswerte: Werte des Betons**
+
+$$
+f_{cd} = 20\,\mathrm{N}/\mathrm{mm}^{2} \quad \varepsilon_{c1d} = 2\,\text{‰} \quad \varepsilon_{c2d} = 3.5\,\text{‰}
+$$
+
+**Werkstoffgesetz B500B, Bemessungswerte: Stahl, bilinear** *(SIA 262:2025, 4.2.2.2, figure 16; 4.2.2.5)*
+
+$$
+\sigma_s(\varepsilon_s) = \begin{cases} \min(E_s\,\varepsilon_s;\ f_{yd}) & 0 \le \varepsilon_s \le \varepsilon_{ud} \\[1ex] \max(E_s\,\varepsilon_s;\ -f_{yd}^{-}) & -\varepsilon_{ud} \le \varepsilon_s < 0 \\[1ex] 0 & |\varepsilon_s| > \varepsilon_{ud} \quad (\text{au-delà de l’allongement à la rupture}) \end{cases}
+$$
+
+**Werkstoffgesetz B500B, Bemessungswerte: Werte des Stahls**
+
+$$
+f_{yd} = 435\,\mathrm{N}/\mathrm{mm}^{2} \quad f_{yd}^{-} = 435\,\mathrm{N}/\mathrm{mm}^{2} \quad E_s = 200000\,\mathrm{N}/\mathrm{mm}^{2} \quad \varepsilon_{ud} = 4.5\,\%
+$$
+
+**Effort normal pur**
+
+| Limite | Valeur |
+| :--- | ---: |
+| traction pure, uniforme | $N_{Rd}^{+} = 13375.0\,\mathrm{kN}$ |
+| compression pure, uniforme | $N_{Rd}^{-} = -111689.7\,\mathrm{kN}$ |
+
+### Indicateurs
+
+**Quantité d’armature par mètre cube de béton, sans étriers**
+
+$$
+\mu_s = \frac{A_{s,tot} \cdot 7850\,\mathrm{kg}/\mathrm{m}^{3}}{A} = \frac{30762\,\mathrm{mm}^{2} \cdot 7850\,\mathrm{kg}/\mathrm{m}^{3}}{5000000\,\mathrm{mm}^{2}} = 48\,\mathrm{kg}/\mathrm{m}^{3}
+$$
+
+#### Flexion et effort normal
+
+**Moment résistant pour N\_Ed = 0, Traction en bas**
+
+$$
+M_{y,Rd}^{+}(N_{Ed} = 0) = 65766.6\,\mathrm{kNm}
+$$
+
+**Hauteur de la zone comprimée relative pour N\_Ed = 0, Traction en bas**
+
+$$
+\left(x/d\right)_{y}^{+} = \frac{x}{d} = \frac{184.4\,\mathrm{mm}}{8068.6\,\mathrm{mm}} = 0.023
+$$
+
+**Moment résistant pour N\_Ed = 0, Traction en haut**
+
+$$
+M_{y,Rd}^{-}(N_{Ed} = 0) = -65766.6\,\mathrm{kNm}
+$$
+
+**Hauteur de la zone comprimée relative pour N\_Ed = 0, Traction en haut**
+
+$$
+\left(x/d\right)_{y}^{-} = \frac{x}{d} = \frac{184.4\,\mathrm{mm}}{8068.6\,\mathrm{mm}} = 0.023
+$$
+
+**Moment résistant pour N\_Ed = 0, traction à gauche**
+
+$$
+M_{z,Rd}^{+}(N_{Ed} = 0) = 79089.7\,\mathrm{kNm}
+$$
+
+**Hauteur de la zone comprimée relative pour N\_Ed = 0, traction à gauche**
+
+$$
+\left(x/d\right)_{z}^{+} = \frac{x}{d} = \frac{196.5\,\mathrm{mm}}{9568.6\,\mathrm{mm}} = 0.021
+$$
+
+**Moment résistant pour N\_Ed = 0, traction à droite**
+
+$$
+M_{z,Rd}^{-}(N_{Ed} = 0) = -79089.7\,\mathrm{kNm}
+$$
+
+**Hauteur de la zone comprimée relative pour N\_Ed = 0, traction à droite**
+
+$$
+\left(x/d\right)_{z}^{-} = \frac{x}{d} = \frac{196.5\,\mathrm{mm}}{9568.6\,\mathrm{mm}} = 0.021
+$$
+
+**Traction pure, déformation spécifique uniforme**
+
+$$
+N_{Rd}^{+} = 13375\,\mathrm{kN}
+$$
+
+**Compression pure, déformation spécifique uniforme**
+
+$$
+N_{Rd}^{-} = -111689.7\,\mathrm{kN}
+$$
+
+### Système de poutres : Rahmen
+
+**Querschnittsfläche, «Stütze 300×300» (Rechteck)**
+
+$$
+A_{\text{Q1}} = b_{\text{Q1}} \cdot h_{\text{Q1}} = 300\,\mathrm{mm} \cdot 300\,\mathrm{mm} = 90000\,\mathrm{mm}^{2}
+$$
+
+**Flächenträgheitsmoment um y, «Stütze 300×300» (Rechteck)**
+
+$$
+I_{y,\text{Q1}} = \frac{b_{\text{Q1}} \cdot \left(h_{\text{Q1}}\right)^{3}}{12} = \frac{300\,\mathrm{mm} \cdot \left(300\,\mathrm{mm}\right)^{3}}{12} = 675\,\cdot 10^{6}\,\mathrm{mm}^{4}
+$$
+
+**Querschnittsfläche, «Unterzug» (Bruttoquerschnitt der Querschnittsanalyse «Unterzug»)**
+
+$$
+A_{\text{Q2}} = 180000\,\mathrm{mm}^{2}
+$$
+
+**Flächenträgheitsmoment, «Unterzug» (Bruttoquerschnitt der Querschnittsanalyse «Unterzug»)**
+
+$$
+I_{\text{Q2}} = 5400\,\cdot 10^{6}\,\mathrm{mm}^{4}
+$$
+
+**Dehnsteifigkeit, «Stütze 300×300» aus C30/37**
+
+$$
+EA_{\text{Q1}} = E_{cm} \cdot A_{\text{Q1}} = 33620\,\mathrm{N}/\mathrm{mm}^{2} \cdot 90000\,\mathrm{mm}^{2} = 3026\,\mathrm{MN}
+$$
+
+**Biegesteifigkeit, «Stütze 300×300» aus C30/37**
+
+$$
+EI_{\text{Q1}} = E_{cm} \cdot I_{y,\text{Q1}} = 33620\,\mathrm{N}/\mathrm{mm}^{2} \cdot 675\,\cdot 10^{6}\,\mathrm{mm}^{4} = 22693\,\mathrm{kNm}^{2}
+$$
+
+**Erdbeschleunigung für das Eigengewicht (nach Vorgabe des Benutzers)**
+
+$$
+g = 10\,\mathrm{m}/\mathrm{s}^{2}
+$$
+
+**Eigengewicht, «Stütze 300×300» aus C30/37**
+
+$$
+g_{k,\text{Q1}} = \rho_{sb} \cdot g \cdot A_{\text{Q1}} = 2500\,\mathrm{kg}/\mathrm{m}^{3} \cdot 10\,\mathrm{m}/\mathrm{s}^{2} \cdot 90000\,\mathrm{mm}^{2} = 2.25\,\mathrm{kN}/\mathrm{m}
+$$
+
+**Dehnsteifigkeit, «Unterzug» aus C30/37**
+
+$$
+EA_{\text{Q2}} = E_{cm} \cdot A_{\text{Q2}} = 33620\,\mathrm{N}/\mathrm{mm}^{2} \cdot 180000\,\mathrm{mm}^{2} = 6052\,\mathrm{MN}
+$$
+
+**Biegesteifigkeit, «Unterzug» aus C30/37**
+
+$$
+EI_{\text{Q2}} = E_{cm} \cdot I_{\text{Q2}} = 33620\,\mathrm{N}/\mathrm{mm}^{2} \cdot 5400\,\cdot 10^{6}\,\mathrm{mm}^{4} = 181547\,\mathrm{kNm}^{2}
+$$
+
+**Eigengewicht, «Unterzug» aus C30/37**
+
+$$
+g_{k,\text{Q2}} = \rho_{sb} \cdot g \cdot A_{\text{Q2}} = 2500\,\mathrm{kg}/\mathrm{m}^{3} \cdot 10\,\mathrm{m}/\mathrm{s}^{2} \cdot 180000\,\mathrm{mm}^{2} = 4.5\,\mathrm{kN}/\mathrm{m}
+$$
+
+> **Hypothèse:** Rigidité : E\_cm du béton, E\_a de l’acier de construction ou le E d’un matériau propre ; pour une section issue d’une dalle ou d’une analyse de section, au choix son E\_eq sous N et M, une rigidité sécante (SIA 262:2025, 4.1.4.1.2). Calculé sur la section non fissurée, comme la norme le prévoit en général pour l’analyse (4.1.4.1.3), mais sans l’armature et sans déformation de cisaillement. Équilibre sur le système non déformé (théorie du 1er ordre) : cela vaut tant que les effets du 2e ordre restent faibles (4.1.3.2.2). Les éléments comprimés élancés sont à vérifier selon 4.3.7 ; une inclinaison selon 4.1.3.2.3, (17) peut être introduite comme une charge horizontale.
+
+> **Hypothèse:** Die Durchbiegung w misst jeder Stab gegen die Gerade zwischen seinen Enden. Die Norm misst gegenüber den Auflagern (SIA 262:2025, 4.4.3.1.1), beim Kragarm über die doppelte Länge (SIA 260:2013, 1.2.2): dasselbe nur, wo ein Stab von Auflager zu Auflager reicht – ein Knoten im Feld oder ein Kragarm geben hier weniger. Und w gilt kurzzeitig am ungerissenen Querschnitt, die untere Grenze (SIA 262:2025, 4.4.3.2.2); Risse und Kriechen fehlen.
+
+**Barres**
+
+| Barre | Nœuds | $L\ [\mathrm{m}]$ | $\alpha\ [°]$ | Section | $EA\ [\mathrm{MN}]$ | $EI\ [\mathrm{kNm}^{2}]$ | Articulation | Appui linéaire |
+| ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: |
+| L1 | K1 – K2 | $4.000$ | $90.0$ | Stütze 300×300 | $3026$ | $22693$ | – | – |
+| L2 | K2 – K3 | $6.000$ | $0.0$ | Unterzug | $6052$ | $181547$ | – | – |
+| L3 | K3 – K4 | $4.000$ | $-90.0$ | Stütze 300×300 | $3026$ | $22693$ | Anfang | – |
+
+**Appui**
+
+| Appui | Nœuds | $x$ | $z$ | $\varphi$ |
+| ---: | ---: | ---: | ---: | ---: |
+| A1 | K1 | fest | fest | fest |
+| A2 | K4 | fest | fest | frei |
+
+**Steifigkeitsmatrix eines Stabs, in seinen Achsen**
+
+$$
+\mathbf{k} = \begin{bmatrix} \frac{EA}{L} & 0 & 0 & -\frac{EA}{L} & 0 & 0 \\ 0 & \frac{12EI}{L^3} & \frac{6EI}{L^2} & 0 & -\frac{12EI}{L^3} & \frac{6EI}{L^2} \\ 0 & \frac{6EI}{L^2} & \frac{4EI}{L} & 0 & -\frac{6EI}{L^2} & \frac{2EI}{L} \\ -\frac{EA}{L} & 0 & 0 & \frac{EA}{L} & 0 & 0 \\ 0 & -\frac{12EI}{L^3} & -\frac{6EI}{L^2} & 0 & \frac{12EI}{L^3} & -\frac{6EI}{L^2} \\ 0 & \frac{6EI}{L^2} & \frac{2EI}{L} & 0 & -\frac{6EI}{L^2} & \frac{4EI}{L} \end{bmatrix}
+$$
+
+**Von den Achsen des Systems in die des Stabs**
+
+$$
+\mathbf{d} = \mathbf{T} \cdot \mathbf{d}_{glob} \qquad \mathbf{T} = \begin{bmatrix} \mathbf{R} & \mathbf{0} \\ \mathbf{0} & \mathbf{R} \end{bmatrix} \qquad \mathbf{R} = \begin{bmatrix} \cos\alpha & \sin\alpha & 0 \\ -\sin\alpha & \cos\alpha & 0 \\ 0 & 0 & 1 \end{bmatrix}
+$$
+
+**Arbeitsgleiche Knotenkräfte der Lasten auf einem Stab**
+
+$$
+f_i = \int_0^L N_i(x) \cdot p(x)\,\mathrm{d}x + \int_0^L N_i'(x) \cdot m(x)\,\mathrm{d}x + \sum_j N_i(a_j) \cdot P_j + \sum_j N_i'(a_j) \cdot M_j
+$$
+
+**Gesamtsteifigkeitsmatrix und Gleichungssystem**
+
+$$
+\mathbf{K} = \sum_{\text{Stäbe}} \mathbf{T}^{\mathsf{T}} \cdot \mathbf{k} \cdot \mathbf{T} \qquad \mathbf{K} \cdot \mathbf{x} = \mathbf{F}
+$$
+
+Ein Gelenk gibt dem Stabende eine eigene Drehung als Unbekannte; der Knoten dreht sich unabhängig davon.
+
+**Matrice de rigidité L1, L = 4.000 m (kN, m)**
+
+$$
+\mathbf{k}_{\text{L1}} = \begin{bmatrix} 756444 & 0 & 0 & -756444 & 0 & 0 \\ 0 & 4255 & 8510 & 0 & -4255 & 8510 \\ 0 & 8510 & 22693 & 0 & -8510 & 11347 \\ -756444 & 0 & 0 & 756444 & 0 & 0 \\ 0 & -4255 & -8510 & 0 & 4255 & -8510 \\ 0 & 8510 & 11347 & 0 & -8510 & 22693 \end{bmatrix}
+$$
+
+**Matrice de rigidité L2, L = 6.000 m (kN, m)**
+
+$$
+\mathbf{k}_{\text{L2}} = \begin{bmatrix} 1.009 \cdot 10^{6} & 0 & 0 & -1.009 \cdot 10^{6} & 0 & 0 \\ 0 & 10086 & 30258 & 0 & -10086 & 30258 \\ 0 & 30258 & 121031 & 0 & -30258 & 60516 \\ -1.009 \cdot 10^{6} & 0 & 0 & 1.009 \cdot 10^{6} & 0 & 0 \\ 0 & -10086 & -30258 & 0 & 10086 & -30258 \\ 0 & 30258 & 60516 & 0 & -30258 & 121031 \end{bmatrix}
+$$
+
+**Matrice de rigidité L3, L = 4.000 m (kN, m)**
+
+$$
+\mathbf{k}_{\text{L3}} = \begin{bmatrix} 756444 & 0 & 0 & -756444 & 0 & 0 \\ 0 & 4255 & 8510 & 0 & -4255 & 8510 \\ 0 & 8510 & 22693 & 0 & -8510 & 11347 \\ -756444 & 0 & 0 & 756444 & 0 & 0 \\ 0 & -4255 & -8510 & 0 & 4255 & -8510 \\ 0 & 8510 & 11347 & 0 & -8510 & 22693 \end{bmatrix}
+$$
+
+**Schnittgrössen aus den Kräften an den Stabenden**
+
+$$
+N(0) = -s_{u,a} \qquad V(0) = s_{v,a} \qquad M(0) = -s_{\theta,a} \qquad \frac{\mathrm{d}N}{\mathrm{d}x} = -p_x \qquad \frac{\mathrm{d}V}{\mathrm{d}x} = p_y \qquad \frac{\mathrm{d}M}{\mathrm{d}x} = V - m
+$$
+
+**Biegelinie und Längsverschiebung**
+
+$$
+v'' = \frac{M}{EI} \qquad u' = \frac{N}{EA}
+$$
+
+8 Unbekannte: 1. u\_x(K2), 2. u\_z(K2), 3. φ(K2), 4. u\_x(K3), 5. u\_z(K3), 6. φ(K3), 7. φ(L3, Anfang), 8. φ(K4).
+
+**Gesamtsteifigkeitsmatrix (kN, m)**
+
+$$
+\mathbf{K} = \begin{bmatrix} 1.013 \cdot 10^{6} & 0 & 8510 & -1.009 \cdot 10^{6} & 0 & 0 & 0 & 0 \\ 0 & 766530 & 30258 & 0 & -10086 & 30258 & 0 & 0 \\ 8510 & 30258 & 143724 & 0 & -30258 & 60516 & 0 & 0 \\ -1.009 \cdot 10^{6} & 0 & 0 & 1.013 \cdot 10^{6} & 0 & 0 & 8510 & 8510 \\ 0 & -10086 & -30258 & 0 & 766530 & -30258 & 0 & 0 \\ 0 & 30258 & 60516 & 0 & -30258 & 121031 & 0 & 0 \\ 0 & 0 & 0 & 8510 & 0 & 0 & 22693 & 11347 \\ 0 & 0 & 0 & 8510 & 0 & 0 & 11347 & 22693 \end{bmatrix}
+$$
+
+#### Lastfall «Eigengewicht»
+
+**Lastvektor (kN, kNm) und Lösung (m, rad)**
+
+$$
+\mathbf{F} = \begin{bmatrix} 0 \\ -18.00 \\ -13.50 \\ 0 \\ -18.00 \\ 13.50 \\ 0 \\ 0 \end{bmatrix} \qquad \mathbf{x} = \mathbf{K}^{-1} \cdot \mathbf{F} = \begin{bmatrix} 4.198 \cdot 10^{-4} \\ -2.406 \cdot 10^{-5} \\ -2.099 \cdot 10^{-4} \\ 4.198 \cdot 10^{-4} \\ -2.353 \cdot 10^{-5} \\ 2.166 \cdot 10^{-4} \\ -1.049 \cdot 10^{-4} \\ -1.049 \cdot 10^{-4} \end{bmatrix}
+$$
+
+**Verschiebungen der Knoten**
+
+| Nœuds | $u_x\ [\mathrm{mm}]$ | $u_z\ [\mathrm{mm}]$ | $\varphi\ [\mathrm{mrad}]$ |
+| ---: | ---: | ---: | ---: |
+| K1 | $0.00$ | $0.00$ | $0.000$ |
+| K2 | $0.42$ | $-0.02$ | $-0.210$ |
+| K3 | $0.42$ | $-0.02$ | $0.217$ |
+| K4 | $0.00$ | $0.00$ | $-0.105$ |
+
+**Schnittgrössen an den Stabenden**
+
+| Barre | $N_{a}\ [\mathrm{kN}]$ | $V_{a}\ [\mathrm{kN}]$ | $M_{a}\ [\mathrm{kNm}]$ | $N_{b}\ [\mathrm{kN}]$ | $V_{b}\ [\mathrm{kN}]$ | $M_{b}\ [\mathrm{kNm}]$ |
+| ---: | ---: | ---: | ---: | ---: | ---: | ---: |
+| L1 | $-22.7$ | $0.0$ | $-1.2$ | $-13.7$ | $0.0$ | $-1.2$ |
+| L2 | $0.0$ | $13.7$ | $-1.2$ | $0.0$ | $-13.3$ | $0.0$ |
+| L3 | $-13.3$ | $0.0$ | $0.0$ | $-22.3$ | $0.0$ | $0.0$ |
+
+**Lagerkräfte, auf das Tragwerk**
+
+| Appui | $R_x\ [\mathrm{kN}]$ | $R_z\ [\mathrm{kN}]$ | $M\ [\mathrm{kNm}]$ |
+| ---: | ---: | ---: | ---: |
+| A1 (K1) | $0.0$ | $22.7$ | $1.2$ |
+| A2 (K4) | $0.0$ | $22.3$ | $0.0$ |
+
+**Extremwerte**
+
+| Barre | Grandeur | kleinst | $x\ [\mathrm{m}]$ | plus grand | $x\ [\mathrm{m}]$ |
+| ---: | ---: | ---: | ---: | ---: | ---: |
+| L1 | $N$ | $-22.7\ \mathrm{kN}$ | $0.00$ | $-13.7\ \mathrm{kN}$ | $4.00$ |
+| L1 | $V$ | $0.0\ \mathrm{kN}$ | $0.00$ | $0.0\ \mathrm{kN}$ | $0.00$ |
+| L1 | $M$ | $-1.2\ \mathrm{kNm}$ | $0.00$ | $-1.2\ \mathrm{kNm}$ | $0.00$ |
+| L1 | $w$ | $-0.10\ \mathrm{mm}$ | $2.00$ | $0.00\ \mathrm{mm}$ | $0.00$ |
+| L2 | $N$ | $0.0\ \mathrm{kN}$ | $0.00$ | $0.0\ \mathrm{kN}$ | $0.00$ |
+| L2 | $V$ | $-13.3\ \mathrm{kN}$ | $6.00$ | $13.7\ \mathrm{kN}$ | $0.00$ |
+| L2 | $M$ | $-1.2\ \mathrm{kNm}$ | $0.00$ | $19.7\ \mathrm{kNm}$ | $3.04$ |
+| L2 | $w$ | $0.00\ \mathrm{mm}$ | $0.00$ | $0.40\ \mathrm{mm}$ | $3.02$ |
+| L3 | $N$ | $-22.3\ \mathrm{kN}$ | $4.00$ | $-13.3\ \mathrm{kN}$ | $0.00$ |
+| L3 | $V$ | $0.0\ \mathrm{kN}$ | $0.00$ | $0.0\ \mathrm{kN}$ | $0.00$ |
+| L3 | $M$ | $0.0\ \mathrm{kNm}$ | $0.00$ | $0.0\ \mathrm{kNm}$ | $0.00$ |
+| L3 | $w$ | $0.00\ \mathrm{mm}$ | $0.00$ | $0.00\ \mathrm{mm}$ | $0.00$ |
+
+Grösste Durchbiegung gegen die Sehne eines Stabs: L2, w = 0.40 mm bei x = 3.02 m.
+
+**Gleichgewichtsprobe (Moment um den Ursprung)**
+
+|  | Charges | Appui | Somme |  |
+| ---: | ---: | ---: | ---: | ---: |
+| $\sum F_x$ | $0.000$ | $0.000$ | $0.000$ | kN |
+| $\sum F_z$ | $-45.000$ | $45.000$ | $0.000$ | kN |
+| $\sum M_0$ | $-135.000$ | $135.000$ | $0.000$ | kNm |
+
+#### Lastfall «Auflast»
+
+**Lastvektor (kN, kNm) und Lösung (m, rad)**
+
+$$
+\mathbf{F} = \begin{bmatrix} 0 \\ -60.00 \\ -60.00 \\ 0 \\ -60.00 \\ 60.00 \\ 0 \\ 0 \end{bmatrix} \qquad \mathbf{x} = \mathbf{K}^{-1} \cdot \mathbf{F} = \begin{bmatrix} 0.001866 \\ -8.048 \cdot 10^{-5} \\ -9.328 \cdot 10^{-4} \\ 0.001866 \\ -7.815 \cdot 10^{-5} \\ 9.627 \cdot 10^{-4} \\ -4.664 \cdot 10^{-4} \\ -4.664 \cdot 10^{-4} \end{bmatrix}
+$$
+
+**Verschiebungen der Knoten**
+
+| Nœuds | $u_x\ [\mathrm{mm}]$ | $u_z\ [\mathrm{mm}]$ | $\varphi\ [\mathrm{mrad}]$ |
+| ---: | ---: | ---: | ---: |
+| K1 | $0.00$ | $0.00$ | $0.000$ |
+| K2 | $1.87$ | $-0.08$ | $-0.933$ |
+| K3 | $1.87$ | $-0.08$ | $0.963$ |
+| K4 | $0.00$ | $0.00$ | $-0.466$ |
+
+**Schnittgrössen an den Stabenden**
+
+| Barre | $N_{a}\ [\mathrm{kN}]$ | $V_{a}\ [\mathrm{kN}]$ | $M_{a}\ [\mathrm{kNm}]$ | $N_{b}\ [\mathrm{kN}]$ | $V_{b}\ [\mathrm{kN}]$ | $M_{b}\ [\mathrm{kNm}]$ |
+| ---: | ---: | ---: | ---: | ---: | ---: | ---: |
+| L1 | $-60.9$ | $0.0$ | $-5.3$ | $-60.9$ | $0.0$ | $-5.3$ |
+| L2 | $0.0$ | $60.9$ | $-5.3$ | $0.0$ | $-59.1$ | $0.0$ |
+| L3 | $-59.1$ | $0.0$ | $0.0$ | $-59.1$ | $0.0$ | $0.0$ |
+
+**Lagerkräfte, auf das Tragwerk**
+
+| Appui | $R_x\ [\mathrm{kN}]$ | $R_z\ [\mathrm{kN}]$ | $M\ [\mathrm{kNm}]$ |
+| ---: | ---: | ---: | ---: |
+| A1 (K1) | $0.0$ | $60.9$ | $5.3$ |
+| A2 (K4) | $0.0$ | $59.1$ | $0.0$ |
+
+**Extremwerte**
+
+| Barre | Grandeur | kleinst | $x\ [\mathrm{m}]$ | plus grand | $x\ [\mathrm{m}]$ |
+| ---: | ---: | ---: | ---: | ---: | ---: |
+| L1 | $N$ | $-60.9\ \mathrm{kN}$ | $0.00$ | $-60.9\ \mathrm{kN}$ | $0.00$ |
+| L1 | $V$ | $0.0\ \mathrm{kN}$ | $0.00$ | $0.0\ \mathrm{kN}$ | $0.00$ |
+| L1 | $M$ | $-5.3\ \mathrm{kNm}$ | $0.00$ | $-5.3\ \mathrm{kNm}$ | $0.00$ |
+| L1 | $w$ | $-0.47\ \mathrm{mm}$ | $2.00$ | $0.00\ \mathrm{mm}$ | $0.00$ |
+| L2 | $N$ | $0.0\ \mathrm{kN}$ | $0.00$ | $0.0\ \mathrm{kN}$ | $0.00$ |
+| L2 | $V$ | $-59.1\ \mathrm{kN}$ | $6.00$ | $60.9\ \mathrm{kN}$ | $0.00$ |
+| L2 | $M$ | $-5.3\ \mathrm{kNm}$ | $0.00$ | $87.4\ \mathrm{kNm}$ | $3.04$ |
+| L2 | $w$ | $0.00\ \mathrm{mm}$ | $0.00$ | $1.79\ \mathrm{mm}$ | $3.02$ |
+| L3 | $N$ | $-59.1\ \mathrm{kN}$ | $0.00$ | $-59.1\ \mathrm{kN}$ | $0.00$ |
+| L3 | $V$ | $0.0\ \mathrm{kN}$ | $0.00$ | $0.0\ \mathrm{kN}$ | $0.00$ |
+| L3 | $M$ | $0.0\ \mathrm{kNm}$ | $0.00$ | $0.0\ \mathrm{kNm}$ | $0.00$ |
+| L3 | $w$ | $0.00\ \mathrm{mm}$ | $0.00$ | $0.00\ \mathrm{mm}$ | $0.00$ |
+
+Grösste Durchbiegung gegen die Sehne eines Stabs: L2, w = 1.79 mm bei x = 3.02 m.
+
+**Gleichgewichtsprobe (Moment um den Ursprung)**
+
+|  | Charges | Appui | Somme |  |
+| ---: | ---: | ---: | ---: | ---: |
+| $\sum F_x$ | $0.000$ | $0.000$ | $0.000$ | kN |
+| $\sum F_z$ | $-120.000$ | $120.000$ | $0.000$ | kN |
+| $\sum M_0$ | $-360.000$ | $360.000$ | $0.000$ | kNm |
+
+#### Lastfall «Wind»
+
+**Lastvektor (kN, kNm) und Lösung (m, rad)**
+
+$$
+\mathbf{F} = \begin{bmatrix} 6.000 \\ 0 \\ 4.000 \\ 0 \\ 0 \\ 0 \\ 0 \\ 0 \end{bmatrix} \qquad \mathbf{x} = \mathbf{K}^{-1} \cdot \mathbf{F} = \begin{bmatrix} 0.001577 \\ 1.658 \cdot 10^{-6} \\ -8.347 \cdot 10^{-5} \\ 0.001577 \\ -1.658 \cdot 10^{-6} \\ 4.090 \cdot 10^{-5} \\ -3.943 \cdot 10^{-4} \\ -3.943 \cdot 10^{-4} \end{bmatrix}
+$$
+
+**Verschiebungen der Knoten**
+
+| Nœuds | $u_x\ [\mathrm{mm}]$ | $u_z\ [\mathrm{mm}]$ | $\varphi\ [\mathrm{mrad}]$ |
+| ---: | ---: | ---: | ---: |
+| K1 | $0.00$ | $0.00$ | $0.000$ |
+| K2 | $1.58$ | $0.00$ | $-0.083$ |
+| K3 | $1.58$ | $0.00$ | $0.041$ |
+| K4 | $0.00$ | $0.00$ | $-0.394$ |
+
+**Schnittgrössen an den Stabenden**
+
+| Barre | $N_{a}\ [\mathrm{kN}]$ | $V_{a}\ [\mathrm{kN}]$ | $M_{a}\ [\mathrm{kNm}]$ | $N_{b}\ [\mathrm{kN}]$ | $V_{b}\ [\mathrm{kN}]$ | $M_{b}\ [\mathrm{kNm}]$ |
+| ---: | ---: | ---: | ---: | ---: | ---: | ---: |
+| L1 | $1.3$ | $12.0$ | $-16.5$ | $1.3$ | $0.0$ | $7.5$ |
+| L2 | $0.0$ | $-1.3$ | $7.5$ | $0.0$ | $-1.3$ | $0.0$ |
+| L3 | $-1.3$ | $0.0$ | $0.0$ | $-1.3$ | $0.0$ | $0.0$ |
+
+**Lagerkräfte, auf das Tragwerk**
+
+| Appui | $R_x\ [\mathrm{kN}]$ | $R_z\ [\mathrm{kN}]$ | $M\ [\mathrm{kNm}]$ |
+| ---: | ---: | ---: | ---: |
+| A1 (K1) | $-12.0$ | $-1.3$ | $16.5$ |
+| A2 (K4) | $0.0$ | $1.3$ | $0.0$ |
+
+**Extremwerte**
+
+| Barre | Grandeur | kleinst | $x\ [\mathrm{m}]$ | plus grand | $x\ [\mathrm{m}]$ |
+| ---: | ---: | ---: | ---: | ---: | ---: |
+| L1 | $N$ | $1.3\ \mathrm{kN}$ | $0.00$ | $1.3\ \mathrm{kN}$ | $0.00$ |
+| L1 | $V$ | $0.0\ \mathrm{kN}$ | $4.00$ | $12.0\ \mathrm{kN}$ | $0.00$ |
+| L1 | $M$ | $-16.5\ \mathrm{kNm}$ | $0.00$ | $7.5\ \mathrm{kNm}$ | $4.00$ |
+| L1 | $w$ | $-0.13\ \mathrm{mm}$ | $0.72$ | $0.15\ \mathrm{mm}$ | $3.00$ |
+| L2 | $N$ | $0.0\ \mathrm{kN}$ | $0.00$ | $0.0\ \mathrm{kN}$ | $0.00$ |
+| L2 | $V$ | $-1.3\ \mathrm{kN}$ | $0.00$ | $-1.3\ \mathrm{kN}$ | $0.00$ |
+| L2 | $M$ | $0.0\ \mathrm{kNm}$ | $6.00$ | $7.5\ \mathrm{kNm}$ | $0.00$ |
+| L2 | $w$ | $0.00\ \mathrm{mm}$ | $0.00$ | $0.10\ \mathrm{mm}$ | $2.54$ |
+| L3 | $N$ | $-1.3\ \mathrm{kN}$ | $0.00$ | $-1.3\ \mathrm{kN}$ | $0.00$ |
+| L3 | $V$ | $0.0\ \mathrm{kN}$ | $0.00$ | $0.0\ \mathrm{kN}$ | $0.00$ |
+| L3 | $M$ | $0.0\ \mathrm{kNm}$ | $0.00$ | $0.0\ \mathrm{kNm}$ | $0.00$ |
+| L3 | $w$ | $0.00\ \mathrm{mm}$ | $0.00$ | $0.00\ \mathrm{mm}$ | $0.00$ |
+
+Grösste Durchbiegung gegen die Sehne eines Stabs: L1, w = 0.15 mm bei x = 3.00 m.
+
+**Gleichgewichtsprobe (Moment um den Ursprung)**
+
+|  | Charges | Appui | Somme |  |
+| ---: | ---: | ---: | ---: | ---: |
+| $\sum F_x$ | $12.000$ | $-12.000$ | $0.000$ | kN |
+| $\sum F_z$ | $0.000$ | $0.000$ | $0.000$ | kN |
+| $\sum M_0$ | $-24.000$ | $24.000$ | $0.000$ | kNm |
+
+#### Kombination «GZT»
+
+1\.35 · Eigengewicht + 1.35 · Auflast + 1.5 · Wind
+
+**Lastvektor (kN, kNm) und Lösung (m, rad)**
+
+$$
+\mathbf{F} = \begin{bmatrix} 9.000 \\ -105.3 \\ -93.22 \\ 0 \\ -105.3 \\ 99.23 \\ 0 \\ 0 \end{bmatrix} \qquad \mathbf{x} = \mathbf{K}^{-1} \cdot \mathbf{F} = \begin{bmatrix} 0.005451 \\ -1.386 \cdot 10^{-4} \\ -0.001668 \\ 0.005451 \\ -1.398 \cdot 10^{-4} \\ 0.001653 \\ -0.001363 \\ -0.001363 \end{bmatrix}
+$$
+
+**Verschiebungen der Knoten**
+
+| Nœuds | $u_x\ [\mathrm{mm}]$ | $u_z\ [\mathrm{mm}]$ | $\varphi\ [\mathrm{mrad}]$ |
+| ---: | ---: | ---: | ---: |
+| K1 | $0.00$ | $0.00$ | $0.000$ |
+| K2 | $5.45$ | $-0.14$ | $-1.668$ |
+| K3 | $5.45$ | $-0.14$ | $1.653$ |
+| K4 | $0.00$ | $0.00$ | $-1.363$ |
+
+**Schnittgrössen an den Stabenden**
+
+| Barre | $N_{a}\ [\mathrm{kN}]$ | $V_{a}\ [\mathrm{kN}]$ | $M_{a}\ [\mathrm{kNm}]$ | $N_{b}\ [\mathrm{kN}]$ | $V_{b}\ [\mathrm{kN}]$ | $M_{b}\ [\mathrm{kNm}]$ |
+| ---: | ---: | ---: | ---: | ---: | ---: | ---: |
+| L1 | $-111.0$ | $18.0$ | $-33.5$ | $-98.8$ | $0.0$ | $2.5$ |
+| L2 | $0.0$ | $98.8$ | $2.5$ | $0.0$ | $-99.6$ | $0.0$ |
+| L3 | $-99.6$ | $0.0$ | $0.0$ | $-111.8$ | $0.0$ | $0.0$ |
+
+**Lagerkräfte, auf das Tragwerk**
+
+| Appui | $R_x\ [\mathrm{kN}]$ | $R_z\ [\mathrm{kN}]$ | $M\ [\mathrm{kNm}]$ |
+| ---: | ---: | ---: | ---: |
+| A1 (K1) | $-18.0$ | $111.0$ | $33.5$ |
+| A2 (K4) | $0.0$ | $111.8$ | $0.0$ |
+
+**Extremwerte**
+
+| Barre | Grandeur | kleinst | $x\ [\mathrm{m}]$ | plus grand | $x\ [\mathrm{m}]$ |
+| ---: | ---: | ---: | ---: | ---: | ---: |
+| L1 | $N$ | $-111.0\ \mathrm{kN}$ | $0.00$ | $-98.8\ \mathrm{kN}$ | $4.00$ |
+| L1 | $V$ | $0.0\ \mathrm{kN}$ | $4.00$ | $18.0\ \mathrm{kN}$ | $0.00$ |
+| L1 | $M$ | $-33.5\ \mathrm{kNm}$ | $0.00$ | $2.5\ \mathrm{kNm}$ | $4.00$ |
+| L1 | $w$ | $-0.79\ \mathrm{mm}$ | $1.37$ | $0.00\ \mathrm{mm}$ | $0.00$ |
+| L2 | $N$ | $0.0\ \mathrm{kN}$ | $0.00$ | $0.0\ \mathrm{kN}$ | $0.00$ |
+| L2 | $V$ | $-99.6\ \mathrm{kN}$ | $6.00$ | $98.8\ \mathrm{kN}$ | $0.00$ |
+| L2 | $M$ | $0.0\ \mathrm{kNm}$ | $6.00$ | $150.1\ \mathrm{kNm}$ | $2.99$ |
+| L2 | $w$ | $0.00\ \mathrm{mm}$ | $0.00$ | $3.11\ \mathrm{mm}$ | $3.00$ |
+| L3 | $N$ | $-111.8\ \mathrm{kN}$ | $4.00$ | $-99.6\ \mathrm{kN}$ | $0.00$ |
+| L3 | $V$ | $0.0\ \mathrm{kN}$ | $0.00$ | $0.0\ \mathrm{kN}$ | $0.00$ |
+| L3 | $M$ | $0.0\ \mathrm{kNm}$ | $0.00$ | $0.0\ \mathrm{kNm}$ | $0.00$ |
+| L3 | $w$ | $0.00\ \mathrm{mm}$ | $0.00$ | $0.00\ \mathrm{mm}$ | $0.00$ |
+
+Grösste Durchbiegung gegen die Sehne eines Stabs: L2, w = 3.11 mm bei x = 3.00 m.
+
+**Gleichgewichtsprobe (Moment um den Ursprung)**
+
+|  | Charges | Appui | Somme |  |
+| ---: | ---: | ---: | ---: | ---: |
+| $\sum F_x$ | $18.000$ | $-18.000$ | $0.000$ | kN |
+| $\sum F_z$ | $-222.750$ | $222.750$ | $0.000$ | kN |
+| $\sum M_0$ | $-704.250$ | $704.250$ | $0.000$ | kNm |
+
+#### Kombination «GZG»
+
+1 · Eigengewicht + 1 · Auflast + 1 · Wind
+
+**Lastvektor (kN, kNm) und Lösung (m, rad)**
+
+$$
+\mathbf{F} = \begin{bmatrix} 6.000 \\ -78.00 \\ -69.50 \\ 0 \\ -78.00 \\ 73.50 \\ 0 \\ 0 \end{bmatrix} \qquad \mathbf{x} = \mathbf{K}^{-1} \cdot \mathbf{F} = \begin{bmatrix} 0.003862 \\ -1.029 \cdot 10^{-4} \\ -0.001226 \\ 0.003862 \\ -1.033 \cdot 10^{-4} \\ 0.001220 \\ -9.656 \cdot 10^{-4} \\ -9.656 \cdot 10^{-4} \end{bmatrix}
+$$
+
+**Verschiebungen der Knoten**
+
+| Nœuds | $u_x\ [\mathrm{mm}]$ | $u_z\ [\mathrm{mm}]$ | $\varphi\ [\mathrm{mrad}]$ |
+| ---: | ---: | ---: | ---: |
+| K1 | $0.00$ | $0.00$ | $0.000$ |
+| K2 | $3.86$ | $-0.10$ | $-1.226$ |
+| K3 | $3.86$ | $-0.10$ | $1.220$ |
+| K4 | $0.00$ | $0.00$ | $-0.966$ |
+
+**Schnittgrössen an den Stabenden**
+
+| Barre | $N_{a}\ [\mathrm{kN}]$ | $V_{a}\ [\mathrm{kN}]$ | $M_{a}\ [\mathrm{kNm}]$ | $N_{b}\ [\mathrm{kN}]$ | $V_{b}\ [\mathrm{kN}]$ | $M_{b}\ [\mathrm{kNm}]$ |
+| ---: | ---: | ---: | ---: | ---: | ---: | ---: |
+| L1 | $-82.3$ | $12.0$ | $-23.0$ | $-73.3$ | $0.0$ | $1.0$ |
+| L2 | $0.0$ | $73.3$ | $1.0$ | $0.0$ | $-73.7$ | $0.0$ |
+| L3 | $-73.7$ | $0.0$ | $0.0$ | $-82.7$ | $0.0$ | $0.0$ |
+
+**Lagerkräfte, auf das Tragwerk**
+
+| Appui | $R_x\ [\mathrm{kN}]$ | $R_z\ [\mathrm{kN}]$ | $M\ [\mathrm{kNm}]$ |
+| ---: | ---: | ---: | ---: |
+| A1 (K1) | $-12.0$ | $82.3$ | $23.0$ |
+| A2 (K4) | $0.0$ | $82.7$ | $0.0$ |
+
+**Extremwerte**
+
+| Barre | Grandeur | kleinst | $x\ [\mathrm{m}]$ | plus grand | $x\ [\mathrm{m}]$ |
+| ---: | ---: | ---: | ---: | ---: | ---: |
+| L1 | $N$ | $-82.3\ \mathrm{kN}$ | $0.00$ | $-73.3\ \mathrm{kN}$ | $4.00$ |
+| L1 | $V$ | $0.0\ \mathrm{kN}$ | $4.00$ | $12.0\ \mathrm{kN}$ | $0.00$ |
+| L1 | $M$ | $-23.0\ \mathrm{kNm}$ | $0.00$ | $1.0\ \mathrm{kNm}$ | $4.00$ |
+| L1 | $w$ | $-0.58\ \mathrm{mm}$ | $1.42$ | $0.00\ \mathrm{mm}$ | $0.00$ |
+| L2 | $N$ | $0.0\ \mathrm{kN}$ | $0.00$ | $0.0\ \mathrm{kN}$ | $0.00$ |
+| L2 | $V$ | $-73.7\ \mathrm{kN}$ | $6.00$ | $73.3\ \mathrm{kN}$ | $0.00$ |
+| L2 | $M$ | $0.0\ \mathrm{kNm}$ | $6.00$ | $110.8\ \mathrm{kNm}$ | $2.99$ |
+| L2 | $w$ | $0.00\ \mathrm{mm}$ | $0.00$ | $2.29\ \mathrm{mm}$ | $3.00$ |
+| L3 | $N$ | $-82.7\ \mathrm{kN}$ | $4.00$ | $-73.7\ \mathrm{kN}$ | $0.00$ |
+| L3 | $V$ | $0.0\ \mathrm{kN}$ | $0.00$ | $0.0\ \mathrm{kN}$ | $0.00$ |
+| L3 | $M$ | $0.0\ \mathrm{kNm}$ | $0.00$ | $0.0\ \mathrm{kNm}$ | $0.00$ |
+| L3 | $w$ | $0.00\ \mathrm{mm}$ | $0.00$ | $0.00\ \mathrm{mm}$ | $0.00$ |
+
+Grösste Durchbiegung gegen die Sehne eines Stabs: L2, w = 2.29 mm bei x = 3.00 m.
+
+**Gleichgewichtsprobe (Moment um den Ursprung)**
+
+|  | Charges | Appui | Somme |  |
+| ---: | ---: | ---: | ---: | ---: |
+| $\sum F_x$ | $12.000$ | $-12.000$ | $0.000$ | kN |
+| $\sum F_z$ | $-165.000$ | $165.000$ | $0.000$ | kN |
+| $\sum M_0$ | $-519.000$ | $519.000$ | $0.000$ | kNm |
+
+### Rupture du sol de fondation : Fundament Stütze
+
+**Angle de frottement interne, caractéristique**
+
+$$
+\varphi'_k = 32{}^{\circ}
+$$
+
+**Facteur partiel de l’angle de frottement interne** *(SIA 267:2013, 5.3.2.2, tableau 1)*
+
+$$
+\gamma_{\varphi} = 1.2
+$$
+
+**Angle de frottement interne, valeur de dimensionnement** *(SIA 267:2013, 5.3.2.1, (5))*
+
+$$
+\varphi_{eff} = \arctan\left(\frac{\tan \varphi'_k}{\gamma_{\varphi}}\right) = \arctan\left(\frac{\tan 32{}^{\circ}}{1.2}\right) = 27.51{}^{\circ}
+$$
+
+**Cohésion, caractéristique**
+
+$$
+c'_k = 0\,\mathrm{kPa}
+$$
+
+**Facteur partiel de la cohésion** *(SIA 267:2013, 5.3.2.2, tableau 1)*
+
+$$
+\gamma_c = 1.5
+$$
+
+**Cohésion, valeur de dimensionnement** *(SIA 267:2013, 5.3.2.1, (5))*
+
+$$
+c_{eff} = \frac{c'_k}{\gamma_c} = \frac{0\,\mathrm{kPa}}{1.5} = 0\,\mathrm{kPa}
+$$
+
+**Charge volumique du sol, sans facteur partiel** *(SIA 267:2013, 5.3.2.2, tableau 1)*
+
+$$
+\gamma = 21\,\mathrm{kN}/\mathrm{m}^{3}
+$$
+
+**Raumlast des Grundwassers, «Wasser»**
+
+$$
+\gamma_w = \gamma_{fl} = 10\,\mathrm{kN}/\mathrm{m}^{3}
+$$
+
+**Charge volumique du sol déjaugé**
+
+$$
+\gamma' = \gamma - \gamma_w = 21\,\mathrm{kN}/\mathrm{m}^{3} - 10\,\mathrm{kN}/\mathrm{m}^{3} = 11\,\mathrm{kN}/\mathrm{m}^{3}
+$$
+
+**Surcharge permanente à côté de la fondation** *(chap. 9.2.5)*
+
+$$
+q_{Ed} = 0\,\mathrm{kPa}
+$$
+
+**Largeur de la fondation**
+
+$$
+b = 2\,\mathrm{m}
+$$
+
+**Longueur de la fondation**
+
+$$
+L = 2.5\,\mathrm{m}
+$$
+
+**Profondeur du niveau de la nappe phréatique le plus haut sous le terrain** *(SIA 267:2013, 4.2.2.3)*
+
+$$
+t_1 = 5\,\mathrm{m}
+$$
+
+**Profondeur de la base de la fondation sous le terrain**
+
+$$
+t = 1.2\,\mathrm{m}
+$$
+
+**Inclinaison de la base de la fondation**
+
+$$
+\alpha = 0{}^{\circ}
+$$
+
+**Inclinaison du terrain**
+
+$$
+\beta = 0{}^{\circ}
+$$
+
+**Coefficient de résistance pour la rupture du sol de fondation et le glissement** *(SIA 267:2013, 8.5.2.1, (29), (30))*
+
+$$
+\gamma_R = 1.2
+$$
+
+### Rupture du sol de fondation
+
+**Erweiterte Tragfähigkeitsformel** *(chap. 9.2.10)*
+
+$$
+\sigma_f = c \, N_c s_c d_c i_c g_c b_c + \sigma_{v,0} \, N_q s_q d_q i_q g_q b_q + \tfrac{1}{2} \gamma_G \, b \, N_{\gamma} s_{\gamma} d_{\gamma} i_{\gamma} g_{\gamma} b_{\gamma} \qquad N_{Rd} = \frac{\sigma_f \cdot b \cdot L}{\gamma_R}
+$$
+
+#### Facteurs de capacité portante
+
+**Tragfähigkeitsfaktor der seitlichen Auflast** *(chap. 9.2.6)*
+
+$$
+N_q = e^{\pi \tan \varphi_{eff}} \cdot \tan^{2}\left(45^\circ + \frac{\varphi_{eff}}{2}\right) = e^{\pi \tan 27.51{}^{\circ}} \cdot \tan^{2}\left(45^\circ + \frac{27.51{}^{\circ}}{2}\right) = 13.95
+$$
+
+**Tragfähigkeitsfaktor der Kohäsion** *(chap. 9.2.6)*
+
+$$
+N_c = \frac{N_q - 1}{\tan \varphi_{eff}} = \frac{13.95 - 1}{\tan 27.51{}^{\circ}} = 24.86
+$$
+
+**Tragfähigkeitsfaktor des Gleitkörpergewichts** *(chap. 9.2.6)*
+
+$$
+N_{\gamma} = 1.8 \cdot \left(N_q - 1\right) \cdot \tan \varphi_{eff} = 1.8 \cdot \left(13.95 - 1\right) \cdot \tan 27.51{}^{\circ} = 12.14
+$$
+
+#### Gleitkörper und Grundwasser
+
+**Reichweite des Gleitkörpers** *(chap. 9.2.10)*
+
+$$
+\begin{aligned}
+  L_{Gl} &= b \cdot \tan\left(45^\circ + \frac{\varphi_{eff}}{2}\right) \cdot e^{\frac{\pi}{2} \tan \varphi_{eff}} \\
+  &= 2\,\mathrm{m} \cdot \tan\left(45^\circ + \frac{27.51{}^{\circ}}{2}\right) \cdot e^{\frac{\pi}{2} \tan 27.51{}^{\circ}} \\
+  &= 7.47\,\mathrm{m}
+\end{aligned}
+$$
+
+**Tiefe des Gleitkörpers** *(chap. 9.2.10)*
+
+$$
+\begin{aligned}
+  H_{Gl} &= b \cdot \frac{\cos \varphi_{eff}}{2 \cos\left(45^\circ + \frac{\varphi_{eff}}{2}\right)} \cdot e^{\frac{\pi}{180^\circ}\left(45^\circ + \frac{\varphi_{eff}}{2}\right) \tan \varphi_{eff}} \\
+  &= 2\,\mathrm{m} \cdot \frac{\cos 27.51{}^{\circ}}{2 \cos\left(45^\circ + \frac{27.51{}^{\circ}}{2}\right)} \cdot e^{\frac{\pi}{180^\circ}\left(45^\circ + \frac{27.51{}^{\circ}}{2}\right) \tan 27.51{}^{\circ}} \\
+  &= 2.92\,\mathrm{m}
+\end{aligned}
+$$
+
+> **Hypothèse:** Le sol est homogène jusqu’à H\_Gl sous la base de la fondation, comme le suppose le livre (Kap. 9.2.10). En présence de couches, SIA 267:2013, 8.4.4.1, admet des valeurs moyennées avec prudence sur les couches que touche la rupture.
+
+**Überlagerung auf Höhe der Sohle, Grundwasser tiefer** *(chap. 9.2.8)*
+
+$$
+\sigma_{v,0} = \gamma \cdot t + q_{Ed} = 21\,\mathrm{kN}/\mathrm{m}^{3} \cdot 1.2\,\mathrm{m} + 0\,\mathrm{kPa} = 25.2\,\mathrm{kPa}
+$$
+
+**Abstand des Grundwassers unter der Sohle** *(chap. 9.2.8)*
+
+$$
+T = t_1 - t = 5\,\mathrm{m} - 1.2\,\mathrm{m} = 3.8\,\mathrm{m}
+$$
+
+**Cas 3 : eau souterraine plus bas que la masse glissante**
+
+$$
+T = 3.8\,\mathrm{m} \quad \ge \quad H_{Gl} = 2.92\,\mathrm{m}
+$$
+
+**Raumlast im Gleitkörper, über dem Wasser** *(chap. 9.2.8)*
+
+$$
+\gamma_G = \gamma = 21\,\mathrm{kN}/\mathrm{m}^{3}
+$$
+
+#### Form, Tiefe, Gelände und Sohle
+
+**Formfaktor der Kohäsion** *(chap. 9.2.12)*
+
+$$
+s_c = 1 + \frac{b}{L} \cdot \frac{N_q}{N_c} = 1 + \frac{2\,\mathrm{m}}{2.5\,\mathrm{m}} \cdot \frac{13.95}{24.86} = 1.45
+$$
+
+**Formfaktor der seitlichen Auflast** *(chap. 9.2.12)*
+
+$$
+s_q = 1 + \frac{b}{L} \cdot \tan \varphi_{eff} = 1 + \frac{2\,\mathrm{m}}{2.5\,\mathrm{m}} \cdot \tan 27.51{}^{\circ} = 1.42
+$$
+
+**Formfaktor des Gleitkörpergewichts** *(chap. 9.2.12)*
+
+$$
+s_{\gamma} = 1 - 0.4 \cdot \frac{b}{L} = 1 - 0.4 \cdot \frac{2\,\mathrm{m}}{2.5\,\mathrm{m}} = 0.68
+$$
+
+**Winkel der Einbindetiefe, in Grad** *(chap. 9.2.13)*
+
+$$
+\vartheta_t = \arctan\frac{t}{b} = \arctan\frac{1.2\,\mathrm{m}}{2\,\mathrm{m}} = 31{}^{\circ}
+$$
+
+**Tiefenfaktor der Kohäsion** *(chap. 9.2.13)*
+
+$$
+d_c = 1 + 0.007 \cdot \vartheta_t = 1 + 0.007 \cdot 31 = 1.22 \quad \left(\vartheta_t\ \text{en}\ {}^{\circ}\right)
+$$
+
+**Tiefenfaktor der seitlichen Auflast** *(chap. 9.2.13)*
+
+$$
+\begin{aligned}
+  d_q &= 1 + 0.035 \cdot \tan \varphi_{eff} \cdot \left(1 - \sin \varphi_{eff}\right)^{2} \cdot \vartheta_t \\
+  &= 1 + 0.035 \cdot \tan 27.51{}^{\circ} \cdot \left(1 - \sin 27.51{}^{\circ}\right)^{2} \cdot 31 \\
+  &= 1.16 \quad \left(\vartheta_t\ \text{en}\ {}^{\circ}\right)
+\end{aligned}
+$$
+
+**Tiefenfaktor des Gleitkörpergewichts** *(chap. 9.2.13)*
+
+$$
+d_{\gamma} = 1
+$$
+
+**Geländeneigungsfaktor der Kohäsion** *(chap. 9.2.15)*
+
+$$
+g_c = 1 - \frac{\beta}{147^\circ} = 1 - \frac{0{}^{\circ}}{147^\circ} = 1
+$$
+
+**Geländeneigungsfaktor der Auflast und des Gleitkörpers** *(chap. 9.2.15)*
+
+$$
+g_q = \left(1 - 0.5 \cdot \tan \beta\right)^{5} = \left(1 - 0.5 \cdot \tan 0{}^{\circ}\right)^{5} = 1
+$$
+
+Für das Gleitkörpergewicht gilt derselbe Faktor: g\_γ = g\_q.
+
+**Sohlneigungsfaktor der Kohäsion** *(chap. 9.2.16)*
+
+$$
+b_c = 1 - \frac{\alpha}{147^\circ} = 1 - \frac{0{}^{\circ}}{147^\circ} = 1
+$$
+
+**Sohlneigungsfaktor der seitlichen Auflast** *(chap. 9.2.16)*
+
+$$
+b_q = e^{-0.035 \cdot \alpha \cdot \tan \varphi_{eff}} = e^{-0.035 \cdot 0 \cdot \tan 27.51{}^{\circ}} = 1 \quad \left(\alpha\ \text{en}\ {}^{\circ}\right)
+$$
+
+**Sohlneigungsfaktor des Gleitkörpergewichts** *(chap. 9.2.16)*
+
+$$
+b_{\gamma} = e^{-0.047 \cdot \alpha \cdot \tan \varphi_{eff}} = e^{-0.047 \cdot 0 \cdot \tan 27.51{}^{\circ}} = 1 \quad \left(\alpha\ \text{en}\ {}^{\circ}\right)
+$$
+
+> **Hypothèse:** b\_γ avec tan φ comme dans le tableau 9.2.18 – le texte du chapitre indique tan α ; le tableau et la formule de b\_q utilisent tan φ.
+
+#### Rupture du sol de fondation – Tragsicherheit
+
+**Neigung der Last** *(chap. 9.2.14)*
+
+$$
+\delta_R = \arctan\frac{T_{Ed}}{N_{Ed}} = \arctan\frac{150\,\mathrm{kN}}{1500\,\mathrm{kN}} = 5.7{}^{\circ}
+$$
+
+**Lastneigungsfaktor der seitlichen Auflast** *(chap. 9.2.14)*
+
+$$
+\begin{aligned}
+  i_q &= \left[1 - \frac{0.5 \cdot T_{Ed}}{N_{Ed} + b \cdot L \cdot c_{eff} \cdot \cot \varphi_{eff}}\right]^{5} \\
+  &= \left[1 - \frac{0.5 \cdot 150\,\mathrm{kN}}{1500\,\mathrm{kN} + 2\,\mathrm{m} \cdot 2.5\,\mathrm{m} \cdot 0\,\mathrm{kPa} \cdot \cot 27.51{}^{\circ}}\right]^{5} \\
+  &= 0.77
+\end{aligned}
+$$
+
+**Lastneigungsfaktor der Kohäsion** *(chap. 9.2.14)*
+
+$$
+i_c = i_q - \frac{1 - i_q}{N_q - 1} = 0.77 - \frac{1 - 0.77}{13.95 - 1} = 0.76
+$$
+
+**Lastneigungsfaktor des Gleitkörpergewichts** *(chap. 9.2.14)*
+
+$$
+\begin{aligned}
+  i_{\gamma} &= \left[1 - \frac{\left(0.7 - \frac{\alpha}{450^\circ}\right) \cdot T_{Ed}}{N_{Ed} + b \cdot L \cdot c_{eff} \cdot \cot \varphi_{eff}}\right]^{5} \\
+  &= \left[1 - \frac{\left(0.7 - \frac{0{}^{\circ}}{450^\circ}\right) \cdot 150\,\mathrm{kN}}{1500\,\mathrm{kN} + 2\,\mathrm{m} \cdot 2.5\,\mathrm{m} \cdot 0\,\mathrm{kPa} \cdot \cot 27.51{}^{\circ}}\right]^{5} \\
+  &= 0.7
+\end{aligned}
+$$
+
+**Bruchspannung in der Sohle** *(chap. 9.2.10)*
+
+$$
+\begin{aligned}
+  \sigma_f &= c_{eff} \cdot N_c \cdot s_c \cdot d_c \cdot i_c \cdot g_c \cdot b_c + \sigma_{v,0} \cdot N_q \cdot s_q \cdot d_q \cdot i_q \cdot g_q \cdot b_q + \tfrac{1}{2} \cdot \gamma_G \cdot b \cdot N_{\gamma} \cdot s_{\gamma} \cdot d_{\gamma} \cdot i_{\gamma} \cdot g_q \cdot b_{\gamma} \\
+  &= 0\,\mathrm{kPa} \cdot 24.86 \cdot 1.45 \cdot 1.22 \cdot 0.76 \cdot 1 \cdot 1 + 25.2\,\mathrm{kPa} \cdot 13.95 \cdot 1.42 \cdot 1.16 \cdot 0.77 \cdot 1 \cdot 1 + \tfrac{1}{2} \cdot 21\,\mathrm{kN}/\mathrm{m}^{3} \cdot 2\,\mathrm{m} \cdot 12.14 \cdot 0.68 \cdot 1 \cdot 0.7 \cdot 1 \cdot 1 \\
+  &= 568.8\,\mathrm{kPa}
+\end{aligned}
+$$
+
+**Grundbruchwiderstand** *(chap. 9.2.11; SIA 267:2013, 8.5.2.1, (29); 8.5.3.5)*
+
+$$
+N_{Rd} = \frac{\max\left[0;\ \sigma_f\right] \cdot b \cdot L}{\gamma_R} = \frac{\max\left[0;\ 568.8\,\mathrm{kPa}\right] \cdot 2\,\mathrm{m} \cdot 2.5\,\mathrm{m}}{1.2} = 2369.8\,\mathrm{kN}
+$$
+
+**Einwirkung gegen Widerstand**
+
+$$
+N_{Ed} = 1500\,\mathrm{kN} \quad \le \quad N_{Rd} = 2369.8\,\mathrm{kN}
+$$
+
+**Degré de conformité**
+
+$$
+\alpha_{eff,GB,\text{Tragsicherheit}} = \frac{N_{Rd}}{N_{Ed}} = \frac{2369.8\,\mathrm{kN}}{1500\,\mathrm{kN}} = 1.58 \quad \Rightarrow \quad \text{satisfait}
+$$
+
+**Frottement à la base rapporté à l’angle de frottement interne, δ\_k/φ'\_k** *(SIA 267:2013, 8.4.1.1)*
+
+$$
+k_{\delta} = 1
+$$
+
+### Glissement
+
+**Sohlreibungswinkel, charakteristisch** *(SIA 267:2013, 8.4.1.1, (27), (28))*
+
+$$
+\delta_k = \min\left[k_{\delta} \cdot \varphi'_k;\ 35^\circ\right] = \min\left[1 \cdot 32{}^{\circ};\ 35^\circ\right] = 32{}^{\circ}
+$$
+
+**Sohlreibungswinkel, Bemessungswert** *(SIA 267:2013, 8.5.2.2)*
+
+$$
+\delta_d = \arctan\left(\frac{\tan \delta_k}{\gamma_{\varphi}}\right) = \arctan\left(\frac{\tan 32{}^{\circ}}{1.2}\right) = 27.51{}^{\circ}
+$$
+
+#### Glissement – Tragsicherheit
+
+**Résistance au glissement** *(SIA 267:2013, 8.5.2.2, (31))*
+
+$$
+T_{Rd} = \frac{N_{Ed} \cdot \tan \delta_d}{\gamma_R} = \frac{1500\,\mathrm{kN} \cdot \tan 27.51{}^{\circ}}{1.2} = 650.9\,\mathrm{kN}
+$$
+
+**Einwirkung gegen Widerstand**
+
+$$
+T_{Ed} = 150\,\mathrm{kN} \quad \le \quad T_{Rd} = 650.9\,\mathrm{kN}
+$$
+
+**Degré de conformité**
+
+$$
+\alpha_{eff,GL,\text{Tragsicherheit}} = \frac{T_{Rd}}{T_{Ed}} = \frac{650.9\,\mathrm{kN}}{150\,\mathrm{kN}} = 4.34 \quad \Rightarrow \quad \text{satisfait}
+$$
+
+### Tassement : Fundament Stütze
+
+**Largeur de la fondation**
+
+$$
+B = 2\,\mathrm{m}
+$$
+
+**Longueur de la fondation**
+
+$$
+L = 2.5\,\mathrm{m}
+$$
+
+**Pression due au rechargement** *(chap. 8.5)*
+
+$$
+q_W = 24\,\mathrm{kN}/\mathrm{m}^{2}
+$$
+
+**Pression due au premier chargement** *(chap. 8.5)*
+
+$$
+q_E = 196\,\mathrm{kN}/\mathrm{m}^{2}
+$$
+
+**Tassement admissible, à fixer pour chaque ouvrage** *(SIA 267:2013, 8.5.4.1; chap. 8.12)*
+
+$$
+s_{zul} = 25\,\mathrm{mm}
+$$
+
+**Épaisseur maximale d’une sous-couche** *(chap. 8.3)*
+
+$$
+\Delta z_{max} = 0.5\,\mathrm{m}
+$$
+
+**Épaisseur de Couche 1**
+
+$$
+d_{1} = 2\,\mathrm{m}
+$$
+
+**Valeur M\_E de Couche 1, premier chargement** *(chap. 5.3, 8.5; SIA 267:2013, 5.3.2.8)*
+
+$$
+M_{E,1} = 60\,\mathrm{MN}/\mathrm{m}^{2}
+$$
+
+**Valeur M\_E de Couche 1, rechargement** *(chap. 5.3, 8.5; SIA 267:2013, 5.3.2.8)*
+
+$$
+M'_{E,1} = 180\,\mathrm{MN}/\mathrm{m}^{2}
+$$
+
+**Épaisseur de Couche 2**
+
+$$
+d_{2} = 3\,\mathrm{m}
+$$
+
+**Valeur M\_E de Couche 2, premier chargement** *(chap. 5.3, 8.5; SIA 267:2013, 5.3.2.8)*
+
+$$
+M_{E,2} = 15\,\mathrm{MN}/\mathrm{m}^{2}
+$$
+
+**Valeur M\_E de Couche 2, rechargement** *(chap. 5.3, 8.5; SIA 267:2013, 5.3.2.8)*
+
+$$
+M'_{E,2} = 45\,\mathrm{MN}/\mathrm{m}^{2}
+$$
+
+**Épaisseur de Couche 3**
+
+$$
+d_{3} = 4\,\mathrm{m}
+$$
+
+**Valeur M\_E de Couche 3, premier chargement** *(chap. 5.3, 8.5; SIA 267:2013, 5.3.2.8)*
+
+$$
+M_{E,3} = 100\,\mathrm{MN}/\mathrm{m}^{2}
+$$
+
+**Valeur M\_E de Couche 3, rechargement** *(chap. 5.3, 8.5; SIA 267:2013, 5.3.2.8)*
+
+$$
+M'_{E,3} = 250\,\mathrm{MN}/\mathrm{m}^{2}
+$$
+
+### Tassement
+
+**Setzung einer Teilschicht** *(chap. 8.5)*
+
+$$
+\Delta s = \frac{\bar{J} \, q_W \, \Delta z}{M'_E} + \frac{\bar{J} \, q_E \, \Delta z}{M_E} \qquad \bar{J} = \frac{J_o + J_u}{2} \qquad s = \sum \Delta s
+$$
+
+#### Einflussfaktor unter dem Punkt K
+
+Starres Fundament: gerechnet wird im kennzeichnenden Punkt K – dort setzt sich die schlaffe Last so stark, wie sich das starre Fundament im Mittel setzt.
+
+**Distance des Punktes K à l’angle, le long de L** *(chap. 8.10, figure 8.15)*
+
+$$
+x_K = 0.13 \cdot L = 0.13 \cdot 2.5\,\mathrm{m} = 0.33\,\mathrm{m}
+$$
+
+**Distance des Punktes K à l’angle, le long de B** *(chap. 8.10, figure 8.15)*
+
+$$
+y_K = 0.13 \cdot B = 0.13 \cdot 2\,\mathrm{m} = 0.26\,\mathrm{m}
+$$
+
+**Einflussfaktor nach Boussinesq in der Tiefe z: die vier Rechtecke, die sich im Punkt treffen** *(chap. 3.7, figure 3.15; annexe, tableau A1)*
+
+$$
+\begin{aligned} J &= J_E(x, y) + J_E(L - x, y) + J_E(x, B - y) + J_E(L - x, B - y) \\ J_E(a, b) &= \frac{1}{2\pi} \left[\arctan\frac{a \, b}{z \, R} + \frac{a \, b \, z}{R} \left(\frac{1}{a^2 + z^2} + \frac{1}{b^2 + z^2}\right)\right] \qquad R = \sqrt{a^2 + b^2 + z^2} \end{aligned}
+$$
+
+#### Sous-couches
+
+Jede Schicht in gleich dicke Teilschichten von höchstens Δz\_max = 0.5 m; J an Ober- und Unterkante, gemittelt (Kap. 8.3, Tabelle 8.4). z ab der Sohle.
+
+**Setzung je Teilschicht**
+
+| Couche | $z_o\ [\mathrm{m}]$ | $z_u\ [\mathrm{m}]$ | $J_o$ | $J_u$ | $\bar{J}$ | $\Delta s_W\ [\mathrm{mm}]$ | $\Delta s_E\ [\mathrm{mm}]$ |
+| :--- | ---: | ---: | ---: | ---: | ---: | ---: | ---: |
+| Kies, sandig | $0.00$ | $0.50$ | $1.000$ | $0.654$ | $0.827$ | $0.06$ | $1.35$ |
+| Kies, sandig | $0.50$ | $1.00$ | $0.654$ | $0.438$ | $0.546$ | $0.04$ | $0.89$ |
+| Kies, sandig | $1.00$ | $1.50$ | $0.438$ | $0.332$ | $0.385$ | $0.03$ | $0.63$ |
+| Kies, sandig | $1.50$ | $2.00$ | $0.332$ | $0.260$ | $0.296$ | $0.02$ | $0.48$ |
+| Silt, tonig | $2.00$ | $2.50$ | $0.260$ | $0.206$ | $0.233$ | $0.06$ | $1.52$ |
+| Silt, tonig | $2.50$ | $3.00$ | $0.206$ | $0.166$ | $0.186$ | $0.05$ | $1.22$ |
+| Silt, tonig | $3.00$ | $3.50$ | $0.166$ | $0.135$ | $0.150$ | $0.04$ | $0.98$ |
+| Silt, tonig | $3.50$ | $4.00$ | $0.135$ | $0.111$ | $0.123$ | $0.03$ | $0.80$ |
+| Silt, tonig | $4.00$ | $4.50$ | $0.111$ | $0.093$ | $0.102$ | $0.03$ | $0.67$ |
+| Silt, tonig | $4.50$ | $5.00$ | $0.093$ | $0.078$ | $0.085$ | $0.02$ | $0.56$ |
+| Moräne | $5.00$ | $5.50$ | $0.078$ | $0.067$ | $0.072$ | $0.00$ | $0.07$ |
+| Moräne | $5.50$ | $6.00$ | $0.067$ | $0.057$ | $0.062$ | $0.00$ | $0.06$ |
+| Moräne | $6.00$ | $6.50$ | $0.057$ | $0.050$ | $0.054$ | $0.00$ | $0.05$ |
+| Moräne | $6.50$ | $7.00$ | $0.050$ | $0.044$ | $0.047$ | $0.00$ | $0.05$ |
+| Moräne | $7.00$ | $7.50$ | $0.044$ | $0.039$ | $0.041$ | $0.00$ | $0.04$ |
+| Moräne | $7.50$ | $8.00$ | $0.039$ | $0.034$ | $0.036$ | $0.00$ | $0.04$ |
+| Moräne | $8.00$ | $8.50$ | $0.034$ | $0.031$ | $0.032$ | $0.00$ | $0.03$ |
+| Moräne | $8.50$ | $9.00$ | $0.031$ | $0.028$ | $0.029$ | $0.00$ | $0.03$ |
+
+**Setzung je Schicht**
+
+| Couche | $z_o\ [\mathrm{m}]$ | $z_u\ [\mathrm{m}]$ | $M'_E\ [\mathrm{MN}/\mathrm{m}^{2}]$ | $M_E\ [\mathrm{MN}/\mathrm{m}^{2}]$ | $s_W\ [\mathrm{mm}]$ | $s_E\ [\mathrm{mm}]$ | $s\ [\mathrm{mm}]$ |
+| :--- | ---: | ---: | ---: | ---: | ---: | ---: | ---: |
+| Kies, sandig | $0.00$ | $2.00$ | $180.0$ | $60.0$ | $0.14$ | $3.36$ | $3.49$ |
+| Silt, tonig | $2.00$ | $5.00$ | $45.0$ | $15.0$ | $0.23$ | $5.75$ | $5.98$ |
+| Moräne | $5.00$ | $9.00$ | $250.0$ | $100.0$ | $0.02$ | $0.37$ | $0.38$ |
+
+Am Fuss der untersten Schicht, z = 9.00 m unter der Sohle, kommt noch J = 0.028 der Pressung an; darunter gilt der Baugrund als unzusammendrückbar (Kap. 8.4).
+
+#### Setzung gegen zulässige Setzung
+
+**Setzung aus Wiederbelastung** *(chap. 8.5)*
+
+$$
+s_W = \sum \Delta s_W = 0.4\,\mathrm{mm}
+$$
+
+**Setzung aus Erstbelastung** *(chap. 8.5)*
+
+$$
+s_E = \sum \Delta s_E = 9.5\,\mathrm{mm}
+$$
+
+**Tassement** *(chap. 8.2, 8.5)*
+
+$$
+s = s_W + s_E = 0.4\,\mathrm{mm} + 9.5\,\mathrm{mm} = 9.9\,\mathrm{mm}
+$$
+
+**Setzung gegen zulässige Setzung**
+
+$$
+s = 9.9\,\mathrm{mm} \quad \le \quad s_{zul} = 25\,\mathrm{mm}
+$$
+
+**Degré de conformité**
+
+$$
+\alpha_{eff,s} = \frac{s_{zul}}{s} = \frac{25\,\mathrm{mm}}{9.9\,\mathrm{mm}} = 2.54 \quad \Rightarrow \quad \text{satisfait}
+$$
+
+### Pieu : Pfahl Stütze
+
+**Diamètre du pieu** *(SIA 267:2013, 9.5.2.4.7)*
+
+$$
+D = 900\,\mathrm{mm}
+$$
+
+**Longueur du pieu**
+
+$$
+L = 12\,\mathrm{m}
+$$
+
+**Profondeur de la tête du pieu sous le terrain**
+
+$$
+t_K = 1.5\,\mathrm{m}
+$$
+
+**Profondeur du niveau de la nappe phréatique le plus haut sous le terrain** *(SIA 267:2013, 4.2.2.3)*
+
+$$
+t_w = 3\,\mathrm{m}
+$$
+
+**Facteur de conversion de la résistance externe** *(SIA 267:2013, 9.5.2.2.5, (48))*
+
+$$
+\eta_a = 0.7
+$$
+
+**Épaisseur de Couche 1**
+
+$$
+d_{1} = 2\,\mathrm{m}
+$$
+
+**Charge volumique de Couche 1**
+
+$$
+\gamma_{1} = 19\,\mathrm{kN}/\mathrm{m}^{3}
+$$
+
+**Angle de frottement interne de Couche 1, caractéristique**
+
+$$
+\varphi'_{k,1} = 30{}^{\circ}
+$$
+
+**Cohésion de Couche 1, caractéristique**
+
+$$
+c'_{k,1} = 0\,\mathrm{kPa}
+$$
+
+**Frottement latéral dans Couche 1, caractéristique**
+
+$$
+q_{s,k,1} = 0\,\mathrm{kPa}
+$$
+
+**Module de déformation de Couche 1, caractéristique**
+
+$$
+E_{s,k,1} = 10\,\mathrm{MN}/\mathrm{m}^{2}
+$$
+
+**Épaisseur de Couche 2**
+
+$$
+d_{2} = 6\,\mathrm{m}
+$$
+
+**Charge volumique de Couche 2**
+
+$$
+\gamma_{2} = 21\,\mathrm{kN}/\mathrm{m}^{3}
+$$
+
+**Angle de frottement interne de Couche 2, caractéristique**
+
+$$
+\varphi'_{k,2} = 34{}^{\circ}
+$$
+
+**Cohésion de Couche 2, caractéristique**
+
+$$
+c'_{k,2} = 0\,\mathrm{kPa}
+$$
+
+**Coefficient de pression des terres sur le fût dans Couche 2** *(chap. 12.5)*
+
+$$
+K_{2} = 0.44
+$$
+
+**Frottement pieu–sol dans Couche 2, comme part de φ'\_k** *(chap. 12.5)*
+
+$$
+k_{\delta,2} = 1
+$$
+
+**Module de déformation de Couche 2, caractéristique**
+
+$$
+E_{s,k,2} = 60\,\mathrm{MN}/\mathrm{m}^{2}
+$$
+
+**Épaisseur de Couche 3**
+
+$$
+d_{3} = 15\,\mathrm{m}
+$$
+
+**Charge volumique de Couche 3**
+
+$$
+\gamma_{3} = 22\,\mathrm{kN}/\mathrm{m}^{3}
+$$
+
+**Angle de frottement interne de Couche 3, caractéristique**
+
+$$
+\varphi'_{k,3} = 36{}^{\circ}
+$$
+
+**Cohésion de Couche 3, caractéristique**
+
+$$
+c'_{k,3} = 5\,\mathrm{kPa}
+$$
+
+**Coefficient de pression des terres sur le fût dans Couche 3** *(chap. 12.5)*
+
+$$
+K_{3} = 0.41
+$$
+
+**Frottement pieu–sol dans Couche 3, comme part de φ'\_k** *(chap. 12.5)*
+
+$$
+k_{\delta,3} = 1
+$$
+
+**Module de déformation de Couche 3, caractéristique**
+
+$$
+E_{s,k,3} = 120\,\mathrm{MN}/\mathrm{m}^{2}
+$$
+
+**Raumlast des Grundwassers, «Wasser»**
+
+$$
+\gamma_w = \gamma_{fl} = 10\,\mathrm{kN}/\mathrm{m}^{3}
+$$
+
+### Résistance externe
+
+#### Fût
+
+**Umfang des Pfahls**
+
+$$
+U = \pi \cdot D = \pi \cdot 900\,\mathrm{mm} = 2.827\,\mathrm{m}
+$$
+
+**Wirksame Spannung aus dem Gewicht des Bodens darüber** *(chap. 12.5)*
+
+$$
+\sigma'_v(z) = \sum \gamma_i \, t_i - u(z) \qquad u(z) = \gamma_w \cdot \max\left(0;\ z - t_w\right)
+$$
+
+**Mantelreibung drainiert, σ'\_v in der Mitte des Stücks** *(chap. 12.5)*
+
+$$
+q_{s,k} = K \cdot \sigma'_v \cdot \tan\delta \qquad \delta = k_{\delta} \cdot \varphi'_k
+$$
+
+Le fût s’étend de la tête à 1.50 m jusqu’au pied à 13.50 m sous le terrain ; un tronçon par couche, divisé au niveau de la nappe phréatique. Au-dessus de la tête, le sol n’agit que comme surcharge.
+
+**Mantelreibung je Stück**
+
+| Couche | $z_o\ [\mathrm{m}]$ | $z_u\ [\mathrm{m}]$ | $h\ [\mathrm{m}]$ | $\sigma'_v\ [\mathrm{kPa}]$ | $q_{s,k}\ [\mathrm{kPa}]$ | $h \cdot q_{s,k}\ [\mathrm{kN/m}]$ |
+| :--- | ---: | ---: | ---: | ---: | ---: | ---: |
+| 1: Auffüllung | $1.50$ | $2.00$ | $0.50$ | – | $0.0$ | $0.0$ |
+| 2: Kies, sandig | $2.00$ | $3.00$ | $1.00$ | $48.5$ | $14.4$ | $14.4$ |
+| 2: Kies, sandig | $3.00$ | $8.00$ | $5.00$ | $86.5$ | $25.7$ | $128.4$ |
+| 3: Moräne | $8.00$ | $13.50$ | $5.50$ | $147.0$ | $43.8$ | $240.8$ |
+
+**Mantelwiderstand** *(chap. 12.5; SIA 267:2013, 9.4.4.1.1)*
+
+$$
+R_{s,k} = U \cdot \sum h \, q_{s,k} = 2.827\,\mathrm{m} \cdot 383.6\,\mathrm{kN}/\mathrm{m} = 1085\,\mathrm{kN}
+$$
+
+#### Pied
+
+**Fläche des Fusses**
+
+$$
+A_b = \frac{\pi \cdot D^{2}}{4} = \frac{\pi \cdot \left(900\,\mathrm{mm}\right)^{2}}{4} = 0.636\,\mathrm{m}^{2}
+$$
+
+Der Fuss steht in 13.50 m unter Terrain in Schicht 3, Moräne; sie reicht noch 9.50 m tiefer.
+
+> **Hypothèse:** La couche sous le pied est assez épaisse pour que le pied ne la poinçonne pas – la condition préalable de la résistance de pointe (Kap. 12.5).
+
+Örtliches Abscheren: bis der Boden am Fuss ganz bricht, müsste sich der Pfahl stark setzen. Darum zählen nur 2/3 von φ'\_k und c'\_k (Kap. 9.2.7, 12.5).
+
+> **Hypothèse:** Le livre ne prévoit ensuite aucune sécurité supplémentaire sur la résistance de pointe ; ici, η\_a et γ\_M,a de la norme s’appliquent malgré tout. X est lu avec φ'\_k, et non avec 2/3 de celui-ci – les deux par défaut, non vérifiés dans la norme.
+
+**Reibungswinkel für örtliches Abscheren** *(chap. 9.2.7, 12.5)*
+
+$$
+\varphi^{*} = \tfrac{2}{3} \cdot \varphi'_{k,3} = \tfrac{2}{3} \cdot 36{}^{\circ} = 24{}^{\circ}
+$$
+
+**Kohäsion für örtliches Abscheren** *(chap. 9.2.7, 12.5)*
+
+$$
+c^{*} = \tfrac{2}{3} \cdot c'_{k,3} = \tfrac{2}{3} \cdot 5\,\mathrm{kPa} = 3.3\,\mathrm{kPa}
+$$
+
+**Tragfähigkeitsfaktor der seitlichen Auflast** *(chap. 9.2.6)*
+
+$$
+N_q = e^{\pi \tan \varphi^{*}} \cdot \tan^{2}\left(45^\circ + \frac{\varphi^{*}}{2}\right) = e^{\pi \tan 24{}^{\circ}} \cdot \tan^{2}\left(45^\circ + \frac{24{}^{\circ}}{2}\right) = 9.6
+$$
+
+**Tragfähigkeitsfaktor der Kohäsion** *(chap. 9.2.6)*
+
+$$
+N_c = \frac{N_q - 1}{\tan \varphi^{*}} = \frac{9.6 - 1}{\tan 24{}^{\circ}} = 19.32
+$$
+
+**Einbindung in die Schicht am Fuss** *(chap. 12.4, figure 12.3)*
+
+$$
+h = z_F - z_{o,3} = 13.5\,\mathrm{m} - 8\,\mathrm{m} = 5.5\,\mathrm{m}
+$$
+
+**Form- und Tiefenfaktor, abgelesen nach φ'\_k und h/D** *(chap. 12.5, figure 12.4)*
+
+$$
+X = X\left(\varphi'_{k,3}, \tfrac{h}{D}\right) = X\left(36{}^{\circ}, \tfrac{5.5\,\mathrm{m}}{900\,\mathrm{mm}}\right) = 2.63
+$$
+
+**Wirksame Spannung am Fuss** *(chap. 12.5)*
+
+$$
+\sigma'_{v,F} = \sum \gamma_i \, t_i - u = 180\,\mathrm{kPa}
+$$
+
+**Spitzendruck, drainiert** *(chap. 12.5, figure 12.4)*
+
+$$
+\begin{aligned}
+  q_{b,k} &= \left(c^{*} \cdot N_c + \sigma'_{v,F} \cdot N_q\right) \cdot X \\
+  &= \left(3.3\,\mathrm{kPa} \cdot 19.32 + 180\,\mathrm{kPa} \cdot 9.6\right) \cdot 2.63 \\
+  &= 4714\,\mathrm{kPa}
+\end{aligned}
+$$
+
+**Spitzenwiderstand** *(chap. 12.5, figure 12.4; SIA 267:2013, 9.4.4.1.1)*
+
+$$
+R_{b,k} = A_b \cdot q_{b,k} = 0.636\,\mathrm{m}^{2} \cdot 4714\,\mathrm{kPa} = 2999\,\mathrm{kN}
+$$
+
+#### Charakteristischer äusserer Widerstand
+
+**Äusserer Widerstand auf Druck, charakteristisch** *(SIA 267:2013, 9.4.4.1.1, (41); 9.4.4.1.6)*
+
+$$
+R_{a,k} = R_{b,k} + R_{s,k} = 2999\,\mathrm{kN} + 1085\,\mathrm{kN} = 4084\,\mathrm{kN}
+$$
+
+**Äusserer Widerstand auf Zug, charakteristisch: nur der Mantel** *(SIA 267:2013, 9.4.4.1.1)*
+
+$$
+R_{a,k,Z} = R_{s,k} = 1085\,\mathrm{kN}
+$$
+
+> **Hypothèse:** Auf Zug trägt nur der Mantel, mit derselben Mantelreibung wie auf Druck – nach Vorgabe, nicht nachgeschlagen. Ein Zugpfahl muss die Zugkraft über seine ganze Länge tragen (SIA 267:2013, 9.5.3.4.2).
+
+#### Bemessungswert auf Druck
+
+> **Hypothèse:** η\_a est la valeur limite pour « Calcul ». La valeur limite s’applique si R\_a,k est déterminée de façon très fiable ; sinon, η\_a est plus petit (SIA 267:2013, 9.5.2.2.6).
+
+**Coefficient de résistance en compression** *(SIA 267:2013, 9.5.2.2.4, (43))*
+
+$$
+\gamma_{M,a} = 1.3
+$$
+
+**Résistance externe en compression, valeur de dimensionnement** *(SIA 267:2013, 9.5.2.2.1, (42))*
+
+$$
+R_{a,d} = \frac{\eta_a \cdot R_{a,k}}{\gamma_{M,a}} = \frac{0.7 \cdot 4084\,\mathrm{kN}}{1.3} = 2199\,\mathrm{kN}
+$$
+
+#### Bemessungswert auf Zug
+
+**Coefficient de résistance en traction** *(SIA 267:2013, 9.5.2.2.4, (44))*
+
+$$
+\gamma_{M,a} = 1.6
+$$
+
+**Résistance externe en traction, valeur de dimensionnement** *(SIA 267:2013, 9.5.2.2.1, (42))*
+
+$$
+R_{a,d,Z} = \frac{\eta_a \cdot R_{a,k,Z}}{\gamma_{M,a}} = \frac{0.7 \cdot 1085\,\mathrm{kN}}{1.6} = 475\,\mathrm{kN}
+$$
+
+#### Äusserer Widerstand – Tragsicherheit
+
+**Einwirkung gegen Widerstand auf Druck**
+
+$$
+N_{Ed} = 2000\,\mathrm{kN} \quad \le \quad R_{a,d} = 2199\,\mathrm{kN}
+$$
+
+**Degré de conformité**
+
+$$
+\alpha_{eff,a,\text{Tragsicherheit}} = \frac{R_{a,d}}{N_{Ed}} = \frac{2199\,\mathrm{kN}}{2000\,\mathrm{kN}} = 1.10 \quad \Rightarrow \quad \text{satisfait}
+$$
+
+**Nombre de barres longitudinales**
+
+$$
+n = 12
+$$
+
+**Diamètre des barres longitudinales**
+
+$$
+\varnothing_l = 20\,\mathrm{mm}
+$$
+
+**Enrobage de la spirale**
+
+$$
+c = 75\,\mathrm{mm}
+$$
+
+**Diamètre de la spirale**
+
+$$
+\varnothing_w = 10\,\mathrm{mm}
+$$
+
+**Pas de la spirale** *(SIA 267:2013, 9.6.3.2.4)*
+
+$$
+s_w = 150\,\mathrm{mm}
+$$
+
+**Facteur de conversion de la résistance interne** *(SIA 267:2013, 9.5.2.4.4, (51); 9.5.2.4.9)*
+
+$$
+\eta_i = 0.8
+$$
+
+### Résistance interne
+
+Einzugeben ist der kleinste Querschnitt längs des Pfahls (SIA 267:2013, 9.5.2.4.5).
+
+#### Section
+
+**Fläche des Pfahlquerschnitts** *(SIA 267:2013, 9.5.2.4.7)*
+
+$$
+A_c = \frac{\pi \cdot D^{2}}{4} = \frac{\pi \cdot \left(900\,\mathrm{mm}\right)^{2}}{4} = 636173\,\mathrm{mm}^{2}
+$$
+
+**Fläche der Längsbewehrung**
+
+$$
+A_s = n \cdot \frac{\pi \cdot \varnothing_l^{2}}{4} = 12 \cdot \frac{\pi \cdot \left(20\,\mathrm{mm}\right)^{2}}{4} = 3770\,\mathrm{mm}^{2}
+$$
+
+**Radius des Kreises, auf dem die Längsstäbe liegen**
+
+$$
+r_s = \frac{D}{2} - c - \varnothing_w - \frac{\varnothing_l}{2} = \frac{900\,\mathrm{mm}}{2} - 75\,\mathrm{mm} - 10\,\mathrm{mm} - \frac{20\,\mathrm{mm}}{2} = 355\,\mathrm{mm}
+$$
+
+Die 12 Stäbe liegen gleichmässig auf diesem Kreis; sie verdrängen den Beton, in dem sie liegen.
+
+**Werkstoffgesetz C30/37, Bemessungswerte: Beiwert der Parabel** *(SIA 262:2025, 4.2.1.6, (27); borne inférieure 1 par défaut)*
+
+$$
+k_{\sigma} = \max\left(1;\ \frac{E_{cm}}{400 \cdot f_{cd}}\right) = \max\left(1;\ \frac{33620\,\mathrm{N}/\mathrm{mm}^{2}}{400 \cdot 20\,\mathrm{N}/\mathrm{mm}^{2}}\right) = 4.2
+$$
+
+**Werkstoffgesetz C30/37, Bemessungswerte: Beton, Parabel-Rechteck** *(SIA 262:2025, 4.2.1.5, figure 12; 4.2.1.6, (27))*
+
+$$
+\sigma_c(\varepsilon_c) = \begin{cases} -f_{cd} \cdot \dfrac{k_\sigma\,\eta - \eta^2}{1 + (k_\sigma - 2)\,\eta} & 0 \le |\varepsilon_c| \le \varepsilon_{c1d},\ \eta = \dfrac{|\varepsilon_c|}{\varepsilon_{c1d}} \\[2ex] -f_{cd} & \varepsilon_{c1d} < |\varepsilon_c| \le \varepsilon_{c2d} \\[1ex] 0 & |\varepsilon_c| > \varepsilon_{c2d} \quad (\text{au-delà de la déformation spécifique ultime en compression}) \\[1ex] 0 & \varepsilon_c > 0 \quad (\text{traction, fissuré}) \end{cases}
+$$
+
+**Werkstoffgesetz C30/37, Bemessungswerte: Werte des Betons**
+
+$$
+f_{cd} = 20\,\mathrm{N}/\mathrm{mm}^{2} \quad \varepsilon_{c1d} = 2\,\text{‰} \quad \varepsilon_{c2d} = 3.5\,\text{‰}
+$$
+
+**Werkstoffgesetz B500B, Bemessungswerte: Stahl, bilinear** *(SIA 262:2025, 4.2.2.2, figure 16; 4.2.2.5)*
+
+$$
+\sigma_s(\varepsilon_s) = \begin{cases} \min(E_s\,\varepsilon_s;\ f_{yd}) & 0 \le \varepsilon_s \le \varepsilon_{ud} \\[1ex] \max(E_s\,\varepsilon_s;\ -f_{yd}^{-}) & -\varepsilon_{ud} \le \varepsilon_s < 0 \\[1ex] 0 & |\varepsilon_s| > \varepsilon_{ud} \quad (\text{au-delà de l’allongement à la rupture}) \end{cases}
+$$
+
+**Werkstoffgesetz B500B, Bemessungswerte: Werte des Stahls**
+
+$$
+f_{yd} = 435\,\mathrm{N}/\mathrm{mm}^{2} \quad f_{yd}^{-} = 435\,\mathrm{N}/\mathrm{mm}^{2} \quad E_s = 200000\,\mathrm{N}/\mathrm{mm}^{2} \quad \varepsilon_{ud} = 4.5\,\%
+$$
+
+#### Materialwiderstand auf Druck
+
+**Dehnung im Bruchzustand auf Druck, über den Querschnitt gleich**
+
+$$
+\varepsilon = -2\,\text{‰}
+$$
+
+**Contrainte dans l’acier en Compression, en valeur absolue**
+
+$$
+\sigma_s = 400\,\mathrm{N}/\mathrm{mm}^{2}
+$$
+
+**Spannung im Beton auf Druck, als Betrag**
+
+$$
+\sigma_c = 20\,\mathrm{N}/\mathrm{mm}^{2}
+$$
+
+**Materialwiderstand auf Druck: Beton ohne die Stäbe, dazu die Stäbe** *(SIA 267:2013, 9.5.2.4.2)*
+
+$$
+\begin{aligned}
+  R_{mat,d} &= \left(A_c - A_s\right) \cdot \sigma_c + A_s \cdot \sigma_s \\
+  &= \left(636173\,\mathrm{mm}^{2} - 3770\,\mathrm{mm}^{2}\right) \cdot 20\,\mathrm{N}/\mathrm{mm}^{2} + 3770\,\mathrm{mm}^{2} \cdot 400\,\mathrm{N}/\mathrm{mm}^{2} \\
+  &= 14156\,\mathrm{kN}
+\end{aligned}
+$$
+
+#### Materialwiderstand auf Zug
+
+**Dehnung im Bruchzustand auf Zug, über den Querschnitt gleich**
+
+$$
+\varepsilon = 45\,\text{‰}
+$$
+
+**Contrainte dans l’acier en Zug, en valeur absolue**
+
+$$
+\sigma_s = 435\,\mathrm{N}/\mathrm{mm}^{2}
+$$
+
+Auf Zug trägt der Beton nichts.
+
+**Materialwiderstand auf Zug: nur der Stahl** *(SIA 267:2013, 9.5.2.4.2)*
+
+$$
+R_{mat,d,Z} = A_s \cdot \sigma_s = 3770\,\mathrm{mm}^{2} \cdot 435\,\mathrm{N}/\mathrm{mm}^{2} = 1639\,\mathrm{kN}
+$$
+
+#### Valeur de dimensionnement
+
+**Résistance interne en Compression, valeur de dimensionnement** *(SIA 267:2013, 9.5.2.4.1, (50))*
+
+$$
+R_{i,d} = \eta_i \cdot R_{mat,d} = 0.8 \cdot 14156\,\mathrm{kN} = 11325\,\mathrm{kN}
+$$
+
+**Résistance interne en Zug, valeur de dimensionnement** *(SIA 267:2013, 9.5.2.4.1, (50))*
+
+$$
+R_{i,d,Z} = \eta_i \cdot R_{mat,d,Z} = 0.8 \cdot 1639\,\mathrm{kN} = 1311\,\mathrm{kN}
+$$
+
+> **Remarque:** Le flambage n’est pas vérifié. Un pieu élancé, pas ou peu tenu latéralement par le sol – dans un sol très mou, libre au-dessus du terrain –, peut flamber (SIA 267:2013, 9.5.1.1).
+
+#### Innerer Widerstand – Tragsicherheit
+
+**Einwirkung gegen Widerstand auf Druck**
+
+$$
+N_{Ed} = 2000\,\mathrm{kN} \quad \le \quad R_{i,d} = 11325\,\mathrm{kN}
+$$
+
+**Degré de conformité**
+
+$$
+\alpha_{eff,i,\text{Tragsicherheit}} = \frac{R_{i,d}}{N_{Ed}} = \frac{11325\,\mathrm{kN}}{2000\,\mathrm{kN}} = 5.66 \quad \Rightarrow \quad \text{satisfait}
+$$
+
+**Facteur de conversion de la résistance externe transversale** *(SIA 267:2013, 9.5.2.3.2; 9.5.2.2.5, (48))*
+
+$$
+\eta_{a,tr} = 0.7
+$$
+
+**Profondeur sous le terrain jusqu’à laquelle l’appui élastique transversal croît depuis zéro** *(SIA 267:2013, 9.5.4.5)*
+
+$$
+t_{red} = 2\,\mathrm{m}
+$$
+
+### Rigidité
+
+#### Section
+
+> **Hypothèse:** Le béton non fissuré et sans l’armature, avec E\_cm – par défaut, non vérifié dans la norme. Fissuré, le pieu est plus souple : les déplacements augmentent, les moments diminuent un peu.
+
+**Dehnsteifigkeit des Pfahls**
+
+$$
+EA = E_{cm} \cdot \frac{\pi \cdot D^{2}}{4} = 33620\,\mathrm{N}/\mathrm{mm}^{2} \cdot \frac{\pi \cdot \left(900\,\mathrm{mm}\right)^{2}}{4} = 21388\,\mathrm{MN}
+$$
+
+**Biegesteifigkeit des Pfahls**
+
+$$
+EI = E_{cm} \cdot \frac{\pi \cdot D^{4}}{64} = 33620\,\mathrm{N}/\mathrm{mm}^{2} \cdot \frac{\pi \cdot \left(900\,\mathrm{mm}\right)^{4}}{64} = 1082.8\,\mathrm{MNm}^{2}
+$$
+
+#### Appui élastique
+
+**Feder am Mantel je Meter Pfahl, für Bohrpfähle** *(chap. 12.8, figure 12.9)*
+
+$$
+k_l = B \cdot \pi \cdot D \qquad B = 0.42 \cdot E_{s,k}
+$$
+
+**Bettung quer, je Meter Pfahl** *(SIA 267:2013, 9.5.4.5, (53))*
+
+$$
+k_s = \frac{E_{s,k}}{D} \qquad k_s \cdot D = E_{s,k}
+$$
+
+**Bettung quer nahe dem Terrain abgemindert, z ab Terrain** *(SIA 267:2013, 9.5.4.5)*
+
+$$
+k_s(z) = k_s \cdot \min\left(1;\ \frac{z}{t_{red}}\right)
+$$
+
+> **Hypothèse:** La norme ne dit pas comment l’appui élastique diminue près du terrain ; ici, linéaire de zéro au terrain jusqu’à la pleine valeur en t\_red – par défaut, non vérifié dans la norme. À la surface, le sol ne retient pas le pieu (Kap. 12.10, Bild 12.14).
+
+**Federn je Schicht, charakteristisch, ohne Abminderung**
+
+| Couche | $z_o\ [\mathrm{m}]$ | $z_u\ [\mathrm{m}]$ | $E_{s,k}\ [\mathrm{MN/m^2}]$ | $k_l\ [\mathrm{MN/m^2}]$ | $k_s\ [\mathrm{MN/m^3}]$ |
+| :--- | ---: | ---: | ---: | ---: | ---: |
+| 1: Auffüllung | $1.50$ | $2.00$ | $10$ | $0.0$ | $11.1$ |
+| 2: Kies, sandig | $2.00$ | $8.00$ | $60$ | $71.3$ | $66.7$ |
+| 3: Moräne | $8.00$ | $13.50$ | $120$ | $142.5$ | $133.3$ |
+
+Couche 1 : le frottement latéral est saisi nul, le fût n’y porte pas – pas de ressort axial non plus. Cassan ne compte que la couche dans laquelle le pieu porte (Kap. 12.8, fig. 12.9).
+
+**Feder am Fuss, in Schicht 3: A\_b · R / D mit R = 4.5 · E\_s,k** *(chap. 12.8, figure 12.9)*
+
+$$
+K_b = \frac{\pi \cdot D \cdot 4.5 \cdot E_{s,k,3}}{4} = \frac{\pi \cdot 900\,\mathrm{mm} \cdot 4.5 \cdot 120\,\mathrm{MN}/\mathrm{m}^{2}}{4} = 381.7\,\mathrm{MN}/\mathrm{m}
+$$
+
+Der Fuss drückt nur: auf Zug hat er keine Feder.
+
+#### Federn am Kopf
+
+**Gebetteter Stab: längs die Setzung w, quer die Verschiebung y** *(chap. 12.8, figure 12.9; chap. 12.10, figure 12.14)*
+
+$$
+EA \cdot w'' = k_l \cdot w \qquad EI \cdot y'''' = -k_s \cdot D \cdot y
+$$
+
+Gelöst mit finiten Elementen: Knoten an jeder Grenze einer Schicht und bei t\_red, dazwischen gleich weit, längs mit linearem, quer mit kubischem Ansatz; die abgeminderte Bettung wächst in jedem Element linear. Mit dem charakteristischen Verformungsmodul (SIA 267:2013, 5.3.2.8), unter einer Probelast von 1 MN am Kopf – das System ist linear, jede Last gibt dieselbe Feder.
+
+**Länge der Elemente, höchstens**
+
+$$
+\Delta z = 0.1\,\mathrm{m}
+$$
+
+**Tassement de la tête sous 1 MN Compression**
+
+$$
+w_0 = 0.913\,\mathrm{mm}
+$$
+
+**Ressort axial en Compression** *(chap. 12.8, figure 12.9)*
+
+$$
+k_v = \frac{1\,\mathrm{MN}}{w_0} = \frac{1\,\mathrm{MN}}{0.913\,\mathrm{mm}} = 1095\,\mathrm{MN}/\mathrm{m}
+$$
+
+**Tassement de la tête sous 1 MN Zug**
+
+$$
+w_{0,Z} = 1.069\,\mathrm{mm}
+$$
+
+**Ressort axial en Zug** *(chap. 12.8, figure 12.9)*
+
+$$
+k_{v,Z} = \frac{1\,\mathrm{MN}}{w_{0,Z}} = \frac{1\,\mathrm{MN}}{1.069\,\mathrm{mm}} = 936\,\mathrm{MN}/\mathrm{m}
+$$
+
+**Verschiebung des frei drehbaren Kopfs unter H = 1 MN**
+
+$$
+y_0 = 15.092\,\mathrm{mm}
+$$
+
+**Ressort transversal, tête libre de tourner** *(chap. 12.10, figure 12.14)*
+
+$$
+k_h = \frac{1\,\mathrm{MN}}{y_0} = \frac{1\,\mathrm{MN}}{15.092\,\mathrm{mm}} = 66.26\,\mathrm{MN}/\mathrm{m}
+$$
+
+**Verschiebung des eingespannten Kopfs unter H = 1 MN**
+
+$$
+y_{0,E} = 6.67\,\mathrm{mm}
+$$
+
+**Moment am eingespannten Kopf unter H = 1 MN**
+
+$$
+M_{0,E} = -1.663\,\mathrm{MNm}
+$$
+
+**Ressort transversal, tête encastrée** *(chap. 12.10, figure 12.14)*
+
+$$
+K_{HH} = \frac{1\,\mathrm{MN}}{y_{0,E}} = \frac{1\,\mathrm{MN}}{6.67\,\mathrm{mm}} = 149.93\,\mathrm{MN}/\mathrm{m}
+$$
+
+**Kopplung: das Moment am eingespannten Kopf je Verschiebung** *(chap. 12.10, figure 12.14)*
+
+$$
+K_{HM} = \frac{M_{0,E}}{y_{0,E}} = \frac{-1.663\,\mathrm{MNm}}{6.67\,\mathrm{mm}} = -249.35\,\mathrm{MN}
+$$
+
+**Drehfeder, Kopf nicht verschoben: aus k\_h = K\_HH − K\_HM² / K\_MM**
+
+$$
+K_{MM} = \frac{K_{HM}^{2}}{K_{HH} - k_h} = \frac{\left(-249.35\,\mathrm{MN}\right)^{2}}{149.93\,\mathrm{MN}/\mathrm{m} - 66.26\,\mathrm{MN}/\mathrm{m}} = 743.14\,\mathrm{MNm}/\mathrm{rad}
+$$
+
+K\_HH, K\_HM und K\_MM bilden die Steifigkeitsmatrix des Kopfs: H = K\_HH · y + K\_HM · θ, M = K\_HM · y + K\_MM · θ. Das Moment dreht wie H, wenn es über dem Kopf angreift; K\_HM ist darum negativ.
+
+#### Verformungen und Schnittkräfte je Kombination
+
+**Verformungsmodul der Tragsicherheit: hier führt zu wenig Steifigkeit zum Versagen** *(SIA 267:2013, 5.3.2.5)*
+
+$$
+E_{s,d} = \frac{E_{s,k}}{\gamma_E} \qquad \gamma_E = 1.5
+$$
+
+> **Hypothèse:** γ\_E = 1.5 est la plus petite valeur admise par la norme ; elle exige de la fixer au cas par cas – par défaut, non vérifié dans la norme.
+
+> **Hypothèse:** Axial et transversal séparés : l’effort normal n’amplifie pas la flexion. Si l’effet ne croît pas en proportion de la charge, par exemple par des effets du second ordre, la norme exige une étude spécifique (SIA 267:2013, 9.5.3.4.3) – ici par défaut, non vérifié dans la norme, sans elle.
+
+**Längs: Setzung des Kopfs und Kraft am Fuss**
+
+| Combinaison | $N_{Ed}\ [\mathrm{kN}]$ | $w_0\ [\mathrm{mm}]$ | $N_b\ [\mathrm{kN}]$ |
+| :--- | ---: | ---: | ---: |
+| Tragsicherheit | $2000$ | $2.46$ | $436$ |
+
+**Quer: am Kopf und die grössten Werte über die Tiefe, z ab Terrain**
+
+| Combinaison | $H_{Ed}\ [\mathrm{kN}]$ | $M_{Ed}\ [\mathrm{kNm}]$ | $y_0\ [\mathrm{mm}]$ | $\theta_0\ [\mathrm{mrad}]$ | $M_{max}\ [\mathrm{kNm}]$ | $z\ [\mathrm{m}]$ | $\vert V\vert _{max}\ [\mathrm{kN}]$ | $\vert p\vert _{max}\ [\mathrm{kN/m^2}]$ |
+| :--- | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: |
+| Tragsicherheit | $100.0$ | $0.0$ | $1.99$ | $0.60$ | $132.6$ | $4.10$ | $100.0$ | $75$ |
+
+### Résistance externe transversale
+
+#### Butée
+
+**Erddruck drainiert, vorne passiv und hinten aktiv: wirksame Spannungen, ohne Reibung am Pfahl** *(chap. 9.3.5)*
+
+$$
+e_p = K_p \cdot \sigma'_v + 2 \cdot c' \cdot \sqrt{K_p} \qquad e_a = \frac{\sigma'_v}{K_p} - \frac{2 \cdot c'}{\sqrt{K_p}} \qquad K_p = \frac{1 + \sin\varphi'}{1 - \sin\varphi'}
+$$
+
+**Erdwiderstand je Meter Pfahl: vor dem schmalen Pfahl auf der dreifachen Breite** *(chap. 10.8)*
+
+$$
+p_{E,k} = b' \cdot \left(e_p - \max\left(0;\ e_a\right)\right) \qquad b' = 3 \cdot D
+$$
+
+> **Hypothèse:** À l’arrière, le sol pousse activement là où e\_a est positif, sinon un vide s’ouvre ; les deux pressions agissent sur 3 · D – par défaut, non vérifié dans la norme. Le livre indique cette largeur pour la pression passive devant une poutre étroite. Ainsi, en conditions non drainées, σ\_v s’annule entre l’avant et l’arrière, et p\_E,k ne croît pas sans limite avec la profondeur.
+
+**Erdwiderstand am Pfahl, charakteristisch, z ab Terrain – geteilt an den Schichten, am Wasser und wo e\_a null wird**
+
+| Couche | $z_o\ [\mathrm{m}]$ | $z_u\ [\mathrm{m}]$ | $p_{E,k,o}\ [\mathrm{kN/m}]$ | $p_{E,k,u}\ [\mathrm{kN/m}]$ |
+| :--- | ---: | ---: | ---: | ---: |
+| 1: Auffüllung | $1.50$ | $2.00$ | $205$ | $274$ |
+| 2: Kies, sandig | $2.00$ | $3.00$ | $334$ | $518$ |
+| 2: Kies, sandig | $3.00$ | $8.00$ | $518$ | $1002$ |
+| 3: Moräne | $8.00$ | $13.50$ | $1172$ | $1813$ |
+
+#### Brüche
+
+**Frei drehbarer Kopf: der ganze Pfahl um s\_r gedreht, oder ein Gelenk in s\_h; s ab Kopf, e = M\_Ed / H\_Ed** *(SIA 267:2013, 9.4.4.2.2)*
+
+$$
+H \cdot \left|s_r + e\right| = \int_0^L p_{E,k} \cdot \left|s - s_r\right| ds \qquad H \cdot \left|s_h + e\right| = M_R + \int_0^{s_h} p_{E,k} \cdot \left(s_h - s\right) ds
+$$
+
+**Der ganze Pfahl verschoben** *(SIA 267:2013, 9.4.4.2.2)*
+
+$$
+H = \int_0^L p_{E,k}\, ds
+$$
+
+Je Mechanismus leistet die Last dieselbe Arbeit, die Boden und Gelenke verzehren. s\_r und s\_h liegen dort, wo H am kleinsten wird, gesucht auf Knoten höchstens 1 cm auseinander; unter einem Gelenk steht der Pfahl still. Der kleinste Bruch ist R\_tr,k.
+
+> **Hypothèse:** Les mécanismes, usuels pour les pieux courts et longs, sont choisis par défaut, non vérifiés dans la norme : la norme exige seulement de déterminer R\_tr,k à partir de la butée et de la résistance interne. La résistance à la flexion y compte comme valeur caractéristique, multipliée par η\_i.
+
+> **Hypothèse:** γ\_M,a = 1.4 est, transversalement, en règle générale la plus petite valeur ; la norme demande de déterminer la valeur de dimensionnement au cas par cas. La réaction du sol est comparée à la butée avec les mêmes coefficients – les deux par défaut, non vérifiés dans la norme.
+
+#### Äusserer Widerstand quer – Tragsicherheit
+
+**Biegewiderstand des Pfahls im Bruch, mit f\_ck und f\_yk**
+
+| Position | $N\ [\mathrm{kN}]$ | $\eta_i \cdot M_{R,k}(N / \eta_i)\ [\mathrm{kNm}]$ |
+| :--- | ---: | ---: |
+| Tête | $2000$ | $1100.4$ |
+| Pied | $436$ | $687.5$ |
+
+**Biegewiderstand im Bruch, der kleinere: dazwischen ist er nicht kleiner, die Fläche der Widerstände ist konvex** *(SIA 267:2013, 9.4.4.2.2; 9.5.2.4.1, (50))*
+
+$$
+M_R = 687.5\,\mathrm{kNm}
+$$
+
+**Die Brüche an ihrer ungünstigsten Lage, s ab Kopf**
+
+| Rupture | $s\ [\mathrm{m}]$ | $H\ [\mathrm{kN}]$ |
+| :--- | ---: | ---: |
+| Rotation de tout le pieu | $9.35$ | $3761.5$ |
+| Articulation dans le pieu | $1.75$ | $677.9$ |
+| Déplacement de tout le pieu | – | $12555.0$ |
+
+**Der kleinste Bruch: Gelenk im Pfahl** *(SIA 267:2013, 9.4.4.2.2)*
+
+$$
+R_{tr,k} = 677.9\,\mathrm{kN}
+$$
+
+**Résistance externe transversale, valeur de dimensionnement** *(SIA 267:2013, 9.5.2.2.1, (42); 9.5.2.3.1, (49))*
+
+$$
+R_{tr,d} = \frac{\eta_{a,tr} \cdot R_{tr,k}}{\gamma_{M,a}} = \frac{0.7 \cdot 677.9\,\mathrm{kN}}{1.4} = 338.9\,\mathrm{kN}
+$$
+
+**Querkraft gegen Widerstand quer**
+
+$$
+H_{Ed} = 100\,\mathrm{kN} \quad \le \quad R_{tr,d} = 338.9\,\mathrm{kN}
+$$
+
+**Degré de conformité**
+
+$$
+\alpha_{eff,tr,\text{Tragsicherheit}} = \frac{R_{tr,d}}{H_{Ed}} = \frac{338.9\,\mathrm{kN}}{100\,\mathrm{kN}} = 3.39 \quad \Rightarrow \quad \text{satisfait}
+$$
+
+**Tiefe unter Terrain, wo die Bettungskraft dem Erdwiderstand am nächsten kommt**
+
+$$
+z = 2\,\mathrm{m}
+$$
+
+**Erdwiderstand dort, charakteristisch** *(chap. 10.8)*
+
+$$
+p_{E,k} = 274\,\mathrm{kN}/\mathrm{m}
+$$
+
+**Butée à cet endroit, valeur de dimensionnement** *(SIA 267:2013, 9.5.2.3.1, (49))*
+
+$$
+p_{E,d} = \frac{\eta_{a,tr} \cdot p_{E,k}}{\gamma_{M,a}} = \frac{0.7 \cdot 274\,\mathrm{kN}/\mathrm{m}}{1.4} = 137\,\mathrm{kN}/\mathrm{m}
+$$
+
+**Réaction du sol à cet endroit, d’après les profils avec E\_s,d** *(SIA 267:2013, 9.5.4.5)*
+
+$$
+q_d = 68\,\mathrm{kN}/\mathrm{m}
+$$
+
+**Bettungskraft gegen Erdwiderstand**
+
+$$
+q_d = 68\,\mathrm{kN}/\mathrm{m} \quad \le \quad p_{E,d} = 137\,\mathrm{kN}/\mathrm{m}
+$$
+
+**Degré de conformité**
+
+$$
+\alpha_{eff,E,\text{Tragsicherheit}} = \frac{p_{E,d}}{q_d} = \frac{137\,\mathrm{kN}/\mathrm{m}}{68\,\mathrm{kN}/\mathrm{m}} = 2.02 \quad \Rightarrow \quad \text{satisfait}
+$$
+
+### Innerer Widerstand quer
+
+#### Résistance à l’effort tranchant
+
+Der Pfahl trägt die Querkraft wie der Steg eines Balkens: schräge Druckdiagonalen im Beton, die Wendel als Zugglied, die Längsstäbe als Gurt.
+
+**Radius des Kreises, auf dem die Längsstäbe liegen – aus dem inneren Widerstand**
+
+$$
+r_s = 355\,\mathrm{mm}
+$$
+
+**Statische Höhe: bis zum Schwerpunkt der Stäbe in der gezogenen Hälfte** *(SIA 262:2025, 4.3.3.4.2)*
+
+$$
+d = \frac{D}{2} + \frac{2 \cdot r_s}{\pi} = \frac{900\,\mathrm{mm}}{2} + \frac{2 \cdot 355\,\mathrm{mm}}{\pi} = 676\,\mathrm{mm}
+$$
+
+**Hebelarm der inneren Kräfte** *(SIA 262:2025, 4.3.3.4.2)*
+
+$$
+z = 0.9 \cdot d = 0.9 \cdot 676\,\mathrm{mm} = 608.4\,\mathrm{mm}
+$$
+
+**Breite des Stegs: die Sehne des Kreises auf der Höhe des Druckgurts, die kleinste zwischen den Gurten**
+
+$$
+\begin{aligned}
+  b_w &= 2 \cdot \sqrt{\left(\frac{D}{2}\right)^{2} - \left(\frac{D}{2} - d + z\right)^{2}} \\
+  &= 2 \cdot \sqrt{\left(\frac{900\,\mathrm{mm}}{2}\right)^{2} - \left(\frac{900\,\mathrm{mm}}{2} - 676\,\mathrm{mm} + 608.4\,\mathrm{mm}\right)^{2}} \\
+  &= 474.4\,\mathrm{mm}
+\end{aligned}
+$$
+
+**Querschnitt der Wendel: sie kreuzt den Schnitt zweimal**
+
+$$
+A_{sw} = 2 \cdot \frac{\pi \cdot \varnothing_w^{2}}{4} = 2 \cdot \frac{\pi \cdot \left(10\,\mathrm{mm}\right)^{2}}{4} = 157\,\mathrm{mm}^{2}
+$$
+
+**Réduction de la résistance à la compression du béton dans les bielles de compression** *(SIA 262:2025, 4.2.1.7)*
+
+$$
+k_c = 0.55
+$$
+
+> **Hypothèse:** Par défaut, non vérifié dans la norme : la moitié de l’armature est tendue, les barres réparties uniformément sur le cercle ; b\_w est la corde à la hauteur de la membrure comprimée ; la spirale est faite de l’acier de l’armature longitudinale ; α\_min = 30° aussi en compression. L’effort tranchant compte à chaque profondeur, même là où SIA 262:2025, 4.3.3.4.1, permettrait près de la tête de prendre celui à la distance z · cot α.
+
+**Inclinaison des bielles de compression : en degrés entiers entre 30° et 45°, celle qui donne la résistance la plus grande** *(SIA 262:2025, 4.3.3.3.2, (42); SIA 262:2025, 4.3.3.3.3)*
+
+$$
+\alpha = 30{}^{\circ}
+$$
+
+**Widerstand der Wendel: 70 % senkrechter Bügel** *(SIA 262:2025, 4.3.3.4.3, (45); 4.3.3.4.4)*
+
+$$
+\begin{aligned}
+  V_{Rd,s} &= 0.7 \cdot \frac{A_{sw}}{s_w} \cdot z \cdot f_{yd} \cdot \cot \alpha \\
+  &= 0.7 \cdot \frac{157\,\mathrm{mm}^{2}}{150\,\mathrm{mm}} \cdot 608.4\,\mathrm{mm} \cdot 435\,\mathrm{N}/\mathrm{mm}^{2} \cdot \cot 30{}^{\circ} \\
+  &= 335.9\,\mathrm{kN}
+\end{aligned}
+$$
+
+**Widerstand der Druckdiagonalen** *(SIA 262:2025, 4.3.3.4.6, (47))*
+
+$$
+\begin{aligned}
+  V_{Rd,c} &= b_w \cdot z \cdot k_c \cdot f_{cd} \cdot \sin \alpha \cdot \cos \alpha \\
+  &= 474.4\,\mathrm{mm} \cdot 608.4\,\mathrm{mm} \cdot 0.55 \cdot 20\,\mathrm{N}/\mathrm{mm}^{2} \cdot \sin 30{}^{\circ} \cdot \cos 30{}^{\circ} \\
+  &= 1374.8\,\mathrm{kN}
+\end{aligned}
+$$
+
+**Résistance à l’effort tranchant** *(SIA 267:2013, 9.5.2.4.1, (50))*
+
+$$
+V_{Rd} = \eta_i \cdot \min\left[V_{Rd,s};\ V_{Rd,c}\right] = 0.8 \cdot \min\left[335.9\,\mathrm{kN};\ 1374.8\,\mathrm{kN}\right] = 268.7\,\mathrm{kN}
+$$
+
+#### Innerer Widerstand quer – Tragsicherheit
+
+**Biegewiderstand an Stützstellen der Normalkraft, dazwischen linear: er ist in N konkav, die Gerade liegt darunter**
+
+| $N_V\ [\mathrm{kN}]$ | $\eta_i \cdot M_{Rd}(N_V / \eta_i)\ [\mathrm{kNm}]$ |
+| ---: | ---: |
+| $436$ | $595.6$ |
+| $670$ | $658.0$ |
+| $903$ | $717.9$ |
+| $1136$ | $775.3$ |
+| $1370$ | $828.0$ |
+| $1603$ | $876.9$ |
+| $1836$ | $923.4$ |
+
+**Tiefe unter Terrain, wo das Moment dem Biegewiderstand am nächsten kommt**
+
+$$
+z = 4.3\,\mathrm{m}
+$$
+
+**Normalkraft dort, Druck positiv**
+
+$$
+N = 1747.1\,\mathrm{kN}
+$$
+
+**Effort tranchant à cet endroit, en valeur absolue**
+
+$$
+\left|V\right| = 4.6\,\mathrm{kN}
+$$
+
+**Längszugkraft aus der Querkraft, je zur Hälfte an beiden Gurten: ein Zug in der Achse** *(SIA 262:2025, 4.3.3.4.11, (51))*
+
+$$
+F_{tVd} = \left|V\right| \cdot \cot \alpha = 4.6\,\mathrm{kN} \cdot \cot 30{}^{\circ} = 8\,\mathrm{kN}
+$$
+
+**Normalkraft, mit der der Querschnitt biegt**
+
+$$
+N_V = N - F_{tVd} = 1747.1\,\mathrm{kN} - 8\,\mathrm{kN} = 1739.1\,\mathrm{kN}
+$$
+
+**Moment à cet endroit, en valeur absolue**
+
+$$
+\left|M\right| = 132.2\,\mathrm{kNm}
+$$
+
+**Biegewiderstand dort, η\_i · M\_Rd(N\_V / η\_i), zwischen den Stützstellen gelesen** *(SIA 267:2013, 9.5.2.4.1, (50))*
+
+$$
+M_{Rd} = 904\,\mathrm{kNm}
+$$
+
+**Moment gegen Biegewiderstand**
+
+$$
+\left|M\right| = 132.2\,\mathrm{kNm} \quad \le \quad M_{Rd} = 904\,\mathrm{kNm}
+$$
+
+**Degré de conformité**
+
+$$
+\alpha_{eff,M,\text{Tragsicherheit}} = \frac{M_{Rd}}{\left|M\right|} = \frac{904\,\mathrm{kNm}}{132.2\,\mathrm{kNm}} = 6.84 \quad \Rightarrow \quad \text{satisfait}
+$$
+
+**Tiefe unter Terrain, wo die Querkraft dem Widerstand am nächsten kommt**
+
+$$
+z = 1.5\,\mathrm{m}
+$$
+
+**Effort tranchant à cet endroit, en valeur absolue**
+
+$$
+\left|V\right| = 100\,\mathrm{kN}
+$$
+
+**Querkraft gegen Querkraftwiderstand**
+
+$$
+\left|V\right| = 100\,\mathrm{kN} \quad \le \quad V_{Rd} = 268.7\,\mathrm{kN}
+$$
+
+**Degré de conformité**
+
+$$
+\alpha_{eff,V,\text{Tragsicherheit}} = \frac{V_{Rd}}{\left|V\right|} = \frac{268.7\,\mathrm{kN}}{100\,\mathrm{kN}} = 2.69 \quad \Rightarrow \quad \text{satisfait}
+$$
+
+### Séisme : Wohnhaus
+
+**Coefficient de comportement en x** *(SIA 262:2025, 4.3.9; SIA 263:2013, 4.9.1)*
+
+$$
+q_x = 1.5
+$$
+
+**Coefficient de comportement en y** *(SIA 262:2025, 4.3.9; SIA 263:2013, 4.9.1)*
+
+$$
+q_y = 1.5
+$$
+
+**Hauteur de l’étage**
+
+$$
+h_{1} = 3\,\mathrm{m}
+$$
+
+**Charge permanente de l’étage** *(SIA 261:2020, 16.5.2.3)*
+
+$$
+G_{k,1} = 2500\,\mathrm{kN}
+$$
+
+**Charge utile de l’étage** *(SIA 261:2020, 16.5.2.3)*
+
+$$
+Q_{k,1} = 800\,\mathrm{kN}
+$$
+
+**Coefficient de la charge utile, quasi permanent** *(SIA 260:2013, annexe A, tableau 2)*
+
+$$
+\psi_{2,1} = 0.3
+$$
+
+**Part de la rigidité à la flexion non fissurée** *(SIA 261:2020, 16.5.5.2)*
+
+$$
+\eta_{EI,1} = 0.5
+$$
+
+**Hauteur de l’étage**
+
+$$
+h_{2} = 3\,\mathrm{m}
+$$
+
+**Charge permanente de l’étage** *(SIA 261:2020, 16.5.2.3)*
+
+$$
+G_{k,2} = 2500\,\mathrm{kN}
+$$
+
+**Charge utile de l’étage** *(SIA 261:2020, 16.5.2.3)*
+
+$$
+Q_{k,2} = 800\,\mathrm{kN}
+$$
+
+**Coefficient de la charge utile, quasi permanent** *(SIA 260:2013, annexe A, tableau 2)*
+
+$$
+\psi_{2,2} = 0.3
+$$
+
+**Part de la rigidité à la flexion non fissurée** *(SIA 261:2020, 16.5.5.2)*
+
+$$
+\eta_{EI,2} = 0.5
+$$
+
+**Hauteur de l’étage**
+
+$$
+h_{3} = 3\,\mathrm{m}
+$$
+
+**Charge permanente de l’étage** *(SIA 261:2020, 16.5.2.3)*
+
+$$
+G_{k,3} = 2500\,\mathrm{kN}
+$$
+
+**Charge utile de l’étage** *(SIA 261:2020, 16.5.2.3)*
+
+$$
+Q_{k,3} = 800\,\mathrm{kN}
+$$
+
+**Coefficient de la charge utile, quasi permanent** *(SIA 260:2013, annexe A, tableau 2)*
+
+$$
+\psi_{2,3} = 0.3
+$$
+
+**Part de la rigidité à la flexion non fissurée** *(SIA 261:2020, 16.5.5.2)*
+
+$$
+\eta_{EI,3} = 0.5
+$$
+
+**Hauteur de l’étage**
+
+$$
+h_{4} = 3\,\mathrm{m}
+$$
+
+**Charge permanente de l’étage** *(SIA 261:2020, 16.5.2.3)*
+
+$$
+G_{k,4} = 2000\,\mathrm{kN}
+$$
+
+**Charge utile de l’étage** *(SIA 261:2020, 16.5.2.3)*
+
+$$
+Q_{k,4} = 0\,\mathrm{kN}
+$$
+
+**Coefficient de la charge utile, quasi permanent** *(SIA 260:2013, annexe A, tableau 2)*
+
+$$
+\psi_{2,4} = 0.3
+$$
+
+**Part de la rigidité à la flexion non fissurée** *(SIA 261:2020, 16.5.5.2)*
+
+$$
+\eta_{EI,4} = 0.5
+$$
+
+#### Kern «Kern aus vier Wänden»
+
+4 getrennte Teile – Polygone, die keine Kante teilen: jeder zählt um seinen eigenen Schwerpunkt.
+
+**Trägheitsmomente des Kerns, je Teil um seinen Schwerpunkt** *(par défaut, non vérifié dans la norme)*
+
+$$
+I_y = \sum_k I_{y,k} \qquad I_z = \sum_k I_{z,k} \qquad I_{yz} = \sum_k I_{yz,k}
+$$
+
+**Teile des Kerns – Fläche und Schwerpunkt in der Zeichnung, die Trägheitsmomente um den eigenen Schwerpunkt**
+
+| Partie | Polygones | $A\ [\mathrm{m}^2]$ | $y_S\ [\mathrm{m}]$ | $z_S\ [\mathrm{m}]$ | $I_y\ [\mathrm{m}^4]$ | $I_z\ [\mathrm{m}^4]$ | $I_{yz}\ [\mathrm{m}^4]$ |
+| :--- | :--- | ---: | ---: | ---: | ---: | ---: | ---: |
+| 1 | Polygon 1 | $1.250$ | $6.000$ | $0.125$ | $0.0065$ | $2.6042$ | $0.0000$ |
+| 2 | Polygon 2 | $1.250$ | $6.000$ | $9.875$ | $0.0065$ | $2.6042$ | $0.0000$ |
+| 3 | Polygon 3 | $1.250$ | $0.125$ | $5.000$ | $2.6042$ | $0.0065$ | $0.0000$ |
+| 4 | Polygon 4 | $1.250$ | $11.875$ | $5.000$ | $2.6042$ | $0.0065$ | $0.0000$ |
+
+**Moment d’inertie autour de y du noyau « Kern aus vier Wänden »**
+
+$$
+I_y = 5.2214\,\mathrm{m}^{4}
+$$
+
+**Moment d’inertie autour de z du noyau « Kern aus vier Wänden »**
+
+$$
+I_z = 5.2214\,\mathrm{m}^{4}
+$$
+
+**Produit d’inertie du noyau « Kern aus vier Wänden »**
+
+$$
+I_{yz} = 0\,\mathrm{m}^{4}
+$$
+
+### Méthode des forces de remplacement
+
+#### Standort und Bauwerk
+
+**Erdbebenzone Z1b** *(SIA 261:2020, 16.2.1.2)*
+
+$$
+a_{gd} = 0.8\,\mathrm{m}/\mathrm{s}^{2}
+$$
+
+**Baugrundklasse C** *(SIA 261:2020, 16.2.2, tableau 24)*
+
+$$
+S = 1.45
+$$
+
+**Bauwerksklasse I** *(SIA 261:2020, 16.3, tableau 25)*
+
+$$
+\gamma_f = 1
+$$
+
+**Baugrundklasse C** *(SIA 261:2020, 16.2.2, tableau 24)*
+
+$$
+T_B = 0.1\,\mathrm{s}
+$$
+
+**Baugrundklasse C** *(SIA 261:2020, 16.2.2, tableau 24)*
+
+$$
+T_C = 0.4\,\mathrm{s}
+$$
+
+**Baugrundklasse C** *(SIA 261:2020, 16.2.2, tableau 24)*
+
+$$
+T_D = 2\,\mathrm{s}
+$$
+
+**Erdbeschleunigung, wie beim Eigengewicht** *(par défaut, non vérifié dans la norme)*
+
+$$
+g = 10\,\mathrm{m}/\mathrm{s}^{2}
+$$
+
+#### Poids des étages
+
+**Gewicht und Höhe eines Geschosses** *(SIA 261:2020, 16.5.2.3)*
+
+$$
+W_i = G_{k,i} + \psi_{2,i} \cdot Q_{k,i} \qquad z_i = \sum_{j \le i} h_j
+$$
+
+**Geschosse, von unten**
+
+| Étage | $h\ [\mathrm{m}]$ | $z\ [\mathrm{m}]$ | $G_k\ [\mathrm{kN}]$ | $Q_k\ [\mathrm{kN}]$ | $\psi_2$ | $W\ [\mathrm{kN}]$ |
+| :--- | ---: | ---: | ---: | ---: | ---: | ---: |
+| 1: EG | $3.00$ | $3.00$ | $2500$ | $800$ | $0.3$ | $2740$ |
+| 2: 1. OG | $3.00$ | $6.00$ | $2500$ | $800$ | $0.3$ | $2740$ |
+| 3: 2. OG | $3.00$ | $9.00$ | $2500$ | $800$ | $0.3$ | $2740$ |
+| 4: Dach | $3.00$ | $12.00$ | $2000$ | $0$ | $0.3$ | $2000$ |
+
+**Gewicht des Gebäudes** *(SIA 261:2020, 16.5.2.4)*
+
+$$
+\sum W = \sum_i W_i = 10220\,\mathrm{kN}
+$$
+
+> **Remarque:** Non calculés : la torsion (16.5.2.7), la composante verticale (16.5.4) et les éléments de construction secondaires (16.7).
+
+#### Direction x
+
+**Biegesteifigkeit des Kerns in einem Geschoss** *(SIA 261:2020, 16.5.5.2; par défaut, non vérifié dans la norme)*
+
+$$
+EI_i = \eta_{EI,i} \cdot E_{cm,i} \cdot I_i
+$$
+
+**Biegesteifigkeit des Kerns in x, von unten – eine Kraft in x biegt ihn um z, mit I\_z**
+
+| Étage | Noyau | $I_z\ [\mathrm{m}^4]$ | $E_{cm}\ [\mathrm{N/mm^2}]$ | $\eta_{EI}$ | $EI\ [\mathrm{MNm^2}]$ |
+| :--- | :--- | ---: | ---: | ---: | ---: |
+| 1: EG | Kern aus vier Wänden | $5.2214$ | $33620$ | $0.50$ | $87770$ |
+| 2: 1. OG | Kern aus vier Wänden | $5.2214$ | $33620$ | $0.50$ | $87770$ |
+| 3: 2. OG | Kern aus vier Wänden | $5.2214$ | $33620$ | $0.50$ | $87770$ |
+| 4: Dach | Kern aus vier Wänden | $5.2214$ | $33620$ | $0.50$ | $87770$ |
+
+**Auslenkung des Dachs aus einem Geschoss – nach dem Arbeitssatz, M aus den Gewichten, a aus einer Kraft 1 am Dach** *(SIA 261:2020, 16.5.2.3, (40); par défaut, non vérifié dans la norme)*
+
+$$
+\Delta u_i = \frac{h_i}{6 \cdot EI_i} \cdot \left(M_{u,i} \cdot (2 \cdot a_{u,i} + a_{o,i}) + M_{o,i} \cdot (a_{u,i} + 2 \cdot a_{o,i})\right) \qquad a = H - z
+$$
+
+**Auslenkung je Geschoss in x, von unten – u: an der Decke darunter, o: an seiner**
+
+| Étage | $h\ [\mathrm{m}]$ | $EI\ [\mathrm{MNm^2}]$ | $M_u\ [\mathrm{kNm}]$ | $M_o\ [\mathrm{kNm}]$ | $a_u\ [\mathrm{m}]$ | $a_o\ [\mathrm{m}]$ | $\Delta u\ [\mathrm{mm}]$ |
+| :--- | ---: | ---: | ---: | ---: | ---: | ---: | ---: |
+| 1: EG | $3.00$ | $87770$ | $73320$ | $42660$ | $12.00$ | $9.00$ | $21.07$ |
+| 2: 1. OG | $3.00$ | $87770$ | $42660$ | $20220$ | $9.00$ | $6.00$ | $8.25$ |
+| 3: 2. OG | $3.00$ | $87770$ | $20220$ | $6000$ | $6.00$ | $3.00$ | $2.14$ |
+| 4: Dach | $3.00$ | $87770$ | $6000$ | $0$ | $3.00$ | $0.00$ | $0.21$ |
+
+**Déplacement de la toiture, les poids agissant horizontalement en x sur le noyau** *(SIA 261:2020, 16.5.2.3, (40); par défaut, non vérifié dans la norme)*
+
+$$
+u_x = \sum_i \Delta u_i = 31.7\,\mathrm{mm}
+$$
+
+**Période fondamentale de vibration en x** *(SIA 261:2020, 16.5.2.3, (40))*
+
+$$
+T_{1,x} = 2 \cdot \sqrt{u_x} = 2 \cdot \sqrt{0.0317} = 0.356\,\mathrm{s} \quad \left(u_x\ \text{en}\ \mathrm{m}\right)
+$$
+
+**Bemessungsspektrum bei T₁ in x** *(SIA 261:2020, 16.2.4.1, (32))*
+
+$$
+S_{d,x} = 2.5 \cdot \gamma_f \cdot \frac{a_{gd}}{g} \cdot \frac{S}{q_x} = 2.5 \cdot 1 \cdot \frac{0.8\,\mathrm{m}/\mathrm{s}^{2}}{10\,\mathrm{m}/\mathrm{s}^{2}} \cdot \frac{1.45}{1.5} = 0.193
+$$
+
+**Force de remplacement en x** *(SIA 261:2020, 16.5.2.4, (41))*
+
+$$
+F_{d,x} = S_{d,x} \cdot \sum W = 0.193 \cdot 10220\,\mathrm{kN} = 1976\,\mathrm{kN}
+$$
+
+**Verteilung auf die Geschosse** *(SIA 261:2020, 16.5.2.5, (42))*
+
+$$
+F_{d,i} = \frac{z_i \cdot W_i}{\sum_j z_j \cdot W_j} \cdot F_d
+$$
+
+**Forces par étage en x – V et M : effort tranchant et moment sous l’étage, au niveau du plancher en dessous**
+
+| Étage | $z\ [\mathrm{m}]$ | $W\ [\mathrm{kN}]$ | $z \cdot W\ [\mathrm{kNm}]$ | $F_{d,i}\ [\mathrm{kN}]$ | $V\ [\mathrm{kN}]$ | $M\ [\mathrm{kNm}]$ |
+| :--- | ---: | ---: | ---: | ---: | ---: | ---: |
+| 1: EG | $3.00$ | $2740$ | $8220$ | $221.5$ | $1975.9$ | $17065$ |
+| 2: 1. OG | $6.00$ | $2740$ | $16440$ | $443.0$ | $1754.3$ | $11137$ |
+| 3: 2. OG | $9.00$ | $2740$ | $24660$ | $664.6$ | $1311.3$ | $5874$ |
+| 4: Dach | $12.00$ | $2000$ | $24000$ | $646.8$ | $646.8$ | $1940$ |
+
+**Kippmoment am Fuss in x**
+
+$$
+M_{0,x} = \sum_i F_{d,i} \cdot z_i = 17065\,\mathrm{kNm}
+$$
+
+**Par partie du noyau au pied en x – selon sa part de la rigidité à la flexion ; E\_cm et η\_EI sont les mêmes pour toutes (par défaut, non vérifié dans la norme)**
+
+| Partie | $I_z\ [\mathrm{m}^4]$ | $I_z / \sum I_z$ | $V\ [\mathrm{kN}]$ | $M\ [\mathrm{kNm}]$ |
+| :--- | ---: | ---: | ---: | ---: |
+| 1 | $2.6042$ | $0.499$ | $985.5$ | $8511$ |
+| 2 | $2.6042$ | $0.499$ | $985.5$ | $8511$ |
+| 3 | $0.0065$ | $0.001$ | $2.5$ | $21$ |
+| 4 | $0.0065$ | $0.001$ | $2.5$ | $21$ |
+
+##### Abheben und Kippen in x, mit q = 1.0
+
+**Bemessungsspektrum bei T₁ in x** *(SIA 261:2020, 16.2.4.1, (32))*
+
+$$
+S_{d,x}(q = 1) = 2.5 \cdot \gamma_f \cdot \frac{a_{gd}}{g} \cdot \frac{S}{q} = 2.5 \cdot 1 \cdot \frac{0.8\,\mathrm{m}/\mathrm{s}^{2}}{10\,\mathrm{m}/\mathrm{s}^{2}} \cdot \frac{1.45}{1} = 0.29
+$$
+
+**Ersatzkraft für Abheben und Kippen** *(SIA 261:2020, 16.5.1.9)*
+
+$$
+F_{d,x}(q = 1) = S_{d,x}(q = 1) \cdot \sum W = 0.29 \cdot 10220\,\mathrm{kN} = 2964\,\mathrm{kN}
+$$
+
+**Kippmoment für Abheben und Kippen** *(SIA 261:2020, 16.5.1.9)*
+
+$$
+M_{0,x}(q = 1) = \sum_i F_{d,i} \cdot z_i = 25597\,\mathrm{kNm}
+$$
+
+#### Direction y
+
+**Biegesteifigkeit des Kerns in einem Geschoss** *(SIA 261:2020, 16.5.5.2; par défaut, non vérifié dans la norme)*
+
+$$
+EI_i = \eta_{EI,i} \cdot E_{cm,i} \cdot I_i
+$$
+
+**Biegesteifigkeit des Kerns in y, von unten – eine Kraft in y biegt ihn um y, mit I\_y**
+
+| Étage | Noyau | $I_y\ [\mathrm{m}^4]$ | $E_{cm}\ [\mathrm{N/mm^2}]$ | $\eta_{EI}$ | $EI\ [\mathrm{MNm^2}]$ |
+| :--- | :--- | ---: | ---: | ---: | ---: |
+| 1: EG | Kern aus vier Wänden | $5.2214$ | $33620$ | $0.50$ | $87770$ |
+| 2: 1. OG | Kern aus vier Wänden | $5.2214$ | $33620$ | $0.50$ | $87770$ |
+| 3: 2. OG | Kern aus vier Wänden | $5.2214$ | $33620$ | $0.50$ | $87770$ |
+| 4: Dach | Kern aus vier Wänden | $5.2214$ | $33620$ | $0.50$ | $87770$ |
+
+**Auslenkung des Dachs aus einem Geschoss – nach dem Arbeitssatz, M aus den Gewichten, a aus einer Kraft 1 am Dach** *(SIA 261:2020, 16.5.2.3, (40); par défaut, non vérifié dans la norme)*
+
+$$
+\Delta u_i = \frac{h_i}{6 \cdot EI_i} \cdot \left(M_{u,i} \cdot (2 \cdot a_{u,i} + a_{o,i}) + M_{o,i} \cdot (a_{u,i} + 2 \cdot a_{o,i})\right) \qquad a = H - z
+$$
+
+**Auslenkung je Geschoss in y, von unten – u: an der Decke darunter, o: an seiner**
+
+| Étage | $h\ [\mathrm{m}]$ | $EI\ [\mathrm{MNm^2}]$ | $M_u\ [\mathrm{kNm}]$ | $M_o\ [\mathrm{kNm}]$ | $a_u\ [\mathrm{m}]$ | $a_o\ [\mathrm{m}]$ | $\Delta u\ [\mathrm{mm}]$ |
+| :--- | ---: | ---: | ---: | ---: | ---: | ---: | ---: |
+| 1: EG | $3.00$ | $87770$ | $73320$ | $42660$ | $12.00$ | $9.00$ | $21.07$ |
+| 2: 1. OG | $3.00$ | $87770$ | $42660$ | $20220$ | $9.00$ | $6.00$ | $8.25$ |
+| 3: 2. OG | $3.00$ | $87770$ | $20220$ | $6000$ | $6.00$ | $3.00$ | $2.14$ |
+| 4: Dach | $3.00$ | $87770$ | $6000$ | $0$ | $3.00$ | $0.00$ | $0.21$ |
+
+**Déplacement de la toiture, les poids agissant horizontalement en y sur le noyau** *(SIA 261:2020, 16.5.2.3, (40); par défaut, non vérifié dans la norme)*
+
+$$
+u_y = \sum_i \Delta u_i = 31.7\,\mathrm{mm}
+$$
+
+**Période fondamentale de vibration en y** *(SIA 261:2020, 16.5.2.3, (40))*
+
+$$
+T_{1,y} = 2 \cdot \sqrt{u_y} = 2 \cdot \sqrt{0.0317} = 0.356\,\mathrm{s} \quad \left(u_y\ \text{en}\ \mathrm{m}\right)
+$$
+
+**Bemessungsspektrum bei T₁ in y** *(SIA 261:2020, 16.2.4.1, (32))*
+
+$$
+S_{d,y} = 2.5 \cdot \gamma_f \cdot \frac{a_{gd}}{g} \cdot \frac{S}{q_y} = 2.5 \cdot 1 \cdot \frac{0.8\,\mathrm{m}/\mathrm{s}^{2}}{10\,\mathrm{m}/\mathrm{s}^{2}} \cdot \frac{1.45}{1.5} = 0.193
+$$
+
+**Force de remplacement en y** *(SIA 261:2020, 16.5.2.4, (41))*
+
+$$
+F_{d,y} = S_{d,y} \cdot \sum W = 0.193 \cdot 10220\,\mathrm{kN} = 1976\,\mathrm{kN}
+$$
+
+**Verteilung auf die Geschosse** *(SIA 261:2020, 16.5.2.5, (42))*
+
+$$
+F_{d,i} = \frac{z_i \cdot W_i}{\sum_j z_j \cdot W_j} \cdot F_d
+$$
+
+**Forces par étage en y – V et M : effort tranchant et moment sous l’étage, au niveau du plancher en dessous**
+
+| Étage | $z\ [\mathrm{m}]$ | $W\ [\mathrm{kN}]$ | $z \cdot W\ [\mathrm{kNm}]$ | $F_{d,i}\ [\mathrm{kN}]$ | $V\ [\mathrm{kN}]$ | $M\ [\mathrm{kNm}]$ |
+| :--- | ---: | ---: | ---: | ---: | ---: | ---: |
+| 1: EG | $3.00$ | $2740$ | $8220$ | $221.5$ | $1975.9$ | $17065$ |
+| 2: 1. OG | $6.00$ | $2740$ | $16440$ | $443.0$ | $1754.3$ | $11137$ |
+| 3: 2. OG | $9.00$ | $2740$ | $24660$ | $664.6$ | $1311.3$ | $5874$ |
+| 4: Dach | $12.00$ | $2000$ | $24000$ | $646.8$ | $646.8$ | $1940$ |
+
+**Kippmoment am Fuss in y**
+
+$$
+M_{0,y} = \sum_i F_{d,i} \cdot z_i = 17065\,\mathrm{kNm}
+$$
+
+**Par partie du noyau au pied en y – selon sa part de la rigidité à la flexion ; E\_cm et η\_EI sont les mêmes pour toutes (par défaut, non vérifié dans la norme)**
+
+| Partie | $I_y\ [\mathrm{m}^4]$ | $I_y / \sum I_y$ | $V\ [\mathrm{kN}]$ | $M\ [\mathrm{kNm}]$ |
+| :--- | ---: | ---: | ---: | ---: |
+| 1 | $0.0065$ | $0.001$ | $2.5$ | $21$ |
+| 2 | $0.0065$ | $0.001$ | $2.5$ | $21$ |
+| 3 | $2.6042$ | $0.499$ | $985.5$ | $8511$ |
+| 4 | $2.6042$ | $0.499$ | $985.5$ | $8511$ |
+
+##### Abheben und Kippen in y, mit q = 1.0
+
+**Bemessungsspektrum bei T₁ in y** *(SIA 261:2020, 16.2.4.1, (32))*
+
+$$
+S_{d,y}(q = 1) = 2.5 \cdot \gamma_f \cdot \frac{a_{gd}}{g} \cdot \frac{S}{q} = 2.5 \cdot 1 \cdot \frac{0.8\,\mathrm{m}/\mathrm{s}^{2}}{10\,\mathrm{m}/\mathrm{s}^{2}} \cdot \frac{1.45}{1} = 0.29
+$$
+
+**Ersatzkraft für Abheben und Kippen** *(SIA 261:2020, 16.5.1.9)*
+
+$$
+F_{d,y}(q = 1) = S_{d,y}(q = 1) \cdot \sum W = 0.29 \cdot 10220\,\mathrm{kN} = 2964\,\mathrm{kN}
+$$
+
+**Kippmoment für Abheben und Kippen** *(SIA 261:2020, 16.5.1.9)*
+
+$$
+M_{0,y}(q = 1) = \sum_i F_{d,i} \cdot z_i = 25597\,\mathrm{kNm}
+$$
+
+#### Gilt das Verfahren?
+
+**Limite de la période fondamentale de vibration** *(SIA 261:2020, 16.5.2.1, (39))*
+
+$$
+T_{1,max} = 4 \cdot T_C = 4 \cdot 0.4\,\mathrm{s} = 1.6\,\mathrm{s}
+$$
+
+**Période fondamentale de vibration en x**
+
+$$
+T_{1,x} = 0.356\,\mathrm{s} \quad \le \quad T_{1,max} = 1.6\,\mathrm{s}
+$$
+
+**Degré de conformité**
+
+$$
+\alpha_{eff,x} = \frac{T_{1,max}}{T_{1,x}} = \frac{1.6\,\mathrm{s}}{0.356\,\mathrm{s}} = 4.50 \quad \Rightarrow \quad \text{satisfait}
+$$
+
+**Période fondamentale de vibration en y**
+
+$$
+T_{1,y} = 0.356\,\mathrm{s} \quad \le \quad T_{1,max} = 1.6\,\mathrm{s}
+$$
+
+**Degré de conformité**
+
+$$
+\alpha_{eff,y} = \frac{T_{1,max}}{T_{1,y}} = \frac{1.6\,\mathrm{s}}{0.356\,\mathrm{s}} = 4.50 \quad \Rightarrow \quad \text{satisfait}
+$$
+
+Grund- und Aufriss sind regelmässig, wie angegeben, und das Gewicht nimmt nach oben nicht zu (16.5.1.3, 16.5.1.4).
+
+## Formules utilisées
+
+### Section
+
+**Section d’armature sur la largeur b** *(SIA 262:2025, 4.2.2.4)*
+
+$$
+A_s = \frac{\pi \cdot \varnothing^{2}}{4} \cdot \frac{b}{s}
+$$
+
+**Quantité d’armature par mètre cube de béton**
+
+$$
+\mu_s = \frac{A_{s,tot} \cdot 7850\,\mathrm{kg}/\mathrm{m}^{3}}{b \cdot h}
+$$
+
+**Hauteur des distanceurs**
+
+$$
+h_{Dist} = \text{Face supérieure de la nappe d’armature inférieure intérieure} - \text{Face inférieure de la nappe d’armature supérieure intérieure}
+$$
+
+### Béton
+
+**Coefficient tenant compte de la réduction de la résistance** *(SIA 262:2025, 4.2.1.2, (26))*
+
+$$
+\eta_{fc} = \min\left[\left(\frac{40\,\mathrm{N}/\mathrm{mm}^{2}}{f_{ck}}\right)^{1/3};\ 1.0\right]
+$$
+
+**Valeur de dimensionnement de la résistance à la compression du béton** *(SIA 262:2025, 2.4.2.3, (2))*
+
+$$
+f_{cd} = \frac{\eta_{fc} \cdot \eta_t \cdot f_{ck}}{\gamma_c}
+$$
+
+**Valeur moyenne de la résistance à la compression sur cylindre** *(SIA 262:2025, 3.1.2.2.2, (6))*
+
+$$
+f_{cm} = f_{ck} + 8\,\mathrm{N}/\mathrm{mm}^{2}
+$$
+
+**Valeur moyenne du module d’élasticité** *(SIA 262:2025, 3.1.2.3.3, (10))*
+
+$$
+E_{cm} = k_E \cdot \sqrt[3]{f_{cm}} \quad \left(f_{cm}\ \text{en}\ \mathrm{N}/\mathrm{mm}^{2}\right)
+$$
+
+**Valeur de dimensionnement de la contrainte limite de cisaillement** *(SIA 262:2025, 2.4.2.4, (3))*
+
+$$
+\tau_{cd} = \frac{0.3 \cdot \sqrt{f_{ck}}}{\gamma_c} \quad \left(f_{ck}\ \text{en}\ \mathrm{N}/\mathrm{mm}^{2}\right)
+$$
+
+**Valeur de dimensionnement du module d’élasticité** *(SIA 262:2025, 4.2.1.15, (33))*
+
+$$
+E_{cd} = \frac{E_{cm}}{\gamma_{cE}}
+$$
+
+### Acier d’armature
+
+**Valeur de dimensionnement de la limite d’écoulement** *(SIA 262:2025, 2.4.2.5, (4))*
+
+$$
+f_{yd} = \frac{f_{yk}}{\gamma_s}
+$$
+
+**Valeur de dimensionnement de la limite d’écoulement en compression** *(SIA 262:2025, 2.4.2.5, (4))*
+
+$$
+f_{yd}^{-} = \frac{f_{yk}^{-}}{\gamma_s}
+$$
+
+### Flexion et effort normal
+
+Zone comprimée représentée par un diagramme rectangulaire des contraintes de hauteur 0.85·x avec f\_cd sur toute sa hauteur ; l’acier comprimé n’est pas pris en compte. L’armature est regroupée en une seule nappe par côté, et le moment se rapporte à la mi-hauteur de la section.
+
+**Centre de gravité de la nappe regroupée – 2. Lage Grundbewehrung + 2. Lage Zulage**
+
+$$
+z_{2,x} = \frac{A_{s,2,x,g} \cdot z_{2,x,g} + A_{s,2,x,z} \cdot z_{2,x,z}}{A_{s,2,x,g} + A_{s,2,x,z}}
+$$
+
+**Aire d’armature de la nappe regroupée**
+
+$$
+A_{s,2,x} = A_{s,2,x,g} + A_{s,2,x,z}
+$$
+
+**Compression uniforme, sans armature** *(SIA 262:2025, 4.2.1.5, figure 12)*
+
+$$
+N_{Rd}^{-} = -b \cdot h \cdot f_{cd}
+$$
+
+**Les deux nappes plastifient en traction** *(SIA 262:2025, 4.2.2.2, figure 16)*
+
+$$
+N_{Rd}^{+} = A_{s,2,x} \cdot f_{yd} + A_{s,3,x} \cdot f_{yd}
+$$
+
+**Forces fois bras de levier autour de la mi-hauteur**
+
+$$
+M_{Rd}(N_{Rd}^{+}) = A_{s,2,x} \cdot f_{yd} \cdot \left(z_{2,x} - \tfrac{h}{2}\right) + A_{s,3,x} \cdot f_{yd} \cdot \left(z_{3,x} - \tfrac{h}{2}\right)
+$$
+
+**Statische Höhe der Lage unten, ab dem gedrückten Rand oben**
+
+$$
+d_{2,x} = z_{2,x}
+$$
+
+**Hauteur de la zone comprimée à partir de l’équilibre des forces** *(SIA 262:2025, 4.2.1.5, figure 12)*
+
+$$
+x^{+} = \frac{A_{s,2,x} \cdot f_{yd}}{0.85 \cdot b \cdot f_{cd}}
+$$
+
+**Moment résistant en flexion pure**
+
+$$
+M_{Rd}(N_{Ed}=0)^{+} = A_{s,2,x} \cdot f_{yd} \cdot \left(d_{2,x} - \frac{0.85 \cdot x^{+}}{2}\right)
+$$
+
+**Axe neutre à mi-hauteur**
+
+$$
+x^{+} = \frac{h}{2}
+$$
+
+**Déformation spécifique de l’armature tendue** *(SIA 262:2025, 4.3.2.3; 4.2.1.4, tableau 8)*
+
+$$
+\varepsilon_s^{+} = \left(d_{2,x} - x^{+}\right) \cdot \frac{\varepsilon_{c2d}}{x^{+}}
+$$
+
+**Contrainte dans l’acier, au plus la limite d’écoulement** *(SIA 262:2025, 4.2.2.2, figure 16)*
+
+$$
+\sigma_{sd} = \min\left[E_s \cdot \varepsilon_s^{+};\ f_{yd}\right]
+$$
+
+**Équilibre des forces**
+
+$$
+N_{Rd}^{+} = -f_{cd} \cdot b \cdot 0.85 \cdot x^{+} + A_{s,2,x} \cdot \sigma_{sd}
+$$
+
+**Équilibre des moments autour de la mi-hauteur**
+
+$$
+M_{Rd}^{+} = \left[f_{cd} \cdot b \cdot 0.85 \cdot x^{+} \cdot \left(\tfrac{h}{2} - \tfrac{0.85 \cdot x^{+}}{2}\right) + A_{s,2,x} \cdot \sigma_{sd} \cdot \left(d_{2,x} - \tfrac{h}{2}\right)\right]
+$$
+
+**Statische Höhe der Lage oben, ab dem gedrückten Rand unten**
+
+$$
+d_{3,x} = h - z_{3,x}
+$$
+
+**Résistance pour N\_Ed – un sommet s’y trouve exactement**
+
+$$
+M_{Rd} = M_{Rd}(N_{Ed}=0)^{+}
+$$
+
+**Degré de conformité**
+
+$$
+\alpha_{eff,x} = \frac{M_{Rd}}{M_{Ed}}
+$$
+
+**Résistance à N\_Ed fixé**
+
+$$
+M_{Rd} = M_1 + \frac{N_{Ed} - N_1}{N_2 - N_1} \cdot \left(M_2 - M_1\right)
+$$
+
+### Déformation
+
+Une flèche déterminée avec la rigidité E\_cm vaut pour la dalle non fissurée. Celle qui est fissurée est plus souple, et sous une charge de longue durée le béton subit du fluage ; le facteur ω\_w estime de combien les deux augmentent la flèche. Il ne dépend que de la dalle et du côté tendu : ω\_w pour la traction en bas, ω\_w′ pour la traction en haut.
+
+Calculé en x, pour chaque côté avec d’armature en x – une fois par dalle, pas par cas. ρ est le taux du côté tendu, ρ′ celui du côté opposé ; tous deux se rapportent à la hauteur statique d du côté tendu. L’armature en x d’un côté compte comme un tout, en son centre de gravité. Le coefficient de fluage est à choisir selon 3.1.2.6 ; la valeur par défaut est 2.
+
+La flèche w est déterminée avec la rigidité E\_cm : élastiquement, sur la section non fissurée. Le facteur ω\_w du côté tendu la reporte sur la dalle fissurée sous une charge de longue durée ; la vérification compare la flèche ainsi augmentée à L/350.
+
+**Facteur d’amplification de la flèche – général** *(SIA 262:2025, 4.4.3.2.5, (104))*
+
+$$
+\omega_w = \frac{w}{w_c} = \frac{1 - 20 \cdot \rho'}{10 \cdot \rho^{0.7}} \cdot \left(0.75 + 0.1 \cdot \varphi\right) \cdot \left(\frac{h}{d}\right)^{3} \qquad \rho = \frac{A_s}{b \cdot d} \qquad \rho' = \frac{A_s'}{b \cdot d}
+$$
+
+**Taux d’armature en unten** *(SIA 262:2025, 4.4.3.2.5, (104))*
+
+$$
+\rho_{u} = \frac{A_{s,2,x}}{b \cdot d_{2,x}}
+$$
+
+**Taux d’armature du côté opposé, traction en unten** *(SIA 262:2025, 4.4.3.2.5, (104))*
+
+$$
+\rho'_{u} = \frac{A_{s,3,x,g}}{b \cdot d_{2,x}}
+$$
+
+**Facteur d’amplification, traction unten** *(SIA 262:2025, 4.4.3.2.5, (104))*
+
+$$
+\omega_w = \frac{1 - 20 \cdot \rho'_{u}}{10 \cdot \rho_{u}^{0.7}} \cdot \left(0.75 + 0.1 \cdot \varphi\right) \cdot \left(\frac{h}{d_{2,x}}\right)^{3}
+$$
+
+**Flèche effective, traction en unten** *(SIA 262:2025, 4.4.3.2.5, (104))*
+
+$$
+w_{eff} = \omega_w \cdot w
+$$
+
+**Valeur limite de la flèche** *(SIA 260:2013, annexe A, tableau 3)*
+
+$$
+w_{max} = \frac{L}{350}
+$$
+
+### Règles constructives
+
+L’armature de la dalle respecte trois règles de la norme, quelle que soit sa sollicitation : les barres de l’armature principale ne sont pas trop espacées, deux barres d’une même nappe ne sont pas trop proches, et là où il y a des étriers, ils ne sont pas trop peu nombreux. L’espacement s’applique dans la zone la plus sollicitée ; cette zone est la section de la dalle – là où ce n’est pas le cas, on désactive les règles.
+
+**Espacement maximal de l’armature principale** *(SIA 262:2025, 5.5.3.1)*
+
+$$
+s_{max} = \min\left(1.2 \cdot h;\ 300\ \mathrm{mm}\right)
+$$
+
+**Entraxe maximal – nappe 2**
+
+$$
+s_{2,x} = \frac{s_{2,x,g}}{2}
+$$
+
+**Distance libre – nappe 1**
+
+$$
+a_{1,y} = s_{1,y,g} - \varnothing_{1,y,g}
+$$
+
+**Distance libre minimale – nappe 1** *(SIA 262:2025, 5.2.3.2)*
+
+$$
+a_{min,1,y} = \max\left(D_{max};\ \varnothing_{1,y,g};\ 20\ \mathrm{mm}\right)
+$$
+
+**Distance libre – nappe 2**
+
+$$
+a_{2,x} = \frac{s_{2,x,g}}{2} - \frac{\varnothing_{2,x,g} + \varnothing_{2,x,z}}{2}
+$$
+
+**Distance libre minimale – nappe 2** *(SIA 262:2025, 5.2.3.2)*
+
+$$
+a_{min,2,x} = \max\left(D_{max};\ \varnothing_{2,x,g};\ \varnothing_{2,x,z};\ 20\ \mathrm{mm}\right)
+$$
+
+### Indicateurs
+
+Ce que la dalle reprend en x, sans référence à une action : les valeurs aux sommets du calcul manuel avec des valeurs de dimensionnement et la résistance à l’effort tranchant sans effort normal. Là où un côté est déterminant, la plus petite valeur des deux côtés s’applique.
+
+Sans étriers, la résistance dépend du moment : elle est maximale pour M\_Ed = 0, où la déformation spécifique est nulle. Tant que l’armature reste élastique, elle est minimale pour M\_Ed = M\_Rd, où l’acier commence à s’écouler et la déformation spécifique atteint f\_yd/E\_s ; si l’armature peut se plastifier, 1.5·f\_yd/E\_s s’applique, et la résistance est plus faible. Pour chaque côté, c’est sa hauteur statique qui compte.
+
+Ce que la section reprend, sans référence à un cas de charge : la quantité d’armature, les résistances pour N = 0 et sous un effort normal pur, la hauteur de la zone comprimée relative et, avec des parois de contreventement, la résistance à l’effort tranchant et à la torsion, chacun isolément. Calculé avec les options de calcul de la sécurité structurale.
+
+Chaque charge seule, sans effort normal, répartie sur les parois de contreventement comme dans la vérification. La répartition est linéaire : une paroi de résistance V\_Rd, qui reçoit la force V₁ par charge unitaire, porte V\_Rd/V₁. Est déterminante la paroi qui atteint la première sa résistance.
+
+**Hauteur de la zone comprimée relative pour N\_Ed = 0, traction unten**
+
+$$
+\left(x/d\right)^{+} = \frac{x^{+}}{d_{2,x}}
+$$
+
+**Zugwiderstand bei M\_Ed = 0**
+
+$$
+N_{Rd}^{+}(M_{Ed} = 0) = N_1 + \frac{M_{Ed} - M_1}{M_2 - M_1} \cdot \left(N_2 - N_1\right)
+$$
+
+**Druckwiderstand bei M\_Ed = 0**
+
+$$
+N_{Rd}^{-}(M_{Ed} = 0) = N_{Rd}^{-}
+$$
+
+**Coefficient du granulat** *(SIA 262:2025, 4.3.3.2.1, (37))*
+
+$$
+k_g = \max\left[1.20;\ \frac{48}{16 + D_{max} \cdot \min\left[1.0;\ \left(\frac{60}{f_{ck}}\right)^{2}\right]}\right] \quad \left(D_{max}\ \text{en}\ \mathrm{mm},\ f_{ck}\ \text{en}\ \mathrm{N}/\mathrm{mm}^{2}\right)
+$$
+
+**Hauteur efficace (insert non déterminant)** *(SIA 262:2025, 4.3.3.2.9)*
+
+$$
+d_v^{+} = d^{+}
+$$
+
+**Zug unten, M\_Ed = 0: ε\_v = 0, k\_d = 1** *(SIA 262:2025, 4.3.3.2.1, (35), (36))*
+
+$$
+V_{Rd}^{+}(M_{Ed} = 0) = \tau_{cd} \cdot d_v^{+}
+$$
+
+**Traction unten, M\_Ed = M\_Rd : déformation spécifique au début de l’écoulement** *(SIA 262:2025, 4.3.3.2.2, (38))*
+
+$$
+\varepsilon_v^{+} = \frac{f_{yd}}{E_s}
+$$
+
+**Coefficient pour la résistance à l’effort tranchant** *(SIA 262:2025, 4.3.3.2.1, (36))*
+
+$$
+k_d^{+} = \frac{1}{1 + \varepsilon_v^{+} \cdot d^{+} \cdot k_g} \quad \left(d^{+}\ \text{en}\ \mathrm{mm}\right)
+$$
+
+**Zug unten, M\_Ed = M\_Rd** *(SIA 262:2025, 4.3.3.2.1, (35))*
+
+$$
+V_{Rd}^{+}(M_{Ed} = M_{Rd}^{+}) = k_d^{+} \cdot \tau_{cd} \cdot d_v^{+}
+$$
+
+**Résistance à l’effort tranchant sans étriers bei M\_Ed = 0, la plus faible des deux côtés** *(SIA 262:2025, 4.3.3.2.1, (35), (36))*
+
+$$
+V_{Rd,max} = \min\left[V_{Rd}^{+}(M_{Ed} = 0);\ V_{Rd}^{-}(M_{Ed} = 0)\right]
+$$
+
+**Quantité d’armature par mètre cube de béton, sans étriers**
+
+$$
+\mu_s = \frac{A_{s,tot} \cdot 7850\,\mathrm{kg}/\mathrm{m}^{3}}{A}
+$$
+
+### Analyse de section
+
+Der Querschnitt ist gezeichnet: Polygone, jedes mit seinem Material. Liegt ein Polygon ganz in einem anderen, ersetzt es dieses dort – eine Aussparung nimmt die Fläche weg. y zeigt nach rechts, z nach oben; alle Masse in Millimetern.
+
+**Fläche und Schwerpunkt eines Polygons (Satz von Gauss)**
+
+$$
+A = \frac{1}{2} \sum_i c_i \qquad y_S = \frac{1}{6A} \sum_i (y_i + y_{i+1})\, c_i \qquad z_S = \frac{1}{6A} \sum_i (z_i + z_{i+1})\, c_i \qquad c_i = y_i\, z_{i+1} - y_{i+1}\, z_i
+$$
+
+**Trägheitsmomente eines Polygons, bezogen auf den Schwerpunkt**
+
+$$
+I_y = \frac{1}{12} \sum_i (z_i^2 + z_i z_{i+1} + z_{i+1}^2)\, c_i - A\, z_S^2\qquad I_z = \frac{1}{12} \sum_i (y_i^2 + y_i y_{i+1} + y_{i+1}^2)\, c_i - A\, y_S^2
+$$
+
+**Teilung einer Stablinie: gleiche Felder, auf die Länge gerundet**
+
+$$
+s = \frac{L}{m} \qquad m = \mathrm{runde}\left(\frac{L}{s_{gewählt}}\right)
+$$
+
+**Bügelquerschnitt je Länge einer Schubwand (n Schnitte)**
+
+$$
+\frac{A_{sw}}{s} = \frac{n \cdot \pi\, \varnothing^2 / 4}{s}
+$$
+
+### Flexion déviée
+
+La section reste plane (Bernoulli). La déformation spécifique ne dépend que de la distance v dans la direction de traction n, mesurée depuis le centre de gravité ; l’axe neutre est perpendiculaire à n et peut être incliné. Pour chaque plan des déformations spécifiques, N, M\_y et M\_z s’obtiennent par intégration sur l’aire – comme somme sur des bandes transversales à n, dont les limites tombent sur chaque angle du polygone, et barre par barre.
+
+L’état de rupture : chaque plan des déformations spécifiques où un matériau atteint sa limite et aucun ne la dépasse. Le béton est raccourci en son point le plus comprimé jusqu’à -ε\_c2d, entièrement comprimé au point C jusqu’à -ε\_c1d ; l’armature jusqu’à ±ε\_ud. On cherche le plan avec N = N\_Ed dont le moment est dirigé dans la direction de l’action. Ce qui est vérifié n’est pas la recherche, mais son contrôle : les forces de chaque partie et leurs sommes.
+
+**Plan des déformations spécifiques et forces intérieures** *(SIA 262:2025, 4.3.2.3)*
+
+$$
+\varepsilon(y, z) = \varepsilon_0 + \kappa \cdot v \qquad v = n_y (y - y_S) + n_z (z - z_S) \qquad N = \int_A \sigma\,\mathrm{d}A \qquad M_y = -\int_A \sigma\,(z - z_S)\,\mathrm{d}A \qquad M_z = -\int_A \sigma\,(y - y_S)\,\mathrm{d}A
+$$
+
+**Degré de conformité à effort normal fixe et direction fixe**
+
+$$
+\alpha_{eff} = \frac{M_{Rd}}{M_{Ed}} \qquad M = \sqrt{M_y^2 + M_z^2}
+$$
+
+**Werkstoffgesetz C30/37, Bemessungswerte: Beiwert der Parabel** *(SIA 262:2025, 4.2.1.6, (27); borne inférieure 1 par défaut)*
+
+$$
+k_{\sigma} = \max\left(1;\ \frac{E_{cm}}{400 \cdot f_{cd}}\right)
+$$
+
+**Werkstoffgesetz C30/37, Bemessungswerte: Beton, Parabel-Rechteck** *(SIA 262:2025, 4.2.1.5, figure 12; 4.2.1.6, (27))*
+
+$$
+\sigma_c(\varepsilon_c) = \begin{cases} -f_{cd} \cdot \dfrac{k_\sigma\,\eta - \eta^2}{1 + (k_\sigma - 2)\,\eta} & 0 \le |\varepsilon_c| \le \varepsilon_{c1d},\ \eta = \dfrac{|\varepsilon_c|}{\varepsilon_{c1d}} \\[2ex] -f_{cd} & \varepsilon_{c1d} < |\varepsilon_c| \le \varepsilon_{c2d} \\[1ex] 0 & |\varepsilon_c| > \varepsilon_{c2d} \quad (\text{au-delà de la déformation spécifique ultime en compression}) \\[1ex] 0 & \varepsilon_c > 0 \quad (\text{traction, fissuré}) \end{cases}
+$$
+
+**Werkstoffgesetz B500B, Bemessungswerte: Stahl, bilinear** *(SIA 262:2025, 4.2.2.2, figure 16; 4.2.2.5)*
+
+$$
+\sigma_s(\varepsilon_s) = \begin{cases} \min(E_s\,\varepsilon_s;\ f_{yd}) & 0 \le \varepsilon_s \le \varepsilon_{ud} \\[1ex] \max(E_s\,\varepsilon_s;\ -f_{yd}^{-}) & -\varepsilon_{ud} \le \varepsilon_s < 0 \\[1ex] 0 & |\varepsilon_s| > \varepsilon_{ud} \quad (\text{au-delà de l’allongement à la rupture}) \end{cases}
+$$
+
+**Contrôle : effort normal**
+
+$$
+N_{Rd} = \sum F_i
+$$
+
+**Contrôle : moment autour de y**
+
+$$
+M_{y,Rd} = -\sum F_i \cdot (z_i - z_S)
+$$
+
+**Contrôle : moment autour de z**
+
+$$
+M_{z,Rd} = -\sum F_i \cdot (y_i - y_S)
+$$
+
+**Résistance dans la direction de l’action**
+
+$$
+M_{Rd} = \sqrt{M_{y,Rd}^{2} + M_{z,Rd}^{2}}
+$$
+
+### Effort tranchant et torsion
+
+Chaque paroi de contreventement porte une force le long de son axe ; sa longueur est le bras de levier du treillis. La répartition est élastique : la section se déplace, et chaque paroi résiste comme un ressort de rigidité b\_w·l. Le moment de ces parts de l’effort tranchant autour du centre de gravité est le décalage ΔT ; le reste de la torsion est repris par les cellules fermées sous forme de flux de cisaillement circulaire selon Bredt, pour plusieurs cellules avec la même torsion unitaire pour toutes. Sans cellule, la torsion est reprise par les mêmes ressorts avec une rotation. Les forces des parois donnent ainsi toujours V\_y, V\_z et, autour du centre de gravité, T. Une paroi dessinée est divisée là où une autre s’y termine ou la croise (Paroi 1.1, Paroi 1.2 …) : chacune porte ainsi partout le même flux et est vérifiée séparément, avec toute sa force, non par mètre – pour une cellule, la force due à l’effort tranchant et celle due à la torsion ensemble. Le résumé indique la paroi déterminante.
+
+**Effort tranchant via les ressorts des parois**
+
+$$
+k_i = b_{w,i} \cdot l_i \qquad \sum_i k_i\, e_i e_i^T\, u = V \qquad V_i = k_i\, e_i \cdot u \qquad \Delta T = \sum_i V_i\, r_i
+$$
+
+**Torsion dans les cellules (Bredt, multicellulaire)** *(SIA 262:2025, 4.3.5.2, (55), figure 20)*
+
+$$
+T - \Delta T = \sum_k 2 A_k\, q_k \qquad \oint_k \frac{q}{b_w}\, \mathrm{d}s = 2 A_k\, \theta
+$$
+
+**Force d’une paroi : son flux de cisaillement sur sa longueur** *(SIA 262:2025, 4.3.5.2, (55); 4.3.5.5)*
+
+$$
+V_{Ed} = |q| \cdot l
+$$
+
+**Résistance d’une paroi (treillis, sa longueur l comme bras de levier)** *(SIA 262:2025, 4.3.3.4.3, (45); 4.3.3.4.6, (47))*
+
+$$
+V_{Rd,s} = \frac{A_{sw}}{s}\, l\, f_{yd} \cot\alpha \qquad V_{Rd,c} = b_w\, l\, k_c\, f_{cd} \sin\alpha \cos\alpha \qquad V_{Rd} = \max_\alpha \min(V_{Rd,s};\ V_{Rd,c})
+$$
+
+**Décalage : moment des composantes de l’effort tranchant autour du centre de gravité**
+
+$$
+\Delta T = \sum_i V_i \cdot r_i
+$$
+
+**Ce que reprennent les cellules**
+
+$$
+T_{Zellen} = T_{Ed} - \Delta T
+$$
+
+### Stabquerschnitte
+
+**Querschnittsfläche, «Stütze 300×300» (Rechteck)**
+
+$$
+A_{\text{Q1}} = b_{\text{Q1}} \cdot h_{\text{Q1}}
+$$
+
+**Flächenträgheitsmoment um y, «Stütze 300×300» (Rechteck)**
+
+$$
+I_{y} = \frac{b_{\text{Q1}} \cdot \left(h_{\text{Q1}}\right)^{3}}{12}
+$$
+
+**Dehnsteifigkeit, «Stütze 300×300» aus C30/37**
+
+$$
+EA_{\text{Q1}} = E_{cm} \cdot A_{\text{Q1}}
+$$
+
+**Biegesteifigkeit, «Stütze 300×300» aus C30/37**
+
+$$
+EI_{\text{Q1}} = E_{cm} \cdot I_{y}
+$$
+
+**Eigengewicht, «Stütze 300×300» aus C30/37**
+
+$$
+g_{k} = \rho_{sb} \cdot g \cdot A_{\text{Q1}}
+$$
+
+### Steifigkeitsmethode
+
+**Steifigkeitsmatrix eines Stabs, in seinen Achsen**
+
+$$
+\mathbf{k} = \begin{bmatrix} \frac{EA}{L} & 0 & 0 & -\frac{EA}{L} & 0 & 0 \\ 0 & \frac{12EI}{L^3} & \frac{6EI}{L^2} & 0 & -\frac{12EI}{L^3} & \frac{6EI}{L^2} \\ 0 & \frac{6EI}{L^2} & \frac{4EI}{L} & 0 & -\frac{6EI}{L^2} & \frac{2EI}{L} \\ -\frac{EA}{L} & 0 & 0 & \frac{EA}{L} & 0 & 0 \\ 0 & -\frac{12EI}{L^3} & -\frac{6EI}{L^2} & 0 & \frac{12EI}{L^3} & -\frac{6EI}{L^2} \\ 0 & \frac{6EI}{L^2} & \frac{2EI}{L} & 0 & -\frac{6EI}{L^2} & \frac{4EI}{L} \end{bmatrix}
+$$
+
+**Von den Achsen des Systems in die des Stabs**
+
+$$
+\mathbf{d} = \mathbf{T} \cdot \mathbf{d}_{glob} \qquad \mathbf{T} = \begin{bmatrix} \mathbf{R} & \mathbf{0} \\ \mathbf{0} & \mathbf{R} \end{bmatrix} \qquad \mathbf{R} = \begin{bmatrix} \cos\alpha & \sin\alpha & 0 \\ -\sin\alpha & \cos\alpha & 0 \\ 0 & 0 & 1 \end{bmatrix}
+$$
+
+**Arbeitsgleiche Knotenkräfte der Lasten auf einem Stab**
+
+$$
+f_i = \int_0^L N_i(x) \cdot p(x)\,\mathrm{d}x + \int_0^L N_i'(x) \cdot m(x)\,\mathrm{d}x + \sum_j N_i(a_j) \cdot P_j + \sum_j N_i'(a_j) \cdot M_j
+$$
+
+**Gesamtsteifigkeitsmatrix und Gleichungssystem**
+
+$$
+\mathbf{K} = \sum_{\text{Stäbe}} \mathbf{T}^{\mathsf{T}} \cdot \mathbf{k} \cdot \mathbf{T} \qquad \mathbf{K} \cdot \mathbf{x} = \mathbf{F}
+$$
+
+**Schnittgrössen aus den Kräften an den Stabenden**
+
+$$
+N(0) = -s_{u,a} \qquad V(0) = s_{v,a} \qquad M(0) = -s_{\theta,a} \qquad \frac{\mathrm{d}N}{\mathrm{d}x} = -p_x \qquad \frac{\mathrm{d}V}{\mathrm{d}x} = p_y \qquad \frac{\mathrm{d}M}{\mathrm{d}x} = V - m
+$$
+
+**Biegelinie und Längsverschiebung**
+
+$$
+v'' = \frac{M}{EI} \qquad u' = \frac{N}{EA}
+$$
+
+### Fondation
+
+**Angle de frottement interne, valeur de dimensionnement** *(SIA 267:2013, 5.3.2.1, (5))*
+
+$$
+\varphi_{eff} = \arctan\left(\frac{\tan \varphi'_k}{\gamma_{\varphi}}\right)
+$$
+
+**Cohésion, valeur de dimensionnement** *(SIA 267:2013, 5.3.2.1, (5))*
+
+$$
+c_{eff} = \frac{c'_k}{\gamma_c}
+$$
+
+**Raumlast des Grundwassers, «Wasser»**
+
+$$
+\gamma_w = \gamma_{fl}
+$$
+
+**Charge volumique du sol déjaugé**
+
+$$
+\gamma' = \gamma - \gamma_w
+$$
+
+### Liquide
+
+**Charge volumique du liquide**
+
+$$
+\gamma_{fl} = \rho_{fl} \cdot g
+$$
+
+### Rupture du sol de fondation
+
+Unter der Sohle bildet sich beim Grundbruch ein Gleitkörper, der den Boden seitlich hinaus und nach oben drückt. Die erweiterte Tragfähigkeitsformel setzt seinen Widerstand aus drei Teilen zusammen: der Kohäsion, der seitlichen Auflast neben dem Fundament und dem Gewicht des Gleitkörpers – je mit einem Tragfähigkeitsfaktor und den Korrekturen für Form, Tiefe, Lastneigung, Geländeneigung und Sohlneigung.
+
+**Erweiterte Tragfähigkeitsformel** *(chap. 9.2.10)*
+
+$$
+\sigma_f = c \, N_c s_c d_c i_c g_c b_c + \sigma_{v,0} \, N_q s_q d_q i_q g_q b_q + \tfrac{1}{2} \gamma_G \, b \, N_{\gamma} s_{\gamma} d_{\gamma} i_{\gamma} g_{\gamma} b_{\gamma} \qquad N_{Rd} = \frac{\sigma_f \cdot b \cdot L}{\gamma_R}
+$$
+
+**Tragfähigkeitsfaktor der seitlichen Auflast** *(chap. 9.2.6)*
+
+$$
+N_q = e^{\pi \tan \varphi_{eff}} \cdot \tan^{2}\left(45^\circ + \frac{\varphi_{eff}}{2}\right)
+$$
+
+**Tragfähigkeitsfaktor der Kohäsion** *(chap. 9.2.6)*
+
+$$
+N_c = \frac{N_q - 1}{\tan \varphi_{eff}}
+$$
+
+**Tragfähigkeitsfaktor des Gleitkörpergewichts** *(chap. 9.2.6)*
+
+$$
+N_{\gamma} = 1.8 \cdot \left(N_q - 1\right) \cdot \tan \varphi_{eff}
+$$
+
+**Reichweite des Gleitkörpers** *(chap. 9.2.10)*
+
+$$
+L_{Gl} = b \cdot \tan\left(45^\circ + \frac{\varphi_{eff}}{2}\right) \cdot e^{\frac{\pi}{2} \tan \varphi_{eff}}
+$$
+
+**Tiefe des Gleitkörpers** *(chap. 9.2.10)*
+
+$$
+H_{Gl} = b \cdot \frac{\cos \varphi_{eff}}{2 \cos\left(45^\circ + \frac{\varphi_{eff}}{2}\right)} \cdot e^{\frac{\pi}{180^\circ}\left(45^\circ + \frac{\varphi_{eff}}{2}\right) \tan \varphi_{eff}}
+$$
+
+**Überlagerung auf Höhe der Sohle, Grundwasser tiefer** *(chap. 9.2.8)*
+
+$$
+\sigma_{v,0} = \gamma \cdot t + q_{Ed}
+$$
+
+**Abstand des Grundwassers unter der Sohle** *(chap. 9.2.8)*
+
+$$
+T = t_1 - t
+$$
+
+**Raumlast im Gleitkörper, über dem Wasser** *(chap. 9.2.8)*
+
+$$
+\gamma_G = \gamma
+$$
+
+**Formfaktor der Kohäsion** *(chap. 9.2.12)*
+
+$$
+s_c = 1 + \frac{b}{L} \cdot \frac{N_q}{N_c}
+$$
+
+**Formfaktor der seitlichen Auflast** *(chap. 9.2.12)*
+
+$$
+s_q = 1 + \frac{b}{L} \cdot \tan \varphi_{eff}
+$$
+
+**Formfaktor des Gleitkörpergewichts** *(chap. 9.2.12)*
+
+$$
+s_{\gamma} = 1 - 0.4 \cdot \frac{b}{L}
+$$
+
+**Winkel der Einbindetiefe, in Grad** *(chap. 9.2.13)*
+
+$$
+\vartheta_t = \arctan\frac{t}{b}
+$$
+
+**Tiefenfaktor der Kohäsion** *(chap. 9.2.13)*
+
+$$
+d_c = 1 + 0.007 \cdot \vartheta_t \quad \left(\vartheta_t\ \text{en}\ {}^{\circ}\right)
+$$
+
+**Tiefenfaktor der seitlichen Auflast** *(chap. 9.2.13)*
+
+$$
+d_q = 1 + 0.035 \cdot \tan \varphi_{eff} \cdot \left(1 - \sin \varphi_{eff}\right)^{2} \cdot \vartheta_t \quad \left(\vartheta_t\ \text{en}\ {}^{\circ}\right)
+$$
+
+**Geländeneigungsfaktor der Kohäsion** *(chap. 9.2.15)*
+
+$$
+g_c = 1 - \frac{\beta}{147^\circ}
+$$
+
+**Geländeneigungsfaktor der Auflast und des Gleitkörpers** *(chap. 9.2.15)*
+
+$$
+g_q = \left(1 - 0.5 \cdot \tan \beta\right)^{5}
+$$
+
+**Sohlneigungsfaktor der Kohäsion** *(chap. 9.2.16)*
+
+$$
+b_c = 1 - \frac{\alpha}{147^\circ}
+$$
+
+**Sohlneigungsfaktor der seitlichen Auflast** *(chap. 9.2.16)*
+
+$$
+b_q = e^{-0.035 \cdot \alpha \cdot \tan \varphi_{eff}} \quad \left(\alpha\ \text{en}\ {}^{\circ}\right)
+$$
+
+**Sohlneigungsfaktor des Gleitkörpergewichts** *(chap. 9.2.16)*
+
+$$
+b_{\gamma} = e^{-0.047 \cdot \alpha \cdot \tan \varphi_{eff}} \quad \left(\alpha\ \text{en}\ {}^{\circ}\right)
+$$
+
+**Neigung der Last** *(chap. 9.2.14)*
+
+$$
+\delta_R = \arctan\frac{T_{Ed}}{N_{Ed}}
+$$
+
+**Lastneigungsfaktor der seitlichen Auflast** *(chap. 9.2.14)*
+
+$$
+i_q = \left[1 - \frac{0.5 \cdot T_{Ed}}{N_{Ed} + b \cdot L \cdot c_{eff} \cdot \cot \varphi_{eff}}\right]^{5}
+$$
+
+**Lastneigungsfaktor der Kohäsion** *(chap. 9.2.14)*
+
+$$
+i_c = i_q - \frac{1 - i_q}{N_q - 1}
+$$
+
+**Lastneigungsfaktor des Gleitkörpergewichts** *(chap. 9.2.14)*
+
+$$
+i_{\gamma} = \left[1 - \frac{\left(0.7 - \frac{\alpha}{450^\circ}\right) \cdot T_{Ed}}{N_{Ed} + b \cdot L \cdot c_{eff} \cdot \cot \varphi_{eff}}\right]^{5}
+$$
+
+**Bruchspannung in der Sohle** *(chap. 9.2.10)*
+
+$$
+\sigma_f = c_{eff} \cdot N_c \cdot s_c \cdot d_c \cdot i_c \cdot g_c \cdot b_c + \sigma_{v,0} \cdot N_q \cdot s_q \cdot d_q \cdot i_q \cdot g_q \cdot b_q + \tfrac{1}{2} \cdot \gamma_G \cdot b \cdot N_{\gamma} \cdot s_{\gamma} \cdot d_{\gamma} \cdot i_{\gamma} \cdot g_q \cdot b_{\gamma}
+$$
+
+**Grundbruchwiderstand** *(chap. 9.2.11; SIA 267:2013, 8.5.2.1, (29); 8.5.3.5)*
+
+$$
+N_{Rd} = \frac{\max\left[0;\ \sigma_f\right] \cdot b \cdot L}{\gamma_R}
+$$
+
+### Glissement
+
+Die Kraft T in der Sohle muss die Sohlfuge aufnehmen: drainiert durch Reibung zwischen Fundament und Boden, undrainiert durch die Scherfestigkeit des Bodens. Ein Erdwiderstand vor dem Fundament wird nicht angesetzt.
+
+**Sohlreibungswinkel, charakteristisch** *(SIA 267:2013, 8.4.1.1, (27), (28))*
+
+$$
+\delta_k = \min\left[k_{\delta} \cdot \varphi'_k;\ 35^\circ\right]
+$$
+
+**Sohlreibungswinkel, Bemessungswert** *(SIA 267:2013, 8.5.2.2)*
+
+$$
+\delta_d = \arctan\left(\frac{\tan \delta_k}{\gamma_{\varphi}}\right)
+$$
+
+**Résistance au glissement** *(SIA 267:2013, 8.5.2.2, (31))*
+
+$$
+T_{Rd} = \frac{N_{Ed} \cdot \tan \delta_d}{\gamma_R}
+$$
+
+### Tassement
+
+Unter der Last drückt sich das Korngerüst des Bodens zusammen. Je Teilschicht zählt die Zusatzspannung, die von der Pressung in der Sohle in ihrer Tiefe noch ankommt, und der M\_E-Wert ihrer Schicht: was den Boden nur wieder so stark belastet, wie er schon einmal belastet war, mit dem Modul der Wiederbelastung M'\_E, was darüber hinausgeht, mit dem der Erstbelastung M\_E. Unter der untersten Schicht gilt der Baugrund als unzusammendrückbar.
+
+**Setzung einer Teilschicht** *(chap. 8.5)*
+
+$$
+\Delta s = \frac{\bar{J} \, q_W \, \Delta z}{M'_E} + \frac{\bar{J} \, q_E \, \Delta z}{M_E} \qquad \bar{J} = \frac{J_o + J_u}{2} \qquad s = \sum \Delta s
+$$
+
+**Distance des Punktes K à l’angle, le long de L** *(chap. 8.10, figure 8.15)*
+
+$$
+x_K = 0.13 \cdot L
+$$
+
+**Distance des Punktes K à l’angle, le long de B** *(chap. 8.10, figure 8.15)*
+
+$$
+y_K = 0.13 \cdot B
+$$
+
+**Einflussfaktor nach Boussinesq in der Tiefe z: die vier Rechtecke, die sich im Punkt treffen** *(chap. 3.7, figure 3.15; annexe, tableau A1)*
+
+$$
+\begin{aligned} J &= J_E(x, y) + J_E(L - x, y) + J_E(x, B - y) + J_E(L - x, B - y) \\ J_E(a, b) &= \frac{1}{2\pi} \left[\arctan\frac{a \, b}{z \, R} + \frac{a \, b \, z}{R} \left(\frac{1}{a^2 + z^2} + \frac{1}{b^2 + z^2}\right)\right] \qquad R = \sqrt{a^2 + b^2 + z^2} \end{aligned}
+$$
+
+**Setzung aus Wiederbelastung** *(chap. 8.5)*
+
+$$
+s_W = \sum \Delta s_W
+$$
+
+**Setzung aus Erstbelastung** *(chap. 8.5)*
+
+$$
+s_E = \sum \Delta s_E
+$$
+
+**Tassement** *(chap. 8.2, 8.5)*
+
+$$
+s = s_W + s_E
+$$
+
+### Résistance externe du pieu
+
+Der Pfahl gibt seine Last über den Mantel und den Fuss an den Boden ab. Am Mantel reibt er an jeder Schicht, durch die er geht; am Fuss drückt er auf die Schicht, in der er steht. Die Summe ist der charakteristische äussere Widerstand. Auf Zug trägt nur der Mantel. Der Bemessungswert folgt mit zwei Faktoren der Norm: der Umrechnungsfaktor η\_a sagt, wie verlässlich der Widerstand bestimmt ist – aus einer Berechnung am wenigsten, aus einem statischen Versuch am meisten –, der Widerstandsbeiwert γ\_M,a deckt die Streuung des Bodens und der Ausführung.
+
+**Umfang des Pfahls**
+
+$$
+U = \pi \cdot D
+$$
+
+**Wirksame Spannung aus dem Gewicht des Bodens darüber** *(chap. 12.5)*
+
+$$
+\sigma'_v(z) = \sum \gamma_i \, t_i - u(z) \qquad u(z) = \gamma_w \cdot \max\left(0;\ z - t_w\right)
+$$
+
+**Mantelreibung drainiert, σ'\_v in der Mitte des Stücks** *(chap. 12.5)*
+
+$$
+q_{s,k} = K \cdot \sigma'_v \cdot \tan\delta \qquad \delta = k_{\delta} \cdot \varphi'_k
+$$
+
+**Mantelwiderstand** *(chap. 12.5; SIA 267:2013, 9.4.4.1.1)*
+
+$$
+R_{s,k} = U \cdot \sum h \, q_{s,k}
+$$
+
+**Fläche des Fusses**
+
+$$
+A_b = \frac{\pi \cdot D^{2}}{4}
+$$
+
+**Reibungswinkel für örtliches Abscheren** *(chap. 9.2.7, 12.5)*
+
+$$
+\varphi^{*} = \tfrac{2}{3} \cdot \varphi'_{k,3}
+$$
+
+**Kohäsion für örtliches Abscheren** *(chap. 9.2.7, 12.5)*
+
+$$
+c^{*} = \tfrac{2}{3} \cdot c'_{k,3}
+$$
+
+**Einbindung in die Schicht am Fuss** *(chap. 12.4, figure 12.3)*
+
+$$
+h = z_F - z_{o,3}
+$$
+
+**Form- und Tiefenfaktor, abgelesen nach φ'\_k und h/D** *(chap. 12.5, figure 12.4)*
+
+$$
+X = X\left(\varphi'_{k,3}, \tfrac{h}{D}\right)
+$$
+
+**Wirksame Spannung am Fuss** *(chap. 12.5)*
+
+$$
+\sigma'_{v,F} = \sum \gamma_i \, t_i - u
+$$
+
+**Spitzendruck, drainiert** *(chap. 12.5, figure 12.4)*
+
+$$
+q_{b,k} = \left(c^{*} \cdot N_c + \sigma'_{v,F} \cdot N_q\right) \cdot X
+$$
+
+**Spitzenwiderstand** *(chap. 12.5, figure 12.4; SIA 267:2013, 9.4.4.1.1)*
+
+$$
+R_{b,k} = A_b \cdot q_{b,k}
+$$
+
+**Äusserer Widerstand auf Druck, charakteristisch** *(SIA 267:2013, 9.4.4.1.1, (41); 9.4.4.1.6)*
+
+$$
+R_{a,k} = R_{b,k} + R_{s,k}
+$$
+
+**Äusserer Widerstand auf Zug, charakteristisch: nur der Mantel** *(SIA 267:2013, 9.4.4.1.1)*
+
+$$
+R_{a,k,Z} = R_{s,k}
+$$
+
+**Résistance externe en compression, valeur de dimensionnement** *(SIA 267:2013, 9.5.2.2.1, (42))*
+
+$$
+R_{a,d} = \frac{\eta_a \cdot R_{a,k}}{\gamma_{M,a}}
+$$
+
+### Résistance interne du pieu
+
+Der Pfahl selbst muss die Kraft tragen, die er an den Boden abgibt. Sein Querschnitt trägt sie nach SIA 262: ganz gestaucht oder ganz gedehnt, jeder Werkstoff mit seinem Gesetz und bis zu seiner Grenze. Ganz gedrückt darf der Beton nur bis −ε\_c1d gestaucht werden, und der Stahl darin nicht weiter. Der Umrechnungsfaktor η\_i deckt, was die Herstellung im Boden dem Querschnitt antun kann, ohne dass man es sieht: Fehlstellen im Beton, verschobene Bewehrung.
+
+**Fläche der Längsbewehrung**
+
+$$
+A_s = n \cdot \frac{\pi \cdot \varnothing_l^{2}}{4}
+$$
+
+**Radius des Kreises, auf dem die Längsstäbe liegen**
+
+$$
+r_s = \frac{D}{2} - c - \varnothing_w - \frac{\varnothing_l}{2}
+$$
+
+**Materialwiderstand auf Druck: Beton ohne die Stäbe, dazu die Stäbe** *(SIA 267:2013, 9.5.2.4.2)*
+
+$$
+R_{mat,d} = \left(A_c - A_s\right) \cdot \sigma_c + A_s \cdot \sigma_s
+$$
+
+**Materialwiderstand auf Zug: nur der Stahl** *(SIA 267:2013, 9.5.2.4.2)*
+
+$$
+R_{mat,d,Z} = A_s \cdot \sigma_s
+$$
+
+**Résistance interne en Compression, valeur de dimensionnement** *(SIA 267:2013, 9.5.2.4.1, (50))*
+
+$$
+R_{i,d} = \eta_i \cdot R_{mat,d}
+$$
+
+### Pfahlsteifigkeit
+
+Der Pfahl steht im Boden wie ein Stab auf Federn. Längs halten ihn die Reibung am Mantel und der Druck am Fuss, quer drückt er gegen den Boden neben sich. Wie stark die Federn sind, folgt aus dem Verformungsmodul der Schichten: am Mantel und am Fuss nach Cassan, quer nach der Norm. Die Federn am Kopf – wie weit er sich unter einer Last setzt, verschiebt und dreht – braucht das Modell des Tragwerks darüber; sie gelten mit dem charakteristischen Modul. Für die Schnittkräfte rechnet die Norm mit einem kleineren: in weicherem Boden weicht der Pfahl weiter aus und biegt sich stärker.
+
+**Dehnsteifigkeit des Pfahls**
+
+$$
+EA = E_{cm} \cdot \frac{\pi \cdot D^{2}}{4}
+$$
+
+**Biegesteifigkeit des Pfahls**
+
+$$
+EI = E_{cm} \cdot \frac{\pi \cdot D^{4}}{64}
+$$
+
+**Feder am Mantel je Meter Pfahl, für Bohrpfähle** *(chap. 12.8, figure 12.9)*
+
+$$
+k_l = B \cdot \pi \cdot D \qquad B = 0.42 \cdot E_{s,k}
+$$
+
+**Bettung quer, je Meter Pfahl** *(SIA 267:2013, 9.5.4.5, (53))*
+
+$$
+k_s = \frac{E_{s,k}}{D} \qquad k_s \cdot D = E_{s,k}
+$$
+
+**Bettung quer nahe dem Terrain abgemindert, z ab Terrain** *(SIA 267:2013, 9.5.4.5)*
+
+$$
+k_s(z) = k_s \cdot \min\left(1;\ \frac{z}{t_{red}}\right)
+$$
+
+**Feder am Fuss, in Schicht 3: A\_b · R / D mit R E\_s,k** *(chap. 12.8, figure 12.9)*
+
+$$
+K_b = \frac{\pi \cdot D \cdot 4.5 \cdot E_{s,k,3}}{4}
+$$
+
+**Gebetteter Stab: längs die Setzung w, quer die Verschiebung y** *(chap. 12.8, figure 12.9; chap. 12.10, figure 12.14)*
+
+$$
+EA \cdot w'' = k_l \cdot w \qquad EI \cdot y'''' = -k_s \cdot D \cdot y
+$$
+
+**Ressort axial en Compression** *(chap. 12.8, figure 12.9)*
+
+$$
+k_v = \frac{1\,\mathrm{MN}}{w_0}
+$$
+
+**Ressort transversal, tête libre de tourner** *(chap. 12.10, figure 12.14)*
+
+$$
+k_h = \frac{1\,\mathrm{MN}}{y_0}
+$$
+
+**Ressort transversal, tête encastrée** *(chap. 12.10, figure 12.14)*
+
+$$
+K_{HH} = \frac{1\,\mathrm{MN}}{y_{0,E}}
+$$
+
+**Kopplung: das Moment am eingespannten Kopf je Verschiebung** *(chap. 12.10, figure 12.14)*
+
+$$
+K_{HM} = \frac{M_{0,E}}{y_{0,E}}
+$$
+
+**Drehfeder, Kopf nicht verschoben: aus k\_h = K\_HH − K\_HM² / K\_MM**
+
+$$
+K_{MM} = \frac{K_{HM}^{2}}{K_{HH} - k_h}
+$$
+
+**Verformungsmodul der Tragsicherheit: hier führt zu wenig Steifigkeit zum Versagen** *(SIA 267:2013, 5.3.2.5)*
+
+$$
+E_{s,d} = \frac{E_{s,k}}{\gamma_E} \qquad \gamma_E = 1.5
+$$
+
+### Résistance externe transversale du pieu
+
+Quer zur Achse hält den Pfahl der Boden neben ihm. Gibt der Boden nach, dreht oder verschiebt sich der ganze Pfahl, oder er knickt in einem Gelenk, wo das Moment so gross wird, wie er tragen kann. Die Querkraft, bei der das zuerst geschieht, ist der charakteristische Widerstand quer; der Bemessungswert folgt wie längs mit η\_a und γ\_M,a. Dazu darf der Pfahl den Boden nirgends stärker drücken, als dieser hält: die Bettungskraft aus der Steifigkeit gegen den Erdwiderstand, in jeder Tiefe.
+
+**Erddruck drainiert, vorne passiv und hinten aktiv: wirksame Spannungen, ohne Reibung am Pfahl** *(chap. 9.3.5)*
+
+$$
+e_p = K_p \cdot \sigma'_v + 2 \cdot c' \cdot \sqrt{K_p} \qquad e_a = \frac{\sigma'_v}{K_p} - \frac{2 \cdot c'}{\sqrt{K_p}} \qquad K_p = \frac{1 + \sin\varphi'}{1 - \sin\varphi'}
+$$
+
+**Erdwiderstand je Meter Pfahl: vor dem schmalen Pfahl auf der dreifachen Breite** *(chap. 10.8)*
+
+$$
+p_{E,k} = b' \cdot \left(e_p - \max\left(0;\ e_a\right)\right) \qquad b' = 3 \cdot D
+$$
+
+**Frei drehbarer Kopf: der ganze Pfahl um s\_r gedreht, oder ein Gelenk in s\_h; s ab Kopf, e = M\_Ed / H\_Ed** *(SIA 267:2013, 9.4.4.2.2)*
+
+$$
+H \cdot \left|s_r + e\right| = \int_0^L p_{E,k} \cdot \left|s - s_r\right| ds \qquad H \cdot \left|s_h + e\right| = M_R + \int_0^{s_h} p_{E,k} \cdot \left(s_h - s\right) ds
+$$
+
+**Der ganze Pfahl verschoben** *(SIA 267:2013, 9.4.4.2.2)*
+
+$$
+H = \int_0^L p_{E,k}\, ds
+$$
+
+**Butée à cet endroit, valeur de dimensionnement** *(SIA 267:2013, 9.5.2.3.1, (49))*
+
+$$
+p_{E,d} = \frac{\eta_{a,tr} \cdot p_{E,k}}{\gamma_{M,a}}
+$$
+
+### Innerer Pfahlwiderstand quer
+
+Chargé transversalement, le pieu fléchit : à chaque profondeur agissent un moment et un effort tranchant, tels que la rigidité les a calculés. La section doit reprendre les deux – le moment avec l’effort normal à la même profondeur, l’effort tranchant dans le béton avec la spirale ou dans l’acier de l’élément porteur. η\_i réduit les deux résistances, comme dans le sens longitudinal.
+
+**Statische Höhe: bis zum Schwerpunkt der Stäbe in der gezogenen Hälfte** *(SIA 262:2025, 4.3.3.4.2)*
+
+$$
+d = \frac{D}{2} + \frac{2 \cdot r_s}{\pi}
+$$
+
+**Hebelarm der inneren Kräfte** *(SIA 262:2025, 4.3.3.4.2)*
+
+$$
+z = 0.9 \cdot d
+$$
+
+**Breite des Stegs: die Sehne des Kreises auf der Höhe des Druckgurts, die kleinste zwischen den Gurten**
+
+$$
+b_w = 2 \cdot \sqrt{\left(\frac{D}{2}\right)^{2} - \left(\frac{D}{2} - d + z\right)^{2}}
+$$
+
+**Querschnitt der Wendel: sie kreuzt den Schnitt zweimal**
+
+$$
+A_{sw} = 2 \cdot \frac{\pi \cdot \varnothing_w^{2}}{4}
+$$
+
+**Widerstand der Wendel: 70 % senkrechter Bügel** *(SIA 262:2025, 4.3.3.4.3, (45); 4.3.3.4.4)*
+
+$$
+V_{Rd,s} = 0.7 \cdot \frac{A_{sw}}{s_w} \cdot z \cdot f_{yd} \cdot \cot \alpha
+$$
+
+**Widerstand der Druckdiagonalen** *(SIA 262:2025, 4.3.3.4.6, (47))*
+
+$$
+V_{Rd,c} = b_w \cdot z \cdot k_c \cdot f_{cd} \cdot \sin \alpha \cdot \cos \alpha
+$$
+
+**Résistance à l’effort tranchant** *(SIA 267:2013, 9.5.2.4.1, (50))*
+
+$$
+V_{Rd} = \eta_i \cdot \min\left[V_{Rd,s};\ V_{Rd,c}\right]
+$$
+
+**Längszugkraft aus der Querkraft, je zur Hälfte an beiden Gurten: ein Zug in der Achse** *(SIA 262:2025, 4.3.3.4.11, (51))*
+
+$$
+F_{tVd} = \left|V\right| \cdot \cot \alpha
+$$
+
+**Normalkraft, mit der der Querschnitt biegt**
+
+$$
+N_V = N - F_{tVd}
+$$
+
+### Séisme
+
+Getrennte Teile des Kerns verbinden nur die Decken: jeder biegt sich um seinen eigenen Schwerpunkt, und ihre Trägheitsmomente werden addiert, ohne Steiner-Anteil zwischen ihnen. Innerhalb eines Teils bleibt er – seine Wände sind fest verbunden und biegen sich gemeinsam.
+
+Das Beben wird durch waagrechte Kräfte ersetzt: je Hauptrichtung eine Ersatzkraft aus dem Bemessungsspektrum bei der Grundschwingzeit, verteilt auf die Geschosse nach Höhe und Gewicht. Der Kern trägt sie als Kragarm, eingespannt am Fuss, in jedem Geschoss mit dessen Biegesteifigkeit; getrennte Teile am Fuss je nach ihrem Anteil daran.
+
+**Trägheitsmomente des Kerns, je Teil um seinen Schwerpunkt** *(par défaut, non vérifié dans la norme)*
+
+$$
+I_y = \sum_k I_{y,k} \qquad I_z = \sum_k I_{z,k} \qquad I_{yz} = \sum_k I_{yz,k}
+$$
+
+**Gewicht und Höhe eines Geschosses** *(SIA 261:2020, 16.5.2.3)*
+
+$$
+W_i = G_{k,i} + \psi_{2,i} \cdot Q_{k,i} \qquad z_i = \sum_{j \le i} h_j
+$$
+
+**Gewicht des Gebäudes** *(SIA 261:2020, 16.5.2.4)*
+
+$$
+\sum W = \sum_i W_i
+$$
+
+**Biegesteifigkeit des Kerns in einem Geschoss** *(SIA 261:2020, 16.5.5.2; par défaut, non vérifié dans la norme)*
+
+$$
+EI_i = \eta_{EI,i} \cdot E_{cm,i} \cdot I_i
+$$
+
+**Auslenkung des Dachs aus einem Geschoss – nach dem Arbeitssatz, M aus den Gewichten, a aus einer Kraft 1 am Dach** *(SIA 261:2020, 16.5.2.3, (40); par défaut, non vérifié dans la norme)*
+
+$$
+\Delta u_i = \frac{h_i}{6 \cdot EI_i} \cdot \left(M_{u,i} \cdot (2 \cdot a_{u,i} + a_{o,i}) + M_{o,i} \cdot (a_{u,i} + 2 \cdot a_{o,i})\right) \qquad a = H - z
+$$
+
+**Déplacement de la toiture, les poids agissant horizontalement en x sur le noyau** *(SIA 261:2020, 16.5.2.3, (40); par défaut, non vérifié dans la norme)*
+
+$$
+u_x = \sum_i \Delta u_i
+$$
+
+**Période fondamentale de vibration en x** *(SIA 261:2020, 16.5.2.3, (40))*
+
+$$
+T_{1,x} = 2 \cdot \sqrt{u_x} \quad \left(u_x\ \text{en}\ \mathrm{m}\right)
+$$
+
+**Bemessungsspektrum bei T₁ in x** *(SIA 261:2020, 16.2.4.1, (32))*
+
+$$
+S_{d,x} = 2.5 \cdot \gamma_f \cdot \frac{a_{gd}}{g} \cdot \frac{S}{q_x}
+$$
+
+**Force de remplacement en x** *(SIA 261:2020, 16.5.2.4, (41))*
+
+$$
+F_{d,x} = S_{d,x} \cdot \sum W
+$$
+
+**Verteilung auf die Geschosse** *(SIA 261:2020, 16.5.2.5, (42))*
+
+$$
+F_{d,i} = \frac{z_i \cdot W_i}{\sum_j z_j \cdot W_j} \cdot F_d
+$$
+
+**Kippmoment am Fuss in x**
+
+$$
+M_{0,x} = \sum_i F_{d,i} \cdot z_i
+$$
+
+**Limite de la période fondamentale de vibration** *(SIA 261:2020, 16.5.2.1, (39))*
+
+$$
+T_{1,max} = 4 \cdot T_C
+$$
+
+## Vérifications
+
+### Decke über EG
+
+**Données de la dalle**
+
+$$
+\text{Béton C30/37} \qquad \text{Acier d’armature B500B} \qquad h = 300\,\mathrm{mm} \qquad b_x = 1000\,\mathrm{mm}
+$$
+
+**Armature de haut en bas**
+
+| Nappe d’armature | Direction | Armature | $A_s\ [\mathrm{mm}^2]$ | Hauteur depuis la face inférieure [mm] |
+| :--- | :--- | :--- | ---: | ---: |
+| Enrobage supérieur | – | $35\,\mathrm{mm}$ | – | – |
+| Nappe 4 | y | $\varnothing 12@150$ | $754$ | $259$ |
+| Nappe 3 | x | $\varnothing 12@150$ | $754$ | $247$ |
+| Nappe 2 | x | $\varnothing 18@150 + \varnothing 12@150$ | $2450$ | $56 / 59$ |
+| Nappe 1 | y | $\varnothing 12@150$ | $754$ | $41$ |
+| Enrobage inférieur | – | $35\,\mathrm{mm}$ | – | – |
+
+| Vérification | Désignation | Résistance | Action | $\alpha_{eff}$ |
+| :--- | :--- | ---: | ---: | ---: |
+| Flexion et effort normal | Feld | $M_{Rd,x}(N_{Ed} = 0\,\mathrm{kN}) = 230.6\,\mathrm{kNm}$ | $M_{Ed,x} = 100.0\,\mathrm{kNm}$ | $2.31$ |
+| Flexion et effort normal | Feld mit Druck | $M_{Rd,x}(N_{Ed} = -300\,\mathrm{kN}) = 248.5\,\mathrm{kNm}$ | $M_{Ed,x} = 100.0\,\mathrm{kNm}$ | $2.48$ |
+| Flexion et effort normal | Stütze | $M_{Rd,x}(N_{Ed} = 0\,\mathrm{kN}) = -78.3\,\mathrm{kNm}$ | $M_{Ed,x} = -50.0\,\mathrm{kNm}$ | $1.57$ |
+| Déformation | Feld | $w_{max} = 17.1\,\mathrm{mm}$ | $w_{eff} = 14.6\,\mathrm{mm}$ | $1.17$ |
+| Règles constructives | Distance libre nappe 2 | $a_{2,x} = 60.0\,\mathrm{mm}$ | $a_{min,2,x} = 32.0\,\mathrm{mm}$ | $1.88$ |
+
+> **Remarque:** Fissures : déformation imposée, effort normal – Nappe 3 : non satisfaite (α\_eff = 0.996), désactivée. N\_s,adm = 754 mm² · 500 N/mm² = 377.0 kN \< N\_Riss = 378.3 kN.
+
+> **Remarque:** Rupture fragile en traction – Nappe 3 : non satisfaite (α\_eff = 0.87), désactivée. N\_Rd = 754 mm² · 435 N/mm² = 327.8 kN \< N\_Riss = 378.3 kN.
+
+**Indicateurs**
+
+| Indicateur | Symbole | Valeur |
+| :--- | :--- | ---: |
+| Quantité d’armature | $\mu_s$ | $123\,\mathrm{kg}/\mathrm{m}^{3}$ |
+| Hauteur des distanceurs | $h_{Dist}$ | $176\,\mathrm{mm}$ |
+| Facteur d’amplification, traction unten | $\omega_w$ | $4.18$ |
+| Facteur d’amplification, traction oben | $\omega_w'$ | $7.86$ |
+| Moment résistant, traction en bas | $M_{Rd}^{+}(N_{Ed} = 0)$ | $230.6\,\mathrm{kNm}$ |
+| Moment résistant, traction en haut | $M_{Rd}^{-}(N_{Ed} = 0)$ | $-78.3\,\mathrm{kNm}$ |
+| Résistance en traction | $N_{Rd}^{+}(M_{Ed} = 0)$ | $748.8\,\mathrm{kN}$ |
+| Résistance en compression | $N_{Rd}^{-}(M_{Ed} = 0)$ | $-6000\,\mathrm{kN}$ |
+| Hauteur de la zone comprimée relative, traction unten | $\left(x/d\right)^{+}$ | $0.258$ |
+| Hauteur de la zone comprimée relative, traction oben | $\left(x/d\right)^{-}$ | $0.078$ |
+| Résistance à l’effort tranchant sans étriers, maximale | $V_{Rd,max}$ | $266.3\,\mathrm{kN}/\mathrm{m}$ |
+| Résistance à l’effort tranchant sans étriers, minimale avec armature élastique | $V_{Rd,min}$ | $162.9\,\mathrm{kN}/\mathrm{m}$ |
+
+### Unterzug
+
+**Données de section**
+
+$$
+\text{C30/37} \qquad A = 180000\,\mathrm{mm}^2 \qquad y_S = 150.0\,\mathrm{mm} \qquad z_S = 300.0\,\mathrm{mm}
+$$
+
+**Armature et parois de contreventement**
+
+| Élément | Armature | Acier |
+| :--- | :--- | :--- |
+| Ligne 1 | $3 \varnothing 20$ | B500B |
+| Ligne 2 | $2 \varnothing 12$ | B500B |
+| Paroi 1 | $b_w = 100,\ 1 \times \varnothing 10\ @\ 150$ | B500B |
+| Paroi 2 | $b_w = 100,\ 1 \times \varnothing 10\ @\ 150$ | B500B |
+| Paroi 3 | $b_w = 100,\ 1 \times \varnothing 10\ @\ 150$ | B500B |
+| Paroi 4 | $b_w = 100,\ 1 \times \varnothing 10\ @\ 150$ | B500B |
+
+| Vérification | Désignation | Résistance | Action | $\alpha_{eff}$ |
+| :--- | :--- | ---: | ---: | ---: |
+| Flexion et effort normal | Feld | $M_{Rd} = 211.8\,\mathrm{kNm}$ | $M_{Ed} = 150.0\,\mathrm{kNm}$ | $1.41$ |
+| Effort tranchant et torsion | Feld | $V_{Rd} = 197.2\,\mathrm{kN}$ | $V_{Ed} = 112.5\,\mathrm{kN}$ | $1.75$ |
+
+**Indicateurs**
+
+| Indicateur | Symbole | Valeur |
+| :--- | :--- | ---: |
+| Quantité d’armature | $\mu_s$ | $51\,\mathrm{kg}/\mathrm{m}^{3}$ |
+| Moment résistant, Traction en bas | $M_{y,Rd}^{+}(N_{Ed} = 0)$ | $211.8\,\mathrm{kNm}$ |
+| Moment résistant, Traction en haut | $M_{y,Rd}^{-}(N_{Ed} = 0)$ | $-56.1\,\mathrm{kNm}$ |
+| Moment résistant, traction à gauche | $M_{z,Rd}^{+}(N_{Ed} = 0)$ | $60.8\,\mathrm{kNm}$ |
+| Moment résistant, traction à droite | $M_{z,Rd}^{-}(N_{Ed} = 0)$ | $-60.8\,\mathrm{kNm}$ |
+| Résistance en traction | $N_{Rd}^{+}$ | $508.1\,\mathrm{kN}$ |
+| Résistance en compression | $N_{Rd}^{-}$ | $-4044.1\,\mathrm{kN}$ |
+| Hauteur de la zone comprimée relative, Traction en bas | $\left(x/d\right)_{y}^{+}$ | $0.128$ |
+| Hauteur de la zone comprimée relative, Traction en haut | $\left(x/d\right)_{y}^{-}$ | $0.077$ |
+| Hauteur de la zone comprimée relative, traction à gauche | $\left(x/d\right)_{z}^{+}$ | $0.25$ |
+| Hauteur de la zone comprimée relative, traction à droite | $\left(x/d\right)_{z}^{-}$ | $0.25$ |
+| Résistance à l’effort tranchant en z | $V_{z,Rd}$ | $394.3\,\mathrm{kN}$ |
+| Résistance à l’effort tranchant en y | $V_{y,Rd}$ | $157.7\,\mathrm{kN}$ |
+| Résistance à la torsion | $T_{Rd}$ | $78.9\,\mathrm{kNm}$ |
+
+### Kern aus vier Wänden
+
+Aucune vérification effectuée.
+
+**Indicateurs**
+
+| Indicateur | Symbole | Valeur |
+| :--- | :--- | ---: |
+| Quantité d’armature | $\mu_s$ | $48\,\mathrm{kg}/\mathrm{m}^{3}$ |
+| Moment résistant, Traction en bas | $M_{y,Rd}^{+}(N_{Ed} = 0)$ | $65766.6\,\mathrm{kNm}$ |
+| Moment résistant, Traction en haut | $M_{y,Rd}^{-}(N_{Ed} = 0)$ | $-65766.6\,\mathrm{kNm}$ |
+| Moment résistant, traction à gauche | $M_{z,Rd}^{+}(N_{Ed} = 0)$ | $79089.7\,\mathrm{kNm}$ |
+| Moment résistant, traction à droite | $M_{z,Rd}^{-}(N_{Ed} = 0)$ | $-79089.7\,\mathrm{kNm}$ |
+| Résistance en traction | $N_{Rd}^{+}$ | $13375\,\mathrm{kN}$ |
+| Résistance en compression | $N_{Rd}^{-}$ | $-111689.7\,\mathrm{kN}$ |
+| Hauteur de la zone comprimée relative, Traction en bas | $\left(x/d\right)_{y}^{+}$ | $0.023$ |
+| Hauteur de la zone comprimée relative, Traction en haut | $\left(x/d\right)_{y}^{-}$ | $0.023$ |
+| Hauteur de la zone comprimée relative, traction à gauche | $\left(x/d\right)_{z}^{+}$ | $0.021$ |
+| Hauteur de la zone comprimée relative, traction à droite | $\left(x/d\right)_{z}^{-}$ | $0.021$ |
+
+### Fundament Stütze
+
+**Données de la fondation**
+
+$$
+\begin{aligned} & \varphi_{eff} = 27.51{}^{\circ} \qquad c_{eff} = 0\,\mathrm{kPa} \qquad \gamma = 21\,\mathrm{kN}/\mathrm{m}^{3} \qquad \gamma' = 11\,\mathrm{kN}/\mathrm{m}^{3} \qquad \gamma_R = 1.2 \\ & b = 2\,\mathrm{m} \qquad L = 2.5\,\mathrm{m} \qquad t = 1.2\,\mathrm{m} \qquad t_1 = 5\,\mathrm{m} \end{aligned}
+$$
+
+**Facteurs de capacité portante**
+
+| Cohésion |  | Surcharge latérale |  | Poids de la masse glissante |  |
+| :--- | ---: | :--- | ---: | :--- | ---: |
+| $N_{c}$ | $24.86$ | $N_{q}$ | $13.95$ | $N_{\gamma}$ | $12.14$ |
+| $s_{c}$ | $1.45$ | $s_{q}$ | $1.42$ | $s_{\gamma}$ | $0.68$ |
+| $d_{c}$ | $1.22$ | $d_{q}$ | $1.16$ | $d_{\gamma}$ | $1.00$ |
+| $i_{c}$ | $0.76$ | $i_{q}$ | $0.77$ | $i_{\gamma}$ | $0.70$ |
+| $g_{c}$ | $1.00$ | $g_{q}$ | $1.00$ | $g_{\gamma}$ | $1.00$ |
+| $b'_{c}$ | $1.00$ | $b'_{q}$ | $1.00$ | $b'_{\gamma}$ | $1.00$ |
+
+| Vérification | Désignation | Résistance | Action | $\alpha_{eff}$ |
+| :--- | :--- | ---: | ---: | ---: |
+| Rupture du sol de fondation | Tragsicherheit | $N_{Rd} = 2369.8\,\mathrm{kN}$ | $N_{Ed} = 1500.0\,\mathrm{kN}$ | $1.58$ |
+| Glissement | Tragsicherheit | $T_{Rd} = 650.9\,\mathrm{kN}$ | $T_{Ed} = 150.0\,\mathrm{kN}$ | $4.34$ |
+
+### Fundament Stütze
+
+**Données de la fondation**
+
+$$
+B = 2\,\mathrm{m} \qquad L = 2.5\,\mathrm{m} \qquad q_W = 24\,\mathrm{kN}/\mathrm{m}^{2} \qquad q_E = 196\,\mathrm{kN}/\mathrm{m}^{2} \qquad \text{starr, Punkt K}
+$$
+
+**Couches**
+
+| Couche | $z\ [\mathrm{m}]$ | $M_E\ [\mathrm{MN}/\mathrm{m}^{2}]$ | $M'_E\ [\mathrm{MN}/\mathrm{m}^{2}]$ | $s_W\ [\mathrm{mm}]$ | $s_E\ [\mathrm{mm}]$ | $s\ [\mathrm{mm}]$ |
+| :--- | ---: | ---: | ---: | ---: | ---: | ---: |
+| Kies, sandig | $0.00 – 2.00$ | $60.0$ | $180.0$ | $0.1$ | $3.4$ | $3.5$ |
+| Silt, tonig | $2.00 – 5.00$ | $15.0$ | $45.0$ | $0.2$ | $5.7$ | $6.0$ |
+| Moräne | $5.00 – 9.00$ | $100.0$ | $250.0$ | $0.0$ | $0.4$ | $0.4$ |
+
+| Vérification | Désignation | Résistance | Action | $\alpha_{eff}$ |
+| :--- | :--- | ---: | ---: | ---: |
+| Tassement | rigide, point K | $s_{zul} = 25.0\,\mathrm{mm}$ | $s = 9.9\,\mathrm{mm}$ | $2.54$ |
+
+### Pfahl Stütze
+
+**Données du pieu**
+
+$$
+\begin{aligned} & \text{Bohrpfahl} \qquad D = 900\,\mathrm{mm} \qquad L = 12\,\mathrm{m} \qquad t_K = 1.5\,\mathrm{m} \qquad t_w = 3\,\mathrm{m} \\ & n = 12 \qquad \varnothing_l = 20\,\mathrm{mm} \qquad c = 75\,\mathrm{mm} \qquad \varnothing_w = 10\,\mathrm{mm} \qquad s_w = 150\,\mathrm{mm} \qquad \eta_i = 0.8 \qquad \text{Berechnung} \qquad \eta_a = 0.7 \end{aligned}
+$$
+
+**Résistances**
+
+| Résistance |  | $\text{Compression}\ [\mathrm{kN}]$ | $\text{Traction}\ [\mathrm{kN}]$ |
+| :--- | :--- | ---: | ---: |
+| Fût | $R_{s,k}$ | $1085$ | $1085$ |
+| Pied | $R_{b,k}$ | $2999$ | – |
+| Externe, caractéristique | $R_{a,k}$ | $4084$ | $1085$ |
+| Externe, valeur de dimensionnement | $R_{a,d}$ | $2199$ | $475$ |
+| Section | $R_{mat,d}$ | $14156$ | $1639$ |
+| Interne, valeur de dimensionnement | $R_{i,d}$ | $11325$ | $1311$ |
+
+| Vérification | Désignation | Résistance | Action | $\alpha_{eff}$ |
+| :--- | :--- | ---: | ---: | ---: |
+| Résistance externe du pieu | Tragsicherheit | $R_{a,d} = 2199\,\mathrm{kN}$ | $N_{Ed} = 2000.0\,\mathrm{kN}$ | $1.10$ |
+| Résistance interne du pieu | Tragsicherheit | $R_{i,d} = 11325\,\mathrm{kN}$ | $N_{Ed} = 2000.0\,\mathrm{kN}$ | $5.66$ |
+| Résistance externe transversale du pieu | Tragsicherheit | $R_{tr,d} = 338.9\,\mathrm{kN}$ | $H_{Ed} = 100.0\,\mathrm{kN}$ | $3.39$ |
+| Réaction du sol sur le pieu | Tragsicherheit | $p_{E,d} = 137\,\mathrm{kN}/\mathrm{m}$ | $q_d = 68\,\mathrm{kN}/\mathrm{m}$ | $2.02$ |
+| Flexion dans le pieu | Tragsicherheit | $M_{Rd} = 904.0\,\mathrm{kNm}$ | $\left\vert M\right\vert  = 132.2\,\mathrm{kNm}$ | $6.84$ |
+| Effort tranchant dans le pieu | Tragsicherheit | $V_{Rd} = 268.7\,\mathrm{kN}$ | $\left\vert V\right\vert  = 100.0\,\mathrm{kN}$ | $2.69$ |
+
+**Indicateurs**
+
+| Indicateur | Symbole | Valeur |
+| :--- | :--- | ---: |
+| Ressort axial en compression | $k_v$ | $1095\,\mathrm{MN}/\mathrm{m}$ |
+| Ressort axial en traction | $k_{v,Z}$ | $936\,\mathrm{MN}/\mathrm{m}$ |
+| Ressort transversal, tête libre de tourner | $k_h$ | $66.26\,\mathrm{MN}/\mathrm{m}$ |
+| Ressort transversal, tête encastrée | $K_{HH}$ | $149.93\,\mathrm{MN}/\mathrm{m}$ |
+| Couplage en tête | $K_{HM}$ | $-249.35\,\mathrm{MN}$ |
+| Ressort rotationnel, tête non déplacée | $K_{MM}$ | $743.14\,\mathrm{MNm}/\mathrm{rad}$ |
+
+### Wohnhaus
+
+**Données du bâtiment**
+
+$$
+\begin{aligned} & \text{Zone Z1b, Baugrund C, BWK I} \\ & a_{gd} = 0.8\ \mathrm{m/s^2} \qquad \gamma_f = 1.0 \qquad q_x = 1.5 \qquad q_y = 1.5 \end{aligned}
+$$
+
+**Forces de remplacement**
+
+| Direction | $T_1\ [\mathrm{s}]$ | $S_d$ | $F_d\ [\mathrm{kN}]$ | $M_0\ [\mathrm{kNm}]$ | $F_d(q = 1)\ [\mathrm{kN}]$ | $M_0(q = 1)\ [\mathrm{kNm}]$ |
+| :--- | ---: | ---: | ---: | ---: | ---: | ---: |
+| x | $0.356$ | $0.193$ | $1976$ | $17065$ | $2964$ | $25597$ |
+| y | $0.356$ | $0.193$ | $1976$ | $17065$ | $2964$ | $25597$ |
+
+| Vérification | Désignation | Résistance | Action | $\alpha_{eff}$ |
+| :--- | :--- | ---: | ---: | ---: |
+| Méthode des forces de remplacement | Direction x | $T_{1,max} = 1.60\,\mathrm{s}$ | $T_{1,x} = 0.356\,\mathrm{s}$ | $4.50$ |
+| Méthode des forces de remplacement | Direction y | $T_{1,max} = 1.60\,\mathrm{s}$ | $T_{1,y} = 0.356\,\mathrm{s}$ | $4.50$ |
+
+Toutes les vérifications effectuées sont satisfaites.
+
+## Valeurs
+
+| Désignation | Symbole | Valeur | Unité | Origine |
+| :--- | :--- | ---: | :--- | :--- |
+| Aire de la section, Stütze 300×300 | $A_{\text{Q1}}$ | $90000$ | mm² | calculé |
+| Moment d’inertie autour de y, Stütze 300×300 | $I_{y,\text{Q1}}$ | $675$ | ·10⁶ mm⁴ | calculé |
+| Rigidité axiale, Stütze 300×300, C30/37 | $EA_{\text{Q1}}$ | $3026$ | MN | calculé |
+| Rigidité à la flexion, Stütze 300×300, C30/37 | $EI_{\text{Q1}}$ | $22693$ | kNm² | calculé |
+| Poids propre par mètre, Stütze 300×300, C30/37 | $g_{k,\text{Q1}}$ | $2.25$ | kN/m | calculé |
+| Largeur, Stütze 300×300 | $b_{\text{Q1}}$ | $300$ | mm | Valeur par défaut |
+| Hauteur, Stütze 300×300 | $h_{\text{Q1}}$ | $300$ | mm | Valeur par défaut |
+| Aire de la section, Unterzug | $A_{\text{Q2}}$ | $180000$ | mm² | calculé |
+| Moment d’inertie, Unterzug | $I_{\text{Q2}}$ | $5400$ | ·10⁶ mm⁴ | calculé |
+| Rigidité axiale, Unterzug, C30/37 | $EA_{\text{Q2}}$ | $6052$ | MN | calculé |
+| Rigidité à la flexion, Unterzug, C30/37 | $EI_{\text{Q2}}$ | $181547$ | kNm² | calculé |
+| Poids propre par mètre, Unterzug, C30/37 | $g_{k,\text{Q2}}$ | $4.5$ | kN/m | calculé |
+| Accélération de la pesanteur | $g$ | $10$ | m/s² | Valeur par défaut |
+| Valeur de dimensionnement du module d’élasticité | $E_{cd}$ | $28016$ | N/mm² | calculé |
+| Valeur moyenne du module d’élasticité | $E_{cm}$ | $33620$ | N/mm² | calculé |
+| Déformation spécifique à la fin de la branche ascendante | $\varepsilon_{c1d}$ | $2$ | ‰ | Valeur par défaut |
+| Déformation spécifique ultime du béton | $\varepsilon_{c2d}$ | $3.5$ | ‰ | Valeur par défaut |
+| Coefficient tenant compte de la réduction de la résistance | $\eta_{fc}$ | $1$ |  | calculé |
+| Coefficient pour la durée de l’action | $\eta_t$ | $1$ |  | Valeur par défaut |
+| Valeur de dimensionnement de la résistance à la compression du béton | $f_{cd}$ | $20$ | N/mm² | calculé |
+| Valeur caractéristique de la résistance à la compression sur cylindre | $f_{ck}$ | $30$ | N/mm² | Valeur par défaut |
+| Valeur moyenne de la résistance à la compression sur cylindre | $f_{cm}$ | $38$ | N/mm² | calculé |
+| Valeur moyenne de la résistance à la traction | $f_{ctm}$ | $2.9$ | N/mm² | Valeur par défaut |
+| Facteur partiel pour le béton | $\gamma_c$ | $1.5$ |  | Valeur par défaut |
+| Facteur partiel pour le module d’élasticité, éléments comprimés avec effets du second ordre | $\gamma_{cE}$ | $1.2$ |  | Valeur par défaut |
+| Coefficient du module d’élasticité selon le granulat | $k_E$ | $10000$ |  | Valeur par défaut |
+| Masse volumique du béton armé | $\rho_{sb}$ | $2500$ | kg/m³ | Valeur par défaut |
+| Valeur de dimensionnement de la contrainte limite de cisaillement | $\tau_{cd}$ | $1.1$ | N/mm² | calculé |
+| Module d’élasticité de l’acier d’armature | $E_s$ | $200000$ | N/mm² | Valeur par défaut |
+| Valeur de dimensionnement de la déformation spécifique sous charge maximale | $\varepsilon_{ud}$ | $4.5$ | % | Valeur par défaut |
+| Valeur de dimensionnement de la limite d’écoulement | $f_{yd}$ | $435$ | N/mm² | calculé |
+| Valeur de dimensionnement de la limite d’écoulement en compression | $f_{yd}^{-}$ | $435$ | N/mm² | calculé |
+| Valeur caractéristique de la limite d’écoulement | $f_{yk}$ | $500$ | N/mm² | Valeur par défaut |
+| Valeur caractéristique de la limite d’écoulement en compression | $f_{yk}^{-}$ | $500$ | N/mm² | Valeur par défaut |
+| Facteur partiel pour l’acier d’armature | $\gamma_s$ | $1.15$ |  | Valeur par défaut |
+| Charge permanente de l’étage | $G_{k,1}$ | $2500$ | kN | Valeur par défaut |
+| Charge permanente de l’étage | $G_{k,2}$ | $2500$ | kN | Valeur par défaut |
+| Charge permanente de l’étage | $G_{k,3}$ | $2500$ | kN | Valeur par défaut |
+| Charge permanente de l’étage | $G_{k,4}$ | $2000$ | kN | Valeur par défaut |
+| Charge utile de l’étage | $Q_{k,1}$ | $800$ | kN | Valeur par défaut |
+| Charge utile de l’étage | $Q_{k,2}$ | $800$ | kN | Valeur par défaut |
+| Charge utile de l’étage | $Q_{k,3}$ | $800$ | kN | Valeur par défaut |
+| Charge utile de l’étage | $Q_{k,4}$ | $0$ | kN | Valeur par défaut |
+| Part de la rigidité à la flexion non fissurée | $\eta_{EI,1}$ | $0.5$ |  | Valeur par défaut |
+| Part de la rigidité à la flexion non fissurée | $\eta_{EI,2}$ | $0.5$ |  | Valeur par défaut |
+| Part de la rigidité à la flexion non fissurée | $\eta_{EI,3}$ | $0.5$ |  | Valeur par défaut |
+| Part de la rigidité à la flexion non fissurée | $\eta_{EI,4}$ | $0.5$ |  | Valeur par défaut |
+| Hauteur de l’étage | $h_{1}$ | $3$ | m | Valeur par défaut |
+| Hauteur de l’étage | $h_{2}$ | $3$ | m | Valeur par défaut |
+| Hauteur de l’étage | $h_{3}$ | $3$ | m | Valeur par défaut |
+| Hauteur de l’étage | $h_{4}$ | $3$ | m | Valeur par défaut |
+| Moment d’inertie autour de y du noyau « Kern aus vier Wänden » | $I_y$ | $5.2214$ | m⁴ | calculé |
+| Moment d’inertie autour de y de la partie 1 du noyau « Kern aus vier Wänden » | $I_{y,1}$ | $0.0065$ | m⁴ | calculé |
+| Moment d’inertie autour de y de la partie 2 du noyau « Kern aus vier Wänden » | $I_{y,2}$ | $0.0065$ | m⁴ | calculé |
+| Moment d’inertie autour de y de la partie 3 du noyau « Kern aus vier Wänden » | $I_{y,3}$ | $2.6042$ | m⁴ | calculé |
+| Moment d’inertie autour de y de la partie 4 du noyau « Kern aus vier Wänden » | $I_{y,4}$ | $2.6042$ | m⁴ | calculé |
+| Produit d’inertie du noyau « Kern aus vier Wänden » | $I_{yz}$ | $0$ | m⁴ | calculé |
+| Moment d’inertie autour de z du noyau « Kern aus vier Wänden » | $I_z$ | $5.2214$ | m⁴ | calculé |
+| Moment d’inertie autour de z de la partie 1 du noyau « Kern aus vier Wänden » | $I_{z,1}$ | $2.6042$ | m⁴ | calculé |
+| Moment d’inertie autour de z de la partie 2 du noyau « Kern aus vier Wänden » | $I_{z,2}$ | $2.6042$ | m⁴ | calculé |
+| Moment d’inertie autour de z de la partie 3 du noyau « Kern aus vier Wänden » | $I_{z,3}$ | $0.0065$ | m⁴ | calculé |
+| Moment d’inertie autour de z de la partie 4 du noyau « Kern aus vier Wänden » | $I_{z,4}$ | $0.0065$ | m⁴ | calculé |
+| Degré de conformité de la méthode des forces de remplacement en x | $\alpha_{eff,x}$ | $4.50$ |  | calculé |
+| Degré de conformité de la méthode des forces de remplacement en y | $\alpha_{eff,y}$ | $4.50$ |  | calculé |
+| Coefficient de la charge utile, quasi permanent | $\psi_{2,1}$ | $0.3$ |  | Valeur par défaut |
+| Coefficient de la charge utile, quasi permanent | $\psi_{2,2}$ | $0.3$ |  | Valeur par défaut |
+| Coefficient de la charge utile, quasi permanent | $\psi_{2,3}$ | $0.3$ |  | Valeur par défaut |
+| Coefficient de la charge utile, quasi permanent | $\psi_{2,4}$ | $0.3$ |  | Valeur par défaut |
+| Coefficient de comportement en x | $q_x$ | $1.5$ |  | Valeur par défaut |
+| Coefficient de comportement en y | $q_y$ | $1.5$ |  | Valeur par défaut |
+| Accélération de la pesanteur | $g$ | $10$ | m/s² | Valeur par défaut |
+| Charge volumique du liquide | $\gamma_{fl}$ | $10$ | kN/m³ | calculé |
+| Masse volumique du liquide | $\rho_{fl}$ | $1000$ | kg/m³ | Valeur par défaut |
+| Longueur de la fondation | $L$ | $2.5$ | m | Valeur par défaut |
+| Inclinaison de la base de la fondation | $\alpha$ | $0$ | ° | Valeur par défaut |
+| Largeur de la fondation | $b$ | $2$ | m | Valeur par défaut |
+| Inclinaison du terrain | $\beta$ | $0$ | ° | Valeur par défaut |
+| Cohésion, valeur de dimensionnement | $c_{eff}$ | $0$ | kPa | calculé |
+| Cohésion, caractéristique | $c'_k$ | $0$ | kPa | Valeur par défaut |
+| Frottement à la base rapporté à l’angle de frottement interne, δ\_k/φ'\_k | $k_{\delta}$ | $1$ |  | Valeur par défaut |
+| Charge volumique du sol, sans facteur partiel | $\gamma$ | $21$ | kN/m³ | Valeur par défaut |
+| Coefficient de résistance pour la rupture du sol de fondation et le glissement | $\gamma_R$ | $1.2$ |  | Valeur par défaut |
+| Charge volumique du sol déjaugé | $\gamma'$ | $11$ | kN/m³ | calculé |
+| Facteur partiel de la cohésion | $\gamma_c$ | $1.5$ |  | Valeur par défaut |
+| Facteur partiel de l’angle de frottement interne | $\gamma_{\varphi}$ | $1.2$ |  | Valeur par défaut |
+| Charge volumique de l’eau souterraine | $\gamma_w$ | $10$ | kN/m³ | calculé |
+| Degré de conformité Glissement – Tragsicherheit | $\alpha_{eff,GL,\text{Tragsicherheit}}$ | $4.34$ |  | calculé |
+| Degré de conformité Rupture du sol de fondation – Tragsicherheit | $\alpha_{eff,GB,\text{Tragsicherheit}}$ | $1.58$ |  | calculé |
+| Angle de frottement interne, valeur de dimensionnement | $\varphi_{eff}$ | $27.51$ | ° | calculé |
+| Angle de frottement interne, caractéristique | $\varphi'_k$ | $32$ | ° | Valeur par défaut |
+| Surcharge permanente à côté de la fondation | $q_{Ed}$ | $0$ | kPa | Valeur par défaut |
+| Profondeur de la base de la fondation sous le terrain | $t$ | $1.2$ | m | Valeur par défaut |
+| Profondeur du niveau de la nappe phréatique le plus haut sous le terrain | $t_1$ | $5$ | m | Valeur par défaut |
+| Diamètre du pieu | $D$ | $900$ | mm | Valeur par défaut |
+| Module de déformation de Couche 1, caractéristique | $E_{s,k,1}$ | $10$ | MN/m² | Valeur par défaut |
+| Module de déformation de Couche 2, caractéristique | $E_{s,k,2}$ | $60$ | MN/m² | Valeur par défaut |
+| Module de déformation de Couche 3, caractéristique | $E_{s,k,3}$ | $120$ | MN/m² | Valeur par défaut |
+| Coefficient de pression des terres sur le fût dans Couche 2 | $K_{2}$ | $0.44$ |  | Valeur par défaut |
+| Coefficient de pression des terres sur le fût dans Couche 3 | $K_{3}$ | $0.41$ |  | Valeur par défaut |
+| Longueur du pieu | $L$ | $12$ | m | Valeur par défaut |
+| Enrobage de la spirale | $c$ | $75$ | mm | Valeur par défaut |
+| Cohésion de Couche 1, caractéristique | $c'_{k,1}$ | $0$ | kPa | Valeur par défaut |
+| Cohésion de Couche 2, caractéristique | $c'_{k,2}$ | $0$ | kPa | Valeur par défaut |
+| Cohésion de Couche 3, caractéristique | $c'_{k,3}$ | $5$ | kPa | Valeur par défaut |
+| Épaisseur de Couche 1 | $d_{1}$ | $2$ | m | Valeur par défaut |
+| Épaisseur de Couche 2 | $d_{2}$ | $6$ | m | Valeur par défaut |
+| Épaisseur de Couche 3 | $d_{3}$ | $15$ | m | Valeur par défaut |
+| Frottement pieu–sol dans Couche 2, comme part de φ'\_k | $k_{\delta,2}$ | $1$ |  | Valeur par défaut |
+| Frottement pieu–sol dans Couche 3, comme part de φ'\_k | $k_{\delta,3}$ | $1$ |  | Valeur par défaut |
+| Facteur de conversion de la résistance externe | $\eta_a$ | $0.7$ |  | Valeur par défaut |
+| Facteur de conversion de la résistance interne | $\eta_i$ | $0.8$ |  | Valeur par défaut |
+| Facteur de conversion de la résistance externe transversale | $\eta_{a,tr}$ | $0.7$ |  | Valeur par défaut |
+| Charge volumique de Couche 1 | $\gamma_{1}$ | $19$ | kN/m³ | Valeur par défaut |
+| Charge volumique de Couche 2 | $\gamma_{2}$ | $21$ | kN/m³ | Valeur par défaut |
+| Charge volumique de Couche 3 | $\gamma_{3}$ | $22$ | kN/m³ | Valeur par défaut |
+| Charge volumique de l’eau souterraine | $\gamma_w$ | $10$ | kN/m³ | calculé |
+| Nombre de barres longitudinales | $n$ | $12$ |  | Valeur par défaut |
+| Degré de conformité résistance externe – Tragsicherheit | $\alpha_{eff,a,\text{Tragsicherheit}}$ | $1.10$ |  | calculé |
+| Degré de conformité résistance interne – Tragsicherheit | $\alpha_{eff,i,\text{Tragsicherheit}}$ | $5.66$ |  | calculé |
+| Degré de conformité, flexion dans le pieu – Tragsicherheit | $\alpha_{eff,M,\text{Tragsicherheit}}$ | $6.84$ |  | calculé |
+| Degré de conformité, effort tranchant dans le pieu – Tragsicherheit | $\alpha_{eff,V,\text{Tragsicherheit}}$ | $2.69$ |  | calculé |
+| Degré de conformité, réaction du sol – Tragsicherheit | $\alpha_{eff,E,\text{Tragsicherheit}}$ | $2.02$ |  | calculé |
+| Degré de conformité, résistance externe transversale – Tragsicherheit | $\alpha_{eff,tr,\text{Tragsicherheit}}$ | $3.39$ |  | calculé |
+| Angle de frottement interne de Couche 1, caractéristique | $\varphi'_{k,1}$ | $30$ | ° | Valeur par défaut |
+| Angle de frottement interne de Couche 2, caractéristique | $\varphi'_{k,2}$ | $34$ | ° | Valeur par défaut |
+| Angle de frottement interne de Couche 3, caractéristique | $\varphi'_{k,3}$ | $36$ | ° | Valeur par défaut |
+| Diamètre des barres longitudinales | $\varnothing_l$ | $20$ | mm | Valeur par défaut |
+| Diamètre de la spirale | $\varnothing_w$ | $10$ | mm | Valeur par défaut |
+| Frottement latéral dans Couche 1, caractéristique | $q_{s,k,1}$ | $0$ | kPa | Valeur par défaut |
+| Pas de la spirale | $s_w$ | $150$ | mm | Valeur par défaut |
+| Ressort transversal, tête encastrée | $K_{HH}$ | $149.93$ | MN/m | calculé |
+| Couplage en tête | $K_{HM}$ | $-249.35$ | MN | calculé |
+| Ressort rotationnel, tête non déplacée | $K_{MM}$ | $743.14$ | MNm/rad | calculé |
+| Ressort transversal, tête libre de tourner | $k_h$ | $66.26$ | MN/m | calculé |
+| Ressort axial en compression | $k_v$ | $1095$ | MN/m | calculé |
+| Ressort axial en traction | $k_{v,Z}$ | $936$ | MN/m | calculé |
+| Profondeur de la tête du pieu sous le terrain | $t_K$ | $1.5$ | m | Valeur par défaut |
+| Profondeur sous le terrain jusqu’à laquelle l’appui élastique transversal croît depuis zéro | $t_{red}$ | $2$ | m | Valeur par défaut |
+| Profondeur du niveau de la nappe phréatique le plus haut sous le terrain | $t_w$ | $3$ | m | Valeur par défaut |
+| Diamètre maximal du granulat | $D_{max}$ | $32$ | mm | Valeur par défaut |
+| Largeur considérée (x) | $b$ | $1000$ | mm | Valeur par défaut |
+| Largeur considérée (y) | $b_y$ | $1000$ | mm | Valeur par défaut |
+| Quantité d’armature par mètre cube de béton | $\mu_s$ | $123$ | kg/m³ | calculé |
+| Enrobage supérieur | $c_{nom,o}$ | $35$ | mm | Valeur par défaut |
+| Enrobage inférieur | $c_{nom,u}$ | $35$ | mm | Valeur par défaut |
+| Hauteur des distanceurs (dessus de la nappe inférieure intérieure à dessous de la nappe supérieure intérieure) | $h_{Dist}$ | $176$ | mm | calculé |
+| Plus grande dimension de l’élément incorporé (largeur ou hauteur) | $e_{Einlage}$ | $0$ | mm | Valeur par défaut |
+| Épaisseur de la dalle | $h$ | $300$ | mm | Valeur par défaut |
+| Moment résistant pour N\_Ed = 0, traction en haut | $M_{Rd}^{-}(N_{Ed} = 0)$ | $-78.3$ | kNm | calculé |
+| Moment résistant pour N\_Ed = 0, traction en bas | $M_{Rd}^{+}(N_{Ed} = 0)$ | $230.6$ | kNm | calculé |
+| Résistance en compression pour M\_Ed = 0 | $N_{Rd}^{-}(M_{Ed} = 0)$ | $-6000$ | kN | calculé |
+| Résistance en traction pour M\_Ed = 0 | $N_{Rd}^{+}(M_{Ed} = 0)$ | $748.8$ | kN | calculé |
+| Résistance à l’effort tranchant sans étriers pour M\_Ed = 0 et N\_Ed = 0 | $V_{Rd,max}$ | $266.3$ | kN/m | calculé |
+| Résistance à l’effort tranchant sans étriers pour M\_Ed = M\_Rd et N\_Ed = 0 | $V_{Rd,min}$ | $162.9$ | kN/m | calculé |
+| Hauteur de la zone comprimée relative pour N\_Ed = 0, traction oben | $\left(x/d\right)^{-}$ | $0.078$ |  | calculé |
+| Hauteur de la zone comprimée relative pour N\_Ed = 0, traction unten | $\left(x/d\right)^{+}$ | $0.258$ |  | calculé |
+| Section d’armature nappe 1 Armature de base | $A_{s,1,y,g}$ | $754$ | mm² | calculé |
+| Diamètre de barre nappe 1 Armature de base | $\varnothing_{1,y,g}$ | $12$ | mm | Valeur par défaut |
+| Espacement nappe 1 Armature de base | $s_{1,y,g}$ | $150$ | mm | Valeur par défaut |
+| Profondeur nappe 1 Armature de base depuis le dessus | $z_{1,y,g}$ | $259$ | mm | calculé |
+| Section d’armature nappe 2 Armature de base | $A_{s,2,x,g}$ | $1696$ | mm² | calculé |
+| Diamètre de barre nappe 2 Armature de base | $\varnothing_{2,x,g}$ | $18$ | mm | Valeur par défaut |
+| Espacement nappe 2 Armature de base | $s_{2,x,g}$ | $150$ | mm | Valeur par défaut |
+| Profondeur nappe 2 Armature de base depuis le dessus | $z_{2,x,g}$ | $244$ | mm | calculé |
+| Section d’armature nappe 2 Armature complémentaire | $A_{s,2,x,z}$ | $754$ | mm² | calculé |
+| Diamètre de barre nappe 2 Armature complémentaire | $\varnothing_{2,x,z}$ | $12$ | mm | Valeur par défaut |
+| Espacement nappe 2 Armature complémentaire | $s_{2,x,z}$ | $150$ | mm | Valeur par défaut |
+| Profondeur nappe 2 Armature complémentaire depuis le dessus | $z_{2,x,z}$ | $241$ | mm | calculé |
+| Section d’armature nappe 3 Armature de base | $A_{s,3,x,g}$ | $754$ | mm² | calculé |
+| Diamètre de barre nappe 3 Armature de base | $\varnothing_{3,x,g}$ | $12$ | mm | Valeur par défaut |
+| Espacement nappe 3 Armature de base | $s_{3,x,g}$ | $150$ | mm | Valeur par défaut |
+| Profondeur nappe 3 Armature de base depuis le dessus | $z_{3,x,g}$ | $53$ | mm | calculé |
+| Section d’armature nappe 4 Armature de base | $A_{s,4,y,g}$ | $754$ | mm² | calculé |
+| Diamètre de barre nappe 4 Armature de base | $\varnothing_{4,y,g}$ | $12$ | mm | Valeur par défaut |
+| Espacement nappe 4 Armature de base | $s_{4,y,g}$ | $150$ | mm | Valeur par défaut |
+| Profondeur nappe 4 Armature de base depuis le dessus | $z_{4,y,g}$ | $41$ | mm | calculé |
+| Degré de conformité, Ductilité – nappe 2 | $\alpha_{eff,D,2}$ | $1.36$ |  | calculé |
+| Hauteur de la zone comprimée relative – nappe 2 | $\left(x/d\right)_{2}$ | $0.258$ |  | calculé |
+| Degré de conformité, Ductilité – nappe 3 | $\alpha_{eff,D,3}$ | $4.49$ |  | calculé |
+| Hauteur de la zone comprimée relative – nappe 3 | $\left(x/d\right)_{3}$ | $0.078$ |  | calculé |
+| Degré de conformité, distance libre – nappe 1 | $\alpha_{eff,KR,a,1}$ | $4.31$ |  | calculé |
+| Degré de conformité, distance libre – nappe 2 | $\alpha_{eff,KR,a,2}$ | $1.88$ |  | calculé |
+| Degré de conformité, distance libre – nappe 3 | $\alpha_{eff,KR,a,3}$ | $4.31$ |  | calculé |
+| Degré de conformité, distance libre – nappe 4 | $\alpha_{eff,KR,a,4}$ | $4.31$ |  | calculé |
+| Degré de conformité, espacement – nappe 2 | $\alpha_{eff,KR,s,2}$ | $4.00$ |  | calculé |
+| Degré de conformité, espacement – nappe 3 | $\alpha_{eff,KR,s,3}$ | $2.00$ |  | calculé |
+| Moment résistant pour N\_Ed (direction x) – Feld | $M_{Rd,x}(N_{Ed})_{\text{Feld}}$ | $230.6$ | kNm | calculé |
+| Degré de conformité direction x – Feld | $\alpha_{eff,x,\text{Feld}}$ | $2.31$ |  | calculé |
+| Moment résistant pour N\_Ed (direction x) – Feld mit Druck | $M_{Rd,x}(N_{Ed})_{\text{Feld mit Druck}}$ | $248.5$ | kNm | calculé |
+| Degré de conformité direction x – Feld mit Druck | $\alpha_{eff,x,\text{Feld mit Druck}}$ | $2.48$ |  | calculé |
+| Moment résistant pour N = 0, négatif (direction x) | $M_{Rd,x}(N=0)^{-}$ | $-78.3$ | kNm | calculé |
+| Moment résistant pour N = 0, positif (direction x) | $M_{Rd,x}(N=0)^{+}$ | $230.6$ | kNm | calculé |
+| Moment résistant positif maximal (direction x) | $M_{Rd,x}^{+}$ | $319$ | kNm | calculé |
+| Moment résistant négatif maximal (direction x) | $M_{Rd,x}^{-}$ | $-251.7$ | kNm | calculé |
+| Force de compression maximale pouvant être reprise (direction x) | $N_{Rd,x}^{-}$ | $-6000$ | kN | calculé |
+| Force de traction maximale pouvant être reprise (direction x) | $N_{Rd,x}^{+}$ | $1393.2$ | kN | calculé |
+| Moment résistant pour N\_Ed (direction x) – Stütze | $M_{Rd,x}(N_{Ed})_{\text{Stütze}}$ | $78.3$ | kNm | calculé |
+| Degré de conformité direction x – Stütze | $\alpha_{eff,x,\text{Stütze}}$ | $1.57$ |  | calculé |
+| Degré de conformité, Effort normal de fissuration – nappe 2 x | $\alpha_{eff,NR,2,x}$ | $3.24$ |  | calculé |
+| Degré de conformité, Effort normal de fissuration – nappe 3 x | $\alpha_{eff,NR,3,x}$ | $0.996$ |  | calculé |
+| Degré de conformité, Contrainte dans l’acier selon l’ouverture des fissures direction x – Feld (60 %) | $\alpha_{eff,\sigma,w,x,\text{Feld (60 \%)}}$ | $4.47$ |  | calculé |
+| Degré de conformité, Contrainte dans l’acier selon l’ouverture des fissures direction x – Feld mit Druck (60 %) | $\alpha_{eff,\sigma,w,x,\text{Feld mit Druck (60 \%)}}$ | $6.74$ |  | calculé |
+| Degré de conformité, Contrainte dans l’acier selon l’ouverture des fissures direction x – Stütze (60 %) | $\alpha_{eff,\sigma,w,x,\text{Stütze (60 \%)}}$ | $3.03$ |  | calculé |
+| Degré de conformité, rupture fragile – nappe 2 x | $\alpha_{eff,SV,2,x}$ | $5.57$ |  | calculé |
+| Degré de conformité, rupture fragile – nappe 3 x | $\alpha_{eff,SV,3,x}$ | $1.89$ |  | calculé |
+| Degré de conformité, rupture fragile en traction – nappe 2 x | $\alpha_{eff,SZ,2,x}$ | $2.82$ |  | calculé |
+| Degré de conformité, rupture fragile en traction – nappe 3 x | $\alpha_{eff,SZ,3,x}$ | $0.87$ |  | calculé |
+| Degré de conformité, déformation – Feld | $\alpha_{eff,w,\text{Feld}}$ | $1.17$ |  | calculé |
+| Degré de conformité, Déformation imposée en flexion – nappe 2 x | $\alpha_{eff,ZB,2,x}$ | $6.49$ |  | calculé |
+| Degré de conformité, Déformation imposée en flexion – nappe 3 x | $\alpha_{eff,ZB,3,x}$ | $2.12$ |  | calculé |
+| Facteur d’amplification de la flèche, traction oben | $\omega_w'$ | $7.86$ |  | calculé |
+| Facteur d’amplification de la flèche, traction unten | $\omega_w$ | $4.18$ |  | calculé |
+| Aire de la section brute | $A$ | $180000$ | mm² | calculé |
+| Aire d’acier de l’armature | $A_{s,tot}$ | $1169$ | mm² | calculé |
+| Moment d’inertie autour de y | $I_y$ | $5400$ | ·10⁶ mm⁴ | calculé |
+| Produit d’inertie | $I_{yz}$ | $0$ | ·10⁶ mm⁴ | calculé |
+| Moment d’inertie autour de z | $I_z$ | $1350$ | ·10⁶ mm⁴ | calculé |
+| Inclinaison maximale des bielles de compression | $\alpha_{max}$ | $45$ | ° | Valeur par défaut |
+| Inclinaison minimale des bielles de compression | $\alpha_{min}$ | $30$ | ° | Valeur par défaut |
+| Réduction de la résistance à la compression du béton dans les bielles de compression | $k_c$ | $0.55$ |  | Valeur par défaut |
+| Moment résistant pour N\_Ed = 0, traction à gauche | $M_{z,Rd}^{+}(N_{Ed} = 0)$ | $60.8$ | kNm | calculé |
+| Moment résistant pour N\_Ed = 0, Traction en haut | $M_{y,Rd}^{-}(N_{Ed} = 0)$ | $-56.1$ | kNm | calculé |
+| Moment résistant pour N\_Ed = 0, traction à droite | $M_{z,Rd}^{-}(N_{Ed} = 0)$ | $-60.8$ | kNm | calculé |
+| Moment résistant pour N\_Ed = 0, Traction en bas | $M_{y,Rd}^{+}(N_{Ed} = 0)$ | $211.8$ | kNm | calculé |
+| Résistance en compression pour une déformation spécifique uniforme | $N_{Rd}^{-}$ | $-4044.1$ | kN | calculé |
+| Résistance en traction pour une déformation spécifique uniforme | $N_{Rd}^{+}$ | $508.1$ | kN | calculé |
+| Résistance à la torsion des parois de contreventement, seules | $T_{Rd}$ | $78.9$ | kNm | calculé |
+| Résistance à l’effort tranchant en y des parois de contreventement, seules | $V_{y,Rd}$ | $157.7$ | kN | calculé |
+| Résistance à l’effort tranchant en z des parois de contreventement, seules | $V_{z,Rd}$ | $394.3$ | kN | calculé |
+| Quantité d’armature par mètre cube de béton | $\mu_s$ | $51$ | kg/m³ | calculé |
+| Hauteur de la zone comprimée relative pour N\_Ed = 0, traction à gauche | $\left(x/d\right)_{z}^{+}$ | $0.25$ |  | calculé |
+| Hauteur de la zone comprimée relative pour N\_Ed = 0, Traction en haut | $\left(x/d\right)_{y}^{-}$ | $0.077$ |  | calculé |
+| Hauteur de la zone comprimée relative pour N\_Ed = 0, traction à droite | $\left(x/d\right)_{z}^{-}$ | $0.25$ |  | calculé |
+| Hauteur de la zone comprimée relative pour N\_Ed = 0, Traction en bas | $\left(x/d\right)_{y}^{+}$ | $0.128$ |  | calculé |
+| Degré de conformité, ductilité – traction à gauche | $\alpha_{eff,x/d,\text{Zug links}}$ | $1.40$ |  | calculé |
+| Degré de conformité, ductilité – Traction en haut | $\alpha_{eff,x/d,\text{Zug oben}}$ | $4.56$ |  | calculé |
+| Degré de conformité, ductilité – traction à droite | $\alpha_{eff,x/d,\text{Zug rechts}}$ | $1.40$ |  | calculé |
+| Degré de conformité, ductilité – Traction en bas | $\alpha_{eff,x/d,\text{Zug unten}}$ | $2.73$ |  | calculé |
+| Degré de conformité, flexion et effort normal – Feld | $\alpha_{eff,\text{Feld}}$ | $1.41$ |  | calculé |
+| Force de compression maximale pouvant être reprise | $N_{Rd}^{-}$ | $-4044.1$ | kN | calculé |
+| Force de traction maximale pouvant être reprise | $N_{Rd}^{+}$ | $508.1$ | kN | calculé |
+| Degré de conformité, Effort normal de fissuration – section entière | $\alpha_{eff,NR}$ | $1.29$ |  | calculé |
+| Degré de conformité, Contrainte dans l’acier selon l’ouverture des fissures – Feld (60 %) | $\alpha_{eff,\sigma,w,\text{Feld (60 \%)}}$ | $2.67$ |  | calculé |
+| Degré de conformité, rupture fragile – traction à gauche | $\alpha_{eff,Riss,\text{Zug links}}$ | $2.45$ |  | calculé |
+| Degré de conformité, rupture fragile – Traction en haut | $\alpha_{eff,Riss,\text{Zug oben}}$ | $1.18$ |  | calculé |
+| Degré de conformité, rupture fragile – traction à droite | $\alpha_{eff,Riss,\text{Zug rechts}}$ | $2.45$ |  | calculé |
+| Degré de conformité, rupture fragile – Traction en bas | $\alpha_{eff,Riss,\text{Zug unten}}$ | $4.46$ |  | calculé |
+| Degré de conformité, rupture fragile en traction – section entière | $\alpha_{eff,SZ}$ | $1.12$ |  | calculé |
+| Degré de conformité, effort tranchant et torsion – Feld | $\alpha_{eff,V,\text{Feld}}$ | $1.75$ |  | calculé |
+| Degré de conformité, Déformation imposée en flexion – traction à gauche | $\alpha_{eff,ZB,\text{Zug links}}$ | $2.00$ |  | calculé |
+| Degré de conformité, Déformation imposée en flexion – Traction en haut | $\alpha_{eff,ZB,\text{Zug oben}}$ | $1.26$ |  | calculé |
+| Degré de conformité, Déformation imposée en flexion – traction à droite | $\alpha_{eff,ZB,\text{Zug rechts}}$ | $2.00$ |  | calculé |
+| Degré de conformité, Déformation imposée en flexion – Traction en bas | $\alpha_{eff,ZB,\text{Zug unten}}$ | $5.07$ |  | calculé |
+| Centre de gravité, y | $y_S$ | $150$ | mm | calculé |
+| Centre de gravité, z | $z_S$ | $300$ | mm | calculé |
+| Aire de la section brute | $A$ | $5000000$ | mm² | calculé |
+| Aire d’acier de l’armature | $A_{s,tot}$ | $30762$ | mm² | calculé |
+| Moment d’inertie autour de y | $I_y$ | $64635416.7$ | ·10⁶ mm⁴ | calculé |
+| Produit d’inertie | $I_{yz}$ | $0$ | ·10⁶ mm⁴ | calculé |
+| Moment d’inertie autour de z | $I_z$ | $91510416.7$ | ·10⁶ mm⁴ | calculé |
+| Inclinaison maximale des bielles de compression | $\alpha_{max}$ | $45$ | ° | Valeur par défaut |
+| Inclinaison minimale des bielles de compression | $\alpha_{min}$ | $30$ | ° | Valeur par défaut |
+| Réduction de la résistance à la compression du béton dans les bielles de compression | $k_c$ | $0.55$ |  | Valeur par défaut |
+| Moment résistant pour N\_Ed = 0, traction à gauche | $M_{z,Rd}^{+}(N_{Ed} = 0)$ | $79089.7$ | kNm | calculé |
+| Moment résistant pour N\_Ed = 0, Traction en haut | $M_{y,Rd}^{-}(N_{Ed} = 0)$ | $-65766.6$ | kNm | calculé |
+| Moment résistant pour N\_Ed = 0, traction à droite | $M_{z,Rd}^{-}(N_{Ed} = 0)$ | $-79089.7$ | kNm | calculé |
+| Moment résistant pour N\_Ed = 0, Traction en bas | $M_{y,Rd}^{+}(N_{Ed} = 0)$ | $65766.6$ | kNm | calculé |
+| Résistance en compression pour une déformation spécifique uniforme | $N_{Rd}^{-}$ | $-111689.7$ | kN | calculé |
+| Résistance en traction pour une déformation spécifique uniforme | $N_{Rd}^{+}$ | $13375$ | kN | calculé |
+| Quantité d’armature par mètre cube de béton | $\mu_s$ | $48$ | kg/m³ | calculé |
+| Hauteur de la zone comprimée relative pour N\_Ed = 0, traction à gauche | $\left(x/d\right)_{z}^{+}$ | $0.021$ |  | calculé |
+| Hauteur de la zone comprimée relative pour N\_Ed = 0, Traction en haut | $\left(x/d\right)_{y}^{-}$ | $0.023$ |  | calculé |
+| Hauteur de la zone comprimée relative pour N\_Ed = 0, traction à droite | $\left(x/d\right)_{z}^{-}$ | $0.021$ |  | calculé |
+| Hauteur de la zone comprimée relative pour N\_Ed = 0, Traction en bas | $\left(x/d\right)_{y}^{+}$ | $0.023$ |  | calculé |
+| Degré de conformité, ductilité – traction à gauche | $\alpha_{eff,x/d,\text{Zug links}}$ | $17.06$ |  | calculé |
+| Degré de conformité, ductilité – Traction en haut | $\alpha_{eff,x/d,\text{Zug oben}}$ | $15.32$ |  | calculé |
+| Degré de conformité, ductilité – traction à droite | $\alpha_{eff,x/d,\text{Zug rechts}}$ | $17.06$ |  | calculé |
+| Degré de conformité, ductilité – Traction en bas | $\alpha_{eff,x/d,\text{Zug unten}}$ | $15.32$ |  | calculé |
+| Force de compression maximale pouvant être reprise | $N_{Rd}^{-}$ | $-111689.7$ | kN | calculé |
+| Force de traction maximale pouvant être reprise | $N_{Rd}^{+}$ | $13375$ | kN | calculé |
+| Degré de conformité, Effort normal de fissuration – section entière | $\alpha_{eff,NR}$ | $6.36$ |  | calculé |
+| Degré de conformité, rupture fragile – traction à gauche | $\alpha_{eff,Riss,\text{Zug links}}$ | $5.36$ |  | calculé |
+| Degré de conformité, rupture fragile – Traction en haut | $\alpha_{eff,Riss,\text{Zug oben}}$ | $4.68$ |  | calculé |
+| Degré de conformité, rupture fragile – traction à droite | $\alpha_{eff,Riss,\text{Zug rechts}}$ | $5.36$ |  | calculé |
+| Degré de conformité, rupture fragile – Traction en bas | $\alpha_{eff,Riss,\text{Zug unten}}$ | $4.68$ |  | calculé |
+| Degré de conformité, rupture fragile en traction – section entière | $\alpha_{eff,SZ}$ | $5.53$ |  | calculé |
+| Degré de conformité, Déformation imposée en flexion – traction à gauche | $\alpha_{eff,ZB,\text{Zug links}}$ | $4.58$ |  | calculé |
+| Degré de conformité, Déformation imposée en flexion – Traction en haut | $\alpha_{eff,ZB,\text{Zug oben}}$ | $4.02$ |  | calculé |
+| Degré de conformité, Déformation imposée en flexion – traction à droite | $\alpha_{eff,ZB,\text{Zug rechts}}$ | $4.58$ |  | calculé |
+| Degré de conformité, Déformation imposée en flexion – Traction en bas | $\alpha_{eff,ZB,\text{Zug unten}}$ | $4.02$ |  | calculé |
+| Centre de gravité, y | $y_S$ | $6000$ | mm | calculé |
+| Centre de gravité, z | $z_S$ | $5000$ | mm | calculé |
+| Largeur de la fondation | $B$ | $2$ | m | Valeur par défaut |
+| Longueur de la fondation | $L$ | $2.5$ | m | Valeur par défaut |
+| Valeur M\_E de Couche 1, premier chargement | $M_{E,1}$ | $60$ | MN/m² | Valeur par défaut |
+| Valeur M\_E de Couche 2, premier chargement | $M_{E,2}$ | $15$ | MN/m² | Valeur par défaut |
+| Valeur M\_E de Couche 3, premier chargement | $M_{E,3}$ | $100$ | MN/m² | Valeur par défaut |
+| Valeur M\_E de Couche 1, rechargement | $M'_{E,1}$ | $180$ | MN/m² | Valeur par défaut |
+| Valeur M\_E de Couche 2, rechargement | $M'_{E,2}$ | $45$ | MN/m² | Valeur par défaut |
+| Valeur M\_E de Couche 3, rechargement | $M'_{E,3}$ | $250$ | MN/m² | Valeur par défaut |
+| Épaisseur de Couche 1 | $d_{1}$ | $2$ | m | Valeur par défaut |
+| Épaisseur de Couche 2 | $d_{2}$ | $3$ | m | Valeur par défaut |
+| Épaisseur de Couche 3 | $d_{3}$ | $4$ | m | Valeur par défaut |
+| Épaisseur maximale d’une sous-couche | $\Delta z_{max}$ | $0.5$ | m | Valeur par défaut |
+| Degré de conformité du tassement | $\alpha_{eff,s}$ | $2.54$ |  | calculé |
+| Pression due au premier chargement | $q_E$ | $196$ | kN/m² | Valeur par défaut |
+| Pression due au rechargement | $q_W$ | $24$ | kN/m² | Valeur par défaut |
+| Tassement admissible, à fixer pour chaque ouvrage | $s_{zul}$ | $25$ | mm | Valeur par défaut |
