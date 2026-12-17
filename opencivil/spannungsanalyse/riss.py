@@ -50,7 +50,7 @@ from typing import TYPE_CHECKING, Any, Callable, Mapping, Optional, Tuple
 
 from opencivil.core.einheiten import MIO_MM3, Groesse
 from opencivil.core.protokoll import Protokoll, Zwischenwerte
-from opencivil.core.sprache import T
+from opencivil.core.sprache import T, verbunden
 from opencivil.core.wert import kennung_aus
 from opencivil.material.basis import mit_index
 from opencivil.material.betonstahl import FLIESSDEHNUNG
@@ -104,7 +104,7 @@ class Bruttoriss:
     flaeche = T("Beton")
 
     #: Was eine Linie sagt, die bis zum Bruch nicht fliesst.
-    OHNE_FLIESSEN = "Bis zum Bruch fliesst kein Stahl: der Beton versagt zuerst."
+    OHNE_FLIESSEN = T("Bis zum Bruch fliesst kein Stahl: der Beton versagt zuerst.")
 
     #: Was die Erklaerung der festen Nulllinie ueber das Moment um die andere
     #: Achse sagt -- beim gezeichneten Querschnitt ist «einachsig» eine Wahl;
@@ -155,10 +155,10 @@ class Bruttoriss:
         return Modulbezug(
             I=self.brutto.traegheit(self.seite.um_y), A=self.A, E=self.E_cm,
             zeichen="E_{cm}", text="E_cm",
-            erklaerung=("Der äquivalente E-Modul ist der Modul, den ein reiner "
-                        "Betonquerschnitt bräuchte – ungerissen, ohne Stahl, elastisch –, um "
-                        "sich unter der laufenden Kraft gleich stark zu verformen wie der "
-                        "bewehrte Querschnitt."),
+            erklaerung=(T("Der äquivalente E-Modul ist der Modul, den ein reiner Betonquerschnitt"
+                          " bräuchte – ungerissen, ohne Stahl, elastisch –, um sich unter der "
+                          "laufenden Kraft gleich stark zu verformen wie der bewehrte "
+                          "Querschnitt.")),
             hinweis=(T("E_eq: der E-Modul, den der reine Betonquerschnitt – ungerissen, ohne "
                        "Stahl, elastisch – bräuchte, um sich gleich stark zu verformen; gezählt "
                        "ab dem Zustand ohne laufende Kraft.")))
@@ -241,43 +241,41 @@ class Bruttoriss:
         E_c_eff = w.spannung("E_c_eff", "E_{c,eff}",
                              wirksamer_modul(ein("E_cm").groesse.si, wahl.kriechzahl))
         p.formel(E_c_eff, r"\frac{@E_cm}{1 + @phi}", {"E_cm": ein("E_cm"), "phi": phi},
-                 titel="Wirksamer Elastizitätsmodul", referenz=REFERENZ_KRIECHEN)
+                 titel=T("Wirksamer Elastizitätsmodul"), referenz=REFERENZ_KRIECHEN)
 
         p.erklaerung(
-            "Ungerissen (Zustand I) trägt der Beton Druck und Zug, linear mit E_c,eff "
-            "– bis zum Riss: wo der Querschnitt reisst, sagt die Rissbedingung am "
-            "Bruttoquerschnitt, und nur dort zählt die Zugfestigkeit. Darüber gilt "
-            "der ungerissene Zustand nicht mehr, auch nicht zum Vergleich. Gerissen "
-            "(Zustand II) trägt der Beton keinen Zug, und im Druck gilt das Gesetz der "
-            "gewählten Rechenart.")
+            T("Ungerissen (Zustand I) trägt der Beton Druck und Zug, linear mit E_c,eff – bis zum"
+              " Riss: wo der Querschnitt reisst, sagt die Rissbedingung am Bruttoquerschnitt, und"
+              " nur dort zählt die Zugfestigkeit. Darüber gilt der ungerissene Zustand nicht "
+              "mehr, auch nicht zum Vergleich. Gerissen (Zustand II) trägt der Beton keinen Zug, "
+              "und im Druck gilt das Gesetz der gewählten Rechenart."))
         beton = {"f_c": ein("f_c"), "E_c": E_c_eff, "eps_c1d": ein("eps_c1d"),
                  "eps_c2d": ein("eps_c2d")}
-        BetonUngerissen(E_c=E_c_eff.groesse.si).protokoll(p, beton, titel="Ungerissen (Zustand I)")
+        BetonUngerissen(E_c=E_c_eff.groesse.si).protokoll(p, beton, titel=T("Ungerissen (Zustand "
+                                                                            "I)"))
         betongesetz(wahl, self.art, f_c=beton["f_c"].groesse.si, E_c=ein("E_cm").groesse.si,
                     eps_c1d=beton["eps_c1d"].groesse.si, eps_c2d=beton["eps_c2d"].groesse.si
-                    ).protokoll(p, beton, titel="Gerissen (Zustand II)", basis=w.basis)
+                    ).protokoll(p, beton, titel=T("Gerissen (Zustand II)"), basis=w.basis)
         if wahl.arten.einheitlich is None:
-            p.text("Die Betone rechnen je mit ihrer Rechenart; gezeigt ist das Gesetz "
-                   "des Betons, der zuerst reisst.")
+            p.text(T("Die Betone rechnen je mit ihrer Rechenart; gezeigt ist das Gesetz des "
+                     "Betons, der zuerst reisst."))
         if self.art.mit_block:
             p.erklaerung(
-                "Der Spannungsblock ist ein Modell für den Bruch: unter "
-                "(1 − 0.85)·ε_c2d trägt der Beton darin nichts. Über dem Riss ist die "
-                "Linie mit ihm darum weicher als der Querschnitt; ihr Ende ist der "
-                "Widerstand der 0.85·x-Vereinfachung. Ein Modul hängt an ihm nicht: "
-                "die Kriechzahl wirkt nur auf den ungerissenen Teil.")
+                T("Der Spannungsblock ist ein Modell für den Bruch: unter (1 − 0.85)·ε_c2d trägt "
+                  "der Beton darin nichts. Über dem Riss ist die Linie mit ihm darum weicher als "
+                  "der Querschnitt; ihr Ende ist der Widerstand der 0.85·x-Vereinfachung. Ein "
+                  "Modul hängt an ihm nicht: die Kriechzahl wirkt nur auf den ungerissenen Teil."))
         else:
             p.erklaerung(
-                "Unter 1 rechnet die Parabel k_σ nicht: dort hätte ihr Nenner im "
-                "ansteigenden Ast eine Nullstelle. So weit kommt es mit dem kriechweichen "
-                "Modul und charakteristischen Werten; mit k_σ = 1 ist der Beton bis f_c "
-                "bei ε_c1d linear.")
+                T("Unter 1 rechnet die Parabel k_σ nicht: dort hätte ihr Nenner im ansteigenden "
+                  "Ast eine Nullstelle. So weit kommt es mit dem kriechweichen Modul und "
+                  "charakteristischen Werten; mit k_σ = 1 ist der Beton bis f_c bei ε_c1d linear."))
         satz = wahl.saetze.einheitlich
         if satz is Werkstoffsatz.CHARAKTERISTISCH:
-            p.text("Mit charakteristischen Werten: f_ck statt f_cd, f_yk statt f_yd.")
+            p.text(T("Mit charakteristischen Werten: f_ck statt f_cd, f_yk statt f_yd."))
         elif satz is None:
-            p.text("Mit gemischten Werten: jeder Baustoff rechnet mit seinem Wertesatz, wie "
-                   "gewählt. Ein Widerstand heisst darum weder Rd noch Rk, sondern schlicht R.")
+            p.text(T("Mit gemischten Werten: jeder Baustoff rechnet mit seinem Wertesatz, wie "
+                     "gewählt. Ein Widerstand heisst darum weder Rd noch Rk, sondern schlicht R."))
 
         h = self.tiefe(w, ein)
         A, I = self.herleitung_riss(p, w, linie, ein, h)
@@ -297,19 +295,18 @@ class Bruttoriss:
                              mit_index(r"\varepsilon_{y}", stahl.symbol_index)))
             p.formel(w.dehnung(name, symbol, f_s.groesse.si / E_s.groesse.si),
                      r"\frac{@f_s}{@E_s}", {"f_s": f_s, "E_s": E_s},
-                     titel="Dehnung bei Fliessbeginn", name=FLIESSDEHNUNG)
+                     titel=T("Dehnung bei Fliessbeginn"), name=FLIESSDEHNUNG)
         p.erklaerung(
-            "Den gerissenen Teil rechnet die Linie über die Verformung, nicht über die "
-            "Kraft: zu jeder Krümmung (bei der N-ε-Linie: zu jeder Dehnung) wird die "
-            "Ebene gesucht, die die festgehaltene Grösse trägt. Sie endet bei der "
-            "grössten Verformung, zu der es noch ein Gleichgewicht gibt – dort ist die "
-            "erste Grenzdehnung erreicht. Es sind dieselben Grenzen wie im "
-            "Dehnungsfächer der genauen M-N-Linie.")
+            T("Den gerissenen Teil rechnet die Linie über die Verformung, nicht über die Kraft: "
+              "zu jeder Krümmung (bei der N-ε-Linie: zu jeder Dehnung) wird die Ebene gesucht, "
+              "die die festgehaltene Grösse trägt. Sie endet bei der grössten Verformung, zu der "
+              "es noch ein Gleichgewicht gibt – dort ist die erste Grenzdehnung erreicht. Es sind"
+              " dieselben Grenzen wie im Dehnungsfächer der genauen M-N-Linie."))
         p.ansatz(r"\varepsilon_{c,Rand} \ge -\varepsilon_{c2d} \qquad "
                  r"-\varepsilon_{ud} \le \varepsilon_{s,i} \le \varepsilon_{ud} \qquad "
                  r"\varepsilon\left(z_C\right) \ge -\varepsilon_{c1d}, \quad "
                  r"z_C = h \cdot \left(1 - \frac{\varepsilon_{c1d}}{\varepsilon_{c2d}}\right)",
-                 titel="Grenzdehnungen am Ende der Linie")
+                 titel=T("Grenzdehnungen am Ende der Linie"))
         return h, A, I
 
     def herleitung_riss(self, p: Protokoll, w: Zwischenwerte, linie: "Linie",
@@ -321,24 +318,25 @@ class Bruttoriss:
         """
         if self.einachsig:
             oben, unten = self.seite.raender
-            p.erklaerung(
-                f"Die Nulllinie bleibt parallel zur Achse der Biegung: gezogen wird der "
-                f"Rand {unten}, gedrückt der Rand {oben}. {self.ZUR_ANDEREN_ACHSE}Am "
-                f"Bruttoquerschnitt reisst der gezogene Rand, wenn N/A + M/W = f_ct,eff; "
-                f"W gehört zu diesem Rand, v_z ist sein Abstand vom Schwerpunkt.")
+            p.erklaerung(verbunden([t for t in (
+                T("Die Nulllinie bleibt parallel zur Achse der Biegung: gezogen wird der Rand "
+                  "{unten}, gedrückt der Rand {oben}.", unten=unten, oben=oben),
+                self.ZUR_ANDEREN_ACHSE,
+                T("Am Bruttoquerschnitt reisst der gezogene Rand, wenn N/A + M/W = f_ct,eff; W "
+                  "gehört zu diesem Rand, v_z ist sein Abstand vom Schwerpunkt.")) if t], " "))
             A, I = self.herleitung_bruttoquerschnitt(p, w, ein, h)
             v = w.laenge("v_z", "v_z", self.gerissen.unten,
-                         "Abstand des gezogenen Rands vom Schwerpunkt")
+                         T("Abstand des gezogenen Rands vom Schwerpunkt"))
             W = w.wert("W", "W", Groesse.aus_si(self.W, MIO_MM3), stellen=2)
             p.formel(W, r"\frac{@I}{@v}", {"I": I, "v": v},
-                     titel="Widerstandsmoment zum gezogenen Rand")
+                     titel=T("Widerstandsmoment zum gezogenen Rand"))
         else:
             p.erklaerung(
-                "Unter reiner Biegung kippt die Nulllinie, bis kein Moment um die andere "
-                "Achse bleibt. Am ungerissenen Bruttoquerschnitt hängt die Spannung dann "
-                "auch vom Deviationsmoment I_yz ab, und es reisst die Ecke zuerst, die ihre "
-                "Zugfestigkeit zuerst erreicht – bei einem unsymmetrischen Querschnitt eine "
-                "Ecke, nicht der ganze Rand.")
+                T("Unter reiner Biegung kippt die Nulllinie, bis kein Moment um die andere Achse "
+                  "bleibt. Am ungerissenen Bruttoquerschnitt hängt die Spannung dann auch vom "
+                  "Deviationsmoment I_yz ab, und es reisst die Ecke zuerst, die ihre "
+                  "Zugfestigkeit zuerst erreicht – bei einem unsymmetrischen Querschnitt eine "
+                  "Ecke, nicht der ganze Rand."))
             protokoll_spannung_ungerissen(p, self.brutto.biegung)
             A, I = self.herleitung_bruttoquerschnitt(p, w, ein, h)
             # Gekippt gehoert W zu einer Ecke -- es steht beim Rissmoment.
@@ -360,30 +358,30 @@ class Bruttoriss:
         f_ct_eff = protokoll_zugfestigkeit(
             p, w, k_t=self.riss.k_t, f_ct_eff=self.riss.f_ct_eff, h=h,
             f_ctm=ein(ecke.stoff.id_von("f_ctm")), teiler=MOMENTENTEILER,
-            titel="Beiwert für die Tiefe in Biegerichtung")
+            titel=T("Beiwert für die Tiefe in Biegerichtung"))
         vorspannung = _Abzug(protokoll_vorspannung(p, w, self.brutto, ecke, ein))
         p.formel(w.moment("M_Riss_N", "M_{Riss}(N)", linie.riss),
                  rf"\left(@f{vorspannung.vorlage} - \frac{{@N}}{{@A}}\right) \cdot @W",
                  {"f": f_ct_eff, "N": w.kraft("N", "N", linie.fest), "A": A, "W": W,
                   **vorspannung.werte},
-                 titel="Rissmoment bei der Normalkraft", referenz=vorspannung.referenz)
+                 titel=T("Rissmoment bei der Normalkraft"), referenz=vorspannung.referenz)
 
     def _herleitung_rissnormalkraft(self, p: Protokoll, w: Zwischenwerte, linie: "Linie",
                                     ein: Callable[[str], "Wert"], h: "Wert", A: "Wert",
                                     I: "Wert", v: Optional["Wert"]) -> None:
         """Die Rissnormalkraft beim Moment der Linie."""
         p.erklaerung(
-            "Dieselbe Rissbedingung, nach der Normalkraft aufgelöst. Unter Zug gilt "
-            f"k_t für die rissaktive Dicke t, {self.DICKE_UNTER_ZUG} – "
-            "nicht für h/3 wie beim Rissmoment. Ein negatives Moment zieht den anderen "
-            "Rand: dann gilt dessen Abstand.")
+            T("Dieselbe Rissbedingung, nach der Normalkraft aufgelöst. Unter Zug gilt k_t für die"
+              " rissaktive Dicke t, {dicke} – nicht für h/3 wie beim Rissmoment. "
+              "Ein negatives Moment zieht den anderen Rand: dann gilt dessen Abstand.",
+              dicke=self.DICKE_UNTER_ZUG))
         t = self.herleitung_dicke_unter_zug(p, w, h)
         M = linie.fest
         zug = self.rissnormalkraft(M)
         f_ct_eff = protokoll_zugfestigkeit(
             p, w, k_t=self.k_t_zug, f_ct_eff=zug.f_ct_eff, h=t,
             f_ctm=ein(zug.ecke.stoff.id_von("f_ctm")), teiler=1,
-            titel="Beiwert für die rissaktive Dicke")
+            titel=T("Beiwert für die rissaktive Dicke"))
         N_Riss = w.kraft("N_Riss_M", "N_{Riss}(M)", linie.riss)
         M_wert = w.moment("M", "M", M)
         vorspannung = _Abzug(protokoll_vorspannung(p, w, self.brutto, zug.ecke, ein))
@@ -393,14 +391,14 @@ class Bruttoriss:
             gezogen = zug.sigma_M > 0.0 if M != 0.0 else True
             rand = v if (M >= 0.0) == gezogen else w.laenge(
                 "v_d", "v_d", self.gerissen.oben,
-                "Abstand des gedrückten Rands vom Schwerpunkt, negativ")
+                T("Abstand des gedrückten Rands vom Schwerpunkt, negativ"))
             p.formel(N_Riss,
                      rf"\left(@f{vorspannung.vorlage} - \frac{{@M \cdot @v}}{{@I}}\right) \cdot @A",
                      {"f": f_ct_eff, "M": M_wert, "v": rand, "I": I, "A": A,
                       **vorspannung.werte},
-                     titel="Rissnormalkraft beim Moment", referenz=vorspannung.referenz)
+                     titel=T("Rissnormalkraft beim Moment"), referenz=vorspannung.referenz)
             return
-        sigma = w.spannung("sigma_M", r"\sigma_M", zug.sigma_M, "aus dem Moment allein", stellen=2)
+        sigma = w.spannung("sigma_M", r"\sigma_M", zug.sigma_M, T("aus dem Moment allein"), stellen=2)
         if M != 0.0 and zug.sigma_M > 0.0:
             # Das Moment zieht die Ecke: σ_M = |M|/W, mit W in der Richtung,
             # in die es zieht.
@@ -410,35 +408,36 @@ class Bruttoriss:
                 p, w, self.brutto, zug.ecke, abs(M) / zug.sigma_M,
                 *((M_y, M_z) if M > 0.0 else (-M_y, -M_z)))
             p.formel(sigma, r"\frac{\left|@M\right|}{@W}", {"M": M_wert, "W": W},
-                     titel="Spannung aus dem Moment an der Ecke, die zuerst reisst")
+                     titel=T("Spannung aus dem Moment an der Ecke, die zuerst reisst"))
         else:
-            p.wert(sigma, titel="Spannung aus dem Moment an der Ecke, die zuerst reisst")
+            p.wert(sigma, titel=T("Spannung aus dem Moment an der Ecke, die zuerst reisst"))
         p.formel(N_Riss, rf"\left(@f{vorspannung.vorlage} - @sigma\right) \cdot @A",
                  {"f": f_ct_eff, "sigma": sigma, "A": A, **vorspannung.werte},
-                 titel="Rissnormalkraft beim Moment", referenz=vorspannung.referenz)
+                 titel=T("Rissnormalkraft beim Moment"), referenz=vorspannung.referenz)
 
     # -- Der reine Betonquerschnitt des Moduls ------------------------------------
 
     def herleitung_traegheit(self, p: Protokoll, w: Zwischenwerte, I: "Wert") -> "Wert":
         """Der reine Betonquerschnitt des Moduls ueber dem Moment: der Bruttoquerschnitt."""
         if self.einachsig:
-            p.erklaerung(f"Der reine Betonquerschnitt ist der Bruttoquerschnitt, um die "
-                         f"Achse der Biegung: I_c = {I.symbol.replace('_', '')}.")
+            p.erklaerung(T("Der reine Betonquerschnitt ist der Bruttoquerschnitt, um die Achse "
+                           "der Biegung: I_c = {zeichen}.", zeichen=I.symbol.replace('_', '')))
         else:
             p.erklaerung(
-                "Der reine Betonquerschnitt ist der Bruttoquerschnitt. Unter reiner Biegung "
-                "kippt auch seine Nulllinie, und senkrecht zur Achse der Biegung krümmt er "
-                "sich darum stärker, als I allein sagt: wie ein Querschnitt mit I_c. Sonst "
-                "zeigte ein ungerissener unsymmetrischer Querschnitt schon seiner Form wegen "
-                "einen kleineren Modul.")
+                T("Der reine Betonquerschnitt ist der Bruttoquerschnitt. Unter reiner Biegung "
+                  "kippt auch seine Nulllinie, und senkrecht zur Achse der Biegung krümmt er sich"
+                  " darum stärker, als I allein sagt: wie ein Querschnitt mit I_c. Sonst zeigte "
+                  "ein ungerissener unsymmetrischer Querschnitt schon seiner Form wegen einen "
+                  "kleineren Modul."))
         return protokoll_traegheit(p, w, self.brutto, self.seite.um_y, I, name="I_c",
-                                   symbol="I_c", titel="Reiner Betonquerschnitt")
+                                   symbol="I_c", titel=T("Reiner Betonquerschnitt"))
 
     def herleitung_flaeche(self, p: Protokoll, w: Zwischenwerte, A: "Wert") -> "Wert":
         """Der reine Betonquerschnitt des Moduls ueber der Normalkraft: der Bruttoquerschnitt."""
         bezug = w.flaeche("A_c", "A_c", self.A)
-        p.erklaerung(f"Der reine Betonquerschnitt ist der Bruttoquerschnitt: A_c = {A.symbol}.")
-        p.wert(bezug, titel="Reiner Betonquerschnitt")
+        p.erklaerung(T("Der reine Betonquerschnitt ist der Bruttoquerschnitt: A_c = {zeichen}.",
+                       zeichen=A.symbol))
+        p.wert(bezug, titel=T("Reiner Betonquerschnitt"))
         return bezug
 
 

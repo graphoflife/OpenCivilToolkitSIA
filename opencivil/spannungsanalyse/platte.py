@@ -84,7 +84,7 @@ class Loeserpaar(Bruttoriss):
     #: Ein positives Moment zieht unten.
     seite = Zugseite.UNTEN
 
-    DICKE_UNTER_ZUG = "die Dicke der Platte"
+    DICKE_UNTER_ZUG = T("die Dicke der Platte")
 
     def ebenen(self) -> Zustaende:
         """Die Ebenen der Platte: ein Rechteck, die Nulllinie bleibt parallel zur Achse."""
@@ -115,10 +115,10 @@ class Loeserpaar(Bruttoriss):
         """Das Rechteck ``b × h`` des Streifens, ohne Stahl: ``A`` und ``I`` aus b und h."""
         A = w.flaeche("A", "A", self.A, T("Fläche des Bruttoquerschnitts"))
         p.formel(A, r"@b \cdot @h", {"b": ein("b"), "h": h},
-                 titel="Bruttoquerschnitt: Fläche", name="Fläche eines Rechtecks")
+                 titel=T("Bruttoquerschnitt: Fläche"), name="Fläche eines Rechtecks")
         I = w.wert("I", "I", Groesse.aus_si(self.I, MIO_MM4), stellen=1)
         p.formel(I, r"\frac{@b \cdot \left(@h\right)^{3}}{12}", {"b": ein("b"), "h": h},
-                 titel="Bruttoquerschnitt: Trägheitsmoment",
+                 titel=T("Bruttoquerschnitt: Trägheitsmoment"),
                  name="Flächenträgheitsmoment eines Rechtecks")
         return A, I
 
@@ -128,8 +128,8 @@ class Loeserpaar(Bruttoriss):
         Abmessung der Platte (:func:`~opencivil.nachweis.rissgroessen.rissaktive_dicke`).
         Ein Satz statt einer Formel -- ``t`` steht fuer ``h``, wie bisher.
         """
-        p.erklaerung("Der Streifen b ist keine Abmessung der Platte: in ihrer Ebene ist "
-                     "sie unbegrenzt. Darum ist t = h.")
+        p.erklaerung(T("Der Streifen b ist keine Abmessung der Platte: in ihrer Ebene ist sie "
+                       "unbegrenzt. Darum ist t = h."))
         return h
 
     def herleitung_dehnung_am_ende(self, p: Protokoll, w: Zwischenwerte, bruch: "Grenzzustand",
@@ -138,7 +138,7 @@ class Loeserpaar(Bruttoriss):
         p.formel(w.dehnung("eps_mu", r"\varepsilon_{m,u}", bruch.verformung),
                  r"\frac{@eps_oben + @eps_unten}{2}",
                  {"eps_oben": oben, "eps_unten": unten},
-                 titel="Grösste Dehnung auf halber Höhe")
+                 titel=T("Grösste Dehnung auf halber Höhe"))
 
 
 def loeserpaar(querschnitt, richtung: Richtung, wert: Callable[[str], float],

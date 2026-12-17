@@ -395,9 +395,9 @@ class AmSchnitt:
                  r"@eps_oben + \left(@eps_unten - @eps_oben\right) \cdot \frac{@v}{@h}",
                  {"eps_oben": oben, "eps_unten": unten,
                   "v": w.laenge("v_o", "v_o", -bruch.ebene.loeser.oben,
-                                "Abstand des oberen Rands vom Schwerpunkt"),
+                                T("Abstand des oberen Rands vom Schwerpunkt")),
                   "h": h},
-                 titel="Grösste Dehnung im Schwerpunkt")
+                 titel=T("Grösste Dehnung im Schwerpunkt"))
 
 
 def zerlegung(q: Querschnitt, herkunft: Sequence[Bewehrungselement],
@@ -455,9 +455,9 @@ class Schnittpaar(AmSchnitt, Bruttoriss):
     ihrer eigenen ID, denn welche Ecke unter Zug zuerst reisst, haengt am Moment.
     """
 
-    ZUR_ANDEREN_ACHSE = ("Das Moment um die andere Achse, das ein unsymmetrischer "
-                         "Querschnitt dabei weckt, zählt nicht. ")
-    DICKE_UNTER_ZUG = "die kleinere Abmessung des Betons"
+    ZUR_ANDEREN_ACHSE = T("Das Moment um die andere Achse, das ein unsymmetrischer Querschnitt "
+                          "dabei weckt, zählt nicht.")
+    DICKE_UNTER_ZUG = T("die kleinere Abmessung des Betons")
 
     def ebenen(self) -> Zustaende:
         """Die Ebenen beider Zustaende (:meth:`AmSchnitt.zustand`)."""
@@ -469,7 +469,7 @@ class Schnittpaar(AmSchnitt, Bruttoriss):
 
     def tiefe(self, w: Zwischenwerte, ein: Callable[[str], "Wert"]) -> "Wert":
         """Die Ausdehnung des Betons in Zugrichtung -- aus der Zeichnung, kein Wert des Rechenwerks."""
-        return w.laenge("h", "h", self.gerissen.h, "Ausdehnung des Betons in Zugrichtung")
+        return w.laenge("h", "h", self.gerissen.h, T("Ausdehnung des Betons in Zugrichtung"))
 
     def herleitung_bruttoquerschnitt(self, p: Protokoll, w: Zwischenwerte,
                                      ein: Callable[[str], "Wert"],
@@ -482,8 +482,8 @@ class Schnittpaar(AmSchnitt, Bruttoriss):
         t = w.laenge("t", "t", self.t_zug)
         p.formel(t, r"\min\left[@h;\ @b\right]",
                  {"h": h, "b": w.laenge("b", "b", self.breite,
-                                         "Ausdehnung des Betons quer zur Zugrichtung")},
-                 titel="Rissaktive Dicke unter Zug: die kleinere Abmessung",
+                                         T("Ausdehnung des Betons quer zur Zugrichtung"))},
+                 titel=T("Rissaktive Dicke unter Zug: die kleinere Abmessung"),
                  name="Rissaktive Dicke des gezeichneten Querschnitts")
         return t
 

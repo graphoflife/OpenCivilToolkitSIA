@@ -235,24 +235,24 @@ def modul_bei(paar: Paar, *, N: float, M: float) -> Tuple[Optional[Modulstelle],
     riss = paar.rissmoment_bei(N)
     if M == 0.0:
         if riss <= 0.0:
-            return None, ("schon die Normalkraft allein reisst den Querschnitt auf – "
-                          "ohne Moment gibt es kein E_eq.")
+            return None, (T("schon die Normalkraft allein reisst den Querschnitt auf – ohne "
+                            "Moment gibt es kein E_eq."))
         M = 0.5 * riss
     null = (ungerissen if riss > 0.0 else gerissen).zu_kraeften(N, 0.0)
     if null is None:
-        return None, ("schon ohne Moment gibt es keine Gleichgewichtslage – die "
-                      "Normalkraft allein übersteigt, was der Querschnitt aufnimmt.")
+        return None, (T("schon ohne Moment gibt es keine Gleichgewichtslage – die Normalkraft "
+                        "allein übersteigt, was der Querschnitt aufnimmt."))
     ist_gerissen = M > riss
     ebene = (gerissen if ist_gerissen else ungerissen).zu_kraeften(N, M)
     if ebene is None:
-        return None, ("bei diesem Moment gibt es keine Gleichgewichtslage – es "
-                      "übersteigt den Biegewiderstand bei dieser Normalkraft.")
+        return None, (T("bei diesem Moment gibt es keine Gleichgewichtslage – es übersteigt den "
+                        "Biegewiderstand bei dieser Normalkraft."))
     bezug = paar.modulbezug
     linie = Modullinie(Analyseart.MOMENT_EMODUL, Linie(Analyseart.MOMENT_KRUEMMUNG, N, riss),
                        bezug, null.kruemmung)
     modul = linie.modul(M, ebene.kruemmung)
     if modul is None:
-        return None, "unter diesem Moment krümmt sich der Querschnitt nicht."
+        return None, T("unter diesem Moment krümmt sich der Querschnitt nicht.")
     return Modulstelle(N=N, M=M, riss=riss, gerissen=ist_gerissen, chi_0=null.kruemmung,
                        chi=ebene.kruemmung, I_c=bezug.I, modul=modul), ""
 
@@ -263,10 +263,6 @@ class Modulbefund:
 
     stelle: Optional[Modulstelle]
     grund: str = ""
-
-
-#: Was eine Suche ohne Bewehrung sagt -- in der Analyse und in der Platte.
-OHNE_BEWEHRUNG = "ohne sie gibt es keine Momenten-Krümmungs-Linie."
 
 
 @dataclass(frozen=True)
@@ -300,10 +296,12 @@ class ModulAusAnalyse:
         bauweise = self.analyse.bauweise
         if bauweise is not Bauweise.STAHLBETON:
             return None, seite.beschriftung, (
-                f"das gibt es bisher nur für einen {Bauweise.STAHLBETON.querschnitt}, und "
-                f"«{self.analyse.name}» ist ein {bauweise.querschnitt}.")
+                T("das gibt es bisher nur für einen {stahlbeton}, und «{name}» ist ein {bauweise}.",
+                  stahlbeton=Bauweise.STAHLBETON.querschnitt, name=self.analyse.name,
+                  bauweise=bauweise.querschnitt))
         paar = schnittpaar(self.analyse, seite, wert, wahl)
-        grund = "" if paar else f"der Querschnitt hat keine Bewehrung – {OHNE_BEWEHRUNG}"
+        grund = "" if paar else T("der Querschnitt hat keine Bewehrung – ohne sie gibt es keine "
+                                  "Momenten-Krümmungs-Linie.")
         return paar, seite.beschriftung, grund
 
 
@@ -334,12 +332,13 @@ class ModulAusPlatte:
     def paar(self, M: float, wert: Callable[[str], float],
              wahl: Rechenwahl) -> Tuple[Optional[Paar], str, str]:
         """Das Paar in x mit Zug unten -- ohne Paar warum."""
-        seite = "x-Richtung, Zug unten"
+        seite = T("x-Richtung, Zug unten")
         if M < 0.0:
-            return None, seite, ("bei einer Platte zieht das Moment für E_eq unten – ein "
-                                 "negatives Moment hat keines.")
+            return None, seite, (T("bei einer Platte zieht das Moment für E_eq unten – ein "
+                                   "negatives Moment hat keines."))
         paar = loeserpaar(self.platte, Richtung.X, wert, wahl)
-        return paar, seite, "" if paar else f"in x-Richtung liegt keine Bewehrung – {OHNE_BEWEHRUNG}"
+        return paar, seite, "" if paar else T("in x-Richtung liegt keine Bewehrung – ohne sie "
+                                              "gibt es keine Momenten-Krümmungs-Linie.")
 
 
 @dataclass(frozen=True)
@@ -372,13 +371,13 @@ class Modulfrage:
                                                                    name=name), 1)
         d_M = definieren(wo + "M_eq", mit_index("M", index), KNM, T("Moment für E_eq, {name}",
                                                                     name=name), 1)
-        d_E = definieren(wo + "E", mit_index("E", index), N_PRO_MM2, f"E-Modul, {name}", 0)
+        d_E = definieren(wo + "E", mit_index("E", index), N_PRO_MM2, T("E-Modul, {name}", name=name), 0)
         suche = f"{d_E.id}_eq"
         return [
             Vorgabe(id=d_N.id, ausgabe=d_N, groesse=Groesse(self.N, KN), quelle=Quelle.EINGABE,
-                    titel=f"Normalkraft für E_eq, «{name}»", abschnitt=abschnitt),
+                    titel=T("Normalkraft für E_eq, «{name}»", name=name), abschnitt=abschnitt),
             Vorgabe(id=d_M.id, ausgabe=d_M, groesse=Groesse(self.M, KNM), quelle=Quelle.EINGABE,
-                    titel=f"Moment für E_eq, «{name}»", abschnitt=abschnitt),
+                    titel=T("Moment für E_eq, «{name}»", name=name), abschnitt=abschnitt),
             ModulProzedur(self, id=suche, N_id=d_N.id, M_id=d_M.id, name=name,
                           abschnitt=abschnitt),
             ModulAusBefund(id=f"{d_E.id}_aus", ausgabe=d_E, suche=suche, name=name,
@@ -400,7 +399,7 @@ class ModulProzedur(Prozedur):
         bezuege = [*frage.quelle.bezuege(frage.wahl),
                    Eingabebezug("N", N_id), Eingabebezug("M", M_id)]
         super().__init__(id, ausgaben=[], bezuege=bezuege, abschnitt=abschnitt,
-                         titel=f"Äquivalenter E-Modul, «{name}»")
+                         titel=T("Äquivalenter E-Modul, «{name}»", name=name))
         self.frage = frage
 
     def rechne(self, e: Eingaben, p: Protokoll) -> Ausfuehrung:
@@ -414,28 +413,28 @@ class ModulProzedur(Prozedur):
 
     def _schreiben(self, p: Protokoll, seite: str, befund: Modulbefund, wahl: str) -> None:
         p.erklaerung(
-            "Der äquivalente E-Modul eines Stabs: der Modul, den ein reiner, "
-            "ungerissener Betonquerschnitt bräuchte, um sich unter dem Moment gleich "
-            "stark zu krümmen wie der bewehrte. An derselben Stelle wie die Linie "
-            "M–E_eq der Spannung-Dehnung-Analyse: ungerissen bis zum Rissmoment, "
-            "darüber gerissen, gezählt ab der Krümmung ohne Moment. Er gilt für EA "
-            "und EI jedes Stabs mit diesem Querschnitt und seinem Material.")
-        p.text(f"{self.frage.quelle.text}, {seite}, {wahl}.")
+            T("Der äquivalente E-Modul eines Stabs: der Modul, den ein reiner, ungerissener "
+              "Betonquerschnitt bräuchte, um sich unter dem Moment gleich stark zu krümmen wie "
+              "der bewehrte. An derselben Stelle wie die Linie M–E_eq der "
+              "Spannung-Dehnung-Analyse: ungerissen bis zum Rissmoment, darüber gerissen, gezählt"
+              " ab der Krümmung ohne Moment. Er gilt für EA und EI jedes Stabs mit diesem "
+              "Querschnitt und seinem Material."))
+        p.text(T("{quelle}, {seite}, {wahl}.", quelle=self.frage.quelle.text, seite=seite, wahl=wahl))
         s = befund.stelle
         if s is None:
-            p.text(f"Kein E_eq: {befund.grund}")
+            p.text(T("Kein E_eq: {grund}", grund=befund.grund))
             return
         w = Zwischenwerte(self.id)
-        p.wert(w.moment("M_r", r"M_{Riss}", s.riss, "Rissmoment bei dieser Normalkraft"))
-        p.text("Das Moment liegt über dem Rissmoment: der Querschnitt gilt gerissen."
-               if s.gerissen else "Das Moment liegt nicht über dem Rissmoment: der "
-                                  "Querschnitt gilt ungerissen.")
+        p.wert(w.moment("M_r", r"M_{Riss}", s.riss, T("Rissmoment bei dieser Normalkraft")))
+        p.text(T("Das Moment liegt über dem Rissmoment: der Querschnitt gilt gerissen.")
+               if s.gerissen else T("Das Moment liegt nicht über dem Rissmoment: der Querschnitt "
+                                    "gilt ungerissen."))
         werte = {
             "M": w.moment("M", "M", s.M, T("Moment")),
             "I_c": w.wert("I_c", "I_c", Groesse.aus_si(s.I_c, MIO_MM4), 1,
-                          "reiner Betonquerschnitt"),
-            "chi": w.kruemmung("chi", r"\chi", s.chi, "Krümmung bei M"),
-            "chi_0": w.kruemmung("chi_0", r"\chi_0", s.chi_0, "Krümmung ohne Moment"),
+                          T("reiner Betonquerschnitt")),
+            "chi": w.kruemmung("chi", r"\chi", s.chi, T("Krümmung bei M")),
+            "chi_0": w.kruemmung("chi_0", r"\chi_0", s.chi_0, T("Krümmung ohne Moment")),
         }
         p.formel(w.spannung("E_eq", r"E_{eq}", s.modul, T("Äquivalenter E-Modul")),
                  r"\frac{@M}{@I_c \cdot \left(@chi - @chi_0\right)}", werte,
@@ -451,7 +450,7 @@ class ModulAusBefund(Prozedur):
     def __init__(self, *, id: str, ausgabe: WertDef, suche: str, name: str,
                  abschnitt: Abschnitt) -> None:
         super().__init__(id, ausgaben=[ausgabe], befunde=[Befundbezug("suche", suche)],
-                         abschnitt=abschnitt, titel=f"E-Modul, «{name}» (E_eq)")
+                         abschnitt=abschnitt, titel=T("E-Modul, «{name}» (E_eq)", name=name))
         self.ausgabe = ausgabe
 
     def anwendbar(self, e: Eingaben) -> Tuple[bool, str]:

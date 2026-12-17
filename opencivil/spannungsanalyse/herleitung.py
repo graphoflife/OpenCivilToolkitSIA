@@ -16,7 +16,7 @@ from typing import TYPE_CHECKING, List, Mapping, Optional, Tuple
 from opencivil.core.einheiten import GRAD, Groesse
 from opencivil.core.latex import Mathe
 from opencivil.core.protokoll import Protokoll, Zwischenwerte
-from opencivil.core.sprache import T
+from opencivil.core.sprache import T, verbunden
 from opencivil.spannungsanalyse.linie import Linie, Paar
 from opencivil.spannungsanalyse.modul import Modullinie
 
@@ -24,7 +24,7 @@ if TYPE_CHECKING:
     from opencivil.core.wert import Wert
 
 #: Unter diesem Thema steht in der Formelsammlung, wie die Linien entstehen.
-THEMA = "Spannung-Dehnung-Analyse"
+THEMA = T("Spannung-Dehnung-Analyse")
 
 
 # ===========================================================================
@@ -59,11 +59,11 @@ def herleitung(p: Protokoll, fall, paar: Paar, linie: Linie,
     def ein(name: str) -> "Wert":
         return werte[paar.ids[name]]
 
-    p.titel(f"{THEMA}: {fall.name}", raum=raum)
+    p.titel(verbunden((THEMA, fall.name), ": "), raum=raum)
     p.erklaerung(
-        "Eine Spannung-Dehnung-Analyse hält nichts gegen etwas: sie zeigt, was "
-        "der Querschnitt tut. Gerechnet wird mit dem Faserintegral der Nachweise "
-        "und mit den Werkstoffgesetzen, die die Analyse wählt.")
+        T("Eine Spannung-Dehnung-Analyse hält nichts gegen etwas: sie zeigt, was der Querschnitt "
+          "tut. Gerechnet wird mit dem Faserintegral der Nachweise und mit den Werkstoffgesetzen,"
+          " die die Analyse wählt."))
     h, A, I = paar.herleitung_gesetze(p, w, linie, ein, werte)
     if linie.bruch is not None:
         b = linie.bruch
@@ -76,23 +76,23 @@ def herleitung(p: Protokoll, fall, paar: Paar, linie: Linie,
             # Linie laeuft ueber den Anteil der Kruemmung senkrecht zur Achse.
             theta = w.wert("theta", r"\vartheta", Groesse(math.degrees(neigung), GRAD), stellen=1)
             p.erklaerung(
-                "Am Ende ist die Nulllinie um ϑ gegen die Achse der Biegung gedreht, im "
-                "Gegenuhrzeigersinn positiv: so bleibt kein Moment um die andere Achse. "
-                "Die Randdehnungen gelten senkrecht zu ihr, über die Tiefe h_ϑ des "
-                "Querschnitts in dieser Richtung.")
-            p.wert(theta, titel="Neigung der Nulllinie am Ende")
+                T("Am Ende ist die Nulllinie um ϑ gegen die Achse der Biegung gedreht, im "
+                  "Gegenuhrzeigersinn positiv: so bleibt kein Moment um die andere Achse. Die "
+                  "Randdehnungen gelten senkrecht zu ihr, über die Tiefe h_ϑ des Querschnitts in "
+                  "dieser Richtung."))
+            p.wert(theta, titel=T("Neigung der Nulllinie am Ende"))
             tiefe = w.laenge("h_theta", r"h_{\vartheta}", b.ebene.loeser.h,
-                             "Tiefe des Querschnitts senkrecht zur Nulllinie")
+                             T("Tiefe des Querschnitts senkrecht zur Nulllinie"))
             zeichen = r" \cdot \cos\left(@theta\right)"
         if linie.art.ueber_moment:
             p.formel(w.kruemmung("chi_u", r"\chi_{u}", b.verformung),
                      r"\frac{@eps_unten - @eps_oben}{@h}" + zeichen,
                      {"eps_unten": unten, "eps_oben": oben, "h": tiefe,
                       **({"theta": theta} if zeichen else {})},
-                     titel="Grösste Krümmung")
+                     titel=T("Grösste Krümmung"))
         else:
             paar.herleitung_dehnung_am_ende(p, w, b, oben, unten, tiefe)
-        p.text(f"Massgebend: {b.massgebend}.")
+        p.text(T("Massgebend: {grenze}.", grenze=b.massgebend))
     if modul is not None:
         _herleitung_modul(p, w, modul, paar, A, I)
     p.herkunft_stempeln(THEMA, ab=ab)
@@ -109,16 +109,16 @@ def _herleitung_modul(p: Protokoll, w: Zwischenwerte, modul: Modullinie, paar: P
     """
     bezug = modul.bezug
     p.erklaerung(
-        f"{bezug.erklaerung} Gezählt wird "
-        "ab dem Zustand ohne laufende Kraft: was die festgehaltene Kraft allein "
-        "verformt, kann ein solcher Querschnitt nicht abbilden. Ist sie null, ist es "
-        "genau M = E·I·χ bzw. N = E·A·ε.")
+        verbunden((bezug.erklaerung,
+                   T("Gezählt wird ab dem Zustand ohne laufende Kraft: was die festgehaltene Kraft "
+                     "allein verformt, kann ein solcher Querschnitt nicht abbilden. Ist sie null, ist "
+                     "es genau M = E·I·χ bzw. N = E·A·ε.")), " "))
     if modul.art.ueber_moment:
         I_bezug = paar.herleitung_traegheit(p, w, I)
         p.ansatz(rf"E_{{eq}} = \frac{{M}}{{{I_bezug.symbol} \cdot \left(\chi - \chi_0\right)}}",
                  titel=T("Äquivalenter E-Modul über dem Moment"))
         p.wert(w.kruemmung("chi_0", r"\chi_0", modul.null),
-               titel="Krümmung ohne Moment, unter der festen Normalkraft")
+               titel=T("Krümmung ohne Moment, unter der festen Normalkraft"))
         kopf = [Mathe(r"M\ [\mathrm{kNm}]"), Mathe(r"\chi - \chi_0\ [\mathrm{m}^{-1}]")]
         verformung = lambda v: f"{v - modul.null:.5f}"
     else:
@@ -136,8 +136,8 @@ def _herleitung_modul(p: Protokoll, w: Zwischenwerte, modul: Modullinie, paar: P
     ecken: List[Tuple[str, float, float]] = []
     if linie.sprung is not None:
         vor, nach = linie.sprung
-        ecken += [("ungerissen, beim Riss", vor.kraft, vor.verformung),
-                  ("gerissen, beim Riss", nach.kraft, nach.verformung)]
+        ecken += [(T("ungerissen, beim Riss"), vor.kraft, vor.verformung),
+                  (T("gerissen, beim Riss"), nach.kraft, nach.verformung)]
     elif linie.punkte and not linie.am_bruch:
         ecken.append(("ungerissen", linie.punkte[-1].kraft, linie.punkte[-1].verformung))
     if linie.fliessen is not None:
@@ -154,5 +154,5 @@ def _herleitung_modul(p: Protokoll, w: Zwischenwerte, modul: Modullinie, paar: P
     if zeilen:
         p.tabelle(kopf=[T("Punkt"), *kopf, Mathe(r"E_{eq}\ [\mathrm{N/mm^2}]"),
                         Mathe(rf"E_{{eq}}/{bezug.zeichen}")],
-                  zeilen=zeilen, titel="Der äquivalente Modul an den Ecken der Linie",
+                  zeilen=zeilen, titel=T("Der äquivalente Modul an den Ecken der Linie"),
                   ausrichtung="lrrrr")

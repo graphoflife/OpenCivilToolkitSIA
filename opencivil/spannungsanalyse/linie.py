@@ -547,9 +547,10 @@ def _linie(paar: Paar, weg: _Weg, art: Analyseart, fest: float,
     else:
         stellen = [anfang + (ende - anfang) * i / KURVENPUNKTE for i in range(KURVENPUNKTE + 1)]
         if fliesst(anfang) and reisst:
-            linie.hinweisen("Der Stahl fliesst schon, wenn der Querschnitt reisst.")
+            linie.hinweisen(T("Der Stahl fliesst schon, wenn der Querschnitt reisst."))
         elif fliesst(anfang) and riss is None:
-            linie.hinweisen("Schon unter der festgehaltenen Kraft allein fliesst der Querschnitt.")
+            linie.hinweisen(T("Schon unter der festgehaltenen Kraft allein fliesst der "
+                              "Querschnitt."))
         elif not fliesst(ende):
             linie.hinweisen(paar.OHNE_FLIESSEN)
 
@@ -600,18 +601,18 @@ def moment_kruemmung(paar: Paar, *, N: float) -> Linie:
     linie = _linie(paar, weg, Analyseart.MOMENT_KRUEMMUNG, N, paar.rissmoment_bei(N))
     if linie.bruch is None or not linie.tragfaehig:
         linie.hinweis = (
-            "Schon ohne Moment gibt es keine Gleichgewichtslage – die "
-            "Normalkraft allein übersteigt, was der Querschnitt aufnimmt.")
+            T("Schon ohne Moment gibt es keine Gleichgewichtslage – die Normalkraft allein "
+              "übersteigt, was der Querschnitt aufnimmt."))
     elif linie.riss is not None and linie.riss >= linie.bruch.kraft:
         linie.hinweisen(
-            "Das Rissmoment liegt über dem Biegewiderstand: bis zum Bruch bleibt "
-            "der Querschnitt ungerissen, und reisst er, trägt er das Rissmoment "
-            "nicht. Bei N = 0 prüft genau das der Nachweis gegen sprödes Versagen.")
+            T("Das Rissmoment liegt über dem Biegewiderstand: bis zum Bruch bleibt der "
+              "Querschnitt ungerissen, und reisst er, trägt er das Rissmoment nicht. Bei N = 0 "
+              "prüft genau das der Nachweis gegen sprödes Versagen."))
     elif linie.riss is not None and linie.riss <= 0.0:
-        linie.hinweisen(("Schon die Vorspannung, mit der Normalkraft, reisst den Querschnitt "
-                         "auf" if paar.vorgespannt else
-                         "Schon die Zugkraft allein reisst den Querschnitt auf")
-                        + ": die ganze Linie gilt gerissen.")
+        linie.hinweisen(T("Schon die Vorspannung, mit der Normalkraft, reisst den Querschnitt auf: "
+                          "die ganze Linie gilt gerissen.") if paar.vorgespannt else
+                        T("Schon die Zugkraft allein reisst den Querschnitt auf: die ganze Linie "
+                          "gilt gerissen."))
     return linie
 
 
@@ -638,16 +639,15 @@ def normalkraft_dehnung(paar: Paar, *, M: float) -> Linie:
     linie = _linie(paar, weg, Analyseart.NORMALKRAFT_DEHNUNG, M, paar.rissnormalkraft_bei(M))
     if linie.bruch is None or not linie.tragfaehig:
         linie.hinweis = (
-            "Schon ohne Normalkraft gibt es keine Gleichgewichtslage – das "
-            "Moment allein übersteigt, was der Querschnitt aufnimmt.")
+            T("Schon ohne Normalkraft gibt es keine Gleichgewichtslage – das Moment allein "
+              "übersteigt, was der Querschnitt aufnimmt."))
     elif linie.riss is not None and linie.riss >= linie.bruch.kraft:
         linie.hinweisen(
-            "Die Rissnormalkraft liegt über dem Zugwiderstand: bis zum Bruch bleibt "
-            "der Querschnitt ungerissen, und reisst er, trägt er die Rissnormalkraft "
-            "nicht.")
+            T("Die Rissnormalkraft liegt über dem Zugwiderstand: bis zum Bruch bleibt der "
+              "Querschnitt ungerissen, und reisst er, trägt er die Rissnormalkraft nicht."))
     elif linie.riss is not None and linie.riss <= 0.0:
-        linie.hinweisen(("Schon die Vorspannung, mit dem Moment, reisst den Querschnitt auf"
-                         if paar.vorgespannt else
-                         "Schon das Moment allein reisst den Querschnitt auf")
-                        + ": die ganze Linie gilt gerissen.")
+        linie.hinweisen(T("Schon die Vorspannung, mit dem Moment, reisst den Querschnitt auf: die "
+                          "ganze Linie gilt gerissen.") if paar.vorgespannt else
+                        T("Schon das Moment allein reisst den Querschnitt auf: die ganze Linie gilt "
+                          "gerissen."))
     return linie
