@@ -558,4 +558,20 @@ SAETZE: Dict[str, str] = {
             "costante, e ne fuoriesce tanto quanto la cavità ha area. L’errore diminuisce con il "
             "quadrato della dimensione delle celle; una seconda griglia, con ogni cella dimezzata,"
             " lo elimina."),
+    (
+        "Die Querkraft quer zu allen Schubwänden kann keine Wand aufnehmen. Eine Wand in dieser "
+        "Richtung zeichnen."):
+        (
+            "Nessuna [Wand:sg] può riprendere [Querkraft:il] trasversale a tutti [Schubwand:i]. "
+            "Disegnare una [Wand:sg] in questa direzione."),
+    (
+        "Die Torsion braucht Schubwände, die eine Zelle umschliessen, oder mindestens drei Wände, "
+        "die sich nicht in einem Punkt treffen."):
+        (
+            "[Torsion:Il] richiede [Schubwand:dei] che racchiudano una cella, o almeno tre "
+            "[Wand:pl] che non si incontrino in un punto."),
+    "Es gibt keine Schubwand.": "Non c’è [Schubwand:nessun].",
+    "{name} ({herkunft})": "{name} ({herkunft})",
+    "{name}.{teil}": "{name}.{teil}",
+    "schlaff|spannglied": "non precompresso",
 }

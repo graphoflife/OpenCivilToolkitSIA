@@ -77,7 +77,7 @@ import math
 from dataclasses import dataclass, field
 from typing import Dict, List, Optional, Sequence, Tuple
 
-from opencivil.core.sprache import T
+from opencivil.core.sprache import T, verbunden
 from opencivil.querschnitt.biegung import Biegung
 from opencivil.querschnitt.geometrie import Punkt
 from opencivil.querschnitt.plastisch import DRUCK, ZUG, Linie, Stueck, Zustand
@@ -187,7 +187,8 @@ def abmindern(stahl: Stahlquerschnitt, querkraefte: Sequence[Querkraft]) -> Abge
         if w > 0.0:
             weg[(i, name)] = weg.get((i, name), 0.0) + w
     # Was eine Querkraft nimmt, heisst nach Blech und Querkraft: «Steg, Querkraft in z».
-    streifen = tuple(Stueck(g, -w / max(1.0, weg[(i, name)]), punkte, i, f"{name}, {q.name}")
+    streifen = tuple(Stueck(g, -w / max(1.0, weg[(i, name)]), punkte, i,
+                            verbunden((name, q.name), ", "))
                      for i, g, name, w, punkte, q in roh)
     return Abgemindert(stahl.mit(streifen) if streifen else stahl, streifen,
                        {k: min(1.0, v) for k, v in weg.items()})

@@ -560,4 +560,20 @@ SAETZE: Dict[str, str] = {
             "exactly between two cell centres. On the [Rand:sg] of a cavity φ is constant, and as "
             "much flows out as the cavity has area. The error falls with the square of the cell "
             "size; a second grid, with each cell halved, eliminates it."),
+    (
+        "Die Querkraft quer zu allen Schubwänden kann keine Wand aufnehmen. Eine Wand in dieser "
+        "Richtung zeichnen."):
+        (
+            "No [Wand:sg] can resist the [Querkraft:sg] across all [Schubwand:pl]. Draw a "
+            "[Wand:sg] in this direction."),
+    (
+        "Die Torsion braucht Schubwände, die eine Zelle umschliessen, oder mindestens drei Wände, "
+        "die sich nicht in einem Punkt treffen."):
+        (
+            "[Torsion:Sg] needs [Schubwand:pl] that enclose a cell, or at least three [Wand:pl] "
+            "that do not meet in one point."),
+    "Es gibt keine Schubwand.": "There is no [Schubwand:sg].",
+    "{name} ({herkunft})": "{name} ({herkunft})",
+    "{name}.{teil}": "{name}.{teil}",
+    "schlaff|spannglied": "unstressed",
 }

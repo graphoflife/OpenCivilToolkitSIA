@@ -36,7 +36,7 @@ from dataclasses import dataclass
 from functools import lru_cache
 from typing import List, Sequence, Tuple
 
-from opencivil.core.sprache import T
+from opencivil.core.sprache import T, verbunden
 from opencivil.querschnitt.vorlagen import Teile, masslinie
 from opencivil.stahlprofile import tabelle
 
@@ -142,10 +142,10 @@ class Profillage:
         """
         teile = [self.name]
         if self.gespiegelt and spiegelbar(self.name):
-            teile.append("gespiegelt")
+            teile.append(T("gespiegelt"))
         if self.drehung and drehbar(self.name):
-            teile.append(f"um {self.drehung}° gedreht")
-        return ", ".join(teile)
+            teile.append(T("um {grad}° gedreht", grad=self.drehung))
+        return verbunden(teile, ", ")
 
 
 def _gleich(a: Sequence[Sequence[Punkt]], b: Sequence[Sequence[Punkt]]) -> bool:

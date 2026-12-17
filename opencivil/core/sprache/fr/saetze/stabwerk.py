@@ -370,4 +370,10 @@ SAETZE: Dict[str, str] = {
         "{stab_.name} : [Auflager:un] linéaire élastique a besoin d’[Stab:un] qui y repose.",
     "→ waagrecht": "→ horizontal",
     "↓ senkrecht": "↓ vertical",
+    "{kombination}, {stab} bei x = {x:.2f} m": "{kombination}, {stab} à x = {x:.2f} m",
+    "{kombination}, {stab} bei x = {x:.2f} m links":
+        "{kombination}, {stab} à x = {x:.2f} m à gauche",
+    "{kombination}, {stab} bei x = {x:.2f} m rechts":
+        "{kombination}, {stab} à x = {x:.2f} m à droite",
+    "{beschreibung}, «{name}» ({herkunft})": "{beschreibung}, « {name} » ({herkunft})",
 }

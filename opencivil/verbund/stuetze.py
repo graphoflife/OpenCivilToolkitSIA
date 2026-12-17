@@ -366,8 +366,8 @@ class Stuetze:
             return self.unsymmetrisch
         h, b = self.masse
         if not HB_AB <= self.hb <= HB_BIS:
-            return (f"h/b = {h:.0f}/{b:.0f} = {self.hb:.2f} liegt nicht zwischen {HB_AB:g} und "
-                    f"{HB_BIS:g} (5.3.2.3).")
+            return T("h/b = {h:.0f}/{b:.0f} = {hb:.2f} liegt nicht zwischen {ab:g} und {bis:g} "
+                     "(5.3.2.3).", h=h, b=b, hb=self.hb, ab=HB_AB, bis=HB_BIS)
         if self.beulen is not None:
             zeichen, wert, grenze, _ = self.beulen
             if wert > grenze:
@@ -535,13 +535,15 @@ class Ergebnis:
     def grade(self) -> List[Tuple[str, float]]:
         """Je Nachweis, was er sagt, und sein Erfuellungsgrad."""
         N = abs(self.N)
-        grade = [(f"(15) um {a}", k.N_K_Rd / N) for a, k in self.knicken.items()]
+        # Die Namen sind auch die Schluessel der Vergleiche im Nachweis -- auf Deutsch gleich.
+        grade = [(T("(15) um {achse}", achse=a), k.N_K_Rd / N) for a, k in self.knicken.items()]
         aus = [b for b in self.biegung.values() if b.knickt_aus]
         if aus:
-            grade += [(f"(24) um {b.achse}: N_Ed erreicht N_cr,eff", b.N_cr_eff / N) for b in aus]
+            grade += [(T("(24) um {achse}: N_Ed erreicht N_cr,eff", achse=b.achse),
+                       b.N_cr_eff / N) for b in aus]
         elif self.biegung:
-            was = ("(25) zweiachsig" if len(self.biegung) > 1
-                   else f"(25) um {next(iter(self.biegung))}")
+            was = (T("(25) zweiachsig") if len(self.biegung) > 1
+                   else T("(25) um {achse}", achse=next(iter(self.biegung))))
             grade.append((was, self.alpha_M / self.summe))
         return grade
 

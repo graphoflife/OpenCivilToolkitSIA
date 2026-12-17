@@ -142,4 +142,10 @@ SAETZE: Dict[str, str] = {
         (
             "δ = {delta:.2f} is not between {ab:g} and {bis:g}: verify as a steel [Stütze:sg] "
             "(5.3.1.2)."),
+    "(15) um {achse}": "(15) about {achse}",
+    "(24) um {achse}: N_Ed erreicht N_cr,eff": "(24) about {achse}: N_Ed reaches N_cr,eff",
+    "(25) um {achse}": "(25) about {achse}",
+    "(25) zweiachsig": "(25) biaxial",
+    "h/b = {h:.0f}/{b:.0f} = {hb:.2f} liegt nicht zwischen {ab:g} und {bis:g} (5.3.2.3).":
+        "h/b = {h:.0f}/{b:.0f} = {hb:.2f} is not between {ab:g} and {bis:g} (5.3.2.3).",
 }

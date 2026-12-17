@@ -60,7 +60,7 @@ import math
 from dataclasses import dataclass
 from typing import Callable, Dict, List, Optional, Sequence, Tuple
 
-from opencivil.core.sprache import T
+from opencivil.core.sprache import T, verbunden
 from opencivil.material.basis import Baustoffart
 from opencivil.querschnitt import geometrie as geo
 from opencivil.querschnitt.analyse import Flaechenteil
@@ -95,7 +95,7 @@ class Teil:
     @property
     def name(self) -> str:
         f = self.flaeche
-        return f"{f.name} ({f.herkunft})" if f.herkunft else f.name
+        return T("{name} ({herkunft})", name=f.name, herkunft=f.herkunft) if f.herkunft else f.name
 
 
 @dataclass(frozen=True)
@@ -126,7 +126,7 @@ class Blechzustand:
 
     @property
     def name(self) -> str:
-        return f"{self.teil.flaeche.name}: {self.blech.name}"
+        return verbunden((self.teil.flaeche.name, self.blech.name), ": ")
 
     @property
     def schlankheit(self) -> float:
@@ -147,7 +147,7 @@ def massgebende_klasse(zustaende: Sequence[Blechzustand],
     viermal da, und die Kennzahlen rechneten mit einer eigenen Abschrift.
     """
     kandidaten = ([(z.klasse, z.name) for z in zustaende]
-                  + [(KLASSE_FREI, f"«{t.flaeche.name}»") for t in freie])
+                  + [(KLASSE_FREI, T("«{name}»", name=t.flaeche.name)) for t in freie])
     klasse = max((k for k, _ in kandidaten), default=1)
     if klasse == 1:
         return 1, ""

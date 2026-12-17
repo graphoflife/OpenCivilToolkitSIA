@@ -573,4 +573,20 @@ SAETZE: Dict[str, str] = {
         (
             "{name} ne se trouve pas entièrement dans [Beton:le]. [Schubwand:Un] se dessine "
             "d’[Flansch:sg] à [Flansch:sg] dans [Beton:le]."),
+    (
+        "Die Querkraft quer zu allen Schubwänden kann keine Wand aufnehmen. Eine Wand in dieser "
+        "Richtung zeichnen."):
+        (
+            "Aucune [Wand:sg] ne peut reprendre [Querkraft:le] transversal à tous [Schubwand:les]."
+            " Dessiner une [Wand:sg] dans cette direction."),
+    (
+        "Die Torsion braucht Schubwände, die eine Zelle umschliessen, oder mindestens drei Wände, "
+        "die sich nicht in einem Punkt treffen."):
+        (
+            "[Torsion:Le] exige [Schubwand:des] qui entourent une cellule, ou au moins trois "
+            "[Wand:pl] qui ne se coupent pas en un même point."),
+    "Es gibt keine Schubwand.": "Il n’y a [Schubwand:aucun].",
+    "{name} ({herkunft})": "{name} ({herkunft})",
+    "{name}.{teil}": "{name}.{teil}",
+    "schlaff|spannglied": "non précontraint",
 }

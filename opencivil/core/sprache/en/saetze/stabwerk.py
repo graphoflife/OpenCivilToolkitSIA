@@ -374,4 +374,9 @@ SAETZE: Dict[str, str] = {
         "{stab_.name}: an elastic line [Auflager:sg] needs a [Stab:sg] lying on it.",
     "→ waagrecht": "→ horizontal",
     "↓ senkrecht": "↓ vertical",
+    "{beschreibung}, «{name}» ({herkunft})": "{beschreibung}, “{name}” ({herkunft})",
+    "{kombination}, {stab} bei x = {x:.2f} m": "{kombination}, {stab} at x = {x:.2f} m",
+    "{kombination}, {stab} bei x = {x:.2f} m links": "{kombination}, {stab} at x = {x:.2f} m left",
+    "{kombination}, {stab} bei x = {x:.2f} m rechts":
+        "{kombination}, {stab} at x = {x:.2f} m right",
 }
