@@ -43,10 +43,11 @@ from typing import Optional, Tuple
 
 from opencivil.core.sprache import T
 
-#: Woher die Regeln von ancoPLUS stammen -- so steht es in der Herleitung.
-QUELLE_ANCOPLUS = ("AncoTech, Gutachten Muttoni / Fernández Ruiz 2007 (07-A05-R1c) und "
-                   "Preisliste ancoPLUS")
-QUELLE_ZEUS = "AncoTech, Preisliste ZEUS 12.2018"
+#: Woher die Regeln von ancoPLUS stammen -- so steht es in der Herleitung, in
+#: der Sprache der Seite; Namen, Jahr und Nummer bleiben.
+QUELLE_ANCOPLUS = T("AncoTech, Gutachten Muttoni / Fernández Ruiz 2007 (07-A05-R1c) und "
+                    "Preisliste ancoPLUS")
+QUELLE_ZEUS = T("AncoTech, Preisliste ZEUS 12.2018")
 QUELLE_HDB = "Leviat, Produktinformation Technik Halfen HDB, 09/2026"
 
 

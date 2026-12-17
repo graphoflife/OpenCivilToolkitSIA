@@ -13,7 +13,7 @@ from __future__ import annotations
 
 from typing import Dict
 
-from opencivil.core.latex import Mathe, als_text, angabe
+from opencivil.core.latex import Mathe, als_text, angabe, formeltext
 from opencivil.core.protokoll import GleichungBlock, TabellenBlock
 from opencivil.core.sprache import T
 from opencivil.core.wert import Wert
@@ -29,7 +29,7 @@ def angaben(stelle: Durchstanzstelle, werte: Dict[str, Wert]) -> GleichungBlock:
                         "Beton {stelle.beton.name}", stelle=stelle))]
     teile += [angabe(werte[stelle.id_von(n)]) for n in ("h", *stelle.flaeche.masse)
               if stelle.id_von(n) in werte]
-    return GleichungBlock(latex=r" \qquad ".join(teile), titel=T("Angaben zur Durchstanzstelle"))
+    return GleichungBlock(latex=formeltext(teile, r" \qquad "), titel=T("Angaben zur Durchstanzstelle"))
 
 
 def kennwerttabelle(befund: Durchstanzbefund) -> TabellenBlock:
