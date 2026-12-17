@@ -38,6 +38,7 @@ from opencivil.boeschung.modell import TOLERANZ, Boeschung, Linie
 from opencivil.boeschung.rechner import Rechner
 from opencivil.boeschung.suche import Bewertung, kleinstes
 from opencivil.boeschung.verfahren import Lamellenverfahren
+from opencivil.core.sprache import T
 
 #: Wie viele Punkte das Gleitpolygon zwischen seinen Enden hat -- siehe Dateikopf.
 ECKEN = 6
@@ -105,10 +106,10 @@ def polygon_suchen(rechner: Rechner, koerper: Gleitkoerper, name: str, t_min: fl
 def _grund(bewerten: Bewertung) -> str:
     """Warum der Start nicht zählt, als Satzteil -- die Bewertung zählt jeden Grund."""
     if bewerten.zu_flach:
-        return f"denn er reicht nicht t_min = {bewerten.t_min:.2f} m tief"
+        return T("denn er reicht nicht t_min = {t_min:.2f} m tief", t_min=bewerten.t_min)
     if bewerten.ausgeschlossen:
-        return "denn er liegt in einem ausgeschlossenen Gleitkörper"
-    return "denn er schneidet keinen Gleitkörper aus"
+        return T("denn er liegt in einem ausgeschlossenen Gleitkörper")
+    return T("denn er schneidet keinen Gleitkörper aus")
 
 
 def _innen(xa: float, xb: float) -> List[float]:

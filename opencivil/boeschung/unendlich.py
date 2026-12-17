@@ -62,7 +62,7 @@ from opencivil.boeschung.verfahren import Teilfaktoren, festigkeit
 from opencivil.core.einheiten import fest
 from opencivil.core.latex import Mathe, Zelle
 from opencivil.core.protokoll import Protokoll
-from opencivil.core.sprache import T
+from opencivil.core.sprache import T, verbunden
 from opencivil.core.wahl import Wahl
 from opencivil.geotechnik.verhalten import Verhalten
 from opencivil.stabwerk.system import Meldung
@@ -78,26 +78,27 @@ DELTA_X = 1.0
 NAME = T("Hang")
 
 #: Worauf die Ersatzkraft im Hang wirkt -- statt der Annahme der gezeichneten Böschung.
-ANNAHME_BEBEN = ("Im Erdbeben trägt die Lamelle waagrecht die Ersatzkraft A = k_h · G_k, hangabwärts: ihr "
-                 "Boden, unter dem Grundwasser gesättigt. " + WIDERSTAND)
+ANNAHME_BEBEN = verbunden((
+    T("Im Erdbeben trägt die Lamelle waagrecht die Ersatzkraft A = k_h · G_k, hangabwärts: ihr "
+      "Boden, unter dem Grundwasser gesättigt."), WIDERSTAND), " ")
 
 #: Was das Werkzeug annimmt, in eigenen Worten.
 ANNAHME = (
-    "Eine unendlich lange Böschung: ein Hang, der sich nach beiden Seiten ohne Ende gleich "
-    "fortsetzt, eben gerechnet je Meter quer zum Schnitt. Die Gleitfläche liegt parallel zum "
-    "Gelände; Tiefen gelten lotrecht. Lasten, Wände und Anker hat er keine, Wasser strömt nur "
-    "parallel zum Hang – nach Vorgabe, nicht nachgeschlagen: wo es anders ist, zeichnet man die "
-    "Böschung.")
+    T("Eine unendlich lange Böschung: ein Hang, der sich nach beiden Seiten ohne Ende gleich "
+      "fortsetzt, eben gerechnet je Meter quer zum Schnitt. Die Gleitfläche liegt parallel zum "
+      "Gelände; Tiefen gelten lotrecht. Lasten, Wände und Anker hat er keine, Wasser strömt nur "
+      "parallel zum Hang – nach Vorgabe, nicht nachgeschlagen: wo es anders ist, zeichnet man die"
+      " Böschung."))
 
 #: Wie sich der Hang bewegt und wann er hält, in eigenen Worten.
 ERKLAERUNG = (
-    "Der Boden über der Gleitfläche gleitet parallel zum Hang. Weil sich dieser ohne Ende gleich "
-    "fortsetzt, drücken die Nachbarn von beiden Seiten gleich auf jede Lamelle, und ihre Kräfte "
-    "heben sich auf: eine Lamelle genügt, und jedes Verfahren gäbe dasselbe. Sie hält, solange "
-    "ihr Scherwiderstand längs der Gleitfläche nicht kleiner ist als die Kraft, die sie "
-    "hangabwärts treibt. F sagt, durch wie viel sich die Festigkeit noch teilen liesse, bis sie "
-    "rutscht; mit den Bemessungswerten der Festigkeit ist R_d = F · E_d / γ_R, der "
-    "Erfüllungsgrad also F / γ_R.")
+    T("Der Boden über der Gleitfläche gleitet parallel zum Hang. Weil sich dieser ohne Ende "
+      "gleich fortsetzt, drücken die Nachbarn von beiden Seiten gleich auf jede Lamelle, und ihre"
+      " Kräfte heben sich auf: eine Lamelle genügt, und jedes Verfahren gäbe dasselbe. Sie hält, "
+      "solange ihr Scherwiderstand längs der Gleitfläche nicht kleiner ist als die Kraft, die sie"
+      " hangabwärts treibt. F sagt, durch wie viel sich die Festigkeit noch teilen liesse, bis "
+      "sie rutscht; mit den Bemessungswerten der Festigkeit ist R_d = F · E_d / γ_R, der "
+      "Erfüllungsgrad also F / γ_R."))
 
 
 class Hangwasser(Wahl):
@@ -284,37 +285,40 @@ def ansatz(p: Protokoll, beben: bool) -> None:
     p.ansatz(r"G = (z_1 \cdot \gamma + z_2 \cdot \gamma_g) \cdot \Delta x \qquad "
              r"U = z_2 \cdot \gamma_w \cdot \Delta x \cdot \cos\alpha \qquad "
              + (r"A = k_h \cdot G \qquad " if beben else "") + r"\Delta l = \frac{\Delta x}{\cos\alpha}",
-             titel="Eine Lamelle der unendlich langen Böschung",
+             titel=T("Eine Lamelle der unendlich langen Böschung"),
              referenz=KAP_HANG + (f"; {REFERENZ_GL_23}" if beben else ""),
              name="Lamelle einer unendlich langen Böschung")
     quer, treibt = (r" - A \cdot \sin\alpha", r" + A \cdot \cos\alpha") if beben else ("", "")
     p.ansatz(rf"F = \frac{{c \cdot \Delta l + \left(G \cdot \cos\alpha{quer} - U\right) \cdot \tan\varphi}}"
              rf"{{G \cdot \sin\alpha{treibt}}}",
-             titel="Sicherheit der unendlich langen Böschung", referenz=KAP_HANG_ALLGEMEIN,
+             titel=T("Sicherheit der unendlich langen Böschung"), referenz=KAP_HANG_ALLGEMEIN,
              name="Sicherheit einer unendlich langen Böschung")
-    p.text("z_1 ist der Teil der Lamelle über dem Grundwasserspiegel, z_2 der darunter, zusammen die "
-           "Tiefe t der Gleitfläche; ohne Wasser ist z_2 = 0. Das Wasser strömt parallel zum Hang und "
-           "drückt mit U auf die Sohle. c und tan φ sind die Bemessungswerte des Bodens: drainiert "
-           "c'_k / γ_c und tan φ'_k / γ_φ, undrainiert s_u,k / γ_cu und φ = 0, dort ohne U: totale "
-           "Spannungen. Wände und Anker hat der Hang keine: ΔR_d = 0.")
+    p.text(T("z_1 ist der Teil der Lamelle über dem Grundwasserspiegel, z_2 der darunter, "
+             "zusammen die Tiefe t der Gleitfläche; ohne Wasser ist z_2 = 0. Das Wasser strömt "
+             "parallel zum Hang und drückt mit U auf die Sohle. c und tan φ sind die "
+             "Bemessungswerte des Bodens: drainiert c'_k / γ_c und tan φ'_k / γ_φ, undrainiert "
+             "s_u,k / γ_cu und φ = 0, dort ohne U: totale Spannungen. Wände und Anker hat der "
+             "Hang keine: ΔR_d = 0."))
     if beben:
-        p.text("Im Erdbeben trägt die Lamelle waagrecht A, hangabwärts: ihr Gewicht mal k_h. Längs der "
-               "Gleitfläche treibt A mit A · cos α, quer mindert es den Druck auf sie um A · sin α. Weil "
-               "sich die Kräfte zwischen den Lamellen aufheben, gilt das genau.")
+        p.text(T("Im Erdbeben trägt die Lamelle waagrecht A, hangabwärts: ihr Gewicht mal k_h. "
+                 "Längs der Gleitfläche treibt A mit A · cos α, quer mindert es den Druck auf sie"
+                 " um A · sin α. Weil sich die Kräfte zwischen den Lamellen aufheben, gilt das "
+                 "genau."))
 
 
 def lamelle(h: Hang) -> str:
     """Die Lamelle in Worten: wie breit, wie lang ihre Sohle, wie weit über und unter dem Grundwasserspiegel."""
     dl = DELTA_X / math.cos(math.radians(h.alpha))
     if h.t_w is None:
-        wasser = f"Ohne Wasser: z_1 = t = {fest(h.t, 2)} m, z_2 = 0."
+        wasser = T("Ohne Wasser: z_1 = t = {t} m, z_2 = 0.", t=fest(h.t, 2))
     elif h.z_2 > 0.0:
-        wasser = (f"Über dem Grundwasserspiegel z_1 = t_w = {fest(h.z_1, 2)} m, darunter "
-                  f"z_2 = t − t_w = {fest(h.z_2, 2)} m.")
+        wasser = (T("Über dem Grundwasserspiegel z_1 = t_w = {z_1} m, darunter z_2 = t − "
+                    "t_w = {z_2} m.", z_1=fest(h.z_1, 2), z_2=fest(h.z_2, 2)))
     else:
-        wasser = f"Der Grundwasserspiegel liegt nicht über der Gleitfläche: z_1 = t = {fest(h.t, 2)} m, z_2 = 0."
-    return (f"Eine Lamelle, Δx = {fest(DELTA_X, 2)} m breit, ihre Sohle Δl = Δx / cos α = {fest(dl, 3)} m "
-            f"lang. {wasser}")
+        wasser = T("Der Grundwasserspiegel liegt nicht über der Gleitfläche: z_1 = t = {t} m, "
+                   "z_2 = 0.", t=fest(h.t, 2))
+    return verbunden((T("Eine Lamelle, Δx = {dx} m breit, ihre Sohle Δl = Δx / cos α = {dl} m "
+                        "lang.", dx=fest(DELTA_X, 2), dl=fest(dl, 3)), wasser), " ")
 
 
 def lastfalltabelle(erg: Hangergebnis) -> tuple:
@@ -342,12 +346,15 @@ def lastfalltabelle(erg: Hangergebnis) -> tuple:
 
 
 #: Was gilt, wo die Lamelle rechnerisch nicht auf die Gleitfläche drückt -- nach Vorgabe, nicht nachgeschlagen.
-OHNE_REIBUNG = ("Das Erdbeben hebt die Lamelle stärker, als sie auf die Gleitfläche drückt: dort zählt "
-                "keine Reibung, N = 0 (mit * markiert) – nach Vorgabe, nicht nachgeschlagen.")
+OHNE_REIBUNG = (T("Das Erdbeben hebt die Lamelle stärker, als sie auf die Gleitfläche drückt: "
+                  "dort zählt keine Reibung, N = 0 (mit * markiert) – nach Vorgabe, nicht "
+                  "nachgeschlagen."))
 
 
 def auskunft(erg: Hangergebnis) -> str:
     """Was F mit charakteristischen Werten ist, im selben Lastfall -- zur Auskunft."""
-    wo = " (im Erdbeben)" if erg.bemessung.faktoren.erdbeben else ""
-    return (f"Zur Auskunft: mit charakteristischen Werten der Festigkeit F = "
-            f"{fest(erg.charakteristisch.F, 2)}{wo}.")
+    F = fest(erg.charakteristisch.F, 2)
+    if erg.bemessung.faktoren.erdbeben:
+        return T("Zur Auskunft: mit charakteristischen Werten der Festigkeit F = {F} (im "
+                 "Erdbeben).", F=F)
+    return T("Zur Auskunft: mit charakteristischen Werten der Festigkeit F = {F}.", F=F)

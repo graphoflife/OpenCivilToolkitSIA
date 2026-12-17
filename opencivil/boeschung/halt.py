@@ -67,6 +67,7 @@ from typing import Dict, List, Optional, Tuple, Union
 
 from opencivil.boeschung.lamellen import Gleitkoerper
 from opencivil.boeschung.modell import TOLERANZ, Anker, Boeschung, Punkt, Wand, Wandwiderstand
+from opencivil.core.sprache import T
 from opencivil.geotechnik.verhalten import Verhalten
 from opencivil.pfahl.boden import Profil
 from opencivil.pfahl.erdwiderstand import Bruch, Erdwiderstand, Festigkeit, Linie, brueche
@@ -88,13 +89,19 @@ REFERENZ_VERANKERUNG = "SIA 267:2013, 10.5.4.2"
 #: kleinsten Wert kaum.
 SCHRITT = 0.05
 
-#: Wie die Brüche einer Wand heissen, in der Folge, in der :func:`brueche` sie gibt -- je
-#: ein Satzteil hinter «sie», ``{lage}`` die Lage des Bruchs unter der Gleitfläche, in m.
-BRUECHE = ("dreht sich unter der Gleitfläche als Ganzes, um einen Punkt {lage} m unter ihr",
-           "knickt in einem Gelenk {lage} m unter der Gleitfläche", "verschiebt sich als Ganzes")
+def bruchart(i: int, lage: str) -> str:
+    """
+    Wie der Bruch ``i`` einer Wand heisst, in der Folge, in der :func:`brueche`
+    sie gibt -- ein Satzteil hinter «sie», ``lage`` die Lage des Bruchs unter
+    der Gleitfläche, in m.
+    """
+    return (T("dreht sich unter der Gleitfläche als Ganzes, um einen Punkt {lage} m unter ihr",
+              lage=lage),
+            T("knickt in einem Gelenk {lage} m unter der Gleitfläche", lage=lage),
+            T("verschiebt sich als Ganzes"))[i]
 
 #: Wie es heisst, wo vor ihr unter der Gleitfläche kein Boden liegt: dort hält sie nichts.
-OHNE_BODEN = "hat unter der Gleitfläche keinen Boden vor sich"
+OHNE_BODEN = T("hat unter der Gleitfläche keinen Boden vor sich")
 
 
 @dataclass(frozen=True)
@@ -170,7 +177,7 @@ class Duebel:
     """Der kleinste Bruch: S_d = :attr:`Bruch.H`."""
 
     art: str
-    """Wie er bricht, als Satzteil hinter «sie», die Wand (:data:`BRUECHE`)."""
+    """Wie er bricht, als Satzteil hinter «sie», die Wand (:func:`bruchart`)."""
 
 
 #: Was ein Gleitkörper von einer Wand oder einem Anker hält.
@@ -206,7 +213,7 @@ class Halt:
         d = ((w.fuss[0] - w.kopf[0]) / laenge, (w.fuss[1] - w.kopf[1]) / laenge)
         c = k.austritt(w.kopf, d)
         if c is None or c >= laenge - TOLERANZ:
-            return Wandhalt(w, grund="die Gleitfläche kreuzt sie nicht")
+            return Wandhalt(w, grund=T("die Gleitfläche kreuzt sie nicht"))
         kreuzung = (w.kopf[0] + c * d[0], w.kopf[1] + c * d[1])
         if w.widerstand is Wandwiderstand.VON_HAND:
             return Wandhalt(w, kreuzung=kreuzung, einbindung=laenge - c, delta_R=w.R_d)
@@ -223,14 +230,15 @@ def anker(k: Gleitkoerper, a: Anker) -> Ankerhalt:
     laenge = a.laenge
     d = ((a.ende[0] - a.kopf[0]) / laenge, (a.ende[1] - a.kopf[1]) / laenge)
     if not k.traegt(a.kopf, d[0]):
-        return Ankerhalt(a, grund="sein Kopf liegt nicht am Gleitkörper")
+        return Ankerhalt(a, grund=T("sein Kopf liegt nicht am Gleitkörper"))
     c = k.austritt(a.kopf, d)
     if c is None or c >= laenge - TOLERANZ:
-        return Ankerhalt(a, grund="er liegt ganz im Gleitkörper", c=c)
+        return Ankerhalt(a, grund=T("er liegt ganz im Gleitkörper"), c=c)
     frei = laenge - a.l_v
     anteil = 1.0 if c <= frei else (laenge - c) / a.l_v
-    T = a.je_meter * anteil
-    return Ankerhalt(a, c=c, anteil=anteil, T=T, delta_R=-k.treibt(a.kopf, (T * d[0], T * d[1])))
+    kraft = a.je_meter * anteil
+    return Ankerhalt(a, c=c, anteil=anteil, T=kraft,
+                     delta_R=-k.treibt(a.kopf, (kraft * d[0], kraft * d[1])))
 
 
 def duebel(b: Boeschung, w: Wand, kreuzung: Punkt, richtung: int, gamma_w: float) -> Duebel:
@@ -253,7 +261,7 @@ def duebel(b: Boeschung, w: Wand, kreuzung: Punkt, richtung: int, gamma_w: float
     alle = brueche(linien, tiefe, w.M_Rd, eingespannt=False, schritt=SCHRITT)
     i = min(range(len(alle)), key=lambda j: alle[j].H)
     lage = alle[i].lage
-    return Duebel(oben, tiefe, linien, alle[i], BRUECHE[i].format(lage=f"{lage:.2f}" if lage is not None else ""))
+    return Duebel(oben, tiefe, linien, alle[i], bruchart(i, f"{lage:.2f}" if lage is not None else ""))
 
 
 def _profil(b: Boeschung, x: float, rechts: bool, unten: float,

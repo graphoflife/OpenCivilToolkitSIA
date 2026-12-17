@@ -331,7 +331,7 @@ class Wandwiderstand(Wahl):
 
     @property
     def beschriftung(self) -> str:
-        return {Wandwiderstand.GERECHNET: "gerechnet", Wandwiderstand.VON_HAND: T("von Hand")}[self]
+        return {Wandwiderstand.GERECHNET: T("gerechnet"), Wandwiderstand.VON_HAND: T("von Hand")}[self]
 
     @property
     def erklaerung(self) -> str:

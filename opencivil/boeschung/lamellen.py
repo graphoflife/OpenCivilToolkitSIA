@@ -95,6 +95,7 @@ from dataclasses import dataclass
 from typing import Iterable, List, NamedTuple, Optional, Tuple, Union
 
 from opencivil.boeschung.modell import TOLERANZ, Boeschung, Gleitkreis, Linie, Punkt, Schicht, kreuzungen
+from opencivil.core.sprache import T
 
 #: In wie viele Lamellen der Gleitkörper mindestens geteilt wird -- siehe Dateikopf.
 LAMELLEN = 20
@@ -104,13 +105,13 @@ Gleitflaeche = Union[Gleitkreis, Linie]
 
 #: Warum eine Gleitfläche keinen Gleitkörper schneidet -- je ein Satzteil hinter
 #: «Der Gleitkreis G1» oder «Das Gleitpolygon P1».
-KEIN_SCHNITT = "schneidet das Gelände nicht"
-MEHRFACH = "schneidet das Gelände an mehr als zwei Stellen – der Gleitkörper zerfiele in Teile"
-OFFEN = ("tritt höher als sein Mittelpunkt aus dem Gelände – der Mittelpunkt muss höher liegen "
-         "oder der Radius kleiner sein")
-UNTER_GELAENDE = ("endet unter dem Gelände – der Gleitkörper wäre offen: seine Enden müssen auf oder "
-                  "über dem Gelände liegen")
-RAND = "reicht über den Rand des Schnitts hinaus"
+KEIN_SCHNITT = T("schneidet das Gelände nicht")
+MEHRFACH = T("schneidet das Gelände an mehr als zwei Stellen – der Gleitkörper zerfiele in Teile")
+OFFEN = (T("tritt höher als sein Mittelpunkt aus dem Gelände – der Mittelpunkt muss höher liegen "
+           "oder der Radius kleiner sein"))
+UNTER_GELAENDE = (T("endet unter dem Gelände – der Gleitkörper wäre offen: seine Enden müssen auf"
+                    " oder über dem Gelände liegen"))
+RAND = T("reicht über den Rand des Schnitts hinaus")
 
 
 class Lamelle(NamedTuple):

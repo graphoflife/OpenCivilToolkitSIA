@@ -91,9 +91,9 @@ STELLEN = 2
 SCHNITTRAND = 0.01
 
 #: Was am Rand des Rasters liegen kann, je als Satzteil.
-RAND_MITTE = "sein Mittelpunkt auf einer Seite des Rasters"
-RAND_KLEIN = "sein Radius der kleinste"
-RAND_GROSS = "sein Radius der grösste"
+RAND_MITTE = T("sein Mittelpunkt auf einer Seite des Rasters")
+RAND_KLEIN = T("sein Radius der kleinste")
+RAND_GROSS = T("sein Radius der grösste")
 
 
 @dataclass
@@ -160,10 +160,12 @@ def beschreibung(raster: Suchraster) -> str:
 
 def gruende(erg: Rasterergebnis) -> List[str]:
     """Warum Kreise des Rasters nicht zählen, je Grund wie viele: «489 schneiden keinen Gleitkörper»."""
-    return [f"{n} {was}" for n, was in (
-        (erg.ohne_koerper, "schneiden keinen Gleitkörper"),
-        (erg.zu_flach, f"reichen weniger tief als t_min = {erg.raster.t_min:.2f} m"),
-        (erg.ausgeschlossen, "liegen zur Hälfte oder mehr in einem ausgeschlossenen")) if n]
+    return [satz for n, satz in (
+        (erg.ohne_koerper, T("{n} schneiden keinen Gleitkörper", n=erg.ohne_koerper)),
+        (erg.zu_flach, T("{n} reichen weniger tief als t_min = {t_min:.2f} m", n=erg.zu_flach,
+                         t_min=erg.raster.t_min)),
+        (erg.ausgeschlossen, T("{n} liegen zur Hälfte oder mehr in einem ausgeschlossenen",
+                               n=erg.ausgeschlossen))) if n]
 
 
 def anteil_in(k: Gleitkoerper, aussen: Gleitkoerper) -> float:
