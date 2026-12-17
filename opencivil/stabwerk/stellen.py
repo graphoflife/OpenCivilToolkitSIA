@@ -43,7 +43,7 @@ from opencivil.core.berechnung import Ausfuehrung, Eingabebezug, Eingaben, Proze
 from opencivil.core.einheiten import MM, fest
 from opencivil.core.latex import Mathe
 from opencivil.core.protokoll import Protokoll
-from opencivil.core.sprache import T, aufgezaehlt
+from opencivil.core.sprache import T, aufgezaehlt, verbunden
 from opencivil.stabwerk.verlauf import SCHNITTGROESSEN, Extrem, Stabverlauf, grenzwerte
 
 #: Je Schnittgroesse des Stabs ihr Vorzeichen in der Querschnittsanalyse --
@@ -193,7 +193,7 @@ class Stellenherleitung(Prozedur):
     des Querschnitts.
     """
 
-    THEMA = "Stellen aus dem Balkensystem"
+    THEMA = T("Stellen aus dem Balkensystem")
 
     def __init__(self, id: str, *, system: str, staebe: Sequence[str], wahl: str,
                  stellen: Sequence[Tuple[str, Stelle]], hinweise: Sequence[str],
@@ -211,9 +211,9 @@ class Stellenherleitung(Prozedur):
         self.stellen, self.hinweise = list(stellen), list(hinweise)
 
     def rechne(self, e: Eingaben, p: Protokoll) -> Ausfuehrung:
-        p.titel("Stellen aus dem Balkensystem")
+        p.titel(T("Stellen aus dem Balkensystem"))
         if not self.stellen:
-            p.text(" ".join(["Aus dem Balkensystem kommt kein Lastfall.", *self.hinweise]))
+            p.text(verbunden([T("Aus dem Balkensystem kommt kein Lastfall."), *self.hinweise]))
             return Ausfuehrung({})
         regel = ", ".join(grund(g, a) for g, a in KRITERIEN)
         p.text(T("Aus dem Balkensystem «{self.system}»: {self.wahl}, {aufgezaehlt_self_staebe}. "
@@ -239,5 +239,5 @@ class Stellenherleitung(Prozedur):
             zeilen=[[name, ", ".join(s.gruende),
                      *(Mathe(fest(s.werte[g] / 1e3, 2)) for g, _, _ in SPALTEN)]
                     for name, s in self.stellen],
-            titel="Die massgebenden Stellen", ausrichtung="lL" + "r" * len(SPALTEN))
+            titel=T("Die massgebenden Stellen"), ausrichtung="lL" + "r" * len(SPALTEN))
         return Ausfuehrung({})

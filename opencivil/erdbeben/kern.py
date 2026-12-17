@@ -150,25 +150,25 @@ class Kern(Prozedur):
         """Je Teil seine Definitionen -- leer, wo der Kern ein Teil ist."""
         super().__init__(basis, ausgaben=[*self.d.values(),
                                           *(d for teil in self.je_teil for d in teil.values())],
-                         titel=f"Kern «{daten.analyse}»", abschnitt=abschnitt)
+                         titel=T("Kern «{analyse}»", analyse=daten.analyse), abschnitt=abschnitt)
 
     def rechne(self, e: Eingaben, p: Protokoll) -> Dict[str, Groesse]:
         teile_ = self.daten.teile
-        p.titel(f"Kern «{self.daten.analyse}»", ebene=3)
+        p.titel(T("Kern «{analyse}»", analyse=self.daten.analyse), ebene=3)
         p.erklaerung(
-            "Getrennte Teile des Kerns verbinden nur die Decken: jeder biegt sich um seinen "
-            "eigenen Schwerpunkt, und ihre Trägheitsmomente werden addiert, ohne "
-            "Steiner-Anteil zwischen ihnen. Innerhalb eines Teils bleibt er – seine Wände sind "
-            "fest verbunden und biegen sich gemeinsam.")
+            T("Getrennte Teile des Kerns verbinden nur die Decken: jeder biegt sich um seinen "
+              "eigenen Schwerpunkt, und ihre Trägheitsmomente werden addiert, ohne Steiner-Anteil"
+              " zwischen ihnen. Innerhalb eines Teils bleibt er – seine Wände sind fest verbunden"
+              " und biegen sich gemeinsam."))
         if len(teile_) > 1:
-            p.text(f"{len(teile_)} getrennte Teile – Polygone, die keine Kante teilen: jeder "
-                   f"zählt um seinen eigenen Schwerpunkt.")
+            p.text(T("{n} getrennte Teile – Polygone, die keine Kante teilen: jeder zählt um "
+                     "seinen eigenen Schwerpunkt.", n=len(teile_)))
         else:
-            p.text("Ein zusammenhängender Teil: seine Trägheitsmomente sind die des "
-                   "Querschnitts.")
+            p.text(T("Ein zusammenhängender Teil: seine Trägheitsmomente sind die des "
+                     "Querschnitts."))
         p.ansatz(r"I_y = \sum_k I_{y,k} \qquad I_z = \sum_k I_{z,k} \qquad "
                  r"I_{yz} = \sum_k I_{yz,k}",
-                 titel="Trägheitsmomente des Kerns, je Teil um seinen Schwerpunkt",
+                 titel=T("Trägheitsmomente des Kerns, je Teil um seinen Schwerpunkt"),
                  referenz=NACH_VORGABE, name="Trägheitsmomente des Kerns")
         p.tabelle(
             kopf=[T("Teil"), T("Polygone"), Mathe(r"A\ [\mathrm{m}^2]"),
@@ -179,14 +179,14 @@ class Kern(Prozedur):
                      Mathe(fest(t.werte.y_S * 1e-3, 3)), Mathe(fest(t.werte.z_S * 1e-3, 3)),
                      *(Mathe(fest(getattr(t.werte, kurz) * MM4, 4)) for kurz, _, _ in MOMENTE)]
                     for t in teile_],
-            titel="Teile des Kerns – Fläche und Schwerpunkt in der Zeichnung, die "
-                  "Trägheitsmomente um den eigenen Schwerpunkt",
+            titel=T("Teile des Kerns – Fläche und Schwerpunkt in der Zeichnung, die "
+                    "Trägheitsmomente um den eigenen Schwerpunkt"),
             ausrichtung="llrrrrrr")
         ergebnis: Dict[str, Groesse] = {}
         for kurz, _, _ in MOMENTE:
             wert = self.d[kurz].belegen(Groesse.aus_si(
                 sum(getattr(t.werte, kurz) for t in teile_) * MM4, M4))
-            p.wert(wert, gruppe=f"Kern «{self.daten.analyse}»")
+            p.wert(wert, gruppe=T("Kern «{analyse}»", analyse=self.daten.analyse))
             ergebnis[wert.id] = wert.groesse
         for t, definitionen in zip(teile_, self.je_teil):
             for kurz, d in definitionen.items():

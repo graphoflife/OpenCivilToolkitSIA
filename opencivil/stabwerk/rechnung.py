@@ -118,7 +118,7 @@ class Materialkennwert:
         return getattr(rollen(art), self.rolle)
 
 
-E_MODUL = Materialkennwert("E", "E", N_PRO_MM2, "E-Modul", "modul", 1000.0)
+E_MODUL = Materialkennwert("E", "E", N_PRO_MM2, T("E-Modul"), "modul", 1000.0)
 
 #: Fuer das Eigengewicht.
 DICHTE = Materialkennwert("rho", r"\rho", KG_PRO_M3, T("Dichte"), "dichte", 50.0)
@@ -139,8 +139,8 @@ STABKENNWERTE = stoffkennwerte((E_MODUL, DICHTE))
 RAUMKENNWERTE = stoffkennwerte((E_MODUL, DICHTE, SCHUBMODUL))
 
 #: Die Themen der Formelsammlung: was am Querschnitt haengt, und die Rechnung.
-QUERSCHNITTE = "Stabquerschnitte"
-STEIFIGKEITSMETHODE = "Steifigkeitsmethode"
+QUERSCHNITTE = T("Stabquerschnitte")
+STEIFIGKEITSMETHODE = T("Steifigkeitsmethode")
 
 
 @dataclass(frozen=True)
@@ -266,7 +266,7 @@ class Systembefund:
                 wo = (", ".join(lager_an[ort.knoten]) + f" ({ort.knoten})"
                       if ort.knoten in lager_an else ort.knoten)
             else:
-                wo = f"{ort.stab} bei {ort.stelle:.3f} m"
+                wo = T("{ort.stab} bei {ort.stelle:.3f} m", ort=ort)
             zeilen.append(Lagerkraft(wo, tuple(werte), knoten=ort.knoten))
         for stab, werte in fall.linienlast.items():
             zeilen.append(Lagerkraft(T("{stab}: Lasten geradewegs ins Linienlager", stab=stab),
@@ -419,7 +419,7 @@ class Stabwerksrechnung(Rechenobjekt):
         self.rechnung = SteifigkeitsmethodeProzedur(
             self, id=f"{self.id}.rechnung", ausgaben=[], bezuege=bezuege,
             befunde=[Befundbezug(f"modul_{q}", suche) for q, suche in self.modulsuchen.items()],
-            titel="Steifigkeitsmethode", abschnitt=self.abschnitt())
+            titel=T("Steifigkeitsmethode"), abschnitt=self.abschnitt())
         """Die Prozedur, die das System rechnet -- ihr Befund ist der :class:`Systembefund`."""
         self.berechnungen.append(self.rechnung)
 
@@ -439,7 +439,8 @@ class Stabwerksrechnung(Rechenobjekt):
                               k.einheit, verbunden((k.beschreibung, m.name), ", "), 0)
                 self.berechnungen.append(Vorgabe(
                     id=d.id, ausgabe=d, groesse=Groesse(m.werte[k.kurzname], k.einheit),
-                    quelle=Quelle.EINGABE, titel=f"{k.beschreibung}, «{m.name}» (von Hand)",
+                    quelle=Quelle.EINGABE, titel=T("{k.beschreibung}, «{m.name}» (von Hand)",
+                                                   k=k, m=m),
                     abschnitt=self.abschnitt(QUERSCHNITTE)))
                 ids[k.kurzname] = d.id
             self.materialwerte[m.kennung] = ids
@@ -450,7 +451,7 @@ class Stabwerksrechnung(Rechenobjekt):
         d = self._def("g", "g", M_PRO_S2, T("Erdbeschleunigung"), 0)
         self.berechnungen.append(Vorgabe(
             id=d.id, ausgabe=d, groesse=ERDBESCHLEUNIGUNG, abschnitt=self.abschnitt(QUERSCHNITTE),
-            titel="Erdbeschleunigung für das Eigengewicht (nach Vorgabe des Benutzers)"))
+            titel=T("Erdbeschleunigung für das Eigengewicht (nach Vorgabe des Benutzers)")))
         return d.id
 
     def _steifigkeit(self, q: str, m: Stabmaterial, index: str,
@@ -466,7 +467,6 @@ class Stabwerksrechnung(Rechenobjekt):
         mit_eq = m.vom_querschnitt and q in self.module
         if mit_eq:
             modul = {**modul, "E": self.module[q]}
-        womit = "mit E_eq" if mit_eq else f"aus {m.name}"
         kennwerte = self.flaechen[q]
         name = next(x.name for x in self.querschnitte if x.kennung == q)
         wo = f"{q}.{m.kennung}."
@@ -478,7 +478,9 @@ class Stabwerksrechnung(Rechenobjekt):
                 id=d.id, ausgabe=d, funktion=_modul_mal_kennwert,
                 vorlage=rf"@{s.modul} \cdot @{s.kennwert}",
                 eingaben={s.modul: modul[s.modul], s.kennwert: kennwerte[s.kennwert]},
-                titel=f"{s.beschreibung}, «{name}» {womit}", name=s.beschreibung,
+                titel=(T("{s.beschreibung}, «{name}» mit E_eq", s=s, name=name) if mit_eq
+                       else T("{s.beschreibung}, «{name}» aus {m.name}", s=s, name=name, m=m)),
+                name=s.beschreibung,
                 abschnitt=abschnitt))
             werte[s.kurzname] = d.id
         if g is None:
@@ -489,7 +491,8 @@ class Stabwerksrechnung(Rechenobjekt):
             id=d_g.id, ausgabe=d_g, funktion=_gewicht_je_meter,
             vorlage=r"@rho \cdot @g \cdot @A",
             eingaben={"rho": modul["rho"], "g": g, "A": kennwerte["A"]},
-            titel=f"Eigengewicht, «{name}» aus {m.name}", name="Eigengewicht eines Stabs",
+            titel=T("Eigengewicht, «{name}» aus {m.name}", name=name, m=m),
+            name="Eigengewicht eines Stabs",
             abschnitt=abschnitt))
         return Steifigkeit(querschnitt=q, material=m.kennung, werte=werte, g_k=d_g.id,
                            mit_eq=mit_eq)

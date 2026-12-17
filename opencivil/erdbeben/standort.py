@@ -157,15 +157,17 @@ class Standort:
         """
         werte = {
             "a_gd": zw.wert(f"{vorsilbe}a_gd", "a_{gd}", Groesse(self.zone.a_gd, M_PRO_S2), 1,
-                            "Bemessungswert der Bodenbeschleunigung"),
+                            T("Bemessungswert der Bodenbeschleunigung")),
             "S": zw.wert(f"{vorsilbe}S", "S", Groesse(self.baugrund.werte.S, EINHEITSLOS), 2,
-                         "Bodenparameter"),
+                         T("Bodenparameter")),
             "gamma_f": zw.wert(f"{vorsilbe}gamma_f", r"\gamma_f",
                                Groesse(self.bauwerksklasse.gamma_f, EINHEITSLOS), 1,
-                               "Bedeutungsbeiwert"),
+                               T("Bedeutungsbeiwert")),
         }
-        p.wert(werte["a_gd"], titel=f"Erdbebenzone {self.zone.value}", referenz=ZIFFER_ZONE)
-        p.wert(werte["S"], titel=f"Baugrundklasse {self.baugrund.value}", referenz=ZIFFER_BAUGRUND)
-        p.wert(werte["gamma_f"], titel=f"Bauwerksklasse {self.bauwerksklasse.value}",
+        p.wert(werte["a_gd"], titel=T("Erdbebenzone {zone}", zone=self.zone.value),
+               referenz=ZIFFER_ZONE)
+        p.wert(werte["S"], titel=T("Baugrundklasse {klasse}", klasse=self.baugrund.value),
+               referenz=ZIFFER_BAUGRUND)
+        p.wert(werte["gamma_f"], titel=T("Bauwerksklasse {klasse}", klasse=self.bauwerksklasse.value),
                referenz=ZIFFER_BWK)
         return werte

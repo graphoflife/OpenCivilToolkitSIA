@@ -32,4 +32,29 @@ SAETZE: Dict[str, str] = {
     "U-Profil mit geneigten Flanschen": "[Profil:Sg] a U con [Flansch:pl] inclinate",
     "U-Profil mit parallelen Flanschen": "[Profil:Sg] a U con [Flansch:pl] parallele",
     "Vierkantstahl": "Quadro pieno",
+    "Das Profil «{name}» geht nicht: {grund}": "[Profil:Il] «{name}» non è possibile: {grund}",
+    "Ein Profil «{name}» gibt es nicht – ein {reihe} heisst wie «{beispiel}», mit {masse} in mm.":
+        (
+            "[Profil:Il] «{name}» non esiste – un {reihe} si chiama come «{beispiel}», con {masse}"
+            " in mm."),
+    "Ein Profil «{name}» gibt es nicht – es heisst «{richtig}».":
+        "[Profil:Il] «{name}» non esiste – si chiama «{richtig}».",
+    "Ein Profil «{name}» gibt es nicht.": "[Profil:Il] «{name}» non esiste.",
+    (
+        "Ein Stahlprofil zählt mit seinem Umriss: die Ausrundungen als Vieleck, ein Rohr mit "
+        "seinem Loch als Aussparung. Fläche und Trägheitsmomente weichen so höchstens ein halbes "
+        "Prozent von den Kennwerten ab, mit denen das Balkensystem dasselbe Profil rechnet."):
+        (
+            "[Profil:Un] in acciaio conta con il suo contorno: i raccordi come poligono, [Rohr:un]"
+            " con il suo vuoto come [Aussparung:sg]. Area e [Trägheitsmoment:pl] si scostano così "
+            "al massimo di mezzo punto percentuale dalle [Kennwert:pl] con cui [Balkensystem:il] "
+            "calcola lo stesso [Profil:sg]."),
+    "I-Profil": "[Profil:Sg] a I",
+    "Kreis aus Vollstahl": "Cerchio in acciaio pieno",
+    "Rechteck aus Vollstahl": "Rettangolo in acciaio pieno",
+    "Rechteckrohr mit runden Ecken": "[Rohr:Sg] rettangolare con [Ecke:pl] arrotondati",
+    "Steg und Flansche": "[Steg:Sg] e [Flansch:pl]",
+    "Vollstahl": "Acciaio pieno",
+    "{vorlage}: Steg und Flansche gibt es genau bei der Bauart «{bauart}».":
+        "{vorlage}: [Steg:il] e [Flansch:i] esistono solo per il tipo «{bauart}».",
 }

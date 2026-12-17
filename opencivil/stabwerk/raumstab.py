@@ -67,6 +67,7 @@ import math
 from dataclasses import dataclass, field
 from typing import List, Sequence, Tuple, Union
 
+from opencivil.core.sprache import T
 from opencivil.stabwerk import stab as st
 from opencivil.stabwerk.modell import Lastart
 from opencivil.stabwerk import raum
@@ -268,11 +269,11 @@ def lastbereich(last, L: float) -> Union[Tuple[float, float], str]:
     bis = L if last.bis is None else last.bis
     if last.art.verteilt:
         if von < -TOLERANZ or bis > L + TOLERANZ or bis < von - TOLERANZ:
-            return (f"die Last reicht von {von:g} bis {bis:g} m, der Stab ist aber "
-                    f"{L:.3f} m lang.")
+            return (T("die Last reicht von {von:g} bis {bis:g} m, der Stab ist aber {L:.3f} m "
+                      "lang.", von=von, bis=bis, L=L))
         return max(0.0, von), min(L, bis)
     if von < -TOLERANZ or von > L + TOLERANZ:
-        return f"die Last steht bei {von:g} m, der Stab ist aber {L:.3f} m lang."
+        return T("die Last steht bei {von:g} m, der Stab ist aber {L:.3f} m lang.", von=von, L=L)
     return min(max(von, 0.0), L), bis
 
 

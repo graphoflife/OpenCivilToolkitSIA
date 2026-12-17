@@ -37,7 +37,7 @@ from typing import TYPE_CHECKING, Sequence, Tuple
 from opencivil.core.einheiten import fest
 from opencivil.core.latex import Mathe, text_latex
 from opencivil.core.protokoll import Protokoll
-from opencivil.core.sprache import T
+from opencivil.core.sprache import T, verbunden
 from opencivil.stabwerk import stab as st
 from opencivil.stabwerk.art import Art, drehzeichen
 from opencivil.stabwerk.matrix import dicht
@@ -102,7 +102,7 @@ def _staebe(p: Protokoll, art: Art, system: "Stabwerksrechnung", modell: System)
         zeilen.append([
             stab.name, f"{stab.a} – {stab.b}", Mathe(fest(betrag(richtung), 3)),
             Mathe(fest(math.degrees(neigung(stab, richtung)), 1)),
-            name[paar[0]] if paar is not None else ("kein Stab" if not stab.traegt else "–"),
+            name[paar[0]] if paar is not None else (T("kein Stab") if not stab.traegt else "–"),
             *(Mathe(fest(getattr(stab, art.feld(s.kurzname)) / s.einheit.faktor, 0))
               if steif else "–" for s in system.STEIFIGKEITEN),
             gelenke_text(stab),
@@ -115,11 +115,14 @@ def _staebe(p: Protokoll, art: Art, system: "Stabwerksrechnung", modell: System)
                    T("Gelenk"), T("Linienlager")], zeilen, titel=T("Stäbe"))
 
 
-def halt_text(halt: Halt, einheit: str, faktor: float = 1e3) -> str:
+def halt_text(halt: Halt, einheit: str, faktor: float = 1e3, bettung: bool = False) -> str:
+    """Wie ein Lager hält -- eine Feder heisst bei einem Linienlager «Bettung»."""
     if halt.fest:
-        return "fest"
+        return T("fest")
     if halt.frei:
-        return "frei"
+        return T("frei")
+    if bettung:
+        return T("Bettung {feder:g} {einheit}", feder=halt.feder / faktor, einheit=einheit)
     return T("Feder {halt_feder_faktor:g} {einheit}",
              halt_feder_faktor=halt.feder / faktor, einheit=einheit)
 
@@ -128,15 +131,15 @@ def gelenke_text(stab) -> str:
     """Wo ein Stab ein Gelenk hat."""
     if not stab.traegt:
         return "–"
-    return {(True, True): "beide", (True, False): "Anfang",
+    return {(True, True): T("beide"), (True, False): T("Anfang"),
             (False, True): T("Ende")}.get((stab.gelenk_a, stab.gelenk_b), "–")
 
 
 def linienlager_text(*richtungen: Tuple[str, Halt]) -> str:
     """Wie ein Stab aufliegt, je Richtung -- ``("quer", halt), ("längs", halt)``."""
-    teile = [f"{richtung} {halt_text(halt, 'kN/m²').replace('Feder', 'Bettung')}"
+    teile = [verbunden((richtung, halt_text(halt, "kN/m²", bettung=True)), " ")
              for richtung, halt in richtungen if not halt.frei]
-    return ", ".join(teile) or "–"
+    return verbunden(teile, ", ") or "–"
 
 
 def _lager(p: Protokoll, art: Art, modell: System) -> None:
@@ -160,13 +163,14 @@ def _ansaetze(p: Protokoll, art: Art, e: Ergebnis, modell: System) -> None:
         p.ansatz(st.BETTUNG_LATEX, titel=s.bettung, name="Bettung eines Stabs")
     if any(isinstance(l, Stablast) for f in modell.lastfaelle for l in f.lasten):
         p.ansatz(st.LASTEN_LATEX, titel=s.lasten, name="Arbeitsgleiche Knotenkräfte")
-    p.ansatz(GLEICHUNGSSYSTEM_LATEX, titel="Gesamtsteifigkeitsmatrix und Gleichungssystem",
+    p.ansatz(GLEICHUNGSSYSTEM_LATEX, titel=T("Gesamtsteifigkeitsmatrix und Gleichungssystem"),
              name="Gleichungssystem der Steifigkeitsmethode")
     if any(t.gelenk_a or t.gelenk_b for t in e.teilstaebe):
         p.text(s.gelenk)
     unbestimmt = e.unbestimmt()
     if unbestimmt:
-        p.hinweis(f"{UNBESTIMMT}: {', '.join(unbestimmt)}. {s.unbestimmt}")
+        p.hinweis(verbunden((verbunden((UNBESTIMMT, ", ".join(unbestimmt) + "."), ": "),
+                             s.unbestimmt)))
     if len(e.teilstaebe) <= s.staebe_mit_matrix:
         for t in e.teilstaebe:
             p.gleichung(rf"\mathbf{{k}}_{{\text{{{text_latex(teilname(e, t))}}}}} = "
@@ -186,12 +190,12 @@ def teilname(e: Ergebnis, teil) -> str:
 def unbekannte(p: Protokoll, e: Ergebnis) -> None:
     n = len(e.unbekannte)
     if n > UNBEKANNTE_MIT_MATRIX:
-        p.text(f"{n} Unbekannte.")
+        p.text(T("{n} Unbekannte.", n=n))
         return
-    p.text(f"{n} Unbekannte: " + ", ".join(f"{i + 1}. {u}" for i, u in enumerate(e.unbekannte))
-           + ".")
+    p.text(T("{n} Unbekannte: {liste}.", n=n, liste=verbunden(
+        [verbunden((f"{i + 1}.", u), " ") for i, u in enumerate(e.unbekannte)], ", ")))
     p.gleichung(r"\mathbf{K} = " + matrix_latex(dicht(e.K), 1e-3),
-                titel="Gesamtsteifigkeitsmatrix (kN, m)")
+                titel=T("Gesamtsteifigkeitsmatrix (kN, m)"))
 
 
 # ===========================================================================
@@ -212,16 +216,17 @@ def _fall(p: Protokoll, art: Art, befund: "Systembefund", fall: Fall) -> None:
 def kopf_eines_falls(p: Protokoll, befund: "Systembefund", fall) -> None:
     """Titel, Beiwerte einer Kombination, Lastvektor und Loesung."""
     modell = befund.gerechnet
-    p.titel(f"{'Kombination' if fall.kombination else 'Lastfall'} «{fall.name}»", ebene=3)
+    p.titel(T("Kombination «{name}»", name=fall.name) if fall.kombination
+            else T("Lastfall «{name}»", name=fall.name), ebene=3)
     if fall.kombination:
         k = next(k for k in modell.kombinationen if k.name == fall.name)
         p.text(" + ".join(f"{beiwert:g} · {lf}" for lf, beiwert in k.faktoren.items())
-               or "Keine Beiwerte – die Kombination ist leer.")
+               or T("Keine Beiwerte – die Kombination ist leer."))
     if len(befund.ergebnis.unbekannte) <= UNBEKANNTE_MIT_MATRIX:
         p.gleichung(r"\mathbf{F} = " + matrix_latex([[f] for f in fall.F], 1e-3)
                     + r" \qquad \mathbf{x} = \mathbf{K}^{-1} \cdot \mathbf{F} = "
                     + matrix_latex([[x] for x in fall.x], 1.0),
-                    titel="Lastvektor (kN, kNm) und Lösung (m, rad)")
+                    titel=T("Lastvektor (kN, kNm) und Lösung (m, rad)"))
 
 
 def _verschiebungen(p: Protokoll, art: Art, befund: "Systembefund", fall: Fall) -> None:
@@ -238,13 +243,13 @@ def _verschiebungen(p: Protokoll, art: Art, befund: "Systembefund", fall: Fall) 
             continue
         werte = fall.verschiebungen[k.name]
         zeilen.append([k.name, *(Mathe(fest(u * 1e3, 2)) for u in werte[:n]),
-                       *("nicht bestimmbar"
+                       *(T("nicht bestimmbar")
                          if any(abs(skalar(o, achse)) > 1e-9 for o in ort.offen)
                          else Mathe(fest(phi * 1e3, 3))
                          for (_, achse), phi in zip(art.drehungen, werte[n:]))])
     p.tabelle([T("Knoten"), *(Mathe(rf"u_{a}\ [\mathrm{{mm}}]") for a, _ in art.verschiebungen),
                *(Mathe(rf"{drehzeichen(a)}\ [\mathrm{{mrad}}]") for a, _ in art.drehungen)],
-              zeilen, titel="Verschiebungen der Knoten")
+              zeilen, titel=T("Verschiebungen der Knoten"))
 
 
 def _stabenden(p: Protokoll, art: Art, verlaeufe) -> None:
@@ -264,7 +269,7 @@ def _stabenden(p: Protokoll, art: Art, verlaeufe) -> None:
         zeilen = [[name, *(Mathe(fest(werte[f] / 1e3, 1)) for werte in (a, b)
                            for _, f, _ in groessen)]
                   for name, (a, b) in enden.items()]
-    p.tabelle(kopf, zeilen, titel="Schnittgrössen an den Stabenden")
+    p.tabelle(kopf, zeilen, titel=T("Schnittgrössen an den Stabenden"))
 
 
 def _lagerkraefte(p: Protokoll, art: Art, befund: "Systembefund", fall) -> None:
@@ -274,7 +279,7 @@ def _lagerkraefte(p: Protokoll, art: Art, befund: "Systembefund", fall) -> None:
     p.tabelle([T("Lager")] + [Mathe(rf"{g}\ [\mathrm{{{einheit}}}]")
                            for g, einheit in art.lagerkraefte],
               [[k.wo] + [Mathe(fest(w / 1e3, 1)) for w in k.werte] for k in kraefte],
-              titel="Lagerkräfte, auf das Tragwerk")
+              titel=T("Lagerkräfte, auf das Tragwerk"))
     if any(k.summe for k in kraefte):
         p.text(SUMMEN)
 
@@ -299,14 +304,15 @@ def _extremwerte(p: Protokoll, art: Art, verlaeufe) -> None:
                            Mathe(fest(x0, 2)),
                            Mathe(f"{fest(gross * faktor, stellen)}\\ \\mathrm{{{einheit}}}"),
                            Mathe(fest(x1, 2))])
-    p.tabelle([T("Stab"), T("Grösse"), "kleinst", Mathe(r"x\ [\mathrm{m}]"), T("grösst"),
-               Mathe(r"x\ [\mathrm{m}]")], zeilen, titel="Extremwerte")
+    p.tabelle([T("Stab"), T("Grösse"), T("kleinst"), Mathe(r"x\ [\mathrm{m}]"), T("grösst"),
+               Mathe(r"x\ [\mathrm{m}]")], zeilen, titel=T("Extremwerte"))
     massgebend = {g: grenzwerte(extreme[art.feld(g)]).massgebend for g in art.durchbiegungen}
     zeichen, _ = massgebender([(g, w.wert) for g, w in massgebend.items()])
     w = massgebend[zeichen]
     if abs(w.wert) > 0.0:
-        p.text(f"Grösste Durchbiegung gegen die Sehne eines Stabs: {w.stab}, "
-               f"{zeichen} = {w.wert * 1e3:.2f} mm bei x = {w.x:.2f} m.")
+        p.text(T("Grösste Durchbiegung gegen die Sehne eines Stabs: {w.stab}, {zeichen} = "
+                 "{w_wert:.2f} mm bei x = {w.x:.2f} m.",
+                 w=w, zeichen=zeichen, w_wert=w.wert * 1000.0))
 
 
 def _gleichgewicht(p: Protokoll, art: Art, fall) -> None:
@@ -318,7 +324,7 @@ def _gleichgewicht(p: Protokoll, art: Art, fall) -> None:
                        Mathe(fest((rest[i] - lasten[i]) / 1e3, 3)),
                        Mathe(fest(rest[i] / 1e3, 3)), einheit])
     p.tabelle(["", T("Lasten"), T("Lager"), T("Summe"), ""], zeilen,
-              titel="Gleichgewichtsprobe (Moment um den Ursprung)")
+              titel=T("Gleichgewichtsprobe (Moment um den Ursprung)"))
 
 
 # ===========================================================================

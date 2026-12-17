@@ -32,4 +32,29 @@ SAETZE: Dict[str, str] = {
     "U-Profil mit geneigten Flanschen": "U-[Profil:sg] with tapered [Flansch:pl]",
     "U-Profil mit parallelen Flanschen": "U-[Profil:sg] with parallel [Flansch:pl]",
     "Vierkantstahl": "Square bar",
+    "Das Profil «{name}» geht nicht: {grund}": "The [Profil:sg] “{name}” is not possible: {grund}",
+    "Ein Profil «{name}» gibt es nicht – ein {reihe} heisst wie «{beispiel}», mit {masse} in mm.":
+        (
+            "There is no [Profil:sg] “{name}” – a {reihe} is named like “{beispiel}”, with {masse}"
+            " in mm."),
+    "Ein Profil «{name}» gibt es nicht – es heisst «{richtig}».":
+        "There is no [Profil:sg] “{name}” – it is called “{richtig}”.",
+    "Ein Profil «{name}» gibt es nicht.": "There is no [Profil:sg] “{name}”.",
+    (
+        "Ein Stahlprofil zählt mit seinem Umriss: die Ausrundungen als Vieleck, ein Rohr mit "
+        "seinem Loch als Aussparung. Fläche und Trägheitsmomente weichen so höchstens ein halbes "
+        "Prozent von den Kennwerten ab, mit denen das Balkensystem dasselbe Profil rechnet."):
+        (
+            "A steel [Profil:sg] counts with its outline: the root radii as a polygon, [Rohr:a] "
+            "with its hole as [Aussparung:a]. Area and [Trägheitsmoment:pl] thus deviate by at "
+            "most half a percent from the [Kennwert:pl] with which the [Balkensystem:sg] "
+            "calculates the same [Profil:sg]."),
+    "I-Profil": "I-[Profil:sg]",
+    "Kreis aus Vollstahl": "Solid steel circle",
+    "Rechteck aus Vollstahl": "Solid steel rectangle",
+    "Rechteckrohr mit runden Ecken": "Rectangular [Rohr:sg] with rounded [Ecke:pl]",
+    "Steg und Flansche": "[Steg:Sg] and [Flansch:pl]",
+    "Vollstahl": "Solid steel",
+    "{vorlage}: Steg und Flansche gibt es genau bei der Bauart «{bauart}».":
+        "{vorlage}: [Steg:sg] and [Flansch:pl] exist only for the type “{bauart}”.",
 }

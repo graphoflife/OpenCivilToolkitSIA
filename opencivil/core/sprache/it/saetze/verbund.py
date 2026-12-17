@@ -75,4 +75,71 @@ SAETZE: Dict[str, str] = {
             "{zeichen} = {wert:.1f} oltre {grenze:.1f} secondo la tabella 6: lo strumento non "
             "calcola [Beulen:il] locale per [Verbundstütze:i] (5.3.1.6)."),
     "{angaben} {n:fehlt|fehlen}": "{angaben} {n:manca|mancano}",
+    (
+        "Das Rohr «{name}» ist innen leer. Als Verbundstütze rechnet ein gefülltes Rohr: Beton "
+        "ganz in seinem Loch und keiner daneben."):
+        (
+            "[Rohr:Il] «{name}» è vuoto all’interno. Come [Verbundstütze:sg] si calcola [Rohr:un] "
+            "riempito: [Beton:sg] interamente nel suo vuoto e nessuno accanto."),
+    (
+        "Doppelsymmetrisch muss die Stütze sein (5.3.2.1): der Schwerpunkt von «{name}» liegt "
+        "{versatz:.1f} mm neben der Mitte des Profils."):
+        (
+            "[Stütze:Il] deve essere doppiamente simmetrico (5.3.2.1): [Schwerpunkt:il] di "
+            "«{name}» si trova a {versatz:.1f} mm dal centro [Profil:del]."),
+    (
+        "Doppelsymmetrisch muss die Stütze sein (5.3.2.1): «{name}» liegt nicht symmetrisch zu y "
+        "und z, I_yz ist nicht null."):
+        (
+            "[Stütze:Il] deve essere doppiamente simmetrico (5.3.2.1): «{name}» non è simmetrico "
+            "rispetto a y e z, I_yz non è nullo."),
+    (
+        "Ein Blech liegt über Klasse 2: plastisch darf der Verbundquerschnitt so nicht rechnen, "
+        "und elastisch nach 5.1.2.4 und 5.1.2.5 rechnet ihn das Werkzeug noch nicht."):
+        (
+            "[Blech:Un] supera la [Sorte:sg] 2: [Querschnitt:il] mista non può allora essere "
+            "calcolata plasticamente, e lo strumento non la calcola ancora elasticamente secondo "
+            "5.1.2.4 e 5.1.2.5."),
+    (
+        "Gezogener Betonstahl {liste} ist nicht in der Duktilitätsklasse B oder C: plastisch darf "
+        "der Verbundquerschnitt so nicht rechnen (5.1.2.3), und elastisch rechnet ihn das Werkzeug"
+        " noch nicht."):
+        (
+            "[Betonstahl:Sg] teso {liste} non è nella [Sorte:sg] di [Duktilität:sg] B o C: "
+            "[Querschnitt:il] mista non può allora essere calcolata plasticamente (5.1.2.3), e lo "
+            "strumento non la calcola ancora elasticamente."),
+    (
+        "Mit nur N · P_Rd im Beton trägt der Baustahl N_Ed nicht: die Normalkraft müsste schon am "
+        "Momentennullpunkt im Beton stecken, und das rechnet das Werkzeug nicht (nach Vorgabe, "
+        "nicht nachgeschlagen)."):
+        (
+            "Con solo N · P_Rd [Beton:nel], [Baustahl:il] non porta N_Ed: [Normalkraft:il] "
+            "dovrebbe trovarsi già [Beton:nel] al punto di [Moment:sg] nullo, e lo strumento non "
+            "lo calcola (per impostazione, non verificato [Norm:nel])."),
+    "ausserhalb der Profile": "fuori [Profil:dai]",
+    "in den Profilen": "[Profil:nei]",
+    "in der Kammer": "nella camera",
+    "der Abstand a der Last vom Auflager": "la distanza a [Last:del] dall’[Auflager:sg]",
+    "der Beiwert k": "il coefficiente k",
+    "der Beiwert m": "il coefficiente m",
+    "die Spannweite L": "[Spannweite:il] L",
+    "ganz einbetoniert": "completamente rivestito",
+    "kammerbetoniert": "parzialmente rivestito",
+    "mit Beton gefüllt": "riempito di [Beton:sg]",
+    "{art}, um die schwache Achse": "{art}, attorno [Achse:al] debole",
+    "{art}, um die starke Achse": "{art}, attorno [Achse:al] forte",
+    "{art}, {rho} bis 3 %": "{art}, {rho} fino al 3 %",
+    "{art}, {rho} über 3 %": "{art}, {rho} oltre il 3 %",
+    (
+        "δ = {delta:.2f} liegt nicht zwischen {ab:g} und {bis:g}: als Stahlbetonstütze nachweisen "
+        "(5.3.1.2)."):
+        (
+            "δ = {delta:.2f} non è compreso tra {ab:g} e {bis:g}: verificare come [Stütze:sg] in "
+            "[Beton:sg] armato (5.3.1.2)."),
+    (
+        "δ = {delta:.2f} liegt nicht zwischen {ab:g} und {bis:g}: als Stahlstütze nachweisen "
+        "(5.3.1.2)."):
+        (
+            "δ = {delta:.2f} non è compreso tra {ab:g} e {bis:g}: verificare come [Stütze:sg] in "
+            "acciaio (5.3.1.2)."),
 }

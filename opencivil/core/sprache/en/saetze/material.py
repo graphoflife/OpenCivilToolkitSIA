@@ -204,4 +204,52 @@ SAETZE: Dict[str, str] = {
             " its [Rippe:pl] and the steel is undamaged (3.3.1); the [Dehnung:pl] of "
             "[Duktilität:sg] class B according to SIA 262:2025, the density by default"),
     "{art}: E_p = {E_p:.0f} N/mm² ({referenz})": "{art}: E_p = {E_p:.0f} N/mm² ({referenz})",
+    "Backsteine": "Clay bricks",
+    "Leichtbacksteine": "Lightweight clay bricks",
+    "Zementsteine": "Cement blocks",
+    "Leichtzementsteine": "Lightweight cement blocks",
+    "Kalksandsteine": "Calcium silicate bricks",
+    "Porenbetonsteine": "Autoclaved aerated [Beton:sg] blocks",
+    "Porenbetonleichtsteine": "Lightweight autoclaved aerated [Beton:sg] blocks",
+    "gebrannte Steine": "fired bricks",
+    "zementgebundene Steine": "cement-bound blocks",
+    "hydrothermisch gebundene Steine": "hydrothermally bound blocks",
+    "Vollholz aus Nadelholz": "Solid softwood [Holz:sg]",
+    "Vollholz aus Laubholz": "Solid hardwood [Holz:sg]",
+    "Brettschichtholz aus Nadelholz": "Glued laminated softwood [Holz:sg]",
+    "Baustoff": "[Material:Sg]",
+    "Baustoff '{name}' kennt keinen Kennwert '{kurzname}'.":
+        "[Material:Sg] “{name}” has no [Kennwert:sg] “{kurzname}”.",
+    "Fuer '{name}' fehlt der Zahlenwert des Kennwerts '{kurzname}'.":
+        "For “{name}”, the numerical value of the [Kennwert:sg] “{kurzname}” is missing.",
+    "Kennwert '{kurzname}' von '{name}' verweist auf unbekannte Kennwerte {fehlend}.":
+        "[Kennwert:Sg] “{kurzname}” of “{name}” refers to unknown [Kennwert:pl] {fehlend}.",
+    "Unbekannte Sorte '{sorte}' für {art}. Verfügbar: {liste}.":
+        "Unknown [Sorte:sg] “{sorte}” for {art}. Available: {liste}.",
+    (
+        "Ein Zugglied aus {sorte} lässt SIA 265 nicht zu ({stelle}): mit Zug ist «{name}» hier "
+        "eines."):
+        "SIA 265 does not permit {sorte} in tension ({stelle}): “{name}” is in tension here.",
+    (
+        "Nach Vorgabe, nicht nachgeschlagen: die Norm lässt den Druck fliessen, wo das Bauteil "
+        "plastisch stauchen kann, und nennt keine Grenze. Die Linie endet bei {stauchbarkeit:g} "
+        "Stauchungen an der Druckgrenze."):
+        (
+            "By default, not looked up: the [Norm:sg] lets compression yield where the "
+            "[Bauteil:sg] can shorten plastically, and gives no limit. The line ends at "
+            "{stauchbarkeit:g} times the [Dehnung:sg] at the compressive limit."),
+    (
+        "Nach Vorgabe, nicht nachgeschlagen: die Norm nennt keine Grenzdehnung. Die Linie endet "
+        "bei {duktilitaet:g} Fliessdehnungen – so weit dehnen sich die Sorten der Tabelle 1 nach "
+        "3.2.2.4 mindestens."):
+        (
+            "By default, not looked up: the [Norm:sg] gives no ultimate [Dehnung:sg]. The line "
+            "ends at {duktilitaet:g} times the [Fliessdehnung:sg] – the [Sorte:pl] of Table 1 "
+            "stretch at least this far according to 3.2.2.4."),
+    (
+        "Nach Vorgabe, nicht nachgeschlagen: die Norm nennt keine Grenzdehnung. Die Linie endet "
+        "wie beim Baustahl bei {duktilitaet:g} Fliessdehnungen."):
+        (
+            "By default, not looked up: the [Norm:sg] gives no ultimate [Dehnung:sg]. As for "
+            "[Baustahl:sg], the line ends at {duktilitaet:g} times the [Fliessdehnung:sg]."),
 }

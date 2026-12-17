@@ -60,6 +60,7 @@ import math
 from dataclasses import dataclass
 from typing import Callable, Dict, List, Optional, Sequence, Tuple
 
+from opencivil.core.sprache import T
 from opencivil.material.basis import Baustoffart
 from opencivil.querschnitt import geometrie as geo
 from opencivil.querschnitt.analyse import Flaechenteil
@@ -366,7 +367,8 @@ class Stahlquerschnitt:
         breiten = [self.wirksam(z, el, eps[z.teil.gruppe]) for z in vierte]
         return breiten, self.mit([
             Stueck(w.zustand.teil.gruppe, -rest(w.zustand), w.streifen,
-                   self.teile.index(w.zustand.teil), f"{w.zustand.blech.name}, wirksame Breite")
+                   self.teile.index(w.zustand.teil), T("{blech}, wirksame Breite",
+                                                       blech=w.zustand.blech.name))
             for w in breiten if w.streifen])
 
     def wirksam(self, zustand: Blechzustand, el: Linie, eps: float) -> Wirksam:
@@ -380,7 +382,7 @@ class Stahlquerschnitt:
         d_0, d_1 = _null(el.d(blech.von)), _null(el.d(blech.bis))
         psi = verhaeltnis(d_0, d_1)
         if psi is None:
-            raise ValueError(f"{zustand.name} ist nicht gedrückt.")
+            raise ValueError(T("{name} ist nicht gedrückt.", name=zustand.name))
         # Die gedrueckte Zone [von, bis], ab dem Anfang der theoretischen Breite.
         if d_0 < 0.0 and d_1 < 0.0:
             von, bis = 0.0, b

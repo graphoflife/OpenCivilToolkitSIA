@@ -107,7 +107,7 @@ KOPPLUNG = 0.05
 
 
 def keine_hauptachsen(wer: str, I_y: float, I_z: float, I_yz: float,
-                      was: str = "den Stab",
+                      was: str = T("den Stab"),
                       folge: str = T("Verformungen und Schnittgrössen sind darum nur genähert."),
                       ) -> Optional[str]:
     """
@@ -263,7 +263,8 @@ class VonHand(Stabquerschnitt):
                       kennwerte: Sequence[Kennwert] = EBEN) -> Tuple[List[Berechnung], Werte]:
         return self._je_kennwert(definieren, index, kennwerte, lambda d, k: Vorgabe(
             id=d.id, ausgabe=d, groesse=Groesse(self.masse.get(k.kurzname, 0.0), d.einheit),
-            quelle=Quelle.EINGABE, titel=f"{k.beschreibung}, «{self.name}» (von Hand)",
+            quelle=Quelle.EINGABE, titel=T("{k.beschreibung}, «{self.name}» (von Hand)",
+                                           k=k, self=self),
             abschnitt=abschnitt))
 
 
@@ -331,7 +332,8 @@ class AusAnalyse(AusBauteil):
             kennwerte = (*kennwerte, DEVIATIONSMOMENT)
         return self._je_kennwert(definieren, index, kennwerte, lambda d, k: Formel(
             id=d.id, ausgabe=d, funktion=_derselbe, eingaben={"wert": self.quelle[k.kurzname]},
-            titel=f"{k.beschreibung}, «{self.name}» (Bruttoquerschnitt der {self.herkunft})",
+            titel=T("{k.beschreibung}, «{self.name}» (Bruttoquerschnitt der {self.herkunft})",
+                    k=k, self=self),
             abschnitt=abschnitt))
 
 

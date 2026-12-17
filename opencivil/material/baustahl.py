@@ -198,9 +198,9 @@ BAUSTAHL_VORLAGEN: tuple[KennwertVorlage, ...] = (
         eingaben=("eps_y",),
         vorlage_latex=rf"{DUKTILITAET:g} \cdot @eps_y",
         funktion=lambda eps_y: DUKTILITAET * eps_y,
-        begruendung=("Nach Vorgabe, nicht nachgeschlagen: die Norm nennt keine Grenzdehnung. "
-                     f"Die Linie endet bei {DUKTILITAET:g} Fliessdehnungen – so weit dehnen sich "
-                     "die Sorten der Tabelle 1 nach 3.2.2.4 mindestens."),
+        begruendung=T("Nach Vorgabe, nicht nachgeschlagen: die Norm nennt keine Grenzdehnung. "
+                      "Die Linie endet bei {duktilitaet:g} Fliessdehnungen – so weit dehnen sich "
+                      "die Sorten der Tabelle 1 nach 3.2.2.4 mindestens.", duktilitaet=DUKTILITAET),
     ),
 )
 

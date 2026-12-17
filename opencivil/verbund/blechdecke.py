@@ -75,8 +75,8 @@ SCHLANKHEIT = 26.0
 
 #: Was (28) ausser dem Querschnitt braucht, je Zeichen in Worten -- fuer die
 #: Saetze, die sagen, was davon fehlt (:attr:`Laengsschub.fehlt`).
-ANGABEN = {"m": "der Beiwert m", "k": "der Beiwert k", "L": "die Spannweite L",
-           "a": "der Abstand a der Last vom Auflager"}
+ANGABEN = {"m": T("der Beiwert m"), "k": T("der Beiwert k"), "L": T("die Spannweite L"),
+           "a": T("der Abstand a der Last vom Auflager")}
 
 
 class Feld(Wahl):

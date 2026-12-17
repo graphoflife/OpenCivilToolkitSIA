@@ -207,4 +207,58 @@ SAETZE: Dict[str, str] = {
             "[Rippe:pl] et que l’acier n’est pas endommagé (3.3.1) ; [Dehnung:les] de [Sorte:le] "
             "de [Duktilität:sg] B selon SIA 262:2025, la masse volumique par défaut"),
     "{art}: E_p = {E_p:.0f} N/mm² ({referenz})": "{art} : E_p = {E_p:.0f} N/mm² ({referenz})",
+    "Backsteine": "Briques de terre cuite",
+    "Leichtbacksteine": "Briques légères de terre cuite",
+    "Zementsteine": "Blocs de ciment",
+    "Leichtzementsteine": "Blocs légers de ciment",
+    "Kalksandsteine": "Briques silico-calcaires",
+    "Porenbetonsteine": "Blocs de [Beton:sg] cellulaire",
+    "Porenbetonleichtsteine": "Blocs légers de [Beton:sg] cellulaire",
+    "gebrannte Steine": "éléments cuits",
+    "zementgebundene Steine": "éléments liés au ciment",
+    "hydrothermisch gebundene Steine": "éléments à liaison hydrothermale",
+    "Vollholz aus Nadelholz": "[Holz:Sg] massif résineux",
+    "Vollholz aus Laubholz": "[Holz:Sg] massif feuillu",
+    "Brettschichtholz aus Nadelholz": "[Holz:Sg] lamellé-collé résineux",
+    "Baustoff": "[Material:Sg]",
+    "Baustoff '{name}' kennt keinen Kennwert '{kurzname}'.":
+        "[Material:Le] « {name} » n’a pas de [Kennwert:sg] « {kurzname} ».",
+    "Fuer '{name}' fehlt der Zahlenwert des Kennwerts '{kurzname}'.":
+        "Pour « {name} », la valeur numérique de [Kennwert:le] « {kurzname} » manque.",
+    "Kennwert '{kurzname}' von '{name}' verweist auf unbekannte Kennwerte {fehlend}.":
+        (
+            "[Kennwert:Sg] « {kurzname} » de « {name} » renvoie à des [Kennwert:pl] inconnues "
+            "{fehlend}."),
+    "Unbekannte Sorte '{sorte}' für {art}. Verfügbar: {liste}.":
+        "[Sorte:Sg] « {sorte} » inconnue pour {art}. Disponibles : {liste}.",
+    (
+        "Ein Zugglied aus {sorte} lässt SIA 265 nicht zu ({stelle}): mit Zug ist «{name}» hier "
+        "eines."):
+        (
+            "SIA 265 n’admet pas de tirant en {sorte} ({stelle}) : avec de la traction, « {name} »"
+            " en est un ici."),
+    (
+        "Nach Vorgabe, nicht nachgeschlagen: die Norm lässt den Druck fliessen, wo das Bauteil "
+        "plastisch stauchen kann, und nennt keine Grenze. Die Linie endet bei {stauchbarkeit:g} "
+        "Stauchungen an der Druckgrenze."):
+        (
+            "Par défaut, non vérifié dans [Norm:le] : [Norm:le] laisse la compression s’écouler là"
+            " où [Bauteil:le] peut se raccourcir plastiquement, et ne donne aucune limite. La "
+            "ligne s’arrête à {stauchbarkeit:g} fois le raccourcissement à la limite de "
+            "compression."),
+    (
+        "Nach Vorgabe, nicht nachgeschlagen: die Norm nennt keine Grenzdehnung. Die Linie endet "
+        "bei {duktilitaet:g} Fliessdehnungen – so weit dehnen sich die Sorten der Tabelle 1 nach "
+        "3.2.2.4 mindestens."):
+        (
+            "Par défaut, non vérifié dans [Norm:le] : [Norm:le] ne donne pas de [Dehnung:sg] "
+            "limite. La ligne s’arrête à {duktilitaet:g} fois [Fliessdehnung:le] – c’est au moins "
+            "l’allongement des [Sorte:pl] du tableau 1 selon 3.2.2.4."),
+    (
+        "Nach Vorgabe, nicht nachgeschlagen: die Norm nennt keine Grenzdehnung. Die Linie endet "
+        "wie beim Baustahl bei {duktilitaet:g} Fliessdehnungen."):
+        (
+            "Par défaut, non vérifié dans [Norm:le] : [Norm:le] ne donne pas de [Dehnung:sg] "
+            "limite. Comme pour [Baustahl:le], la ligne s’arrête à {duktilitaet:g} fois "
+            "[Fliessdehnung:le]."),
 }

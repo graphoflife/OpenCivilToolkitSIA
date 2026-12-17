@@ -464,11 +464,11 @@ class Ersatzkraft(Nachweis):
     def pruefe(self, e: Eingaben, p: Protokoll) -> Ausfuehrung:
         p.titel(T("Ersatzkraftverfahren"))
         p.erklaerung(
-            "Das Beben wird durch waagrechte Kräfte ersetzt: je Hauptrichtung eine "
-            "Ersatzkraft aus dem Bemessungsspektrum bei der Grundschwingzeit, verteilt auf "
-            "die Geschosse nach Höhe und Gewicht. Der Kern trägt sie als Kragarm, eingespannt "
-            "am Fuss, in jedem Geschoss mit dessen Biegesteifigkeit; getrennte Teile am Fuss "
-            "je nach ihrem Anteil daran."
+            T("Das Beben wird durch waagrechte Kräfte ersetzt: je Hauptrichtung eine Ersatzkraft "
+              "aus dem Bemessungsspektrum bei der Grundschwingzeit, verteilt auf die Geschosse "
+              "nach Höhe und Gewicht. Der Kern trägt sie als Kragarm, eingespannt am Fuss, in "
+              "jedem Geschoss mit dessen Biegesteifigkeit; getrennte Teile am Fuss je nach ihrem "
+              "Anteil daran.")
         )
         lauf = Lauf(self, e, p)
         p.hinweis(NICHT_GERECHNET)
@@ -517,9 +517,9 @@ class Lauf:
         self.z, self.W = self._gewichte()
         self.T1: Dict[str, Wert] = {}
         """Je Richtung, die sich rechnen liess, ihre Grundschwingzeit -- fuer (39)."""
-        self.summe = self.werte.kraft("W", r"\sum W", sum(self.W), "Gewicht des Gebäudes",
+        self.summe = self.werte.kraft("W", r"\sum W", sum(self.W), T("Gewicht des Gebäudes"),
                                       stellen=0)
-        p.formel(self.summe, r"\sum_i W_i", {}, titel="Gewicht des Gebäudes",
+        p.formel(self.summe, r"\sum_i W_i", {}, titel=T("Gewicht des Gebäudes"),
                  referenz=f"{SIA}, 16.5.2.4", name="Gewicht des Gebäudes")
 
     # -- Standort und Gewichte --------------------------------------------------
@@ -530,15 +530,17 @@ class Lauf:
         Eckperioden T_B, T_C, T_D der Baugrundklasse und g -- als Werte.
         """
         p, werte, standort = self.p, self.werte, self.gebaeude.standort
-        p.titel("Standort und Bauwerk", ebene=3)
+        p.titel(T("Standort und Bauwerk"), ebene=3)
         aus = standort.schreiben(p, werte)
         spektrum = standort.baugrund.werte
         for k, stellen in (("T_B", 2), ("T_C", 2), ("T_D", 1)):
-            aus[k] = werte.wert(k, k, Groesse(getattr(spektrum, k), S), stellen, f"Eckperiode {k}")
-            p.wert(aus[k], titel=f"Baugrundklasse {standort.baugrund.value}",
+            aus[k] = werte.wert(k, k, Groesse(getattr(spektrum, k), S), stellen,
+                                T("Eckperiode {k}", k=k))
+            p.wert(aus[k], titel=T("Baugrundklasse {klasse}", klasse=standort.baugrund.value),
                    referenz=ZIFFER_BAUGRUND)
         aus["g"] = werte.wert("g", "g", ERDBESCHLEUNIGUNG, 0, T("Erdbeschleunigung"))
-        p.wert(aus["g"], titel="Erdbeschleunigung, wie beim Eigengewicht", referenz=NACH_VORGABE)
+        p.wert(aus["g"], titel=T("Erdbeschleunigung, wie beim Eigengewicht"),
+               referenz=NACH_VORGABE)
         return aus
 
     def _gewichte(self) -> Tuple[List[float], List[float]]:
@@ -547,7 +549,7 @@ class Lauf:
         geschosse = self.gebaeude.geschosse
         p.titel(T("Gewichte der Geschosse"), ebene=3)
         p.ansatz(r"W_i = G_{k,i} + \psi_{2,i} \cdot Q_{k,i} \qquad z_i = \sum_{j \le i} h_j",
-                 titel="Gewicht und Höhe eines Geschosses", referenz=f"{SIA}, 16.5.2.3",
+                 titel=T("Gewicht und Höhe eines Geschosses"), referenz=f"{SIA}, 16.5.2.3",
                  name="Gewicht eines Geschosses")
         z: List[float] = []
         W: List[float] = []
@@ -563,7 +565,7 @@ class Lauf:
                      Mathe(fest(e.g(f"Q_k_{i}").in_einheit(KN), 0)),
                      Mathe(fest(e.g(f"psi_2_{i}").si, 1)), Mathe(fest(W[i - 1] / 1e3, 0))]
                     for i, s in enumerate(geschosse, start=1)],
-            titel="Geschosse, von unten", ausrichtung="lrrrrrr")
+            titel=T("Geschosse, von unten"), ausrichtung="lrrrrrr")
         return z, W
 
     def hauptachsen(self) -> Tuple[str, ...]:
@@ -596,7 +598,7 @@ class Lauf:
             return ()
         self.p.gleichung(r" \qquad ".join(rf"q_{r} = {fest(q[r], 1)} > {fest(Q_NICHT_DUKTIL, 1)}"
                                           for r in duktil),
-                         titel="Duktil bemessen", referenz=ZIFFER_DUKTIL)
+                         titel=T("Duktil bemessen"), referenz=ZIFFER_DUKTIL)
         text = duktile_waende(duktil)
         self.p.hinweis(text)
         return (text,)
@@ -635,7 +637,7 @@ class Lauf:
                            Mathe(fest(werte[1] / 1e6, 0)), Mathe(fest(werte[2], 2)),
                            Mathe(fest(EI[-1] / 1e6, 0))])
         p.ansatz(r"EI_i = \eta_{EI,i} \cdot E_{cm,i} \cdot I_i",
-                 titel="Biegesteifigkeit des Kerns in einem Geschoss",
+                 titel=T("Biegesteifigkeit des Kerns in einem Geschoss"),
                  referenz=f"{ZIFFER_STEIFIGKEIT}; {NACH_VORGABE}",
                  name="Biegesteifigkeit des Kerns")
         zeichen = f"{I[0]}_{I[2:]}"
@@ -644,8 +646,8 @@ class Lauf:
                   Mathe(r"E_{cm}\ [\mathrm{N/mm^2}]"), Mathe(r"\eta_{EI}"),
                   Mathe(r"EI\ [\mathrm{MNm^2}]")],
             zeilen=zeilen, ausrichtung="llrrrr",
-            titel=f"Biegesteifigkeit des Kerns in {r}, von unten – eine Kraft in {r} biegt ihn "
-                  f"um {I[2:]}, mit {zeichen}")
+            titel=T("Biegesteifigkeit des Kerns in {r}, von unten – eine Kraft in {r} biegt ihn "
+                    "um {i}, mit {zeichen}", r=r, i=I[2:], zeichen=zeichen))
         return EI
 
     def _schwingzeit(self, r: str,
@@ -658,15 +660,15 @@ class Lauf:
                    referenz=f"{SIA}, 16.5.2.2")
             return T1, None
         if EI is None:
-            p.text(f"In {r} trägt kein Kern: ohne Steifigkeit keine Grundschwingzeit und "
-                   f"keine Ersatzkraft.")
+            p.text(T("In {r} trägt kein Kern: ohne Steifigkeit keine Grundschwingzeit und keine "
+                     "Ersatzkraft.", r=r))
             return None, None
         teile = beitraege(self.z, self.W, EI)
         p.ansatz(r"\Delta u_i = \frac{h_i}{6 \cdot EI_i} \cdot \left(M_{u,i} \cdot "
                  r"(2 \cdot a_{u,i} + a_{o,i}) + M_{o,i} \cdot (a_{u,i} + 2 \cdot a_{o,i})"
                  r"\right) \qquad a = H - z",
-                 titel="Auslenkung des Dachs aus einem Geschoss – nach dem Arbeitssatz, M aus "
-                       "den Gewichten, a aus einer Kraft 1 am Dach",
+                 titel=T("Auslenkung des Dachs aus einem Geschoss – nach dem Arbeitssatz, M aus "
+                         "den Gewichten, a aus einer Kraft 1 am Dach"),
                  referenz=f"{ZIFFER_T1}; {NACH_VORGABE}", name="Auslenkung aus einem Geschoss")
         p.tabelle(
             kopf=[GESCHOSS, Mathe(r"h\ [\mathrm{m}]"), Mathe(r"EI\ [\mathrm{MNm^2}]"),
@@ -677,11 +679,11 @@ class Lauf:
                      Mathe(fest(b.M_u / 1e3, 0)), Mathe(fest(b.M_o / 1e3, 0)),
                      Mathe(fest(b.a_u, 2)), Mathe(fest(b.a_o, 2)), Mathe(fest(b.du * 1e3, 2))]
                     for i, (s, b) in enumerate(zip(self.gebaeude.geschosse, teile), start=1)],
-            titel=f"Auslenkung je Geschoss in {r}, von unten – u: an der Decke darunter, o: an "
-                  f"seiner", ausrichtung="lrrrrrrr")
+            titel=T("Auslenkung je Geschoss in {r}, von unten – u: an der Decke darunter, o: an "
+                    "seiner", r=r), ausrichtung="lrrrrrrr")
         u_si = sum(b.du for b in teile)
         u = werte.wert(f"u_{r}", f"u_{r}", Groesse.aus_si(u_si, MM), 1,
-                       f"Auslenkung des Dachs in {r}")
+                       T("Auslenkung des Dachs in {r}", r=r))
         p.formel(u, r"\sum_i \Delta u_i", {},
                  titel=T("Auslenkung des Dachs, die Gewichte waagrecht in {r} auf den Kern", r=r),
                  referenz=f"{ZIFFER_T1}; {NACH_VORGABE}", name="Auslenkung des Dachs")
@@ -715,9 +717,9 @@ class Lauf:
                                        r"\cdot @S \cdot \frac{@T_C \cdot @T_D}{@T^2 \cdot @q};"
                                        r"\ 0.1 \cdot @gamma_f \cdot \frac{@a_gd}{@g}\right)")
         S_d = self.werte.wert(f"S_d{zusatz}_{r}", f"S_{{d,{r}}}{zusatz and '(q = 1)'}",
-                              Groesse(zahl, EINHEITSLOS), 3, "Ordinate des Bemessungsspektrums")
+                              Groesse(zahl, EINHEITSLOS), 3, T("Ordinate des Bemessungsspektrums"))
         self.p.formel(S_d, vorlage, {**s, "q": q, "T": T1},
-                      titel=f"Bemessungsspektrum bei T₁ in {r}",
+                      titel=T("Bemessungsspektrum bei T₁ in {r}", r=r),
                       referenz=f"{ZIFFER_SPEKTRUM}, {nummer}", name=f"Bemessungsspektrum {nummer}")
         return S_d
 
@@ -725,11 +727,11 @@ class Lauf:
         """F_d (41), die Kraefte je Geschoss (42) und das Kippmoment am Fuss."""
         p, werte, z, W = self.p, self.werte, self.z, self.W
         F_d = werte.kraft(f"F_d_{r}", f"F_{{d,{r}}}", S_d.groesse.si * sum(W),
-                          f"Ersatzkraft in {r}", stellen=0)
+                          T("Ersatzkraft in {r}", r=r), stellen=0)
         p.formel(F_d, r"@S_d \cdot @W", {"S_d": S_d, "W": self.summe},
                  titel=T("Ersatzkraft in {r}", r=r), referenz=ZIFFER_F_D, name="Ersatzkraft")
         p.ansatz(r"F_{d,i} = \frac{z_i \cdot W_i}{\sum_j z_j \cdot W_j} \cdot F_d",
-                 titel="Verteilung auf die Geschosse", referenz=ZIFFER_F_DI,
+                 titel=T("Verteilung auf die Geschosse"), referenz=ZIFFER_F_DI,
                  name="Ersatzkraft eines Geschosses")
         nenner = sum(zi * Wi for zi, Wi in zip(z, W))
         kraefte = [zi * Wi / nenner * F_d.groesse.si for zi, Wi in zip(z, W)]
@@ -748,8 +750,8 @@ class Lauf:
             ausrichtung="lrrrrrr")
         # Am Fuss ist das Moment unter dem untersten Geschoss das Kippmoment.
         M_0 = werte.wert(f"M_0_{r}", f"M_{{0,{r}}}", Groesse.aus_si(M_unter[0], KNM), 0,
-                         f"Kippmoment am Fuss in {r}")
-        p.formel(M_0, r"\sum_i F_{d,i} \cdot z_i", {}, titel=f"Kippmoment am Fuss in {r}",
+                         T("Kippmoment am Fuss in {r}", r=r))
+        p.formel(M_0, r"\sum_i F_{d,i} \cdot z_i", {}, titel=T("Kippmoment am Fuss in {r}", r=r),
                  referenz="", name="Kippmoment am Fuss")
         return F_d, kraefte, M_0
 
@@ -761,7 +763,7 @@ class Lauf:
         """
         kern = self.gebaeude.fusskern
         if kern is None:
-            self.p.text(f"In {r} trägt kein Kern: die Kräfte bleiben ohne Verteilung.")
+            self.p.text(T("In {r} trägt kein Kern: die Kräfte bleiben ohne Verteilung.", r=r))
             return ()
         I = [self.e.g(f"{traegheit(r)}_teil_{k}").si  # noqa: E741
              for k in range(1, len(kern.je_teil) + 1)]
@@ -785,18 +787,18 @@ class Lauf:
     def _kippen(self, r: str, T1: Wert, F_d: float, M_0: float) -> Tuple[float, float, float]:
         """Dasselbe mit q = 1.0 -- fuer Abheben und Kippen (16.5.1.9): F_d, M_0 und S_d."""
         p, werte = self.p, self.werte
-        p.titel(f"Abheben und Kippen in {r}, mit q = 1.0", ebene=4)
+        p.titel(T("Abheben und Kippen in {r}, mit q = 1.0", r=r), ebene=4)
         eins = werte.wert(f"q_1_{r}", "q", Groesse(1.0, EINHEITSLOS), 1, T("Verhaltensbeiwert"))
         S_d = self._spektrum(r, T1, eins, "_1")
         F = werte.kraft(f"F_d_1_{r}", f"F_{{d,{r}}}(q = 1)", S_d.groesse.si * sum(self.W),
                         T("Ersatzkraft in {r} mit q = 1.0", r=r), stellen=0)
         p.formel(F, r"@S_d \cdot @W", {"S_d": S_d, "W": self.summe},
-                 titel="Ersatzkraft für Abheben und Kippen", referenz=ZIFFER_KIPPEN,
+                 titel=T("Ersatzkraft für Abheben und Kippen"), referenz=ZIFFER_KIPPEN,
                  name="Ersatzkraft")
         M = werte.wert(f"M_0_1_{r}", f"M_{{0,{r}}}(q = 1)",
                        Groesse.aus_si(M_0 * F.groesse.si / F_d if F_d > 0.0 else 0.0, KNM), 0,
                        T("Kippmoment am Fuss in {r} mit q = 1.0", r=r))
-        p.formel(M, r"\sum_i F_{d,i} \cdot z_i", {}, titel="Kippmoment für Abheben und Kippen",
+        p.formel(M, r"\sum_i F_{d,i} \cdot z_i", {}, titel=T("Kippmoment für Abheben und Kippen"),
                  referenz=ZIFFER_KIPPEN, name="Kippmoment am Fuss")
         return F.groesse.si, M.groesse.si, S_d.groesse.si
 
@@ -810,7 +812,7 @@ class Lauf:
         gilt fuer das Gebaeude oder gar nicht.
         """
         p, nachweis, T_C = self.p, self.nachweis, self.standortwerte["T_C"]
-        p.titel("Gilt das Verfahren?", ebene=3)
+        p.titel(T("Gilt das Verfahren?"), ebene=3)
         grenze = self.werte.wert("T_grenze", "T_{1,max}", Groesse(4.0 * T_C.groesse.si, S), 2,
                                  T("Grenze der Grundschwingzeit"))
         p.formel(grenze, r"4 \cdot @T_C", {"T_C": T_C}, titel=T("Grenze der Grundschwingzeit"),
@@ -835,10 +837,10 @@ class Lauf:
             urteile.append(nachweis.urteil(nachweis.d_grad[REGELMAESSIGKEIT], REGELMAESSIGKEIT,
                                            NICHT_FUEHRBAR, satz, hinweis=hinweis))
         else:
-            p.text("Grund- und Aufriss sind regelmässig, wie angegeben, und das Gewicht nimmt "
-                   "nach oben nicht zu (16.5.1.3, 16.5.1.4).")
+            p.text(T("Grund- und Aufriss sind regelmässig, wie angegeben, und das Gewicht nimmt "
+                     "nach oben nicht zu (16.5.1.3, 16.5.1.4)."))
         if gruende:
-            p.text(f"{hinweis[0].upper()}{hinweis[1:]}.")
+            p.text(T("{gruende}.", gruende=satzanfang(hinweis)))
         return tuple(urteile), gruende
 
 

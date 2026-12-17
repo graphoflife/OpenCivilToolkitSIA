@@ -75,4 +75,71 @@ SAETZE: Dict[str, str] = {
             "{zeichen} = {wert:.1f} above {grenze:.1f} according to Table 6: the tool does not "
             "calculate local [Beulen:sg] for [Verbundstütze:pl] (5.3.1.6)."),
     "{angaben} {n:fehlt|fehlen}": "{angaben} {n:is|are} missing",
+    (
+        "Das Rohr «{name}» ist innen leer. Als Verbundstütze rechnet ein gefülltes Rohr: Beton "
+        "ganz in seinem Loch und keiner daneben."):
+        (
+            "The [Rohr:sg] “{name}” is empty inside. A filled [Rohr:sg] counts as "
+            "[Verbundstütze:a]: [Beton:sg] completely in its hole and none beside it."),
+    (
+        "Doppelsymmetrisch muss die Stütze sein (5.3.2.1): der Schwerpunkt von «{name}» liegt "
+        "{versatz:.1f} mm neben der Mitte des Profils."):
+        (
+            "The [Stütze:sg] must be doubly symmetric (5.3.2.1): the [Schwerpunkt:sg] of “{name}” "
+            "lies {versatz:.1f} mm beside the centre of the [Profil:sg]."),
+    (
+        "Doppelsymmetrisch muss die Stütze sein (5.3.2.1): «{name}» liegt nicht symmetrisch zu y "
+        "und z, I_yz ist nicht null."):
+        (
+            "The [Stütze:sg] must be doubly symmetric (5.3.2.1): “{name}” is not symmetric about y"
+            " and z, I_yz is not zero."),
+    (
+        "Ein Blech liegt über Klasse 2: plastisch darf der Verbundquerschnitt so nicht rechnen, "
+        "und elastisch nach 5.1.2.4 und 5.1.2.5 rechnet ihn das Werkzeug noch nicht."):
+        (
+            "[Blech:A] lies above class 2: the composite [Querschnitt:sg] may then not be "
+            "calculated plastically, and the tool does not yet calculate it elastically according "
+            "to 5.1.2.4 and 5.1.2.5."),
+    (
+        "Gezogener Betonstahl {liste} ist nicht in der Duktilitätsklasse B oder C: plastisch darf "
+        "der Verbundquerschnitt so nicht rechnen (5.1.2.3), und elastisch rechnet ihn das Werkzeug"
+        " noch nicht."):
+        (
+            "[Betonstahl:Sg] {liste} in tension is not in [Duktilität:sg] class B or C: the "
+            "composite [Querschnitt:sg] may then not be calculated plastically (5.1.2.3), and the "
+            "tool does not yet calculate it elastically."),
+    (
+        "Mit nur N · P_Rd im Beton trägt der Baustahl N_Ed nicht: die Normalkraft müsste schon am "
+        "Momentennullpunkt im Beton stecken, und das rechnet das Werkzeug nicht (nach Vorgabe, "
+        "nicht nachgeschlagen)."):
+        (
+            "With only N · P_Rd in the [Beton:sg], the [Baustahl:sg] does not carry N_Ed: the "
+            "[Normalkraft:sg] would already have to be in the [Beton:sg] at the point of zero "
+            "[Moment:sg], and the tool does not calculate that (by default, not looked up)."),
+    "ausserhalb der Profile": "outside the [Profil:pl]",
+    "in den Profilen": "in the [Profil:pl]",
+    "in der Kammer": "in the chamber",
+    "der Abstand a der Last vom Auflager": "the distance a of the [Last:sg] from the [Auflager:sg]",
+    "der Beiwert k": "the coefficient k",
+    "der Beiwert m": "the coefficient m",
+    "die Spannweite L": "the [Spannweite:sg] L",
+    "ganz einbetoniert": "fully encased",
+    "kammerbetoniert": "partially encased",
+    "mit Beton gefüllt": "filled with [Beton:sg]",
+    "{art}, um die schwache Achse": "{art}, about the weak [Achse:sg]",
+    "{art}, um die starke Achse": "{art}, about the strong [Achse:sg]",
+    "{art}, {rho} bis 3 %": "{art}, {rho} up to 3 %",
+    "{art}, {rho} über 3 %": "{art}, {rho} above 3 %",
+    (
+        "δ = {delta:.2f} liegt nicht zwischen {ab:g} und {bis:g}: als Stahlbetonstütze nachweisen "
+        "(5.3.1.2)."):
+        (
+            "δ = {delta:.2f} is not between {ab:g} and {bis:g}: verify as a reinforced [Beton:sg] "
+            "[Stütze:sg] (5.3.1.2)."),
+    (
+        "δ = {delta:.2f} liegt nicht zwischen {ab:g} und {bis:g}: als Stahlstütze nachweisen "
+        "(5.3.1.2)."):
+        (
+            "δ = {delta:.2f} is not between {ab:g} and {bis:g}: verify as a steel [Stütze:sg] "
+            "(5.3.1.2)."),
 }

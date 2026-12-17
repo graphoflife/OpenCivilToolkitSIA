@@ -165,4 +165,94 @@ SAETZE: Dict[str, str] = {
         "[Gebäude:le] n’est pas régulier en élévation (16.5.1.4)",
     "{gruende}.": "{gruende}.",
     "Erdbeben: {name}": "[Erdbeben:Sg] : {name}",
+    "Abheben und Kippen in {r}, mit q = 1.0": "Soulèvement et renversement en {r}, avec q = 1.0",
+    (
+        "Auslenkung des Dachs aus einem Geschoss – nach dem Arbeitssatz, M aus den Gewichten, a "
+        "aus einer Kraft 1 am Dach"):
+        (
+            "[Verschiebung:Sg] de la toiture dû à [Geschoss:un] – selon le principe des travaux "
+            "virtuels, M des poids, a d’une force unitaire à la toiture"),
+    "Auslenkung des Dachs in {r}": "[Verschiebung:Sg] de la toiture en {r}",
+    "Auslenkung je Geschoss in {r}, von unten – u: an der Decke darunter, o: an seiner":
+        (
+            "[Verschiebung:Sg] par [Geschoss:sg] en {r}, depuis le bas – u : au [Decke:sg] en "
+            "dessous, o : au sien"),
+    "Baugrundklasse {klasse}": "[Baugrundklasse:Sg] {klasse}",
+    "Bedeutungsbeiwert": "Facteur d’importance",
+    "Bemessungsspektrum bei T₁ in {r}": "Spectre de [Bemessung:sg] à T₁ en {r}",
+    "Bemessungswert der Bodenbeschleunigung": "[Bemessungswert:Sg] de l’accélération du sol",
+    "Biegesteifigkeit des Kerns in einem Geschoss":
+        "[Biegesteifigkeit:Sg] [Kern:du] dans [Geschoss:un]",
+    (
+        "Biegesteifigkeit des Kerns in {r}, von unten – eine Kraft in {r} biegt ihn um {i}, mit "
+        "{zeichen}"):
+        (
+            "[Biegesteifigkeit:Sg] [Kern:du] en {r}, depuis le bas – une force en {r} le fléchit "
+            "autour de {i}, avec {zeichen}"),
+    "Bodenparameter": "Paramètre de sol",
+    (
+        "Das Beben wird durch waagrechte Kräfte ersetzt: je Hauptrichtung eine Ersatzkraft aus dem"
+        " Bemessungsspektrum bei der Grundschwingzeit, verteilt auf die Geschosse nach Höhe und "
+        "Gewicht. Der Kern trägt sie als Kragarm, eingespannt am Fuss, in jedem Geschoss mit "
+        "dessen Biegesteifigkeit; getrennte Teile am Fuss je nach ihrem Anteil daran."):
+        (
+            "[Erdbeben:Le] est remplacé par des forces horizontales : par direction principale, "
+            "[Ersatzkraft:un] tirée du spectre de [Bemessung:sg] à [Grundschwingzeit:le], répartie"
+            " sur [Geschoss:les] selon la hauteur et le poids. [Kern:Le] les reprend comme "
+            "[Kragarm:un], encastré au pied, dans chaque [Geschoss:sg] avec sa "
+            "[Biegesteifigkeit:sg] ; au pied, des parties séparées selon leur part de celle-ci."),
+    "Duktil bemessen": "[Bemessung:Sg] ductile",
+    "Eckperiode {k}": "Période limite {k}",
+    "Ein zusammenhängender Teil: seine Trägheitsmomente sind die des Querschnitts.":
+        "Une seule partie continue : ses [Trägheitsmoment:pl] sont ceux [Querschnitt:du].",
+    "Erdbebenzone {zone}": "[Erdbebenzone:Sg] {zone}",
+    "Erdbeschleunigung, wie beim Eigengewicht":
+        "Accélération de la pesanteur, comme pour [Eigengewicht:le]",
+    "Ersatzkraft für Abheben und Kippen": "[Ersatzkraft:Sg] pour le soulèvement et le renversement",
+    "Geschosse, von unten": "[Geschoss:Pl], depuis le bas",
+    (
+        "Getrennte Teile des Kerns verbinden nur die Decken: jeder biegt sich um seinen eigenen "
+        "Schwerpunkt, und ihre Trägheitsmomente werden addiert, ohne Steiner-Anteil zwischen "
+        "ihnen. Innerhalb eines Teils bleibt er – seine Wände sind fest verbunden und biegen sich "
+        "gemeinsam."):
+        (
+            "Des parties séparées [Kern:du] ne sont reliées que par [Decke:les] : chacune fléchit "
+            "autour de son propre [Schwerpunkt:sg], et leurs [Trägheitsmoment:pl] s’additionnent, "
+            "sans terme de Steiner entre elles. À l’intérieur d’une partie, ce terme subsiste – "
+            "ses [Wand:pl] sont liées rigidement et fléchissent ensemble."),
+    "Gewicht des Gebäudes": "Poids [Gebäude:du]",
+    "Gewicht und Höhe eines Geschosses": "Poids et hauteur d’[Geschoss:un]",
+    "Gilt das Verfahren?": "[Verfahren:Le] s’applique-t-elle ?",
+    (
+        "Grund- und Aufriss sind regelmässig, wie angegeben, und das Gewicht nimmt nach oben nicht"
+        " zu (16.5.1.3, 16.5.1.4)."):
+        (
+            "Le plan et l’élévation sont réguliers, comme indiqué, et le poids n’augmente pas vers"
+            " le haut (16.5.1.3, 16.5.1.4)."),
+    "In {r} trägt kein Kern: die Kräfte bleiben ohne Verteilung.":
+        "En {r}, [Kern:aucun] ne porte : les forces restent sans répartition.",
+    "In {r} trägt kein Kern: ohne Steifigkeit keine Grundschwingzeit und keine Ersatzkraft.":
+        (
+            "En {r}, [Kern:aucun] ne porte : sans [Steifigkeit:sg], ni [Grundschwingzeit:sg] ni "
+            "[Ersatzkraft:sg]."),
+    "Kern «{analyse}»": "[Kern:Sg] « {analyse} »",
+    "Kippmoment am Fuss in {r}": "[Moment:Sg] de renversement au pied en {r}",
+    "Kippmoment für Abheben und Kippen":
+        "[Moment:Sg] de renversement pour le soulèvement et le renversement",
+    "Ordinate des Bemessungsspektrums": "Ordonnée du spectre de [Bemessung:sg]",
+    (
+        "Teile des Kerns – Fläche und Schwerpunkt in der Zeichnung, die Trägheitsmomente um den "
+        "eigenen Schwerpunkt"):
+        (
+            "Parties [Kern:du] – aire et [Schwerpunkt:sg] dans [Zeichnung:le], "
+            "[Trägheitsmoment:les] autour de leur propre [Schwerpunkt:sg]"),
+    "Trägheitsmomente des Kerns, je Teil um seinen Schwerpunkt":
+        "[Trägheitsmoment:Pl] [Kern:du], par partie autour de son [Schwerpunkt:sg]",
+    "Verteilung auf die Geschosse": "Répartition sur [Geschoss:les]",
+    (
+        "{n} getrennte Teile – Polygone, die keine Kante teilen: jeder zählt um seinen eigenen "
+        "Schwerpunkt."):
+        (
+            "{n} parties séparées – polygones sans [Kante:sg] commune : chacune compte autour de "
+            "son propre [Schwerpunkt:sg]."),
 }

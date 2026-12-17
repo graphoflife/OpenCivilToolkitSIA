@@ -21,6 +21,7 @@ from dataclasses import dataclass
 from typing import Optional
 
 from opencivil.core.einheiten import MM, Groesse
+from opencivil.core.sprache import T, normstelle
 from opencivil.nachweis.konstruktive_regeln import (
     REFERENZ_TEILUNG, Stabreihe, groesste_teilung, kleinster_lichter_abstand, lagenabstaende,
 )
@@ -247,8 +248,9 @@ class Regeln:
         """Warum die Suche eine Teilung in mm nicht versucht -- leer, wenn sie darf."""
         if Groesse(teilung, MM).si <= self.s_max:
             return ""
-        return (f"über s_max = {Groesse.aus_si(self.s_max, MM).formatiert(1)} mm "
-                f"({REFERENZ_TEILUNG}).")
+        return (T("über s_max = {s_max} mm ({stelle}).",
+                  s_max=Groesse.aus_si(self.s_max, MM).formatiert(1),
+                  stelle=normstelle(REFERENZ_TEILUNG)))
 
     def zu_eng(self, eintrag) -> bool:
         """Ob in einer x-Lage zwei Staebe naeher liegen als der kleinste lichte Abstand."""

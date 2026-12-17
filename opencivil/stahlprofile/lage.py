@@ -36,6 +36,7 @@ from dataclasses import dataclass
 from functools import lru_cache
 from typing import List, Sequence, Tuple
 
+from opencivil.core.sprache import T
 from opencivil.querschnitt.vorlagen import Teile, masslinie
 from opencivil.stahlprofile import tabelle
 
@@ -48,10 +49,10 @@ Punkt = Tuple[float, float]
 #: (:data:`~opencivil.stahlprofile.formen.BOGENECKEN`). Gegen die Werte der
 #: Tabelle des Benutzers ist es beim UNP bis 0.9 %: dort sind sie von Hand
 #: eingetippt, mit drei Stellen (tests/test_stahlprofile.py).
-IM_BERICHT = ("Ein Stahlprofil zählt mit seinem Umriss: die Ausrundungen als Vieleck, "
-              "ein Rohr mit seinem Loch als Aussparung. Fläche und Trägheitsmomente "
-              "weichen so höchstens ein halbes Prozent von den Kennwerten ab, mit denen "
-              "das Balkensystem dasselbe Profil rechnet.")
+IM_BERICHT = (T("Ein Stahlprofil zählt mit seinem Umriss: die Ausrundungen als Vieleck, ein Rohr "
+                "mit seinem Loch als Aussparung. Fläche und Trägheitsmomente weichen so höchstens"
+                " ein halbes Prozent von den Kennwerten ab, mit denen das Balkensystem dasselbe "
+                "Profil rechnet."))
 
 #: Unter diesem Schluessel steht das Profil bei den Vorlagen des
 #: Zeichenfensters: es setzt ein Profil ein, keine Flaeche (Plan vom
