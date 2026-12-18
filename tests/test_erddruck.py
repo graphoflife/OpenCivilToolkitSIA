@@ -12,6 +12,7 @@ Grenzen mit ihren Meldungen und die Herleitung.
 
 import math
 import unittest
+from dataclasses import replace
 
 from opencivil.bericht.konsole import protokoll_zeilen
 from opencivil.core.protokoll import HinweisBlock, Protokoll, StillesProtokoll, TabellenBlock
@@ -411,8 +412,16 @@ class TestPruefen(unittest.TestCase):
         m = self.meldungen(Wand(4.0, (sand(3.0),)))
         self.assertTrue(m[0].unfertig)
         self.assertIn("3 m", m[0].text)
-        m = self.meldungen(Wand(4.0, (sand(phi=0.0),)))
-        self.assertTrue(m[0].unfertig)
+
+    def test_ein_boden_der_nicht_traegt(self):
+        """
+        Drainiert ohne Reibung: rot wie bei Grundbruch und Pfahl -- zu ändern
+        ist der Boden oder das Verhalten --, und der Satz nennt den Boden.
+        """
+        m = self.meldungen(Wand(4.0, (replace(sand(phi=0.0), boden="Lehm"),)))
+        self.assertTrue(m[0].fehler)
+        self.assertIn("«Lehm»", m[0].text)
+        self.assertEqual(m[0].elemente, ("Sand",))
 
     def test_falsche_zahlen(self):
         for wand in (Wand(0.0, (sand(),)), Wand(4.0, (sand(),), q_staendig=-1.0),

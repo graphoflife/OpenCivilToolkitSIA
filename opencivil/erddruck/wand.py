@@ -72,6 +72,7 @@ from typing import Callable, Iterator, List, Optional, Sequence, Tuple
 from opencivil.core.sprache import T, normstelle
 from opencivil.core.wahl import Wahl
 from opencivil.geotechnik import erddruck as regeln
+from opencivil.geotechnik.profil import Profil
 from opencivil.geotechnik.verhalten import Verhalten, fehlende_festigkeit
 from opencivil.stabwerk.system import Meldung
 
@@ -187,7 +188,11 @@ class Zugzone(Wahl):
 
 @dataclass(frozen=True)
 class Schicht:
-    """Eine Schicht hinter der Wand -- welche Festigkeit gilt, sagt ihr :attr:`verhalten`."""
+    """
+    Eine Schicht hinter der Wand -- welche Festigkeit gilt, sagt ihr
+    :attr:`verhalten`. Ihre Zahlen sind die ihres Bodens, eines Materials
+    (:attr:`boden`); was ihm fehlt, nennt ihn.
+    """
 
     name: str
     dicke: float
@@ -208,6 +213,9 @@ class Schicht:
 
     s_u: float = 0.0
     """Undrainierte Scherfestigkeit, charakteristisch, in kN/m² -- undrainiert."""
+
+    boden: str = ""
+    """Wie ihr Boden heisst -- ohne Namen heisst er wie die Schicht."""
 
     @property
     def undrainiert(self) -> bool:
@@ -337,7 +345,13 @@ def pruefen(wand: Wand) -> List[Meldung]:
 
 
 def _schicht_pruefen(schicht: Schicht) -> List[Meldung]:
-    """Was an den Zahlen einer Schicht nicht stimmt oder ihr fehlt."""
+    """
+    Was an den Zahlen einer Schicht nicht stimmt. Trägt ihr Boden mit ihrem
+    Verhalten nicht (:func:`~opencivil.geotechnik.verhalten.fehlende_festigkeit`),
+    ist das rot, wie bei Grundbruch und Pfahl: zu ändern ist, was dasteht,
+    der Boden oder das Verhalten -- bis 2026-12-18 stand es grau, als die
+    Schicht ihre Zahlen noch selbst trug.
+    """
     heraus: List[Meldung] = []
     name = schicht.name
     if schicht.dicke <= 0.0:
@@ -352,11 +366,10 @@ def _schicht_pruefen(schicht: Schicht) -> List[Meldung]:
     if schicht.c_k < 0.0 or schicht.s_u < 0.0:
         heraus.append(Meldung(T("Die Schicht {name}: Kohäsion und Scherfestigkeit können nicht "
                                 "negativ sein.", name=name), (name,)))
-    # Bis die Schicht einen Boden wählt (TODO, Phase 2), nennt der Satz die Schicht.
-    fehlend = fehlende_festigkeit(schicht, name)
+    fehlend = fehlende_festigkeit(schicht, schicht.boden or name)
     if fehlend is not None:
-        heraus.append(Meldung(T("Der Schicht {name} fehlt die Festigkeit: {grund}.", name=name,
-                                grund=fehlend), (name,), fehler=False, unfertig=True))
+        heraus.append(Meldung(T("Die Schicht {name}: {grund}", name=name,
+                                grund=T("{satz}.", satz=fehlend)), (name,)))
     return heraus
 
 
@@ -489,27 +502,26 @@ def schichtwerte(wand: Wand) -> Tuple[Schichtwerte, ...]:
 # ===========================================================================
 
 
+def profil(wand: Wand) -> Profil:
+    """
+    Der Boden hinter der Wand als Profil des Baugrunds, wie Pfahl und
+    Böschung es rechnen (:class:`~opencivil.geotechnik.profil.Profil`): z ab
+    dem Kopf der Wand, über dem Grundwasserspiegel γ, darunter γ_g, das
+    Wasser hydrostatisch ab t_w. Ohne Grundwasser liegt sein Spiegel
+    unendlich tief. Bis 2026-12-18 rechnete das hier eine eigene Funktion.
+    """
+    return Profil([s.dicke for s in wand.schichten], [s.gamma for s in wand.schichten],
+                  math.inf if wand.grundwasser is None else wand.grundwasser, wand.gamma_w,
+                  gesaettigt=[s.gamma_g for s in wand.schichten])
+
+
 def spannungen(wand: Wand, z: float) -> Tuple[float, float, float]:
     """
     σ_v, u und σ'_v = σ_v − u in der Tiefe z ab dem Kopf der Wand, in kN/m²,
-    ohne Auflast: über dem Grundwasserspiegel mit γ, darunter mit γ_g, das
-    Wasser hydrostatisch ab t_w. Die einzige Stelle, die das rechnet -- ein
-    Profil des Baugrunds für alle Apps ersetzt sie später.
+    ohne Auflast (:func:`profil`).
     """
-    t_w = wand.grundwasser
-    sigma_v, oben = 0.0, 0.0
-    for schicht in wand.schichten:
-        if z <= oben:
-            break
-        bis = min(z, oben + schicht.dicke)
-        if t_w is None:
-            sigma_v += schicht.gamma * (bis - oben)
-        else:
-            sigma_v += (schicht.gamma * max(0.0, min(bis, t_w) - oben)
-                        + schicht.gamma_g * max(0.0, bis - max(oben, t_w)))
-        oben += schicht.dicke
-    u = 0.0 if t_w is None else wand.gamma_w * max(0.0, z - t_w)
-    return sigma_v, u, sigma_v - u
+    boden = profil(wand)
+    return boden.sigma_v(z), boden.u(z), boden.sigma_v_wirksam(z)
 
 
 # ===========================================================================
@@ -641,10 +653,12 @@ def verlauf(wand: Wand, werte: Sequence[Schichtwerte]) -> Tuple[Strecke, ...]:
     oder endet -- mit und ohne veränderliche Auflast je für sich.
     """
     q_g, q_gq = wand.q_staendig, wand.q_staendig + wand.q_veraenderlich
+    boden = profil(wand)
     heraus = []
     for i, oben, unten in _stuecke(wand, werte):
         sw = werte[i]
-        (sv_o, u_o, _), (sv_u, u_u, _) = spannungen(wand, oben), spannungen(wand, unten)
+        sv_o, u_o = boden.sigma_v(oben), boden.u(oben)
+        sv_u, u_u = boden.sigma_v(unten), boden.u(unten)
         if sw.schicht.undrainiert:
             sigma = _gerade(oben, unten, sv_o, sv_u)
             w_o = w_u = 0.0
