@@ -72,9 +72,11 @@ Fürs Gegenlesen der Übersetzungen (en, fr, it):
       Sloped top, Vertiefung en Thickening of the base slab (fr
       Surépaisseur du radier, it Ispessimento della platea); Sohle über
       [Fundamentsohle]; Anschnitt en face, fr nu, it filo.
-- [ ] **Gesehen, nicht Teil der Fundamente:** in
-      `en/saetze/durchstanzen.py` geben sechs Sätze mit «Wirksame
-      statische Höhe» aufgelöst «Effective effective depth».
+- [x] **Gesehen, nicht Teil der Fundamente:** in
+      `en/saetze/durchstanzen.py` gaben sechs Sätze mit «Wirksame
+      statische Höhe» aufgelöst «Effective effective depth»; jetzt
+      «Shear-resisting effective depth», wie der fib Model Code 2010 d_v
+      nennt (nicht nachgeschlagen). fr und it hatten die Doppelung nicht.
 
 ---
 

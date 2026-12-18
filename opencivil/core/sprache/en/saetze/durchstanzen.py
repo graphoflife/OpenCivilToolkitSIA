@@ -853,16 +853,16 @@ SAETZE: Dict[str, str] = {
             "[Querkraft:sg] is as large as the [Widerstand:sg] it itself permits. If the "
             "[Querkraft:sg] of [Nachweis:a] does not exceed this, it needs no "
             "[Durchstanzbewehrung:sg]."),
-    "Wirksame statische Höhe": "Effective [statische Höhe:sg]",
-    "Wirksame statische Höhe an der Stufe": "Effective [statische Höhe:sg] at the step",
+    "Wirksame statische Höhe": "[Schub:Sg]-resisting [statische Höhe:sg]",
+    "Wirksame statische Höhe an der Stufe": "[Schub:Sg]-resisting [statische Höhe:sg] at the step",
     "Wirksame statische Höhe bis zur Unterkante des Pilzes":
-        "Effective [statische Höhe:sg] down to the underside of the [Stahlpilz:sg]",
+        "[Schub:Sg]-resisting [statische Höhe:sg] down to the underside of the [Stahlpilz:sg]",
     "Wirksame statische Höhe bis zur Verankerung der {system.ELEMENT}":
-        "Effective [statische Höhe:sg] up to the [Verankerung:sg] of the {system.ELEMENT}",
+        "[Schub:Sg]-resisting [statische Höhe:sg] up to the [Verankerung:sg] of the {system.ELEMENT}",
     "Wirksame statische Höhe {wo}, bis zur Verankerung auf der Druckseite":
-        "Effective [statische Höhe:sg] {wo}, up to the [Verankerung:sg] on the compression side",
+        "[Schub:Sg]-resisting [statische Höhe:sg] {wo}, up to the [Verankerung:sg] on the compression side",
     "Wirksame statische Höhe: die gestützte Fläche reicht nicht in die Platte":
-        "Effective [statische Höhe:sg]: the supported area does not extend into the [Platte:sg]",
+        "[Schub:Sg]-resisting [statische Höhe:sg]: the supported area does not extend into the [Platte:sg]",
     "Wirksamer Umfang des Nachweisschnitts": "Effective length of the [Nachweisschnitt:sg]",
     "Wirksamer Umfang des Schnitts an der Stufe":
         "Effective length of the [Nachweisschnitt:sg] at the step",
