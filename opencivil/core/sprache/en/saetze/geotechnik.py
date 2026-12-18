@@ -332,4 +332,53 @@ SAETZE: Dict[str, str] = {
             "values over the layers affected by the [Bruch:sg]."),
     "drainiert": "drained",
     "nur, wo sie dauerhaft wirkt ({stelle})": "only where it acts permanently ({stelle})",
+    (
+        "Das Gelände fällt mit β = {beta:.1f}° steiler ab als φ'_k = {phi:.1f}°: der Erdwiderstand"
+        " nach Coulomb verlangt β ≥ −φ'_k."):
+        (
+            "With β = {beta:.1f}°, the terrain surface falls more steeply than φ'_k = {phi:.1f}°: "
+            "the [Erdwiderstand:sg] according to Coulomb requires β ≥ −φ'_k."),
+    (
+        "Das Gelände steigt mit β = {beta:.1f}° steiler an als φ'_k = {phi:.1f}°: der "
+        "Ruhedruckbeiwert gilt nur für β ≤ φ'_k ({stelle})."):
+        (
+            "With β = {beta:.1f}°, the terrain surface rises more steeply than φ'_k = {phi:.1f}°: "
+            "the coefficient of [Erddruck:sg] at rest applies only for β ≤ φ'_k ({stelle})."),
+    (
+        "Das Gelände steigt mit β = {beta:.1f}° steiler an als φ'_k = {phi:.1f}°: der aktive "
+        "Erddruck nach Coulomb verlangt β ≤ φ'_k."):
+        (
+            "With β = {beta:.1f}°, the terrain surface rises more steeply than φ'_k = {phi:.1f}°: "
+            "the active [Erddruck:sg] according to Coulomb requires β ≤ φ'_k."),
+    (
+        "Der Wandreibungswinkel δ = {delta:.1f}° ist dem Betrag nach grösser als φ'_k / 2 = "
+        "{halb:.1f}°: mit ebener Gleitfläche überschätzt Coulomb dann den Erdwiderstand ({kap})."):
+        (
+            "The [Wand:sg] friction angle δ = {delta:.1f}° is larger in absolute value than φ'_k /"
+            " 2 = {halb:.1f}°: with a plane [Gleitfläche:sg], Coulomb then overestimates the "
+            "[Erdwiderstand:sg] ({kap})."),
+    (
+        "Eine Wand mit α = {alpha:.1f}° liegt flach – ihre Neigung gegen die Lotrechte muss unter "
+        "90° bleiben."):
+        (
+            "[Wand:A] with α = {alpha:.1f}° lies flat – its inclination from the vertical must "
+            "stay below 90°."),
+    (
+        "Mit α = {alpha:.1f}° und β = {beta:.1f}° schliessen Wand und Gelände keinen Keil ein – α "
+        "+ β muss zwischen −90° und 90° liegen."):
+        (
+            "With α = {alpha:.1f}° and β = {beta:.1f}°, the [Wand:sg] and the terrain surface "
+            "enclose no wedge – α + β must lie between −90° and 90°."),
+    (
+        "Mit δ = {delta:.1f}° und α = {alpha:.1f}° wirkt der Erddruck nicht gegen die Wand – |δ − "
+        "α| muss unter 90° bleiben."):
+        (
+            "With δ = {delta:.1f}° and α = {alpha:.1f}°, the [Erddruck:sg] does not act against "
+            "the [Wand:sg] – |δ − α| must stay below 90°."),
+    (
+        "Mit φ'_k = {phi:.1f}°, δ = {delta:.1f}°, α = {alpha:.1f}° und β = {beta:.1f}° gibt "
+        "Coulomb keinen endlichen Erdwiderstand."):
+        (
+            "With φ'_k = {phi:.1f}°, δ = {delta:.1f}°, α = {alpha:.1f}° and β = {beta:.1f}°, "
+            "Coulomb gives no finite [Erdwiderstand:sg]."),
 }

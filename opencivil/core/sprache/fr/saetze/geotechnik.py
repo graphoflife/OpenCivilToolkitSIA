@@ -340,4 +340,53 @@ SAETZE: Dict[str, str] = {
             "moyennées avec prudence sur les couches que touche [Bruch:le]."),
     "drainiert": "drainé",
     "nur, wo sie dauerhaft wirkt ({stelle})": "seulement là où elle agit durablement ({stelle})",
+    (
+        "Das Gelände fällt mit β = {beta:.1f}° steiler ab als φ'_k = {phi:.1f}°: der Erdwiderstand"
+        " nach Coulomb verlangt β ≥ −φ'_k."):
+        (
+            "Avec β = {beta:.1f}°, le terrain descend plus fortement que φ'_k = {phi:.1f}° : "
+            "[Erdwiderstand:le] selon Coulomb exige β ≥ −φ'_k."),
+    (
+        "Das Gelände steigt mit β = {beta:.1f}° steiler an als φ'_k = {phi:.1f}°: der "
+        "Ruhedruckbeiwert gilt nur für β ≤ φ'_k ({stelle})."):
+        (
+            "Avec β = {beta:.1f}°, le terrain monte plus fortement que φ'_k = {phi:.1f}° : le "
+            "coefficient de [Erddruck:sg] au repos ne vaut que pour β ≤ φ'_k ({stelle})."),
+    (
+        "Das Gelände steigt mit β = {beta:.1f}° steiler an als φ'_k = {phi:.1f}°: der aktive "
+        "Erddruck nach Coulomb verlangt β ≤ φ'_k."):
+        (
+            "Avec β = {beta:.1f}°, le terrain monte plus fortement que φ'_k = {phi:.1f}° : "
+            "[Erddruck:le] active selon Coulomb exige β ≤ φ'_k."),
+    (
+        "Der Wandreibungswinkel δ = {delta:.1f}° ist dem Betrag nach grösser als φ'_k / 2 = "
+        "{halb:.1f}°: mit ebener Gleitfläche überschätzt Coulomb dann den Erdwiderstand ({kap})."):
+        (
+            "Le frottement de [Wand:sg] δ = {delta:.1f}° dépasse en valeur absolue φ'_k / 2 = "
+            "{halb:.1f}° : avec [Gleitfläche:un] plane, Coulomb surestime alors [Erdwiderstand:le]"
+            " ({kap})."),
+    (
+        "Eine Wand mit α = {alpha:.1f}° liegt flach – ihre Neigung gegen die Lotrechte muss unter "
+        "90° bleiben."):
+        (
+            "[Wand:Un] avec α = {alpha:.1f}° est couchée – son inclinaison sur la verticale doit "
+            "rester sous 90°."),
+    (
+        "Mit α = {alpha:.1f}° und β = {beta:.1f}° schliessen Wand und Gelände keinen Keil ein – α "
+        "+ β muss zwischen −90° und 90° liegen."):
+        (
+            "Avec α = {alpha:.1f}° et β = {beta:.1f}°, [Wand:le] et le terrain n’enferment aucun "
+            "coin – α + β doit se situer entre −90° et 90°."),
+    (
+        "Mit δ = {delta:.1f}° und α = {alpha:.1f}° wirkt der Erddruck nicht gegen die Wand – |δ − "
+        "α| muss unter 90° bleiben."):
+        (
+            "Avec δ = {delta:.1f}° et α = {alpha:.1f}°, [Erddruck:le] n’agit pas contre [Wand:le] "
+            "– |δ − α| doit rester sous 90°."),
+    (
+        "Mit φ'_k = {phi:.1f}°, δ = {delta:.1f}°, α = {alpha:.1f}° und β = {beta:.1f}° gibt "
+        "Coulomb keinen endlichen Erdwiderstand."):
+        (
+            "Avec φ'_k = {phi:.1f}°, δ = {delta:.1f}°, α = {alpha:.1f}° et β = {beta:.1f}°, "
+            "Coulomb ne donne [Erdwiderstand:aucun] finie."),
 }
