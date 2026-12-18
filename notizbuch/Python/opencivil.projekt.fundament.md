@@ -1,5 +1,5 @@
 ---
-erzeugt: 46dd4c154106
+erzeugt: f55415a3daaf
 art: modul
 tags: [modul]
 ---
@@ -291,8 +291,20 @@ def gebunden(self) -> Dict[str, Bindung]
 ```
 
 Die Eintraege, die es bindet, je Kennung – die es schon vergeben hat:
-der Grundbruch und je Kombination ihre Setzung, auch an einer der
-Tragsicherheit (Dateikopf). Gebaut werden sie erst im Aufbau.
+der Grundbruch und die Setzungen seiner [[opencivil.projekt.fundament#Fundamenteintrag.setzungskombinationen|setzungskombinationen]].
+Gebaut werden sie erst im Aufbau, genau diese.
+
+#### Fundamenteintrag.setzungskombinationen
+
+```python
+def setzungskombinationen(self) -> List[Beschreibung]
+```
+
+Die Kombinationen mit einer Setzung: eingeschaltet, des Gebrauchs und
+schon mit ihrer Kennung. Eine andere traegt ihre Kennung auch
+(Dateikopf), aber eine Setzung gibt es zu ihr nicht – bis 2026-12-18
+nannte [[opencivil.projekt.fundament#Fundamenteintrag.gebunden|gebunden]] auch sie, und der Zugang fuer Claude zeigte
+Setzungen, die keine Rechnung baute.
 
 #### Fundamenteintrag.setzungsname
 

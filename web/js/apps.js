@@ -15,9 +15,10 @@
  *
  * GEBUNDENE EINTRÄGE (seit 2026-12-18): ein Fundament bindet einen
  * Grundbruch und Setzungen. Sie stehen in der Liste ihrer App hinter den
- * eigenen, aus der letzten Lösung (`gebundeneIn`, zustand.js), mit einem
- * Hinweis über den Eingaben, woher sie kommen, und gesperrt: ändern lässt
- * sich nur das Fundament, kopieren gibt einen freien Eintrag.
+ * eigenen, aus der letzten Lösung (`gebundeneIn`, zustand.js) -- die der
+ * Sandbox eines Fundaments nur, solange sie gewählt sind (`gelistet`) --,
+ * mit einem Hinweis über den Eingaben, woher sie kommen, und gesperrt:
+ * ändern lässt sich nur das Fundament, kopieren gibt einen freien Eintrag.
  */
 
 import { ARTEN, artVon } from './arten.js';
@@ -67,8 +68,8 @@ import { pfahlKarten } from './pf_zeichnung.js';
 import { erdbebenKarten } from './eb_zeichnung.js';
 import { erddruckKarten, erddruckUebersicht } from './ed_zeichnung.js';
 import {
-  ansichtVergessen, anzeigename, eintragVon, gebundeneIn, gebundenVon, katalog, kernTat, waehlen,
-  zeigen, zustand,
+  ansichtVergessen, anzeigename, eintragVon, gebundeneIn, gebundenVon, istSandbox, katalog,
+  kernTat, waehlen, zeigen, zustand,
 } from './zustand.js';
 
 // ===========================================================================
@@ -134,6 +135,15 @@ async function zuruecksetzen(a, sandbox) {
 // ===========================================================================
 
 /**
+ * Ob ein gebundener Eintrag in der Liste seiner App steht: ja, ausser er
+ * gehört zur Sandbox eines Fundaments -- dann nur, solange er gewählt ist,
+ * etwa nach dem Sprung aus dessen Tabelle. Sonst stünden in Grundbruch und
+ * Setzung in jedem Projekt zwei Sandboxen mehr als die eine zuoberst
+ * (Benutzer, 2026-11-20); so bis 2026-12-18.
+ */
+const gelistet = (e) => !istSandbox(e.kennung) || zustand.auswahl?.kennung === e.kennung;
+
+/**
  * Die Zeile einer Bauteilart (ARTEN): Knopf, Liste und Wörter aus arten.js,
  * dazu was nur die Oberfläche kennt -- auch ihre Karten im Reiter
  * «Diagramme» (`karten(kennung, eintrag, loesung)`) und, wo sie keine
@@ -156,7 +166,9 @@ function bauteil(name, {
     vorsilbe: a.vorsilbe,
     // Die eigenen, dahinter, was ein Fundament an diese App bindet.
     gruppen: (p) => [{
-      titel: a.titel, leer: a.leer, eintraege: [...(p[a.liste] || []), ...gebundeneIn(a.liste)],
+      titel: a.titel,
+      leer: a.leer,
+      eintraege: [...(p[a.liste] || []), ...gebundeneIn(a.liste).filter(gelistet)],
       plus: { titel: a.plus, tun: () => anlegen(zeile) },
     }],
     name: (e) => e.name,
@@ -214,7 +226,9 @@ function gebundenHinweis(app, e, von) {
       el('button.knopf', {
         type: 'button', text: t('Frei kopieren'),
         title: t('Eine Kopie als gewöhnlicher Eintrag – sie hängt nicht mehr am Fundament'),
-        on: { click: () => app.kopieren(e) },
+        // `app` ist die Art aus arten.js; kopieren kann die App, die zu ihr
+        // gehört -- bis 2026-12-18 tat der Knopf nichts.
+        on: { click: () => appVon(app.art).kopieren(e) },
       }),
     ]),
   ]);

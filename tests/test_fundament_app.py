@@ -11,10 +11,14 @@ kommt, und Durchstanzen und Querkraft gegen die Apps «Durchstanzen» und
 
 from __future__ import annotations
 
+import re
 import unittest
+from types import SimpleNamespace
 
 from opencivil.fundament.bauteil import Kombinationsart, Lastfaktor
 from opencivil.geotechnik.setzung import Steifigkeit
+from opencivil.mcp import ausgabe
+from opencivil.mcp.sitzung import kennung_im_raum
 from opencivil.projekt import Projekt, ProjektFehler
 from opencivil.projekt.aufbau.fundament import felder
 from opencivil.projekt.fundament import EinzelfundamentEintrag
@@ -66,6 +70,18 @@ class TestGebunden(unittest.TestCase):
         vorher = list(kennungen)
         self.p.aufbauen()
         self.assertEqual([self.f.grundbruch, *(k.setzung for k in self.f.kombinationen)], vorher)
+
+    def test_gebunden_ist_was_gebaut_wird(self):
+        # Die Kennung an der Kombination der Tragsicherheit bleibt vorgemerkt,
+        # aber eine Setzung gibt es zu ihr nicht: das Projekt nennt genau, was
+        # der Aufbau baut -- bis 2026-12-18 nannte es auch sie.
+        self.assertEqual(set(self.p.gebundene()), set(self.aufbau.gebunden))
+        self.assertNotIn(self.f.kombinationen[0].setzung, self.p.gebundene())
+
+    def test_ausgeschaltet_ohne_setzung(self):
+        self.f.kombinationen[1].aktiv = False
+        self.assertEqual(set(self.p.gebundene()), {self.f.grundbruch})
+        self.assertEqual(set(self.p.aufbauen().gebunden), {self.f.grundbruch})
 
     def test_grundbruch_aus_dem_fundament(self):
         gb = self.aufbau.gebunden[self.f.grundbruch].eintrag
@@ -206,6 +222,43 @@ class TestImDienst(unittest.TestCase):
         self.assertEqual(p.grundbrueche, [])
         self.assertEqual(p.als_dict()["setzungen"], [])
         self.assertEqual(set(gebunden(aufbau)), set(aufbau.gebunden))
+
+
+class TestFuerClaude(unittest.TestCase):
+    """Was der Zugang für Claude über die gebundenen Einträge sagt (:mod:`opencivil.mcp.ausgabe`)."""
+
+    def setUp(self):
+        self.p, self.f = projekt_mit_fundament()
+        self.p.aufbauen()
+
+    def test_liste_ohne_setzung_der_tragsicherheit(self):
+        text = ausgabe.eintraege(SimpleNamespace(projekt=self.p), ["setzungen"])
+        self.assertIn(f"({self.f.kombinationen[1].setzung},", text)
+        self.assertNotIn(f"({self.f.kombinationen[0].setzung},", text)
+
+    def test_nur_das_fundament_mit_seinen_gebundenen(self):
+        # Die Tabelle des Fundaments zeigt Grundbruch, Gleiten und Setzung
+        # mit; der Kopf zählt sie, und ihre Abschnitte folgen dem Fundament.
+        gerechnet = self.p.nur(self.f.kennung)
+        antwort = dienst.bearbeite("rechnen", {"projekt": gerechnet.als_dict()}, "de")
+        self.assertFalse(antwort.ist_fehler, antwort.daten)
+        text = ausgabe.rechnung(antwort.daten, gerechnet, nur=self.f.kennung)
+        drei = [self.f.kennung, self.f.grundbruch, self.f.kombinationen[1].setzung]
+        self.assertEqual(self._abschnitte(text), drei)
+        urteile = [u for u in antwort.daten["urteile"] if kennung_im_raum(u["raum"]) in drei]
+        self.assertGreater(len(urteile), 25)
+        self.assertRegex(text.splitlines()[0], rf"\b{len(urteile)} Nachweis")
+
+    def test_nur_der_gebundene_allein(self):
+        gerechnet = self.p.nur(self.f.grundbruch)
+        antwort = dienst.bearbeite("rechnen", {"projekt": gerechnet.als_dict()}, "de")
+        text = ausgabe.rechnung(antwort.daten, gerechnet, nur=self.f.grundbruch)
+        self.assertEqual(self._abschnitte(text), [self.f.grundbruch])
+
+    @staticmethod
+    def _abschnitte(text):
+        """Die Kennungen der Abschnitte, «## Grundbruch 'F1' (g2) – …» gibt g2."""
+        return [re.search(r"\((\w+)\) –", z)[1] for z in text.splitlines() if z.startswith("## ")]
 
 
 class TestWieDieApps(unittest.TestCase):

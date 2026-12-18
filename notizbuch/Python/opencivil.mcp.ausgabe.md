@@ -1,5 +1,5 @@
 ---
-erzeugt: e3e0cfd9dad3
+erzeugt: 9fe65febe95e
 art: modul
 tags: [modul]
 ---
@@ -63,7 +63,10 @@ def rechnung(daten: Mapping[str, Any], projekt: Projekt, nur: str='') -> str
 Was `rechnen` zurueckgibt: je Bauteil von `projekt` seine Karten aus
 der Antwort `daten` des Dienstes, dieselben wie auf der Seite und im
 Bericht ([[opencivil.bericht.zusammenfassung#karten|karten]]), darunter
-seine Hinweise – auch, was ihm fehlt. Mit `nur` dieses eine Bauteil.
+seine Hinweise – auch, was ihm fehlt. Mit `nur` dieses eine Bauteil,
+ein Fundament mit den Eintraegen, die es bindet: seine Tabelle zeigt
+deren Nachweise mit, und so zaehlt sie auch der Kopf (bis 2026-12-18
+stand dort «2 von 25 nicht erfüllt» über vier roten Zeilen).
 Ein Material nur, wo der Kern etwas zu ihm sagt: rechnet es nicht, sagt
 das Bauteil, das es nimmt, nur «warum, steht bei ihm». Bis 2026-12-11
 stand je Bauteil nur die Tabelle der Nachweise da, ohne Kennzahlen,
@@ -72,11 +75,13 @@ Schubfluss und Produkte.
 ### _mit_gebundenen
 
 ```python
-def _mit_gebundenen(projekt: Projekt, gebunden: Mapping[str, Any]) -> List[Any]
+def _mit_gebundenen(projekt: Projekt, gebunden: Mapping[str, Any]) -> List[Tuple[Any, str]]
 ```
 
 Die Bauteile des Projekts, hinter einem Fundament die Eintraege, die es
-bindet, wie die Rechnung sie gebaut hat (`gebunden` der Antwort).
+bindet, wie die Rechnung sie gebaut hat (`gebunden` der Antwort) –
+je mit der Kennung des Bauteils, zu dem sie gehoeren: ein freies zu
+sich selbst, ein gebundener zu seinem Fundament.
 
 ### _bauteil
 

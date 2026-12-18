@@ -364,13 +364,24 @@ class Fundamenteintrag(MitSchichten, BauteilEintrag):
     def gebunden(self) -> Dict[str, Bindung]:
         """
         Die Eintraege, die es bindet, je Kennung -- die es schon vergeben hat:
-        der Grundbruch und je Kombination ihre Setzung, auch an einer der
-        Tragsicherheit (Dateikopf). Gebaut werden sie erst im Aufbau.
+        der Grundbruch und die Setzungen seiner :meth:`setzungskombinationen`.
+        Gebaut werden sie erst im Aufbau, genau diese.
         """
         heraus = {self.grundbruch: Bindung("grundbrueche", self.name)} if self.grundbruch else {}
         heraus.update({k.setzung: Bindung("setzungen", self.setzungsname(k))
-                       for k in self.kombinationen if k.setzung})
+                       for k in self.setzungskombinationen()})
         return heraus
+
+    def setzungskombinationen(self) -> List[Beschreibung]:
+        """
+        Die Kombinationen mit einer Setzung: eingeschaltet, des Gebrauchs und
+        schon mit ihrer Kennung. Eine andere traegt ihre Kennung auch
+        (Dateikopf), aber eine Setzung gibt es zu ihr nicht -- bis 2026-12-18
+        nannte :meth:`gebunden` auch sie, und der Zugang fuer Claude zeigte
+        Setzungen, die keine Rechnung baute.
+        """
+        return [k for k in self.kombinationen
+                if k.aktiv and k.setzung and k.art is Kombinationsart.GEBRAUCH]
 
     def setzungsname(self, kombination: Beschreibung) -> str:
         """Wie die Setzung einer Kombination heisst: «F1 – Kombination 2»."""

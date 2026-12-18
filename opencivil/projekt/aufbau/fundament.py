@@ -244,9 +244,7 @@ def _gebundene_bauen(art: "Bauteilart", eintrag: Fundamenteintrag, teil: Bauteil
     E = kennwert(aufbau, teil.objekt.beton, "E_cm").si
     M_E = kennwert(aufbau, grund.boden, "M_E").si
     steif = Steifigkeit.STARR if starr(befund, E, M_E) else Steifigkeit.SCHLAFF
-    for k in eintrag.kombinationen:
-        if not (k.aktiv and k.setzung and k.art is Kombinationsart.GEBRAUCH):
-            continue
+    for k in eintrag.setzungskombinationen():
         s = _setzung(eintrag, k, befund, grund, steif)
         binden(SETZUNG, s,
                lambda s=s, k=k: _setzung_bauen(SETZUNG, s, eintrag, k, befund, grund, aufbau))

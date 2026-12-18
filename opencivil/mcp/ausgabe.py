@@ -15,7 +15,7 @@ Text.
 
 from __future__ import annotations
 
-from typing import Any, Dict, Iterable, List, Mapping, Sequence
+from typing import Any, Dict, Iterable, List, Mapping, Sequence, Tuple
 
 from opencivil.core.nachweis import Stand
 from opencivil.core.sprache import T, verbunden
@@ -99,7 +99,10 @@ def rechnung(daten: Mapping[str, Any], projekt: Projekt, nur: str = "") -> str:
     Was ``rechnen`` zurueckgibt: je Bauteil von ``projekt`` seine Karten aus
     der Antwort ``daten`` des Dienstes, dieselben wie auf der Seite und im
     Bericht (:func:`~opencivil.bericht.zusammenfassung.karten`), darunter
-    seine Hinweise -- auch, was ihm fehlt. Mit ``nur`` dieses eine Bauteil.
+    seine Hinweise -- auch, was ihm fehlt. Mit ``nur`` dieses eine Bauteil,
+    ein Fundament mit den Eintraegen, die es bindet: seine Tabelle zeigt
+    deren Nachweise mit, und so zaehlt sie auch der Kopf (bis 2026-12-18
+    stand dort «2 von 25 nicht erfüllt» über vier roten Zeilen).
     Ein Material nur, wo der Kern etwas zu ihm sagt: rechnet es nicht, sagt
     das Bauteil, das es nimmt, nur «warum, steht bei ihm». Bis 2026-12-11
     stand je Bauteil nur die Tabelle der Nachweise da, ohne Kennzahlen,
@@ -109,8 +112,8 @@ def rechnung(daten: Mapping[str, Any], projekt: Projekt, nur: str = "") -> str:
     hinweise = _je_eintrag(daten["warnungen"])
     unfertig = {k for je_liste in daten["unfertige"].values() for k in je_liste}
     gezeigt = ([m for m in projekt.materialien if m.kennung in hinweise]
-               + [e for e in _mit_gebundenen(projekt, daten.get("gebunden", {}))
-                  if not nur or e.kennung == nur])
+               + [e for e, zu in _mit_gebundenen(projekt, daten.get("gebunden", {}))
+                  if not nur or nur in (e.kennung, zu)])
     alle = [u for e in gezeigt for u in urteile.get(e.kennung, ())]
     kopf = T("# Projekt «{name}» – {stand}", name=projekt.name, stand=_stand(alle))
     teile = [kopf if nur else
@@ -125,16 +128,18 @@ def rechnung(daten: Mapping[str, Any], projekt: Projekt, nur: str = "") -> str:
     return verbunden(teile, "\n\n")
 
 
-def _mit_gebundenen(projekt: Projekt, gebunden: Mapping[str, Any]) -> List[Any]:
+def _mit_gebundenen(projekt: Projekt, gebunden: Mapping[str, Any]) -> List[Tuple[Any, str]]:
     """
     Die Bauteile des Projekts, hinter einem Fundament die Eintraege, die es
-    bindet, wie die Rechnung sie gebaut hat (``gebunden`` der Antwort).
+    bindet, wie die Rechnung sie gebaut hat (``gebunden`` der Antwort) --
+    je mit der Kennung des Bauteils, zu dem sie gehoeren: ein freies zu
+    sich selbst, ein gebundener zu seinem Fundament.
     """
-    heraus: List[Any] = []
+    heraus: List[Tuple[Any, str]] = []
     for e in projekt.bauteile():
-        heraus.append(e)
-        heraus += [LISTEN[g["liste"]].aus_dict(g["eintrag"]) for g in gebunden.values()
-                   if g["von"]["kennung"] == e.kennung]
+        heraus.append((e, e.kennung))
+        heraus += [(LISTEN[g["liste"]].aus_dict(g["eintrag"]), e.kennung)
+                   for g in gebunden.values() if g["von"]["kennung"] == e.kennung]
     return heraus
 
 

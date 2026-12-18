@@ -83,6 +83,23 @@ quasi-ständigen Kombination, 1.62.
   lichte Abstand ist; der Widerstand der örtlichen Pressung heisst
   σ_c,Rd; die Lasten stehen «am Fuss der Stütze»; die Meldung ohne Schicht
   schickt unter «Schichten», wie bei der Setzung.
+- **Aus meiner Durchsicht vor `main`,** eigener Commit nach der
+  Zusammenführung:
+  - Claudes Liste nannte auch die Setzung einer Kombination der
+    Tragsicherheit oder einer ausgeschalteten, «F1 – Kombination 1 (aus
+    Einzelfundament «F1», nur lesen)», die keine Rechnung baut; wer sie
+    las, hörte «das Fundament rechnet nicht». Welche Kombination eine
+    Setzung hat, sagt jetzt `setzungskombinationen` an einer Stelle, für
+    `gebunden()` und den Aufbau.
+  - «Frei kopieren» über einem gebundenen Eintrag tat nichts (ein Fehler
+    in der Konsole): der Knopf rief die Art statt der App.
+  - Grundbruch und Setzung zeigten in jedem Projekt unter der eigenen
+    Sandbox zwei weitere «Sandbox …», die gebundenen der Sandboxen beider
+    Fundamente. Sie stehen jetzt nur in der Liste, solange sie gewählt
+    sind, etwa nach dem Sprung aus der Tabelle.
+  - Rechnet Claude nur ein Fundament, kommen seine gebundenen Einträge
+    mit, und der Kopf zählt ihre Nachweise: «4 von 30 nicht erfüllt»
+    statt «2 von 25» über einer Tabelle mit vier roten Zeilen.
 
 ---
 
