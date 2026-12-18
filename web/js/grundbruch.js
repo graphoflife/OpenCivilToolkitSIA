@@ -6,11 +6,12 @@
  *     Grundbruch   Bezeichnung und Beschreibung
  *     Eingaben     je eine Kachel mit Sinnbild und dem Wichtigsten
  *                  (Benutzer, 2026-11-25), ein Klick öffnet ihr Fenster:
- *                  Boden – drainiert oder undrainiert –, Fundament,
+ *                  Boden – drainiert oder undrainiert, drainiert mit dem
+ *                  Abscheren –, Fundament – Rechteck oder Streifen –,
  *                  Gelände und Grundwasser, drainiert die Sohlreibung,
  *                  der Nachweis mit γ_R, die Einwirkungen: N_Ed normal
- *                  zur Sohle, T_Ed in ihrer Richtung, je Kombination mit
- *                  Schalter
+ *                  zur Sohle, T_Ed in ihrer Richtung, die Momente M_b und,
+ *                  am Rechteck, M_L, je Kombination mit Schalter
  *
  * Gerechnet wird nichts: φ_eff, c_eff, γ_w und γ' – undrainiert s_u,d – unter
  * den Feldern des Bodens kommen aus der Lösung, die Widerstände rechts ebenso.
@@ -22,6 +23,12 @@
  * DER BODEN ebenso, seit 2026-12-18: seine Raumlasten und seine Festigkeit
  * stehen am Material, hier nur seine Wahl, wie er trägt und die
  * Partialfaktoren. Bis dahin standen γ, φ'_k, c'_k und s_u,k hier.
+ *
+ * DIE FORM UND DAS ABSCHEREN seit 2026-12-18: am Streifen gelten die Zahlen
+ * einer Kombination je Meter, ihre Einheiten sagt der Kern je Form
+ * (`katalog.grundbruch.formen`). Aus den Momenten rechnet der Kern die
+ * wirksamen Masse b' und L' und das Kippen; bis dahin gab man b' und L'
+ * als b und L ein.
  *
  * WINKEL wie in Bild 9.2.15 des Kapitels: T zeigt zur Seite, auf der das
  * Gelände um β abfällt, und die Sohle steigt um α in Richtung von T an. Das
@@ -37,7 +44,7 @@
  */
 
 import {
-  beschreibung, feld, materialname, materialwahl, panel, verhaltenSchalter,
+  beschreibung, feld, materialname, materialwahl, panel, verhaltenSchalter, wahlSchalter,
 } from './bausteine.js';
 import { bezeichnung, eingabegruppen } from './maske.js';
 import { el, zahlfeld } from './dom.js';
@@ -66,7 +73,8 @@ const HILFE = {
   },
   fundament: {
     zeilen: [
-      ['b, L', t('b ist die kürzere Seite; ein Streifenfundament ist ein sehr langes. Eine Ausmitte rechnet das Werkzeug nicht: bei ausmittiger Last die wirksamen Masse b − 2e und L − 2e eingeben (Kap. 9.2.11; SIA 267:2013, Figur 4)')],
+      ['b, L', t('b ist die kürzere Seite; die Masse des ganzen Fundaments – steht die Last ausmittig, rechnet das Werkzeug die wirksamen b\' und L\' aus den Momenten der Kombination')],
+      [t('Streifen', {}, 'fundament'), t('so lang, dass die Enden nicht zählen: ohne L, Kräfte und Momente je Meter (Kap. 9.2.11)')],
       ['t', t('ab Oberkante Terrain bis zur Sohle')],
       ['α', t('Neigung der Sohle, positiv, wenn sie in Richtung von T ansteigt (Bild 9.2.15)')],
     ],
@@ -80,21 +88,23 @@ const HILFE = {
   sohlreibung: {
     zeilen: [
       ['δ_k', t('k_δ · φ\'_k, höchstens 35° (SIA 267:2013, 8.4.1.1)')],
-      [t('undrainiert'), t('gleitet das Fundament im Boden: T_Rd = b · L · s_u,d / γ_R, Gl. (32) – ohne Sohlreibung')],
+      [t('undrainiert'), t('gleitet das Fundament im Boden: T_Rd = A\' · s_u,d / γ_R, Gl. (32), A\' die wirksame Fläche – ohne Sohlreibung')],
     ],
     formel: 'tan δ_d = tan δ_k / γ_φ',
   },
   nachweis: {
     zeilen: [
       ['γ_R', t('teilt beide Widerstände; in der Regel 1.0 bis 1.2, 1.0 nur bei bewährten, zuverlässigen Verfahren (SIA 267:2013, 8.5.2.1) – die Tragfähigkeitsformel ist eine Näherung (Kap. 9.2.9)')],
-      [t('Grundbruch'), 'N_Ed ≤ N_Rd = σ_f · b · L / γ_R (SIA 267:2013, 8.5.3.5)'],
-      [t('Gleiten'), t('T_Ed ≤ T_Rd = N_Ed · tan δ_d / γ_R, undrainiert b · L · s_u,d / γ_R (SIA 267:2013, 8.5.2.2)')],
+      [t('Grundbruch'), 'N_Ed ≤ N_Rd = σ_f · b\' · L\' / γ_R (SIA 267:2013, 8.5.3.5)'],
+      [t('Gleiten'), t('T_Ed ≤ T_Rd = N_Ed · tan δ_d / γ_R, undrainiert A\' · s_u,d / γ_R (SIA 267:2013, 8.5.2.2)')],
+      [t('Kippen', {}, 'fundament'), t('|e| höchstens die Grenzausmitte, die doppelte Kernweite; ein Grenzzustand Typ 1 – die Kombination dafür nach Typ 1 bilden (SIA 267:2013, 8.5.3.6; SIA 260:2013, Tabelle 1)')],
     ],
   },
   einwirkungen: {
     zeilen: [
       ['N_Ed', t('normal zur Sohle, Druck positiv; das günstige Eigengewicht von Fundament und Hinterfüllung mit γ_G,inf = 1.0 (SIA 267:2013, 8.5.2.4)')],
       ['T_Ed', t('in der Sohle, zur Seite, auf der das Gelände abfällt')],
+      ['M_b, M_L', t('an der Sohle, um die Längs- und die Querachse: e = M / N_Ed schiebt die Last aus der Mitte, gerechnet wird auf b\' = b − 2·|e_b| und L\' = L − 2·|e_L| (SIA 267:2013, Figur 4; Kap. 9.2.11); am Streifen nur M_b')],
     ],
     formel: 'δ_R = arctan(T_Ed / N_Ed)',
   },
@@ -128,6 +138,30 @@ function kopfPanel(g) {
   ]);
 }
 
+/** Ob das Fundament ein Streifen ist: ohne L, alles je Meter. */
+const istStreifen = (g) => g.form === 'streifen';
+
+/**
+ * Die Zahlen einer Kombination, in der Folge der Spalten: am Streifen ohne
+ * M_L -- er hat keine Länge.
+ */
+const ZAHLEN = [
+  ['N_Ed', 'N_{Ed}', t('Normal zur Sohle, Druck positiv')],
+  ['T_Ed', 'T_{Ed}', t('In der Sohle, zur Seite, auf der das Gelände abfällt')],
+  ['M_b', 'M_b', t('Um die Längsachse: schiebt die Last quer, e_b = M_b / N_Ed')],
+  ['M_L', 'M_L', t('Um die Querachse: schiebt die Last längs, e_L = M_L / N_Ed')],
+];
+const zahlenVon = (g) => ZAHLEN.filter(([s]) => s !== 'M_L' || !istStreifen(g));
+
+/**
+ * Die Einheit einer Zahl der Kombination, wie der Kern sie je Form meint:
+ * am Streifen je Meter, kN/m und kNm/m (`katalog.grundbruch.formen`).
+ */
+function einheitVon(g, schluessel) {
+  const form = katalog('grundbruch', 'formen').find((f) => f.wert === g.form);
+  return form?.einheiten?.[schluessel] ?? feldangabe('grundbruchkombination', schluessel).einheit;
+}
+
 function kombinationZeile(g, i) {
   const k = g.kombinationen[i];
   const aendern = (veraenderer) => eintragAendern(g.kennung, (x) => veraenderer(x.kombinationen[i]));
@@ -137,8 +171,7 @@ function kombinationZeile(g, i) {
   });
   return fallzeile({
     fall: k, aendern, was: t('Kombination'), nameTitel: t('Bezeichnung der Kombination'),
-    zahlen: [zahl('N_Ed', t('Normal zur Sohle, Druck positiv')),
-      zahl('T_Ed', t('In der Sohle, zur Seite, auf der das Gelände abfällt'))],
+    zahlen: zahlenVon(g).map(([schluessel, , titel]) => zahl(schluessel, titel)),
     entfernenTitel: t('Kombination entfernen'),
     entfernen: () => eintragAendern(g.kennung, (x) => { x.kombinationen.splice(i, 1); }),
   });
@@ -151,8 +184,7 @@ const EINWIRKUNGEN = {
   hilfe: HILFE.einwirkungen,
   inhalt: (g) => [el('div.unterkapitel', {}, [
     g.kombinationen.length
-      ? fallkopf([['N_{Ed}', 'N_Ed'], ['T_{Ed}', 'T_Ed']].map(
-        ([zeichen, s]) => [zeichen, feldangabe('grundbruchkombination', s).einheit]))
+      ? fallkopf(zahlenVon(g).map(([s, zeichen]) => [zeichen, einheitVon(g, s)]))
       : el('div.leer', { text: t('Ohne Kombination kein Nachweis.') }),
     ...g.kombinationen.map((_, i) => kombinationZeile(g, i)),
     anfuegenKnopf(t('Kombination'), (name) => eintragAendern(g.kennung, (x) => {
@@ -182,17 +214,36 @@ function kapitel(g) {
     titel: t('Der Boden unter dem Fundament – seine Raumlasten und seine Festigkeit gelten hier'),
     setzen: (w) => aendern((x) => { x.boden = w; }),
   });
+  // Wie der Boden bricht, nur drainiert: undrainiert gibt es keinen
+  // Reibungswinkel, den das örtliche Abscheren mindern könnte.
+  const drainiert = g.verhalten === 'drainiert';
+  const oertlich = drainiert && g.abscheren === 'oertlich';
+  const abscheren = drainiert ? [
+    feld(t('Abscheren'), wahlSchalter({
+      werte: katalog('grundbruch', 'abscheren'), gewaehlt: g.abscheren,
+      setzen: (w) => aendern((x) => { x.abscheren = w; }),
+      titel: t('Wie der Boden unter dem Fundament bricht'),
+    }), ''),
+    oertlich ? null : el('p.hinweis', { text: katalog('grundbruch', 'hinweis_abscheren') }),
+  ] : [];
   const kacheln = [
     gruppenkapitel(vorgaben, 'Boden', {
       zeichen: 'boden', hilfe: HILFE.boden,
-      wort: [materialname('boden', g.boden), stellungWort(katalog('verhalten'), g.verhalten)],
+      wort: [materialname('boden', g.boden), stellungWort(katalog('verhalten'), g.verhalten),
+        oertlich ? t('örtliches Abscheren') : null],
       vor: [boden.zeile, feld(t('Verhalten'), verhaltenSchalter(g.verhalten,
-        (w) => aendern((x) => { x.verhalten = w; })), '')],
+        (w) => aendern((x) => { x.verhalten = w; })), ''), ...abscheren],
       nach: [wasser?.zeile, bemessungswerte(g)],
       fehlt: boden.fehlt || wasser?.fehlt || '',
     }),
     gruppenkapitel(vorgaben, 'Fundament', {
       zeichen: 'fundament', werte: ['b', 'L'], hilfe: HILFE.fundament,
+      wort: istStreifen(g) ? stellungWort(katalog('grundbruch', 'formen'), g.form) : '',
+      vor: [feld(t('Form'), wahlSchalter({
+        werte: katalog('grundbruch', 'formen'), gewaehlt: g.form,
+        setzen: (w) => aendern((x) => { x.form = w; }),
+        titel: t('Rechteck b × L, oder ein Streifen, gerechnet je Meter'),
+      }), '')],
     }),
     gruppenkapitel(vorgaben, 'Gelände und Grundwasser', {
       zeichen: 'gelaende', werte: ['t1', 'beta'], hilfe: HILFE.gelaende,

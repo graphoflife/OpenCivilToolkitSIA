@@ -418,4 +418,22 @@ SAETZE: Dict[str, str] = {
     "Verschiebung u_z": "[Verschiebung:Sg] u_z",
     "eine Zahl oder ein Bruch als Text wie «1/3»": "a number or a fraction as text, such as “1/3”",
     "{wo} hat keine Schichten.": "{wo} has no layers.",
+    "Ausmittig um {e_b} und {e_L}: gerechnet auf {b} und {L}, wo die Last mittig steht.":
+        (
+            "Eccentric by {e_b} and {e_L}: calculated on {b} and {L}, where the [Last:sg] is "
+            "centred."),
+    "Ausmittig um {e_b}: gerechnet auf {b}, wo die Last mittig steht.":
+        "Eccentric by {e_b}: calculated on {b}, where the [Last:sg] is centred.",
+    (
+        "Starr: gerechnet im Punkt K, {y} vom Rand des Streifens – seine Setzung ist die mittlere "
+        "des Fundaments (Kap. 8.10, Bild 8.15)."):
+        (
+            "Rigid: calculated at point K, {y} from the [Rand:sg] of the strip – its [Setzung:sg] "
+            "is the mean [Setzung:sg] of the [Fundament:sg] (ch. 8.10, Figure 8.15)."),
+    "Streifen, senkrecht zum Bild unendlich lang: Kräfte und Widerstände je Meter.":
+        (
+            "Strip, infinitely long perpendicular to the figure: forces and [Widerstand:pl] per "
+            "metre."),
+    "Streifen, senkrecht zum Schnitt unendlich lang.":
+        "Strip, infinitely long perpendicular to the [Schnitt:sg].",
 }

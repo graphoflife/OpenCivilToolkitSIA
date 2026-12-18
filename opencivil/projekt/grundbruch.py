@@ -31,21 +31,33 @@ statt phi_k, c_k, s_u und gamma am Eintrag waehlt der Grundbruch einen Boden
 des Projekts; das Verhalten und die Partialfaktoren bleiben hier. Unter dem
 Wasser zaehlt seither die gesaettigte Raumlast, gamma' = gamma_g - gamma_w
 (Kap. 1.4), statt gamma - gamma_w.
+
+Ebenfalls seit 2026-12-18 die Form, Rechteck oder Streifen
+(:class:`~opencivil.geotechnik.fundamentform.Fundamentform`), wie der
+Boden bricht, allgemein oder oertlich
+(:class:`~opencivil.geotechnik.tragfaehigkeit.Abscheren`), und je
+Kombination die Momente M_b und M_L, aus denen der Kern die wirksamen Masse
+b' und L' rechnet -- vorher gab man diese als b und L ein. Die Vorgaben
+rechnen wie vorher: ein Rechteck, allgemein, ohne Moment. Am Streifen
+gelten die Zahlen einer Kombination je Meter (:meth:`GrundbruchEintrag.last`),
+und M_L zaehlt nicht.
 """
 
 from __future__ import annotations
 
 from dataclasses import dataclass, field
-from typing import Iterator, List
+from typing import Dict, Iterator, List
 
-from opencivil.core.einheiten import GRAD, KN, KPA, M
+from opencivil.core.einheiten import GRAD, KN, KNM, KPA, M, Groesse
 from opencivil.core.sprache import T
 from opencivil.geotechnik.fundament import VORGABEN
+from opencivil.geotechnik.fundamentform import Fundamentform
+from opencivil.geotechnik.tragfaehigkeit import Abscheren
 from opencivil.geotechnik.verhalten import Verhalten
 from opencivil.projekt.boden import Bodenwahl
 from opencivil.projekt.eintraege import BauteilEintrag, Beschreibung
 from opencivil.projekt.fallnamen import Fallnamen
-from opencivil.projekt.felder import bereich
+from opencivil.projekt.felder import als_groesse, bereich, bereiche_der_felder
 from opencivil.projekt.materialfelder import materialfeld, wenn
 from opencivil.projekt.meldung import ProjektFehler
 from opencivil.projekt.namen import erster_name
@@ -53,7 +65,11 @@ from opencivil.projekt.namen import erster_name
 
 @dataclass
 class GrundbruchkombinationEintrag(Beschreibung):
-    """Eine Einwirkung auf das Fundament: N normal zur Sohle, T in ihrer Richtung, in kN."""
+    """
+    Eine Einwirkung auf das Fundament: N normal zur Sohle, T in ihrer
+    Richtung, in kN, und die Momente an der Sohle, in kNm -- am Streifen je
+    Meter, in kN/m und kNm/m (:meth:`GrundbruchEintrag.last`).
+    """
 
     IM_ORT = T("Kombination")
 
@@ -61,6 +77,14 @@ class GrundbruchkombinationEintrag(Beschreibung):
     N_Ed: float = bereich(1000.0, heisst=T("Druckkraft N_Ed"), einheit=KN, ueber=0.0)
     T_Ed: float = bereich(200.0, heisst=T("T_Ed, in Richtung von Bild 9.2.15,"), einheit=KN,
                           ab=0.0)
+    M_b: float = bereich(0.0, heisst=T("Moment M_b"), einheit=KNM)
+    """
+    Das Moment um die Längsachse an der Sohle, in kNm: es schiebt die Last
+    quer, e_b = M_b/N_Ed. Nur sein Betrag zählt; positiv liegt die Last auf
+    der Seite, zu der T zeigt. Bis 2026-12-18 gab es kein Moment.
+    """
+    M_L: float = bereich(0.0, heisst=T("Moment M_L"), einheit=KNM)
+    """Das Moment um die Querachse, in kNm: es schiebt die Last längs -- nur am Rechteck."""
     aktiv: bool = True
     """Ob die Kombination gerechnet wird. Ausgeschaltet bleibt sie stehen."""
 
@@ -79,6 +103,15 @@ class GrundbruchEintrag(Bodenwahl, BauteilEintrag):
 
     kennung: str
     name: str
+
+    form: Fundamentform = Fundamentform.RECHTECK
+    """Rechteck b × L oder Streifen, je Meter -- bis 2026-12-18 immer ein Rechteck."""
+
+    abscheren: Abscheren = Abscheren.ALLGEMEIN
+    """
+    Wie der Boden bricht, drainiert: allgemein oder oertlich, mit 2/3 von
+    phi'_k und c'_k (Kap. 9.2.7) -- bis 2026-12-18 immer allgemein.
+    """
 
     gamma_phi: float = bereich(1.2, heisst=T("Partialfaktor γ_φ"), ueber=0.0)
     """Partialfaktor des Reibungswinkels -- SIA 267:2013, 5.3.2.2."""
@@ -110,10 +143,10 @@ class GrundbruchEintrag(Bodenwahl, BauteilEintrag):
     """
 
     b: float = bereich(1.0, heisst=T("Breite b"), einheit=M, ueber=0.0)
-    """Breite des Fundaments in m -- die kürzere Seite."""
+    """Breite des Fundaments in m -- am Rechteck die kürzere Seite."""
 
     L: float = bereich(1.0, heisst=T("Länge L"), einheit=M, ueber=0.0)
-    """Länge des Fundaments in m."""
+    """Länge des Fundaments in m -- der Streifen liest sie nicht."""
 
     t1: float = bereich(0.0, heisst=T("Tiefe t_1"), einheit=M, ab=0.0)
     """Tiefe des höchsten möglichen Grundwasserspiegels unter Terrain, in m."""
@@ -152,16 +185,28 @@ class GrundbruchEintrag(Bodenwahl, BauteilEintrag):
         return cls(kennung=kennung, name=name, kombinationen=[GrundbruchkombinationEintrag(
             name=erster_name(T("Kombination"), sprache))])
 
-    def kombination(self, name: str, *, N_Ed: float, T_Ed: float = 0.0
-                    ) -> GrundbruchkombinationEintrag:
-        """Eine Kombination anfügen -- N normal zur Sohle, T in ihrer Richtung, in kN."""
-        eintrag = GrundbruchkombinationEintrag(name=name, N_Ed=N_Ed, T_Ed=T_Ed)
+    def kombination(self, name: str, *, N_Ed: float, T_Ed: float = 0.0, M_b: float = 0.0,
+                    M_L: float = 0.0) -> GrundbruchkombinationEintrag:
+        """
+        Eine Kombination anfügen -- N normal zur Sohle, T in ihrer Richtung,
+        in kN, die Momente in kNm; am Streifen je Meter.
+        """
+        eintrag = GrundbruchkombinationEintrag(name=name, N_Ed=N_Ed, T_Ed=T_Ed, M_b=M_b, M_L=M_L)
         self.kombinationen.append(eintrag)
         return eintrag
 
     @property
     def drainiert(self) -> bool:
         return self.verhalten is Verhalten.DRAINIERT
+
+    def last(self, kombination: GrundbruchkombinationEintrag, feld: str) -> Groesse:
+        """
+        Eine Zahl der Kombination als Groesse: in der Einheit ihres Feldes,
+        am Streifen dieselbe je Meter -- kN/m statt kN, kNm/m statt kNm
+        (:meth:`~opencivil.geotechnik.fundamentform.Fundamentform.einheit`).
+        """
+        einheit = als_groesse(kombination, feld).anzeige
+        return Groesse(getattr(kombination, feld), self.form.einheit(einheit))
 
     def fallnamen(self) -> List[Fallnamen]:
         """Die Namen der Kombinationen muessen sich unterscheiden."""
@@ -175,8 +220,18 @@ class GrundbruchEintrag(Bodenwahl, BauteilEintrag):
         eine abgelegte Datei mit b = 0 oder zwei gleich benannten
         Kombinationen soll sich oeffnen und korrigieren lassen.
         """
-        if self.L < self.b:
+        if not self.form.streifen and self.L < self.b:
             yield ProjektFehler(
                 T("b ist die kürzere Seite des Fundaments – die Länge L = {self.L:g} m muss "
                   "mindestens so gross sein wie die Breite b = {self.b:g} m.", self=self), wo=wo,
                                 falsch=True)
+
+
+def einheiten_der_kombination(form: Fundamentform) -> Dict[str, str]:
+    """
+    Fuer die Maske: je Zahl einer Kombination die Einheit, in der sie an
+    einem Fundament dieser Form steht -- am Streifen je Meter
+    (:meth:`GrundbruchEintrag.last`).
+    """
+    return {name: form.einheit(b.einheit).beschriftung
+            for name, b in bereiche_der_felder(GrundbruchkombinationEintrag).items()}

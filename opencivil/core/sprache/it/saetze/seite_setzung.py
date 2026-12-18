@@ -44,4 +44,12 @@ SAETZE: Dict[str, str] = {
         "[Boden:Il] dello strato – i suoi valori M_E valgono per esso",
     "je Schicht ein Boden aus den Materialien: seine M_E-Werte gelten für die Schicht":
         "per strato [Boden:un] scelto tra [Material:i]: i suoi valori M_E valgono per lo strato",
+    "Rechteck L × B, oder ein Streifen ohne Länge":
+        "Rettangolo L × B, oppure [Fundament:un] nastriforme senza lunghezza",
+    (
+        "so lang, dass die Enden nicht zählen: ohne L, der Einflussfaktor der Eckformel mit a → ∞ "
+        "(Kap. 3.5)"):
+        (
+            "così lunga che le estremità non contano: senza L, il fattore d’influenza della "
+            "formula [Ecke:del] con a → ∞ (cap. 3.5)"),
 }

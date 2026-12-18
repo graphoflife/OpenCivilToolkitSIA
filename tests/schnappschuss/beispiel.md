@@ -1,6 +1,6 @@
 # Beispiel
 
-217 Berechnungen ausgeführt, 334 Werte bestimmt.
+218 Berechnungen ausgeführt, 335 Werte bestimmt.
 
 ## Herleitung
 
@@ -2227,6 +2227,8 @@ $$
 \sigma_f = c \, N_c s_c d_c i_c g_c b_c + \sigma_{v,0} \, N_q s_q d_q i_q g_q b_q + \tfrac{1}{2} \gamma_G \, b \, N_{\gamma} s_{\gamma} d_{\gamma} i_{\gamma} g_{\gamma} b_{\gamma} \qquad N_{Rd} = \frac{\sigma_f \cdot b \cdot L}{\gamma_R}
 $$
 
+> **Hinweis:** Allgemeines Abscheren. Unter Einzel- und Streifenfundamenten, schlaffen Platten und Bauwerken ohne genügende Steifigkeit rät das Buch, örtliches Abscheren anzunehmen oder mit einer Breite von etwa b/2 zu rechnen: der Boden kann dort auf beiden Seiten zugleich brechen (Kap. 9.2.7).
+
 #### Tragfähigkeitsfaktoren
 
 **Tragfähigkeitsfaktor der seitlichen Auflast** *(Kap. 9.2.6)*
@@ -2478,6 +2480,14 @@ $$
 $$
 \alpha_{eff,GL,\text{Tragsicherheit}} = \frac{T_{Rd}}{T_{Ed}} = \frac{650.9\,\mathrm{kN}}{150\,\mathrm{kN}} = 4.34 \quad \Rightarrow \quad \text{erfüllt}
 $$
+
+### Kippen des Fundaments
+
+> **Annahme:** Die Kombination gilt für Grundbruch, Gleiten und Kippen zugleich. Fürs Kippen gehört sie nach Typ 1 gebildet (SIA 260:2013, Tabelle 1): mit Werten nach Typ 2, etwa N mit 1.35·G, wäre die haltende Normalkraft zu gross.
+
+#### Kippen – Tragsicherheit
+
+Ohne Moment steht die Last mittig → kein Nachweis.
 
 ### Setzung: Fundament Stütze
 
@@ -4915,6 +4925,10 @@ $$
 T_{Rd} = \frac{N_{Ed} \cdot \tan \delta_d}{\gamma_R}
 $$
 
+### Kippen
+
+Kippen ist ein Grenzzustand Typ 1: die Last muss so nahe bei der Mitte der Sohle stehen, dass die Fuge höchstens bis zur Achse des Fundaments klafft. Ihre Ausmitte ist darum höchstens die Grenzausmitte, die doppelte Kernweite.
+
 ### Setzung
 
 Unter der Last drückt sich das Korngerüst des Bodens zusammen. Je Teilschicht zählt die Zusatzspannung, die von der Pressung in der Sohle in ihrer Tiefe noch ankommt, und der M\_E-Wert ihrer Schicht: was den Boden nur wieder so stark belastet, wie er schon einmal belastet war, mit dem Modul der Wiederbelastung M'\_E, was darüber hinausgeht, mit dem der Erstbelastung M\_E. Unter der untersten Schicht gilt der Baugrund als unzusammendrückbar.
@@ -5477,6 +5491,9 @@ $$
 | :--- | :--- | ---: | ---: | ---: |
 | Grundbruch | Tragsicherheit | $N_{Rd} = 2369.8\,\mathrm{kN}$ | $N_{Ed} = 1500.0\,\mathrm{kN}$ | $1.58$ |
 | Gleiten | Tragsicherheit | $T_{Rd} = 650.9\,\mathrm{kN}$ | $T_{Ed} = 150.0\,\mathrm{kN}$ | $4.34$ |
+| Kippen des Fundaments | Tragsicherheit | – | – | – |
+
+> **Hinweis:** Kippen des Fundaments – Tragsicherheit: Ohne Moment steht die Last mittig → kein Nachweis.
 
 ### Fundament Stütze
 

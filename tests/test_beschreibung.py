@@ -41,7 +41,8 @@ class TestProjektBeschreibung(unittest.TestCase):
         # Gefuehrt werden bei der Platte die 3 M-N-Nachweise, die
         # Verformung im Feld und die konstruktiven Regeln (Teilung in den
         # zwei x-Lagen, lichter Abstand in allen vier), beim Unterzug Biegung und Querkraft mit Torsion,
-        # beim Fundament Grundbruch und Gleiten und seine Setzung, beim Pfahl
+        # beim Fundament Grundbruch, Gleiten und Kippen -- ohne Moment «kein
+        # Nachweis» -- und seine Setzung, beim Pfahl
         # äusserer und innerer Widerstand, beim Wohnhaus je Richtung die
         # Grenze der Grundschwingzeit (39). Die uebrigen rechnen still mit:
         # eingeschaltet hat sie niemand, und ungefragt in der Tabelle staenden
@@ -55,7 +56,7 @@ class TestProjektBeschreibung(unittest.TestCase):
         haus = [u for u in laut if u.raum.startswith("erdbeben.h1.")]
         self.assertEqual(sorted(u.art for u in platte), ["KR"] * 6 + ["M-N", "M-N", "M-N", "w"])
         self.assertEqual(sorted(u.art for u in unterzug), ["M-N", "V+T"])
-        self.assertEqual(sorted(u.art for u in fundament), ["GB", "GL"])
+        self.assertEqual(sorted(u.art for u in fundament), ["GB", "GL", "KF"])
         self.assertEqual([u.art for u in setzung], ["s"])
         self.assertEqual(sorted(u.art for u in pfahl),
                          ["M-N", "R_a", "R_i", "R_tr", "V", "q_d"])

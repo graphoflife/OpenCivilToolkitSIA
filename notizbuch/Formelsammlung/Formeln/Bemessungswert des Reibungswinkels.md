@@ -1,5 +1,5 @@
 ---
-erzeugt: 3832d1d29210
+erzeugt: 05aabce2ba31
 art: formel
 tags: [formel]
 normstelle: "SIA 267:2013, 5.3.2.1, (5)"
@@ -44,7 +44,7 @@ $$
 
 ## Im Code
 
-- [[opencivil.geotechnik.fundament|_phi_eff]]
+- [[opencivil.geotechnik.fundament#bemessungswinkel|bemessungswinkel]]
 
 ## Themen
 

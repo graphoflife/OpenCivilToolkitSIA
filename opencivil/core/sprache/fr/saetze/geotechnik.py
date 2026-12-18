@@ -403,4 +403,135 @@ SAETZE: Dict[str, str] = {
     "die Kohäsion zählt nur, wo sie dauerhaft wirkt ({stelle})":
         "[Kohäsion:le] ne compte que là où elle agit durablement ({stelle})",
     "{was}, «{boden}»": "{was}, « {boden} »",
+    "Abstand {wer} vom Rand": "Distance {wer} [Rand:au]",
+    (
+        "Allgemeines Abscheren. Unter Einzel- und Streifenfundamenten, schlaffen Platten und "
+        "Bauwerken ohne genügende Steifigkeit rät das Buch, örtliches Abscheren anzunehmen oder "
+        "mit einer Breite von etwa b/2 zu rechnen: der Boden kann dort auf beiden Seiten zugleich "
+        "brechen ({stelle})."):
+        (
+            "[Schub:Sg] généralisé. Sous les semelles isolées et filantes, [Platte:les] souples et"
+            " [Bauwerk:les] sans [Steifigkeit:sg] suffisante, le livre conseille d’admettre un "
+            "[Schub:sg] local ou de calculer avec une largeur d’environ b/2 : [Boden:le] peut y "
+            "rompre des deux côtés à la fois ({stelle})."),
+    "Breite und Länge zählen": "La largeur et la longueur comptent",
+    (
+        "Die Kombination gilt für Grundbruch, Gleiten und Kippen zugleich. Fürs Kippen gehört sie "
+        "nach Typ 1 gebildet ({stelle}): mit Werten nach Typ 2, etwa N mit 1.35·G, wäre die "
+        "haltende Normalkraft zu gross."):
+        (
+            "La combinaison vaut à la fois pour [Grundbruch:le], [Gleiten:le] et le basculement. "
+            "Pour le basculement, elle doit être formée selon le type 1 ({stelle}) : avec des "
+            "valeurs selon le type 2, par exemple N avec 1.35·G, [Normalkraft:le] stabilisant "
+            "serait trop grand."),
+    (
+        "Die Resultierende liegt ausserhalb der Sohle: es bleibt keine wirksame Fläche – kein "
+        "Widerstand."):
+        (
+            "La résultante se trouve hors de [Fundamentsohle:le] : il ne reste aucune surface "
+            "efficace – [Widerstand:aucun]."),
+    (
+        "Einflussfaktor des Streifens: die Eckformel, wenn die Länge a gegen unendlich geht – je "
+        "Seite des Punktes zwei Rechtecke, nach beiden Richtungen längs"):
+        (
+            "Facteur d’influence de la semelle filante : la formule [Ecke:du] lorsque la longueur "
+            "a tend vers l’infini – de chaque côté du point deux rectangles, en long dans les deux"
+            " directions"),
+    "Jede Kombination steht ausmittig: ihr Formfaktor folgt bei ihr, aus b' und L'.":
+        (
+            "Chaque combinaison est excentrée : son facteur de forme suit avec elle, à partir de "
+            "b' et L'."),
+    "Jede Kombination steht ausmittig: ihre Formfaktoren folgen bei ihr, aus b' und L'.":
+        (
+            "Chaque combinaison est excentrée : ses facteurs de forme suivent avec elle, à partir "
+            "de b' et L'."),
+    (
+        "Kippen ist ein Grenzzustand Typ 1: die Last muss so nahe bei der Mitte der Sohle stehen, "
+        "dass die Fuge höchstens bis zur Achse des Fundaments klafft. Ihre Ausmitte ist darum "
+        "höchstens die Grenzausmitte, die doppelte Kernweite."):
+        (
+            "Le basculement est un état limite de type 1 : [Last:le] doit agir si près du centre "
+            "[Fundamentsohle:du] que le joint s’ouvre au plus jusqu’à [Achse:le] [Fundament:du]. "
+            "Son [Ausmitte:sg] est donc au plus [Ausmitte:le] limite, le double du rayon "
+            "[Querschnittskern:du]."),
+    "Kippen – {k.name}": "Basculement – {k.name}",
+    "L − 2·|e_L| ist kürzer als b − 2·|e_b|: die kürzere Seite gilt als Breite b'.":
+        (
+            "L − 2·|e_L| est plus court que b − 2·|e_b| : le côté le plus court compte comme "
+            "largeur b'."),
+    "Moment um die Längsachse, es schiebt die Last quer":
+        "[Moment:Sg] autour de [Achse:le] longitudinal ; il déplace [Last:le] transversalement",
+    "Moment um die Querachse, es schiebt die Last längs":
+        "[Moment:Sg] autour de [Achse:le] transversal ; il déplace [Last:le] longitudinalement",
+    "Ohne Moment steht die Last mittig → kein Nachweis.":
+        "Sans [Moment:sg], [Last:le] est centrée → pas [Nachweis:de].",
+    "Reibungswinkel des Gleitkörpers": "[Reibungswinkel:Sg] [Gleitkörper:du]",
+    "Reibungswinkel des Gleitkörpers, ohne den Teil des örtlichen Abscherens":
+        "[Reibungswinkel:Sg] [Gleitkörper:du], sans la réduction due au [Schub:sg] local",
+    "So lang, dass die Enden nicht zählen: L geht gegen unendlich":
+        "Si longue que les extrémités ne comptent pas : L tend vers l’infini",
+    "Streifen, je Meter": "Semelle filante, par mètre",
+    "Streifen: L geht gegen unendlich und b/L gegen null – der Formfaktor ist null.":
+        "Semelle filante : L tend vers l’infini et b/L vers zéro – le facteur de forme est nul.",
+    "Streifen: L geht gegen unendlich und b/L gegen null – die Formfaktoren sind 1.":
+        (
+            "Semelle filante : L tend vers l’infini et b/L vers zéro – les facteurs de forme "
+            "valent 1."),
+    (
+        "T_Ed > s_u · b: die Last ist zu stark geneigt, der Lastneigungsfaktor ist nicht bestimmt "
+        "– kein Grundbruchwiderstand."):
+        (
+            "T_Ed > s_u · b : [Last:le] est trop inclinée, le facteur d’inclinaison [Last:de] "
+            "n’est pas défini – [Widerstand:aucun] à [Grundbruch:le]."),
+    "Wirksame Länge": "Longueur efficace",
+    (
+        "Örtliches Abscheren: die Formel rechnet mit φ_eff und c_eff aus 2/3 von φ'_k und c'_k "
+        "({stelle})."):
+        (
+            "[Schub:Sg] local : la formule utilise φ_eff et c_eff issus de 2/3 de φ'_k et c'_k "
+            "({stelle})."),
+    "Streifen|fundament": "Semelle filante",
+    (
+        "Den Gleitkörper misst der ganze Reibungswinkel: so ist er grösser, und das Grundwasser "
+        "reicht eher in ihn hinein – auf der sicheren Seite (nach Vorgabe, nicht nachgeschlagen)."):
+        (
+            "[Gleitkörper:Le] est dimensionnée avec [Reibungswinkel:le] entier : elle est ainsi "
+            "plus grande, et [Grundwasser:le] y pénètre plus tôt – du côté de la sécurité (par "
+            "défaut, non vérifié dans [Norm:le])."),
+    (
+        "Die Last steht ausmittig: gerechnet wird auf der wirksamen Fläche, auf der sie mittig "
+        "steht ({stelle})."):
+        (
+            "[Last:Le] est excentrée : [Berechnung:le] se fait sur la surface efficace sur "
+            "laquelle elle est centrée ({stelle})."),
+    "Schlaffer Streifen: gerechnet wird unter der Mitte, wo die Setzungsmulde am tiefsten ist.":
+        (
+            "Semelle filante souple : [Berechnung:sg] sous le centre, là où la cuvette de "
+            "[Setzung:sg] est la plus profonde."),
+    (
+        "Starrer Streifen: gerechnet wird im kennzeichnenden Punkt K, 0.13 B vom Rand, wie am "
+        "Rechteck, dessen Länge gegen unendlich geht."):
+        (
+            "Semelle filante rigide : [Berechnung:sg] au point caractéristique K, à 0.13 B "
+            "[Rand:du], comme pour un rectangle dont la longueur tend vers l’infini."),
+    (
+        "Steht die Last ausmittig, gilt im Tiefenfaktor und für den Gleitkörper weiter das ganze "
+        "b: das Buch sagt nicht, welches. Mit b ist der Tiefenfaktor kleiner und der Gleitkörper "
+        "grösser, so dass das Grundwasser eher in ihn reicht – beides auf der sicheren Seite (nach"
+        " Vorgabe, nicht nachgeschlagen)."):
+        (
+            "Si [Last:le] est excentrée, le b entier continue de valoir dans le facteur de "
+            "profondeur et pour [Gleitkörper:le] : le livre ne dit pas lequel. Avec b, le facteur "
+            "de profondeur est plus petit et [Gleitkörper:le] plus grande, de sorte que "
+            "[Grundwasser:le] y pénètre plus tôt – les deux du côté de la sécurité (par défaut, "
+            "non vérifié dans [Norm:le])."),
+    (
+        "Steht die Last ausmittig, gilt im Tiefenfaktor weiter das ganze b: das Buch sagt nicht, "
+        "welches. Mit b ist er kleiner – auf der sicheren Seite (nach Vorgabe, nicht "
+        "nachgeschlagen)."):
+        (
+            "Si [Last:le] est excentrée, le b entier continue de valoir dans le facteur de "
+            "profondeur : le livre ne dit pas lequel. Avec b, il est plus petit – du côté de la "
+            "sécurité (par défaut, non vérifié dans [Norm:le])."),
+    "Ausmitte der Last an der Sohle": "[Ausmitte:Sg] [Last:de] à [Fundamentsohle:le]",
 }

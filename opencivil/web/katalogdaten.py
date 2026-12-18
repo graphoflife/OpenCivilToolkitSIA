@@ -26,6 +26,8 @@ from opencivil.decke.schnitt import BALKENGROESSEN
 from opencivil.erdbeben import ersatzkraft
 from opencivil.erdbeben.ersatzkraft import Schwingzeit
 from opencivil.erdbeben.standort import Baugrundklasse, Bauwerksklasse, Erdbebenzone
+from opencivil.geotechnik.fundamentform import Fundamentform
+from opencivil.geotechnik.grundbruch import HINWEIS_ABSCHEREN
 from opencivil.geotechnik.setzung import Steifigkeit
 from opencivil.geotechnik.verhalten import Verhalten
 from opencivil.material.arten import MATERIALARTEN
@@ -51,6 +53,7 @@ from opencivil.projekt.decke import DIAGRAMMGROESSEN as DECKENGROESSEN
 from opencivil.projekt.decke import TEILE as DECKENTEILE
 from opencivil.projekt.faelle import MitFaellen
 from opencivil.projekt.felder import wahl_von
+from opencivil.projekt.grundbruch import einheiten_der_kombination
 from opencivil.projekt.feldkatalog import eintragsklassen, feldangaben
 from opencivil.projekt.projekt import Projekt
 from opencivil.projekt.qa_elemente import SCHNITTE, VORSILBEN as QA_VORSILBEN
@@ -266,8 +269,19 @@ def katalog(sprache: str = "de") -> dict:
         "mauerwerk": mauerwerkdaten.katalog(),
         # Was nur eine Böschung braucht (:func:`boeschungsdaten.katalog`).
         "boeschung": boeschungsdaten.katalog(),
-        # Wie ein Fundament der Setzung folgt -- und wo darum gerechnet wird.
-        "setzung": {"steifigkeiten": stellungen(Steifigkeit, bild="setzung")},
+        # Wie ein Fundament der Setzung folgt -- und wo darum gerechnet wird --,
+        # und ob es ein Rechteck ist oder ein Streifen.
+        "setzung": {"steifigkeiten": stellungen(Steifigkeit, bild="setzung"),
+                    "formen": stellungen(Fundamentform, bild="form")},
+        # Ein Fundament im Grundbruch: Rechteck oder Streifen -- je Form die
+        # Einheiten der Zahlen einer Kombination, am Streifen je Meter --, wie
+        # der Boden drainiert bricht und was das Buch dazu rät, wo er
+        # allgemein bricht.
+        "grundbruch": {
+            "formen": stellungen(Fundamentform, bild="form", einheiten=einheiten_der_kombination),
+            "abscheren": stellungen((Abscheren.ALLGEMEIN, Abscheren.OERTLICH)),
+            "hinweis_abscheren": HINWEIS_ABSCHEREN,
+        },
         # Wie ein Boden trägt -- der Schalter, den Pfahl, Grundbruch und Böschung
         # teilen -- und je Stellung die Felder, mit denen er so trägt.
         "verhalten": stellungen(Verhalten, werte=lambda w: list(w.festigkeiten)),

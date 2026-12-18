@@ -1,6 +1,6 @@
 # Beispiel
 
-217 calculs effectués, 334 valeurs déterminées.
+218 calculs effectués, 335 valeurs déterminées.
 
 ## Développement
 
@@ -2227,6 +2227,8 @@ $$
 \sigma_f = c \, N_c s_c d_c i_c g_c b_c + \sigma_{v,0} \, N_q s_q d_q i_q g_q b_q + \tfrac{1}{2} \gamma_G \, b \, N_{\gamma} s_{\gamma} d_{\gamma} i_{\gamma} g_{\gamma} b_{\gamma} \qquad N_{Rd} = \frac{\sigma_f \cdot b \cdot L}{\gamma_R}
 $$
 
+> **Remarque:** Cisaillement généralisé. Sous les semelles isolées et filantes, les dalles souples et les ouvrages sans rigidité suffisante, le livre conseille d’admettre un cisaillement local ou de calculer avec une largeur d’environ b/2 : le sol peut y rompre des deux côtés à la fois (chap. 9.2.7).
+
 #### Facteurs de capacité portante
 
 **Facteur de capacité portante de la surcharge latérale** *(chap. 9.2.6)*
@@ -2478,6 +2480,14 @@ $$
 $$
 \alpha_{eff,GL,\text{Tragsicherheit}} = \frac{T_{Rd}}{T_{Ed}} = \frac{650.9\,\mathrm{kN}}{150\,\mathrm{kN}} = 4.34 \quad \Rightarrow \quad \text{satisfait}
 $$
+
+### Basculement de la fondation
+
+> **Hypothèse:** La combinaison vaut à la fois pour la rupture du sol de fondation, le glissement et le basculement. Pour le basculement, elle doit être formée selon le type 1 (SIA 260:2013, tableau 1) : avec des valeurs selon le type 2, par exemple N avec 1.35·G, l’effort normal stabilisant serait trop grand.
+
+#### Basculement – Tragsicherheit
+
+Sans moment, la charge est centrée → pas de vérification.
 
 ### Tassement : Fundament Stütze
 
@@ -4915,6 +4925,10 @@ $$
 T_{Rd} = \frac{N_{Ed} \cdot \tan \delta_d}{\gamma_R}
 $$
 
+### Basculement
+
+Le basculement est un état limite de type 1 : la charge doit agir si près du centre de la base de la fondation que le joint s’ouvre au plus jusqu’à l’axe de la fondation. Son excentricité est donc au plus l’excentricité limite, le double du rayon du noyau central.
+
 ### Tassement
 
 Sous la charge, le squelette granulaire du sol se comprime. Pour chaque sous-couche comptent la contrainte supplémentaire qui parvient encore à sa profondeur depuis la pression sur la base de la fondation, et la valeur M\_E de sa couche : ce qui ne recharge le sol que jusqu’au niveau qu’il a déjà supporté, avec le module de rechargement M'\_E ; ce qui va au-delà, avec celui du premier chargement M\_E. Sous la couche la plus basse, le terrain de fondation est considéré comme incompressible.
@@ -5477,6 +5491,9 @@ $$
 | :--- | :--- | ---: | ---: | ---: |
 | Rupture du sol de fondation | Tragsicherheit | $N_{Rd} = 2369.8\,\mathrm{kN}$ | $N_{Ed} = 1500.0\,\mathrm{kN}$ | $1.58$ |
 | Glissement | Tragsicherheit | $T_{Rd} = 650.9\,\mathrm{kN}$ | $T_{Ed} = 150.0\,\mathrm{kN}$ | $4.34$ |
+| Basculement de la fondation | Tragsicherheit | – | – | – |
+
+> **Remarque:** Basculement de la fondation – Tragsicherheit : Sans moment, la charge est centrée → pas de vérification.
 
 ### Fundament Stütze
 

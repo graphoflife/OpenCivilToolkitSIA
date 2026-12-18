@@ -1648,4 +1648,18 @@ SAETZE: Dict[str, str] = {
     "Ton, steif": "Argile raide",
     "Ton, weich": "Argile molle",
     "Ufersand": "Sable de rive",
+    "Moment M_L": "[Moment:Sg] M_L",
+    "Moment M_b": "[Moment:Sg] M_b",
+    (
+        "{n:Grundbruch|Grundbrüche} {namen}: neu stehen je Kombination die Momente M_b und M_L, "
+        "auf 0 – aus ihnen rechnet das Werkzeug b' und L' und das Kippen. b und L gelten, wie sie "
+        "dastehen, auch wo dort von Hand b' und L' stehen."):
+        (
+            "{n:[Grundbruch:Sg]|[Grundbruch:Pl]} {namen} : chaque combinaison a désormais "
+            "[Moment:les] M_b et M_L, mis à 0 – l’outil en calcule b' et L' et le basculement. b "
+            "et L valent tels qu’ils sont, même là où b' et L' y ont été saisis à la main."),
+    "Gabionen": "Gabions",
+    "Längs ausmittig": "Excentrée dans la longueur",
+    "Stütze, ausmittig": "[Stütze:Sg], excentrée",
+    "Zu ausmittig": "Trop excentrée",
 }

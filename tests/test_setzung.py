@@ -5,6 +5,8 @@ Der Einflussfaktor gegen die Tabellen 8.4 und 8.5 des Kapitels 8, das der
 Benutzer geliefert hat, das Beispiel der Tabelle 8.4 als Ganzes, Wieder- und
 Erstbelastung (Kap. 8.5), starr und schlaff (Kap. 8.10), die Teilschichten,
 die Pruefungen der Eingabe und was die Oberflaeche davon zu sehen bekommt.
+Seit 2026-12-18 der Streifen, gegen die Tabelle A1 und die Spalte ∞ der
+Tabelle 8.5.
 """
 
 import math
@@ -311,6 +313,64 @@ class TestWasDieOberflaecheSieht(unittest.TestCase):
                          ["Kies, sandig", "Silt, tonig", "Moräne"])
         tabelle = nachweistabelle(teil)
         self.assertEqual([z[:2] for z in tabelle.zeilen], [["Setzung", "starr, Punkt K"]])
+
+
+class TestStreifen(unittest.TestCase):
+    """
+    Der Streifen: die Eckformel, wenn die Länge a gegen unendlich geht
+    (Kap. 3.5; Anhang, Tabelle A1). Das Beispiel der Tabelle 8.4 passt
+    nicht zu ihm -- sein Bauwerk ist 15 × 8 m --, es bleibt beim Rechteck.
+    """
+
+    def test_eckformel_mit_a_unendlich_wie_tabelle_a1(self):
+        # Die Spalte a/b = 100 der Tabelle A1, in ‰: so weit gleich wie a → ∞.
+        for z_durch_b, soll in ((0.4, 244), (1.0, 205), (2.0, 137), (4.0, 76), (6.0, 52),
+                                (10.0, 32), (20.0, 16)):
+            with self.subTest(z_durch_b=z_durch_b):
+                self.assertEqual(round(1000 * einflussfaktor_ecke(math.inf, 1.0, z_durch_b)),
+                                 soll)
+
+    def test_grenztiefen_wie_tabelle_8_5_spalte_unendlich(self):
+        # Die Spalte ∞ der Tabelle 8.5: 3.0, 4.2 und 6.2 -- gerechnet 3.04, 4.14 und 6.30.
+        for J, soll in ((0.20, 3.0), (0.15, 4.2), (0.10, 6.2)):
+            unten, oben = 1e-3, 100.0
+            for _ in range(100):
+                mitte = (unten + oben) / 2.0
+                if einflussfaktor(math.inf, 1.0, math.inf, K, mitte) > J:
+                    unten = mitte
+                else:
+                    oben = mitte
+            with self.subTest(J=J):
+                self.assertAlmostEqual(unten, soll, delta=max(0.1, 0.035 * soll))
+
+    def test_ein_sehr_langes_rechteck_geht_gegen_den_streifen(self):
+        for steifigkeit in ("starr", "schlaff"):
+            streifen = rechnen(form="streifen", steifigkeit=steifigkeit)[2].s
+            abstand = [abs(rechnen(L=L, steifigkeit=steifigkeit)[2].s / streifen - 1.0)
+                       for L in (3.0, 30.0, 300.0, 3000.0)]
+            with self.subTest(steifigkeit=steifigkeit):
+                self.assertEqual(abstand, sorted(abstand, reverse=True))
+                self.assertLess(abstand[-1], 1e-4)
+
+    def test_ohne_laenge(self):
+        # Am Streifen zählt L nicht -- auch nicht, wo es kürzer als B dasteht.
+        self.assertEqual(rechnen(form="streifen", L=0.5)[2].s, rechnen(form="streifen")[2].s)
+
+    def test_was_die_oberflaeche_sieht(self):
+        p = Projekt(name="Probe")
+        s = p.setzung("F", B=2.0, L=3.0, q_E=100.0, form="streifen")
+        schicht(p, s, "Ton", d=4.0, M_E=10.0, M_E_strich=30.0)
+        daten = dienst.bearbeite("rechnen", {"projekt": p.als_dict()}).daten["zeichendaten"]["w1"]
+        # Längs liegt der Punkt irgendwo: x gibt es nicht, y ist 0.13 B vom Rand.
+        self.assertIsNone(daten["lage"][0])
+        self.assertAlmostEqual(daten["lage"][1], K * 2.0)
+        self.assertEqual((daten["schichten"][0]["M_E"], daten["schichten"][0]["M_E_strich"]),
+                         (10.0, 30.0))
+        zeilen = ["".join(z.get("text") or z["mathe"] for z in zeile) for zeile in daten["legende"]]
+        self.assertTrue(zeilen[0].startswith("Starr: gerechnet im Punkt K"))
+        self.assertEqual(zeilen[-1], "Streifen, senkrecht zum Schnitt unendlich lang.")
+        self.assertEqual([f["wert"] for f in katalog()["setzung"]["formen"]],
+                         ["rechteck", "streifen"])
 
 
 if __name__ == "__main__":

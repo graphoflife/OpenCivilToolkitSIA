@@ -14,7 +14,8 @@ aus ihm (:func:`aus_dem_boden`):
   Berechnung aus den Schichten, auf Erfahrung oder auf einem Versuch, und
   wie gross der Umrechnungsfaktor η_a darum höchstens ist;
 * :class:`Umrechnung` -- ob η_a dieser Grenzwert ist oder von Hand kommt;
-* :class:`Spitze` und :class:`Abscheren` -- ob der Fuss trägt und wie;
+* :class:`Spitze` und :class:`~opencivil.geotechnik.tragfaehigkeit.Abscheren` -- ob der
+  Fuss trägt und wie; das Abscheren teilt er mit dem Grundbruch;
 * :class:`Kopf` -- ob sich der Kopf frei drehen kann oder eingespannt ist.
 
 Gerechnet wird in den Nachweisen: äusserer Widerstand in
@@ -59,6 +60,7 @@ from opencivil.geotechnik.wasser import raumlast
 from opencivil.material.basis import Baustoff
 from opencivil.pfahl import buch
 from opencivil.geotechnik.profil import Profil
+from opencivil.geotechnik.tragfaehigkeit import Abscheren
 from opencivil.pfahl.boden import Mantel, Pfahlschicht
 
 #: Wie gross der Umrechnungsfaktor des inneren Widerstands höchstens ist --
@@ -186,28 +188,6 @@ class Spitze(Wahl):
         return {Spitze.RECHNEN: T("q_b,k aus der Schicht am Fuss (Kap. 12.5)"),
                 Spitze.EINGEBEN: T("q_b,k eingegeben, etwa aus dem geotechnischen Bericht"),
                 Spitze.KEINE: T("Der Fuss trägt nicht, nur der Mantel")}[self]
-
-
-class Abscheren(Wahl):
-    """
-    Wie der Boden am Fuss bricht, drainiert. Das Buch empfiehlt, die
-    Tragfähigkeitsfaktoren für örtliches Abscheren zu nehmen, mit 2/3 von φ
-    und c: der volle Spitzendruck stellte sich erst bei grossen Setzungen ein
-    (Kap. 9.2.7, 12.5).
-    """
-
-    OERTLICH = "oertlich"
-    ALLGEMEIN = "allgemein"
-
-    @property
-    def beschriftung(self) -> str:
-        return {Abscheren.OERTLICH: T("örtlich"), Abscheren.ALLGEMEIN: T("allgemein")}[self]
-
-    @property
-    def erklaerung(self) -> str:
-        return {Abscheren.OERTLICH: T("Örtliches Abscheren: 2/3 von φ'_k und c'_k (Kap. 9.2.7, "
-                                      "12.5)"),
-                Abscheren.ALLGEMEIN: T("Allgemeines Abscheren: φ'_k und c'_k")}[self]
 
 
 class Tragglied(Wahl):

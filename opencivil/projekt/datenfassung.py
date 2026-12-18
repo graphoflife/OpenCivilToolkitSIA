@@ -51,9 +51,9 @@ from __future__ import annotations
 import json
 import re
 from dataclasses import dataclass
-from typing import Any, Callable, List, Mapping, Optional, Tuple
+from typing import Any, Callable, Dict, List, Mapping, Optional, Tuple
 
-from opencivil.core.sprache import T, meldung_von
+from opencivil.core.sprache import T, aufgezaehlt, meldung_von
 from opencivil.projekt.meldung import ProjektFehler
 from opencivil.projekt.uebergang_boden import VERBLEIB as BODEN_VERBLEIB
 from opencivil.projekt.uebergang_boden import boden_als_material
@@ -136,12 +136,62 @@ def balkensysteme_analytisch(roh: Any) -> Tuple[Any, List[str]]:
     return roh, []
 
 
+def streifen_und_momente(roh: Any) -> Tuple[Any, List[str]]:
+    """
+    Der Uebergang 4 → 5 (2026-12-18): Grundbruch und Setzung kennen den
+    Streifen (``form``), der Grundbruch das oertliche Abscheren
+    (``abscheren``) und je Kombination die Momente ``M_b`` und ``M_L``, aus
+    denen er b' und L' und das Kippen rechnet. Eine alte Datei bekommt, was
+    rechnet wie bisher -- das Rechteck, das allgemeine Abscheren und Momente
+    0 --, ausdruecklich, damit eine spaetere Vorgabe nichts daran aendert.
+    Fuer alle Grundbrueche der Datei ein Satz: b und L gelten, wie sie
+    dastehen, auch wo dort b' und L' von Hand stehen, wie es die Hilfe bis
+    dahin riet.
+    """
+    if not isinstance(roh, Mapping):
+        return roh, []
+    namen: List[str] = []
+    projekte = []
+    for projekt in roh.get("projekte", []):
+        if isinstance(projekt, Mapping):
+            projekt = dict(projekt)
+            if isinstance(projekt.get("grundbrueche"), list):
+                projekt["grundbrueche"] = [_grundbruch_mit_momenten(e, namen)
+                                           if isinstance(e, Mapping) else e
+                                           for e in projekt["grundbrueche"]]
+            if isinstance(projekt.get("setzungen"), list):
+                projekt["setzungen"] = [{**e, "form": "rechteck"} if isinstance(e, Mapping) else e
+                                        for e in projekt["setzungen"]]
+        projekte.append(projekt)
+    saetze = [T("{n:Grundbruch|Grundbrüche} {namen}: neu stehen je Kombination die Momente M_b "
+                "und M_L, auf 0 – aus ihnen rechnet das Werkzeug b' und L' und das Kippen. b "
+                "und L gelten, wie sie dastehen, auch wo dort von Hand b' und L' stehen.",
+                n=len(namen), namen=aufgezaehlt(namen))] if namen else []
+    return {**roh, "projekte": projekte}, saetze
+
+
+def _grundbruch_mit_momenten(eintrag: Mapping[str, Any], namen: List[str]) -> Dict[str, Any]:
+    """Ein Grundbruch als Rechteck, allgemein abgeschert, jede Kombination ohne Moment."""
+    neu = {**eintrag, "form": "rechteck", "abscheren": "allgemein"}
+    if isinstance(eintrag.get("kombinationen"), list):
+        neu["kombinationen"] = [{**k, "M_b": 0.0, "M_L": 0.0} if isinstance(k, Mapping) else k
+                                for k in eintrag["kombinationen"]]
+    name = eintrag.get("name")
+    kennung = eintrag.get("kennung")
+    if isinstance(name, str) and name.strip():
+        namen.append(T("«{name}»", name=name))
+    elif isinstance(kennung, str) and kennung:
+        namen.append(kennung)
+    return neu
+
+
 #: Die Uebergaenge, der erste von Datenfassung 0 nach 1.
 UEBERGAENGE: Tuple[Uebergang, ...] = (
     Uebergang(ohne_nummer),
     Uebergang(lager_die_sich_bewegen),
     Uebergang(balkensysteme_analytisch),
     Uebergang(boden_als_material, BODEN_VERBLEIB),
+    Uebergang(streifen_und_momente),
 )
 
 #: Die Datenfassung von heute -- so viele Uebergaenge gibt es.

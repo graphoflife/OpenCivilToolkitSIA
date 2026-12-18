@@ -8,8 +8,9 @@
  * beim schlaffen Fundament -- geht die Linie des Einflussfaktors J nach
  * unten, wie die Kurve E in Bild 8.1: welcher Teil der Pressung in welcher
  * Tiefe noch ankommt. Oben rechts der Grundriss L × B mit dem Punkt und dem
- * Schnitt (Bild 8.15). Das starre Fundament steht als Block da, die
- * schlaffe Last als Pressung allein.
+ * Schnitt (Bild 8.15) -- am Streifen ein Band, dessen Kanten gestrichelt
+ * weiterlaufen: er hat keine Länge, der Punkt liegt längs irgendwo. Das
+ * starre Fundament steht als Block da, die schlaffe Last als Pressung allein.
  *
  * Masse und Schichten kommen aus dem Eintrag, wie sie eingegeben sind; was
  * der Kern daraus macht -- die Lage des Punktes, J über die Tiefe, die
@@ -42,24 +43,38 @@ const GRUNDRISS = [118, 58];
 
 /** Der Grundriss L × B mit dem Punkt und dem Schnitt durch ihn, oben rechts. */
 function grundriss(s, d) {
-  const L = Math.max(s.L, 1e-3);
+  const streifen = s.form === 'streifen';
   const B = Math.max(s.B, 1e-3);
+  // Der Streifen hat keine Länge: gezeichnet ist ein Stück, viermal so lang wie breit.
+  const L = streifen ? 4 * B : Math.max(s.L, 1e-3);
   const k = Math.min(GRUNDRISS[0] / L, GRUNDRISS[1] / B);
   const [breite, hoehe] = [L * k, B * k];
   const x0 = BREITE - RAND - breite - 4;
   const y0 = RAND + 18;
+  const klasse = s.steifigkeit === 'starr' ? 'gb-fundament' : 'sz-lastflaeche';
+  const flaeche = svgEl('rect', {
+    x: x0.toFixed(1), y: y0.toFixed(1), width: breite.toFixed(1), height: hoehe.toFixed(1),
+    class: streifen ? `${klasse} sz-streifen` : klasse,
+  });
   const teile = [
     text(x0, y0 - 6, ['Grundriss'], { klasse: 'gb-zart' }),
-    svgEl('rect', {
-      x: x0.toFixed(1), y: y0.toFixed(1), width: breite.toFixed(1), height: hoehe.toFixed(1),
-      class: s.steifigkeit === 'starr' ? 'gb-fundament' : 'sz-lastflaeche',
-    }),
-    text(x0 + breite, y0 + hoehe + 14, [`L × B = ${zahl(s.L, 2)} × ${zahl(s.B, 2)} m`],
+    flaeche,
+    text(x0 + breite, y0 + hoehe + 14,
+      [streifen ? `B = ${zahl(s.B, 2)} m, L → ∞` : `L × B = ${zahl(s.L, 2)} × ${zahl(s.B, 2)} m`],
       { anker: 'end', klasse: 'gb-masstext' }),
   ];
+  if (streifen) {
+    // Nur die langen Kanten, und sie laufen an beiden Enden gestrichelt weiter.
+    teile.push(...[y0, y0 + hoehe].flatMap((y) => [
+      linie([[x0, y], [x0 + breite, y]], 'sz-streifenkante'),
+      linie([[x0 - 10, y], [x0, y]], 'gb-hilfslinie'),
+      linie([[x0 + breite, y], [x0 + breite + 10, y]], 'gb-hilfslinie'),
+    ]));
+  }
   if (d?.lage) {
-    // Längs L nach rechts, längs B von unten nach oben, ab der Ecke unten links.
-    const [x, y] = [x0 + d.lage[0] * k, y0 + hoehe - d.lage[1] * k];
+    // Längs L nach rechts, längs B von unten nach oben, ab der Ecke unten links;
+    // am Streifen liegt der Punkt längs irgendwo -- gezeichnet in der Mitte.
+    const [x, y] = [x0 + (d.lage[0] ?? L / 2) * k, y0 + hoehe - d.lage[1] * k];
     teile.push(
       linie([[x, y0 - 3], [x, y0 + hoehe + 3]], 'gb-hilfslinie'),
       svgEl('circle', { cx: x.toFixed(1), cy: y.toFixed(1), r: 3, class: 'sz-punkt' }),

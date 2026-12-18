@@ -44,4 +44,11 @@ SAETZE: Dict[str, str] = {
         "The [Boden:sg] of the layer – its M_E values apply to it",
     "je Schicht ein Boden aus den Materialien: seine M_E-Werte gelten für die Schicht":
         "per layer [Boden:a] from the [Material:pl]: its M_E values apply to the layer",
+    "Rechteck L × B, oder ein Streifen ohne Länge": "Rectangle L × B, or a strip without length",
+    (
+        "so lang, dass die Enden nicht zählen: ohne L, der Einflussfaktor der Eckformel mit a → ∞ "
+        "(Kap. 3.5)"):
+        (
+            "so long that the ends do not count: without L, the influence factor of the [Ecke:sg] "
+            "formula with a → ∞ (ch. 3.5)"),
 }

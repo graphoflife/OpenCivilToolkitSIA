@@ -1,6 +1,6 @@
 # Beispiel
 
-217 calculations carried out, 334 values determined.
+218 calculations carried out, 335 values determined.
 
 ## Derivation
 
@@ -2227,6 +2227,8 @@ $$
 \sigma_f = c \, N_c s_c d_c i_c g_c b_c + \sigma_{v,0} \, N_q s_q d_q i_q g_q b_q + \tfrac{1}{2} \gamma_G \, b \, N_{\gamma} s_{\gamma} d_{\gamma} i_{\gamma} g_{\gamma} b_{\gamma} \qquad N_{Rd} = \frac{\sigma_f \cdot b \cdot L}{\gamma_R}
 $$
 
+> **Note:** General shear. Under pad and strip footings, flexible slabs and construction works without sufficient stiffness, the book advises assuming local shear or calculating with a width of about b/2: there the soil can fail on both sides at once (ch. 9.2.7).
+
 #### Bearing capacity factors
 
 **Bearing capacity factor for the lateral surcharge** *(ch. 9.2.6)*
@@ -2478,6 +2480,14 @@ $$
 $$
 \alpha_{eff,GL,\text{Tragsicherheit}} = \frac{T_{Rd}}{T_{Ed}} = \frac{650.9\,\mathrm{kN}}{150\,\mathrm{kN}} = 4.34 \quad \Rightarrow \quad \text{satisfied}
 $$
+
+### Overturning of the foundation
+
+> **Assumption:** The combination applies to bearing capacity failure, sliding and overturning at once. For overturning it must be formed according to type 1 (SIA 260:2013, table 1): with values according to type 2, e.g. N with 1.35·G, the stabilising axial force would be too large.
+
+#### Overturning – Tragsicherheit
+
+Without a moment the load is centred → no verification.
 
 ### Settlement: Fundament Stütze
 
@@ -4915,6 +4925,10 @@ $$
 T_{Rd} = \frac{N_{Ed} \cdot \tan \delta_d}{\gamma_R}
 $$
 
+### Overturning
+
+Overturning is a limit state of type 1: the load must act so close to the centre of the foundation base that the joint opens at most up to the axis of the foundation. Its eccentricity is therefore at most the limit eccentricity, twice the kern radius.
+
 ### Settlement
 
 Under the load, the soil skeleton compresses. For each sublayer, what counts is the additional stress that still arrives at its depth from the contact pressure at the foundation base, and the M\_E value of its layer: whatever only reloads the soil to the level it has already carried, with the reloading modulus M'\_E; whatever goes beyond that, with the first-loading modulus M\_E. Below the lowest layer, the ground is taken as incompressible.
@@ -5477,6 +5491,9 @@ $$
 | :--- | :--- | ---: | ---: | ---: |
 | Bearing capacity failure | Tragsicherheit | $N_{Rd} = 2369.8\,\mathrm{kN}$ | $N_{Ed} = 1500.0\,\mathrm{kN}$ | $1.58$ |
 | Sliding | Tragsicherheit | $T_{Rd} = 650.9\,\mathrm{kN}$ | $T_{Ed} = 150.0\,\mathrm{kN}$ | $4.34$ |
+| Overturning of the foundation | Tragsicherheit | – | – | – |
+
+> **Note:** Overturning of the foundation – Tragsicherheit: Without a moment the load is centred → no verification.
 
 ### Fundament Stütze
 

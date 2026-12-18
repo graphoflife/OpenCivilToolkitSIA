@@ -9,7 +9,9 @@
  *
  * Die Masse kommen aus dem Eintrag, wie sie eingegeben sind; was der Kern
  * daraus macht -- der Umriss des Gleitkörpers, die Neigung der Last, die
- * Lage des Grundwassers --, aus der Lösung (opencivil/web/grundbruchdaten.py).
+ * Lage des Grundwassers, wo eine ausmittige Last steht und auf welcher
+ * wirksamen Breite b′ --, aus der Lösung (opencivil/web/grundbruchdaten.py).
+ * Positiv liegt die Ausmitte auf der Seite, zu der T zeigt.
  * Die Kräfte stehen im Verhältnis zueinander, nicht im Massstab der Längen:
  * die grösste ist immer gleich lang.
  */
@@ -80,9 +82,12 @@ function situationsbild(g, s, fall) {
   const gwY = gwTiefer ? grenze : -t1;
   const unten = Math.min(grenze, gwY) - 0.25 * b - 0.15;
 
-  // Die Kräfte: tief bei der Mitte der Sohle, N normal zu ihr nach unten, T
-  // in ihr nach links, R die Summe. Ihre Länge in px, nicht in m.
-  const mitte = [b / 2, (sohleL[1] + sohleR[1]) / 2];
+  // Die Kräfte: tief an der Sohle -- in ihrer Mitte, ausmittig um e_b zur
+  // Seite von T --, N normal zu ihr nach unten, T in ihr nach links, R die
+  // Summe. Ihre Länge in px, nicht in m.
+  const aufSohle = (X) => [X, sohleL[1] + (X / b) * (sohleR[1] - sohleL[1])];
+  const ausmitte = fall?.ausmitte || null;
+  const mitte = aufSohle(b / 2 - (ausmitte?.e_b ?? 0));
   const cosA = Math.cos(g.alpha * GRAD);
   const sinA = Math.sin(g.alpha * GRAD);
   let kraefte = null;
@@ -146,6 +151,17 @@ function situationsbild(g, s, fall) {
   // -- Fundament ------------------------------------------------------------
   const fundament = [[0, kopf], [b, kopf], sohleR, sohleL].map(px);
   zeichne(svgEl('path', { d: `${wegDurch(fundament)} Z`, class: 'gb-fundament' }));
+
+  // -- Ausmittig: die wirksame Breite an der Sohle, die Last in ihrer Mitte --
+  if (ausmitte && ausmitte.breite > 0) {
+    const von = mitte[0] - ausmitte.breite / 2;
+    const [a, e] = [px(aufSohle(von)), px(aufSohle(von + ausmitte.breite))];
+    const tiefer = ([x, y]) => [x, y + 14];
+    zeichne(
+      linie([a, e], 'gb-wirksam'),
+      mass(tiefer(a), tiefer(e), [ausmitte.zeichen, ' = ', zahl(ausmitte.breite, 2), ' m'], { bei: 0.5 }),
+    );
+  }
 
   // -- Masse: b über allem, t links am Fundament, t₁ rechts -----------------
   zeichne(
@@ -246,7 +262,7 @@ function situationsbild(g, s, fall) {
 function legendeVon(g, s, fall) {
   const kopf = fall ? fall.legende : textzeile(g.kombinationen.some((k) => k.aktiv !== false)
     ? t('Noch nicht gerechnet.') : t('Keine Kombination eingeschaltet – ohne Kräfte.'));
-  return legende([kopf, ...(s?.legende || [])]);
+  return legende([kopf, fall?.ausmitte?.legende, ...(s?.legende || [])].filter(Boolean));
 }
 
 /**

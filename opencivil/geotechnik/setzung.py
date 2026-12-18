@@ -37,6 +37,19 @@ Punkt K, 0.13 L und 0.13 B von einer Ecke (Bild 8.15) -- dort setzt sich die
 schlaffe Last so stark, wie sich das starre Fundament im Mittel setzt; beim
 schlaffen die Mitte, wo die Setzungsmulde am tiefsten ist.
 
+DER STREIFEN (:class:`~opencivil.geotechnik.fundamentform.Fundamentform`):
+L geht gegen unendlich. Die Rechtecke um den Punkt reichen dann längs nach
+beiden Seiten ins Unendliche, und J_E hat einen Grenzwert, a → ∞::
+
+    J_E,∞ = 1/(2π) · [arctan(b / z) + b z / (b² + z²)]
+    J     = 2 · [J_E,∞(y) + J_E,∞(B - y)]
+
+R wächst wie a: a b / (z R) geht gegen b / z, der Summand mit
+1 / (a² + z²) gegen null und a / R gegen eins. Unter der Mitte ist das die
+Formel der unendlich langen Streifenlast in Kap. 3.5, σ_z = q/π · (ε +
+sin ε). Der Punkt K liegt 0.13 B vom Rand, als Grenzfall des Rechtecks: so
+rechnet auch die Spalte L/B = ∞ der Tabelle 8.5 (tests/test_setzung.py).
+
 QUELLE:
 Lang, Huder, Amann, Puzrin: Bodenmechanik und Grundbau, 8. Aufl. 2007, Kap. 8
 «Setzungsberechnung»; der Abschnitt steht an jeder Formel, «Kap.» meint
@@ -68,6 +81,7 @@ from opencivil.core.vorgaben import SCHICHT, Feld, Gruppe
 from opencivil.core.wahl import Wahl
 from opencivil.core.wert import Wert, WertDef
 from opencivil.geotechnik.boden import Bodenwert
+from opencivil.geotechnik.fundamentform import Fundamentform
 from opencivil.material.basis import Baustoff
 
 #: Wo der kennzeichnende Punkt K liegt: 0.13 L und 0.13 B von einer Ecke (Bild 8.15).
@@ -76,6 +90,7 @@ K = 0.13
 #: Die Abschnitte des Buches, an den Formeln als Referenz.
 KAP_PRINZIP = "Kap. 8.2"
 KAP_EINFLUSSFAKTOR = "Kap. 3.7, Bild 3.15; Anhang, Tabelle A1"
+KAP_STREIFEN = "Kap. 3.5; Anhang, Tabelle A1"
 KAP_TABELLE = "Kap. 8.3, Tabelle 8.4"
 KAP_EINFLUSSTIEFE = "Kap. 8.4"
 KAP_WIEDERBELASTUNG = "Kap. 8.5"
@@ -117,7 +132,10 @@ class Steifigkeit(Wahl):
         return {Steifigkeit.STARR: "K", Steifigkeit.SCHLAFF: "M"}[self]
 
     def lage(self, L: float, B: float) -> Tuple[float, float]:
-        """Wo dieser Punkt liegt, von einer Ecke aus: längs L und längs B, in m."""
+        """
+        Wo dieser Punkt liegt, von einer Ecke aus: längs L und längs B, in m
+        -- am Streifen, L unendlich, längs L im Unendlichen.
+        """
         if self is Steifigkeit.STARR:
             return K * L, K * B
         return L / 2.0, B / 2.0
@@ -132,12 +150,15 @@ def einflussfaktor_ecke(a: float, b: float, z: float) -> float:
     """
     J_E unter einer Ecke der gleichmässig belasteten Rechteckfläche a × b, in
     der Tiefe z -- in m. In der Sohle ein Viertel: die vier Rechtecke um einen
-    Punkt tragen dort zusammen die ganze Pressung.
+    Punkt tragen dort zusammen die ganze Pressung. Ist ``a`` unendlich, sein
+    Grenzwert (Dateikopf, «Der Streifen»).
     """
     if a <= 0.0 or b <= 0.0:
         return 0.0
     if z <= 0.0:
         return 0.25
+    if math.isinf(a):
+        return (math.atan(b / z) + b * z / (b * b + z * z)) / (2.0 * math.pi)
     R = math.sqrt(a * a + b * b + z * z)
     return (math.atan(a * b / (z * R))
             + a * b * z / R * (1.0 / (a * a + z * z) + 1.0 / (b * b + z * z))) / (2.0 * math.pi)
@@ -147,9 +168,11 @@ def einflussfaktor(L: float, B: float, x: float, y: float, z: float) -> float:
     """
     J unter dem Punkt (x, y) der Fläche L × B, in der Tiefe z: die vier
     Rechtecke, die sich in ihm treffen. x längs L, y längs B, von einer Ecke
-    aus; alles in m.
+    aus; alles in m. Ist ``L`` unendlich, ein Streifen: längs reichen die
+    Rechtecke nach beiden Seiten ins Unendliche, und x zählt nicht.
     """
-    return sum(einflussfaktor_ecke(a, b, z) for a in (x, L - x) for b in (y, B - y))
+    laengs = (math.inf, math.inf) if math.isinf(L) else (x, L - x)
+    return sum(einflussfaktor_ecke(a, b, z) for a in laengs for b in (y, B - y))
 
 
 def einflusslinie(L: float, B: float, x: float, y: float, tiefe: float,
@@ -166,13 +189,20 @@ def einflusslinie(L: float, B: float, x: float, y: float, tiefe: float,
 # Das Fundament
 # ===========================================================================
 
+def _fundament(form: Fundamentform) -> Tuple[Feld, ...]:
+    """Die Seiten der Lastfläche -- am Streifen nur B: seine Länge ist unendlich."""
+    breite = Feld("B", "B", M, T("Breite des Fundaments"), 2, beschriftung=T("Breite"),
+                  schritt=0.1)
+    if form.streifen:
+        return (breite,)
+    return (breite,
+            Feld("L", "L", M, T("Länge des Fundaments"), 2, beschriftung=T("Länge"), schritt=0.1))
+
+
 #: Die Vorgaben der Setzung, je Kasten der Herleitung und Karte der Maske
 #: (:mod:`opencivil.core.vorgaben`).
 VORGABEN = (
-    Gruppe(T("Fundament"), lambda: (
-        Feld("B", "B", M, T("Breite des Fundaments"), 2, beschriftung=T("Breite"), schritt=0.1),
-        Feld("L", "L", M, T("Länge des Fundaments"), 2, beschriftung=T("Länge"), schritt=0.1),
-    )),
+    Gruppe(T("Fundament"), _fundament, nach=("form",)),
     Gruppe(T("Pressung in der Sohle"), lambda: (
         Feld("q_W", "q_W", KN_PRO_M2, T("Pressung aus Wiederbelastung"), 1, KAP_WIEDERBELASTUNG,
              beschriftung=T("Wiederbelastung"), schritt=5,
@@ -224,13 +254,15 @@ class Schicht:
 class Setzungsfundament(Rechenobjekt):
     """
     Ein Flachfundament auf geschichtetem Baugrund: die Eingaben als Vorgaben
-    im Rechenwerk. ``B`` und ``L`` sind die Seiten der Lastfläche; die
-    Schichten liegen von der Sohle an nach unten, z wird ab der Sohle gemessen.
+    im Rechenwerk. ``B`` und ``L`` sind die Seiten der Lastfläche -- ein
+    Streifen (``form``) liest L nicht; die Schichten liegen von der Sohle an
+    nach unten, z wird ab der Sohle gemessen.
     """
 
     WAS = T("Setzung")
 
     name: str
+    form: Fundamentform
     B: Groesse
     L: Groesse
     q_W: Groesse
@@ -365,7 +397,8 @@ class Setzung(Nachweis):
         basis = f"{fundament.id}.nachweis.setzung"
         self.d_grad: WertDef = grad_def(f"{basis}.erfuellungsgrad", r"\alpha_{eff,s}",
                                         T("Erfüllungsgrad Setzung"))
-        namen = ["B", "L", "q_W", "q_E", "s_zul", "dz"]
+        namen = (["B"] + ([] if fundament.form.streifen else ["L"])
+                 + ["q_W", "q_E", "s_zul", "dz"])
         for i in range(1, len(fundament.schichten) + 1):
             namen += [f"d_{i}", f"M_E_{i}", f"M_E_strich_{i}"]
         super().__init__(basis, ausgaben=[self.d_grad],
@@ -397,12 +430,18 @@ class Setzung(Nachweis):
 
     # -- Der Punkt und sein Einflussfaktor ----------------------------------
 
+    def _laenge(self, e: Eingaben) -> float:
+        """L in m -- am Streifen unendlich (Dateikopf, «Der Streifen»)."""
+        return math.inf if self.fundament.form.streifen else e["L"].groesse.si
+
     def _punkt(self, e: Eingaben, p: Protokoll) -> Tuple[float, float]:
         """Wo gerechnet wird -- K oder die Mitte --, mit der Formel für J darunter."""
         steifigkeit = self.fundament.steifigkeit
         starr = steifigkeit is Steifigkeit.STARR
         p.titel(T("Einflussfaktor unter dem Punkt K") if starr
                 else T("Einflussfaktor unter der Mitte"), ebene=3)
+        if self.fundament.form.streifen:
+            return self._punkt_am_streifen(e, p, steifigkeit)
         B, L = e["B"], e["L"]
         x_si, y_si = steifigkeit.lage(L.groesse.si, B.groesse.si)
         if starr:
@@ -436,12 +475,46 @@ class Setzung(Nachweis):
             name="Einflussfaktor der Rechtecklast")
         return x_si, y_si
 
+    def _punkt_am_streifen(self, e: Eingaben, p: Protokoll,
+                           steifigkeit: Steifigkeit) -> Tuple[float, float]:
+        """
+        Am Streifen nur die Lage quer, y -- längs liegt der Punkt überall
+        gleich --, und J als Grenzwert der Eckformel (Dateikopf).
+        """
+        B = e["B"]
+        x_si, y_si = steifigkeit.lage(math.inf, B.groesse.si)
+        if steifigkeit is Steifigkeit.STARR:
+            p.text(T("Starrer Streifen: gerechnet wird im kennzeichnenden Punkt K, 0.13 B vom "
+                     "Rand, wie am Rechteck, dessen Länge gegen unendlich geht."))
+            wer, referenz, vorlage = T("des Punktes K"), KAP_STEIFIGKEIT, r"0.13 \cdot @B"
+        else:
+            p.text(T("Schlaffer Streifen: gerechnet wird unter der Mitte, wo die Setzungsmulde "
+                     "am tiefsten ist."))
+            wer, referenz, vorlage = T("der Mitte"), "Kap. 8.10", r"\frac{@B}{2}"
+        werte = Zwischenwerte(self.id)
+        y = werte.wert("y", f"y_{steifigkeit.zeichen}", Groesse.aus_si(y_si, M), 2,
+                       T("Lage des Punktes längs {laengs}", laengs="B"))
+        p.formel(y, vorlage, {"B": B}, titel=T("Abstand {wer} vom Rand", wer=wer),
+                 referenz=referenz, name="Lage des Punktes quer zum Streifen")
+        p.ansatz(
+            r"\begin{aligned} \lim_{a \to \infty} \frac{a \, b}{z \, R} &= \frac{b}{z} \qquad"
+            r" \lim_{a \to \infty} \frac{a \, b \, z}{R \left(a^2 + z^2\right)} = 0 \qquad"
+            r" \lim_{a \to \infty} \frac{a \, b \, z}{R \left(b^2 + z^2\right)}"
+            r" = \frac{b \, z}{b^2 + z^2} \\"
+            r" J_{E,\infty}(b) &= \lim_{a \to \infty} J_E(a, b) = \frac{1}{2\pi} \left["
+            r"\arctan\frac{b}{z} + \frac{b \, z}{b^2 + z^2}\right] \\"
+            r" J &= 2 \left[J_{E,\infty}(y) + J_{E,\infty}(B - y)\right] \end{aligned}",
+            titel=T("Einflussfaktor des Streifens: die Eckformel, wenn die Länge a gegen unendlich "
+                    "geht – je Seite des Punktes zwei Rechtecke, nach beiden Richtungen längs"),
+            referenz=KAP_STREIFEN, name="Einflussfaktor der Streifenlast")
+        return x_si, y_si
+
     # -- Die Teilschichten --------------------------------------------------
 
     def _teilschichten(self, e: Eingaben, p: Protokoll, x: float, y: float) -> List[Teilschicht]:
         """Jede Schicht in gleich dicke Teilschichten, je eine Zeile der Tabelle."""
         f = self.fundament
-        L, B = e["L"].groesse.si, e["B"].groesse.si
+        L, B = self._laenge(e), e["B"].groesse.si
         q_W, q_E = e["q_W"].groesse.si, e["q_E"].groesse.si
         dz_max = e["dz"].groesse.si
         p.titel(T("Teilschichten"), ebene=3)
@@ -548,10 +621,13 @@ class Setzung(Nachweis):
 def angaben(fundament: Setzungsfundament, werte: Dict[str, Wert]) -> GleichungBlock:
     """
     Die Angaben über der Tabelle, aus den Werten der Lösung, wie sie gerechnet
-    wurden: die Lastfläche, die Pressungen und wo gerechnet wird.
+    wurden: die Lastfläche -- am Streifen B und das Wort --, die Pressungen
+    und wo gerechnet wird.
     """
     teile = [angabe(werte[fundament.id_von(n)]) for n in ("B", "L", "q_W", "q_E")
-             if fundament.id_von(n) in werte]
+             if n in fundament.definitionen and fundament.id_von(n) in werte]
+    if fundament.form.streifen:
+        teile.insert(1, als_text(fundament.form.beschriftung))
     teile.append(als_text(fundament.steifigkeit.fall))
     return GleichungBlock(latex=formeltext(teile, r" \qquad "), titel=T("Angaben zum Fundament"))
 

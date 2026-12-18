@@ -1,10 +1,10 @@
 ---
-erzeugt: 12c42fa3b0f1
+erzeugt: f2c5ea6c7a7a
 art: thema
 tags: [thema]
 ---
 > [!abstract] Setzung
-> 8 Formeln, in der Folge, in der gerechnet wird.
+> 10 Formeln, in der Folge, in der gerechnet wird.
 
 ## Was die Rechnung dazu sagt
 
@@ -20,6 +20,8 @@ Unter der Last drückt sich das Korngerüst des Bodens zusammen. Je Teilschicht 
 6. [[Setzung aus Erstbelastung]]
 7. [[Gesamtsetzung]]
 8. [[Erfüllungsgrad]]
+9. [[Lage des Punktes quer zum Streifen]]
+10. [[Einflussfaktor der Streifenlast]]
 
 <!-- Ab hier von Hand: bleibt beim Neuerzeugen erhalten -->
 
@@ -39,3 +41,7 @@ starr im kennzeichnenden Punkt K, schlaff unter der Mitte
 als unzusammendrückbar. Wie viel Zusatzspannung dort noch ankommt, steht unter
 der Tabelle: bei wenigen Prozent der Pressung ist die Einflusstiefe erreicht
 (Kap. 8.4); bei mehr fehlt vielleicht eine Schicht.
+
+Der Streifen ist ein Rechteck ohne Enden: sein Einflussfaktor ist der
+Grenzwert der Eckformel ([[Einflussfaktor der Streifenlast]]), und K liegt
+nur quer fest ([[Lage des Punktes quer zum Streifen]]).

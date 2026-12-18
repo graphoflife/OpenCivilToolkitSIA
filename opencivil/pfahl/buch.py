@@ -31,6 +31,7 @@ from bisect import bisect_right
 from typing import List, Sequence, Tuple
 
 from opencivil.core.sprache import T, normstelle
+from opencivil.geotechnik import tragfaehigkeit
 
 # Normstellen, keine Sätze: auch eingesetzt in eine Vorlage kommen ihre
 # Wörter («Kap.», «Bild») in der Sprache der Seite.
@@ -66,8 +67,9 @@ NC_WERTE: Tuple[float, ...] = (6.2, 6.6, 7.0, 7.3, 7.6, 7.8, 8.1, 8.35, 8.55, 8.
                                9.0, 9.0)
 
 # -- Kap. 9.2.7, 12.5: örtliches Abscheren -------------------------------------------
-#: Auf diesen Teil sinken φ und c, wenn der Boden am Fuss nur örtlich abschert.
-ABSCHEREN = 2.0 / 3.0
+#: Auf diesen Teil sinken φ und c, wenn der Boden am Fuss nur örtlich abschert -- derselbe
+#: wie unter einem Fundament, darum dort (:mod:`opencivil.geotechnik.tragfaehigkeit`).
+ABSCHEREN = tragfaehigkeit.ABSCHEREN
 
 # -- Kap. 12.8: die Federn nach Cassan, für Bohrpfähle --------------------------------
 #: Die Feder am Mantel, B ≈ 0.42 · E: Schubspannung je Setzung, in kN/m³ bei E in kN/m².
