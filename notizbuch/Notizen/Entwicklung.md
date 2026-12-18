@@ -54,7 +54,19 @@ dort denselben Grad, 1.484.
   `durchstanzen/nachweis.py`, für die Platte und das Fundament derselbe
   Satz; die Herleitung der App «Durchstanzen» bleibt Zeichen für Zeichen.
 - **«Kippen» heisst im Fundament eigens** (`zusammenhang="fundament"`):
-  im Lexikon ist [Kippen] das Biegedrillknicken.
+  im Lexikon ist [Kippen] das Biegedrillknicken. Der Kern der Sohle hat
+  den eigenen Begriff [Querschnittskern] (en kern, fr noyau central, it
+  nocciolo centrale d’inerzia), nicht [Kern], den Kern eines Gebäudes.
+- **Kippen nach Typ 1:** SIA 267:2013, 8.5.3.6 nennt das Kippen einen
+  Grenzzustand Typ 1, darum γ_G,inf = 0.90 (SIA 260:2013, Tabelle 1).
+  Die Lasten der Stütze nimmt der Nachweis, wie die Kombination sie gibt;
+  seine Herleitung sagt als Annahme, dass sie nach Typ 1 gehören – mit
+  N = 1.35·G nach Typ 2 wäre die haltende Normalkraft zu gross.
+- **Je Gebiet ein Modul** (nach der Durchsicht): `baugrund`, `biegung`,
+  `querkraft`, `durchstanzen`, `konstruktiv` und `gemeinsam`;
+  `nachweise.py` sagt nur noch, welche gelten. Vorher stand alles in
+  einer Datei von 1425 Zeilen. Die ganze Herleitung von 33 Rechnungen war
+  vorher und nachher Zeichen für Zeichen gleich, bis auf die Codestelle.
 
 ---
 
