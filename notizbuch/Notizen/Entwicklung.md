@@ -96,10 +96,11 @@ Auflast mit 14.4 kN/m und das Wasser mit 7.2 kN/m.
     an ihrem linken Ende; ihre Breite folgt aus der mitgelieferten Schrift,
     7.1 px je Zeichen.
   - Eine negative Zahl stand im Bild mit dem Bindestrich, «-174.0», in
-    allen elf Zeichnungen, die `zahl` aus `gb_skizze.js` nehmen –
-    Grundbruch, Setzung, Pfahl, Erdbeben, Durchstanzen, Böschung und
-    Erddruck. Jetzt mit dem Minus «−174.0», wie die übrigen Bilder, und
-    ohne Vorzeichen, wo sie auf null rundet.
+    allen neun Zeichnungen, die `zahl` aus `gb_skizze.js` nehmen –
+    Grundbruch, Setzung, Pfahl, Erdbeben, Durchstanzen und Erddruck
+    (die Meldung des Commits a95bd820 sagt «elf» und nennt die
+    Böschung: falsch gezählt). Jetzt mit dem Minus «−174.0», wie die
+    übrigen Bilder, und ohne Vorzeichen, wo sie auf null rundet.
 
 ---
 
