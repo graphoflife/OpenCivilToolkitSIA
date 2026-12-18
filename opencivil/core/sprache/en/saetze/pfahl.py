@@ -676,17 +676,18 @@ SAETZE: Dict[str, str] = {
     "Der Pfahl ist nicht gehalten: keine Bettung und keine Feder am Fuss.":
         "The [Pfahl:sg] is not restrained: no [Bettung:sg] and no spring at the toe.",
     (
-        "Der Pfahl steht im Boden wie ein Stab auf Federn. Längs halten ihn die Reibung am Mantel "
-        "und der Druck am Fuss, quer drückt er gegen den Boden neben sich. Wie stark die Federn "
-        "sind, folgt aus dem Verformungsmodul der Schichten: am Mantel und am Fuss nach Cassan, "
-        "quer nach der Norm. Die Federn am Kopf – wie weit er sich unter einer Last setzt, "
-        "verschiebt und dreht – braucht das Modell des Tragwerks darüber; sie gelten mit dem "
-        "charakteristischen Modul. Für die Schnittkräfte rechnet die Norm mit einem kleineren: in "
-        "weicherem Boden weicht der Pfahl weiter aus und biegt sich stärker."):
+        (
+            "Der Pfahl steht im Boden wie ein Stab auf Federn. Längs halten ihn die Reibung am "
+            "Mantel und der Druck am Fuss, quer drückt er gegen den Boden neben sich. Wie stark "
+            "die Federn sind, folgt aus dem Steifemodul der Schichten: am Mantel und am Fuss nach "
+            "Cassan, quer nach der Norm. Die Federn am Kopf – wie weit er sich unter einer Last "
+            "setzt, verschiebt und dreht – braucht das Modell des Tragwerks darüber; sie gelten "
+            "mit dem charakteristischen Modul. Für die Schnittkräfte rechnet die Norm mit einem "
+            "kleineren: in weicherem Boden weicht der Pfahl weiter aus und biegt sich stärker.")):
         (
             "The [Pfahl:sg] stands in the [Boden:sg] like [Stab:a] on springs. Axially it is held by the"
             " friction on the shaft and the pressure at the toe; laterally it presses against the "
-            "[Boden:sg] beside it. How stiff the springs are follows from the [Verformung:sg] modulus of"
+            "[Boden:sg] beside it. How stiff the springs are follows from the [Steifigkeit:sg] modulus of"
             " the layers: at the shaft and the toe according to Cassan, laterally according to the"
             " [Norm:sg]. The springs at the head – how far it settles, moves and rotates under "
             "[Last:a] – are needed by the model of the [Tragwerk:sg] above; they apply with the "
@@ -779,16 +780,17 @@ SAETZE: Dict[str, str] = {
     "Gebetteter Stab: längs die Setzung w, quer die Verschiebung y":
         "[Stab:Sg] on [Bettung:a]: axially the [Setzung:sg] w, laterally the [Verschiebung:sg] y",
     (
-        "Gelöst mit finiten Elementen: Knoten an jeder Grenze einer Schicht und bei t_red, "
-        "dazwischen gleich weit, längs mit linearem, quer mit kubischem Ansatz; die abgeminderte "
-        "Bettung wächst in jedem Element linear. Mit dem charakteristischen Verformungsmodul (SIA "
-        "267:2013, 5.3.2.8), unter einer Probelast von 1 MN am Kopf – das System ist linear, jede "
-        "Last gibt dieselbe Feder."):
+        (
+            "Gelöst mit finiten Elementen: Knoten an jeder Grenze einer Schicht und bei t_red, "
+            "dazwischen gleich weit, längs mit linearem, quer mit kubischem Ansatz; die "
+            "abgeminderte Bettung wächst in jedem Element linear. Mit dem charakteristischen "
+            "Steifemodul (SIA 267:2013, 5.3.2.8), unter einer Probelast von 1 MN am Kopf – das "
+            "System ist linear, jede Last gibt dieselbe Feder.")):
         (
             "Solved with finite elements: [Knoten:pl] at every layer boundary and at t_red, "
             "equally spaced in between, with linear shape functions axially and cubic ones "
             "laterally; the reduced [Bettung:sg] grows linearly in each element. With the "
-            "characteristic [Verformung:sg] modulus (SIA 267:2013, 5.3.2.8), under a test "
+            "characteristic [Steifigkeit:sg] modulus (SIA 267:2013, 5.3.2.8), under a test "
             "[Last:sg] of 1 MN at the head – the system is linear, every [Last:sg] gives the same "
             "spring."),
     "H_Ed ist negativ: der Widerstand quer gilt in beide Richtungen, es zählt der Betrag.":
@@ -928,9 +930,9 @@ SAETZE: Dict[str, str] = {
     "Umfang des Pfahls": "Perimeter of the [Pfahl:sg]",
     "Verformungen und Schnittkräfte je Kombination":
         "[Verformung:Pl] and [Schnittgrösse:pl] per combination",
-    "Verformungsmodul der Tragsicherheit: hier führt zu wenig Steifigkeit zum Versagen":
+    "Steifemodul der Tragsicherheit: hier führt zu wenig Steifigkeit zum Versagen":
         (
-            "[Verformung:Sg] modulus for [Tragsicherheit:sg]: here too little [Steifigkeit:sg] "
+            "[Steifigkeit:Sg] modulus for [Tragsicherheit:sg]: here too little [Steifigkeit:sg] "
             "leads to [Bruch:sg]"),
     "Verschiebung des eingespannten Kopfs unter H = 1 MN":
         "[Verschiebung:Sg] of the fixed head under H = 1 MN",

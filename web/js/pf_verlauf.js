@@ -13,7 +13,7 @@
  *
  * Gerechnet wird nichts: die Werte kommen fertig aus dem Kern
  * (opencivil/web/pfahldaten.py), mit dem Bemessungswert des
- * Verformungsmoduls, wie die Legende sagt -- je Grösse mit Zeichen,
+ * Steifemoduls, wie die Legende sagt -- je Grösse mit Zeichen,
  * Einheit, Stellen und Grenze. Kurve und Farbe zeichnen alle Verläufe
  * gleich (achsen.js).
  */

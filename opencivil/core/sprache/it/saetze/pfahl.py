@@ -783,16 +783,17 @@ SAETZE: Dict[str, str] = {
             "[Stab:Sg] su [Bettung:un]: in senso assiale [Setzung:il] w, in senso trasversale "
             "[Verschiebung:il] y"),
     (
-        "Gelöst mit finiten Elementen: Knoten an jeder Grenze einer Schicht und bei t_red, "
-        "dazwischen gleich weit, längs mit linearem, quer mit kubischem Ansatz; die abgeminderte "
-        "Bettung wächst in jedem Element linear. Mit dem charakteristischen Verformungsmodul (SIA "
-        "267:2013, 5.3.2.8), unter einer Probelast von 1 MN am Kopf – das System ist linear, jede "
-        "Last gibt dieselbe Feder."):
+        (
+            "Gelöst mit finiten Elementen: Knoten an jeder Grenze einer Schicht und bei t_red, "
+            "dazwischen gleich weit, längs mit linearem, quer mit kubischem Ansatz; die "
+            "abgeminderte Bettung wächst in jedem Element linear. Mit dem charakteristischen "
+            "Steifemodul (SIA 267:2013, 5.3.2.8), unter einer Probelast von 1 MN am Kopf – das "
+            "System ist linear, jede Last gibt dieselbe Feder.")):
         (
             "Risolto con elementi finiti: [Knoten:pl] a ogni limite di strato e a t_red, "
             "equidistanti nel mezzo, con funzioni di forma lineari in senso assiale e cubiche in "
             "senso trasversale; la [Bettung:sg] ridotta cresce linearmente in ogni elemento. Con "
-            "il modulo di [Verformung:sg] caratteristico (SIA 267:2013, 5.3.2.8), sotto [Last:un] "
+            "il modulo di [Steifigkeit:sg] caratteristico (SIA 267:2013, 5.3.2.8), sotto [Last:un] "
             "di prova di 1 MN in testa – il sistema è lineare, ogni [Last:sg] dà la stessa molla."),
     "H_Ed ist negativ: der Widerstand quer gilt in beide Richtungen, es zählt der Betrag.":
         (
@@ -930,9 +931,9 @@ SAETZE: Dict[str, str] = {
     "Umfang des Pfahls": "Perimetro [Pfahl:del]",
     "Verformungen und Schnittkräfte je Kombination":
         "[Verformung:Pl] e [Schnittgrösse:pl] per combinazione",
-    "Verformungsmodul der Tragsicherheit: hier führt zu wenig Steifigkeit zum Versagen":
+    "Steifemodul der Tragsicherheit: hier führt zu wenig Steifigkeit zum Versagen":
         (
-            "Modulo di [Verformung:sg] per la [Tragsicherheit:sg]: qui una [Steifigkeit:sg] troppo"
+            "Modulo di [Steifigkeit:sg] per la [Tragsicherheit:sg]: qui una [Steifigkeit:sg] troppo"
             " bassa porta [Bruch:al]"),
     "Verschiebung des eingespannten Kopfs unter H = 1 MN":
         "[Verschiebung:Sg] della testa incastrata sotto H = 1 MN",
@@ -991,17 +992,18 @@ SAETZE: Dict[str, str] = {
             " per impostazione, non verificato [Norm:nel]. [Pfahl:Un] a trazione deve portare "
             "[Zugkraft:il] su tutta la sua lunghezza (SIA 267:2013, 9.5.3.4.2)."),
     (
-        "Der Pfahl steht im Boden wie ein Stab auf Federn. Längs halten ihn die Reibung am Mantel "
-        "und der Druck am Fuss, quer drückt er gegen den Boden neben sich. Wie stark die Federn "
-        "sind, folgt aus dem Verformungsmodul der Schichten: am Mantel und am Fuss nach Cassan, "
-        "quer nach der Norm. Die Federn am Kopf – wie weit er sich unter einer Last setzt, "
-        "verschiebt und dreht – braucht das Modell des Tragwerks darüber; sie gelten mit dem "
-        "charakteristischen Modul. Für die Schnittkräfte rechnet die Norm mit einem kleineren: in "
-        "weicherem Boden weicht der Pfahl weiter aus und biegt sich stärker."):
+        (
+            "Der Pfahl steht im Boden wie ein Stab auf Federn. Längs halten ihn die Reibung am "
+            "Mantel und der Druck am Fuss, quer drückt er gegen den Boden neben sich. Wie stark "
+            "die Federn sind, folgt aus dem Steifemodul der Schichten: am Mantel und am Fuss nach "
+            "Cassan, quer nach der Norm. Die Federn am Kopf – wie weit er sich unter einer Last "
+            "setzt, verschiebt und dreht – braucht das Modell des Tragwerks darüber; sie gelten "
+            "mit dem charakteristischen Modul. Für die Schnittkräfte rechnet die Norm mit einem "
+            "kleineren: in weicherem Boden weicht der Pfahl weiter aus und biegt sich stärker.")):
         (
             "[Pfahl:Il] sta nel terreno come [Stab:un] su molle. In senso assiale lo trattengono "
             "l’attrito sul fusto e la pressione al piede; in senso trasversale preme contro il "
-            "terreno accanto. La rigidità delle molle deriva dal modulo di [Verformung:sg] degli "
+            "terreno accanto. La rigidità delle molle deriva dal modulo di [Steifigkeit:sg] degli "
             "strati: al fusto e al piede secondo Cassan, in senso trasversale secondo [Norm:il]. "
             "Le molle in testa – quanto essa cede, si sposta e ruota sotto [Last:un] – servono "
             "alla modellazione [Tragwerk:del] soprastante; valgono con il modulo caratteristico. "
