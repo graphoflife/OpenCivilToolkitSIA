@@ -44210,13 +44210,13 @@ $$
 **Erdwiderstand waagrecht** *(SIA 267:2013, 5.3.5.5 bis 5.3.5.7, Gl. (13), (14))*
 
 $$
-R_{h,d} = \frac{E_{ph,k}}{\gamma_M} = \frac{230.6\,\mathrm{kN}/\mathrm{m}}{1.4} = 164.7\,\mathrm{kN}/\mathrm{m}
+R_{h,d} = \frac{E_{ph,G,k}}{\gamma_M} = \frac{230.6\,\mathrm{kN}/\mathrm{m}}{1.4} = 164.7\,\mathrm{kN}/\mathrm{m}
 $$
 
 **Erdwiderstand lotrecht** *(SIA 267:2013, 5.3.5.5 bis 5.3.5.7, Gl. (13), (14))*
 
 $$
-R_{v,d} = \frac{E_{pv,k}}{\gamma_M} = \frac{-57.5\,\mathrm{kN}/\mathrm{m}}{1.4} = -41.1\,\mathrm{kN}/\mathrm{m}
+R_{v,d} = \frac{E_{pv,G,k}}{\gamma_M} = \frac{-57.5\,\mathrm{kN}/\mathrm{m}}{1.4} = -41.1\,\mathrm{kN}/\mathrm{m}
 $$
 
 Die veränderliche Auflast zählt im Erdwiderstand nicht: sie wirkt günstig und liegt nicht immer – nach Vorgabe, nicht nachgeschlagen.
@@ -49354,7 +49354,7 @@ $$
 **Erdwiderstand waagrecht** *(SIA 267:2013, 5.3.5.5 bis 5.3.5.7, Gl. (13), (14))*
 
 $$
-R_{h,d} = \frac{E_{ph,k}}{\gamma_M}
+R_{h,d} = \frac{E_{ph,G,k}}{\gamma_M}
 $$
 
 ### Erdbeben

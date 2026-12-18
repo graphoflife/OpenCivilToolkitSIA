@@ -51,6 +51,13 @@ const PFEIL = 74;
 const FARBEN = 6;
 /** So viele Zeichen hat eine Zeile, wo ein Satz im Bild steht. */
 const ZEILE = 34;
+/**
+ * So breit steht ein Zeichen im Bild, in px: die Schrift ist JetBrains Mono,
+ * mit der Seite geliefert, jedes Zeichen gleich breit -- bei 13 px im Browser
+ * gemessen 7.09, im Index (10 px) 5.45.
+ */
+const ZEICHEN = 7.1;
+const ZEICHEN_INDEX = 5.5;
 const GRAD = Math.PI / 180;
 
 // ===========================================================================
@@ -291,12 +298,19 @@ function situationsbild(e, d, mitKeil) {
   }
 
   // -- Die Schichten beschriftet, am rechten Rand ---------------------------
+  // Jede Zeile steht ganz unter dem Gelände: steigt es an, liegt es am linken
+  // Ende einer Zeile tiefer als am Rand -- dort misst sie ihren Platz. Bis
+  // 2026-12-18 galt der Rand allein, und der Anfang der Zeilen stand in der Luft.
+  const xBei = (p) => m.xMin + (p - m.x0) / m.k;
+  const breite = (teile) => [].concat(teile).reduce((summe, teil) => summe
+    + (typeof teil === 'object' ? teil.unten.length * ZEICHEN_INDEX : teil.length * ZEICHEN), 0);
   schichten.forEach(({ schicht, z_o: zo, z_u: zu }, i) => {
-    const oben = py(Math.max(i ? zo : m.zOben, m.gelaende(m.xEnde), m.zOben));
-    const dicke = py(Math.min(zu, m.H)) - oben;
-    const zeilen = dicke >= 50
-      ? [[schicht.name], [`d = ${zahl(schicht.d, 2)} ${einheit('H')}`], bodenzeile(schicht)]
-      : dicke >= 36 ? [[schicht.name], bodenzeile(schicht)] : dicke >= 18 ? [[schicht.name]] : [];
+    const lage = (zeilen) => Math.max(py(Math.max(i ? zo : m.zOben, m.gelaende(m.xEnde), m.zOben)),
+      ...zeilen.map((teile, j) => py(m.gelaende(xBei(m.rechts - 6 - breite(teile)))) - 14 * j));
+    const alle = [[schicht.name], [`d = ${zahl(schicht.d, 2)} ${einheit('H')}`], bodenzeile(schicht)];
+    const dicke = py(Math.min(zu, m.H)) - lage(alle);
+    const zeilen = dicke >= 50 ? alle : dicke >= 36 ? [alle[0], alle[2]] : dicke >= 18 ? [alle[0]] : [];
+    const oben = lage(zeilen);
     zeilen.forEach((teile, j) => zeichne(text(m.rechts - 6, oben + 16 + 14 * j, teile,
       { anker: 'end', klasse: j ? 'gb-zart' : 'sz-name' })));
   });

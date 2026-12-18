@@ -4120,13 +4120,13 @@ $$
 **Passive earth pressure, horizontal** *(SIA 267:2013, 5.3.5.5 to 5.3.5.7, eq. (13), (14))*
 
 $$
-R_{h,d} = \frac{E_{ph,k}}{\gamma_M} = \frac{230.3\,\mathrm{kN}/\mathrm{m}}{1.4} = 164.5\,\mathrm{kN}/\mathrm{m}
+R_{h,d} = \frac{E_{ph,G,k}}{\gamma_M} = \frac{230.3\,\mathrm{kN}/\mathrm{m}}{1.4} = 164.5\,\mathrm{kN}/\mathrm{m}
 $$
 
 **Passive earth pressure, vertical** *(SIA 267:2013, 5.3.5.5 to 5.3.5.7, eq. (13), (14))*
 
 $$
-R_{v,d} = \frac{E_{pv,k}}{\gamma_M} = \frac{-74.8\,\mathrm{kN}/\mathrm{m}}{1.4} = -53.4\,\mathrm{kN}/\mathrm{m}
+R_{v,d} = \frac{E_{pv,G,k}}{\gamma_M} = \frac{-74.8\,\mathrm{kN}/\mathrm{m}}{1.4} = -53.4\,\mathrm{kN}/\mathrm{m}
 $$
 
 The variable surcharge does not count in the passive earth pressure: it acts favourably and is not always present – by default, not looked up.
@@ -5816,7 +5816,7 @@ $$
 **Passive earth pressure, horizontal** *(SIA 267:2013, 5.3.5.5 to 5.3.5.7, eq. (13), (14))*
 
 $$
-R_{h,d} = \frac{E_{ph,k}}{\gamma_M}
+R_{h,d} = \frac{E_{ph,G,k}}{\gamma_M}
 $$
 
 ### Earthquake

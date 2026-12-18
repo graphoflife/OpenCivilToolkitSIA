@@ -463,7 +463,10 @@ def _bemessung(p: Protokoll, befund: Befund, werte: Zwischenwerte) -> None:
         for richtung, k_wert, d_wert in (("h", k.boden.h, d.boden.h), ("v", k.boden.v, d.boden.v)):
             p.formel(kraft(f"R_{richtung}d", rf"R_{{{richtung},d}}", d_wert),
                      r"\frac{@E}{@gamma}",
-                     {"E": kraft(f"E_p{richtung}k", rf"E_{{p{richtung},k}}", k_wert),
+                     # Der Boden mit der ständigen Auflast, wie E_G beim aktiven: E_ph,k
+                     # allein hiesse in der Zeichnung der Erdwiderstand mit der
+                     # veränderlichen Auflast (bis 2026-12-18 hiessen beide so).
+                     {"E": kraft(f"E_p{richtung}Gk", rf"E_{{p{richtung},G,k}}", k_wert),
                       "gamma": gamma_m},
                      titel=T("Erdwiderstand waagrecht") if richtung == "h" else
                      T("Erdwiderstand lotrecht"),

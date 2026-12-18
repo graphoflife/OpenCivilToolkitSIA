@@ -81,7 +81,20 @@ Auflast mit 14.4 kN/m und das Wasser mit 7.2 kN/m.
   Verschiebung) und SIA 260:2013, Tabelle 1 (1.35 und 0.70 für den
   Erddruck, 1.20 und 0.90 für das Wasser, Fussnote 4 zum Erdwiderstand),
   beide am Seitenbild nachgeschlagen.
-- **Nicht im Browser geprüft:** die Seite prüft der Benutzer.
+- **Im Browser geprüft**, nach dem Merge: aktiv, erhöht aktiv, Ruhedruck
+  und passiv an der Kellerwand mit Wasser und zwei Schichten, der Keil an
+  und aus, geneigte Wand und geneigtes Gelände, eine Wand ohne Schicht.
+  Danach behoben:
+  - Beim Erdwiderstand hiess in der Herleitung der Anteil des Bodens mit
+    der ständigen Auflast E_ph,k (an der passiven Kellerwand 453.8 kN/m),
+    in der Zeichnung aber der Erdwiderstand mit der veränderlichen Auflast
+    (612.9 kN/m). Der Anteil heisst jetzt E_ph,G,k, wie E_h,G,k beim
+    aktiven.
+  - Stieg das Gelände an, stand der Anfang der Beschriftung der obersten
+    Schicht über dem Gelände in der Luft: die Zeilen massen ihren Platz am
+    rechten Rand, wo das Gelände am höchsten ist. Jetzt misst jede Zeile
+    an ihrem linken Ende; ihre Breite folgt aus der mitgelieferten Schrift,
+    7.1 px je Zeichen.
 
 ---
 

@@ -413,7 +413,7 @@
     "opencivil/erdbeben/kragarm.py": "29b03744dcdc",
     "opencivil/erdbeben/standort.py": "ae9384723669",
     "opencivil/erddruck/__init__.py": "e9e547400c89",
-    "opencivil/erddruck/herleitung.py": "75abcb072b33",
+    "opencivil/erddruck/herleitung.py": "a2d896c5065f",
     "opencivil/erddruck/hilfe.py": "242595f4bb7a",
     "opencivil/erddruck/wand.py": "0800f42c0ec4",
     "opencivil/erddruck/werk.py": "5ff8a430fd12",

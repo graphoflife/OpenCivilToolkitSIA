@@ -4120,13 +4120,13 @@ $$
 **Butée, horizontale** *(SIA 267:2013, 5.3.5.5 à 5.3.5.7, éq. (13), (14))*
 
 $$
-R_{h,d} = \frac{E_{ph,k}}{\gamma_M} = \frac{230.3\,\mathrm{kN}/\mathrm{m}}{1.4} = 164.5\,\mathrm{kN}/\mathrm{m}
+R_{h,d} = \frac{E_{ph,G,k}}{\gamma_M} = \frac{230.3\,\mathrm{kN}/\mathrm{m}}{1.4} = 164.5\,\mathrm{kN}/\mathrm{m}
 $$
 
 **Butée, verticale** *(SIA 267:2013, 5.3.5.5 à 5.3.5.7, éq. (13), (14))*
 
 $$
-R_{v,d} = \frac{E_{pv,k}}{\gamma_M} = \frac{-74.8\,\mathrm{kN}/\mathrm{m}}{1.4} = -53.4\,\mathrm{kN}/\mathrm{m}
+R_{v,d} = \frac{E_{pv,G,k}}{\gamma_M} = \frac{-74.8\,\mathrm{kN}/\mathrm{m}}{1.4} = -53.4\,\mathrm{kN}/\mathrm{m}
 $$
 
 La surcharge variable ne compte pas dans la butée : elle agit favorablement et n’est pas toujours présente – par défaut, non vérifié dans la norme.
@@ -5816,7 +5816,7 @@ $$
 **Butée, horizontale** *(SIA 267:2013, 5.3.5.5 à 5.3.5.7, éq. (13), (14))*
 
 $$
-R_{h,d} = \frac{E_{ph,k}}{\gamma_M}
+R_{h,d} = \frac{E_{ph,G,k}}{\gamma_M}
 $$
 
 ### Séisme

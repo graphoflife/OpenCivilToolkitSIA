@@ -1,5 +1,5 @@
 ---
-erzeugt: ae194a7e39ae
+erzeugt: e352c8ff8197
 art: formel
 tags: [formel]
 normstelle: "SIA 267:2013, 5.3.5.5 bis 5.3.5.7, Gl. (13), (14)"
@@ -10,14 +10,14 @@ normstelle: "SIA 267:2013, 5.3.5.5 bis 5.3.5.7, Gl. (13), (14)"
 *In der Herleitung: «Erdwiderstand waagrecht»*
 
 $$
-R_{h,d} = \frac{E_{ph,k}}{\gamma_M}
+R_{h,d} = \frac{E_{ph,G,k}}{\gamma_M}
 $$
 
 ## Grössen
 
 | Zeichen | Bedeutung | Einheit | Woher |
 | --- | --- | --- | --- |
-| $E_{ph,k}$ | – | kN/m | Zwischenwert |
+| $E_{ph,G,k}$ | – | kN/m | Zwischenwert |
 | $\gamma_M$ | – | – | Zwischenwert |
 
 ## Beispiel
@@ -25,7 +25,7 @@ $$
 Mit den Zahlen aus dem Beispielprojekt:
 
 $$
-R_{h,d} = \frac{E_{ph,k}}{\gamma_M} = \frac{230.3\,\mathrm{kN}/\mathrm{m}}{1.4} = 164.5\,\mathrm{kN}/\mathrm{m}
+R_{h,d} = \frac{E_{ph,G,k}}{\gamma_M} = \frac{230.3\,\mathrm{kN}/\mathrm{m}}{1.4} = 164.5\,\mathrm{kN}/\mathrm{m}
 $$
 
 ## Im Code
