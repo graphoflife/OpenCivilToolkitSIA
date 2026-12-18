@@ -171,7 +171,7 @@ def _schnitte(g: Geometrie, befund: Fundamentbefund, d_P: float) -> Dict[str, An
         "durchstanzen": [], "platte": None, "platte_x": [],
     }
     if not g.streifen:
-        heraus["durchstanzen"] = [[list(p) for p in s.polygon]
+        heraus["durchstanzen"] = [_punkte(s.polygon)
                                   for s in schnitte.rundschnitte(g, bew.d_mittel)]
     if g.form is Form.VERTIEFUNG and d_P > 0.0:
         if g.streifen:
@@ -180,8 +180,13 @@ def _schnitte(g: Geometrie, befund: Fundamentbefund, d_P: float) -> Dict[str, An
         else:
             kandidat = schnitte.schnitt_in_der_platte(g, d_P)
             if kandidat is not None:
-                heraus["platte"] = [list(p) for p in kandidat.umschlossen]
+                heraus["platte"] = _punkte(kandidat.umschlossen)
     return heraus
+
+
+def _punkte(polygon) -> List[List[float]]:
+    """Die Ecken eines Schnitts, auf den Zehntelmillimeter -- fürs Bild genug."""
+    return [[round(x, 4), round(y, 4)] for x, y in polygon]
 
 
 # ===========================================================================
@@ -207,8 +212,9 @@ def _faelle(befund: Fundamentbefund, streifen: bool) -> List[Dict[str, Any]]:
     """
     Je Kombination und Gewicht: Name, die Kräfte an der Sohle in kN und
     kNm -- am Streifen je Meter --, die Pressung längs x, die gedrückte
-    Fläche und die Pressung an den Ecken der Sohle. Ohne Gleichgewicht --
-    die Resultierende ausserhalb der Sohle -- keine Pressung.
+    Fläche und je Ecke der Sohle x, y und die Pressung dort, null, wo die
+    Fuge klafft. Ohne Gleichgewicht -- die Resultierende ausserhalb der
+    Sohle -- keine Pressung.
     """
     heraus = []
     for fall in befund.faelle:
@@ -221,7 +227,8 @@ def _faelle(befund: Fundamentbefund, streifen: bool) -> List[Dict[str, Any]]:
                 "N": s.N / 1e3, "M_x": s.M_x / 1e3, "M_y": s.M_y / 1e3,
                 "verlauf": _verlauf(p) if p is not None else [],
                 "gedrueckt": [list(q) for q in p.gedrueckt()] if p is not None else [],
-                "ecken": [e / 1e3 for e in p.ecken] if p is not None else [],
+                "ecken": ([[x, y, p.sigma(x, y) / 1e3] for x, y in p.sohle]
+                          if p is not None else []),
                 "groesste": p.maximum / 1e3 if p is not None else None,
                 "legende": _fallzeile(fall.name, faktor.beschriftung, s.N, p, streifen),
             })
@@ -242,12 +249,22 @@ def _fallzeile(name: str, faktor: str, N: float, p: Optional[Pressung],
 
 
 def _legende(g: Geometrie, befund: Fundamentbefund) -> List[list]:
-    """Die Zeilen, die für jede Kombination gelten: was die Schnitte zeigen und die Länge."""
+    """
+    Die Zeilen, die für jede Kombination gelten: was die Schnitte zeigen,
+    beim Anzug auch die auf der Schräge, in der Bodenplatte ihr Schnitt,
+    am Streifen die Länge.
+    """
     zeilen = [zeile(T("Gestrichelt die Schnitte der Biegung, strichpunktiert die der Querkraft; "
                       "die Pressung mit dem Gewicht von Fundament und Auflast."))]
     if not g.streifen:
-        zeilen.append(zeile(T("Im Grundriss die Nachweisschnitte des Durchstanzens, d_v/2 um die "
-                              "Stütze.")))
+        zeilen.append(zeile(T("Im Grundriss die Nachweisschnitte des Durchstanzens, der erste d_v/2 "
+                              "um die Stütze.")))
+    if g.form is Form.ANZUG:
+        zeilen.append(zeile(T("Auf der Schräge wird weiter geschnitten: im Schnitt kurze Striche an "
+                              "ihr, im Grundriss zart die weiteren Nachweisschnitte.")))
+    if g.form is Form.VERTIEFUNG:
+        zeilen.append(zeile(T("In der Bodenplatte ihr Schnitt, 0.5·d_v innerhalb der Vertiefung, wo "
+                              "die Platte einspringt.")))
     if g.streifen:
         zeilen.append(zeile(T("Streifen, senkrecht zum Schnitt unendlich lang: Kräfte und "
                               "Pressung je Meter.")))

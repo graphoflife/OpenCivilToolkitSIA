@@ -419,6 +419,10 @@ class EinzelfundamentEintrag(Fundamenteintrag):
         """Was ein gebundener Eintrag sagt, den jemand ändern will: wo es geht."""
         return T("gehört zum Einzelfundament «{name}» – dort ändern", name=self.name)
 
+    def marke(self) -> str:
+        """Woher ein gebundener Eintrag kommt, kurz -- an ihm in der Liste der Seite."""
+        return T("aus Einzelfundament «{name}»", name=self.name)
+
     def herkunft(self) -> str:
         """Der erste Satz der Herleitung eines gebundenen Eintrags: woher er kommt."""
         return T("Gehört zum Einzelfundament «{name}»: entsteht bei jeder Rechnung neu aus ihm "
@@ -459,6 +463,10 @@ class StreifenfundamentEintrag(Fundamenteintrag):
     def gehoert(self) -> str:
         """Was ein gebundener Eintrag sagt, den jemand ändern will: wo es geht."""
         return T("gehört zum Streifenfundament «{name}» – dort ändern", name=self.name)
+
+    def marke(self) -> str:
+        """Woher ein gebundener Eintrag kommt, kurz -- an ihm in der Liste der Seite."""
+        return T("aus Streifenfundament «{name}»", name=self.name)
 
     def herkunft(self) -> str:
         """Der erste Satz der Herleitung eines gebundenen Eintrags: woher er kommt."""

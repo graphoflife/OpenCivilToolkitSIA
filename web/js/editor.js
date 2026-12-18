@@ -16,7 +16,7 @@ import { gewaehlt } from './apps.js';
 import { el, ersetzen } from './dom.js';
 import { fensterZeigen } from './fenster.js';
 import { t } from './sprache.js';
-import { zustand } from './zustand.js';
+import { gebundenVon, zustand } from './zustand.js';
 
 /**
  * Zeichnet die mittlere Tafel: den Editor des gewählten Bestandteils und,
@@ -24,8 +24,12 @@ import { zustand } from './zustand.js';
  */
 export function editorZeichnen(behaelter, titelKnoten, hinweisKnoten, fensterGrund) {
   const auswahl = gewaehlt();
-  fensterZeigen(fensterGrund, auswahl && zustand.fenster
-    ? auswahl.app.fenster?.(auswahl.eintrag, zustand.fenster) : null);
+  const karte = auswahl && zustand.fenster
+    ? auswahl.app.fenster?.(auswahl.eintrag, zustand.fenster) : null;
+  // Das Fenster eines gebundenen Eintrags zeigt, ändert aber nicht -- wie
+  // seine Eingaben (`mitHinweis` in apps.js).
+  if (karte && gebundenVon(auswahl.eintrag.kennung)) karte.classList.add('ist-gebunden');
+  fensterZeigen(fensterGrund, karte);
 
   if (auswahl) {
     const { app, eintrag } = auswahl;

@@ -1,7 +1,7 @@
 /**
  * apps.js -- die Apps der linken Tafel, je eine Zeile.
  *
- * Eine App hat links einen Knopf: die Materialien, die dreizehn Bauteilarten
+ * Eine App hat links einen Knopf: die Materialien, die fünfzehn Bauteilarten
  * (ARTEN, arten.js) und Python. Was Baum, Editor und rechte Tafel von ihr
  * wissen müssen, steht in ihrer Zeile: ihre Liste im Projekt und die Gruppen
  * unter dem Knopf, wie ein Eintrag heisst und was rechts in ihm steht, wie er
@@ -12,6 +12,12 @@
  * Bis 2026-10-18 liefen Material und Python als Sonderwege durch baum.js,
  * editor.js, zustand.js und app.js, und was eine Bauteilart im Baum und im
  * Editor ausmacht, stand in sieben Tabellen.
+ *
+ * GEBUNDENE EINTRÄGE (seit 2026-12-18): ein Fundament bindet einen
+ * Grundbruch und Setzungen. Sie stehen in der Liste ihrer App hinter den
+ * eigenen, aus der letzten Lösung (`gebundeneIn`, zustand.js), mit einem
+ * Hinweis über den Eingaben, woher sie kommen, und gesperrt: ändern lässt
+ * sich nur das Fundament, kopieren gibt einen freien Eintrag.
  */
 
 import { ARTEN, artVon } from './arten.js';
@@ -42,6 +48,10 @@ import { setzungEditor, setzungFenster } from './setzung.js';
 import { pfahlEditor, pfahlFenster } from './pfahl.js';
 import { boeschungEditor, boeschungFenster, boeschungKarten } from './boeschung.js';
 import { erdbebenEditor, erdbebenFenster } from './erdbeben.js';
+import {
+  einzelfundamentEditor, fundamentFenster, fundamentKurztext, streifenfundamentEditor,
+} from './fundament.js';
+import { fundamentKarten } from './fu_zeichnung.js';
 import { skriptZeichnen } from './python.js';
 import { t } from './sprache.js';
 import { variablenZeichnen } from './variablen.js';
@@ -55,7 +65,8 @@ import { setzungKarten } from './sz_zeichnung.js';
 import { pfahlKarten } from './pf_zeichnung.js';
 import { erdbebenKarten } from './eb_zeichnung.js';
 import {
-  ansichtVergessen, anzeigename, eintragVon, katalog, kernTat, waehlen, zustand,
+  ansichtVergessen, anzeigename, eintragVon, gebundeneIn, gebundenVon, katalog, kernTat, waehlen,
+  zeigen, zustand,
 } from './zustand.js';
 
 // ===========================================================================
@@ -141,8 +152,9 @@ function bauteil(name, {
   const zeile = {
     app: a.art, liste: a.liste, knopf: a.knopf, zeichen: a.zeichen,
     vorsilbe: a.vorsilbe,
+    // Die eigenen, dahinter, was ein Fundament an diese App bindet.
     gruppen: (p) => [{
-      titel: a.titel, leer: a.leer, eintraege: p[a.liste] || [],
+      titel: a.titel, leer: a.leer, eintraege: [...(p[a.liste] || []), ...gebundeneIn(a.liste)],
       plus: { titel: a.plus, tun: () => anlegen(zeile) },
     }],
     name: (e) => e.name,
@@ -167,11 +179,43 @@ function bauteil(name, {
  * Editor selbst, dass noch nichts da ist (`leer`), schweigt der Hinweis:
  * bis 2026-11-21 stand über einer leeren Zeichnung «Nichts zu rechnen: noch
  * nichts gezeichnet.» und unter ihr «Noch nichts gezeichnet: Polygon P, …».
+ *
+ * Ein gebundener Eintrag sagt statt dessen, woher er kommt, und seine
+ * Eingaben sind gesperrt (`.ist-gebunden` im Stilblatt): zu sehen, nicht
+ * zu ändern -- auch in seinen Fenstern (editor.js).
  */
 function mitHinweis(app, editor, leer = () => false) {
-  return (behaelter, e) => ersetzen(behaelter, sandboxHinweis(e, app),
-    leer(e) ? null : unfertigHinweis(zustand.loesung?.unfertige?.[app.liste]?.[e.kennung]),
-    ...editor(e));
+  return (behaelter, e) => {
+    const teile = editor(e);
+    const gebunden = gebundenVon(e.kennung);
+    return ersetzen(behaelter,
+      gebunden ? gebundenHinweis(app, e, gebunden) : sandboxHinweis(e, app),
+      leer(e) ? null : unfertigHinweis(zustand.loesung?.unfertige?.[app.liste]?.[e.kennung]),
+      ...(gebunden ? [el('div.ist-gebunden', {}, teile)] : teile));
+  };
+}
+
+/**
+ * Über einem gebundenen Eintrag, wo bei der Sandbox ihr Hinweis steht:
+ * woher er kommt und dass er sich nur dort ändern lässt -- der Satz des
+ * Kerns --, ein Knopf zu dem, der ihn bindet, und einer, der ihn als
+ * freien Eintrag kopiert.
+ */
+function gebundenHinweis(app, e, von) {
+  return el('div.hinweis.hinweis-gebunden', {}, [
+    el('span', { text: von.herkunft }),
+    el('span.hinweis-knoepfe', {}, [
+      el('button.knopf', {
+        type: 'button', text: t('Zum Fundament «{name}»', { name: von.name }),
+        on: { click: () => zeigen(von.kennung) },
+      }),
+      el('button.knopf', {
+        type: 'button', text: t('Frei kopieren'),
+        title: t('Eine Kopie als gewöhnlicher Eintrag – sie hängt nicht mehr am Fundament'),
+        on: { click: () => app.kopieren(e) },
+      }),
+    ]),
+  ]);
 }
 
 /**
@@ -350,6 +394,27 @@ const SETZUNG = bauteil('setzung', {
 });
 
 /**
+ * Ein Einzelfundament mit den Vorgaben des Kerns, einer Schicht und zwei
+ * Kombinationen -- Beton und Betonstahl die ersten des Projekts, wie bei
+ * der Platte. Die Liste nennt die Sohle: «2×2 m». Den Grundbruch und je
+ * Kombination des Gebrauchs eine Setzung zeigen deren Apps, gebunden.
+ */
+const EINZELFUNDAMENT = bauteil('einzelfundament', {
+  kurztext: fundamentKurztext,
+  editor: einzelfundamentEditor,
+  karten: fundamentKarten,
+  fenster: fundamentFenster,
+});
+
+/** Der Streifen unter einer Wand, wie das Einzelfundament, je Meter: «B = 1.2 m». */
+const STREIFENFUNDAMENT = bauteil('streifenfundament', {
+  kurztext: fundamentKurztext,
+  editor: streifenfundamentEditor,
+  karten: fundamentKarten,
+  fenster: fundamentFenster,
+});
+
+/**
  * Ein Bohrpfahl mit den Vorgaben des Kerns, einer Schicht und einer
  * Kombination -- Beton und Betonstahl die ersten des Projekts, wie bei der
  * Platte. Ein Mikropfahl braucht den Beton nicht; angelegt wird aber als
@@ -442,7 +507,8 @@ const SKRIPT = {
 /** Die Apps, in der Folge ihrer Knöpfe: das Material, die Bauteilarten wie ARTEN, Python. */
 export const APPS = [
   MATERIAL, PLATTE, ANALYSE, SYSTEM, SYSTEM3D, SYSTEM_ANALYTISCH, DECKE, DURCHSTANZEN, FACHWERKMODELL,
-  MAUERWERK, GRUNDBRUCH, SETZUNG, PFAHL, BOESCHUNG, ERDBEBEN, SKRIPT,
+  MAUERWERK, GRUNDBRUCH, SETZUNG, EINZELFUNDAMENT, STREIFENFUNDAMENT, PFAHL, BOESCHUNG, ERDBEBEN,
+  SKRIPT,
 ];
 
 /** Die App, wie die Auswahl sie nennt: 'material', 'skript' oder eine Bauteilart. */

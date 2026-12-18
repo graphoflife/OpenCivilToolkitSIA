@@ -242,12 +242,16 @@ def gebunden(aufbau: Aufbau) -> Dict[str, Any]:
     Je Kennung eines Eintrags, den ein Fundament bindet: seine Liste, er
     selbst, wie das Fundament ihn heute bindet -- in der Form der Datei;
     die Seite zeigt ihn gesperrt --, und wer ihn bindet (``von``): Liste,
-    Kennung, Name und wie dessen App ihre Eintraege nennt. Gespeichert
-    wird er nie (:attr:`~opencivil.projekt.aufbau.kern.Aufbau.gebunden`).
+    Kennung und Name, dazu die Sätze, die die Seite an ihm zeigt: woher
+    er kommt, kurz in der Liste («aus Einzelfundament «F1»») und ganz über
+    seinen Eingaben, und wo er sich ändern lässt, wenn jemand es versucht.
+    Gespeichert wird er nie (:attr:`~opencivil.projekt.aufbau.kern.Aufbau.gebunden`).
     """
     return {kennung: {"liste": g.liste, "eintrag": g.eintrag.als_dict(),
                       "von": {"liste": g.besitzerliste, "kennung": g.besitzer.kennung,
-                              "name": g.besitzer.name, "art": g.besitzer.BEZEICHNUNG}}
+                              "name": g.besitzer.name, "marke": g.besitzer.marke(),
+                              "herkunft": g.besitzer.herkunft(),
+                              "gehoert": g.besitzer.gehoert()}}
             for kennung, g in aufbau.gebunden.items()}
 
 
