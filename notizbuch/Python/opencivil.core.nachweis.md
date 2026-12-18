@@ -1,5 +1,5 @@
 ---
-erzeugt: 8957729fac49
+erzeugt: 17264282d53c
 art: modul
 tags: [modul]
 ---
@@ -677,6 +677,7 @@ Das Urteil eines Teils: sein Grad, sein Name, Ausgang und Begruendung.
 - [[opencivil.web.katalogdaten]]
 - [[opencivil.web.mauerwerkdaten]]
 - [[opencivil.web.pfahldaten]]
+- [[opencivil.web.setzungsdaten]]
 
 ## Formeln aus diesem Modul
 

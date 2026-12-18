@@ -372,6 +372,16 @@ class TestStreifen(unittest.TestCase):
         self.assertEqual([f["wert"] for f in katalog()["setzung"]["formen"]],
                          ["rechteck", "streifen"])
 
+    def test_ohne_pressung_sagt_die_legende_kein_nachweis(self):
+        # Wie die Zusammenfassung: bis 2026-12-18 stand dort «0 mm ≤ s_zul – erfüllt».
+        p = Projekt(name="Probe")
+        s = p.setzung("F", B=2.0, L=3.0, q_W=0.0, q_E=0.0)
+        schicht(p, s, "Ton", d=4.0, M_E=10.0, M_E_strich=30.0)
+        daten = dienst.bearbeite("rechnen", {"projekt": p.als_dict()}).daten["zeichendaten"]["w1"]
+        zeilen = ["".join(z.get("text") or z["mathe"] for z in zeile) for zeile in daten["legende"]]
+        self.assertIn(str(OHNE_EINWIRKUNG), zeilen)
+        self.assertFalse(any("erfüllt" in z for z in zeilen))
+
 
 if __name__ == "__main__":
     unittest.main()

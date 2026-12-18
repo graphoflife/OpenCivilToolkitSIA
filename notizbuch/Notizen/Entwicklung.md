@@ -156,6 +156,11 @@ Buch; mit örtlichem Abscheren, 24° statt 36°, 65.6 kN/m².
 - **Nebenbei behoben:** der Schnitt der Setzung schrieb seit dem Boden als
   Material «NaN» neben die Schichten – ihre M_E standen nicht mehr in den
   Daten der Zeichnung (`web/setzungsdaten.py`).
+- **Danach, im Browser gefunden:** ohne Pressung sagte die Legende der
+  Setzung «s = 0 mm ≤ s_zul – erfüllt», die Zusammenfassung aber «Keine
+  Einwirkung → kein Nachweis.». Jetzt sagt es die Legende ebenso; die
+  anderen Legenden mit `anzeige.urteil` prüfen den Fall schon vorher
+  (Durchstanzen) oder haben ihn nicht (Erdbeben).
 
 ---
 
