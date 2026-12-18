@@ -40,6 +40,7 @@ from opencivil.projekt.decke import DeckeEintrag
 from opencivil.projekt.durchstanzen import DurchstanzEintrag
 from opencivil.projekt.eintraege import MaterialEintrag
 from opencivil.projekt.erdbeben import ErdbebenEintrag
+from opencivil.projekt.erddruck import ErddruckEintrag
 from opencivil.projekt.fachwerkmodell import FachwerkmodellEintrag
 from opencivil.projekt.fundament import EinzelfundamentEintrag, StreifenfundamentEintrag
 from opencivil.projekt.grundbruch import GrundbruchEintrag
@@ -427,6 +428,18 @@ class Baukasten:
         geht als Stichwort an den Eintrag.
         """
         return self._anlegen("boeschungen", name, felder)
+
+    def erddruck(self, name: str, **felder: Any) -> ErddruckEintrag:
+        """
+        Eine Wand für ihren Erddruck, mit den Vorgaben der Oberflaeche, aber
+        ohne ihre Startschicht: wer rechnet, gibt die Schichten mit
+        ``schicht`` selbst an, vom Kopf der Wand an nach unten, je mit der
+        Kennung ihres Bodens. Das Wasser ist wie in der Oberflaeche die erste
+        Fluessigkeit des Projekts. Alles Weitere -- ``H``, ``art``,
+        ``grundwasser``, ``t_w`` ... -- geht als Stichwort an den Eintrag;
+        Masse in m, Winkel in Grad, Auflasten in kN/m².
+        """
+        return self._anlegen("erddruecke", name, felder)
 
     def gebaeude(self, name: str, **felder: Any) -> ErdbebenEintrag:
         """

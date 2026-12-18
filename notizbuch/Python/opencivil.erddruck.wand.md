@@ -1,5 +1,5 @@
 ---
-erzeugt: 7d05ce248908
+erzeugt: a591b39bd88e
 art: modul
 tags: [modul]
 ---
@@ -187,7 +187,9 @@ def erklaerung(self) -> str
 class Schicht
 ```
 
-Eine Schicht hinter der Wand – welche Festigkeit gilt, sagt ihr [[opencivil.erddruck.wand#Schicht|verhalten]].
+Eine Schicht hinter der Wand – welche Festigkeit gilt, sagt ihr
+[[opencivil.erddruck.wand#Schicht|verhalten]]. Ihre Zahlen sind die ihres Bodens, eines Materials
+([[opencivil.erddruck.wand#Schicht|boden]]); was ihm fehlt, nennt ihn.
 
 - `name: str`
 - `dicke: float` – In m.
@@ -197,6 +199,7 @@ Eine Schicht hinter der Wand – welche Festigkeit gilt, sagt ihr [[opencivil.er
 - `phi_k: float = 0.0` – Reibungswinkel, charakteristisch, in Grad – drainiert.
 - `c_k: float = 0.0` – Kohäsion, charakteristisch, in kN/m² – drainiert.
 - `s_u: float = 0.0` – Undrainierte Scherfestigkeit, charakteristisch, in kN/m² – undrainiert.
+- `boden: str = ''` – Wie ihr Boden heisst – ohne Namen heisst er wie die Schicht.
 
 #### Schicht.undrainiert
 
@@ -273,7 +276,11 @@ erst, wenn alle Zahlen in ihrem Bereich liegen.
 def _schicht_pruefen(schicht: Schicht) -> List[Meldung]
 ```
 
-Was an den Zahlen einer Schicht nicht stimmt oder ihr fehlt.
+Was an den Zahlen einer Schicht nicht stimmt. Trägt ihr Boden mit ihrem
+Verhalten nicht ([[opencivil.geotechnik.verhalten#fehlende_festigkeit|fehlende_festigkeit]]),
+ist das rot, wie bei Grundbruch und Pfahl: zu ändern ist, was dasteht,
+der Boden oder das Verhalten – bis 2026-12-18 stand es grau, als die
+Schicht ihre Zahlen noch selbst trug.
 
 ### _wasser_pruefen
 
@@ -358,6 +365,18 @@ def schichtwerte(wand: Wand) -> Tuple[Schichtwerte, ...]
 
 Je Schicht an der Wand ihre Beiwerte und ihr Gleitwinkel – erst [[opencivil.erddruck.wand#pruefen|pruefen]] fragen.
 
+### profil
+
+```python
+def profil(wand: Wand) -> Profil
+```
+
+Der Boden hinter der Wand als Profil des Baugrunds, wie Pfahl und
+Böschung es rechnen ([[opencivil.geotechnik.profil#Profil|Profil]]): z ab
+dem Kopf der Wand, über dem Grundwasserspiegel γ, darunter γ_g, das
+Wasser hydrostatisch ab t_w. Ohne Grundwasser liegt sein Spiegel
+unendlich tief. Bis 2026-12-18 rechnete das hier eine eigene Funktion.
+
 ### spannungen
 
 ```python
@@ -365,9 +384,7 @@ def spannungen(wand: Wand, z: float) -> Tuple[float, float, float]
 ```
 
 σ_v, u und σ'_v = σ_v − u in der Tiefe z ab dem Kopf der Wand, in kN/m²,
-ohne Auflast: über dem Grundwasserspiegel mit γ, darunter mit γ_g, das
-Wasser hydrostatisch ab t_w. Die einzige Stelle, die das rechnet – ein
-Profil des Baugrunds für alle Apps ersetzt sie später.
+ohne Auflast ([[opencivil.erddruck.wand#profil|profil]]).
 
 ### Strecke
 
@@ -652,9 +669,15 @@ Die Wand gerechnet – siehe Dateikopf. Was sie anhält, steht in den Meldungen 
 - [[opencivil.core.sprache.normstelle]]
 - [[opencivil.core.wahl]]
 - [[opencivil.geotechnik.erddruck]]
+- [[opencivil.geotechnik.profil]]
 - [[opencivil.geotechnik.verhalten]]
 - [[opencivil.stabwerk.system]]
 
 ## Gebraucht von
 
 - [[opencivil.erddruck.herleitung]]
+- [[opencivil.erddruck.hilfe]]
+- [[opencivil.erddruck.werk]]
+- [[opencivil.projekt.erddruck]]
+- [[opencivil.web.erddruckdaten]]
+- [[opencivil.web.katalogdaten]]

@@ -184,16 +184,16 @@ def _beiwerte(p: Protokoll, befund: Befund) -> None:
     p.titel(T("Beiwerte"), ebene=3)
     if wand.art.mit_aktivem:
         p.ansatz(LATEX_AKTIV, titel=T("Aktiver Erddruck nach Coulomb"),
-                 referenz=regeln.KAP_COULOMB, name="erddruck_coulomb_aktiv")
+                 referenz=regeln.KAP_COULOMB, name="Beiwert des aktiven Erddrucks nach Coulomb")
     if wand.art.mit_ruhedruck:
         p.ansatz(LATEX_RUHE, titel=T("Ruhedruckbeiwert für normal konsolidierten Boden"),
-                 referenz=regeln.SIA_RUHE, name="erddruck_ruhedruck")
+                 referenz=regeln.SIA_RUHE, name="Ruhedruckbeiwert")
     if wand.art is Erddruckart.PASSIV:
         p.ansatz(LATEX_PASSIV, titel=T("Erdwiderstand nach Coulomb"),
-                 referenz=regeln.KAP_COULOMB, name="erddruck_coulomb_passiv")
+                 referenz=regeln.KAP_COULOMB, name="Beiwert des Erdwiderstands nach Coulomb")
     p.ansatz(r"K_h = K \cdot \cos(\delta - \alpha), \quad K_v = K \cdot \sin(\delta - \alpha)",
              titel=T("Waagrecht und lotrecht"), referenz=regeln.KAP_COULOMB,
-             name="erddruck_komponenten")
+             name="Erddruckbeiwert waagrecht und lotrecht")
     if any(sw.schicht.undrainiert for sw in werte):
         p.text(T("Eine undrainierte Schicht rechnet ohne Reibung, φ = 0, mit c = s_u,k und totalen "
                  "Spannungen ({kap}): K_h = 1 und K_v = −tan α.", kap=regeln.KAP_UNDRAINIERT))
@@ -206,7 +206,7 @@ def _beiwerte(p: Protokoll, befund: Befund) -> None:
     if abs(f - 1.0) > 1e-9 and wand.art is not Erddruckart.RUHE:
         p.ansatz(r"f_q = \frac{1}{1 - \tan\alpha \cdot \tan\beta}",
                  titel=T("Auflast am Keil nach Coulomb"), referenz=regeln.KAP_GLEITKEIL,
-                 name="erddruck_auflastfaktor")
+                 name="Auflast am Keil nach Coulomb")
         p.text(T("Die Auflast q gilt je Fläche im Grundriss. Am Keil nach Coulomb wächst sie wie "
                  "sein Gewicht mit seiner Breite; aus dem Gleichgewicht des Keils ({kap}) drückt "
                  "sie darum mit f_q · K · q, f_q = {f:.3f} – nach Vorgabe, nicht nachgeschlagen.",
@@ -263,17 +263,17 @@ def _gleitflaeche(p: Protokoll, befund: Befund) -> None:
              r"\quad G = \tfrac{1}{2} \cdot \gamma \cdot H \cdot d \cdot (1 - \tan\alpha \cdot "
              r"\tan\beta), \quad l = \frac{H \cdot \tan\alpha + d}{\cos\vartheta}",
              titel=T("Keil mit ebener Gleitfläche"), referenz=regeln.KAP_GLEITKEIL,
-             name="erddruck_keil")
+             name="Keil mit ebener Gleitfläche")
     if aktiv:
         p.ansatz(r"E_a(\vartheta) = \frac{G \cdot \sin(\vartheta - \varphi') - c' \cdot l \cdot "
                  r"\cos\varphi'}{\cos(\vartheta - \varphi' - \delta + \alpha)} \rightarrow \max",
                  titel=T("Aktiver Erddruck des Keils"), referenz=regeln.KAP_GLEITKEIL,
-                 name="erddruck_keil_aktiv")
+                 name="Aktiver Erddruck des Keils")
     else:
         p.ansatz(r"E_p(\vartheta) = \frac{G \cdot \sin(\vartheta + \varphi') + c' \cdot l \cdot "
                  r"\cos\varphi'}{\cos(\vartheta + \varphi' - \delta + \alpha)} \rightarrow \min",
                  titel=T("Erdwiderstand des Keils"), referenz=regeln.KAP_GLEITKEIL,
-                 name="erddruck_keil_passiv")
+                 name="Erdwiderstand des Keils")
     p.hinweis(T("Im Buch steht im Nenner von l cos α statt cos ϑ ({kap}) – ein Druckfehler: für "
                 "α = β = 0 gäbe das H / tan ϑ, die Gleitfläche ist aber H / sin ϑ lang. Hier "
                 "steht cos ϑ.", kap=regeln.KAP_GLEITKEIL))
@@ -325,27 +325,27 @@ def _verlauf(p: Protokoll, befund: Befund) -> None:
     p.titel(T("Verlauf über die Tiefe"), ebene=3)
     p.ansatz(r"\sigma_v = \sum \gamma_i \cdot \Delta z_i, \quad u = \gamma_w \cdot (z - t_w), "
              r"\quad \sigma'_v = \sigma_v - u", titel=T("Spannungen im Boden"),
-             referenz=regeln.KAP_SCHICHTEN, name="erddruck_spannungen")
+             referenz=regeln.KAP_SCHICHTEN, name="Spannungen im Boden hinter der Wand")
     if wand.art.mit_aktivem:
         p.ansatz(r"e_{ah} = K_{ah} \cdot (\sigma'_v + f_q \cdot q) - 2 \cdot c'_k \cdot "
                  r"\sqrt{K_{ah}}, \quad e_{av} = e_{ah} \cdot \tan(\delta - \alpha)",
                  titel=T("Aktiver Erddruck"), referenz=regeln.SIA_AKTIV,
-                 name="erddruck_verlauf_aktiv")
+                 name="Aktiver Erddruck über die Tiefe")
     if wand.art.mit_ruhedruck:
         p.ansatz(r"e_{0h} = K_{0h} \cdot (\sigma'_v + q), \quad e_{0v} = e_{0h} \cdot "
                  r"\tan(\delta - \alpha)", titel=T("Ruhedruck"), referenz=regeln.SIA_RUHE,
-                 name="erddruck_verlauf_ruhe")
+                 name="Ruhedruck über die Tiefe")
     if wand.art is Erddruckart.ERHOEHT:
         p.ansatz(r"e = e_a + \mu \cdot (e_0 - e_a)", titel=T("Erhöht aktiv, je Komponente"),
                  referenz=normstelle("nach Vorgabe, nicht nachgeschlagen"),
-                 name="erddruck_verlauf_erhoeht")
+                 name="Erhöhter aktiver Erddruck über die Tiefe")
         p.annahme(T("Der Anteil μ ist nach Vorgabe, nicht nachgeschlagen; vorgegeben ist μ = 0.5, "
                     "das Mittel aus aktivem Erddruck und Ruhedruck."))
     if wand.art is Erddruckart.PASSIV:
         p.ansatz(r"e_{ph} = K_{ph} \cdot (\sigma'_v + f_q \cdot q) + 2 \cdot c'_k \cdot "
                  r"\sqrt{K_{ph}}, \quad e_{pv} = e_{ph} \cdot \tan(\delta - \alpha)",
                  titel=T("Erdwiderstand"), referenz=regeln.SIA_PASSIV,
-                 name="erddruck_verlauf_passiv")
+                 name="Erdwiderstand über die Tiefe")
     if wand.art.mit_ruhedruck:
         p.text(T("Der Ruhedruck rechnet ohne Kohäsion."))
         if abs(wand.alpha) > 1e-12:
@@ -441,7 +441,7 @@ def _resultierende(p: Protokoll, befund: Befund) -> None:
     p.titel(T("Resultierende"), ebene=3)
     p.ansatz(r"E_h = \int_0^H e_h \,\mathrm{d}z, \quad z_h = \frac{1}{E_h} \int_0^H e_h \cdot z "
              r"\,\mathrm{d}z", titel=T("Kraft und Angriffspunkt je Meter Wand"),
-             name="erddruck_resultierende")
+             name="Resultierende des Erddrucks und ihr Angriffspunkt")
     if abs(befund.wand.alpha) > 1e-12 and befund.charakteristisch.wasser.h > 0.0:
         p.text(T("Das Wasser drückt normal zur Wand: lotrecht −tan α mal so viel wie "
                  "waagrecht."))
@@ -463,11 +463,14 @@ def _bemessung(p: Protokoll, befund: Befund, werte: Zwischenwerte) -> None:
         for richtung, k_wert, d_wert in (("h", k.boden.h, d.boden.h), ("v", k.boden.v, d.boden.v)):
             p.formel(kraft(f"R_{richtung}d", rf"R_{{{richtung},d}}", d_wert),
                      r"\frac{@E}{@gamma}",
-                     {"E": kraft(f"E_p{richtung}k", rf"E_{{p{richtung},k}}", k_wert),
+                     # Der Boden mit der ständigen Auflast, wie E_G beim aktiven: E_ph,k
+                     # allein hiesse in der Zeichnung der Erdwiderstand mit der
+                     # veränderlichen Auflast (bis 2026-12-18 hiessen beide so).
+                     {"E": kraft(f"E_p{richtung}Gk", rf"E_{{p{richtung},G,k}}", k_wert),
                       "gamma": gamma_m},
                      titel=T("Erdwiderstand waagrecht") if richtung == "h" else
                      T("Erdwiderstand lotrecht"),
-                     referenz=regeln.SIA_WIDERSTAND, name="erddruck_widerstand")
+                     referenz=regeln.SIA_WIDERSTAND, name="Bemessungswert des Erdwiderstands")
         p.text(T("Die veränderliche Auflast zählt im Erdwiderstand nicht: sie wirkt günstig und "
                  "liegt nicht immer – nach Vorgabe, nicht nachgeschlagen."))
     else:
@@ -482,13 +485,13 @@ def _bemessung(p: Protokoll, befund: Befund, werte: Zwischenwerte) -> None:
                       "E_Q": kraft(f"E_{richtung}Qk", rf"E_{{{richtung},Q,k}}", auflast)},
                      titel=T("Erddruck waagrecht") if richtung == "h" else
                      T("Erddruck lotrecht"),
-                     referenz=SIA_LASTBEIWERTE, name="erddruck_bemessung")
+                     referenz=SIA_LASTBEIWERTE, name="Bemessungswert des Erddrucks")
     if k.wasser.h > 0.0:
         gamma_w = werte.zahl("gamma_W", r"\gamma_W", wand.gamma_wasser, stellen=2)
         p.formel(kraft("W_hd", r"W_{h,d}", d.wasser.h), r"@gamma \cdot @W",
                  {"gamma": gamma_w, "W": kraft("W_hk", r"W_{h,k}", k.wasser.h)},
                  titel=T("Wasserdruck waagrecht"), referenz=SIA_LASTBEIWERTE,
-                 name="erddruck_wasser")
+                 name="Bemessungswert des Grundwasserdrucks")
         if wand.art is Erddruckart.PASSIV:
             p.hinweis(T("Der Wasserdruck ist eine Einwirkung für sich; auf beiden Seiten einer Wand "
                         "darf er denselben Lastbeiwert tragen ({stelle}).",

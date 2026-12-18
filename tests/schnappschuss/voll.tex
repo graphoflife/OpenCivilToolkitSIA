@@ -28,7 +28,7 @@
 \date{\today}
 \begin{document}
 \maketitle
-1286 Berechnungen ausgeführt, 2027 Werte bestimmt.
+1345 Berechnungen ausgeführt, 2092 Werte bestimmt.
 
 \section{Herleitung}
 \subsection{Beton: C30/37}
@@ -33199,6 +33199,834 @@ E_d = 19.5\,\mathrm{kN}/\mathrm{m} \quad \le \quad R_d = 23.2\,\mathrm{kN}/\math
 \end{equation*}
 Zur Auskunft: mit charakteristischen Werten der Festigkeit F = 1.48 (im Erdbeben).
 
+\subsection{Erddruck: Geneigte Stützmauer}
+\noindent\textbf{Höhe der Wand}
+\begin{equation*}
+H = 5\,\mathrm{m}
+\end{equation*}
+\noindent\textbf{Neigung der Wand gegen die Lotrechte} \hfill \normref{Kap. 9.3.13}
+\begin{equation*}
+\alpha = 10{}^{\circ}
+\end{equation*}
+\noindent\textbf{Neigung des Geländes hinter der Wand} \hfill \normref{Kap. 9.3.13}
+\begin{equation*}
+\beta = 20{}^{\circ}
+\end{equation*}
+\noindent\textbf{Ständige Auflast auf dem Gelände} \hfill \normref{Kap. 9.3.10}
+\begin{equation*}
+q_G = 5\,\mathrm{kN}/\mathrm{m}^{2}
+\end{equation*}
+\noindent\textbf{Veränderliche Auflast auf dem Gelände} \hfill \normref{Kap. 9.3.10}
+\begin{equation*}
+q_Q = 10\,\mathrm{kN}/\mathrm{m}^{2}
+\end{equation*}
+\noindent\textbf{Lastbeiwert des Erddrucks aus Boden und Auflast} \hfill \normref{SIA 260:2013, Tabelle 1}
+\begin{equation*}
+\gamma_{G,Q} = 1.35
+\end{equation*}
+\noindent\textbf{Dicke der Schicht 1}
+\begin{equation*}
+d_{1} = 2\,\mathrm{m}
+\end{equation*}
+\noindent\textbf{Raumlast der Schicht 1 über dem Grundwasser, «Hangschutt»}
+\begin{equation*}
+\gamma_{1} = 21\,\mathrm{kN}/\mathrm{m}^{3}
+\end{equation*}
+\noindent\textbf{Raumlast der Schicht 1 unter dem Grundwasser, «Hangschutt»}
+\begin{equation*}
+\gamma_{g,1} = 22\,\mathrm{kN}/\mathrm{m}^{3}
+\end{equation*}
+\noindent\textbf{Reibungswinkel der Schicht 1, charakteristisch, «Hangschutt»}
+\begin{equation*}
+\varphi'_{k,1} = 33{}^{\circ}
+\end{equation*}
+\noindent\textbf{Kohäsion der Schicht 1, charakteristisch, «Hangschutt»}
+\begin{equation*}
+c'_{k,1} = 6\,\mathrm{kPa}
+\end{equation*}
+\noindent\textbf{Dicke der Schicht 2}
+\begin{equation*}
+d_{2} = 4\,\mathrm{m}
+\end{equation*}
+\noindent\textbf{Raumlast der Schicht 2 über dem Grundwasser, «Moräne»}
+\begin{equation*}
+\gamma_{2} = 22\,\mathrm{kN}/\mathrm{m}^{3}
+\end{equation*}
+\noindent\textbf{Raumlast der Schicht 2 unter dem Grundwasser, «Moräne»}
+\begin{equation*}
+\gamma_{g,2} = 23\,\mathrm{kN}/\mathrm{m}^{3}
+\end{equation*}
+\noindent\textbf{Reibungswinkel der Schicht 2, charakteristisch, «Moräne»}
+\begin{equation*}
+\varphi'_{k,2} = 36{}^{\circ}
+\end{equation*}
+\noindent\textbf{Kohäsion der Schicht 2, charakteristisch, «Moräne»}
+\begin{equation*}
+c'_{k,2} = 5\,\mathrm{kPa}
+\end{equation*}
+\subsubsection{Wand und Boden}
+\hinweis{Annahme}{Die Wand im Schnitt, je Meter Länge. Die Tiefe z zählt ab dem Kopf der Wand lotrecht nach unten; die Schichten liegen vom Kopf an waagrecht untereinander, das Gelände beginnt am Kopf und ist um β geneigt. Die Auflast liegt unbegrenzt und gleichmässig auf dem Gelände, je Fläche im Grundriss; unter dem Grundwasserspiegel steht das Wasser hydrostatisch.}
+\hinweis{Annahme}{α ist positiv, wo der Kopf der Wand über den Boden hängt, β, wo das Gelände von der Wand weg steigt, δ, wo der Boden an der Wand absinkt (Kap. 9.3.13, Bild 9.3.12 und 9.3.13). e\_h drückt gegen die Wand, e\_v ist positiv, wo der Boden die Wand nach unten zieht.}
+\hinweis{Annahme}{Der Erddruck ist eine Einwirkung aus dem Baugrund: gerechnet mit den charakteristischen Werten des Bodens (SIA 261:2020, 4.3.2.1, Gl. (2)), bemessen mit dem Lastbeiwert der SIA 260 (SIA 267:2013, 5.3.3.1). Die Partialfaktoren γ\_φ und γ\_c (SIA 267:2013, Tabelle 1) gehen darum nicht ein.}
+\hinweis{Annahme}{Die Grenzen der Schichten liegen auch unter geneigtem Gelände waagrecht; jede Schicht rechnet mit ihrem Beiwert und der Last der Schichten darüber (Kap. 9.3.12, 9.3.16) – nach Vorgabe, nicht nachgeschlagen: das Buch zeigt Schichten nur unter waagrechtem Gelände.}
+\noindent\textbf{Wand}
+\begin{longtable}{rrrrrrr}
+\hline
+$H\ [\mathrm{m}]$ & $\alpha\ [^\circ]$ & $\beta\ [^\circ]$ & $q_G\ [\mathrm{kN/m^2}]$ & $q_Q\ [\mathrm{kN/m^2}]$ & $t_w\ [\mathrm{m}]$ & $\gamma_w\ [\mathrm{kN/m^3}]$ \\
+\hline
+\endhead
+$5.00$ & $10.0$ & $20.0$ & $5.0$ & $10.0$ & kein Grundwasser & – \\
+\hline
+\end{longtable}
+Gerechnet wird der aktive Erddruck. Die Wand ist rau: δ = 2/3 · φ'\_k beim aktiven Erddruck, δ = β beim Ruhedruck, δ = −φ'\_k / 2 beim Erdwiderstand (SIA 267:2013, 12.4.2.2, Gl. (74) bis (76)).
+
+\noindent\textbf{Schichten}
+\begin{longtable}{rrrrrrrrr}
+\hline
+Schicht & Verhalten & $z_o\ [\mathrm{m}]$ & $z_u\ [\mathrm{m}]$ & $\gamma\ [\mathrm{kN/m^3}]$ & $\gamma_g\ [\mathrm{kN/m^3}]$ & $\varphi'_k\ [^\circ]$ & $c'_k\ [\mathrm{kN/m^2}]$ & $s_{u,k}\ [\mathrm{kN/m^2}]$ \\
+\hline
+\endhead
+Hangschutt & drainiert & $0.00$ & $2.00$ & $21.0$ & $22.0$ & $33.0$ & $6.0$ & – \\
+Moräne & drainiert & $2.00$ & $6.00$ & $22.0$ & $23.0$ & $36.0$ & $5.0$ & – \\
+\hline
+\end{longtable}
+\hinweis{Hinweis}{Das Gelände steigt mit β = 20.0° steiler an als φ'\_k / 2 = 16.5° der Schicht Hangschutt: für so steiles Gelände nennt SIA 267:2013, 12.4.3.3 den erhöhten aktiven Erddruck oder den Ruhedruck.}
+\subsubsection{Beiwerte}
+\noindent\textbf{Aktiver Erddruck nach Coulomb} \hfill \normref{Kap. 9.3.13}
+\begin{equation*}
+K_a = \frac{\cos^2(\varphi' + \alpha)}{\cos^2\alpha \cdot \cos(\delta - \alpha) \cdot \left[1 + \sqrt{\dfrac{\sin(\varphi' + \delta) \cdot \sin(\varphi' - \beta)}{\cos(\delta - \alpha) \cdot \cos(\alpha + \beta)}}\right]^2}
+\end{equation*}
+\noindent\textbf{Waagrecht und lotrecht} \hfill \normref{Kap. 9.3.13}
+\begin{equation*}
+K_h = K \cdot \cos(\delta - \alpha), \quad K_v = K \cdot \sin(\delta - \alpha)
+\end{equation*}
+\noindent\textbf{Aktiver Erddruck}
+\begin{longtable}{rrrrrr}
+\hline
+Schicht & $\varphi\ [^\circ]$ & $\delta\ [^\circ]$ & $K$ & $K_h$ & $K_v$ \\
+\hline
+\endhead
+Hangschutt & $33.0$ & $22.0$ & $0.262$ & $0.256$ & $0.055$ \\
+Moräne & $36.0$ & $24.0$ & $0.218$ & $0.212$ & $0.053$ \\
+\hline
+\end{longtable}
+\noindent\textbf{Auflast am Keil nach Coulomb} \hfill \normref{Kap. 14.5}
+\begin{equation*}
+f_q = \frac{1}{1 - \tan\alpha \cdot \tan\beta}
+\end{equation*}
+Die Auflast q gilt je Fläche im Grundriss. Am Keil nach Coulomb wächst sie wie sein Gewicht mit seiner Breite; aus dem Gleichgewicht des Keils (Kap. 14.5) drückt sie darum mit f\_q · K · q, f\_q = 1.069 – nach Vorgabe, nicht nachgeschlagen.
+
+\subsubsection{Gleitfläche}
+\noindent\textbf{Keil mit ebener Gleitfläche} \hfill \normref{Kap. 14.5}
+\begin{equation*}
+d = H \cdot \frac{1 - \tan\vartheta \cdot \tan\alpha}{\tan\vartheta - \tan\beta}, \quad G = \tfrac{1}{2} \cdot \gamma \cdot H \cdot d \cdot (1 - \tan\alpha \cdot \tan\beta), \quad l = \frac{H \cdot \tan\alpha + d}{\cos\vartheta}
+\end{equation*}
+\noindent\textbf{Aktiver Erddruck des Keils} \hfill \normref{Kap. 14.5}
+\begin{equation*}
+E_a(\vartheta) = \frac{G \cdot \sin(\vartheta - \varphi') - c' \cdot l \cdot \cos\varphi'}{\cos(\vartheta - \varphi' - \delta + \alpha)} \rightarrow \max
+\end{equation*}
+\hinweis{Hinweis}{Im Buch steht im Nenner von l cos α statt cos ϑ (Kap. 14.5) – ein Druckfehler: für α = β = 0 gäbe das H / tan ϑ, die Gleitfläche ist aber H / sin ϑ lang. Hier steht cos ϑ.}
+Je Schicht die Neigung ϑ, unter der ihr Keil ohne Kohäsion den grössten aktiven Erddruck gibt – derselbe Keil, aus dem ihr K kommt; die Kohäsion zählt danach für sich.
+
+\noindent\textbf{Neigung der Gleitfläche}
+\begin{longtable}{rr}
+\hline
+Schicht & $\vartheta\ [^\circ]$ \\
+\hline
+\endhead
+Hangschutt & $49.45$ \\
+Moräne & $52.18$ \\
+\hline
+\end{longtable}
+Vom Fuss der Wand an läuft die Gleitfläche in jeder Schicht unter deren ϑ bis zur nächsten Grenze, in der obersten bis zum Gelände.
+
+Ecken des Gleitkeils, x waagrecht ab dem Kopf der Wand in den Boden, z ab dem Kopf nach unten, in m: (0.00; 0.00), (−0.88; 5.00), (1.45; 2.00) und (4.59; −1.67).
+
+\subsubsection{Verlauf über die Tiefe}
+\noindent\textbf{Spannungen im Boden} \hfill \normref{Kap. 9.3.12, 9.3.16}
+\begin{equation*}
+\sigma_v = \sum \gamma_i \cdot \Delta z_i, \quad u = \gamma_w \cdot (z - t_w), \quad \sigma'_v = \sigma_v - u
+\end{equation*}
+\noindent\textbf{Aktiver Erddruck} \hfill \normref{SIA 261:2020, 4.3.2.3, Gl. (3), (4)}
+\begin{equation*}
+e_{ah} = K_{ah} \cdot (\sigma'_v + f_q \cdot q) - 2 \cdot c'_k \cdot \sqrt{K_{ah}}, \quad e_{av} = e_{ah} \cdot \tan(\delta - \alpha)
+\end{equation*}
+Bis in die Tiefe, in der der aktive Erddruck mit Kohäsion null wird, gilt er ohne Kohäsion (SIA 261:2020, 4.3.2.2); dort springt er auf null und wächst mit dem Rechenwert weiter.
+
+Was die veränderliche Auflast beiträgt, ist der Erddruck mit ihr weniger der ohne sie; wo sie die Zugzone verschiebt, kann das stellenweise negativ sein.
+
+\noindent\textbf{Verlauf, charakteristisch}
+\begin{longtable}{rrrrrrr}
+\hline
+$z\ [\mathrm{m}]$ & Schicht & $\sigma_v\ [\mathrm{kN/m^2}]$ & $u\ [\mathrm{kN/m^2}]$ & $e_h\ [\mathrm{kN/m^2}]$ & $e_v\ [\mathrm{kN/m^2}]$ & $w\ [\mathrm{kN/m^2}]$ \\
+\hline
+\endhead
+$0.00$ & Hangschutt & $0.00$ & $0.00$ & $4.11$ & $0.87$ & $0.00$ \\
+$0.37$ & Hangschutt & $7.67$ & $0.00$ & $6.08$ & $1.29$ & $0.00$ \\
+$0.37$ & Hangschutt & $7.67$ & $0.00$ & $0.00$ & $0.00$ & $0.00$ \\
+$0.87$ & Hangschutt & $18.35$ & $0.00$ & $2.74$ & $0.58$ & $0.00$ \\
+$2.00$ & Hangschutt & $42.00$ & $0.00$ & $8.81$ & $1.87$ & $0.00$ \\
+$2.00$ & Moräne & $42.00$ & $0.00$ & $7.68$ & $1.92$ & $0.00$ \\
+$5.00$ & Moräne & $108.00$ & $0.00$ & $21.66$ & $5.40$ & $0.00$ \\
+\hline
+\end{longtable}
+\subsubsection{Resultierende}
+\noindent\textbf{Kraft und Angriffspunkt je Meter Wand}
+\begin{equation*}
+E_h = \int_0^H e_h \,\mathrm{d}z, \quad z_h = \frac{1}{E_h} \int_0^H e_h \cdot z \,\mathrm{d}z
+\end{equation*}
+\noindent\textbf{Charakteristisch}
+\begin{longtable}{rrrrr}
+\hline
+Ursache & $E_h\ [\mathrm{kN/m}]$ & $E_v\ [\mathrm{kN/m}]$ & $z_h\ [\mathrm{m}]$ & $z_v\ [\mathrm{m}]$ \\
+\hline
+\endhead
+Boden mit ständiger Auflast & $43.9$ & $10.7$ & $3.37$ & $3.42$ \\
+Veränderliche Auflast & $9.2$ & $2.2$ & $2.98$ & $3.04$ \\
+Wasser & $0.0$ & $0.0$ & – & – \\
+Zusammen & $53.1$ & $12.9$ & $3.30$ & $3.36$ \\
+\hline
+\end{longtable}
+\subsubsection{Bemessungswerte}
+\hinweis{Annahme}{Jede Kraft mit allen ihren Komponenten mit demselben Beiwert (SIA 267:2013, 5.4.1.2).}
+\noindent\textbf{Erddruck waagrecht} \hfill \normref{SIA 260:2013, Tabelle 1}
+\begin{equation*}
+E_{h,d} = \gamma_{G,Q} \cdot (E_{h,G,k} + E_{h,Q,k}) = 1.35 \cdot (43.9\,\mathrm{kN}/\mathrm{m} + 9.2\,\mathrm{kN}/\mathrm{m}) = 71.6\,\mathrm{kN}/\mathrm{m}
+\end{equation*}
+\noindent\textbf{Erddruck lotrecht} \hfill \normref{SIA 260:2013, Tabelle 1}
+\begin{equation*}
+E_{v,d} = \gamma_{G,Q} \cdot (E_{v,G,k} + E_{v,Q,k}) = 1.35 \cdot (10.7\,\mathrm{kN}/\mathrm{m} + 2.2\,\mathrm{kN}/\mathrm{m}) = 17.4\,\mathrm{kN}/\mathrm{m}
+\end{equation*}
+\noindent\textbf{Bemessungswerte}
+\begin{longtable}{rrrrr}
+\hline
+Ursache & $E_h\ [\mathrm{kN/m}]$ & $E_v\ [\mathrm{kN/m}]$ & $z_h\ [\mathrm{m}]$ & $z_v\ [\mathrm{m}]$ \\
+\hline
+\endhead
+Boden mit ständiger Auflast & $59.3$ & $14.4$ & $3.37$ & $3.42$ \\
+Veränderliche Auflast & $12.4$ & $3.0$ & $2.98$ & $3.04$ \\
+Wasser & $0.0$ & $0.0$ & – & – \\
+Zusammen & $71.6$ & $17.4$ & $3.30$ & $3.36$ \\
+\hline
+\end{longtable}
+\subsubsection{Nicht gerechnet}
+\hinweis{Hinweis}{Wird hinter der Wand verdichtet, ist auch der Verdichtungsdruck zu bedenken; stark verdichtet kann er über dem Ruhedruck liegen (SIA 261:2020, 4.3.1.6; SIA 267:2013, 12.4.3.6).}
+\hinweis{Hinweis}{Der Verlauf ist nicht umgelagert; wie die Stützung der Wand ihn umlagert, sagt SIA 261:2020, 4.3.3.1, Tabelle 2.}
+\hinweis{Hinweis}{Steckt die Wand unten im Boden, gilt der Lastbeiwert nur über der Aushubkote; darunter zählt der aktive Erddruck charakteristisch (SIA 267:2013, 12.5.2.1, Gl. (77), (78), Figur 9).}
+\subsection{Erddruck: Erhöht aktiv}
+\noindent\textbf{Höhe der Wand}
+\begin{equation*}
+H = 4\,\mathrm{m}
+\end{equation*}
+\noindent\textbf{Neigung der Wand gegen die Lotrechte} \hfill \normref{Kap. 9.3.13}
+\begin{equation*}
+\alpha = -5{}^{\circ}
+\end{equation*}
+\noindent\textbf{Neigung des Geländes hinter der Wand} \hfill \normref{Kap. 9.3.13}
+\begin{equation*}
+\beta = -10{}^{\circ}
+\end{equation*}
+\noindent\textbf{Ständige Auflast auf dem Gelände} \hfill \normref{Kap. 9.3.10}
+\begin{equation*}
+q_G = 0\,\mathrm{kN}/\mathrm{m}^{2}
+\end{equation*}
+\noindent\textbf{Veränderliche Auflast auf dem Gelände} \hfill \normref{Kap. 9.3.10}
+\begin{equation*}
+q_Q = 0\,\mathrm{kN}/\mathrm{m}^{2}
+\end{equation*}
+\noindent\textbf{Tiefe des Grundwasserspiegels hinter der Wand}
+\begin{equation*}
+t_w = 2\,\mathrm{m}
+\end{equation*}
+\noindent\textbf{Anteil des Ruhedrucks am erhöhten aktiven Erddruck}
+\begin{equation*}
+\mu = 0.5
+\end{equation*}
+\noindent\textbf{Lastbeiwert des Erddrucks aus Boden und Auflast} \hfill \normref{SIA 260:2013, Tabelle 1}
+\begin{equation*}
+\gamma_{G,Q} = 1.35
+\end{equation*}
+\noindent\textbf{Lastbeiwert des Wasserdrucks} \hfill \normref{SIA 260:2013, Tabelle 1}
+\begin{equation*}
+\gamma_W = 1.2
+\end{equation*}
+\noindent\textbf{Dicke der Schicht 1}
+\begin{equation*}
+d_{1} = 4.5\,\mathrm{m}
+\end{equation*}
+\noindent\textbf{Raumlast der Schicht 1 über dem Grundwasser, «Kies»}
+\begin{equation*}
+\gamma_{1} = 21\,\mathrm{kN}/\mathrm{m}^{3}
+\end{equation*}
+\noindent\textbf{Raumlast der Schicht 1 unter dem Grundwasser, «Kies»}
+\begin{equation*}
+\gamma_{g,1} = 22\,\mathrm{kN}/\mathrm{m}^{3}
+\end{equation*}
+\noindent\textbf{Reibungswinkel der Schicht 1, charakteristisch, «Kies»}
+\begin{equation*}
+\varphi'_{k,1} = 35{}^{\circ}
+\end{equation*}
+\noindent\textbf{Kohäsion der Schicht 1, charakteristisch, «Kies»}
+\begin{equation*}
+c'_{k,1} = 0\,\mathrm{kPa}
+\end{equation*}
+\noindent\textbf{Raumlast des Grundwassers, «Wasser»}
+\begin{equation*}
+\gamma_w = \gamma_{fl} = 10\,\mathrm{kN}/\mathrm{m}^{3}
+\end{equation*}
+\subsubsection{Wand und Boden}
+\hinweis{Annahme}{Die Wand im Schnitt, je Meter Länge. Die Tiefe z zählt ab dem Kopf der Wand lotrecht nach unten; die Schichten liegen vom Kopf an waagrecht untereinander, das Gelände beginnt am Kopf und ist um β geneigt. Die Auflast liegt unbegrenzt und gleichmässig auf dem Gelände, je Fläche im Grundriss; unter dem Grundwasserspiegel steht das Wasser hydrostatisch.}
+\hinweis{Annahme}{α ist positiv, wo der Kopf der Wand über den Boden hängt, β, wo das Gelände von der Wand weg steigt, δ, wo der Boden an der Wand absinkt (Kap. 9.3.13, Bild 9.3.12 und 9.3.13). e\_h drückt gegen die Wand, e\_v ist positiv, wo der Boden die Wand nach unten zieht.}
+\hinweis{Annahme}{Der Erddruck ist eine Einwirkung aus dem Baugrund: gerechnet mit den charakteristischen Werten des Bodens (SIA 261:2020, 4.3.2.1, Gl. (2)), bemessen mit dem Lastbeiwert der SIA 260 (SIA 267:2013, 5.3.3.1). Die Partialfaktoren γ\_φ und γ\_c (SIA 267:2013, Tabelle 1) gehen darum nicht ein.}
+\noindent\textbf{Wand}
+\begin{longtable}{rrrrrrr}
+\hline
+$H\ [\mathrm{m}]$ & $\alpha\ [^\circ]$ & $\beta\ [^\circ]$ & $q_G\ [\mathrm{kN/m^2}]$ & $q_Q\ [\mathrm{kN/m^2}]$ & $t_w\ [\mathrm{m}]$ & $\gamma_w\ [\mathrm{kN/m^3}]$ \\
+\hline
+\endhead
+$4.00$ & $-5.0$ & $-10.0$ & $0.0$ & $0.0$ & $2.00$ & $10.0$ \\
+\hline
+\end{longtable}
+Gerechnet wird der erhöhte aktive Erddruck, mit μ = 0.5 zwischen aktivem Erddruck und Ruhedruck. Die Wand ist glatt: δ = 0 (SIA 267:2013, 12.4.2.2, Gl. (74) bis (76)).
+
+\noindent\textbf{Schichten}
+\begin{longtable}{rrrrrrrrr}
+\hline
+Schicht & Verhalten & $z_o\ [\mathrm{m}]$ & $z_u\ [\mathrm{m}]$ & $\gamma\ [\mathrm{kN/m^3}]$ & $\gamma_g\ [\mathrm{kN/m^3}]$ & $\varphi'_k\ [^\circ]$ & $c'_k\ [\mathrm{kN/m^2}]$ & $s_{u,k}\ [\mathrm{kN/m^2}]$ \\
+\hline
+\endhead
+Kies & drainiert & $0.00$ & $4.50$ & $21.0$ & $22.0$ & $35.0$ & $0.0$ & – \\
+\hline
+\end{longtable}
+\subsubsection{Beiwerte}
+\noindent\textbf{Aktiver Erddruck nach Coulomb} \hfill \normref{Kap. 9.3.13}
+\begin{equation*}
+K_a = \frac{\cos^2(\varphi' + \alpha)}{\cos^2\alpha \cdot \cos(\delta - \alpha) \cdot \left[1 + \sqrt{\dfrac{\sin(\varphi' + \delta) \cdot \sin(\varphi' - \beta)}{\cos(\delta - \alpha) \cdot \cos(\alpha + \beta)}}\right]^2}
+\end{equation*}
+\noindent\textbf{Ruhedruckbeiwert für normal konsolidierten Boden} \hfill \normref{SIA 261:2020, 4.3.2.4, Gl. (5)}
+\begin{equation*}
+K_0 = \frac{(1 - \sin\varphi'_k) \cdot (1 + \sin\beta)}{\cos\beta}
+\end{equation*}
+\noindent\textbf{Waagrecht und lotrecht} \hfill \normref{Kap. 9.3.13}
+\begin{equation*}
+K_h = K \cdot \cos(\delta - \alpha), \quad K_v = K \cdot \sin(\delta - \alpha)
+\end{equation*}
+\noindent\textbf{Aktiver Erddruck}
+\begin{longtable}{rrrrrr}
+\hline
+Schicht & $\varphi\ [^\circ]$ & $\delta\ [^\circ]$ & $K$ & $K_h$ & $K_v$ \\
+\hline
+\endhead
+Kies & $35.0$ & $0.0$ & $0.279$ & $0.278$ & $0.024$ \\
+\hline
+\end{longtable}
+\noindent\textbf{Ruhedruck}
+\begin{longtable}{rrrrrr}
+\hline
+Schicht & $\varphi\ [^\circ]$ & $\delta\ [^\circ]$ & $K$ & $K_h$ & $K_v$ \\
+\hline
+\endhead
+Kies & $35.0$ & $0.0$ & $0.358$ & $0.356$ & $0.031$ \\
+\hline
+\end{longtable}
+\noindent\textbf{Auflast am Keil nach Coulomb} \hfill \normref{Kap. 14.5}
+\begin{equation*}
+f_q = \frac{1}{1 - \tan\alpha \cdot \tan\beta}
+\end{equation*}
+Die Auflast q gilt je Fläche im Grundriss. Am Keil nach Coulomb wächst sie wie sein Gewicht mit seiner Breite; aus dem Gleichgewicht des Keils (Kap. 14.5) drückt sie darum mit f\_q · K · q, f\_q = 1.016 – nach Vorgabe, nicht nachgeschlagen.
+
+\subsubsection{Gleitfläche}
+\noindent\textbf{Keil mit ebener Gleitfläche} \hfill \normref{Kap. 14.5}
+\begin{equation*}
+d = H \cdot \frac{1 - \tan\vartheta \cdot \tan\alpha}{\tan\vartheta - \tan\beta}, \quad G = \tfrac{1}{2} \cdot \gamma \cdot H \cdot d \cdot (1 - \tan\alpha \cdot \tan\beta), \quad l = \frac{H \cdot \tan\alpha + d}{\cos\vartheta}
+\end{equation*}
+\noindent\textbf{Aktiver Erddruck des Keils} \hfill \normref{Kap. 14.5}
+\begin{equation*}
+E_a(\vartheta) = \frac{G \cdot \sin(\vartheta - \varphi') - c' \cdot l \cdot \cos\varphi'}{\cos(\vartheta - \varphi' - \delta + \alpha)} \rightarrow \max
+\end{equation*}
+\hinweis{Hinweis}{Im Buch steht im Nenner von l cos α statt cos ϑ (Kap. 14.5) – ein Druckfehler: für α = β = 0 gäbe das H / tan ϑ, die Gleitfläche ist aber H / sin ϑ lang. Hier steht cos ϑ.}
+Je Schicht die Neigung ϑ, unter der ihr Keil ohne Kohäsion den grössten aktiven Erddruck gibt – derselbe Keil, aus dem ihr K kommt; die Kohäsion zählt danach für sich.
+
+\noindent\textbf{Neigung der Gleitfläche}
+\begin{longtable}{rr}
+\hline
+Schicht & $\vartheta\ [^\circ]$ \\
+\hline
+\endhead
+Kies & $66.98$ \\
+\hline
+\end{longtable}
+Ecken des Gleitkeils, x waagrecht ab dem Kopf der Wand in den Boden, z ab dem Kopf nach unten, in m: (0.00; 0.00), (0.35; 4.00) und (1.91; 0.34).
+
+Beim erhöhten aktiven Erddruck gleitet der Boden nicht: der Keil zeigt nur, wo der aktive Erddruck ihn gleiten liesse.
+
+\subsubsection{Verlauf über die Tiefe}
+\noindent\textbf{Spannungen im Boden} \hfill \normref{Kap. 9.3.12, 9.3.16}
+\begin{equation*}
+\sigma_v = \sum \gamma_i \cdot \Delta z_i, \quad u = \gamma_w \cdot (z - t_w), \quad \sigma'_v = \sigma_v - u
+\end{equation*}
+\noindent\textbf{Aktiver Erddruck} \hfill \normref{SIA 261:2020, 4.3.2.3, Gl. (3), (4)}
+\begin{equation*}
+e_{ah} = K_{ah} \cdot (\sigma'_v + f_q \cdot q) - 2 \cdot c'_k \cdot \sqrt{K_{ah}}, \quad e_{av} = e_{ah} \cdot \tan(\delta - \alpha)
+\end{equation*}
+\noindent\textbf{Ruhedruck} \hfill \normref{SIA 261:2020, 4.3.2.4, Gl. (5)}
+\begin{equation*}
+e_{0h} = K_{0h} \cdot (\sigma'_v + q), \quad e_{0v} = e_{0h} \cdot \tan(\delta - \alpha)
+\end{equation*}
+\noindent\textbf{Erhöht aktiv, je Komponente} \hfill \normref{nach Vorgabe, nicht nachgeschlagen}
+\begin{equation*}
+e = e_a + \mu \cdot (e_0 - e_a)
+\end{equation*}
+\hinweis{Annahme}{Der Anteil μ ist nach Vorgabe, nicht nachgeschlagen; vorgegeben ist μ = 0.5, das Mittel aus aktivem Erddruck und Ruhedruck.}
+Der Ruhedruck rechnet ohne Kohäsion.
+
+An der geneigten Wand gilt K\_0 wie an einer lotrechten, unter δ zur Normalen der Wand – nach Vorgabe, nicht nachgeschlagen.
+
+\noindent\textbf{Verlauf, charakteristisch}
+\begin{longtable}{rrrrrrr}
+\hline
+$z\ [\mathrm{m}]$ & Schicht & $\sigma_v\ [\mathrm{kN/m^2}]$ & $u\ [\mathrm{kN/m^2}]$ & $e_h\ [\mathrm{kN/m^2}]$ & $e_v\ [\mathrm{kN/m^2}]$ & $w\ [\mathrm{kN/m^2}]$ \\
+\hline
+\endhead
+$0.00$ & Kies & $0.00$ & $0.00$ & $0.00$ & $0.00$ & $0.00$ \\
+$2.00$ & Kies & $42.00$ & $0.00$ & $13.32$ & $1.17$ & $0.00$ \\
+$4.00$ & Kies & $86.00$ & $20.00$ & $20.93$ & $1.83$ & $20.00$ \\
+\hline
+\end{longtable}
+\subsubsection{Resultierende}
+\noindent\textbf{Kraft und Angriffspunkt je Meter Wand}
+\begin{equation*}
+E_h = \int_0^H e_h \,\mathrm{d}z, \quad z_h = \frac{1}{E_h} \int_0^H e_h \cdot z \,\mathrm{d}z
+\end{equation*}
+Das Wasser drückt normal zur Wand: lotrecht −tan α mal so viel wie waagrecht.
+
+\noindent\textbf{Charakteristisch}
+\begin{longtable}{rrrrr}
+\hline
+Ursache & $E_h\ [\mathrm{kN/m}]$ & $E_v\ [\mathrm{kN/m}]$ & $z_h\ [\mathrm{m}]$ & $z_v\ [\mathrm{m}]$ \\
+\hline
+\endhead
+Boden mit ständiger Auflast & $47.6$ & $4.2$ & $2.59$ & $2.59$ \\
+Veränderliche Auflast & $0.0$ & $0.0$ & – & – \\
+Wasser & $20.0$ & $1.7$ & $3.33$ & $3.33$ \\
+Zusammen & $67.6$ & $5.9$ & $2.81$ & $2.81$ \\
+\hline
+\end{longtable}
+\subsubsection{Bemessungswerte}
+\hinweis{Annahme}{Jede Kraft mit allen ihren Komponenten mit demselben Beiwert (SIA 267:2013, 5.4.1.2).}
+\noindent\textbf{Erddruck waagrecht} \hfill \normref{SIA 260:2013, Tabelle 1}
+\begin{equation*}
+E_{h,d} = \gamma_{G,Q} \cdot (E_{h,G,k} + E_{h,Q,k}) = 1.35 \cdot (47.6\,\mathrm{kN}/\mathrm{m} + 0\,\mathrm{kN}/\mathrm{m}) = 64.2\,\mathrm{kN}/\mathrm{m}
+\end{equation*}
+\noindent\textbf{Erddruck lotrecht} \hfill \normref{SIA 260:2013, Tabelle 1}
+\begin{equation*}
+E_{v,d} = \gamma_{G,Q} \cdot (E_{v,G,k} + E_{v,Q,k}) = 1.35 \cdot (4.2\,\mathrm{kN}/\mathrm{m} + 0\,\mathrm{kN}/\mathrm{m}) = 5.6\,\mathrm{kN}/\mathrm{m}
+\end{equation*}
+\noindent\textbf{Wasserdruck waagrecht} \hfill \normref{SIA 260:2013, Tabelle 1}
+\begin{equation*}
+W_{h,d} = \gamma_W \cdot W_{h,k} = 1.2 \cdot 20\,\mathrm{kN}/\mathrm{m} = 24\,\mathrm{kN}/\mathrm{m}
+\end{equation*}
+\noindent\textbf{Bemessungswerte}
+\begin{longtable}{rrrrr}
+\hline
+Ursache & $E_h\ [\mathrm{kN/m}]$ & $E_v\ [\mathrm{kN/m}]$ & $z_h\ [\mathrm{m}]$ & $z_v\ [\mathrm{m}]$ \\
+\hline
+\endhead
+Boden mit ständiger Auflast & $64.2$ & $5.6$ & $2.59$ & $2.59$ \\
+Veränderliche Auflast & $0.0$ & $0.0$ & – & – \\
+Wasser & $24.0$ & $2.1$ & $3.33$ & $3.33$ \\
+Zusammen & $88.2$ & $7.7$ & $2.79$ & $2.79$ \\
+\hline
+\end{longtable}
+\subsubsection{Nicht gerechnet}
+\hinweis{Hinweis}{Wird hinter der Wand verdichtet, ist auch der Verdichtungsdruck zu bedenken; stark verdichtet kann er über dem Ruhedruck liegen (SIA 261:2020, 4.3.1.6; SIA 267:2013, 12.4.3.6).}
+\hinweis{Hinweis}{Der Verlauf ist nicht umgelagert; wie die Stützung der Wand ihn umlagert, sagt SIA 261:2020, 4.3.3.1, Tabelle 2.}
+\hinweis{Hinweis}{Steckt die Wand unten im Boden, gilt der Lastbeiwert nur über der Aushubkote; darunter zählt der aktive Erddruck charakteristisch (SIA 267:2013, 12.5.2.1, Gl. (77), (78), Figur 9).}
+\subsection{Erddruck: Undrainierter Ton}
+\noindent\textbf{Höhe der Wand}
+\begin{equation*}
+H = 3\,\mathrm{m}
+\end{equation*}
+\noindent\textbf{Neigung der Wand gegen die Lotrechte} \hfill \normref{Kap. 9.3.13}
+\begin{equation*}
+\alpha = 0{}^{\circ}
+\end{equation*}
+\noindent\textbf{Neigung des Geländes hinter der Wand} \hfill \normref{Kap. 9.3.13}
+\begin{equation*}
+\beta = 0{}^{\circ}
+\end{equation*}
+\noindent\textbf{Ständige Auflast auf dem Gelände} \hfill \normref{Kap. 9.3.10}
+\begin{equation*}
+q_G = 0\,\mathrm{kN}/\mathrm{m}^{2}
+\end{equation*}
+\noindent\textbf{Veränderliche Auflast auf dem Gelände} \hfill \normref{Kap. 9.3.10}
+\begin{equation*}
+q_Q = 5\,\mathrm{kN}/\mathrm{m}^{2}
+\end{equation*}
+\noindent\textbf{Lastbeiwert des Erddrucks aus Boden und Auflast} \hfill \normref{SIA 260:2013, Tabelle 1}
+\begin{equation*}
+\gamma_{G,Q} = 1.35
+\end{equation*}
+\noindent\textbf{Dicke der Schicht 1}
+\begin{equation*}
+d_{1} = 3\,\mathrm{m}
+\end{equation*}
+\noindent\textbf{Raumlast der Schicht 1 über dem Grundwasser, «Seeton»}
+\begin{equation*}
+\gamma_{1} = 18\,\mathrm{kN}/\mathrm{m}^{3}
+\end{equation*}
+\noindent\textbf{Raumlast der Schicht 1 unter dem Grundwasser, «Seeton»}
+\begin{equation*}
+\gamma_{g,1} = 19\,\mathrm{kN}/\mathrm{m}^{3}
+\end{equation*}
+\noindent\textbf{Undrainierte Scherfestigkeit der Schicht 1, charakteristisch, «Seeton»}
+\begin{equation*}
+s_{u,k,1} = 25\,\mathrm{kPa}
+\end{equation*}
+\subsubsection{Wand und Boden}
+\hinweis{Annahme}{Die Wand im Schnitt, je Meter Länge. Die Tiefe z zählt ab dem Kopf der Wand lotrecht nach unten; die Schichten liegen vom Kopf an waagrecht untereinander, das Gelände beginnt am Kopf und ist um β geneigt. Die Auflast liegt unbegrenzt und gleichmässig auf dem Gelände, je Fläche im Grundriss; unter dem Grundwasserspiegel steht das Wasser hydrostatisch.}
+\hinweis{Annahme}{α ist positiv, wo der Kopf der Wand über den Boden hängt, β, wo das Gelände von der Wand weg steigt, δ, wo der Boden an der Wand absinkt (Kap. 9.3.13, Bild 9.3.12 und 9.3.13). e\_h drückt gegen die Wand, e\_v ist positiv, wo der Boden die Wand nach unten zieht.}
+\hinweis{Annahme}{Der Erddruck ist eine Einwirkung aus dem Baugrund: gerechnet mit den charakteristischen Werten des Bodens (SIA 261:2020, 4.3.2.1, Gl. (2)), bemessen mit dem Lastbeiwert der SIA 260 (SIA 267:2013, 5.3.3.1). Die Partialfaktoren γ\_φ und γ\_c (SIA 267:2013, Tabelle 1) gehen darum nicht ein.}
+\noindent\textbf{Wand}
+\begin{longtable}{rrrrrrr}
+\hline
+$H\ [\mathrm{m}]$ & $\alpha\ [^\circ]$ & $\beta\ [^\circ]$ & $q_G\ [\mathrm{kN/m^2}]$ & $q_Q\ [\mathrm{kN/m^2}]$ & $t_w\ [\mathrm{m}]$ & $\gamma_w\ [\mathrm{kN/m^3}]$ \\
+\hline
+\endhead
+$3.00$ & $0.0$ & $0.0$ & $0.0$ & $5.0$ & kein Grundwasser & – \\
+\hline
+\end{longtable}
+Gerechnet wird der aktive Erddruck. Die Wand ist rau: δ = 2/3 · φ'\_k beim aktiven Erddruck, δ = β beim Ruhedruck, δ = −φ'\_k / 2 beim Erdwiderstand (SIA 267:2013, 12.4.2.2, Gl. (74) bis (76)).
+
+\noindent\textbf{Schichten}
+\begin{longtable}{rrrrrrrrr}
+\hline
+Schicht & Verhalten & $z_o\ [\mathrm{m}]$ & $z_u\ [\mathrm{m}]$ & $\gamma\ [\mathrm{kN/m^3}]$ & $\gamma_g\ [\mathrm{kN/m^3}]$ & $\varphi'_k\ [^\circ]$ & $c'_k\ [\mathrm{kN/m^2}]$ & $s_{u,k}\ [\mathrm{kN/m^2}]$ \\
+\hline
+\endhead
+Seeton & undrainiert & $0.00$ & $3.00$ & $18.0$ & $19.0$ & – & – & $25.0$ \\
+\hline
+\end{longtable}
+\subsubsection{Beiwerte}
+\noindent\textbf{Aktiver Erddruck nach Coulomb} \hfill \normref{Kap. 9.3.13}
+\begin{equation*}
+K_a = \frac{\cos^2(\varphi' + \alpha)}{\cos^2\alpha \cdot \cos(\delta - \alpha) \cdot \left[1 + \sqrt{\dfrac{\sin(\varphi' + \delta) \cdot \sin(\varphi' - \beta)}{\cos(\delta - \alpha) \cdot \cos(\alpha + \beta)}}\right]^2}
+\end{equation*}
+\noindent\textbf{Waagrecht und lotrecht} \hfill \normref{Kap. 9.3.13}
+\begin{equation*}
+K_h = K \cdot \cos(\delta - \alpha), \quad K_v = K \cdot \sin(\delta - \alpha)
+\end{equation*}
+Eine undrainierte Schicht rechnet ohne Reibung, φ = 0, mit c = s\_u,k und totalen Spannungen (Kap. 9.3.6): K\_h = 1 und K\_v = −tan α.
+
+\noindent\textbf{Aktiver Erddruck}
+\begin{longtable}{rrrrrr}
+\hline
+Schicht & $\varphi\ [^\circ]$ & $\delta\ [^\circ]$ & $K$ & $K_h$ & $K_v$ \\
+\hline
+\endhead
+Seeton & $0.0$ & $0.0$ & $1.000$ & $1.000$ & $0.000$ \\
+\hline
+\end{longtable}
+\subsubsection{Gleitfläche}
+\noindent\textbf{Keil mit ebener Gleitfläche} \hfill \normref{Kap. 14.5}
+\begin{equation*}
+d = H \cdot \frac{1 - \tan\vartheta \cdot \tan\alpha}{\tan\vartheta - \tan\beta}, \quad G = \tfrac{1}{2} \cdot \gamma \cdot H \cdot d \cdot (1 - \tan\alpha \cdot \tan\beta), \quad l = \frac{H \cdot \tan\alpha + d}{\cos\vartheta}
+\end{equation*}
+\noindent\textbf{Aktiver Erddruck des Keils} \hfill \normref{Kap. 14.5}
+\begin{equation*}
+E_a(\vartheta) = \frac{G \cdot \sin(\vartheta - \varphi') - c' \cdot l \cdot \cos\varphi'}{\cos(\vartheta - \varphi' - \delta + \alpha)} \rightarrow \max
+\end{equation*}
+\hinweis{Hinweis}{Im Buch steht im Nenner von l cos α statt cos ϑ (Kap. 14.5) – ein Druckfehler: für α = β = 0 gäbe das H / tan ϑ, die Gleitfläche ist aber H / sin ϑ lang. Hier steht cos ϑ.}
+Je Schicht die Neigung ϑ, unter der ihr Keil ohne Kohäsion den grössten aktiven Erddruck gibt – derselbe Keil, aus dem ihr K kommt; die Kohäsion zählt danach für sich.
+
+In einer undrainierten Schicht hängt ohne Reibung nur der Anteil der Kohäsion an ϑ: ϑ ist dort die Neigung, unter der sie am wenigsten trägt.
+
+\noindent\textbf{Neigung der Gleitfläche}
+\begin{longtable}{rr}
+\hline
+Schicht & $\vartheta\ [^\circ]$ \\
+\hline
+\endhead
+Seeton & $45.00$ \\
+\hline
+\end{longtable}
+Ecken des Gleitkeils, x waagrecht ab dem Kopf der Wand in den Boden, z ab dem Kopf nach unten, in m: (0.00; 0.00), (0.00; 3.00) und (3.00; 0.00).
+
+\subsubsection{Verlauf über die Tiefe}
+\noindent\textbf{Spannungen im Boden} \hfill \normref{Kap. 9.3.12, 9.3.16}
+\begin{equation*}
+\sigma_v = \sum \gamma_i \cdot \Delta z_i, \quad u = \gamma_w \cdot (z - t_w), \quad \sigma'_v = \sigma_v - u
+\end{equation*}
+\noindent\textbf{Aktiver Erddruck} \hfill \normref{SIA 261:2020, 4.3.2.3, Gl. (3), (4)}
+\begin{equation*}
+e_{ah} = K_{ah} \cdot (\sigma'_v + f_q \cdot q) - 2 \cdot c'_k \cdot \sqrt{K_{ah}}, \quad e_{av} = e_{ah} \cdot \tan(\delta - \alpha)
+\end{equation*}
+Undrainiert steht statt σ'\_v die totale Spannung σ\_v, statt c'\_k die Scherfestigkeit s\_u,k, und das Wasser steckt in σ\_v: es drückt dort nicht für sich (Kap. 9.3.6).
+
+Wo der aktive Erddruck mit Kohäsion unter 5 kN/m² läge, gilt 5 kN/m² (SIA 261:2020, 4.3.2.2). Bis wohin, ist nach Vorgabe, nicht nachgeschlagen: bis der Rechenwert 5 kN/m² erreicht – so springt der Verlauf nicht. In einer undrainierten Schicht gilt dasselbe mit s\_u,k – nach Vorgabe, nicht nachgeschlagen.
+
+Was die veränderliche Auflast beiträgt, ist der Erddruck mit ihr weniger der ohne sie; wo sie die Zugzone verschiebt, kann das stellenweise negativ sein.
+
+\noindent\textbf{Verlauf, charakteristisch}
+\begin{longtable}{rrrrrrr}
+\hline
+$z\ [\mathrm{m}]$ & Schicht & $\sigma_v\ [\mathrm{kN/m^2}]$ & $u\ [\mathrm{kN/m^2}]$ & $e_h\ [\mathrm{kN/m^2}]$ & $e_v\ [\mathrm{kN/m^2}]$ & $w\ [\mathrm{kN/m^2}]$ \\
+\hline
+\endhead
+$0.00$ & Seeton & $0.00$ & $0.00$ & $5.00$ & $0.00$ & $0.00$ \\
+$2.78$ & Seeton & $50.00$ & $0.00$ & $5.00$ & $0.00$ & $0.00$ \\
+$3.00$ & Seeton & $54.00$ & $0.00$ & $9.00$ & $0.00$ & $0.00$ \\
+\hline
+\end{longtable}
+\subsubsection{Resultierende}
+\noindent\textbf{Kraft und Angriffspunkt je Meter Wand}
+\begin{equation*}
+E_h = \int_0^H e_h \,\mathrm{d}z, \quad z_h = \frac{1}{E_h} \int_0^H e_h \cdot z \,\mathrm{d}z
+\end{equation*}
+\noindent\textbf{Charakteristisch}
+\begin{longtable}{rrrrr}
+\hline
+Ursache & $E_h\ [\mathrm{kN/m}]$ & $E_v\ [\mathrm{kN/m}]$ & $z_h\ [\mathrm{m}]$ & $z_v\ [\mathrm{m}]$ \\
+\hline
+\endhead
+Boden mit ständiger Auflast & $15.0$ & $0.0$ & $1.50$ & – \\
+Veränderliche Auflast & $0.4$ & $0.0$ & $2.93$ & – \\
+Wasser & $0.0$ & $0.0$ & – & – \\
+Zusammen & $15.4$ & $0.0$ & $1.54$ & – \\
+\hline
+\end{longtable}
+\subsubsection{Bemessungswerte}
+\hinweis{Annahme}{Jede Kraft mit allen ihren Komponenten mit demselben Beiwert (SIA 267:2013, 5.4.1.2).}
+\noindent\textbf{Erddruck waagrecht} \hfill \normref{SIA 260:2013, Tabelle 1}
+\begin{equation*}
+E_{h,d} = \gamma_{G,Q} \cdot (E_{h,G,k} + E_{h,Q,k}) = 1.35 \cdot (15\,\mathrm{kN}/\mathrm{m} + 0.4\,\mathrm{kN}/\mathrm{m}) = 20.9\,\mathrm{kN}/\mathrm{m}
+\end{equation*}
+\noindent\textbf{Erddruck lotrecht} \hfill \normref{SIA 260:2013, Tabelle 1}
+\begin{equation*}
+E_{v,d} = \gamma_{G,Q} \cdot (E_{v,G,k} + E_{v,Q,k}) = 1.35 \cdot (0\,\mathrm{kN}/\mathrm{m} + 0\,\mathrm{kN}/\mathrm{m}) = 0\,\mathrm{kN}/\mathrm{m}
+\end{equation*}
+\noindent\textbf{Bemessungswerte}
+\begin{longtable}{rrrrr}
+\hline
+Ursache & $E_h\ [\mathrm{kN/m}]$ & $E_v\ [\mathrm{kN/m}]$ & $z_h\ [\mathrm{m}]$ & $z_v\ [\mathrm{m}]$ \\
+\hline
+\endhead
+Boden mit ständiger Auflast & $20.2$ & $0.0$ & $1.50$ & – \\
+Veränderliche Auflast & $0.6$ & $0.0$ & $2.93$ & – \\
+Wasser & $0.0$ & $0.0$ & – & – \\
+Zusammen & $20.9$ & $0.0$ & $1.54$ & – \\
+\hline
+\end{longtable}
+\subsubsection{Nicht gerechnet}
+\hinweis{Hinweis}{Wird hinter der Wand verdichtet, ist auch der Verdichtungsdruck zu bedenken; stark verdichtet kann er über dem Ruhedruck liegen (SIA 261:2020, 4.3.1.6; SIA 267:2013, 12.4.3.6).}
+\hinweis{Hinweis}{Der Verlauf ist nicht umgelagert; wie die Stützung der Wand ihn umlagert, sagt SIA 261:2020, 4.3.3.1, Tabelle 2.}
+\hinweis{Hinweis}{Steckt die Wand unten im Boden, gilt der Lastbeiwert nur über der Aushubkote; darunter zählt der aktive Erddruck charakteristisch (SIA 267:2013, 12.5.2.1, Gl. (77), (78), Figur 9).}
+\subsection{Erddruck: Erdwiderstand mit Wasser}
+\noindent\textbf{Höhe der Wand}
+\begin{equation*}
+H = 2.5\,\mathrm{m}
+\end{equation*}
+\noindent\textbf{Neigung der Wand gegen die Lotrechte} \hfill \normref{Kap. 9.3.13}
+\begin{equation*}
+\alpha = 0{}^{\circ}
+\end{equation*}
+\noindent\textbf{Neigung des Geländes hinter der Wand} \hfill \normref{Kap. 9.3.13}
+\begin{equation*}
+\beta = 0{}^{\circ}
+\end{equation*}
+\noindent\textbf{Ständige Auflast auf dem Gelände} \hfill \normref{Kap. 9.3.10}
+\begin{equation*}
+q_G = 0\,\mathrm{kN}/\mathrm{m}^{2}
+\end{equation*}
+\noindent\textbf{Veränderliche Auflast auf dem Gelände} \hfill \normref{Kap. 9.3.10}
+\begin{equation*}
+q_Q = 10\,\mathrm{kN}/\mathrm{m}^{2}
+\end{equation*}
+\noindent\textbf{Tiefe des Grundwasserspiegels hinter der Wand}
+\begin{equation*}
+t_w = 0.5\,\mathrm{m}
+\end{equation*}
+\noindent\textbf{Widerstandsbeiwert des Erdwiderstands} \hfill \normref{SIA 267:2013, 5.3.5.5 bis 5.3.5.7, Gl. (13), (14)}
+\begin{equation*}
+\gamma_M = 1.4
+\end{equation*}
+\noindent\textbf{Lastbeiwert des Wasserdrucks} \hfill \normref{SIA 260:2013, Tabelle 1}
+\begin{equation*}
+\gamma_W = 1.2
+\end{equation*}
+\noindent\textbf{Dicke der Schicht 1}
+\begin{equation*}
+d_{1} = 3\,\mathrm{m}
+\end{equation*}
+\noindent\textbf{Raumlast der Schicht 1 über dem Grundwasser, «Silt, sandig»}
+\begin{equation*}
+\gamma_{1} = 21\,\mathrm{kN}/\mathrm{m}^{3}
+\end{equation*}
+\noindent\textbf{Raumlast der Schicht 1 unter dem Grundwasser, «Silt, sandig»}
+\begin{equation*}
+\gamma_{g,1} = 22\,\mathrm{kN}/\mathrm{m}^{3}
+\end{equation*}
+\noindent\textbf{Reibungswinkel der Schicht 1, charakteristisch, «Silt, sandig»}
+\begin{equation*}
+\varphi'_{k,1} = 28{}^{\circ}
+\end{equation*}
+\noindent\textbf{Kohäsion der Schicht 1, charakteristisch, «Silt, sandig»}
+\begin{equation*}
+c'_{k,1} = 3\,\mathrm{kPa}
+\end{equation*}
+\noindent\textbf{Raumlast des Grundwassers, «Wasser»}
+\begin{equation*}
+\gamma_w = \gamma_{fl} = 10\,\mathrm{kN}/\mathrm{m}^{3}
+\end{equation*}
+\subsubsection{Wand und Boden}
+\hinweis{Annahme}{Die Wand im Schnitt, je Meter Länge. Die Tiefe z zählt ab dem Kopf der Wand lotrecht nach unten; die Schichten liegen vom Kopf an waagrecht untereinander, das Gelände beginnt am Kopf und ist um β geneigt. Die Auflast liegt unbegrenzt und gleichmässig auf dem Gelände, je Fläche im Grundriss; unter dem Grundwasserspiegel steht das Wasser hydrostatisch.}
+\hinweis{Annahme}{α ist positiv, wo der Kopf der Wand über den Boden hängt, β, wo das Gelände von der Wand weg steigt, δ, wo der Boden an der Wand absinkt (Kap. 9.3.13, Bild 9.3.12 und 9.3.13). e\_h drückt gegen die Wand, e\_v ist positiv, wo der Boden die Wand nach unten zieht.}
+\hinweis{Annahme}{Der Erdwiderstand ist ein Widerstand des Baugrunds: gerechnet mit den charakteristischen Werten des Bodens (SIA 261:2020, 4.3.2.1, Gl. (2)), bemessen mit γ\_M (SIA 267:2013, 5.3.5.5 bis 5.3.5.7, Gl. (13), (14)). Die Partialfaktoren γ\_φ und γ\_c (SIA 267:2013, Tabelle 1) gehen darum nicht ein.}
+\noindent\textbf{Wand}
+\begin{longtable}{rrrrrrr}
+\hline
+$H\ [\mathrm{m}]$ & $\alpha\ [^\circ]$ & $\beta\ [^\circ]$ & $q_G\ [\mathrm{kN/m^2}]$ & $q_Q\ [\mathrm{kN/m^2}]$ & $t_w\ [\mathrm{m}]$ & $\gamma_w\ [\mathrm{kN/m^3}]$ \\
+\hline
+\endhead
+$2.50$ & $0.0$ & $0.0$ & $0.0$ & $10.0$ & $0.50$ & $10.0$ \\
+\hline
+\end{longtable}
+Gerechnet wird der Erdwiderstand. Die Wand ist rau: δ = 2/3 · φ'\_k beim aktiven Erddruck, δ = β beim Ruhedruck, δ = −φ'\_k / 2 beim Erdwiderstand (SIA 267:2013, 12.4.2.2, Gl. (74) bis (76)).
+
+\noindent\textbf{Schichten}
+\begin{longtable}{rrrrrrrrr}
+\hline
+Schicht & Verhalten & $z_o\ [\mathrm{m}]$ & $z_u\ [\mathrm{m}]$ & $\gamma\ [\mathrm{kN/m^3}]$ & $\gamma_g\ [\mathrm{kN/m^3}]$ & $\varphi'_k\ [^\circ]$ & $c'_k\ [\mathrm{kN/m^2}]$ & $s_{u,k}\ [\mathrm{kN/m^2}]$ \\
+\hline
+\endhead
+Silt, sandig & drainiert & $0.00$ & $3.00$ & $21.0$ & $22.0$ & $28.0$ & $3.0$ & – \\
+\hline
+\end{longtable}
+\subsubsection{Beiwerte}
+\noindent\textbf{Erdwiderstand nach Coulomb} \hfill \normref{Kap. 9.3.13}
+\begin{equation*}
+K_p = \frac{\cos^2(\varphi' - \alpha)}{\cos^2\alpha \cdot \cos(\delta - \alpha) \cdot \left[1 - \sqrt{\dfrac{\sin(\varphi' - \delta) \cdot \sin(\varphi' + \beta)}{\cos(\delta - \alpha) \cdot \cos(\alpha + \beta)}}\right]^2}
+\end{equation*}
+\noindent\textbf{Waagrecht und lotrecht} \hfill \normref{Kap. 9.3.13}
+\begin{equation*}
+K_h = K \cdot \cos(\delta - \alpha), \quad K_v = K \cdot \sin(\delta - \alpha)
+\end{equation*}
+\noindent\textbf{Erdwiderstand}
+\begin{longtable}{rrrrrr}
+\hline
+Schicht & $\varphi\ [^\circ]$ & $\delta\ [^\circ]$ & $K$ & $K_h$ & $K_v$ \\
+\hline
+\endhead
+Silt, sandig & $28.0$ & $-14.0$ & $4.325$ & $4.197$ & $-1.046$ \\
+\hline
+\end{longtable}
+\noindent\textbf{Vergleich mit gekrümmter Gleitfläche}
+\begin{longtable}{rrrrr}
+\hline
+Schicht & $\varphi\ [^\circ]$ & $K_{ph}$ & $K_{ph,CK}$ & $K_{ph} / K_{ph,CK} - 1\ [\%]$ \\
+\hline
+\endhead
+Silt, sandig & $28.0$ & $4.20$ & $4.09$ & $2.7$ \\
+\hline
+\end{longtable}
+K\_ph,CK ist der Erdwiderstand nach Caquot-Kérisel mit gekrümmter Gleitfläche (Kap. 10.3, Tabelle 10.6, abgelesen, für φ' von 15° bis 45°). Mit ebener Gleitfläche gibt Coulomb mehr; bis |δ| ≤ φ'/2 bleibt der Unterschied klein, und es gilt Coulomb (Kap. 9.3.8, 10.3).
+
+\subsubsection{Gleitfläche}
+\noindent\textbf{Keil mit ebener Gleitfläche} \hfill \normref{Kap. 14.5}
+\begin{equation*}
+d = H \cdot \frac{1 - \tan\vartheta \cdot \tan\alpha}{\tan\vartheta - \tan\beta}, \quad G = \tfrac{1}{2} \cdot \gamma \cdot H \cdot d \cdot (1 - \tan\alpha \cdot \tan\beta), \quad l = \frac{H \cdot \tan\alpha + d}{\cos\vartheta}
+\end{equation*}
+\noindent\textbf{Erdwiderstand des Keils} \hfill \normref{Kap. 14.5}
+\begin{equation*}
+E_p(\vartheta) = \frac{G \cdot \sin(\vartheta + \varphi') + c' \cdot l \cdot \cos\varphi'}{\cos(\vartheta + \varphi' - \delta + \alpha)} \rightarrow \min
+\end{equation*}
+\hinweis{Hinweis}{Im Buch steht im Nenner von l cos α statt cos ϑ (Kap. 14.5) – ein Druckfehler: für α = β = 0 gäbe das H / tan ϑ, die Gleitfläche ist aber H / sin ϑ lang. Hier steht cos ϑ.}
+Je Schicht die Neigung ϑ, unter der ihr Keil ohne Kohäsion den kleinsten Erdwiderstand gibt – derselbe Keil, aus dem ihr K kommt; die Kohäsion zählt danach für sich.
+
+\noindent\textbf{Neigung der Gleitfläche}
+\begin{longtable}{rr}
+\hline
+Schicht & $\vartheta\ [^\circ]$ \\
+\hline
+\endhead
+Silt, sandig & $21.94$ \\
+\hline
+\end{longtable}
+Ecken des Gleitkeils, x waagrecht ab dem Kopf der Wand in den Boden, z ab dem Kopf nach unten, in m: (0.00; 0.00), (0.00; 2.50) und (6.21; 0.00).
+
+\subsubsection{Verlauf über die Tiefe}
+\noindent\textbf{Spannungen im Boden} \hfill \normref{Kap. 9.3.12, 9.3.16}
+\begin{equation*}
+\sigma_v = \sum \gamma_i \cdot \Delta z_i, \quad u = \gamma_w \cdot (z - t_w), \quad \sigma'_v = \sigma_v - u
+\end{equation*}
+\noindent\textbf{Erdwiderstand} \hfill \normref{SIA 261:2020, 4.3.2.5, Gl. (6), (7)}
+\begin{equation*}
+e_{ph} = K_{ph} \cdot (\sigma'_v + f_q \cdot q) + 2 \cdot c'_k \cdot \sqrt{K_{ph}}, \quad e_{pv} = e_{ph} \cdot \tan(\delta - \alpha)
+\end{equation*}
+Was die veränderliche Auflast beiträgt, ist der Erddruck mit ihr weniger der ohne sie.
+
+\noindent\textbf{Verlauf, charakteristisch}
+\begin{longtable}{rrrrrrr}
+\hline
+$z\ [\mathrm{m}]$ & Schicht & $\sigma_v\ [\mathrm{kN/m^2}]$ & $u\ [\mathrm{kN/m^2}]$ & $e_h\ [\mathrm{kN/m^2}]$ & $e_v\ [\mathrm{kN/m^2}]$ & $w\ [\mathrm{kN/m^2}]$ \\
+\hline
+\endhead
+$0.00$ & Silt, sandig & $0.00$ & $0.00$ & $54.26$ & $-13.53$ & $0.00$ \\
+$0.50$ & Silt, sandig & $10.50$ & $0.00$ & $98.32$ & $-24.51$ & $0.00$ \\
+$2.50$ & Silt, sandig & $54.50$ & $20.00$ & $199.04$ & $-49.63$ & $20.00$ \\
+\hline
+\end{longtable}
+\subsubsection{Resultierende}
+\noindent\textbf{Kraft und Angriffspunkt je Meter Wand}
+\begin{equation*}
+E_h = \int_0^H e_h \,\mathrm{d}z, \quad z_h = \frac{1}{E_h} \int_0^H e_h \cdot z \,\mathrm{d}z
+\end{equation*}
+\noindent\textbf{Charakteristisch}
+\begin{longtable}{rrrrr}
+\hline
+Ursache & $E_h\ [\mathrm{kN/m}]$ & $E_v\ [\mathrm{kN/m}]$ & $z_h\ [\mathrm{m}]$ & $z_v\ [\mathrm{m}]$ \\
+\hline
+\endhead
+Boden mit ständiger Auflast & $230.6$ & $-57.5$ & $1.56$ & $1.56$ \\
+Veränderliche Auflast & $104.9$ & $-26.2$ & $1.25$ & $1.25$ \\
+Wasser & $20.0$ & $0.0$ & $1.83$ & – \\
+Zusammen & $355.5$ & $-83.7$ & $1.48$ & $1.46$ \\
+\hline
+\end{longtable}
+\subsubsection{Bemessungswerte}
+\hinweis{Annahme}{Jede Kraft mit allen ihren Komponenten mit demselben Beiwert (SIA 267:2013, 5.4.1.2).}
+\noindent\textbf{Erdwiderstand waagrecht} \hfill \normref{SIA 267:2013, 5.3.5.5 bis 5.3.5.7, Gl. (13), (14)}
+\begin{equation*}
+R_{h,d} = \frac{E_{ph,G,k}}{\gamma_M} = \frac{230.6\,\mathrm{kN}/\mathrm{m}}{1.4} = 164.7\,\mathrm{kN}/\mathrm{m}
+\end{equation*}
+\noindent\textbf{Erdwiderstand lotrecht} \hfill \normref{SIA 267:2013, 5.3.5.5 bis 5.3.5.7, Gl. (13), (14)}
+\begin{equation*}
+R_{v,d} = \frac{E_{pv,G,k}}{\gamma_M} = \frac{-57.5\,\mathrm{kN}/\mathrm{m}}{1.4} = -41.1\,\mathrm{kN}/\mathrm{m}
+\end{equation*}
+Die veränderliche Auflast zählt im Erdwiderstand nicht: sie wirkt günstig und liegt nicht immer – nach Vorgabe, nicht nachgeschlagen.
+
+\noindent\textbf{Wasserdruck waagrecht} \hfill \normref{SIA 260:2013, Tabelle 1}
+\begin{equation*}
+W_{h,d} = \gamma_W \cdot W_{h,k} = 1.2 \cdot 20\,\mathrm{kN}/\mathrm{m} = 24\,\mathrm{kN}/\mathrm{m}
+\end{equation*}
+\hinweis{Hinweis}{Der Wasserdruck ist eine Einwirkung für sich; auf beiden Seiten einer Wand darf er denselben Lastbeiwert tragen (SIA 267:2013, 12.5.2.1, Gl. (80), (81)).}
+\noindent\textbf{Bemessungswerte}
+\begin{longtable}{rrrrr}
+\hline
+Ursache & $E_h\ [\mathrm{kN/m}]$ & $E_v\ [\mathrm{kN/m}]$ & $z_h\ [\mathrm{m}]$ & $z_v\ [\mathrm{m}]$ \\
+\hline
+\endhead
+Boden mit ständiger Auflast & $164.7$ & $-41.1$ & $1.56$ & $1.56$ \\
+Veränderliche Auflast & zählt nicht & – & – & – \\
+Wasser & $24.0$ & $0.0$ & $1.83$ & – \\
+\hline
+\end{longtable}
+\subsubsection{Nicht gerechnet}
+\hinweis{Hinweis}{Wird hinter der Wand verdichtet, ist auch der Verdichtungsdruck zu bedenken; stark verdichtet kann er über dem Ruhedruck liegen (SIA 261:2020, 4.3.1.6; SIA 267:2013, 12.4.3.6).}
+\hinweis{Hinweis}{Der Verlauf ist nicht umgelagert; wie die Stützung der Wand ihn umlagert, sagt SIA 261:2020, 4.3.3.1, Tabelle 2.}
+\hinweis{Hinweis}{Der Erdwiderstand setzt eine Verschiebung der Wand gegen den Boden voraus, die zum Tragwerk passen muss; passt sie nicht, zählt weniger, oder der Boden wird als Teil des Tragwerks gerechnet (SIA 261:2020, 4.3.1.5).}
+\hinweis{Hinweis}{Mit δ < 0 schiebt der Erdwiderstand die Wand nach oben: die lotrechten Kräfte an der Wand, ihr Gewicht mitgezählt, müssen nach unten zeigen, sonst ist die Wandreibung überschätzt (Kap. 10.3; SIA 267:2013, 12.4.2.2).}
+\hinweis{Hinweis}{Hängt die Standfestigkeit am Erdwiderstand, liegt die Sohle vor der Wand um Δa tiefer: frei stehend 10 \% der Wandhöhe, gestützt 10 \% der Höhe zwischen der untersten Stütze und der Sohle, je höchstens 0.50 m (SIA 267:2013, 12.4.2.1).}
 \subsection{Erdbeben: Lager, von Hand}
 \noindent\textbf{Verhaltensbeiwert in x} \hfill \normref{SIA 262:2025, 4.3.9; SIA 263:2013, 4.9.1}
 \begin{equation*}
@@ -36706,6 +37534,75 @@ G = (z_1 \cdot \gamma + z_2 \cdot \gamma_g) \cdot \Delta x \qquad U = z_2 \cdot 
 \begin{equation*}
 F = \frac{c \cdot \Delta l + \left(G \cdot \cos\alpha - A \cdot \sin\alpha - U\right) \cdot \tan\varphi}{G \cdot \sin\alpha + A \cdot \cos\alpha}
 \end{equation*}
+\subsection{Erddruck}
+\noindent\textbf{Aktiver Erddruck nach Coulomb} \hfill \normref{Kap. 9.3.13}
+\begin{equation*}
+K_a = \frac{\cos^2(\varphi' + \alpha)}{\cos^2\alpha \cdot \cos(\delta - \alpha) \cdot \left[1 + \sqrt{\dfrac{\sin(\varphi' + \delta) \cdot \sin(\varphi' - \beta)}{\cos(\delta - \alpha) \cdot \cos(\alpha + \beta)}}\right]^2}
+\end{equation*}
+\noindent\textbf{Waagrecht und lotrecht} \hfill \normref{Kap. 9.3.13}
+\begin{equation*}
+K_h = K \cdot \cos(\delta - \alpha), \quad K_v = K \cdot \sin(\delta - \alpha)
+\end{equation*}
+\noindent\textbf{Auflast am Keil nach Coulomb} \hfill \normref{Kap. 14.5}
+\begin{equation*}
+f_q = \frac{1}{1 - \tan\alpha \cdot \tan\beta}
+\end{equation*}
+\noindent\textbf{Keil mit ebener Gleitfläche} \hfill \normref{Kap. 14.5}
+\begin{equation*}
+d = H \cdot \frac{1 - \tan\vartheta \cdot \tan\alpha}{\tan\vartheta - \tan\beta}, \quad G = \tfrac{1}{2} \cdot \gamma \cdot H \cdot d \cdot (1 - \tan\alpha \cdot \tan\beta), \quad l = \frac{H \cdot \tan\alpha + d}{\cos\vartheta}
+\end{equation*}
+\noindent\textbf{Aktiver Erddruck des Keils} \hfill \normref{Kap. 14.5}
+\begin{equation*}
+E_a(\vartheta) = \frac{G \cdot \sin(\vartheta - \varphi') - c' \cdot l \cdot \cos\varphi'}{\cos(\vartheta - \varphi' - \delta + \alpha)} \rightarrow \max
+\end{equation*}
+\noindent\textbf{Spannungen im Boden} \hfill \normref{Kap. 9.3.12, 9.3.16}
+\begin{equation*}
+\sigma_v = \sum \gamma_i \cdot \Delta z_i, \quad u = \gamma_w \cdot (z - t_w), \quad \sigma'_v = \sigma_v - u
+\end{equation*}
+\noindent\textbf{Aktiver Erddruck} \hfill \normref{SIA 261:2020, 4.3.2.3, Gl. (3), (4)}
+\begin{equation*}
+e_{ah} = K_{ah} \cdot (\sigma'_v + f_q \cdot q) - 2 \cdot c'_k \cdot \sqrt{K_{ah}}, \quad e_{av} = e_{ah} \cdot \tan(\delta - \alpha)
+\end{equation*}
+\noindent\textbf{Kraft und Angriffspunkt je Meter Wand}
+\begin{equation*}
+E_h = \int_0^H e_h \,\mathrm{d}z, \quad z_h = \frac{1}{E_h} \int_0^H e_h \cdot z \,\mathrm{d}z
+\end{equation*}
+\noindent\textbf{Erddruck waagrecht} \hfill \normref{SIA 260:2013, Tabelle 1}
+\begin{equation*}
+E_{h,d} = \gamma_{G,Q} \cdot (E_{h,G,k} + E_{h,Q,k})
+\end{equation*}
+\noindent\textbf{Ruhedruckbeiwert für normal konsolidierten Boden} \hfill \normref{SIA 261:2020, 4.3.2.4, Gl. (5)}
+\begin{equation*}
+K_0 = \frac{(1 - \sin\varphi'_k) \cdot (1 + \sin\beta)}{\cos\beta}
+\end{equation*}
+\noindent\textbf{Ruhedruck} \hfill \normref{SIA 261:2020, 4.3.2.4, Gl. (5)}
+\begin{equation*}
+e_{0h} = K_{0h} \cdot (\sigma'_v + q), \quad e_{0v} = e_{0h} \cdot \tan(\delta - \alpha)
+\end{equation*}
+\noindent\textbf{Erhöht aktiv, je Komponente} \hfill \normref{nach Vorgabe, nicht nachgeschlagen}
+\begin{equation*}
+e = e_a + \mu \cdot (e_0 - e_a)
+\end{equation*}
+\noindent\textbf{Wasserdruck waagrecht} \hfill \normref{SIA 260:2013, Tabelle 1}
+\begin{equation*}
+W_{h,d} = \gamma_W \cdot W_{h,k}
+\end{equation*}
+\noindent\textbf{Erdwiderstand nach Coulomb} \hfill \normref{Kap. 9.3.13}
+\begin{equation*}
+K_p = \frac{\cos^2(\varphi' - \alpha)}{\cos^2\alpha \cdot \cos(\delta - \alpha) \cdot \left[1 - \sqrt{\dfrac{\sin(\varphi' - \delta) \cdot \sin(\varphi' + \beta)}{\cos(\delta - \alpha) \cdot \cos(\alpha + \beta)}}\right]^2}
+\end{equation*}
+\noindent\textbf{Erdwiderstand des Keils} \hfill \normref{Kap. 14.5}
+\begin{equation*}
+E_p(\vartheta) = \frac{G \cdot \sin(\vartheta + \varphi') + c' \cdot l \cdot \cos\varphi'}{\cos(\vartheta + \varphi' - \delta + \alpha)} \rightarrow \min
+\end{equation*}
+\noindent\textbf{Erdwiderstand} \hfill \normref{SIA 261:2020, 4.3.2.5, Gl. (6), (7)}
+\begin{equation*}
+e_{ph} = K_{ph} \cdot (\sigma'_v + f_q \cdot q) + 2 \cdot c'_k \cdot \sqrt{K_{ph}}, \quad e_{pv} = e_{ph} \cdot \tan(\delta - \alpha)
+\end{equation*}
+\noindent\textbf{Erdwiderstand waagrecht} \hfill \normref{SIA 267:2013, 5.3.5.5 bis 5.3.5.7, Gl. (13), (14)}
+\begin{equation*}
+R_{h,d} = \frac{E_{ph,G,k}}{\gamma_M}
+\end{equation*}
 \subsection{Erdbeben}
 Das Beben wird durch waagrechte Kräfte ersetzt: je Hauptrichtung eine Ersatzkraft aus dem Bemessungsspektrum bei der Grundschwingzeit, verteilt auf die Geschosse nach Höhe und Gewicht. Der Kern trägt sie als Kragarm, eingespannt am Fuss, in jedem Geschoss mit dessen Biegesteifigkeit; getrennte Teile am Fuss je nach ihrem Anteil daran.
 
@@ -38979,6 +39876,52 @@ Nachweis & Bezeichnung & Widerstand & Einwirkung & $\alpha_{eff}$ \\
 Geländebruch & Hang & $R_d = 23.2\,\mathrm{kN}/\mathrm{m}$ & $E_d = 19.5\,\mathrm{kN}/\mathrm{m}$ & $1.19$ \\
 \hline
 \end{xltabular}
+\subsection{Geneigte Stützmauer}
+\noindent\textbf{Kennzahlen}
+\begin{longtable}{llr}
+\hline
+Kennzahl & Zeichen & Wert \\
+\hline
+\endhead
+Erddruck waagrecht & $E_{h,d}$ & $71.6\,\mathrm{kN}/\mathrm{m}$ \\
+Erddruck lotrecht & $E_{v,d}$ & $17.4\,\mathrm{kN}/\mathrm{m}$ \\
+\hline
+\end{longtable}
+\subsection{Erhöht aktiv}
+\noindent\textbf{Kennzahlen}
+\begin{longtable}{llr}
+\hline
+Kennzahl & Zeichen & Wert \\
+\hline
+\endhead
+Erddruck waagrecht & $E_{h,d}$ & $64.2\,\mathrm{kN}/\mathrm{m}$ \\
+Erddruck lotrecht & $E_{v,d}$ & $5.6\,\mathrm{kN}/\mathrm{m}$ \\
+Wasserdruck waagrecht & $W_{h,d}$ & $24\,\mathrm{kN}/\mathrm{m}$ \\
+\hline
+\end{longtable}
+\subsection{Undrainierter Ton}
+\noindent\textbf{Kennzahlen}
+\begin{longtable}{llr}
+\hline
+Kennzahl & Zeichen & Wert \\
+\hline
+\endhead
+Erddruck waagrecht & $E_{h,d}$ & $20.9\,\mathrm{kN}/\mathrm{m}$ \\
+Erddruck lotrecht & $E_{v,d}$ & $0\,\mathrm{kN}/\mathrm{m}$ \\
+\hline
+\end{longtable}
+\subsection{Erdwiderstand mit Wasser}
+\noindent\textbf{Kennzahlen}
+\begin{longtable}{llr}
+\hline
+Kennzahl & Zeichen & Wert \\
+\hline
+\endhead
+Erdwiderstand waagrecht & $R_{h,d}$ & $164.7\,\mathrm{kN}/\mathrm{m}$ \\
+Erdwiderstand lotrecht & $R_{v,d}$ & $-41.1\,\mathrm{kN}/\mathrm{m}$ \\
+Wasserdruck waagrecht & $W_{h,d}$ & $24\,\mathrm{kN}/\mathrm{m}$ \\
+\hline
+\end{longtable}
 \subsection{Lager, von Hand}
 \noindent\textbf{Angaben zum Gebäude}
 \begin{equation*}
@@ -39041,6 +39984,7 @@ Mindestens ein Nachweis ist nicht erfüllt.
 \hinweis{Warnung}{Querschnittsanalyse 'Hinterschnittene Blechdecke', Schief: Eine Blechverbunddecke trägt in Richtung ihrer Rippen (5.4.1.1): nachgewiesen werden N, M\_y und V\_z über die ganze gezeichnete Breite b – M\_z, V\_y und T nicht.}
 \hinweis{Warnung}{Setzung 'Ohne Schicht': noch keine Schicht – unter «Schichten» eine anlegen → kein Nachweis.}
 \hinweis{Warnung}{Pfahl 'Mikropfahl, Versuch': die Schichten reichen nicht bis unter den Fuss → keine Steifigkeit.}
+\hinweis{Warnung}{Erddruck 'Wand ohne Schicht': Noch keine Schicht – die Schichten hinter der Wand von oben nach unten eingeben → nichts zu rechnen.}
 \hinweis{Warnung}{Erdbeben 'Kern ohne Querschnitt': noch keine Querschnittsanalyse gewählt («Dach») → kein Nachweis.}
 \section{Werte}
 \begin{xltabular}{\linewidth}{>{\raggedright\arraybackslash}Xlrll}
@@ -39651,6 +40595,71 @@ Beiwert der Nutzlast, quasi-ständig & $\psi_{2,7}$ & $0.3$ &  & Vorgabe \\
 Beiwert der Nutzlast, quasi-ständig & $\psi_{2,8}$ & $0.3$ &  & Vorgabe \\
 Verhaltensbeiwert in x & $q_x$ & $3$ &  & Vorgabe \\
 Verhaltensbeiwert in y & $q_y$ & $3$ &  & Vorgabe \\
+Höhe der Wand & $H$ & $5$ & m & Vorgabe \\
+Neigung der Wand gegen die Lotrechte & $\alpha$ & $10$ & ° & Vorgabe \\
+Neigung des Geländes hinter der Wand & $\beta$ & $20$ & ° & Vorgabe \\
+Kohäsion der Schicht 1, charakteristisch & $c'_{k,1}$ & $6$ & kPa & berechnet \\
+Kohäsion der Schicht 2, charakteristisch & $c'_{k,2}$ & $5$ & kPa & berechnet \\
+Dicke der Schicht 1 & $d_{1}$ & $2$ & m & Vorgabe \\
+Dicke der Schicht 2 & $d_{2}$ & $4$ & m & Vorgabe \\
+Erddruck waagrecht, Bemessungswert & $E_{h,d}$ & $71.6$ & kN/m & berechnet \\
+Erddruck lotrecht, Bemessungswert & $E_{v,d}$ & $17.4$ & kN/m & berechnet \\
+Raumlast der Schicht 1 über dem Grundwasser & $\gamma_{1}$ & $21$ & kN/m³ & berechnet \\
+Raumlast der Schicht 2 über dem Grundwasser & $\gamma_{2}$ & $22$ & kN/m³ & berechnet \\
+Lastbeiwert des Erddrucks aus Boden und Auflast & $\gamma_{G,Q}$ & $1.35$ &  & Vorgabe \\
+Raumlast der Schicht 1 unter dem Grundwasser & $\gamma_{g,1}$ & $22$ & kN/m³ & berechnet \\
+Raumlast der Schicht 2 unter dem Grundwasser & $\gamma_{g,2}$ & $23$ & kN/m³ & berechnet \\
+Reibungswinkel der Schicht 1, charakteristisch & $\varphi'_{k,1}$ & $33$ & ° & berechnet \\
+Reibungswinkel der Schicht 2, charakteristisch & $\varphi'_{k,2}$ & $36$ & ° & berechnet \\
+Ständige Auflast auf dem Gelände & $q_G$ & $5$ & kN/m² & Vorgabe \\
+Veränderliche Auflast auf dem Gelände & $q_Q$ & $10$ & kN/m² & Vorgabe \\
+Höhe der Wand & $H$ & $4$ & m & Vorgabe \\
+Neigung der Wand gegen die Lotrechte & $\alpha$ & $-5$ & ° & Vorgabe \\
+Neigung des Geländes hinter der Wand & $\beta$ & $-10$ & ° & Vorgabe \\
+Kohäsion der Schicht 1, charakteristisch & $c'_{k,1}$ & $0$ & kPa & berechnet \\
+Dicke der Schicht 1 & $d_{1}$ & $4.5$ & m & Vorgabe \\
+Erddruck waagrecht, Bemessungswert & $E_{h,d}$ & $64.2$ & kN/m & berechnet \\
+Erddruck lotrecht, Bemessungswert & $E_{v,d}$ & $5.6$ & kN/m & berechnet \\
+Wasserdruck waagrecht, Bemessungswert & $W_{h,d}$ & $24$ & kN/m & berechnet \\
+Raumlast der Schicht 1 über dem Grundwasser & $\gamma_{1}$ & $21$ & kN/m³ & berechnet \\
+Lastbeiwert des Erddrucks aus Boden und Auflast & $\gamma_{G,Q}$ & $1.35$ &  & Vorgabe \\
+Lastbeiwert des Wasserdrucks & $\gamma_W$ & $1.2$ &  & Vorgabe \\
+Raumlast der Schicht 1 unter dem Grundwasser & $\gamma_{g,1}$ & $22$ & kN/m³ & berechnet \\
+Raumlast des Grundwassers & $\gamma_w$ & $10$ & kN/m³ & berechnet \\
+Anteil des Ruhedrucks am erhöhten aktiven Erddruck & $\mu$ & $0.5$ &  & Vorgabe \\
+Reibungswinkel der Schicht 1, charakteristisch & $\varphi'_{k,1}$ & $35$ & ° & berechnet \\
+Ständige Auflast auf dem Gelände & $q_G$ & $0$ & kN/m² & Vorgabe \\
+Veränderliche Auflast auf dem Gelände & $q_Q$ & $0$ & kN/m² & Vorgabe \\
+Tiefe des Grundwasserspiegels hinter der Wand & $t_w$ & $2$ & m & Vorgabe \\
+Höhe der Wand & $H$ & $3$ & m & Vorgabe \\
+Neigung der Wand gegen die Lotrechte & $\alpha$ & $0$ & ° & Vorgabe \\
+Neigung des Geländes hinter der Wand & $\beta$ & $0$ & ° & Vorgabe \\
+Dicke der Schicht 1 & $d_{1}$ & $3$ & m & Vorgabe \\
+Erddruck waagrecht, Bemessungswert & $E_{h,d}$ & $20.9$ & kN/m & berechnet \\
+Erddruck lotrecht, Bemessungswert & $E_{v,d}$ & $0$ & kN/m & berechnet \\
+Raumlast der Schicht 1 über dem Grundwasser & $\gamma_{1}$ & $18$ & kN/m³ & berechnet \\
+Lastbeiwert des Erddrucks aus Boden und Auflast & $\gamma_{G,Q}$ & $1.35$ &  & Vorgabe \\
+Raumlast der Schicht 1 unter dem Grundwasser & $\gamma_{g,1}$ & $19$ & kN/m³ & berechnet \\
+Ständige Auflast auf dem Gelände & $q_G$ & $0$ & kN/m² & Vorgabe \\
+Veränderliche Auflast auf dem Gelände & $q_Q$ & $5$ & kN/m² & Vorgabe \\
+Undrainierte Scherfestigkeit der Schicht 1, charakteristisch & $s_{u,k,1}$ & $25$ & kPa & berechnet \\
+Höhe der Wand & $H$ & $2.5$ & m & Vorgabe \\
+Neigung der Wand gegen die Lotrechte & $\alpha$ & $0$ & ° & Vorgabe \\
+Neigung des Geländes hinter der Wand & $\beta$ & $0$ & ° & Vorgabe \\
+Kohäsion der Schicht 1, charakteristisch & $c'_{k,1}$ & $3$ & kPa & berechnet \\
+Dicke der Schicht 1 & $d_{1}$ & $3$ & m & Vorgabe \\
+Erdwiderstand waagrecht, Bemessungswert & $R_{h,d}$ & $164.7$ & kN/m & berechnet \\
+Erdwiderstand lotrecht, Bemessungswert & $R_{v,d}$ & $-41.1$ & kN/m & berechnet \\
+Wasserdruck waagrecht, Bemessungswert & $W_{h,d}$ & $24$ & kN/m & berechnet \\
+Raumlast der Schicht 1 über dem Grundwasser & $\gamma_{1}$ & $21$ & kN/m³ & berechnet \\
+Widerstandsbeiwert des Erdwiderstands & $\gamma_M$ & $1.4$ &  & Vorgabe \\
+Lastbeiwert des Wasserdrucks & $\gamma_W$ & $1.2$ &  & Vorgabe \\
+Raumlast der Schicht 1 unter dem Grundwasser & $\gamma_{g,1}$ & $22$ & kN/m³ & berechnet \\
+Raumlast des Grundwassers & $\gamma_w$ & $10$ & kN/m³ & berechnet \\
+Reibungswinkel der Schicht 1, charakteristisch & $\varphi'_{k,1}$ & $28$ & ° & berechnet \\
+Ständige Auflast auf dem Gelände & $q_G$ & $0$ & kN/m² & Vorgabe \\
+Veränderliche Auflast auf dem Gelände & $q_Q$ & $10$ & kN/m² & Vorgabe \\
+Tiefe des Grundwasserspiegels hinter der Wand & $t_w$ & $0.5$ & m & Vorgabe \\
 Kleinste Stabkraft, bezogen auf die grösste & $N_{min}$ & $1$ & \% & Vorgabe \\
 Abstand der Knoten im Raster & $h$ & $1$ & m & Vorgabe \\
 Gewicht des Zugs gegenüber dem Druck & $w_Z$ & $1$ &  & Vorgabe \\

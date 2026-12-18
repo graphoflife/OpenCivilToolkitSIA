@@ -1,5 +1,5 @@
 ---
-erzeugt: 32e09164e375
+erzeugt: 65089b5c8286
 art: modul
 tags: [modul]
 ---
@@ -203,6 +203,22 @@ die Mantelreibung aus dem geotechnischen Bericht, der Spitzendruck
 eingegeben, quer leicht belastet – und schon das trägt er nicht: ein
 gezogener Stab hält quer wenig, und am Terrain drückt er den Kies
 stärker, als dieser hält.
+
+### _erddruecke
+
+```python
+def _erddruecke(p: Projekt, boden: Dict[str, str]) -> None
+```
+
+Was die Wände des Beispiels nie zeigen. Eine Stützmauer, um 10° geneigt,
+hinter ihr Gelände, das um 20° ansteigt, mit Auflast, auf Hangschutt
+über Moräne: der Keil knickt an der Grenze, wo die Kohäsion den Erddruck
+unter null drückte, gilt er ohne sie, und ein Hinweis nennt für so
+steiles Gelände den erhöhten aktiven Erddruck. Eine glatte Wand im
+Kies, erhöht aktiv, das Gelände fallend, mit Grundwasser. Eine Wand im
+Seeton, undrainiert, oben mit dem kleinsten Erddruck von 5 kN/m². Der
+Erdwiderstand mit Wasser und Kohäsion, ohne die veränderliche Auflast
+in der Bemessung. Und eine Wand ohne Schicht, die sagt, was fehlt.
 
 ### _gebaeude
 

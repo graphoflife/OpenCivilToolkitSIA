@@ -1,5 +1,5 @@
 ---
-erzeugt: 871558820859
+erzeugt: fb53d1ad1375
 art: modul
 tags: [modul]
 ---
@@ -48,6 +48,7 @@ Die vollstaendige, speicherbare Beschreibung eines Projekts.
 - `setzungen: List[SetzungEintrag] = field(default_factory=list)` – Flachfundamente auf geschichtetem Baugrund, mit ihrer Setzung.
 - `pfaehle: List[PfahlEintrag] = field(default_factory=list)` – Einzelpfähle: Bohr- und Mikropfähle mit äusserem und innerem Widerstand.
 - `boeschungen: List[BoeschungEintrag] = field(default_factory=list)` – Böschungen im Schnitt, aus Schichten und Grundwasser – für ihre Stabilität.
+- `erddruecke: List[ErddruckEintrag] = field(default_factory=list)` – Wände mit dem Boden dahinter, für ihren Erddruck – Schichten, Grundwasser und Auflast.
 - `erdbeben: List[ErdbebenEintrag] = field(default_factory=list)` – Gebäude im Erdbeben, nach dem Ersatzkraftverfahren – Geschosse, jedes mit seinem Kern.
 - `skripte: List[SkriptEintrag] = field(default_factory=list)` – Die Python-Skripte der App «Python» – gespeichert, nicht gerechnet.
 - `sandboxen: Dict[str, str] = field(default_factory=dict)` – Je Liste einer App ([[opencivil.projekt.projekt#Konstanten|APPLISTEN]]) die Kennung ihrer Sandbox, des Eintrags zum Ausprobieren – siehe [[opencivil.projekt.projekt#Projekt.sandbox_zuruecksetzen|sandbox_zuruecksetzen]]. Hier und nicht an den Eintraegen: so steht die Regel an einer Stelle, und eine Kopie der Sandbox ist von selbst ein gewoehnlicher Eintrag.
@@ -391,6 +392,7 @@ Jeder Nachweis einmal laut – gebaut in [[opencivil.projekt.beispiele|.beispiel
 - [[opencivil.projekt.durchstanzen]]
 - [[opencivil.projekt.eintraege]]
 - [[opencivil.projekt.erdbeben]]
+- [[opencivil.projekt.erddruck]]
 - [[opencivil.projekt.fachwerkmodell]]
 - [[opencivil.projekt.grundbruch]]
 - [[opencivil.projekt.lesen]]

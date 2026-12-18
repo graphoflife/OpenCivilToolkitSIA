@@ -26,6 +26,9 @@ from opencivil.decke.schnitt import BALKENGROESSEN
 from opencivil.erdbeben import ersatzkraft
 from opencivil.erdbeben.ersatzkraft import Schwingzeit
 from opencivil.erdbeben.standort import Baugrundklasse, Bauwerksklasse, Erdbebenzone
+from opencivil.erddruck.hilfe import HILFE as ERDDRUCKHILFE
+from opencivil.erddruck.wand import Erddruckart, Wandreibung, Zugzone
+from opencivil.erddruck.werk import Grundwasser
 from opencivil.geotechnik.fundamentform import Fundamentform
 from opencivil.fundament.bauteil import Kombinationsart
 from opencivil.fundament.geometrie import Form, Plattenseiten, Seiten
@@ -299,6 +302,18 @@ def katalog(sprache: str = "de") -> dict:
             "expositionsklassen": stellungen(Expositionsklasse),
             "endausbildungen": stellungen(Endausbildung, bild="endausbildung"),
             "kombinationsarten": stellungen(Kombinationsart),
+        },
+        # Die Wahlen einer Wand im Erddruck -- je ein Schalter, das Wort auf
+        # dem Knopf, darüber, was es heisst --, die Art mit ihrem Bild: wie weit
+        # die Wand nachgibt, und ob mit ihr eine Zugzone zählt, nur mit dem
+        # aktiven Erddruck.
+        "erddruck": {
+            "arten": stellungen(Erddruckart, bild="erddruckart", zugzone=lambda a: a.mit_aktivem),
+            "wandreibungen": stellungen(Wandreibung),
+            "zugzonen": stellungen(Zugzone),
+            "grundwasser": stellungen(Grundwasser),
+            # Die Hilfe je Kapitel, mit den Zahlen, mit denen der Kern rechnet.
+            "hilfe": ERDDRUCKHILFE,
         },
         # Wie ein Boden trägt -- der Schalter, den Pfahl, Grundbruch und Böschung
         # teilen -- und je Stellung die Felder, mit denen er so trägt.

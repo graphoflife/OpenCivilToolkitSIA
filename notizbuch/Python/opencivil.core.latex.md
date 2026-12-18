@@ -1,5 +1,5 @@
 ---
-erzeugt: 7e753c23d2ad
+erzeugt: 6c4209aa9bdb
 art: modul
 tags: [modul]
 ---
@@ -580,6 +580,7 @@ Leser sieht alle Zweige und erkennt, welcher gegriffen hat.
 - [[opencivil.web.anzeige]]
 - [[opencivil.web.durchstanzdaten]]
 - [[opencivil.web.erdbebendaten]]
+- [[opencivil.web.erddruckdaten]]
 - [[opencivil.web.grundbruchdaten]]
 - [[opencivil.web.pfahldaten]]
 - [[opencivil.web.setzungsdaten]]

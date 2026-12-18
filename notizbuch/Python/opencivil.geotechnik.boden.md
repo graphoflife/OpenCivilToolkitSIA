@@ -1,5 +1,5 @@
 ---
-erzeugt: b1718662bc8e
+erzeugt: 99cd20236492
 art: modul
 tags: [modul]
 ---
@@ -22,7 +22,21 @@ Die Zahl heisst im Bauteil wie bis 2026-12-18 ihr Feld – `phi_k`,
 ([[opencivil.core.vorgaben#Feld|Feld]]): die Rechnung dahinter liest sie
 wie vorher, nur kommt sie nicht mehr aus dem Eintrag.
 
+Was eine Schicht, die traegt, aus ihrem Boden liest, steht hier einmal: die
+Raumlasten ([[opencivil.geotechnik.boden#Konstanten|RAUMLASTEN]]) und je Verhalten die Festigkeit
+([[opencivil.geotechnik.boden#festigkeit|festigkeit]]) – fuer den Pfahl und den Erddruck. Bis 2026-12-18
+stand es beim Pfahl.
+
 ## Inhalt
+
+### festigkeit
+
+```python
+def festigkeit(verhalten: Verhalten) -> Tuple[Feld, ...]
+```
+
+Womit der Boden einer Schicht mit diesem Verhalten traegt: drainiert
+φ'_k und c'_k, undrainiert s_u,k ([[opencivil.geotechnik.verhalten#Verhalten.festigkeiten|Verhalten.festigkeiten]]).
 
 ### Bodenwert
 
@@ -42,6 +56,11 @@ def rechne(self, e: Eingaben, p: Protokoll) -> Mapping[str, Groesse]
 ```
 
 
+## Konstanten
+
+- `RAUMLASTEN = (Feld('gamma', '\\gamma', KN_PRO_M3, T('Raumlast der # über dem Grund…` – Die Raumlasten des Bodens einer Schicht: über dem Grundwasser feucht, darunter gesättigt.
+- `FESTIGKEIT = {'phi_k': Feld('phi_k', "\\varphi'_k", GRAD, T('Reibungswinkel der #,…` – Je Kennwert der Festigkeit seine Zahl in der Schicht; welche gelten, sagt das Verhalten.
+
 ## Braucht
 
 - [[opencivil.core.berechnung]]
@@ -50,10 +69,12 @@ def rechne(self, e: Eingaben, p: Protokoll) -> Mapping[str, Groesse]
 - [[opencivil.core.sprache]]
 - [[opencivil.core.vorgaben]]
 - [[opencivil.core.wert]]
+- [[opencivil.geotechnik.verhalten]]
 - [[opencivil.material.basis]]
 
 ## Gebraucht von
 
+- [[opencivil.erddruck.werk]]
 - [[opencivil.geotechnik.fundament]]
 - [[opencivil.geotechnik.setzung]]
 - [[opencivil.pfahl.pfahl]]

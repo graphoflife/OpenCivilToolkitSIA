@@ -167,6 +167,12 @@
       "bereich": "Pfähle"
     },
     {
+      "name": "Erddruck",
+      "pfad": "Formelsammlung/Themen/Erddruck.md",
+      "art": "thema",
+      "bereich": "Erddruck"
+    },
+    {
       "name": "Erdbeben",
       "pfad": "Formelsammlung/Themen/Erdbeben.md",
       "art": "thema",
@@ -462,6 +468,24 @@
       ]
     },
     {
+      "name": "Aktiver Erddruck des Keils",
+      "pfad": "Formelsammlung/Formeln/Aktiver Erddruck des Keils.md",
+      "art": "formel",
+      "zeichen": [],
+      "themen": [
+        "Erddruck"
+      ]
+    },
+    {
+      "name": "Aktiver Erddruck über die Tiefe",
+      "pfad": "Formelsammlung/Formeln/Aktiver Erddruck über die Tiefe.md",
+      "art": "formel",
+      "zeichen": [],
+      "themen": [
+        "Erddruck"
+      ]
+    },
+    {
       "name": "Anrechenbare Durchstanzbewehrung",
       "pfad": "Formelsammlung/Formeln/Anrechenbare Durchstanzbewehrung.md",
       "art": "formel",
@@ -517,6 +541,15 @@
       "zeichen": [],
       "themen": [
         "Balkensystem analytisch"
+      ]
+    },
+    {
+      "name": "Auflast am Keil nach Coulomb",
+      "pfad": "Formelsammlung/Formeln/Auflast am Keil nach Coulomb.md",
+      "art": "formel",
+      "zeichen": [],
+      "themen": [
+        "Erddruck"
       ]
     },
     {
@@ -743,6 +776,24 @@
       ],
       "themen": [
         "Mauerwerk"
+      ]
+    },
+    {
+      "name": "Beiwert des aktiven Erddrucks nach Coulomb",
+      "pfad": "Formelsammlung/Formeln/Beiwert des aktiven Erddrucks nach Coulomb.md",
+      "art": "formel",
+      "zeichen": [],
+      "themen": [
+        "Erddruck"
+      ]
+    },
+    {
+      "name": "Beiwert des Erdwiderstands nach Coulomb",
+      "pfad": "Formelsammlung/Formeln/Beiwert des Erdwiderstands nach Coulomb.md",
+      "art": "formel",
+      "zeichen": [],
+      "themen": [
+        "Erddruck"
       ]
     },
     {
@@ -1076,6 +1127,28 @@
       ]
     },
     {
+      "name": "Bemessungswert des Erddrucks",
+      "pfad": "Formelsammlung/Formeln/Bemessungswert des Erddrucks.md",
+      "art": "formel",
+      "zeichen": [
+        "E_{h,d}"
+      ],
+      "themen": [
+        "Erddruck"
+      ]
+    },
+    {
+      "name": "Bemessungswert des Erdwiderstands",
+      "pfad": "Formelsammlung/Formeln/Bemessungswert des Erdwiderstands.md",
+      "art": "formel",
+      "zeichen": [
+        "R_{h,d}"
+      ],
+      "themen": [
+        "Erddruck"
+      ]
+    },
+    {
       "name": "Bemessungswert des Erdwiderstands am Pfahl",
       "pfad": "Formelsammlung/Formeln/Bemessungswert des Erdwiderstands am Pfahl.md",
       "art": "formel",
@@ -1084,6 +1157,17 @@
       ],
       "themen": [
         "Äusserer Pfahlwiderstand quer"
+      ]
+    },
+    {
+      "name": "Bemessungswert des Grundwasserdrucks",
+      "pfad": "Formelsammlung/Formeln/Bemessungswert des Grundwasserdrucks.md",
+      "art": "formel",
+      "zeichen": [
+        "W_{h,d}"
+      ],
+      "themen": [
+        "Erddruck"
       ]
     },
     {
@@ -1962,12 +2046,39 @@
       ]
     },
     {
+      "name": "Erddruckbeiwert waagrecht und lotrecht",
+      "pfad": "Formelsammlung/Formeln/Erddruckbeiwert waagrecht und lotrecht.md",
+      "art": "formel",
+      "zeichen": [],
+      "themen": [
+        "Erddruck"
+      ]
+    },
+    {
+      "name": "Erdwiderstand des Keils",
+      "pfad": "Formelsammlung/Formeln/Erdwiderstand des Keils.md",
+      "art": "formel",
+      "zeichen": [],
+      "themen": [
+        "Erddruck"
+      ]
+    },
+    {
       "name": "Erdwiderstand je Meter Pfahl",
       "pfad": "Formelsammlung/Formeln/Erdwiderstand je Meter Pfahl.md",
       "art": "formel",
       "zeichen": [],
       "themen": [
         "Äusserer Pfahlwiderstand quer"
+      ]
+    },
+    {
+      "name": "Erdwiderstand über die Tiefe",
+      "pfad": "Formelsammlung/Formeln/Erdwiderstand über die Tiefe.md",
+      "art": "formel",
+      "zeichen": [],
+      "themen": [
+        "Erddruck"
       ]
     },
     {
@@ -2045,6 +2156,15 @@
       "zeichen": [],
       "themen": [
         "Blechverbunddecke"
+      ]
+    },
+    {
+      "name": "Erhöhter aktiver Erddruck über die Tiefe",
+      "pfad": "Formelsammlung/Formeln/Erhöhter aktiver Erddruck über die Tiefe.md",
+      "art": "formel",
+      "zeichen": [],
+      "themen": [
+        "Erddruck"
       ]
     },
     {
@@ -3115,6 +3235,15 @@
       "zeichen": [],
       "themen": [
         "Knicken"
+      ]
+    },
+    {
+      "name": "Keil mit ebener Gleitfläche",
+      "pfad": "Formelsammlung/Formeln/Keil mit ebener Gleitfläche.md",
+      "art": "formel",
+      "zeichen": [],
+      "themen": [
+        "Erddruck"
       ]
     },
     {
@@ -4461,6 +4590,7 @@
       "themen": [
         "Fundament",
         "Pfahl",
+        "Erddruck",
         "Böschung"
       ]
     },
@@ -4577,6 +4707,15 @@
       ]
     },
     {
+      "name": "Resultierende des Erddrucks und ihr Angriffspunkt",
+      "pfad": "Formelsammlung/Formeln/Resultierende des Erddrucks und ihr Angriffspunkt.md",
+      "art": "formel",
+      "zeichen": [],
+      "themen": [
+        "Erddruck"
+      ]
+    },
+    {
       "name": "Rippenbreite einer Blechverbunddecke",
       "pfad": "Formelsammlung/Formeln/Rippenbreite einer Blechverbunddecke.md",
       "art": "formel",
@@ -4681,6 +4820,24 @@
       ],
       "themen": [
         "Spannung-Dehnung-Analyse"
+      ]
+    },
+    {
+      "name": "Ruhedruck über die Tiefe",
+      "pfad": "Formelsammlung/Formeln/Ruhedruck über die Tiefe.md",
+      "art": "formel",
+      "zeichen": [],
+      "themen": [
+        "Erddruck"
+      ]
+    },
+    {
+      "name": "Ruhedruckbeiwert",
+      "pfad": "Formelsammlung/Formeln/Ruhedruckbeiwert.md",
+      "art": "formel",
+      "zeichen": [],
+      "themen": [
+        "Erddruck"
       ]
     },
     {
@@ -5213,6 +5370,15 @@
       ],
       "themen": [
         "Durchstanzen"
+      ]
+    },
+    {
+      "name": "Spannungen im Boden hinter der Wand",
+      "pfad": "Formelsammlung/Formeln/Spannungen im Boden hinter der Wand.md",
+      "art": "formel",
+      "zeichen": [],
+      "themen": [
+        "Erddruck"
       ]
     },
     {
@@ -9310,6 +9476,13 @@
       ]
     },
     {
+      "name": "opencivil.erddruck.hilfe",
+      "pfad": "Python/opencivil.erddruck.hilfe.md",
+      "art": "modul",
+      "kurz": "was hinter dem Fragezeichen eines Erddrucks steht.",
+      "stichworte": []
+    },
+    {
       "name": "opencivil.erddruck.wand",
       "pfad": "Python/opencivil.erddruck.wand.md",
       "art": "modul",
@@ -9343,6 +9516,7 @@
         "Schichtwerte",
         "Schichtwerte.keil",
         "schichtwerte",
+        "profil",
         "spannungen",
         "Strecke",
         "Strecke.laenge",
@@ -9372,6 +9546,30 @@
         "Befund",
         "Befund.gerechnet",
         "rechne"
+      ]
+    },
+    {
+      "name": "opencivil.erddruck.werk",
+      "pfad": "Python/opencivil.erddruck.werk.md",
+      "art": "modul",
+      "kurz": "eine Wand und ihr Erddruck im Rechenwerk.",
+      "stichworte": [
+        "Grundwasser",
+        "Grundwasser.beschriftung",
+        "Grundwasser.erklaerung",
+        "_grundwasser",
+        "_erddruck",
+        "_bemessung",
+        "aus_dem_boden",
+        "Bodenschicht",
+        "Erddruckrechnung",
+        "Erddruckrechnung.rechne",
+        "Erddruckwand",
+        "Erddruckwand.baustoffe",
+        "Erddruckwand.abschnitt",
+        "Erddruckwand.vorab",
+        "Erddruckwand.wand_aus",
+        "befund_von"
       ]
     },
     {
@@ -10004,6 +10202,7 @@
       "art": "modul",
       "kurz": "die Zahlen eines Bodens in der Rechnung eines Bauteils.",
       "stichworte": [
+        "festigkeit",
         "Bodenwert",
         "Bodenwert.rechne"
       ]
@@ -13039,6 +13238,15 @@
       ]
     },
     {
+      "name": "opencivil.projekt.aufbau.erddruck",
+      "pfad": "Python/opencivil.projekt.aufbau.erddruck.md",
+      "art": "modul",
+      "kurz": "der Erddruck auf eine Wand wird Rechnung.",
+      "stichworte": [
+        "bauen"
+      ]
+    },
+    {
       "name": "opencivil.projekt.aufbau.fachwerkmodell",
       "pfad": "Python/opencivil.projekt.aufbau.fachwerkmodell.md",
       "art": "modul",
@@ -13345,6 +13553,7 @@
         "Baukasten.setzung",
         "Baukasten.pfahl",
         "Baukasten.boeschung",
+        "Baukasten.erddruck",
         "Baukasten.gebaeude",
         "Baukasten.skript",
         "Baukasten._anlegen",
@@ -13370,6 +13579,7 @@
         "_grundbrueche",
         "_setzungen",
         "_pfaehle",
+        "_erddruecke",
         "_gebaeude",
         "_tragwand",
         "_wand",
@@ -13537,6 +13747,7 @@
         "balkensysteme_analytisch",
         "streifen_und_momente",
         "_grundbruch_mit_momenten",
+        "erddruecke",
         "angegebene_datenfassung",
         "datenfassung_von",
         "hochbringen"
@@ -13660,6 +13871,19 @@
         "ErdbebenEintrag.neu",
         "ErdbebenEintrag.bezuege",
         "ErdbebenEintrag.geschoss"
+      ]
+    },
+    {
+      "name": "opencivil.projekt.erddruck",
+      "pfad": "Python/opencivil.projekt.erddruck.md",
+      "art": "modul",
+      "kurz": "der Erddruck auf eine Wand, wie die Oberfläche ihn beschreibt.",
+      "stichworte": [
+        "ErddruckschichtEintrag",
+        "ErddruckEintrag",
+        "ErddruckEintrag.neu",
+        "ErddruckEintrag.schicht",
+        "ErddruckEintrag.regeln"
       ]
     },
     {
@@ -16417,6 +16641,20 @@
         "_richtung",
         "_verlauf",
         "_legende"
+      ]
+    },
+    {
+      "name": "opencivil.web.erddruckdaten",
+      "pfad": "Python/opencivil.web.erddruckdaten.md",
+      "art": "modul",
+      "kurz": "was die Oberflaeche von einem Erddruck zeichnet.",
+      "stichworte": [
+        "leer",
+        "situation",
+        "_kraft",
+        "_legende",
+        "_resultierende",
+        "_bemessung"
       ]
     },
     {

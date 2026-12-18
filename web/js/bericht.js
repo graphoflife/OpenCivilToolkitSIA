@@ -414,15 +414,18 @@ function zusammenfassung(loesung, verfolgen) {
   }
 
   // Je Bauteil ein Panel, wie in den Eingaben: darin seine Karten, wie der
-  // Kern sie legt -- dieselben wie im Bericht.
+  // Kern sie legt -- dieselben wie im Bericht. Eine Art ohne Nachweise
+  // zeigt ihre Übersicht davor; Karten des Kerns hat sie nur, wo sie
+  // Kennzahlen hat, wie der Erddruck seine Bemessungswerte.
   const karten = loesung.zusammenfassungen || {};
   return stapel([
     ...bauteile.map(({ art, kennung, eintrag, unfertig }) => panel({
       schluessel: `bericht/zusammenfassung/${kennung}`,
       titel: t('Zusammenfassung – {name}', { name: (eintrag || unfertig).name }),
-    }, unfertig ? unfertigKarten(unfertig)
-      : art.nachweise ? (karten[kennung] || []).map((k) => karteZeichnen(k, verfolgen, kennung))
-        : appVon(art.art).uebersicht(kennung))),
+    }, unfertig ? unfertigKarten(unfertig) : [
+      ...(art.nachweise ? [] : appVon(art.art).uebersicht(kennung)),
+      ...(karten[kennung] || []).map((k) => karteZeichnen(k, verfolgen, kennung)),
+    ])),
     lueckenPanel(luecken(loesung, raum)),
   ]);
 }

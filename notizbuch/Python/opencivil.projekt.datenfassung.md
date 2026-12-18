@@ -1,5 +1,5 @@
 ---
-erzeugt: 9e77bc00e249
+erzeugt: 9ada6d42bc5d
 art: modul
 tags: [modul]
 ---
@@ -137,6 +137,17 @@ def _grundbruch_mit_momenten(eintrag: Mapping[str, Any], namen: List[str]) -> Di
 ```
 
 Ein Grundbruch als Rechteck, allgemein abgeschert, jede Kombination ohne Moment.
+
+### erddruecke
+
+```python
+def erddruecke(roh: Any) -> Tuple[Any, List[str]]
+```
+
+Der Uebergang zur App Erddruck (2026-12-18): ein Projekt hat eine neue
+Liste, die Waende mit ihrem Erddruck
+([[opencivil.projekt.erddruck#ErddruckEintrag|ErddruckEintrag]]). Einer alten
+Datei fehlt sie, und sie ist dann leer; was es gab, bleibt, wie es ist.
 
 ### angegebene_datenfassung
 

@@ -1,5 +1,5 @@
 ---
-erzeugt: d20b7c746021
+erzeugt: ba2b60ffc7c7
 art: modul
 tags: [modul]
 ---
@@ -14,8 +14,8 @@ der Boden selbst, ein Material des Projekts ([[opencivil.material.boden]]),
 und das Verhalten, mit dem er traegt – geerbt vom Boden unter einem
 Fundament, von der Schicht eines Pfahls und vom Boden einer Boeschung. Die
 Schicht einer Setzung waehlt nur den Boden: sie traegt nicht, sie
-drueckt sich zusammen. Dazu «+ Schicht» der Setzung und des Pfahls
-([[opencivil.projekt.boden#MitSchichten|MitSchichten]]).
+drueckt sich zusammen. Dazu «+ Schicht» der Setzung, des Pfahls und des
+Erddrucks ([[opencivil.projekt.boden#MitSchichten|MitSchichten]]).
 
 Bis 2026-12-11 standen die Zahlen der Festigkeit dreimal da, mit drei
 Beschriftungen; bis 2026-12-18 hier einmal, als Felder jedes Eintrags –
@@ -45,8 +45,9 @@ Namen anzugeben: sonst kaemen die Felder denen der Erben in die Quere.
 class MitSchichten
 ```
 
-Ein Eintrag mit Schichten, die je einen Boden waehlen – Setzung und Pfahl:
-`schichten` ist ihre Liste, [[opencivil.projekt.boden#MitSchichten|SCHICHT]] die Klasse einer Schicht.
+Ein Eintrag mit Schichten, die je einen Boden waehlen – Setzung, Pfahl
+und Erddruck: `schichten` ist ihre Liste, [[opencivil.projekt.boden#MitSchichten|SCHICHT]] die Klasse
+einer Schicht.
 
 - `SCHICHT: ClassVar[type]`
 - `schichten: List[Any]`
@@ -76,6 +77,7 @@ Katalogs: ohne Boden.
 
 - [[opencivil.projekt.aufbau.boeschung]]
 - [[opencivil.projekt.boeschung]]
+- [[opencivil.projekt.erddruck]]
 - [[opencivil.projekt.grundbruch]]
 - [[opencivil.projekt.pfahl]]
 - [[opencivil.projekt.setzung]]

@@ -1,5 +1,5 @@
 ---
-erzeugt: 6a1758d990b7
+erzeugt: 459f18390a79
 art: modul
 tags: [modul]
 ---
@@ -25,6 +25,7 @@ Browser laedt, samt dem Notizbuch.
 - [[opencivil.web.dienst]] – Der Rechendienst, unabhaengig vom Transportweg.
 - [[opencivil.web.durchstanzdaten]] – was die Oberflaeche von einer Durchstanzstelle zeichnet.
 - [[opencivil.web.erdbebendaten]] – was die Oberflaeche von einem Gebaeude im Erdbeben zeichnet.
+- [[opencivil.web.erddruckdaten]] – was die Oberflaeche von einem Erddruck zeichnet.
 - [[opencivil.web.fachwerkdaten]] – was die Oberflaeche von einem Fachwerkmodell zeichnet.
 - [[opencivil.web.grundbruchdaten]] – was die Oberflaeche von einem Grundbruch zeichnet.
 - [[opencivil.web.katalogdaten]] – was fest steht, fuer die Masken der Oberflaeche.

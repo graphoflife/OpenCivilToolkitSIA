@@ -1,6 +1,6 @@
 # Beispiel
 
-218 calculations carried out, 335 values determined.
+250 calculations carried out, 370 values determined.
 
 ## Derivation
 
@@ -3683,6 +3683,474 @@ $$
 \alpha_{eff,V,\text{Tragsicherheit}} = \frac{V_{Rd}}{\left|V\right|} = \frac{268.7\,\mathrm{kN}}{100\,\mathrm{kN}} = 2.69 \quad \Rightarrow \quad \text{satisfied}
 $$
 
+### Earth pressure: Basement wall
+
+**Height of the wall**
+
+$$
+H = 3\,\mathrm{m}
+$$
+
+**Inclination of the wall from the vertical** *(ch. 9.3.13)*
+
+$$
+\alpha = 0{}^{\circ}
+$$
+
+**Inclination of the terrain behind the wall** *(ch. 9.3.13)*
+
+$$
+\beta = 0{}^{\circ}
+$$
+
+**Permanent surcharge on the terrain** *(ch. 9.3.10)*
+
+$$
+q_G = 0\,\mathrm{kN}/\mathrm{m}^{2}
+$$
+
+**Variable surcharge on the terrain** *(ch. 9.3.10)*
+
+$$
+q_Q = 10\,\mathrm{kN}/\mathrm{m}^{2}
+$$
+
+**Depth of the groundwater table behind the wall**
+
+$$
+t_w = 1.8\,\mathrm{m}
+$$
+
+**Load factor of the earth pressure from soil and surcharge** *(SIA 260:2013, table 1)*
+
+$$
+\gamma_{G,Q} = 1.35
+$$
+
+**Load factor of the water pressure** *(SIA 260:2013, table 1)*
+
+$$
+\gamma_W = 1.2
+$$
+
+**Thickness of Layer 1**
+
+$$
+d_{1} = 1\,\mathrm{m}
+$$
+
+**Volume load of Layer 1 above the groundwater, “Fill”**
+
+$$
+\gamma_{1} = 19\,\mathrm{kN}/\mathrm{m}^{3}
+$$
+
+**Volume load of Layer 1 below the groundwater, “Fill”**
+
+$$
+\gamma_{g,1} = 20\,\mathrm{kN}/\mathrm{m}^{3}
+$$
+
+**Angle of internal friction of Layer 1, characteristic, “Fill”**
+
+$$
+\varphi'_{k,1} = 30{}^{\circ}
+$$
+
+**Cohesion of Layer 1, characteristic, “Fill”**
+
+$$
+c'_{k,1} = 0\,\mathrm{kPa}
+$$
+
+**Thickness of Layer 2**
+
+$$
+d_{2} = 2.5\,\mathrm{m}
+$$
+
+**Volume load of Layer 2 above the groundwater, “Gravel, sandy”**
+
+$$
+\gamma_{2} = 21\,\mathrm{kN}/\mathrm{m}^{3}
+$$
+
+**Volume load of Layer 2 below the groundwater, “Gravel, sandy”**
+
+$$
+\gamma_{g,2} = 22\,\mathrm{kN}/\mathrm{m}^{3}
+$$
+
+**Angle of internal friction of Layer 2, characteristic, “Gravel, sandy”**
+
+$$
+\varphi'_{k,2} = 32{}^{\circ}
+$$
+
+**Cohesion of Layer 2, characteristic, “Gravel, sandy”**
+
+$$
+c'_{k,2} = 0\,\mathrm{kPa}
+$$
+
+**Volume load of the groundwater, “Water”**
+
+$$
+\gamma_w = \gamma_{fl} = 10\,\mathrm{kN}/\mathrm{m}^{3}
+$$
+
+#### Wall and soil
+
+> **Assumption:** The wall in section, per metre of length. The depth z is measured vertically downwards from the top of the wall; the layers lie horizontally one below the other from the top, the terrain surface starts at the top and is inclined at β. The surcharge lies unlimited and uniform on the terrain surface, per square metre in plan view; below the groundwater table, the water is hydrostatic.
+
+> **Assumption:** α is positive where the top of the wall overhangs the soil, β where the terrain surface rises away from the wall, δ where the soil settles along the wall (ch. 9.3.13, figure 9.3.12 and 9.3.13). e\_h presses against the wall, e\_v is positive where the soil drags the wall downwards.
+
+> **Assumption:** The earth pressure is an action from the ground: calculated with the characteristic values of the soil (SIA 261:2020, 4.3.2.1, eq. (2)), factored with the load factor of SIA 260 (SIA 267:2013, 5.3.3.1). The partial factors γ\_φ and γ\_c (SIA 267:2013, table 1) therefore do not enter.
+
+**Wall**
+
+| $H\ [\mathrm{m}]$ | $\alpha\ [^\circ]$ | $\beta\ [^\circ]$ | $q_G\ [\mathrm{kN/m^2}]$ | $q_Q\ [\mathrm{kN/m^2}]$ | $t_w\ [\mathrm{m}]$ | $\gamma_w\ [\mathrm{kN/m^3}]$ |
+| ---: | ---: | ---: | ---: | ---: | ---: | ---: |
+| $3.00$ | $0.0$ | $0.0$ | $0.0$ | $10.0$ | $1.80$ | $10.0$ |
+
+The earth pressure at rest is calculated. The wall is rough: δ = 2/3 · φ'\_k for active earth pressure, δ = β for earth pressure at rest, δ = −φ'\_k / 2 for passive earth pressure (SIA 267:2013, 12.4.2.2, eq. (74) to (76)).
+
+**Layers**
+
+| Layer | Behaviour | $z_o\ [\mathrm{m}]$ | $z_u\ [\mathrm{m}]$ | $\gamma\ [\mathrm{kN/m^3}]$ | $\gamma_g\ [\mathrm{kN/m^3}]$ | $\varphi'_k\ [^\circ]$ | $c'_k\ [\mathrm{kN/m^2}]$ | $s_{u,k}\ [\mathrm{kN/m^2}]$ |
+| ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: |
+| Fill | drained | $0.00$ | $1.00$ | $19.0$ | $20.0$ | $30.0$ | $0.0$ | – |
+| Gravel, sandy | drained | $1.00$ | $3.50$ | $21.0$ | $22.0$ | $32.0$ | $0.0$ | – |
+
+#### Coefficients
+
+**Coefficient of earth pressure at rest for normally consolidated soil** *(SIA 261:2020, 4.3.2.4, eq. (5))*
+
+$$
+K_0 = \frac{(1 - \sin\varphi'_k) \cdot (1 + \sin\beta)}{\cos\beta}
+$$
+
+**Horizontal and vertical** *(ch. 9.3.13)*
+
+$$
+K_h = K \cdot \cos(\delta - \alpha), \quad K_v = K \cdot \sin(\delta - \alpha)
+$$
+
+**Earth pressure at rest**
+
+| Layer | $\varphi\ [^\circ]$ | $\delta\ [^\circ]$ | $K$ | $K_h$ | $K_v$ |
+| ---: | ---: | ---: | ---: | ---: | ---: |
+| Fill | $30.0$ | $0.0$ | $0.500$ | $0.500$ | $0.000$ |
+| Gravel, sandy | $32.0$ | $0.0$ | $0.470$ | $0.470$ | $0.000$ |
+
+#### Distribution over the depth
+
+**Stresses in the soil** *(ch. 9.3.12, 9.3.16)*
+
+$$
+\sigma_v = \sum \gamma_i \cdot \Delta z_i, \quad u = \gamma_w \cdot (z - t_w), \quad \sigma'_v = \sigma_v - u
+$$
+
+**Earth pressure at rest** *(SIA 261:2020, 4.3.2.4, eq. (5))*
+
+$$
+e_{0h} = K_{0h} \cdot (\sigma'_v + q), \quad e_{0v} = e_{0h} \cdot \tan(\delta - \alpha)
+$$
+
+The earth pressure at rest is calculated without cohesion.
+
+What the variable surcharge contributes is the earth pressure with it minus that without it.
+
+**Distribution, characteristic**
+
+| $z\ [\mathrm{m}]$ | Layer | $\sigma_v\ [\mathrm{kN/m^2}]$ | $u\ [\mathrm{kN/m^2}]$ | $e_h\ [\mathrm{kN/m^2}]$ | $e_v\ [\mathrm{kN/m^2}]$ | $w\ [\mathrm{kN/m^2}]$ |
+| ---: | ---: | ---: | ---: | ---: | ---: | ---: |
+| $0.00$ | Fill | $0.00$ | $0.00$ | $5.00$ | $0.00$ | $0.00$ |
+| $1.00$ | Fill | $19.00$ | $0.00$ | $14.50$ | $0.00$ | $0.00$ |
+| $1.00$ | Gravel, sandy | $19.00$ | $0.00$ | $13.63$ | $0.00$ | $0.00$ |
+| $1.80$ | Gravel, sandy | $35.80$ | $0.00$ | $21.53$ | $0.00$ | $0.00$ |
+| $3.00$ | Gravel, sandy | $62.20$ | $12.00$ | $28.30$ | $0.00$ | $12.00$ |
+
+#### Resultants
+
+**Force and point of application per metre of wall**
+
+$$
+E_h = \int_0^H e_h \,\mathrm{d}z, \quad z_h = \frac{1}{E_h} \int_0^H e_h \cdot z \,\mathrm{d}z
+$$
+
+**Characteristic values**
+
+| Cause | $E_h\ [\mathrm{kN/m}]$ | $E_v\ [\mathrm{kN/m}]$ | $z_h\ [\mathrm{m}]$ | $z_v\ [\mathrm{m}]$ |
+| ---: | ---: | ---: | ---: | ---: |
+| Soil with permanent surcharge | $39.3$ | $0.0$ | $1.96$ | – |
+| Variable surcharge | $14.4$ | $0.0$ | $1.48$ | – |
+| Water | $7.2$ | $0.0$ | $2.60$ | – |
+| Total | $60.9$ | $0.0$ | $1.92$ | – |
+
+#### Design values
+
+> **Assumption:** Each force with all its components with the same coefficient (SIA 267:2013, 5.4.1.2).
+
+**Earth pressure, horizontal** *(SIA 260:2013, table 1)*
+
+$$
+\begin{aligned}
+  E_{h,d} &= \gamma_{G,Q} \cdot (E_{h,G,k} + E_{h,Q,k}) \\
+  &= 1.35 \cdot (39.3\,\mathrm{kN}/\mathrm{m} + 14.4\,\mathrm{kN}/\mathrm{m}) \\
+  &= 72.5\,\mathrm{kN}/\mathrm{m}
+\end{aligned}
+$$
+
+**Earth pressure, vertical** *(SIA 260:2013, table 1)*
+
+$$
+E_{v,d} = \gamma_{G,Q} \cdot (E_{v,G,k} + E_{v,Q,k}) = 1.35 \cdot (0\,\mathrm{kN}/\mathrm{m} + 0\,\mathrm{kN}/\mathrm{m}) = 0\,\mathrm{kN}/\mathrm{m}
+$$
+
+**Water pressure, horizontal** *(SIA 260:2013, table 1)*
+
+$$
+W_{h,d} = \gamma_W \cdot W_{h,k} = 1.2 \cdot 7.2\,\mathrm{kN}/\mathrm{m} = 8.6\,\mathrm{kN}/\mathrm{m}
+$$
+
+**Design values**
+
+| Cause | $E_h\ [\mathrm{kN/m}]$ | $E_v\ [\mathrm{kN/m}]$ | $z_h\ [\mathrm{m}]$ | $z_v\ [\mathrm{m}]$ |
+| ---: | ---: | ---: | ---: | ---: |
+| Soil with permanent surcharge | $53.1$ | $0.0$ | $1.96$ | – |
+| Variable surcharge | $19.4$ | $0.0$ | $1.48$ | – |
+| Water | $8.6$ | $0.0$ | $2.60$ | – |
+| Total | $81.2$ | $0.0$ | $1.91$ | – |
+
+#### Not calculated
+
+> **Note:** If the backfill behind the wall is compacted, the compaction pressure must also be considered; with heavy compaction it can exceed the earth pressure at rest (SIA 261:2020, 4.3.1.6; SIA 267:2013, 12.4.3.6).
+
+> **Note:** The distribution is not redistributed; SIA 261:2020, 4.3.3.1, table 2 states how the propping of the wall redistributes it.
+
+> **Note:** If the wall is embedded in the soil at its base, the load factor applies only above the excavation level; below it, the active earth pressure counts unfactored (SIA 267:2013, 12.5.2.1, eq. (77), (78), figure 9).
+
+### Earth pressure: Retaining wall
+
+**Height of the wall**
+
+$$
+H = 1.5\,\mathrm{m}
+$$
+
+**Inclination of the wall from the vertical** *(ch. 9.3.13)*
+
+$$
+\alpha = 0{}^{\circ}
+$$
+
+**Inclination of the terrain behind the wall** *(ch. 9.3.13)*
+
+$$
+\beta = 0{}^{\circ}
+$$
+
+**Permanent surcharge on the terrain** *(ch. 9.3.10)*
+
+$$
+q_G = 0\,\mathrm{kN}/\mathrm{m}^{2}
+$$
+
+**Variable surcharge on the terrain** *(ch. 9.3.10)*
+
+$$
+q_Q = 0\,\mathrm{kN}/\mathrm{m}^{2}
+$$
+
+**Resistance factor of the passive earth pressure** *(SIA 267:2013, 5.3.5.5 to 5.3.5.7, eq. (13), (14))*
+
+$$
+\gamma_M = 1.4
+$$
+
+**Thickness of Layer 1**
+
+$$
+d_{1} = 2\,\mathrm{m}
+$$
+
+**Volume load of Layer 1 above the groundwater, “Moraine”**
+
+$$
+\gamma_{1} = 22\,\mathrm{kN}/\mathrm{m}^{3}
+$$
+
+**Volume load of Layer 1 below the groundwater, “Moraine”**
+
+$$
+\gamma_{g,1} = 23\,\mathrm{kN}/\mathrm{m}^{3}
+$$
+
+**Angle of internal friction of Layer 1, characteristic, “Moraine”**
+
+$$
+\varphi'_{k,1} = 36{}^{\circ}
+$$
+
+**Cohesion of Layer 1, characteristic, “Moraine”**
+
+$$
+c'_{k,1} = 5\,\mathrm{kPa}
+$$
+
+#### Wall and soil
+
+> **Assumption:** The wall in section, per metre of length. The depth z is measured vertically downwards from the top of the wall; the layers lie horizontally one below the other from the top, the terrain surface starts at the top and is inclined at β. The surcharge lies unlimited and uniform on the terrain surface, per square metre in plan view; below the groundwater table, the water is hydrostatic.
+
+> **Assumption:** α is positive where the top of the wall overhangs the soil, β where the terrain surface rises away from the wall, δ where the soil settles along the wall (ch. 9.3.13, figure 9.3.12 and 9.3.13). e\_h presses against the wall, e\_v is positive where the soil drags the wall downwards.
+
+> **Assumption:** The passive earth pressure is a resistance of the ground: calculated with the characteristic values of the soil (SIA 261:2020, 4.3.2.1, eq. (2)), factored with γ\_M (SIA 267:2013, 5.3.5.5 to 5.3.5.7, eq. (13), (14)). The partial factors γ\_φ and γ\_c (SIA 267:2013, table 1) therefore do not enter.
+
+**Wall**
+
+| $H\ [\mathrm{m}]$ | $\alpha\ [^\circ]$ | $\beta\ [^\circ]$ | $q_G\ [\mathrm{kN/m^2}]$ | $q_Q\ [\mathrm{kN/m^2}]$ | $t_w\ [\mathrm{m}]$ | $\gamma_w\ [\mathrm{kN/m^3}]$ |
+| ---: | ---: | ---: | ---: | ---: | ---: | ---: |
+| $1.50$ | $0.0$ | $0.0$ | $0.0$ | $0.0$ | no groundwater | – |
+
+The passive earth pressure is calculated. The wall is rough: δ = 2/3 · φ'\_k for active earth pressure, δ = β for earth pressure at rest, δ = −φ'\_k / 2 for passive earth pressure (SIA 267:2013, 12.4.2.2, eq. (74) to (76)).
+
+**Layers**
+
+| Layer | Behaviour | $z_o\ [\mathrm{m}]$ | $z_u\ [\mathrm{m}]$ | $\gamma\ [\mathrm{kN/m^3}]$ | $\gamma_g\ [\mathrm{kN/m^3}]$ | $\varphi'_k\ [^\circ]$ | $c'_k\ [\mathrm{kN/m^2}]$ | $s_{u,k}\ [\mathrm{kN/m^2}]$ |
+| ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: |
+| Moraine | drained | $0.00$ | $2.00$ | $22.0$ | $23.0$ | $36.0$ | $5.0$ | – |
+
+#### Coefficients
+
+**Passive earth pressure according to Coulomb** *(ch. 9.3.13)*
+
+$$
+K_p = \frac{\cos^2(\varphi' - \alpha)}{\cos^2\alpha \cdot \cos(\delta - \alpha) \cdot \left[1 - \sqrt{\dfrac{\sin(\varphi' - \delta) \cdot \sin(\varphi' + \beta)}{\cos(\delta - \alpha) \cdot \cos(\alpha + \beta)}}\right]^2}
+$$
+
+**Horizontal and vertical** *(ch. 9.3.13)*
+
+$$
+K_h = K \cdot \cos(\delta - \alpha), \quad K_v = K \cdot \sin(\delta - \alpha)
+$$
+
+**Passive earth pressure**
+
+| Layer | $\varphi\ [^\circ]$ | $\delta\ [^\circ]$ | $K$ | $K_h$ | $K_v$ |
+| ---: | ---: | ---: | ---: | ---: | ---: |
+| Moraine | $36.0$ | $-18.0$ | $8.022$ | $7.630$ | $-2.479$ |
+
+**Comparison with a curved slip surface**
+
+| Layer | $\varphi\ [^\circ]$ | $K_{ph}$ | $K_{ph,CK}$ | $K_{ph} / K_{ph,CK} - 1\ [\%]$ |
+| ---: | ---: | ---: | ---: | ---: |
+| Moraine | $36.0$ | $7.63$ | $7.13$ | $7.1$ |
+
+K\_ph,CK is the passive earth pressure according to Caquot-Kérisel with a curved slip surface (ch. 10.3, table 10.6, read off, for φ' from 15° to 45°). With a plane slip surface, Coulomb gives more; up to \|δ\| ≤ φ'/2 the difference stays small, and Coulomb applies (ch. 9.3.8, 10.3).
+
+#### Slip surface
+
+**Wedge with a plane slip surface** *(ch. 14.5)*
+
+$$
+d = H \cdot \frac{1 - \tan\vartheta \cdot \tan\alpha}{\tan\vartheta - \tan\beta}, \quad G = \tfrac{1}{2} \cdot \gamma \cdot H \cdot d \cdot (1 - \tan\alpha \cdot \tan\beta), \quad l = \frac{H \cdot \tan\alpha + d}{\cos\vartheta}
+$$
+
+**Passive earth pressure of the wedge** *(ch. 14.5)*
+
+$$
+E_p(\vartheta) = \frac{G \cdot \sin(\vartheta + \varphi') + c' \cdot l \cdot \cos\varphi'}{\cos(\vartheta + \varphi' - \delta + \alpha)} \rightarrow \min
+$$
+
+> **Note:** In the book, the denominator of l has cos α instead of cos ϑ (ch. 14.5) – a misprint: for α = β = 0 that would give H / tan ϑ, but the slip surface is H / sin ϑ long. Here cos ϑ is used.
+
+For each layer, the inclination ϑ at which its wedge without cohesion gives the smallest passive earth pressure – the same wedge from which its K comes; the cohesion then counts separately.
+
+**Inclination of the slip surface**
+
+| Layer | $\vartheta\ [^\circ]$ |
+| ---: | ---: |
+| Moraine | $16.75$ |
+
+Corners of the sliding wedge, x horizontally from the top of the wall into the soil, z downwards from the top, in m: (0.00; 0.00), (0.00; 1.50) and (4.98; 0.00).
+
+#### Distribution over the depth
+
+**Stresses in the soil** *(ch. 9.3.12, 9.3.16)*
+
+$$
+\sigma_v = \sum \gamma_i \cdot \Delta z_i, \quad u = \gamma_w \cdot (z - t_w), \quad \sigma'_v = \sigma_v - u
+$$
+
+**Passive earth pressure** *(SIA 261:2020, 4.3.2.5, eq. (6), (7))*
+
+$$
+e_{ph} = K_{ph} \cdot (\sigma'_v + f_q \cdot q) + 2 \cdot c'_k \cdot \sqrt{K_{ph}}, \quad e_{pv} = e_{ph} \cdot \tan(\delta - \alpha)
+$$
+
+**Distribution, characteristic**
+
+| $z\ [\mathrm{m}]$ | Layer | $\sigma_v\ [\mathrm{kN/m^2}]$ | $u\ [\mathrm{kN/m^2}]$ | $e_h\ [\mathrm{kN/m^2}]$ | $e_v\ [\mathrm{kN/m^2}]$ | $w\ [\mathrm{kN/m^2}]$ |
+| ---: | ---: | ---: | ---: | ---: | ---: | ---: |
+| $0.00$ | Moraine | $0.00$ | $0.00$ | $27.62$ | $-8.97$ | $0.00$ |
+| $1.50$ | Moraine | $33.00$ | $0.00$ | $279.40$ | $-90.78$ | $0.00$ |
+
+#### Resultants
+
+**Force and point of application per metre of wall**
+
+$$
+E_h = \int_0^H e_h \,\mathrm{d}z, \quad z_h = \frac{1}{E_h} \int_0^H e_h \cdot z \,\mathrm{d}z
+$$
+
+**Characteristic values**
+
+| Cause | $E_h\ [\mathrm{kN/m}]$ | $E_v\ [\mathrm{kN/m}]$ | $z_h\ [\mathrm{m}]$ | $z_v\ [\mathrm{m}]$ |
+| ---: | ---: | ---: | ---: | ---: |
+| Soil with permanent surcharge | $230.3$ | $-74.8$ | $0.96$ | $0.96$ |
+| Variable surcharge | $0.0$ | $0.0$ | – | – |
+| Water | $0.0$ | $0.0$ | – | – |
+| Total | $230.3$ | $-74.8$ | $0.96$ | $0.96$ |
+
+#### Design values
+
+> **Assumption:** Each force with all its components with the same coefficient (SIA 267:2013, 5.4.1.2).
+
+**Passive earth pressure, horizontal** *(SIA 267:2013, 5.3.5.5 to 5.3.5.7, eq. (13), (14))*
+
+$$
+R_{h,d} = \frac{E_{ph,G,k}}{\gamma_M} = \frac{230.3\,\mathrm{kN}/\mathrm{m}}{1.4} = 164.5\,\mathrm{kN}/\mathrm{m}
+$$
+
+**Passive earth pressure, vertical** *(SIA 267:2013, 5.3.5.5 to 5.3.5.7, eq. (13), (14))*
+
+$$
+R_{v,d} = \frac{E_{pv,G,k}}{\gamma_M} = \frac{-74.8\,\mathrm{kN}/\mathrm{m}}{1.4} = -53.4\,\mathrm{kN}/\mathrm{m}
+$$
+
+The variable surcharge does not count in the passive earth pressure: it acts favourably and is not always present – by default, not looked up.
+
+**Design values**
+
+| Cause | $E_h\ [\mathrm{kN/m}]$ | $E_v\ [\mathrm{kN/m}]$ | $z_h\ [\mathrm{m}]$ | $z_v\ [\mathrm{m}]$ |
+| ---: | ---: | ---: | ---: | ---: |
+| Soil with permanent surcharge | $164.5$ | $-53.4$ | $0.96$ | $0.96$ |
+| Variable surcharge | does not count | – | – | – |
+| Water | $0.0$ | $0.0$ | – | – |
+
+#### Not calculated
+
+> **Note:** If the backfill behind the wall is compacted, the compaction pressure must also be considered; with heavy compaction it can exceed the earth pressure at rest (SIA 261:2020, 4.3.1.6; SIA 267:2013, 12.4.3.6).
+
+> **Note:** The distribution is not redistributed; SIA 261:2020, 4.3.3.1, table 2 states how the propping of the wall redistributes it.
+
+> **Note:** The passive earth pressure requires a displacement of the wall towards the soil that must suit the structure; if it does not, less counts, or the soil is calculated as part of the structure (SIA 261:2020, 4.3.1.5).
+
+> **Note:** With δ \< 0, the passive earth pressure pushes the wall upwards: the vertical forces on the wall, including its weight, must point downwards, otherwise the wall friction is overestimated (ch. 10.3; SIA 267:2013, 12.4.2.2).
+
+> **Note:** If the stability depends on the passive earth pressure, the excavation level in front of the wall lies Δa lower: for a free-standing wall 10 % of its height, for a propped one 10 % of the height between the lowest prop and the excavation level, at most 0.50 m in each case (SIA 267:2013, 12.4.2.1).
+
 ### Earthquake: Wohnhaus
 
 **Behaviour factor in x** *(SIA 262:2025, 4.3.9; SIA 263:2013, 4.9.1)*
@@ -5277,6 +5745,80 @@ $$
 N_V = N - F_{tVd}
 $$
 
+### Earth pressure
+
+**Coefficient of earth pressure at rest for normally consolidated soil** *(SIA 261:2020, 4.3.2.4, eq. (5))*
+
+$$
+K_0 = \frac{(1 - \sin\varphi'_k) \cdot (1 + \sin\beta)}{\cos\beta}
+$$
+
+**Horizontal and vertical** *(ch. 9.3.13)*
+
+$$
+K_h = K \cdot \cos(\delta - \alpha), \quad K_v = K \cdot \sin(\delta - \alpha)
+$$
+
+**Stresses in the soil** *(ch. 9.3.12, 9.3.16)*
+
+$$
+\sigma_v = \sum \gamma_i \cdot \Delta z_i, \quad u = \gamma_w \cdot (z - t_w), \quad \sigma'_v = \sigma_v - u
+$$
+
+**Earth pressure at rest** *(SIA 261:2020, 4.3.2.4, eq. (5))*
+
+$$
+e_{0h} = K_{0h} \cdot (\sigma'_v + q), \quad e_{0v} = e_{0h} \cdot \tan(\delta - \alpha)
+$$
+
+**Force and point of application per metre of wall**
+
+$$
+E_h = \int_0^H e_h \,\mathrm{d}z, \quad z_h = \frac{1}{E_h} \int_0^H e_h \cdot z \,\mathrm{d}z
+$$
+
+**Earth pressure, horizontal** *(SIA 260:2013, table 1)*
+
+$$
+E_{h,d} = \gamma_{G,Q} \cdot (E_{h,G,k} + E_{h,Q,k})
+$$
+
+**Water pressure, horizontal** *(SIA 260:2013, table 1)*
+
+$$
+W_{h,d} = \gamma_W \cdot W_{h,k}
+$$
+
+**Passive earth pressure according to Coulomb** *(ch. 9.3.13)*
+
+$$
+K_p = \frac{\cos^2(\varphi' - \alpha)}{\cos^2\alpha \cdot \cos(\delta - \alpha) \cdot \left[1 - \sqrt{\dfrac{\sin(\varphi' - \delta) \cdot \sin(\varphi' + \beta)}{\cos(\delta - \alpha) \cdot \cos(\alpha + \beta)}}\right]^2}
+$$
+
+**Wedge with a plane slip surface** *(ch. 14.5)*
+
+$$
+d = H \cdot \frac{1 - \tan\vartheta \cdot \tan\alpha}{\tan\vartheta - \tan\beta}, \quad G = \tfrac{1}{2} \cdot \gamma \cdot H \cdot d \cdot (1 - \tan\alpha \cdot \tan\beta), \quad l = \frac{H \cdot \tan\alpha + d}{\cos\vartheta}
+$$
+
+**Passive earth pressure of the wedge** *(ch. 14.5)*
+
+$$
+E_p(\vartheta) = \frac{G \cdot \sin(\vartheta + \varphi') + c' \cdot l \cdot \cos\varphi'}{\cos(\vartheta + \varphi' - \delta + \alpha)} \rightarrow \min
+$$
+
+**Passive earth pressure** *(SIA 261:2020, 4.3.2.5, eq. (6), (7))*
+
+$$
+e_{ph} = K_{ph} \cdot (\sigma'_v + f_q \cdot q) + 2 \cdot c'_k \cdot \sqrt{K_{ph}}, \quad e_{pv} = e_{ph} \cdot \tan(\delta - \alpha)
+$$
+
+**Passive earth pressure, horizontal** *(SIA 267:2013, 5.3.5.5 to 5.3.5.7, eq. (13), (14))*
+
+$$
+R_{h,d} = \frac{E_{ph,G,k}}{\gamma_M}
+$$
+
 ### Earthquake
 
 Separate parts of the core are connected only by the floor slabs: each bends about its own centroid, and their second moments of area are added without a Steiner term between them. Within one part it remains – its walls are rigidly connected and bend together.
@@ -5554,6 +6096,25 @@ $$
 | Coupling at the head | $K_{HM}$ | $-249.35\,\mathrm{MN}$ |
 | Rotational spring, head not displaced | $K_{MM}$ | $743.14\,\mathrm{MNm}/\mathrm{rad}$ |
 
+### Basement wall
+
+**Key figures**
+
+| Key figure | Symbol | Value |
+| :--- | :--- | ---: |
+| Earth pressure, horizontal | $E_{h,d}$ | $72.5\,\mathrm{kN}/\mathrm{m}$ |
+| Earth pressure, vertical | $E_{v,d}$ | $0\,\mathrm{kN}/\mathrm{m}$ |
+| Water pressure, horizontal | $W_{h,d}$ | $8.6\,\mathrm{kN}/\mathrm{m}$ |
+
+### Retaining wall
+
+**Key figures**
+
+| Key figure | Symbol | Value |
+| :--- | :--- | ---: |
+| Passive earth pressure, horizontal | $R_{h,d}$ | $164.5\,\mathrm{kN}/\mathrm{m}$ |
+| Passive earth pressure, vertical | $R_{v,d}$ | $-53.4\,\mathrm{kN}/\mathrm{m}$ |
+
 ### Wohnhaus
 
 **Building data**
@@ -5671,6 +6232,41 @@ All verifications performed are satisfied.
 | Coefficient of the imposed load, quasi-permanent | $\psi_{2,4}$ | $0.3$ |  | Default |
 | Behaviour factor in x | $q_x$ | $1.5$ |  | Default |
 | Behaviour factor in y | $q_y$ | $1.5$ |  | Default |
+| Height of the wall | $H$ | $3$ | m | Default |
+| Inclination of the wall from the vertical | $\alpha$ | $0$ | ° | Default |
+| Inclination of the terrain behind the wall | $\beta$ | $0$ | ° | Default |
+| Cohesion of Layer 1, characteristic | $c'_{k,1}$ | $0$ | kPa | calculated |
+| Cohesion of Layer 2, characteristic | $c'_{k,2}$ | $0$ | kPa | calculated |
+| Thickness of Layer 1 | $d_{1}$ | $1$ | m | Default |
+| Thickness of Layer 2 | $d_{2}$ | $2.5$ | m | Default |
+| Earth pressure, horizontal, design value | $E_{h,d}$ | $72.5$ | kN/m | calculated |
+| Earth pressure, vertical, design value | $E_{v,d}$ | $0$ | kN/m | calculated |
+| Water pressure, horizontal, design value | $W_{h,d}$ | $8.6$ | kN/m | calculated |
+| Volume load of Layer 1 above the groundwater | $\gamma_{1}$ | $19$ | kN/m³ | calculated |
+| Volume load of Layer 2 above the groundwater | $\gamma_{2}$ | $21$ | kN/m³ | calculated |
+| Load factor of the earth pressure from soil and surcharge | $\gamma_{G,Q}$ | $1.35$ |  | Default |
+| Load factor of the water pressure | $\gamma_W$ | $1.2$ |  | Default |
+| Volume load of Layer 1 below the groundwater | $\gamma_{g,1}$ | $20$ | kN/m³ | calculated |
+| Volume load of Layer 2 below the groundwater | $\gamma_{g,2}$ | $22$ | kN/m³ | calculated |
+| Volume load of the groundwater | $\gamma_w$ | $10$ | kN/m³ | calculated |
+| Angle of internal friction of Layer 1, characteristic | $\varphi'_{k,1}$ | $30$ | ° | calculated |
+| Angle of internal friction of Layer 2, characteristic | $\varphi'_{k,2}$ | $32$ | ° | calculated |
+| Permanent surcharge on the terrain | $q_G$ | $0$ | kN/m² | Default |
+| Variable surcharge on the terrain | $q_Q$ | $10$ | kN/m² | Default |
+| Depth of the groundwater table behind the wall | $t_w$ | $1.8$ | m | Default |
+| Height of the wall | $H$ | $1.5$ | m | Default |
+| Inclination of the wall from the vertical | $\alpha$ | $0$ | ° | Default |
+| Inclination of the terrain behind the wall | $\beta$ | $0$ | ° | Default |
+| Cohesion of Layer 1, characteristic | $c'_{k,1}$ | $5$ | kPa | calculated |
+| Thickness of Layer 1 | $d_{1}$ | $2$ | m | Default |
+| Passive earth pressure, horizontal, design value | $R_{h,d}$ | $164.5$ | kN/m | calculated |
+| Passive earth pressure, vertical, design value | $R_{v,d}$ | $-53.4$ | kN/m | calculated |
+| Volume load of Layer 1 above the groundwater | $\gamma_{1}$ | $22$ | kN/m³ | calculated |
+| Resistance factor of the passive earth pressure | $\gamma_M$ | $1.4$ |  | Default |
+| Volume load of Layer 1 below the groundwater | $\gamma_{g,1}$ | $23$ | kN/m³ | calculated |
+| Angle of internal friction of Layer 1, characteristic | $\varphi'_{k,1}$ | $36$ | ° | calculated |
+| Permanent surcharge on the terrain | $q_G$ | $0$ | kN/m² | Default |
+| Variable surcharge on the terrain | $q_Q$ | $0$ | kN/m² | Default |
 | Acceleration due to gravity | $g$ | $10$ | m/s² | Default |
 | Volume load of the liquid | $\gamma_{fl}$ | $10$ | kN/m³ | calculated |
 | Density of the liquid | $\rho_{fl}$ | $1000$ | kg/m³ | Default |

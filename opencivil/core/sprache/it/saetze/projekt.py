@@ -1622,6 +1622,62 @@ SAETZE: Dict[str, str] = {
     "Ton, steif": "Argilla consistente",
     "Ton, weich": "Argilla molle",
     "Ufersand": "Sabbia di riva",
+    "Anteil des Ruhedrucks μ": "Quota [Erddruck:del] a riposo μ",
+    (
+        "Der Erdwiderstand vor dem Fuss einer Stützmauer, 1.5 m tief in der Moräne: die Mauer "
+        "drückt in den Boden, bis er vor ihr nach oben gleitet."):
+        (
+            "[Erdwiderstand:Il] davanti al piede di un muro di sostegno, a 1.5 m di profondità "
+            "nella morena: il muro spinge contro [Boden:il] finché esso scivola verso l’alto "
+            "davanti a esso."),
+    (
+        "Eine Kellerwand, 3 m hoch, von den Decken gehalten: auf sie drückt der Ruhedruck. Hinter "
+        "ihr eine Auffüllung über sandigem Kies, das Grundwasser 1.8 m tief, auf dem Gelände "
+        "Verkehr."):
+        (
+            "[Wand:Un] di cantina, alta 3 m, trattenuta [Decke:dai]: su di essa agisce "
+            "[Erddruck:il] a riposo. Dietro di essa un riempimento su ghiaia sabbiosa, "
+            "[Grundwasser:il] a 1.8 m di profondità, traffico sul terreno."),
+    (
+        "Eine Stützmauer, 5 m hoch und um 10° geneigt, hinter ihr Gelände, das um 20° ansteigt, "
+        "mit Auflast, auf Hangschutt über Moräne. Der Gleitkeil knickt an der Grenze der "
+        "Schichten; ein Hinweis nennt für so steiles Gelände den erhöhten aktiven Erddruck."):
+        (
+            "Un muro di sostegno, alto 5 m e inclinato di 10°, dietro di esso un terreno che sale "
+            "di 20°, con [Auflast:sg], su detrito di versante sopra morena. Il cuneo di "
+            "[Gleiten:sg] si piega al limite tra gli strati; [Hinweis:un] indica [Erddruck:il] "
+            "attiva maggiorata per un terreno così ripido."),
+    (
+        "Eine Wand im Seeton, undrainiert: ohne Reibung, mit s_u. Oben drückte die Kohäsion den "
+        "Erddruck unter null – dort gilt der kleinste Erddruck von 5 kN/m²."):
+        (
+            "[Wand:Un] nell’argilla lacustre, non drenata: senza attrito, con s_u. In alto "
+            "[Kohäsion:il] porterebbe [Erddruck:il] sotto zero – lì vale [Erddruck:il] minima di 5"
+            " kN/m²."),
+    (
+        "Eine glatte Wand im Kies, die nur wenig nachgibt: der erhöhte aktive Erddruck, halb "
+        "zwischen aktivem Erddruck und Ruhedruck. Das Gelände fällt, das Grundwasser steht 2 m "
+        "tief."):
+        (
+            "[Wand:Un] liscia nella ghiaia, che cede solo poco: [Erddruck:il] attiva maggiorata, a"
+            " metà tra [Erddruck:il] attiva e [Erddruck:il] a riposo. Il terreno scende, "
+            "[Grundwasser:il] si trova a 2 m di profondità."),
+    "Erhöht aktiv": "Attiva maggiorata",
+    "Geneigte Stützmauer": "Muro di sostegno inclinato",
+    "Höhe der Wand H": "Altezza [Wand:del] H",
+    "Kellerwand mit Wasser": "[Wand:Sg] di cantina con acqua",
+    "Lastbeiwert γ_G,Q": "Coefficiente di [Last:sg] γ_G,Q",
+    "Lastbeiwert γ_W": "Coefficiente di [Last:sg] γ_W",
+    "Neigung der Wand α": "Inclinazione [Wand:del] α",
+    "Neigung des Geländes β": "Inclinazione del terreno β",
+    "Ständige Auflast q_G": "[Auflast:Sg] permanente q_G",
+    "Stützmauer passiv": "Muro di sostegno, [Erdwiderstand:sg]",
+    "Undrainierter Ton": "Argilla non drenata",
+    "Veränderliche Auflast q_Q": "[Auflast:Sg] variabile q_Q",
+    "Erdwiderstand mit Wasser": "[Erdwiderstand:Sg] con acqua",
+    "Kellerwand": "[Wand:Sg] di cantina",
+    "Stützmauer": "Muro di sostegno",
+    "Wand ohne Schicht": "[Wand:Sg] senza strato",
     "Moment M_L": "[Moment:Sg] M_L",
     "Moment M_b": "[Moment:Sg] M_b",
     (

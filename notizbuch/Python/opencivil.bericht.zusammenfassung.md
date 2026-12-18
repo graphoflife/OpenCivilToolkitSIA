@@ -1,5 +1,5 @@
 ---
-erzeugt: 6d37520e1a54
+erzeugt: eb349117fc91
 art: modul
 tags: [modul]
 ---
@@ -218,7 +218,10 @@ def karten(aufbau: Optional['Aufbau'], bauteil: Bauteil, loesung: Loesung) -> Tu
 Die Karten eines Bauteils, in ihrer Folge: was es ist ([[opencivil.bericht.zusammenfassung#angaben|angaben]])
 – nur mit einem Urteil: ohne steht keine Rechnung dahinter –, seine
 Nachweise, zuletzt, was auch ohne Lastfall dasteht: Kennzahlen,
-Schubfluss, Produkte. Ohne Aufbau nur die Nachweise.
+Schubfluss, Produkte. Ohne Aufbau nur die Nachweise. Eine Art, die keine
+Nachweise führt – der Erddruck mit seinen Bemessungswerten als
+Kennzahlen –, hat keine Karte der Nachweise: «Kein Nachweis geführt.»
+stünde dort immer.
 
 ### leersatz
 

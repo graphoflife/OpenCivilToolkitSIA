@@ -287,7 +287,10 @@ def karten(aufbau: Optional["Aufbau"], bauteil: Bauteil, loesung: Loesung) -> Tu
     Die Karten eines Bauteils, in ihrer Folge: was es ist (:func:`angaben`)
     -- nur mit einem Urteil: ohne steht keine Rechnung dahinter --, seine
     Nachweise, zuletzt, was auch ohne Lastfall dasteht: Kennzahlen,
-    Schubfluss, Produkte. Ohne Aufbau nur die Nachweise.
+    Schubfluss, Produkte. Ohne Aufbau nur die Nachweise. Eine Art, die keine
+    Nachweise führt -- der Erddruck mit seinen Bemessungswerten als
+    Kennzahlen --, hat keine Karte der Nachweise: «Kein Nachweis geführt.»
+    stünde dort immer.
     """
     if aufbau is None:
         return (_nachweiskarte(bauteil, ""),)
@@ -297,8 +300,9 @@ def karten(aufbau: Optional["Aufbau"], bauteil: Bauteil, loesung: Loesung) -> Tu
         oben.append(Karte("angaben", gleichung.titel, (gleichung,)))
         if tabelle is not None:
             oben.append(Karte("uebersicht", tabelle.titel, (tabelle,)))
-    grund = aufbau.bauteil(bauteil.kennung).ohne_nachweis
-    return (*oben, _nachweiskarte(bauteil, grund), *_darunter(aufbau, bauteil.kennung, loesung))
+    teil = aufbau.bauteil(bauteil.kennung)
+    nachweise = (_nachweiskarte(bauteil, teil.ohne_nachweis),) if teil.art.felder else ()
+    return (*oben, *nachweise, *_darunter(aufbau, bauteil.kennung, loesung))
 
 
 def leersatz(grund: str) -> str:
@@ -559,6 +563,7 @@ ANGABEN: Dict[str, Optional[Callable[[Any, Loesung], Angaben]]] = {
     "streifenfundament": _fundamentangaben,
     "pfahl": _pfahlangaben,
     "boeschung": _boeschungsangaben,
+    "erddruck": None,
     "erdbeben": _erdbebenangaben,
 }
 

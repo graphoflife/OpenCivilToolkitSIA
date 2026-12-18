@@ -1,5 +1,5 @@
 ---
-erzeugt: e9b2c8df6970
+erzeugt: db91fcc0f343
 art: modul
 tags: [modul]
 ---
@@ -189,3 +189,27 @@ Was zu bedenken bleibt – je Art.
 - [[opencivil.core.wert]]
 - [[opencivil.erddruck.wand]]
 - [[opencivil.geotechnik.erddruck]]
+
+## Gebraucht von
+
+- [[opencivil.erddruck.werk]]
+
+## Formeln aus diesem Modul
+
+- [[Aktiver Erddruck des Keils]] · `_gleitflaeche`
+- [[Aktiver Erddruck über die Tiefe]] · `_verlauf`
+- [[Auflast am Keil nach Coulomb]] · `_beiwerte`
+- [[Beiwert des aktiven Erddrucks nach Coulomb]] · `_beiwerte`
+- [[Beiwert des Erdwiderstands nach Coulomb]] · `_beiwerte`
+- [[Bemessungswert des Erddrucks]] · `_bemessung`
+- [[Bemessungswert des Erdwiderstands]] · `_bemessung`
+- [[Bemessungswert des Grundwasserdrucks]] · `_bemessung`
+- [[Erddruckbeiwert waagrecht und lotrecht]] · `_beiwerte`
+- [[Erdwiderstand des Keils]] · `_gleitflaeche`
+- [[Erdwiderstand über die Tiefe]] · `_verlauf`
+- [[Erhöhter aktiver Erddruck über die Tiefe]] · `_verlauf`
+- [[Keil mit ebener Gleitfläche]] · `_gleitflaeche`
+- [[Resultierende des Erddrucks und ihr Angriffspunkt]] · `_resultierende`
+- [[Ruhedruck über die Tiefe]] · `_verlauf`
+- [[Ruhedruckbeiwert]] · `_beiwerte`
+- [[Spannungen im Boden hinter der Wand]] · `_verlauf`

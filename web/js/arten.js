@@ -220,6 +220,21 @@ export const ARTEN = [
     nachweise: true,
   },
   {
+    // Ohne Nachweis: die Bemessungswerte stehen als Kennzahlen in der
+    // Zusammenfassung, für den Nachweis der Wand, der anderswo geführt wird.
+    art: 'erddruck',
+    liste: 'erddruecke',
+    vorsilbe: 'k',
+    zeichen: 'erddruck',
+    knopf: t('Erddruck'),
+    titel: t('Erddruck'),
+    bezeichnung: t('Erddruck auf eine Wand'),
+    einzahl: t('Erddruck'),
+    plus: t('Erddruck hinzufügen'),
+    leer: t('kein Erddruck'),
+    nachweise: false,
+  },
+  {
     art: 'erdbeben',
     liste: 'erdbeben',
     vorsilbe: 'h',

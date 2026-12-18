@@ -1,5 +1,5 @@
 ---
-erzeugt: bba340bd21d1
+erzeugt: af746b5cee18
 art: modul
 tags: [modul]
 ---
@@ -473,6 +473,7 @@ Die Kennzahl `kurz` mit dem Wert `si` in SI-Basis – auch in `ergebnis`.
 - [[opencivil.durchstanzen.weg]]
 - [[opencivil.erdbeben.ersatzkraft]]
 - [[opencivil.erdbeben.kern]]
+- [[opencivil.erddruck.werk]]
 - [[opencivil.fachwerkmodell.werk]]
 - [[opencivil.fundament.baugrund]]
 - [[opencivil.fundament.bauteil]]

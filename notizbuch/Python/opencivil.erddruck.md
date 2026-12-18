@@ -1,5 +1,5 @@
 ---
-erzeugt: 1d5617074dcc
+erzeugt: 27b1d652208f
 art: modul
 tags: [modul]
 ---
@@ -28,4 +28,6 @@ im Projekt, das Rechenwerk und die Seite kommen im nächsten Schritt.
 ## Module
 
 - [[opencivil.erddruck.herleitung]] – wie eine Wand ihren Erddruck aufschreibt.
+- [[opencivil.erddruck.hilfe]] – was hinter dem Fragezeichen eines Erddrucks steht.
 - [[opencivil.erddruck.wand]] – der Erddruck auf eine Wand, als Zahlen.
+- [[opencivil.erddruck.werk]] – eine Wand und ihr Erddruck im Rechenwerk.

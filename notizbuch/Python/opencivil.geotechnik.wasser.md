@@ -1,5 +1,5 @@
 ---
-erzeugt: f7f26b88f82c
+erzeugt: 6d3cabe36bd7
 art: modul
 tags: [modul]
 ---
@@ -39,6 +39,7 @@ def raumlast(praefix: str, abschnitt: Abschnitt, wasser: Baustoff) -> Tuple[Wert
 ## Gebraucht von
 
 - [[opencivil.boeschung.werk]]
+- [[opencivil.erddruck.werk]]
 - [[opencivil.geotechnik.fundament]]
 - [[opencivil.pfahl.pfahl]]
 

@@ -1,5 +1,5 @@
 ---
-erzeugt: 2ba94689d015
+erzeugt: 56d086416011
 art: modul
 tags: [modul]
 ---
@@ -180,6 +180,7 @@ Flaeche hiesse ein leeres Material eine Aussparung.
 - [[opencivil.projekt.decke]]
 - [[opencivil.projekt.durchstanzen]]
 - [[opencivil.projekt.eintraege]]
+- [[opencivil.projekt.erddruck]]
 - [[opencivil.projekt.grundbruch]]
 - [[opencivil.projekt.mauerwerk]]
 - [[opencivil.projekt.pfahl]]
