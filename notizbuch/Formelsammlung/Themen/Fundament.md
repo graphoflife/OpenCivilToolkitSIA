@@ -1,10 +1,10 @@
 ---
-erzeugt: b6360ed7d17c
+erzeugt: 6ac9a4df6d4b
 art: thema
 tags: [thema]
 ---
 > [!abstract] Grundbruch
-> 5 Formeln, in der Folge, in der gerechnet wird.
+> 7 Formeln, in der Folge, in der gerechnet wird.
 
 ## Formeln
 
@@ -13,6 +13,8 @@ tags: [thema]
 3. [[Raumlast des Grundwassers]]
 4. [[Raumlast unter Auftrieb]]
 5. [[Bemessungswert der undrainierten Scherfestigkeit]]
+6. [[Reibungswinkel für örtliches Abscheren]]
+7. [[Kohäsion für örtliches Abscheren]]
 
 <!-- Ab hier von Hand: bleibt beim Neuerzeugen erhalten -->
 
@@ -30,3 +32,8 @@ Eigengewicht von Fundament und Hinterfüllung darin mit $\gamma_{G,inf} = 1.0$
 Werkzeug 1.0. Beide sind auf die Sohle bezogen:
 $N$ normal zu ihr, $T$ in ihrer Richtung. Bei geneigter Sohle wird die
 Resultierende darum zuerst in diese beiden Richtungen zerlegt.
+
+Dazu je Kombination die Momente $M_b$ und $M_L$ an der Sohle: aus ihnen
+folgen die Ausmitten, die wirksame Fläche und das [[Kippen]]. Fürs Kippen,
+einen Grenzzustand Typ 1, gehört die Kombination nach Typ 1 gebildet
+(SIA 260:2013, Tabelle 1).

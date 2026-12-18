@@ -1,5 +1,5 @@
 ---
-erzeugt: 3eeb19cff5b2
+erzeugt: d3182f3c8d82
 art: modul
 tags: [modul]
 ---
@@ -10,9 +10,11 @@ tags: [modul]
 ## VERANTWORTUNG
 
 Die drei Regeln, die SIA 267:2013 an die Ausmitte `e = M/N` der Last an
-der Sohle eines Flachfundaments knüpft, je an einer Stelle. Das Fundament
-aus Stahlbeton ([[opencivil.fundament]]) prüft mit ihnen; der Grundbruch
-soll sie übernehmen, statt sie ein zweites Mal zu schreiben.
+der Sohle eines Flachfundaments knüpft, je an einer Stelle, und die
+Ausmitte selbst ([[opencivil.geotechnik.ausmitte#ausmitte_schreiben|ausmitte_schreiben]]). Das Fundament aus Stahlbeton
+([[opencivil.fundament]]) prüft mit ihnen, der Grundbruch
+([[opencivil.geotechnik.grundbruch]], [[opencivil.geotechnik.kippen]])
+seit 2026-12-18 ebenso.
 
 - **Kippen** (8.5.3.6, (38), (39)): als Grenzzustand Typ 1 höchstens die
   Grenzausmitte e_gr, die doppelte Kernweite – die Fuge klafft dann
@@ -28,7 +30,13 @@ soll sie übernehmen, statt sie ein zweites Mal zu schreiben.
   Fläche `A' = B'_x · B'_y`, auf der die Last mittig steht.
 
 Je Regel die Zahl und die Herleitung dazu. Ein Streifen ist ein Rechteck
-ohne zweite Richtung: ohne `B_y` und `e_y`.
+ohne zweite Richtung: ohne `B_y` und `e_y`. Längen zeigt die Herleitung
+in mm, wo der Aufrufer keine andere Einheit nennt – der Grundbruch rechnet
+in m.
+
+Das Kippen ist ein Grenzzustand Typ 1: die Kombination, mit der es geprüft
+wird, gehört nach Typ 1 gebildet ([[opencivil.geotechnik.ausmitte#Konstanten|REFERENZ_TYP_1]]) – das sagt die
+Herleitung dessen, der prüft.
 
 
 ## DER GRAD
@@ -79,15 +87,25 @@ def _betrag(w: Zwischenwerte, e: Wert, name: str) -> Wert
 
 `|e|` als Wert, mit Betragsstrichen um das Zeichen.
 
+### ausmitte_schreiben
+
+```python
+def ausmitte_schreiben(p: Protokoll, w: Zwischenwerte, *, M: Wert, N: Wert, name: str, symbol: str) -> Wert
+```
+
+Die Ausmitte `e = M/N` an der Sohle, in m, mit ihrer Zeile – `N`
+ist ein Druck, grösser als null ([[opencivil.geotechnik.ausmitte#ausmitte|ausmitte]]).
+
 ### kippen_schreiben
 
 ```python
-def kippen_schreiben(p: Protokoll, w: Zwischenwerte, *, e_x: Wert, B_x: Wert, e_y: Optional[Wert]=None, B_y: Optional[Wert]=None) -> Vergleich
+def kippen_schreiben(p: Protokoll, w: Zwischenwerte, *, e_x: Wert, B_x: Wert, e_y: Optional[Wert]=None, B_y: Optional[Wert]=None, einheit: Einheit=MM, stellen: int=0) -> Vergleich
 ```
 
 Kippen (8.5.3.6): am Streifen `|e| ≤ e_gr = B/3` (38), am Rechteck die
 bezogene Ausmitte gegen 1/3 – (39), gleichwertig. Zurück kommt der
-Vergleich; die Zeile des Grads schreibt, wer urteilt.
+Vergleich; die Zeile des Grads schreibt, wer urteilt. `einheit` und
+`stellen` gelten für e_gr.
 
 ### kern_schreiben
 
@@ -101,10 +119,13 @@ Der Kern (8.5.4.7): am Streifen `|e| ≤ B/6`, am Rechteck
 ### wirksam_schreiben
 
 ```python
-def wirksam_schreiben(p: Protokoll, w: Zwischenwerte, *, e: Wert, B: Wert, name: str, symbol: str) -> Wert
+def wirksam_schreiben(p: Protokoll, w: Zwischenwerte, *, e: Wert, B: Wert, name: str, symbol: str, einheit: Einheit=MM, stellen: int=0, laenge: bool=False) -> Wert
 ```
 
-Die wirksame Breite `B' = B − 2·|e|` einer Richtung (Figur 4), mit ihrer Zeile.
+Die wirksame Breite `B' = B − 2·|e|` einer Richtung (Figur 4), mit
+ihrer Zeile – mit `laenge` die wirksame Länge: ihre Zeile heisst so,
+und in der Formelsammlung hat sie ihre eigene Seite, eine Seite rechnet
+ein Zeichen.
 
 ### ausmitte
 
@@ -132,6 +153,7 @@ def ausmitten(N: float, M_x: float, M_y: float=0.0) -> Optional[Tuple[float, flo
 - `REFERENZ_KERN = 'SIA 267:2013, 8.5.4.7'`
 - `REFERENZ_KERNFORM = 'Kap. 11.4'`
 - `REFERENZ_WIRKSAM = 'SIA 267:2013, Figur 4'`
+- `REFERENZ_TYP_1 = 'SIA 260:2013, Tabelle 1'` – Wo die Beiwerte des Typs 1 stehen, nach denen die Kombination des Kippens gebildet ist.
 
 ## Braucht
 
@@ -144,3 +166,14 @@ def ausmitten(N: float, M_x: float, M_y: float=0.0) -> Optional[Tuple[float, flo
 ## Gebraucht von
 
 - [[opencivil.fundament.baugrund]]
+- [[opencivil.geotechnik.fundament]]
+- [[opencivil.geotechnik.kippen]]
+
+## Formeln aus diesem Modul
+
+- [[Ausmitte an der Sohle]] · `ausmitte_schreiben`
+- [[Bezogene Ausmitte am Rechteck]] · `kippen_schreiben`
+- [[Grenzausmitte des Kippens am Streifen]] · `kippen_schreiben`
+- [[Grenze nach (39)]] · `kippen_schreiben`
+- [[Wirksame Breite der Sohle]] · `wirksam_schreiben`
+- [[Wirksame Länge der Sohle]] · `wirksam_schreiben`

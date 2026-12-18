@@ -190,6 +190,16 @@ const ZEICHEN = {
   fundament: {
     pfade: ['M10.5 3v8.5 M13.5 3v8.5', 'M5 11.5h14v5H5z', 'M2.5 8h8 M13.5 8h8'],
   },
+  // Die Form eines Fundaments im Grundriss, Grundbruch und Setzung: ein
+  // Rechteck b × L -- oder ein Streifen, dessen Kanten gestrichelt weiter
+  // laufen, weil seine Enden nicht zählen.
+  'form-rechteck': {
+    pfade: ['M5 7h14v10H5z'],
+  },
+  'form-streifen': {
+    pfade: ['M6 8.5h12 M6 15.5h12'],
+    strich: ['M1.5 8.5h3 M19.5 8.5h3 M1.5 15.5h3 M19.5 15.5h3'],
+  },
   // Schichten übereinander: Sand, Silt, Kies.
   schichten: {
     pfade: ['M2.5 3.5h19 M2.5 9.5h19 M2.5 15.5h19 M2.5 21.5h19',

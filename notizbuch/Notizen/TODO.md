@@ -5,6 +5,67 @@ gelernt wurde, steht in [[Entwicklung]].
 
 ---
 
+## Grundbruch und Setzung erweitert (Teil B des Plans vom 2026-12-18)
+
+Gebaut am 2026-12-18, siehe [[Entwicklung]]: Streifen, Momente mit b' und
+L', Kippen, örtliches Abscheren; Datenfassung 5.
+
+Fragen an den Benutzer:
+
+- [x] **Örtliches Abscheren am Winkel oder an seinem Tangens?** Im
+      Auftrag stand tan φ* = ⅔·tan φ', im Plan «φ' und c' auf ⅔». Gebaut
+      ist φ* = ⅔·φ'_k, wie der Fuss des Pfahls. Am Text geprüft
+      (2026-12-18): das Buch, Kap. 9.2.7, S. 147, nennt Terzaghis
+      Vorschlag, c und φ selbst auf zwei Drittel zu setzen, und rechnet
+      im Beispiel 17.14 so (36° → 24°); mit dem Tangens gäbe es 25.9°.
+      So bleibt es.
+- [ ] **«Kippen – kein Nachweis» bei jedem Grundbruch ohne Moment:** in
+      alten Dateien und im Beispiel steht je Kombination eine Zeile mehr in
+      der Zusammenfassung, wie bei jedem Nachweis ohne Einwirkung. Oder
+      das Kippen ganz weglassen, solange keine Kombination ein Moment hat?
+- [ ] **Eine Kombination für Grundbruch, Gleiten und Kippen:** das Kippen
+      gehört nach Typ 1 gebildet (SIA 260:2013, Tabelle 1), Grundbruch und
+      Gleiten nach Typ 2; das Werkzeug nimmt dieselbe Kombination und sagt
+      es als Annahme. Je Kombination wählen, wofür sie gilt?
+- [ ] **b'_c, b'_q, b'_γ in der Tabelle der Zusammenfassung:** so heissen
+      dort die Sohlneigungsfaktoren, wie in der Tabelle des Benutzers –
+      jetzt heisst auch die wirksame Breite b'. Umbenennen, etwa in b_c?
+
+Nach Vorgabe, nicht nachgeschlagen – je prüfen, abhaken oder korrigieren:
+
+- [ ] **Örtlich am charakteristischen Wert:** 2/3 von φ'_k und c'_k, dann
+      γ_φ und γ_c. Das Buch rechnet ohne Partialfaktoren.
+- [ ] **Das Gleiten rechnet auch örtlich mit φ'_k;** die Sohle gleitet,
+      der Boden bricht dort nicht.
+- [ ] **Den Gleitkörper misst der ganze Winkel** (φ_Gl), auch örtlich: er
+      ist grösser, das Grundwasser zählt eher.
+- [ ] **Im Tiefenfaktor und für den Gleitkörper das ganze b,** auch
+      ausmittig (der Plan nannte den Tiefenfaktor; der Gleitkörper kam
+      dazu, aus demselben Grund).
+- [ ] **Formfaktoren aus b'/L':** Kap. 9.2.11 rechnet mit der reduzierten
+      Fläche, sagt aber nicht ausdrücklich, dass auch die Formfaktoren aus
+      ihr kommen. Ist L' kürzer als b', tauschen beide.
+- [ ] **Liegt die Resultierende ausserhalb der Sohle,** ist der Grundbruch
+      rot mit dem Grad 0, undrainiert auch das Gleiten.
+- [ ] **Das Vorzeichen der Momente zählt nicht,** nur ihr Betrag; im Bild
+      liegt eine positive Ausmitte auf der Seite, zu der T zeigt.
+- [ ] **Undrainiert, T_Ed > s_u · b' · L':** «nicht führbar», grau, wie
+      vorher mit b · L.
+
+Zum Gegenlesen der Übersetzungen (Teil B):
+
+- [ ] «Streifen» als Form: en “Strip”, fr «Semelle filante», it
+      «Fondazione nastriforme» – am Streifen der Setzung ebenso.
+- [ ] «Abscheren» über [Schub]: “general/local shear”, «cisaillement
+      généralisé/local», «taglio generale/locale», wie beim Pfahl.
+- [ ] «Kippen» des Fundaments ohne Lexikon: “overturning”, «basculement»,
+      «ribaltamento» – [Kippen] ist dort das Biegedrillknicken.
+- [ ] «Ausmittig» an einer Kombination: fr «excentrée», it «eccentrica»
+      (die Kombination ist weiblich); an der Last fr «excentrée», it
+      «eccentrico».
+
+---
+
 ## Fundamente aus Stahlbeton – Rechenkern (2026-12-18)
 
 Der Kern der Apps «Einzelfundamente» und «Streifenfundamente» steht,
@@ -120,7 +181,7 @@ Gebaut am 2026-12-18, siehe [[Entwicklung]]. Offen:
 
 ---
 
-## Erddruck – der Rechenkern (2026-12-18)
+## Erddruck – Rechenkern und App (2026-12-18)
 
 Der Kern steht, siehe [[Entwicklung]], 2026-12-18: `opencivil/geotechnik/erddruck.py`
 für die Regeln, `opencivil/erddruck/` für die Wand und ihre Herleitung.

@@ -1,5 +1,5 @@
 ---
-erzeugt: bcc78ab0d547
+erzeugt: 33f9156b10c2
 art: modul
 tags: [modul]
 ---
@@ -39,6 +39,16 @@ des Projekts; das Verhalten und die Partialfaktoren bleiben hier. Unter dem
 Wasser zaehlt seither die gesaettigte Raumlast, gamma' = gamma_g - gamma_w
 (Kap. 1.4), statt gamma - gamma_w.
 
+Ebenfalls seit 2026-12-18 die Form, Rechteck oder Streifen
+([[opencivil.geotechnik.fundamentform#Fundamentform|Fundamentform]]), wie der
+Boden bricht, allgemein oder oertlich
+([[opencivil.geotechnik.tragfaehigkeit#Abscheren|Abscheren]]), und je
+Kombination die Momente M_b und M_L, aus denen der Kern die wirksamen Masse
+b' und L' rechnet – vorher gab man diese als b und L ein. Die Vorgaben
+rechnen wie vorher: ein Rechteck, allgemein, ohne Moment. Am Streifen
+gelten die Zahlen einer Kombination je Meter ([[opencivil.projekt.grundbruch#GrundbruchEintrag.last|GrundbruchEintrag.last]]),
+und M_L zaehlt nicht.
+
 ## Inhalt
 
 ### GrundbruchkombinationEintrag
@@ -48,12 +58,16 @@ Wasser zaehlt seither die gesaettigte Raumlast, gamma' = gamma_g - gamma_w
 class GrundbruchkombinationEintrag(Beschreibung)
 ```
 
-Eine Einwirkung auf das Fundament: N normal zur Sohle, T in ihrer Richtung, in kN.
+Eine Einwirkung auf das Fundament: N normal zur Sohle, T in ihrer
+Richtung, in kN, und die Momente an der Sohle, in kNm – am Streifen je
+Meter, in kN/m und kNm/m ([[opencivil.projekt.grundbruch#GrundbruchEintrag.last|GrundbruchEintrag.last]]).
 
 - `IM_ORT = T('Kombination')`
 - `name: str`
 - `N_Ed: float = bereich(1000.0, heisst=T('Druckkraft N_Ed'), einheit=KN, ueber=0.0)`
 - `T_Ed: float = bereich(200.0, heisst=T('T_Ed, in Richtung von Bild 9.2.15,'), einhei…`
+- `M_b: float = bereich(0.0, heisst=T('Moment M_b'), einheit=KNM)` – Das Moment um die Längsachse an der Sohle, in kNm: es schiebt die Last quer, e_b = M_b/N_Ed. Nur sein Betrag zählt; positiv liegt die Last auf der Seite, zu der T zeigt. Bis 2026-12-18 gab es kein Moment.
+- `M_L: float = bereich(0.0, heisst=T('Moment M_L'), einheit=KNM)` – Das Moment um die Querachse, in kNm: es schiebt die Last längs – nur am Rechteck.
 - `aktiv: bool = True` – Ob die Kombination gerechnet wird. Ausgeschaltet bleibt sie stehen.
 
 ### GrundbruchEintrag
@@ -72,13 +86,15 @@ wie Pfahl und Boeschung.
 - `VORGABEN = VORGABEN`
 - `kennung: str`
 - `name: str`
+- `form: Fundamentform = Fundamentform.RECHTECK` – Rechteck b × L oder Streifen, je Meter – bis 2026-12-18 immer ein Rechteck.
+- `abscheren: Abscheren = Abscheren.ALLGEMEIN` – Wie der Boden bricht, drainiert: allgemein oder oertlich, mit 2/3 von phi'_k und c'_k (Kap. 9.2.7) – bis 2026-12-18 immer allgemein.
 - `gamma_phi: float = bereich(1.2, heisst=T('Partialfaktor γ_φ'), ueber=0.0)` – Partialfaktor des Reibungswinkels – SIA 267:2013, 5.3.2.2.
 - `gamma_c: float = bereich(1.5, heisst=T('Partialfaktor γ_c'), ueber=0.0)` – Partialfaktor der Kohäsion. Sie zählt nur, wo sie dauerhaft wirkt (SIA 267:2013, 8.5.1.6).
 - `gamma_cu: float = bereich(1.5, heisst=T('Partialfaktor γ_cu'), ueber=0.0)` – Partialfaktor der undrainierten Scherfestigkeit – SIA 267:2013, 5.3.2.2, Tabelle 1. Bis 2026-11-19 galt dafür gamma_c, mit demselben Wert.
 - `wasser: str = materialfeld('fluessigkeit', wirkt=wenn('verhalten', Verhalten.DRAINI…` – Die Kennung des Grundwassers, einer Fluessigkeit – nur drainiert, fuer gamma': undrainiert gelten totale Spannungen, das Wasser wirkt dort nicht. Bis 2026-11-27 stand hier die Zahl gamma_w = 10 kN/m³.
 - `q_Ed: float = bereich(0.0, heisst=T('Auflast q_Ed'), einheit=KPA, ab=0.0)` – Auflast neben dem Fundament in kPa. Sie zählt nur, wenn sie dauernd und auf beiden Seiten mindestens über L_Gl liegt (Kap. 9.2.5); sie wirkt günstig.
-- `b: float = bereich(1.0, heisst=T('Breite b'), einheit=M, ueber=0.0)` – Breite des Fundaments in m – die kürzere Seite.
-- `L: float = bereich(1.0, heisst=T('Länge L'), einheit=M, ueber=0.0)` – Länge des Fundaments in m.
+- `b: float = bereich(1.0, heisst=T('Breite b'), einheit=M, ueber=0.0)` – Breite des Fundaments in m – am Rechteck die kürzere Seite.
+- `L: float = bereich(1.0, heisst=T('Länge L'), einheit=M, ueber=0.0)` – Länge des Fundaments in m – der Streifen liest sie nicht.
 - `t1: float = bereich(0.0, heisst=T('Tiefe t_1'), einheit=M, ab=0.0)` – Tiefe des höchsten möglichen Grundwasserspiegels unter Terrain, in m.
 - `t: float = bereich(0.0, heisst=T('Tiefe t'), einheit=M, ab=0.0)` – Tiefe der Fundamentsohle unter Terrain, in m.
 - `alpha: float = bereich(0.0, heisst='α', einheit=GRAD, ab=0.0, unter=90.0)` – Neigung der Sohle in Grad, positiv gegen T ansteigend (Bild 9.2.15).
@@ -100,10 +116,11 @@ Ein frischer Grundbruch, wie die Oberflaeche ihn anlegt: mit einer Kombination.
 #### GrundbruchEintrag.kombination
 
 ```python
-def kombination(self, name: str, *, N_Ed: float, T_Ed: float=0.0) -> GrundbruchkombinationEintrag
+def kombination(self, name: str, *, N_Ed: float, T_Ed: float=0.0, M_b: float=0.0, M_L: float=0.0) -> GrundbruchkombinationEintrag
 ```
 
-Eine Kombination anfügen – N normal zur Sohle, T in ihrer Richtung, in kN.
+Eine Kombination anfügen – N normal zur Sohle, T in ihrer Richtung,
+in kN, die Momente in kNm; am Streifen je Meter.
 
 #### GrundbruchEintrag.drainiert
 
@@ -111,6 +128,16 @@ Eine Kombination anfügen – N normal zur Sohle, T in ihrer Richtung, in kN.
 @property
 def drainiert(self) -> bool
 ```
+
+#### GrundbruchEintrag.last
+
+```python
+def last(self, kombination: GrundbruchkombinationEintrag, feld: str) -> Groesse
+```
+
+Eine Zahl der Kombination als Groesse: in der Einheit ihres Feldes,
+am Streifen dieselbe je Meter – kN/m statt kN, kNm/m statt kNm
+([[opencivil.geotechnik.fundamentform#Fundamentform.einheit|einheit]]).
 
 #### GrundbruchEintrag.fallnamen
 
@@ -132,12 +159,24 @@ liegt, steht an ihrem Feld. Vor dem Rechnen und nicht beim Oeffnen:
 eine abgelegte Datei mit b = 0 oder zwei gleich benannten
 Kombinationen soll sich oeffnen und korrigieren lassen.
 
+### einheiten_der_kombination
+
+```python
+def einheiten_der_kombination(form: Fundamentform) -> Dict[str, str]
+```
+
+Fuer die Maske: je Zahl einer Kombination die Einheit, in der sie an
+einem Fundament dieser Form steht – am Streifen je Meter
+([[opencivil.projekt.grundbruch#GrundbruchEintrag.last|GrundbruchEintrag.last]]).
+
 
 ## Braucht
 
 - [[opencivil.core.einheiten]]
 - [[opencivil.core.sprache]]
 - [[opencivil.geotechnik.fundament]]
+- [[opencivil.geotechnik.fundamentform]]
+- [[opencivil.geotechnik.tragfaehigkeit]]
 - [[opencivil.geotechnik.verhalten]]
 - [[opencivil.projekt.boden]]
 - [[opencivil.projekt.eintraege]]
@@ -154,3 +193,4 @@ Kombinationen soll sich oeffnen und korrigieren lassen.
 - [[opencivil.projekt.aufbau.grundbruch]]
 - [[opencivil.projekt.baukasten]]
 - [[opencivil.projekt.projekt]]
+- [[opencivil.web.katalogdaten]]

@@ -1,5 +1,5 @@
 {
-  "datenfassung": 5,
+  "datenfassung": 6,
   "projekte": [
     {
       "name": "OCT Projekt",
@@ -1924,6 +1924,8 @@
           "verhalten": "drainiert",
           "kennung": "g2",
           "name": "Sandbox",
+          "form": "rechteck",
+          "abscheren": "allgemein",
           "gamma_phi": 1.2,
           "gamma_c": 1.5,
           "gamma_cu": 1.5,
@@ -1943,6 +1945,8 @@
               "name": "Kombination 1",
               "N_Ed": 1000.0,
               "T_Ed": 200.0,
+              "M_b": 0.0,
+              "M_L": 0.0,
               "aktiv": true
             }
           ]
@@ -1953,6 +1957,8 @@
           "verhalten": "drainiert",
           "kennung": "g1",
           "name": "Fundament Stütze",
+          "form": "rechteck",
+          "abscheren": "allgemein",
           "gamma_phi": 1.2,
           "gamma_c": 1.5,
           "gamma_cu": 1.5,
@@ -1972,6 +1978,8 @@
               "name": "Tragsicherheit",
               "N_Ed": 1500.0,
               "T_Ed": 150.0,
+              "M_b": 0.0,
+              "M_L": 0.0,
               "aktiv": true
             }
           ]
@@ -1982,6 +1990,7 @@
           "vergeben": {},
           "kennung": "w2",
           "name": "Sandbox",
+          "form": "rechteck",
           "B": 1.0,
           "L": 1.0,
           "steifigkeit": "starr",
@@ -2002,6 +2011,7 @@
           "vergeben": {},
           "kennung": "w1",
           "name": "Fundament Stütze",
+          "form": "rechteck",
           "B": 2.0,
           "L": 2.5,
           "steifigkeit": "starr",
@@ -12781,6 +12791,8 @@
           "verhalten": "drainiert",
           "kennung": "g1",
           "name": "Hang",
+          "form": "rechteck",
+          "abscheren": "allgemein",
           "gamma_phi": 1.2,
           "gamma_c": 1.5,
           "gamma_cu": 1.5,
@@ -12800,12 +12812,16 @@
               "name": "Normal",
               "N_Ed": 900.0,
               "T_Ed": 120.0,
+              "M_b": 0.0,
+              "M_L": 0.0,
               "aktiv": true
             },
             {
               "name": "Steil",
               "N_Ed": 150.0,
               "T_Ed": 300.0,
+              "M_b": 0.0,
+              "M_L": 0.0,
               "aktiv": true
             }
           ]
@@ -12816,6 +12832,8 @@
           "verhalten": "drainiert",
           "kennung": "g2",
           "name": "Ufer",
+          "form": "rechteck",
+          "abscheren": "allgemein",
           "gamma_phi": 1.2,
           "gamma_c": 1.5,
           "gamma_cu": 1.5,
@@ -12835,6 +12853,8 @@
               "name": "Tragsicherheit",
               "N_Ed": 1200.0,
               "T_Ed": 100.0,
+              "M_b": 0.0,
+              "M_L": 0.0,
               "aktiv": true
             }
           ]
@@ -12845,6 +12865,8 @@
           "verhalten": "drainiert",
           "kennung": "g3",
           "name": "Kai",
+          "form": "rechteck",
+          "abscheren": "allgemein",
           "gamma_phi": 1.2,
           "gamma_c": 1.5,
           "gamma_cu": 1.5,
@@ -12864,6 +12886,8 @@
               "name": "Tragsicherheit",
               "N_Ed": 2000.0,
               "T_Ed": 80.0,
+              "M_b": 0.0,
+              "M_L": 0.0,
               "aktiv": true
             }
           ]
@@ -12874,6 +12898,8 @@
           "verhalten": "undrainiert",
           "kennung": "g4",
           "name": "Seeton",
+          "form": "rechteck",
+          "abscheren": "allgemein",
           "gamma_phi": 1.2,
           "gamma_c": 1.5,
           "gamma_cu": 1.5,
@@ -12893,12 +12919,16 @@
               "name": "Normal",
               "N_Ed": 300.0,
               "T_Ed": 40.0,
+              "M_b": 0.0,
+              "M_L": 0.0,
               "aktiv": true
             },
             {
               "name": "Zu schräg",
               "N_Ed": 300.0,
               "T_Ed": 200.0,
+              "M_b": 0.0,
+              "M_L": 0.0,
               "aktiv": true
             }
           ]
@@ -12909,6 +12939,8 @@
           "verhalten": "undrainiert",
           "kennung": "g5",
           "name": "Schacht",
+          "form": "rechteck",
+          "abscheren": "allgemein",
           "gamma_phi": 1.2,
           "gamma_c": 1.5,
           "gamma_cu": 1.5,
@@ -12928,6 +12960,8 @@
               "name": "Tragsicherheit",
               "N_Ed": 900.0,
               "T_Ed": 30.0,
+              "M_b": 0.0,
+              "M_L": 0.0,
               "aktiv": true
             }
           ]
@@ -12938,6 +12972,7 @@
           "vergeben": {},
           "kennung": "w1",
           "name": "Bauwerk",
+          "form": "rechteck",
           "B": 8.0,
           "L": 15.0,
           "steifigkeit": "starr",
@@ -12963,6 +12998,7 @@
           "vergeben": {},
           "kennung": "w2",
           "name": "Damm",
+          "form": "rechteck",
           "B": 6.0,
           "L": 40.0,
           "steifigkeit": "schlaff",
@@ -12993,6 +13029,7 @@
           "vergeben": {},
           "kennung": "w3",
           "name": "Ohne Schicht",
+          "form": "rechteck",
           "B": 1.0,
           "L": 1.0,
           "steifigkeit": "starr",

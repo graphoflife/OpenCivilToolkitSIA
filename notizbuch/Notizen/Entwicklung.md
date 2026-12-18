@@ -10,7 +10,7 @@ Wer das Werkzeug bloss benutzen will, liest [README.md](../../README.md).
 ## 2026-12-18 · Erddruck: die App
 
 Teil C des Plans: der Kern vom selben Tag als App, mit Eintrag, Aufbau,
-Seite, Zeichnung, Beispielen und Datenfassung 5. Die Kellerwand des
+Seite, Zeichnung, Beispielen und Datenfassung 6. Die Kellerwand des
 Beispiels, 3 m hoch, Ruhedruck, Auffüllung über sandigem Kies, Wasser
 1.8 m tief, 10 kN/m² Verkehr, zeigt rechts E_h,d = 72.5 kN/m und
 W_h,d = 8.6 kN/m; charakteristisch drückt der Boden mit 39.3 kN/m, die
@@ -55,8 +55,9 @@ Auflast mit 14.4 kN/m und das Wasser mit 7.2 kN/m.
   Eintrag: die Wand steht auch da, solange sie nicht rechnet, und daneben
   steht, was fehlt («Noch keine Schicht – …», «Die Schichten reichen bis
   2 m, die Wand bis 3 m – …»).
-- **Datenfassung 5,** Übergang `erddruecke`: alten Dateien fehlt nur die
-  leere Liste; nichts wird angepasst. Das Archiv rechnet Zahl für Zahl wie
+- **Datenfassung 6,** Übergang `erddruecke`, nach dem von Grundbruch und
+  Setzung: alten Dateien fehlt nur die leere Liste; nichts wird
+  angepasst. Das Archiv rechnet Zahl für Zahl wie
   vorher, neu sind nur die Werte der Wände.
 - **Beispiele:** im Beispielprojekt die Kellerwand und der Erdwiderstand
   vor dem Fuss einer Stützmauer, 1.5 m in der Moräne; beide auch in der
@@ -72,6 +73,80 @@ Auflast mit 14.4 kN/m und das Wasser mit 7.2 kN/m.
   «terreno» bleibt für das Gelände. Was fürs Gegenlesen auffiel, steht in
   [[TODO]].
 - **Nicht im Browser geprüft:** die Seite prüft der Benutzer.
+
+---
+
+## 2026-12-18 · Grundbruch und Setzung: Streifen, Momente, Kippen, örtliches Abscheren
+
+Teil B des Plans vom 2026-12-18. Ein Streifen unter einer Wand war bis
+jetzt ein sehr langes Rechteck, mit N für die ganze Länge; eine ausmittige
+Last gab man als b' und L' von Hand ein. Jetzt ist der Streifen eine Form,
+gerechnet je Meter, und die Kombination hat die Momente M_b und M_L. Das
+Beispiel 17.14 des Buches, b = 1.0 m mit N = 47.1 kN/m und e = 0.16 m –
+hier M_b = 7.5 kNm/m: e_b = 0.159 m, b' = 0.68 m, σ_f ≈ 310 kN/m² wie im
+Buch; mit örtlichem Abscheren, 24° statt 36°, 65.6 kN/m².
+
+- **Form** (`geotechnik/fundamentform.py`): ein Schalter «Rechteck |
+  Streifen» in Grundbruch und Setzung. Am Streifen fehlt das Feld L, die
+  Formfaktoren sind 1, N, T und die Widerstände in kN/m, M in kNm/m; die
+  Einheiten der Kombination nennt der Kern
+  (`einheiten_der_kombination`). Das Wort heisst eigens
+  (`zusammenhang="fundament"`): in der Decke ist «Streifen» eine Mehrzahl.
+- **Wirksame Fläche:** je Kombination e = M/N und b' = b − 2·|e_b|,
+  L' = L − 2·|e_L| (SIA 267:2013, Figur 4; Kap. 9.2.11); ist L' kürzer,
+  ist sie die Breite. Darauf rechnen Bruchspannung, Formfaktoren und
+  Lastneigung, und N_Rd = σ_f · b' · L'; undrainiert auch das Gleiten,
+  T_Rd = A' · s_u,d / γ_R. Im Tiefenfaktor und für den Gleitkörper bleibt
+  das ganze b – das Buch sagt nicht, welches; so liegt es sicher, und die
+  Herleitung sagt es als Annahme. Liegt die Resultierende ausserhalb der
+  Sohle, ist der Grundbruch rot: es bleibt keine Fläche.
+- **Kippen** (`geotechnik/kippen.py`), der dritte Nachweis, ART «KF»: je
+  Kombination e ≤ e_gr nach SIA 267:2013, 8.5.3.6, (38) am Streifen, (39)
+  am Rechteck. Die Regeln stehen in `geotechnik/ausmitte.py`, die das
+  Fundament aus Stahlbeton schon brauchte; dazu kamen dort
+  `ausmitte_schreiben` (jetzt auch für `fundament/baugrund.py`), die
+  Einheit von e_gr und b' und für L' eine eigene Seite der
+  Formelsammlung – eine Seite rechnet ein Zeichen. Ohne Moment steht «kein
+  Nachweis», wie ohne Einwirkung. Die Herleitung sagt als Annahme, dass
+  die Kombination fürs Kippen nach Typ 1 gehört (SIA 260:2013, Tabelle 1).
+- **Örtliches Abscheren:** ein Schalter beim Boden, nur drainiert, Vorgabe
+  «allgemein» mit einem Hinweis, was das Buch für Einzel- und
+  Streifenfundamente rät (Kap. 9.2.7). Örtlich zählen 2/3 von φ'_k und
+  c'_k, vor den Partialfaktoren und am Winkel selbst, wie das Buch in
+  17.14 (36° → 24°) und wie der Fuss des Pfahls: `Abscheren` steht dafür
+  jetzt in `geotechnik/tragfaehigkeit.py`. Das Gleiten rechnet weiter mit
+  φ'_k, den Gleitkörper misst der ganze Winkel (φ_Gl).
+- **Setzung am Streifen:** J_E hat für a → ∞ einen Grenzwert,
+  (arctan(b/z) + b·z/(b² + z²))/(2π), und J = 2·[J_E,∞(y) + J_E,∞(B − y)];
+  K liegt 0.13 B vom Rand. Die Tests prüfen die Spalte a/b = 100 der
+  Tabelle A1, die Spalte ∞ der Tabelle 8.5 und dass ein immer längeres
+  Rechteck gegen den Streifen geht. Das Beispiel der Tabelle 8.4 ist ein
+  Rechteck, 15 × 8 m: es passt nicht zum Streifen und bleibt beim
+  Rechteck.
+- **Seite:** die Schalter mit `wahlSchalter`; die Felder der Momente kommen
+  mit der Einheit der Form aus dem Kern, am Streifen ohne M_L. Das Bild
+  des Grundbruchs setzt die Last um e_b neben die Mitte und zeigt b′ als
+  Band unter der Sohle; der Grundriss der Setzung zeigt den Streifen mit
+  offenen Enden.
+- **Datenfassung 5,** Übergang `streifen_und_momente`: jeder Grundbruch
+  bekommt Form «Rechteck» und Abscheren «allgemein», jede Kombination
+  M_b = M_L = 0, jede Setzung die Form «Rechteck» – ausgeschrieben, damit
+  keine Vorgabe von morgen eine alte Datei umdeutet. Je Datei ein Satz:
+  «Grundbruch «Fundament Stütze»: neu stehen je Kombination die Momente
+  M_b und M_L, auf 0 – aus ihnen rechnet das Werkzeug b' und L' und das
+  Kippen. b und L gelten, wie sie dastehen, auch wo dort von Hand b' und
+  L' stehen.» Das Archiv rechnet danach Zahl für Zahl und Urteil für
+  Urteil wie vorher; neu sind nur die Zeilen «Kippen – kein Nachweis».
+- **Beispiele** in «Jeder Nachweis»: der Grundbruch «Gabionen» (Streifen,
+  örtlich, M_b = 7.5 und 20 kNm/m – Kippen 2.09 und 0.78), «Stütze,
+  ausmittig» (M_L = 1200 kNm tauscht b' und L') und die Setzung
+  «Streifen» (B = 1.2 m, s = 27.4 mm ≤ 30 mm).
+- **Tests** mit den Zahlen des Buches (17.14 allgemein und örtlich) und
+  der Tabelle «Statischer_Grundbruch» des Benutzers: N_q = 21.0958,
+  N_γ = 21.9007, σ_f und R_d auf neun Stellen.
+- **Nebenbei behoben:** der Schnitt der Setzung schrieb seit dem Boden als
+  Material «NaN» neben die Schichten – ihre M_E standen nicht mehr in den
+  Daten der Zeichnung (`web/setzungsdaten.py`).
 
 ---
 

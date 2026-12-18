@@ -1,5 +1,5 @@
 ---
-erzeugt: a011a3e5ba44
+erzeugt: 2b33e6d7ed58
 art: formel
 tags: [formel]
 normstelle: "Kap. 9.2.14"
@@ -13,6 +13,12 @@ $$
 i_{\gamma} = \left[1 - \frac{\left(0.7 - \frac{\alpha}{450^\circ}\right) \cdot T_{Ed}}{N_{Ed} + b \cdot L \cdot c_{eff} \cdot \cot \varphi_{eff}}\right]^{5}
 $$
 
+*In der Herleitung: «Lastneigungsfaktor des Gleitkörpergewichts»*
+
+$$
+i_{\gamma} = \left[1 - \frac{\left(0.7 - \frac{\alpha}{450^\circ}\right) \cdot T_{Ed}}{N_{Ed} + b' \cdot c_{eff} \cdot \cot \varphi_{eff}}\right]^{5}
+$$
+
 ## Grössen
 
 | Zeichen | Bedeutung | Einheit | Woher |
@@ -24,6 +30,7 @@ $$
 | $L$ | Länge des Fundaments | m | Vorgabe |
 | $c_{eff}$ | Kohäsion, Bemessungswert | kPa | [[Bemessungswert der Kohäsion]] |
 | $\varphi_{eff}$ | Reibungswinkel, Bemessungswert | ° | [[Bemessungswert des Reibungswinkels]] |
+| $b'$ | Wirksame Breite | m | [[Wirksame Breite der Sohle]] |
 
 ## Beispiel
 
@@ -34,6 +41,16 @@ $$
   i_{\gamma} &= \left[1 - \frac{\left(0.7 - \frac{\alpha}{450^\circ}\right) \cdot T_{Ed}}{N_{Ed} + b \cdot L \cdot c_{eff} \cdot \cot \varphi_{eff}}\right]^{5} \\
   &= \left[1 - \frac{\left(0.7 - \frac{0{}^{\circ}}{450^\circ}\right) \cdot 150\,\mathrm{kN}}{1500\,\mathrm{kN} + 2\,\mathrm{m} \cdot 2.5\,\mathrm{m} \cdot 0\,\mathrm{kPa} \cdot \cot 27.51{}^{\circ}}\right]^{5} \\
   &= 0.7
+\end{aligned}
+$$
+
+Mit den Zahlen aus dem Prüfprojekt «Jeder Nachweis»:
+
+$$
+\begin{aligned}
+  i_{\gamma} &= \left[1 - \frac{\left(0.7 - \frac{\alpha}{450^\circ}\right) \cdot T_{Ed}}{N_{Ed} + b' \cdot c_{eff} \cdot \cot \varphi_{eff}}\right]^{5} \\
+  &= \left[1 - \frac{\left(0.7 - \frac{0{}^{\circ}}{450^\circ}\right) \cdot 13.5\,\mathrm{kN}/\mathrm{m}}{47.1\,\mathrm{kN}/\mathrm{m} + 0.68\,\mathrm{m} \cdot 0\,\mathrm{kPa} \cdot \cot 19.77{}^{\circ}}\right]^{5} \\
+  &= 0.33
 \end{aligned}
 $$
 

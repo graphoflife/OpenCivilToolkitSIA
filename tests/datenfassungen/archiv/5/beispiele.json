@@ -1924,6 +1924,8 @@
           "verhalten": "drainiert",
           "kennung": "g2",
           "name": "Sandbox",
+          "form": "rechteck",
+          "abscheren": "allgemein",
           "gamma_phi": 1.2,
           "gamma_c": 1.5,
           "gamma_cu": 1.5,
@@ -1943,6 +1945,8 @@
               "name": "Kombination 1",
               "N_Ed": 1000.0,
               "T_Ed": 200.0,
+              "M_b": 0.0,
+              "M_L": 0.0,
               "aktiv": true
             }
           ]
@@ -1953,6 +1957,8 @@
           "verhalten": "drainiert",
           "kennung": "g1",
           "name": "Fundament Stütze",
+          "form": "rechteck",
+          "abscheren": "allgemein",
           "gamma_phi": 1.2,
           "gamma_c": 1.5,
           "gamma_cu": 1.5,
@@ -1972,6 +1978,8 @@
               "name": "Tragsicherheit",
               "N_Ed": 1500.0,
               "T_Ed": 150.0,
+              "M_b": 0.0,
+              "M_L": 0.0,
               "aktiv": true
             }
           ]
@@ -1982,6 +1990,7 @@
           "vergeben": {},
           "kennung": "w2",
           "name": "Sandbox",
+          "form": "rechteck",
           "B": 1.0,
           "L": 1.0,
           "steifigkeit": "starr",
@@ -2002,6 +2011,7 @@
           "vergeben": {},
           "kennung": "w1",
           "name": "Fundament Stütze",
+          "form": "rechteck",
           "B": 2.0,
           "L": 2.5,
           "steifigkeit": "starr",
@@ -2208,101 +2218,6 @@
           "beschreibung": ""
         }
       ],
-      "erddruecke": [
-        {
-          "vergeben": {},
-          "kennung": "k3",
-          "name": "Sandbox",
-          "H": 3.0,
-          "alpha": 0.0,
-          "beta": 0.0,
-          "q_G": 0.0,
-          "q_Q": 0.0,
-          "grundwasser": "ohne",
-          "t_w": 1.5,
-          "wasser": "fl1",
-          "art": "aktiv",
-          "mu": 0.5,
-          "wandreibung": "rau",
-          "zugzone": "mindestdruck",
-          "gamma_GQ": 1.35,
-          "gamma_W": 1.2,
-          "gamma_M": 1.4,
-          "beschreibung": "",
-          "schichten": [
-            {
-              "boden": "bo1",
-              "verhalten": "drainiert",
-              "name": "Schicht 1",
-              "d": 3.0
-            }
-          ]
-        },
-        {
-          "vergeben": {},
-          "kennung": "k1",
-          "name": "Kellerwand",
-          "H": 3.0,
-          "alpha": 0.0,
-          "beta": 0.0,
-          "q_G": 0.0,
-          "q_Q": 10.0,
-          "grundwasser": "mit",
-          "t_w": 1.8,
-          "wasser": "fl1",
-          "art": "ruhe",
-          "mu": 0.5,
-          "wandreibung": "rau",
-          "zugzone": "mindestdruck",
-          "gamma_GQ": 1.35,
-          "gamma_W": 1.2,
-          "gamma_M": 1.4,
-          "beschreibung": "",
-          "schichten": [
-            {
-              "boden": "bo2",
-              "verhalten": "drainiert",
-              "name": "Auffüllung",
-              "d": 1.0
-            },
-            {
-              "boden": "bo3",
-              "verhalten": "drainiert",
-              "name": "Kies, sandig",
-              "d": 2.5
-            }
-          ]
-        },
-        {
-          "vergeben": {},
-          "kennung": "k2",
-          "name": "Stützmauer",
-          "H": 1.5,
-          "alpha": 0.0,
-          "beta": 0.0,
-          "q_G": 0.0,
-          "q_Q": 0.0,
-          "grundwasser": "ohne",
-          "t_w": 1.5,
-          "wasser": "fl1",
-          "art": "passiv",
-          "mu": 0.5,
-          "wandreibung": "rau",
-          "zugzone": "mindestdruck",
-          "gamma_GQ": 1.35,
-          "gamma_W": 1.2,
-          "gamma_M": 1.4,
-          "beschreibung": "",
-          "schichten": [
-            {
-              "boden": "bo5",
-              "verhalten": "drainiert",
-              "name": "Moräne",
-              "d": 2.0
-            }
-          ]
-        }
-      ],
       "erdbeben": [
         {
           "vergeben": {},
@@ -2412,7 +2327,6 @@
         "setzungen": "w2",
         "pfaehle": "t2",
         "boeschungen": "n1",
-        "erddruecke": "k3",
         "erdbeben": "h2",
         "skripte": "p2"
       },
@@ -2427,7 +2341,6 @@
         "g": 2,
         "w": 2,
         "t": 2,
-        "k": 3,
         "h": 2,
         "p": 2,
         "u": 1,
@@ -12877,6 +12790,8 @@
           "verhalten": "drainiert",
           "kennung": "g1",
           "name": "Hang",
+          "form": "rechteck",
+          "abscheren": "allgemein",
           "gamma_phi": 1.2,
           "gamma_c": 1.5,
           "gamma_cu": 1.5,
@@ -12896,12 +12811,16 @@
               "name": "Normal",
               "N_Ed": 900.0,
               "T_Ed": 120.0,
+              "M_b": 0.0,
+              "M_L": 0.0,
               "aktiv": true
             },
             {
               "name": "Steil",
               "N_Ed": 150.0,
               "T_Ed": 300.0,
+              "M_b": 0.0,
+              "M_L": 0.0,
               "aktiv": true
             }
           ]
@@ -12912,6 +12831,8 @@
           "verhalten": "drainiert",
           "kennung": "g2",
           "name": "Ufer",
+          "form": "rechteck",
+          "abscheren": "allgemein",
           "gamma_phi": 1.2,
           "gamma_c": 1.5,
           "gamma_cu": 1.5,
@@ -12931,6 +12852,8 @@
               "name": "Tragsicherheit",
               "N_Ed": 1200.0,
               "T_Ed": 100.0,
+              "M_b": 0.0,
+              "M_L": 0.0,
               "aktiv": true
             }
           ]
@@ -12941,6 +12864,8 @@
           "verhalten": "drainiert",
           "kennung": "g3",
           "name": "Kai",
+          "form": "rechteck",
+          "abscheren": "allgemein",
           "gamma_phi": 1.2,
           "gamma_c": 1.5,
           "gamma_cu": 1.5,
@@ -12960,6 +12885,8 @@
               "name": "Tragsicherheit",
               "N_Ed": 2000.0,
               "T_Ed": 80.0,
+              "M_b": 0.0,
+              "M_L": 0.0,
               "aktiv": true
             }
           ]
@@ -12970,6 +12897,8 @@
           "verhalten": "undrainiert",
           "kennung": "g4",
           "name": "Seeton",
+          "form": "rechteck",
+          "abscheren": "allgemein",
           "gamma_phi": 1.2,
           "gamma_c": 1.5,
           "gamma_cu": 1.5,
@@ -12989,12 +12918,16 @@
               "name": "Normal",
               "N_Ed": 300.0,
               "T_Ed": 40.0,
+              "M_b": 0.0,
+              "M_L": 0.0,
               "aktiv": true
             },
             {
               "name": "Zu schräg",
               "N_Ed": 300.0,
               "T_Ed": 200.0,
+              "M_b": 0.0,
+              "M_L": 0.0,
               "aktiv": true
             }
           ]
@@ -13005,6 +12938,8 @@
           "verhalten": "undrainiert",
           "kennung": "g5",
           "name": "Schacht",
+          "form": "rechteck",
+          "abscheren": "allgemein",
           "gamma_phi": 1.2,
           "gamma_c": 1.5,
           "gamma_cu": 1.5,
@@ -13024,6 +12959,90 @@
               "name": "Tragsicherheit",
               "N_Ed": 900.0,
               "T_Ed": 30.0,
+              "M_b": 0.0,
+              "M_L": 0.0,
+              "aktiv": true
+            }
+          ]
+        },
+        {
+          "vergeben": {},
+          "boden": "bo14",
+          "verhalten": "drainiert",
+          "kennung": "g6",
+          "name": "Gabionen",
+          "form": "streifen",
+          "abscheren": "oertlich",
+          "gamma_phi": 1.2,
+          "gamma_c": 1.5,
+          "gamma_cu": 1.5,
+          "wasser": "fl1",
+          "q_Ed": 0.0,
+          "b": 1.0,
+          "L": 1.0,
+          "t1": 5.0,
+          "t": 0.5,
+          "alpha": 0.0,
+          "beta": 0.0,
+          "delta_faktor": 1.0,
+          "gamma_R": 1.2,
+          "beschreibung": "",
+          "kombinationen": [
+            {
+              "name": "Tragsicherheit",
+              "N_Ed": 47.1,
+              "T_Ed": 13.5,
+              "M_b": 7.5,
+              "M_L": 0.0,
+              "aktiv": true
+            },
+            {
+              "name": "Zu ausmittig",
+              "N_Ed": 47.1,
+              "T_Ed": 13.5,
+              "M_b": 20.0,
+              "M_L": 0.0,
+              "aktiv": true
+            }
+          ]
+        },
+        {
+          "vergeben": {},
+          "boden": "bo12",
+          "verhalten": "drainiert",
+          "kennung": "g7",
+          "name": "Stütze, ausmittig",
+          "form": "rechteck",
+          "abscheren": "allgemein",
+          "gamma_phi": 1.2,
+          "gamma_c": 1.5,
+          "gamma_cu": 1.5,
+          "wasser": "fl1",
+          "q_Ed": 0.0,
+          "b": 2.0,
+          "L": 3.0,
+          "t1": 5.0,
+          "t": 1.0,
+          "alpha": 0.0,
+          "beta": 0.0,
+          "delta_faktor": 1.0,
+          "gamma_R": 1.2,
+          "beschreibung": "",
+          "kombinationen": [
+            {
+              "name": "Tragsicherheit",
+              "N_Ed": 1500.0,
+              "T_Ed": 100.0,
+              "M_b": 200.0,
+              "M_L": 600.0,
+              "aktiv": true
+            },
+            {
+              "name": "Längs ausmittig",
+              "N_Ed": 1500.0,
+              "T_Ed": 100.0,
+              "M_b": 200.0,
+              "M_L": 1200.0,
               "aktiv": true
             }
           ]
@@ -13034,6 +13053,7 @@
           "vergeben": {},
           "kennung": "w1",
           "name": "Bauwerk",
+          "form": "rechteck",
           "B": 8.0,
           "L": 15.0,
           "steifigkeit": "starr",
@@ -13059,6 +13079,7 @@
           "vergeben": {},
           "kennung": "w2",
           "name": "Damm",
+          "form": "rechteck",
           "B": 6.0,
           "L": 40.0,
           "steifigkeit": "schlaff",
@@ -13089,6 +13110,7 @@
           "vergeben": {},
           "kennung": "w3",
           "name": "Ohne Schicht",
+          "form": "rechteck",
           "B": 1.0,
           "L": 1.0,
           "steifigkeit": "starr",
@@ -13098,6 +13120,32 @@
           "dz": 0.5,
           "beschreibung": "",
           "schichten": []
+        },
+        {
+          "vergeben": {},
+          "kennung": "w4",
+          "name": "Streifen",
+          "form": "streifen",
+          "B": 1.2,
+          "L": 1.0,
+          "steifigkeit": "starr",
+          "q_W": 20.0,
+          "q_E": 100.0,
+          "s_zul": 30.0,
+          "dz": 0.5,
+          "beschreibung": "",
+          "schichten": [
+            {
+              "name": "Auffüllung",
+              "d": 1.0,
+              "boden": "bo8"
+            },
+            {
+              "name": "Ton",
+              "d": 5.0,
+              "boden": "bo10"
+            }
+          ]
         }
       ],
       "pfaehle": [
@@ -14219,152 +14267,6 @@
           "beschreibung": "Eine unendlich lange Böschung im Erdbeben, das Wasser hangparallel 1.5 m unter dem Gelände."
         }
       ],
-      "erddruecke": [
-        {
-          "vergeben": {},
-          "kennung": "k1",
-          "name": "Geneigte Stützmauer",
-          "H": 5.0,
-          "alpha": 10.0,
-          "beta": 20.0,
-          "q_G": 5.0,
-          "q_Q": 10.0,
-          "grundwasser": "ohne",
-          "t_w": 1.5,
-          "wasser": "fl1",
-          "art": "aktiv",
-          "mu": 0.5,
-          "wandreibung": "rau",
-          "zugzone": "ohne_kohaesion",
-          "gamma_GQ": 1.35,
-          "gamma_W": 1.2,
-          "gamma_M": 1.4,
-          "beschreibung": "",
-          "schichten": [
-            {
-              "boden": "bo2",
-              "verhalten": "drainiert",
-              "name": "Hangschutt",
-              "d": 2.0
-            },
-            {
-              "boden": "bo12",
-              "verhalten": "drainiert",
-              "name": "Moräne",
-              "d": 4.0
-            }
-          ]
-        },
-        {
-          "vergeben": {},
-          "kennung": "k2",
-          "name": "Erhöht aktiv",
-          "H": 4.0,
-          "alpha": -5.0,
-          "beta": -10.0,
-          "q_G": 0.0,
-          "q_Q": 0.0,
-          "grundwasser": "mit",
-          "t_w": 2.0,
-          "wasser": "fl1",
-          "art": "erhoeht",
-          "mu": 0.5,
-          "wandreibung": "glatt",
-          "zugzone": "mindestdruck",
-          "gamma_GQ": 1.35,
-          "gamma_W": 1.2,
-          "gamma_M": 1.4,
-          "beschreibung": "",
-          "schichten": [
-            {
-              "boden": "bo14",
-              "verhalten": "drainiert",
-              "name": "Kies",
-              "d": 4.5
-            }
-          ]
-        },
-        {
-          "vergeben": {},
-          "kennung": "k3",
-          "name": "Undrainierter Ton",
-          "H": 3.0,
-          "alpha": 0.0,
-          "beta": 0.0,
-          "q_G": 0.0,
-          "q_Q": 5.0,
-          "grundwasser": "ohne",
-          "t_w": 1.5,
-          "wasser": "fl1",
-          "art": "aktiv",
-          "mu": 0.5,
-          "wandreibung": "rau",
-          "zugzone": "mindestdruck",
-          "gamma_GQ": 1.35,
-          "gamma_W": 1.2,
-          "gamma_M": 1.4,
-          "beschreibung": "",
-          "schichten": [
-            {
-              "boden": "bo9",
-              "verhalten": "undrainiert",
-              "name": "Seeton",
-              "d": 3.0
-            }
-          ]
-        },
-        {
-          "vergeben": {},
-          "kennung": "k4",
-          "name": "Erdwiderstand mit Wasser",
-          "H": 2.5,
-          "alpha": 0.0,
-          "beta": 0.0,
-          "q_G": 0.0,
-          "q_Q": 10.0,
-          "grundwasser": "mit",
-          "t_w": 0.5,
-          "wasser": "fl1",
-          "art": "passiv",
-          "mu": 0.5,
-          "wandreibung": "rau",
-          "zugzone": "mindestdruck",
-          "gamma_GQ": 1.35,
-          "gamma_W": 1.2,
-          "gamma_M": 1.4,
-          "beschreibung": "",
-          "schichten": [
-            {
-              "boden": "bo3",
-              "verhalten": "drainiert",
-              "name": "Silt, sandig",
-              "d": 3.0
-            }
-          ]
-        },
-        {
-          "vergeben": {},
-          "kennung": "k5",
-          "name": "Wand ohne Schicht",
-          "H": 3.0,
-          "alpha": 0.0,
-          "beta": 0.0,
-          "q_G": 0.0,
-          "q_Q": 0.0,
-          "grundwasser": "ohne",
-          "t_w": 1.5,
-          "wasser": "fl1",
-          "art": "aktiv",
-          "mu": 0.5,
-          "wandreibung": "rau",
-          "zugzone": "mindestdruck",
-          "gamma_GQ": 1.35,
-          "gamma_W": 1.2,
-          "gamma_M": 1.4,
-          "beschreibung": "",
-          "schichten": []
-        }
-      ],
       "erdbeben": [
         {
           "vergeben": {},
@@ -14550,11 +14452,10 @@
         "d": 8,
         "f": 3,
         "m": 4,
-        "g": 5,
-        "w": 3,
+        "g": 7,
+        "w": 4,
         "t": 4,
-        "n": 7,
-        "k": 5
+        "n": 7
       }
     },
     {
@@ -15968,7 +15869,6 @@
       "setzungen": [],
       "pfaehle": [],
       "boeschungen": [],
-      "erddruecke": [],
       "erdbeben": [
         {
           "vergeben": {},

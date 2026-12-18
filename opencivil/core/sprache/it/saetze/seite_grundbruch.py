@@ -16,10 +16,6 @@ SAETZE: Dict[str, str] = {
     "Neigung des Geländes, positiv, wenn es auf der Seite von T abfällt":
         "Inclinazione del terreno, positiva se scende dal lato di T",
     "Normal zur Sohle, Druck positiv": "Normale [Fundamentsohle:al], compressione positiva",
-    "T_Ed ≤ T_Rd = N_Ed · tan δ_d / γ_R, undrainiert b · L · s_u,d / γ_R (SIA 267:2013, 8.5.2.2)":
-        (
-            "T_Ed ≤ T_Rd = N_Ed · tan δ_d / γ_R, non drenato b · L · s_u,d / γ_R (SIA 267:2013, "
-            "8.5.2.2)"),
     "ab Oberkante Terrain bis zum höchsten Grundwasserspiegel":
         "dalla superficie del terreno fino [Grundwasserspiegel:al] più alto",
     "ab Oberkante Terrain bis zur Sohle": "dalla superficie del terreno fino [Fundamentsohle:al]",
@@ -33,10 +29,6 @@ SAETZE: Dict[str, str] = {
         (
             "drenato: [Grundwasser:il], [Flüssigkeit:un] tra [Material:i]; γ_w è il suo "
             "[Raumlast:sg], per l’acqua 10 kN/m³"),
-    "gleitet das Fundament im Boden: T_Rd = b · L · s_u,d / γ_R, Gl. (32) – ohne Sohlreibung":
-        (
-            "[Fundament:il] scivola nel terreno: T_Rd = b · L · s_u,d / γ_R, eq. (32) – senza "
-            "attrito alla base"),
     "in der Sohle, zur Seite, auf der das Gelände abfällt":
         "[Fundamentsohle:nel], verso il lato in cui il terreno scende",
     "k_δ · φ'_k, höchstens 35° (SIA 267:2013, 8.4.1.1)":
@@ -68,14 +60,6 @@ SAETZE: Dict[str, str] = {
             "[Verfahren:pl] collaudati e affidabili (SIA 267:2013, 8.5.2.1) – la formula con "
             "[Tragfähigkeitsfaktor:i] è [Näherung:un] (cap. 9.2.9)"),
     (
-        "b ist die kürzere Seite; ein Streifenfundament ist ein sehr langes. Eine Ausmitte rechnet"
-        " das Werkzeug nicht: bei ausmittiger Last die wirksamen Masse b − 2e und L − 2e eingeben "
-        "(Kap. 9.2.11; SIA 267:2013, Figur 4)"):
-        (
-            "b è il lato più corto; [Fundament:un] nastriforme ne è una molto lunga. Lo strumento "
-            "non calcola [Ausmitte:il]: con [Last:un] eccentrico inserire le dimensioni efficaci b"
-            " − 2e e L − 2e (cap. 9.2.11; SIA 267:2013, figura 4)"),
-    (
         "die Raumlasten des Bodens über und unter dem Grundwasser; unter ihm zählt die gesättigte "
         "(Kap. 1.4)"):
         (
@@ -91,4 +75,47 @@ SAETZE: Dict[str, str] = {
         (
             "[Boden:un] scelto tra [Material:i]: i suoi [Raumlast:pl] e la sua "
             "[Scherfestigkeit:sg] valgono sotto [Fundament:il]"),
+    "Rechteck b × L, oder ein Streifen, gerechnet je Meter":
+        "Rettangolo b × L, oppure [Fundament:un] nastriforme, calcolata per metro",
+    "T_Ed ≤ T_Rd = N_Ed · tan δ_d / γ_R, undrainiert A' · s_u,d / γ_R (SIA 267:2013, 8.5.2.2)":
+        (
+            "T_Ed ≤ T_Rd = N_Ed · tan δ_d / γ_R, non drenato A' · s_u,d / γ_R (SIA 267:2013, "
+            "8.5.2.2)"),
+    "Um die Längsachse: schiebt die Last quer, e_b = M_b / N_Ed":
+        "Attorno [Achse:al] longitudinale: sposta [Last:il] trasversalmente, e_b = M_b / N_Ed",
+    "Um die Querachse: schiebt die Last längs, e_L = M_L / N_Ed":
+        "Attorno [Achse:al] trasversale: sposta [Last:il] longitudinalmente, e_L = M_L / N_Ed",
+    "Wie der Boden unter dem Fundament bricht": "Come si rompe [Boden:il] sotto [Fundament:il]",
+    (
+        "an der Sohle, um die Längs- und die Querachse: e = M / N_Ed schiebt die Last aus der "
+        "Mitte, gerechnet wird auf b' = b − 2·|e_b| und L' = L − 2·|e_L| (SIA 267:2013, Figur 4; "
+        "Kap. 9.2.11); am Streifen nur M_b"):
+        (
+            "[Fundamentsohle:sul], attorno [Achse:ai] longitudinale e trasversale: e = M / N_Ed "
+            "sposta [Last:il] fuori dal centro, si calcola su b' = b − 2·|e_b| e L' = L − 2·|e_L| "
+            "(SIA 267:2013, figura 4; cap. 9.2.11); per [Fundament:un] nastriforme solo M_b"),
+    (
+        "b ist die kürzere Seite; die Masse des ganzen Fundaments – steht die Last ausmittig, "
+        "rechnet das Werkzeug die wirksamen b' und L' aus den Momenten der Kombination"):
+        (
+            "b è il lato più corto; le dimensioni [Fundament:del] intera – se [Last:il] è "
+            "eccentrico, lo strumento calcola b' e L' efficaci [Moment:dai] della combinazione"),
+    (
+        "gleitet das Fundament im Boden: T_Rd = A' · s_u,d / γ_R, Gl. (32), A' die wirksame Fläche"
+        " – ohne Sohlreibung"):
+        (
+            "[Fundament:il] scivola nel [Boden:sg]: T_Rd = A' · s_u,d / γ_R, eq. (32), A' la "
+            "superficie efficace – senza attrito alla base"),
+    "so lang, dass die Enden nicht zählen: ohne L, Kräfte und Momente je Meter (Kap. 9.2.11)":
+        (
+            "così lunga che le estremità non contano: senza L, forze e [Moment:pl] per metro (cap."
+            " 9.2.11)"),
+    (
+        "|e| höchstens die Grenzausmitte, die doppelte Kernweite; ein Grenzzustand Typ 1 – die "
+        "Kombination dafür nach Typ 1 bilden (SIA 267:2013, 8.5.3.6; SIA 260:2013, Tabelle 1)"):
+        (
+            "|e| al massimo [Ausmitte:il] limite, il doppio del raggio [Querschnittskern:del]; uno"
+            " stato limite di tipo 1 – formare la combinazione secondo il tipo 1 (SIA 267:2013, "
+            "8.5.3.6; SIA 260:2013, tabella 1)"),
+    "örtliches Abscheren": "[Schub:sg] locale",
 }

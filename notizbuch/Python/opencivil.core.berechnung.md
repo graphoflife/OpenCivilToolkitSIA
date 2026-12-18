@@ -1,5 +1,5 @@
 ---
-erzeugt: 5ee109e1fe66
+erzeugt: bba340bd21d1
 art: modul
 tags: [modul]
 ---
@@ -484,6 +484,7 @@ Die Kennzahl `kurz` mit dem Wert `si` in SI-Basis – auch in `ergebnis`.
 - [[opencivil.geotechnik.fundament]]
 - [[opencivil.geotechnik.gleiten]]
 - [[opencivil.geotechnik.grundbruch]]
+- [[opencivil.geotechnik.kippen]]
 - [[opencivil.geotechnik.setzung]]
 - [[opencivil.geotechnik.wasser]]
 - [[opencivil.material.basis]]

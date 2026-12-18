@@ -1,5 +1,5 @@
 ---
-erzeugt: 002bdd93042a
+erzeugt: 8957729fac49
 art: modul
 tags: [modul]
 ---
@@ -631,6 +631,7 @@ Das Urteil eines Teils: sein Grad, sein Name, Ausgang und Begruendung.
 - [[opencivil.geotechnik.fundament]]
 - [[opencivil.geotechnik.gleiten]]
 - [[opencivil.geotechnik.grundbruch]]
+- [[opencivil.geotechnik.kippen]]
 - [[opencivil.geotechnik.setzung]]
 - [[opencivil.mauerwerk.brand]]
 - [[opencivil.mauerwerk.gebrauch]]

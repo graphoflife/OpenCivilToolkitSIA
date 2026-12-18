@@ -1,5 +1,5 @@
 ---
-erzeugt: 32ff00048408
+erzeugt: bf53248348a6
 art: modul
 tags: [modul]
 ---
@@ -24,6 +24,10 @@ in einer Quelle: s_zul ist je Bauwerk festzulegen (SIA 267:2013, 8.5.4.1).
 Bis 2026-12-18 hatte jede Schicht ihre M_E-Werte selbst, mit M_E = 20 und
 M'_E = 60 MN/m² als Startwert; seither waehlt sie einen Boden, ein Material
 ([[opencivil.material.boden]]), und die Werte stehen dort.
+
+Seit 2026-12-18 ist das Fundament ein Rechteck oder ein Streifen
+([[opencivil.geotechnik.fundamentform#Fundamentform|Fundamentform]]); die Vorgabe
+ist das Rechteck, wie vorher. Der Streifen liest L nicht.
 
 Die Namen der Schichten muessen nicht verschieden sein: sie beschriften nur,
 die Werte tragen die Nummer der Schicht. Zwei Tonschichten, durch Sand
@@ -61,8 +65,9 @@ Ein Flachfundament auf geschichtetem Baugrund, mit seinen Pressungen.
 - `SCHICHT = SchichtEintrag`
 - `kennung: str`
 - `name: str`
+- `form: Fundamentform = Fundamentform.RECHTECK` – Rechteck L × B oder Streifen, unendlich lang – bis 2026-12-18 immer ein Rechteck.
 - `B: float = bereich(1.0, heisst=T('Breite B'), einheit=M, ueber=0.0)` – Breite des Fundaments in m.
-- `L: float = bereich(1.0, heisst=T('Länge L'), einheit=M, ueber=0.0)` – Länge des Fundaments in m.
+- `L: float = bereich(1.0, heisst=T('Länge L'), einheit=M, ueber=0.0)` – Länge des Fundaments in m – der Streifen liest sie nicht.
 - `steifigkeit: Steifigkeit = Steifigkeit.STARR` – Starr: gerechnet wird im Punkt K; schlaff: unter der Mitte (Kap. 8.10).
 - `q_W: float = bereich(0.0, heisst=T('Pressung aus Wiederbelastung q_W'), einheit=KN…` – Der Teil der Pressung in der Sohle, der den Boden nur wieder belastet, in kN/m².
 - `q_E: float = bereich(0.0, heisst=T('Pressung aus Erstbelastung q_E'), einheit=KN_P…` – Der Teil, der darüber hinausgeht und den Boden zum ersten Mal belastet, in kN/m².
@@ -93,6 +98,7 @@ Eine Schicht unten anfügen – Dicke in m, der Boden als Kennung eines Material
 
 - [[opencivil.core.einheiten]]
 - [[opencivil.core.sprache]]
+- [[opencivil.geotechnik.fundamentform]]
 - [[opencivil.geotechnik.setzung]]
 - [[opencivil.projekt.boden]]
 - [[opencivil.projekt.eintraege]]

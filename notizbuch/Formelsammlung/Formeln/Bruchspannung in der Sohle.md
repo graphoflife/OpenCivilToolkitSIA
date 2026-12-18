@@ -1,5 +1,5 @@
 ---
-erzeugt: a88b76d11d15
+erzeugt: bfd5ae055157
 art: formel
 tags: [formel]
 normstelle: ["Kap. 9.2.10", "Kap. 9.2.17"]
@@ -25,14 +25,14 @@ $$
 | --- | --- | --- | --- |
 | $c_{eff}$ | Kohäsion, Bemessungswert | kPa | [[Bemessungswert der Kohäsion]] |
 | $N_c$ | Tragfähigkeitsfaktor der Kohäsion | – | [[Tragfähigkeitsfaktor N_c]] |
-| $s_c$ | Formfaktor der Kohäsion | – | [[Formfaktor s_c]] |
+| $s_c$ | Formfaktor der Kohäsion | – | [[Formfaktor s_c]], Zwischenwert |
 | $d_c$ | Tiefenfaktor der Kohäsion | – | [[Tiefenfaktor d_c]] |
 | $i_c$ | Lastneigungsfaktor der Kohäsion | – | [[Lastneigungsfaktor i_c]] |
 | $g_c$ | Geländeneigungsfaktor der Kohäsion | – | [[Geländeneigungsfaktor g_c]] |
 | $b_c$ | Sohlneigungsfaktor der Kohäsion | – | [[Sohlneigungsfaktor b_c]] |
 | $\sigma_{v,0}$ | Überlagerung auf Höhe der Sohle | kPa | [[Überlagerung auf Höhe der Sohle]] |
 | $N_q$ | Tragfähigkeitsfaktor der seitlichen Auflast | – | [[Tragfähigkeitsfaktor N_q]] |
-| $s_q$ | Formfaktor der seitlichen Auflast | – | [[Formfaktor s_q]] |
+| $s_q$ | Formfaktor der seitlichen Auflast | – | [[Formfaktor s_q]], Zwischenwert |
 | $d_q$ | Tiefenfaktor der seitlichen Auflast | – | [[Tiefenfaktor d_q]] |
 | $i_q$ | Lastneigungsfaktor der seitlichen Auflast | – | [[Lastneigungsfaktor i_q]] |
 | $g_q$ | Geländeneigungsfaktor der Auflast und des Gleitkörpers | – | [[Geländeneigungsfaktor g_q]] |
@@ -40,7 +40,7 @@ $$
 | $\gamma_G$ | Raumlast im Gleitkörper | kN/m³ | [[Raumlast im Gleitkörper]] |
 | $b$ | Breite des Fundaments | m | Vorgabe |
 | $N_{\gamma}$ | Tragfähigkeitsfaktor des Gleitkörpergewichts | – | [[Tragfähigkeitsfaktor N_γ]] |
-| $s_{\gamma}$ | Formfaktor des Gleitkörpergewichts | – | [[Formfaktor s_γ]] |
+| $s_{\gamma}$ | Formfaktor des Gleitkörpergewichts | – | [[Formfaktor s_γ]], Zwischenwert |
 | $d_{\gamma}$ | Tiefenfaktor des Gleitkörpergewichts | – | Zwischenwert |
 | $i_{\gamma}$ | Lastneigungsfaktor des Gleitkörpergewichts | – | [[Lastneigungsfaktor i_γ]] |
 | $b_{\gamma}$ | Sohlneigungsfaktor des Gleitkörpergewichts | – | [[Sohlneigungsfaktor b_γ]] |

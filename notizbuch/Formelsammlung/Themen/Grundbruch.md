@@ -1,10 +1,10 @@
 ---
-erzeugt: e0788e267965
+erzeugt: faa16f88faf6
 art: thema
 tags: [thema]
 ---
 > [!abstract] Grundbruch
-> 28 Formeln, in der Folge, in der gerechnet wird.
+> 32 Formeln, in der Folge, in der gerechnet wird.
 
 ## Was die Rechnung dazu sagt
 
@@ -42,6 +42,10 @@ Wird ein gesättigter Ton schnell belastet, kann das Porenwasser nicht entweiche
 26. [[Grundbruchwiderstand]]
 27. [[Erfüllungsgrad]]
 28. [[Tragfähigkeitsformel undrainiert]]
+29. [[Reibungswinkel des Gleitkörpers]]
+30. [[Ausmitte an der Sohle]]
+31. [[Wirksame Breite der Sohle]]
+32. [[Wirksame Länge der Sohle]]
 
 <!-- Ab hier von Hand: bleibt beim Neuerzeugen erhalten -->
 
@@ -62,3 +66,10 @@ Undrainiert gilt die eigene
 [[Tragfähigkeitsformel undrainiert|undrainierte Formel]], mit der
 [[Bemessungswert der undrainierten Scherfestigkeit|undrainierten Scherfestigkeit]]
 statt Reibung und Kohäsion.
+
+Steht die Last ausmittig, gilt die Bruchspannung auf der wirksamen Fläche
+$b' \cdot L'$, über der sie mittig steht ([[Wirksame Breite der Sohle]]),
+und daneben prüft das [[Kippen]] die Ausmitte selbst. Der Streifen rechnet
+je Meter, ohne $L$, mit den Formfaktoren 1. Beim örtlichen Abscheren
+zählen zwei Drittel von Reibungswinkel und Kohäsion
+([[Reibungswinkel für örtliches Abscheren]], Kap. 9.2.7).

@@ -1,5 +1,5 @@
 ---
-erzeugt: e1db3a21b64b
+erzeugt: f0349681e481
 art: modul
 tags: [modul]
 ---
@@ -98,10 +98,6 @@ Vorgabe, nicht nachgeschlagen).
 def ein_teil(self, e, p, w, b, teil, vorweg) -> Fallausgang
 ```
 
-
-## Konstanten
-
-- `REFERENZ_TYP_1 = 'SIA 260:2013, Tabelle 1'` – Wo die Beiwerte des Typs 1 stehen, mit denen das Kippen rechnet.
 
 ## Braucht
 

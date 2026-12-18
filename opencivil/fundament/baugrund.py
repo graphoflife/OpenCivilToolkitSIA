@@ -24,10 +24,8 @@ from opencivil.fundament.geometrie import Form
 from opencivil.fundament.herleitung import kraft, meter, moment
 from opencivil.fundament.pressung import REFERENZ_STEIFIGKEIT, STARR, steifigkeit
 from opencivil.geotechnik import ausmitte
+from opencivil.geotechnik.ausmitte import REFERENZ_TYP_1
 from opencivil.querschnitt.platte import Richtung
-
-#: Wo die Beiwerte des Typs 1 stehen, mit denen das Kippen rechnet.
-REFERENZ_TYP_1 = "SIA 260:2013, Tabelle 1"
 
 
 class Kippen(Fundamentnachweis):
@@ -79,17 +77,14 @@ def _ausmitte(p: Protokoll, w: Zwischenwerte, e: Eingaben, b: Fundamentbefund, s
                            begruendung=T("Ohne Druck an der Sohle hebt das Fundament ab."))
     M_x = moment(w, "M_xS", "M_S" if streifen else "M_{x,S}", s.M_x, streifen)
     p.wert(M_x, titel=T("Moment an der Sohle"))
-    e_x = meter(w, "e_x", "e" if streifen else "e_x", s.M_x / s.N)
-    p.formel(e_x, r"\frac{@M}{@N}", {"M": M_x, "N": N}, titel=T("Ausmitte"),
-             name="Ausmitte an der Sohle")
+    e_x = ausmitte.ausmitte_schreiben(p, w, M=M_x, N=N, name="e_x",
+                                      symbol="e" if streifen else "e_x")
     if streifen:
         v = schreiben(p, w, e_x=e_x, B_x=e["B_x"])
     else:
         M_y = moment(w, "M_yS", "M_{y,S}", s.M_y, streifen)
         p.wert(M_y, titel=T("Moment an der Sohle"))
-        e_y = meter(w, "e_y", "e_y", s.M_y / s.N)
-        p.formel(e_y, r"\frac{@M}{@N}", {"M": M_y, "N": N}, titel=T("Ausmitte"),
-                 name="Ausmitte an der Sohle")
+        e_y = ausmitte.ausmitte_schreiben(p, w, M=M_y, N=N, name="e_y", symbol="e_y")
         v = schreiben(p, w, e_x=e_x, B_x=e["B_x"], e_y=e_y, B_y=e["B_y"])
     return Fallausgang(ausgang=v, begruendung=T("Ausmitte der Resultierenden an der Sohle."))
 

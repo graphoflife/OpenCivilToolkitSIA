@@ -44,4 +44,12 @@ SAETZE: Dict[str, str] = {
         (
             "par couche [Boden:un] choisi parmi [Material:les] : ses valeurs M_E valent pour la "
             "couche"),
+    "Rechteck L × B, oder ein Streifen ohne Länge":
+        "Rectangle L × B, ou une semelle filante sans longueur",
+    (
+        "so lang, dass die Enden nicht zählen: ohne L, der Einflussfaktor der Eckformel mit a → ∞ "
+        "(Kap. 3.5)"):
+        (
+            "si longue que les extrémités ne comptent pas : sans L, le facteur d’influence de la "
+            "formule [Ecke:du] avec a → ∞ (chap. 3.5)"),
 }

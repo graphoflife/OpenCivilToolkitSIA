@@ -553,7 +553,11 @@ def _grundbrueche(p: Projekt, boden: Dict[str, str]) -> None:
     eines Lastneigungsfaktors unter null fällt; das Wasser über der Sohle
     -- im Lockergestein -- und auf ihrer Höhe, dort ein langer Streifen;
     undrainiert flach und tief eingebunden, einmal so schräg belastet,
-    dass es keinen Widerstand gibt.
+    dass es keinen Widerstand gibt. Seit 2026-12-18 ein Streifen, je
+    Meter, örtlich abgeschert, mit einem Moment wie im Beispiel 17.14 des
+    Buches und einem so grossen, dass er kippt; dazu ein Rechteck,
+    ausmittig in beiden Richtungen, einmal so weit längs, dass L' kürzer
+    wird als b'.
     """
     hang = p.grundbruch("Hang", boden=boden["Hangschutt"], b=1.6, L=4.0, t=0.8, t1=2.0,
                         alpha=5.0, beta=15.0, q_Ed=10.0, delta_faktor=0.67)
@@ -569,6 +573,14 @@ def _grundbrueche(p: Projekt, boden: Dict[str, str]) -> None:
     seeton.kombination("Zu schräg", N_Ed=300.0, T_Ed=200.0)
     p.grundbruch("Schacht", boden=boden["Ton, mittelsteif"], verhalten="undrainiert", b=1.2,
                  L=1.2, t=2.0).kombination("Tragsicherheit", N_Ed=900.0, T_Ed=30.0)
+    gabionen = p.grundbruch(T("Gabionen"), boden=boden["Kies"], form="streifen",
+                            abscheren="oertlich", b=1.0, t=0.5, t1=5.0)
+    gabionen.kombination(T("Tragsicherheit"), N_Ed=47.1, T_Ed=13.5, M_b=7.5)
+    gabionen.kombination(T("Zu ausmittig"), N_Ed=47.1, T_Ed=13.5, M_b=20.0)
+    stuetze = p.grundbruch(T("Stütze, ausmittig"), boden=boden["Moräne"], b=2.0, L=3.0, t=1.0,
+                           t1=5.0)
+    stuetze.kombination(T("Tragsicherheit"), N_Ed=1500.0, T_Ed=100.0, M_b=200.0, M_L=600.0)
+    stuetze.kombination(T("Längs ausmittig"), N_Ed=1500.0, T_Ed=100.0, M_b=200.0, M_L=1200.0)
 
 
 def _setzungen(p: Projekt, boden: Dict[str, str]) -> None:
@@ -576,7 +588,8 @@ def _setzungen(p: Projekt, boden: Dict[str, str]) -> None:
     Das Beispiel der Tabelle 8.4 des Kapitels -- ein Bauwerk 15 × 8 m, starr,
     auf Kiessand über Ton; der Kiessand setzt sich dort nicht, hier fast
     nicht --, das mit 20 mm nicht aufgeht; dazu ein schlaffer Damm mit
-    Wiederbelastung, und eine Berechnung ohne Schicht.
+    Wiederbelastung, eine Berechnung ohne Schicht und, seit 2026-12-18, ein
+    starrer Streifen.
     """
     bauwerk = p.setzung("Bauwerk", B=8.0, L=15.0, q_E=60.0, s_zul=20.0, dz=1.0)
     bauwerk.schicht("Kiessand", d=5.0, boden=boden["Kiessand"])
@@ -587,6 +600,10 @@ def _setzungen(p: Projekt, boden: Dict[str, str]) -> None:
     damm.schicht("Seeton", d=6.0, boden=boden["Seeton"])
     damm.schicht("Ton", d=4.0, boden=boden["Ton, siltig"])
     p.setzung("Ohne Schicht")
+    streifen = p.setzung(T("Streifen", zusammenhang="fundament"), form="streifen", B=1.2,
+                         q_W=20.0, q_E=100.0, s_zul=30.0)
+    streifen.schicht(T("Auffüllung"), d=1.0, boden=boden["Auffüllung"])
+    streifen.schicht(T("Ton"), d=5.0, boden=boden["Ton, siltig"])
 
 
 def _pfaehle(p: Projekt, boden: Dict[str, str]) -> None:

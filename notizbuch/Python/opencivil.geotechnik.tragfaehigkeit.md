@@ -1,10 +1,10 @@
 ---
-erzeugt: 18f811db5784
+erzeugt: bc132f664fd1
 art: modul
 tags: [modul]
 ---
 > [!abstract] opencivil/geotechnik/tragfaehigkeit.py
-> die Tragfähigkeitsfaktoren N_q und N_c.
+> die Tragfähigkeitsfaktoren N_q und N_c, das Abscheren.
 > Paket [[opencivil.geotechnik]] · [Quelltext](../../opencivil/geotechnik/tragfaehigkeit.py)
 
 ## VERANTWORTUNG
@@ -17,9 +17,16 @@ N_q = e^(pi tan phi) · tan²(45° + phi/2)
 N_c = (N_q - 1) / tan phi
 ```
 
+Dazu, wie der Boden bricht ([[opencivil.geotechnik.tragfaehigkeit#Abscheren|Abscheren]], Kap. 9.2.7): allgemein, mit
+dem ganzen Gleitkörper, oder örtlich – dann zählen φ'_k und c'_k nur zu
+2/3 ([[opencivil.geotechnik.tragfaehigkeit#Konstanten|ABSCHEREN]]), wie Terzaghi es empfahl. Der Teil gilt für den
+Winkel selbst, nicht für seinen Tangens: so rechnet das Buch im Beispiel
+17.14, 36° werden 24°.
+
 Unter einem Fundament ([[opencivil.geotechnik.grundbruch|grundbruch]]) und am Fuss
-eines Pfahls ([[opencivil.pfahl.aussen|aussen]]) dieselben Formeln – darum in
-einem Modul, das keinem der beiden gehört.
+eines Pfahls ([[opencivil.pfahl.aussen|aussen]]) dieselben Formeln und dieselbe
+Wahl – darum in einem Modul, das keinem der beiden gehört. Bis 2026-12-18
+standen Wahl und Teil beim Pfahl.
 
 
 ## EINHEITEN
@@ -27,6 +34,36 @@ einem Modul, das keinem der beiden gehört.
 SI-Basis; der Winkel in rad.
 
 ## Inhalt
+
+### Abscheren
+
+```python
+class Abscheren(Wahl)
+```
+
+Wie der Boden bricht, wo er drainiert trägt – unter einem Fundament
+oder am Fuss eines Pfahls (Dateikopf). Örtlich bricht er schon an der
+Kante, bevor sich der Gleitkörper bis zur Oberfläche ausbildet: in
+weichen Tonen und locker gelagerten Böden, neben einem Graben, am Fuss
+eines Pfahls, wo der volle Spitzendruck erst bei grossen Setzungen
+käme (Kap. 9.2.7, 12.5).
+
+- `OERTLICH = 'oertlich'`
+- `ALLGEMEIN = 'allgemein'`
+
+#### Abscheren.beschriftung
+
+```python
+@property
+def beschriftung(self) -> str
+```
+
+#### Abscheren.erklaerung
+
+```python
+@property
+def erklaerung(self) -> str
+```
 
 ### tragfaehigkeitsfaktoren
 
@@ -42,17 +79,24 @@ dieselben Formeln ([[opencivil.pfahl.aussen]]). `phi` grösser als null.
 ## Konstanten
 
 - `KAP_FAKTOREN = 'Kap. 9.2.6'` – Die Tragfähigkeitsfaktoren im Buch.
+- `KAP_ABSCHEREN = 'Kap. 9.2.7'` – Allgemeines und örtliches Abscheren im Buch.
+- `ABSCHEREN = 2.0 / 3.0` – Örtliches Abscheren: φ'_k und c'_k zählen nur zu diesem Teil (Kap. 9.2.7).
 
 ## Braucht
 
 - [[opencivil.core.protokoll]]
 - [[opencivil.core.sprache]]
+- [[opencivil.core.wahl]]
 - [[opencivil.core.wert]]
 
 ## Gebraucht von
 
+- [[opencivil.geotechnik.fundament]]
 - [[opencivil.geotechnik.grundbruch]]
 - [[opencivil.pfahl.aussen]]
+- [[opencivil.pfahl.buch]]
+- [[opencivil.pfahl.pfahl]]
+- [[opencivil.projekt.grundbruch]]
 
 ## Formeln aus diesem Modul
 

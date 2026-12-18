@@ -18,10 +18,6 @@ SAETZE: Dict[str, str] = {
     "Neigung des Geländes, positiv, wenn es auf der Seite von T abfällt":
         "Inclination of the terrain, positive if it falls away on the side of T",
     "Normal zur Sohle, Druck positiv": "Normal to the [Fundamentsohle:sg], compression positive",
-    "T_Ed ≤ T_Rd = N_Ed · tan δ_d / γ_R, undrainiert b · L · s_u,d / γ_R (SIA 267:2013, 8.5.2.2)":
-        (
-            "T_Ed ≤ T_Rd = N_Ed · tan δ_d / γ_R, undrained b · L · s_u,d / γ_R (SIA 267:2013, "
-            "8.5.2.2)"),
     "ab Oberkante Terrain bis zum höchsten Grundwasserspiegel":
         "from the top of the terrain to the highest [Grundwasserspiegel:sg]",
     "ab Oberkante Terrain bis zur Sohle": "from the top of the terrain to the [Fundamentsohle:sg]",
@@ -35,10 +31,6 @@ SAETZE: Dict[str, str] = {
         (
             "drained: the [Grundwasser:sg], [Flüssigkeit:a] from the [Material:pl]; γ_w is its "
             "[Raumlast:sg], for water 10 kN/m³"),
-    "gleitet das Fundament im Boden: T_Rd = b · L · s_u,d / γ_R, Gl. (32) – ohne Sohlreibung":
-        (
-            "the [Fundament:sg] slides within the [Boden:sg]: T_Rd = b · L · s_u,d / γ_R, Eq. (32) – "
-            "without base friction"),
     "in der Sohle, zur Seite, auf der das Gelände abfällt":
         "in the [Fundamentsohle:sg], towards the side where the terrain falls away",
     "k_δ · φ'_k, höchstens 35° (SIA 267:2013, 8.4.1.1)":
@@ -70,14 +62,6 @@ SAETZE: Dict[str, str] = {
             "divides both [Widerstand:pl]; as a rule 1.0 to 1.2, 1.0 only for proven, reliable "
             "[Verfahren:pl] (SIA 267:2013, 8.5.2.1) – the formula with the "
             "[Tragfähigkeitsfaktor:pl] is [Näherung:a] (ch. 9.2.9)"),
-    (
-        "b ist die kürzere Seite; ein Streifenfundament ist ein sehr langes. Eine Ausmitte rechnet"
-        " das Werkzeug nicht: bei ausmittiger Last die wirksamen Masse b − 2e und L − 2e eingeben "
-        "(Kap. 9.2.11; SIA 267:2013, Figur 4)"):
-        (
-            "b is the shorter side; a strip [Fundament:sg] is a very long one. The tool does not "
-            "calculate an [Ausmitte:sg]: for an eccentric [Last:sg], enter the effective "
-            "dimensions b − 2e and L − 2e (ch. 9.2.11; SIA 267:2013, Figure 4)"),
     "Der Boden unter dem Fundament – seine Raumlasten und seine Festigkeit gelten hier":
         "The [Boden:sg] below the [Fundament:sg] – its [Raumlast:pl] and its strength apply here",
     (
@@ -92,4 +76,46 @@ SAETZE: Dict[str, str] = {
         (
             "[Boden:a] from the [Material:pl]: its [Raumlast:pl] and its strength apply below the "
             "[Fundament:sg]"),
+    "Rechteck b × L, oder ein Streifen, gerechnet je Meter":
+        "Rectangle b × L, or a strip, calculated per metre",
+    "T_Ed ≤ T_Rd = N_Ed · tan δ_d / γ_R, undrainiert A' · s_u,d / γ_R (SIA 267:2013, 8.5.2.2)":
+        "T_Ed ≤ T_Rd = N_Ed · tan δ_d / γ_R, undrained A' · s_u,d / γ_R (SIA 267:2013, 8.5.2.2)",
+    "Um die Längsachse: schiebt die Last quer, e_b = M_b / N_Ed":
+        "About the longitudinal [Achse:sg]: shifts the [Last:sg] transversely, e_b = M_b / N_Ed",
+    "Um die Querachse: schiebt die Last längs, e_L = M_L / N_Ed":
+        "About the transverse [Achse:sg]: shifts the [Last:sg] longitudinally, e_L = M_L / N_Ed",
+    "Wie der Boden unter dem Fundament bricht": "How the [Boden:sg] fails below the [Fundament:sg]",
+    (
+        "b ist die kürzere Seite; die Masse des ganzen Fundaments – steht die Last ausmittig, "
+        "rechnet das Werkzeug die wirksamen b' und L' aus den Momenten der Kombination"):
+        (
+            "b is the shorter side; the dimensions of the whole [Fundament:sg] – if the [Last:sg] "
+            "is eccentric, the tool calculates the effective b' and L' from the [Moment:pl] of the"
+            " combination"),
+    (
+        "gleitet das Fundament im Boden: T_Rd = A' · s_u,d / γ_R, Gl. (32), A' die wirksame Fläche"
+        " – ohne Sohlreibung"):
+        (
+            "the [Fundament:sg] slides within the [Boden:sg]: T_Rd = A' · s_u,d / γ_R, Eq. (32), "
+            "A' the effective area – without base friction"),
+    "so lang, dass die Enden nicht zählen: ohne L, Kräfte und Momente je Meter (Kap. 9.2.11)":
+        (
+            "so long that the ends do not count: without L, forces and [Moment:pl] per metre (ch. "
+            "9.2.11)"),
+    (
+        "|e| höchstens die Grenzausmitte, die doppelte Kernweite; ein Grenzzustand Typ 1 – die "
+        "Kombination dafür nach Typ 1 bilden (SIA 267:2013, 8.5.3.6; SIA 260:2013, Tabelle 1)"):
+        (
+            "|e| at most the limit [Ausmitte:sg], twice the [Querschnittskern:sg] radius; a limit "
+            "state of type 1 – form the combination for it according to type 1 (SIA 267:2013, "
+            "8.5.3.6; SIA 260:2013, table 1)"),
+    "örtliches Abscheren": "local [Schub:sg]",
+    (
+        "an der Sohle, um die Längs- und die Querachse: e = M / N_Ed schiebt die Last aus der "
+        "Mitte, gerechnet wird auf b' = b − 2·|e_b| und L' = L − 2·|e_L| (SIA 267:2013, Figur 4; "
+        "Kap. 9.2.11); am Streifen nur M_b"):
+        (
+            "at the [Fundamentsohle:sg], about the longitudinal and the transverse [Achse:sg]: e ="
+            " M / N_Ed shifts the [Last:sg] off centre, the [Berechnung:sg] uses b' = b − 2·|e_b| "
+            "and L' = L − 2·|e_L| (SIA 267:2013, Figure 4; ch. 9.2.11); for a strip only M_b"),
 }

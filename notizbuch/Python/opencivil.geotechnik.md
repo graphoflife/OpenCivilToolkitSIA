@@ -1,5 +1,5 @@
 ---
-erzeugt: 2d725765b686
+erzeugt: ee0b66d0e86d
 art: modul
 tags: [modul]
 ---
@@ -36,10 +36,12 @@ tags: [modul]
 - [[opencivil.geotechnik.boden]] – die Zahlen eines Bodens in der Rechnung eines Bauteils.
 - [[opencivil.geotechnik.erddruck]] – die Regeln des Erddrucks auf eine Wand.
 - [[opencivil.geotechnik.fundament]] – ein Flachfundament auf seinem Baugrund.
+- [[opencivil.geotechnik.fundamentform]] – ein Flachfundament im Grundriss: Rechteck oder Streifen.
 - [[opencivil.geotechnik.gleiten]] – das Gleiten eines Flachfundaments in seiner Sohle.
 - [[opencivil.geotechnik.grundbruch]] – der Grundbruch eines Flachfundaments.
+- [[opencivil.geotechnik.kippen]] – das Kippen eines Flachfundaments auf seinem Baugrund.
 - [[opencivil.geotechnik.profil]] – ein Bodenprofil als Zahlen: Schichten, Raumlasten, Wasser.
 - [[opencivil.geotechnik.setzung]] – die Setzung eines Flachfundaments auf geschichtetem Baugrund.
-- [[opencivil.geotechnik.tragfaehigkeit]] – die Tragfähigkeitsfaktoren N_q und N_c.
+- [[opencivil.geotechnik.tragfaehigkeit]] – die Tragfähigkeitsfaktoren N_q und N_c, das Abscheren.
 - [[opencivil.geotechnik.verhalten]] – wie ein Boden traegt.
 - [[opencivil.geotechnik.wasser]] – die Raumlast des Grundwassers, aus seiner Flüssigkeit.

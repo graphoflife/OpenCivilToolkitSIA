@@ -1,5 +1,5 @@
 ---
-erzeugt: 4ad96bec953d
+erzeugt: 3cc3c8d05c68
 art: verzeichnis
 tags: [verzeichnis]
 ---
@@ -58,13 +58,14 @@ Jede Formel des Werkzeugs steht auf einer eigenen Seite: die Formel, ihre Normst
 
 **Grundbruch**
 
-- [[Fundament]] · 5
-- [[Grundbruch]] · 28
+- [[Fundament]] · 7
+- [[Grundbruch]] · 32
 - [[Gleiten]] · 4
+- [[Kippen]] · 5
 
 **Setzung**
 
-- [[Setzung]] · 8
+- [[Setzung]] · 10
 
 **Weitere**
 
@@ -129,6 +130,7 @@ Jede Formel des Werkzeugs steht auf einer eigenen Seite: die Formel, ihre Normst
 - [[Auslenkung aus einem Geschoss]]
 - [[Auslenkung des Dachs]] · $u_x$
 - [[Ausmitte am Kopf – sie bleibt, wenn die Lasten wachsen]] · $e_o$
+- [[Ausmitte an der Sohle]] · $e_b$
 - [[Ausmitte einer Wand unter Querlast]]
 - [[Ausnutzungsgrad einer Wand aus Mauerwerk im Brand]] · $\eta_{fi}$
 - [[Äusserer Widerstand auf Druck]] · $R_{a,k}$
@@ -189,6 +191,7 @@ Jede Formel des Werkzeugs steht auf einer eigenen Seite: die Formel, ihre Normst
 - [[Bewehrungsmass je Kubikmeter Beton]] · $\mu_s$
 - [[Bewehrungsquerschnitt der zusammengefassten Lage]] · $A_{s,2,x}$
 - [[Bewehrungsquerschnitt über die Breite b]]
+- [[Bezogene Ausmitte am Rechteck]] · $\eta_e$
 - [[Bezogene Druckzonenhöhe]] · $\left(x/d\right)^{+}$
 - [[Bezogene Druckzonenhöhe bei reiner Biegung]] · $x/d$
 - [[Bezogene Schlankheit einer Verbundstütze]] · $\bar{\lambda}_{z}$
@@ -248,6 +251,7 @@ Jede Formel des Werkzeugs steht auf einer eigenen Seite: die Formel, ihre Normst
 - [[Eigengewicht eines Stabs]] · $g_{k}$
 - [[Einbindung in die tragende Schicht]] · $h$
 - [[Einflussfaktor der Rechtecklast]]
+- [[Einflussfaktor der Streifenlast]]
 - [[Einwirkung im normierten Diagramm]] · $\bar{E}_{d,x}$
 - [[Elastizitätsmodul senkrecht zu den Lagerfugen, kennzeichnend]] · $E_{xk}$
 - [[Erdbebenbeiwert einer Böschung]] · $k_h$
@@ -325,12 +329,14 @@ Jede Formel des Werkzeugs steht auf einer eigenen Seite: die Formel, ihre Normst
 - [[Gleichmässiger Druck, ohne Bewehrung]] · $N_{Rd}^{-}$
 - [[Gleichungssystem der Steifigkeitsmethode]]
 - [[Gleitwiderstand]] · $T_{Rd}$
+- [[Grenzausmitte des Kippens am Streifen]] · $e_{gr}$
 - [[Grenzdehnung des Baustahls]] · $\varepsilon_{ud}$
 - [[Grenzdehnung des Profilblechstahls]] · $\varepsilon_{ud}$
 - [[Grenzdehnungen am Ende der Linie]]
 - [[Grenze der Ausmitte einer Wand aus Mauerwerk]]
 - [[Grenze der bezogenen Druckzonenhöhe]] · $\left(x/d\right)_{max}$
 - [[Grenze der Grundschwingzeit]] · $T_{1,max}$
+- [[Grenze nach (39)]] · $\eta_{gr}$
 - [[Grenzen der Spannung im Spannstahl]] · $\sigma_{p,max}$
 - [[Grenzstauchung des Holzes, elastisch-plastisch]] · $\varepsilon_{cu}$
 - [[Grenzwert der Durchbiegung]] · $w_{max}$
@@ -387,6 +393,7 @@ Jede Formel des Werkzeugs steht auf einer eigenen Seite: die Formel, ihre Normst
 - [[Kürzester Abstand zur Resistenzlinie]] · $a$
 - [[Lage des Punktes längs B]] · $y_K$
 - [[Lage des Punktes längs L]] · $x_K$
+- [[Lage des Punktes quer zum Streifen]] · $y_K$
 - [[Lamelle einer unendlich langen Böschung]]
 - [[Längere Seite eines Rechtecks]] · $s_{\text{Q1}}$
 - [[Längsfeder des Pfahlkopfs]] · $k_v$
@@ -481,6 +488,7 @@ Jede Formel des Werkzeugs steht auf einer eigenen Seite: die Formel, ihre Normst
 - [[Rechnerische Rissbreite einer Wand aus Mauerwerk]] · $r$
 - [[Reduzierte Kipplänge]] · $L_{K}$
 - [[Reibungswinkel der Sohlfuge]] · $\delta_k$
+- [[Reibungswinkel des Gleitkörpers]] · $\varphi_{Gl}$
 - [[Reibungswinkel für örtliches Abscheren]] · $\varphi^{*}$
 - [[Reichweite des Gleitkörpers]] · $L_{Gl}$
 - [[Relative Schlankheit beim Kippen von Holz]] · $\lambda_{rel,m}$
@@ -627,9 +635,11 @@ Jede Formel des Werkzeugs steht auf einer eigenen Seite: die Formel, ihre Normst
 - [[Widerstandsmoment zum gezogenen Rand]] · $W$
 - [[Widerstandsmoment zum gezogensten Betonpunkt]] · $W$
 - [[Winkel der Einbindetiefe]] · $\vartheta_t$
+- [[Wirksame Breite der Sohle]] · $b'$
 - [[Wirksame Durchbiegung]] · $w_{eff}$
 - [[Wirksame Höhe ohne Abzug]] · $d_v^{+}$
 - [[Wirksame Höhe, um die Einlage vermindert]] · $d_v$
+- [[Wirksame Länge der Sohle]] · $L'$
 - [[Wirksame Schubfläche eines Kreisquerschnitts]] · $A_v$
 - [[Wirksame Spannung am Pfahlfuss]] · $\sigma'_{v,F}$
 - [[Wirksame statische Höhe im äusseren Nachweisschnitt]] · $d_{v,out}$
@@ -654,7 +664,7 @@ Jede Formel des Werkzeugs steht auf einer eigenen Seite: die Formel, ihre Normst
 
 ## Normstelle fehlt noch
 
-161 von 542 Formeln haben im Code keine Normstelle – meist Geometrie oder Mechanik ohne Normbezug, oder eine Festlegung nach Vorgabe. Wo eine Norm oder das Buch die Formel regelt, wird die Stelle dort nachgeschlagen und im Code eingetragen, an der genannten Stelle – von dort kommt sie in Bericht und Notizbuch.
+162 von 551 Formeln haben im Code keine Normstelle – meist Geometrie oder Mechanik ohne Normbezug, oder eine Festlegung nach Vorgabe. Wo eine Norm oder das Buch die Formel regelt, wird die Stelle dort nachgeschlagen und im Code eingetragen, an der genannten Stelle – von dort kommt sie in Bericht und Notizbuch.
 
 - [[Achsen eines Stabs im Raum]] · [[opencivil.stabwerk.art#Ansatz.schreiben|Ansatz.schreiben]]
 - [[Äquivalenter E-Modul eines Stabs]] · [[opencivil.spannungsanalyse.modul#ModulProzedur|ModulProzedur._schreiben]]
@@ -663,6 +673,7 @@ Jede Formel des Werkzeugs steht auf einer eigenen Seite: die Formel, ihre Normst
 - [[Arbeitsgleiche Knotenkräfte]] · [[opencivil.stabwerk.herleitung|_ansaetze]]
 - [[Arbeitsgleiche Knotenkräfte, genau]] · [[opencivil.analytisch.herleitung|_ansaetze]]
 - [[Ausmitte am Kopf – sie bleibt, wenn die Lasten wachsen]] · [[opencivil.mauerwerk.nachweise#_kopf|_kopf]]
+- [[Ausmitte an der Sohle]] · [[opencivil.geotechnik.ausmitte#ausmitte_schreiben|ausmitte_schreiben]]
 - [[Betonstahl nur auf Zug]] · [[opencivil.querschnitt.werkstoffgesetz#Gesetz.protokoll|Gesetz.protokoll]]
 - [[Bettung eines Stabs]] · [[opencivil.stabwerk.herleitung|_ansaetze]]
 - [[Bewehrung der Lage]] · [[opencivil.querschnitt.lagenaufbau#protokoll_lage|protokoll_lage]]

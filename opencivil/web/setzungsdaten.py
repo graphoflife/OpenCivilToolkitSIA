@@ -4,11 +4,13 @@ opencivil/web/setzungsdaten.py -- was die Oberflaeche von einer Setzung zeichnet
 VERANTWORTUNG:
 Je Fundament die Zahlen der Situationszeichnung, in den Einheiten der
 Anzeige -- m und mm: wo gerechnet wurde, wie die Zusatzspannung mit der
-Tiefe abnimmt und was jede Schicht zur Setzung beitraegt. Dazu die Legende
-unter dem Bild (:mod:`opencivil.web.anzeige`): der Punkt, die Setzung gegen
-die zulaessige mit dem Urteil, was die Linie zeigt, und die Laenge. Die
+Tiefe abnimmt und was jede Schicht zur Setzung beitraegt, mit den M_E-Werten
+ihres Bodens. Dazu die Legende unter dem Bild (:mod:`opencivil.web.anzeige`):
+der Punkt, die Setzung gegen die zulaessige mit dem Urteil, was die Linie
+zeigt, und die Laenge -- am Streifen, dass er unendlich lang ist. Die
 Abmessungen selbst liest die Oberflaeche aus dem Eintrag; was der Kern
-daraus macht, kommt von hier.
+daraus macht, kommt von hier. Am Streifen liegt der Punkt laengs im
+Unendlichen: ``lage`` hat dort fuer x nichts (``None``).
 
 Gerechnet wird hier nichts, was nicht der Kern schon weiss: die Linie des
 Einflussfaktors kommt aus :func:`opencivil.geotechnik.setzung.einflusslinie`,
@@ -17,9 +19,10 @@ mit denselben L, B und demselben Punkt wie die Tabelle der Teilschichten.
 
 from __future__ import annotations
 
+import math
 from typing import Any, Dict, List, Optional
 
-from opencivil.core.einheiten import EINHEITSLOS, MM, M, Groesse
+from opencivil.core.einheiten import EINHEITSLOS, MM, MN_PRO_M2, M, Groesse
 from opencivil.core.latex import Mathe
 from opencivil.core.rechenwerk import Loesung
 from opencivil.core.sprache import T
@@ -37,23 +40,34 @@ def situation(aufbau: Aufbau, kennung: str, loesung: Loesung) -> Dict[str, Any]:
     nachweis = aufbau.feld("setzung").get(kennung)
     befund: Optional[setzung.Setzungsbefund] = (
         loesung.befunde.get(nachweis.id) if nachweis is not None else None)
-    laenge = zeile(T("Länge des Fundaments {L}, senkrecht zum Schnitt.",
-                     L=zahlformel("L", fundament.L.si, M, 2)))
+    if fundament.form.streifen:
+        laenge = zeile(T("Streifen, senkrecht zum Schnitt unendlich lang."))
+    else:
+        laenge = zeile(T("Länge des Fundaments {L}, senkrecht zum Schnitt.",
+                         L=zahlformel("L", fundament.L.si, M, 2)))
     if befund is None:
         return {"punkt": fundament.steifigkeit.zeichen, "lage": None, "linie": [],
                 "schichten": [], "legende": [zeile(T("Ohne Schicht keine Setzung.")), laenge]}
     werte = loesung.werte
-    L, B = (werte[fundament.id_von(n)].groesse.si for n in ("L", "B"))
+    B = werte[fundament.id_von("B")].groesse.si
+    L = math.inf if fundament.form.streifen else werte[fundament.id_von("L")].groesse.si
     x, y = befund.punkt
     tiefe = befund.schichten[-1].z_u
     gefunden = next(u for u in loesung.urteile if u.raum == nachweis.id)
+
+    def modul(kurz: str) -> Optional[float]:
+        wert = werte.get(fundament.id_von(kurz))
+        return wert.groesse.in_einheit(MN_PRO_M2) if wert is not None else None
+
     return {
         "punkt": fundament.steifigkeit.zeichen,
-        "lage": [x, y],
+        "lage": [None if math.isinf(x) else x, y],
         "linie": [list(p) for p in setzung.einflusslinie(L, B, x, y, tiefe)],
         "J_fuss": befund.J_fuss,
         "schichten": [{"name": s.name, "z_o": s.z_o, "z_u": s.z_u, "s_W": zahl(s.s_W, MM),
-                       "s_E": zahl(s.s_E, MM), "s": zahl(s.s, MM)} for s in befund.schichten],
+                       "s_E": zahl(s.s_E, MM), "s": zahl(s.s, MM),
+                       "M_E": modul(f"M_E_{i}"), "M_E_strich": modul(f"M_E_strich_{i}")}
+                      for i, s in enumerate(befund.schichten, start=1)],
         "legende": [*_legende(fundament, befund, werte[fundament.id_von("s_zul")].groesse.si,
                               gefunden), laenge],
     }
@@ -65,6 +79,10 @@ def _legende(fundament: setzung.Setzungsfundament, befund: setzung.Setzungsbefun
     if fundament.steifigkeit is setzung.Steifigkeit.SCHLAFF:
         punkt = zeile(T("Schlaff: gerechnet unter der Mitte – dort ist die Setzung am "
                         "grössten (Kap. 8.10)."))
+    elif fundament.form.streifen:
+        punkt = zeile(T("Starr: gerechnet im Punkt K, {y} vom Rand des Streifens – seine Setzung "
+                        "ist die mittlere des Fundaments (Kap. 8.10, Bild 8.15).",
+                        y=Mathe(masszahl(befund.punkt[1], M, 2))))
     else:
         x, y = befund.punkt
         punkt = zeile(T("Starr: gerechnet im Punkt K, {x} längs {L} und {y} längs {B} von einer "

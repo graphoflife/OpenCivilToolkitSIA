@@ -181,6 +181,10 @@ kies = p.eigener_boden(name="Kies, sandig", gamma=21, gamma_g=22, phi_k=32,
 f = p.grundbruch("Fundament Stütze", boden=kies.kennung, b=2.0, L=2.5, t=1.2, t1=5.0,
                  alpha=0, beta=0, q_Ed=0)    # verhalten="undrainiert", gamma_phi, gamma_c, ...
 f.kombination("Tragsicherheit", N_Ed=1500, T_Ed=150)  # N normal zur Sohle, T in ihr
+f.kombination("Ausmittig", N_Ed=1500, T_Ed=150, M_b=200, M_L=300)  # kNm an der Sohle
+w = p.grundbruch("Wand", boden=kies.kennung, form="streifen", abscheren="oertlich",
+                 b=1.0, t=0.8)              # je Meter: N, T in kN/m, M in kNm/m
+w.kombination("Tragsicherheit", N_Ed=250, T_Ed=20, M_b=15)
 ```
 
 Seine Setzung -- Masse in m, Pressungen in kN/m², die Schichten von der
@@ -189,6 +193,7 @@ Sohle an nach unten, je mit ihrem Boden: an ihm stehen die M_E-Werte:
 ```python
 s = p.setzung("Fundament Stütze", B=2.0, L=2.5, q_W=24, q_E=196, s_zul=25,
               steifigkeit="starr")           # starr: Punkt K, schlaff: Mitte
+                                             # form="streifen": ohne L, L → ∞
 silt = p.eigener_boden(name="Silt, tonig", M_E=15, M_E_strich=45)
 s.schicht("Kies, sandig", d=2.0, boden=kies.kennung)
 s.schicht("Silt, tonig", d=3.0, boden=silt.kennung)
@@ -368,10 +373,11 @@ Fertig und getestet (am 2026-11-21: 2145 Tests):
 | `fachwerkmodell/` | ein Fachwerkmodell einer Scheibe: Umrisse, Löcher, Lager und Lasten in SI (`modell`), was ihm fehlt oder an ihm nicht stimmt – auch, ob die Lager die Scheibe halten (`pruefen`) –, die beiden Verfahren und ihre Zahlen (`verfahren`), Ground Structure – Raster und mögliche Stäbe (`grundstruktur`), die lineare Optimierung als Innere-Punkte-Verfahren (`optimierung`), die Suche Runde um Runde mit der Nachbearbeitung (`suche`) –, SIMP – die steifste Form (`simp`), das Fachwerk aus ihr (`skelett`), die Schritte live (`form`) –, das Gleichgewicht des gefundenen Fachwerks nachgerechnet (`nachrechnung`), im Rechenwerk (`werk`) und wie es seine Rechnung aufschreibt (`herleitung`) |
 | `mauerwerk/` | eine Wand aus Mauerwerk nach SIA 266:2015: Umriss, Öffnungen mit Stürzen, wie sie gemauert ist, Ränder und wo die Pfeiler stehen (`modell`), mit welchen Werten ihres Mauerwerks sie rechnet – im Verband mal 0.85, vollfugig, die Mindestwerte deklarierten Mauerwerks (`kennwerte`) –, was ihrer Zeichnung fehlt oder an ihr nicht stimmt und ob die Dicke üblich ist (`pruefen`), im Rechenwerk (`werk`) und wie sie ihre Rechnung aufschreibt (`herleitung`) |
 | `boeschung/` | eine Böschung im Schnitt: ihre Schichten, je die Linie ihrer Oberkante mit ihrem Boden, ihr Grundwasserspiegel und ihr Spiegel nach einer raschen Absenkung, ihre Gleitkreise, Gleitpolygone und Suchraster, ihre Lasten, Wände und Anker, das Gelände, die Schicht an einem Punkt und die Flächen der Schichten (`modell`), was ihrer Zeichnung fehlt oder an ihr nicht stimmt (`pruefen`), der Gleitkörper eines Kreises oder Polygons in Lamellen (`lamellen`), F nach Bishop, Fellenius und Janbu (`verfahren`), was Wände und Anker einem Gleitkörper halten (`halt`), die Ersatzkraft im Erdbeben und ihr Beiwert k_h (`erdbeben`), womit jeder Gleitkörper gerechnet wird -- Wasser, Lastfälle samt Erdbeben, Halt (`rechner`), jeder Kreis eines Suchrasters und die Suche nach dem ungünstigsten (`suche`), von ihm aus die Suche nach einem ungünstigeren Gleitpolygon (`polygonsuche`), die Linien gleichen F über dem Raster (`isolinien`), der Geländebruch je Gleitfläche und Raster (`nachweis`), die unendlich lange Böschung mit ihrer einen Lamelle (`unendlich`), im Rechenwerk (`werk`) und wie sie ihre Rechnung aufschreibt (`herleitung`) |
-| `geotechnik/grundbruch` | ein Flachfundament: Bemessungswerte des Bodens, Grundbruch nach der erweiterten Tragfähigkeitsformel (drainiert und undrainiert), Gleiten in der Sohle, der Gleitkörper nach Prandtl |
+| `geotechnik/grundbruch` | ein Flachfundament: Bemessungswerte des Bodens, Grundbruch nach der erweiterten Tragfähigkeitsformel (drainiert und undrainiert, allgemeines oder örtliches Abscheren), Gleiten in der Sohle (`gleiten`), Kippen (`kippen`), der Gleitkörper nach Prandtl; Rechteck oder Streifen je Meter (`fundamentform`), bei ausmittiger Last auf der wirksamen Fläche b' · L' |
+| `geotechnik/ausmitte` | die Ausmitte an der Sohle und ihre Regeln nach SIA 267:2013 an einer Stelle: wirksame Breite (Figur 4), Kippen (8.5.3.6) und Kern (8.5.4.7) – für Grundbruch und Fundament |
 | `geotechnik/wasser` | die Raumlast des Grundwassers, aus der Flüssigkeit, die Grundbruch oder Pfahl wählt |
 | `geotechnik/boden`, `profil` | die Kennwerte eines Bodens, den eine App wählt, je mit einer Zeile in der Herleitung; der Baugrund in Schichten: Spannung, Porenwasserdruck und wirksame Spannung über die Tiefe |
-| `geotechnik/setzung` | ein Flachfundament auf geschichtetem Baugrund: der Einflussfaktor nach Boussinesq im Punkt K oder in der Mitte, die Setzung je Teilschicht aus Wieder- und Erstbelastung, s gegen s_zul |
+| `geotechnik/setzung` | ein Flachfundament auf geschichtetem Baugrund, Rechteck oder Streifen: der Einflussfaktor nach Boussinesq im Punkt K oder in der Mitte – am Streifen als Grenzwert der Eckformel –, die Setzung je Teilschicht aus Wieder- und Erstbelastung, s gegen s_zul |
 | `geotechnik/erddruck` | die Regeln des Erddrucks: K_a und K_p nach Coulomb mit den Neigungen von Wand und Gelände und der Wandreibung, K_0 nach SIA 261:2020, Gl. (5), die Neigung ϑ der Gleitfläche, Tabelle 10.6 des Buchs nach Caquot-Kérisel zum Vergleich, die Grenzen je als Satz |
 | `erdbeben/ersatzkraft` | ein Gebäude im Erdbeben nach dem Ersatzkraftverfahren, SIA 261:2020, 16.5.2: je Richtung T_1 aus der Auslenkung des Kerns (40), S_d, F_d und die Kräfte je Geschoss (41), (42), die Anteile der Teile des Kerns am Fuss, dasselbe mit q = 1.0; ob das Verfahren gilt, als Urteil |
 | `erdbeben/kern`, `kragarm` | der Kern eines Geschosses aus seiner Querschnittsanalyse: seine zusammenhängenden Teile, je um ihren eigenen Schwerpunkt (`kern`); der Kern als Kragarm, Querkraft und Moment unter jedem Geschoss und die Auslenkung des Dachs mit dem EI jedes Geschosses (`kragarm`) |
@@ -837,13 +843,18 @@ Schritt um Schritt dazu.
 
 **Grundbruch:** ein Flachfundament auf seinem Baugrund, nach dem Kapitel 9.2
 «Tragfähigkeit», das der Benutzer geliefert hat. Oben das Panel «Grundbruch
-Situation» mit Boden (ein Material, wie er trägt, γ_φ, γ_c und das Wasser), Fundament (b, L, t, α),
-Gelände und Grundwasser (β, t_1, q_Ed) und Sohlreibung (δ*/φ), darunter die
-Einwirkungen: beliebig viele Kombinationen aus N_Ed und T_Ed. Gerechnet wird
+Situation» mit Boden (ein Material, wie er trägt, wie er abschert – allgemein
+oder örtlich mit 2/3 von φ'_k und c'_k, Kap. 9.2.7 –, γ_φ, γ_c und das
+Wasser), Fundament (Rechteck oder Streifen, b, L, t, α), Gelände und
+Grundwasser (β, t_1, q_Ed) und Sohlreibung (δ*/φ), darunter die
+Einwirkungen: beliebig viele Kombinationen aus N_Ed, T_Ed und den Momenten
+M_b und M_L an der Sohle – am Streifen alles je Meter. Gerechnet wird
 mit Bemessungswerten, φ_eff = arctan(tan φ_k / γ_φ) nach SIA 267:2013, 5.3.2.1,
 und c_eff = c_k / γ_c; je Kombination der Grundbruchwiderstand N_Rd nach der
-erweiterten Tragfähigkeitsformel -- mit φ = 0 nach der undrainierten -- und
-der Gleitwiderstand T_Rd = N_Ed · tan δ*. Die Winkel wie in Bild 9.2.15: T
+erweiterten Tragfähigkeitsformel -- mit φ = 0 nach der undrainierten --, bei
+ausmittiger Last auf b' = b − 2·|e_b| und L' = L − 2·|e_L| (SIA 267:2013,
+Figur 4), der Gleitwiderstand T_Rd = N_Ed · tan δ* und das Kippen,
+|e| höchstens die Grenzausmitte (8.5.3.6, (38), (39)). Die Winkel wie in Bild 9.2.15: T
 zeigt zur Seite, auf der das Gelände um β abfällt, und die Sohle steigt um α
 in Richtung von T an. Rechts steht in der Zusammenfassung die Tabelle der
 Faktoren N, s, d, i, g, b' je Anteil -- Kohäsion, seitliche Auflast, Gewicht
@@ -852,7 +863,8 @@ Gelände, Grundwasser, Kräfte der gewählten Kombination und der Gleitkörper.
 
 **Setzung:** ein Flachfundament auf geschichtetem Baugrund, nach dem Kapitel 8
 «Setzungsberechnung», das der Benutzer geliefert hat. Oben das Panel «Setzung
-Situation» mit Fundament (B, L und ob es starr oder schlaff ist), Pressung in
+Situation» mit Fundament (Rechteck B × L oder ein Streifen der Breite B, und
+ob es starr oder schlaff ist), Pressung in
 der Sohle (aus Wiederbelastung q_W und aus Erstbelastung q_E) und Nachweis
 (zulässige Setzung s_zul, Dicke der Teilschichten Δz_max), darunter die
 Schichten von der Sohle an nach unten, je mit Dicke und Boden, aus dem M_E
@@ -861,7 +873,8 @@ Schicht wird in Teilschichten geteilt; je Teilschicht der Einflussfaktor J
 nach Boussinesq an Ober- und Unterkante, gemittelt, und daraus
 Δs = J·q_W·Δz/M'_E + J·q_E·Δz/M_E (Kap. 8.5). Gerechnet wird beim starren
 Fundament im kennzeichnenden Punkt K, 0.13 L und 0.13 B von einer Ecke
-(Bild 8.15), beim schlaffen unter der Mitte; unter der untersten Schicht gilt
+(Bild 8.15), beim schlaffen unter der Mitte; am Streifen gilt der Grenzwert
+der Eckformel für L → ∞ (Kap. 3.5). Unter der untersten Schicht gilt
 der Baugrund als unzusammendrückbar. Nachgewiesen wird s ≤ s_zul. Rechts
 stehen die Schichten mit ihrem Anteil an der Setzung und unter «Diagramme»
 der Schnitt mit den Schichten, der Linie von J über die Tiefe und dem

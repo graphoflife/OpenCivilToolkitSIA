@@ -3,9 +3,11 @@ opencivil/geotechnik/ausmitte.py -- die Ausmitte der Last an der Sohle: Kippen, 
 
 VERANTWORTUNG:
 Die drei Regeln, die SIA 267:2013 an die Ausmitte ``e = M/N`` der Last an
-der Sohle eines Flachfundaments knüpft, je an einer Stelle. Das Fundament
-aus Stahlbeton (:mod:`opencivil.fundament`) prüft mit ihnen; der Grundbruch
-soll sie übernehmen, statt sie ein zweites Mal zu schreiben.
+der Sohle eines Flachfundaments knüpft, je an einer Stelle, und die
+Ausmitte selbst (:func:`ausmitte_schreiben`). Das Fundament aus Stahlbeton
+(:mod:`opencivil.fundament`) prüft mit ihnen, der Grundbruch
+(:mod:`opencivil.geotechnik.grundbruch`, :mod:`opencivil.geotechnik.kippen`)
+seit 2026-12-18 ebenso.
 
 - **Kippen** (8.5.3.6, (38), (39)): als Grenzzustand Typ 1 höchstens die
   Grenzausmitte e_gr, die doppelte Kernweite -- die Fuge klafft dann
@@ -21,7 +23,13 @@ soll sie übernehmen, statt sie ein zweites Mal zu schreiben.
   Fläche ``A' = B'_x · B'_y``, auf der die Last mittig steht.
 
 Je Regel die Zahl und die Herleitung dazu. Ein Streifen ist ein Rechteck
-ohne zweite Richtung: ohne ``B_y`` und ``e_y``.
+ohne zweite Richtung: ohne ``B_y`` und ``e_y``. Längen zeigt die Herleitung
+in mm, wo der Aufrufer keine andere Einheit nennt -- der Grundbruch rechnet
+in m.
+
+Das Kippen ist ein Grenzzustand Typ 1: die Kombination, mit der es geprüft
+wird, gehört nach Typ 1 gebildet (:data:`REFERENZ_TYP_1`) -- das sagt die
+Herleitung dessen, der prüft.
 
 DER GRAD:
 Wie weit die Ausmitte in ihrer Richtung noch wachsen dürfte. Am Streifen
@@ -38,7 +46,8 @@ from __future__ import annotations
 import math
 from typing import Optional, Tuple
 
-from opencivil.core.einheiten import EINHEITSLOS, Groesse
+from opencivil.core.einheiten import EINHEITSLOS, MM, Einheit, Groesse
+from opencivil.core.einheiten import M as M_EINHEIT
 from opencivil.core.nachweis import Vergleich
 from opencivil.core.protokoll import Protokoll, Zwischenwerte
 from opencivil.core.sprache import T
@@ -56,6 +65,9 @@ REFERENZ_KIPPEN_RECHTECK = "SIA 267:2013, 8.5.3.6, (39)"
 REFERENZ_KERN = "SIA 267:2013, 8.5.4.7"
 REFERENZ_KERNFORM = "Kap. 11.4"
 REFERENZ_WIRKSAM = "SIA 267:2013, Figur 4"
+
+#: Wo die Beiwerte des Typs 1 stehen, nach denen die Kombination des Kippens gebildet ist.
+REFERENZ_TYP_1 = "SIA 260:2013, Tabelle 1"
 
 
 def bezogene_ausmitte(e_x: float, B_x: float, e_y: float = 0.0,
@@ -87,16 +99,32 @@ def _betrag(w: Zwischenwerte, e: Wert, name: str) -> Wert:
                   e.stellen)
 
 
+def ausmitte_schreiben(p: Protokoll, w: Zwischenwerte, *, M: Wert, N: Wert, name: str,
+                       symbol: str) -> Wert:
+    """
+    Die Ausmitte ``e = M/N`` an der Sohle, in m, mit ihrer Zeile -- ``N``
+    ist ein Druck, grösser als null (:func:`ausmitte`).
+    """
+    e = w.wert(name, symbol, Groesse.aus_si(M.groesse.si / N.groesse.si, M_EINHEIT), 3,
+               T("Ausmitte der Last an der Sohle"))
+    p.formel(e, r"\frac{@M}{@N}", {"M": M, "N": N}, titel=T("Ausmitte"),
+             name="Ausmitte an der Sohle")
+    return e
+
+
 def kippen_schreiben(p: Protokoll, w: Zwischenwerte, *, e_x: Wert, B_x: Wert,
-                     e_y: Optional[Wert] = None, B_y: Optional[Wert] = None) -> Vergleich:
+                     e_y: Optional[Wert] = None, B_y: Optional[Wert] = None,
+                     einheit: Einheit = MM, stellen: int = 0) -> Vergleich:
     """
     Kippen (8.5.3.6): am Streifen ``|e| ≤ e_gr = B/3`` (38), am Rechteck die
     bezogene Ausmitte gegen 1/3 -- (39), gleichwertig. Zurück kommt der
-    Vergleich; die Zeile des Grads schreibt, wer urteilt.
+    Vergleich; die Zeile des Grads schreibt, wer urteilt. ``einheit`` und
+    ``stellen`` gelten für e_gr.
     """
     if B_y is None or e_y is None:
         betrag = _betrag(w, e_x, "e_betrag")
-        e_gr = w.laenge("e_gr", "e_{gr}", KIPPGRENZE * B_x.groesse.si, stellen=0)
+        e_gr = w.wert("e_gr", "e_{gr}", Groesse.aus_si(KIPPGRENZE * B_x.groesse.si, einheit),
+                      stellen)
         p.formel(e_gr, r"\frac{@B}{3}", {"B": B_x},
                  titel=T("Grenzausmitte: die doppelte Kernweite"), referenz=REFERENZ_KIPPEN,
                  name="Grenzausmitte des Kippens am Streifen")
@@ -146,12 +174,20 @@ def kern_schreiben(p: Protokoll, w: Zwischenwerte, *, e_x: Wert, B_x: Wert,
 
 
 def wirksam_schreiben(p: Protokoll, w: Zwischenwerte, *, e: Wert, B: Wert, name: str,
-                      symbol: str) -> Wert:
-    """Die wirksame Breite ``B' = B − 2·|e|`` einer Richtung (Figur 4), mit ihrer Zeile."""
-    ergebnis = w.laenge(name, symbol, wirksame_breite(B.groesse.si, e.groesse.si), stellen=0)
+                      symbol: str, einheit: Einheit = MM, stellen: int = 0,
+                      laenge: bool = False) -> Wert:
+    """
+    Die wirksame Breite ``B' = B − 2·|e|`` einer Richtung (Figur 4), mit
+    ihrer Zeile -- mit ``laenge`` die wirksame Länge: ihre Zeile heisst so,
+    und in der Formelsammlung hat sie ihre eigene Seite, eine Seite rechnet
+    ein Zeichen.
+    """
+    titel = T("Wirksame Länge") if laenge else T("Wirksame Breite")
+    ergebnis = w.wert(name, symbol, Groesse.aus_si(wirksame_breite(B.groesse.si, e.groesse.si),
+                                                   einheit), stellen, titel)
     p.formel(ergebnis, r"@B - 2 \cdot \left|@e\right|", {"B": B, "e": e},
-             titel=T("Wirksame Breite"), referenz=REFERENZ_WIRKSAM,
-             name="Wirksame Breite der Sohle")
+             titel=titel, referenz=REFERENZ_WIRKSAM,
+             name="Wirksame Länge der Sohle" if laenge else "Wirksame Breite der Sohle")
     return ergebnis
 
 
