@@ -45,7 +45,7 @@ from __future__ import annotations
 
 import math
 from dataclasses import dataclass
-from typing import Optional, Tuple
+from typing import List, Optional, Tuple
 
 from opencivil.core.sprache import T
 from opencivil.core.wahl import Wahl
@@ -213,6 +213,10 @@ class Querschnittsform:
             return 0.0, 0.0
         if flaeche > self.flaeche * (1.0 + 1e-12):
             return None
+        b = self.rechteck
+        if b is not None:
+            # Im Rechteck genau: so rechnet auch die Formel, die es zeigt.
+            return flaeche / b, flaeche / b / 2.0
 
         def gedrueckt(a: float) -> float:
             return (self.integral(0, H - a, H) if von_oben else self.integral(0, 0.0, a))
@@ -430,6 +434,33 @@ class Geometrie:
             V += (self.h - self.h_R) * self._anzug_integral()
         return V
 
+    @property
+    def _einseitig(self) -> int:
+        """Beim Streifen mit Platte auf einer Seite: +1 oder −1, die Seite der Platte -- sonst 0."""
+        if not (self.streifen and self.form is Form.VERTIEFUNG and self.seiten_mit_platte == 1):
+            return 0
+        return 1 if self.platte_plus else -1
+
+    @property
+    def volumen_moment_x(self) -> float:
+        """
+        ∫x dV des Betons: null, wo das Fundament symmetrisch ist. Beim Streifen
+        mit Platte auf einer Seite liegt jenseits von B/2 der Keil der
+        geneigten Seite und die Platte darüber.
+        """
+        seite = self._einseitig
+        if seite == 0 or self.u == 0.0:
+            return 0.0
+        rand, u, unten = self.B_x / 2.0, self.u, self.h - self.h_P
+        return seite * (unten * u / 2.0 * (rand + u / 3.0) + u * self.h_P * (rand + u / 2.0))
+
+    def auflast_moment_x(self, h_A: float) -> float:
+        """∫x dV der Auflast bis ``h_A`` -- wie :attr:`volumen_moment_x` nur einseitig nicht null."""
+        seite = self._einseitig
+        if seite == 0:
+            return 0.0
+        return seite * h_A * (self.B_x + self.u) * self.u / 2.0
+
     # -- Querschnitte -------------------------------------------------------
 
     def querschnitt(self, r: Richtung, s: float) -> Querschnittsform:
@@ -466,3 +497,30 @@ def _ohne_doppelte(punkte: Tuple[Tuple[float, float], ...]) -> Querschnittsform:
     if len(ergebnis) == 1:
         ergebnis.append(ergebnis[0])
     return Querschnittsform(tuple(ergebnis))
+
+
+def pruefen(g: Geometrie) -> List[str]:
+    """
+    Was an der Form nicht stimmt, je ein Satz -- leer, wo sie sich rechnen
+    lässt. Die Felder weisen das meiste schon ab; hier steht es, damit der
+    Kern nie mit einer unmöglichen Form rechnet.
+    """
+    fehler: List[str] = []
+    if min(g.B_x, g.B_y, g.h) <= 0.0:
+        return [T("Die Sohle und die Höhe des Fundaments müssen grösser als null sein.")]
+    if min(g.c_x, g.c_y) <= 0.0:
+        fehler.append(T("Die Stütze oder Wand muss grösser als null sein."))
+    elif g.c_x >= g.B_x or (not g.streifen and g.c_y >= g.B_y):
+        fehler.append(T("Die Stütze oder Wand ist so breit wie die Sohle oder breiter."))
+    if g.form is Form.ANZUG:
+        if not 0.0 < g.h_R <= g.h:
+            fehler.append(T("Die Höhe am Rand muss grösser als null sein und höchstens so gross "
+                            "wie die Höhe an der Stütze."))
+        if g.a_A < 0.0 or any(g.c(r) / 2.0 + g.a_A >= g.B(r) / 2.0
+                              for r in ((Richtung.X,) if g.streifen else tuple(Richtung))):
+            fehler.append(T("Der Absatz um die Stütze reicht bis an den Rand der Sohle."))
+    if g.form in (Form.TROG, Form.VERTIEFUNG) and not 0.0 < g.alpha <= SENKRECHT + 1e-12:
+        fehler.append(T("Die Neigung der Seiten muss grösser als 0° sein und höchstens 90°."))
+    if g.form is Form.VERTIEFUNG and not 0.0 < g.h_P < g.h:
+        fehler.append(T("Die Bodenplatte muss dünner sein als das Fundament."))
+    return fehler
