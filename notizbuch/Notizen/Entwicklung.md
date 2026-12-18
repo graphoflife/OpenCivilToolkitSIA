@@ -7,6 +7,85 @@ Wer das Werkzeug bloss benutzen will, liest [README.md](../../README.md).
 
 ---
 
+## 2026-12-18 · Einzel- und Streifenfundamente: die Apps
+
+Teil D des Plans: der Rechenkern vom selben Tag als zwei Apps, mit
+Eintrag, gebundenem Grundbruch und gebundenen Setzungen, Seite,
+Zeichnung, Beispielen und Datenfassung 7. Das Beispiel «Stütze mit
+Moment», 2.6 × 2.2 m, 1.2 m tief im siltigen Kies: im Wind (N = 800 kN,
+M_x = 420 kNm) klafft die Fuge, σ_max = 360 kN/m²; das Fundament zeigt
+Kippen 1.78, Durchstanzen 1.17, Verankerung 1.09 – mit aufgebogenen
+Stäben –, dazu seinen Grundbruch, 1.92, und die Setzung der
+quasi-ständigen Kombination, 1.62.
+
+- **Angemeldet** als `EINZELFUNDAMENT` (Vorsilbe «i», Liste
+  `einzelfundamente`) und `STREIFENFUNDAMENT` («l»,
+  `streifenfundamente`), im Katalog, im Dienst und im Zugang für Claude.
+  Die Anleitung des Zugangs nennt die Apps aus `BAUTEILE` und sagt jetzt
+  auch, was gebundene Einträge sind.
+- **Gebundene Einträge:** ein Fundament bindet einen Grundbruch und je
+  Kombination des Gebrauchs eine Setzung. Gespeichert werden nur ihre
+  Kennungen am Fundament – je Kombination eine, auch an einer der
+  Tragsicherheit, damit ein Wechsel der Art keine neue verbraucht –; die
+  Einträge selbst baut jeder Aufbau neu, mit dem Code ihrer Apps
+  (`projekt/aufbau/fundament.py`). In ihren Apps stehen sie kursiv nach
+  den eigenen, mit «aus Einzelfundament «…»», gesperrt; «⧉» macht eine
+  freie Kopie, «↗» springt zum Fundament. Die Tabelle des Fundaments zeigt
+  ihre Nachweise mit, je mit einem Sprung. Die Kennungen vergibt das
+  Projekt nach jeder Tat (`gebundene_vergeben`), das Prüfprojekt gleich
+  beim Bauen: sonst bekäme eine gespeicherte Datei beim Öffnen welche
+  dazu.
+- **Kippen nur im Fundament,** nach Typ 1 mit γ_G,inf = 0.90; der
+  gebundene Grundbruch rechnet mit den Kombinationen nach Typ 2 und mehr
+  Normalkraft, sein Kippen läge auf der unsicheren Seite. Seine Herleitung
+  sagt es, seine Tabelle zeigt das des Fundaments. Je Kombination der
+  Tragsicherheit hat er zwei: G mit γ_G,sup und mit γ_G,inf.
+- **Der Baugrund:** die Schichten vom Terrain an; der Boden der Schicht
+  unter der Sohle trägt den Grundbruch und gibt M_E für die Steifigkeit,
+  die Setzung nimmt die Schichten ab der Sohle. q_W reicht bis zur
+  wirksamen Spannung vor dem Aushub, mit dem Grundwasser am höchsten
+  Spiegel t_1; starr oder schlaff sagt K ≥ 0.1 des Fundaments.
+- **Die Seite** (`fundament.js`): Kacheln für Form, Stütze oder Wand,
+  Auflast, Bewehrung, Bodenplatte, Konstruktion, Beiwerte, Baugrund,
+  Schichten, Grundbruch und Setzung und die Kombinationen; jede Kachel hat
+  ihr Sinnbild, jede feste Wahl ist ein Schalter mit Bild. Die Gruppen der
+  Vorgaben sind Schlüssel eines Objekts, wie beim Erddruck. Die
+  Endausbildung bleibt gerade als Vorgabe – ob aufgebogen, entscheidet
+  der Benutzer ([[TODO]]).
+- **Die Zeichnung** (`fu_zeichnung.js`, Zahlen aus
+  `web/fundamentdaten.py`): der Schnitt in x mit Schichten, Terrain,
+  Grundwasser, Platte, Auflast, den Nachweisschnitten und der Pressung
+  der gewählten Kombination – zuerst der mit der grössten –, daneben der
+  Grundriss mit der gedrückten Fläche, den Rundschnitten und den
+  Pressungen an den Ecken. Koordinaten rundet sie selbst; `zahl` nur für
+  Text.
+- **Datenfassung 7,** Übergang `fundamente`: alten Dateien fehlen nur die
+  beiden leeren Listen, nichts wird angepasst. Das Archiv rechnet Zahl für
+  Zahl wie vorher (Werteabdruck gegen `main` 968148ac); im Prüfprojekt
+  ist jeder alte Wert, jedes Urteil und jede Zeile der Herleitung gleich,
+  neu sind nur die Fundamente, ihre Böden und ihre gebundenen Einträge.
+- **Beispiele:** im Prüfprojekt zuletzt, mit zwei eigenen Böden – «Kies,
+  siltig» und «Lehm, steif» –, damit keine Kennung davor wandert: «Stütze
+  mit Moment», «Stütze in der Bodenplatte» (runde Stütze, Vertiefung mit
+  schrägen Seiten, A_E = 16 m²), «Aussenwand» (Platte nur innen) und
+  «Innenwand» (3.0 × 0.35 m, Haken). Alle erfüllt. In der Sandbox als
+  «Einzelfundament mit Moment», «Vertiefung in der Bodenplatte»,
+  «Streifen unter einer Aussenwand» und «Breiter Streifen mit Haken».
+- **Sprachen:** 147 Sätze in en, fr und it; neu im Lexikon
+  [Expositionsklasse], weil «classe» in fr und it schon [Sorte] ist.
+- **Formelsammlung:** 65 Formeln und 13 Themen neu, jede mit Theorie. Je
+  Seite ein Zeichen: beim Streifen heissen Volumen und Auflast
+  «Querschnittsfläche …», v_Rd je Meter hat seine eigene Seite neben
+  V_Rd der Platte, x/d und seine Grenze schreibt das Fundament wie die
+  Platte.
+- **Aus der Durchsicht:** σ_N,max statt σ_N_max – KaTeX brach am doppelten
+  Index ab; die Überdeckung am Rand heisst c_R, weil c_s in (105) der
+  lichte Abstand ist; der Widerstand der örtlichen Pressung heisst
+  σ_c,Rd; die Lasten stehen «am Fuss der Stütze»; die Meldung ohne Schicht
+  schickt unter «Schichten», wie bei der Setzung.
+
+---
+
 ## 2026-12-18 · Erddruck: die App
 
 Teil C des Plans: der Kern vom selben Tag als App, mit Eintrag, Aufbau,

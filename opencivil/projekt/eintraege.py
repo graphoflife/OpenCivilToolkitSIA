@@ -17,7 +17,7 @@ from __future__ import annotations
 
 import functools
 from dataclasses import KW_ONLY, MISSING, asdict, dataclass, field, fields
-from typing import Any, ClassVar, Dict, Iterable, Iterator, List, Mapping, Optional, Tuple
+from typing import Any, Callable, ClassVar, Dict, Iterable, Iterator, List, Mapping, Optional, Tuple
 
 from opencivil.core.einheiten import (
     GRAD, KN, KN_PRO_M, KNM, M, MM, PROMILLE, PROZENT,
@@ -158,6 +158,19 @@ class Beschreibung:
 
     def als_dict(self) -> dict:
         return asdict(self)
+
+    def gebunden(self) -> Dict[str, Any]:
+        """
+        Die Eintraege anderer Apps, die er bindet, je Kennung -- keine, ausser
+        beim Fundament: einen Grundbruch und Setzungen
+        (:meth:`~opencivil.projekt.fundament.Fundamenteintrag.gebunden`).
+        Gespeichert wird nur ihre Kennung; gebaut werden sie im Aufbau.
+        """
+        return {}
+
+    def gebundene_vergeben(self, vergeben: Callable[[str], str], *, neu: bool = False,
+                           vorher: Any = None) -> None:
+        """Vergibt die fehlenden Kennungen seiner gebundenen Eintraege -- ohne solche nichts."""
 
     @classmethod
     def frisch(cls, materialien: Iterable[Any] = (), sprache: str = "de") -> Any:

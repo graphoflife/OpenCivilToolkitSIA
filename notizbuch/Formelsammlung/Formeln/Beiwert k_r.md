@@ -1,11 +1,11 @@
 ---
-erzeugt: f2e318835b10
+erzeugt: afdf895b6afe
 art: formel
 tags: [formel]
-normstelle: "SIA 262:2025, 4.3.6.3.2, (59)"
+normstelle: ["SIA 262:2025, 4.3.6.3.2, (59)", "SIA 262:2025, 4.3.6.3.1, (59)"]
 ---
-> [!info] Normstelle
-> SIA 262:2025, 4.3.6.3.2, (59)
+> [!info] Normstellen
+> SIA 262:2025, 4.3.6.3.2, (59) · SIA 262:2025, 4.3.6.3.1, (59)
 
 *In der Herleitung: «Beiwert für Bauteilgrösse, Plattenrotation und Grösstkorn»*
 
@@ -17,7 +17,7 @@ $$
 
 | Zeichen | Bedeutung | Einheit | Woher |
 | --- | --- | --- | --- |
-| $\psi$ | – | – | [[Massgebende Plattenrotation – die grössere]] |
+| $\psi$ | – | – | [[Massgebende Plattenrotation – die grössere]], [[Massgebende Rotation]], [[Rotation der Platte]] |
 | $d$ | – | mm | [[Mittlere statische Höhe der beiden Lagen der Zugbewehrung]] |
 | $k_g$ | – | – | [[Beiwert der Gesteinskörnung]] |
 
@@ -35,16 +35,21 @@ $$
 
 ## Gebraucht von
 
+- [[Durchstanzwiderstand]]
+- [[Durchstanzwiderstand der Platte]]
 - [[Durchstanzwiderstand ohne Durchstanzbewehrung]]
 - [[Widerstand der ersten Betondruckdiagonale]]
 
 ## Im Code
 
 - [[opencivil.durchstanzen.herleitung#k_r|k_r]]
+- [[opencivil.fundament.durchstanzen#Durchstanzen|Durchstanzen._schreiben]]
+- [[opencivil.fundament.durchstanzen#DurchstanzenPlatte.ein_teil|DurchstanzenPlatte.ein_teil]]
 
 ## Themen
 
 - [[Durchstanzen]]
+- [[Durchstanzen der Bodenplatte]]
 
 <!-- Ab hier von Hand: bleibt beim Neuerzeugen erhalten -->
 

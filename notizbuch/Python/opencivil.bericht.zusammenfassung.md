@@ -1,5 +1,5 @@
 ---
-erzeugt: eb349117fc91
+erzeugt: c03335e72fed
 art: modul
 tags: [modul]
 ---
@@ -438,6 +438,7 @@ hoch, beide, getrennt durch `/`.
 - [[opencivil.core.wert]]
 - [[opencivil.durchstanzen.kennwerte]]
 - [[opencivil.erdbeben.ersatzkraft]]
+- [[opencivil.fundament.uebersicht]]
 - [[opencivil.geotechnik.fundament]]
 - [[opencivil.geotechnik.grundbruch]]
 - [[opencivil.geotechnik.setzung]]

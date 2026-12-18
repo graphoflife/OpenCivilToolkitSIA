@@ -1,5 +1,5 @@
 ---
-erzeugt: 33f9156b10c2
+erzeugt: 87fded66dc49
 art: modul
 tags: [modul]
 ---
@@ -190,6 +190,7 @@ einem Fundament dieser Form steht – am Streifen je Meter
 
 - [[opencivil.projekt]]
 - [[opencivil.projekt.aufbau]]
+- [[opencivil.projekt.aufbau.fundament]]
 - [[opencivil.projekt.aufbau.grundbruch]]
 - [[opencivil.projekt.baukasten]]
 - [[opencivil.projekt.projekt]]

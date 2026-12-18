@@ -1,5 +1,5 @@
 ---
-erzeugt: d3182f3c8d82
+erzeugt: 0ac1847cf74f
 art: modul
 tags: [modul]
 ---
@@ -172,8 +172,11 @@ def ausmitten(N: float, M_x: float, M_y: float=0.0) -> Optional[Tuple[float, flo
 ## Formeln aus diesem Modul
 
 - [[Ausmitte an der Sohle]] · `ausmitte_schreiben`
+- [[Ausmitte, bezogen auf den Kern des Rechtecks]] · `kern_schreiben`
 - [[Bezogene Ausmitte am Rechteck]] · `kippen_schreiben`
 - [[Grenzausmitte des Kippens am Streifen]] · `kippen_schreiben`
 - [[Grenze nach (39)]] · `kippen_schreiben`
+- [[Kernweite am Streifen]] · `kern_schreiben`
+- [[Rand des Kerns]] · `kern_schreiben`
 - [[Wirksame Breite der Sohle]] · `wirksam_schreiben`
 - [[Wirksame Länge der Sohle]] · `wirksam_schreiben`

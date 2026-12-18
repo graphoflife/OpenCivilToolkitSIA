@@ -445,4 +445,33 @@ SAETZE: Dict[str, str] = {
             "[Widerstand:pl] per metro."),
     "Streifen, senkrecht zum Schnitt unendlich lang.":
         "[Fundament:Sg] nastriforme, infinitamente lunga perpendicolare [Schnitt:al].",
+    (
+        "Auf der Schräge wird weiter geschnitten: im Schnitt kurze Striche an ihr, im Grundriss "
+        "zart die weiteren Nachweisschnitte."):
+        (
+            "Sulla parte inclinata si verificano altre [Schnitt:pl]: [Schnitt:nel] brevi tratti su"
+            " di essa, [Grundriss:nel] a tratto sottile le altre [Nachweisschnitt:pl]."),
+    (
+        "Gestrichelt die Schnitte der Biegung, strichpunktiert die der Querkraft; die Pressung mit"
+        " dem Gewicht von Fundament und Auflast."):
+        (
+            "Tratteggiate [Schnitt:i] per [Biegung:il], a tratto e punto quelle per "
+            "[Querkraft:il]; la pressione con il peso [Fundament:del] e [Auflast:del]."),
+    "Im Grundriss die Nachweisschnitte des Durchstanzens, der erste d_v/2 um die Stütze.":
+        (
+            "[Grundriss:Nel] [Nachweisschnitt:i] [Durchstanzen:del], la prima a d_v/2 attorno "
+            "[Stütze:al]."),
+    "In der Bodenplatte ihr Schnitt, 0.5·d_v innerhalb der Vertiefung, wo die Platte einspringt.":
+        (
+            "Nella platea la sua [Nachweisschnitt:sg], 0.5·d_v all’interno dell’ispessimento, dove"
+            " la platea rientra."),
+    "Streifen, senkrecht zum Schnitt unendlich lang: Kräfte und Pressung je Meter.":
+        (
+            "[Fundament:Sg] continua, infinitamente lunga perpendicolarmente [Schnitt:al]: forze e"
+            " pressione per metro."),
+    "{name}, {faktor}: {N} – die Resultierende liegt nicht innerhalb der Sohle, keine Pressung.":
+        (
+            "{name}, {faktor}: {N} – la risultante non sta all’interno [Fundamentsohle:del], "
+            "nessuna pressione."),
+    "{name}, {faktor}: {N}, {sigma}": "{name}, {faktor}: {N}, {sigma}",
 }

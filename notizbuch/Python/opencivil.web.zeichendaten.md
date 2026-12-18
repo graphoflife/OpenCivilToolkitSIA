@@ -1,5 +1,5 @@
 ---
-erzeugt: 1df8dc5dc7ac
+erzeugt: edaf53ffd1eb
 art: modul
 tags: [modul]
 ---
@@ -180,6 +180,7 @@ widerspricht, etwa ein Beton als Wasser.
 - [[opencivil.web.erdbebendaten]]
 - [[opencivil.web.erddruckdaten]]
 - [[opencivil.web.fachwerkdaten]]
+- [[opencivil.web.fundamentdaten]]
 - [[opencivil.web.grundbruchdaten]]
 - [[opencivil.web.mauerwerkdaten]]
 - [[opencivil.web.pfahldaten]]

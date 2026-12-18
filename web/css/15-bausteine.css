@@ -263,6 +263,22 @@ input[readonly], input:disabled, select:disabled {
   border-color: var(--sandbox); color: var(--sandbox-tief);
 }
 
+/* Über einem gebundenen Eintrag (apps.js): woher er kommt, ein Knopf dorthin
+   und einer für eine freie Kopie. Seine Eingaben und Fenster zeigen, ändern
+   aber nicht: Felder und Schalter nehmen keinen Klick, die Kacheln öffnen
+   ihr Fenster weiter. */
+.hinweis-gebunden {
+  display: flex; align-items: center; gap: 6px 12px; flex-wrap: wrap;
+}
+.hinweis-gebunden > span:first-child { flex: 1 1 260px; }
+.hinweis-knoepfe { display: inline-flex; gap: 6px; flex-wrap: wrap; margin-left: auto; }
+.hinweis-gebunden .knopf { padding: 4px 12px; font-weight: 500; }
+.ist-gebunden :is(input, textarea, select, .schalter, .knopf-anfuegen, .weg, .fall-schalter) {
+  pointer-events: none;
+}
+.ist-gebunden :is(input, textarea, select, .schalter) { opacity: .7; }
+.gebundene-knoepfe { display: flex; flex-direction: column; align-items: flex-start; gap: 4px; margin-top: 6px; }
+
 /* ---------------------------------------------------------------- Hilfe -- */
 
 /* Fragezeichen mit Erklärung. Die Blase hängt am Zeichen und erscheint beim

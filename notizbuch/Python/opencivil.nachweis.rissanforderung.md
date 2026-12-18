@@ -1,5 +1,5 @@
 ---
-erzeugt: 66ee5216a13b
+erzeugt: e6031796abb6
 art: modul
 tags: [modul]
 ---
@@ -80,4 +80,5 @@ Ob der Nachweis gegen Fliessen unter haeufiger Einwirkung verlangt ist (Tabelle 
 - [[opencivil.nachweis.spannungsgrenzen]]
 - [[opencivil.nachweis.stabgrenzen]]
 - [[opencivil.projekt.eintraege]]
+- [[opencivil.projekt.fundament]]
 - [[opencivil.web.katalogdaten]]

@@ -30,7 +30,7 @@ import { appVon } from './apps.js';
 import { ARTEN } from './arten.js';
 import { aufzaehlen, t } from './sprache.js';
 import {
-  aendern, eintragVon, inSandbox, namensraum, zustand,
+  aendern, eintragVon, gebundeneIn, inSandbox, namensraum, zeigen, zustand,
 } from './zustand.js';
 
 // ===========================================================================
@@ -372,7 +372,9 @@ function abschnitte(bloecke) {
  * sie in Zusammenfassung und Diagrammen einfach.
  */
 function bauteileDer(loesung, raum, arten = ARTEN) {
-  return arten.flatMap((a) => (zustand.projekt[a.liste] || []).map(({ kennung }) => ({
+  // Hinter den eigenen, was ein Fundament an die Art bindet: es steht im Bericht wie sie.
+  const eintraege = (a) => [...(zustand.projekt[a.liste] || []), ...gebundeneIn(a.liste)];
+  return arten.flatMap((a) => eintraege(a).map(({ kennung }) => ({
     art: a, kennung,
     eintrag: loesung.zuordnung?.[a.liste]?.[kennung],
     unfertig: loesung.unfertige?.[a.liste]?.[kennung],
@@ -422,7 +424,7 @@ function zusammenfassung(loesung, verfolgen) {
       titel: t('Zusammenfassung – {name}', { name: (eintrag || unfertig).name }),
     }, unfertig ? unfertigKarten(unfertig) : [
       ...(art.nachweise ? [] : appVon(art.art).uebersicht(kennung)),
-      ...(karten[kennung] || []).map((k) => karteZeichnen(k, verfolgen)),
+      ...(karten[kennung] || []).map((k) => karteZeichnen(k, verfolgen, kennung)),
     ])),
     lueckenPanel(luecken(loesung, raum)),
   ]);
@@ -437,10 +439,10 @@ function zusammenfassung(loesung, verfolgen) {
  * fürs Auge, einmal für den Kopierknopf. Bis 2026-12-11 legte die Seite die
  * Karten selbst, aus fünf Teilen der Antwort.
  */
-function karteZeichnen(k, verfolgen) {
+function karteZeichnen(k, verfolgen, kennung) {
   const bloecke = k.bloecke.map((b) => {
     if (b.art === 'gleichung') return gleichungBlock({ ...b, titel: '' });
-    return k.augen.length ? augenblock(b, k, verfolgen) : tabellenBlock({ ...b, titel: '' });
+    return k.augen.length ? augenblock(b, k, verfolgen, kennung) : tabellenBlock({ ...b, titel: '' });
   });
   return karte(k.titel, [...bloecke, ...k.saetze.map(satzZeichnen).filter(Boolean)], {
     // Eine Gleichung über der Tabelle steht links, wie eine Zeile Text.
@@ -472,9 +474,9 @@ function satzZeichnen({ text, art }) {
  * Eine Tabelle mit einem Auge je Zeile und den Kopierknöpfen darunter: die
  * Nachweise eines Bauteils, seine Kennzahlen, sein Schubfluss.
  */
-function augenblock(tabelle, k, verfolgen) {
+function augenblock(tabelle, k, verfolgen, kennung) {
   return el('div.tabelle-block', {}, [
-    el('div.tabelle-huelle', {}, [augentabelle(tabelle, k, verfolgen)]),
+    el('div.tabelle-huelle', {}, [augentabelle(tabelle, k, verfolgen, kennung)]),
     werkzeugleiste(tabelle),
   ]);
 }
@@ -493,8 +495,12 @@ function augenblock(tabelle, k, verfolgen) {
  * Nachweis oder dieser Wert in der Herleitung. Nur eine Zeile mit Urteil
  * bekommt die Farbe ihres Stands, grau, wenn er sich nicht führen liess;
  * eine Kennzahl hat keinen.
+ *
+ * Gehört ein Nachweis einem anderen Eintrag als dem der Karte (`kennung`)
+ * -- beim Fundament Grundbruch, Gleiten und Setzung, beim gebundenen
+ * Grundbruch das Kippen des Fundaments --, führt ↗ neben dem Auge zu ihm.
  */
-function augentabelle(tabelle, k, verfolgen) {
+function augentabelle(tabelle, k, verfolgen, kennung) {
   const [oben, unten] = k.stapel_spalten;
   const zelle = (inhalte, art, i) => {
     // Links oder rechts sagt der Kern -- dieselbe Ausrichtung, die auch das
@@ -514,6 +520,14 @@ function augentabelle(tabelle, k, verfolgen) {
     return [zelle(i === oben ? [inhalt, zellen[unten]] : [inhalt], art, i)];
   });
 
+  const sprung = (a) => {
+    const andere = String(a.ziel).split('.')[1];
+    const ziel = andere !== kennung ? eintragVon(andere) : null;
+    return ziel ? el('button.auge.sprung', {
+      type: 'button', text: '↗', title: t('Zu «{name}»', { name: ziel.name }),
+      on: { click: () => zeigen(andere) },
+    }) : null;
+  };
   const auge = (a) => {
     // Ein Urteil zeigt genau seinen Nachweis, eine Kennzahl die Herleitung ihres Werts.
     const titel = a.stand ? t('Spezifischen Nachweis zeigen') : t('Herleitung dieses Werts zeigen');
@@ -522,7 +536,7 @@ function augentabelle(tabelle, k, verfolgen) {
       'aria-label': t('{wort}: {wert}', { wort: titel, wert: a.bezeichnung }),
       class: zustand.verfolgung?.ziel === a.ziel ? 'ist-an' : '',
       on: { click: () => verfolgen(a.ziel, a.bezeichnung) },
-    }, [augenbild()])]);
+    }, [augenbild()]), sprung(a)]);
   };
 
   return el('table.augen-tabelle', {}, [

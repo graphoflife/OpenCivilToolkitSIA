@@ -1,21 +1,47 @@
 ---
-erzeugt: 268d0103409f
+erzeugt: 97f7585f0e75
 art: formel
 tags: [formel]
 ---
 > [!warning] Normstelle fehlt noch
 > Sie kommt vom Benutzer und wird im Code eingetragen – von dort steht sie im Bericht und hier.
 
+*In der Herleitung: «Erfüllungsgrad»*
+
 $$
 \alpha_{eff,x} = \frac{M_{Rd}}{M_{Ed}}
+$$
+
+*In der Herleitung: «Erfüllungsgrad»*
+
+$$
+\alpha_{KW} = \frac{\eta_{K,gr}}{\eta_K}
+$$
+
+*In der Herleitung: «Erfüllungsgrad»*
+
+$$
+\alpha_{KF} = \frac{e_{gr}}{\left|e\right|}
+$$
+
+*In der Herleitung: «Erfüllungsgrad»*
+
+$$
+\alpha_{KW} = \frac{e_K}{\left|e\right|}
+$$
+
+*In der Herleitung: «Erfüllungsgrad»*
+
+$$
+\alpha_{eff,GL} = \frac{T_{Rd}}{T_{Ed}}
 $$
 
 ## Grössen
 
 | Zeichen | Bedeutung | Einheit | Woher |
 | --- | --- | --- | --- |
-| $M_{Rd}$ | Biegewiderstand dort | kNm | [[Widerstand bei festgehaltenem N_Ed]], [[Widerstand in der Richtung der Einwirkung]], Zwischenwert, [[Plastischer Biegewiderstand mit β]] |
-| $M_{Ed}$ | – | kNm | Zwischenwert |
+| $M_{Rd}$ | Biegewiderstand dort | kNm | [[Widerstand bei festgehaltenem N_Ed]], [[Widerstand in der Richtung der Einwirkung]], Zwischenwert, [[Plastischer Biegewiderstand mit β]], [[Biegewiderstand]] |
+| $M_{Ed}$ | – | kNm | Zwischenwert, [[Moment oben am Anschnitt]] |
 
 ## Beispiel
 
@@ -23,6 +49,30 @@ Mit den Zahlen aus dem Beispielprojekt:
 
 $$
 \alpha_{eff,x,\text{Feld}} = \frac{M_{Rd}}{M_{Ed}} = \frac{230.6\,\mathrm{kNm}}{100\,\mathrm{kNm}} = 2.31 \quad \Rightarrow \quad \text{erfüllt}
+$$
+
+Mit den Zahlen aus dem Prüfprojekt «Jeder Nachweis»:
+
+$$
+\alpha_{KW,\text{Quasi-ständig}} = \frac{\eta_{K,gr}}{\eta_K} = \infty \quad \Rightarrow \quad \text{erfüllt}
+$$
+
+Mit den Zahlen aus dem Prüfprojekt «Jeder Nachweis»:
+
+$$
+\alpha_{KF,\text{Tragsicherheit}} = \frac{e_{gr}}{\left|e\right|} = \infty \quad \Rightarrow \quad \text{erfüllt}
+$$
+
+Mit den Zahlen aus dem Prüfprojekt «Jeder Nachweis»:
+
+$$
+\alpha_{KW,\text{Quasi-ständig}} = \frac{e_K}{\left|e\right|} = \infty \quad \Rightarrow \quad \text{erfüllt}
+$$
+
+Mit den Zahlen aus dem Prüfprojekt «Jeder Nachweis»:
+
+$$
+\alpha_{eff,GL,\text{Tragsicherheit – ungünstig, γ\_G,sup}} = \frac{T_{Rd}}{T_{Ed}} = \infty \quad \Rightarrow \quad \text{erfüllt}
 $$
 
 ## Im Code
@@ -65,6 +115,19 @@ $$
 - [[Durchstanzen]]
 - [[Mauerwerk]]
 - [[Kippen]]
+- [[Resultierende im Kern]]
+- [[Steifigkeit]]
+- [[Biegung]]
+- [[Obere Bewehrung]]
+- [[Örtliche Pressung]]
+- [[Druckzonenhöhe]]
+- [[Mindestbewehrung gegen Risse]]
+- [[Stababstand]]
+- [[Querbewehrung]]
+- [[Überdeckung]]
+- [[Verankerung]]
+- [[Durchstanzen der Bodenplatte]]
+- [[Querkraft der Bodenplatte]]
 - [[Böschung]]
 
 <!-- Ab hier von Hand: bleibt beim Neuerzeugen erhalten -->
@@ -85,3 +148,11 @@ Richtung man misst:
 ein Fall vom Moment beherrscht, fällt der Grad bei festgehaltenem Moment
 gross aus: dort ist in Richtung der Normalkraft viel Platz. Das ist kein
 Fehler, sondern die Natur dieses Massstabs.
+
+Wo ein Nachweis die Lage der Resultierenden begrenzt statt einer Kraft,
+vergleicht der Grad Ausmitten: am Streifen die gerade noch zulässige mit
+der vorhandenen, beim Kippen $\alpha = e_{gr}/|e|$, beim Kern
+$\alpha = e_K/|e|$; am Rechteck bezogene Ausmitten, beim Kern die Summe
+$\eta_K = |e_x|/B_x + |e_y|/B_y$ gegen ihre Grenze,
+$\alpha = \eta_{K,gr}/\eta_K$ ([[Resultierende im Kern]]). Auch hier heisst
+1 gerade erfüllt.

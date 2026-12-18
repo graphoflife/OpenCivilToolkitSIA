@@ -195,6 +195,17 @@ def erddruecke(roh: Any) -> Tuple[Any, List[str]]:
     return roh, []
 
 
+def fundamente(roh: Any) -> Tuple[Any, List[str]]:
+    """
+    Der Uebergang zu den Fundamenten (2026-12-18): ein Projekt hat zwei neue
+    Listen, die Einzel- und die Streifenfundamente
+    (:mod:`opencivil.projekt.fundament`). Einer alten Datei fehlen sie, und
+    sie sind dann leer; was es gab, bleibt, wie es ist. Die Eintraege, die
+    ein Fundament bindet, stehen in keiner Datei: sie entstehen beim Rechnen.
+    """
+    return roh, []
+
+
 #: Die Uebergaenge, der erste von Datenfassung 0 nach 1.
 UEBERGAENGE: Tuple[Uebergang, ...] = (
     Uebergang(ohne_nummer),
@@ -203,6 +214,7 @@ UEBERGAENGE: Tuple[Uebergang, ...] = (
     Uebergang(boden_als_material, BODEN_VERBLEIB),
     Uebergang(streifen_und_momente),
     Uebergang(erddruecke),
+    Uebergang(fundamente),
 )
 
 #: Die Datenfassung von heute -- so viele Uebergaenge gibt es.

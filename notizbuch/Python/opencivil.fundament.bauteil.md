@@ -1,5 +1,5 @@
 ---
-erzeugt: 2da7c9018942
+erzeugt: 0a6786f947fd
 art: modul
 tags: [modul]
 ---
@@ -179,7 +179,7 @@ Die Bewehrung in m – siehe Dateikopf. `a_s` je Meter Breite, in m²/m.
 - `s: Dict[Richtung, float]`
 - `zuunterst: Richtung`
 - `c_u: float`
-- `c_s: float`
+- `c_R: float`
 - `oben: bool = False`
 - `phi_o: float = 0.0`
 - `s_o: float = 0.0`
@@ -378,7 +378,10 @@ class Betonfundament(Rechenobjekt)
 
 Ein Fundament aus Stahlbeton, fertig für das Rechenwerk – Einzel- oder
 Streifenfundament. `vorgaben` je Feld der Vorgaben seine Zahl, wie
-sie eingegeben ist; `kombinationen` die Lasten.
+sie eingegeben ist; `kombinationen` die Lasten. Mit `boden` kommt
+der Baugrund ([[opencivil.fundament.bauteil#Konstanten|BAUGRUND]], M_E) aus diesem Boden statt aus
+`vorgaben`: so rechnet die App mit dem Boden unter der Sohle
+([[opencivil.projekt.aufbau.fundament]]).
 
 - `STREIFEN = False`
 - `WAS = T('Einzelfundament')`
@@ -476,6 +479,7 @@ Ein Streifenfundament unter einer Wand, je Meter.
 - `BETON = ('f_ck', 'f_ctm', 'f_cd', 'tau_cd', 'E_cm', 'rho_sb')` – Die Kennwerte, die das Fundament von seinen Baustoffen liest.
 - `STAHL = ('f_yd', 'f_yk', 'E_s')`
 - `FAKTOREN = {Kombinationsart.TRAGSICHERHEIT: (Lastfaktor.SUP, Lastfaktor.INF, Las…` – Mit welchen Beiwerten das Gewicht je Art der Kombination an der Sohle steht.
+- `BAUGRUND = Gruppe(T('Baugrund'), _baugrund)` – Der Baugrund unter der Sohle: M_E, für die Steifigkeit. In der App kommt die Zahl aus dem Boden der Schicht unter der Sohle, nicht aus einem Feld ([[opencivil.projekt.fundament]]) – darum für sich.
 - `VORGABEN_EINZEL = (Gruppe(T('Form'), lambda form, seiten: _form(form, seiten, False), n…` – Die Vorgaben des Einzelfundaments, je Kasten der Herleitung und Karte der Maske.
 - `VORGABEN_STREIFEN = (Gruppe(T('Form'), lambda form, seiten: _form(form, seiten, True), na…` – Die Vorgaben des Streifenfundaments, je Meter.
 - `EINHEITEN_DER_LASTEN = {False: (KN, KNM), True: (KN_PRO_M, KNM_PRO_M)}` – Die Einheiten der Lasten je Art: beim Streifen je Meter.
@@ -493,6 +497,7 @@ Ein Streifenfundament unter einer Wand, je Meter.
 - [[opencivil.fundament.geometrie]]
 - [[opencivil.fundament.herleitung]]
 - [[opencivil.fundament.pressung]]
+- [[opencivil.geotechnik.boden]]
 - [[opencivil.material.basis]]
 - [[opencivil.nachweis.rissanforderung]]
 - [[opencivil.nachweis.ueberdeckung]]
@@ -507,3 +512,9 @@ Ein Streifenfundament unter einer Wand, je Meter.
 - [[opencivil.fundament.gemeinsam]]
 - [[opencivil.fundament.herleitung]]
 - [[opencivil.fundament.nachweise]]
+- [[opencivil.fundament.uebersicht]]
+- [[opencivil.projekt.aufbau.fundament]]
+- [[opencivil.projekt.beispiele_fundament]]
+- [[opencivil.projekt.fundament]]
+- [[opencivil.web.fundamentdaten]]
+- [[opencivil.web.katalogdaten]]

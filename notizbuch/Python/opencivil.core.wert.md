@@ -1,5 +1,5 @@
 ---
-erzeugt: f4b20fcd6d12
+erzeugt: 666f08c1f524
 art: modul
 tags: [modul]
 ---
@@ -336,6 +336,7 @@ def beschreibung(self) -> str
 - [[opencivil.fundament.gemeinsam]]
 - [[opencivil.fundament.herleitung]]
 - [[opencivil.fundament.querkraft]]
+- [[opencivil.fundament.uebersicht]]
 - [[opencivil.geotechnik.ausmitte]]
 - [[opencivil.geotechnik.boden]]
 - [[opencivil.geotechnik.fundament]]

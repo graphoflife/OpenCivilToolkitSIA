@@ -1,5 +1,5 @@
 ---
-erzeugt: 3220ac1e760b
+erzeugt: f5bbc5ef9aa5
 art: modul
 tags: [modul]
 ---
@@ -133,5 +133,6 @@ aendern muss man ihn dort – oder das Verhalten.
 - [[opencivil.projekt.aufbau.kern]]
 - [[opencivil.projekt.beispiele_boeschung]]
 - [[opencivil.projekt.boden]]
+- [[opencivil.projekt.fundament]]
 - [[opencivil.projekt.grundbruch]]
 - [[opencivil.web.katalogdaten]]

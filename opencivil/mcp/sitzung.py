@@ -184,12 +184,17 @@ class Sitzung:
         """
         Ein Eintrag des gewaehlten Projekts, nach seinem Namen oder seiner
         Kennung -- mit ``app`` nur in deren Liste. Heissen mehrere so, etwa
-        die Sandboxen, sagt der Fehler, welche.
+        die Sandboxen, sagt der Fehler, welche. Einen Eintrag, den ein
+        Fundament bindet, findet er, wo kein anderer so heisst -- an keiner
+        Stelle seiner Liste (``stelle`` −1), so, wie das Fundament ihn heute
+        bindet.
         """
         projekt = self.projekt
         listen = [liste_von(app)] if app else list(LISTEN)
         treffer = [Fund(liste, i, e) for liste in listen for i, e in enumerate(getattr(projekt, liste))
                    if eintrag in (e.kennung, name_von(e))]
+        if not treffer:
+            treffer = _gebunden_finden(projekt, eintrag, listen)
         if len(treffer) == 1:
             return treffer[0]
         if treffer:
@@ -238,6 +243,8 @@ class Sitzung:
         wieder (:func:`~opencivil.projekt.netz.von_hand`).
         """
         fund = self.finden(eintrag, app)
+        if fund.stelle < 0:
+            raise Werkzeugfehler(self.projekt.gebundene()[fund.eintrag.kennung].gehoert())
 
         def tun(projekt: Projekt) -> Any:
             alt = getattr(projekt, fund.liste)[fund.stelle]
@@ -287,6 +294,21 @@ def neues_projekt(namen: Iterable[str], sprache: str = "de") -> Projekt:
     projekt = Projekt.neu(naechster_name(Projekt.STAMM, namen, sprache=sprache))
     projekt.sandboxen_anlegen(sprache=sprache)
     return projekt
+
+
+def _gebunden_finden(projekt: Projekt, eintrag: str, listen: Iterable[str]) -> List[Fund]:
+    """Die gebundenen Eintraege der ``listen``, die ``eintrag`` heissen oder diese Kennung tragen."""
+    listen = set(listen)
+    treffer = []
+    for kennung, besitzer in projekt.gebundene().items():
+        bindung = besitzer.gebunden()[kennung]
+        if bindung.liste in listen and eintrag in (kennung, bindung.name):
+            try:
+                liste, gebunden = projekt.gebundener(kennung)
+            except ProjektFehler as fehler:
+                raise Werkzeugfehler(meldung_von(fehler)) from fehler
+            treffer.append(Fund(liste, -1, gebunden))
+    return treffer
 
 
 def liste_von(app: str) -> str:

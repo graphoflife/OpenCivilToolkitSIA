@@ -1,5 +1,5 @@
 ---
-erzeugt: a8a52fac83c0
+erzeugt: cf5fcda84d30
 art: modul
 tags: [modul]
 ---
@@ -102,3 +102,5 @@ Wo die Zahl steht: 5.2.2.5, dazu die Tabelle.
 
 - [[opencivil.fundament.bauteil]]
 - [[opencivil.fundament.konstruktiv]]
+- [[opencivil.projekt.fundament]]
+- [[opencivil.web.katalogdaten]]

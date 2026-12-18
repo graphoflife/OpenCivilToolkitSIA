@@ -1,5 +1,5 @@
 ---
-erzeugt: da94413c0aac
+erzeugt: f694b5ed0f6f
 art: modul
 tags: [modul]
 ---
@@ -199,3 +199,21 @@ def ein_teil(self, e, p, w, b, teil, vorweg) -> Fallausgang
 ## Gebraucht von
 
 - [[opencivil.fundament.nachweise]]
+
+## Formeln aus diesem Modul
+
+- [[Beginn der Verankerung]] · `Verankerung.ein_teil`
+- [[Beiwert der örtlichen Pressung]] · `OertlichePressung.ein_teil`
+- [[Erhöhte Druckfestigkeit]] · `OertlichePressung.ein_teil`
+- [[Gerade Länge der Verankerung]] · `Verankerung.ein_teil`
+- [[Grösster Stababstand]] · `Stababstand.ein_teil`
+- [[Kraft der Bewehrung]] · `Mindestbewehrung.ein_teil`
+- [[Lichter Abstand]] · `Verankerung.ein_teil`
+- [[Mindestens quer]] · `Querbewehrung.ein_teil`
+- [[Pressung unter der Stütze]] · `OertlichePressung.ein_teil`
+- [[Rissaktive Dicke]] · `Mindestbewehrung.ein_teil`
+- [[Risskraft]] · `Mindestbewehrung.ein_teil`
+- [[Rissmoment]] · `SproedesVersagen.ein_teil`
+- [[Seite der Verteilfläche]] · `OertlichePressung.ein_teil`
+- [[Überdeckung unter der Lage]] · `Verankerung.ein_teil`
+- [[Vorhandene Länge]] · `Verankerung.ein_teil`

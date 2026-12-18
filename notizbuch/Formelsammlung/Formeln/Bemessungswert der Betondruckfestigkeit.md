@@ -1,5 +1,5 @@
 ---
-erzeugt: 569ad4516c6d
+erzeugt: 65a8d21dc458
 art: formel
 tags: [formel]
 normstelle: "SIA 262:2025, 2.4.2.3, (2)"
@@ -33,7 +33,10 @@ $$
 - [[Beiwert der Parabel]]
 - [[Druckzonenhöhe aus dem Kräftegleichgewicht]]
 - [[Druckzonenhöhe im Stützstreifen]]
+- [[Erhöhte Druckfestigkeit]]
+- [[Gedrückte Fläche]]
 - [[Krümmungsbeiwert der Spannungs-Dehnungs-Beziehung]]
+- [[Tiefe des Spannungsblocks]]
 - [[Widerstand der Druckdiagonalen]]
 - [[Widerstand der Druckdiagonalen im Pfahl]]
 

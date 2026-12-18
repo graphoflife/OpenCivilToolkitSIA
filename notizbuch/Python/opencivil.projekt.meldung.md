@@ -1,5 +1,5 @@
 ---
-erzeugt: bffc27ce497f
+erzeugt: be6e682e19ae
 art: modul
 tags: [modul]
 ---
@@ -267,6 +267,7 @@ def _benannt(bezeichnung: str, name: Any, kennung: Any) -> Optional[str]
 - [[opencivil.projekt.aufbau.durchstanzen]]
 - [[opencivil.projekt.aufbau.erdbeben]]
 - [[opencivil.projekt.aufbau.erddruck]]
+- [[opencivil.projekt.aufbau.fundament]]
 - [[opencivil.projekt.aufbau.grundbruch]]
 - [[opencivil.projekt.aufbau.kern]]
 - [[opencivil.projekt.aufbau.mauerwerk]]
@@ -299,3 +300,4 @@ def _benannt(bezeichnung: str, name: Any, kennung: Any) -> Optional[str]
 - [[opencivil.projekt.uebergang_boden]]
 - [[opencivil.web.dienst]]
 - [[opencivil.web.fachwerkdaten]]
+- [[opencivil.web.fundamentdaten]]

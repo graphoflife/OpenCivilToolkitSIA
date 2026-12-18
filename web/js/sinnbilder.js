@@ -38,6 +38,7 @@ import { ZEICHEN as DURCHSTANZEN } from './sinnbilder_durchstanzen.js';
 import { ZEICHEN as ERDBEBEN } from './sinnbilder_erdbeben.js';
 import { ZEICHEN as ERDDRUCK } from './sinnbilder_erddruck.js';
 import { ZEICHEN as FACHWERKMODELL } from './sinnbilder_fachwerkmodell.js';
+import { ZEICHEN as FUNDAMENT } from './sinnbilder_fundament.js';
 import { ZEICHEN as GRUNDBRUCH } from './sinnbilder_grundbruch.js';
 import { ZEICHEN as MAUERWERK } from './sinnbilder_mauerwerk.js';
 import { ZEICHEN as PFAHL } from './sinnbilder_pfahl.js';
@@ -289,7 +290,7 @@ const ZEICHEN = {
  * meldet es: in JavaScript gälte sonst wortlos der zweite.
  */
 for (const tafel of [BALKENSYSTEM, BOESCHUNG, DECKE, DURCHSTANZEN, ERDBEBEN, ERDDRUCK, FACHWERKMODELL,
-  GRUNDBRUCH, MAUERWERK, PFAHL, PLATTE, QUERSCHNITTSANALYSE, SETZUNG]) {
+  FUNDAMENT, GRUNDBRUCH, MAUERWERK, PFAHL, PLATTE, QUERSCHNITTSANALYSE, SETZUNG]) {
   for (const [name, zeichen] of Object.entries(tafel)) {
     if (ZEICHEN[name]) throw new Error(`sinnbilder.js: das Zeichen «${name}» gibt es schon.`);
     ZEICHEN[name] = zeichen;

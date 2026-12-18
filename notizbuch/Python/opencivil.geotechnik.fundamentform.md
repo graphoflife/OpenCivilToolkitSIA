@@ -1,5 +1,5 @@
 ---
-erzeugt: 88841174b966
+erzeugt: f630054b2259
 art: modul
 tags: [modul]
 ---
@@ -88,6 +88,8 @@ statt kN. Was keine Kraft und kein Moment ist, bleibt.
 
 - [[opencivil.geotechnik.fundament]]
 - [[opencivil.geotechnik.setzung]]
+- [[opencivil.projekt.aufbau.fundament]]
+- [[opencivil.projekt.fundament]]
 - [[opencivil.projekt.grundbruch]]
 - [[opencivil.projekt.setzung]]
 - [[opencivil.web.katalogdaten]]

@@ -1,5 +1,5 @@
 ---
-erzeugt: 99cd20236492
+erzeugt: d03804392b91
 art: modul
 tags: [modul]
 ---
@@ -75,6 +75,7 @@ def rechne(self, e: Eingaben, p: Protokoll) -> Mapping[str, Groesse]
 ## Gebraucht von
 
 - [[opencivil.erddruck.werk]]
+- [[opencivil.fundament.bauteil]]
 - [[opencivil.geotechnik.fundament]]
 - [[opencivil.geotechnik.setzung]]
 - [[opencivil.pfahl.pfahl]]

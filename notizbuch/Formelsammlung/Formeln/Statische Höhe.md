@@ -1,5 +1,5 @@
 ---
-erzeugt: 173d67551fff
+erzeugt: 69cd441d753b
 art: formel
 tags: [formel]
 ---
@@ -18,6 +18,18 @@ $$
 d_{3,x} = h - z_{3,x}
 $$
 
+*In der Herleitung: «Statische Höhe, die Lage zuunterst»*
+
+$$
+d_x = h - c_u - \frac{\varnothing_x}{2}
+$$
+
+*In der Herleitung: «Statische Höhe, die Lage über der anderen»*
+
+$$
+d_y = h - c_u - \varnothing_x - \frac{\varnothing_y}{2}
+$$
+
 ## Grössen
 
 | Zeichen | Bedeutung | Einheit | Woher |
@@ -25,6 +37,9 @@ $$
 | $z_{2,x}$ | – | mm | Zwischenwert, [[Schwerpunkt der zusammengefassten Lage]] |
 | $h$ | Plattendicke | mm | Zwischenwert, Vorgabe |
 | $z_{3,x}$ | – | mm | Zwischenwert |
+| $c_u$ | Überdeckung unten | mm | Vorgabe |
+| $\varnothing_x$ | Durchmesser der Bewehrung unten in x | mm | Vorgabe |
+| $\varnothing_y$ | Durchmesser der Bewehrung unten in y | mm | Vorgabe |
 
 ## Beispiel
 
@@ -40,6 +55,18 @@ $$
 d_{3,x} = h - z_{3,x} = 300\,\mathrm{mm} - 53\,\mathrm{mm} = 247\,\mathrm{mm}
 $$
 
+Mit den Zahlen aus dem Prüfprojekt «Jeder Nachweis»:
+
+$$
+d_x = h - c_u - \frac{\varnothing_x}{2} = 0.6\,\mathrm{m} - 50\,\mathrm{mm} - \frac{16\,\mathrm{mm}}{2} = 542\,\mathrm{mm}
+$$
+
+Mit den Zahlen aus dem Prüfprojekt «Jeder Nachweis»:
+
+$$
+d_y = h - c_u - \varnothing_x - \frac{\varnothing_y}{2} = 0.6\,\mathrm{m} - 50\,\mathrm{mm} - 16\,\mathrm{mm} - \frac{16\,\mathrm{mm}}{2} = 526\,\mathrm{mm}
+$$
+
 ## Gebraucht von
 
 - [[Beiwert für den Querkraftwiderstand]]
@@ -51,6 +78,7 @@ $$
 - [[Momentengleichgewicht um die halbe Höhe]]
 - [[Momentenwiderstand bei reiner Biegung]]
 - [[Nulllinie des gerissenen Querschnitts]]
+- [[Querkraftwiderstand je Meter Breite]]
 - [[Vergrösserungsfaktor der Durchbiegung]]
 - [[Widerstand der Bügel]]
 - [[Widerstand der Druckdiagonalen]]
@@ -59,6 +87,7 @@ $$
 
 ## Im Code
 
+- [[opencivil.fundament.gemeinsam#d_schreiben|d_schreiben]]
 - [[opencivil.querschnitt.lagenaufbau#protokoll_statische_hoehe|protokoll_statische_hoehe]]
 
 ## Themen
@@ -69,6 +98,10 @@ $$
 - [[Querkraft]]
 - [[Duktilität]]
 - [[Zwängung auf Biegung]]
+- [[Biegung]]
+- [[Druckzonenhöhe]]
+- [[Sprödes Versagen]]
+- [[Verankerung]]
 
 <!-- Ab hier von Hand: bleibt beim Neuerzeugen erhalten -->
 
@@ -86,3 +119,8 @@ der gezogenen und der Gegenseite, auf dieses $d$ (SIA 262, 4.4.3.2.5).
 
 $d$ steckt in fast jedem Widerstand: im Momentenwiderstand, im
 Bewehrungsgehalt, in der Querkraft und in der Duktilität.
+
+Im Fundament liegen die beiden unteren Lagen übereinander: die in x
+zuunterst, $d_x = h - c_u - \varnothing_x/2$, die in y auf ihr,
+$d_y = h - c_u - \varnothing_x - \varnothing_y/2$. Beim Streifen ist x
+quer zur Wand: die Stäbe, die tragen, liegen zuunterst.

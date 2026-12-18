@@ -1,5 +1,5 @@
 ---
-erzeugt: 9417044ab695
+erzeugt: 9f8b7e694e65
 art: modul
 tags: [modul]
 ---
@@ -211,5 +211,6 @@ Wie eine Stellung im Katalog heisst: ihr Wert – ja und nein wie in JavaScript.
 - [[opencivil.mauerwerk.werk]]
 - [[opencivil.pfahl.pfahl]]
 - [[opencivil.projekt.eintraege]]
+- [[opencivil.projekt.fundament]]
 - [[opencivil.projekt.qa_lastfaelle]]
 - [[opencivil.projekt.stabilitaet]]

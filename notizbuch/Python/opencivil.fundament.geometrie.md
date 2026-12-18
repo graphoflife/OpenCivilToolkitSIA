@@ -1,5 +1,5 @@
 ---
-erzeugt: 9bbecb903a6e
+erzeugt: d7bd994f9402
 art: modul
 tags: [modul]
 ---
@@ -534,9 +534,11 @@ Kern nie mit einer unmöglichen Form rechnet.
 - [[opencivil.fundament.baugrund]]
 - [[opencivil.fundament.bauteil]]
 - [[opencivil.fundament.biegung]]
-- [[opencivil.fundament.durchstanzen]]
 - [[opencivil.fundament.gemeinsam]]
 - [[opencivil.fundament.herleitung]]
 - [[opencivil.fundament.konstruktiv]]
 - [[opencivil.fundament.nachweise]]
 - [[opencivil.fundament.schnitte]]
+- [[opencivil.projekt.fundament]]
+- [[opencivil.web.fundamentdaten]]
+- [[opencivil.web.katalogdaten]]

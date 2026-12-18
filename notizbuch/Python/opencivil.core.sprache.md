@@ -1,5 +1,5 @@
 ---
-erzeugt: ca54ea8743bd
+erzeugt: 57b81b3bdb00
 art: modul
 tags: [modul]
 ---
@@ -184,6 +184,7 @@ Setzt die Sprache einer Ausgabe, die keine nennt ([[opencivil.core.sprache#vorga
 - [[opencivil.fundament.konstruktiv]]
 - [[opencivil.fundament.nachweise]]
 - [[opencivil.fundament.querkraft]]
+- [[opencivil.fundament.uebersicht]]
 - [[opencivil.geotechnik.ausmitte]]
 - [[opencivil.geotechnik.boden]]
 - [[opencivil.geotechnik.erddruck]]
@@ -313,6 +314,7 @@ Setzt die Sprache einer Ausgabe, die keine nennt ([[opencivil.core.sprache#vorga
 - [[opencivil.projekt.aufbau.erdbeben]]
 - [[opencivil.projekt.aufbau.erddruck]]
 - [[opencivil.projekt.aufbau.faelle]]
+- [[opencivil.projekt.aufbau.fundament]]
 - [[opencivil.projekt.aufbau.grundbruch]]
 - [[opencivil.projekt.aufbau.kern]]
 - [[opencivil.projekt.aufbau.mauerwerk]]
@@ -329,6 +331,7 @@ Setzt die Sprache einer Ausgabe, die keine nennt ([[opencivil.core.sprache#vorga
 - [[opencivil.projekt.beispiele]]
 - [[opencivil.projekt.beispiele_boeschung]]
 - [[opencivil.projekt.beispiele_einfach]]
+- [[opencivil.projekt.beispiele_fundament]]
 - [[opencivil.projekt.beispielsammlung]]
 - [[opencivil.projekt.blechdecken]]
 - [[opencivil.projekt.boden]]
@@ -343,6 +346,7 @@ Setzt die Sprache einer Ausgabe, die keine nennt ([[opencivil.core.sprache#vorga
 - [[opencivil.projekt.fachwerkmodell]]
 - [[opencivil.projekt.faelle]]
 - [[opencivil.projekt.fallnamen]]
+- [[opencivil.projekt.fundament]]
 - [[opencivil.projekt.grundbruch]]
 - [[opencivil.projekt.lesen]]
 - [[opencivil.projekt.mappe]]
@@ -427,6 +431,7 @@ Setzt die Sprache einer Ausgabe, die keine nennt ([[opencivil.core.sprache#vorga
 - [[opencivil.web.erdbebendaten]]
 - [[opencivil.web.erddruckdaten]]
 - [[opencivil.web.fachwerkdaten]]
+- [[opencivil.web.fundamentdaten]]
 - [[opencivil.web.grundbruchdaten]]
 - [[opencivil.web.katalogdaten]]
 - [[opencivil.web.loesungsdaten]]

@@ -458,4 +458,34 @@ SAETZE: Dict[str, str] = {
         "Excentrée de {e_b} et {e_L} : [Berechnung:sg] sur {b} et {L}, où [Last:le] est centrée.",
     "Ausmittig um {e_b}: gerechnet auf {b}, wo die Last mittig steht.":
         "Excentrée de {e_b} : [Berechnung:sg] sur {b}, où [Last:le] est centrée.",
+    (
+        "Auf der Schräge wird weiter geschnitten: im Schnitt kurze Striche an ihr, im Grundriss "
+        "zart die weiteren Nachweisschnitte."):
+        (
+            "Sur la partie inclinée, d’autres [Schnitt:pl] sont vérifiées : dans [Schnitt:le], de "
+            "courts traits sur celle-ci ; dans [Grundriss:le], en trait fin, les autres "
+            "[Nachweisschnitt:pl]."),
+    (
+        "Gestrichelt die Schnitte der Biegung, strichpunktiert die der Querkraft; die Pressung mit"
+        " dem Gewicht von Fundament und Auflast."):
+        (
+            "En tirets, [Schnitt:les] de [Biegung:sg], en trait mixte, celles [Querkraft:du] ; la "
+            "pression avec le poids [Fundament:du] et [Auflast:du]."),
+    "Im Grundriss die Nachweisschnitte des Durchstanzens, der erste d_v/2 um die Stütze.":
+        (
+            "Dans [Grundriss:le], [Nachweisschnitt:les] [Durchstanzen:du], la première à d_v/2 "
+            "autour [Stütze:du]."),
+    "In der Bodenplatte ihr Schnitt, 0.5·d_v innerhalb der Vertiefung, wo die Platte einspringt.":
+        (
+            "Dans le radier, sa [Nachweisschnitt:sg], 0.5·d_v à l’intérieur de la surépaisseur, là"
+            " où commence le radier, plus mince."),
+    "Streifen, senkrecht zum Schnitt unendlich lang: Kräfte und Pressung je Meter.":
+        (
+            "[Fundament:Sg] filante, infiniment longue perpendiculairement à [Schnitt:le] : forces"
+            " et pression par mètre."),
+    "{name}, {faktor}: {N} – die Resultierende liegt nicht innerhalb der Sohle, keine Pressung.":
+        (
+            "{name}, {faktor} : {N} – la résultante ne se trouve pas à l’intérieur de "
+            "[Fundamentsohle:le], pas de pression."),
+    "{name}, {faktor}: {N}, {sigma}": "{name}, {faktor} : {N}, {sigma}",
 }

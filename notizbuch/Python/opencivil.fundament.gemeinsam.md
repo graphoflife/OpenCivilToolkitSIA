@@ -1,5 +1,5 @@
 ---
-erzeugt: c8b41e71b49b
+erzeugt: 6f2d23147663
 art: modul
 tags: [modul]
 ---
@@ -200,6 +200,14 @@ def ohne_last(fall: Lastfall) -> Optional[Fallausgang]
 
 Was die Platte neben der Vertiefung sagt, wo die Stütze nicht drückt.
 
+### d_der_platte
+
+```python
+def d_der_platte(h_P: float, c_u: float, phi_P: float) -> float
+```
+
+d der Bodenplatte bis zur Mitte ihrer beiden unteren Lagen, in m – auch für die Zeichnung.
+
 ### d_platte_schreiben
 
 ```python
@@ -241,3 +249,18 @@ d der Platte bis zur Mitte ihrer beiden unteren Lagen.
 - [[opencivil.fundament.konstruktiv]]
 - [[opencivil.fundament.nachweise]]
 - [[opencivil.fundament.querkraft]]
+- [[opencivil.web.fundamentdaten]]
+
+## Formeln aus diesem Modul
+
+- [[Bewehrung je Meter]] · `bewehrung_je_meter`
+- [[Bewehrung über die Breite]] · `biegewiderstand_schreiben`
+- [[Biegewiderstand]] · `biegewiderstand_schreiben`
+- [[Druckzonenhöhe aus dem Spannungsblock]] · `biegewiderstand_schreiben`
+- [[Gedrückte Fläche]] · `biegewiderstand_schreiben`
+- [[Innerer Hebelarm]] · `biegewiderstand_schreiben`
+- [[Mittlere statische Höhe]] · `d_mittel_schreiben`
+- [[Statische Höhe]] · `d_schreiben`
+- [[Statische Höhe der Bodenplatte]] · `d_platte_schreiben`
+- [[Tiefe des Spannungsblocks]] · `biegewiderstand_schreiben`
+- [[Zugkraft der Bewehrung]] · `biegewiderstand_schreiben`

@@ -60,6 +60,7 @@ from opencivil.projekt.blechdecken import BlechdeckeEintrag
 from opencivil.projekt.boden import MitSchichten
 from opencivil.projekt.faelle import MitFaellen
 from opencivil.projekt.felder import art_von, typen_der_felder
+from opencivil.projekt.fundament import Fundamenteintrag
 from opencivil.projekt.lesen import inhalt_pruefen, widersprueche
 from opencivil.projekt.meldung import ort, ort_von
 from opencivil.projekt.staebe import MitStabnetz, MitStaeben
@@ -205,9 +206,15 @@ def kombination_anlegen(projekt: Projekt, kennung: str, sprache: Sprache = "de"
                         ) -> Dict[str, Any]:
     """
     «+ Kombination» am Bauteil ``kennung``
-    (:meth:`~opencivil.projekt.faelle.MitFaellen.kombination_anlegen`).
+    (:meth:`~opencivil.projekt.faelle.MitFaellen.kombination_anlegen`) --
+    auch an einem Fundament, das keine Lastfaelle hat, nur Kombinationen
+    (:meth:`~opencivil.projekt.fundament.Fundamenteintrag.kombination_anlegen`).
     """
-    _mit_faellen(projekt, kennung).kombination_anlegen(sprache)
+    eintrag = projekt.bauteil(kennung)
+    if isinstance(eintrag, Fundamenteintrag):
+        eintrag.kombination_anlegen(sprache)
+    else:
+        _mit_faellen(projekt, kennung).kombination_anlegen(sprache)
     return _danach(projekt, kennung)
 
 
@@ -248,8 +255,11 @@ def _mit_faellen(projekt: Projekt, kennung: str) -> MitFaellen:
 def _danach(projekt: Projekt, kennung: str) -> Dict[str, Any]:
     """
     Das Projekt nach einer Tat -- ganz, mit den Zaehlern seiner Kennungen --
-    und welcher Eintrag danach gewaehlt ist, leer: keiner.
+    und welcher Eintrag danach gewaehlt ist, leer: keiner. Bekam ein
+    Fundament eine Kombination, bekommt ihre Setzung hier ihre Kennung
+    (:meth:`~opencivil.projekt.projekt.Projekt.gebundene_vergeben`).
     """
+    projekt.gebundene_vergeben()
     return {"projekt": projekt.als_dict(), "kennung": kennung}
 
 
@@ -309,6 +319,7 @@ def rechnen(projekt: Projekt, ziele: Sequence[str] = (), sprache: Sprache = "de"
         loesung = lauf.aufbau.werk.loese(*ziele)
         return {**loesungsdaten.loesung_dict(loesung, sprache=sprache),
                 "warnungen": loesungsdaten.warnungen(lauf.aufbau),
+                "gebunden": loesungsdaten.gebunden(lauf.aufbau),
                 "kurzform": loesungsdaten.kurzform_liste(loesung.protokoll, list(ziele), sprache)}
 
     loesung = lauf.alles()

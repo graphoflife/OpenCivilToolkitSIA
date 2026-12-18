@@ -1,5 +1,5 @@
 ---
-erzeugt: d1ba611a546d
+erzeugt: 7bfc86893ee3
 art: modul
 tags: [modul]
 ---
@@ -229,6 +229,17 @@ N_Rd im Ansatz: am Streifen je Meter, ohne L.
 ```python
 def pruefe(self, e: Eingaben, p: Protokoll) -> Ausfuehrung
 ```
+
+#### Grundbruch._naechste_schicht
+
+```python
+def _naechste_schicht(self, p: Protokoll, H_gl: float) -> None
+```
+
+Reicht der Gleitkörper bis in einen anderen Boden unter der Sohle
+([[opencivil.geotechnik.fundament#Fundament|naechste_schicht]]),
+sagt es ein Hinweis: gerechnet ist allein mit dem Boden unter der
+Sohle (nach Vorgabe, nicht nachgeschlagen).
 
 #### Grundbruch._winkel_des_gleitkoerpers
 

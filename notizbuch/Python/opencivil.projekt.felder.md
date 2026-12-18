@@ -1,5 +1,5 @@
 ---
-erzeugt: 39e30ececf43
+erzeugt: 38c724102427
 art: modul
 tags: [modul]
 ---
@@ -284,6 +284,7 @@ Was fuer ein Feld es ist: `optional`, `liste`, `zuordnung`,
 - [[opencivil.projekt.aufbau.erdbeben]]
 - [[opencivil.projekt.aufbau.erddruck]]
 - [[opencivil.projekt.aufbau.fachwerkmodell]]
+- [[opencivil.projekt.aufbau.fundament]]
 - [[opencivil.projekt.aufbau.grundbruch]]
 - [[opencivil.projekt.aufbau.kern]]
 - [[opencivil.projekt.aufbau.mauerwerk]]
@@ -303,6 +304,7 @@ Was fuer ein Feld es ist: `optional`, `liste`, `zuordnung`,
 - [[opencivil.projekt.erddruck]]
 - [[opencivil.projekt.fachwerkmodell]]
 - [[opencivil.projekt.feldkatalog]]
+- [[opencivil.projekt.fundament]]
 - [[opencivil.projekt.grundbruch]]
 - [[opencivil.projekt.lesen]]
 - [[opencivil.projekt.materialfelder]]

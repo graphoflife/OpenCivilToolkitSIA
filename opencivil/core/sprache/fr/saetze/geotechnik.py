@@ -534,4 +534,14 @@ SAETZE: Dict[str, str] = {
             "profondeur : le livre ne dit pas lequel. Avec b, il est plus petit – du côté de la "
             "sécurité (par défaut, non vérifié dans [Norm:le])."),
     "Ausmitte der Last an der Sohle": "[Ausmitte:Sg] [Last:de] à [Fundamentsohle:le]",
+    (
+        "Der Gleitkörper reicht bis H_Gl = {H:.2f} m unter die Sohle, in den Boden «{name}», der "
+        "{tiefe:.2f} m unter ihr beginnt. Gerechnet ist allein mit dem Boden unter der Sohle (nach"
+        " Vorgabe, nicht nachgeschlagen): ist der andere weicher, liegt das auf der unsicheren "
+        "Seite."):
+        (
+            "[Gleitkörper:Le] atteint H_Gl = {H:.2f} m sous [Fundamentsohle:le], dans [Boden:le] "
+            "« {name} », qui commence {tiefe:.2f} m sous elle. On calcule uniquement avec "
+            "[Boden:le] sous [Fundamentsohle:le] (par défaut, non vérifié dans [Norm:le]) : si "
+            "l’autre est plus mou, on est du côté de l’insécurité."),
 }

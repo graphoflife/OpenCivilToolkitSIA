@@ -1,5 +1,5 @@
 ---
-erzeugt: c081e0419a00
+erzeugt: 0743db75a91e
 art: modul
 tags: [modul]
 ---
@@ -473,6 +473,7 @@ def abschliessen(self) -> Loesung
 - [[opencivil.web.erdbebendaten]]
 - [[opencivil.web.erddruckdaten]]
 - [[opencivil.web.fachwerkdaten]]
+- [[opencivil.web.fundamentdaten]]
 - [[opencivil.web.grundbruchdaten]]
 - [[opencivil.web.loesungsdaten]]
 - [[opencivil.web.mauerwerkdaten]]

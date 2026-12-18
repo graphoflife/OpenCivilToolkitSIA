@@ -1,5 +1,5 @@
 ---
-erzeugt: bf53248348a6
+erzeugt: 719c5365c6dd
 art: modul
 tags: [modul]
 ---
@@ -110,6 +110,8 @@ Eine Schicht unten anfügen – Dicke in m, der Boden als Kennung eines Material
 
 - [[opencivil.projekt]]
 - [[opencivil.projekt.aufbau]]
+- [[opencivil.projekt.aufbau.fundament]]
 - [[opencivil.projekt.aufbau.setzung]]
 - [[opencivil.projekt.baukasten]]
+- [[opencivil.projekt.fundament]]
 - [[opencivil.projekt.projekt]]

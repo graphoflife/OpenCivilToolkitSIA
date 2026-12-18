@@ -27,6 +27,7 @@ from opencivil.decke.schnitt import BALKENGROESSEN
 from opencivil.fachwerkmodell.verfahren import Verfahren
 from opencivil.projekt import beispiele_analysen as analysen
 from opencivil.projekt import beispiele_boeschung as boeschung
+from opencivil.projekt import beispiele_fundament
 from opencivil.projekt import beispiele_mauerwerk as mauerwerk
 from opencivil.projekt import beispiele_verbund as verbund
 from opencivil.projekt.balkensystem import DIAGRAMMGROESSEN
@@ -367,6 +368,9 @@ def pruefprojekt() -> Projekt:
     p.querschnittsanalysen.append(verbund.rohr(p.freie_kennung("a")))
     p.querschnittsanalysen.append(verbund.blechdecke(p.freie_kennung("a")))
     p.querschnittsanalysen.append(verbund.hinterschnittene_blechdecke(p.freie_kennung("a")))
+    # Die Fundamente ganz zuletzt, mit ihren eigenen Böden: so behält jedes
+    # Material davor seine Kennung.
+    beispiele_fundament.fundamente(p)
     return p
 
 

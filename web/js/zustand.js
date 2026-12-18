@@ -11,6 +11,8 @@
  * nachgerechnet.
  */
 
+import { ARTEN } from './arten.js';
+import { melden } from './dom.js';
 import { t } from './sprache.js';
 
 const zuhoerer = new Set();
@@ -366,34 +368,77 @@ export function ansichtVergessen(kennung) {
 /**
  * Der Eintrag mit dieser Kennung, in welcher Liste des Projekts er auch
  * steht -- oder null. Kennungen sind im Projekt eindeutig (`freie_kennung`
- * im Kern), darum braucht es den Namen der Liste nicht.
+ * im Kern), darum braucht es den Namen der Liste nicht. Auch ein
+ * gebundener Eintrag (`gebundenVon`): er steht in der Lösung.
  */
 export function eintragVon(kennung) {
   return fundort(kennung)?.eintrag ?? null;
 }
 
-/** Wo der Eintrag mit dieser Kennung steht: `{ liste, eintrag }` -- oder null. */
+/**
+ * Wo der Eintrag mit dieser Kennung steht: `{ liste, eintrag }` -- oder
+ * null. Ein gebundener steht in keiner Liste des Projekts, sondern in der
+ * letzten Lösung, mit dem, der ihn bindet: `{ liste, eintrag, von }`.
+ */
 function fundort(kennung) {
   for (const [liste, eintraege] of Object.entries(zustand.projekt || {})) {
     const eintrag = Array.isArray(eintraege) && eintraege.find((e) => e?.kennung === kennung);
     if (eintrag) return { liste, eintrag };
   }
-  return null;
+  return zustand.loesung?.gebunden?.[kennung] ?? null;
+}
+
+/** Die Liste des Projekts, in der der Eintrag steht -- beim gebundenen die seiner App. */
+export function listeVon(kennung) {
+  return fundort(kennung)?.liste ?? null;
+}
+
+/**
+ * Wer einen gebundenen Eintrag bindet -- ein Fundament seinen Grundbruch
+ * und seine Setzungen: `{ liste, kennung, name, marke, herkunft, gehoert }`,
+ * die drei Sätze aus dem Kern (`gebunden` in opencivil/web/loesungsdaten.py).
+ * Bei jedem anderen null. Gespeichert wird ein gebundener nie: er entsteht
+ * bei jeder Rechnung neu, darum kennt ihn nur die Lösung.
+ */
+export function gebundenVon(kennung) {
+  return zustand.loesung?.gebunden?.[kennung]?.von ?? null;
+}
+
+/**
+ * Wählt das Bauteil mit dieser Kennung in seiner App -- den Sprung von
+ * einem gebundenen Eintrag zu seinem Fundament und zurück (apps.js,
+ * baum.js, bericht.js, fundament.js).
+ */
+export function zeigen(kennung) {
+  const art = ARTEN.find((a) => a.liste === listeVon(kennung));
+  if (art) waehlen({ art: art.art, kennung });
+}
+
+/** Die gebundenen Einträge einer Liste, wie die letzte Lösung sie kennt -- hinter den eigenen. */
+export function gebundeneIn(liste) {
+  return Object.values(zustand.loesung?.gebunden ?? {})
+    .filter((g) => g.liste === liste).map((g) => g.eintrag);
 }
 
 /**
  * Ändert den Eintrag mit dieser Kennung -- der eine Weg, auf dem eine App
  * ihren Eintrag ändert. Gibt es ihn nicht mehr, etwa wenn ein verzögertes
  * Speichern erst nach dem Löschen kommt, geschieht nichts: weder abgelegt
- * noch gerechnet.
+ * noch gerechnet. Einen gebundenen ändert es nicht: es sagt, wo es geht,
+ * wie der Kern, und zeichnet neu -- was im Feld steht, gilt dann nicht.
  */
 export function eintragAendern(kennung, veraenderer) {
   if (vorgemerkt) {
     vorgemerkt.push({ kennung, veraenderer });
     return;
   }
-  const eintrag = eintragVon(kennung);
-  if (eintrag) projektAendern(() => veraenderer(eintrag));
+  const ort = fundort(kennung);
+  if (ort?.von) {
+    melden(ort.von.gehoert, true);
+    aendern();
+    return;
+  }
+  if (ort) projektAendern(() => veraenderer(ort.eintrag));
 }
 
 /**
@@ -427,7 +472,8 @@ export function vormerken(tat) {
   const je = new Map();
   for (const { kennung, veraenderer } of gewollt) {
     const ort = kennung === undefined ? null : fundort(kennung);
-    if (!ort) continue;
+    // Ein gebundener wird nicht geprüft: ändern lässt er sich nicht (`eintragAendern`).
+    if (!ort || ort.von) continue;
     if (!je.has(kennung)) {
       const alt = structuredClone(ort.eintrag);
       je.set(kennung, { liste: ort.liste, alt, neu: structuredClone(alt) });
@@ -440,10 +486,13 @@ export function vormerken(tat) {
 /**
  * Ist dieser Eintrag die Sandbox seiner App? Welche es ist, hält das Projekt
  * je Liste (`sandboxen`, opencivil/projekt/projekt.py): eine Kopie ist so von
- * selbst ein gewöhnlicher Eintrag.
+ * selbst ein gewöhnlicher Eintrag. Was die Sandbox eines Fundaments bindet,
+ * gehört zu ihr: es kommt nicht in den Bericht, wie sie.
  */
 export function istSandbox(kennung) {
-  return Object.values(zustand.projekt?.sandboxen ?? {}).includes(kennung);
+  const sandboxen = Object.values(zustand.projekt?.sandboxen ?? {});
+  const von = gebundenVon(kennung);
+  return sandboxen.includes(kennung) || Boolean(von && sandboxen.includes(von.kennung));
 }
 
 /**

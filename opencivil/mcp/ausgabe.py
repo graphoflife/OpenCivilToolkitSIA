@@ -71,12 +71,16 @@ def angepasst(saetze: Sequence[str]) -> str:
 def eintraege(sitzung: Sitzung, listen: Iterable[str]) -> str:
     """Je App die Eintraege des gewaehlten Projekts, mit Kennung -- die Sandbox heisst so."""
     projekt = sitzung.projekt
+    gebunden = projekt.gebundene()
     zeilen = [T("Projekt «{name}»:", name=projekt.name)]
     for liste in listen:
-        alle = getattr(projekt, liste)
+        alle = [_eintrag(e) for e in getattr(projekt, liste)]
+        # Was ein Fundament bindet, steht in keiner Liste: dahinter, mit dem Fundament.
+        alle += [T("{name} ({kennung}, {herkunft}, nur lesen)", name=b.gebunden()[k].name,
+                   kennung=k, herkunft=b.marke())
+                 for k, b in gebunden.items() if b.gebunden()[k].liste == liste]
         zeilen.append(T("- {app} ({liste}): {eintraege}", app=LISTEN[liste].BEZEICHNUNG,
-                        liste=liste, eintraege=verbunden([_eintrag(e) for e in alle], ", ")
-                        if alle else T("noch keine")))
+                        liste=liste, eintraege=verbunden(alle, ", ") if alle else T("noch keine")))
     return verbunden(zeilen, "\n")
 
 
@@ -105,7 +109,8 @@ def rechnung(daten: Mapping[str, Any], projekt: Projekt, nur: str = "") -> str:
     hinweise = _je_eintrag(daten["warnungen"])
     unfertig = {k for je_liste in daten["unfertige"].values() for k in je_liste}
     gezeigt = ([m for m in projekt.materialien if m.kennung in hinweise]
-               + [e for e in projekt.bauteile() if not nur or e.kennung == nur])
+               + [e for e in _mit_gebundenen(projekt, daten.get("gebunden", {}))
+                  if not nur or e.kennung == nur])
     alle = [u for e in gezeigt for u in urteile.get(e.kennung, ())]
     kopf = T("# Projekt «{name}» – {stand}", name=projekt.name, stand=_stand(alle))
     teile = [kopf if nur else
@@ -118,6 +123,19 @@ def rechnung(daten: Mapping[str, Any], projekt: Projekt, nur: str = "") -> str:
     if fehlende:
         teile.append(verbunden((T("## Es fehlen Eingaben"), verbunden(fehlende, "\n")), "\n\n"))
     return verbunden(teile, "\n\n")
+
+
+def _mit_gebundenen(projekt: Projekt, gebunden: Mapping[str, Any]) -> List[Any]:
+    """
+    Die Bauteile des Projekts, hinter einem Fundament die Eintraege, die es
+    bindet, wie die Rechnung sie gebaut hat (``gebunden`` der Antwort).
+    """
+    heraus: List[Any] = []
+    for e in projekt.bauteile():
+        heraus.append(e)
+        heraus += [LISTEN[g["liste"]].aus_dict(g["eintrag"]) for g in gebunden.values()
+                   if g["von"]["kennung"] == e.kennung]
+    return heraus
 
 
 def _bauteil(e: Any, karten: List[dict], urteile: List[dict], hinweise: List[dict],

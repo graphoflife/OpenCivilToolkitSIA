@@ -1,5 +1,5 @@
 ---
-erzeugt: 15aff75dcaea
+erzeugt: fcdf3df1e633
 art: modul
 tags: [modul]
 ---
@@ -10,7 +10,9 @@ tags: [modul]
 ## VERANTWORTUNG
 
 Aus einem [[opencivil.projekt.grundbruch#GrundbruchEintrag|GrundbruchEintrag]] das
-Fundament und seine beiden Nachweise, Grundbruch und Gleiten ([[opencivil.projekt.aufbau.grundbruch#bauen|bauen]]).
+Fundament und seine Nachweise, Grundbruch, Gleiten und Kippen ([[opencivil.projekt.aufbau.grundbruch#bauen|bauen]])
+– in zwei Schritten, damit der Grundbruch, den ein Fundament der App bindet,
+dieselben gehen kann, ohne das Kippen ([[opencivil.projekt.aufbau.fundament|fundament]]).
 
 ## Inhalt
 
@@ -22,7 +24,19 @@ def bauen(art: 'Bauteilart', eintrag: GrundbruchEintrag, aufbau: Aufbau) -> Baut
 
 Ein Fundament und seine drei Nachweise – Grundbruch, Gleiten und
 Kippen –, sobald eine Kombination eingeschaltet ist. Ohne sie steht das
-Fundament allein da, wie eine Platte ohne Einwirkung. M_L nur am
+Fundament allein da, wie eine Platte ohne Einwirkung.
+
+### fundament_bauen
+
+```python
+def fundament_bauen(art: 'Bauteilart', eintrag: GrundbruchEintrag, aufbau: Aufbau, **dazu: Any) -> Tuple[Bauteil, List[Kombination]]
+```
+
+Das Fundament als Bauteil, im Werk angemeldet, und seine eingeschalteten
+Kombinationen – ohne Nachweise: die meldet [[opencivil.projekt.aufbau.grundbruch#nachweise_eintragen|nachweise_eintragen]]
+an, beim Grundbruch, den ein Fundament der App bindet, ohne das Kippen
+([[opencivil.projekt.aufbau.fundament|fundament]]). `dazu` geht an das
+[[opencivil.geotechnik.fundament#Fundament|Fundament]]. M_L nur am
 Rechteck: der Streifen hat keine Länge.
 
 Jede Zahl in der Einheit ihres Feldes ([[opencivil.projekt.felder#als_groesse|als_groesse]])
@@ -33,10 +47,19 @@ Der Boden muss mit seinem Verhalten tragen
 das Wasser nur, wo es wirkt: drainiert, nicht undrainiert (am Feld
 `wasser`) – und dort muss der Boden gesaettigt schwerer sein als es.
 
+### nachweise_eintragen
+
+```python
+def nachweise_eintragen(teil: Bauteil, kombinationen: Sequence[Kombination], aufbau: Aufbau, felder: Sequence[str]) -> None
+```
+
+Die Nachweise in `felder`, je mit allen `kombinationen`.
+
 
 ## Konstanten
 
 - `FELDER = ('grundbruch', 'gleiten', 'kippen')` – Die Felder ihrer Nachweise, in der Folge der Herleitung ([[opencivil.projekt.aufbau#Bauteilart|felder]]).
+- `_NACHWEISE = {'grundbruch': Grundbruch, 'gleiten': Gleiten, 'kippen': Kippen}` – Je Feld sein Nachweis.
 
 ## Braucht
 
@@ -54,3 +77,4 @@ das Wasser nur, wo es wirkt: drainiert, nicht undrainiert (am Feld
 ## Gebraucht von
 
 - [[opencivil.projekt.aufbau]]
+- [[opencivil.projekt.aufbau.fundament]]

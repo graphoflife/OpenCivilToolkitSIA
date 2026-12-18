@@ -1,5 +1,5 @@
 ---
-erzeugt: 432e0308af07
+erzeugt: 62a47648a921
 art: modul
 tags: [modul]
 ---
@@ -187,7 +187,9 @@ def kombination_anlegen(projekt: Projekt, kennung: str, sprache: Sprache='de') -
 ```
 
 «+ Kombination» am Bauteil `kennung`
-([[opencivil.projekt.faelle#MitFaellen.kombination_anlegen|kombination_anlegen]]).
+([[opencivil.projekt.faelle#MitFaellen.kombination_anlegen|kombination_anlegen]]) –
+auch an einem Fundament, das keine Lastfaelle hat, nur Kombinationen
+([[opencivil.projekt.fundament#Fundamenteintrag.kombination_anlegen|kombination_anlegen]]).
 
 ### fall_loeschen
 
@@ -227,7 +229,9 @@ def _danach(projekt: Projekt, kennung: str) -> Dict[str, Any]
 ```
 
 Das Projekt nach einer Tat – ganz, mit den Zaehlern seiner Kennungen –
-und welcher Eintrag danach gewaehlt ist, leer: keiner.
+und welcher Eintrag danach gewaehlt ist, leer: keiner. Bekam ein
+Fundament eine Kombination, bekommt ihre Setzung hier ihre Kennung
+([[opencivil.projekt.projekt#Projekt.gebundene_vergeben|gebundene_vergeben]]).
 
 ### sandboxbeispiele
 
@@ -608,6 +612,7 @@ entspricht dem, was der Server ueber HTTP melden wuerde.
 - [[opencivil.projekt.boden]]
 - [[opencivil.projekt.faelle]]
 - [[opencivil.projekt.felder]]
+- [[opencivil.projekt.fundament]]
 - [[opencivil.projekt.lesen]]
 - [[opencivil.projekt.meldung]]
 - [[opencivil.projekt.staebe]]

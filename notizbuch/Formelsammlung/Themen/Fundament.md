@@ -1,10 +1,10 @@
 ---
-erzeugt: 6ac9a4df6d4b
+erzeugt: 876161c18e2e
 art: thema
 tags: [thema]
 ---
 > [!abstract] Grundbruch
-> 7 Formeln, in der Folge, in der gerechnet wird.
+> 23 Formeln, in der Folge, in der gerechnet wird.
 
 ## Formeln
 
@@ -15,6 +15,22 @@ tags: [thema]
 5. [[Bemessungswert der undrainierten Scherfestigkeit]]
 6. [[Reibungswinkel für örtliches Abscheren]]
 7. [[Kohäsion für örtliches Abscheren]]
+8. [[Fläche der Sohle]]
+9. [[Volumen]]
+10. [[Gewicht des Fundaments]]
+11. [[Volumen der Auflast]]
+12. [[Gewicht der Auflast]]
+13. [[Gewicht an der Sohle]]
+14. [[Moment an der Sohle]]
+15. [[Grösste Pressung bei klaffender Fuge]]
+16. [[Normalkraft an der Sohle]]
+17. [[Ausmitte an der Sohle]]
+18. [[Grösste Pressung im Kern]]
+19. [[Kleinste Pressung im Kern]]
+20. [[Mittlere Pressung]]
+21. [[Ausgriff der geneigten Seite]]
+22. [[Querschnittsfläche des Fundaments]]
+23. [[Querschnittsfläche der Auflast]]
 
 <!-- Ab hier von Hand: bleibt beim Neuerzeugen erhalten -->
 

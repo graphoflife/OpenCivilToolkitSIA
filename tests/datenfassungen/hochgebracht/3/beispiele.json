@@ -1,5 +1,5 @@
 {
-  "datenfassung": 6,
+  "datenfassung": 7,
   "projekte": [
     {
       "name": "OCT Projekt",
@@ -2170,6 +2170,8 @@
           ]
         }
       ],
+      "einzelfundamente": [],
+      "streifenfundamente": [],
       "pfaehle": [
         {
           "vergeben": {},
@@ -13306,6 +13308,8 @@
           "schichten": []
         }
       ],
+      "einzelfundamente": [],
+      "streifenfundamente": [],
       "pfaehle": [
         {
           "vergeben": {},
@@ -16026,6 +16030,8 @@
       "mauerwerke": [],
       "grundbrueche": [],
       "setzungen": [],
+      "einzelfundamente": [],
+      "streifenfundamente": [],
       "pfaehle": [],
       "boeschungen": [],
       "erddruecke": [],

@@ -1,5 +1,5 @@
 ---
-erzeugt: 4ce7b80e854b
+erzeugt: 0e9a9659a586
 art: modul
 tags: [modul]
 ---
@@ -178,12 +178,14 @@ Prozent daneben. Fuer den Nachweis und die Kennzahlen.
 ### protokoll_ohne_buegel
 
 ```python
-def protokoll_ohne_buegel(p: Protokoll, werte: Zwischenwerte, widerstand: Wert, *, k_d: float, eps_v: Wert, d: Wert, d_v: Wert, k_g: Wert, tau_cd: Wert, titel: str=T('Querkraftwiderstand'), zeichen: str='') -> None
+def protokoll_ohne_buegel(p: Protokoll, werte: Zwischenwerte, widerstand: Wert, *, k_d: float, eps_v: Wert, d: Wert, d_v: Wert, k_g: Wert, tau_cd: Wert, titel: str=T('Querkraftwiderstand'), zeichen: str='', je_meter: bool=False) -> None
 ```
 
 Der Widerstand ohne Buegel aus der Dehnung `eps_v`, die schon dasteht:
 `k_d` und `V_Rd = k_d · tau_cd · d_v`. `widerstand` ist der Wert,
-der dabei herauskommt, mit seinem Zeichen.
+der dabei herauskommt, mit seinem Zeichen. `je_meter`: das Zeichen ist
+v_Rd, je Meter Breite – im Notizbuch eine eigene Seite, denn je Seite gilt
+ein Zeichen.
 
 ### BefundOhneBuegel
 
@@ -350,5 +352,6 @@ nicht nachrechnen konnte.
 - [[Dekompressionsmoment]] · `QuerkraftOhneBuegel._protokoll_fall`
 - [[Dekompressionsmoment und Dehnung]] · `QuerkraftOhneBuegel._protokoll_ansatz`
 - [[Nominelle Dehnung der Zugbewehrung]] · `QuerkraftOhneBuegel._protokoll_fall`
+- [[Querkraftwiderstand je Meter Breite]] · `protokoll_ohne_buegel`
 - [[Querkraftwiderstand ohne Querkraftbewehrung]] · `QuerkraftOhneBuegel._protokoll_ansatz`
 - [[Querkraftwiderstand ohne Querkraftbewehrung]] · `protokoll_ohne_buegel`

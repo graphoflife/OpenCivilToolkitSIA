@@ -1,5 +1,5 @@
 ---
-erzeugt: 57145704252f
+erzeugt: 461f7179f86e
 art: modul
 tags: [modul]
 ---
@@ -102,6 +102,8 @@ Ein Erzeugnis einer Sorte: Art, ⌀ in mm, Fläche in mm², Bezeichnung und sein
 - [[opencivil.erddruck.hilfe]]
 - [[opencivil.erddruck.wand]]
 - [[opencivil.erddruck.werk]]
+- [[opencivil.fundament.bauteil]]
+- [[opencivil.fundament.geometrie]]
 - [[opencivil.geotechnik.fundamentform]]
 - [[opencivil.geotechnik.grundbruch]]
 - [[opencivil.geotechnik.setzung]]
@@ -117,6 +119,8 @@ Ein Erzeugnis einer Sorte: Art, ⌀ in mm, Fläche in mm², Bezeichnung und sein
 - [[opencivil.nachweis.rechenwahl]]
 - [[opencivil.nachweis.rissanforderung]]
 - [[opencivil.nachweis.spannungsbegrenzung]]
+- [[opencivil.nachweis.ueberdeckung]]
+- [[opencivil.nachweis.verankerung]]
 - [[opencivil.pfahl.boden]]
 - [[opencivil.pfahl.hilfe]]
 - [[opencivil.pfahl.pfahl]]

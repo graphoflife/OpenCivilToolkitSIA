@@ -1,5 +1,5 @@
 ---
-erzeugt: 9b60ed04797c
+erzeugt: 7f76fdc67ba2
 art: formel
 tags: [formel]
 normstelle: "SIA 262:2025, 4.3.3.2.1, (37)"
@@ -44,6 +44,8 @@ $$
 - [[Kennzahlen]]
 - [[Querkraft]]
 - [[Durchstanzen]]
+- [[Durchstanzen der Bodenplatte]]
+- [[Querkraft der Bodenplatte]]
 
 <!-- Ab hier von Hand: bleibt beim Neuerzeugen erhalten -->
 

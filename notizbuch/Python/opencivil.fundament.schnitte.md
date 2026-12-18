@@ -1,5 +1,5 @@
 ---
-erzeugt: f430c7580514
+erzeugt: 8e6b1a60383e
 art: modul
 tags: [modul]
 ---
@@ -25,7 +25,8 @@ Zahlen – die Herleitung schreiben die Nachweise ([[opencivil.fundament.nachwei
 - **Durchstanzen** beim Einzelfundament: der geschlossene Schnitt d_v/2 um
   die Stütze (4.3.6.2.2), beim Anzug dazu Schnitte weiter aussen mit der
   kleinsten Höhe auf ihnen (Figur 24b); in einer Bodenplatte der Schnitt
-  0.5·d_v der Platte innerhalb der einspringenden Ecke (Figur 24c).
+  0.5·d_v der Platte vor der einspringenden Ecke, innerhalb des Umrisses der
+  Vertiefung (Figur 24c).
 
 Die Lasten im Beton kommen aus der Pressung der Stützenlasten allein
 ([[opencivil.fundament.bauteil#Lastfall|.bauteil.Lastfall.beton]]).
@@ -181,6 +182,24 @@ def erster_schnitt(anschnitt: float, d_v_bei) -> float
 `s` mit `s − Anschnitt = d_v(s)/2` (SIA 262:2025, 4.3.3.2.1) – die
 Höhe kann am Schnitt schon abnehmen.
 
+### d_v_im_schnitt
+
+```python
+def d_v_im_schnitt(g: Geometrie, r: Richtung, s: float, d_von_h) -> float
+```
+
+d_v am Schnitt `s`: d zur Höhe dort, weniger, was die mittlere Höhe längs des Schnitts fehlt.
+
+### querkraftstellen
+
+```python
+def querkraftstellen(g: Geometrie, r: Richtung, d_von_h) -> List[float]
+```
+
+Wo die Querkraft geschnitten wird, als Abstand von der Achse: d_v/2 vom
+Anschnitt, beim Anzug dazu weitere auf der Schräge bis zum Rand – leer,
+wo der erste jenseits des Rands liegt. Die Zeichnung legt sie ebenso.
+
 ### querkraft
 
 ```python
@@ -250,6 +269,17 @@ die Sohle hinausreicht, zählt nicht. Ein Schnitt, der zum Rand läuft
 (Figur 22d), gilt hier nicht: unter einem Fundament ist der Rand frei und
 die Pressung drückt von unten (nach Vorgabe, nicht nachgeschlagen).
 
+### rundschnitte
+
+```python
+def rundschnitte(g: Geometrie, d_mittel) -> List[Rundschnitt]
+```
+
+Die Nachweisschnitte um die Stütze: d_v/2 von ihrem Rand, beim Anzug
+dazu weitere bis kurz vor den Rand der Sohle, je mit dem d_v der
+kleinsten Höhe auf ihnen (Figur 24b). `d_mittel` gibt d_v zu einer
+Höhe. Die Zeichnung legt sie ebenso.
+
 ### abstaende_im_anzug
 
 ```python
@@ -266,6 +296,15 @@ def kleinste_hoehe(g: Geometrie, abstand: float) -> float
 ```
 
 Die kleinste Höhe auf dem Schnitt `abstand` vom Rand der Stütze: wo der Anzug steiler fällt.
+
+### schnitt_der_platte_am_streifen
+
+```python
+def schnitt_der_platte_am_streifen(g: Geometrie, d_vP: float) -> float
+```
+
+Am Streifen in einer Bodenplatte: der Schnitt der Querkraft in der
+Platte, 0.5·d_v vor der einspringenden Ecke, als Abstand von der Achse.
 
 ### schnitt_in_der_platte
 
@@ -299,3 +338,4 @@ einspringt – `None`, wo neben der Stütze kein 0.5·d_v Platz bleibt.
 - [[opencivil.fundament.gemeinsam]]
 - [[opencivil.fundament.konstruktiv]]
 - [[opencivil.fundament.querkraft]]
+- [[opencivil.web.fundamentdaten]]

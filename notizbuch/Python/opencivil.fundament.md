@@ -1,5 +1,5 @@
 ---
-erzeugt: e8186970645d
+erzeugt: b98724aed587
 art: modul
 tags: [modul]
 ---
@@ -34,3 +34,4 @@ mit denen die Apps der Geotechnik rechnen sollen.
 - [[opencivil.fundament.pressung]] – die Sohlpressung eines steifen Fundaments: eben, mit klaffender Fuge.
 - [[opencivil.fundament.querkraft]] – die Querkraft ohne Bügel in einem Fundament.
 - [[opencivil.fundament.schnitte]] – die Schnitte im Fundament: Biegung, Querkraft, Durchstanzen.
+- [[opencivil.fundament.uebersicht]] – was über der Nachweistabelle eines Fundaments steht.

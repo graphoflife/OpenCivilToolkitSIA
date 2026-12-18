@@ -1,5 +1,5 @@
 ---
-erzeugt: fb53d1ad1375
+erzeugt: e59899c26fa7
 art: modul
 tags: [modul]
 ---
@@ -46,6 +46,8 @@ Die vollstaendige, speicherbare Beschreibung eines Projekts.
 - `mauerwerke: List[MauerwerkEintrag] = field(default_factory=list)` – Wände aus unbewehrtem Mauerwerk, in der Ansicht mit Türen, Fenstern und Stürzen.
 - `grundbrueche: List[GrundbruchEintrag] = field(default_factory=list)` – Flachfundamente mit Grundbruch und Gleiten.
 - `setzungen: List[SetzungEintrag] = field(default_factory=list)` – Flachfundamente auf geschichtetem Baugrund, mit ihrer Setzung.
+- `einzelfundamente: List[EinzelfundamentEintrag] = field(default_factory=list)` – Einzelfundamente aus Stahlbeton unter einer Stütze, mit ihrem Baugrund – jedes bindet einen Grundbruch und Setzungen ([[opencivil.projekt.projekt#Projekt.gebundene|gebundene]]).
+- `streifenfundamente: List[StreifenfundamentEintrag] = field(default_factory=list)` – Streifenfundamente aus Stahlbeton unter einer Wand, je Meter – wie die Einzelfundamente.
 - `pfaehle: List[PfahlEintrag] = field(default_factory=list)` – Einzelpfähle: Bohr- und Mikropfähle mit äusserem und innerem Widerstand.
 - `boeschungen: List[BoeschungEintrag] = field(default_factory=list)` – Böschungen im Schnitt, aus Schichten und Grundwasser – für ihre Stabilität.
 - `erddruecke: List[ErddruckEintrag] = field(default_factory=list)` – Wände mit dem Boden dahinter, für ihren Erddruck – Schichten, Grundwasser und Auflast.
@@ -92,7 +94,8 @@ Stufen; die Materialien bleiben. So rechnet die Bewehrungssuche: die
 anderen Bauteile kann sie nicht beeinflussen, und ihre Urteile
 zaehlten sonst mit. Und so holt der MCP-Zugang die Herleitung eines
 Bauteils – ein Stab, dessen Querschnitt eine Analyse ist, rechnete
-ohne sie nicht.
+ohne sie nicht. Fuer einen gebundenen Eintrag bleibt sein Fundament:
+aus ihm entsteht er.
 
 #### Projekt.bezuege_von
 
@@ -125,6 +128,59 @@ def freie_kennung(self, vorsilbe: str) -> str
 ```
 
 Eine Kennung, die es im Projekt nie gab – siehe [[opencivil.projekt.netz#neue_kennung|neue_kennung]].
+
+#### Projekt.gebundene
+
+```python
+def gebundene(self) -> Dict[str, Any]
+```
+
+Je Kennung eines gebundenen Eintrags der Eintrag, der ihn bindet.
+
+#### Projekt.gebundene_vergeben
+
+```python
+def gebundene_vergeben(self) -> None
+```
+
+Jedem gebundenen Eintrag, dem sie fehlt, eine Kennung – nach jeder
+Tat am Projekt, wo die Sandboxen entstehen, und beim Anlegen
+([[opencivil.projekt.fundament#Fundamenteintrag.gebundene_vergeben|gebundene_vergeben]]).
+
+#### Projekt.bauteilkennungen
+
+```python
+def bauteilkennungen(self) -> List[str]
+```
+
+Die Kennungen aller Bauteile, dazu die der gebundenen – fuer die Zwischenspeicher.
+
+#### Projekt.kennung_fuer
+
+```python
+def kennung_fuer(self, liste: str) -> str
+```
+
+Eine neue Kennung fuer einen Eintrag der App mit dieser Liste ([[opencivil.projekt.projekt#Konstanten|APPLISTEN]]).
+
+#### Projekt.gebundener
+
+```python
+def gebundener(self, kennung: str) -> Tuple[str, Any]
+```
+
+Ein gebundener Eintrag, wie sein Fundament ihn heute bindet, mit der
+Liste seiner App – gebaut aus dem Fundament allein. Rechnet es nicht,
+gibt es ihn nicht, und der Fehler sagt es am Fundament.
+
+#### Projekt._gebunden_kopieren
+
+```python
+def _gebunden_kopieren(self, kennung: str, sprache: str) -> Any
+```
+
+⧉ an einem gebundenen Eintrag: er wird ein freier seiner App, mit den
+Zahlen, die das Fundament ihm heute gibt, am Ende ihrer Liste.
 
 #### Projekt.verweise
 
@@ -193,6 +249,10 @@ Die Kopie eines Materials ist immer ein eigenes (Benutzer,
 wie jedes eigene, BE2, S3 … ([[opencivil.projekt.projekt#Projekt.eigener_name|eigener_name]]), und nimmt die
 Sorte des Originals als Vorlage und seine Abweichungen mit.
 
+Die Kopie eines Fundaments bindet eigene Eintraege, unter neuen
+Kennungen. Die Kopie eines gebundenen Eintrags ist ein freier seiner
+App ([[opencivil.projekt.projekt#Projekt._gebunden_kopieren|_gebunden_kopieren]]).
+
 #### Projekt.eintrag_loeschen
 
 ```python
@@ -200,7 +260,8 @@ def eintrag_loeschen(self, kennung: str) -> Any
 ```
 
 ×: ein Eintrag einer App oder ein Material geht – nicht die Sandbox,
-die nur zurueckgesetzt wird, und nicht, solange ein Bauteil auf ihn
+die nur zurueckgesetzt wird, nicht ein gebundener Eintrag, der zu
+seinem Fundament gehoert, und nicht, solange ein Bauteil auf ihn
 zeigt ([[opencivil.projekt.projekt#Projekt.verweise|verweise]]); der Fehler nennt dann die Bauteile. Gibt den
 geloeschten Eintrag zurueck.
 
@@ -250,7 +311,9 @@ def sandboxen_anlegen(self, *, frisch: bool=False, sprache: str='de') -> None
 
 Jede Sandbox, die fehlt – in einem neuen Projekt, in einer Datei, die
 noch keine kennt. Mit `frisch` beginnt auch jede vorhandene neu: so
-startet die Seite (Benutzer, 2026-11-20).
+startet die Seite (Benutzer, 2026-11-20). Dazu die Kennungen der
+Eintraege, die ein Fundament bindet, wo sie fehlen
+([[opencivil.projekt.projekt#Projekt.gebundene_vergeben|gebundene_vergeben]]).
 
 #### Projekt.ohne_sandboxen
 
@@ -307,7 +370,10 @@ def aufbauen(self, *, schnell: bool=False, vorrat: Optional[Befundquelle]=None) 
 Baut aus der Beschreibung ein vollstaendiges Rechenwerk.
 
 Die Arbeit steht in [[opencivil.projekt.aufbau#aufbauen|opencivil.projekt.aufbau.aufbauen]], neben
-dem [[opencivil.projekt.aufbau.kern#Aufbau|Aufbau]], der dabei herauskommt.
+dem [[opencivil.projekt.aufbau.kern#Aufbau|Aufbau]], der dabei herauskommt. Fehlt einem gebundenen
+Eintrag die Kennung – wer in Python baut, legt Kombinationen ohne an
+–, bekommt er sie zuerst ([[opencivil.projekt.projekt#Projekt.gebundene_vergeben|gebundene_vergeben]]): die Seite hat
+sie schon, jede Tat am Projekt vergibt sie.
 
 #### Projekt.speichern
 
@@ -394,6 +460,7 @@ Jeder Nachweis einmal laut – gebaut in [[opencivil.projekt.beispiele|.beispiel
 - [[opencivil.projekt.erdbeben]]
 - [[opencivil.projekt.erddruck]]
 - [[opencivil.projekt.fachwerkmodell]]
+- [[opencivil.projekt.fundament]]
 - [[opencivil.projekt.grundbruch]]
 - [[opencivil.projekt.lesen]]
 - [[opencivil.projekt.mappe]]
@@ -417,6 +484,7 @@ Jeder Nachweis einmal laut – gebaut in [[opencivil.projekt.beispiele|.beispiel
 - [[opencivil.projekt.beispiele]]
 - [[opencivil.projekt.beispiele_boeschung]]
 - [[opencivil.projekt.beispiele_einfach]]
+- [[opencivil.projekt.beispiele_fundament]]
 - [[opencivil.projekt.beispiele_mauerwerk]]
 - [[opencivil.projekt.beispielsammlung]]
 - [[opencivil.projekt.mappe]]

@@ -50,6 +50,7 @@ from opencivil.core.wert import Kennzahl, Wert, WertDef
 from opencivil.boeschung import herleitung as boeschung
 from opencivil.durchstanzen import kennwerte as durchstanzen
 from opencivil.erdbeben import ersatzkraft
+from opencivil.fundament import uebersicht as fundamentuebersicht
 from opencivil.geotechnik import fundament, grundbruch, setzung
 from opencivil.mauerwerk import uebersicht as mauerwerkuebersicht
 from opencivil.pfahl import uebersicht as pfahluebersicht
@@ -508,6 +509,12 @@ def _setzungsangaben(teil, loesung: Loesung) -> Angaben:
             if befund is not None else None)
 
 
+def _fundamentangaben(teil, loesung: Loesung) -> Angaben:
+    befund = loesung.befunde.get(teil.objekt.rechnung.id)
+    return (fundamentuebersicht.angaben(teil.objekt, loesung.werte),
+            fundamentuebersicht.sohltabelle(teil.objekt, befund) if befund is not None else None)
+
+
 def _pfahlangaben(teil, loesung: Loesung) -> Angaben:
     aussen = _befund(teil, "pfahl_aussen", loesung)
     innen = _befund(teil, "pfahl_innen", loesung)
@@ -552,6 +559,8 @@ ANGABEN: Dict[str, Optional[Callable[[Any, Loesung], Angaben]]] = {
     "mauerwerk": _mauerwerkangaben,
     "grundbruch": _grundbruchangaben,
     "setzung": _setzungsangaben,
+    "einzelfundament": _fundamentangaben,
+    "streifenfundament": _fundamentangaben,
     "pfahl": _pfahlangaben,
     "boeschung": _boeschungsangaben,
     "erddruck": None,

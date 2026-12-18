@@ -1,5 +1,5 @@
 ---
-erzeugt: c4268adb4e03
+erzeugt: 54631076406f
 art: modul
 tags: [modul]
 ---
@@ -172,6 +172,7 @@ Text, ein Strich, wo keiner gilt; `titel` in Worten, wer wie ausging,
 - [[opencivil.web.erdbebendaten]]
 - [[opencivil.web.erddruckdaten]]
 - [[opencivil.web.fachwerkdaten]]
+- [[opencivil.web.fundamentdaten]]
 - [[opencivil.web.grundbruchdaten]]
 - [[opencivil.web.katalogdaten]]
 - [[opencivil.web.loesungsdaten]]

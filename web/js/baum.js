@@ -9,7 +9,9 @@
  * gezeigten Projekts (index.html) und die Reiter aller Projekte (projekte.js).
  *
  * Zuoberst in jeder Liste ausser den Materialien steht die Sandbox, golden
- * (Benutzer, 2026-11-20): zum Ausprobieren, mit ↺ statt ×.
+ * (Benutzer, 2026-11-20): zum Ausprobieren, mit ↺ statt ×. Zuunterst, was
+ * ein Fundament an Grundbruch und Setzung bindet (seit 2026-12-18): woher
+ * es kommt statt seines Kurztexts, mit ↗ zum Fundament statt ×.
  *
  * Beim Löschen eines Materials wird geprüft, ob eine Platte,
  * eine Querschnittsanalyse oder ein Balkensystem es noch braucht -- und beim
@@ -27,7 +29,7 @@ import { el, ersetzen } from './dom.js';
 import { sinnbild } from './sinnbilder.js';
 import { t } from './sprache.js';
 import {
-  appWaehlen, gewaehlteApp, istSandbox, waehlen, zustand,
+  appWaehlen, gebundenVon, gewaehlteApp, istSandbox, waehlen, zeigen, zustand,
 } from './zustand.js';
 
 // ===========================================================================
@@ -43,7 +45,7 @@ import {
  * etwas».
  */
 function appKnopf(a, p, gewaehlt) {
-  const eintraege = p[a.liste] || [];
+  const eintraege = a.gruppen(p).flatMap((g) => g.eintraege);
   const zahl = eigene(eintraege);
   return el('button.kachel.app-kachel', {
     type: 'button', 'aria-pressed': String(gewaehlt),
@@ -78,27 +80,29 @@ function liste(a, { titel, eintraege, plus, leer }) {
 /**
  * Ein Eintrag: sein Name, beim Material ob es eine Normsorte ist, rechts sein
  * Kurztext. Die Sandbox trägt ↺ statt × -- sie lässt sich zurücksetzen, nicht
- * löschen.
+ * löschen. Ein gebundener Eintrag sagt statt des Kurztexts, woher er kommt,
+ * und trägt ↗ zu dem, der ihn bindet: löschen lässt er sich nicht.
  */
 function eintrag(a, e) {
   const aktiv = zustand.auswahl?.art === a.app && zustand.auswahl.kennung === e.kennung;
   const sandbox = istSandbox(e.kennung);
+  const von = gebundenVon(e.kennung);
+  let rechts = knopf('×', t('Entfernen'), () => a.loeschen(e), '.knopf-gefahr');
+  if (von) rechts = knopf('↗', t('Zum Fundament «{name}»', { name: von.name }), () => zeigen(von.kennung));
+  else if (sandbox) rechts = knopf('↺', t('Zurücksetzen – die Sandbox beginnt neu'), () => a.zuruecksetzen(e));
+  let titel = a.name(e);
+  if (von) titel = von.herkunft;
+  else if (sandbox) titel = t('Zum Ausprobieren – nicht im Bericht, nach jedem Laden der Seite neu');
   return el('div.baum-eintrag', {
-    class: `${aktiv ? 'ist-aktiv' : ''} ${sandbox ? 'ist-sandbox' : ''}`,
+    class: `${aktiv ? 'ist-aktiv' : ''} ${sandbox ? 'ist-sandbox' : ''} ${von ? 'ist-gebunden' : ''}`,
     on: { click: () => waehlen({ art: a.app, kennung: e.kennung }) },
   }, [
-    el('span.name', {
-      text: a.name(e),
-      title: sandbox ? t('Zum Ausprobieren – nicht im Bericht, nach jedem Laden der Seite neu')
-        : a.name(e),
-    }),
+    el('span.name', { text: a.name(e), title: titel }),
     a.marke?.(e) ?? null,
-    el('span.art', { text: a.kurztext(e) }),
-    knopf('⧉', sandbox ? t('Kopieren – die Kopie ist ein gewöhnlicher Eintrag') : t('Kopieren'),
+    el('span.art', { text: von ? von.marke : a.kurztext(e) }),
+    knopf('⧉', sandbox || von ? t('Kopieren – die Kopie ist ein gewöhnlicher Eintrag') : t('Kopieren'),
       () => a.kopieren(e)),
-    sandbox
-      ? knopf('↺', t('Zurücksetzen – die Sandbox beginnt neu'), () => a.zuruecksetzen(e))
-      : knopf('×', t('Entfernen'), () => a.loeschen(e), '.knopf-gefahr'),
+    rechts,
   ]);
 }
 

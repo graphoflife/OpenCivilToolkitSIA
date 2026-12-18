@@ -1,5 +1,5 @@
 ---
-erzeugt: 9ada6d42bc5d
+erzeugt: 686465e6f902
 art: modul
 tags: [modul]
 ---
@@ -148,6 +148,18 @@ Der Uebergang zur App Erddruck (2026-12-18): ein Projekt hat eine neue
 Liste, die Waende mit ihrem Erddruck
 ([[opencivil.projekt.erddruck#ErddruckEintrag|ErddruckEintrag]]). Einer alten
 Datei fehlt sie, und sie ist dann leer; was es gab, bleibt, wie es ist.
+
+### fundamente
+
+```python
+def fundamente(roh: Any) -> Tuple[Any, List[str]]
+```
+
+Der Uebergang zu den Fundamenten (2026-12-18): ein Projekt hat zwei neue
+Listen, die Einzel- und die Streifenfundamente
+([[opencivil.projekt.fundament]]). Einer alten Datei fehlen sie, und
+sie sind dann leer; was es gab, bleibt, wie es ist. Die Eintraege, die
+ein Fundament bindet, stehen in keiner Datei: sie entstehen beim Rechnen.
 
 ### angegebene_datenfassung
 

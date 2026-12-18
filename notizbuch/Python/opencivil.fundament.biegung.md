@@ -1,5 +1,5 @@
 ---
-erzeugt: cb88a136dddd
+erzeugt: 4ffc8b13dd2d
 art: modul
 tags: [modul]
 ---
@@ -100,3 +100,10 @@ def ein_teil(self, e, p, w, b, teil, vorweg) -> Fallausgang
 ## Gebraucht von
 
 - [[opencivil.fundament.nachweise]]
+
+## Formeln aus diesem Modul
+
+- [[Bezogene Druckzonenhöhe]] · `Druckzonenhoehe.ein_teil`
+- [[Gewicht je Fläche]] · `ObereBewehrung.ein_teil`
+- [[Moment oben am Anschnitt]] · `ObereBewehrung.ein_teil`
+- [[Statische Höhe oben]] · `ObereBewehrung.ein_teil`

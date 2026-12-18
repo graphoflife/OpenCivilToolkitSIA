@@ -1,5 +1,5 @@
 ---
-erzeugt: b539d9ec16ca
+erzeugt: ff3d53d5a060
 art: modul
 tags: [modul]
 ---
@@ -663,6 +663,7 @@ so von selbst übersetzt an. Der deutsche bleibt erreichbar
 - [[opencivil.fundament.gemeinsam]]
 - [[opencivil.fundament.herleitung]]
 - [[opencivil.fundament.querkraft]]
+- [[opencivil.fundament.uebersicht]]
 - [[opencivil.geotechnik.ausmitte]]
 - [[opencivil.geotechnik.boden]]
 - [[opencivil.geotechnik.fundament]]
@@ -737,6 +738,7 @@ so von selbst übersetzt an. Der deutsche bleibt erreichbar
 - [[opencivil.pfahl.quer]]
 - [[opencivil.pfahl.steifigkeit]]
 - [[opencivil.pfahl.uebersicht]]
+- [[opencivil.projekt.aufbau.fundament]]
 - [[opencivil.querschnitt.analyse]]
 - [[opencivil.querschnitt.lagenaufbau]]
 - [[opencivil.querschnitt.platte]]

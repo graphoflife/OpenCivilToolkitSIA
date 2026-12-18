@@ -1,5 +1,5 @@
 ---
-erzeugt: 44884842c76c
+erzeugt: e3e0cfd9dad3
 art: modul
 tags: [modul]
 ---
@@ -68,6 +68,15 @@ Ein Material nur, wo der Kern etwas zu ihm sagt: rechnet es nicht, sagt
 das Bauteil, das es nimmt, nur «warum, steht bei ihm». Bis 2026-12-11
 stand je Bauteil nur die Tabelle der Nachweise da, ohne Kennzahlen,
 Schubfluss und Produkte.
+
+### _mit_gebundenen
+
+```python
+def _mit_gebundenen(projekt: Projekt, gebunden: Mapping[str, Any]) -> List[Any]
+```
+
+Die Bauteile des Projekts, hinter einem Fundament die Eintraege, die es
+bindet, wie die Rechnung sie gebaut hat (`gebunden` der Antwort).
 
 ### _bauteil
 

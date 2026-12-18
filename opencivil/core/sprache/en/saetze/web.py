@@ -450,4 +450,33 @@ SAETZE: Dict[str, str] = {
             "metre."),
     "Streifen, senkrecht zum Schnitt unendlich lang.":
         "Strip, infinitely long perpendicular to the [Schnitt:sg].",
+    (
+        "Auf der Schräge wird weiter geschnitten: im Schnitt kurze Striche an ihr, im Grundriss "
+        "zart die weiteren Nachweisschnitte."):
+        (
+            "Further [Schnitt:pl] are taken on the sloping part: short marks on it in the "
+            "[Schnitt:sg], the further [Nachweisschnitt:pl] faint in the [Grundriss:sg]."),
+    (
+        "Gestrichelt die Schnitte der Biegung, strichpunktiert die der Querkraft; die Pressung mit"
+        " dem Gewicht von Fundament und Auflast."):
+        (
+            "Dashed: the [Schnitt:pl] for [Biegung:sg]; dash-dotted: those for [Querkraft:sg]; the"
+            " contact pressure with the weight of the [Fundament:sg] and the [Auflast:sg]."),
+    "Im Grundriss die Nachweisschnitte des Durchstanzens, der erste d_v/2 um die Stütze.":
+        (
+            "In the [Grundriss:sg], the [Nachweisschnitt:pl] for [Durchstanzen:sg], the first at "
+            "d_v/2 around the [Stütze:sg]."),
+    "In der Bodenplatte ihr Schnitt, 0.5·d_v innerhalb der Vertiefung, wo die Platte einspringt.":
+        (
+            "In the base [Platte:sg], its [Nachweisschnitt:sg], 0.5·d_v inside the thickening, "
+            "where the [Platte:sg] steps back."),
+    "Streifen, senkrecht zum Schnitt unendlich lang: Kräfte und Pressung je Meter.":
+        (
+            "Strip [Fundament:sg], infinitely long perpendicular to the [Schnitt:sg]: forces and "
+            "contact pressure per metre."),
+    "{name}, {faktor}: {N} – die Resultierende liegt nicht innerhalb der Sohle, keine Pressung.":
+        (
+            "{name}, {faktor}: {N} – the resultant does not lie within the [Fundamentsohle:sg], no"
+            " contact pressure."),
+    "{name}, {faktor}: {N}, {sigma}": "{name}, {faktor}: {N}, {sigma}",
 }

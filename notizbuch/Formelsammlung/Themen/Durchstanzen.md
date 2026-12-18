@@ -1,10 +1,10 @@
 ---
-erzeugt: 10f462b996a3
+erzeugt: 4b15a13ed70e
 art: thema
 tags: [thema]
 ---
 > [!abstract] Durchstanzen
-> 39 Formeln, in der Folge, in der gerechnet wird.
+> 47 Formeln, in der Folge, in der gerechnet wird.
 
 ## Was die Rechnung dazu sagt
 
@@ -113,6 +113,14 @@ Wandecke einer Decke. Die Querkraft fliesst im Bereich der gestützten Fläche a
 37. [[Abstand zum Momentennullpunkt am Plattenrand]]
 38. [[Nachweisschnitt um das Wandende – 1.5·d_v entlang der Wand]]
 39. [[Nachweisschnitt um die Wandecke – je 1.5·d_v entlang der Wände]]
+40. [[Mittlere statische Höhe]]
+41. [[Abstand bis zum Rand]]
+42. [[Rotation des Fundaments]]
+43. [[Massgebende Rotation]]
+44. [[Massgebende Querkraft beim Durchstanzen]]
+45. [[Ausmitte der Stützenlast]]
+46. [[Beiwert k_e]]
+47. [[Durchstanzwiderstand]]
 
 <!-- Ab hier von Hand: bleibt beim Neuerzeugen erhalten -->
 

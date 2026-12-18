@@ -342,6 +342,10 @@
 .baum-eintrag.ist-sandbox.ist-aktiv { background: var(--sandbox-hell); border-color: var(--sandbox);
                                       box-shadow: inset 3px 0 0 var(--sandbox); }
 .baum-eintrag.ist-sandbox .name     { color: var(--sandbox-tief); font-weight: 500; }
+/* Was ein Fundament bindet (apps.js): schräg, woher es kommt, statt des
+   Kurztexts -- es lässt sich nur dort ändern. */
+.baum-eintrag.ist-gebunden .name,
+.baum-eintrag.ist-gebunden .art     { font-style: italic; }
 
 /* Eine Normsorte trägt ein rotes «SIA» (Benutzer, 2026-10-16) -- sie ist
    gesperrt und bleibt es. Eine feste Sorte ohne Norm, das Wasser, trägt

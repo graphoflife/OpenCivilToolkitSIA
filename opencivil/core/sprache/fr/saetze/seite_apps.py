@@ -42,4 +42,8 @@ SAETZE: Dict[str, str] = {
             "{lasten:charge|charges}"),
     "{wie}: {meldung}": "{wie} : {meldung}",
     "«{name}» angelegt, eine Kopie von {vorlage}.": "« {name} » créé, une copie de {vorlage}.",
+    "Eine Kopie als gewöhnlicher Eintrag – sie hängt nicht mehr am Fundament":
+        "Une copie comme [Eintrag:sg] ordinaire – elle ne dépend plus de [Fundament:le]",
+    "Frei kopieren": "Copier comme [Eintrag:sg] indépendante",
+    "Zum Fundament «{name}»": "Aller à [Fundament:le] « {name} »",
 }

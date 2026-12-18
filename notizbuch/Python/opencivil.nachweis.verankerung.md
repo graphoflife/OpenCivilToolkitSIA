@@ -1,5 +1,5 @@
 ---
-erzeugt: d263c51cabd3
+erzeugt: 6d1b8a96275d
 art: modul
 tags: [modul]
 ---
@@ -112,3 +112,11 @@ ihrer Zeile. Zurück kommt die nötige Länge.
 
 - [[opencivil.fundament.bauteil]]
 - [[opencivil.fundament.konstruktiv]]
+- [[opencivil.projekt.fundament]]
+- [[opencivil.web.katalogdaten]]
+
+## Formeln aus diesem Modul
+
+- [[Rechnerische Überdeckung für die Verankerung]] · `schreiben`
+- [[Verankerungslänge mit Endhaken]] · `schreiben`
+- [[Verankerungslänge nach Näherungsstufe 2]] · `schreiben`

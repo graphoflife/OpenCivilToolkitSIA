@@ -1,5 +1,5 @@
 ---
-erzeugt: 5a5ab89dce85
+erzeugt: d54d4d743931
 art: verzeichnis
 tags: [verzeichnis]
 ---
@@ -161,6 +161,7 @@ Je Modul der Bibliothek `opencivil` eine Seite, aus seinen Docstrings: was es ve
     - [[opencivil.fundament.pressung]] – die Sohlpressung eines steifen Fundaments: eben, mit klaffender Fuge.
     - [[opencivil.fundament.querkraft]] – die Querkraft ohne Bügel in einem Fundament.
     - [[opencivil.fundament.schnitte]] – die Schnitte im Fundament: Biegung, Querkraft, Durchstanzen.
+    - [[opencivil.fundament.uebersicht]] – was über der Nachweistabelle eines Fundaments steht.
 - [[opencivil.geotechnik]] – Nachweise im Baugrund.
     - [[opencivil.geotechnik.ausmitte]] – die Ausmitte der Last an der Sohle: Kippen, Kern, wirksame Fläche.
     - [[opencivil.geotechnik.boden]] – die Zahlen eines Bodens in der Rechnung eines Bauteils.
@@ -323,6 +324,7 @@ Je Modul der Bibliothek `opencivil` eine Seite, aus seinen Docstrings: was es ve
       - [[opencivil.projekt.aufbau.erddruck]] – der Erddruck auf eine Wand wird Rechnung.
       - [[opencivil.projekt.aufbau.fachwerkmodell]] – ein Fachwerkmodell wird Rechnung.
       - [[opencivil.projekt.aufbau.faelle]] – was Balkensystem und Decke an Faellen gleich pruefen.
+      - [[opencivil.projekt.aufbau.fundament]] – ein Einzel- oder Streifenfundament wird Rechnung.
       - [[opencivil.projekt.aufbau.grundbruch]] – ein Fundament wird Rechnung.
       - [[opencivil.projekt.aufbau.kern]] – was alle Bauteilarten beim Bauen teilen.
       - [[opencivil.projekt.aufbau.mauerwerk]] – eine Mauerwerkswand wird Rechnung.
@@ -340,6 +342,7 @@ Je Modul der Bibliothek `opencivil` eine Seite, aus seinen Docstrings: was es ve
     - [[opencivil.projekt.beispiele_analysen]] – die gezeichneten Querschnitte des Pruefprojekts.
     - [[opencivil.projekt.beispiele_boeschung]] – die Böschungen des Prüfprojekts.
     - [[opencivil.projekt.beispiele_einfach]] – was nur die Sandbox lädt.
+    - [[opencivil.projekt.beispiele_fundament]] – die Fundamente des Prüfprojekts.
     - [[opencivil.projekt.beispiele_mauerwerk]] – die Wände des Prüfprojekts.
     - [[opencivil.projekt.beispiele_verbund]] – die Querschnitte im Verbund des Pruefprojekts.
     - [[opencivil.projekt.beispielsammlung]] – Beispiele zum Laden in die Sandbox.
@@ -358,6 +361,7 @@ Je Modul der Bibliothek `opencivil` eine Seite, aus seinen Docstrings: was es ve
     - [[opencivil.projekt.fallnamen]] – Die Namen der Faelle eines Bauteils – je Liste verschieden, auch als Kennung.
     - [[opencivil.projekt.felder]] – was an einem Feld einer Beschreibung steht.
     - [[opencivil.projekt.feldkatalog]] – die Felder, wie Masken, Zugang und Datenfassung sie sehen.
+    - [[opencivil.projekt.fundament]] – Einzel- und Streifenfundamente, wie die Oberflaeche sie beschreibt.
     - [[opencivil.projekt.grundbruch]] – ein Grundbruchnachweis, wie die Oberflaeche ihn beschreibt.
     - [[opencivil.projekt.lesen]] – was in einer Projektdatei stehen darf, und wie es gelesen wird.
     - [[opencivil.projekt.mappe]] – mehrere Projekte in einer Datei.
@@ -463,6 +467,7 @@ Je Modul der Bibliothek `opencivil` eine Seite, aus seinen Docstrings: was es ve
     - [[opencivil.web.erdbebendaten]] – was die Oberflaeche von einem Gebaeude im Erdbeben zeichnet.
     - [[opencivil.web.erddruckdaten]] – was die Oberflaeche von einem Erddruck zeichnet.
     - [[opencivil.web.fachwerkdaten]] – was die Oberflaeche von einem Fachwerkmodell zeichnet.
+    - [[opencivil.web.fundamentdaten]] – was die Oberflaeche von einem Einzel- oder Streifenfundament zeichnet.
     - [[opencivil.web.grundbruchdaten]] – was die Oberflaeche von einem Grundbruch zeichnet.
     - [[opencivil.web.katalogdaten]] – was fest steht, fuer die Masken der Oberflaeche.
     - [[opencivil.web.loesungsdaten]] – eine Loesung als JSON, fuer die Oberflaeche.

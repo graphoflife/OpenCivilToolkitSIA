@@ -18,7 +18,8 @@ Zahlen -- die Herleitung schreiben die Nachweise (:mod:`.nachweise`).
 - **Durchstanzen** beim Einzelfundament: der geschlossene Schnitt d_v/2 um
   die Stütze (4.3.6.2.2), beim Anzug dazu Schnitte weiter aussen mit der
   kleinsten Höhe auf ihnen (Figur 24b); in einer Bodenplatte der Schnitt
-  0.5·d_v der Platte innerhalb der einspringenden Ecke (Figur 24c).
+  0.5·d_v der Platte vor der einspringenden Ecke, innerhalb des Umrisses der
+  Vertiefung (Figur 24c).
 
 Die Lasten im Beton kommen aus der Pressung der Stützenlasten allein
 (:attr:`.bauteil.Lastfall.beton`).
@@ -226,37 +227,48 @@ def erster_schnitt(anschnitt: float, d_v_bei) -> float:
     return s
 
 
-def querkraft(g: Geometrie, druck: Pressung, r: Richtung, *, a_s: float, d_von_h,
-              f_yd: float, f_cd: float, E_s: float, tau_cd: float,
-              k_g: float) -> List[Querkraftstelle]:
-    """Je Schnitt und Seite Querkraft und Widerstand -- leer, wo der erste Schnitt jenseits des Rands liegt."""
-    breite = g.B(quer(r)) if not g.streifen else 1.0
+def d_v_im_schnitt(g: Geometrie, r: Richtung, s: float, d_von_h) -> float:
+    """d_v am Schnitt ``s``: d zur Höhe dort, weniger, was die mittlere Höhe längs des Schnitts fehlt."""
+    h_s = g.hoehe_im_schnitt(r, s)
+    return d_von_h(h_s) - (h_s - g.mittlere_hoehe(r, s))
+
+
+def querkraftstellen(g: Geometrie, r: Richtung, d_von_h) -> List[float]:
+    """
+    Wo die Querkraft geschnitten wird, als Abstand von der Achse: d_v/2 vom
+    Anschnitt, beim Anzug dazu weitere auf der Schräge bis zum Rand -- leer,
+    wo der erste jenseits des Rands liegt. Die Zeichnung legt sie ebenso.
+    """
     rand = g.B(r) / 2.0
-
-    def d_v_bei(s: float) -> float:
-        h_s = g.hoehe_im_schnitt(r, s)
-        return d_von_h(h_s) - (h_s - g.mittlere_hoehe(r, s))
-
-    erster = erster_schnitt(g.anschnitt(r), d_v_bei)
+    erster = erster_schnitt(g.anschnitt(r), lambda s: d_v_im_schnitt(g, r, s, d_von_h))
     if erster >= rand:
         return []
     stellen = [erster]
     if g.form is Form.ANZUG:
         schritt = (rand - erster) / (AUF_DER_SCHRAEGE + 1)
         stellen += [erster + i * schritt for i in range(1, AUF_DER_SCHRAEGE + 1)]
+    return stellen
+
+
+def querkraft(g: Geometrie, druck: Pressung, r: Richtung, *, a_s: float, d_von_h,
+              f_yd: float, f_cd: float, E_s: float, tau_cd: float,
+              k_g: float) -> List[Querkraftstelle]:
+    """Je Schnitt und Seite Querkraft und Widerstand -- leer, wo der erste Schnitt jenseits des Rands liegt."""
+    breite = g.B(quer(r)) if not g.streifen else 1.0
+    stellen = querkraftstellen(g, r, d_von_h)
     ergebnis = []
     for s in stellen:
         h_s = g.hoehe_im_schnitt(r, s)
         d = d_von_h(h_s)
-        d_v = d - (h_s - g.mittlere_hoehe(r, s))
+        d_v = d_v_im_schnitt(g, r, s, d_von_h)
         wid = biegewiderstand(g.querschnitt(r, s), a_s * breite, f_yd, f_cd, d)
         m_Rd = 0.0 if wid is None else wid.M_Rd / breite
         for seite in (1, -1):
             V, M = druck.jenseits(r, s, seite)
             punkt = widerstand(M_Ed=M / breite, N_Ed=0.0, h=h_s, d=d, d_v=d_v, tau_cd=tau_cd,
                                f_yd=f_yd, E_s=E_s, k_g=k_g, m_Rd=m_Rd)
-            ergebnis.append(Querkraftstelle(r, s, seite, s == erster, V, M, h_s, d, d_v, breite,
-                                            m_Rd, punkt))
+            ergebnis.append(Querkraftstelle(r, s, seite, s == stellen[0], V, M, h_s, d, d_v,
+                                            breite, m_Rd, punkt))
     return ergebnis
 
 
@@ -313,6 +325,23 @@ def rundschnitt(g: Geometrie, abstand: float, d_v: float) -> Rundschnitt:
     return Rundschnitt(abstand, d_v, auswerten(geschlossen, d_v=d_v, achse=(0.0, 0.0)))
 
 
+def rundschnitte(g: Geometrie, d_mittel) -> List[Rundschnitt]:
+    """
+    Die Nachweisschnitte um die Stütze: d_v/2 von ihrem Rand, beim Anzug
+    dazu weitere bis kurz vor den Rand der Sohle, je mit dem d_v der
+    kleinsten Höhe auf ihnen (Figur 24b). ``d_mittel`` gibt d_v zu einer
+    Höhe. Die Zeichnung legt sie ebenso.
+    """
+    def d_v_bei(abstand: float) -> float:
+        return d_mittel(kleinste_hoehe(g, abstand))
+
+    erster = d_v_bei(0.0) / 2.0
+    for _ in range(20):
+        erster = d_v_bei(erster) / 2.0
+    abstaende = abstaende_im_anzug(g, erster) if g.form is Form.ANZUG else [erster]
+    return [rundschnitt(g, a, d_v_bei(a)) for a in abstaende if d_v_bei(a) > 0.0]
+
+
 def abstaende_im_anzug(g: Geometrie, erster: float) -> List[float]:
     """
     Beim Anzug die Abstände der Schnitte vom Rand der Stütze: der erste,
@@ -331,6 +360,14 @@ def kleinste_hoehe(g: Geometrie, abstand: float) -> float:
         return g.h
     return min(g.hoehe_im_schnitt(Richtung.X, g.c_x / 2.0 + abstand),
                g.hoehe_im_schnitt(Richtung.Y, g.c_y / 2.0 + abstand))
+
+
+def schnitt_der_platte_am_streifen(g: Geometrie, d_vP: float) -> float:
+    """
+    Am Streifen in einer Bodenplatte: der Schnitt der Querkraft in der
+    Platte, 0.5·d_v vor der einspringenden Ecke, als Abstand von der Achse.
+    """
+    return g.B_x / 2.0 + g.u - 0.5 * d_vP
 
 
 def schnitt_in_der_platte(g: Geometrie, d_vP: float) -> Optional[Kandidat]:

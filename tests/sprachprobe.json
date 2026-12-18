@@ -152,6 +152,10 @@
    "herleitung": 0,
    "oberflaeche": 0
   },
+  "claude felder einzelfundament": {
+   "herleitung": 0,
+   "oberflaeche": 0
+  },
   "claude felder erdbeben": {
    "herleitung": 0,
    "oberflaeche": 0
@@ -181,6 +185,10 @@
    "oberflaeche": 0
   },
   "claude felder flaechenlast": {
+   "herleitung": 0,
+   "oberflaeche": 0
+  },
+  "claude felder fundamentkombination": {
    "herleitung": 0,
    "oberflaeche": 0
   },
@@ -489,6 +497,14 @@
    "oberflaeche": 0
   },
   "claude felder statikdiagramm": {
+   "herleitung": 0,
+   "oberflaeche": 0
+  },
+  "claude felder streifenfundament": {
+   "herleitung": 0,
+   "oberflaeche": 0
+  },
+  "claude felder streifenkombination": {
    "herleitung": 0,
    "oberflaeche": 0
   },

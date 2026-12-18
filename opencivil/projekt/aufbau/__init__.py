@@ -15,8 +15,8 @@ ohne Bewehrung.
 
 DIE BAUTEILARTEN:
 Platte, Querschnittsanalyse, 2D- und 3D-Balkensystem, Balkensystem analytisch, Decke, Durchstanzen,
-Fachwerkmodell, Mauerwerk, Grundbruch, Setzung, Pfahl, Böschung, Erddruck und Erdbeben haben je
-einen Steckbrief
+Fachwerkmodell, Mauerwerk, Grundbruch, Setzung, Einzel- und Streifenfundament, Pfahl, Böschung,
+Erddruck und Erdbeben haben je einen Steckbrief
 (:class:`Bauteilart`) in :data:`BAUTEILE` -- Liste in der Datei, Klasse der
 Eintraege, Vorsilbe der Kennungen, Namensraum, Baufunktion, die Felder ihrer
 Nachweise. Wer alle Bauteile durchgeht, geht diese Liste durch, auch der
@@ -45,6 +45,7 @@ durchgeht. Je Art ein Modul mit ihrer Baufunktion ``bauen``
 :mod:`~opencivil.projekt.aufbau.mauerwerk`,
 :mod:`~opencivil.projekt.aufbau.grundbruch`,
 :mod:`~opencivil.projekt.aufbau.setzung`,
+:mod:`~opencivil.projekt.aufbau.fundament`,
 :mod:`~opencivil.projekt.aufbau.pfahl`,
 :mod:`~opencivil.projekt.aufbau.boeschung`,
 :mod:`~opencivil.projekt.aufbau.erddruck`,
@@ -57,7 +58,7 @@ in einer Datei von ueber tausend Zeilen.
 from __future__ import annotations
 
 from dataclasses import dataclass
-from typing import TYPE_CHECKING, Any, Callable, Dict, Optional, Tuple
+from typing import TYPE_CHECKING, Any, Callable, Dict, List, Optional, Tuple
 
 from opencivil.core.rechenwerk import Rechenwerk
 from opencivil.core.sprache import T
@@ -70,6 +71,7 @@ from opencivil.projekt.durchstanzen import DurchstanzEintrag
 from opencivil.projekt.erdbeben import ErdbebenEintrag
 from opencivil.projekt.erddruck import ErddruckEintrag
 from opencivil.projekt.fachwerkmodell import FachwerkmodellEintrag
+from opencivil.projekt.fundament import EinzelfundamentEintrag, StreifenfundamentEintrag
 from opencivil.projekt.grundbruch import GrundbruchEintrag
 from opencivil.projekt.mauerwerk import MauerwerkEintrag
 from opencivil.projekt.pfahl import PfahlEintrag
@@ -79,7 +81,8 @@ from opencivil.projekt.setzung import SetzungEintrag
 
 from opencivil.projekt.aufbau import (
     balkensystem, balkensystem3d, balkensystem_analytisch, boeschung, decke, durchstanzen,
-    erdbeben, erddruck, fachwerkmodell, grundbruch, mauerwerk, pfahl, platte, querschnittsanalyse,
+    erdbeben, erddruck, fachwerkmodell, fundament, grundbruch, mauerwerk, pfahl, platte,
+    querschnittsanalyse,
     setzung,
 )
 from opencivil.projekt.aufbau.kern import (
@@ -94,8 +97,8 @@ if TYPE_CHECKING:
 __all__ = [
     "ANALYSE", "Aufbau", "BALKENSYSTEM", "BALKENSYSTEM3D", "BALKENSYSTEM_ANALYTISCH", "BAUTEILE",
     "Bauteil", "Bauteilart",
-    "DECKE", "DURCHSTANZEN", "ERDBEBEN", "ERDDRUCK", "FACHWERKMODELL",
-    "GRUNDBRUCH", "PFAHL", "PLATTE", "SETZUNG", "aufbauen",
+    "DECKE", "DURCHSTANZEN", "EINZELFUNDAMENT", "ERDBEBEN", "ERDDRUCK", "FACHWERKMODELL",
+    "GRUNDBRUCH", "PFAHL", "PLATTE", "SETZUNG", "STREIFENFUNDAMENT", "aufbauen",
 ]
 
 
@@ -176,10 +179,12 @@ def aufbauen(projekt: "Projekt", *, schnell: bool = False,
                 del aufbau.teile[eintrag.kennung]
                 aufbau.unfertig(art.liste, eintrag, wo, fehler, raum=_raum(art, eintrag))
     # Die Hinweise in der Folge des Projekts, wie ohne den zweiten Gang: die
-    # Materialien, dann die Bauteile, je Eintrag in der Folge ihres Entstehens.
+    # Materialien, dann die Bauteile, je Eintrag in der Folge ihres Entstehens,
+    # hinter einem Fundament die Eintraege, die es bindet.
     folge = {raum: i for i, raum in enumerate(
         [f"{m.art}.{m.kennung}" for m in projekt.materialien]
-        + [_raum(art, e) for art in BAUTEILE for e in getattr(projekt, art.liste)])}
+        + [r for art in BAUTEILE for e in getattr(projekt, art.liste)
+           for r in (_raum(art, e), *_gebundene_raeume(e, aufbau))])}
     aufbau.warnungen.sort(key=lambda w: folge.get(w.raum, len(folge)))
     return aufbau
 
@@ -187,6 +192,13 @@ def aufbauen(projekt: "Projekt", *, schnell: bool = False,
 def _raum(art: "Bauteilart", eintrag: Any) -> str:
     """Der Namensraum eines Bauteils: «querschnittsanalyse.a1»."""
     return f"{art.raum}.{eintrag.kennung}"
+
+
+def _gebundene_raeume(eintrag: Any, aufbau: Aufbau) -> List[str]:
+    """Die Namensraeume der Eintraege, die ``eintrag`` bindet, wie der Aufbau sie fand."""
+    arten = {art.liste: art for art in BAUTEILE}
+    return [_raum(arten[g.liste], g.eintrag) for g in aufbau.gebunden.values()
+            if g.besitzer is eintrag]
 
 
 def _vorab_pruefen(eintrag: Any, wo: str, aufbau: Aufbau, sandboxen: Dict[str, Any]) -> None:
@@ -321,6 +333,16 @@ FACHWERKMODELL = Bauteilart("fachwerkmodell", "fachwerkmodelle", FachwerkmodellE
 #: verwechselt sich nicht (:func:`~opencivil.projekt.netz.nummer`).
 MAUERWERK = Bauteilart("mauerwerk", "mauerwerke", MauerwerkEintrag, "m", "mauerwerk",
                        "Mauerwerk", mauerwerk.bauen, felder=mauerwerk.FELDER)
+#: Die Kennungen i1, i2 ...: «e» tragen die Decken, «f» die Fachwerkmodelle -- i aus
+#: «Einzel». Ihr Abschnitt heisst wie ihr Titel in der Seite, eine Vorlage.
+EINZELFUNDAMENT = Bauteilart("einzelfundament", "einzelfundamente", EinzelfundamentEintrag, "i",
+                             "einzelfundament", T("Einzelfundamente"), fundament.bauen,
+                             felder=fundament.felder("einzelfundament", False))
+#: Die Kennungen l1, l2 ...: «s» tragen die Betonstaehle -- l wie Linie, die Wand darauf.
+STREIFENFUNDAMENT = Bauteilart("streifenfundament", "streifenfundamente",
+                               StreifenfundamentEintrag, "l", "streifenfundament",
+                               T("Streifenfundamente"), fundament.bauen,
+                               felder=fundament.felder("streifenfundament", True))
 #: Die Kennungen t1, t2 ...: «p» tragen schon die Skripte.
 PFAHL = Bauteilart("pfahl", "pfaehle", PfahlEintrag, "t", "pfahl", "Pfähle", pfahl.bauen,
                    felder=pfahl.FELDER)
@@ -342,9 +364,11 @@ ERDBEBEN = Bauteilart("erdbeben", "erdbeben", ErdbebenEintrag, "h", "erdbeben", 
 #: eines Balkensystems lesen, darum baut sie sie im zweiten Gang
 #: (:attr:`Bauteilart.danach`). Decke, Durchstanzen, Fachwerkmodell,
 #: Mauerwerk, Grundbruch, Setzung, Pfahl, Böschung und Erddruck lesen nichts von den anderen.
+#: Ein Fundament bindet einen Grundbruch und Setzungen; sie stehen gleich hinter
+#: ihm (:mod:`~opencivil.projekt.aufbau.fundament`), nach den freien.
 #: Wer alle Bauteile durchgeht (Lesen, Kennungen, Aufbau, Zwischenspeicher,
 #: Erkennen einer Datei), geht diese Liste durch.
 BAUTEILE: Tuple[Bauteilart, ...] = (PLATTE, ANALYSE, BALKENSYSTEM, BALKENSYSTEM3D,
                                      BALKENSYSTEM_ANALYTISCH, DECKE, DURCHSTANZEN, FACHWERKMODELL,
-                                     MAUERWERK, GRUNDBRUCH, SETZUNG, PFAHL, BOESCHUNG, ERDDRUCK,
-                                     ERDBEBEN)
+                                     MAUERWERK, GRUNDBRUCH, SETZUNG, EINZELFUNDAMENT,
+                                     STREIFENFUNDAMENT, PFAHL, BOESCHUNG, ERDDRUCK, ERDBEBEN)

@@ -1,5 +1,5 @@
 ---
-erzeugt: 8e2ab47b484a
+erzeugt: a8b20eac955f
 art: modul
 tags: [modul]
 ---
@@ -102,3 +102,11 @@ def ein_teil(self, e, p, w, b, teil, k_g) -> Fallausgang
 ## Gebraucht von
 
 - [[opencivil.fundament.nachweise]]
+
+## Formeln aus diesem Modul
+
+- [[Dehnung der Bewehrung]] · `Querkraft._dehnung`
+- [[Dehnung der Bewehrung]] · `QuerkraftPlatte.ein_teil`
+- [[Pressung über die Einzugsbreite]] · `QuerkraftPlatte.ein_teil`
+- [[Querkraft in der Platte]] · `QuerkraftPlatte.ein_teil`
+- [[Querkraftwiderstand über die Breite]] · `Querkraft.ein_teil`

@@ -1,5 +1,5 @@
 ---
-erzeugt: acd209a0d81b
+erzeugt: 342bacfbada3
 art: modul
 tags: [modul]
 ---
@@ -111,6 +111,7 @@ Wortschatzes) noch in [[opencivil.core.sprache.normstelle#Konstanten|BLEIBT]] st
 - [[opencivil.nachweis.qa_verbund_werte]]
 - [[opencivil.pfahl.aussen]]
 - [[opencivil.pfahl.buch]]
+- [[opencivil.projekt.aufbau.fundament]]
 - [[opencivil.querschnitt.spannglieder]]
 - [[opencivil.verbund.stuetze]]
 - [[opencivil.web.katalogdaten]]

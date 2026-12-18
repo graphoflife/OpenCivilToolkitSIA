@@ -1,5 +1,5 @@
 ---
-erzeugt: eb3361ca4bb6
+erzeugt: a5650b6132ce
 art: modul
 tags: [modul]
 ---
@@ -114,6 +114,25 @@ einmal anzuschreiben.
 ```python
 def als_dict(self) -> dict
 ```
+
+#### Beschreibung.gebunden
+
+```python
+def gebunden(self) -> Dict[str, Any]
+```
+
+Die Eintraege anderer Apps, die er bindet, je Kennung – keine, ausser
+beim Fundament: einen Grundbruch und Setzungen
+([[opencivil.projekt.fundament#Fundamenteintrag.gebunden|gebunden]]).
+Gespeichert wird nur ihre Kennung; gebaut werden sie im Aufbau.
+
+#### Beschreibung.gebundene_vergeben
+
+```python
+def gebundene_vergeben(self, vergeben: Callable[[str], str], *, neu: bool=False, vorher: Any=None) -> None
+```
+
+Vergibt die fehlenden Kennungen seiner gebundenen Eintraege – ohne solche nichts.
 
 #### Beschreibung.frisch
 
@@ -746,6 +765,7 @@ Eine zu pruefende Schnittgroessenkombination.
 - [[opencivil.projekt.erddruck]]
 - [[opencivil.projekt.fachwerkmodell]]
 - [[opencivil.projekt.faelle]]
+- [[opencivil.projekt.fundament]]
 - [[opencivil.projekt.grundbruch]]
 - [[opencivil.projekt.mauerwerk]]
 - [[opencivil.projekt.pfahl]]

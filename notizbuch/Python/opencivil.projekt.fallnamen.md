@@ -1,5 +1,5 @@
 ---
-erzeugt: aae9a64e9dbd
+erzeugt: 13689f005b76
 art: modul
 tags: [modul]
 ---
@@ -102,6 +102,7 @@ def _grund(self, name: str, andere: Iterable[Benannt]) -> str
 ## Gebraucht von
 
 - [[opencivil.projekt.eintraege]]
+- [[opencivil.projekt.fundament]]
 - [[opencivil.projekt.grundbruch]]
 - [[opencivil.projekt.pfahl]]
 - [[opencivil.projekt.platte]]

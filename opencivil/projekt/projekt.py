@@ -22,6 +22,7 @@ import json
 import warnings
 from dataclasses import dataclass, field
 from pathlib import Path
+from types import SimpleNamespace
 from typing import Any, Dict, Iterator, List, Optional, Tuple
 
 from opencivil.core.sprache import T, verbunden
@@ -49,6 +50,7 @@ from opencivil.projekt.decke import DeckeEintrag
 from opencivil.projekt.fachwerkmodell import FachwerkmodellEintrag
 from opencivil.projekt.mauerwerk import MauerwerkEintrag
 from opencivil.projekt.boeschung import BoeschungEintrag
+from opencivil.projekt.fundament import EinzelfundamentEintrag, StreifenfundamentEintrag
 from opencivil.projekt.aufbau import BAUTEILE, Aufbau, aufbauen
 from opencivil.projekt.aufbau.kern import Befundquelle
 
@@ -119,6 +121,15 @@ class Projekt(Baukasten, Beschreibung):
     setzungen: List[SetzungEintrag] = field(default_factory=list)
     """Flachfundamente auf geschichtetem Baugrund, mit ihrer Setzung."""
 
+    einzelfundamente: List[EinzelfundamentEintrag] = field(default_factory=list)
+    """
+    Einzelfundamente aus Stahlbeton unter einer Stütze, mit ihrem Baugrund --
+    jedes bindet einen Grundbruch und Setzungen (:meth:`gebundene`).
+    """
+
+    streifenfundamente: List[StreifenfundamentEintrag] = field(default_factory=list)
+    """Streifenfundamente aus Stahlbeton unter einer Wand, je Meter -- wie die Einzelfundamente."""
+
     pfaehle: List[PfahlEintrag] = field(default_factory=list)
     """Einzelpfähle: Bohr- und Mikropfähle mit äusserem und innerem Widerstand."""
 
@@ -182,8 +193,12 @@ class Projekt(Baukasten, Beschreibung):
         anderen Bauteile kann sie nicht beeinflussen, und ihre Urteile
         zaehlten sonst mit. Und so holt der MCP-Zugang die Herleitung eines
         Bauteils -- ein Stab, dessen Querschnitt eine Analyse ist, rechnete
-        ohne sie nicht.
+        ohne sie nicht. Fuer einen gebundenen Eintrag bleibt sein Fundament:
+        aus ihm entsteht er.
         """
+        besitzer = self.gebundene().get(kennung)
+        if besitzer is not None:
+            kennung = besitzer.kennung
         behalten = {kennung, *self.bezuege_von(kennung)}
         kopie = copy.deepcopy(self)
         for art in BAUTEILE:
@@ -223,8 +238,65 @@ class Projekt(Baukasten, Beschreibung):
 
     def freie_kennung(self, vorsilbe: str) -> str:
         """Eine Kennung, die es im Projekt nie gab -- siehe :func:`~opencivil.projekt.netz.neue_kennung`."""
-        return neue_kennung(self, vorsilbe, [e.kennung for e in (*self.materialien, *self.bauteile(),
-                                                                 *self.skripte)])
+        return neue_kennung(self, vorsilbe, [*(e.kennung for e in (*self.materialien,
+                                                                   *self.bauteile(),
+                                                                   *self.skripte)),
+                                             *self.gebundene()])
+
+    # -- Gebundene Eintraege --------------------------------------------------
+    #
+    # Ein Fundament bindet einen Grundbruch und je Kombination des Gebrauchs
+    # eine Setzung (:mod:`opencivil.projekt.fundament`). Gespeichert wird nur
+    # das Fundament mit ihren Kennungen; die Eintraege selbst baut jeder
+    # Aufbau neu (:attr:`~opencivil.projekt.aufbau.kern.Aufbau.gebunden`), und
+    # aendern laesst sich nur das Fundament.
+
+    def gebundene(self) -> Dict[str, Any]:
+        """Je Kennung eines gebundenen Eintrags der Eintrag, der ihn bindet."""
+        return {kennung: e for e in self.bauteile() for kennung in e.gebunden()}
+
+    def gebundene_vergeben(self) -> None:
+        """
+        Jedem gebundenen Eintrag, dem sie fehlt, eine Kennung -- nach jeder
+        Tat am Projekt, wo die Sandboxen entstehen, und beim Anlegen
+        (:meth:`~opencivil.projekt.fundament.Fundamenteintrag.gebundene_vergeben`).
+        """
+        for e in self.bauteile():
+            e.gebundene_vergeben(self.kennung_fuer)
+
+    def bauteilkennungen(self) -> List[str]:
+        """Die Kennungen aller Bauteile, dazu die der gebundenen -- fuer die Zwischenspeicher."""
+        return [*(e.kennung for e in self.bauteile()), *self.gebundene()]
+
+    def kennung_fuer(self, liste: str) -> str:
+        """Eine neue Kennung fuer einen Eintrag der App mit dieser Liste (:data:`APPLISTEN`)."""
+        return self.freie_kennung(APPLISTEN[liste][1])
+
+    def gebundener(self, kennung: str) -> Tuple[str, Any]:
+        """
+        Ein gebundener Eintrag, wie sein Fundament ihn heute bindet, mit der
+        Liste seiner App -- gebaut aus dem Fundament allein. Rechnet es nicht,
+        gibt es ihn nicht, und der Fehler sagt es am Fundament.
+        """
+        besitzer = self.gebundene()[kennung]
+        gebunden = self.nur(besitzer.kennung).aufbauen().gebunden.get(kennung)
+        if gebunden is None:
+            raise ProjektFehler(T("das Fundament rechnet nicht – warum, steht bei ihm"),
+                                wo=ort_von(besitzer))
+        return gebunden.liste, gebunden.eintrag
+
+    def _gebunden_kopieren(self, kennung: str, sprache: str) -> Any:
+        """
+        ⧉ an einem gebundenen Eintrag: er wird ein freier seiner App, mit den
+        Zahlen, die das Fundament ihm heute gibt, am Ende ihrer Liste.
+        """
+        liste, eintrag = self.gebundener(kennung)
+        eintraege = getattr(self, liste)
+        kopie = copy.deepcopy(eintrag)
+        kopie.kennung = self.kennung_fuer(liste)
+        kopie.name = kopie_name(kopie.name, [e.name for e in eintraege], sprache)
+        eintraege.append(kopie)
+        return kopie
 
     def verweise(self, kennung: str) -> List[Any]:
         """
@@ -284,6 +356,7 @@ class Projekt(Baukasten, Beschreibung):
         eintrag = klasse.frisch(self.materialien, sprache)
         eintrag.kennung = self.freie_kennung(vorsilbe)
         eintrag.name = naechster_name(klasse.STAMM, (e.name for e in eintraege), sprache=sprache)
+        eintrag.gebundene_vergeben(self.kennung_fuer)
         eintraege.append(eintrag)
         return eintrag
 
@@ -298,7 +371,13 @@ class Projekt(Baukasten, Beschreibung):
         2026-10-19): eine Normsorte gibt es im Projekt nur einmal. Sie heisst
         wie jedes eigene, BE2, S3 … (:meth:`eigener_name`), und nimmt die
         Sorte des Originals als Vorlage und seine Abweichungen mit.
+
+        Die Kopie eines Fundaments bindet eigene Eintraege, unter neuen
+        Kennungen. Die Kopie eines gebundenen Eintrags ist ein freier seiner
+        App (:meth:`_gebunden_kopieren`).
         """
+        if kennung in self.gebundene():
+            return self._gebunden_kopieren(kennung, sprache)
         liste, i = self._ort(kennung)
         eintraege = getattr(self, liste)
         kopie = copy.deepcopy(eintraege[i])
@@ -311,16 +390,23 @@ class Projekt(Baukasten, Beschreibung):
             kopie.kennung = self.freie_kennung(vorsilbe)
             kopie.name = (naechster_name(klasse.STAMM, namen, sprache=sprache)
                           if self.ist_sandbox(kennung) else kopie_name(kopie.name, namen, sprache))
+            kopie.gebundene_vergeben(self.kennung_fuer, neu=True)
         eintraege.insert(i + 1, kopie)
         return kopie
 
     def eintrag_loeschen(self, kennung: str) -> Any:
         """
         ×: ein Eintrag einer App oder ein Material geht -- nicht die Sandbox,
-        die nur zurueckgesetzt wird, und nicht, solange ein Bauteil auf ihn
+        die nur zurueckgesetzt wird, nicht ein gebundener Eintrag, der zu
+        seinem Fundament gehoert, und nicht, solange ein Bauteil auf ihn
         zeigt (:meth:`verweise`); der Fehler nennt dann die Bauteile. Gibt den
         geloeschten Eintrag zurueck.
         """
+        besitzer = self.gebundene().get(kennung)
+        if besitzer is not None:
+            bindung = besitzer.gebunden()[kennung]
+            raise ProjektFehler(besitzer.gehoert(), wo=ort(APPLISTEN[bindung.liste][0], {
+                "name": bindung.name, "kennung": kennung}))
         liste, i = self._ort(kennung)
         eintrag = getattr(self, liste)[i]
         if self.ist_sandbox(kennung):
@@ -385,6 +471,8 @@ class Projekt(Baukasten, Beschreibung):
         sandbox.kennung = alt or self.freie_kennung(vorsilbe)
         sandbox.name = SANDBOX
         kennungen = [e.kennung for e in eintraege]
+        vorher = eintraege[kennungen.index(alt)] if alt in kennungen else None
+        sandbox.gebundene_vergeben(self.kennung_fuer, vorher=vorher)
         if alt in kennungen:
             eintraege[kennungen.index(alt)] = sandbox
         else:
@@ -396,11 +484,14 @@ class Projekt(Baukasten, Beschreibung):
         """
         Jede Sandbox, die fehlt -- in einem neuen Projekt, in einer Datei, die
         noch keine kennt. Mit ``frisch`` beginnt auch jede vorhandene neu: so
-        startet die Seite (Benutzer, 2026-11-20).
+        startet die Seite (Benutzer, 2026-11-20). Dazu die Kennungen der
+        Eintraege, die ein Fundament bindet, wo sie fehlen
+        (:meth:`gebundene_vergeben`).
         """
         for liste in APPLISTEN:
             if frisch or liste not in self.sandboxen:
                 self.sandbox_zuruecksetzen(liste, sprache)
+        self.gebundene_vergeben()
 
     def ohne_sandboxen(self) -> "Projekt":
         """Eine Kopie ohne die Sandboxen -- das Projekt, wie es im Bericht steht."""
@@ -433,15 +524,24 @@ class Projekt(Baukasten, Beschreibung):
         # spaetere ersetzt still den frueheren, und eine Platte rechnete mit
         # dem falschen Beton.
         vergeben: Dict[str, str] = {}
-        for eintrag in [*self.materialien, *self.bauteile(), *self.skripte]:
-            wer = ort(type(eintrag), {"name": getattr(eintrag, "anzeigename", eintrag.name),
-                                      "kennung": eintrag.kennung})
+
+        def eine(eintrag: Any, wer: str) -> None:
             if eintrag.kennung in vergeben:
                 raise ProjektFehler(
                     T("{erster} und {wer} haben dieselbe Kennung "
                       "'{eintrag.kennung}'. Jeder Eintrag braucht seine eigene.",
                       erster=vergeben[eintrag.kennung], wer=wer, eintrag=eintrag))
             vergeben[eintrag.kennung] = wer
+
+        for eintrag in [*self.materialien, *self.bauteile(), *self.skripte]:
+            eine(eintrag, ort(type(eintrag), {
+                "name": getattr(eintrag, "anzeigename", eintrag.name), "kennung": eintrag.kennung}))
+        # Die gebundenen Eintraege eines Fundaments: auch ihre Kennungen
+        # gibt es nur einmal -- unter ihnen haengen ihre Werte im Rechenwerk.
+        for eintrag in self.bauteile():
+            for kennung, bindung in eintrag.gebunden().items():
+                roh = {"name": bindung.name, "kennung": kennung}
+                eine(SimpleNamespace(**roh), ort(APPLISTEN[bindung.liste][0], roh))
 
         # Je Sandbox: sie steht in ihrer Liste und heisst so. Geloescht oder
         # umbenannt wird sie nur in einer Datei von Hand -- die Oberflaeche
@@ -494,8 +594,12 @@ class Projekt(Baukasten, Beschreibung):
         Baut aus der Beschreibung ein vollstaendiges Rechenwerk.
 
         Die Arbeit steht in :func:`opencivil.projekt.aufbau.aufbauen`, neben
-        dem :class:`Aufbau`, der dabei herauskommt.
+        dem :class:`Aufbau`, der dabei herauskommt. Fehlt einem gebundenen
+        Eintrag die Kennung -- wer in Python baut, legt Kombinationen ohne an
+        --, bekommt er sie zuerst (:meth:`gebundene_vergeben`): die Seite hat
+        sie schon, jede Tat am Projekt vergibt sie.
         """
+        self.gebundene_vergeben()
         return aufbauen(self, schnell=schnell, vorrat=vorrat)
 
     # -- Speichern ----------------------------------------------------------

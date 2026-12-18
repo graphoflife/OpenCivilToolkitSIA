@@ -1,5 +1,5 @@
 ---
-erzeugt: 6a1e950d0a26
+erzeugt: ad6b0fe54b37
 art: formel
 tags: [formel]
 normstelle: "SIA 262:2025, 4.4.1.3, (99)"
@@ -28,8 +28,10 @@ $$
 
 ## Gebraucht von
 
+- [[Risskraft]]
 - [[Risskraft der gezogenen Querschnittshälfte]]
 - [[Risskraft des ganzen Querschnitts]]
+- [[Rissmoment]]
 - [[Rissmoment bei der Normalkraft]]
 - [[Rissmoment des ungerissenen Querschnitts]]
 - [[Rissmoment des ungerissenen, vorgespannten Querschnitts]]
@@ -46,6 +48,7 @@ $$
 - [[Sprödes Versagen unter Zug]]
 - [[Zwängung auf Biegung]]
 - [[Sprödes Versagen je Richtung]]
+- [[Mindestbewehrung gegen Risse]]
 - [[Spannung-Dehnung-Analyse]]
 
 <!-- Ab hier von Hand: bleibt beim Neuerzeugen erhalten -->

@@ -51,7 +51,7 @@ def vorgaben(**mehr):
              a_A=Groesse(0.05, M), alpha=Groesse(60, GRAD), h_P=Groesse(0.3, M),
              c_x=Groesse(0.4, M), c_y=Groesse(0.4, M), D=Groesse(0.4, M),
              gamma_A=Groesse(20, KN_PRO_M3), h_A=Groesse(0.5, M),
-             c_u=Groesse(50, MM), c_s=Groesse(50, MM), phi_x=Groesse(16, MM), s_x=Groesse(150, MM),
+             c_u=Groesse(50, MM), c_R=Groesse(50, MM), phi_x=Groesse(16, MM), s_x=Groesse(150, MM),
              phi_y=Groesse(16, MM), s_y=Groesse(150, MM), c_o=Groesse(40, MM),
              phi_o=Groesse(12, MM), s_o=Groesse(200, MM), phi_P=Groesse(12, MM),
              A_E=Groesse(25, M2), b_E=Groesse(5, M), M_E=Groesse(30, MN_PRO_M2),

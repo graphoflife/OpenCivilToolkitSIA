@@ -1,5 +1,5 @@
 ---
-erzeugt: d4e8943b9027
+erzeugt: d020ced43430
 art: modul
 tags: [modul]
 ---
@@ -355,6 +355,7 @@ jede Art diesen Rahmen selbst.
 - [[opencivil.projekt.aufbau.balkensystem]]
 - [[opencivil.projekt.aufbau.decke]]
 - [[opencivil.projekt.aufbau.erdbeben]]
+- [[opencivil.projekt.aufbau.fundament]]
 - [[opencivil.projekt.aufbau.kern]]
 - [[opencivil.projekt.aufbau.platte]]
 - [[opencivil.projekt.aufbau.querschnittsanalyse]]

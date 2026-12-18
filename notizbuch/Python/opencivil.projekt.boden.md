@@ -1,5 +1,5 @@
 ---
-erzeugt: ba2b60ffc7c7
+erzeugt: 98f125a3d0bd
 art: modul
 tags: [modul]
 ---
@@ -78,6 +78,7 @@ Katalogs: ohne Boden.
 - [[opencivil.projekt.aufbau.boeschung]]
 - [[opencivil.projekt.boeschung]]
 - [[opencivil.projekt.erddruck]]
+- [[opencivil.projekt.fundament]]
 - [[opencivil.projekt.grundbruch]]
 - [[opencivil.projekt.pfahl]]
 - [[opencivil.projekt.setzung]]

@@ -1,5 +1,5 @@
 ---
-erzeugt: b313b2df3649
+erzeugt: 5901d52c73f6
 art: modul
 tags: [modul]
 ---
@@ -46,6 +46,17 @@ SI-Basis; der Streifen je Meter.
 
 ## Inhalt
 
+### klassen
+
+```python
+def klassen(streifen: bool) -> Tuple[type, ...]
+```
+
+Die Nachweise, die ein Einzelfundament oder ein Streifen führen kann, in
+der Folge von [[opencivil.fundament.nachweise#Konstanten|KLASSEN]]: das Durchstanzen nur das Einzelfundament,
+die Querkraft der Bodenplatte nur der Streifen – [[opencivil.fundament.nachweise#nachweise|nachweise]] gibt
+nie einen anderen.
+
 ### nachweise
 
 ```python
@@ -54,6 +65,10 @@ def nachweise(f: Betonfundament) -> List[Fundamentnachweis]
 
 Die Nachweise eines Fundaments – ohne die, für die es keinen Teil gibt.
 
+
+## Konstanten
+
+- `KLASSEN = (Kippen, Kern, Steifigkeit, Biegung, ObereBewehrung, Querkraft, Durch…` – Die Nachweise in der Folge ihrer Herleitung – [[opencivil.fundament.nachweise#nachweise|nachweise]] gibt die, die für ein Fundament gelten, in dieser Folge.
 
 ## Braucht
 
@@ -67,3 +82,7 @@ Die Nachweise eines Fundaments – ohne die, für die es keinen Teil gibt.
 - [[opencivil.fundament.konstruktiv]]
 - [[opencivil.fundament.querkraft]]
 - [[opencivil.querschnitt.platte]]
+
+## Gebraucht von
+
+- [[opencivil.projekt.aufbau.fundament]]

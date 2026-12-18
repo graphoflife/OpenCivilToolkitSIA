@@ -91,7 +91,7 @@ class Querkraft(Fundamentnachweis):
         eps = self._dehnung(p, w, e, stelle, streifen)
         v_Rd = w.wert("v_Rd", "v_{Rd}", Groesse.aus_si(punkt.v_Rd, KN_PRO_M), 1)
         protokoll_ohne_buegel(p, w, v_Rd, k_d=punkt.k_d, eps_v=eps, d=d, d_v=d_v, k_g=k_g,
-                              tau_cd=tau_cd_wert(w, e))
+                              tau_cd=tau_cd_wert(w, e), je_meter=True)
         if streifen:
             V_Rd = v_Rd
         else:
@@ -156,7 +156,7 @@ class QuerkraftPlatte(Fundamentnachweis):
         d_P = d_platte_schreiben(p, w, e)
         b_E = e["b_E"]
         rand = g.B_x / 2.0
-        x_V = rand + g.u - 0.5 * d_P.groesse.si
+        x_V = schnitte.schnitt_der_platte_am_streifen(g, d_P.groesse.si)
         if g.seiten_mit_platte == 2:
             jenseits = b_E.groesse.si / 2.0 - x_V
         else:
@@ -186,7 +186,7 @@ class QuerkraftPlatte(Fundamentnachweis):
         v_Rd = w.wert("v_Rd", "v_{Rd}", Groesse.aus_si(k_d * e.g("tau_cd").si * d_P.groesse.si,
                                                        KN_PRO_M), 1)
         protokoll_ohne_buegel(p, w, v_Rd, k_d=k_d, eps_v=eps, d=d_P, d_v=d_P, k_g=k_g,
-                              tau_cd=tau_cd_wert(w, e))
+                              tau_cd=tau_cd_wert(w, e), je_meter=True)
         v = Vergleich(V_Ed, v_Rd)
         v.bedingung(p, T("Querkraft gegen Widerstand"))
         return Fallausgang(ausgang=v, begruendung=T("Schnitt in der Bodenplatte."))

@@ -1,5 +1,5 @@
 ---
-erzeugt: 5958a30b1daf
+erzeugt: 77987386eafc
 art: modul
 tags: [modul]
 ---
@@ -479,12 +479,14 @@ Rechnung sehen statt nur die Zahl.
 - [[opencivil.projekt.baukasten]]
 - [[opencivil.projekt.durchstanzen]]
 - [[opencivil.projekt.eintraege]]
+- [[opencivil.projekt.fundament]]
 - [[opencivil.projekt.platte]]
 - [[opencivil.querschnitt.lagenaufbau]]
 - [[opencivil.spannungsanalyse.modul]]
 - [[opencivil.spannungsanalyse.platte]]
 - [[opencivil.web.diagrammdaten]]
 - [[opencivil.web.durchstanzdaten]]
+- [[opencivil.web.fundamentdaten]]
 - [[opencivil.web.katalogdaten]]
 
 ## Formeln aus diesem Modul

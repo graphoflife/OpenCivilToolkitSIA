@@ -144,6 +144,8 @@ table.gitter td:first-child, table.gitter th:first-child { text-align: left; }
   background: none; color: var(--schrift-zart); cursor: pointer;
 }
 .auge svg { width: 15px; height: 15px; }
+/* Daneben ↗ zu dem Eintrag, dem der Nachweis gehört, wo es ein anderer ist. */
+.auge.sprung { font-size: 13px; line-height: 1; }
 .auge:hover, .auge:focus-visible, .auge.ist-an {
   background: var(--blau-hell); color: var(--blau);
 }

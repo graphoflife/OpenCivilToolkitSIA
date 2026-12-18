@@ -153,4 +153,6 @@ SAETZE: Dict[str, str] = {
             "Più [Eintrag:pl] si chiamano «{eintrag}»: {gefunden} – indicare quale con app o "
             "l’identificativo."),
     "«{name}» (gewählt)": "«{name}» (selezionato)",
+    "{name} ({kennung}, {herkunft}, nur lesen)":
+        "{name} ({kennung}, {herkunft}, sola lettura)",
 }

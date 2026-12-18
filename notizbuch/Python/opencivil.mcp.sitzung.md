@@ -1,5 +1,5 @@
 ---
-erzeugt: 88dc73a97c6a
+erzeugt: dd657c7fbc18
 art: modul
 tags: [modul]
 ---
@@ -151,7 +151,10 @@ def finden(self, eintrag: str, app: str='') -> Fund
 
 Ein Eintrag des gewaehlten Projekts, nach seinem Namen oder seiner
 Kennung – mit `app` nur in deren Liste. Heissen mehrere so, etwa
-die Sandboxen, sagt der Fehler, welche.
+die Sandboxen, sagt der Fehler, welche. Einen Eintrag, den ein
+Fundament bindet, findet er, wo kein anderer so heisst – an keiner
+Stelle seiner Liste (`stelle` −1), so, wie das Fundament ihn heute
+bindet.
 
 #### Sitzung.aendern
 
@@ -194,6 +197,14 @@ def neues_projekt(namen: Iterable[str], sprache: str='de') -> Projekt
 Ein neues Projekt, wie «+» der Projektreihe es anlegt (web/js/projekte.js):
 «Projekt 1» oder die naechste freie Nummer, mit dem ersten Beton und
 Stahl und mit den Sandboxen – was es benennt, in `sprache`.
+
+### _gebunden_finden
+
+```python
+def _gebunden_finden(projekt: Projekt, eintrag: str, listen: Iterable[str]) -> List[Fund]
+```
+
+Die gebundenen Eintraege der `listen`, die `eintrag` heissen oder diese Kennung tragen.
 
 ### liste_von
 

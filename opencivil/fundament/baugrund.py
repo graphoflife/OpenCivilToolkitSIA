@@ -6,7 +6,9 @@ Mit der Ausmitte an der Sohle (:mod:`opencivil.geotechnik.ausmitte`):
 
 - Kippen, je Kombination der Tragsicherheit, mit γ_G,inf nach Typ 1;
 - Kern, je Kombination des Gebrauchs: die Fuge klafft nicht;
-- Steifigkeit, je Richtung: nur ein steifes Fundament drückt eben.
+- Steifigkeit, je Richtung: nur ein steifes Fundament drückt eben. Ob es
+  starr ist, fragt auch die Setzung, die das Fundament der App bindet
+  (:func:`starr`): dieselbe Zahl K, dieselbe Grenze.
 
 EINHEITEN:
 SI-Basis; der Streifen je Meter.
@@ -106,7 +108,7 @@ class Steifigkeit(Fundamentnachweis):
         g = b.geometrie
         r = teil.richtung
         if g.form is Form.ANZUG:
-            dicke = meter(w, "d_m", "d_m", b.V_F / g.A)
+            dicke = meter(w, "d_m", "d_m", dicke_der_steifigkeit(b))
             p.wert(dicke, titel=T("Mittlere Dicke, Volumen durch Fläche der Sohle"))
         else:
             dicke = e["h"]
@@ -123,3 +125,23 @@ class Steifigkeit(Fundamentnachweis):
         v = Vergleich(grenze, K)
         v.bedingung(p, T("Steif genug für eine ebene Pressung"))
         return Fallausgang(ausgang=v, begruendung=T("Relative Steifigkeit des Fundaments."))
+
+
+def dicke_der_steifigkeit(b: Fundamentbefund) -> float:
+    """Die Dicke d in K, in m: h, beim Anzug die mittlere Dicke V_F/A (nach Vorgabe)."""
+    g = b.geometrie
+    return b.V_F / g.A if g.form is Form.ANZUG else g.h
+
+
+def starr(b: Fundamentbefund, E: float, M_E: float) -> bool:
+    """
+    Ob das Fundament in jeder Richtung starr ist, K ≥ 0.1 (Kap. 11.3) -- wie
+    der Nachweis :class:`Steifigkeit` rechnet, in SI: ``E`` des Betons,
+    ``M_E`` des Bodens unter der Sohle. Der Streifen nur quer: längs ist er
+    endlos. So rechnet die Setzung, die das Fundament bindet, starr oder
+    schlaff (:mod:`opencivil.projekt.aufbau.fundament`).
+    """
+    g = b.geometrie
+    laengen = (g.B_x,) if g.streifen else (g.B_x, g.B_y)
+    d = dicke_der_steifigkeit(b)
+    return all(steifigkeit(E=E, M_E=M_E, d=d, l=l) >= STARR for l in laengen)

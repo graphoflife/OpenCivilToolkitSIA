@@ -1,5 +1,5 @@
 ---
-erzeugt: 1be00367575d
+erzeugt: 8923164c9265
 art: modul
 tags: [modul]
 ---
@@ -104,12 +104,13 @@ Was die Stütze oder Wand von der Auflast wegnimmt – beim Streifen je Meter.
 ### pressung_schreiben
 
 ```python
-def pressung_schreiben(p: Protokoll, w: Zwischenwerte, druck: Optional[Pressung], *, N: Wert, M_x: Wert, M_y: Optional[Wert], B_x: Wert, B_y: Optional[Wert], zeichen: str='\\sigma', kurz: str='sigma') -> Optional[Wert]
+def pressung_schreiben(p: Protokoll, w: Zwischenwerte, druck: Optional[Pressung], *, N: Wert, M_x: Wert, M_y: Optional[Wert], B_x: Wert, B_y: Optional[Wert], index: str='', kurz: str='sigma') -> Optional[Wert]
 ```
 
 Die Pressung unter der Sohle mit ihren Zeilen: im Kern Trapez, auf einer
 Achse ausserhalb das Dreieck, zweiachsig klaffend das Ergebnis des
 Gleichgewichts. Zurück kommt die grösste – `None` ohne Gleichgewicht.
+`index` kommt vor «max» und «min» in den Index: «N» gibt σ_{N,max}.
 
 ### rechnung_schreiben
 
@@ -152,3 +153,22 @@ Das Moment der Stütze an der Sohle: `M + V·h`.
 - [[opencivil.fundament.gemeinsam]]
 - [[opencivil.fundament.konstruktiv]]
 - [[opencivil.fundament.querkraft]]
+
+## Formeln aus diesem Modul
+
+- [[Ausgriff der geneigten Seite]] · `_u_schreiben`
+- [[Ausmitte an der Sohle]] · `_fall_schreiben`
+- [[Fläche der Sohle]] · `gewicht_schreiben`
+- [[Gewicht an der Sohle]] · `gewicht_schreiben`
+- [[Gewicht der Auflast]] · `gewicht_schreiben`
+- [[Gewicht des Fundaments]] · `gewicht_schreiben`
+- [[Grösste Pressung bei klaffender Fuge]] · `pressung_schreiben`
+- [[Grösste Pressung im Kern]] · `pressung_schreiben`
+- [[Kleinste Pressung im Kern]] · `pressung_schreiben`
+- [[Mittlere Pressung]] · `_fall_schreiben`
+- [[Moment an der Sohle]] · `_sohlmoment`
+- [[Normalkraft an der Sohle]] · `_fall_schreiben`
+- [[Querschnittsfläche der Auflast]] · `gewicht_schreiben`
+- [[Querschnittsfläche des Fundaments]] · `volumen_schreiben`
+- [[Volumen]] · `volumen_schreiben`
+- [[Volumen der Auflast]] · `gewicht_schreiben`

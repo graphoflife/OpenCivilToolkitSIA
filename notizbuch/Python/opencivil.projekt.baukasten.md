@@ -1,5 +1,5 @@
 ---
-erzeugt: f86d1fe7897f
+erzeugt: 9c5ac7157a0b
 art: modul
 tags: [modul]
 ---
@@ -354,6 +354,30 @@ selbst an, von der Sohle an nach unten. Alles Weitere – `B`,
 `q_E`, `steifigkeit` ... – geht als Stichwort an den Eintrag;
 Masse in m, Pressungen in kN/m², die zulaessige Setzung in mm.
 
+#### Baukasten.einzelfundament
+
+```python
+def einzelfundament(self, name: str, beton: Materialangabe=None, stahl: Materialangabe=None, **felder: Any) -> EinzelfundamentEintrag
+```
+
+Ein Einzelfundament mit den Vorgaben der Oberflaeche, aber ohne ihre
+Startschicht und Startkombinationen: wer rechnet, gibt sie mit
+`schicht` und `kombination` selbst an, die Schichten vom Terrain
+an nach unten. `beton` und `stahl` sind Materialien des Projekts;
+ohne sie, und beim Wasser, nimmt es wie die Oberflaeche das erste
+passende. Alles Weitere – `form`, `B_x`, `t` ... – geht als
+Stichwort an den Eintrag; Masse in m, Durchmesser, Abstaende und
+Ueberdeckungen in mm. Die Kennungen seiner gebundenen Eintraege
+vergibt das Rechnen ([[opencivil.projekt.baukasten#Baukasten|aufbauen]]).
+
+#### Baukasten.streifenfundament
+
+```python
+def streifenfundament(self, name: str, beton: Materialangabe=None, stahl: Materialangabe=None, **felder: Any) -> StreifenfundamentEintrag
+```
+
+Ein Streifenfundament, je Meter – sonst wie [[opencivil.projekt.baukasten#Baukasten.einzelfundament|einzelfundament]].
+
 #### Baukasten.pfahl
 
 ```python
@@ -473,6 +497,7 @@ passende – bei Platte, Durchstanzen und Pfahl gleich.
 - [[opencivil.projekt.erdbeben]]
 - [[opencivil.projekt.erddruck]]
 - [[opencivil.projekt.fachwerkmodell]]
+- [[opencivil.projekt.fundament]]
 - [[opencivil.projekt.grundbruch]]
 - [[opencivil.projekt.lesen]]
 - [[opencivil.projekt.materialfelder]]

@@ -1,5 +1,5 @@
 ---
-erzeugt: f9182a626a8d
+erzeugt: fbedb313f797
 art: lexikon
 tags: [lexikon]
 ---
@@ -17,7 +17,7 @@ heisst darum: unsicher – die Quellen sind sich nicht einig, der Begriff
 stand nur in den Auszügen einer Suche, oder er ist nicht nachgeschlagen,
 sondern aus dem Fachgebrauch gewählt. Warum, steht unter der Tafel.
 
-253 Begriffe.
+254 Begriffe.
 
 | Deutsch | English | Français | Italiano |
 |---|---|---|---|
@@ -103,6 +103,7 @@ sondern aus dem Fachgebrauch gewählt. Warum, steht unter der Tafel.
 | die Ersatzimperfektion · die Ersatzimperfektionen | equivalent imperfection · equivalent imperfections ? | l’imperfection équivalente · les imperfections équivalentes ? | l’imperfezione equivalente · le imperfezioni equivalenti ? |
 | die Ersatzkraft · die Ersatzkräfte | equivalent static force · equivalent static forces ? | la force de remplacement · les forces de remplacement ? | la forza sostitutiva · le forze sostitutive ? |
 | das Ersatzkraftverfahren · die Ersatzkraftverfahren | equivalent static force method · equivalent static force methods ? | la méthode des forces de remplacement · les méthodes des forces de remplacement ? | il metodo delle forze sostitutive · i metodi delle forze sostitutive ? |
+| die Expositionsklasse · die Expositionsklassen | exposure class · exposure classes ? | la classe d’exposition · les classes d’exposition ? | la classe di esposizione · le classi di esposizione ? |
 | das Fachwerk · die Fachwerke | truss · trusses | le treillis · les treillis | la travatura reticolare · le travature reticolari |
 | das Fachwerkmodell · die Fachwerkmodelle | strut-and-tie model · strut-and-tie models ? | le modèle bielles-tirants · les modèles bielles-tirants ? | il modello tirante-puntone · i modelli tirante-puntone ? |
 | die Faserrichtung · die Faserrichtungen | grain direction · grain directions ? | la direction du fil · les directions du fil ? | la direzione della fibratura · le direzioni della fibratura ? |
@@ -441,6 +442,9 @@ sondern aus dem Fachgebrauch gewählt. Warum, steht unter der Tafel.
 - **Ersatzkraftverfahren**, English: nicht nachgeschlagen, aus dem Fachgebrauch; EN 1998-1, 4.3.3.2 heisst es «lateral force method of analysis»; Alternative «lateral force method».
 - **Ersatzkraftverfahren**, Français: nur aus Auszügen einer Suche belegt
 - **Ersatzkraftverfahren**, Italiano: nicht nachgeschlagen, aus dem Fachgebrauch; Kein Schweizer Beleg gefunden. Alternativen: «metodo di analisi con forze laterali» (EN 1998-1) oder «analisi statica lineare» (NTC Italien).
+- **Expositionsklasse**, English: nur aus Auszügen einer Suche belegt
+- **Expositionsklasse**, Français: nur aus Auszügen einer Suche belegt
+- **Expositionsklasse**, Italiano: nur aus Auszügen einer Suche belegt
 - **Fachwerkmodell**, English: nicht nachgeschlagen, aus dem Fachgebrauch
 - **Fachwerkmodell**, Français: nicht nachgeschlagen, aus dem Fachgebrauch; auch «modèle de treillis» (m), näher am deutschen Wort; keine gelesene Quelle
 - **Fachwerkmodell**, Italiano: nicht nachgeschlagen, aus dem Fachgebrauch; auch «modello a traliccio» (m); keine gelesene Quelle
@@ -918,6 +922,8 @@ sondern aus dem Fachgebrauch gewählt. Warum, steht unter der Tafel.
 - https://edu.epfl.ch/coursebook/fr/structures-en-metal-CIVIL-235 (effort tranchant): Querkraftwiderstand (fr)
 - https://edu.epfl.ch/coursebook/fr/structures-en-metal-CIVIL-235 (flambage); https://iate.europa.eu/entry/result/1405815: Knicklänge (fr)
 - https://edu.epfl.ch/coursebook/fr/structures-en-metal-CIVIL-235 (flexion); keine öffentliche Quelle gelesen, übliche Fachsprache: Biegewiderstand (fr)
+- https://holcim.ch/sites/switzerland/files/docs/betonnorm_sn-en-206_fr.pdf; CRB, Anhang 315F21 («Classe d’exposition … XC2(CH)»), Suchergebnisse: Expositionsklasse (fr)
+- https://holcim.ch/sites/switzerland/files/docs/betonnorm_sn-en-206_it.pdf; CRB, Merkblatt 14 (2017, it.) («classe di esposizione XC2(CH)»), Suchergebnisse: Expositionsklasse (it)
 - https://iate.europa.eu/entry/result/1145590; EPFL IBETON, Kursbeschreibungen und «Introduction à la norme SIA 262» (Suchauszug): Fliessgrenze (fr)
 - https://iate.europa.eu/entry/result/1154517: Schlankheit (fr), Schlankheit (it)
 - https://iate.europa.eu/entry/result/1240698: Riss (en), Riss (fr)
@@ -956,6 +962,7 @@ sondern aus dem Fachgebrauch gewählt. Warum, steht unter der Tafel.
 - https://iate.europa.eu/entry/result/3508097: Schwerpunkt (en)
 - https://iate.europa.eu/entry/result/765988; https://iate.europa.eu/entry/result/1490034: Fliessgrenze (it)
 - https://infoscience.epfl.ch/record/111688?ln=fr («Dimensionnement des structures en béton»): Bemessung (fr)
+- https://insights.snv.ch/en/page/concrete-specification-performance-production-and-en (SN EN 206+A2/ND:2025), Suchergebnis; EN 206, Terminologie der Sprachfassung: Expositionsklasse (en)
 - https://learn.microsoft.com/fr-fr/contribute/content/markdown-reference (Alert «Avertissement»); Wikidata (wbgetentities, Labels/Sitelinks) Q1759104: Warnung (fr)
 - https://learn.microsoft.com/fr-fr/contribute/content/markdown-reference («Alertes (Remarque, Conseil, …)»): Hinweis (fr)
 - https://learn.microsoft.com/fr-fr/contribute/content/markdown-reference («Chaque entrée de la première colonne»): Eintrag (fr)

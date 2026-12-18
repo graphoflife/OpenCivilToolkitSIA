@@ -1,5 +1,5 @@
 ---
-erzeugt: 824f01660440
+erzeugt: eb32c8218559
 art: modul
 tags: [modul]
 ---
@@ -64,6 +64,7 @@ Was beim Zusammenbauen eines Projekts entsteht.
 - `warnungen: List[Warnung] = field(default_factory=list)` – Was beim Aufbau auffiel, je Eintrag ([[opencivil.projekt.aufbau.kern#Aufbau.warnen|warnen]]).
 - `befunde: Dict[str, Any] = field(default_factory=dict)` – Was [[opencivil.projekt.aufbau.kern#Aufbau.befund_im_aufbau|befund_im_aufbau]] schon geholt hat, je Bauteil.
 - `vorrat: Optional[Befundquelle] = None` – Woher [[opencivil.projekt.aufbau.kern#Aufbau.befund_im_aufbau|befund_im_aufbau]] einen Befund nimmt, den ein frueherer Aufbau gerechnet hat, solange das Bauteil und was es liest dasselbe ist – der Dienst merkt ihn sich zwischen zwei Anfragen ([[opencivil.web.speicher#Lauf.befund|befund]]). Ohne rechnet jeder Aufbau ihn neu.
+- `gebunden: Dict[str, 'Gebunden'] = field(default_factory=dict)` – Je Kennung die Eintraege, die ein Bauteil bindet: Grundbruch und Setzungen eines Fundaments ([[opencivil.projekt.aufbau.kern#Gebunden|Gebunden]]) – gebaut wie jedes andere, unter [[opencivil.projekt.aufbau.kern#Aufbau|teile]], oder unfertig, unter [[opencivil.projekt.aufbau.kern#Aufbau|unfertige]].
 
 #### Aufbau.befund_im_aufbau
 
@@ -366,7 +367,7 @@ def urteile_von(self, kennung: str, urteile: Iterable[NachweisUrteil]) -> List[N
 ```
 
 Die Urteile eines Bauteils – erkannt an den Nachweisen, die bei ihm
-angemeldet sind.
+angemeldet sind, und an denen, die es mit zeigt ([[opencivil.projekt.aufbau.kern#Bauteil|Bauteil.mitgezeigt]]).
 
 Nicht am Namen: den Anzeigetext zu zerlegen hat schon einmal die
 Nachweise mehrerer Platten in dieselbe Tabelle gepackt.
@@ -447,6 +448,7 @@ steht hier – niemand muss es aus einer Kennung wie «q1.x» zurueckgewinnen.
 - `ohne_nachweis: str = ''` – Warum es keinen seiner Nachweise fuehrt – leer, wenn nichts fehlt ([[opencivil.projekt.aufbau.kern#Aufbau.ohne_nachweis|Aufbau.ohne_nachweis]]).
 - `schubfluss: Any = None` – Bei einer Querschnittsanalyse mit Schnitt und Fall ihr Schubfluss ([[opencivil.nachweis.qa_schubfluss#SchubflussQA|SchubflussQA]]): seine Zeilen stehen unter dem Bauteil wie die Kennzahlen. Sonst keiner.
 - `aus_system: Any = None` – Bei einer Querschnittsanalyse mit Balkensystem, was sie daraus nahm ([[opencivil.projekt.aufbau.aus_system#AusDemSystem|AusDemSystem]]). Sonst nichts.
+- `mitgezeigt: List[Nachweis] = field(default_factory=list)` – Nachweise anderer Bauteile, die seine Tabelle nach den eigenen zeigt, je mit dem Auge zu ihrer Herleitung ([[opencivil.projekt.aufbau.kern#Aufbau.urteile_von|Aufbau.urteile_von]]): beim Fundament Grundbruch, Gleiten und Setzung seiner gebundenen Eintraege, beim gebundenen Grundbruch das Kippen des Fundaments ([[opencivil.projekt.aufbau.fundament|fundament]]). Gerechnet werden sie dort, wo sie angemeldet sind.
 
 #### Bauteil.kennung
 
@@ -487,6 +489,23 @@ def ziele(self) -> List[str]
 
 Was ein Lauf fuer dieses Bauteil rechnet: was es vorab herleitet, seine
 Nachweise ([[opencivil.projekt.aufbau.kern#Bauteil|nachweise]]), dann die weiteren Ziele.
+
+### Gebunden
+
+```python
+@dataclass
+class Gebunden
+```
+
+Ein Eintrag, den ein anderes Bauteil bindet: der Grundbruch und die
+Setzungen eines Fundaments ([[opencivil.projekt.aufbau.fundament|fundament]]).
+Er steht in keiner Liste des Projekts und wird nicht gespeichert; jeder
+Aufbau baut ihn neu aus seinem Besitzer, mit dem Code seiner App.
+
+- `eintrag: Any` – Der Eintrag, wie seine App ihn kennt – ein Grundbruch, eine Setzung.
+- `liste: str` – Die Liste seiner App: «grundbrueche».
+- `besitzer: Any` – Der Eintrag, der ihn bindet.
+- `besitzerliste: str` – Dessen Liste: «einzelfundamente».
 
 ### baustoff_bauen
 
@@ -764,6 +783,7 @@ Feldes; `mehr` fuer die Analyse.
 - [[opencivil.projekt.aufbau.erdbeben]]
 - [[opencivil.projekt.aufbau.erddruck]]
 - [[opencivil.projekt.aufbau.fachwerkmodell]]
+- [[opencivil.projekt.aufbau.fundament]]
 - [[opencivil.projekt.aufbau.grundbruch]]
 - [[opencivil.projekt.aufbau.mauerwerk]]
 - [[opencivil.projekt.aufbau.pfahl]]

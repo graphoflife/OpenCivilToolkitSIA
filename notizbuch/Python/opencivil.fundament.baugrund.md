@@ -1,5 +1,5 @@
 ---
-erzeugt: f0349681e481
+erzeugt: f05edfdc994a
 art: modul
 tags: [modul]
 ---
@@ -13,7 +13,9 @@ Mit der Ausmitte an der Sohle ([[opencivil.geotechnik.ausmitte]]):
 
 - Kippen, je Kombination der Tragsicherheit, mit γ_G,inf nach Typ 1;
 - Kern, je Kombination des Gebrauchs: die Fuge klafft nicht;
-- Steifigkeit, je Richtung: nur ein steifes Fundament drückt eben.
+- Steifigkeit, je Richtung: nur ein steifes Fundament drückt eben. Ob es
+  starr ist, fragt auch die Setzung, die das Fundament der App bindet
+  ([[opencivil.fundament.baugrund#starr|starr]]): dieselbe Zahl K, dieselbe Grenze.
 
 
 ## EINHEITEN
@@ -98,6 +100,26 @@ Vorgabe, nicht nachgeschlagen).
 def ein_teil(self, e, p, w, b, teil, vorweg) -> Fallausgang
 ```
 
+### dicke_der_steifigkeit
+
+```python
+def dicke_der_steifigkeit(b: Fundamentbefund) -> float
+```
+
+Die Dicke d in K, in m: h, beim Anzug die mittlere Dicke V_F/A (nach Vorgabe).
+
+### starr
+
+```python
+def starr(b: Fundamentbefund, E: float, M_E: float) -> bool
+```
+
+Ob das Fundament in jeder Richtung starr ist, K ≥ 0.1 (Kap. 11.3) – wie
+der Nachweis [[opencivil.fundament.baugrund#Steifigkeit|Steifigkeit]] rechnet, in SI: `E` des Betons,
+`M_E` des Bodens unter der Sohle. Der Streifen nur quer: längs ist er
+endlos. So rechnet die Setzung, die das Fundament bindet, starr oder
+schlaff ([[opencivil.projekt.aufbau.fundament]]).
+
 
 ## Braucht
 
@@ -117,3 +139,8 @@ def ein_teil(self, e, p, w, b, teil, vorweg) -> Fallausgang
 ## Gebraucht von
 
 - [[opencivil.fundament.nachweise]]
+- [[opencivil.projekt.aufbau.fundament]]
+
+## Formeln aus diesem Modul
+
+- [[Relative Steifigkeit]] · `Steifigkeit.ein_teil`

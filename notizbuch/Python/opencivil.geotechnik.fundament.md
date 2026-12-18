@@ -1,5 +1,5 @@
 ---
-erzeugt: 2e8fcaa2718b
+erzeugt: cf0606a9692c
 art: modul
 tags: [modul]
 ---
@@ -137,6 +137,7 @@ drainiert, sonst `None`. `abscheren` zählt nur drainiert.
 - `delta_faktor: Groesse`
 - `gamma_R: Groesse`
 - `praefix: str`
+- `naechste_schicht: Optional[Tuple[float, str]] = None` – Wo unter der Sohle ein anderer Boden beginnt: die Tiefe unter der Sohle in m und sein Name – ohne Angabe reicht der Boden tief genug. Reicht der Gleitkörper hinein, sagt es der Grundbruch (seit 2026-12-18, für die Fundamente der App, deren Baugrund aus Schichten besteht).
 - `definitionen: Dict[str, WertDef] = field(default_factory=dict, init=False)`
 - `berechnungen: List[Berechnung] = field(default_factory=list, init=False)`
 
@@ -411,6 +412,7 @@ acht Angaben – breiter als die Spalte.
 - [[opencivil.geotechnik.kippen]]
 - [[opencivil.projekt.aufbau.grundbruch]]
 - [[opencivil.projekt.aufbau.kern]]
+- [[opencivil.projekt.fundament]]
 - [[opencivil.projekt.grundbruch]]
 - [[opencivil.web.grundbruchdaten]]
 

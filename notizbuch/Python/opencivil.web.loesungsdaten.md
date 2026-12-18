@@ -1,5 +1,5 @@
 ---
-erzeugt: 19bfd726c082
+erzeugt: 5348447b0aa9
 art: modul
 tags: [modul]
 ---
@@ -59,6 +59,20 @@ Zwischenspeicher ([[opencivil.web.dienst#rechnen|opencivil.web.dienst.rechnen]])
 hier gerechnet. In `sprache` gesetzt ist nur, was als Markdown oder
 LaTeX mitkommt ([[opencivil.web.loesungsdaten#protokoll_liste|protokoll_liste]]); jeden anderen Satz uebersetzt
 der Dienst am Ausgang. Der Zwischenspeicher kennt so keine Sprache.
+
+### gebunden
+
+```python
+def gebunden(aufbau: Aufbau) -> Dict[str, Any]
+```
+
+Je Kennung eines Eintrags, den ein Fundament bindet: seine Liste, er
+selbst, wie das Fundament ihn heute bindet – in der Form der Datei;
+die Seite zeigt ihn gesperrt –, und wer ihn bindet (`von`): Liste,
+Kennung und Name, dazu die Sätze, die die Seite an ihm zeigt: woher
+er kommt, kurz in der Liste («aus Einzelfundament «F1»») und ganz über
+seinen Eingaben, und wo er sich ändern lässt, wenn jemand es versucht.
+Gespeichert wird er nie ([[opencivil.projekt.aufbau.kern#Aufbau|gebunden]]).
 
 ### obergrenzen
 

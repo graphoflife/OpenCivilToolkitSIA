@@ -1,5 +1,5 @@
 ---
-erzeugt: 3bfc25b31577
+erzeugt: c52e4cc93740
 art: modul
 tags: [modul]
 ---
@@ -97,8 +97,9 @@ k_e aus der Ausmitte der Stützenlast (57).
 class DurchstanzenPlatte(Fundamentnachweis)
 ```
 
-In einer Bodenplatte: der Schnitt in der Platte 0.5·d_v innerhalb der
-einspringenden Ecke (SIA 262:2025, Figur 24c). Die Last verteilt sich
+In einer Bodenplatte: der Schnitt in der Platte 0.5·d_v vor der
+einspringenden Ecke, innerhalb des Umrisses der Vertiefung (SIA 262:2025,
+Figur 24c). Die Last verteilt sich
 gleichmässig über die Einzugsfläche; durch den Schnitt geht, was
 ausserhalb liegt. ψ mit r_s = 0.22·√A_E und m_sd/m_Rd = 1 (nach Vorgabe,
 nicht nachgeschlagen).
@@ -144,7 +145,6 @@ def ein_teil(self, e, p, w, b, teil, k_g) -> Fallausgang
 - [[opencivil.durchstanzen.stelle]]
 - [[opencivil.fundament.bauteil]]
 - [[opencivil.fundament.gemeinsam]]
-- [[opencivil.fundament.geometrie]]
 - [[opencivil.fundament.herleitung]]
 - [[opencivil.fundament.schnitte]]
 - [[opencivil.nachweis.querkraft_ohne_buegel]]
@@ -153,3 +153,21 @@ def ein_teil(self, e, p, w, b, teil, k_g) -> Fallausgang
 ## Gebraucht von
 
 - [[opencivil.fundament.nachweise]]
+
+## Formeln aus diesem Modul
+
+- [[Abstand bis zum Rand]] · `_psi_schreiben`
+- [[Abstand zum Momentennullpunkt]] · `DurchstanzenPlatte.ein_teil`
+- [[Ausmitte der Stützenlast]] · `_k_e_schreiben`
+- [[Beiwert k_e]] · `_k_e_schreiben`
+- [[Beiwert k_r]] · `Durchstanzen._schreiben`
+- [[Beiwert k_r]] · `DurchstanzenPlatte.ein_teil`
+- [[Durchmesser des flächengleichen Kreises]] · `_k_e_schreiben`
+- [[Durchstanzwiderstand]] · `Durchstanzen._schreiben`
+- [[Durchstanzwiderstand der Platte]] · `DurchstanzenPlatte.ein_teil`
+- [[Massgebende Querkraft beim Durchstanzen]] · `Durchstanzen._schreiben`
+- [[Massgebende Rotation]] · `_psi_schreiben`
+- [[Pressung über die Einzugsfläche]] · `DurchstanzenPlatte.ein_teil`
+- [[Querkraft durch den Schnitt in der Platte]] · `DurchstanzenPlatte.ein_teil`
+- [[Rotation der Platte]] · `DurchstanzenPlatte.ein_teil`
+- [[Rotation des Fundaments]] · `_psi_schreiben`

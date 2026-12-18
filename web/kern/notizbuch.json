@@ -359,6 +359,84 @@
       "bereich": "Grundbruch"
     },
     {
+      "name": "Resultierende im Kern",
+      "pfad": "Formelsammlung/Themen/Resultierende im Kern.md",
+      "art": "thema",
+      "bereich": "Einzelfundamente"
+    },
+    {
+      "name": "Steifigkeit",
+      "pfad": "Formelsammlung/Themen/Steifigkeit.md",
+      "art": "thema",
+      "bereich": "Einzelfundamente"
+    },
+    {
+      "name": "Biegung",
+      "pfad": "Formelsammlung/Themen/Biegung.md",
+      "art": "thema",
+      "bereich": "Einzelfundamente"
+    },
+    {
+      "name": "Obere Bewehrung",
+      "pfad": "Formelsammlung/Themen/Obere Bewehrung.md",
+      "art": "thema",
+      "bereich": "Einzelfundamente"
+    },
+    {
+      "name": "Örtliche Pressung",
+      "pfad": "Formelsammlung/Themen/Örtliche Pressung.md",
+      "art": "thema",
+      "bereich": "Einzelfundamente"
+    },
+    {
+      "name": "Druckzonenhöhe",
+      "pfad": "Formelsammlung/Themen/Druckzonenhöhe.md",
+      "art": "thema",
+      "bereich": ""
+    },
+    {
+      "name": "Mindestbewehrung gegen Risse",
+      "pfad": "Formelsammlung/Themen/Mindestbewehrung gegen Risse.md",
+      "art": "thema",
+      "bereich": "Einzelfundamente"
+    },
+    {
+      "name": "Stababstand",
+      "pfad": "Formelsammlung/Themen/Stababstand.md",
+      "art": "thema",
+      "bereich": "Einzelfundamente"
+    },
+    {
+      "name": "Querbewehrung",
+      "pfad": "Formelsammlung/Themen/Querbewehrung.md",
+      "art": "thema",
+      "bereich": "Einzelfundamente"
+    },
+    {
+      "name": "Überdeckung",
+      "pfad": "Formelsammlung/Themen/Überdeckung.md",
+      "art": "thema",
+      "bereich": ""
+    },
+    {
+      "name": "Verankerung",
+      "pfad": "Formelsammlung/Themen/Verankerung.md",
+      "art": "thema",
+      "bereich": "Einzelfundamente"
+    },
+    {
+      "name": "Durchstanzen der Bodenplatte",
+      "pfad": "Formelsammlung/Themen/Durchstanzen der Bodenplatte.md",
+      "art": "thema",
+      "bereich": "Einzelfundamente"
+    },
+    {
+      "name": "Querkraft der Bodenplatte",
+      "pfad": "Formelsammlung/Themen/Querkraft der Bodenplatte.md",
+      "art": "thema",
+      "bereich": "Streifenfundamente"
+    },
+    {
       "name": "Böschung",
       "pfad": "Formelsammlung/Themen/Böschung.md",
       "art": "thema",
@@ -426,6 +504,17 @@
       ]
     },
     {
+      "name": "Abstand bis zum Rand",
+      "pfad": "Formelsammlung/Formeln/Abstand bis zum Rand.md",
+      "art": "formel",
+      "zeichen": [
+        "r_{sx}"
+      ],
+      "themen": [
+        "Durchstanzen"
+      ]
+    },
+    {
       "name": "Abstand des Grundwassers unter der Sohle",
       "pfad": "Formelsammlung/Formeln/Abstand des Grundwassers unter der Sohle.md",
       "art": "formel",
@@ -441,10 +530,12 @@
       "pfad": "Formelsammlung/Formeln/Abstand zum Momentennullpunkt.md",
       "art": "formel",
       "zeichen": [
-        "r_{sx}"
+        "r_{sx}",
+        "r_s"
       ],
       "themen": [
-        "Durchstanzen"
+        "Durchstanzen",
+        "Durchstanzen der Bodenplatte"
       ]
     },
     {
@@ -576,6 +667,17 @@
       ]
     },
     {
+      "name": "Ausgriff der geneigten Seite",
+      "pfad": "Formelsammlung/Formeln/Ausgriff der geneigten Seite.md",
+      "art": "formel",
+      "zeichen": [
+        "u"
+      ],
+      "themen": [
+        "Fundament"
+      ]
+    },
+    {
       "name": "Auslenkung aus einem Geschoss",
       "pfad": "Formelsammlung/Formeln/Auslenkung aus einem Geschoss.md",
       "art": "formel",
@@ -615,7 +717,21 @@
       ],
       "themen": [
         "Grundbruch",
-        "Kippen"
+        "Kippen",
+        "Fundament",
+        "Resultierende im Kern"
+      ]
+    },
+    {
+      "name": "Ausmitte der Stützenlast",
+      "pfad": "Formelsammlung/Formeln/Ausmitte der Stützenlast.md",
+      "art": "formel",
+      "zeichen": [
+        "e_u"
+      ],
+      "themen": [
+        "Durchstanzen",
+        "Durchstanzen der Bodenplatte"
       ]
     },
     {
@@ -625,6 +741,17 @@
       "zeichen": [],
       "themen": [
         "Mauerwerk"
+      ]
+    },
+    {
+      "name": "Ausmitte, bezogen auf den Kern des Rechtecks",
+      "pfad": "Formelsammlung/Formeln/Ausmitte, bezogen auf den Kern des Rechtecks.md",
+      "art": "formel",
+      "zeichen": [
+        "\\eta_K"
+      ],
+      "themen": [
+        "Resultierende im Kern"
       ]
     },
     {
@@ -680,6 +807,17 @@
       ]
     },
     {
+      "name": "Beginn der Verankerung",
+      "pfad": "Formelsammlung/Formeln/Beginn der Verankerung.md",
+      "art": "formel",
+      "zeichen": [
+        "x_A"
+      ],
+      "themen": [
+        "Verankerung"
+      ]
+    },
+    {
       "name": "Beide Lagen fliessen auf Zug",
       "pfad": "Formelsammlung/Formeln/Beide Lagen fliessen auf Zug.md",
       "art": "formel",
@@ -724,7 +862,9 @@
       "themen": [
         "Kennzahlen",
         "Querkraft",
-        "Durchstanzen"
+        "Durchstanzen",
+        "Durchstanzen der Bodenplatte",
+        "Querkraft der Bodenplatte"
       ]
     },
     {
@@ -736,6 +876,17 @@
       ],
       "themen": [
         "Durchstanzen"
+      ]
+    },
+    {
+      "name": "Beiwert der örtlichen Pressung",
+      "pfad": "Formelsammlung/Formeln/Beiwert der örtlichen Pressung.md",
+      "art": "formel",
+      "zeichen": [
+        "k_c"
+      ],
+      "themen": [
+        "Örtliche Pressung"
       ]
     },
     {
@@ -805,7 +956,8 @@
       ],
       "themen": [
         "Kennzahlen",
-        "Querkraft"
+        "Querkraft",
+        "Querkraft der Bodenplatte"
       ]
     },
     {
@@ -821,7 +973,20 @@
         "Sprödes Versagen unter Zug",
         "Zwängung auf Biegung",
         "Sprödes Versagen je Richtung",
+        "Mindestbewehrung gegen Risse",
         "Spannung-Dehnung-Analyse"
+      ]
+    },
+    {
+      "name": "Beiwert k_e",
+      "pfad": "Formelsammlung/Formeln/Beiwert k_e.md",
+      "art": "formel",
+      "zeichen": [
+        "k_e"
+      ],
+      "themen": [
+        "Durchstanzen",
+        "Durchstanzen der Bodenplatte"
       ]
     },
     {
@@ -832,7 +997,8 @@
         "k_r"
       ],
       "themen": [
-        "Durchstanzen"
+        "Durchstanzen",
+        "Durchstanzen der Bodenplatte"
       ]
     },
     {
@@ -1274,6 +1440,34 @@
       ]
     },
     {
+      "name": "Bewehrung je Meter",
+      "pfad": "Formelsammlung/Formeln/Bewehrung je Meter.md",
+      "art": "formel",
+      "zeichen": [
+        "a_{sx}"
+      ],
+      "themen": [
+        "Biegung",
+        "Obere Bewehrung",
+        "Sprödes Versagen",
+        "Mindestbewehrung gegen Risse",
+        "Querbewehrung"
+      ]
+    },
+    {
+      "name": "Bewehrung über die Breite",
+      "pfad": "Formelsammlung/Formeln/Bewehrung über die Breite.md",
+      "art": "formel",
+      "zeichen": [
+        "A_s"
+      ],
+      "themen": [
+        "Biegung",
+        "Obere Bewehrung",
+        "Sprödes Versagen"
+      ]
+    },
+    {
       "name": "Bewehrungsgehalt",
       "pfad": "Formelsammlung/Formeln/Bewehrungsgehalt.md",
       "art": "formel",
@@ -1357,7 +1551,8 @@
       ],
       "themen": [
         "Kennzahlen",
-        "Duktilität"
+        "Duktilität",
+        "Druckzonenhöhe"
       ]
     },
     {
@@ -1519,6 +1714,19 @@
       ],
       "themen": [
         "Stabquerschnitte"
+      ]
+    },
+    {
+      "name": "Biegewiderstand",
+      "pfad": "Formelsammlung/Formeln/Biegewiderstand.md",
+      "art": "formel",
+      "zeichen": [
+        "M_{Rd}"
+      ],
+      "themen": [
+        "Biegung",
+        "Obere Bewehrung",
+        "Sprödes Versagen"
       ]
     },
     {
@@ -1706,6 +1914,18 @@
       ]
     },
     {
+      "name": "Dehnung der Bewehrung",
+      "pfad": "Formelsammlung/Formeln/Dehnung der Bewehrung.md",
+      "art": "formel",
+      "zeichen": [
+        "\\varepsilon_v"
+      ],
+      "themen": [
+        "Querkraft",
+        "Querkraft der Bodenplatte"
+      ]
+    },
+    {
       "name": "Dehnung der Zugbewehrung",
       "pfad": "Formelsammlung/Formeln/Dehnung der Zugbewehrung.md",
       "art": "formel",
@@ -1878,6 +2098,19 @@
       ]
     },
     {
+      "name": "Druckzonenhöhe aus dem Spannungsblock",
+      "pfad": "Formelsammlung/Formeln/Druckzonenhöhe aus dem Spannungsblock.md",
+      "art": "formel",
+      "zeichen": [
+        "x"
+      ],
+      "themen": [
+        "Biegung",
+        "Obere Bewehrung",
+        "Sprödes Versagen"
+      ]
+    },
+    {
       "name": "Druckzonenhöhe im Stützstreifen",
       "pfad": "Formelsammlung/Formeln/Druckzonenhöhe im Stützstreifen.md",
       "art": "formel",
@@ -1918,7 +2151,8 @@
         "b"
       ],
       "themen": [
-        "Durchstanzen"
+        "Durchstanzen",
+        "Durchstanzen der Bodenplatte"
       ]
     },
     {
@@ -1930,6 +2164,28 @@
       ],
       "themen": [
         "Durchstanzen"
+      ]
+    },
+    {
+      "name": "Durchstanzwiderstand",
+      "pfad": "Formelsammlung/Formeln/Durchstanzwiderstand.md",
+      "art": "formel",
+      "zeichen": [
+        "V_{Rd,c}"
+      ],
+      "themen": [
+        "Durchstanzen"
+      ]
+    },
+    {
+      "name": "Durchstanzwiderstand der Platte",
+      "pfad": "Formelsammlung/Formeln/Durchstanzwiderstand der Platte.md",
+      "art": "formel",
+      "zeichen": [
+        "V_{Rd,c}"
+      ],
+      "themen": [
+        "Durchstanzen der Bodenplatte"
       ]
     },
     {
@@ -2095,7 +2351,10 @@
       "pfad": "Formelsammlung/Formeln/Erfüllungsgrad.md",
       "art": "formel",
       "zeichen": [
-        "\\alpha_{eff,x}"
+        "\\alpha_{eff,x}",
+        "\\alpha_{KW}",
+        "\\alpha_{KF}",
+        "\\alpha_{eff,GL}"
       ],
       "themen": [
         "Biegung und Normalkraft",
@@ -2132,6 +2391,19 @@
         "Durchstanzen",
         "Mauerwerk",
         "Kippen",
+        "Resultierende im Kern",
+        "Steifigkeit",
+        "Biegung",
+        "Obere Bewehrung",
+        "Örtliche Pressung",
+        "Druckzonenhöhe",
+        "Mindestbewehrung gegen Risse",
+        "Stababstand",
+        "Querbewehrung",
+        "Überdeckung",
+        "Verankerung",
+        "Durchstanzen der Bodenplatte",
+        "Querkraft der Bodenplatte",
         "Böschung"
       ]
     },
@@ -2156,6 +2428,17 @@
       "zeichen": [],
       "themen": [
         "Blechverbunddecke"
+      ]
+    },
+    {
+      "name": "Erhöhte Druckfestigkeit",
+      "pfad": "Formelsammlung/Formeln/Erhöhte Druckfestigkeit.md",
+      "art": "formel",
+      "zeichen": [
+        "\\sigma_{c,Rd}"
+      ],
+      "themen": [
+        "Örtliche Pressung"
       ]
     },
     {
@@ -2302,6 +2585,17 @@
       ],
       "themen": [
         "Innerer Pfahlwiderstand"
+      ]
+    },
+    {
+      "name": "Fläche der Sohle",
+      "pfad": "Formelsammlung/Formeln/Fläche der Sohle.md",
+      "art": "formel",
+      "zeichen": [
+        "A"
+      ],
+      "themen": [
+        "Fundament"
       ]
     },
     {
@@ -2766,6 +3060,18 @@
       ]
     },
     {
+      "name": "Gedrückte Fläche",
+      "pfad": "Formelsammlung/Formeln/Gedrückte Fläche.md",
+      "art": "formel",
+      "zeichen": [
+        "A_c"
+      ],
+      "themen": [
+        "Biegung",
+        "Sprödes Versagen"
+      ]
+    },
+    {
       "name": "Gedrückte Länge eines Pfeilers",
       "pfad": "Formelsammlung/Formeln/Gedrückte Länge eines Pfeilers.md",
       "art": "formel",
@@ -2808,6 +3114,17 @@
       ]
     },
     {
+      "name": "Gerade Länge der Verankerung",
+      "pfad": "Formelsammlung/Formeln/Gerade Länge der Verankerung.md",
+      "art": "formel",
+      "zeichen": [
+        "l_{g}"
+      ],
+      "themen": [
+        "Verankerung"
+      ]
+    },
+    {
       "name": "Gesamtsetzung",
       "pfad": "Formelsammlung/Formeln/Gesamtsetzung.md",
       "art": "formel",
@@ -2816,6 +3133,39 @@
       ],
       "themen": [
         "Setzung"
+      ]
+    },
+    {
+      "name": "Gewicht an der Sohle",
+      "pfad": "Formelsammlung/Formeln/Gewicht an der Sohle.md",
+      "art": "formel",
+      "zeichen": [
+        "G"
+      ],
+      "themen": [
+        "Fundament"
+      ]
+    },
+    {
+      "name": "Gewicht der Auflast",
+      "pfad": "Formelsammlung/Formeln/Gewicht der Auflast.md",
+      "art": "formel",
+      "zeichen": [
+        "G_A"
+      ],
+      "themen": [
+        "Fundament"
+      ]
+    },
+    {
+      "name": "Gewicht des Fundaments",
+      "pfad": "Formelsammlung/Formeln/Gewicht des Fundaments.md",
+      "art": "formel",
+      "zeichen": [
+        "G_F"
+      ],
+      "themen": [
+        "Fundament"
       ]
     },
     {
@@ -2836,6 +3186,17 @@
       "zeichen": [],
       "themen": [
         "Erdbeben"
+      ]
+    },
+    {
+      "name": "Gewicht je Fläche",
+      "pfad": "Formelsammlung/Formeln/Gewicht je Fläche.md",
+      "art": "formel",
+      "zeichen": [
+        "g_m"
+      ],
+      "themen": [
+        "Obere Bewehrung"
       ]
     },
     {
@@ -2960,7 +3321,8 @@
       ],
       "themen": [
         "Duktilität",
-        "Duktilität je Richtung"
+        "Duktilität je Richtung",
+        "Druckzonenhöhe"
       ]
     },
     {
@@ -3064,6 +3426,28 @@
       ]
     },
     {
+      "name": "Grösste Pressung bei klaffender Fuge",
+      "pfad": "Formelsammlung/Formeln/Grösste Pressung bei klaffender Fuge.md",
+      "art": "formel",
+      "zeichen": [
+        "\\sigma_{N,max}"
+      ],
+      "themen": [
+        "Fundament"
+      ]
+    },
+    {
+      "name": "Grösste Pressung im Kern",
+      "pfad": "Formelsammlung/Formeln/Grösste Pressung im Kern.md",
+      "art": "formel",
+      "zeichen": [
+        "\\sigma_{N,max}"
+      ],
+      "themen": [
+        "Fundament"
+      ]
+    },
+    {
       "name": "Grösste Teilung der Hauptbewehrung",
       "pfad": "Formelsammlung/Formeln/Grösste Teilung der Hauptbewehrung.md",
       "art": "formel",
@@ -3083,6 +3467,17 @@
       ],
       "themen": [
         "Konstruktive Regeln"
+      ]
+    },
+    {
+      "name": "Grösster Stababstand",
+      "pfad": "Formelsammlung/Formeln/Grösster Stababstand.md",
+      "art": "formel",
+      "zeichen": [
+        "s_{max}"
+      ],
+      "themen": [
+        "Stababstand"
       ]
     },
     {
@@ -3214,7 +3609,10 @@
         "z"
       ],
       "themen": [
-        "Zwängung auf Biegung"
+        "Zwängung auf Biegung",
+        "Biegung",
+        "Obere Bewehrung",
+        "Sprödes Versagen"
       ]
     },
     {
@@ -3253,6 +3651,17 @@
       "zeichen": [],
       "themen": [
         "Blechverbunddecke"
+      ]
+    },
+    {
+      "name": "Kernweite am Streifen",
+      "pfad": "Formelsammlung/Formeln/Kernweite am Streifen.md",
+      "art": "formel",
+      "zeichen": [
+        "e_K"
+      ],
+      "themen": [
+        "Resultierende im Kern"
       ]
     },
     {
@@ -3317,6 +3726,17 @@
       ],
       "themen": [
         "Kennzahlen"
+      ]
+    },
+    {
+      "name": "Kleinste Pressung im Kern",
+      "pfad": "Formelsammlung/Formeln/Kleinste Pressung im Kern.md",
+      "art": "formel",
+      "zeichen": [
+        "\\sigma_{N,min}"
+      ],
+      "themen": [
+        "Fundament"
       ]
     },
     {
@@ -3459,6 +3879,17 @@
       ],
       "themen": [
         "Pfahlsteifigkeit"
+      ]
+    },
+    {
+      "name": "Kraft der Bewehrung",
+      "pfad": "Formelsammlung/Formeln/Kraft der Bewehrung.md",
+      "art": "formel",
+      "zeichen": [
+        "n_s"
+      ],
+      "themen": [
+        "Mindestbewehrung gegen Risse"
       ]
     },
     {
@@ -3718,6 +4149,17 @@
       ]
     },
     {
+      "name": "Lichter Abstand",
+      "pfad": "Formelsammlung/Formeln/Lichter Abstand.md",
+      "art": "formel",
+      "zeichen": [
+        "c_s"
+      ],
+      "themen": [
+        "Verankerung"
+      ]
+    },
+    {
       "name": "Lichter Abstand einer Lage",
       "pfad": "Formelsammlung/Formeln/Lichter Abstand einer Lage.md",
       "art": "formel",
@@ -3800,6 +4242,28 @@
       ]
     },
     {
+      "name": "Massgebende Querkraft beim Durchstanzen",
+      "pfad": "Formelsammlung/Formeln/Massgebende Querkraft beim Durchstanzen.md",
+      "art": "formel",
+      "zeichen": [
+        "V_{d,red}"
+      ],
+      "themen": [
+        "Durchstanzen"
+      ]
+    },
+    {
+      "name": "Massgebende Rotation",
+      "pfad": "Formelsammlung/Formeln/Massgebende Rotation.md",
+      "art": "formel",
+      "zeichen": [
+        "\\psi"
+      ],
+      "themen": [
+        "Durchstanzen"
+      ]
+    },
+    {
       "name": "Materialwiderstand auf Druck",
       "pfad": "Formelsammlung/Formeln/Materialwiderstand auf Druck.md",
       "art": "formel",
@@ -3856,6 +4320,17 @@
       ]
     },
     {
+      "name": "Mindestens quer",
+      "pfad": "Formelsammlung/Formeln/Mindestens quer.md",
+      "art": "formel",
+      "zeichen": [
+        "a_{s,min}"
+      ],
+      "themen": [
+        "Querbewehrung"
+      ]
+    },
+    {
       "name": "Mittelwert der Zylinderdruckfestigkeit",
       "pfad": "Formelsammlung/Formeln/Mittelwert der Zylinderdruckfestigkeit.md",
       "art": "formel",
@@ -3886,6 +4361,29 @@
       ],
       "themen": [
         "Beton"
+      ]
+    },
+    {
+      "name": "Mittlere Pressung",
+      "pfad": "Formelsammlung/Formeln/Mittlere Pressung.md",
+      "art": "formel",
+      "zeichen": [
+        "\\sigma_m"
+      ],
+      "themen": [
+        "Fundament"
+      ]
+    },
+    {
+      "name": "Mittlere statische Höhe",
+      "pfad": "Formelsammlung/Formeln/Mittlere statische Höhe.md",
+      "art": "formel",
+      "zeichen": [
+        "d_v"
+      ],
+      "themen": [
+        "Durchstanzen",
+        "Verankerung"
       ]
     },
     {
@@ -3934,6 +4432,17 @@
       ]
     },
     {
+      "name": "Moment an der Sohle",
+      "pfad": "Formelsammlung/Formeln/Moment an der Sohle.md",
+      "art": "formel",
+      "zeichen": [
+        "M_{x,S}"
+      ],
+      "themen": [
+        "Fundament"
+      ]
+    },
+    {
       "name": "Moment aus der Vorspannung",
       "pfad": "Formelsammlung/Formeln/Moment aus der Vorspannung.md",
       "art": "formel",
@@ -3953,6 +4462,17 @@
       "zeichen": [],
       "themen": [
         "Zwängung auf Biegung"
+      ]
+    },
+    {
+      "name": "Moment oben am Anschnitt",
+      "pfad": "Formelsammlung/Formeln/Moment oben am Anschnitt.md",
+      "art": "formel",
+      "zeichen": [
+        "M_{Ed}"
+      ],
+      "themen": [
+        "Obere Bewehrung"
       ]
     },
     {
@@ -4064,6 +4584,17 @@
       ],
       "themen": [
         "Querkraft"
+      ]
+    },
+    {
+      "name": "Normalkraft an der Sohle",
+      "pfad": "Formelsammlung/Formeln/Normalkraft an der Sohle.md",
+      "art": "formel",
+      "zeichen": [
+        "N_S"
+      ],
+      "themen": [
+        "Fundament"
       ]
     },
     {
@@ -4261,6 +4792,39 @@
       ]
     },
     {
+      "name": "Pressung über die Einzugsbreite",
+      "pfad": "Formelsammlung/Formeln/Pressung über die Einzugsbreite.md",
+      "art": "formel",
+      "zeichen": [
+        "q"
+      ],
+      "themen": [
+        "Querkraft der Bodenplatte"
+      ]
+    },
+    {
+      "name": "Pressung über die Einzugsfläche",
+      "pfad": "Formelsammlung/Formeln/Pressung über die Einzugsfläche.md",
+      "art": "formel",
+      "zeichen": [
+        "q"
+      ],
+      "themen": [
+        "Durchstanzen der Bodenplatte"
+      ]
+    },
+    {
+      "name": "Pressung unter der Stütze",
+      "pfad": "Formelsammlung/Formeln/Pressung unter der Stütze.md",
+      "art": "formel",
+      "zeichen": [
+        "\\sigma_c"
+      ],
+      "themen": [
+        "Örtliche Pressung"
+      ]
+    },
+    {
       "name": "Probe – Moment um y",
       "pfad": "Formelsammlung/Formeln/Probe – Moment um y.md",
       "art": "formel",
@@ -4365,6 +4929,17 @@
       ]
     },
     {
+      "name": "Querkraft durch den Schnitt in der Platte",
+      "pfad": "Formelsammlung/Formeln/Querkraft durch den Schnitt in der Platte.md",
+      "art": "formel",
+      "zeichen": [
+        "V_{d,red}"
+      ],
+      "themen": [
+        "Durchstanzen der Bodenplatte"
+      ]
+    },
+    {
       "name": "Querkraft für die Durchstanzbewehrung",
       "pfad": "Formelsammlung/Formeln/Querkraft für die Durchstanzbewehrung.md",
       "art": "formel",
@@ -4373,6 +4948,17 @@
       ],
       "themen": [
         "Durchstanzen"
+      ]
+    },
+    {
+      "name": "Querkraft in der Platte",
+      "pfad": "Formelsammlung/Formeln/Querkraft in der Platte.md",
+      "art": "formel",
+      "zeichen": [
+        "V_{Ed}"
+      ],
+      "themen": [
+        "Querkraft der Bodenplatte"
       ]
     },
     {
@@ -4458,6 +5044,18 @@
       ]
     },
     {
+      "name": "Querkraftwiderstand je Meter Breite",
+      "pfad": "Formelsammlung/Formeln/Querkraftwiderstand je Meter Breite.md",
+      "art": "formel",
+      "zeichen": [
+        "v_{Rd}"
+      ],
+      "themen": [
+        "Querkraft",
+        "Querkraft der Bodenplatte"
+      ]
+    },
+    {
       "name": "Querkraftwiderstand mit Querkraftbewehrung",
       "pfad": "Formelsammlung/Formeln/Querkraftwiderstand mit Querkraftbewehrung.md",
       "art": "formel",
@@ -4489,6 +5087,17 @@
       ],
       "themen": [
         "Kennzahlen",
+        "Querkraft"
+      ]
+    },
+    {
+      "name": "Querkraftwiderstand über die Breite",
+      "pfad": "Formelsammlung/Formeln/Querkraftwiderstand über die Breite.md",
+      "art": "formel",
+      "zeichen": [
+        "V_{Rd}"
+      ],
+      "themen": [
         "Querkraft"
       ]
     },
@@ -4537,6 +5146,28 @@
       ]
     },
     {
+      "name": "Querschnittsfläche der Auflast",
+      "pfad": "Formelsammlung/Formeln/Querschnittsfläche der Auflast.md",
+      "art": "formel",
+      "zeichen": [
+        "A_A"
+      ],
+      "themen": [
+        "Fundament"
+      ]
+    },
+    {
+      "name": "Querschnittsfläche des Fundaments",
+      "pfad": "Formelsammlung/Formeln/Querschnittsfläche des Fundaments.md",
+      "art": "formel",
+      "zeichen": [
+        "A_F"
+      ],
+      "themen": [
+        "Fundament"
+      ]
+    },
+    {
       "name": "Querschnittsparameter einer Verbundstütze",
       "pfad": "Formelsammlung/Formeln/Querschnittsparameter einer Verbundstütze.md",
       "art": "formel",
@@ -4556,6 +5187,17 @@
       ],
       "themen": [
         "Innerer Pfahlwiderstand"
+      ]
+    },
+    {
+      "name": "Rand des Kerns",
+      "pfad": "Formelsammlung/Formeln/Rand des Kerns.md",
+      "art": "formel",
+      "zeichen": [
+        "\\eta_{K,gr}"
+      ],
+      "themen": [
+        "Resultierende im Kern"
       ]
     },
     {
@@ -4625,6 +5267,17 @@
       ],
       "themen": [
         "Mauerwerk"
+      ]
+    },
+    {
+      "name": "Rechnerische Überdeckung für die Verankerung",
+      "pfad": "Formelsammlung/Formeln/Rechnerische Überdeckung für die Verankerung.md",
+      "art": "formel",
+      "zeichen": [
+        "c_d"
+      ],
+      "themen": [
+        "Verankerung"
       ]
     },
     {
@@ -4707,6 +5360,17 @@
       ]
     },
     {
+      "name": "Relative Steifigkeit",
+      "pfad": "Formelsammlung/Formeln/Relative Steifigkeit.md",
+      "art": "formel",
+      "zeichen": [
+        "K"
+      ],
+      "themen": [
+        "Steifigkeit"
+      ]
+    },
+    {
       "name": "Resultierende des Erddrucks und ihr Angriffspunkt",
       "pfad": "Formelsammlung/Formeln/Resultierende des Erddrucks und ihr Angriffspunkt.md",
       "art": "formel",
@@ -4724,6 +5388,17 @@
       ],
       "themen": [
         "Blechverbunddecke"
+      ]
+    },
+    {
+      "name": "Rissaktive Dicke",
+      "pfad": "Formelsammlung/Formeln/Rissaktive Dicke.md",
+      "art": "formel",
+      "zeichen": [
+        "h_{eff}"
+      ],
+      "themen": [
+        "Mindestbewehrung gegen Risse"
       ]
     },
     {
@@ -4752,6 +5427,17 @@
       ]
     },
     {
+      "name": "Risskraft",
+      "pfad": "Formelsammlung/Formeln/Risskraft.md",
+      "art": "formel",
+      "zeichen": [
+        "n_r"
+      ],
+      "themen": [
+        "Mindestbewehrung gegen Risse"
+      ]
+    },
+    {
       "name": "Risskraft der gezogenen Querschnittshälfte",
       "pfad": "Formelsammlung/Formeln/Risskraft der gezogenen Querschnittshälfte.md",
       "art": "formel",
@@ -4773,6 +5459,17 @@
       "themen": [
         "Sprödes Versagen unter Zug",
         "Zwängung auf Normalkraft"
+      ]
+    },
+    {
+      "name": "Rissmoment",
+      "pfad": "Formelsammlung/Formeln/Rissmoment.md",
+      "art": "formel",
+      "zeichen": [
+        "M_{r}"
+      ],
+      "themen": [
+        "Sprödes Versagen"
       ]
     },
     {
@@ -4820,6 +5517,28 @@
       ],
       "themen": [
         "Spannung-Dehnung-Analyse"
+      ]
+    },
+    {
+      "name": "Rotation der Platte",
+      "pfad": "Formelsammlung/Formeln/Rotation der Platte.md",
+      "art": "formel",
+      "zeichen": [
+        "\\psi"
+      ],
+      "themen": [
+        "Durchstanzen der Bodenplatte"
+      ]
+    },
+    {
+      "name": "Rotation des Fundaments",
+      "pfad": "Formelsammlung/Formeln/Rotation des Fundaments.md",
+      "art": "formel",
+      "zeichen": [
+        "\\psi_x"
+      ],
+      "themen": [
+        "Durchstanzen"
       ]
     },
     {
@@ -5193,6 +5912,17 @@
       ]
     },
     {
+      "name": "Seite der Verteilfläche",
+      "pfad": "Formelsammlung/Formeln/Seite der Verteilfläche.md",
+      "art": "formel",
+      "zeichen": [
+        "a_1"
+      ],
+      "themen": [
+        "Örtliche Pressung"
+      ]
+    },
+    {
       "name": "Setzung aus Erstbelastung",
       "pfad": "Formelsammlung/Formeln/Setzung aus Erstbelastung.md",
       "art": "formel",
@@ -5454,7 +6184,9 @@
       "art": "formel",
       "zeichen": [
         "d_{2,x}",
-        "d_{3,x}"
+        "d_{3,x}",
+        "d_x",
+        "d_y"
       ],
       "themen": [
         "Biegung und Normalkraft",
@@ -5462,7 +6194,11 @@
         "Kennzahlen",
         "Querkraft",
         "Duktilität",
-        "Zwängung auf Biegung"
+        "Zwängung auf Biegung",
+        "Biegung",
+        "Druckzonenhöhe",
+        "Sprödes Versagen",
+        "Verankerung"
       ]
     },
     {
@@ -5474,6 +6210,18 @@
       ],
       "themen": [
         "Durchstanzen"
+      ]
+    },
+    {
+      "name": "Statische Höhe der Bodenplatte",
+      "pfad": "Formelsammlung/Formeln/Statische Höhe der Bodenplatte.md",
+      "art": "formel",
+      "zeichen": [
+        "d_P"
+      ],
+      "themen": [
+        "Durchstanzen der Bodenplatte",
+        "Querkraft der Bodenplatte"
       ]
     },
     {
@@ -5507,6 +6255,17 @@
       ],
       "themen": [
         "Blechverbunddecke"
+      ]
+    },
+    {
+      "name": "Statische Höhe oben",
+      "pfad": "Formelsammlung/Formeln/Statische Höhe oben.md",
+      "art": "formel",
+      "zeichen": [
+        "d_o"
+      ],
+      "themen": [
+        "Obere Bewehrung"
       ]
     },
     {
@@ -5608,6 +6367,19 @@
       ],
       "themen": [
         "Grundbruch"
+      ]
+    },
+    {
+      "name": "Tiefe des Spannungsblocks",
+      "pfad": "Formelsammlung/Formeln/Tiefe des Spannungsblocks.md",
+      "art": "formel",
+      "zeichen": [
+        "a"
+      ],
+      "themen": [
+        "Biegung",
+        "Obere Bewehrung",
+        "Sprödes Versagen"
       ]
     },
     {
@@ -5882,6 +6654,17 @@
       ]
     },
     {
+      "name": "Überdeckung unter der Lage",
+      "pfad": "Formelsammlung/Formeln/Überdeckung unter der Lage.md",
+      "art": "formel",
+      "zeichen": [
+        "c_y"
+      ],
+      "themen": [
+        "Verankerung"
+      ]
+    },
+    {
       "name": "Überlagerung auf Höhe der Sohle",
       "pfad": "Formelsammlung/Formeln/Überlagerung auf Höhe der Sohle.md",
       "art": "formel",
@@ -5921,6 +6704,28 @@
       "zeichen": [],
       "themen": [
         "Knicken"
+      ]
+    },
+    {
+      "name": "Verankerungslänge mit Endhaken",
+      "pfad": "Formelsammlung/Formeln/Verankerungslänge mit Endhaken.md",
+      "art": "formel",
+      "zeichen": [
+        "l_{bd,red}"
+      ],
+      "themen": [
+        "Verankerung"
+      ]
+    },
+    {
+      "name": "Verankerungslänge nach Näherungsstufe 2",
+      "pfad": "Formelsammlung/Formeln/Verankerungslänge nach Näherungsstufe 2.md",
+      "art": "formel",
+      "zeichen": [
+        "l_{bd}"
+      ],
+      "themen": [
+        "Verankerung"
       ]
     },
     {
@@ -5997,6 +6802,28 @@
       ]
     },
     {
+      "name": "Volumen",
+      "pfad": "Formelsammlung/Formeln/Volumen.md",
+      "art": "formel",
+      "zeichen": [
+        "V_F"
+      ],
+      "themen": [
+        "Fundament"
+      ]
+    },
+    {
+      "name": "Volumen der Auflast",
+      "pfad": "Formelsammlung/Formeln/Volumen der Auflast.md",
+      "art": "formel",
+      "zeichen": [
+        "V_A"
+      ],
+      "themen": [
+        "Fundament"
+      ]
+    },
+    {
       "name": "Vordehnung eines Spannglieds",
       "pfad": "Formelsammlung/Formeln/Vordehnung eines Spannglieds.md",
       "art": "formel",
@@ -6015,6 +6842,17 @@
       "themen": [
         "Steifigkeitsmethode",
         "Balkensystem analytisch"
+      ]
+    },
+    {
+      "name": "Vorhandene Länge",
+      "pfad": "Formelsammlung/Formeln/Vorhandene Länge.md",
+      "art": "formel",
+      "zeichen": [
+        "l_{b,vorh}"
+      ],
+      "themen": [
+        "Verankerung"
       ]
     },
     {
@@ -6404,6 +7242,7 @@
         "Sprödes Versagen unter Zug",
         "Zwängung auf Biegung",
         "Sprödes Versagen je Richtung",
+        "Mindestbewehrung gegen Risse",
         "Spannung-Dehnung-Analyse"
       ]
     },
@@ -6475,6 +7314,19 @@
       ]
     },
     {
+      "name": "Zugkraft der Bewehrung",
+      "pfad": "Formelsammlung/Formeln/Zugkraft der Bewehrung.md",
+      "art": "formel",
+      "zeichen": [
+        "F_s"
+      ],
+      "themen": [
+        "Biegung",
+        "Obere Bewehrung",
+        "Sprödes Versagen"
+      ]
+    },
+    {
       "name": "Zugwiderstand der Bewehrung",
       "pfad": "Formelsammlung/Formeln/Zugwiderstand der Bewehrung.md",
       "art": "formel",
@@ -6540,7 +7392,8 @@
       "themen": [
         "Stahlspannung aus Rissbreite",
         "Zwängung auf Normalkraft",
-        "Zwängung auf Biegung"
+        "Zwängung auf Biegung",
+        "Mindestbewehrung gegen Risse"
       ]
     },
     {
@@ -9860,7 +10713,9 @@
         "Kern.ein_teil",
         "_ausmitte",
         "Steifigkeit",
-        "Steifigkeit.ein_teil"
+        "Steifigkeit.ein_teil",
+        "dicke_der_steifigkeit",
+        "starr"
       ]
     },
     {
@@ -9976,6 +10831,7 @@
         "stelle_schreiben",
         "d_mittel_schreiben",
         "ohne_last",
+        "d_der_platte",
         "d_platte_schreiben"
       ]
     },
@@ -10090,6 +10946,7 @@
       "art": "modul",
       "kurz": "die Nachweise eines Fundaments aus Stahlbeton.",
       "stichworte": [
+        "klassen",
         "nachweise"
       ]
     },
@@ -10158,6 +11015,8 @@
         "Querkraftstelle.V_Rd",
         "Querkraftstelle.grad",
         "erster_schnitt",
+        "d_v_im_schnitt",
+        "querkraftstellen",
         "querkraft",
         "Rundschnitt",
         "Rundschnitt.u",
@@ -10166,9 +11025,21 @@
         "stuetzenflaeche",
         "raender",
         "rundschnitt",
+        "rundschnitte",
         "abstaende_im_anzug",
         "kleinste_hoehe",
+        "schnitt_der_platte_am_streifen",
         "schnitt_in_der_platte"
+      ]
+    },
+    {
+      "name": "opencivil.fundament.uebersicht",
+      "pfad": "Python/opencivil.fundament.uebersicht.md",
+      "art": "modul",
+      "kurz": "was über der Nachweistabelle eines Fundaments steht.",
+      "stichworte": [
+        "angaben",
+        "sohltabelle"
       ]
     },
     {
@@ -10313,6 +11184,7 @@
         "Grundbruch._masse_im_ansatz",
         "Grundbruch._widerstand_ansatz",
         "Grundbruch.pruefe",
+        "Grundbruch._naechste_schicht",
         "Grundbruch._winkel_des_gleitkoerpers",
         "Grundbruch._ausmittig",
         "Grundbruch._mittig",
@@ -11211,6 +12083,7 @@
         "angepasst",
         "eintraege",
         "rechnung",
+        "_mit_gebundenen",
         "_bauteil",
         "_stand",
         "_je_eintrag"
@@ -11254,6 +12127,7 @@
         "Sitzung.ersetzen",
         "Sitzung.dienst",
         "neues_projekt",
+        "_gebunden_finden",
         "liste_von",
         "name_von",
         "kennung_im_raum",
@@ -13117,6 +13991,7 @@
       "stichworte": [
         "aufbauen",
         "_raum",
+        "_gebundene_raeume",
         "_vorab_pruefen",
         "Bauteilart"
       ]
@@ -13270,12 +14145,43 @@
       ]
     },
     {
+      "name": "opencivil.projekt.aufbau.fundament",
+      "pfad": "Python/opencivil.projekt.aufbau.fundament.md",
+      "art": "modul",
+      "kurz": "ein Einzel- oder Streifenfundament wird Rechnung.",
+      "stichworte": [
+        "felder",
+        "Baugrund",
+        "Baugrund.unter_der_sohle",
+        "Baugrund.boden",
+        "Baugrund.boden_kennung",
+        "Baugrund.sigma_v",
+        "Baugrund.ab_der_sohle",
+        "Baugrund.naechste_schicht",
+        "Baugrund.anderer_boden_darueber",
+        "baugrund_lesen",
+        "bauen",
+        "_gebundene_bauen",
+        "_sohle",
+        "_grundbruch",
+        "_grundbruch_bauen",
+        "_pressungen",
+        "_setzung",
+        "_setzung_bauen",
+        "_herkunft",
+        "Bindung",
+        "Bindung.rechne"
+      ]
+    },
+    {
       "name": "opencivil.projekt.aufbau.grundbruch",
       "pfad": "Python/opencivil.projekt.aufbau.grundbruch.md",
       "art": "modul",
       "kurz": "ein Fundament wird Rechnung.",
       "stichworte": [
-        "bauen"
+        "bauen",
+        "fundament_bauen",
+        "nachweise_eintragen"
       ]
     },
     {
@@ -13324,6 +14230,7 @@
         "Bauteil.raum",
         "Bauteil.im_feld",
         "Bauteil.ziele",
+        "Gebunden",
         "baustoff_bauen",
         "material",
         "material_von",
@@ -13551,6 +14458,8 @@
         "Baukasten.durchstanzen",
         "Baukasten.grundbruch",
         "Baukasten.setzung",
+        "Baukasten.einzelfundament",
+        "Baukasten.streifenfundament",
         "Baukasten.pfahl",
         "Baukasten.boeschung",
         "Baukasten.erddruck",
@@ -13625,6 +14534,15 @@
         "_stuetzenkopf",
         "_turm",
         "_lehrbuch"
+      ]
+    },
+    {
+      "name": "opencivil.projekt.beispiele_fundament",
+      "pfad": "Python/opencivil.projekt.beispiele_fundament.md",
+      "art": "modul",
+      "kurz": "die Fundamente des Prüfprojekts.",
+      "stichworte": [
+        "fundamente"
       ]
     },
     {
@@ -13748,6 +14666,7 @@
         "streifen_und_momente",
         "_grundbruch_mit_momenten",
         "erddruecke",
+        "fundamente",
         "angegebene_datenfassung",
         "datenfassung_von",
         "hochbringen"
@@ -13816,6 +14735,8 @@
         "Beschreibung.fallnamen",
         "Beschreibung.si",
         "Beschreibung.als_dict",
+        "Beschreibung.gebunden",
+        "Beschreibung.gebundene_vergeben",
         "Beschreibung.frisch",
         "Beschreibung.aus_dict",
         "BauteilEintrag",
@@ -13987,6 +14908,48 @@
         "_ohne_katalog",
         "katalogname",
         "eintragsklassen"
+      ]
+    },
+    {
+      "name": "opencivil.projekt.fundament",
+      "pfad": "Python/opencivil.projekt.fundament.md",
+      "art": "modul",
+      "kurz": "Einzel- und Streifenfundamente, wie die Oberflaeche sie beschreibt.",
+      "stichworte": [
+        "FundamentkombinationEintrag",
+        "FundamentkombinationEintrag.lastkombination",
+        "StreifenkombinationEintrag",
+        "StreifenkombinationEintrag.lastkombination",
+        "_feld",
+        "beiwerte",
+        "_ohne_baugrund",
+        "Bindung",
+        "Fundamenteintrag",
+        "Fundamenteintrag.kerngruppen",
+        "Fundamenteintrag.kernvorgaben",
+        "Fundamenteintrag.lastkombinationen",
+        "Fundamenteintrag.wahlen",
+        "Fundamenteintrag.kombination_anlegen",
+        "Fundamenteintrag.schicht",
+        "Fundamenteintrag.kombination",
+        "Fundamenteintrag.fallnamen",
+        "Fundamenteintrag.gebunden",
+        "Fundamenteintrag.setzungsname",
+        "Fundamenteintrag.gebundene_vergeben",
+        "EinzelfundamentEintrag",
+        "EinzelfundamentEintrag.wahlen",
+        "EinzelfundamentEintrag.gehoert",
+        "EinzelfundamentEintrag.marke",
+        "EinzelfundamentEintrag.herkunft",
+        "EinzelfundamentEintrag.neu",
+        "StreifenfundamentEintrag",
+        "StreifenfundamentEintrag.wahlen",
+        "StreifenfundamentEintrag.gehoert",
+        "StreifenfundamentEintrag.marke",
+        "StreifenfundamentEintrag.herkunft",
+        "StreifenfundamentEintrag.neu",
+        "_erste_schicht",
+        "_erste_kombinationen"
       ]
     },
     {
@@ -14230,6 +15193,12 @@
         "Projekt.bezuege_von",
         "Projekt.bauteil",
         "Projekt.freie_kennung",
+        "Projekt.gebundene",
+        "Projekt.gebundene_vergeben",
+        "Projekt.bauteilkennungen",
+        "Projekt.kennung_fuer",
+        "Projekt.gebundener",
+        "Projekt._gebunden_kopieren",
         "Projekt.verweise",
         "Projekt.eigener_name",
         "Projekt.rechnen",
@@ -16678,6 +17647,26 @@
       ]
     },
     {
+      "name": "opencivil.web.fundamentdaten",
+      "pfad": "Python/opencivil.web.fundamentdaten.md",
+      "art": "modul",
+      "kurz": "was die Oberflaeche von einem Einzel- oder Streifenfundament zeichnet.",
+      "stichworte": [
+        "situation",
+        "leer",
+        "_seite_mit_platte",
+        "_schnitt",
+        "_grundriss",
+        "_baugrund",
+        "_schnitte",
+        "_punkte",
+        "_verlauf",
+        "_faelle",
+        "_fallzeile",
+        "_legende"
+      ]
+    },
+    {
       "name": "opencivil.web.grundbruchdaten",
       "pfad": "Python/opencivil.web.grundbruchdaten.md",
       "art": "modul",
@@ -16712,6 +17701,7 @@
         "protokoll_liste",
         "kurzform_liste",
         "loesung_dict",
+        "gebunden",
         "obergrenzen",
         "warnungen",
         "zusammenfassungen",

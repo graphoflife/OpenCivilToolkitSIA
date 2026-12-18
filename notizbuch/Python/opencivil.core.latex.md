@@ -1,5 +1,5 @@
 ---
-erzeugt: 6c4209aa9bdb
+erzeugt: 60e346f82c32
 art: modul
 tags: [modul]
 ---
@@ -523,6 +523,7 @@ Leser sieht alle Zweige und erkennt, welcher gegriffen hat.
 - [[opencivil.erdbeben.kern]]
 - [[opencivil.erddruck.herleitung]]
 - [[opencivil.fachwerkmodell.herleitung]]
+- [[opencivil.fundament.uebersicht]]
 - [[opencivil.geotechnik.fundament]]
 - [[opencivil.geotechnik.grundbruch]]
 - [[opencivil.geotechnik.setzung]]

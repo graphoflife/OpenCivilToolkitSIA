@@ -1,5 +1,5 @@
 ---
-erzeugt: 5d57d592394a
+erzeugt: 722bb460dc55
 art: modul
 tags: [modul]
 ---
@@ -113,7 +113,9 @@ def abdruck_von(projekt: 'Projekt', beschreibung: Mapping[str, Any], kennung: st
 Der [[opencivil.web.speicher#abdruck|abdruck]] des Bauteils `kennung` – mit den Bauteilen, deren
 Werte es liest, auch ueber mehrere Stufen
 ([[opencivil.projekt.projekt#Projekt.bezuege_von|bezuege_von]]).
-`beschreibung` ist `projekt.als_dict()`, einmal gebildet.
+`beschreibung` ist `projekt.als_dict()`, einmal gebildet. Ein
+gebundener Eintrag steht in keiner Liste: er gilt, solange sein
+Fundament gilt, aus dem er entsteht.
 
 ### Ergebnisspeicher
 

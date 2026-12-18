@@ -1,5 +1,5 @@
 ---
-erzeugt: 0d3ecedcf042
+erzeugt: 30ae6e8baf35
 art: modul
 tags: [modul]
 ---
@@ -101,6 +101,7 @@ geschieht erst beim Aufbau, ueber die [[opencivil.core.einheiten#Groesse|Groesse
 - [[opencivil.projekt.beispiele_analysen]] – die gezeichneten Querschnitte des Pruefprojekts.
 - [[opencivil.projekt.beispiele_boeschung]] – die Böschungen des Prüfprojekts.
 - [[opencivil.projekt.beispiele_einfach]] – was nur die Sandbox lädt.
+- [[opencivil.projekt.beispiele_fundament]] – die Fundamente des Prüfprojekts.
 - [[opencivil.projekt.beispiele_mauerwerk]] – die Wände des Prüfprojekts.
 - [[opencivil.projekt.beispiele_verbund]] – die Querschnitte im Verbund des Pruefprojekts.
 - [[opencivil.projekt.beispielsammlung]] – Beispiele zum Laden in die Sandbox.
@@ -119,6 +120,7 @@ geschieht erst beim Aufbau, ueber die [[opencivil.core.einheiten#Groesse|Groesse
 - [[opencivil.projekt.fallnamen]] – Die Namen der Faelle eines Bauteils – je Liste verschieden, auch als Kennung.
 - [[opencivil.projekt.felder]] – was an einem Feld einer Beschreibung steht.
 - [[opencivil.projekt.feldkatalog]] – die Felder, wie Masken, Zugang und Datenfassung sie sehen.
+- [[opencivil.projekt.fundament]] – Einzel- und Streifenfundamente, wie die Oberflaeche sie beschreibt.
 - [[opencivil.projekt.grundbruch]] – ein Grundbruchnachweis, wie die Oberflaeche ihn beschreibt.
 - [[opencivil.projekt.lesen]] – was in einer Projektdatei stehen darf, und wie es gelesen wird.
 - [[opencivil.projekt.mappe]] – mehrere Projekte in einer Datei.
@@ -192,6 +194,7 @@ geschieht erst beim Aufbau, ueber die [[opencivil.core.einheiten#Groesse|Groesse
 - [[opencivil.web.erdbebendaten]]
 - [[opencivil.web.erddruckdaten]]
 - [[opencivil.web.fachwerkdaten]]
+- [[opencivil.web.fundamentdaten]]
 - [[opencivil.web.grundbruchdaten]]
 - [[opencivil.web.loesungsdaten]]
 - [[opencivil.web.mauerwerkdaten]]

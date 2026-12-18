@@ -149,4 +149,6 @@ SAETZE: Dict[str, str] = {
         " ist."):
         "Several are called “{eintrag}”: {gefunden} – say which one with app or the ID.",
     "«{name}» (gewählt)": "“{name}” (selected)",
+    "{name} ({kennung}, {herkunft}, nur lesen)":
+        "{name} ({kennung}, {herkunft}, read-only)",
 }

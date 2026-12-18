@@ -216,7 +216,6 @@ SAETZE: Dict[str, str] = {
     "Gewicht des Fundaments": "Weight of the [Fundament:sg]",
     "Gewicht von Fundament und Auflast, gleichmässig über die Sohle":
         "Weight of [Fundament:sg] and [Auflast:sg], uniform over the [Fundamentsohle:sg]",
-    "Grenze der Druckzonenhöhe": "Limit of the [Druckzonenhöhe:sg]",
     "Grenzzustand Typ 1": "Limit state type 1",
     "Grösste Pressung": "Maximum contact pressure",
     (
@@ -507,4 +506,5 @@ SAETZE: Dict[str, str] = {
             "with values according to type 2, e.g. N with 1.35·G, the stabilising [Normalkraft:sg]"
             " would be too large."),
     "Raumlast": "[Raumlast:Sg]",
+    "Kräfte und Pressung an der Sohle": "Forces and contact pressure at the [Fundamentsohle:sg]",
 }

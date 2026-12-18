@@ -37,4 +37,5 @@ SAETZE: Dict[str, str] = {
     "{n} Rechenschritte": "{n} étapes de [Berechnung:sg]",
     "{wort}:": "{wort} :",
     "{wort}: {wert}": "{wort} : {wert}",
+    "Zu «{name}»": "Aller à « {name} »",
 }

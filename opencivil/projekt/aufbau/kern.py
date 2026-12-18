@@ -142,6 +142,13 @@ class Aufbau:
     Aufbau ihn neu.
     """
 
+    gebunden: Dict[str, "Gebunden"] = field(default_factory=dict)
+    """
+    Je Kennung die Eintraege, die ein Bauteil bindet: Grundbruch und
+    Setzungen eines Fundaments (:class:`Gebunden`) -- gebaut wie jedes
+    andere, unter :attr:`teile`, oder unfertig, unter :attr:`unfertige`.
+    """
+
     # -- Die Objekte je Bauteilart: Sichten auf die Bauteile --------------
     #
     # Bis 2026-10-25 legte jede Baufunktion ihr Objekt ein zweites Mal ab, in
@@ -404,13 +411,20 @@ class Aufbau:
                     ) -> List[NachweisUrteil]:
         """
         Die Urteile eines Bauteils -- erkannt an den Nachweisen, die bei ihm
-        angemeldet sind.
+        angemeldet sind, und an denen, die es mit zeigt (:attr:`Bauteil.mitgezeigt`).
 
         Nicht am Namen: den Anzeigetext zu zerlegen hat schon einmal die
         Nachweise mehrerer Platten in dieselbe Tabelle gepackt.
         """
-        eigene = {n.id for _, _, n in self.bauteil(kennung).nachweise}
-        return [u for u in urteile if u.raum in eigene]
+        teil = self.bauteil(kennung)
+        eigene = {n.id for _, _, n in teil.nachweise}
+        if not teil.mitgezeigt:
+            return [u for u in urteile if u.raum in eigene]
+        # Erst die eigenen, dann die mitgezeigten: das Kippen des Fundaments
+        # steht im gebundenen Grundbruch nach Grundbruch und Gleiten.
+        alle = list(urteile)
+        gezeigt = {n.id for n in teil.mitgezeigt}
+        return [u for u in alle if u.raum in eigene] + [u for u in alle if u.raum in gezeigt]
 
     def materialziele(self) -> List[str]:
         """
@@ -514,6 +528,16 @@ class Bauteil:
     (:class:`~opencivil.projekt.aufbau.aus_system.AusDemSystem`). Sonst nichts.
     """
 
+    mitgezeigt: List[Nachweis] = field(default_factory=list)
+    """
+    Nachweise anderer Bauteile, die seine Tabelle nach den eigenen zeigt,
+    je mit dem Auge zu ihrer Herleitung (:meth:`Aufbau.urteile_von`): beim
+    Fundament Grundbruch, Gleiten und Setzung seiner gebundenen Eintraege,
+    beim gebundenen Grundbruch das Kippen des Fundaments
+    (:mod:`~opencivil.projekt.aufbau.fundament`). Gerechnet werden sie dort,
+    wo sie angemeldet sind.
+    """
+
     @property
     def kennung(self) -> str:
         return self.eintrag.kennung
@@ -537,6 +561,28 @@ class Bauteil:
         Nachweise (:attr:`nachweise`), dann die weiteren Ziele.
         """
         return self.vorab + [n.id for _, _, n in self.nachweise] + self.weitere_ziele
+
+
+@dataclass
+class Gebunden:
+    """
+    Ein Eintrag, den ein anderes Bauteil bindet: der Grundbruch und die
+    Setzungen eines Fundaments (:mod:`~opencivil.projekt.aufbau.fundament`).
+    Er steht in keiner Liste des Projekts und wird nicht gespeichert; jeder
+    Aufbau baut ihn neu aus seinem Besitzer, mit dem Code seiner App.
+    """
+
+    eintrag: Any
+    """Der Eintrag, wie seine App ihn kennt -- ein Grundbruch, eine Setzung."""
+
+    liste: str
+    """Die Liste seiner App: «grundbrueche»."""
+
+    besitzer: Any
+    """Der Eintrag, der ihn bindet."""
+
+    besitzerliste: str
+    """Dessen Liste: «einzelfundamente»."""
 
 
 # ===========================================================================
