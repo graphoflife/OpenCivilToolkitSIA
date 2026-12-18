@@ -7,6 +7,57 @@ Wer das Werkzeug bloss benutzen will, liest [README.md](../../README.md).
 
 ---
 
+## 2026-12-18 · Fundamente aus Stahlbeton: der Rechenkern
+
+Der Kern der Apps «Einzelfundamente» und «Streifenfundamente», ohne
+Projekteintrag und Seite: `opencivil/fundament/`, dazu
+`geotechnik/ausmitte.py` und in `nachweis/` die Bausteine Überdeckung,
+Verankerung und örtliche Pressung. Ein Streifen B = 3 m, h = 0.8 m unter
+N = 1000 kN/m und M = 300 kNm/m gibt am Anschnitt M_Ed = 401.8 kNm/m;
+ein Quader unter derselben Stütze wie in der App «Durchstanzen» gibt
+dort denselben Grad, 1.484.
+
+- **Formen:** Quader, Trog (Seiten senkrecht), Anzug (Oberseite geneigt)
+  und Vertiefung in einer Bodenplatte, oben bündig, die Seiten senkrecht
+  oder unten schmaler. Beim Streifen die Platte auf einer Seite oder auf
+  beiden. Eine Stütze rechteckig oder rund, mittig; die Wand mittig.
+- **Lasten oben, Kräfte an der Sohle:** je Kombination N, M und V an der
+  Oberkante, beim Streifen je Meter. Der Kern rechnet Gewicht und Auflast
+  und an der Sohle M + V·h, mit γ_G = 1.35 und 1.0 (SIA 267, 8.5.2.4) und
+  im Gebrauch ohne Beiwert. `Fundamentbefund.sohlkraefte` gibt sie je
+  Beiwert, mit Ausmitten und mittlerer Pressung, für Grundbruch, Gleiten
+  und Setzung; gerechnet sind die dort nicht.
+- **Die Pressung** eben, auch wo die Fuge klafft: im Rechteck nach Newton
+  auf dem gedrückten Teil, im Streifen als Dreieck (SIA 267, 8.4.4.5;
+  Kap. 11.4 des Buchs). Steif genug heisst K ≥ 0.1 (Kap. 11.3).
+- **Im Beton nur die Lasten der Stütze:** Gewicht und Auflast heben sich
+  mit ihrer eigenen Pressung auf. Klafft die Fuge mit
+  dem Gewicht günstig, trägt die obere Bewehrung 1.35-mal das Gewicht
+  über dem abgehobenen Teil; ohne sie ist der Nachweis nicht erfüllt.
+- **Nachweise:** Kippen (38, 39) und Resultierende im Kern (8.5.4.7) in
+  `geotechnik/ausmitte.py`, damit Grundbruch sie mitbenutzen kann;
+  Steifigkeit; Biegung am Anschnitt (beim Anzug auch auf der Schräge) mit
+  dem Spannungsblock, x/d; Querkraft ohne Bügel ab d_v/2 (4.3.3.2.1);
+  Durchstanzen beim Einzelfundament mit dem Rechenweg der App
+  «Durchstanzen» (`durchstanzen.schnitt.auswerten`, k_e, k_r, ψ, V_Rd,c);
+  bei der Vertiefung Durchstanzen und Querkraft der Platte (Figur 24c);
+  örtliche Pressung (32); sprödes Versagen, Mindestbewehrung gegen Risse,
+  Stababstand, Querbewehrung, Überdeckung (5.2.2.5, Tabelle 18) und die
+  Verankerung, gerade, mit Haken oder aufgebogen (5.5.3.7).
+- **Die Verankerung beginnt nach 5.5.3.7** 2.5·d_v ausserhalb des
+  Nachweisschnitts, höchstens am Nullpunkt des Moments, und der ist beim
+  Fundament der Rand. Bei einem gedrungenen Fundament bleibt gerade
+  darum keine Länge: es braucht aufgebogene Stäbe. Das ist gewollt, aber
+  zu prüfen, siehe [[TODO]].
+- **Der Hinweis zum Verformungsvermögen** (ψ ≤ 0.020, 4.3.6.1.2) und der
+  zur Sicherung gegen Totaleinsturz (4.3.6.1.3) kommen aus
+  `durchstanzen/nachweis.py`, für die Platte und das Fundament derselbe
+  Satz; die Herleitung der App «Durchstanzen» bleibt Zeichen für Zeichen.
+- **«Kippen» heisst im Fundament eigens** (`zusammenhang="fundament"`):
+  im Lexikon ist [Kippen] das Biegedrillknicken.
+
+---
+
 ## 2026-12-17 · Fassung 1.3
 
 Vom Benutzer freigegeben am 2026-12-17: die App «Balkensysteme analytisch»

@@ -28,14 +28,6 @@ SAETZE: Dict[str, str] = {
         "[Fundamentsohle:Au], avec le poids favorable, γ_G,inf :",
     "An der Sohle, mit dem Gewicht ungünstig, γ_G,sup:":
         "[Fundamentsohle:Au], avec le poids défavorable, γ_G,sup :",
-    (
-        "Angenommen, nicht nachgewiesen: Das Tragwerk ist gegen ein Versagen nach dem Durchstanzen"
-        " geschützt (4.3.6.1.3), und ψ bleibt unter 0.020 oder braucht keine Durchstanzbewehrung "
-        "(4.3.6.1.2)."):
-        (
-            "Admis, non vérifié : [Tragwerk:le] est protégée contre l’effondrement après "
-            "[Durchstanzen:le] (4.3.6.1.3), et ψ reste inférieur à 0.020, ou "
-            "[Durchstanzbewehrung:aucun] n’est nécessaire (4.3.6.1.2)."),
     "Anzug": "Dessus incliné",
     "Auf der Schräge des Anzugs.": "Sur la partie inclinée de la face supérieure.",
     "Auflast über dem Fundament, ohne die Stütze":

@@ -47,6 +47,7 @@ from opencivil.core.nachweis import (
 from opencivil.core.protokoll import Protokoll, Zwischenwerte
 from opencivil.core.sprache import T, verbunden
 from opencivil.core.wert import Wert
+from opencivil.durchstanzen.nachweis import TOTALEINSTURZ, hinweis_verformungsvermoegen
 from opencivil.durchstanzen.pruefung import beiwert_k_e, beiwert_k_r, kreisdurchmesser
 from opencivil.durchstanzen.rotation import R_S
 from opencivil.durchstanzen.schnitt import auswerten
@@ -759,9 +760,6 @@ class Durchstanzen(Fundamentnachweis):
     FELD = "durchstanzen"
 
     def vorweg(self, e, p, b) -> Any:
-        p.annahme(T("Angenommen, nicht nachgewiesen: Das Tragwerk ist gegen ein Versagen nach "
-                    "dem Durchstanzen geschützt (4.3.6.1.3), und ψ bleibt unter 0.020 oder "
-                    "braucht keine Durchstanzbewehrung (4.3.6.1.2)."))
         return beiwert_k_g(p, self.id, e["D_max"], e["f_ck"])
 
     def ein_teil(self, e, p, w, b, teil, k_g) -> Fallausgang:
@@ -847,6 +845,9 @@ class Durchstanzen(Fundamentnachweis):
                  referenz=REFERENZ_DURCHSTANZEN, name="Durchstanzwiderstand")
         v = Vergleich(V_red, V_Rd)
         v.bedingung(p, T("Querkraft gegen Durchstanzwiderstand"))
+        if v.erfuellt:
+            hinweis_verformungsvermoegen(p, psi)
+            p.hinweis(TOTALEINSTURZ)
         return Fallausgang(ausgang=v, begruendung=(
             T("Ohne Durchstanzbewehrung.") if v.erfuellt else
             T("Ohne Durchstanzbewehrung nicht erfüllt: Es bräuchte eine Durchstanzbewehrung "

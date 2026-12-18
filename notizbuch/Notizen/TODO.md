@@ -5,6 +5,70 @@ gelernt wurde, steht in [[Entwicklung]].
 
 ---
 
+## Fundamente aus Stahlbeton – Rechenkern (2026-12-18)
+
+Der Kern der Apps «Einzelfundamente» und «Streifenfundamente» steht,
+`opencivil/fundament/`; siehe [[Entwicklung]], 2026-12-18.
+
+- [ ] **Anbindung:** Projekteintrag, Aufbau, Seite, Datenfassung,
+      Beispiele. Grundbruch, Gleiten und Setzung lesen die Kräfte an der
+      Sohle aus `Fundamentbefund.sohlkraefte`.
+
+Nach Vorgabe, nicht nachgeschlagen – je prüfen, abhaken oder korrigieren:
+
+- [ ] **Kippen mit γ_G,inf = 0.90** nach SIA 260, Tabelle 1, Typ 1
+      (vorgeschlagen war 1.0). Die Lasten für Typ 1 gibt der Benutzer als
+      Kombination der Tragsicherheit ein; der Kern unterscheidet die Typen
+      nicht.
+- [ ] **Steifigkeit beim Anzug:** als Dicke gilt das Volumen durch die
+      Fläche der Sohle.
+- [ ] **Die Bewehrung wirkt über die ganze Breite,** im Biegewiderstand
+      und in der Querkraft; die Druckzone hat die Form des Schnitts.
+- [ ] **Durchstanzen:** nur der geschlossene Schnitt um die Stütze, keine
+      Schnitte bis zum Rand (Figur 22d). In (60) Näherungsstufe 1 mit
+      r_s = B/2 je Richtung und m_sd/m_Rd = 1; e_u = |M|/N aus den
+      Momenten der Stütze (57). Beim Anzug ψ mit d an der Stütze, die
+      Schnitte weiter aussen mit der kleinsten Höhe auf dem Schnitt.
+- [ ] **Bodenplatte bei der Vertiefung:** der Schnitt 0.5·d_v vor der
+      einspringenden Ecke (Figur 24c), mit der Begrenzung der Ecken nach
+      4.3.6.2.3 wie um eine grosse Stütze; r_s = 0.22·√A_E und
+      m_sd/m_Rd = 1; k_e aus den Momenten der Stütze; ε_v in (38) nach
+      Stufe 1. Die ganze Last kommt auf die Sohle der Vertiefung.
+- [ ] **Obere Bewehrung:** das Gewicht gleichmässig über den abgehobenen
+      Teil, mal γ_G,sup = 1.35; beide Richtungen gleich, d bis zur Mitte
+      der beiden oberen Lagen. Zieht die Stütze (N < 0), rechnet der Kern
+      das Abheben nicht; liegt die Resultierende der Stützenlasten allein
+      ausserhalb der Sohle, sagt der Nachweis, dass er nicht führbar ist.
+- [ ] **Verankerung:** Beginn nach 5.5.3.7 2.5·d_v ausserhalb des
+      Durchstanzschnitts, höchstens am Rand als Nullpunkt des Moments –
+      gerade Stäbe genügen so bei gedrungenen Fundamenten nie. Querdruck
+      nicht angerechnet; beim Streifen 4.3.2.2 sinngemäss.
+- [ ] **Örtliche Pressung** (32) ohne die Momente der Stütze; die runde
+      Stütze mit dem Kreis.
+- [ ] **Überdeckung:** die grössere aus dem Minimum auf dem Boden
+      (5.2.2.5) und Tabelle 18.
+- [ ] **Querkraft beim Anzug:** d_v über die Breite gemittelt, weil die
+      Oberseite auch quer zum Schnitt fällt.
+- [ ] **Lagen beim Streifen:** die Stäbe quer zur Wand liegen zuunterst,
+      die Längsstäbe darüber; 5.5.3.2 prüft die längs gegen die quer.
+
+Fürs Gegenlesen der Übersetzungen (en, fr, it):
+
+- [ ] **Kern der Sohle** über den Lexikonbegriff [Kern], der den Kern
+      eines Gebäudes meint: en «core», fr «noyau central», it «nucleo
+      centrale». Aufgelöst stimmt es; ändert sich das Wort des Lexikons,
+      kippt es. Ein eigener Begriff wäre sauberer (en «kern», it «nocciolo
+      centrale d’inerzia»).
+- [ ] **Wörter der Formen:** Quader en Block, Trog en Flared, Anzug en
+      Sloped top, Vertiefung en Thickening of the base slab (fr
+      Surépaisseur du radier, it Ispessimento della platea); Sohle über
+      [Fundamentsohle]; Anschnitt en face, fr nu, it filo.
+- [ ] **Gesehen, nicht Teil der Fundamente:** in
+      `en/saetze/durchstanzen.py` geben sechs Sätze mit «Wirksame
+      statische Höhe» aufgelöst «Effective effective depth».
+
+---
+
 ## Balkensystem analytisch (Plan vom 2026-12-17)
 
 Vom Benutzer am 2026-12-17 gewünscht und als Plan freigegeben: das

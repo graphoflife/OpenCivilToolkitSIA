@@ -75,6 +75,24 @@ from opencivil.querschnitt.platte import Richtung
 #: Durchstanzbewehrung nach (67) liegt (SIA 262:2025, 4.3.6.1.2).
 ROTATION_MINDEST = 0.020
 
+#: Was es ohne Durchstanzbewehrung nach (67) braucht (SIA 262:2025, 4.3.6.1.3).
+TOTALEINSTURZ = T("Ohne Durchstanzbewehrung, die Bedingung (67) erfüllt, braucht es eine "
+                  "Sicherung gegen Totaleinsturz nach 4.3.6.7 (4.3.6.1.3).")
+
+
+def hinweis_verformungsvermoegen(p: Protokoll, psi: Wert) -> None:
+    """
+    Wo ψ höchstens :data:`ROTATION_MINDEST` ist, sagt der Hinweis, dass das
+    Verformungsvermögen ohne Durchstanzbewehrung nicht nachgewiesen ist
+    (4.3.6.1.2) -- für die Platte und das Fundament derselbe.
+    """
+    if psi.groesse.si <= ROTATION_MINDEST:
+        p.hinweis(
+            T("ψ = {psi_formatiert} ≤ {ROTATION_MINDEST:.3f}: das Verformungsvermögen ist "
+              "ohne Durchstanzbewehrung nach Gleichung (67) nicht nachgewiesen – sonst sind "
+              "die aufgezwungenen Verformungen nach 4.1.2 zu berücksichtigen (4.3.6.1.2).",
+              psi_formatiert=psi.formatiert(), ROTATION_MINDEST=ROTATION_MINDEST))
+
 #: Was der Nachweis nicht prueft, weil er die Lasten um die Stuetze nicht
 #: kennt (SIA 262:2025, 4.3.6.2.3, vierter Fall).
 EINZELLASTEN = (T("Nicht geprüft: Einzellasten über 0.2·V_d, die näher als 3·d_v am "
@@ -655,15 +673,10 @@ class Durchstanzen(Stuetzenrechnung, Nachweis):
                         "Durchstanzbewehrung vor.", f=f))
         elif not alle:
             self._ohne_eigene(p, ohne_eigene, an_der_stuetze=False)
-        elif psi.groesse.si <= ROTATION_MINDEST:
-            p.hinweis(
-                T("ψ = {psi_formatiert} ≤ {ROTATION_MINDEST:.3f}: das Verformungsvermögen ist "
-                  "ohne Durchstanzbewehrung nach Gleichung (67) nicht nachgewiesen – sonst sind "
-                  "die aufgezwungenen Verformungen nach 4.1.2 zu berücksichtigen (4.3.6.1.2).",
-                  psi_formatiert=psi.formatiert(), ROTATION_MINDEST=ROTATION_MINDEST))
+        else:
+            hinweis_verformungsvermoegen(p, psi)
         if alle:
-            p.hinweis(T("Ohne Durchstanzbewehrung, die Bedingung (67) erfüllt, braucht es eine "
-                        "Sicherung gegen Totaleinsturz nach 4.3.6.7 (4.3.6.1.3)."))
+            p.hinweis(TOTALEINSTURZ)
         urteil = self.urteil(
             self.d_ohne, T("ohne Durchstanzbewehrung"), v,
             f"V_d = {V_d.formatiert()} kN {'≤' if v.erfuellt else '>'} "
