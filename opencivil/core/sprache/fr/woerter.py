@@ -508,6 +508,10 @@ WOERTER: Dict[str, Wort] = {
     "Ausmitte": Wort(
         "excentricité", "excentricités", "f",
         quelle="https://de.wikipedia.org (Sprachlinks)"),
+    "Querschnittskern": Wort(
+        "noyau central", "noyaux centraux", "m",
+        quelle="Fachgebrauch (fr.); nicht online eingesehen",
+        unsicher="nicht nachgeschlagen, aus dem Fachgebrauch"),
     "Ersatzimperfektion": Wort(
         "imperfection équivalente", "imperfections équivalentes", "f",
         quelle="EN 1993-1-1 fr (nicht online gelesen)",

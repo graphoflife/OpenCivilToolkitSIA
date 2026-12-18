@@ -460,6 +460,10 @@ WOERTER: Dict[str, Wort] = {
     "Ausmitte": Wort(
         "eccentricity", "eccentricities", "",
         quelle="https://de.wikipedia.org (Sprachlinks)"),
+    "Querschnittskern": Wort(
+        "kern", "kerns", "",
+        quelle="Fachgebrauch (en.); nicht online eingesehen",
+        unsicher="nicht nachgeschlagen, aus dem Fachgebrauch; auch «core of the section»"),
     "Ersatzimperfektion": Wort(
         "equivalent imperfection", "equivalent imperfections", "",
         quelle="Eurocode-Terminologie EN 1993-1-1 (aus Fachgebrauch, nicht online gelesen)",

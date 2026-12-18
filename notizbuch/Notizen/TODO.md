@@ -64,11 +64,10 @@ Nach Vorgabe, nicht nachgeschlagen – je prüfen, abhaken oder korrigieren:
 
 Fürs Gegenlesen der Übersetzungen (en, fr, it):
 
-- [ ] **Kern der Sohle** über den Lexikonbegriff [Kern], der den Kern
-      eines Gebäudes meint: en «core», fr «noyau central», it «nucleo
-      centrale». Aufgelöst stimmt es; ändert sich das Wort des Lexikons,
-      kippt es. Ein eigener Begriff wäre sauberer (en «kern», it «nocciolo
-      centrale d’inerzia»).
+- [x] **Kern der Sohle:** ein eigener Begriff [Querschnittskern] statt
+      [Kern], das den Kern eines Gebäudes meint – en «kern», fr «noyau
+      central», it «nocciolo centrale d’inerzia». Nicht nachgeschlagen,
+      im Lexikon darum unsicher.
 - [ ] **Wörter der Formen:** Quader en Block, Trog en Flared, Anzug en
       Sloped top, Vertiefung en Thickening of the base slab (fr
       Surépaisseur du radier, it Ispessimento della platea); Sohle über

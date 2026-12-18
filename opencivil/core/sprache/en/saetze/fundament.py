@@ -332,7 +332,7 @@ SAETZE: Dict[str, str] = {
     "Quader": "Block",
     "Quasi-ständig: die Resultierende im Kern und die Pressung für die Setzung.":
         (
-            "Quasi-permanent: the resultant within the [Kern:sg] and the contact pressure for the "
+            "Quasi-permanent: the resultant within the [Querschnittskern:sg] and the contact pressure for the "
             "[Setzung:sg]."),
     "Querbewehrung": "Transverse [Bewehrung:sg]",
     "Querkraft am Schnitt": "[Querkraft:Sg] at the [Schnitt:sg]",
@@ -347,7 +347,7 @@ SAETZE: Dict[str, str] = {
     "Raumlast der Auflast": "[Raumlast:Sg] of the [Auflast:sg]",
     "Relative Steifigkeit": "Relative [Steifigkeit:sg]",
     "Relative Steifigkeit des Fundaments.": "Relative [Steifigkeit:sg] of the [Fundament:sg].",
-    "Resultierende im Kern": "Resultant within the [Kern:sg]",
+    "Resultierende im Kern": "Resultant within the [Querschnittskern:sg]",
     "Rissaktive Dicke, höchstens 0.5 m": "Thickness active in cracking, at most 0.5 m",
     "Risskraft der gezogenen Hälfte, je Meter": "Cracking force of the half in tension, per metre",
     "Rissmoment": "[Rissmoment:Sg]",

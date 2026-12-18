@@ -338,15 +338,15 @@ SAETZE: Dict[str, str] = {
             "con prudenza sugli strati interessati [Bruch:dal]."),
     "drainiert": "drenato",
     "nur, wo sie dauerhaft wirkt ({stelle})": "solo dove agisce in modo permanente ({stelle})",
-    "Ausmitte, bezogen auf den Kern": "[Ausmitte:Sg] riferita [Kern:al] centrale",
+    "Ausmitte, bezogen auf den Kern": "[Ausmitte:Sg] riferita [Querschnittskern:al]",
     "Bezogene Ausmitte": "[Ausmitte:Sg] relativa",
     "Die Fuge klafft höchstens bis zur Achse":
         "Il giunto alla base si apre al massimo fino [Achse:al]",
-    "Die Resultierende liegt im Kern": "La risultante sta [Kern:nel] centrale",
+    "Die Resultierende liegt im Kern": "La risultante sta [Querschnittskern:nel]",
     "Grenzausmitte: die doppelte Kernweite":
-        "[Ausmitte:Sg] limite: il doppio del raggio [Kern:del] centrale",
+        "[Ausmitte:Sg] limite: il doppio del raggio [Querschnittskern:del]",
     "Grenze nach (39)": "Limite secondo (39)",
-    "Kernweite": "Raggio [Kern:del] centrale",
-    "Rand des Kerns": "[Rand:Sg] [Kern:del] centrale",
+    "Kernweite": "Raggio [Querschnittskern:del]",
+    "Rand des Kerns": "[Rand:Sg] [Querschnittskern:del]",
     "Wirksame Breite": "Larghezza efficace",
 }

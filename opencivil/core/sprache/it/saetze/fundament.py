@@ -322,7 +322,7 @@ SAETZE: Dict[str, str] = {
     "Pressung, gleichmässig über die Einzugsfläche": "Pressione, uniforme sull’area di influenza",
     "Quader": "Blocco",
     "Quasi-ständig: die Resultierende im Kern und die Pressung für die Setzung.":
-        "Quasi permanente: la risultante [Kern:nel] centrale e la pressione per [Setzung:il].",
+        "Quasi permanente: la risultante [Querschnittskern:nel] e la pressione per [Setzung:il].",
     "Querbewehrung": "[Bewehrung:Sg] trasversale",
     "Querkraft am Schnitt": "[Querkraft:Sg] [Schnitt:nel]",
     "Querkraft aus der Pressung jenseits des Schnitts":
@@ -336,7 +336,7 @@ SAETZE: Dict[str, str] = {
     "Raumlast der Auflast": "[Raumlast:Sg] [Auflast:del]",
     "Relative Steifigkeit": "[Steifigkeit:Sg] relativa",
     "Relative Steifigkeit des Fundaments.": "[Steifigkeit:Sg] relativa [Fundament:del].",
-    "Resultierende im Kern": "Risultante [Kern:nel] centrale",
+    "Resultierende im Kern": "Risultante [Querschnittskern:nel]",
     "Rissaktive Dicke, höchstens 0.5 m":
         "Spessore attivo ai fini della fessurazione, al massimo 0.5 m",
     "Risskraft der gezogenen Hälfte, je Meter": "Forza di fessurazione della metà tesa, per metro",
