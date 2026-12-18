@@ -5,6 +5,72 @@ gelernt wurde, steht in [[Entwicklung]].
 
 ---
 
+## Einzel- und Streifenfundamente – die Apps (Teil D des Plans vom 2026-12-18)
+
+Gebaut am 2026-12-18, siehe [[Entwicklung]]: Einträge, gebundener
+Grundbruch und gebundene Setzungen, Seite mit Schnitt und Grundriss,
+Beispiele, Datenfassung 7.
+
+Frage an den Benutzer:
+
+- [ ] **Welche Endausbildung gibt die App vor?** Vorläufig gerade, wie
+      der Kern. Damit erfüllt die Verankerung eines neuen Fundaments nie,
+      0.00, mit Haken ebenso; aufgebogen gäbe 0.97 beim Einzelfundament
+      und 1.25 beim Streifen. Gerade Stäbe genügen bei gedrungenen
+      Fundamenten nach 5.5.3.7 nie (siehe unten, Rechenkern); drei der
+      vier Beispiele nehmen aufgebogene Stäbe, das vierte, ein breiter,
+      dünner Streifen, Haken. Empfehlung: aufgebogen – so umschliesst die
+      Bewehrung den freien Rand, wie 5.5.3.5 es für freie Plattenränder
+      vorsieht. Ein gespeichertes Fundament trägt seine Endausbildung;
+      ändern würde sich nur, was neu angelegt wird.
+- [ ] **Was ein neues Fundament sonst rot zeigt:** der Streifen mit den
+      Stäben des Kerns, quer ⌀12 @ 150 und längs ⌀10 @ 200 bei
+      h = 0.5 m, verfehlt die Mindestbewehrung gegen Risse (4.4.2.3),
+      quer 0.73, längs 0.38; ⌀14 @ 125 gäbe 1.18 (aufgebogen dann 0.99).
+      Der gebundene Grundbruch: 0.81 beim Einzelfundament, 0.49 beim
+      Streifen – mit dem Grundwasser am Terrain und dem Boden
+      «Lockergestein» eines neuen Projekts, wie die Sandbox des
+      Grundbruchs selbst (0.01). Vorläufig so gelassen.
+
+Nach Vorgabe, nicht nachgeschlagen – je prüfen, abhaken oder korrigieren:
+
+- [ ] **Vorsilben** «i» (Einzelfundament) und «l» (Streifenfundament):
+      «e» und «s» waren vergeben.
+- [ ] **Der Grundbruch** rechnet mit dem Boden der Schicht unter der
+      Sohle, auch die seitliche Auflast, wo darüber ein anderer Boden
+      liegt; seine Herleitung sagt es. T_Ed ist der Betrag aus V_x und V_y.
+- [ ] **Die Setzung** rechnet mit der mittleren Pressung, die Ausmitte
+      bleibt aussen vor (sie verkantet das Fundament). q_W reicht bis zur
+      wirksamen Spannung vor dem Aushub, σ'_v mit dem Grundwasser am
+      höchsten Spiegel t_1 – das gibt die grössere Setzung. Ist das
+      Fundament nach K ≥ 0.1 nicht starr, rechnet sie schlaff, unter der
+      Mitte.
+- [ ] **Die Auflast h_A** liegt über der ganzen Oberseite, auch wo die
+      Bodenplatte nur auf einer Seite anschliesst.
+- [ ] **Querbewehrung** ist im Fundament ein Nachweis mit Urteil, in der
+      Platte nur ein Hinweis – gleich machen?
+- [ ] **Stababstand beim Anzug** mit h an der Stütze; anders wäre es nur
+      bei h_R < 250 mm.
+- [ ] **Durchstanzen, e_u:** aus den Momenten am Fuss der Stütze, ohne
+      V · h und ohne die Pressung innerhalb des Schnitts – an (57) und
+      ihrer Erläuterung prüfen, ob die Gegenwirkung des Bodens die
+      Ausmitte mindert.
+
+Fürs Gegenlesen der Übersetzungen (en, fr, it):
+
+- [ ] **Neuer Begriff [Expositionsklasse]:** en «exposure class», fr
+      «classe d’exposition», it «classe di esposizione» – aus einer Suche
+      im Netz, nicht an der Norm geprüft, im Lexikon darum unsicher.
+- [ ] **Untergrund** (unter der Sohle: Magerbeton oder Boden): en
+      «Subgrade», fr «Support», it «Sottofondo».
+- [ ] **«Lehm, steif»:** en «Loam, stiff», fr «Limon argilo-sableux
+      raide», it «Limo argilloso-sabbioso consistente».
+- [ ] **it, der Boden einer Schicht:** «Il terreno sciolto dello strato»
+      klingt schwer; fr nennt die Stäbe über [Stab] «barres»; die Knöpfe
+      im Italienischen stehen im Infinitiv.
+
+---
+
 ## Grundbruch und Setzung erweitert (Teil B des Plans vom 2026-12-18)
 
 Gebaut am 2026-12-18, siehe [[Entwicklung]]: Streifen, Momente mit b' und
@@ -71,9 +137,10 @@ Zum Gegenlesen der Übersetzungen (Teil B):
 Der Kern der Apps «Einzelfundamente» und «Streifenfundamente» steht,
 `opencivil/fundament/`; siehe [[Entwicklung]], 2026-12-18.
 
-- [ ] **Anbindung:** Projekteintrag, Aufbau, Seite, Datenfassung,
-      Beispiele. Grundbruch, Gleiten und Setzung lesen die Kräfte an der
-      Sohle aus `Fundamentbefund.sohlkraefte`.
+- [x] **Anbindung:** Projekteintrag, Aufbau, Seite, Datenfassung,
+      Beispiele – gebaut am 2026-12-18 (Teil D), siehe oben. Grundbruch,
+      Gleiten und Setzung lesen die Kräfte an der Sohle aus
+      `Fundamentbefund.sohlkraefte`.
 
 Nach Vorgabe, nicht nachgeschlagen – je prüfen, abhaken oder korrigieren:
 
@@ -113,7 +180,9 @@ Nach Vorgabe, nicht nachgeschlagen – je prüfen, abhaken oder korrigieren:
       Plattenränder mit aufgebogener Längsbewehrung oder Bügeln
       umschliessen. Gerade Stäbe genügen so bei gedrungenen Fundamenten
       nie; der Nachweis bleibt so. Nach Vorgabe: Querdruck nicht
-      angerechnet; beim Streifen 4.3.2.2 sinngemäss.
+      angerechnet; beim Streifen 4.3.2.2 sinngemäss (die Ziffer steht nur
+      im Kommentar, nicht in `referenz=` – nachschlagen). Die App gibt
+      vorläufig gerade vor; die Frage steht oben bei den Apps.
 - [ ] **Örtliche Pressung** (32) ohne die Momente der Stütze; die runde
       Stütze mit dem Kreis.
 - [ ] **Überdeckung:** die grössere aus dem Minimum auf dem Boden

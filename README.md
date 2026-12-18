@@ -378,6 +378,7 @@ Fertig und getestet (am 2026-11-21: 2145 Tests):
 | `geotechnik/wasser` | die Raumlast des Grundwassers, aus der Flüssigkeit, die Grundbruch oder Pfahl wählt |
 | `geotechnik/boden`, `profil` | die Kennwerte eines Bodens, den eine App wählt, je mit einer Zeile in der Herleitung; der Baugrund in Schichten: Spannung, Porenwasserdruck und wirksame Spannung über die Tiefe |
 | `geotechnik/setzung` | ein Flachfundament auf geschichtetem Baugrund, Rechteck oder Streifen: der Einflussfaktor nach Boussinesq im Punkt K oder in der Mitte – am Streifen als Grenzwert der Eckformel –, die Setzung je Teilschicht aus Wieder- und Erstbelastung, s gegen s_zul |
+| `fundament/` | ein Einzel- oder Streifenfundament aus Stahlbeton nach SIA 262:2025 und SIA 267:2013: seine Form mit Stütze oder Wand und Bodenplatte (`geometrie`), die ebene Pressung unter der Sohle, auch wo die Fuge klafft (`pressung`), die Schnitte der Biegung, der Querkraft und des Durchstanzens mit ihren Widerständen (`schnitte`), die Nachweise – Kippen, Kern und Steifigkeit (`baugrund`), Biegung, Druckzonenhöhe und obere Bewehrung (`biegung`), Querkraft (`querkraft`), Durchstanzen (`durchstanzen`), örtliche Pressung, die konstruktiven Regeln und die Verankerung (`konstruktiv`) –, was sie teilen (`gemeinsam`), im Rechenwerk (`bauteil`, `nachweise`), was über seiner Nachweistabelle steht (`uebersicht`) und wie es seine Rechnung aufschreibt (`herleitung`) |
 | `geotechnik/erddruck` | die Regeln des Erddrucks: K_a und K_p nach Coulomb mit den Neigungen von Wand und Gelände und der Wandreibung, K_0 nach SIA 261:2020, Gl. (5), die Neigung ϑ der Gleitfläche, Tabelle 10.6 des Buchs nach Caquot-Kérisel zum Vergleich, die Grenzen je als Satz |
 | `erdbeben/ersatzkraft` | ein Gebäude im Erdbeben nach dem Ersatzkraftverfahren, SIA 261:2020, 16.5.2: je Richtung T_1 aus der Auslenkung des Kerns (40), S_d, F_d und die Kräfte je Geschoss (41), (42), die Anteile der Teile des Kerns am Fuss, dasselbe mit q = 1.0; ob das Verfahren gilt, als Urteil |
 | `erdbeben/kern`, `kragarm` | der Kern eines Geschosses aus seiner Querschnittsanalyse: seine zusammenhängenden Teile, je um ihren eigenen Schwerpunkt (`kern`); der Kern als Kragarm, Querkraft und Moment unter jedem Geschoss und die Auslenkung des Dachs mit dem EI jedes Geschosses (`kragarm`) |
@@ -400,13 +401,13 @@ Fertig und getestet (am 2026-11-21: 2145 Tests):
 | `spannungsanalyse.py` | sechs Fragen an den Querschnitt: Bild aus N und M oder aus Dehnungen, M-χ- und N-ε-Linie, äquivalenter E-Modul über M und über N — kein Nachweis |
 | `bewehrungssuche/` | die kleinste Bewehrung suchen, die alle Nachweise erfüllt – Längsbewehrung, dünnste Platte, Bügel |
 | `bericht/` | der Bericht als Blöcke (`gliederung`), gesetzt als Konsolentext, LaTeX-Dokument (PDF, sobald eine TeX-Maschine da ist) und Markdown; die Zusammenfassung je Platte |
-| `projekt/` | speicherbare Projektbeschreibung (`eintraege`, `platte`, `querschnittsanalyse`, `balkensystem`, `balkensystem3d`, `grundbruch`, `setzung`, `pfahl`, `erdbeben`, `skript`, `projekt`), was eine Datei von früher anders schreibt (`frueher`), und was daraus gebaut wird (`aufbau`) |
+| `projekt/` | speicherbare Projektbeschreibung (`eintraege`, `platte`, `querschnittsanalyse`, `balkensystem`, `balkensystem3d`, `grundbruch`, `setzung`, `fundament` – mit dem Grundbruch und den Setzungen, die ein Fundament bindet –, `pfahl`, `erdbeben`, `skript`, `projekt`), was eine Datei von früher anders schreibt (`frueher`), und was daraus gebaut wird (`aufbau`) |
 | `ergebnis.py` | ein gerechnetes Projekt: Zusammenfassung, Bericht, LaTeX, Markdown, Analysen |
 | `haftung.py` | von wem das Werkzeug ist und der Haftungsausschluss, an einer Stelle: Seite und Ladeschirm lesen ihn hier |
 | `notizbuch/` | das Notizbuch: Formel-, Themen- und Python-Seiten für Obsidian und die Dokumentation der Seite (`formelseiten`, `bibliothek`), geschrieben ohne Handgeschriebenes anzufassen (`tresor`) |
 | `web/bruecke.py` | was der Browser lädt: das Verzeichnis und das Paket des Kerns, die Seiten des Notizbuchs, die Versionsmarken, der Haftungsausschluss in der Seite |
 | `web/katalogdaten.py` | was fest steht, für die Masken: Sorten, Materialarten, je Eintrag Felder, Vorlage und Vorgaben, je Schalter seine Stellungen |
-| `web/loesungsdaten.py` | Lösung, Mitschrift und Zusammenfassung als JSON |
+| `web/loesungsdaten.py` | Lösung, Mitschrift und Zusammenfassung als JSON, dazu die Einträge, die ein Fundament bindet, mit ihrer Herkunft |
 | `web/diagrammdaten.py` | die Punktfolgen der Diagramme als JSON |
 | `web/balkendaten.py` | was die Oberfläche von einem Balkensystem zeigt, eben oder im Raum: Übersicht und Verläufe |
 | `web/analytischdaten.py` | dasselbe für ein Balkensystem analytisch: die Formeln, die Stellen und die Zahlen, mit denen die Bilder zeichnen |
@@ -417,6 +418,7 @@ Fertig und getestet (am 2026-11-21: 2145 Tests):
 | `web/boeschungsdaten.py` | was die Oberfläche von einer Böschung zeigt: ihre Meldungen, die Flächen ihrer Schichten, je Gleitkreis und Gleitpolygon die Gleitfläche, Lamellen und F, je Suchraster das Farbfeld, die Linien gleichen F, den gefundenen Kreis, das Gleitpolygon seiner Polygonsuche und den Kreis, der ihn ausschliesst, je ausgeschlossener Kreis den Umriss seines Gleitkörpers, je Last das Gelände unter ihr, je Gleitkörper, welche Wände und Anker ihn halten und welcher Lastfall zählt; welche Werte eine Wand je Widerstand liest, welche Verfahren es für Kreise gibt und die Stellungen der Schalter von Last, Wand und Erdbeben; als unendlich lange Böschung, wie sicher ihr Hang ist, und die Stellungen ihrer Schalter |
 | `web/grundbruchdaten.py` | was die Situationszeichnung eines Grundbruchs vom Kern braucht: Gleitkörper, Grundwasser, Kräfte je Kombination |
 | `web/setzungsdaten.py` | was die Situationszeichnung einer Setzung vom Kern braucht: der Punkt, J über die Tiefe, die Setzung je Schicht |
+| `web/fundamentdaten.py` | was die Bilder eines Fundaments vom Kern brauchen: Umriss, Stütze oder Wand und Bodenplatte im Schnitt und im Grundriss, der Baugrund, die Nachweisschnitte, je Kombination die Pressung an den Ecken und die gedrückte Fläche, die Legende |
 | `web/erdbebendaten.py` | was die Ansicht eines Gebäudes im Erdbeben braucht: Gewicht und Masse jedes Geschosses, je Richtung die Kräfte, Querkräfte und Momente und was jeder Teil des Kerns am Fuss trägt; je Geschoss, warum sein Kern nicht rechnet, und je Kern sein Umriss im Grundriss |
 | `web/pfahldaten.py` | was die Bilder eines Pfahls vom Kern brauchen: die Mantelreibung je Stück, den Spitzendruck, die Legende, je Kombination die Verläufe über die Tiefe, neben dem Bettungsdruck der Erdwiderstand |
 | `web/erddruckdaten.py` | was das Bild einer Wand vom Kern braucht: je Strecke der Erddruck, der Anteil der veränderlichen Auflast und der Wasserdruck, die Resultierenden mit ihrem Angriffspunkt, der Gleitkeil aus seinen Ecken oder der Satz, warum es keinen gibt, die Legende |
@@ -444,6 +446,7 @@ Fertig und getestet (am 2026-11-21: 2145 Tests):
 | `web/js/boeschung.js`, `bo_zeichnung.js`, `bo_bild.js`, `bo_hang.js`, `sinnbilder_boeschung.js` | die Eingabe einer Böschung mit den Kacheln «Nachweis» und «Erdbeben», ihr Hang als unendlich lange Böschung mit Skizze und Feldern, ihr Zeichenfenster mit dem Boden jeder Schicht, dem Radius jedes Gleitkreises, den Gleitpolygonen, den Feldern jedes Suchrasters und den Werten der Lasten, Wände und Anker in der Seitenleiste, ihr Bild mit den Schichten, dem Grundwasser vor und nach einer raschen Absenkung, Lasten, Wänden, Ankern, den Gleitflächen und den Farbfeldern, und ihre Zeichen |
 | `web/js/grundbruch.js`, `gb_zeichnung.js`, `sinnbilder_grundbruch.js` | die Eingabe eines Grundbruchs, das Bild seiner Situation und seine Zeichen |
 | `web/js/setzung.js`, `sz_zeichnung.js`, `gb_skizze.js`, `sinnbilder_setzung.js` | die Eingabe einer Setzung, das Bild ihrer Situation, die Bausteine, die die Bilder des Grundbaus teilen, und ihre Zeichen |
+| `web/js/fundament.js`, `fu_zeichnung.js`, `sinnbilder_fundament.js` | die Eingabe eines Einzel- oder Streifenfundaments mit den Bildern seiner Formen und der Ausbildung der Stäbe am Rand, sein Schnitt und Grundriss mit der Pressung der gewählten Kombination, und seine Zeichen |
 | `web/js/pfahl.js`, `pf_zeichnung.js`, `pf_verlauf.js`, `sinnbilder_pfahl.js` | die Eingabe eines Pfahls, das Bild seiner Situation, seine Verläufe über die Tiefe und seine Zeichen |
 | `web/js/erddruck.js`, `ed_zeichnung.js`, `sinnbilder_erddruck.js` | die Eingabe einer Wand mit den Bildern ihrer Neigungen und der Arten des Erddrucks, das Bild ihres Erddrucks mit Druckfigur, Kräften und Gleitkeil, und ihre Zeichen |
 | `web/js/erdbeben.js`, `eb_zeichnung.js`, `eb_verlauf.js`, `sinnbilder_erdbeben.js` | die Eingabe eines Gebäudes im Erdbeben, seine Ansicht je Richtung mit den Massen und Kräften, daneben der Kern je Geschoss mit Querkraft und Moment über die Höhe, und seine Zeichen |
@@ -463,7 +466,8 @@ Links steht zuoberst der Name des Projekts, darunter je App ein Knopf mit
 Zeichen und Anzahl -- Materialien, Stahlbeton-Platten, Querschnittsanalyse, 2D
 und 3D Balkensysteme, Balkensysteme analytisch, Decken, Durchstanzen,
 Fachwerkmodelle, Mauerwerk,
-Grundbruch, Setzung, Pfähle, Böschungsstabilität, Erddruck, Erdbeben, Python -- und
+Grundbruch, Setzung, Einzel- und Streifenfundamente, Pfähle, Böschungsstabilität, Erddruck,
+Erdbeben, Python -- und
 unter den Knöpfen die Liste der gewählten App, mit «+» zum Anlegen.
 
 Die Oberfläche rechnet nichts. Sie schickt die Projektbeschreibung an den Kern
@@ -879,6 +883,36 @@ der Baugrund als unzusammendrückbar. Nachgewiesen wird s ≤ s_zul. Rechts
 stehen die Schichten mit ihrem Anteil an der Setzung und unter «Diagramme»
 der Schnitt mit den Schichten, der Linie von J über die Tiefe und dem
 Grundriss mit dem Punkt.
+
+**Einzel- und Streifenfundamente:** ein Fundament aus Stahlbeton nach
+SIA 262:2025, auf seinem Baugrund nach SIA 267:2013. Das Einzelfundament trägt
+eine Stütze, rechteckig oder rund; das Streifenfundament eine Wand und rechnet
+je Meter. Die Form ist ein Schalter mit Bild: ein Quader, ein Trog mit
+geneigten Seiten, ein Anzug mit fallender Oberseite oder eine Vertiefung in
+einer Bodenplatte, deren Seiten senkrecht oder geneigt, beim Streifen mit der
+Platte auf beiden Seiten oder auf einer. Dazu die Auflast über dem Fundament,
+die Bewehrung unten in x und y und auf Wunsch oben, die Stäbe am Rand gerade,
+mit Haken oder aufgebogen, die Beiwerte, der Baugrund mit der Tiefe der Sohle
+und dem Grundwasser, die Schichten mit ihren Böden und die Kombinationen mit N,
+M und V am Fuss der Stütze oder Wand, je der Tragsicherheit oder dem Gebrauch.
+
+Im Beton zählen nur die Lasten der Stütze. Ihre Pressung ist eben: im Kern ein
+Trapez, ausserhalb ein Dreieck, zweiachsig klaffend das Gleichgewicht über der
+gedrückten Fläche. Nachgewiesen werden Kippen nach Typ 1 und die Resultierende
+im Kern, die Steifigkeit gegenüber dem Boden, die Biegung am Anschnitt und auf
+der Schräge, die Druckzonenhöhe, die obere Bewehrung, wo die Fuge klafft, die
+Querkraft ohne Bügel, das Durchstanzen um die Stütze und in der Bodenplatte,
+die Querkraft der Bodenplatte neben einem Streifen, die örtliche Pressung, das
+spröde Versagen, die Mindestbewehrung, Stababstand, Querbewehrung, Überdeckung
+und Verankerung.
+
+Grundbruch, Gleiten und Setzung rechnet das Fundament nicht selbst: es bindet
+einen Grundbruch und je Kombination des Gebrauchs eine Setzung. Sie stehen in
+deren Apps, kursiv und nur zum Lesen; ändern lässt sie nur das Fundament, «⧉»
+macht eine freie Kopie. Ihre Erfüllungsgrade stehen beim Fundament, mit einem
+Sprung zu ihnen. Unter «Diagramme» der Schnitt mit den Schichten, dem
+Grundwasser, der Pressung und den Nachweisschnitten, daneben der Grundriss mit
+der gedrückten Fläche und den Rundschnitten.
 
 **Pfähle:** ein Einzelpfahl nach SIA 267:2013, Kapitel 9, gerechnet nach
 Kapitel 12 des Buches von Lang, Huder, Amann und Puzrin. Oben das Panel
