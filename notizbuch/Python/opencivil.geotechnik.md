@@ -1,5 +1,5 @@
 ---
-erzeugt: 9058fe186889
+erzeugt: a1e10e8cbc65
 art: modul
 tags: [modul]
 ---
@@ -24,6 +24,7 @@ tags: [modul]
 
 ## Module
 
+- [[opencivil.geotechnik.erddruck]] – die Regeln des Erddrucks auf eine Wand.
 - [[opencivil.geotechnik.fundament]] – ein Flachfundament auf seinem Baugrund.
 - [[opencivil.geotechnik.gleiten]] – das Gleiten eines Flachfundaments in seiner Sohle.
 - [[opencivil.geotechnik.grundbruch]] – der Grundbruch eines Flachfundaments.

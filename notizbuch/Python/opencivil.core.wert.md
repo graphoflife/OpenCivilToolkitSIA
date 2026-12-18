@@ -1,5 +1,5 @@
 ---
-erzeugt: 86dfafe908c0
+erzeugt: 333f10031919
 art: modul
 tags: [modul]
 ---
@@ -327,6 +327,7 @@ def beschreibung(self) -> str
 - [[opencivil.erdbeben.ersatzkraft]]
 - [[opencivil.erdbeben.kern]]
 - [[opencivil.erdbeben.standort]]
+- [[opencivil.erddruck.herleitung]]
 - [[opencivil.ergebnis]]
 - [[opencivil.fachwerkmodell.werk]]
 - [[opencivil.geotechnik.fundament]]

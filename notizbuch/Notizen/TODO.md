@@ -5,6 +5,70 @@ gelernt wurde, steht in [[Entwicklung]].
 
 ---
 
+## Erddruck – der Rechenkern (2026-12-18)
+
+Der Kern steht, siehe [[Entwicklung]], 2026-12-18: `opencivil/geotechnik/erddruck.py`
+für die Regeln, `opencivil/erddruck/` für die Wand und ihre Herleitung.
+
+- [ ] **Phase 2 – die App:** Eintrag im Projekt, Aufbau mit dem Material
+      «Boden» (je Schicht γ, γ_g, Verhalten, φ'_k, c'_k, s_u,k), γ_w aus
+      dem Material «Wasser», Seite mit Zeichnung (Verlauf je Strecke, der
+      Gleitkeil aus seinen Ecken), Datenfassung, Beispiele. `spannungen`
+      in `erddruck/wand.py` durch das gemeinsame Profil des Bodens
+      ersetzen, sobald es steht.
+- Nach Vorgabe, nicht nachgeschlagen – je prüfen:
+  - [ ] μ = 0.5 für den erhöhten aktiven Erddruck, e = e_a + μ·(e_0 − e_a)
+        je Komponente; der Keil nur gestrichelt.
+  - [ ] Waagrechte Schichtgrenzen auch unter geneigtem Gelände, jede
+        Schicht mit ihrem Coulomb und der Last darüber.
+  - [x] K_0 nach SIA 261:2020, Gl. (5), als Beiwert der Resultierenden
+        parallel zum Gelände gelesen: waagrecht K_0·cos β = (1 − sin φ')·
+        (1 + sin β). Wer Gl. (5) als waagrechten Anteil liest, bekommt
+        e_0h um 1/cos β grösser. Geprüft am 2026-12-18: bei β = φ' gibt
+        Gl. (5) K_0 = cos φ', genau den einzigen Zustand, den ein Hang mit
+        β = φ' haben kann (Rankine, unendliche Böschung: aktiv und passiv
+        fallen dort zusammen, γ·z·cos β parallel zum Gelände). Als
+        waagrechter Anteil gelesen, läge die Resultierende darüber. So
+        bleibt es.
+  - [ ] Der Ruhedruck an einer geneigten Wand wie an der lotrechten, unter
+        δ zur Normalen der Wand; glatt δ = 0 mit demselben K_0.
+  - [ ] Die 5 kN/m² der Zugzone (SIA 261:2020, 4.3.2.2) als
+        max(Rechenwert; 5), nur in Schichten mit Kohäsion – bis der
+        Rechenwert 5 kN/m² erreicht, ohne Sprung. Undrainiert gilt die
+        Zugzone gleich, mit s_u,k.
+  - [ ] Die Auflast am Keil mit f_q = 1/(1 − tan α · tan β), aus dem
+        Gleichgewicht des Keils; für α = 0 oder β = 0 ist f_q = 1.
+  - [ ] Undrainiert nur unter waagrechtem Gelände, sonst rot.
+  - [ ] Die veränderliche Auflast zählt im Erdwiderstand nicht.
+  - [x] Der Wasserdruck immer mit γ_W = 1.20, auch vor dem Erdwiderstand
+        (die Herleitung nennt SIA 267:2013, Gl. (80), (81)). Am Seitenbild
+        geprüft (SIA 267:2013, S. 93, 12.5.2.1): für eingebundene
+        Stützwände dürfen die Wasserdrücke beidseits denselben Lastbeiwert
+        tragen.
+  - [ ] ϑ je Schicht aus dem Keil ohne Kohäsion, undrainiert aus der
+        Kohäsion allein (45° − α/2).
+- [ ] **Druckfehler im Buch, Kap. 14.5 (S. 250):** im Nenner von l steht
+      cos α, richtig wäre cos ϑ – für α = β = 0 gäbe cos α die Breite des
+      Keils statt der Länge der Gleitfläche. Gerechnet ist mit cos ϑ.
+- [x] **Tabelle 10.6 an zwei Stellen gut 1 % unter Coulomb:** φ' = 17.5°,
+      δ = −φ'/3: 2.10 statt 2.127; φ' = 22.5°, δ = −φ'/2: 2.95 statt
+      2.989. Die Nachbarn passen auf ±0.01; der Test lässt dort ±0.04 zu.
+      Am Seitenbild gegengelesen (2026-12-18): das Buch druckt 2.10 und
+      2.95, und die Spalten nach Caquot-Kérisel im Code stimmen in allen
+      zwölf Zeilen. So lassen.
+- [ ] **Nur als Hinweis, nicht gerechnet:** Verdichtungsdruck, Umlagerung
+      nach SIA 261:2020, Tabelle 2, die Verschiebung, die der
+      Erdwiderstand braucht, die lotrechten Kräfte bei δ < 0, die tiefere
+      Sohle Δa (SIA 267:2013, 12.4.2.1) und der Erddruck unter der
+      Aushubkote ohne Lastbeiwert (SIA 267:2013, Gl. (78)).
+- [ ] **Übersetzungen gegenlesen:** fr «pression des terres active» statt
+      «poussée active» (im Lexikon ist Erddruck der Oberbegriff); «angle»
+      gehört in fr der Ecke, darum «frottement de paroi δ» statt «angle de
+      frottement de paroi»; it «Angoli del cuneo» für die Ecken des Keils
+      («vertici»?); en «The share μ is by default, not looked up» holpert.
+
+---
+
 ## Balkensystem analytisch (Plan vom 2026-12-17)
 
 Vom Benutzer am 2026-12-17 gewünscht und als Plan freigegeben: das

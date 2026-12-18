@@ -1,5 +1,5 @@
 ---
-erzeugt: d2cfb3e07a35
+erzeugt: 0f81dad06ccb
 art: verzeichnis
 tags: [verzeichnis]
 ---
@@ -128,6 +128,9 @@ Je Modul der Bibliothek `opencivil` eine Seite, aus seinen Docstrings: was es ve
     - [[opencivil.erdbeben.kern]] – der Kern eines Geschosses: seine Teile, je um ihren Schwerpunkt.
     - [[opencivil.erdbeben.kragarm]] – der Kern als Kragarm: Querkraft, Moment und Auslenkung.
     - [[opencivil.erdbeben.standort]] – der Standort im Erdbeben nach SIA 261:2020, 16.2 und 16.3.
+- [[opencivil.erddruck]] – der Erddruck auf eine Wand, im Schnitt.
+    - [[opencivil.erddruck.herleitung]] – wie eine Wand ihren Erddruck aufschreibt.
+    - [[opencivil.erddruck.wand]] – der Erddruck auf eine Wand, als Zahlen.
   - [[opencivil.ergebnis]] – ein gerechnetes Projekt, wie man es ohne Oberflaeche braucht.
 - [[opencivil.fachwerkmodell]] – Fachwerkmodelle einer Scheibe, eben.
     - [[opencivil.fachwerkmodell.form]] – das Verfahren SIMP: die steifste Form, und aus ihr ein Fachwerk.
@@ -144,6 +147,7 @@ Je Modul der Bibliothek `opencivil` eine Seite, aus seinen Docstrings: was es ve
     - [[opencivil.fachwerkmodell.werk]] – das Fachwerkmodell im Rechenwerk.
   - [[opencivil.fassung]] – welche Fassung des Werkzeugs das ist, und was jede neu bringt.
 - [[opencivil.geotechnik]] – Nachweise im Baugrund.
+    - [[opencivil.geotechnik.erddruck]] – die Regeln des Erddrucks auf eine Wand.
     - [[opencivil.geotechnik.fundament]] – ein Flachfundament auf seinem Baugrund.
     - [[opencivil.geotechnik.gleiten]] – das Gleiten eines Flachfundaments in seiner Sohle.
     - [[opencivil.geotechnik.grundbruch]] – der Grundbruch eines Flachfundaments.

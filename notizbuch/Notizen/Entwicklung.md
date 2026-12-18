@@ -7,6 +7,55 @@ Wer das Werkzeug bloss benutzen will, liest [README.md](../../README.md).
 
 ---
 
+## 2026-12-18 · Erddruck: der Rechenkern
+
+Der erste Teil der App «Erddruck», nach dem Plan, den der Benutzer
+freigegeben hat: nur der Kern, ohne Eintrag im Projekt, Aufbau und Seite –
+die folgen, wenn der Boden als Material steht. Eine Wand mit H = 2.4 m
+hinter Kies (φ' = 36°, γ = 22 kN/m³) gibt E_a = 14.9 kN/m unter δ = 24°,
+wie im Buch, Kap. 17.14.
+
+- **Die Regeln** stehen in `opencivil/geotechnik/erddruck.py`: K_a und K_p
+  nach Coulomb mit α, β und δ in den Vorzeichen des Buches, K_0 nach
+  SIA 261:2020, Gl. (5), die Neigung ϑ der Gleitfläche als Extremum des
+  Keils nach Kap. 14.5, Tabelle 10.6 nach Caquot-Kérisel zum Vergleich und
+  die Grenzen je als Satz (β ≤ φ' aktiv, |δ| ≤ φ'/2 passiv, β ≤ φ' beim
+  Ruhedruck). Pfahl und Böschung können später dieselben Formeln nehmen.
+- **Die Wand rechnet mit reinen Zahlen** (`opencivil/erddruck/wand.py`):
+  Schichten mit γ, γ_g, Verhalten, φ'_k, c'_k, s_u,k; die Art (aktiv,
+  erhöht aktiv, in Ruhe, passiv), Wandreibung rau oder glatt, was in der
+  Zugzone gilt, ständige und veränderliche Auflast, ein Grundwasserspiegel.
+  `rechne(wand)` gibt Verlauf, Resultierende je Ursache, Bemessungswerte
+  und den Gleitkeil; `herleitung.schreiben` schreibt alles auf. Warum ohne
+  Projekt: so liess sich der Kern gegen das Buch prüfen, bevor es das
+  Material «Boden» gibt; der Eintrag wird ein dünner Aufruf.
+- **Ein Beiwert je Schicht, ein Verlauf je Ursache:** K_h = K·cos(δ − α),
+  K_v = K·sin(δ − α), je lotrechten Meter. Der Verlauf ist stückweise
+  gerade, geteilt an Schichtgrenzen, am Wasserspiegel und wo die Zugzone
+  endet; die Resultierenden sind seine genauen Integrale. Was die
+  veränderliche Auflast beiträgt, ist der Unterschied mit und ohne sie –
+  so bleibt die Zugzone in beiden Rechnungen richtig. Undrainiert gilt
+  φ = 0, c = s_u, totale Spannungen, und nur unter waagrechtem Gelände.
+- **Die Gleitfläche:** je Schicht ϑ aus dem Keil ohne Kohäsion – demselben,
+  aus dem K kommt; der Test prüft, dass der Keil unter ϑ genau K gibt. Im
+  Buch steht in l = (H·tan α + d)/cos … der Winkel α statt ϑ (S. 250), ein
+  Druckfehler; die Herleitung sagt es.
+- **Bemessung** mit demselben Beiwert für alle Komponenten (SIA 267:2013,
+  5.4.1.2): der Erddruck mit γ_G,Q = 1.35, auch aus der veränderlichen
+  Auflast, das Wasser mit 1.20; der Erdwiderstand durch γ_M = 1.4, ohne
+  veränderliche Auflast. γ_φ und γ_c gehen nicht ein: gerechnet wird mit
+  den charakteristischen Werten (SIA 261:2020, Gl. (2)).
+- **Gegen das Buch:** Tabelle 10.6 auf ±0.01, über 10 auf 1 % – ausser zwei
+  Werten, die gut 1 % unter Coulomb liegen ([[TODO]]); 17.16 mit
+  e_a(3.2 m) = 16.0 kN/m², 17.17 mit Bild 17.23 a auf 0.5 % (das Buch
+  rundet K_ah auf 0.25), Kap. 14.5 mit ϑ_a = 52.75°, K_p = 5.06 und 2.57.
+- **Sprachen:** 116 neue Sätze in en, fr und it; das Lexikon brauchte
+  keinen neuen Begriff. Der Ruhedruck steht als Erddruck in Ruhe («earth
+  pressure at rest», «pression des terres au repos», «spinta delle terre a
+  riposo»), der aktive als «active», «active», «attiva».
+
+---
+
 ## 2026-12-18 · Fachwerkmodell: das Raster geht durch Lager, Lasten und Ecken
 
 Gemeldet: die «Wandscheibe mit Türe» fand manchmal kein Gleichgewicht. Mit

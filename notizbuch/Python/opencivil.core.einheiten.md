@@ -1,5 +1,5 @@
 ---
-erzeugt: c480fe3113f4
+erzeugt: 7bbfe92604b9
 art: modul
 tags: [modul]
 ---
@@ -497,6 +497,7 @@ print(erg.einheiten)       # {'f_ck': N/mm^2, 'gamma_c': -}
 - [[opencivil.erdbeben.ersatzkraft]]
 - [[opencivil.erdbeben.kern]]
 - [[opencivil.erdbeben.standort]]
+- [[opencivil.erddruck.herleitung]]
 - [[opencivil.fachwerkmodell.herleitung]]
 - [[opencivil.fachwerkmodell.verfahren]]
 - [[opencivil.fachwerkmodell.werk]]
