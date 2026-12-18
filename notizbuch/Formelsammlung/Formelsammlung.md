@@ -1,5 +1,5 @@
 ---
-erzeugt: 3cc3c8d05c68
+erzeugt: fc06e0d73f09
 art: verzeichnis
 tags: [verzeichnis]
 ---
@@ -79,6 +79,10 @@ Jede Formel des Werkzeugs steht auf einer eigenen Seite: die Formel, ihre Normst
 - [[Äusserer Pfahlwiderstand quer]] · 10
 - [[Innerer Pfahlwiderstand quer]] · 12
 
+**Erddruck**
+
+- [[Erddruck]] · 18
+
 **Erdbeben**
 
 - [[Erdbeben]] · 16
@@ -119,12 +123,15 @@ Jede Formel des Werkzeugs steht auf einer eigenen Seite: die Formel, ihre Normst
 - [[Abstand zum Momentennullpunkt]] · $r_{sx}$
 - [[Abstand zum Momentennullpunkt am Plattenrand]] · $r_{sy}$
 - [[Achsen eines Stabs im Raum]]
+- [[Aktiver Erddruck des Keils]]
+- [[Aktiver Erddruck über die Tiefe]]
 - [[Anrechenbare Durchstanzbewehrung]] · $\sum A_{sw}$
 - [[Äquivalenter E-Modul eines Stabs]] · $E_{eq}$
 - [[Äquivalenter E-Modul über dem Moment]]
 - [[Äquivalenter E-Modul über der Normalkraft]]
 - [[Arbeitsgleiche Knotenkräfte]]
 - [[Arbeitsgleiche Knotenkräfte, genau]]
+- [[Auflast am Keil nach Coulomb]]
 - [[Aufnehmbare Risskraft]] · $N_{s,adm,2,x}$
 - [[Aufnehmbares Moment der Bewehrung]] · $M_{s,adm,2,x}$
 - [[Auslenkung aus einem Geschoss]]
@@ -145,6 +152,8 @@ Jede Formel des Werkzeugs steht auf einer eigenen Seite: die Formel, ihre Normst
 - [[Beiwert der Parabel]] · $k_{\sigma}$
 - [[Beiwert der Rissbreite einer Wand aus Mauerwerk]] · $k_r$
 - [[Beiwert der Teilflächenpressung im Mauerwerk]] · $k_m$
+- [[Beiwert des aktiven Erddrucks nach Coulomb]]
+- [[Beiwert des Erdwiderstands nach Coulomb]]
 - [[Beiwert für den Querkraftwiderstand]] · $k_d^{+}$
 - [[Beiwert für die Dicke]] · $k_t$
 - [[Beiwert k_r]] · $k_r$
@@ -174,7 +183,10 @@ Jede Formel des Werkzeugs steht auf einer eigenen Seite: die Formel, ihre Normst
 - [[Bemessungswert des äusseren Widerstands]] · $R_{a,d}$
 - [[Bemessungswert des Elastizitätsmoduls]] · $E_{cd}$
 - [[Bemessungswert des Elastizitätsmoduls senkrecht zu den Lagerfugen]] · $E_{xd}$
+- [[Bemessungswert des Erddrucks]] · $E_{h,d}$
+- [[Bemessungswert des Erdwiderstands]] · $R_{h,d}$
 - [[Bemessungswert des Erdwiderstands am Pfahl]] · $p_{E,d}$
+- [[Bemessungswert des Grundwasserdrucks]] · $W_{h,d}$
 - [[Bemessungswert des Reibungswinkels]] · $\varphi_{eff}$
 - [[Bemessungswert des Schubmoduls]] · $G_d$
 - [[Bemessungswert des Sohlreibungswinkels]] · $\delta_d$
@@ -257,11 +269,15 @@ Jede Formel des Werkzeugs steht auf einer eigenen Seite: die Formel, ihre Normst
 - [[Erdbebenbeiwert einer Böschung]] · $k_h$
 - [[Erddruck am Pfahl drainiert]]
 - [[Erddruck am Pfahl undrainiert]]
+- [[Erddruckbeiwert waagrecht und lotrecht]]
+- [[Erdwiderstand des Keils]]
 - [[Erdwiderstand je Meter Pfahl]]
+- [[Erdwiderstand über die Tiefe]]
 - [[Erdwiderstand vor einer Wand im Geländebruch]]
 - [[Erfüllungsgrad]] · $\alpha_{eff,x}$
 - [[Erfüllungsgrad bei fester Normalkraft und fester Richtung]]
 - [[Erfüllungsgrad bei fester Normalkraft – einachsig um y]]
+- [[Erhöhter aktiver Erddruck über die Tiefe]]
 - [[Ersatzimperfektion des Stabs]] · $w_{0,y}$
 - [[Ersatzimperfektion einer Verbundstütze]] · $e_{0,y}$
 - [[Ersatzkraft]] · $F_{d,x}$
@@ -360,6 +376,7 @@ Jede Formel des Werkzeugs steht auf einer eigenen Seite: die Formel, ihre Normst
 - [[Innerer Hebelarm]] · $z$
 - [[Innerer Widerstand des Pfahls]] · $R_{i,d}$
 - [[Iteration der Ausmitte 2. Ordnung]]
+- [[Keil mit ebener Gleitfläche]]
 - [[Kennwerte eines Profilblechs]]
 - [[Kippbeiwert des Holzes]] · $k_m$
 - [[Kippen eines Holzträgers]]
@@ -493,6 +510,7 @@ Jede Formel des Werkzeugs steht auf einer eigenen Seite: die Formel, ihre Normst
 - [[Reichweite des Gleitkörpers]] · $L_{Gl}$
 - [[Relative Schlankheit beim Kippen von Holz]] · $\lambda_{rel,m}$
 - [[Relative Schlankheit beim Knicken von Holz]] · $\lambda_{rel,y}$
+- [[Resultierende des Erddrucks und ihr Angriffspunkt]]
 - [[Rippenbreite einer Blechverbunddecke]] · $b_0$
 - [[Rissaktive Dicke des gezeichneten Querschnitts]] · $t$
 - [[Rissaktive Plattendicke]] · $h_{eff}$
@@ -502,6 +520,8 @@ Jede Formel des Werkzeugs steht auf einer eigenen Seite: die Formel, ihre Normst
 - [[Rissmoment des ungerissenen Querschnitts]] · $M_{Riss}$
 - [[Rissmoment des ungerissenen, vorgespannten Querschnitts]] · $M_{Riss}$
 - [[Rissnormalkraft beim Moment]] · $N_{Riss}(M)$
+- [[Ruhedruck über die Tiefe]]
+- [[Ruhedruckbeiwert]]
 - [[Saint-Venant-Anteil der Kippspannung]] · $\sigma_{Dv}$
 - [[Scherwiderstand längs der Gleitfläche]] · $R_d$
 - [[Schiefstellung]] · $\alpha_i$
@@ -552,6 +572,7 @@ Jede Formel des Werkzeugs steht auf einer eigenen Seite: die Formel, ihre Normst
 - [[Spannung im Spannglied]] · $\sigma_{p0,1}$
 - [[Spannung im ungerissenen Querschnitt]]
 - [[Spannung in der Durchstanzbewehrung]] · $\sigma_{sd}$
+- [[Spannungen im Boden hinter der Wand]]
 - [[Spannungsblock des Betons]]
 - [[Spannungsfunktion von Prandtl]]
 - [[Spitzendruck drainiert]] · $q_{b,k}$
@@ -664,7 +685,7 @@ Jede Formel des Werkzeugs steht auf einer eigenen Seite: die Formel, ihre Normst
 
 ## Normstelle fehlt noch
 
-162 von 551 Formeln haben im Code keine Normstelle – meist Geometrie oder Mechanik ohne Normbezug, oder eine Festlegung nach Vorgabe. Wo eine Norm oder das Buch die Formel regelt, wird die Stelle dort nachgeschlagen und im Code eingetragen, an der genannten Stelle – von dort kommt sie in Bericht und Notizbuch.
+163 von 568 Formeln haben im Code keine Normstelle – meist Geometrie oder Mechanik ohne Normbezug, oder eine Festlegung nach Vorgabe. Wo eine Norm oder das Buch die Formel regelt, wird die Stelle dort nachgeschlagen und im Code eingetragen, an der genannten Stelle – von dort kommt sie in Bericht und Notizbuch.
 
 - [[Achsen eines Stabs im Raum]] · [[opencivil.stabwerk.art#Ansatz.schreiben|Ansatz.schreiben]]
 - [[Äquivalenter E-Modul eines Stabs]] · [[opencivil.spannungsanalyse.modul#ModulProzedur|ModulProzedur._schreiben]]
@@ -778,6 +799,7 @@ Jede Formel des Werkzeugs steht auf einer eigenen Seite: die Formel, ihre Normst
 - [[Raumlast der Flüssigkeit]] · [[opencivil.material.fluessigkeit]]
 - [[Raumlast des Grundwassers]] · [[opencivil.geotechnik.wasser|_raumlast]]
 - [[Raumlast unter Auftrieb]] · [[opencivil.geotechnik.fundament|_gamma_auftrieb]]
+- [[Resultierende des Erddrucks und ihr Angriffspunkt]] · [[opencivil.erddruck.herleitung#_resultierende|_resultierende]]
 - [[Rissnormalkraft beim Moment]] · [[opencivil.spannungsanalyse.riss#Bruttoriss._herleitung_rissnormalkraft|Bruttoriss._herleitung_rissnormalkraft]]
 - [[Schnittgrössen eines Stabs im Raum]] · [[opencivil.stabwerk.art#Ansatz.schreiben|Ansatz.schreiben]]
 - [[Schnittgrössen längs eines Stabs]] · [[opencivil.stabwerk.art#Ansatz.schreiben|Ansatz.schreiben]]

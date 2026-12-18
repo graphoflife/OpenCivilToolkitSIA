@@ -181,17 +181,35 @@ Gebaut am 2026-12-18, siehe [[Entwicklung]]. Offen:
 
 ---
 
-## Erddruck – der Rechenkern (2026-12-18)
+## Erddruck – Rechenkern und App (2026-12-18)
 
 Der Kern steht, siehe [[Entwicklung]], 2026-12-18: `opencivil/geotechnik/erddruck.py`
 für die Regeln, `opencivil/erddruck/` für die Wand und ihre Herleitung.
 
-- [ ] **Phase 2 – die App:** Eintrag im Projekt, Aufbau mit dem Material
+- [x] **Phase 2 – die App:** Eintrag im Projekt, Aufbau mit dem Material
       «Boden» (je Schicht γ, γ_g, Verhalten, φ'_k, c'_k, s_u,k), γ_w aus
       dem Material «Wasser», Seite mit Zeichnung (Verlauf je Strecke, der
       Gleitkeil aus seinen Ecken), Datenfassung, Beispiele. `spannungen`
       in `erddruck/wand.py` durch das gemeinsame Profil des Bodens
-      ersetzen, sobald es steht.
+      ersetzen, sobald es steht. Erledigt am 2026-12-18, siehe
+      [[Entwicklung]], «Erddruck: die App».
+- Die App – vorläufig entschieden, den Benutzer fragen:
+  - [ ] **Kein Nachweis:** unter der Wand stehen nur ihre Bemessungswerte
+        je Meter als Kennzahlen (E_h,d, E_v,d; beim Erdwiderstand R_h,d,
+        R_v,d; mit Wasser W_h,d). Ein Nachweis gehört zum Bauteil, auf das
+        der Erddruck wirkt. Soll die Wand selbst etwas nachweisen?
+  - [ ] **Fehlt dem Boden die Festigkeit,** die sein Verhalten braucht
+        (φ'_k drainiert, s_u,k undrainiert), ist das rot, nicht grau: der
+        Boden ist gewählt, passt aber nicht.
+  - [ ] **Was eine neue Wand mitbringt,** aus keiner Quelle: 3 m hoch,
+        lotrecht, waagrechtes Gelände ohne Auflast, eine Schicht von 3 m
+        im ersten Boden, aktiver Erddruck an einer rauen Wand; der Spiegel
+        liegt zuerst 1.5 m tief.
+  - [ ] **Die Zugzone als Schalter** nur beim aktiven und beim erhöhten
+        aktiven Erddruck; beim Ruhedruck und beim Erdwiderstand rechnet
+        der Kern ohne sie, und die Seite zeigt sie nicht.
+  - [ ] **Die Zeichnung** zeigt die Druckfigur waagrecht und die
+        Resultierenden charakteristisch; die Bemessungswerte stehen rechts.
 - Nach Vorgabe, nicht nachgeschlagen – je prüfen:
   - [ ] μ = 0.5 für den erhöhten aktiven Erddruck, e = e_a + μ·(e_0 − e_a)
         je Komponente; der Keil nur gestrichelt.
@@ -242,10 +260,20 @@ für die Regeln, `opencivil/erddruck/` für die Wand und ihre Herleitung.
       gehört in fr der Ecke, darum «frottement de paroi δ» statt «angle de
       frottement de paroi»; it «Angoli del cuneo» für die Ecken des Keils
       («vertici»?); en «The share μ is by default, not looked up» holpert.
-      Im Italienischen steht «terreno» für den Boden und für das Gelände;
-      der Boden heisst im Lexikon «terreno sciolto», [Boden:…] – beim
-      Bau der Seite die Sätze des Bodens darauf umstellen (seit dem Boden
-      als Material, 2026-12-18; en und fr sind umgestellt).
+      Im Italienischen stand «terreno» für den Boden und für das Gelände;
+      die Erddrucksätze nennen den Boden jetzt über das Lexikon,
+      [Boden:…], «terreno sciolto» (2026-12-18). In Pfahl, Grundbruch,
+      Setzung und Böschung steht noch «terreno» für den Boden, etwa
+      «Reazione del terreno», «il terreno cede» – dort ebenso umstellen.
+- [ ] **Übersetzungen der App gegenlesen** (2026-12-18): en «The
+      surcharge lies unlimited and uniform on the terrain surface» holpert;
+      «rechnet nicht» heisst wie anderswo «does not compute», «ne se
+      calcule pas». Der Lastbeiwert heisst wie in Böschung und Fundament
+      «Coefficient de [Last]», «Coefficiente di [Last]», en «[Last] factor».
+      Mit Wasser heisst «present», «présente», «presente», neben «none»,
+      «aucune», «nessuna» ohne. Die Stützmauer heisst fr «mur de
+      soutènement», it «muro di sostegno», nicht [Wand] – im Lexikon gibt
+      es keine Mauer.
 
 ---
 

@@ -1,7 +1,7 @@
 /**
  * apps.js -- die Apps der linken Tafel, je eine Zeile.
  *
- * Eine App hat links einen Knopf: die Materialien, die dreizehn Bauteilarten
+ * Eine App hat links einen Knopf: die Materialien, je Bauteilart einen
  * (ARTEN, arten.js) und Python. Was Baum, Editor und rechte Tafel von ihr
  * wissen müssen, steht in ihrer Zeile: ihre Liste im Projekt und die Gruppen
  * unter dem Knopf, wie ein Eintrag heisst und was rechts in ihm steht, wie er
@@ -41,6 +41,7 @@ import { grundbruchEditor, grundbruchFenster } from './grundbruch.js';
 import { setzungEditor, setzungFenster } from './setzung.js';
 import { pfahlEditor, pfahlFenster } from './pfahl.js';
 import { boeschungEditor, boeschungFenster, boeschungKarten } from './boeschung.js';
+import { erddruckEditor, erddruckFenster, erddruckKurztext } from './erddruck.js';
 import { erdbebenEditor, erdbebenFenster } from './erdbeben.js';
 import { skriptZeichnen } from './python.js';
 import { t } from './sprache.js';
@@ -54,6 +55,7 @@ import { situationKarten } from './gb_zeichnung.js';
 import { setzungKarten } from './sz_zeichnung.js';
 import { pfahlKarten } from './pf_zeichnung.js';
 import { erdbebenKarten } from './eb_zeichnung.js';
+import { erddruckKarten, erddruckUebersicht } from './ed_zeichnung.js';
 import {
   ansichtVergessen, anzeigename, eintragVon, katalog, kernTat, waehlen, zustand,
 } from './zustand.js';
@@ -393,6 +395,20 @@ const BOESCHUNG = bauteil('boeschung', {
 });
 
 /**
+ * Eine Wand mit den Vorgaben des Kerns und einer Schicht im ersten Boden
+ * des Projekts -- ohne Grundwasser, darum ohne Wasser. Sie führt keinen
+ * Nachweis: die Zusammenfassung zeigt über den Bemessungswerten des Kerns
+ * nur ihre Hinweise (`uebersicht`).
+ */
+const ERDDRUCK = bauteil('erddruck', {
+  kurztext: erddruckKurztext,
+  editor: erddruckEditor,
+  karten: erddruckKarten,
+  uebersicht: erddruckUebersicht,
+  fenster: erddruckFenster,
+});
+
+/**
  * Ein Gebäude mit den Vorgaben des Kerns und einem Geschoss ohne Last und
  * ohne Kern -- ohne Material: das nimmt der Kern aus seiner Analyse. Die
  * Liste nennt, wie viele Geschosse und wie viele Querschnitte ihre Kerne
@@ -442,7 +458,7 @@ const SKRIPT = {
 /** Die Apps, in der Folge ihrer Knöpfe: das Material, die Bauteilarten wie ARTEN, Python. */
 export const APPS = [
   MATERIAL, PLATTE, ANALYSE, SYSTEM, SYSTEM3D, SYSTEM_ANALYTISCH, DECKE, DURCHSTANZEN, FACHWERKMODELL,
-  MAUERWERK, GRUNDBRUCH, SETZUNG, PFAHL, BOESCHUNG, ERDBEBEN, SKRIPT,
+  MAUERWERK, GRUNDBRUCH, SETZUNG, PFAHL, BOESCHUNG, ERDDRUCK, ERDBEBEN, SKRIPT,
 ];
 
 /** Die App, wie die Auswahl sie nennt: 'material', 'skript' oder eine Bauteilart. */

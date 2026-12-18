@@ -46,7 +46,7 @@ from typing import Dict, Iterator, List, Optional, Sequence, Tuple, Union
 
 from opencivil.core.berechnung import Berechnung, Eingaben
 from opencivil.core.einheiten import (
-    EINHEITSLOS, GRAD, KN, KNM, KN_PRO_M3, KPA, M, MM, MN_PRO_M2, Groesse,
+    EINHEITSLOS, KN, KNM, KPA, M, MM, MN_PRO_M2, Groesse,
 )
 from opencivil.core.protokoll import Abschnitt
 from opencivil.core.rechenobjekt import Rechenobjekt
@@ -54,7 +54,7 @@ from opencivil.core.sprache import T, verbunden
 from opencivil.core.vorgaben import SCHICHT, Feld, Gruppe
 from opencivil.core.wahl import Wahl
 from opencivil.core.wert import WertDef, kennung_aus
-from opencivil.geotechnik.boden import Bodenwert
+from opencivil.geotechnik.boden import RAUMLASTEN, Bodenwert, festigkeit
 from opencivil.geotechnik.verhalten import Verhalten
 from opencivil.geotechnik.wasser import raumlast
 from opencivil.material.basis import Baustoff
@@ -367,15 +367,6 @@ VORGABEN = (
 )
 
 
-#: Je Kennwert der Festigkeit seine Zahl in der Schicht; welche gelten, sagt das Verhalten.
-_FESTIGKEIT = {
-    "phi_k": Feld("phi_k", r"\varphi'_k", GRAD, T("Reibungswinkel der #, charakteristisch"), 1),
-    "c_k": Feld("c_k", "c'_k", KPA, T("Kohäsion der #, charakteristisch"), 1),
-    "s_u": Feld("s_u", "s_{u,k}", KPA, T("Undrainierte Scherfestigkeit der #, charakteristisch"),
-                1),
-}
-
-
 def aus_dem_boden(verhalten: Verhalten) -> Tuple[Feld, ...]:
     """
     Die Zahlen, die eine Schicht aus ihrem Boden liest -- seine Kennwerte
@@ -385,9 +376,7 @@ def aus_dem_boden(verhalten: Verhalten) -> Tuple[Feld, ...]:
     Bis 2026-12-18 Vorgaben der Schicht, mit einer Raumlast für beide
     Seiten des Wassers.
     """
-    return (Feld("gamma", r"\gamma", KN_PRO_M3, T("Raumlast der # über dem Grundwasser"), 1),
-            Feld("gamma_g", r"\gamma_g", KN_PRO_M3, T("Raumlast der # unter dem Grundwasser"), 1),
-            *(_FESTIGKEIT[feld] for feld in verhalten.festigkeiten),
+    return (*RAUMLASTEN, *festigkeit(verhalten),
             Feld("E_s", "E_{s,k}", MN_PRO_M2, T("Steifemodul der #, charakteristisch"), 0))
 
 

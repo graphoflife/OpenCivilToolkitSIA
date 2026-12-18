@@ -1,6 +1,6 @@
 # Beispiel
 
-218 calculs effectués, 335 valeurs déterminées.
+250 calculs effectués, 370 valeurs déterminées.
 
 ## Développement
 
@@ -3683,6 +3683,474 @@ $$
 \alpha_{eff,V,\text{Tragsicherheit}} = \frac{V_{Rd}}{\left|V\right|} = \frac{268.7\,\mathrm{kN}}{100\,\mathrm{kN}} = 2.69 \quad \Rightarrow \quad \text{satisfait}
 $$
 
+### Pression des terres : Paroi de cave
+
+**Hauteur de la paroi**
+
+$$
+H = 3\,\mathrm{m}
+$$
+
+**Inclinaison de la paroi, comptée depuis la verticale** *(chap. 9.3.13)*
+
+$$
+\alpha = 0{}^{\circ}
+$$
+
+**Inclinaison du terrain derrière la paroi** *(chap. 9.3.13)*
+
+$$
+\beta = 0{}^{\circ}
+$$
+
+**Surcharge permanente sur le terrain** *(chap. 9.3.10)*
+
+$$
+q_G = 0\,\mathrm{kN}/\mathrm{m}^{2}
+$$
+
+**Surcharge variable sur le terrain** *(chap. 9.3.10)*
+
+$$
+q_Q = 10\,\mathrm{kN}/\mathrm{m}^{2}
+$$
+
+**Profondeur du niveau de la nappe phréatique derrière la paroi**
+
+$$
+t_w = 1.8\,\mathrm{m}
+$$
+
+**Coefficient de charge de la pression des terres due au sol et à la surcharge** *(SIA 260:2013, tableau 1)*
+
+$$
+\gamma_{G,Q} = 1.35
+$$
+
+**Coefficient de charge de la pression de l’eau** *(SIA 260:2013, tableau 1)*
+
+$$
+\gamma_W = 1.2
+$$
+
+**Épaisseur de Couche 1**
+
+$$
+d_{1} = 1\,\mathrm{m}
+$$
+
+**Charge volumique de Couche 1 au-dessus de l’eau souterraine, « Remblai »**
+
+$$
+\gamma_{1} = 19\,\mathrm{kN}/\mathrm{m}^{3}
+$$
+
+**Charge volumique de Couche 1 sous l’eau souterraine, « Remblai »**
+
+$$
+\gamma_{g,1} = 20\,\mathrm{kN}/\mathrm{m}^{3}
+$$
+
+**Angle de frottement interne de Couche 1, caractéristique, « Remblai »**
+
+$$
+\varphi'_{k,1} = 30{}^{\circ}
+$$
+
+**Cohésion de Couche 1, caractéristique, « Remblai »**
+
+$$
+c'_{k,1} = 0\,\mathrm{kPa}
+$$
+
+**Épaisseur de Couche 2**
+
+$$
+d_{2} = 2.5\,\mathrm{m}
+$$
+
+**Charge volumique de Couche 2 au-dessus de l’eau souterraine, « Gravier sableux »**
+
+$$
+\gamma_{2} = 21\,\mathrm{kN}/\mathrm{m}^{3}
+$$
+
+**Charge volumique de Couche 2 sous l’eau souterraine, « Gravier sableux »**
+
+$$
+\gamma_{g,2} = 22\,\mathrm{kN}/\mathrm{m}^{3}
+$$
+
+**Angle de frottement interne de Couche 2, caractéristique, « Gravier sableux »**
+
+$$
+\varphi'_{k,2} = 32{}^{\circ}
+$$
+
+**Cohésion de Couche 2, caractéristique, « Gravier sableux »**
+
+$$
+c'_{k,2} = 0\,\mathrm{kPa}
+$$
+
+**Charge volumique de l’eau souterraine, « Eau »**
+
+$$
+\gamma_w = \gamma_{fl} = 10\,\mathrm{kN}/\mathrm{m}^{3}
+$$
+
+#### Paroi et sol
+
+> **Hypothèse:** La paroi en coupe, par mètre de longueur. La profondeur z se mesure verticalement vers le bas depuis la tête de la paroi ; les couches se superposent horizontalement depuis la tête, le terrain commence à la tête et est incliné de β. La surcharge est illimitée et uniforme sur le terrain, par mètre carré en vue en plan ; sous le niveau de la nappe phréatique, l’eau est hydrostatique.
+
+> **Hypothèse:** α est positif là où la tête de la paroi surplombe le sol, β là où le terrain monte en s’éloignant de la paroi, δ là où le sol descend le long de la paroi (chap. 9.3.13, figure 9.3.12 et 9.3.13). e\_h pousse contre la paroi, e\_v est positif là où le sol entraîne la paroi vers le bas.
+
+> **Hypothèse:** La pression des terres est une action du terrain de fondation : calculée avec les valeurs caractéristiques du sol (SIA 261:2020, 4.3.2.1, éq. (2)), dimensionnée avec le coefficient de charge de la SIA 260 (SIA 267:2013, 5.3.3.1). Les facteurs partiels γ\_φ et γ\_c (SIA 267:2013, tableau 1) n’interviennent donc pas.
+
+**Paroi**
+
+| $H\ [\mathrm{m}]$ | $\alpha\ [^\circ]$ | $\beta\ [^\circ]$ | $q_G\ [\mathrm{kN/m^2}]$ | $q_Q\ [\mathrm{kN/m^2}]$ | $t_w\ [\mathrm{m}]$ | $\gamma_w\ [\mathrm{kN/m^3}]$ |
+| ---: | ---: | ---: | ---: | ---: | ---: | ---: |
+| $3.00$ | $0.0$ | $0.0$ | $0.0$ | $10.0$ | $1.80$ | $10.0$ |
+
+On calcule la pression des terres au repos. La paroi est rugueuse : δ = 2/3 · φ'\_k pour la pression des terres active, δ = β pour la pression des terres au repos, δ = −φ'\_k / 2 pour la butée (SIA 267:2013, 12.4.2.2, éq. (74) à (76)).
+
+**Couches**
+
+| Couche | Comportement | $z_o\ [\mathrm{m}]$ | $z_u\ [\mathrm{m}]$ | $\gamma\ [\mathrm{kN/m^3}]$ | $\gamma_g\ [\mathrm{kN/m^3}]$ | $\varphi'_k\ [^\circ]$ | $c'_k\ [\mathrm{kN/m^2}]$ | $s_{u,k}\ [\mathrm{kN/m^2}]$ |
+| ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: |
+| Remblai | drainé | $0.00$ | $1.00$ | $19.0$ | $20.0$ | $30.0$ | $0.0$ | – |
+| Gravier sableux | drainé | $1.00$ | $3.50$ | $21.0$ | $22.0$ | $32.0$ | $0.0$ | – |
+
+#### Coefficients
+
+**Coefficient de pression des terres au repos pour un sol normalement consolidé** *(SIA 261:2020, 4.3.2.4, éq. (5))*
+
+$$
+K_0 = \frac{(1 - \sin\varphi'_k) \cdot (1 + \sin\beta)}{\cos\beta}
+$$
+
+**Horizontal et vertical** *(chap. 9.3.13)*
+
+$$
+K_h = K \cdot \cos(\delta - \alpha), \quad K_v = K \cdot \sin(\delta - \alpha)
+$$
+
+**Pression des terres au repos**
+
+| Couche | $\varphi\ [^\circ]$ | $\delta\ [^\circ]$ | $K$ | $K_h$ | $K_v$ |
+| ---: | ---: | ---: | ---: | ---: | ---: |
+| Remblai | $30.0$ | $0.0$ | $0.500$ | $0.500$ | $0.000$ |
+| Gravier sableux | $32.0$ | $0.0$ | $0.470$ | $0.470$ | $0.000$ |
+
+#### Répartition sur la profondeur
+
+**Contraintes dans le sol** *(chap. 9.3.12, 9.3.16)*
+
+$$
+\sigma_v = \sum \gamma_i \cdot \Delta z_i, \quad u = \gamma_w \cdot (z - t_w), \quad \sigma'_v = \sigma_v - u
+$$
+
+**Pression des terres au repos** *(SIA 261:2020, 4.3.2.4, éq. (5))*
+
+$$
+e_{0h} = K_{0h} \cdot (\sigma'_v + q), \quad e_{0v} = e_{0h} \cdot \tan(\delta - \alpha)
+$$
+
+La pression des terres au repos se calcule sans cohésion.
+
+La contribution de la surcharge variable est la pression des terres avec elle moins celle sans elle.
+
+**Répartition, caractéristique**
+
+| $z\ [\mathrm{m}]$ | Couche | $\sigma_v\ [\mathrm{kN/m^2}]$ | $u\ [\mathrm{kN/m^2}]$ | $e_h\ [\mathrm{kN/m^2}]$ | $e_v\ [\mathrm{kN/m^2}]$ | $w\ [\mathrm{kN/m^2}]$ |
+| ---: | ---: | ---: | ---: | ---: | ---: | ---: |
+| $0.00$ | Remblai | $0.00$ | $0.00$ | $5.00$ | $0.00$ | $0.00$ |
+| $1.00$ | Remblai | $19.00$ | $0.00$ | $14.50$ | $0.00$ | $0.00$ |
+| $1.00$ | Gravier sableux | $19.00$ | $0.00$ | $13.63$ | $0.00$ | $0.00$ |
+| $1.80$ | Gravier sableux | $35.80$ | $0.00$ | $21.53$ | $0.00$ | $0.00$ |
+| $3.00$ | Gravier sableux | $62.20$ | $12.00$ | $28.30$ | $0.00$ | $12.00$ |
+
+#### Résultantes
+
+**Force et point d’application par mètre de paroi**
+
+$$
+E_h = \int_0^H e_h \,\mathrm{d}z, \quad z_h = \frac{1}{E_h} \int_0^H e_h \cdot z \,\mathrm{d}z
+$$
+
+**Valeurs caractéristiques**
+
+| Cause | $E_h\ [\mathrm{kN/m}]$ | $E_v\ [\mathrm{kN/m}]$ | $z_h\ [\mathrm{m}]$ | $z_v\ [\mathrm{m}]$ |
+| ---: | ---: | ---: | ---: | ---: |
+| Sol avec surcharge permanente | $39.3$ | $0.0$ | $1.96$ | – |
+| Surcharge variable | $14.4$ | $0.0$ | $1.48$ | – |
+| Eau | $7.2$ | $0.0$ | $2.60$ | – |
+| Total | $60.9$ | $0.0$ | $1.92$ | – |
+
+#### Valeurs de dimensionnement
+
+> **Hypothèse:** Chaque force avec toutes ses composantes affectée du même coefficient (SIA 267:2013, 5.4.1.2).
+
+**Pression des terres, horizontale** *(SIA 260:2013, tableau 1)*
+
+$$
+\begin{aligned}
+  E_{h,d} &= \gamma_{G,Q} \cdot (E_{h,G,k} + E_{h,Q,k}) \\
+  &= 1.35 \cdot (39.3\,\mathrm{kN}/\mathrm{m} + 14.4\,\mathrm{kN}/\mathrm{m}) \\
+  &= 72.5\,\mathrm{kN}/\mathrm{m}
+\end{aligned}
+$$
+
+**Pression des terres, verticale** *(SIA 260:2013, tableau 1)*
+
+$$
+E_{v,d} = \gamma_{G,Q} \cdot (E_{v,G,k} + E_{v,Q,k}) = 1.35 \cdot (0\,\mathrm{kN}/\mathrm{m} + 0\,\mathrm{kN}/\mathrm{m}) = 0\,\mathrm{kN}/\mathrm{m}
+$$
+
+**Pression de l’eau, horizontale** *(SIA 260:2013, tableau 1)*
+
+$$
+W_{h,d} = \gamma_W \cdot W_{h,k} = 1.2 \cdot 7.2\,\mathrm{kN}/\mathrm{m} = 8.6\,\mathrm{kN}/\mathrm{m}
+$$
+
+**Valeurs de dimensionnement**
+
+| Cause | $E_h\ [\mathrm{kN/m}]$ | $E_v\ [\mathrm{kN/m}]$ | $z_h\ [\mathrm{m}]$ | $z_v\ [\mathrm{m}]$ |
+| ---: | ---: | ---: | ---: | ---: |
+| Sol avec surcharge permanente | $53.1$ | $0.0$ | $1.96$ | – |
+| Surcharge variable | $19.4$ | $0.0$ | $1.48$ | – |
+| Eau | $8.6$ | $0.0$ | $2.60$ | – |
+| Total | $81.2$ | $0.0$ | $1.91$ | – |
+
+#### Non calculé
+
+> **Remarque:** Si l’on compacte derrière la paroi, la pression de compactage est aussi à prendre en compte ; en cas de fort compactage, elle peut dépasser la pression des terres au repos (SIA 261:2020, 4.3.1.6; SIA 267:2013, 12.4.3.6).
+
+> **Remarque:** La répartition n’est pas redistribuée ; SIA 261:2020, 4.3.3.1, tableau 2 indique comment l’étayage de la paroi la redistribue.
+
+> **Remarque:** Si la paroi est encastrée dans le sol en pied, le coefficient de charge ne s’applique qu’au-dessus du niveau de fouille ; en dessous, la pression des terres active compte sans coefficient (SIA 267:2013, 12.5.2.1, éq. (77), (78), figure 9).
+
+### Pression des terres : Mur de soutènement
+
+**Hauteur de la paroi**
+
+$$
+H = 1.5\,\mathrm{m}
+$$
+
+**Inclinaison de la paroi, comptée depuis la verticale** *(chap. 9.3.13)*
+
+$$
+\alpha = 0{}^{\circ}
+$$
+
+**Inclinaison du terrain derrière la paroi** *(chap. 9.3.13)*
+
+$$
+\beta = 0{}^{\circ}
+$$
+
+**Surcharge permanente sur le terrain** *(chap. 9.3.10)*
+
+$$
+q_G = 0\,\mathrm{kN}/\mathrm{m}^{2}
+$$
+
+**Surcharge variable sur le terrain** *(chap. 9.3.10)*
+
+$$
+q_Q = 0\,\mathrm{kN}/\mathrm{m}^{2}
+$$
+
+**Coefficient de résistance de la butée** *(SIA 267:2013, 5.3.5.5 à 5.3.5.7, éq. (13), (14))*
+
+$$
+\gamma_M = 1.4
+$$
+
+**Épaisseur de Couche 1**
+
+$$
+d_{1} = 2\,\mathrm{m}
+$$
+
+**Charge volumique de Couche 1 au-dessus de l’eau souterraine, « Moraine »**
+
+$$
+\gamma_{1} = 22\,\mathrm{kN}/\mathrm{m}^{3}
+$$
+
+**Charge volumique de Couche 1 sous l’eau souterraine, « Moraine »**
+
+$$
+\gamma_{g,1} = 23\,\mathrm{kN}/\mathrm{m}^{3}
+$$
+
+**Angle de frottement interne de Couche 1, caractéristique, « Moraine »**
+
+$$
+\varphi'_{k,1} = 36{}^{\circ}
+$$
+
+**Cohésion de Couche 1, caractéristique, « Moraine »**
+
+$$
+c'_{k,1} = 5\,\mathrm{kPa}
+$$
+
+#### Paroi et sol
+
+> **Hypothèse:** La paroi en coupe, par mètre de longueur. La profondeur z se mesure verticalement vers le bas depuis la tête de la paroi ; les couches se superposent horizontalement depuis la tête, le terrain commence à la tête et est incliné de β. La surcharge est illimitée et uniforme sur le terrain, par mètre carré en vue en plan ; sous le niveau de la nappe phréatique, l’eau est hydrostatique.
+
+> **Hypothèse:** α est positif là où la tête de la paroi surplombe le sol, β là où le terrain monte en s’éloignant de la paroi, δ là où le sol descend le long de la paroi (chap. 9.3.13, figure 9.3.12 et 9.3.13). e\_h pousse contre la paroi, e\_v est positif là où le sol entraîne la paroi vers le bas.
+
+> **Hypothèse:** La butée est une résistance du terrain de fondation : calculée avec les valeurs caractéristiques du sol (SIA 261:2020, 4.3.2.1, éq. (2)), dimensionnée avec γ\_M (SIA 267:2013, 5.3.5.5 à 5.3.5.7, éq. (13), (14)). Les facteurs partiels γ\_φ et γ\_c (SIA 267:2013, tableau 1) n’interviennent donc pas.
+
+**Paroi**
+
+| $H\ [\mathrm{m}]$ | $\alpha\ [^\circ]$ | $\beta\ [^\circ]$ | $q_G\ [\mathrm{kN/m^2}]$ | $q_Q\ [\mathrm{kN/m^2}]$ | $t_w\ [\mathrm{m}]$ | $\gamma_w\ [\mathrm{kN/m^3}]$ |
+| ---: | ---: | ---: | ---: | ---: | ---: | ---: |
+| $1.50$ | $0.0$ | $0.0$ | $0.0$ | $0.0$ | aucune eau souterraine | – |
+
+On calcule la butée. La paroi est rugueuse : δ = 2/3 · φ'\_k pour la pression des terres active, δ = β pour la pression des terres au repos, δ = −φ'\_k / 2 pour la butée (SIA 267:2013, 12.4.2.2, éq. (74) à (76)).
+
+**Couches**
+
+| Couche | Comportement | $z_o\ [\mathrm{m}]$ | $z_u\ [\mathrm{m}]$ | $\gamma\ [\mathrm{kN/m^3}]$ | $\gamma_g\ [\mathrm{kN/m^3}]$ | $\varphi'_k\ [^\circ]$ | $c'_k\ [\mathrm{kN/m^2}]$ | $s_{u,k}\ [\mathrm{kN/m^2}]$ |
+| ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: |
+| Moraine | drainé | $0.00$ | $2.00$ | $22.0$ | $23.0$ | $36.0$ | $5.0$ | – |
+
+#### Coefficients
+
+**Butée selon Coulomb** *(chap. 9.3.13)*
+
+$$
+K_p = \frac{\cos^2(\varphi' - \alpha)}{\cos^2\alpha \cdot \cos(\delta - \alpha) \cdot \left[1 - \sqrt{\dfrac{\sin(\varphi' - \delta) \cdot \sin(\varphi' + \beta)}{\cos(\delta - \alpha) \cdot \cos(\alpha + \beta)}}\right]^2}
+$$
+
+**Horizontal et vertical** *(chap. 9.3.13)*
+
+$$
+K_h = K \cdot \cos(\delta - \alpha), \quad K_v = K \cdot \sin(\delta - \alpha)
+$$
+
+**Butée**
+
+| Couche | $\varphi\ [^\circ]$ | $\delta\ [^\circ]$ | $K$ | $K_h$ | $K_v$ |
+| ---: | ---: | ---: | ---: | ---: | ---: |
+| Moraine | $36.0$ | $-18.0$ | $8.022$ | $7.630$ | $-2.479$ |
+
+**Comparaison avec une surface de glissement courbe**
+
+| Couche | $\varphi\ [^\circ]$ | $K_{ph}$ | $K_{ph,CK}$ | $K_{ph} / K_{ph,CK} - 1\ [\%]$ |
+| ---: | ---: | ---: | ---: | ---: |
+| Moraine | $36.0$ | $7.63$ | $7.13$ | $7.1$ |
+
+K\_ph,CK est la butée selon Caquot-Kérisel avec une surface de glissement courbe (chap. 10.3, tableau 10.6, lue, pour φ' de 15° à 45°). Avec une surface de glissement plane, Coulomb donne davantage ; jusqu’à \|δ\| ≤ φ'/2, l’écart reste faible, et Coulomb s’applique (chap. 9.3.8, 10.3).
+
+#### Surface de glissement
+
+**Coin avec une surface de glissement plane** *(chap. 14.5)*
+
+$$
+d = H \cdot \frac{1 - \tan\vartheta \cdot \tan\alpha}{\tan\vartheta - \tan\beta}, \quad G = \tfrac{1}{2} \cdot \gamma \cdot H \cdot d \cdot (1 - \tan\alpha \cdot \tan\beta), \quad l = \frac{H \cdot \tan\alpha + d}{\cos\vartheta}
+$$
+
+**Butée du coin** *(chap. 14.5)*
+
+$$
+E_p(\vartheta) = \frac{G \cdot \sin(\vartheta + \varphi') + c' \cdot l \cdot \cos\varphi'}{\cos(\vartheta + \varphi' - \delta + \alpha)} \rightarrow \min
+$$
+
+> **Remarque:** Dans le livre, le dénominateur de l contient cos α au lieu de cos ϑ (chap. 14.5) – une coquille : pour α = β = 0, cela donnerait H / tan ϑ, alors que la surface de glissement mesure H / sin ϑ. Ici figure cos ϑ.
+
+Pour chaque couche, l’inclinaison ϑ sous laquelle son coin sans cohésion donne la butée la plus petite – le même coin dont provient son K ; la cohésion compte ensuite séparément.
+
+**Inclinaison de la surface de glissement**
+
+| Couche | $\vartheta\ [^\circ]$ |
+| ---: | ---: |
+| Moraine | $16.75$ |
+
+Angles du coin de glissement, x horizontalement depuis la tête de la paroi vers le sol, z vers le bas depuis la tête, en m : (0.00; 0.00), (0.00; 1.50) et (4.98; 0.00).
+
+#### Répartition sur la profondeur
+
+**Contraintes dans le sol** *(chap. 9.3.12, 9.3.16)*
+
+$$
+\sigma_v = \sum \gamma_i \cdot \Delta z_i, \quad u = \gamma_w \cdot (z - t_w), \quad \sigma'_v = \sigma_v - u
+$$
+
+**Butée** *(SIA 261:2020, 4.3.2.5, éq. (6), (7))*
+
+$$
+e_{ph} = K_{ph} \cdot (\sigma'_v + f_q \cdot q) + 2 \cdot c'_k \cdot \sqrt{K_{ph}}, \quad e_{pv} = e_{ph} \cdot \tan(\delta - \alpha)
+$$
+
+**Répartition, caractéristique**
+
+| $z\ [\mathrm{m}]$ | Couche | $\sigma_v\ [\mathrm{kN/m^2}]$ | $u\ [\mathrm{kN/m^2}]$ | $e_h\ [\mathrm{kN/m^2}]$ | $e_v\ [\mathrm{kN/m^2}]$ | $w\ [\mathrm{kN/m^2}]$ |
+| ---: | ---: | ---: | ---: | ---: | ---: | ---: |
+| $0.00$ | Moraine | $0.00$ | $0.00$ | $27.62$ | $-8.97$ | $0.00$ |
+| $1.50$ | Moraine | $33.00$ | $0.00$ | $279.40$ | $-90.78$ | $0.00$ |
+
+#### Résultantes
+
+**Force et point d’application par mètre de paroi**
+
+$$
+E_h = \int_0^H e_h \,\mathrm{d}z, \quad z_h = \frac{1}{E_h} \int_0^H e_h \cdot z \,\mathrm{d}z
+$$
+
+**Valeurs caractéristiques**
+
+| Cause | $E_h\ [\mathrm{kN/m}]$ | $E_v\ [\mathrm{kN/m}]$ | $z_h\ [\mathrm{m}]$ | $z_v\ [\mathrm{m}]$ |
+| ---: | ---: | ---: | ---: | ---: |
+| Sol avec surcharge permanente | $230.3$ | $-74.8$ | $0.96$ | $0.96$ |
+| Surcharge variable | $0.0$ | $0.0$ | – | – |
+| Eau | $0.0$ | $0.0$ | – | – |
+| Total | $230.3$ | $-74.8$ | $0.96$ | $0.96$ |
+
+#### Valeurs de dimensionnement
+
+> **Hypothèse:** Chaque force avec toutes ses composantes affectée du même coefficient (SIA 267:2013, 5.4.1.2).
+
+**Butée, horizontale** *(SIA 267:2013, 5.3.5.5 à 5.3.5.7, éq. (13), (14))*
+
+$$
+R_{h,d} = \frac{E_{ph,k}}{\gamma_M} = \frac{230.3\,\mathrm{kN}/\mathrm{m}}{1.4} = 164.5\,\mathrm{kN}/\mathrm{m}
+$$
+
+**Butée, verticale** *(SIA 267:2013, 5.3.5.5 à 5.3.5.7, éq. (13), (14))*
+
+$$
+R_{v,d} = \frac{E_{pv,k}}{\gamma_M} = \frac{-74.8\,\mathrm{kN}/\mathrm{m}}{1.4} = -53.4\,\mathrm{kN}/\mathrm{m}
+$$
+
+La surcharge variable ne compte pas dans la butée : elle agit favorablement et n’est pas toujours présente – par défaut, non vérifié dans la norme.
+
+**Valeurs de dimensionnement**
+
+| Cause | $E_h\ [\mathrm{kN/m}]$ | $E_v\ [\mathrm{kN/m}]$ | $z_h\ [\mathrm{m}]$ | $z_v\ [\mathrm{m}]$ |
+| ---: | ---: | ---: | ---: | ---: |
+| Sol avec surcharge permanente | $164.5$ | $-53.4$ | $0.96$ | $0.96$ |
+| Surcharge variable | ne compte pas | – | – | – |
+| Eau | $0.0$ | $0.0$ | – | – |
+
+#### Non calculé
+
+> **Remarque:** Si l’on compacte derrière la paroi, la pression de compactage est aussi à prendre en compte ; en cas de fort compactage, elle peut dépasser la pression des terres au repos (SIA 261:2020, 4.3.1.6; SIA 267:2013, 12.4.3.6).
+
+> **Remarque:** La répartition n’est pas redistribuée ; SIA 261:2020, 4.3.3.1, tableau 2 indique comment l’étayage de la paroi la redistribue.
+
+> **Remarque:** La butée suppose un déplacement de la paroi vers le sol compatible avec la structure porteuse ; sinon, elle compte moins, ou le sol est calculé comme partie de la structure porteuse (SIA 261:2020, 4.3.1.5).
+
+> **Remarque:** Avec δ \< 0, la butée pousse la paroi vers le haut : les forces verticales sur la paroi, son poids compris, doivent être dirigées vers le bas, sinon le frottement de paroi est surestimé (chap. 10.3; SIA 267:2013, 12.4.2.2).
+
+> **Remarque:** Si la stabilité dépend de la butée, le fond de fouille devant la paroi se situe Δa plus bas : pour une paroi autoportante 10 % de sa hauteur, pour une paroi étayée 10 % de la hauteur entre l’étai le plus bas et le fond de fouille, au plus 0.50 m dans chaque cas (SIA 267:2013, 12.4.2.1).
+
 ### Séisme : Wohnhaus
 
 **Coefficient de comportement en x** *(SIA 262:2025, 4.3.9; SIA 263:2013, 4.9.1)*
@@ -5277,6 +5745,80 @@ $$
 N_V = N - F_{tVd}
 $$
 
+### Pression des terres
+
+**Coefficient de pression des terres au repos pour un sol normalement consolidé** *(SIA 261:2020, 4.3.2.4, éq. (5))*
+
+$$
+K_0 = \frac{(1 - \sin\varphi'_k) \cdot (1 + \sin\beta)}{\cos\beta}
+$$
+
+**Horizontal et vertical** *(chap. 9.3.13)*
+
+$$
+K_h = K \cdot \cos(\delta - \alpha), \quad K_v = K \cdot \sin(\delta - \alpha)
+$$
+
+**Contraintes dans le sol** *(chap. 9.3.12, 9.3.16)*
+
+$$
+\sigma_v = \sum \gamma_i \cdot \Delta z_i, \quad u = \gamma_w \cdot (z - t_w), \quad \sigma'_v = \sigma_v - u
+$$
+
+**Pression des terres au repos** *(SIA 261:2020, 4.3.2.4, éq. (5))*
+
+$$
+e_{0h} = K_{0h} \cdot (\sigma'_v + q), \quad e_{0v} = e_{0h} \cdot \tan(\delta - \alpha)
+$$
+
+**Force et point d’application par mètre de paroi**
+
+$$
+E_h = \int_0^H e_h \,\mathrm{d}z, \quad z_h = \frac{1}{E_h} \int_0^H e_h \cdot z \,\mathrm{d}z
+$$
+
+**Pression des terres, horizontale** *(SIA 260:2013, tableau 1)*
+
+$$
+E_{h,d} = \gamma_{G,Q} \cdot (E_{h,G,k} + E_{h,Q,k})
+$$
+
+**Pression de l’eau, horizontale** *(SIA 260:2013, tableau 1)*
+
+$$
+W_{h,d} = \gamma_W \cdot W_{h,k}
+$$
+
+**Butée selon Coulomb** *(chap. 9.3.13)*
+
+$$
+K_p = \frac{\cos^2(\varphi' - \alpha)}{\cos^2\alpha \cdot \cos(\delta - \alpha) \cdot \left[1 - \sqrt{\dfrac{\sin(\varphi' - \delta) \cdot \sin(\varphi' + \beta)}{\cos(\delta - \alpha) \cdot \cos(\alpha + \beta)}}\right]^2}
+$$
+
+**Coin avec une surface de glissement plane** *(chap. 14.5)*
+
+$$
+d = H \cdot \frac{1 - \tan\vartheta \cdot \tan\alpha}{\tan\vartheta - \tan\beta}, \quad G = \tfrac{1}{2} \cdot \gamma \cdot H \cdot d \cdot (1 - \tan\alpha \cdot \tan\beta), \quad l = \frac{H \cdot \tan\alpha + d}{\cos\vartheta}
+$$
+
+**Butée du coin** *(chap. 14.5)*
+
+$$
+E_p(\vartheta) = \frac{G \cdot \sin(\vartheta + \varphi') + c' \cdot l \cdot \cos\varphi'}{\cos(\vartheta + \varphi' - \delta + \alpha)} \rightarrow \min
+$$
+
+**Butée** *(SIA 261:2020, 4.3.2.5, éq. (6), (7))*
+
+$$
+e_{ph} = K_{ph} \cdot (\sigma'_v + f_q \cdot q) + 2 \cdot c'_k \cdot \sqrt{K_{ph}}, \quad e_{pv} = e_{ph} \cdot \tan(\delta - \alpha)
+$$
+
+**Butée, horizontale** *(SIA 267:2013, 5.3.5.5 à 5.3.5.7, éq. (13), (14))*
+
+$$
+R_{h,d} = \frac{E_{ph,k}}{\gamma_M}
+$$
+
 ### Séisme
 
 Des parties séparées du noyau ne sont reliées que par les planchers : chacune fléchit autour de son propre centre de gravité, et leurs moments d’inertie s’additionnent, sans terme de Steiner entre elles. À l’intérieur d’une partie, ce terme subsiste – ses parois sont liées rigidement et fléchissent ensemble.
@@ -5554,6 +6096,25 @@ $$
 | Couplage en tête | $K_{HM}$ | $-249.35\,\mathrm{MN}$ |
 | Ressort rotationnel, tête non déplacée | $K_{MM}$ | $743.14\,\mathrm{MNm}/\mathrm{rad}$ |
 
+### Paroi de cave
+
+**Indicateurs**
+
+| Indicateur | Symbole | Valeur |
+| :--- | :--- | ---: |
+| Pression des terres, horizontale | $E_{h,d}$ | $72.5\,\mathrm{kN}/\mathrm{m}$ |
+| Pression des terres, verticale | $E_{v,d}$ | $0\,\mathrm{kN}/\mathrm{m}$ |
+| Pression de l’eau, horizontale | $W_{h,d}$ | $8.6\,\mathrm{kN}/\mathrm{m}$ |
+
+### Mur de soutènement
+
+**Indicateurs**
+
+| Indicateur | Symbole | Valeur |
+| :--- | :--- | ---: |
+| Butée, horizontale | $R_{h,d}$ | $164.5\,\mathrm{kN}/\mathrm{m}$ |
+| Butée, verticale | $R_{v,d}$ | $-53.4\,\mathrm{kN}/\mathrm{m}$ |
+
 ### Wohnhaus
 
 **Données du bâtiment**
@@ -5671,6 +6232,41 @@ Toutes les vérifications effectuées sont satisfaites.
 | Coefficient de la charge utile, quasi permanent | $\psi_{2,4}$ | $0.3$ |  | Valeur par défaut |
 | Coefficient de comportement en x | $q_x$ | $1.5$ |  | Valeur par défaut |
 | Coefficient de comportement en y | $q_y$ | $1.5$ |  | Valeur par défaut |
+| Hauteur de la paroi | $H$ | $3$ | m | Valeur par défaut |
+| Inclinaison de la paroi, comptée depuis la verticale | $\alpha$ | $0$ | ° | Valeur par défaut |
+| Inclinaison du terrain derrière la paroi | $\beta$ | $0$ | ° | Valeur par défaut |
+| Cohésion de Couche 1, caractéristique | $c'_{k,1}$ | $0$ | kPa | calculé |
+| Cohésion de Couche 2, caractéristique | $c'_{k,2}$ | $0$ | kPa | calculé |
+| Épaisseur de Couche 1 | $d_{1}$ | $1$ | m | Valeur par défaut |
+| Épaisseur de Couche 2 | $d_{2}$ | $2.5$ | m | Valeur par défaut |
+| Pression des terres, horizontale, valeur de dimensionnement | $E_{h,d}$ | $72.5$ | kN/m | calculé |
+| Pression des terres, verticale, valeur de dimensionnement | $E_{v,d}$ | $0$ | kN/m | calculé |
+| Pression de l’eau, horizontale, valeur de dimensionnement | $W_{h,d}$ | $8.6$ | kN/m | calculé |
+| Charge volumique de Couche 1 au-dessus de l’eau souterraine | $\gamma_{1}$ | $19$ | kN/m³ | calculé |
+| Charge volumique de Couche 2 au-dessus de l’eau souterraine | $\gamma_{2}$ | $21$ | kN/m³ | calculé |
+| Coefficient de charge de la pression des terres due au sol et à la surcharge | $\gamma_{G,Q}$ | $1.35$ |  | Valeur par défaut |
+| Coefficient de charge de la pression de l’eau | $\gamma_W$ | $1.2$ |  | Valeur par défaut |
+| Charge volumique de Couche 1 sous l’eau souterraine | $\gamma_{g,1}$ | $20$ | kN/m³ | calculé |
+| Charge volumique de Couche 2 sous l’eau souterraine | $\gamma_{g,2}$ | $22$ | kN/m³ | calculé |
+| Charge volumique de l’eau souterraine | $\gamma_w$ | $10$ | kN/m³ | calculé |
+| Angle de frottement interne de Couche 1, caractéristique | $\varphi'_{k,1}$ | $30$ | ° | calculé |
+| Angle de frottement interne de Couche 2, caractéristique | $\varphi'_{k,2}$ | $32$ | ° | calculé |
+| Surcharge permanente sur le terrain | $q_G$ | $0$ | kN/m² | Valeur par défaut |
+| Surcharge variable sur le terrain | $q_Q$ | $10$ | kN/m² | Valeur par défaut |
+| Profondeur du niveau de la nappe phréatique derrière la paroi | $t_w$ | $1.8$ | m | Valeur par défaut |
+| Hauteur de la paroi | $H$ | $1.5$ | m | Valeur par défaut |
+| Inclinaison de la paroi, comptée depuis la verticale | $\alpha$ | $0$ | ° | Valeur par défaut |
+| Inclinaison du terrain derrière la paroi | $\beta$ | $0$ | ° | Valeur par défaut |
+| Cohésion de Couche 1, caractéristique | $c'_{k,1}$ | $5$ | kPa | calculé |
+| Épaisseur de Couche 1 | $d_{1}$ | $2$ | m | Valeur par défaut |
+| Butée, horizontale, valeur de dimensionnement | $R_{h,d}$ | $164.5$ | kN/m | calculé |
+| Butée, verticale, valeur de dimensionnement | $R_{v,d}$ | $-53.4$ | kN/m | calculé |
+| Charge volumique de Couche 1 au-dessus de l’eau souterraine | $\gamma_{1}$ | $22$ | kN/m³ | calculé |
+| Coefficient de résistance de la butée | $\gamma_M$ | $1.4$ |  | Valeur par défaut |
+| Charge volumique de Couche 1 sous l’eau souterraine | $\gamma_{g,1}$ | $23$ | kN/m³ | calculé |
+| Angle de frottement interne de Couche 1, caractéristique | $\varphi'_{k,1}$ | $36$ | ° | calculé |
+| Surcharge permanente sur le terrain | $q_G$ | $0$ | kN/m² | Valeur par défaut |
+| Surcharge variable sur le terrain | $q_Q$ | $0$ | kN/m² | Valeur par défaut |
 | Accélération de la pesanteur | $g$ | $10$ | m/s² | Valeur par défaut |
 | Charge volumique du liquide | $\gamma_{fl}$ | $10$ | kN/m³ | calculé |
 | Masse volumique du liquide | $\rho_{fl}$ | $1000$ | kg/m³ | Valeur par défaut |

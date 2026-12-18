@@ -1,5 +1,5 @@
 ---
-erzeugt: 91c170471168
+erzeugt: 4d1977d3ca3b
 art: modul
 tags: [modul]
 ---
@@ -86,6 +86,7 @@ einmal.
 - [[opencivil.erdbeben.ersatzkraft]]
 - [[opencivil.erdbeben.standort]]
 - [[opencivil.erddruck.wand]]
+- [[opencivil.erddruck.werk]]
 - [[opencivil.fachwerkmodell.modell]]
 - [[opencivil.fachwerkmodell.verfahren]]
 - [[opencivil.fundament.bauteil]]

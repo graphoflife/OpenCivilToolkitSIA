@@ -1,5 +1,5 @@
 ---
-erzeugt: 90007c0705d7
+erzeugt: cb78d7e5e598
 art: modul
 tags: [modul]
 ---
@@ -498,6 +498,7 @@ print(erg.einheiten)       # {'f_ck': N/mm^2, 'gamma_c': -}
 - [[opencivil.erdbeben.kern]]
 - [[opencivil.erdbeben.standort]]
 - [[opencivil.erddruck.herleitung]]
+- [[opencivil.erddruck.werk]]
 - [[opencivil.fachwerkmodell.herleitung]]
 - [[opencivil.fachwerkmodell.verfahren]]
 - [[opencivil.fachwerkmodell.werk]]
@@ -593,6 +594,7 @@ print(erg.einheiten)       # {'f_ck': N/mm^2, 'gamma_c': -}
 - [[opencivil.projekt.durchstanzen]]
 - [[opencivil.projekt.eintraege]]
 - [[opencivil.projekt.erdbeben]]
+- [[opencivil.projekt.erddruck]]
 - [[opencivil.projekt.fachwerkmodell]]
 - [[opencivil.projekt.felder]]
 - [[opencivil.projekt.grundbruch]]
@@ -629,6 +631,7 @@ print(erg.einheiten)       # {'f_ck': N/mm^2, 'gamma_c': -}
 - [[opencivil.web.diagrammdaten]]
 - [[opencivil.web.durchstanzdaten]]
 - [[opencivil.web.erdbebendaten]]
+- [[opencivil.web.erddruckdaten]]
 - [[opencivil.web.fachwerkdaten]]
 - [[opencivil.web.grundbruchdaten]]
 - [[opencivil.web.loesungsdaten]]

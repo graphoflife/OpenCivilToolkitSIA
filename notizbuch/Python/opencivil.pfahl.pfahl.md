@@ -1,5 +1,5 @@
 ---
-erzeugt: 8178232124df
+erzeugt: d67883b54d6b
 art: modul
 tags: [modul]
 ---
@@ -463,7 +463,6 @@ Angabe aus allen. Die Schichten heissen zusammen «Schicht».
 - `_VERSUCH = 'SIA 267:2013, 9.4.4.1.3, 9.4.4.1.6'` – R_a,k aus einem Versuch: der kleinste gemessene Wert.
 - `_ABROSTUNG = Feld('dt', '\\Delta t', MM, T('Abrostung aussen'), 1, 'SIA 267:2013, …`
 - `VORGABEN = (Gruppe(T('Pfahl'), _pfahl, nach=('art',)), Gruppe(T('Grundwasser'), …` – Die Vorgaben des Pfahls, je Kasten der Herleitung und Karte der Maske ([[opencivil.core.vorgaben]]) – je nur, was nach den Wahlen gilt.
-- `_FESTIGKEIT = {'phi_k': Feld('phi_k', "\\varphi'_k", GRAD, T('Reibungswinkel der #,…` – Je Kennwert der Festigkeit seine Zahl in der Schicht; welche gelten, sagt das Verhalten.
 - `JE_SCHICHT = (Gruppe(SCHICHT, lambda: (Feld('d', 'd', M, T('Dicke der #'), 2, besc…` – Die Vorgaben jeder Schicht, je mit ihrer Nummer – in der Herleitung ein Kasten je Schicht, in der Maske eine Karte. Die Gruppen teilen sich beide; ihre Titel sagen der Maske nur, wo die Wahl des Bodens und die Schalter für Verhalten und Mantel stehen. Im Kasten der Herleitung stehen nach der Dicke die Zahlen des Bodens ([[opencivil.pfahl.pfahl#aus_dem_boden|aus_dem_boden]]).
 
 ## Braucht

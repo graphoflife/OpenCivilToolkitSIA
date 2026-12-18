@@ -185,6 +185,16 @@ def _grundbruch_mit_momenten(eintrag: Mapping[str, Any], namen: List[str]) -> Di
     return neu
 
 
+def erddruecke(roh: Any) -> Tuple[Any, List[str]]:
+    """
+    Der Uebergang zur App Erddruck (2026-12-18): ein Projekt hat eine neue
+    Liste, die Waende mit ihrem Erddruck
+    (:class:`~opencivil.projekt.erddruck.ErddruckEintrag`). Einer alten
+    Datei fehlt sie, und sie ist dann leer; was es gab, bleibt, wie es ist.
+    """
+    return roh, []
+
+
 #: Die Uebergaenge, der erste von Datenfassung 0 nach 1.
 UEBERGAENGE: Tuple[Uebergang, ...] = (
     Uebergang(ohne_nummer),
@@ -192,6 +202,7 @@ UEBERGAENGE: Tuple[Uebergang, ...] = (
     Uebergang(balkensysteme_analytisch),
     Uebergang(boden_als_material, BODEN_VERBLEIB),
     Uebergang(streifen_und_momente),
+    Uebergang(erddruecke),
 )
 
 #: Die Datenfassung von heute -- so viele Uebergaenge gibt es.

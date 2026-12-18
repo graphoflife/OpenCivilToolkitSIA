@@ -1,5 +1,5 @@
 ---
-erzeugt: f3bd84df6c12
+erzeugt: 39e30ececf43
 art: modul
 tags: [modul]
 ---
@@ -282,6 +282,7 @@ Was fuer ein Feld es ist: `optional`, `liste`, `zuordnung`,
 - [[opencivil.projekt.aufbau.boeschung]]
 - [[opencivil.projekt.aufbau.durchstanzen]]
 - [[opencivil.projekt.aufbau.erdbeben]]
+- [[opencivil.projekt.aufbau.erddruck]]
 - [[opencivil.projekt.aufbau.fachwerkmodell]]
 - [[opencivil.projekt.aufbau.grundbruch]]
 - [[opencivil.projekt.aufbau.kern]]
@@ -299,6 +300,7 @@ Was fuer ein Feld es ist: `optional`, `liste`, `zuordnung`,
 - [[opencivil.projekt.durchstanzen]]
 - [[opencivil.projekt.eintraege]]
 - [[opencivil.projekt.erdbeben]]
+- [[opencivil.projekt.erddruck]]
 - [[opencivil.projekt.fachwerkmodell]]
 - [[opencivil.projekt.feldkatalog]]
 - [[opencivil.projekt.grundbruch]]

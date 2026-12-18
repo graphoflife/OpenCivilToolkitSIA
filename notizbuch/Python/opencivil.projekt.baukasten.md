@@ -1,5 +1,5 @@
 ---
-erzeugt: 5a26fae35aee
+erzeugt: f86d1fe7897f
 art: modul
 tags: [modul]
 ---
@@ -381,6 +381,20 @@ Eintrags – `schicht`, `grundwasserspiegel`, `gleitkreis` –,
 Koordinaten in m. Alles Weitere – `verfahren`, `gamma_R` ... –
 geht als Stichwort an den Eintrag.
 
+#### Baukasten.erddruck
+
+```python
+def erddruck(self, name: str, **felder: Any) -> ErddruckEintrag
+```
+
+Eine Wand für ihren Erddruck, mit den Vorgaben der Oberflaeche, aber
+ohne ihre Startschicht: wer rechnet, gibt die Schichten mit
+`schicht` selbst an, vom Kopf der Wand an nach unten, je mit der
+Kennung ihres Bodens. Das Wasser ist wie in der Oberflaeche die erste
+Fluessigkeit des Projekts. Alles Weitere – `H`, `art`,
+`grundwasser`, `t_w` ... – geht als Stichwort an den Eintrag;
+Masse in m, Winkel in Grad, Auflasten in kN/m².
+
 #### Baukasten.gebaeude
 
 ```python
@@ -457,6 +471,7 @@ passende – bei Platte, Durchstanzen und Pfahl gleich.
 - [[opencivil.projekt.durchstanzen]]
 - [[opencivil.projekt.eintraege]]
 - [[opencivil.projekt.erdbeben]]
+- [[opencivil.projekt.erddruck]]
 - [[opencivil.projekt.fachwerkmodell]]
 - [[opencivil.projekt.grundbruch]]
 - [[opencivil.projekt.lesen]]

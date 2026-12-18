@@ -1,5 +1,5 @@
 ---
-erzeugt: 4b3f62128044
+erzeugt: b539d9ec16ca
 art: modul
 tags: [modul]
 ---
@@ -654,6 +654,7 @@ so von selbst übersetzt an. Der deutsche bleibt erreichbar
 - [[opencivil.erdbeben.kern]]
 - [[opencivil.erdbeben.standort]]
 - [[opencivil.erddruck.herleitung]]
+- [[opencivil.erddruck.werk]]
 - [[opencivil.fachwerkmodell.herleitung]]
 - [[opencivil.fachwerkmodell.werk]]
 - [[opencivil.fundament.baugrund]]

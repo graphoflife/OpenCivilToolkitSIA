@@ -1,5 +1,5 @@
 ---
-erzeugt: 9fdf2132b22d
+erzeugt: ecf80e2cfa9d
 art: modul
 tags: [modul]
 ---
@@ -24,8 +24,8 @@ ohne Bewehrung.
 ## DIE BAUTEILARTEN
 
 Platte, Querschnittsanalyse, 2D- und 3D-Balkensystem, Balkensystem analytisch, Decke, Durchstanzen,
-Fachwerkmodell, Mauerwerk, Grundbruch, Setzung, Pfahl, Böschung und Erdbeben haben je einen
-Steckbrief
+Fachwerkmodell, Mauerwerk, Grundbruch, Setzung, Pfahl, Böschung, Erddruck und Erdbeben haben je
+einen Steckbrief
 ([[opencivil.projekt.aufbau#Bauteilart|Bauteilart]]) in [[opencivil.projekt.aufbau#Konstanten|BAUTEILE]] – Liste in der Datei, Klasse der
 Eintraege, Vorsilbe der Kennungen, Namensraum, Baufunktion, die Felder ihrer
 Nachweise. Wer alle Bauteile durchgeht, geht diese Liste durch, auch der
@@ -58,6 +58,7 @@ durchgeht. Je Art ein Modul mit ihrer Baufunktion `bauen`
 [[opencivil.projekt.aufbau.setzung|setzung]],
 [[opencivil.projekt.aufbau.pfahl|pfahl]],
 [[opencivil.projekt.aufbau.boeschung|boeschung]],
+[[opencivil.projekt.aufbau.erddruck|erddruck]],
 [[opencivil.projekt.aufbau.erdbeben|erdbeben]]); was mehr als eine braucht, im
 Kern ([[opencivil.projekt.aufbau.kern|kern]]): der Aufbau, das Bauteil, die
 Baustoffe, die Stahlspannungen und der Knickfall. Bis 2026-10-17 stand alles
@@ -73,6 +74,7 @@ in einer Datei von ueber tausend Zeilen.
 - [[opencivil.projekt.aufbau.decke]] – eine Decke wird Rechnung.
 - [[opencivil.projekt.aufbau.durchstanzen]] – eine Durchstanzstelle wird Rechnung.
 - [[opencivil.projekt.aufbau.erdbeben]] – ein Gebaeude im Erdbeben wird Rechnung.
+- [[opencivil.projekt.aufbau.erddruck]] – der Erddruck auf eine Wand wird Rechnung.
 - [[opencivil.projekt.aufbau.fachwerkmodell]] – ein Fachwerkmodell wird Rechnung.
 - [[opencivil.projekt.aufbau.faelle]] – was Balkensystem und Decke an Faellen gleich pruefen.
 - [[opencivil.projekt.aufbau.grundbruch]] – ein Fundament wird Rechnung.
@@ -178,8 +180,9 @@ Oberflaeche, siehe Dateikopf.
 - `MAUERWERK = Bauteilart('mauerwerk', 'mauerwerke', MauerwerkEintrag, 'm', 'mauerwe…` – Die Kennungen m1, m2 ...: die Mauerwerke unter den Materialien tragen «mw», das verwechselt sich nicht ([[opencivil.projekt.netz#nummer|nummer]]).
 - `PFAHL = Bauteilart('pfahl', 'pfaehle', PfahlEintrag, 't', 'pfahl', 'Pfähle', …` – Die Kennungen t1, t2 ...: «p» tragen schon die Skripte.
 - `BOESCHUNG = Bauteilart('boeschung', 'boeschungen', BoeschungEintrag, 'n', 'boesch…` – Die Kennungen n1, n2 ...: «b» tragen schon die Betone – n wie Neigung.
+- `ERDDRUCK = Bauteilart('erddruck', 'erddruecke', ErddruckEintrag, 'k', 'erddruck'…` – Die Kennungen k1, k2 ...: «e» tragen schon die Decken und «w» die Setzungen – k wie Keil. Ihr Abschnitt heisst wie ihr Titel in der Seite, eine Vorlage. Sie führt keine Nachweise: ihre Bemessungswerte stehen als Kennzahlen unter ihr.
 - `ERDBEBEN = Bauteilart('erdbeben', 'erdbeben', ErdbebenEintrag, 'h', 'erdbeben', …` – Die Kennungen h1, h2 ...: «e» tragen schon die Decken – h wie Haus.
-- `BAUTEILE = (PLATTE, ANALYSE, BALKENSYSTEM, BALKENSYSTEM3D, BALKENSYSTEM_ANALYTIS…` – Die Bauteilarten, in der Reihenfolge von Baum, Bericht und Rechnung – ein Balkensystem liest Werte der Platten und Analysen, also kommt es nach ihnen, das Erdbeben ebenso; die Nachweise einer Analyse koennen Stellen eines Balkensystems lesen, darum baut sie sie im zweiten Gang ([[opencivil.projekt.aufbau#Bauteilart|Bauteilart.danach]]). Decke, Durchstanzen, Fachwerkmodell, Mauerwerk, Grundbruch, Setzung, Pfahl und Böschung lesen nichts von den anderen. Wer alle Bauteile durchgeht (Lesen, Kennungen, Aufbau, Zwischenspeicher, Erkennen einer Datei), geht diese Liste durch.
+- `BAUTEILE = (PLATTE, ANALYSE, BALKENSYSTEM, BALKENSYSTEM3D, BALKENSYSTEM_ANALYTIS…` – Die Bauteilarten, in der Reihenfolge von Baum, Bericht und Rechnung – ein Balkensystem liest Werte der Platten und Analysen, also kommt es nach ihnen, das Erdbeben ebenso; die Nachweise einer Analyse koennen Stellen eines Balkensystems lesen, darum baut sie sie im zweiten Gang ([[opencivil.projekt.aufbau#Bauteilart|Bauteilart.danach]]). Decke, Durchstanzen, Fachwerkmodell, Mauerwerk, Grundbruch, Setzung, Pfahl, Böschung und Erddruck lesen nichts von den anderen. Wer alle Bauteile durchgeht (Lesen, Kennungen, Aufbau, Zwischenspeicher, Erkennen einer Datei), geht diese Liste durch.
 
 ## Braucht
 
@@ -192,6 +195,7 @@ Oberflaeche, siehe Dateikopf.
 - [[opencivil.projekt.aufbau.decke]]
 - [[opencivil.projekt.aufbau.durchstanzen]]
 - [[opencivil.projekt.aufbau.erdbeben]]
+- [[opencivil.projekt.aufbau.erddruck]]
 - [[opencivil.projekt.aufbau.fachwerkmodell]]
 - [[opencivil.projekt.aufbau.grundbruch]]
 - [[opencivil.projekt.aufbau.kern]]
@@ -207,6 +211,7 @@ Oberflaeche, siehe Dateikopf.
 - [[opencivil.projekt.decke]]
 - [[opencivil.projekt.durchstanzen]]
 - [[opencivil.projekt.erdbeben]]
+- [[opencivil.projekt.erddruck]]
 - [[opencivil.projekt.fachwerkmodell]]
 - [[opencivil.projekt.grundbruch]]
 - [[opencivil.projekt.lesen]]
@@ -231,6 +236,7 @@ Oberflaeche, siehe Dateikopf.
 - [[opencivil.projekt.aufbau.decke]]
 - [[opencivil.projekt.aufbau.durchstanzen]]
 - [[opencivil.projekt.aufbau.erdbeben]]
+- [[opencivil.projekt.aufbau.erddruck]]
 - [[opencivil.projekt.aufbau.fachwerkmodell]]
 - [[opencivil.projekt.aufbau.grundbruch]]
 - [[opencivil.projekt.aufbau.kern]]

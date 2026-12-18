@@ -1,5 +1,5 @@
 ---
-erzeugt: af6dfcbbec4a
+erzeugt: 5a5ab89dce85
 art: verzeichnis
 tags: [verzeichnis]
 ---
@@ -130,7 +130,9 @@ Je Modul der Bibliothek `opencivil` eine Seite, aus seinen Docstrings: was es ve
     - [[opencivil.erdbeben.standort]] – der Standort im Erdbeben nach SIA 261:2020, 16.2 und 16.3.
 - [[opencivil.erddruck]] – der Erddruck auf eine Wand, im Schnitt.
     - [[opencivil.erddruck.herleitung]] – wie eine Wand ihren Erddruck aufschreibt.
+    - [[opencivil.erddruck.hilfe]] – was hinter dem Fragezeichen eines Erddrucks steht.
     - [[opencivil.erddruck.wand]] – der Erddruck auf eine Wand, als Zahlen.
+    - [[opencivil.erddruck.werk]] – eine Wand und ihr Erddruck im Rechenwerk.
   - [[opencivil.ergebnis]] – ein gerechnetes Projekt, wie man es ohne Oberflaeche braucht.
 - [[opencivil.fachwerkmodell]] – Fachwerkmodelle einer Scheibe, eben.
     - [[opencivil.fachwerkmodell.form]] – das Verfahren SIMP: die steifste Form, und aus ihr ein Fachwerk.
@@ -318,6 +320,7 @@ Je Modul der Bibliothek `opencivil` eine Seite, aus seinen Docstrings: was es ve
       - [[opencivil.projekt.aufbau.decke]] – eine Decke wird Rechnung.
       - [[opencivil.projekt.aufbau.durchstanzen]] – eine Durchstanzstelle wird Rechnung.
       - [[opencivil.projekt.aufbau.erdbeben]] – ein Gebaeude im Erdbeben wird Rechnung.
+      - [[opencivil.projekt.aufbau.erddruck]] – der Erddruck auf eine Wand wird Rechnung.
       - [[opencivil.projekt.aufbau.fachwerkmodell]] – ein Fachwerkmodell wird Rechnung.
       - [[opencivil.projekt.aufbau.faelle]] – was Balkensystem und Decke an Faellen gleich pruefen.
       - [[opencivil.projekt.aufbau.grundbruch]] – ein Fundament wird Rechnung.
@@ -349,6 +352,7 @@ Je Modul der Bibliothek `opencivil` eine Seite, aus seinen Docstrings: was es ve
     - [[opencivil.projekt.durchstanzen]] – ein Durchstanznachweis, wie die Oberflaeche ihn beschreibt.
     - [[opencivil.projekt.eintraege]] – die Teile einer Projektbeschreibung.
     - [[opencivil.projekt.erdbeben]] – ein Gebaeude im Erdbeben, wie die Oberflaeche es beschreibt.
+    - [[opencivil.projekt.erddruck]] – der Erddruck auf eine Wand, wie die Oberfläche ihn beschreibt.
     - [[opencivil.projekt.fachwerkmodell]] – ein Fachwerkmodell, wie die Oberfläche es beschreibt.
     - [[opencivil.projekt.faelle]] – Lastfaelle und Kombinationen eines Bauteils.
     - [[opencivil.projekt.fallnamen]] – Die Namen der Faelle eines Bauteils – je Liste verschieden, auch als Kennung.
@@ -457,6 +461,7 @@ Je Modul der Bibliothek `opencivil` eine Seite, aus seinen Docstrings: was es ve
     - [[opencivil.web.dienst]] – Der Rechendienst, unabhaengig vom Transportweg.
     - [[opencivil.web.durchstanzdaten]] – was die Oberflaeche von einer Durchstanzstelle zeichnet.
     - [[opencivil.web.erdbebendaten]] – was die Oberflaeche von einem Gebaeude im Erdbeben zeichnet.
+    - [[opencivil.web.erddruckdaten]] – was die Oberflaeche von einem Erddruck zeichnet.
     - [[opencivil.web.fachwerkdaten]] – was die Oberflaeche von einem Fachwerkmodell zeichnet.
     - [[opencivil.web.grundbruchdaten]] – was die Oberflaeche von einem Grundbruch zeichnet.
     - [[opencivil.web.katalogdaten]] – was fest steht, fuer die Masken der Oberflaeche.

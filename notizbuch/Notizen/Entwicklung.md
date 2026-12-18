@@ -7,6 +7,84 @@ Wer das Werkzeug bloss benutzen will, liest [README.md](../../README.md).
 
 ---
 
+## 2026-12-18 · Erddruck: die App
+
+Teil C des Plans: der Kern vom selben Tag als App, mit Eintrag, Aufbau,
+Seite, Zeichnung, Beispielen und Datenfassung 6. Die Kellerwand des
+Beispiels, 3 m hoch, Ruhedruck, Auffüllung über sandigem Kies, Wasser
+1.8 m tief, 10 kN/m² Verkehr, zeigt rechts E_h,d = 72.5 kN/m und
+W_h,d = 8.6 kN/m; charakteristisch drückt der Boden mit 39.3 kN/m, die
+Auflast mit 14.4 kN/m und das Wasser mit 7.2 kN/m.
+
+- **Angemeldet** als `ERDDRUCK`, Vorsilbe «k», Liste `erddruecke` im
+  Projekt, wie die übrigen Apps im Katalog, im Dienst und im Zugang für
+  Claude. Eine neue Wand ist 3 m hoch mit einer Schicht von 3 m im ersten
+  Boden des Projekts; eine neue Schicht nimmt ihn auch (Anfrage
+  `schicht_anlegen`). Ohne Grundwasser fragt sie nach keinem Wasser.
+- **Die Wand rechnet mit dem Profil des Bodens** (`geotechnik/profil.py`)
+  statt mit eigenen Spannungen: je Schicht ein Boden, aus dem sie γ, γ_g
+  und die Festigkeit liest, und die Herleitung nennt ihn. Fehlt ihm die
+  Festigkeit, die sein Verhalten braucht – φ'_k drainiert, s_u,k
+  undrainiert –, ist das rot: der gewählte Boden passt nicht, es fehlt
+  nicht bloss etwas. Die Raumlasten und die Festigkeit je Verhalten stehen dafür
+  einmal in `geotechnik/boden.py` (`RAUMLASTEN`, `festigkeit`); der Pfahl
+  nimmt sie auch.
+- **Kein Nachweis:** der Erddruck ist eine Einwirkung auf ein anderes
+  Bauteil, der Erdwiderstand ein Widerstand für dessen Nachweis. Unter der
+  Wand stehen darum ihre Bemessungswerte je Meter als Kennzahlen, E_h,d
+  und E_v,d, beim Erdwiderstand R_h,d und R_v,d, mit Wasser W_h,d; die
+  Zusammenfassung zeigt darüber nur die Hinweise des Kerns. Ob eine Wand
+  rechnet, steht schon beim Bauen fest (`Erddruckwand.vorab`): so gibt es
+  W_h,d nur, wo Wasser an der Wand drückt.
+- **Die Seite** (`erddruck.js`): Kacheln für Wand, Gelände und Auflast,
+  Schichten, Grundwasser, Erddruck und Bemessung, Felder und Hilfe aus dem
+  Kern (`erddruck/hilfe.py`). Die Art ist ein Schalter mit Bild je
+  Stellung – wie weit die Wand nachgibt –, α und β haben je ein Bild,
+  wohin sie zählen. Die Zugzone steht nur beim aktiven und beim erhöhten
+  aktiven Erddruck da, μ nur beim erhöhten, γ_M nur beim Erdwiderstand.
+  Die Gruppen der Vorgaben stehen in der Seite als Schlüssel eines
+  Objekts: so zählt die Sperrklinke sie nicht als deutschen Text.
+- **Die Zeichnung** (`ed_zeichnung.js`, Zahlen aus `web/erddruckdaten.py`):
+  Wand und Gelände massstäblich, die Schichten in der Farbe ihres Bodens,
+  Auflast und Wasserspiegel; links die Druckfigur je Strecke des Kerns, der
+  Anteil der veränderlichen Auflast heller, das Wasser aussen daran; die
+  Resultierenden als Pfeile unter ihrer Neigung bis zum Angriffspunkt; der
+  Gleitkeil aus seinen Ecken, ein- und ausblendbar, beim erhöhten aktiven
+  Erddruck gestrichelt. Beim Ruhedruck sagt das Bild an der Stelle des
+  Keils, dass es keinen gibt. Wand, Gelände und Schichten kommen aus dem
+  Eintrag: die Wand steht auch da, solange sie nicht rechnet, und daneben
+  steht, was fehlt («Noch keine Schicht – …», «Die Schichten reichen bis
+  2 m, die Wand bis 3 m – …»).
+- **Datenfassung 6,** Übergang `erddruecke`, nach dem von Grundbruch und
+  Setzung: alten Dateien fehlt nur die leere Liste; nichts wird
+  angepasst. Das Archiv rechnet Zahl für Zahl wie
+  vorher, neu sind nur die Werte der Wände.
+- **Beispiele:** im Beispielprojekt die Kellerwand und der Erdwiderstand
+  vor dem Fuss einer Stützmauer, 1.5 m in der Moräne; beide auch in der
+  Sandbox. Aus dem Prüfprojekt dazu eine geneigte Stützmauer auf
+  Hangschutt über Moräne (der Keil knickt an der Grenze), eine glatte Wand
+  im Kies erhöht aktiv mit fallendem Gelände und Wasser, ein undrainierter
+  Ton mit der Zugzone von 5 kN/m²; im Prüfprojekt ausserdem der
+  Erdwiderstand mit Wasser und eine Wand ohne Schicht. Die Namen sind
+  Vorlagen und kommen in der Sprache der Seite.
+- **Sprachen:** 105 Sätze in en, fr und it. Die Arten nach SIA 267, 1.1
+  («poussée active majorée», «spinta attiva maggiorata»). Im Italienischen
+  heisst der Boden der Erddrucksätze jetzt [Boden:…], «terreno sciolto»;
+  «terreno» bleibt für das Gelände. Was fürs Gegenlesen auffiel, steht in
+  [[TODO]].
+- **Formelsammlung:** 17 Formeln und das Thema «Erddruck», mit Theorie.
+  Die Seiten heissen nach ihrem Inhalt, «Ruhedruckbeiwert»,
+  «Aktiver Erddruck über die Tiefe»; die des Wassers heisst
+  «Bemessungswert des Grundwasserdrucks», denn kein Seitenname enthält den
+  Namen eines Materials, und «Wasser» ist eins. Die Theorie nennt die
+  Stellen in SIA 261:2020, 4.3.1.4, Tabelle 1 (welche Art bei welcher
+  Verschiebung) und SIA 260:2013, Tabelle 1 (1.35 und 0.70 für den
+  Erddruck, 1.20 und 0.90 für das Wasser, Fussnote 4 zum Erdwiderstand),
+  beide am Seitenbild nachgeschlagen.
+- **Nicht im Browser geprüft:** die Seite prüft der Benutzer.
+
+---
+
 ## 2026-12-18 · Grundbruch und Setzung: Streifen, Momente, Kippen, örtliches Abscheren
 
 Teil B des Plans vom 2026-12-18. Ein Streifen unter einer Wand war bis

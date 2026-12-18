@@ -58,4 +58,7 @@ SAETZE: Dict[str, str] = {
     "Balkensystem analytisch hinzufügen": "Aggiungere [Balkensystem:un] analitico",
     "Balken­system analytisch": "[Balkensystem:Sg] analitico",
     "kein Balkensystem analytisch": "[Balkensystem:nessun] analitico",
+    "Erddruck auf eine Wand": "[Erddruck:Sg] su [Wand:un]",
+    "Erddruck hinzufügen": "Aggiungere [Erddruck:un]",
+    "kein Erddruck": "[Erddruck:nessun]",
 }

@@ -1,5 +1,5 @@
 ---
-erzeugt: bb036190219b
+erzeugt: c081e0419a00
 art: modul
 tags: [modul]
 ---
@@ -459,6 +459,7 @@ def abschliessen(self) -> Loesung
 - [[opencivil.bericht.latex_dokument]]
 - [[opencivil.bericht.markdown]]
 - [[opencivil.bericht.zusammenfassung]]
+- [[opencivil.erddruck.werk]]
 - [[opencivil.ergebnis]]
 - [[opencivil.material.beton]]
 - [[opencivil.projekt.aufbau]]
@@ -470,6 +471,7 @@ def abschliessen(self) -> Loesung
 - [[opencivil.web.dienst]]
 - [[opencivil.web.durchstanzdaten]]
 - [[opencivil.web.erdbebendaten]]
+- [[opencivil.web.erddruckdaten]]
 - [[opencivil.web.fachwerkdaten]]
 - [[opencivil.web.grundbruchdaten]]
 - [[opencivil.web.loesungsdaten]]

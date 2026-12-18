@@ -1,5 +1,5 @@
 ---
-erzeugt: a5c0ff1e53e7
+erzeugt: 0d3ecedcf042
 art: modul
 tags: [modul]
 ---
@@ -50,6 +50,9 @@ pfahl.py       ein Einzelpfahl: Art, Masse, Querschnitt, Schichten,
                Grundwasser, Grundlage des äusseren Widerstands, Kombinationen
 boeschung.py   eine Böschung im Schnitt: Schichten als Linien ihrer
                Oberkante mit ihrem Boden, Grundwasserspiegel
+erddruck.py    eine Wand mit dem Boden dahinter: Höhe und Neigung,
+               Gelände mit Auflast, Schichten mit ihrem Boden,
+               Grundwasser, Art des Erddrucks und Beiwerte
 erdbeben.py    ein Gebaeude im Erdbeben: Standort, Verhaltensbeiwerte,
                Geschosse, jedes mit seinem Kern aus einer
                Querschnittsanalyse
@@ -110,6 +113,7 @@ geschieht erst beim Aufbau, ueber die [[opencivil.core.einheiten#Groesse|Groesse
 - [[opencivil.projekt.durchstanzen]] – ein Durchstanznachweis, wie die Oberflaeche ihn beschreibt.
 - [[opencivil.projekt.eintraege]] – die Teile einer Projektbeschreibung.
 - [[opencivil.projekt.erdbeben]] – ein Gebaeude im Erdbeben, wie die Oberflaeche es beschreibt.
+- [[opencivil.projekt.erddruck]] – der Erddruck auf eine Wand, wie die Oberfläche ihn beschreibt.
 - [[opencivil.projekt.fachwerkmodell]] – ein Fachwerkmodell, wie die Oberfläche es beschreibt.
 - [[opencivil.projekt.faelle]] – Lastfaelle und Kombinationen eines Bauteils.
 - [[opencivil.projekt.fallnamen]] – Die Namen der Faelle eines Bauteils – je Liste verschieden, auch als Kennung.
@@ -149,6 +153,7 @@ geschieht erst beim Aufbau, ueber die [[opencivil.core.einheiten#Groesse|Groesse
 - [[opencivil.projekt.durchstanzen]]
 - [[opencivil.projekt.eintraege]]
 - [[opencivil.projekt.erdbeben]]
+- [[opencivil.projekt.erddruck]]
 - [[opencivil.projekt.fachwerkmodell]]
 - [[opencivil.projekt.faelle]]
 - [[opencivil.projekt.grundbruch]]
@@ -185,6 +190,7 @@ geschieht erst beim Aufbau, ueber die [[opencivil.core.einheiten#Groesse|Groesse
 - [[opencivil.web.dienst]]
 - [[opencivil.web.durchstanzdaten]]
 - [[opencivil.web.erdbebendaten]]
+- [[opencivil.web.erddruckdaten]]
 - [[opencivil.web.fachwerkdaten]]
 - [[opencivil.web.grundbruchdaten]]
 - [[opencivil.web.loesungsdaten]]

@@ -139,6 +139,16 @@ def beispiel() -> Projekt:
     pfahl.schicht(T("Kies, sandig"), d=6.0, boden=kies.kennung, K=0.44)
     pfahl.schicht(T("Moräne"), d=15.0, boden=moraene.kennung, K=0.41)
     pfahl.kombination("Tragsicherheit", N_Ed=2000.0, H_Ed=100.0)
+    # Und zwei Wände: eine Kellerwand, von den Decken gehalten -- auf sie
+    # drückt der Ruhedruck --, hinter ihr die Auffüllung über dem Kies, das
+    # Grundwasser 1.8 m tief, auf dem Gelände Verkehr. Und der Erdwiderstand
+    # vor dem Fuss einer Stützmauer, 1.5 m tief in der Moräne.
+    keller = projekt.erddruck(T("Kellerwand"), art="ruhe", H=3.0, q_Q=10.0, grundwasser="mit",
+                              t_w=1.8)
+    keller.schicht(T("Auffüllung"), d=1.0, boden=auffuellung.kennung)
+    keller.schicht(T("Kies, sandig"), d=2.5, boden=kies.kennung)
+    mauer = projekt.erddruck(T("Stützmauer"), art="passiv", H=1.5)
+    mauer.schicht(T("Moräne"), d=2.0, boden=moraene.kennung)
     # Und das Haus im Erdbeben: vier Geschosse auf einem Kern aus vier
     # getrennten Wänden 5000 × 250 mm, zwei in x an den Längsseiten, zwei
     # in y an den Stirnseiten, gezeichnet wie im Grundriss, jede an beiden
@@ -334,7 +344,8 @@ def pruefprojekt() -> Projekt:
     # Zwei Balkensysteme: eines, das alles einmal braucht, und eines, das
     # sich nicht rechnen lässt -- dazu ein Rahmen im Raum. Dazu jede Lage
     # beim Durchstanzen, eine Wandscheibe als Fachwerkmodell, eine Wand aus
-    # Mauerwerk, jede Spielart von Grundbruch, Setzung und Pfahl und ein Hang.
+    # Mauerwerk, jede Spielart von Grundbruch, Setzung und Pfahl, ein Hang und
+    # die Wände für ihren Erddruck.
     _alles_einmal(p, decke, p.querschnittsanalysen[0])
     _beweglich(p)
     _raumrahmen(p, decke, p.querschnittsanalysen[0])
@@ -348,6 +359,7 @@ def pruefprojekt() -> Projekt:
     _setzungen(p, boden)
     _pfaehle(p, boden)
     boeschung.boeschungen(p)
+    _erddruecke(p, boden)
     _gebaeude(p)
     # Zwei Verbundstützen und zwei Blechverbunddecken zuletzt: so behalten
     # die Analysen davor ihre Kennung.
@@ -634,6 +646,33 @@ def _pfaehle(p: Projekt, boden: Dict[str, str]) -> None:
                    spitze="eingeben", q_b=2500.0)
     stab.schicht("Kies", d=12.0, boden=boden["Kies"], mantel="eingeben", q_s=120.0)
     stab.kombination("Zug", N_Ed=-150.0, H_Ed=5.0)
+
+
+def _erddruecke(p: Projekt, boden: Dict[str, str]) -> None:
+    """
+    Was die Wände des Beispiels nie zeigen. Eine Stützmauer, um 10° geneigt,
+    hinter ihr Gelände, das um 20° ansteigt, mit Auflast, auf Hangschutt
+    über Moräne: der Keil knickt an der Grenze, wo die Kohäsion den Erddruck
+    unter null drückte, gilt er ohne sie, und ein Hinweis nennt für so
+    steiles Gelände den erhöhten aktiven Erddruck. Eine glatte Wand im
+    Kies, erhöht aktiv, das Gelände fallend, mit Grundwasser. Eine Wand im
+    Seeton, undrainiert, oben mit dem kleinsten Erddruck von 5 kN/m². Der
+    Erdwiderstand mit Wasser und Kohäsion, ohne die veränderliche Auflast
+    in der Bemessung. Und eine Wand ohne Schicht, die sagt, was fehlt.
+    """
+    mauer = p.erddruck(T("Geneigte Stützmauer"), H=5.0, alpha=10.0, beta=20.0, q_G=5.0,
+                       q_Q=10.0, zugzone="ohne_kohaesion")
+    for name, d in ((T("Hangschutt"), 2.0), (T("Moräne"), 4.0)):
+        mauer.schicht(name, d=d, boden=boden[name])
+    kies = p.erddruck(T("Erhöht aktiv"), art="erhoeht", H=4.0, alpha=-5.0, beta=-10.0,
+                      wandreibung="glatt", grundwasser="mit", t_w=2.0)
+    kies.schicht(T("Kies"), d=4.5, boden=boden["Kies"])
+    ton = p.erddruck(T("Undrainierter Ton"), H=3.0, q_Q=5.0)
+    ton.schicht(T("Seeton"), d=3.0, boden=boden["Seeton"], verhalten="undrainiert")
+    passiv = p.erddruck(T("Erdwiderstand mit Wasser"), art="passiv", H=2.5, q_Q=10.0,
+                        grundwasser="mit", t_w=0.5)
+    passiv.schicht(T("Silt, sandig"), d=3.0, boden=boden["Silt, sandig"])
+    p.erddruck(T("Wand ohne Schicht"))
 
 
 def _gebaeude(p: Projekt) -> None:

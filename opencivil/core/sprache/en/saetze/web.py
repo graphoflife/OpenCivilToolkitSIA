@@ -418,6 +418,20 @@ SAETZE: Dict[str, str] = {
     "Verschiebung u_z": "[Verschiebung:Sg] u_z",
     "eine Zahl oder ein Bruch als Text wie «1/3»": "a number or a fraction as text, such as “1/3”",
     "{wo} hat keine Schichten.": "{wo} has no layers.",
+    "Aussen daran der Wasserdruck.": "Outside it, the water pressure.",
+    "Beim Ruhedruck gleitet der Boden nicht – es gibt keinen Gleitkeil.":
+        "At rest, the [Boden:sg] does not slide – there is no [Gleiten:sg] wedge.",
+    "Bemessungswerte je Meter Wand: {werte}.":
+        "[Bemessungswert:Pl] per metre of [Wand:sg]: {werte}.",
+    "Charakteristisch {E_h} und {E_v}, in der Tiefe {z}.":
+        "[charakteristischer Wert:Pl] {E_h} and {E_v}, at depth {z}.",
+    "Das Wasser {W}, in der Tiefe {z}.": "The water {W}, at depth {z}.",
+    "Heller der Teil aus der veränderlichen Auflast.":
+        "Lighter: the part from the variable [Auflast:sg].",
+    "Links der Erddruck waagrecht, charakteristisch, in kN/m².":
+        "On the left, the [Erddruck:sg], horizontal, characteristic, in kN/m².",
+    "Links der Erdwiderstand waagrecht, charakteristisch, in kN/m².":
+        "On the left, the [Erdwiderstand:sg], horizontal, characteristic, in kN/m².",
     "Ausmittig um {e_b} und {e_L}: gerechnet auf {b} und {L}, wo die Last mittig steht.":
         (
             "Eccentric by {e_b} and {e_L}: calculated on {b} and {L}, where the [Last:sg] is "

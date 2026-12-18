@@ -1,5 +1,5 @@
 ---
-erzeugt: c17ccaaebff6
+erzeugt: 3220ac1e760b
 art: modul
 tags: [modul]
 ---
@@ -123,6 +123,8 @@ aendern muss man ihn dort – oder das Verhalten.
 - [[opencivil.boeschung.unendlich]]
 - [[opencivil.boeschung.verfahren]]
 - [[opencivil.erddruck.wand]]
+- [[opencivil.erddruck.werk]]
+- [[opencivil.geotechnik.boden]]
 - [[opencivil.geotechnik.fundament]]
 - [[opencivil.geotechnik.gleiten]]
 - [[opencivil.geotechnik.grundbruch]]

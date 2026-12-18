@@ -428,6 +428,20 @@ SAETZE: Dict[str, str] = {
     "eine Zahl oder ein Bruch als Text wie «1/3»":
         "un nombre ou une fraction sous forme de texte, comme « 1/3 »",
     "{wo} hat keine Schichten.": "{wo} n’a pas de couches.",
+    "Aussen daran der Wasserdruck.": "À l’extérieur, la pression de l’eau.",
+    "Beim Ruhedruck gleitet der Boden nicht – es gibt keinen Gleitkeil.":
+        "Au repos, [Boden:le] ne glisse pas – il n’y a pas de coin de [Gleiten:sg].",
+    "Bemessungswerte je Meter Wand: {werte}.":
+        "[Bemessungswert:Les] par mètre de [Wand:sg] : {werte}.",
+    "Charakteristisch {E_h} und {E_v}, in der Tiefe {z}.":
+        "[charakteristischer Wert:Les] {E_h} et {E_v}, à la profondeur {z}.",
+    "Das Wasser {W}, in der Tiefe {z}.": "L’eau {W}, à la profondeur {z}.",
+    "Heller der Teil aus der veränderlichen Auflast.":
+        "Plus clair : la part due à [Auflast:le] variable.",
+    "Links der Erddruck waagrecht, charakteristisch, in kN/m².":
+        "À gauche, [Erddruck:le] horizontale, caractéristique, en kN/m².",
+    "Links der Erdwiderstand waagrecht, charakteristisch, in kN/m².":
+        "À gauche, [Erdwiderstand:le] horizontale, caractéristique, en kN/m².",
     (
         "Starr: gerechnet im Punkt K, {y} vom Rand des Streifens – seine Setzung ist die mittlere "
         "des Fundaments (Kap. 8.10, Bild 8.15)."):
