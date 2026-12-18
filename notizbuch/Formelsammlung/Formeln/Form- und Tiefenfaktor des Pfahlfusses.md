@@ -1,5 +1,5 @@
 ---
-erzeugt: f6a9e9c8a3e4
+erzeugt: 884e12b9e7c6
 art: formel
 tags: [formel]
 normstelle: "Kap. 12.5, Bild 12.4"
@@ -17,7 +17,7 @@ $$
 
 | Zeichen | Bedeutung | Einheit | Woher |
 | --- | --- | --- | --- |
-| $\varphi'_{k,3}$ | Reibungswinkel der Schicht 3, charakteristisch | ° | Vorgabe |
+| $\varphi'_{k,3}$ | Reibungswinkel der Schicht 3, charakteristisch | ° | Zwischenwert |
 | $h$ | Einbindung in die Schicht am Fuss | m | [[Einbindung in die tragende Schicht]] |
 | $D$ | Durchmesser des Pfahls | mm | Vorgabe |
 

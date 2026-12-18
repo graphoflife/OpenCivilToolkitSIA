@@ -1,5 +1,5 @@
 ---
-erzeugt: fab98745dbb2
+erzeugt: 6030a821b9a2
 art: modul
 tags: [modul]
 ---
@@ -23,7 +23,8 @@ Die Meldungen der Zeichnung, in dieser Folge:
   absinkt;
 - eine Absenkung, die irgendwo über dem Grundwasserspiegel liegt: rot;
 - ein Boden ohne Festigkeit – drainiert ohne Reibung und ohne Kohäsion,
-  undrainiert ohne Scherfestigkeit: rot;
+  undrainiert ohne Scherfestigkeit: rot, mit dem Namen des Bodens, eines
+  Materials – dort ändert man ihn, oder das Verhalten der Schicht;
 - mit Grundwasserspiegel eine Schicht, die gesättigt nicht schwerer ist als
   das Wasser: rot – unter dem Spiegel trüge sie nichts;
 - ein Suchraster, das kein Viereck ist – mit mehr oder weniger als vier

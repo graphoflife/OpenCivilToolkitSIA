@@ -1,5 +1,5 @@
 ---
-erzeugt: cba2d0928e56
+erzeugt: dcfd2c1150a7
 art: formel
 tags: [formel]
 normstelle: "Kap. 12.5"
@@ -7,7 +7,7 @@ normstelle: "Kap. 12.5"
 > [!info] Normstelle
 > Kap. 12.5
 
-*In der Herleitung: «Wirksame Spannung aus dem Gewicht des Bodens darüber»*
+*In der Herleitung: «Wirksame Spannung aus dem Gewicht des Bodens darüber, je Schicht über dem Grundwasser mit γ, darunter mit γ\_g»*
 
 $$
 \sigma'_v(z) = \sum \gamma_i \, t_i - u(z) \qquad u(z) = \gamma_w \cdot \max\left(0;\ z - t_w\right)

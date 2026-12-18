@@ -1,5 +1,5 @@
 ---
-erzeugt: 8c57ae0e4dfa
+erzeugt: 984847299671
 art: modul
 tags: [modul]
 ---
@@ -104,9 +104,9 @@ def _von_bis(von: float, bis: float) -> Zelle
 def schichttabelle(b: Boeschung) -> tuple
 ```
 
-Kopf und Zeilen der Schichten: je Schicht ihr Verhalten, die Werte ihres
-Bodens – «–», wo ihr Verhalten einen Wert nicht liest – und wie hoch
-ihre Oberkante liegt.
+Kopf und Zeilen der Schichten: je Schicht ihr Boden, ihr Verhalten, die
+Werte ihres Bodens – «–», wo ihr Verhalten einen Wert nicht liest – und
+wie hoch ihre Oberkante liegt.
 
 ### hangtabelle
 
@@ -115,8 +115,8 @@ def hangtabelle(h: Hang) -> tuple
 ```
 
 Kopf und Zeile des Hangs: seine Neigung, die Tiefe der Gleitfläche und
-des Grundwasserspiegels – «–» ohne Wasser –, das Verhalten und die
-Werte seines Bodens wie bei einer Schicht.
+des Grundwasserspiegels – «–» ohne Wasser –, sein Boden, das Verhalten
+und die Werte seines Bodens wie bei einer Schicht.
 
 ### _bodenzellen
 
@@ -124,7 +124,8 @@ Werte seines Bodens wie bei einer Schicht.
 def _bodenzellen(boden: Boden) -> List[Zelle]
 ```
 
-Das Verhalten eines Bodens und seine Werte – «–», wo sein Verhalten einen Wert nicht liest.
+Der Name eines Bodens, sein Verhalten und seine Werte – «–», wo sein
+Verhalten einen Wert nicht liest.
 
 ### _hoehen
 

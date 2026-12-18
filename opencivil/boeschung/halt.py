@@ -69,7 +69,7 @@ from opencivil.boeschung.lamellen import Gleitkoerper
 from opencivil.boeschung.modell import TOLERANZ, Anker, Boeschung, Punkt, Wand, Wandwiderstand
 from opencivil.core.sprache import T
 from opencivil.geotechnik.verhalten import Verhalten
-from opencivil.pfahl.boden import Profil
+from opencivil.geotechnik.profil import Profil
 from opencivil.pfahl.erdwiderstand import Bruch, Erdwiderstand, Festigkeit, Linie, brueche
 
 #: Der Widerstandsbeiwert und der Umrechnungsfaktor des Erdwiderstands vor einer Wand.

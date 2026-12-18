@@ -25,7 +25,7 @@ from opencivil.projekt.meldung import ort_unter, ort_von
 from opencivil.projekt.pfahl import PfahlEintrag
 
 from opencivil.projekt.aufbau.kern import (
-    Aufbau, Bauteil, material_von, ohne_kombination, schwerer_als_wasser,
+    Aufbau, Bauteil, material_von, ohne_kombination, schwerer_als_wasser, tragender_boden,
 )
 
 if TYPE_CHECKING:
@@ -46,20 +46,24 @@ def bauen(art: "Bauteilart", eintrag: PfahlEintrag, aufbau: Aufbau) -> Bauteil:
     aus einem Versuch kommt. Mit ihr der äussere und der innere Widerstand
     quer, sobald eine Kombination quer belastet: beide lesen ihre Verläufe
     und den Querschnitt des inneren Widerstands. Jede Zahl in der Einheit ihres Feldes
-    (:func:`~opencivil.projekt.felder.als_groesse`).
+    (:func:`~opencivil.projekt.felder.als_groesse`). Je Schicht ihr Boden;
+    wo die Schichten tragen, muss er es mit ihrem Verhalten tun
+    (:func:`~opencivil.projekt.aufbau.kern.tragender_boden`) und gesättigt
+    schwerer sein als das Wasser.
     """
     g = partial(als_groesse, eintrag)
     wo = ort_von(eintrag)
     wasser = material_von(aufbau.baustoffe, eintrag, "wasser", wo, T("Wasser"))
-    if eintrag.schichten_tragen:
-        for i, s in enumerate(eintrag.schichten, start=1):
-            schicht = ort_unter(wo, T("Schicht {nummer}", nummer=i))
-            schwerer_als_wasser(s.gamma, wasser, aufbau, schicht, T("die Raumlast"))
-    schichten = [Pfahlschicht(name=s.name, verhalten=s.verhalten, mantel=s.mantel,
-                              **{k: als_groesse(s, k) for k in (
-                                  "d", "gamma", "phi_k", "c_k", "s_u", "q_s", "K",
-                                  "delta_faktor", "alpha", "E_s")})
-                 for s in eintrag.schichten]
+    schichten = []
+    for i, s in enumerate(eintrag.schichten, start=1):
+        schicht = ort_unter(wo, T("Schicht {nummer}", nummer=i))
+        boden = material_von(aufbau.baustoffe, s, "boden", schicht, T("Boden"))
+        if eintrag.schichten_tragen:
+            tragender_boden(aufbau, boden, s.verhalten, schicht)
+            schwerer_als_wasser(boden, wasser, aufbau, schicht)
+        schichten.append(Pfahlschicht(
+            name=s.name, boden=boden, verhalten=s.verhalten, mantel=s.mantel,
+            **{k: als_groesse(s, k) for k in ("d", "q_s", "K", "delta_faktor", "alpha")}))
     pfahl = Pfahl(
         name=eintrag.name, praefix=f"{art.raum}.{eintrag.kennung}", art=eintrag.art,
         D=g("D"), L=g("L"), t_K=g("t_K"), t_w=g("t_w"), wasser=wasser,

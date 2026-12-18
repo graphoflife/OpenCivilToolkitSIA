@@ -106,11 +106,15 @@ class TestWandscheibe(unittest.TestCase):
     """Die Wand 6 × 3 m mit Türe: das Fachwerk trägt die Lasten im Gleichgewicht zu den Lagern."""
 
     def test_raster_halber_meter(self):
-        """12 Runden, 58 Stäbe, V = 6818.9 kNm."""
+        """
+        10 Runden, 74 Stäbe, V = 6786.7 kNm. Bis 2026-12-17, ohne die Linie
+        durch die Ecken der Türe bei y = 2.2: 12 Runden, 58 Stäbe, V = 6818.9
+        kNm -- das neue Raster hat alle Stäbe des alten und mehr.
+        """
         antwort = gesucht(wandscheibe())
-        self.assertEqual(antwort["stand"], {"runde": 12, "im_modell": 333, "moeglich": 1526, "dazu": 0})
-        self.assertEqual(len(antwort["fachwerk"]["staebe"]), 58)
-        self.assertAlmostEqual(antwort["fachwerk"]["V"], 6818.91, places=1)
+        self.assertEqual(antwort["stand"], {"runde": 10, "im_modell": 390, "moeglich": 2053, "dazu": 0})
+        self.assertEqual(len(antwort["fachwerk"]["staebe"]), 74)
+        self.assertAlmostEqual(antwort["fachwerk"]["V"], 6786.66, places=1)
         self.assertEqual(antwort["meldungen"], [])
 
     def test_lagerkraefte_gegen_die_handrechnung(self):
@@ -129,14 +133,14 @@ class TestWandscheibe(unittest.TestCase):
     def test_duenne_staebe_fallen_auch_bei_04_weg(self):
         """
         Im Raster von 0.4 m geht es ohne alle Stäbe unter 1 % nicht auf; die
-        halbe Schwelle reicht nicht, ein Viertel schon: 74 Stäbe. Ohne das
-        Halbieren blieben alle 89 stehen, gleich leicht.
+        halbe Schwelle reicht nicht, ein Viertel schon: 116 Stäbe. Ohne das
+        Halbieren blieben alle 119 stehen, gleich leicht.
         """
         p = wandscheibe()
         p.fachwerkmodelle[0].rasterweite = 0.4
         fw = gesucht(p)["fachwerk"]
-        self.assertEqual(len(fw["staebe"]), 74)
-        self.assertAlmostEqual(fw["V"], 6836.6, places=1)
+        self.assertEqual(len(fw["staebe"]), 116)
+        self.assertAlmostEqual(fw["V"], 6687.8, places=1)
 
     def test_jede_runde_im_gleichgewicht(self):
         """Auch wer nach der dritten Runde anhält, hat ein Fachwerk, das die Lasten trägt."""
@@ -206,6 +210,29 @@ class TestGrenzen(unittest.TestCase):
         with self.assertRaises(ZuVieleKnoten):
             grundstruktur(modell, 0.15)
 
+    def test_kein_raster_passt(self):
+        """
+        Durch jede Last gehen zwei Linien des Rasters: 26 Lasten, jede auf
+        einer anderen Höhe und in einer anderen Spalte, gäben in jedem Raster
+        mehr als 600 Knoten -- das sagt die Meldung, statt eine Rasterweite
+        vorzuschlagen, die auch nicht passt.
+        """
+        p = Projekt(name="Viele Lasten")
+        f = p.fachwerkmodell("Viele Lasten")
+        f.rasterweite = 1.0
+        f.scheibe([(0, 0), (10, 0), (10, 10), (0, 10)])
+        f.lager_setzen((0, 0))
+        f.lager_setzen((10, 0), "y")
+        for k in range(26):
+            f.last((0.5 + 0.35 * k, 9.5 - 0.35 * k), F_v=10)
+        antwort = gesucht(p)
+        self.assertIsNone(antwort["fachwerk"])
+        self.assertRegex(antwort["meldungen"][0]["text"],
+                         r"^Mit der Rasterweite 1 m lägen \d+ Knoten in der Scheibe – mehr als 600 "
+                         r"sucht das Werkzeug nicht\. Auch ein gröberes Raster hilft nicht: seine "
+                         r"Linien gehen durch jedes Lager, jede Last und jede Ecke an einem "
+                         r"waagrechten oder senkrechten Rand, und das sind zu viele\.$")
+
     def test_unfertiges_modell_sucht_nicht(self):
         p = wandscheibe()
         p.fachwerkmodelle[0].lasten.clear()
@@ -225,6 +252,48 @@ class TestGrenzen(unittest.TestCase):
         self.assertEqual([(m["text"], m["fehler"], m["elemente"]) for m in antwort["meldungen"]], [
             ("Die Last F2 lässt sich nicht ganz zu den Lagern tragen: 20.0 kN bleiben offen.",
              True, ["F2"])])
+
+
+class TestRaster(unittest.TestCase):
+    """
+    Durch jedes Lager, jede Last und jede Ecke an einem waagrechten oder
+    senkrechten Rand gehen eine waagrechte und eine senkrechte Linie des
+    Rasters. Bis 2026-12-17 lagen sie nur alle h; im Raster von 0.65 m
+    hatten die Ecken der Türe darum keinen Nachbarn waagrecht oder
+    senkrecht, und mit «Zug nur waagrecht und senkrecht» ging die Wand nicht
+    auf (tests/test_fachwerkzug.py).
+    """
+
+    def test_linien_durch_tuere_lasten_und_raender(self):
+        modell, _ = modell_von(wandscheibe().fachwerkmodelle[0])
+        gs = grundstruktur(modell, 0.65)
+        for p in ((3.5, 0.65), (3.5, 1.95), (3.5, 3.0), (4.5, 1.3), (4.5, 2.6),  # Kanten der Türe
+                  (0.65, 2.2), (2.6, 2.2), (5.2, 2.2), (6.0, 2.2),                # Höhe des Sturzes
+                  (2.0, 1.3), (5.0, 0.65),                                         # unter den Lasten
+                  (6.0, 0.65), (6.0, 2.6), (1.95, 3.0), (5.85, 3.0)):            # Rand rechts, oben
+            with self.subTest(knoten=p):
+                self.assertIsNotNone(gs.knoten_bei(p))
+
+    def test_ecken_an_schraegen_raendern_ohne_linien(self):
+        """
+        Ein rundes Loch, als Vieleck mit 32 Ecken gezeichnet: jede Ecke ist
+        ein Knoten, aber keine bekommt Linien -- sonst wären es im Raster von
+        1 m schon über 800 Knoten.
+        """
+        p = Projekt(name="Rundes Loch")
+        f = p.fachwerkmodell("Rundes Loch")
+        f.scheibe([(0, 0), (6, 0), (6, 3), (0, 3)])
+        ecken = [(3 + 0.8 * math.cos(2 * math.pi * k / 32 + 0.1),
+                  1.5 + 0.8 * math.sin(2 * math.pi * k / 32 + 0.1)) for k in range(32)]
+        f.loch(ecken)
+        f.lager_setzen((0, 0))
+        f.lager_setzen((6, 0), "y")
+        f.last((2, 3), F_v=300)
+        modell, _ = modell_von(f)
+        gs = grundstruktur(modell, 1.0)
+        self.assertLess(len(gs.knoten), 100)
+        for ecke in ecken:
+            self.assertIsNotNone(gs.knoten_bei(ecke))
 
 
 class TestRaender(unittest.TestCase):
@@ -247,11 +316,17 @@ class TestRaender(unittest.TestCase):
         self.assertFalse([(a, b) for a, b in unten if min(a[0], b[0]) < 4.5 and max(a[0], b[0]) > 3.5])
 
     def test_auf_dem_rand_mit_material_daneben(self):
-        """Längs der Türe, über ihr und an den Rändern der Scheibe."""
-        for a, b in (((3.5, 0.0), (3.5, 2.2)), ((4.5, 0.0), (4.5, 2.2)), ((3.5, 2.2), (4.5, 2.2)),
-                     ((5.0, 0.0), (6.0, 0.0)), ((0.0, 0.0), (1.0, 0.0)), ((6.0, 2.0), (6.0, 3.0))):
+        """
+        Längs der Türe, über ihr und an den Rändern der Scheibe -- von Knoten
+        zu Knoten: die Linien durch die Ecken der Türe teilen die Kanten.
+        """
+        for a, b in (((3.5, 0.0), (3.5, 1.0)), ((3.5, 2.0), (3.5, 2.2)), ((4.5, 1.0), (4.5, 2.0)),
+                     ((3.5, 2.2), (4.0, 2.2)), ((4.0, 2.2), (4.5, 2.2)), ((5.0, 0.0), (6.0, 0.0)),
+                     ((0.0, 0.0), (1.0, 0.0)), ((6.0, 2.0), (6.0, 2.2)), ((6.0, 2.2), (6.0, 3.0))):
             with self.subTest(von=a, bis=b):
                 self.assertIn((a, b), self.staebe)
+        # Über einen dritten Knoten führt keiner.
+        self.assertNotIn(((3.5, 0.0), (3.5, 2.2)), self.staebe)
 
 
 class TestNachbearbeitung(unittest.TestCase):
@@ -346,7 +421,7 @@ class TestHerleitung(unittest.TestCase):
         self.assertEqual((befund.stand, befund.zum_fachwerk), ("gefunden", []))
         bloecke = loesung.protokoll.alle_bloecke()
         tabellen = {b.titel: b for b in bloecke if isinstance(b, TabellenBlock)}
-        self.assertIn("Stäbe – 22, nach der Grösse ihrer Kraft", tabellen)
+        self.assertIn("Stäbe – 37, nach der Grösse ihrer Kraft", tabellen)
         self.assertEqual([z[0] for z in tabellen["Lagerkräfte"].zeilen], ["A1", "A2"])
         formeln = [b for b in bloecke if isinstance(b, GleichungBlock)]
         self.assertIn("Leichtestes Fachwerk", [b.name for b in formeln])

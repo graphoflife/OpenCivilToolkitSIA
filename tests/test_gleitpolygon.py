@@ -35,6 +35,7 @@ from opencivil.projekt.beispiele_boeschung import boeschungen
 from opencivil.projekt.meldung import ProjektFehler
 from opencivil.core.einheiten import knapp
 from opencivil.web import dienst
+from tests.boeden import boeschungsschicht
 
 JANBU = Lamellenverfahren.JANBU
 
@@ -93,7 +94,7 @@ def projekt():
 def buch(p, *, raster=False, **felder):
     """Der Hang des Buchs im Projekt ``p`` mit dem Keil -- und, wo verlangt, einem Suchraster samt Polygonsuche."""
     b = p.boeschung("Buch 17.12", **felder)
-    b.schicht(GELAENDE, gamma=19.0, gamma_g=20.0, phi_k=21.0, c_k=8.0)
+    boeschungsschicht(p, b, GELAENDE, gamma=19.0, gamma_g=20.0, phi_k=21.0, c_k=8.0)
     b.gleitpolygon(KEIL.punkte)
     if raster:
         b.suchraster([(0, 6), (10, 14)])
@@ -232,7 +233,7 @@ class TestGrenzen(unittest.TestCase):
         """
         p = projekt()
         boeschungen(p)
-        b, _ = boeschung_von(p.boeschungen[0])
+        b, _ = boeschung_von(p.boeschungen[0], p.aufbauen(schnell=True))
         zug = b.polygone[0]
         k = koerper(b, zug, 10.0)
         grenzen = [l.x - l.b / 2.0 for l in k.lamellen] + [k.aus[0]]
@@ -328,7 +329,7 @@ class TestImProjekt(unittest.TestCase):
         """Endet der Zug in einem Riss und steht das Grundwasser darin, sagt die Herleitung, dass es im Riss steht."""
         p = projekt()
         b = p.boeschung("Riss")
-        b.schicht(GELAENDE, gamma=19.0, gamma_g=20.0, phi_k=21.0, c_k=8.0)
+        boeschungsschicht(p, b, GELAENDE, gamma=19.0, gamma_g=20.0, phi_k=21.0, c_k=8.0)
         b.grundwasserspiegel([(-5, 0), (0, 0), (8, 4.5), (20, 4.5)])
         b.gleitpolygon([(-1, 0.5), (0, 0), (12, 3.5), (12, 6)])
         a, loesung = loesen(p, b)
@@ -338,7 +339,7 @@ class TestImProjekt(unittest.TestCase):
     def test_ein_polygon_das_zuruecklaeuft(self):
         p = projekt()
         b = p.boeschung("Hang")
-        b.schicht(GELAENDE)
+        boeschungsschicht(p, b, GELAENDE)
         b.gleitpolygon([(0, 0), (5, -1), (3, -2), (8, 5)])
         u = urteile(p, b)["Geländebruch – P1"]
         self.assertEqual(u.stand, "offen")

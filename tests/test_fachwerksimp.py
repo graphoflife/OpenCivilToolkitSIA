@@ -10,6 +10,7 @@ import unittest
 from opencivil.core.protokoll import GleichungBlock, TabellenBlock
 from opencivil.fachwerkmodell import form, simp
 from opencivil.fachwerkmodell.form import Formeinstellung, Formzustand, ganz_formen, schritte
+from opencivil.fachwerkmodell.skelett import moegliche_staebe
 from opencivil.fachwerkmodell.simp import KE, NetzFehler, netz
 from opencivil.fachwerkmodell.werk import ANGEHALTEN, VERALTET
 from opencivil.fachwerkmodell.verfahren import Verfahren
@@ -290,6 +291,45 @@ class TestWand(unittest.TestCase):
                       texte)
         tabellen = [b.titel for b in bloecke if isinstance(b, TabellenBlock)]
         self.assertIn(f"Stäbe – {len(self.gefunden.staebe)}, nach der Grösse ihrer Kraft", tabellen)
+
+
+class TestWandGrobOderMager(unittest.TestCase):
+    """
+    Die Wand mit Türe mit wenig Material oder im groben Netz. Bis 2026-12-17
+    blieb dort ein Teil der Lasten offen -- bei 0.5 m und 10 % etwa 183.3 kN
+    der Last F1 und bei (6, 0) 66.7 kN, bei 0.3 m und 30 % bei (6, 0)
+    188.9 kN: die Form war noch unscharf, ihr Fachwerk hatte kaum Knoten,
+    und jeder gerade Stab zwischen ihnen lief quer durch die Türe. Jetzt ist
+    jede Ecke von Umriss und Loch ein Knoten, und das Fachwerk findet den Weg
+    um sie herum.
+    """
+
+    #: Netzweite in m und Anteil Material in %, bei denen bis 2026-12-17 Kraft offen blieb.
+    OFFEN_BIS_HEUTE = ((0.5, 10.0), (0.5, 50.0), (0.4, 30.0), (0.3, 30.0), (0.25, 40.0))
+
+    def test_wie_die_seite_im_gleichgewicht(self):
+        for netzweite, volumen in self.OFFEN_BIS_HEUTE:
+            with self.subTest(netzweite=netzweite, volumen=volumen):
+                p = mit_simp(wandscheibe(), netzweite=netzweite, volumen=volumen)
+                daten, _ = geformt(p)
+                self.assertEqual(daten["meldungen"], [])
+                roh = p.als_dict()
+                roh["fachwerkmodelle"][0]["fachwerk"] = daten["gefunden"]
+                z = dienst.bearbeite("zeichnung", {"projekt": roh, "kennung": "f1"}).daten["zeichnung"]
+                self.assertEqual((z["stand"], z["meldungen"]), ("gefunden", []))
+                self.assertEqual([m["text"] for m in z["zum_fachwerk"] if m["fehler"]], [])
+
+    def test_jede_ecke_ist_ein_knoten(self):
+        """Auch wo die Form noch keinen Knoten hat: an jeder Ecke der Wand und der Türe ist einer."""
+        p = mit_simp(wandscheibe(), netzweite=0.5, volumen=10.0)
+        f = p.fachwerkmodelle[0]
+        modell, _ = modell_von(f)
+        n = netz(modell, 0.5)
+        dichte = [0.0] * len(n.elemente)
+        gs = moegliche_staebe(n, dichte)
+        for ecke in ((0, 0), (6, 0), (6, 3), (0, 3), (3.5, 0), (4.5, 0), (4.5, 2.2), (3.5, 2.2)):
+            with self.subTest(ecke=ecke):
+                self.assertIsNotNone(gs.knoten_bei(ecke))
 
 
 class TestPruefprojekt(unittest.TestCase):

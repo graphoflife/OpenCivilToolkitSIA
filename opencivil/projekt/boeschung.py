@@ -3,8 +3,8 @@ opencivil/projekt/boeschung.py -- eine Böschung, wie die Oberfläche sie beschr
 
 VERANTWORTUNG:
 Der :class:`BoeschungEintrag`: eine Böschung im Schnitt, gezeichnet aus
-Knoten -- ihre Schichten, je die Linie ihrer Oberkante mit den Werten ihres
-Bodens, ihr Grundwasserspiegel und der Spiegel nach einer raschen
+Knoten -- ihre Schichten, je die Linie ihrer Oberkante mit ihrem Boden,
+ihr Grundwasserspiegel und der Spiegel nach einer raschen
 Absenkung, die Gleitkreise von Hand, je ein
 Mittelpunkt mit seinem Radius, die Gleitpolygone von Hand, je ein
 Polygonzug, die Suchraster, je ein Viereck mit der Zahl seiner
@@ -23,17 +23,16 @@ verschiebt, verschiebt beide -- etwa den Fuss der Böschung in zwei
 Schichten zugleich.
 
 KOORDINATEN UND EINHEITEN:
-x nach rechts, y nach oben, in m. Raumlasten in kN/m³, Kohäsion und
-Scherfestigkeit in kPa, der Reibungswinkel in Grad.
+x nach rechts, y nach oben, in m.
 
 DER BODEN JE SCHICHT:
-γ über dem Grundwasser, γ_g unter ihm, gesättigt -- statt γ_r im Plan vom
-2026-11-27: so heisst die gesättigte Raumlast im Buch (Kap. 1.4), und unter
-dem Wasser zählt γ' = γ_g − γ_w. Feucht wiegt ein Boden nie mehr als
-gesättigt; das Feld γ weist eine grössere Zahl ab. Die Vorgaben wie beim
-Pfahl -- γ = 20 kN/m³, drainiert mit φ'_k = 30° und c'_k = 0, undrainiert
-mit s_u,k = 50 kPa --, γ_g = 21 kN/m³ eins darüber: nach Vorgabe, nicht
-nachgeschlagen.
+Jede Schicht und der Hang wählen einen Boden, ein Material
+(:mod:`opencivil.material.boden`), und womit er trägt, drainiert oder
+undrainiert. Seine Raumlasten: γ über dem Grundwasser, γ_g unter ihm,
+gesättigt -- statt γ_r im Plan vom 2026-11-27: so heisst die gesättigte
+Raumlast im Buch (Kap. 1.4), und unter dem Wasser zählt γ' = γ_g − γ_w.
+Bis 2026-12-18 standen die Zahlen an der Schicht, mit den Vorgaben
+γ = 20 kN/m³, γ_g = 21 kN/m³, φ'_k = 30°, c'_k = 0 und s_u,k = 50 kPa.
 
 DER NACHWEIS:
 Für Kreise Bishop als Vorgabe, Fellenius zum Vergleich; ein Gleitpolygon
@@ -103,9 +102,9 @@ from opencivil.boeschung.modell import Boeschungsart, Lastart, Wandwiderstand
 from opencivil.boeschung.unendlich import Hangwasser
 from opencivil.boeschung.verfahren import KREISVERFAHREN, Lamellenverfahren
 from opencivil.boeschung.werk import VORGABEN
-from opencivil.core.einheiten import GRAD, KN, KN_PRO_M, KN_PRO_M3, KNM_PRO_M, KPA, M
+from opencivil.core.einheiten import GRAD, KN, KN_PRO_M, KNM_PRO_M, KPA, M
 from opencivil.core.sprache import T
-from opencivil.projekt.boden import Festigkeitswerte
+from opencivil.projekt.boden import Bodenwahl
 from opencivil.projekt.eintraege import BauteilEintrag, Beschreibung
 from opencivil.projekt.erdbeben import Standortwerte
 from opencivil.projekt.felder import bereich, einer_von, teil
@@ -127,33 +126,19 @@ class BoeschungsknotenEintrag(Beschreibung):
 
 
 @dataclass
-class Bodenwerte(Festigkeitswerte):
+class BoeschungsschichtEintrag(Bodenwahl):
     """
-    Die Werte eines Bodens: einer Schicht, und eines Hangs -- an einer Stelle,
-    für beide. Womit er trägt, erbt er von
-    :class:`~opencivil.projekt.boden.Festigkeitswerte`, wie Pfahl und
-    Grundbruch; die Raumlasten sind die der Böschung.
+    Eine Schicht: die Linie ihrer Oberkante, von Rand zu Rand, und ihr Boden
+    -- den und womit er trägt, erbt sie von
+    :class:`~opencivil.projekt.boden.Bodenwahl`, wie Pfahl und Grundbruch.
     """
-
-    gamma: float = bereich(20.0, heisst=T("Raumlast γ"), einheit=KN_PRO_M3, ueber=0.0,
-                           bis_feld="gamma_g", zeichen="γ")
-    """Über dem Grundwasser, feucht."""
-
-    gamma_g: float = bereich(21.0, heisst=T("Raumlast gesättigt γ_g"), einheit=KN_PRO_M3,
-                             ueber=0.0, zeichen="γ_g")
-    """Unter dem Grundwasser."""
-
-
-@dataclass
-class BoeschungsschichtEintrag(Bodenwerte):
-    """Eine Schicht: die Linie ihrer Oberkante, von Rand zu Rand, und die Werte ihres Bodens."""
 
     kennung: str = ""
     knoten: List[str] = field(default_factory=list)
 
 
 @dataclass
-class HangEintrag(Bodenwerte):
+class HangEintrag(Bodenwahl):
     """
     Die unendlich lange Böschung: wie steil der Hang ist, wie tief die
     Gleitfläche liegt, ob und wie tief Wasser parallel zum Hang strömt, und
@@ -383,7 +368,7 @@ class BoeschungEintrag(ZeichnungInDerEbene, Standortwerte, BauteilEintrag):
         """
         Die Böschung als unendlich langer Hang -- als Stichwort ``alpha`` in
         Grad, ``t`` und ``t_w`` in m, ``grundwasser``, ohne oder
-        hangparallel, und die Werte seines Bodens wie bei :meth:`schicht`.
+        hangparallel, und sein Boden wie bei :meth:`schicht`.
         Was gezeichnet ist, bleibt; es rechnet wieder mit ``art`` «beliebig».
         """
         self.hang = lesen(HangEintrag, felder, f"Böschung '{self.name}': Hang", self.hang)
@@ -392,9 +377,9 @@ class BoeschungEintrag(ZeichnungInDerEbene, Standortwerte, BauteilEintrag):
 
     def schicht(self, punkte: Sequence[Ort], **felder: Any) -> BoeschungsschichtEintrag:
         """
-        Eine Schicht, deren Oberkante durch diese Punkte geht -- die Werte
-        ihres Bodens als Stichwort: ``gamma`` und ``gamma_g`` in kN/m³,
-        ``verhalten``, ``phi_k`` in Grad, ``c_k`` und ``s_u`` in kPa.
+        Eine Schicht, deren Oberkante durch diese Punkte geht -- ihr Boden
+        als Stichwort: ``boden`` die Kennung eines Materials, ``verhalten``
+        als Wort, wie in der Datei.
         """
         return self._zeichnen("schichten", punkte, felder)
 

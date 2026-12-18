@@ -1,5 +1,5 @@
 ---
-erzeugt: 3ee3850f0d3c
+erzeugt: 55adbf9ef271
 art: modul
 tags: [modul]
 ---
@@ -58,6 +58,7 @@ alldem die Formelsammlung und diese Seiten.
 - [[opencivil.decke]] – Stahlbetondecken nach der Streifenmethode.
 - [[opencivil.durchstanzen]] – der Durchstanznachweis nach SIA 262:2025, 4.3.6.
 - [[opencivil.erdbeben]] – Erdbeben nach SIA 261:2020, Kapitel 16.
+- [[opencivil.erddruck]] – der Erddruck auf eine Wand, im Schnitt.
 - [[opencivil.ergebnis]] – ein gerechnetes Projekt, wie man es ohne Oberflaeche braucht.
 - [[opencivil.fachwerkmodell]] – Fachwerkmodelle einer Scheibe, eben.
 - [[opencivil.fassung]] – welche Fassung des Werkzeugs das ist, und was jede neu bringt.

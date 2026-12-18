@@ -1,6 +1,6 @@
 # Beispiel
 
-192 calcoli eseguiti, 309 valori determinati.
+217 calcoli eseguiti, 334 valori determinati.
 
 ## Sviluppo
 
@@ -158,6 +158,140 @@ $$
 
 $$
 \gamma_{fl} = \rho_{fl} \cdot g = 1000\,\mathrm{kg}/\mathrm{m}^{3} \cdot 10\,\mathrm{m}/\mathrm{s}^{2} = 10\,\mathrm{kN}/\mathrm{m}^{3}
+$$
+
+### Terreno: Riporto
+
+**Carico volumico sopra l’acqua sotterranea, umido** *(SIA 267:2013, 5.3.2.2, tabella 1)*
+
+$$
+\gamma_{\text{Auffüllung}} = 19\,\mathrm{kN}/\mathrm{m}^{3}
+$$
+
+**Carico volumico sotto l’acqua sotterranea, saturo** *(SIA 267:2013, 5.3.2.2, tabella 1)*
+
+$$
+\gamma_{g,\text{Auffüllung}} = 20\,\mathrm{kN}/\mathrm{m}^{3}
+$$
+
+**Angolo di attrito interno, caratteristico** *(SIA 267:2013, 1.2.1)*
+
+$$
+\varphi'_{k,\text{Auffüllung}} = 30{}^{\circ}
+$$
+
+**Coesione, caratteristica** *(SIA 267:2013, 1.2.1)*
+
+$$
+c'_{k,\text{Auffüllung}} = 0\,\mathrm{kPa}
+$$
+
+**Modulo di rigidezza, caratteristico** *(SIA 267:2013, 1.2.1)*
+
+$$
+E_{s,k,\text{Auffüllung}} = 10\,\mathrm{MN}/\mathrm{m}^{2}
+$$
+
+### Terreno: Ghiaia sabbiosa
+
+**Angolo di attrito interno, caratteristico** *(SIA 267:2013, 1.2.1)*
+
+$$
+\varphi'_{k,\text{Kies, sandig}} = 32{}^{\circ}
+$$
+
+**Coesione, caratteristica** *(SIA 267:2013, 1.2.1)*
+
+$$
+c'_{k,\text{Kies, sandig}} = 0\,\mathrm{kPa}
+$$
+
+**Carico volumico sopra l’acqua sotterranea, umido** *(SIA 267:2013, 5.3.2.2, tabella 1)*
+
+$$
+\gamma_{\text{Kies, sandig}} = 21\,\mathrm{kN}/\mathrm{m}^{3}
+$$
+
+**Carico volumico sotto l’acqua sotterranea, saturo** *(SIA 267:2013, 5.3.2.2, tabella 1)*
+
+$$
+\gamma_{g,\text{Kies, sandig}} = 22\,\mathrm{kN}/\mathrm{m}^{3}
+$$
+
+**Modulo di compressibilità, primo carico** *(cap. 5.3, 8.5; SIA 267:2013, 5.3.2.8)*
+
+$$
+M_{E,\text{Kies, sandig}} = 60\,\mathrm{MN}/\mathrm{m}^{2}
+$$
+
+**Modulo di compressibilità, ricarico** *(cap. 5.3, 8.5; SIA 267:2013, 5.3.2.8)*
+
+$$
+M'_{E,\text{Kies, sandig}} = 180\,\mathrm{MN}/\mathrm{m}^{2}
+$$
+
+**Modulo di rigidezza, caratteristico** *(SIA 267:2013, 1.2.1)*
+
+$$
+E_{s,k,\text{Kies, sandig}} = 60\,\mathrm{MN}/\mathrm{m}^{2}
+$$
+
+### Terreno: Limo argilloso
+
+**Modulo di compressibilità, primo carico** *(cap. 5.3, 8.5; SIA 267:2013, 5.3.2.8)*
+
+$$
+M_{E,\text{Silt, tonig}} = 15\,\mathrm{MN}/\mathrm{m}^{2}
+$$
+
+**Modulo di compressibilità, ricarico** *(cap. 5.3, 8.5; SIA 267:2013, 5.3.2.8)*
+
+$$
+M'_{E,\text{Silt, tonig}} = 45\,\mathrm{MN}/\mathrm{m}^{2}
+$$
+
+### Terreno: Morena
+
+**Modulo di compressibilità, primo carico** *(cap. 5.3, 8.5; SIA 267:2013, 5.3.2.8)*
+
+$$
+M_{E,\text{Moräne}} = 100\,\mathrm{MN}/\mathrm{m}^{2}
+$$
+
+**Modulo di compressibilità, ricarico** *(cap. 5.3, 8.5; SIA 267:2013, 5.3.2.8)*
+
+$$
+M'_{E,\text{Moräne}} = 250\,\mathrm{MN}/\mathrm{m}^{2}
+$$
+
+**Carico volumico sopra l’acqua sotterranea, umido** *(SIA 267:2013, 5.3.2.2, tabella 1)*
+
+$$
+\gamma_{\text{Moräne}} = 22\,\mathrm{kN}/\mathrm{m}^{3}
+$$
+
+**Carico volumico sotto l’acqua sotterranea, saturo** *(SIA 267:2013, 5.3.2.2, tabella 1)*
+
+$$
+\gamma_{g,\text{Moräne}} = 23\,\mathrm{kN}/\mathrm{m}^{3}
+$$
+
+**Angolo di attrito interno, caratteristico** *(SIA 267:2013, 1.2.1)*
+
+$$
+\varphi'_{k,\text{Moräne}} = 36{}^{\circ}
+$$
+
+**Coesione, caratteristica** *(SIA 267:2013, 1.2.1)*
+
+$$
+c'_{k,\text{Moräne}} = 5\,\mathrm{kPa}
+$$
+
+**Modulo di rigidezza, caratteristico** *(SIA 267:2013, 1.2.1)*
+
+$$
+E_{s,k,\text{Moräne}} = 120\,\mathrm{MN}/\mathrm{m}^{2}
 $$
 
 ### Analisi della piastra: Decke über EG
@@ -1977,7 +2111,7 @@ Freccia massima rispetto alla corda di un’asta: L2, w = 2.29 mm a x = 3.00 m.
 
 ### Rottura del terreno di fondazione: Fundament Stütze
 
-**Angolo di attrito interno, caratteristico**
+**Angolo di attrito interno, caratteristico, «Ghiaia sabbiosa»**
 
 $$
 \varphi'_k = 32{}^{\circ}
@@ -1995,7 +2129,7 @@ $$
 \varphi_{eff} = \arctan\left(\frac{\tan \varphi'_k}{\gamma_{\varphi}}\right) = \arctan\left(\frac{\tan 32{}^{\circ}}{1.2}\right) = 27.51{}^{\circ}
 $$
 
-**Coesione, caratteristica**
+**Coesione, caratteristica, «Ghiaia sabbiosa»**
 
 $$
 c'_k = 0\,\mathrm{kPa}
@@ -2013,10 +2147,16 @@ $$
 c_{eff} = \frac{c'_k}{\gamma_c} = \frac{0\,\mathrm{kPa}}{1.5} = 0\,\mathrm{kPa}
 $$
 
-**Carico volumico del terreno, senza fattore parziale** *(SIA 267:2013, 5.3.2.2, tabella 1)*
+**Carico volumico del terreno, senza fattore parziale, «Ghiaia sabbiosa»** *(SIA 267:2013, 5.3.2.2, tabella 1)*
 
 $$
 \gamma = 21\,\mathrm{kN}/\mathrm{m}^{3}
+$$
+
+**Carico volumico del terreno sciolto sotto l’acqua sotterranea, saturo, «Ghiaia sabbiosa»** *(SIA 267:2013, 5.3.2.2, tabella 1)*
+
+$$
+\gamma_g = 22\,\mathrm{kN}/\mathrm{m}^{3}
 $$
 
 **Carico volumico dell’acqua sotterranea, «Acqua»**
@@ -2028,7 +2168,7 @@ $$
 **Carico volumico del terreno immerso**
 
 $$
-\gamma' = \gamma - \gamma_w = 21\,\mathrm{kN}/\mathrm{m}^{3} - 10\,\mathrm{kN}/\mathrm{m}^{3} = 11\,\mathrm{kN}/\mathrm{m}^{3}
+\gamma' = \gamma_g - \gamma_w = 22\,\mathrm{kN}/\mathrm{m}^{3} - 10\,\mathrm{kN}/\mathrm{m}^{3} = 12\,\mathrm{kN}/\mathrm{m}^{3}
 $$
 
 **Sovraccarico permanente accanto alla fondazione** *(cap. 9.2.5)*
@@ -2383,13 +2523,13 @@ $$
 d_{1} = 2\,\mathrm{m}
 $$
 
-**Valore M\_E di Strato 1, primo carico** *(cap. 5.3, 8.5; SIA 267:2013, 5.3.2.8)*
+**Valore M\_E di Strato 1, primo carico, «Ghiaia sabbiosa»** *(cap. 5.3, 8.5; SIA 267:2013, 5.3.2.8)*
 
 $$
 M_{E,1} = 60\,\mathrm{MN}/\mathrm{m}^{2}
 $$
 
-**Valore M\_E di Strato 1, ricarico** *(cap. 5.3, 8.5; SIA 267:2013, 5.3.2.8)*
+**Valore M\_E di Strato 1, ricarico, «Ghiaia sabbiosa»** *(cap. 5.3, 8.5; SIA 267:2013, 5.3.2.8)*
 
 $$
 M'_{E,1} = 180\,\mathrm{MN}/\mathrm{m}^{2}
@@ -2401,13 +2541,13 @@ $$
 d_{2} = 3\,\mathrm{m}
 $$
 
-**Valore M\_E di Strato 2, primo carico** *(cap. 5.3, 8.5; SIA 267:2013, 5.3.2.8)*
+**Valore M\_E di Strato 2, primo carico, «Limo argilloso»** *(cap. 5.3, 8.5; SIA 267:2013, 5.3.2.8)*
 
 $$
 M_{E,2} = 15\,\mathrm{MN}/\mathrm{m}^{2}
 $$
 
-**Valore M\_E di Strato 2, ricarico** *(cap. 5.3, 8.5; SIA 267:2013, 5.3.2.8)*
+**Valore M\_E di Strato 2, ricarico, «Limo argilloso»** *(cap. 5.3, 8.5; SIA 267:2013, 5.3.2.8)*
 
 $$
 M'_{E,2} = 45\,\mathrm{MN}/\mathrm{m}^{2}
@@ -2419,13 +2559,13 @@ $$
 d_{3} = 4\,\mathrm{m}
 $$
 
-**Valore M\_E di Strato 3, primo carico** *(cap. 5.3, 8.5; SIA 267:2013, 5.3.2.8)*
+**Valore M\_E di Strato 3, primo carico, «Morena»** *(cap. 5.3, 8.5; SIA 267:2013, 5.3.2.8)*
 
 $$
 M_{E,3} = 100\,\mathrm{MN}/\mathrm{m}^{2}
 $$
 
-**Valore M\_E di Strato 3, ricarico** *(cap. 5.3, 8.5; SIA 267:2013, 5.3.2.8)*
+**Valore M\_E di Strato 3, ricarico, «Morena»** *(cap. 5.3, 8.5; SIA 267:2013, 5.3.2.8)*
 
 $$
 M'_{E,3} = 250\,\mathrm{MN}/\mathrm{m}^{2}
@@ -2469,32 +2609,32 @@ Ogni strato in strati parziali di uguale spessore di al massimo Δz\_max = 0.5 m
 
 | Strato | $z_o\ [\mathrm{m}]$ | $z_u\ [\mathrm{m}]$ | $J_o$ | $J_u$ | $\bar{J}$ | $\Delta s_W\ [\mathrm{mm}]$ | $\Delta s_E\ [\mathrm{mm}]$ |
 | :--- | ---: | ---: | ---: | ---: | ---: | ---: | ---: |
-| Kies, sandig | $0.00$ | $0.50$ | $1.000$ | $0.654$ | $0.827$ | $0.06$ | $1.35$ |
-| Kies, sandig | $0.50$ | $1.00$ | $0.654$ | $0.438$ | $0.546$ | $0.04$ | $0.89$ |
-| Kies, sandig | $1.00$ | $1.50$ | $0.438$ | $0.332$ | $0.385$ | $0.03$ | $0.63$ |
-| Kies, sandig | $1.50$ | $2.00$ | $0.332$ | $0.260$ | $0.296$ | $0.02$ | $0.48$ |
-| Silt, tonig | $2.00$ | $2.50$ | $0.260$ | $0.206$ | $0.233$ | $0.06$ | $1.52$ |
-| Silt, tonig | $2.50$ | $3.00$ | $0.206$ | $0.166$ | $0.186$ | $0.05$ | $1.22$ |
-| Silt, tonig | $3.00$ | $3.50$ | $0.166$ | $0.135$ | $0.150$ | $0.04$ | $0.98$ |
-| Silt, tonig | $3.50$ | $4.00$ | $0.135$ | $0.111$ | $0.123$ | $0.03$ | $0.80$ |
-| Silt, tonig | $4.00$ | $4.50$ | $0.111$ | $0.093$ | $0.102$ | $0.03$ | $0.67$ |
-| Silt, tonig | $4.50$ | $5.00$ | $0.093$ | $0.078$ | $0.085$ | $0.02$ | $0.56$ |
-| Moräne | $5.00$ | $5.50$ | $0.078$ | $0.067$ | $0.072$ | $0.00$ | $0.07$ |
-| Moräne | $5.50$ | $6.00$ | $0.067$ | $0.057$ | $0.062$ | $0.00$ | $0.06$ |
-| Moräne | $6.00$ | $6.50$ | $0.057$ | $0.050$ | $0.054$ | $0.00$ | $0.05$ |
-| Moräne | $6.50$ | $7.00$ | $0.050$ | $0.044$ | $0.047$ | $0.00$ | $0.05$ |
-| Moräne | $7.00$ | $7.50$ | $0.044$ | $0.039$ | $0.041$ | $0.00$ | $0.04$ |
-| Moräne | $7.50$ | $8.00$ | $0.039$ | $0.034$ | $0.036$ | $0.00$ | $0.04$ |
-| Moräne | $8.00$ | $8.50$ | $0.034$ | $0.031$ | $0.032$ | $0.00$ | $0.03$ |
-| Moräne | $8.50$ | $9.00$ | $0.031$ | $0.028$ | $0.029$ | $0.00$ | $0.03$ |
+| Ghiaia sabbiosa | $0.00$ | $0.50$ | $1.000$ | $0.654$ | $0.827$ | $0.06$ | $1.35$ |
+| Ghiaia sabbiosa | $0.50$ | $1.00$ | $0.654$ | $0.438$ | $0.546$ | $0.04$ | $0.89$ |
+| Ghiaia sabbiosa | $1.00$ | $1.50$ | $0.438$ | $0.332$ | $0.385$ | $0.03$ | $0.63$ |
+| Ghiaia sabbiosa | $1.50$ | $2.00$ | $0.332$ | $0.260$ | $0.296$ | $0.02$ | $0.48$ |
+| Limo argilloso | $2.00$ | $2.50$ | $0.260$ | $0.206$ | $0.233$ | $0.06$ | $1.52$ |
+| Limo argilloso | $2.50$ | $3.00$ | $0.206$ | $0.166$ | $0.186$ | $0.05$ | $1.22$ |
+| Limo argilloso | $3.00$ | $3.50$ | $0.166$ | $0.135$ | $0.150$ | $0.04$ | $0.98$ |
+| Limo argilloso | $3.50$ | $4.00$ | $0.135$ | $0.111$ | $0.123$ | $0.03$ | $0.80$ |
+| Limo argilloso | $4.00$ | $4.50$ | $0.111$ | $0.093$ | $0.102$ | $0.03$ | $0.67$ |
+| Limo argilloso | $4.50$ | $5.00$ | $0.093$ | $0.078$ | $0.085$ | $0.02$ | $0.56$ |
+| Morena | $5.00$ | $5.50$ | $0.078$ | $0.067$ | $0.072$ | $0.00$ | $0.07$ |
+| Morena | $5.50$ | $6.00$ | $0.067$ | $0.057$ | $0.062$ | $0.00$ | $0.06$ |
+| Morena | $6.00$ | $6.50$ | $0.057$ | $0.050$ | $0.054$ | $0.00$ | $0.05$ |
+| Morena | $6.50$ | $7.00$ | $0.050$ | $0.044$ | $0.047$ | $0.00$ | $0.05$ |
+| Morena | $7.00$ | $7.50$ | $0.044$ | $0.039$ | $0.041$ | $0.00$ | $0.04$ |
+| Morena | $7.50$ | $8.00$ | $0.039$ | $0.034$ | $0.036$ | $0.00$ | $0.04$ |
+| Morena | $8.00$ | $8.50$ | $0.034$ | $0.031$ | $0.032$ | $0.00$ | $0.03$ |
+| Morena | $8.50$ | $9.00$ | $0.031$ | $0.028$ | $0.029$ | $0.00$ | $0.03$ |
 
 **Cedimento per strato**
 
 | Strato | $z_o\ [\mathrm{m}]$ | $z_u\ [\mathrm{m}]$ | $M'_E\ [\mathrm{MN}/\mathrm{m}^{2}]$ | $M_E\ [\mathrm{MN}/\mathrm{m}^{2}]$ | $s_W\ [\mathrm{mm}]$ | $s_E\ [\mathrm{mm}]$ | $s\ [\mathrm{mm}]$ |
 | :--- | ---: | ---: | ---: | ---: | ---: | ---: | ---: |
-| Kies, sandig | $0.00$ | $2.00$ | $180.0$ | $60.0$ | $0.14$ | $3.36$ | $3.49$ |
-| Silt, tonig | $2.00$ | $5.00$ | $45.0$ | $15.0$ | $0.23$ | $5.75$ | $5.98$ |
-| Moräne | $5.00$ | $9.00$ | $250.0$ | $100.0$ | $0.02$ | $0.37$ | $0.38$ |
+| Ghiaia sabbiosa | $0.00$ | $2.00$ | $180.0$ | $60.0$ | $0.14$ | $3.36$ | $3.49$ |
+| Limo argilloso | $2.00$ | $5.00$ | $45.0$ | $15.0$ | $0.23$ | $5.75$ | $5.98$ |
+| Morena | $5.00$ | $9.00$ | $250.0$ | $100.0$ | $0.02$ | $0.37$ | $0.38$ |
 
 Alla base dello strato più profondo, z = 9.00 m sotto il piano di posa della fondazione, arriva ancora J = 0.028 della pressione; al di sotto il terreno di fondazione è considerato incomprimibile (cap. 8.4).
 
@@ -2568,22 +2708,34 @@ $$
 d_{1} = 2\,\mathrm{m}
 $$
 
-**Carico volumico di Strato 1**
+**Carico volumico di Strato 1 sopra l’acqua sotterranea, «Riporto»**
 
 $$
 \gamma_{1} = 19\,\mathrm{kN}/\mathrm{m}^{3}
 $$
 
-**Angolo di attrito interno di Strato 1, caratteristico**
+**Carico volumico di Strato 1 sotto l’acqua sotterranea, «Riporto»**
+
+$$
+\gamma_{g,1} = 20\,\mathrm{kN}/\mathrm{m}^{3}
+$$
+
+**Angolo di attrito interno di Strato 1, caratteristico, «Riporto»**
 
 $$
 \varphi'_{k,1} = 30{}^{\circ}
 $$
 
-**Coesione di Strato 1, caratteristica**
+**Coesione di Strato 1, caratteristica, «Riporto»**
 
 $$
 c'_{k,1} = 0\,\mathrm{kPa}
+$$
+
+**Modulo di rigidezza di Strato 1, caratteristico, «Riporto»**
+
+$$
+E_{s,k,1} = 10\,\mathrm{MN}/\mathrm{m}^{2}
 $$
 
 **Attrito laterale in Strato 1, caratteristico**
@@ -2592,34 +2744,40 @@ $$
 q_{s,k,1} = 0\,\mathrm{kPa}
 $$
 
-**Modulo di deformazione di Strato 1, caratteristico**
-
-$$
-E_{s,k,1} = 10\,\mathrm{MN}/\mathrm{m}^{2}
-$$
-
 **Spessore di Strato 2**
 
 $$
 d_{2} = 6\,\mathrm{m}
 $$
 
-**Carico volumico di Strato 2**
+**Carico volumico di Strato 2 sopra l’acqua sotterranea, «Ghiaia sabbiosa»**
 
 $$
 \gamma_{2} = 21\,\mathrm{kN}/\mathrm{m}^{3}
 $$
 
-**Angolo di attrito interno di Strato 2, caratteristico**
+**Carico volumico di Strato 2 sotto l’acqua sotterranea, «Ghiaia sabbiosa»**
 
 $$
-\varphi'_{k,2} = 34{}^{\circ}
+\gamma_{g,2} = 22\,\mathrm{kN}/\mathrm{m}^{3}
 $$
 
-**Coesione di Strato 2, caratteristica**
+**Angolo di attrito interno di Strato 2, caratteristico, «Ghiaia sabbiosa»**
+
+$$
+\varphi'_{k,2} = 32{}^{\circ}
+$$
+
+**Coesione di Strato 2, caratteristica, «Ghiaia sabbiosa»**
 
 $$
 c'_{k,2} = 0\,\mathrm{kPa}
+$$
+
+**Modulo di rigidezza di Strato 2, caratteristico, «Ghiaia sabbiosa»**
+
+$$
+E_{s,k,2} = 60\,\mathrm{MN}/\mathrm{m}^{2}
 $$
 
 **Coefficiente di spinta delle terre sul fusto in Strato 2** *(cap. 12.5)*
@@ -2634,34 +2792,40 @@ $$
 k_{\delta,2} = 1
 $$
 
-**Modulo di deformazione di Strato 2, caratteristico**
-
-$$
-E_{s,k,2} = 60\,\mathrm{MN}/\mathrm{m}^{2}
-$$
-
 **Spessore di Strato 3**
 
 $$
 d_{3} = 15\,\mathrm{m}
 $$
 
-**Carico volumico di Strato 3**
+**Carico volumico di Strato 3 sopra l’acqua sotterranea, «Morena»**
 
 $$
 \gamma_{3} = 22\,\mathrm{kN}/\mathrm{m}^{3}
 $$
 
-**Angolo di attrito interno di Strato 3, caratteristico**
+**Carico volumico di Strato 3 sotto l’acqua sotterranea, «Morena»**
+
+$$
+\gamma_{g,3} = 23\,\mathrm{kN}/\mathrm{m}^{3}
+$$
+
+**Angolo di attrito interno di Strato 3, caratteristico, «Morena»**
 
 $$
 \varphi'_{k,3} = 36{}^{\circ}
 $$
 
-**Coesione di Strato 3, caratteristica**
+**Coesione di Strato 3, caratteristica, «Morena»**
 
 $$
 c'_{k,3} = 5\,\mathrm{kPa}
+$$
+
+**Modulo di rigidezza di Strato 3, caratteristico, «Morena»**
+
+$$
+E_{s,k,3} = 120\,\mathrm{MN}/\mathrm{m}^{2}
 $$
 
 **Coefficiente di spinta delle terre sul fusto in Strato 3** *(cap. 12.5)*
@@ -2674,12 +2838,6 @@ $$
 
 $$
 k_{\delta,3} = 1
-$$
-
-**Modulo di deformazione di Strato 3, caratteristico**
-
-$$
-E_{s,k,3} = 120\,\mathrm{MN}/\mathrm{m}^{2}
 $$
 
 **Carico volumico dell’acqua sotterranea, «Acqua»**
@@ -2698,7 +2856,7 @@ $$
 U = \pi \cdot D = \pi \cdot 900\,\mathrm{mm} = 2.827\,\mathrm{m}
 $$
 
-**Tensione efficace dovuta al peso del terreno soprastante** *(cap. 12.5)*
+**Tensione efficace dovuta al peso del terreno sciolto soprastante, per strato con γ sopra l’acqua sotterranea e con γ\_g al di sotto** *(cap. 12.5)*
 
 $$
 \sigma'_v(z) = \sum \gamma_i \, t_i - u(z) \qquad u(z) = \gamma_w \cdot \max\left(0;\ z - t_w\right)
@@ -2717,14 +2875,14 @@ Il fusto va dalla testa a 1.50 m fino al piede a 13.50 m sotto la superficie del
 | Strato | $z_o\ [\mathrm{m}]$ | $z_u\ [\mathrm{m}]$ | $h\ [\mathrm{m}]$ | $\sigma'_v\ [\mathrm{kPa}]$ | $q_{s,k}\ [\mathrm{kPa}]$ | $h \cdot q_{s,k}\ [\mathrm{kN/m}]$ |
 | :--- | ---: | ---: | ---: | ---: | ---: | ---: |
 | 1: Auffüllung | $1.50$ | $2.00$ | $0.50$ | – | $0.0$ | $0.0$ |
-| 2: Kies, sandig | $2.00$ | $3.00$ | $1.00$ | $48.5$ | $14.4$ | $14.4$ |
-| 2: Kies, sandig | $3.00$ | $8.00$ | $5.00$ | $86.5$ | $25.7$ | $128.4$ |
-| 3: Moräne | $8.00$ | $13.50$ | $5.50$ | $147.0$ | $43.8$ | $240.8$ |
+| 2: Kies, sandig | $2.00$ | $3.00$ | $1.00$ | $48.5$ | $13.3$ | $13.3$ |
+| 2: Kies, sandig | $3.00$ | $8.00$ | $5.00$ | $89.0$ | $24.5$ | $122.3$ |
+| 3: Moräne | $8.00$ | $13.50$ | $5.50$ | $154.8$ | $46.1$ | $253.5$ |
 
 **Resistenza del fusto** *(cap. 12.5; SIA 267:2013, 9.4.4.1.1)*
 
 $$
-R_{s,k} = U \cdot \sum h \, q_{s,k} = 2.827\,\mathrm{m} \cdot 383.6\,\mathrm{kN}/\mathrm{m} = 1085\,\mathrm{kN}
+R_{s,k} = U \cdot \sum h \, q_{s,k} = 2.827\,\mathrm{m} \cdot 389.2\,\mathrm{kN}/\mathrm{m} = 1100\,\mathrm{kN}
 $$
 
 #### Piede
@@ -2735,7 +2893,7 @@ $$
 A_b = \frac{\pi \cdot D^{2}}{4} = \frac{\pi \cdot \left(900\,\mathrm{mm}\right)^{2}}{4} = 0.636\,\mathrm{m}^{2}
 $$
 
-Il piede si trova 13.50 m sotto la superficie del terreno nello strato 3, Moräne; esso prosegue ancora 9.50 m più in basso.
+Il piede si trova 13.50 m sotto la superficie del terreno nello strato 3, Morena; esso prosegue ancora 9.50 m più in basso.
 
 > **Ipotesi:** Lo strato sotto il piede è abbastanza spesso perché il piede non lo punzoni – il presupposto della resistenza alla punta (cap. 12.5).
 
@@ -2782,7 +2940,7 @@ $$
 **Tensione efficace al piede** *(cap. 12.5)*
 
 $$
-\sigma'_{v,F} = \sum \gamma_i \, t_i - u = 180\,\mathrm{kPa}
+\sigma'_{v,F} = \sum \gamma_i \, t_i - u = 190.5\,\mathrm{kPa}
 $$
 
 **Resistenza alla punta, drenata** *(cap. 12.5, figura 12.4)*
@@ -2790,15 +2948,15 @@ $$
 $$
 \begin{aligned}
   q_{b,k} &= \left(c^{*} \cdot N_c + \sigma'_{v,F} \cdot N_q\right) \cdot X \\
-  &= \left(3.3\,\mathrm{kPa} \cdot 19.32 + 180\,\mathrm{kPa} \cdot 9.6\right) \cdot 2.63 \\
-  &= 4714\,\mathrm{kPa}
+  &= \left(3.3\,\mathrm{kPa} \cdot 19.32 + 190.5\,\mathrm{kPa} \cdot 9.6\right) \cdot 2.63 \\
+  &= 4979\,\mathrm{kPa}
 \end{aligned}
 $$
 
 **Resistenza al piede** *(cap. 12.5, figura 12.4; SIA 267:2013, 9.4.4.1.1)*
 
 $$
-R_{b,k} = A_b \cdot q_{b,k} = 0.636\,\mathrm{m}^{2} \cdot 4714\,\mathrm{kPa} = 2999\,\mathrm{kN}
+R_{b,k} = A_b \cdot q_{b,k} = 0.636\,\mathrm{m}^{2} \cdot 4979\,\mathrm{kPa} = 3168\,\mathrm{kN}
 $$
 
 #### Resistenza esterna caratteristica
@@ -2806,13 +2964,13 @@ $$
 **Resistenza esterna a compressione, caratteristica** *(SIA 267:2013, 9.4.4.1.1, (41); 9.4.4.1.6)*
 
 $$
-R_{a,k} = R_{b,k} + R_{s,k} = 2999\,\mathrm{kN} + 1085\,\mathrm{kN} = 4084\,\mathrm{kN}
+R_{a,k} = R_{b,k} + R_{s,k} = 3168\,\mathrm{kN} + 1100\,\mathrm{kN} = 4268\,\mathrm{kN}
 $$
 
 **Resistenza esterna a trazione, caratteristica: solo il fusto** *(SIA 267:2013, 9.4.4.1.1)*
 
 $$
-R_{a,k,Z} = R_{s,k} = 1085\,\mathrm{kN}
+R_{a,k,Z} = R_{s,k} = 1100\,\mathrm{kN}
 $$
 
 > **Ipotesi:** A trazione porta solo il fusto, con lo stesso attrito laterale che a compressione – per impostazione, non verificato nella norma. Un palo a trazione deve portare la forza di trazione su tutta la sua lunghezza (SIA 267:2013, 9.5.3.4.2).
@@ -2830,7 +2988,7 @@ $$
 **Resistenza esterna a compressione, valore di dimensionamento** *(SIA 267:2013, 9.5.2.2.1, (42))*
 
 $$
-R_{a,d} = \frac{\eta_a \cdot R_{a,k}}{\gamma_{M,a}} = \frac{0.7 \cdot 4084\,\mathrm{kN}}{1.3} = 2199\,\mathrm{kN}
+R_{a,d} = \frac{\eta_a \cdot R_{a,k}}{\gamma_{M,a}} = \frac{0.7 \cdot 4268\,\mathrm{kN}}{1.3} = 2298\,\mathrm{kN}
 $$
 
 #### Valore di dimensionamento a trazione
@@ -2844,7 +3002,7 @@ $$
 **Resistenza esterna a trazione, valore di dimensionamento** *(SIA 267:2013, 9.5.2.2.1, (42))*
 
 $$
-R_{a,d,Z} = \frac{\eta_a \cdot R_{a,k,Z}}{\gamma_{M,a}} = \frac{0.7 \cdot 1085\,\mathrm{kN}}{1.6} = 475\,\mathrm{kN}
+R_{a,d,Z} = \frac{\eta_a \cdot R_{a,k,Z}}{\gamma_{M,a}} = \frac{0.7 \cdot 1100\,\mathrm{kN}}{1.6} = 481\,\mathrm{kN}
 $$
 
 #### Resistenza esterna – Tragsicherheit
@@ -2852,13 +3010,13 @@ $$
 **Azione rispetto alla resistenza a compressione**
 
 $$
-N_{Ed} = 2000\,\mathrm{kN} \quad \le \quad R_{a,d} = 2199\,\mathrm{kN}
+N_{Ed} = 2000\,\mathrm{kN} \quad \le \quad R_{a,d} = 2298\,\mathrm{kN}
 $$
 
 **Grado di conformità**
 
 $$
-\alpha_{eff,a,\text{Tragsicherheit}} = \frac{R_{a,d}}{N_{Ed}} = \frac{2199\,\mathrm{kN}}{2000\,\mathrm{kN}} = 1.10 \quad \Rightarrow \quad \text{soddisfatto}
+\alpha_{eff,a,\text{Tragsicherheit}} = \frac{R_{a,d}}{N_{Ed}} = \frac{2298\,\mathrm{kN}}{2000\,\mathrm{kN}} = 1.15 \quad \Rightarrow \quad \text{soddisfatto}
 $$
 
 **Numero di barre longitudinali**
@@ -3236,9 +3394,9 @@ $$
 | Strato | $z_o\ [\mathrm{m}]$ | $z_u\ [\mathrm{m}]$ | $p_{E,k,o}\ [\mathrm{kN/m}]$ | $p_{E,k,u}\ [\mathrm{kN/m}]$ |
 | :--- | ---: | ---: | ---: | ---: |
 | 1: Auffüllung | $1.50$ | $2.00$ | $205$ | $274$ |
-| 2: Kies, sandig | $2.00$ | $3.00$ | $334$ | $518$ |
-| 2: Kies, sandig | $3.00$ | $8.00$ | $518$ | $1002$ |
-| 3: Moräne | $8.00$ | $13.50$ | $1172$ | $1813$ |
+| 2: Kies, sandig | $2.00$ | $3.00$ | $302$ | $470$ |
+| 2: Kies, sandig | $3.00$ | $8.00$ | $470$ | $947$ |
+| 3: Moräne | $8.00$ | $13.50$ | $1221$ | $1914$ |
 
 #### Rotture
 
@@ -3279,32 +3437,32 @@ $$
 
 | Rottura | $s\ [\mathrm{m}]$ | $H\ [\mathrm{kN}]$ |
 | :--- | ---: | ---: |
-| Rotazione di tutto il palo | $9.35$ | $3761.5$ |
-| Cerniera nel palo | $1.75$ | $677.9$ |
-| Spostamento di tutto il palo | – | $12555.0$ |
+| Rotazione di tutto il palo | $9.42$ | $3638.0$ |
+| Cerniera nel palo | $1.82$ | $659.9$ |
+| Spostamento di tutto il palo | – | $12669.0$ |
 
 **La rottura minima: Cerniera nel palo** *(SIA 267:2013, 9.4.4.2.2)*
 
 $$
-R_{tr,k} = 677.9\,\mathrm{kN}
+R_{tr,k} = 659.9\,\mathrm{kN}
 $$
 
 **Resistenza esterna trasversale, valore di dimensionamento** *(SIA 267:2013, 9.5.2.2.1, (42); 9.5.2.3.1, (49))*
 
 $$
-R_{tr,d} = \frac{\eta_{a,tr} \cdot R_{tr,k}}{\gamma_{M,a}} = \frac{0.7 \cdot 677.9\,\mathrm{kN}}{1.4} = 338.9\,\mathrm{kN}
+R_{tr,d} = \frac{\eta_{a,tr} \cdot R_{tr,k}}{\gamma_{M,a}} = \frac{0.7 \cdot 659.9\,\mathrm{kN}}{1.4} = 330\,\mathrm{kN}
 $$
 
 **Forza di taglio rispetto alla resistenza trasversale**
 
 $$
-H_{Ed} = 100\,\mathrm{kN} \quad \le \quad R_{tr,d} = 338.9\,\mathrm{kN}
+H_{Ed} = 100\,\mathrm{kN} \quad \le \quad R_{tr,d} = 330\,\mathrm{kN}
 $$
 
 **Grado di conformità**
 
 $$
-\alpha_{eff,tr,\text{Tragsicherheit}} = \frac{R_{tr,d}}{H_{Ed}} = \frac{338.9\,\mathrm{kN}}{100\,\mathrm{kN}} = 3.39 \quad \Rightarrow \quad \text{soddisfatto}
+\alpha_{eff,tr,\text{Tragsicherheit}} = \frac{R_{tr,d}}{H_{Ed}} = \frac{330\,\mathrm{kN}}{100\,\mathrm{kN}} = 3.30 \quad \Rightarrow \quad \text{soddisfatto}
 $$
 
 **Profondità sotto la superficie del terreno dove la reazione del terreno si avvicina di più alla spinta passiva**
@@ -4564,7 +4722,7 @@ $$
 **Carico volumico del terreno immerso**
 
 $$
-\gamma' = \gamma - \gamma_w
+\gamma' = \gamma_g - \gamma_w
 $$
 
 ### Liquido
@@ -4813,7 +4971,7 @@ $$
 U = \pi \cdot D
 $$
 
-**Tensione efficace dovuta al peso del terreno soprastante** *(cap. 12.5)*
+**Tensione efficace dovuta al peso del terreno sciolto soprastante, per strato con γ sopra l’acqua sotterranea e con γ\_g al di sotto** *(cap. 12.5)*
 
 $$
 \sigma'_v(z) = \sum \gamma_i \, t_i - u(z) \qquad u(z) = \gamma_w \cdot \max\left(0;\ z - t_w\right)
@@ -5301,7 +5459,7 @@ Nessuna verifica eseguita.
 **Dati della fondazione**
 
 $$
-\begin{aligned} & \varphi_{eff} = 27.51{}^{\circ} \qquad c_{eff} = 0\,\mathrm{kPa} \qquad \gamma = 21\,\mathrm{kN}/\mathrm{m}^{3} \qquad \gamma' = 11\,\mathrm{kN}/\mathrm{m}^{3} \qquad \gamma_R = 1.2 \\ & b = 2\,\mathrm{m} \qquad L = 2.5\,\mathrm{m} \qquad t = 1.2\,\mathrm{m} \qquad t_1 = 5\,\mathrm{m} \end{aligned}
+\begin{aligned} & \varphi_{eff} = 27.51{}^{\circ} \qquad c_{eff} = 0\,\mathrm{kPa} \qquad \gamma = 21\,\mathrm{kN}/\mathrm{m}^{3} \qquad \gamma' = 12\,\mathrm{kN}/\mathrm{m}^{3} \qquad \gamma_R = 1.2 \\ & b = 2\,\mathrm{m} \qquad L = 2.5\,\mathrm{m} \qquad t = 1.2\,\mathrm{m} \qquad t_1 = 5\,\mathrm{m} \end{aligned}
 $$
 
 **Fattori di capacità portante**
@@ -5332,9 +5490,9 @@ $$
 
 | Strato | $z\ [\mathrm{m}]$ | $M_E\ [\mathrm{MN}/\mathrm{m}^{2}]$ | $M'_E\ [\mathrm{MN}/\mathrm{m}^{2}]$ | $s_W\ [\mathrm{mm}]$ | $s_E\ [\mathrm{mm}]$ | $s\ [\mathrm{mm}]$ |
 | :--- | ---: | ---: | ---: | ---: | ---: | ---: |
-| Kies, sandig | $0.00 – 2.00$ | $60.0$ | $180.0$ | $0.1$ | $3.4$ | $3.5$ |
-| Silt, tonig | $2.00 – 5.00$ | $15.0$ | $45.0$ | $0.2$ | $5.7$ | $6.0$ |
-| Moräne | $5.00 – 9.00$ | $100.0$ | $250.0$ | $0.0$ | $0.4$ | $0.4$ |
+| Ghiaia sabbiosa | $0.00 – 2.00$ | $60.0$ | $180.0$ | $0.1$ | $3.4$ | $3.5$ |
+| Limo argilloso | $2.00 – 5.00$ | $15.0$ | $45.0$ | $0.2$ | $5.7$ | $6.0$ |
+| Morena | $5.00 – 9.00$ | $100.0$ | $250.0$ | $0.0$ | $0.4$ | $0.4$ |
 
 | Verifica | Designazione | Resistenza | Azione | $\alpha_{eff}$ |
 | :--- | :--- | ---: | ---: | ---: |
@@ -5352,18 +5510,18 @@ $$
 
 | Resistenza |  | $\text{Compressione}\ [\mathrm{kN}]$ | $\text{Trazione}\ [\mathrm{kN}]$ |
 | :--- | :--- | ---: | ---: |
-| Fusto | $R_{s,k}$ | $1085$ | $1085$ |
-| Piede | $R_{b,k}$ | $2999$ | – |
-| Esterna, caratteristica | $R_{a,k}$ | $4084$ | $1085$ |
-| Esterna, valore di dimensionamento | $R_{a,d}$ | $2199$ | $475$ |
+| Fusto | $R_{s,k}$ | $1100$ | $1100$ |
+| Piede | $R_{b,k}$ | $3168$ | – |
+| Esterna, caratteristica | $R_{a,k}$ | $4268$ | $1100$ |
+| Esterna, valore di dimensionamento | $R_{a,d}$ | $2298$ | $481$ |
 | Sezione | $R_{mat,d}$ | $14156$ | $1639$ |
 | Interna, valore di dimensionamento | $R_{i,d}$ | $11325$ | $1311$ |
 
 | Verifica | Designazione | Resistenza | Azione | $\alpha_{eff}$ |
 | :--- | :--- | ---: | ---: | ---: |
-| Resistenza esterna del palo | Tragsicherheit | $R_{a,d} = 2199\,\mathrm{kN}$ | $N_{Ed} = 2000.0\,\mathrm{kN}$ | $1.10$ |
+| Resistenza esterna del palo | Tragsicherheit | $R_{a,d} = 2298\,\mathrm{kN}$ | $N_{Ed} = 2000.0\,\mathrm{kN}$ | $1.15$ |
 | Resistenza interna del palo | Tragsicherheit | $R_{i,d} = 11325\,\mathrm{kN}$ | $N_{Ed} = 2000.0\,\mathrm{kN}$ | $5.66$ |
-| Resistenza esterna trasversale del palo | Tragsicherheit | $R_{tr,d} = 338.9\,\mathrm{kN}$ | $H_{Ed} = 100.0\,\mathrm{kN}$ | $3.39$ |
+| Resistenza esterna trasversale del palo | Tragsicherheit | $R_{tr,d} = 330.0\,\mathrm{kN}$ | $H_{Ed} = 100.0\,\mathrm{kN}$ | $3.30$ |
 | Reazione del terreno sul palo | Tragsicherheit | $p_{E,d} = 137\,\mathrm{kN}/\mathrm{m}$ | $q_d = 68\,\mathrm{kN}/\mathrm{m}$ | $2.02$ |
 | Flessione nel palo | Tragsicherheit | $M_{Rd} = 904.0\,\mathrm{kNm}$ | $\left\vert M\right\vert  = 132.2\,\mathrm{kNm}$ | $6.84$ |
 | Forza di taglio nel palo | Tragsicherheit | $V_{Rd} = 268.7\,\mathrm{kN}$ | $\left\vert V\right\vert  = 100.0\,\mathrm{kN}$ | $2.69$ |
@@ -5440,6 +5598,27 @@ Tutte le verifiche eseguite sono soddisfatte.
 | Valore caratteristico del limite di snervamento | $f_{yk}$ | $500$ | N/mm² | Valore predefinito |
 | Valore caratteristico del limite di snervamento a compressione | $f_{yk}^{-}$ | $500$ | N/mm² | Valore predefinito |
 | Fattore parziale per l’acciaio d’armatura | $\gamma_s$ | $1.15$ |  | Valore predefinito |
+| Modulo di rigidezza, caratteristico | $E_{s,k,\text{Auffüllung}}$ | $10$ | MN/m² | Valore predefinito |
+| Coesione, caratteristica | $c'_{k,\text{Auffüllung}}$ | $0$ | kPa | Valore predefinito |
+| Carico volumico sopra l’acqua sotterranea, umido | $\gamma_{\text{Auffüllung}}$ | $19$ | kN/m³ | Valore predefinito |
+| Carico volumico sotto l’acqua sotterranea, saturo | $\gamma_{g,\text{Auffüllung}}$ | $20$ | kN/m³ | Valore predefinito |
+| Angolo di attrito interno, caratteristico | $\varphi'_{k,\text{Auffüllung}}$ | $30$ | ° | Valore predefinito |
+| Modulo di rigidezza, caratteristico | $E_{s,k,\text{Kies, sandig}}$ | $60$ | MN/m² | Valore predefinito |
+| Modulo di compressibilità, primo carico | $M_{E,\text{Kies, sandig}}$ | $60$ | MN/m² | Valore predefinito |
+| Modulo di compressibilità, ricarico | $M'_{E,\text{Kies, sandig}}$ | $180$ | MN/m² | Valore predefinito |
+| Coesione, caratteristica | $c'_{k,\text{Kies, sandig}}$ | $0$ | kPa | Valore predefinito |
+| Carico volumico sopra l’acqua sotterranea, umido | $\gamma_{\text{Kies, sandig}}$ | $21$ | kN/m³ | Valore predefinito |
+| Carico volumico sotto l’acqua sotterranea, saturo | $\gamma_{g,\text{Kies, sandig}}$ | $22$ | kN/m³ | Valore predefinito |
+| Angolo di attrito interno, caratteristico | $\varphi'_{k,\text{Kies, sandig}}$ | $32$ | ° | Valore predefinito |
+| Modulo di compressibilità, primo carico | $M_{E,\text{Silt, tonig}}$ | $15$ | MN/m² | Valore predefinito |
+| Modulo di compressibilità, ricarico | $M'_{E,\text{Silt, tonig}}$ | $45$ | MN/m² | Valore predefinito |
+| Modulo di rigidezza, caratteristico | $E_{s,k,\text{Moräne}}$ | $120$ | MN/m² | Valore predefinito |
+| Modulo di compressibilità, primo carico | $M_{E,\text{Moräne}}$ | $100$ | MN/m² | Valore predefinito |
+| Modulo di compressibilità, ricarico | $M'_{E,\text{Moräne}}$ | $250$ | MN/m² | Valore predefinito |
+| Coesione, caratteristica | $c'_{k,\text{Moräne}}$ | $5$ | kPa | Valore predefinito |
+| Carico volumico sopra l’acqua sotterranea, umido | $\gamma_{\text{Moräne}}$ | $22$ | kN/m³ | Valore predefinito |
+| Carico volumico sotto l’acqua sotterranea, saturo | $\gamma_{g,\text{Moräne}}$ | $23$ | kN/m³ | Valore predefinito |
+| Angolo di attrito interno, caratteristico | $\varphi'_{k,\text{Moräne}}$ | $36$ | ° | Valore predefinito |
 | Carico permanente del piano | $G_{k,1}$ | $2500$ | kN | Valore predefinito |
 | Carico permanente del piano | $G_{k,2}$ | $2500$ | kN | Valore predefinito |
 | Carico permanente del piano | $G_{k,3}$ | $2500$ | kN | Valore predefinito |
@@ -5483,32 +5662,33 @@ Tutte le verifiche eseguite sono soddisfatte.
 | Larghezza della fondazione | $b$ | $2$ | m | Valore predefinito |
 | Inclinazione del terreno | $\beta$ | $0$ | ° | Valore predefinito |
 | Coesione, valore di dimensionamento | $c_{eff}$ | $0$ | kPa | calcolato |
-| Coesione, caratteristica | $c'_k$ | $0$ | kPa | Valore predefinito |
+| Coesione, caratteristica | $c'_k$ | $0$ | kPa | calcolato |
 | Attrito alla base rispetto all’angolo di attrito interno, δ\_k/φ'\_k | $k_{\delta}$ | $1$ |  | Valore predefinito |
-| Carico volumico del terreno, senza fattore parziale | $\gamma$ | $21$ | kN/m³ | Valore predefinito |
+| Carico volumico del terreno, senza fattore parziale | $\gamma$ | $21$ | kN/m³ | calcolato |
 | Coefficiente di resistenza per la rottura del terreno di fondazione e lo scorrimento | $\gamma_R$ | $1.2$ |  | Valore predefinito |
-| Carico volumico del terreno immerso | $\gamma'$ | $11$ | kN/m³ | calcolato |
+| Carico volumico del terreno immerso | $\gamma'$ | $12$ | kN/m³ | calcolato |
 | Fattore parziale della coesione | $\gamma_c$ | $1.5$ |  | Valore predefinito |
+| Carico volumico del terreno sciolto sotto l’acqua sotterranea, saturo | $\gamma_g$ | $22$ | kN/m³ | calcolato |
 | Fattore parziale dell’angolo di attrito interno | $\gamma_{\varphi}$ | $1.2$ |  | Valore predefinito |
 | Carico volumico dell’acqua sotterranea | $\gamma_w$ | $10$ | kN/m³ | calcolato |
 | Grado di conformità Scorrimento – Tragsicherheit | $\alpha_{eff,GL,\text{Tragsicherheit}}$ | $4.34$ |  | calcolato |
 | Grado di conformità Rottura del terreno di fondazione – Tragsicherheit | $\alpha_{eff,GB,\text{Tragsicherheit}}$ | $1.58$ |  | calcolato |
 | Angolo di attrito interno, valore di dimensionamento | $\varphi_{eff}$ | $27.51$ | ° | calcolato |
-| Angolo di attrito interno, caratteristico | $\varphi'_k$ | $32$ | ° | Valore predefinito |
+| Angolo di attrito interno, caratteristico | $\varphi'_k$ | $32$ | ° | calcolato |
 | Sovraccarico permanente accanto alla fondazione | $q_{Ed}$ | $0$ | kPa | Valore predefinito |
 | Profondità del piano di posa della fondazione sotto il terreno | $t$ | $1.2$ | m | Valore predefinito |
 | Profondità del livello della falda più alto sotto il terreno | $t_1$ | $5$ | m | Valore predefinito |
 | Diametro del palo | $D$ | $900$ | mm | Valore predefinito |
-| Modulo di deformazione di Strato 1, caratteristico | $E_{s,k,1}$ | $10$ | MN/m² | Valore predefinito |
-| Modulo di deformazione di Strato 2, caratteristico | $E_{s,k,2}$ | $60$ | MN/m² | Valore predefinito |
-| Modulo di deformazione di Strato 3, caratteristico | $E_{s,k,3}$ | $120$ | MN/m² | Valore predefinito |
+| Modulo di rigidezza di Strato 1, caratteristico | $E_{s,k,1}$ | $10$ | MN/m² | calcolato |
+| Modulo di rigidezza di Strato 2, caratteristico | $E_{s,k,2}$ | $60$ | MN/m² | calcolato |
+| Modulo di rigidezza di Strato 3, caratteristico | $E_{s,k,3}$ | $120$ | MN/m² | calcolato |
 | Coefficiente di spinta delle terre sul fusto in Strato 2 | $K_{2}$ | $0.44$ |  | Valore predefinito |
 | Coefficiente di spinta delle terre sul fusto in Strato 3 | $K_{3}$ | $0.41$ |  | Valore predefinito |
 | Lunghezza del palo | $L$ | $12$ | m | Valore predefinito |
 | Copriferro della spirale | $c$ | $75$ | mm | Valore predefinito |
-| Coesione di Strato 1, caratteristica | $c'_{k,1}$ | $0$ | kPa | Valore predefinito |
-| Coesione di Strato 2, caratteristica | $c'_{k,2}$ | $0$ | kPa | Valore predefinito |
-| Coesione di Strato 3, caratteristica | $c'_{k,3}$ | $5$ | kPa | Valore predefinito |
+| Coesione di Strato 1, caratteristica | $c'_{k,1}$ | $0$ | kPa | calcolato |
+| Coesione di Strato 2, caratteristica | $c'_{k,2}$ | $0$ | kPa | calcolato |
+| Coesione di Strato 3, caratteristica | $c'_{k,3}$ | $5$ | kPa | calcolato |
 | Spessore di Strato 1 | $d_{1}$ | $2$ | m | Valore predefinito |
 | Spessore di Strato 2 | $d_{2}$ | $6$ | m | Valore predefinito |
 | Spessore di Strato 3 | $d_{3}$ | $15$ | m | Valore predefinito |
@@ -5517,20 +5697,23 @@ Tutte le verifiche eseguite sono soddisfatte.
 | Fattore di conversione della resistenza esterna | $\eta_a$ | $0.7$ |  | Valore predefinito |
 | Fattore di conversione della resistenza interna | $\eta_i$ | $0.8$ |  | Valore predefinito |
 | Fattore di conversione della resistenza esterna trasversale | $\eta_{a,tr}$ | $0.7$ |  | Valore predefinito |
-| Carico volumico di Strato 1 | $\gamma_{1}$ | $19$ | kN/m³ | Valore predefinito |
-| Carico volumico di Strato 2 | $\gamma_{2}$ | $21$ | kN/m³ | Valore predefinito |
-| Carico volumico di Strato 3 | $\gamma_{3}$ | $22$ | kN/m³ | Valore predefinito |
+| Carico volumico di Strato 1 sopra l’acqua sotterranea | $\gamma_{1}$ | $19$ | kN/m³ | calcolato |
+| Carico volumico di Strato 2 sopra l’acqua sotterranea | $\gamma_{2}$ | $21$ | kN/m³ | calcolato |
+| Carico volumico di Strato 3 sopra l’acqua sotterranea | $\gamma_{3}$ | $22$ | kN/m³ | calcolato |
+| Carico volumico di Strato 1 sotto l’acqua sotterranea | $\gamma_{g,1}$ | $20$ | kN/m³ | calcolato |
+| Carico volumico di Strato 2 sotto l’acqua sotterranea | $\gamma_{g,2}$ | $22$ | kN/m³ | calcolato |
+| Carico volumico di Strato 3 sotto l’acqua sotterranea | $\gamma_{g,3}$ | $23$ | kN/m³ | calcolato |
 | Carico volumico dell’acqua sotterranea | $\gamma_w$ | $10$ | kN/m³ | calcolato |
 | Numero di barre longitudinali | $n$ | $12$ |  | Valore predefinito |
-| Grado di conformità resistenza esterna – Tragsicherheit | $\alpha_{eff,a,\text{Tragsicherheit}}$ | $1.10$ |  | calcolato |
+| Grado di conformità resistenza esterna – Tragsicherheit | $\alpha_{eff,a,\text{Tragsicherheit}}$ | $1.15$ |  | calcolato |
 | Grado di conformità resistenza interna – Tragsicherheit | $\alpha_{eff,i,\text{Tragsicherheit}}$ | $5.66$ |  | calcolato |
 | Grado di conformità, flessione nel palo – Tragsicherheit | $\alpha_{eff,M,\text{Tragsicherheit}}$ | $6.84$ |  | calcolato |
 | Grado di conformità, forza di taglio nel palo – Tragsicherheit | $\alpha_{eff,V,\text{Tragsicherheit}}$ | $2.69$ |  | calcolato |
 | Grado di conformità, reazione del terreno – Tragsicherheit | $\alpha_{eff,E,\text{Tragsicherheit}}$ | $2.02$ |  | calcolato |
-| Grado di conformità, resistenza esterna trasversale – Tragsicherheit | $\alpha_{eff,tr,\text{Tragsicherheit}}$ | $3.39$ |  | calcolato |
-| Angolo di attrito interno di Strato 1, caratteristico | $\varphi'_{k,1}$ | $30$ | ° | Valore predefinito |
-| Angolo di attrito interno di Strato 2, caratteristico | $\varphi'_{k,2}$ | $34$ | ° | Valore predefinito |
-| Angolo di attrito interno di Strato 3, caratteristico | $\varphi'_{k,3}$ | $36$ | ° | Valore predefinito |
+| Grado di conformità, resistenza esterna trasversale – Tragsicherheit | $\alpha_{eff,tr,\text{Tragsicherheit}}$ | $3.30$ |  | calcolato |
+| Angolo di attrito interno di Strato 1, caratteristico | $\varphi'_{k,1}$ | $30$ | ° | calcolato |
+| Angolo di attrito interno di Strato 2, caratteristico | $\varphi'_{k,2}$ | $32$ | ° | calcolato |
+| Angolo di attrito interno di Strato 3, caratteristico | $\varphi'_{k,3}$ | $36$ | ° | calcolato |
 | Diametro della barra longitudinale | $\varnothing_l$ | $20$ | mm | Valore predefinito |
 | Diametro della spirale | $\varnothing_w$ | $10$ | mm | Valore predefinito |
 | Attrito laterale in Strato 1, caratteristico | $q_{s,k,1}$ | $0$ | kPa | Valore predefinito |
@@ -5699,12 +5882,12 @@ Tutte le verifiche eseguite sono soddisfatte.
 | Baricentro, z | $z_S$ | $5000$ | mm | calcolato |
 | Larghezza della fondazione | $B$ | $2$ | m | Valore predefinito |
 | Lunghezza della fondazione | $L$ | $2.5$ | m | Valore predefinito |
-| Valore M\_E di Strato 1, primo carico | $M_{E,1}$ | $60$ | MN/m² | Valore predefinito |
-| Valore M\_E di Strato 2, primo carico | $M_{E,2}$ | $15$ | MN/m² | Valore predefinito |
-| Valore M\_E di Strato 3, primo carico | $M_{E,3}$ | $100$ | MN/m² | Valore predefinito |
-| Valore M\_E di Strato 1, ricarico | $M'_{E,1}$ | $180$ | MN/m² | Valore predefinito |
-| Valore M\_E di Strato 2, ricarico | $M'_{E,2}$ | $45$ | MN/m² | Valore predefinito |
-| Valore M\_E di Strato 3, ricarico | $M'_{E,3}$ | $250$ | MN/m² | Valore predefinito |
+| Valore M\_E di Strato 1, primo carico | $M_{E,1}$ | $60$ | MN/m² | calcolato |
+| Valore M\_E di Strato 2, primo carico | $M_{E,2}$ | $15$ | MN/m² | calcolato |
+| Valore M\_E di Strato 3, primo carico | $M_{E,3}$ | $100$ | MN/m² | calcolato |
+| Valore M\_E di Strato 1, ricarico | $M'_{E,1}$ | $180$ | MN/m² | calcolato |
+| Valore M\_E di Strato 2, ricarico | $M'_{E,2}$ | $45$ | MN/m² | calcolato |
+| Valore M\_E di Strato 3, ricarico | $M'_{E,3}$ | $250$ | MN/m² | calcolato |
 | Spessore di Strato 1 | $d_{1}$ | $2$ | m | Valore predefinito |
 | Spessore di Strato 2 | $d_{2}$ | $3$ | m | Valore predefinito |
 | Spessore di Strato 3 | $d_{3}$ | $4$ | m | Valore predefinito |

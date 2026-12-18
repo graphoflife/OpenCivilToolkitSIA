@@ -52,7 +52,8 @@ from opencivil.core.wert import Wert
 from opencivil.geotechnik.tragfaehigkeit import tragfaehigkeitsfaktoren
 from opencivil.pfahl import buch
 from opencivil.pfahl.achse import Achsnachweis
-from opencivil.pfahl.boden import Mantel, Profil, Stueck
+from opencivil.geotechnik.profil import Profil, Stueck
+from opencivil.pfahl.boden import Mantel
 from opencivil.pfahl.pfahl import (
     GRENZWERT_GILT, Abscheren, Kombination, Pfahl, Spitze, Umrechnung,
 )
@@ -177,7 +178,8 @@ class AeussererWiderstand(Achsnachweis):
         if any(m is Mantel.RECHNEN and d for m, d in arten):
             p.ansatz(r"\sigma'_v(z) = \sum \gamma_i \, t_i - u(z) \qquad"
                      r" u(z) = \gamma_w \cdot \max\left(0;\ z - t_w\right)",
-                     titel=T("Wirksame Spannung aus dem Gewicht des Bodens darüber"),
+                     titel=T("Wirksame Spannung aus dem Gewicht des Bodens darüber, je Schicht "
+                             "über dem Grundwasser mit γ, darunter mit γ_g"),
                      referenz=buch.KAP_MANTEL, name="Wirksame Überlagerungsspannung")
             p.ansatz(r"q_{s,k} = K \cdot \sigma'_v \cdot \tan\delta \qquad"
                      r" \delta = k_{\delta} \cdot \varphi'_k",

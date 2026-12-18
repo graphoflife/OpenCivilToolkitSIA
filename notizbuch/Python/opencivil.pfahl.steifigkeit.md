@@ -1,5 +1,5 @@
 ---
-erzeugt: 286086e32c27
+erzeugt: 063bc1e4424b
 art: modul
 tags: [modul]
 ---
@@ -253,6 +253,7 @@ Je Kombination die Werte am Kopf und die grössten über die Tiefe.
 - [[opencivil.core.protokoll]]
 - [[opencivil.core.sprache]]
 - [[opencivil.core.wert]]
+- [[opencivil.geotechnik.profil]]
 - [[opencivil.pfahl.bettung]]
 - [[opencivil.pfahl.boden]]
 - [[opencivil.pfahl.buch]]

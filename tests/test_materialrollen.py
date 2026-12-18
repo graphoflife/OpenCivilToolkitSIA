@@ -36,7 +36,7 @@ class TestRollen(unittest.TestCase):
 
     def test_einen_wertesatz_hat_wer_eine_festigkeit_hat(self):
         ohne = {name for name, art in MATERIALARTEN.items() if not art.mit_satz}
-        self.assertEqual(ohne, {"holz", "fluessigkeit", "mauerwerk"})
+        self.assertEqual(ohne, {"holz", "fluessigkeit", "mauerwerk", "boden"})
 
     def test_der_satz_waehlt_den_wert_und_sein_zeichen(self):
         bemessung, charakteristisch = Werkstoffsatz.BEMESSUNG, Werkstoffsatz.CHARAKTERISTISCH

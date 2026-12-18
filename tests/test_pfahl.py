@@ -17,6 +17,7 @@ from opencivil.projekt import PfahlEintrag, Projekt, ProjektFehler
 from opencivil.web import dienst
 from opencivil.web.katalogdaten import katalog
 from tests.unfertig import meldung
+from tests.boeden import pfahlschicht
 
 #: f_yd von B500B in N/mm², f_cd von C30/37, E_s -- die Handrechnung nimmt sie so.
 F_YD = 500.0 / 1.15
@@ -52,9 +53,9 @@ def beispiel_17_15():
     Abscheren wie dort.
     """
     p, t = projekt(D=800.0, L=25.0, t_K=0.0, t_w=3.0, abscheren="allgemein")
-    t.schicht("Auffüllung", d=3.0, gamma=19.7, mantel="eingeben", q_s=0.0)
-    t.schicht("Ton", d=18.0, gamma=19.7, mantel="eingeben", q_s=0.0)
-    t.schicht("Silt", d=10.0, gamma=20.2, phi_k=29.0, K=0.347, delta_faktor=2.0 / 3.0)
+    pfahlschicht(p, t, "Auffüllung", d=3.0, gamma=19.7, mantel="eingeben", q_s=0.0)
+    pfahlschicht(p, t, "Ton", d=18.0, gamma=19.7, mantel="eingeben", q_s=0.0)
+    pfahlschicht(p, t, "Silt", d=10.0, gamma=20.2, phi_k=29.0, K=0.347, delta_faktor=2.0 / 3.0)
     t.kombination("Probelast", N_Ed=2500.0)
     return p
 
@@ -132,7 +133,7 @@ class TestUndrainiert(unittest.TestCase):
     def test_mantel_und_fuss(self):
         """⌀ 1000, 10 m im Ton mit s_u = 60 kPa: q_s = 0.6 · 60, am Fuss L/D = 10, N_c = 9."""
         p, t = projekt(D=1000.0, L=10.0, t_K=0.0)
-        t.schicht("Ton", d=30.0, verhalten="undrainiert", s_u=60.0, alpha=0.6)
+        pfahlschicht(p, t, "Ton", d=30.0, verhalten="undrainiert", s_u=60.0, alpha=0.6)
         t.kombination("K", N_Ed=500.0)
         _, _, aussen, _ = rechnen(p)
         self.assertAlmostEqual(aussen.R_s / 1e3, math.pi * 1.0 * 10.0 * 36.0)
@@ -145,7 +146,7 @@ class TestMantel(unittest.TestCase):
     def test_das_wasser_teilt_eine_schicht(self):
         """Je Stück die Spannung in seiner Mitte: über dem Wasser γ, darunter γ − γ_w."""
         p, t = projekt(D=600.0, L=8.0, t_K=0.0, t_w=4.0, spitze="keine")
-        t.schicht("Sand", d=20.0, gamma=20.0, phi_k=30.0, K=0.5)
+        pfahlschicht(p, t, "Sand", d=20.0, gamma=20.0, phi_k=30.0, K=0.5)
         t.kombination("K", N_Ed=100.0)
         _, _, aussen, _ = rechnen(p)
         self.assertEqual([(s.stueck.z_o, s.stueck.z_u) for s in aussen.stuecke],
@@ -158,7 +159,7 @@ class TestMantel(unittest.TestCase):
 
     def test_k_ueber_k_0_gibt_einen_hinweis(self):
         p, t = projekt()
-        t.schicht("Kies", d=20.0, phi_k=30.0, K=0.8)
+        pfahlschicht(p, t, "Kies", d=20.0, phi_k=30.0, K=0.8)
         t.kombination("K", N_Ed=100.0)
         _, loesung, _, _ = rechnen(p)
         self.assertTrue(any("K = 0.80 liegt über K_0" in h for h in hinweise(loesung)))
@@ -167,7 +168,7 @@ class TestMantel(unittest.TestCase):
         fuesse = {}
         for abscheren in ("oertlich", "allgemein"):
             p, t = projekt(abscheren=abscheren)
-            t.schicht("Kies", d=20.0, phi_k=34.0)
+            pfahlschicht(p, t, "Kies", d=20.0, phi_k=34.0)
             t.kombination("K", N_Ed=100.0)
             fuesse[abscheren] = rechnen(p)[2].q_b
         self.assertLess(fuesse["oertlich"], 0.5 * fuesse["allgemein"])
@@ -194,7 +195,7 @@ class TestFaktorenDerNorm(unittest.TestCase):
         for grundlage, eta, gleichung in (("berechnung", 0.8, "(48)"), ("erfahrung", 0.95, "(46)"),
                                           ("dynamisch", 0.95, "(47)")):
             p, t = projekt(grundlage=grundlage, umrechnung="hand", eta_a=eta)
-            t.schicht("Kies", d=20.0)
+            pfahlschicht(p, t, "Kies", d=20.0)
             t.kombination("K", N_Ed=100.0)
             with self.subTest(grundlage=grundlage):
                 self.assertIn(f"SIA 267:2013, 9.5.2.2.5, {gleichung}", meldung(p))
@@ -208,7 +209,7 @@ class TestFaktorenDerNorm(unittest.TestCase):
                                   ("statisch", 1.0)):
             p, t = projekt(grundlage=grundlage, eta_a=0.5 if grenze == 1.0 else 1.0,
                            R_ak=900.0, R_ak_zug=700.0)
-            t.schicht("Kies", d=20.0)
+            pfahlschicht(p, t, "Kies", d=20.0)
             t.kombination("K", N_Ed=100.0)
             with self.subTest(grundlage=grundlage):
                 _, loesung, aussen, _ = rechnen(p)
@@ -227,7 +228,7 @@ class TestFaktorenDerNorm(unittest.TestCase):
 
     def test_eta_i_ueber_0_8_mit_hinweis_hoechstens_0_9(self):
         p, t = projekt(eta_i=0.9)
-        t.schicht("Kies", d=20.0)
+        pfahlschicht(p, t, "Kies", d=20.0)
         t.kombination("K", N_Ed=100.0)
         _, loesung, _, innen = rechnen(p)
         self.assertAlmostEqual(innen.R_id, 0.9 * innen.R_mat)
@@ -244,7 +245,7 @@ class TestInnererWiderstand(unittest.TestCase):
         Stahl mit 2 ‰ · E_s; auf Zug nur der Stahl, mit f_yd.
         """
         p, t = projekt()
-        t.schicht("Kies", d=20.0)
+        pfahlschicht(p, t, "Kies", d=20.0)
         t.kombination("K", N_Ed=100.0)
         _, _, _, innen = rechnen(p)
         A_c = math.pi * 900.0 ** 2 / 4.0
@@ -301,7 +302,7 @@ class TestEintrag(unittest.TestCase):
         p.fluessigkeit()
         beton, stahl = p.beton("C30/37").kennung, p.stahl("B500B").kennung
         t = p.pfahl("P", stahl=stahl, beton=beton)
-        t.schicht("Kies", d=20.0)
+        pfahlschicht(p, t, "Kies", d=20.0)
         t.kombination("K", N_Ed=100.0)
         _, _, aussen, _ = rechnen(p)
         self.assertAlmostEqual(aussen.q_b / 1e3, 2000.0)
@@ -318,7 +319,7 @@ class TestEintrag(unittest.TestCase):
 
     def test_ohne_kombination_kein_nachweis(self):
         p, t = projekt()
-        t.schicht("Kies", d=20.0)
+        pfahlschicht(p, t, "Kies", d=20.0)
         aufbau = p.aufbauen()
         self.assertEqual(aufbau.feld("pfahl_aussen"), {})
         self.assertEqual(aufbau.feld("pfahl_innen"), {})
@@ -329,9 +330,11 @@ class TestEintrag(unittest.TestCase):
 
     def test_unmoegliche_zahlen_vor_dem_rechnen(self):
         faelle = {
-            "muss grösser sein als die des Wassers": ({}, {"gamma": 10.0}),
-            "drainiert braucht φ'_k über null": ({}, {"phi_k": 0.0}),
-            "undrainiert braucht s_u,k über null": ({}, {"verhalten": "undrainiert", "s_u": 0.0}),
+            "der Boden «BO1» ist gesättigt mit γ_g = 10 kN/m³ nicht schwerer als das Wasser":
+                ({}, {"gamma": 10.0}),
+            "der Boden «BO1» hat keinen Reibungswinkel φ'_k": ({}, {"phi_k": 0.0}),
+            "der Boden «BO1» hat keine undrainierte Scherfestigkeit s_u,k":
+                ({}, {"verhalten": "undrainiert", "s_u": 0.0}),
             "die Stäbe haben keinen Platz": ({"D": 150.0}, {}),
             "berühren sich": ({"n": 120}, {}),
             "muss im Verpresskörper liegen": ({"art": "mikropfahl", "D": 100.0}, {}),
@@ -343,7 +346,7 @@ class TestEintrag(unittest.TestCase):
         for satz, (felder, schicht) in faelle.items():
             p, t = projekt(**felder)
             if schicht is not None:
-                t.schicht("Kies", **{"d": 20.0, **schicht})
+                pfahlschicht(p, t, "Kies", **{"d": 20.0, **schicht})
             t.kombination("K", N_Ed=100.0)
             with self.subTest(satz=satz):
                 self.assertIn(satz, meldung(p))
@@ -362,7 +365,7 @@ class TestEintrag(unittest.TestCase):
         for satz, (felder, schicht) in faelle.items():
             p, t = projekt(**felder)
             if schicht is not None:
-                t.schicht("Kies", **{"d": 20.0, **schicht})
+                pfahlschicht(p, t, "Kies", **{"d": 20.0, **schicht})
             t.kombination("K", N_Ed=100.0)
             with self.subTest(satz=satz):
                 aufbau = p.aufbauen()
@@ -373,7 +376,7 @@ class TestEintrag(unittest.TestCase):
 
     def test_kombinationen_eindeutig(self):
         p, t = projekt()
-        t.schicht("Kies", d=20.0)
+        pfahlschicht(p, t, "Kies", d=20.0)
         t.kombination("A", N_Ed=100.0)
         t.kombination("A", N_Ed=200.0)
         self.assertIn("«A» ist als Kombination schon vergeben", meldung(p))
@@ -381,7 +384,7 @@ class TestEintrag(unittest.TestCase):
     def test_ein_wort_das_es_nicht_gibt(self):
         p, t = projekt()
         with self.assertRaises(ProjektFehler) as fehler:
-            t.schicht("Kies", verhalten="teilweise")
+            pfahlschicht(p, t, "Kies", verhalten="teilweise")
         self.assertIn("'teilweise' gibt es als 'verhalten' nicht", str(fehler.exception))
 
 
@@ -449,14 +452,14 @@ class TestWasDieOberflaecheSieht(unittest.TestCase):
         zeilen = ["".join(z.get("text") or z["mathe"] for z in zeile) for zeile in s["legende"]]
         self.assertTrue(zeilen[0].startswith("Mantel R_{s,k}"))
         self.assertTrue(zeilen[1].startswith("Auf Druck R_{a,d}"))
-        self.assertEqual(zeilen[2], r"Quer, in «Tragsicherheit» R_{tr,d} = 339\,\mathrm{kN} "
+        self.assertEqual(zeilen[2], r"Quer, in «Tragsicherheit» R_{tr,d} = 330\,\mathrm{kN} "
                                     "(Gelenk im Pfahl).")
         self.assertTrue(zeilen[3].startswith("Massgebend: Äusserer Pfahlwiderstand, "
                                              "Tragsicherheit – erfüllt"))
 
     def test_ohne_kombination_nur_der_pfahl(self):
         p, t = projekt()
-        t.schicht("Kies", d=20.0)
+        pfahlschicht(p, t, "Kies", d=20.0)
         s = dienst.rechnen({"projekt": p.als_dict()})["zeichendaten"]["t1"]
         self.assertEqual((s["stuecke"], s["q_b"]), ([], None))
         # Den Querschnitt gibt es auch ohne Kombination: er braucht keinen Nachweis.
@@ -477,14 +480,14 @@ class TestWasDieOberflaecheSieht(unittest.TestCase):
         """Rohr 88.9 × 8, Δt = 1 mm: gezeichnet das Rohr, gestrichelt 86.9 mm wie im Nachweis."""
         p, t = projekt(art="mikropfahl", D=200.0, grundlage="statisch", d_a=88.9, t_r=8.0,
                        dt=1.0)
-        t.schicht("Kies", d=20.0)
+        pfahlschicht(p, t, "Kies", d=20.0)
         q = dienst.rechnen({"projekt": p.als_dict()})["zeichendaten"]["t1"]["querschnitt"]
         self.assertEqual((q["art"], q["D"], q["t"], q["dt"]), ("mikropfahl", 200.0, 8.0, 1.0))
         self.assertAlmostEqual(q["d_a"], 88.9, places=6)
         self.assertAlmostEqual(q["d_rest"], 86.9, places=6)
         stab, s = projekt(art="mikropfahl", D=150.0, grundlage="statisch", tragglied="stab",
                           d_a=40.0, dt=2.0)
-        s.schicht("Kies", d=20.0)
+        pfahlschicht(stab, s, "Kies", d=20.0)
         q = dienst.rechnen({"projekt": stab.als_dict()})["zeichendaten"]["t1"]["querschnitt"]
         self.assertEqual((q["t"], q["d_rest"]), (None, 36.0))
 

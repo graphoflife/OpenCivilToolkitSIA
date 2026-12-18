@@ -1,5 +1,5 @@
 ---
-erzeugt: 7d0a9e6d6c68
+erzeugt: 6241a066ba20
 art: modul
 tags: [modul]
 ---
@@ -67,6 +67,7 @@ erste, den es unter `namen` noch nicht gibt, in `sprache`.
 ## Gebraucht von
 
 - [[opencivil.mcp.sitzung]]
+- [[opencivil.projekt.boden]]
 - [[opencivil.projekt.erdbeben]]
 - [[opencivil.projekt.faelle]]
 - [[opencivil.projekt.grundbruch]]

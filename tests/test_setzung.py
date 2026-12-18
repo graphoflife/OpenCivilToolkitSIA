@@ -19,12 +19,20 @@ from opencivil.web.katalogdaten import katalog
 from tests.unfertig import meldung
 
 
+def schicht(p, s, name, *, d, **moduln):
+    """
+    Eine Schicht der Setzung ``s`` auf einem eigenen Boden mit diesen M_E-Werten
+    -- bis 2026-12-18 standen sie an der Schicht.
+    """
+    return s.schicht(name, d=d, boden=p.eigener_boden(name=name, **moduln).kennung)
+
+
 def rechnen(schichten=(("Ton", 4.0, 10.0, 30.0),), **felder):
     """Eine Setzung mit diesen Schichten -- je Name, d in m, M_E und M'_E in MN/m²."""
     p = Projekt(name="Probe")
     s = p.setzung("F", **{"B": 2.0, "L": 3.0, "q_E": 100.0, **felder})
     for name, d, M_E, M_E_strich in schichten:
-        s.schicht(name, d=d, M_E=M_E, M_E_strich=M_E_strich)
+        schicht(p, s, name, d=d, M_E=M_E, M_E_strich=M_E_strich)
     aufbau = p.aufbauen()
     loesung = aufbau.werk.loese(*aufbau.alle_nachweisziele())
     nachweis = aufbau.feld("setzung")["w1"]
@@ -231,7 +239,7 @@ class TestEingaben(unittest.TestCase):
         self.assertEqual((neu.q_W, neu.q_E), (0.0, 0.0))
 
     def test_unmoegliche_zahlen_vor_dem_rechnen(self):
-        for felder, schicht, satz in (
+        for felder, angaben, satz in (
                 ({"B": 0.0}, {}, "Breite B muss grösser als null sein"),
                 ({"q_W": -10.0}, {}, "q_W kann nicht negativ sein"),
                 ({"s_zul": 0.0}, {}, "s_zul muss grösser als null sein"),
@@ -239,10 +247,10 @@ class TestEingaben(unittest.TestCase):
                 ({}, {"d": 0.0}, "Dicke d muss grösser als null sein"),
                 ({}, {"M_E": 0.0}, "M_E muss grösser als null sein"),
                 ({}, {"M_E_strich": -1.0}, "M'_E muss grösser als null sein")):
-            with self.subTest(felder=felder, schicht=schicht):
+            with self.subTest(felder=felder, schicht=angaben):
                 p = Projekt(name="Probe")
                 s = p.setzung("F", **felder)
-                s.schicht("Ton", **{"d": 2.0, "M_E": 10.0, "M_E_strich": 30.0, **schicht})
+                schicht(p, s, "Ton", **{"d": 2.0, "M_E": 10.0, "M_E_strich": 30.0, **angaben})
                 self.assertIn(satz, meldung(p))
 
     def test_eine_steifigkeit_die_es_nicht_gibt(self):
@@ -253,10 +261,11 @@ class TestEingaben(unittest.TestCase):
     def test_datei_hin_und_zurueck(self):
         p = Projekt(name="Probe")
         s = p.setzung("F", B=2.0, L=3.0, q_W=20.0, q_E=80.0, steifigkeit="schlaff")
-        s.schicht("Ton", d=4.0, M_E=10.0, M_E_strich=30.0)
+        schicht(p, s, "Ton", d=4.0, M_E=10.0, M_E_strich=30.0)
         wieder = Projekt.aus_dict(p.als_dict())
         self.assertEqual(wieder.als_dict(), p.als_dict())
-        self.assertEqual(wieder.setzungen[0].schichten[0].M_E_strich, 30.0)
+        self.assertEqual(wieder.setzungen[0].schichten[0].boden, "bo1")
+        self.assertEqual(wieder.materialien[0].abweichungen["M_E_strich"], 30.0)
 
 
 class TestWasDieOberflaecheSieht(unittest.TestCase):
@@ -268,7 +277,8 @@ class TestWasDieOberflaecheSieht(unittest.TestCase):
     def test_katalog(self):
         k = katalog()
         self.assertEqual(Projekt.neu().eintrag_anlegen("setzungen").schichten[0].name, "Schicht 1")
-        self.assertEqual(k["felder"]["schicht"]["M_E"]["einheit"], "MN/m²")
+        self.assertEqual(k["felder"]["schicht"]["d"]["einheit"], "m")
+        self.assertNotIn("M_E", k["felder"]["schicht"])
         self.assertEqual(k["felder"]["setzung"]["q_W"]["einheit"], "kN/m²")
         self.assertEqual([s["wert"] for s in k["setzung"]["steifigkeiten"]], ["starr", "schlaff"])
 

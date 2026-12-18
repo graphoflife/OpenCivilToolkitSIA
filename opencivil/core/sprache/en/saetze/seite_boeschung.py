@@ -61,7 +61,7 @@ SAETZE: Dict[str, str] = {
         "gerechnet wird nur der Zustand danach"):
         (
             "the level after a rapid drawdown, likewise from [Rand:sg] to [Rand:sg] and nowhere "
-            "higher than the [Grundwasser:sg]: the free water drops to there, in the soil it does "
+            "higher than the [Grundwasser:sg]: the free water drops to there, in the [Boden:sg] it does "
             "not follow as quickly – the pore water pressure there applies from the terrain, at "
             "most from the [Grundwasserspiegel:sg]; only the state afterwards is calculated"),
     "der Spiegel, ebenso von Rand zu Rand": "the level, likewise from [Rand:sg] to [Rand:sg]",
@@ -79,7 +79,7 @@ SAETZE: Dict[str, str] = {
         "unter dem Gelände liegt – sein Gleitkörper ist der Boden zwischen ihm und dem Gelände"):
         (
             "a click sets its centre, the sidebar gives the radius r; the circle counts where it "
-            "lies below the terrain – its [Gleitkörper:sg] is the soil between it and the terrain"),
+            "lies below the terrain – its [Gleitkörper:sg] is the [Boden:sg] between it and the terrain"),
     (
         "ein Kreis, der ausschliesst, wird nicht nachgewiesen: jeder Gleitkörper, der zur Hälfte "
         "oder mehr in seinem liegt, fällt aus der Suche – so steht der nächste ungünstigste da; "
@@ -122,7 +122,7 @@ SAETZE: Dict[str, str] = {
         (
             "a segment from one end to the other: it acts vertically on the terrain between the x "
             "of its ends, uniform per m² of [Grundriss:sg] – permanent, it counts 1.0 times like "
-            "the weight of the soil, variable γ_Q times"),
+            "the weight of the [Boden:sg], variable γ_Q times"),
     (
         "etwa ein Baugrubenabschluss, als Strecke von Knoten zu Knoten, ihr oberes Ende ist ihr "
         "Kopf; kreuzt eine Gleitfläche sie, hält ihr Teil darunter als Dübel – gerechnet aus dem "
@@ -229,7 +229,7 @@ SAETZE: Dict[str, str] = {
         (
             "from the circle the search found, the tool moves to a polyline through the same ends "
             "and 6 points on its arc and shifts these as long as the polyline stays curved "
-            "downwards and F per Janbu decreases – in layered soil SIA 267, 14.4.3.4 does not "
+            "downwards and F per Janbu decreases – in layered [Boden:sg] SIA 267, 14.4.3.4 does not "
             "accept circles alone; the polyline appears as a [Nachweis:sg] of its own"),
     (
         "vom ungünstigsten Kreis des Rasters aus verschiebt das Werkzeug Mittelpunkt und Radius "

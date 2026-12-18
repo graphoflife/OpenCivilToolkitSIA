@@ -1,6 +1,6 @@
 # Beispiel
 
-192 calculations carried out, 309 values determined.
+217 calculations carried out, 334 values determined.
 
 ## Derivation
 
@@ -158,6 +158,140 @@ $$
 
 $$
 \gamma_{fl} = \rho_{fl} \cdot g = 1000\,\mathrm{kg}/\mathrm{m}^{3} \cdot 10\,\mathrm{m}/\mathrm{s}^{2} = 10\,\mathrm{kN}/\mathrm{m}^{3}
+$$
+
+### Soil: Fill
+
+**Volume load above the groundwater, moist** *(SIA 267:2013, 5.3.2.2, table 1)*
+
+$$
+\gamma_{\text{Auffüllung}} = 19\,\mathrm{kN}/\mathrm{m}^{3}
+$$
+
+**Volume load below the groundwater, saturated** *(SIA 267:2013, 5.3.2.2, table 1)*
+
+$$
+\gamma_{g,\text{Auffüllung}} = 20\,\mathrm{kN}/\mathrm{m}^{3}
+$$
+
+**Angle of internal friction, characteristic** *(SIA 267:2013, 1.2.1)*
+
+$$
+\varphi'_{k,\text{Auffüllung}} = 30{}^{\circ}
+$$
+
+**Cohesion, characteristic** *(SIA 267:2013, 1.2.1)*
+
+$$
+c'_{k,\text{Auffüllung}} = 0\,\mathrm{kPa}
+$$
+
+**Stiffness modulus, characteristic** *(SIA 267:2013, 1.2.1)*
+
+$$
+E_{s,k,\text{Auffüllung}} = 10\,\mathrm{MN}/\mathrm{m}^{2}
+$$
+
+### Soil: Gravel, sandy
+
+**Angle of internal friction, characteristic** *(SIA 267:2013, 1.2.1)*
+
+$$
+\varphi'_{k,\text{Kies, sandig}} = 32{}^{\circ}
+$$
+
+**Cohesion, characteristic** *(SIA 267:2013, 1.2.1)*
+
+$$
+c'_{k,\text{Kies, sandig}} = 0\,\mathrm{kPa}
+$$
+
+**Volume load above the groundwater, moist** *(SIA 267:2013, 5.3.2.2, table 1)*
+
+$$
+\gamma_{\text{Kies, sandig}} = 21\,\mathrm{kN}/\mathrm{m}^{3}
+$$
+
+**Volume load below the groundwater, saturated** *(SIA 267:2013, 5.3.2.2, table 1)*
+
+$$
+\gamma_{g,\text{Kies, sandig}} = 22\,\mathrm{kN}/\mathrm{m}^{3}
+$$
+
+**Modulus of compressibility, first loading** *(ch. 5.3, 8.5; SIA 267:2013, 5.3.2.8)*
+
+$$
+M_{E,\text{Kies, sandig}} = 60\,\mathrm{MN}/\mathrm{m}^{2}
+$$
+
+**Modulus of compressibility, reloading** *(ch. 5.3, 8.5; SIA 267:2013, 5.3.2.8)*
+
+$$
+M'_{E,\text{Kies, sandig}} = 180\,\mathrm{MN}/\mathrm{m}^{2}
+$$
+
+**Stiffness modulus, characteristic** *(SIA 267:2013, 1.2.1)*
+
+$$
+E_{s,k,\text{Kies, sandig}} = 60\,\mathrm{MN}/\mathrm{m}^{2}
+$$
+
+### Soil: Silt, clayey
+
+**Modulus of compressibility, first loading** *(ch. 5.3, 8.5; SIA 267:2013, 5.3.2.8)*
+
+$$
+M_{E,\text{Silt, tonig}} = 15\,\mathrm{MN}/\mathrm{m}^{2}
+$$
+
+**Modulus of compressibility, reloading** *(ch. 5.3, 8.5; SIA 267:2013, 5.3.2.8)*
+
+$$
+M'_{E,\text{Silt, tonig}} = 45\,\mathrm{MN}/\mathrm{m}^{2}
+$$
+
+### Soil: Moraine
+
+**Modulus of compressibility, first loading** *(ch. 5.3, 8.5; SIA 267:2013, 5.3.2.8)*
+
+$$
+M_{E,\text{Moräne}} = 100\,\mathrm{MN}/\mathrm{m}^{2}
+$$
+
+**Modulus of compressibility, reloading** *(ch. 5.3, 8.5; SIA 267:2013, 5.3.2.8)*
+
+$$
+M'_{E,\text{Moräne}} = 250\,\mathrm{MN}/\mathrm{m}^{2}
+$$
+
+**Volume load above the groundwater, moist** *(SIA 267:2013, 5.3.2.2, table 1)*
+
+$$
+\gamma_{\text{Moräne}} = 22\,\mathrm{kN}/\mathrm{m}^{3}
+$$
+
+**Volume load below the groundwater, saturated** *(SIA 267:2013, 5.3.2.2, table 1)*
+
+$$
+\gamma_{g,\text{Moräne}} = 23\,\mathrm{kN}/\mathrm{m}^{3}
+$$
+
+**Angle of internal friction, characteristic** *(SIA 267:2013, 1.2.1)*
+
+$$
+\varphi'_{k,\text{Moräne}} = 36{}^{\circ}
+$$
+
+**Cohesion, characteristic** *(SIA 267:2013, 1.2.1)*
+
+$$
+c'_{k,\text{Moräne}} = 5\,\mathrm{kPa}
+$$
+
+**Stiffness modulus, characteristic** *(SIA 267:2013, 1.2.1)*
+
+$$
+E_{s,k,\text{Moräne}} = 120\,\mathrm{MN}/\mathrm{m}^{2}
 $$
 
 ### Analysis of slab: Decke über EG
@@ -1977,7 +2111,7 @@ Largest deflection relative to the chord of a member: L2, w = 2.29 mm at x = 3.0
 
 ### Bearing capacity failure: Fundament Stütze
 
-**Angle of internal friction, characteristic**
+**Angle of internal friction, characteristic, “Gravel, sandy”**
 
 $$
 \varphi'_k = 32{}^{\circ}
@@ -1995,7 +2129,7 @@ $$
 \varphi_{eff} = \arctan\left(\frac{\tan \varphi'_k}{\gamma_{\varphi}}\right) = \arctan\left(\frac{\tan 32{}^{\circ}}{1.2}\right) = 27.51{}^{\circ}
 $$
 
-**Cohesion, characteristic**
+**Cohesion, characteristic, “Gravel, sandy”**
 
 $$
 c'_k = 0\,\mathrm{kPa}
@@ -2013,10 +2147,16 @@ $$
 c_{eff} = \frac{c'_k}{\gamma_c} = \frac{0\,\mathrm{kPa}}{1.5} = 0\,\mathrm{kPa}
 $$
 
-**Volume load of the soil, without partial factor** *(SIA 267:2013, 5.3.2.2, table 1)*
+**Volume load of the soil, without partial factor, “Gravel, sandy”** *(SIA 267:2013, 5.3.2.2, table 1)*
 
 $$
 \gamma = 21\,\mathrm{kN}/\mathrm{m}^{3}
+$$
+
+**Volume load of the soil below the groundwater, saturated, “Gravel, sandy”** *(SIA 267:2013, 5.3.2.2, table 1)*
+
+$$
+\gamma_g = 22\,\mathrm{kN}/\mathrm{m}^{3}
 $$
 
 **Volume load of the groundwater, “Water”**
@@ -2028,7 +2168,7 @@ $$
 **Volume load of the soil under buoyancy**
 
 $$
-\gamma' = \gamma - \gamma_w = 21\,\mathrm{kN}/\mathrm{m}^{3} - 10\,\mathrm{kN}/\mathrm{m}^{3} = 11\,\mathrm{kN}/\mathrm{m}^{3}
+\gamma' = \gamma_g - \gamma_w = 22\,\mathrm{kN}/\mathrm{m}^{3} - 10\,\mathrm{kN}/\mathrm{m}^{3} = 12\,\mathrm{kN}/\mathrm{m}^{3}
 $$
 
 **Permanent surcharge beside the foundation** *(ch. 9.2.5)*
@@ -2383,13 +2523,13 @@ $$
 d_{1} = 2\,\mathrm{m}
 $$
 
-**M\_E value of Layer 1, first loading** *(ch. 5.3, 8.5; SIA 267:2013, 5.3.2.8)*
+**M\_E value of Layer 1, first loading, “Gravel, sandy”** *(ch. 5.3, 8.5; SIA 267:2013, 5.3.2.8)*
 
 $$
 M_{E,1} = 60\,\mathrm{MN}/\mathrm{m}^{2}
 $$
 
-**M\_E value of Layer 1, reloading** *(ch. 5.3, 8.5; SIA 267:2013, 5.3.2.8)*
+**M\_E value of Layer 1, reloading, “Gravel, sandy”** *(ch. 5.3, 8.5; SIA 267:2013, 5.3.2.8)*
 
 $$
 M'_{E,1} = 180\,\mathrm{MN}/\mathrm{m}^{2}
@@ -2401,13 +2541,13 @@ $$
 d_{2} = 3\,\mathrm{m}
 $$
 
-**M\_E value of Layer 2, first loading** *(ch. 5.3, 8.5; SIA 267:2013, 5.3.2.8)*
+**M\_E value of Layer 2, first loading, “Silt, clayey”** *(ch. 5.3, 8.5; SIA 267:2013, 5.3.2.8)*
 
 $$
 M_{E,2} = 15\,\mathrm{MN}/\mathrm{m}^{2}
 $$
 
-**M\_E value of Layer 2, reloading** *(ch. 5.3, 8.5; SIA 267:2013, 5.3.2.8)*
+**M\_E value of Layer 2, reloading, “Silt, clayey”** *(ch. 5.3, 8.5; SIA 267:2013, 5.3.2.8)*
 
 $$
 M'_{E,2} = 45\,\mathrm{MN}/\mathrm{m}^{2}
@@ -2419,13 +2559,13 @@ $$
 d_{3} = 4\,\mathrm{m}
 $$
 
-**M\_E value of Layer 3, first loading** *(ch. 5.3, 8.5; SIA 267:2013, 5.3.2.8)*
+**M\_E value of Layer 3, first loading, “Moraine”** *(ch. 5.3, 8.5; SIA 267:2013, 5.3.2.8)*
 
 $$
 M_{E,3} = 100\,\mathrm{MN}/\mathrm{m}^{2}
 $$
 
-**M\_E value of Layer 3, reloading** *(ch. 5.3, 8.5; SIA 267:2013, 5.3.2.8)*
+**M\_E value of Layer 3, reloading, “Moraine”** *(ch. 5.3, 8.5; SIA 267:2013, 5.3.2.8)*
 
 $$
 M'_{E,3} = 250\,\mathrm{MN}/\mathrm{m}^{2}
@@ -2469,32 +2609,32 @@ Each layer in sublayers of equal thickness of at most Δz\_max = 0.5 m; J at the
 
 | Layer | $z_o\ [\mathrm{m}]$ | $z_u\ [\mathrm{m}]$ | $J_o$ | $J_u$ | $\bar{J}$ | $\Delta s_W\ [\mathrm{mm}]$ | $\Delta s_E\ [\mathrm{mm}]$ |
 | :--- | ---: | ---: | ---: | ---: | ---: | ---: | ---: |
-| Kies, sandig | $0.00$ | $0.50$ | $1.000$ | $0.654$ | $0.827$ | $0.06$ | $1.35$ |
-| Kies, sandig | $0.50$ | $1.00$ | $0.654$ | $0.438$ | $0.546$ | $0.04$ | $0.89$ |
-| Kies, sandig | $1.00$ | $1.50$ | $0.438$ | $0.332$ | $0.385$ | $0.03$ | $0.63$ |
-| Kies, sandig | $1.50$ | $2.00$ | $0.332$ | $0.260$ | $0.296$ | $0.02$ | $0.48$ |
-| Silt, tonig | $2.00$ | $2.50$ | $0.260$ | $0.206$ | $0.233$ | $0.06$ | $1.52$ |
-| Silt, tonig | $2.50$ | $3.00$ | $0.206$ | $0.166$ | $0.186$ | $0.05$ | $1.22$ |
-| Silt, tonig | $3.00$ | $3.50$ | $0.166$ | $0.135$ | $0.150$ | $0.04$ | $0.98$ |
-| Silt, tonig | $3.50$ | $4.00$ | $0.135$ | $0.111$ | $0.123$ | $0.03$ | $0.80$ |
-| Silt, tonig | $4.00$ | $4.50$ | $0.111$ | $0.093$ | $0.102$ | $0.03$ | $0.67$ |
-| Silt, tonig | $4.50$ | $5.00$ | $0.093$ | $0.078$ | $0.085$ | $0.02$ | $0.56$ |
-| Moräne | $5.00$ | $5.50$ | $0.078$ | $0.067$ | $0.072$ | $0.00$ | $0.07$ |
-| Moräne | $5.50$ | $6.00$ | $0.067$ | $0.057$ | $0.062$ | $0.00$ | $0.06$ |
-| Moräne | $6.00$ | $6.50$ | $0.057$ | $0.050$ | $0.054$ | $0.00$ | $0.05$ |
-| Moräne | $6.50$ | $7.00$ | $0.050$ | $0.044$ | $0.047$ | $0.00$ | $0.05$ |
-| Moräne | $7.00$ | $7.50$ | $0.044$ | $0.039$ | $0.041$ | $0.00$ | $0.04$ |
-| Moräne | $7.50$ | $8.00$ | $0.039$ | $0.034$ | $0.036$ | $0.00$ | $0.04$ |
-| Moräne | $8.00$ | $8.50$ | $0.034$ | $0.031$ | $0.032$ | $0.00$ | $0.03$ |
-| Moräne | $8.50$ | $9.00$ | $0.031$ | $0.028$ | $0.029$ | $0.00$ | $0.03$ |
+| Gravel, sandy | $0.00$ | $0.50$ | $1.000$ | $0.654$ | $0.827$ | $0.06$ | $1.35$ |
+| Gravel, sandy | $0.50$ | $1.00$ | $0.654$ | $0.438$ | $0.546$ | $0.04$ | $0.89$ |
+| Gravel, sandy | $1.00$ | $1.50$ | $0.438$ | $0.332$ | $0.385$ | $0.03$ | $0.63$ |
+| Gravel, sandy | $1.50$ | $2.00$ | $0.332$ | $0.260$ | $0.296$ | $0.02$ | $0.48$ |
+| Silt, clayey | $2.00$ | $2.50$ | $0.260$ | $0.206$ | $0.233$ | $0.06$ | $1.52$ |
+| Silt, clayey | $2.50$ | $3.00$ | $0.206$ | $0.166$ | $0.186$ | $0.05$ | $1.22$ |
+| Silt, clayey | $3.00$ | $3.50$ | $0.166$ | $0.135$ | $0.150$ | $0.04$ | $0.98$ |
+| Silt, clayey | $3.50$ | $4.00$ | $0.135$ | $0.111$ | $0.123$ | $0.03$ | $0.80$ |
+| Silt, clayey | $4.00$ | $4.50$ | $0.111$ | $0.093$ | $0.102$ | $0.03$ | $0.67$ |
+| Silt, clayey | $4.50$ | $5.00$ | $0.093$ | $0.078$ | $0.085$ | $0.02$ | $0.56$ |
+| Moraine | $5.00$ | $5.50$ | $0.078$ | $0.067$ | $0.072$ | $0.00$ | $0.07$ |
+| Moraine | $5.50$ | $6.00$ | $0.067$ | $0.057$ | $0.062$ | $0.00$ | $0.06$ |
+| Moraine | $6.00$ | $6.50$ | $0.057$ | $0.050$ | $0.054$ | $0.00$ | $0.05$ |
+| Moraine | $6.50$ | $7.00$ | $0.050$ | $0.044$ | $0.047$ | $0.00$ | $0.05$ |
+| Moraine | $7.00$ | $7.50$ | $0.044$ | $0.039$ | $0.041$ | $0.00$ | $0.04$ |
+| Moraine | $7.50$ | $8.00$ | $0.039$ | $0.034$ | $0.036$ | $0.00$ | $0.04$ |
+| Moraine | $8.00$ | $8.50$ | $0.034$ | $0.031$ | $0.032$ | $0.00$ | $0.03$ |
+| Moraine | $8.50$ | $9.00$ | $0.031$ | $0.028$ | $0.029$ | $0.00$ | $0.03$ |
 
 **Settlement per layer**
 
 | Layer | $z_o\ [\mathrm{m}]$ | $z_u\ [\mathrm{m}]$ | $M'_E\ [\mathrm{MN}/\mathrm{m}^{2}]$ | $M_E\ [\mathrm{MN}/\mathrm{m}^{2}]$ | $s_W\ [\mathrm{mm}]$ | $s_E\ [\mathrm{mm}]$ | $s\ [\mathrm{mm}]$ |
 | :--- | ---: | ---: | ---: | ---: | ---: | ---: | ---: |
-| Kies, sandig | $0.00$ | $2.00$ | $180.0$ | $60.0$ | $0.14$ | $3.36$ | $3.49$ |
-| Silt, tonig | $2.00$ | $5.00$ | $45.0$ | $15.0$ | $0.23$ | $5.75$ | $5.98$ |
-| Moräne | $5.00$ | $9.00$ | $250.0$ | $100.0$ | $0.02$ | $0.37$ | $0.38$ |
+| Gravel, sandy | $0.00$ | $2.00$ | $180.0$ | $60.0$ | $0.14$ | $3.36$ | $3.49$ |
+| Silt, clayey | $2.00$ | $5.00$ | $45.0$ | $15.0$ | $0.23$ | $5.75$ | $5.98$ |
+| Moraine | $5.00$ | $9.00$ | $250.0$ | $100.0$ | $0.02$ | $0.37$ | $0.38$ |
 
 At the bottom of the lowest layer, z = 9.00 m below the foundation base, J = 0.028 of the contact pressure still arrives; below that, the ground is taken as incompressible (ch. 8.4).
 
@@ -2568,22 +2708,34 @@ $$
 d_{1} = 2\,\mathrm{m}
 $$
 
-**Volume load of Layer 1**
+**Volume load of Layer 1 above the groundwater, “Fill”**
 
 $$
 \gamma_{1} = 19\,\mathrm{kN}/\mathrm{m}^{3}
 $$
 
-**Angle of internal friction of Layer 1, characteristic**
+**Volume load of Layer 1 below the groundwater, “Fill”**
+
+$$
+\gamma_{g,1} = 20\,\mathrm{kN}/\mathrm{m}^{3}
+$$
+
+**Angle of internal friction of Layer 1, characteristic, “Fill”**
 
 $$
 \varphi'_{k,1} = 30{}^{\circ}
 $$
 
-**Cohesion of Layer 1, characteristic**
+**Cohesion of Layer 1, characteristic, “Fill”**
 
 $$
 c'_{k,1} = 0\,\mathrm{kPa}
+$$
+
+**Stiffness modulus of Layer 1, characteristic, “Fill”**
+
+$$
+E_{s,k,1} = 10\,\mathrm{MN}/\mathrm{m}^{2}
 $$
 
 **Shaft friction in Layer 1, characteristic**
@@ -2592,34 +2744,40 @@ $$
 q_{s,k,1} = 0\,\mathrm{kPa}
 $$
 
-**Deformation modulus of Layer 1, characteristic**
-
-$$
-E_{s,k,1} = 10\,\mathrm{MN}/\mathrm{m}^{2}
-$$
-
 **Thickness of Layer 2**
 
 $$
 d_{2} = 6\,\mathrm{m}
 $$
 
-**Volume load of Layer 2**
+**Volume load of Layer 2 above the groundwater, “Gravel, sandy”**
 
 $$
 \gamma_{2} = 21\,\mathrm{kN}/\mathrm{m}^{3}
 $$
 
-**Angle of internal friction of Layer 2, characteristic**
+**Volume load of Layer 2 below the groundwater, “Gravel, sandy”**
 
 $$
-\varphi'_{k,2} = 34{}^{\circ}
+\gamma_{g,2} = 22\,\mathrm{kN}/\mathrm{m}^{3}
 $$
 
-**Cohesion of Layer 2, characteristic**
+**Angle of internal friction of Layer 2, characteristic, “Gravel, sandy”**
+
+$$
+\varphi'_{k,2} = 32{}^{\circ}
+$$
+
+**Cohesion of Layer 2, characteristic, “Gravel, sandy”**
 
 $$
 c'_{k,2} = 0\,\mathrm{kPa}
+$$
+
+**Stiffness modulus of Layer 2, characteristic, “Gravel, sandy”**
+
+$$
+E_{s,k,2} = 60\,\mathrm{MN}/\mathrm{m}^{2}
 $$
 
 **Earth pressure coefficient at the shaft in Layer 2** *(ch. 12.5)*
@@ -2634,34 +2792,40 @@ $$
 k_{\delta,2} = 1
 $$
 
-**Deformation modulus of Layer 2, characteristic**
-
-$$
-E_{s,k,2} = 60\,\mathrm{MN}/\mathrm{m}^{2}
-$$
-
 **Thickness of Layer 3**
 
 $$
 d_{3} = 15\,\mathrm{m}
 $$
 
-**Volume load of Layer 3**
+**Volume load of Layer 3 above the groundwater, “Moraine”**
 
 $$
 \gamma_{3} = 22\,\mathrm{kN}/\mathrm{m}^{3}
 $$
 
-**Angle of internal friction of Layer 3, characteristic**
+**Volume load of Layer 3 below the groundwater, “Moraine”**
+
+$$
+\gamma_{g,3} = 23\,\mathrm{kN}/\mathrm{m}^{3}
+$$
+
+**Angle of internal friction of Layer 3, characteristic, “Moraine”**
 
 $$
 \varphi'_{k,3} = 36{}^{\circ}
 $$
 
-**Cohesion of Layer 3, characteristic**
+**Cohesion of Layer 3, characteristic, “Moraine”**
 
 $$
 c'_{k,3} = 5\,\mathrm{kPa}
+$$
+
+**Stiffness modulus of Layer 3, characteristic, “Moraine”**
+
+$$
+E_{s,k,3} = 120\,\mathrm{MN}/\mathrm{m}^{2}
 $$
 
 **Earth pressure coefficient at the shaft in Layer 3** *(ch. 12.5)*
@@ -2674,12 +2838,6 @@ $$
 
 $$
 k_{\delta,3} = 1
-$$
-
-**Deformation modulus of Layer 3, characteristic**
-
-$$
-E_{s,k,3} = 120\,\mathrm{MN}/\mathrm{m}^{2}
 $$
 
 **Volume load of the groundwater, “Water”**
@@ -2698,7 +2856,7 @@ $$
 U = \pi \cdot D = \pi \cdot 900\,\mathrm{mm} = 2.827\,\mathrm{m}
 $$
 
-**Effective stress from the weight of the soil above** *(ch. 12.5)*
+**Effective stress from the weight of the soil above, per layer with γ above the groundwater and with γ\_g below it** *(ch. 12.5)*
 
 $$
 \sigma'_v(z) = \sum \gamma_i \, t_i - u(z) \qquad u(z) = \gamma_w \cdot \max\left(0;\ z - t_w\right)
@@ -2717,14 +2875,14 @@ The shaft extends from the head at 1.50 m to the toe at 13.50 m below the soil s
 | Layer | $z_o\ [\mathrm{m}]$ | $z_u\ [\mathrm{m}]$ | $h\ [\mathrm{m}]$ | $\sigma'_v\ [\mathrm{kPa}]$ | $q_{s,k}\ [\mathrm{kPa}]$ | $h \cdot q_{s,k}\ [\mathrm{kN/m}]$ |
 | :--- | ---: | ---: | ---: | ---: | ---: | ---: |
 | 1: Auffüllung | $1.50$ | $2.00$ | $0.50$ | – | $0.0$ | $0.0$ |
-| 2: Kies, sandig | $2.00$ | $3.00$ | $1.00$ | $48.5$ | $14.4$ | $14.4$ |
-| 2: Kies, sandig | $3.00$ | $8.00$ | $5.00$ | $86.5$ | $25.7$ | $128.4$ |
-| 3: Moräne | $8.00$ | $13.50$ | $5.50$ | $147.0$ | $43.8$ | $240.8$ |
+| 2: Kies, sandig | $2.00$ | $3.00$ | $1.00$ | $48.5$ | $13.3$ | $13.3$ |
+| 2: Kies, sandig | $3.00$ | $8.00$ | $5.00$ | $89.0$ | $24.5$ | $122.3$ |
+| 3: Moräne | $8.00$ | $13.50$ | $5.50$ | $154.8$ | $46.1$ | $253.5$ |
 
 **Shaft resistance** *(ch. 12.5; SIA 267:2013, 9.4.4.1.1)*
 
 $$
-R_{s,k} = U \cdot \sum h \, q_{s,k} = 2.827\,\mathrm{m} \cdot 383.6\,\mathrm{kN}/\mathrm{m} = 1085\,\mathrm{kN}
+R_{s,k} = U \cdot \sum h \, q_{s,k} = 2.827\,\mathrm{m} \cdot 389.2\,\mathrm{kN}/\mathrm{m} = 1100\,\mathrm{kN}
 $$
 
 #### Toe
@@ -2735,7 +2893,7 @@ $$
 A_b = \frac{\pi \cdot D^{2}}{4} = \frac{\pi \cdot \left(900\,\mathrm{mm}\right)^{2}}{4} = 0.636\,\mathrm{m}^{2}
 $$
 
-The toe stands 13.50 m below the soil surface in layer 3, Moräne; it extends a further 9.50 m down.
+The toe stands 13.50 m below the soil surface in layer 3, Moraine; it extends a further 9.50 m down.
 
 > **Assumption:** The layer below the toe is thick enough that the toe does not punch through it – the prerequisite for the base resistance (ch. 12.5).
 
@@ -2782,7 +2940,7 @@ $$
 **Effective stress at the toe** *(ch. 12.5)*
 
 $$
-\sigma'_{v,F} = \sum \gamma_i \, t_i - u = 180\,\mathrm{kPa}
+\sigma'_{v,F} = \sum \gamma_i \, t_i - u = 190.5\,\mathrm{kPa}
 $$
 
 **Base resistance, drained** *(ch. 12.5, figure 12.4)*
@@ -2790,15 +2948,15 @@ $$
 $$
 \begin{aligned}
   q_{b,k} &= \left(c^{*} \cdot N_c + \sigma'_{v,F} \cdot N_q\right) \cdot X \\
-  &= \left(3.3\,\mathrm{kPa} \cdot 19.32 + 180\,\mathrm{kPa} \cdot 9.6\right) \cdot 2.63 \\
-  &= 4714\,\mathrm{kPa}
+  &= \left(3.3\,\mathrm{kPa} \cdot 19.32 + 190.5\,\mathrm{kPa} \cdot 9.6\right) \cdot 2.63 \\
+  &= 4979\,\mathrm{kPa}
 \end{aligned}
 $$
 
 **Toe resistance** *(ch. 12.5, figure 12.4; SIA 267:2013, 9.4.4.1.1)*
 
 $$
-R_{b,k} = A_b \cdot q_{b,k} = 0.636\,\mathrm{m}^{2} \cdot 4714\,\mathrm{kPa} = 2999\,\mathrm{kN}
+R_{b,k} = A_b \cdot q_{b,k} = 0.636\,\mathrm{m}^{2} \cdot 4979\,\mathrm{kPa} = 3168\,\mathrm{kN}
 $$
 
 #### Characteristic external resistance
@@ -2806,13 +2964,13 @@ $$
 **External resistance in compression, characteristic** *(SIA 267:2013, 9.4.4.1.1, (41); 9.4.4.1.6)*
 
 $$
-R_{a,k} = R_{b,k} + R_{s,k} = 2999\,\mathrm{kN} + 1085\,\mathrm{kN} = 4084\,\mathrm{kN}
+R_{a,k} = R_{b,k} + R_{s,k} = 3168\,\mathrm{kN} + 1100\,\mathrm{kN} = 4268\,\mathrm{kN}
 $$
 
 **External resistance in tension, characteristic: shaft only** *(SIA 267:2013, 9.4.4.1.1)*
 
 $$
-R_{a,k,Z} = R_{s,k} = 1085\,\mathrm{kN}
+R_{a,k,Z} = R_{s,k} = 1100\,\mathrm{kN}
 $$
 
 > **Assumption:** In tension, only the shaft carries, with the same shaft friction as in compression – by default, not looked up. A tension pile must carry the tensile force over its whole length (SIA 267:2013, 9.5.3.4.2).
@@ -2830,7 +2988,7 @@ $$
 **External resistance in compression, design value** *(SIA 267:2013, 9.5.2.2.1, (42))*
 
 $$
-R_{a,d} = \frac{\eta_a \cdot R_{a,k}}{\gamma_{M,a}} = \frac{0.7 \cdot 4084\,\mathrm{kN}}{1.3} = 2199\,\mathrm{kN}
+R_{a,d} = \frac{\eta_a \cdot R_{a,k}}{\gamma_{M,a}} = \frac{0.7 \cdot 4268\,\mathrm{kN}}{1.3} = 2298\,\mathrm{kN}
 $$
 
 #### Design value in tension
@@ -2844,7 +3002,7 @@ $$
 **External resistance in tension, design value** *(SIA 267:2013, 9.5.2.2.1, (42))*
 
 $$
-R_{a,d,Z} = \frac{\eta_a \cdot R_{a,k,Z}}{\gamma_{M,a}} = \frac{0.7 \cdot 1085\,\mathrm{kN}}{1.6} = 475\,\mathrm{kN}
+R_{a,d,Z} = \frac{\eta_a \cdot R_{a,k,Z}}{\gamma_{M,a}} = \frac{0.7 \cdot 1100\,\mathrm{kN}}{1.6} = 481\,\mathrm{kN}
 $$
 
 #### External resistance – Tragsicherheit
@@ -2852,13 +3010,13 @@ $$
 **Action against resistance in compression**
 
 $$
-N_{Ed} = 2000\,\mathrm{kN} \quad \le \quad R_{a,d} = 2199\,\mathrm{kN}
+N_{Ed} = 2000\,\mathrm{kN} \quad \le \quad R_{a,d} = 2298\,\mathrm{kN}
 $$
 
 **Degree of compliance**
 
 $$
-\alpha_{eff,a,\text{Tragsicherheit}} = \frac{R_{a,d}}{N_{Ed}} = \frac{2199\,\mathrm{kN}}{2000\,\mathrm{kN}} = 1.10 \quad \Rightarrow \quad \text{satisfied}
+\alpha_{eff,a,\text{Tragsicherheit}} = \frac{R_{a,d}}{N_{Ed}} = \frac{2298\,\mathrm{kN}}{2000\,\mathrm{kN}} = 1.15 \quad \Rightarrow \quad \text{satisfied}
 $$
 
 **Number of longitudinal bars**
@@ -3236,9 +3394,9 @@ $$
 | Layer | $z_o\ [\mathrm{m}]$ | $z_u\ [\mathrm{m}]$ | $p_{E,k,o}\ [\mathrm{kN/m}]$ | $p_{E,k,u}\ [\mathrm{kN/m}]$ |
 | :--- | ---: | ---: | ---: | ---: |
 | 1: Auffüllung | $1.50$ | $2.00$ | $205$ | $274$ |
-| 2: Kies, sandig | $2.00$ | $3.00$ | $334$ | $518$ |
-| 2: Kies, sandig | $3.00$ | $8.00$ | $518$ | $1002$ |
-| 3: Moräne | $8.00$ | $13.50$ | $1172$ | $1813$ |
+| 2: Kies, sandig | $2.00$ | $3.00$ | $302$ | $470$ |
+| 2: Kies, sandig | $3.00$ | $8.00$ | $470$ | $947$ |
+| 3: Moräne | $8.00$ | $13.50$ | $1221$ | $1914$ |
 
 #### Failures
 
@@ -3279,32 +3437,32 @@ $$
 
 | Failure | $s\ [\mathrm{m}]$ | $H\ [\mathrm{kN}]$ |
 | :--- | ---: | ---: |
-| Rotation of the whole pile | $9.35$ | $3761.5$ |
-| Hinge in the pile | $1.75$ | $677.9$ |
-| Displacement of the whole pile | – | $12555.0$ |
+| Rotation of the whole pile | $9.42$ | $3638.0$ |
+| Hinge in the pile | $1.82$ | $659.9$ |
+| Displacement of the whole pile | – | $12669.0$ |
 
 **The smallest failure: Hinge in the pile** *(SIA 267:2013, 9.4.4.2.2)*
 
 $$
-R_{tr,k} = 677.9\,\mathrm{kN}
+R_{tr,k} = 659.9\,\mathrm{kN}
 $$
 
 **Lateral external resistance, design value** *(SIA 267:2013, 9.5.2.2.1, (42); 9.5.2.3.1, (49))*
 
 $$
-R_{tr,d} = \frac{\eta_{a,tr} \cdot R_{tr,k}}{\gamma_{M,a}} = \frac{0.7 \cdot 677.9\,\mathrm{kN}}{1.4} = 338.9\,\mathrm{kN}
+R_{tr,d} = \frac{\eta_{a,tr} \cdot R_{tr,k}}{\gamma_{M,a}} = \frac{0.7 \cdot 659.9\,\mathrm{kN}}{1.4} = 330\,\mathrm{kN}
 $$
 
 **Shear force against lateral resistance**
 
 $$
-H_{Ed} = 100\,\mathrm{kN} \quad \le \quad R_{tr,d} = 338.9\,\mathrm{kN}
+H_{Ed} = 100\,\mathrm{kN} \quad \le \quad R_{tr,d} = 330\,\mathrm{kN}
 $$
 
 **Degree of compliance**
 
 $$
-\alpha_{eff,tr,\text{Tragsicherheit}} = \frac{R_{tr,d}}{H_{Ed}} = \frac{338.9\,\mathrm{kN}}{100\,\mathrm{kN}} = 3.39 \quad \Rightarrow \quad \text{satisfied}
+\alpha_{eff,tr,\text{Tragsicherheit}} = \frac{R_{tr,d}}{H_{Ed}} = \frac{330\,\mathrm{kN}}{100\,\mathrm{kN}} = 3.30 \quad \Rightarrow \quad \text{satisfied}
 $$
 
 **Depth below the soil surface where the soil reaction comes closest to the passive earth pressure**
@@ -4564,7 +4722,7 @@ $$
 **Volume load of the soil under buoyancy**
 
 $$
-\gamma' = \gamma - \gamma_w
+\gamma' = \gamma_g - \gamma_w
 $$
 
 ### Liquid
@@ -4813,7 +4971,7 @@ $$
 U = \pi \cdot D
 $$
 
-**Effective stress from the weight of the soil above** *(ch. 12.5)*
+**Effective stress from the weight of the soil above, per layer with γ above the groundwater and with γ\_g below it** *(ch. 12.5)*
 
 $$
 \sigma'_v(z) = \sum \gamma_i \, t_i - u(z) \qquad u(z) = \gamma_w \cdot \max\left(0;\ z - t_w\right)
@@ -5301,7 +5459,7 @@ No verification carried out.
 **Foundation data**
 
 $$
-\begin{aligned} & \varphi_{eff} = 27.51{}^{\circ} \qquad c_{eff} = 0\,\mathrm{kPa} \qquad \gamma = 21\,\mathrm{kN}/\mathrm{m}^{3} \qquad \gamma' = 11\,\mathrm{kN}/\mathrm{m}^{3} \qquad \gamma_R = 1.2 \\ & b = 2\,\mathrm{m} \qquad L = 2.5\,\mathrm{m} \qquad t = 1.2\,\mathrm{m} \qquad t_1 = 5\,\mathrm{m} \end{aligned}
+\begin{aligned} & \varphi_{eff} = 27.51{}^{\circ} \qquad c_{eff} = 0\,\mathrm{kPa} \qquad \gamma = 21\,\mathrm{kN}/\mathrm{m}^{3} \qquad \gamma' = 12\,\mathrm{kN}/\mathrm{m}^{3} \qquad \gamma_R = 1.2 \\ & b = 2\,\mathrm{m} \qquad L = 2.5\,\mathrm{m} \qquad t = 1.2\,\mathrm{m} \qquad t_1 = 5\,\mathrm{m} \end{aligned}
 $$
 
 **Bearing capacity factors**
@@ -5332,9 +5490,9 @@ $$
 
 | Layer | $z\ [\mathrm{m}]$ | $M_E\ [\mathrm{MN}/\mathrm{m}^{2}]$ | $M'_E\ [\mathrm{MN}/\mathrm{m}^{2}]$ | $s_W\ [\mathrm{mm}]$ | $s_E\ [\mathrm{mm}]$ | $s\ [\mathrm{mm}]$ |
 | :--- | ---: | ---: | ---: | ---: | ---: | ---: |
-| Kies, sandig | $0.00 – 2.00$ | $60.0$ | $180.0$ | $0.1$ | $3.4$ | $3.5$ |
-| Silt, tonig | $2.00 – 5.00$ | $15.0$ | $45.0$ | $0.2$ | $5.7$ | $6.0$ |
-| Moräne | $5.00 – 9.00$ | $100.0$ | $250.0$ | $0.0$ | $0.4$ | $0.4$ |
+| Gravel, sandy | $0.00 – 2.00$ | $60.0$ | $180.0$ | $0.1$ | $3.4$ | $3.5$ |
+| Silt, clayey | $2.00 – 5.00$ | $15.0$ | $45.0$ | $0.2$ | $5.7$ | $6.0$ |
+| Moraine | $5.00 – 9.00$ | $100.0$ | $250.0$ | $0.0$ | $0.4$ | $0.4$ |
 
 | Verification | Designation | Resistance | Action | $\alpha_{eff}$ |
 | :--- | :--- | ---: | ---: | ---: |
@@ -5352,18 +5510,18 @@ $$
 
 | Resistance |  | $\text{Compression}\ [\mathrm{kN}]$ | $\text{Tension}\ [\mathrm{kN}]$ |
 | :--- | :--- | ---: | ---: |
-| Shaft | $R_{s,k}$ | $1085$ | $1085$ |
-| Toe | $R_{b,k}$ | $2999$ | – |
-| External, characteristic | $R_{a,k}$ | $4084$ | $1085$ |
-| External, design value | $R_{a,d}$ | $2199$ | $475$ |
+| Shaft | $R_{s,k}$ | $1100$ | $1100$ |
+| Toe | $R_{b,k}$ | $3168$ | – |
+| External, characteristic | $R_{a,k}$ | $4268$ | $1100$ |
+| External, design value | $R_{a,d}$ | $2298$ | $481$ |
 | Cross-section | $R_{mat,d}$ | $14156$ | $1639$ |
 | Internal, design value | $R_{i,d}$ | $11325$ | $1311$ |
 
 | Verification | Designation | Resistance | Action | $\alpha_{eff}$ |
 | :--- | :--- | ---: | ---: | ---: |
-| External resistance of the pile | Tragsicherheit | $R_{a,d} = 2199\,\mathrm{kN}$ | $N_{Ed} = 2000.0\,\mathrm{kN}$ | $1.10$ |
+| External resistance of the pile | Tragsicherheit | $R_{a,d} = 2298\,\mathrm{kN}$ | $N_{Ed} = 2000.0\,\mathrm{kN}$ | $1.15$ |
 | Internal resistance of the pile | Tragsicherheit | $R_{i,d} = 11325\,\mathrm{kN}$ | $N_{Ed} = 2000.0\,\mathrm{kN}$ | $5.66$ |
-| Lateral external resistance of the pile | Tragsicherheit | $R_{tr,d} = 338.9\,\mathrm{kN}$ | $H_{Ed} = 100.0\,\mathrm{kN}$ | $3.39$ |
+| Lateral external resistance of the pile | Tragsicherheit | $R_{tr,d} = 330.0\,\mathrm{kN}$ | $H_{Ed} = 100.0\,\mathrm{kN}$ | $3.30$ |
 | Soil reaction on the pile | Tragsicherheit | $p_{E,d} = 137\,\mathrm{kN}/\mathrm{m}$ | $q_d = 68\,\mathrm{kN}/\mathrm{m}$ | $2.02$ |
 | Bending in the pile | Tragsicherheit | $M_{Rd} = 904.0\,\mathrm{kNm}$ | $\left\vert M\right\vert  = 132.2\,\mathrm{kNm}$ | $6.84$ |
 | Shear force in the pile | Tragsicherheit | $V_{Rd} = 268.7\,\mathrm{kN}$ | $\left\vert V\right\vert  = 100.0\,\mathrm{kN}$ | $2.69$ |
@@ -5440,6 +5598,27 @@ All verifications performed are satisfied.
 | Characteristic yield strength | $f_{yk}$ | $500$ | N/mm² | Default |
 | Characteristic yield strength in compression | $f_{yk}^{-}$ | $500$ | N/mm² | Default |
 | Partial factor for reinforcing steel | $\gamma_s$ | $1.15$ |  | Default |
+| Stiffness modulus, characteristic | $E_{s,k,\text{Auffüllung}}$ | $10$ | MN/m² | Default |
+| Cohesion, characteristic | $c'_{k,\text{Auffüllung}}$ | $0$ | kPa | Default |
+| Volume load above the groundwater, moist | $\gamma_{\text{Auffüllung}}$ | $19$ | kN/m³ | Default |
+| Volume load below the groundwater, saturated | $\gamma_{g,\text{Auffüllung}}$ | $20$ | kN/m³ | Default |
+| Angle of internal friction, characteristic | $\varphi'_{k,\text{Auffüllung}}$ | $30$ | ° | Default |
+| Stiffness modulus, characteristic | $E_{s,k,\text{Kies, sandig}}$ | $60$ | MN/m² | Default |
+| Modulus of compressibility, first loading | $M_{E,\text{Kies, sandig}}$ | $60$ | MN/m² | Default |
+| Modulus of compressibility, reloading | $M'_{E,\text{Kies, sandig}}$ | $180$ | MN/m² | Default |
+| Cohesion, characteristic | $c'_{k,\text{Kies, sandig}}$ | $0$ | kPa | Default |
+| Volume load above the groundwater, moist | $\gamma_{\text{Kies, sandig}}$ | $21$ | kN/m³ | Default |
+| Volume load below the groundwater, saturated | $\gamma_{g,\text{Kies, sandig}}$ | $22$ | kN/m³ | Default |
+| Angle of internal friction, characteristic | $\varphi'_{k,\text{Kies, sandig}}$ | $32$ | ° | Default |
+| Modulus of compressibility, first loading | $M_{E,\text{Silt, tonig}}$ | $15$ | MN/m² | Default |
+| Modulus of compressibility, reloading | $M'_{E,\text{Silt, tonig}}$ | $45$ | MN/m² | Default |
+| Stiffness modulus, characteristic | $E_{s,k,\text{Moräne}}$ | $120$ | MN/m² | Default |
+| Modulus of compressibility, first loading | $M_{E,\text{Moräne}}$ | $100$ | MN/m² | Default |
+| Modulus of compressibility, reloading | $M'_{E,\text{Moräne}}$ | $250$ | MN/m² | Default |
+| Cohesion, characteristic | $c'_{k,\text{Moräne}}$ | $5$ | kPa | Default |
+| Volume load above the groundwater, moist | $\gamma_{\text{Moräne}}$ | $22$ | kN/m³ | Default |
+| Volume load below the groundwater, saturated | $\gamma_{g,\text{Moräne}}$ | $23$ | kN/m³ | Default |
+| Angle of internal friction, characteristic | $\varphi'_{k,\text{Moräne}}$ | $36$ | ° | Default |
 | Permanent load of the storey | $G_{k,1}$ | $2500$ | kN | Default |
 | Permanent load of the storey | $G_{k,2}$ | $2500$ | kN | Default |
 | Permanent load of the storey | $G_{k,3}$ | $2500$ | kN | Default |
@@ -5483,32 +5662,33 @@ All verifications performed are satisfied.
 | Width of the foundation | $b$ | $2$ | m | Default |
 | Inclination of the terrain | $\beta$ | $0$ | ° | Default |
 | Cohesion, design value | $c_{eff}$ | $0$ | kPa | calculated |
-| Cohesion, characteristic | $c'_k$ | $0$ | kPa | Default |
+| Cohesion, characteristic | $c'_k$ | $0$ | kPa | calculated |
 | Base friction angle relative to the angle of internal friction, δ\_k/φ'\_k | $k_{\delta}$ | $1$ |  | Default |
-| Volume load of the soil, without partial factor | $\gamma$ | $21$ | kN/m³ | Default |
+| Volume load of the soil, without partial factor | $\gamma$ | $21$ | kN/m³ | calculated |
 | Resistance factor for bearing capacity failure and sliding | $\gamma_R$ | $1.2$ |  | Default |
-| Volume load of the soil under buoyancy | $\gamma'$ | $11$ | kN/m³ | calculated |
+| Volume load of the soil under buoyancy | $\gamma'$ | $12$ | kN/m³ | calculated |
 | Partial factor for cohesion | $\gamma_c$ | $1.5$ |  | Default |
+| Volume load of the soil below the groundwater, saturated | $\gamma_g$ | $22$ | kN/m³ | calculated |
 | Partial factor for the angle of internal friction | $\gamma_{\varphi}$ | $1.2$ |  | Default |
 | Volume load of the groundwater | $\gamma_w$ | $10$ | kN/m³ | calculated |
 | Degree of compliance Sliding – Tragsicherheit | $\alpha_{eff,GL,\text{Tragsicherheit}}$ | $4.34$ |  | calculated |
 | Degree of compliance Bearing capacity failure – Tragsicherheit | $\alpha_{eff,GB,\text{Tragsicherheit}}$ | $1.58$ |  | calculated |
 | Angle of internal friction, design value | $\varphi_{eff}$ | $27.51$ | ° | calculated |
-| Angle of internal friction, characteristic | $\varphi'_k$ | $32$ | ° | Default |
+| Angle of internal friction, characteristic | $\varphi'_k$ | $32$ | ° | calculated |
 | Permanent surcharge beside the foundation | $q_{Ed}$ | $0$ | kPa | Default |
 | Depth of the foundation base below terrain | $t$ | $1.2$ | m | Default |
 | Depth of the highest groundwater table below terrain | $t_1$ | $5$ | m | Default |
 | Diameter of the pile | $D$ | $900$ | mm | Default |
-| Deformation modulus of Layer 1, characteristic | $E_{s,k,1}$ | $10$ | MN/m² | Default |
-| Deformation modulus of Layer 2, characteristic | $E_{s,k,2}$ | $60$ | MN/m² | Default |
-| Deformation modulus of Layer 3, characteristic | $E_{s,k,3}$ | $120$ | MN/m² | Default |
+| Stiffness modulus of Layer 1, characteristic | $E_{s,k,1}$ | $10$ | MN/m² | calculated |
+| Stiffness modulus of Layer 2, characteristic | $E_{s,k,2}$ | $60$ | MN/m² | calculated |
+| Stiffness modulus of Layer 3, characteristic | $E_{s,k,3}$ | $120$ | MN/m² | calculated |
 | Earth pressure coefficient at the shaft in Layer 2 | $K_{2}$ | $0.44$ |  | Default |
 | Earth pressure coefficient at the shaft in Layer 3 | $K_{3}$ | $0.41$ |  | Default |
 | Length of the pile | $L$ | $12$ | m | Default |
 | Concrete cover of the spiral | $c$ | $75$ | mm | Default |
-| Cohesion of Layer 1, characteristic | $c'_{k,1}$ | $0$ | kPa | Default |
-| Cohesion of Layer 2, characteristic | $c'_{k,2}$ | $0$ | kPa | Default |
-| Cohesion of Layer 3, characteristic | $c'_{k,3}$ | $5$ | kPa | Default |
+| Cohesion of Layer 1, characteristic | $c'_{k,1}$ | $0$ | kPa | calculated |
+| Cohesion of Layer 2, characteristic | $c'_{k,2}$ | $0$ | kPa | calculated |
+| Cohesion of Layer 3, characteristic | $c'_{k,3}$ | $5$ | kPa | calculated |
 | Thickness of Layer 1 | $d_{1}$ | $2$ | m | Default |
 | Thickness of Layer 2 | $d_{2}$ | $6$ | m | Default |
 | Thickness of Layer 3 | $d_{3}$ | $15$ | m | Default |
@@ -5517,20 +5697,23 @@ All verifications performed are satisfied.
 | Conversion factor of the external resistance | $\eta_a$ | $0.7$ |  | Default |
 | Conversion factor of the internal resistance | $\eta_i$ | $0.8$ |  | Default |
 | Conversion factor of the lateral external resistance | $\eta_{a,tr}$ | $0.7$ |  | Default |
-| Volume load of Layer 1 | $\gamma_{1}$ | $19$ | kN/m³ | Default |
-| Volume load of Layer 2 | $\gamma_{2}$ | $21$ | kN/m³ | Default |
-| Volume load of Layer 3 | $\gamma_{3}$ | $22$ | kN/m³ | Default |
+| Volume load of Layer 1 above the groundwater | $\gamma_{1}$ | $19$ | kN/m³ | calculated |
+| Volume load of Layer 2 above the groundwater | $\gamma_{2}$ | $21$ | kN/m³ | calculated |
+| Volume load of Layer 3 above the groundwater | $\gamma_{3}$ | $22$ | kN/m³ | calculated |
+| Volume load of Layer 1 below the groundwater | $\gamma_{g,1}$ | $20$ | kN/m³ | calculated |
+| Volume load of Layer 2 below the groundwater | $\gamma_{g,2}$ | $22$ | kN/m³ | calculated |
+| Volume load of Layer 3 below the groundwater | $\gamma_{g,3}$ | $23$ | kN/m³ | calculated |
 | Volume load of the groundwater | $\gamma_w$ | $10$ | kN/m³ | calculated |
 | Number of longitudinal bars | $n$ | $12$ |  | Default |
-| Degree of compliance external resistance – Tragsicherheit | $\alpha_{eff,a,\text{Tragsicherheit}}$ | $1.10$ |  | calculated |
+| Degree of compliance external resistance – Tragsicherheit | $\alpha_{eff,a,\text{Tragsicherheit}}$ | $1.15$ |  | calculated |
 | Degree of compliance internal resistance – Tragsicherheit | $\alpha_{eff,i,\text{Tragsicherheit}}$ | $5.66$ |  | calculated |
 | Degree of compliance, bending in the pile – Tragsicherheit | $\alpha_{eff,M,\text{Tragsicherheit}}$ | $6.84$ |  | calculated |
 | Degree of compliance, shear force in the pile – Tragsicherheit | $\alpha_{eff,V,\text{Tragsicherheit}}$ | $2.69$ |  | calculated |
 | Degree of compliance, soil reaction – Tragsicherheit | $\alpha_{eff,E,\text{Tragsicherheit}}$ | $2.02$ |  | calculated |
-| Degree of compliance, lateral external resistance – Tragsicherheit | $\alpha_{eff,tr,\text{Tragsicherheit}}$ | $3.39$ |  | calculated |
-| Angle of internal friction of Layer 1, characteristic | $\varphi'_{k,1}$ | $30$ | ° | Default |
-| Angle of internal friction of Layer 2, characteristic | $\varphi'_{k,2}$ | $34$ | ° | Default |
-| Angle of internal friction of Layer 3, characteristic | $\varphi'_{k,3}$ | $36$ | ° | Default |
+| Degree of compliance, lateral external resistance – Tragsicherheit | $\alpha_{eff,tr,\text{Tragsicherheit}}$ | $3.30$ |  | calculated |
+| Angle of internal friction of Layer 1, characteristic | $\varphi'_{k,1}$ | $30$ | ° | calculated |
+| Angle of internal friction of Layer 2, characteristic | $\varphi'_{k,2}$ | $32$ | ° | calculated |
+| Angle of internal friction of Layer 3, characteristic | $\varphi'_{k,3}$ | $36$ | ° | calculated |
 | Diameter of the longitudinal bars | $\varnothing_l$ | $20$ | mm | Default |
 | Diameter of the spiral | $\varnothing_w$ | $10$ | mm | Default |
 | Shaft friction in Layer 1, characteristic | $q_{s,k,1}$ | $0$ | kPa | Default |
@@ -5699,12 +5882,12 @@ All verifications performed are satisfied.
 | Centroid, z | $z_S$ | $5000$ | mm | calculated |
 | Width of the foundation | $B$ | $2$ | m | Default |
 | Length of the foundation | $L$ | $2.5$ | m | Default |
-| M\_E value of Layer 1, first loading | $M_{E,1}$ | $60$ | MN/m² | Default |
-| M\_E value of Layer 2, first loading | $M_{E,2}$ | $15$ | MN/m² | Default |
-| M\_E value of Layer 3, first loading | $M_{E,3}$ | $100$ | MN/m² | Default |
-| M\_E value of Layer 1, reloading | $M'_{E,1}$ | $180$ | MN/m² | Default |
-| M\_E value of Layer 2, reloading | $M'_{E,2}$ | $45$ | MN/m² | Default |
-| M\_E value of Layer 3, reloading | $M'_{E,3}$ | $250$ | MN/m² | Default |
+| M\_E value of Layer 1, first loading | $M_{E,1}$ | $60$ | MN/m² | calculated |
+| M\_E value of Layer 2, first loading | $M_{E,2}$ | $15$ | MN/m² | calculated |
+| M\_E value of Layer 3, first loading | $M_{E,3}$ | $100$ | MN/m² | calculated |
+| M\_E value of Layer 1, reloading | $M'_{E,1}$ | $180$ | MN/m² | calculated |
+| M\_E value of Layer 2, reloading | $M'_{E,2}$ | $45$ | MN/m² | calculated |
+| M\_E value of Layer 3, reloading | $M'_{E,3}$ | $250$ | MN/m² | calculated |
 | Thickness of Layer 1 | $d_{1}$ | $2$ | m | Default |
 | Thickness of Layer 2 | $d_{2}$ | $3$ | m | Default |
 | Thickness of Layer 3 | $d_{3}$ | $4$ | m | Default |

@@ -5,8 +5,9 @@ VERANTWORTUNG:
 Aus einem :class:`~opencivil.projekt.boeschung.BoeschungEintrag` die
 Böschung des Modells (:func:`boeschung_von`) -- eine Last von x zu x,
 links nach rechts, eine Wand vom oberen Knoten, ihrem Kopf, zum unteren --
-oder, als unendlich lange Böschung, ihr Hang (:func:`hang_von`), das
-Bauteil im Rechenwerk, mit Erdbeben samt dem, was dafür gewählt ist, und
+oder, als unendlich lange Böschung, ihr Hang (:func:`hang_von`) -- je
+Schicht und im Hang die Zahlen ihres Bodens, eines Materials
+(:func:`boden_von`) --, das Bauteil im Rechenwerk, mit Erdbeben samt dem, was dafür gewählt ist, und
 sein Nachweis des Geländebruchs, je Gleitkreis und Gleitpolygon von Hand,
 je Suchraster und je Polygonsuche eines Rasters -- der Hang hat einen
 einzigen Fall (:func:`bauen`).
@@ -27,13 +28,15 @@ from opencivil.boeschung.modell import (
 from opencivil.boeschung.nachweis import Gelaendebruch
 from opencivil.boeschung.unendlich import Hang, Hangwasser
 from opencivil.boeschung.werk import VORGABEN, Boeschungsobjekt
+from opencivil.core.einheiten import GRAD, KN_PRO_M3, KPA
 from opencivil.core.sprache import T
-from opencivil.projekt.boeschung import BoeschungEintrag, Bodenwerte, HangEintrag
+from opencivil.projekt.boden import Bodenwahl
+from opencivil.projekt.boeschung import BoeschungEintrag, HangEintrag
 from opencivil.projekt.felder import als_groesse
-from opencivil.projekt.meldung import ort_von
+from opencivil.projekt.meldung import gebauter_ort, ort_unter, ort_von
 from opencivil.stabwerk.system import Meldung
 
-from opencivil.projekt.aufbau.kern import Aufbau, Bauteil, material_von
+from opencivil.projekt.aufbau.kern import Aufbau, Bauteil, kennwert, material_von
 from opencivil.projekt.aufbau.zeichnung import verortet
 
 if TYPE_CHECKING:
@@ -52,30 +55,45 @@ NUR_AUSSCHLUESSE = ("jeder Gleitkreis schliesst aus, und es gibt weder Gleitpoly
                     "einen Kreis auf «nachweisen» stellen oder ein Raster mit «Suchraster» zeichnen")
 
 
-def boden_von(werte: Bodenwerte) -> Boden:
-    """Der Boden einer Schicht oder eines Hangs."""
-    return Boden(gamma=werte.gamma, gamma_g=werte.gamma_g, verhalten=werte.verhalten, phi_k=werte.phi_k,
-                 c_k=werte.c_k, s_u=werte.s_u)
+#: Die Zahlen eines Bodens im Modell, je in ihrer Einheit -- siehe :class:`~opencivil.boeschung.modell.Boden`.
+_EINHEITEN = (("gamma", KN_PRO_M3), ("gamma_g", KN_PRO_M3), ("phi_k", GRAD), ("c_k", KPA),
+              ("s_u", KPA))
 
 
-def hang_von(h: HangEintrag) -> Hang:
+def boden_von(wahl: Bodenwahl, aufbau: Aufbau, wo: str) -> Boden:
+    """
+    Der Boden einer Schicht oder eines Hangs: die Zahlen des gewählten
+    Materials, mit seinen Überschreibungen, und das Verhalten der Wahl. Fehlt
+    der Boden oder ist das Material keiner, hält das die Böschung an, mit
+    der Meldung am Ort ``wo``.
+    """
+    stoff = material_von(aufbau.baustoffe, wahl, "boden", wo, T("Boden"))
+    return Boden(verhalten=wahl.verhalten, name=stoff.name,
+                 **{k: kennwert(aufbau, stoff, k).in_einheit(e) for k, e in _EINHEITEN})
+
+
+def hang_von(h: HangEintrag, aufbau: Aufbau, wo: str) -> Hang:
     """Der Hang der Beschreibung: sein Grundwasserspiegel nur mit hangparallelem Wasser."""
-    return Hang(h.alpha, h.t, boden_von(h), h.t_w if h.grundwasser is Hangwasser.HANGPARALLEL else None)
+    return Hang(h.alpha, h.t, boden_von(h, aufbau, ort_unter(wo, T("Hang"))),
+                h.t_w if h.grundwasser is Hangwasser.HANGPARALLEL else None)
 
 
-def boeschung_von(eintrag: BoeschungEintrag) -> Tuple[Boeschung, List[Meldung]]:
+def boeschung_von(eintrag: BoeschungEintrag, aufbau: Aufbau
+                  ) -> Tuple[Boeschung, List[Meldung]]:
     """
     Die Böschung der Beschreibung: Orte in m, der Boden je Schicht. Eine
     Linie, ein Kreis oder ein Polygon, die auf einen Knoten zeigen, den es
     nicht gibt, fehlen in der Böschung; die Meldung sagt es.
     """
     teile, meldungen = verortet(eintrag)
+    wo = ort_von(eintrag)
 
     def linien(liste: str) -> Tuple[Linie, ...]:
         return tuple(Linie(teil.kennung, orte) for teil, orte in teile[liste])
 
-    schichten = tuple(Schicht(Linie(s.kennung, orte), boden_von(s))
-                      for s, orte in teile["schichten"])
+    schichten = tuple(Schicht(Linie(s.kennung, orte),
+                              boden_von(s, aufbau, gebauter_ort(s, wo, "schichten", i)))
+                      for i, (s, orte) in enumerate(teile["schichten"]))
     kreise = [(Gleitkreis(g.kennung, mitte, g.r), g.ausschliessen)
               for g, (mitte,) in teile["gleitkreise"]]
     raster = tuple(Suchraster(r.kennung, ecken, r.n_x, r.n_y, r.r_min, r.r_max, r.n_r, r.t_min,
@@ -115,9 +133,10 @@ def bauen(art: "Bauteilart", eintrag: BoeschungEintrag, aufbau: Aufbau) -> Baute
     und was gezeichnet ist, wartet ungeprüft. Das Wasser nur, wo sie es
     braucht, was für das Erdbeben gewählt ist, nur mit Erdbeben.
     """
-    boeschung, meldungen = ((hang_von(eintrag.hang), []) if eintrag.art is Boeschungsart.UNENDLICH
-                            else boeschung_von(eintrag))
     wo = ort_von(eintrag)
+    boeschung, meldungen = ((hang_von(eintrag.hang, aufbau, wo), [])
+                            if eintrag.art is Boeschungsart.UNENDLICH
+                            else boeschung_von(eintrag, aufbau))
     wasser = material_von(aufbau.baustoffe, eintrag, "wasser", wo, T("Wasser"))
     objekt = Boeschungsobjekt(
         name=eintrag.name, kennung=eintrag.kennung, praefix=f"{art.raum}.{eintrag.kennung}",

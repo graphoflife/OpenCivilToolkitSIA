@@ -1,5 +1,5 @@
 ---
-erzeugt: a98d9c786ae2
+erzeugt: 835597d445a7
 art: formel
 tags: [formel]
 normstelle: "Kap. 12.5, Bild 12.5"
@@ -17,7 +17,7 @@ $$
 
 | Zeichen | Bedeutung | Einheit | Woher |
 | --- | --- | --- | --- |
-| $s_{u,k,2}$ | Undrainierte Scherfestigkeit der Schicht 2, charakteristisch | kPa | Vorgabe |
+| $s_{u,k,2}$ | Undrainierte Scherfestigkeit der Schicht 2, charakteristisch | kPa | Zwischenwert |
 | $N_c$ | Tragfähigkeitsfaktor, undrainiert | – | [[Tragfähigkeitsfaktor des Pfahlfusses undrainiert]] |
 
 ## Beispiel

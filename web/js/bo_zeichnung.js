@@ -11,9 +11,11 @@
  * durch ihn geht.
  *
  * DER BODEN steht an der Schicht: wählt man ihre Linie, zeigt die Leiste
- * ihr Verhalten -- drainiert oder undrainiert -- und darunter die Werte, die
- * dieses liest (`katalog.boeschung.boden`); vor dem Zeichnen dieselben
- * Felder für die nächste Schicht.
+ * ihren Boden, ein Material des Projekts, und ihr Verhalten -- drainiert
+ * oder undrainiert; vor dem Zeichnen dieselben Felder für die nächste
+ * Schicht, die den ersten Boden des Projekts bekommt, solange keiner
+ * gewählt ist (`vorgabeBoden`). Seine Zahlen stehen am Material; bis
+ * 2026-12-18 standen sie hier, je Schicht.
  *
  * DER GLEITKREIS: ein Klick setzt seinen Mittelpunkt, an einen Knoten oder
  * an eine freie Stelle, und der neue Kreis ist gewählt; seinen Radius gibt
@@ -54,7 +56,7 @@
  */
 
 import {
-  VAR, mitVar, verhaltenSchalter, wahlBlock, wahlSchalter,
+  VAR, materialliste, materialname, mitVar, verhaltenSchalter, wahlBlock, wahlSchalter,
 } from './bausteine.js';
 import { umrissVon, zahlText } from './cad_ansicht.js';
 import {
@@ -68,7 +70,7 @@ import { boeschung } from './bo_bild.js';
 import { el } from './dom.js';
 import { t } from './sprache.js';
 import {
-  eintragVon, feldangabe, katalog, stellungWort, zustand,
+  eintragVon, feldangabe, gueltigesMaterial, katalog, stellungWort, zustand,
 } from './zustand.js';
 
 /**
@@ -114,14 +116,6 @@ const EINSTELLUNG = {
   verbunden: true,
 };
 
-/** Um wie viel die Pfeile eines Feldes des Bodens die Zahl ändern. */
-const SCHRITT = {
-  gamma: 0.5, gamma_g: 0.5, phi_k: 1, c_k: 1, s_u: 5,
-};
-
-/** Was beim Darüberfahren über einem Feld des Bodens steht, wo sein Name nicht alles sagt. */
-const TITEL = { gamma: t('Über dem Grundwasserspiegel, feucht'), gamma_g: t('Unter dem Grundwasserspiegel') };
-
 // ===========================================================================
 // Das Fenster einer Böschung
 // ===========================================================================
@@ -148,6 +142,10 @@ function adapter(kennung) {
     arten,
     vorgaben: vorgabenVon(arten),
     name: teilname,
+    // Eine neue Schicht mit dem Boden der Vorgabe -- wie die Platte einer Decke mit ihrem Beton.
+    zugAnlegen: (a, z, knoten, werkzeug) => teilAnlegen(a, z, listeDes(a, werkzeug), {
+      knoten, ...(werkzeug === 'schicht' ? { boden: vorgabeBoden(a) } : {}),
+    }),
     zeichnen,
     umriss: () => umrissVon((eintragVon(kennung)?.knoten || []).map((k) => [k.x, k.y]), [[0, 0], [30, 15]]),
     eigenschaften,
@@ -203,45 +201,42 @@ export const WORTE = {
 // Der Boden einer Schicht
 // ===========================================================================
 
-/** Welche Werte der Boden mit diesem Verhalten liest, in der Folge des Kerns. */
-const werteVon = (verhalten) => katalog('boeschung', 'boden')[verhalten] || [];
-
 /**
- * Der Boden einer Schicht in Worten, mit den Zeichen und Einheiten des
- * Kerns: «drainiert, γ = 20 kN/m³, γ_g = 21 kN/m³, φ'_k = 30°, c'_k = 0 kPa»
- * -- nur die Werte, die ihr Verhalten liest; Grad ohne Abstand, wie auf
- * den Kacheln (kapitel.js). Ebenso der eines Hangs, mit `klasse` «hang».
+ * Der Boden einer Schicht in Worten: sein Name und wie er trägt,
+ * «Lockergestein, drainiert» -- ohne Boden «kein Boden». Seine Zahlen
+ * stehen am Material und in der Herleitung; bis 2026-12-18 standen sie
+ * hier, «drainiert, γ = 20 kN/m³, …». Ebenso der eines Hangs, mit `klasse`
+ * «hang».
  */
 export function bodenText(s, klasse = 'boeschungsschicht') {
-  const verhalten = stellungWort(katalog('verhalten'), s.verhalten);
-  return [verhalten, ...werteVon(s.verhalten).map((feld) => {
-    const angabe = feldangabe(klasse, feld);
-    return `${angabe.zeichen} = ${zahlText(s[feld], 1)}${angabe.einheit === '°' ? '' : ' '}${angabe.einheit}`;
-  })].join(', ');
+  const boden = materialname('boden', s.boden) || feldangabe(klasse, 'boden').keines;
+  return [boden, stellungWort(katalog('verhalten'), s.verhalten)].join(', ');
 }
 
 /**
  * Die Felder des Bodens, für die Vorlage des Werkzeugs wie für gewählte
- * Schichten (`gewaehlt`): das Verhalten, darunter die Werte, die es liest --
- * bei verschiedenem Verhalten nur die, die alle lesen. Der Hang einer
- * unendlich langen Böschung (bo_hang.js) hat dieselben, unter `klasse`
- * «hang»: sein Boden sieht aus wie der einer Schicht.
+ * Schichten: der Boden, ein Material, und wie er trägt -- bei
+ * verschiedenen mit «Var». Der Hang einer unendlich langen Böschung
+ * (bo_hang.js) hat dieselben, unter `klasse` «hang»: sein Boden sieht aus
+ * wie der einer Schicht.
  */
-export function bodenFelder(gewaehlt, wert, setzen, klasse = 'boeschungsschicht') {
-  const verhalten = wert('verhalten');
-  const felder = verhalten === VAR
-    ? werteVon(gewaehlt[0].verhalten).filter((f) => gewaehlt.every((s) => werteVon(s.verhalten).includes(f)))
-    : werteVon(verhalten);
+export function bodenFelder(_, wert, setzen, klasse = 'boeschungsschicht') {
   return [
-    wahlBlock(t('Verhalten'), verhaltenSchalter(verhalten, setzen('verhalten'))),
-    ...felder.map((feld) => {
-      const angabe = feldangabe(klasse, feld);
-      return cadZeile(angabe.zeichen, zahlfeldMitVar({
-        wert: wert(feld), schritt: SCHRITT[feld], angabe, titel: TITEL[feld] || angabe.heisst,
-        beiAenderung: setzen(feld),
-      }), angabe.einheit || '');
-    }),
+    cadZeile(t('Boden'), materialliste({
+      angabe: feldangabe(klasse, 'boden'), gewaehlt: wert('boden'), setzen: setzen('boden'),
+      titel: t('Der Boden – seine Raumlasten und seine Festigkeit stehen am Material'),
+    })),
+    wahlBlock(t('Verhalten'), verhaltenSchalter(wert('verhalten'), setzen('verhalten'))),
   ];
+}
+
+/**
+ * Der Boden, den eine neue Schicht bekommt: der der Vorgabe, solange es ihn
+ * gibt, sonst der erste des Projekts -- wie der Beton einer neuen Platte
+ * der Decke (`vorgabeBeton`, dk_eigenschaften.js).
+ */
+function vorgabeBoden(a) {
+  return gueltigesMaterial('boden', a.adapter.vorgaben.schichten.boden);
 }
 
 // ===========================================================================
@@ -347,7 +342,11 @@ function neuEigenschaften(a, werkzeug) {
   if (!NEU[werkzeug]) return { inhalt: [], schluessel: werkzeug };
   const v = a.adapter.vorgaben[listeDes(a, werkzeug)];
   const { wert, setzen } = vorgabe(a, v);
-  return { inhalt: NEU[werkzeug]([v], wert, setzen), schluessel: JSON.stringify([werkzeug, v]) };
+  const boden = werkzeug === 'schicht' ? vorgabeBoden(a) : null;
+  const vorgabewert = (feld) => (feld === 'boden' && boden !== null ? boden : wert(feld));
+  return {
+    inhalt: NEU[werkzeug]([v], vorgabewert, setzen), schluessel: JSON.stringify([werkzeug, v, boden]),
+  };
 }
 
 /**

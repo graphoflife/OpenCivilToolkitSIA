@@ -9,9 +9,10 @@
  *                Gruppe der Vorgaben eine -- Masse, Querschnitt,
  *                Grundwasser, äusserer Widerstand, Fuss, Querlast --, dazu
  *                die Schichten vom Terrain an nach unten, je eine Karte
- *                (Dicke, Raumlast, drainiert oder undrainiert, die
- *                Mantelreibung gerechnet oder eingegeben, der
- *                Verformungsmodul), und die Einwirkungen: N_Ed am Kopf,
+ *                (Dicke, Boden -- ein Material mit Raumlasten,
+ *                Festigkeit und Steifemodul, seit 2026-12-18 --,
+ *                drainiert oder undrainiert, die Mantelreibung gerechnet
+ *                oder eingegeben), und die Einwirkungen: N_Ed am Kopf,
  *                Druck positiv, H_Ed und -- am frei drehbaren Kopf -- M_Ed
  *
  * Kacheln, Felder, Zeichen und Hinweise kommen aus dem Kern, wie beim
@@ -29,14 +30,17 @@
  */
 
 import {
-  beschreibung, feld, karte, materialwahl, panel, verhaltenSchalter, wahlBlock, wahlSchalter,
+  beschreibung, feld, karte, materialFehlt, materialwahl, panel, verhaltenSchalter, wahlBlock,
+  wahlSchalter,
 } from './bausteine.js';
 import { bezeichnung, eingabegruppen, eingabezeilen, namensfeld } from './maske.js';
 import { el, zahlfeld } from './dom.js';
 import { span } from './mathe.js';
-import { anfuegenKnopf, fallkopf, fallzeile } from './faelle.js';
 import {
-  gruppenkapitel, kapitelFenster, kapitelPanel, zeilenstand,
+  anfuegenKnopf, fallkopf, fallzeile, schichtKnopf,
+} from './faelle.js';
+import {
+  gruppenkapitel, kapitelFenster, kapitelPanel, standOhne, zeilenstand,
 } from './kapitel.js';
 import {
   ausVorlage, eintragAendern, feldangabe, katalog, stellung, stellungWort,
@@ -93,6 +97,8 @@ function kopfPanel(pfahl) {
 /**
  * Eine Schicht als Karte: nur die Zahlen, die ihre Stellungen lesen
  * (`katalog.vorgaben`), die Schalter vor den Zahlen, nach denen sie fragen.
+ * Nach der Dicke ihr Boden, ein Material, und womit er trägt: Raumlast,
+ * Festigkeit und Steifemodul stehen am Boden (seit 2026-12-18).
  */
 function schichtKarte(pfahl, i) {
   const s = pfahl.schichten[i];
@@ -101,14 +107,19 @@ function schichtKarte(pfahl, i) {
     text: '×', title: t('Schicht entfernen'),
     on: { click: () => eintragAendern(pfahl.kennung, (x) => { x.schichten.splice(i, 1); }) },
   });
+  const boden = materialwahl('pfahlschicht', s, 'boden', {
+    text: t('Boden'),
+    titel: t('Der Boden der Schicht – seine Raumlasten, seine Festigkeit und sein Steifemodul gelten für sie'),
+    setzen: (w) => aendern((x) => { x.boden = w; }),
+  });
   return karte(t('Schicht {nr}', { nr: i + 1 }), [
     feld(t('Bezeichnung'), namensfeld({
       wert: s.name, setzen: (name) => aendern((x) => { x.name = name; }),
     })),
     ...eingabezeilen('pfahlschicht', s, aendern, {
       dazu: {
-        Festigkeit: {
-          vor: [feld(t('Verhalten'), verhaltenSchalter(s.verhalten,
+        Schicht: {
+          nach: [boden.zeile, feld(t('Verhalten'), verhaltenSchalter(s.verhalten,
             (w) => aendern((x) => { x.verhalten = w; })), '')],
         },
         Mantelreibung: {
@@ -132,13 +143,13 @@ const SCHICHTEN = {
     }) : null,
     pfahl.schichten.length ? null : el('div.leer', { text: t('Ohne Schicht lässt sich R_a,k nicht rechnen.') }),
     ...pfahl.schichten.map((_, i) => schichtKarte(pfahl, i)),
-    el('div.unterkapitel', {}, [
-      anfuegenKnopf(t('Schicht'), (name) => eintragAendern(pfahl.kennung, (x) => {
-        x.schichten.push(ausVorlage('pfahlschicht', { name: name(x.schichten) }));
-      })),
-    ]),
+    el('div.unterkapitel', {}, [schichtKnopf(pfahl)]),
   ].filter(Boolean),
-  stand: (pfahl) => zeilenstand(pfahl.schichten, (n) => t('{n} {n:Schicht|Schichten}', { n }), t('keine Schicht')),
+  // Grau «kein Boden», solange einer Schicht ihr Boden fehlt.
+  stand: (pfahl) => standOhne(
+    zeilenstand(pfahl.schichten, (n) => t('{n} {n:Schicht|Schichten}', { n }), t('keine Schicht')),
+    pfahl.schichten.map((x) => materialFehlt('pfahlschicht', x, 'boden')).find(Boolean) || '',
+  ),
 };
 
 /** Die Kräfte am Kopf: N_Ed und H_Ed, M_Ed nur am frei drehbaren Kopf -- sonst ist es Reaktion. */

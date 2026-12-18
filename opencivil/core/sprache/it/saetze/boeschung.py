@@ -21,7 +21,6 @@ SAETZE: Dict[str, str] = {
             "[Anker:Il] {a.name} è bloccato a una forza superiore a quella che può portare: γ_A · "
             "P_0 = {a_gamma_a_a_p_0:.1f} kN supera R_k / γ_M = {a_r_k_a_gamma_m:.1f} kN (SIA "
             "267:2013, eq. (60)). Conta con R_k / γ_M."),
-    "Der Boden": "Il terreno",
     (
         "Der Boden ist gesättigt mit γ_g = {gamma_g:.1f} kN/m³ nicht schwerer als das Wasser mit "
         "γ_w = {gamma_w:.1f} kN/m³ – unter dem Grundwasserspiegel trüge er nichts."):
@@ -869,4 +868,5 @@ SAETZE: Dict[str, str] = {
             "altrimenti [Gleitkörper:il] lo coprirebbe doppiamente"),
     "hangparallel": "parallela al pendio",
     "ohne|wasser": "nessuna",
+    "Der Hang": "Il versante",
 }

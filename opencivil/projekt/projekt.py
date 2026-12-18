@@ -24,7 +24,7 @@ from dataclasses import dataclass, field
 from pathlib import Path
 from typing import Any, Dict, Iterator, List, Optional, Tuple
 
-from opencivil.core.sprache import T
+from opencivil.core.sprache import T, verbunden
 from opencivil.ergebnis import Ergebnis
 from opencivil.material.arten import MATERIALARTEN
 from opencivil.projekt.baukasten import Baukasten
@@ -324,8 +324,8 @@ class Projekt(Baukasten, Beschreibung):
                                 wo=ort_von(eintrag))
         verweise = self.verweise(kennung)
         if verweise:
-            raise ProjektFehler("bleibt, solange noch darauf zeigt: "
-                                + ", ".join(ort_von(v) for v in verweise) + ".",
+            raise ProjektFehler(T("bleibt, solange noch darauf zeigt: {verweise}.",
+                                  verweise=verbunden([ort_von(v) for v in verweise], ", ")),
                                 wo=ort_von(eintrag))
         del getattr(self, liste)[i]
         return eintrag

@@ -87,6 +87,7 @@ class Baustoffart(Wahl):
     PROFILBLECH = "profilblech"
     FLUESSIGKEIT = "fluessigkeit"
     MAUERWERK = "mauerwerk"
+    BODEN = "boden"
 
     @property
     def beschriftung(self) -> str:
@@ -99,6 +100,7 @@ class Baustoffart(Wahl):
             Baustoffart.PROFILBLECH: T("Profilblechstahl"),
             Baustoffart.FLUESSIGKEIT: T("Flüssigkeit"),
             Baustoffart.MAUERWERK: T("Mauerwerk"),
+            Baustoffart.BODEN: T("Boden"),
         }[self]
 
 
@@ -146,6 +148,32 @@ class KennwertVorlage:
     ``GleichungBlock.name``.
     """
 
+    ueber: Optional[float] = 0.0
+    ab: Optional[float] = None
+    unter: Optional[float] = None
+    """
+    Wo eine Zahl fuer ihn liegen muss (:attr:`bereich`): ohne Angabe ueber
+    null. Ein Boden darf keine Kohaesion haben und keine undrainierte
+    Scherfestigkeit, c'_k = 0 und s_u,k = 0; sein Reibungswinkel liegt
+    unter 90° (:mod:`opencivil.material.boden`). Seit 2026-12-18; bis dahin
+    galt fuer jeden Kennwert «ueber null».
+    """
+
+    bis_kennwert: Optional[str] = None
+    """
+    Ein Kennwert desselben Materials, den dieser nicht uebersteigen darf --
+    die feuchte Raumlast eines Bodens nicht die gesaettigte. Die Regel steht
+    einmal, beim kleineren, wie :attr:`~opencivil.core.bereich.Bereich.bis_feld`
+    bei einem Feld; gefragt wird sie mit den Zahlen, die gelten
+    (:meth:`~opencivil.projekt.eintraege.MaterialEintrag.regeln`).
+    """
+
+    heisst: str = ""
+    """
+    Wie er in einer Meldung heisst, wo die Beschreibung dafuer zu lang ist:
+    «Raumlast γ» -- leer: die Beschreibung.
+    """
+
     @property
     def ist_berechnet(self) -> bool:
         return self.funktion is not None
@@ -153,19 +181,21 @@ class KennwertVorlage:
     @property
     def bereich(self) -> Bereich:
         """
-        Wo eine Zahl fuer ihn liegen muss: ueber null. Festigkeiten, Moduln,
-        Dehnungen, Teilsicherheitsbeiwerte sind ihrer Natur nach positiv;
-        eine Null oder ein negativer Wert liefert keine falsche Zahl, sondern
-        gar keine -- gamma_c = 0 endete in einem ZeroDivisionError, ein
-        negatives f_ck in einer komplexen Wurzel. Beides kam als
-        Absturzmeldung beim Benutzer an.
+        Wo eine Zahl fuer ihn liegen muss: ohne eigene Grenzen ueber null.
+        Festigkeiten, Moduln, Dehnungen, Teilsicherheitsbeiwerte sind ihrer
+        Natur nach positiv; eine Null oder ein negativer Wert liefert keine
+        falsche Zahl, sondern gar keine -- gamma_c = 0 endete in einem
+        ZeroDivisionError, ein negatives f_ck in einer komplexen Wurzel.
+        Beides kam als Absturzmeldung beim Benutzer an.
 
         Gefragt vor dem Rechnen und am Feld
         (:meth:`~opencivil.projekt.eintraege.MaterialEintrag.regeln`); bis zu
         ihm gehen die Pfeile (``materialarten`` im Katalog). Bis 2026-12-11
         hiess er ``kennwertbereich`` und stand beim Bauen.
         """
-        return Bereich(self.beschreibung or self.kurzname, self.einheit, ueber=0.0)
+        return Bereich(self.heisst or self.beschreibung or self.kurzname, self.einheit,
+                       ueber=self.ueber, ab=self.ab, unter=self.unter,
+                       bis_feld=self.bis_kennwert)
 
     @property
     def ist_festwert(self) -> bool:

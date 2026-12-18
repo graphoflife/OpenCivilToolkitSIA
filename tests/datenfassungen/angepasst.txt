@@ -1,8 +1,80 @@
 == 1/beispiele.json (Datenfassung 1)
-- (nichts angepasst)
+- Grundbruch 'Sandbox': statt γ = 21 kN/m³, φ'_k = 30°, c'_k = 0 kPa und s_u,k = 50 kPa ist jetzt der Boden «BO1» mit diesen Werten gewählt, unter dem Grundwasser mit γ_g = 21 kN/m³ wie bisher.
+- Grundbruch 'Fundament Stütze': statt γ = 21 kN/m³, φ'_k = 32°, c'_k = 0 kPa und s_u,k = 50 kPa ist jetzt der Boden «BO2» mit diesen Werten gewählt, unter dem Grundwasser mit γ_g = 21 kN/m³ wie bisher.
+- Setzung 'Sandbox': die Schicht «Schicht 1» wählt jetzt den Boden «BO3», mit den bisherigen Werten.
+- Setzung 'Fundament Stütze': die Schichten «Kies, sandig», «Silt, tonig» und «Moräne» wählen jetzt die Böden «BO4», «BO5» und «BO6», mit den bisherigen Werten.
+- Pfahl 'Sandbox': die Schicht «Schicht 1» wählt jetzt den Boden «BO7», mit den bisherigen Werten und unter dem Grundwasser mit γ_g = γ wie bisher.
+- Pfahl 'Pfahl Stütze': die Schichten «Auffüllung», «Kies, sandig» und «Moräne» wählen jetzt die Böden «BO8», «BO9» und «BO10», mit den bisherigen Werten und unter dem Grundwasser mit γ_g = γ wie bisher.
+- Böschung 'Sandbox': der Hang wählt jetzt den Boden «BO11», mit den bisherigen Werten.
+- Grundbruch 'Hang': statt γ = 21 kN/m³, φ'_k = 33°, c'_k = 6 kPa und s_u,k = 50 kPa ist jetzt der Boden «BO1» mit diesen Werten gewählt, unter dem Grundwasser mit γ_g = 21 kN/m³ wie bisher.
+- Grundbruch 'Ufer': statt γ = 21 kN/m³, φ'_k = 30°, c'_k = 0 kPa und s_u,k = 50 kPa ist jetzt der Boden «BO2» mit diesen Werten gewählt, unter dem Grundwasser mit γ_g = 21 kN/m³ wie bisher.
+- Grundbruch 'Kai': statt γ = 21 kN/m³, φ'_k = 28°, c'_k = 3 kPa und s_u,k = 50 kPa ist jetzt der Boden «BO3» mit diesen Werten gewählt, unter dem Grundwasser mit γ_g = 21 kN/m³ wie bisher.
+- Grundbruch 'Seeton': statt γ = 21 kN/m³, φ'_k = 30°, c'_k = 0 kPa und s_u,k = 40 kPa ist jetzt der Boden «BO4» mit diesen Werten gewählt, unter dem Grundwasser mit γ_g = 21 kN/m³ wie bisher.
+- Grundbruch 'Schacht': statt γ = 21 kN/m³, φ'_k = 30°, c'_k = 0 kPa und s_u,k = 60 kPa ist jetzt der Boden «BO5» mit diesen Werten gewählt, unter dem Grundwasser mit γ_g = 21 kN/m³ wie bisher.
+- Setzung 'Bauwerk': die Schichten «Kiessand» und «Ton» wählen jetzt die Böden «BO6» und «BO7», mit den bisherigen Werten.
+- Setzung 'Damm': die Schichten «Auffüllung», «Seeton» und «Ton» wählen jetzt die Böden «BO8», «BO9» und «BO10», mit den bisherigen Werten.
+- Pfahl 'Kies, örtlich': die Schichten «Auffüllung», «Kies, sandig» und «Moräne» wählen jetzt die Böden «BO11», «BO12» und «BO13», mit den bisherigen Werten und unter dem Grundwasser mit γ_g = γ wie bisher.
+- Pfahl 'Ton, undrainiert': die Schichten «Seeton» und «Ton, steif» wählen jetzt die Böden «BO14» und «BO15», mit den bisherigen Werten und unter dem Grundwasser mit γ_g = γ wie bisher.
+- Pfahl 'Mikropfahl, Stab': die Schicht «Kies» wählt jetzt den Boden «BO16», mit den bisherigen Werten und unter dem Grundwasser mit γ_g = γ wie bisher.
+- Böschung 'Hang': die Schichten S1, S2 und der Hang wählen jetzt die Böden «BO17», «BO18» und «BO19», mit den bisherigen Werten.
+- Böschung 'Beispiel 17.12': die Schicht S1 und der Hang wählen jetzt die Böden «BO20» und «BO19», mit den bisherigen Werten.
+- Böschung 'Baugrube': die Schicht S1 und der Hang wählen jetzt die Böden «BO21» und «BO19», mit den bisherigen Werten.
+- Böschung 'Ufer': die Schicht S1 und der Hang wählen jetzt die Böden «BO22» und «BO19», mit den bisherigen Werten.
+- Böschung 'Hang im Erdbeben': die Schicht S1 und der Hang wählen jetzt die Böden «BO23» und «BO19», mit den bisherigen Werten.
+- Böschung 'Hang ohne Ende': der Hang wählt jetzt den Boden «BO2», mit den bisherigen Werten.
+- Böschung 'Hang ohne Ende im Erdbeben': der Hang wählt jetzt den Boden «BO24», mit den bisherigen Werten.
 
 == 2/beispiele.json (Datenfassung 2)
-- (nichts angepasst)
+- Grundbruch 'Sandbox': statt γ = 21 kN/m³, φ'_k = 30°, c'_k = 0 kPa und s_u,k = 50 kPa ist jetzt der Boden «BO1» mit diesen Werten gewählt, unter dem Grundwasser mit γ_g = 21 kN/m³ wie bisher.
+- Grundbruch 'Fundament Stütze': statt γ = 21 kN/m³, φ'_k = 32°, c'_k = 0 kPa und s_u,k = 50 kPa ist jetzt der Boden «BO2» mit diesen Werten gewählt, unter dem Grundwasser mit γ_g = 21 kN/m³ wie bisher.
+- Setzung 'Sandbox': die Schicht «Schicht 1» wählt jetzt den Boden «BO3», mit den bisherigen Werten.
+- Setzung 'Fundament Stütze': die Schichten «Kies, sandig», «Silt, tonig» und «Moräne» wählen jetzt die Böden «BO4», «BO5» und «BO6», mit den bisherigen Werten.
+- Pfahl 'Sandbox': die Schicht «Schicht 1» wählt jetzt den Boden «BO7», mit den bisherigen Werten und unter dem Grundwasser mit γ_g = γ wie bisher.
+- Pfahl 'Pfahl Stütze': die Schichten «Auffüllung», «Kies, sandig» und «Moräne» wählen jetzt die Böden «BO8», «BO9» und «BO10», mit den bisherigen Werten und unter dem Grundwasser mit γ_g = γ wie bisher.
+- Böschung 'Sandbox': der Hang wählt jetzt den Boden «BO11», mit den bisherigen Werten.
+- Grundbruch 'Hang': statt γ = 21 kN/m³, φ'_k = 33°, c'_k = 6 kPa und s_u,k = 50 kPa ist jetzt der Boden «BO1» mit diesen Werten gewählt, unter dem Grundwasser mit γ_g = 21 kN/m³ wie bisher.
+- Grundbruch 'Ufer': statt γ = 21 kN/m³, φ'_k = 30°, c'_k = 0 kPa und s_u,k = 50 kPa ist jetzt der Boden «BO2» mit diesen Werten gewählt, unter dem Grundwasser mit γ_g = 21 kN/m³ wie bisher.
+- Grundbruch 'Kai': statt γ = 21 kN/m³, φ'_k = 28°, c'_k = 3 kPa und s_u,k = 50 kPa ist jetzt der Boden «BO3» mit diesen Werten gewählt, unter dem Grundwasser mit γ_g = 21 kN/m³ wie bisher.
+- Grundbruch 'Seeton': statt γ = 21 kN/m³, φ'_k = 30°, c'_k = 0 kPa und s_u,k = 40 kPa ist jetzt der Boden «BO4» mit diesen Werten gewählt, unter dem Grundwasser mit γ_g = 21 kN/m³ wie bisher.
+- Grundbruch 'Schacht': statt γ = 21 kN/m³, φ'_k = 30°, c'_k = 0 kPa und s_u,k = 60 kPa ist jetzt der Boden «BO5» mit diesen Werten gewählt, unter dem Grundwasser mit γ_g = 21 kN/m³ wie bisher.
+- Setzung 'Bauwerk': die Schichten «Kiessand» und «Ton» wählen jetzt die Böden «BO6» und «BO7», mit den bisherigen Werten.
+- Setzung 'Damm': die Schichten «Auffüllung», «Seeton» und «Ton» wählen jetzt die Böden «BO8», «BO9» und «BO10», mit den bisherigen Werten.
+- Pfahl 'Kies, örtlich': die Schichten «Auffüllung», «Kies, sandig» und «Moräne» wählen jetzt die Böden «BO11», «BO12» und «BO13», mit den bisherigen Werten und unter dem Grundwasser mit γ_g = γ wie bisher.
+- Pfahl 'Ton, undrainiert': die Schichten «Seeton» und «Ton, steif» wählen jetzt die Böden «BO14» und «BO15», mit den bisherigen Werten und unter dem Grundwasser mit γ_g = γ wie bisher.
+- Pfahl 'Mikropfahl, Stab': die Schicht «Kies» wählt jetzt den Boden «BO16», mit den bisherigen Werten und unter dem Grundwasser mit γ_g = γ wie bisher.
+- Böschung 'Hang': die Schichten S1, S2 und der Hang wählen jetzt die Böden «BO17», «BO18» und «BO19», mit den bisherigen Werten.
+- Böschung 'Beispiel 17.12': die Schicht S1 und der Hang wählen jetzt die Böden «BO20» und «BO19», mit den bisherigen Werten.
+- Böschung 'Baugrube': die Schicht S1 und der Hang wählen jetzt die Böden «BO21» und «BO19», mit den bisherigen Werten.
+- Böschung 'Ufer': die Schicht S1 und der Hang wählen jetzt die Böden «BO22» und «BO19», mit den bisherigen Werten.
+- Böschung 'Hang im Erdbeben': die Schicht S1 und der Hang wählen jetzt die Böden «BO23» und «BO19», mit den bisherigen Werten.
+- Böschung 'Hang ohne Ende': der Hang wählt jetzt den Boden «BO2», mit den bisherigen Werten.
+- Böschung 'Hang ohne Ende im Erdbeben': der Hang wählt jetzt den Boden «BO24», mit den bisherigen Werten.
 
 == 3/beispiele.json (Datenfassung 3)
+- Grundbruch 'Sandbox': statt γ = 21 kN/m³, φ'_k = 30°, c'_k = 0 kPa und s_u,k = 50 kPa ist jetzt der Boden «BO1» mit diesen Werten gewählt, unter dem Grundwasser mit γ_g = 21 kN/m³ wie bisher.
+- Grundbruch 'Fundament Stütze': statt γ = 21 kN/m³, φ'_k = 32°, c'_k = 0 kPa und s_u,k = 50 kPa ist jetzt der Boden «BO2» mit diesen Werten gewählt, unter dem Grundwasser mit γ_g = 21 kN/m³ wie bisher.
+- Setzung 'Sandbox': die Schicht «Schicht 1» wählt jetzt den Boden «BO3», mit den bisherigen Werten.
+- Setzung 'Fundament Stütze': die Schichten «Kies, sandig», «Silt, tonig» und «Moräne» wählen jetzt die Böden «BO4», «BO5» und «BO6», mit den bisherigen Werten.
+- Pfahl 'Sandbox': die Schicht «Schicht 1» wählt jetzt den Boden «BO7», mit den bisherigen Werten und unter dem Grundwasser mit γ_g = γ wie bisher.
+- Pfahl 'Pfahl Stütze': die Schichten «Auffüllung», «Kies, sandig» und «Moräne» wählen jetzt die Böden «BO8», «BO9» und «BO10», mit den bisherigen Werten und unter dem Grundwasser mit γ_g = γ wie bisher.
+- Böschung 'Sandbox': der Hang wählt jetzt den Boden «BO11», mit den bisherigen Werten.
+- Grundbruch 'Hang': statt γ = 21 kN/m³, φ'_k = 33°, c'_k = 6 kPa und s_u,k = 50 kPa ist jetzt der Boden «BO1» mit diesen Werten gewählt, unter dem Grundwasser mit γ_g = 21 kN/m³ wie bisher.
+- Grundbruch 'Ufer': statt γ = 21 kN/m³, φ'_k = 30°, c'_k = 0 kPa und s_u,k = 50 kPa ist jetzt der Boden «BO2» mit diesen Werten gewählt, unter dem Grundwasser mit γ_g = 21 kN/m³ wie bisher.
+- Grundbruch 'Kai': statt γ = 21 kN/m³, φ'_k = 28°, c'_k = 3 kPa und s_u,k = 50 kPa ist jetzt der Boden «BO3» mit diesen Werten gewählt, unter dem Grundwasser mit γ_g = 21 kN/m³ wie bisher.
+- Grundbruch 'Seeton': statt γ = 21 kN/m³, φ'_k = 30°, c'_k = 0 kPa und s_u,k = 40 kPa ist jetzt der Boden «BO4» mit diesen Werten gewählt, unter dem Grundwasser mit γ_g = 21 kN/m³ wie bisher.
+- Grundbruch 'Schacht': statt γ = 21 kN/m³, φ'_k = 30°, c'_k = 0 kPa und s_u,k = 60 kPa ist jetzt der Boden «BO5» mit diesen Werten gewählt, unter dem Grundwasser mit γ_g = 21 kN/m³ wie bisher.
+- Setzung 'Bauwerk': die Schichten «Kiessand» und «Ton» wählen jetzt die Böden «BO6» und «BO7», mit den bisherigen Werten.
+- Setzung 'Damm': die Schichten «Auffüllung», «Seeton» und «Ton» wählen jetzt die Böden «BO8», «BO9» und «BO10», mit den bisherigen Werten.
+- Pfahl 'Kies, örtlich': die Schichten «Auffüllung», «Kies, sandig» und «Moräne» wählen jetzt die Böden «BO11», «BO12» und «BO13», mit den bisherigen Werten und unter dem Grundwasser mit γ_g = γ wie bisher.
+- Pfahl 'Ton, undrainiert': die Schichten «Seeton» und «Ton, steif» wählen jetzt die Böden «BO14» und «BO15», mit den bisherigen Werten und unter dem Grundwasser mit γ_g = γ wie bisher.
+- Pfahl 'Mikropfahl, Stab': die Schicht «Kies» wählt jetzt den Boden «BO16», mit den bisherigen Werten und unter dem Grundwasser mit γ_g = γ wie bisher.
+- Böschung 'Hang': die Schichten S1, S2 und der Hang wählen jetzt die Böden «BO17», «BO18» und «BO19», mit den bisherigen Werten.
+- Böschung 'Beispiel 17.12': die Schicht S1 und der Hang wählen jetzt die Böden «BO20» und «BO19», mit den bisherigen Werten.
+- Böschung 'Baugrube': die Schicht S1 und der Hang wählen jetzt die Böden «BO21» und «BO19», mit den bisherigen Werten.
+- Böschung 'Ufer': die Schicht S1 und der Hang wählen jetzt die Böden «BO22» und «BO19», mit den bisherigen Werten.
+- Böschung 'Hang im Erdbeben': die Schicht S1 und der Hang wählen jetzt die Böden «BO23» und «BO19», mit den bisherigen Werten.
+- Böschung 'Hang ohne Ende': der Hang wählt jetzt den Boden «BO2», mit den bisherigen Werten.
+- Böschung 'Hang ohne Ende im Erdbeben': der Hang wählt jetzt den Boden «BO24», mit den bisherigen Werten.
+
+== 4/beispiele.json (Datenfassung 4)
 - (nichts angepasst)

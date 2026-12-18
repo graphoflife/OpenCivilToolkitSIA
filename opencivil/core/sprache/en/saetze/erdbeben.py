@@ -8,7 +8,7 @@ SAETZE: Dict[str, str] = {
     "0.5 nach Vorgabe – verlangt ist eine mittlere Steifigkeit bis zum Fliessbeginn":
         "0.5 by default – required is a mean [Steifigkeit:sg] up to the onset of yielding",
     "5 bis 20 m Lockergestein wie C oder D über steiferem Grund":
-        "5 to 20 m of loose soil like C or D over a stiffer substratum",
+        "5 to 20 m of loose [Boden:sg] like C or D over a stiffer substratum",
     "Angaben zum Gebäude": "[Gebäude:Sg] data",
     "Anteil der ungerissenen Biegesteifigkeit": "Share of the uncracked [Biegesteifigkeit:sg]",
     "Aufriss regelmässig": "Regular in elevation",
@@ -23,7 +23,7 @@ SAETZE: Dict[str, str] = {
     "Ersatzkraftverfahren": "[Ersatzkraftverfahren:Sg]",
     "Ersatzkraftverfahren – {gebaeude.name}": "[Ersatzkraftverfahren:Sg] – {gebaeude.name}",
     "Ersatzkräfte": "[Ersatzkraft:Pl]",
-    "Fels, darüber höchstens 5 m Lockergestein": "Rock, with at most 5 m of loose soil above",
+    "Fels, darüber höchstens 5 m Lockergestein": "Rock, with at most 5 m of loose [Boden:sg] above",
     "Gewichte der Geschosse": "Weights of the [Geschoss:pl]",
     "Grenze der Grundschwingzeit": "Limit of the [Grundschwingzeit:sg]",
     "Grundriss regelmässig": "Regular in plan",
@@ -184,7 +184,7 @@ SAETZE: Dict[str, str] = {
         (
             "[Biegesteifigkeit:Sg] of the [Kern:sg] in {r}, from the bottom – a force in {r} bends"
             " it about {i}, with {zeichen}"),
-    "Bodenparameter": "Soil parameter",
+    "Bodenparameter": "[Boden:Sg] parameter",
     (
         "Das Beben wird durch waagrechte Kräfte ersetzt: je Hauptrichtung eine Ersatzkraft aus dem"
         " Bemessungsspektrum bei der Grundschwingzeit, verteilt auf die Geschosse nach Höhe und "

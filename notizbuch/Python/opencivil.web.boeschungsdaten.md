@@ -1,5 +1,5 @@
 ---
-erzeugt: 3c43e924fb49
+erzeugt: 240aa5496da5
 art: modul
 tags: [modul]
 ---
@@ -171,9 +171,8 @@ Bis wohin das Bild die unterste Schicht füllt, in m – siehe [[opencivil.web.b
 def katalog() -> Dict[str, Any]
 ```
 
-Die Teile mit Vorsilbe, Namen und Form (`TEILE`), welche Werte ein Boden
-je Verhalten liest – die Felder einer Schicht in der Seitenleiste –,
-welche Verfahren es für einen Kreis gibt – ein Polygon rechnet nach
+Die Teile mit Vorsilbe, Namen und Form (`TEILE`), welche Verfahren es
+für einen Kreis gibt – ein Polygon rechnet nach
 Janbu –, die Stellungen der Schalter einer Last und einer Wand,
 welche Werte eine Wand je Widerstand liest, die Stellungen der
 Schalter des Erdbebens: ob mit Erdbeben, und q_a – Zone, Baugrund und
@@ -205,7 +204,6 @@ einer Böschung und ob Wasser im Hang strömt.
 - [[opencivil.core.rechenwerk]]
 - [[opencivil.core.sprache]]
 - [[opencivil.core.wahl]]
-- [[opencivil.geotechnik.verhalten]]
 - [[opencivil.projekt]]
 - [[opencivil.projekt.boeschung]]
 

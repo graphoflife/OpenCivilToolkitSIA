@@ -19,6 +19,7 @@ from __future__ import annotations
 import copy
 import math
 from functools import lru_cache
+from typing import Dict
 
 from opencivil.core.sprache import T
 from opencivil.decke.feld import BILDGROESSEN as STREIFENGROESSEN
@@ -59,6 +60,17 @@ def beispiel() -> Projekt:
     projekt.beton("C30/37")
     projekt.stahl("B500B")
     projekt.fluessigkeit()
+    # Der Baugrund unter der Stütze, je Schicht ein Boden: Grundbruch,
+    # Setzung und Pfahl wählen dieselben. Davor das Lockergestein -- es
+    # bekommt, was neu angelegt wird. Die Namen der Böden und der
+    # Schichten, die wie sie heissen, kommen in der Sprache der Seite.
+    projekt.boden()
+    auffuellung = projekt.eigener_boden(name=T("Auffüllung"), gamma=19.0, gamma_g=20.0, E_s=10.0)
+    kies = projekt.eigener_boden(name=T("Kies, sandig"), gamma=21.0, gamma_g=22.0, phi_k=32.0,
+                                 M_E=60.0, M_E_strich=180.0, E_s=60.0)
+    silt = projekt.eigener_boden(name=T("Silt, tonig"), M_E=15.0, M_E_strich=45.0)
+    moraene = projekt.eigener_boden(name=T("Moräne"), gamma=22.0, gamma_g=23.0, phi_k=36.0,
+                                    c_k=5.0, M_E=100.0, M_E_strich=250.0, E_s=120.0)
     # Aussen y, innen x -- der übliche Fall: die Querrichtung läuft unten
     # und oben durch, die Tragrichtung liegt dazwischen und verliert
     # dadurch statische Höhe. Die 2. Lage trägt eine Zulage.
@@ -105,9 +117,9 @@ def beispiel() -> Projekt:
     for groesse in ("M", "V", "N", "lagerkraefte"):
         rahmen.diagramm(gzt, groesse)
     rahmen.diagramm(gzg, "verschiebung")
-    # Ein Einzelfundament 2.0 × 2.5 m, 1.2 m tief, das Grundwasser tiefer
-    # als der Gleitkörper -- grün, wie der Rest.
-    fundament = projekt.grundbruch("Fundament Stütze", phi_k=32.0, b=2.0, L=2.5,
+    # Ein Einzelfundament 2.0 × 2.5 m, 1.2 m tief im Kies, das Grundwasser
+    # tiefer als der Gleitkörper -- grün, wie der Rest.
+    fundament = projekt.grundbruch("Fundament Stütze", boden=kies.kennung, b=2.0, L=2.5,
                                    t=1.2, t1=5.0)
     fundament.kombination("Tragsicherheit", N_Ed=1500.0, T_Ed=150.0)
     # Und seine Setzung: bis zur Sohle 1.2 m Aushub, das ist die
@@ -115,16 +127,17 @@ def beispiel() -> Projekt:
     # ersten Mal. Unter dem Kies ein weicher Silt, darunter Moräne.
     setzung = projekt.setzung("Fundament Stütze", B=2.0, L=2.5, q_W=24.0, q_E=196.0,
                               s_zul=25.0)
-    setzung.schicht("Kies, sandig", d=2.0, M_E=60.0, M_E_strich=180.0)
-    setzung.schicht("Silt, tonig", d=3.0, M_E=15.0, M_E_strich=45.0)
-    setzung.schicht("Moräne", d=4.0, M_E=100.0, M_E_strich=250.0)
+    setzung.schicht(T("Kies, sandig"), d=2.0, boden=kies.kennung)
+    setzung.schicht(T("Silt, tonig"), d=3.0, boden=silt.kennung)
+    setzung.schicht(T("Moräne"), d=4.0, boden=moraene.kennung)
     # Und als Pfahl gegründet: ein Bohrpfahl ⌀ 900 durch die Auffüllung, die
     # nicht trägt, und den Kies bis in die Moräne, am Kopf auch quer belastet
     # -- grün, wie der Rest. Der Spitzendruck gerechnet, wie vor 2026-11-27.
+    # Unter dem Grundwasser zählt je Schicht γ_g − γ_w.
     pfahl = projekt.pfahl("Pfahl Stütze", D=900.0, L=12.0, t_K=1.5, t_w=3.0, spitze="rechnen")
-    pfahl.schicht("Auffüllung", d=2.0, gamma=19.0, mantel="eingeben", q_s=0.0, E_s=10.0)
-    pfahl.schicht("Kies, sandig", d=6.0, gamma=21.0, phi_k=34.0, K=0.44, E_s=60.0)
-    pfahl.schicht("Moräne", d=15.0, gamma=22.0, phi_k=36.0, c_k=5.0, K=0.41, E_s=120.0)
+    pfahl.schicht(T("Auffüllung"), d=2.0, boden=auffuellung.kennung, mantel="eingeben", q_s=0.0)
+    pfahl.schicht(T("Kies, sandig"), d=6.0, boden=kies.kennung, K=0.44)
+    pfahl.schicht(T("Moräne"), d=15.0, boden=moraene.kennung, K=0.41)
     pfahl.kombination("Tragsicherheit", N_Ed=2000.0, H_Ed=100.0)
     # Und das Haus im Erdbeben: vier Geschosse auf einem Kern aus vier
     # getrennten Wänden 5000 × 250 mm, zwei in x an den Längsseiten, zwei
@@ -194,6 +207,7 @@ def pruefprojekt() -> Projekt:
     p.profilblech("SE 350 G")
     p.fluessigkeit()
     p.mauerwerk("MK")
+    p.boden()
     decke = p.platte("Decke", h=300, x=[18, 12], x_zulage=[12, 0], y=[12, 12],
                      rissanforderung="erhoeht", duktilitaet=True, sproede=True,
                      sproede_zug=True, zwaengung=True, zwaengung_begrenzt=True,
@@ -329,9 +343,10 @@ def pruefprojekt() -> Projekt:
     _durchstanzstellen(p)
     _fachwerkmodell(p)
     mauerwerk.waende(p)
-    _grundbrueche(p)
-    _setzungen(p)
-    _pfaehle(p)
+    boden = _boeden(p)
+    _grundbrueche(p, boden)
+    _setzungen(p, boden)
+    _pfaehle(p, boden)
     boeschung.boeschungen(p)
     _gebaeude(p)
     # Zwei Verbundstützen und zwei Blechverbunddecken zuletzt: so behalten
@@ -430,9 +445,8 @@ def _fachwerkmodell(p: Projekt) -> None:
     Eine Wandscheibe 6 × 3 m mit einer Türe, links fest, rechts auf einem
     Rollenlager, oben zwei Lasten -- eine schräg. Gesucht im Raster von 1 m;
     dieselbe Wand noch einmal mit «Zug nur waagrecht und senkrecht», im
-    Raster von 0.5 m: mit 1 m ginge so kein Fachwerk auf. Und ein drittes Mal
-    nach dem Verfahren SIMP, im Netz von 0.2 m. Ihre Fachwerke sucht erst
-    :func:`jeder_nachweis`.
+    Raster von 0.5 m, und ein drittes Mal nach dem Verfahren SIMP, im Netz
+    von 0.2 m. Ihre Fachwerke sucht erst :func:`jeder_nachweis`.
     """
     for name, art in WANDSCHEIBEN:
         _wandscheibe(p.fachwerkmodell(name), art)
@@ -493,34 +507,59 @@ def _durchstanzstellen(p: Projekt) -> None:
     p.durchstanzen("Wandecke", lage="wandecke", t=250, V_d=300.0)
 
 
-def _grundbrueche(p: Projekt) -> None:
+def _boeden(p: Projekt) -> Dict[str, str]:
+    """
+    Die Böden von Grundbruch, Setzung und Pfahl, je Name die Kennung. Was
+    ein Boden nicht nennt, hat er vom Lockergestein; gesättigt wiegt er
+    1 kN/m³ mehr. Auffüllung und Seeton wählen der Damm und ein Pfahl
+    gemeinsam. Die Namen kommen in der Sprache der Seite.
+    """
+    boeden = (
+        (T("Hangschutt"), dict(gamma=21.0, gamma_g=22.0, phi_k=33.0, c_k=6.0)),
+        (T("Silt, sandig"), dict(gamma=21.0, gamma_g=22.0, phi_k=28.0, c_k=3.0)),
+        (T("Seeton, vorbelastet"), dict(gamma=21.0, gamma_g=22.0, s_u=40.0)),
+        (T("Ton, mittelsteif"), dict(gamma=21.0, gamma_g=22.0, s_u=60.0)),
+        (T("Kiessand"), dict(M_E=1000.0, M_E_strich=3000.0)),
+        (T("Ton, weich"), dict(M_E=4.0, M_E_strich=24.0)),
+        (T("Auffüllung"), dict(gamma=19.0, gamma_g=20.0, M_E=8.0, M_E_strich=30.0, E_s=8.0)),
+        (T("Seeton"), dict(gamma=18.0, gamma_g=19.0, s_u=25.0, M_E=5.0, M_E_strich=25.0,
+                           E_s=6.0)),
+        (T("Ton, siltig"), dict(M_E=7.0, M_E_strich=35.0)),
+        (T("Kies, sandig"), dict(gamma=21.0, gamma_g=22.0, phi_k=34.0, E_s=50.0)),
+        (T("Moräne"), dict(gamma=22.0, gamma_g=23.0, phi_k=36.0, c_k=5.0, E_s=100.0)),
+        (T("Ton, steif"), dict(gamma=20.0, gamma_g=21.0, s_u=110.0, E_s=40.0)),
+        (T("Kies"), dict(gamma=21.0, gamma_g=22.0, phi_k=35.0, E_s=80.0)),
+    )
+    return {name: p.eigener_boden(name=name, **werte).kennung for name, werte in boeden}
+
+
+def _grundbrueche(p: Projekt, boden: Dict[str, str]) -> None:
     """
     Jede Lage des Grundwassers und beide Arten des Bodens: drainiert mit
     Kohäsion, geneigter Sohle, geneigtem Gelände, Auflast und dem
     Wasser im Gleitkörper, dazu eine Last, so schräg, dass die Klammer
     eines Lastneigungsfaktors unter null fällt; das Wasser über der Sohle
-    und auf ihrer Höhe, dort ein langer Streifen; undrainiert flach und
-    tief eingebunden, einmal so schräg belastet, dass es keinen
-    Widerstand gibt.
+    -- im Lockergestein -- und auf ihrer Höhe, dort ein langer Streifen;
+    undrainiert flach und tief eingebunden, einmal so schräg belastet,
+    dass es keinen Widerstand gibt.
     """
-    hang = p.grundbruch("Hang", phi_k=33.0, c_k=6.0, b=1.6, L=4.0, t=0.8, t1=2.0,
+    hang = p.grundbruch("Hang", boden=boden["Hangschutt"], b=1.6, L=4.0, t=0.8, t1=2.0,
                         alpha=5.0, beta=15.0, q_Ed=10.0, delta_faktor=0.67)
     hang.kombination("Normal", N_Ed=900.0, T_Ed=120.0)
     hang.kombination("Steil", N_Ed=150.0, T_Ed=300.0)
-    p.grundbruch("Ufer", phi_k=30.0, b=1.5, L=1.5, t=1.0, t1=0.4).kombination(
+    p.grundbruch("Ufer", b=1.5, L=1.5, t=1.0, t1=0.4).kombination(
         "Tragsicherheit", N_Ed=1200.0, T_Ed=100.0)
-    p.grundbruch("Kai", phi_k=28.0, c_k=3.0, b=2.0, L=20.0, t=1.5, t1=1.5).kombination(
-        "Tragsicherheit", N_Ed=2000.0, T_Ed=80.0)
-    seeton = p.grundbruch("Seeton", verhalten="undrainiert", s_u=40.0, b=1.5, L=2.0,
-                          t=0.8, alpha=4.0, beta=10.0)
+    p.grundbruch("Kai", boden=boden["Silt, sandig"], b=2.0, L=20.0, t=1.5,
+                 t1=1.5).kombination("Tragsicherheit", N_Ed=2000.0, T_Ed=80.0)
+    seeton = p.grundbruch("Seeton", boden=boden["Seeton, vorbelastet"], verhalten="undrainiert",
+                          b=1.5, L=2.0, t=0.8, alpha=4.0, beta=10.0)
     seeton.kombination("Normal", N_Ed=300.0, T_Ed=40.0)
     seeton.kombination("Zu schräg", N_Ed=300.0, T_Ed=200.0)
-    p.grundbruch("Schacht", verhalten="undrainiert", s_u=60.0, b=1.2, L=1.2,
-                 t=2.0).kombination(
-        "Tragsicherheit", N_Ed=900.0, T_Ed=30.0)
+    p.grundbruch("Schacht", boden=boden["Ton, mittelsteif"], verhalten="undrainiert", b=1.2,
+                 L=1.2, t=2.0).kombination("Tragsicherheit", N_Ed=900.0, T_Ed=30.0)
 
 
-def _setzungen(p: Projekt) -> None:
+def _setzungen(p: Projekt, boden: Dict[str, str]) -> None:
     """
     Das Beispiel der Tabelle 8.4 des Kapitels -- ein Bauwerk 15 × 8 m, starr,
     auf Kiessand über Ton; der Kiessand setzt sich dort nicht, hier fast
@@ -528,17 +567,17 @@ def _setzungen(p: Projekt) -> None:
     Wiederbelastung, und eine Berechnung ohne Schicht.
     """
     bauwerk = p.setzung("Bauwerk", B=8.0, L=15.0, q_E=60.0, s_zul=20.0, dz=1.0)
-    bauwerk.schicht("Kiessand", d=5.0, M_E=1000.0, M_E_strich=3000.0)
-    bauwerk.schicht("Ton", d=4.0, M_E=4.0, M_E_strich=24.0)
+    bauwerk.schicht("Kiessand", d=5.0, boden=boden["Kiessand"])
+    bauwerk.schicht("Ton", d=4.0, boden=boden["Ton, weich"])
     damm = p.setzung("Damm", B=6.0, L=40.0, steifigkeit="schlaff", q_W=20.0, q_E=80.0,
                      s_zul=120.0)
-    damm.schicht("Auffüllung", d=1.5, M_E=8.0, M_E_strich=30.0)
-    damm.schicht("Seeton", d=6.0, M_E=5.0, M_E_strich=25.0)
-    damm.schicht("Ton", d=4.0, M_E=7.0, M_E_strich=35.0)
+    damm.schicht("Auffüllung", d=1.5, boden=boden["Auffüllung"])
+    damm.schicht("Seeton", d=6.0, boden=boden["Seeton"])
+    damm.schicht("Ton", d=4.0, boden=boden["Ton, siltig"])
     p.setzung("Ohne Schicht")
 
 
-def _pfaehle(p: Projekt) -> None:
+def _pfaehle(p: Projekt, boden: Dict[str, str]) -> None:
     """
     Jede Spielart des Pfahls. Ein Bohrpfahl im Kies, das Grundwasser teilt
     eine Schicht, die oberste trägt nicht; sein Fuss schert örtlich ab, in
@@ -554,19 +593,17 @@ def _pfaehle(p: Projekt) -> None:
     stärker, als dieser hält.
     """
     kies = p.pfahl("Kies, örtlich", D=900.0, L=12.0, t_K=1.0, t_w=4.0, spitze="rechnen")
-    kies.schicht("Auffüllung", d=2.5, gamma=19.0, mantel="eingeben", q_s=0.0, E_s=8.0)
-    kies.schicht("Kies, sandig", d=7.0, gamma=21.0, phi_k=34.0, K=0.44, E_s=50.0)
-    kies.schicht("Moräne", d=20.0, gamma=22.0, phi_k=36.0, c_k=5.0, K=0.6, delta_faktor=0.8,
-                 E_s=100.0)
+    kies.schicht("Auffüllung", d=2.5, boden=boden["Auffüllung"], mantel="eingeben", q_s=0.0)
+    kies.schicht("Kies, sandig", d=7.0, boden=boden["Kies, sandig"], K=0.44)
+    kies.schicht("Moräne", d=20.0, boden=boden["Moräne"], K=0.6, delta_faktor=0.8)
     kies.kombination("Druck", N_Ed=2000.0, H_Ed=150.0, M_Ed=80.0)
     kies.kombination("Zug", N_Ed=-300.0)
 
     ton = p.pfahl("Ton, undrainiert", D=1200.0, L=15.0, t_K=0.5, t_w=1.0, spitze="rechnen",
                   abscheren="allgemein", n=16, phi_l=26.0, kopf="eingespannt")
-    ton.schicht("Seeton", d=8.0, gamma=18.0, verhalten="undrainiert", s_u=25.0, alpha=0.6,
-                E_s=6.0)
-    ton.schicht("Ton, steif", d=20.0, gamma=20.0, verhalten="undrainiert", s_u=110.0,
-                alpha=0.9, E_s=40.0)
+    ton.schicht("Seeton", d=8.0, boden=boden["Seeton"], verhalten="undrainiert", alpha=0.6)
+    ton.schicht("Ton, steif", d=20.0, boden=boden["Ton, steif"], verhalten="undrainiert",
+                alpha=0.9)
     ton.kombination("Druck", N_Ed=6000.0, H_Ed=300.0, M_Ed=200.0)
 
     rohr = p.pfahl("Mikropfahl, Versuch", art="mikropfahl", D=200.0, L=8.0, t_K=0.5,
@@ -578,8 +615,7 @@ def _pfaehle(p: Projekt) -> None:
     stab = p.pfahl("Mikropfahl, Stab", art="mikropfahl", D=150.0, L=6.0, t_K=0.0, t_w=10.0,
                    grundlage="erfahrung", tragglied="stab", d_a=40.0, dt=2.0,
                    spitze="eingeben", q_b=2500.0)
-    stab.schicht("Kies", d=12.0, gamma=21.0, phi_k=35.0, mantel="eingeben", q_s=120.0,
-                 E_s=80.0)
+    stab.schicht("Kies", d=12.0, boden=boden["Kies"], mantel="eingeben", q_s=120.0)
     stab.kombination("Zug", N_Ed=-150.0, H_Ed=5.0)
 
 

@@ -3,9 +3,10 @@ opencivil/geotechnik/setzung.py -- die Setzung eines Flachfundaments auf geschic
 
 VERANTWORTUNG:
 Das :class:`Setzungsfundament` -- die Lastfläche L × B, die Pressungen in der
-Sohle, die zulässige Setzung und die Schichten des Baugrunds mit ihren
-M_E-Werten, als Vorgaben im Rechenwerk -- und der Nachweis :class:`Setzung`:
-s ≤ s_zul.
+Sohle, die zulässige Setzung und die Schichten des Baugrunds, als Vorgaben
+im Rechenwerk, je Schicht mit den M_E-Werten ihres Bodens, eines Materials
+(:class:`~opencivil.geotechnik.boden.Bodenwert`) -- und der Nachweis
+:class:`Setzung`: s ≤ s_zul.
 
 DAS VERFAHREN (Kap. 8.2 bis 8.5):
 Jede Schicht wird in gleich dicke Teilschichten von höchstens Δz_max
@@ -66,6 +67,8 @@ from opencivil.core.sprache import T, normstelle
 from opencivil.core.vorgaben import SCHICHT, Feld, Gruppe
 from opencivil.core.wahl import Wahl
 from opencivil.core.wert import Wert, WertDef
+from opencivil.geotechnik.boden import Bodenwert
+from opencivil.material.basis import Baustoff
 
 #: Wo der kennzeichnende Punkt K liegt: 0.13 L und 0.13 B von einer Ecke (Bild 8.15).
 K = 0.13
@@ -194,9 +197,15 @@ _MODUL = "Kap. 5.3, 8.5; SIA 267:2013, 5.3.2.8"
 #: Kasten je Schicht, in der Maske eine Zeile.
 JE_SCHICHT = (Gruppe(SCHICHT, lambda: (
     Feld("d", "d", M, T("Dicke der #"), 2, schritt=0.5),
+)),)
+
+#: Was jede Schicht aus ihrem Boden liest: seine M_E-Werte, im Kasten der
+#: Schicht nach der Dicke (:class:`~opencivil.geotechnik.boden.Bodenwert`).
+#: Bis 2026-12-18 Vorgaben der Schicht.
+AUS_DEM_BODEN = (
     Feld("M_E", "M_E", MN_PRO_M2, T("M_E-Wert der #, Erstbelastung"), 1, _MODUL),
     Feld("M_E_strich", "M'_E", MN_PRO_M2, T("M_E-Wert der #, Wiederbelastung"), 1, _MODUL),
-)),)
+)
 
 
 @dataclass(frozen=True)
@@ -207,11 +216,8 @@ class Schicht:
     d: Groesse
     """Die Dicke der Schicht."""
 
-    M_E: Groesse
-    """Der M_E-Wert der Erstbelastung."""
-
-    M_E_strich: Groesse
-    """Der M_E-Wert der Wiederbelastung, M'_E."""
+    boden: Baustoff
+    """Der Boden, ein Material: seine M_E-Werte bei Erst- und Wiederbelastung."""
 
 
 @dataclass
@@ -253,11 +259,15 @@ class Setzungsfundament(Rechenobjekt):
             for f in gruppe.fuer(self):
                 self._vorgabe(f, gruppe.titel, getattr(self, f.kurz))
         for i, schicht in enumerate(self.schichten, start=1):
+            kasten = T("Schicht {nummer}: {name}", nummer=i, name=schicht.name)
             for gruppe in JE_SCHICHT:
                 for f in gruppe.fuer(schicht):
-                    self._vorgabe(f.nummeriert(i),
-                                  T("Schicht {nummer}: {name}", nummer=i, name=schicht.name),
-                                  getattr(schicht, f.kurz))
+                    self._vorgabe(f.nummeriert(i), kasten, getattr(schicht, f.kurz))
+            for f in AUS_DEM_BODEN:
+                feld = f.nummeriert(i)
+                wert = Bodenwert(feld, self.id, self.abschnitt, kasten, schicht.boden, f.kurz)
+                self.definitionen[feld.kurz] = wert.ausgabe
+                self.berechnungen.append(wert)
 
     def _vorgabe(self, f: Feld, gruppe: str, groesse: Groesse) -> None:
         d, vorgabe = f.vorgabe(self.id, self.abschnitt, gruppe, groesse)

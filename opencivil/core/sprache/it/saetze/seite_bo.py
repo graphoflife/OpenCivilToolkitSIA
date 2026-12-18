@@ -176,7 +176,6 @@ SAETZE: Dict[str, str] = {
         (
             "Griglia di ricerca – un rettangolo da due [Ecke:pl], con i centri dei cerchi; la "
             "barra laterale dà il loro numero e i raggi"),
-    "Unter dem Grundwasserspiegel": "Sotto [Grundwasserspiegel:il]",
     "Unter dem Spiegel zählt jede Schicht gesättigt, mit γ_g. Seine Punkte verschiebt man mit V.":
         (
             "Sotto il livello ogni strato conta come saturo, con γ_g. I suoi punti si spostano con"
@@ -241,6 +240,9 @@ SAETZE: Dict[str, str] = {
     "{teil} {koerper} mit ΔR_d = {delta} kN/m": "{teil} {koerper} con ΔR_d = {delta} kN/m",
     "{wort} – so viel hält {teil} dem Gleitkörper {koerper} entgegen":
         "{wort} – tanto {teil} oppone [Gleitkörper:al] {koerper}",
-    "Über dem Grundwasserspiegel, feucht": "Sopra [Grundwasserspiegel:il], umido",
     "{name}: ΔR_d = {wert} kN/m": "{name}: ΔR_d = {wert} kN/m",
+    "Der Boden – seine Raumlasten und seine Festigkeit stehen am Material":
+        (
+            "[Boden:Il] – i suoi [Raumlast:pl] e la sua [Scherfestigkeit:sg] sono definiti "
+            "[Material:nel]"),
 }

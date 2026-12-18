@@ -445,7 +445,6 @@ SAETZE: Dict[str, str] = {
         "[Sorte:Sg] «{sorte}» sconosciuta per {art}. Disponibili: {sorten}.",
     "Verformung": "[Verformung:Sg]",
     "Verformungsfall": "Caso di [Verformung:sg]",
-    "Verformungsmodul E_s,k": "Modulo di [Verformung:sg] E_s,k",
     "Verhaltensbeiwert q_x": "[Verhaltensbeiwert:Sg] q_x",
     "Verhaltensbeiwert q_y": "[Verhaltensbeiwert:Sg] q_y",
     "Verhältnis der Endmomente um {achse}, −1 bis 1":
@@ -540,7 +539,6 @@ SAETZE: Dict[str, str] = {
             "lo strumento calcola [Kern:un] solo in [Stahlbeton:sg]"),
     "die Querschnittsanalyse «{unfertig.name}» rechnet nicht ({unfertig.grund})":
         "[Querschnittsanalyse:il] «{unfertig.name}» non calcola ({unfertig.grund})",
-    "die Raumlast": "[Raumlast:il]",
     "die Sandbox ({app}) fehlt – eine Sandbox lässt sich nicht löschen, nur zurücksetzen.":
         "manca la sandbox ({app}) – una sandbox non si può eliminare, solo reimpostare.",
     "die Sandbox heisst «{SANDBOX}», nicht «{sandbox.name}».":
@@ -697,12 +695,6 @@ SAETZE: Dict[str, str] = {
     "{satz}.": "{satz}.",
     "{self.n} Stäbe ⌀ {self.phi_l:g} berühren sich auf dem Kreis mit r_s = {r_s:g} mm.":
         "{self.n} barre ⌀ {self.phi_l:g} si toccano sul cerchio con r_s = {r_s:g} mm.",
-    (
-        "{was} γ = {gamma:g} kN/m³ muss grösser sein als die des Wassers «{wasser.name}», γ_w = "
-        "{gamma_w:g} kN/m³ – sonst ist γ' nicht positiv."):
-        (
-            "{was} γ = {gamma:g} kN/m³ deve essere maggiore di quello dell’acqua «{wasser.name}», "
-            "γ_w = {gamma_w:g} kN/m³ – altrimenti γ − γ_w non è positivo."),
     "{wert} gibt es als '{f.name}' nicht. Möglich sind: {moeglich}.":
         "{wert} non esiste come «{f.name}». Possibili: {moeglich}.",
     (
@@ -872,13 +864,6 @@ SAETZE: Dict[str, str] = {
             "La stessa [Platte:sg] secondo la FEM con una mesh di 0.5 m, [Träger:un] 300 mm sotto "
             "[Platte:il]: ogni immagine [Platte:del], anche [Durchbiegung:il], [Schnitt:un] "
             "trasversale attraverso [Feld:i] e M e V di [Träger:un]."),
-    (
-        "Dieselbe Wand mit «Zug nur waagrecht und senkrecht»: Zugstäbe liegen wie eine Bewehrung. "
-        "Im Raster von 1 m ginge so kein Fachwerk auf, darum 0.5 m. Dann «Fachwerk suchen»."):
-        (
-            "La stessa [Wand:sg] con «Trazione solo orizzontale e verticale»: i tiranti stanno "
-            "come [Bewehrung:un]. Con una griglia di 1 m così [Fachwerk:nessun] funzionerebbe, "
-            "perciò 0.5 m. Poi «Cerca [Fachwerk:sg]»."),
     (
         "Dieselbe Wand nach dem Verfahren SIMP im Netz von 0.2 m: «Fachwerk suchen» verteilt das "
         "Material zur steifsten Form, und daraus liest das Werkzeug ein Fachwerk."):
@@ -1567,4 +1552,74 @@ SAETZE: Dict[str, str] = {
             "[Stütze:sg] prende F/2, in alto e in basso con [Moment:il] FL/4, e il traverso si "
             "sposta di FL³/(24EI)."),
     "Zweifeldträger": "[Balken:Sg] a due [Feld:pl]",
+    (
+        "Dieselbe Wand mit «Zug nur waagrecht und senkrecht»: Zugstäbe liegen wie eine Bewehrung, "
+        "hier im Raster von 0.5 m. Dann «Fachwerk suchen»."):
+        (
+            "La stessa [Wand:sg] con «Trazione solo orizzontale e verticale»: i tiranti stanno "
+            "come [Bewehrung:un], qui con una griglia di 0.5 m. Poi «Cerca [Fachwerk:sg]»."),
+    "'{feld}' ist keine Zahl": "«{feld}» non è un numero",
+    "bleibt, solange noch darauf zeigt: {verweise}.":
+        "resta finché qualcosa vi rimanda ancora: {verweise}.",
+    (
+        "der Boden «{boden}» ist gesättigt mit γ_g = {gamma_g:g} kN/m³ nicht schwerer als das "
+        "Wasser «{wasser}» mit γ_w = {gamma_w:g} kN/m³ – unter dem Grundwasser trüge er nichts."):
+        (
+            "[Boden:il] «{boden}», saturo con γ_g = {gamma_g:g} kN/m³, non è più pesante "
+            "dell’acqua «{wasser}» con γ_w = {gamma_w:g} kN/m³ – sotto [Grundwasser:il] non "
+            "porterebbe nulla."),
+    "jede Kombination ist ausgeschaltet": "tutte le combinazioni sono disattivate",
+    "noch keine Kombination – unter «Einwirkungen» eine anlegen":
+        "ancora nessuna combinazione – crearne una in «[Einwirkung:Pl]»",
+    "{wo}: der Hang wählt jetzt den Boden {boeden}, mit den bisherigen Werten.":
+        "{wo}: il versante sceglie ora [Boden:il] {boeden}, con i valori precedenti.",
+    (
+        "{wo}: statt {werte} ist jetzt der Boden «{boden}» mit diesen Werten gewählt, unter dem "
+        "Grundwasser mit γ_g = {gamma_g:g} kN/m³ wie bisher."):
+        (
+            "{wo}: invece di {werte} è ora scelto [Boden:il] «{boden}» con questi valori, sotto "
+            "[Grundwasser:il] con γ_g = {gamma_g:g} kN/m³ come finora."),
+    (
+        "{wo}: {n:die Schicht|die Schichten} {schichten} und der Hang wählen jetzt {m:den "
+        "Boden|die Böden} {boeden}, mit den bisherigen Werten."):
+        (
+            "{wo}: {n:lo strato|gli strati} {schichten} e il versante scelgono ora "
+            "{m:[Boden:il]|[Boden:i]} {boeden}, con i valori precedenti."),
+    (
+        "{wo}: {n:die Schicht|die Schichten} {schichten} {n:wählt|wählen} jetzt {m:den Boden|die "
+        "Böden} {boeden}, mit den bisherigen Werten und unter dem Grundwasser mit γ_g = γ wie "
+        "bisher."):
+        (
+            "{wo}: {n:lo strato|gli strati} {schichten} {n:sceglie|scelgono} ora "
+            "{m:[Boden:il]|[Boden:i]} {boeden}, con i valori precedenti e sotto [Grundwasser:il] "
+            "con γ_g = γ come finora."),
+    (
+        "{wo}: {n:die Schicht|die Schichten} {schichten} {n:wählt|wählen} jetzt {m:den Boden|die "
+        "Böden} {boeden}, mit den bisherigen Werten."):
+        (
+            "{wo}: {n:lo strato|gli strati} {schichten} {n:sceglie|scelgono} ora "
+            "{m:[Boden:il]|[Boden:i]} {boeden}, con i valori precedenti."),
+    "«{name}» ist {keines}": "«{name}» non è {keines}",
+    "Auffüllung": "Riporto",
+    "Gehängelehm": "Limo colluviale",
+    "Hanglehm": "Limo di pendio",
+    "Hangschutt": "Detrito di pendio",
+    "Kies": "Ghiaia",
+    "Kies, sandig": "Ghiaia sabbiosa",
+    "Kiessand": "Sabbia e ghiaia",
+    "Moräne": "Morena",
+    "Sand": "Sabbia",
+    "Sand, gesättigt": "Sabbia satura",
+    "Sand, siltig": "Sabbia limosa",
+    "Seeton": "Argilla lacustre",
+    "Seeton, vorbelastet": "Argilla lacustre sovraconsolidata",
+    "Silt, sandig": "Limo sabbioso",
+    "Silt, tonig": "Limo argilloso",
+    "Ton": "Argilla",
+    "Ton, gesättigt": "Argilla satura",
+    "Ton, mittelsteif": "Argilla mediamente consistente",
+    "Ton, siltig": "Argilla limosa",
+    "Ton, steif": "Argilla consistente",
+    "Ton, weich": "Argilla molle",
+    "Ufersand": "Sabbia di riva",
 }

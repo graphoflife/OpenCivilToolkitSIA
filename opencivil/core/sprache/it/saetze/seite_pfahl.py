@@ -29,4 +29,10 @@ SAETZE: Dict[str, str] = {
     "Worauf R_a,k beruht – danach richtet sich, wie gross η_a höchstens ist":
         "Su cosa si basa R_a,k – ne dipende il valore massimo di η_a",
     "keine Schicht": "nessuno strato",
+    (
+        "Der Boden der Schicht – seine Raumlasten, seine Festigkeit und sein Steifemodul gelten "
+        "für sie"):
+        (
+            "[Boden:Il] dello strato – i suoi [Raumlast:pl], la sua [Scherfestigkeit:sg] e il suo "
+            "modulo di [Steifigkeit:sg] valgono per esso"),
 }

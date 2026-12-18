@@ -70,6 +70,173 @@ dort denselben Grad, 1.484.
 
 ---
 
+## 2026-12-18 · Der Boden ist ein Material
+
+Teil A des Plans vom 2026-12-18 (Boden, Erddruck, Fundamente): Grundbruch,
+Setzung, Pfahl und Böschung hatten je ihre eigenen Zahlen des Bodens, mit je
+eigener Vorgabe – γ = 21 kN/m³ im Grundbruch, 20 im Pfahl, M_E = 20 in der
+Setzung. Jetzt wählen sie einen Boden aus den Materialien, wie eine Platte
+ihren Beton. Ein Kies, den Fundament, Setzung und Pfahl gemeinsam haben,
+steht einmal da; wer seinen Reibungswinkel ändert, ändert ihn für alle.
+
+- **Die Art «Boden»** (`material/boden.py`), Kennung «bo», eigene «BO»:
+  γ feucht und γ_g gesättigt, φ'_k, c'_k, s_u,k, M_E, M'_E und E_s,k, alle
+  eingegeben, keiner gerechnet. Feste Sorte ist das Lockergestein,
+  γ = 20, γ_g = 21 kN/m³, φ'_k = 30°, c'_k = 0, keine undrainierte
+  Scherfestigkeit, M_E = 30, M'_E = 90, E_s,k = 30 MN/m²; die Moduln nach
+  Vorgabe, nicht nachgeschlagen ([[TODO]]). Ein neues Projekt hat es wie
+  das Wasser; einen anderen Boden legt man als eigenen an, BO1 …, mit
+  eigenem Namen. Je Kennwert eigene Grenzen (`ab`, `unter` in
+  `KennwertVorlage`): c'_k = 0 und s_u,k = 0 gehen, φ'_k unter 90°.
+- **Das Verhalten bleibt am Eintrag:** drainiert oder undrainiert ist eine
+  Wahl der Rechnung, kurz oder lange nach dem Belasten (SIA 267:2013,
+  8.5.1.5, 8.5.1.6), keine Eigenschaft des Bodens.
+- **Regeln:** undrainiert mit einem Boden ohne s_u,k ist rot und nennt ihn
+  («der Boden «Lockergestein» hat keine undrainierte Scherfestigkeit
+  s_u,k»), ebenso γ über γ_g und ein Boden, der gesättigt nicht schwerer
+  ist als das Wasser. Fehlt der Boden, ist es grau; ein Beton, wo ein
+  Boden hingehört, rot.
+- **Unter dem Grundwasser γ_g − γ_w** auch im Grundbruch und im Pfahl; bis
+  jetzt hatten beide nur eine Raumlast und rechneten γ − γ_w. Das Profil
+  der Spannungen über die Tiefe steht für alle in `geotechnik/profil.py`
+  (bis jetzt `pfahl/boden.py`).
+- **Die Herleitung** nennt je Wert, woher er kommt: «Reibungswinkel,
+  charakteristisch, «Kies»» (`geotechnik/boden.py`, nach dem Muster der
+  Raumlast des Grundwassers).
+- **Eine neue Schicht** bekommt den ersten Boden des Projekts vom Kern
+  (Anfrage `schicht_anlegen`); eine gezeichnete Schicht der Böschung den
+  der Vorlage des Werkzeugs, wie die Platte einer Decke ihren Beton
+  (`vorgabeBoden`).
+- **Datenfassung 4,** Übergang `boden_als_material`
+  (`projekt/uebergang_boden.py`): je Eintrag oder Schicht das volle Paket
+  der acht Zahlen – was die Datei nicht hat, die Vorgabe der App von
+  damals, was die App nie kannte, vom Lockergestein; Grundbruch und Pfahl
+  γ_g = γ. Gleiche Pakete teilen sich einen Boden, genau das
+  Lockergestein wählt die feste Sorte, sonst «BO1», «BO2» … mit allen
+  Zahlen als Abweichung. Je Eintrag ein Satz: «Setzung 'Fundament
+  Stütze': die Schichten «Kies, sandig», «Silt, tonig» und «Moräne»
+  wählen jetzt die Böden «BO4», «BO5» und «BO6», mit den bisherigen
+  Werten.» Das Archiv rechnet danach Zahl für Zahl wie vorher.
+- **Die Beispiele** wählen benannte Böden: «Kies, sandig» unter Fundament,
+  Setzung und Pfahl. Im Pfahl des Startbeispiels hatte der Kies 34°, im
+  Fundament 32°: jetzt ist es ein Boden, mit 32°. Mit γ_g = γ + 1 und dem
+  kleineren Winkel ändern sich einige Erfüllungsgrade ein wenig, keiner
+  kippt: der äussere Widerstand des Pfahls im Startbeispiel 1.10 → 1.15,
+  quer 3.39 → 3.30. Die Namen der Böden sind Vorlagen und kommen in der
+  Sprache der Seite («Gravier sableux»); im Index eines Formelzeichens
+  bleibt der Name, wie er gebaut ist.
+- **Sprachen:** «Boden» und «Lockergestein» im Lexikon (SIA 267:2013, 1.1).
+  Damit wurde «soil», «sol» und «terreno sciolto» in 186 Übersetzungen zu
+  `[Boden:…]`; «sous-sol» (Untergeschoss) umschrieben. Eine Beschriftung
+  mitten in einer Aufzählung beginnt jetzt klein, auch nach einem Namen
+  («the layers “Kies” and layer 2»; `Aufzaehlung` in `core/sprache/text.py`).
+- **Aufgeräumt:** das Löschen eines Eintrags klebte Sätze mit `+` und
+  `join`, `kern.py` baute einen als f-String und gab gewöhnlichen Text
+  zurück; der Pfahl nannte E_s,k «Verformungsmodul», nach SIA 267:2013,
+  1.2.1 heisst es Steifemodul.
+
+---
+
+## 2026-12-18 · Erddruck: der Rechenkern
+
+Der erste Teil der App «Erddruck», nach dem Plan, den der Benutzer
+freigegeben hat: nur der Kern, ohne Eintrag im Projekt, Aufbau und Seite –
+die folgen, wenn der Boden als Material steht. Eine Wand mit H = 2.4 m
+hinter Kies (φ' = 36°, γ = 22 kN/m³) gibt E_a = 14.9 kN/m unter δ = 24°,
+wie im Buch, Kap. 17.14.
+
+- **Die Regeln** stehen in `opencivil/geotechnik/erddruck.py`: K_a und K_p
+  nach Coulomb mit α, β und δ in den Vorzeichen des Buches, K_0 nach
+  SIA 261:2020, Gl. (5), die Neigung ϑ der Gleitfläche als Extremum des
+  Keils nach Kap. 14.5, Tabelle 10.6 nach Caquot-Kérisel zum Vergleich und
+  die Grenzen je als Satz (β ≤ φ' aktiv, |δ| ≤ φ'/2 passiv, β ≤ φ' beim
+  Ruhedruck). Pfahl und Böschung können später dieselben Formeln nehmen.
+- **Die Wand rechnet mit reinen Zahlen** (`opencivil/erddruck/wand.py`):
+  Schichten mit γ, γ_g, Verhalten, φ'_k, c'_k, s_u,k; die Art (aktiv,
+  erhöht aktiv, in Ruhe, passiv), Wandreibung rau oder glatt, was in der
+  Zugzone gilt, ständige und veränderliche Auflast, ein Grundwasserspiegel.
+  `rechne(wand)` gibt Verlauf, Resultierende je Ursache, Bemessungswerte
+  und den Gleitkeil; `herleitung.schreiben` schreibt alles auf. Warum ohne
+  Projekt: so liess sich der Kern gegen das Buch prüfen, bevor es das
+  Material «Boden» gibt; der Eintrag wird ein dünner Aufruf.
+- **Ein Beiwert je Schicht, ein Verlauf je Ursache:** K_h = K·cos(δ − α),
+  K_v = K·sin(δ − α), je lotrechten Meter. Der Verlauf ist stückweise
+  gerade, geteilt an Schichtgrenzen, am Wasserspiegel und wo die Zugzone
+  endet; die Resultierenden sind seine genauen Integrale. Was die
+  veränderliche Auflast beiträgt, ist der Unterschied mit und ohne sie –
+  so bleibt die Zugzone in beiden Rechnungen richtig. Undrainiert gilt
+  φ = 0, c = s_u, totale Spannungen, und nur unter waagrechtem Gelände.
+- **Die Gleitfläche:** je Schicht ϑ aus dem Keil ohne Kohäsion – demselben,
+  aus dem K kommt; der Test prüft, dass der Keil unter ϑ genau K gibt. Im
+  Buch steht in l = (H·tan α + d)/cos … der Winkel α statt ϑ (S. 250), ein
+  Druckfehler; die Herleitung sagt es.
+- **Bemessung** mit demselben Beiwert für alle Komponenten (SIA 267:2013,
+  5.4.1.2): der Erddruck mit γ_G,Q = 1.35, auch aus der veränderlichen
+  Auflast, das Wasser mit 1.20; der Erdwiderstand durch γ_M = 1.4, ohne
+  veränderliche Auflast. γ_φ und γ_c gehen nicht ein: gerechnet wird mit
+  den charakteristischen Werten (SIA 261:2020, Gl. (2)).
+- **Gegen das Buch:** Tabelle 10.6 auf ±0.01, über 10 auf 1 % – ausser zwei
+  Werten, die gut 1 % unter Coulomb liegen ([[TODO]]); 17.16 mit
+  e_a(3.2 m) = 16.0 kN/m², 17.17 mit Bild 17.23 a auf 0.5 % (das Buch
+  rundet K_ah auf 0.25), Kap. 14.5 mit ϑ_a = 52.75°, K_p = 5.06 und 2.57.
+- **Sprachen:** 116 neue Sätze in en, fr und it; das Lexikon brauchte
+  keinen neuen Begriff. Der Ruhedruck steht als Erddruck in Ruhe («earth
+  pressure at rest», «pression des terres au repos», «spinta delle terre a
+  riposo»), der aktive als «active», «active», «attiva».
+
+---
+
+## 2026-12-18 · Fachwerkmodell: das Raster geht durch Lager, Lasten und Ecken
+
+Gemeldet: die «Wandscheibe mit Türe» fand manchmal kein Gleichgewicht. Mit
+«Zug nur waagrecht und senkrecht» ging sie im Raster von 0.5, 0.6 und
+0.75 m auf, bei 0.65, 0.7 und 0.8 bis 1.5 m nicht – bei 1 m blieben am
+Rollenlager 158.3 kN offen, rot «Bei (6.00, 0.00) geht das Gleichgewicht
+… nicht auf». Nach SIMP blieb bei wenig Material oder grobem Netz ein Teil
+der Lasten offen, in 20 von 48 Paaren aus Netzweite (0.1–0.5 m) und Anteil
+Material (10–60 %).
+
+- **Warum mit dem Schalter:** ein Zugband läuft dann nur waagrecht oder
+  senkrecht von Knoten zu Knoten. Die Linien des Rasters lagen alle h ab
+  der Ecke unten links, die Ecken der Türe waren Knoten daneben. Trafen die
+  Linien die Kanten der Türe (x = 3.5 und 4.5, y = 2.2) nicht, hatte eine
+  Ecke keinen Nachbarn waagrecht oder senkrecht; kein Band liess sich um
+  die Türe verankern, und die Wand wurde beweglich, ein Dreigelenkbogen auf
+  dem Rollenlager. Ob es aufging, hing am Zufall der Rasterweite.
+- **Jetzt** gehen durch jedes Lager, jede Last und jede Ecke an einem
+  waagrechten oder senkrechten Rand eine waagrechte und eine senkrechte
+  Linie des Rasters; Knoten ist jeder Schnittpunkt im Material. Eine Ecke
+  zwischen zwei schrägen Rändern bleibt ein Knoten für sich: ein rundes
+  Loch mit 32 Ecken gäbe sonst bei 1 m über 800 Knoten. Ob ein Stab über
+  einen dritten Knoten führt, prüft `_staebe` an den Kreuzungen mit den
+  Linien statt über den ggT der Rasterschritte.
+- **Die Fachwerke werden leichter**, weil Bänder und Streben liegen können,
+  wo die Türe sie braucht: ohne den Schalter bei 1 m 6985 statt 7110 kNm
+  (37 statt 22 Stäbe), mit ihm bei 0.5 m 7816 statt 10 175 kNm – das Band
+  über der Türe liegt auf ihrer Höhe statt 30 cm darüber. Bei 0.2 m sind
+  es 478 statt 450 Knoten, die Grundstruktur braucht 2.5 statt 2.0 s.
+- **Zu viele Knoten:** die Meldung schlägt die feinste Rasterweite vor, die
+  wirklich passt, in Schritten von 5 cm gesucht. Passt keine, weil zu
+  viele Linien durch Lager, Lasten und Ecken gehen, sagt sie das.
+- **SIMP:** das Fachwerk aus einer noch unscharfen Form hatte oft nur
+  Knoten an Lagern und Lasten, und jeder gerade Stab zwischen ihnen lief
+  quer durch die Türe. Jetzt ist jede Ecke von Umriss und Loch ein Knoten,
+  und alle 48 Paare gehen auf. Die Vorgabe 0.2 m und 30 % gibt 7566 statt
+  8706 kNm, 0.15 m 8194 statt 11 970 kNm.
+- Abgelegte Fachwerke bleiben, bis man neu sucht: Abdruck und Einstellungen
+  sind dieselben, die Datenfassung bleibt.
+- Der graue Hinweis «Ohne die Stäbe unter der kleinsten Stabkraft ginge das
+  Gleichgewicht nicht auf – sie bleiben.» ist kein Fehler: das Fachwerk ist
+  im Gleichgewicht und braucht nur einige dünne Stäbe. Sein Wortlaut ist in
+  [[TODO]] offen.
+- Nebenbei, im Werkzeug der Sprachen: `sprache_nachziehen.py --vorschlaege`
+  zog mehrere Sätze nacheinander nach, las `ZU_PRUEFEN` aber aus dem Modul,
+  wie es beim Start war – jeder Satz überschrieb den vorigen, und nur der
+  letzte blieb zu prüfen. Es liest sie jetzt aus der Datei
+  (`sprachquellen.zu_pruefen`).
+
+---
+
 ## 2026-12-17 · Fassung 1.3
 
 Vom Benutzer freigegeben am 2026-12-17: die App «Balkensysteme analytisch»

@@ -60,7 +60,7 @@ SAETZE: Dict[str, str] = {
     "Bewehrung in {k} je Meter": "[Bewehrung:Sg] in {k} per metre",
     "Biegebewehrung": "[Biegebewehrung:Sg]",
     "Bodenplatte": "Base [Platte:sg]",
-    "Bodenpressung": "Soil pressure",
+    "Bodenpressung": "[Boden:Sg] pressure",
     "Bügelschenkel": "[Bügel:Sg] legs",
     "Die Stufe liegt auf der Seite der Stütze, wie ein Stützenkopf":
         "The step lies on the side of the [Stütze:sg], like a [Stütze:sg] head",

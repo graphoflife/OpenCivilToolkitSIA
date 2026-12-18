@@ -80,6 +80,113 @@ Fürs Gegenlesen der Übersetzungen (en, fr, it):
 
 ---
 
+## Boden als Material (Teil A des Plans vom 2026-12-18)
+
+Gebaut am 2026-12-18, siehe [[Entwicklung]]. Offen:
+
+- [ ] **Die Moduln des Lockergesteins** – nach Vorgabe, nicht
+      nachgeschlagen: weder das Buch noch SIA 267 nennen eine Tabelle.
+      M_E = 30 MN/m² vorsichtig zu φ'_k = 30° (das Beispiel des Buches
+      nimmt für Sand 50, S. 290), M'_E = 3 · M_E wie die Vorgabe der
+      Setzung bis 2026-12-18 (das Buch: grob das 8- bis 10-Fache,
+      Kap. 5.3), E_s,k = 30 MN/m² wie die des Pfahls. Auch γ = 20 und
+      γ_g = 21 kN/m³ sind keine Tabelle, sondern die Vorgabe der Böschung.
+- [ ] **Undrainiert unter dem Grundwasser:** der Grundbruch rechnet
+      undrainiert mit totalen Spannungen und dort mit γ über die ganze
+      Tiefe, wie vor dem 2026-12-18. Unter dem Spiegel wäre γ_g die
+      totale Raumlast. Fragen, ob es so bleiben soll.
+- [ ] **Der Hang einer gezeichneten Böschung** bekommt im Übergang einen
+      Boden wie jede Schicht, obwohl er dort nicht rechnet – er rechnete
+      erst mit «unendlich lang», und seine Zahlen sollen dann bleiben.
+      Darum nennt der Satz beim Öffnen auch ihn («die Schichten S1, S2 und
+      der Hang wählen jetzt …»).
+- [ ] **Gegenlesen, Übersetzungen:** «Steifemodul» heisst “stiffness
+      modulus”, «module de rigidité», «modulo di rigidezza», der
+      Zusammendrückungsmodul “modulus of compressibility”, «module de
+      compressibilité», «modulo di compressibilità» – die französische
+      und italienische SIA 267 nachsehen. Das Erdbeben nennt den Baugrund
+      «sol meuble», das Lexikon das Lockergestein «roche meuble»; einer
+      ist anzugleichen. «ne correspond à aucun sol» für «ist kein Boden».
+- [ ] **«Verformungsmodul» in der Steifigkeit des Pfahls:** Schicht und
+      Boden nennen E_s,k jetzt Steifemodul (SIA 267:2013, 1.2.1); die
+      Sätze in `pfahl/steifigkeit.py` («Bemessungswert des
+      Verformungsmoduls», die Federn am Kopf) sagen noch
+      Verformungsmodul. Am Seitenbild klären, welches Wort die Norm dort
+      meint, und angleichen.
+- [ ] **Namen ohne Anführung:** eine Schicht ohne Namen heisst im Satz
+      beim Öffnen «Schicht 2», neben benannten in «…»: «die Schichten
+      «Kies» und Schicht 2». Ob das genügt.
+
+---
+
+## Erddruck – der Rechenkern (2026-12-18)
+
+Der Kern steht, siehe [[Entwicklung]], 2026-12-18: `opencivil/geotechnik/erddruck.py`
+für die Regeln, `opencivil/erddruck/` für die Wand und ihre Herleitung.
+
+- [ ] **Phase 2 – die App:** Eintrag im Projekt, Aufbau mit dem Material
+      «Boden» (je Schicht γ, γ_g, Verhalten, φ'_k, c'_k, s_u,k), γ_w aus
+      dem Material «Wasser», Seite mit Zeichnung (Verlauf je Strecke, der
+      Gleitkeil aus seinen Ecken), Datenfassung, Beispiele. `spannungen`
+      in `erddruck/wand.py` durch das gemeinsame Profil des Bodens
+      ersetzen, sobald es steht.
+- Nach Vorgabe, nicht nachgeschlagen – je prüfen:
+  - [ ] μ = 0.5 für den erhöhten aktiven Erddruck, e = e_a + μ·(e_0 − e_a)
+        je Komponente; der Keil nur gestrichelt.
+  - [ ] Waagrechte Schichtgrenzen auch unter geneigtem Gelände, jede
+        Schicht mit ihrem Coulomb und der Last darüber.
+  - [x] K_0 nach SIA 261:2020, Gl. (5), als Beiwert der Resultierenden
+        parallel zum Gelände gelesen: waagrecht K_0·cos β = (1 − sin φ')·
+        (1 + sin β). Wer Gl. (5) als waagrechten Anteil liest, bekommt
+        e_0h um 1/cos β grösser. Geprüft am 2026-12-18: bei β = φ' gibt
+        Gl. (5) K_0 = cos φ', genau den einzigen Zustand, den ein Hang mit
+        β = φ' haben kann (Rankine, unendliche Böschung: aktiv und passiv
+        fallen dort zusammen, γ·z·cos β parallel zum Gelände). Als
+        waagrechter Anteil gelesen, läge die Resultierende darüber. So
+        bleibt es.
+  - [ ] Der Ruhedruck an einer geneigten Wand wie an der lotrechten, unter
+        δ zur Normalen der Wand; glatt δ = 0 mit demselben K_0.
+  - [ ] Die 5 kN/m² der Zugzone (SIA 261:2020, 4.3.2.2) als
+        max(Rechenwert; 5), nur in Schichten mit Kohäsion – bis der
+        Rechenwert 5 kN/m² erreicht, ohne Sprung. Undrainiert gilt die
+        Zugzone gleich, mit s_u,k.
+  - [ ] Die Auflast am Keil mit f_q = 1/(1 − tan α · tan β), aus dem
+        Gleichgewicht des Keils; für α = 0 oder β = 0 ist f_q = 1.
+  - [ ] Undrainiert nur unter waagrechtem Gelände, sonst rot.
+  - [ ] Die veränderliche Auflast zählt im Erdwiderstand nicht.
+  - [x] Der Wasserdruck immer mit γ_W = 1.20, auch vor dem Erdwiderstand
+        (die Herleitung nennt SIA 267:2013, Gl. (80), (81)). Am Seitenbild
+        geprüft (SIA 267:2013, S. 93, 12.5.2.1): für eingebundene
+        Stützwände dürfen die Wasserdrücke beidseits denselben Lastbeiwert
+        tragen.
+  - [ ] ϑ je Schicht aus dem Keil ohne Kohäsion, undrainiert aus der
+        Kohäsion allein (45° − α/2).
+- [ ] **Druckfehler im Buch, Kap. 14.5 (S. 250):** im Nenner von l steht
+      cos α, richtig wäre cos ϑ – für α = β = 0 gäbe cos α die Breite des
+      Keils statt der Länge der Gleitfläche. Gerechnet ist mit cos ϑ.
+- [x] **Tabelle 10.6 an zwei Stellen gut 1 % unter Coulomb:** φ' = 17.5°,
+      δ = −φ'/3: 2.10 statt 2.127; φ' = 22.5°, δ = −φ'/2: 2.95 statt
+      2.989. Die Nachbarn passen auf ±0.01; der Test lässt dort ±0.04 zu.
+      Am Seitenbild gegengelesen (2026-12-18): das Buch druckt 2.10 und
+      2.95, und die Spalten nach Caquot-Kérisel im Code stimmen in allen
+      zwölf Zeilen. So lassen.
+- [ ] **Nur als Hinweis, nicht gerechnet:** Verdichtungsdruck, Umlagerung
+      nach SIA 261:2020, Tabelle 2, die Verschiebung, die der
+      Erdwiderstand braucht, die lotrechten Kräfte bei δ < 0, die tiefere
+      Sohle Δa (SIA 267:2013, 12.4.2.1) und der Erddruck unter der
+      Aushubkote ohne Lastbeiwert (SIA 267:2013, Gl. (78)).
+- [ ] **Übersetzungen gegenlesen:** fr «pression des terres active» statt
+      «poussée active» (im Lexikon ist Erddruck der Oberbegriff); «angle»
+      gehört in fr der Ecke, darum «frottement de paroi δ» statt «angle de
+      frottement de paroi»; it «Angoli del cuneo» für die Ecken des Keils
+      («vertici»?); en «The share μ is by default, not looked up» holpert.
+      Im Italienischen steht «terreno» für den Boden und für das Gelände;
+      der Boden heisst im Lexikon «terreno sciolto», [Boden:…] – beim
+      Bau der Seite die Sätze des Bodens darauf umstellen (seit dem Boden
+      als Material, 2026-12-18; en und fr sind umgestellt).
+
+---
+
 ## Balkensystem analytisch (Plan vom 2026-12-17)
 
 Vom Benutzer am 2026-12-17 gewünscht und als Plan freigegeben: das
@@ -1245,15 +1352,26 @@ Vorschläge.
       Diagonalen –, endet die Optimierung in ihrer Mitte: beide mit halber
       Kraft. Danach fallen die Stäbe unter N_min der grössten Kraft weg
       (Vorgabe 1 %), und das Gleichgewicht wird ohne sie neu gesucht; was
-      darüber liegt, bleibt. Bei h = 0.4 m sind es so 74 statt 89 Stäbe,
+      darüber liegt, bleibt. Bei h = 0.4 m sind es so 116 statt 119 Stäbe,
       gleich leicht. Ein Schritt am Schluss, der unter den gleich leichten
       eines mit wenigen Stäben wählt, wäre eigene Arbeit. Ein höheres
       N_min hilft nur, wo das Gleichgewicht ohne die dünnen Stäbe aufgeht;
       sonst halbiert die Suche die Schwelle, bis es aufgeht, und ein grauer
       Hinweis sagt, dass dünne bleiben. Bei h = 0.4 m geben N_min = 1, 5
-      und 10 % dieselben 74 Stäbe: ohne die Stäbe unter 0.5 % der grössten
-      Kraft blieben 0.8 % der grössten Last offen. Vorschlag: so lassen.
-      Vorläufig: so.
+      und 10 % dieselben 116 Stäbe: ohne die Stäbe unter 0.5 % der
+      grössten Kraft blieben 0.9 % der grössten Last offen (gemessen
+      2026-12-18, mit dem Raster durch Lager, Lasten und Ecken). Vorschlag:
+      so lassen. Vorläufig: so.
+- [ ] **Fachwerkmodell: der graue Hinweis zu den dünnen Stäben wie ein
+      Fehler?** Er lautet «Ohne die Stäbe unter der kleinsten Stabkraft
+      ginge das Gleichgewicht nicht auf – sie bleiben.» Das Fachwerk ist
+      dabei im Gleichgewicht; die Suche hat nur die Schwelle gesenkt, bis
+      es ohne die übrigen dünnen Stäbe aufging. Der Satz enthält aber
+      «Gleichgewicht … nicht auf» wie die rote Meldung, wenn eine Last
+      offen bleibt, und lässt sich mit ihr verwechseln – gemeldet wurde am
+      2026-12-17 «kein Knotengleichgewicht». Vorschlag: umschreiben, etwa
+      «Einige Stäbe unter der kleinsten Stabkraft bleiben: ohne sie trüge
+      das Fachwerk nicht alle Lasten.» Vorläufig: so.
 - [ ] **Fachwerkmodell: mit «Zug nur waagrecht und senkrecht» im feinen
       Raster viele Bänder?** Die Konsole 1 × 2 m hat mit dem Schalter im
       Raster von 1 m 7 Stäbe (V = 400 kNm), bei 0.5 m 14 (375 kNm), bei
@@ -1267,8 +1385,15 @@ Vorschläge.
       - die Rasterweite h = 0.5 m;
       - waagrecht oder senkrecht heisst bis auf 10⁻⁹ der Länge, also nur
         Rundung;
+      - die Linien des Rasters: alle h ab der Ecke unten links des
+        Rechtecks um die Scheiben, dazu je eine waagrechte und eine
+        senkrechte durch jedes Lager, jede Last und jede Ecke an einem
+        waagrechten oder senkrechten Rand; eine Ecke zwischen zwei schrägen
+        Rändern ist ein Knoten ohne Linien (seit 2026-12-18);
       - höchstens 600 Knoten; ein Raster mit mehr als 200 000 Punkten im
-        Rechteck um die Scheibe wird gar nicht erst gelegt;
+        Rechteck um die Scheibe wird gar nicht erst gelegt; sind es zu
+        viele, schlägt die Meldung die feinste Rasterweite auf 5 cm vor, die
+        passt, gesucht ab der Weite, die die Fläche der Scheiben gibt;
       - die erste Runde nur mit Stäben bis 1.5 h;
       - w_Z = 1, Zug zählt wie Druck, wählbar von 0.1 bis 10; N_min = 1 %
         der grössten Kraft, wählbar von 0 bis 50 %;
@@ -1284,11 +1409,13 @@ Vorschläge.
         Tausendfache dessen, was die Last über die Diagonale der Scheibe zu
         tragen kostete.
 - [ ] **SIMP: das Fachwerk schwerer als das der Ground Structure?** Die
-      Wandscheibe mit Türe hat mit der Ground Structure V = 7110 kNm im
-      Raster von 1 m und 6819 kNm bei 0.5 m. Aus der Form von SIMP kommen
-      bei der Netzweite 0.1 m 7836 kNm (26 Stäbe), bei 0.2 m 8706 kNm
-      (20 Stäbe) und bei 0.15 m 11970 kNm (22 Stäbe): dort bleibt an der
-      Ecke über der Türe ein kleines Dreieck stehen. Die Form ist die
+      Wandscheibe mit Türe hat mit der Ground Structure V = 6985 kNm im
+      Raster von 1 m und 6787 kNm bei 0.5 m. Aus der Form von SIMP kommen
+      bei der Netzweite 0.1 m 7030 kNm (34 Stäbe), bei 0.2 m 7566 kNm
+      (20 Stäbe) und bei 0.15 m 8194 kNm (24 Stäbe), gemessen 2026-12-18.
+      Bis 2026-12-17, ohne die Ecken als Knoten, waren es 7836, 8706 und
+      11 970 kNm: bei 0.15 m blieb an der Ecke über der Türe ein kleines
+      Dreieck stehen. Die Form ist die
       steifste, nicht die mit dem kleinsten V; das Fachwerk folgt ihr und
       nimmt einen Stab neben ihr nur, wo es ohne nicht geht. Vorschlag: so
       lassen – SIMP zeigt, wie die steife Scheibe trägt, die Ground
@@ -1300,7 +1427,7 @@ Vorschläge.
         Browser 3 s;
       - bei 0.1 m 1580 Elemente und 114 Schritte: auf der Seite 89 s, ohne
         Browser 36 s; auf einem Handy länger (nicht gemessen).
-      Feiner wird das Fachwerk leichter, 7836 statt 8706 kNm (oben). Eine
+      Feiner wird das Fachwerk leichter, 7030 statt 7566 kNm (oben). Eine
       Wand von 10 × 5 m hätte bei 0.1 m 5000 Elemente, mehr als die 2500,
       die das Werkzeug rechnet; bei 0.2 m sind es 1250. Die Form wächst im
       Bild sichtbar, und «Anhalten» liest das Fachwerk jederzeit aus ihr.
@@ -1327,6 +1454,9 @@ Vorschläge.
         keiner Last hängt;
       - ein Stab weniger als 10° schief zur Senkrechten oder Waagrechten
         durch ein Lager oder eine Last wird genau so gerückt;
+      - jede Ecke von Umriss und Loch ist ein Knoten, auch wo die Form
+        keinen zeigt: sonst fand das Fachwerk um die Türe oft keinen Weg
+        (seit 2026-12-18);
       - jedes Paar von Knoten ist ein möglicher Stab, wenn er im Material
         liegt; neben der Form kostet er bis zum Zehnfachen.
       Vorschlag: so lassen. Vorläufig: so.
@@ -1342,7 +1472,7 @@ Vorschläge.
       - ein Lager und eine Last gehen an die nächste Ecke eines Elements;
       - Netzweite 0.2 m und Anteil Material 30 %, wählbar von 5 bis 80 %;
       - beim Lesen der Form 1.5 Netzweiten, 10°, das Zehnfache, das
-        Wegfallen freier Äste und die Paare (oben).
+        Wegfallen freier Äste, die Paare und die Ecken (oben).
 - [ ] **Aus dem Balkensystem: Kombinationen des Gebrauchs?** Eine
       Kombination des Systems hat keine Art. Jede wird Lastfall der
       Tragsicherheit, und die Analyse leitet daraus ihre häufigen und
@@ -2163,6 +2293,15 @@ Kräften je Geschoss und Wand, ohne Verbindung ins Balkensystem.
 
 ## Offen
 
+- [ ] **Programm: ein Test endete einmal mit einem Abbruch.**
+      `tests/test_programm.py` › `test_eine_neue_fassung_loest_es_ab`: das
+      erste Programm endete nach dem Anklopfen mit −6 (SIGABRT) statt 0,
+      am 2026-12-18 in `tests.alle`, während drei Subagents gleichzeitig
+      ihre Tests rechneten. Danach allein dreimal grün und nachgestellt
+      90-mal, sechs Läufe nebeneinander, ohne Fehler. Vermutlich ein Rennen
+      beim Beenden unter Last, etwa ein Faden, der noch schreibt, während
+      Python endet. Vorschlag: beobachten; kommt es wieder, die Ausgabe des
+      Programms in der Meldung des Tests zeigen. Vorläufig: so.
 - [x] **Aufbau: eine Analyse aus dem System rechnet bei jeder Anfrage
       vor.** Nimmt eine Querschnittsanalyse ihre Nachweise aus einem
       Balkensystem, rechnet der Aufbau dessen Befund samt den

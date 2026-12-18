@@ -1,6 +1,6 @@
 # Beispiel
 
-192 calculs effectués, 309 valeurs déterminées.
+217 calculs effectués, 334 valeurs déterminées.
 
 ## Développement
 
@@ -158,6 +158,140 @@ $$
 
 $$
 \gamma_{fl} = \rho_{fl} \cdot g = 1000\,\mathrm{kg}/\mathrm{m}^{3} \cdot 10\,\mathrm{m}/\mathrm{s}^{2} = 10\,\mathrm{kN}/\mathrm{m}^{3}
+$$
+
+### Sol : Remblai
+
+**Charge volumique au-dessus de l’eau souterraine, humide** *(SIA 267:2013, 5.3.2.2, tableau 1)*
+
+$$
+\gamma_{\text{Auffüllung}} = 19\,\mathrm{kN}/\mathrm{m}^{3}
+$$
+
+**Charge volumique sous l’eau souterraine, saturée** *(SIA 267:2013, 5.3.2.2, tableau 1)*
+
+$$
+\gamma_{g,\text{Auffüllung}} = 20\,\mathrm{kN}/\mathrm{m}^{3}
+$$
+
+**Angle de frottement interne, caractéristique** *(SIA 267:2013, 1.2.1)*
+
+$$
+\varphi'_{k,\text{Auffüllung}} = 30{}^{\circ}
+$$
+
+**Cohésion, caractéristique** *(SIA 267:2013, 1.2.1)*
+
+$$
+c'_{k,\text{Auffüllung}} = 0\,\mathrm{kPa}
+$$
+
+**Module de rigidité, caractéristique** *(SIA 267:2013, 1.2.1)*
+
+$$
+E_{s,k,\text{Auffüllung}} = 10\,\mathrm{MN}/\mathrm{m}^{2}
+$$
+
+### Sol : Gravier sableux
+
+**Angle de frottement interne, caractéristique** *(SIA 267:2013, 1.2.1)*
+
+$$
+\varphi'_{k,\text{Kies, sandig}} = 32{}^{\circ}
+$$
+
+**Cohésion, caractéristique** *(SIA 267:2013, 1.2.1)*
+
+$$
+c'_{k,\text{Kies, sandig}} = 0\,\mathrm{kPa}
+$$
+
+**Charge volumique au-dessus de l’eau souterraine, humide** *(SIA 267:2013, 5.3.2.2, tableau 1)*
+
+$$
+\gamma_{\text{Kies, sandig}} = 21\,\mathrm{kN}/\mathrm{m}^{3}
+$$
+
+**Charge volumique sous l’eau souterraine, saturée** *(SIA 267:2013, 5.3.2.2, tableau 1)*
+
+$$
+\gamma_{g,\text{Kies, sandig}} = 22\,\mathrm{kN}/\mathrm{m}^{3}
+$$
+
+**Module de compressibilité, premier chargement** *(chap. 5.3, 8.5; SIA 267:2013, 5.3.2.8)*
+
+$$
+M_{E,\text{Kies, sandig}} = 60\,\mathrm{MN}/\mathrm{m}^{2}
+$$
+
+**Module de compressibilité, rechargement** *(chap. 5.3, 8.5; SIA 267:2013, 5.3.2.8)*
+
+$$
+M'_{E,\text{Kies, sandig}} = 180\,\mathrm{MN}/\mathrm{m}^{2}
+$$
+
+**Module de rigidité, caractéristique** *(SIA 267:2013, 1.2.1)*
+
+$$
+E_{s,k,\text{Kies, sandig}} = 60\,\mathrm{MN}/\mathrm{m}^{2}
+$$
+
+### Sol : Limon argileux
+
+**Module de compressibilité, premier chargement** *(chap. 5.3, 8.5; SIA 267:2013, 5.3.2.8)*
+
+$$
+M_{E,\text{Silt, tonig}} = 15\,\mathrm{MN}/\mathrm{m}^{2}
+$$
+
+**Module de compressibilité, rechargement** *(chap. 5.3, 8.5; SIA 267:2013, 5.3.2.8)*
+
+$$
+M'_{E,\text{Silt, tonig}} = 45\,\mathrm{MN}/\mathrm{m}^{2}
+$$
+
+### Sol : Moraine
+
+**Module de compressibilité, premier chargement** *(chap. 5.3, 8.5; SIA 267:2013, 5.3.2.8)*
+
+$$
+M_{E,\text{Moräne}} = 100\,\mathrm{MN}/\mathrm{m}^{2}
+$$
+
+**Module de compressibilité, rechargement** *(chap. 5.3, 8.5; SIA 267:2013, 5.3.2.8)*
+
+$$
+M'_{E,\text{Moräne}} = 250\,\mathrm{MN}/\mathrm{m}^{2}
+$$
+
+**Charge volumique au-dessus de l’eau souterraine, humide** *(SIA 267:2013, 5.3.2.2, tableau 1)*
+
+$$
+\gamma_{\text{Moräne}} = 22\,\mathrm{kN}/\mathrm{m}^{3}
+$$
+
+**Charge volumique sous l’eau souterraine, saturée** *(SIA 267:2013, 5.3.2.2, tableau 1)*
+
+$$
+\gamma_{g,\text{Moräne}} = 23\,\mathrm{kN}/\mathrm{m}^{3}
+$$
+
+**Angle de frottement interne, caractéristique** *(SIA 267:2013, 1.2.1)*
+
+$$
+\varphi'_{k,\text{Moräne}} = 36{}^{\circ}
+$$
+
+**Cohésion, caractéristique** *(SIA 267:2013, 1.2.1)*
+
+$$
+c'_{k,\text{Moräne}} = 5\,\mathrm{kPa}
+$$
+
+**Module de rigidité, caractéristique** *(SIA 267:2013, 1.2.1)*
+
+$$
+E_{s,k,\text{Moräne}} = 120\,\mathrm{MN}/\mathrm{m}^{2}
 $$
 
 ### Analyse de la dalle : Decke über EG
@@ -1977,7 +2111,7 @@ Plus grande flèche mesurée depuis la corde d’une barre : L2, w = 2.29 mm �
 
 ### Rupture du sol de fondation : Fundament Stütze
 
-**Angle de frottement interne, caractéristique**
+**Angle de frottement interne, caractéristique, « Gravier sableux »**
 
 $$
 \varphi'_k = 32{}^{\circ}
@@ -1995,7 +2129,7 @@ $$
 \varphi_{eff} = \arctan\left(\frac{\tan \varphi'_k}{\gamma_{\varphi}}\right) = \arctan\left(\frac{\tan 32{}^{\circ}}{1.2}\right) = 27.51{}^{\circ}
 $$
 
-**Cohésion, caractéristique**
+**Cohésion, caractéristique, « Gravier sableux »**
 
 $$
 c'_k = 0\,\mathrm{kPa}
@@ -2013,10 +2147,16 @@ $$
 c_{eff} = \frac{c'_k}{\gamma_c} = \frac{0\,\mathrm{kPa}}{1.5} = 0\,\mathrm{kPa}
 $$
 
-**Charge volumique du sol, sans facteur partiel** *(SIA 267:2013, 5.3.2.2, tableau 1)*
+**Charge volumique du sol, sans facteur partiel, « Gravier sableux »** *(SIA 267:2013, 5.3.2.2, tableau 1)*
 
 $$
 \gamma = 21\,\mathrm{kN}/\mathrm{m}^{3}
+$$
+
+**Charge volumique du sol sous l’eau souterraine, saturé, « Gravier sableux »** *(SIA 267:2013, 5.3.2.2, tableau 1)*
+
+$$
+\gamma_g = 22\,\mathrm{kN}/\mathrm{m}^{3}
 $$
 
 **Charge volumique de l’eau souterraine, « Eau »**
@@ -2028,7 +2168,7 @@ $$
 **Charge volumique du sol déjaugé**
 
 $$
-\gamma' = \gamma - \gamma_w = 21\,\mathrm{kN}/\mathrm{m}^{3} - 10\,\mathrm{kN}/\mathrm{m}^{3} = 11\,\mathrm{kN}/\mathrm{m}^{3}
+\gamma' = \gamma_g - \gamma_w = 22\,\mathrm{kN}/\mathrm{m}^{3} - 10\,\mathrm{kN}/\mathrm{m}^{3} = 12\,\mathrm{kN}/\mathrm{m}^{3}
 $$
 
 **Surcharge permanente à côté de la fondation** *(chap. 9.2.5)*
@@ -2383,13 +2523,13 @@ $$
 d_{1} = 2\,\mathrm{m}
 $$
 
-**Valeur M\_E de Couche 1, premier chargement** *(chap. 5.3, 8.5; SIA 267:2013, 5.3.2.8)*
+**Valeur M\_E de Couche 1, premier chargement, « Gravier sableux »** *(chap. 5.3, 8.5; SIA 267:2013, 5.3.2.8)*
 
 $$
 M_{E,1} = 60\,\mathrm{MN}/\mathrm{m}^{2}
 $$
 
-**Valeur M\_E de Couche 1, rechargement** *(chap. 5.3, 8.5; SIA 267:2013, 5.3.2.8)*
+**Valeur M\_E de Couche 1, rechargement, « Gravier sableux »** *(chap. 5.3, 8.5; SIA 267:2013, 5.3.2.8)*
 
 $$
 M'_{E,1} = 180\,\mathrm{MN}/\mathrm{m}^{2}
@@ -2401,13 +2541,13 @@ $$
 d_{2} = 3\,\mathrm{m}
 $$
 
-**Valeur M\_E de Couche 2, premier chargement** *(chap. 5.3, 8.5; SIA 267:2013, 5.3.2.8)*
+**Valeur M\_E de Couche 2, premier chargement, « Limon argileux »** *(chap. 5.3, 8.5; SIA 267:2013, 5.3.2.8)*
 
 $$
 M_{E,2} = 15\,\mathrm{MN}/\mathrm{m}^{2}
 $$
 
-**Valeur M\_E de Couche 2, rechargement** *(chap. 5.3, 8.5; SIA 267:2013, 5.3.2.8)*
+**Valeur M\_E de Couche 2, rechargement, « Limon argileux »** *(chap. 5.3, 8.5; SIA 267:2013, 5.3.2.8)*
 
 $$
 M'_{E,2} = 45\,\mathrm{MN}/\mathrm{m}^{2}
@@ -2419,13 +2559,13 @@ $$
 d_{3} = 4\,\mathrm{m}
 $$
 
-**Valeur M\_E de Couche 3, premier chargement** *(chap. 5.3, 8.5; SIA 267:2013, 5.3.2.8)*
+**Valeur M\_E de Couche 3, premier chargement, « Moraine »** *(chap. 5.3, 8.5; SIA 267:2013, 5.3.2.8)*
 
 $$
 M_{E,3} = 100\,\mathrm{MN}/\mathrm{m}^{2}
 $$
 
-**Valeur M\_E de Couche 3, rechargement** *(chap. 5.3, 8.5; SIA 267:2013, 5.3.2.8)*
+**Valeur M\_E de Couche 3, rechargement, « Moraine »** *(chap. 5.3, 8.5; SIA 267:2013, 5.3.2.8)*
 
 $$
 M'_{E,3} = 250\,\mathrm{MN}/\mathrm{m}^{2}
@@ -2469,32 +2609,32 @@ Chaque couche en sous-couches d’égale épaisseur d’au plus Δz\_max = 0.5 m
 
 | Couche | $z_o\ [\mathrm{m}]$ | $z_u\ [\mathrm{m}]$ | $J_o$ | $J_u$ | $\bar{J}$ | $\Delta s_W\ [\mathrm{mm}]$ | $\Delta s_E\ [\mathrm{mm}]$ |
 | :--- | ---: | ---: | ---: | ---: | ---: | ---: | ---: |
-| Kies, sandig | $0.00$ | $0.50$ | $1.000$ | $0.654$ | $0.827$ | $0.06$ | $1.35$ |
-| Kies, sandig | $0.50$ | $1.00$ | $0.654$ | $0.438$ | $0.546$ | $0.04$ | $0.89$ |
-| Kies, sandig | $1.00$ | $1.50$ | $0.438$ | $0.332$ | $0.385$ | $0.03$ | $0.63$ |
-| Kies, sandig | $1.50$ | $2.00$ | $0.332$ | $0.260$ | $0.296$ | $0.02$ | $0.48$ |
-| Silt, tonig | $2.00$ | $2.50$ | $0.260$ | $0.206$ | $0.233$ | $0.06$ | $1.52$ |
-| Silt, tonig | $2.50$ | $3.00$ | $0.206$ | $0.166$ | $0.186$ | $0.05$ | $1.22$ |
-| Silt, tonig | $3.00$ | $3.50$ | $0.166$ | $0.135$ | $0.150$ | $0.04$ | $0.98$ |
-| Silt, tonig | $3.50$ | $4.00$ | $0.135$ | $0.111$ | $0.123$ | $0.03$ | $0.80$ |
-| Silt, tonig | $4.00$ | $4.50$ | $0.111$ | $0.093$ | $0.102$ | $0.03$ | $0.67$ |
-| Silt, tonig | $4.50$ | $5.00$ | $0.093$ | $0.078$ | $0.085$ | $0.02$ | $0.56$ |
-| Moräne | $5.00$ | $5.50$ | $0.078$ | $0.067$ | $0.072$ | $0.00$ | $0.07$ |
-| Moräne | $5.50$ | $6.00$ | $0.067$ | $0.057$ | $0.062$ | $0.00$ | $0.06$ |
-| Moräne | $6.00$ | $6.50$ | $0.057$ | $0.050$ | $0.054$ | $0.00$ | $0.05$ |
-| Moräne | $6.50$ | $7.00$ | $0.050$ | $0.044$ | $0.047$ | $0.00$ | $0.05$ |
-| Moräne | $7.00$ | $7.50$ | $0.044$ | $0.039$ | $0.041$ | $0.00$ | $0.04$ |
-| Moräne | $7.50$ | $8.00$ | $0.039$ | $0.034$ | $0.036$ | $0.00$ | $0.04$ |
-| Moräne | $8.00$ | $8.50$ | $0.034$ | $0.031$ | $0.032$ | $0.00$ | $0.03$ |
-| Moräne | $8.50$ | $9.00$ | $0.031$ | $0.028$ | $0.029$ | $0.00$ | $0.03$ |
+| Gravier sableux | $0.00$ | $0.50$ | $1.000$ | $0.654$ | $0.827$ | $0.06$ | $1.35$ |
+| Gravier sableux | $0.50$ | $1.00$ | $0.654$ | $0.438$ | $0.546$ | $0.04$ | $0.89$ |
+| Gravier sableux | $1.00$ | $1.50$ | $0.438$ | $0.332$ | $0.385$ | $0.03$ | $0.63$ |
+| Gravier sableux | $1.50$ | $2.00$ | $0.332$ | $0.260$ | $0.296$ | $0.02$ | $0.48$ |
+| Limon argileux | $2.00$ | $2.50$ | $0.260$ | $0.206$ | $0.233$ | $0.06$ | $1.52$ |
+| Limon argileux | $2.50$ | $3.00$ | $0.206$ | $0.166$ | $0.186$ | $0.05$ | $1.22$ |
+| Limon argileux | $3.00$ | $3.50$ | $0.166$ | $0.135$ | $0.150$ | $0.04$ | $0.98$ |
+| Limon argileux | $3.50$ | $4.00$ | $0.135$ | $0.111$ | $0.123$ | $0.03$ | $0.80$ |
+| Limon argileux | $4.00$ | $4.50$ | $0.111$ | $0.093$ | $0.102$ | $0.03$ | $0.67$ |
+| Limon argileux | $4.50$ | $5.00$ | $0.093$ | $0.078$ | $0.085$ | $0.02$ | $0.56$ |
+| Moraine | $5.00$ | $5.50$ | $0.078$ | $0.067$ | $0.072$ | $0.00$ | $0.07$ |
+| Moraine | $5.50$ | $6.00$ | $0.067$ | $0.057$ | $0.062$ | $0.00$ | $0.06$ |
+| Moraine | $6.00$ | $6.50$ | $0.057$ | $0.050$ | $0.054$ | $0.00$ | $0.05$ |
+| Moraine | $6.50$ | $7.00$ | $0.050$ | $0.044$ | $0.047$ | $0.00$ | $0.05$ |
+| Moraine | $7.00$ | $7.50$ | $0.044$ | $0.039$ | $0.041$ | $0.00$ | $0.04$ |
+| Moraine | $7.50$ | $8.00$ | $0.039$ | $0.034$ | $0.036$ | $0.00$ | $0.04$ |
+| Moraine | $8.00$ | $8.50$ | $0.034$ | $0.031$ | $0.032$ | $0.00$ | $0.03$ |
+| Moraine | $8.50$ | $9.00$ | $0.031$ | $0.028$ | $0.029$ | $0.00$ | $0.03$ |
 
 **Tassement par couche**
 
 | Couche | $z_o\ [\mathrm{m}]$ | $z_u\ [\mathrm{m}]$ | $M'_E\ [\mathrm{MN}/\mathrm{m}^{2}]$ | $M_E\ [\mathrm{MN}/\mathrm{m}^{2}]$ | $s_W\ [\mathrm{mm}]$ | $s_E\ [\mathrm{mm}]$ | $s\ [\mathrm{mm}]$ |
 | :--- | ---: | ---: | ---: | ---: | ---: | ---: | ---: |
-| Kies, sandig | $0.00$ | $2.00$ | $180.0$ | $60.0$ | $0.14$ | $3.36$ | $3.49$ |
-| Silt, tonig | $2.00$ | $5.00$ | $45.0$ | $15.0$ | $0.23$ | $5.75$ | $5.98$ |
-| Moräne | $5.00$ | $9.00$ | $250.0$ | $100.0$ | $0.02$ | $0.37$ | $0.38$ |
+| Gravier sableux | $0.00$ | $2.00$ | $180.0$ | $60.0$ | $0.14$ | $3.36$ | $3.49$ |
+| Limon argileux | $2.00$ | $5.00$ | $45.0$ | $15.0$ | $0.23$ | $5.75$ | $5.98$ |
+| Moraine | $5.00$ | $9.00$ | $250.0$ | $100.0$ | $0.02$ | $0.37$ | $0.38$ |
 
 Au pied de la couche la plus basse, z = 9.00 m sous la base de la fondation, il parvient encore J = 0.028 de la pression ; en dessous, le terrain de fondation est considéré comme incompressible (chap. 8.4).
 
@@ -2568,22 +2708,34 @@ $$
 d_{1} = 2\,\mathrm{m}
 $$
 
-**Charge volumique de Couche 1**
+**Charge volumique de Couche 1 au-dessus de l’eau souterraine, « Remblai »**
 
 $$
 \gamma_{1} = 19\,\mathrm{kN}/\mathrm{m}^{3}
 $$
 
-**Angle de frottement interne de Couche 1, caractéristique**
+**Charge volumique de Couche 1 sous l’eau souterraine, « Remblai »**
+
+$$
+\gamma_{g,1} = 20\,\mathrm{kN}/\mathrm{m}^{3}
+$$
+
+**Angle de frottement interne de Couche 1, caractéristique, « Remblai »**
 
 $$
 \varphi'_{k,1} = 30{}^{\circ}
 $$
 
-**Cohésion de Couche 1, caractéristique**
+**Cohésion de Couche 1, caractéristique, « Remblai »**
 
 $$
 c'_{k,1} = 0\,\mathrm{kPa}
+$$
+
+**Module de rigidité de Couche 1, caractéristique, « Remblai »**
+
+$$
+E_{s,k,1} = 10\,\mathrm{MN}/\mathrm{m}^{2}
 $$
 
 **Frottement latéral dans Couche 1, caractéristique**
@@ -2592,34 +2744,40 @@ $$
 q_{s,k,1} = 0\,\mathrm{kPa}
 $$
 
-**Module de déformation de Couche 1, caractéristique**
-
-$$
-E_{s,k,1} = 10\,\mathrm{MN}/\mathrm{m}^{2}
-$$
-
 **Épaisseur de Couche 2**
 
 $$
 d_{2} = 6\,\mathrm{m}
 $$
 
-**Charge volumique de Couche 2**
+**Charge volumique de Couche 2 au-dessus de l’eau souterraine, « Gravier sableux »**
 
 $$
 \gamma_{2} = 21\,\mathrm{kN}/\mathrm{m}^{3}
 $$
 
-**Angle de frottement interne de Couche 2, caractéristique**
+**Charge volumique de Couche 2 sous l’eau souterraine, « Gravier sableux »**
 
 $$
-\varphi'_{k,2} = 34{}^{\circ}
+\gamma_{g,2} = 22\,\mathrm{kN}/\mathrm{m}^{3}
 $$
 
-**Cohésion de Couche 2, caractéristique**
+**Angle de frottement interne de Couche 2, caractéristique, « Gravier sableux »**
+
+$$
+\varphi'_{k,2} = 32{}^{\circ}
+$$
+
+**Cohésion de Couche 2, caractéristique, « Gravier sableux »**
 
 $$
 c'_{k,2} = 0\,\mathrm{kPa}
+$$
+
+**Module de rigidité de Couche 2, caractéristique, « Gravier sableux »**
+
+$$
+E_{s,k,2} = 60\,\mathrm{MN}/\mathrm{m}^{2}
 $$
 
 **Coefficient de pression des terres sur le fût dans Couche 2** *(chap. 12.5)*
@@ -2634,34 +2792,40 @@ $$
 k_{\delta,2} = 1
 $$
 
-**Module de déformation de Couche 2, caractéristique**
-
-$$
-E_{s,k,2} = 60\,\mathrm{MN}/\mathrm{m}^{2}
-$$
-
 **Épaisseur de Couche 3**
 
 $$
 d_{3} = 15\,\mathrm{m}
 $$
 
-**Charge volumique de Couche 3**
+**Charge volumique de Couche 3 au-dessus de l’eau souterraine, « Moraine »**
 
 $$
 \gamma_{3} = 22\,\mathrm{kN}/\mathrm{m}^{3}
 $$
 
-**Angle de frottement interne de Couche 3, caractéristique**
+**Charge volumique de Couche 3 sous l’eau souterraine, « Moraine »**
+
+$$
+\gamma_{g,3} = 23\,\mathrm{kN}/\mathrm{m}^{3}
+$$
+
+**Angle de frottement interne de Couche 3, caractéristique, « Moraine »**
 
 $$
 \varphi'_{k,3} = 36{}^{\circ}
 $$
 
-**Cohésion de Couche 3, caractéristique**
+**Cohésion de Couche 3, caractéristique, « Moraine »**
 
 $$
 c'_{k,3} = 5\,\mathrm{kPa}
+$$
+
+**Module de rigidité de Couche 3, caractéristique, « Moraine »**
+
+$$
+E_{s,k,3} = 120\,\mathrm{MN}/\mathrm{m}^{2}
 $$
 
 **Coefficient de pression des terres sur le fût dans Couche 3** *(chap. 12.5)*
@@ -2674,12 +2838,6 @@ $$
 
 $$
 k_{\delta,3} = 1
-$$
-
-**Module de déformation de Couche 3, caractéristique**
-
-$$
-E_{s,k,3} = 120\,\mathrm{MN}/\mathrm{m}^{2}
 $$
 
 **Charge volumique de l’eau souterraine, « Eau »**
@@ -2698,7 +2856,7 @@ $$
 U = \pi \cdot D = \pi \cdot 900\,\mathrm{mm} = 2.827\,\mathrm{m}
 $$
 
-**Contrainte effective due au poids du sol au-dessus** *(chap. 12.5)*
+**Contrainte effective due au poids du sol au-dessus, par couche avec γ au-dessus de l’eau souterraine et avec γ\_g en dessous** *(chap. 12.5)*
 
 $$
 \sigma'_v(z) = \sum \gamma_i \, t_i - u(z) \qquad u(z) = \gamma_w \cdot \max\left(0;\ z - t_w\right)
@@ -2717,14 +2875,14 @@ Le fût s’étend de la tête à 1.50 m jusqu’au pied à 13.50 m sous le terr
 | Couche | $z_o\ [\mathrm{m}]$ | $z_u\ [\mathrm{m}]$ | $h\ [\mathrm{m}]$ | $\sigma'_v\ [\mathrm{kPa}]$ | $q_{s,k}\ [\mathrm{kPa}]$ | $h \cdot q_{s,k}\ [\mathrm{kN/m}]$ |
 | :--- | ---: | ---: | ---: | ---: | ---: | ---: |
 | 1: Auffüllung | $1.50$ | $2.00$ | $0.50$ | – | $0.0$ | $0.0$ |
-| 2: Kies, sandig | $2.00$ | $3.00$ | $1.00$ | $48.5$ | $14.4$ | $14.4$ |
-| 2: Kies, sandig | $3.00$ | $8.00$ | $5.00$ | $86.5$ | $25.7$ | $128.4$ |
-| 3: Moräne | $8.00$ | $13.50$ | $5.50$ | $147.0$ | $43.8$ | $240.8$ |
+| 2: Kies, sandig | $2.00$ | $3.00$ | $1.00$ | $48.5$ | $13.3$ | $13.3$ |
+| 2: Kies, sandig | $3.00$ | $8.00$ | $5.00$ | $89.0$ | $24.5$ | $122.3$ |
+| 3: Moräne | $8.00$ | $13.50$ | $5.50$ | $154.8$ | $46.1$ | $253.5$ |
 
 **Résistance du fût** *(chap. 12.5; SIA 267:2013, 9.4.4.1.1)*
 
 $$
-R_{s,k} = U \cdot \sum h \, q_{s,k} = 2.827\,\mathrm{m} \cdot 383.6\,\mathrm{kN}/\mathrm{m} = 1085\,\mathrm{kN}
+R_{s,k} = U \cdot \sum h \, q_{s,k} = 2.827\,\mathrm{m} \cdot 389.2\,\mathrm{kN}/\mathrm{m} = 1100\,\mathrm{kN}
 $$
 
 #### Pied
@@ -2735,7 +2893,7 @@ $$
 A_b = \frac{\pi \cdot D^{2}}{4} = \frac{\pi \cdot \left(900\,\mathrm{mm}\right)^{2}}{4} = 0.636\,\mathrm{m}^{2}
 $$
 
-Le pied se trouve à 13.50 m sous le terrain dans la couche 3, Moräne ; elle s’étend encore 9.50 m plus bas.
+Le pied se trouve à 13.50 m sous le terrain dans la couche 3, Moraine ; elle s’étend encore 9.50 m plus bas.
 
 > **Hypothèse:** La couche sous le pied est assez épaisse pour que le pied ne la poinçonne pas – la condition préalable de la résistance de pointe (chap. 12.5).
 
@@ -2782,7 +2940,7 @@ $$
 **Contrainte effective au pied** *(chap. 12.5)*
 
 $$
-\sigma'_{v,F} = \sum \gamma_i \, t_i - u = 180\,\mathrm{kPa}
+\sigma'_{v,F} = \sum \gamma_i \, t_i - u = 190.5\,\mathrm{kPa}
 $$
 
 **Résistance de pointe, drainée** *(chap. 12.5, figure 12.4)*
@@ -2790,15 +2948,15 @@ $$
 $$
 \begin{aligned}
   q_{b,k} &= \left(c^{*} \cdot N_c + \sigma'_{v,F} \cdot N_q\right) \cdot X \\
-  &= \left(3.3\,\mathrm{kPa} \cdot 19.32 + 180\,\mathrm{kPa} \cdot 9.6\right) \cdot 2.63 \\
-  &= 4714\,\mathrm{kPa}
+  &= \left(3.3\,\mathrm{kPa} \cdot 19.32 + 190.5\,\mathrm{kPa} \cdot 9.6\right) \cdot 2.63 \\
+  &= 4979\,\mathrm{kPa}
 \end{aligned}
 $$
 
 **Résistance au pied** *(chap. 12.5, figure 12.4; SIA 267:2013, 9.4.4.1.1)*
 
 $$
-R_{b,k} = A_b \cdot q_{b,k} = 0.636\,\mathrm{m}^{2} \cdot 4714\,\mathrm{kPa} = 2999\,\mathrm{kN}
+R_{b,k} = A_b \cdot q_{b,k} = 0.636\,\mathrm{m}^{2} \cdot 4979\,\mathrm{kPa} = 3168\,\mathrm{kN}
 $$
 
 #### Résistance externe caractéristique
@@ -2806,13 +2964,13 @@ $$
 **Résistance externe en compression, caractéristique** *(SIA 267:2013, 9.4.4.1.1, (41); 9.4.4.1.6)*
 
 $$
-R_{a,k} = R_{b,k} + R_{s,k} = 2999\,\mathrm{kN} + 1085\,\mathrm{kN} = 4084\,\mathrm{kN}
+R_{a,k} = R_{b,k} + R_{s,k} = 3168\,\mathrm{kN} + 1100\,\mathrm{kN} = 4268\,\mathrm{kN}
 $$
 
 **Résistance externe en traction, caractéristique : fût seulement** *(SIA 267:2013, 9.4.4.1.1)*
 
 $$
-R_{a,k,Z} = R_{s,k} = 1085\,\mathrm{kN}
+R_{a,k,Z} = R_{s,k} = 1100\,\mathrm{kN}
 $$
 
 > **Hypothèse:** En traction, seul le fût porte, avec le frottement latéral même qu’en compression – par défaut, non vérifié dans la norme. Un pieu en traction doit reprendre la force de traction sur toute sa longueur (SIA 267:2013, 9.5.3.4.2).
@@ -2830,7 +2988,7 @@ $$
 **Résistance externe en compression, valeur de dimensionnement** *(SIA 267:2013, 9.5.2.2.1, (42))*
 
 $$
-R_{a,d} = \frac{\eta_a \cdot R_{a,k}}{\gamma_{M,a}} = \frac{0.7 \cdot 4084\,\mathrm{kN}}{1.3} = 2199\,\mathrm{kN}
+R_{a,d} = \frac{\eta_a \cdot R_{a,k}}{\gamma_{M,a}} = \frac{0.7 \cdot 4268\,\mathrm{kN}}{1.3} = 2298\,\mathrm{kN}
 $$
 
 #### Valeur de dimensionnement en traction
@@ -2844,7 +3002,7 @@ $$
 **Résistance externe en traction, valeur de dimensionnement** *(SIA 267:2013, 9.5.2.2.1, (42))*
 
 $$
-R_{a,d,Z} = \frac{\eta_a \cdot R_{a,k,Z}}{\gamma_{M,a}} = \frac{0.7 \cdot 1085\,\mathrm{kN}}{1.6} = 475\,\mathrm{kN}
+R_{a,d,Z} = \frac{\eta_a \cdot R_{a,k,Z}}{\gamma_{M,a}} = \frac{0.7 \cdot 1100\,\mathrm{kN}}{1.6} = 481\,\mathrm{kN}
 $$
 
 #### Résistance externe – Tragsicherheit
@@ -2852,13 +3010,13 @@ $$
 **Action face à la résistance en compression**
 
 $$
-N_{Ed} = 2000\,\mathrm{kN} \quad \le \quad R_{a,d} = 2199\,\mathrm{kN}
+N_{Ed} = 2000\,\mathrm{kN} \quad \le \quad R_{a,d} = 2298\,\mathrm{kN}
 $$
 
 **Degré de conformité**
 
 $$
-\alpha_{eff,a,\text{Tragsicherheit}} = \frac{R_{a,d}}{N_{Ed}} = \frac{2199\,\mathrm{kN}}{2000\,\mathrm{kN}} = 1.10 \quad \Rightarrow \quad \text{satisfait}
+\alpha_{eff,a,\text{Tragsicherheit}} = \frac{R_{a,d}}{N_{Ed}} = \frac{2298\,\mathrm{kN}}{2000\,\mathrm{kN}} = 1.15 \quad \Rightarrow \quad \text{satisfait}
 $$
 
 **Nombre de barres longitudinales**
@@ -3236,9 +3394,9 @@ $$
 | Couche | $z_o\ [\mathrm{m}]$ | $z_u\ [\mathrm{m}]$ | $p_{E,k,o}\ [\mathrm{kN/m}]$ | $p_{E,k,u}\ [\mathrm{kN/m}]$ |
 | :--- | ---: | ---: | ---: | ---: |
 | 1: Auffüllung | $1.50$ | $2.00$ | $205$ | $274$ |
-| 2: Kies, sandig | $2.00$ | $3.00$ | $334$ | $518$ |
-| 2: Kies, sandig | $3.00$ | $8.00$ | $518$ | $1002$ |
-| 3: Moräne | $8.00$ | $13.50$ | $1172$ | $1813$ |
+| 2: Kies, sandig | $2.00$ | $3.00$ | $302$ | $470$ |
+| 2: Kies, sandig | $3.00$ | $8.00$ | $470$ | $947$ |
+| 3: Moräne | $8.00$ | $13.50$ | $1221$ | $1914$ |
 
 #### Ruptures
 
@@ -3279,32 +3437,32 @@ $$
 
 | Rupture | $s\ [\mathrm{m}]$ | $H\ [\mathrm{kN}]$ |
 | :--- | ---: | ---: |
-| Rotation de tout le pieu | $9.35$ | $3761.5$ |
-| Articulation dans le pieu | $1.75$ | $677.9$ |
-| Déplacement de tout le pieu | – | $12555.0$ |
+| Rotation de tout le pieu | $9.42$ | $3638.0$ |
+| Articulation dans le pieu | $1.82$ | $659.9$ |
+| Déplacement de tout le pieu | – | $12669.0$ |
 
 **La rupture la plus petite : Articulation dans le pieu** *(SIA 267:2013, 9.4.4.2.2)*
 
 $$
-R_{tr,k} = 677.9\,\mathrm{kN}
+R_{tr,k} = 659.9\,\mathrm{kN}
 $$
 
 **Résistance externe transversale, valeur de dimensionnement** *(SIA 267:2013, 9.5.2.2.1, (42); 9.5.2.3.1, (49))*
 
 $$
-R_{tr,d} = \frac{\eta_{a,tr} \cdot R_{tr,k}}{\gamma_{M,a}} = \frac{0.7 \cdot 677.9\,\mathrm{kN}}{1.4} = 338.9\,\mathrm{kN}
+R_{tr,d} = \frac{\eta_{a,tr} \cdot R_{tr,k}}{\gamma_{M,a}} = \frac{0.7 \cdot 659.9\,\mathrm{kN}}{1.4} = 330\,\mathrm{kN}
 $$
 
 **Effort tranchant face à la résistance transversale**
 
 $$
-H_{Ed} = 100\,\mathrm{kN} \quad \le \quad R_{tr,d} = 338.9\,\mathrm{kN}
+H_{Ed} = 100\,\mathrm{kN} \quad \le \quad R_{tr,d} = 330\,\mathrm{kN}
 $$
 
 **Degré de conformité**
 
 $$
-\alpha_{eff,tr,\text{Tragsicherheit}} = \frac{R_{tr,d}}{H_{Ed}} = \frac{338.9\,\mathrm{kN}}{100\,\mathrm{kN}} = 3.39 \quad \Rightarrow \quad \text{satisfait}
+\alpha_{eff,tr,\text{Tragsicherheit}} = \frac{R_{tr,d}}{H_{Ed}} = \frac{330\,\mathrm{kN}}{100\,\mathrm{kN}} = 3.30 \quad \Rightarrow \quad \text{satisfait}
 $$
 
 **Profondeur sous le terrain où la réaction du sol s’approche le plus de la butée**
@@ -4564,7 +4722,7 @@ $$
 **Charge volumique du sol déjaugé**
 
 $$
-\gamma' = \gamma - \gamma_w
+\gamma' = \gamma_g - \gamma_w
 $$
 
 ### Liquide
@@ -4813,7 +4971,7 @@ $$
 U = \pi \cdot D
 $$
 
-**Contrainte effective due au poids du sol au-dessus** *(chap. 12.5)*
+**Contrainte effective due au poids du sol au-dessus, par couche avec γ au-dessus de l’eau souterraine et avec γ\_g en dessous** *(chap. 12.5)*
 
 $$
 \sigma'_v(z) = \sum \gamma_i \, t_i - u(z) \qquad u(z) = \gamma_w \cdot \max\left(0;\ z - t_w\right)
@@ -5301,7 +5459,7 @@ Aucune vérification effectuée.
 **Données de la fondation**
 
 $$
-\begin{aligned} & \varphi_{eff} = 27.51{}^{\circ} \qquad c_{eff} = 0\,\mathrm{kPa} \qquad \gamma = 21\,\mathrm{kN}/\mathrm{m}^{3} \qquad \gamma' = 11\,\mathrm{kN}/\mathrm{m}^{3} \qquad \gamma_R = 1.2 \\ & b = 2\,\mathrm{m} \qquad L = 2.5\,\mathrm{m} \qquad t = 1.2\,\mathrm{m} \qquad t_1 = 5\,\mathrm{m} \end{aligned}
+\begin{aligned} & \varphi_{eff} = 27.51{}^{\circ} \qquad c_{eff} = 0\,\mathrm{kPa} \qquad \gamma = 21\,\mathrm{kN}/\mathrm{m}^{3} \qquad \gamma' = 12\,\mathrm{kN}/\mathrm{m}^{3} \qquad \gamma_R = 1.2 \\ & b = 2\,\mathrm{m} \qquad L = 2.5\,\mathrm{m} \qquad t = 1.2\,\mathrm{m} \qquad t_1 = 5\,\mathrm{m} \end{aligned}
 $$
 
 **Facteurs de capacité portante**
@@ -5332,9 +5490,9 @@ $$
 
 | Couche | $z\ [\mathrm{m}]$ | $M_E\ [\mathrm{MN}/\mathrm{m}^{2}]$ | $M'_E\ [\mathrm{MN}/\mathrm{m}^{2}]$ | $s_W\ [\mathrm{mm}]$ | $s_E\ [\mathrm{mm}]$ | $s\ [\mathrm{mm}]$ |
 | :--- | ---: | ---: | ---: | ---: | ---: | ---: |
-| Kies, sandig | $0.00 – 2.00$ | $60.0$ | $180.0$ | $0.1$ | $3.4$ | $3.5$ |
-| Silt, tonig | $2.00 – 5.00$ | $15.0$ | $45.0$ | $0.2$ | $5.7$ | $6.0$ |
-| Moräne | $5.00 – 9.00$ | $100.0$ | $250.0$ | $0.0$ | $0.4$ | $0.4$ |
+| Gravier sableux | $0.00 – 2.00$ | $60.0$ | $180.0$ | $0.1$ | $3.4$ | $3.5$ |
+| Limon argileux | $2.00 – 5.00$ | $15.0$ | $45.0$ | $0.2$ | $5.7$ | $6.0$ |
+| Moraine | $5.00 – 9.00$ | $100.0$ | $250.0$ | $0.0$ | $0.4$ | $0.4$ |
 
 | Vérification | Désignation | Résistance | Action | $\alpha_{eff}$ |
 | :--- | :--- | ---: | ---: | ---: |
@@ -5352,18 +5510,18 @@ $$
 
 | Résistance |  | $\text{Compression}\ [\mathrm{kN}]$ | $\text{Traction}\ [\mathrm{kN}]$ |
 | :--- | :--- | ---: | ---: |
-| Fût | $R_{s,k}$ | $1085$ | $1085$ |
-| Pied | $R_{b,k}$ | $2999$ | – |
-| Externe, caractéristique | $R_{a,k}$ | $4084$ | $1085$ |
-| Externe, valeur de dimensionnement | $R_{a,d}$ | $2199$ | $475$ |
+| Fût | $R_{s,k}$ | $1100$ | $1100$ |
+| Pied | $R_{b,k}$ | $3168$ | – |
+| Externe, caractéristique | $R_{a,k}$ | $4268$ | $1100$ |
+| Externe, valeur de dimensionnement | $R_{a,d}$ | $2298$ | $481$ |
 | Section | $R_{mat,d}$ | $14156$ | $1639$ |
 | Interne, valeur de dimensionnement | $R_{i,d}$ | $11325$ | $1311$ |
 
 | Vérification | Désignation | Résistance | Action | $\alpha_{eff}$ |
 | :--- | :--- | ---: | ---: | ---: |
-| Résistance externe du pieu | Tragsicherheit | $R_{a,d} = 2199\,\mathrm{kN}$ | $N_{Ed} = 2000.0\,\mathrm{kN}$ | $1.10$ |
+| Résistance externe du pieu | Tragsicherheit | $R_{a,d} = 2298\,\mathrm{kN}$ | $N_{Ed} = 2000.0\,\mathrm{kN}$ | $1.15$ |
 | Résistance interne du pieu | Tragsicherheit | $R_{i,d} = 11325\,\mathrm{kN}$ | $N_{Ed} = 2000.0\,\mathrm{kN}$ | $5.66$ |
-| Résistance externe transversale du pieu | Tragsicherheit | $R_{tr,d} = 338.9\,\mathrm{kN}$ | $H_{Ed} = 100.0\,\mathrm{kN}$ | $3.39$ |
+| Résistance externe transversale du pieu | Tragsicherheit | $R_{tr,d} = 330.0\,\mathrm{kN}$ | $H_{Ed} = 100.0\,\mathrm{kN}$ | $3.30$ |
 | Réaction du sol sur le pieu | Tragsicherheit | $p_{E,d} = 137\,\mathrm{kN}/\mathrm{m}$ | $q_d = 68\,\mathrm{kN}/\mathrm{m}$ | $2.02$ |
 | Flexion dans le pieu | Tragsicherheit | $M_{Rd} = 904.0\,\mathrm{kNm}$ | $\left\vert M\right\vert  = 132.2\,\mathrm{kNm}$ | $6.84$ |
 | Effort tranchant dans le pieu | Tragsicherheit | $V_{Rd} = 268.7\,\mathrm{kN}$ | $\left\vert V\right\vert  = 100.0\,\mathrm{kN}$ | $2.69$ |
@@ -5440,6 +5598,27 @@ Toutes les vérifications effectuées sont satisfaites.
 | Valeur caractéristique de la limite d’écoulement | $f_{yk}$ | $500$ | N/mm² | Valeur par défaut |
 | Valeur caractéristique de la limite d’écoulement en compression | $f_{yk}^{-}$ | $500$ | N/mm² | Valeur par défaut |
 | Facteur partiel pour l’acier d’armature | $\gamma_s$ | $1.15$ |  | Valeur par défaut |
+| Module de rigidité, caractéristique | $E_{s,k,\text{Auffüllung}}$ | $10$ | MN/m² | Valeur par défaut |
+| Cohésion, caractéristique | $c'_{k,\text{Auffüllung}}$ | $0$ | kPa | Valeur par défaut |
+| Charge volumique au-dessus de l’eau souterraine, humide | $\gamma_{\text{Auffüllung}}$ | $19$ | kN/m³ | Valeur par défaut |
+| Charge volumique sous l’eau souterraine, saturée | $\gamma_{g,\text{Auffüllung}}$ | $20$ | kN/m³ | Valeur par défaut |
+| Angle de frottement interne, caractéristique | $\varphi'_{k,\text{Auffüllung}}$ | $30$ | ° | Valeur par défaut |
+| Module de rigidité, caractéristique | $E_{s,k,\text{Kies, sandig}}$ | $60$ | MN/m² | Valeur par défaut |
+| Module de compressibilité, premier chargement | $M_{E,\text{Kies, sandig}}$ | $60$ | MN/m² | Valeur par défaut |
+| Module de compressibilité, rechargement | $M'_{E,\text{Kies, sandig}}$ | $180$ | MN/m² | Valeur par défaut |
+| Cohésion, caractéristique | $c'_{k,\text{Kies, sandig}}$ | $0$ | kPa | Valeur par défaut |
+| Charge volumique au-dessus de l’eau souterraine, humide | $\gamma_{\text{Kies, sandig}}$ | $21$ | kN/m³ | Valeur par défaut |
+| Charge volumique sous l’eau souterraine, saturée | $\gamma_{g,\text{Kies, sandig}}$ | $22$ | kN/m³ | Valeur par défaut |
+| Angle de frottement interne, caractéristique | $\varphi'_{k,\text{Kies, sandig}}$ | $32$ | ° | Valeur par défaut |
+| Module de compressibilité, premier chargement | $M_{E,\text{Silt, tonig}}$ | $15$ | MN/m² | Valeur par défaut |
+| Module de compressibilité, rechargement | $M'_{E,\text{Silt, tonig}}$ | $45$ | MN/m² | Valeur par défaut |
+| Module de rigidité, caractéristique | $E_{s,k,\text{Moräne}}$ | $120$ | MN/m² | Valeur par défaut |
+| Module de compressibilité, premier chargement | $M_{E,\text{Moräne}}$ | $100$ | MN/m² | Valeur par défaut |
+| Module de compressibilité, rechargement | $M'_{E,\text{Moräne}}$ | $250$ | MN/m² | Valeur par défaut |
+| Cohésion, caractéristique | $c'_{k,\text{Moräne}}$ | $5$ | kPa | Valeur par défaut |
+| Charge volumique au-dessus de l’eau souterraine, humide | $\gamma_{\text{Moräne}}$ | $22$ | kN/m³ | Valeur par défaut |
+| Charge volumique sous l’eau souterraine, saturée | $\gamma_{g,\text{Moräne}}$ | $23$ | kN/m³ | Valeur par défaut |
+| Angle de frottement interne, caractéristique | $\varphi'_{k,\text{Moräne}}$ | $36$ | ° | Valeur par défaut |
 | Charge permanente de l’étage | $G_{k,1}$ | $2500$ | kN | Valeur par défaut |
 | Charge permanente de l’étage | $G_{k,2}$ | $2500$ | kN | Valeur par défaut |
 | Charge permanente de l’étage | $G_{k,3}$ | $2500$ | kN | Valeur par défaut |
@@ -5483,32 +5662,33 @@ Toutes les vérifications effectuées sont satisfaites.
 | Largeur de la fondation | $b$ | $2$ | m | Valeur par défaut |
 | Inclinaison du terrain | $\beta$ | $0$ | ° | Valeur par défaut |
 | Cohésion, valeur de dimensionnement | $c_{eff}$ | $0$ | kPa | calculé |
-| Cohésion, caractéristique | $c'_k$ | $0$ | kPa | Valeur par défaut |
+| Cohésion, caractéristique | $c'_k$ | $0$ | kPa | calculé |
 | Frottement à la base rapporté à l’angle de frottement interne, δ\_k/φ'\_k | $k_{\delta}$ | $1$ |  | Valeur par défaut |
-| Charge volumique du sol, sans facteur partiel | $\gamma$ | $21$ | kN/m³ | Valeur par défaut |
+| Charge volumique du sol, sans facteur partiel | $\gamma$ | $21$ | kN/m³ | calculé |
 | Coefficient de résistance pour la rupture du sol de fondation et le glissement | $\gamma_R$ | $1.2$ |  | Valeur par défaut |
-| Charge volumique du sol déjaugé | $\gamma'$ | $11$ | kN/m³ | calculé |
+| Charge volumique du sol déjaugé | $\gamma'$ | $12$ | kN/m³ | calculé |
 | Facteur partiel de la cohésion | $\gamma_c$ | $1.5$ |  | Valeur par défaut |
+| Charge volumique du sol sous l’eau souterraine, saturé | $\gamma_g$ | $22$ | kN/m³ | calculé |
 | Facteur partiel de l’angle de frottement interne | $\gamma_{\varphi}$ | $1.2$ |  | Valeur par défaut |
 | Charge volumique de l’eau souterraine | $\gamma_w$ | $10$ | kN/m³ | calculé |
 | Degré de conformité Glissement – Tragsicherheit | $\alpha_{eff,GL,\text{Tragsicherheit}}$ | $4.34$ |  | calculé |
 | Degré de conformité Rupture du sol de fondation – Tragsicherheit | $\alpha_{eff,GB,\text{Tragsicherheit}}$ | $1.58$ |  | calculé |
 | Angle de frottement interne, valeur de dimensionnement | $\varphi_{eff}$ | $27.51$ | ° | calculé |
-| Angle de frottement interne, caractéristique | $\varphi'_k$ | $32$ | ° | Valeur par défaut |
+| Angle de frottement interne, caractéristique | $\varphi'_k$ | $32$ | ° | calculé |
 | Surcharge permanente à côté de la fondation | $q_{Ed}$ | $0$ | kPa | Valeur par défaut |
 | Profondeur de la base de la fondation sous le terrain | $t$ | $1.2$ | m | Valeur par défaut |
 | Profondeur du niveau de la nappe phréatique le plus haut sous le terrain | $t_1$ | $5$ | m | Valeur par défaut |
 | Diamètre du pieu | $D$ | $900$ | mm | Valeur par défaut |
-| Module de déformation de Couche 1, caractéristique | $E_{s,k,1}$ | $10$ | MN/m² | Valeur par défaut |
-| Module de déformation de Couche 2, caractéristique | $E_{s,k,2}$ | $60$ | MN/m² | Valeur par défaut |
-| Module de déformation de Couche 3, caractéristique | $E_{s,k,3}$ | $120$ | MN/m² | Valeur par défaut |
+| Module de rigidité de Couche 1, caractéristique | $E_{s,k,1}$ | $10$ | MN/m² | calculé |
+| Module de rigidité de Couche 2, caractéristique | $E_{s,k,2}$ | $60$ | MN/m² | calculé |
+| Module de rigidité de Couche 3, caractéristique | $E_{s,k,3}$ | $120$ | MN/m² | calculé |
 | Coefficient de pression des terres sur le fût dans Couche 2 | $K_{2}$ | $0.44$ |  | Valeur par défaut |
 | Coefficient de pression des terres sur le fût dans Couche 3 | $K_{3}$ | $0.41$ |  | Valeur par défaut |
 | Longueur du pieu | $L$ | $12$ | m | Valeur par défaut |
 | Enrobage de la spirale | $c$ | $75$ | mm | Valeur par défaut |
-| Cohésion de Couche 1, caractéristique | $c'_{k,1}$ | $0$ | kPa | Valeur par défaut |
-| Cohésion de Couche 2, caractéristique | $c'_{k,2}$ | $0$ | kPa | Valeur par défaut |
-| Cohésion de Couche 3, caractéristique | $c'_{k,3}$ | $5$ | kPa | Valeur par défaut |
+| Cohésion de Couche 1, caractéristique | $c'_{k,1}$ | $0$ | kPa | calculé |
+| Cohésion de Couche 2, caractéristique | $c'_{k,2}$ | $0$ | kPa | calculé |
+| Cohésion de Couche 3, caractéristique | $c'_{k,3}$ | $5$ | kPa | calculé |
 | Épaisseur de Couche 1 | $d_{1}$ | $2$ | m | Valeur par défaut |
 | Épaisseur de Couche 2 | $d_{2}$ | $6$ | m | Valeur par défaut |
 | Épaisseur de Couche 3 | $d_{3}$ | $15$ | m | Valeur par défaut |
@@ -5517,20 +5697,23 @@ Toutes les vérifications effectuées sont satisfaites.
 | Facteur de conversion de la résistance externe | $\eta_a$ | $0.7$ |  | Valeur par défaut |
 | Facteur de conversion de la résistance interne | $\eta_i$ | $0.8$ |  | Valeur par défaut |
 | Facteur de conversion de la résistance externe transversale | $\eta_{a,tr}$ | $0.7$ |  | Valeur par défaut |
-| Charge volumique de Couche 1 | $\gamma_{1}$ | $19$ | kN/m³ | Valeur par défaut |
-| Charge volumique de Couche 2 | $\gamma_{2}$ | $21$ | kN/m³ | Valeur par défaut |
-| Charge volumique de Couche 3 | $\gamma_{3}$ | $22$ | kN/m³ | Valeur par défaut |
+| Charge volumique de Couche 1 au-dessus de l’eau souterraine | $\gamma_{1}$ | $19$ | kN/m³ | calculé |
+| Charge volumique de Couche 2 au-dessus de l’eau souterraine | $\gamma_{2}$ | $21$ | kN/m³ | calculé |
+| Charge volumique de Couche 3 au-dessus de l’eau souterraine | $\gamma_{3}$ | $22$ | kN/m³ | calculé |
+| Charge volumique de Couche 1 sous l’eau souterraine | $\gamma_{g,1}$ | $20$ | kN/m³ | calculé |
+| Charge volumique de Couche 2 sous l’eau souterraine | $\gamma_{g,2}$ | $22$ | kN/m³ | calculé |
+| Charge volumique de Couche 3 sous l’eau souterraine | $\gamma_{g,3}$ | $23$ | kN/m³ | calculé |
 | Charge volumique de l’eau souterraine | $\gamma_w$ | $10$ | kN/m³ | calculé |
 | Nombre de barres longitudinales | $n$ | $12$ |  | Valeur par défaut |
-| Degré de conformité résistance externe – Tragsicherheit | $\alpha_{eff,a,\text{Tragsicherheit}}$ | $1.10$ |  | calculé |
+| Degré de conformité résistance externe – Tragsicherheit | $\alpha_{eff,a,\text{Tragsicherheit}}$ | $1.15$ |  | calculé |
 | Degré de conformité résistance interne – Tragsicherheit | $\alpha_{eff,i,\text{Tragsicherheit}}$ | $5.66$ |  | calculé |
 | Degré de conformité, flexion dans le pieu – Tragsicherheit | $\alpha_{eff,M,\text{Tragsicherheit}}$ | $6.84$ |  | calculé |
 | Degré de conformité, effort tranchant dans le pieu – Tragsicherheit | $\alpha_{eff,V,\text{Tragsicherheit}}$ | $2.69$ |  | calculé |
 | Degré de conformité, réaction du sol – Tragsicherheit | $\alpha_{eff,E,\text{Tragsicherheit}}$ | $2.02$ |  | calculé |
-| Degré de conformité, résistance externe transversale – Tragsicherheit | $\alpha_{eff,tr,\text{Tragsicherheit}}$ | $3.39$ |  | calculé |
-| Angle de frottement interne de Couche 1, caractéristique | $\varphi'_{k,1}$ | $30$ | ° | Valeur par défaut |
-| Angle de frottement interne de Couche 2, caractéristique | $\varphi'_{k,2}$ | $34$ | ° | Valeur par défaut |
-| Angle de frottement interne de Couche 3, caractéristique | $\varphi'_{k,3}$ | $36$ | ° | Valeur par défaut |
+| Degré de conformité, résistance externe transversale – Tragsicherheit | $\alpha_{eff,tr,\text{Tragsicherheit}}$ | $3.30$ |  | calculé |
+| Angle de frottement interne de Couche 1, caractéristique | $\varphi'_{k,1}$ | $30$ | ° | calculé |
+| Angle de frottement interne de Couche 2, caractéristique | $\varphi'_{k,2}$ | $32$ | ° | calculé |
+| Angle de frottement interne de Couche 3, caractéristique | $\varphi'_{k,3}$ | $36$ | ° | calculé |
 | Diamètre des barres longitudinales | $\varnothing_l$ | $20$ | mm | Valeur par défaut |
 | Diamètre de la spirale | $\varnothing_w$ | $10$ | mm | Valeur par défaut |
 | Frottement latéral dans Couche 1, caractéristique | $q_{s,k,1}$ | $0$ | kPa | Valeur par défaut |
@@ -5699,12 +5882,12 @@ Toutes les vérifications effectuées sont satisfaites.
 | Centre de gravité, z | $z_S$ | $5000$ | mm | calculé |
 | Largeur de la fondation | $B$ | $2$ | m | Valeur par défaut |
 | Longueur de la fondation | $L$ | $2.5$ | m | Valeur par défaut |
-| Valeur M\_E de Couche 1, premier chargement | $M_{E,1}$ | $60$ | MN/m² | Valeur par défaut |
-| Valeur M\_E de Couche 2, premier chargement | $M_{E,2}$ | $15$ | MN/m² | Valeur par défaut |
-| Valeur M\_E de Couche 3, premier chargement | $M_{E,3}$ | $100$ | MN/m² | Valeur par défaut |
-| Valeur M\_E de Couche 1, rechargement | $M'_{E,1}$ | $180$ | MN/m² | Valeur par défaut |
-| Valeur M\_E de Couche 2, rechargement | $M'_{E,2}$ | $45$ | MN/m² | Valeur par défaut |
-| Valeur M\_E de Couche 3, rechargement | $M'_{E,3}$ | $250$ | MN/m² | Valeur par défaut |
+| Valeur M\_E de Couche 1, premier chargement | $M_{E,1}$ | $60$ | MN/m² | calculé |
+| Valeur M\_E de Couche 2, premier chargement | $M_{E,2}$ | $15$ | MN/m² | calculé |
+| Valeur M\_E de Couche 3, premier chargement | $M_{E,3}$ | $100$ | MN/m² | calculé |
+| Valeur M\_E de Couche 1, rechargement | $M'_{E,1}$ | $180$ | MN/m² | calculé |
+| Valeur M\_E de Couche 2, rechargement | $M'_{E,2}$ | $45$ | MN/m² | calculé |
+| Valeur M\_E de Couche 3, rechargement | $M'_{E,3}$ | $250$ | MN/m² | calculé |
 | Épaisseur de Couche 1 | $d_{1}$ | $2$ | m | Valeur par défaut |
 | Épaisseur de Couche 2 | $d_{2}$ | $3$ | m | Valeur par défaut |
 | Épaisseur de Couche 3 | $d_{3}$ | $4$ | m | Valeur par défaut |

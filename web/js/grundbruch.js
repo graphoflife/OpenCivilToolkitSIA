@@ -19,6 +19,10 @@
  * drainiert wählt der Boden sie aus der Liste, γ_w ist ihre Raumlast. Bis
  * dahin stand γ_w = 10 kN/m³ als Zahl unter den Feldern.
  *
+ * DER BODEN ebenso, seit 2026-12-18: seine Raumlasten und seine Festigkeit
+ * stehen am Material, hier nur seine Wahl, wie er trägt und die
+ * Partialfaktoren. Bis dahin standen γ, φ'_k, c'_k und s_u,k hier.
+ *
  * WINKEL wie in Bild 9.2.15 des Kapitels: T zeigt zur Seite, auf der das
  * Gelände um β abfällt, und die Sohle steigt um α in Richtung von T an. Das
  * Bild der Situation rechts unter «Diagramme» zeigt beides.
@@ -32,7 +36,9 @@
  * standen sie hier ein zweites Mal.
  */
 
-import { beschreibung, feld, materialwahl, panel, verhaltenSchalter } from './bausteine.js';
+import {
+  beschreibung, feld, materialname, materialwahl, panel, verhaltenSchalter,
+} from './bausteine.js';
 import { bezeichnung, eingabegruppen } from './maske.js';
 import { el, zahlfeld } from './dom.js';
 import { anfuegenKnopf, fallkopf, fallzeile } from './faelle.js';
@@ -40,7 +46,9 @@ import {
   gruppenkapitel, kapitelFenster, kapitelPanel, zeilenstand,
 } from './kapitel.js';
 import { span } from './mathe.js';
-import { ausVorlage, eintragAendern, feldangabe, zustand } from './zustand.js';
+import {
+  ausVorlage, eintragAendern, feldangabe, katalog, stellungWort, zustand,
+} from './zustand.js';
 import { t } from './sprache.js';
 
 const HILFE = {
@@ -50,10 +58,11 @@ const HILFE = {
       ['c_eff', t('c\'_k / γ_c – die Kohäsion nur, wo sie dauerhaft wirkt (SIA 267:2013, 8.5.1.6)')],
       ['s_u,d', t('s_u,k / γ_cu, undrainiert; γ_cu nach SIA 267:2013, 5.3.2.2, Tabelle 1')],
       [t('Feinkörnig'), t('kurzzeitig undrainiert, langfristig drainiert: je ein Grundbruch für beide (SIA 267:2013, 8.5.1.5, 8.5.1.6)')],
-      ['γ', t('eine Raumlast über und unter dem Wasser; das Buch nimmt unter ihm die gesättigte (Kap. 1.4), mit der feuchten wird γ\' etwas kleiner, auf der sicheren Seite')],
+      [t('Boden'), t('ein Boden aus den Materialien: seine Raumlasten und seine Festigkeit gelten unter dem Fundament')],
+      ['γ, γ_g', t('die Raumlasten des Bodens über und unter dem Grundwasser; unter ihm zählt die gesättigte (Kap. 1.4)')],
       [t('Wasser'), t('drainiert: das Grundwasser, eine Flüssigkeit aus den Materialien; γ_w ist ihre Raumlast, beim Wasser 10 kN/m³')],
     ],
-    formel: "γ' = γ − γ_w",
+    formel: "γ' = γ_g − γ_w",
   },
   fundament: {
     zeilen: [
@@ -168,13 +177,19 @@ function kapitel(g) {
     text: t('Wasser'), titel: t('Das Grundwasser: seine Raumlast ist γ_w'),
     setzen: (w) => aendern((x) => { x.wasser = w; }),
   });
+  const boden = materialwahl('grundbruch', g, 'boden', {
+    text: t('Boden'),
+    titel: t('Der Boden unter dem Fundament – seine Raumlasten und seine Festigkeit gelten hier'),
+    setzen: (w) => aendern((x) => { x.boden = w; }),
+  });
   const kacheln = [
     gruppenkapitel(vorgaben, 'Boden', {
-      zeichen: 'boden', werte: ['phi_k', 'c_k', 's_u'], hilfe: HILFE.boden,
-      vor: [feld(t('Verhalten'), verhaltenSchalter(g.verhalten,
+      zeichen: 'boden', hilfe: HILFE.boden,
+      wort: [materialname('boden', g.boden), stellungWort(katalog('verhalten'), g.verhalten)],
+      vor: [boden.zeile, feld(t('Verhalten'), verhaltenSchalter(g.verhalten,
         (w) => aendern((x) => { x.verhalten = w; })), '')],
       nach: [wasser?.zeile, bemessungswerte(g)],
-      fehlt: wasser?.fehlt || '',
+      fehlt: boden.fehlt || wasser?.fehlt || '',
     }),
     gruppenkapitel(vorgaben, 'Fundament', {
       zeichen: 'fundament', werte: ['b', 'L'], hilfe: HILFE.fundament,

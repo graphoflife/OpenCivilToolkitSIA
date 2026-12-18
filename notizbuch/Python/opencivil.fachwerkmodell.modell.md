@@ -1,5 +1,5 @@
 ---
-erzeugt: b635a04d4c4d
+erzeugt: ec7c4c0410dc
 art: modul
 tags: [modul]
 ---
@@ -170,6 +170,7 @@ Ob bei `p` Material ist: in einer Scheibe und in keinem Loch.
 - [[opencivil.fachwerkmodell.nachrechnung]]
 - [[opencivil.fachwerkmodell.pruefen]]
 - [[opencivil.fachwerkmodell.simp]]
+- [[opencivil.fachwerkmodell.skelett]]
 - [[opencivil.fachwerkmodell.suche]]
 - [[opencivil.fachwerkmodell.werk]]
 - [[opencivil.projekt.aufbau.fachwerkmodell]]

@@ -1,5 +1,5 @@
 ---
-erzeugt: 7690b939e120
+erzeugt: 1a711b613425
 art: modul
 tags: [modul]
 ---
@@ -34,16 +34,21 @@ ab dem dritten angepasst:
 Die Quelle verbindet die Knoten längs der Linien; das allein wäre oft
 beweglich, solange die Form noch nicht ganz klar ist. Hier ist darum jedes
 Paar von Knoten ein möglicher Stab, wenn er ganz im Material liegt und
-durch keinen dritten Knoten geht. Er kostet in der Optimierung umso mehr,
-je mehr von ihm neben der Form liegt – um ein Element erweitert –, ganz
-daneben zehnmal so viel wie ganz in ihr. So folgt das Fachwerk der Form,
-wo sie trägt, und hilft sich mit einem Stab daneben, wo sie es nicht tut.
-Die Kräfte bestimmt die Optimierung der Ground Structure
+durch keinen dritten Knoten geht. Dazu ist jede Ecke eines Umrisses und
+eines Lochs ein Knoten ([[opencivil.fachwerkmodell.skelett#_ecken|_ecken]]): sonst fände das Fachwerk um ein
+Loch oft keinen Weg, wenn die Form noch keinen zeigt – ein gerader Stab
+quer über die Türe liegt nicht im Material. Die Wandscheibe mit Türe trug
+so bis 2026-12-17 mit 10 % Material im Netz von 0.2 m nur einen Teil ihrer
+Lasten. Ein Stab kostet in der Optimierung umso mehr, je mehr von ihm
+neben der Form liegt – um ein Element erweitert –, ganz daneben zehnmal
+so viel wie ganz in ihr. So folgt das Fachwerk der Form, wo sie trägt, und
+hilft sich mit einem Stab daneben, wo sie es nicht tut. Die Kräfte
+bestimmt die Optimierung der Ground Structure
 ([[opencivil.fachwerkmodell.suche|suche]]).
 
 Aus der Quelle sind die Schwelle 0.5 und die 5 %; die 1.5 Netzweiten, die
-10°, das Zehnfache, das Wegfallen der freien Äste und die Paare sind nach
-Vorgabe, nicht nachgeschlagen.
+10°, das Zehnfache, das Wegfallen der freien Äste, die Paare und die Ecken
+sind nach Vorgabe, nicht nachgeschlagen.
 
 ## Inhalt
 
@@ -54,6 +59,14 @@ def moegliche_staebe(n: Netz, x: Sequence[float]) -> Grundstruktur
 ```
 
 Die möglichen Stäbe der Form mit den Dichten `x`, je mit ihren Kosten – siehe Dateikopf.
+
+### _ecken
+
+```python
+def _ecken(modell: Modell, knoten: Sequence[Punkt]) -> List[Punkt]
+```
+
+Die Ecken der Umrisse und Löcher im Material, die noch kein Knoten sind – siehe Dateikopf.
 
 ### _element_bei
 
@@ -228,6 +241,7 @@ Ob `p` auf der Strecke `a → b` liegt, nicht an ihren Enden – bis auf Rundung
 
 - [[opencivil.decke.geometrie]]
 - [[opencivil.fachwerkmodell.grundstruktur]]
+- [[opencivil.fachwerkmodell.modell]]
 - [[opencivil.fachwerkmodell.simp]]
 
 ## Gebraucht von

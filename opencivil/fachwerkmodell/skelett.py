@@ -25,16 +25,21 @@ DIE MÖGLICHEN STÄBE:
 Die Quelle verbindet die Knoten längs der Linien; das allein wäre oft
 beweglich, solange die Form noch nicht ganz klar ist. Hier ist darum jedes
 Paar von Knoten ein möglicher Stab, wenn er ganz im Material liegt und
-durch keinen dritten Knoten geht. Er kostet in der Optimierung umso mehr,
-je mehr von ihm neben der Form liegt -- um ein Element erweitert --, ganz
-daneben zehnmal so viel wie ganz in ihr. So folgt das Fachwerk der Form,
-wo sie trägt, und hilft sich mit einem Stab daneben, wo sie es nicht tut.
-Die Kräfte bestimmt die Optimierung der Ground Structure
+durch keinen dritten Knoten geht. Dazu ist jede Ecke eines Umrisses und
+eines Lochs ein Knoten (:func:`_ecken`): sonst fände das Fachwerk um ein
+Loch oft keinen Weg, wenn die Form noch keinen zeigt -- ein gerader Stab
+quer über die Türe liegt nicht im Material. Die Wandscheibe mit Türe trug
+so bis 2026-12-17 mit 10 % Material im Netz von 0.2 m nur einen Teil ihrer
+Lasten. Ein Stab kostet in der Optimierung umso mehr, je mehr von ihm
+neben der Form liegt -- um ein Element erweitert --, ganz daneben zehnmal
+so viel wie ganz in ihr. So folgt das Fachwerk der Form, wo sie trägt, und
+hilft sich mit einem Stab daneben, wo sie es nicht tut. Die Kräfte
+bestimmt die Optimierung der Ground Structure
 (:mod:`~opencivil.fachwerkmodell.suche`).
 
 Aus der Quelle sind die Schwelle 0.5 und die 5 %; die 1.5 Netzweiten, die
-10°, das Zehnfache, das Wegfallen der freien Äste und die Paare sind nach
-Vorgabe, nicht nachgeschlagen.
+10°, das Zehnfache, das Wegfallen der freien Äste, die Paare und die Ecken
+sind nach Vorgabe, nicht nachgeschlagen.
 """
 
 from __future__ import annotations
@@ -46,6 +51,7 @@ from typing import Dict, List, Sequence, Set, Tuple
 from opencivil.decke import geometrie as geo
 from opencivil.decke.geometrie import Punkt
 from opencivil.fachwerkmodell.grundstruktur import Grundstruktur, aus_staeben, im_material
+from opencivil.fachwerkmodell.modell import Modell
 from opencivil.fachwerkmodell.simp import Netz, gefiltert
 
 #: Wo die Schritte nachzulesen sind.
@@ -90,6 +96,7 @@ def moegliche_staebe(n: Netz, x: Sequence[float]) -> Grundstruktur:
     staebe = _staebe_der_linien(n, linien, knoten, zu)
     knoten, staebe = _zusammengefasst(n, knoten, staebe, len(punkte))
     knoten = _ausgerichtet(knoten, staebe, len(punkte))
+    knoten += _ecken(n.modell, knoten)
     weiter = _erweitert(form, im_netz)
     umrisse = [u.ecken for u in (*n.modell.scheiben, *n.modell.loecher)]
     paare = [(a, b) for a in range(len(knoten)) for b in range(a + 1, len(knoten))
@@ -99,6 +106,15 @@ def moegliche_staebe(n: Netz, x: Sequence[float]) -> Grundstruktur:
                          for k in range(len(knoten)) if k not in (a, b))]
     aufschlag = [1.0 + (NEBEN - 1.0) * _daneben(n, weiter, knoten[a], knoten[b]) for a, b in paare]
     return aus_staeben(n.modell, knoten, paare, n.weite, aufschlag)
+
+
+def _ecken(modell: Modell, knoten: Sequence[Punkt]) -> List[Punkt]:
+    """Die Ecken der Umrisse und Löcher im Material, die noch kein Knoten sind -- siehe Dateikopf."""
+    neu: List[Punkt] = []
+    for p in dict.fromkeys(q for u in (*modell.scheiben, *modell.loecher) for q in u.ecken):
+        if modell.im_material(p) and all(math.dist(p, q) > geo.TOLERANZ for q in (*knoten, *neu)):
+            neu.append(p)
+    return neu
 
 
 def _element_bei(n: Netz, im_netz: Set[Platz], p: Punkt) -> Platz:

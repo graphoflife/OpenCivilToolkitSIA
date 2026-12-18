@@ -81,7 +81,6 @@ SAETZE: Dict[str, str] = {
         "la part [Scheibe:du] attribuée à la forme – moins donne des [Stab:pl] plus élancées",
     "um das Lager {an} drehen": "tourner autour [Auflager:du] {an}",
     "um den Punkt {als_ort_pol} drehen": "tourner autour du point {als_ort_pol}",
-    "über {HOECHSTENS_KNOTEN}": "plus de {HOECHSTENS_KNOTEN}",
     (
         "Geneigte Stäbe tragen nur Druck – den Zug nehmen waagrechte und senkrechte Stäbe auf, wie"
         " eine Bewehrung in x und y"):
@@ -101,21 +100,6 @@ SAETZE: Dict[str, str] = {
     "im Fenster «Verfahren» mit «Fachwerk suchen»":
         "dans la fenêtre « [Verfahren:Sg] » avec « Chercher [Fachwerk:un] »",
     "Fachwerkmodell: {name}": "[Fachwerkmodell:Sg] : {name}",
-    (
-        "Aus der Form liest das Werkzeug das Fachwerk ({quelle}): ihre Mittellinien, mit Knoten, "
-        "wo eine endet, sich verzweigt oder knickt, und an jedem Lager und jeder Last. Je zwei "
-        "Knoten sind ein möglicher Stab, wenn er ganz im Material liegt – {moeglich} Stäbe; einer "
-        "neben der Form kostet in der Optimierung bis {neben:g}-mal so viel wie in ihr. Dieselbe "
-        "lineare Optimierung wie bei der Ground Structure wählt die Kräfte im Gleichgewicht mit "
-        "dem kleinsten V."):
-        (
-            "À partir de la forme, l’outil lit [Fachwerk:le] ({quelle}) : ses lignes médianes, "
-            "avec [Knoten:des] là où l’une se termine, se ramifie ou forme un coude, et à chaque "
-            "[Auflager:sg] et chaque [Last:sg]. Deux [Knoten:pl] quelconques forment [Stab:un] "
-            "possible si elle se trouve entièrement dans [Material:le] – {moeglich} [Stab:pl] ; "
-            "une hors de la forme coûte dans l’optimisation jusqu’à {neben:g} fois plus qu’à "
-            "l’intérieur. La même optimisation linéaire que pour la Ground Structure choisit les "
-            "efforts en [Gleichgewicht:sg] avec le plus petit V."),
     "Bei {ort} geht das Gleichgewicht um {betrag:.1f} kN nicht auf.":
         "Au point {ort}, [Gleichgewicht:le] n’est pas satisfait à {betrag:.1f} kN près.",
     (
@@ -173,15 +157,6 @@ SAETZE: Dict[str, str] = {
             "Une optimisation linéaire choisit les efforts en [Gleichgewicht:sg] avec le plus "
             "petit V ; tour après tour s’ajoutent [Stab:les] qui abaissent encore V – après le "
             "tour {n}, plus aucune ne s’est ajoutée, avec {im_modell} [Stab:pl] retenues."),
-    (
-        "Gesucht nach dem Verfahren Ground Structure ({quelle}): Knoten im Raster der Weite h = "
-        "{weite:g} m, dazu die Punkte der Lager und Lasten und die Ecken der Umrisse; je zwei "
-        "Knoten ein möglicher Stab, wenn er ganz im Material liegt – {moeglich} Stäbe."):
-        (
-            "Recherché selon [Verfahren:le] Ground Structure ({quelle}) : [Knoten:des] sur une "
-            "grille de pas h = {weite:g} m, plus les points [Auflager:des] et [Last:des] et les "
-            "sommets des contours ; deux [Knoten:pl] quelconques forment [Stab:un] possible si "
-            "elle se trouve entièrement dans [Material:le] – {moeglich} [Stab:pl]."),
     (
         "Gesucht nach dem Verfahren SIMP ({quelle}): die Scheibe in {elemente} quadratische "
         "Elemente der Seite h = {weite:g} m geteilt, jedes mit einer Dichte zwischen 0 und 1, "
@@ -276,4 +251,43 @@ SAETZE: Dict[str, str] = {
     "x und y": "x et y",
     "nur x": "x seulement",
     "nur y": "y seulement",
+    (
+        "Gesucht nach dem Verfahren Ground Structure ({quelle}): Knoten im Raster der Weite h = "
+        "{weite:g} m, dessen Linien auch durch jedes Lager, jede Last und jede Ecke an einem "
+        "waagrechten oder senkrechten Rand gehen, dazu die übrigen Ecken der Umrisse; je zwei "
+        "Knoten ein möglicher Stab, wenn er ganz im Material liegt – {moeglich} Stäbe."):
+        (
+            "Recherché selon [Verfahren:le] Ground Structure ({quelle}) : [Knoten:des] sur une "
+            "grille de pas h = {weite:g} m, dont les lignes passent aussi par chaque "
+            "[Auflager:sg], chaque [Last:sg] et chaque sommet situé sur [Rand:un] horizontal ou "
+            "vertical, plus les autres sommets des contours ; deux [Knoten:pl] quelconques forment"
+            " [Stab:un] possible si elle se trouve entièrement dans [Material:le] – {moeglich} "
+            "[Stab:pl]."),
+    (
+        "Aus der Form liest das Werkzeug das Fachwerk ({quelle}): ihre Mittellinien, mit Knoten, "
+        "wo eine endet, sich verzweigt oder knickt, und an jedem Lager und jeder Last; dazu ist "
+        "jede Ecke der Umrisse ein Knoten. Je zwei Knoten sind ein möglicher Stab, wenn er ganz im"
+        " Material liegt – {moeglich} Stäbe; einer neben der Form kostet in der Optimierung bis "
+        "{neben:g}-mal so viel wie in ihr. Dieselbe lineare Optimierung wie bei der Ground "
+        "Structure wählt die Kräfte im Gleichgewicht mit dem kleinsten V."):
+        (
+            "À partir de la forme, l’outil lit [Fachwerk:le] ({quelle}) : ses lignes médianes, "
+            "avec [Knoten:des] là où l’une se termine, se ramifie ou forme un coude, et à chaque "
+            "[Auflager:sg] et chaque [Last:sg] ; de plus, chaque sommet des contours est "
+            "[Knoten:un]. Deux [Knoten:pl] quelconques forment [Stab:un] possible si elle se "
+            "trouve entièrement dans [Material:le] – {moeglich} [Stab:pl] ; une hors de la forme "
+            "coûte dans l’optimisation jusqu’à {neben:g} fois plus qu’à l’intérieur. La même "
+            "optimisation linéaire que pour la Ground Structure choisit les efforts en "
+            "[Gleichgewicht:sg] avec le plus petit V."),
+    (
+        "Mit der Rasterweite {weite:g} m lägen {anzahl} Knoten in der Scheibe – mehr als "
+        "{HOECHSTENS_KNOTEN} sucht das Werkzeug nicht. Auch ein gröberes Raster hilft nicht: seine"
+        " Linien gehen durch jedes Lager, jede Last und jede Ecke an einem waagrechten oder "
+        "senkrechten Rand, und das sind zu viele."):
+        (
+            "Avec le pas de grille {weite:g} m, {anzahl} [Knoten:pl] se trouveraient dans "
+            "[Scheibe:le] – l’outil n’en cherche pas plus de {HOECHSTENS_KNOTEN}. Une grille plus "
+            "grossière n’y change rien non plus : ses lignes passent par chaque [Auflager:sg], "
+            "chaque [Last:sg] et chaque sommet situé sur [Rand:un] horizontal ou vertical, et ils "
+            "sont trop nombreux."),
 }

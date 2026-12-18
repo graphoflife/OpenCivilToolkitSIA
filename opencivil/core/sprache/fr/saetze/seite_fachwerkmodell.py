@@ -82,14 +82,6 @@ SAETZE: Dict[str, str] = {
             "à [Knoten:un], [Rand:au] ou à l’intérieur : fixe en x et y, seulement en x ou "
             "seulement en y – ensemble ils retiennent [Scheibe:le] de sorte qu’il ne puisse ni se "
             "déplacer ni tourner"),
-    (
-        "aus den Mittellinien der Form gelesen: Knoten, wo eine Linie endet, sich verzweigt oder "
-        "knickt, und an Lagern und Lasten – die Kräfte wählt dieselbe Optimierung wie bei der "
-        "Ground Structure"):
-        (
-            "déduit des lignes médianes de la forme : [Knoten:pl] là où une ligne se termine, se "
-            "ramifie ou forme un coude, et [Auflager:aux] et [Last:aux] – les forces sont choisies"
-            " par la même optimisation que pour la Ground Structure"),
     "bis [m]": "à [m]",
     (
         "die Scheibe in Quadrate der Netzweite geteilt, jedes mit einer Dichte zwischen 0 und 1 – "
@@ -157,4 +149,12 @@ SAETZE: Dict[str, str] = {
         (
             "« {name} » n’existe que pour la Ground Structure – la forme ne connaît pas de "
             "direction de la traction."),
+    (
+        "aus den Mittellinien der Form gelesen: Knoten, wo eine Linie endet, sich verzweigt oder "
+        "knickt, an Lagern und Lasten und an den Ecken – die Kräfte wählt dieselbe Optimierung wie"
+        " bei der Ground Structure"):
+        (
+            "déduit des lignes médianes de la forme : [Knoten:pl] là où une ligne se termine, se "
+            "ramifie ou forme un coude, [Auflager:aux], [Last:aux] et aux sommets – les forces "
+            "sont choisies par la même optimisation que pour la Ground Structure"),
 }

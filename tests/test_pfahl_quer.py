@@ -12,7 +12,7 @@ import math
 import unittest
 
 from opencivil.core.protokoll import HinweisBlock, TextBlock
-from opencivil.pfahl.boden import Profil
+from opencivil.geotechnik.profil import Profil
 from opencivil.pfahl.erdwiderstand import Erdwiderstand, Festigkeit, Linie, brueche
 from opencivil.pfahl.innen import Masse, biegewiderstand, querschnitt
 from opencivil.pfahl.quer import GAMMA_M_QUER
@@ -21,6 +21,7 @@ from opencivil.querschnitt.interaktion import Werkstoff
 from opencivil.querschnitt.werkstoffgesetz import Stahlgesetz
 from opencivil.web import dienst
 from tests.unfertig import meldung
+from tests.boeden import pfahlschicht
 
 
 def projekt(**felder):
@@ -34,7 +35,7 @@ def projekt(**felder):
 def im_kies(H_Ed=100.0, M_Ed=0.0, **felder):
     """Ein Bohrpfahl ⌀ 900 im Kies, ohne Wasser, mit einer Kombination «K»."""
     p, t = projekt(**{"D": 900.0, "L": 12.0, "t_K": 1.0, "t_w": 30.0, **felder})
-    t.schicht("Kies", d=20.0, gamma=20.0, phi_k=35.0, E_s=50.0)
+    pfahlschicht(p, t, "Kies", d=20.0, gamma=20.0, phi_k=35.0, E_s=50.0)
     t.kombination("K", N_Ed=1000.0, H_Ed=H_Ed, M_Ed=M_Ed)
     return p, t
 
@@ -287,11 +288,11 @@ class TestNachweis(unittest.TestCase):
         text = meldung(p)
         self.assertIn("η_a,tr = 0.8 liegt über 0.7", text)
         q, t = projekt(grundlage="statisch", eta_a=1.0, R_ak=3000.0, R_ak_zug=1000.0)
-        t.schicht("Kies", d=20.0, phi_k=0.0)
+        pfahlschicht(q, t, "Kies", d=20.0, phi_k=0.0)
         t.kombination("K", N_Ed=1000.0)
         q.aufbauen()
         t.kombinationen[0].H_Ed = 50.0
-        self.assertIn("drainiert braucht φ'_k über null", meldung(q))
+        self.assertIn("der Boden «BO1» hat keinen Reibungswinkel φ'_k", meldung(q))
 
 
 class TestWasDieOberflaecheSieht(unittest.TestCase):

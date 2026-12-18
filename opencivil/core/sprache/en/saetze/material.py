@@ -252,4 +252,15 @@ SAETZE: Dict[str, str] = {
         (
             "By default, not looked up: the [Norm:sg] gives no ultimate [Dehnung:sg]. As for "
             "[Baustahl:sg], the line ends at {duktilitaet:g} times the [Fliessdehnung:sg]."),
+    "Kennwerte nach Vorgabe, nicht nachgeschlagen": "[Kennwert:Pl] by default, not looked up",
+    "Lockergestein": "[Lockergestein:Sg]",
+    "Raumlast unter dem Grundwasser, gesättigt":
+        "[Raumlast:Sg] below the [Grundwasser:sg], saturated",
+    "Raumlast über dem Grundwasser, feucht": "[Raumlast:Sg] above the [Grundwasser:sg], moist",
+    "Steifemodul E_s,k": "[Steifigkeit:Sg] modulus E_s,k",
+    "Steifemodul, charakteristisch": "[Steifigkeit:Sg] modulus, characteristic",
+    "Zusammendrückungsmodul M'_E": "Modulus of compressibility M'_E",
+    "Zusammendrückungsmodul M_E": "Modulus of compressibility M_E",
+    "Zusammendrückungsmodul, Erstbelastung": "Modulus of compressibility, first loading",
+    "Zusammendrückungsmodul, Wiederbelastung": "Modulus of compressibility, reloading",
 }

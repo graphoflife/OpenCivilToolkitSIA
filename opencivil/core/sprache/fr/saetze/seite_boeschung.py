@@ -61,7 +61,7 @@ SAETZE: Dict[str, str] = {
         "gerechnet wird nur der Zustand danach"):
         (
             "le niveau après un abaissement rapide, de même de [Rand:sg] en [Rand:sg] et nulle "
-            "part plus haut que [Grundwasser:le] : l’eau libre descend jusque-là, dans le sol elle"
+            "part plus haut que [Grundwasser:le] : l’eau libre descend jusque-là, dans [Boden:le] elle"
             " ne suit pas aussi vite – la pression interstitielle y vaut depuis le terrain, au "
             "plus depuis [Grundwasserspiegel:le] ; seul l’état après est calculé"),
     "der Spiegel, ebenso von Rand zu Rand": "le niveau, de même de [Rand:sg] en [Rand:sg]",
@@ -79,7 +79,7 @@ SAETZE: Dict[str, str] = {
         "unter dem Gelände liegt – sein Gleitkörper ist der Boden zwischen ihm und dem Gelände"):
         (
             "un clic place son centre, le panneau latéral donne le rayon r ; le cercle compte là "
-            "où il est sous le terrain – sa [Gleitkörper:sg] est le sol entre lui et le terrain"),
+            "où il est sous le terrain – sa [Gleitkörper:sg] est [Boden:le] entre lui et le terrain"),
     (
         "ein Kreis, der ausschliesst, wird nicht nachgewiesen: jeder Gleitkörper, der zur Hälfte "
         "oder mehr in seinem liegt, fällt aus der Suche – so steht der nächste ungünstigste da; "
@@ -124,7 +124,7 @@ SAETZE: Dict[str, str] = {
         (
             "un segment d’une extrémité à l’autre : elle agit verticalement sur le terrain entre "
             "les x de ses extrémités, uniforme par m² de [Grundriss:sg] – permanente, elle compte "
-            "1.0 fois comme le poids du sol, variable γ_Q fois"),
+            "1.0 fois comme le poids [Boden:du], variable γ_Q fois"),
     (
         "etwa ein Baugrubenabschluss, als Strecke von Knoten zu Knoten, ihr oberes Ende ist ihr "
         "Kopf; kreuzt eine Gleitfläche sie, hält ihr Teil darunter als Dübel – gerechnet aus dem "
@@ -233,7 +233,7 @@ SAETZE: Dict[str, str] = {
         (
             "à partir du cercle trouvé par la recherche, l’outil passe à une ligne polygonale par "
             "les mêmes extrémités et 6 points sur son arc et les déplace tant que la ligne reste "
-            "bombée vers le bas et que F selon Janbu diminue – dans un sol stratifié, SIA 267, "
+            "bombée vers le bas et que F selon Janbu diminue – dans [Boden:un] stratifié, SIA 267, "
             "14.4.3.4 n’admet pas les cercles seuls ; la ligne polygonale figure comme "
             "[Nachweis:sg] propre"),
     (

@@ -101,8 +101,9 @@ function mitIndex(text) {
  * Eintrags (`eingabegruppen` in maske.js), `gruppe` ihr Schlüssel. Auf
  * der Kachel stehen ihr Sinnbild `zeichen`, ihr Titel -- oder `name`, wo
  * ein Wort einen weichen Trennstrich braucht -- und klein darunter `wort`
- * und die Werte der Felder `werte`, soweit sie gelten: «φ'_k = 30°, c'_k =
- * 0 kN/m²». Das Fenster heisst wie die Gruppe oder `fenster` und zeigt `vor`,
+ * -- ein Wort oder mehrere, «Lockergestein, drainiert» -- und die Werte der
+ * Felder `werte`, soweit sie gelten: «b = 2 m, L = 3 m». Das Fenster heisst
+ * wie die Gruppe oder `fenster` und zeigt `vor`,
  * ihre Zeilen und `nach`. `fehlt` sagt grau auf der Kachel, was ihr noch
  * fehlt, etwa «kein Beton».
  *
@@ -115,7 +116,7 @@ export function gruppenkapitel(vorgaben, gruppe, {
 }) {
   const zeilen = [...vor, ...vorgaben.zeilen(gruppe), ...nach].filter(Boolean);
   if (!zeilen.length) return null;
-  const teile = [wort, ...vorgaben.werte(gruppe, werte).map(kachelwert)].filter(Boolean);
+  const teile = [...[].concat(wort), ...vorgaben.werte(gruppe, werte).map(kachelwert)].filter(Boolean);
   return {
     schluessel: zeichen,
     name,

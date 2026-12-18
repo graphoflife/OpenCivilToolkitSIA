@@ -21,6 +21,7 @@ from opencivil.stabwerk.art import EBENE
 from opencivil.stabwerk.eben import Knoten, Lager, Stab, System
 from opencivil.stabwerk.modell import FEST, Lastfall, feder
 from opencivil.web import dienst
+from tests.boeden import pfahlschicht
 
 def cassan(D, L, E_b, E, mit_fuss=True):
     """
@@ -162,7 +163,7 @@ class TestFedernAmKopf(unittest.TestCase):
     def setUpClass(cls):
         cls.D, cls.L, cls.E = 0.9, 12.0, 30e6
         p, t = projekt(D=900.0, L=cls.L, t_K=0.0, t_red=0.0)
-        t.schicht("Kies", d=40.0, E_s=30.0)
+        pfahlschicht(p, t, "Kies", d=40.0, E_s=30.0)
         t.kombination("K", N_Ed=2000.0, H_Ed=150.0)
         cls.aufbau, cls.loesung, cls.federn, cls.befund = rechnen(p)
         cls.A, cls.I = math.pi * cls.D ** 2 / 4.0, math.pi * cls.D ** 4 / 64.0
@@ -215,23 +216,23 @@ class TestWahlen(unittest.TestCase):
     def test_abminderung_macht_weicher(self):
         def k_h(t_red):
             p, t = projekt(D=900.0, L=12.0, t_K=0.0, t_red=t_red)
-            t.schicht("Kies", d=40.0)
+            pfahlschicht(p, t, "Kies", d=40.0)
             return rechnen(p)[2]["k_h"]
 
         self.assertLess(k_h(3.0), k_h(0.0))
         # Unter t_red ändert sie nichts.
         p, t = projekt(D=900.0, L=12.0, t_K=3.0, t_red=3.0)
-        t.schicht("Kies", d=40.0)
+        pfahlschicht(p, t, "Kies", d=40.0)
         q, r = projekt(D=900.0, L=12.0, t_K=3.0, t_red=0.0)
-        r.schicht("Kies", d=40.0)
+        pfahlschicht(q, r, "Kies", d=40.0)
         self.assertAlmostEqual(rechnen(p)[2]["k_h"], rechnen(q)[2]["k_h"])
 
     def test_ohne_mantelreibung_keine_feder_laengs(self):
         """Eine Auffüllung mit q_s,k = 0 trägt auch elastisch nicht -- quer schon."""
         def federn(q_s):
             p, t = projekt(t_K=0.0)
-            t.schicht("Auffüllung", d=4.0, mantel="eingeben", q_s=q_s)
-            t.schicht("Kies", d=20.0)
+            pfahlschicht(p, t, "Auffüllung", d=4.0, mantel="eingeben", q_s=q_s)
+            pfahlschicht(p, t, "Kies", d=20.0)
             return rechnen(p)[2]
 
         ohne, mit = federn(0.0), federn(10.0)
@@ -240,13 +241,13 @@ class TestWahlen(unittest.TestCase):
 
     def test_ohne_fuss_druck_wie_zug(self):
         p, t = projekt(spitze="keine")
-        t.schicht("Kies", d=20.0)
+        pfahlschicht(p, t, "Kies", d=20.0)
         f = rechnen(p)[2]
         self.assertAlmostEqual(f["k_v"], f["k_v_zug"])
 
     def test_eingespannt_zaehlt_das_moment_nicht(self):
         p, t = projekt(kopf="eingespannt")
-        t.schicht("Kies", d=20.0)
+        pfahlschicht(p, t, "Kies", d=20.0)
         t.kombination("Nur Moment", N_Ed=500.0, M_Ed=100.0)
         t.kombination("Quer", N_Ed=500.0, H_Ed=100.0, M_Ed=100.0)
         _, loesung, _, befund = rechnen(p)
@@ -264,7 +265,7 @@ class TestWahlen(unittest.TestCase):
         stahl = p.stahl("B500B").kennung
         t = p.pfahl("M", stahl=stahl, art="mikropfahl", D=200.0, L=8.0, t_K=0.0, t_red=0.0,
                     d_a=88.9, t_r=8.0, dt=1.0)
-        t.schicht("Kies", d=20.0, E_s=40.0)
+        pfahlschicht(p, t, "Kies", d=20.0, E_s=40.0)
         _, loesung, federn, _ = rechnen(p)
         aussen, innen = 0.0889 - 0.002, 0.0889 - 0.016
         EI = modul(loesung, "betonstahl", "E_s") * math.pi * (aussen ** 4 - innen ** 4) / 64.0
@@ -277,12 +278,13 @@ class TestEintrag(unittest.TestCase):
     def test_vorgaben(self):
         t = PfahlEintrag.neu("t1", "P")
         self.assertEqual((t.kopf.value, t.t_red), ("frei", 2.0))
-        self.assertEqual(t.schichten[0].E_s, 30.0)
+        # E_s,k kommt seit 2026-12-18 aus dem Boden der Schicht; neu hat sie noch keinen.
+        self.assertEqual(t.schichten[0].boden, "")
         self.assertEqual((t.kombinationen[0].H_Ed, t.kombinationen[0].M_Ed), (0.0, 0.0))
 
     def test_hin_und_zurueck(self):
         p, t = projekt(kopf="eingespannt", t_red=1.5)
-        t.schicht("Kies", d=20.0, E_s=80.0)
+        pfahlschicht(p, t, "Kies", d=20.0, E_s=80.0)
         t.kombination("K", N_Ed=-200.0, H_Ed=50.0, M_Ed=-20.0)
         wieder = Projekt.aus_dict(p.als_dict())
         self.assertEqual(wieder.als_dict(), p.als_dict())
@@ -296,7 +298,7 @@ class TestEintrag(unittest.TestCase):
 
     def test_aus_dem_versuch_traegt_der_fuss(self):
         p, t = projekt(grundlage="statisch", eta_a=1.0, spitze="keine")
-        t.schicht("Kies", d=20.0)
+        pfahlschicht(p, t, "Kies", d=20.0)
         f = rechnen(p)[2]
         self.assertGreater(f["k_v"], f["k_v_zug"])
 
@@ -305,7 +307,7 @@ class TestWasDieOberflaecheSieht(unittest.TestCase):
 
     def test_verlaeufe(self):
         p, t = projekt()
-        t.schicht("Kies", d=20.0)
+        pfahlschicht(p, t, "Kies", d=20.0)
         t.kombination("Kombination 1", N_Ed=-300.0)
         t.kombination("Quer", N_Ed=800.0, H_Ed=120.0)
         daten = dienst.rechnen({"projekt": p.als_dict()})["zeichendaten"]["t1"]

@@ -24,9 +24,15 @@ SAETZE: Dict[str, str] = {
     "Schicht {nr}": "Couche {nr}",
     "Tragglied": "Élément porteur",
     "Wie der Boden am Fuss bricht, wenn er drainiert trägt":
-        "Comment le sol se rompt au pied lorsqu’il porte en condition drainée",
+        "Comment [Boden:le] se rompt au pied lorsqu’il porte en condition drainée",
     "Wie der Pfahlkopf gehalten ist": "Comment la tête [Pfahl:du] est tenue",
     "Worauf R_a,k beruht – danach richtet sich, wie gross η_a höchstens ist":
         "Ce sur quoi R_a,k repose – la valeur maximale de η_a en dépend",
     "keine Schicht": "aucune couche",
+    (
+        "Der Boden der Schicht – seine Raumlasten, seine Festigkeit und sein Steifemodul gelten "
+        "für sie"):
+        (
+            "[Boden:Le] de la couche – ses [Raumlast:pl], sa [Scherfestigkeit:sg] et son module de"
+            " [Steifigkeit:sg] valent pour elle"),
 }

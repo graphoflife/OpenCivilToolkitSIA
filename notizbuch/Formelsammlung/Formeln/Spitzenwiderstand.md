@@ -1,5 +1,5 @@
 ---
-erzeugt: 6b343d5c7a03
+erzeugt: c6e4d5127ec7
 art: formel
 tags: [formel]
 normstelle: "Kap. 12.5, Bild 12.4; SIA 267:2013, 9.4.4.1.1"
@@ -23,7 +23,7 @@ $$
 Mit den Zahlen aus dem Beispielprojekt:
 
 $$
-R_{b,k} = A_b \cdot q_{b,k} = 0.636\,\mathrm{m}^{2} \cdot 4714\,\mathrm{kPa} = 2999\,\mathrm{kN}
+R_{b,k} = A_b \cdot q_{b,k} = 0.636\,\mathrm{m}^{2} \cdot 4979\,\mathrm{kPa} = 3168\,\mathrm{kN}
 $$
 
 ## Gebraucht von

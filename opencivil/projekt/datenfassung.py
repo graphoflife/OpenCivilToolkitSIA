@@ -55,6 +55,8 @@ from typing import Any, Callable, List, Mapping, Optional, Tuple
 
 from opencivil.core.sprache import T, meldung_von
 from opencivil.projekt.meldung import ProjektFehler
+from opencivil.projekt.uebergang_boden import VERBLEIB as BODEN_VERBLEIB
+from opencivil.projekt.uebergang_boden import boden_als_material
 
 #: Wohin ein Wert geht: je ein Muster fuer seinen Pfad und was an dessen
 #: Stelle tritt, ``None``, wo er nicht bleibt (:attr:`Uebergang.verbleib`).
@@ -139,6 +141,7 @@ UEBERGAENGE: Tuple[Uebergang, ...] = (
     Uebergang(ohne_nummer),
     Uebergang(lager_die_sich_bewegen),
     Uebergang(balkensysteme_analytisch),
+    Uebergang(boden_als_material, BODEN_VERBLEIB),
 )
 
 #: Die Datenfassung von heute -- so viele Uebergaenge gibt es.

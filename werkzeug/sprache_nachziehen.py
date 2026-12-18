@@ -85,7 +85,7 @@ def nachziehen(alt: str, neu: str, sprachen=UEBERSETZT) -> List[str]:
         else:
             sprachquellen.eintrag_entfernen(sprache, alt)
             sprachquellen.eintragen(sprache, {neu: modul.SAETZE[alt]})
-        zu_pruefen = set(modul.ZU_PRUEFEN) - (set() if bleibt else {alt})
+        zu_pruefen = sprachquellen.zu_pruefen(sprache) - (set() if bleibt else {alt})
         sprachquellen.zu_pruefen_setzen(sprache, zu_pruefen | {neu})
         gemeldet.append(f"{sprache}: kopiert, «{alt}» steht noch im Code; zu prüfen."
                         if bleibt else f"{sprache}: gezogen, zu prüfen.")

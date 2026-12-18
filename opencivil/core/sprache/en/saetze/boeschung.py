@@ -23,12 +23,11 @@ SAETZE: Dict[str, str] = {
             "The [Anker:sg] {a.name} is locked off at more than it can carry: γ_A · P_0 = "
             "{a_gamma_a_a_p_0:.1f} kN is more than R_k / γ_M = {a_r_k_a_gamma_m:.1f} kN (SIA "
             "267:2013, Eq. (60)). It counts with R_k / γ_M."),
-    "Der Boden": "The soil",
     (
         "Der Boden ist gesättigt mit γ_g = {gamma_g:.1f} kN/m³ nicht schwerer als das Wasser mit "
         "γ_w = {gamma_w:.1f} kN/m³ – unter dem Grundwasserspiegel trüge er nichts."):
         (
-            "Saturated, with γ_g = {gamma_g:.1f} kN/m³, the soil is not heavier than the water "
+            "Saturated, with γ_g = {gamma_g:.1f} kN/m³, the [Boden:sg] is not heavier than the water "
             "with γ_w = {gamma_w:.1f} kN/m³ – below the [Grundwasserspiegel:sg] it would carry "
             "nothing."),
     (
@@ -139,7 +138,7 @@ SAETZE: Dict[str, str] = {
         (
             "In {_lamellen_zug}, the [Gleitfläche:sg] drops so steeply that n_α would fall below "
             "{TEILER_MIN:.1f}, and the [Lamelle:sg] would theoretically pull on the "
-            "[Gleitfläche:sg]. The soil does not resist tension: there, only what its weight holds"
+            "[Gleitfläche:sg]. The [Boden:sg] does not resist tension: there, only what its weight holds"
             " on the [Gleitfläche:sg] counts, R_i = F · (G + V) / (sin α · cos α) (marked with †) "
             "– by default, not looked up, on the safe side."),
     (
@@ -157,7 +156,7 @@ SAETZE: Dict[str, str] = {
     "Lastbeiwert der veränderlichen Lasten": "[Last:Sg] factor of the variable [Last:pl]",
     "Lastbeiwert veränderlich": "[Last:Sg] factor, variable",
     "Liegt immer, etwa eine Aufschüttung: zählt 1.0-fach wie das Gewicht des Bodens":
-        "Always present, e.g. a fill: counts 1.0 times, like the weight of the soil",
+        "Always present, e.g. a fill: counts 1.0 times, like the weight of the [Boden:sg]",
     (
         "Liegt nicht immer, etwa Verkehr: zählt γ_Q-fach – oder gar nicht, wo der Gleitkörper ohne"
         " sie ungünstiger ist"):
@@ -280,7 +279,7 @@ SAETZE: Dict[str, str] = {
         "dazu und ein Boden – eine Lamelle genügt"):
         (
             "A hillside that continues unchanged without end: one inclination, a [Gleitfläche:sg] "
-            "parallel to it and one soil – one [Lamelle:sg] is enough"),
+            "parallel to it and one [Boden:sg] – one [Lamelle:sg] is enough"),
     (
         "Als Dübel unter der Gleitfläche, wie ein Pfahl quer zu seiner Achse: aus dem "
         "Erdwiderstand und dem Biegewiderstand M_Rd, höchstens V_Rd"):
@@ -366,7 +365,7 @@ SAETZE: Dict[str, str] = {
         " tiefer vom abgesenkten Spiegel, höher vom Spiegel vor der Absenkung (nach Vorgabe, nicht"
         " nachgeschlagen). Gerechnet ist nur der Zustand nach der Absenkung."):
         (
-            "The free water drops to that level, the water in the soil does not follow as quickly."
+            "The free water drops to that level, the water in the [Boden:sg] does not follow as quickly."
             " The pore water pressure therefore applies from the terrain surface where it lies "
             "between the two levels; lower down from the drawn-down level, higher up from the "
             "level before the drawdown (by default, not looked up). Only the state after the "
@@ -412,7 +411,7 @@ SAETZE: Dict[str, str] = {
         "liesse, bis sie rutscht; mit den Bemessungswerten der Festigkeit ist R_d = F · E_d / γ_R,"
         " der Erfüllungsgrad also F / γ_R."):
         (
-            "The soil above the [Gleitfläche:sg] slides parallel to the hillside. Because the "
+            "The [Boden:sg] above the [Gleitfläche:sg] slides parallel to the hillside. Because the "
             "hillside continues unchanged without end, the neighbours press equally on each "
             "[Lamelle:sg] from both sides, and their forces cancel out: one [Lamelle:sg] is "
             "enough, and every [Verfahren:sg] would give the same. It holds as long as its "
@@ -521,7 +520,7 @@ SAETZE: Dict[str, str] = {
         (
             "With [Erdbeben:sg], each [Gleitkörper:sg] is additionally calculated as follows: each"
             " [Lamelle:sg] carries A horizontally, in the direction in which it slides – k_h · G "
-            "at the [Schwerpunkt:sg] of its soil, k_h · V_A at the terrain surface, V_A being the "
+            "at the [Schwerpunkt:sg] of its [Boden:sg], k_h · V_A at the terrain surface, V_A being the "
             "[Last:pl] on it without the water above the terrain surface. For the circle, its "
             "[Moment:sg] about the centre counts, A · a_A / R. Bishop and Janbu keep each "
             "[Lamelle:sg] in vertical [Gleichgewicht:sg], where A only drives; according to "
@@ -540,7 +539,7 @@ SAETZE: Dict[str, str] = {
         "Boden, unter dem Grundwasser gesättigt."):
         (
             "With [Erdbeben:sg], the [Lamelle:sg] carries the [Ersatzkraft:sg] A = k_h · G_k "
-            "horizontally, downhill: its soil, saturated below the [Grundwasser:sg]."),
+            "horizontally, downhill: its [Boden:sg], saturated below the [Grundwasser:sg]."),
     (
         "Im Erdbeben trägt jede Lamelle waagrecht die Ersatzkraft A = k_h · G_k, in der Richtung, "
         "in die der Gleitkörper rutscht: ihr Boden, unter dem Grundwasser gesättigt, und die "
@@ -548,7 +547,7 @@ SAETZE: Dict[str, str] = {
         "mit (nach Vorgabe, nicht nachgeschlagen)."):
         (
             "With [Erdbeben:sg], each [Lamelle:sg] carries the [Ersatzkraft:sg] A = k_h · G_k "
-            "horizontally, in the direction in which the [Gleitkörper:sg] slides: its soil, "
+            "horizontally, in the direction in which the [Gleitkörper:sg] slides: its [Boden:sg], "
             "saturated below the [Grundwasser:sg], and the [Last:pl] on it, the variable ones ψ_2 "
             "times; the water above the terrain surface does not oscillate with it (by default, "
             "not looked up)."),
@@ -633,7 +632,7 @@ SAETZE: Dict[str, str] = {
             "Below the [Gleitfläche:sg], [Wand:a] acts like a dowel, free to rotate at it: S_d is "
             "its easiest [Bruch:sg] – it rotates as a whole, kinks at [Gelenk:a] where the "
             "[Moment:sg] reaches M_Rd, or moves. e_p and e_a according to Rankine, without "
-            "interface friction, with γ_M = {GAMMA_M:.1f} and η = {ETA:.1f}, from the soil on the "
+            "interface friction, with γ_M = {GAMMA_M:.1f} and η = {ETA:.1f}, from the [Boden:sg] on the "
             "side towards which the [Gleitkörper:sg] slides; depths are measured vertically from "
             "the terrain surface there – by default, not looked up. With a long toe and uniform "
             "p_d, S_d = √(2 · p_d · M_Rd), as in the book. Entered by hand, ΔR_d = R_d."),
@@ -704,7 +703,7 @@ SAETZE: Dict[str, str] = {
     "Was ein Anker hält, wenn das Tragwerk versagt, ehe er ganz gedehnt ist":
         "What [Anker:a] holds if the [Tragwerk:sg] fails before it is fully elongated",
     "Was eine Wand hält: der kleinere Widerstand von Boden und Wand":
-        "What [Wand:a] holds: the smaller [Widerstand:sg] of soil and [Wand:sg]",
+        "What [Wand:a] holds: the smaller [Widerstand:sg] of [Boden:sg] and [Wand:sg]",
     "Wände und Anker wie im Nachweis": "[Wand:Pl] and [Anker:pl] as in the [Nachweis:sg]",
     "auf y = {y} m": "at y = {y} m",
     (
@@ -744,7 +743,7 @@ SAETZE: Dict[str, str] = {
     "hat nur einen Punkt – ein Polygonzug braucht zwei":
         "has only one point – a polyline needs two",
     "hat unter der Gleitfläche keinen Boden vor sich":
-        "has no soil in front of it below the [Gleitfläche:sg]",
+        "has no [Boden:sg] in front of it below the [Gleitfläche:sg]",
     "ihr Moment um den Mittelpunkt durch R": "its [Moment:sg] about the centre divided by R",
     "ihre Kraft waagrecht und lotrecht mal tan α":
         "its force horizontally and vertically times tan α",
@@ -792,7 +791,7 @@ SAETZE: Dict[str, str] = {
             "z_1 is the part of the [Lamelle:sg] above the [Grundwasserspiegel:sg], z_2 the part "
             "below it, together the depth t of the [Gleitfläche:sg]; without water, z_2 = 0. The "
             "water flows parallel to the hillside and presses on the base with U. c and tan φ are "
-            "the [Bemessungswert:pl] of the soil: drained c'_k / γ_c and tan φ'_k / γ_φ, undrained"
+            "the [Bemessungswert:pl] of the [Boden:sg]: drained c'_k / γ_c and tan φ'_k / γ_φ, undrained"
             " s_u,k / γ_cu and φ = 0, there without U: total [Spannung:pl]. The hillside has no "
             "[Wand:pl] or [Anker:pl]: ΔR_d = 0."),
     "zwischen y = {von} und {bis} m": "between y = {von} and {bis} m",
@@ -864,4 +863,5 @@ SAETZE: Dict[str, str] = {
         "Driving [Schub:sg] forces, sum over (G + V) · sin α",
     "ohne|wasser": "none",
     "hangparallel": "parallel to the [Böschung:sg]",
+    "Der Hang": "The hillside",
 }

@@ -1,5 +1,5 @@
 ---
-erzeugt: 133b1f1290e8
+erzeugt: a828c176eaf7
 art: formel
 tags: [formel]
 normstelle: "Kap. 12.5; SIA 267:2013, 9.4.4.1.1"
@@ -23,7 +23,7 @@ $$
 Mit den Zahlen aus dem Beispielprojekt:
 
 $$
-R_{s,k} = U \cdot \sum h \, q_{s,k} = 2.827\,\mathrm{m} \cdot 383.6\,\mathrm{kN}/\mathrm{m} = 1085\,\mathrm{kN}
+R_{s,k} = U \cdot \sum h \, q_{s,k} = 2.827\,\mathrm{m} \cdot 389.2\,\mathrm{kN}/\mathrm{m} = 1100\,\mathrm{kN}
 $$
 
 ## Gebraucht von

@@ -65,16 +65,13 @@ SAETZE: Dict[str, str] = {
     "Pressung aus Wiederbelastung": "Pressione da ricarico",
     "Pressung in der Sohle": "Pressione [Fundamentsohle:sul]",
     "Punkt K": "Punto K",
-    "Raumlast Boden": "[Raumlast:Sg] del terreno",
     "Raumlast des Bodens unter Auftrieb": "[Raumlast:Sg] del terreno immerso",
     "Raumlast des Bodens, ohne Partialfaktor":
         "[Raumlast:Sg] del terreno, senza [Partialfaktor:sg]",
     "Raumlast des Grundwassers": "[Raumlast:Sg] [Grundwasser:del]",
     "Reibung der Sohle": "Attrito [Fundamentsohle:sul]",
-    "Reibungswinkel": "[Reibungswinkel:Sg]",
     "Reibungswinkel, Bemessungswert": "[Reibungswinkel:Sg], [Bemessungswert:sg]",
     "Reibungswinkel, charakteristisch": "[Reibungswinkel:Sg], caratteristico",
-    "Scherfestigkeit": "[Scherfestigkeit:Sg]",
     "Seitliche Auflast": "[Auflast:Sg] laterale",
     "Setzung – {fundament.name}": "[Setzung:Sg] – {fundament.name}",
     "Sohlneigung": "Inclinazione della base",
@@ -281,14 +278,6 @@ SAETZE: Dict[str, str] = {
             "drenata s_u. Le correzioni compaiono allora non come fattori, ma come addendi nella "
             "parentesi."),
     "des Punktes K": "del punto K",
-    "drainiert braucht φ'_k oder c'_k über null":
-        "in condizioni drenate φ'_k o c'_k deve essere maggiore di zero",
-    "drainiert braucht φ'_k über null; ohne Reibung undrainiert rechnen, mit s_u,k":
-        (
-            "in condizioni drenate φ'_k deve essere maggiore di zero; senza attrito calcolare in "
-            "condizioni non drenate, con s_u,k"),
-    "undrainiert braucht s_u,k über null":
-        "in condizioni non drenate s_u,k deve essere maggiore di zero",
     "Überlagerung auf Höhe der Sohle": "Sovrapressione litostatica alla quota [Fundamentsohle:del]",
     "Überlagerung auf Höhe der Sohle, Grundwasser tiefer":
         (
@@ -337,7 +326,6 @@ SAETZE: Dict[str, str] = {
             " (cap. 9.2.10). In presenza di strati, SIA 267:2013, 8.4.4.1, ammette valori mediati "
             "con prudenza sugli strati interessati [Bruch:dal]."),
     "drainiert": "drenato",
-    "nur, wo sie dauerhaft wirkt ({stelle})": "solo dove agisce in modo permanente ({stelle})",
     "Ausmitte, bezogen auf den Kern": "[Ausmitte:Sg] riferita [Querschnittskern:al]",
     "Bezogene Ausmitte": "[Ausmitte:Sg] relativa",
     "Die Fuge klafft höchstens bis zur Achse":
@@ -349,4 +337,68 @@ SAETZE: Dict[str, str] = {
     "Kernweite": "Raggio [Querschnittskern:del]",
     "Rand des Kerns": "[Rand:Sg] [Querschnittskern:del]",
     "Wirksame Breite": "Larghezza efficace",
+    (
+        "Das Gelände fällt mit β = {beta:.1f}° steiler ab als φ'_k = {phi:.1f}°: der Erdwiderstand"
+        " nach Coulomb verlangt β ≥ −φ'_k."):
+        (
+            "Con β = {beta:.1f}° il terreno scende più ripido di φ'_k = {phi:.1f}°: "
+            "[Erdwiderstand:il] secondo Coulomb richiede β ≥ −φ'_k."),
+    (
+        "Das Gelände steigt mit β = {beta:.1f}° steiler an als φ'_k = {phi:.1f}°: der "
+        "Ruhedruckbeiwert gilt nur für β ≤ φ'_k ({stelle})."):
+        (
+            "Con β = {beta:.1f}° il terreno sale più ripido di φ'_k = {phi:.1f}°: il coefficiente "
+            "di [Erddruck:sg] a riposo vale solo per β ≤ φ'_k ({stelle})."),
+    (
+        "Das Gelände steigt mit β = {beta:.1f}° steiler an als φ'_k = {phi:.1f}°: der aktive "
+        "Erddruck nach Coulomb verlangt β ≤ φ'_k."):
+        (
+            "Con β = {beta:.1f}° il terreno sale più ripido di φ'_k = {phi:.1f}°: [Erddruck:il] "
+            "attiva secondo Coulomb richiede β ≤ φ'_k."),
+    (
+        "Der Wandreibungswinkel δ = {delta:.1f}° ist dem Betrag nach grösser als φ'_k / 2 = "
+        "{halb:.1f}°: mit ebener Gleitfläche überschätzt Coulomb dann den Erdwiderstand ({kap})."):
+        (
+            "L’attrito [Wand:sul] δ = {delta:.1f}° supera in valore assoluto φ'_k / 2 = "
+            "{halb:.1f}°: con [Gleitfläche:un] piana Coulomb sovrastima allora [Erdwiderstand:il] "
+            "({kap})."),
+    (
+        "Eine Wand mit α = {alpha:.1f}° liegt flach – ihre Neigung gegen die Lotrechte muss unter "
+        "90° bleiben."):
+        (
+            "[Wand:Un] con α = {alpha:.1f}° è coricata – la sua inclinazione rispetto alla "
+            "verticale deve restare sotto 90°."),
+    (
+        "Mit α = {alpha:.1f}° und β = {beta:.1f}° schliessen Wand und Gelände keinen Keil ein – α "
+        "+ β muss zwischen −90° und 90° liegen."):
+        (
+            "Con α = {alpha:.1f}° e β = {beta:.1f}° [Wand:il] e il terreno non racchiudono alcun "
+            "cuneo – α + β deve stare tra −90° e 90°."),
+    (
+        "Mit δ = {delta:.1f}° und α = {alpha:.1f}° wirkt der Erddruck nicht gegen die Wand – |δ − "
+        "α| muss unter 90° bleiben."):
+        (
+            "Con δ = {delta:.1f}° e α = {alpha:.1f}° [Erddruck:il] non agisce contro [Wand:il] – "
+            "|δ − α| deve restare sotto 90°."),
+    (
+        "Mit φ'_k = {phi:.1f}°, δ = {delta:.1f}°, α = {alpha:.1f}° und β = {beta:.1f}° gibt "
+        "Coulomb keinen endlichen Erdwiderstand."):
+        (
+            "Con φ'_k = {phi:.1f}°, δ = {delta:.1f}°, α = {alpha:.1f}° e β = {beta:.1f}° Coulomb "
+            "non dà [Erdwiderstand:nessun] finita."),
+    "Raumlast des Bodens unter dem Grundwasser, gesättigt":
+        "[Raumlast:Sg] [Boden:del] sotto [Grundwasser:il], saturo",
+    "der Boden «{name}» hat keine undrainierte Scherfestigkeit s_u,k":
+        "[Boden:il] «{name}» non ha [Scherfestigkeit:sg] non drenata s_u,k",
+    (
+        "der Boden «{name}» hat keinen Reibungswinkel φ'_k; ohne Reibung undrainiert rechnen, mit "
+        "s_u,k"):
+        (
+            "[Boden:il] «{name}» non ha [Reibungswinkel:un] φ'_k; senza attrito calcolare in "
+            "condizioni non drenate, con s_u,k"),
+    "der Boden «{name}» hat weder Reibungswinkel φ'_k noch Kohäsion c'_k":
+        "[Boden:il] «{name}» non ha né [Reibungswinkel:sg] φ'_k né [Kohäsion:sg] c'_k",
+    "die Kohäsion zählt nur, wo sie dauerhaft wirkt ({stelle})":
+        "[Kohäsion:il] conta solo dove agisce in modo permanente ({stelle})",
+    "{was}, «{boden}»": "{was}, «{boden}»",
 }

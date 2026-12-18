@@ -9,7 +9,7 @@ SAETZE: Dict[str, str] = {
     "Biegebewehrung unten": "[Biegebewehrung:Sg] inférieure",
     "Biege­bewehrung": "[Biegebewehrung:Sg]",
     "Decke: Zug oben – Bodenplatte: Zug unten, gegen die Bodenpressung":
-        "[Decke:Sg] : traction en haut – radier : traction en bas, contre la pression du sol",
+        "[Decke:Sg] : traction en haut – radier : traction en bas, contre la pression [Boden:du]",
     "Die Form der Stütze im Grundriss": "La forme de [Stütze:le] en [Grundriss:sg]",
     (
         "Doppelkopfanker auf Leisten; Durchmesser nach dem Hersteller, Abstände nach Tabelle 21 "
@@ -32,7 +32,7 @@ SAETZE: Dict[str, str] = {
         "Eigengewicht und Nutzlast, bei der Bodenplatte die Bodenpressung – je als Bemessungswert"):
         (
             "[Flächenlast:Sg] déduite à l’intérieur de [Nachweisschnitt:le] : pour [Decke:un] "
-            "[Eigengewicht:le] et [Nutzlast:le], pour un radier la pression du sol – chaque fois "
+            "[Eigengewicht:le] et [Nutzlast:le], pour un radier la pression [Boden:du] – chaque fois "
             "comme [Bemessungswert:un]"),
     "Form": "Forme",
     "Grundriss, Aussparungen und Bereiche": "[Grundriss:Sg], [Aussparung:pl] et zones",
@@ -63,7 +63,7 @@ SAETZE: Dict[str, str] = {
     "die Biegebewehrung auf der Zugseite über der Stütze":
         "[Biegebewehrung:le] du côté tendu au-dessus de [Stütze:le]",
     "die Bodenpressung drückt von unten: die Zugbewehrung liegt unten":
-        "la pression du sol agit par en dessous : [Zugbewehrung:le] se trouve en bas",
+        "la pression [Boden:du] agit par en dessous : [Zugbewehrung:le] se trouve en bas",
     (
         "die Momente im Stützstreifen aus V_d und e_u, Gleichungen (62) bis (65); ebenfalls nur "
         "mit 0.5 ≤ l_x/l_y ≤ 2"):

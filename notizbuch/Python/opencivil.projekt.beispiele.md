@@ -1,5 +1,5 @@
 ---
-erzeugt: 23778e6c9bd0
+erzeugt: f213d85149ec
 art: modul
 tags: [modul]
 ---
@@ -104,9 +104,8 @@ def _fachwerkmodell(p: Projekt) -> None
 Eine Wandscheibe 6 × 3 m mit einer Türe, links fest, rechts auf einem
 Rollenlager, oben zwei Lasten – eine schräg. Gesucht im Raster von 1 m;
 dieselbe Wand noch einmal mit «Zug nur waagrecht und senkrecht», im
-Raster von 0.5 m: mit 1 m ginge so kein Fachwerk auf. Und ein drittes Mal
-nach dem Verfahren SIMP, im Netz von 0.2 m. Ihre Fachwerke sucht erst
-[[opencivil.projekt.beispiele#jeder_nachweis|jeder_nachweis]].
+Raster von 0.5 m, und ein drittes Mal nach dem Verfahren SIMP, im Netz
+von 0.2 m. Ihre Fachwerke sucht erst [[opencivil.projekt.beispiele#jeder_nachweis|jeder_nachweis]].
 
 ### _fachwerk_der_wandscheibe
 
@@ -145,24 +144,35 @@ keinen Vorschlag gibt. Innen-, Rand- und Ovalstütze brauchen
 Durchstanzbewehrung; eine zweite Innenstütze trägt so viel, dass es einen
 Stahlpilz braucht.
 
+### _boeden
+
+```python
+def _boeden(p: Projekt) -> Dict[str, str]
+```
+
+Die Böden von Grundbruch, Setzung und Pfahl, je Name die Kennung. Was
+ein Boden nicht nennt, hat er vom Lockergestein; gesättigt wiegt er
+1 kN/m³ mehr. Auffüllung und Seeton wählen der Damm und ein Pfahl
+gemeinsam. Die Namen kommen in der Sprache der Seite.
+
 ### _grundbrueche
 
 ```python
-def _grundbrueche(p: Projekt) -> None
+def _grundbrueche(p: Projekt, boden: Dict[str, str]) -> None
 ```
 
 Jede Lage des Grundwassers und beide Arten des Bodens: drainiert mit
 Kohäsion, geneigter Sohle, geneigtem Gelände, Auflast und dem
 Wasser im Gleitkörper, dazu eine Last, so schräg, dass die Klammer
 eines Lastneigungsfaktors unter null fällt; das Wasser über der Sohle
-und auf ihrer Höhe, dort ein langer Streifen; undrainiert flach und
-tief eingebunden, einmal so schräg belastet, dass es keinen
-Widerstand gibt.
+– im Lockergestein – und auf ihrer Höhe, dort ein langer Streifen;
+undrainiert flach und tief eingebunden, einmal so schräg belastet,
+dass es keinen Widerstand gibt.
 
 ### _setzungen
 
 ```python
-def _setzungen(p: Projekt) -> None
+def _setzungen(p: Projekt, boden: Dict[str, str]) -> None
 ```
 
 Das Beispiel der Tabelle 8.4 des Kapitels – ein Bauwerk 15 × 8 m, starr,
@@ -173,7 +183,7 @@ Wiederbelastung, und eine Berechnung ohne Schicht.
 ### _pfaehle
 
 ```python
-def _pfaehle(p: Projekt) -> None
+def _pfaehle(p: Projekt, boden: Dict[str, str]) -> None
 ```
 
 Jede Spielart des Pfahls. Ein Bohrpfahl im Kies, das Grundwasser teilt

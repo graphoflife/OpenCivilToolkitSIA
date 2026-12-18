@@ -15,6 +15,7 @@ from opencivil.projekt import Projekt
 from opencivil.projekt.beispiele_boeschung import boeschungen
 from opencivil.projekt.meldung import ProjektFehler
 from opencivil.web import dienst
+from tests.boeden import boeschungsschicht
 
 SAND = Boden(19.0, 20.0, phi_k=32.0, c_k=5.0)
 TON = Boden(19.0, 19.5, Verhalten.UNDRAINIERT, s_u=40.0)
@@ -152,12 +153,14 @@ class TestPruefen(unittest.TestCase):
                          [("Ein Grundwasserspiegel genügt: W2 ist einer zu viel.", ("W2",), True)])
 
     def test_ein_boden_ohne_festigkeit(self):
-        b = Boeschung((Schicht(Linie("S1", ((0, 10), (30, 5))), Boden(19.0, 20.0)),
+        b = Boeschung((Schicht(Linie("S1", ((0, 10), (30, 5))), Boden(19.0, 20.0, name="Sand")),
                        Schicht(Linie("S2", ((0, 4), (30, 2))),
-                               Boden(19.0, 20.0, Verhalten.UNDRAINIERT, s_u=0.0))))
+                               Boden(19.0, 20.0, Verhalten.UNDRAINIERT, s_u=0.0, name="Ton"))))
         self.assertEqual([m.text for m in boden_pruefen(b)], [
-            "Die Schicht S1 trägt nichts – drainiert braucht φ'_k oder c'_k über null.",
-            "Die Schicht S2 trägt nichts – undrainiert braucht s_u,k über null."])
+            "Die Schicht S1 trägt nichts – der Boden «Sand» hat weder Reibungswinkel φ'_k noch "
+            "Kohäsion c'_k.",
+            "Die Schicht S2 trägt nichts – der Boden «Ton» hat keine undrainierte Scherfestigkeit "
+            "s_u,k."])
         self.assertTrue(all(m.fehler for m in boden_pruefen(b)))
 
 
@@ -180,28 +183,29 @@ class TestBaukasten(unittest.TestCase):
                          [("S1", Verhalten.DRAINIERT), ("S2", Verhalten.UNDRAINIERT)])
 
     def test_die_vorgaben_einer_schicht(self):
+        """Seine Zahlen stehen seit 2026-12-18 am Boden; ohne einen gezeichnet, fehlt er ihr."""
         p = Projekt(name="Probe")
         s = p.boeschung("Hang").schicht([(0, 0), (10, 0)])
-        self.assertEqual((s.gamma, s.gamma_g, s.verhalten, s.phi_k, s.c_k, s.s_u),
-                         (20.0, 21.0, Verhalten.DRAINIERT, 30.0, 0.0, 50.0))
+        self.assertEqual((s.boden, s.verhalten), ("", Verhalten.DRAINIERT))
 
     def grund(self, **felder):
         """Warum die Böschung mit diesen Werten nicht rechnet -- das Feld weist sie schon ab."""
         p = Projekt(name="Probe")
         b = p.boeschung("Hang")
-        b.schicht([(0, 0), (10, 0)], **felder)
+        boeschungsschicht(p, b, [(0, 0), (10, 0)], **felder)
         a = p.aufbauen(schnell=True)
         with self.assertRaises(ProjektFehler) as fehler:
             a.ziele_von(b.kennung)
         return str(fehler.exception)
 
     def test_ein_feld_ausserhalb_seiner_grenzen(self):
-        self.assertIn("Reibungswinkel φ'_k muss mindestens null und kleiner als 90° sein",
-                      self.grund(phi_k=90.0))
+        """Was am Boden nicht stimmt, sagt er selbst; die Böschung zeigt auf ihn."""
+        self.assertEqual(self.grund(phi_k=90.0), "Böschung 'Hang': das Material «BO1» rechnet "
+                                                 "nicht – warum, steht bei ihm.")
 
     def test_feucht_schwerer_als_gesaettigt(self):
-        self.assertIn("Raumlast γ darf nicht grösser sein als Raumlast gesättigt γ_g",
-                      self.grund(gamma=22.0, gamma_g=21.0))
+        self.assertEqual(self.grund(gamma=22.0, gamma_g=21.0),
+                         "Böschung 'Hang': das Material «BO1» rechnet nicht – warum, steht bei ihm.")
 
 
 class TestAufbau(unittest.TestCase):
@@ -216,7 +220,7 @@ class TestAufbau(unittest.TestCase):
         """Nur der Verweis, nicht auch «noch keine Schicht»: die Schicht ist ja gezeichnet."""
         p = Projekt(name="Probe")
         b = p.boeschung("Hang")
-        b.schicht([(0, 0), (10, 0)])
+        boeschungsschicht(p, b, [(0, 0), (10, 0)])
         b.schichten[0].knoten.append("K9")
         bf = self.befund(p, b)
         self.assertEqual([(m.text, m.elemente) for m in bf.meldungen],
@@ -227,7 +231,7 @@ class TestAufbau(unittest.TestCase):
         p = Projekt(name="Probe")
         p.fluessigkeit()
         b = p.boeschung("Hang")
-        b.schicht([(0, 0), (10, 0)])
+        boeschungsschicht(p, b, [(0, 0), (10, 0)])
         b.grundwasserspiegel([(0, -1), (10, -1)])
         b.grundwasserspiegel([(0, -2), (10, -2)])
         b.grundwasser[1].kennung = "W1"
@@ -242,7 +246,8 @@ class TestAufbau(unittest.TestCase):
         loesung = a.werk.loese(*a.materialziele(), *a.ziele_von("n1"))
         md = als_markdown(loesung, aufbau=a)
         self.assertIn("### Böschung: Hang", md)
-        self.assertIn("| S2 | undrainiert | $19.0$ | $19.5$ | – | – | $40.0$ | $2.00 \\ldots 4.00$ |", md)
+        self.assertIn("| S2 | Ton | undrainiert | $19.0$ | $19.5$ | – | – | $40.0$ | "
+                      "$2.00 \\ldots 4.00$ |", md)
         self.assertIn("Grundwasserspiegel W1, zwischen y = 5.00 und 6.00 m.", md)
         self.assertIn("| G1 | $16.00$ | $15.00$ | $12.50$ |", md)
 
@@ -270,8 +275,8 @@ class TestDieZeichnung(unittest.TestCase):
     def test_eine_falsche_zeichnung_ohne_flaechen(self):
         p = Projekt(name="Probe")
         b = p.boeschung("Hang")
-        b.schicht([(0, 10), (30, 5)])
-        b.schicht([(5, 4), (30, 2)])
+        boeschungsschicht(p, b, [(0, 10), (30, 5)])
+        boeschungsschicht(p, b, [(5, 4), (30, 2)])
         u = zeichnung(p, b)
         self.assertFalse(u["bereit"])
         self.assertEqual(u["flaechen"], [])
@@ -281,7 +286,7 @@ class TestDieZeichnung(unittest.TestCase):
         """Der Boden hält die Rechnung an, nicht das Bild."""
         p = Projekt(name="Probe")
         b = p.boeschung("Hang")
-        b.schicht([(0, 10), (30, 5)], phi_k=0.0, c_k=0.0)
+        boeschungsschicht(p, b, [(0, 10), (30, 5)], phi_k=0.0, c_k=0.0)
         u = zeichnung(p, b)
         self.assertFalse(u["bereit"])
         self.assertEqual(len(u["flaechen"]), 1)

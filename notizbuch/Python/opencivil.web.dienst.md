@@ -1,5 +1,5 @@
 ---
-erzeugt: 9c38c5379555
+erzeugt: b58c338f9204
 art: modul
 tags: [modul]
 ---
@@ -199,6 +199,18 @@ def fall_loeschen(projekt: Projekt, kennung: str, fall: str) -> Dict[str, Any]
 × am Lastfall oder an der Kombination `fall` des Bauteils `kennung`
 – einen Lastfall nicht, solange eine Last zu ihm gehoert
 ([[opencivil.projekt.faelle#MitFaellen.fall_loeschen|fall_loeschen]]).
+
+### schicht_anlegen
+
+```python
+@anfrage
+def schicht_anlegen(projekt: Projekt, kennung: str, sprache: Sprache='de') -> Dict[str, Any]
+```
+
+«+ Schicht» am Bauteil `kennung`, der Setzung oder dem Pfahl: unten
+angefuegt, mit dem ersten Boden des Projekts
+([[opencivil.projekt.boden#MitSchichten.schicht_anlegen|schicht_anlegen]]). Bis
+2026-12-18 legte die Seite sie selbst an, ohne Boden.
 
 ### _mit_faellen
 
@@ -593,6 +605,7 @@ entspricht dem, was der Server ueber HTTP melden wuerde.
 - [[opencivil.projekt]]
 - [[opencivil.projekt.beispielsammlung]]
 - [[opencivil.projekt.blechdecken]]
+- [[opencivil.projekt.boden]]
 - [[opencivil.projekt.faelle]]
 - [[opencivil.projekt.felder]]
 - [[opencivil.projekt.lesen]]

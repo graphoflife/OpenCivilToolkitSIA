@@ -1,46 +1,67 @@
 """
-opencivil/projekt/boden.py -- womit ein Boden traegt, wie die Oberflaeche ihn beschreibt.
+opencivil/projekt/boden.py -- welcher Boden traegt und wie, wie die Oberflaeche es beschreibt.
 
 VERANTWORTUNG:
-Die Festigkeit eines Bodens als Felder eines Eintrags (:class:`Festigkeitswerte`):
-das Verhalten und je nachdem phi'_k und c'_k oder s_u,k -- geerbt von der
-Schicht eines Pfahls, vom Boden unter einem Fundament und vom Boden einer
-Boeschung. Bis 2026-12-11 standen die vier Felder dreimal da, mit drei
-Beschriftungen: «φ'_k», «φ_k» und «Reibungswinkel φ'_k», «c'_k» und
-«Kohäsion c». Die Raumlast bleibt bei jeder App: ihre Vorgabe und was sie
-unter dem Wasser bedeutet, sind verschieden.
+Der Boden eines Eintrags oder einer Schicht als Felder (:class:`Bodenwahl`):
+der Boden selbst, ein Material des Projekts (:mod:`opencivil.material.boden`),
+und das Verhalten, mit dem er traegt -- geerbt vom Boden unter einem
+Fundament, von der Schicht eines Pfahls und vom Boden einer Boeschung. Die
+Schicht einer Setzung waehlt nur den Boden: sie traegt nicht, sie
+drueckt sich zusammen. Dazu «+ Schicht» der Setzung und des Pfahls
+(:class:`MitSchichten`).
+
+Bis 2026-12-11 standen die Zahlen der Festigkeit dreimal da, mit drei
+Beschriftungen; bis 2026-12-18 hier einmal, als Felder jedes Eintrags --
+seither traegt sie der Boden, und hier bleibt die Wahl.
 """
 
 from __future__ import annotations
 
 from dataclasses import dataclass
+from typing import Any, ClassVar, Iterable, List
 
-from opencivil.core.einheiten import GRAD, KPA
 from opencivil.core.sprache import T
 from opencivil.geotechnik.verhalten import Verhalten
 from opencivil.projekt.eintraege import Beschreibung
-from opencivil.projekt.felder import bereich
+from opencivil.projekt.materialfelder import materialfeld
+from opencivil.projekt.namen import naechster_name
 
 
 @dataclass(kw_only=True)
-class Festigkeitswerte(Beschreibung):
+class Bodenwahl(Beschreibung):
     """
-    Womit der Boden traegt (:class:`~opencivil.geotechnik.verhalten.Verhalten`):
-    drainiert mit phi'_k und c'_k, undrainiert mit s_u,k -- die Felder des
-    anderen Verhaltens stehen da und gehen nicht ein. Was einem Boden
-    fehlt, damit er traegt, sagt
+    Der Boden und womit er traegt (:class:`~opencivil.geotechnik.verhalten.Verhalten`):
+    drainiert mit φ'_k und c'_k, undrainiert mit s_u,k -- die Zahlen stehen
+    am Boden. Was einem Boden fehlt, damit er so traegt, sagt
     :func:`~opencivil.geotechnik.verhalten.fehlende_festigkeit`. Nur mit
-    Namen anzugeben: sonst kaemen sie den Feldern der Erben in die Quere.
+    Namen anzugeben: sonst kaemen die Felder denen der Erben in die Quere.
     """
+
+    boden: str = materialfeld("boden")
+    """Die Kennung des Bodens, eines Materials -- bis 2026-12-18 standen hier seine Zahlen."""
 
     verhalten: Verhalten = Verhalten.DRAINIERT
-    phi_k: float = bereich(30.0, heisst=T("Reibungswinkel φ'_k"), einheit=GRAD, ab=0.0, unter=90.0,
-                           zeichen="φ'_k")
-    """Der effektive Reibungswinkel, charakteristisch, in Grad -- drainiert."""
 
-    c_k: float = bereich(0.0, heisst=T("Kohäsion c'_k"), einheit=KPA, ab=0.0, zeichen="c'_k")
-    """Die effektive Kohaesion, charakteristisch, in kPa -- drainiert."""
 
-    s_u: float = bereich(50.0, heisst=T("Scherfestigkeit s_u,k"), einheit=KPA, ab=0.0,
-                         zeichen="s_u,k")
-    """Die undrainierte Scherfestigkeit, charakteristisch, in kPa -- undrainiert."""
+class MitSchichten:
+    """
+    Ein Eintrag mit Schichten, die je einen Boden waehlen -- Setzung und Pfahl:
+    ``schichten`` ist ihre Liste, :attr:`SCHICHT` die Klasse einer Schicht.
+    """
+
+    SCHICHT: ClassVar[type]
+    schichten: List[Any]
+
+    def schicht_anlegen(self, materialien: Iterable[Any] = (), sprache: str = "de") -> Any:
+        """
+        «+ Schicht»: unten angefuegt, mit dem ersten freien Namen in
+        ``sprache`` -- «Schicht 2» -- und dem ersten Boden aus ``materialien``
+        (:meth:`~opencivil.projekt.eintraege.Beschreibung.frisch`). Bis
+        2026-12-18 legte die Seite sie selbst an, aus der Vorlage des
+        Katalogs: ohne Boden.
+        """
+        schicht = self.SCHICHT.frisch(materialien, sprache)
+        schicht.name = naechster_name(T("Schicht"), (s.name for s in self.schichten),
+                                      sprache=sprache)
+        self.schichten.append(schicht)
+        return schicht

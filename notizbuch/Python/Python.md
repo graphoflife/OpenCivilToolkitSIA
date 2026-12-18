@@ -1,5 +1,5 @@
 ---
-erzeugt: d2cfb3e07a35
+erzeugt: f44e690179f9
 art: verzeichnis
 tags: [verzeichnis]
 ---
@@ -128,6 +128,9 @@ Je Modul der Bibliothek `opencivil` eine Seite, aus seinen Docstrings: was es ve
     - [[opencivil.erdbeben.kern]] – der Kern eines Geschosses: seine Teile, je um ihren Schwerpunkt.
     - [[opencivil.erdbeben.kragarm]] – der Kern als Kragarm: Querkraft, Moment und Auslenkung.
     - [[opencivil.erdbeben.standort]] – der Standort im Erdbeben nach SIA 261:2020, 16.2 und 16.3.
+- [[opencivil.erddruck]] – der Erddruck auf eine Wand, im Schnitt.
+    - [[opencivil.erddruck.herleitung]] – wie eine Wand ihren Erddruck aufschreibt.
+    - [[opencivil.erddruck.wand]] – der Erddruck auf eine Wand, als Zahlen.
   - [[opencivil.ergebnis]] – ein gerechnetes Projekt, wie man es ohne Oberflaeche braucht.
 - [[opencivil.fachwerkmodell]] – Fachwerkmodelle einer Scheibe, eben.
     - [[opencivil.fachwerkmodell.form]] – das Verfahren SIMP: die steifste Form, und aus ihr ein Fachwerk.
@@ -144,9 +147,12 @@ Je Modul der Bibliothek `opencivil` eine Seite, aus seinen Docstrings: was es ve
     - [[opencivil.fachwerkmodell.werk]] – das Fachwerkmodell im Rechenwerk.
   - [[opencivil.fassung]] – welche Fassung des Werkzeugs das ist, und was jede neu bringt.
 - [[opencivil.geotechnik]] – Nachweise im Baugrund.
+    - [[opencivil.geotechnik.boden]] – die Zahlen eines Bodens in der Rechnung eines Bauteils.
+    - [[opencivil.geotechnik.erddruck]] – die Regeln des Erddrucks auf eine Wand.
     - [[opencivil.geotechnik.fundament]] – ein Flachfundament auf seinem Baugrund.
     - [[opencivil.geotechnik.gleiten]] – das Gleiten eines Flachfundaments in seiner Sohle.
     - [[opencivil.geotechnik.grundbruch]] – der Grundbruch eines Flachfundaments.
+    - [[opencivil.geotechnik.profil]] – ein Bodenprofil als Zahlen: Schichten, Raumlasten, Wasser.
     - [[opencivil.geotechnik.setzung]] – die Setzung eines Flachfundaments auf geschichtetem Baugrund.
     - [[opencivil.geotechnik.tragfaehigkeit]] – die Tragfähigkeitsfaktoren N_q und N_c.
     - [[opencivil.geotechnik.verhalten]] – wie ein Boden traegt.
@@ -166,6 +172,7 @@ Je Modul der Bibliothek `opencivil` eine Seite, aus seinen Docstrings: was es ve
     - [[opencivil.material.baustahl]] – Baustahl nach SIA 263:2013.
     - [[opencivil.material.beton]] – Beton nach SIA 262:2025.
     - [[opencivil.material.betonstahl]] – Betonstahl nach SIA 262:2025.
+    - [[opencivil.material.boden]] – Boeden: das Lockergestein und eigene.
     - [[opencivil.material.fluessigkeit]] – Fluessigkeiten: das Wasser und eigene.
     - [[opencivil.material.holz]] – Holz nach SIA 265:2012.
     - [[opencivil.material.mauerwerk]] – Mauerwerk nach SIA 266:2015.
@@ -315,7 +322,7 @@ Je Modul der Bibliothek `opencivil` eine Seite, aus seinen Docstrings: was es ve
     - [[opencivil.projekt.beispiele_verbund]] – die Querschnitte im Verbund des Pruefprojekts.
     - [[opencivil.projekt.beispielsammlung]] – Beispiele zum Laden in die Sandbox.
     - [[opencivil.projekt.blechdecken]] – eine Blechverbunddecke, wie die Oberflaeche sie beschreibt.
-    - [[opencivil.projekt.boden]] – womit ein Boden traegt, wie die Oberflaeche ihn beschreibt.
+    - [[opencivil.projekt.boden]] – welcher Boden traegt und wie, wie die Oberflaeche es beschreibt.
     - [[opencivil.projekt.boeschung]] – eine Böschung, wie die Oberfläche sie beschreibt.
     - [[opencivil.projekt.datei]] – eine Projektdatei auf der Platte.
     - [[opencivil.projekt.datenfassung]] – in welcher Form eine Datei gespeichert ist, und wie eine aeltere in die heutige kommt.
@@ -349,6 +356,7 @@ Je Modul der Bibliothek `opencivil` eine Seite, aus seinen Docstrings: was es ve
     - [[opencivil.projekt.spannglieder]] – ein Spannglied, wie die Oberflaeche es beschreibt.
     - [[opencivil.projekt.stabilitaet]] – ein Fall von Knicken und Kippen, wie die Oberflaeche ihn beschreibt.
     - [[opencivil.projekt.staebe]] – der Baukasten eines Stabwerks, eben und im Raum.
+    - [[opencivil.projekt.uebergang_boden]] – der Uebergang 3 → 4: der Boden wird ein Material.
 - [[opencivil.querschnitt]] – die Querschnitte: die Platte und der gezeichnete.
     - [[opencivil.querschnitt.abtrennen]] – was ein Schnitt vom Querschnitt abtrennt.
     - [[opencivil.querschnitt.analyse]] – der gezeichnete Querschnitt als Bauteil im Rechenwerk.

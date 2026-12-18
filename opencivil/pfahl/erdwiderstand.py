@@ -65,7 +65,7 @@ from dataclasses import dataclass
 from typing import Iterable, List, Optional, Sequence, Tuple
 
 from opencivil.core.sprache import T
-from opencivil.pfahl.boden import Profil
+from opencivil.geotechnik.profil import Profil
 
 #: So weit liegen die Knoten höchstens auseinander, auf denen die Lage eines Bruchs
 #: gesucht wird, in m: H ändert sich dort kaum, ein Zentimeter verschiebt es um
