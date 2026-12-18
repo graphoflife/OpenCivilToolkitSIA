@@ -3,14 +3,15 @@ opencivil/projekt/aufbau/grundbruch.py -- ein Fundament wird Rechnung.
 
 VERANTWORTUNG:
 Aus einem :class:`~opencivil.projekt.grundbruch.GrundbruchEintrag` das
-Fundament und seine beiden Nachweise, Grundbruch und Gleiten (:func:`bauen`).
+Fundament und seine Nachweise, Grundbruch, Gleiten und Kippen (:func:`bauen`)
+-- in zwei Schritten, damit der Grundbruch, den ein Fundament der App bindet,
+dieselben gehen kann, ohne das Kippen (:mod:`~opencivil.projekt.aufbau.fundament`).
 """
 
 from __future__ import annotations
 
-from typing import TYPE_CHECKING
-
 from functools import partial
+from typing import TYPE_CHECKING, Any, List, Sequence, Tuple
 
 from opencivil.core.sprache import T
 from opencivil.projekt.grundbruch import GrundbruchEintrag
@@ -37,7 +38,25 @@ def bauen(art: "Bauteilart", eintrag: GrundbruchEintrag, aufbau: Aufbau) -> Baut
     """
     Ein Fundament und seine drei Nachweise -- Grundbruch, Gleiten und
     Kippen --, sobald eine Kombination eingeschaltet ist. Ohne sie steht das
-    Fundament allein da, wie eine Platte ohne Einwirkung. M_L nur am
+    Fundament allein da, wie eine Platte ohne Einwirkung.
+    """
+    teil, kombinationen = fundament_bauen(art, eintrag, aufbau)
+    if kombinationen:
+        nachweise_eintragen(teil, kombinationen, aufbau, FELDER)
+    else:
+        aufbau.ohne_nachweis(teil, T("Grundbruch '{eintrag.name}'", eintrag=eintrag),
+                             ohne_kombination(eintrag.kombinationen))
+    return teil
+
+
+def fundament_bauen(art: "Bauteilart", eintrag: GrundbruchEintrag, aufbau: Aufbau,
+                    **dazu: Any) -> Tuple[Bauteil, List[Kombination]]:
+    """
+    Das Fundament als Bauteil, im Werk angemeldet, und seine eingeschalteten
+    Kombinationen -- ohne Nachweise: die meldet :func:`nachweise_eintragen`
+    an, beim Grundbruch, den ein Fundament der App bindet, ohne das Kippen
+    (:mod:`~opencivil.projekt.aufbau.fundament`). ``dazu`` geht an das
+    :class:`~opencivil.geotechnik.fundament.Fundament`. M_L nur am
     Rechteck: der Streifen hat keine Länge.
 
     Jede Zahl in der Einheit ihres Feldes (:func:`~opencivil.projekt.felder.als_groesse`)
@@ -62,18 +81,21 @@ def bauen(art: "Bauteilart", eintrag: GrundbruchEintrag, aufbau: Aufbau) -> Baut
         wasser=wasser, q_Ed=g("q_Ed"), b=g("b"), L=g("L"),
         t1=g("t1"), t=g("t"), alpha=g("alpha"), beta=g("beta"),
         delta_faktor=g("delta_faktor"), gamma_R=g("gamma_R"),
-        praefix=f"{art.raum}.{eintrag.kennung}")
+        praefix=f"{art.raum}.{eintrag.kennung}", **dazu)
     fundament.ins_rechenwerk(aufbau.werk)
-    teil = Bauteil(eintrag, art, fundament)
     kombinationen = [Kombination(name=k.name, N_Ed=eintrag.last(k, "N_Ed"),
                                  T_Ed=eintrag.last(k, "T_Ed"), M_b=eintrag.last(k, "M_b"),
                                  M_L=None if eintrag.form.streifen else eintrag.last(k, "M_L"))
                      for k in eintrag.kombinationen if k.aktiv]
-    if kombinationen:
-        aufbau.eintragen(teil, "grundbruch", eintrag.kennung, Grundbruch(fundament, kombinationen))
-        aufbau.eintragen(teil, "gleiten", eintrag.kennung, Gleiten(fundament, kombinationen))
-        aufbau.eintragen(teil, "kippen", eintrag.kennung, Kippen(fundament, kombinationen))
-    else:
-        aufbau.ohne_nachweis(teil, T("Grundbruch '{eintrag.name}'", eintrag=eintrag),
-                             ohne_kombination(eintrag.kombinationen))
-    return teil
+    return Bauteil(eintrag, art, fundament), kombinationen
+
+
+#: Je Feld sein Nachweis.
+_NACHWEISE = {"grundbruch": Grundbruch, "gleiten": Gleiten, "kippen": Kippen}
+
+
+def nachweise_eintragen(teil: Bauteil, kombinationen: Sequence[Kombination], aufbau: Aufbau,
+                        felder: Sequence[str]) -> None:
+    """Die Nachweise in ``felder``, je mit allen ``kombinationen``."""
+    for feld in felder:
+        aufbau.eintragen(teil, feld, teil.kennung, _NACHWEISE[feld](teil.objekt, kombinationen))

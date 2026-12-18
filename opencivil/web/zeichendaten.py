@@ -30,13 +30,14 @@ from opencivil.core.sprache import T, satzanfang, verbunden
 from opencivil.projekt import Aufbau, Bauteil
 from opencivil.projekt.aufbau import (
     ANALYSE, BALKENSYSTEM, BALKENSYSTEM3D, BALKENSYSTEM_ANALYTISCH, BAUTEILE, BOESCHUNG, DECKE,
-    DURCHSTANZEN, ERDBEBEN, FACHWERKMODELL, GRUNDBRUCH, MAUERWERK, PFAHL, PLATTE, SETZUNG,
+    DURCHSTANZEN, EINZELFUNDAMENT, ERDBEBEN, FACHWERKMODELL, GRUNDBRUCH, MAUERWERK, PFAHL, PLATTE,
+    SETZUNG, STREIFENFUNDAMENT,
 )
 from opencivil.projekt.aufbau.kern import Unfertiges
 from opencivil.stabwerk.system import Meldung
 from opencivil.web import (
     analytischdaten, balkendaten, boeschungsdaten, deckendaten, durchstanzdaten, erdbebendaten,
-    fachwerkdaten, grundbruchdaten, mauerwerkdaten, pfahldaten, setzungsdaten,
+    fachwerkdaten, fundamentdaten, grundbruchdaten, mauerwerkdaten, pfahldaten, setzungsdaten,
 )
 
 #: Die Meldungen einer Zeichnung, je ``{text, elemente, fehler, unfertig}``.
@@ -186,6 +187,8 @@ ZEICHNUNGEN: Dict[str, Zeichnung] = {
     MAUERWERK.name: Zeichnung(mauerwerkdaten.zeichnung, _leer(mauerwerkdaten.uebersicht)),
     GRUNDBRUCH.name: Zeichnung(grundbruchdaten.situation),
     SETZUNG.name: Zeichnung(setzungsdaten.situation),
+    EINZELFUNDAMENT.name: Zeichnung(fundamentdaten.situation, fundamentdaten.leer),
+    STREIFENFUNDAMENT.name: Zeichnung(fundamentdaten.situation, fundamentdaten.leer),
     PFAHL.name: Zeichnung(pfahldaten.situation),
     BOESCHUNG.name: Zeichnung(boeschungsdaten.zeichnung,
                               _leer(lambda befund: boeschungsdaten.uebersicht(befund, {}))),

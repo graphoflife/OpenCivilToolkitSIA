@@ -186,12 +186,24 @@ def _grundbruch_mit_momenten(eintrag: Mapping[str, Any], namen: List[str]) -> Di
 
 
 #: Die Uebergaenge, der erste von Datenfassung 0 nach 1.
+def fundamente(roh: Any) -> Tuple[Any, List[str]]:
+    """
+    Der Uebergang zu den Fundamenten (2026-12-18): ein Projekt hat zwei neue
+    Listen, die Einzel- und die Streifenfundamente
+    (:mod:`opencivil.projekt.fundament`). Einer alten Datei fehlen sie, und
+    sie sind dann leer; was es gab, bleibt, wie es ist. Die Eintraege, die
+    ein Fundament bindet, stehen in keiner Datei: sie entstehen beim Rechnen.
+    """
+    return roh, []
+
+
 UEBERGAENGE: Tuple[Uebergang, ...] = (
     Uebergang(ohne_nummer),
     Uebergang(lager_die_sich_bewegen),
     Uebergang(balkensysteme_analytisch),
     Uebergang(boden_als_material, BODEN_VERBLEIB),
     Uebergang(streifen_und_momente),
+    Uebergang(fundamente),
 )
 
 #: Die Datenfassung von heute -- so viele Uebergaenge gibt es.

@@ -323,9 +323,15 @@ def ohne_last(fall: Lastfall) -> Optional[Fallausgang]:
     return Fallausgang(ausgang=NICHT_FUEHRBAR, begruendung=STUETZE_ZIEHT)
 
 
+def d_der_platte(h_P: float, c_u: float, phi_P: float) -> float:
+    """d der Bodenplatte bis zur Mitte ihrer beiden unteren Lagen, in m -- auch für die Zeichnung."""
+    return h_P - c_u - phi_P
+
+
 def d_platte_schreiben(p: Protokoll, w: Zwischenwerte, e: Eingaben) -> Wert:
     """d der Platte bis zur Mitte ihrer beiden unteren Lagen."""
-    d = w.laenge("d_P", "d_P", e.g("h_P").si - e.g("c_u").si - e.g("phi_P").si, stellen=0)
+    d = w.laenge("d_P", "d_P", d_der_platte(e.g("h_P").si, e.g("c_u").si, e.g("phi_P").si),
+                 stellen=0)
     p.formel(d, r"@h_P - @c_u - @phi_P", {"h_P": e["h_P"], "c_u": e["c_u"], "phi_P": e["phi_P"]},
              titel=T("Statische Höhe der Bodenplatte, bis zur Mitte ihrer unteren Lagen"),
              name="Statische Höhe der Bodenplatte")

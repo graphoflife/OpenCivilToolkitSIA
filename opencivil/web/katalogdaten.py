@@ -27,6 +27,9 @@ from opencivil.erdbeben import ersatzkraft
 from opencivil.erdbeben.ersatzkraft import Schwingzeit
 from opencivil.erdbeben.standort import Baugrundklasse, Bauwerksklasse, Erdbebenzone
 from opencivil.geotechnik.fundamentform import Fundamentform
+from opencivil.fundament.bauteil import Kombinationsart
+from opencivil.fundament.geometrie import Form, Plattenseiten, Seiten
+from opencivil.fundament.geometrie import Stuetzenform as FundamentStuetze
 from opencivil.geotechnik.grundbruch import HINWEIS_ABSCHEREN
 from opencivil.geotechnik.setzung import Steifigkeit
 from opencivil.geotechnik.verhalten import Verhalten
@@ -40,6 +43,8 @@ from opencivil.nachweis.knicken import HILFE as KNICKHILFE, KRIECHEN
 from opencivil.nachweis.qa_blechverbund import EINE_RICHTUNG
 from opencivil.nachweis.rechenwahl import RECHENARTEN
 from opencivil.nachweis.rissanforderung import Rissanforderung
+from opencivil.nachweis.ueberdeckung import Expositionsklasse, Untergrund
+from opencivil.nachweis.verankerung import Endausbildung
 from opencivil.nachweis.spannungsbegrenzung import HILFE as STAHLSPANNUNGSHILFE
 from opencivil.pfahl.boden import Mantel
 from opencivil.pfahl.hilfe import HILFE as PFAHLHILFE
@@ -61,7 +66,7 @@ from opencivil.querschnitt import profilblech
 from opencivil.querschnitt.bauweise import BEWEHRT
 from opencivil.querschnitt.geometrie import VERSCHMIERT, Linienart
 from opencivil.querschnitt.gesetzwahl import Holzrechnung, Werkstoffsatz
-from opencivil.querschnitt.platte import BREITE_Y_MM
+from opencivil.querschnitt.platte import BREITE_Y_MM, Richtung
 from opencivil.querschnitt.spannglieder import (
     FAKTOREN, NEIGUNG_ERKLAERT, Flaechenangabe, Spannwirkung, Verbund,
 )
@@ -281,6 +286,19 @@ def katalog(sprache: str = "de") -> dict:
             "formen": stellungen(Fundamentform, bild="form", einheiten=einheiten_der_kombination),
             "abscheren": stellungen((Abscheren.ALLGEMEIN, Abscheren.OERTLICH)),
             "hinweis_abscheren": HINWEIS_ABSCHEREN,
+        },
+        # Die Wahlen eines Einzel- oder Streifenfundaments -- je ein Schalter,
+        # die Form und ihre Seiten mit Bild --, und wofuer eine Kombination gilt.
+        "fundament": {
+            "formen": stellungen(Form, bild="fundament"),
+            "seiten": stellungen(Seiten, bild="fuseiten"),
+            "plattenseiten": stellungen(Plattenseiten, bild="plattenseiten"),
+            "stuetzenformen": stellungen(FundamentStuetze, bild="stuetzenform"),
+            "richtungen": stellungen(Richtung),
+            "untergruende": stellungen(Untergrund),
+            "expositionsklassen": stellungen(Expositionsklasse),
+            "endausbildungen": stellungen(Endausbildung, bild="endausbildung"),
+            "kombinationsarten": stellungen(Kombinationsart),
         },
         # Wie ein Boden trägt -- der Schalter, den Pfahl, Grundbruch und Böschung
         # teilen -- und je Stellung die Felder, mit denen er so trägt.

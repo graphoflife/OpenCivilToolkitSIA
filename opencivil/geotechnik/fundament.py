@@ -246,6 +246,14 @@ class Fundament(Rechenobjekt):
     gamma_R: Groesse
     praefix: str
 
+    naechste_schicht: Optional[Tuple[float, str]] = None
+    """
+    Wo unter der Sohle ein anderer Boden beginnt: die Tiefe unter der Sohle
+    in m und sein Name -- ohne Angabe reicht der Boden tief genug. Reicht der
+    Gleitkörper hinein, sagt es der Grundbruch (seit 2026-12-18, für die
+    Fundamente der App, deren Baugrund aus Schichten besteht).
+    """
+
     definitionen: Dict[str, WertDef] = field(default_factory=dict, init=False)
     berechnungen: List[Berechnung] = field(default_factory=list, init=False)
 

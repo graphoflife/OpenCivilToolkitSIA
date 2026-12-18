@@ -156,7 +156,7 @@ class QuerkraftPlatte(Fundamentnachweis):
         d_P = d_platte_schreiben(p, w, e)
         b_E = e["b_E"]
         rand = g.B_x / 2.0
-        x_V = rand + g.u - 0.5 * d_P.groesse.si
+        x_V = schnitte.schnitt_der_platte_am_streifen(g, d_P.groesse.si)
         if g.seiten_mit_platte == 2:
             jenseits = b_E.groesse.si / 2.0 - x_V
         else:

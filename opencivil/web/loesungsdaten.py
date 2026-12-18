@@ -233,7 +233,22 @@ def loesung_dict(loesung: Loesung, aufbau: Optional[Aufbau] = None, *,
         for kennung, u in aufbau.unfertige.items():
             ergebnis["unfertige"][u.liste][kennung] = {"name": u.name, "grund": u.grund,
                                                        "falsch": u.falsch}
+        ergebnis["gebunden"] = gebunden(aufbau)
     return ergebnis
+
+
+def gebunden(aufbau: Aufbau) -> Dict[str, Any]:
+    """
+    Je Kennung eines Eintrags, den ein Fundament bindet: seine Liste, er
+    selbst, wie das Fundament ihn heute bindet -- in der Form der Datei;
+    die Seite zeigt ihn gesperrt --, und wer ihn bindet (``von``): Liste,
+    Kennung, Name und wie dessen App ihre Eintraege nennt. Gespeichert
+    wird er nie (:attr:`~opencivil.projekt.aufbau.kern.Aufbau.gebunden`).
+    """
+    return {kennung: {"liste": g.liste, "eintrag": g.eintrag.als_dict(),
+                      "von": {"liste": g.besitzerliste, "kennung": g.besitzer.kennung,
+                              "name": g.besitzer.name, "art": g.besitzer.BEZEICHNUNG}}
+            for kennung, g in aufbau.gebunden.items()}
 
 
 def obergrenzen(projekt) -> Dict[str, str]:

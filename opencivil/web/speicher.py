@@ -123,8 +123,13 @@ def abdruck_von(projekt: "Projekt", beschreibung: Mapping[str, Any], kennung: st
     Der :func:`abdruck` des Bauteils ``kennung`` -- mit den Bauteilen, deren
     Werte es liest, auch ueber mehrere Stufen
     (:meth:`~opencivil.projekt.projekt.Projekt.bezuege_von`).
-    ``beschreibung`` ist ``projekt.als_dict()``, einmal gebildet.
+    ``beschreibung`` ist ``projekt.als_dict()``, einmal gebildet. Ein
+    gebundener Eintrag steht in keiner Liste: er gilt, solange sein
+    Fundament gilt, aus dem er entsteht.
     """
+    besitzer = projekt.gebundene().get(kennung)
+    if besitzer is not None:
+        kennung = besitzer.kennung
     return abdruck(beschreibung, kennung, projekt.bezuege_von(kennung))
 
 
@@ -273,7 +278,7 @@ class Lauf:
         werk = self.aufbau.werk
         if not self.aufbau.alle_ziele():
             return werk.loese_alles()
-        LOESUNGEN.aufraeumen(self.projekt.name, [e.kennung for e in self.projekt.bauteile()])
+        LOESUNGEN.aufraeumen(self.projekt.name, self.projekt.bauteilkennungen())
         gesamt = werk.loese(*self.aufbau.materialziele())
         bekannt = dict(gesamt.werte)
         for kennung, eigene in self.aufbau.ziele_je_bauteil():
@@ -348,7 +353,7 @@ class Lauf:
         das eine eigene Klasse, mit einer eigenen Beschreibung des Projekts.
         """
         if not self._befunde_eingestellt:
-            BEFUNDE.aufraeumen(self.projekt.name, [e.kennung for e in self.projekt.bauteile()])
+            BEFUNDE.aufraeumen(self.projekt.name, self.projekt.bauteilkennungen())
             self._befunde_eingestellt = True
         stempel = abdruck_von(self.projekt, self.beschreibung, kennung)
         return BEFUNDE.hole_oder_rechne(self.projekt.name, kennung, stempel, rechnen)

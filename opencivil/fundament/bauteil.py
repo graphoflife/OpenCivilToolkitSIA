@@ -61,6 +61,7 @@ from opencivil.fundament.geometrie import (
     Form, Geometrie, Plattenseiten, Seiten, Stuetzenform, pruefen, quer,
 )
 from opencivil.fundament.pressung import Pressung, sohlpressung
+from opencivil.geotechnik.boden import Bodenwert
 from opencivil.material.basis import ERDBESCHLEUNIGUNG, Baustoff
 from opencivil.nachweis.rissanforderung import Rissanforderung
 from opencivil.nachweis.ueberdeckung import Expositionsklasse, Untergrund
@@ -289,14 +290,20 @@ def _beiwerte() -> List[Feld]:
                  schritt=1)]
 
 
+#: Der Baugrund unter der Sohle: M_E, für die Steifigkeit. In der App
+#: kommt die Zahl aus dem Boden der Schicht unter der Sohle, nicht aus einem
+#: Feld (:mod:`opencivil.projekt.fundament`) -- darum für sich.
+BAUGRUND = Gruppe(T("Baugrund"), _baugrund)
+
 #: Die Vorgaben des Einzelfundaments, je Kasten der Herleitung und Karte der Maske.
 VORGABEN_EINZEL = (
     Gruppe(T("Form"), lambda form, seiten: _form(form, seiten, False), nach=("form", "seiten")),
     Gruppe(T("Stütze"), _stuetze, nach=("stuetzenform",)),
     Gruppe(T("Auflast"), _auflast),
-    Gruppe(T("Bewehrung"), lambda oben: _bewehrung(oben, False), nach=("oben",)),
+    Gruppe(T("Bewehrung"), lambda oben: _bewehrung(oben, False), nach=("oben",),
+           stellungen=(("oben", (False, True)),)),
     Gruppe(T("Bodenplatte"), lambda form: _bodenplatte(form, False), nach=("form",)),
-    Gruppe(T("Baugrund"), _baugrund),
+    BAUGRUND,
     Gruppe(T("Beiwerte"), _beiwerte),
 )
 
@@ -305,9 +312,10 @@ VORGABEN_STREIFEN = (
     Gruppe(T("Form"), lambda form, seiten: _form(form, seiten, True), nach=("form", "seiten")),
     Gruppe(T("Wand"), _wand),
     Gruppe(T("Auflast"), _auflast),
-    Gruppe(T("Bewehrung"), lambda oben: _bewehrung(oben, True), nach=("oben",)),
+    Gruppe(T("Bewehrung"), lambda oben: _bewehrung(oben, True), nach=("oben",),
+           stellungen=(("oben", (False, True)),)),
     Gruppe(T("Bodenplatte"), lambda form: _bodenplatte(form, True), nach=("form",)),
-    Gruppe(T("Baugrund"), _baugrund),
+    BAUGRUND,
     Gruppe(T("Beiwerte"), _beiwerte),
 )
 
@@ -467,7 +475,10 @@ class Betonfundament(Rechenobjekt):
     """
     Ein Fundament aus Stahlbeton, fertig für das Rechenwerk -- Einzel- oder
     Streifenfundament. ``vorgaben`` je Feld der Vorgaben seine Zahl, wie
-    sie eingegeben ist; ``kombinationen`` die Lasten.
+    sie eingegeben ist; ``kombinationen`` die Lasten. Mit ``boden`` kommt
+    der Baugrund (:data:`BAUGRUND`, M_E) aus diesem Boden statt aus
+    ``vorgaben``: so rechnet die App mit dem Boden unter der Sohle
+    (:mod:`opencivil.projekt.aufbau.fundament`).
     """
 
     STREIFEN = False
@@ -483,7 +494,8 @@ class Betonfundament(Rechenobjekt):
                  untergrund: Untergrund = Untergrund.SAUBERKEITSSCHICHT,
                  expositionsklasse: Expositionsklasse = Expositionsklasse.XC2,
                  endausbildung: Endausbildung = Endausbildung.GERADE,
-                 rissanforderung: Rissanforderung = Rissanforderung.NORMAL) -> None:
+                 rissanforderung: Rissanforderung = Rissanforderung.NORMAL,
+                 boden: Optional[Baustoff] = None) -> None:
         self.name = name
         self.kennung = kennung
         self.id = praefix
@@ -498,13 +510,18 @@ class Betonfundament(Rechenobjekt):
         self.expositionsklasse = expositionsklasse
         self.endausbildung = endausbildung
         self.rissanforderung = rissanforderung
-        self.beton, self.stahl = beton, stahl
+        self.beton, self.stahl, self.boden = beton, stahl, boden
         self.kombinationen = list(kombinationen)
         self.definitionen: Dict[str, WertDef] = {}
         self.berechnungen = []
         abschnitt = self.abschnitt
         for gruppe in self.vorgabengruppen():
             for f in gruppe.fuer(self):
+                if boden is not None and gruppe is BAUGRUND:
+                    wert = Bodenwert(f, self.id, abschnitt, gruppe.titel, boden)
+                    self.definitionen[f.kurz] = wert.ausgabe
+                    self.berechnungen.append(wert)
+                    continue
                 d, vorgabe = f.vorgabe(self.id, abschnitt, gruppe.titel, vorgaben[f.kurz])
                 self.definitionen[f.kurz] = d
                 self.berechnungen.append(vorgabe)
@@ -525,7 +542,8 @@ class Betonfundament(Rechenobjekt):
 
     @property
     def baustoffe(self) -> Sequence[Baustoff]:
-        return (self.beton, self.stahl)
+        return (self.beton, self.stahl) if self.boden is None else (self.beton, self.stahl,
+                                                                    self.boden)
 
     @property
     def abschnitt(self) -> Abschnitt:

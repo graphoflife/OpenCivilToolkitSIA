@@ -38,7 +38,7 @@ SI-Basis; der Streifen je Meter.
 
 from __future__ import annotations
 
-from typing import List, Sequence
+from typing import List, Sequence, Tuple
 
 from opencivil.core.sprache import T
 from opencivil.fundament.baugrund import Kern, Kippen, Steifigkeit
@@ -56,6 +56,25 @@ from opencivil.fundament.konstruktiv import (
 )
 from opencivil.fundament.querkraft import Querkraft, QuerkraftPlatte
 from opencivil.querschnitt.platte import Richtung
+
+
+#: Die Nachweise in der Folge ihrer Herleitung -- :func:`nachweise` gibt die,
+#: die für ein Fundament gelten, in dieser Folge.
+KLASSEN = (Kippen, Kern, Steifigkeit, Biegung, ObereBewehrung, Querkraft, Durchstanzen,
+           DurchstanzenPlatte, QuerkraftPlatte, OertlichePressung, Druckzonenhoehe,
+           SproedesVersagen, Mindestbewehrung, Stababstand, Querbewehrung, Ueberdeckung,
+           Verankerung)
+
+
+def klassen(streifen: bool) -> Tuple[type, ...]:
+    """
+    Die Nachweise, die ein Einzelfundament oder ein Streifen führen kann, in
+    der Folge von :data:`KLASSEN`: das Durchstanzen nur das Einzelfundament,
+    die Querkraft der Bodenplatte nur der Streifen -- :func:`nachweise` gibt
+    nie einen anderen.
+    """
+    nur_das_andere = (Durchstanzen, DurchstanzenPlatte) if streifen else (QuerkraftPlatte,)
+    return tuple(k for k in KLASSEN if k not in nur_das_andere)
 
 
 def nachweise(f: Betonfundament) -> List[Fundamentnachweis]:

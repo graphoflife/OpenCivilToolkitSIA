@@ -35,7 +35,6 @@ from opencivil.fundament.gemeinsam import (
     REFERENZ_PLATTE, Fundamentnachweis, d_mittel_schreiben, d_platte_schreiben, fall_des_teils,
     ohne_druck, ohne_last,
 )
-from opencivil.fundament.geometrie import Form
 from opencivil.fundament.herleitung import kraft, meter, pressung
 from opencivil.nachweis.querkraft_ohne_buegel import beiwert_k_g, tau_cd_wert
 from opencivil.querschnitt.platte import Richtung
@@ -103,23 +102,11 @@ class Durchstanzen(Fundamentnachweis):
                 psi: float) -> List[Durchstanzpunkt]:
         g, bew = b.geometrie, b.bewehrung
         tau_cd = e.g("tau_cd").si
-
-        def d_v_bei(abstand: float) -> float:
-            return bew.d_mittel(schnitte.kleinste_hoehe(g, abstand))
-
-        erster = d_v_bei(0.0) / 2.0
-        for _ in range(20):
-            erster = d_v_bei(erster) / 2.0
-        abstaende = (schnitte.abstaende_im_anzug(g, erster) if g.form is Form.ANZUG
-                     else [erster])
         k = fall.kombination
         e_u = math.hypot(k.M_x.si, k.M_y.si) / fall.N if fall.N > 0.0 else 0.0
         punkte = []
-        for abstand in abstaende:
-            d_v = d_v_bei(abstand)
-            if d_v <= 0.0:
-                continue
-            schnitt = schnitte.rundschnitt(g, abstand, d_v)
+        for schnitt in schnitte.rundschnitte(g, bew.d_mittel):
+            d_v = schnitt.d_v
             abzug = fall.beton.ueber(schnitt.polygon)[0]
             b_kreis = kreisdurchmesser(schnitt.flaeche)
             k_e = beiwert_k_e(e_u, b_kreis)

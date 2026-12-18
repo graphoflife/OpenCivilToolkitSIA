@@ -518,7 +518,11 @@ def laden(projekt: Projekt, liste: str, schluessel: str, sprache: str = "de") ->
                 app=APPLISTEN[liste][0].BEZEICHNUNG), sprache)
         sandbox = klasse.aus_dict(d)
         eintraege = getattr(projekt, app)
-        eintraege[[e.kennung for e in eintraege].index(sandbox.kennung)] = sandbox
+        stelle = [e.kennung for e in eintraege].index(sandbox.kennung)
+        # Ein Fundament bindet Eintraege unter eigenen Kennungen: die der
+        # Quelle gelten hier nicht -- es nimmt die der Sandbox vorher.
+        sandbox.gebundene_vergeben(projekt.kennung_fuer, neu=True, vorher=eintraege[stelle])
+        eintraege[stelle] = sandbox
         sandboxen[app] = sandbox
     return Geladen(sandboxen, neu)
 

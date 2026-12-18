@@ -334,6 +334,7 @@ class Grundbruch(Fundamentnachweis):
         p.annahme(T("Der Boden ist bis H_Gl unter der Sohle einheitlich, wie das Buch es "
                     "voraussetzt (Kap. 9.2.10). Bei Schichten erlaubt SIA 267:2013, 8.4.4.1, "
                     "vorsichtig gemittelte Werte über die Schichten, die der Bruch erfasst."))
+        self._naechste_schicht(p, H_gl.groesse.si)
         sigma0, gamma_G, grundwasser = self._grundwasser(e, p, werte, H_gl)
 
         # -- Korrekturfaktoren --------------------------------------------------
@@ -407,6 +408,22 @@ class Grundbruch(Fundamentnachweis):
             befund.ergebnisse.append(
                 self._drainierter_fall(e, p, k, spalten, sigma0=sigma0, gamma_G=gamma_G))
         return befund
+
+    def _naechste_schicht(self, p: Protokoll, H_gl: float) -> None:
+        """
+        Reicht der Gleitkörper bis in einen anderen Boden unter der Sohle
+        (:attr:`~opencivil.geotechnik.fundament.Fundament.naechste_schicht`),
+        sagt es ein Hinweis: gerechnet ist allein mit dem Boden unter der
+        Sohle (nach Vorgabe, nicht nachgeschlagen).
+        """
+        schicht = self.fundament.naechste_schicht
+        if schicht is None or H_gl <= schicht[0]:
+            return
+        p.hinweis(T("Der Gleitkörper reicht bis H_Gl = {H:.2f} m unter die Sohle, in den Boden "
+                    "«{name}», der {tiefe:.2f} m unter ihr beginnt. Gerechnet ist allein mit dem "
+                    "Boden unter der Sohle (nach Vorgabe, nicht nachgeschlagen): ist der andere "
+                    "weicher, liegt das auf der unsicheren Seite.", H=H_gl, name=schicht[1],
+                    tiefe=schicht[0]))
 
     def _winkel_des_gleitkoerpers(self, e: Eingaben, p: Protokoll,
                                   werte: Zwischenwerte) -> Wert:

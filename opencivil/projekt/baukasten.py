@@ -41,6 +41,7 @@ from opencivil.projekt.durchstanzen import DurchstanzEintrag
 from opencivil.projekt.eintraege import MaterialEintrag
 from opencivil.projekt.erdbeben import ErdbebenEintrag
 from opencivil.projekt.fachwerkmodell import FachwerkmodellEintrag
+from opencivil.projekt.fundament import EinzelfundamentEintrag, StreifenfundamentEintrag
 from opencivil.projekt.grundbruch import GrundbruchEintrag
 from opencivil.projekt.lesen import lesen
 from opencivil.projekt.materialfelder import erstes_material, ersten_setzen
@@ -379,6 +380,28 @@ class Baukasten:
         Masse in m, Pressungen in kN/m², die zulaessige Setzung in mm.
         """
         return self._anlegen("setzungen", name, felder)
+
+    def einzelfundament(self, name: str, beton: Materialangabe = None,
+                        stahl: Materialangabe = None, **felder: Any) -> EinzelfundamentEintrag:
+        """
+        Ein Einzelfundament mit den Vorgaben der Oberflaeche, aber ohne ihre
+        Startschicht und Startkombinationen: wer rechnet, gibt sie mit
+        ``schicht`` und ``kombination`` selbst an, die Schichten vom Terrain
+        an nach unten. ``beton`` und ``stahl`` sind Materialien des Projekts;
+        ohne sie, und beim Wasser, nimmt es wie die Oberflaeche das erste
+        passende. Alles Weitere -- ``form``, ``B_x``, ``t`` ... -- geht als
+        Stichwort an den Eintrag; Masse in m, Durchmesser, Abstaende und
+        Ueberdeckungen in mm. Die Kennungen seiner gebundenen Eintraege
+        vergibt das Rechnen (:meth:`aufbauen`).
+        """
+        return self._anlegen("einzelfundamente", name,
+                             {**self._gewaehlte(beton=beton, stahl=stahl), **felder})
+
+    def streifenfundament(self, name: str, beton: Materialangabe = None,
+                          stahl: Materialangabe = None, **felder: Any) -> StreifenfundamentEintrag:
+        """Ein Streifenfundament, je Meter -- sonst wie :meth:`einzelfundament`."""
+        return self._anlegen("streifenfundamente", name,
+                             {**self._gewaehlte(beton=beton, stahl=stahl), **felder})
 
     def pfahl(self, name: str, stahl: Materialangabe = None, beton: Materialangabe = None,
               **felder: Any) -> PfahlEintrag:

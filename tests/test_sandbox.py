@@ -270,18 +270,26 @@ class TestWiePlus(unittest.TestCase):
     """
     «+» legt an wie die Sandbox, mit denselben ersten Materialien: beide
     über ``frisch`` im Kern. Bis 2026-12-11 legte die Seite selbst an, nach
-    Vorlage und ersten Materialien aus dem Katalog.
+    Vorlage und ersten Materialien aus dem Katalog. Eigen sind beiden ihre
+    Kennung, ihr Name und die Kennungen dessen, was sie binden -- beim
+    Fundament Grundbruch und Setzungen.
     """
 
     def test_bis_auf_kennung_und_name_gleich(self):
         projekt = mit_sandboxen()
         ohne = {"kennung": "", "name": ""}
+
+        def wie(eintrag):
+            kopie = copy.deepcopy(eintrag)
+            kopie.gebundene_vergeben(lambda liste: "", neu=True)
+            return {**kopie.als_dict(), **ohne}
+
         for liste in APPLISTEN:
             with self.subTest(liste=liste):
                 neu = projekt.eintrag_anlegen(liste)
                 sandbox = next(e for e in getattr(projekt, liste)
                                if e.kennung == projekt.sandboxen[liste])
-                self.assertEqual({**neu.als_dict(), **ohne}, {**sandbox.als_dict(), **ohne})
+                self.assertEqual(wie(neu), wie(sandbox))
 
 
 if __name__ == "__main__":
