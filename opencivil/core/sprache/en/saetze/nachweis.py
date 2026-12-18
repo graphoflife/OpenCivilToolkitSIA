@@ -3378,4 +3378,29 @@ SAETZE: Dict[str, str] = {
         "[Widerstand:Sg] about {a} to (25), S420 or S460: 0.8",
     "Zug allein": "Tension alone",
     "λ_rel,m zwischen 0.75 und 1.4": "λ_rel,m between 0.75 and 1.4",
+    "Auf eine genügend ebene Sauberkeitsschicht: c_nom nach Tabelle 18.":
+        "On a sufficiently even blinding layer: c_nom according to Table 18.",
+    "Auf vorbereiteten Untergrund: c_nom mindestens 50 mm.":
+        "On prepared subgrade: c_nom at least 50 mm.",
+    "Der Stab endet gerade: er braucht die ganze Verankerungslänge.":
+        "The bar ends straight: it needs the full [Verankerungslänge:sg].",
+    "Der Stab ist am Rand nach oben gebogen: der lotrechte Schenkel zählt zur Länge.":
+        "The bar is bent up at the [Rand:sg]: the vertical leg counts towards the length.",
+    "Direkt gegen das Erdreich betoniert: c_nom mindestens 90 mm.":
+        "Cast directly against the soil: c_nom at least 90 mm.",
+    (
+        "Ein Endhaken von mindestens 135° mit einem Schenkel von 5·Ø, mindestens 50 mm: die "
+        "Verankerungslänge darf um 15·Ø kürzer sein."):
+        (
+            "An end hook of at least 135° with a leg of 5·Ø, at least 50 mm: the "
+            "[Verankerungslänge:sg] may be 15·Ø shorter."),
+    "Mit Endhaken: um 15·Ø kürzer, mindestens 10·Ø": "With end hook: 15·Ø shorter, at least 10·Ø",
+    "Rechnerische Überdeckung": "Calculated [Betonüberdeckung:sg]",
+    "Sauberkeitsschicht": "Blinding layer",
+    "Verankerungslänge eines geraden Stabs": "[Verankerungslänge:Sg] of a straight bar",
+    "aufgebogen": "bent up",
+    "direkt auf den Boden": "directly on the soil",
+    "gerade": "straight",
+    "mit Endhaken": "with end hook",
+    "vorbereiteter Untergrund": "prepared subgrade",
 }

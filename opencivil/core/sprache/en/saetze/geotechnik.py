@@ -332,4 +332,13 @@ SAETZE: Dict[str, str] = {
             "values over the layers affected by the [Bruch:sg]."),
     "drainiert": "drained",
     "nur, wo sie dauerhaft wirkt ({stelle})": "only where it acts permanently ({stelle})",
+    "Ausmitte, bezogen auf den Kern": "[Ausmitte:Sg] relative to the [Kern:sg]",
+    "Bezogene Ausmitte": "Relative [Ausmitte:sg]",
+    "Die Fuge klafft höchstens bis zur Achse": "The base joint opens at most up to the [Achse:sg]",
+    "Die Resultierende liegt im Kern": "The resultant lies within the [Kern:sg]",
+    "Grenzausmitte: die doppelte Kernweite": "Limit [Ausmitte:sg]: twice the [Kern:sg] radius",
+    "Grenze nach (39)": "Limit according to (39)",
+    "Kernweite": "[Kern:Sg] radius",
+    "Rand des Kerns": "[Rand:Sg] of the [Kern:sg]",
+    "Wirksame Breite": "Effective width",
 }

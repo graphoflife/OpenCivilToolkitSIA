@@ -306,7 +306,7 @@ def _fall_schreiben(p: Protokoll, f: "Betonfundament", b: "Fundamentbefund", fal
                        zeichen=r"\sigma_N", kurz="sigma_N")
     for faktor, s in fall.sohle.items():
         wf = Zwischenwerte(f"{f.rechnung.id}.{k.kennung}.{faktor.value}")
-        p.text(T("An der Sohle, Gewicht {wie}:", wie=faktor.beschriftung))
+        p.text(faktor.an_der_sohle)
         if faktor is Lastfaktor.GEBRAUCH:
             N_S = kraft(wf, "N_S", "N_S", s.N, streifen)
             p.formel(N_S, r"@N + @G", {"N": N, "G": G}, titel=T("Normalkraft an der Sohle"),

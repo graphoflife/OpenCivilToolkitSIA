@@ -53,7 +53,7 @@ from opencivil.core.einheiten import (
 )
 from opencivil.core.protokoll import Abschnitt, Protokoll
 from opencivil.core.rechenobjekt import Rechenobjekt
-from opencivil.core.sprache import T
+from opencivil.core.sprache import T, beschriftung
 from opencivil.core.vorgaben import Feld, Gruppe
 from opencivil.core.wahl import Wahl
 from opencivil.core.wert import WertDef, kennung_aus
@@ -86,8 +86,8 @@ class Kombinationsart(Wahl):
 
     @property
     def beschriftung(self) -> str:
-        return {Kombinationsart.TRAGSICHERHEIT: T("Tragsicherheit"),
-                Kombinationsart.GEBRAUCH: T("Gebrauch")}[self]
+        return beschriftung({Kombinationsart.TRAGSICHERHEIT: T("Tragsicherheit"),
+                             Kombinationsart.GEBRAUCH: T("Gebrauch")}[self])
 
     @property
     def erklaerung(self) -> str:
@@ -136,6 +136,15 @@ class Lastfaktor(Wahl):
                 Lastfaktor.INF: T("günstig, γ_G,inf"),
                 Lastfaktor.KIPPEN: T("Kippen, γ_G,inf nach Typ 1"),
                 Lastfaktor.GEBRAUCH: T("Gebrauch")}[self]
+
+    @property
+    def an_der_sohle(self) -> str:
+        """Der Satz vor den Kräften an der Sohle -- je Stellung ein ganzer."""
+        return {Lastfaktor.SUP: T("An der Sohle, mit dem Gewicht ungünstig, γ_G,sup:"),
+                Lastfaktor.INF: T("An der Sohle, mit dem Gewicht günstig, γ_G,inf:"),
+                Lastfaktor.KIPPEN: T("An der Sohle, für das Kippen mit dem Gewicht günstig nach "
+                                     "Typ 1, γ_G,inf:"),
+                Lastfaktor.GEBRAUCH: T("An der Sohle, im Gebrauch:")}[self]
 
     @property
     def zeichen(self) -> str:

@@ -340,4 +340,15 @@ SAETZE: Dict[str, str] = {
             "moyennées avec prudence sur les couches que touche [Bruch:le]."),
     "drainiert": "drainé",
     "nur, wo sie dauerhaft wirkt ({stelle})": "seulement là où elle agit durablement ({stelle})",
+    "Ausmitte, bezogen auf den Kern": "[Ausmitte:Sg] rapportée [Kern:au] central",
+    "Bezogene Ausmitte": "[Ausmitte:Sg] relative",
+    "Die Fuge klafft höchstens bis zur Achse":
+        "Le joint de la base s’ouvre au plus jusqu’à [Achse:le]",
+    "Die Resultierende liegt im Kern": "La résultante se trouve dans [Kern:le] central",
+    "Grenzausmitte: die doppelte Kernweite":
+        "[Ausmitte:Sg] limite : le double du rayon [Kern:du] central",
+    "Grenze nach (39)": "Limite selon (39)",
+    "Kernweite": "Rayon [Kern:du] central",
+    "Rand des Kerns": "[Rand:Sg] [Kern:du] central",
+    "Wirksame Breite": "Largeur efficace",
 }

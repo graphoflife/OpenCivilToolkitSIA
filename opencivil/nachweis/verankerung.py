@@ -21,7 +21,7 @@ from __future__ import annotations
 
 from opencivil.core.einheiten import MM, N_PRO_MM2
 from opencivil.core.protokoll import Protokoll, Zwischenwerte
-from opencivil.core.sprache import T
+from opencivil.core.sprache import T, beschriftung
 from opencivil.core.wahl import Wahl
 from opencivil.core.wert import Wert
 
@@ -54,8 +54,9 @@ class Endausbildung(Wahl):
 
     @property
     def beschriftung(self) -> str:
-        return {Endausbildung.GERADE: T("gerade"), Endausbildung.HAKEN: T("mit Endhaken"),
-                Endausbildung.AUFGEBOGEN: T("aufgebogen")}[self]
+        return beschriftung({Endausbildung.GERADE: T("gerade"),
+                             Endausbildung.HAKEN: T("mit Endhaken"),
+                             Endausbildung.AUFGEBOGEN: T("aufgebogen")}[self])
 
     @property
     def erklaerung(self) -> str:

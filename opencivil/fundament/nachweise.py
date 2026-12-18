@@ -298,8 +298,7 @@ def _biegewiderstand_schreiben(p: Protokoll, w: Zwischenwerte, e: Eingaben, b: F
     p.formel(F_s, r"@A_s \cdot @f_yd", {"A_s": A_s, "f_yd": e["f_yd"]},
              titel=T("Zugkraft der fliessenden Bewehrung"), name="Zugkraft der Bewehrung")
     if wid is None:
-        p.hinweis(T("Der Beton kann die Zugkraft der Bewehrung im Spannungsblock nicht "
-                    "aufnehmen: Der Querschnitt ist überbewehrt."))
+        p.hinweis(UEBERBEWEHRT)
         return None
     rechteck = stelle.form.rechteck is not None
     a = w.laenge("a", "a", wid.a)
@@ -363,7 +362,7 @@ class Kippen(Fundamentnachweis):
     nimmt der Nachweis, wie die Kombination sie gibt.
     """
 
-    THEMA = T("Kippen")
+    THEMA = T("Kippen", zusammenhang="fundament")
     LANGNAME = T("Kippen des Fundaments")
     ART = "KF"
     FELD = "kippen"
@@ -476,8 +475,8 @@ class Biegung(Fundamentnachweis):
                                    f_yd=e.g("f_yd").si, f_cd=e.g("f_cd").si)
         stelle = schnitte.massgebend(stellen)
         if len(stellen) > 2:
-            p.text(T("Geschnitten am Anschnitt und an {n} Stellen auf der Schräge, je auf beiden "
-                     "Seiten; hier die massgebende.", n=len(stellen) // 2 - 1))
+            p.text(T("Geschnitten am Anschnitt und an {n} {n:Stelle|Stellen} auf der Schräge, je "
+                     "auf beiden Seiten; hier die massgebende.", n=len(stellen) // 2 - 1))
         _stelle_schreiben(p, w, r, stelle.s, stelle.seite, stelle.anschnitt)
         M_Ed = moment(w, "M_Ed", "M_{Ed}", stelle.M, g.streifen)
         p.wert(M_Ed, titel=T("Moment aus der Pressung jenseits des Schnitts"))
@@ -653,8 +652,8 @@ class Querkraft(Fundamentnachweis):
                 "Der Schnitt d_v/2 vom Anschnitt liegt jenseits des Rands: keine Querkraft."))
         stelle = schnitte.massgebend(stellen)
         if len(stellen) > 2:
-            p.text(T("Geschnitten d_v/2 vom Anschnitt und an {n} Stellen weiter aussen auf der "
-                     "Schräge, je auf beiden Seiten; hier die massgebende.",
+            p.text(T("Geschnitten d_v/2 vom Anschnitt und an {n} {n:Stelle|Stellen} weiter aussen "
+                     "auf der Schräge, je auf beiden Seiten; hier die massgebende.",
                      n=len(stellen) // 2 - 1))
         streifen = g.streifen
         lage = meter(w, "s", "s", stelle.s)
@@ -774,8 +773,9 @@ class Durchstanzen(Fundamentnachweis):
         punkte = self._punkte(e, b, fall, k_g.groesse.si, psi.groesse.si)
         punkt = min(punkte, key=lambda q: q.grad)
         if len(punkte) > 1:
-            p.text(T("Geschnitten d_v/2 um die Stütze und an {n} Stellen weiter aussen auf der "
-                     "Schräge, je mit der kleinsten Höhe auf dem Schnitt; hier der massgebende.",
+            p.text(T("Geschnitten d_v/2 um die Stütze und an {n} {n:Stelle|Stellen} weiter aussen "
+                     "auf der Schräge, je mit der kleinsten Höhe auf dem Schnitt; hier der "
+                     "massgebende.",
                      n=len(punkte) - 1))
         return self._schreiben(p, w, e, b, fall, punkt, psi, k_g, d_v)
 

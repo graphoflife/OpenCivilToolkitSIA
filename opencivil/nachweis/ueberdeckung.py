@@ -14,7 +14,7 @@ SI-Basis: m.
 
 from __future__ import annotations
 
-from opencivil.core.sprache import T
+from opencivil.core.sprache import T, beschriftung
 from opencivil.core.wahl import Wahl
 
 REFERENZ_TABELLE = "SIA 262:2025, 5.2.2.4, Tabelle 18"
@@ -55,9 +55,9 @@ class Untergrund(Wahl):
 
     @property
     def beschriftung(self) -> str:
-        return {Untergrund.SAUBERKEITSSCHICHT: T("Sauberkeitsschicht"),
-                Untergrund.VORBEREITET: T("vorbereiteter Untergrund"),
-                Untergrund.BODEN: T("direkt auf den Boden")}[self]
+        return beschriftung({Untergrund.SAUBERKEITSSCHICHT: T("Sauberkeitsschicht"),
+                             Untergrund.VORBEREITET: T("vorbereiteter Untergrund"),
+                             Untergrund.BODEN: T("direkt auf den Boden")}[self])
 
     @property
     def erklaerung(self) -> str:
