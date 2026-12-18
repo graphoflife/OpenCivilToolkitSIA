@@ -3281,7 +3281,7 @@ $$
 EA \cdot w'' = k_l \cdot w \qquad EI \cdot y'''' = -k_s \cdot D \cdot y
 $$
 
-Solved with finite elements: nodes at every layer boundary and at t\_red, equally spaced in between, with linear shape functions axially and cubic ones laterally; the reduced elastic foundation grows linearly in each element. With the characteristic deformation modulus (SIA 267:2013, 5.3.2.8), under a test load of 1 MN at the head – the system is linear, every load gives the same spring.
+Solved with finite elements: nodes at every layer boundary and at t\_red, equally spaced in between, with linear shape functions axially and cubic ones laterally; the reduced elastic foundation grows linearly in each element. With the characteristic stiffness modulus (SIA 267:2013, 5.3.2.8), under a test load of 1 MN at the head – the system is linear, every load gives the same spring.
 
 **Length of the elements, at most**
 
@@ -3359,7 +3359,7 @@ K\_HH, K\_HM and K\_MM form the stiffness matrix of the head: H = K\_HH · y + K
 
 #### Deformations and internal forces per combination
 
-**Deformation modulus for structural safety: here too little stiffness leads to failure** *(SIA 267:2013, 5.3.2.5)*
+**Stiffness modulus for structural safety: here too little stiffness leads to failure** *(SIA 267:2013, 5.3.2.5)*
 
 $$
 E_{s,d} = \frac{E_{s,k}}{\gamma_E} \qquad \gamma_E = 1.5
@@ -5105,7 +5105,7 @@ $$
 
 ### Pile stiffness
 
-The pile stands in the soil like a member on springs. Axially it is held by the friction on the shaft and the pressure at the toe; laterally it presses against the soil beside it. How stiff the springs are follows from the deformation modulus of the layers: at the shaft and the toe according to Cassan, laterally according to the standard. The springs at the head – how far it settles, moves and rotates under a load – are needed by the model of the structure above; they apply with the characteristic modulus. For the internal forces the standard uses a smaller one: in softer soil the pile gives way further and bends more.
+The pile stands in the soil like a member on springs. Axially it is held by the friction on the shaft and the pressure at the toe; laterally it presses against the soil beside it. How stiff the springs are follows from the stiffness modulus of the layers: at the shaft and the toe according to Cassan, laterally according to the standard. The springs at the head – how far it settles, moves and rotates under a load – are needed by the model of the structure above; they apply with the characteristic modulus. For the internal forces the standard uses a smaller one: in softer soil the pile gives way further and bends more.
 
 **Axial stiffness of the pile**
 
@@ -5179,7 +5179,7 @@ $$
 K_{MM} = \frac{K_{HM}^{2}}{K_{HH} - k_h}
 $$
 
-**Deformation modulus for structural safety: here too little stiffness leads to failure** *(SIA 267:2013, 5.3.2.5)*
+**Stiffness modulus for structural safety: here too little stiffness leads to failure** *(SIA 267:2013, 5.3.2.5)*
 
 $$
 E_{s,d} = \frac{E_{s,k}}{\gamma_E} \qquad \gamma_E = 1.5

@@ -783,16 +783,17 @@ SAETZE: Dict[str, str] = {
             "[Stab:Sg] sur [Bettung:un] : axialement [Setzung:le] w, transversalement "
             "[Verschiebung:le] y"),
     (
-        "Gelöst mit finiten Elementen: Knoten an jeder Grenze einer Schicht und bei t_red, "
-        "dazwischen gleich weit, längs mit linearem, quer mit kubischem Ansatz; die abgeminderte "
-        "Bettung wächst in jedem Element linear. Mit dem charakteristischen Verformungsmodul (SIA "
-        "267:2013, 5.3.2.8), unter einer Probelast von 1 MN am Kopf – das System ist linear, jede "
-        "Last gibt dieselbe Feder."):
+        (
+            "Gelöst mit finiten Elementen: Knoten an jeder Grenze einer Schicht und bei t_red, "
+            "dazwischen gleich weit, längs mit linearem, quer mit kubischem Ansatz; die "
+            "abgeminderte Bettung wächst in jedem Element linear. Mit dem charakteristischen "
+            "Steifemodul (SIA 267:2013, 5.3.2.8), unter einer Probelast von 1 MN am Kopf – das "
+            "System ist linear, jede Last gibt dieselbe Feder.")):
         (
             "Résolu par éléments finis : [Knoten:des] à chaque limite de couche et à t_red, "
             "équidistants entre eux, avec des fonctions de forme linéaires axialement et cubiques "
             "transversalement ; [Bettung:le] réduit croît linéairement dans chaque élément. Avec "
-            "le module de [Verformung:sg] caractéristique (SIA 267:2013, 5.3.2.8), sous [Last:un] "
+            "le module de [Steifigkeit:sg] caractéristique (SIA 267:2013, 5.3.2.8), sous [Last:un] "
             "d’essai de 1 MN en tête – le système est linéaire, toute [Last:sg] donne le même "
             "ressort."),
     "H_Ed ist negativ: der Widerstand quer gilt in beide Richtungen, es zählt der Betrag.":
@@ -935,9 +936,9 @@ SAETZE: Dict[str, str] = {
     "Umfang des Pfahls": "Périmètre [Pfahl:du]",
     "Verformungen und Schnittkräfte je Kombination":
         "[Verformung:Pl] et [Schnittgrösse:pl] par combinaison",
-    "Verformungsmodul der Tragsicherheit: hier führt zu wenig Steifigkeit zum Versagen":
+    "Steifemodul der Tragsicherheit: hier führt zu wenig Steifigkeit zum Versagen":
         (
-            "Module de [Verformung:sg] pour la [Tragsicherheit:sg] : ici, une [Steifigkeit:sg] "
+            "Module de [Steifigkeit:sg] pour la [Tragsicherheit:sg] : ici, une [Steifigkeit:sg] "
             "trop faible conduit [Bruch:au]"),
     "Verschiebung des eingespannten Kopfs unter H = 1 MN":
         "[Verschiebung:Sg] de la tête encastrée sous H = 1 MN",
@@ -999,18 +1000,19 @@ SAETZE: Dict[str, str] = {
             "défaut, non vérifié dans [Norm:le]. [Pfahl:Un] en traction doit reprendre "
             "[Zugkraft:le] sur toute sa longueur (SIA 267:2013, 9.5.3.4.2)."),
     (
-        "Der Pfahl steht im Boden wie ein Stab auf Federn. Längs halten ihn die Reibung am Mantel "
-        "und der Druck am Fuss, quer drückt er gegen den Boden neben sich. Wie stark die Federn "
-        "sind, folgt aus dem Verformungsmodul der Schichten: am Mantel und am Fuss nach Cassan, "
-        "quer nach der Norm. Die Federn am Kopf – wie weit er sich unter einer Last setzt, "
-        "verschiebt und dreht – braucht das Modell des Tragwerks darüber; sie gelten mit dem "
-        "charakteristischen Modul. Für die Schnittkräfte rechnet die Norm mit einem kleineren: in "
-        "weicherem Boden weicht der Pfahl weiter aus und biegt sich stärker."):
+        (
+            "Der Pfahl steht im Boden wie ein Stab auf Federn. Längs halten ihn die Reibung am "
+            "Mantel und der Druck am Fuss, quer drückt er gegen den Boden neben sich. Wie stark "
+            "die Federn sind, folgt aus dem Steifemodul der Schichten: am Mantel und am Fuss nach "
+            "Cassan, quer nach der Norm. Die Federn am Kopf – wie weit er sich unter einer Last "
+            "setzt, verschiebt und dreht – braucht das Modell des Tragwerks darüber; sie gelten "
+            "mit dem charakteristischen Modul. Für die Schnittkräfte rechnet die Norm mit einem "
+            "kleineren: in weicherem Boden weicht der Pfahl weiter aus und biegt sich stärker.")):
         (
             "[Pfahl:Le] se tient dans [Boden:le] comme [Stab:un] sur des ressorts. Axialement, il est "
             "retenu par le frottement sur le fût et la pression au pied ; transversalement, il "
             "presse contre [Boden:le] à côté de lui. La raideur des ressorts découle du module de "
-            "[Verformung:sg] des couches : au fût et au pied selon Cassan, transversalement selon "
+            "[Steifigkeit:sg] des couches : au fût et au pied selon Cassan, transversalement selon "
             "[Norm:le]. Les ressorts en tête – de combien elle tasse, se déplace et tourne sous "
             "[Last:un] – sont nécessaires à la modélisation de [Tragwerk:le] au-dessus ; ils "
             "valent avec le module caractéristique. Pour [Schnittgrösse:les], [Norm:le] utilise un"

@@ -1,5 +1,5 @@
 ---
-erzeugt: 063bc1e4424b
+erzeugt: 534c34d8cc4c
 art: modul
 tags: [modul]
 ---
@@ -12,7 +12,7 @@ tags: [modul]
 Die Prozedur [[opencivil.pfahl.steifigkeit#Pfahlsteifigkeit|Pfahlsteifigkeit]]: der Pfahl als Stab auf Federn
 ([[opencivil.pfahl.bettung|.bettung]]), längs und quer. Sie liefert
 
-* die Federn am Kopf mit dem charakteristischen Verformungsmodul E_s,k
+* die Federn am Kopf mit dem charakteristischen Steifemodul E_s,k
   (SIA 267:2013, 5.3.2.8): längs auf Druck k_v und auf Zug k_v,Z, quer bei
   frei drehbarem Kopf k_h, dazu die Steifigkeitsmatrix des Kopfs – K_HH,
   K_HM, K_MM – für ein Modell des Tragwerks darüber. Sie hängen an keiner
@@ -240,7 +240,7 @@ Je Kombination die Werte am Kopf und die grössten über die Tiefe.
 
 ## Konstanten
 
-- `GAMMA_E = 1.5` – Der Widerstandsbeiwert des Verformungsmoduls, wo eine zu kleine Steifigkeit zum Versagen führt – der kleinste, den die Norm zulässt.
+- `GAMMA_E = 1.5` – Der Widerstandsbeiwert des Steifemoduls, wo eine zu kleine Steifigkeit zum Versagen führt – der kleinste, den die Norm zulässt. SIA 267:2013, 5.3.2.5, nennt ihn für M_E und E_V; für E_s gilt er sinngemäss.
 - `GAMMA_E_REFERENZ = 'SIA 267:2013, 5.3.2.5'`
 - `PROBE = 1000000.0` – Die Probelast am Kopf, an der die Federn abgelesen werden, in N und Nm.
 - `FEDERN = (('k_v', 'k_v', MN_PRO_M, 0, T('Längsfeder auf Druck'), T('N/w am Kop…` – Die Federn am Kopf, als Kennzahlen: Kurzname, Zeichen, Einheit, Stellen, Beschriftung, Erklärung. Quer zwei Stellen: ein Mikropfahl ist dort rund tausendmal weicher als ein Bohrpfahl, seine Drehfeder etwa 0.15 MNm/rad.
@@ -270,7 +270,7 @@ Je Kombination die Werte am Kopf und die grössten über die Tiefe.
 ## Formeln aus diesem Modul
 
 - [[Abgeminderte Bettung am Terrain]] · `Pfahlsteifigkeit._bettung`
-- [[Bemessungswert des Verformungsmoduls]] · `Pfahlsteifigkeit._kombinationen`
+- [[Bemessungswert des Steifemoduls]] · `Pfahlsteifigkeit._kombinationen`
 - [[Bettungsmodul quer zum Pfahl]] · `Pfahlsteifigkeit._bettung`
 - [[Biegesteifigkeit des Pfahls]] · `Pfahlsteifigkeit._querschnitt`
 - [[Dehnsteifigkeit des Pfahls]] · `Pfahlsteifigkeit._querschnitt`

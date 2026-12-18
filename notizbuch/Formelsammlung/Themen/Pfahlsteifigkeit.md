@@ -1,5 +1,5 @@
 ---
-erzeugt: 86efc6135a41
+erzeugt: 6025cdab1b5f
 art: thema
 tags: [thema]
 ---
@@ -8,7 +8,7 @@ tags: [thema]
 
 ## Was die Rechnung dazu sagt
 
-Der Pfahl steht im Boden wie ein Stab auf Federn. Längs halten ihn die Reibung am Mantel und der Druck am Fuss, quer drückt er gegen den Boden neben sich. Wie stark die Federn sind, folgt aus dem Verformungsmodul der Schichten: am Mantel und am Fuss nach Cassan, quer nach der Norm. Die Federn am Kopf – wie weit er sich unter einer Last setzt, verschiebt und dreht – braucht das Modell des Tragwerks darüber; sie gelten mit dem charakteristischen Modul. Für die Schnittkräfte rechnet die Norm mit einem kleineren: in weicherem Boden weicht der Pfahl weiter aus und biegt sich stärker.
+Der Pfahl steht im Boden wie ein Stab auf Federn. Längs halten ihn die Reibung am Mantel und der Druck am Fuss, quer drückt er gegen den Boden neben sich. Wie stark die Federn sind, folgt aus dem Steifemodul der Schichten: am Mantel und am Fuss nach Cassan, quer nach der Norm. Die Federn am Kopf – wie weit er sich unter einer Last setzt, verschiebt und dreht – braucht das Modell des Tragwerks darüber; sie gelten mit dem charakteristischen Modul. Für die Schnittkräfte rechnet die Norm mit einem kleineren: in weicherem Boden weicht der Pfahl weiter aus und biegt sich stärker.
 
 ## Formeln
 
@@ -24,7 +24,7 @@ Der Pfahl steht im Boden wie ein Stab auf Federn. Längs halten ihn die Reibung 
 10. [[Querfeder des eingespannten Pfahlkopfs]]
 11. [[Kopplung am Pfahlkopf]]
 12. [[Drehfeder des Pfahlkopfs]]
-13. [[Bemessungswert des Verformungsmoduls]]
+13. [[Bemessungswert des Steifemoduls]]
 
 <!-- Ab hier von Hand: bleibt beim Neuerzeugen erhalten -->
 

@@ -3281,7 +3281,7 @@ $$
 EA \cdot w'' = k_l \cdot w \qquad EI \cdot y'''' = -k_s \cdot D \cdot y
 $$
 
-Risolto con elementi finiti: nodi a ogni limite di strato e a t\_red, equidistanti nel mezzo, con funzioni di forma lineari in senso assiale e cubiche in senso trasversale; la fondazione elastica ridotta cresce linearmente in ogni elemento. Con il modulo di deformazione caratteristico (SIA 267:2013, 5.3.2.8), sotto un carico di prova di 1 MN in testa – il sistema è lineare, ogni carico dà la stessa molla.
+Risolto con elementi finiti: nodi a ogni limite di strato e a t\_red, equidistanti nel mezzo, con funzioni di forma lineari in senso assiale e cubiche in senso trasversale; la fondazione elastica ridotta cresce linearmente in ogni elemento. Con il modulo di rigidezza caratteristico (SIA 267:2013, 5.3.2.8), sotto un carico di prova di 1 MN in testa – il sistema è lineare, ogni carico dà la stessa molla.
 
 **Lunghezza degli elementi, al massimo**
 
@@ -3359,7 +3359,7 @@ K\_HH, K\_HM e K\_MM formano la matrice di rigidezza della testa: H = K\_HH · y
 
 #### Deformazioni e sollecitazioni per combinazione
 
-**Modulo di deformazione per la sicurezza strutturale: qui una rigidezza troppo bassa porta alla rottura** *(SIA 267:2013, 5.3.2.5)*
+**Modulo di rigidezza per la sicurezza strutturale: qui una rigidezza troppo bassa porta alla rottura** *(SIA 267:2013, 5.3.2.5)*
 
 $$
 E_{s,d} = \frac{E_{s,k}}{\gamma_E} \qquad \gamma_E = 1.5
@@ -5105,7 +5105,7 @@ $$
 
 ### Rigidezza del palo
 
-Il palo sta nel terreno come un’asta su molle. In senso assiale lo trattengono l’attrito sul fusto e la pressione al piede; in senso trasversale preme contro il terreno accanto. La rigidità delle molle deriva dal modulo di deformazione degli strati: al fusto e al piede secondo Cassan, in senso trasversale secondo la norma. Le molle in testa – quanto essa cede, si sposta e ruota sotto un carico – servono alla modellazione della struttura portante soprastante; valgono con il modulo caratteristico. Per le sollecitazioni la norma usa un modulo minore: in un terreno più tenero il palo cede di più e si inflette maggiormente.
+Il palo sta nel terreno come un’asta su molle. In senso assiale lo trattengono l’attrito sul fusto e la pressione al piede; in senso trasversale preme contro il terreno accanto. La rigidità delle molle deriva dal modulo di rigidezza degli strati: al fusto e al piede secondo Cassan, in senso trasversale secondo la norma. Le molle in testa – quanto essa cede, si sposta e ruota sotto un carico – servono alla modellazione della struttura portante soprastante; valgono con il modulo caratteristico. Per le sollecitazioni la norma usa un modulo minore: in un terreno più tenero il palo cede di più e si inflette maggiormente.
 
 **Rigidezza assiale del palo**
 
@@ -5179,7 +5179,7 @@ $$
 K_{MM} = \frac{K_{HM}^{2}}{K_{HH} - k_h}
 $$
 
-**Modulo di deformazione per la sicurezza strutturale: qui una rigidezza troppo bassa porta alla rottura** *(SIA 267:2013, 5.3.2.5)*
+**Modulo di rigidezza per la sicurezza strutturale: qui una rigidezza troppo bassa porta alla rottura** *(SIA 267:2013, 5.3.2.5)*
 
 $$
 E_{s,d} = \frac{E_{s,k}}{\gamma_E} \qquad \gamma_E = 1.5

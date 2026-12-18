@@ -1,5 +1,5 @@
 ---
-erzeugt: 307b97093240
+erzeugt: 3cc3c8d05c68
 art: verzeichnis
 tags: [verzeichnis]
 ---
@@ -178,7 +178,7 @@ Jede Formel des Werkzeugs steht auf einer eigenen Seite: die Formel, ihre Normst
 - [[Bemessungswert des Reibungswinkels]] · $\varphi_{eff}$
 - [[Bemessungswert des Schubmoduls]] · $G_d$
 - [[Bemessungswert des Sohlreibungswinkels]] · $\delta_d$
-- [[Bemessungswert des Verformungsmoduls]]
+- [[Bemessungswert des Steifemoduls]]
 - [[Bemessungswerte des Holzes]]
 - [[Beton ungerissen, in Druck und Zug]]
 - [[Betonstahl nur auf Zug]]

@@ -1102,8 +1102,8 @@
       ]
     },
     {
-      "name": "Bemessungswert des Verformungsmoduls",
-      "pfad": "Formelsammlung/Formeln/Bemessungswert des Verformungsmoduls.md",
+      "name": "Bemessungswert des Steifemoduls",
+      "pfad": "Formelsammlung/Formeln/Bemessungswert des Steifemoduls.md",
       "art": "formel",
       "zeichen": [],
       "themen": [

@@ -5,7 +5,7 @@ VERANTWORTUNG:
 Die Prozedur :class:`Pfahlsteifigkeit`: der Pfahl als Stab auf Federn
 (:mod:`.bettung`), längs und quer. Sie liefert
 
-* die Federn am Kopf mit dem charakteristischen Verformungsmodul E_s,k
+* die Federn am Kopf mit dem charakteristischen Steifemodul E_s,k
   (SIA 267:2013, 5.3.2.8): längs auf Druck k_v und auf Zug k_v,Z, quer bei
   frei drehbarem Kopf k_h, dazu die Steifigkeitsmatrix des Kopfs -- K_HH,
   K_HM, K_MM -- für ein Modell des Tragwerks darüber. Sie hängen an keiner
@@ -68,8 +68,9 @@ from opencivil.geotechnik.profil import grenzen
 from opencivil.pfahl.boden import Mantel
 from opencivil.pfahl.pfahl import Kombination, Kopf, Pfahl, Tragglied
 
-#: Der Widerstandsbeiwert des Verformungsmoduls, wo eine zu kleine
-#: Steifigkeit zum Versagen führt -- der kleinste, den die Norm zulässt.
+#: Der Widerstandsbeiwert des Steifemoduls, wo eine zu kleine Steifigkeit
+#: zum Versagen führt -- der kleinste, den die Norm zulässt. SIA 267:2013,
+#: 5.3.2.5, nennt ihn für M_E und E_V; für E_s gilt er sinngemäss.
 GAMMA_E = 1.5
 GAMMA_E_REFERENZ = "SIA 267:2013, 5.3.2.5"
 
@@ -225,7 +226,7 @@ class Pfahlsteifigkeit(Kennzahlprozedur):
         p.erklaerung(
             T("Der Pfahl steht im Boden wie ein Stab auf Federn. Längs halten ihn die Reibung am "
               "Mantel und der Druck am Fuss, quer drückt er gegen den Boden neben sich. Wie stark"
-              " die Federn sind, folgt aus dem Verformungsmodul der Schichten: am Mantel und am "
+              " die Federn sind, folgt aus dem Steifemodul der Schichten: am Mantel und am "
               "Fuss nach Cassan, quer nach der Norm. Die Federn am Kopf – wie weit er sich unter "
               "einer Last setzt, verschiebt und dreht – braucht das Modell des Tragwerks darüber;"
               " sie gelten mit dem charakteristischen Modul. Für die Schnittkräfte rechnet die "
@@ -365,7 +366,7 @@ class Pfahlsteifigkeit(Kennzahlprozedur):
         p.text(T("Gelöst mit finiten Elementen: Knoten an jeder Grenze einer Schicht und bei "
                  "t_red, dazwischen gleich weit, längs mit linearem, quer mit kubischem Ansatz; "
                  "die abgeminderte Bettung wächst in jedem Element linear. Mit dem "
-                 "charakteristischen Verformungsmodul (SIA 267:2013, 5.3.2.8), unter einer "
+                 "charakteristischen Steifemodul (SIA 267:2013, 5.3.2.8), unter einer "
                  "Probelast von 1 MN am Kopf – das System ist linear, jede Last gibt dieselbe "
                  "Feder."))
         p.wert(werte.wert("dz", r"\Delta z", Groesse.aus_si(schritt, M), 3,
@@ -422,9 +423,9 @@ class Pfahlsteifigkeit(Kennzahlprozedur):
         """Die Verläufe mit E_s,d = E_s,k / γ_E: längs immer, quer, wo eine Last quer wirkt."""
         p.titel(T("Verformungen und Schnittkräfte je Kombination"), ebene=3)
         p.ansatz(r"E_{s,d} = \frac{E_{s,k}}{\gamma_E} \qquad \gamma_E = " + knapp(GAMMA_E, 3),
-                 titel=T("Verformungsmodul der Tragsicherheit: hier führt zu wenig Steifigkeit "
+                 titel=T("Steifemodul der Tragsicherheit: hier führt zu wenig Steifigkeit "
                          "zum Versagen"), referenz=GAMMA_E_REFERENZ,
-                 name="Bemessungswert des Verformungsmoduls")
+                 name="Bemessungswert des Steifemoduls")
         p.annahme(T("γ_E = {knapp_gamma_e} ist der kleinste Wert, den die Norm zulässt; sie "
                     "verlangt ihn objektbezogen – nach Vorgabe, nicht nachgeschlagen.",
                     knapp_gamma_e=knapp(GAMMA_E, 3)))
