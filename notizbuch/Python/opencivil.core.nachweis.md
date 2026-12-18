@@ -1,5 +1,5 @@
 ---
-erzeugt: c2b10216585b
+erzeugt: 002bdd93042a
 art: modul
 tags: [modul]
 ---
@@ -621,6 +621,13 @@ Das Urteil eines Teils: sein Grad, sein Name, Ausgang und Begruendung.
 - [[opencivil.durchstanzen.stufenleisten]]
 - [[opencivil.erdbeben.ersatzkraft]]
 - [[opencivil.ergebnis]]
+- [[opencivil.fundament.baugrund]]
+- [[opencivil.fundament.biegung]]
+- [[opencivil.fundament.durchstanzen]]
+- [[opencivil.fundament.gemeinsam]]
+- [[opencivil.fundament.konstruktiv]]
+- [[opencivil.fundament.querkraft]]
+- [[opencivil.geotechnik.ausmitte]]
 - [[opencivil.geotechnik.fundament]]
 - [[opencivil.geotechnik.gleiten]]
 - [[opencivil.geotechnik.grundbruch]]

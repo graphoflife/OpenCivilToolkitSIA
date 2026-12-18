@@ -3407,4 +3407,30 @@ SAETZE: Dict[str, str] = {
         "[Widerstand:Sg] autour de {a} selon (25), S420 ou S460 : 0.8",
     "Zug allein": "Traction seule",
     "λ_rel,m zwischen 0.75 und 1.4": "λ_rel,m entre 0.75 et 1.4",
+    "Auf eine genügend ebene Sauberkeitsschicht: c_nom nach Tabelle 18.":
+        "Sur [Beton:un] de propreté suffisamment plan : c_nom selon le tableau 18.",
+    "Auf vorbereiteten Untergrund: c_nom mindestens 50 mm.":
+        "Sur [Boden:sg] préparé : c_nom d’au moins 50 mm.",
+    "Der Stab endet gerade: er braucht die ganze Verankerungslänge.":
+        "[Stab:Le] a une extrémité droite : elle nécessite toute [Verankerungslänge:le].",
+    "Der Stab ist am Rand nach oben gebogen: der lotrechte Schenkel zählt zur Länge.":
+        "[Stab:Le] est relevée [Rand:au] : le retour vertical compte dans la longueur.",
+    "Direkt gegen das Erdreich betoniert: c_nom mindestens 90 mm.":
+        "Bétonné directement contre [Boden:le] : c_nom d’au moins 90 mm.",
+    (
+        "Ein Endhaken von mindestens 135° mit einem Schenkel von 5·Ø, mindestens 50 mm: die "
+        "Verankerungslänge darf um 15·Ø kürzer sein."):
+        (
+            "Un crochet d’extrémité d’au moins 135° avec un retour de 5·Ø, d’au moins 50 mm : "
+            "[Verankerungslänge:le] peut être plus courte de 15·Ø."),
+    "Mit Endhaken: um 15·Ø kürzer, mindestens 10·Ø":
+        "Avec crochet d’extrémité : plus courte de 15·Ø, au moins 10·Ø",
+    "Rechnerische Überdeckung": "[Betonüberdeckung:Sg] de [Berechnung:sg]",
+    "Sauberkeitsschicht": "[Beton:Sg] de propreté",
+    "Verankerungslänge eines geraden Stabs": "[Verankerungslänge:Sg] d’[Stab:un] droite",
+    "aufgebogen": "relevées",
+    "direkt auf den Boden": "directement sur [Boden:le]",
+    "gerade": "droites",
+    "mit Endhaken": "avec crochet d’extrémité",
+    "vorbereiteter Untergrund": "[Boden:sg] préparé",
 }

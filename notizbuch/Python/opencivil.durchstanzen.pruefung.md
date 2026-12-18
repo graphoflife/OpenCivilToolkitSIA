@@ -1,5 +1,5 @@
 ---
-erzeugt: 7b7f5105d2d7
+erzeugt: eae53a4c5c89
 art: modul
 tags: [modul]
 ---
@@ -523,4 +523,5 @@ def reicht(self) -> bool
 - [[opencivil.durchstanzen.stufenleisten]]
 - [[opencivil.durchstanzen.systeme]]
 - [[opencivil.durchstanzen.weg]]
+- [[opencivil.fundament.durchstanzen]]
 - [[opencivil.web.durchstanzdaten]]

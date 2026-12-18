@@ -108,7 +108,9 @@ class TestZip(unittest.TestCase):
         self.assertEqual(braucht, inhalt.braucht())
         self.assertEqual(set(braucht), {"fassung", "datenfassung", "python", "pyodide"})
         self.assertEqual(braucht["fassung"], fassung.FASSUNG)
-        self.assertLess(self.zip.stat().st_size, 10e6)
+        # Pyodide allein hat gepackt gut 13 MB: die Grenze hält es draussen und lässt
+        # dem Programm Raum. Am 2026-12-04 hatte das Zip 6.6 MB, am 2026-12-18 gut 10.
+        self.assertLess(self.zip.stat().st_size, 15e6)
 
     def test_die_pruefsumme_steht_daneben(self):
         summen = (self.zip.parent / paketordner.SUMMEN).read_text(encoding="utf-8")

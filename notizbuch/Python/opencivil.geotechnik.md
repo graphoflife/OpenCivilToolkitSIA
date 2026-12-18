@@ -1,5 +1,5 @@
 ---
-erzeugt: ec875b6ad23f
+erzeugt: 2d725765b686
 art: modul
 tags: [modul]
 ---
@@ -32,6 +32,7 @@ tags: [modul]
 
 ## Module
 
+- [[opencivil.geotechnik.ausmitte]] – die Ausmitte der Last an der Sohle: Kippen, Kern, wirksame Fläche.
 - [[opencivil.geotechnik.boden]] – die Zahlen eines Bodens in der Rechnung eines Bauteils.
 - [[opencivil.geotechnik.erddruck]] – die Regeln des Erddrucks auf eine Wand.
 - [[opencivil.geotechnik.fundament]] – ein Flachfundament auf seinem Baugrund.

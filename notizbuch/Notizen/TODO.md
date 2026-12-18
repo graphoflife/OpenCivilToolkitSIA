@@ -5,6 +5,81 @@ gelernt wurde, steht in [[Entwicklung]].
 
 ---
 
+## Fundamente aus Stahlbeton – Rechenkern (2026-12-18)
+
+Der Kern der Apps «Einzelfundamente» und «Streifenfundamente» steht,
+`opencivil/fundament/`; siehe [[Entwicklung]], 2026-12-18.
+
+- [ ] **Anbindung:** Projekteintrag, Aufbau, Seite, Datenfassung,
+      Beispiele. Grundbruch, Gleiten und Setzung lesen die Kräfte an der
+      Sohle aus `Fundamentbefund.sohlkraefte`.
+
+Nach Vorgabe, nicht nachgeschlagen – je prüfen, abhaken oder korrigieren:
+
+- [x] **Kippen mit γ_G,inf = 0.90** nach SIA 260, Tabelle 1, Typ 1 –
+      geklärt am Seitenbild (2026-12-18): SIA 267:2013, 8.5.3.6 (S. 56)
+      nennt das Kippen einen Grenzzustand Typ 1; die 1.0 aus 8.5.2.4, (35),
+      gelten nur für Typ 2, Gleiten und Grundbruch. Die Lasten der Stütze
+      nimmt der Nachweis, wie die Kombination sie gibt; dass sie fürs
+      Kippen nach Typ 1 gehören, sagt seine Herleitung als Annahme.
+- [ ] **Steifigkeit beim Anzug:** als Dicke gilt das Volumen durch die
+      Fläche der Sohle.
+- [ ] **Die Bewehrung wirkt über die ganze Breite,** im Biegewiderstand
+      und in der Querkraft; die Druckzone hat die Form des Schnitts.
+- [ ] **Durchstanzen:** nur der geschlossene Schnitt um die Stütze, keine
+      Schnitte bis zum Rand (Figur 22d). In (60) Näherungsstufe 1 mit
+      r_s = B/2 je Richtung und m_sd/m_Rd = 1; e_u = |M|/N aus den
+      Momenten der Stütze (57). Beim Anzug ψ mit d an der Stütze, die
+      Schnitte weiter aussen mit der kleinsten Höhe auf dem Schnitt. Die
+      Hinweise zu ψ ≤ 0.020 (4.3.6.1.2) und zur Sicherung gegen
+      Totaleinsturz (4.3.6.1.3) bleiben: 4.3.6.1.1 (S. 60) nennt
+      Fundamente ausdrücklich (geklärt am Seitenbild, 2026-12-18).
+- [ ] **Bodenplatte bei der Vertiefung:** der Schnitt 0.5·d_v vor der
+      einspringenden Ecke (Figur 24c), mit der Begrenzung der Ecken nach
+      4.3.6.2.3 wie um eine grosse Stütze; r_s = 0.22·√A_E und
+      m_sd/m_Rd = 1; k_e aus den Momenten der Stütze; ε_v in (38) nach
+      Stufe 1. Die ganze Last kommt auf die Sohle der Vertiefung.
+- [ ] **Obere Bewehrung:** das Gewicht gleichmässig über den abgehobenen
+      Teil, mal γ_G,sup = 1.35; beide Richtungen gleich, d bis zur Mitte
+      der beiden oberen Lagen. Zieht die Stütze (N < 0), rechnet der Kern
+      das Abheben nicht; liegt die Resultierende der Stützenlasten allein
+      ausserhalb der Sohle, sagt der Nachweis, dass er nicht führbar ist.
+- [ ] **Verankerung – Frage an den Benutzer: welche Endausbildung gibt
+      die App vor?** Die Lesart ist geklärt am Seitenbild (2026-12-18):
+      nach 5.5.3.7 (S. 90) ist die Verankerung 2.5·d_v ausserhalb des
+      Durchstanzschnitts vollständig, spätestens ab dem Nullpunkt des
+      Moments, beim Fundament dem Rand; dazu 5.5.3.5 (Figur 42): freie
+      Plattenränder mit aufgebogener Längsbewehrung oder Bügeln
+      umschliessen. Gerade Stäbe genügen so bei gedrungenen Fundamenten
+      nie; der Nachweis bleibt so. Nach Vorgabe: Querdruck nicht
+      angerechnet; beim Streifen 4.3.2.2 sinngemäss.
+- [ ] **Örtliche Pressung** (32) ohne die Momente der Stütze; die runde
+      Stütze mit dem Kreis.
+- [ ] **Überdeckung:** die grössere aus dem Minimum auf dem Boden
+      (5.2.2.5) und Tabelle 18.
+- [ ] **Querkraft beim Anzug:** d_v über die Breite gemittelt, weil die
+      Oberseite auch quer zum Schnitt fällt.
+- [ ] **Lagen beim Streifen:** die Stäbe quer zur Wand liegen zuunterst,
+      die Längsstäbe darüber; 5.5.3.2 prüft die längs gegen die quer.
+
+Fürs Gegenlesen der Übersetzungen (en, fr, it):
+
+- [x] **Kern der Sohle:** ein eigener Begriff [Querschnittskern] statt
+      [Kern], das den Kern eines Gebäudes meint – en «kern», fr «noyau
+      central», it «nocciolo centrale d’inerzia». Nicht nachgeschlagen,
+      im Lexikon darum unsicher.
+- [ ] **Wörter der Formen:** Quader en Block, Trog en Flared, Anzug en
+      Sloped top, Vertiefung en Thickening of the base slab (fr
+      Surépaisseur du radier, it Ispessimento della platea); Sohle über
+      [Fundamentsohle]; Anschnitt en face, fr nu, it filo.
+- [x] **Gesehen, nicht Teil der Fundamente:** in
+      `en/saetze/durchstanzen.py` gaben sechs Sätze mit «Wirksame
+      statische Höhe» aufgelöst «Effective effective depth»; jetzt
+      «Shear-resisting effective depth», wie der fib Model Code 2010 d_v
+      nennt (nicht nachgeschlagen). fr und it hatten die Doppelung nicht.
+
+---
+
 ## Boden als Material (Teil A des Plans vom 2026-12-18)
 
 Gebaut am 2026-12-18, siehe [[Entwicklung]]. Offen:
@@ -1034,6 +1109,14 @@ Je Punkt ein Commit. Keine Zahl ändert sich, ausser bei 1.1. Der Bericht
 ### Phase 7 – Programm je System
 
 - [x] 7.1 Betriebssystem als Objekt, mit einer Probe auf GitHub (2026-12-11)
+- [ ] **Das Zip für Updates wächst mit dem Code:** 6.6 MB am 2026-12-04, gut
+  10 MB am 2026-12-18; die Grenze in `tests/test_paket.py` steht seither auf
+  15 MB (Pyodide allein hätte gut 13). Ein Viertel davon ist
+  `web/kern/quellen.json` (2.8 MB gepackt): es trägt die Quellen unter
+  `opencivil/` ein zweites Mal, für das Pyodide der App «Python». Der Server
+  des Programms könnte die Datei aus `opencivil/` selbst liefern, mit
+  derselben Funktion der Brücke und derselben Marke – dann käme sie nicht
+  mehr ins Zip.
 
 ---
 

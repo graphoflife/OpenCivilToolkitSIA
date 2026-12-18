@@ -549,6 +549,10 @@ WOERTER: Dict[str, Wort] = {
     "Ausmitte": Wort(
         "eccentricità", "eccentricità", "f",
         quelle="https://de.wikipedia.org (Sprachlinks)"),
+    "Querschnittskern": Wort(
+        "nocciolo centrale d’inerzia", "noccioli centrali d’inerzia", "m",
+        quelle="Fachgebrauch (it.); nicht online eingesehen",
+        unsicher="nicht nachgeschlagen, aus dem Fachgebrauch; auch «nucleo centrale d’inerzia»"),
     "Ersatzimperfektion": Wort(
         "imperfezione equivalente", "imperfezioni equivalenti", "f",
         quelle="EN 1993-1-1 it (nicht online gelesen)",

@@ -1,5 +1,5 @@
 ---
-erzeugt: f44e690179f9
+erzeugt: 4f28c7c8c459
 art: verzeichnis
 tags: [verzeichnis]
 ---
@@ -146,7 +146,21 @@ Je Modul der Bibliothek `opencivil` eine Seite, aus seinen Docstrings: was es ve
     - [[opencivil.fachwerkmodell.verfahren]] – wie ein Fachwerk gesucht wird.
     - [[opencivil.fachwerkmodell.werk]] – das Fachwerkmodell im Rechenwerk.
   - [[opencivil.fassung]] – welche Fassung des Werkzeugs das ist, und was jede neu bringt.
+- [[opencivil.fundament]] – Einzel- und Streifenfundamente aus Stahlbeton.
+    - [[opencivil.fundament.baugrund]] – die Nachweise eines Fundaments am Baugrund.
+    - [[opencivil.fundament.bauteil]] – ein Fundament aus Stahlbeton im Rechenwerk.
+    - [[opencivil.fundament.biegung]] – die Biegung eines Fundaments aus Stahlbeton.
+    - [[opencivil.fundament.durchstanzen]] – das Durchstanzen am Einzelfundament.
+    - [[opencivil.fundament.gemeinsam]] – was die Nachweise eines Fundaments teilen.
+    - [[opencivil.fundament.geometrie]] – die Form eines Fundaments: Volumen, Höhe, Querschnitte.
+    - [[opencivil.fundament.herleitung]] – was die Rechnung des Fundaments aufschreibt.
+    - [[opencivil.fundament.konstruktiv]] – örtliche Pressung und konstruktive Regeln.
+    - [[opencivil.fundament.nachweise]] – die Nachweise eines Fundaments aus Stahlbeton.
+    - [[opencivil.fundament.pressung]] – die Sohlpressung eines steifen Fundaments: eben, mit klaffender Fuge.
+    - [[opencivil.fundament.querkraft]] – die Querkraft ohne Bügel in einem Fundament.
+    - [[opencivil.fundament.schnitte]] – die Schnitte im Fundament: Biegung, Querkraft, Durchstanzen.
 - [[opencivil.geotechnik]] – Nachweise im Baugrund.
+    - [[opencivil.geotechnik.ausmitte]] – die Ausmitte der Last an der Sohle: Kippen, Kern, wirksame Fläche.
     - [[opencivil.geotechnik.boden]] – die Zahlen eines Bodens in der Rechnung eines Bauteils.
     - [[opencivil.geotechnik.erddruck]] – die Regeln des Erddrucks auf eine Wand.
     - [[opencivil.geotechnik.fundament]] – ein Flachfundament auf seinem Baugrund.
@@ -215,6 +229,7 @@ Je Modul der Bibliothek `opencivil` eine Seite, aus seinen Docstrings: was es ve
     - [[opencivil.nachweis.lastfallnachweis]] – was die Nachweise je Fall der Querschnittsanalyse teilen.
     - [[opencivil.nachweis.linie]] – Geometrie einer geschlossenen M-N-Linie.
     - [[opencivil.nachweis.mindestbewehrung]] – Mindestbewehrung gegen breite Risse bei Zwang.
+    - [[opencivil.nachweis.oertliche_pressung]] – die örtliche Pressung unter einer Teilfläche (SIA 262:2025, 4.2.1.11).
     - [[opencivil.nachweis.qa_blechverbund]] – eine Blechverbunddecke nach SIA 264:2014, 5.4.
     - [[opencivil.nachweis.qa_gebrauch]] – Gebrauchsnachweise des gezeichneten Querschnitts.
     - [[opencivil.nachweis.qa_holz]] – die Lastfaelle eines Holzquerschnitts nach SIA 265:2012.
@@ -249,6 +264,8 @@ Je Modul der Bibliothek `opencivil` eine Seite, aus seinen Docstrings: was es ve
     - [[opencivil.nachweis.sproedes_versagen]] – Mindestbewehrung gegen sprödes Versagen.
     - [[opencivil.nachweis.sproedes_versagen_zug]] – sproedes Versagen unter Zug.
     - [[opencivil.nachweis.stabgrenzen]] – die zulaessige Stahlspannung je Stab des gezeichneten Querschnitts.
+    - [[opencivil.nachweis.ueberdeckung]] – die kleinste Überdeckung c_nom des Betonstahls.
+    - [[opencivil.nachweis.verankerung]] – die Verankerungslänge eines Betonstahls (SIA 262:2025, 5.2.5).
     - [[opencivil.nachweis.verformung]] – die Durchbiegung der Platte.
     - [[opencivil.nachweis.zustand2]] – Der gerissene Querschnitt, linear elastisch.
 - [[opencivil.notizbuch]] – das Notizbuch: Formelsammlung und Python-Doku als Markdown.

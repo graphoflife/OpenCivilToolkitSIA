@@ -1,5 +1,5 @@
 ---
-erzeugt: a926e01b6a99
+erzeugt: aaf462f32e67
 art: modul
 tags: [modul]
 ---
@@ -95,6 +95,7 @@ Wortschatzes) noch in [[opencivil.core.sprache.normstelle#Konstanten|BLEIBT]] st
 - [[opencivil.erddruck.herleitung]]
 - [[opencivil.erddruck.wand]]
 - [[opencivil.fachwerkmodell.herleitung]]
+- [[opencivil.fundament.baugrund]]
 - [[opencivil.geotechnik.erddruck]]
 - [[opencivil.geotechnik.fundament]]
 - [[opencivil.geotechnik.setzung]]

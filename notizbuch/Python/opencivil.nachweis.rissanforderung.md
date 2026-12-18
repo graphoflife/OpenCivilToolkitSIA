@@ -1,5 +1,5 @@
 ---
-erzeugt: ac916ba31c54
+erzeugt: 66ee5216a13b
 art: modul
 tags: [modul]
 ---
@@ -73,6 +73,7 @@ Ob der Nachweis gegen Fliessen unter haeufiger Einwirkung verlangt ist (Tabelle 
 
 ## Gebraucht von
 
+- [[opencivil.fundament.bauteil]]
 - [[opencivil.nachweis.mindestbewehrung]]
 - [[opencivil.nachweis.qa_gebrauch]]
 - [[opencivil.nachweis.spannungsbegrenzung]]

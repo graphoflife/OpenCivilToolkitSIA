@@ -1,5 +1,5 @@
 ---
-erzeugt: 965a4883dbe8
+erzeugt: 4ce7b80e854b
 art: modul
 tags: [modul]
 ---
@@ -337,6 +337,9 @@ nicht nachrechnen konnte.
 ## Gebraucht von
 
 - [[opencivil.durchstanzen.nachweis]]
+- [[opencivil.fundament.durchstanzen]]
+- [[opencivil.fundament.querkraft]]
+- [[opencivil.fundament.schnitte]]
 - [[opencivil.nachweis.kennzahlen]]
 - [[opencivil.projekt.aufbau.platte]]
 

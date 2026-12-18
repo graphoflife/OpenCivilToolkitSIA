@@ -1,5 +1,5 @@
 ---
-erzeugt: bf62d9d8ebf9
+erzeugt: f9182a626a8d
 art: lexikon
 tags: [lexikon]
 ---
@@ -17,7 +17,7 @@ heisst darum: unsicher – die Quellen sind sich nicht einig, der Begriff
 stand nur in den Auszügen einer Suche, oder er ist nicht nachgeschlagen,
 sondern aus dem Fachgebrauch gewählt. Warum, steht unter der Tafel.
 
-252 Begriffe.
+253 Begriffe.
 
 | Deutsch | English | Français | Italiano |
 |---|---|---|---|
@@ -195,6 +195,7 @@ sondern aus dem Fachgebrauch gewählt. Warum, steht unter der Tafel.
 | die Querlast · die Querlasten | transverse load · transverse loads ? | la charge transversale · les charges transversales ? | il carico trasversale · i carichi trasversali ? |
 | der Querschnitt · die Querschnitte | cross-section · cross-sections | la section · les sections ? | la sezione · le sezioni ? |
 | die Querschnittsanalyse · die Querschnittsanalysen | cross-section analysis · cross-section analyses | l’analyse de section · les analyses de section ? | l’analisi della sezione · le analisi delle sezioni ? |
+| der Querschnittskern · die Querschnittskerne | kern · kerns ? | le noyau central · les noyaux centraux ? | il nocciolo centrale d’inerzia · i noccioli centrali d’inerzia ? |
 | der Rahmen · die Rahmen | frame · frames ? | le cadre · les cadres ? | il telaio · i telai ? |
 | der Rand · die Ränder | edge · edges ? | le bord · les bords ? | il bordo · i bordi ? |
 | die Raumlast · die Raumlasten | volume load · volume loads ? | la charge volumique · les charges volumiques ? | il carico volumico · i carichi volumici ? |
@@ -647,6 +648,9 @@ sondern aus dem Fachgebrauch gewählt. Warum, steht unter der Tafel.
 - **Querschnitt**, Italiano: nicht nachgeschlagen, aus dem Fachgebrauch; voll «sezione trasversale»
 - **Querschnittsanalyse**, Français: Die Wendung selbst nicht wörtlich gefunden (nur «section», «analyse des contraintes»); Alternative «analyse sectionnelle».
 - **Querschnittsanalyse**, Italiano: Die Wendung selbst nicht wörtlich gefunden; Alternative «analisi sezionale».
+- **Querschnittskern**, English: nicht nachgeschlagen, aus dem Fachgebrauch; auch «core of the section»
+- **Querschnittskern**, Français: nicht nachgeschlagen, aus dem Fachgebrauch
+- **Querschnittskern**, Italiano: nicht nachgeschlagen, aus dem Fachgebrauch; auch «nucleo centrale d’inerzia»
 - **Rahmen**, English: nicht nachgeschlagen, aus dem Fachgebrauch
 - **Rahmen**, Français: nicht nachgeschlagen, aus dem Fachgebrauch; in Frankreich üblich «portique» (m); Schweizer Quelle nicht gelesen
 - **Rahmen**, Italiano: nicht nachgeschlagen, aus dem Fachgebrauch; keine gelesene Quelle, gängiger Fachbegriff
@@ -883,11 +887,11 @@ sondern aus dem Fachgebrauch gewählt. Warum, steht unter der Tafel.
 - Eurocode-Terminologie EN 1993-1-1 (aus Fachgebrauch, nicht online gelesen): Ersatzimperfektion (en)
 - Eurocode-Terminologie EN 1998-1 fr/it (aus Fachgebrauch, nicht online gelesen): Erdbeben (en), Grundschwingzeit (en), Grundschwingzeit (fr), Grundschwingzeit (it)
 - Fachgebrauch (en.); EN 1993-5 «loss of thickness due to corrosion»; nicht online eingesehen: Abrostung (en)
-- Fachgebrauch (en.); nicht online eingesehen: Gleitkörper (en), Verputz (en)
+- Fachgebrauch (en.); nicht online eingesehen: Gleitkörper (en), Querschnittskern (en), Verputz (en)
 - Fachgebrauch (en.; ACI/EC2 «shearhead»); nicht online eingesehen: Stahlpilz (en)
-- Fachgebrauch (fr.); nicht online eingesehen: Bettung (fr), Bettungsmodul (fr), Einbindetiefe (fr), Fundamentsohle (fr), Gleitkörper (fr), Verputz (fr)
+- Fachgebrauch (fr.); nicht online eingesehen: Bettung (fr), Bettungsmodul (fr), Einbindetiefe (fr), Fundamentsohle (fr), Gleitkörper (fr), Querschnittskern (fr), Verputz (fr)
 - Fachgebrauch (fr., méthode des tranches); nicht online eingesehen: Lamelle (fr)
-- Fachgebrauch (it.); nicht online eingesehen: Einbindetiefe (it), Fundamentsohle (it), Gleitkörper (it), Grösstkorn (it), Teilung (it), Verputz (it)
+- Fachgebrauch (it.); nicht online eingesehen: Einbindetiefe (it), Fundamentsohle (it), Gleitkörper (it), Grösstkorn (it), Querschnittskern (it), Teilung (it), Verputz (it)
 - Fachgebrauch Baustatik (nicht online gelesen): Auflagerkraft (en), Auflagerkraft (fr), Auflagerkraft (it), Auflast (en), Auflast (fr), Auflast (it), Dehnung (fr), Dehnung (it), Durchbiegung (it), Einzellast (en), Einzellast (fr), Einzellast (it), Erddruck (fr), Erddruck (it), Ersatzkraft (en), Ersatzkraft (it), Ersatzkraftverfahren (en), Ersatzkraftverfahren (it), Flächenlast (en), Flächenlast (fr), Flächenlast (it), Gleichgewicht (en), Gleichgewicht (fr), Gleichgewicht (it), Lastfall (fr), Lastfall (it), Lastkombination (fr), Lastkombination (it), Linienlast (en), Linienlast (fr), Linienlast (it), Moment (en), Moment (fr), Moment (it), Querlast (en), Querlast (fr), Querlast (it), Raumlast (en), Raumlast (fr), Raumlast (it), Schnittgrösse (en), Schnittgrösse (it), Schubfluss (fr), Schubfluss (it), Setzung (en), Setzung (fr), Setzung (it), Torsion (en), Torsion (fr), Torsion (it), Verdrehung (en), Verdrehung (fr), Verdrehung (it), Verformung (en), Verformung (fr), Verformung (it), Verschiebung (en), Verschiebung (fr), Verschiebung (it), Zwängung (it)
 - Fachgebrauch Geotecnica (it.); nicht online eingesehen: Wichte (it)
 - FOEN/llv.li (Suchergebnis «structure classes (I to III)»): Bauwerksklasse (en)

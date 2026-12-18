@@ -1,5 +1,5 @@
 ---
-erzeugt: e18302996790
+erzeugt: 53a9994cb4c1
 art: modul
 tags: [modul]
 ---
@@ -595,4 +595,6 @@ er nach dem, der zum Rand läuft. `stelle` wie in [[opencivil.durchstanzen.schni
 - [[opencivil.durchstanzen.stufen]]
 - [[opencivil.durchstanzen.stufenleisten]]
 - [[opencivil.durchstanzen.weg]]
+- [[opencivil.fundament.durchstanzen]]
+- [[opencivil.fundament.schnitte]]
 - [[opencivil.web.durchstanzdaten]]

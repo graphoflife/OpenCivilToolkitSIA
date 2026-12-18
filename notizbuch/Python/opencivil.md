@@ -1,5 +1,5 @@
 ---
-erzeugt: 55adbf9ef271
+erzeugt: c909404e16c9
 art: modul
 tags: [modul]
 ---
@@ -62,6 +62,7 @@ alldem die Formelsammlung und diese Seiten.
 - [[opencivil.ergebnis]] – ein gerechnetes Projekt, wie man es ohne Oberflaeche braucht.
 - [[opencivil.fachwerkmodell]] – Fachwerkmodelle einer Scheibe, eben.
 - [[opencivil.fassung]] – welche Fassung des Werkzeugs das ist, und was jede neu bringt.
+- [[opencivil.fundament]] – Einzel- und Streifenfundamente aus Stahlbeton.
 - [[opencivil.geotechnik]] – Nachweise im Baugrund.
 - [[opencivil.haftung]] – wer das Werkzeug gemacht hat und was es nicht verspricht.
 - [[opencivil.holzbau]] – ein gezeichneter Querschnitt aus Holz nach SIA 265:2012.

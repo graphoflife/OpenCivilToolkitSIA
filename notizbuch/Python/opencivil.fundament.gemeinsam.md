@@ -1,0 +1,243 @@
+---
+erzeugt: c8b41e71b49b
+art: modul
+tags: [modul]
+---
+> [!abstract] opencivil/fundament/gemeinsam.py
+> was die Nachweise eines Fundaments teilen.
+> Paket [[opencivil.fundament]] · [Quelltext](../../opencivil/fundament/gemeinsam.py)
+
+## VERANTWORTUNG
+
+Die Teile eines Nachweises (je Kombination, je Richtung, je Lage), seine
+Grundlage [[opencivil.fundament.gemeinsam#Fundamentnachweis|Fundamentnachweis]] und die Stücke der Herleitung, die
+mehrere Nachweise schreiben: Bewehrung, statische Höhe, Breite,
+Biegewiderstand, die Stelle eines Schnitts und die Bodenplatte.
+
+
+## EINHEITEN
+
+SI-Basis; der Streifen je Meter.
+
+## Inhalt
+
+### Teil
+
+```python
+@dataclass(frozen=True)
+class Teil
+```
+
+Ein Teil eines Nachweises: eine Kombination, eine Richtung oder beides, eine Lage.
+
+- `name: str`
+- `kennung: str`
+- `fall: Optional[str] = None`
+- `richtung: Optional[Richtung] = None`
+- `oben: bool = False`
+
+### richtungsname
+
+```python
+def richtungsname(f: Betonfundament, r: Richtung) -> str
+```
+
+Wie eine Richtung im Urteil heisst – beim Streifen quer und längs.
+
+### je_kombination
+
+```python
+def je_kombination(f: Betonfundament, art: Kombinationsart) -> List[Teil]
+```
+
+### je_kombination_und_richtung
+
+```python
+def je_kombination_und_richtung(f: Betonfundament) -> List[Teil]
+```
+
+### je_richtung
+
+```python
+def je_richtung(f: Betonfundament) -> List[Teil]
+```
+
+### je_lage
+
+```python
+def je_lage(f: Betonfundament) -> List[Teil]
+```
+
+Die unteren Lagen je Richtung, dazu die obere, wo es eine gibt.
+
+### Fundamentnachweis
+
+```python
+class Fundamentnachweis(Teilnachweis)
+```
+
+Was die Nachweise des Fundaments gemeinsam haben: Teile, Erfüllungsgrade,
+Eingänge – alle Vorgaben, die Kennwerte und der Befund der Prozedur –,
+Titel und Abschnitt.
+
+- `FELD: str = ''`
+
+#### Fundamentnachweis.pruefe
+
+```python
+def pruefe(self, e: Eingaben, p: Protokoll) -> Ausfuehrung
+```
+
+#### Fundamentnachweis.vorweg
+
+```python
+def vorweg(self, e: Eingaben, p: Protokoll, b: Fundamentbefund) -> Any
+```
+
+Was vor den Teilen für alle gilt – etwa k_g.
+
+#### Fundamentnachweis.urteil_des_teils
+
+```python
+def urteil_des_teils(self, teil: Teil, erg: Fallausgang) -> NachweisUrteil
+```
+
+Je Kombination und Richtung: die Richtung zum Namen des Nachweises,
+die Kombination als Fall – «Biegung x – LK 1».
+
+#### Fundamentnachweis.ein_teil
+
+```python
+def ein_teil(self, e: Eingaben, p: Protokoll, w: Zwischenwerte, b: Fundamentbefund, teil: Teil, vorweg: Any) -> Fallausgang
+```
+
+### fall_des_teils
+
+```python
+def fall_des_teils(b: Fundamentbefund, teil: Teil) -> Lastfall
+```
+
+### ohne_druck
+
+```python
+def ohne_druck(fall: Lastfall) -> Optional[Fallausgang]
+```
+
+Was ein Nachweis im Beton sagt, wo die Pressung aus den Lasten der
+Stütze fehlt: ohne Last keinen Nachweis, unter Zug keinen, den dieser
+Kern rechnet, und keinen, wo die Resultierende ausserhalb der Sohle
+liegt. `None`, wo es eine Pressung gibt.
+
+### bewehrung_je_meter
+
+```python
+def bewehrung_je_meter(p: Protokoll, w: Zwischenwerte, e: Eingaben, phi: str, s: str, name: str, symbol: str) -> Wert
+```
+
+`a_s = π·Ø²/(4·s)` je Meter, mit ihrer Zeile.
+
+### a_s_schreiben
+
+```python
+def a_s_schreiben(p: Protokoll, w: Zwischenwerte, e: Eingaben, r: Richtung) -> Wert
+```
+
+### hoehe_schreiben
+
+```python
+def hoehe_schreiben(p: Protokoll, w: Zwischenwerte, e: Eingaben, h_s: float) -> Wert
+```
+
+Die Höhe am Schnitt: h, wo sie volle Höhe hat, sonst ihr Wert auf der Schräge.
+
+### d_schreiben
+
+```python
+def d_schreiben(p: Protokoll, w: Zwischenwerte, e: Eingaben, b: Fundamentbefund, r: Richtung, h: Wert) -> Wert
+```
+
+Die statische Höhe der unteren Lage `r` bei der Höhe `h`, mit ihrer Zeile.
+
+### breite_schreiben
+
+```python
+def breite_schreiben(p: Protokoll, w: Zwischenwerte, e: Eingaben, b: Fundamentbefund, r: Richtung) -> Optional[Wert]
+```
+
+Die Breite der Sohle quer zum Schnitt – beim Streifen keine: er rechnet je Meter.
+
+### biegewiderstand_schreiben
+
+```python
+def biegewiderstand_schreiben(p: Protokoll, w: Zwischenwerte, e: Eingaben, b: Fundamentbefund, stelle: schnitte.Biegestelle, a_s: Wert, d: Wert, breite: Optional[Wert], *, oben: bool=False) -> Optional[Wert]
+```
+
+Der Biegewiderstand im Spannungsblock (Figur 12) mit seinen Zeilen:
+F_s, die Tiefe des Blocks, x, z und M_Rd. `None`, wo der Block den
+Querschnitt sprengt.
+
+### stelle_schreiben
+
+```python
+def stelle_schreiben(p: Protokoll, w: Zwischenwerte, r: Richtung, s: float, seite: int, anschnitt: bool) -> None
+```
+
+Wo der Schnitt liegt: Abstand von der Achse und Seite.
+
+### d_mittel_schreiben
+
+```python
+def d_mittel_schreiben(p: Protokoll, w: Zwischenwerte, e: Eingaben, b: Fundamentbefund) -> Wert
+```
+
+d_v bis zur Mitte beider unteren Lagen (4.3.6.2.1).
+
+### ohne_last
+
+```python
+def ohne_last(fall: Lastfall) -> Optional[Fallausgang]
+```
+
+Was die Platte neben der Vertiefung sagt, wo die Stütze nicht drückt.
+
+### d_platte_schreiben
+
+```python
+def d_platte_schreiben(p: Protokoll, w: Zwischenwerte, e: Eingaben) -> Wert
+```
+
+d der Platte bis zur Mitte ihrer beiden unteren Lagen.
+
+
+## Konstanten
+
+- `FORM_FEHLT = T('Die Form des Fundaments lässt sich nicht rechnen – siehe oben.')` – Wo die Form nicht stimmt, rechnet kein Nachweis.
+- `REFERENZ_BIEGUNG = 'SIA 262:2025, 4.2.1.5, Figur 12'`
+- `REFERENZ_PLATTE = 'SIA 262:2025, 4.3.6.2.7, Figur 24c'`
+- `STUETZE_ZIEHT = T('Die Stütze drückt nicht auf das Fundament: Den Beton rechnet diese…` – Wo die Stütze nicht auf das Fundament drückt.
+- `AUSSERHALB = T('Die Resultierende der Stützenlasten liegt nicht innerhalb der Sohl…` – Wo die Lasten der Stütze allein ausserhalb der Sohle angreifen.
+- `UEBERBEWEHRT = T('Der Querschnitt ist überbewehrt: Der Beton kann die Zugkraft der B…` – Wo der Spannungsblock den Querschnitt sprengt.
+
+## Braucht
+
+- [[opencivil.core.berechnung]]
+- [[opencivil.core.einheiten]]
+- [[opencivil.core.nachweis]]
+- [[opencivil.core.protokoll]]
+- [[opencivil.core.sprache]]
+- [[opencivil.core.wert]]
+- [[opencivil.fundament.bauteil]]
+- [[opencivil.fundament.geometrie]]
+- [[opencivil.fundament.herleitung]]
+- [[opencivil.fundament.schnitte]]
+- [[opencivil.querschnitt.platte]]
+- [[opencivil.querschnitt.werkstoffgesetz]]
+
+## Gebraucht von
+
+- [[opencivil.fundament.baugrund]]
+- [[opencivil.fundament.biegung]]
+- [[opencivil.fundament.durchstanzen]]
+- [[opencivil.fundament.konstruktiv]]
+- [[opencivil.fundament.nachweise]]
+- [[opencivil.fundament.querkraft]]

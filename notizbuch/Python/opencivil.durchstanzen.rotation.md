@@ -1,5 +1,5 @@
 ---
-erzeugt: d88accd69dd4
+erzeugt: 805df9280c64
 art: modul
 tags: [modul]
 ---
@@ -145,6 +145,7 @@ In Stufe 3 an Rand- und Eckstützen: r_s mindestens 2/3 · b_sr (4.3.6.4.8).
 ## Gebraucht von
 
 - [[opencivil.durchstanzen.nachweis]]
+- [[opencivil.fundament.durchstanzen]]
 
 ## Formeln aus diesem Modul
 

@@ -1,5 +1,5 @@
 ---
-erzeugt: 65b026b54a09
+erzeugt: be11cfff3881
 art: modul
 tags: [modul]
 ---
@@ -723,6 +723,8 @@ Ergebnis unendlich, was die Auswertung sauber ueberspringt.
 ## Gebraucht von
 
 - [[opencivil.durchstanzen.rotation]]
+- [[opencivil.fundament.gemeinsam]]
+- [[opencivil.fundament.schnitte]]
 - [[opencivil.nachweis.duktilitaet]]
 - [[opencivil.nachweis.handrechnung]]
 - [[opencivil.nachweis.querschnittsloeser]]

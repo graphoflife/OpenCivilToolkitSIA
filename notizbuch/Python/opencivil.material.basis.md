@@ -1,5 +1,5 @@
 ---
-erzeugt: a209ccb1a1ba
+erzeugt: c5fa44adfdc8
 art: modul
 tags: [modul]
 ---
@@ -319,6 +319,7 @@ jede Art diesen Rahmen selbst.
 - [[opencivil.decke.werk]]
 - [[opencivil.durchstanzen.stelle]]
 - [[opencivil.erdbeben.ersatzkraft]]
+- [[opencivil.fundament.bauteil]]
 - [[opencivil.geotechnik.boden]]
 - [[opencivil.geotechnik.fundament]]
 - [[opencivil.geotechnik.setzung]]

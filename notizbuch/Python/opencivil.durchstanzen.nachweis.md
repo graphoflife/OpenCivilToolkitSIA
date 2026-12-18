@@ -1,5 +1,5 @@
 ---
-erzeugt: b77a34ba75ff
+erzeugt: c56982d85e09
 art: modul
 tags: [modul]
 ---
@@ -55,6 +55,16 @@ der Stütze nicht, und dort schlägt es keine eigenen vor.
 SI-Basis; wo die Norm in mm rechnet (59), sagt es die Herleitung.
 
 ## Inhalt
+
+### hinweis_verformungsvermoegen
+
+```python
+def hinweis_verformungsvermoegen(p: Protokoll, psi: Wert) -> None
+```
+
+Wo ψ höchstens [[opencivil.durchstanzen.nachweis#Konstanten|ROTATION_MINDEST]] ist, sagt der Hinweis, dass das
+Verformungsvermögen ohne Durchstanzbewehrung nicht nachgewiesen ist
+(4.3.6.1.2) – für die Platte und das Fundament derselbe.
 
 ### Biegelage
 
@@ -366,6 +376,7 @@ def pruefe(self, e: Eingaben, p: Protokoll) -> Ausfuehrung
 ## Konstanten
 
 - `ROTATION_MINDEST = 0.02` – Unter dieser Plattenrotation fehlt Verformungsvermögen, wenn keine Durchstanzbewehrung nach (67) liegt (SIA 262:2025, 4.3.6.1.2).
+- `TOTALEINSTURZ = T('Ohne Durchstanzbewehrung, die Bedingung (67) erfüllt, braucht es e…` – Was es ohne Durchstanzbewehrung nach (67) braucht (SIA 262:2025, 4.3.6.1.3).
 - `EINZELLASTEN = T('Nicht geprüft: Einzellasten über 0.2·V_d, die näher als 3·d_v am N…` – Was der Nachweis nicht prueft, weil er die Lasten um die Stuetze nicht kennt (SIA 262:2025, 4.3.6.2.3, vierter Fall).
 
 ## Braucht
@@ -397,6 +408,7 @@ def pruefe(self, e: Eingaben, p: Protokoll) -> Ausfuehrung
 - [[opencivil.durchstanzen.mit_bewehrung]]
 - [[opencivil.durchstanzen.rotation]]
 - [[opencivil.durchstanzen.stufenleisten]]
+- [[opencivil.fundament.durchstanzen]]
 - [[opencivil.projekt.aufbau.durchstanzen]]
 - [[opencivil.web.durchstanzdaten]]
 

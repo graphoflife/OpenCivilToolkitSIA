@@ -324,6 +324,15 @@ SAETZE: Dict[str, str] = {
             "(ch. 9.2.10). For layered [Boden:sg], SIA 267:2013, 8.4.4.1, allows cautiously averaged "
             "values over the layers affected by the [Bruch:sg]."),
     "drainiert": "drained",
+    "Ausmitte, bezogen auf den Kern": "[Ausmitte:Sg] relative to the [Querschnittskern:sg]",
+    "Bezogene Ausmitte": "Relative [Ausmitte:sg]",
+    "Die Fuge klafft höchstens bis zur Achse": "The base joint opens at most up to the [Achse:sg]",
+    "Die Resultierende liegt im Kern": "The resultant lies within the [Querschnittskern:sg]",
+    "Grenzausmitte: die doppelte Kernweite": "Limit [Ausmitte:sg]: twice the [Querschnittskern:sg] radius",
+    "Grenze nach (39)": "Limit according to (39)",
+    "Kernweite": "[Querschnittskern:Sg] radius",
+    "Rand des Kerns": "[Rand:Sg] of the [Querschnittskern:sg]",
+    "Wirksame Breite": "Effective width",
     (
         "Das Gelände fällt mit β = {beta:.1f}° steiler ab als φ'_k = {phi:.1f}°: der Erdwiderstand"
         " nach Coulomb verlangt β ≥ −φ'_k."):

@@ -1,5 +1,5 @@
 ---
-erzeugt: 48321a466d67
+erzeugt: 6ce2c1dab4da
 art: modul
 tags: [modul]
 ---
@@ -536,6 +536,7 @@ mitwirken; `referenz` steht an der Risskraft.
 
 ## Gebraucht von
 
+- [[opencivil.fundament.konstruktiv]]
 - [[opencivil.nachweis.mindestbewehrung]]
 - [[opencivil.nachweis.qa_gebrauch]]
 - [[opencivil.nachweis.richtungsnachweise]]

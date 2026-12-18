@@ -1,5 +1,5 @@
 ---
-erzeugt: ef0020c6a4c2
+erzeugt: 6710e3f8452c
 art: modul
 tags: [modul]
 ---
@@ -78,6 +78,7 @@ nicht, ob eine andere ihren Beton schon angemeldet hat.
 - [[opencivil.durchstanzen.stelle]]
 - [[opencivil.erdbeben.ersatzkraft]]
 - [[opencivil.fachwerkmodell.werk]]
+- [[opencivil.fundament.bauteil]]
 - [[opencivil.geotechnik.fundament]]
 - [[opencivil.geotechnik.setzung]]
 - [[opencivil.material.basis]]

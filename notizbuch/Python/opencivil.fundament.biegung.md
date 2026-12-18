@@ -1,0 +1,102 @@
+---
+erzeugt: cb88a136dddd
+art: modul
+tags: [modul]
+---
+> [!abstract] opencivil/fundament/biegung.py
+> die Biegung eines Fundaments aus Stahlbeton.
+> Paket [[opencivil.fundament]] · [Quelltext](../../opencivil/fundament/biegung.py)
+
+## VERANTWORTUNG
+
+Je Kombination der Tragsicherheit und je Richtung die Biegung
+([[opencivil.fundament.schnitte|.schnitte]]), dazu die obere Bewehrung, wo die Fuge klafft: sie trägt
+das Gewicht über dem abgehobenen Teil, mit γ_G,sup und gleichmässig
+verteilt (nach Vorgabe, nicht nachgeschlagen). Je Richtung, ohne Last, die
+Druckzonenhöhe.
+
+
+## EINHEITEN
+
+SI-Basis; der Streifen je Meter.
+
+## Inhalt
+
+### Biegung
+
+```python
+class Biegung(Fundamentnachweis)
+```
+
+Biegung am Anschnitt je Richtung, beim Anzug dazu auf der Schräge
+([[opencivil.fundament.schnitte#biegung|.schnitte.biegung]]): das Moment der Pressung jenseits des
+Schnitts gegen den Biegewiderstand der unteren Bewehrung.
+
+- `THEMA = T('Biegung')`
+- `ART = 'M'`
+- `FELD = 'biegung'`
+
+#### Biegung.ein_teil
+
+```python
+def ein_teil(self, e, p, w, b, teil, vorweg) -> Fallausgang
+```
+
+### Druckzonenhoehe
+
+```python
+class Druckzonenhoehe(Fundamentnachweis)
+```
+
+Die Druckzonenhöhe am Anschnitt je Richtung: x/d ≤ 0.35·435/f_yd (SIA 262:2025, 4.1.4.2.5).
+
+- `THEMA = T('Druckzonenhöhe')`
+- `ART = 'x/d'`
+- `FELD = 'druckzone'`
+
+#### Druckzonenhoehe.ein_teil
+
+```python
+def ein_teil(self, e, p, w, b, teil, vorweg) -> Fallausgang
+```
+
+### ObereBewehrung
+
+```python
+class ObereBewehrung(Fundamentnachweis)
+```
+
+Wo die Fuge klafft, hängt das Gewicht über dem abgehobenen Teil am
+Fundament: die obere Bewehrung trägt es als Kragarm vom Anschnitt, mit
+γ_G,sup, gleichmässig über die Sohle verteilt (nach Vorgabe, nicht
+nachgeschlagen). Die Fuge zählt mit dem Gewicht unter γ_G,inf, wo sie
+am weitesten klafft. Ohne obere Bewehrung ist der Nachweis nicht
+erfüllt.
+
+- `THEMA = T('Obere Bewehrung')`
+- `LANGNAME = T('Biegung oben')`
+- `ART = 'Mo'`
+- `FELD = 'oben'`
+
+#### ObereBewehrung.ein_teil
+
+```python
+def ein_teil(self, e, p, w, b, teil, vorweg) -> Fallausgang
+```
+
+
+## Braucht
+
+- [[opencivil.core.einheiten]]
+- [[opencivil.core.nachweis]]
+- [[opencivil.core.sprache]]
+- [[opencivil.fundament.bauteil]]
+- [[opencivil.fundament.gemeinsam]]
+- [[opencivil.fundament.geometrie]]
+- [[opencivil.fundament.herleitung]]
+- [[opencivil.fundament.schnitte]]
+- [[opencivil.nachweis.duktilitaet]]
+
+## Gebraucht von
+
+- [[opencivil.fundament.nachweise]]

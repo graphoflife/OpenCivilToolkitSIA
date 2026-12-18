@@ -326,6 +326,17 @@ SAETZE: Dict[str, str] = {
             " (cap. 9.2.10). In presenza di strati, SIA 267:2013, 8.4.4.1, ammette valori mediati "
             "con prudenza sugli strati interessati [Bruch:dal]."),
     "drainiert": "drenato",
+    "Ausmitte, bezogen auf den Kern": "[Ausmitte:Sg] riferita [Querschnittskern:al]",
+    "Bezogene Ausmitte": "[Ausmitte:Sg] relativa",
+    "Die Fuge klafft höchstens bis zur Achse":
+        "Il giunto alla base si apre al massimo fino [Achse:al]",
+    "Die Resultierende liegt im Kern": "La risultante sta [Querschnittskern:nel]",
+    "Grenzausmitte: die doppelte Kernweite":
+        "[Ausmitte:Sg] limite: il doppio del raggio [Querschnittskern:del]",
+    "Grenze nach (39)": "Limite secondo (39)",
+    "Kernweite": "Raggio [Querschnittskern:del]",
+    "Rand des Kerns": "[Rand:Sg] [Querschnittskern:del]",
+    "Wirksame Breite": "Larghezza efficace",
     (
         "Das Gelände fällt mit β = {beta:.1f}° steiler ab als φ'_k = {phi:.1f}°: der Erdwiderstand"
         " nach Coulomb verlangt β ≥ −φ'_k."):

@@ -1,5 +1,5 @@
 ---
-erzeugt: b7ae9b6c656b
+erzeugt: 57c0bad01d22
 art: modul
 tags: [modul]
 ---
@@ -321,6 +321,7 @@ Lagen einen Stahl traegt.
 
 ## Gebraucht von
 
+- [[opencivil.fundament.konstruktiv]]
 - [[opencivil.nachweis.qa_gebrauch]]
 - [[opencivil.nachweis.spannungsbegrenzung]]
 - [[opencivil.nachweis.spannungsgrenzen]]

@@ -1,5 +1,5 @@
 ---
-erzeugt: 302acc780ded
+erzeugt: 7d113b569d43
 art: modul
 tags: [modul]
 ---
@@ -226,6 +226,7 @@ Symbolen da, die Fassung mit Zahlen und Einheiten entsteht daraus.
 
 ## Gebraucht von
 
+- [[opencivil.fundament.biegung]]
 - [[opencivil.nachweis.richtungsnachweise]]
 - [[opencivil.projekt.aufbau.platte]]
 - [[opencivil.projekt.eintraege]]

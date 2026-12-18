@@ -136,6 +136,7 @@ WOERTER: Dict[str, Wort] = {
     "Schwinden": Wort("Schwinden", "Schwinden", "n"),
     "Grundschwingzeit": Wort("Grundschwingzeit", "Grundschwingzeiten", "f"),
     "Ausmitte": Wort("Ausmitte", "Ausmitten", "f"),
+    "Querschnittskern": Wort("Querschnittskern", "Querschnittskerne", "m"),
     "Ersatzimperfektion": Wort("Ersatzimperfektion", "Ersatzimperfektionen", "f"),
     "Gleichgewicht": Wort("Gleichgewicht", "Gleichgewichte", "n"),
     "Erddruck": Wort("Erddruck", "Erddrücke", "m"),

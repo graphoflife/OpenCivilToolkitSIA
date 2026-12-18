@@ -328,6 +328,17 @@ SAETZE: Dict[str, str] = {
             "(chap. 9.2.10). En présence de couches, SIA 267:2013, 8.4.4.1, admet des valeurs "
             "moyennées avec prudence sur les couches que touche [Bruch:le]."),
     "drainiert": "drainé",
+    "Ausmitte, bezogen auf den Kern": "[Ausmitte:Sg] rapportée [Querschnittskern:au]",
+    "Bezogene Ausmitte": "[Ausmitte:Sg] relative",
+    "Die Fuge klafft höchstens bis zur Achse":
+        "Le joint de la base s’ouvre au plus jusqu’à [Achse:le]",
+    "Die Resultierende liegt im Kern": "La résultante se trouve dans [Querschnittskern:le]",
+    "Grenzausmitte: die doppelte Kernweite":
+        "[Ausmitte:Sg] limite : le double du rayon [Querschnittskern:du]",
+    "Grenze nach (39)": "Limite selon (39)",
+    "Kernweite": "Rayon [Querschnittskern:du]",
+    "Rand des Kerns": "[Rand:Sg] [Querschnittskern:du]",
+    "Wirksame Breite": "Largeur efficace",
     (
         "Das Gelände fällt mit β = {beta:.1f}° steiler ab als φ'_k = {phi:.1f}°: der Erdwiderstand"
         " nach Coulomb verlangt β ≥ −φ'_k."):
