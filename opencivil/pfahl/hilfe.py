@@ -83,7 +83,7 @@ HILFE: Dict[str, dict] = {
     "grundwasser": {
         "zeilen": [
             ["t_w", T("ab Oberkante Terrain bis zum höchsten Grundwasserspiegel; darunter zählt "
-                      "in den Schichten γ − γ_w")],
+                      "in den Schichten γ_g − γ_w")],
             [T("Wasser"), T("eine Flüssigkeit aus den Materialien; γ_w ist ihre Raumlast, beim "
                          "Wasser {_wasser}", _wasser=_wasser())],
         ],
@@ -141,7 +141,10 @@ HILFE: Dict[str, dict] = {
     "schichten": {
         "zeilen": [
             [T("Folge"), T("vom Terrain an nach unten; unter dem Fuss muss noch Boden sein")],
-            ["γ", T("eine Raumlast über und unter dem Wasser; darunter zählt γ − γ_w")],
+            [T("Boden"), T("je Schicht ein Boden aus den Materialien: seine Raumlasten, seine "
+                           "Festigkeit und sein Steifemodul gelten für die Schicht")],
+            ["γ, γ_g", T("die Raumlasten des Bodens über und unter dem Wasser; darunter zählt "
+                         "γ_g − γ_w")],
             ["drainiert", T("q_s,k = K·σ'_v·tan δ, mit δ = k_δ·φ'_k; rau δ ≈ φ'_k, K an einem "
                             "Bohrpfahl höchstens etwa K₀ = 1 − sin φ'_k ({buch.KAP_MANTEL})",
                             buch=buch)],
@@ -149,7 +152,7 @@ HILFE: Dict[str, dict] = {
                               kapitel=buch.KAP_MANTEL)],
             ["eingegeben", T("q_s,k, etwa aus dem geotechnischen Bericht; eine Schicht, die nicht"
                              " trägt, mit null – sie hat dann auch längs keine Feder")],
-            ["E_s,k", T("Verformungsmodul: am Mantel die Feder {knapp_buch_cassan_mantel}·E_s,k, "
+            ["E_s,k", T("Steifemodul: am Mantel die Feder {knapp_buch_cassan_mantel}·E_s,k, "
                         "am Fuss {knapp_buch_cassan_fuss}·E_s,k (Cassan, {buch.KAP_FEDERN}), quer"
                         " k_s = E_s,k/D (SIA 267:2013, 9.5.4.5, (53)); in der Tragsicherheit "
                         "E_s,k/{GAMMA_E:.1f} ({GAMMA_E_REFERENZ})",

@@ -12,9 +12,9 @@ SAETZE: Dict[str, str] = {
     "Aussendurchmesser des Rohrs": "Outer diameter of the [Rohr:sg]",
     "Bemessungswert": "[Bemessungswert:Sg]",
     "Berechnung": "[Berechnung:Sg]",
-    "Bettungskraft am Pfahl": "Soil reaction on the [Pfahl:sg]",
+    "Bettungskraft am Pfahl": "[Boden:Sg] reaction on the [Pfahl:sg]",
     "Bettungskraft dort, aus den Verläufen mit E_s,d":
-        "Soil reaction there, from the profiles with E_s,d",
+        "[Boden:Sg] reaction there, from the profiles with E_s,d",
     "Biegewiderstand dort": "[Biegewiderstand:Sg] there",
     "Biegung im Pfahl": "[Biegung:Sg] in the [Pfahl:sg]",
     "Bohrpfahl": "[Bohrpfahl:Sg]",
@@ -63,9 +63,9 @@ SAETZE: Dict[str, str] = {
         "Bettung und Widerstand müssen über die Tiefe zusammenpassen (SIA 267:2013, 9.5.4.5) – "
         "etwa mit einer grösseren Abminderung t_red nahe dem Terrain."):
         (
-            "The soil yields here: the elastic [Berechnung:sg] underestimates [Verschiebung:sg] "
+            "The [Boden:sg] yields here: the elastic [Berechnung:sg] underestimates [Verschiebung:sg] "
             "and [Moment:sg]. [Bettung:Sg] and [Widerstand:sg] must be consistent over the depth "
-            "(SIA 267:2013, 9.5.4.5) – for instance with a larger reduction t_red near the soil "
+            "(SIA 267:2013, 9.5.4.5) – for instance with a larger reduction t_red near the [Boden:sg] "
             "surface."),
     "Der Fuss trägt nicht, nur der Mantel": "The toe does not carry, only the shaft",
     "Der Kopf dreht sich frei; ein Moment am Kopf ist eine Einwirkung":
@@ -134,7 +134,7 @@ SAETZE: Dict[str, str] = {
     "Erddruckbeiwert": "[Erddruck:Sg] coefficient",
     "Erdwiderstand": "[Erdwiderstand:Sg]",
     "Erdwiderstand dort, Bemessungswert": "[Erdwiderstand:Sg] there, [Bemessungswert:sg]",
-    "Erfüllungsgrad Bettungskraft": "[Erfüllungsgrad:Sg], soil reaction",
+    "Erfüllungsgrad Bettungskraft": "[Erfüllungsgrad:Sg], [Boden:sg] reaction",
     "Erfüllungsgrad Biegung im Pfahl": "[Erfüllungsgrad:Sg], [Biegung:sg] in the [Pfahl:sg]",
     "Erfüllungsgrad Querkraft im Pfahl": "[Erfüllungsgrad:Sg], [Querkraft:sg] in the [Pfahl:sg]",
     "Erfüllungsgrad {self.WORT}": "[Erfüllungsgrad:Sg] {self.WORT}",
@@ -146,7 +146,6 @@ SAETZE: Dict[str, str] = {
         (
             "Only the steel element carries, after [Abrostung:sg]; the [Mörtel:sg] does not count "
             "– by default, not looked up, as for the internal [Widerstand:sg]."),
-    "Festigkeit": "Strength",
     "Folge": "Sequence",
     "Fuss": "Toe",
     "Ganghöhe der Wendel": "Pitch of the spiral",
@@ -162,7 +161,7 @@ SAETZE: Dict[str, str] = {
         "sich undrainiert σ_v vorne und hinten auf, und p_E,k wächst nicht ohne Grenze mit der "
         "Tiefe."):
         (
-            "At the back, the soil follows with active pressure where e_a is positive, otherwise a"
+            "At the back, the [Boden:sg] follows with active pressure where e_a is positive, otherwise a"
             " gap opens; both pressures act on {knapp_buch_breite_schmal} · D – by default, not "
             "looked up. The book gives this width for the passive pressure in front of a narrow "
             "[Träger:sg]. Thus, undrained, σ_v cancels out between front and back, and p_E,k does "
@@ -179,7 +178,7 @@ SAETZE: Dict[str, str] = {
         "267:2013, 9.5.1.1)."):
         (
             "[Knicken:Sg] is not verified. A slender [Pfahl:sg] that is not, or only weakly, "
-            "embedded laterally – in very soft soil, free above the soil surface –, can buckle "
+            "embedded laterally – in very soft [Boden:sg], free above the [Boden:sg] surface –, can buckle "
             "(SIA 267:2013, 9.5.1.1)."),
     "Kopf": "Head",
     "Kopplung am Kopf": "Coupling at the head",
@@ -267,8 +266,6 @@ SAETZE: Dict[str, str] = {
         (
             "R_a,k comes from a test: the toe is included with its spring – by default, not looked"
             " up."),
-    "Raumlast": "[Raumlast:Sg]",
-    "Raumlast der #": "[Raumlast:Sg] of #",
     "Rohr": "[Rohr:Sg]",
     (
         "Schicht {i}: K = {K:.2f} liegt über K_0 ≈ 1 − sin φ'_k = {K_0:.2f} "
@@ -293,9 +290,9 @@ SAETZE: Dict[str, str] = {
     "Steifigkeit": "[Steifigkeit:Sg]",
     "Tiefe des Grundwassers": "Depth of [Grundwasser:sg]",
     "Tiefe des Kopfs": "Depth of the head",
-    "Tiefe des Pfahlkopfs unter Terrain": "Depth of the [Pfahl:sg] head below the soil surface",
+    "Tiefe des Pfahlkopfs unter Terrain": "Depth of the [Pfahl:sg] head below the [Boden:sg] surface",
     "Tiefe unter Terrain, bis zu der die Bettung quer von null an wächst":
-        "Depth below the soil surface down to which the lateral [Bettung:sg] grows from zero",
+        "Depth below the [Boden:sg] surface down to which the lateral [Bettung:sg] grows from zero",
     "Tiefen": "Depths",
     "Umrechnungsfaktor": "Conversion factor",
     "Umrechnungsfaktor des inneren Widerstands":
@@ -336,16 +333,6 @@ SAETZE: Dict[str, str] = {
             "of the [Pfahl:sg], which is not included in the [Einwirkung:sg] either – by default, "
             "not looked up."),
     "V im Pfahl": "V in the [Pfahl:sg]",
-    "Verformungsmodul": "[Verformung:Sg] modulus",
-    (
-        "Verformungsmodul: am Mantel die Feder {knapp_buch_cassan_mantel}·E_s,k, am Fuss "
-        "{knapp_buch_cassan_fuss}·E_s,k (Cassan, {buch.KAP_FEDERN}), quer k_s = E_s,k/D (SIA "
-        "267:2013, 9.5.4.5, (53)); in der Tragsicherheit E_s,k/{GAMMA_E:.1f} ({GAMMA_E_REFERENZ})"):
-        (
-            "[Verformung:Sg] modulus: on the shaft the spring {knapp_buch_cassan_mantel}·E_s,k, at"
-            " the toe {knapp_buch_cassan_fuss}·E_s,k (Cassan, {buch.KAP_FEDERN}), lateral k_s = "
-            "E_s,k/D (SIA 267:2013, 9.5.4.5, (53)); for [Tragsicherheit:sg] E_s,k/{GAMMA_E:.1f} "
-            "({GAMMA_E_REFERENZ})"),
     "Verpresskörper": "Grout body",
     "Vollstab": "Solid bar",
     "Wanddicke des Rohrs": "[Wand:Sg] thickness of the [Rohr:sg]",
@@ -360,9 +347,9 @@ SAETZE: Dict[str, str] = {
         "Terrain bis zum vollen Wert in t_red – nach Vorgabe, nicht nachgeschlagen. An der "
         "Oberfläche stützt der Boden nicht ({buch.KAP_QUER})."):
         (
-            "The [Norm:sg] does not say how the [Bettung:sg] decreases near the soil surface; here"
-            " linear from zero at the soil surface to the full value at t_red – by default, not "
-            "looked up. At the surface, the soil does not hold the [Pfahl:sg] ({buch.KAP_QUER})."),
+            "The [Norm:sg] does not say how the [Bettung:sg] decreases near the [Boden:sg] surface; here"
+            " linear from zero at the [Boden:sg] surface to the full value at t_red – by default, not "
+            "looked up. At the surface, the [Boden:sg] does not hold the [Pfahl:sg] ({buch.KAP_QUER})."),
     "Z/w am Kopf, mit E_s,k; nur der Mantel": "Z/w at the head, with E_s,k; shaft only",
     "Z_Ed = −N_Ed ≤ R_a,d,Z (nur der Mantel) und ≤ R_i,d,Z (nur der Stahl)":
         "Z_Ed = −N_Ed ≤ R_a,d,Z (shaft only) and ≤ R_i,d,Z (steel only)",
@@ -372,16 +359,10 @@ SAETZE: Dict[str, str] = {
     "Zuschlag für die Korrosion statt weiteren Schutzes":
         "Allowance for corrosion instead of further protection",
     (
-        "ab Oberkante Terrain bis zum höchsten Grundwasserspiegel; darunter zählt in den Schichten"
-        " γ − γ_w"):
-        (
-            "from the soil surface down to the highest [Grundwasserspiegel:sg]; below it, γ − γ_w "
-            "counts in the layers"),
-    (
         "ab Oberkante Terrain nach unten: der Kopf in t_K, der Fuss in t_K + L, das Grundwasser in"
         " t_w"):
         (
-            "from the soil surface downwards: the head at t_K, the toe at t_K + L, the "
+            "from the [Boden:sg] surface downwards: the head at t_K, the toe at t_K + L, the "
             "[Grundwasser:sg] at t_w"),
     "am Bohrpfahl etwa 0.6 in weichem, 0.9 in steifem Ton":
         "on [Bohrpfahl:a] about 0.6 in soft, 0.9 in stiff clay",
@@ -389,7 +370,7 @@ SAETZE: Dict[str, str] = {
         "on [Bohrpfahl:a] at most about K₀ = 1 − sin φ'_k",
     "an ihm tragen Mantel und Fuss": "shaft and toe carry on it",
     "aus der Grundlage": "from the basis",
-    "darüber trägt der Boden nur als Auflast": "above it, the soil acts only as [Auflast:a]",
+    "darüber trägt der Boden nur als Auflast": "above it, the [Boden:sg] acts only as [Auflast:a]",
     "der Grenzwert {fuer}": "the limit {fuer}",
     "der kleinste gemessene Wert": "the smallest measured value",
     "die grösste längs des Pfahls; in der Regel höchstens 0.40 m, am Kopf 0.10 bis 0.15 m":
@@ -405,8 +386,6 @@ SAETZE: Dict[str, str] = {
     "dynamischer Versuch": "dynamic test",
     "eine Flüssigkeit aus den Materialien; γ_w ist ihre Raumlast, beim Wasser {_wasser}":
         "[Flüssigkeit:a] from the [Material:pl]; γ_w is its [Raumlast:sg], for water {_wasser}",
-    "eine Raumlast über und unter dem Wasser; darunter zählt γ − γ_w":
-        "[Raumlast:a] above and below the water; below, γ − γ_w counts",
     "es trägt nur das Tragglied aus Stahl, aussen um die Abrostung Δt verkleinert":
         "only the steel element carries, reduced on the outside by the [Abrostung:sg] Δt",
     (
@@ -435,7 +414,7 @@ SAETZE: Dict[str, str] = {
         "in keiner Tiefe darf die Bettungskraft der Verläufe den Erdwiderstand p_E,d = "
         "η_a,tr·p_E,k/{GAMMA_M_QUER:.1f} übersteigen (SIA 267:2013, 9.5.4.5)"):
         (
-            "at no depth may the soil reaction from the profiles exceed the [Erdwiderstand:sg] "
+            "at no depth may the [Boden:sg] reaction from the profiles exceed the [Erdwiderstand:sg] "
             "p_E,d = η_a,tr·p_E,k/{GAMMA_M_QUER:.1f} (SIA 267:2013, 9.5.4.5)"),
     "innerer Widerstand": "internal [Widerstand:sg]",
     "q_b,k eingegeben, etwa aus dem geotechnischen Bericht":
@@ -454,9 +433,7 @@ SAETZE: Dict[str, str] = {
     "verrohrt aussen an der Verrohrung, unverrohrt der des Bohrwerkzeugs":
         "cased, at the outside of the casing; uncased, that of the drilling tool",
     "vom Terrain an nach unten; unter dem Fuss muss noch Boden sein":
-        "from the soil surface downwards; there must still be soil below the toe",
-    "zählt am Fuss und im Erdwiderstand quer":
-        "counts at the toe and in the lateral [Erdwiderstand:sg]",
+        "from the [Boden:sg] surface downwards; there must still be [Boden:sg] below the toe",
     (
         "{GAMMA_M_QUER:.1f}, der kleinste Wert der Norm ({GAMMA_M_QUER_REFERENZ}) – fest, keine "
         "Eingabe"):
@@ -477,8 +454,8 @@ SAETZE: Dict[str, str] = {
         "|H_Ed| ≤ R_tr,d, dazu in jeder Tiefe die Bettungskraft ≤ p_E,d; ein Moment ohne Querkraft"
         " prüft nur die Bettungskraft"):
         (
-            "|H_Ed| ≤ R_tr,d, plus at every depth the soil reaction ≤ p_E,d; a [Moment:sg] without"
-            " [Querkraft:sg] checks only the soil reaction"),
+            "|H_Ed| ≤ R_tr,d, plus at every depth the [Boden:sg] reaction ≤ p_E,d; a [Moment:sg] without"
+            " [Querkraft:sg] checks only the [Boden:sg] reaction"),
     "Äusserer Pfahlwiderstand": "External [Widerstand:sg] of the [Pfahl:sg]",
     "Äusserer Pfahlwiderstand quer": "Lateral external [Widerstand:sg] of the [Pfahl:sg]",
     "Äusserer Widerstand": "External [Widerstand:sg]",
@@ -512,7 +489,7 @@ SAETZE: Dict[str, str] = {
         "gegen den Erdwiderstand – beides nach Vorgabe, nicht nachgeschlagen."):
         (
             "γ_M,a = {knapp_gamma_m_quer} is, laterally, as a rule the smallest value; the "
-            "[Norm:sg] wants the [Bemessungswert:sg] determined case by case. The soil reaction is"
+            "[Norm:sg] wants the [Bemessungswert:sg] determined case by case. The [Boden:sg] reaction is"
             " compared with the [Erdwiderstand:sg] using the same factors – both by default, not "
             "looked up."),
     "η_a ist der Grenzwert der Grundlage.": "η_a is the limit of the basis.",
@@ -539,8 +516,8 @@ SAETZE: Dict[str, str] = {
         "als Auflast."):
         (
             "The shaft extends from the head at {fest_oben} m to the toe at {fest_unten} m below "
-            "the soil surface; one segment per layer, divided at the [Grundwasserspiegel:sg]. "
-            "Above the head the soil acts only as [Auflast:a]."),
+            "the [Boden:sg] surface; one segment per layer, divided at the [Grundwasserspiegel:sg]. "
+            "Above the head the [Boden:sg] acts only as [Auflast:a]."),
     "Erddruckbeiwert am Mantel in der #": "[Erddruck:Sg] coefficient at the shaft in #",
     (
         "Erdwiderstand p_E,k: vorne passiv, hinten aktiv, nach Rankine ohne Reibung am Pfahl – "
@@ -572,12 +549,11 @@ SAETZE: Dict[str, str] = {
             " at the same depth, the [Querkraft:sg] in the [Beton:sg] with the spiral or in the "
             "steel element. η_i reduces both [Widerstand:pl], as in the longitudinal direction."),
     "Reibungswinkel Pfahl–Boden in der #, als Teil von φ'_k":
-        "[Pfahl:Sg]–soil friction angle in #, as a fraction of φ'_k",
+        "[Pfahl:Sg]–[Boden:sg] friction angle in #, as a fraction of φ'_k",
     "Reibungswinkel der #, charakteristisch": "[Reibungswinkel:Sg] of #, characteristic",
     "Setzung des Kopfs unter 1 MN {was}": "[Setzung:Sg] of the head under 1 MN {was}",
     "Undrainierte Scherfestigkeit der #, charakteristisch":
         "Undrained [Scherfestigkeit:sg] of #, characteristic",
-    "Verformungsmodul der #, charakteristisch": "[Verformung:Sg] modulus of #, characteristic",
     (
         "Widerstand quer: der kleinste Bruch – der ganze Pfahl gedreht oder verschoben, oder ein "
         "Gelenk, wo das Moment den Biegewiderstand erreicht (SIA 267:2013, 9.4.4.2.2); der "
@@ -596,14 +572,14 @@ SAETZE: Dict[str, str] = {
         "bis in diese Tiefe unter Terrain wächst die Bettung quer linear von null an – die Norm "
         "verlangt nur, sie nahe der Oberfläche abzumindern (SIA 267:2013, 9.5.4.5)"):
         (
-            "down to this depth below the soil surface the lateral [Bettung:sg] grows linearly "
+            "down to this depth below the [Boden:sg] surface the lateral [Bettung:sg] grows linearly "
             "from zero – the [Norm:sg] only requires it to be reduced near the surface (SIA "
             "267:2013, 9.5.4.5)"),
     (
         "mindestens 60 mm verrohrt, 60 mm unverrohrt in Fels oder hartem Boden, 75 mm unverrohrt "
         "in weichem Boden (SIA 267:2013, 9.6.3.2.6)"):
         (
-            "at least 60 mm cased, 60 mm uncased in rock or hard soil, 75 mm uncased in soft soil "
+            "at least 60 mm cased, 60 mm uncased in rock or hard [Boden:sg], 75 mm uncased in soft [Boden:sg] "
             "(SIA 267:2013, 9.6.3.2.6)"),
     (
         "q_s,k, etwa aus dem geotechnischen Bericht; eine Schicht, die nicht trägt, mit null – sie"
@@ -634,9 +610,9 @@ SAETZE: Dict[str, str] = {
     "Bemessungswert auf Druck": "[Bemessungswert:Sg] in compression",
     "Bemessungswert auf Zug": "[Bemessungswert:Sg] in tension",
     "Bettung quer nahe dem Terrain abgemindert, z ab Terrain":
-        "Lateral [Bettung:sg] reduced near the soil surface, z from the soil surface",
+        "Lateral [Bettung:sg] reduced near the [Boden:sg] surface, z from the [Boden:sg] surface",
     "Bettung quer, je Meter Pfahl": "Lateral [Bettung:sg], per metre of [Pfahl:sg]",
-    "Bettungskraft gegen Erdwiderstand": "Soil reaction against [Erdwiderstand:sg]",
+    "Bettungskraft gegen Erdwiderstand": "[Boden:Sg] reaction against [Erdwiderstand:sg]",
     "Biegesteifigkeit des Pfahls": "[Biegesteifigkeit:Sg] of the [Pfahl:sg]",
     (
         "Biegewiderstand an Stützstellen der Normalkraft, dazwischen linear: er ist in N konkav, "
@@ -676,7 +652,7 @@ SAETZE: Dict[str, str] = {
         "Der Fuss steht in {tiefe} m unter Terrain in Schicht {nummer}, {schicht.name}; sie reicht"
         " noch {rest} m tiefer."):
         (
-            "The toe stands {tiefe} m below the soil surface in layer {nummer}, {schicht.name}; it"
+            "The toe stands {tiefe} m below the [Boden:sg] surface in layer {nummer}, {schicht.name}; it"
             " extends a further {rest} m down."),
     "Der Fuss trägt nicht: er hat keine Feder.": "The toe does not carry: it has no spring.",
     "Der Fuss trägt nicht: nur der Mantel.": "The toe does not carry: only the shaft.",
@@ -689,13 +665,13 @@ SAETZE: Dict[str, str] = {
         "aus einem statischen Versuch am meisten –, der Widerstandsbeiwert γ_M,a deckt die "
         "Streuung des Bodens und der Ausführung."):
         (
-            "The [Pfahl:sg] transfers its [Last:sg] to the soil through the shaft and the toe. "
+            "The [Pfahl:sg] transfers its [Last:sg] to the [Boden:sg] through the shaft and the toe. "
             "Along the shaft it rubs against every layer it passes through; at the toe it presses "
             "on the layer in which it stands. The sum is the characteristic external "
             "[Widerstand:sg]. In tension, only the shaft carries. The [Bemessungswert:sg] follows "
             "with two factors of the [Norm:sg]: the conversion factor η_a states how reliably the "
             "[Widerstand:sg] is determined – least from [Berechnung:a], most from a static test –,"
-            " the [Widerstandsbeiwert:sg] γ_M,a covers the scatter of the soil and of the "
+            " the [Widerstandsbeiwert:sg] γ_M,a covers the scatter of the [Boden:sg] and of the "
             "execution."),
     "Der Pfahl ist nicht gehalten: keine Bettung und keine Feder am Fuss.":
         "The [Pfahl:sg] is not restrained: no [Bettung:sg] and no spring at the toe.",
@@ -708,14 +684,14 @@ SAETZE: Dict[str, str] = {
         "charakteristischen Modul. Für die Schnittkräfte rechnet die Norm mit einem kleineren: in "
         "weicherem Boden weicht der Pfahl weiter aus und biegt sich stärker."):
         (
-            "The [Pfahl:sg] stands in the soil like [Stab:a] on springs. Axially it is held by the"
+            "The [Pfahl:sg] stands in the [Boden:sg] like [Stab:a] on springs. Axially it is held by the"
             " friction on the shaft and the pressure at the toe; laterally it presses against the "
-            "soil beside it. How stiff the springs are follows from the [Verformung:sg] modulus of"
+            "[Boden:sg] beside it. How stiff the springs are follows from the [Verformung:sg] modulus of"
             " the layers: at the shaft and the toe according to Cassan, laterally according to the"
             " [Norm:sg]. The springs at the head – how far it settles, moves and rotates under "
             "[Last:a] – are needed by the model of the [Tragwerk:sg] above; they apply with the "
             "characteristic modulus. For the [Schnittgrösse:pl] the [Norm:sg] uses a smaller one: "
-            "in softer soil the [Pfahl:sg] gives way further and bends more."),
+            "in softer [Boden:sg] the [Pfahl:sg] gives way further and bends more."),
     (
         "Der Pfahl trägt die Querkraft wie der Steg eines Balkens: schräge Druckdiagonalen im "
         "Beton, die Wendel als Zugglied, die Längsstäbe als Gurt."):
@@ -763,7 +739,7 @@ SAETZE: Dict[str, str] = {
         "Erdwiderstand am Pfahl, charakteristisch, z ab Terrain – geteilt an den Schichten, am "
         "Wasser und wo e_a null wird"):
         (
-            "[Erdwiderstand:Sg] on the [Pfahl:sg], characteristic, z from the soil surface – "
+            "[Erdwiderstand:Sg] on the [Pfahl:sg], characteristic, z from the [Boden:sg] surface – "
             "divided at the layers, at the water and where e_a becomes zero"),
     "Erdwiderstand dort, charakteristisch": "[Erdwiderstand:Sg] there, characteristic",
     "Erdwiderstand je Meter Pfahl: vor dem schmalen Pfahl auf der dreifachen Breite":
@@ -828,7 +804,7 @@ SAETZE: Dict[str, str] = {
         " s_h liegen dort, wo H am kleinsten wird, gesucht auf Knoten höchstens 1 cm auseinander; "
         "unter einem Gelenk steht der Pfahl still. Der kleinste Bruch ist R_tr,k."):
         (
-            "For each mechanism, the [Last:sg] does the same work that the soil and the "
+            "For each mechanism, the [Last:sg] does the same work that the [Boden:sg] and the "
             "[Gelenk:pl] dissipate. s_r and s_h lie where H becomes smallest, searched on "
             "[Knoten:pl] at most 1 cm apart; below [Gelenk:a] the [Pfahl:sg] stands still. The "
             "smallest [Bruch:sg] is R_tr,k."),
@@ -875,7 +851,7 @@ SAETZE: Dict[str, str] = {
     "Ohne Querkraft am Kopf kein Widerstand quer: das Moment allein prüft nur die Bettungskraft.":
         (
             "Without [Querkraft:a] at the head, no lateral [Widerstand:sg]: the [Moment:sg] alone "
-            "checks only the soil reaction."),
+            "checks only the [Boden:sg] reaction."),
     "Pfahlsteifigkeit": "[Pfahl:Sg] [Steifigkeit:sg]",
     (
         "Quer zur Achse hält den Pfahl der Boden neben ihm. Gibt der Boden nach, dreht oder "
@@ -885,15 +861,15 @@ SAETZE: Dict[str, str] = {
         "Dazu darf der Pfahl den Boden nirgends stärker drücken, als dieser hält: die "
         "Bettungskraft aus der Steifigkeit gegen den Erdwiderstand, in jeder Tiefe."):
         (
-            "Transverse to its [Achse:sg], the [Pfahl:sg] is held by the soil beside it. If the "
-            "soil gives way, the whole [Pfahl:sg] rotates or moves, or it kinks at [Gelenk:a] "
+            "Transverse to its [Achse:sg], the [Pfahl:sg] is held by the [Boden:sg] beside it. If the "
+            "[Boden:sg] gives way, the whole [Pfahl:sg] rotates or moves, or it kinks at [Gelenk:a] "
             "where the [Moment:sg] becomes as large as it can carry. The [Querkraft:sg] at which "
             "this happens first is the characteristic lateral [Widerstand:sg]; the "
             "[Bemessungswert:sg] follows as for the axial case with η_a and γ_M,a. In addition, "
-            "the [Pfahl:sg] must nowhere press the soil harder than it can hold: the soil reaction"
+            "the [Pfahl:sg] must nowhere press the [Boden:sg] harder than it can hold: the [Boden:sg] reaction"
             " from the [Steifigkeit:sg] against the [Erdwiderstand:sg], at every depth."),
     "Quer: am Kopf und die grössten Werte über die Tiefe, z ab Terrain":
-        "Lateral: at the head and the largest values over the depth, z from the soil surface",
+        "Lateral: at the head and the largest values over the depth, z from the [Boden:sg] surface",
     "Querkraft am Kopf, als Betrag": "[Querkraft:Sg] at the head, absolute value",
     "Querkraft gegen Querkraftwiderstand": "[Querkraft:Sg] against [Querkraftwiderstand:sg]",
     "Querkraft gegen Widerstand quer": "[Querkraft:Sg] against lateral [Widerstand:sg]",
@@ -936,15 +912,15 @@ SAETZE: Dict[str, str] = {
     "Tiefe des Fusses": "Depth of the toe",
     "Tiefe unter Terrain, wo das Moment dem Biegewiderstand am nächsten kommt":
         (
-            "Depth below the soil surface where the [Moment:sg] comes closest to the "
+            "Depth below the [Boden:sg] surface where the [Moment:sg] comes closest to the "
             "[Biegewiderstand:sg]"),
     "Tiefe unter Terrain, wo die Bettungskraft dem Erdwiderstand am nächsten kommt":
         (
-            "Depth below the soil surface where the soil reaction comes closest to the "
+            "Depth below the [Boden:sg] surface where the [Boden:sg] reaction comes closest to the "
             "[Erdwiderstand:sg]"),
     "Tiefe unter Terrain, wo die Querkraft dem Widerstand am nächsten kommt":
         (
-            "Depth below the soil surface where the [Querkraft:sg] comes closest to the "
+            "Depth below the [Boden:sg] surface where the [Querkraft:sg] comes closest to the "
             "[Widerstand:sg]"),
     "Tragfähigkeitsfaktor undrainiert, abgelesen nach L/D, höchstens 9":
         "Undrained [Tragfähigkeitsfaktor:sg], read from L/D, at most 9",
@@ -970,8 +946,6 @@ SAETZE: Dict[str, str] = {
     "Wirksame Schubfläche des runden Tragglieds":
         "Effective [Schub:sg] area of the round steel element",
     "Wirksame Spannung am Fuss": "Effective [Spannung:sg] at the toe",
-    "Wirksame Spannung aus dem Gewicht des Bodens darüber":
-        "Effective [Spannung:sg] from the weight of the soil above",
     (
         "h/D = {h_d:.2f} liegt ausserhalb von Bild 12.4 ({von:g} bis {bis:g}): X gilt am Rand, zu "
         "gross."):
@@ -1003,7 +977,7 @@ SAETZE: Dict[str, str] = {
         "Örtliches Abscheren: bis der Boden am Fuss ganz bricht, müsste sich der Pfahl stark "
         "setzen. Darum zählen nur 2/3 von φ'_k und c'_k ({kap})."):
         (
-            "Local [Schub:sg]: before the soil at the toe fails completely, the [Pfahl:sg] would "
+            "Local [Schub:sg]: before the [Boden:sg] at the toe fails completely, the [Pfahl:sg] would "
             "have to settle considerably. Therefore only 2/3 of φ'_k and c'_k count ({kap})."),
     (
         "Der Pfahl selbst muss die Kraft tragen, die er an den Boden abgibt. Sein Querschnitt "
@@ -1013,11 +987,11 @@ SAETZE: Dict[str, str] = {
         "Herstellung im Boden dem Querschnitt antun kann, ohne dass man es sieht: Fehlstellen im "
         "Beton, verschobene Bewehrung."):
         (
-            "The [Pfahl:sg] itself must carry the force it transfers to the soil. Its "
+            "The [Pfahl:sg] itself must carry the force it transfers to the [Boden:sg]. Its "
             "[Querschnitt:sg] carries it according to SIA 262: fully compressed or fully "
             "elongated, each [Werkstoff:sg] with its law and up to its limit. Under full "
             "compression, the [Beton:sg] may only be shortened to −ε_c1d, and the steel within it "
-            "no further. The conversion factor η_i covers what the installation in the soil can do"
+            "no further. The conversion factor η_i covers what the installation in the [Boden:sg] can do"
             " to the [Querschnitt:sg] without it being visible: defects in the [Beton:sg], "
             "displaced [Bewehrung:sg]."),
     "Der innere Widerstand quer braucht eine Kombination, die den Pfahl quer belastet.":
@@ -1034,12 +1008,6 @@ SAETZE: Dict[str, str] = {
         "No combination acts laterally on the [Pfahl:sg].",
     "Kopplung: das Moment am eingespannten Kopf je Verschiebung":
         "Coupling: the [Moment:sg] at the fixed head per [Verschiebung:sg]",
-    (
-        "für die Federn: am Mantel {knapp_buch_cassan_mantel}·E, am Fuss "
-        "{knapp_buch_cassan_fuss}·E (Cassan, Kap. 12.8), quer E/D (SIA 267:2013, (53))"):
-        (
-            "for the springs: on the shaft {knapp_buch_cassan_mantel}·E, at the toe "
-            "{knapp_buch_cassan_fuss}·E (Cassan, ch. 12.8), lateral E/D (SIA 267:2013, (53))"),
     "q_b,k aus der Schicht am Fuss (Kap. 12.5)": "q_b,k from the layer at the toe (ch. 12.5)",
     "Örtliches Abscheren: 2/3 von φ'_k und c'_k (Kap. 9.2.7, 12.5)":
         "Local [Schub:sg]: 2/3 of φ'_k and c'_k (ch. 9.2.7, 12.5)",
@@ -1051,4 +1019,36 @@ SAETZE: Dict[str, str] = {
     "rau etwa 1": "rough about 1",
     "γ_M,a quer": "γ_M,a transverse",
     "allgemein": "general",
+    "Raumlast der # unter dem Grundwasser": "[Raumlast:Sg] of # below the [Grundwasser:sg]",
+    "Raumlast der # über dem Grundwasser": "[Raumlast:Sg] of # above the [Grundwasser:sg]",
+    "Steifemodul der #, charakteristisch": "[Steifigkeit:Sg] modulus of #, characteristic",
+    (
+        "Steifemodul: am Mantel die Feder {knapp_buch_cassan_mantel}·E_s,k, am Fuss "
+        "{knapp_buch_cassan_fuss}·E_s,k (Cassan, {buch.KAP_FEDERN}), quer k_s = E_s,k/D (SIA "
+        "267:2013, 9.5.4.5, (53)); in der Tragsicherheit E_s,k/{GAMMA_E:.1f} ({GAMMA_E_REFERENZ})"):
+        (
+            "[Steifigkeit:Sg] modulus: on the shaft the spring {knapp_buch_cassan_mantel}·E_s,k, "
+            "at the toe {knapp_buch_cassan_fuss}·E_s,k (Cassan, {buch.KAP_FEDERN}), lateral k_s = "
+            "E_s,k/D (SIA 267:2013, 9.5.4.5, (53)); for [Tragsicherheit:sg] E_s,k/{GAMMA_E:.1f} "
+            "({GAMMA_E_REFERENZ})"),
+    (
+        "Wirksame Spannung aus dem Gewicht des Bodens darüber, je Schicht über dem Grundwasser mit"
+        " γ, darunter mit γ_g"):
+        (
+            "Effective [Spannung:sg] from the weight of the [Boden:sg] above, per layer with γ "
+            "above the [Grundwasser:sg] and with γ_g below it"),
+    (
+        "ab Oberkante Terrain bis zum höchsten Grundwasserspiegel; darunter zählt in den Schichten"
+        " γ_g − γ_w"):
+        (
+            "from the [Boden:sg] surface down to the highest [Grundwasserspiegel:sg]; below it, "
+            "γ_g − γ_w counts in the layers"),
+    "die Raumlasten des Bodens über und unter dem Wasser; darunter zählt γ_g − γ_w":
+        "the [Raumlast:pl] of the [Boden:sg] above and below the water; below, γ_g − γ_w counts",
+    (
+        "je Schicht ein Boden aus den Materialien: seine Raumlasten, seine Festigkeit und sein "
+        "Steifemodul gelten für die Schicht"):
+        (
+            "per layer [Boden:a] from the [Material:pl]: its [Raumlast:pl], its strength and its "
+            "[Steifigkeit:sg] modulus apply to the layer"),
 }

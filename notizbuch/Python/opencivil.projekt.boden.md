@@ -1,54 +1,82 @@
 ---
-erzeugt: 080cdc5dae21
+erzeugt: d20b7c746021
 art: modul
 tags: [modul]
 ---
 > [!abstract] opencivil/projekt/boden.py
-> womit ein Boden traegt, wie die Oberflaeche ihn beschreibt.
+> welcher Boden traegt und wie, wie die Oberflaeche es beschreibt.
 > Paket [[opencivil.projekt]] · [Quelltext](../../opencivil/projekt/boden.py)
 
 ## VERANTWORTUNG
 
-Die Festigkeit eines Bodens als Felder eines Eintrags ([[opencivil.projekt.boden#Festigkeitswerte|Festigkeitswerte]]):
-das Verhalten und je nachdem phi'_k und c'_k oder s_u,k – geerbt von der
-Schicht eines Pfahls, vom Boden unter einem Fundament und vom Boden einer
-Boeschung. Bis 2026-12-11 standen die vier Felder dreimal da, mit drei
-Beschriftungen: «φ'_k», «φ_k» und «Reibungswinkel φ'_k», «c'_k» und
-«Kohäsion c». Die Raumlast bleibt bei jeder App: ihre Vorgabe und was sie
-unter dem Wasser bedeutet, sind verschieden.
+Der Boden eines Eintrags oder einer Schicht als Felder ([[opencivil.projekt.boden#Bodenwahl|Bodenwahl]]):
+der Boden selbst, ein Material des Projekts ([[opencivil.material.boden]]),
+und das Verhalten, mit dem er traegt – geerbt vom Boden unter einem
+Fundament, von der Schicht eines Pfahls und vom Boden einer Boeschung. Die
+Schicht einer Setzung waehlt nur den Boden: sie traegt nicht, sie
+drueckt sich zusammen. Dazu «+ Schicht» der Setzung und des Pfahls
+([[opencivil.projekt.boden#MitSchichten|MitSchichten]]).
+
+Bis 2026-12-11 standen die Zahlen der Festigkeit dreimal da, mit drei
+Beschriftungen; bis 2026-12-18 hier einmal, als Felder jedes Eintrags –
+seither traegt sie der Boden, und hier bleibt die Wahl.
 
 ## Inhalt
 
-### Festigkeitswerte
+### Bodenwahl
 
 ```python
 @dataclass(kw_only=True)
-class Festigkeitswerte(Beschreibung)
+class Bodenwahl(Beschreibung)
 ```
 
-Womit der Boden traegt ([[opencivil.geotechnik.verhalten#Verhalten|Verhalten]]):
-drainiert mit phi'_k und c'_k, undrainiert mit s_u,k – die Felder des
-anderen Verhaltens stehen da und gehen nicht ein. Was einem Boden
-fehlt, damit er traegt, sagt
+Der Boden und womit er traegt ([[opencivil.geotechnik.verhalten#Verhalten|Verhalten]]):
+drainiert mit φ'_k und c'_k, undrainiert mit s_u,k – die Zahlen stehen
+am Boden. Was einem Boden fehlt, damit er so traegt, sagt
 [[opencivil.geotechnik.verhalten#fehlende_festigkeit|fehlende_festigkeit]]. Nur mit
-Namen anzugeben: sonst kaemen sie den Feldern der Erben in die Quere.
+Namen anzugeben: sonst kaemen die Felder denen der Erben in die Quere.
 
+- `boden: str = materialfeld('boden')` – Die Kennung des Bodens, eines Materials – bis 2026-12-18 standen hier seine Zahlen.
 - `verhalten: Verhalten = Verhalten.DRAINIERT`
-- `phi_k: float = bereich(30.0, heisst=T("Reibungswinkel φ'_k"), einheit=GRAD, ab=0.0, …` – Der effektive Reibungswinkel, charakteristisch, in Grad – drainiert.
-- `c_k: float = bereich(0.0, heisst=T("Kohäsion c'_k"), einheit=KPA, ab=0.0, zeichen=…` – Die effektive Kohaesion, charakteristisch, in kPa – drainiert.
-- `s_u: float = bereich(50.0, heisst=T('Scherfestigkeit s_u,k'), einheit=KPA, ab=0.0,…` – Die undrainierte Scherfestigkeit, charakteristisch, in kPa – undrainiert.
+
+### MitSchichten
+
+```python
+class MitSchichten
+```
+
+Ein Eintrag mit Schichten, die je einen Boden waehlen – Setzung und Pfahl:
+`schichten` ist ihre Liste, [[opencivil.projekt.boden#MitSchichten|SCHICHT]] die Klasse einer Schicht.
+
+- `SCHICHT: ClassVar[type]`
+- `schichten: List[Any]`
+
+#### MitSchichten.schicht_anlegen
+
+```python
+def schicht_anlegen(self, materialien: Iterable[Any]=(), sprache: str='de') -> Any
+```
+
+«+ Schicht»: unten angefuegt, mit dem ersten freien Namen in
+`sprache` – «Schicht 2» – und dem ersten Boden aus `materialien`
+([[opencivil.projekt.eintraege#Beschreibung.frisch|frisch]]). Bis
+2026-12-18 legte die Seite sie selbst an, aus der Vorlage des
+Katalogs: ohne Boden.
 
 
 ## Braucht
 
-- [[opencivil.core.einheiten]]
 - [[opencivil.core.sprache]]
 - [[opencivil.geotechnik.verhalten]]
 - [[opencivil.projekt.eintraege]]
-- [[opencivil.projekt.felder]]
+- [[opencivil.projekt.materialfelder]]
+- [[opencivil.projekt.namen]]
 
 ## Gebraucht von
 
+- [[opencivil.projekt.aufbau.boeschung]]
 - [[opencivil.projekt.boeschung]]
 - [[opencivil.projekt.grundbruch]]
 - [[opencivil.projekt.pfahl]]
+- [[opencivil.projekt.setzung]]
+- [[opencivil.web.dienst]]

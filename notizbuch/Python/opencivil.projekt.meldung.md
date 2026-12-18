@@ -1,5 +1,5 @@
 ---
-erzeugt: b235bab2225e
+erzeugt: 0fc6e1ce2826
 art: modul
 tags: [modul]
 ---
@@ -147,6 +147,16 @@ def ort(cls: type, roh: Any) -> Ort
 Wie ein Eintrag fuer sich in Meldungen heisst: «Platte 'Decke'», ohne
 Namen mit seiner Kennung, sonst nur seine Art.
 
+### benannter_ort
+
+```python
+def benannter_ort(bezeichnung: str, roh: Any) -> Ort
+```
+
+[[opencivil.projekt.meldung#ort|ort]] mit dem Wort der Art statt ihrer Klasse: «Grundbruch 'G1'» –
+fuer einen Uebergang der Datenfassung, der die rohe Datei liest und
+keine Klasse von heute nimmt.
+
 ### projekt_ort
 
 ```python
@@ -262,6 +272,7 @@ def _benannt(bezeichnung: str, name: Any, kennung: Any) -> Optional[str]
 - [[opencivil.projekt.aufbau.pfahl]]
 - [[opencivil.projekt.aufbau.platte]]
 - [[opencivil.projekt.aufbau.querschnittsanalyse]]
+- [[opencivil.projekt.aufbau.setzung]]
 - [[opencivil.projekt.balkensystem_analytisch]]
 - [[opencivil.projekt.baukasten]]
 - [[opencivil.projekt.beispielsammlung]]
@@ -283,5 +294,6 @@ def _benannt(bezeichnung: str, name: Any, kennung: Any) -> Optional[str]
 - [[opencivil.projekt.qa_elemente]]
 - [[opencivil.projekt.querschnittsanalyse]]
 - [[opencivil.projekt.staebe]]
+- [[opencivil.projekt.uebergang_boden]]
 - [[opencivil.web.dienst]]
 - [[opencivil.web.fachwerkdaten]]

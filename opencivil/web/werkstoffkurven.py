@@ -244,7 +244,7 @@ def _holzkurve(stoff: Baustoff, wert: Kennwert) -> Optional[dict]:
 #: Kennwerten einer Loesung: wo es eines gibt, ein Gesetz des Querschnitts.
 #: Beim Spannstahl sagt die Sorte, ob es Litzen gibt. Eine Fluessigkeit
 #: traegt nichts und hat keine; ein Mauerwerk auch nicht -- SIA 266:2015
-#: nennt fuer seine Nachweise keine Linie.
+#: nennt fuer seine Nachweise keine Linie --, ein Boden ebenso wenig.
 KURVEN: Dict[Baustoffart, Callable[[Baustoff, Kennwert], Optional[dict]]] = {
     Baustoffart.BETON: _betonkurve,
     Baustoffart.BETONSTAHL: partial(_knickkurve, titel=T("Betonstahl – bilineare Beziehung")),
@@ -255,4 +255,5 @@ KURVEN: Dict[Baustoffart, Callable[[Baustoff, Kennwert], Optional[dict]]] = {
                                      fliessen="ε_ypd"),
     Baustoffart.FLUESSIGKEIT: lambda stoff, wert: None,
     Baustoffart.MAUERWERK: lambda stoff, wert: None,
+    Baustoffart.BODEN: lambda stoff, wert: None,
 }

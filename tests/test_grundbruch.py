@@ -20,13 +20,14 @@ from opencivil.projekt import GrundbruchEintrag, Projekt, ProjektFehler
 from opencivil.projekt.lesen import inhalt_pruefen
 from opencivil.web import dienst
 from opencivil.web.katalogdaten import katalog
+from tests.boeden import grundbruch
 from tests.karten import block, saetze
 from tests.unfertig import meldung
 
 
 def feldgrund(**felder):
     """Was ein Feld des Grundbruchs zu diesen Zahlen sagt -- leer, wenn es sie nimmt."""
-    alt = probe().grundbruch("F").als_dict()
+    alt = grundbruch(probe(), "F").als_dict()
     antwort = dienst.bearbeite("eintrag_pruefen", {"liste": "grundbrueche", "alt": alt,
                                                    "neu": {**alt, **felder}})
     assert antwort.status == 200, antwort.daten
@@ -47,8 +48,8 @@ def rechnen(kombinationen=(("K", 1000.0, 0.0),), **felder):
     Buches.
     """
     p = probe()
-    g = p.grundbruch("F", **{"gamma_phi": 1.0, "gamma_c": 1.0, "gamma_cu": 1.0, "gamma_R": 1.0,
-                             **felder})
+    g = grundbruch(p, "F", **{"gamma_phi": 1.0, "gamma_c": 1.0, "gamma_cu": 1.0, "gamma_R": 1.0,
+                              **felder})
     for name, N, T in kombinationen:
         g.kombination(name, N_Ed=N, T_Ed=T)
     aufbau = p.aufbauen()
@@ -265,7 +266,7 @@ class TestDasWasser(unittest.TestCase):
         p = Projekt(name="Probe")
         sole = p.eigene_fluessigkeit()
         sole.abweichungen["rho_fl"] = 1100.0
-        p.grundbruch("F", wasser=sole.kennung, gamma=21.0).kombination("K", N_Ed=500.0)
+        grundbruch(p, "F", wasser=sole.kennung, gamma=21.0).kombination("K", N_Ed=500.0)
         loesung, wert = self.loesen(p)
         self.assertAlmostEqual(wert("gamma_w"), 11.0)
         self.assertAlmostEqual(wert("gamma_auftrieb"), 10.0)
@@ -278,10 +279,10 @@ class TestDasWasser(unittest.TestCase):
         p = Projekt(name="Probe")
         eigen = p.eigene_fluessigkeit()
         eigen.ueberschreibungen["gamma_fl"] = 12.0
-        p.grundbruch("F", wasser=eigen.kennung, gamma=11.0).kombination("K", N_Ed=500.0)
-        self.assertEqual(meldung(p), "Grundbruch 'F': die Raumlast des Bodens γ = 11 kN/m³ muss "
-                                     "grösser sein als die des Wassers «FL1», γ_w = 12 kN/m³ – "
-                                     "sonst ist γ' nicht positiv.")
+        grundbruch(p, "F", wasser=eigen.kennung, gamma=11.0).kombination("K", N_Ed=500.0)
+        self.assertEqual(meldung(p), "Grundbruch 'F': der Boden «BO1» ist gesättigt mit "
+                                     "γ_g = 11 kN/m³ nicht schwerer als das Wasser «FL1» mit "
+                                     "γ_w = 12 kN/m³ – unter dem Grundwasser trüge er nichts.")
         eigen.ueberschreibungen["gamma_fl"] = 10.5
         _, wert = self.loesen(p)
         self.assertAlmostEqual(wert("gamma_auftrieb"), 0.5)
@@ -289,7 +290,7 @@ class TestDasWasser(unittest.TestCase):
     def test_ohne_wasser_sagt_es_das_feld(self):
         """Drainiert ohne Flüssigkeit fehlt sie nur; ein Beton dort ist die falsche Art."""
         p = Projekt(name="Probe")
-        g = p.grundbruch("F")
+        g = grundbruch(p, "F")
         g.kombination("K", N_Ed=100.0)
         self.assertEqual(g.wasser, "")
         aufbau = p.aufbauen()
@@ -301,12 +302,12 @@ class TestDasWasser(unittest.TestCase):
                          "Grundbruch 'F': Wasser: «C30/37» ist keine Flüssigkeit.")
 
     def test_das_wasser_laesst_sich_nicht_loeschen(self):
-        """Solange ein drainierter Grundbruch es wählt, braucht er es -- undrainiert nicht."""
+        """Solange ein drainierter Grundbruch es wählt, braucht er es -- undrainiert nicht; den Boden immer."""
         p = probe()
-        g = p.grundbruch("F")
-        self.assertEqual(g.materialien(), ["fl1"])
+        g = grundbruch(p, "F")
+        self.assertEqual(g.materialien(), ["bo1", "fl1"])
         g.verhalten = "undrainiert"
-        self.assertEqual(g.materialien(), [])
+        self.assertEqual(g.materialien(), ["bo1"])
 
 
 class TestLastneigung(unittest.TestCase):
@@ -364,7 +365,7 @@ class TestWiderstandsbeiwert(unittest.TestCase):
 
     def test_die_vorgabe_ist_1_2(self):
         self.assertEqual(GrundbruchEintrag.neu("g1", "F").gamma_R, 1.2)
-        self.assertEqual(probe().grundbruch("F").gamma_R, 1.2)
+        self.assertEqual(grundbruch(probe(), "F").gamma_R, 1.2)
 
     def test_beide_widerstaende_geteilt(self):
         """Mit 1.2 sind N_Rd und T_Rd je 1/1.2 von dem mit 1.0, drainiert wie undrainiert."""
@@ -397,7 +398,7 @@ class TestWiderstandsbeiwert(unittest.TestCase):
         """Das Feld nimmt nichts unter 1.0; wer es doch angibt, hält das Rechnen an."""
         self.assertEqual(katalog()["felder"]["grundbruch"]["gamma_R"]["ab"], 1.0)
         p = probe()
-        p.grundbruch("F", gamma_R=0.9).kombination("K", N_Ed=100.0)
+        grundbruch(p, "F", gamma_R=0.9).kombination("K", N_Ed=100.0)
         self.assertIn(feldgrund(gamma_R=0.9), meldung(p))
 
 
@@ -435,10 +436,10 @@ class TestUndrainiert(unittest.TestCase):
     def test_undrainiert_braucht_kein_wasser(self):
         """Ohne Flüssigkeit im Projekt rechnet ein undrainierter Grundbruch trotzdem."""
         p = Projekt(name="Probe")
-        g = p.grundbruch("F", verhalten="undrainiert", s_u=40.0)
+        g = grundbruch(p, "F", verhalten="undrainiert", s_u=40.0)
         g.kombination("K", N_Ed=100.0)
         self.assertEqual(g.wasser, "")
-        self.assertEqual(g.materialien(), [])
+        self.assertEqual(g.materialien(), ["bo1"])
         aufbau = p.aufbauen()
         self.assertEqual(dict(aufbau.unfertige), {})
         self.assertIn("g1", aufbau.feld("grundbruch"))
@@ -537,13 +538,11 @@ class TestEinheitenAmFeld(unittest.TestCase):
     """
 
     def test_der_katalog_nennt_einheit_und_grenzen(self):
+        """Die Zahlen des Bodens stehen seit 2026-12-18 am Material, nicht mehr hier."""
         felder = katalog()["felder"]
-        self.assertEqual(felder["grundbruch"]["c_k"], {
-            "einheit": "kPa", "ab": 0.0,
-            "heisst": "Kohäsion c'_k", "zeichen": "c'_k"})
-        self.assertEqual(felder["grundbruch"]["phi_k"], {
-            "einheit": "°", "klebt": True, "ab": 0.0, "unter": 90.0,
-            "heisst": "Reibungswinkel φ'_k", "zeichen": "φ'_k"})
+        self.assertFalse({"gamma", "phi_k", "c_k", "s_u"} & set(felder["grundbruch"]))
+        self.assertEqual(felder["grundbruch"]["t"], {
+            "einheit": "m", "ab": 0.0, "heisst": "Tiefe t"})
         self.assertEqual(felder["grundbruch"]["gamma_phi"], {
             "ueber": 0.0, "heisst": "Partialfaktor γ_φ"})
         self.assertEqual(felder["grundbruchkombination"]["N_Ed"], {
@@ -556,10 +555,9 @@ class TestEinheitenAmFeld(unittest.TestCase):
         (``eintrag_pruefen``) -- demselben, den das Bauteil beim Rechnen sagt.
         """
         p = probe()
-        p.grundbruch("F", phi_k=95.0).kombination("K", N_Ed=100.0)
-        grund = feldgrund(phi_k=95.0)
-        self.assertEqual(grund, "Reibungswinkel φ'_k muss mindestens null und kleiner als "
-                                "90° sein, angegeben ist 95°")
+        grundbruch(p, "F", t=-0.5).kombination("K", N_Ed=100.0)
+        grund = feldgrund(t=-0.5)
+        self.assertEqual(grund, "Tiefe t kann nicht negativ sein, angegeben ist -0.5 m")
         self.assertIn(grund, meldung(p))
 
     def test_eine_neigung_ist_ganz(self):
@@ -591,7 +589,7 @@ class TestEinheitenAmFeld(unittest.TestCase):
         """Jede Zahl der Maske kommt in der Einheit ihres Feldes in die Rechnung."""
         aufbau, loesung, _ = rechnen(c_k=5.0, q_Ed=10.0, b=1.6, L=4.0, alpha=5.0)
         g = aufbau.grundbrueche["g1"]
-        for feld, zahl in (("c_k", 5.0), ("q_Ed", 10.0), ("b", 1.6), ("alpha", 5.0)):
+        for feld, zahl in (("q_Ed", 10.0), ("b", 1.6), ("alpha", 5.0)):
             with self.subTest(feld=feld):
                 wert = loesung.werte[g.id_von(feld)]
                 einheit = katalog()["felder"]["grundbruch"][feld]["einheit"]
@@ -603,15 +601,14 @@ class TestEintrag(unittest.TestCase):
     def test_vorgaben_des_benutzers(self):
         g = GrundbruchEintrag.neu("g1", "Fundament 1")
         self.assertEqual(
-            (g.phi_k, g.gamma_phi, g.c_k, g.gamma_c, g.gamma, g.q_Ed, g.b, g.L,
-             g.t1, g.t, g.alpha, g.beta),
-            (30.0, 1.2, 0.0, 1.5, 21.0, 0.0, 1.0, 1.0, 0.0, 0.0, 0.0, 0.0))
+            (g.boden, g.gamma_phi, g.gamma_c, g.q_Ed, g.b, g.L, g.t1, g.t, g.alpha, g.beta),
+            ("", 1.2, 1.5, 0.0, 1.0, 1.0, 0.0, 0.0, 0.0, 0.0))
         self.assertEqual([(k.name, k.N_Ed, k.T_Ed) for k in g.kombinationen],
                          [("Kombination 1", 1000.0, 200.0)])
 
     def test_hin_und_zurueck(self):
         p = probe()
-        g = p.grundbruch("Hang", phi_k=33.0, c_k=5.0, b=1.6, L=4.0, t=0.8, t1=2.0,
+        g = grundbruch(p, "Hang", phi_k=33.0, c_k=5.0, b=1.6, L=4.0, t=0.8, t1=2.0,
                          alpha=5.0, beta=15.0, q_Ed=10.0, delta_faktor=0.67,
                          beschreibung="am Bach")
         g.kombination("A", N_Ed=900.0, T_Ed=120.0)
@@ -619,11 +616,11 @@ class TestEintrag(unittest.TestCase):
         wieder = Projekt.aus_dict(p.als_dict())
         self.assertEqual(wieder.grundbrueche, p.grundbrueche)
         self.assertEqual(wieder.grundbrueche[0].kennung, "g1")
-        self.assertEqual(p.grundbruch("Zweiter").kennung, "g2")
+        self.assertEqual(grundbruch(p, "Zweiter").kennung, "g2")
 
     def test_ohne_eingeschaltete_kombination_kein_nachweis(self):
         p = probe()
-        g = p.grundbruch("F")
+        g = grundbruch(p, "F")
         g.kombination("A", N_Ed=500.0).aktiv = False
         aufbau = p.aufbauen()
         self.assertEqual(aufbau.feld("grundbruch"), {})
@@ -655,40 +652,47 @@ class TestEintrag(unittest.TestCase):
         faelle = {
             "Breite b": {"b": 0.0},
             "kürzere Seite": {"b": 2.0, "L": 1.0},
-            "Raumlast des Bodens γ = 10 kN/m³ muss grösser sein als die des Wassers «Wasser»":
-                {"gamma": 10.0},
+            "der Boden «BO1» ist gesättigt mit γ_g = 10 kN/m³ nicht schwerer als das Wasser "
+            "«Wasser»": {"gamma": 10.0},
             "Reibungswinkel φ'_k": {"phi_k": 90.0},
             "α": {"alpha": -1.0},
             "β": {"beta": 95.0},
-            "drainiert braucht φ'_k über null; ohne Reibung undrainiert rechnen": {"phi_k": 0.0},
-            "undrainiert braucht s_u,k über null": {"verhalten": "undrainiert", "s_u": 0.0},
+            "der Boden «BO1» hat keinen Reibungswinkel φ'_k; ohne Reibung undrainiert rechnen":
+                {"phi_k": 0.0},
+            "der Boden «BO1» hat keine undrainierte Scherfestigkeit s_u,k":
+                {"verhalten": "undrainiert", "s_u": 0.0},
             "Tiefe t": {"t": -0.5},
             "δ_k/φ'_k": {"delta_faktor": 0.0},
         }
         for wort, felder in faelle.items():
             p = probe()
-            p.grundbruch("F", **felder).kombination("K", N_Ed=100.0)
+            grundbruch(p, "F", **felder).kombination("K", N_Ed=100.0)
             with self.subTest(wort=wort):
                 self.assertIn(wort, meldung(p))
         for N, T, satz in (
                 (0.0, 0.0, "Druckkraft N_Ed muss grösser als null sein, angegeben ist 0 kN"),
                 (100.0, -1.0, "T_Ed, in Richtung von Bild 9.2.15, kann nicht negativ sein")):
             p = probe()
-            p.grundbruch("F").kombination("K", N_Ed=N, T_Ed=T)
+            grundbruch(p, "F").kombination("K", N_Ed=N, T_Ed=T)
             with self.subTest(N=N, T=T):
                 self.assertIn(f"Kombination 'K': {satz}", meldung(p))
 
     def test_ein_bereich_nennt_seine_einheit(self):
-        """Der Bereich steht am Feld, mit der Einheit, in der das Feld zählt."""
+        """
+        Der Bereich steht am Feld, mit der Einheit, in der das Feld zählt --
+        eine Zahl des Bodens an ihm, dem Material.
+        """
         for felder, text in (
-                ({"phi_k": 95.0}, "Reibungswinkel φ'_k muss mindestens null und kleiner als 90° "
-                                  "sein, angegeben ist 95°."),
-                ({"c_k": -5.0}, "Kohäsion c'_k kann nicht negativ sein, angegeben ist -5 kPa."),
-                ({"t": -0.5}, "Tiefe t kann nicht negativ sein, angegeben ist -0.5 m.")):
+                ({"phi_k": 95.0}, "Material 'BO1': Reibungswinkel φ'_k muss mindestens null und "
+                                  "kleiner als 90° sein, angegeben ist 95°."),
+                ({"c_k": -5.0}, "Material 'BO1': Kohäsion c'_k kann nicht negativ sein, angegeben "
+                                "ist -5 kPa."),
+                ({"t": -0.5}, "Grundbruch 'F': Tiefe t kann nicht negativ sein, angegeben ist "
+                              "-0.5 m.")):
             p = probe()
-            p.grundbruch("F", **felder).kombination("K", N_Ed=100.0)
+            grundbruch(p, "F", **felder).kombination("K", N_Ed=100.0)
             with self.subTest(text=text):
-                self.assertEqual(meldung(p), f"Grundbruch 'F': {text}")
+                self.assertEqual(meldung(p), text)
 
 
 class TestZusammenfassung(unittest.TestCase):
@@ -721,7 +725,7 @@ class TestZusammenfassung(unittest.TestCase):
 
     def test_ohne_kombination_kein_gleitkoerper(self):
         p = probe()
-        p.grundbruch("F")
+        grundbruch(p, "F")
         s = dienst.rechnen({"projekt": p.als_dict()})["zeichendaten"]["g1"]
         self.assertEqual((s["umriss"], s["faelle"], s["H_gl"], s["massgebend"]),
                          ([], [], None, None))
@@ -730,7 +734,7 @@ class TestZusammenfassung(unittest.TestCase):
 
     def test_der_dienst_liefert_die_situation(self):
         p = probe()
-        g = p.grundbruch("F", phi_k=32.0, b=2.0, L=2.5, t=1.0, t1=0.5)
+        g = grundbruch(p, "F", phi_k=32.0, b=2.0, L=2.5, t=1.0, t1=0.5)
         g.kombination("Leicht", N_Ed=500.0, T_Ed=20.0)
         g.kombination("Schwer", N_Ed=3000.0, T_Ed=400.0)
         antwort = dienst.rechnen({"projekt": p.als_dict()})

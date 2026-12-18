@@ -1,5 +1,5 @@
 ---
-erzeugt: 7e82e784c782
+erzeugt: 8a196f9af3ce
 art: formel
 tags: [formel]
 normstelle: "SIA 267:2013, 8.4.1.1, (27), (28)"
@@ -18,7 +18,7 @@ $$
 | Zeichen | Bedeutung | Einheit | Woher |
 | --- | --- | --- | --- |
 | $k_{\delta}$ | Sohlreibungswinkel im Verhältnis zum Reibungswinkel, δ\_k/φ'\_k | – | Vorgabe |
-| $\varphi'_k$ | Reibungswinkel, charakteristisch | ° | Vorgabe |
+| $\varphi'_k$ | Reibungswinkel, charakteristisch | ° | Zwischenwert |
 
 ## Beispiel
 

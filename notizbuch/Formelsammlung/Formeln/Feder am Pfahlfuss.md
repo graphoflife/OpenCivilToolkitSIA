@@ -1,5 +1,5 @@
 ---
-erzeugt: 6bcdca1c472c
+erzeugt: 94213d1a2a65
 art: formel
 tags: [formel]
 normstelle: "Kap. 12.8, Bild 12.9"
@@ -18,7 +18,7 @@ $$
 | Zeichen | Bedeutung | Einheit | Woher |
 | --- | --- | --- | --- |
 | $D$ | Durchmesser des Pfahls | mm | Vorgabe |
-| $E_{s,k,3}$ | Verformungsmodul der Schicht 3, charakteristisch | MN/m² | Vorgabe |
+| $E_{s,k,3}$ | Steifemodul der Schicht 3, charakteristisch | MN/m² | Zwischenwert |
 
 ## Beispiel
 

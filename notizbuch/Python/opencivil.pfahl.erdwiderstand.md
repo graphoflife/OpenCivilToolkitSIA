@@ -1,5 +1,5 @@
 ---
-erzeugt: 318555b2ee96
+erzeugt: c0f6c3cb5b04
 art: modul
 tags: [modul]
 ---
@@ -170,7 +170,7 @@ def linien(self, oben: float, unten: float) -> List[Linie]
 ```
 
 p_E,k von `oben` bis `unten` als lineare Stücke: je Schicht und
-Seite des Wassers eines ([[opencivil.pfahl.boden#Profil.stuecke|stuecke]]), noch einmal
+Seite des Wassers eines ([[opencivil.pfahl.boden|stuecke]]), noch einmal
 geteilt, wo e_a das Vorzeichen wechselt.
 
 ### Bruch
@@ -229,7 +229,7 @@ beim frei drehbaren Kopf der Hebel des Moments, M_Ed / H_Ed.
 ## Braucht
 
 - [[opencivil.core.sprache]]
-- [[opencivil.pfahl.boden]]
+- [[opencivil.geotechnik.profil]]
 
 ## Gebraucht von
 

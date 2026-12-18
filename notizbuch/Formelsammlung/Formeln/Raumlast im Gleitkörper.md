@@ -1,5 +1,5 @@
 ---
-erzeugt: 2c7360abae38
+erzeugt: afa8e78b36e9
 art: formel
 tags: [formel]
 normstelle: "Kap. 9.2.8"
@@ -23,7 +23,7 @@ $$
 
 | Zeichen | Bedeutung | Einheit | Woher |
 | --- | --- | --- | --- |
-| $\gamma$ | Raumlast des Bodens, ohne Partialfaktor | kN/m³ | Vorgabe |
+| $\gamma$ | Raumlast des Bodens, ohne Partialfaktor | kN/m³ | Zwischenwert |
 | $\gamma'$ | Raumlast des Bodens unter Auftrieb | kN/m³ | [[Raumlast unter Auftrieb]] |
 
 ## Beispiel
@@ -37,7 +37,7 @@ $$
 Mit den Zahlen aus dem Prüfprojekt «Jeder Nachweis»:
 
 $$
-\gamma_G = \gamma' = 11\,\mathrm{kN}/\mathrm{m}^{3}
+\gamma_G = \gamma' = 12\,\mathrm{kN}/\mathrm{m}^{3}
 $$
 
 ## Gebraucht von

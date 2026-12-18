@@ -28,6 +28,7 @@ from opencivil.projekt.aufbau.boeschung import OHNE_KREIS
 from opencivil.projekt.beispiele_boeschung import boeschungen
 from opencivil.web import dienst, katalogdaten
 from opencivil.web.boeschungsdaten import BOGENSTUECKE
+from tests.boeden import boeschungsschicht
 
 BISHOP, FELLENIUS = Lamellenverfahren.BISHOP, Lamellenverfahren.FELLENIUS
 
@@ -56,7 +57,7 @@ def F(k, verfahren, f=CHARAKTERISTISCH):
 def buch(p, **felder):
     """Der Hang des Buchs als Böschung im Projekt ``p``, mit dem Kreis des Beispiels."""
     b = p.boeschung("Buch 17.12", **felder)
-    b.schicht(GELAENDE, gamma=19.0, gamma_g=20.0, phi_k=21.0, c_k=8.0)
+    boeschungsschicht(p, b, GELAENDE, gamma=19.0, gamma_g=20.0, phi_k=21.0, c_k=8.0)
     b.gleitkreis(KREIS.mitte, r=KREIS.r)
     return b
 
@@ -295,7 +296,7 @@ class TestNachweis(unittest.TestCase):
         """Schneidet keiner einen Gleitkörper, sagt der Nachweis warum -- und urteilt nicht."""
         p = projekt()
         b = p.boeschung("Hang")
-        b.schicht(GELAENDE)
+        boeschungsschicht(p, b, GELAENDE)
         b.gleitkreis((4, 20), r=3)
         u = urteile(p, b)["Geländebruch – G1"]
         self.assertEqual(u.stand, "offen")
@@ -305,7 +306,7 @@ class TestNachweis(unittest.TestCase):
         """Ebenes Gelände, der Kreis in der Mitte: nichts treibt."""
         p = projekt()
         b = p.boeschung("Eben")
-        b.schicht([(-10, 0), (10, 0)])
+        boeschungsschicht(p, b, [(-10, 0), (10, 0)])
         b.gleitkreis((0, 3), r=5)
         u = urteile(p, b)["Geländebruch – G1"]
         self.assertEqual(u.begruendung, "Keine Einwirkung → kein Nachweis.")
@@ -314,7 +315,7 @@ class TestNachweis(unittest.TestCase):
     def test_ohne_kreis_kein_nachweis(self):
         p = projekt()
         b = p.boeschung("Hang")
-        b.schicht(GELAENDE)
+        boeschungsschicht(p, b, GELAENDE)
         a, loesung = rechnen(p, b)
         self.assertIn(OHNE_KREIS, a.teile[b.kennung].ohne_nachweis)
         self.assertIn(f"Böschung 'Hang': {OHNE_KREIS} → kein Nachweis.", als_markdown(loesung, aufbau=a))
@@ -323,7 +324,7 @@ class TestNachweis(unittest.TestCase):
         """Unter dem Spiegel trüge sie nichts: rot, und die Böschung rechnet nicht."""
         p = projekt()
         b = p.boeschung("Hang")
-        b.schicht(GELAENDE, gamma=10.0, gamma_g=10.0)
+        boeschungsschicht(p, b, GELAENDE, gamma=10.0, gamma_g=10.0)
         b.grundwasserspiegel([(-5, 1), (20, 1)])
         b.gleitkreis(KREIS.mitte, r=KREIS.r)
         bf = befund(p, b)
@@ -370,7 +371,7 @@ class TestDieZeichnung(unittest.TestCase):
     def test_ohne_einwirkung_kein_f(self):
         p = projekt()
         b = p.boeschung("Eben")
-        b.schicht([(-10, 0), (10, 0)])
+        boeschungsschicht(p, b, [(-10, 0), (10, 0)])
         b.gleitkreis((0, 3), r=5)
         [k] = zeichnung(p, b)["koerper"]
         self.assertEqual((k["wert"], k["zustand"], k["text"]),

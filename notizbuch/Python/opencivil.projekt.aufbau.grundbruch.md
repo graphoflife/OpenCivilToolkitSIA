@@ -1,5 +1,5 @@
 ---
-erzeugt: 4429873a39ac
+erzeugt: 48ea69df3593
 art: modul
 tags: [modul]
 ---
@@ -25,8 +25,10 @@ sobald eine Kombination eingeschaltet ist. Ohne sie steht das Fundament
 allein da, wie eine Platte ohne Einwirkung.
 
 Jede Zahl in der Einheit ihres Feldes ([[opencivil.projekt.felder#als_groesse|als_groesse]])
-– bis 2026-10-18 stand sie hier ein zweites Mal. Das Wasser nur, wo es
-wirkt: drainiert, nicht undrainiert (am Feld `wasser`).
+– bis 2026-10-18 stand sie hier ein zweites Mal. Der Boden muss mit
+seinem Verhalten tragen ([[opencivil.projekt.aufbau.kern#tragender_boden|tragender_boden]]);
+das Wasser nur, wo es wirkt: drainiert, nicht undrainiert (am Feld
+`wasser`) – und dort muss der Boden gesaettigt schwerer sein als es.
 
 
 ## Konstanten

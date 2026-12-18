@@ -75,6 +75,10 @@ WOERTER: Dict[str, Wort] = {
         unsicher=(
                      "SIA-266-Titel «Costruzioni di muratura» nur im Suchauszug (CRB; PDF nicht "
                      "geöffnet).")),
+    "Boden": Wort(
+        "terreno sciolto", "terreni sciolti", "m",
+        quelle="SIA 267:2013, 1.1, S. 9 («Boden»: sol, terreno sciolto, soil, ground)",
+        unsicher="Im Fachgebrauch meist «terreno» allein."),
 
     # Nachgeschlagen in öffentlichen Quellen (Schritt 6.8); die Seite «Lexikon» zeigt sie.
     "Wand": Wort("parete", "pareti", "f", quelle="Wikidata/Wikipedia-Sprachlinks (de→en/fr/it)"),
@@ -1074,6 +1078,11 @@ WOERTER: Dict[str, Wort] = {
         quelle=(
                    "https://api3.geo.admin.ch/rest/services/api/MapServer?searchText=gefahren&lang"
                    "=it (Ebenen UFAM, SIA 261) («Carta dei terreni di fondazione»)")),
+    "Lockergestein": Wort(
+        "roccia sciolta", "rocce sciolte", "f",
+        quelle=("SIA 267:2013, 1.1, S. 9 (in der Erklärung von «Boden») und SIA 261:2020, "
+                "16.2.2, Tabelle 24; ohne Übersetzung dort"),
+        unsicher="nicht nachgeschlagen, aus dem Fachgebrauch (UFAM, swisstopo «rocce sciolte»)"),
     "Baugrundklasse": Wort(
         "classe del suolo di fondazione", "classi del suolo di fondazione", "f",
         quelle=(

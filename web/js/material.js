@@ -6,8 +6,8 @@
  * die Sorte nicht. Wer abweichen will, legt ein eigenes Material an
  * (materialwahl.js): es heisst BE1, S1, ST1 oder SP1 und ist änderbar. So kann keine
  * abgewandelte Festigkeit unter einer Normbezeichnung im Bericht landen.
- * Das Wasser ist ebenso gesperrt, steht aber in keiner Norm: es heisst eine
- * feste Sorte (`festeSorte`).
+ * Das Wasser und das Lockergestein sind ebenso gesperrt, stehen aber in
+ * keiner Norm: sie heissen eine feste Sorte (`festeSorte`).
  *
  * Angezeigt wird immer der Wert aus der letzten Lösung, nie ein in der
  * Oberfläche nachgerechneter. Bis 2026-10-18 stand der Editor in editor.js,
@@ -221,7 +221,8 @@ export function materialEditor(material) {
     panel({ schluessel: 'material/Grundwerte', titel: t('Grundwerte'), zusatz: fest.grundwerte },
       vorlagen.filter((v) => !v.berechnet).map((v) => kennwertZeile(material, v))),
 
-    panel({
+    // Ein Boden leitet nichts ab: alle seine Kennwerte sind Grundwerte.
+    vorlagen.some((v) => v.berechnet) ? panel({
       schluessel: 'material/Abgeleitete Kennwerte',
       titel: t('Abgeleitete Kennwerte'),
       zusatz: anzahlUeberschrieben
@@ -232,10 +233,10 @@ export function materialEditor(material) {
           },
         })
         : (gesperrt ? t('gesperrt') : ''),
-    }, vorlagen.filter((v) => v.berechnet).map((v) => kennwertZeile(material, v))),
+    }, vorlagen.filter((v) => v.berechnet).map((v) => kennwertZeile(material, v))) : null,
 
     erzeugnisPanel(material),
-  ];
+  ].filter(Boolean);
 }
 
 /**

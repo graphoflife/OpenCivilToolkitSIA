@@ -2,7 +2,7 @@
 Voll
 ====================================================================================================
 
-1161 Berechnungen ausgeführt, 1894 Werte bestimmt.
+1224 Berechnungen ausgeführt, 1957 Werte bestimmt.
 
 ====================================================================================================
 Herleitung
@@ -258,6 +258,210 @@ Endkriechwert, Richtwert   [SIA 266:2015, 3.1.4.2, Tabelle 2]
 
 Dichte für das Eigengewicht   [SIA 261:2020, Anhang A, Tabelle 28; mit g = 10 m/s², nach Vorgabe]
     \rho = 1800\,\mathrm{kg}/\mathrm{m}^{3}
+
+Boden: Lockergestein
+--------------------
+
+Reibungswinkel, charakteristisch   [SIA 267:2013, 1.2.1]
+    \varphi'_{k,\text{Lockergestein}} = 30{}^{\circ}
+
+Kohäsion, charakteristisch   [SIA 267:2013, 1.2.1]
+    c'_{k,\text{Lockergestein}} = 0\,\mathrm{kPa}
+
+Raumlast über dem Grundwasser, feucht   [SIA 267:2013, 5.3.2.2, Tabelle 1]
+    \gamma_{\text{Lockergestein}} = 20\,\mathrm{kN}/\mathrm{m}^{3}
+
+Raumlast unter dem Grundwasser, gesättigt   [SIA 267:2013, 5.3.2.2, Tabelle 1]
+    \gamma_{g,\text{Lockergestein}} = 21\,\mathrm{kN}/\mathrm{m}^{3}
+
+Boden: Hangschutt
+-----------------
+
+Reibungswinkel, charakteristisch   [SIA 267:2013, 1.2.1]
+    \varphi'_{k,\text{Hangschutt}} = 33{}^{\circ}
+
+Kohäsion, charakteristisch   [SIA 267:2013, 1.2.1]
+    c'_{k,\text{Hangschutt}} = 6\,\mathrm{kPa}
+
+Raumlast über dem Grundwasser, feucht   [SIA 267:2013, 5.3.2.2, Tabelle 1]
+    \gamma_{\text{Hangschutt}} = 21\,\mathrm{kN}/\mathrm{m}^{3}
+
+Raumlast unter dem Grundwasser, gesättigt   [SIA 267:2013, 5.3.2.2, Tabelle 1]
+    \gamma_{g,\text{Hangschutt}} = 22\,\mathrm{kN}/\mathrm{m}^{3}
+
+Boden: Silt, sandig
+-------------------
+
+Reibungswinkel, charakteristisch   [SIA 267:2013, 1.2.1]
+    \varphi'_{k,\text{Silt, sandig}} = 28{}^{\circ}
+
+Kohäsion, charakteristisch   [SIA 267:2013, 1.2.1]
+    c'_{k,\text{Silt, sandig}} = 3\,\mathrm{kPa}
+
+Raumlast über dem Grundwasser, feucht   [SIA 267:2013, 5.3.2.2, Tabelle 1]
+    \gamma_{\text{Silt, sandig}} = 21\,\mathrm{kN}/\mathrm{m}^{3}
+
+Raumlast unter dem Grundwasser, gesättigt   [SIA 267:2013, 5.3.2.2, Tabelle 1]
+    \gamma_{g,\text{Silt, sandig}} = 22\,\mathrm{kN}/\mathrm{m}^{3}
+
+Boden: Seeton, vorbelastet
+--------------------------
+
+Undrainierte Scherfestigkeit, charakteristisch
+    s_{u,k,\text{Seeton, vorbelastet}} = 40\,\mathrm{kPa}
+
+Raumlast über dem Grundwasser, feucht   [SIA 267:2013, 5.3.2.2, Tabelle 1]
+    \gamma_{\text{Seeton, vorbelastet}} = 21\,\mathrm{kN}/\mathrm{m}^{3}
+
+Boden: Ton, mittelsteif
+-----------------------
+
+Undrainierte Scherfestigkeit, charakteristisch
+    s_{u,k,\text{Ton, mittelsteif}} = 60\,\mathrm{kPa}
+
+Raumlast über dem Grundwasser, feucht   [SIA 267:2013, 5.3.2.2, Tabelle 1]
+    \gamma_{\text{Ton, mittelsteif}} = 21\,\mathrm{kN}/\mathrm{m}^{3}
+
+Boden: Kiessand
+---------------
+
+Zusammendrückungsmodul, Erstbelastung   [Kap. 5.3, 8.5; SIA 267:2013, 5.3.2.8]
+    M_{E,\text{Kiessand}} = 1000\,\mathrm{MN}/\mathrm{m}^{2}
+
+Zusammendrückungsmodul, Wiederbelastung   [Kap. 5.3, 8.5; SIA 267:2013, 5.3.2.8]
+    M'_{E,\text{Kiessand}} = 3000\,\mathrm{MN}/\mathrm{m}^{2}
+
+Boden: Ton, weich
+-----------------
+
+Zusammendrückungsmodul, Erstbelastung   [Kap. 5.3, 8.5; SIA 267:2013, 5.3.2.8]
+    M_{E,\text{Ton, weich}} = 4\,\mathrm{MN}/\mathrm{m}^{2}
+
+Zusammendrückungsmodul, Wiederbelastung   [Kap. 5.3, 8.5; SIA 267:2013, 5.3.2.8]
+    M'_{E,\text{Ton, weich}} = 24\,\mathrm{MN}/\mathrm{m}^{2}
+
+Boden: Auffüllung
+-----------------
+
+Zusammendrückungsmodul, Erstbelastung   [Kap. 5.3, 8.5; SIA 267:2013, 5.3.2.8]
+    M_{E,\text{Auffüllung}} = 8\,\mathrm{MN}/\mathrm{m}^{2}
+
+Zusammendrückungsmodul, Wiederbelastung   [Kap. 5.3, 8.5; SIA 267:2013, 5.3.2.8]
+    M'_{E,\text{Auffüllung}} = 30\,\mathrm{MN}/\mathrm{m}^{2}
+
+Raumlast über dem Grundwasser, feucht   [SIA 267:2013, 5.3.2.2, Tabelle 1]
+    \gamma_{\text{Auffüllung}} = 19\,\mathrm{kN}/\mathrm{m}^{3}
+
+Raumlast unter dem Grundwasser, gesättigt   [SIA 267:2013, 5.3.2.2, Tabelle 1]
+    \gamma_{g,\text{Auffüllung}} = 20\,\mathrm{kN}/\mathrm{m}^{3}
+
+Reibungswinkel, charakteristisch   [SIA 267:2013, 1.2.1]
+    \varphi'_{k,\text{Auffüllung}} = 30{}^{\circ}
+
+Kohäsion, charakteristisch   [SIA 267:2013, 1.2.1]
+    c'_{k,\text{Auffüllung}} = 0\,\mathrm{kPa}
+
+Steifemodul, charakteristisch   [SIA 267:2013, 1.2.1]
+    E_{s,k,\text{Auffüllung}} = 8\,\mathrm{MN}/\mathrm{m}^{2}
+
+Boden: Seeton
+-------------
+
+Zusammendrückungsmodul, Erstbelastung   [Kap. 5.3, 8.5; SIA 267:2013, 5.3.2.8]
+    M_{E,\text{Seeton}} = 5\,\mathrm{MN}/\mathrm{m}^{2}
+
+Zusammendrückungsmodul, Wiederbelastung   [Kap. 5.3, 8.5; SIA 267:2013, 5.3.2.8]
+    M'_{E,\text{Seeton}} = 25\,\mathrm{MN}/\mathrm{m}^{2}
+
+Raumlast über dem Grundwasser, feucht   [SIA 267:2013, 5.3.2.2, Tabelle 1]
+    \gamma_{\text{Seeton}} = 18\,\mathrm{kN}/\mathrm{m}^{3}
+
+Raumlast unter dem Grundwasser, gesättigt   [SIA 267:2013, 5.3.2.2, Tabelle 1]
+    \gamma_{g,\text{Seeton}} = 19\,\mathrm{kN}/\mathrm{m}^{3}
+
+Undrainierte Scherfestigkeit, charakteristisch
+    s_{u,k,\text{Seeton}} = 25\,\mathrm{kPa}
+
+Steifemodul, charakteristisch   [SIA 267:2013, 1.2.1]
+    E_{s,k,\text{Seeton}} = 6\,\mathrm{MN}/\mathrm{m}^{2}
+
+Boden: Ton, siltig
+------------------
+
+Zusammendrückungsmodul, Erstbelastung   [Kap. 5.3, 8.5; SIA 267:2013, 5.3.2.8]
+    M_{E,\text{Ton, siltig}} = 7\,\mathrm{MN}/\mathrm{m}^{2}
+
+Zusammendrückungsmodul, Wiederbelastung   [Kap. 5.3, 8.5; SIA 267:2013, 5.3.2.8]
+    M'_{E,\text{Ton, siltig}} = 35\,\mathrm{MN}/\mathrm{m}^{2}
+
+Boden: Kies, sandig
+-------------------
+
+Raumlast über dem Grundwasser, feucht   [SIA 267:2013, 5.3.2.2, Tabelle 1]
+    \gamma_{\text{Kies, sandig}} = 21\,\mathrm{kN}/\mathrm{m}^{3}
+
+Raumlast unter dem Grundwasser, gesättigt   [SIA 267:2013, 5.3.2.2, Tabelle 1]
+    \gamma_{g,\text{Kies, sandig}} = 22\,\mathrm{kN}/\mathrm{m}^{3}
+
+Reibungswinkel, charakteristisch   [SIA 267:2013, 1.2.1]
+    \varphi'_{k,\text{Kies, sandig}} = 34{}^{\circ}
+
+Kohäsion, charakteristisch   [SIA 267:2013, 1.2.1]
+    c'_{k,\text{Kies, sandig}} = 0\,\mathrm{kPa}
+
+Steifemodul, charakteristisch   [SIA 267:2013, 1.2.1]
+    E_{s,k,\text{Kies, sandig}} = 50\,\mathrm{MN}/\mathrm{m}^{2}
+
+Boden: Moräne
+-------------
+
+Raumlast über dem Grundwasser, feucht   [SIA 267:2013, 5.3.2.2, Tabelle 1]
+    \gamma_{\text{Moräne}} = 22\,\mathrm{kN}/\mathrm{m}^{3}
+
+Raumlast unter dem Grundwasser, gesättigt   [SIA 267:2013, 5.3.2.2, Tabelle 1]
+    \gamma_{g,\text{Moräne}} = 23\,\mathrm{kN}/\mathrm{m}^{3}
+
+Reibungswinkel, charakteristisch   [SIA 267:2013, 1.2.1]
+    \varphi'_{k,\text{Moräne}} = 36{}^{\circ}
+
+Kohäsion, charakteristisch   [SIA 267:2013, 1.2.1]
+    c'_{k,\text{Moräne}} = 5\,\mathrm{kPa}
+
+Steifemodul, charakteristisch   [SIA 267:2013, 1.2.1]
+    E_{s,k,\text{Moräne}} = 100\,\mathrm{MN}/\mathrm{m}^{2}
+
+Boden: Ton, steif
+-----------------
+
+Raumlast über dem Grundwasser, feucht   [SIA 267:2013, 5.3.2.2, Tabelle 1]
+    \gamma_{\text{Ton, steif}} = 20\,\mathrm{kN}/\mathrm{m}^{3}
+
+Raumlast unter dem Grundwasser, gesättigt   [SIA 267:2013, 5.3.2.2, Tabelle 1]
+    \gamma_{g,\text{Ton, steif}} = 21\,\mathrm{kN}/\mathrm{m}^{3}
+
+Undrainierte Scherfestigkeit, charakteristisch
+    s_{u,k,\text{Ton, steif}} = 110\,\mathrm{kPa}
+
+Steifemodul, charakteristisch   [SIA 267:2013, 1.2.1]
+    E_{s,k,\text{Ton, steif}} = 40\,\mathrm{MN}/\mathrm{m}^{2}
+
+Boden: Kies
+-----------
+
+Raumlast über dem Grundwasser, feucht   [SIA 267:2013, 5.3.2.2, Tabelle 1]
+    \gamma_{\text{Kies}} = 21\,\mathrm{kN}/\mathrm{m}^{3}
+
+Raumlast unter dem Grundwasser, gesättigt   [SIA 267:2013, 5.3.2.2, Tabelle 1]
+    \gamma_{g,\text{Kies}} = 22\,\mathrm{kN}/\mathrm{m}^{3}
+
+Reibungswinkel, charakteristisch   [SIA 267:2013, 1.2.1]
+    \varphi'_{k,\text{Kies}} = 35{}^{\circ}
+
+Kohäsion, charakteristisch   [SIA 267:2013, 1.2.1]
+    c'_{k,\text{Kies}} = 0\,\mathrm{kPa}
+
+Steifemodul, charakteristisch   [SIA 267:2013, 1.2.1]
+    E_{s,k,\text{Kies}} = 80\,\mathrm{MN}/\mathrm{m}^{2}
 
 Plattenanalyse: Decke
 ---------------------
@@ -23346,7 +23550,7 @@ Erfüllungsgrad
 Grundbruch: Hang
 ----------------
 
-Reibungswinkel, charakteristisch
+Reibungswinkel, charakteristisch, «Hangschutt»
     \varphi'_k = 33{}^{\circ}
 
 Partialfaktor des Reibungswinkels   [SIA 267:2013, 5.3.2.2, Tabelle 1]
@@ -23355,7 +23559,7 @@ Partialfaktor des Reibungswinkels   [SIA 267:2013, 5.3.2.2, Tabelle 1]
 Reibungswinkel, Bemessungswert   [SIA 267:2013, 5.3.2.1, (5)]
     \varphi_{eff} = \arctan\left(\frac{\tan \varphi'_k}{\gamma_{\varphi}}\right) = \arctan\left(\frac{\tan 33{}^{\circ}}{1.2}\right) = 28.42{}^{\circ}
 
-Kohäsion, charakteristisch
+Kohäsion, charakteristisch, «Hangschutt»
     c'_k = 6\,\mathrm{kPa}
 
 Partialfaktor der Kohäsion   [SIA 267:2013, 5.3.2.2, Tabelle 1]
@@ -23364,14 +23568,17 @@ Partialfaktor der Kohäsion   [SIA 267:2013, 5.3.2.2, Tabelle 1]
 Kohäsion, Bemessungswert   [SIA 267:2013, 5.3.2.1, (5)]
     c_{eff} = \frac{c'_k}{\gamma_c} = \frac{6\,\mathrm{kPa}}{1.5} = 4\,\mathrm{kPa}
 
-Raumlast des Bodens, ohne Partialfaktor   [SIA 267:2013, 5.3.2.2, Tabelle 1]
+Raumlast des Bodens, ohne Partialfaktor, «Hangschutt»   [SIA 267:2013, 5.3.2.2, Tabelle 1]
     \gamma = 21\,\mathrm{kN}/\mathrm{m}^{3}
+
+Raumlast des Bodens unter dem Grundwasser, gesättigt, «Hangschutt»   [SIA 267:2013, 5.3.2.2, Tabelle 1]
+    \gamma_g = 22\,\mathrm{kN}/\mathrm{m}^{3}
 
 Raumlast des Grundwassers, «Wasser»
     \gamma_w = \gamma_{fl} = 10\,\mathrm{kN}/\mathrm{m}^{3}
 
 Raumlast des Bodens unter Auftrieb
-    \gamma' = \gamma - \gamma_w = 21\,\mathrm{kN}/\mathrm{m}^{3} - 10\,\mathrm{kN}/\mathrm{m}^{3} = 11\,\mathrm{kN}/\mathrm{m}^{3}
+    \gamma' = \gamma_g - \gamma_w = 22\,\mathrm{kN}/\mathrm{m}^{3} - 10\,\mathrm{kN}/\mathrm{m}^{3} = 12\,\mathrm{kN}/\mathrm{m}^{3}
 
 Dauernde Auflast neben dem Fundament   [Kap. 9.2.5]
     q_{Ed} = 10\,\mathrm{kPa}
@@ -23447,7 +23654,7 @@ Grundwasser im Gleitkörper, unter der Sohle
 Stabilitätsberechnung; gerechnet wird mit γ' wie in Lage 2, auf der sicheren Seite.
 
 Raumlast im Gleitkörper, unter Wasser   [Kap. 9.2.8]
-    \gamma_G = \gamma' = 11\,\mathrm{kN}/\mathrm{m}^{3}
+    \gamma_G = \gamma' = 12\,\mathrm{kN}/\mathrm{m}^{3}
 
 Form, Tiefe, Gelände und Sohle
 ------------------------------
@@ -23522,18 +23729,18 @@ Lastneigungsfaktor des Gleitkörpergewichts   [Kap. 9.2.14]
 Bruchspannung in der Sohle   [Kap. 9.2.10]
     \begin{aligned}
       \sigma_f &= c_{eff} \cdot N_c \cdot s_c \cdot d_c \cdot i_c \cdot g_c \cdot b_c + \sigma_{v,0} \cdot N_q \cdot s_q \cdot d_q \cdot i_q \cdot g_q \cdot b_q + \tfrac{1}{2} \cdot \gamma_G \cdot b \cdot N_{\gamma} \cdot s_{\gamma} \cdot d_{\gamma} \cdot i_{\gamma} \cdot g_q \cdot b_{\gamma} \\
-      &= 4\,\mathrm{kPa} \cdot 26.64 \cdot 1.23 \cdot 1.19 \cdot 0.7 \cdot 0.9 \cdot 0.97 + 26.8\,\mathrm{kPa} \cdot 15.42 \cdot 1.22 \cdot 1.14 \cdot 0.72 \cdot 0.49 \cdot 0.91 + \tfrac{1}{2} \cdot 11\,\mathrm{kN}/\mathrm{m}^{3} \cdot 1.6\,\mathrm{m} \cdot 14.05 \cdot 0.84 \cdot 1 \cdot 0.63 \cdot 0.49 \cdot 0.88 \\
-      &= 305.7\,\mathrm{kPa}
+      &= 4\,\mathrm{kPa} \cdot 26.64 \cdot 1.23 \cdot 1.19 \cdot 0.7 \cdot 0.9 \cdot 0.97 + 26.8\,\mathrm{kPa} \cdot 15.42 \cdot 1.22 \cdot 1.14 \cdot 0.72 \cdot 0.49 \cdot 0.91 + \tfrac{1}{2} \cdot 12\,\mathrm{kN}/\mathrm{m}^{3} \cdot 1.6\,\mathrm{m} \cdot 14.05 \cdot 0.84 \cdot 1 \cdot 0.63 \cdot 0.49 \cdot 0.88 \\
+      &= 308.3\,\mathrm{kPa}
     \end{aligned}
 
 Grundbruchwiderstand   [Kap. 9.2.11; SIA 267:2013, 8.5.2.1, (29); 8.5.3.5]
-    N_{Rd} = \frac{\max\left[0;\ \sigma_f\right] \cdot b \cdot L}{\gamma_R} = \frac{\max\left[0;\ 305.7\,\mathrm{kPa}\right] \cdot 1.6\,\mathrm{m} \cdot 4\,\mathrm{m}}{1.2} = 1630.6\,\mathrm{kN}
+    N_{Rd} = \frac{\max\left[0;\ \sigma_f\right] \cdot b \cdot L}{\gamma_R} = \frac{\max\left[0;\ 308.3\,\mathrm{kPa}\right] \cdot 1.6\,\mathrm{m} \cdot 4\,\mathrm{m}}{1.2} = 1644.2\,\mathrm{kN}
 
 Einwirkung gegen Widerstand
-    N_{Ed} = 900\,\mathrm{kN} \quad \le \quad N_{Rd} = 1630.6\,\mathrm{kN}
+    N_{Ed} = 900\,\mathrm{kN} \quad \le \quad N_{Rd} = 1644.2\,\mathrm{kN}
 
 Erfüllungsgrad
-    \alpha_{eff,GB,\text{Normal}} = \frac{N_{Rd}}{N_{Ed}} = \frac{1630.6\,\mathrm{kN}}{900\,\mathrm{kN}} = 1.81 \quad \Rightarrow \quad \text{erfüllt}
+    \alpha_{eff,GB,\text{Normal}} = \frac{N_{Rd}}{N_{Ed}} = \frac{1644.2\,\mathrm{kN}}{900\,\mathrm{kN}} = 1.83 \quad \Rightarrow \quad \text{erfüllt}
 
 Grundbruch – Steil
 ------------------
@@ -23563,7 +23770,7 @@ stark geneigt, dass die Auflast oder das Gewicht des Gleitkörpers nichts mehr t
 Bruchspannung in der Sohle   [Kap. 9.2.10]
     \begin{aligned}
       \sigma_f &= c_{eff} \cdot N_c \cdot s_c \cdot d_c \cdot i_c \cdot g_c \cdot b_c + \sigma_{v,0} \cdot N_q \cdot s_q \cdot d_q \cdot i_q \cdot g_q \cdot b_q + \tfrac{1}{2} \cdot \gamma_G \cdot b \cdot N_{\gamma} \cdot s_{\gamma} \cdot d_{\gamma} \cdot i_{\gamma} \cdot g_q \cdot b_{\gamma} \\
-      &= 4\,\mathrm{kPa} \cdot 26.64 \cdot 1.23 \cdot 1.19 \cdot \left(-0.07\right) \cdot 0.9 \cdot 0.97 + 26.8\,\mathrm{kPa} \cdot 15.42 \cdot 1.22 \cdot 1.14 \cdot 0 \cdot 0.49 \cdot 0.91 + \tfrac{1}{2} \cdot 11\,\mathrm{kN}/\mathrm{m}^{3} \cdot 1.6\,\mathrm{m} \cdot 14.05 \cdot 0.84 \cdot 1 \cdot 0 \cdot 0.49 \cdot 0.88 \\
+      &= 4\,\mathrm{kPa} \cdot 26.64 \cdot 1.23 \cdot 1.19 \cdot \left(-0.07\right) \cdot 0.9 \cdot 0.97 + 26.8\,\mathrm{kPa} \cdot 15.42 \cdot 1.22 \cdot 1.14 \cdot 0 \cdot 0.49 \cdot 0.91 + \tfrac{1}{2} \cdot 12\,\mathrm{kN}/\mathrm{m}^{3} \cdot 1.6\,\mathrm{m} \cdot 14.05 \cdot 0.84 \cdot 1 \cdot 0 \cdot 0.49 \cdot 0.88 \\
       &= -9\,\mathrm{kPa}
     \end{aligned}
 
@@ -23621,7 +23828,7 @@ Erfüllungsgrad
 Grundbruch: Ufer
 ----------------
 
-Reibungswinkel, charakteristisch
+Reibungswinkel, charakteristisch, «Lockergestein»
     \varphi'_k = 30{}^{\circ}
 
 Partialfaktor des Reibungswinkels   [SIA 267:2013, 5.3.2.2, Tabelle 1]
@@ -23630,7 +23837,7 @@ Partialfaktor des Reibungswinkels   [SIA 267:2013, 5.3.2.2, Tabelle 1]
 Reibungswinkel, Bemessungswert   [SIA 267:2013, 5.3.2.1, (5)]
     \varphi_{eff} = \arctan\left(\frac{\tan \varphi'_k}{\gamma_{\varphi}}\right) = \arctan\left(\frac{\tan 30{}^{\circ}}{1.2}\right) = 25.69{}^{\circ}
 
-Kohäsion, charakteristisch
+Kohäsion, charakteristisch, «Lockergestein»
     c'_k = 0\,\mathrm{kPa}
 
 Partialfaktor der Kohäsion   [SIA 267:2013, 5.3.2.2, Tabelle 1]
@@ -23639,14 +23846,17 @@ Partialfaktor der Kohäsion   [SIA 267:2013, 5.3.2.2, Tabelle 1]
 Kohäsion, Bemessungswert   [SIA 267:2013, 5.3.2.1, (5)]
     c_{eff} = \frac{c'_k}{\gamma_c} = \frac{0\,\mathrm{kPa}}{1.5} = 0\,\mathrm{kPa}
 
-Raumlast des Bodens, ohne Partialfaktor   [SIA 267:2013, 5.3.2.2, Tabelle 1]
-    \gamma = 21\,\mathrm{kN}/\mathrm{m}^{3}
+Raumlast des Bodens, ohne Partialfaktor, «Lockergestein»   [SIA 267:2013, 5.3.2.2, Tabelle 1]
+    \gamma = 20\,\mathrm{kN}/\mathrm{m}^{3}
+
+Raumlast des Bodens unter dem Grundwasser, gesättigt, «Lockergestein»   [SIA 267:2013, 5.3.2.2, Tabelle 1]
+    \gamma_g = 21\,\mathrm{kN}/\mathrm{m}^{3}
 
 Raumlast des Grundwassers, «Wasser»
     \gamma_w = \gamma_{fl} = 10\,\mathrm{kN}/\mathrm{m}^{3}
 
 Raumlast des Bodens unter Auftrieb
-    \gamma' = \gamma - \gamma_w = 21\,\mathrm{kN}/\mathrm{m}^{3} - 10\,\mathrm{kN}/\mathrm{m}^{3} = 11\,\mathrm{kN}/\mathrm{m}^{3}
+    \gamma' = \gamma_g - \gamma_w = 21\,\mathrm{kN}/\mathrm{m}^{3} - 10\,\mathrm{kN}/\mathrm{m}^{3} = 11\,\mathrm{kN}/\mathrm{m}^{3}
 
 Dauernde Auflast neben dem Fundament   [Kap. 9.2.5]
     q_{Ed} = 0\,\mathrm{kPa}
@@ -23713,8 +23923,8 @@ Schichten, die der Bruch erfasst.
 Überlagerung auf Höhe der Sohle, Lage 1: Grundwasser über der Sohle   [Kap. 9.2.8]
     \begin{aligned}
       \sigma_{v,0} &= \gamma \cdot t_1 + \gamma' \cdot \left(t - t_1\right) + q_{Ed} \\
-      &= 21\,\mathrm{kN}/\mathrm{m}^{3} \cdot 0.4\,\mathrm{m} + 11\,\mathrm{kN}/\mathrm{m}^{3} \cdot \left(1\,\mathrm{m} - 0.4\,\mathrm{m}\right) + 0\,\mathrm{kPa} \\
-      &= 15\,\mathrm{kPa}
+      &= 20\,\mathrm{kN}/\mathrm{m}^{3} \cdot 0.4\,\mathrm{m} + 11\,\mathrm{kN}/\mathrm{m}^{3} \cdot \left(1\,\mathrm{m} - 0.4\,\mathrm{m}\right) + 0\,\mathrm{kPa} \\
+      &= 14.6\,\mathrm{kPa}
     \end{aligned}
 
 Raumlast im Gleitkörper, unter Wasser   [Kap. 9.2.8]
@@ -23793,18 +24003,18 @@ Lastneigungsfaktor des Gleitkörpergewichts   [Kap. 9.2.14]
 Bruchspannung in der Sohle   [Kap. 9.2.10]
     \begin{aligned}
       \sigma_f &= c_{eff} \cdot N_c \cdot s_c \cdot d_c \cdot i_c \cdot g_c \cdot b_c + \sigma_{v,0} \cdot N_q \cdot s_q \cdot d_q \cdot i_q \cdot g_q \cdot b_q + \tfrac{1}{2} \cdot \gamma_G \cdot b \cdot N_{\gamma} \cdot s_{\gamma} \cdot d_{\gamma} \cdot i_{\gamma} \cdot g_q \cdot b_{\gamma} \\
-      &= 0\,\mathrm{kPa} \cdot 21.77 \cdot 1.53 \cdot 1.24 \cdot 0.79 \cdot 1 \cdot 1 + 15\,\mathrm{kPa} \cdot 11.47 \cdot 1.48 \cdot 1.18 \cdot 0.81 \cdot 1 \cdot 1 + \tfrac{1}{2} \cdot 11\,\mathrm{kN}/\mathrm{m}^{3} \cdot 1.5\,\mathrm{m} \cdot 9.07 \cdot 0.6 \cdot 1 \cdot 0.74 \cdot 1 \cdot 1 \\
-      &= 276.8\,\mathrm{kPa}
+      &= 0\,\mathrm{kPa} \cdot 21.77 \cdot 1.53 \cdot 1.24 \cdot 0.79 \cdot 1 \cdot 1 + 14.6\,\mathrm{kPa} \cdot 11.47 \cdot 1.48 \cdot 1.18 \cdot 0.81 \cdot 1 \cdot 1 + \tfrac{1}{2} \cdot 11\,\mathrm{kN}/\mathrm{m}^{3} \cdot 1.5\,\mathrm{m} \cdot 9.07 \cdot 0.6 \cdot 1 \cdot 0.74 \cdot 1 \cdot 1 \\
+      &= 270.3\,\mathrm{kPa}
     \end{aligned}
 
 Grundbruchwiderstand   [Kap. 9.2.11; SIA 267:2013, 8.5.2.1, (29); 8.5.3.5]
-    N_{Rd} = \frac{\max\left[0;\ \sigma_f\right] \cdot b \cdot L}{\gamma_R} = \frac{\max\left[0;\ 276.8\,\mathrm{kPa}\right] \cdot 1.5\,\mathrm{m} \cdot 1.5\,\mathrm{m}}{1.2} = 519\,\mathrm{kN}
+    N_{Rd} = \frac{\max\left[0;\ \sigma_f\right] \cdot b \cdot L}{\gamma_R} = \frac{\max\left[0;\ 270.3\,\mathrm{kPa}\right] \cdot 1.5\,\mathrm{m} \cdot 1.5\,\mathrm{m}}{1.2} = 506.8\,\mathrm{kN}
 
 Einwirkung gegen Widerstand
-    N_{Ed} = 1200\,\mathrm{kN} \quad > \quad N_{Rd} = 519\,\mathrm{kN}
+    N_{Ed} = 1200\,\mathrm{kN} \quad > \quad N_{Rd} = 506.8\,\mathrm{kN}
 
 Erfüllungsgrad
-    \alpha_{eff,GB,\text{Tragsicherheit}} = \frac{N_{Rd}}{N_{Ed}} = \frac{519\,\mathrm{kN}}{1200\,\mathrm{kN}} = 0.43 \quad \Rightarrow \quad \text{NICHT erfüllt}
+    \alpha_{eff,GB,\text{Tragsicherheit}} = \frac{N_{Rd}}{N_{Ed}} = \frac{506.8\,\mathrm{kN}}{1200\,\mathrm{kN}} = 0.42 \quad \Rightarrow \quad \text{NICHT erfüllt}
 
 Sohlreibungswinkel im Verhältnis zum Reibungswinkel, δ_k/φ'_k   [SIA 267:2013, 8.4.1.1]
     k_{\delta} = 1
@@ -23833,7 +24043,7 @@ Erfüllungsgrad
 Grundbruch: Kai
 ---------------
 
-Reibungswinkel, charakteristisch
+Reibungswinkel, charakteristisch, «Silt, sandig»
     \varphi'_k = 28{}^{\circ}
 
 Partialfaktor des Reibungswinkels   [SIA 267:2013, 5.3.2.2, Tabelle 1]
@@ -23842,7 +24052,7 @@ Partialfaktor des Reibungswinkels   [SIA 267:2013, 5.3.2.2, Tabelle 1]
 Reibungswinkel, Bemessungswert   [SIA 267:2013, 5.3.2.1, (5)]
     \varphi_{eff} = \arctan\left(\frac{\tan \varphi'_k}{\gamma_{\varphi}}\right) = \arctan\left(\frac{\tan 28{}^{\circ}}{1.2}\right) = 23.9{}^{\circ}
 
-Kohäsion, charakteristisch
+Kohäsion, charakteristisch, «Silt, sandig»
     c'_k = 3\,\mathrm{kPa}
 
 Partialfaktor der Kohäsion   [SIA 267:2013, 5.3.2.2, Tabelle 1]
@@ -23851,14 +24061,17 @@ Partialfaktor der Kohäsion   [SIA 267:2013, 5.3.2.2, Tabelle 1]
 Kohäsion, Bemessungswert   [SIA 267:2013, 5.3.2.1, (5)]
     c_{eff} = \frac{c'_k}{\gamma_c} = \frac{3\,\mathrm{kPa}}{1.5} = 2\,\mathrm{kPa}
 
-Raumlast des Bodens, ohne Partialfaktor   [SIA 267:2013, 5.3.2.2, Tabelle 1]
+Raumlast des Bodens, ohne Partialfaktor, «Silt, sandig»   [SIA 267:2013, 5.3.2.2, Tabelle 1]
     \gamma = 21\,\mathrm{kN}/\mathrm{m}^{3}
+
+Raumlast des Bodens unter dem Grundwasser, gesättigt, «Silt, sandig»   [SIA 267:2013, 5.3.2.2, Tabelle 1]
+    \gamma_g = 22\,\mathrm{kN}/\mathrm{m}^{3}
 
 Raumlast des Grundwassers, «Wasser»
     \gamma_w = \gamma_{fl} = 10\,\mathrm{kN}/\mathrm{m}^{3}
 
 Raumlast des Bodens unter Auftrieb
-    \gamma' = \gamma - \gamma_w = 21\,\mathrm{kN}/\mathrm{m}^{3} - 10\,\mathrm{kN}/\mathrm{m}^{3} = 11\,\mathrm{kN}/\mathrm{m}^{3}
+    \gamma' = \gamma_g - \gamma_w = 22\,\mathrm{kN}/\mathrm{m}^{3} - 10\,\mathrm{kN}/\mathrm{m}^{3} = 12\,\mathrm{kN}/\mathrm{m}^{3}
 
 Dauernde Auflast neben dem Fundament   [Kap. 9.2.5]
     q_{Ed} = 0\,\mathrm{kPa}
@@ -23925,12 +24138,12 @@ Schichten, die der Bruch erfasst.
 Überlagerung auf Höhe der Sohle, Lage 2: Grundwasser auf Höhe der Sohle   [Kap. 9.2.8]
     \begin{aligned}
       \sigma_{v,0} &= \gamma \cdot t_1 + \gamma' \cdot \left(t - t_1\right) + q_{Ed} \\
-      &= 21\,\mathrm{kN}/\mathrm{m}^{3} \cdot 1.5\,\mathrm{m} + 11\,\mathrm{kN}/\mathrm{m}^{3} \cdot \left(1.5\,\mathrm{m} - 1.5\,\mathrm{m}\right) + 0\,\mathrm{kPa} \\
+      &= 21\,\mathrm{kN}/\mathrm{m}^{3} \cdot 1.5\,\mathrm{m} + 12\,\mathrm{kN}/\mathrm{m}^{3} \cdot \left(1.5\,\mathrm{m} - 1.5\,\mathrm{m}\right) + 0\,\mathrm{kPa} \\
       &= 31.5\,\mathrm{kPa}
     \end{aligned}
 
 Raumlast im Gleitkörper, unter Wasser   [Kap. 9.2.8]
-    \gamma_G = \gamma' = 11\,\mathrm{kN}/\mathrm{m}^{3}
+    \gamma_G = \gamma' = 12\,\mathrm{kN}/\mathrm{m}^{3}
 
 Form, Tiefe, Gelände und Sohle
 ------------------------------
@@ -24005,18 +24218,18 @@ Lastneigungsfaktor des Gleitkörpergewichts   [Kap. 9.2.14]
 Bruchspannung in der Sohle   [Kap. 9.2.10]
     \begin{aligned}
       \sigma_f &= c_{eff} \cdot N_c \cdot s_c \cdot d_c \cdot i_c \cdot g_c \cdot b_c + \sigma_{v,0} \cdot N_q \cdot s_q \cdot d_q \cdot i_q \cdot g_q \cdot b_q + \tfrac{1}{2} \cdot \gamma_G \cdot b \cdot N_{\gamma} \cdot s_{\gamma} \cdot d_{\gamma} \cdot i_{\gamma} \cdot g_q \cdot b_{\gamma} \\
-      &= 2\,\mathrm{kPa} \cdot 19.19 \cdot 1.05 \cdot 1.26 \cdot 0.9 \cdot 1 \cdot 1 + 31.5\,\mathrm{kPa} \cdot 9.5 \cdot 1.04 \cdot 1.2 \cdot 0.91 \cdot 1 \cdot 1 + \tfrac{1}{2} \cdot 11\,\mathrm{kN}/\mathrm{m}^{3} \cdot 2\,\mathrm{m} \cdot 6.78 \cdot 0.96 \cdot 1 \cdot 0.88 \cdot 1 \cdot 1 \\
-      &= 451.1\,\mathrm{kPa}
+      &= 2\,\mathrm{kPa} \cdot 19.19 \cdot 1.05 \cdot 1.26 \cdot 0.9 \cdot 1 \cdot 1 + 31.5\,\mathrm{kPa} \cdot 9.5 \cdot 1.04 \cdot 1.2 \cdot 0.91 \cdot 1 \cdot 1 + \tfrac{1}{2} \cdot 12\,\mathrm{kN}/\mathrm{m}^{3} \cdot 2\,\mathrm{m} \cdot 6.78 \cdot 0.96 \cdot 1 \cdot 0.88 \cdot 1 \cdot 1 \\
+      &= 456.8\,\mathrm{kPa}
     \end{aligned}
 
 Grundbruchwiderstand   [Kap. 9.2.11; SIA 267:2013, 8.5.2.1, (29); 8.5.3.5]
-    N_{Rd} = \frac{\max\left[0;\ \sigma_f\right] \cdot b \cdot L}{\gamma_R} = \frac{\max\left[0;\ 451.1\,\mathrm{kPa}\right] \cdot 2\,\mathrm{m} \cdot 20\,\mathrm{m}}{1.2} = 15037.6\,\mathrm{kN}
+    N_{Rd} = \frac{\max\left[0;\ \sigma_f\right] \cdot b \cdot L}{\gamma_R} = \frac{\max\left[0;\ 456.8\,\mathrm{kPa}\right] \cdot 2\,\mathrm{m} \cdot 20\,\mathrm{m}}{1.2} = 15228.2\,\mathrm{kN}
 
 Einwirkung gegen Widerstand
-    N_{Ed} = 2000\,\mathrm{kN} \quad \le \quad N_{Rd} = 15037.6\,\mathrm{kN}
+    N_{Ed} = 2000\,\mathrm{kN} \quad \le \quad N_{Rd} = 15228.2\,\mathrm{kN}
 
 Erfüllungsgrad
-    \alpha_{eff,GB,\text{Tragsicherheit}} = \frac{N_{Rd}}{N_{Ed}} = \frac{15037.6\,\mathrm{kN}}{2000\,\mathrm{kN}} = 7.52 \quad \Rightarrow \quad \text{erfüllt}
+    \alpha_{eff,GB,\text{Tragsicherheit}} = \frac{N_{Rd}}{N_{Ed}} = \frac{15228.2\,\mathrm{kN}}{2000\,\mathrm{kN}} = 7.61 \quad \Rightarrow \quad \text{erfüllt}
 
 Sohlreibungswinkel im Verhältnis zum Reibungswinkel, δ_k/φ'_k   [SIA 267:2013, 8.4.1.1]
     k_{\delta} = 1
@@ -24048,7 +24261,7 @@ Erfüllungsgrad
 Grundbruch: Seeton
 ------------------
 
-Undrainierte Scherfestigkeit, charakteristisch
+Undrainierte Scherfestigkeit, charakteristisch, «Seeton, vorbelastet»
     s_{u,k} = 40\,\mathrm{kPa}
 
 Partialfaktor der undrainierten Scherfestigkeit   [SIA 267:2013, 5.3.2.2, Tabelle 1]
@@ -24057,7 +24270,7 @@ Partialfaktor der undrainierten Scherfestigkeit   [SIA 267:2013, 5.3.2.2, Tabell
 Undrainierte Scherfestigkeit, Bemessungswert   [SIA 267:2013, 5.3.2.1, (5)]
     s_{u,d} = \frac{s_{u,k}}{\gamma_{cu}} = \frac{40\,\mathrm{kPa}}{1.5} = 26.7\,\mathrm{kPa}
 
-Raumlast des Bodens, ohne Partialfaktor   [SIA 267:2013, 5.3.2.2, Tabelle 1]
+Raumlast des Bodens, ohne Partialfaktor, «Seeton, vorbelastet»   [SIA 267:2013, 5.3.2.2, Tabelle 1]
     \gamma = 21\,\mathrm{kN}/\mathrm{m}^{3}
 
 Dauernde Auflast neben dem Fundament   [Kap. 9.2.5]
@@ -24163,7 +24376,7 @@ Erfüllungsgrad
 Grundbruch: Schacht
 -------------------
 
-Undrainierte Scherfestigkeit, charakteristisch
+Undrainierte Scherfestigkeit, charakteristisch, «Ton, mittelsteif»
     s_{u,k} = 60\,\mathrm{kPa}
 
 Partialfaktor der undrainierten Scherfestigkeit   [SIA 267:2013, 5.3.2.2, Tabelle 1]
@@ -24172,7 +24385,7 @@ Partialfaktor der undrainierten Scherfestigkeit   [SIA 267:2013, 5.3.2.2, Tabell
 Undrainierte Scherfestigkeit, Bemessungswert   [SIA 267:2013, 5.3.2.1, (5)]
     s_{u,d} = \frac{s_{u,k}}{\gamma_{cu}} = \frac{60\,\mathrm{kPa}}{1.5} = 40\,\mathrm{kPa}
 
-Raumlast des Bodens, ohne Partialfaktor   [SIA 267:2013, 5.3.2.2, Tabelle 1]
+Raumlast des Bodens, ohne Partialfaktor, «Ton, mittelsteif»   [SIA 267:2013, 5.3.2.2, Tabelle 1]
     \gamma = 21\,\mathrm{kN}/\mathrm{m}^{3}
 
 Dauernde Auflast neben dem Fundament   [Kap. 9.2.5]
@@ -24284,19 +24497,19 @@ Grösste Dicke einer Teilschicht   [Kap. 8.3]
 Dicke der Schicht 1
     d_{1} = 5\,\mathrm{m}
 
-M_E-Wert der Schicht 1, Erstbelastung   [Kap. 5.3, 8.5; SIA 267:2013, 5.3.2.8]
+M_E-Wert der Schicht 1, Erstbelastung, «Kiessand»   [Kap. 5.3, 8.5; SIA 267:2013, 5.3.2.8]
     M_{E,1} = 1000\,\mathrm{MN}/\mathrm{m}^{2}
 
-M_E-Wert der Schicht 1, Wiederbelastung   [Kap. 5.3, 8.5; SIA 267:2013, 5.3.2.8]
+M_E-Wert der Schicht 1, Wiederbelastung, «Kiessand»   [Kap. 5.3, 8.5; SIA 267:2013, 5.3.2.8]
     M'_{E,1} = 3000\,\mathrm{MN}/\mathrm{m}^{2}
 
 Dicke der Schicht 2
     d_{2} = 4\,\mathrm{m}
 
-M_E-Wert der Schicht 2, Erstbelastung   [Kap. 5.3, 8.5; SIA 267:2013, 5.3.2.8]
+M_E-Wert der Schicht 2, Erstbelastung, «Ton, weich»   [Kap. 5.3, 8.5; SIA 267:2013, 5.3.2.8]
     M_{E,2} = 4\,\mathrm{MN}/\mathrm{m}^{2}
 
-M_E-Wert der Schicht 2, Wiederbelastung   [Kap. 5.3, 8.5; SIA 267:2013, 5.3.2.8]
+M_E-Wert der Schicht 2, Wiederbelastung, «Ton, weich»   [Kap. 5.3, 8.5; SIA 267:2013, 5.3.2.8]
     M'_{E,2} = 24\,\mathrm{MN}/\mathrm{m}^{2}
 
 Setzung
@@ -24390,28 +24603,28 @@ Grösste Dicke einer Teilschicht   [Kap. 8.3]
 Dicke der Schicht 1
     d_{1} = 1.5\,\mathrm{m}
 
-M_E-Wert der Schicht 1, Erstbelastung   [Kap. 5.3, 8.5; SIA 267:2013, 5.3.2.8]
+M_E-Wert der Schicht 1, Erstbelastung, «Auffüllung»   [Kap. 5.3, 8.5; SIA 267:2013, 5.3.2.8]
     M_{E,1} = 8\,\mathrm{MN}/\mathrm{m}^{2}
 
-M_E-Wert der Schicht 1, Wiederbelastung   [Kap. 5.3, 8.5; SIA 267:2013, 5.3.2.8]
+M_E-Wert der Schicht 1, Wiederbelastung, «Auffüllung»   [Kap. 5.3, 8.5; SIA 267:2013, 5.3.2.8]
     M'_{E,1} = 30\,\mathrm{MN}/\mathrm{m}^{2}
 
 Dicke der Schicht 2
     d_{2} = 6\,\mathrm{m}
 
-M_E-Wert der Schicht 2, Erstbelastung   [Kap. 5.3, 8.5; SIA 267:2013, 5.3.2.8]
+M_E-Wert der Schicht 2, Erstbelastung, «Seeton»   [Kap. 5.3, 8.5; SIA 267:2013, 5.3.2.8]
     M_{E,2} = 5\,\mathrm{MN}/\mathrm{m}^{2}
 
-M_E-Wert der Schicht 2, Wiederbelastung   [Kap. 5.3, 8.5; SIA 267:2013, 5.3.2.8]
+M_E-Wert der Schicht 2, Wiederbelastung, «Seeton»   [Kap. 5.3, 8.5; SIA 267:2013, 5.3.2.8]
     M'_{E,2} = 25\,\mathrm{MN}/\mathrm{m}^{2}
 
 Dicke der Schicht 3
     d_{3} = 4\,\mathrm{m}
 
-M_E-Wert der Schicht 3, Erstbelastung   [Kap. 5.3, 8.5; SIA 267:2013, 5.3.2.8]
+M_E-Wert der Schicht 3, Erstbelastung, «Ton, siltig»   [Kap. 5.3, 8.5; SIA 267:2013, 5.3.2.8]
     M_{E,3} = 7\,\mathrm{MN}/\mathrm{m}^{2}
 
-M_E-Wert der Schicht 3, Wiederbelastung   [Kap. 5.3, 8.5; SIA 267:2013, 5.3.2.8]
+M_E-Wert der Schicht 3, Wiederbelastung, «Ton, siltig»   [Kap. 5.3, 8.5; SIA 267:2013, 5.3.2.8]
     M'_{E,3} = 35\,\mathrm{MN}/\mathrm{m}^{2}
 
 Setzung
@@ -24516,32 +24729,41 @@ Umrechnungsfaktor des äusseren Widerstands   [SIA 267:2013, 9.5.2.2.5, (48)]
 Dicke der Schicht 1
     d_{1} = 2.5\,\mathrm{m}
 
-Raumlast der Schicht 1
+Raumlast der Schicht 1 über dem Grundwasser, «Auffüllung»
     \gamma_{1} = 19\,\mathrm{kN}/\mathrm{m}^{3}
 
-Reibungswinkel der Schicht 1, charakteristisch
+Raumlast der Schicht 1 unter dem Grundwasser, «Auffüllung»
+    \gamma_{g,1} = 20\,\mathrm{kN}/\mathrm{m}^{3}
+
+Reibungswinkel der Schicht 1, charakteristisch, «Auffüllung»
     \varphi'_{k,1} = 30{}^{\circ}
 
-Kohäsion der Schicht 1, charakteristisch
+Kohäsion der Schicht 1, charakteristisch, «Auffüllung»
     c'_{k,1} = 0\,\mathrm{kPa}
+
+Steifemodul der Schicht 1, charakteristisch, «Auffüllung»
+    E_{s,k,1} = 8\,\mathrm{MN}/\mathrm{m}^{2}
 
 Mantelreibung in der Schicht 1, charakteristisch
     q_{s,k,1} = 0\,\mathrm{kPa}
 
-Verformungsmodul der Schicht 1, charakteristisch
-    E_{s,k,1} = 8\,\mathrm{MN}/\mathrm{m}^{2}
-
 Dicke der Schicht 2
     d_{2} = 7\,\mathrm{m}
 
-Raumlast der Schicht 2
+Raumlast der Schicht 2 über dem Grundwasser, «Kies, sandig»
     \gamma_{2} = 21\,\mathrm{kN}/\mathrm{m}^{3}
 
-Reibungswinkel der Schicht 2, charakteristisch
+Raumlast der Schicht 2 unter dem Grundwasser, «Kies, sandig»
+    \gamma_{g,2} = 22\,\mathrm{kN}/\mathrm{m}^{3}
+
+Reibungswinkel der Schicht 2, charakteristisch, «Kies, sandig»
     \varphi'_{k,2} = 34{}^{\circ}
 
-Kohäsion der Schicht 2, charakteristisch
+Kohäsion der Schicht 2, charakteristisch, «Kies, sandig»
     c'_{k,2} = 0\,\mathrm{kPa}
+
+Steifemodul der Schicht 2, charakteristisch, «Kies, sandig»
+    E_{s,k,2} = 50\,\mathrm{MN}/\mathrm{m}^{2}
 
 Erddruckbeiwert am Mantel in der Schicht 2   [Kap. 12.5]
     K_{2} = 0.44
@@ -24549,29 +24771,29 @@ Erddruckbeiwert am Mantel in der Schicht 2   [Kap. 12.5]
 Reibungswinkel Pfahl–Boden in der Schicht 2, als Teil von φ'_k   [Kap. 12.5]
     k_{\delta,2} = 1
 
-Verformungsmodul der Schicht 2, charakteristisch
-    E_{s,k,2} = 50\,\mathrm{MN}/\mathrm{m}^{2}
-
 Dicke der Schicht 3
     d_{3} = 20\,\mathrm{m}
 
-Raumlast der Schicht 3
+Raumlast der Schicht 3 über dem Grundwasser, «Moräne»
     \gamma_{3} = 22\,\mathrm{kN}/\mathrm{m}^{3}
 
-Reibungswinkel der Schicht 3, charakteristisch
+Raumlast der Schicht 3 unter dem Grundwasser, «Moräne»
+    \gamma_{g,3} = 23\,\mathrm{kN}/\mathrm{m}^{3}
+
+Reibungswinkel der Schicht 3, charakteristisch, «Moräne»
     \varphi'_{k,3} = 36{}^{\circ}
 
-Kohäsion der Schicht 3, charakteristisch
+Kohäsion der Schicht 3, charakteristisch, «Moräne»
     c'_{k,3} = 5\,\mathrm{kPa}
+
+Steifemodul der Schicht 3, charakteristisch, «Moräne»
+    E_{s,k,3} = 100\,\mathrm{MN}/\mathrm{m}^{2}
 
 Erddruckbeiwert am Mantel in der Schicht 3   [Kap. 12.5]
     K_{3} = 0.6
 
 Reibungswinkel Pfahl–Boden in der Schicht 3, als Teil von φ'_k   [Kap. 12.5]
     k_{\delta,3} = 0.8
-
-Verformungsmodul der Schicht 3, charakteristisch
-    E_{s,k,3} = 100\,\mathrm{MN}/\mathrm{m}^{2}
 
 Raumlast des Grundwassers, «Wasser»
     \gamma_w = \gamma_{fl} = 10\,\mathrm{kN}/\mathrm{m}^{3}
@@ -24585,7 +24807,7 @@ Mantel
 Umfang des Pfahls
     U = \pi \cdot D = \pi \cdot 900\,\mathrm{mm} = 2.827\,\mathrm{m}
 
-Wirksame Spannung aus dem Gewicht des Bodens darüber   [Kap. 12.5]
+Wirksame Spannung aus dem Gewicht des Bodens darüber, je Schicht über dem Grundwasser mit γ, darunter mit γ_g   [Kap. 12.5]
     \sigma'_v(z) = \sum \gamma_i \, t_i - u(z) \qquad u(z) = \gamma_w \cdot \max\left(0;\ z - t_w\right)
 
 Mantelreibung drainiert, σ'_v in der Mitte des Stücks   [Kap. 12.5]
@@ -24599,13 +24821,13 @@ Mantelreibung je Stück
     ---------------  -----------------  -----------------  ---------------  -------------------------  -----------------------  --------------------------------
     1: Auffüllung                 1.00               2.50             1.50                          –                      0.0                               0.0
     2: Kies, sandig               2.50               4.00             1.50                       63.2                     18.8                              28.2
-    2: Kies, sandig               4.00               9.50             5.50                      109.2                     32.4                             178.3
-    3: Moräne                     9.50              13.00             3.50                      160.5                     52.9                             185.3
+    2: Kies, sandig               4.00               9.50             5.50                      112.0                     33.2                             182.8
+    3: Moräne                     9.50              13.00             3.50                      167.8                     55.3                             193.7
 [i] Hinweis: Schicht 3: K = 0.60 liegt über K_0 ≈ 1 − sin φ'_k = 0.41 (Kap. 2.7). An einem Bohrpfahl
 erreicht K nach dem Buch höchstens etwa K_0, und K_0 wächst mit der Vorbelastung (Kap. 12.5).
 
 Mantelwiderstand   [Kap. 12.5; SIA 267:2013, 9.4.4.1.1]
-    R_{s,k} = U \cdot \sum h \, q_{s,k} = 2.827\,\mathrm{m} \cdot 391.8\,\mathrm{kN}/\mathrm{m} = 1108\,\mathrm{kN}
+    R_{s,k} = U \cdot \sum h \, q_{s,k} = 2.827\,\mathrm{m} \cdot 404.6\,\mathrm{kN}/\mathrm{m} = 1144\,\mathrm{kN}
 
 Fuss
 ----
@@ -24642,26 +24864,26 @@ Form- und Tiefenfaktor, abgelesen nach φ'_k und h/D   [Kap. 12.5, Bild 12.4]
     X = X\left(\varphi'_{k,3}, \tfrac{h}{D}\right) = X\left(36{}^{\circ}, \tfrac{3.5\,\mathrm{m}}{900\,\mathrm{mm}}\right) = 2.38
 
 Wirksame Spannung am Fuss   [Kap. 12.5]
-    \sigma'_{v,F} = \sum \gamma_i \, t_i - u = 181.5\,\mathrm{kPa}
+    \sigma'_{v,F} = \sum \gamma_i \, t_i - u = 190.5\,\mathrm{kPa}
 
 Spitzendruck, drainiert   [Kap. 12.5, Bild 12.4]
     \begin{aligned}
       q_{b,k} &= \left(c^{*} \cdot N_c + \sigma'_{v,F} \cdot N_q\right) \cdot X \\
-      &= \left(3.3\,\mathrm{kPa} \cdot 19.32 + 181.5\,\mathrm{kPa} \cdot 9.6\right) \cdot 2.38 \\
-      &= 4297\,\mathrm{kPa}
+      &= \left(3.3\,\mathrm{kPa} \cdot 19.32 + 190.5\,\mathrm{kPa} \cdot 9.6\right) \cdot 2.38 \\
+      &= 4502\,\mathrm{kPa}
     \end{aligned}
 
 Spitzenwiderstand   [Kap. 12.5, Bild 12.4; SIA 267:2013, 9.4.4.1.1]
-    R_{b,k} = A_b \cdot q_{b,k} = 0.636\,\mathrm{m}^{2} \cdot 4297\,\mathrm{kPa} = 2734\,\mathrm{kN}
+    R_{b,k} = A_b \cdot q_{b,k} = 0.636\,\mathrm{m}^{2} \cdot 4502\,\mathrm{kPa} = 2864\,\mathrm{kN}
 
 Charakteristischer äusserer Widerstand
 --------------------------------------
 
 Äusserer Widerstand auf Druck, charakteristisch   [SIA 267:2013, 9.4.4.1.1, (41); 9.4.4.1.6]
-    R_{a,k} = R_{b,k} + R_{s,k} = 2734\,\mathrm{kN} + 1108\,\mathrm{kN} = 3841\,\mathrm{kN}
+    R_{a,k} = R_{b,k} + R_{s,k} = 2864\,\mathrm{kN} + 1144\,\mathrm{kN} = 4008\,\mathrm{kN}
 
 Äusserer Widerstand auf Zug, charakteristisch: nur der Mantel   [SIA 267:2013, 9.4.4.1.1]
-    R_{a,k,Z} = R_{s,k} = 1108\,\mathrm{kN}
+    R_{a,k,Z} = R_{s,k} = 1144\,\mathrm{kN}
 [*] Annahme: Auf Zug trägt nur der Mantel, mit derselben Mantelreibung wie auf Druck – nach Vorgabe,
 nicht nachgeschlagen. Ein Zugpfahl muss die Zugkraft über seine ganze Länge tragen (SIA 267:2013,
 9.5.3.4.2).
@@ -24675,7 +24897,7 @@ Widerstandsbeiwert auf Druck   [SIA 267:2013, 9.5.2.2.4, (43)]
     \gamma_{M,a} = 1.3
 
 Äusserer Widerstand auf Druck, Bemessungswert   [SIA 267:2013, 9.5.2.2.1, (42)]
-    R_{a,d} = \frac{\eta_a \cdot R_{a,k}}{\gamma_{M,a}} = \frac{0.7 \cdot 3841\,\mathrm{kN}}{1.3} = 2068\,\mathrm{kN}
+    R_{a,d} = \frac{\eta_a \cdot R_{a,k}}{\gamma_{M,a}} = \frac{0.7 \cdot 4008\,\mathrm{kN}}{1.3} = 2158\,\mathrm{kN}
 
 Bemessungswert auf Zug
 ----------------------
@@ -24684,16 +24906,16 @@ Widerstandsbeiwert auf Zug   [SIA 267:2013, 9.5.2.2.4, (44)]
     \gamma_{M,a} = 1.6
 
 Äusserer Widerstand auf Zug, Bemessungswert   [SIA 267:2013, 9.5.2.2.1, (42)]
-    R_{a,d,Z} = \frac{\eta_a \cdot R_{a,k,Z}}{\gamma_{M,a}} = \frac{0.7 \cdot 1108\,\mathrm{kN}}{1.6} = 485\,\mathrm{kN}
+    R_{a,d,Z} = \frac{\eta_a \cdot R_{a,k,Z}}{\gamma_{M,a}} = \frac{0.7 \cdot 1144\,\mathrm{kN}}{1.6} = 501\,\mathrm{kN}
 
 Äusserer Widerstand – Druck
 ---------------------------
 
 Einwirkung gegen Widerstand auf Druck
-    N_{Ed} = 2000\,\mathrm{kN} \quad \le \quad R_{a,d} = 2068\,\mathrm{kN}
+    N_{Ed} = 2000\,\mathrm{kN} \quad \le \quad R_{a,d} = 2158\,\mathrm{kN}
 
 Erfüllungsgrad
-    \alpha_{eff,a,\text{Druck}} = \frac{R_{a,d}}{N_{Ed}} = \frac{2068\,\mathrm{kN}}{2000\,\mathrm{kN}} = 1.03 \quad \Rightarrow \quad \text{erfüllt}
+    \alpha_{eff,a,\text{Druck}} = \frac{R_{a,d}}{N_{Ed}} = \frac{2158\,\mathrm{kN}}{2000\,\mathrm{kN}} = 1.08 \quad \Rightarrow \quad \text{erfüllt}
 
 Äusserer Widerstand – Zug
 -------------------------
@@ -24701,10 +24923,10 @@ Erfüllungsgrad
 N_Ed ist negativ: der Pfahl wird gezogen, mit Z_Ed = −N_Ed.
 
 Einwirkung gegen Widerstand auf Zug
-    Z_{Ed} = 300\,\mathrm{kN} \quad \le \quad R_{a,d,Z} = 485\,\mathrm{kN}
+    Z_{Ed} = 300\,\mathrm{kN} \quad \le \quad R_{a,d,Z} = 501\,\mathrm{kN}
 
 Erfüllungsgrad
-    \alpha_{eff,a,\text{Zug}} = \frac{R_{a,d,Z}}{Z_{Ed}} = \frac{485\,\mathrm{kN}}{300\,\mathrm{kN}} = 1.62 \quad \Rightarrow \quad \text{erfüllt}
+    \alpha_{eff,a,\text{Zug}} = \frac{R_{a,d,Z}}{Z_{Ed}} = \frac{501\,\mathrm{kN}}{300\,\mathrm{kN}} = 1.67 \quad \Rightarrow \quad \text{erfüllt}
 
 Zahl der Längsstäbe
     n = 12
@@ -24967,8 +25189,8 @@ Erdwiderstand am Pfahl, charakteristisch, z ab Terrain – geteilt an den Schich
     ---------------  -----------------  -----------------  --------------------------  --------------------------
     1: Auffüllung                 1.00               2.50                         137                         342
     2: Kies, sandig               2.50               4.00                         417                         694
-    2: Kies, sandig               4.00               9.50                         694                        1226
-    3: Moräne                     9.50              13.00                        1420                        1827
+    2: Kies, sandig               4.00               9.50                         694                        1274
+    3: Moräne                     9.50              13.00                        1473                        1914
 
 Brüche
 ------
@@ -25007,9 +25229,9 @@ Hebel des Moments über dem Kopf
 Die Brüche an ihrer ungünstigsten Lage, s ab Kopf
     Bruch                           s\ [\mathrm{m}]  H\ [\mathrm{kN}]
     ------------------------------  ---------------  ----------------
-    Drehung des ganzen Pfahls                  9.37            3355.4
+    Drehung des ganzen Pfahls                  9.40            3421.2
     Gelenk im Pfahl                            1.73             458.4
-    Verschiebung des ganzen Pfahls                –           12154.6
+    Verschiebung des ganzen Pfahls                –           12533.7
 
 Der kleinste Bruch: Gelenk im Pfahl   [SIA 267:2013, 9.4.4.2.2]
     R_{tr,k} = 458.4\,\mathrm{kN}
@@ -25170,32 +25392,38 @@ Umrechnungsfaktor des äusseren Widerstands   [SIA 267:2013, 9.5.2.2.5, (48)]
 Dicke der Schicht 1
     d_{1} = 8\,\mathrm{m}
 
-Raumlast der Schicht 1
+Raumlast der Schicht 1 über dem Grundwasser, «Seeton»
     \gamma_{1} = 18\,\mathrm{kN}/\mathrm{m}^{3}
 
-Undrainierte Scherfestigkeit der Schicht 1, charakteristisch
+Raumlast der Schicht 1 unter dem Grundwasser, «Seeton»
+    \gamma_{g,1} = 19\,\mathrm{kN}/\mathrm{m}^{3}
+
+Undrainierte Scherfestigkeit der Schicht 1, charakteristisch, «Seeton»
     s_{u,k,1} = 25\,\mathrm{kPa}
+
+Steifemodul der Schicht 1, charakteristisch, «Seeton»
+    E_{s,k,1} = 6\,\mathrm{MN}/\mathrm{m}^{2}
 
 Adhäsion in der Schicht 1, als Teil von s_u,k   [Kap. 12.5]
     \alpha_{1} = 0.6
 
-Verformungsmodul der Schicht 1, charakteristisch
-    E_{s,k,1} = 6\,\mathrm{MN}/\mathrm{m}^{2}
-
 Dicke der Schicht 2
     d_{2} = 20\,\mathrm{m}
 
-Raumlast der Schicht 2
+Raumlast der Schicht 2 über dem Grundwasser, «Ton, steif»
     \gamma_{2} = 20\,\mathrm{kN}/\mathrm{m}^{3}
 
-Undrainierte Scherfestigkeit der Schicht 2, charakteristisch
+Raumlast der Schicht 2 unter dem Grundwasser, «Ton, steif»
+    \gamma_{g,2} = 21\,\mathrm{kN}/\mathrm{m}^{3}
+
+Undrainierte Scherfestigkeit der Schicht 2, charakteristisch, «Ton, steif»
     s_{u,k,2} = 110\,\mathrm{kPa}
+
+Steifemodul der Schicht 2, charakteristisch, «Ton, steif»
+    E_{s,k,2} = 40\,\mathrm{MN}/\mathrm{m}^{2}
 
 Adhäsion in der Schicht 2, als Teil von s_u,k   [Kap. 12.5]
     \alpha_{2} = 0.9
-
-Verformungsmodul der Schicht 2, charakteristisch
-    E_{s,k,2} = 40\,\mathrm{MN}/\mathrm{m}^{2}
 
 Raumlast des Grundwassers, «Wasser»
     \gamma_w = \gamma_{fl} = 10\,\mathrm{kN}/\mathrm{m}^{3}
@@ -25533,10 +25761,10 @@ Erdwiderstand am Pfahl, charakteristisch, z ab Terrain – geteilt an den Schich
     Schicht        z_o\ [\mathrm{m}]  z_u\ [\mathrm{m}]  p_{E,k,o}\ [\mathrm{kN/m}]  p_{E,k,u}\ [\mathrm{kN/m}]
     -------------  -----------------  -----------------  --------------------------  --------------------------
     1: Seeton                   0.50               1.00                         212                         245
-    1: Seeton                   1.00               2.78                         245                         360
-    1: Seeton                   2.78               8.00                         360                         360
-    2: Ton, steif               8.00              11.80                        1310                        1584
-    2: Ton, steif              11.80              15.50                        1584                        1584
+    1: Seeton                   1.00               2.68                         245                         360
+    1: Seeton                   2.68               8.00                         360                         360
+    2: Ton, steif               8.00              11.29                        1336                        1584
+    2: Ton, steif              11.29              15.50                        1584                        1584
 
 Brüche
 ------
@@ -25572,21 +25800,21 @@ Biegewiderstand im Bruch, der kleinere: dazwischen ist er nicht kleiner, die Fl�
 Die Brüche an ihrer ungünstigsten Lage, s ab Kopf
     Bruch                             s\ [\mathrm{m}]  H\ [\mathrm{kN}]
     --------------------------------  ---------------  ----------------
-    Gelenk am Kopf, darunter Drehung            11.77            3664.9
-    Gelenke am Kopf und im Pfahl                 5.00            1633.9
-    Verschiebung des ganzen Pfahls                  –           13892.1
+    Gelenk am Kopf, darunter Drehung            11.74            3692.0
+    Gelenke am Kopf und im Pfahl                 5.00            1637.5
+    Verschiebung des ganzen Pfahls                  –           14009.2
 
 Der kleinste Bruch: Gelenke am Kopf und im Pfahl   [SIA 267:2013, 9.4.4.2.2]
-    R_{tr,k} = 1633.9\,\mathrm{kN}
+    R_{tr,k} = 1637.5\,\mathrm{kN}
 
 Äusserer Widerstand quer, Bemessungswert   [SIA 267:2013, 9.5.2.2.1, (42); 9.5.2.3.1, (49)]
-    R_{tr,d} = \frac{\eta_{a,tr} \cdot R_{tr,k}}{\gamma_{M,a}} = \frac{0.7 \cdot 1633.9\,\mathrm{kN}}{1.4} = 816.9\,\mathrm{kN}
+    R_{tr,d} = \frac{\eta_{a,tr} \cdot R_{tr,k}}{\gamma_{M,a}} = \frac{0.7 \cdot 1637.5\,\mathrm{kN}}{1.4} = 818.7\,\mathrm{kN}
 
 Querkraft gegen Widerstand quer
-    H_{Ed} = 300\,\mathrm{kN} \quad \le \quad R_{tr,d} = 816.9\,\mathrm{kN}
+    H_{Ed} = 300\,\mathrm{kN} \quad \le \quad R_{tr,d} = 818.7\,\mathrm{kN}
 
 Erfüllungsgrad
-    \alpha_{eff,tr,\text{Druck}} = \frac{R_{tr,d}}{H_{Ed}} = \frac{816.9\,\mathrm{kN}}{300\,\mathrm{kN}} = 2.72 \quad \Rightarrow \quad \text{erfüllt}
+    \alpha_{eff,tr,\text{Druck}} = \frac{R_{tr,d}}{H_{Ed}} = \frac{818.7\,\mathrm{kN}}{300\,\mathrm{kN}} = 2.73 \quad \Rightarrow \quad \text{erfüllt}
 
 Tiefe unter Terrain, wo die Bettungskraft dem Erdwiderstand am nächsten kommt
     z = 8\,\mathrm{m}
@@ -25895,20 +26123,23 @@ Spitzendruck, charakteristisch
 Dicke der Schicht 1
     d_{1} = 12\,\mathrm{m}
 
-Raumlast der Schicht 1
+Raumlast der Schicht 1 über dem Grundwasser, «Kies»
     \gamma_{1} = 21\,\mathrm{kN}/\mathrm{m}^{3}
 
-Reibungswinkel der Schicht 1, charakteristisch
+Raumlast der Schicht 1 unter dem Grundwasser, «Kies»
+    \gamma_{g,1} = 22\,\mathrm{kN}/\mathrm{m}^{3}
+
+Reibungswinkel der Schicht 1, charakteristisch, «Kies»
     \varphi'_{k,1} = 35{}^{\circ}
 
-Kohäsion der Schicht 1, charakteristisch
+Kohäsion der Schicht 1, charakteristisch, «Kies»
     c'_{k,1} = 0\,\mathrm{kPa}
+
+Steifemodul der Schicht 1, charakteristisch, «Kies»
+    E_{s,k,1} = 80\,\mathrm{MN}/\mathrm{m}^{2}
 
 Mantelreibung in der Schicht 1, charakteristisch
     q_{s,k,1} = 120\,\mathrm{kPa}
-
-Verformungsmodul der Schicht 1, charakteristisch
-    E_{s,k,1} = 80\,\mathrm{MN}/\mathrm{m}^{2}
 
 Raumlast des Grundwassers, «Wasser»
     \gamma_w = \gamma_{fl} = 10\,\mathrm{kN}/\mathrm{m}^{3}
@@ -26361,10 +26592,10 @@ durch die Linie ihrer Oberkante gezeichnet und reicht bis zur nächsten Linie da
 ohne Ende; die oberste Linie ist das Gelände.
 
 Schichten
-    Schicht    Verhalten  \gamma\ [\mathrm{kN/m^3}]  \gamma_g\ [\mathrm{kN/m^3}]  \varphi'_k\ [^\circ]  c'_k\ [\mathrm{kPa}]  s_{u,k}\ [\mathrm{kPa}]    y\ [\mathrm{m}]
-    -------  -----------  -------------------------  ---------------------------  --------------------  --------------------  -----------------------  -----------------
-         S1    drainiert                       19.0                         20.0                  32.0                   5.0                        –  5.00 \ldots 10.00
-         S2  undrainiert                       19.0                         19.5                     –                     –                     40.0   2.00 \ldots 4.00
+    Schicht         Boden    Verhalten  \gamma\ [\mathrm{kN/m^3}]  \gamma_g\ [\mathrm{kN/m^3}]  \varphi'_k\ [^\circ]  c'_k\ [\mathrm{kPa}]  s_{u,k}\ [\mathrm{kPa}]    y\ [\mathrm{m}]
+    -------  ------------  -----------  -------------------------  ---------------------------  --------------------  --------------------  -----------------------  -----------------
+         S1  Sand, siltig    drainiert                       19.0                         20.0                  32.0                   5.0                        –  5.00 \ldots 10.00
+         S2           Ton  undrainiert                       19.0                         19.5                     –                     –                     40.0   2.00 \ldots 4.00
 
 Grundwasserspiegel W1, zwischen y = 5.00 und 6.00 m.
 
@@ -26670,9 +26901,9 @@ durch die Linie ihrer Oberkante gezeichnet und reicht bis zur nächsten Linie da
 ohne Ende; die oberste Linie ist das Gelände.
 
 Schichten
-    Schicht  Verhalten  \gamma\ [\mathrm{kN/m^3}]  \gamma_g\ [\mathrm{kN/m^3}]  \varphi'_k\ [^\circ]  c'_k\ [\mathrm{kPa}]  s_{u,k}\ [\mathrm{kPa}]   y\ [\mathrm{m}]
-    -------  ---------  -------------------------  ---------------------------  --------------------  --------------------  -----------------------  ----------------
-         S1  drainiert                       19.0                         20.0                  21.0                   8.0                        –  0.00 \ldots 5.00
+    Schicht           Boden  Verhalten  \gamma\ [\mathrm{kN/m^3}]  \gamma_g\ [\mathrm{kN/m^3}]  \varphi'_k\ [^\circ]  c'_k\ [\mathrm{kPa}]  s_{u,k}\ [\mathrm{kPa}]   y\ [\mathrm{m}]
+    -------  --------------  ---------  -------------------------  ---------------------------  --------------------  --------------------  -----------------------  ----------------
+         S1  Ton, gesättigt  drainiert                       19.0                         20.0                  21.0                   8.0                        –  0.00 \ldots 5.00
 
 Ohne Grundwasser.
 
@@ -26832,9 +27063,9 @@ durch die Linie ihrer Oberkante gezeichnet und reicht bis zur nächsten Linie da
 ohne Ende; die oberste Linie ist das Gelände.
 
 Schichten
-    Schicht  Verhalten  \gamma\ [\mathrm{kN/m^3}]  \gamma_g\ [\mathrm{kN/m^3}]  \varphi'_k\ [^\circ]  c'_k\ [\mathrm{kPa}]  s_{u,k}\ [\mathrm{kPa}]    y\ [\mathrm{m}]
-    -------  ---------  -------------------------  ---------------------------  --------------------  --------------------  -----------------------  -----------------
-         S1  drainiert                       19.0                         20.0                  30.0                   2.0                        –  -6.00 \ldots 0.00
+    Schicht  Boden  Verhalten  \gamma\ [\mathrm{kN/m^3}]  \gamma_g\ [\mathrm{kN/m^3}]  \varphi'_k\ [^\circ]  c'_k\ [\mathrm{kPa}]  s_{u,k}\ [\mathrm{kPa}]    y\ [\mathrm{m}]
+    -------  -----  ---------  -------------------------  ---------------------------  --------------------  --------------------  -----------------------  -----------------
+         S1   Sand  drainiert                       19.0                         20.0                  30.0                   2.0                        –  -6.00 \ldots 0.00
 
 Ohne Grundwasser.
 
@@ -27079,9 +27310,9 @@ durch die Linie ihrer Oberkante gezeichnet und reicht bis zur nächsten Linie da
 ohne Ende; die oberste Linie ist das Gelände.
 
 Schichten
-    Schicht  Verhalten  \gamma\ [\mathrm{kN/m^3}]  \gamma_g\ [\mathrm{kN/m^3}]  \varphi'_k\ [^\circ]  c'_k\ [\mathrm{kPa}]  s_{u,k}\ [\mathrm{kPa}]   y\ [\mathrm{m}]
-    -------  ---------  -------------------------  ---------------------------  --------------------  --------------------  -----------------------  ----------------
-         S1  drainiert                       19.0                         20.0                  32.0                   4.0                        –  0.00 \ldots 8.00
+    Schicht     Boden  Verhalten  \gamma\ [\mathrm{kN/m^3}]  \gamma_g\ [\mathrm{kN/m^3}]  \varphi'_k\ [^\circ]  c'_k\ [\mathrm{kPa}]  s_{u,k}\ [\mathrm{kPa}]   y\ [\mathrm{m}]
+    -------  --------  ---------  -------------------------  ---------------------------  --------------------  --------------------  -----------------------  ----------------
+         S1  Ufersand  drainiert                       19.0                         20.0                  32.0                   4.0                        –  0.00 \ldots 8.00
 
 Grundwasserspiegel W1, auf y = 7.00 m. Rasch abgesenkt auf AS1, auf y = 1.00 m: Das freie Wasser
 sinkt bis dorthin, das Wasser im Boden folgt nicht so rasch. Der Porenwasserdruck gilt darum vom
@@ -27189,9 +27420,9 @@ durch die Linie ihrer Oberkante gezeichnet und reicht bis zur nächsten Linie da
 ohne Ende; die oberste Linie ist das Gelände.
 
 Schichten
-    Schicht  Verhalten  \gamma\ [\mathrm{kN/m^3}]  \gamma_g\ [\mathrm{kN/m^3}]  \varphi'_k\ [^\circ]  c'_k\ [\mathrm{kPa}]  s_{u,k}\ [\mathrm{kPa}]    y\ [\mathrm{m}]
-    -------  ---------  -------------------------  ---------------------------  --------------------  --------------------  -----------------------  -----------------
-         S1  drainiert                       20.0                         21.0                  32.0                   8.0                        –  0.00 \ldots 10.00
+    Schicht     Boden  Verhalten  \gamma\ [\mathrm{kN/m^3}]  \gamma_g\ [\mathrm{kN/m^3}]  \varphi'_k\ [^\circ]  c'_k\ [\mathrm{kPa}]  s_{u,k}\ [\mathrm{kPa}]    y\ [\mathrm{m}]
+    -------  --------  ---------  -------------------------  ---------------------------  --------------------  --------------------  -----------------------  -----------------
+         S1  Hanglehm  drainiert                       20.0                         21.0                  32.0                   8.0                        –  0.00 \ldots 10.00
 
 Ohne Grundwasser.
 
@@ -27413,9 +27644,9 @@ Tiefen gelten lotrecht. Lasten, Wände und Anker hat er keine, Wasser strömt nu
 nach Vorgabe, nicht nachgeschlagen: wo es anders ist, zeichnet man die Böschung.
 
 Hang
-    \alpha\ [^\circ]  t\ [\mathrm{m}]  t_w\ [\mathrm{m}]  Verhalten  \gamma\ [\mathrm{kN/m^3}]  \gamma_g\ [\mathrm{kN/m^3}]  \varphi'_k\ [^\circ]  c'_k\ [\mathrm{kPa}]  s_{u,k}\ [\mathrm{kPa}]
-    ----------------  ---------------  -----------------  ---------  -------------------------  ---------------------------  --------------------  --------------------  -----------------------
-                20.0             3.00               0.00  drainiert                       21.0                         21.0                  30.0                   0.0                        –
+    \alpha\ [^\circ]  t\ [\mathrm{m}]  t_w\ [\mathrm{m}]            Boden  Verhalten  \gamma\ [\mathrm{kN/m^3}]  \gamma_g\ [\mathrm{kN/m^3}]  \varphi'_k\ [^\circ]  c'_k\ [\mathrm{kPa}]  s_{u,k}\ [\mathrm{kPa}]
+    ----------------  ---------------  -----------------  ---------------  ---------  -------------------------  ---------------------------  --------------------  --------------------  -----------------------
+                20.0             3.00               0.00  Sand, gesättigt  drainiert                       21.0                         21.0                  30.0                   0.0                        –
 
 Geländebruch
 ------------
@@ -27486,9 +27717,9 @@ Tiefen gelten lotrecht. Lasten, Wände und Anker hat er keine, Wasser strömt nu
 nach Vorgabe, nicht nachgeschlagen: wo es anders ist, zeichnet man die Böschung.
 
 Hang
-    \alpha\ [^\circ]  t\ [\mathrm{m}]  t_w\ [\mathrm{m}]  Verhalten  \gamma\ [\mathrm{kN/m^3}]  \gamma_g\ [\mathrm{kN/m^3}]  \varphi'_k\ [^\circ]  c'_k\ [\mathrm{kPa}]  s_{u,k}\ [\mathrm{kPa}]
-    ----------------  ---------------  -----------------  ---------  -------------------------  ---------------------------  --------------------  --------------------  -----------------------
-                18.0             2.50               1.50  drainiert                       20.0                         21.0                  32.0                   5.0                        –
+    \alpha\ [^\circ]  t\ [\mathrm{m}]  t_w\ [\mathrm{m}]        Boden  Verhalten  \gamma\ [\mathrm{kN/m^3}]  \gamma_g\ [\mathrm{kN/m^3}]  \varphi'_k\ [^\circ]  c'_k\ [\mathrm{kPa}]  s_{u,k}\ [\mathrm{kPa}]
+    ----------------  ---------------  -----------------  -----------  ---------  -------------------------  ---------------------------  --------------------  --------------------  -----------------------
+                18.0             2.50               1.50  Gehängelehm  drainiert                       20.0                         21.0                  32.0                   5.0                        –
 
 Erdbeben
 --------
@@ -30343,7 +30574,7 @@ Raumlast des Grundwassers, «Wasser»
     \gamma_w = \gamma_{fl}
 
 Raumlast des Bodens unter Auftrieb
-    \gamma' = \gamma - \gamma_w
+    \gamma' = \gamma_g - \gamma_w
 
 Undrainierte Scherfestigkeit, Bemessungswert   [SIA 267:2013, 5.3.2.1, (5)]
     s_{u,d} = \frac{s_{u,k}}{\gamma_{cu}}
@@ -30540,7 +30771,7 @@ Widerstandsbeiwert γ_M,a deckt die Streuung des Bodens und der Ausführung.
 Umfang des Pfahls
     U = \pi \cdot D
 
-Wirksame Spannung aus dem Gewicht des Bodens darüber   [Kap. 12.5]
+Wirksame Spannung aus dem Gewicht des Bodens darüber, je Schicht über dem Grundwasser mit γ, darunter mit γ_g   [Kap. 12.5]
     \sigma'_v(z) = \sum \gamma_i \, t_i - u(z) \qquad u(z) = \gamma_w \cdot \max\left(0;\ z - t_w\right)
 
 Mantelreibung drainiert, σ'_v in der Mitte des Stücks   [Kap. 12.5]
@@ -32190,7 +32421,7 @@ Hang
 ----
 
 Angaben zum Fundament
-    \begin{aligned} & \varphi_{eff} = 28.42{}^{\circ} \qquad c_{eff} = 4\,\mathrm{kPa} \qquad \gamma = 21\,\mathrm{kN}/\mathrm{m}^{3} \qquad \gamma' = 11\,\mathrm{kN}/\mathrm{m}^{3} \qquad \gamma_R = 1.2 \\ & b = 1.6\,\mathrm{m} \qquad L = 4\,\mathrm{m} \qquad t = 0.8\,\mathrm{m} \qquad t_1 = 2\,\mathrm{m} \end{aligned}
+    \begin{aligned} & \varphi_{eff} = 28.42{}^{\circ} \qquad c_{eff} = 4\,\mathrm{kPa} \qquad \gamma = 21\,\mathrm{kN}/\mathrm{m}^{3} \qquad \gamma' = 12\,\mathrm{kN}/\mathrm{m}^{3} \qquad \gamma_R = 1.2 \\ & b = 1.6\,\mathrm{m} \qquad L = 4\,\mathrm{m} \qquad t = 0.8\,\mathrm{m} \qquad t_1 = 2\,\mathrm{m} \end{aligned}
 
 Tragfähigkeitsfaktoren
     Kohäsion                      Seitliche Auflast             Gewicht Gleitkörper
@@ -32205,7 +32436,7 @@ Tragfähigkeitsfaktoren
 
     Nachweis    Bezeichnung                    Widerstand                   Einwirkung  \alpha_{eff}
     ----------  -----------  ----------------------------  ---------------------------  ------------
-    Grundbruch  Normal       N_{Rd} = 1630.6\,\mathrm{kN}  N_{Ed} = 900.0\,\mathrm{kN}          1.81
+    Grundbruch  Normal       N_{Rd} = 1644.2\,\mathrm{kN}  N_{Ed} = 900.0\,\mathrm{kN}          1.83
     Grundbruch  Steil           N_{Rd} = 0.0\,\mathrm{kN}  N_{Ed} = 150.0\,\mathrm{kN}          0.00
     Gleiten     Normal        T_{Rd} = 253.9\,\mathrm{kN}  T_{Ed} = 120.0\,\mathrm{kN}          2.12
     Gleiten     Steil          T_{Rd} = 42.3\,\mathrm{kN}  T_{Ed} = 300.0\,\mathrm{kN}          0.14
@@ -32216,7 +32447,7 @@ Ufer
 ----
 
 Angaben zum Fundament
-    \begin{aligned} & \varphi_{eff} = 25.69{}^{\circ} \qquad c_{eff} = 0\,\mathrm{kPa} \qquad \gamma = 21\,\mathrm{kN}/\mathrm{m}^{3} \qquad \gamma' = 11\,\mathrm{kN}/\mathrm{m}^{3} \qquad \gamma_R = 1.2 \\ & b = 1.5\,\mathrm{m} \qquad L = 1.5\,\mathrm{m} \qquad t = 1\,\mathrm{m} \qquad t_1 = 0.4\,\mathrm{m} \end{aligned}
+    \begin{aligned} & \varphi_{eff} = 25.69{}^{\circ} \qquad c_{eff} = 0\,\mathrm{kPa} \qquad \gamma = 20\,\mathrm{kN}/\mathrm{m}^{3} \qquad \gamma' = 11\,\mathrm{kN}/\mathrm{m}^{3} \qquad \gamma_R = 1.2 \\ & b = 1.5\,\mathrm{m} \qquad L = 1.5\,\mathrm{m} \qquad t = 1\,\mathrm{m} \qquad t_1 = 0.4\,\mathrm{m} \end{aligned}
 
 Tragfähigkeitsfaktoren
     Kohäsion         Seitliche Auflast         Gewicht Gleitkörper
@@ -32230,15 +32461,15 @@ Tragfähigkeitsfaktoren
 
     Nachweis    Bezeichnung                      Widerstand                    Einwirkung  \alpha_{eff}
     ----------  --------------  ---------------------------  ----------------------------  ------------
-    Grundbruch  Tragsicherheit  N_{Rd} = 519.0\,\mathrm{kN}  N_{Ed} = 1200.0\,\mathrm{kN}          0.43
+    Grundbruch  Tragsicherheit  N_{Rd} = 506.8\,\mathrm{kN}  N_{Ed} = 1200.0\,\mathrm{kN}          0.42
     Gleiten     Tragsicherheit  T_{Rd} = 481.1\,\mathrm{kN}   T_{Ed} = 100.0\,\mathrm{kN}          4.81
-[!] Warnung: Grundbruch – Tragsicherheit: nicht erfüllt. N_Rd = 519 kN < N_Ed = 1200 kN.
+[!] Warnung: Grundbruch – Tragsicherheit: nicht erfüllt. N_Rd = 506.8 kN < N_Ed = 1200 kN.
 
 Kai
 ---
 
 Angaben zum Fundament
-    \begin{aligned} & \varphi_{eff} = 23.9{}^{\circ} \qquad c_{eff} = 2\,\mathrm{kPa} \qquad \gamma = 21\,\mathrm{kN}/\mathrm{m}^{3} \qquad \gamma' = 11\,\mathrm{kN}/\mathrm{m}^{3} \qquad \gamma_R = 1.2 \\ & b = 2\,\mathrm{m} \qquad L = 20\,\mathrm{m} \qquad t = 1.5\,\mathrm{m} \qquad t_1 = 1.5\,\mathrm{m} \end{aligned}
+    \begin{aligned} & \varphi_{eff} = 23.9{}^{\circ} \qquad c_{eff} = 2\,\mathrm{kPa} \qquad \gamma = 21\,\mathrm{kN}/\mathrm{m}^{3} \qquad \gamma' = 12\,\mathrm{kN}/\mathrm{m}^{3} \qquad \gamma_R = 1.2 \\ & b = 2\,\mathrm{m} \qquad L = 20\,\mathrm{m} \qquad t = 1.5\,\mathrm{m} \qquad t_1 = 1.5\,\mathrm{m} \end{aligned}
 
 Tragfähigkeitsfaktoren
     Kohäsion         Seitliche Auflast        Gewicht Gleitkörper
@@ -32252,7 +32483,7 @@ Tragfähigkeitsfaktoren
 
     Nachweis    Bezeichnung                        Widerstand                    Einwirkung  \alpha_{eff}
     ----------  --------------  -----------------------------  ----------------------------  ------------
-    Grundbruch  Tragsicherheit  N_{Rd} = 15037.6\,\mathrm{kN}  N_{Ed} = 2000.0\,\mathrm{kN}          7.52
+    Grundbruch  Tragsicherheit  N_{Rd} = 15228.2\,\mathrm{kN}  N_{Ed} = 2000.0\,\mathrm{kN}          7.61
     Gleiten     Tragsicherheit    T_{Rd} = 738.5\,\mathrm{kN}    T_{Ed} = 80.0\,\mathrm{kN}          9.23
 
 Seeton
@@ -32352,17 +32583,17 @@ Angaben zum Pfahl
 Widerstände
     Widerstand                             \text{Druck}\ [\mathrm{kN}]  \text{Zug}\ [\mathrm{kN}]
     --------------------------  ---------  ---------------------------  -------------------------
-    Mantel                      R_{s,k}                           1108                       1108
-    Fuss                        R_{b,k}                           2734                          –
-    Äusserer, charakteristisch  R_{a,k}                           3841                       1108
-    Äusserer, Bemessungswert    R_{a,d}                           2068                        485
+    Mantel                      R_{s,k}                           1144                       1144
+    Fuss                        R_{b,k}                           2864                          –
+    Äusserer, charakteristisch  R_{a,k}                           4008                       1144
+    Äusserer, Bemessungswert    R_{a,d}                           2158                        501
     Querschnitt                 R_{mat,d}                        14156                       1639
     Innerer, Bemessungswert     R_{i,d}                          11325                       1311
 
     Nachweis                       Bezeichnung                             Widerstand                            Einwirkung  \alpha_{eff}
     -----------------------------  -----------  -------------------------------------  ------------------------------------  ------------
-    Äusserer Pfahlwiderstand       Druck                  R_{a,d} = 2068\,\mathrm{kN}          N_{Ed} = 2000.0\,\mathrm{kN}          1.03
-    Äusserer Pfahlwiderstand       Zug                   R_{a,d,Z} = 485\,\mathrm{kN}           Z_{Ed} = 300.0\,\mathrm{kN}          1.62
+    Äusserer Pfahlwiderstand       Druck                  R_{a,d} = 2158\,\mathrm{kN}          N_{Ed} = 2000.0\,\mathrm{kN}          1.08
+    Äusserer Pfahlwiderstand       Zug                   R_{a,d,Z} = 501\,\mathrm{kN}           Z_{Ed} = 300.0\,\mathrm{kN}          1.67
     Innerer Pfahlwiderstand        Druck                 R_{i,d} = 11325\,\mathrm{kN}          N_{Ed} = 2000.0\,\mathrm{kN}          5.66
     Innerer Pfahlwiderstand        Zug                  R_{i,d,Z} = 1311\,\mathrm{kN}           Z_{Ed} = 300.0\,\mathrm{kN}          4.37
     Äusserer Pfahlwiderstand quer  Druck                R_{tr,d} = 229.2\,\mathrm{kN}           H_{Ed} = 150.0\,\mathrm{kN}          1.53
@@ -32400,7 +32631,7 @@ Widerstände
     -----------------------------  -----------  -------------------------------------  -------------------------------------  ------------
     Äusserer Pfahlwiderstand       Druck                  R_{a,d} = 2339\,\mathrm{kN}           N_{Ed} = 6000.0\,\mathrm{kN}          0.39
     Innerer Pfahlwiderstand        Druck                 R_{i,d} = 20678\,\mathrm{kN}           N_{Ed} = 6000.0\,\mathrm{kN}          3.45
-    Äusserer Pfahlwiderstand quer  Druck                R_{tr,d} = 816.9\,\mathrm{kN}            H_{Ed} = 300.0\,\mathrm{kN}          2.72
+    Äusserer Pfahlwiderstand quer  Druck                R_{tr,d} = 818.7\,\mathrm{kN}            H_{Ed} = 300.0\,\mathrm{kN}          2.73
     Bettungskraft am Pfahl         Druck        p_{E,d} = 180\,\mathrm{kN}/\mathrm{m}       q_d = 92\,\mathrm{kN}/\mathrm{m}          1.96
     Biegung im Pfahl               Druck                M_{Rd} = 2856.1\,\mathrm{kNm}  \left|M\right| = 1311.9\,\mathrm{kNm}          2.18
     Querkraft im Pfahl             Druck                  V_{Rd} = 365.5\,\mathrm{kN}    \left|V\right| = 300.0\,\mathrm{kN}          1.22
@@ -32926,6 +33157,60 @@ Werte
     Charakteristische Fliessgrenze                                                            f_{yk}                                                                        500  N/mm²     Vorgabe
     Charakteristische Fliessgrenze auf Druck                                                  f_{yk}^{-}                                                                    500  N/mm²     Vorgabe
     Teilsicherheitsbeiwert für Betonstahl                                                     \gamma_s                                                                     1.15            Vorgabe
+    Kohäsion, charakteristisch                                                                c'_{k,\text{Lockergestein}}                                                     0  kPa       Vorgabe
+    Raumlast über dem Grundwasser, feucht                                                     \gamma_{\text{Lockergestein}}                                                  20  kN/m³     Vorgabe
+    Raumlast unter dem Grundwasser, gesättigt                                                 \gamma_{g,\text{Lockergestein}}                                                21  kN/m³     Vorgabe
+    Reibungswinkel, charakteristisch                                                          \varphi'_{k,\text{Lockergestein}}                                              30  °         Vorgabe
+    Zusammendrückungsmodul, Erstbelastung                                                     M_{E,\text{Ton, siltig}}                                                        7  MN/m²     Vorgabe
+    Zusammendrückungsmodul, Wiederbelastung                                                   M'_{E,\text{Ton, siltig}}                                                      35  MN/m²     Vorgabe
+    Steifemodul, charakteristisch                                                             E_{s,k,\text{Kies, sandig}}                                                    50  MN/m²     Vorgabe
+    Kohäsion, charakteristisch                                                                c'_{k,\text{Kies, sandig}}                                                      0  kPa       Vorgabe
+    Raumlast über dem Grundwasser, feucht                                                     \gamma_{\text{Kies, sandig}}                                                   21  kN/m³     Vorgabe
+    Raumlast unter dem Grundwasser, gesättigt                                                 \gamma_{g,\text{Kies, sandig}}                                                 22  kN/m³     Vorgabe
+    Reibungswinkel, charakteristisch                                                          \varphi'_{k,\text{Kies, sandig}}                                               34  °         Vorgabe
+    Steifemodul, charakteristisch                                                             E_{s,k,\text{Moräne}}                                                         100  MN/m²     Vorgabe
+    Kohäsion, charakteristisch                                                                c'_{k,\text{Moräne}}                                                            5  kPa       Vorgabe
+    Raumlast über dem Grundwasser, feucht                                                     \gamma_{\text{Moräne}}                                                         22  kN/m³     Vorgabe
+    Raumlast unter dem Grundwasser, gesättigt                                                 \gamma_{g,\text{Moräne}}                                                       23  kN/m³     Vorgabe
+    Reibungswinkel, charakteristisch                                                          \varphi'_{k,\text{Moräne}}                                                     36  °         Vorgabe
+    Steifemodul, charakteristisch                                                             E_{s,k,\text{Ton, steif}}                                                      40  MN/m²     Vorgabe
+    Raumlast über dem Grundwasser, feucht                                                     \gamma_{\text{Ton, steif}}                                                     20  kN/m³     Vorgabe
+    Raumlast unter dem Grundwasser, gesättigt                                                 \gamma_{g,\text{Ton, steif}}                                                   21  kN/m³     Vorgabe
+    Undrainierte Scherfestigkeit, charakteristisch                                            s_{u,k,\text{Ton, steif}}                                                     110  kPa       Vorgabe
+    Steifemodul, charakteristisch                                                             E_{s,k,\text{Kies}}                                                            80  MN/m²     Vorgabe
+    Kohäsion, charakteristisch                                                                c'_{k,\text{Kies}}                                                              0  kPa       Vorgabe
+    Raumlast über dem Grundwasser, feucht                                                     \gamma_{\text{Kies}}                                                           21  kN/m³     Vorgabe
+    Raumlast unter dem Grundwasser, gesättigt                                                 \gamma_{g,\text{Kies}}                                                         22  kN/m³     Vorgabe
+    Reibungswinkel, charakteristisch                                                          \varphi'_{k,\text{Kies}}                                                       35  °         Vorgabe
+    Kohäsion, charakteristisch                                                                c'_{k,\text{Hangschutt}}                                                        6  kPa       Vorgabe
+    Raumlast über dem Grundwasser, feucht                                                     \gamma_{\text{Hangschutt}}                                                     21  kN/m³     Vorgabe
+    Raumlast unter dem Grundwasser, gesättigt                                                 \gamma_{g,\text{Hangschutt}}                                                   22  kN/m³     Vorgabe
+    Reibungswinkel, charakteristisch                                                          \varphi'_{k,\text{Hangschutt}}                                                 33  °         Vorgabe
+    Kohäsion, charakteristisch                                                                c'_{k,\text{Silt, sandig}}                                                      3  kPa       Vorgabe
+    Raumlast über dem Grundwasser, feucht                                                     \gamma_{\text{Silt, sandig}}                                                   21  kN/m³     Vorgabe
+    Raumlast unter dem Grundwasser, gesättigt                                                 \gamma_{g,\text{Silt, sandig}}                                                 22  kN/m³     Vorgabe
+    Reibungswinkel, charakteristisch                                                          \varphi'_{k,\text{Silt, sandig}}                                               28  °         Vorgabe
+    Raumlast über dem Grundwasser, feucht                                                     \gamma_{\text{Seeton, vorbelastet}}                                            21  kN/m³     Vorgabe
+    Undrainierte Scherfestigkeit, charakteristisch                                            s_{u,k,\text{Seeton, vorbelastet}}                                             40  kPa       Vorgabe
+    Raumlast über dem Grundwasser, feucht                                                     \gamma_{\text{Ton, mittelsteif}}                                               21  kN/m³     Vorgabe
+    Undrainierte Scherfestigkeit, charakteristisch                                            s_{u,k,\text{Ton, mittelsteif}}                                                60  kPa       Vorgabe
+    Zusammendrückungsmodul, Erstbelastung                                                     M_{E,\text{Kiessand}}                                                        1000  MN/m²     Vorgabe
+    Zusammendrückungsmodul, Wiederbelastung                                                   M'_{E,\text{Kiessand}}                                                       3000  MN/m²     Vorgabe
+    Zusammendrückungsmodul, Erstbelastung                                                     M_{E,\text{Ton, weich}}                                                         4  MN/m²     Vorgabe
+    Zusammendrückungsmodul, Wiederbelastung                                                   M'_{E,\text{Ton, weich}}                                                       24  MN/m²     Vorgabe
+    Steifemodul, charakteristisch                                                             E_{s,k,\text{Auffüllung}}                                                       8  MN/m²     Vorgabe
+    Zusammendrückungsmodul, Erstbelastung                                                     M_{E,\text{Auffüllung}}                                                         8  MN/m²     Vorgabe
+    Zusammendrückungsmodul, Wiederbelastung                                                   M'_{E,\text{Auffüllung}}                                                       30  MN/m²     Vorgabe
+    Kohäsion, charakteristisch                                                                c'_{k,\text{Auffüllung}}                                                        0  kPa       Vorgabe
+    Raumlast über dem Grundwasser, feucht                                                     \gamma_{\text{Auffüllung}}                                                     19  kN/m³     Vorgabe
+    Raumlast unter dem Grundwasser, gesättigt                                                 \gamma_{g,\text{Auffüllung}}                                                   20  kN/m³     Vorgabe
+    Reibungswinkel, charakteristisch                                                          \varphi'_{k,\text{Auffüllung}}                                                 30  °         Vorgabe
+    Steifemodul, charakteristisch                                                             E_{s,k,\text{Seeton}}                                                           6  MN/m²     Vorgabe
+    Zusammendrückungsmodul, Erstbelastung                                                     M_{E,\text{Seeton}}                                                             5  MN/m²     Vorgabe
+    Zusammendrückungsmodul, Wiederbelastung                                                   M'_{E,\text{Seeton}}                                                           25  MN/m²     Vorgabe
+    Raumlast über dem Grundwasser, feucht                                                     \gamma_{\text{Seeton}}                                                         18  kN/m³     Vorgabe
+    Raumlast unter dem Grundwasser, gesättigt                                                 \gamma_{g,\text{Seeton}}                                                       19  kN/m³     Vorgabe
+    Undrainierte Scherfestigkeit, charakteristisch                                            s_{u,k,\text{Seeton}}                                                          25  kPa       Vorgabe
     Lastbeiwert der veränderlichen Lasten                                                     \gamma_Q                                                                      1.3            Vorgabe
     Widerstandsbeiwert des Geländebruchs                                                      \gamma_R                                                                        1            Vorgabe
     Partialfaktor der Kohäsion                                                                \gamma_c                                                                      1.5            Vorgabe
@@ -33224,20 +33509,21 @@ Werte
     Breite des Fundaments                                                                     b                                                                             1.6  m         Vorgabe
     Neigung des Geländes                                                                      \beta                                                                          15  °         Vorgabe
     Kohäsion, Bemessungswert                                                                  c_{eff}                                                                         4  kPa       berechnet
-    Kohäsion, charakteristisch                                                                c'_k                                                                            6  kPa       Vorgabe
+    Kohäsion, charakteristisch                                                                c'_k                                                                            6  kPa       berechnet
     Sohlreibungswinkel im Verhältnis zum Reibungswinkel, δ_k/φ'_k                             k_{\delta}                                                                   0.67            Vorgabe
-    Raumlast des Bodens, ohne Partialfaktor                                                   \gamma                                                                         21  kN/m³     Vorgabe
+    Raumlast des Bodens, ohne Partialfaktor                                                   \gamma                                                                         21  kN/m³     berechnet
     Widerstandsbeiwert des Grundbruchs und des Gleitens                                       \gamma_R                                                                      1.2            Vorgabe
-    Raumlast des Bodens unter Auftrieb                                                        \gamma'                                                                        11  kN/m³     berechnet
+    Raumlast des Bodens unter Auftrieb                                                        \gamma'                                                                        12  kN/m³     berechnet
     Partialfaktor der Kohäsion                                                                \gamma_c                                                                      1.5            Vorgabe
+    Raumlast des Bodens unter dem Grundwasser, gesättigt                                      \gamma_g                                                                       22  kN/m³     berechnet
     Partialfaktor des Reibungswinkels                                                         \gamma_{\varphi}                                                              1.2            Vorgabe
     Raumlast des Grundwassers                                                                 \gamma_w                                                                       10  kN/m³     berechnet
     Erfüllungsgrad Gleiten – Normal                                                           \alpha_{eff,GL,\text{Normal}}                                                2.12            berechnet
     Erfüllungsgrad Gleiten – Steil                                                            \alpha_{eff,GL,\text{Steil}}                                                 0.14            berechnet
-    Erfüllungsgrad Grundbruch – Normal                                                        \alpha_{eff,GB,\text{Normal}}                                                1.81            berechnet
+    Erfüllungsgrad Grundbruch – Normal                                                        \alpha_{eff,GB,\text{Normal}}                                                1.83            berechnet
     Erfüllungsgrad Grundbruch – Steil                                                         \alpha_{eff,GB,\text{Steil}}                                                 0.00            berechnet
     Reibungswinkel, Bemessungswert                                                            \varphi_{eff}                                                               28.42  °         berechnet
-    Reibungswinkel, charakteristisch                                                          \varphi'_k                                                                     33  °         Vorgabe
+    Reibungswinkel, charakteristisch                                                          \varphi'_k                                                                     33  °         berechnet
     Dauernde Auflast neben dem Fundament                                                      q_{Ed}                                                                         10  kPa       Vorgabe
     Tiefe der Sohle unter Terrain                                                             t                                                                             0.8  m         Vorgabe
     Tiefe des höchsten Grundwasserspiegels unter Terrain                                      t_1                                                                             2  m         Vorgabe
@@ -33246,18 +33532,19 @@ Werte
     Breite des Fundaments                                                                     b                                                                             1.5  m         Vorgabe
     Neigung des Geländes                                                                      \beta                                                                           0  °         Vorgabe
     Kohäsion, Bemessungswert                                                                  c_{eff}                                                                         0  kPa       berechnet
-    Kohäsion, charakteristisch                                                                c'_k                                                                            0  kPa       Vorgabe
+    Kohäsion, charakteristisch                                                                c'_k                                                                            0  kPa       berechnet
     Sohlreibungswinkel im Verhältnis zum Reibungswinkel, δ_k/φ'_k                             k_{\delta}                                                                      1            Vorgabe
-    Raumlast des Bodens, ohne Partialfaktor                                                   \gamma                                                                         21  kN/m³     Vorgabe
+    Raumlast des Bodens, ohne Partialfaktor                                                   \gamma                                                                         20  kN/m³     berechnet
     Widerstandsbeiwert des Grundbruchs und des Gleitens                                       \gamma_R                                                                      1.2            Vorgabe
     Raumlast des Bodens unter Auftrieb                                                        \gamma'                                                                        11  kN/m³     berechnet
     Partialfaktor der Kohäsion                                                                \gamma_c                                                                      1.5            Vorgabe
+    Raumlast des Bodens unter dem Grundwasser, gesättigt                                      \gamma_g                                                                       21  kN/m³     berechnet
     Partialfaktor des Reibungswinkels                                                         \gamma_{\varphi}                                                              1.2            Vorgabe
     Raumlast des Grundwassers                                                                 \gamma_w                                                                       10  kN/m³     berechnet
     Erfüllungsgrad Gleiten – Tragsicherheit                                                   \alpha_{eff,GL,\text{Tragsicherheit}}                                        4.81            berechnet
-    Erfüllungsgrad Grundbruch – Tragsicherheit                                                \alpha_{eff,GB,\text{Tragsicherheit}}                                        0.43            berechnet
+    Erfüllungsgrad Grundbruch – Tragsicherheit                                                \alpha_{eff,GB,\text{Tragsicherheit}}                                        0.42            berechnet
     Reibungswinkel, Bemessungswert                                                            \varphi_{eff}                                                               25.69  °         berechnet
-    Reibungswinkel, charakteristisch                                                          \varphi'_k                                                                     30  °         Vorgabe
+    Reibungswinkel, charakteristisch                                                          \varphi'_k                                                                     30  °         berechnet
     Dauernde Auflast neben dem Fundament                                                      q_{Ed}                                                                          0  kPa       Vorgabe
     Tiefe der Sohle unter Terrain                                                             t                                                                               1  m         Vorgabe
     Tiefe des höchsten Grundwasserspiegels unter Terrain                                      t_1                                                                           0.4  m         Vorgabe
@@ -33266,18 +33553,19 @@ Werte
     Breite des Fundaments                                                                     b                                                                               2  m         Vorgabe
     Neigung des Geländes                                                                      \beta                                                                           0  °         Vorgabe
     Kohäsion, Bemessungswert                                                                  c_{eff}                                                                         2  kPa       berechnet
-    Kohäsion, charakteristisch                                                                c'_k                                                                            3  kPa       Vorgabe
+    Kohäsion, charakteristisch                                                                c'_k                                                                            3  kPa       berechnet
     Sohlreibungswinkel im Verhältnis zum Reibungswinkel, δ_k/φ'_k                             k_{\delta}                                                                      1            Vorgabe
-    Raumlast des Bodens, ohne Partialfaktor                                                   \gamma                                                                         21  kN/m³     Vorgabe
+    Raumlast des Bodens, ohne Partialfaktor                                                   \gamma                                                                         21  kN/m³     berechnet
     Widerstandsbeiwert des Grundbruchs und des Gleitens                                       \gamma_R                                                                      1.2            Vorgabe
-    Raumlast des Bodens unter Auftrieb                                                        \gamma'                                                                        11  kN/m³     berechnet
+    Raumlast des Bodens unter Auftrieb                                                        \gamma'                                                                        12  kN/m³     berechnet
     Partialfaktor der Kohäsion                                                                \gamma_c                                                                      1.5            Vorgabe
+    Raumlast des Bodens unter dem Grundwasser, gesättigt                                      \gamma_g                                                                       22  kN/m³     berechnet
     Partialfaktor des Reibungswinkels                                                         \gamma_{\varphi}                                                              1.2            Vorgabe
     Raumlast des Grundwassers                                                                 \gamma_w                                                                       10  kN/m³     berechnet
     Erfüllungsgrad Gleiten – Tragsicherheit                                                   \alpha_{eff,GL,\text{Tragsicherheit}}                                        9.23            berechnet
-    Erfüllungsgrad Grundbruch – Tragsicherheit                                                \alpha_{eff,GB,\text{Tragsicherheit}}                                        7.52            berechnet
+    Erfüllungsgrad Grundbruch – Tragsicherheit                                                \alpha_{eff,GB,\text{Tragsicherheit}}                                        7.61            berechnet
     Reibungswinkel, Bemessungswert                                                            \varphi_{eff}                                                                23.9  °         berechnet
-    Reibungswinkel, charakteristisch                                                          \varphi'_k                                                                     28  °         Vorgabe
+    Reibungswinkel, charakteristisch                                                          \varphi'_k                                                                     28  °         berechnet
     Dauernde Auflast neben dem Fundament                                                      q_{Ed}                                                                          0  kPa       Vorgabe
     Tiefe der Sohle unter Terrain                                                             t                                                                             1.5  m         Vorgabe
     Tiefe des höchsten Grundwasserspiegels unter Terrain                                      t_1                                                                           1.5  m         Vorgabe
@@ -33285,7 +33573,7 @@ Werte
     Neigung der Sohle                                                                         \alpha                                                                          4  °         Vorgabe
     Breite des Fundaments                                                                     b                                                                             1.5  m         Vorgabe
     Neigung des Geländes                                                                      \beta                                                                          10  °         Vorgabe
-    Raumlast des Bodens, ohne Partialfaktor                                                   \gamma                                                                         21  kN/m³     Vorgabe
+    Raumlast des Bodens, ohne Partialfaktor                                                   \gamma                                                                         21  kN/m³     berechnet
     Widerstandsbeiwert des Grundbruchs und des Gleitens                                       \gamma_R                                                                      1.2            Vorgabe
     Partialfaktor der undrainierten Scherfestigkeit                                           \gamma_{cu}                                                                   1.5            Vorgabe
     Erfüllungsgrad Gleiten – Normal                                                           \alpha_{eff,GL,\text{Normal}}                                                1.67            berechnet
@@ -33293,7 +33581,7 @@ Werte
     Erfüllungsgrad Grundbruch – Normal                                                        \alpha_{eff,GB,\text{Normal}}                                                1.41            berechnet
     Erfüllungsgrad Grundbruch – Zu schräg                                                     \alpha_{eff,GB,\text{Zu schräg}}                                             0.00            berechnet
     Dauernde Auflast neben dem Fundament                                                      q_{Ed}                                                                          0  kPa       Vorgabe
-    Undrainierte Scherfestigkeit, charakteristisch                                            s_{u,k}                                                                        40  kPa       Vorgabe
+    Undrainierte Scherfestigkeit, charakteristisch                                            s_{u,k}                                                                        40  kPa       berechnet
     Undrainierte Scherfestigkeit, Bemessungswert                                              s_{u,d}                                                                      26.7  kPa       berechnet
     Tiefe der Sohle unter Terrain                                                             t                                                                             0.8  m         Vorgabe
     Tiefe des höchsten Grundwasserspiegels unter Terrain                                      t_1                                                                             0  m         Vorgabe
@@ -33301,13 +33589,13 @@ Werte
     Neigung der Sohle                                                                         \alpha                                                                          0  °         Vorgabe
     Breite des Fundaments                                                                     b                                                                             1.2  m         Vorgabe
     Neigung des Geländes                                                                      \beta                                                                           0  °         Vorgabe
-    Raumlast des Bodens, ohne Partialfaktor                                                   \gamma                                                                         21  kN/m³     Vorgabe
+    Raumlast des Bodens, ohne Partialfaktor                                                   \gamma                                                                         21  kN/m³     berechnet
     Widerstandsbeiwert des Grundbruchs und des Gleitens                                       \gamma_R                                                                      1.2            Vorgabe
     Partialfaktor der undrainierten Scherfestigkeit                                           \gamma_{cu}                                                                   1.5            Vorgabe
     Erfüllungsgrad Gleiten – Tragsicherheit                                                   \alpha_{eff,GL,\text{Tragsicherheit}}                                        1.60            berechnet
     Erfüllungsgrad Grundbruch – Tragsicherheit                                                \alpha_{eff,GB,\text{Tragsicherheit}}                                        0.45            berechnet
     Dauernde Auflast neben dem Fundament                                                      q_{Ed}                                                                          0  kPa       Vorgabe
-    Undrainierte Scherfestigkeit, charakteristisch                                            s_{u,k}                                                                        60  kPa       Vorgabe
+    Undrainierte Scherfestigkeit, charakteristisch                                            s_{u,k}                                                                        60  kPa       berechnet
     Undrainierte Scherfestigkeit, Bemessungswert                                              s_{u,d}                                                                        40  kPa       berechnet
     Tiefe der Sohle unter Terrain                                                             t                                                                               2  m         Vorgabe
     Tiefe des höchsten Grundwasserspiegels unter Terrain                                      t_1                                                                             0  m         Vorgabe
@@ -33445,16 +33733,16 @@ Werte
     Endkriechwert, Richtwert                                                                  \varphi                                                                       1.5            Vorgabe
     Dichte für das Eigengewicht                                                               \rho                                                                         1800  kg/m³     Vorgabe
     Durchmesser des Pfahls                                                                    D                                                                             900  mm        Vorgabe
-    Verformungsmodul der Schicht 1, charakteristisch                                          E_{s,k,1}                                                                       8  MN/m²     Vorgabe
-    Verformungsmodul der Schicht 2, charakteristisch                                          E_{s,k,2}                                                                      50  MN/m²     Vorgabe
-    Verformungsmodul der Schicht 3, charakteristisch                                          E_{s,k,3}                                                                     100  MN/m²     Vorgabe
+    Steifemodul der Schicht 1, charakteristisch                                               E_{s,k,1}                                                                       8  MN/m²     berechnet
+    Steifemodul der Schicht 2, charakteristisch                                               E_{s,k,2}                                                                      50  MN/m²     berechnet
+    Steifemodul der Schicht 3, charakteristisch                                               E_{s,k,3}                                                                     100  MN/m²     berechnet
     Erddruckbeiwert am Mantel in der Schicht 2                                                K_{2}                                                                        0.44            Vorgabe
     Erddruckbeiwert am Mantel in der Schicht 3                                                K_{3}                                                                         0.6            Vorgabe
     Länge des Pfahls                                                                          L                                                                              12  m         Vorgabe
     Überdeckung der Wendel                                                                    c                                                                              75  mm        Vorgabe
-    Kohäsion der Schicht 1, charakteristisch                                                  c'_{k,1}                                                                        0  kPa       Vorgabe
-    Kohäsion der Schicht 2, charakteristisch                                                  c'_{k,2}                                                                        0  kPa       Vorgabe
-    Kohäsion der Schicht 3, charakteristisch                                                  c'_{k,3}                                                                        5  kPa       Vorgabe
+    Kohäsion der Schicht 1, charakteristisch                                                  c'_{k,1}                                                                        0  kPa       berechnet
+    Kohäsion der Schicht 2, charakteristisch                                                  c'_{k,2}                                                                        0  kPa       berechnet
+    Kohäsion der Schicht 3, charakteristisch                                                  c'_{k,3}                                                                        5  kPa       berechnet
     Dicke der Schicht 1                                                                       d_{1}                                                                         2.5  m         Vorgabe
     Dicke der Schicht 2                                                                       d_{2}                                                                           7  m         Vorgabe
     Dicke der Schicht 3                                                                       d_{3}                                                                          20  m         Vorgabe
@@ -33463,22 +33751,25 @@ Werte
     Umrechnungsfaktor des äusseren Widerstands                                                \eta_a                                                                        0.7            Vorgabe
     Umrechnungsfaktor des inneren Widerstands                                                 \eta_i                                                                        0.8            Vorgabe
     Umrechnungsfaktor des äusseren Widerstands quer                                           \eta_{a,tr}                                                                   0.7            Vorgabe
-    Raumlast der Schicht 1                                                                    \gamma_{1}                                                                     19  kN/m³     Vorgabe
-    Raumlast der Schicht 2                                                                    \gamma_{2}                                                                     21  kN/m³     Vorgabe
-    Raumlast der Schicht 3                                                                    \gamma_{3}                                                                     22  kN/m³     Vorgabe
+    Raumlast der Schicht 1 über dem Grundwasser                                               \gamma_{1}                                                                     19  kN/m³     berechnet
+    Raumlast der Schicht 2 über dem Grundwasser                                               \gamma_{2}                                                                     21  kN/m³     berechnet
+    Raumlast der Schicht 3 über dem Grundwasser                                               \gamma_{3}                                                                     22  kN/m³     berechnet
+    Raumlast der Schicht 1 unter dem Grundwasser                                              \gamma_{g,1}                                                                   20  kN/m³     berechnet
+    Raumlast der Schicht 2 unter dem Grundwasser                                              \gamma_{g,2}                                                                   22  kN/m³     berechnet
+    Raumlast der Schicht 3 unter dem Grundwasser                                              \gamma_{g,3}                                                                   23  kN/m³     berechnet
     Raumlast des Grundwassers                                                                 \gamma_w                                                                       10  kN/m³     berechnet
     Zahl der Längsstäbe                                                                       n                                                                              12            Vorgabe
-    Erfüllungsgrad äusserer Widerstand – Druck                                                \alpha_{eff,a,\text{Druck}}                                                  1.03            berechnet
-    Erfüllungsgrad äusserer Widerstand – Zug                                                  \alpha_{eff,a,\text{Zug}}                                                    1.62            berechnet
+    Erfüllungsgrad äusserer Widerstand – Druck                                                \alpha_{eff,a,\text{Druck}}                                                  1.08            berechnet
+    Erfüllungsgrad äusserer Widerstand – Zug                                                  \alpha_{eff,a,\text{Zug}}                                                    1.67            berechnet
     Erfüllungsgrad innerer Widerstand – Druck                                                 \alpha_{eff,i,\text{Druck}}                                                  5.66            berechnet
     Erfüllungsgrad innerer Widerstand – Zug                                                   \alpha_{eff,i,\text{Zug}}                                                    4.37            berechnet
     Erfüllungsgrad Biegung im Pfahl – Druck                                                   \alpha_{eff,M,\text{Druck}}                                                  2.60            berechnet
     Erfüllungsgrad Querkraft im Pfahl – Druck                                                 \alpha_{eff,V,\text{Druck}}                                                  1.79            berechnet
     Erfüllungsgrad Bettungskraft – Druck                                                      \alpha_{eff,E,\text{Druck}}                                                  1.43            berechnet
     Erfüllungsgrad äusserer Widerstand quer – Druck                                           \alpha_{eff,tr,\text{Druck}}                                                 1.53            berechnet
-    Reibungswinkel der Schicht 1, charakteristisch                                            \varphi'_{k,1}                                                                 30  °         Vorgabe
-    Reibungswinkel der Schicht 2, charakteristisch                                            \varphi'_{k,2}                                                                 34  °         Vorgabe
-    Reibungswinkel der Schicht 3, charakteristisch                                            \varphi'_{k,3}                                                                 36  °         Vorgabe
+    Reibungswinkel der Schicht 1, charakteristisch                                            \varphi'_{k,1}                                                                 30  °         berechnet
+    Reibungswinkel der Schicht 2, charakteristisch                                            \varphi'_{k,2}                                                                 34  °         berechnet
+    Reibungswinkel der Schicht 3, charakteristisch                                            \varphi'_{k,3}                                                                 36  °         berechnet
     Durchmesser der Längsstäbe                                                                \varnothing_l                                                                  20  mm        Vorgabe
     Durchmesser der Wendel                                                                    \varnothing_w                                                                  10  mm        Vorgabe
     Mantelreibung in der Schicht 1, charakteristisch                                          q_{s,k,1}                                                                       0  kPa       Vorgabe
@@ -33493,8 +33784,8 @@ Werte
     Tiefe unter Terrain, bis zu der die Bettung quer von null an wächst                       t_{red}                                                                         2  m         Vorgabe
     Tiefe des höchsten Grundwasserspiegels unter Terrain                                      t_w                                                                             4  m         Vorgabe
     Durchmesser des Pfahls                                                                    D                                                                            1200  mm        Vorgabe
-    Verformungsmodul der Schicht 1, charakteristisch                                          E_{s,k,1}                                                                       6  MN/m²     Vorgabe
-    Verformungsmodul der Schicht 2, charakteristisch                                          E_{s,k,2}                                                                      40  MN/m²     Vorgabe
+    Steifemodul der Schicht 1, charakteristisch                                               E_{s,k,1}                                                                       6  MN/m²     berechnet
+    Steifemodul der Schicht 2, charakteristisch                                               E_{s,k,2}                                                                      40  MN/m²     berechnet
     Länge des Pfahls                                                                          L                                                                              15  m         Vorgabe
     Adhäsion in der Schicht 1, als Teil von s_u,k                                             \alpha_{1}                                                                    0.6            Vorgabe
     Adhäsion in der Schicht 2, als Teil von s_u,k                                             \alpha_{2}                                                                    0.9            Vorgabe
@@ -33504,8 +33795,10 @@ Werte
     Umrechnungsfaktor des äusseren Widerstands                                                \eta_a                                                                        0.7            Vorgabe
     Umrechnungsfaktor des inneren Widerstands                                                 \eta_i                                                                        0.8            Vorgabe
     Umrechnungsfaktor des äusseren Widerstands quer                                           \eta_{a,tr}                                                                   0.7            Vorgabe
-    Raumlast der Schicht 1                                                                    \gamma_{1}                                                                     18  kN/m³     Vorgabe
-    Raumlast der Schicht 2                                                                    \gamma_{2}                                                                     20  kN/m³     Vorgabe
+    Raumlast der Schicht 1 über dem Grundwasser                                               \gamma_{1}                                                                     18  kN/m³     berechnet
+    Raumlast der Schicht 2 über dem Grundwasser                                               \gamma_{2}                                                                     20  kN/m³     berechnet
+    Raumlast der Schicht 1 unter dem Grundwasser                                              \gamma_{g,1}                                                                   19  kN/m³     berechnet
+    Raumlast der Schicht 2 unter dem Grundwasser                                              \gamma_{g,2}                                                                   21  kN/m³     berechnet
     Raumlast des Grundwassers                                                                 \gamma_w                                                                       10  kN/m³     berechnet
     Zahl der Längsstäbe                                                                       n                                                                              16            Vorgabe
     Erfüllungsgrad äusserer Widerstand – Druck                                                \alpha_{eff,a,\text{Druck}}                                                  0.39            berechnet
@@ -33513,11 +33806,11 @@ Werte
     Erfüllungsgrad Biegung im Pfahl – Druck                                                   \alpha_{eff,M,\text{Druck}}                                                  2.18            berechnet
     Erfüllungsgrad Querkraft im Pfahl – Druck                                                 \alpha_{eff,V,\text{Druck}}                                                  1.22            berechnet
     Erfüllungsgrad Bettungskraft – Druck                                                      \alpha_{eff,E,\text{Druck}}                                                  1.96            berechnet
-    Erfüllungsgrad äusserer Widerstand quer – Druck                                           \alpha_{eff,tr,\text{Druck}}                                                 2.72            berechnet
+    Erfüllungsgrad äusserer Widerstand quer – Druck                                           \alpha_{eff,tr,\text{Druck}}                                                 2.73            berechnet
     Durchmesser der Längsstäbe                                                                \varnothing_l                                                                  26  mm        Vorgabe
     Durchmesser der Wendel                                                                    \varnothing_w                                                                  10  mm        Vorgabe
-    Undrainierte Scherfestigkeit der Schicht 1, charakteristisch                              s_{u,k,1}                                                                      25  kPa       Vorgabe
-    Undrainierte Scherfestigkeit der Schicht 2, charakteristisch                              s_{u,k,2}                                                                     110  kPa       Vorgabe
+    Undrainierte Scherfestigkeit der Schicht 1, charakteristisch                              s_{u,k,1}                                                                      25  kPa       berechnet
+    Undrainierte Scherfestigkeit der Schicht 2, charakteristisch                              s_{u,k,2}                                                                     110  kPa       berechnet
     Ganghöhe der Wendel                                                                       s_w                                                                           150  mm        Vorgabe
     Querfeder, Kopf eingespannt                                                               K_{HH}                                                                       43.5  MN/m      berechnet
     Kopplung am Kopf                                                                          K_{HM}                                                                     -170.8  MN        berechnet
@@ -33540,16 +33833,17 @@ Werte
     Erfüllungsgrad innerer Widerstand – Zug                                                   \alpha_{eff,i,\text{Zug}}                                                    1.81            berechnet
     Wanddicke des Rohrs                                                                       t                                                                               8  mm        Vorgabe
     Durchmesser des Verpresskörpers                                                           D                                                                             150  mm        Vorgabe
-    Verformungsmodul der Schicht 1, charakteristisch                                          E_{s,k,1}                                                                      80  MN/m²     Vorgabe
+    Steifemodul der Schicht 1, charakteristisch                                               E_{s,k,1}                                                                      80  MN/m²     berechnet
     Länge des Pfahls                                                                          L                                                                               6  m         Vorgabe
-    Kohäsion der Schicht 1, charakteristisch                                                  c'_{k,1}                                                                        0  kPa       Vorgabe
+    Kohäsion der Schicht 1, charakteristisch                                                  c'_{k,1}                                                                        0  kPa       berechnet
     Dicke der Schicht 1                                                                       d_{1}                                                                          12  m         Vorgabe
     Durchmesser des Stabs                                                                     \varnothing                                                                    40  mm        Vorgabe
     Abrostung aussen                                                                          \Delta t                                                                        2  mm        Vorgabe
     Umrechnungsfaktor des äusseren Widerstands                                                \eta_a                                                                        0.9            Vorgabe
     Umrechnungsfaktor des inneren Widerstands                                                 \eta_i                                                                        0.8            Vorgabe
     Umrechnungsfaktor des äusseren Widerstands quer                                           \eta_{a,tr}                                                                   0.7            Vorgabe
-    Raumlast der Schicht 1                                                                    \gamma_{1}                                                                     21  kN/m³     Vorgabe
+    Raumlast der Schicht 1 über dem Grundwasser                                               \gamma_{1}                                                                     21  kN/m³     berechnet
+    Raumlast der Schicht 1 unter dem Grundwasser                                              \gamma_{g,1}                                                                   22  kN/m³     berechnet
     Raumlast des Grundwassers                                                                 \gamma_w                                                                       10  kN/m³     berechnet
     Erfüllungsgrad äusserer Widerstand – Zug                                                  \alpha_{eff,a,\text{Zug}}                                                    1.27            berechnet
     Erfüllungsgrad innerer Widerstand – Zug                                                   \alpha_{eff,i,\text{Zug}}                                                    2.36            berechnet
@@ -33557,7 +33851,7 @@ Werte
     Erfüllungsgrad Querkraft im Pfahl – Zug                                                   \alpha_{eff,V,\text{Zug}}                                                   26.03            berechnet
     Erfüllungsgrad Bettungskraft – Zug                                                        \alpha_{eff,E,\text{Zug}}                                                    0.08            berechnet
     Erfüllungsgrad äusserer Widerstand quer – Zug                                             \alpha_{eff,tr,\text{Zug}}                                                   0.64            berechnet
-    Reibungswinkel der Schicht 1, charakteristisch                                            \varphi'_{k,1}                                                                 35  °         Vorgabe
+    Reibungswinkel der Schicht 1, charakteristisch                                            \varphi'_{k,1}                                                                 35  °         berechnet
     Spitzendruck, charakteristisch                                                            q_{b,k}                                                                      2500  kPa       Vorgabe
     Mantelreibung in der Schicht 1, charakteristisch                                          q_{s,k,1}                                                                     120  kPa       Vorgabe
     Querfeder, Kopf eingespannt                                                               K_{HH}                                                                       1.91  MN/m      berechnet
@@ -34442,10 +34736,10 @@ Werte
     Schwerpunkt, z                                                                            z_S                                                                         410.3  mm        berechnet
     Breite des Fundaments                                                                     B                                                                               8  m         Vorgabe
     Länge des Fundaments                                                                      L                                                                              15  m         Vorgabe
-    M_E-Wert der Schicht 1, Erstbelastung                                                     M_{E,1}                                                                      1000  MN/m²     Vorgabe
-    M_E-Wert der Schicht 2, Erstbelastung                                                     M_{E,2}                                                                         4  MN/m²     Vorgabe
-    M_E-Wert der Schicht 1, Wiederbelastung                                                   M'_{E,1}                                                                     3000  MN/m²     Vorgabe
-    M_E-Wert der Schicht 2, Wiederbelastung                                                   M'_{E,2}                                                                       24  MN/m²     Vorgabe
+    M_E-Wert der Schicht 1, Erstbelastung                                                     M_{E,1}                                                                      1000  MN/m²     berechnet
+    M_E-Wert der Schicht 2, Erstbelastung                                                     M_{E,2}                                                                         4  MN/m²     berechnet
+    M_E-Wert der Schicht 1, Wiederbelastung                                                   M'_{E,1}                                                                     3000  MN/m²     berechnet
+    M_E-Wert der Schicht 2, Wiederbelastung                                                   M'_{E,2}                                                                       24  MN/m²     berechnet
     Dicke der Schicht 1                                                                       d_{1}                                                                           5  m         Vorgabe
     Dicke der Schicht 2                                                                       d_{2}                                                                           4  m         Vorgabe
     Grösste Dicke einer Teilschicht                                                           \Delta z_{max}                                                                  1  m         Vorgabe
@@ -34455,12 +34749,12 @@ Werte
     Zulässige Setzung, je Bauwerk festzulegen                                                 s_{zul}                                                                        20  mm        Vorgabe
     Breite des Fundaments                                                                     B                                                                               6  m         Vorgabe
     Länge des Fundaments                                                                      L                                                                              40  m         Vorgabe
-    M_E-Wert der Schicht 1, Erstbelastung                                                     M_{E,1}                                                                         8  MN/m²     Vorgabe
-    M_E-Wert der Schicht 2, Erstbelastung                                                     M_{E,2}                                                                         5  MN/m²     Vorgabe
-    M_E-Wert der Schicht 3, Erstbelastung                                                     M_{E,3}                                                                         7  MN/m²     Vorgabe
-    M_E-Wert der Schicht 1, Wiederbelastung                                                   M'_{E,1}                                                                       30  MN/m²     Vorgabe
-    M_E-Wert der Schicht 2, Wiederbelastung                                                   M'_{E,2}                                                                       25  MN/m²     Vorgabe
-    M_E-Wert der Schicht 3, Wiederbelastung                                                   M'_{E,3}                                                                       35  MN/m²     Vorgabe
+    M_E-Wert der Schicht 1, Erstbelastung                                                     M_{E,1}                                                                         8  MN/m²     berechnet
+    M_E-Wert der Schicht 2, Erstbelastung                                                     M_{E,2}                                                                         5  MN/m²     berechnet
+    M_E-Wert der Schicht 3, Erstbelastung                                                     M_{E,3}                                                                         7  MN/m²     berechnet
+    M_E-Wert der Schicht 1, Wiederbelastung                                                   M'_{E,1}                                                                       30  MN/m²     berechnet
+    M_E-Wert der Schicht 2, Wiederbelastung                                                   M'_{E,2}                                                                       25  MN/m²     berechnet
+    M_E-Wert der Schicht 3, Wiederbelastung                                                   M'_{E,3}                                                                       35  MN/m²     berechnet
     Dicke der Schicht 1                                                                       d_{1}                                                                         1.5  m         Vorgabe
     Dicke der Schicht 2                                                                       d_{2}                                                                           6  m         Vorgabe
     Dicke der Schicht 3                                                                       d_{3}                                                                           4  m         Vorgabe

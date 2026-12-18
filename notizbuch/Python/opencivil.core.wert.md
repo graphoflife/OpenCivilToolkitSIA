@@ -1,5 +1,5 @@
 ---
-erzeugt: 86dfafe908c0
+erzeugt: a799f216bcca
 art: modul
 tags: [modul]
 ---
@@ -329,6 +329,7 @@ def beschreibung(self) -> str
 - [[opencivil.erdbeben.standort]]
 - [[opencivil.ergebnis]]
 - [[opencivil.fachwerkmodell.werk]]
+- [[opencivil.geotechnik.boden]]
 - [[opencivil.geotechnik.fundament]]
 - [[opencivil.geotechnik.gleiten]]
 - [[opencivil.geotechnik.grundbruch]]

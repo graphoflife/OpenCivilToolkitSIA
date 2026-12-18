@@ -445,7 +445,6 @@ SAETZE: Dict[str, str] = {
         "[Sorte:Sg] « {sorte} » inconnue pour {art}. Disponibles : {sorten}.",
     "Verformung": "[Verformung:Sg]",
     "Verformungsfall": "Cas de [Verformung:sg]",
-    "Verformungsmodul E_s,k": "Module de [Verformung:sg] E_s,k",
     "Verhaltensbeiwert q_x": "[Verhaltensbeiwert:Sg] q_x",
     "Verhaltensbeiwert q_y": "[Verhaltensbeiwert:Sg] q_y",
     "Verhältnis der Endmomente um {achse}, −1 bis 1":
@@ -508,7 +507,7 @@ SAETZE: Dict[str, str] = {
         "noch Boden, der ihn trägt."):
         (
             "le pied est à {fuss:g} m, les couches descendent jusqu’à {bis:g} m – sous le pied, il"
-            " manque encore du sol pour le porter."),
+            " manque encore [Boden:du] pour le porter."),
     (
         "der Querschnitt «{q.name}» nimmt eine {welche}, die es nicht mehr gibt – eine andere "
         "wählen."):
@@ -543,7 +542,6 @@ SAETZE: Dict[str, str] = {
             "{analyse.bauweise.querschnitt} – l’outil ne calcule [Kern:un] qu’en [Stahlbeton:sg]"),
     "die Querschnittsanalyse «{unfertig.name}» rechnet nicht ({unfertig.grund})":
         "[Querschnittsanalyse:le] « {unfertig.name} » ne calcule pas ({unfertig.grund})",
-    "die Raumlast": "[Raumlast:le]",
     "die Sandbox ({app}) fehlt – eine Sandbox lässt sich nicht löschen, nur zurücksetzen.":
         (
             "la sandbox ({app}) manque – une sandbox ne peut pas être supprimée, seulement "
@@ -704,12 +702,6 @@ SAETZE: Dict[str, str] = {
     "{satz}.": "{satz}.",
     "{self.n} Stäbe ⌀ {self.phi_l:g} berühren sich auf dem Kreis mit r_s = {r_s:g} mm.":
         "{self.n} [Stab:pl] ⌀ {self.phi_l:g} se touchent sur le cercle de r_s = {r_s:g} mm.",
-    (
-        "{was} γ = {gamma:g} kN/m³ muss grösser sein als die des Wassers «{wasser.name}», γ_w = "
-        "{gamma_w:g} kN/m³ – sonst ist γ' nicht positiv."):
-        (
-            "{was} γ = {gamma:g} kN/m³ doit être supérieure à celle de l’eau « {wasser.name} », "
-            "γ_w = {gamma_w:g} kN/m³ – sinon γ − γ_w n’est pas positif."),
     "{wert} gibt es als '{f.name}' nicht. Möglich sind: {moeglich}.":
         "{wert} n’existe pas pour « {f.name} ». Possibles : {moeglich}.",
     (
@@ -945,12 +937,12 @@ SAETZE: Dict[str, str] = {
         "weniger, und der Grundbruch geht nicht auf."):
         (
             "[Fundament:Un] de 1.5 × 1.5 m, [Grundwasser:le] au-dessus de [Fundamentsohle:le] : "
-            "sous l’eau, le sol pèse moins, et le contrôle [Grundbruch:du] n’est pas satisfait."),
+            "sous l’eau, [Boden:le] pèse moins, et le contrôle [Grundbruch:du] n’est pas satisfait."),
     (
         "Ein Fundament 2.0 × 2.5 m, 1.2 m tief in drainiertem Boden mit φ'_k = 32°, das "
         "Grundwasser tiefer als der Gleitkörper. Erfüllt."):
         (
-            "[Fundament:Un] de 2.0 × 2.5 m, à 1.2 m de profondeur dans un sol drainé avec φ'_k = "
+            "[Fundament:Un] de 2.0 × 2.5 m, à 1.2 m de profondeur dans [Boden:un] drainé avec φ'_k = "
             "32°, [Grundwasser:le] plus bas que [Gleitkörper:le]. Satisfait."),
     (
         "Ein Fundament 2.0 × 2.5 m: bis zur Sohle 1.2 m Aushub – so weit belastet es den Boden "
@@ -958,7 +950,7 @@ SAETZE: Dict[str, str] = {
         "Silt, darunter Moräne."):
         (
             "[Fundament:Un] de 2.0 × 2.5 m : 1.2 m d’excavation jusqu’à [Fundamentsohle:le] – "
-            "jusque-là, elle recharge le sol –, le reste de la pression le sollicite pour la "
+            "jusque-là, elle recharge [Boden:le] –, le reste de la pression le sollicite pour la "
             "première fois. Sous le gravier un silt mou, en dessous de la moraine."),
     "Ein Gebäude, dessen Dach noch keinen Kern hat: statt zu rechnen sagt es, was fehlt.":
         (
@@ -1199,7 +1191,7 @@ SAETZE: Dict[str, str] = {
         "schiebt das Haus ständig in ihrer Ebene, mit hoher Anforderung an die Verformung. Der "
         "Schub am Fuss geht nicht auf, und im Gebrauch reisst sie etwas zu weit auf."):
         (
-            "[Wand:Un] de sous-sol de 2 × 2.6 m, 150 mm : [Decke:le] repose à 45 mm du centre, et "
+            "[Wand:Un] enterrée de 2 × 2.6 m, 150 mm : [Decke:le] repose à 45 mm du centre, et "
             "la pente pousse la maison en permanence dans son plan, avec une exigence élevée quant"
             " à [Verformung:le]. [Schub:Le] au pied n’est pas satisfait, et en service ses "
             "[Riss:pl] s’ouvrent un peu trop."),
@@ -1335,7 +1327,7 @@ SAETZE: Dict[str, str] = {
             "[Normalkraft:au], de justesse, et [Bruch:le] fragile en traction : en haut, ⌀12 n’y "
             "suffit pas."),
     "Kastenträger": "[Träger:Sg] en caisson",
-    "Kellerwand am Hang": "[Wand:Sg] de sous-sol dans un versant",
+    "Kellerwand am Hang": "[Wand:Sg] enterrée dans un versant",
     "Kern ohne Querschnitt": "[Kern:Sg] sans [Querschnitt:sg]",
     "Kolloquium 4": "Colloque 4",
     "Kolloquium 4 nach FEM": "Colloque 4 par la FEM",
@@ -1592,4 +1584,68 @@ SAETZE: Dict[str, str] = {
             "[Stütze:sg] reprend F/2, en haut et en bas avec [Moment:le] FL/4, et la traverse se "
             "déplace de FL³/(24EI)."),
     "Zweifeldträger": "[Balken:Sg] à deux [Feld:pl]",
+    "'{feld}' ist keine Zahl": "« {feld} » n’est pas un nombre",
+    "bleibt, solange noch darauf zeigt: {verweise}.":
+        "reste tant que quelque chose y renvoie encore : {verweise}.",
+    (
+        "der Boden «{boden}» ist gesättigt mit γ_g = {gamma_g:g} kN/m³ nicht schwerer als das "
+        "Wasser «{wasser}» mit γ_w = {gamma_w:g} kN/m³ – unter dem Grundwasser trüge er nichts."):
+        (
+            "[Boden:le] « {boden} », saturé avec γ_g = {gamma_g:g} kN/m³, n’est pas plus lourd que"
+            " l’eau « {wasser} » avec γ_w = {gamma_w:g} kN/m³ – sous [Grundwasser:le], il ne "
+            "porterait rien."),
+    "jede Kombination ist ausgeschaltet": "toutes les combinaisons sont désactivées",
+    "noch keine Kombination – unter «Einwirkungen» eine anlegen":
+        "pas encore de combinaison – en créer une sous « [Einwirkung:Pl] »",
+    "{wo}: der Hang wählt jetzt den Boden {boeden}, mit den bisherigen Werten.":
+        "{wo} : le versant choisit désormais [Boden:le] {boeden}, avec les valeurs précédentes.",
+    (
+        "{wo}: statt {werte} ist jetzt der Boden «{boden}» mit diesen Werten gewählt, unter dem "
+        "Grundwasser mit γ_g = {gamma_g:g} kN/m³ wie bisher."):
+        (
+            "{wo} : au lieu de {werte}, [Boden:le] « {boden} » avec ces valeurs est désormais "
+            "choisi, sous [Grundwasser:le] avec γ_g = {gamma_g:g} kN/m³ comme jusqu’ici."),
+    (
+        "{wo}: {n:die Schicht|die Schichten} {schichten} und der Hang wählen jetzt {m:den "
+        "Boden|die Böden} {boeden}, mit den bisherigen Werten."):
+        (
+            "{wo} : {n:la couche|les couches} {schichten} et le versant choisissent désormais "
+            "{m:[Boden:le]|[Boden:les]} {boeden}, avec les valeurs précédentes."),
+    (
+        "{wo}: {n:die Schicht|die Schichten} {schichten} {n:wählt|wählen} jetzt {m:den Boden|die "
+        "Böden} {boeden}, mit den bisherigen Werten und unter dem Grundwasser mit γ_g = γ wie "
+        "bisher."):
+        (
+            "{wo} : {n:la couche|les couches} {schichten} {n:choisit|choisissent} désormais "
+            "{m:[Boden:le]|[Boden:les]} {boeden}, avec les valeurs précédentes et sous "
+            "[Grundwasser:le] avec γ_g = γ comme jusqu’ici."),
+    (
+        "{wo}: {n:die Schicht|die Schichten} {schichten} {n:wählt|wählen} jetzt {m:den Boden|die "
+        "Böden} {boeden}, mit den bisherigen Werten."):
+        (
+            "{wo} : {n:la couche|les couches} {schichten} {n:choisit|choisissent} désormais "
+            "{m:[Boden:le]|[Boden:les]} {boeden}, avec les valeurs précédentes."),
+    "«{name}» ist {keines}": "« {name} » ne correspond à {keines}",
+    "Auffüllung": "Remblai",
+    "Gehängelehm": "Limon colluvial",
+    "Hanglehm": "Limon de pente",
+    "Hangschutt": "Éboulis de pente",
+    "Kies": "Gravier",
+    "Kies, sandig": "Gravier sableux",
+    "Kiessand": "Sable et gravier",
+    "Moräne": "Moraine",
+    "Sand": "Sable",
+    "Sand, gesättigt": "Sable saturé",
+    "Sand, siltig": "Sable limoneux",
+    "Seeton": "Argile lacustre",
+    "Seeton, vorbelastet": "Argile lacustre surconsolidée",
+    "Silt, sandig": "Limon sableux",
+    "Silt, tonig": "Limon argileux",
+    "Ton": "Argile",
+    "Ton, gesättigt": "Argile saturée",
+    "Ton, mittelsteif": "Argile moyennement raide",
+    "Ton, siltig": "Argile limoneuse",
+    "Ton, steif": "Argile raide",
+    "Ton, weich": "Argile molle",
+    "Ufersand": "Sable de rive",
 }

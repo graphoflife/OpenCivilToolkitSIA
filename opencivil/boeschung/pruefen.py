@@ -16,7 +16,8 @@ Die Meldungen der Zeichnung, in dieser Folge:
   absinkt;
 - eine Absenkung, die irgendwo über dem Grundwasserspiegel liegt: rot;
 - ein Boden ohne Festigkeit -- drainiert ohne Reibung und ohne Kohäsion,
-  undrainiert ohne Scherfestigkeit: rot;
+  undrainiert ohne Scherfestigkeit: rot, mit dem Namen des Bodens, eines
+  Materials -- dort ändert man ihn, oder das Verhalten der Schicht;
 - mit Grundwasserspiegel eine Schicht, die gesättigt nicht schwerer ist als
   das Wasser: rot -- unter dem Spiegel trüge sie nichts;
 - ein Suchraster, das kein Viereck ist -- mit mehr oder weniger als vier
@@ -225,7 +226,7 @@ def hang_pruefen(h: Hang, gamma_w: float) -> List[Meldung]:
     über der Gleitfläche liegt: das Wasser zählt dann nicht, und sie rechnet
     wie trocken.
     """
-    meldungen = [m for m in (festigkeit_pruefen(h.boden, T("Der Boden"), ()),
+    meldungen = [m for m in (festigkeit_pruefen(h.boden, T("Der Hang"), ()),
                              schwer_pruefen(h.boden, gamma_w, None, ())
                              if h.t_w is not None else None)
                  if m is not None]
@@ -242,7 +243,7 @@ def festigkeit_pruefen(boden: Boden, wer: str, elemente: Tuple[str, ...]) -> Opt
     beginnt den Satz, «Die Schicht S1». Anders als Grundbruch und Pfahl
     hält eine Böschung auch mit Kohäsion allein.
     """
-    satz = fehlende_festigkeit(boden, kohaesion_genuegt=True)
+    satz = fehlende_festigkeit(boden, boden.name, kohaesion_genuegt=True)
     return None if satz is None else Meldung(T("{wer} trägt nichts – {satz}.", wer=wer, satz=satz),
                                              elemente)
 

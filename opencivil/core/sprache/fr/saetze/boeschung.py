@@ -20,12 +20,11 @@ SAETZE: Dict[str, str] = {
             "[Anker:Le] {a.name} est bloqué à une force supérieure à ce qu’il peut reprendre : γ_A"
             " · P_0 = {a_gamma_a_a_p_0:.1f} kN dépasse R_k / γ_M = {a_r_k_a_gamma_m:.1f} kN (SIA "
             "267:2013, éq. (60)). Il compte avec R_k / γ_M."),
-    "Der Boden": "Le sol",
     (
         "Der Boden ist gesättigt mit γ_g = {gamma_g:.1f} kN/m³ nicht schwerer als das Wasser mit "
         "γ_w = {gamma_w:.1f} kN/m³ – unter dem Grundwasserspiegel trüge er nichts."):
         (
-            "Saturé, avec γ_g = {gamma_g:.1f} kN/m³, le sol n’est pas plus lourd que l’eau avec "
+            "Saturé, avec γ_g = {gamma_g:.1f} kN/m³, [Boden:le] n’est pas plus lourd que l’eau avec "
             "γ_w = {gamma_w:.1f} kN/m³ – sous [Grundwasserspiegel:le], il ne porterait rien."),
     (
         "Der Gleitkörper, den das Suchraster {s.raster.name} fand, reicht bis an den Rand des "
@@ -136,7 +135,7 @@ SAETZE: Dict[str, str] = {
         " α) (mit † markiert) – nach Vorgabe, nicht nachgeschlagen, auf der sicheren Seite."):
         (
             "Dans {_lamellen_zug}, [Gleitfläche:le] descend si fortement que n_α tomberait sous "
-            "{TEILER_MIN:.1f}, et [Lamelle:le] tirerait en théorie sur [Gleitfläche:le]. Le sol ne"
+            "{TEILER_MIN:.1f}, et [Lamelle:le] tirerait en théorie sur [Gleitfläche:le]. [Boden:Le] ne"
             " reprend pas de traction : seul y compte ce que son poids retient sur "
             "[Gleitfläche:le], R_i = F · (G + V) / (sin α · cos α) (marqué d’une †) – par défaut, "
             "non vérifié dans [Norm:le], du côté de la sécurité."),
@@ -155,7 +154,7 @@ SAETZE: Dict[str, str] = {
     "Lastbeiwert der veränderlichen Lasten": "Coefficient de [Last:sg] [Last:des] variables",
     "Lastbeiwert veränderlich": "Coefficient de [Last:sg], variable",
     "Liegt immer, etwa eine Aufschüttung: zählt 1.0-fach wie das Gewicht des Bodens":
-        "Toujours présente, par exemple un remblai : compte 1.0 fois, comme le poids du sol",
+        "Toujours présente, par exemple un remblai : compte 1.0 fois, comme le poids [Boden:du]",
     (
         "Liegt nicht immer, etwa Verkehr: zählt γ_Q-fach – oder gar nicht, wo der Gleitkörper ohne"
         " sie ungünstiger ist"):
@@ -278,7 +277,7 @@ SAETZE: Dict[str, str] = {
         "dazu und ein Boden – eine Lamelle genügt"):
         (
             "Un versant qui se poursuit sans fin de la même manière : une inclinaison, une "
-            "[Gleitfläche:sg] parallèle et un sol – une [Lamelle:sg] suffit"),
+            "[Gleitfläche:sg] parallèle et [Boden:un] – une [Lamelle:sg] suffit"),
     (
         "Als Dübel unter der Gleitfläche, wie ein Pfahl quer zu seiner Achse: aus dem "
         "Erdwiderstand und dem Biegewiderstand M_Rd, höchstens V_Rd"):
@@ -366,7 +365,7 @@ SAETZE: Dict[str, str] = {
         " tiefer vom abgesenkten Spiegel, höher vom Spiegel vor der Absenkung (nach Vorgabe, nicht"
         " nachgeschlagen). Gerechnet ist nur der Zustand nach der Absenkung."):
         (
-            "L’eau libre baisse jusque-là, l’eau dans le sol ne suit pas aussi vite. La pression "
+            "L’eau libre baisse jusque-là, l’eau dans [Boden:le] ne suit pas aussi vite. La pression "
             "interstitielle s’applique donc à partir du terrain là où celui-ci se trouve entre les"
             " deux niveaux ; plus bas à partir du niveau abaissé, plus haut à partir du niveau "
             "avant l’abaissement (par défaut, non vérifié dans [Norm:le]). Seul l’état après "
@@ -513,7 +512,7 @@ SAETZE: Dict[str, str] = {
         "Boden, unter dem Grundwasser gesättigt."):
         (
             "Avec [Erdbeben:sg], [Lamelle:le] porte horizontalement [Ersatzkraft:le] A = k_h · "
-            "G_k, vers l’aval : son sol, saturé sous [Grundwasser:le]."),
+            "G_k, vers l’aval : son [Boden:sg], saturé sous [Grundwasser:le]."),
     (
         "Im Erdbeben trägt jede Lamelle waagrecht die Ersatzkraft A = k_h · G_k, in der Richtung, "
         "in die der Gleitkörper rutscht: ihr Boden, unter dem Grundwasser gesättigt, und die "
@@ -521,7 +520,7 @@ SAETZE: Dict[str, str] = {
         "mit (nach Vorgabe, nicht nachgeschlagen)."):
         (
             "Avec [Erdbeben:sg], chaque [Lamelle:sg] porte horizontalement [Ersatzkraft:le] A = "
-            "k_h · G_k, dans la direction où glisse [Gleitkörper:le] : son sol, saturé sous "
+            "k_h · G_k, dans la direction où glisse [Gleitkörper:le] : son [Boden:sg], saturé sous "
             "[Grundwasser:le], et [Last:les] qu’elle porte, les variables ψ_2 fois ; l’eau "
             "au-dessus du terrain n’oscille pas avec elle (par défaut, non vérifié dans "
             "[Norm:le])."),
@@ -594,7 +593,7 @@ SAETZE: Dict[str, str] = {
             "niveau : S_d est sa [Bruch:sg] la plus facile – elle tourne comme un tout, se plie en"
             " [Gelenk:un] là où [Moment:le] atteint M_Rd, ou se déplace. e_p et e_a selon Rankine,"
             " sans frottement d’interface, avec γ_M = {GAMMA_M:.1f} et η = {ETA:.1f}, d’après le "
-            "sol du côté vers lequel glisse [Gleitkörper:le] ; les profondeurs se mesurent "
+            "[Boden:sg] du côté vers lequel glisse [Gleitkörper:le] ; les profondeurs se mesurent "
             "verticalement depuis le terrain à cet endroit – par défaut, non vérifié dans "
             "[Norm:le]. Avec un pied long et p_d uniforme, S_d = √(2 · p_d · M_Rd), comme dans le "
             "livre. Saisi à la main, ΔR_d = R_d."),
@@ -666,7 +665,7 @@ SAETZE: Dict[str, str] = {
     "Was ein Anker hält, wenn das Tragwerk versagt, ehe er ganz gedehnt ist":
         "Ce que retient [Anker:un] si [Tragwerk:le] cède avant qu’il ne soit entièrement allongé",
     "Was eine Wand hält: der kleinere Widerstand von Boden und Wand":
-        "Ce que retient [Wand:un] : la plus petite [Widerstand:sg] du sol et de [Wand:le]",
+        "Ce que retient [Wand:un] : la plus petite [Widerstand:sg] [Boden:du] et de [Wand:le]",
     "Wände und Anker wie im Nachweis": "[Wand:Pl] et [Anker:pl] comme dans [Nachweis:le]",
     "auf y = {y} m": "à y = {y} m",
     (
@@ -707,7 +706,7 @@ SAETZE: Dict[str, str] = {
     "hat nur einen Punkt – ein Polygonzug braucht zwei":
         "n’a qu’un point – une ligne polygonale en demande deux",
     "hat unter der Gleitfläche keinen Boden vor sich":
-        "n’a pas de sol devant elle sous [Gleitfläche:le]",
+        "n’a pas de [Boden:sg] devant elle sous [Gleitfläche:le]",
     "ihre Kraft waagrecht und lotrecht mal tan α":
         "sa force horizontale et sa force verticale fois tan α",
     "im Erdbeben, die Lasten wie im Nachweis":
@@ -749,7 +748,7 @@ SAETZE: Dict[str, str] = {
             "z_1 est la partie de [Lamelle:le] au-dessus [Grundwasserspiegel:du], z_2 celle en "
             "dessous, ensemble la profondeur t de [Gleitfläche:le] ; sans eau, z_2 = 0. L’eau "
             "s’écoule parallèlement au versant et presse sur la base avec U. c et tan φ sont "
-            "[Bemessungswert:les] du sol : drainé c'_k / γ_c et tan φ'_k / γ_φ, non drainé s_u,k /"
+            "[Bemessungswert:les] [Boden:du] : drainé c'_k / γ_c et tan φ'_k / γ_φ, non drainé s_u,k /"
             " γ_cu et φ = 0, alors sans U : [Spannung:pl] totales. Le versant n’a ni [Wand:pl] ni "
             "[Anker:pl] : ΔR_d = 0."),
     "zwischen y = {von} und {bis} m": "entre y = {von} et {bis} m",
@@ -804,7 +803,7 @@ SAETZE: Dict[str, str] = {
         "liesse, bis sie rutscht; mit den Bemessungswerten der Festigkeit ist R_d = F · E_d / γ_R,"
         " der Erfüllungsgrad also F / γ_R."):
         (
-            "Le sol au-dessus de [Gleitfläche:le] glisse parallèlement au versant. Comme celui-ci "
+            "[Boden:Le] au-dessus de [Gleitfläche:le] glisse parallèlement au versant. Comme celui-ci "
             "se prolonge à l’identique sans fin, les voisins pressent également des deux côtés sur"
             " chaque [Lamelle:sg], et leurs forces s’annulent : une seule [Lamelle:sg] suffit, et "
             "chaque [Verfahren:sg] donnerait la même chose. Elle tient tant que sa [Widerstand:sg]"
@@ -822,7 +821,7 @@ SAETZE: Dict[str, str] = {
         (
             "Avec [Erdbeben:sg], chaque [Gleitkörper:sg] est en outre calculée ainsi : chaque "
             "[Lamelle:sg] porte A horizontalement, dans la direction où elle glisse – k_h · G au "
-            "[Schwerpunkt:sg] de son sol, k_h · V_A au terrain, V_A étant [Last:les] qu’elle porte"
+            "[Schwerpunkt:sg] de son [Boden:sg], k_h · V_A au terrain, V_A étant [Last:les] qu’elle porte"
             " sans l’eau au-dessus du terrain. Pour le cercle, c’est son [Moment:sg] autour du "
             "centre qui compte, A · a_A / R. Bishop et Janbu maintiennent chaque [Lamelle:sg] en "
             "[Gleichgewicht:sg] vertical, où A ne fait que pousser ; selon Fellenius, A compte "
@@ -876,4 +875,5 @@ SAETZE: Dict[str, str] = {
     "{titel} und der Spalte A · a_A / R": "{titel} et des A · a_A / R",
     "ohne|wasser": "aucune",
     "hangparallel": "parallèle [Böschung:au]",
+    "Der Hang": "Le versant",
 }

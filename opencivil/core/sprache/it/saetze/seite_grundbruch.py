@@ -76,9 +76,19 @@ SAETZE: Dict[str, str] = {
             "non calcola [Ausmitte:il]: con [Last:un] eccentrico inserire le dimensioni efficaci b"
             " − 2e e L − 2e (cap. 9.2.11; SIA 267:2013, figura 4)"),
     (
-        "eine Raumlast über und unter dem Wasser; das Buch nimmt unter ihm die gesättigte (Kap. "
-        "1.4), mit der feuchten wird γ' etwas kleiner, auf der sicheren Seite"):
+        "die Raumlasten des Bodens über und unter dem Grundwasser; unter ihm zählt die gesättigte "
+        "(Kap. 1.4)"):
         (
-            "un solo [Raumlast:sg] sopra e sotto l’acqua; il libro prende sotto di essa quello "
-            "saturo (cap. 1.4), con quello umido γ' diventa un po’ minore, a favore di sicurezza"),
+            "[Raumlast:i] [Boden:del] sopra e sotto [Grundwasser:il]; al di sotto conta quello "
+            "saturo (cap. 1.4)"),
+    "Der Boden unter dem Fundament – seine Raumlasten und seine Festigkeit gelten hier":
+        (
+            "[Boden:Il] sotto [Fundament:il] – i suoi [Raumlast:pl] e la sua [Scherfestigkeit:sg] "
+            "valgono qui"),
+    (
+        "ein Boden aus den Materialien: seine Raumlasten und seine Festigkeit gelten unter dem "
+        "Fundament"):
+        (
+            "[Boden:un] scelto tra [Material:i]: i suoi [Raumlast:pl] e la sua "
+            "[Scherfestigkeit:sg] valgono sotto [Fundament:il]"),
 }

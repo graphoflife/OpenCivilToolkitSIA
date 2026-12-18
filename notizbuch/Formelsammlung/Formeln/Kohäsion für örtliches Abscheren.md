@@ -1,5 +1,5 @@
 ---
-erzeugt: afe840b13e9f
+erzeugt: f993c1ec89d9
 art: formel
 tags: [formel]
 normstelle: "Kap. 9.2.7, 12.5"
@@ -15,7 +15,7 @@ $$
 
 | Zeichen | Bedeutung | Einheit | Woher |
 | --- | --- | --- | --- |
-| $c'_{k,3}$ | Kohäsion der Schicht 3, charakteristisch | kPa | Vorgabe |
+| $c'_{k,3}$ | Kohäsion der Schicht 3, charakteristisch | kPa | Zwischenwert |
 
 ## Beispiel
 

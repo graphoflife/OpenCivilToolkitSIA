@@ -1,5 +1,5 @@
 ---
-erzeugt: e96d642c5f13
+erzeugt: b308a893c527
 art: modul
 tags: [modul]
 ---
@@ -24,7 +24,7 @@ R_a,k kommt aus einem Versuch oder aus den Schichten ([[opencivil.pfahl.pfahl#Gr
 
 ## DER MANTEL (Kap. 12.5)
 
-Je Stück des Mantels ([[opencivil.pfahl.boden#Profil.stuecke|stuecke]]) die Mantelreibung
+Je Stück des Mantels ([[opencivil.pfahl.boden|stuecke]]) die Mantelreibung
 q_s,k – drainiert K · σ'_v · tan δ mit δ = k_δ · φ'_k, undrainiert
 α · s_u,k, oder eingegeben – und R_s,k = U · Σ h · q_s,k.
 
@@ -147,6 +147,7 @@ Grenzwert der Grundlage, sagt es eine Annahme einmal, auf Druck.
 - [[opencivil.core.sprache]]
 - [[opencivil.core.sprache.normstelle]]
 - [[opencivil.core.wert]]
+- [[opencivil.geotechnik.profil]]
 - [[opencivil.geotechnik.tragfaehigkeit]]
 - [[opencivil.pfahl.achse]]
 - [[opencivil.pfahl.boden]]

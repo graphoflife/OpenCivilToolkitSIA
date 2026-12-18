@@ -427,4 +427,5 @@ SAETZE: Dict[str, str] = {
     "Verschiebung u_z": "[Verschiebung:Sg] u_z",
     "eine Zahl oder ein Bruch als Text wie «1/3»":
         "un nombre ou une fraction sous forme de texte, comme « 1/3 »",
+    "{wo} hat keine Schichten.": "{wo} n’a pas de couches.",
 }

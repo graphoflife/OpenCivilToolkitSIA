@@ -7,7 +7,8 @@
  *     Eingaben   je eine Kachel mit Sinnbild und dem Wichtigsten
  *                (Benutzer, 2026-11-25), ein Klick öffnet ihr Fenster:
  *                Fundament, Pressung in der Sohle, die Schichten von der
- *                Sohle an nach unten -- Dicke, M_E und M'_E --, Nachweis
+ *                Sohle an nach unten -- Dicke und Boden, ein Material
+ *                mit seinen M_E-Werten (seit 2026-12-18) --, Nachweis
  *
  * Gerechnet wird nichts: die Setzung steht rechts in der Zusammenfassung und
  * im Bild der Situation unter «Diagramme». Einheiten und Grenzen kommen aus
@@ -18,15 +19,17 @@
  * zweites Mal.
  */
 
-import { beschreibung, feld, panel, wahlSchalter } from './bausteine.js';
+import {
+  beschreibung, feld, materialFehlt, materialliste, panel, wahlSchalter,
+} from './bausteine.js';
 import { bezeichnung, eingabegruppen, vorgabefelder, vorgabetitel } from './maske.js';
 import { el, zahlfeld } from './dom.js';
-import { anfuegenKnopf, fallkopf, fallzeile } from './faelle.js';
+import { fallkopf, fallzeile, schichtKnopf } from './faelle.js';
 import {
-  gruppenkapitel, kapitelFenster, kapitelPanel, zeilenstand,
+  gruppenkapitel, kapitelFenster, kapitelPanel, standOhne, zeilenstand,
 } from './kapitel.js';
 import { t } from './sprache.js';
-import { ausVorlage, eintragAendern, feldangabe, katalog } from './zustand.js';
+import { eintragAendern, feldangabe, katalog } from './zustand.js';
 
 const HILFE = {
   fundament: {
@@ -55,6 +58,8 @@ const HILFE = {
     zeilen: [
       [t('Folge'), t('von der Sohle an nach unten; unter der letzten gilt der Baugrund als '
         + 'unzusammendrückbar')],
+      [t('Boden'), t('je Schicht ein Boden aus den Materialien: seine M_E-Werte gelten für die '
+        + 'Schicht')],
       ['M_E', t('Modul der Erstbelastung – rechnet mit q_E')],
       ["M'_E", t('Modul der Wiederbelastung – rechnet mit q_W; grob das 8- bis 10-Fache von M_E (Kap. 5.3)')],
     ],
@@ -77,10 +82,14 @@ function schichtZeile(s, i) {
     vorn: el('span.schicht-nummer', {
       text: String(i + 1), title: t('{nummer}. Schicht unter der Sohle', { nummer: i + 1 }),
     }),
-    zahlen: vorgabefelder('schicht', schicht).map((f) => zahlfeld({
+    zahlen: [...vorgabefelder('schicht', schicht).map((f) => zahlfeld({
       wert: schicht[f.feld], schritt: f.schritt, angabe: feldangabe('schicht', f.feld),
       titel: vorgabetitel(f), beiAenderung: (v) => aendern((x) => { x[f.feld] = v; }),
-    })),
+    })), materialliste({
+      angabe: feldangabe('schicht', 'boden'), gewaehlt: schicht.boden,
+      titel: t('Der Boden der Schicht – seine M_E-Werte gelten für sie'),
+      setzen: (w) => aendern((x) => { x.boden = w; }),
+    })],
     entfernenTitel: t('Schicht entfernen'),
     entfernen: () => eintragAendern(s.kennung, (x) => { x.schichten.splice(i, 1); }),
   });
@@ -92,17 +101,20 @@ const SCHICHTEN = {
   name: t('Schichten'), titel: t('Schichten'),
   hilfe: HILFE.schichten,
   inhalt: (s) => [el('div.unterkapitel', {}, [
-    // Je Spalte ein Feld der Vorgaben: sein Zeichen und die Einheit des Kerns, «M'_E [MN/m²]».
+    // Je Spalte ein Feld der Vorgaben: sein Zeichen und die Einheit des Kerns, «d [m]»;
+    // zuletzt der Boden.
     s.schichten.length
-      ? fallkopf(vorgabefelder('schicht', s.schichten[0])
-        .map((f) => [f.zeichen, feldangabe('schicht', f.feld).einheit]))
+      ? fallkopf([...vorgabefelder('schicht', s.schichten[0])
+        .map((f) => [f.zeichen, feldangabe('schicht', f.feld).einheit]), t('Boden')])
       : el('div.leer', { text: t('Ohne Schicht keine Setzung.') }),
     ...s.schichten.map((_, i) => schichtZeile(s, i)),
-    anfuegenKnopf(t('Schicht'), (name) => eintragAendern(s.kennung, (x) => {
-      x.schichten.push(ausVorlage('schicht', { name: name(x.schichten) }));
-    })),
+    schichtKnopf(s),
   ])],
-  stand: (s) => zeilenstand(s.schichten, (n) => t('{n} {n:Schicht|Schichten}', { n }), t('keine Schicht')),
+  // Grau «kein Boden», solange einer Schicht ihr Boden fehlt.
+  stand: (s) => standOhne(
+    zeilenstand(s.schichten, (n) => t('{n} {n:Schicht|Schichten}', { n }), t('keine Schicht')),
+    s.schichten.map((x) => materialFehlt('schicht', x, 'boden')).find(Boolean) || '',
+  ),
 };
 
 /** Wie die Stellungen der Steifigkeit am Schalter heissen: kurz, der Satz des Kerns steht als Titel daneben. */

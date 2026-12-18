@@ -177,11 +177,12 @@ def _von_bis(von: float, bis: float) -> Zelle:
 
 def schichttabelle(b: Boeschung) -> tuple:
     """
-    Kopf und Zeilen der Schichten: je Schicht ihr Verhalten, die Werte ihres
-    Bodens -- «–», wo ihr Verhalten einen Wert nicht liest -- und wie hoch
-    ihre Oberkante liegt.
+    Kopf und Zeilen der Schichten: je Schicht ihr Boden, ihr Verhalten, die
+    Werte ihres Bodens -- «–», wo ihr Verhalten einen Wert nicht liest -- und
+    wie hoch ihre Oberkante liegt.
     """
-    kopf: List[Zelle] = [T("Schicht"), T("Verhalten"), *(Mathe(k) for _, k, _ in SPALTEN),
+    kopf: List[Zelle] = [T("Schicht"), T("Boden"), T("Verhalten"),
+                         *(Mathe(k) for _, k, _ in SPALTEN),
                          Mathe(r"y\ [\mathrm{m}]")]
     return kopf, [[s.name, *_bodenzellen(s.boden), _hoehen(s.linie)] for s in b.schichten]
 
@@ -189,20 +190,24 @@ def schichttabelle(b: Boeschung) -> tuple:
 def hangtabelle(h: Hang) -> tuple:
     """
     Kopf und Zeile des Hangs: seine Neigung, die Tiefe der Gleitfläche und
-    des Grundwasserspiegels -- «–» ohne Wasser --, das Verhalten und die
-    Werte seines Bodens wie bei einer Schicht.
+    des Grundwasserspiegels -- «–» ohne Wasser --, sein Boden, das Verhalten
+    und die Werte seines Bodens wie bei einer Schicht.
     """
     kopf: List[Zelle] = [Mathe(r"\alpha\ [^\circ]"), Mathe(r"t\ [\mathrm{m}]"), Mathe(r"t_w\ [\mathrm{m}]"),
-                         T("Verhalten"), *(Mathe(k) for _, k, _ in SPALTEN)]
+                         T("Boden"), T("Verhalten"), *(Mathe(k) for _, k, _ in SPALTEN)]
     return kopf, [[Mathe(fest(h.alpha, 1)), Mathe(fest(h.t, 2)),
                    Mathe(fest(h.t_w, 2)) if h.t_w is not None else "–", *_bodenzellen(h.boden)]]
 
 
 def _bodenzellen(boden: Boden) -> List[Zelle]:
-    """Das Verhalten eines Bodens und seine Werte -- «–», wo sein Verhalten einen Wert nicht liest."""
+    """
+    Der Name eines Bodens, sein Verhalten und seine Werte -- «–», wo sein
+    Verhalten einen Wert nicht liest.
+    """
     gilt = WERTE[boden.verhalten]
-    return [boden.verhalten.beschriftung, *(Mathe(fest(getattr(boden, feld), stellen)) if feld in gilt else "–"
-                                            for feld, _, stellen in SPALTEN)]
+    return [boden.name, boden.verhalten.beschriftung,
+            *(Mathe(fest(getattr(boden, feld), stellen)) if feld in gilt else "–"
+              for feld, _, stellen in SPALTEN)]
 
 
 def _hoehen(linie: Linie) -> Zelle:

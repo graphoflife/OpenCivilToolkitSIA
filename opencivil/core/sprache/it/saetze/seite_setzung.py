@@ -40,4 +40,8 @@ SAETZE: Dict[str, str] = {
         (
             "da fissare per ogni [Bauwerk:sg], non esiste un valore generale (SIA 267:2013, "
             "8.5.4.1; cap. 8.12)"),
+    "Der Boden der Schicht – seine M_E-Werte gelten für sie":
+        "[Boden:Il] dello strato – i suoi valori M_E valgono per esso",
+    "je Schicht ein Boden aus den Materialien: seine M_E-Werte gelten für die Schicht":
+        "per strato [Boden:un] scelto tra [Material:i]: i suoi valori M_E valgono per lo strato",
 }

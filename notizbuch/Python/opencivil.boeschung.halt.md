@@ -1,5 +1,5 @@
 ---
-erzeugt: 39f94f983e4a
+erzeugt: 8533242cd475
 art: modul
 tags: [modul]
 ---
@@ -247,8 +247,8 @@ Stück mit seiner Festigkeit, charakteristisch.
 - [[opencivil.boeschung.lamellen]]
 - [[opencivil.boeschung.modell]]
 - [[opencivil.core.sprache]]
+- [[opencivil.geotechnik.profil]]
 - [[opencivil.geotechnik.verhalten]]
-- [[opencivil.pfahl.boden]]
 - [[opencivil.pfahl.erdwiderstand]]
 
 ## Gebraucht von

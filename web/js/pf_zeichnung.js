@@ -2,7 +2,7 @@
  * pf_zeichnung.js -- die Situation eines Pfahls als Bild.
  *
  * Ein Schnitt längs der Achse: die Schichten vom Terrain an nach unten, mit
- * Namen und Kennwerten, links die Tiefen, gestrichelt das Grundwasser. Darin
+ * Namen, Dicke und Boden, links die Tiefen, gestrichelt das Grundwasser. Darin
  * der Pfahl vom Kopf bis zum Fuss, beim Mikropfahl das Tragglied in der
  * Mitte des Verpresskörpers. Rechts vom Pfahl, je Stück des Mantels, die
  * Mantelreibung als Balken, unter dem Fuss der Spitzendruck -- wie sie in
@@ -11,23 +11,24 @@
  * Masse und Schichten kommen aus dem Eintrag, wie sie eingegeben sind; die
  * Mantelreibung je Stück, der Spitzendruck und die Legende aus der Lösung
  * (opencivil/web/pfahldaten.py). Die Masse zeichnet das Bild in m und mm und
- * schreibt sie so an; was es nur anschreibt -- die Kennwerte der Schichten,
- * Mantelreibung und Spitzendruck --, steht in der Einheit seines Felds
- * (`feldangabe`) oder der Grösse des Kerns. Die Tiefen sind massstäblich;
+ * schreibt sie so an; Mantelreibung und Spitzendruck stehen in der Grösse
+ * des Kerns. Je Schicht steht ihr Boden mit seinem Verhalten da, nicht
+ * seine Zahlen: die trägt seit 2026-12-18 der Boden, ein Material, und sein
+ * Name sagt, welcher (wie in der Böschung). Die Tiefen sind massstäblich;
  * der Pfahl ist es in der Breite nur, solange er so weder verschwindet noch
  * die Schichten verdeckt -- sonst sagt es die Legende.
  */
 
 import { masszahl } from './achsen.js';
-import { karte } from './bausteine.js';
+import { karte, materialname } from './bausteine.js';
 import { el, svgEl } from './dom.js';
 import {
-  BREITE, lagen, legende, linie, mass, pfeil, text, textzeile, wasserzeichen, zahl, zeichenteile,
+  BREITE, lagen, legende, linie, mass, pfeil, text, textzeile, wasserzeichen, zahl,
 } from './gb_skizze.js';
 import { querschnittKarte } from './pf_querschnitt.js';
 import { verlaufKarten } from './pf_verlauf.js';
 import { t } from './sprache.js';
-import { eintragVon, feldangabe, katalog, stellung, zustand } from './zustand.js';
+import { eintragVon, feldangabe, katalog, stellungWort, zustand } from './zustand.js';
 
 const RAND = 16;
 /** Links Platz für die Tiefen, oben für den Durchmesser, unten für den Spitzendruck, in px. */
@@ -54,18 +55,14 @@ function massstab(pfahl) {
   return { schichten, tiefe, fuss, k, breite, verzerrt: Math.abs(breite - echt) > 0.05 * echt };
 }
 
-/** Ein Kennwert einer Schicht in der Einheit seines Felds: «12.0 kPa», «30.0°». */
-const kennwert = (s, feld) => masszahl(s[feld], feldangabe('pfahlschicht', feld), 1);
-
 /**
- * Die Kennwerte einer Schicht, mit denen sie trägt: «φ'_k = 30.0°, c'_k =
- * 0.0 kPa». Welche, sagt ihr Verhalten im Kern; das Zeichen ihr Feld. Bis
- * 2026-12-11 stand hier selbst, was drainiert und undrainiert gilt.
+ * Der Boden einer Schicht und wie er trägt: «Kies, sandig, drainiert» --
+ * ohne Boden das Wort des Felds dafür. Bis 2026-12-18 standen hier seine
+ * Zahlen, «φ'_k = 30.0°, c'_k = 0.0 kPa», aus der Schicht.
  */
-function festigkeit(s) {
-  const { werte } = stellung(katalog('verhalten'), s.verhalten);
-  return werte.flatMap((feld, i) => [...(i ? [', '] : []),
-    ...zeichenteile(feldangabe('pfahlschicht', feld).zeichen), ` = ${kennwert(s, feld)}`]);
+function bodenzeile(s) {
+  const boden = materialname('boden', s.boden) || feldangabe('pfahlschicht', 'boden').keines;
+  return [`${boden}, ${stellungWort(katalog('verhalten'), s.verhalten)}`];
 }
 
 /**
@@ -93,9 +90,8 @@ function situationsbild(pfahl, d) {
       height: dicke.toFixed(1), class: `sz-schicht sz-schicht-${i % 2}`,
     }));
     const zeilen = dicke >= 50
-      ? [[schicht.name], [`d = ${zahl(schicht.d, 2)} m, γ = ${kennwert(schicht, 'gamma')}`],
-        festigkeit(schicht)]
-      : dicke >= 36 ? [[schicht.name], festigkeit(schicht)] : dicke >= 16 ? [[schicht.name]] : [];
+      ? [[schicht.name], [`d = ${zahl(schicht.d, 2)} m`], bodenzeile(schicht)]
+      : dicke >= 36 ? [[schicht.name], bodenzeile(schicht)] : dicke >= 16 ? [[schicht.name]] : [];
     zeilen.forEach((teile, j) => zeichne(text(LINKS + 6, oben + 17 + 15 * j, teile,
       { klasse: j ? 'gb-zart' : 'sz-name' })));
   });

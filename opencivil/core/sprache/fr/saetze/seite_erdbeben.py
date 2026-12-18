@@ -96,7 +96,7 @@ SAETZE: Dict[str, str] = {
         "Untergeschossen darf sie auf dem Erdgeschoss liegen (16.5.1.7)"):
         (
             "de haut en bas, comme [Gebäude:le] ; comptés à partir de [Einspannung:le] – avec des "
-            "sous-sols rigides, il peut se trouver au rez-de-chaussée (16.5.1.7)"),
+            "[Geschoss:pl] enterrés rigides, il peut se trouver au rez-de-chaussée (16.5.1.7)"),
     "{nr}. Geschoss über der Einspannung": "[Geschoss:Sg] {nr} au-dessus de [Einspannung:le]",
     "{n} {n:Geschoss|Geschosse}": "{n} {n:[Geschoss:sg]|[Geschoss:pl]}",
     "{wort}: nein": "{wort} : non",

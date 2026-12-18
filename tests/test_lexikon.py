@@ -64,6 +64,8 @@ class TestMaterialartenWieBisher(unittest.TestCase):
                          "eine Flüssigkeit", "keine Flüssigkeit", "keine Flüssigkeit"),
         "mauerwerk": ("Mauerwerk", "Neues Mauerwerk", "Eigenes Mauerwerk", "ein Mauerwerk",
                       "kein Mauerwerk", "kein Mauerwerk"),
+        "boden": ("Boden", "Neuer Boden", "Eigener Boden", "einen Boden", "keinen Boden",
+                  "kein Boden"),
     }
 
     def test_jede_art(self):

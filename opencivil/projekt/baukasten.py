@@ -29,6 +29,7 @@ from typing import Any, Dict, Mapping, Optional, Sequence, Union
 
 from opencivil.core.sprache import T
 from opencivil.material.arten import MATERIALARTEN
+from opencivil.material.boden import ERSTER_BODEN
 from opencivil.material.fluessigkeit import ERSTE_FLUESSIGKEIT
 from opencivil.material.mauerwerk import ERSTES_MAUERWERK
 from opencivil.projekt.balkensystem import BalkensystemEintrag
@@ -95,6 +96,10 @@ class Baukasten:
         """Ein Standardmauerwerk nach SIA 266 -- Kennung ``mw1``, ``mw2`` ..."""
         return self._normsorte("mauerwerk", sorte)
 
+    def boden(self, sorte: str = ERSTER_BODEN) -> MaterialEintrag:
+        """Ein Boden, das Lockergestein -- Kennung ``bo1``, ``bo2`` ..."""
+        return self._normsorte("boden", sorte)
+
     def eigener_beton(self, vorlage: str = "C30/37") -> MaterialEintrag:
         """
         Ein eigener Beton, ``BE1``, ``BE2`` ... -- mit den Kennwerten der Sorte
@@ -132,6 +137,20 @@ class Baukasten:
         die Werte seiner Deklaration in ``abweichungen``; siehe :meth:`eigener_beton`.
         """
         return self._eigenes("mauerwerk", vorlage)
+
+    def eigener_boden(self, vorlage: str = ERSTER_BODEN, name: str = "",
+                      **kennwerte: float) -> MaterialEintrag:
+        """
+        Ein eigener Boden, ``BO1``, ``BO2`` ... -- oder ``name``, etwa «Kies»
+        --, seine Zahlen als ``kennwerte``: ``gamma=19.0, phi_k=34.0``, in den
+        Einheiten des Bodens (:mod:`opencivil.material.boden`); die anderen
+        sind die der Sorte ``vorlage``. Siehe :meth:`eigener_beton`.
+        """
+        boden = self._eigenes("boden", vorlage)
+        if name:
+            boden.name = name
+        boden.abweichungen.update(kennwerte)
+        return boden
 
     def material_anlegen(self, art: str, sorte: str, *, eigen: bool = False) -> MaterialEintrag:
         """

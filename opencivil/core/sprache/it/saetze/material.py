@@ -256,4 +256,15 @@ SAETZE: Dict[str, str] = {
             "Per impostazione, non verificato [Norm:nel]: [Norm:il] non indica alcuna [Dehnung:sg]"
             " limite. Come per [Baustahl:il], la linea termina [Fliessdehnung:al] moltiplicata per"
             " {duktilitaet:g}."),
+    "Lockergestein": "[Lockergestein:Sg]",
+    "Raumlast unter dem Grundwasser, gesättigt": "[Raumlast:Sg] sotto [Grundwasser:il], saturo",
+    "Raumlast über dem Grundwasser, feucht": "[Raumlast:Sg] sopra [Grundwasser:il], umido",
+    "Steifemodul E_s,k": "Modulo di [Steifigkeit:sg] E_s,k",
+    "Steifemodul, charakteristisch": "Modulo di [Steifigkeit:sg], caratteristico",
+    "Zusammendrückungsmodul M'_E": "Modulo di compressibilità M'_E",
+    "Zusammendrückungsmodul M_E": "Modulo di compressibilità M_E",
+    "Zusammendrückungsmodul, Erstbelastung": "Modulo di compressibilità, primo [Last:sg]",
+    "Zusammendrückungsmodul, Wiederbelastung": "Modulo di compressibilità, ricarico",
+    "Kennwerte nach Vorgabe, nicht nachgeschlagen":
+        "[Kennwert:Pl] per impostazione, non verificate [Norm:nel]",
 }

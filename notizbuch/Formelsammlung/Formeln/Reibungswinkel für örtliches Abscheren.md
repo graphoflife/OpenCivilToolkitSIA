@@ -1,5 +1,5 @@
 ---
-erzeugt: 7051f663ff6b
+erzeugt: b63c5a98bcf5
 art: formel
 tags: [formel]
 normstelle: "Kap. 9.2.7, 12.5"
@@ -15,7 +15,7 @@ $$
 
 | Zeichen | Bedeutung | Einheit | Woher |
 | --- | --- | --- | --- |
-| $\varphi'_{k,3}$ | Reibungswinkel der Schicht 3, charakteristisch | ° | Vorgabe |
+| $\varphi'_{k,3}$ | Reibungswinkel der Schicht 3, charakteristisch | ° | Zwischenwert |
 
 ## Beispiel
 

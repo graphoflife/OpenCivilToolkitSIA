@@ -21,6 +21,7 @@ from opencivil.projekt.materialfelder import wirkt
 from opencivil.projekt.meldung import ProjektFehler
 from opencivil.web import dienst
 from opencivil.web.boeschungsdaten import LEER, katalog
+from tests.boeden import boeschungsschicht, unendlich_lang
 
 #: Mit charakteristischen Werten der Festigkeit, ohne Erdbeben.
 CHARAKTERISTISCH = Teilfaktoren()
@@ -126,10 +127,10 @@ class TestPruefen(unittest.TestCase):
                                  "t = 3.00 m: das Wasser zählt nicht, der Hang rechnet wie trocken.")
 
     def test_ohne_festigkeit_rot(self):
-        [m] = hang_pruefen(Hang(20.0, 3.0, Boden(20.0, 21.0)), 10.0)
+        [m] = hang_pruefen(Hang(20.0, 3.0, Boden(20.0, 21.0, name="Sand")), 10.0)
         self.assertTrue(m.fehler)
-        self.assertEqual(m.text,
-                         "Der Boden trägt nichts – drainiert braucht φ'_k oder c'_k über null.")
+        self.assertEqual(m.text, "Der Hang trägt nichts – der Boden «Sand» hat weder "
+                                 "Reibungswinkel φ'_k noch Kohäsion c'_k.")
         befund = rechnen(Hang(20.0, 3.0, Boden(20.0, 21.0)), [m], BEMESSUNG, None, 1.0, 10.0)
         self.assertFalse(befund.bereit)
         self.assertIsNone(befund.ergebnis)
@@ -163,8 +164,9 @@ class TestProjekt(unittest.TestCase):
         self.assertIs(b.art, Boeschungsart.BELIEBIG)
         h = b.unendlich_lang()
         self.assertIs(b.art, Boeschungsart.UNENDLICH)
-        self.assertEqual((h.alpha, h.t, h.grundwasser, h.t_w, h.gamma, h.gamma_g, h.phi_k, h.c_k),
-                         (20.0, 3.0, Hangwasser.OHNE, 1.0, 20.0, 21.0, 30.0, 0.0))
+        # Der Boden kommt seit 2026-12-18 aus den Materialien; ohne einen fehlt er dem Hang.
+        self.assertEqual((h.alpha, h.t, h.grundwasser, h.t_w, h.boden, h.verhalten),
+                         (20.0, 3.0, Hangwasser.OHNE, 1.0, "", Verhalten.DRAINIERT))
 
     def test_wasser_nur_hangparallel(self):
         """Das Wasser wirkt gezeichnet mit einem Spiegel, unendlich lang nur hangparallel."""
@@ -173,16 +175,16 @@ class TestProjekt(unittest.TestCase):
         self.assertFalse(wirkt(b, "wasser"))
         b.grundwasserspiegel([(0, 5), (10, 5)])
         self.assertTrue(wirkt(b, "wasser"))
-        b.unendlich_lang()
+        unendlich_lang(p, b)
         self.assertFalse(wirkt(b, "wasser"))
-        b.unendlich_lang(grundwasser="hangparallel")
+        unendlich_lang(p, b, grundwasser="hangparallel")
         self.assertTrue(wirkt(b, "wasser"))
 
     def test_feld_ausserhalb_seiner_grenzen(self):
         """Das Feld weist die Zahl schon ab, wie bei einer Schicht."""
         p = Projekt(name="Probe")
         b = p.boeschung("Hang")
-        b.unendlich_lang(alpha=90.0)
+        unendlich_lang(p, b, alpha=90.0)
         a = p.aufbauen(schnell=True)
         with self.assertRaises(ProjektFehler) as fehler:
             a.ziele_von(b.kennung)
@@ -191,7 +193,7 @@ class TestProjekt(unittest.TestCase):
     def test_ohne_zeichnung_ein_nachweis(self):
         p = Projekt(name="Probe")
         b = p.boeschung("Hang")
-        b.unendlich_lang(alpha=20.0, t=3.0, phi_k=30.0)
+        unendlich_lang(p, b, alpha=20.0, t=3.0, phi_k=30.0)
         u = uebersicht(p, b)
         self.assertTrue(u["bereit"])
         self.assertAlmostEqual(hang(p, b).bemessung.F, math.tan(grad(30)) / 1.2 / math.tan(grad(20)))
@@ -201,8 +203,8 @@ class TestProjekt(unittest.TestCase):
         """Zurück auf «beliebig» rechnet, was gezeichnet ist -- hier noch nichts."""
         p = Projekt(name="Probe")
         b = p.boeschung("Hang")
-        b.schicht([(0, 10), (10, 10), (20, 5), (30, 5)], phi_k=32.0)
-        b.unendlich_lang()
+        boeschungsschicht(p, b, [(0, 10), (10, 10), (20, 5), (30, 5)], phi_k=32.0)
+        unendlich_lang(p, b)
         self.assertEqual(len(b.schichten), 1)
         b.art = Boeschungsart.BELIEBIG
         u = uebersicht(p, b)
@@ -214,9 +216,9 @@ class TestProjekt(unittest.TestCase):
         """Ohne Flüssigkeit im Projekt rechnet ein trockener Hang; ein nasser sagt, was fehlt."""
         p = Projekt(name="Probe")
         b = p.boeschung("Hang")
-        b.unendlich_lang()
+        unendlich_lang(p, b)
         self.assertNotIn(b.kennung, p.aufbauen(schnell=True).unfertige)
-        b.unendlich_lang(grundwasser="hangparallel")
+        unendlich_lang(p, b, grundwasser="hangparallel")
         self.assertIn(b.kennung, p.aufbauen(schnell=True).unfertige)
 
 

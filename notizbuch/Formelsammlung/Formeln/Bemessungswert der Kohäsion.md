@@ -1,5 +1,5 @@
 ---
-erzeugt: a3b655f44bcf
+erzeugt: 3ba3fb186ad3
 art: formel
 tags: [formel]
 normstelle: "SIA 267:2013, 5.3.2.1, (5)"
@@ -17,7 +17,7 @@ $$
 
 | Zeichen | Bedeutung | Einheit | Woher |
 | --- | --- | --- | --- |
-| $c'_k$ | Kohäsion, charakteristisch | kPa | Vorgabe |
+| $c'_k$ | Kohäsion, charakteristisch | kPa | Zwischenwert |
 | $\gamma_c$ | Partialfaktor der Kohäsion | – | Vorgabe |
 
 ## Beispiel

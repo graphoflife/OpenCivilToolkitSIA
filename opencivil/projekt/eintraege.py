@@ -311,6 +311,7 @@ class MaterialEintrag(Beschreibung):
                 T("ein eigenes Material darf nicht wie die Normsorte '{self.anzeigename}' "
                   "heissen.", self=self), wo=wo, falsch=True)
         yield from self._kennwerte(wo)
+        yield from self._paare(wo)
 
     def _kennwerte(self, wo: str) -> Iterator[ProjektFehler]:
         """
@@ -332,6 +333,39 @@ class MaterialEintrag(Beschreibung):
                           moeglich=", ".join(vorlagen)), wo=wo, falsch=True)
                 else:
                     yield from falsch_wenn(vorlagen[kurzname].bereich.grund(zahl), wo)
+
+    def _paare(self, wo: str) -> Iterator[ProjektFehler]:
+        """
+        Je Kennwert, der einen anderen nicht uebersteigen darf
+        (:attr:`~opencivil.material.basis.KennwertVorlage.bis_kennwert`), mit
+        den Zahlen, die gelten (:meth:`zahl`): die feuchte Raumlast eines
+        Bodens nicht ueber der gesaettigten. Die Regeln einer Art stehen so an
+        ihren Kennwerten, nicht hier; bis 2026-12-18 stand diese als Feld der
+        Boeschung.
+        """
+        vorlagen = {v.kurzname: v for v in MATERIALARTEN[self.art].vorlagen}
+        for vorlage in vorlagen.values():
+            if vorlage.bis_kennwert in vorlagen:
+                anderer = vorlagen[vorlage.bis_kennwert]
+                yield from falsch_wenn(vorlage.bereich.grund_gegen(
+                    self.zahl(vorlage.kurzname), anderer.bereich, self.zahl(anderer.kurzname)), wo)
+
+    def zahl(self, kurzname: str) -> Optional[float]:
+        """
+        Die Zahl eines eingegebenen Kennwerts, die gilt, in der Einheit seiner
+        Vorlage: ueberschrieben, abweichend, sonst die seiner Sorte -- ``None``,
+        wo die Sorte keine hat, bei einem gerechneten.
+        """
+        if kurzname in self.ueberschreibungen:
+            return self.ueberschreibungen[kurzname]
+        if kurzname in self.abweichungen:
+            return self.abweichungen[kurzname]
+        art = MATERIALARTEN[self.art]
+        sorte = art.sorten.get(self.sorte)
+        wert = None if sorte is None else sorte.werte().get(kurzname)
+        if wert is None:
+            return None
+        return wert.in_einheit(next(v.einheit for v in art.vorlagen if v.kurzname == kurzname))
 
 
 # ===========================================================================

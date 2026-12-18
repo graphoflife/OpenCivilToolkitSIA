@@ -1,5 +1,5 @@
 ---
-erzeugt: 29d4abc60e15
+erzeugt: ca8cf17df7a4
 art: formel
 tags: [formel]
 normstelle: "SIA 267:2013, 5.3.2.1, (5)"
@@ -17,7 +17,7 @@ $$
 
 | Zeichen | Bedeutung | Einheit | Woher |
 | --- | --- | --- | --- |
-| $s_{u,k}$ | Undrainierte Scherfestigkeit, charakteristisch | kPa | Vorgabe |
+| $s_{u,k}$ | Undrainierte Scherfestigkeit, charakteristisch | kPa | Zwischenwert |
 | $\gamma_{cu}$ | Partialfaktor der undrainierten Scherfestigkeit | – | Vorgabe |
 
 ## Beispiel

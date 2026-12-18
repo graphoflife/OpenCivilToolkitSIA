@@ -29,6 +29,7 @@ from opencivil.projekt.aufbau.boeschung import NUR_AUSSCHLUESSE
 from opencivil.projekt.meldung import ProjektFehler
 from opencivil.web import dienst, katalogdaten
 from opencivil.web.boeschungsdaten import SKALA
+from tests.boeden import boeschungsschicht
 
 BISHOP = Lamellenverfahren.BISHOP
 
@@ -64,7 +65,7 @@ def buch(p, **felder):
     einem Suchraster -- ohne Polygonsuche, die tests/test_gleitpolygon.py prüft.
     """
     b = p.boeschung("Buch 17.12", **felder)
-    b.schicht(GELAENDE, gamma=19.0, gamma_g=20.0, phi_k=21.0, c_k=8.0)
+    boeschungsschicht(p, b, GELAENDE, gamma=19.0, gamma_g=20.0, phi_k=21.0, c_k=8.0)
     b.gleitkreis((4, 7), r=8.07)
     b.suchraster([(0, 6), (10, 14)], polygon=False)
     return b
@@ -286,7 +287,7 @@ class TestImProjekt(unittest.TestCase):
     def grund(self, **felder):
         p = projekt()
         b = p.boeschung("Hang")
-        b.schicht(GELAENDE)
+        boeschungsschicht(p, b, GELAENDE)
         b.suchraster([(0, 6), (10, 14)], **felder)
         with self.assertRaises(ProjektFehler) as fehler:
             p.aufbauen(schnell=True).ziele_von(b.kennung)
@@ -358,7 +359,7 @@ class TestImProjekt(unittest.TestCase):
         """Ein Kreis, dessen Körper 3 mm vor dem linken Ende der Schicht beginnt."""
         p = projekt()
         b = p.boeschung("Hang")
-        b.schicht(GELAENDE, gamma=19.0, gamma_g=20.0, phi_k=21.0, c_k=8.0)
+        boeschungsschicht(p, b, GELAENDE, gamma=19.0, gamma_g=20.0, phi_k=21.0, c_k=8.0)
         b.suchraster([(4.5, 9.5), (5.5, 10.5)], n_x=1, n_y=1, r_min=14.14, r_max=14.14, n_r=1, suchen=False,
                      polygon=False)
         text = ("Der Gleitkörper, den das Suchraster R1 fand, reicht bis an den Rand des Schnitts: dahinter "
@@ -402,7 +403,7 @@ class TestImProjekt(unittest.TestCase):
     def test_nur_ausgeschlossene_kein_nachweis(self):
         p = projekt()
         b = p.boeschung("Hang")
-        b.schicht(GELAENDE)
+        boeschungsschicht(p, b, GELAENDE)
         b.gleitkreis((4, 7), r=8.07, ausschliessen=True)
         a, loesung = loesen(p, b)
         self.assertEqual(loesung.urteile, [])
@@ -431,7 +432,7 @@ class TestDieZeichnung(unittest.TestCase):
     def test_ohne_kreis_kein_ausschluss(self):
         p = projekt()
         b = p.boeschung("Hang")
-        b.schicht(GELAENDE)
+        boeschungsschicht(p, b, GELAENDE)
         b.suchraster([(0, 60), (10, 70)], r_min=1.0, r_max=2.0)
         u = zeichnung(p, b)
         [r] = u["raster"]

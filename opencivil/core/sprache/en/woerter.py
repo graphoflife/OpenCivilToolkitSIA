@@ -42,6 +42,10 @@ WOERTER: Dict[str, Wort] = {
         "masonry", "masonries", "",
         quelle="Wikidata (wbgetentities) Q272999",
         unsicher="Plural «masonries» kaum gebräuchlich."),
+    "Boden": Wort(
+        "soil", "soils", "",
+        quelle="SIA 267:2013, 1.1, S. 9 («Boden»: sol, terreno sciolto, soil, ground)",
+        unsicher="Die Norm nennt «soil, ground»; «ground» ist hier der Baugrund."),
 
     # Nachgeschlagen in öffentlichen Quellen (Schritt 6.8); die Seite «Lexikon» zeigt sie.
     "Wand": Wort("wall", "walls", "", quelle="Wikidata/Wikipedia-Sprachlinks (de→en/fr/it)"),
@@ -932,6 +936,11 @@ WOERTER: Dict[str, Wort] = {
         "ground", "ground", "",
         quelle="EN 1997-1 (Eurocode 7), Terminologie der Sprachfassung; nicht online eingesehen",
         unsicher="nicht nachgeschlagen, aus dem Fachgebrauch; EC7 «ground»; auch «subsoil»"),
+    "Lockergestein": Wort(
+        "unconsolidated rock", "unconsolidated rocks", "",
+        quelle=("SIA 267:2013, 1.1, S. 9 (in der Erklärung von «Boden») und SIA 261:2020, "
+                "16.2.2, Tabelle 24; ohne Übersetzung dort"),
+        unsicher="nicht nachgeschlagen, aus dem Fachgebrauch; auch «loose rock», «soil»"),
     "Baugrundklasse": Wort(
         "subsoil class", "subsoil classes", "",
         quelle=(

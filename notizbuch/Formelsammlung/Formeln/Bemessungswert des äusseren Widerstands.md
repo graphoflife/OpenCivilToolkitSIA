@@ -1,5 +1,5 @@
 ---
-erzeugt: 74e5096dea84
+erzeugt: e550bf54c884
 art: formel
 tags: [formel]
 normstelle: ["SIA 267:2013, 9.5.2.2.1, (42)", "SIA 267:2013, 9.5.2.2.1, (42); 9.5.2.3.1, (49)"]
@@ -26,7 +26,7 @@ $$
 Mit den Zahlen aus dem Beispielprojekt:
 
 $$
-R_{a,d} = \frac{\eta_a \cdot R_{a,k}}{\gamma_{M,a}} = \frac{0.7 \cdot 4084\,\mathrm{kN}}{1.3} = 2199\,\mathrm{kN}
+R_{a,d} = \frac{\eta_a \cdot R_{a,k}}{\gamma_{M,a}} = \frac{0.7 \cdot 4268\,\mathrm{kN}}{1.3} = 2298\,\mathrm{kN}
 $$
 
 ## Im Code

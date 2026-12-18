@@ -11,7 +11,7 @@ SAETZE: Dict[str, str] = {
     "Decke: Zug oben – Bodenplatte: Zug unten, gegen die Bodenpressung":
         (
             "[Decke:Sg]: tension at the top – base [Platte:sg]: tension at the bottom, against the"
-            " soil pressure"),
+            " [Boden:sg] pressure"),
     "Die Form der Stütze im Grundriss": "The shape of the [Stütze:sg] in [Grundriss:sg]",
     (
         "Doppelkopfanker auf Leisten; Durchmesser nach dem Hersteller, Abstände nach Tabelle 21 "
@@ -33,7 +33,7 @@ SAETZE: Dict[str, str] = {
         "Eigengewicht und Nutzlast, bei der Bodenplatte die Bodenpressung – je als Bemessungswert"):
         (
             "[Flächenlast:Sg] deducted inside the [Nachweisschnitt:sg]: for a [Decke:sg] "
-            "[Eigengewicht:sg] and [Nutzlast:sg], for a base [Platte:sg] the soil pressure – each "
+            "[Eigengewicht:sg] and [Nutzlast:sg], for a base [Platte:sg] the [Boden:sg] pressure – each "
             "as a [Bemessungswert:sg]"),
     "Form": "Shape",
     "Grundriss, Aussparungen und Bereiche": "[Grundriss:Sg], [Aussparung:pl] and regions",
@@ -64,7 +64,7 @@ SAETZE: Dict[str, str] = {
     "die Biegebewehrung auf der Zugseite über der Stütze":
         "the [Biegebewehrung:sg] on the tension side above the [Stütze:sg]",
     "die Bodenpressung drückt von unten: die Zugbewehrung liegt unten":
-        "the soil pressure acts from below: the [Zugbewehrung:sg] lies at the bottom",
+        "the [Boden:sg] pressure acts from below: the [Zugbewehrung:sg] lies at the bottom",
     (
         "die Momente im Stützstreifen aus V_d und e_u, Gleichungen (62) bis (65); ebenfalls nur "
         "mit 0.5 ≤ l_x/l_y ≤ 2"):

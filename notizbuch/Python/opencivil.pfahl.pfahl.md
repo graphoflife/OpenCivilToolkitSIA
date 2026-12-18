@@ -1,5 +1,5 @@
 ---
-erzeugt: deb19e623f48
+erzeugt: 23e54e912ee3
 art: modul
 tags: [modul]
 ---
@@ -12,7 +12,8 @@ tags: [modul]
 Der [[opencivil.pfahl.pfahl#Pfahl|Pfahl]]: Art, Masse und Querschnitt, die Schichten des Baugrunds,
 das Grundwasser und die Beiwerte des Widerstands – als Vorgaben im
 Rechenwerk, und nur die, die nach den Wahlen gelten ([[opencivil.pfahl.pfahl#Konstanten|VORGABEN]],
-[[opencivil.pfahl.pfahl#Konstanten|JE_SCHICHT]]):
+[[opencivil.pfahl.pfahl#Konstanten|JE_SCHICHT]]); je Schicht die Zahlen ihres Bodens, eines Materials,
+aus ihm ([[opencivil.pfahl.pfahl#aus_dem_boden|aus_dem_boden]]):
 
 * [[opencivil.pfahl.pfahl#Pfahlart|Pfahlart]] – Bohrpfahl aus Stahlbeton oder Mikropfahl mit einem
   Tragglied aus Stahl ([[opencivil.pfahl.pfahl#Tragglied|Tragglied]]) in einem Verpresskörper;
@@ -330,13 +331,18 @@ def _querschnitt(art: Pfahlart, tragglied: Tragglied) -> Tuple[Feld, ...]
 
 Beim Bohrpfahl die Bewehrung, beim Mikropfahl das Tragglied – dazu η_i.
 
-### _festigkeit
+### aus_dem_boden
 
 ```python
-def _festigkeit(verhalten: Verhalten) -> Tuple[Feld, ...]
+def aus_dem_boden(verhalten: Verhalten) -> Tuple[Feld, ...]
 ```
 
-Drainiert φ'_k und c'_k, undrainiert s_u,k ([[opencivil.geotechnik.verhalten#Verhalten.festigkeiten|Verhalten.festigkeiten]]).
+Die Zahlen, die eine Schicht aus ihrem Boden liest – seine Kennwerte
+unter ihrem Namen ([[opencivil.geotechnik.boden#Bodenwert|Bodenwert]]): die
+Raumlasten über und unter dem Wasser, drainiert φ'_k und c'_k,
+undrainiert s_u,k ([[opencivil.geotechnik.verhalten#Verhalten.festigkeiten|Verhalten.festigkeiten]]), und der Steifemodul.
+Bis 2026-12-18 Vorgaben der Schicht, mit einer Raumlast für beide
+Seiten des Wassers.
 
 ### _mantel
 
@@ -449,17 +455,21 @@ Die Baustoffe des Querschnitts: Beton und Stahl beim Bohrpfahl, Stahl beim Mikro
 def profil(self, e: Eingaben) -> Profil
 ```
 
-Die Schichten und das Wasser als Zahlen, aus den Eingaben eines Nachweises.
+Die Schichten und das Wasser als Zahlen, aus den Eingaben eines
+Nachweises: je Schicht ihr Boden über dem Wasser feucht, darunter
+gesättigt – bis 2026-12-18 mit einer Raumlast für beide.
 
 #### Pfahl._vorgaben
 
 ```python
-def _vorgaben(self) -> Iterator[Tuple[str, str, Feld, Groesse]]
+def _vorgaben(self) -> Iterator[Tuple[str, str, Feld, Union[Groesse, Tuple[Baustoff, str]]]]
 ```
 
-Je Vorgabe, die nach den Wahlen gilt: ihre Gruppe – die der Schichten
-zusammen «Schicht» –, ihr Kasten in der Herleitung, ihr Feld und ihre
-Grösse.
+Je Zahl, die nach den Wahlen gilt: ihre Gruppe – die der Schichten
+zusammen «Schicht» –, ihr Kasten in der Herleitung, ihr Feld und
+woher sie kommt: ihre Grösse oder, bei einer Zahl des Bodens einer
+Schicht, der Boden und sein Kennwert ([[opencivil.pfahl.pfahl#aus_dem_boden|aus_dem_boden]]). Im
+Kasten einer Schicht stehen sie nach der Dicke.
 
 #### Pfahl.kurznamen
 
@@ -480,8 +490,8 @@ Angabe aus allen. Die Schichten heissen zusammen «Schicht».
 - `_VERSUCH = 'SIA 267:2013, 9.4.4.1.3, 9.4.4.1.6'` – R_a,k aus einem Versuch: der kleinste gemessene Wert.
 - `_ABROSTUNG = Feld('dt', '\\Delta t', MM, T('Abrostung aussen'), 1, 'SIA 267:2013, …`
 - `VORGABEN = (Gruppe(T('Pfahl'), _pfahl, nach=('art',)), Gruppe(T('Grundwasser'), …` – Die Vorgaben des Pfahls, je Kasten der Herleitung und Karte der Maske ([[opencivil.core.vorgaben]]) – je nur, was nach den Wahlen gilt.
-- `_FESTIGKEIT = {'phi_k': Feld('phi_k', "\\varphi'_k", GRAD, T('Reibungswinkel der #,…` – Je Feld der Festigkeit eine Vorgabe der Schicht; welche gelten, sagt das Verhalten.
-- `JE_SCHICHT = (Gruppe(SCHICHT, lambda: (Feld('d', 'd', M, T('Dicke der #'), 2, besc…` – Die Vorgaben jeder Schicht, je mit ihrer Nummer – in der Herleitung ein Kasten je Schicht, in der Maske eine Karte. Die Gruppen teilen sich beide; ihre Titel sagen der Maske nur, wo die Schalter für Verhalten und Mantel stehen.
+- `_FESTIGKEIT = {'phi_k': Feld('phi_k', "\\varphi'_k", GRAD, T('Reibungswinkel der #,…` – Je Kennwert der Festigkeit seine Zahl in der Schicht; welche gelten, sagt das Verhalten.
+- `JE_SCHICHT = (Gruppe(SCHICHT, lambda: (Feld('d', 'd', M, T('Dicke der #'), 2, besc…` – Die Vorgaben jeder Schicht, je mit ihrer Nummer – in der Herleitung ein Kasten je Schicht, in der Maske eine Karte. Die Gruppen teilen sich beide; ihre Titel sagen der Maske nur, wo die Wahl des Bodens und die Schalter für Verhalten und Mantel stehen. Im Kasten der Herleitung stehen nach der Dicke die Zahlen des Bodens ([[opencivil.pfahl.pfahl#aus_dem_boden|aus_dem_boden]]).
 
 ## Braucht
 
@@ -493,6 +503,8 @@ Angabe aus allen. Die Schichten heissen zusammen «Schicht».
 - [[opencivil.core.vorgaben]]
 - [[opencivil.core.wahl]]
 - [[opencivil.core.wert]]
+- [[opencivil.geotechnik.boden]]
+- [[opencivil.geotechnik.profil]]
 - [[opencivil.geotechnik.verhalten]]
 - [[opencivil.geotechnik.wasser]]
 - [[opencivil.material.basis]]

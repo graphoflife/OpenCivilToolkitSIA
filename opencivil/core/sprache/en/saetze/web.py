@@ -349,14 +349,14 @@ SAETZE: Dict[str, str] = {
         "Tragsicherheit, mit {E_sd}; der Kopf eingespannt. Die Tiefe z ab Terrain, die Querkraft H"
         " in Richtung von y, das Moment dreht wie H über dem Kopf."):
         (
-            "[Tragsicherheit:Sg], with {E_sd}; the head fixed. The depth z below the soil surface,"
+            "[Tragsicherheit:Sg], with {E_sd}; the head fixed. The depth z below the [Boden:sg] surface,"
             " the [Querkraft:sg] H in the direction of y, the [Moment:sg] turns like H above the "
             "head."),
     (
         "Tragsicherheit, mit {E_sd}; der Kopf frei drehbar. Die Tiefe z ab Terrain, die Querkraft "
         "H in Richtung von y, das Moment dreht wie H über dem Kopf."):
         (
-            "[Tragsicherheit:Sg], with {E_sd}; the head free to rotate. The depth z below the soil"
+            "[Tragsicherheit:Sg], with {E_sd}; the head free to rotate. The depth z below the [Boden:sg]"
             " surface, the [Querkraft:sg] H in the direction of y, the [Moment:sg] turns like H "
             "above the head."),
     "Um den Pilz ohne Bewehrung: {V_d}, {V_Rd}.":
@@ -417,4 +417,5 @@ SAETZE: Dict[str, str] = {
     "Verschiebung u_x": "[Verschiebung:Sg] u_x",
     "Verschiebung u_z": "[Verschiebung:Sg] u_z",
     "eine Zahl oder ein Bruch als Text wie «1/3»": "a number or a fraction as text, such as “1/3”",
+    "{wo} hat keine Schichten.": "{wo} has no layers.",
 }

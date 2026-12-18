@@ -1,5 +1,5 @@
 {
-  "datenfassung": 3,
+  "datenfassung": 4,
   "projekte": [
     {
       "name": "OCT Projekt",
@@ -29,6 +29,204 @@
           "name": "Wasser",
           "eigenstaendig": false,
           "abweichungen": {},
+          "ueberschreibungen": {}
+        },
+        {
+          "kennung": "bo1",
+          "art": "boden",
+          "sorte": "Lockergestein",
+          "name": "BO1",
+          "eigenstaendig": true,
+          "abweichungen": {
+            "gamma": 21.0,
+            "gamma_g": 21.0,
+            "phi_k": 30.0,
+            "c_k": 0.0,
+            "s_u": 50.0,
+            "M_E": 30.0,
+            "M_E_strich": 90.0,
+            "E_s": 30.0
+          },
+          "ueberschreibungen": {}
+        },
+        {
+          "kennung": "bo2",
+          "art": "boden",
+          "sorte": "Lockergestein",
+          "name": "BO2",
+          "eigenstaendig": true,
+          "abweichungen": {
+            "gamma": 21.0,
+            "gamma_g": 21.0,
+            "phi_k": 32.0,
+            "c_k": 0.0,
+            "s_u": 50.0,
+            "M_E": 30.0,
+            "M_E_strich": 90.0,
+            "E_s": 30.0
+          },
+          "ueberschreibungen": {}
+        },
+        {
+          "kennung": "bo3",
+          "art": "boden",
+          "sorte": "Lockergestein",
+          "name": "BO3",
+          "eigenstaendig": true,
+          "abweichungen": {
+            "gamma": 20.0,
+            "gamma_g": 21.0,
+            "phi_k": 30.0,
+            "c_k": 0.0,
+            "s_u": 0.0,
+            "M_E": 20.0,
+            "M_E_strich": 60.0,
+            "E_s": 30.0
+          },
+          "ueberschreibungen": {}
+        },
+        {
+          "kennung": "bo4",
+          "art": "boden",
+          "sorte": "Lockergestein",
+          "name": "BO4",
+          "eigenstaendig": true,
+          "abweichungen": {
+            "gamma": 20.0,
+            "gamma_g": 21.0,
+            "phi_k": 30.0,
+            "c_k": 0.0,
+            "s_u": 0.0,
+            "M_E": 60.0,
+            "M_E_strich": 180.0,
+            "E_s": 30.0
+          },
+          "ueberschreibungen": {}
+        },
+        {
+          "kennung": "bo5",
+          "art": "boden",
+          "sorte": "Lockergestein",
+          "name": "BO5",
+          "eigenstaendig": true,
+          "abweichungen": {
+            "gamma": 20.0,
+            "gamma_g": 21.0,
+            "phi_k": 30.0,
+            "c_k": 0.0,
+            "s_u": 0.0,
+            "M_E": 15.0,
+            "M_E_strich": 45.0,
+            "E_s": 30.0
+          },
+          "ueberschreibungen": {}
+        },
+        {
+          "kennung": "bo6",
+          "art": "boden",
+          "sorte": "Lockergestein",
+          "name": "BO6",
+          "eigenstaendig": true,
+          "abweichungen": {
+            "gamma": 20.0,
+            "gamma_g": 21.0,
+            "phi_k": 30.0,
+            "c_k": 0.0,
+            "s_u": 0.0,
+            "M_E": 100.0,
+            "M_E_strich": 250.0,
+            "E_s": 30.0
+          },
+          "ueberschreibungen": {}
+        },
+        {
+          "kennung": "bo7",
+          "art": "boden",
+          "sorte": "Lockergestein",
+          "name": "BO7",
+          "eigenstaendig": true,
+          "abweichungen": {
+            "gamma": 20.0,
+            "gamma_g": 20.0,
+            "phi_k": 30.0,
+            "c_k": 0.0,
+            "s_u": 50.0,
+            "M_E": 30.0,
+            "M_E_strich": 90.0,
+            "E_s": 30.0
+          },
+          "ueberschreibungen": {}
+        },
+        {
+          "kennung": "bo8",
+          "art": "boden",
+          "sorte": "Lockergestein",
+          "name": "BO8",
+          "eigenstaendig": true,
+          "abweichungen": {
+            "gamma": 19.0,
+            "gamma_g": 19.0,
+            "phi_k": 30.0,
+            "c_k": 0.0,
+            "s_u": 50.0,
+            "M_E": 30.0,
+            "M_E_strich": 90.0,
+            "E_s": 10.0
+          },
+          "ueberschreibungen": {}
+        },
+        {
+          "kennung": "bo9",
+          "art": "boden",
+          "sorte": "Lockergestein",
+          "name": "BO9",
+          "eigenstaendig": true,
+          "abweichungen": {
+            "gamma": 21.0,
+            "gamma_g": 21.0,
+            "phi_k": 34.0,
+            "c_k": 0.0,
+            "s_u": 50.0,
+            "M_E": 30.0,
+            "M_E_strich": 90.0,
+            "E_s": 60.0
+          },
+          "ueberschreibungen": {}
+        },
+        {
+          "kennung": "bo10",
+          "art": "boden",
+          "sorte": "Lockergestein",
+          "name": "BO10",
+          "eigenstaendig": true,
+          "abweichungen": {
+            "gamma": 22.0,
+            "gamma_g": 22.0,
+            "phi_k": 36.0,
+            "c_k": 5.0,
+            "s_u": 50.0,
+            "M_E": 30.0,
+            "M_E_strich": 90.0,
+            "E_s": 120.0
+          },
+          "ueberschreibungen": {}
+        },
+        {
+          "kennung": "bo11",
+          "art": "boden",
+          "sorte": "Lockergestein",
+          "name": "BO11",
+          "eigenstaendig": true,
+          "abweichungen": {
+            "gamma": 20.0,
+            "gamma_g": 21.0,
+            "phi_k": 30.0,
+            "c_k": 0.0,
+            "s_u": 50.0,
+            "M_E": 30.0,
+            "M_E_strich": 90.0,
+            "E_s": 30.0
+          },
           "ueberschreibungen": {}
         }
       ],
@@ -1807,16 +2005,13 @@
       "grundbrueche": [
         {
           "vergeben": {},
+          "boden": "bo1",
           "verhalten": "drainiert",
-          "phi_k": 30.0,
-          "c_k": 0.0,
-          "s_u": 50.0,
           "kennung": "g2",
           "name": "Sandbox",
           "gamma_phi": 1.2,
           "gamma_c": 1.5,
           "gamma_cu": 1.5,
-          "gamma": 21.0,
           "wasser": "fl1",
           "q_Ed": 0.0,
           "b": 1.0,
@@ -1839,16 +2034,13 @@
         },
         {
           "vergeben": {},
+          "boden": "bo2",
           "verhalten": "drainiert",
-          "phi_k": 32.0,
-          "c_k": 0.0,
-          "s_u": 50.0,
           "kennung": "g1",
           "name": "Fundament Stütze",
           "gamma_phi": 1.2,
           "gamma_c": 1.5,
           "gamma_cu": 1.5,
-          "gamma": 21.0,
           "wasser": "fl1",
           "q_Ed": 0.0,
           "b": 2.0,
@@ -1887,8 +2079,7 @@
             {
               "name": "Schicht 1",
               "d": 2.0,
-              "M_E": 20.0,
-              "M_E_strich": 60.0
+              "boden": "bo3"
             }
           ]
         },
@@ -1908,20 +2099,17 @@
             {
               "name": "Kies, sandig",
               "d": 2.0,
-              "M_E": 60.0,
-              "M_E_strich": 180.0
+              "boden": "bo4"
             },
             {
               "name": "Silt, tonig",
               "d": 3.0,
-              "M_E": 15.0,
-              "M_E_strich": 45.0
+              "boden": "bo5"
             },
             {
               "name": "Moräne",
               "d": 4.0,
-              "M_E": 100.0,
-              "M_E_strich": 250.0
+              "boden": "bo6"
             }
           ]
         }
@@ -1963,19 +2151,15 @@
           "beschreibung": "",
           "schichten": [
             {
+              "boden": "bo7",
               "verhalten": "drainiert",
-              "phi_k": 30.0,
-              "c_k": 0.0,
-              "s_u": 50.0,
               "name": "Schicht 1",
               "d": 20.0,
-              "gamma": 20.0,
               "mantel": "rechnen",
               "q_s": 50.0,
               "K": 0.5,
               "delta_faktor": 1.0,
-              "alpha": 0.6,
-              "E_s": 30.0
+              "alpha": 0.6
             }
           ],
           "kombinationen": [
@@ -2024,49 +2208,37 @@
           "beschreibung": "",
           "schichten": [
             {
+              "boden": "bo8",
               "verhalten": "drainiert",
-              "phi_k": 30.0,
-              "c_k": 0.0,
-              "s_u": 50.0,
               "name": "Auffüllung",
               "d": 2.0,
-              "gamma": 19.0,
               "mantel": "eingeben",
               "q_s": 0.0,
               "K": 0.5,
               "delta_faktor": 1.0,
-              "alpha": 0.6,
-              "E_s": 10.0
+              "alpha": 0.6
             },
             {
+              "boden": "bo9",
               "verhalten": "drainiert",
-              "phi_k": 34.0,
-              "c_k": 0.0,
-              "s_u": 50.0,
               "name": "Kies, sandig",
               "d": 6.0,
-              "gamma": 21.0,
               "mantel": "rechnen",
               "q_s": 50.0,
               "K": 0.44,
               "delta_faktor": 1.0,
-              "alpha": 0.6,
-              "E_s": 60.0
+              "alpha": 0.6
             },
             {
+              "boden": "bo10",
               "verhalten": "drainiert",
-              "phi_k": 36.0,
-              "c_k": 5.0,
-              "s_u": 50.0,
               "name": "Moräne",
               "d": 15.0,
-              "gamma": 22.0,
               "mantel": "rechnen",
               "q_s": 50.0,
               "K": 0.41,
               "delta_faktor": 1.0,
-              "alpha": 0.6,
-              "E_s": 120.0
+              "alpha": 0.6
             }
           ],
           "kombinationen": [
@@ -2100,12 +2272,8 @@
           "waende": [],
           "anker": [],
           "hang": {
+            "boden": "bo11",
             "verhalten": "drainiert",
-            "phi_k": 30.0,
-            "c_k": 0.0,
-            "s_u": 50.0,
-            "gamma": 20.0,
-            "gamma_g": 21.0,
             "alpha": 20.0,
             "t": 3.0,
             "grundwasser": "ohne",
@@ -2253,7 +2421,8 @@
         "d": 1,
         "f": 1,
         "m": 1,
-        "n": 1
+        "n": 1,
+        "bo": 11
       }
     },
     {
@@ -2338,6 +2507,438 @@
           "name": "MK",
           "eigenstaendig": false,
           "abweichungen": {},
+          "ueberschreibungen": {}
+        },
+        {
+          "kennung": "bo1",
+          "art": "boden",
+          "sorte": "Lockergestein",
+          "name": "BO1",
+          "eigenstaendig": true,
+          "abweichungen": {
+            "gamma": 21.0,
+            "gamma_g": 21.0,
+            "phi_k": 33.0,
+            "c_k": 6.0,
+            "s_u": 50.0,
+            "M_E": 30.0,
+            "M_E_strich": 90.0,
+            "E_s": 30.0
+          },
+          "ueberschreibungen": {}
+        },
+        {
+          "kennung": "bo2",
+          "art": "boden",
+          "sorte": "Lockergestein",
+          "name": "BO2",
+          "eigenstaendig": true,
+          "abweichungen": {
+            "gamma": 21.0,
+            "gamma_g": 21.0,
+            "phi_k": 30.0,
+            "c_k": 0.0,
+            "s_u": 50.0,
+            "M_E": 30.0,
+            "M_E_strich": 90.0,
+            "E_s": 30.0
+          },
+          "ueberschreibungen": {}
+        },
+        {
+          "kennung": "bo3",
+          "art": "boden",
+          "sorte": "Lockergestein",
+          "name": "BO3",
+          "eigenstaendig": true,
+          "abweichungen": {
+            "gamma": 21.0,
+            "gamma_g": 21.0,
+            "phi_k": 28.0,
+            "c_k": 3.0,
+            "s_u": 50.0,
+            "M_E": 30.0,
+            "M_E_strich": 90.0,
+            "E_s": 30.0
+          },
+          "ueberschreibungen": {}
+        },
+        {
+          "kennung": "bo4",
+          "art": "boden",
+          "sorte": "Lockergestein",
+          "name": "BO4",
+          "eigenstaendig": true,
+          "abweichungen": {
+            "gamma": 21.0,
+            "gamma_g": 21.0,
+            "phi_k": 30.0,
+            "c_k": 0.0,
+            "s_u": 40.0,
+            "M_E": 30.0,
+            "M_E_strich": 90.0,
+            "E_s": 30.0
+          },
+          "ueberschreibungen": {}
+        },
+        {
+          "kennung": "bo5",
+          "art": "boden",
+          "sorte": "Lockergestein",
+          "name": "BO5",
+          "eigenstaendig": true,
+          "abweichungen": {
+            "gamma": 21.0,
+            "gamma_g": 21.0,
+            "phi_k": 30.0,
+            "c_k": 0.0,
+            "s_u": 60.0,
+            "M_E": 30.0,
+            "M_E_strich": 90.0,
+            "E_s": 30.0
+          },
+          "ueberschreibungen": {}
+        },
+        {
+          "kennung": "bo6",
+          "art": "boden",
+          "sorte": "Lockergestein",
+          "name": "BO6",
+          "eigenstaendig": true,
+          "abweichungen": {
+            "gamma": 20.0,
+            "gamma_g": 21.0,
+            "phi_k": 30.0,
+            "c_k": 0.0,
+            "s_u": 0.0,
+            "M_E": 1000.0,
+            "M_E_strich": 3000.0,
+            "E_s": 30.0
+          },
+          "ueberschreibungen": {}
+        },
+        {
+          "kennung": "bo7",
+          "art": "boden",
+          "sorte": "Lockergestein",
+          "name": "BO7",
+          "eigenstaendig": true,
+          "abweichungen": {
+            "gamma": 20.0,
+            "gamma_g": 21.0,
+            "phi_k": 30.0,
+            "c_k": 0.0,
+            "s_u": 0.0,
+            "M_E": 4.0,
+            "M_E_strich": 24.0,
+            "E_s": 30.0
+          },
+          "ueberschreibungen": {}
+        },
+        {
+          "kennung": "bo8",
+          "art": "boden",
+          "sorte": "Lockergestein",
+          "name": "BO8",
+          "eigenstaendig": true,
+          "abweichungen": {
+            "gamma": 20.0,
+            "gamma_g": 21.0,
+            "phi_k": 30.0,
+            "c_k": 0.0,
+            "s_u": 0.0,
+            "M_E": 8.0,
+            "M_E_strich": 30.0,
+            "E_s": 30.0
+          },
+          "ueberschreibungen": {}
+        },
+        {
+          "kennung": "bo9",
+          "art": "boden",
+          "sorte": "Lockergestein",
+          "name": "BO9",
+          "eigenstaendig": true,
+          "abweichungen": {
+            "gamma": 20.0,
+            "gamma_g": 21.0,
+            "phi_k": 30.0,
+            "c_k": 0.0,
+            "s_u": 0.0,
+            "M_E": 5.0,
+            "M_E_strich": 25.0,
+            "E_s": 30.0
+          },
+          "ueberschreibungen": {}
+        },
+        {
+          "kennung": "bo10",
+          "art": "boden",
+          "sorte": "Lockergestein",
+          "name": "BO10",
+          "eigenstaendig": true,
+          "abweichungen": {
+            "gamma": 20.0,
+            "gamma_g": 21.0,
+            "phi_k": 30.0,
+            "c_k": 0.0,
+            "s_u": 0.0,
+            "M_E": 7.0,
+            "M_E_strich": 35.0,
+            "E_s": 30.0
+          },
+          "ueberschreibungen": {}
+        },
+        {
+          "kennung": "bo11",
+          "art": "boden",
+          "sorte": "Lockergestein",
+          "name": "BO11",
+          "eigenstaendig": true,
+          "abweichungen": {
+            "gamma": 19.0,
+            "gamma_g": 19.0,
+            "phi_k": 30.0,
+            "c_k": 0.0,
+            "s_u": 50.0,
+            "M_E": 30.0,
+            "M_E_strich": 90.0,
+            "E_s": 8.0
+          },
+          "ueberschreibungen": {}
+        },
+        {
+          "kennung": "bo12",
+          "art": "boden",
+          "sorte": "Lockergestein",
+          "name": "BO12",
+          "eigenstaendig": true,
+          "abweichungen": {
+            "gamma": 21.0,
+            "gamma_g": 21.0,
+            "phi_k": 34.0,
+            "c_k": 0.0,
+            "s_u": 50.0,
+            "M_E": 30.0,
+            "M_E_strich": 90.0,
+            "E_s": 50.0
+          },
+          "ueberschreibungen": {}
+        },
+        {
+          "kennung": "bo13",
+          "art": "boden",
+          "sorte": "Lockergestein",
+          "name": "BO13",
+          "eigenstaendig": true,
+          "abweichungen": {
+            "gamma": 22.0,
+            "gamma_g": 22.0,
+            "phi_k": 36.0,
+            "c_k": 5.0,
+            "s_u": 50.0,
+            "M_E": 30.0,
+            "M_E_strich": 90.0,
+            "E_s": 100.0
+          },
+          "ueberschreibungen": {}
+        },
+        {
+          "kennung": "bo14",
+          "art": "boden",
+          "sorte": "Lockergestein",
+          "name": "BO14",
+          "eigenstaendig": true,
+          "abweichungen": {
+            "gamma": 18.0,
+            "gamma_g": 18.0,
+            "phi_k": 30.0,
+            "c_k": 0.0,
+            "s_u": 25.0,
+            "M_E": 30.0,
+            "M_E_strich": 90.0,
+            "E_s": 6.0
+          },
+          "ueberschreibungen": {}
+        },
+        {
+          "kennung": "bo15",
+          "art": "boden",
+          "sorte": "Lockergestein",
+          "name": "BO15",
+          "eigenstaendig": true,
+          "abweichungen": {
+            "gamma": 20.0,
+            "gamma_g": 20.0,
+            "phi_k": 30.0,
+            "c_k": 0.0,
+            "s_u": 110.0,
+            "M_E": 30.0,
+            "M_E_strich": 90.0,
+            "E_s": 40.0
+          },
+          "ueberschreibungen": {}
+        },
+        {
+          "kennung": "bo16",
+          "art": "boden",
+          "sorte": "Lockergestein",
+          "name": "BO16",
+          "eigenstaendig": true,
+          "abweichungen": {
+            "gamma": 21.0,
+            "gamma_g": 21.0,
+            "phi_k": 35.0,
+            "c_k": 0.0,
+            "s_u": 50.0,
+            "M_E": 30.0,
+            "M_E_strich": 90.0,
+            "E_s": 80.0
+          },
+          "ueberschreibungen": {}
+        },
+        {
+          "kennung": "bo17",
+          "art": "boden",
+          "sorte": "Lockergestein",
+          "name": "BO17",
+          "eigenstaendig": true,
+          "abweichungen": {
+            "gamma": 19.0,
+            "gamma_g": 20.0,
+            "phi_k": 32.0,
+            "c_k": 5.0,
+            "s_u": 50.0,
+            "M_E": 30.0,
+            "M_E_strich": 90.0,
+            "E_s": 30.0
+          },
+          "ueberschreibungen": {}
+        },
+        {
+          "kennung": "bo18",
+          "art": "boden",
+          "sorte": "Lockergestein",
+          "name": "BO18",
+          "eigenstaendig": true,
+          "abweichungen": {
+            "gamma": 19.0,
+            "gamma_g": 19.5,
+            "phi_k": 30.0,
+            "c_k": 0.0,
+            "s_u": 40.0,
+            "M_E": 30.0,
+            "M_E_strich": 90.0,
+            "E_s": 30.0
+          },
+          "ueberschreibungen": {}
+        },
+        {
+          "kennung": "bo19",
+          "art": "boden",
+          "sorte": "Lockergestein",
+          "name": "BO19",
+          "eigenstaendig": true,
+          "abweichungen": {
+            "gamma": 20.0,
+            "gamma_g": 21.0,
+            "phi_k": 30.0,
+            "c_k": 0.0,
+            "s_u": 50.0,
+            "M_E": 30.0,
+            "M_E_strich": 90.0,
+            "E_s": 30.0
+          },
+          "ueberschreibungen": {}
+        },
+        {
+          "kennung": "bo20",
+          "art": "boden",
+          "sorte": "Lockergestein",
+          "name": "BO20",
+          "eigenstaendig": true,
+          "abweichungen": {
+            "gamma": 19.0,
+            "gamma_g": 20.0,
+            "phi_k": 21.0,
+            "c_k": 8.0,
+            "s_u": 50.0,
+            "M_E": 30.0,
+            "M_E_strich": 90.0,
+            "E_s": 30.0
+          },
+          "ueberschreibungen": {}
+        },
+        {
+          "kennung": "bo21",
+          "art": "boden",
+          "sorte": "Lockergestein",
+          "name": "BO21",
+          "eigenstaendig": true,
+          "abweichungen": {
+            "gamma": 19.0,
+            "gamma_g": 20.0,
+            "phi_k": 30.0,
+            "c_k": 2.0,
+            "s_u": 50.0,
+            "M_E": 30.0,
+            "M_E_strich": 90.0,
+            "E_s": 30.0
+          },
+          "ueberschreibungen": {}
+        },
+        {
+          "kennung": "bo22",
+          "art": "boden",
+          "sorte": "Lockergestein",
+          "name": "BO22",
+          "eigenstaendig": true,
+          "abweichungen": {
+            "gamma": 19.0,
+            "gamma_g": 20.0,
+            "phi_k": 32.0,
+            "c_k": 4.0,
+            "s_u": 50.0,
+            "M_E": 30.0,
+            "M_E_strich": 90.0,
+            "E_s": 30.0
+          },
+          "ueberschreibungen": {}
+        },
+        {
+          "kennung": "bo23",
+          "art": "boden",
+          "sorte": "Lockergestein",
+          "name": "BO23",
+          "eigenstaendig": true,
+          "abweichungen": {
+            "gamma": 20.0,
+            "gamma_g": 21.0,
+            "phi_k": 32.0,
+            "c_k": 8.0,
+            "s_u": 50.0,
+            "M_E": 30.0,
+            "M_E_strich": 90.0,
+            "E_s": 30.0
+          },
+          "ueberschreibungen": {}
+        },
+        {
+          "kennung": "bo24",
+          "art": "boden",
+          "sorte": "Lockergestein",
+          "name": "BO24",
+          "eigenstaendig": true,
+          "abweichungen": {
+            "gamma": 20.0,
+            "gamma_g": 21.0,
+            "phi_k": 32.0,
+            "c_k": 5.0,
+            "s_u": 50.0,
+            "M_E": 30.0,
+            "M_E_strich": 90.0,
+            "E_s": 30.0
+          },
           "ueberschreibungen": {}
         }
       ],
@@ -12099,16 +12700,13 @@
       "grundbrueche": [
         {
           "vergeben": {},
+          "boden": "bo1",
           "verhalten": "drainiert",
-          "phi_k": 33.0,
-          "c_k": 6.0,
-          "s_u": 50.0,
           "kennung": "g1",
           "name": "Hang",
           "gamma_phi": 1.2,
           "gamma_c": 1.5,
           "gamma_cu": 1.5,
-          "gamma": 21.0,
           "wasser": "fl1",
           "q_Ed": 10.0,
           "b": 1.6,
@@ -12137,16 +12735,13 @@
         },
         {
           "vergeben": {},
+          "boden": "bo2",
           "verhalten": "drainiert",
-          "phi_k": 30.0,
-          "c_k": 0.0,
-          "s_u": 50.0,
           "kennung": "g2",
           "name": "Ufer",
           "gamma_phi": 1.2,
           "gamma_c": 1.5,
           "gamma_cu": 1.5,
-          "gamma": 21.0,
           "wasser": "fl1",
           "q_Ed": 0.0,
           "b": 1.5,
@@ -12169,16 +12764,13 @@
         },
         {
           "vergeben": {},
+          "boden": "bo3",
           "verhalten": "drainiert",
-          "phi_k": 28.0,
-          "c_k": 3.0,
-          "s_u": 50.0,
           "kennung": "g3",
           "name": "Kai",
           "gamma_phi": 1.2,
           "gamma_c": 1.5,
           "gamma_cu": 1.5,
-          "gamma": 21.0,
           "wasser": "fl1",
           "q_Ed": 0.0,
           "b": 2.0,
@@ -12201,16 +12793,13 @@
         },
         {
           "vergeben": {},
+          "boden": "bo4",
           "verhalten": "undrainiert",
-          "phi_k": 30.0,
-          "c_k": 0.0,
-          "s_u": 40.0,
           "kennung": "g4",
           "name": "Seeton",
           "gamma_phi": 1.2,
           "gamma_c": 1.5,
           "gamma_cu": 1.5,
-          "gamma": 21.0,
           "wasser": "fl1",
           "q_Ed": 0.0,
           "b": 1.5,
@@ -12239,16 +12828,13 @@
         },
         {
           "vergeben": {},
+          "boden": "bo5",
           "verhalten": "undrainiert",
-          "phi_k": 30.0,
-          "c_k": 0.0,
-          "s_u": 60.0,
           "kennung": "g5",
           "name": "Schacht",
           "gamma_phi": 1.2,
           "gamma_c": 1.5,
           "gamma_cu": 1.5,
-          "gamma": 21.0,
           "wasser": "fl1",
           "q_Ed": 0.0,
           "b": 1.2,
@@ -12287,14 +12873,12 @@
             {
               "name": "Kiessand",
               "d": 5.0,
-              "M_E": 1000.0,
-              "M_E_strich": 3000.0
+              "boden": "bo6"
             },
             {
               "name": "Ton",
               "d": 4.0,
-              "M_E": 4.0,
-              "M_E_strich": 24.0
+              "boden": "bo7"
             }
           ]
         },
@@ -12314,20 +12898,17 @@
             {
               "name": "Auffüllung",
               "d": 1.5,
-              "M_E": 8.0,
-              "M_E_strich": 30.0
+              "boden": "bo8"
             },
             {
               "name": "Seeton",
               "d": 6.0,
-              "M_E": 5.0,
-              "M_E_strich": 25.0
+              "boden": "bo9"
             },
             {
               "name": "Ton",
               "d": 4.0,
-              "M_E": 7.0,
-              "M_E_strich": 35.0
+              "boden": "bo10"
             }
           ]
         },
@@ -12383,49 +12964,37 @@
           "beschreibung": "",
           "schichten": [
             {
+              "boden": "bo11",
               "verhalten": "drainiert",
-              "phi_k": 30.0,
-              "c_k": 0.0,
-              "s_u": 50.0,
               "name": "Auffüllung",
               "d": 2.5,
-              "gamma": 19.0,
               "mantel": "eingeben",
               "q_s": 0.0,
               "K": 0.5,
               "delta_faktor": 1.0,
-              "alpha": 0.6,
-              "E_s": 8.0
+              "alpha": 0.6
             },
             {
+              "boden": "bo12",
               "verhalten": "drainiert",
-              "phi_k": 34.0,
-              "c_k": 0.0,
-              "s_u": 50.0,
               "name": "Kies, sandig",
               "d": 7.0,
-              "gamma": 21.0,
               "mantel": "rechnen",
               "q_s": 50.0,
               "K": 0.44,
               "delta_faktor": 1.0,
-              "alpha": 0.6,
-              "E_s": 50.0
+              "alpha": 0.6
             },
             {
+              "boden": "bo13",
               "verhalten": "drainiert",
-              "phi_k": 36.0,
-              "c_k": 5.0,
-              "s_u": 50.0,
               "name": "Moräne",
               "d": 20.0,
-              "gamma": 22.0,
               "mantel": "rechnen",
               "q_s": 50.0,
               "K": 0.6,
               "delta_faktor": 0.8,
-              "alpha": 0.6,
-              "E_s": 100.0
+              "alpha": 0.6
             }
           ],
           "kombinationen": [
@@ -12481,34 +13050,26 @@
           "beschreibung": "",
           "schichten": [
             {
+              "boden": "bo14",
               "verhalten": "undrainiert",
-              "phi_k": 30.0,
-              "c_k": 0.0,
-              "s_u": 25.0,
               "name": "Seeton",
               "d": 8.0,
-              "gamma": 18.0,
               "mantel": "rechnen",
               "q_s": 50.0,
               "K": 0.5,
               "delta_faktor": 1.0,
-              "alpha": 0.6,
-              "E_s": 6.0
+              "alpha": 0.6
             },
             {
+              "boden": "bo15",
               "verhalten": "undrainiert",
-              "phi_k": 30.0,
-              "c_k": 0.0,
-              "s_u": 110.0,
               "name": "Ton, steif",
               "d": 20.0,
-              "gamma": 20.0,
               "mantel": "rechnen",
               "q_s": 50.0,
               "K": 0.5,
               "delta_faktor": 1.0,
-              "alpha": 0.9,
-              "E_s": 40.0
+              "alpha": 0.9
             }
           ],
           "kombinationen": [
@@ -12609,19 +13170,15 @@
           "beschreibung": "",
           "schichten": [
             {
+              "boden": "bo16",
               "verhalten": "drainiert",
-              "phi_k": 35.0,
-              "c_k": 0.0,
-              "s_u": 50.0,
               "name": "Kies",
               "d": 12.0,
-              "gamma": 21.0,
               "mantel": "eingeben",
               "q_s": 120.0,
               "K": 0.5,
               "delta_faktor": 1.0,
-              "alpha": 0.6,
-              "E_s": 80.0
+              "alpha": 0.6
             }
           ],
           "kombinationen": [
@@ -12740,12 +13297,8 @@
           ],
           "schichten": [
             {
+              "boden": "bo17",
               "verhalten": "drainiert",
-              "phi_k": 32.0,
-              "c_k": 5.0,
-              "s_u": 50.0,
-              "gamma": 19.0,
-              "gamma_g": 20.0,
               "kennung": "S1",
               "knoten": [
                 "K1",
@@ -12755,12 +13308,8 @@
               ]
             },
             {
+              "boden": "bo18",
               "verhalten": "undrainiert",
-              "phi_k": 30.0,
-              "c_k": 0.0,
-              "s_u": 40.0,
-              "gamma": 19.0,
-              "gamma_g": 19.5,
               "kennung": "S2",
               "knoten": [
                 "K5",
@@ -12822,12 +13371,8 @@
           "waende": [],
           "anker": [],
           "hang": {
+            "boden": "bo19",
             "verhalten": "drainiert",
-            "phi_k": 30.0,
-            "c_k": 0.0,
-            "s_u": 50.0,
-            "gamma": 20.0,
-            "gamma_g": 21.0,
             "alpha": 20.0,
             "t": 3.0,
             "grundwasser": "ohne",
@@ -12908,12 +13453,8 @@
           ],
           "schichten": [
             {
+              "boden": "bo20",
               "verhalten": "drainiert",
-              "phi_k": 21.0,
-              "c_k": 8.0,
-              "s_u": 50.0,
-              "gamma": 19.0,
-              "gamma_g": 20.0,
               "kennung": "S1",
               "knoten": [
                 "K1",
@@ -12957,12 +13498,8 @@
           "waende": [],
           "anker": [],
           "hang": {
+            "boden": "bo19",
             "verhalten": "drainiert",
-            "phi_k": 30.0,
-            "c_k": 0.0,
-            "s_u": 50.0,
-            "gamma": 20.0,
-            "gamma_g": 21.0,
             "alpha": 20.0,
             "t": 3.0,
             "grundwasser": "ohne",
@@ -13071,12 +13608,8 @@
           ],
           "schichten": [
             {
+              "boden": "bo21",
               "verhalten": "drainiert",
-              "phi_k": 30.0,
-              "c_k": 2.0,
-              "s_u": 50.0,
-              "gamma": 19.0,
-              "gamma_g": 20.0,
               "kennung": "S1",
               "knoten": [
                 "K1",
@@ -13150,12 +13683,8 @@
             }
           ],
           "hang": {
+            "boden": "bo19",
             "verhalten": "drainiert",
-            "phi_k": 30.0,
-            "c_k": 0.0,
-            "s_u": 50.0,
-            "gamma": 20.0,
-            "gamma_g": 21.0,
             "alpha": 20.0,
             "t": 3.0,
             "grundwasser": "ohne",
@@ -13237,12 +13766,8 @@
           ],
           "schichten": [
             {
+              "boden": "bo22",
               "verhalten": "drainiert",
-              "phi_k": 32.0,
-              "c_k": 4.0,
-              "s_u": 50.0,
-              "gamma": 19.0,
-              "gamma_g": 20.0,
               "kennung": "S1",
               "knoten": [
                 "K1",
@@ -13284,12 +13809,8 @@
           "waende": [],
           "anker": [],
           "hang": {
+            "boden": "bo19",
             "verhalten": "drainiert",
-            "phi_k": 30.0,
-            "c_k": 0.0,
-            "s_u": 50.0,
-            "gamma": 20.0,
-            "gamma_g": 21.0,
             "alpha": 20.0,
             "t": 3.0,
             "grundwasser": "ohne",
@@ -13381,12 +13902,8 @@
           ],
           "schichten": [
             {
+              "boden": "bo23",
               "verhalten": "drainiert",
-              "phi_k": 32.0,
-              "c_k": 8.0,
-              "s_u": 50.0,
-              "gamma": 20.0,
-              "gamma_g": 21.0,
               "kennung": "S1",
               "knoten": [
                 "K1",
@@ -13430,12 +13947,8 @@
           "waende": [],
           "anker": [],
           "hang": {
+            "boden": "bo19",
             "verhalten": "drainiert",
-            "phi_k": 30.0,
-            "c_k": 0.0,
-            "s_u": 50.0,
-            "gamma": 20.0,
-            "gamma_g": 21.0,
             "alpha": 20.0,
             "t": 3.0,
             "grundwasser": "ohne",
@@ -13473,12 +13986,8 @@
           "waende": [],
           "anker": [],
           "hang": {
+            "boden": "bo2",
             "verhalten": "drainiert",
-            "phi_k": 30.0,
-            "c_k": 0.0,
-            "s_u": 50.0,
-            "gamma": 21.0,
-            "gamma_g": 21.0,
             "alpha": 20.0,
             "t": 3.0,
             "grundwasser": "hangparallel",
@@ -13516,12 +14025,8 @@
           "waende": [],
           "anker": [],
           "hang": {
+            "boden": "bo24",
             "verhalten": "drainiert",
-            "phi_k": 32.0,
-            "c_k": 5.0,
-            "s_u": 50.0,
-            "gamma": 20.0,
-            "gamma_g": 21.0,
             "alpha": 18.0,
             "t": 2.5,
             "grundwasser": "hangparallel",
@@ -13727,7 +14232,8 @@
         "g": 5,
         "w": 3,
         "t": 4,
-        "n": 7
+        "n": 7,
+        "bo": 24
       }
     },
     {

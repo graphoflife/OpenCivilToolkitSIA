@@ -104,6 +104,7 @@ class TestMaskeWieHerleitung(unittest.TestCase):
             with self.subTest(verhalten=verhalten):
                 p = Projekt(name="Probe")
                 p.fluessigkeit()
+                p.eigener_boden(s_u=50.0)
                 g = p.grundbruch("F", verhalten=verhalten.value)
                 aufbau = p.aufbauen()
                 self.assertEqual(maske("grundbruch", g.als_dict()),
@@ -113,8 +114,8 @@ class TestMaskeWieHerleitung(unittest.TestCase):
         """Die Schichten zeigt die Maske je in einer Zeile, die Herleitung je in einem Kasten."""
         p = Projekt(name="Probe")
         s = p.setzung("F")
-        s.schicht("Lehm", d=2.0, M_E=10.0, M_E_strich=40.0)
-        s.schicht("Kies", d=3.0, M_E=60.0, M_E_strich=180.0)
+        s.schicht("Lehm", d=2.0, boden=p.eigener_boden(M_E=10.0, M_E_strich=40.0).kennung)
+        s.schicht("Kies", d=3.0, boden=p.eigener_boden(M_E=60.0, M_E_strich=180.0).kennung)
         eintrag = s.als_dict()
         erwartet = maske("setzung", eintrag)
         for i, schicht in enumerate(eintrag["schichten"], start=1):
@@ -130,13 +131,14 @@ class TestMaskeWieHerleitung(unittest.TestCase):
                               umrechnung=umrechnung, spitze=spitze):
                 p = Projekt(name="Probe")
                 p.fluessigkeit()
+                boden = p.eigener_boden(s_u=50.0).kennung
                 beton = p.beton().kennung if art is Pfahlart.BOHRPFAHL else ""
                 t = p.pfahl("P", stahl=p.stahl().kennung, beton=beton, art=art.value,
                             tragglied=tragglied.value, grundlage=grundlage.value,
                             umrechnung=umrechnung.value, spitze=spitze.value)
                 for verhalten, mantel in itertools.product(Verhalten, Mantel):
-                    t.schicht(f"{verhalten.value}, {mantel.value}", verhalten=verhalten.value,
-                              mantel=mantel.value)
+                    t.schicht(f"{verhalten.value}, {mantel.value}", boden=boden,
+                              verhalten=verhalten.value, mantel=mantel.value)
                 eintrag = t.als_dict()
                 erwartet = maske("pfahl", eintrag)
                 for i, schicht in enumerate(eintrag["schichten"], start=1):

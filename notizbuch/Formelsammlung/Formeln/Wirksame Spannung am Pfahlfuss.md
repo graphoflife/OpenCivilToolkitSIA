@@ -1,5 +1,5 @@
 ---
-erzeugt: 3cabf5c0bec5
+erzeugt: 17630f6b555f
 art: formel
 tags: [formel]
 normstelle: "Kap. 12.5"
@@ -18,7 +18,7 @@ $$
 Mit den Zahlen aus dem Beispielprojekt:
 
 $$
-\sigma'_{v,F} = \sum \gamma_i \, t_i - u = 180\,\mathrm{kPa}
+\sigma'_{v,F} = \sum \gamma_i \, t_i - u = 190.5\,\mathrm{kPa}
 $$
 
 ## Gebraucht von

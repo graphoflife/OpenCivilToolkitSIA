@@ -1,5 +1,5 @@
 ---
-erzeugt: 4a97109f72c8
+erzeugt: f3bd84df6c12
 art: modul
 tags: [modul]
 ---
@@ -294,7 +294,6 @@ Was fuer ein Feld es ist: `optional`, `liste`, `zuordnung`,
 - [[opencivil.projekt.balkensystem3d]]
 - [[opencivil.projekt.balkensystem_analytisch]]
 - [[opencivil.projekt.blechdecken]]
-- [[opencivil.projekt.boden]]
 - [[opencivil.projekt.boeschung]]
 - [[opencivil.projekt.decke]]
 - [[opencivil.projekt.durchstanzen]]

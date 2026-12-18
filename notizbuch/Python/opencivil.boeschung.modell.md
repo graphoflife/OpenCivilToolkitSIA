@@ -1,5 +1,5 @@
 ---
-erzeugt: 3b36948f5ad2
+erzeugt: 6cc5217b966e
 art: modul
 tags: [modul]
 ---
@@ -87,6 +87,7 @@ Was eine Schicht wiegt und trägt – welche Werte gelten, sagt ihr [[opencivil.
 - `phi_k: float = 0.0` – Reibungswinkel, charakteristisch, in Grad – drainiert.
 - `c_k: float = 0.0` – Kohäsion, charakteristisch, in kPa – drainiert.
 - `s_u: float = 0.0` – Undrainierte Scherfestigkeit, charakteristisch, in kPa – undrainiert.
+- `name: str = ''` – Der Name des Bodens, eines Materials – für die Tabelle der Herleitung und die Meldungen. Seit 2026-12-18; bis dahin hatte jede Schicht ihre Zahlen selbst.
 
 ### Linie
 

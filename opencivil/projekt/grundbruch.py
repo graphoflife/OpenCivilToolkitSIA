@@ -25,6 +25,12 @@ Seit 2026-11-27 ist das Wasser ein Material, eine Fluessigkeit
 Grundbruch das Wasser des Projekts. Ob der Boden schwerer ist als es, prueft
 der Aufbau (:mod:`opencivil.projekt.aufbau.grundbruch`) -- nur er kennt das
 Gewicht des Wassers.
+
+Seit 2026-12-18 ist auch der Boden ein Material (:mod:`opencivil.material.boden`):
+statt phi_k, c_k, s_u und gamma am Eintrag waehlt der Grundbruch einen Boden
+des Projekts; das Verhalten und die Partialfaktoren bleiben hier. Unter dem
+Wasser zaehlt seither die gesaettigte Raumlast, gamma' = gamma_g - gamma_w
+(Kap. 1.4), statt gamma - gamma_w.
 """
 
 from __future__ import annotations
@@ -32,11 +38,11 @@ from __future__ import annotations
 from dataclasses import dataclass, field
 from typing import Iterator, List
 
-from opencivil.core.einheiten import GRAD, KN, KN_PRO_M3, KPA, M
+from opencivil.core.einheiten import GRAD, KN, KPA, M
 from opencivil.core.sprache import T
 from opencivil.geotechnik.fundament import VORGABEN
-from opencivil.geotechnik.verhalten import Verhalten, fehlende_festigkeit
-from opencivil.projekt.boden import Festigkeitswerte
+from opencivil.geotechnik.verhalten import Verhalten
+from opencivil.projekt.boden import Bodenwahl
 from opencivil.projekt.eintraege import BauteilEintrag, Beschreibung
 from opencivil.projekt.fallnamen import Fallnamen
 from opencivil.projekt.felder import bereich
@@ -60,10 +66,10 @@ class GrundbruchkombinationEintrag(Beschreibung):
 
 
 @dataclass
-class GrundbruchEintrag(Festigkeitswerte, BauteilEintrag):
+class GrundbruchEintrag(Bodenwahl, BauteilEintrag):
     """
-    Ein Flachfundament auf seinem Baugrund, mit seinen Einwirkungen -- womit
-    der Boden traegt, erbt es von :class:`~opencivil.projekt.boden.Festigkeitswerte`,
+    Ein Flachfundament auf seinem Baugrund, mit seinen Einwirkungen -- den
+    Boden und wie er traegt, erbt es von :class:`~opencivil.projekt.boden.Bodenwahl`,
     wie Pfahl und Boeschung.
     """
 
@@ -87,14 +93,6 @@ class GrundbruchEintrag(Festigkeitswerte, BauteilEintrag):
     """
     Partialfaktor der undrainierten Scherfestigkeit -- SIA 267:2013, 5.3.2.2,
     Tabelle 1. Bis 2026-11-19 galt dafür gamma_c, mit demselben Wert.
-    """
-
-    gamma: float = bereich(21.0, heisst=T("Raumlast γ"), einheit=KN_PRO_M3, ueber=0.0)
-    """
-    Raumlast des Bodens in kN/m³, über und unter dem Wasser dieselbe: unter
-    ihm zählt gamma - gamma_w. Das Buch nimmt dort die gesättigte Raumlast
-    (Kap. 1.4); mit der feuchten wird gamma' etwas kleiner, auf der sicheren
-    Seite.
     """
 
     wasser: str = materialfeld("fluessigkeit", wirkt=wenn("verhalten", Verhalten.DRAINIERT))
@@ -182,5 +180,3 @@ class GrundbruchEintrag(Festigkeitswerte, BauteilEintrag):
                 T("b ist die kürzere Seite des Fundaments – die Länge L = {self.L:g} m muss "
                   "mindestens so gross sein wie die Breite b = {self.b:g} m.", self=self), wo=wo,
                                 falsch=True)
-        if (satz := fehlende_festigkeit(self)) is not None:
-            yield ProjektFehler(T("{satz}.", satz=satz), wo=wo, falsch=True)

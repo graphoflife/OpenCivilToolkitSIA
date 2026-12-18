@@ -17,7 +17,7 @@ SAETZE: Dict[str, str] = {
             "[Anker:Sg] – de la tête jusqu’à la fin de son bulbe [Verankerung:de] ; le panneau "
             "latéral donne ses valeurs"),
     "Anker, kräftig sein Verankerungskörper": "[Anker:Sg], son bulbe [Verankerung:de] en gras",
-    "Boden: {boden}": "Sol : {boden}",
+    "Boden: {boden}": "[Boden:Sg] : {boden}",
     "Das ungünstigste Gleitpolygon vom Kreis des Suchrasters {name} aus, nach Janbu":
         (
             "Le polygone de [Gleiten:sg] le plus défavorable à partir du cercle de la grille de "
@@ -122,7 +122,7 @@ SAETZE: Dict[str, str] = {
         "nicht so rasch, der Porenwasserdruck gilt dort vom Gelände an. Ihre Punkte verschiebt man"
         " mit V."):
         (
-            "Après un abaissement rapide, l’eau libre arrive jusqu’ici ; dans le sol au-dessus, "
+            "Après un abaissement rapide, l’eau libre arrive jusqu’ici ; dans [Boden:le] au-dessus, "
             "elle ne suit pas aussi vite, la pression interstitielle y vaut depuis le terrain. Ses"
             " points se déplacent avec V."),
     (
@@ -143,7 +143,7 @@ SAETZE: Dict[str, str] = {
         "geschichtetem Boden lässt SIA 267, 14.4.3.4 Kreise allein nicht gelten"):
         (
             "Si un polygone de [Gleiten:sg] selon Janbu est aussi recherché à partir du cercle le "
-            "plus défavorable – dans un sol stratifié, SIA 267, 14.4.3.4 n’admet pas les cercles "
+            "plus défavorable – dans [Boden:un] stratifié, SIA 267, 14.4.3.4 n’admet pas les cercles "
             "seuls"),
     (
         "Ob vom ungünstigsten Kreis des Rasters aus Mittelpunkt und Radius verschoben werden, bis "
@@ -176,7 +176,6 @@ SAETZE: Dict[str, str] = {
         (
             "Grille de recherche – un rectangle défini par deux [Ecke:pl], contenant les centres "
             "des cercles ; le panneau latéral donne leur nombre et les rayons"),
-    "Unter dem Grundwasserspiegel": "Sous [Grundwasserspiegel:le]",
     "Unter dem Spiegel zählt jede Schicht gesättigt, mit γ_g. Seine Punkte verschiebt man mit V.":
         (
             "Sous le niveau, chaque couche compte comme saturée, avec γ_g. Ses points se déplacent"
@@ -241,6 +240,9 @@ SAETZE: Dict[str, str] = {
     "{teil} {koerper} mit ΔR_d = {delta} kN/m": "{teil} {koerper} avec ΔR_d = {delta} kN/m",
     "{wort} – so viel hält {teil} dem Gleitkörper {koerper} entgegen":
         "{wort} – voilà ce que {teil} oppose à [Gleitkörper:le] {koerper}",
-    "Über dem Grundwasserspiegel, feucht": "Au-dessus [Grundwasserspiegel:du], humide",
     "{name}: ΔR_d = {wert} kN/m": "{name} : ΔR_d = {wert} kN/m",
+    "Der Boden – seine Raumlasten und seine Festigkeit stehen am Material":
+        (
+            "[Boden:Le] – ses [Raumlast:pl] et sa [Scherfestigkeit:sg] sont définies dans "
+            "[Material:le]"),
 }

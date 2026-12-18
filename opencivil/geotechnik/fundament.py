@@ -2,8 +2,9 @@
 opencivil/geotechnik/fundament.py -- ein Flachfundament auf seinem Baugrund.
 
 VERANTWORTUNG:
-Das :class:`Fundament` -- Boden, Abmessungen, Gelände und Grundwasser als
-Vorgaben, dazu die Bemessungswerte der Scherfestigkeit --, die
+Das :class:`Fundament` -- die Zahlen seines Bodens, eines Materials
+(:mod:`opencivil.geotechnik.boden`), Abmessungen, Gelände und Grundwasser
+als Vorgaben, dazu die Bemessungswerte der Scherfestigkeit --, die
 :class:`Kombination` einer Einwirkung und was die zwei Nachweise am
 Fundament gemeinsam haben (:class:`Fundamentnachweis`): den Grundbruch
 (:mod:`~opencivil.geotechnik.grundbruch`) und das Gleiten
@@ -12,8 +13,11 @@ der Zusammenfassung (:func:`angaben`).
 
 Gerechnet wird mit Bemessungswerten: phi_eff = arctan(tan phi'_k / gamma_phi)
 und c_eff = c'_k / gamma_c, undrainiert s_u,d = s_u,k / gamma_cu (SIA
-267:2013, 5.3.2.1, 5.3.2.2). Die Zeichen sind die der Norm (1.2.1), wie bei
-Pfahl und Boeschung; bis 2026-12-11 standen phi_k und c_k ohne Strich.
+267:2013, 5.3.2.1, 5.3.2.2). Unter dem Grundwasser wiegt der Boden
+gesaettigt, gamma' = gamma_g - gamma_w (Kap. 1.4 des Buches); bis
+2026-12-18, als der Boden noch eine Raumlast hatte, gamma - gamma_w. Die
+Zeichen sind die der Norm (1.2.1), wie bei Pfahl und Boeschung; bis
+2026-12-11 standen phi_k und c_k ohne Strich.
 Ein globaler Sicherheitsgrad wie F_stat des Buches kommt nicht dazu. Beide
 Widerstände teilt der Widerstandsbeiwert gamma_R der Norm (8.5.2.1, (29)),
 ein Feld mit der Vorgabe 1.2 (Benutzer, 2026-12-03); bis dahin galt fest
@@ -44,6 +48,7 @@ from opencivil.core.rechenobjekt import Rechenobjekt
 from opencivil.core.sprache import T, normstelle, verbunden
 from opencivil.core.vorgaben import Feld, Gruppe
 from opencivil.core.wert import Wert, WertDef, kennung_aus
+from opencivil.geotechnik.boden import Bodenwert
 from opencivil.geotechnik.wasser import raumlast
 from opencivil.geotechnik.verhalten import Verhalten
 from opencivil.material.basis import Baustoff
@@ -58,22 +63,20 @@ _TABELLE_1 = "SIA 267:2013, 5.3.2.2, Tabelle 1"
 REFERENZ_GAMMA_R = "SIA 267:2013, 8.5.2.1, (29), (30)"
 
 
-#: Je Feld der Festigkeit seine Vorgabe und ihr Partialfaktor; welche gelten,
-#: sagt das Verhalten (:attr:`~opencivil.geotechnik.verhalten.Verhalten.festigkeiten`).
+#: Je Kennwert der Festigkeit sein Wert aus dem Boden und sein Partialfaktor,
+#: eine Vorgabe; welche gelten, sagt das Verhalten
+#: (:attr:`~opencivil.geotechnik.verhalten.Verhalten.festigkeiten`).
 _FESTIGKEIT = {
-    "phi_k": (Feld("phi_k", r"\varphi'_k", GRAD, T("Reibungswinkel, charakteristisch"), 1,
-                   beschriftung=T("Reibungswinkel")),
+    "phi_k": (Feld("phi_k", r"\varphi'_k", GRAD, T("Reibungswinkel, charakteristisch"), 1),
               Feld("gamma_phi", r"\gamma_{\varphi}", EINHEITSLOS,
                    T("Partialfaktor des Reibungswinkels"), 2, _TABELLE_1,
                    beschriftung=T("Partialfaktor"), schritt=0.05)),
-    "c_k": (Feld("c_k", "c'_k", KPA, T("Kohäsion, charakteristisch"), 1, beschriftung=T("Kohäsion"),
-                 hinweis=T("nur, wo sie dauerhaft wirkt ({stelle})",
-                           stelle=normstelle("SIA 267:2013, 8.5.1.6"))),
+    "c_k": (Feld("c_k", "c'_k", KPA, T("Kohäsion, charakteristisch"), 1),
             Feld("gamma_c", r"\gamma_c", EINHEITSLOS, T("Partialfaktor der Kohäsion"), 2,
-                 _TABELLE_1,
-                 beschriftung=T("Partialfaktor"), schritt=0.05)),
-    "s_u": (Feld("s_u", "s_{u,k}", KPA, T("Undrainierte Scherfestigkeit, charakteristisch"), 1,
-                 beschriftung=T("Scherfestigkeit"), schritt=5),
+                 _TABELLE_1, beschriftung=T("Partialfaktor"), schritt=0.05,
+                 hinweis=T("die Kohäsion zählt nur, wo sie dauerhaft wirkt ({stelle})",
+                           stelle=normstelle("SIA 267:2013, 8.5.1.6")))),
+    "s_u": (Feld("s_u", "s_{u,k}", KPA, T("Undrainierte Scherfestigkeit, charakteristisch"), 1),
             Feld("gamma_cu", r"\gamma_{cu}", EINHEITSLOS,
                  T("Partialfaktor der undrainierten Scherfestigkeit"), 2, _TABELLE_1,
                  beschriftung=T("Partialfaktor"), schritt=0.05)),
@@ -82,20 +85,39 @@ _FESTIGKEIT = {
 
 def _boden(verhalten: Verhalten) -> Tuple[Feld, ...]:
     """
-    Je Verhalten seine Festigkeit; was nicht gilt, steht weder in der
-    Herleitung noch in der Maske (Benutzer, 2026-11-19). Das Wasser ist keine
-    Zahl hier, sondern ein Material (:mod:`opencivil.geotechnik.wasser`); es
-    zählt nur drainiert, über γ' -- undrainiert gelten totale Spannungen.
+    Je Verhalten die Partialfaktoren seiner Festigkeit; was nicht gilt,
+    steht weder in der Herleitung noch in der Maske (Benutzer, 2026-11-19).
+    Die Zahlen des Bodens selbst kommen aus ihm (:func:`bodenwerte`), das
+    Wasser ist ein Material (:mod:`opencivil.geotechnik.wasser`); es zählt
+    nur drainiert, über γ' -- undrainiert gelten totale Spannungen.
     """
-    festigkeit = (f for feld in verhalten.festigkeiten for f in _FESTIGKEIT[feld])
-    return (*festigkeit,
-            Feld("gamma", r"\gamma", KN_PRO_M3, T("Raumlast des Bodens, ohne Partialfaktor"), 1,
-                 _TABELLE_1, beschriftung=T("Raumlast Boden"), schritt=0.5))
+    return tuple(_FESTIGKEIT[feld][1] for feld in verhalten.festigkeiten)
+
+
+#: Die Raumlasten des Bodens, über dem Grundwasser und darunter.
+_GAMMA = Feld("gamma", r"\gamma", KN_PRO_M3, T("Raumlast des Bodens, ohne Partialfaktor"), 1,
+              _TABELLE_1)
+_GAMMA_G = Feld("gamma_g", r"\gamma_g", KN_PRO_M3,
+                T("Raumlast des Bodens unter dem Grundwasser, gesättigt"), 1, _TABELLE_1)
+
+
+def bodenwerte(verhalten: Verhalten) -> Tuple[Feld, ...]:
+    """
+    Die Zahlen des Bodens, die der Grundbruch je Verhalten liest -- aus dem
+    gewaehlten Boden (:class:`~opencivil.geotechnik.boden.Bodenwert`), im
+    Kasten «Boden» vor den Partialfaktoren. Die gesaettigte Raumlast nur
+    drainiert: undrainiert zaehlen totale Spannungen, mit gamma.
+    """
+    festigkeit = tuple(_FESTIGKEIT[feld][0] for feld in verhalten.festigkeiten)
+    if verhalten is Verhalten.DRAINIERT:
+        return (*festigkeit, _GAMMA, _GAMMA_G)
+    return (*festigkeit, _GAMMA)
 
 
 #: Die Vorgaben des Grundbruchs, je Kasten der Herleitung und Karte der Maske
 #: (:mod:`opencivil.core.vorgaben`). Die Sohlreibung hängt am Reibungswinkel:
-#: undrainiert gilt sie nicht.
+#: undrainiert gilt sie nicht. Im Kasten «Boden» stehen dazu, vor den
+#: Partialfaktoren, die Zahlen des Bodens (:func:`bodenwerte`).
 VORGABEN = (
     Gruppe(T("Boden"), _boden, nach=("verhalten",)),
     Gruppe(T("Fundament"), lambda: (
@@ -145,25 +167,23 @@ MIT_GAMMA_R_EINS = (
 class Fundament(Rechenobjekt):
     """
     Ein Flachfundament auf seinem Baugrund: die Eingaben als Vorgaben im
-    Rechenwerk, dazu die Bemessungswerte -- drainiert phi_eff, c_eff und
-    gamma', undrainiert s_u,d.
+    Rechenwerk, die Zahlen des Bodens aus ihm, dazu die Bemessungswerte --
+    drainiert phi_eff, c_eff und gamma', undrainiert s_u,d.
 
     ``b`` ist die Breite, die kürzere Seite, ``L`` die Länge; ein
-    Streifenfundament ist ein sehr langes. ``wasser`` ist das Grundwasser,
-    eine Flüssigkeit -- nur drainiert, sonst ``None``.
+    Streifenfundament ist ein sehr langes. ``boden`` ist der Boden, ein
+    Material; ``wasser`` das Grundwasser, eine Flüssigkeit -- nur
+    drainiert, sonst ``None``.
     """
 
     WAS = T("Grundbruch")
 
     name: str
     verhalten: Verhalten
-    phi_k: Groesse
+    boden: Baustoff
     gamma_phi: Groesse
-    c_k: Groesse
     gamma_c: Groesse
-    s_u: Groesse
     gamma_cu: Groesse
-    gamma: Groesse
     wasser: Optional[Baustoff]
     q_Ed: Groesse
     b: Groesse
@@ -198,7 +218,13 @@ class Fundament(Rechenobjekt):
     def _aufbauen(self) -> None:
         abschnitt = self.abschnitt
         drainiert = self.verhalten is Verhalten.DRAINIERT
-        # Je Gruppe ein Kasten in der Herleitung -- wie die Abmessungen der Platte.
+        # Je Gruppe ein Kasten in der Herleitung -- wie die Abmessungen der Platte;
+        # im Kasten «Boden» zuerst, was aus dem Boden kommt.
+        boden = VORGABEN[0].titel
+        for f in bodenwerte(self.verhalten):
+            wert = Bodenwert(f, self.id, abschnitt, boden, self.boden)
+            self.definitionen[f.kurz] = wert.ausgabe
+            self.berechnungen.append(wert)
         for gruppe in VORGABEN:
             for f in gruppe.fuer(self):
                 d, vorgabe = f.vorgabe(self.id, abschnitt, gruppe.titel, getattr(self, f.kurz))
@@ -238,8 +264,8 @@ class Fundament(Rechenobjekt):
                 funktion=_c_eff, name="Bemessungswert der Kohäsion"),
             Formel(
                 id=d_ga.id, ausgabe=d_ga, abschnitt=abschnitt,
-                eingaben={"gamma": self.id_von("gamma"), "gamma_w": self.id_von("gamma_w")},
-                vorlage=r"@gamma - @gamma_w",
+                eingaben={"gamma_g": self.id_von("gamma_g"), "gamma_w": self.id_von("gamma_w")},
+                vorlage=r"@gamma_g - @gamma_w",
                 funktion=_gamma_auftrieb, name="Raumlast unter Auftrieb"),
         ]
 
@@ -256,8 +282,8 @@ def _s_u_d(s_u: Groesse, gamma_cu: Groesse) -> Groesse:
     return Groesse.aus_si(s_u.si / gamma_cu.si, KPA)
 
 
-def _gamma_auftrieb(gamma: Groesse, gamma_w: Groesse) -> Groesse:
-    return Groesse.aus_si(gamma.si - gamma_w.si, KN_PRO_M3)
+def _gamma_auftrieb(gamma_g: Groesse, gamma_w: Groesse) -> Groesse:
+    return Groesse.aus_si(gamma_g.si - gamma_w.si, KN_PRO_M3)
 
 
 @dataclass(frozen=True)

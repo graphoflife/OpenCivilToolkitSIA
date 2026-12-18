@@ -1,5 +1,5 @@
 ---
-erzeugt: eddd855ea691
+erzeugt: 6479eb6893e1
 art: modul
 tags: [modul]
 ---
@@ -28,7 +28,10 @@ unter dem Fuss Boden ist; sie liest nur die Schichten, auch wenn R_a,k
 aus einem Versuch kommt. Mit ihr der äussere und der innere Widerstand
 quer, sobald eine Kombination quer belastet: beide lesen ihre Verläufe
 und den Querschnitt des inneren Widerstands. Jede Zahl in der Einheit ihres Feldes
-([[opencivil.projekt.felder#als_groesse|als_groesse]]).
+([[opencivil.projekt.felder#als_groesse|als_groesse]]). Je Schicht ihr Boden;
+wo die Schichten tragen, muss er es mit ihrem Verhalten tun
+([[opencivil.projekt.aufbau.kern#tragender_boden|tragender_boden]]) und gesättigt
+schwerer sein als das Wasser.
 
 
 ## Konstanten

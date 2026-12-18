@@ -57,6 +57,7 @@ from opencivil.core.sprache import T, auf, gueltig, meldung_von, ohne_punkt, sat
 from opencivil.projekt import FachwerkmodellEintrag, Mappe, Projekt, ProjektFehler
 from opencivil.projekt import beispielsammlung
 from opencivil.projekt.blechdecken import BlechdeckeEintrag
+from opencivil.projekt.boden import MitSchichten
 from opencivil.projekt.faelle import MitFaellen
 from opencivil.projekt.felder import art_von, typen_der_felder
 from opencivil.projekt.lesen import inhalt_pruefen, widersprueche
@@ -218,6 +219,21 @@ def fall_loeschen(projekt: Projekt, kennung: str, fall: str) -> Dict[str, Any]:
     (:meth:`~opencivil.projekt.faelle.MitFaellen.fall_loeschen`).
     """
     _mit_faellen(projekt, kennung).fall_loeschen(fall)
+    return _danach(projekt, kennung)
+
+
+@anfrage
+def schicht_anlegen(projekt: Projekt, kennung: str, sprache: Sprache = "de") -> Dict[str, Any]:
+    """
+    «+ Schicht» am Bauteil ``kennung``, der Setzung oder dem Pfahl: unten
+    angefuegt, mit dem ersten Boden des Projekts
+    (:meth:`~opencivil.projekt.boden.MitSchichten.schicht_anlegen`). Bis
+    2026-12-18 legte die Seite sie selbst an, ohne Boden.
+    """
+    eintrag = projekt.bauteil(kennung)
+    if not isinstance(eintrag, MitSchichten):
+        raise DienstFehler(400, T("{wo} hat keine Schichten.", wo=ort_von(eintrag)))
+    eintrag.schicht_anlegen(projekt.materialien, sprache)
     return _danach(projekt, kennung)
 
 

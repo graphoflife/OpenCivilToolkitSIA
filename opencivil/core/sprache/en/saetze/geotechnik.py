@@ -8,13 +8,13 @@ SAETZE: Dict[str, str] = {
         "1 bei rauer Sohle mit dem Bruch im Boden, ½ bis ⅔ bei glatter mit dem Bruch in der Fuge; "
         "δ_k höchstens 35°"):
         (
-            "1 for a rough base with [Bruch:sg] in the soil, ½ to ⅔ for a smooth one with "
+            "1 for a rough base with [Bruch:sg] in the [Boden:sg], ½ to ⅔ for a smooth one with "
             "[Bruch:sg] in the joint; δ_k at most 35°"),
     "Abstand {wer} von der Ecke, längs {laengs}":
         "Distance {wer} from the [Ecke:sg], along {laengs}",
     "Angaben zum Fundament": "[Fundament:Sg] data",
     "Auflast neben dem Fundament": "[Auflast:Sg] beside the [Fundament:sg]",
-    "Boden": "Soil",
+    "Boden": "[Boden:Sg]",
     "Breite des Fundaments": "Width of the [Fundament:sg]",
     "Dauernde Auflast neben dem Fundament": "Permanent [Auflast:sg] beside the [Fundament:sg]",
     (
@@ -66,16 +66,13 @@ SAETZE: Dict[str, str] = {
     "Pressung aus Wiederbelastung": "Contact pressure from reloading",
     "Pressung in der Sohle": "Contact pressure at the [Fundamentsohle:sg]",
     "Punkt K": "Point K",
-    "Raumlast Boden": "[Raumlast:Sg] of the soil",
-    "Raumlast des Bodens unter Auftrieb": "[Raumlast:Sg] of the soil under buoyancy",
+    "Raumlast des Bodens unter Auftrieb": "[Raumlast:Sg] of the [Boden:sg] under buoyancy",
     "Raumlast des Bodens, ohne Partialfaktor":
-        "[Raumlast:Sg] of the soil, without [Partialfaktor:sg]",
+        "[Raumlast:Sg] of the [Boden:sg], without [Partialfaktor:sg]",
     "Raumlast des Grundwassers": "[Raumlast:Sg] of the [Grundwasser:sg]",
     "Reibung der Sohle": "Friction at the [Fundamentsohle:sg]",
-    "Reibungswinkel": "[Reibungswinkel:Sg]",
     "Reibungswinkel, Bemessungswert": "[Reibungswinkel:Sg], [Bemessungswert:sg]",
     "Reibungswinkel, charakteristisch": "[Reibungswinkel:Sg], characteristic",
-    "Scherfestigkeit": "[Scherfestigkeit:Sg]",
     "Seitliche Auflast": "Lateral [Auflast:sg]",
     "Setzung – {fundament.name}": "[Setzung:Sg] – {fundament.name}",
     "Sohlneigung": "Base inclination",
@@ -112,7 +109,7 @@ SAETZE: Dict[str, str] = {
             "b_γ with tan φ as in Table 9.2.18 – the text of the chapter says tan α; the table and"
             " the formula for b_q use tan φ."),
     "bis zu der Spannung, die der Boden schon getragen hat":
-        "up to the [Spannung:sg] the soil has already carried",
+        "up to the [Spannung:sg] the [Boden:sg] has already carried",
     "der Mitte": "of the centre",
     "die kürzere Seite": "the shorter side",
     "jede Schicht wird in gleich dicke Teilschichten geteilt":
@@ -124,7 +121,7 @@ SAETZE: Dict[str, str] = {
     "schlaff – Mitte": "flexible – centre",
     "starr – Punkt K": "rigid – point K",
     "was darüber hinausgeht und den Boden zum ersten Mal belastet":
-        "what goes beyond it and acts on the soil for the first time",
+        "what goes beyond it and acts on the [Boden:sg] for the first time",
     "M_E-Wert der #, Erstbelastung": "M_E value of #, first loading",
     "M_E-Wert der #, Wiederbelastung": "M_E value of #, reloading",
     (
@@ -199,8 +196,8 @@ SAETZE: Dict[str, str] = {
         "vor dem Fundament wird nicht angesetzt."):
         (
             "The base joint must resist the force T at the [Fundamentsohle:sg]: drained through "
-            "friction between [Fundament:sg] and soil, undrained through the [Scherfestigkeit:sg] "
-            "of the soil. No [Erdwiderstand:sg] in front of the [Fundament:sg] is considered."),
+            "friction between [Fundament:sg] and [Boden:sg], undrained through the [Scherfestigkeit:sg] "
+            "of the [Boden:sg]. No [Erdwiderstand:sg] in front of the [Fundament:sg] is considered."),
     "Die Setzung braucht mindestens eine Schicht.": "The [Setzung:sg] needs at least one layer.",
     (
         "Einflussfaktor nach Boussinesq in der Tiefe z: die vier Rechtecke, die sich im Punkt "
@@ -251,10 +248,10 @@ SAETZE: Dict[str, str] = {
         "belastet war, mit dem Modul der Wiederbelastung M'_E, was darüber hinausgeht, mit dem der"
         " Erstbelastung M_E. Unter der untersten Schicht gilt der Baugrund als unzusammendrückbar."):
         (
-            "Under the [Last:sg], the soil skeleton compresses. For each sublayer, what counts is "
+            "Under the [Last:sg], the [Boden:sg] skeleton compresses. For each sublayer, what counts is "
             "the additional [Spannung:sg] that still arrives at its depth from the contact "
             "pressure at the [Fundamentsohle:sg], and the M_E value of its layer: whatever only "
-            "reloads the soil to the level it has already carried, with the reloading modulus "
+            "reloads the [Boden:sg] to the level it has already carried, with the reloading modulus "
             "M'_E; whatever goes beyond that, with the first-loading modulus M_E. Below the lowest"
             " layer, the [Baugrund:sg] is taken as incompressible."),
     "Winkel der Einbindetiefe": "Angle of the [Einbindetiefe:sg]",
@@ -268,10 +265,6 @@ SAETZE: Dict[str, str] = {
             "and the undrained [Scherfestigkeit:sg] s_u takes the place of the [Kohäsion:sg]. The "
             "corrections then appear not as factors but as summands in the bracket."),
     "des Punktes K": "of point K",
-    "drainiert braucht φ'_k oder c'_k über null": "drained needs φ'_k or c'_k above zero",
-    "drainiert braucht φ'_k über null; ohne Reibung undrainiert rechnen, mit s_u,k":
-        "drained needs φ'_k above zero; without friction, calculate undrained, with s_u,k",
-    "undrainiert braucht s_u,k über null": "undrained needs s_u,k above zero",
     "Überlagerung auf Höhe der Sohle": "Overburden at the level of the [Fundamentsohle:sg]",
     "Überlagerung auf Höhe der Sohle, Grundwasser tiefer":
         "Overburden at the level of the [Fundamentsohle:sg], [Grundwasser:sg] deeper",
@@ -308,7 +301,7 @@ SAETZE: Dict[str, str] = {
         "Form, Tiefe, Lastneigung, Geländeneigung und Sohlneigung."):
         (
             "In [Grundbruch:a], [Gleitkörper:a] forms below the [Fundamentsohle:sg] and pushes the"
-            " soil sideways and upwards. The extended [Grundbruch:sg] formula composes its "
+            " [Boden:sg] sideways and upwards. The extended [Grundbruch:sg] formula composes its "
             "[Widerstand:sg] from three parts: the [Kohäsion:sg], the lateral [Auflast:sg] beside "
             "the [Fundament:sg] and the weight of the [Gleitkörper:sg] – each with "
             "[Tragfähigkeitsfaktor:a] and the corrections for shape, depth, [Last:sg] inclination,"
@@ -327,9 +320,23 @@ SAETZE: Dict[str, str] = {
         "9.2.10). Bei Schichten erlaubt SIA 267:2013, 8.4.4.1, vorsichtig gemittelte Werte über "
         "die Schichten, die der Bruch erfasst."):
         (
-            "The soil is uniform down to H_Gl below the [Fundamentsohle:sg], as the book assumes "
-            "(ch. 9.2.10). For layered soil, SIA 267:2013, 8.4.4.1, allows cautiously averaged "
+            "The [Boden:sg] is uniform down to H_Gl below the [Fundamentsohle:sg], as the book assumes "
+            "(ch. 9.2.10). For layered [Boden:sg], SIA 267:2013, 8.4.4.1, allows cautiously averaged "
             "values over the layers affected by the [Bruch:sg]."),
     "drainiert": "drained",
-    "nur, wo sie dauerhaft wirkt ({stelle})": "only where it acts permanently ({stelle})",
+    "Raumlast des Bodens unter dem Grundwasser, gesättigt":
+        "[Raumlast:Sg] of the [Boden:sg] below the [Grundwasser:sg], saturated",
+    "der Boden «{name}» hat keine undrainierte Scherfestigkeit s_u,k":
+        "the [Boden:sg] “{name}” has no undrained [Scherfestigkeit:sg] s_u,k",
+    (
+        "der Boden «{name}» hat keinen Reibungswinkel φ'_k; ohne Reibung undrainiert rechnen, mit "
+        "s_u,k"):
+        (
+            "the [Boden:sg] “{name}” has no [Reibungswinkel:sg] φ'_k; without friction, calculate "
+            "undrained, with s_u,k"),
+    "der Boden «{name}» hat weder Reibungswinkel φ'_k noch Kohäsion c'_k":
+        "the [Boden:sg] “{name}” has neither [Reibungswinkel:sg] φ'_k nor [Kohäsion:sg] c'_k",
+    "die Kohäsion zählt nur, wo sie dauerhaft wirkt ({stelle})":
+        "the [Kohäsion:sg] only counts where it acts permanently ({stelle})",
+    "{was}, «{boden}»": "{was}, “{boden}”",
 }

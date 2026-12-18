@@ -101,6 +101,11 @@ def als_text(antwort) -> str:
     return json.dumps(antwort.daten, sort_keys=True, default=str)
 
 
+def boden(d: dict, eintrag: dict) -> dict:
+    """Der Boden, den ``eintrag`` wählt -- seit 2026-12-18 stehen seine Zahlen dort."""
+    return next(m for m in d["materialien"] if m["kennung"] == eintrag["boden"])
+
+
 #: Änderungen, die je eine andere Ecke der Beschreibung anfassen.
 AENDERUNGEN = [
     ("gar nichts", lambda d: None),
@@ -126,12 +131,12 @@ AENDERUNGEN = [
             {"kennung": "S99", "knoten": "K99", "durchmesser": 16.0, "stahl": "s1"}))),
     ("eine Last des Rahmens",
      lambda d: d["balkensysteme"][0]["linien"][1]["lasten"][0].__setitem__("wert_a", 30.0)),
-    ("der Reibungswinkel des Fundaments",
-     lambda d: d["grundbrueche"][0].__setitem__("phi_k", 28.0)),
-    ("eine Schicht unter der Setzung",
-     lambda d: d["setzungen"][0]["schichten"][1].__setitem__("M_E", 12.0)),
+    ("der Reibungswinkel des Bodens unter dem Fundament",
+     lambda d: boden(d, d["grundbrueche"][0])["abweichungen"].__setitem__("phi_k", 28.0)),
+    ("der Boden einer Schicht unter der Setzung",
+     lambda d: boden(d, d["setzungen"][0]["schichten"][1])["abweichungen"].__setitem__("M_E", 12.0)),
     ("eine Schicht des Pfahls",
-     lambda d: d["pfaehle"][0]["schichten"][1].__setitem__("phi_k", 33.0)),
+     lambda d: d["pfaehle"][0]["schichten"][1].__setitem__("K", 0.5)),
     ("eine gelöschte Platte", lambda d: d["querschnitte"].pop()),
 ]
 
@@ -329,7 +334,7 @@ class TestAnalysenAusDemSpeicher(unittest.TestCase):
     def test_ein_bauteil_ohne_analyse_rechnet_keine_neu(self):
         def aendern(d):
             d["querschnitte"][1]["h"] = 330
-            d["grundbrueche"][0]["phi_k"] = 28.0
+            d["grundbrueche"][0]["q_Ed"] = 5.0
         self.assertEqual(analysen_zaehlen(projekt_mit_analysen(), aendern), (2, 0))
 
     def test_eine_geaenderte_analyse_rechnet_nur_ihr_bauteil_neu(self):

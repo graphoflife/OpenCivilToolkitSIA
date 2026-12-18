@@ -147,7 +147,6 @@ SAETZE: Dict[str, str] = {
         (
             "Porta solo l’elemento portante, dedotta [Abrostung:il]; [Mörtel:il] non conta – per "
             "impostazione, non verificato [Norm:nel], come per [Widerstand:il] interna."),
-    "Festigkeit": "[Widerstand:Sg]",
     "Folge": "Successione",
     "Fuss": "Piede",
     "Ganghöhe der Wendel": "Passo della spirale",
@@ -268,8 +267,6 @@ SAETZE: Dict[str, str] = {
         (
             "R_a,k deriva da una prova: il piede è considerato con la sua molla – per "
             "impostazione, non verificato [Norm:nel]."),
-    "Raumlast": "[Raumlast:Sg]",
-    "Raumlast der #": "[Raumlast:Sg] di #",
     "Rohr": "[Rohr:Sg]",
     (
         "Schicht {i}: K = {K:.2f} liegt über K_0 ≈ 1 − sin φ'_k = {K_0:.2f} "
@@ -338,16 +335,6 @@ SAETZE: Dict[str, str] = {
             "compensa all’incirca con il peso [Pfahl:del], che non figura nemmeno [Einwirkung:nel]"
             " – per impostazione, non verificato [Norm:nel]."),
     "V im Pfahl": "V [Pfahl:nel]",
-    "Verformungsmodul": "Modulo di [Verformung:sg]",
-    (
-        "Verformungsmodul: am Mantel die Feder {knapp_buch_cassan_mantel}·E_s,k, am Fuss "
-        "{knapp_buch_cassan_fuss}·E_s,k (Cassan, {buch.KAP_FEDERN}), quer k_s = E_s,k/D (SIA "
-        "267:2013, 9.5.4.5, (53)); in der Tragsicherheit E_s,k/{GAMMA_E:.1f} ({GAMMA_E_REFERENZ})"):
-        (
-            "Modulo di [Verformung:sg]: sul fusto la molla {knapp_buch_cassan_mantel}·E_s,k, al "
-            "piede {knapp_buch_cassan_fuss}·E_s,k (Cassan, {buch.KAP_FEDERN}), trasversalmente k_s"
-            " = E_s,k/D (SIA 267:2013, 9.5.4.5, (53)); per [Tragsicherheit:il] E_s,k/{GAMMA_E:.1f}"
-            " ({GAMMA_E_REFERENZ})"),
     "Verpresskörper": "Bulbo di iniezione",
     "Vollstab": "Barra piena",
     "Wanddicke des Rohrs": "Spessore [Wand:del] [Rohr:del]",
@@ -374,12 +361,6 @@ SAETZE: Dict[str, str] = {
     "Zugkraft am Kopf": "[Zugkraft:Sg] in testa",
     "Zuschlag für die Korrosion statt weiteren Schutzes":
         "Sovraspessore per la corrosione invece di un’ulteriore protezione",
-    (
-        "ab Oberkante Terrain bis zum höchsten Grundwasserspiegel; darunter zählt in den Schichten"
-        " γ − γ_w"):
-        (
-            "dalla superficie del terreno fino [Grundwasserspiegel:al] più alto; al di sotto, "
-            "negli strati conta γ − γ_w"),
     (
         "ab Oberkante Terrain nach unten: der Kopf in t_K, der Fuss in t_K + L, das Grundwasser in"
         " t_w"):
@@ -409,8 +390,6 @@ SAETZE: Dict[str, str] = {
     "dynamischer Versuch": "prova dinamica",
     "eine Flüssigkeit aus den Materialien; γ_w ist ihre Raumlast, beim Wasser {_wasser}":
         "[Flüssigkeit:un] tra [Material:i]; γ_w è il suo [Raumlast:sg], per l’acqua {_wasser}",
-    "eine Raumlast über und unter dem Wasser; darunter zählt γ − γ_w":
-        "[Raumlast:un] sopra e sotto l’acqua; al di sotto conta γ − γ_w",
     "es trägt nur das Tragglied aus Stahl, aussen um die Abrostung Δt verkleinert":
         "porta solo l’elemento portante in acciaio, ridotto all’esterno [Abrostung:del] Δt",
     (
@@ -462,7 +441,6 @@ SAETZE: Dict[str, str] = {
             "perforazione"),
     "vom Terrain an nach unten; unter dem Fuss muss noch Boden sein":
         "dalla superficie del terreno verso il basso; sotto il piede deve esserci ancora terreno",
-    "zählt am Fuss und im Erdwiderstand quer": "conta al piede e [Erdwiderstand:nel] trasversale",
     (
         "{GAMMA_M_QUER:.1f}, der kleinste Wert der Norm ({GAMMA_M_QUER_REFERENZ}) – fest, keine "
         "Eingabe"):
@@ -583,7 +561,6 @@ SAETZE: Dict[str, str] = {
     "Setzung des Kopfs unter 1 MN {was}": "[Setzung:Sg] della testa sotto 1 MN {was}",
     "Undrainierte Scherfestigkeit der #, charakteristisch":
         "[Scherfestigkeit:Sg] non drenata di #, caratteristica",
-    "Verformungsmodul der #, charakteristisch": "Modulo di [Verformung:sg] di #, caratteristico",
     (
         "Widerstand quer: der kleinste Bruch – der ganze Pfahl gedreht oder verschoben, oder ein "
         "Gelenk, wo das Moment den Biegewiderstand erreicht (SIA 267:2013, 9.4.4.2.2); der "
@@ -971,8 +948,6 @@ SAETZE: Dict[str, str] = {
     "Wirksame Schubfläche des runden Tragglieds":
         "Area di [Schub:sg] efficace dell’elemento portante circolare",
     "Wirksame Spannung am Fuss": "[Spannung:Sg] efficace al piede",
-    "Wirksame Spannung aus dem Gewicht des Bodens darüber":
-        "[Spannung:Sg] efficace dovuta al peso del terreno soprastante",
     (
         "h/D = {h_d:.2f} liegt ausserhalb von Bild 12.4 ({von:g} bis {bis:g}): X gilt am Rand, zu "
         "gross."):
@@ -1043,13 +1018,6 @@ SAETZE: Dict[str, str] = {
             "controlla solo la reazione del terreno."),
     "Querschnitt der Wendel: sie kreuzt den Schnitt zweimal":
         "[Querschnitt:Sg] della spirale: essa taglia la [Schnitt:sg] in due punti",
-    (
-        "für die Federn: am Mantel {knapp_buch_cassan_mantel}·E, am Fuss "
-        "{knapp_buch_cassan_fuss}·E (Cassan, Kap. 12.8), quer E/D (SIA 267:2013, (53))"):
-        (
-            "per le molle: sul fusto {knapp_buch_cassan_mantel}·E, al piede "
-            "{knapp_buch_cassan_fuss}·E (Cassan, cap. 12.8), trasversalmente E/D (SIA 267:2013, "
-            "(53))"),
     "q_b,k aus der Schicht am Fuss (Kap. 12.5)": "q_b,k dallo strato al piede (cap. 12.5)",
     "Örtliches Abscheren: 2/3 von φ'_k und c'_k (Kap. 9.2.7, 12.5)":
         "[Schub:Sg] locale: 2/3 di φ'_k e c'_k (cap. 9.2.7, 12.5)",
@@ -1061,4 +1029,36 @@ SAETZE: Dict[str, str] = {
     "rau etwa 1": "ruvido circa 1",
     "γ_M,a quer": "γ_M,a trasversale",
     "allgemein": "generale",
+    "Raumlast der # unter dem Grundwasser": "[Raumlast:Sg] di # sotto [Grundwasser:il]",
+    "Raumlast der # über dem Grundwasser": "[Raumlast:Sg] di # sopra [Grundwasser:il]",
+    "Steifemodul der #, charakteristisch": "Modulo di [Steifigkeit:sg] di #, caratteristico",
+    (
+        "Steifemodul: am Mantel die Feder {knapp_buch_cassan_mantel}·E_s,k, am Fuss "
+        "{knapp_buch_cassan_fuss}·E_s,k (Cassan, {buch.KAP_FEDERN}), quer k_s = E_s,k/D (SIA "
+        "267:2013, 9.5.4.5, (53)); in der Tragsicherheit E_s,k/{GAMMA_E:.1f} ({GAMMA_E_REFERENZ})"):
+        (
+            "Modulo di [Steifigkeit:sg]: sul fusto la molla {knapp_buch_cassan_mantel}·E_s,k, al "
+            "piede {knapp_buch_cassan_fuss}·E_s,k (Cassan, {buch.KAP_FEDERN}), trasversalmente k_s"
+            " = E_s,k/D (SIA 267:2013, 9.5.4.5, (53)); per [Tragsicherheit:il] E_s,k/{GAMMA_E:.1f}"
+            " ({GAMMA_E_REFERENZ})"),
+    (
+        "Wirksame Spannung aus dem Gewicht des Bodens darüber, je Schicht über dem Grundwasser mit"
+        " γ, darunter mit γ_g"):
+        (
+            "[Spannung:Sg] efficace dovuta al peso [Boden:del] soprastante, per strato con γ sopra"
+            " [Grundwasser:il] e con γ_g al di sotto"),
+    (
+        "ab Oberkante Terrain bis zum höchsten Grundwasserspiegel; darunter zählt in den Schichten"
+        " γ_g − γ_w"):
+        (
+            "dalla superficie del terreno fino [Grundwasserspiegel:al] più alto; al di sotto, "
+            "negli strati conta γ_g − γ_w"),
+    "die Raumlasten des Bodens über und unter dem Wasser; darunter zählt γ_g − γ_w":
+        "[Raumlast:i] [Boden:del] sopra e sotto l’acqua; al di sotto conta γ_g − γ_w",
+    (
+        "je Schicht ein Boden aus den Materialien: seine Raumlasten, seine Festigkeit und sein "
+        "Steifemodul gelten für die Schicht"):
+        (
+            "per strato [Boden:un] scelto tra [Material:i]: i suoi [Raumlast:pl], la sua "
+            "[Scherfestigkeit:sg] e il suo modulo di [Steifigkeit:sg] valgono per lo strato"),
 }

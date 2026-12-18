@@ -167,48 +167,59 @@ system.verlaeufe("GZT")["L2"].extrem("M_y")   # in SI: Stelle, Wert
 
 Ein Flachfundament mit Grundbruch und Gleiten -- Winkel in Grad, Masse in m,
 Spannungen in kPa, Kräfte in kN. Das Grundwasser ist eine Flüssigkeit des
-Projekts, wie ein Beton: ohne Angabe die erste, hier das Wasser mit 10 kN/m³:
+Projekts, wie ein Beton: ohne Angabe die erste, hier das Wasser mit 10 kN/m³.
+Der Baugrund ist ein Boden, ebenso ein Material: Raumlasten in kN/m³,
+Kohäsion und Scherfestigkeit in kPa, Moduln in MN/m²; was ein eigener Boden
+nicht nennt, hat er vom Lockergestein. Ob er drainiert oder undrainiert
+trägt, wählt, wer ihn wählt:
 
 ```python
 p.fluessigkeit()                    # fl1, das Wasser; eine andere: eigene_fluessigkeit()
-f = p.grundbruch("Fundament Stütze", phi_k=32, b=2.0, L=2.5, t=1.2, t1=5.0,
-                 alpha=0, beta=0, q_Ed=0)    # dazu gamma_phi, c_k, gamma_c, gamma, ...
+p.boden()                           # bo1, das Lockergestein: γ = 20, γ_g = 21, φ'_k = 30°
+kies = p.eigener_boden(name="Kies, sandig", gamma=21, gamma_g=22, phi_k=32,
+                       M_E=60, M_E_strich=180, E_s=60)     # bo2; dazu c_k, s_u
+f = p.grundbruch("Fundament Stütze", boden=kies.kennung, b=2.0, L=2.5, t=1.2, t1=5.0,
+                 alpha=0, beta=0, q_Ed=0)    # verhalten="undrainiert", gamma_phi, gamma_c, ...
 f.kombination("Tragsicherheit", N_Ed=1500, T_Ed=150)  # N normal zur Sohle, T in ihr
 ```
 
-Seine Setzung -- Masse in m, Pressungen in kN/m², M_E-Werte in MN/m², die
-Schichten von der Sohle an nach unten:
+Seine Setzung -- Masse in m, Pressungen in kN/m², die Schichten von der
+Sohle an nach unten, je mit ihrem Boden: an ihm stehen die M_E-Werte:
 
 ```python
 s = p.setzung("Fundament Stütze", B=2.0, L=2.5, q_W=24, q_E=196, s_zul=25,
               steifigkeit="starr")           # starr: Punkt K, schlaff: Mitte
-s.schicht("Kies, sandig", d=2.0, M_E=60, M_E_strich=180)
-s.schicht("Silt, tonig", d=3.0, M_E=15, M_E_strich=45)
+silt = p.eigener_boden(name="Silt, tonig", M_E=15, M_E_strich=45)
+s.schicht("Kies, sandig", d=2.0, boden=kies.kennung)
+s.schicht("Silt, tonig", d=3.0, boden=silt.kennung)
 ```
 
 Ein Pfahl -- Querschnitt in mm, Tiefen ab Terrain in m, Spannungen in kPa,
-Verformungsmoduln in MN/m², Kräfte in kN; die Schichten vom Terrain an nach
-unten, N_Ed am Kopf, Druck positiv:
+Kräfte in kN; die Schichten vom Terrain an nach unten, je mit ihrem Boden --
+unter dem Grundwasser zählt γ_g − γ_w --, N_Ed am Kopf, Druck positiv:
 
 ```python
 t = p.pfahl("Pfahl Stütze", stahl="s1", beton="b1", D=900, L=12, t_K=1.5,
             t_w=3.0)       # wasser="fl1", art="mikropfahl", kopf="eingespannt", t_red=2.0, ...
-t.schicht("Auffüllung", d=2.0, gamma=19, mantel="eingeben", q_s=0, E_s=10)  # trägt nicht
-t.schicht("Kies, sandig", d=6.0, gamma=21, phi_k=34, K=0.44, E_s=60)        # K·σ'_v·tan δ
-t.schicht("Ton", d=15.0, gamma=19, verhalten="undrainiert", s_u=80, alpha=0.6, E_s=40)
+auffuellung = p.eigener_boden(name="Auffüllung", gamma=19, gamma_g=20, E_s=10)
+ton = p.eigener_boden(name="Ton", gamma=19, gamma_g=20, s_u=80, E_s=40)
+t.schicht("Auffüllung", d=2.0, boden=auffuellung.kennung, mantel="eingeben", q_s=0)  # trägt nicht
+t.schicht("Kies, sandig", d=6.0, boden=kies.kennung, K=0.44)        # K·σ'_v·tan δ
+t.schicht("Ton", d=15.0, boden=ton.kennung, verhalten="undrainiert", alpha=0.6)
 t.kombination("Tragsicherheit", N_Ed=800, H_Ed=100)   # gezogen: N_Ed negativ; M_Ed
 ```
 
-Eine Böschung im Schnitt -- Koordinaten in m, x nach rechts, y nach oben,
-Raumlasten in kN/m³, Kohäsion und Scherfestigkeit in kPa; je Schicht die
-Linie ihrer Oberkante von Rand zu Rand, Punkte, die aufeinander liegen,
-teilen einen Knoten. Das Wasser ist die erste Flüssigkeit des Projekts:
+Eine Böschung im Schnitt -- Koordinaten in m, x nach rechts, y nach oben;
+je Schicht die Linie ihrer Oberkante von Rand zu Rand und ihr Boden,
+Punkte, die aufeinander liegen, teilen einen Knoten. Das Wasser ist die
+erste Flüssigkeit des Projekts:
 
 ```python
 b = p.boeschung("Hang")      # verfahren="fellenius", gamma_R=1.1, wasser="fl2"; im Erdbeben
                              # erdbeben="mit", zone="Z2", baugrund="C", bauwerksklasse="II", q_a="2.0"
-b.schicht([(0, 10), (10, 10), (20, 5), (30, 5)], gamma=19, gamma_g=20, phi_k=32, c_k=5)
-b.schicht([(0, 4), (30, 2)], verhalten="undrainiert", s_u=40)   # reicht bis ganz unten
+sand = p.eigener_boden(name="Sand, siltig", gamma=19, gamma_g=20, phi_k=32, c_k=5)
+b.schicht([(0, 10), (10, 10), (20, 5), (30, 5)], boden=sand.kennung)
+b.schicht([(0, 4), (30, 2)], boden=ton.kennung, verhalten="undrainiert")   # bis ganz unten
 b.grundwasserspiegel([(0, 6), (15, 5), (30, 5)])  # rasch abgesenkt: b.absenkungsspiegel([(0, 4), (30, 4)])
 b.gleitkreis((16, 15), r=12.5)  # Mittelpunkt und Radius in m; ausschliessen=True begrenzt die Suche
 b.gleitpolygon([(5, 11), (8, 3.25), (20, 2.45), (27, 6)])  # eine Gleitfläche, nach Janbu
@@ -225,7 +236,7 @@ rechnet wieder mit `b.art = "beliebig"`:
 
 ```python
 b = p.boeschung("Hang ohne Ende")
-b.unendlich_lang(alpha=20, t=3, phi_k=30, grundwasser="hangparallel", t_w=0)  # γ' / γ_g · tan φ / tan α
+b.unendlich_lang(alpha=20, t=3, boden="bo1", grundwasser="hangparallel", t_w=0)  # γ' / γ_g · tan φ / tan α
 ```
 
 Ein Gebäude im Erdbeben -- Höhen in m, Lasten in kN, die Geschosse von der
@@ -332,7 +343,7 @@ Fertig und getestet (am 2026-11-21: 2145 Tests):
 | `core/protokoll` | Mitschrift als Datenstruktur, `Zwischenwerte` für Vorlagen, ein Durchlauf mit einer Tafel je Darstellung, `StillesProtokoll` |
 | `core/rechenwerk` | Rückwärtsauflösung, Variantenwahl, fehlende Eingaben, Zyklen |
 | `core/suche` | Nullstellen: Halbieren, Illinois, Eingrenzen mit wachsenden Schritten, die Neigung der Nulllinie (`winkel_suchen`) – im Beton wie im Stahl |
-| `material/` | Beton, Betonstahl und Spannstahl nach SIA 262:2025, Baustahl nach SIA 263:2013, Profilblechstahl nach SIA 264:2014, Holz nach SIA 265:2012, Mauerwerk nach SIA 266:2015, Flüssigkeiten (das Wasser); das Register der Arten (`arten`) |
+| `material/` | Beton, Betonstahl und Spannstahl nach SIA 262:2025, Baustahl nach SIA 263:2013, Profilblechstahl nach SIA 264:2014, Holz nach SIA 265:2012, Mauerwerk nach SIA 266:2015, Flüssigkeiten (das Wasser), Böden (das Lockergestein); das Register der Arten (`arten`) |
 | `querschnitt/` | Plattenquerschnitt, Lagenaufbau, Werkstoffgesetze (dazu der Spannungsblock als Gesetz) |
 | `querschnitt/geometrie` | Polygone, Verschachtelung, Stablinien, Prüfungen der Zeichnung |
 | `querschnitt/fasern` | Fasern und Dehnungsgrenzen -- auch der Löser der Platte rechnet darüber |
@@ -359,6 +370,7 @@ Fertig und getestet (am 2026-11-21: 2145 Tests):
 | `boeschung/` | eine Böschung im Schnitt: ihre Schichten, je die Linie ihrer Oberkante mit ihrem Boden, ihr Grundwasserspiegel und ihr Spiegel nach einer raschen Absenkung, ihre Gleitkreise, Gleitpolygone und Suchraster, ihre Lasten, Wände und Anker, das Gelände, die Schicht an einem Punkt und die Flächen der Schichten (`modell`), was ihrer Zeichnung fehlt oder an ihr nicht stimmt (`pruefen`), der Gleitkörper eines Kreises oder Polygons in Lamellen (`lamellen`), F nach Bishop, Fellenius und Janbu (`verfahren`), was Wände und Anker einem Gleitkörper halten (`halt`), die Ersatzkraft im Erdbeben und ihr Beiwert k_h (`erdbeben`), womit jeder Gleitkörper gerechnet wird -- Wasser, Lastfälle samt Erdbeben, Halt (`rechner`), jeder Kreis eines Suchrasters und die Suche nach dem ungünstigsten (`suche`), von ihm aus die Suche nach einem ungünstigeren Gleitpolygon (`polygonsuche`), die Linien gleichen F über dem Raster (`isolinien`), der Geländebruch je Gleitfläche und Raster (`nachweis`), die unendlich lange Böschung mit ihrer einen Lamelle (`unendlich`), im Rechenwerk (`werk`) und wie sie ihre Rechnung aufschreibt (`herleitung`) |
 | `geotechnik/grundbruch` | ein Flachfundament: Bemessungswerte des Bodens, Grundbruch nach der erweiterten Tragfähigkeitsformel (drainiert und undrainiert), Gleiten in der Sohle, der Gleitkörper nach Prandtl |
 | `geotechnik/wasser` | die Raumlast des Grundwassers, aus der Flüssigkeit, die Grundbruch oder Pfahl wählt |
+| `geotechnik/boden`, `profil` | die Kennwerte eines Bodens, den eine App wählt, je mit einer Zeile in der Herleitung; der Baugrund in Schichten: Spannung, Porenwasserdruck und wirksame Spannung über die Tiefe |
 | `geotechnik/setzung` | ein Flachfundament auf geschichtetem Baugrund: der Einflussfaktor nach Boussinesq im Punkt K oder in der Mitte, die Setzung je Teilschicht aus Wieder- und Erstbelastung, s gegen s_zul |
 | `erdbeben/ersatzkraft` | ein Gebäude im Erdbeben nach dem Ersatzkraftverfahren, SIA 261:2020, 16.5.2: je Richtung T_1 aus der Auslenkung des Kerns (40), S_d, F_d und die Kräfte je Geschoss (41), (42), die Anteile der Teile des Kerns am Fuss, dasselbe mit q = 1.0; ob das Verfahren gilt, als Urteil |
 | `erdbeben/kern`, `kragarm` | der Kern eines Geschosses aus seiner Querschnittsanalyse: seine zusammenhängenden Teile, je um ihren eigenen Schwerpunkt (`kern`); der Kern als Kragarm, Querkraft und Moment unter jedem Geschoss und die Auslenkung des Dachs mit dem EI jedes Geschosses (`kragarm`) |
@@ -394,7 +406,7 @@ Fertig und getestet (am 2026-11-21: 2145 Tests):
 | `web/deckendaten.py` | was die Oberfläche von einer Decke zeigt: die Übersicht beim Zeichnen und die Bilder eines Falls |
 | `web/fachwerkdaten.py` | was die Oberfläche von einem Fachwerkmodell zeigt: die Meldungen, das gefundene Fachwerk nachgerechnet, seine Form bei SIMP, eine Runde der Suche, die Verfahren und wie ein Lager halten kann |
 | `web/mauerwerkdaten.py` | was die Oberfläche von einer Wand aus Mauerwerk zeigt: ihre Meldungen, die Werte, mit denen sie rechnet, Pfeiler und Stürze; die Stellungen ihrer Schalter und die üblichen Dicken |
-| `web/boeschungsdaten.py` | was die Oberfläche von einer Böschung zeigt: ihre Meldungen, die Flächen ihrer Schichten, je Gleitkreis und Gleitpolygon die Gleitfläche, Lamellen und F, je Suchraster das Farbfeld, die Linien gleichen F, den gefundenen Kreis, das Gleitpolygon seiner Polygonsuche und den Kreis, der ihn ausschliesst, je ausgeschlossener Kreis den Umriss seines Gleitkörpers, je Last das Gelände unter ihr, je Gleitkörper, welche Wände und Anker ihn halten und welcher Lastfall zählt; welche Werte ein Boden je Verhalten und eine Wand je Widerstand liest, welche Verfahren es für Kreise gibt und die Stellungen der Schalter von Last, Wand und Erdbeben; als unendlich lange Böschung, wie sicher ihr Hang ist, und die Stellungen ihrer Schalter |
+| `web/boeschungsdaten.py` | was die Oberfläche von einer Böschung zeigt: ihre Meldungen, die Flächen ihrer Schichten, je Gleitkreis und Gleitpolygon die Gleitfläche, Lamellen und F, je Suchraster das Farbfeld, die Linien gleichen F, den gefundenen Kreis, das Gleitpolygon seiner Polygonsuche und den Kreis, der ihn ausschliesst, je ausgeschlossener Kreis den Umriss seines Gleitkörpers, je Last das Gelände unter ihr, je Gleitkörper, welche Wände und Anker ihn halten und welcher Lastfall zählt; welche Werte eine Wand je Widerstand liest, welche Verfahren es für Kreise gibt und die Stellungen der Schalter von Last, Wand und Erdbeben; als unendlich lange Böschung, wie sicher ihr Hang ist, und die Stellungen ihrer Schalter |
 | `web/grundbruchdaten.py` | was die Situationszeichnung eines Grundbruchs vom Kern braucht: Gleitkörper, Grundwasser, Kräfte je Kombination |
 | `web/setzungsdaten.py` | was die Situationszeichnung einer Setzung vom Kern braucht: der Punkt, J über die Tiefe, die Setzung je Schicht |
 | `web/erdbebendaten.py` | was die Ansicht eines Gebäudes im Erdbeben braucht: Gewicht und Masse jedes Geschosses, je Richtung die Kräfte, Querkräfte und Momente und was jeder Teil des Kerns am Fuss trägt; je Geschoss, warum sein Kern nicht rechnet, und je Kern sein Umriss im Grundriss |
@@ -454,9 +466,14 @@ und lässt sich nicht ändern, auch ihre Sorte nicht -- oder ein eigenes
 Material mit einer Sorte als Vorlage: es heisst BE1, BE2 … (Betonstahl S1 …),
 trägt «eigen», und seine Kennwerte sind änderbar. Ein neues Projekt hat von
 jeder Art eine Sorte: C25/30, B500B, S235, Y1860, GL24h, SE 350 G, das
-Mauerwerk MB und das Wasser. Eine Flüssigkeit hat nur ihre Dichte; Grundbruch und Pfahl nehmen
+Mauerwerk MB, das Wasser und das Lockergestein. Eine Flüssigkeit hat nur ihre Dichte; Grundbruch und Pfahl nehmen
 aus ihr die Raumlast des Grundwassers. Das Wasser, 1000 kg/m³, ist eine
-feste Sorte, aber aus keiner Norm: es trägt «fest» statt «SIA».
+feste Sorte, aber aus keiner Norm: es trägt «fest» statt «SIA». Ein Boden
+hat seine Raumlasten über und unter dem Grundwasser, seine Scherfestigkeit
+drainiert und undrainiert und seine Moduln; Grundbruch, Setzung, Pfahl und
+Böschung wählen ihn je Eintrag oder Schicht. Das Lockergestein ist eine
+feste Sorte wie das Wasser; einen anderen Boden legt man als eigenen an,
+BO1, BO2 …, mit eigenem Namen, etwa «Kies, sandig».
 
 **Platte:** drei Panels -- die Platte selbst mit Beton und dem einen Stahl
 für Lagen und Bügel, die Bewehrung (vier Lagen mit Grund und Zulage,
@@ -816,7 +833,7 @@ Schritt um Schritt dazu.
 
 **Grundbruch:** ein Flachfundament auf seinem Baugrund, nach dem Kapitel 9.2
 «Tragfähigkeit», das der Benutzer geliefert hat. Oben das Panel «Grundbruch
-Situation» mit Boden (φ_k, γ_φ, c_k, γ_c, γ und das Wasser), Fundament (b, L, t, α),
+Situation» mit Boden (ein Material, wie er trägt, γ_φ, γ_c und das Wasser), Fundament (b, L, t, α),
 Gelände und Grundwasser (β, t_1, q_Ed) und Sohlreibung (δ*/φ), darunter die
 Einwirkungen: beliebig viele Kombinationen aus N_Ed und T_Ed. Gerechnet wird
 mit Bemessungswerten, φ_eff = arctan(tan φ_k / γ_φ) nach SIA 267:2013, 5.3.2.1,
@@ -834,7 +851,8 @@ Gelände, Grundwasser, Kräfte der gewählten Kombination und der Gleitkörper.
 Situation» mit Fundament (B, L und ob es starr oder schlaff ist), Pressung in
 der Sohle (aus Wiederbelastung q_W und aus Erstbelastung q_E) und Nachweis
 (zulässige Setzung s_zul, Dicke der Teilschichten Δz_max), darunter die
-Schichten von der Sohle an nach unten, je mit Dicke, M_E und M'_E. Jede
+Schichten von der Sohle an nach unten, je mit Dicke und Boden, aus dem M_E
+und M'_E kommen. Jede
 Schicht wird in Teilschichten geteilt; je Teilschicht der Einflussfaktor J
 nach Boussinesq an Ober- und Unterkante, gemittelt, und daraus
 Δs = J·q_W·Δz/M'_E + J·q_E·Δz/M_E (Kap. 8.5). Gerechnet wird beim starren
@@ -853,7 +871,8 @@ und Tiefe des Kopfs, Grundwasser mit Tiefe und Wasser, der Querschnitt mit η_i 
 äussere Widerstand beruht -- Berechnung, Erfahrung oder ein Versuch, danach
 richtet sich, wie gross η_a sein darf. η_a ist dieser Grenzwert («aus der
 Grundlage») oder eine kleinere Zahl «von Hand». Darunter die Schichten vom
-Terrain an, je drainiert mit φ'_k und c'_k oder undrainiert mit s_u,k, die
+Terrain an, je mit ihrem Boden, drainiert mit φ'_k und c'_k oder undrainiert
+mit s_u,k, unter dem Grundwasser mit γ_g − γ_w, die
 Mantelreibung gerechnet oder eingegeben, und die Kombinationen mit N_Ed am
 Kopf. Der Spitzendruck ist zu Beginn eingegeben, q_b,k = 2000 kPa, oder
 gerechnet. Der äussere Widerstand ist Mantel und Fuss (41), auf Zug nur der Mantel;
@@ -865,8 +884,8 @@ Spitzendruck.
 
 Dazu die Steifigkeit, der Pfahl als Stab auf Federn: am Mantel und am Fuss
 nach Cassan (Kap. 12.8), quer k_s = E_s,k/D (SIA 267:2013, 9.5.4.5, (53)),
-bis zur Tiefe t_red von null an wachsend. Jede Schicht hat dafür ihren
-Verformungsmodul E_s,k, die Karte «Querlast» den Kopf -- frei drehbar oder
+bis zur Tiefe t_red von null an wachsend. Jede Schicht nimmt dafür den
+Steifemodul E_s,k ihres Bodens, die Karte «Querlast» den Kopf -- frei drehbar oder
 eingespannt -- und t_red, die Kombination neben N_Ed auch H_Ed und am frei
 drehbaren Kopf M_Ed. Die Federn am Kopf, mit E_s,k, stehen als Kennzahlen in
 der Zusammenfassung: längs auf Druck und auf Zug, quer frei drehbar und die
@@ -896,8 +915,9 @@ ein Linienzug von einem Rand des Schnitts zum anderen (Werkzeug «Schicht»,
 Enter beendet ihn); sie reicht bis zur nächsten Linie darunter, die
 unterste ohne Ende, und die oberste Linie ist das Gelände. Senkrecht
 springen darf eine Linie, zurück laufen nicht. Wählt man eine Linie, steht
-ihr Boden in der Leiste daneben: drainiert mit φ'_k und c'_k oder
-undrainiert mit s_u,k, dazu γ über und γ_g unter dem Grundwasser. Der
+ihr Boden in der Leiste daneben, ein Material des Projekts, und wie er
+trägt: drainiert mit φ'_k und c'_k oder undrainiert mit s_u,k, dazu γ über
+und γ_g unter dem Grundwasser -- die Zahlen stehen am Boden. Der
 Grundwasserspiegel ist ebenso ein Linienzug (Werkzeug «Grundwasser»). Das
 Bild füllt jede Schicht in ihrer Farbe. Einen Gleitkreis setzt ein Klick
 mit dem Werkzeug «Gleitkreis» auf seinen Mittelpunkt, den Radius r gibt

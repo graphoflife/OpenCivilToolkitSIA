@@ -1,5 +1,5 @@
 ---
-erzeugt: f4a73cc3ca2d
+erzeugt: 3832d1d29210
 art: formel
 tags: [formel]
 normstelle: "SIA 267:2013, 5.3.2.1, (5)"
@@ -17,7 +17,7 @@ $$
 
 | Zeichen | Bedeutung | Einheit | Woher |
 | --- | --- | --- | --- |
-| $\varphi'_k$ | Reibungswinkel, charakteristisch | ° | Vorgabe |
+| $\varphi'_k$ | Reibungswinkel, charakteristisch | ° | Zwischenwert |
 | $\gamma_{\varphi}$ | Partialfaktor des Reibungswinkels | – | Vorgabe |
 
 ## Beispiel

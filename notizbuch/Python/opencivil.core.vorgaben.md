@@ -1,5 +1,5 @@
 ---
-erzeugt: ffd824f568ab
+erzeugt: 5d4a9fc75845
 art: modul
 tags: [modul]
 ---
@@ -203,6 +203,7 @@ Wie eine Stellung im Katalog heisst: ihr Wert – ja und nein wie in JavaScript.
 - [[opencivil.durchstanzen.stelle]]
 - [[opencivil.erdbeben.ersatzkraft]]
 - [[opencivil.fachwerkmodell.verfahren]]
+- [[opencivil.geotechnik.boden]]
 - [[opencivil.geotechnik.fundament]]
 - [[opencivil.geotechnik.setzung]]
 - [[opencivil.mauerwerk.werk]]
