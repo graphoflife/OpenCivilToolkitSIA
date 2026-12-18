@@ -58,7 +58,7 @@ SAETZE: Dict[str, str] = {
         "Die Partialfaktoren γ_φ und γ_c ({tabelle}) gehen darum nicht ein."):
         (
             "[Erddruck:Le] est [Einwirkung:un] [Baugrund:du] : calculée avec [charakteristischer "
-            "Wert:les] [Boden:du] ({stelle_k}), dimensionnée avec le facteur de [Last:sg] de la SIA "
+            "Wert:les] [Boden:du] ({stelle_k}), dimensionnée avec le coefficient de [Last:sg] de la SIA "
             "260 ({stelle_f}). [Partialfaktor:Les] γ_φ et γ_c ({tabelle}) n’interviennent donc "
             "pas."),
     (
@@ -93,7 +93,7 @@ SAETZE: Dict[str, str] = {
         "denselben Lastbeiwert tragen ({stelle})."):
         (
             "La pression de l’eau est [Einwirkung:un] à part entière ; des deux côtés [Wand:du], "
-            "elle peut porter le même facteur de [Last:sg] ({stelle})."),
+            "elle peut porter le même coefficient de [Last:sg] ({stelle})."),
     (
         "Die Auflast q gilt je Fläche im Grundriss. Am Keil nach Coulomb wächst sie wie sein "
         "Gewicht mit seiner Breite; aus dem Gleichgewicht des Keils ({kap}) drückt sie darum mit "
@@ -289,9 +289,9 @@ SAETZE: Dict[str, str] = {
         "Steckt die Wand unten im Boden, gilt der Lastbeiwert nur über der Aushubkote; darunter "
         "zählt der aktive Erddruck charakteristisch ({stelle})."):
         (
-            "Si [Wand:le] est encastrée dans [Boden:le] en pied, le facteur de [Last:sg] ne s’applique"
+            "Si [Wand:le] est encastrée dans [Boden:le] en pied, le coefficient de [Last:sg] ne s’applique"
             " qu’au-dessus du niveau de fouille ; en dessous, [Erddruck:le] active compte sans "
-            "facteur ({stelle})."),
+            "coefficient ({stelle})."),
     (
         "Undrainiert steht statt σ'_v die totale Spannung σ_v, statt c'_k die Scherfestigkeit "
         "s_u,k, und das Wasser steckt in σ_v: es drückt dort nicht für sich ({kap})."):
@@ -432,11 +432,11 @@ SAETZE: Dict[str, str] = {
     "Hinter der Wand steht kein Grundwasser – oder tiefer als ihr Fuss":
         "Derrière [Wand:le] ne se trouve [Grundwasser:aucun] – ou plus bas que son pied",
     "Komponenten": "Composantes",
-    "Lastbeiwert des Erddrucks": "Facteur de [Last:sg] [Erddruck:du]",
+    "Lastbeiwert des Erddrucks": "Coefficient de [Last:sg] [Erddruck:du]",
     "Lastbeiwert des Erddrucks aus Boden und Auflast":
-        "Facteur de [Last:sg] [Erddruck:du] due [Boden:au] et à [Auflast:le]",
-    "Lastbeiwert des Wasserdrucks": "Facteur de [Last:sg] de la pression de l’eau",
-    "Lastbeiwert des Wassers": "Facteur de [Last:sg] de l’eau",
+        "Coefficient de [Last:sg] [Erddruck:du] due [Boden:au] et à [Auflast:le]",
+    "Lastbeiwert des Wasserdrucks": "Coefficient de [Last:sg] de la pression de l’eau",
+    "Lastbeiwert des Wassers": "Coefficient de [Last:sg] de l’eau",
     "Lotrecht vom Kopf bis zum Fuss": "Verticalement, de la tête au pied",
     "Neigung der Wand": "Inclinaison [Wand:du]",
     "Neigung des Geländes hinter der Wand": "Inclinaison du terrain derrière [Wand:le]",

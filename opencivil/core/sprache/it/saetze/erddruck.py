@@ -58,7 +58,7 @@ SAETZE: Dict[str, str] = {
         "Die Partialfaktoren γ_φ und γ_c ({tabelle}) gehen darum nicht ein."):
         (
             "[Erddruck:Il] è [Einwirkung:un] [Baugrund:del]: calcolata con [charakteristischer "
-            "Wert:i] [Boden:del] ({stelle_k}), dimensionata con il fattore di [Last:sg] della SIA "
+            "Wert:i] [Boden:del] ({stelle_k}), dimensionata con il coefficiente di [Last:sg] della SIA "
             "260 ({stelle_f}). [Partialfaktor:I] γ_φ e γ_c ({tabelle}) quindi non intervengono."),
     (
         "Der Erdwiderstand ist ein Widerstand des Baugrunds: gerechnet mit den charakteristischen "
@@ -93,7 +93,7 @@ SAETZE: Dict[str, str] = {
         "denselben Lastbeiwert tragen ({stelle})."):
         (
             "La pressione dell’acqua è [Einwirkung:un] a sé; su entrambi i lati [Wand:del] può "
-            "avere lo stesso fattore di [Last:sg] ({stelle})."),
+            "avere lo stesso coefficiente di [Last:sg] ({stelle})."),
     (
         "Die Auflast q gilt je Fläche im Grundriss. Am Keil nach Coulomb wächst sie wie sein "
         "Gewicht mit seiner Breite; aus dem Gleichgewicht des Keils ({kap}) drückt sie darum mit "
@@ -284,8 +284,8 @@ SAETZE: Dict[str, str] = {
         "Steckt die Wand unten im Boden, gilt der Lastbeiwert nur über der Aushubkote; darunter "
         "zählt der aktive Erddruck charakteristisch ({stelle})."):
         (
-            "Se [Wand:il] è infissa [Boden:nel] alla base, il fattore di [Last:sg] vale solo sopra"
-            " la quota di scavo; al di sotto [Erddruck:il] attiva conta senza fattore ({stelle})."),
+            "Se [Wand:il] è infissa [Boden:nel] alla base, il coefficiente di [Last:sg] vale solo sopra"
+            " la quota di scavo; al di sotto [Erddruck:il] attiva conta senza coefficiente ({stelle})."),
     (
         "Undrainiert steht statt σ'_v die totale Spannung σ_v, statt c'_k die Scherfestigkeit "
         "s_u,k, und das Wasser steckt in σ_v: es drückt dort nicht für sich ({kap})."):
@@ -423,11 +423,11 @@ SAETZE: Dict[str, str] = {
     "Hinter der Wand steht kein Grundwasser – oder tiefer als ihr Fuss":
         "Dietro [Wand:il] non c’è [Grundwasser:sg] – oppure si trova più in basso del suo piede",
     "Komponenten": "Componenti",
-    "Lastbeiwert des Erddrucks": "Fattore di [Last:sg] [Erddruck:del]",
+    "Lastbeiwert des Erddrucks": "Coefficiente di [Last:sg] [Erddruck:del]",
     "Lastbeiwert des Erddrucks aus Boden und Auflast":
-        "Fattore di [Last:sg] [Erddruck:del] dovuta [Boden:al] e [Auflast:al]",
-    "Lastbeiwert des Wasserdrucks": "Fattore di [Last:sg] della pressione dell’acqua",
-    "Lastbeiwert des Wassers": "Fattore di [Last:sg] dell’acqua",
+        "Coefficiente di [Last:sg] [Erddruck:del] dovuta [Boden:al] e [Auflast:al]",
+    "Lastbeiwert des Wasserdrucks": "Coefficiente di [Last:sg] della pressione dell’acqua",
+    "Lastbeiwert des Wassers": "Coefficiente di [Last:sg] dell’acqua",
     "Lotrecht vom Kopf bis zum Fuss": "In verticale, dalla testa al piede",
     "Neigung der Wand": "Inclinazione [Wand:del]",
     "Neigung der Wand gegen die Lotrechte": "Inclinazione [Wand:del] rispetto alla verticale",

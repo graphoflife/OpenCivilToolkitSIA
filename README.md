@@ -372,9 +372,11 @@ Fertig und getestet (am 2026-11-21: 2145 Tests):
 | `geotechnik/wasser` | die Raumlast des Grundwassers, aus der Flüssigkeit, die Grundbruch oder Pfahl wählt |
 | `geotechnik/boden`, `profil` | die Kennwerte eines Bodens, den eine App wählt, je mit einer Zeile in der Herleitung; der Baugrund in Schichten: Spannung, Porenwasserdruck und wirksame Spannung über die Tiefe |
 | `geotechnik/setzung` | ein Flachfundament auf geschichtetem Baugrund: der Einflussfaktor nach Boussinesq im Punkt K oder in der Mitte, die Setzung je Teilschicht aus Wieder- und Erstbelastung, s gegen s_zul |
+| `geotechnik/erddruck` | die Regeln des Erddrucks: K_a und K_p nach Coulomb mit den Neigungen von Wand und Gelände und der Wandreibung, K_0 nach SIA 261:2020, Gl. (5), die Neigung ϑ der Gleitfläche, Tabelle 10.6 des Buchs nach Caquot-Kérisel zum Vergleich, die Grenzen je als Satz |
 | `erdbeben/ersatzkraft` | ein Gebäude im Erdbeben nach dem Ersatzkraftverfahren, SIA 261:2020, 16.5.2: je Richtung T_1 aus der Auslenkung des Kerns (40), S_d, F_d und die Kräfte je Geschoss (41), (42), die Anteile der Teile des Kerns am Fuss, dasselbe mit q = 1.0; ob das Verfahren gilt, als Urteil |
 | `erdbeben/kern`, `kragarm` | der Kern eines Geschosses aus seiner Querschnittsanalyse: seine zusammenhängenden Teile, je um ihren eigenen Schwerpunkt (`kern`); der Kern als Kragarm, Querkraft und Moment unter jedem Geschoss und die Auslenkung des Dachs mit dem EI jedes Geschosses (`kragarm`) |
 | `pfahl/` | ein Einzelpfahl nach SIA 267:2013, Kapitel 9: Bohr- oder Mikropfahl in seinen Schichten, der äussere Widerstand aus Mantel und Fuss oder aus Versuchen, der innere aus dem Querschnitt, je auf Druck und Zug; die Steifigkeit als gebetteter Stab (`steifigkeit`, `bettung`): Federn am Kopf und Verläufe über die Tiefe; der äussere Widerstand quer (`quer`, `erdwiderstand`): Erdwiderstand, Bruchmechanismen und die Bettungskraft |
+| `erddruck/` | eine Wand und ihr Erddruck: die Schichten aus dem Profil ihrer Böden, je Ursache der Verlauf über die Tiefe und die Resultierende, die Bemessungswerte und der Gleitkeil (`wand`), im Rechenwerk mit den Bemessungswerten als Kennzahlen (`werk`), die Hilfe je Kapitel (`hilfe`) und wie sie ihre Rechnung aufschreibt (`herleitung`) |
 | `nachweis/linie` | Geometrie einer M-N-Linie, `Achse` als Wert |
 | `nachweis/handrechnung` | die von Hand nachrechenbaren Eckpunkte |
 | `nachweis/resistenzlinie` | Handlinie und Ebenenlinie hinter einer Schnittstelle: Urteil, Widerstand bei N_Ed, Eckwerte, Probe |
@@ -411,6 +413,7 @@ Fertig und getestet (am 2026-11-21: 2145 Tests):
 | `web/setzungsdaten.py` | was die Situationszeichnung einer Setzung vom Kern braucht: der Punkt, J über die Tiefe, die Setzung je Schicht |
 | `web/erdbebendaten.py` | was die Ansicht eines Gebäudes im Erdbeben braucht: Gewicht und Masse jedes Geschosses, je Richtung die Kräfte, Querkräfte und Momente und was jeder Teil des Kerns am Fuss trägt; je Geschoss, warum sein Kern nicht rechnet, und je Kern sein Umriss im Grundriss |
 | `web/pfahldaten.py` | was die Bilder eines Pfahls vom Kern brauchen: die Mantelreibung je Stück, den Spitzendruck, die Legende, je Kombination die Verläufe über die Tiefe, neben dem Bettungsdruck der Erdwiderstand |
+| `web/erddruckdaten.py` | was das Bild einer Wand vom Kern braucht: je Strecke der Erddruck, der Anteil der veränderlichen Auflast und der Wasserdruck, die Resultierenden mit ihrem Angriffspunkt, der Gleitkeil aus seinen Ecken oder der Satz, warum es keinen gibt, die Legende |
 | `web/speicher.py` | Ergebnisse je Bauteil, damit nur Geändertes neu rechnet |
 | `web/dienst.py` | der Rechendienst, unabhängig vom Transportweg |
 | `web/server.py` | HTTP-Hülle darum (nur Standardbibliothek) |
@@ -436,6 +439,7 @@ Fertig und getestet (am 2026-11-21: 2145 Tests):
 | `web/js/grundbruch.js`, `gb_zeichnung.js`, `sinnbilder_grundbruch.js` | die Eingabe eines Grundbruchs, das Bild seiner Situation und seine Zeichen |
 | `web/js/setzung.js`, `sz_zeichnung.js`, `gb_skizze.js`, `sinnbilder_setzung.js` | die Eingabe einer Setzung, das Bild ihrer Situation, die Bausteine, die die Bilder des Grundbaus teilen, und ihre Zeichen |
 | `web/js/pfahl.js`, `pf_zeichnung.js`, `pf_verlauf.js`, `sinnbilder_pfahl.js` | die Eingabe eines Pfahls, das Bild seiner Situation, seine Verläufe über die Tiefe und seine Zeichen |
+| `web/js/erddruck.js`, `ed_zeichnung.js`, `sinnbilder_erddruck.js` | die Eingabe einer Wand mit den Bildern ihrer Neigungen und der Arten des Erddrucks, das Bild ihres Erddrucks mit Druckfigur, Kräften und Gleitkeil, und ihre Zeichen |
 | `web/js/erdbeben.js`, `eb_zeichnung.js`, `eb_verlauf.js`, `sinnbilder_erdbeben.js` | die Eingabe eines Gebäudes im Erdbeben, seine Ansicht je Richtung mit den Massen und Kräften, daneben der Kern je Geschoss mit Querkraft und Moment über die Höhe, und seine Zeichen |
 | `web/js/python.js`, `konsole.js`, `variablen.js`, `zeichnen.js` | die App «Python»: Code und Konsole, der Faden der Sitzung, die Variablen rechts, die Diagramme |
 
@@ -453,7 +457,7 @@ Links steht zuoberst der Name des Projekts, darunter je App ein Knopf mit
 Zeichen und Anzahl -- Materialien, Stahlbeton-Platten, Querschnittsanalyse, 2D
 und 3D Balkensysteme, Balkensysteme analytisch, Decken, Durchstanzen,
 Fachwerkmodelle, Mauerwerk,
-Grundbruch, Setzung, Pfähle, Böschungsstabilität, Erdbeben, Python -- und
+Grundbruch, Setzung, Pfähle, Böschungsstabilität, Erddruck, Erdbeben, Python -- und
 unter den Knöpfen die Liste der gewählten App, mit «+» zum Anlegen.
 
 Die Oberfläche rechnet nichts. Sie schickt die Projektbeschreibung an den Kern
@@ -995,6 +999,24 @@ eine Lamelle genügt (Buch, Kap. 9.1.8 und 9.1.9): F = (c · Δl + (G cos α −
 A sin α − U) tan φ) / (G sin α + A cos α), trocken also tan φ / tan α, mit
 Wasser bis zur Oberfläche γ' / γ_g · tan φ / tan α -- nachgewiesen wie ein
 Gleitkörper, auch im Erdbeben. Lasten, Wände und Anker hat der Hang keine.
+
+**Erddruck:** eine Wand im Schnitt, je Meter, nach SIA 261:2020, 4.3.2,
+und SIA 267:2013, gerechnet nach Coulomb wie im Buch, Kap. 9.3. Die
+Kacheln: die Wand mit Höhe H und Neigung α, das Gelände mit Neigung β und
+der Auflast, ständig und veränderlich, die Schichten vom Kopf an nach
+unten, je mit Dicke und einem Boden des Projekts, drainiert oder
+undrainiert, das Grundwasser mit der Tiefe seines Spiegels, die Art des
+Erddrucks und die Bemessung. Die Art ist ein Schalter mit Bild – aktiv,
+erhöht aktiv mit dem Anteil μ des Ruhedrucks, in Ruhe oder passiv, der
+Erdwiderstand –, dazu die Wandreibung rau oder glatt und beim aktiven
+Erddruck, was in der Zugzone gilt: mindestens 5 kN/m² oder c' = 0 bis zur
+Tiefe, wo der Rechenwert null wird.
+Rechts stehen die Bemessungswerte je Meter, beim Erddruck mit γ_G,Q = 1.35,
+beim Wasser mit γ_W = 1.20, der Erdwiderstand durch γ_M = 1.4; einen
+Nachweis führt die App nicht – der Erddruck wirkt auf ein anderes Bauteil.
+Das Bild zeigt die Schichten in der Farbe ihres Bodens, die Druckfigur je
+Strecke, die Resultierenden an ihrem Angriffspunkt und den Gleitkeil, den
+man aus- und einblenden kann; beim Ruhedruck sagt es, dass es keinen gibt.
 
 **Erdbeben:** ein Gebäude nach dem Ersatzkraftverfahren, SIA 261:2020,
 16.5.2. Oben der Standort -- Erdbebenzone, Baugrundklasse und
