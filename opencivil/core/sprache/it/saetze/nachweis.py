@@ -3379,13 +3379,13 @@ SAETZE: Dict[str, str] = {
     "Auf eine genügend ebene Sauberkeitsschicht: c_nom nach Tabelle 18.":
         "Su uno strato di magrone sufficientemente regolare: c_nom secondo la tabella 18.",
     "Auf vorbereiteten Untergrund: c_nom mindestens 50 mm.":
-        "Su terreno preparato: c_nom almeno 50 mm.",
+        "Su [Boden:sg] preparato: c_nom almeno 50 mm.",
     "Der Stab endet gerade: er braucht die ganze Verankerungslänge.":
         "La barra termina diritta: richiede l’intera [Verankerungslänge:sg].",
     "Der Stab ist am Rand nach oben gebogen: der lotrechte Schenkel zählt zur Länge.":
         "La barra è piegata verso l’alto [Rand:al]: il risvolto verticale conta nella lunghezza.",
     "Direkt gegen das Erdreich betoniert: c_nom mindestens 90 mm.":
-        "Gettato direttamente contro il terreno: c_nom almeno 90 mm.",
+        "Gettato direttamente contro [Boden:il]: c_nom almeno 90 mm.",
     (
         "Ein Endhaken von mindestens 135° mit einem Schenkel von 5·Ø, mindestens 50 mm: die "
         "Verankerungslänge darf um 15·Ø kürzer sein."):
@@ -3398,8 +3398,8 @@ SAETZE: Dict[str, str] = {
     "Sauberkeitsschicht": "Magrone",
     "Verankerungslänge eines geraden Stabs": "[Verankerungslänge:Sg] di una barra diritta",
     "aufgebogen": "piegate verso l’alto",
-    "direkt auf den Boden": "direttamente sul terreno",
+    "direkt auf den Boden": "direttamente [Boden:sul]",
     "gerade": "diritte",
     "mit Endhaken": "con uncino terminale",
-    "vorbereiteter Untergrund": "terreno preparato",
+    "vorbereiteter Untergrund": "[Boden:sg] preparato",
 }

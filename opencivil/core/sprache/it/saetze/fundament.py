@@ -45,7 +45,6 @@ SAETZE: Dict[str, str] = {
     "Beiwert der Ausmitte": "Coefficiente di [Ausmitte:sg]",
     "Beiwert der Rotation": "Coefficiente di [Verdrehung:sg]",
     "Beiwert der örtlichen Pressung": "Coefficiente di pressione localizzata",
-    "Beiwerte": "Coefficienti",
     "Belastete Fläche unter der Stütze": "Superficie caricata sotto [Stütze:il]",
     "Belastete Länge jenseits des Schnitts": "Lunghezza caricata oltre [Schnitt:il]",
     "Bewehrung gegen Risskraft": "[Bewehrung:Sg] rispetto alla forza di fessurazione",
@@ -262,7 +261,7 @@ SAETZE: Dict[str, str] = {
     "Mindestens ein Fünftel der Bewehrung quer dazu":
         "Almeno un quinto [Bewehrung:del] nell’altra direzione",
     "Mit dem Gewicht unter γ_G,inf drückt das Fundament nicht auf den Boden: Es hebt ab.":
-        "Con il peso sotto γ_G,inf, [Fundament:il] non preme sul terreno: si solleva.",
+        "Con il peso sotto γ_G,inf, [Fundament:il] non preme [Boden:sul]: si solleva.",
     (
         "Mit dem Gewicht unter γ_G,inf liegt die Resultierende nicht innerhalb der Sohle: Wie weit"
         " die Fuge klafft, lässt sich so nicht bestimmen."):
@@ -375,7 +374,7 @@ SAETZE: Dict[str, str] = {
         "[statische Höhe:Sg], la minima lungo [Nachweisschnitt:il]",
     "Steif genug für eine ebene Pressung":
         "Abbastanza rigida per una distribuzione lineare della pressione",
-    "Steifigkeit gegenüber dem Boden": "[Steifigkeit:Sg] rispetto al terreno",
+    "Steifigkeit gegenüber dem Boden": "[Steifigkeit:Sg] rispetto [Boden:al]",
     "Streifenfundament": "[Fundament:Sg] continua",
     "Teilung der Bewehrung oben": "[Teilung:Sg] [Bewehrung:del] superiore",
     "Teilung der Bewehrung unten in x": "[Teilung:Sg] [Bewehrung:del] inferiore in x",
@@ -415,7 +414,7 @@ SAETZE: Dict[str, str] = {
         (
             "Perimetro [Nachweisschnitt:del]; sui lati più lunghi di 3·d_v contano solo 1.5·d_v da"
             " ogni [Ecke:sg]"),
-    "Unten, gegen den Boden.": "Sotto, contro il terreno.",
+    "Unten, gegen den Boden.": "Sotto, contro [Boden:il].",
     "Unter der Stütze oder Wand.": "Sotto [Stütze:il] o [Wand:il].",
     "Verankerung": "[Verankerung:Sg]",
     "Verhältnis der beiden Lagen.": "Rapporto tra i due strati.",
@@ -453,7 +452,7 @@ SAETZE: Dict[str, str] = {
     "auf einer Seite": "su un solo lato",
     "d_v/2 vom Anschnitt.": "A d_v/2 dal filo.",
     "für die Steifigkeit des Fundaments gegenüber dem Boden":
-        "per [Steifigkeit:il] [Fundament:del] rispetto al terreno",
+        "per [Steifigkeit:il] [Fundament:del] rispetto [Boden:al]",
     "geneigt": "inclinati",
     "günstig, γ_G,inf": "favorevole, γ_G,inf",
     "in beiden Richtungen derselbe": "lo stesso in entrambe le direzioni",
@@ -497,4 +496,5 @@ SAETZE: Dict[str, str] = {
             "ribaltamento vanno in una combinazione secondo il tipo 1 ({stelle}): con valori "
             "secondo il tipo 2, per esempio N con 1.35·G, [Normalkraft:il] stabilizzante sarebbe "
             "troppo grande."),
+    "Raumlast": "[Raumlast:Sg]",
 }

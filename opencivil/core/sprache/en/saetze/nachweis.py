@@ -3387,7 +3387,7 @@ SAETZE: Dict[str, str] = {
     "Der Stab ist am Rand nach oben gebogen: der lotrechte Schenkel zählt zur Länge.":
         "The bar is bent up at the [Rand:sg]: the vertical leg counts towards the length.",
     "Direkt gegen das Erdreich betoniert: c_nom mindestens 90 mm.":
-        "Cast directly against the soil: c_nom at least 90 mm.",
+        "Cast directly against the [Boden:sg]: c_nom at least 90 mm.",
     (
         "Ein Endhaken von mindestens 135° mit einem Schenkel von 5·Ø, mindestens 50 mm: die "
         "Verankerungslänge darf um 15·Ø kürzer sein."):
@@ -3399,7 +3399,7 @@ SAETZE: Dict[str, str] = {
     "Sauberkeitsschicht": "Blinding layer",
     "Verankerungslänge eines geraden Stabs": "[Verankerungslänge:Sg] of a straight bar",
     "aufgebogen": "bent up",
-    "direkt auf den Boden": "directly on the soil",
+    "direkt auf den Boden": "directly on the [Boden:sg]",
     "gerade": "straight",
     "mit Endhaken": "with end hook",
     "vorbereiteter Untergrund": "prepared subgrade",
