@@ -107,12 +107,13 @@ Gebaut am 2026-12-18, siehe [[Entwicklung]]. Offen:
       und italienische SIA 267 nachsehen. Das Erdbeben nennt den Baugrund
       «sol meuble», das Lexikon das Lockergestein «roche meuble»; einer
       ist anzugleichen. «ne correspond à aucun sol» für «ist kein Boden».
-- [ ] **«Verformungsmodul» in der Steifigkeit des Pfahls:** Schicht und
-      Boden nennen E_s,k jetzt Steifemodul (SIA 267:2013, 1.2.1); die
-      Sätze in `pfahl/steifigkeit.py` («Bemessungswert des
-      Verformungsmoduls», die Federn am Kopf) sagen noch
-      Verformungsmodul. Am Seitenbild klären, welches Wort die Norm dort
-      meint, und angleichen.
+- [x] **«Verformungsmodul» in der Steifigkeit des Pfahls** (2026-12-18):
+      am Seitenbild geklärt, SIA 267:2013, 1.2.1, S. 17: E_s ist der
+      Steifemodul (meist aus dem Oedometer), E_V der Verformungsmodul
+      (Plattendruckversuch, 1.1, S. 15), M_E der Zusammendrückungsmodul.
+      Die Sätze in `pfahl/steifigkeit.py` sagen jetzt Steifemodul, in
+      allen vier Sprachen. γ_E nach 5.3.2.5 (S. 36) nennt die Norm für
+      M_E und E_V; für E_s gilt er sinngemäss – so steht es im Code.
 - [ ] **Namen ohne Anführung:** eine Schicht ohne Namen heisst im Satz
       beim Öffnen «Schicht 2», neben benannten in «…»: «die Schichten
       «Kies» und Schicht 2». Ob das genügt.

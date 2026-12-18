@@ -133,7 +133,11 @@ steht einmal da; wer seinen Reibungswinkel ändert, ändert ihn für alle.
 - **Aufgeräumt:** das Löschen eines Eintrags klebte Sätze mit `+` und
   `join`, `kern.py` baute einen als f-String und gab gewöhnlichen Text
   zurück; der Pfahl nannte E_s,k «Verformungsmodul», nach SIA 267:2013,
-  1.2.1 heisst es Steifemodul.
+  1.2.1 heisst es Steifemodul. Jetzt auch in den Sätzen
+  seiner Steifigkeit: Federn, Federn am Kopf und Bemessungswert. Die
+  Norm (1.2.1, S. 17) trennt E_s, den Steifemodul aus dem Oedometer, von
+  E_V, dem Verformungsmodul aus dem Plattendruckversuch; γ_E nach 5.3.2.5
+  nennt sie für M_E und E_V, für E_s gilt er hier sinngemäss.
 
 ---
 

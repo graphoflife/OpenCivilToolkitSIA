@@ -25107,7 +25107,7 @@ Gebetteter Stab: längs die Setzung w, quer die Verschiebung y   [Kap. 12.8, Bil
 
 Gelöst mit finiten Elementen: Knoten an jeder Grenze einer Schicht und bei t_red, dazwischen gleich
 weit, längs mit linearem, quer mit kubischem Ansatz; die abgeminderte Bettung wächst in jedem
-Element linear. Mit dem charakteristischen Verformungsmodul (SIA 267:2013, 5.3.2.8), unter einer
+Element linear. Mit dem charakteristischen Steifemodul (SIA 267:2013, 5.3.2.8), unter einer
 Probelast von 1 MN am Kopf – das System ist linear, jede Last gibt dieselbe Feder.
 
 Länge der Elemente, höchstens
@@ -25152,7 +25152,7 @@ K_MM · θ. Das Moment dreht wie H, wenn es über dem Kopf angreift; K_HM ist da
 Verformungen und Schnittkräfte je Kombination
 ---------------------------------------------
 
-Verformungsmodul der Tragsicherheit: hier führt zu wenig Steifigkeit zum Versagen   [SIA 267:2013, 5.3.2.5]
+Steifemodul der Tragsicherheit: hier führt zu wenig Steifigkeit zum Versagen   [SIA 267:2013, 5.3.2.5]
     E_{s,d} = \frac{E_{s,k}}{\gamma_E} \qquad \gamma_E = 1.5
 [*] Annahme: γ_E = 1.5 ist der kleinste Wert, den die Norm zulässt; sie verlangt ihn objektbezogen –
 nach Vorgabe, nicht nachgeschlagen.
@@ -25679,7 +25679,7 @@ Gebetteter Stab: längs die Setzung w, quer die Verschiebung y   [Kap. 12.8, Bil
 
 Gelöst mit finiten Elementen: Knoten an jeder Grenze einer Schicht und bei t_red, dazwischen gleich
 weit, längs mit linearem, quer mit kubischem Ansatz; die abgeminderte Bettung wächst in jedem
-Element linear. Mit dem charakteristischen Verformungsmodul (SIA 267:2013, 5.3.2.8), unter einer
+Element linear. Mit dem charakteristischen Steifemodul (SIA 267:2013, 5.3.2.8), unter einer
 Probelast von 1 MN am Kopf – das System ist linear, jede Last gibt dieselbe Feder.
 
 Länge der Elemente, höchstens
@@ -25724,7 +25724,7 @@ K_MM · θ. Das Moment dreht wie H, wenn es über dem Kopf angreift; K_HM ist da
 Verformungen und Schnittkräfte je Kombination
 ---------------------------------------------
 
-Verformungsmodul der Tragsicherheit: hier führt zu wenig Steifigkeit zum Versagen   [SIA 267:2013, 5.3.2.5]
+Steifemodul der Tragsicherheit: hier führt zu wenig Steifigkeit zum Versagen   [SIA 267:2013, 5.3.2.5]
     E_{s,d} = \frac{E_{s,k}}{\gamma_E} \qquad \gamma_E = 1.5
 [*] Annahme: γ_E = 1.5 ist der kleinste Wert, den die Norm zulässt; sie verlangt ihn objektbezogen –
 nach Vorgabe, nicht nachgeschlagen.
@@ -26352,7 +26352,7 @@ Gebetteter Stab: längs die Setzung w, quer die Verschiebung y   [Kap. 12.8, Bil
 
 Gelöst mit finiten Elementen: Knoten an jeder Grenze einer Schicht und bei t_red, dazwischen gleich
 weit, längs mit linearem, quer mit kubischem Ansatz; die abgeminderte Bettung wächst in jedem
-Element linear. Mit dem charakteristischen Verformungsmodul (SIA 267:2013, 5.3.2.8), unter einer
+Element linear. Mit dem charakteristischen Steifemodul (SIA 267:2013, 5.3.2.8), unter einer
 Probelast von 1 MN am Kopf – das System ist linear, jede Last gibt dieselbe Feder.
 
 Länge der Elemente, höchstens
@@ -26397,7 +26397,7 @@ K_MM · θ. Das Moment dreht wie H, wenn es über dem Kopf angreift; K_HM ist da
 Verformungen und Schnittkräfte je Kombination
 ---------------------------------------------
 
-Verformungsmodul der Tragsicherheit: hier führt zu wenig Steifigkeit zum Versagen   [SIA 267:2013, 5.3.2.5]
+Steifemodul der Tragsicherheit: hier führt zu wenig Steifigkeit zum Versagen   [SIA 267:2013, 5.3.2.5]
     E_{s,d} = \frac{E_{s,k}}{\gamma_E} \qquad \gamma_E = 1.5
 [*] Annahme: γ_E = 1.5 ist der kleinste Wert, den die Norm zulässt; sie verlangt ihn objektbezogen –
 nach Vorgabe, nicht nachgeschlagen.
@@ -30860,10 +30860,10 @@ Pfahlsteifigkeit
 
 Der Pfahl steht im Boden wie ein Stab auf Federn. Längs halten ihn die Reibung am Mantel und der
 Druck am Fuss, quer drückt er gegen den Boden neben sich. Wie stark die Federn sind, folgt aus dem
-Verformungsmodul der Schichten: am Mantel und am Fuss nach Cassan, quer nach der Norm. Die Federn am
-Kopf – wie weit er sich unter einer Last setzt, verschiebt und dreht – braucht das Modell des
-Tragwerks darüber; sie gelten mit dem charakteristischen Modul. Für die Schnittkräfte rechnet die
-Norm mit einem kleineren: in weicherem Boden weicht der Pfahl weiter aus und biegt sich stärker.
+Steifemodul der Schichten: am Mantel und am Fuss nach Cassan, quer nach der Norm. Die Federn am Kopf
+– wie weit er sich unter einer Last setzt, verschiebt und dreht – braucht das Modell des Tragwerks
+darüber; sie gelten mit dem charakteristischen Modul. Für die Schnittkräfte rechnet die Norm mit
+einem kleineren: in weicherem Boden weicht der Pfahl weiter aus und biegt sich stärker.
 
 Dehnsteifigkeit des Pfahls
     EA = E_{cm} \cdot \frac{\pi \cdot D^{2}}{4}
@@ -30901,7 +30901,7 @@ Kopplung: das Moment am eingespannten Kopf je Verschiebung   [Kap. 12.10, Bild 1
 Drehfeder, Kopf nicht verschoben: aus k_h = K_HH − K_HM² / K_MM
     K_{MM} = \frac{K_{HM}^{2}}{K_{HH} - k_h}
 
-Verformungsmodul der Tragsicherheit: hier führt zu wenig Steifigkeit zum Versagen   [SIA 267:2013, 5.3.2.5]
+Steifemodul der Tragsicherheit: hier führt zu wenig Steifigkeit zum Versagen   [SIA 267:2013, 5.3.2.5]
     E_{s,d} = \frac{E_{s,k}}{\gamma_E} \qquad \gamma_E = 1.5
 
 Dehnsteifigkeit des Pfahls

@@ -3271,7 +3271,7 @@ $$
 EA \cdot w'' = k_l \cdot w \qquad EI \cdot y'''' = -k_s \cdot D \cdot y
 $$
 
-Résolu par éléments finis : des nœuds à chaque limite de couche et à t\_red, équidistants entre eux, avec des fonctions de forme linéaires axialement et cubiques transversalement ; l’appui élastique réduit croît linéairement dans chaque élément. Avec le module de déformation caractéristique (SIA 267:2013, 5.3.2.8), sous une charge d’essai de 1 MN en tête – le système est linéaire, toute charge donne le même ressort.
+Résolu par éléments finis : des nœuds à chaque limite de couche et à t\_red, équidistants entre eux, avec des fonctions de forme linéaires axialement et cubiques transversalement ; l’appui élastique réduit croît linéairement dans chaque élément. Avec le module de rigidité caractéristique (SIA 267:2013, 5.3.2.8), sous une charge d’essai de 1 MN en tête – le système est linéaire, toute charge donne le même ressort.
 
 **Longueur des éléments, au plus**
 
@@ -3349,7 +3349,7 @@ K\_HH, K\_HM et K\_MM forment la matrice de rigidité de la tête : H = K\_HH 
 
 #### Déformations et efforts intérieurs par combinaison
 
-**Module de déformation pour la sécurité structurale : ici, une rigidité trop faible conduit à la rupture** *(SIA 267:2013, 5.3.2.5)*
+**Module de rigidité pour la sécurité structurale : ici, une rigidité trop faible conduit à la rupture** *(SIA 267:2013, 5.3.2.5)*
 
 $$
 E_{s,d} = \frac{E_{s,k}}{\gamma_E} \qquad \gamma_E = 1.5
@@ -5091,7 +5091,7 @@ $$
 
 ### Rigidité du pieu
 
-Le pieu se tient dans le sol comme une barre sur des ressorts. Axialement, il est retenu par le frottement sur le fût et la pression au pied ; transversalement, il presse contre le sol à côté de lui. La raideur des ressorts découle du module de déformation des couches : au fût et au pied selon Cassan, transversalement selon la norme. Les ressorts en tête – de combien elle tasse, se déplace et tourne sous une charge – sont nécessaires à la modélisation de la structure porteuse au-dessus ; ils valent avec le module caractéristique. Pour les efforts intérieurs, la norme utilise un module plus petit : dans un sol plus mou, le pieu s’écarte davantage et fléchit plus.
+Le pieu se tient dans le sol comme une barre sur des ressorts. Axialement, il est retenu par le frottement sur le fût et la pression au pied ; transversalement, il presse contre le sol à côté de lui. La raideur des ressorts découle du module de rigidité des couches : au fût et au pied selon Cassan, transversalement selon la norme. Les ressorts en tête – de combien elle tasse, se déplace et tourne sous une charge – sont nécessaires à la modélisation de la structure porteuse au-dessus ; ils valent avec le module caractéristique. Pour les efforts intérieurs, la norme utilise un module plus petit : dans un sol plus mou, le pieu s’écarte davantage et fléchit plus.
 
 **Rigidité axiale du pieu**
 
@@ -5165,7 +5165,7 @@ $$
 K_{MM} = \frac{K_{HM}^{2}}{K_{HH} - k_h}
 $$
 
-**Module de déformation pour la sécurité structurale : ici, une rigidité trop faible conduit à la rupture** *(SIA 267:2013, 5.3.2.5)*
+**Module de rigidité pour la sécurité structurale : ici, une rigidité trop faible conduit à la rupture** *(SIA 267:2013, 5.3.2.5)*
 
 $$
 E_{s,d} = \frac{E_{s,k}}{\gamma_E} \qquad \gamma_E = 1.5
