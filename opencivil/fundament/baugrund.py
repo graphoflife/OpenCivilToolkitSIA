@@ -17,7 +17,7 @@ from __future__ import annotations
 from opencivil.core.berechnung import Eingaben
 from opencivil.core.nachweis import VERFEHLT, Fallausgang, Vergleich
 from opencivil.core.protokoll import Protokoll, Zwischenwerte
-from opencivil.core.sprache import T
+from opencivil.core.sprache import T, normstelle
 from opencivil.fundament.bauteil import Fundamentbefund, Lastfaktor
 from opencivil.fundament.gemeinsam import Fundamentnachweis, fall_des_teils
 from opencivil.fundament.geometrie import Form
@@ -25,6 +25,9 @@ from opencivil.fundament.herleitung import kraft, meter, moment
 from opencivil.fundament.pressung import REFERENZ_STEIFIGKEIT, STARR, steifigkeit
 from opencivil.geotechnik import ausmitte
 from opencivil.querschnitt.platte import Richtung
+
+#: Wo die Beiwerte des Typs 1 stehen, mit denen das Kippen rechnet.
+REFERENZ_TYP_1 = "SIA 260:2013, Tabelle 1"
 
 
 class Kippen(Fundamentnachweis):
@@ -39,6 +42,12 @@ class Kippen(Fundamentnachweis):
     LANGNAME = T("Kippen des Fundaments")
     ART = "KF"
     FELD = "kippen"
+
+    def vorweg(self, e, p, b) -> None:
+        p.annahme(T("Die Lasten der Stütze nimmt der Nachweis, wie die Kombination sie gibt. "
+                    "Fürs Kippen gehören sie in eine Kombination nach Typ 1 ({stelle}): Mit "
+                    "Werten nach Typ 2, etwa N mit 1.35·G, wäre die haltende Normalkraft zu "
+                    "gross.", stelle=normstelle(REFERENZ_TYP_1)))
 
     def ein_teil(self, e, p, w, b, teil, vorweg) -> Fallausgang:
         s = fall_des_teils(b, teil).sohle[Lastfaktor.KIPPEN]

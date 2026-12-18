@@ -488,4 +488,13 @@ SAETZE: Dict[str, str] = {
     "γ_G,inf Kippen": "γ_G,inf ribaltamento",
     "γ_G,sup": "γ_G,sup",
     "Kippen|fundament": "Ribaltamento",
+    (
+        "Die Lasten der Stütze nimmt der Nachweis, wie die Kombination sie gibt. Fürs Kippen "
+        "gehören sie in eine Kombination nach Typ 1 ({stelle}): Mit Werten nach Typ 2, etwa N mit "
+        "1.35·G, wäre die haltende Normalkraft zu gross."):
+        (
+            "[Nachweis:Il] prende [Last:i] [Stütze:del] così come li dà la combinazione. Per il "
+            "ribaltamento vanno in una combinazione secondo il tipo 1 ({stelle}): con valori "
+            "secondo il tipo 2, per esempio N con 1.35·G, [Normalkraft:il] stabilizzante sarebbe "
+            "troppo grande."),
 }

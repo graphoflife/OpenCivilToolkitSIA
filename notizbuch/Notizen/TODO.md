@@ -16,10 +16,12 @@ Der Kern der Apps «Einzelfundamente» und «Streifenfundamente» steht,
 
 Nach Vorgabe, nicht nachgeschlagen – je prüfen, abhaken oder korrigieren:
 
-- [ ] **Kippen mit γ_G,inf = 0.90** nach SIA 260, Tabelle 1, Typ 1
-      (vorgeschlagen war 1.0). Die Lasten für Typ 1 gibt der Benutzer als
-      Kombination der Tragsicherheit ein; der Kern unterscheidet die Typen
-      nicht.
+- [x] **Kippen mit γ_G,inf = 0.90** nach SIA 260, Tabelle 1, Typ 1 –
+      geklärt am Seitenbild (2026-12-18): SIA 267:2013, 8.5.3.6 (S. 56)
+      nennt das Kippen einen Grenzzustand Typ 1; die 1.0 aus 8.5.2.4, (35),
+      gelten nur für Typ 2, Gleiten und Grundbruch. Die Lasten der Stütze
+      nimmt der Nachweis, wie die Kombination sie gibt; dass sie fürs
+      Kippen nach Typ 1 gehören, sagt seine Herleitung als Annahme.
 - [ ] **Steifigkeit beim Anzug:** als Dicke gilt das Volumen durch die
       Fläche der Sohle.
 - [ ] **Die Bewehrung wirkt über die ganze Breite,** im Biegewiderstand
@@ -28,7 +30,10 @@ Nach Vorgabe, nicht nachgeschlagen – je prüfen, abhaken oder korrigieren:
       Schnitte bis zum Rand (Figur 22d). In (60) Näherungsstufe 1 mit
       r_s = B/2 je Richtung und m_sd/m_Rd = 1; e_u = |M|/N aus den
       Momenten der Stütze (57). Beim Anzug ψ mit d an der Stütze, die
-      Schnitte weiter aussen mit der kleinsten Höhe auf dem Schnitt.
+      Schnitte weiter aussen mit der kleinsten Höhe auf dem Schnitt. Die
+      Hinweise zu ψ ≤ 0.020 (4.3.6.1.2) und zur Sicherung gegen
+      Totaleinsturz (4.3.6.1.3) bleiben: 4.3.6.1.1 (S. 60) nennt
+      Fundamente ausdrücklich (geklärt am Seitenbild, 2026-12-18).
 - [ ] **Bodenplatte bei der Vertiefung:** der Schnitt 0.5·d_v vor der
       einspringenden Ecke (Figur 24c), mit der Begrenzung der Ecken nach
       4.3.6.2.3 wie um eine grosse Stütze; r_s = 0.22·√A_E und
@@ -39,10 +44,15 @@ Nach Vorgabe, nicht nachgeschlagen – je prüfen, abhaken oder korrigieren:
       der beiden oberen Lagen. Zieht die Stütze (N < 0), rechnet der Kern
       das Abheben nicht; liegt die Resultierende der Stützenlasten allein
       ausserhalb der Sohle, sagt der Nachweis, dass er nicht führbar ist.
-- [ ] **Verankerung:** Beginn nach 5.5.3.7 2.5·d_v ausserhalb des
-      Durchstanzschnitts, höchstens am Rand als Nullpunkt des Moments –
-      gerade Stäbe genügen so bei gedrungenen Fundamenten nie. Querdruck
-      nicht angerechnet; beim Streifen 4.3.2.2 sinngemäss.
+- [ ] **Verankerung – Frage an den Benutzer: welche Endausbildung gibt
+      die App vor?** Die Lesart ist geklärt am Seitenbild (2026-12-18):
+      nach 5.5.3.7 (S. 90) ist die Verankerung 2.5·d_v ausserhalb des
+      Durchstanzschnitts vollständig, spätestens ab dem Nullpunkt des
+      Moments, beim Fundament dem Rand; dazu 5.5.3.5 (Figur 42): freie
+      Plattenränder mit aufgebogener Längsbewehrung oder Bügeln
+      umschliessen. Gerade Stäbe genügen so bei gedrungenen Fundamenten
+      nie; der Nachweis bleibt so. Nach Vorgabe: Querdruck nicht
+      angerechnet; beim Streifen 4.3.2.2 sinngemäss.
 - [ ] **Örtliche Pressung** (32) ohne die Momente der Stütze; die runde
       Stütze mit dem Kreis.
 - [ ] **Überdeckung:** die grössere aus dem Minimum auf dem Boden
