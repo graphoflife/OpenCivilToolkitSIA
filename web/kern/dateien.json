@@ -743,7 +743,7 @@
     "opencivil/web/pfahldaten.py": "cfbe648a319e",
     "opencivil/web/seitensprache.py": "b68de66a1708",
     "opencivil/web/server.py": "cdae3e3af55b",
-    "opencivil/web/setzungsdaten.py": "e050b540bd9d",
+    "opencivil/web/setzungsdaten.py": "936cba03d80e",
     "opencivil/web/speicher.py": "72df7812c52a",
     "opencivil/web/systemkatalog.py": "73bd0b06bdcd",
     "opencivil/web/uebersetzt.py": "24187cc05d8c",

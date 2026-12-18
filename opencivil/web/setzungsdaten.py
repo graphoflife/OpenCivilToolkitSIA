@@ -24,6 +24,7 @@ from typing import Any, Dict, List, Optional
 
 from opencivil.core.einheiten import EINHEITSLOS, MM, MN_PRO_M2, M, Groesse
 from opencivil.core.latex import Mathe
+from opencivil.core.nachweis import Stand
 from opencivil.core.rechenwerk import Loesung
 from opencivil.core.sprache import T
 from opencivil.geotechnik import setzung
@@ -90,11 +91,15 @@ def _legende(fundament: setzung.Setzungsfundament, befund: setzung.Setzungsbefun
                         "Bild 8.15).", x=Mathe(masszahl(x, M, 2)), L=Mathe("L"),
                         y=Mathe(masszahl(y, M, 2)), B=Mathe("B")))
     teile = " + ".join(Groesse.aus_si(t, MM).formatiert(1) for t in (befund.s_W, befund.s_E))
+    # Ohne Pressung gibt es keinen Nachweis: die Legende sagt es wie die
+    # Zusammenfassung, statt «0 mm ≤ s_zul – erfüllt» (bis 2026-12-18).
+    vergleich = (zeile(gefunden.hinweis) if gefunden.stand is Stand.OHNE else
+                 zeile(*urteil(rf"s = s_W + s_E = {teile} = {masszahl(befund.s, MM, 1)}", r"\le",
+                               f"s_{{zul}} = {masszahl(s_zul, MM, 1)}", gefunden.erfuellt,
+                               gefunden.gradtext(latex=True))))
     return [
         punkt,
-        zeile(*urteil(rf"s = s_W + s_E = {teile} = {masszahl(befund.s, MM, 1)}", r"\le",
-                      f"s_{{zul}} = {masszahl(s_zul, MM, 1)}", gefunden.erfuellt,
-                      gefunden.gradtext(latex=True))),
+        vergleich,
         zeile(T("Die Linie zeigt {J} über die Tiefe: {formel}. Am Fuss der untersten Schicht "
                 "noch {J_fuss}; darunter gilt der Baugrund als unzusammendrückbar.", J=Mathe("J"),
                 formel=Mathe(r"\Delta\sigma'_z = J \cdot q"),
