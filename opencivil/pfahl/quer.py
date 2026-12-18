@@ -108,7 +108,7 @@ class AeussererQuerwiderstand(Nachweis):
                                        T("Erfüllungsgrad Bettungskraft"), endung="bettung")
         namen = ["D", "L", "t_K", "t_w", "gamma_w", "eta_i", "eta_tr"]
         for i, s in enumerate(pfahl.schichten, start=1):
-            namen += [f"d_{i}", f"gamma_{i}"] + (
+            namen += [f"d_{i}", f"gamma_{i}", f"gamma_g_{i}"] + (
                 [f"phi_k_{i}", f"c_k_{i}"] if s.drainiert else [f"s_u_{i}"])
         super().__init__(basis, ausgaben=[*self.d_quer.values(), *self.d_bettung.values()],
                          bezuege=[Eingabebezug(n, pfahl.id_von(n)) for n in namen]

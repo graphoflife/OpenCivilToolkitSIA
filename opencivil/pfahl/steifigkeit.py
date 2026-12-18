@@ -64,7 +64,8 @@ from opencivil.core.sprache import T, beschriftung
 from opencivil.core.wert import Wert
 from opencivil.pfahl import bettung, buch
 from opencivil.pfahl.bettung import Strecke
-from opencivil.pfahl.boden import Mantel, grenzen
+from opencivil.geotechnik.profil import grenzen
+from opencivil.pfahl.boden import Mantel
 from opencivil.pfahl.pfahl import Kombination, Kopf, Pfahl, Tragglied
 
 #: Der Widerstandsbeiwert des Verformungsmoduls, wo eine zu kleine

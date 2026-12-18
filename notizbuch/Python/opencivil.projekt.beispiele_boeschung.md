@@ -1,5 +1,5 @@
 ---
-erzeugt: fc2892b938ef
+erzeugt: e4f44819ac4b
 art: modul
 tags: [modul]
 ---
@@ -71,9 +71,14 @@ Die andere im Erdbeben, wie oben Z2, C, II: α = 18°, die Gleitfläche
 2.5 m tief, das Wasser 1.5 m unter dem Gelände, φ'_k = 32°,
 c'_k = 5 kPa; ohne Erdbeben F = 1.51, im Erdbeben 1.19.
 
+Jede Schicht und jeder Hang wählt seinen Boden; der Hang einer
+gezeichneten Böschung, der dort nicht rechnet, das Lockergestein. Die
+Namen der Böden kommen in der Sprache der Seite.
+
 
 ## Braucht
 
+- [[opencivil.core.sprache]]
 - [[opencivil.geotechnik.verhalten]]
 - [[opencivil.projekt.projekt]]
 

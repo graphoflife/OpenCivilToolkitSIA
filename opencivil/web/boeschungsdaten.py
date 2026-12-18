@@ -32,7 +32,7 @@ from opencivil.boeschung.halt import Haltekraft
 from opencivil.boeschung.isolinien import isolinien, stufen
 from opencivil.boeschung.lamellen import Gleitkoerper
 from opencivil.boeschung.modell import (
-    WANDWERTE, WERTE, Boeschung, Boeschungsart, Gleitkreis, Last, Lastart, Wandwiderstand,
+    WANDWERTE, Boeschung, Boeschungsart, Gleitkreis, Last, Lastart, Wandwiderstand,
 )
 from opencivil.boeschung.suche import beschreibung
 from opencivil.boeschung.unendlich import Hangbefund, Hangwasser
@@ -43,7 +43,6 @@ from opencivil.core.nachweis import NachweisUrteil
 from opencivil.core.rechenwerk import Loesung
 from opencivil.core.sprache import T, verbunden
 from opencivil.core.wahl import stellungen
-from opencivil.geotechnik.verhalten import Verhalten
 from opencivil.projekt import Aufbau
 from opencivil.projekt.boeschung import TEILE
 
@@ -267,9 +266,8 @@ def _unten(b: Boeschung) -> float:
 
 def katalog() -> Dict[str, Any]:
     """
-    Die Teile mit Vorsilbe, Namen und Form (``TEILE``), welche Werte ein Boden
-    je Verhalten liest -- die Felder einer Schicht in der Seitenleiste --,
-    welche Verfahren es für einen Kreis gibt -- ein Polygon rechnet nach
+    Die Teile mit Vorsilbe, Namen und Form (``TEILE``), welche Verfahren es
+    für einen Kreis gibt -- ein Polygon rechnet nach
     Janbu --, die Stellungen der Schalter einer Last und einer Wand,
     welche Werte eine Wand je Widerstand liest, die Stellungen der
     Schalter des Erdbebens: ob mit Erdbeben, und q_a -- Zone, Baugrund und
@@ -277,7 +275,6 @@ def katalog() -> Dict[str, Any]:
     einer Böschung und ob Wasser im Hang strömt.
     """
     return {"teile": [art.als_dict() for art in TEILE],
-            "boden": {v.value: list(WERTE[v]) for v in Verhalten},
             "verfahren": stellungen(KREISVERFAHREN, bild="bo-verfahren"),
             "lastarten": stellungen(Lastart),
             "wandwiderstaende": stellungen(Wandwiderstand),

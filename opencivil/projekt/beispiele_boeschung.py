@@ -11,6 +11,7 @@ einer eigenen Datei wie die Wände aus Mauerwerk
 
 from __future__ import annotations
 
+from opencivil.core.sprache import T
 from opencivil.geotechnik.verhalten import Verhalten
 from opencivil.projekt.projekt import Projekt
 
@@ -64,23 +65,37 @@ def boeschungen(p: Projekt) -> None:
     Die andere im Erdbeben, wie oben Z2, C, II: α = 18°, die Gleitfläche
     2.5 m tief, das Wasser 1.5 m unter dem Gelände, φ'_k = 32°,
     c'_k = 5 kPa; ohne Erdbeben F = 1.51, im Erdbeben 1.19.
+
+    Jede Schicht und jeder Hang wählt seinen Boden; der Hang einer
+    gezeichneten Böschung, der dort nicht rechnet, das Lockergestein. Die
+    Namen der Böden kommen in der Sprache der Seite.
     """
+    boden = {name: p.eigener_boden(name=name, **werte).kennung for name, werte in (
+        (T("Sand, siltig"), dict(gamma=19.0, gamma_g=20.0, phi_k=32.0, c_k=5.0)),
+        (T("Ton"), dict(gamma=19.0, gamma_g=19.5, s_u=40.0)),
+        (T("Ton, gesättigt"), dict(gamma=19.0, gamma_g=20.0, phi_k=21.0, c_k=8.0)),
+        (T("Sand"), dict(gamma=19.0, gamma_g=20.0, phi_k=30.0, c_k=2.0)),
+        (T("Ufersand"), dict(gamma=19.0, gamma_g=20.0, phi_k=32.0, c_k=4.0)),
+        (T("Hanglehm"), dict(gamma=20.0, gamma_g=21.0, phi_k=32.0, c_k=8.0)),
+        (T("Sand, gesättigt"), dict(gamma=21.0, gamma_g=21.0, phi_k=30.0, c_k=0.0)),
+        (T("Gehängelehm"), dict(gamma=20.0, gamma_g=21.0, phi_k=32.0, c_k=5.0)),
+    )}
     b = p.boeschung("Hang")
     b.beschreibung = "Ein Hang 1 : 2 über einer Tonschicht, das Grundwasser auf der Höhe des Fusses."
-    b.schicht([(0, 10), (10, 10), (20, 5), (30, 5)], gamma=19.0, gamma_g=20.0, phi_k=32.0, c_k=5.0)
-    b.schicht([(0, 4), (30, 2)], gamma=19.0, gamma_g=19.5, verhalten=Verhalten.UNDRAINIERT, s_u=40.0)
+    b.schicht([(0, 10), (10, 10), (20, 5), (30, 5)], boden=boden["Sand, siltig"])
+    b.schicht([(0, 4), (30, 2)], boden=boden["Ton"], verhalten=Verhalten.UNDRAINIERT)
     b.grundwasserspiegel([(0, 6), (15, 5), (20, 5), (30, 5)])
     b.gleitkreis((16, 15), r=12.5)
     b.gleitpolygon([(5, 11), (8, 3.25), (20, 2.45), (27, 6)])
     b.suchraster([(10, 12), (24, 20)], r_min=6.0, r_max=16.0)
     b = p.boeschung("Beispiel 17.12", verfahren="fellenius")
     b.beschreibung = "Der Hang aus Beispiel 17.12 des Buchs von Lang, Huder, Amann und Puzrin, nach Fellenius."
-    b.schicht([(-5, 0), (0, 0), (8, 5), (20, 5)], gamma=19.0, gamma_g=20.0, phi_k=21.0, c_k=8.0)
+    b.schicht([(-5, 0), (0, 0), (8, 5), (20, 5)], boden=boden["Ton, gesättigt"])
     b.gleitkreis((4, 7), r=8.07)
     b.suchraster([(0, 6), (10, 14)], polygon=False)
     b = p.boeschung("Baugrube")
     b.beschreibung = "Eine Baugrube, 6 m tief, mit einer Wand und einer Lage Anker."
-    b.schicht([(-20, 0), (0, 0), (0, -6), (15, -6)], gamma=19.0, gamma_g=20.0, phi_k=30.0, c_k=2.0)
+    b.schicht([(-20, 0), (0, 0), (0, -6), (15, -6)], boden=boden["Sand"])
     b.last((-12, 0), (-2, 0), q=10.0)
     b.wand((0, 0), (0, -10))
     b.vorgespannter_anker((0, -2), (-15, -6), P_0=300.0, abstand=2.5, l_v=5.0)
@@ -88,23 +103,21 @@ def boeschungen(p: Projekt) -> None:
     b.suchraster([(-6, -1), (6, 9)], r_min=6.0, r_max=16.0, polygon=False)
     b = p.boeschung("Ufer")
     b.beschreibung = "Ein Ufer 1 : 3, der See rasch von 7 m auf 1 m abgesenkt."
-    b.schicht([(-10, 8), (0, 8), (24, 0), (36, 0)], gamma=19.0, gamma_g=20.0, phi_k=32.0, c_k=4.0)
+    b.schicht([(-10, 8), (0, 8), (24, 0), (36, 0)], boden=boden["Ufersand"])
     b.grundwasserspiegel([(-10, 7), (36, 7)])
     b.absenkungsspiegel([(-10, 1), (36, 1)])
     b.gleitkreis((12, 22), r=21.0)
     b = p.boeschung("Hang im Erdbeben", verfahren="fellenius", erdbeben="mit", zone="Z2", baugrund="C",
                     bauwerksklasse="II")
     b.beschreibung = "Ein Hang 1 : 1.5 im Erdbeben, mit Verkehr auf der Krone."
-    b.schicht([(-15, 10), (0, 10), (15, 0), (30, 0)], gamma=20.0, gamma_g=21.0, phi_k=32.0, c_k=8.0)
+    b.schicht([(-15, 10), (0, 10), (15, 0), (30, 0)], boden=boden["Hanglehm"])
     b.last((-10, 10), (-2, 10), q=10.0)
     b.gleitkreis((8, 18), r=18.0)
     b.gleitpolygon([(-6, 10), (-1, 3), (12, -0.5), (17, 0)])
     b = p.boeschung("Hang ohne Ende")
     b.beschreibung = ("Die unendlich lange Böschung aus Kap. 9.1.8 des Buchs, das Wasser hangparallel bis zur "
                       "Oberfläche.")
-    b.unendlich_lang(alpha=20.0, t=3.0, gamma=21.0, gamma_g=21.0, phi_k=30.0, c_k=0.0, grundwasser="hangparallel",
-                     t_w=0.0)
+    b.unendlich_lang(alpha=20.0, t=3.0, boden=boden["Sand, gesättigt"], grundwasser="hangparallel", t_w=0.0)
     b = p.boeschung("Hang ohne Ende im Erdbeben", erdbeben="mit", zone="Z2", baugrund="C", bauwerksklasse="II")
     b.beschreibung = "Eine unendlich lange Böschung im Erdbeben, das Wasser hangparallel 1.5 m unter dem Gelände."
-    b.unendlich_lang(alpha=18.0, t=2.5, gamma=20.0, gamma_g=21.0, phi_k=32.0, c_k=5.0, grundwasser="hangparallel",
-                     t_w=1.5)
+    b.unendlich_lang(alpha=18.0, t=2.5, boden=boden["Gehängelehm"], grundwasser="hangparallel", t_w=1.5)

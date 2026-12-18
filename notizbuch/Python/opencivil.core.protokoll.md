@@ -1,5 +1,5 @@
 ---
-erzeugt: 44a2c1f90409
+erzeugt: fefd69499f2a
 art: modul
 tags: [modul]
 ---
@@ -656,6 +656,7 @@ so von selbst übersetzt an. Der deutsche bleibt erreichbar
 - [[opencivil.erddruck.herleitung]]
 - [[opencivil.fachwerkmodell.herleitung]]
 - [[opencivil.fachwerkmodell.werk]]
+- [[opencivil.geotechnik.boden]]
 - [[opencivil.geotechnik.fundament]]
 - [[opencivil.geotechnik.gleiten]]
 - [[opencivil.geotechnik.grundbruch]]

@@ -1,5 +1,5 @@
 ---
-erzeugt: 1d7213fe8f94
+erzeugt: a209ccb1a1ba
 art: modul
 tags: [modul]
 ---
@@ -68,6 +68,7 @@ class Baustoffart(Wahl)
 - `PROFILBLECH = 'profilblech'`
 - `FLUESSIGKEIT = 'fluessigkeit'`
 - `MAUERWERK = 'mauerwerk'`
+- `BODEN = 'boden'`
 
 #### Baustoffart.beschriftung
 
@@ -100,6 +101,11 @@ Eingabe, deren Zahlenwert aus der Sortenvorlage kommt.
 - `festwert: Optional[Groesse] = None` – Normvorgabe, die nicht aus der Sortentabelle kommt (z.B. gamma_c).
 - `begruendung: str = ''`
 - `name: str = ''` – Name der Formel im Notizbuch, wo die Beschreibung nicht taugt – siehe `GleichungBlock.name`.
+- `ueber: Optional[float] = 0.0`
+- `ab: Optional[float] = None`
+- `unter: Optional[float] = None` – Wo eine Zahl fuer ihn liegen muss ([[opencivil.material.basis#KennwertVorlage.bereich|bereich]]): ohne Angabe ueber null. Ein Boden darf keine Kohaesion haben und keine undrainierte Scherfestigkeit, c'_k = 0 und s_u,k = 0; sein Reibungswinkel liegt unter 90° ([[opencivil.material.boden]]). Seit 2026-12-18; bis dahin galt fuer jeden Kennwert «ueber null».
+- `bis_kennwert: Optional[str] = None` – Ein Kennwert desselben Materials, den dieser nicht uebersteigen darf – die feuchte Raumlast eines Bodens nicht die gesaettigte. Die Regel steht einmal, beim kleineren, wie [[opencivil.core.bereich#Bereich|bis_feld]] bei einem Feld; gefragt wird sie mit den Zahlen, die gelten ([[opencivil.projekt.eintraege#MaterialEintrag.regeln|regeln]]).
+- `heisst: str = ''` – Wie er in einer Meldung heisst, wo die Beschreibung dafuer zu lang ist: «Raumlast γ» – leer: die Beschreibung.
 
 #### KennwertVorlage.ist_berechnet
 
@@ -115,12 +121,12 @@ def ist_berechnet(self) -> bool
 def bereich(self) -> Bereich
 ```
 
-Wo eine Zahl fuer ihn liegen muss: ueber null. Festigkeiten, Moduln,
-Dehnungen, Teilsicherheitsbeiwerte sind ihrer Natur nach positiv;
-eine Null oder ein negativer Wert liefert keine falsche Zahl, sondern
-gar keine – gamma_c = 0 endete in einem ZeroDivisionError, ein
-negatives f_ck in einer komplexen Wurzel. Beides kam als
-Absturzmeldung beim Benutzer an.
+Wo eine Zahl fuer ihn liegen muss: ohne eigene Grenzen ueber null.
+Festigkeiten, Moduln, Dehnungen, Teilsicherheitsbeiwerte sind ihrer
+Natur nach positiv; eine Null oder ein negativer Wert liefert keine
+falsche Zahl, sondern gar keine – gamma_c = 0 endete in einem
+ZeroDivisionError, ein negatives f_ck in einer komplexen Wurzel.
+Beides kam als Absturzmeldung beim Benutzer an.
 
 Gefragt vor dem Rechnen und am Feld
 ([[opencivil.projekt.eintraege#MaterialEintrag.regeln|regeln]]); bis zu
@@ -313,12 +319,15 @@ jede Art diesen Rahmen selbst.
 - [[opencivil.decke.werk]]
 - [[opencivil.durchstanzen.stelle]]
 - [[opencivil.erdbeben.ersatzkraft]]
+- [[opencivil.geotechnik.boden]]
 - [[opencivil.geotechnik.fundament]]
+- [[opencivil.geotechnik.setzung]]
 - [[opencivil.geotechnik.wasser]]
 - [[opencivil.material.arten]]
 - [[opencivil.material.baustahl]]
 - [[opencivil.material.beton]]
 - [[opencivil.material.betonstahl]]
+- [[opencivil.material.boden]]
 - [[opencivil.material.fluessigkeit]]
 - [[opencivil.material.holz]]
 - [[opencivil.material.mauerwerk]]
@@ -338,6 +347,7 @@ jede Art diesen Rahmen selbst.
 - [[opencivil.nachweis.spannungsbegrenzung]]
 - [[opencivil.nachweis.spannungsgrenzen]]
 - [[opencivil.nachweis.stabgrenzen]]
+- [[opencivil.pfahl.boden]]
 - [[opencivil.pfahl.hilfe]]
 - [[opencivil.pfahl.pfahl]]
 - [[opencivil.projekt.aufbau.balkensystem]]

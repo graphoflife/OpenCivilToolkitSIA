@@ -78,6 +78,9 @@ WOERTER: Dict[str, Wort] = {
         unsicher=(
                      "SIA-266-Titel «Construction en maçonnerie» nur im Suchauszug (CRB; PDF nicht"
                      " geöffnet).")),
+    "Boden": Wort(
+        "sol", "sols", "m",
+        quelle="SIA 267:2013, 1.1, S. 9 («Boden»: sol, terreno sciolto, soil, ground)"),
 
     # Nachgeschlagen in öffentlichen Quellen (Schritt 6.8); die Seite «Lexikon» zeigt sie.
     "Wand": Wort(
@@ -1059,6 +1062,12 @@ WOERTER: Dict[str, Wort] = {
         "terrain de fondation", "terrains de fondation", "m",
         quelle="https://www.bafu.admin.ch/fr/nouvelles-constructions",
         unsicher="geo.admin sagt «sol de fondation»"),
+    "Lockergestein": Wort(
+        "roche meuble", "roches meubles", "f",
+        quelle=("SIA 267:2013, 1.1, S. 9 (in der Erklärung von «Boden») und SIA 261:2020, "
+                "16.2.2, Tabelle 24; ohne Übersetzung dort"),
+        unsicher=("nicht nachgeschlagen, aus dem Fachgebrauch (BAFU/OFEV, swisstopo «roches "
+                  "meubles»)")),
     "Baugrundklasse": Wort(
         "classe de sol de fondation", "classes de sol de fondation", "f",
         quelle=(

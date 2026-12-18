@@ -261,4 +261,15 @@ SAETZE: Dict[str, str] = {
             "Par défaut, non vérifié dans [Norm:le] : [Norm:le] ne donne pas de [Dehnung:sg] "
             "limite. Comme pour [Baustahl:le], la ligne s’arrête à {duktilitaet:g} fois "
             "[Fliessdehnung:le]."),
+    "Lockergestein": "[Lockergestein:Sg]",
+    "Raumlast unter dem Grundwasser, gesättigt": "[Raumlast:Sg] sous [Grundwasser:le], saturée",
+    "Raumlast über dem Grundwasser, feucht": "[Raumlast:Sg] au-dessus de [Grundwasser:le], humide",
+    "Steifemodul E_s,k": "Module de [Steifigkeit:sg] E_s,k",
+    "Steifemodul, charakteristisch": "Module de [Steifigkeit:sg], caractéristique",
+    "Zusammendrückungsmodul M'_E": "Module de compressibilité M'_E",
+    "Zusammendrückungsmodul M_E": "Module de compressibilité M_E",
+    "Zusammendrückungsmodul, Erstbelastung": "Module de compressibilité, premier chargement",
+    "Zusammendrückungsmodul, Wiederbelastung": "Module de compressibilité, rechargement",
+    "Kennwerte nach Vorgabe, nicht nachgeschlagen":
+        "[Kennwert:Pl] par défaut, non vérifiées dans [Norm:le]",
 }

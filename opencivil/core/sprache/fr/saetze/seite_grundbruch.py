@@ -40,7 +40,7 @@ SAETZE: Dict[str, str] = {
             "[Raumlast:sg], pour l’eau 10 kN/m³"),
     "gleitet das Fundament im Boden: T_Rd = b · L · s_u,d / γ_R, Gl. (32) – ohne Sohlreibung":
         (
-            "[Fundament:le] glisse dans le sol : T_Rd = b · L · s_u,d / γ_R, éq. (32) – sans "
+            "[Fundament:le] glisse dans [Boden:le] : T_Rd = b · L · s_u,d / γ_R, éq. (32) – sans "
             "frottement à la base"),
     "in der Sohle, zur Seite, auf der das Gelände abfällt":
         "dans [Fundamentsohle:le], vers le côté où le terrain descend",
@@ -81,10 +81,19 @@ SAETZE: Dict[str, str] = {
             "calcule pas [Ausmitte:de] : pour [Last:un] excentrée, saisir les dimensions "
             "effectives b − 2e et L − 2e (chap. 9.2.11 ; SIA 267:2013, figure 4)"),
     (
-        "eine Raumlast über und unter dem Wasser; das Buch nimmt unter ihm die gesättigte (Kap. "
-        "1.4), mit der feuchten wird γ' etwas kleiner, auf der sicheren Seite"):
+        "die Raumlasten des Bodens über und unter dem Grundwasser; unter ihm zählt die gesättigte "
+        "(Kap. 1.4)"):
         (
-            "une seule [Raumlast:sg] au-dessus et au-dessous de l’eau ; le livre prend en dessous "
-            "la saturée (chap. 1.4), avec l’humide γ' devient un peu plus petit, du côté de la "
-            "sécurité"),
+            "[Raumlast:les] [Boden:du] au-dessus et au-dessous de [Grundwasser:le] ; en dessous, "
+            "c’est la saturée qui compte (chap. 1.4)"),
+    "Der Boden unter dem Fundament – seine Raumlasten und seine Festigkeit gelten hier":
+        (
+            "[Boden:Le] sous [Fundament:le] – ses [Raumlast:pl] et sa [Scherfestigkeit:sg] valent "
+            "ici"),
+    (
+        "ein Boden aus den Materialien: seine Raumlasten und seine Festigkeit gelten unter dem "
+        "Fundament"):
+        (
+            "[Boden:un] choisi parmi [Material:les] : ses [Raumlast:pl] et sa [Scherfestigkeit:sg]"
+            " valent sous [Fundament:le]"),
 }

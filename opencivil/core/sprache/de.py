@@ -35,6 +35,7 @@ WOERTER: Dict[str, Wort] = {
     "Profilblechstahl": Wort("Profilblechstahl", "Profilblechstähle", "m"),
     "Flüssigkeit": Wort("Flüssigkeit", "Flüssigkeiten", "f"),
     "Mauerwerk": Wort("Mauerwerk", "Mauerwerke", "n"),
+    "Boden": Wort("Boden", "Böden", "m"),
 
     # Nachgeschlagen in öffentlichen Quellen (Schritt 6.8); die Seite «Lexikon» zeigt sie.
     "Wand": Wort("Wand", "Wände", "f"),
@@ -241,6 +242,7 @@ WOERTER: Dict[str, Wort] = {
     "Grundwasser": Wort("Grundwasser", "Grundwässer", "n"),
     "Grundwasserspiegel": Wort("Grundwasserspiegel", "Grundwasserspiegel", "m"),
     "Baugrund": Wort("Baugrund", "Baugründe", "m"),
+    "Lockergestein": Wort("Lockergestein", "Lockergesteine", "n"),
     "Baugrundklasse": Wort("Baugrundklasse", "Baugrundklassen", "f"),
     "Erdbebenzone": Wort("Erdbebenzone", "Erdbebenzonen", "f"),
     "Bauwerksklasse": Wort("Bauwerksklasse", "Bauwerksklassen", "f"),

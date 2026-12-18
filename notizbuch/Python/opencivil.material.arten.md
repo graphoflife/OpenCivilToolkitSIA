@@ -1,5 +1,5 @@
 ---
-erzeugt: 5de599431560
+erzeugt: c2f048616820
 art: modul
 tags: [modul]
 ---
@@ -58,15 +58,15 @@ class Materialart
 - `sorten: Mapping[str, Sorte]`
 - `vorlagen: Tuple[KennwertVorlage, ...]`
 - `anlegen: Tuple[str, ...]` – Die Sorten in der Folge, in der das Fenster «Neues Material» sie anbietet.
-- `kennung: str` – Womit die Kennung beginnt: b1, s1, st1, sp1, h1, pb1, fl1, mw1.
-- `eigene: str` – Womit der Name eines eigenen Materials beginnt: BE1, S1, ST1 (Benutzer, 2026-10-16), SP1 beim Spannstahl, H1 beim Holz, PB1 beim Profilblechstahl, FL1 bei einer Fluessigkeit, MW1 beim Mauerwerk.
+- `kennung: str` – Womit die Kennung beginnt: b1, s1, st1, sp1, h1, pb1, fl1, mw1, bo1.
+- `eigene: str` – Womit der Name eines eigenen Materials beginnt: BE1, S1, ST1 (Benutzer, 2026-10-16), SP1 beim Spannstahl, H1 beim Holz, PB1 beim Profilblechstahl, FL1 bei einer Fluessigkeit, MW1 beim Mauerwerk, BO1 bei einem Boden.
 - `grundlage: str` – Worauf die Kennwerte einer Normsorte stehen – so steht es in der Oberflaeche.
 - `grundlagen: Mapping[str, str] = field(default_factory=dict)` – Je Sorte, deren Kennwerte anderswo stehen, worauf – beim Betonstahl der «Stahl II» aus SIA 269/2:2011 ([[opencivil.material.betonstahl#Konstanten|STAHL_II]]).
 - `erzeugnisse: Mapping[str, Tuple[Erzeugnis, ...]] = field(default_factory=dict)` – Je Sorte, in welchen Erzeugnissen es sie gibt – beim Spannstahl Draehte, Litzen und Staebe nach Tabelle 7; die anderen Arten haben keine Liste.
 - `erzeugnisquelle: str = ''` – Wo die Erzeugnisse stehen.
 - `namen: Mapping[str, str] = field(default_factory=dict)` – Je Sorte, deren Name ein Wort ist, wie sie heisst – als Satz, in jeder Sprache seiner ([[opencivil.material.arten#Materialart.sortenname|sortenname]]). Eine Sorte wie C30/37 heisst ueberall gleich und steht nicht hier.
 - `rollen: Rollen = Rollen()` – Welcher Kennwert welche Rolle spielt.
-- `aus_norm: bool = True` – Ob die festen Sorten dieser Art in einer Norm stehen: dann heissen sie in der Oberflaeche «Normsorte nach SIA», mit der Marke «SIA». Das Wasser steht in keiner ([[opencivil.material.fluessigkeit]]) – es bleibt, wie es ist, ist aber keine Normsorte.
+- `aus_norm: bool = True` – Ob die festen Sorten dieser Art in einer Norm stehen: dann heissen sie in der Oberflaeche «Normsorte nach SIA», mit der Marke «SIA». Das Wasser steht in keiner ([[opencivil.material.fluessigkeit]]), das Lockergestein auch nicht ([[opencivil.material.boden]]) – sie bleiben, wie sie sind, sind aber keine Normsorten.
 
 #### Materialart.bauen
 
@@ -219,6 +219,7 @@ bekommt den Satz fertig, an jedem Feld, das ein Material nimmt
 - [[opencivil.material.baustahl]]
 - [[opencivil.material.beton]]
 - [[opencivil.material.betonstahl]]
+- [[opencivil.material.boden]]
 - [[opencivil.material.fluessigkeit]]
 - [[opencivil.material.holz]]
 - [[opencivil.material.mauerwerk]]

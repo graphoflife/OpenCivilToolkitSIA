@@ -1,5 +1,5 @@
 ---
-erzeugt: 4d15b76f2cd9
+erzeugt: bf62d9d8ebf9
 art: lexikon
 tags: [lexikon]
 ---
@@ -17,7 +17,7 @@ heisst darum: unsicher – die Quellen sind sich nicht einig, der Begriff
 stand nur in den Auszügen einer Suche, oder er ist nicht nachgeschlagen,
 sondern aus dem Fachgebrauch gewählt. Warum, steht unter der Tafel.
 
-250 Begriffe.
+252 Begriffe.
 
 | Deutsch | English | Français | Italiano |
 |---|---|---|---|
@@ -59,6 +59,7 @@ sondern aus dem Fachgebrauch gewählt. Warum, steht unter der Tafel.
 | die Biegung · die Biegungen | bending ? | la flexion · les flexion ? | la flessione · le flessione ? |
 | das Blech · die Bleche | plate · plates ? | la tôle · les tôles | la lamiera · le lamiere |
 | die Blechverbunddecke · die Blechverbunddecken | composite slab · composite slabs ? | la dalle mixte · les dalles mixtes | la soletta mista · le solette miste ? |
+| der Boden · die Böden | soil · soils ? | le sol · les sols | il terreno sciolto · i terreni sciolti ? |
 | der Bohrpfahl · die Bohrpfähle | bored pile · bored piles ? | le pieu foré · les pieux forés ? | il palo trivellato · i pali trivellati ? |
 | die Böschung · die Böschungen | slope · slopes ? | le talus · les talus ? | la scarpata · le scarpate ? |
 | der Brand · die Brände | fire · fires ? | l’incendie · les incendies ? | l’incendio · gli incendi ? |
@@ -160,6 +161,7 @@ sondern aus dem Fachgebrauch gewählt. Warum, steht unter der Tafel.
 | die Lastkombination · die Lastkombinationen | load combination · load combinations ? | la combinaison de charges · les combinaisons de charges ? | la combinazione di carico · le combinazioni di carico ? |
 | die Linienlast · die Linienlasten | line load · line loads ? | la charge linéique · les charges linéiques ? | il carico lineare · i carichi lineari ? |
 | die Litze · die Litzen | strand · strands ? | le toron · les torons ? | il trefolo · i trefoli ? |
+| das Lockergestein · die Lockergesteine | unconsolidated rock · unconsolidated rocks ? | la roche meuble · les roches meubles ? | la roccia sciolta · le rocce sciolte ? |
 | die Mantelreibung · die Mantelreibungen | shaft friction ? | le frottement latéral · les frottements latéraux ? | l’attrito laterale · gli attriti laterali ? |
 | das Material · die Materialien | material · materials | le matériau · les matériaux | il materiale · i materiali |
 | der Mauerstein · die Mauersteine | masonry unit · masonry units ? | l’élément de maçonnerie · les éléments de maçonnerie ? | l’elemento per muratura · gli elementi per muratura ? |
@@ -355,6 +357,8 @@ sondern aus dem Fachgebrauch gewählt. Warum, steht unter der Tafel.
 - **Blech**, English: nicht nachgeschlagen, aus dem Fachgebrauch; Wikidata «sheet metal»; im Stahlbau dicke Bleche «plate», dünne «sheet»
 - **Blechverbunddecke**, English: nicht nachgeschlagen, aus dem Fachgebrauch
 - **Blechverbunddecke**, Italiano: nur aus Auszügen einer Suche belegt; auch «solaio composto» (m) mit «lamiera grecata»
+- **Boden**, English: Die Norm nennt «soil, ground»; «ground» ist hier der Baugrund.
+- **Boden**, Italiano: Im Fachgebrauch meist «terreno» allein.
 - **Bohrpfahl**, English: nur aus Auszügen einer Suche belegt
 - **Bohrpfahl**, Français: nur aus Auszügen einer Suche belegt
 - **Bohrpfahl**, Italiano: nicht nachgeschlagen, aus dem Fachgebrauch
@@ -575,6 +579,9 @@ sondern aus dem Fachgebrauch gewählt. Warum, steht unter der Tafel.
 - **Litze**, English: nicht nachgeschlagen, aus dem Fachgebrauch
 - **Litze**, Français: nicht nachgeschlagen, aus dem Fachgebrauch
 - **Litze**, Italiano: nicht nachgeschlagen, aus dem Fachgebrauch
+- **Lockergestein**, English: nicht nachgeschlagen, aus dem Fachgebrauch; auch «loose rock», «soil»
+- **Lockergestein**, Français: nicht nachgeschlagen, aus dem Fachgebrauch (BAFU/OFEV, swisstopo «roches meubles»)
+- **Lockergestein**, Italiano: nicht nachgeschlagen, aus dem Fachgebrauch (UFAM, swisstopo «rocce sciolte»)
 - **Mantelreibung**, English: nicht nachgeschlagen, aus dem Fachgebrauch; EC7 «shaft resistance»; auch «skin friction»
 - **Mantelreibung**, Français: nur aus Auszügen einer Suche belegt
 - **Mantelreibung**, Italiano: nicht nachgeschlagen, aus dem Fachgebrauch
@@ -1025,6 +1032,8 @@ sondern aus dem Fachgebrauch gewählt. Warum, steht unter der Tafel.
 - SIA 261 Titel fr/it (Einwirkungen / Actions / Azioni): Einwirkung (en), Einwirkung (fr), Einwirkung (it)
 - SIA 262 fr. (Schweizer Gebrauch), EN 1992-1-1 (Eurocode 2), Terminologie der Sprachfassung; nicht online eingesehen: Querkraftbewehrung (fr)
 - SIA 265 fr. (Schweizer Gebrauch); nicht online belegt: Feuchteklasse (fr)
+- SIA 267:2013, 1.1, S. 9 (in der Erklärung von «Boden») und SIA 261:2020, 16.2.2, Tabelle 24; ohne Übersetzung dort: Lockergestein (en), Lockergestein (fr), Lockergestein (it)
+- SIA 267:2013, 1.1, S. 9 («Boden»: sol, terreno sciolto, soil, ground): Boden (en), Boden (fr), Boden (it)
 - sia.ch, Inhaltsverzeichnis SIA 260:2003 it; BAFU-Merkblatt Erdbeben it (Suchauszüge): Gebrauchstauglichkeit (it)
 - SN EN 14199 / SIA 267.102 «Micropiles» (Suchergebnis): Mikropfahl (en)
 - SN EN 1536 / SIA 267.104 «Bored piles» (Suchergebnis dinmedia.de): Bohrpfahl (en)

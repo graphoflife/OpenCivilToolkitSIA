@@ -1,5 +1,5 @@
 ---
-erzeugt: c9a97901165d
+erzeugt: c17ccaaebff6
 art: modul
 tags: [modul]
 ---
@@ -15,10 +15,12 @@ c'_k; undrainiert mit totalen Spannungen und der undrainierten
 Scherfestigkeit s_u,k. Alle zeigen sie als denselben Schalter (Benutzer,
 2026-11-19); bis dahin hiess im Grundbruch phi = 0 undrainiert.
 
-Dazu, welche Felder ein Boden je Verhalten liest ([[opencivil.geotechnik.verhalten#Verhalten.festigkeiten|Verhalten.festigkeiten]]),
-und was ihm fehlt, damit er traegt ([[opencivil.geotechnik.verhalten#fehlende_festigkeit|fehlende_festigkeit]]) – bis
-2026-12-11 stand beides je App da, im Pfahl, im Grundbruch, in der Boeschung
-und in der Zeichnung des Pfahls.
+Dazu, welche Kennwerte eines Bodens je Verhalten gelten
+([[opencivil.geotechnik.verhalten#Verhalten.festigkeiten|Verhalten.festigkeiten]]), und was ihm fehlt, damit er traegt
+([[opencivil.geotechnik.verhalten#fehlende_festigkeit|fehlende_festigkeit]]) – bis 2026-12-11 stand beides je App da, im
+Pfahl, im Grundbruch, in der Boeschung und in der Zeichnung des Pfahls. Der
+Boden selbst ist seit 2026-12-18 ein Material ([[opencivil.material.boden]]);
+das Verhalten bleibt eine Wahl des Eintrags.
 
 
 ## ZEICHEN
@@ -63,7 +65,7 @@ def erklaerung(self) -> str
 def festigkeiten(self) -> Tuple[str, ...]
 ```
 
-Die Felder, mit denen ein Boden so traegt – in der Folge von Maske und Herleitung.
+Die Kennwerte, mit denen ein Boden so traegt – in der Folge der Herleitung.
 
 ### MitFestigkeit
 
@@ -71,7 +73,22 @@ Die Felder, mit denen ein Boden so traegt – in der Folge von Maske und Herleit
 class MitFestigkeit(Protocol)
 ```
 
-Was [[opencivil.geotechnik.verhalten#fehlende_festigkeit|fehlende_festigkeit]] liest: ein Eintrag oder der Boden einer Boeschung.
+Was [[opencivil.geotechnik.verhalten#fehlende_festigkeit|fehlende_festigkeit]] liest: der Boden einer Boeschung oder die
+Zahlen eines Bodens, wie ein Aufbau sie hat ([[opencivil.geotechnik.verhalten#Festigkeit|Festigkeit]]).
+
+- `verhalten: Verhalten`
+- `phi_k: float`
+- `c_k: float`
+- `s_u: float`
+
+### Festigkeit
+
+```python
+@dataclass(frozen=True)
+class Festigkeit
+```
+
+Womit ein Boden mit einem Verhalten traegt, als Zahlen – Winkel in Grad, sonst in kPa.
 
 - `verhalten: Verhalten`
 - `phi_k: float`
@@ -81,13 +98,16 @@ Was [[opencivil.geotechnik.verhalten#fehlende_festigkeit|fehlende_festigkeit]] l
 ### fehlende_festigkeit
 
 ```python
-def fehlende_festigkeit(boden: MitFestigkeit, *, kohaesion_genuegt: bool=False) -> Optional[str]
+def fehlende_festigkeit(boden: MitFestigkeit, name: str, *, kohaesion_genuegt: bool=False) -> Optional[str]
 ```
 
-Was einem Boden fehlt, damit er traegt, als Satz ohne Punkt – None,
-wenn ihm nichts fehlt. Drainiert braucht er Reibung; eine Boeschung
-haelt auch mit Kohaesion allein (`kohaesion_genuegt`), Grundbruch und
-Pfahl rechnen ohne Reibung undrainiert. Undrainiert braucht er s_u,k.
+Was dem Boden `name` fehlt, damit er mit seinem Verhalten traegt, als
+Satz ohne Punkt – None, wenn ihm nichts fehlt. Drainiert braucht er
+Reibung; eine Boeschung haelt auch mit Kohaesion allein
+(`kohaesion_genuegt`), Grundbruch und Pfahl rechnen ohne Reibung
+undrainiert. Undrainiert braucht er s_u,k. Seit 2026-12-18 sind die
+Zahlen die eines Bodens, eines Materials: der Satz nennt ihn, denn
+aendern muss man ihn dort – oder das Verhalten.
 
 
 ## Braucht
@@ -108,9 +128,8 @@ Pfahl rechnen ohne Reibung undrainiert. Undrainiert braucht er s_u,k.
 - [[opencivil.geotechnik.grundbruch]]
 - [[opencivil.pfahl.boden]]
 - [[opencivil.pfahl.pfahl]]
+- [[opencivil.projekt.aufbau.kern]]
 - [[opencivil.projekt.beispiele_boeschung]]
 - [[opencivil.projekt.boden]]
 - [[opencivil.projekt.grundbruch]]
-- [[opencivil.projekt.pfahl]]
-- [[opencivil.web.boeschungsdaten]]
 - [[opencivil.web.katalogdaten]]

@@ -1,5 +1,5 @@
 ---
-erzeugt: c63eeb94b6cd
+erzeugt: b1cdd07c75db
 art: modul
 tags: [modul]
 ---
@@ -10,9 +10,10 @@ tags: [modul]
 ## VERANTWORTUNG
 
 Das [[opencivil.geotechnik.setzung#Setzungsfundament|Setzungsfundament]] – die Lastfläche L × B, die Pressungen in der
-Sohle, die zulässige Setzung und die Schichten des Baugrunds mit ihren
-M_E-Werten, als Vorgaben im Rechenwerk – und der Nachweis [[opencivil.geotechnik.setzung#Setzung|Setzung]]:
-s ≤ s_zul.
+Sohle, die zulässige Setzung und die Schichten des Baugrunds, als Vorgaben
+im Rechenwerk, je Schicht mit den M_E-Werten ihres Bodens, eines Materials
+([[opencivil.geotechnik.boden#Bodenwert|Bodenwert]]) – und der Nachweis
+[[opencivil.geotechnik.setzung#Setzung|Setzung]]: s ≤ s_zul.
 
 
 ## DAS VERFAHREN (Kap. 8.2 bis 8.5)
@@ -164,8 +165,7 @@ Eine Schicht des Baugrunds, von der Sohle an nach unten gezählt.
 
 - `name: str`
 - `d: Groesse` – Die Dicke der Schicht.
-- `M_E: Groesse` – Der M_E-Wert der Erstbelastung.
-- `M_E_strich: Groesse` – Der M_E-Wert der Wiederbelastung, M'_E.
+- `boden: Baustoff` – Der Boden, ein Material: seine M_E-Werte bei Erst- und Wiederbelastung.
 
 ### Setzungsfundament
 
@@ -373,6 +373,7 @@ Die Schichten, wie man sie im Schnitt sieht: Tiefe, M_E-Werte und ihr Beitrag zu
 - `VORGABEN = (Gruppe(T('Fundament'), lambda: (Feld('B', 'B', M, T('Breite des Fund…` – Die Vorgaben der Setzung, je Kasten der Herleitung und Karte der Maske ([[opencivil.core.vorgaben]]).
 - `_MODUL = 'Kap. 5.3, 8.5; SIA 267:2013, 5.3.2.8'` – Im Gebrauch ohne Partialfaktor (SIA 267:2013, 5.3.2.8): M_E, wie gemessen.
 - `JE_SCHICHT = (Gruppe(SCHICHT, lambda: (Feld('d', 'd', M, T('Dicke der #'), 2, schr…` – Die Vorgaben jeder Schicht, je mit ihrer Nummer – in der Herleitung ein Kasten je Schicht, in der Maske eine Zeile.
+- `AUS_DEM_BODEN = (Feld('M_E', 'M_E', MN_PRO_M2, T('M_E-Wert der #, Erstbelastung'), 1,…` – Was jede Schicht aus ihrem Boden liest: seine M_E-Werte, im Kasten der Schicht nach der Dicke ([[opencivil.geotechnik.boden#Bodenwert|Bodenwert]]). Bis 2026-12-18 Vorgaben der Schicht.
 
 ## Braucht
 
@@ -387,6 +388,8 @@ Die Schichten, wie man sie im Schnitt sieht: Tiefe, M_E-Werte und ihr Beitrag zu
 - [[opencivil.core.vorgaben]]
 - [[opencivil.core.wahl]]
 - [[opencivil.core.wert]]
+- [[opencivil.geotechnik.boden]]
+- [[opencivil.material.basis]]
 
 ## Gebraucht von
 

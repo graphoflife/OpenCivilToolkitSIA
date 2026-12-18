@@ -18,7 +18,7 @@ SAETZE: Dict[str, str] = {
         "Beim erhöhten aktiven Erddruck gleitet der Boden nicht: der Keil zeigt nur, wo der aktive"
         " Erddruck ihn gleiten liesse."):
         (
-            "Avec [Erddruck:le] active majorée, le sol ne glisse pas : le coin montre seulement où"
+            "Avec [Erddruck:le] active majorée, [Boden:le] ne glisse pas : le coin montre seulement où"
             " [Erddruck:le] active le ferait glisser."),
     "Beiwerte": "Coefficients",
     (
@@ -28,7 +28,7 @@ SAETZE: Dict[str, str] = {
             "Jusqu’à la profondeur où [Erddruck:le] active avec [Kohäsion:sg] devient nulle, elle "
             "s’applique sans [Kohäsion:sg] ({stelle}) ; là, elle saute à zéro et croît ensuite "
             "avec la valeur calculée."),
-    "Boden mit ständiger Auflast": "Sol avec [Auflast:sg] permanente",
+    "Boden mit ständiger Auflast": "[Boden:Sg] avec [Auflast:sg] permanente",
     "Charakteristisch": "[charakteristischer Wert:Pl]",
     (
         "Das Gelände steigt mit β = {beta:.1f}° steiler an als φ'_k / 2 = {halb:.1f}° der Schicht "
@@ -58,7 +58,7 @@ SAETZE: Dict[str, str] = {
         "Die Partialfaktoren γ_φ und γ_c ({tabelle}) gehen darum nicht ein."):
         (
             "[Erddruck:Le] est [Einwirkung:un] [Baugrund:du] : calculée avec [charakteristischer "
-            "Wert:les] du sol ({stelle_k}), dimensionnée avec le facteur de [Last:sg] de la SIA "
+            "Wert:les] [Boden:du] ({stelle_k}), dimensionnée avec le facteur de [Last:sg] de la SIA "
             "260 ({stelle_f}). [Partialfaktor:Les] γ_φ et γ_c ({tabelle}) n’interviennent donc "
             "pas."),
     (
@@ -67,15 +67,15 @@ SAETZE: Dict[str, str] = {
         "und γ_c ({tabelle}) gehen darum nicht ein."):
         (
             "[Erdwiderstand:Le] est [Widerstand:un] [Baugrund:du] : calculée avec "
-            "[charakteristischer Wert:les] du sol ({stelle_k}), dimensionnée avec γ_M "
+            "[charakteristischer Wert:les] [Boden:du] ({stelle_k}), dimensionnée avec γ_M "
             "({stelle_m}). [Partialfaktor:Les] γ_φ et γ_c ({tabelle}) n’interviennent donc pas."),
     (
         "Der Erdwiderstand setzt eine Verschiebung der Wand gegen den Boden voraus, die zum "
         "Tragwerk passen muss; passt sie nicht, zählt weniger, oder der Boden wird als Teil des "
         "Tragwerks gerechnet ({stelle})."):
         (
-            "[Erdwiderstand:Le] suppose [Verschiebung:un] de [Wand:le] vers le sol compatible avec"
-            " [Tragwerk:le] ; sinon, elle compte moins, ou le sol est calculé comme partie de "
+            "[Erdwiderstand:Le] suppose [Verschiebung:un] de [Wand:le] vers [Boden:le] compatible avec"
+            " [Tragwerk:le] ; sinon, elle compte moins, ou [Boden:le] est calculé comme partie de "
             "[Tragwerk:le] ({stelle})."),
     (
         "Der Grundwasserspiegel liegt {hoehe:g} m über dem Kopf der Wand – höchstens reicht er bis"
@@ -150,11 +150,11 @@ SAETZE: Dict[str, str] = {
             "une couche ou épaissir la plus basse."),
     "Die Wand braucht eine Höhe über null.": "[Wand:Le] doit avoir une hauteur supérieure à zéro.",
     "Die Wand drückt in den Boden, bis er vor ihr gleitet: der Erdwiderstand":
-        "[Wand:Le] pousse contre le sol jusqu’à ce qu’il glisse devant elle : [Erdwiderstand:le]",
+        "[Wand:Le] pousse contre [Boden:le] jusqu’à ce qu’il glisse devant elle : [Erdwiderstand:le]",
     "Die Wand gibt nach, bis der Boden hinter ihr gleitet":
-        "[Wand:Le] cède jusqu’à ce que le sol derrière elle glisse",
+        "[Wand:Le] cède jusqu’à ce que [Boden:le] derrière elle glisse",
     "Die Wand gibt nicht nach, der Boden bleibt in Ruhe":
-        "[Wand:Le] ne cède pas, le sol reste au repos",
+        "[Wand:Le] ne cède pas, [Boden:le] reste au repos",
     "Die Wand gibt nur beschränkt nach: zwischen aktivem Erddruck und Ruhedruck":
         (
             "[Wand:Le] ne cède que de façon limitée : entre [Erddruck:le] active et [Erddruck:le] "
@@ -192,7 +192,7 @@ SAETZE: Dict[str, str] = {
         "unten, in m: {ecken}."):
         (
             "[Ecke:Pl] du coin de [Gleiten:sg], x horizontalement depuis la tête de [Wand:le] vers"
-            " le sol, z vers le bas depuis la tête, en m : {ecken}."),
+            " [Boden:le], z vers le bas depuis la tête, en m : {ecken}."),
     (
         "Eine undrainierte Schicht rechnet ohne Reibung, φ = 0, mit c = s_u,k und totalen "
         "Spannungen ({kap}): K_h = 1 und K_v = −tan α."):
@@ -285,13 +285,13 @@ SAETZE: Dict[str, str] = {
     "Resultierende": "Résultantes",
     "Ruhedruck": "[Erddruck:Sg] au repos",
     "Ruhedruckbeiwert für normal konsolidierten Boden":
-        "Coefficient de [Erddruck:sg] au repos pour un sol normalement consolidé",
-    "Spannungen im Boden": "[Spannung:Pl] dans le sol",
+        "Coefficient de [Erddruck:sg] au repos pour [Boden:un] normalement consolidé",
+    "Spannungen im Boden": "[Spannung:Pl] dans [Boden:le]",
     (
         "Steckt die Wand unten im Boden, gilt der Lastbeiwert nur über der Aushubkote; darunter "
         "zählt der aktive Erddruck charakteristisch ({stelle})."):
         (
-            "Si [Wand:le] est encastrée dans le sol en pied, le facteur de [Last:sg] ne s’applique"
+            "Si [Wand:le] est encastrée dans [Boden:le] en pied, le facteur de [Last:sg] ne s’applique"
             " qu’au-dessus du niveau de fouille ; en dessous, [Erddruck:le] active compte sans "
             "facteur ({stelle})."),
     (
@@ -313,7 +313,7 @@ SAETZE: Dict[str, str] = {
             "Depuis le pied de [Wand:le], [Gleitfläche:le] monte dans chaque couche selon son ϑ "
             "jusqu’à la limite suivante, dans la plus haute jusqu’au terrain."),
     "Waagrecht und lotrecht": "Horizontal et vertical",
-    "Wand und Boden": "[Wand:Sg] et sol",
+    "Wand und Boden": "[Wand:Sg] et [Boden:sg]",
     "Was die veränderliche Auflast beiträgt, ist der Erddruck mit ihr weniger der ohne sie.":
         (
             "La contribution de [Auflast:le] variable est [Erddruck:le] avec elle moins celle sans"
@@ -366,16 +366,16 @@ SAETZE: Dict[str, str] = {
         "weg steigt, δ, wo der Boden an der Wand absinkt ({stelle}). e_h drückt gegen die Wand, "
         "e_v ist positiv, wo der Boden die Wand nach unten zieht."):
         (
-            "α est positif là où la tête de [Wand:le] surplombe le sol, β là où le terrain monte "
-            "en s’éloignant de [Wand:le], δ là où le sol descend le long de [Wand:le] ({stelle}). "
-            "e_h pousse contre [Wand:le], e_v est positif là où le sol entraîne [Wand:le] vers le "
+            "α est positif là où la tête de [Wand:le] surplombe [Boden:le], β là où le terrain monte "
+            "en s’éloignant de [Wand:le], δ là où [Boden:le] descend le long de [Wand:le] ({stelle}). "
+            "e_h pousse contre [Wand:le], e_v est positif là où [Boden:le] entraîne [Wand:le] vers le "
             "bas."),
     (
         "δ = 0: eine glatte Wand, etwa beschichtet, oder kaum Verschiebung zwischen Wand und Boden"
         " ({stelle})"):
         (
             "δ = 0 : [Wand:un] lisse, par exemple revêtue, ou presque [Verschiebung:aucun] entre "
-            "[Wand:le] et le sol ({stelle})"),
+            "[Wand:le] et [Boden:le] ({stelle})"),
     "δ = 2/3 · φ'_k aktiv, δ = β beim Ruhedruck, δ = −φ'_k / 2 passiv ({stelle})":
         (
             "δ = 2/3 · φ'_k pour [Erddruck:le] active, δ = β au repos, δ = −φ'_k / 2 pour "

@@ -1,5 +1,5 @@
 ---
-erzeugt: e2ca2d73d56b
+erzeugt: f8409b204f94
 art: formel
 tags: [formel]
 ---
@@ -9,14 +9,14 @@ tags: [formel]
 *In der Herleitung: «Raumlast des Bodens unter Auftrieb»*
 
 $$
-\gamma' = \gamma - \gamma_w
+\gamma' = \gamma_g - \gamma_w
 $$
 
 ## Grössen
 
 | Zeichen | Bedeutung | Einheit | Woher |
 | --- | --- | --- | --- |
-| $\gamma$ | Raumlast des Bodens, ohne Partialfaktor | kN/m³ | Vorgabe |
+| $\gamma_g$ | Raumlast des Bodens unter dem Grundwasser, gesättigt | kN/m³ | Zwischenwert |
 | $\gamma_w$ | Raumlast des Grundwassers | kN/m³ | [[Raumlast des Grundwassers]] |
 
 ## Beispiel
@@ -24,7 +24,7 @@ $$
 Mit den Zahlen aus dem Beispielprojekt:
 
 $$
-\gamma' = \gamma - \gamma_w = 21\,\mathrm{kN}/\mathrm{m}^{3} - 10\,\mathrm{kN}/\mathrm{m}^{3} = 11\,\mathrm{kN}/\mathrm{m}^{3}
+\gamma' = \gamma_g - \gamma_w = 22\,\mathrm{kN}/\mathrm{m}^{3} - 10\,\mathrm{kN}/\mathrm{m}^{3} = 12\,\mathrm{kN}/\mathrm{m}^{3}
 $$
 
 ## Gebraucht von

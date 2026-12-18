@@ -15,7 +15,7 @@ SAETZE: Dict[str, str] = {
     "Anker – vom Kopf bis zum Ende seines Verankerungskörpers; seine Werte gibt die Leiste":
         "[Anker:Sg] – from the head to the end of its anchor body; the sidebar gives its values",
     "Anker, kräftig sein Verankerungskörper": "[Anker:Sg], its anchor body in bold",
-    "Boden: {boden}": "Soil: {boden}",
+    "Boden: {boden}": "[Boden:Sg]: {boden}",
     "Das ungünstigste Gleitpolygon vom Kreis des Suchrasters {name} aus, nach Janbu":
         "The most unfavourable slip polygon from the circle of the search grid {name}, per Janbu",
     "Das ungünstigste Gleitpolygon von dort aus, nach Janbu: {urteil}":
@@ -114,7 +114,7 @@ SAETZE: Dict[str, str] = {
         "nicht so rasch, der Porenwasserdruck gilt dort vom Gelände an. Ihre Punkte verschiebt man"
         " mit V."):
         (
-            "After a rapid drawdown the free water stands up to here; in the soil above it does "
+            "After a rapid drawdown the free water stands up to here; in the [Boden:sg] above it does "
             "not follow as quickly, the pore water pressure there applies from the terrain. Move "
             "its points with V."),
     (
@@ -135,7 +135,7 @@ SAETZE: Dict[str, str] = {
         "geschichtetem Boden lässt SIA 267, 14.4.3.4 Kreise allein nicht gelten"):
         (
             "Whether a slip polygon per Janbu is also searched for, starting from the most "
-            "unfavourable circle – in layered soil SIA 267, 14.4.3.4 does not accept circles alone"),
+            "unfavourable circle – in layered [Boden:sg] SIA 267, 14.4.3.4 does not accept circles alone"),
     (
         "Ob vom ungünstigsten Kreis des Rasters aus Mittelpunkt und Radius verschoben werden, bis "
         "kein Kreis daneben ungünstiger ist"):
@@ -167,7 +167,6 @@ SAETZE: Dict[str, str] = {
         (
             "Search grid – a rectangle from two [Ecke:pl], containing the centres of the circles; "
             "the sidebar gives their number and the radii"),
-    "Unter dem Grundwasserspiegel": "Below the [Grundwasserspiegel:sg]",
     "Unter dem Spiegel zählt jede Schicht gesättigt, mit γ_g. Seine Punkte verschiebt man mit V.":
         "Below the level, every layer counts as saturated, with γ_g. Move its points with V.",
     "Wand {name}, Widerstand {widerstand}: {werte}":
@@ -230,6 +229,7 @@ SAETZE: Dict[str, str] = {
     "{teil} {koerper} mit ΔR_d = {delta} kN/m": "{teil} {koerper} with ΔR_d = {delta} kN/m",
     "{wort} – so viel hält {teil} dem Gleitkörper {koerper} entgegen":
         "{wort} – this much {teil} holds against the [Gleitkörper:sg] {koerper}",
-    "Über dem Grundwasserspiegel, feucht": "Above the [Grundwasserspiegel:sg], moist",
     "{name}: ΔR_d = {wert} kN/m": "{name}: ΔR_d = {wert} kN/m",
+    "Der Boden – seine Raumlasten und seine Festigkeit stehen am Material":
+        "The [Boden:sg] – its [Raumlast:pl] and its strength are set on the [Material:sg]",
 }

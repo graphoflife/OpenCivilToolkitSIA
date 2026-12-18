@@ -30,7 +30,7 @@ from typing import (
 )
 
 from opencivil.core.berechnung import Kennzahlprozedur
-from opencivil.core.einheiten import KN_PRO_M3, Groesse
+from opencivil.core.einheiten import GRAD, KN_PRO_M3, KPA, Groesse
 from opencivil.core.nachweis import Nachweis, NachweisUrteil
 from opencivil.core.rechenwerk import Rechenwerk
 from opencivil.core.wert import Kennzahl
@@ -46,6 +46,7 @@ from opencivil.projekt.eintraege import (
     Gebrauchsliste, KnickEintrag, MaterialEintrag, SpannungsfallEintrag, abgeleiteter_fallname,
 )
 from opencivil.geotechnik.fundament import Fundament
+from opencivil.geotechnik.verhalten import Festigkeit, Verhalten, fehlende_festigkeit
 from opencivil.geotechnik.setzung import Setzungsfundament
 from opencivil.pfahl.pfahl import Pfahl
 from opencivil.projekt.felder import als_groesse
@@ -614,27 +615,46 @@ def kennwert(aufbau: Aufbau, stoff: Baustoff, kurzname: str) -> Groesse:
     return aufbau.werk.loese(ziel, ohne_herleitung=True).werte[ziel].groesse
 
 
-def schwerer_als_wasser(gamma: float, wasser: Baustoff, aufbau: Aufbau, wo: str,
-                        was: str = "die Raumlast des Bodens") -> None:
+def schwerer_als_wasser(boden: Baustoff, wasser: Baustoff, aufbau: Aufbau, wo: str) -> None:
     """
-    Haelt auf, wenn ein Boden mit der Raumlast ``gamma`` in kN/m³ nicht
-    schwerer ist als sein Wasser: unter dem Spiegel zaehlt gamma - gamma_w,
-    und ohne Gewicht gibt es dort weder Reibung noch Widerstand. Fuer
-    Grundbruch und Pfahl -- bis 2026-11-27 je in den Regeln ihres Eintrags,
-    als gamma_w noch eine Zahl dort war.
+    Haelt auf, wenn der Boden ``boden`` gesaettigt nicht schwerer ist als
+    sein Wasser: unter dem Spiegel zaehlt gamma_g - gamma_w, und ohne Gewicht
+    gibt es dort weder Reibung noch Widerstand. Fuer Grundbruch und Pfahl --
+    bis 2026-11-27 je in den Regeln ihres Eintrags, als gamma_w noch eine
+    Zahl dort war, bis 2026-12-18 mit der einen Raumlast, die ein Eintrag
+    damals hatte.
     """
+    gamma_g = kennwert(aufbau, boden, "gamma_g").in_einheit(KN_PRO_M3)
     gamma_w = kennwert(aufbau, wasser, "gamma_fl").in_einheit(KN_PRO_M3)
-    if gamma <= gamma_w:
-        raise ProjektFehler(T("{was} γ = {gamma:g} kN/m³ muss grösser sein als die des Wassers "
-                              "«{wasser.name}», γ_w = {gamma_w:g} kN/m³ – sonst ist γ' nicht "
-                              "positiv.", was=was, gamma=gamma, wasser=wasser, gamma_w=gamma_w),
+    if gamma_g <= gamma_w:
+        raise ProjektFehler(T("der Boden «{boden}» ist gesättigt mit γ_g = {gamma_g:g} kN/m³ nicht "
+                              "schwerer als das Wasser «{wasser}» mit γ_w = {gamma_w:g} kN/m³ – "
+                              "unter dem Grundwasser trüge er nichts.", boden=boden.name,
+                              gamma_g=gamma_g, wasser=wasser.name, gamma_w=gamma_w),
                             wo=wo, falsch=True)
+
+
+def tragender_boden(aufbau: Aufbau, boden: Baustoff, verhalten: Verhalten, wo: str) -> None:
+    """
+    Haelt auf, wenn der Boden ``boden`` mit ``verhalten`` nichts traegt --
+    undrainiert ohne s_u,k, drainiert ohne Reibung
+    (:func:`~opencivil.geotechnik.verhalten.fehlende_festigkeit`): rot, denn
+    zu aendern ist, was dasteht, der Boden oder das Verhalten. Fuer
+    Grundbruch und Pfahl -- bis 2026-12-18 in den Regeln ihres Eintrags, als
+    die Zahlen noch dort standen. Mit den Zahlen, die das Projekt rechnet,
+    samt Ueberschreibungen (:func:`kennwert`).
+    """
+    zahl = {k: kennwert(aufbau, boden, k).in_einheit(einheit)
+            for k, einheit in (("phi_k", GRAD), ("c_k", KPA), ("s_u", KPA))}
+    satz = fehlende_festigkeit(Festigkeit(verhalten, **zahl), boden.name)
+    if satz is not None:
+        raise ProjektFehler(T("{satz}.", satz=satz), wo=wo, falsch=True)
 
 
 def ohne_kombination(kombinationen: Sequence[Any]) -> str:
     """Warum ein Bauteil mit Einwirkungen keinen Nachweis fuehrt: es hat noch keine, oder jede ist aus."""
-    return ("jede Kombination ist ausgeschaltet" if kombinationen
-            else "noch keine Kombination – unter «Einwirkungen» eine anlegen")
+    return (T("jede Kombination ist ausgeschaltet") if kombinationen
+            else T("noch keine Kombination – unter «Einwirkungen» eine anlegen"))
 
 
 class Grund(NamedTuple):
@@ -668,7 +688,8 @@ def materialgrund(kennung: str, gefunden: Optional[Tuple[str, str]],
                      else T("noch kein Material gewählt"))
     arten = (art,) if isinstance(art, str) else tuple(art)
     if gefunden[0] not in arten:
-        return Grund(f"«{gefunden[1]}» ist {keines(arten)}", falsch=True)
+        return Grund(T("«{name}» ist {keines}", name=gefunden[1], keines=keines(arten)),
+                     falsch=True)
     return None
 
 

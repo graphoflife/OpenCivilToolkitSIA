@@ -95,6 +95,13 @@ class Boden:
     s_u: float = 0.0
     """Undrainierte Scherfestigkeit, charakteristisch, in kPa -- undrainiert."""
 
+    name: str = ""
+    """
+    Der Name des Bodens, eines Materials -- für die Tabelle der Herleitung
+    und die Meldungen. Seit 2026-12-18; bis dahin hatte jede Schicht ihre
+    Zahlen selbst.
+    """
+
 
 #: Welche Werte eines Bodens gelten, je Verhalten -- für Maske, Prüfung und Herleitung:
 #: die Raumlasten und, womit er so trägt (:attr:`Verhalten.festigkeiten`).

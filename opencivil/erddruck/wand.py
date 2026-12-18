@@ -352,7 +352,8 @@ def _schicht_pruefen(schicht: Schicht) -> List[Meldung]:
     if schicht.c_k < 0.0 or schicht.s_u < 0.0:
         heraus.append(Meldung(T("Die Schicht {name}: Kohäsion und Scherfestigkeit können nicht "
                                 "negativ sein.", name=name), (name,)))
-    fehlend = fehlende_festigkeit(schicht)
+    # Bis die Schicht einen Boden wählt (TODO, Phase 2), nennt der Satz die Schicht.
+    fehlend = fehlende_festigkeit(schicht, name)
     if fehlend is not None:
         heraus.append(Meldung(T("Der Schicht {name} fehlt die Festigkeit: {grund}.", name=name,
                                 grund=fehlend), (name,), fehler=False, unfertig=True))

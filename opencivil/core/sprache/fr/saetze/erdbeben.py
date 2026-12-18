@@ -8,7 +8,7 @@ SAETZE: Dict[str, str] = {
     "0.5 nach Vorgabe – verlangt ist eine mittlere Steifigkeit bis zum Fliessbeginn":
         "0.5 par défaut – est exigée [Steifigkeit:un] moyenne jusqu’au début de l’écoulement",
     "5 bis 20 m Lockergestein wie C oder D über steiferem Grund":
-        "5 à 20 m de sol meuble comme C ou D sur un substratum plus rigide",
+        "5 à 20 m de [Boden:sg] meuble comme C ou D sur un substratum plus rigide",
     "Angaben zum Gebäude": "Données [Gebäude:du]",
     "Anteil der ungerissenen Biegesteifigkeit": "Part de [Biegesteifigkeit:le] non fissurée",
     "Aufriss regelmässig": "Régulier en élévation",
@@ -25,7 +25,7 @@ SAETZE: Dict[str, str] = {
     "Ersatzkraftverfahren": "[Ersatzkraftverfahren:Sg]",
     "Ersatzkraftverfahren – {gebaeude.name}": "[Ersatzkraftverfahren:Sg] – {gebaeude.name}",
     "Ersatzkräfte": "[Ersatzkraft:Pl]",
-    "Fels, darüber höchstens 5 m Lockergestein": "Rocher, surmonté d’au plus 5 m de sol meuble",
+    "Fels, darüber höchstens 5 m Lockergestein": "Rocher, surmonté d’au plus 5 m de [Boden:sg] meuble",
     "Gewichte der Geschosse": "Poids [Geschoss:des]",
     "Grenze der Grundschwingzeit": "Limite de [Grundschwingzeit:le]",
     "Grundriss regelmässig": "Régulier en plan",
@@ -151,7 +151,7 @@ SAETZE: Dict[str, str] = {
         "sagt es die Rechnung selbst"):
         (
             "[Steifigkeit:Sg], [Widerstand:sg] et masse [Geschoss:des] restent constantes vers le "
-            "haut ou diminuent progressivement, sans saut – sous-sols exceptés. Si le poids "
+            "haut ou diminuent progressivement, sans saut – [Geschoss:pl] enterrés exceptés. Si le poids "
             "augmente vers le haut, [Berechnung:le] le signale lui-même"),
     (
         "der Grundriss ist kompakt: Einsprünge und Aussparungen messen zusammen höchstens 25 % der"
@@ -180,7 +180,7 @@ SAETZE: Dict[str, str] = {
     "Baugrundklasse {klasse}": "[Baugrundklasse:Sg] {klasse}",
     "Bedeutungsbeiwert": "Facteur d’importance",
     "Bemessungsspektrum bei T₁ in {r}": "Spectre de [Bemessung:sg] à T₁ en {r}",
-    "Bemessungswert der Bodenbeschleunigung": "[Bemessungswert:Sg] de l’accélération du sol",
+    "Bemessungswert der Bodenbeschleunigung": "[Bemessungswert:Sg] de l’accélération [Boden:du]",
     "Biegesteifigkeit des Kerns in einem Geschoss":
         "[Biegesteifigkeit:Sg] [Kern:du] dans [Geschoss:un]",
     (
@@ -189,7 +189,7 @@ SAETZE: Dict[str, str] = {
         (
             "[Biegesteifigkeit:Sg] [Kern:du] en {r}, depuis le bas – une force en {r} le fléchit "
             "autour de {i}, avec {zeichen}"),
-    "Bodenparameter": "Paramètre de sol",
+    "Bodenparameter": "Paramètre de [Boden:sg]",
     (
         "Das Beben wird durch waagrechte Kräfte ersetzt: je Hauptrichtung eine Ersatzkraft aus dem"
         " Bemessungsspektrum bei der Grundschwingzeit, verteilt auf die Geschosse nach Höhe und "

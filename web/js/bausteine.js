@@ -131,6 +131,24 @@ function fehlendesMaterial(angabe, gewaehlt) {
 }
 
 /**
+ * Der Name des Materials `kennung` der Arten `art`, wie die Liste ihn zeigt
+ * -- leer, wo es keines gibt: auf der Kachel, «Lockergestein».
+ */
+export function materialname(art, kennung) {
+  const m = materialien(art).find((x) => x.kennung === kennung);
+  return m ? anzeigename(m) : '';
+}
+
+/**
+ * Was der Kachel fehlt, wenn ein Eintrag der Klasse `klasse` im Feld `name`
+ * ein Material wählen muss -- wie bei `materialwahl`, ohne die Zeile: für
+ * eine Liste, in der jede Schicht ihren Boden wählt.
+ */
+export function materialFehlt(klasse, eintrag, name) {
+  return fehlendesMaterial(feldangabe(klasse, name), eintrag[name]);
+}
+
+/**
  * Die Wahl des Materials im Feld `name` eines Eintrags der Klasse `klasse`,
  * als Zeile mit der Beschriftung `text`, und was der Kachel fehlt -- oder
  * null, wo das Material nicht wirkt. Welche Arten das Feld nimmt und wann

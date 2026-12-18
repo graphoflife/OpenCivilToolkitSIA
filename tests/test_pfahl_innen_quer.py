@@ -18,6 +18,7 @@ from opencivil.pfahl.innen_quer import (
 from opencivil.projekt import Projekt
 from opencivil.querschnitt.werkstoffe import Gruppe, werkstoff
 from opencivil.web import dienst
+from tests.boeden import pfahlschicht
 
 
 def projekt(**felder):
@@ -31,7 +32,7 @@ def projekt(**felder):
 def im_kies(N_Ed=1000.0, H_Ed=100.0, M_Ed=0.0, **felder):
     """Ein Pfahl im Kies, ohne Wasser, mit einer Kombination «K» -- ein Bohrpfahl ⌀ 900."""
     p, t = projekt(**{"D": 900.0, "L": 12.0, "t_K": 1.0, "t_w": 30.0, **felder})
-    t.schicht("Kies", d=20.0, gamma=20.0, phi_k=35.0, E_s=50.0)
+    pfahlschicht(p, t, "Kies", d=20.0, gamma=20.0, phi_k=35.0, E_s=50.0)
     t.kombination("K", N_Ed=N_Ed, H_Ed=H_Ed, M_Ed=M_Ed)
     return p, t
 

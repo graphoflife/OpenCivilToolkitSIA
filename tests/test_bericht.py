@@ -298,8 +298,12 @@ class TestBaustoffeVorn(unittest.TestCase):
         loesung = aufbau.werk.loese(*aufbau.berichtsziele())
         titel = [b.text for b in bericht(loesung, aufbau=aufbau).nach_abschnitten()
                  if isinstance(b, TitelBlock) and b.raum]
-        self.assertEqual(titel[:5], ["Herleitung", "Beton: C30/37", "Betonstahl: B500B",
-                                     "Flüssigkeit: Wasser", "Plattenanalyse: Decke über EG"])
+        # Die Böden, die Grundbruch, Setzung und Pfahl wählen; das Lockergestein
+        # wählt keiner, es steht nicht im Bericht.
+        self.assertEqual(titel[:9], ["Herleitung", "Beton: C30/37", "Betonstahl: B500B",
+                                     "Flüssigkeit: Wasser", "Boden: Auffüllung",
+                                     "Boden: Kies, sandig", "Boden: Silt, tonig", "Boden: Moräne",
+                                     "Plattenanalyse: Decke über EG"])
 
 
 class TestStilleNachweiseImBericht(unittest.TestCase):

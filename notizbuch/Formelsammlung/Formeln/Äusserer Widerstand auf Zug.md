@@ -1,5 +1,5 @@
 ---
-erzeugt: d8bd242d7564
+erzeugt: 1e1360f1c3f3
 art: formel
 tags: [formel]
 normstelle: "SIA 267:2013, 9.4.4.1.1"
@@ -24,7 +24,7 @@ $$
 Mit den Zahlen aus dem Beispielprojekt:
 
 $$
-R_{a,k,Z} = R_{s,k} = 1085\,\mathrm{kN}
+R_{a,k,Z} = R_{s,k} = 1100\,\mathrm{kN}
 $$
 
 ## Im Code

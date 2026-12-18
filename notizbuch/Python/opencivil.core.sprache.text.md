@@ -1,5 +1,5 @@
 ---
-erzeugt: d5da12164070
+erzeugt: 6f5d2cf925cf
 art: modul
 tags: [modul]
 ---
@@ -354,6 +354,14 @@ def _im_satz(wert: Any, text: str, davor: str, sprache: str) -> str
 `text`, der übersetzte `wert`, mit kleinem Anfang, wo er eine
 [[opencivil.core.sprache.text#Beschriftung|Beschriftung]] ist und nicht am Anfang eines Satzes steht – ausser
 auf Deutsch und in der Prüfsprache.
+
+### _beginnt_mit_beschriftung
+
+```python
+def _beginnt_mit_beschriftung(wert: Any) -> bool
+```
+
+Ob `wert` eine [[opencivil.core.sprache.text#Beschriftung|Beschriftung]] ist oder eine Aufzählung, die mit einer beginnt.
 
 ### Verbunden
 

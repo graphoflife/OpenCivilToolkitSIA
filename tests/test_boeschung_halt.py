@@ -27,6 +27,7 @@ from opencivil.projekt import Projekt
 from opencivil.projekt.beispiele_boeschung import boeschungen
 from opencivil.web import dienst
 from opencivil.web.boeschungsdaten import katalog
+from tests.boeden import boeschungsschicht
 
 BISHOP, FELLENIUS, JANBU = Lamellenverfahren.BISHOP, Lamellenverfahren.FELLENIUS, Lamellenverfahren.JANBU
 
@@ -253,7 +254,7 @@ def projekt():
     p = Projekt(name="Probe")
     p.fluessigkeit()
     b = p.boeschung("Buch mit Teilen")
-    b.schicht(GELAENDE, gamma=19.0, gamma_g=20.0, phi_k=21.0, c_k=8.0)
+    boeschungsschicht(p, b, GELAENDE, gamma=19.0, gamma_g=20.0, phi_k=21.0, c_k=8.0)
     b.gleitkreis((4, 7), r=8.07)
     b.last((0, 0), (3, 1.875), q=30.0)
     b.last((10, 5), (16, 5), q=10.0, art="staendig")

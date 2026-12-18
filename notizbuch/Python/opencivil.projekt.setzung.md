@@ -1,5 +1,5 @@
 ---
-erzeugt: 3851c94d601c
+erzeugt: 32ff00048408
 art: modul
 tags: [modul]
 ---
@@ -11,18 +11,19 @@ tags: [modul]
 
 Der [[opencivil.projekt.setzung#SetzungEintrag|SetzungEintrag]]: Lastflaeche, Pressungen aus Wiederbelastung und
 Erstbelastung, zulaessige Setzung, die Steifigkeit des Fundaments und die
-Schichten des Baugrunds mit Dicke und M_E-Werten – als speicherbare
+Schichten des Baugrunds mit Dicke und Boden – als speicherbare
 Datenklasse. Gerechnet wird in [[opencivil.geotechnik.setzung]].
 
 Die Vorgaben der Felder: B = L = 1 m wie beim Grundbruch; keine Pressung –
 eine neue Berechnung bringt keine Einwirkung mit, wie ein neuer Lastfall
 (Benutzer, 2026-10-19). Die zulaessige Setzung von 20 mm, die Dicke der
 Teilschichten von 0.5 m und die Schicht, mit der eine neue Berechnung
-beginnt – 2 m mit M_E = 20 und M'_E = 60 MN/m² –, sind nicht vom Benutzer,
+beginnt – 2 m im ersten Boden des Projekts –, sind nicht vom Benutzer,
 sondern gesetzt, damit sich gleich etwas rechnen laesst. Keine davon steht
-in einer Quelle: s_zul ist je Bauwerk festzulegen (SIA 267:2013, 8.5.4.1),
-und fuer M'_E nimmt das Buch grob das 8- bis 10-Fache von M_E an (Kap. 5.3)
-– 60 ist nur ein Startwert.
+in einer Quelle: s_zul ist je Bauwerk festzulegen (SIA 267:2013, 8.5.4.1).
+Bis 2026-12-18 hatte jede Schicht ihre M_E-Werte selbst, mit M_E = 20 und
+M'_E = 60 MN/m² als Startwert; seither waehlt sie einen Boden, ein Material
+([[opencivil.material.boden]]), und die Werte stehen dort.
 
 Die Namen der Schichten muessen nicht verschieden sein: sie beschriften nur,
 die Werte tragen die Nummer der Schicht. Zwei Tonschichten, durch Sand
@@ -37,20 +38,19 @@ getrennt, heissen beide «Ton».
 class SchichtEintrag(Beschreibung)
 ```
 
-Eine Schicht des Baugrunds, von der Sohle an nach unten: Dicke und M_E-Werte.
+Eine Schicht des Baugrunds, von der Sohle an nach unten: Dicke und Boden.
 
 - `IM_ORT = T('Schicht')`
 - `VORGABEN = JE_SCHICHT`
 - `name: str`
 - `d: float = bereich(2.0, heisst=T('Dicke d'), einheit=M, ueber=0.0)` – Dicke der Schicht in m.
-- `M_E: float = bereich(20.0, heisst='M_E', einheit=MN_PRO_M2, ueber=0.0)` – M_E-Wert der Erstbelastung in MN/m².
-- `M_E_strich: float = bereich(60.0, heisst="M'_E", einheit=MN_PRO_M2, ueber=0.0)` – M_E-Wert der Wiederbelastung, M'_E, in MN/m².
+- `boden: str = materialfeld('boden')` – Die Kennung des Bodens, eines Materials: seine M_E-Werte gelten für die Schicht. Bis 2026-12-18 standen sie hier, M_E und M'_E in MN/m².
 
 ### SetzungEintrag
 
 ```python
 @dataclass
-class SetzungEintrag(BauteilEintrag)
+class SetzungEintrag(MitSchichten, BauteilEintrag)
 ```
 
 Ein Flachfundament auf geschichtetem Baugrund, mit seinen Pressungen.
@@ -58,6 +58,7 @@ Ein Flachfundament auf geschichtetem Baugrund, mit seinen Pressungen.
 - `BEZEICHNUNG = T('Setzung')`
 - `STAMM = T('Fundament')`
 - `VORGABEN = VORGABEN`
+- `SCHICHT = SchichtEintrag`
 - `kennung: str`
 - `name: str`
 - `B: float = bereich(1.0, heisst=T('Breite B'), einheit=M, ueber=0.0)` – Breite des Fundaments in m.
@@ -82,10 +83,10 @@ Eine frische Berechnung, wie die Oberflaeche sie anlegt: mit einer Schicht.
 #### SetzungEintrag.schicht
 
 ```python
-def schicht(self, name: str, *, d: float, M_E: float, M_E_strich: float) -> SchichtEintrag
+def schicht(self, name: str, *, d: float, boden: str) -> SchichtEintrag
 ```
 
-Eine Schicht unten anfügen – Dicke in m, M_E-Werte in MN/m².
+Eine Schicht unten anfügen – Dicke in m, der Boden als Kennung eines Materials.
 
 
 ## Braucht
@@ -93,8 +94,10 @@ Eine Schicht unten anfügen – Dicke in m, M_E-Werte in MN/m².
 - [[opencivil.core.einheiten]]
 - [[opencivil.core.sprache]]
 - [[opencivil.geotechnik.setzung]]
+- [[opencivil.projekt.boden]]
 - [[opencivil.projekt.eintraege]]
 - [[opencivil.projekt.felder]]
+- [[opencivil.projekt.materialfelder]]
 - [[opencivil.projekt.namen]]
 
 ## Gebraucht von

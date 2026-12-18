@@ -26,6 +26,8 @@ from opencivil.material.basis import (
 )
 from opencivil.material.baustahl import BAUSTAHL_VORLAGEN, BAUSTAHLSORTEN, ERSTER_BAUSTAHL
 from opencivil.material.beton import BETON_VORLAGEN, BETONSORTEN, betonsorten_zum_anlegen
+from opencivil.material.boden import BODEN_VORLAGEN, BODENSORTEN, ERSTER_BODEN
+from opencivil.material.boden import SORTENNAMEN as BODENNAMEN
 from opencivil.material.betonstahl import ERSTER_STAHL, STAHL_VORLAGEN, STAHLSORTEN
 from opencivil.material.fluessigkeit import (
     ERSTE_FLUESSIGKEIT, FLUESSIGKEIT_VORLAGEN, FLUESSIGKEITSSORTEN, SORTENNAMEN,
@@ -95,13 +97,13 @@ class Materialart:
     """Die Sorten in der Folge, in der das Fenster «Neues Material» sie anbietet."""
 
     kennung: str
-    """Womit die Kennung beginnt: b1, s1, st1, sp1, h1, pb1, fl1, mw1."""
+    """Womit die Kennung beginnt: b1, s1, st1, sp1, h1, pb1, fl1, mw1, bo1."""
 
     eigene: str
     """
     Womit der Name eines eigenen Materials beginnt: BE1, S1, ST1 (Benutzer,
     2026-10-16), SP1 beim Spannstahl, H1 beim Holz, PB1 beim Profilblechstahl,
-    FL1 bei einer Fluessigkeit, MW1 beim Mauerwerk.
+    FL1 bei einer Fluessigkeit, MW1 beim Mauerwerk, BO1 bei einem Boden.
     """
 
     grundlage: str
@@ -136,8 +138,9 @@ class Materialart:
     """
     Ob die festen Sorten dieser Art in einer Norm stehen: dann heissen sie in
     der Oberflaeche «Normsorte nach SIA», mit der Marke «SIA». Das Wasser
-    steht in keiner (:mod:`opencivil.material.fluessigkeit`) -- es bleibt,
-    wie es ist, ist aber keine Normsorte.
+    steht in keiner (:mod:`opencivil.material.fluessigkeit`), das
+    Lockergestein auch nicht (:mod:`opencivil.material.boden`) -- sie
+    bleiben, wie sie sind, sind aber keine Normsorten.
     """
 
     def bauen(self, sorte: str, **angaben: Any) -> Baustoff:
@@ -255,6 +258,10 @@ MATERIALARTEN: Dict[str, Materialart] = {a.art.value: a for a in (
                 zum_anlegen(ERSTES_MAUERWERK, MAUERWERKSSORTEN), kennung="mw", eigene="MW",
                 grundlage=(T("Kennwerte des Standardmauerwerks nach SIA 266:2015, die Dichte nach"
                              " Vorgabe"))),
+    Materialart(Baustoffart.BODEN, BODENSORTEN, BODEN_VORLAGEN,
+                zum_anlegen(ERSTER_BODEN, BODENSORTEN), kennung="bo", eigene="BO",
+                grundlage=T("Kennwerte nach Vorgabe, nicht nachgeschlagen"),
+                namen=BODENNAMEN, aus_norm=False),
 )}
 
 #: Dieselben Zeilen nach ihrer Art -- fuer wen einen Baustoff hat statt des

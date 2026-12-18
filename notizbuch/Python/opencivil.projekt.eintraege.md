@@ -1,5 +1,5 @@
 ---
-erzeugt: 429695e713a9
+erzeugt: 3519797647c1
 art: modul
 tags: [modul]
 ---
@@ -263,6 +263,29 @@ Ein Kennwert, den es nicht gibt, ist ein Tippfehler: bis 2026-10-16
 fiel eine Abweichung «fck» still weg, und gerechnet wurde mit der
 Sorte. Bis 2026-12-11 prueft das erst das Bauen, und das Feld kannte
 die Grenze aus einer eigenen Angabe.
+
+#### MaterialEintrag._paare
+
+```python
+def _paare(self, wo: str) -> Iterator[ProjektFehler]
+```
+
+Je Kennwert, der einen anderen nicht uebersteigen darf
+([[opencivil.material.basis#KennwertVorlage|bis_kennwert]]), mit
+den Zahlen, die gelten ([[opencivil.projekt.eintraege#MaterialEintrag.zahl|zahl]]): die feuchte Raumlast eines
+Bodens nicht ueber der gesaettigten. Die Regeln einer Art stehen so an
+ihren Kennwerten, nicht hier; bis 2026-12-18 stand diese als Feld der
+Boeschung.
+
+#### MaterialEintrag.zahl
+
+```python
+def zahl(self, kurzname: str) -> Optional[float]
+```
+
+Die Zahl eines eingegebenen Kennwerts, die gilt, in der Einheit seiner
+Vorlage: ueberschrieben, abweichend, sonst die seiner Sorte – `None`,
+wo die Sorte keine hat, bei einem gerechneten.
 
 ### kleinste_neigung
 

@@ -21,7 +21,7 @@ from opencivil.geotechnik.gleiten import Gleiten
 from opencivil.geotechnik.grundbruch import Grundbruch
 
 from opencivil.projekt.aufbau.kern import (
-    Aufbau, Bauteil, material_von, ohne_kombination, schwerer_als_wasser,
+    Aufbau, Bauteil, material_von, ohne_kombination, schwerer_als_wasser, tragender_boden,
 )
 
 if TYPE_CHECKING:
@@ -39,19 +39,22 @@ def bauen(art: "Bauteilart", eintrag: GrundbruchEintrag, aufbau: Aufbau) -> Baut
     allein da, wie eine Platte ohne Einwirkung.
 
     Jede Zahl in der Einheit ihres Feldes (:func:`~opencivil.projekt.felder.als_groesse`)
-    -- bis 2026-10-18 stand sie hier ein zweites Mal. Das Wasser nur, wo es
-    wirkt: drainiert, nicht undrainiert (am Feld ``wasser``).
+    -- bis 2026-10-18 stand sie hier ein zweites Mal. Der Boden muss mit
+    seinem Verhalten tragen (:func:`~opencivil.projekt.aufbau.kern.tragender_boden`);
+    das Wasser nur, wo es wirkt: drainiert, nicht undrainiert (am Feld
+    ``wasser``) -- und dort muss der Boden gesaettigt schwerer sein als es.
     """
     g = partial(als_groesse, eintrag)
     wo = ort_von(eintrag)
+    boden = material_von(aufbau.baustoffe, eintrag, "boden", wo, T("Boden"))
+    tragender_boden(aufbau, boden, eintrag.verhalten, wo)
     wasser = material_von(aufbau.baustoffe, eintrag, "wasser", wo, T("Wasser"))
     if wasser is not None:
-        schwerer_als_wasser(eintrag.gamma, wasser, aufbau, wo)
+        schwerer_als_wasser(boden, wasser, aufbau, wo)
     fundament = Fundament(
-        name=eintrag.name, verhalten=eintrag.verhalten,
-        phi_k=g("phi_k"), gamma_phi=g("gamma_phi"), c_k=g("c_k"), gamma_c=g("gamma_c"),
-        s_u=g("s_u"), gamma_cu=g("gamma_cu"),
-        gamma=g("gamma"), wasser=wasser, q_Ed=g("q_Ed"), b=g("b"), L=g("L"),
+        name=eintrag.name, verhalten=eintrag.verhalten, boden=boden,
+        gamma_phi=g("gamma_phi"), gamma_c=g("gamma_c"), gamma_cu=g("gamma_cu"),
+        wasser=wasser, q_Ed=g("q_Ed"), b=g("b"), L=g("L"),
         t1=g("t1"), t=g("t"), alpha=g("alpha"), beta=g("beta"),
         delta_faktor=g("delta_faktor"), gamma_R=g("gamma_R"),
         praefix=f"{art.raum}.{eintrag.kennung}")

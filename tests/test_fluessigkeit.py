@@ -13,6 +13,7 @@ from opencivil.material.arten import MATERIALARTEN, keines
 from opencivil.projekt import Projekt
 from opencivil.projekt.aufbau.kern import kennwert
 from tests.unfertig import meldung
+from tests.boeden import pfahlschicht
 
 
 def raumlast(projekt, kennung):
@@ -55,9 +56,9 @@ class TestDieArt(unittest.TestCase):
         art = MATERIALARTEN["fluessigkeit"]
         self.assertEqual((art.mit_satz, art.aus_norm), (False, False))
         self.assertEqual({a for a, m in MATERIALARTEN.items() if not m.mit_satz},
-                         {"holz", "fluessigkeit", "mauerwerk"})
+                         {"holz", "fluessigkeit", "mauerwerk", "boden"})
         self.assertEqual({a for a, m in MATERIALARTEN.items() if not m.aus_norm},
-                         {"fluessigkeit"})
+                         {"fluessigkeit", "boden"})
 
     def test_die_woerter_nach_dem_geschlecht(self):
         art = MATERIALARTEN["fluessigkeit"]
@@ -92,31 +93,31 @@ class TestDerPfahl(unittest.TestCase):
 
     def test_eine_schicht_leichter_als_das_wasser(self):
         p, t = self.projekt()
-        t.schicht("Kies", d=3.0, gamma=20.0, phi_k=35.0)
-        t.schicht("Torf", d=20.0, gamma=10.0, phi_k=20.0)
+        pfahlschicht(p, t, "Kies", d=3.0, gamma=20.0, phi_k=35.0)
+        pfahlschicht(p, t, "Torf", d=20.0, gamma=10.0, phi_k=20.0)
         t.kombination("K", N_Ed=100.0)
-        self.assertEqual(meldung(p), "Pfahl 'P': Schicht 2: die Raumlast γ = 10 kN/m³ muss "
-                                     "grösser sein als die des Wassers «Wasser», γ_w = 10 kN/m³ – "
-                                     "sonst ist γ' nicht positiv.")
+        self.assertEqual(meldung(p), "Pfahl 'P': Schicht 2: der Boden «BO2» ist gesättigt mit "
+                                     "γ_g = 10 kN/m³ nicht schwerer als das Wasser «Wasser» mit "
+                                     "γ_w = 10 kN/m³ – unter dem Grundwasser trüge er nichts.")
 
     def test_aus_dem_versuch_zaehlt_das_gewicht_der_schichten_nicht(self):
         """Ohne Querlast gehen die Schichten in keine Rechnung ein, ihr Gewicht hält nichts an."""
         p, t = self.projekt(grundlage="statisch", R_ak=1000.0)
-        t.schicht("Torf", d=20.0, gamma=10.0, phi_k=20.0)
+        pfahlschicht(p, t, "Torf", d=20.0, gamma=10.0, phi_k=20.0)
         t.kombination("K", N_Ed=100.0)
         self.assertEqual(dict(p.aufbauen().unfertige), {})
 
     def test_ohne_wasser_fehlt_es_nur(self):
         p = Projekt(name="Probe")
         t = p.pfahl("P", stahl=p.stahl("B500B").kennung, beton=p.beton("C30/37").kennung)
-        t.schicht("Kies", d=20.0)
+        pfahlschicht(p, t, "Kies", d=20.0)
         t.kombination("K", N_Ed=100.0)
         self.assertEqual(t.wasser, "")
         self.assertEqual(meldung(p), "Pfahl 'P': Wasser: noch kein Material gewählt.")
 
     def test_das_wasser_steht_in_der_herleitung(self):
         p, t = self.projekt(t_w=3.0)
-        t.schicht("Kies", d=20.0)
+        pfahlschicht(p, t, "Kies", d=20.0)
         t.kombination("K", N_Ed=100.0)
         aufbau = p.aufbauen()
         loesung = aufbau.werk.loese(*aufbau.alle_nachweisziele())

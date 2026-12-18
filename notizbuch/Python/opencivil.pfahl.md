@@ -1,5 +1,5 @@
 ---
-erzeugt: 293c3afa84ae
+erzeugt: dbe9f948c427
 art: modul
 tags: [modul]
 ---
@@ -9,8 +9,9 @@ tags: [modul]
 
 * [[opencivil.pfahl.pfahl|pfahl]] – der Pfahl: Bohr- oder Mikropfahl, Masse,
   Querschnitt, Grundwasser und Beiwerte, als Vorgaben im Rechenwerk.
-* [[opencivil.pfahl.boden|boden]] – die Schichten des Baugrunds, die
-  Spannungen darin und die Stücke des Mantels.
+* [[opencivil.pfahl.boden|boden]] – die Schichten des Baugrunds, je mit
+  ihrem Boden; die Spannungen darin und die Stücke des Mantels rechnet
+  [[opencivil.geotechnik.profil|profil]].
 * [[opencivil.pfahl.buch|buch]] – die Zahlen des Buches von Lang, Huder,
   Amann und Puzrin: Bilder 12.4 und 12.5, örtliches Abscheren, K_0.
 * [[opencivil.pfahl.achse|achse]] – was beide Nachweise längs der Achse

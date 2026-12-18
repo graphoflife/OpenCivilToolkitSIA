@@ -37,7 +37,7 @@ SAETZE: Dict[str, str] = {
             "[Raumlast:sg], for water 10 kN/m³"),
     "gleitet das Fundament im Boden: T_Rd = b · L · s_u,d / γ_R, Gl. (32) – ohne Sohlreibung":
         (
-            "the [Fundament:sg] slides within the soil: T_Rd = b · L · s_u,d / γ_R, Eq. (32) – "
+            "the [Fundament:sg] slides within the [Boden:sg]: T_Rd = b · L · s_u,d / γ_R, Eq. (32) – "
             "without base friction"),
     "in der Sohle, zur Seite, auf der das Gelände abfällt":
         "in the [Fundamentsohle:sg], towards the side where the terrain falls away",
@@ -78,10 +78,18 @@ SAETZE: Dict[str, str] = {
             "b is the shorter side; a strip [Fundament:sg] is a very long one. The tool does not "
             "calculate an [Ausmitte:sg]: for an eccentric [Last:sg], enter the effective "
             "dimensions b − 2e and L − 2e (ch. 9.2.11; SIA 267:2013, Figure 4)"),
+    "Der Boden unter dem Fundament – seine Raumlasten und seine Festigkeit gelten hier":
+        "The [Boden:sg] below the [Fundament:sg] – its [Raumlast:pl] and its strength apply here",
     (
-        "eine Raumlast über und unter dem Wasser; das Buch nimmt unter ihm die gesättigte (Kap. "
-        "1.4), mit der feuchten wird γ' etwas kleiner, auf der sicheren Seite"):
+        "die Raumlasten des Bodens über und unter dem Grundwasser; unter ihm zählt die gesättigte "
+        "(Kap. 1.4)"):
         (
-            "a single [Raumlast:sg] above and below the water; the book takes the saturated one "
-            "below it (ch. 1.4), with the moist one γ' becomes somewhat smaller, on the safe side"),
+            "the [Raumlast:pl] of the [Boden:sg] above and below the [Grundwasser:sg]; below it, "
+            "the saturated one counts (ch. 1.4)"),
+    (
+        "ein Boden aus den Materialien: seine Raumlasten und seine Festigkeit gelten unter dem "
+        "Fundament"):
+        (
+            "[Boden:a] from the [Material:pl]: its [Raumlast:pl] and its strength apply below the "
+            "[Fundament:sg]"),
 }

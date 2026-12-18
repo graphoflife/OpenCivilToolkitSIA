@@ -1,5 +1,5 @@
 ---
-erzeugt: 86cee4557ba5
+erzeugt: bcc78ab0d547
 art: modul
 tags: [modul]
 ---
@@ -33,6 +33,12 @@ Grundbruch das Wasser des Projekts. Ob der Boden schwerer ist als es, prueft
 der Aufbau ([[opencivil.projekt.aufbau.grundbruch]]) – nur er kennt das
 Gewicht des Wassers.
 
+Seit 2026-12-18 ist auch der Boden ein Material ([[opencivil.material.boden]]):
+statt phi_k, c_k, s_u und gamma am Eintrag waehlt der Grundbruch einen Boden
+des Projekts; das Verhalten und die Partialfaktoren bleiben hier. Unter dem
+Wasser zaehlt seither die gesaettigte Raumlast, gamma' = gamma_g - gamma_w
+(Kap. 1.4), statt gamma - gamma_w.
+
 ## Inhalt
 
 ### GrundbruchkombinationEintrag
@@ -54,11 +60,11 @@ Eine Einwirkung auf das Fundament: N normal zur Sohle, T in ihrer Richtung, in k
 
 ```python
 @dataclass
-class GrundbruchEintrag(Festigkeitswerte, BauteilEintrag)
+class GrundbruchEintrag(Bodenwahl, BauteilEintrag)
 ```
 
-Ein Flachfundament auf seinem Baugrund, mit seinen Einwirkungen – womit
-der Boden traegt, erbt es von [[opencivil.projekt.boden#Festigkeitswerte|Festigkeitswerte]],
+Ein Flachfundament auf seinem Baugrund, mit seinen Einwirkungen – den
+Boden und wie er traegt, erbt es von [[opencivil.projekt.boden#Bodenwahl|Bodenwahl]],
 wie Pfahl und Boeschung.
 
 - `BEZEICHNUNG = T('Grundbruch')`
@@ -69,7 +75,6 @@ wie Pfahl und Boeschung.
 - `gamma_phi: float = bereich(1.2, heisst=T('Partialfaktor γ_φ'), ueber=0.0)` – Partialfaktor des Reibungswinkels – SIA 267:2013, 5.3.2.2.
 - `gamma_c: float = bereich(1.5, heisst=T('Partialfaktor γ_c'), ueber=0.0)` – Partialfaktor der Kohäsion. Sie zählt nur, wo sie dauerhaft wirkt (SIA 267:2013, 8.5.1.6).
 - `gamma_cu: float = bereich(1.5, heisst=T('Partialfaktor γ_cu'), ueber=0.0)` – Partialfaktor der undrainierten Scherfestigkeit – SIA 267:2013, 5.3.2.2, Tabelle 1. Bis 2026-11-19 galt dafür gamma_c, mit demselben Wert.
-- `gamma: float = bereich(21.0, heisst=T('Raumlast γ'), einheit=KN_PRO_M3, ueber=0.0)` – Raumlast des Bodens in kN/m³, über und unter dem Wasser dieselbe: unter ihm zählt gamma - gamma_w. Das Buch nimmt dort die gesättigte Raumlast (Kap. 1.4); mit der feuchten wird gamma' etwas kleiner, auf der sicheren Seite.
 - `wasser: str = materialfeld('fluessigkeit', wirkt=wenn('verhalten', Verhalten.DRAINI…` – Die Kennung des Grundwassers, einer Fluessigkeit – nur drainiert, fuer gamma': undrainiert gelten totale Spannungen, das Wasser wirkt dort nicht. Bis 2026-11-27 stand hier die Zahl gamma_w = 10 kN/m³.
 - `q_Ed: float = bereich(0.0, heisst=T('Auflast q_Ed'), einheit=KPA, ab=0.0)` – Auflast neben dem Fundament in kPa. Sie zählt nur, wenn sie dauernd und auf beiden Seiten mindestens über L_Gl liegt (Kap. 9.2.5); sie wirkt günstig.
 - `b: float = bereich(1.0, heisst=T('Breite b'), einheit=M, ueber=0.0)` – Breite des Fundaments in m – die kürzere Seite.

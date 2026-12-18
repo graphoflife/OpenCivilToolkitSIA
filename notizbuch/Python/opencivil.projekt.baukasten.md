@@ -1,5 +1,5 @@
 ---
-erzeugt: 1fc0575eb8bb
+erzeugt: 5a26fae35aee
 art: modul
 tags: [modul]
 ---
@@ -103,6 +103,14 @@ def mauerwerk(self, sorte: str=ERSTES_MAUERWERK) -> MaterialEintrag
 
 Ein Standardmauerwerk nach SIA 266 – Kennung `mw1`, `mw2` ...
 
+#### Baukasten.boden
+
+```python
+def boden(self, sorte: str=ERSTER_BODEN) -> MaterialEintrag
+```
+
+Ein Boden, das Lockergestein – Kennung `bo1`, `bo2` ...
+
 #### Baukasten.eigener_beton
 
 ```python
@@ -162,6 +170,17 @@ def eigenes_mauerwerk(self, vorlage: str=ERSTES_MAUERWERK) -> MaterialEintrag
 
 Ein eigenes Mauerwerk, `MW1`, `MW2` ... – ein deklariertes etwa,
 die Werte seiner Deklaration in `abweichungen`; siehe [[opencivil.projekt.baukasten#Baukasten.eigener_beton|eigener_beton]].
+
+#### Baukasten.eigener_boden
+
+```python
+def eigener_boden(self, vorlage: str=ERSTER_BODEN, name: str='', **kennwerte: float) -> MaterialEintrag
+```
+
+Ein eigener Boden, `BO1`, `BO2` ... – oder `name`, etwa «Kies»
+–, seine Zahlen als `kennwerte`: `gamma=19.0, phi_k=34.0`, in den
+Einheiten des Bodens ([[opencivil.material.boden]]); die anderen
+sind die der Sorte `vorlage`. Siehe [[opencivil.projekt.baukasten#Baukasten.eigener_beton|eigener_beton]].
 
 #### Baukasten.material_anlegen
 
@@ -427,6 +446,7 @@ passende – bei Platte, Durchstanzen und Pfahl gleich.
 
 - [[opencivil.core.sprache]]
 - [[opencivil.material.arten]]
+- [[opencivil.material.boden]]
 - [[opencivil.material.fluessigkeit]]
 - [[opencivil.material.mauerwerk]]
 - [[opencivil.projekt.balkensystem]]

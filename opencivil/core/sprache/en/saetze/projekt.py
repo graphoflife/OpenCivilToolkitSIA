@@ -438,7 +438,6 @@ SAETZE: Dict[str, str] = {
         "Unknown [Sorte:sg] “{sorte}” for {art}. Available: {sorten}.",
     "Verformung": "[Verformung:Sg]",
     "Verformungsfall": "[Verformung:Sg] case",
-    "Verformungsmodul E_s,k": "[Verformung:Sg] modulus E_s,k",
     "Verhaltensbeiwert q_x": "[Verhaltensbeiwert:Sg] q_x",
     "Verhaltensbeiwert q_y": "[Verhaltensbeiwert:Sg] q_y",
     "Verhältnis der Endmomente um {achse}, −1 bis 1":
@@ -501,7 +500,7 @@ SAETZE: Dict[str, str] = {
         "noch Boden, der ihn trägt."):
         (
             "the toe is at {fuss:g} m, the layers reach down to {bis:g} m – below the toe there is"
-            " still no soil to carry it."),
+            " still no [Boden:sg] to carry it."),
     (
         "der Querschnitt «{q.name}» nimmt eine {welche}, die es nicht mehr gibt – eine andere "
         "wählen."):
@@ -538,7 +537,6 @@ SAETZE: Dict[str, str] = {
             "the tool only calculates [Kern:a] made of [Stahlbeton:sg]"),
     "die Querschnittsanalyse «{unfertig.name}» rechnet nicht ({unfertig.grund})":
         "the [Querschnittsanalyse:sg] “{unfertig.name}” cannot be calculated ({unfertig.grund})",
-    "die Raumlast": "the [Raumlast:sg]",
     "die Sandbox ({app}) fehlt – eine Sandbox lässt sich nicht löschen, nur zurücksetzen.":
         "the sandbox ({app}) is missing – a sandbox cannot be deleted, only reset.",
     "die Sandbox heisst «{SANDBOX}», nicht «{sandbox.name}».":
@@ -696,12 +694,6 @@ SAETZE: Dict[str, str] = {
     "{satz}.": "{satz}.",
     "{self.n} Stäbe ⌀ {self.phi_l:g} berühren sich auf dem Kreis mit r_s = {r_s:g} mm.":
         "{self.n} bars ⌀ {self.phi_l:g} touch each other on the circle with r_s = {r_s:g} mm.",
-    (
-        "{was} γ = {gamma:g} kN/m³ muss grösser sein als die des Wassers «{wasser.name}», γ_w = "
-        "{gamma_w:g} kN/m³ – sonst ist γ' nicht positiv."):
-        (
-            "{was} γ = {gamma:g} kN/m³ must be greater than that of the water “{wasser.name}”, γ_w"
-            " = {gamma_w:g} kN/m³ – otherwise γ − γ_w is not positive."),
     "{wert} gibt es als '{f.name}' nicht. Möglich sind: {moeglich}.":
         "{wert} does not exist as “{f.name}”. Possible values: {moeglich}.",
     (
@@ -930,12 +922,12 @@ SAETZE: Dict[str, str] = {
         "weniger, und der Grundbruch geht nicht auf."):
         (
             "[Fundament:A] 1.5 × 1.5 m, the [Grundwasser:sg] above the [Fundamentsohle:sg]: under "
-            "water the soil weighs less, and the [Grundbruch:sg] check is not satisfied."),
+            "water the [Boden:sg] weighs less, and the [Grundbruch:sg] check is not satisfied."),
     (
         "Ein Fundament 2.0 × 2.5 m, 1.2 m tief in drainiertem Boden mit φ'_k = 32°, das "
         "Grundwasser tiefer als der Gleitkörper. Erfüllt."):
         (
-            "[Fundament:A] 2.0 × 2.5 m, 1.2 m deep in drained soil with φ'_k = 32°, the "
+            "[Fundament:A] 2.0 × 2.5 m, 1.2 m deep in drained [Boden:sg] with φ'_k = 32°, the "
             "[Grundwasser:sg] deeper than the [Gleitkörper:sg]. Satisfied."),
     (
         "Ein Fundament 2.0 × 2.5 m: bis zur Sohle 1.2 m Aushub – so weit belastet es den Boden "
@@ -943,7 +935,7 @@ SAETZE: Dict[str, str] = {
         "Silt, darunter Moräne."):
         (
             "[Fundament:A] 2.0 × 2.5 m: 1.2 m of excavation down to the [Fundamentsohle:sg] – up "
-            "to that amount it reloads the soil –, the rest of the contact pressure is first "
+            "to that amount it reloads the [Boden:sg] –, the rest of the contact pressure is first "
             "loading. Below the gravel a soft silt, below that moraine."),
     "Ein Gebäude, dessen Dach noch keinen Kern hat: statt zu rechnen sagt es, was fehlt.":
         (
@@ -1566,4 +1558,68 @@ SAETZE: Dict[str, str] = {
         (
             "The same [Wand:sg] with “Tension only horizontal and vertical”: ties lie like "
             "[Bewehrung:sg], here with a 0.5 m grid. Then “Find [Fachwerk:sg]”."),
+    "'{feld}' ist keine Zahl": "“{feld}” is not a number",
+    "bleibt, solange noch darauf zeigt: {verweise}.":
+        "stays as long as something still points to it: {verweise}.",
+    (
+        "der Boden «{boden}» ist gesättigt mit γ_g = {gamma_g:g} kN/m³ nicht schwerer als das "
+        "Wasser «{wasser}» mit γ_w = {gamma_w:g} kN/m³ – unter dem Grundwasser trüge er nichts."):
+        (
+            "the [Boden:sg] “{boden}”, saturated with γ_g = {gamma_g:g} kN/m³, is not heavier than"
+            " the water “{wasser}” with γ_w = {gamma_w:g} kN/m³ – below the [Grundwasser:sg] it "
+            "would carry nothing."),
+    "jede Kombination ist ausgeschaltet": "every combination is switched off",
+    "noch keine Kombination – unter «Einwirkungen» eine anlegen":
+        "no combination yet – create one under “[Einwirkung:Pl]”",
+    "{wo}: der Hang wählt jetzt den Boden {boeden}, mit den bisherigen Werten.":
+        "{wo}: the hillside now selects the [Boden:sg] {boeden}, with the previous values.",
+    (
+        "{wo}: statt {werte} ist jetzt der Boden «{boden}» mit diesen Werten gewählt, unter dem "
+        "Grundwasser mit γ_g = {gamma_g:g} kN/m³ wie bisher."):
+        (
+            "{wo}: instead of {werte}, the [Boden:sg] “{boden}” with these values is now selected,"
+            " below the [Grundwasser:sg] with γ_g = {gamma_g:g} kN/m³ as before."),
+    (
+        "{wo}: {n:die Schicht|die Schichten} {schichten} und der Hang wählen jetzt {m:den "
+        "Boden|die Böden} {boeden}, mit den bisherigen Werten."):
+        (
+            "{wo}: {n:the layer|the layers} {schichten} and the hillside now select {m:the "
+            "[Boden:sg]|the [Boden:pl]} {boeden}, with the previous values."),
+    (
+        "{wo}: {n:die Schicht|die Schichten} {schichten} {n:wählt|wählen} jetzt {m:den Boden|die "
+        "Böden} {boeden}, mit den bisherigen Werten und unter dem Grundwasser mit γ_g = γ wie "
+        "bisher."):
+        (
+            "{wo}: {n:the layer|the layers} {schichten} now {n:selects|select} {m:the "
+            "[Boden:sg]|the [Boden:pl]} {boeden}, with the previous values and below the "
+            "[Grundwasser:sg] with γ_g = γ as before."),
+    (
+        "{wo}: {n:die Schicht|die Schichten} {schichten} {n:wählt|wählen} jetzt {m:den Boden|die "
+        "Böden} {boeden}, mit den bisherigen Werten."):
+        (
+            "{wo}: {n:the layer|the layers} {schichten} now {n:selects|select} {m:the "
+            "[Boden:sg]|the [Boden:pl]} {boeden}, with the previous values."),
+    "«{name}» ist {keines}": "“{name}” is {keines}",
+    "Auffüllung": "Fill",
+    "Gehängelehm": "Colluvial loam",
+    "Kies": "Gravel",
+    "Kies, sandig": "Gravel, sandy",
+    "Kiessand": "Sand and gravel",
+    "Moräne": "Moraine",
+    "Sand": "Sand",
+    "Sand, gesättigt": "Sand, saturated",
+    "Sand, siltig": "Sand, silty",
+    "Seeton": "Lake clay",
+    "Seeton, vorbelastet": "Lake clay, overconsolidated",
+    "Silt, sandig": "Silt, sandy",
+    "Silt, tonig": "Silt, clayey",
+    "Ton": "Clay",
+    "Ton, gesättigt": "Clay, saturated",
+    "Ton, mittelsteif": "Clay, medium stiff",
+    "Ton, siltig": "Clay, silty",
+    "Ton, steif": "Clay, stiff",
+    "Ton, weich": "Clay, soft",
+    "Ufersand": "Shore sand",
+    "Hanglehm": "Hillside loam",
+    "Hangschutt": "Scree",
 }

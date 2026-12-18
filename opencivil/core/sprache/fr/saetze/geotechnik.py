@@ -8,12 +8,12 @@ SAETZE: Dict[str, str] = {
         "1 bei rauer Sohle mit dem Bruch im Boden, ½ bis ⅔ bei glatter mit dem Bruch in der Fuge; "
         "δ_k höchstens 35°"):
         (
-            "1 pour une base rugueuse avec [Bruch:sg] dans le sol, ½ à ⅔ pour une base lisse avec "
+            "1 pour une base rugueuse avec [Bruch:sg] dans [Boden:le], ½ à ⅔ pour une base lisse avec "
             "[Bruch:sg] dans le joint ; δ_k au plus 35°"),
     "Abstand {wer} von der Ecke, längs {laengs}": "Distance {wer} à [Ecke:le], le long de {laengs}",
     "Angaben zum Fundament": "Données [Fundament:du]",
     "Auflast neben dem Fundament": "[Auflast:Sg] à côté [Fundament:du]",
-    "Boden": "Sol",
+    "Boden": "[Boden:Sg]",
     "Breite des Fundaments": "Largeur [Fundament:du]",
     "Dauernde Auflast neben dem Fundament": "[Auflast:Sg] permanente à côté [Fundament:du]",
     (
@@ -66,15 +66,12 @@ SAETZE: Dict[str, str] = {
     "Pressung aus Wiederbelastung": "Pression due au rechargement",
     "Pressung in der Sohle": "Pression sur [Fundamentsohle:le]",
     "Punkt K": "Point K",
-    "Raumlast Boden": "[Raumlast:Sg] du sol",
-    "Raumlast des Bodens unter Auftrieb": "[Raumlast:Sg] du sol déjaugé",
-    "Raumlast des Bodens, ohne Partialfaktor": "[Raumlast:Sg] du sol, sans [Partialfaktor:sg]",
+    "Raumlast des Bodens unter Auftrieb": "[Raumlast:Sg] [Boden:du] déjaugé",
+    "Raumlast des Bodens, ohne Partialfaktor": "[Raumlast:Sg] [Boden:du], sans [Partialfaktor:sg]",
     "Raumlast des Grundwassers": "[Raumlast:Sg] [Grundwasser:du]",
     "Reibung der Sohle": "Frottement à [Fundamentsohle:le]",
-    "Reibungswinkel": "[Reibungswinkel:Sg]",
     "Reibungswinkel, Bemessungswert": "[Reibungswinkel:Sg], [Bemessungswert:sg]",
     "Reibungswinkel, charakteristisch": "[Reibungswinkel:Sg], caractéristique",
-    "Scherfestigkeit": "[Scherfestigkeit:Sg]",
     "Seitliche Auflast": "[Auflast:Sg] latérale",
     "Setzung – {fundament.name}": "[Setzung:Sg] – {fundament.name}",
     "Sohlneigung": "Inclinaison de la base",
@@ -111,7 +108,7 @@ SAETZE: Dict[str, str] = {
             "b_γ avec tan φ comme dans le tableau 9.2.18 – le texte du chapitre indique tan α ; le"
             " tableau et la formule de b_q utilisent tan φ."),
     "bis zu der Spannung, die der Boden schon getragen hat":
-        "jusqu’à [Spannung:le] que le sol a déjà supportée",
+        "jusqu’à [Spannung:le] que [Boden:le] a déjà supportée",
     "der Mitte": "du centre",
     "die kürzere Seite": "le petit côté",
     "jede Schicht wird in gleich dicke Teilschichten geteilt":
@@ -123,7 +120,7 @@ SAETZE: Dict[str, str] = {
     "schlaff – Mitte": "souple – centre",
     "starr – Punkt K": "rigide – point K",
     "was darüber hinausgeht und den Boden zum ersten Mal belastet":
-        "ce qui va au-delà et sollicite le sol pour la première fois",
+        "ce qui va au-delà et sollicite [Boden:le] pour la première fois",
     "M_E-Wert der #, Erstbelastung": "Valeur M_E de #, premier chargement",
     "M_E-Wert der #, Wiederbelastung": "Valeur M_E de #, rechargement",
     (
@@ -196,8 +193,8 @@ SAETZE: Dict[str, str] = {
         "vor dem Fundament wird nicht angesetzt."):
         (
             "Le joint de la base doit reprendre la force T sur [Fundamentsohle:le] : en conditions"
-            " drainées par frottement entre [Fundament:le] et le sol, en conditions non drainées "
-            "par [Scherfestigkeit:le] du sol. [Erdwiderstand:Le] devant [Fundament:le] n’est pas "
+            " drainées par frottement entre [Fundament:le] et [Boden:le], en conditions non drainées "
+            "par [Scherfestigkeit:le] [Boden:du]. [Erdwiderstand:Le] devant [Fundament:le] n’est pas "
             "prise en compte."),
     "Die Setzung braucht mindestens eine Schicht.": "[Setzung:Le] nécessite au moins une couche.",
     (
@@ -248,10 +245,10 @@ SAETZE: Dict[str, str] = {
         "belastet war, mit dem Modul der Wiederbelastung M'_E, was darüber hinausgeht, mit dem der"
         " Erstbelastung M_E. Unter der untersten Schicht gilt der Baugrund als unzusammendrückbar."):
         (
-            "Sous [Last:le], le squelette granulaire du sol se comprime. Pour chaque sous-couche "
+            "Sous [Last:le], le squelette granulaire [Boden:du] se comprime. Pour chaque sous-couche "
             "comptent [Spannung:le] supplémentaire qui parvient encore à sa profondeur depuis la "
             "pression sur [Fundamentsohle:le], et la valeur M_E de sa couche : ce qui ne recharge "
-            "le sol que jusqu’au niveau qu’il a déjà supporté, avec le module de rechargement "
+            "[Boden:le] que jusqu’au niveau qu’il a déjà supporté, avec le module de rechargement "
             "M'_E ; ce qui va au-delà, avec celui du premier chargement M_E. Sous la couche la "
             "plus basse, [Baugrund:le] est considéré comme incompressible."),
     (
@@ -262,7 +259,7 @@ SAETZE: Dict[str, str] = {
         "Form, Tiefe, Lastneigung, Geländeneigung und Sohlneigung."):
         (
             "Lors [Grundbruch:du], [Gleitkörper:un] se forme sous [Fundamentsohle:le] et repousse "
-            "le sol latéralement et vers le haut. La formule de capacité portante étendue compose "
+            "[Boden:le] latéralement et vers le haut. La formule de capacité portante étendue compose "
             "sa [Widerstand:sg] de trois parties : [Kohäsion:le], [Auflast:le] latérale à côté "
             "[Fundament:du] et le poids [Gleitkörper:du] – chacune avec [Tragfähigkeitsfaktor:un] "
             "et les corrections de forme, de profondeur, d’inclinaison [Last:de], d’inclinaison du"
@@ -277,14 +274,6 @@ SAETZE: Dict[str, str] = {
             "Les corrections ne figurent alors pas comme facteurs, mais comme termes de la somme "
             "entre parenthèses."),
     "des Punktes K": "du point K",
-    "drainiert braucht φ'_k oder c'_k über null":
-        "en conditions drainées, φ'_k ou c'_k doit être supérieur à zéro",
-    "drainiert braucht φ'_k über null; ohne Reibung undrainiert rechnen, mit s_u,k":
-        (
-            "en conditions drainées, φ'_k doit être supérieur à zéro ; sans frottement, calculer "
-            "en conditions non drainées, avec s_u,k"),
-    "undrainiert braucht s_u,k über null":
-        "en conditions non drainées, s_u,k doit être supérieur à zéro",
     (
         "γ_R = 1.0: SIA 267:2013 lässt das nur bei bewährten, zuverlässigen Verfahren zu "
         "(8.5.2.1), sonst gilt bis 1.2. Die Tragfähigkeitsformel nennt das Buch eine Näherung "
@@ -335,11 +324,10 @@ SAETZE: Dict[str, str] = {
         "9.2.10). Bei Schichten erlaubt SIA 267:2013, 8.4.4.1, vorsichtig gemittelte Werte über "
         "die Schichten, die der Bruch erfasst."):
         (
-            "Le sol est homogène jusqu’à H_Gl sous [Fundamentsohle:le], comme le suppose le livre "
+            "[Boden:Le] est homogène jusqu’à H_Gl sous [Fundamentsohle:le], comme le suppose le livre "
             "(chap. 9.2.10). En présence de couches, SIA 267:2013, 8.4.4.1, admet des valeurs "
             "moyennées avec prudence sur les couches que touche [Bruch:le]."),
     "drainiert": "drainé",
-    "nur, wo sie dauerhaft wirkt ({stelle})": "seulement là où elle agit durablement ({stelle})",
     (
         "Das Gelände fällt mit β = {beta:.1f}° steiler ab als φ'_k = {phi:.1f}°: der Erdwiderstand"
         " nach Coulomb verlangt β ≥ −φ'_k."):
@@ -389,4 +377,19 @@ SAETZE: Dict[str, str] = {
         (
             "Avec φ'_k = {phi:.1f}°, δ = {delta:.1f}°, α = {alpha:.1f}° et β = {beta:.1f}°, "
             "Coulomb ne donne [Erdwiderstand:aucun] finie."),
+    "Raumlast des Bodens unter dem Grundwasser, gesättigt":
+        "[Raumlast:Sg] [Boden:du] sous [Grundwasser:le], saturé",
+    "der Boden «{name}» hat keine undrainierte Scherfestigkeit s_u,k":
+        "[Boden:le] « {name} » n’a pas de [Scherfestigkeit:sg] non drainée s_u,k",
+    (
+        "der Boden «{name}» hat keinen Reibungswinkel φ'_k; ohne Reibung undrainiert rechnen, mit "
+        "s_u,k"):
+        (
+            "[Boden:le] « {name} » n’a pas [Reibungswinkel:de] φ'_k ; sans frottement, calculer en"
+            " non drainé, avec s_u,k"),
+    "der Boden «{name}» hat weder Reibungswinkel φ'_k noch Kohäsion c'_k":
+        "[Boden:le] « {name} » n’a ni [Reibungswinkel:sg] φ'_k ni [Kohäsion:sg] c'_k",
+    "die Kohäsion zählt nur, wo sie dauerhaft wirkt ({stelle})":
+        "[Kohäsion:le] ne compte que là où elle agit durablement ({stelle})",
+    "{was}, «{boden}»": "{was}, « {boden} »",
 }

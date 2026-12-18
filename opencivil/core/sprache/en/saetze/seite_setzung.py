@@ -12,7 +12,7 @@ SAETZE: Dict[str, str] = {
         "Pressung aus Wiederbelastung: bis zu der Spannung, die der Boden schon getragen hat – "
         "etwa bis zum Gewicht des Aushubs"):
         (
-            "Contact pressure from reloading: up to the [Spannung:sg] the soil has already carried"
+            "Contact pressure from reloading: up to the [Spannung:sg] the [Boden:sg] has already carried"
             " – e.g. up to the weight of the excavation"),
     "Starr: im Punkt K, die mittlere Setzung – schlaff: unter der Mitte, die grösste":
         "Rigid: at point K, the mean [Setzung:sg] – flexible: under the centre, the largest",
@@ -40,4 +40,8 @@ SAETZE: Dict[str, str] = {
         (
             "to be set per [Bauwerk:sg], there is no general figure (SIA 267:2013, 8.5.4.1; ch. "
             "8.12)"),
+    "Der Boden der Schicht – seine M_E-Werte gelten für sie":
+        "The [Boden:sg] of the layer – its M_E values apply to it",
+    "je Schicht ein Boden aus den Materialien: seine M_E-Werte gelten für die Schicht":
+        "per layer [Boden:a] from the [Material:pl]: its M_E values apply to the layer",
 }

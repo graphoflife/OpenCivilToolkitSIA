@@ -1,5 +1,5 @@
 ---
-erzeugt: e709aa4a12bf
+erzeugt: 63bf38870620
 art: modul
 tags: [modul]
 ---
@@ -119,7 +119,7 @@ bis zur Grenzstauchung nach Vorgabe.
 - `BLOCK = Rechenwahl(arten=Rechenarten.alle(Rechenart.BLOCK))`
 - `PLASTISCH = Rechenwahl(holz=Holzrechnungen.alle(Holzrechnung.PLASTISCH))`
 - `Kennwert = Callable[[str], Optional[float]]` – Der Wert eines Kennwerts in SI – `None`, wo die Loesung ihn nicht hat.
-- `KURVEN = {Baustoffart.BETON: _betonkurve, Baustoffart.BETONSTAHL: partial(_kni…` – Je Materialart ihre Spannung-Dehnung-Linie, aus dem Material und den Kennwerten einer Loesung: wo es eines gibt, ein Gesetz des Querschnitts. Beim Spannstahl sagt die Sorte, ob es Litzen gibt. Eine Fluessigkeit traegt nichts und hat keine; ein Mauerwerk auch nicht – SIA 266:2015 nennt fuer seine Nachweise keine Linie.
+- `KURVEN = {Baustoffart.BETON: _betonkurve, Baustoffart.BETONSTAHL: partial(_kni…` – Je Materialart ihre Spannung-Dehnung-Linie, aus dem Material und den Kennwerten einer Loesung: wo es eines gibt, ein Gesetz des Querschnitts. Beim Spannstahl sagt die Sorte, ob es Litzen gibt. Eine Fluessigkeit traegt nichts und hat keine; ein Mauerwerk auch nicht – SIA 266:2015 nennt fuer seine Nachweise keine Linie –, ein Boden ebenso wenig.
 
 ## Braucht
 

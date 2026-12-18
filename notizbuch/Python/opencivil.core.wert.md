@@ -1,5 +1,5 @@
 ---
-erzeugt: 333f10031919
+erzeugt: d840fa5487ec
 art: modul
 tags: [modul]
 ---
@@ -330,6 +330,7 @@ def beschreibung(self) -> str
 - [[opencivil.erddruck.herleitung]]
 - [[opencivil.ergebnis]]
 - [[opencivil.fachwerkmodell.werk]]
+- [[opencivil.geotechnik.boden]]
 - [[opencivil.geotechnik.fundament]]
 - [[opencivil.geotechnik.gleiten]]
 - [[opencivil.geotechnik.grundbruch]]

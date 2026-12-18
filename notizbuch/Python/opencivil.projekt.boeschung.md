@@ -1,5 +1,5 @@
 ---
-erzeugt: 40b8f50b56e0
+erzeugt: 1c3adc4e54c4
 art: modul
 tags: [modul]
 ---
@@ -10,8 +10,8 @@ tags: [modul]
 ## VERANTWORTUNG
 
 Der [[opencivil.projekt.boeschung#BoeschungEintrag|BoeschungEintrag]]: eine Böschung im Schnitt, gezeichnet aus
-Knoten – ihre Schichten, je die Linie ihrer Oberkante mit den Werten ihres
-Bodens, ihr Grundwasserspiegel und der Spiegel nach einer raschen
+Knoten – ihre Schichten, je die Linie ihrer Oberkante mit ihrem Boden,
+ihr Grundwasserspiegel und der Spiegel nach einer raschen
 Absenkung, die Gleitkreise von Hand, je ein
 Mittelpunkt mit seinem Radius, die Gleitpolygone von Hand, je ein
 Polygonzug, die Suchraster, je ein Viereck mit der Zahl seiner
@@ -34,19 +34,18 @@ Schichten zugleich.
 
 ## KOORDINATEN UND EINHEITEN
 
-x nach rechts, y nach oben, in m. Raumlasten in kN/m³, Kohäsion und
-Scherfestigkeit in kPa, der Reibungswinkel in Grad.
+x nach rechts, y nach oben, in m.
 
 
 ## DER BODEN JE SCHICHT
 
-γ über dem Grundwasser, γ_g unter ihm, gesättigt – statt γ_r im Plan vom
-2026-11-27: so heisst die gesättigte Raumlast im Buch (Kap. 1.4), und unter
-dem Wasser zählt γ' = γ_g − γ_w. Feucht wiegt ein Boden nie mehr als
-gesättigt; das Feld γ weist eine grössere Zahl ab. Die Vorgaben wie beim
-Pfahl – γ = 20 kN/m³, drainiert mit φ'_k = 30° und c'_k = 0, undrainiert
-mit s_u,k = 50 kPa –, γ_g = 21 kN/m³ eins darüber: nach Vorgabe, nicht
-nachgeschlagen.
+Jede Schicht und der Hang wählen einen Boden, ein Material
+([[opencivil.material.boden]]), und womit er trägt, drainiert oder
+undrainiert. Seine Raumlasten: γ über dem Grundwasser, γ_g unter ihm,
+gesättigt – statt γ_r im Plan vom 2026-11-27: so heisst die gesättigte
+Raumlast im Buch (Kap. 1.4), und unter dem Wasser zählt γ' = γ_g − γ_w.
+Bis 2026-12-18 standen die Zahlen an der Schicht, mit den Vorgaben
+γ = 20 kN/m³, γ_g = 21 kN/m³, φ'_k = 30°, c'_k = 0 und s_u,k = 50 kPa.
 
 
 ## DER NACHWEIS
@@ -132,29 +131,16 @@ Ein Punkt des Schnitts, in m.
 - `x: float = bereich(0.0, heisst='x', einheit=M)`
 - `y: float = bereich(0.0, heisst='y', einheit=M)`
 
-### Bodenwerte
-
-```python
-@dataclass
-class Bodenwerte(Festigkeitswerte)
-```
-
-Die Werte eines Bodens: einer Schicht, und eines Hangs – an einer Stelle,
-für beide. Womit er trägt, erbt er von
-[[opencivil.projekt.boden#Festigkeitswerte|Festigkeitswerte]], wie Pfahl und
-Grundbruch; die Raumlasten sind die der Böschung.
-
-- `gamma: float = bereich(20.0, heisst=T('Raumlast γ'), einheit=KN_PRO_M3, ueber=0.0, b…` – Über dem Grundwasser, feucht.
-- `gamma_g: float = bereich(21.0, heisst=T('Raumlast gesättigt γ_g'), einheit=KN_PRO_M3, …` – Unter dem Grundwasser.
-
 ### BoeschungsschichtEintrag
 
 ```python
 @dataclass
-class BoeschungsschichtEintrag(Bodenwerte)
+class BoeschungsschichtEintrag(Bodenwahl)
 ```
 
-Eine Schicht: die Linie ihrer Oberkante, von Rand zu Rand, und die Werte ihres Bodens.
+Eine Schicht: die Linie ihrer Oberkante, von Rand zu Rand, und ihr Boden
+– den und womit er trägt, erbt sie von
+[[opencivil.projekt.boden#Bodenwahl|Bodenwahl]], wie Pfahl und Grundbruch.
 
 - `kennung: str = ''`
 - `knoten: List[str] = field(default_factory=list)`
@@ -163,7 +149,7 @@ Eine Schicht: die Linie ihrer Oberkante, von Rand zu Rand, und die Werte ihres B
 
 ```python
 @dataclass
-class HangEintrag(Bodenwerte)
+class HangEintrag(Bodenwahl)
 ```
 
 Die unendlich lange Böschung: wie steil der Hang ist, wie tief die
@@ -353,7 +339,7 @@ def unendlich_lang(self, **felder: Any) -> HangEintrag
 
 Die Böschung als unendlich langer Hang – als Stichwort `alpha` in
 Grad, `t` und `t_w` in m, `grundwasser`, ohne oder
-hangparallel, und die Werte seines Bodens wie bei [[opencivil.projekt.boeschung#BoeschungEintrag.schicht|schicht]].
+hangparallel, und sein Boden wie bei [[opencivil.projekt.boeschung#BoeschungEintrag.schicht|schicht]].
 Was gezeichnet ist, bleibt; es rechnet wieder mit `art` «beliebig».
 
 #### BoeschungEintrag.schicht
@@ -362,9 +348,9 @@ Was gezeichnet ist, bleibt; es rechnet wieder mit `art` «beliebig».
 def schicht(self, punkte: Sequence[Ort], **felder: Any) -> BoeschungsschichtEintrag
 ```
 
-Eine Schicht, deren Oberkante durch diese Punkte geht – die Werte
-ihres Bodens als Stichwort: `gamma` und `gamma_g` in kN/m³,
-`verhalten`, `phi_k` in Grad, `c_k` und `s_u` in kPa.
+Eine Schicht, deren Oberkante durch diese Punkte geht – ihr Boden
+als Stichwort: `boden` die Kennung eines Materials, `verhalten`
+als Wort, wie in der Datei.
 
 #### BoeschungEintrag.grundwasserspiegel
 

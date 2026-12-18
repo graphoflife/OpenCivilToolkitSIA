@@ -1,5 +1,5 @@
 ---
-erzeugt: 915663713556
+erzeugt: 8438f1d44fab
 art: formel
 tags: [formel]
 normstelle: "SIA 267:2013, 9.4.4.1.1, (41); 9.4.4.1.6"
@@ -25,7 +25,7 @@ $$
 Mit den Zahlen aus dem Beispielprojekt:
 
 $$
-R_{a,k} = R_{b,k} + R_{s,k} = 2999\,\mathrm{kN} + 1085\,\mathrm{kN} = 4084\,\mathrm{kN}
+R_{a,k} = R_{b,k} + R_{s,k} = 3168\,\mathrm{kN} + 1100\,\mathrm{kN} = 4268\,\mathrm{kN}
 $$
 
 ## Gebraucht von

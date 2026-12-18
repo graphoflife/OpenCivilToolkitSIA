@@ -19,11 +19,13 @@
  * verschob alle danach.
  */
 
+import { api } from './api.js';
 import { hakenSchalter } from './bausteine.js';
 import { namensfeld } from './maske.js';
-import { el } from './dom.js';
+import { el, melden } from './dom.js';
 import { span } from './mathe.js';
-import { naechsterName } from './zustand.js';
+import { t } from './sprache.js';
+import { kernTat, naechsterName } from './zustand.js';
 
 /**
  * Eine Zeile. `fall` ist der Eintrag, `aendern(veraenderer)` ändert ihn im
@@ -125,4 +127,15 @@ export function anfuegenKnopf(text, tun, { titel = null } = {}) {
   return el('button.knopf-anfuegen', {
     type: 'button', text: `+ ${text}`, title: titel, on: { click: () => tun(name) },
   });
+}
+
+/**
+ * «+ Schicht» der Setzung und des Pfahls: der Kern legt sie an, unten, mit
+ * dem ersten Boden des Projekts (`schicht_anlegen` im Dienst) -- so wählt
+ * eine neue Schicht schon einen Boden. Bis 2026-12-18 legte die Seite sie
+ * selbst an, aus der Vorlage des Katalogs.
+ */
+export function schichtKnopf(eintrag) {
+  return anfuegenKnopf(t('Schicht'), () => kernTat((p) => api.schichtAnlegen(p, eintrag.kennung))
+    .catch((fehler) => melden(t('Nicht angelegt: {meldung}', { meldung: fehler.message }), true)));
 }

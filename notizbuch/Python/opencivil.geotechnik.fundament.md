@@ -1,5 +1,5 @@
 ---
-erzeugt: c1337a064580
+erzeugt: fb4a05425ef3
 art: modul
 tags: [modul]
 ---
@@ -9,8 +9,9 @@ tags: [modul]
 
 ## VERANTWORTUNG
 
-Das [[opencivil.geotechnik.fundament#Fundament|Fundament]] – Boden, Abmessungen, Gelände und Grundwasser als
-Vorgaben, dazu die Bemessungswerte der Scherfestigkeit –, die
+Das [[opencivil.geotechnik.fundament#Fundament|Fundament]] – die Zahlen seines Bodens, eines Materials
+([[opencivil.geotechnik.boden]]), Abmessungen, Gelände und Grundwasser
+als Vorgaben, dazu die Bemessungswerte der Scherfestigkeit –, die
 [[opencivil.geotechnik.fundament#Kombination|Kombination]] einer Einwirkung und was die zwei Nachweise am
 Fundament gemeinsam haben ([[opencivil.geotechnik.fundament#Fundamentnachweis|Fundamentnachweis]]): den Grundbruch
 ([[opencivil.geotechnik.grundbruch|grundbruch]]) und das Gleiten
@@ -19,8 +20,11 @@ der Zusammenfassung ([[opencivil.geotechnik.fundament#angaben|angaben]]).
 
 Gerechnet wird mit Bemessungswerten: phi_eff = arctan(tan phi'_k / gamma_phi)
 und c_eff = c'_k / gamma_c, undrainiert s_u,d = s_u,k / gamma_cu (SIA
-267:2013, 5.3.2.1, 5.3.2.2). Die Zeichen sind die der Norm (1.2.1), wie bei
-Pfahl und Boeschung; bis 2026-12-11 standen phi_k und c_k ohne Strich.
+267:2013, 5.3.2.1, 5.3.2.2). Unter dem Grundwasser wiegt der Boden
+gesaettigt, gamma' = gamma_g - gamma_w (Kap. 1.4 des Buches); bis
+2026-12-18, als der Boden noch eine Raumlast hatte, gamma - gamma_w. Die
+Zeichen sind die der Norm (1.2.1), wie bei Pfahl und Boeschung; bis
+2026-12-11 standen phi_k und c_k ohne Strich.
 Ein globaler Sicherheitsgrad wie F_stat des Buches kommt nicht dazu. Beide
 Widerstände teilt der Widerstandsbeiwert gamma_R der Norm (8.5.2.1, (29)),
 ein Feld mit der Vorgabe 1.2 (Benutzer, 2026-12-03); bis dahin galt fest
@@ -48,10 +52,22 @@ Alles in SI-Basis; die Winkel als Groessen in Grad.
 def _boden(verhalten: Verhalten) -> Tuple[Feld, ...]
 ```
 
-Je Verhalten seine Festigkeit; was nicht gilt, steht weder in der
-Herleitung noch in der Maske (Benutzer, 2026-11-19). Das Wasser ist keine
-Zahl hier, sondern ein Material ([[opencivil.geotechnik.wasser]]); es
-zählt nur drainiert, über γ' – undrainiert gelten totale Spannungen.
+Je Verhalten die Partialfaktoren seiner Festigkeit; was nicht gilt,
+steht weder in der Herleitung noch in der Maske (Benutzer, 2026-11-19).
+Die Zahlen des Bodens selbst kommen aus ihm ([[opencivil.geotechnik.fundament#bodenwerte|bodenwerte]]), das
+Wasser ist ein Material ([[opencivil.geotechnik.wasser]]); es zählt
+nur drainiert, über γ' – undrainiert gelten totale Spannungen.
+
+### bodenwerte
+
+```python
+def bodenwerte(verhalten: Verhalten) -> Tuple[Feld, ...]
+```
+
+Die Zahlen des Bodens, die der Grundbruch je Verhalten liest – aus dem
+gewaehlten Boden ([[opencivil.geotechnik.boden#Bodenwert|Bodenwert]]), im
+Kasten «Boden» vor den Partialfaktoren. Die gesaettigte Raumlast nur
+drainiert: undrainiert zaehlen totale Spannungen, mit gamma.
 
 ### Fundament
 
@@ -61,23 +77,21 @@ class Fundament(Rechenobjekt)
 ```
 
 Ein Flachfundament auf seinem Baugrund: die Eingaben als Vorgaben im
-Rechenwerk, dazu die Bemessungswerte – drainiert phi_eff, c_eff und
-gamma', undrainiert s_u,d.
+Rechenwerk, die Zahlen des Bodens aus ihm, dazu die Bemessungswerte –
+drainiert phi_eff, c_eff und gamma', undrainiert s_u,d.
 
 `b` ist die Breite, die kürzere Seite, `L` die Länge; ein
-Streifenfundament ist ein sehr langes. `wasser` ist das Grundwasser,
-eine Flüssigkeit – nur drainiert, sonst `None`.
+Streifenfundament ist ein sehr langes. `boden` ist der Boden, ein
+Material; `wasser` das Grundwasser, eine Flüssigkeit – nur
+drainiert, sonst `None`.
 
 - `WAS = T('Grundbruch')`
 - `name: str`
 - `verhalten: Verhalten`
-- `phi_k: Groesse`
+- `boden: Baustoff`
 - `gamma_phi: Groesse`
-- `c_k: Groesse`
 - `gamma_c: Groesse`
-- `s_u: Groesse`
 - `gamma_cu: Groesse`
-- `gamma: Groesse`
 - `wasser: Optional[Baustoff]`
 - `q_Ed: Groesse`
 - `b: Groesse`
@@ -174,8 +188,10 @@ Zeile wären es acht Angaben – breiter als die Spalte.
 - `KAP_AUFLAST = 'Kap. 9.2.5'` – Die dauernde Auflast neben dem Fundament, Kap. 9.2.5 des Buches.
 - `_TABELLE_1 = 'SIA 267:2013, 5.3.2.2, Tabelle 1'` – Die Teilfaktoren des Bodens und seine Raumlast.
 - `REFERENZ_GAMMA_R = 'SIA 267:2013, 8.5.2.1, (29), (30)'` – Der Widerstandsbeiwert beider Widerstände, Grundbruch und Gleiten.
-- `_FESTIGKEIT = {'phi_k': (Feld('phi_k', "\\varphi'_k", GRAD, T('Reibungswinkel, char…` – Je Feld der Festigkeit seine Vorgabe und ihr Partialfaktor; welche gelten, sagt das Verhalten ([[opencivil.geotechnik.verhalten#Verhalten.festigkeiten|festigkeiten]]).
-- `VORGABEN = (Gruppe(T('Boden'), _boden, nach=('verhalten',)), Gruppe(T('Fundament…` – Die Vorgaben des Grundbruchs, je Kasten der Herleitung und Karte der Maske ([[opencivil.core.vorgaben]]). Die Sohlreibung hängt am Reibungswinkel: undrainiert gilt sie nicht.
+- `_FESTIGKEIT = {'phi_k': (Feld('phi_k', "\\varphi'_k", GRAD, T('Reibungswinkel, char…` – Je Kennwert der Festigkeit sein Wert aus dem Boden und sein Partialfaktor, eine Vorgabe; welche gelten, sagt das Verhalten ([[opencivil.geotechnik.verhalten#Verhalten.festigkeiten|festigkeiten]]).
+- `_GAMMA = Feld('gamma', '\\gamma', KN_PRO_M3, T('Raumlast des Bodens, ohne Part…` – Die Raumlasten des Bodens, über dem Grundwasser und darunter.
+- `_GAMMA_G = Feld('gamma_g', '\\gamma_g', KN_PRO_M3, T('Raumlast des Bodens unter …`
+- `VORGABEN = (Gruppe(T('Boden'), _boden, nach=('verhalten',)), Gruppe(T('Fundament…` – Die Vorgaben des Grundbruchs, je Kasten der Herleitung und Karte der Maske ([[opencivil.core.vorgaben]]). Die Sohlreibung hängt am Reibungswinkel: undrainiert gilt sie nicht. Im Kasten «Boden» stehen dazu, vor den Partialfaktoren, die Zahlen des Bodens ([[opencivil.geotechnik.fundament#bodenwerte|bodenwerte]]).
 - `MIT_GAMMA_R_EINS = T('γ_R = 1.0: SIA 267:2013 lässt das nur bei bewährten, zuverlässigen…` – Steht in der Herleitung, wo γ_R = 1.0 gewählt ist: die Norm lässt das nur bei bewährten Verfahren zu, und die Formel des Buches ist eine Näherung.
 
 ## Braucht
@@ -190,6 +206,7 @@ Zeile wären es acht Angaben – breiter als die Spalte.
 - [[opencivil.core.sprache.normstelle]]
 - [[opencivil.core.vorgaben]]
 - [[opencivil.core.wert]]
+- [[opencivil.geotechnik.boden]]
 - [[opencivil.geotechnik.verhalten]]
 - [[opencivil.geotechnik.wasser]]
 - [[opencivil.material.basis]]

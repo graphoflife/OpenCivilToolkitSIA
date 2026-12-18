@@ -1,5 +1,5 @@
 ---
-erzeugt: c0bd998e6f1a
+erzeugt: ad91ed046bdc
 art: modul
 tags: [modul]
 ---
@@ -542,14 +542,29 @@ seines Wassers. Dafuer stehen die Materialien vor den Bauteilen im Werk
 ### schwerer_als_wasser
 
 ```python
-def schwerer_als_wasser(gamma: float, wasser: Baustoff, aufbau: Aufbau, wo: str, was: str='die Raumlast des Bodens') -> None
+def schwerer_als_wasser(boden: Baustoff, wasser: Baustoff, aufbau: Aufbau, wo: str) -> None
 ```
 
-Haelt auf, wenn ein Boden mit der Raumlast `gamma` in kN/m³ nicht
-schwerer ist als sein Wasser: unter dem Spiegel zaehlt gamma - gamma_w,
-und ohne Gewicht gibt es dort weder Reibung noch Widerstand. Fuer
-Grundbruch und Pfahl – bis 2026-11-27 je in den Regeln ihres Eintrags,
-als gamma_w noch eine Zahl dort war.
+Haelt auf, wenn der Boden `boden` gesaettigt nicht schwerer ist als
+sein Wasser: unter dem Spiegel zaehlt gamma_g - gamma_w, und ohne Gewicht
+gibt es dort weder Reibung noch Widerstand. Fuer Grundbruch und Pfahl –
+bis 2026-11-27 je in den Regeln ihres Eintrags, als gamma_w noch eine
+Zahl dort war, bis 2026-12-18 mit der einen Raumlast, die ein Eintrag
+damals hatte.
+
+### tragender_boden
+
+```python
+def tragender_boden(aufbau: Aufbau, boden: Baustoff, verhalten: Verhalten, wo: str) -> None
+```
+
+Haelt auf, wenn der Boden `boden` mit `verhalten` nichts traegt –
+undrainiert ohne s_u,k, drainiert ohne Reibung
+([[opencivil.geotechnik.verhalten#fehlende_festigkeit|fehlende_festigkeit]]): rot, denn
+zu aendern ist, was dasteht, der Boden oder das Verhalten. Fuer
+Grundbruch und Pfahl – bis 2026-12-18 in den Regeln ihres Eintrags, als
+die Zahlen noch dort standen. Mit den Zahlen, die das Projekt rechnet,
+samt Ueberschreibungen ([[opencivil.projekt.aufbau.kern#kennwert|kennwert]]).
 
 ### ohne_kombination
 
@@ -715,6 +730,7 @@ Feldes; `mehr` fuer die Analyse.
 - [[opencivil.fachwerkmodell.werk]]
 - [[opencivil.geotechnik.fundament]]
 - [[opencivil.geotechnik.setzung]]
+- [[opencivil.geotechnik.verhalten]]
 - [[opencivil.material.arten]]
 - [[opencivil.material.basis]]
 - [[opencivil.mauerwerk.werk]]

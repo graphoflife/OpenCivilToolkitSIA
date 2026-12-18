@@ -5,7 +5,8 @@ VERANTWORTUNG:
 Der :class:`Pfahl`: Art, Masse und Querschnitt, die Schichten des Baugrunds,
 das Grundwasser und die Beiwerte des Widerstands -- als Vorgaben im
 Rechenwerk, und nur die, die nach den Wahlen gelten (:data:`VORGABEN`,
-:data:`JE_SCHICHT`):
+:data:`JE_SCHICHT`); je Schicht die Zahlen ihres Bodens, eines Materials,
+aus ihm (:func:`aus_dem_boden`):
 
 * :class:`Pfahlart` -- Bohrpfahl aus Stahlbeton oder Mikropfahl mit einem
   Tragglied aus Stahl (:class:`Tragglied`) in einem Verpresskörper;
@@ -40,11 +41,11 @@ SI-Basis.
 from __future__ import annotations
 
 from dataclasses import dataclass, field
-from typing import Dict, Iterator, List, Optional, Sequence, Tuple
+from typing import Dict, Iterator, List, Optional, Sequence, Tuple, Union
 
 from opencivil.core.berechnung import Berechnung, Eingaben
 from opencivil.core.einheiten import (
-    EINHEITSLOS, GRAD, KN, KNM, KN_PRO_M3, KPA, M, MM, MN_PRO_M2, Groesse, knapp,
+    EINHEITSLOS, GRAD, KN, KNM, KN_PRO_M3, KPA, M, MM, MN_PRO_M2, Groesse,
 )
 from opencivil.core.protokoll import Abschnitt
 from opencivil.core.rechenobjekt import Rechenobjekt
@@ -52,11 +53,13 @@ from opencivil.core.sprache import T, verbunden
 from opencivil.core.vorgaben import SCHICHT, Feld, Gruppe
 from opencivil.core.wahl import Wahl
 from opencivil.core.wert import WertDef, kennung_aus
+from opencivil.geotechnik.boden import Bodenwert
 from opencivil.geotechnik.verhalten import Verhalten
 from opencivil.geotechnik.wasser import raumlast
 from opencivil.material.basis import Baustoff
 from opencivil.pfahl import buch
-from opencivil.pfahl.boden import Mantel, Pfahlschicht, Profil
+from opencivil.geotechnik.profil import Profil
+from opencivil.pfahl.boden import Mantel, Pfahlschicht
 
 #: Wie gross der Umrechnungsfaktor des inneren Widerstands höchstens ist --
 #: nur mit verlässlicher Prüfung der Integrität (SIA 267:2013, 9.5.2.4.9).
@@ -384,20 +387,28 @@ VORGABEN = (
 )
 
 
-#: Je Feld der Festigkeit eine Vorgabe der Schicht; welche gelten, sagt das Verhalten.
+#: Je Kennwert der Festigkeit seine Zahl in der Schicht; welche gelten, sagt das Verhalten.
 _FESTIGKEIT = {
-    "phi_k": Feld("phi_k", r"\varphi'_k", GRAD, T("Reibungswinkel der #, charakteristisch"), 1,
-                  beschriftung=T("Reibungswinkel")),
-    "c_k": Feld("c_k", "c'_k", KPA, T("Kohäsion der #, charakteristisch"), 1,
-                beschriftung=T("Kohäsion"), hinweis=T("zählt am Fuss und im Erdwiderstand quer")),
+    "phi_k": Feld("phi_k", r"\varphi'_k", GRAD, T("Reibungswinkel der #, charakteristisch"), 1),
+    "c_k": Feld("c_k", "c'_k", KPA, T("Kohäsion der #, charakteristisch"), 1),
     "s_u": Feld("s_u", "s_{u,k}", KPA, T("Undrainierte Scherfestigkeit der #, charakteristisch"),
-                1, beschriftung=T("Scherfestigkeit"), schritt=5),
+                1),
 }
 
 
-def _festigkeit(verhalten: Verhalten) -> Tuple[Feld, ...]:
-    """Drainiert φ'_k und c'_k, undrainiert s_u,k (:attr:`Verhalten.festigkeiten`)."""
-    return tuple(_FESTIGKEIT[feld] for feld in verhalten.festigkeiten)
+def aus_dem_boden(verhalten: Verhalten) -> Tuple[Feld, ...]:
+    """
+    Die Zahlen, die eine Schicht aus ihrem Boden liest -- seine Kennwerte
+    unter ihrem Namen (:class:`~opencivil.geotechnik.boden.Bodenwert`): die
+    Raumlasten über und unter dem Wasser, drainiert φ'_k und c'_k,
+    undrainiert s_u,k (:attr:`Verhalten.festigkeiten`), und der Steifemodul.
+    Bis 2026-12-18 Vorgaben der Schicht, mit einer Raumlast für beide
+    Seiten des Wassers.
+    """
+    return (Feld("gamma", r"\gamma", KN_PRO_M3, T("Raumlast der # über dem Grundwasser"), 1),
+            Feld("gamma_g", r"\gamma_g", KN_PRO_M3, T("Raumlast der # unter dem Grundwasser"), 1),
+            *(_FESTIGKEIT[feld] for feld in verhalten.festigkeiten),
+            Feld("E_s", "E_{s,k}", MN_PRO_M2, T("Steifemodul der #, charakteristisch"), 0))
 
 
 def _mantel(verhalten: Verhalten, mantel: Mantel) -> Tuple[Feld, ...]:
@@ -419,25 +430,14 @@ def _mantel(verhalten: Verhalten, mantel: Mantel) -> Tuple[Feld, ...]:
 
 #: Die Vorgaben jeder Schicht, je mit ihrer Nummer -- in der Herleitung ein
 #: Kasten je Schicht, in der Maske eine Karte. Die Gruppen teilen sich beide;
-#: ihre Titel sagen der Maske nur, wo die Schalter für Verhalten und Mantel
-#: stehen.
+#: ihre Titel sagen der Maske nur, wo die Wahl des Bodens und die Schalter
+#: für Verhalten und Mantel stehen. Im Kasten der Herleitung stehen nach der
+#: Dicke die Zahlen des Bodens (:func:`aus_dem_boden`).
 JE_SCHICHT = (
     Gruppe(SCHICHT, lambda: (
         Feld("d", "d", M, T("Dicke der #"), 2, beschriftung=T("Dicke"), schritt=0.5),
-        Feld("gamma", r"\gamma", KN_PRO_M3, T("Raumlast der #"), 1, beschriftung=T("Raumlast"),
-             schritt=0.5),
     )),
-    Gruppe(T("Festigkeit"), _festigkeit, nach=("verhalten",)),
     Gruppe(T("Mantelreibung"), _mantel, nach=("verhalten", "mantel")),
-    Gruppe(T("Verformung"), lambda: (
-        Feld("E_s", "E_{s,k}", MN_PRO_M2, T("Verformungsmodul der #, charakteristisch"), 0,
-             beschriftung=T("Verformungsmodul"), schritt=5,
-             hinweis=T("für die Federn: am Mantel {knapp_buch_cassan_mantel}·E, am Fuss "
-                       "{knapp_buch_cassan_fuss}·E (Cassan, Kap. 12.8), quer E/D (SIA 267:2013, "
-                       "(53))",
-                       knapp_buch_cassan_mantel=knapp(buch.CASSAN_MANTEL, 3),
-                       knapp_buch_cassan_fuss=knapp(buch.CASSAN_FUSS, 3))),
-    )),
 )
 
 
@@ -556,31 +556,45 @@ class Pfahl(Rechenobjekt):
         return (self.stahl,)
 
     def profil(self, e: Eingaben) -> Profil:
-        """Die Schichten und das Wasser als Zahlen, aus den Eingaben eines Nachweises."""
+        """
+        Die Schichten und das Wasser als Zahlen, aus den Eingaben eines
+        Nachweises: je Schicht ihr Boden über dem Wasser feucht, darunter
+        gesättigt -- bis 2026-12-18 mit einer Raumlast für beide.
+        """
         n = range(1, len(self.schichten) + 1)
         return Profil([e.g(f"d_{i}").si for i in n], [e.g(f"gamma_{i}").si for i in n],
-                      e.g("t_w").si, e.g("gamma_w").si)
+                      e.g("t_w").si, e.g("gamma_w").si,
+                      gesaettigt=[e.g(f"gamma_g_{i}").si for i in n])
 
     # -- Die Vorgaben -------------------------------------------------------
 
-    def _vorgaben(self) -> Iterator[Tuple[str, str, Feld, Groesse]]:
+    def _vorgaben(self) -> Iterator[Tuple[str, str, Feld, Union[Groesse, Tuple[Baustoff, str]]]]:
         """
-        Je Vorgabe, die nach den Wahlen gilt: ihre Gruppe -- die der Schichten
-        zusammen «Schicht» --, ihr Kasten in der Herleitung, ihr Feld und ihre
-        Grösse.
+        Je Zahl, die nach den Wahlen gilt: ihre Gruppe -- die der Schichten
+        zusammen «Schicht» --, ihr Kasten in der Herleitung, ihr Feld und
+        woher sie kommt: ihre Grösse oder, bei einer Zahl des Bodens einer
+        Schicht, der Boden und sein Kennwert (:func:`aus_dem_boden`). Im
+        Kasten einer Schicht stehen sie nach der Dicke.
         """
         for gruppe in VORGABEN:
             for f in gruppe.fuer(self):
                 yield gruppe.titel, gruppe.titel, f, getattr(self, f.kurz)
         for i, s in enumerate(self.schichten, start=1):
-            for gruppe in JE_SCHICHT:
+            kasten = T("Schicht {nummer}: {name}", nummer=i, name=s.name)
+            for j, gruppe in enumerate(JE_SCHICHT):
                 for f in gruppe.fuer(s):
-                    yield (SCHICHT, T("Schicht {nummer}: {name}", nummer=i, name=s.name),
-                           f.nummeriert(i), getattr(s, f.kurz))
+                    yield SCHICHT, kasten, f.nummeriert(i), getattr(s, f.kurz)
+                if j == 0:
+                    for f in aus_dem_boden(s.verhalten):
+                        yield SCHICHT, kasten, f.nummeriert(i), (s.boden, f.kurz)
 
     def _aufbauen(self) -> None:
-        for _, kasten, f, groesse in self._vorgaben():
-            d, vorgabe = f.vorgabe(self.id, self.abschnitt, kasten, groesse)
+        for _, kasten, f, quelle in self._vorgaben():
+            if isinstance(quelle, tuple):
+                vorgabe = Bodenwert(f, self.id, self.abschnitt, kasten, *quelle)
+                d = vorgabe.ausgabe
+            else:
+                d, vorgabe = f.vorgabe(self.id, self.abschnitt, kasten, quelle)
             self.definitionen[f.kurz] = d
             self.berechnungen.append(vorgabe)
         d_w, gamma_w = raumlast(self.id, self.abschnitt, self.wasser)

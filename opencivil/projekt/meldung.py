@@ -149,7 +149,15 @@ def ort(cls: type, roh: Any) -> Ort:
     Wie ein Eintrag fuer sich in Meldungen heisst: «Platte 'Decke'», ohne
     Namen mit seiner Kennung, sonst nur seine Art.
     """
-    bezeichnung = getattr(cls, "BEZEICHNUNG", cls.__name__)
+    return benannter_ort(getattr(cls, "BEZEICHNUNG", cls.__name__), roh)
+
+
+def benannter_ort(bezeichnung: str, roh: Any) -> Ort:
+    """
+    :func:`ort` mit dem Wort der Art statt ihrer Klasse: «Grundbruch 'G1'» --
+    fuer einen Uebergang der Datenfassung, der die rohe Datei liest und
+    keine Klasse von heute nimmt.
+    """
     if not isinstance(roh, Mapping):
         return Ort(bezeichnung)
     return Ort(_benannt(bezeichnung, roh.get("name"), roh.get("kennung")) or bezeichnung)

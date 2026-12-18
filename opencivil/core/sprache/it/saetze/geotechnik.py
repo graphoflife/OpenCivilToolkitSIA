@@ -65,16 +65,13 @@ SAETZE: Dict[str, str] = {
     "Pressung aus Wiederbelastung": "Pressione da ricarico",
     "Pressung in der Sohle": "Pressione [Fundamentsohle:sul]",
     "Punkt K": "Punto K",
-    "Raumlast Boden": "[Raumlast:Sg] del terreno",
     "Raumlast des Bodens unter Auftrieb": "[Raumlast:Sg] del terreno immerso",
     "Raumlast des Bodens, ohne Partialfaktor":
         "[Raumlast:Sg] del terreno, senza [Partialfaktor:sg]",
     "Raumlast des Grundwassers": "[Raumlast:Sg] [Grundwasser:del]",
     "Reibung der Sohle": "Attrito [Fundamentsohle:sul]",
-    "Reibungswinkel": "[Reibungswinkel:Sg]",
     "Reibungswinkel, Bemessungswert": "[Reibungswinkel:Sg], [Bemessungswert:sg]",
     "Reibungswinkel, charakteristisch": "[Reibungswinkel:Sg], caratteristico",
-    "Scherfestigkeit": "[Scherfestigkeit:Sg]",
     "Seitliche Auflast": "[Auflast:Sg] laterale",
     "Setzung – {fundament.name}": "[Setzung:Sg] – {fundament.name}",
     "Sohlneigung": "Inclinazione della base",
@@ -281,14 +278,6 @@ SAETZE: Dict[str, str] = {
             "drenata s_u. Le correzioni compaiono allora non come fattori, ma come addendi nella "
             "parentesi."),
     "des Punktes K": "del punto K",
-    "drainiert braucht φ'_k oder c'_k über null":
-        "in condizioni drenate φ'_k o c'_k deve essere maggiore di zero",
-    "drainiert braucht φ'_k über null; ohne Reibung undrainiert rechnen, mit s_u,k":
-        (
-            "in condizioni drenate φ'_k deve essere maggiore di zero; senza attrito calcolare in "
-            "condizioni non drenate, con s_u,k"),
-    "undrainiert braucht s_u,k über null":
-        "in condizioni non drenate s_u,k deve essere maggiore di zero",
     "Überlagerung auf Höhe der Sohle": "Sovrapressione litostatica alla quota [Fundamentsohle:del]",
     "Überlagerung auf Höhe der Sohle, Grundwasser tiefer":
         (
@@ -337,7 +326,6 @@ SAETZE: Dict[str, str] = {
             " (cap. 9.2.10). In presenza di strati, SIA 267:2013, 8.4.4.1, ammette valori mediati "
             "con prudenza sugli strati interessati [Bruch:dal]."),
     "drainiert": "drenato",
-    "nur, wo sie dauerhaft wirkt ({stelle})": "solo dove agisce in modo permanente ({stelle})",
     (
         "Das Gelände fällt mit β = {beta:.1f}° steiler ab als φ'_k = {phi:.1f}°: der Erdwiderstand"
         " nach Coulomb verlangt β ≥ −φ'_k."):
@@ -387,4 +375,19 @@ SAETZE: Dict[str, str] = {
         (
             "Con φ'_k = {phi:.1f}°, δ = {delta:.1f}°, α = {alpha:.1f}° e β = {beta:.1f}° Coulomb "
             "non dà [Erdwiderstand:nessun] finita."),
+    "Raumlast des Bodens unter dem Grundwasser, gesättigt":
+        "[Raumlast:Sg] [Boden:del] sotto [Grundwasser:il], saturo",
+    "der Boden «{name}» hat keine undrainierte Scherfestigkeit s_u,k":
+        "[Boden:il] «{name}» non ha [Scherfestigkeit:sg] non drenata s_u,k",
+    (
+        "der Boden «{name}» hat keinen Reibungswinkel φ'_k; ohne Reibung undrainiert rechnen, mit "
+        "s_u,k"):
+        (
+            "[Boden:il] «{name}» non ha [Reibungswinkel:un] φ'_k; senza attrito calcolare in "
+            "condizioni non drenate, con s_u,k"),
+    "der Boden «{name}» hat weder Reibungswinkel φ'_k noch Kohäsion c'_k":
+        "[Boden:il] «{name}» non ha né [Reibungswinkel:sg] φ'_k né [Kohäsion:sg] c'_k",
+    "die Kohäsion zählt nur, wo sie dauerhaft wirkt ({stelle})":
+        "[Kohäsion:il] conta solo dove agisce in modo permanente ({stelle})",
+    "{was}, «{boden}»": "{was}, «{boden}»",
 }

@@ -1,5 +1,5 @@
 ---
-erzeugt: 8462715ace7f
+erzeugt: 01f0ade45da7
 art: formel
 tags: [formel]
 normstelle: "Kap. 12.5, Bild 12.4"
@@ -30,8 +30,8 @@ Mit den Zahlen aus dem Beispielprojekt:
 $$
 \begin{aligned}
   q_{b,k} &= \left(c^{*} \cdot N_c + \sigma'_{v,F} \cdot N_q\right) \cdot X \\
-  &= \left(3.3\,\mathrm{kPa} \cdot 19.32 + 180\,\mathrm{kPa} \cdot 9.6\right) \cdot 2.63 \\
-  &= 4714\,\mathrm{kPa}
+  &= \left(3.3\,\mathrm{kPa} \cdot 19.32 + 190.5\,\mathrm{kPa} \cdot 9.6\right) \cdot 2.63 \\
+  &= 4979\,\mathrm{kPa}
 \end{aligned}
 $$
 

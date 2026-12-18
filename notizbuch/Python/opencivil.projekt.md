@@ -1,5 +1,5 @@
 ---
-erzeugt: 1eedec5d4f7a
+erzeugt: a5c0ff1e53e7
 art: modul
 tags: [modul]
 ---
@@ -102,7 +102,7 @@ geschieht erst beim Aufbau, ueber die [[opencivil.core.einheiten#Groesse|Groesse
 - [[opencivil.projekt.beispiele_verbund]] – die Querschnitte im Verbund des Pruefprojekts.
 - [[opencivil.projekt.beispielsammlung]] – Beispiele zum Laden in die Sandbox.
 - [[opencivil.projekt.blechdecken]] – eine Blechverbunddecke, wie die Oberflaeche sie beschreibt.
-- [[opencivil.projekt.boden]] – womit ein Boden traegt, wie die Oberflaeche ihn beschreibt.
+- [[opencivil.projekt.boden]] – welcher Boden traegt und wie, wie die Oberflaeche es beschreibt.
 - [[opencivil.projekt.boeschung]] – eine Böschung, wie die Oberfläche sie beschreibt.
 - [[opencivil.projekt.datei]] – eine Projektdatei auf der Platte.
 - [[opencivil.projekt.datenfassung]] – in welcher Form eine Datei gespeichert ist, und wie eine aeltere in die heutige kommt.
@@ -136,6 +136,7 @@ geschieht erst beim Aufbau, ueber die [[opencivil.core.einheiten#Groesse|Groesse
 - [[opencivil.projekt.spannglieder]] – ein Spannglied, wie die Oberflaeche es beschreibt.
 - [[opencivil.projekt.stabilitaet]] – ein Fall von Knicken und Kippen, wie die Oberflaeche ihn beschreibt.
 - [[opencivil.projekt.staebe]] – der Baukasten eines Stabwerks, eben und im Raum.
+- [[opencivil.projekt.uebergang_boden]] – der Uebergang 3 → 4: der Boden wird ein Material.
 
 ## Braucht
 

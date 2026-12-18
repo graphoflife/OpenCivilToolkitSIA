@@ -10,7 +10,7 @@ SAETZE: Dict[str, str] = {
             "0.5 per impostazione – è richiesta [Steifigkeit:un] media fino all’inizio dello "
             "snervamento"),
     "5 bis 20 m Lockergestein wie C oder D über steiferem Grund":
-        "da 5 a 20 m di terreno sciolto come C o D su un substrato più rigido",
+        "da 5 a 20 m di [Boden:sg] come C o D su un substrato più rigido",
     "Angaben zum Gebäude": "Dati [Gebäude:del]",
     "Anteil der ungerissenen Biegesteifigkeit": "Quota [Biegesteifigkeit:del] non fessurata",
     "Aufriss regelmässig": "Regolare in altezza",
@@ -26,7 +26,7 @@ SAETZE: Dict[str, str] = {
     "Ersatzkraftverfahren – {gebaeude.name}": "[Ersatzkraftverfahren:Sg] – {gebaeude.name}",
     "Ersatzkräfte": "[Ersatzkraft:Pl]",
     "Fels, darüber höchstens 5 m Lockergestein":
-        "Roccia, con al massimo 5 m di terreno sciolto sopra",
+        "Roccia, con al massimo 5 m di [Boden:sg] sopra",
     "Gewichte der Geschosse": "Pesi [Geschoss:dei]",
     "Grenze der Grundschwingzeit": "Limite [Grundschwingzeit:del]",
     "Grundriss regelmässig": "Regolare in [Grundriss:sg]",
