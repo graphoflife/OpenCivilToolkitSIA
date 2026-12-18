@@ -1,5 +1,5 @@
 ---
-erzeugt: 61a5faa31977
+erzeugt: b45e12cf5ce0
 art: modul
 tags: [modul]
 ---
@@ -99,6 +99,8 @@ Ein Erzeugnis einer Sorte: Art, ⌀ in mm, Fläche in mm², Bezeichnung und sein
 - [[opencivil.decke.schnitt]]
 - [[opencivil.erdbeben.ersatzkraft]]
 - [[opencivil.erdbeben.standort]]
+- [[opencivil.geotechnik.fundamentform]]
+- [[opencivil.geotechnik.grundbruch]]
 - [[opencivil.geotechnik.setzung]]
 - [[opencivil.geotechnik.verhalten]]
 - [[opencivil.material.arten]]
@@ -122,6 +124,7 @@ Ein Erzeugnis einer Sorte: Art, ⌀ in mm, Fläche in mm², Bezeichnung und sein
 - [[opencivil.projekt.faelle]]
 - [[opencivil.projekt.felder]]
 - [[opencivil.projekt.feldkatalog]]
+- [[opencivil.projekt.grundbruch]]
 - [[opencivil.projekt.projekt]]
 - [[opencivil.projekt.qa_elemente]]
 - [[opencivil.querschnitt.bauweise]]

@@ -1,5 +1,5 @@
 ---
-erzeugt: 08c537a0d693
+erzeugt: 90007c0705d7
 art: modul
 tags: [modul]
 ---
@@ -511,8 +511,10 @@ print(erg.einheiten)       # {'f_ck': N/mm^2, 'gamma_c': -}
 - [[opencivil.geotechnik.ausmitte]]
 - [[opencivil.geotechnik.boden]]
 - [[opencivil.geotechnik.fundament]]
+- [[opencivil.geotechnik.fundamentform]]
 - [[opencivil.geotechnik.gleiten]]
 - [[opencivil.geotechnik.grundbruch]]
+- [[opencivil.geotechnik.kippen]]
 - [[opencivil.geotechnik.setzung]]
 - [[opencivil.geotechnik.wasser]]
 - [[opencivil.material.basis]]

@@ -347,6 +347,12 @@
       "bereich": "Fachwerkmodelle"
     },
     {
+      "name": "Kippen",
+      "pfad": "Formelsammlung/Themen/Kippen.md",
+      "art": "thema",
+      "bereich": "Grundbruch"
+    },
+    {
       "name": "Böschung",
       "pfad": "Formelsammlung/Themen/Böschung.md",
       "art": "thema",
@@ -565,6 +571,18 @@
       ],
       "themen": [
         "Mauerwerk"
+      ]
+    },
+    {
+      "name": "Ausmitte an der Sohle",
+      "pfad": "Formelsammlung/Formeln/Ausmitte an der Sohle.md",
+      "art": "formel",
+      "zeichen": [
+        "e_b"
+      ],
+      "themen": [
+        "Grundbruch",
+        "Kippen"
       ]
     },
     {
@@ -1236,6 +1254,17 @@
       ]
     },
     {
+      "name": "Bezogene Ausmitte am Rechteck",
+      "pfad": "Formelsammlung/Formeln/Bezogene Ausmitte am Rechteck.md",
+      "art": "formel",
+      "zeichen": [
+        "\\eta_e"
+      ],
+      "themen": [
+        "Kippen"
+      ]
+    },
+    {
       "name": "Bezogene Druckzonenhöhe",
       "pfad": "Formelsammlung/Formeln/Bezogene Druckzonenhöhe.md",
       "art": "formel",
@@ -1873,6 +1902,15 @@
       ]
     },
     {
+      "name": "Einflussfaktor der Streifenlast",
+      "pfad": "Formelsammlung/Formeln/Einflussfaktor der Streifenlast.md",
+      "art": "formel",
+      "zeichen": [],
+      "themen": [
+        "Setzung"
+      ]
+    },
+    {
       "name": "Einwirkung im normierten Diagramm",
       "pfad": "Formelsammlung/Formeln/Einwirkung im normierten Diagramm.md",
       "art": "formel",
@@ -1982,6 +2020,7 @@
         "Blechverbunddecke",
         "Durchstanzen",
         "Mauerwerk",
+        "Kippen",
         "Böschung"
       ]
     },
@@ -2742,6 +2781,17 @@
       ]
     },
     {
+      "name": "Grenzausmitte des Kippens am Streifen",
+      "pfad": "Formelsammlung/Formeln/Grenzausmitte des Kippens am Streifen.md",
+      "art": "formel",
+      "zeichen": [
+        "e_{gr}"
+      ],
+      "themen": [
+        "Kippen"
+      ]
+    },
+    {
       "name": "Grenzdehnung des Baustahls",
       "pfad": "Formelsammlung/Formeln/Grenzdehnung des Baustahls.md",
       "art": "formel",
@@ -2802,6 +2852,17 @@
       ],
       "themen": [
         "Erdbeben"
+      ]
+    },
+    {
+      "name": "Grenze nach (39)",
+      "pfad": "Formelsammlung/Formeln/Grenze nach (39).md",
+      "art": "formel",
+      "zeichen": [
+        "\\eta_{gr}"
+      ],
+      "themen": [
+        "Kippen"
       ]
     },
     {
@@ -3252,10 +3313,12 @@
       "pfad": "Formelsammlung/Formeln/Kohäsion für örtliches Abscheren.md",
       "art": "formel",
       "zeichen": [
-        "c^{*}"
+        "c^{*}",
+        "c^{*}_k"
       ],
       "themen": [
-        "Äusserer Pfahlwiderstand"
+        "Äusserer Pfahlwiderstand",
+        "Fundament"
       ]
     },
     {
@@ -3405,6 +3468,17 @@
       "zeichen": [
         "x_K",
         "x_M"
+      ],
+      "themen": [
+        "Setzung"
+      ]
+    },
+    {
+      "name": "Lage des Punktes quer zum Streifen",
+      "pfad": "Formelsammlung/Formeln/Lage des Punktes quer zum Streifen.md",
+      "art": "formel",
+      "zeichen": [
+        "y_K"
       ],
       "themen": [
         "Setzung"
@@ -4446,14 +4520,27 @@
       ]
     },
     {
+      "name": "Reibungswinkel des Gleitkörpers",
+      "pfad": "Formelsammlung/Formeln/Reibungswinkel des Gleitkörpers.md",
+      "art": "formel",
+      "zeichen": [
+        "\\varphi_{Gl}"
+      ],
+      "themen": [
+        "Grundbruch"
+      ]
+    },
+    {
       "name": "Reibungswinkel für örtliches Abscheren",
       "pfad": "Formelsammlung/Formeln/Reibungswinkel für örtliches Abscheren.md",
       "art": "formel",
       "zeichen": [
-        "\\varphi^{*}"
+        "\\varphi^{*}",
+        "\\varphi^{*}_k"
       ],
       "themen": [
-        "Äusserer Pfahlwiderstand"
+        "Äusserer Pfahlwiderstand",
+        "Fundament"
       ]
     },
     {
@@ -6028,6 +6115,17 @@
       ]
     },
     {
+      "name": "Wirksame Breite der Sohle",
+      "pfad": "Formelsammlung/Formeln/Wirksame Breite der Sohle.md",
+      "art": "formel",
+      "zeichen": [
+        "b'"
+      ],
+      "themen": [
+        "Grundbruch"
+      ]
+    },
+    {
       "name": "Wirksame Durchbiegung",
       "pfad": "Formelsammlung/Formeln/Wirksame Durchbiegung.md",
       "art": "formel",
@@ -6061,6 +6159,17 @@
       "themen": [
         "Querkraft",
         "Kennzahlen"
+      ]
+    },
+    {
+      "name": "Wirksame Länge der Sohle",
+      "pfad": "Formelsammlung/Formeln/Wirksame Länge der Sohle.md",
+      "art": "formel",
+      "zeichen": [
+        "L'"
+      ],
+      "themen": [
+        "Grundbruch"
       ]
     },
     {
@@ -9881,6 +9990,7 @@
         "kernausmitte",
         "wirksame_breite",
         "_betrag",
+        "ausmitte_schreiben",
         "kippen_schreiben",
         "kern_schreiben",
         "wirksam_schreiben",
@@ -9935,14 +10045,43 @@
       "stichworte": [
         "_boden",
         "bodenwerte",
+        "_fundament",
         "Fundament",
         "Fundament.abschnitt",
+        "Fundament.kraft",
+        "Fundament.oertlich",
+        "Fundament._abscheren",
+        "_zwei_drittel",
+        "bemessungswinkel",
         "Kombination",
         "Kombination.kennung",
+        "Kombination.ausmittig",
+        "Sohle",
+        "Sohle.flaeche",
+        "Sohle.vorlage",
+        "Sohle.ausmittig",
+        "Sohle.traegt",
+        "Sohle.quer",
         "Fundamentnachweis",
+        "Fundamentnachweis.sohle",
+        "Fundamentnachweis.ausmitten_schreiben",
+        "Fundamentnachweis.wirksame_sohle",
         "Fundamentnachweis.geteilt",
         "Fundamentnachweis.vergleichen",
         "angaben"
+      ]
+    },
+    {
+      "name": "opencivil.geotechnik.fundamentform",
+      "pfad": "Python/opencivil.geotechnik.fundamentform.md",
+      "art": "modul",
+      "kurz": "ein Flachfundament im Grundriss: Rechteck oder Streifen.",
+      "stichworte": [
+        "Fundamentform",
+        "Fundamentform.beschriftung",
+        "Fundamentform.erklaerung",
+        "Fundamentform.streifen",
+        "Fundamentform.einheit"
       ]
     },
     {
@@ -9954,7 +10093,8 @@
         "Gleiten",
         "Gleiten.pruefe",
         "Gleiten._sohlreibung",
-        "Gleiten._widerstand"
+        "Gleiten._undrainiert",
+        "Gleiten._drainiert"
       ]
     },
     {
@@ -9971,12 +10111,30 @@
         "Fallergebnis",
         "Grundbruchbefund",
         "Grundbruch",
+        "Grundbruch._masse_im_ansatz",
+        "Grundbruch._widerstand_ansatz",
         "Grundbruch.pruefe",
+        "Grundbruch._winkel_des_gleitkoerpers",
+        "Grundbruch._ausmittig",
+        "Grundbruch._mittig",
+        "Grundbruch._formfaktoren",
         "Grundbruch._grundwasser",
         "Grundbruch._einbindewinkel",
+        "Grundbruch._formfaktor_undrainiert",
+        "_ohne_flaeche",
         "gleitkoerper",
         "_hoch5",
         "faktortabelle"
+      ]
+    },
+    {
+      "name": "opencivil.geotechnik.kippen",
+      "pfad": "Python/opencivil.geotechnik.kippen.md",
+      "art": "modul",
+      "kurz": "das Kippen eines Flachfundaments auf seinem Baugrund.",
+      "stichworte": [
+        "Kippen",
+        "Kippen.pruefe"
       ]
     },
     {
@@ -10013,6 +10171,7 @@
         "einflussfaktor_ecke",
         "einflussfaktor",
         "einflusslinie",
+        "_fundament",
         "Schicht",
         "Setzungsfundament",
         "Setzungsfundament.abschnitt",
@@ -10027,7 +10186,9 @@
         "Setzungsbefund.s",
         "Setzung",
         "Setzung.pruefe",
+        "Setzung._laenge",
         "Setzung._punkt",
+        "Setzung._punkt_am_streifen",
         "Setzung._teilschichten",
         "Setzung._schichten",
         "Setzung._fall",
@@ -10039,8 +10200,11 @@
       "name": "opencivil.geotechnik.tragfaehigkeit",
       "pfad": "Python/opencivil.geotechnik.tragfaehigkeit.md",
       "art": "modul",
-      "kurz": "die Tragfähigkeitsfaktoren N_q und N_c.",
+      "kurz": "die Tragfähigkeitsfaktoren N_q und N_c, das Abscheren.",
       "stichworte": [
+        "Abscheren",
+        "Abscheren.beschriftung",
+        "Abscheren.erklaerung",
         "tragfaehigkeitsfaktoren"
       ]
     },
@@ -12351,9 +12515,6 @@
         "Spitze",
         "Spitze.beschriftung",
         "Spitze.erklaerung",
-        "Abscheren",
-        "Abscheren.beschriftung",
-        "Abscheren.erklaerung",
         "Tragglied",
         "Tragglied.beschriftung",
         "Tragglied.erklaerung",
@@ -13374,6 +13535,8 @@
         "ohne_nummer",
         "lager_die_sich_bewegen",
         "balkensysteme_analytisch",
+        "streifen_und_momente",
+        "_grundbruch_mit_momenten",
         "angegebene_datenfassung",
         "datenfassung_von",
         "hochbringen"
@@ -13613,8 +13776,10 @@
         "GrundbruchEintrag.neu",
         "GrundbruchEintrag.kombination",
         "GrundbruchEintrag.drainiert",
+        "GrundbruchEintrag.last",
         "GrundbruchEintrag.fallnamen",
-        "GrundbruchEintrag.regeln"
+        "GrundbruchEintrag.regeln",
+        "einheiten_der_kombination"
       ]
     },
     {
@@ -16281,6 +16446,7 @@
       "kurz": "was die Oberflaeche von einem Grundbruch zeichnet.",
       "stichworte": [
         "situation",
+        "_ausmitte",
         "_legende"
       ]
     },

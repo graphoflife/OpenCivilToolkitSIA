@@ -1,5 +1,5 @@
 ---
-erzeugt: 23e54e912ee3
+erzeugt: 8178232124df
 art: modul
 tags: [modul]
 ---
@@ -21,7 +21,8 @@ aus ihm ([[opencivil.pfahl.pfahl#aus_dem_boden|aus_dem_boden]]):
   Berechnung aus den Schichten, auf Erfahrung oder auf einem Versuch, und
   wie gross der Umrechnungsfaktor η_a darum höchstens ist;
 * [[opencivil.pfahl.pfahl#Umrechnung|Umrechnung]] – ob η_a dieser Grenzwert ist oder von Hand kommt;
-* [[opencivil.pfahl.pfahl#Spitze|Spitze]] und [[opencivil.pfahl.pfahl#Abscheren|Abscheren]] – ob der Fuss trägt und wie;
+* [[opencivil.pfahl.pfahl#Spitze|Spitze]] und [[opencivil.geotechnik.tragfaehigkeit#Abscheren|Abscheren]] – ob der
+  Fuss trägt und wie; das Abscheren teilt er mit dem Grundbruch;
 * [[opencivil.pfahl.pfahl#Kopf|Kopf]] – ob sich der Kopf frei drehen kann oder eingespannt ist.
 
 Gerechnet wird in den Nachweisen: äusserer Widerstand in
@@ -182,34 +183,6 @@ def beschriftung(self) -> str
 ```
 
 #### Spitze.erklaerung
-
-```python
-@property
-def erklaerung(self) -> str
-```
-
-### Abscheren
-
-```python
-class Abscheren(Wahl)
-```
-
-Wie der Boden am Fuss bricht, drainiert. Das Buch empfiehlt, die
-Tragfähigkeitsfaktoren für örtliches Abscheren zu nehmen, mit 2/3 von φ
-und c: der volle Spitzendruck stellte sich erst bei grossen Setzungen ein
-(Kap. 9.2.7, 12.5).
-
-- `OERTLICH = 'oertlich'`
-- `ALLGEMEIN = 'allgemein'`
-
-#### Abscheren.beschriftung
-
-```python
-@property
-def beschriftung(self) -> str
-```
-
-#### Abscheren.erklaerung
 
 ```python
 @property
@@ -505,6 +478,7 @@ Angabe aus allen. Die Schichten heissen zusammen «Schicht».
 - [[opencivil.core.wert]]
 - [[opencivil.geotechnik.boden]]
 - [[opencivil.geotechnik.profil]]
+- [[opencivil.geotechnik.tragfaehigkeit]]
 - [[opencivil.geotechnik.verhalten]]
 - [[opencivil.geotechnik.wasser]]
 - [[opencivil.material.basis]]

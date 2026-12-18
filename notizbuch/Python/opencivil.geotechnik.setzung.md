@@ -1,5 +1,5 @@
 ---
-erzeugt: b1cdd07c75db
+erzeugt: 022a1b9b395e
 art: modul
 tags: [modul]
 ---
@@ -51,6 +51,23 @@ ihm treffen ([[opencivil.geotechnik.setzung#einflussfaktor|einflussfaktor]]), wi
 Punkt K, 0.13 L und 0.13 B von einer Ecke (Bild 8.15) – dort setzt sich die
 schlaffe Last so stark, wie sich das starre Fundament im Mittel setzt; beim
 schlaffen die Mitte, wo die Setzungsmulde am tiefsten ist.
+
+
+## DER STREIFEN ([[opencivil.geotechnik.fundamentform#Fundamentform|Fundamentform]])
+
+L geht gegen unendlich. Die Rechtecke um den Punkt reichen dann längs nach
+beiden Seiten ins Unendliche, und J_E hat einen Grenzwert, a → ∞:
+
+```
+J_E,∞ = 1/(2π) · [arctan(b / z) + b z / (b² + z²)]
+J     = 2 · [J_E,∞(y) + J_E,∞(B - y)]
+```
+
+R wächst wie a: a b / (z R) geht gegen b / z, der Summand mit
+1 / (a² + z²) gegen null und a / R gegen eins. Unter der Mitte ist das die
+Formel der unendlich langen Streifenlast in Kap. 3.5, σ_z = q/π · (ε +
+sin ε). Der Punkt K liegt 0.13 B vom Rand, als Grenzfall des Rechtecks: so
+rechnet auch die Spalte L/B = ∞ der Tabelle 8.5 (tests/test_setzung.py).
 
 
 ## QUELLE
@@ -123,7 +140,8 @@ Sein Zeichen, in jeder Sprache dasselbe: K, oder M für die Mitte.
 def lage(self, L: float, B: float) -> Tuple[float, float]
 ```
 
-Wo dieser Punkt liegt, von einer Ecke aus: längs L und längs B, in m.
+Wo dieser Punkt liegt, von einer Ecke aus: längs L und längs B, in m
+– am Streifen, L unendlich, längs L im Unendlichen.
 
 ### einflussfaktor_ecke
 
@@ -133,7 +151,8 @@ def einflussfaktor_ecke(a: float, b: float, z: float) -> float
 
 J_E unter einer Ecke der gleichmässig belasteten Rechteckfläche a × b, in
 der Tiefe z – in m. In der Sohle ein Viertel: die vier Rechtecke um einen
-Punkt tragen dort zusammen die ganze Pressung.
+Punkt tragen dort zusammen die ganze Pressung. Ist `a` unendlich, sein
+Grenzwert (Dateikopf, «Der Streifen»).
 
 ### einflussfaktor
 
@@ -143,7 +162,8 @@ def einflussfaktor(L: float, B: float, x: float, y: float, z: float) -> float
 
 J unter dem Punkt (x, y) der Fläche L × B, in der Tiefe z: die vier
 Rechtecke, die sich in ihm treffen. x längs L, y längs B, von einer Ecke
-aus; alles in m.
+aus; alles in m. Ist `L` unendlich, ein Streifen: längs reichen die
+Rechtecke nach beiden Seiten ins Unendliche, und x zählt nicht.
 
 ### einflusslinie
 
@@ -153,6 +173,14 @@ def einflusslinie(L: float, B: float, x: float, y: float, tiefe: float, schritte
 
 J über die Tiefe, von der Sohle bis `tiefe` – für das Bild. Die
 Schritte werden zur Sohle hin dichter: dort ändert sich J am schnellsten.
+
+### _fundament
+
+```python
+def _fundament(form: Fundamentform) -> Tuple[Feld, ...]
+```
+
+Die Seiten der Lastfläche – am Streifen nur B: seine Länge ist unendlich.
 
 ### Schicht
 
@@ -175,11 +203,13 @@ class Setzungsfundament(Rechenobjekt)
 ```
 
 Ein Flachfundament auf geschichtetem Baugrund: die Eingaben als Vorgaben
-im Rechenwerk. `B` und `L` sind die Seiten der Lastfläche; die
-Schichten liegen von der Sohle an nach unten, z wird ab der Sohle gemessen.
+im Rechenwerk. `B` und `L` sind die Seiten der Lastfläche – ein
+Streifen (`form`) liest L nicht; die Schichten liegen von der Sohle an
+nach unten, z wird ab der Sohle gemessen.
 
 - `WAS = T('Setzung')`
 - `name: str`
+- `form: Fundamentform`
 - `B: Groesse`
 - `L: Groesse`
 - `q_W: Groesse`
@@ -309,6 +339,14 @@ bestimmt, gegen die zulässige: s ≤ s_zul, der Erfüllungsgrad s_zul / s.
 def pruefe(self, e: Eingaben, p: Protokoll) -> Ausfuehrung
 ```
 
+#### Setzung._laenge
+
+```python
+def _laenge(self, e: Eingaben) -> float
+```
+
+L in m – am Streifen unendlich (Dateikopf, «Der Streifen»).
+
 #### Setzung._punkt
 
 ```python
@@ -316,6 +354,15 @@ def _punkt(self, e: Eingaben, p: Protokoll) -> Tuple[float, float]
 ```
 
 Wo gerechnet wird – K oder die Mitte –, mit der Formel für J darunter.
+
+#### Setzung._punkt_am_streifen
+
+```python
+def _punkt_am_streifen(self, e: Eingaben, p: Protokoll, steifigkeit: Steifigkeit) -> Tuple[float, float]
+```
+
+Am Streifen nur die Lage quer, y – längs liegt der Punkt überall
+gleich –, und J als Grenzwert der Eckformel (Dateikopf).
 
 #### Setzung._teilschichten
 
@@ -349,7 +396,8 @@ def angaben(fundament: Setzungsfundament, werte: Dict[str, Wert]) -> GleichungBl
 ```
 
 Die Angaben über der Tabelle, aus den Werten der Lösung, wie sie gerechnet
-wurden: die Lastfläche, die Pressungen und wo gerechnet wird.
+wurden: die Lastfläche – am Streifen B und das Wort –, die Pressungen
+und wo gerechnet wird.
 
 ### schichttabelle
 
@@ -365,12 +413,13 @@ Die Schichten, wie man sie im Schnitt sieht: Tiefe, M_E-Werte und ihr Beitrag zu
 - `K = 0.13` – Wo der kennzeichnende Punkt K liegt: 0.13 L und 0.13 B von einer Ecke (Bild 8.15).
 - `KAP_PRINZIP = 'Kap. 8.2'` – Die Abschnitte des Buches, an den Formeln als Referenz.
 - `KAP_EINFLUSSFAKTOR = 'Kap. 3.7, Bild 3.15; Anhang, Tabelle A1'`
+- `KAP_STREIFEN = 'Kap. 3.5; Anhang, Tabelle A1'`
 - `KAP_TABELLE = 'Kap. 8.3, Tabelle 8.4'`
 - `KAP_EINFLUSSTIEFE = 'Kap. 8.4'`
 - `KAP_WIEDERBELASTUNG = 'Kap. 8.5'`
 - `KAP_STEIFIGKEIT = 'Kap. 8.10, Bild 8.15'`
 - `MODUL = MN_PRO_M2.latex` – Die Einheit der M_E-Werte in den Köpfen der Tabellen.
-- `VORGABEN = (Gruppe(T('Fundament'), lambda: (Feld('B', 'B', M, T('Breite des Fund…` – Die Vorgaben der Setzung, je Kasten der Herleitung und Karte der Maske ([[opencivil.core.vorgaben]]).
+- `VORGABEN = (Gruppe(T('Fundament'), _fundament, nach=('form',)), Gruppe(T('Pressu…` – Die Vorgaben der Setzung, je Kasten der Herleitung und Karte der Maske ([[opencivil.core.vorgaben]]).
 - `_MODUL = 'Kap. 5.3, 8.5; SIA 267:2013, 5.3.2.8'` – Im Gebrauch ohne Partialfaktor (SIA 267:2013, 5.3.2.8): M_E, wie gemessen.
 - `JE_SCHICHT = (Gruppe(SCHICHT, lambda: (Feld('d', 'd', M, T('Dicke der #'), 2, schr…` – Die Vorgaben jeder Schicht, je mit ihrer Nummer – in der Herleitung ein Kasten je Schicht, in der Maske eine Zeile.
 - `AUS_DEM_BODEN = (Feld('M_E', 'M_E', MN_PRO_M2, T('M_E-Wert der #, Erstbelastung'), 1,…` – Was jede Schicht aus ihrem Boden liest: seine M_E-Werte, im Kasten der Schicht nach der Dicke ([[opencivil.geotechnik.boden#Bodenwert|Bodenwert]]). Bis 2026-12-18 Vorgaben der Schicht.
@@ -389,6 +438,7 @@ Die Schichten, wie man sie im Schnitt sieht: Tiefe, M_E-Werte und ihr Beitrag zu
 - [[opencivil.core.wahl]]
 - [[opencivil.core.wert]]
 - [[opencivil.geotechnik.boden]]
+- [[opencivil.geotechnik.fundamentform]]
 - [[opencivil.material.basis]]
 
 ## Gebraucht von
@@ -403,9 +453,11 @@ Die Schichten, wie man sie im Schnitt sieht: Tiefe, M_E-Werte und ihr Beitrag zu
 ## Formeln aus diesem Modul
 
 - [[Einflussfaktor der Rechtecklast]] · `Setzung._punkt`
+- [[Einflussfaktor der Streifenlast]] · `Setzung._punkt_am_streifen`
 - [[Gesamtsetzung]] · `Setzung._nachweis`
 - [[Lage des Punktes längs B]] · `Setzung._punkt`
 - [[Lage des Punktes längs L]] · `Setzung._punkt`
+- [[Lage des Punktes quer zum Streifen]] · `Setzung._punkt_am_streifen`
 - [[Setzung aus Erstbelastung]] · `Setzung._nachweis`
 - [[Setzung aus Wiederbelastung]] · `Setzung._nachweis`
 - [[Setzung einer Teilschicht]] · `Setzung.pruefe`

@@ -1,5 +1,5 @@
 ---
-erzeugt: afb1a06e6a94
+erzeugt: 6bef10766744
 art: formel
 tags: [formel]
 normstelle: "Kap. 9.2.12"
@@ -34,7 +34,7 @@ $$
 
 ## Im Code
 
-- [[opencivil.geotechnik.grundbruch#Grundbruch|Grundbruch._drainiert]]
+- [[opencivil.geotechnik.grundbruch#Grundbruch._formfaktoren|Grundbruch._formfaktoren]]
 
 ## Themen
 

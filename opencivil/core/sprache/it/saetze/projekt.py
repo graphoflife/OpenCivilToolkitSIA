@@ -1622,4 +1622,18 @@ SAETZE: Dict[str, str] = {
     "Ton, steif": "Argilla consistente",
     "Ton, weich": "Argilla molle",
     "Ufersand": "Sabbia di riva",
+    "Moment M_L": "[Moment:Sg] M_L",
+    "Moment M_b": "[Moment:Sg] M_b",
+    (
+        "{n:Grundbruch|Grundbrüche} {namen}: neu stehen je Kombination die Momente M_b und M_L, "
+        "auf 0 – aus ihnen rechnet das Werkzeug b' und L' und das Kippen. b und L gelten, wie sie "
+        "dastehen, auch wo dort von Hand b' und L' stehen."):
+        (
+            "{n:[Grundbruch:Sg]|[Grundbruch:Pl]} {namen}: ogni combinazione ha ora [Moment:i] M_b "
+            "e M_L, posti a 0 – da essi lo strumento calcola b' e L' e il ribaltamento. b e L "
+            "valgono come sono, anche dove vi sono stati inseriti a mano b' e L'."),
+    "Gabionen": "Gabbioni",
+    "Längs ausmittig": "Eccentrica in lunghezza",
+    "Stütze, ausmittig": "[Stütze:Sg], eccentrico",
+    "Zu ausmittig": "Troppo eccentrica",
 }

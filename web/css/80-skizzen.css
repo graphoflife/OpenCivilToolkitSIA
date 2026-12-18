@@ -512,6 +512,10 @@
 .gb-wassertext { fill: var(--wasser-tief); }
 .bo-absenkung { stroke-dasharray: 2 4; }
 .gb-gleitkoerper { fill: none; stroke: var(--system); stroke-width: 1.4; stroke-dasharray: 5 4; }
+.gb-wirksam { fill: none; stroke: var(--last); stroke-width: 4; opacity: .55; }
+/* Der Streifen im Grundriss: offen an den Enden, nur seine langen Kanten. */
+.sz-streifen { stroke: none; }
+.sz-streifenkante { fill: none; stroke: var(--schrift); stroke-width: 1.4; }
 .gb-hilfslinie { fill: none; stroke: var(--schrift-matt); stroke-width: 1; stroke-dasharray: 4 3; }
 .gb-bogen { fill: none; stroke: var(--schrift); stroke-width: 1.1; }
 .gb-pfeil-schaft { fill: none; stroke-width: 1.2; }

@@ -40,7 +40,7 @@ def bauen(art: "Bauteilart", eintrag: SetzungEintrag, aufbau: Aufbau) -> Bauteil
         aufbau.baustoffe, s, "boden", ort_unter(wo, T("Schicht {nummer}", nummer=i)), T("Boden")))
                  for i, s in enumerate(eintrag.schichten, start=1)]
     fundament = Setzungsfundament(
-        name=eintrag.name, B=g("B"), L=g("L"), q_W=g("q_W"), q_E=g("q_E"),
+        name=eintrag.name, form=eintrag.form, B=g("B"), L=g("L"), q_W=g("q_W"), q_E=g("q_E"),
         s_zul=g("s_zul"), dz=g("dz"), steifigkeit=eintrag.steifigkeit,
         schichten=schichten, praefix=f"{art.raum}.{eintrag.kennung}")
     fundament.ins_rechenwerk(aufbau.werk)

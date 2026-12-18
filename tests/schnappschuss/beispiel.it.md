@@ -1,6 +1,6 @@
 # Beispiel
 
-217 calcoli eseguiti, 334 valori determinati.
+218 calcoli eseguiti, 335 valori determinati.
 
 ## Sviluppo
 
@@ -2227,6 +2227,8 @@ $$
 \sigma_f = c \, N_c s_c d_c i_c g_c b_c + \sigma_{v,0} \, N_q s_q d_q i_q g_q b_q + \tfrac{1}{2} \gamma_G \, b \, N_{\gamma} s_{\gamma} d_{\gamma} i_{\gamma} g_{\gamma} b_{\gamma} \qquad N_{Rd} = \frac{\sigma_f \cdot b \cdot L}{\gamma_R}
 $$
 
+> **Nota:** Taglio generale. Sotto plinti e fondazioni nastriformi, piastre flessibili e opere senza rigidezza sufficiente, il libro consiglia di assumere un taglio locale o di calcolare con una larghezza di circa b/2: lì il terreno sciolto può rompersi su entrambi i lati contemporaneamente (cap. 9.2.7).
+
 #### Fattori di capacità portante
 
 **Fattore di capacità portante del sovraccarico laterale** *(cap. 9.2.6)*
@@ -2478,6 +2480,14 @@ $$
 $$
 \alpha_{eff,GL,\text{Tragsicherheit}} = \frac{T_{Rd}}{T_{Ed}} = \frac{650.9\,\mathrm{kN}}{150\,\mathrm{kN}} = 4.34 \quad \Rightarrow \quad \text{soddisfatto}
 $$
+
+### Ribaltamento della fondazione
+
+> **Ipotesi:** La combinazione vale insieme per la rottura del terreno di fondazione, lo scorrimento e il ribaltamento. Per il ribaltamento va formata secondo il tipo 1 (SIA 260:2013, tabella 1): con valori secondo il tipo 2, per esempio N con 1.35·G, lo sforzo normale stabilizzante sarebbe troppo grande.
+
+#### Ribaltamento – Tragsicherheit
+
+Senza momento il carico è centrato → nessuna verifica.
 
 ### Cedimento: Fundament Stütze
 
@@ -4915,6 +4925,10 @@ $$
 T_{Rd} = \frac{N_{Ed} \cdot \tan \delta_d}{\gamma_R}
 $$
 
+### Ribaltamento
+
+Il ribaltamento è uno stato limite di tipo 1: il carico deve agire così vicino al centro del piano di posa della fondazione che il giunto si apre al massimo fino all’asse della fondazione. La sua eccentricità è quindi al massimo l’eccentricità limite, il doppio del raggio del nocciolo centrale d’inerzia.
+
 ### Cedimento
 
 Sotto il carico lo scheletro granulare del terreno si comprime. Per ogni strato parziale contano la tensione aggiuntiva che arriva ancora alla sua profondità dalla pressione sul piano di posa della fondazione, e il valore M\_E del suo strato: ciò che ricarica il terreno solo fino al livello già sopportato, con il modulo di ricarico M'\_E; ciò che va oltre, con quello di primo carico M\_E. Sotto lo strato più profondo il terreno di fondazione è considerato incomprimibile.
@@ -5477,6 +5491,9 @@ $$
 | :--- | :--- | ---: | ---: | ---: |
 | Rottura del terreno di fondazione | Tragsicherheit | $N_{Rd} = 2369.8\,\mathrm{kN}$ | $N_{Ed} = 1500.0\,\mathrm{kN}$ | $1.58$ |
 | Scorrimento | Tragsicherheit | $T_{Rd} = 650.9\,\mathrm{kN}$ | $T_{Ed} = 150.0\,\mathrm{kN}$ | $4.34$ |
+| Ribaltamento della fondazione | Tragsicherheit | – | – | – |
+
+> **Nota:** Ribaltamento della fondazione – Tragsicherheit: Senza momento il carico è centrato → nessuna verifica.
 
 ### Fundament Stütze
 

@@ -1,6 +1,6 @@
 # Voll
 
-1224 Berechnungen ausgeführt, 1957 Werte bestimmt.
+1286 Berechnungen ausgeführt, 2027 Werte bestimmt.
 
 ## Herleitung
 
@@ -732,18 +732,6 @@ $$
 
 ### Boden: Moräne
 
-**Raumlast über dem Grundwasser, feucht** *(SIA 267:2013, 5.3.2.2, Tabelle 1)*
-
-$$
-\gamma_{\text{Moräne}} = 22\,\mathrm{kN}/\mathrm{m}^{3}
-$$
-
-**Raumlast unter dem Grundwasser, gesättigt** *(SIA 267:2013, 5.3.2.2, Tabelle 1)*
-
-$$
-\gamma_{g,\text{Moräne}} = 23\,\mathrm{kN}/\mathrm{m}^{3}
-$$
-
 **Reibungswinkel, charakteristisch** *(SIA 267:2013, 1.2.1)*
 
 $$
@@ -754,6 +742,18 @@ $$
 
 $$
 c'_{k,\text{Moräne}} = 5\,\mathrm{kPa}
+$$
+
+**Raumlast über dem Grundwasser, feucht** *(SIA 267:2013, 5.3.2.2, Tabelle 1)*
+
+$$
+\gamma_{\text{Moräne}} = 22\,\mathrm{kN}/\mathrm{m}^{3}
+$$
+
+**Raumlast unter dem Grundwasser, gesättigt** *(SIA 267:2013, 5.3.2.2, Tabelle 1)*
+
+$$
+\gamma_{g,\text{Moräne}} = 23\,\mathrm{kN}/\mathrm{m}^{3}
 $$
 
 **Steifemodul, charakteristisch** *(SIA 267:2013, 1.2.1)*
@@ -790,18 +790,6 @@ $$
 
 ### Boden: Kies
 
-**Raumlast über dem Grundwasser, feucht** *(SIA 267:2013, 5.3.2.2, Tabelle 1)*
-
-$$
-\gamma_{\text{Kies}} = 21\,\mathrm{kN}/\mathrm{m}^{3}
-$$
-
-**Raumlast unter dem Grundwasser, gesättigt** *(SIA 267:2013, 5.3.2.2, Tabelle 1)*
-
-$$
-\gamma_{g,\text{Kies}} = 22\,\mathrm{kN}/\mathrm{m}^{3}
-$$
-
 **Reibungswinkel, charakteristisch** *(SIA 267:2013, 1.2.1)*
 
 $$
@@ -812,6 +800,18 @@ $$
 
 $$
 c'_{k,\text{Kies}} = 0\,\mathrm{kPa}
+$$
+
+**Raumlast über dem Grundwasser, feucht** *(SIA 267:2013, 5.3.2.2, Tabelle 1)*
+
+$$
+\gamma_{\text{Kies}} = 21\,\mathrm{kN}/\mathrm{m}^{3}
+$$
+
+**Raumlast unter dem Grundwasser, gesättigt** *(SIA 267:2013, 5.3.2.2, Tabelle 1)*
+
+$$
+\gamma_{g,\text{Kies}} = 22\,\mathrm{kN}/\mathrm{m}^{3}
 $$
 
 **Steifemodul, charakteristisch** *(SIA 267:2013, 1.2.1)*
@@ -35581,6 +35581,8 @@ $$
 \sigma_f = c \, N_c s_c d_c i_c g_c b_c + \sigma_{v,0} \, N_q s_q d_q i_q g_q b_q + \tfrac{1}{2} \gamma_G \, b \, N_{\gamma} s_{\gamma} d_{\gamma} i_{\gamma} g_{\gamma} b_{\gamma} \qquad N_{Rd} = \frac{\sigma_f \cdot b \cdot L}{\gamma_R}
 $$
 
+> **Hinweis:** Allgemeines Abscheren. Unter Einzel- und Streifenfundamenten, schlaffen Platten und Bauwerken ohne genügende Steifigkeit rät das Buch, örtliches Abscheren anzunehmen oder mit einer Breite von etwa b/2 zu rechnen: der Boden kann dort auf beiden Seiten zugleich brechen (Kap. 9.2.7).
+
 #### Tragfähigkeitsfaktoren
 
 **Tragfähigkeitsfaktor der seitlichen Auflast** *(Kap. 9.2.6)*
@@ -35923,6 +35925,18 @@ $$
 \alpha_{eff,GL,\text{Steil}} = \frac{T_{Rd}}{T_{Ed}} = \frac{42.3\,\mathrm{kN}}{300\,\mathrm{kN}} = 0.14 \quad \Rightarrow \quad \text{NICHT erfüllt}
 $$
 
+### Kippen des Fundaments
+
+> **Annahme:** Die Kombination gilt für Grundbruch, Gleiten und Kippen zugleich. Fürs Kippen gehört sie nach Typ 1 gebildet (SIA 260:2013, Tabelle 1): mit Werten nach Typ 2, etwa N mit 1.35·G, wäre die haltende Normalkraft zu gross.
+
+#### Kippen – Normal
+
+Ohne Moment steht die Last mittig → kein Nachweis.
+
+#### Kippen – Steil
+
+Ohne Moment steht die Last mittig → kein Nachweis.
+
 ### Grundbruch: Ufer
 
 **Reibungswinkel, charakteristisch, «Lockergestein»**
@@ -36040,6 +36054,8 @@ $$
 $$
 \sigma_f = c \, N_c s_c d_c i_c g_c b_c + \sigma_{v,0} \, N_q s_q d_q i_q g_q b_q + \tfrac{1}{2} \gamma_G \, b \, N_{\gamma} s_{\gamma} d_{\gamma} i_{\gamma} g_{\gamma} b_{\gamma} \qquad N_{Rd} = \frac{\sigma_f \cdot b \cdot L}{\gamma_R}
 $$
+
+> **Hinweis:** Allgemeines Abscheren. Unter Einzel- und Streifenfundamenten, schlaffen Platten und Bauwerken ohne genügende Steifigkeit rät das Buch, örtliches Abscheren anzunehmen oder mit einer Breite von etwa b/2 zu rechnen: der Boden kann dort auf beiden Seiten zugleich brechen (Kap. 9.2.7).
 
 #### Tragfähigkeitsfaktoren
 
@@ -36285,6 +36301,14 @@ $$
 \alpha_{eff,GL,\text{Tragsicherheit}} = \frac{T_{Rd}}{T_{Ed}} = \frac{481.1\,\mathrm{kN}}{100\,\mathrm{kN}} = 4.81 \quad \Rightarrow \quad \text{erfüllt}
 $$
 
+### Kippen des Fundaments
+
+> **Annahme:** Die Kombination gilt für Grundbruch, Gleiten und Kippen zugleich. Fürs Kippen gehört sie nach Typ 1 gebildet (SIA 260:2013, Tabelle 1): mit Werten nach Typ 2, etwa N mit 1.35·G, wäre die haltende Normalkraft zu gross.
+
+#### Kippen – Tragsicherheit
+
+Ohne Moment steht die Last mittig → kein Nachweis.
+
 ### Grundbruch: Kai
 
 **Reibungswinkel, charakteristisch, «Silt, sandig»**
@@ -36402,6 +36426,8 @@ $$
 $$
 \sigma_f = c \, N_c s_c d_c i_c g_c b_c + \sigma_{v,0} \, N_q s_q d_q i_q g_q b_q + \tfrac{1}{2} \gamma_G \, b \, N_{\gamma} s_{\gamma} d_{\gamma} i_{\gamma} g_{\gamma} b_{\gamma} \qquad N_{Rd} = \frac{\sigma_f \cdot b \cdot L}{\gamma_R}
 $$
+
+> **Hinweis:** Allgemeines Abscheren. Unter Einzel- und Streifenfundamenten, schlaffen Platten und Bauwerken ohne genügende Steifigkeit rät das Buch, örtliches Abscheren anzunehmen oder mit einer Breite von etwa b/2 zu rechnen: der Boden kann dort auf beiden Seiten zugleich brechen (Kap. 9.2.7).
 
 #### Tragfähigkeitsfaktoren
 
@@ -36649,6 +36675,14 @@ $$
 \alpha_{eff,GL,\text{Tragsicherheit}} = \frac{T_{Rd}}{T_{Ed}} = \frac{738.5\,\mathrm{kN}}{80\,\mathrm{kN}} = 9.23 \quad \Rightarrow \quad \text{erfüllt}
 $$
 
+### Kippen des Fundaments
+
+> **Annahme:** Die Kombination gilt für Grundbruch, Gleiten und Kippen zugleich. Fürs Kippen gehört sie nach Typ 1 gebildet (SIA 260:2013, Tabelle 1): mit Werten nach Typ 2, etwa N mit 1.35·G, wäre die haltende Normalkraft zu gross.
+
+#### Kippen – Tragsicherheit
+
+Ohne Moment steht die Last mittig → kein Nachweis.
+
 ### Grundbruch: Seeton
 
 **Undrainierte Scherfestigkeit, charakteristisch, «Seeton, vorbelastet»**
@@ -36843,6 +36877,18 @@ $$
 \alpha_{eff,GL,\text{Zu schräg}} = \frac{T_{Rd}}{T_{Ed}} = \frac{66.7\,\mathrm{kN}}{200\,\mathrm{kN}} = 0.33 \quad \Rightarrow \quad \text{NICHT erfüllt}
 $$
 
+### Kippen des Fundaments
+
+> **Annahme:** Die Kombination gilt für Grundbruch, Gleiten und Kippen zugleich. Fürs Kippen gehört sie nach Typ 1 gebildet (SIA 260:2013, Tabelle 1): mit Werten nach Typ 2, etwa N mit 1.35·G, wäre die haltende Normalkraft zu gross.
+
+#### Kippen – Normal
+
+Ohne Moment steht die Last mittig → kein Nachweis.
+
+#### Kippen – Zu schräg
+
+Ohne Moment steht die Last mittig → kein Nachweis.
+
 ### Grundbruch: Schacht
 
 **Undrainierte Scherfestigkeit, charakteristisch, «Ton, mittelsteif»**
@@ -37017,6 +37063,1286 @@ $$
 
 $$
 \alpha_{eff,GL,\text{Tragsicherheit}} = \frac{T_{Rd}}{T_{Ed}} = \frac{48\,\mathrm{kN}}{30\,\mathrm{kN}} = 1.60 \quad \Rightarrow \quad \text{erfüllt}
+$$
+
+### Kippen des Fundaments
+
+> **Annahme:** Die Kombination gilt für Grundbruch, Gleiten und Kippen zugleich. Fürs Kippen gehört sie nach Typ 1 gebildet (SIA 260:2013, Tabelle 1): mit Werten nach Typ 2, etwa N mit 1.35·G, wäre die haltende Normalkraft zu gross.
+
+#### Kippen – Tragsicherheit
+
+Ohne Moment steht die Last mittig → kein Nachweis.
+
+### Grundbruch: Gabionen
+
+**Reibungswinkel, charakteristisch, «Kies»**
+
+$$
+\varphi'_k = 35{}^{\circ}
+$$
+
+**Partialfaktor des Reibungswinkels** *(SIA 267:2013, 5.3.2.2, Tabelle 1)*
+
+$$
+\gamma_{\varphi} = 1.2
+$$
+
+**Reibungswinkel für örtliches Abscheren** *(Kap. 9.2.7)*
+
+$$
+\varphi^{*}_k = \tfrac{2}{3} \cdot \varphi'_k = \tfrac{2}{3} \cdot 35{}^{\circ} = 23.33{}^{\circ}
+$$
+
+**Reibungswinkel, Bemessungswert** *(SIA 267:2013, 5.3.2.1, (5))*
+
+$$
+\varphi_{eff} = \arctan\left(\frac{\tan \varphi^{*}_k}{\gamma_{\varphi}}\right) = \arctan\left(\frac{\tan 23.33{}^{\circ}}{1.2}\right) = 19.77{}^{\circ}
+$$
+
+**Kohäsion, charakteristisch, «Kies»**
+
+$$
+c'_k = 0\,\mathrm{kPa}
+$$
+
+**Kohäsion für örtliches Abscheren** *(Kap. 9.2.7)*
+
+$$
+c^{*}_k = \tfrac{2}{3} \cdot c'_k = \tfrac{2}{3} \cdot 0\,\mathrm{kPa} = 0\,\mathrm{kPa}
+$$
+
+**Partialfaktor der Kohäsion** *(SIA 267:2013, 5.3.2.2, Tabelle 1)*
+
+$$
+\gamma_c = 1.5
+$$
+
+**Kohäsion, Bemessungswert** *(SIA 267:2013, 5.3.2.1, (5))*
+
+$$
+c_{eff} = \frac{c^{*}_k}{\gamma_c} = \frac{0\,\mathrm{kPa}}{1.5} = 0\,\mathrm{kPa}
+$$
+
+**Raumlast des Bodens, ohne Partialfaktor, «Kies»** *(SIA 267:2013, 5.3.2.2, Tabelle 1)*
+
+$$
+\gamma = 21\,\mathrm{kN}/\mathrm{m}^{3}
+$$
+
+**Raumlast des Bodens unter dem Grundwasser, gesättigt, «Kies»** *(SIA 267:2013, 5.3.2.2, Tabelle 1)*
+
+$$
+\gamma_g = 22\,\mathrm{kN}/\mathrm{m}^{3}
+$$
+
+**Raumlast des Grundwassers, «Wasser»**
+
+$$
+\gamma_w = \gamma_{fl} = 10\,\mathrm{kN}/\mathrm{m}^{3}
+$$
+
+**Raumlast des Bodens unter Auftrieb**
+
+$$
+\gamma' = \gamma_g - \gamma_w = 22\,\mathrm{kN}/\mathrm{m}^{3} - 10\,\mathrm{kN}/\mathrm{m}^{3} = 12\,\mathrm{kN}/\mathrm{m}^{3}
+$$
+
+**Dauernde Auflast neben dem Fundament** *(Kap. 9.2.5)*
+
+$$
+q_{Ed} = 0\,\mathrm{kPa}
+$$
+
+**Breite des Fundaments**
+
+$$
+b = 1\,\mathrm{m}
+$$
+
+**Tiefe des höchsten Grundwasserspiegels unter Terrain** *(SIA 267:2013, 4.2.2.3)*
+
+$$
+t_1 = 5\,\mathrm{m}
+$$
+
+**Tiefe der Sohle unter Terrain**
+
+$$
+t = 0.5\,\mathrm{m}
+$$
+
+**Neigung der Sohle**
+
+$$
+\alpha = 0{}^{\circ}
+$$
+
+**Neigung des Geländes**
+
+$$
+\beta = 0{}^{\circ}
+$$
+
+**Widerstandsbeiwert des Grundbruchs und des Gleitens** *(SIA 267:2013, 8.5.2.1, (29), (30))*
+
+$$
+\gamma_R = 1.2
+$$
+
+### Grundbruch
+
+**Erweiterte Tragfähigkeitsformel** *(Kap. 9.2.10)*
+
+$$
+\sigma_f = c \, N_c s_c d_c i_c g_c b_c + \sigma_{v,0} \, N_q s_q d_q i_q g_q b_q + \tfrac{1}{2} \gamma_G \, b' \, N_{\gamma} s_{\gamma} d_{\gamma} i_{\gamma} g_{\gamma} b_{\gamma} \qquad N_{Rd} = \frac{\sigma_f \cdot b'}{\gamma_R}
+$$
+
+Örtliches Abscheren: die Formel rechnet mit φ\_eff und c\_eff aus 2/3 von φ'\_k und c'\_k (Kap. 9.2.7).
+
+> **Annahme:** Steht die Last ausmittig, gilt im Tiefenfaktor und für den Gleitkörper weiter das ganze b: das Buch sagt nicht, welches. Mit b ist der Tiefenfaktor kleiner und der Gleitkörper grösser, so dass das Grundwasser eher in ihn reicht – beides auf der sicheren Seite (nach Vorgabe, nicht nachgeschlagen).
+
+#### Tragfähigkeitsfaktoren
+
+**Tragfähigkeitsfaktor der seitlichen Auflast** *(Kap. 9.2.6)*
+
+$$
+N_q = e^{\pi \tan \varphi_{eff}} \cdot \tan^{2}\left(45^\circ + \frac{\varphi_{eff}}{2}\right) = e^{\pi \tan 19.77{}^{\circ}} \cdot \tan^{2}\left(45^\circ + \frac{19.77{}^{\circ}}{2}\right) = 6.26
+$$
+
+**Tragfähigkeitsfaktor der Kohäsion** *(Kap. 9.2.6)*
+
+$$
+N_c = \frac{N_q - 1}{\tan \varphi_{eff}} = \frac{6.26 - 1}{\tan 19.77{}^{\circ}} = 14.62
+$$
+
+**Tragfähigkeitsfaktor des Gleitkörpergewichts** *(Kap. 9.2.6)*
+
+$$
+N_{\gamma} = 1.8 \cdot \left(N_q - 1\right) \cdot \tan \varphi_{eff} = 1.8 \cdot \left(6.26 - 1\right) \cdot \tan 19.77{}^{\circ} = 3.4
+$$
+
+#### Gleitkörper und Grundwasser
+
+**Reibungswinkel des Gleitkörpers, ohne den Teil des örtlichen Abscherens** *(SIA 267:2013, 5.3.2.1, (5))*
+
+$$
+\varphi_{Gl} = \arctan\left(\frac{\tan \varphi'_k}{\gamma_{\varphi}}\right) = \arctan\left(\frac{\tan 35{}^{\circ}}{1.2}\right) = 30.26{}^{\circ}
+$$
+
+> **Annahme:** Den Gleitkörper misst der ganze Reibungswinkel: so ist er grösser, und das Grundwasser reicht eher in ihn hinein – auf der sicheren Seite (nach Vorgabe, nicht nachgeschlagen).
+
+**Reichweite des Gleitkörpers** *(Kap. 9.2.10)*
+
+$$
+\begin{aligned}
+  L_{Gl} &= b \cdot \tan\left(45^\circ + \frac{\varphi_{Gl}}{2}\right) \cdot e^{\frac{\pi}{2} \tan \varphi_{Gl}} \\
+  &= 1\,\mathrm{m} \cdot \tan\left(45^\circ + \frac{30.26{}^{\circ}}{2}\right) \cdot e^{\frac{\pi}{2} \tan 30.26{}^{\circ}} \\
+  &= 4.35\,\mathrm{m}
+\end{aligned}
+$$
+
+**Tiefe des Gleitkörpers** *(Kap. 9.2.10)*
+
+$$
+\begin{aligned}
+  H_{Gl} &= b \cdot \frac{\cos \varphi_{Gl}}{2 \cos\left(45^\circ + \frac{\varphi_{Gl}}{2}\right)} \cdot e^{\frac{\pi}{180^\circ}\left(45^\circ + \frac{\varphi_{Gl}}{2}\right) \tan \varphi_{Gl}} \\
+  &= 1\,\mathrm{m} \cdot \frac{\cos 30.26{}^{\circ}}{2 \cos\left(45^\circ + \frac{30.26{}^{\circ}}{2}\right)} \cdot e^{\frac{\pi}{180^\circ}\left(45^\circ + \frac{30.26{}^{\circ}}{2}\right) \tan 30.26{}^{\circ}} \\
+  &= 1.6\,\mathrm{m}
+\end{aligned}
+$$
+
+> **Annahme:** Der Boden ist bis H\_Gl unter der Sohle einheitlich, wie das Buch es voraussetzt (Kap. 9.2.10). Bei Schichten erlaubt SIA 267:2013, 8.4.4.1, vorsichtig gemittelte Werte über die Schichten, die der Bruch erfasst.
+
+**Überlagerung auf Höhe der Sohle, Grundwasser tiefer** *(Kap. 9.2.8)*
+
+$$
+\sigma_{v,0} = \gamma \cdot t + q_{Ed} = 21\,\mathrm{kN}/\mathrm{m}^{3} \cdot 0.5\,\mathrm{m} + 0\,\mathrm{kPa} = 10.5\,\mathrm{kPa}
+$$
+
+**Abstand des Grundwassers unter der Sohle** *(Kap. 9.2.8)*
+
+$$
+T = t_1 - t = 5\,\mathrm{m} - 0.5\,\mathrm{m} = 4.5\,\mathrm{m}
+$$
+
+**Lage 3: Grundwasser tiefer als der Gleitkörper**
+
+$$
+T = 4.5\,\mathrm{m} \quad \ge \quad H_{Gl} = 1.6\,\mathrm{m}
+$$
+
+**Raumlast im Gleitkörper, über dem Wasser** *(Kap. 9.2.8)*
+
+$$
+\gamma_G = \gamma = 21\,\mathrm{kN}/\mathrm{m}^{3}
+$$
+
+#### Form, Tiefe, Gelände und Sohle
+
+Streifen: L geht gegen unendlich und b/L gegen null – die Formfaktoren sind 1.
+
+**Formfaktor der Kohäsion** *(Kap. 9.2.12, Tabelle 9.2.13)*
+
+$$
+s_c = 1
+$$
+
+**Formfaktor der seitlichen Auflast** *(Kap. 9.2.12, Tabelle 9.2.13)*
+
+$$
+s_q = 1
+$$
+
+**Formfaktor des Gleitkörpergewichts** *(Kap. 9.2.12, Tabelle 9.2.13)*
+
+$$
+s_{\gamma} = 1
+$$
+
+**Winkel der Einbindetiefe, in Grad** *(Kap. 9.2.13)*
+
+$$
+\vartheta_t = \arctan\frac{t}{b} = \arctan\frac{0.5\,\mathrm{m}}{1\,\mathrm{m}} = 26.6{}^{\circ}
+$$
+
+**Tiefenfaktor der Kohäsion** *(Kap. 9.2.13)*
+
+$$
+d_c = 1 + 0.007 \cdot \vartheta_t = 1 + 0.007 \cdot 26.6 = 1.19 \quad \left(\vartheta_t\ \text{in}\ {}^{\circ}\right)
+$$
+
+**Tiefenfaktor der seitlichen Auflast** *(Kap. 9.2.13)*
+
+$$
+\begin{aligned}
+  d_q &= 1 + 0.035 \cdot \tan \varphi_{eff} \cdot \left(1 - \sin \varphi_{eff}\right)^{2} \cdot \vartheta_t \\
+  &= 1 + 0.035 \cdot \tan 19.77{}^{\circ} \cdot \left(1 - \sin 19.77{}^{\circ}\right)^{2} \cdot 26.6 \\
+  &= 1.15 \quad \left(\vartheta_t\ \text{in}\ {}^{\circ}\right)
+\end{aligned}
+$$
+
+**Tiefenfaktor des Gleitkörpergewichts** *(Kap. 9.2.13)*
+
+$$
+d_{\gamma} = 1
+$$
+
+**Geländeneigungsfaktor der Kohäsion** *(Kap. 9.2.15)*
+
+$$
+g_c = 1 - \frac{\beta}{147^\circ} = 1 - \frac{0{}^{\circ}}{147^\circ} = 1
+$$
+
+**Geländeneigungsfaktor der Auflast und des Gleitkörpers** *(Kap. 9.2.15)*
+
+$$
+g_q = \left(1 - 0.5 \cdot \tan \beta\right)^{5} = \left(1 - 0.5 \cdot \tan 0{}^{\circ}\right)^{5} = 1
+$$
+
+Für das Gleitkörpergewicht gilt derselbe Faktor: g\_γ = g\_q.
+
+**Sohlneigungsfaktor der Kohäsion** *(Kap. 9.2.16)*
+
+$$
+b_c = 1 - \frac{\alpha}{147^\circ} = 1 - \frac{0{}^{\circ}}{147^\circ} = 1
+$$
+
+**Sohlneigungsfaktor der seitlichen Auflast** *(Kap. 9.2.16)*
+
+$$
+b_q = e^{-0.035 \cdot \alpha \cdot \tan \varphi_{eff}} = e^{-0.035 \cdot 0 \cdot \tan 19.77{}^{\circ}} = 1 \quad \left(\alpha\ \text{in}\ {}^{\circ}\right)
+$$
+
+**Sohlneigungsfaktor des Gleitkörpergewichts** *(Kap. 9.2.16)*
+
+$$
+b_{\gamma} = e^{-0.047 \cdot \alpha \cdot \tan \varphi_{eff}} = e^{-0.047 \cdot 0 \cdot \tan 19.77{}^{\circ}} = 1 \quad \left(\alpha\ \text{in}\ {}^{\circ}\right)
+$$
+
+> **Annahme:** b\_γ mit tan φ wie in Tabelle 9.2.18 – im Text des Kapitels steht tan α; die Tabelle und die Formel für b\_q rechnen mit tan φ.
+
+#### Grundbruch – Tragsicherheit
+
+Die Last steht ausmittig: gerechnet wird auf der wirksamen Fläche, auf der sie mittig steht (SIA 267:2013, Figur 4; Kap. 9.2.11).
+
+**Moment um die Längsachse, es schiebt die Last quer**
+
+$$
+M_b = 7.5\,\mathrm{kNm}/\mathrm{m}
+$$
+
+**Ausmitte**
+
+$$
+e_b = \frac{M_b}{N_{Ed}} = \frac{7.5\,\mathrm{kNm}/\mathrm{m}}{47.1\,\mathrm{kN}/\mathrm{m}} = 0.159\,\mathrm{m}
+$$
+
+**Wirksame Breite** *(SIA 267:2013, Figur 4)*
+
+$$
+b' = b - 2 \cdot \left|e_b\right| = 1\,\mathrm{m} - 2 \cdot \left|0.159\,\mathrm{m}\right| = 0.68\,\mathrm{m}
+$$
+
+**Neigung der Last** *(Kap. 9.2.14)*
+
+$$
+\delta_R = \arctan\frac{T_{Ed}}{N_{Ed}} = \arctan\frac{13.5\,\mathrm{kN}/\mathrm{m}}{47.1\,\mathrm{kN}/\mathrm{m}} = 16{}^{\circ}
+$$
+
+**Lastneigungsfaktor der seitlichen Auflast** *(Kap. 9.2.14)*
+
+$$
+\begin{aligned}
+  i_q &= \left[1 - \frac{0.5 \cdot T_{Ed}}{N_{Ed} + b' \cdot c_{eff} \cdot \cot \varphi_{eff}}\right]^{5} \\
+  &= \left[1 - \frac{0.5 \cdot 13.5\,\mathrm{kN}/\mathrm{m}}{47.1\,\mathrm{kN}/\mathrm{m} + 0.68\,\mathrm{m} \cdot 0\,\mathrm{kPa} \cdot \cot 19.77{}^{\circ}}\right]^{5} \\
+  &= 0.46
+\end{aligned}
+$$
+
+**Lastneigungsfaktor der Kohäsion** *(Kap. 9.2.14)*
+
+$$
+i_c = i_q - \frac{1 - i_q}{N_q - 1} = 0.46 - \frac{1 - 0.46}{6.26 - 1} = 0.36
+$$
+
+**Lastneigungsfaktor des Gleitkörpergewichts** *(Kap. 9.2.14)*
+
+$$
+\begin{aligned}
+  i_{\gamma} &= \left[1 - \frac{\left(0.7 - \frac{\alpha}{450^\circ}\right) \cdot T_{Ed}}{N_{Ed} + b' \cdot c_{eff} \cdot \cot \varphi_{eff}}\right]^{5} \\
+  &= \left[1 - \frac{\left(0.7 - \frac{0{}^{\circ}}{450^\circ}\right) \cdot 13.5\,\mathrm{kN}/\mathrm{m}}{47.1\,\mathrm{kN}/\mathrm{m} + 0.68\,\mathrm{m} \cdot 0\,\mathrm{kPa} \cdot \cot 19.77{}^{\circ}}\right]^{5} \\
+  &= 0.33
+\end{aligned}
+$$
+
+**Bruchspannung in der Sohle** *(Kap. 9.2.10)*
+
+$$
+\begin{aligned}
+  \sigma_f &= c_{eff} \cdot N_c \cdot s_c \cdot d_c \cdot i_c \cdot g_c \cdot b_c + \sigma_{v,0} \cdot N_q \cdot s_q \cdot d_q \cdot i_q \cdot g_q \cdot b_q + \tfrac{1}{2} \cdot \gamma_G \cdot b' \cdot N_{\gamma} \cdot s_{\gamma} \cdot d_{\gamma} \cdot i_{\gamma} \cdot g_q \cdot b_{\gamma} \\
+  &= 0\,\mathrm{kPa} \cdot 14.62 \cdot 1 \cdot 1.19 \cdot 0.36 \cdot 1 \cdot 1 + 10.5\,\mathrm{kPa} \cdot 6.26 \cdot 1 \cdot 1.15 \cdot 0.46 \cdot 1 \cdot 1 + \tfrac{1}{2} \cdot 21\,\mathrm{kN}/\mathrm{m}^{3} \cdot 0.68\,\mathrm{m} \cdot 3.4 \cdot 1 \cdot 1 \cdot 0.33 \cdot 1 \cdot 1 \\
+  &= 42.7\,\mathrm{kPa}
+\end{aligned}
+$$
+
+**Grundbruchwiderstand** *(Kap. 9.2.11; SIA 267:2013, 8.5.2.1, (29); 8.5.3.5)*
+
+$$
+N_{Rd} = \frac{\max\left[0;\ \sigma_f\right] \cdot b'}{\gamma_R} = \frac{\max\left[0;\ 42.7\,\mathrm{kPa}\right] \cdot 0.68\,\mathrm{m}}{1.2} = 24.2\,\mathrm{kN}/\mathrm{m}
+$$
+
+**Einwirkung gegen Widerstand**
+
+$$
+N_{Ed} = 47.1\,\mathrm{kN}/\mathrm{m} \quad > \quad N_{Rd} = 24.2\,\mathrm{kN}/\mathrm{m}
+$$
+
+**Erfüllungsgrad**
+
+$$
+\alpha_{eff,GB,\text{Tragsicherheit}} = \frac{N_{Rd}}{N_{Ed}} = \frac{24.2\,\mathrm{kN}/\mathrm{m}}{47.1\,\mathrm{kN}/\mathrm{m}} = 0.51 \quad \Rightarrow \quad \text{NICHT erfüllt}
+$$
+
+#### Grundbruch – Zu ausmittig
+
+Die Last steht ausmittig: gerechnet wird auf der wirksamen Fläche, auf der sie mittig steht (SIA 267:2013, Figur 4; Kap. 9.2.11).
+
+**Moment um die Längsachse, es schiebt die Last quer**
+
+$$
+M_b = 20\,\mathrm{kNm}/\mathrm{m}
+$$
+
+**Ausmitte**
+
+$$
+e_b = \frac{M_b}{N_{Ed}} = \frac{20\,\mathrm{kNm}/\mathrm{m}}{47.1\,\mathrm{kN}/\mathrm{m}} = 0.425\,\mathrm{m}
+$$
+
+**Wirksame Breite** *(SIA 267:2013, Figur 4)*
+
+$$
+b' = b - 2 \cdot \left|e_b\right| = 1\,\mathrm{m} - 2 \cdot \left|0.425\,\mathrm{m}\right| = 0.15\,\mathrm{m}
+$$
+
+**Neigung der Last** *(Kap. 9.2.14)*
+
+$$
+\delta_R = \arctan\frac{T_{Ed}}{N_{Ed}} = \arctan\frac{13.5\,\mathrm{kN}/\mathrm{m}}{47.1\,\mathrm{kN}/\mathrm{m}} = 16{}^{\circ}
+$$
+
+**Lastneigungsfaktor der seitlichen Auflast** *(Kap. 9.2.14)*
+
+$$
+\begin{aligned}
+  i_q &= \left[1 - \frac{0.5 \cdot T_{Ed}}{N_{Ed} + b' \cdot c_{eff} \cdot \cot \varphi_{eff}}\right]^{5} \\
+  &= \left[1 - \frac{0.5 \cdot 13.5\,\mathrm{kN}/\mathrm{m}}{47.1\,\mathrm{kN}/\mathrm{m} + 0.15\,\mathrm{m} \cdot 0\,\mathrm{kPa} \cdot \cot 19.77{}^{\circ}}\right]^{5} \\
+  &= 0.46
+\end{aligned}
+$$
+
+**Lastneigungsfaktor der Kohäsion** *(Kap. 9.2.14)*
+
+$$
+i_c = i_q - \frac{1 - i_q}{N_q - 1} = 0.46 - \frac{1 - 0.46}{6.26 - 1} = 0.36
+$$
+
+**Lastneigungsfaktor des Gleitkörpergewichts** *(Kap. 9.2.14)*
+
+$$
+\begin{aligned}
+  i_{\gamma} &= \left[1 - \frac{\left(0.7 - \frac{\alpha}{450^\circ}\right) \cdot T_{Ed}}{N_{Ed} + b' \cdot c_{eff} \cdot \cot \varphi_{eff}}\right]^{5} \\
+  &= \left[1 - \frac{\left(0.7 - \frac{0{}^{\circ}}{450^\circ}\right) \cdot 13.5\,\mathrm{kN}/\mathrm{m}}{47.1\,\mathrm{kN}/\mathrm{m} + 0.15\,\mathrm{m} \cdot 0\,\mathrm{kPa} \cdot \cot 19.77{}^{\circ}}\right]^{5} \\
+  &= 0.33
+\end{aligned}
+$$
+
+**Bruchspannung in der Sohle** *(Kap. 9.2.10)*
+
+$$
+\begin{aligned}
+  \sigma_f &= c_{eff} \cdot N_c \cdot s_c \cdot d_c \cdot i_c \cdot g_c \cdot b_c + \sigma_{v,0} \cdot N_q \cdot s_q \cdot d_q \cdot i_q \cdot g_q \cdot b_q + \tfrac{1}{2} \cdot \gamma_G \cdot b' \cdot N_{\gamma} \cdot s_{\gamma} \cdot d_{\gamma} \cdot i_{\gamma} \cdot g_q \cdot b_{\gamma} \\
+  &= 0\,\mathrm{kPa} \cdot 14.62 \cdot 1 \cdot 1.19 \cdot 0.36 \cdot 1 \cdot 1 + 10.5\,\mathrm{kPa} \cdot 6.26 \cdot 1 \cdot 1.15 \cdot 0.46 \cdot 1 \cdot 1 + \tfrac{1}{2} \cdot 21\,\mathrm{kN}/\mathrm{m}^{3} \cdot 0.15\,\mathrm{m} \cdot 3.4 \cdot 1 \cdot 1 \cdot 0.33 \cdot 1 \cdot 1 \\
+  &= 36.5\,\mathrm{kPa}
+\end{aligned}
+$$
+
+**Grundbruchwiderstand** *(Kap. 9.2.11; SIA 267:2013, 8.5.2.1, (29); 8.5.3.5)*
+
+$$
+N_{Rd} = \frac{\max\left[0;\ \sigma_f\right] \cdot b'}{\gamma_R} = \frac{\max\left[0;\ 36.5\,\mathrm{kPa}\right] \cdot 0.15\,\mathrm{m}}{1.2} = 4.6\,\mathrm{kN}/\mathrm{m}
+$$
+
+**Einwirkung gegen Widerstand**
+
+$$
+N_{Ed} = 47.1\,\mathrm{kN}/\mathrm{m} \quad > \quad N_{Rd} = 4.6\,\mathrm{kN}/\mathrm{m}
+$$
+
+**Erfüllungsgrad**
+
+$$
+\alpha_{eff,GB,\text{Zu ausmittig}} = \frac{N_{Rd}}{N_{Ed}} = \frac{4.6\,\mathrm{kN}/\mathrm{m}}{47.1\,\mathrm{kN}/\mathrm{m}} = 0.10 \quad \Rightarrow \quad \text{NICHT erfüllt}
+$$
+
+**Sohlreibungswinkel im Verhältnis zum Reibungswinkel, δ\_k/φ'\_k** *(SIA 267:2013, 8.4.1.1)*
+
+$$
+k_{\delta} = 1
+$$
+
+### Gleiten
+
+**Sohlreibungswinkel, charakteristisch** *(SIA 267:2013, 8.4.1.1, (27), (28))*
+
+$$
+\delta_k = \min\left[k_{\delta} \cdot \varphi'_k;\ 35^\circ\right] = \min\left[1 \cdot 35{}^{\circ};\ 35^\circ\right] = 35{}^{\circ}
+$$
+
+**Sohlreibungswinkel, Bemessungswert** *(SIA 267:2013, 8.5.2.2)*
+
+$$
+\delta_d = \arctan\left(\frac{\tan \delta_k}{\gamma_{\varphi}}\right) = \arctan\left(\frac{\tan 35{}^{\circ}}{1.2}\right) = 30.26{}^{\circ}
+$$
+
+#### Gleiten – Tragsicherheit
+
+**Gleitwiderstand** *(SIA 267:2013, 8.5.2.2, (31))*
+
+$$
+T_{Rd} = \frac{N_{Ed} \cdot \tan \delta_d}{\gamma_R} = \frac{47.1\,\mathrm{kN}/\mathrm{m} \cdot \tan 30.26{}^{\circ}}{1.2} = 22.9\,\mathrm{kN}/\mathrm{m}
+$$
+
+**Einwirkung gegen Widerstand**
+
+$$
+T_{Ed} = 13.5\,\mathrm{kN}/\mathrm{m} \quad \le \quad T_{Rd} = 22.9\,\mathrm{kN}/\mathrm{m}
+$$
+
+**Erfüllungsgrad**
+
+$$
+\alpha_{eff,GL,\text{Tragsicherheit}} = \frac{T_{Rd}}{T_{Ed}} = \frac{22.9\,\mathrm{kN}/\mathrm{m}}{13.5\,\mathrm{kN}/\mathrm{m}} = 1.70 \quad \Rightarrow \quad \text{erfüllt}
+$$
+
+#### Gleiten – Zu ausmittig
+
+**Gleitwiderstand** *(SIA 267:2013, 8.5.2.2, (31))*
+
+$$
+T_{Rd} = \frac{N_{Ed} \cdot \tan \delta_d}{\gamma_R} = \frac{47.1\,\mathrm{kN}/\mathrm{m} \cdot \tan 30.26{}^{\circ}}{1.2} = 22.9\,\mathrm{kN}/\mathrm{m}
+$$
+
+**Einwirkung gegen Widerstand**
+
+$$
+T_{Ed} = 13.5\,\mathrm{kN}/\mathrm{m} \quad \le \quad T_{Rd} = 22.9\,\mathrm{kN}/\mathrm{m}
+$$
+
+**Erfüllungsgrad**
+
+$$
+\alpha_{eff,GL,\text{Zu ausmittig}} = \frac{T_{Rd}}{T_{Ed}} = \frac{22.9\,\mathrm{kN}/\mathrm{m}}{13.5\,\mathrm{kN}/\mathrm{m}} = 1.70 \quad \Rightarrow \quad \text{erfüllt}
+$$
+
+### Kippen des Fundaments
+
+> **Annahme:** Die Kombination gilt für Grundbruch, Gleiten und Kippen zugleich. Fürs Kippen gehört sie nach Typ 1 gebildet (SIA 260:2013, Tabelle 1): mit Werten nach Typ 2, etwa N mit 1.35·G, wäre die haltende Normalkraft zu gross.
+
+#### Kippen – Tragsicherheit
+
+**Einwirkung normal zur Sohle**
+
+$$
+N_{Ed} = 47.1\,\mathrm{kN}/\mathrm{m}
+$$
+
+**Moment um die Längsachse, es schiebt die Last quer**
+
+$$
+M_b = 7.5\,\mathrm{kNm}/\mathrm{m}
+$$
+
+**Ausmitte**
+
+$$
+e_b = \frac{M_b}{N_{Ed}} = \frac{7.5\,\mathrm{kNm}/\mathrm{m}}{47.1\,\mathrm{kN}/\mathrm{m}} = 0.159\,\mathrm{m}
+$$
+
+**Grenzausmitte: die doppelte Kernweite** *(SIA 267:2013, 8.5.3.6, (38))*
+
+$$
+e_{gr} = \frac{b}{3} = \frac{1\,\mathrm{m}}{3} = 0.333\,\mathrm{m}
+$$
+
+**Die Fuge klafft höchstens bis zur Achse**
+
+$$
+\left|e_b\right| = 0.159\,\mathrm{m} \quad \le \quad e_{gr} = 0.333\,\mathrm{m}
+$$
+
+**Erfüllungsgrad**
+
+$$
+\alpha_{eff,KF,\text{Tragsicherheit}} = \frac{e_{gr}}{\left|e_b\right|} = \frac{0.333\,\mathrm{m}}{0.159\,\mathrm{m}} = 2.09 \quad \Rightarrow \quad \text{erfüllt}
+$$
+
+#### Kippen – Zu ausmittig
+
+**Einwirkung normal zur Sohle**
+
+$$
+N_{Ed} = 47.1\,\mathrm{kN}/\mathrm{m}
+$$
+
+**Moment um die Längsachse, es schiebt die Last quer**
+
+$$
+M_b = 20\,\mathrm{kNm}/\mathrm{m}
+$$
+
+**Ausmitte**
+
+$$
+e_b = \frac{M_b}{N_{Ed}} = \frac{20\,\mathrm{kNm}/\mathrm{m}}{47.1\,\mathrm{kN}/\mathrm{m}} = 0.425\,\mathrm{m}
+$$
+
+**Grenzausmitte: die doppelte Kernweite** *(SIA 267:2013, 8.5.3.6, (38))*
+
+$$
+e_{gr} = \frac{b}{3} = \frac{1\,\mathrm{m}}{3} = 0.333\,\mathrm{m}
+$$
+
+**Die Fuge klafft höchstens bis zur Achse**
+
+$$
+\left|e_b\right| = 0.425\,\mathrm{m} \quad > \quad e_{gr} = 0.333\,\mathrm{m}
+$$
+
+**Erfüllungsgrad**
+
+$$
+\alpha_{eff,KF,\text{Zu ausmittig}} = \frac{e_{gr}}{\left|e_b\right|} = \frac{0.333\,\mathrm{m}}{0.425\,\mathrm{m}} = 0.78 \quad \Rightarrow \quad \text{NICHT erfüllt}
+$$
+
+### Grundbruch: Stütze, ausmittig
+
+**Reibungswinkel, charakteristisch, «Moräne»**
+
+$$
+\varphi'_k = 36{}^{\circ}
+$$
+
+**Partialfaktor des Reibungswinkels** *(SIA 267:2013, 5.3.2.2, Tabelle 1)*
+
+$$
+\gamma_{\varphi} = 1.2
+$$
+
+**Reibungswinkel, Bemessungswert** *(SIA 267:2013, 5.3.2.1, (5))*
+
+$$
+\varphi_{eff} = \arctan\left(\frac{\tan \varphi'_k}{\gamma_{\varphi}}\right) = \arctan\left(\frac{\tan 36{}^{\circ}}{1.2}\right) = 31.19{}^{\circ}
+$$
+
+**Kohäsion, charakteristisch, «Moräne»**
+
+$$
+c'_k = 5\,\mathrm{kPa}
+$$
+
+**Partialfaktor der Kohäsion** *(SIA 267:2013, 5.3.2.2, Tabelle 1)*
+
+$$
+\gamma_c = 1.5
+$$
+
+**Kohäsion, Bemessungswert** *(SIA 267:2013, 5.3.2.1, (5))*
+
+$$
+c_{eff} = \frac{c'_k}{\gamma_c} = \frac{5\,\mathrm{kPa}}{1.5} = 3.3\,\mathrm{kPa}
+$$
+
+**Raumlast des Bodens, ohne Partialfaktor, «Moräne»** *(SIA 267:2013, 5.3.2.2, Tabelle 1)*
+
+$$
+\gamma = 22\,\mathrm{kN}/\mathrm{m}^{3}
+$$
+
+**Raumlast des Bodens unter dem Grundwasser, gesättigt, «Moräne»** *(SIA 267:2013, 5.3.2.2, Tabelle 1)*
+
+$$
+\gamma_g = 23\,\mathrm{kN}/\mathrm{m}^{3}
+$$
+
+**Raumlast des Grundwassers, «Wasser»**
+
+$$
+\gamma_w = \gamma_{fl} = 10\,\mathrm{kN}/\mathrm{m}^{3}
+$$
+
+**Raumlast des Bodens unter Auftrieb**
+
+$$
+\gamma' = \gamma_g - \gamma_w = 23\,\mathrm{kN}/\mathrm{m}^{3} - 10\,\mathrm{kN}/\mathrm{m}^{3} = 13\,\mathrm{kN}/\mathrm{m}^{3}
+$$
+
+**Dauernde Auflast neben dem Fundament** *(Kap. 9.2.5)*
+
+$$
+q_{Ed} = 0\,\mathrm{kPa}
+$$
+
+**Breite des Fundaments**
+
+$$
+b = 2\,\mathrm{m}
+$$
+
+**Länge des Fundaments**
+
+$$
+L = 3\,\mathrm{m}
+$$
+
+**Tiefe des höchsten Grundwasserspiegels unter Terrain** *(SIA 267:2013, 4.2.2.3)*
+
+$$
+t_1 = 5\,\mathrm{m}
+$$
+
+**Tiefe der Sohle unter Terrain**
+
+$$
+t = 1\,\mathrm{m}
+$$
+
+**Neigung der Sohle**
+
+$$
+\alpha = 0{}^{\circ}
+$$
+
+**Neigung des Geländes**
+
+$$
+\beta = 0{}^{\circ}
+$$
+
+**Widerstandsbeiwert des Grundbruchs und des Gleitens** *(SIA 267:2013, 8.5.2.1, (29), (30))*
+
+$$
+\gamma_R = 1.2
+$$
+
+### Grundbruch
+
+**Erweiterte Tragfähigkeitsformel** *(Kap. 9.2.10)*
+
+$$
+\sigma_f = c \, N_c s_c d_c i_c g_c b_c + \sigma_{v,0} \, N_q s_q d_q i_q g_q b_q + \tfrac{1}{2} \gamma_G \, b' \, N_{\gamma} s_{\gamma} d_{\gamma} i_{\gamma} g_{\gamma} b_{\gamma} \qquad N_{Rd} = \frac{\sigma_f \cdot b' \cdot L'}{\gamma_R}
+$$
+
+> **Hinweis:** Allgemeines Abscheren. Unter Einzel- und Streifenfundamenten, schlaffen Platten und Bauwerken ohne genügende Steifigkeit rät das Buch, örtliches Abscheren anzunehmen oder mit einer Breite von etwa b/2 zu rechnen: der Boden kann dort auf beiden Seiten zugleich brechen (Kap. 9.2.7).
+
+> **Annahme:** Steht die Last ausmittig, gilt im Tiefenfaktor und für den Gleitkörper weiter das ganze b: das Buch sagt nicht, welches. Mit b ist der Tiefenfaktor kleiner und der Gleitkörper grösser, so dass das Grundwasser eher in ihn reicht – beides auf der sicheren Seite (nach Vorgabe, nicht nachgeschlagen).
+
+#### Tragfähigkeitsfaktoren
+
+**Tragfähigkeitsfaktor der seitlichen Auflast** *(Kap. 9.2.6)*
+
+$$
+N_q = e^{\pi \tan \varphi_{eff}} \cdot \tan^{2}\left(45^\circ + \frac{\varphi_{eff}}{2}\right) = e^{\pi \tan 31.19{}^{\circ}} \cdot \tan^{2}\left(45^\circ + \frac{31.19{}^{\circ}}{2}\right) = 21.1
+$$
+
+**Tragfähigkeitsfaktor der Kohäsion** *(Kap. 9.2.6)*
+
+$$
+N_c = \frac{N_q - 1}{\tan \varphi_{eff}} = \frac{21.1 - 1}{\tan 31.19{}^{\circ}} = 33.19
+$$
+
+**Tragfähigkeitsfaktor des Gleitkörpergewichts** *(Kap. 9.2.6)*
+
+$$
+N_{\gamma} = 1.8 \cdot \left(N_q - 1\right) \cdot \tan \varphi_{eff} = 1.8 \cdot \left(21.1 - 1\right) \cdot \tan 31.19{}^{\circ} = 21.9
+$$
+
+#### Gleitkörper und Grundwasser
+
+**Reichweite des Gleitkörpers** *(Kap. 9.2.10)*
+
+$$
+\begin{aligned}
+  L_{Gl} &= b \cdot \tan\left(45^\circ + \frac{\varphi_{eff}}{2}\right) \cdot e^{\frac{\pi}{2} \tan \varphi_{eff}} \\
+  &= 2\,\mathrm{m} \cdot \tan\left(45^\circ + \frac{31.19{}^{\circ}}{2}\right) \cdot e^{\frac{\pi}{2} \tan 31.19{}^{\circ}} \\
+  &= 9.19\,\mathrm{m}
+\end{aligned}
+$$
+
+**Tiefe des Gleitkörpers** *(Kap. 9.2.10)*
+
+$$
+\begin{aligned}
+  H_{Gl} &= b \cdot \frac{\cos \varphi_{eff}}{2 \cos\left(45^\circ + \frac{\varphi_{eff}}{2}\right)} \cdot e^{\frac{\pi}{180^\circ}\left(45^\circ + \frac{\varphi_{eff}}{2}\right) \tan \varphi_{eff}} \\
+  &= 2\,\mathrm{m} \cdot \frac{\cos 31.19{}^{\circ}}{2 \cos\left(45^\circ + \frac{31.19{}^{\circ}}{2}\right)} \cdot e^{\frac{\pi}{180^\circ}\left(45^\circ + \frac{31.19{}^{\circ}}{2}\right) \tan 31.19{}^{\circ}} \\
+  &= 3.31\,\mathrm{m}
+\end{aligned}
+$$
+
+> **Annahme:** Der Boden ist bis H\_Gl unter der Sohle einheitlich, wie das Buch es voraussetzt (Kap. 9.2.10). Bei Schichten erlaubt SIA 267:2013, 8.4.4.1, vorsichtig gemittelte Werte über die Schichten, die der Bruch erfasst.
+
+**Überlagerung auf Höhe der Sohle, Grundwasser tiefer** *(Kap. 9.2.8)*
+
+$$
+\sigma_{v,0} = \gamma \cdot t + q_{Ed} = 22\,\mathrm{kN}/\mathrm{m}^{3} \cdot 1\,\mathrm{m} + 0\,\mathrm{kPa} = 22\,\mathrm{kPa}
+$$
+
+**Abstand des Grundwassers unter der Sohle** *(Kap. 9.2.8)*
+
+$$
+T = t_1 - t = 5\,\mathrm{m} - 1\,\mathrm{m} = 4\,\mathrm{m}
+$$
+
+**Lage 3: Grundwasser tiefer als der Gleitkörper**
+
+$$
+T = 4\,\mathrm{m} \quad \ge \quad H_{Gl} = 3.31\,\mathrm{m}
+$$
+
+**Raumlast im Gleitkörper, über dem Wasser** *(Kap. 9.2.8)*
+
+$$
+\gamma_G = \gamma = 22\,\mathrm{kN}/\mathrm{m}^{3}
+$$
+
+#### Form, Tiefe, Gelände und Sohle
+
+Jede Kombination steht ausmittig: ihre Formfaktoren folgen bei ihr, aus b' und L'.
+
+**Winkel der Einbindetiefe, in Grad** *(Kap. 9.2.13)*
+
+$$
+\vartheta_t = \arctan\frac{t}{b} = \arctan\frac{1\,\mathrm{m}}{2\,\mathrm{m}} = 26.6{}^{\circ}
+$$
+
+**Tiefenfaktor der Kohäsion** *(Kap. 9.2.13)*
+
+$$
+d_c = 1 + 0.007 \cdot \vartheta_t = 1 + 0.007 \cdot 26.6 = 1.19 \quad \left(\vartheta_t\ \text{in}\ {}^{\circ}\right)
+$$
+
+**Tiefenfaktor der seitlichen Auflast** *(Kap. 9.2.13)*
+
+$$
+\begin{aligned}
+  d_q &= 1 + 0.035 \cdot \tan \varphi_{eff} \cdot \left(1 - \sin \varphi_{eff}\right)^{2} \cdot \vartheta_t \\
+  &= 1 + 0.035 \cdot \tan 31.19{}^{\circ} \cdot \left(1 - \sin 31.19{}^{\circ}\right)^{2} \cdot 26.6 \\
+  &= 1.13 \quad \left(\vartheta_t\ \text{in}\ {}^{\circ}\right)
+\end{aligned}
+$$
+
+**Tiefenfaktor des Gleitkörpergewichts** *(Kap. 9.2.13)*
+
+$$
+d_{\gamma} = 1
+$$
+
+**Geländeneigungsfaktor der Kohäsion** *(Kap. 9.2.15)*
+
+$$
+g_c = 1 - \frac{\beta}{147^\circ} = 1 - \frac{0{}^{\circ}}{147^\circ} = 1
+$$
+
+**Geländeneigungsfaktor der Auflast und des Gleitkörpers** *(Kap. 9.2.15)*
+
+$$
+g_q = \left(1 - 0.5 \cdot \tan \beta\right)^{5} = \left(1 - 0.5 \cdot \tan 0{}^{\circ}\right)^{5} = 1
+$$
+
+Für das Gleitkörpergewicht gilt derselbe Faktor: g\_γ = g\_q.
+
+**Sohlneigungsfaktor der Kohäsion** *(Kap. 9.2.16)*
+
+$$
+b_c = 1 - \frac{\alpha}{147^\circ} = 1 - \frac{0{}^{\circ}}{147^\circ} = 1
+$$
+
+**Sohlneigungsfaktor der seitlichen Auflast** *(Kap. 9.2.16)*
+
+$$
+b_q = e^{-0.035 \cdot \alpha \cdot \tan \varphi_{eff}} = e^{-0.035 \cdot 0 \cdot \tan 31.19{}^{\circ}} = 1 \quad \left(\alpha\ \text{in}\ {}^{\circ}\right)
+$$
+
+**Sohlneigungsfaktor des Gleitkörpergewichts** *(Kap. 9.2.16)*
+
+$$
+b_{\gamma} = e^{-0.047 \cdot \alpha \cdot \tan \varphi_{eff}} = e^{-0.047 \cdot 0 \cdot \tan 31.19{}^{\circ}} = 1 \quad \left(\alpha\ \text{in}\ {}^{\circ}\right)
+$$
+
+> **Annahme:** b\_γ mit tan φ wie in Tabelle 9.2.18 – im Text des Kapitels steht tan α; die Tabelle und die Formel für b\_q rechnen mit tan φ.
+
+#### Grundbruch – Tragsicherheit
+
+Die Last steht ausmittig: gerechnet wird auf der wirksamen Fläche, auf der sie mittig steht (SIA 267:2013, Figur 4; Kap. 9.2.11).
+
+**Moment um die Längsachse, es schiebt die Last quer**
+
+$$
+M_b = 200\,\mathrm{kNm}
+$$
+
+**Ausmitte**
+
+$$
+e_b = \frac{M_b}{N_{Ed}} = \frac{200\,\mathrm{kNm}}{1500\,\mathrm{kN}} = 0.133\,\mathrm{m}
+$$
+
+**Moment um die Querachse, es schiebt die Last längs**
+
+$$
+M_L = 600\,\mathrm{kNm}
+$$
+
+**Ausmitte**
+
+$$
+e_L = \frac{M_L}{N_{Ed}} = \frac{600\,\mathrm{kNm}}{1500\,\mathrm{kN}} = 0.4\,\mathrm{m}
+$$
+
+**Wirksame Breite** *(SIA 267:2013, Figur 4)*
+
+$$
+b' = b - 2 \cdot \left|e_b\right| = 2\,\mathrm{m} - 2 \cdot \left|0.133\,\mathrm{m}\right| = 1.73\,\mathrm{m}
+$$
+
+**Wirksame Länge** *(SIA 267:2013, Figur 4)*
+
+$$
+L' = L - 2 \cdot \left|e_L\right| = 3\,\mathrm{m} - 2 \cdot \left|0.4\,\mathrm{m}\right| = 2.2\,\mathrm{m}
+$$
+
+**Formfaktor der Kohäsion** *(Kap. 9.2.12)*
+
+$$
+s_c = 1 + \frac{b'}{L'} \cdot \frac{N_q}{N_c} = 1 + \frac{1.73\,\mathrm{m}}{2.2\,\mathrm{m}} \cdot \frac{21.1}{33.19} = 1.5
+$$
+
+**Formfaktor der seitlichen Auflast** *(Kap. 9.2.12)*
+
+$$
+s_q = 1 + \frac{b'}{L'} \cdot \tan \varphi_{eff} = 1 + \frac{1.73\,\mathrm{m}}{2.2\,\mathrm{m}} \cdot \tan 31.19{}^{\circ} = 1.48
+$$
+
+**Formfaktor des Gleitkörpergewichts** *(Kap. 9.2.12)*
+
+$$
+s_{\gamma} = 1 - 0.4 \cdot \frac{b'}{L'} = 1 - 0.4 \cdot \frac{1.73\,\mathrm{m}}{2.2\,\mathrm{m}} = 0.68
+$$
+
+**Neigung der Last** *(Kap. 9.2.14)*
+
+$$
+\delta_R = \arctan\frac{T_{Ed}}{N_{Ed}} = \arctan\frac{100\,\mathrm{kN}}{1500\,\mathrm{kN}} = 3.8{}^{\circ}
+$$
+
+**Lastneigungsfaktor der seitlichen Auflast** *(Kap. 9.2.14)*
+
+$$
+\begin{aligned}
+  i_q &= \left[1 - \frac{0.5 \cdot T_{Ed}}{N_{Ed} + b' \cdot L' \cdot c_{eff} \cdot \cot \varphi_{eff}}\right]^{5} \\
+  &= \left[1 - \frac{0.5 \cdot 100\,\mathrm{kN}}{1500\,\mathrm{kN} + 1.73\,\mathrm{m} \cdot 2.2\,\mathrm{m} \cdot 3.3\,\mathrm{kPa} \cdot \cot 31.19{}^{\circ}}\right]^{5} \\
+  &= 0.85
+\end{aligned}
+$$
+
+**Lastneigungsfaktor der Kohäsion** *(Kap. 9.2.14)*
+
+$$
+i_c = i_q - \frac{1 - i_q}{N_q - 1} = 0.85 - \frac{1 - 0.85}{21.1 - 1} = 0.84
+$$
+
+**Lastneigungsfaktor des Gleitkörpergewichts** *(Kap. 9.2.14)*
+
+$$
+\begin{aligned}
+  i_{\gamma} &= \left[1 - \frac{\left(0.7 - \frac{\alpha}{450^\circ}\right) \cdot T_{Ed}}{N_{Ed} + b' \cdot L' \cdot c_{eff} \cdot \cot \varphi_{eff}}\right]^{5} \\
+  &= \left[1 - \frac{\left(0.7 - \frac{0{}^{\circ}}{450^\circ}\right) \cdot 100\,\mathrm{kN}}{1500\,\mathrm{kN} + 1.73\,\mathrm{m} \cdot 2.2\,\mathrm{m} \cdot 3.3\,\mathrm{kPa} \cdot \cot 31.19{}^{\circ}}\right]^{5} \\
+  &= 0.79
+\end{aligned}
+$$
+
+**Bruchspannung in der Sohle** *(Kap. 9.2.10)*
+
+$$
+\begin{aligned}
+  \sigma_f &= c_{eff} \cdot N_c \cdot s_c \cdot d_c \cdot i_c \cdot g_c \cdot b_c + \sigma_{v,0} \cdot N_q \cdot s_q \cdot d_q \cdot i_q \cdot g_q \cdot b_q + \tfrac{1}{2} \cdot \gamma_G \cdot b' \cdot N_{\gamma} \cdot s_{\gamma} \cdot d_{\gamma} \cdot i_{\gamma} \cdot g_q \cdot b_{\gamma} \\
+  &= 3.3\,\mathrm{kPa} \cdot 33.19 \cdot 1.5 \cdot 1.19 \cdot 0.84 \cdot 1 \cdot 1 + 22\,\mathrm{kPa} \cdot 21.1 \cdot 1.48 \cdot 1.13 \cdot 0.85 \cdot 1 \cdot 1 + \tfrac{1}{2} \cdot 22\,\mathrm{kN}/\mathrm{m}^{3} \cdot 1.73\,\mathrm{m} \cdot 21.9 \cdot 0.68 \cdot 1 \cdot 0.79 \cdot 1 \cdot 1 \\
+  &= 1046.9\,\mathrm{kPa}
+\end{aligned}
+$$
+
+**Grundbruchwiderstand** *(Kap. 9.2.11; SIA 267:2013, 8.5.2.1, (29); 8.5.3.5)*
+
+$$
+\begin{aligned}
+  N_{Rd} &= \frac{\max\left[0;\ \sigma_f\right] \cdot b' \cdot L'}{\gamma_R} \\
+  &= \frac{\max\left[0;\ 1046.9\,\mathrm{kPa}\right] \cdot 1.73\,\mathrm{m} \cdot 2.2\,\mathrm{m}}{1.2} \\
+  &= 3326.9\,\mathrm{kN}
+\end{aligned}
+$$
+
+**Einwirkung gegen Widerstand**
+
+$$
+N_{Ed} = 1500\,\mathrm{kN} \quad \le \quad N_{Rd} = 3326.9\,\mathrm{kN}
+$$
+
+**Erfüllungsgrad**
+
+$$
+\alpha_{eff,GB,\text{Tragsicherheit}} = \frac{N_{Rd}}{N_{Ed}} = \frac{3326.9\,\mathrm{kN}}{1500\,\mathrm{kN}} = 2.22 \quad \Rightarrow \quad \text{erfüllt}
+$$
+
+#### Grundbruch – Längs ausmittig
+
+Die Last steht ausmittig: gerechnet wird auf der wirksamen Fläche, auf der sie mittig steht (SIA 267:2013, Figur 4; Kap. 9.2.11).
+
+**Moment um die Längsachse, es schiebt die Last quer**
+
+$$
+M_b = 200\,\mathrm{kNm}
+$$
+
+**Ausmitte**
+
+$$
+e_b = \frac{M_b}{N_{Ed}} = \frac{200\,\mathrm{kNm}}{1500\,\mathrm{kN}} = 0.133\,\mathrm{m}
+$$
+
+**Moment um die Querachse, es schiebt die Last längs**
+
+$$
+M_L = 1200\,\mathrm{kNm}
+$$
+
+**Ausmitte**
+
+$$
+e_L = \frac{M_L}{N_{Ed}} = \frac{1200\,\mathrm{kNm}}{1500\,\mathrm{kN}} = 0.8\,\mathrm{m}
+$$
+
+L − 2·\|e\_L\| ist kürzer als b − 2·\|e\_b\|: die kürzere Seite gilt als Breite b'.
+
+**Wirksame Breite** *(SIA 267:2013, Figur 4)*
+
+$$
+b' = L - 2 \cdot \left|e_L\right| = 3\,\mathrm{m} - 2 \cdot \left|0.8\,\mathrm{m}\right| = 1.4\,\mathrm{m}
+$$
+
+**Wirksame Länge** *(SIA 267:2013, Figur 4)*
+
+$$
+L' = b - 2 \cdot \left|e_b\right| = 2\,\mathrm{m} - 2 \cdot \left|0.133\,\mathrm{m}\right| = 1.73\,\mathrm{m}
+$$
+
+**Formfaktor der Kohäsion** *(Kap. 9.2.12)*
+
+$$
+s_c = 1 + \frac{b'}{L'} \cdot \frac{N_q}{N_c} = 1 + \frac{1.4\,\mathrm{m}}{1.73\,\mathrm{m}} \cdot \frac{21.1}{33.19} = 1.51
+$$
+
+**Formfaktor der seitlichen Auflast** *(Kap. 9.2.12)*
+
+$$
+s_q = 1 + \frac{b'}{L'} \cdot \tan \varphi_{eff} = 1 + \frac{1.4\,\mathrm{m}}{1.73\,\mathrm{m}} \cdot \tan 31.19{}^{\circ} = 1.49
+$$
+
+**Formfaktor des Gleitkörpergewichts** *(Kap. 9.2.12)*
+
+$$
+s_{\gamma} = 1 - 0.4 \cdot \frac{b'}{L'} = 1 - 0.4 \cdot \frac{1.4\,\mathrm{m}}{1.73\,\mathrm{m}} = 0.68
+$$
+
+**Neigung der Last** *(Kap. 9.2.14)*
+
+$$
+\delta_R = \arctan\frac{T_{Ed}}{N_{Ed}} = \arctan\frac{100\,\mathrm{kN}}{1500\,\mathrm{kN}} = 3.8{}^{\circ}
+$$
+
+**Lastneigungsfaktor der seitlichen Auflast** *(Kap. 9.2.14)*
+
+$$
+\begin{aligned}
+  i_q &= \left[1 - \frac{0.5 \cdot T_{Ed}}{N_{Ed} + b' \cdot L' \cdot c_{eff} \cdot \cot \varphi_{eff}}\right]^{5} \\
+  &= \left[1 - \frac{0.5 \cdot 100\,\mathrm{kN}}{1500\,\mathrm{kN} + 1.4\,\mathrm{m} \cdot 1.73\,\mathrm{m} \cdot 3.3\,\mathrm{kPa} \cdot \cot 31.19{}^{\circ}}\right]^{5} \\
+  &= 0.85
+\end{aligned}
+$$
+
+**Lastneigungsfaktor der Kohäsion** *(Kap. 9.2.14)*
+
+$$
+i_c = i_q - \frac{1 - i_q}{N_q - 1} = 0.85 - \frac{1 - 0.85}{21.1 - 1} = 0.84
+$$
+
+**Lastneigungsfaktor des Gleitkörpergewichts** *(Kap. 9.2.14)*
+
+$$
+\begin{aligned}
+  i_{\gamma} &= \left[1 - \frac{\left(0.7 - \frac{\alpha}{450^\circ}\right) \cdot T_{Ed}}{N_{Ed} + b' \cdot L' \cdot c_{eff} \cdot \cot \varphi_{eff}}\right]^{5} \\
+  &= \left[1 - \frac{\left(0.7 - \frac{0{}^{\circ}}{450^\circ}\right) \cdot 100\,\mathrm{kN}}{1500\,\mathrm{kN} + 1.4\,\mathrm{m} \cdot 1.73\,\mathrm{m} \cdot 3.3\,\mathrm{kPa} \cdot \cot 31.19{}^{\circ}}\right]^{5} \\
+  &= 0.79
+\end{aligned}
+$$
+
+**Bruchspannung in der Sohle** *(Kap. 9.2.10)*
+
+$$
+\begin{aligned}
+  \sigma_f &= c_{eff} \cdot N_c \cdot s_c \cdot d_c \cdot i_c \cdot g_c \cdot b_c + \sigma_{v,0} \cdot N_q \cdot s_q \cdot d_q \cdot i_q \cdot g_q \cdot b_q + \tfrac{1}{2} \cdot \gamma_G \cdot b' \cdot N_{\gamma} \cdot s_{\gamma} \cdot d_{\gamma} \cdot i_{\gamma} \cdot g_q \cdot b_{\gamma} \\
+  &= 3.3\,\mathrm{kPa} \cdot 33.19 \cdot 1.51 \cdot 1.19 \cdot 0.84 \cdot 1 \cdot 1 + 22\,\mathrm{kPa} \cdot 21.1 \cdot 1.49 \cdot 1.13 \cdot 0.85 \cdot 1 \cdot 1 + \tfrac{1}{2} \cdot 22\,\mathrm{kN}/\mathrm{m}^{3} \cdot 1.4\,\mathrm{m} \cdot 21.9 \cdot 0.68 \cdot 1 \cdot 0.79 \cdot 1 \cdot 1 \\
+  &= 1007.1\,\mathrm{kPa}
+\end{aligned}
+$$
+
+**Grundbruchwiderstand** *(Kap. 9.2.11; SIA 267:2013, 8.5.2.1, (29); 8.5.3.5)*
+
+$$
+\begin{aligned}
+  N_{Rd} &= \frac{\max\left[0;\ \sigma_f\right] \cdot b' \cdot L'}{\gamma_R} \\
+  &= \frac{\max\left[0;\ 1007.1\,\mathrm{kPa}\right] \cdot 1.4\,\mathrm{m} \cdot 1.73\,\mathrm{m}}{1.2} \\
+  &= 2036.7\,\mathrm{kN}
+\end{aligned}
+$$
+
+**Einwirkung gegen Widerstand**
+
+$$
+N_{Ed} = 1500\,\mathrm{kN} \quad \le \quad N_{Rd} = 2036.7\,\mathrm{kN}
+$$
+
+**Erfüllungsgrad**
+
+$$
+\alpha_{eff,GB,\text{Längs ausmittig}} = \frac{N_{Rd}}{N_{Ed}} = \frac{2036.7\,\mathrm{kN}}{1500\,\mathrm{kN}} = 1.36 \quad \Rightarrow \quad \text{erfüllt}
+$$
+
+**Sohlreibungswinkel im Verhältnis zum Reibungswinkel, δ\_k/φ'\_k** *(SIA 267:2013, 8.4.1.1)*
+
+$$
+k_{\delta} = 1
+$$
+
+### Gleiten
+
+**Sohlreibungswinkel, charakteristisch** *(SIA 267:2013, 8.4.1.1, (27), (28))*
+
+$$
+\delta_k = \min\left[k_{\delta} \cdot \varphi'_k;\ 35^\circ\right] = \min\left[1 \cdot 36{}^{\circ};\ 35^\circ\right] = 35{}^{\circ}
+$$
+
+**Sohlreibungswinkel, Bemessungswert** *(SIA 267:2013, 8.5.2.2)*
+
+$$
+\delta_d = \arctan\left(\frac{\tan \delta_k}{\gamma_{\varphi}}\right) = \arctan\left(\frac{\tan 35{}^{\circ}}{1.2}\right) = 30.26{}^{\circ}
+$$
+
+Die Kohäsion zählt in der Sohlfuge nicht: SIA 267:2013, 8.4.1.2, lässt sie nur zu, wo sicher ist, dass sie dauerhaft bleibt.
+
+#### Gleiten – Tragsicherheit
+
+**Gleitwiderstand** *(SIA 267:2013, 8.5.2.2, (31))*
+
+$$
+T_{Rd} = \frac{N_{Ed} \cdot \tan \delta_d}{\gamma_R} = \frac{1500\,\mathrm{kN} \cdot \tan 30.26{}^{\circ}}{1.2} = 729.4\,\mathrm{kN}
+$$
+
+**Einwirkung gegen Widerstand**
+
+$$
+T_{Ed} = 100\,\mathrm{kN} \quad \le \quad T_{Rd} = 729.4\,\mathrm{kN}
+$$
+
+**Erfüllungsgrad**
+
+$$
+\alpha_{eff,GL,\text{Tragsicherheit}} = \frac{T_{Rd}}{T_{Ed}} = \frac{729.4\,\mathrm{kN}}{100\,\mathrm{kN}} = 7.29 \quad \Rightarrow \quad \text{erfüllt}
+$$
+
+#### Gleiten – Längs ausmittig
+
+**Gleitwiderstand** *(SIA 267:2013, 8.5.2.2, (31))*
+
+$$
+T_{Rd} = \frac{N_{Ed} \cdot \tan \delta_d}{\gamma_R} = \frac{1500\,\mathrm{kN} \cdot \tan 30.26{}^{\circ}}{1.2} = 729.4\,\mathrm{kN}
+$$
+
+**Einwirkung gegen Widerstand**
+
+$$
+T_{Ed} = 100\,\mathrm{kN} \quad \le \quad T_{Rd} = 729.4\,\mathrm{kN}
+$$
+
+**Erfüllungsgrad**
+
+$$
+\alpha_{eff,GL,\text{Längs ausmittig}} = \frac{T_{Rd}}{T_{Ed}} = \frac{729.4\,\mathrm{kN}}{100\,\mathrm{kN}} = 7.29 \quad \Rightarrow \quad \text{erfüllt}
+$$
+
+### Kippen des Fundaments
+
+> **Annahme:** Die Kombination gilt für Grundbruch, Gleiten und Kippen zugleich. Fürs Kippen gehört sie nach Typ 1 gebildet (SIA 260:2013, Tabelle 1): mit Werten nach Typ 2, etwa N mit 1.35·G, wäre die haltende Normalkraft zu gross.
+
+#### Kippen – Tragsicherheit
+
+**Einwirkung normal zur Sohle**
+
+$$
+N_{Ed} = 1500\,\mathrm{kN}
+$$
+
+**Moment um die Längsachse, es schiebt die Last quer**
+
+$$
+M_b = 200\,\mathrm{kNm}
+$$
+
+**Ausmitte**
+
+$$
+e_b = \frac{M_b}{N_{Ed}} = \frac{200\,\mathrm{kNm}}{1500\,\mathrm{kN}} = 0.133\,\mathrm{m}
+$$
+
+**Moment um die Querachse, es schiebt die Last längs**
+
+$$
+M_L = 600\,\mathrm{kNm}
+$$
+
+**Ausmitte**
+
+$$
+e_L = \frac{M_L}{N_{Ed}} = \frac{600\,\mathrm{kNm}}{1500\,\mathrm{kN}} = 0.4\,\mathrm{m}
+$$
+
+**Bezogene Ausmitte** *(SIA 267:2013, 8.5.3.6, (39))*
+
+$$
+\eta_e = \sqrt{\left(\frac{e_b}{b}\right)^{2} + \left(\frac{e_L}{L}\right)^{2}} = \sqrt{\left(\frac{0.133\,\mathrm{m}}{2\,\mathrm{m}}\right)^{2} + \left(\frac{0.4\,\mathrm{m}}{3\,\mathrm{m}}\right)^{2}} = 0.149
+$$
+
+**Grenze nach (39)** *(SIA 267:2013, 8.5.3.6, (39))*
+
+$$
+\eta_{gr} = \sqrt{\frac{1}{9}} = 0.333
+$$
+
+**Die Fuge klafft höchstens bis zur Achse**
+
+$$
+\eta_e = 0.149 \quad \le \quad \eta_{gr} = 0.333
+$$
+
+**Erfüllungsgrad**
+
+$$
+\alpha_{eff,KF,\text{Tragsicherheit}} = \frac{\eta_{gr}}{\eta_e} = \frac{0.333}{0.149} = 2.24 \quad \Rightarrow \quad \text{erfüllt}
+$$
+
+#### Kippen – Längs ausmittig
+
+**Einwirkung normal zur Sohle**
+
+$$
+N_{Ed} = 1500\,\mathrm{kN}
+$$
+
+**Moment um die Längsachse, es schiebt die Last quer**
+
+$$
+M_b = 200\,\mathrm{kNm}
+$$
+
+**Ausmitte**
+
+$$
+e_b = \frac{M_b}{N_{Ed}} = \frac{200\,\mathrm{kNm}}{1500\,\mathrm{kN}} = 0.133\,\mathrm{m}
+$$
+
+**Moment um die Querachse, es schiebt die Last längs**
+
+$$
+M_L = 1200\,\mathrm{kNm}
+$$
+
+**Ausmitte**
+
+$$
+e_L = \frac{M_L}{N_{Ed}} = \frac{1200\,\mathrm{kNm}}{1500\,\mathrm{kN}} = 0.8\,\mathrm{m}
+$$
+
+**Bezogene Ausmitte** *(SIA 267:2013, 8.5.3.6, (39))*
+
+$$
+\eta_e = \sqrt{\left(\frac{e_b}{b}\right)^{2} + \left(\frac{e_L}{L}\right)^{2}} = \sqrt{\left(\frac{0.133\,\mathrm{m}}{2\,\mathrm{m}}\right)^{2} + \left(\frac{0.8\,\mathrm{m}}{3\,\mathrm{m}}\right)^{2}} = 0.275
+$$
+
+**Grenze nach (39)** *(SIA 267:2013, 8.5.3.6, (39))*
+
+$$
+\eta_{gr} = \sqrt{\frac{1}{9}} = 0.333
+$$
+
+**Die Fuge klafft höchstens bis zur Achse**
+
+$$
+\eta_e = 0.275 \quad \le \quad \eta_{gr} = 0.333
+$$
+
+**Erfüllungsgrad**
+
+$$
+\alpha_{eff,KF,\text{Längs ausmittig}} = \frac{\eta_{gr}}{\eta_e} = \frac{0.333}{0.275} = 1.21 \quad \Rightarrow \quad \text{erfüllt}
 $$
 
 ### Setzung: Bauwerk
@@ -37376,6 +38702,160 @@ $$
 
 $$
 \alpha_{eff,s} = \frac{s_{zul}}{s} = \frac{120\,\mathrm{mm}}{102.9\,\mathrm{mm}} = 1.17 \quad \Rightarrow \quad \text{erfüllt}
+$$
+
+### Setzung: Streifen
+
+**Breite des Fundaments**
+
+$$
+B = 1.2\,\mathrm{m}
+$$
+
+**Pressung aus Wiederbelastung** *(Kap. 8.5)*
+
+$$
+q_W = 20\,\mathrm{kN}/\mathrm{m}^{2}
+$$
+
+**Pressung aus Erstbelastung** *(Kap. 8.5)*
+
+$$
+q_E = 100\,\mathrm{kN}/\mathrm{m}^{2}
+$$
+
+**Zulässige Setzung, je Bauwerk festzulegen** *(SIA 267:2013, 8.5.4.1; Kap. 8.12)*
+
+$$
+s_{zul} = 30\,\mathrm{mm}
+$$
+
+**Grösste Dicke einer Teilschicht** *(Kap. 8.3)*
+
+$$
+\Delta z_{max} = 0.5\,\mathrm{m}
+$$
+
+**Dicke der Schicht 1**
+
+$$
+d_{1} = 1\,\mathrm{m}
+$$
+
+**M\_E-Wert der Schicht 1, Erstbelastung, «Auffüllung»** *(Kap. 5.3, 8.5; SIA 267:2013, 5.3.2.8)*
+
+$$
+M_{E,1} = 8\,\mathrm{MN}/\mathrm{m}^{2}
+$$
+
+**M\_E-Wert der Schicht 1, Wiederbelastung, «Auffüllung»** *(Kap. 5.3, 8.5; SIA 267:2013, 5.3.2.8)*
+
+$$
+M'_{E,1} = 30\,\mathrm{MN}/\mathrm{m}^{2}
+$$
+
+**Dicke der Schicht 2**
+
+$$
+d_{2} = 5\,\mathrm{m}
+$$
+
+**M\_E-Wert der Schicht 2, Erstbelastung, «Ton, siltig»** *(Kap. 5.3, 8.5; SIA 267:2013, 5.3.2.8)*
+
+$$
+M_{E,2} = 7\,\mathrm{MN}/\mathrm{m}^{2}
+$$
+
+**M\_E-Wert der Schicht 2, Wiederbelastung, «Ton, siltig»** *(Kap. 5.3, 8.5; SIA 267:2013, 5.3.2.8)*
+
+$$
+M'_{E,2} = 35\,\mathrm{MN}/\mathrm{m}^{2}
+$$
+
+### Setzung
+
+**Setzung einer Teilschicht** *(Kap. 8.5)*
+
+$$
+\Delta s = \frac{\bar{J} \, q_W \, \Delta z}{M'_E} + \frac{\bar{J} \, q_E \, \Delta z}{M_E} \qquad \bar{J} = \frac{J_o + J_u}{2} \qquad s = \sum \Delta s
+$$
+
+#### Einflussfaktor unter dem Punkt K
+
+Starrer Streifen: gerechnet wird im kennzeichnenden Punkt K, 0.13 B vom Rand, wie am Rechteck, dessen Länge gegen unendlich geht.
+
+**Abstand des Punktes K vom Rand** *(Kap. 8.10, Bild 8.15)*
+
+$$
+y_K = 0.13 \cdot B = 0.13 \cdot 1.2\,\mathrm{m} = 0.16\,\mathrm{m}
+$$
+
+**Einflussfaktor des Streifens: die Eckformel, wenn die Länge a gegen unendlich geht – je Seite des Punktes zwei Rechtecke, nach beiden Richtungen längs** *(Kap. 3.5; Anhang, Tabelle A1)*
+
+$$
+\begin{aligned} \lim_{a \to \infty} \frac{a \, b}{z \, R} &= \frac{b}{z} \qquad \lim_{a \to \infty} \frac{a \, b \, z}{R \left(a^2 + z^2\right)} = 0 \qquad \lim_{a \to \infty} \frac{a \, b \, z}{R \left(b^2 + z^2\right)} = \frac{b \, z}{b^2 + z^2} \\ J_{E,\infty}(b) &= \lim_{a \to \infty} J_E(a, b) = \frac{1}{2\pi} \left[\arctan\frac{b}{z} + \frac{b \, z}{b^2 + z^2}\right] \\ J &= 2 \left[J_{E,\infty}(y) + J_{E,\infty}(B - y)\right] \end{aligned}
+$$
+
+#### Teilschichten
+
+Jede Schicht in gleich dicke Teilschichten von höchstens Δz\_max = 0.5 m; J an Ober- und Unterkante, gemittelt (Kap. 8.3, Tabelle 8.4). z ab der Sohle.
+
+**Setzung je Teilschicht**
+
+| Schicht | $z_o\ [\mathrm{m}]$ | $z_u\ [\mathrm{m}]$ | $J_o$ | $J_u$ | $\bar{J}$ | $\Delta s_W\ [\mathrm{mm}]$ | $\Delta s_E\ [\mathrm{mm}]$ |
+| :--- | ---: | ---: | ---: | ---: | ---: | ---: | ---: |
+| Auffüllung | $0.00$ | $0.50$ | $1.000$ | $0.669$ | $0.834$ | $0.28$ | $5.21$ |
+| Auffüllung | $0.50$ | $1.00$ | $0.669$ | $0.514$ | $0.591$ | $0.20$ | $3.69$ |
+| Ton | $1.00$ | $1.50$ | $0.514$ | $0.409$ | $0.461$ | $0.13$ | $3.29$ |
+| Ton | $1.50$ | $2.00$ | $0.409$ | $0.333$ | $0.371$ | $0.11$ | $2.65$ |
+| Ton | $2.00$ | $2.50$ | $0.333$ | $0.279$ | $0.306$ | $0.09$ | $2.19$ |
+| Ton | $2.50$ | $3.00$ | $0.279$ | $0.238$ | $0.259$ | $0.07$ | $1.85$ |
+| Ton | $3.00$ | $3.50$ | $0.238$ | $0.208$ | $0.223$ | $0.06$ | $1.59$ |
+| Ton | $3.50$ | $4.00$ | $0.208$ | $0.184$ | $0.196$ | $0.06$ | $1.40$ |
+| Ton | $4.00$ | $4.50$ | $0.184$ | $0.165$ | $0.174$ | $0.05$ | $1.24$ |
+| Ton | $4.50$ | $5.00$ | $0.165$ | $0.149$ | $0.157$ | $0.04$ | $1.12$ |
+| Ton | $5.00$ | $5.50$ | $0.149$ | $0.136$ | $0.143$ | $0.04$ | $1.02$ |
+| Ton | $5.50$ | $6.00$ | $0.136$ | $0.125$ | $0.131$ | $0.04$ | $0.93$ |
+
+**Setzung je Schicht**
+
+| Schicht | $z_o\ [\mathrm{m}]$ | $z_u\ [\mathrm{m}]$ | $M'_E\ [\mathrm{MN}/\mathrm{m}^{2}]$ | $M_E\ [\mathrm{MN}/\mathrm{m}^{2}]$ | $s_W\ [\mathrm{mm}]$ | $s_E\ [\mathrm{mm}]$ | $s\ [\mathrm{mm}]$ |
+| :--- | ---: | ---: | ---: | ---: | ---: | ---: | ---: |
+| Auffüllung | $0.00$ | $1.00$ | $30.0$ | $8.0$ | $0.48$ | $8.91$ | $9.38$ |
+| Ton | $1.00$ | $6.00$ | $35.0$ | $7.0$ | $0.69$ | $17.28$ | $17.98$ |
+
+Am Fuss der untersten Schicht, z = 6.00 m unter der Sohle, kommt noch J = 0.125 der Pressung an; darunter gilt der Baugrund als unzusammendrückbar (Kap. 8.4).
+
+#### Setzung gegen zulässige Setzung
+
+**Setzung aus Wiederbelastung** *(Kap. 8.5)*
+
+$$
+s_W = \sum \Delta s_W = 1.2\,\mathrm{mm}
+$$
+
+**Setzung aus Erstbelastung** *(Kap. 8.5)*
+
+$$
+s_E = \sum \Delta s_E = 26.2\,\mathrm{mm}
+$$
+
+**Setzung** *(Kap. 8.2, 8.5)*
+
+$$
+s = s_W + s_E = 1.2\,\mathrm{mm} + 26.2\,\mathrm{mm} = 27.4\,\mathrm{mm}
+$$
+
+**Setzung gegen zulässige Setzung**
+
+$$
+s = 27.4\,\mathrm{mm} \quad \le \quad s_{zul} = 30\,\mathrm{mm}
+$$
+
+**Erfüllungsgrad**
+
+$$
+\alpha_{eff,s} = \frac{s_{zul}}{s} = \frac{30\,\mathrm{mm}}{27.4\,\mathrm{mm}} = 1.10 \quad \Rightarrow \quad \text{erfüllt}
 $$
 
 ### Pfahl: Kies, örtlich
@@ -45865,6 +47345,18 @@ $$
 s_{u,d} = \frac{s_{u,k}}{\gamma_{cu}}
 $$
 
+**Reibungswinkel für örtliches Abscheren** *(Kap. 9.2.7)*
+
+$$
+\varphi^{*}_k = \tfrac{2}{3} \cdot \varphi'_k
+$$
+
+**Kohäsion für örtliches Abscheren** *(Kap. 9.2.7)*
+
+$$
+c^{*}_k = \tfrac{2}{3} \cdot c'_k
+$$
+
 ### Flüssigkeit
 
 **Raumlast der Flüssigkeit**
@@ -46089,6 +47581,66 @@ $$
 d_c = 0.007 \cdot \vartheta_t \quad \left(\vartheta_t\ \text{in}\ {}^{\circ}\right)
 $$
 
+**Erweiterte Tragfähigkeitsformel** *(Kap. 9.2.10)*
+
+$$
+\sigma_f = c \, N_c s_c d_c i_c g_c b_c + \sigma_{v,0} \, N_q s_q d_q i_q g_q b_q + \tfrac{1}{2} \gamma_G \, b' \, N_{\gamma} s_{\gamma} d_{\gamma} i_{\gamma} g_{\gamma} b_{\gamma} \qquad N_{Rd} = \frac{\sigma_f \cdot b'}{\gamma_R}
+$$
+
+**Reibungswinkel des Gleitkörpers, ohne den Teil des örtlichen Abscherens** *(SIA 267:2013, 5.3.2.1, (5))*
+
+$$
+\varphi_{Gl} = \arctan\left(\frac{\tan \varphi'_k}{\gamma_{\varphi}}\right)
+$$
+
+**Raumlast im Gleitkörper, über dem Wasser** *(Kap. 9.2.8)*
+
+$$
+\gamma_G = \gamma
+$$
+
+**Ausmitte**
+
+$$
+e_b = \frac{M_b}{N_{Ed}}
+$$
+
+**Wirksame Breite** *(SIA 267:2013, Figur 4)*
+
+$$
+b' = b - 2 \cdot \left|e_b\right|
+$$
+
+**Lastneigungsfaktor der seitlichen Auflast** *(Kap. 9.2.14)*
+
+$$
+i_q = \left[1 - \frac{0.5 \cdot T_{Ed}}{N_{Ed} + b' \cdot c_{eff} \cdot \cot \varphi_{eff}}\right]^{5}
+$$
+
+**Lastneigungsfaktor des Gleitkörpergewichts** *(Kap. 9.2.14)*
+
+$$
+i_{\gamma} = \left[1 - \frac{\left(0.7 - \frac{\alpha}{450^\circ}\right) \cdot T_{Ed}}{N_{Ed} + b' \cdot c_{eff} \cdot \cot \varphi_{eff}}\right]^{5}
+$$
+
+**Grundbruchwiderstand** *(Kap. 9.2.11; SIA 267:2013, 8.5.2.1, (29); 8.5.3.5)*
+
+$$
+N_{Rd} = \frac{\max\left[0;\ \sigma_f\right] \cdot b'}{\gamma_R}
+$$
+
+**Erweiterte Tragfähigkeitsformel** *(Kap. 9.2.10)*
+
+$$
+\sigma_f = c \, N_c s_c d_c i_c g_c b_c + \sigma_{v,0} \, N_q s_q d_q i_q g_q b_q + \tfrac{1}{2} \gamma_G \, b' \, N_{\gamma} s_{\gamma} d_{\gamma} i_{\gamma} g_{\gamma} b_{\gamma} \qquad N_{Rd} = \frac{\sigma_f \cdot b' \cdot L'}{\gamma_R}
+$$
+
+**Wirksame Länge** *(SIA 267:2013, Figur 4)*
+
+$$
+L' = L - 2 \cdot \left|e_L\right|
+$$
+
 ### Gleiten
 
 Die Kraft T in der Sohle muss die Sohlfuge aufnehmen: drainiert durch Reibung zwischen Fundament und Boden, undrainiert durch die Scherfestigkeit des Bodens. Ein Erdwiderstand vor dem Fundament wird nicht angesetzt.
@@ -46115,6 +47667,28 @@ $$
 
 $$
 T_{Rd} = \frac{b \cdot L \cdot s_{u,d}}{\gamma_R}
+$$
+
+### Kippen
+
+Kippen ist ein Grenzzustand Typ 1: die Last muss so nahe bei der Mitte der Sohle stehen, dass die Fuge höchstens bis zur Achse des Fundaments klafft. Ihre Ausmitte ist darum höchstens die Grenzausmitte, die doppelte Kernweite.
+
+**Grenzausmitte: die doppelte Kernweite** *(SIA 267:2013, 8.5.3.6, (38))*
+
+$$
+e_{gr} = \frac{b}{3}
+$$
+
+**Bezogene Ausmitte** *(SIA 267:2013, 8.5.3.6, (39))*
+
+$$
+\eta_e = \sqrt{\left(\frac{e_b}{b}\right)^{2} + \left(\frac{e_L}{L}\right)^{2}}
+$$
+
+**Grenze nach (39)** *(SIA 267:2013, 8.5.3.6, (39))*
+
+$$
+\eta_{gr} = \sqrt{\frac{1}{9}}
 $$
 
 ### Setzung
@@ -46173,6 +47747,12 @@ $$
 
 $$
 y_M = \frac{B}{2}
+$$
+
+**Einflussfaktor des Streifens: die Eckformel, wenn die Länge a gegen unendlich geht – je Seite des Punktes zwei Rechtecke, nach beiden Richtungen längs** *(Kap. 3.5; Anhang, Tabelle A1)*
+
+$$
+\begin{aligned} \lim_{a \to \infty} \frac{a \, b}{z \, R} &= \frac{b}{z} \qquad \lim_{a \to \infty} \frac{a \, b \, z}{R \left(a^2 + z^2\right)} = 0 \qquad \lim_{a \to \infty} \frac{a \, b \, z}{R \left(b^2 + z^2\right)} = \frac{b \, z}{b^2 + z^2} \\ J_{E,\infty}(b) &= \lim_{a \to \infty} J_E(a, b) = \frac{1}{2\pi} \left[\arctan\frac{b}{z} + \frac{b \, z}{b^2 + z^2}\right] \\ J &= 2 \left[J_{E,\infty}(y) + J_{E,\infty}(B - y)\right] \end{aligned}
 $$
 
 ### Äusserer Pfahlwiderstand
@@ -48208,6 +49788,10 @@ $$
 | Grundbruch | Steil | $N_{Rd} = 0.0\,\mathrm{kN}$ | $N_{Ed} = 150.0\,\mathrm{kN}$ | $0.00$ |
 | Gleiten | Normal | $T_{Rd} = 253.9\,\mathrm{kN}$ | $T_{Ed} = 120.0\,\mathrm{kN}$ | $2.12$ |
 | Gleiten | Steil | $T_{Rd} = 42.3\,\mathrm{kN}$ | $T_{Ed} = 300.0\,\mathrm{kN}$ | $0.14$ |
+| Kippen des Fundaments | Normal | – | – | – |
+| Kippen des Fundaments | Steil | – | – | – |
+
+> **Hinweis:** Kippen des Fundaments – Normal, Kippen des Fundaments – Steil: Ohne Moment steht die Last mittig → kein Nachweis.
 
 > **Warnung:** Grundbruch – Steil: nicht erfüllt. N\_Rd = 0 kN \< N\_Ed = 150 kN.
 
@@ -48236,6 +49820,9 @@ $$
 | :--- | :--- | ---: | ---: | ---: |
 | Grundbruch | Tragsicherheit | $N_{Rd} = 506.8\,\mathrm{kN}$ | $N_{Ed} = 1200.0\,\mathrm{kN}$ | $0.42$ |
 | Gleiten | Tragsicherheit | $T_{Rd} = 481.1\,\mathrm{kN}$ | $T_{Ed} = 100.0\,\mathrm{kN}$ | $4.81$ |
+| Kippen des Fundaments | Tragsicherheit | – | – | – |
+
+> **Hinweis:** Kippen des Fundaments – Tragsicherheit: Ohne Moment steht die Last mittig → kein Nachweis.
 
 > **Warnung:** Grundbruch – Tragsicherheit: nicht erfüllt. N\_Rd = 506.8 kN \< N\_Ed = 1200 kN.
 
@@ -48262,6 +49849,9 @@ $$
 | :--- | :--- | ---: | ---: | ---: |
 | Grundbruch | Tragsicherheit | $N_{Rd} = 15228.2\,\mathrm{kN}$ | $N_{Ed} = 2000.0\,\mathrm{kN}$ | $7.61$ |
 | Gleiten | Tragsicherheit | $T_{Rd} = 738.5\,\mathrm{kN}$ | $T_{Ed} = 80.0\,\mathrm{kN}$ | $9.23$ |
+| Kippen des Fundaments | Tragsicherheit | – | – | – |
+
+> **Hinweis:** Kippen des Fundaments – Tragsicherheit: Ohne Moment steht die Last mittig → kein Nachweis.
 
 ### Seeton
 
@@ -48289,8 +49879,12 @@ $$
 | Grundbruch | Zu schräg | – | – | – |
 | Gleiten | Normal | $T_{Rd} = 66.7\,\mathrm{kN}$ | $T_{Ed} = 40.0\,\mathrm{kN}$ | $1.67$ |
 | Gleiten | Zu schräg | $T_{Rd} = 66.7\,\mathrm{kN}$ | $T_{Ed} = 200.0\,\mathrm{kN}$ | $0.33$ |
+| Kippen des Fundaments | Normal | – | – | – |
+| Kippen des Fundaments | Zu schräg | – | – | – |
 
 > **Hinweis:** Grundbruch – Zu schräg: T\_Ed \> s\_u · b · L: die Last ist zu stark geneigt, der Lastneigungsfaktor ist nicht bestimmt – kein Grundbruchwiderstand.
+
+> **Hinweis:** Kippen des Fundaments – Normal, Kippen des Fundaments – Zu schräg: Ohne Moment steht die Last mittig → kein Nachweis.
 
 > **Warnung:** Gleiten – Zu schräg: nicht erfüllt. T\_Rd = 66.7 kN \< T\_Ed = 200 kN.
 
@@ -48317,8 +49911,76 @@ $$
 | :--- | :--- | ---: | ---: | ---: |
 | Grundbruch | Tragsicherheit | $N_{Rd} = 407.7\,\mathrm{kN}$ | $N_{Ed} = 900.0\,\mathrm{kN}$ | $0.45$ |
 | Gleiten | Tragsicherheit | $T_{Rd} = 48.0\,\mathrm{kN}$ | $T_{Ed} = 30.0\,\mathrm{kN}$ | $1.60$ |
+| Kippen des Fundaments | Tragsicherheit | – | – | – |
+
+> **Hinweis:** Kippen des Fundaments – Tragsicherheit: Ohne Moment steht die Last mittig → kein Nachweis.
 
 > **Warnung:** Grundbruch – Tragsicherheit: nicht erfüllt. N\_Rd = 407.7 kN \< N\_Ed = 900 kN.
+
+### Gabionen
+
+**Angaben zum Fundament**
+
+$$
+\begin{aligned} & \varphi_{eff} = 19.77{}^{\circ} \qquad c_{eff} = 0\,\mathrm{kPa} \qquad \gamma = 21\,\mathrm{kN}/\mathrm{m}^{3} \qquad \gamma' = 12\,\mathrm{kN}/\mathrm{m}^{3} \qquad \gamma_R = 1.2 \\ & b = 1\,\mathrm{m} \qquad t = 0.5\,\mathrm{m} \qquad t_1 = 5\,\mathrm{m} \qquad \text{Streifen, je Meter} \end{aligned}
+$$
+
+**Tragfähigkeitsfaktoren**
+
+| Kohäsion |  | Seitliche Auflast |  | Gewicht Gleitkörper |  |
+| :--- | ---: | :--- | ---: | :--- | ---: |
+| $N_{c}$ | $14.62$ | $N_{q}$ | $6.26$ | $N_{\gamma}$ | $3.40$ |
+| $s_{c}$ | $1.00$ | $s_{q}$ | $1.00$ | $s_{\gamma}$ | $1.00$ |
+| $d_{c}$ | $1.19$ | $d_{q}$ | $1.15$ | $d_{\gamma}$ | $1.00$ |
+| $i_{c,\ \text{Tragsicherheit}}$ | $0.36$ | $i_{q,\ \text{Tragsicherheit}}$ | $0.46$ | $i_{\gamma,\ \text{Tragsicherheit}}$ | $0.33$ |
+| $i_{c,\ \text{Zu ausmittig}}$ | $0.36$ | $i_{q,\ \text{Zu ausmittig}}$ | $0.46$ | $i_{\gamma,\ \text{Zu ausmittig}}$ | $0.33$ |
+| $g_{c}$ | $1.00$ | $g_{q}$ | $1.00$ | $g_{\gamma}$ | $1.00$ |
+| $b'_{c}$ | $1.00$ | $b'_{q}$ | $1.00$ | $b'_{\gamma}$ | $1.00$ |
+
+| Nachweis | Bezeichnung | Widerstand | Einwirkung | $\alpha_{eff}$ |
+| :--- | :--- | ---: | ---: | ---: |
+| Grundbruch | Tragsicherheit | $N_{Rd} = 24.2\,\mathrm{kN}/\mathrm{m}$ | $N_{Ed} = 47.1\,\mathrm{kN}/\mathrm{m}$ | $0.51$ |
+| Grundbruch | Zu ausmittig | $N_{Rd} = 4.6\,\mathrm{kN}/\mathrm{m}$ | $N_{Ed} = 47.1\,\mathrm{kN}/\mathrm{m}$ | $0.10$ |
+| Gleiten | Tragsicherheit | $T_{Rd} = 22.9\,\mathrm{kN}/\mathrm{m}$ | $T_{Ed} = 13.5\,\mathrm{kN}/\mathrm{m}$ | $1.70$ |
+| Gleiten | Zu ausmittig | $T_{Rd} = 22.9\,\mathrm{kN}/\mathrm{m}$ | $T_{Ed} = 13.5\,\mathrm{kN}/\mathrm{m}$ | $1.70$ |
+| Kippen des Fundaments | Tragsicherheit | $e_{gr} = 0.333\,\mathrm{m}$ | $\left\vert e_b\right\vert  = 0.159\,\mathrm{m}$ | $2.09$ |
+| Kippen des Fundaments | Zu ausmittig | $e_{gr} = 0.333\,\mathrm{m}$ | $\left\vert e_b\right\vert  = 0.425\,\mathrm{m}$ | $0.78$ |
+
+> **Warnung:** Grundbruch – Tragsicherheit: nicht erfüllt. N\_Rd = 24.2 kN/m \< N\_Ed = 47.1 kN/m.
+
+> **Warnung:** Grundbruch – Zu ausmittig: nicht erfüllt. N\_Rd = 4.6 kN/m \< N\_Ed = 47.1 kN/m.
+
+> **Warnung:** Kippen des Fundaments – Zu ausmittig: nicht erfüllt. Ausmitte der Resultierenden an der Sohle.
+
+### Stütze, ausmittig
+
+**Angaben zum Fundament**
+
+$$
+\begin{aligned} & \varphi_{eff} = 31.19{}^{\circ} \qquad c_{eff} = 3.3\,\mathrm{kPa} \qquad \gamma = 22\,\mathrm{kN}/\mathrm{m}^{3} \qquad \gamma' = 13\,\mathrm{kN}/\mathrm{m}^{3} \qquad \gamma_R = 1.2 \\ & b = 2\,\mathrm{m} \qquad L = 3\,\mathrm{m} \qquad t = 1\,\mathrm{m} \qquad t_1 = 5\,\mathrm{m} \end{aligned}
+$$
+
+**Tragfähigkeitsfaktoren**
+
+| Kohäsion |  | Seitliche Auflast |  | Gewicht Gleitkörper |  |
+| :--- | ---: | :--- | ---: | :--- | ---: |
+| $N_{c}$ | $33.19$ | $N_{q}$ | $21.10$ | $N_{\gamma}$ | $21.90$ |
+| $s_{c,\ \text{Tragsicherheit}}$ | $1.50$ | $s_{q,\ \text{Tragsicherheit}}$ | $1.48$ | $s_{\gamma,\ \text{Tragsicherheit}}$ | $0.68$ |
+| $s_{c,\ \text{Längs ausmittig}}$ | $1.51$ | $s_{q,\ \text{Längs ausmittig}}$ | $1.49$ | $s_{\gamma,\ \text{Längs ausmittig}}$ | $0.68$ |
+| $d_{c}$ | $1.19$ | $d_{q}$ | $1.13$ | $d_{\gamma}$ | $1.00$ |
+| $i_{c,\ \text{Tragsicherheit}}$ | $0.84$ | $i_{q,\ \text{Tragsicherheit}}$ | $0.85$ | $i_{\gamma,\ \text{Tragsicherheit}}$ | $0.79$ |
+| $i_{c,\ \text{Längs ausmittig}}$ | $0.84$ | $i_{q,\ \text{Längs ausmittig}}$ | $0.85$ | $i_{\gamma,\ \text{Längs ausmittig}}$ | $0.79$ |
+| $g_{c}$ | $1.00$ | $g_{q}$ | $1.00$ | $g_{\gamma}$ | $1.00$ |
+| $b'_{c}$ | $1.00$ | $b'_{q}$ | $1.00$ | $b'_{\gamma}$ | $1.00$ |
+
+| Nachweis | Bezeichnung | Widerstand | Einwirkung | $\alpha_{eff}$ |
+| :--- | :--- | ---: | ---: | ---: |
+| Grundbruch | Tragsicherheit | $N_{Rd} = 3326.9\,\mathrm{kN}$ | $N_{Ed} = 1500.0\,\mathrm{kN}$ | $2.22$ |
+| Grundbruch | Längs ausmittig | $N_{Rd} = 2036.7\,\mathrm{kN}$ | $N_{Ed} = 1500.0\,\mathrm{kN}$ | $1.36$ |
+| Gleiten | Tragsicherheit | $T_{Rd} = 729.4\,\mathrm{kN}$ | $T_{Ed} = 100.0\,\mathrm{kN}$ | $7.29$ |
+| Gleiten | Längs ausmittig | $T_{Rd} = 729.4\,\mathrm{kN}$ | $T_{Ed} = 100.0\,\mathrm{kN}$ | $7.29$ |
+| Kippen des Fundaments | Tragsicherheit | $\eta_{gr} = 0.333$ | $\eta_e = 0.149$ | $2.24$ |
+| Kippen des Fundaments | Längs ausmittig | $\eta_{gr} = 0.333$ | $\eta_e = 0.275$ | $1.21$ |
 
 ### Bauwerk
 
@@ -48364,6 +50026,25 @@ $$
 ### Ohne Schicht
 
 Kein Nachweis: noch keine Schicht – unter «Schichten» eine anlegen.
+
+### Streifen
+
+**Angaben zum Fundament**
+
+$$
+B = 1.2\,\mathrm{m} \qquad \text{Streifen} \qquad q_W = 20\,\mathrm{kN}/\mathrm{m}^{2} \qquad q_E = 100\,\mathrm{kN}/\mathrm{m}^{2} \qquad \text{starr, Punkt K}
+$$
+
+**Schichten**
+
+| Schicht | $z\ [\mathrm{m}]$ | $M_E\ [\mathrm{MN}/\mathrm{m}^{2}]$ | $M'_E\ [\mathrm{MN}/\mathrm{m}^{2}]$ | $s_W\ [\mathrm{mm}]$ | $s_E\ [\mathrm{mm}]$ | $s\ [\mathrm{mm}]$ |
+| :--- | ---: | ---: | ---: | ---: | ---: | ---: |
+| Auffüllung | $0.00 – 1.00$ | $8.0$ | $30.0$ | $0.5$ | $8.9$ | $9.4$ |
+| Ton | $1.00 – 6.00$ | $7.0$ | $35.0$ | $0.7$ | $17.3$ | $18.0$ |
+
+| Nachweis | Bezeichnung | Widerstand | Einwirkung | $\alpha_{eff}$ |
+| :--- | :--- | ---: | ---: | ---: |
+| Setzung | starr, Punkt K | $s_{zul} = 30.0\,\mathrm{mm}$ | $s = 27.4\,\mathrm{mm}$ | $1.10$ |
 
 ### Kies, örtlich
 
@@ -49428,6 +51109,57 @@ Mindestens ein Nachweis ist nicht erfüllt.
 | Undrainierte Scherfestigkeit, Bemessungswert | $s_{u,d}$ | $40$ | kPa | berechnet |
 | Tiefe der Sohle unter Terrain | $t$ | $2$ | m | Vorgabe |
 | Tiefe des höchsten Grundwasserspiegels unter Terrain | $t_1$ | $0$ | m | Vorgabe |
+| Neigung der Sohle | $\alpha$ | $0$ | ° | Vorgabe |
+| Breite des Fundaments | $b$ | $1$ | m | Vorgabe |
+| Neigung des Geländes | $\beta$ | $0$ | ° | Vorgabe |
+| Kohäsion, Bemessungswert | $c_{eff}$ | $0$ | kPa | berechnet |
+| Kohäsion, charakteristisch | $c'_k$ | $0$ | kPa | berechnet |
+| Kohäsion für örtliches Abscheren | $c^{*}_k$ | $0$ | kPa | berechnet |
+| Sohlreibungswinkel im Verhältnis zum Reibungswinkel, δ\_k/φ'\_k | $k_{\delta}$ | $1$ |  | Vorgabe |
+| Raumlast des Bodens, ohne Partialfaktor | $\gamma$ | $21$ | kN/m³ | berechnet |
+| Widerstandsbeiwert des Grundbruchs und des Gleitens | $\gamma_R$ | $1.2$ |  | Vorgabe |
+| Raumlast des Bodens unter Auftrieb | $\gamma'$ | $12$ | kN/m³ | berechnet |
+| Partialfaktor der Kohäsion | $\gamma_c$ | $1.5$ |  | Vorgabe |
+| Raumlast des Bodens unter dem Grundwasser, gesättigt | $\gamma_g$ | $22$ | kN/m³ | berechnet |
+| Partialfaktor des Reibungswinkels | $\gamma_{\varphi}$ | $1.2$ |  | Vorgabe |
+| Raumlast des Grundwassers | $\gamma_w$ | $10$ | kN/m³ | berechnet |
+| Erfüllungsgrad Gleiten – Tragsicherheit | $\alpha_{eff,GL,\text{Tragsicherheit}}$ | $1.70$ |  | berechnet |
+| Erfüllungsgrad Gleiten – Zu ausmittig | $\alpha_{eff,GL,\text{Zu ausmittig}}$ | $1.70$ |  | berechnet |
+| Erfüllungsgrad Grundbruch – Tragsicherheit | $\alpha_{eff,GB,\text{Tragsicherheit}}$ | $0.51$ |  | berechnet |
+| Erfüllungsgrad Grundbruch – Zu ausmittig | $\alpha_{eff,GB,\text{Zu ausmittig}}$ | $0.10$ |  | berechnet |
+| Erfüllungsgrad Kippen – Tragsicherheit | $\alpha_{eff,KF,\text{Tragsicherheit}}$ | $2.09$ |  | berechnet |
+| Erfüllungsgrad Kippen – Zu ausmittig | $\alpha_{eff,KF,\text{Zu ausmittig}}$ | $0.78$ |  | berechnet |
+| Reibungswinkel, Bemessungswert | $\varphi_{eff}$ | $19.77$ | ° | berechnet |
+| Reibungswinkel, charakteristisch | $\varphi'_k$ | $35$ | ° | berechnet |
+| Reibungswinkel für örtliches Abscheren | $\varphi^{*}_k$ | $23.33$ | ° | berechnet |
+| Dauernde Auflast neben dem Fundament | $q_{Ed}$ | $0$ | kPa | Vorgabe |
+| Tiefe der Sohle unter Terrain | $t$ | $0.5$ | m | Vorgabe |
+| Tiefe des höchsten Grundwasserspiegels unter Terrain | $t_1$ | $5$ | m | Vorgabe |
+| Länge des Fundaments | $L$ | $3$ | m | Vorgabe |
+| Neigung der Sohle | $\alpha$ | $0$ | ° | Vorgabe |
+| Breite des Fundaments | $b$ | $2$ | m | Vorgabe |
+| Neigung des Geländes | $\beta$ | $0$ | ° | Vorgabe |
+| Kohäsion, Bemessungswert | $c_{eff}$ | $3.3$ | kPa | berechnet |
+| Kohäsion, charakteristisch | $c'_k$ | $5$ | kPa | berechnet |
+| Sohlreibungswinkel im Verhältnis zum Reibungswinkel, δ\_k/φ'\_k | $k_{\delta}$ | $1$ |  | Vorgabe |
+| Raumlast des Bodens, ohne Partialfaktor | $\gamma$ | $22$ | kN/m³ | berechnet |
+| Widerstandsbeiwert des Grundbruchs und des Gleitens | $\gamma_R$ | $1.2$ |  | Vorgabe |
+| Raumlast des Bodens unter Auftrieb | $\gamma'$ | $13$ | kN/m³ | berechnet |
+| Partialfaktor der Kohäsion | $\gamma_c$ | $1.5$ |  | Vorgabe |
+| Raumlast des Bodens unter dem Grundwasser, gesättigt | $\gamma_g$ | $23$ | kN/m³ | berechnet |
+| Partialfaktor des Reibungswinkels | $\gamma_{\varphi}$ | $1.2$ |  | Vorgabe |
+| Raumlast des Grundwassers | $\gamma_w$ | $10$ | kN/m³ | berechnet |
+| Erfüllungsgrad Gleiten – Längs ausmittig | $\alpha_{eff,GL,\text{Längs ausmittig}}$ | $7.29$ |  | berechnet |
+| Erfüllungsgrad Gleiten – Tragsicherheit | $\alpha_{eff,GL,\text{Tragsicherheit}}$ | $7.29$ |  | berechnet |
+| Erfüllungsgrad Grundbruch – Längs ausmittig | $\alpha_{eff,GB,\text{Längs ausmittig}}$ | $1.36$ |  | berechnet |
+| Erfüllungsgrad Grundbruch – Tragsicherheit | $\alpha_{eff,GB,\text{Tragsicherheit}}$ | $2.22$ |  | berechnet |
+| Erfüllungsgrad Kippen – Längs ausmittig | $\alpha_{eff,KF,\text{Längs ausmittig}}$ | $1.21$ |  | berechnet |
+| Erfüllungsgrad Kippen – Tragsicherheit | $\alpha_{eff,KF,\text{Tragsicherheit}}$ | $2.24$ |  | berechnet |
+| Reibungswinkel, Bemessungswert | $\varphi_{eff}$ | $31.19$ | ° | berechnet |
+| Reibungswinkel, charakteristisch | $\varphi'_k$ | $36$ | ° | berechnet |
+| Dauernde Auflast neben dem Fundament | $q_{Ed}$ | $0$ | kPa | Vorgabe |
+| Tiefe der Sohle unter Terrain | $t$ | $1$ | m | Vorgabe |
+| Tiefe des höchsten Grundwasserspiegels unter Terrain | $t_1$ | $5$ | m | Vorgabe |
 | Elastizitätsmodul in Faserrichtung, 5%-Fraktil | $E_{0,05}$ | $9400$ | N/mm² | Vorgabe |
 | Bemessungswert der Druckfestigkeit in Faserrichtung | $f_{c,0,d}$ | $14.5$ | N/mm² | Vorgabe |
 | Druckfestigkeit in Faserrichtung, kennzeichnend | $f_{c,0,k}$ | $24$ | N/mm² | Vorgabe |
@@ -50592,6 +52324,18 @@ Mindestens ein Nachweis ist nicht erfüllt.
 | Pressung aus Erstbelastung | $q_E$ | $80$ | kN/m² | Vorgabe |
 | Pressung aus Wiederbelastung | $q_W$ | $20$ | kN/m² | Vorgabe |
 | Zulässige Setzung, je Bauwerk festzulegen | $s_{zul}$ | $120$ | mm | Vorgabe |
+| Breite des Fundaments | $B$ | $1.2$ | m | Vorgabe |
+| M\_E-Wert der Schicht 1, Erstbelastung | $M_{E,1}$ | $8$ | MN/m² | berechnet |
+| M\_E-Wert der Schicht 2, Erstbelastung | $M_{E,2}$ | $7$ | MN/m² | berechnet |
+| M\_E-Wert der Schicht 1, Wiederbelastung | $M'_{E,1}$ | $30$ | MN/m² | berechnet |
+| M\_E-Wert der Schicht 2, Wiederbelastung | $M'_{E,2}$ | $35$ | MN/m² | berechnet |
+| Dicke der Schicht 1 | $d_{1}$ | $1$ | m | Vorgabe |
+| Dicke der Schicht 2 | $d_{2}$ | $5$ | m | Vorgabe |
+| Grösste Dicke einer Teilschicht | $\Delta z_{max}$ | $0.5$ | m | Vorgabe |
+| Erfüllungsgrad Setzung | $\alpha_{eff,s}$ | $1.10$ |  | berechnet |
+| Pressung aus Erstbelastung | $q_E$ | $100$ | kN/m² | Vorgabe |
+| Pressung aus Wiederbelastung | $q_W$ | $20$ | kN/m² | Vorgabe |
+| Zulässige Setzung, je Bauwerk festzulegen | $s_{zul}$ | $30$ | mm | Vorgabe |
 | Elastizitätsmodul von Drähten und Stäben | $E_p$ | $200000$ | N/mm² | Vorgabe |
 | Elastizitätsmodul von Litzen | $E_p^{\mathrm{Litze}}$ | $195000$ | N/mm² | Vorgabe |
 | Bemessungswert der Bruchdehnung | $\varepsilon_{ud}$ | $2$ | % | Vorgabe |

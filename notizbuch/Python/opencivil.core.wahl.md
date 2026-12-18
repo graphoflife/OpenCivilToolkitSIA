@@ -1,5 +1,5 @@
 ---
-erzeugt: ac0b40b5b032
+erzeugt: 91c170471168
 art: modul
 tags: [modul]
 ---
@@ -90,7 +90,9 @@ einmal.
 - [[opencivil.fachwerkmodell.verfahren]]
 - [[opencivil.fundament.bauteil]]
 - [[opencivil.fundament.geometrie]]
+- [[opencivil.geotechnik.fundamentform]]
 - [[opencivil.geotechnik.setzung]]
+- [[opencivil.geotechnik.tragfaehigkeit]]
 - [[opencivil.geotechnik.verhalten]]
 - [[opencivil.material.basis]]
 - [[opencivil.material.holz]]

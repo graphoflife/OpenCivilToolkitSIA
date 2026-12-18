@@ -397,4 +397,123 @@ SAETZE: Dict[str, str] = {
     "die Kohäsion zählt nur, wo sie dauerhaft wirkt ({stelle})":
         "the [Kohäsion:sg] only counts where it acts permanently ({stelle})",
     "{was}, «{boden}»": "{was}, “{boden}”",
+    "Abstand {wer} vom Rand": "Distance {wer} from the [Rand:sg]",
+    (
+        "Allgemeines Abscheren. Unter Einzel- und Streifenfundamenten, schlaffen Platten und "
+        "Bauwerken ohne genügende Steifigkeit rät das Buch, örtliches Abscheren anzunehmen oder "
+        "mit einer Breite von etwa b/2 zu rechnen: der Boden kann dort auf beiden Seiten zugleich "
+        "brechen ({stelle})."):
+        (
+            "General [Schub:sg]. Under pad and strip footings, flexible [Platte:pl] and "
+            "[Bauwerk:pl] without sufficient [Steifigkeit:sg], the book advises assuming local "
+            "[Schub:sg] or calculating with a width of about b/2: there the [Boden:sg] can fail on"
+            " both sides at once ({stelle})."),
+    "Breite und Länge zählen": "Width and length count",
+    (
+        "Den Gleitkörper misst der ganze Reibungswinkel: so ist er grösser, und das Grundwasser "
+        "reicht eher in ihn hinein – auf der sicheren Seite (nach Vorgabe, nicht nachgeschlagen)."):
+        (
+            "The full [Reibungswinkel:sg] sizes the [Gleitkörper:sg]: it is then larger, and the "
+            "[Grundwasser:sg] reaches into it sooner – on the safe side (by default, not looked "
+            "up)."),
+    (
+        "Die Kombination gilt für Grundbruch, Gleiten und Kippen zugleich. Fürs Kippen gehört sie "
+        "nach Typ 1 gebildet ({stelle}): mit Werten nach Typ 2, etwa N mit 1.35·G, wäre die "
+        "haltende Normalkraft zu gross."):
+        (
+            "The combination applies to [Grundbruch:sg], [Gleiten:sg] and overturning at once. For"
+            " overturning it must be formed according to type 1 ({stelle}): with values according "
+            "to type 2, e.g. N with 1.35·G, the stabilising [Normalkraft:sg] would be too large."),
+    (
+        "Die Resultierende liegt ausserhalb der Sohle: es bleibt keine wirksame Fläche – kein "
+        "Widerstand."):
+        (
+            "The resultant lies outside the [Fundamentsohle:sg]: no effective area remains – no "
+            "[Widerstand:sg]."),
+    (
+        "Einflussfaktor des Streifens: die Eckformel, wenn die Länge a gegen unendlich geht – je "
+        "Seite des Punktes zwei Rechtecke, nach beiden Richtungen längs"):
+        (
+            "Influence factor of the strip: the [Ecke:sg] formula as the length a tends to "
+            "infinity – on each side of the point two rectangles, extending lengthwise in both "
+            "directions"),
+    "Jede Kombination steht ausmittig: ihr Formfaktor folgt bei ihr, aus b' und L'.":
+        "Every combination is eccentric: its shape factor follows with it, from b' and L'.",
+    "Jede Kombination steht ausmittig: ihre Formfaktoren folgen bei ihr, aus b' und L'.":
+        "Every combination is eccentric: its shape factors follow with it, from b' and L'.",
+    (
+        "Kippen ist ein Grenzzustand Typ 1: die Last muss so nahe bei der Mitte der Sohle stehen, "
+        "dass die Fuge höchstens bis zur Achse des Fundaments klafft. Ihre Ausmitte ist darum "
+        "höchstens die Grenzausmitte, die doppelte Kernweite."):
+        (
+            "Overturning is a limit state of type 1: the [Last:sg] must act so close to the centre"
+            " of the [Fundamentsohle:sg] that the joint opens at most up to the [Achse:sg] of the "
+            "[Fundament:sg]. Its [Ausmitte:sg] is therefore at most the limit [Ausmitte:sg], twice"
+            " the [Querschnittskern:sg] radius."),
+    "Kippen – {k.name}": "Overturning – {k.name}",
+    "L − 2·|e_L| ist kürzer als b − 2·|e_b|: die kürzere Seite gilt als Breite b'.":
+        "L − 2·|e_L| is shorter than b − 2·|e_b|: the shorter side counts as the width b'.",
+    "Moment um die Längsachse, es schiebt die Last quer":
+        "[Moment:Sg] about the longitudinal [Achse:sg]; it shifts the [Last:sg] transversely",
+    "Moment um die Querachse, es schiebt die Last längs":
+        "[Moment:Sg] about the transverse [Achse:sg]; it shifts the [Last:sg] longitudinally",
+    "Ohne Moment steht die Last mittig → kein Nachweis.":
+        "Without a [Moment:sg] the [Last:sg] is centred → no [Nachweis:sg].",
+    "Reibungswinkel des Gleitkörpers": "[Reibungswinkel:Sg] of the [Gleitkörper:sg]",
+    "Reibungswinkel des Gleitkörpers, ohne den Teil des örtlichen Abscherens":
+        "[Reibungswinkel:Sg] of the [Gleitkörper:sg], without the reduction for local [Schub:sg]",
+    "Schlaffer Streifen: gerechnet wird unter der Mitte, wo die Setzungsmulde am tiefsten ist.":
+        "Flexible strip: calculated below the centre, where the [Setzung:sg] trough is deepest.",
+    "So lang, dass die Enden nicht zählen: L geht gegen unendlich":
+        "So long that the ends do not count: L tends to infinity",
+    (
+        "Starrer Streifen: gerechnet wird im kennzeichnenden Punkt K, 0.13 B vom Rand, wie am "
+        "Rechteck, dessen Länge gegen unendlich geht."):
+        (
+            "Rigid strip: calculated at the characteristic point K, 0.13 B from the [Rand:sg], as "
+            "for a rectangle whose length tends to infinity."),
+    (
+        "Steht die Last ausmittig, gilt im Tiefenfaktor und für den Gleitkörper weiter das ganze "
+        "b: das Buch sagt nicht, welches. Mit b ist der Tiefenfaktor kleiner und der Gleitkörper "
+        "grösser, so dass das Grundwasser eher in ihn reicht – beides auf der sicheren Seite (nach"
+        " Vorgabe, nicht nachgeschlagen)."):
+        (
+            "If the [Last:sg] is eccentric, the full b still applies in the depth factor and for "
+            "the [Gleitkörper:sg]: the book does not say which one. With b the depth factor is "
+            "smaller and the [Gleitkörper:sg] larger, so that the [Grundwasser:sg] reaches into it"
+            " sooner – both on the safe side (by default, not looked up)."),
+    (
+        "Steht die Last ausmittig, gilt im Tiefenfaktor weiter das ganze b: das Buch sagt nicht, "
+        "welches. Mit b ist er kleiner – auf der sicheren Seite (nach Vorgabe, nicht "
+        "nachgeschlagen)."):
+        (
+            "If the [Last:sg] is eccentric, the full b still applies in the depth factor: the book"
+            " does not say which one. With b it is smaller – on the safe side (by default, not "
+            "looked up)."),
+    "Streifen, je Meter": "Strip, per metre",
+    "Streifen: L geht gegen unendlich und b/L gegen null – der Formfaktor ist null.":
+        "Strip: L tends to infinity and b/L to zero – the shape factor is zero.",
+    "Streifen: L geht gegen unendlich und b/L gegen null – die Formfaktoren sind 1.":
+        "Strip: L tends to infinity and b/L to zero – the shape factors are 1.",
+    (
+        "T_Ed > s_u · b: die Last ist zu stark geneigt, der Lastneigungsfaktor ist nicht bestimmt "
+        "– kein Grundbruchwiderstand."):
+        (
+            "T_Ed > s_u · b: the [Last:sg] is too strongly inclined, the [Last:sg] inclination "
+            "factor is undefined – no [Widerstand:sg] against [Grundbruch:sg]."),
+    "Wirksame Länge": "Effective length",
+    (
+        "Örtliches Abscheren: die Formel rechnet mit φ_eff und c_eff aus 2/3 von φ'_k und c'_k "
+        "({stelle})."):
+        (
+            "Local [Schub:sg]: the formula uses φ_eff and c_eff from 2/3 of φ'_k and c'_k "
+            "({stelle})."),
+    "Streifen|fundament": "Strip",
+    (
+        "Die Last steht ausmittig: gerechnet wird auf der wirksamen Fläche, auf der sie mittig "
+        "steht ({stelle})."):
+        (
+            "The [Last:sg] acts eccentrically: the [Berechnung:sg] uses the effective area on "
+            "which it is centred ({stelle})."),
+    "Ausmitte der Last an der Sohle": "[Ausmitte:Sg] of the [Last:sg] at the [Fundamentsohle:sg]",
 }

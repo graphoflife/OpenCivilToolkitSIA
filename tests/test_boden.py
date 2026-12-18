@@ -17,6 +17,7 @@ from opencivil.core.einheiten import GRAD, KN_PRO_M3, KPA, MN_PRO_M2
 from opencivil.core.sprache import auf
 from opencivil.geotechnik.fundament import VORGABEN as GRUNDBRUCH
 from opencivil.geotechnik.fundament import bodenwerte
+from opencivil.geotechnik.fundamentform import Fundamentform
 from opencivil.geotechnik.profil import Profil, grenzen
 from opencivil.geotechnik.verhalten import Verhalten
 from opencivil.material.arten import MATERIALARTEN
@@ -220,7 +221,8 @@ class TestDieWahl(unittest.TestCase):
                 self.assertEqual([f.kurz for f in aus_dem_boden(v) if f.kurz in FESTIGKEIT],
                                  list(v.festigkeiten))
                 self.assertEqual(stellungen[v.value], list(v.festigkeiten))
-                wahl = SimpleNamespace(verhalten=v, mantel=Mantel.RECHNEN)
+                wahl = SimpleNamespace(verhalten=v, mantel=Mantel.RECHNEN,
+                                       form=Fundamentform.RECHTECK)
                 felder = [f.kurz for g in (*GRUNDBRUCH, *JE_SCHICHT) for f in g.fuer(wahl)]
                 self.assertFalse(set(felder) & {*FESTIGKEIT, "gamma", "gamma_g", "E_s"})
 

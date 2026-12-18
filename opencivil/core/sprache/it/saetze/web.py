@@ -415,4 +415,20 @@ SAETZE: Dict[str, str] = {
     "eine Zahl oder ein Bruch als Text wie «1/3»":
         "un numero o una frazione come testo, ad esempio «1/3»",
     "{wo} hat keine Schichten.": "{wo} non ha strati.",
+    "Ausmittig um {e_b} und {e_L}: gerechnet auf {b} und {L}, wo die Last mittig steht.":
+        "Eccentrico di {e_b} e {e_L}: calcolato su {b} e {L}, dove [Last:il] è centrato.",
+    "Ausmittig um {e_b}: gerechnet auf {b}, wo die Last mittig steht.":
+        "Eccentrico di {e_b}: calcolato su {b}, dove [Last:il] è centrato.",
+    (
+        "Starr: gerechnet im Punkt K, {y} vom Rand des Streifens – seine Setzung ist die mittlere "
+        "des Fundaments (Kap. 8.10, Bild 8.15)."):
+        (
+            "Rigida: calcolato nel punto K, a {y} [Rand:dal] [Fundament:del] nastriforme – il suo "
+            "[Setzung:sg] è [Setzung:il] medio [Fundament:del] (cap. 8.10, figura 8.15)."),
+    "Streifen, senkrecht zum Bild unendlich lang: Kräfte und Widerstände je Meter.":
+        (
+            "[Fundament:Sg] nastriforme, infinitamente lunga perpendicolare all’immagine: forze e "
+            "[Widerstand:pl] per metro."),
+    "Streifen, senkrecht zum Schnitt unendlich lang.":
+        "[Fundament:Sg] nastriforme, infinitamente lunga perpendicolare [Schnitt:al].",
 }

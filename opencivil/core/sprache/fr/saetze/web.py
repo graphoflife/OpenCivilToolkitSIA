@@ -428,4 +428,20 @@ SAETZE: Dict[str, str] = {
     "eine Zahl oder ein Bruch als Text wie «1/3»":
         "un nombre ou une fraction sous forme de texte, comme « 1/3 »",
     "{wo} hat keine Schichten.": "{wo} n’a pas de couches.",
+    (
+        "Starr: gerechnet im Punkt K, {y} vom Rand des Streifens – seine Setzung ist die mittlere "
+        "des Fundaments (Kap. 8.10, Bild 8.15)."):
+        (
+            "Rigide : calculé au point K, à {y} [Rand:du] de la semelle filante – son [Setzung:sg]"
+            " est [Setzung:le] moyen de [Fundament:le] (chap. 8.10, figure 8.15)."),
+    "Streifen, senkrecht zum Bild unendlich lang: Kräfte und Widerstände je Meter.":
+        (
+            "Semelle filante, infiniment longue perpendiculairement à l’image : forces et "
+            "[Widerstand:pl] par mètre."),
+    "Streifen, senkrecht zum Schnitt unendlich lang.":
+        "Semelle filante, infiniment longue perpendiculairement [Schnitt:au].",
+    "Ausmittig um {e_b} und {e_L}: gerechnet auf {b} und {L}, wo die Last mittig steht.":
+        "Excentrée de {e_b} et {e_L} : [Berechnung:sg] sur {b} et {L}, où [Last:le] est centrée.",
+    "Ausmittig um {e_b}: gerechnet auf {b}, wo die Last mittig steht.":
+        "Excentrée de {e_b} : [Berechnung:sg] sur {b}, où [Last:le] est centrée.",
 }

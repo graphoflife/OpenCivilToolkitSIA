@@ -1,5 +1,5 @@
 ---
-erzeugt: f213d85149ec
+erzeugt: 32e09164e375
 art: modul
 tags: [modul]
 ---
@@ -167,7 +167,11 @@ Wasser im Gleitkörper, dazu eine Last, so schräg, dass die Klammer
 eines Lastneigungsfaktors unter null fällt; das Wasser über der Sohle
 – im Lockergestein – und auf ihrer Höhe, dort ein langer Streifen;
 undrainiert flach und tief eingebunden, einmal so schräg belastet,
-dass es keinen Widerstand gibt.
+dass es keinen Widerstand gibt. Seit 2026-12-18 ein Streifen, je
+Meter, örtlich abgeschert, mit einem Moment wie im Beispiel 17.14 des
+Buches und einem so grossen, dass er kippt; dazu ein Rechteck,
+ausmittig in beiden Richtungen, einmal so weit längs, dass L' kürzer
+wird als b'.
 
 ### _setzungen
 
@@ -178,7 +182,8 @@ def _setzungen(p: Projekt, boden: Dict[str, str]) -> None
 Das Beispiel der Tabelle 8.4 des Kapitels – ein Bauwerk 15 × 8 m, starr,
 auf Kiessand über Ton; der Kiessand setzt sich dort nicht, hier fast
 nicht –, das mit 20 mm nicht aufgeht; dazu ein schlaffer Damm mit
-Wiederbelastung, und eine Berechnung ohne Schicht.
+Wiederbelastung, eine Berechnung ohne Schicht und, seit 2026-12-18, ein
+starrer Streifen.
 
 ### _pfaehle
 

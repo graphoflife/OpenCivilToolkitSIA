@@ -1,5 +1,5 @@
 ---
-erzeugt: aaf462f32e67
+erzeugt: acd209a0d81b
 art: modul
 tags: [modul]
 ---
@@ -98,6 +98,8 @@ Wortschatzes) noch in [[opencivil.core.sprache.normstelle#Konstanten|BLEIBT]] st
 - [[opencivil.fundament.baugrund]]
 - [[opencivil.geotechnik.erddruck]]
 - [[opencivil.geotechnik.fundament]]
+- [[opencivil.geotechnik.grundbruch]]
+- [[opencivil.geotechnik.kippen]]
 - [[opencivil.geotechnik.setzung]]
 - [[opencivil.material.holz]]
 - [[opencivil.mauerwerk.brand]]

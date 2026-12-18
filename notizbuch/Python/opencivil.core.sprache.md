@@ -1,5 +1,5 @@
 ---
-erzeugt: 26231c4eeafc
+erzeugt: ca0d7abaf9d9
 art: modul
 tags: [modul]
 ---
@@ -186,8 +186,10 @@ Setzt die Sprache einer Ausgabe, die keine nennt ([[opencivil.core.sprache#vorga
 - [[opencivil.geotechnik.boden]]
 - [[opencivil.geotechnik.erddruck]]
 - [[opencivil.geotechnik.fundament]]
+- [[opencivil.geotechnik.fundamentform]]
 - [[opencivil.geotechnik.gleiten]]
 - [[opencivil.geotechnik.grundbruch]]
+- [[opencivil.geotechnik.kippen]]
 - [[opencivil.geotechnik.profil]]
 - [[opencivil.geotechnik.setzung]]
 - [[opencivil.geotechnik.tragfaehigkeit]]

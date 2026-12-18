@@ -23,6 +23,7 @@
 - Böschung 'Hang im Erdbeben': die Schicht S1 und der Hang wählen jetzt die Böden «BO23» und «BO19», mit den bisherigen Werten.
 - Böschung 'Hang ohne Ende': der Hang wählt jetzt den Boden «BO2», mit den bisherigen Werten.
 - Böschung 'Hang ohne Ende im Erdbeben': der Hang wählt jetzt den Boden «BO24», mit den bisherigen Werten.
+- Grundbrüche «Sandbox», «Fundament Stütze», «Hang», «Ufer», «Kai», «Seeton» und «Schacht»: neu stehen je Kombination die Momente M_b und M_L, auf 0 – aus ihnen rechnet das Werkzeug b' und L' und das Kippen. b und L gelten, wie sie dastehen, auch wo dort von Hand b' und L' stehen.
 
 == 2/beispiele.json (Datenfassung 2)
 - Grundbruch 'Sandbox': statt γ = 21 kN/m³, φ'_k = 30°, c'_k = 0 kPa und s_u,k = 50 kPa ist jetzt der Boden «BO1» mit diesen Werten gewählt, unter dem Grundwasser mit γ_g = 21 kN/m³ wie bisher.
@@ -49,6 +50,7 @@
 - Böschung 'Hang im Erdbeben': die Schicht S1 und der Hang wählen jetzt die Böden «BO23» und «BO19», mit den bisherigen Werten.
 - Böschung 'Hang ohne Ende': der Hang wählt jetzt den Boden «BO2», mit den bisherigen Werten.
 - Böschung 'Hang ohne Ende im Erdbeben': der Hang wählt jetzt den Boden «BO24», mit den bisherigen Werten.
+- Grundbrüche «Sandbox», «Fundament Stütze», «Hang», «Ufer», «Kai», «Seeton» und «Schacht»: neu stehen je Kombination die Momente M_b und M_L, auf 0 – aus ihnen rechnet das Werkzeug b' und L' und das Kippen. b und L gelten, wie sie dastehen, auch wo dort von Hand b' und L' stehen.
 
 == 3/beispiele.json (Datenfassung 3)
 - Grundbruch 'Sandbox': statt γ = 21 kN/m³, φ'_k = 30°, c'_k = 0 kPa und s_u,k = 50 kPa ist jetzt der Boden «BO1» mit diesen Werten gewählt, unter dem Grundwasser mit γ_g = 21 kN/m³ wie bisher.
@@ -75,6 +77,10 @@
 - Böschung 'Hang im Erdbeben': die Schicht S1 und der Hang wählen jetzt die Böden «BO23» und «BO19», mit den bisherigen Werten.
 - Böschung 'Hang ohne Ende': der Hang wählt jetzt den Boden «BO2», mit den bisherigen Werten.
 - Böschung 'Hang ohne Ende im Erdbeben': der Hang wählt jetzt den Boden «BO24», mit den bisherigen Werten.
+- Grundbrüche «Sandbox», «Fundament Stütze», «Hang», «Ufer», «Kai», «Seeton» und «Schacht»: neu stehen je Kombination die Momente M_b und M_L, auf 0 – aus ihnen rechnet das Werkzeug b' und L' und das Kippen. b und L gelten, wie sie dastehen, auch wo dort von Hand b' und L' stehen.
 
 == 4/beispiele.json (Datenfassung 4)
+- Grundbrüche «Sandbox», «Fundament Stütze», «Hang», «Ufer», «Kai», «Seeton» und «Schacht»: neu stehen je Kombination die Momente M_b und M_L, auf 0 – aus ihnen rechnet das Werkzeug b' und L' und das Kippen. b und L gelten, wie sie dastehen, auch wo dort von Hand b' und L' stehen.
+
+== 5/beispiele.json (Datenfassung 5)
 - (nichts angepasst)

@@ -1622,4 +1622,18 @@ SAETZE: Dict[str, str] = {
     "Ufersand": "Shore sand",
     "Hanglehm": "Hillside loam",
     "Hangschutt": "Scree",
+    "Moment M_L": "[Moment:Sg] M_L",
+    "Moment M_b": "[Moment:Sg] M_b",
+    (
+        "{n:Grundbruch|Grundbrüche} {namen}: neu stehen je Kombination die Momente M_b und M_L, "
+        "auf 0 – aus ihnen rechnet das Werkzeug b' und L' und das Kippen. b und L gelten, wie sie "
+        "dastehen, auch wo dort von Hand b' und L' stehen."):
+        (
+            "{n:[Grundbruch:Sg]|[Grundbruch:Pl]} {namen}: each combination now has the [Moment:pl]"
+            " M_b and M_L, set to 0 – from them the tool calculates b' and L' and overturning. b "
+            "and L apply as they stand, even where b' and L' were entered there by hand."),
+    "Gabionen": "Gabions",
+    "Längs ausmittig": "Eccentric lengthwise",
+    "Stütze, ausmittig": "[Stütze:Sg], eccentric",
+    "Zu ausmittig": "Too eccentric",
 }

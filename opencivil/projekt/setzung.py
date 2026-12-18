@@ -18,6 +18,10 @@ Bis 2026-12-18 hatte jede Schicht ihre M_E-Werte selbst, mit M_E = 20 und
 M'_E = 60 MN/m² als Startwert; seither waehlt sie einen Boden, ein Material
 (:mod:`opencivil.material.boden`), und die Werte stehen dort.
 
+Seit 2026-12-18 ist das Fundament ein Rechteck oder ein Streifen
+(:class:`~opencivil.geotechnik.fundamentform.Fundamentform`); die Vorgabe
+ist das Rechteck, wie vorher. Der Streifen liest L nicht.
+
 Die Namen der Schichten muessen nicht verschieden sein: sie beschriften nur,
 die Werte tragen die Nummer der Schicht. Zwei Tonschichten, durch Sand
 getrennt, heissen beide «Ton».
@@ -30,6 +34,7 @@ from typing import List
 
 from opencivil.core.einheiten import KN_PRO_M2, M, MM
 from opencivil.core.sprache import T
+from opencivil.geotechnik.fundamentform import Fundamentform
 from opencivil.geotechnik.setzung import JE_SCHICHT, VORGABEN, Steifigkeit
 from opencivil.projekt.boden import MitSchichten
 from opencivil.projekt.eintraege import BauteilEintrag, Beschreibung
@@ -68,11 +73,14 @@ class SetzungEintrag(MitSchichten, BauteilEintrag):
     kennung: str
     name: str
 
+    form: Fundamentform = Fundamentform.RECHTECK
+    """Rechteck L × B oder Streifen, unendlich lang -- bis 2026-12-18 immer ein Rechteck."""
+
     B: float = bereich(1.0, heisst=T("Breite B"), einheit=M, ueber=0.0)
     """Breite des Fundaments in m."""
 
     L: float = bereich(1.0, heisst=T("Länge L"), einheit=M, ueber=0.0)
-    """Länge des Fundaments in m."""
+    """Länge des Fundaments in m -- der Streifen liest sie nicht."""
 
     steifigkeit: Steifigkeit = Steifigkeit.STARR
     """Starr: gerechnet wird im Punkt K; schlaff: unter der Mitte (Kap. 8.10)."""

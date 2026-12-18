@@ -401,4 +401,129 @@ SAETZE: Dict[str, str] = {
     "die Kohäsion zählt nur, wo sie dauerhaft wirkt ({stelle})":
         "[Kohäsion:il] conta solo dove agisce in modo permanente ({stelle})",
     "{was}, «{boden}»": "{was}, «{boden}»",
+    "Abstand {wer} vom Rand": "Distanza {wer} [Rand:dal]",
+    (
+        "Allgemeines Abscheren. Unter Einzel- und Streifenfundamenten, schlaffen Platten und "
+        "Bauwerken ohne genügende Steifigkeit rät das Buch, örtliches Abscheren anzunehmen oder "
+        "mit einer Breite von etwa b/2 zu rechnen: der Boden kann dort auf beiden Seiten zugleich "
+        "brechen ({stelle})."):
+        (
+            "[Schub:Sg] generale. Sotto plinti e [Fundament:pl] nastriformi, [Platte:pl] "
+            "flessibili e [Bauwerk:pl] senza [Steifigkeit:sg] sufficiente, il libro consiglia di "
+            "assumere un [Schub:sg] locale o di calcolare con una larghezza di circa b/2: lì "
+            "[Boden:il] può rompersi su entrambi i lati contemporaneamente ({stelle})."),
+    "Breite und Länge zählen": "Contano larghezza e lunghezza",
+    (
+        "Die Kombination gilt für Grundbruch, Gleiten und Kippen zugleich. Fürs Kippen gehört sie "
+        "nach Typ 1 gebildet ({stelle}): mit Werten nach Typ 2, etwa N mit 1.35·G, wäre die "
+        "haltende Normalkraft zu gross."):
+        (
+            "La combinazione vale insieme per [Grundbruch:il], [Gleiten:il] e il ribaltamento. Per"
+            " il ribaltamento va formata secondo il tipo 1 ({stelle}): con valori secondo il tipo "
+            "2, per esempio N con 1.35·G, [Normalkraft:il] stabilizzante sarebbe troppo grande."),
+    (
+        "Die Last steht ausmittig: gerechnet wird auf der wirksamen Fläche, auf der sie mittig "
+        "steht ({stelle})."):
+        (
+            "[Last:Il] è eccentrico: si calcola sulla superficie efficace su cui è centrato "
+            "({stelle})."),
+    (
+        "Die Resultierende liegt ausserhalb der Sohle: es bleibt keine wirksame Fläche – kein "
+        "Widerstand."):
+        (
+            "La risultante cade fuori [Fundamentsohle:dal]: non resta alcuna superficie efficace –"
+            " [Widerstand:nessun]."),
+    (
+        "Einflussfaktor des Streifens: die Eckformel, wenn die Länge a gegen unendlich geht – je "
+        "Seite des Punktes zwei Rechtecke, nach beiden Richtungen längs"):
+        (
+            "Fattore d’influenza [Fundament:del] nastriforme: la formula [Ecke:del] quando la "
+            "lunghezza a tende all’infinito – da ogni lato del punto due rettangoli, in lungo "
+            "nelle due direzioni"),
+    "Jede Kombination steht ausmittig: ihr Formfaktor folgt bei ihr, aus b' und L'.":
+        "Ogni combinazione è eccentrica: il suo fattore di forma segue con essa, da b' e L'.",
+    "Jede Kombination steht ausmittig: ihre Formfaktoren folgen bei ihr, aus b' und L'.":
+        "Ogni combinazione è eccentrica: i suoi fattori di forma seguono con essa, da b' e L'.",
+    (
+        "Kippen ist ein Grenzzustand Typ 1: die Last muss so nahe bei der Mitte der Sohle stehen, "
+        "dass die Fuge höchstens bis zur Achse des Fundaments klafft. Ihre Ausmitte ist darum "
+        "höchstens die Grenzausmitte, die doppelte Kernweite."):
+        (
+            "Il ribaltamento è uno stato limite di tipo 1: [Last:il] deve agire così vicino al "
+            "centro [Fundamentsohle:del] che il giunto si apre al massimo fino [Achse:al] "
+            "[Fundament:del]. La sua [Ausmitte:sg] è quindi al massimo [Ausmitte:il] limite, il "
+            "doppio del raggio [Querschnittskern:del]."),
+    "Kippen – {k.name}": "Ribaltamento – {k.name}",
+    "L − 2·|e_L| ist kürzer als b − 2·|e_b|: die kürzere Seite gilt als Breite b'.":
+        "L − 2·|e_L| è più corto di b − 2·|e_b|: il lato più corto vale come larghezza b'.",
+    "Moment um die Längsachse, es schiebt die Last quer":
+        "[Moment:Sg] attorno [Achse:al] longitudinale; sposta [Last:il] trasversalmente",
+    "Moment um die Querachse, es schiebt die Last längs":
+        "[Moment:Sg] attorno [Achse:al] trasversale; sposta [Last:il] longitudinalmente",
+    "Ohne Moment steht die Last mittig → kein Nachweis.":
+        "Senza [Moment:sg] [Last:il] è centrato → [Nachweis:nessun].",
+    "Reibungswinkel des Gleitkörpers": "[Reibungswinkel:Sg] [Gleitkörper:del]",
+    "Reibungswinkel des Gleitkörpers, ohne den Teil des örtlichen Abscherens":
+        "[Reibungswinkel:Sg] [Gleitkörper:del], senza la riduzione per il [Schub:sg] locale",
+    "Schlaffer Streifen: gerechnet wird unter der Mitte, wo die Setzungsmulde am tiefsten ist.":
+        (
+            "[Fundament:Sg] nastriforme flessibile: si calcola sotto il centro, dove il bacino di "
+            "[Setzung:sg] è più profondo."),
+    "So lang, dass die Enden nicht zählen: L geht gegen unendlich":
+        "Così lunga che le estremità non contano: L tende all’infinito",
+    (
+        "Starrer Streifen: gerechnet wird im kennzeichnenden Punkt K, 0.13 B vom Rand, wie am "
+        "Rechteck, dessen Länge gegen unendlich geht."):
+        (
+            "[Fundament:Sg] nastriforme rigida: si calcola nel punto caratteristico K, a 0.13 B "
+            "[Rand:dal], come per un rettangolo la cui lunghezza tende all’infinito."),
+    "Streifen, je Meter": "[Fundament:Sg] nastriforme, per metro",
+    "Streifen: L geht gegen unendlich und b/L gegen null – der Formfaktor ist null.":
+        (
+            "[Fundament:Sg] nastriforme: L tende all’infinito e b/L a zero – il fattore di forma è"
+            " nullo."),
+    "Streifen: L geht gegen unendlich und b/L gegen null – die Formfaktoren sind 1.":
+        (
+            "[Fundament:Sg] nastriforme: L tende all’infinito e b/L a zero – i fattori di forma "
+            "valgono 1."),
+    (
+        "T_Ed > s_u · b: die Last ist zu stark geneigt, der Lastneigungsfaktor ist nicht bestimmt "
+        "– kein Grundbruchwiderstand."):
+        (
+            "T_Ed > s_u · b: [Last:il] è troppo inclinato, il fattore d’inclinazione [Last:del] "
+            "non è definito – [Widerstand:nessun] [Grundbruch:al]."),
+    "Wirksame Länge": "Lunghezza efficace",
+    (
+        "Örtliches Abscheren: die Formel rechnet mit φ_eff und c_eff aus 2/3 von φ'_k und c'_k "
+        "({stelle})."):
+        (
+            "[Schub:Sg] locale: la formula usa φ_eff e c_eff ricavati da 2/3 di φ'_k e c'_k "
+            "({stelle})."),
+    "Streifen|fundament": "[Fundament:Sg] nastriforme",
+    (
+        "Den Gleitkörper misst der ganze Reibungswinkel: so ist er grösser, und das Grundwasser "
+        "reicht eher in ihn hinein – auf der sicheren Seite (nach Vorgabe, nicht nachgeschlagen)."):
+        (
+            "[Gleitkörper:Il] è dimensionata con [Reibungswinkel:il] intero: così è più grande, e "
+            "[Grundwasser:il] vi arriva prima – a favore di sicurezza (per impostazione, non "
+            "verificato [Norm:nel])."),
+    (
+        "Steht die Last ausmittig, gilt im Tiefenfaktor und für den Gleitkörper weiter das ganze "
+        "b: das Buch sagt nicht, welches. Mit b ist der Tiefenfaktor kleiner und der Gleitkörper "
+        "grösser, so dass das Grundwasser eher in ihn reicht – beides auf der sicheren Seite (nach"
+        " Vorgabe, nicht nachgeschlagen)."):
+        (
+            "Se [Last:il] è eccentrico, nel fattore di profondità e per [Gleitkörper:il] vale "
+            "ancora l’intero b: il libro non dice quale. Con b il fattore di profondità è più "
+            "piccolo e [Gleitkörper:il] più grande, così che [Grundwasser:il] vi arriva prima – "
+            "entrambi a favore di sicurezza (per impostazione, non verificato [Norm:nel])."),
+    (
+        "Steht die Last ausmittig, gilt im Tiefenfaktor weiter das ganze b: das Buch sagt nicht, "
+        "welches. Mit b ist er kleiner – auf der sicheren Seite (nach Vorgabe, nicht "
+        "nachgeschlagen)."):
+        (
+            "Se [Last:il] è eccentrico, nel fattore di profondità vale ancora l’intero b: il libro"
+            " non dice quale. Con b è più piccolo – a favore di sicurezza (per impostazione, non "
+            "verificato [Norm:nel])."),
+    "Ausmitte der Last an der Sohle": "[Ausmitte:Sg] [Last:del] [Fundamentsohle:sul]",
 }

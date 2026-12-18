@@ -1,5 +1,5 @@
 ---
-erzeugt: 2a580f390abe
+erzeugt: 9e77bc00e249
 art: modul
 tags: [modul]
 ---
@@ -113,6 +113,30 @@ Balkensysteme analytisch
 ([[opencivil.projekt.balkensystem_analytisch#BalkensystemAnalytischEintrag|BalkensystemAnalytischEintrag]]).
 Einer alten Datei fehlt sie, und sie ist dann leer; was es gab, bleibt,
 wie es ist.
+
+### streifen_und_momente
+
+```python
+def streifen_und_momente(roh: Any) -> Tuple[Any, List[str]]
+```
+
+Der Uebergang 4 → 5 (2026-12-18): Grundbruch und Setzung kennen den
+Streifen (`form`), der Grundbruch das oertliche Abscheren
+(`abscheren`) und je Kombination die Momente `M_b` und `M_L`, aus
+denen er b' und L' und das Kippen rechnet. Eine alte Datei bekommt, was
+rechnet wie bisher – das Rechteck, das allgemeine Abscheren und Momente
+0 –, ausdruecklich, damit eine spaetere Vorgabe nichts daran aendert.
+Fuer alle Grundbrueche der Datei ein Satz: b und L gelten, wie sie
+dastehen, auch wo dort b' und L' von Hand stehen, wie es die Hilfe bis
+dahin riet.
+
+### _grundbruch_mit_momenten
+
+```python
+def _grundbruch_mit_momenten(eintrag: Mapping[str, Any], namen: List[str]) -> Dict[str, Any]
+```
+
+Ein Grundbruch als Rechteck, allgemein abgeschert, jede Kombination ohne Moment.
 
 ### angegebene_datenfassung
 

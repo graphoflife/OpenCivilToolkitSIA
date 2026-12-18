@@ -6,7 +6,8 @@
  *     Setzung    Bezeichnung und Beschreibung
  *     Eingaben   je eine Kachel mit Sinnbild und dem Wichtigsten
  *                (Benutzer, 2026-11-25), ein Klick öffnet ihr Fenster:
- *                Fundament, Pressung in der Sohle, die Schichten von der
+ *                Fundament -- Rechteck oder, seit 2026-12-18, Streifen --,
+ *                Pressung in der Sohle, die Schichten von der
  *                Sohle an nach unten -- Dicke und Boden, ein Material
  *                mit seinen M_E-Werten (seit 2026-12-18) --, Nachweis
  *
@@ -29,12 +30,13 @@ import {
   gruppenkapitel, kapitelFenster, kapitelPanel, standOhne, zeilenstand,
 } from './kapitel.js';
 import { t } from './sprache.js';
-import { eintragAendern, feldangabe, katalog } from './zustand.js';
+import { eintragAendern, feldangabe, katalog, stellungWort } from './zustand.js';
 
 const HILFE = {
   fundament: {
     zeilen: [
       ['B, L', t('die Seiten der Lastfläche')],
+      [t('Streifen', {}, 'fundament'), t('so lang, dass die Enden nicht zählen: ohne L, der Einflussfaktor der Eckformel mit a → ∞ (Kap. 3.5)')],
       [t('starr'), t('gerechnet im Punkt K, 0.13 L und 0.13 B von einer Ecke (Bild 8.15): die '
         + 'mittlere Setzung')],
       [t('schlaff'), t('gerechnet unter der Mitte: die grösste Setzung (Kap. 8.10)')],
@@ -125,9 +127,16 @@ function kapitel(s) {
   const aendern = (veraenderer) => eintragAendern(s.kennung, veraenderer);
   const vorgaben = eingabegruppen('setzung', s, aendern);
   const steifigkeit = katalog('setzung', 'steifigkeiten');
+  const formen = katalog('setzung', 'formen');
   const kacheln = [
     gruppenkapitel(vorgaben, 'Fundament', {
       zeichen: 'fundament', werte: ['B', 'L'], hilfe: HILFE.fundament,
+      wort: s.form === 'streifen' ? stellungWort(formen, s.form) : '',
+      vor: [feld(t('Form'), wahlSchalter({
+        werte: formen, gewaehlt: s.form,
+        setzen: (w) => aendern((x) => { x.form = w; }),
+        titel: t('Rechteck L × B, oder ein Streifen ohne Länge'),
+      }), '')],
       nach: [feld(t('Steifigkeit'), wahlSchalter({
         werte: steifigkeit.map((x) => ({
           wert: x.wert, beschriftung: STEIFIGKEIT[x.wert] ?? x.wert, titel: x.beschriftung, zeichen: x.zeichen,

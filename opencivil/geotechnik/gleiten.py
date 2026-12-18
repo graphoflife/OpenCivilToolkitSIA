@@ -6,9 +6,13 @@ Der Nachweis :class:`Gleiten`: je Einwirkungskombination der
 Gleitwiderstand in der Sohle nach SIA 267:2013, 8.5.2.2 -- drainiert
 T_Rd = N_Ed · tan delta_d / gamma_R, Gl. (31), mit
 delta_k = min(k_delta · phi_k; 35°) nach 8.4.1.1 und
-tan delta_d = tan delta_k / gamma_phi; undrainiert T_Rd = b · L · s_u,d / gamma_R,
-Gl. (32). Das Fundament und seine Bemessungswerte
-stehen in :mod:`~opencivil.geotechnik.fundament`.
+tan delta_d = tan delta_k / gamma_phi; undrainiert T_Rd = A' · s_u,d / gamma_R,
+Gl. (32), mit der Fläche A', auf der die Last mittig steht: b · L, am
+Streifen b je Meter, ausmittig b' · L'
+(:meth:`~opencivil.geotechnik.fundament.Fundamentnachweis.wirksame_sohle`).
+Das Fundament und seine Bemessungswerte stehen in
+:mod:`~opencivil.geotechnik.fundament`. Mit phi'_k auch beim örtlichen
+Abscheren: es betrifft den Grundbruch, nicht die Fuge.
 
 EINHEITEN:
 Alles in SI-Basis; die Winkel als Groessen in Grad.
@@ -17,15 +21,16 @@ Alles in SI-Basis; die Winkel als Groessen in Grad.
 from __future__ import annotations
 
 import math
-from typing import Optional
 
 from opencivil.core.berechnung import Ausfuehrung, Eingaben
 from opencivil.core.einheiten import GRAD, Groesse
-from opencivil.core.nachweis import Fallausgang
+from opencivil.core.nachweis import VERFEHLT, Fallausgang
 from opencivil.core.protokoll import Protokoll, Zwischenwerte
 from opencivil.core.sprache import T
 from opencivil.core.wert import Wert
-from opencivil.geotechnik.fundament import Fundamentnachweis, Kombination
+from opencivil.geotechnik.fundament import (
+    OHNE_FLAECHE, Fundamentnachweis, Kombination, Sohle,
+)
 from opencivil.geotechnik.verhalten import Verhalten
 
 #: Wie gross der Sohlreibungswinkel delta_k höchstens ist, in Grad -- SIA 267:2013, 8.4.1.1.
@@ -44,7 +49,7 @@ class Gleiten(Fundamentnachweis):
     FELD = "gleiten"
     BODEN = {Verhalten.DRAINIERT: ("phi_k", "gamma_phi", "delta_faktor", "c_eff"),
              Verhalten.UNDRAINIERT: ("s_u_d",)}
-    MASSE = ("b", "L")
+    MASSE = ("b", "L", "gamma_R")
 
     def pruefe(self, e: Eingaben, p: Protokoll) -> Ausfuehrung:
         p.titel(T("Gleiten"))
@@ -59,9 +64,17 @@ class Gleiten(Fundamentnachweis):
         def ein_teil(k: Kombination) -> Fallausgang:
             zw = Zwischenwerte(f"{self.id}.{k.kennung}")
             p.titel(T("Gleiten – {k.name}", k=k), ebene=3)
-            N = zw.kraft("N_Ed", "N_{Ed}", k.N_Ed.si, T("Einwirkung normal zur Sohle"))
-            T_Ed = zw.kraft("T_Ed", "T_{Ed}", k.T_Ed.si, T("Einwirkung"))
-            T_Rd = self._widerstand(e, p, zw, N, delta)
+            N = zw.wert("N_Ed", "N_{Ed}", k.N_Ed, 1, T("Einwirkung normal zur Sohle"))
+            T_Ed = zw.wert("T_Ed", "T_{Ed}", k.T_Ed, 1, T("Einwirkung"))
+            if delta is None:
+                # Undrainiert trägt die Fläche, auf der die Last mittig steht (32).
+                sohle = self.wirksame_sohle(e, p, zw, k, N)
+                if not sohle.traegt:
+                    p.text(OHNE_FLAECHE)
+                    return Fallausgang(ausgang=VERFEHLT, begruendung=OHNE_FLAECHE)
+                T_Rd = self._undrainiert(e, p, zw, sohle)
+            else:
+                T_Rd = self._drainiert(e, p, zw, N, delta)
             v, satz = self.vergleichen(p, k, T_Ed, T_Rd, ("T_Ed", "T_Rd"))
             return Fallausgang(ausgang=v, begruendung=satz)
 
@@ -89,18 +102,17 @@ class Gleiten(Fundamentnachweis):
                      "nur zu, wo sicher ist, dass sie dauerhaft bleibt."))
         return delta_d
 
-    def _widerstand(self, e: Eingaben, p: Protokoll, zw: Zwischenwerte, N: Wert,
-                    delta: Optional[Wert]) -> Wert:
-        """
-        Drainiert die Reibung unter N, undrainiert die Scherfestigkeit auf der
-        Sohlfläche -- je durch γ_R geteilt, wie (31) und (32) es schreiben.
-        """
-        if delta is None:
-            b, L, s_u = e["b"], e["L"], e["s_u_d"]
-            return self.geteilt(p, zw, "T_Rd", b.groesse.si * L.groesse.si * s_u.groesse.si,
-                                r"@b \cdot @L \cdot @s_u", {"b": b, "L": L, "s_u": s_u},
-                                e["gamma_R"], titel=T("Gleitwiderstand, undrainiert"),
-                                referenz="SIA 267:2013, 8.5.2.2, (32)", name="Gleitwiderstand")
+    def _undrainiert(self, e: Eingaben, p: Protokoll, zw: Zwischenwerte, sohle: Sohle) -> Wert:
+        """Die Scherfestigkeit auf der Fläche A', durch γ_R geteilt, wie (32) es schreibt."""
+        s_u = e["s_u_d"]
+        return self.geteilt(p, zw, "T_Rd", sohle.flaeche * s_u.groesse.si,
+                            rf"{sohle.vorlage} \cdot @s_u", {**sohle.masse, "s_u": s_u},
+                            e["gamma_R"], titel=T("Gleitwiderstand, undrainiert"),
+                            referenz="SIA 267:2013, 8.5.2.2, (32)", name="Gleitwiderstand")
+
+    def _drainiert(self, e: Eingaben, p: Protokoll, zw: Zwischenwerte, N: Wert,
+                   delta: Wert) -> Wert:
+        """Die Reibung unter N, durch γ_R geteilt, wie (31) es schreibt."""
         return self.geteilt(p, zw, "T_Rd", N.groesse.si * math.tan(delta.groesse.si),
                             r"@N \cdot \tan @delta", {"N": N, "delta": delta}, e["gamma_R"],
                             titel=T("Gleitwiderstand"), referenz="SIA 267:2013, 8.5.2.2, (31)",

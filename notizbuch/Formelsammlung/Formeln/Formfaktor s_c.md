@@ -1,5 +1,5 @@
 ---
-erzeugt: 9bdc1cd26b46
+erzeugt: e6b4fe0c11b0
 art: formel
 tags: [formel]
 normstelle: ["Kap. 9.2.12", "Kap. 9.2.17"]
@@ -48,8 +48,8 @@ $$
 
 ## Im Code
 
-- [[opencivil.geotechnik.grundbruch#Grundbruch|Grundbruch._drainiert]]
-- [[opencivil.geotechnik.grundbruch#Grundbruch|Grundbruch._undrainiert]]
+- [[opencivil.geotechnik.grundbruch#Grundbruch._formfaktor_undrainiert|Grundbruch._formfaktor_undrainiert]]
+- [[opencivil.geotechnik.grundbruch#Grundbruch._formfaktoren|Grundbruch._formfaktoren]]
 
 ## Themen
 
@@ -66,3 +66,6 @@ $b/L$; für den Streifen ($b/L \to 0$) ist er 1.
 
 In der [[Tragfähigkeitsformel undrainiert|undrainierten Formel]] steht er als
 Summand in der Klammer: $0.2\,b/L$, also 0.2 beim Quadrat.
+
+Steht die Last ausmittig, gilt statt $b/L$ das Verhältnis der wirksamen
+Fläche, $b'/L'$ (Kap. 9.2.11): auf ihr steht die Last mittig.

@@ -5,7 +5,10 @@ Die Faktoren gegen die Tabellen des Kapitels 9.2, das der Benutzer geliefert
 hat (9.2.8, 9.2.11, 9.2.13, 9.2.14, 9.2.16, 9.2.17, 9.2.18), und gegen seine
 eigene Tabelle der Faktoren; dazu die Lagen des Grundwassers, die
 undrainierte Formel, das Gleiten, die Pruefungen der Eingabe und was die
-Oberflaeche davon zu sehen bekommt.
+Oberflaeche davon zu sehen bekommt. Seit 2026-12-18 der Streifen, das
+oertliche Abscheren, die Ausmitte mit b' und L' und das Kippen -- gegen das
+Beispiel 17.14 des Buches und die Tabelle «Statischer_Grundbruch.xlsx» des
+Benutzers.
 """
 
 import copy
@@ -14,6 +17,7 @@ import unittest
 from types import SimpleNamespace
 
 from opencivil.bericht.zusammenfassung import angaben, nachweistabelle, zusammenfassen
+from opencivil.core.nachweis import Stand
 from opencivil.core.protokoll import HinweisArt, HinweisBlock
 from opencivil.geotechnik.grundbruch import gleitkoerper
 from opencivil.projekt import GrundbruchEintrag, Projekt, ProjektFehler
@@ -50,8 +54,9 @@ def rechnen(kombinationen=(("K", 1000.0, 0.0),), **felder):
     p = probe()
     g = grundbruch(p, "F", **{"gamma_phi": 1.0, "gamma_c": 1.0, "gamma_cu": 1.0, "gamma_R": 1.0,
                               **felder})
-    for name, N, T in kombinationen:
-        g.kombination(name, N_Ed=N, T_Ed=T)
+    # Je Kombination Name, N und T -- dazu, wo sie ausmittig steht, M_b und M_L.
+    for name, N, T, *momente in kombinationen:
+        g.kombination(name, N_Ed=N, T_Ed=T, **dict(zip(("M_b", "M_L"), momente)))
     aufbau = p.aufbauen()
     loesung = aufbau.werk.loese(*aufbau.alle_nachweisziele())
     return aufbau, loesung, loesung.befunde[aufbau.feld("grundbruch")["g1"].id]
@@ -65,6 +70,12 @@ def zahlen(spalte):
 def faktoren(**felder):
     """Je Spalte der Formel ihre Faktoren als Zahlen."""
     return {kurz: zahlen(s) for kurz, s in rechnen(**felder)[2].spalten.items()}
+
+
+def urteile(aufbau, loesung, feld):
+    """Die Urteile des Nachweises ``feld`` des Grundbruchs g1, in der Folge der Kombinationen."""
+    raum = aufbau.feld(feld)["g1"].id
+    return [u for u in loesung.urteile if u.raum == raum]
 
 
 def annahmen(loesung):
@@ -710,10 +721,12 @@ class TestZusammenfassung(unittest.TestCase):
         self.assertEqual([z[0].latex for z in tabelle.zeilen][:3], ["N_{c}", "s_{c}", "d_{c}"])
         self.assertIn("A", tabelle.zeilen[3][0].latex)
         bauteil = next(b for b in zusammenfassen(aufbau, loesung).bauteile if b.kennung == "g1")
+        # Ohne Moment steht das Kippen da, aber ohne Nachweis.
         self.assertEqual([(z.nachweis, z.fall) for z in bauteil.zeilen],
                          [("Grundbruch", "A"), ("Grundbruch", "B"),
-                          ("Gleiten", "A"), ("Gleiten", "B")])
-        self.assertEqual(len(nachweistabelle(bauteil).zeilen), 4)
+                          ("Gleiten", "A"), ("Gleiten", "B"),
+                          ("Kippen des Fundaments", "A"), ("Kippen des Fundaments", "B")])
+        self.assertEqual(len(nachweistabelle(bauteil).zeilen), 6)
 
     def test_undrainiert_nur_die_kohaesion(self):
         aufbau, loesung, _ = rechnen(verhalten="undrainiert", s_u=40.0)
@@ -753,6 +766,191 @@ class TestZusammenfassung(unittest.TestCase):
         self.assertIn("phi_eff", zuordnung["werte"])
         faktoren = block(antwort["zusammenfassungen"]["g1"], "uebersicht")
         self.assertEqual(faktoren["titel"], "Tragfähigkeitsfaktoren")
+
+
+# Beispiel 17.14 des Buches: Gabionen auf einem Streifen, φ = 36°, γ = 22 kN/m³,
+# die Auflast γ·t = 22 · 0.5 = 11 kN/m² -- hier als q, mit t = 0, denn das
+# Beispiel rechnet ohne Tiefenfaktoren --, das Grundwasser tief, N = 47.1 kN/m
+# und T = 13.5 kN/m.
+BEISPIEL_17_14 = dict(phi_k=36.0, c_k=0.0, gamma=22.0, t=0.0, t1=20.0, q_Ed=11.0,
+                      form="streifen")
+LAST_17_14 = (("K", 47.1, 13.5),)
+
+
+class TestStreifen(unittest.TestCase):
+    """Der Streifen: je Meter, L geht gegen unendlich (Kap. 9.2.11, Tabelle 9.2.13)."""
+
+    def test_die_formfaktoren_sind_eins(self):
+        for kurz, spalte in faktoren(phi_k=30.0, c_k=5.0, form="streifen").items():
+            with self.subTest(spalte=kurz):
+                self.assertEqual(spalte.s, 1.0)
+
+    def test_ein_sehr_langes_rechteck_geht_gegen_den_streifen(self):
+        # Je Meter dieselbe Last: am Rechteck von 1000 m das Tausendfache.
+        felder = dict(phi_k=30.0, c_k=5.0, b=2.0, t=1.0)
+        streifen = rechnen((("K", 300.0, 30.0),), form="streifen", **felder)[2].ergebnisse[0]
+        rechteck = rechnen((("K", 300.0e3, 30.0e3),), L=1000.0, **felder)[2].ergebnisse[0]
+        self.assertAlmostEqual(rechteck.sigma_f / streifen.sigma_f, 1.0, delta=0.002)
+        self.assertAlmostEqual(rechteck.N_Rd / 1000.0 / streifen.N_Rd, 1.0, delta=0.002)
+
+    def test_beispiel_17_14(self):
+        # Das Buch: σ_f = 310.0 kN/m², mit i_q ≈ 0.46 und i_γ ≈ 0.33 aus der Tabelle 9.2.16
+        # abgelesen; gerechnet sind es 308.96.
+        r = rechnen(LAST_17_14, b=0.68, **BEISPIEL_17_14)[2].ergebnisse[0]
+        self.assertAlmostEqual(r.sigma_f / 1e3, 310.0, delta=1.5)
+
+    def test_beispiel_17_14_oertlich(self):
+        # Örtliches Abscheren: 2/3 · 36° = 24°, N_q = 9.6, N_γ = 6.9 -- σ_f = 65.6 kN/m².
+        _, _, befund = rechnen(LAST_17_14, b=0.68, abscheren="oertlich", **BEISPIEL_17_14)
+        self.assertAlmostEqual(math.degrees(befund.phi_gl), 36.0)
+        self.assertAlmostEqual(befund.spalten["q"].N.groesse.si, 9.6, delta=0.05)
+        self.assertAlmostEqual(befund.spalten["g"].N.groesse.si, 6.9, delta=0.05)
+        self.assertAlmostEqual(befund.ergebnisse[0].sigma_f / 1e3, 65.6, delta=0.05)
+
+    def test_beispiel_17_14_mit_dem_moment(self):
+        # Wie im Buch: b = 1.0 m, die Resultierende 0.16 m neben der Mitte -- b' = 0.68 m,
+        # und dasselbe σ_f wie mit b = 0.68 m: t = 0, und das Grundwasser liegt tief.
+        aufbau, loesung, befund = rechnen((("K", 47.1, 13.5, 0.16 * 47.1),), b=1.0,
+                                          **BEISPIEL_17_14)
+        r = befund.ergebnisse[0]
+        mittig = rechnen(LAST_17_14, b=0.68, **BEISPIEL_17_14)[2].ergebnisse[0]
+        self.assertAlmostEqual(r.sohle.masse["b"].groesse.si, 0.68)
+        self.assertAlmostEqual(r.sigma_f, mittig.sigma_f, places=6)
+        self.assertAlmostEqual(r.N_Rd, mittig.N_Rd, places=6)
+        # Je Meter: N_Rd = σ_f · b' in kN/m.
+        [grundbruch_k] = urteile(aufbau, loesung, "grundbruch")
+        self.assertEqual(grundbruch_k.widerstand.groesse.anzeige.name, "kN/m")
+        # Kippen: e = 0.16 m ≤ b/3 = 0.333 m.
+        [kippen] = urteile(aufbau, loesung, "kippen")
+        self.assertTrue(kippen.erfuellt)
+        self.assertAlmostEqual(kippen.erfuellungsgrad.si, (1.0 / 3.0) / 0.16, places=3)
+
+    def test_ohne_laenge(self):
+        # Am Streifen zählt L nicht, auch wenn es kürzer als b dasteht.
+        aufbau, loesung, befund = rechnen(LAST_17_14, b=0.68, L=0.1, **BEISPIEL_17_14)
+        self.assertTrue(urteile(aufbau, loesung, "grundbruch")[0].erfuellt)
+
+
+class TestTabelleDesBenutzers(unittest.TestCase):
+    """
+    Die Tabelle «Statischer_Grundbruch.xlsx» des Benutzers: φ'_k = 36° mit
+    γ_φ = 1.2, c = 0, γ = 20 kN/m³, b = 0.8 m, L = 1 m, t = 0.5 m, das
+    Grundwasser tief (Lage 3), N = 40 kN und T = 54 kN -- auf die Stelle
+    genau, wie sie rechnet.
+    """
+
+    def test_wie_die_tabelle(self):
+        _, _, befund = rechnen((("K", 40.0, 54.0),), phi_k=36.0, gamma_phi=1.2, c_k=0.0,
+                               gamma=20.0, gamma_g=20.0, b=0.8, L=1.0, t=0.5, t1=20.0)
+        r = befund.ergebnisse[0]
+        for wert, soll in ((befund.spalten["q"].N.groesse.si, 21.0957736919712),
+                           (befund.spalten["g"].N.groesse.si, 21.900651330582573),
+                           (r.sigma_f / 1e3, 1.3144294804389403),
+                           (r.N_Rd / 1e3, 1.0515435843511522)):
+            with self.subTest(soll=soll):
+                self.assertAlmostEqual(wert / soll, 1.0, places=9)
+
+
+class TestOertlichesAbscheren(unittest.TestCase):
+    def test_zwei_drittel_der_kennwerte(self):
+        _, loesung, _ = rechnen(phi_k=36.0, c_k=12.0, abscheren="oertlich")
+        wert = lambda name: loesung.werte[f"grundbruch.g1.{name}"].groesse.si  # noqa: E731
+        self.assertAlmostEqual(math.degrees(wert("phi_stern")), 24.0)
+        self.assertAlmostEqual(wert("c_stern") / 1e3, 8.0)
+        self.assertAlmostEqual(math.degrees(wert("phi_eff")), 24.0)
+
+    def test_undrainiert_gilt_es_nicht(self):
+        allgemein = rechnen(verhalten="undrainiert", s_u=40.0)[2].ergebnisse[0]
+        oertlich = rechnen(verhalten="undrainiert", s_u=40.0, abscheren="oertlich")[2]
+        self.assertEqual(oertlich.ergebnisse[0].sigma_f, allgemein.sigma_f)
+
+    def test_allgemein_sagt_was_das_buch_raet(self):
+        hinweise = [b.text for b in rechnen()[1].protokoll.bloecke
+                    if isinstance(b, HinweisBlock)]
+        self.assertTrue(any("örtliches Abscheren anzunehmen" in h for h in hinweise))
+
+
+class TestAusmitte(unittest.TestCase):
+    """Die wirksame Fläche b' · L' (SIA 267:2013, Figur 4; Kap. 9.2.11)."""
+
+    def test_auf_der_wirksamen_flaeche(self):
+        # e_b = 100/1000 = 0.1 m, e_L = 300/1000 = 0.3 m: b' = 1.8 m, L' = 2.4 m.
+        _, _, befund = rechnen((("K", 1000.0, 0.0, 100.0, 300.0),), phi_k=30.0, b=2.0, L=3.0)
+        r = befund.ergebnisse[0]
+        self.assertAlmostEqual(r.sohle.masse["b"].groesse.si, 1.8)
+        self.assertAlmostEqual(r.sohle.masse["L"].groesse.si, 2.4)
+        self.assertAlmostEqual(r.N_Rd, r.sigma_f * 1.8 * 2.4)
+        # Die Formfaktoren aus b'/L' = 0.75.
+        self.assertAlmostEqual(r.s["q"], 1.0 + 0.75 * math.tan(math.radians(30.0)))
+        self.assertAlmostEqual(r.s["g"], 1.0 - 0.4 * 0.75)
+
+    def test_nur_der_betrag_zaehlt(self):
+        plus = rechnen((("K", 1000.0, 0.0, 100.0, 300.0),), phi_k=30.0, b=2.0, L=3.0)[2]
+        minus = rechnen((("K", 1000.0, 0.0, -100.0, -300.0),), phi_k=30.0, b=2.0, L=3.0)[2]
+        self.assertAlmostEqual(plus.ergebnisse[0].N_Rd, minus.ergebnisse[0].N_Rd)
+
+    def test_die_kuerzere_seite_ist_die_breite(self):
+        # L' = 2.2 − 2 · 0.5 = 1.2 m ist kürzer als b' = 2 m: b' = 1.2 m, L' = 2 m.
+        _, loesung, befund = rechnen((("K", 1000.0, 0.0, 0.0, 500.0),), phi_k=30.0, b=2.0,
+                                     L=2.2)
+        sohle = befund.ergebnisse[0].sohle
+        self.assertTrue(sohle.getauscht)
+        self.assertAlmostEqual(sohle.masse["b"].groesse.si, 1.2)
+        self.assertAlmostEqual(sohle.masse["L"].groesse.si, 2.0)
+        self.assertTrue(any("die kürzere Seite gilt als Breite" in b.text
+                            for b in loesung.protokoll.bloecke if hasattr(b, "text")))
+
+    def test_ausserhalb_der_sohle_kein_widerstand(self):
+        # e_b = 1.2 m liegt ausserhalb der halben Breite: rot, ohne Widerstand.
+        aufbau, loesung, _ = rechnen((("K", 1000.0, 0.0, 1200.0),), phi_k=30.0, b=2.0, L=3.0)
+        [grundbruch_k] = urteile(aufbau, loesung, "grundbruch")
+        self.assertIs(grundbruch_k.stand, Stand.VERFEHLT)
+        self.assertIn("ausserhalb der Sohle", grundbruch_k.begruendung)
+        [kippen] = urteile(aufbau, loesung, "kippen")
+        self.assertFalse(kippen.erfuellt)
+
+    def test_gleiten_undrainiert_auf_der_wirksamen_flaeche(self):
+        # T_Rd = b' · L' · s_u / γ_R = 1.8 · 2.4 · 40 = 172.8 kN.
+        aufbau, loesung, _ = rechnen((("K", 1000.0, 100.0, 100.0, 300.0),),
+                                     verhalten="undrainiert", s_u=40.0, b=2.0, L=3.0)
+        [gleiten] = urteile(aufbau, loesung, "gleiten")
+        self.assertAlmostEqual(gleiten.widerstand.groesse.si / 1e3, 172.8)
+
+    def test_die_annahme_zum_tiefenfaktor(self):
+        _, loesung, _ = rechnen((("K", 1000.0, 0.0, 100.0),), phi_k=30.0, b=2.0, L=3.0)
+        self.assertTrue(any("im Tiefenfaktor" in a for a in annahmen(loesung)))
+        self.assertFalse(any("im Tiefenfaktor" in a for a in annahmen(rechnen()[1])))
+
+
+class TestKippen(unittest.TestCase):
+    """e höchstens die Grenzausmitte (SIA 267:2013, 8.5.3.6, (38) und (39))."""
+
+    def test_streifen_bis_zu_einem_drittel(self):
+        for M, erfuellt in ((30.0, True), (40.0, False)):
+            aufbau, loesung, _ = rechnen((("K", 100.0, 0.0, M),), b=1.0, form="streifen")
+            [kippen] = urteile(aufbau, loesung, "kippen")
+            with self.subTest(M=M):
+                self.assertEqual(kippen.erfuellt, erfuellt)
+                self.assertAlmostEqual(kippen.erfuellungsgrad.si, (1.0 / 3.0) / (M / 100.0),
+                                       places=3)
+
+    def test_rechteck_nach_39(self):
+        # (0.3/2)² + (0.6/3)² = 0.0625 ≤ 1/9: erfüllt; (0.6/2)² + (0.6/3)² = 0.13 > 1/9: nicht.
+        for M_b, erfuellt in ((300.0, True), (600.0, False)):
+            aufbau, loesung, _ = rechnen((("K", 1000.0, 0.0, M_b, 600.0),), b=2.0, L=3.0)
+            [kippen] = urteile(aufbau, loesung, "kippen")
+            with self.subTest(M_b=M_b):
+                self.assertEqual(kippen.erfuellt, erfuellt)
+
+    def test_ohne_moment_kein_nachweis(self):
+        aufbau, loesung, _ = rechnen()
+        [kippen] = urteile(aufbau, loesung, "kippen")
+        self.assertIs(kippen.stand, Stand.OHNE)
+        self.assertIn("kein Nachweis", kippen.begruendung)
+
+    def test_die_kombination_nach_typ_1(self):
+        _, loesung, _ = rechnen((("K", 1000.0, 0.0, 100.0),), b=2.0, L=3.0)
+        self.assertTrue(any("SIA 260:2013, Tabelle 1" in a for a in annahmen(loesung)))
 
 
 if __name__ == "__main__":

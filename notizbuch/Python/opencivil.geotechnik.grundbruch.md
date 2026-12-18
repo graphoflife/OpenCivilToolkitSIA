@@ -1,5 +1,5 @@
 ---
-erzeugt: ce13821ddba5
+erzeugt: d1ba611a546d
 art: modul
 tags: [modul]
 ---
@@ -28,6 +28,35 @@ sigma_f = 5.1 s_u (1 + s_c + d_c - i_c - b_c - g_c) + (gamma t + q)
 
 gamma_R ist der Widerstandsbeiwert nach SIA 267:2013, 8.5.2.1, (29), in
 der Regel 1.0 bis 1.2 – ein Feld, Vorgabe 1.2 (Benutzer, 2026-12-03).
+
+
+## DER STREIFEN ([[opencivil.geotechnik.fundamentform#Fundamentform|Fundamentform]])
+
+L geht gegen unendlich, b/L gegen null – die Formfaktoren sind 1, wie in
+der letzten Spalte der Tabelle 9.2.13, undrainiert ist s_c null. Gerechnet
+wird je Meter: N_Rd = sigma_f · b / gamma_R (Kap. 9.2.11), in den
+Lastneigungsfaktoren b · c · cot phi statt b · L · c · cot phi, N und T in
+kN/m. Wo die Formeln die Fläche brauchen, nehmen sie sie aus der
+[[opencivil.geotechnik.fundament#Sohle|Sohle]].
+
+
+## AUSMITTE (Kap. 9.2.11; [[opencivil.geotechnik.fundament#Fundamentnachweis.wirksame_sohle|wirksame_sohle]])
+
+Steht die Last einer Kombination ausmittig, rechnet sie auf der wirksamen
+Fläche b' · L': die Formfaktoren aus b'/L', das Gleitkörpergewicht mit b',
+die Lastneigung und der Widerstand mit b' · L'. Im Tiefenfaktor und für den
+Gleitkörper gilt weiter das ganze b: das Buch sagt nicht, welches – mit b
+ist der Tiefenfaktor kleiner und der Gleitkörper grösser, beides auf der
+sicheren Seite (nach Vorgabe, nicht nachgeschlagen). Die Formfaktoren der
+ganzen Sohle stehen nur da, wo eine Kombination mittig steht.
+
+
+## ÖRTLICHES ABSCHEREN (Kap. 9.2.7)
+
+Die Formel rechnet mit phi_eff und c_eff aus 2/3 von phi'_k und c'_k
+([[opencivil.geotechnik.fundament|fundament]]). Den Gleitkörper misst weiter der
+ganze Reibungswinkel: er ist so grösser, und das Grundwasser reicht eher in
+ihn hinein – auf der sicheren Seite, nach Vorgabe, nicht nachgeschlagen.
 
 Dazu der Umriss des Gleitkörpers für das Bild ([[opencivil.geotechnik.grundbruch#gleitkoerper|gleitkoerper]]) und
 die Tabelle der Faktoren für die Zusammenfassung ([[opencivil.geotechnik.grundbruch#faktortabelle|faktortabelle]]).
@@ -97,7 +126,7 @@ und in der Rechnung gar nicht.
 
 - `kurz: str` – «c», «q» oder «g» – davor heissen die Platzhalter der Formel: `c_N`.
 - `N: Wert`
-- `s: Wert`
+- `s: Optional[Wert]` – Der Formfaktor der ganzen Sohle – `None`, wo jede Kombination ausmittig steht und ihren eigenen aus b'/L' hat (Dateikopf, «Ausmitte»).
 - `d: Wert`
 - `g: Wert`
 - `b: Wert`
@@ -140,6 +169,8 @@ Was der Grundbruch bei einer Kombination ergibt.
 - `i: Dict[str, Optional[float]] = field(default_factory=dict)` – Die Lastneigungsfaktoren je Spalte – `None`, wo es keinen gibt.
 - `sigma_f: float = 0.0`
 - `N_Rd: float = 0.0`
+- `sohle: Optional[Sohle] = None` – Die Fläche, auf der die Last stand – ausmittig b' · L'.
+- `s: Optional[Dict[str, float]] = None` – Die eigenen Formfaktoren je Spalte, aus b'/L' – `None`, wo die der Sohle gelten.
 
 ### Grundbruchbefund
 
@@ -154,6 +185,7 @@ Was ausser den Erfüllungsgraden bleibt – für die Zusammenfassung und das Bil
 - `spalten: Dict[str, Spalte]` – Je Spalte der Formel (`c`, `q`, `g`) ihre Faktoren; undrainiert nur `c`.
 - `L_gl: Optional[float] = None` – Wie weit der Gleitkörper neben das Fundament reicht, in m – drainiert.
 - `H_gl: Optional[float] = None` – Wie tief er unter die Sohle reicht, in m – drainiert.
+- `phi_gl: Optional[float] = None` – Der Reibungswinkel, mit dem L_gl und H_gl gemessen sind, in rad – drainiert.
 - `grundwasser: str = ''`
 - `ergebnisse: List[Fallergebnis] = field(default_factory=list)`
 
@@ -170,14 +202,72 @@ Lastneigung je Kombination.
 - `THEMA = T('Grundbruch')`
 - `ART = 'GB'`
 - `FELD = 'grundbruch'`
-- `BODEN = {Verhalten.DRAINIERT: ('phi_eff', 'c_eff', 'gamma', 'gamma_auftrieb')…`
-- `MASSE = ('q_Ed', 'b', 'L', 't1', 't', 'alpha', 'beta')`
+- `BODEN = {Verhalten.DRAINIERT: ('phi_k', 'gamma_phi', 'phi_eff', 'c_eff', 'gam…`
+- `MASSE = ('q_Ed', 'b', 'L', 't1', 't', 'alpha', 'beta', 'gamma_R')`
+
+#### Grundbruch._masse_im_ansatz
+
+```python
+@property
+def _masse_im_ansatz(self) -> Tuple[str, str]
+```
+
+Breite und Länge im Ansatz: steht eine Kombination ausmittig, die
+wirksamen b' und L' – ohne Moment sind sie b und L.
+
+#### Grundbruch._widerstand_ansatz
+
+```python
+@property
+def _widerstand_ansatz(self) -> str
+```
+
+N_Rd im Ansatz: am Streifen je Meter, ohne L.
 
 #### Grundbruch.pruefe
 
 ```python
 def pruefe(self, e: Eingaben, p: Protokoll) -> Ausfuehrung
 ```
+
+#### Grundbruch._winkel_des_gleitkoerpers
+
+```python
+def _winkel_des_gleitkoerpers(self, e: Eingaben, p: Protokoll, werte: Zwischenwerte) -> Wert
+```
+
+Der Reibungswinkel, mit dem der Gleitkörper gemessen wird: φ_eff –
+beim örtlichen Abscheren der Bemessungswert des ganzen φ'_k
+(Dateikopf).
+
+#### Grundbruch._ausmittig
+
+```python
+@property
+def _ausmittig(self) -> bool
+```
+
+Ob eine Kombination ausmittig steht.
+
+#### Grundbruch._mittig
+
+```python
+@property
+def _mittig(self) -> bool
+```
+
+Ob die Formfaktoren der ganzen Sohle gebraucht werden: am Streifen
+immer – dort sind sie 1, auch ausmittig –, am Rechteck, wo eine
+Kombination mittig steht.
+
+#### Grundbruch._formfaktoren
+
+```python
+def _formfaktoren(self, p: Protokoll, werte: Zwischenwerte, N_q: Wert, N_c: Wert, phi: Wert, b: Wert, L: Optional[Wert]) -> Tuple[Wert, Wert, Wert]
+```
+
+s_c, s_q und s_γ: am Rechteck aus b/L – ausmittig aus b'/L' –, am
+Streifen 1 (Tabelle 9.2.13, b/L = 0).
 
 #### Grundbruch._grundwasser
 
@@ -195,6 +285,22 @@ def _einbindewinkel(p: Protokoll, werte: Zwischenwerte, t: Wert, b: Wert) -> Wer
 ```
 
 arctan(t/b) in Grad – so steht er in den Tiefenfaktoren.
+
+#### Grundbruch._formfaktor_undrainiert
+
+```python
+def _formfaktor_undrainiert(self, p: Protokoll, werte: Zwischenwerte, b: Wert, L: Optional[Wert]) -> Wert
+```
+
+s_c undrainiert: 0.2 · b/L – ausmittig b'/L' –, am Streifen null.
+
+### _ohne_flaeche
+
+```python
+def _ohne_flaeche(p: Protokoll, erg: Fallergebnis) -> Fallergebnis
+```
+
+Die Resultierende liegt ausserhalb der Sohle: keine Fläche, kein Widerstand – rot.
 
 ### gleitkoerper
 
@@ -229,8 +335,9 @@ def faktortabelle(befund: Grundbruchbefund) -> TabellenBlock
 
 Die Faktoren der Tragfähigkeitsformel in drei Spalten – Kohäsion,
 seitliche Auflast, Gewicht des Gleitkörpers –, wie der Benutzer sie
-tabelliert. Die Lastneigung je Kombination eine Zeile; undrainiert nur
-die Spalte der Kohäsion.
+tabelliert. Die Lastneigung je Kombination eine Zeile, die Form ebenso,
+wo eine Kombination ausmittig steht; undrainiert nur die Spalte der
+Kohäsion.
 
 
 ## Konstanten
@@ -239,11 +346,14 @@ die Spalte der Kohäsion.
 - `KAP_GRUNDWASSER = 'Kap. 9.2.8'` – Die Abschnitte des Buches, an den Formeln als Referenz.
 - `KAP_FORMEL = 'Kap. 9.2.10'`
 - `KAP_FORM = 'Kap. 9.2.12'`
+- `KAP_FORM_STREIFEN = 'Kap. 9.2.12, Tabelle 9.2.13'`
+- `KAP_WIDERSTAND = 'Kap. 9.2.11; SIA 267:2013, 8.5.2.1, (29); 8.5.3.5'`
 - `KAP_TIEFE = 'Kap. 9.2.13'`
 - `KAP_LAST = 'Kap. 9.2.14'`
 - `KAP_GELAENDE = 'Kap. 9.2.15'`
 - `KAP_SOHLE = 'Kap. 9.2.16'`
 - `KAP_UNDRAINIERT = 'Kap. 9.2.17'`
+- `HINWEIS_ABSCHEREN = T('Allgemeines Abscheren. Unter Einzel- und Streifenfundamenten, schl…` – Was das Buch für Einzel- und Streifenfundamente rät, wo allgemeines Abscheren gewählt ist – in eigenen Worten (Kap. 9.2.7); in der Herleitung und in der Maske.
 - `SPALTEN = (('c', T('Kohäsion')), ('q', T('Seitliche Auflast')), ('g', T('Gewich…` – Die Spalten der Tragfähigkeitsformel, wie die Zusammenfassung sie zeigt.
 - `IN_GRAD = {'theta': GRAD, 'alpha': GRAD}` – Die Winkel, die als Zahl in Grad in einen Faktor eingehen (Dateikopf, «Winkel»).
 
@@ -255,6 +365,7 @@ die Spalte der Kohäsion.
 - [[opencivil.core.nachweis]]
 - [[opencivil.core.protokoll]]
 - [[opencivil.core.sprache]]
+- [[opencivil.core.sprache.normstelle]]
 - [[opencivil.core.wert]]
 - [[opencivil.geotechnik.fundament]]
 - [[opencivil.geotechnik.tragfaehigkeit]]
@@ -265,6 +376,7 @@ die Spalte der Kohäsion.
 - [[opencivil.bericht.zusammenfassung]]
 - [[opencivil.projekt.aufbau.grundbruch]]
 - [[opencivil.web.grundbruchdaten]]
+- [[opencivil.web.katalogdaten]]
 
 ## Formeln aus diesem Modul
 
@@ -272,10 +384,10 @@ die Spalte der Kohäsion.
 - [[Bruchspannung in der Sohle]] · `Grundbruch._drainierter_fall`
 - [[Bruchspannung in der Sohle]] · `Grundbruch._undrainierter_fall`
 - [[Erweiterte Tragfähigkeitsformel]] · `Grundbruch._drainiert`
-- [[Formfaktor s_c]] · `Grundbruch._drainiert`
-- [[Formfaktor s_c]] · `Grundbruch._undrainiert`
-- [[Formfaktor s_q]] · `Grundbruch._drainiert`
-- [[Formfaktor s_γ]] · `Grundbruch._drainiert`
+- [[Formfaktor s_c]] · `Grundbruch._formfaktor_undrainiert`
+- [[Formfaktor s_c]] · `Grundbruch._formfaktoren`
+- [[Formfaktor s_q]] · `Grundbruch._formfaktoren`
+- [[Formfaktor s_γ]] · `Grundbruch._formfaktoren`
 - [[Geländeneigungsfaktor g_c]] · `Grundbruch._drainiert`
 - [[Geländeneigungsfaktor g_c]] · `Grundbruch._undrainiert`
 - [[Geländeneigungsfaktor g_q]] · `Grundbruch._drainiert`
@@ -285,6 +397,7 @@ die Spalte der Kohäsion.
 - [[Lastneigungsfaktor i_γ]] · `Grundbruch._drainierter_fall`
 - [[Neigung der Last]] · `Grundbruch._drainierter_fall`
 - [[Raumlast im Gleitkörper]] · `Grundbruch._grundwasser`
+- [[Reibungswinkel des Gleitkörpers]] · `Grundbruch._winkel_des_gleitkoerpers`
 - [[Reichweite des Gleitkörpers]] · `Grundbruch._drainiert`
 - [[Sohlneigungsfaktor b_c]] · `Grundbruch._drainiert`
 - [[Sohlneigungsfaktor b_c]] · `Grundbruch._undrainiert`
