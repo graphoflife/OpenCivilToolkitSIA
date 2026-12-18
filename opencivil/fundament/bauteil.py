@@ -240,7 +240,7 @@ def _bewehrung(oben: bool, streifen: bool) -> List[Feld]:
                       beschriftung=T("Teilung y"), schritt=10)]
     felder = [Feld("c_u", "c_u", MM, T("Überdeckung unten"), 0, beschriftung=T("Überdeckung unten"),
                    schritt=5),
-              Feld("c_s", "c_s", MM, T("Überdeckung am Rand, vor den Stabenden"), 0,
+              Feld("c_R", "c_R", MM, T("Überdeckung am Rand, vor den Stabenden"), 0,
                    beschriftung=T("Überdeckung seitlich"), schritt=5),
               *unten]
     if oben:
@@ -333,7 +333,7 @@ class Bewehrung:
     s: Dict[Richtung, float]
     zuunterst: Richtung
     c_u: float
-    c_s: float
+    c_R: float
     oben: bool = False
     phi_o: float = 0.0
     s_o: float = 0.0
@@ -584,7 +584,7 @@ class Betonfundament(Rechenobjekt):
         return Bewehrung(
             phi={Richtung.X: zahl("phi_x"), Richtung.Y: zahl("phi_y")},
             s={Richtung.X: zahl("s_x"), Richtung.Y: zahl("s_y")},
-            zuunterst=self.zuunterst, c_u=zahl("c_u"), c_s=zahl("c_s"), oben=self.oben,
+            zuunterst=self.zuunterst, c_u=zahl("c_u"), c_R=zahl("c_R"), oben=self.oben,
             phi_o=zahl("phi_o"), s_o=zahl("s_o"), c_o=zahl("c_o"))
 
     def rechnen_und_schreiben(self, e: Eingaben, p: Protokoll) -> Fundamentbefund:

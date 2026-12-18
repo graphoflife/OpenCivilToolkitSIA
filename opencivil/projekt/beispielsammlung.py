@@ -369,6 +369,27 @@ SAMMLUNG: Dict[str, Tuple[Beispiel, ...]] = {
         Beispiel(T("Damm"), PRUEF, (
             T("Ein schlaffer Damm 6 × 40 m auf Auffüllung, Seeton und Ton, mit Wiederbelastung."))),
     ),
+    "einzelfundamente": (
+        Beispiel(T("Einzelfundament mit Moment"), PRUEF, (
+            T("Ein Fundament 2.6 × 2.2 m unter einer Stütze 400 × 400 mm, 1.2 m tief im siltigen "
+              "Kies über steifem Lehm, oben und unten bewehrt, die Stäbe am Rand aufgebogen. Im "
+              "Wind klafft die Fuge am Rand der Sohle. Grundbruch und Setzung rechnen mit, ans "
+              "Fundament gebunden. Erfüllt.")), name=T("Stütze mit Moment")),
+        Beispiel(T("Vertiefung in der Bodenplatte"), PRUEF, (
+            T("Eine runde Stütze ⌀400 in einer Bodenplatte von 0.3 m, darunter eine Vertiefung "
+              "2.2 × 2.2 m, 0.7 m dick, mit schrägen Seiten. Durch die Platte geht, was die "
+              "Pressung ausserhalb der Vertiefung trägt. Erfüllt.")), name=T("Stütze in der Bodenplatte")),
+    ),
+    "streifenfundamente": (
+        Beispiel(T("Streifen unter einer Aussenwand"), PRUEF, (
+            T("Ein Streifen 1.2 m breit unter einer Aussenwand von 300 mm, die Bodenplatte nur "
+              "innen, die Sohle 1.0 m tief im steifen Lehm, mit Moment und Querkraft aus der Wand. "
+              "Erfüllt.")), name=T("Aussenwand")),
+        Beispiel(T("Breiter Streifen mit Haken"), PRUEF, (
+            T("Ein Streifen 3.0 m breit und nur 0.35 m dick unter einer Wand von 250 mm, auf "
+              "steifem Lehm. So weit hinaus bleibt den Stäben gerade Länge, und sie enden mit "
+              "Haken. Erfüllt.")), name=T("Innenwand")),
+    ),
     "pfaehle": (
         Beispiel(T("Bohrpfahl"), START, (
             T("Ein Bohrpfahl ⌀900, 12 m lang, durch eine Auffüllung, die nicht trägt, und Kies bis "

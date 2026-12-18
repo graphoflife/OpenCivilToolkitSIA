@@ -85,7 +85,7 @@ class OertlichePressung(Fundamentnachweis):
         sigma = w.spannung("sigma_c", r"\sigma_c", fall.N / fl.A_c0, stellen=1)
         p.formel(sigma, r"\frac{@N}{@A}", {"N": N, "A": A_c0}, titel=T("Pressung unter der Stütze"),
                  name="Pressung unter der Stütze")
-        grenze = w.spannung("f_cd_kc", r"k_c \cdot f_{cd}", fl.k_c * e.g("f_cd").si, stellen=1)
+        grenze = w.spannung("sigma_cRd", r"\sigma_{c,Rd}", fl.k_c * e.g("f_cd").si, stellen=1)
         p.formel(grenze, r"@k_c \cdot @f_cd", {"k_c": k_c, "f_cd": e["f_cd"]},
                  titel=T("Erhöhte Druckfestigkeit"), referenz=oertliche_pressung.REFERENZ,
                  name="Erhöhte Druckfestigkeit")
@@ -298,11 +298,11 @@ class Verankerung(Fundamentnachweis):
                  {"c": c, "d_v": d_v, "B": e[f"B_{k}"]},
                  titel=T("Beginn der Verankerung, von der Achse"), referenz=REFERENZ_ANKER,
                  name="Beginn der Verankerung")
-        gerade_si = g.B(r) / 2.0 - bew.c_s - anfang_si
+        gerade_si = g.B(r) / 2.0 - bew.c_R - anfang_si
         if gerade_si > 0.0:
             gerade = w.laenge("l_g", "l_{g}", gerade_si, stellen=0)
-            p.formel(gerade, r"\frac{@B}{2} - @c_s - @x_A",
-                     {"B": e[f"B_{k}"], "c_s": e["c_s"], "x_A": anfang},
+            p.formel(gerade, r"\frac{@B}{2} - @c_R - @x_A",
+                     {"B": e[f"B_{k}"], "c_R": e["c_R"], "x_A": anfang},
                      titel=T("Gerade Länge bis vor den Rand"), name="Gerade Länge der Verankerung")
         else:
             gerade_si = 0.0
@@ -332,7 +332,7 @@ class Verankerung(Fundamentnachweis):
             c_y = e["c_u"]
         noetig = verankerung.schreiben(
             p, w, durchmesser=phi, sigma_sd=e["f_yd"], f_ck=e["f_ck"], c_s=c_s_licht,
-            c_x=e["c_s"], c_y=c_y, haken=f.endausbildung is Endausbildung.HAKEN)
+            c_x=e["c_R"], c_y=c_y, haken=f.endausbildung is Endausbildung.HAKEN)
         v = Vergleich(noetig, vorhanden)
         v.bedingung(p, T("Vorhandene gegen nötige Verankerungslänge"))
         if vorhanden.groesse.si <= 0.0:

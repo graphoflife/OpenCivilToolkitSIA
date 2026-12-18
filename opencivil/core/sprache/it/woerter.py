@@ -965,6 +965,12 @@ WOERTER: Dict[str, Wort] = {
                    "Lignum Compact (lignum.ch, it.), Suchergebnis («classi di umidità 1 e 2 "
                    "secondo SIA 265»)"),
         unsicher="nur aus Auszügen einer Suche belegt"),
+    "Expositionsklasse": Wort(
+        "classe di esposizione", "classi di esposizione", "f",
+        quelle=(
+                   "https://holcim.ch/sites/switzerland/files/docs/betonnorm_sn-en-206_it.pdf; CRB, "
+                   "Merkblatt 14 (2017, it.) («classe di esposizione XC2(CH)»), Suchergebnisse"),
+        unsicher="nur aus Auszügen einer Suche belegt"),
     "Faserrichtung": Wort(
         "direzione della fibratura", "direzioni della fibratura", "f",
         quelle=(

@@ -95,14 +95,12 @@ class Druckzonenhoehe(Fundamentnachweis):
         x = w.laenge("x", "x", wid.x)
         p.wert(x, titel=T("Druckzonenhöhe am Anschnitt, aus dem Spannungsblock der Biegung"),
                referenz=REFERENZ_BIEGUNG)
-        verhaeltnis = w.zahl("x_d", r"\frac{x}{d}", wid.x / d_si, stellen=3)
+        verhaeltnis = w.zahl("x_d", r"\left(x/d\right)", wid.x / d_si, stellen=3)
         p.formel(verhaeltnis, r"\frac{@x}{@d}", {"x": x, "d": d},
                  titel=T("Bezogene Druckzonenhöhe"), name="Bezogene Druckzonenhöhe")
-        grenze = w.zahl("x_d_grenze", r"\left(\frac{x}{d}\right)_{max}",
+        grenze = w.zahl("x_d_grenze", r"\left(x/d\right)_{max}",
                         duktilitaet.grenze(duktilitaet.BEIWERT, e.g("f_yd").si), stellen=3)
-        p.formel(grenze, rf"{duktilitaet.BEIWERT} \cdot \frac{{435\,\mathrm{{N/mm^2}}}}{{@f_yd}}",
-                 {"f_yd": e["f_yd"]}, titel=T("Grenze der Druckzonenhöhe"),
-                 referenz=duktilitaet.REFERENZ, name="Grenze der Druckzonenhöhe")
+        duktilitaet.protokoll_grenze(p, w, grenze, beiwert=duktilitaet.BEIWERT, f_yd=e["f_yd"])
         v = Vergleich(verhaeltnis, grenze)
         v.bedingung(p, T("Druckzonenhöhe gegen ihre Grenze"))
         return Fallausgang(ausgang=v, begruendung=T("Am Anschnitt."))

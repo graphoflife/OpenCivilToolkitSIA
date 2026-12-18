@@ -61,4 +61,10 @@ SAETZE: Dict[str, str] = {
     "Erddruck auf eine Wand": "[Erddruck:Sg] su [Wand:un]",
     "Erddruck hinzufügen": "Aggiungere [Erddruck:un]",
     "kein Erddruck": "[Erddruck:nessun]",
+    "Einzelfundament hinzufügen": "Aggiungere [Fundament:un] isolata",
+    "Einzel­funda­mente": "[Fundament:Pl] isolate",
+    "Streifenfundament hinzufügen": "Aggiungere [Fundament:un] continua",
+    "Streifen­funda­mente": "[Fundament:Pl] continue",
+    "kein Einzelfundament": "[Fundament:nessun] isolata",
+    "kein Streifenfundament": "[Fundament:nessun] continua",
 }

@@ -280,11 +280,13 @@ def tau_cd_wert(werte: Zwischenwerte, e: Eingaben) -> Wert:
 def protokoll_ohne_buegel(p: Protokoll, werte: Zwischenwerte, widerstand: Wert, *,
                           k_d: float, eps_v: Wert, d: Wert, d_v: Wert, k_g: Wert,
                           tau_cd: Wert, titel: str = T("Querkraftwiderstand"),
-                          zeichen: str = "") -> None:
+                          zeichen: str = "", je_meter: bool = False) -> None:
     """
     Der Widerstand ohne Buegel aus der Dehnung ``eps_v``, die schon dasteht:
     ``k_d`` und ``V_Rd = k_d · tau_cd · d_v``. ``widerstand`` ist der Wert,
-    der dabei herauskommt, mit seinem Zeichen.
+    der dabei herauskommt, mit seinem Zeichen. ``je_meter``: das Zeichen ist
+    v_Rd, je Meter Breite -- im Notizbuch eine eigene Seite, denn je Seite gilt
+    ein Zeichen.
     """
     beiwert = werte.zahl(*_hoch("k_d", "k_d", zeichen), k_d, stellen=4)
     p.formel(beiwert, r"\frac{1}{1 + @eps_v \cdot @d \cdot @k_g}",
@@ -293,7 +295,9 @@ def protokoll_ohne_buegel(p: Protokoll, werte: Zwischenwerte, widerstand: Wert, 
              kurz=Kurz.EINSETZEN)
     p.formel(widerstand, r"@k_d \cdot @tau_cd \cdot @d_v",
              {"k_d": beiwert, "tau_cd": tau_cd, "d_v": d_v},
-             titel=titel, referenz=REFERENZ, name=OHNE_BUEGEL, kurz=Kurz.ZEILE)
+             titel=titel, referenz=REFERENZ,
+             name="Querkraftwiderstand je Meter Breite" if je_meter else OHNE_BUEGEL,
+             kurz=Kurz.ZEILE)
 
 
 @dataclass

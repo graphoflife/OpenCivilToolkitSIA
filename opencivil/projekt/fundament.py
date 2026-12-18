@@ -246,7 +246,7 @@ class Fundamenteintrag(MitSchichten, BauteilEintrag):
     """Ob es oben eine Bewehrung hat."""
 
     c_u: float = bereich(50.0, heisst=T("Überdeckung unten c_u"), einheit=MM, ab=0.0)
-    c_s: float = bereich(50.0, heisst=T("Überdeckung seitlich c_s"), einheit=MM, ab=0.0)
+    c_R: float = bereich(50.0, heisst=T("Überdeckung seitlich c_R"), einheit=MM, ab=0.0)
     phi_x: float = bereich(16.0, heisst=T("Durchmesser ⌀_x"), einheit=MM, ueber=0.0)
     s_x: float = bereich(150.0, heisst=T("Teilung s_x"), einheit=MM, ueber=0.0)
     phi_y: float = bereich(16.0, heisst=T("Durchmesser ⌀_y"), einheit=MM, ueber=0.0)

@@ -50,11 +50,11 @@ const EINZEL = {
   kombination: 'fundamentkombination',
   titel: t('Einzelfundament'),
   zahlen: [
-    ['N', 50, t('Normalkraft am Kopf der Stütze, Druck positiv')],
+    ['N', 50, t('Normalkraft am Fuss der Stütze, Druck positiv')],
     ['M_x', 10, t('Moment, das die Pressung am Rand +x erhöht – wie eine Last, die in +x neben der Achse steht')],
     ['M_y', 10, t('Moment, das die Pressung am Rand +y erhöht')],
-    ['V_x', 10, t('Querkraft in +x am Kopf; an der Sohle kommt V_x · h zum Moment')],
-    ['V_y', 10, t('Querkraft in +y am Kopf; an der Sohle kommt V_y · h zum Moment')],
+    ['V_x', 10, t('Querkraft in +x am Fuss der Stütze; an der Sohle kommt V_x · h zum Moment')],
+    ['V_y', 10, t('Querkraft in +y am Fuss der Stütze; an der Sohle kommt V_y · h zum Moment')],
   ],
 };
 const STREIFEN = {
@@ -291,7 +291,7 @@ function kapitel(art, f) {
     text, titel, setzen: setzen(schluessel),
   });
   const beton = material('beton', t('Beton'), t('Der Beton des Fundaments'));
-  const stahl = material('stahl', t('Betonstahl'), t('Der Betonstahl der Bewehrung'));
+  const stahl = material('stahl', t('Betonstahl'), t('Der Betonstahl des Fundaments'));
   const wasser = material('wasser', t('Wasser'), t('Das Grundwasser: seine Raumlast ist γ_w'));
   const streifen = art === STREIFEN;
   const vertiefung = f.form === 'vertiefung';

@@ -152,7 +152,7 @@ def baugrund_lesen(eintrag: Fundamenteintrag, aufbau: Aufbau, wo: str) -> Baugru
     unter die Sohle, gibt es nichts zu rechnen -- grau: es fehlt nur etwas.
     """
     if not eintrag.schichten:
-        raise ProjektFehler(T("noch keine Schicht – unter «Baugrund» eine anlegen"), wo=wo)
+        raise ProjektFehler(T("noch keine Schicht – unter «Schichten» eine anlegen"), wo=wo)
     schichten = [(s, material_von(aufbau.baustoffe, s, "boden",
                                   ort_unter(wo, T("Schicht {nummer}", nummer=i)), T("Boden")))
                  for i, s in enumerate(eintrag.schichten, start=1)]
@@ -167,7 +167,7 @@ def baugrund_lesen(eintrag: Fundamenteintrag, aufbau: Aufbau, wo: str) -> Baugru
     t = als_groesse(eintrag, "t").si
     if t >= profil.tiefe:
         raise ProjektFehler(T("die Schichten enden {tiefe:.2f} m unter Terrain, die Sohle liegt "
-                              "{t:.2f} m tief – unter «Baugrund» eine Schicht anlegen oder "
+                              "{t:.2f} m tief – unter «Schichten» eine Schicht anlegen oder "
                               "dicker machen", tiefe=profil.tiefe, t=t), wo=wo)
     return Baugrund(schichten, wasser, profil, t)
 

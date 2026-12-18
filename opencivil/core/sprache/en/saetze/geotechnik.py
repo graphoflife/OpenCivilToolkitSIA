@@ -516,4 +516,14 @@ SAETZE: Dict[str, str] = {
             "The [Last:sg] acts eccentrically: the [Berechnung:sg] uses the effective area on "
             "which it is centred ({stelle})."),
     "Ausmitte der Last an der Sohle": "[Ausmitte:Sg] of the [Last:sg] at the [Fundamentsohle:sg]",
+    (
+        "Der Gleitkörper reicht bis H_Gl = {H:.2f} m unter die Sohle, in den Boden «{name}», der "
+        "{tiefe:.2f} m unter ihr beginnt. Gerechnet ist allein mit dem Boden unter der Sohle (nach"
+        " Vorgabe, nicht nachgeschlagen): ist der andere weicher, liegt das auf der unsicheren "
+        "Seite."):
+        (
+            "The [Gleitkörper:sg] reaches H_Gl = {H:.2f} m below the [Fundamentsohle:sg], into the"
+            " [Boden:sg] “{name}”, which begins {tiefe:.2f} m below it. It is calculated solely "
+            "with the [Boden:sg] below the [Fundamentsohle:sg] (by default, not looked up): if the"
+            " other one is softer, this lies on the unsafe side."),
 }

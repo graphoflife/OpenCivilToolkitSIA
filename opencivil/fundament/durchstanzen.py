@@ -219,8 +219,9 @@ def _k_e_schreiben(p: Protokoll, w: Zwischenwerte, k, V_d: Wert, A: Wert,
 
 class DurchstanzenPlatte(Fundamentnachweis):
     """
-    In einer Bodenplatte: der Schnitt in der Platte 0.5·d_v innerhalb der
-    einspringenden Ecke (SIA 262:2025, Figur 24c). Die Last verteilt sich
+    In einer Bodenplatte: der Schnitt in der Platte 0.5·d_v vor der
+    einspringenden Ecke, innerhalb des Umrisses der Vertiefung (SIA 262:2025,
+    Figur 24c). Die Last verteilt sich
     gleichmässig über die Einzugsfläche; durch den Schnitt geht, was
     ausserhalb liegt. ψ mit r_s = 0.22·√A_E und m_sd/m_Rd = 1 (nach Vorgabe,
     nicht nachgeschlagen).

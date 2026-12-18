@@ -1692,4 +1692,164 @@ SAETZE: Dict[str, str] = {
     "Längs ausmittig": "Eccentrica in lunghezza",
     "Stütze, ausmittig": "[Stütze:Sg], eccentrico",
     "Zu ausmittig": "Troppo eccentrica",
+    "Absatz a_A": "Risega a_A",
+    "Aus dem Fundament «{name}»": "[Fundament:Dal] «{name}»",
+    (
+        "Aus der Kombination «{kombination}» des Gebrauchs: die mittlere Pressung in der Sohle mit"
+        " dem Gewicht von Fundament und Auflast, σ = {sigma:.1f} kN/m². Bis zur wirksamen "
+        "Spannung, die der Boden in der Tiefe der Sohle vor dem Aushub trug, σ'_v = {sigma_v:.1f} "
+        "kN/m², belastet sie ihn wieder, q_W = {q_W:.1f} kN/m²; der Rest zum ersten Mal, q_E = "
+        "{q_E:.1f} kN/m². Das Grundwasser steht dabei am höchsten Spiegel, t_1 = {t1:.2f} m: das "
+        "gibt die grössere Setzung. Die Schichten ab der Sohle kommen aus dem Baugrund des "
+        "Fundaments."):
+        (
+            "Dalla combinazione di esercizio «{kombination}»: la pressione media "
+            "[Fundamentsohle:sul] con il peso [Fundament:del] e [Auflast:del], σ = {sigma:.1f} "
+            "kN/m². Fino alla [Spannung:sg] efficace che il terreno sopportava alla profondità "
+            "[Fundamentsohle:del] prima dello scavo, σ'_v = {sigma_v:.1f} kN/m², essa lo ricarica,"
+            " q_W = {q_W:.1f} kN/m²; il resto è un primo [Last:sg], q_E = {q_E:.1f} kN/m². "
+            "[Grundwasser:Il] si trova al suo livello più alto, t_1 = {t1:.2f} m: ciò dà "
+            "[Setzung:il] maggiore. Gli strati a partire [Fundamentsohle:dal] provengono "
+            "[Baugrund:dal] inserito [Fundament:nel]."),
+    "Aussenwand": "[Wand:Sg] esterna",
+    "Breite der Stütze c_x": "Larghezza [Stütze:del] c_x",
+    "Breite der Stütze c_y": "Larghezza [Stütze:del] c_y",
+    "Breiter Streifen mit Haken": "[Fundament:Sg] continua larga con uncini",
+    (
+        "Das Fundament ist nicht starr, K < 0.1 (Kap. 11.3): die Setzung rechnet schlaff, unter "
+        "der Mitte."):
+        (
+            "[Fundament:Il] non è rigida, K < 0.1 (cap. 11.3): [Setzung:il] è calcolato come "
+            "flessibile, sotto il centro."),
+    (
+        "Das Kippen prüft das Fundament selbst, nach Typ 1 mit γ_G,inf = {kipp:.2f} ({stelle}). "
+        "Mit den Kombinationen hier, nach Typ 2 und mit mehr Normalkraft, läge es auf der "
+        "unsicheren Seite – darum steht es hier nicht. Die Tabelle zeigt das des Fundaments."):
+        (
+            "È [Fundament:il] a verificare il ribaltamento, secondo il tipo 1 con γ_G,inf = "
+            "{kipp:.2f} ({stelle}). Con le combinazioni di qui, secondo il tipo 2 e con più "
+            "[Normalkraft:sg], sarebbe a sfavore di sicurezza – per questo qui non figura. La "
+            "tabella mostra quello [Fundament:del]."),
+    "Dicke der Bodenplatte h_P": "Spessore della platea h_P",
+    (
+        "Die Ausmitte der Last verkantet das Fundament; die Setzung rechnet mit der mittleren "
+        "Pressung (nach Vorgabe, nicht nachgeschlagen)."):
+        (
+            "[Ausmitte:Il] [Last:del] inclina [Fundament:il]; [Setzung:il] è calcolato con la "
+            "pressione media (per impostazione, non verificato [Norm:nel])."),
+    (
+        "Die seitliche Auflast rechnet der Grundbruch mit dem Boden unter der Sohle, «{boden}», "
+        "auch wo darüber «{darueber}» liegt (nach Vorgabe, nicht nachgeschlagen)."):
+        (
+            "Per [Auflast:il] laterale, [Grundbruch:il] è calcolata con il terreno sotto "
+            "[Fundamentsohle:il], «{boden}», anche dove sopra si trova «{darueber}» (per "
+            "impostazione, non verificato [Norm:nel])."),
+    "Durchmesser der Stütze D": "Diametro [Stütze:del] D",
+    "Durchmesser in der Bodenplatte ⌀_P": "Diametro nella platea ⌀_P",
+    "Durchmesser oben ⌀_o": "Diametro superiore ⌀_o",
+    "Durchmesser ⌀_x": "Diametro ⌀_x",
+    "Durchmesser ⌀_y": "Diametro ⌀_y",
+    (
+        "Ein Fundament 2.6 × 2.2 m unter einer Stütze 400 × 400 mm, 1.2 m tief im siltigen Kies "
+        "über steifem Lehm, oben und unten bewehrt, die Stäbe am Rand aufgebogen. Im Wind klafft "
+        "die Fuge am Rand der Sohle. Grundbruch und Setzung rechnen mit, ans Fundament gebunden. "
+        "Erfüllt."):
+        (
+            "[Fundament:Un] 2.6 × 2.2 m sotto [Stütze:un] 400 × 400 mm, a 1.2 m di profondità in "
+            "ghiaia limosa sopra limo argilloso-sabbioso consistente, armata sopra e sotto, le "
+            "barre piegate verso l’alto [Rand:al]. Con [Wind:il] il giunto alla base si apre "
+            "[Rand:al] [Fundamentsohle:del]. Vengono calcolati anche [Grundbruch:il] e "
+            "[Setzung:il], legati [Fundament:al]. Soddisfatto."),
+    (
+        "Ein Streifen 1.2 m breit unter einer Aussenwand von 300 mm, die Bodenplatte nur innen, "
+        "die Sohle 1.0 m tief im steifen Lehm, mit Moment und Querkraft aus der Wand. Erfüllt."):
+        (
+            "[Fundament:Un] continua larga 1.2 m sotto [Wand:un] esterna di 300 mm, la platea solo"
+            " all’interno, [Fundamentsohle:il] a 1.0 m di profondità in limo argilloso-sabbioso "
+            "consistente, con [Moment:sg] e [Querkraft:sg] [Wand:dal]. Soddisfatto."),
+    (
+        "Ein Streifen 3.0 m breit und nur 0.35 m dick unter einer Wand von 250 mm, auf steifem "
+        "Lehm. So weit hinaus bleibt den Stäben gerade Länge, und sie enden mit Haken. Erfüllt."):
+        (
+            "[Fundament:Un] continua larga 3.0 m e spessa solo 0.35 m sotto [Wand:un] di 250 mm, "
+            "su limo argilloso-sabbioso consistente. Così lontano verso l’esterno alle barre resta"
+            " una lunghezza diritta, e terminano con uncini. Soddisfatto."),
+    (
+        "Eine runde Stütze ⌀400 in einer Bodenplatte von 0.3 m, darunter eine Vertiefung 2.2 × 2.2"
+        " m, 0.7 m dick, mit schrägen Seiten. Durch die Platte geht, was die Pressung ausserhalb "
+        "der Vertiefung trägt. Erfüllt."):
+        (
+            "[Stütze:Un] circolare ⌀400 in una platea di 0.3 m, sotto un ispessimento 2.2 × 2.2 m,"
+            " spesso 0.7 m, con lati inclinati. Attraverso la platea passa la parte portata dalla "
+            "pressione all’esterno dell’ispessimento. Soddisfatto."),
+    "Einzelfundament mit Moment": "[Fundament:Sg] isolata con [Moment:sg]",
+    "Einzelfundamente": "[Fundament:Pl] isolate",
+    "Einzugsbreite b_E": "Larghezza di influenza b_E",
+    "Einzugsfläche A_E": "Area di influenza A_E",
+    (
+        "Gehört zum Einzelfundament «{name}»: entsteht bei jeder Rechnung neu aus ihm und lässt "
+        "sich nur dort ändern."):
+        (
+            "Questa [Eintrag:sg] appartiene [Fundament:al] isolata «{name}»: ogni [Berechnung:sg] "
+            "la ricrea a partire [Fundament:dal], e si può modificare solo lì."),
+    (
+        "Gehört zum Streifenfundament «{name}»: entsteht bei jeder Rechnung neu aus ihm und lässt "
+        "sich nur dort ändern."):
+        (
+            "Questa [Eintrag:sg] appartiene [Fundament:al] continua «{name}»: ogni [Berechnung:sg]"
+            " la ricrea a partire [Fundament:dal], e si può modificare solo lì."),
+    "Grundbruch und Setzung": "[Grundbruch:Sg] e [Setzung:sg]",
+    "Höhe am Rand h_R": "Altezza [Rand:al] h_R",
+    "Höhe der Auflast h_A": "Altezza [Auflast:del] h_A",
+    (
+        "Je Kombination der Tragsicherheit stehen hier zwei: das Gewicht G von Fundament und "
+        "Auflast einmal mit γ_G,sup = {sup:.2f}, einmal mit γ_G,inf = {inf:.2f} ({stelle}); "
+        "massgebend ist die ungünstigere. An der Sohle N_Ed = N + γ_G · G, zum Moment kommt V · h,"
+        " und T_Ed kommt aus V. Wie gross sie sind, steht in der Herleitung des Fundaments."):
+        (
+            "Per ogni combinazione di [Tragsicherheit:sg] qui ce ne sono due: il peso G "
+            "[Fundament:del] e [Auflast:del] sia con γ_G,sup = {sup:.2f}, sia con γ_G,inf = "
+            "{inf:.2f} ({stelle}); determinante è la più sfavorevole. [Fundamentsohle:Sul] N_Ed = "
+            "N + γ_G · G, [Moment:al] si aggiunge V · h, e T_Ed deriva da V. I loro valori sono "
+            "riportati [Herleitung:nel] [Fundament:del]."),
+    "Kies, siltig": "Ghiaia limosa",
+    "Lastbeiwert γ_G,inf": "Coefficiente di [Last:sg] γ_G,inf",
+    "Lastbeiwert γ_G,inf für das Kippen": "Coefficiente di [Last:sg] γ_G,inf per il ribaltamento",
+    "Lastbeiwert γ_G,sup": "Coefficiente di [Last:sg] γ_G,sup",
+    "Lehm, steif": "Limo argilloso-sabbioso consistente",
+    "Länge der Sohle B_x": "Lunghezza [Fundamentsohle:del] B_x",
+    "Länge der Sohle B_y": "Lunghezza [Fundamentsohle:del] B_y",
+    "Moment M_x": "[Moment:Sg] M_x",
+    "Neigung der Seiten α": "Inclinazione dei lati α",
+    "Querkraft V_x": "[Querkraft:Sg] V_x",
+    "Raumlast der Auflast γ_A": "[Raumlast:Sg] [Auflast:del] γ_A",
+    "Streifen unter einer Aussenwand": "[Fundament:Sg] continua sotto [Wand:un] esterna",
+    "Streifenfundamente": "[Fundament:Pl] continue",
+    "Stütze in der Bodenplatte": "[Stütze:Sg] nella platea",
+    "Stütze mit Moment": "[Stütze:Sg] con [Moment:sg]",
+    "Teilung oben s_o": "[Teilung:Sg] superiore s_o",
+    "Teilung s_x": "[Teilung:Sg] s_x",
+    "Teilung s_y": "[Teilung:Sg] s_y",
+    "Vertiefung in der Bodenplatte": "Ispessimento nella platea",
+    "Wind": "[Wind:Sg]",
+    "aus Einzelfundament «{name}»": "[Fundament:dal] isolata «{name}»",
+    "aus Streifenfundament «{name}»": "[Fundament:dal] continua «{name}»",
+    "das Fundament hat keine eingeschaltete Kombination der Tragsicherheit":
+        "[Fundament:il] non ha nessuna combinazione di [Tragsicherheit:sg] attivata",
+    "das Fundament rechnet nicht – warum, steht bei ihm":
+        "[Fundament:il] non si calcola – il motivo vi è indicato",
+    (
+        "die Schichten enden {tiefe:.2f} m unter Terrain, die Sohle liegt {t:.2f} m tief – unter "
+        "«Schichten» eine Schicht anlegen oder dicker machen"):
+        (
+            "gli strati finiscono a {tiefe:.2f} m sotto la superficie del terreno, "
+            "[Fundamentsohle:il] si trova a {t:.2f} m di profondità – in «Strati» "
+            "aggiungere uno strato o renderne uno più spesso"),
+    "gehört zum Einzelfundament «{name}» – dort ändern":
+        "appartiene [Fundament:al] isolata «{name}» – da modificare lì",
+    "gehört zum Streifenfundament «{name}» – dort ändern":
+        "appartiene [Fundament:al] continua «{name}» – da modificare lì",
+    "Überdeckung oben c_o": "[Betonüberdeckung:Sg] superiore c_o",
+    "Überdeckung seitlich c_R": "[Betonüberdeckung:Sg] laterale c_R",
+    "Überdeckung unten c_u": "[Betonüberdeckung:Sg] inferiore c_u",
 }

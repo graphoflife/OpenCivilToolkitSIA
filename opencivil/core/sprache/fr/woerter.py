@@ -939,6 +939,12 @@ WOERTER: Dict[str, Wort] = {
         unsicher=(
                      "nicht nachgeschlagen, aus dem Fachgebrauch; nicht online belegt; Eurocode 5 "
                      "fr. «classe de service»")),
+    "Expositionsklasse": Wort(
+        "classe d’exposition", "classes d’exposition", "f",
+        quelle=(
+                   "https://holcim.ch/sites/switzerland/files/docs/betonnorm_sn-en-206_fr.pdf; CRB, "
+                   "Anhang 315F21 («Classe d’exposition … XC2(CH)»), Suchergebnisse"),
+        unsicher="nur aus Auszügen einer Suche belegt"),
     "Faserrichtung": Wort(
         "direction du fil", "directions du fil", "f",
         quelle=(

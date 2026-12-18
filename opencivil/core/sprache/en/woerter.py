@@ -815,6 +815,13 @@ WOERTER: Dict[str, Wort] = {
         unsicher=(
                      "nicht nachgeschlagen, aus dem Fachgebrauch; SIA 265 wörtlich «moisture "
                      "class»; Eurocode 5 «service class»")),
+    "Expositionsklasse": Wort(
+        "exposure class", "exposure classes", "",
+        quelle=(
+                   "https://insights.snv.ch/en/page/concrete-specification-performance-production-"
+                   "and-en (SN EN 206+A2/ND:2025), Suchergebnis; EN 206, Terminologie der "
+                   "Sprachfassung"),
+        unsicher="nur aus Auszügen einer Suche belegt"),
     "Faserrichtung": Wort(
         "grain direction", "grain directions", "",
         quelle=(

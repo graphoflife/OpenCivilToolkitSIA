@@ -18,7 +18,8 @@ Zahlen -- die Herleitung schreiben die Nachweise (:mod:`.nachweise`).
 - **Durchstanzen** beim Einzelfundament: der geschlossene Schnitt d_v/2 um
   die Stütze (4.3.6.2.2), beim Anzug dazu Schnitte weiter aussen mit der
   kleinsten Höhe auf ihnen (Figur 24b); in einer Bodenplatte der Schnitt
-  0.5·d_v der Platte innerhalb der einspringenden Ecke (Figur 24c).
+  0.5·d_v der Platte vor der einspringenden Ecke, innerhalb des Umrisses der
+  Vertiefung (Figur 24c).
 
 Die Lasten im Beton kommen aus der Pressung der Stützenlasten allein
 (:attr:`.bauteil.Lastfall.beton`).

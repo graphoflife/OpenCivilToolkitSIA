@@ -273,7 +273,7 @@ def biegewiderstand_schreiben(p: Protokoll, w: Zwischenwerte, e: Eingaben, b: Fu
                            "oben die gedrückte Fläche deckt")), referenz=REFERENZ_BIEGUNG)
     x = w.laenge("x", "x", wid.x)
     p.formel(x, rf"\frac{{@a}}{{{BLOCKANTEIL}}}", {"a": a}, titel=T("Druckzonenhöhe"),
-             referenz=REFERENZ_BIEGUNG, name="Druckzonenhöhe")
+             referenz=REFERENZ_BIEGUNG, name="Druckzonenhöhe aus dem Spannungsblock")
     z = w.laenge("z", "z", wid.z)
     if rechteck:
         p.formel(z, r"@d - \frac{@a}{2}", {"d": d, "a": a}, titel=T("Innerer Hebelarm"),

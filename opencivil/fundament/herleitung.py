@@ -104,11 +104,14 @@ def volumen_schreiben(p: Protokoll, w: Zwischenwerte, e: "Eingaben", g: Geometri
     einheit = M2 if streifen else M3
     V = w.wert("V_F", "A_F" if streifen else "V_F", Groesse.aus_si(g.volumen, einheit), 3)
     titel = T("Querschnitt des Fundaments") if streifen else T("Volumen des Fundaments")
+    # Im Notizbuch gilt je Seite eine Grösse: beim Streifen heisst die Formel
+    # darum «Querschnittsfläche des Fundaments», sonst «Volumen».
     B_x, h = e["B_x"], e["h"]
     u = _u_schreiben(p, w, e, g)
     if g.form is Form.QUADER or (g.form is Form.VERTIEFUNG and u is None):
         if streifen:
-            p.formel(V, r"@B \cdot @h", {"B": B_x, "h": h}, titel=titel, name="Volumen")
+            p.formel(V, r"@B \cdot @h", {"B": B_x, "h": h}, titel=titel,
+                     name="Querschnittsfläche des Fundaments")
         else:
             p.formel(V, r"@B_x \cdot @B_y \cdot @h", {"B_x": B_x, "B_y": e["B_y"], "h": h},
                      titel=titel, name="Volumen")
@@ -118,7 +121,8 @@ def volumen_schreiben(p: Protokoll, w: Zwischenwerte, e: "Eingaben", g: Geometri
         px, Lx = _anzug_teile(p, w, e, True)
         if streifen:
             p.formel(V, r"@B \cdot @h - \left(@h - @h_R\right) \cdot @L",
-                     {"B": B_x, "h": h, "h_R": h_R, "L": Lx}, titel=titel, name="Volumen")
+                     {"B": B_x, "h": h, "h_R": h_R, "L": Lx}, titel=titel,
+                     name="Querschnittsfläche des Fundaments")
             return V
         py, Ly = _anzug_teile(p, w, e, False)
         p.formel(V, r"@B_x \cdot @B_y \cdot @h - \left(@h - @h_R\right) \cdot \left[2 \cdot "
@@ -133,7 +137,7 @@ def volumen_schreiben(p: Protokoll, w: Zwischenwerte, e: "Eingaben", g: Geometri
     if g.form is Form.TROG:
         if streifen:
             p.formel(V, r"@h \cdot \left(@B + @u\right)", {"h": h, "B": B_x, "u": u},
-                     titel=titel, name="Volumen")
+                     titel=titel, name="Querschnittsfläche des Fundaments")
         else:
             p.formel(V, r"\frac{@h}{6} \cdot \left[@B_x \cdot @B_y + 4 \cdot \left(@B_x + @u\right)"
                      r" \cdot \left(@B_y + @u\right) + \left(@B_x + 2 \cdot @u\right) \cdot "
@@ -147,11 +151,11 @@ def volumen_schreiben(p: Protokoll, w: Zwischenwerte, e: "Eingaben", g: Geometri
         if seiten == 2:
             p.formel(V, r"\left(@h - @h_P\right) \cdot \left(@B + @u\right) + \left(@B + 2 \cdot "
                      r"@u\right) \cdot @h_P", {"h": h, "h_P": h_P, "B": B_x, "u": u},
-                     titel=titel, name="Volumen")
+                     titel=titel, name="Querschnittsfläche des Fundaments")
         else:
             p.formel(V, r"\left(@h - @h_P\right) \cdot \left(@B + \frac{@u}{2}\right) + "
                      r"\left(@B + @u\right) \cdot @h_P", {"h": h, "h_P": h_P, "B": B_x, "u": u},
-                     titel=titel, name="Volumen")
+                     titel=titel, name="Querschnittsfläche des Fundaments")
         return V
     p.formel(V, r"\frac{@h - @h_P}{6} \cdot \left[@B_x \cdot @B_y + 4 \cdot \left(@B_x + @u\right)"
              r" \cdot \left(@B_y + @u\right) + \left(@B_x + 2 \cdot @u\right) \cdot \left(@B_y + "
@@ -193,7 +197,8 @@ def gewicht_schreiben(p: Protokoll, w: Zwischenwerte, e: "Eingaben", f: "Betonfu
                  {"h_A": e["h_A"], "A_o": A, "A_c": _stuetzenflaeche(w, e, g), "A": A,
                   "h": e["h"], "V": V},
                  titel=T("Auflast: über dem Fundament und auf der Schräge bis zur Höhe an der "
-                         "Stütze"), name="Volumen der Auflast")
+                         "Stütze"),
+                 name="Querschnittsfläche der Auflast" if streifen else "Volumen der Auflast")
     else:
         A_o = w.wert("A_o", "A_o", Groesse.aus_si(g.A_oben, M2), 2)
         if g.A_oben != g.A:
@@ -201,7 +206,8 @@ def gewicht_schreiben(p: Protokoll, w: Zwischenwerte, e: "Eingaben", f: "Betonfu
         p.formel(V_A, r"@h_A \cdot \left(@A_o - @A_c\right)",
                  {"h_A": e["h_A"], "A_o": A_o if g.A_oben != g.A else A,
                   "A_c": _stuetzenflaeche(w, e, g)},
-                 titel=T("Auflast über dem Fundament, ohne die Stütze"), name="Volumen der Auflast")
+                 titel=T("Auflast über dem Fundament, ohne die Stütze"),
+                 name="Querschnittsfläche der Auflast" if streifen else "Volumen der Auflast")
     G_A = kraft(w, "G_A", "G_A", b.G_A, streifen)
     p.formel(G_A, r"@gamma_A \cdot @V_A", {"gamma_A": e["gamma_A"], "V_A": V_A},
              titel=T("Gewicht der Auflast"), name="Gewicht der Auflast")
@@ -227,17 +233,19 @@ def _stuetzenflaeche(w: Zwischenwerte, e: "Eingaben", g: Geometrie) -> Wert:
 
 def pressung_schreiben(p: Protokoll, w: Zwischenwerte, druck: Optional[Pressung], *, N: Wert,
                        M_x: Wert, M_y: Optional[Wert], B_x: Wert, B_y: Optional[Wert],
-                       zeichen: str = r"\sigma", kurz: str = "sigma") -> Optional[Wert]:
+                       index: str = "", kurz: str = "sigma") -> Optional[Wert]:
     """
     Die Pressung unter der Sohle mit ihren Zeilen: im Kern Trapez, auf einer
     Achse ausserhalb das Dreieck, zweiachsig klaffend das Ergebnis des
     Gleichgewichts. Zurück kommt die grösste -- ``None`` ohne Gleichgewicht.
+    ``index`` kommt vor «max» und «min» in den Index: «N» gibt σ_{N,max}.
     """
     if druck is None:
         p.warnung(T("Die Resultierende liegt nicht innerhalb der Sohle: Das Fundament ist nicht "
                     "im Gleichgewicht."))
         return None
-    hoch = pressung(w, f"{kurz}_max", rf"{zeichen}_{{max}}", druck.maximum)
+    vor = f"{index}," if index else ""
+    hoch = pressung(w, f"{kurz}_max", rf"\sigma_{{{vor}max}}", druck.maximum)
     streifen = B_y is None
     einachsig = streifen or M_y is None or M_y.groesse.si == 0.0 or M_x.groesse.si == 0.0
     if not druck.klafft:
@@ -250,7 +258,7 @@ def pressung_schreiben(p: Protokoll, w: Zwischenwerte, druck: Optional[Pressung]
             eingaben = {"N": N, "B_x": B_x, "B_y": B_y, "M_x": M_x, "M_y": M_y}
         p.formel(hoch, vorlage, eingaben, titel=T("Grösste Pressung"), referenz=REFERENZ_EBEN,
                  name="Grösste Pressung im Kern")
-        tief = pressung(w, f"{kurz}_min", rf"{zeichen}_{{min}}", druck.minimum)
+        tief = pressung(w, f"{kurz}_min", rf"\sigma_{{{vor}min}}", druck.minimum)
         p.formel(tief, vorlage.replace(" + \\frac{6", " - \\frac{6"), eingaben,
                  titel=T("Kleinste Pressung"), referenz=REFERENZ_EBEN,
                  name="Kleinste Pressung im Kern")
@@ -271,7 +279,7 @@ def pressung_schreiben(p: Protokoll, w: Zwischenwerte, druck: Optional[Pressung]
     else:
         p.wert(hoch, titel=T("Grösste Pressung: die Fuge klafft zweiachsig – die Ebene hält N und "
                              "beide Momente über der gedrückten Fläche"), referenz=REFERENZ_EBEN)
-    A_c = w.wert(f"A_{kurz}", r"A_{c}" if kurz == "sigma" else rf"A_{{c,{kurz[-1]}}}",
+    A_c = w.wert(f"A_{kurz}", rf"A_{{c,{index}}}" if index else r"A_{c}",
                  Groesse.aus_si(druck.A_gedrueckt, M2), 2)
     p.wert(A_c, titel=T("Gedrückte Fläche der Sohle"))
     return hoch
@@ -303,7 +311,7 @@ def _fall_schreiben(p: Protokoll, f: "Betonfundament", b: "Fundamentbefund", fal
     p.text(T("Im Beton zählen nur die Lasten der Stütze: Gewicht und Auflast drücken "
              "gleichmässig und heben sich mit ihrer Pressung auf."))
     pressung_schreiben(p, w, fall.beton, N=N, M_x=M_x, M_y=M_y, B_x=B_x, B_y=B_y,
-                       zeichen=r"\sigma_N", kurz="sigma_N")
+                       index="N", kurz="sigma_N")
     for faktor, s in fall.sohle.items():
         wf = Zwischenwerte(f"{f.rechnung.id}.{k.kennung}.{faktor.value}")
         p.text(faktor.an_der_sohle)

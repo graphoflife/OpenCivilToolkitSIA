@@ -76,8 +76,8 @@ def eintraege(sitzung: Sitzung, listen: Iterable[str]) -> str:
     for liste in listen:
         alle = [_eintrag(e) for e in getattr(projekt, liste)]
         # Was ein Fundament bindet, steht in keiner Liste: dahinter, mit dem Fundament.
-        alle += [T("{name} ({kennung}, aus {art} «{von}», nur lesen)", name=b.gebunden()[k].name,
-                   kennung=k, art=b.BEZEICHNUNG, von=b.name)
+        alle += [T("{name} ({kennung}, {herkunft}, nur lesen)", name=b.gebunden()[k].name,
+                   kennung=k, herkunft=b.marke())
                  for k, b in gebunden.items() if b.gebunden()[k].liste == liste]
         zeilen.append(T("- {app} ({liste}): {eintraege}", app=LISTEN[liste].BEZEICHNUNG,
                         liste=liste, eintraege=verbunden(alle, ", ") if alle else T("noch keine")))

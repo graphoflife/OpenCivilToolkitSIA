@@ -1692,4 +1692,163 @@ SAETZE: Dict[str, str] = {
     "Längs ausmittig": "Eccentric lengthwise",
     "Stütze, ausmittig": "[Stütze:Sg], eccentric",
     "Zu ausmittig": "Too eccentric",
+    "Absatz a_A": "Ledge a_A",
+    "Aus dem Fundament «{name}»": "From the [Fundament:sg] “{name}”",
+    (
+        "Aus der Kombination «{kombination}» des Gebrauchs: die mittlere Pressung in der Sohle mit"
+        " dem Gewicht von Fundament und Auflast, σ = {sigma:.1f} kN/m². Bis zur wirksamen "
+        "Spannung, die der Boden in der Tiefe der Sohle vor dem Aushub trug, σ'_v = {sigma_v:.1f} "
+        "kN/m², belastet sie ihn wieder, q_W = {q_W:.1f} kN/m²; der Rest zum ersten Mal, q_E = "
+        "{q_E:.1f} kN/m². Das Grundwasser steht dabei am höchsten Spiegel, t_1 = {t1:.2f} m: das "
+        "gibt die grössere Setzung. Die Schichten ab der Sohle kommen aus dem Baugrund des "
+        "Fundaments."):
+        (
+            "From the [Gebrauchstauglichkeit:sg] combination “{kombination}”: the mean contact "
+            "pressure at the [Fundamentsohle:sg] with the weight of the [Fundament:sg] and the "
+            "[Auflast:sg], σ = {sigma:.1f} kN/m². Up to the effective [Spannung:sg] that the "
+            "[Boden:sg] carried at the depth of the [Fundamentsohle:sg] before excavation, σ'_v = "
+            "{sigma_v:.1f} kN/m², it reloads the [Boden:sg], q_W = {q_W:.1f} kN/m²; the rest is "
+            "first loading, q_E = {q_E:.1f} kN/m². The [Grundwasser:sg] is taken at its highest "
+            "level, t_1 = {t1:.2f} m: this gives the larger [Setzung:sg]. The layers from the "
+            "[Fundamentsohle:sg] down come from the [Baugrund:sg] entered in the [Fundament:sg]."),
+    "Aussenwand": "Exterior [Wand:sg]",
+    "Breite der Stütze c_x": "Width of the [Stütze:sg] c_x",
+    "Breite der Stütze c_y": "Width of the [Stütze:sg] c_y",
+    "Breiter Streifen mit Haken": "Wide strip [Fundament:sg] with hooks",
+    (
+        "Das Fundament ist nicht starr, K < 0.1 (Kap. 11.3): die Setzung rechnet schlaff, unter "
+        "der Mitte."):
+        (
+            "The [Fundament:sg] is not rigid, K < 0.1 (ch. 11.3): the [Setzung:sg] is calculated "
+            "as flexible, below the centre."),
+    (
+        "Das Kippen prüft das Fundament selbst, nach Typ 1 mit γ_G,inf = {kipp:.2f} ({stelle}). "
+        "Mit den Kombinationen hier, nach Typ 2 und mit mehr Normalkraft, läge es auf der "
+        "unsicheren Seite – darum steht es hier nicht. Die Tabelle zeigt das des Fundaments."):
+        (
+            "The [Fundament:sg] checks overturning itself, according to type 1 with γ_G,inf = "
+            "{kipp:.2f} ({stelle}). With the combinations here, according to type 2 and with more "
+            "[Normalkraft:sg], it would be on the unsafe side – that is why it is not shown here. "
+            "The table shows that of the [Fundament:sg]."),
+    "Dicke der Bodenplatte h_P": "Thickness of the base [Platte:sg] h_P",
+    (
+        "Die Ausmitte der Last verkantet das Fundament; die Setzung rechnet mit der mittleren "
+        "Pressung (nach Vorgabe, nicht nachgeschlagen)."):
+        (
+            "The [Ausmitte:sg] of the [Last:sg] tilts the [Fundament:sg]; the [Setzung:sg] is "
+            "calculated with the mean contact pressure (by default, not looked up)."),
+    (
+        "Die seitliche Auflast rechnet der Grundbruch mit dem Boden unter der Sohle, «{boden}», "
+        "auch wo darüber «{darueber}» liegt (nach Vorgabe, nicht nachgeschlagen)."):
+        (
+            "For the lateral [Auflast:sg], the [Grundbruch:sg] check uses the [Boden:sg] below the"
+            " [Fundamentsohle:sg], “{boden}”, even where “{darueber}” lies above it (by default, "
+            "not looked up)."),
+    "Durchmesser der Stütze D": "Diameter of the [Stütze:sg] D",
+    "Durchmesser in der Bodenplatte ⌀_P": "Diameter in the base [Platte:sg] ⌀_P",
+    "Durchmesser oben ⌀_o": "Top diameter ⌀_o",
+    "Durchmesser ⌀_x": "Diameter ⌀_x",
+    "Durchmesser ⌀_y": "Diameter ⌀_y",
+    (
+        "Ein Fundament 2.6 × 2.2 m unter einer Stütze 400 × 400 mm, 1.2 m tief im siltigen Kies "
+        "über steifem Lehm, oben und unten bewehrt, die Stäbe am Rand aufgebogen. Im Wind klafft "
+        "die Fuge am Rand der Sohle. Grundbruch und Setzung rechnen mit, ans Fundament gebunden. "
+        "Erfüllt."):
+        (
+            "[Fundament:A] 2.6 × 2.2 m below [Stütze:a] 400 × 400 mm, 1.2 m deep in silty gravel "
+            "over stiff loam, reinforced at top and bottom, the bars bent up at the [Rand:sg]. "
+            "Under [Wind:sg], the base joint opens at the [Rand:sg] of the [Fundamentsohle:sg]. "
+            "[Grundbruch:Sg] and [Setzung:sg] are calculated as well, bound to the [Fundament:sg]."
+            " Satisfied."),
+    (
+        "Ein Streifen 1.2 m breit unter einer Aussenwand von 300 mm, die Bodenplatte nur innen, "
+        "die Sohle 1.0 m tief im steifen Lehm, mit Moment und Querkraft aus der Wand. Erfüllt."):
+        (
+            "A strip [Fundament:sg] 1.2 m wide below an exterior [Wand:sg] of 300 mm, the base "
+            "[Platte:sg] only on the inside, the [Fundamentsohle:sg] 1.0 m deep in stiff loam, "
+            "with [Moment:sg] and [Querkraft:sg] from the [Wand:sg]. Satisfied."),
+    (
+        "Ein Streifen 3.0 m breit und nur 0.35 m dick unter einer Wand von 250 mm, auf steifem "
+        "Lehm. So weit hinaus bleibt den Stäben gerade Länge, und sie enden mit Haken. Erfüllt."):
+        (
+            "A strip [Fundament:sg] 3.0 m wide and only 0.35 m thick below [Wand:a] of 250 mm, on "
+            "stiff loam. That far out, the bars keep a straight length, and they end with hooks. "
+            "Satisfied."),
+    (
+        "Eine runde Stütze ⌀400 in einer Bodenplatte von 0.3 m, darunter eine Vertiefung 2.2 × 2.2"
+        " m, 0.7 m dick, mit schrägen Seiten. Durch die Platte geht, was die Pressung ausserhalb "
+        "der Vertiefung trägt. Erfüllt."):
+        (
+            "A circular [Stütze:sg] ⌀400 in a base [Platte:sg] of 0.3 m, below it a thickening 2.2"
+            " × 2.2 m, 0.7 m thick, with sloping sides. The share carried by the contact pressure "
+            "outside the thickening passes through the [Platte:sg]. Satisfied."),
+    "Einzelfundament mit Moment": "Pad [Fundament:sg] with [Moment:sg]",
+    "Einzelfundamente": "Pad [Fundament:pl]",
+    "Einzugsbreite b_E": "Tributary width b_E",
+    "Einzugsfläche A_E": "Tributary area A_E",
+    (
+        "Gehört zum Einzelfundament «{name}»: entsteht bei jeder Rechnung neu aus ihm und lässt "
+        "sich nur dort ändern."):
+        (
+            "This [Eintrag:sg] belongs to the pad [Fundament:sg] “{name}”: every [Berechnung:sg] "
+            "recreates it from the [Fundament:sg], and it can only be changed there."),
+    (
+        "Gehört zum Streifenfundament «{name}»: entsteht bei jeder Rechnung neu aus ihm und lässt "
+        "sich nur dort ändern."):
+        (
+            "This [Eintrag:sg] belongs to the strip [Fundament:sg] “{name}”: every [Berechnung:sg]"
+            " recreates it from the [Fundament:sg], and it can only be changed there."),
+    "Grundbruch und Setzung": "[Grundbruch:Sg] and [Setzung:sg]",
+    "Höhe am Rand h_R": "Height at the [Rand:sg] h_R",
+    "Höhe der Auflast h_A": "Height of the [Auflast:sg] h_A",
+    (
+        "Je Kombination der Tragsicherheit stehen hier zwei: das Gewicht G von Fundament und "
+        "Auflast einmal mit γ_G,sup = {sup:.2f}, einmal mit γ_G,inf = {inf:.2f} ({stelle}); "
+        "massgebend ist die ungünstigere. An der Sohle N_Ed = N + γ_G · G, zum Moment kommt V · h,"
+        " und T_Ed kommt aus V. Wie gross sie sind, steht in der Herleitung des Fundaments."):
+        (
+            "For each [Tragsicherheit:sg] combination there are two here: the weight G of the "
+            "[Fundament:sg] and the [Auflast:sg] once with γ_G,sup = {sup:.2f}, once with γ_G,inf "
+            "= {inf:.2f} ({stelle}); the more unfavourable one governs. At the "
+            "[Fundamentsohle:sg], N_Ed = N + γ_G · G, V · h is added to the [Moment:sg], and T_Ed "
+            "comes from V. Their values are given in the [Herleitung:sg] of the [Fundament:sg]."),
+    "Kies, siltig": "Gravel, silty",
+    "Lastbeiwert γ_G,inf": "[Last:Sg] factor γ_G,inf",
+    "Lastbeiwert γ_G,inf für das Kippen": "[Last:Sg] factor γ_G,inf for overturning",
+    "Lastbeiwert γ_G,sup": "[Last:Sg] factor γ_G,sup",
+    "Lehm, steif": "Loam, stiff",
+    "Länge der Sohle B_x": "Length of the [Fundamentsohle:sg] B_x",
+    "Länge der Sohle B_y": "Length of the [Fundamentsohle:sg] B_y",
+    "Moment M_x": "[Moment:Sg] M_x",
+    "Neigung der Seiten α": "Inclination of the sides α",
+    "Querkraft V_x": "[Querkraft:Sg] V_x",
+    "Raumlast der Auflast γ_A": "[Raumlast:Sg] of the [Auflast:sg] γ_A",
+    "Streifen unter einer Aussenwand": "Strip [Fundament:sg] below an exterior [Wand:sg]",
+    "Streifenfundamente": "Strip [Fundament:pl]",
+    "Stütze in der Bodenplatte": "[Stütze:Sg] in the base [Platte:sg]",
+    "Stütze mit Moment": "[Stütze:Sg] with [Moment:sg]",
+    "Teilung oben s_o": "Top [Teilung:sg] s_o",
+    "Teilung s_x": "[Teilung:Sg] s_x",
+    "Teilung s_y": "[Teilung:Sg] s_y",
+    "Vertiefung in der Bodenplatte": "Thickening in the base [Platte:sg]",
+    "Wind": "[Wind:Sg]",
+    "aus Einzelfundament «{name}»": "from the pad [Fundament:sg] “{name}”",
+    "aus Streifenfundament «{name}»": "from the strip [Fundament:sg] “{name}”",
+    "das Fundament hat keine eingeschaltete Kombination der Tragsicherheit":
+        "the [Fundament:sg] has no [Tragsicherheit:sg] combination switched on",
+    "das Fundament rechnet nicht – warum, steht bei ihm":
+        "the [Fundament:sg] does not calculate – the reason is shown there",
+    (
+        "die Schichten enden {tiefe:.2f} m unter Terrain, die Sohle liegt {t:.2f} m tief – unter "
+        "«Schichten» eine Schicht anlegen oder dicker machen"):
+        (
+            "the layers end {tiefe:.2f} m below the terrain, the [Fundamentsohle:sg] lies {t:.2f} "
+            "m deep – under “Layers”, add a layer or make one thicker"),
+    "gehört zum Einzelfundament «{name}» – dort ändern":
+        "belongs to the pad [Fundament:sg] “{name}” – change it there",
+    "gehört zum Streifenfundament «{name}» – dort ändern":
+        "belongs to the strip [Fundament:sg] “{name}” – change it there",
+    "Überdeckung oben c_o": "[Betonüberdeckung:Sg] at top c_o",
+    "Überdeckung seitlich c_R": "Side [Betonüberdeckung:sg] c_R",
+    "Überdeckung unten c_u": "[Betonüberdeckung:Sg] at bottom c_u",
 }

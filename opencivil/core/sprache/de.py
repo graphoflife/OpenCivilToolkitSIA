@@ -217,6 +217,7 @@ WOERTER: Dict[str, Wort] = {
     "Grösstkorn": Wort("Grösstkorn", "Grösstkörner", "n"),
     "Festigkeitsklasse": Wort("Festigkeitsklasse", "Festigkeitsklassen", "f"),
     "Feuchteklasse": Wort("Feuchteklasse", "Feuchteklassen", "f"),
+    "Expositionsklasse": Wort("Expositionsklasse", "Expositionsklassen", "f"),
     "Faserrichtung": Wort("Faserrichtung", "Faserrichtungen", "f"),
     "Abrostung": Wort("Abrostung", "Abrostungen", "f"),
     "Mauerstein": Wort("Mauerstein", "Mauersteine", "m"),
