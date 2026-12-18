@@ -14,8 +14,12 @@ import { span } from './mathe.js';
 /** Wie breit die Bilder gezeichnet werden, in px -- die Hülle skaliert sie. */
 export const BREITE = 720;
 
-/** Eine Zahl mit fester Stellenzahl, für die Beschriftung. */
-export const zahl = (x, n) => Number(x).toFixed(n);
+/**
+ * Eine Zahl mit fester Stellenzahl, für die Beschriftung: mit dem
+ * Minuszeichen «−» wie die übrigen Bilder, nicht dem Bindestrich (bis
+ * 2026-12-18), und ohne Vorzeichen, wo sie auf null rundet.
+ */
+export const zahl = (x, n) => Number(x).toFixed(n).replace(/^-(?=[0.]*$)/, '').replace('-', '−');
 
 /**
  * Die Legende unter einem Bild: Zeilen aus Zellen, wie der Kern sie schreibt
