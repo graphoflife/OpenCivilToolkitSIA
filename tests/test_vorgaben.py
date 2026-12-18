@@ -14,6 +14,8 @@ from opencivil.core.einheiten import EINHEITSLOS, M
 from opencivil.core.vorgaben import Feld, Gruppe, mit_index
 from opencivil.durchstanzen.flaeche import Lage, Stuetzenform
 from opencivil.durchstanzen.stelle import KeArt, Naeherungsstufe, Plattenart
+from opencivil.erddruck.wand import Erddruckart
+from opencivil.erddruck.werk import Grundwasser
 from opencivil.geotechnik.verhalten import Verhalten
 from opencivil.pfahl.boden import Mantel
 from opencivil.pfahl.pfahl import Grundlage, Pfahlart, Spitze, Tragglied, Umrechnung
@@ -145,6 +147,27 @@ class TestMaskeWieHerleitung(unittest.TestCase):
                     erwartet += [(f"Schicht {i}: {schicht['name']}", f"{feld}_{i}")
                                  for _, feld in maske("pfahlschicht", schicht)]
                 self.assertEqual(erwartet, herleitung(p.aufbauen().pfaehle[t.kennung]))
+
+    def test_erddruck(self):
+        """
+        Jede Stellung von Erddruckart und Grundwasser, darunter eine Schicht
+        je Verhalten: die Zahlen des Bodens liest die Wand am Boden, in der
+        Maske steht je Schicht nur ihre Dicke.
+        """
+        for art, grundwasser in itertools.product(Erddruckart, Grundwasser):
+            with self.subTest(art=art, grundwasser=grundwasser):
+                p = Projekt(name="Probe")
+                p.fluessigkeit()
+                boden = p.eigener_boden(c_k=5.0, s_u=50.0).kennung
+                k = p.erddruck("W", art=art.value, grundwasser=grundwasser.value)
+                k.schicht("Lehm", d=1.0, boden=boden, verhalten="undrainiert")
+                k.schicht("Kies", d=3.0, boden=boden)
+                eintrag = k.als_dict()
+                erwartet = maske("erddruck", eintrag)
+                for i, schicht in enumerate(eintrag["schichten"], start=1):
+                    erwartet += [(f"Schicht {i}: {schicht['name']}", f"{feld}_{i}")
+                                 for _, feld in maske("erddruckschicht", schicht)]
+                self.assertEqual(erwartet, herleitung(p.aufbauen().objekte("erddruck")[k.kennung]))
 
     def test_mauerwerk(self):
         """

@@ -225,8 +225,8 @@ def fall_loeschen(projekt: Projekt, kennung: str, fall: str) -> Dict[str, Any]:
 @anfrage
 def schicht_anlegen(projekt: Projekt, kennung: str, sprache: Sprache = "de") -> Dict[str, Any]:
     """
-    «+ Schicht» am Bauteil ``kennung``, der Setzung oder dem Pfahl: unten
-    angefuegt, mit dem ersten Boden des Projekts
+    «+ Schicht» am Bauteil ``kennung``, der Setzung, dem Pfahl oder dem
+    Erddruck: unten angefuegt, mit dem ersten Boden des Projekts
     (:meth:`~opencivil.projekt.boden.MitSchichten.schicht_anlegen`). Bis
     2026-12-18 legte die Seite sie selbst an, ohne Boden.
     """

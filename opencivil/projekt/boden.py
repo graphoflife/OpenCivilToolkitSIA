@@ -7,8 +7,8 @@ der Boden selbst, ein Material des Projekts (:mod:`opencivil.material.boden`),
 und das Verhalten, mit dem er traegt -- geerbt vom Boden unter einem
 Fundament, von der Schicht eines Pfahls und vom Boden einer Boeschung. Die
 Schicht einer Setzung waehlt nur den Boden: sie traegt nicht, sie
-drueckt sich zusammen. Dazu «+ Schicht» der Setzung und des Pfahls
-(:class:`MitSchichten`).
+drueckt sich zusammen. Dazu «+ Schicht» der Setzung, des Pfahls und des
+Erddrucks (:class:`MitSchichten`).
 
 Bis 2026-12-11 standen die Zahlen der Festigkeit dreimal da, mit drei
 Beschriftungen; bis 2026-12-18 hier einmal, als Felder jedes Eintrags --
@@ -45,8 +45,9 @@ class Bodenwahl(Beschreibung):
 
 class MitSchichten:
     """
-    Ein Eintrag mit Schichten, die je einen Boden waehlen -- Setzung und Pfahl:
-    ``schichten`` ist ihre Liste, :attr:`SCHICHT` die Klasse einer Schicht.
+    Ein Eintrag mit Schichten, die je einen Boden waehlen -- Setzung, Pfahl
+    und Erddruck: ``schichten`` ist ihre Liste, :attr:`SCHICHT` die Klasse
+    einer Schicht.
     """
 
     SCHICHT: ClassVar[type]

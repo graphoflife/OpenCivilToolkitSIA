@@ -33,6 +33,7 @@ from opencivil.projekt.balkensystem import BalkensystemEintrag
 from opencivil.projekt.balkensystem3d import Balkensystem3dEintrag
 from opencivil.projekt.balkensystem_analytisch import BalkensystemAnalytischEintrag
 from opencivil.projekt.erdbeben import ErdbebenEintrag
+from opencivil.projekt.erddruck import ErddruckEintrag
 from opencivil.projekt.grundbruch import GrundbruchEintrag
 from opencivil.projekt.pfahl import PfahlEintrag
 from opencivil.projekt.lesen import felder_pruefen, inhalt_pruefen
@@ -123,6 +124,9 @@ class Projekt(Baukasten, Beschreibung):
 
     boeschungen: List[BoeschungEintrag] = field(default_factory=list)
     """Böschungen im Schnitt, aus Schichten und Grundwasser -- für ihre Stabilität."""
+
+    erddruecke: List[ErddruckEintrag] = field(default_factory=list)
+    """Wände mit dem Boden dahinter, für ihren Erddruck -- Schichten, Grundwasser und Auflast."""
 
     erdbeben: List[ErdbebenEintrag] = field(default_factory=list)
     """Gebäude im Erdbeben, nach dem Ersatzkraftverfahren -- Geschosse, jedes mit seinem Kern."""

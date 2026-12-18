@@ -36,6 +36,7 @@ import { ZEICHEN as BOESCHUNG } from './sinnbilder_boeschung.js';
 import { ZEICHEN as DECKE } from './sinnbilder_decke.js';
 import { ZEICHEN as DURCHSTANZEN } from './sinnbilder_durchstanzen.js';
 import { ZEICHEN as ERDBEBEN } from './sinnbilder_erdbeben.js';
+import { ZEICHEN as ERDDRUCK } from './sinnbilder_erddruck.js';
 import { ZEICHEN as FACHWERKMODELL } from './sinnbilder_fachwerkmodell.js';
 import { ZEICHEN as GRUNDBRUCH } from './sinnbilder_grundbruch.js';
 import { ZEICHEN as MAUERWERK } from './sinnbilder_mauerwerk.js';
@@ -277,8 +278,8 @@ const ZEICHEN = {
  * Die Zeichen der Apps aus ihren Dateien. Einen Namen, den es schon gibt,
  * meldet es: in JavaScript gälte sonst wortlos der zweite.
  */
-for (const tafel of [BALKENSYSTEM, BOESCHUNG, DECKE, DURCHSTANZEN, ERDBEBEN, FACHWERKMODELL, GRUNDBRUCH,
-  MAUERWERK, PFAHL, PLATTE, QUERSCHNITTSANALYSE, SETZUNG]) {
+for (const tafel of [BALKENSYSTEM, BOESCHUNG, DECKE, DURCHSTANZEN, ERDBEBEN, ERDDRUCK, FACHWERKMODELL,
+  GRUNDBRUCH, MAUERWERK, PFAHL, PLATTE, QUERSCHNITTSANALYSE, SETZUNG]) {
   for (const [name, zeichen] of Object.entries(tafel)) {
     if (ZEICHEN[name]) throw new Error(`sinnbilder.js: das Zeichen «${name}» gibt es schon.`);
     ZEICHEN[name] = zeichen;

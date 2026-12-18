@@ -606,6 +606,34 @@
 .pf-verlauf { display: block; width: 100%; max-width: 168px; height: auto; }
 .pf-d-grenze { fill: none; stroke: var(--verlauf); stroke-width: 1.2; stroke-dasharray: 5 3; }
 
+/* ------------------------------------------------------------- Erddruck -- */
+
+/* Die Situation (ed_zeichnung.js): die Schichten in der Farbe ihres Bodens,
+   wie in der Böschung (.bo-schicht), ohne Boden grau, ihre Grenzen zart.
+   Links die Druckfigur: der Erddruck kräftig in der Farbe der Lasten, was
+   die veränderliche Auflast dazugibt heller, aussen der Wasserdruck blau,
+   umrissen. Der Gleitkeil im Violett des Systems -- gestrichelt, wo er nur
+   zeigt, wo der aktive Erddruck gleiten liesse. Wand, Gelände, Auflast,
+   Wasser und Masse teilt sie mit dem Grundbruch. */
+.ed-schicht-ohne { fill: var(--flaeche-2); stroke: var(--flaeche-2); stroke-width: .8; }
+.ed-grenze { fill: none; stroke: var(--schrift-zart); stroke-width: 1; }
+.ed-figur { stroke: none; }
+.ed-figur-erddruck { fill: color-mix(in srgb, var(--last) 42%, transparent); }
+.ed-figur-auflast { fill: color-mix(in srgb, var(--last) 16%, transparent); }
+.ed-figur-wasser { fill: color-mix(in srgb, var(--wasser) 30%, transparent); }
+.ed-umriss { fill: none; stroke: var(--schrift); stroke-width: 1.2; stroke-linejoin: round; }
+.ed-keil { fill: color-mix(in srgb, var(--system) 12%, transparent); stroke: none; }
+.ed-gleitflaeche { fill: none; stroke: var(--system); stroke-width: 2.2; stroke-linejoin: round; }
+.ed-gleitflaeche.ist-gestrichelt { stroke-dasharray: 7 5; }
+.ed-wasserkraft .gb-pfeil-schaft { stroke: var(--wasser); stroke-width: 2.4; }
+.ed-wasserkraft .gb-pfeil-spitze { fill: var(--wasser); }
+.ed-wassertext { fill: var(--wasser-tief); font-weight: 700; }
+.ed-angriff { fill: var(--schrift); stroke: var(--flaeche); stroke-width: 1.2; }
+.ed-ohne-keil { fill: var(--schrift-matt); font-style: italic; }
+/* Im Fenster der Wand und des Geländes: wohin α und β zählen. */
+.ed-neigung { display: block; width: 100%; max-width: 260px; height: auto; margin: 6px 0 2px; }
+.ed-winkeltext { font-weight: 700; }
+
 /* ---------------------------------------------------------- Durchstanzen -- */
 
 /* Der Grundriss: Stütze, Plattenrand, Aussparungen, Nachweisschnitt. Was

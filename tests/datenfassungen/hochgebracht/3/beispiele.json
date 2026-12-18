@@ -1,5 +1,5 @@
 {
-  "datenfassung": 4,
+  "datenfassung": 5,
   "projekte": [
     {
       "name": "OCT Projekt",
@@ -2339,6 +2339,7 @@
           "beschreibung": ""
         }
       ],
+      "erddruecke": [],
       "erdbeben": [
         {
           "vergeben": {},
@@ -14387,6 +14388,7 @@
           "beschreibung": "Eine unendlich lange Böschung im Erdbeben, das Wasser hangparallel 1.5 m unter dem Gelände."
         }
       ],
+      "erddruecke": [],
       "erdbeben": [
         {
           "vergeben": {},
@@ -15989,6 +15991,7 @@
       "setzungen": [],
       "pfaehle": [],
       "boeschungen": [],
+      "erddruecke": [],
       "erdbeben": [
         {
           "vergeben": {},

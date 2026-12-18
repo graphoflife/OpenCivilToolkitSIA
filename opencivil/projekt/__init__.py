@@ -40,6 +40,9 @@ Aufgabe ein Modul::
                    Grundwasser, Grundlage des äusseren Widerstands, Kombinationen
     boeschung.py   eine Böschung im Schnitt: Schichten als Linien ihrer
                    Oberkante mit ihrem Boden, Grundwasserspiegel
+    erddruck.py    eine Wand mit dem Boden dahinter: Höhe und Neigung,
+                   Gelände mit Auflast, Schichten mit ihrem Boden,
+                   Grundwasser, Art des Erddrucks und Beiwerte
     erdbeben.py    ein Gebaeude im Erdbeben: Standort, Verhaltensbeiwerte,
                    Geschosse, jedes mit seinem Kern aus einer
                    Querschnittsanalyse
@@ -103,6 +106,7 @@ from opencivil.projekt.pfahl import (
     PfahlEintrag, PfahlkombinationEintrag, PfahlschichtEintrag,
 )
 from opencivil.projekt.erdbeben import ErdbebenEintrag, GeschossEintrag
+from opencivil.projekt.erddruck import ErddruckEintrag, ErddruckschichtEintrag
 from opencivil.projekt.durchstanzen import (
     AussparungEintrag, DurchstanzEintrag, GrundrissknotenEintrag,
 )
@@ -145,7 +149,7 @@ __all__ = [
     "GrundbruchEintrag", "GrundbruchkombinationEintrag",
     "SchichtEintrag", "SetzungEintrag",
     "PfahlEintrag", "PfahlkombinationEintrag", "PfahlschichtEintrag",
-    "ErdbebenEintrag", "GeschossEintrag",
+    "ErdbebenEintrag", "GeschossEintrag", "ErddruckEintrag", "ErddruckschichtEintrag",
     "AussparungEintrag", "DurchstanzEintrag", "GrundrissknotenEintrag",
     "DeckeEintrag", "DeckendiagrammEintrag", "DeckenknotenEintrag", "DeckenplatteEintrag",
     "DeckenschnittEintrag", "FlaechenlastEintrag",

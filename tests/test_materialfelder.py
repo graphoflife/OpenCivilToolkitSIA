@@ -13,6 +13,7 @@ schützt und dass die Seite dieselbe Regel liest wie der Kern.
 import json
 import unittest
 
+from opencivil.erddruck.werk import Grundwasser
 from opencivil.geotechnik.verhalten import Verhalten
 from opencivil.pfahl.pfahl import Pfahlart
 from opencivil.projekt import Projekt
@@ -82,6 +83,16 @@ class TestMaterialfelder(unittest.TestCase):
         g.verhalten = Verhalten.DRAINIERT
         self.assertIn(g, p.verweise(wasser))
 
+    def test_ohne_grundwasser_wirkt_kein_wasser(self):
+        """Eine Wand ohne Grundwasser schützt das Wasser nicht vor dem Löschen."""
+        p = Projekt.neu()
+        k = p.erddruck("Wand")
+        wasser = k.wasser
+        self.assertTrue(wasser)
+        self.assertNotIn(k, p.verweise(wasser))
+        k.grundwasser = Grundwasser.MIT
+        self.assertIn(k, p.verweise(wasser))
+
     def test_ein_eigenes_material_braucht_keinen_stoff(self):
         """Wird aus dem Beton des Systems ein eigenes Material, schützt es den Beton nicht mehr."""
         p = Projekt.neu()
@@ -123,7 +134,7 @@ class TestMaterialfelder(unittest.TestCase):
                     self.assertEqual(seite_wirkt(angaben[f.name], e.als_dict()), kern,
                                      f"{e.name}, {f.name}")
                     stellungen.add((katalogname(type(e)), kern))
-        self.assertEqual(stellungen, {(k, j) for k in ("pfahl", "grundbruch", "boeschung")
+        self.assertEqual(stellungen, {(k, j) for k in ("pfahl", "grundbruch", "boeschung", "erddruck")
                                       for j in (True, False)})
 
 
