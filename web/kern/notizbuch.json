@@ -9226,11 +9226,16 @@
         "grundstruktur",
         "aus_staeben",
         "liegt_achsparallel",
+        "_besondere",
+        "_linien",
+        "_platz_von",
+        "_netz",
         "_knoten",
+        "_passt",
         "_zu_viele",
         "_staebe",
+        "_auf_dem_raster",
         "_auf_innen",
-        "_rasterknoten_auf",
         "im_material"
       ]
     },
@@ -9337,6 +9342,7 @@
       "kurz": "aus der Form des SIMP die möglichen Stäbe eines Fachwerks.",
       "stichworte": [
         "moegliche_staebe",
+        "_ecken",
         "_element_bei",
         "ausgeduennt",
         "mittellinien",

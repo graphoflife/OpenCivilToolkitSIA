@@ -78,14 +78,6 @@ SAETZE: Dict[str, str] = {
         (
             "a [Knoten:un], [Rand:sul] o all’interno: fisso in x e y, solo in x o solo in y – "
             "insieme trattengono [Scheibe:il] in modo che non possa né spostarsi né ruotare"),
-    (
-        "aus den Mittellinien der Form gelesen: Knoten, wo eine Linie endet, sich verzweigt oder "
-        "knickt, und an Lagern und Lasten – die Kräfte wählt dieselbe Optimierung wie bei der "
-        "Ground Structure"):
-        (
-            "ricavata dalle linee mediane della forma: [Knoten:pl] dove una linea finisce, si "
-            "dirama o piega, e [Auflager:ai] e [Last:ai] – le forze sono scelte dalla stessa "
-            "ottimizzazione della Ground Structure"),
     "bis [m]": "a [m]",
     (
         "die Scheibe in Quadrate der Netzweite geteilt, jedes mit einer Dichte zwischen 0 und 1 – "
@@ -152,4 +144,12 @@ SAETZE: Dict[str, str] = {
         (
             "«{name}» esiste solo per la Ground Structure – la forma non conosce una direzione "
             "della trazione."),
+    (
+        "aus den Mittellinien der Form gelesen: Knoten, wo eine Linie endet, sich verzweigt oder "
+        "knickt, an Lagern und Lasten und an den Ecken – die Kräfte wählt dieselbe Optimierung wie"
+        " bei der Ground Structure"):
+        (
+            "ricavata dalle linee mediane della forma: [Knoten:pl] dove una linea finisce, si "
+            "dirama o piega, [Auflager:ai], [Last:ai] e ai vertici – le forze sono scelte dalla "
+            "stessa ottimizzazione della Ground Structure"),
 }

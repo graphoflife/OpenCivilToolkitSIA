@@ -75,8 +75,10 @@ def _gesucht(p: Protokoll, gefunden: Suchergebnis, einstellung: Einstellung) -> 
     """Wie die Ground Structure das Fachwerk suchte."""
     werte = dict(n=gefunden.runden, im_modell=gefunden.im_modell)
     saetze = [T("Gesucht nach dem Verfahren Ground Structure ({quelle}): Knoten im Raster der Weite "
-                "h = {weite:g} m, dazu die Punkte der Lager und Lasten und die Ecken der Umrisse; je "
-                "zwei Knoten ein möglicher Stab, wenn er ganz im Material liegt – {moeglich} Stäbe.",
+                "h = {weite:g} m, dessen Linien auch durch jedes Lager, jede Last und jede Ecke an "
+                "einem waagrechten oder senkrechten Rand gehen, dazu die übrigen Ecken der Umrisse; "
+                "je zwei Knoten ein möglicher Stab, wenn er ganz im Material liegt – {moeglich} "
+                "Stäbe.",
                 quelle=normstelle(suche.QUELLE), weite=einstellung.weite, moeglich=gefunden.moeglich)]
     if einstellung.zug_achsparallel:
         saetze.append(T("{wahl}: ein geneigter Stab trägt nur Druck.", wahl=ZUG_ACHSPARALLEL))
@@ -121,12 +123,13 @@ def _aus_der_form(p: Protokoll, gefunden: Suchergebnis, einstellung: Formeinstel
              name="Steifste Form")
     p.text(verbunden((
         T("Aus der Form liest das Werkzeug das Fachwerk ({quelle}): ihre Mittellinien, mit Knoten, "
-          "wo eine endet, sich verzweigt oder knickt, und an jedem Lager und jeder Last. Je zwei "
-          "Knoten sind ein möglicher Stab, wenn er ganz im Material liegt – {moeglich} Stäbe; einer "
-          "neben der Form kostet in der Optimierung bis {neben:g}-mal so viel wie in ihr. Dieselbe "
-          "lineare Optimierung wie bei der Ground Structure wählt die Kräfte im Gleichgewicht mit "
-          "dem kleinsten V.", quelle=normstelle(skelett.QUELLE), moeglich=gefunden.moeglich,
-          neben=skelett.NEBEN), _danach(einstellung)), " "))
+          "wo eine endet, sich verzweigt oder knickt, und an jedem Lager und jeder Last; dazu ist "
+          "jede Ecke der Umrisse ein Knoten. Je zwei Knoten sind ein möglicher Stab, wenn er ganz "
+          "im Material liegt – {moeglich} Stäbe; einer neben der Form kostet in der Optimierung bis "
+          "{neben:g}-mal so viel wie in ihr. Dieselbe lineare Optimierung wie bei der Ground "
+          "Structure wählt die Kräfte im Gleichgewicht mit dem kleinsten V.",
+          quelle=normstelle(skelett.QUELLE), moeglich=gefunden.moeglich, neben=skelett.NEBEN),
+        _danach(einstellung)), " "))
     _ziel(p)
 
 

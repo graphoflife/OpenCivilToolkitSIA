@@ -880,13 +880,6 @@ SAETZE: Dict[str, str] = {
             "sous [Platte:le] : chaque image de [Platte:le], y compris [Durchbiegung:le], "
             "[Schnitt:un] à travers [Feld:les] et M et V d’[Träger:un]."),
     (
-        "Dieselbe Wand mit «Zug nur waagrecht und senkrecht»: Zugstäbe liegen wie eine Bewehrung. "
-        "Im Raster von 1 m ginge so kein Fachwerk auf, darum 0.5 m. Dann «Fachwerk suchen»."):
-        (
-            "La même [Wand:sg] avec « Traction seulement horizontale et verticale » : les tirants "
-            "sont disposés comme [Bewehrung:un]. Avec une trame de 1 m, [Fachwerk:aucun] ne "
-            "fonctionnerait ainsi, d’où 0.5 m. Puis « Chercher [Fachwerk:un] »."),
-    (
         "Dieselbe Wand nach dem Verfahren SIMP im Netz von 0.2 m: «Fachwerk suchen» verteilt das "
         "Material zur steifsten Form, und daraus liest das Werkzeug ein Fachwerk."):
         (
@@ -1592,4 +1585,11 @@ SAETZE: Dict[str, str] = {
             "[Stütze:sg] reprend F/2, en haut et en bas avec [Moment:le] FL/4, et la traverse se "
             "déplace de FL³/(24EI)."),
     "Zweifeldträger": "[Balken:Sg] à deux [Feld:pl]",
+    (
+        "Dieselbe Wand mit «Zug nur waagrecht und senkrecht»: Zugstäbe liegen wie eine Bewehrung, "
+        "hier im Raster von 0.5 m. Dann «Fachwerk suchen»."):
+        (
+            "La même [Wand:sg] avec « Traction seulement horizontale et verticale » : les tirants "
+            "sont disposés comme [Bewehrung:un], ici avec une trame de 0.5 m. Puis « Chercher "
+            "[Fachwerk:un] »."),
 }

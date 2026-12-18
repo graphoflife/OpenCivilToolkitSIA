@@ -80,7 +80,6 @@ SAETZE: Dict[str, str] = {
         "la quota [Scheibe:del] attribuita alla forma – meno dà [Stab:pl] più snelle",
     "um das Lager {an} drehen": "ruotare attorno [Auflager:al] {an}",
     "um den Punkt {als_ort_pol} drehen": "ruotare attorno al punto {als_ort_pol}",
-    "über {HOECHSTENS_KNOTEN}": "oltre {HOECHSTENS_KNOTEN}",
     (
         "Geneigte Stäbe tragen nur Druck – den Zug nehmen waagrechte und senkrechte Stäbe auf, wie"
         " eine Bewehrung in x und y"):
@@ -167,15 +166,6 @@ SAETZE: Dict[str, str] = {
             "giro dopo giro si aggiungono [Stab:i] che abbassano ancora V – dopo il giro {n} non "
             "se n’è aggiunta più nessuna, con {im_modell} [Stab:pl] considerate."),
     (
-        "Gesucht nach dem Verfahren Ground Structure ({quelle}): Knoten im Raster der Weite h = "
-        "{weite:g} m, dazu die Punkte der Lager und Lasten und die Ecken der Umrisse; je zwei "
-        "Knoten ein möglicher Stab, wenn er ganz im Material liegt – {moeglich} Stäbe."):
-        (
-            "Cercato con [Verfahren:il] Ground Structure ({quelle}): [Knoten:pl] in una griglia di"
-            " passo h = {weite:g} m, più i punti [Auflager:dei] e [Last:dei] e i vertici dei "
-            "contorni; ogni coppia di [Knoten:pl] è [Stab:un] possibile se giace interamente "
-            "[Material:nel] – {moeglich} [Stab:pl]."),
-    (
         "Gesucht nach dem Verfahren SIMP ({quelle}): die Scheibe in {elemente} quadratische "
         "Elemente der Seite h = {weite:g} m geteilt, jedes mit einer Dichte zwischen 0 und 1, "
         "gemittelt über die Nachbarn bis {filter:g} h. Die Steifigkeit eines Elements wächst mit "
@@ -255,22 +245,43 @@ SAETZE: Dict[str, str] = {
     "weit über {HOECHSTENS_KNOTEN}": "ben oltre {HOECHSTENS_KNOTEN}",
     "{wahl}: ein geneigter Stab trägt nur Druck.":
         "«{wahl}»: [Stab:un] inclinata porta solo compressione.",
-    (
-        "Aus der Form liest das Werkzeug das Fachwerk ({quelle}): ihre Mittellinien, mit Knoten, "
-        "wo eine endet, sich verzweigt oder knickt, und an jedem Lager und jeder Last. Je zwei "
-        "Knoten sind ein möglicher Stab, wenn er ganz im Material liegt – {moeglich} Stäbe; einer "
-        "neben der Form kostet in der Optimierung bis {neben:g}-mal so viel wie in ihr. Dieselbe "
-        "lineare Optimierung wie bei der Ground Structure wählt die Kräfte im Gleichgewicht mit "
-        "dem kleinsten V."):
-        (
-            "Dalla forma lo strumento legge [Fachwerk:il] ({quelle}): le sue linee mediane, con "
-            "[Knoten:pl] dove una termina, si dirama o fa un gomito, e in ogni [Auflager:sg] e "
-            "ogni [Last:sg]. Ogni coppia di [Knoten:pl] è [Stab:un] possibile se giace interamente"
-            " [Material:nel] – {moeglich} [Stab:pl]; una fuori dalla forma nell’ottimizzazione "
-            "costa fino al fattore {neben:g} rispetto a una al suo interno. La stessa "
-            "ottimizzazione lineare della Ground Structure sceglie le forze in [Gleichgewicht:sg] "
-            "con il V minimo."),
     "x und y": "x e y",
     "nur x": "solo x",
     "nur y": "solo y",
+    (
+        "Gesucht nach dem Verfahren Ground Structure ({quelle}): Knoten im Raster der Weite h = "
+        "{weite:g} m, dessen Linien auch durch jedes Lager, jede Last und jede Ecke an einem "
+        "waagrechten oder senkrechten Rand gehen, dazu die übrigen Ecken der Umrisse; je zwei "
+        "Knoten ein möglicher Stab, wenn er ganz im Material liegt – {moeglich} Stäbe."):
+        (
+            "Cercato con [Verfahren:il] Ground Structure ({quelle}): [Knoten:pl] in una griglia di"
+            " passo h = {weite:g} m, le cui linee passano anche per ogni [Auflager:sg], ogni "
+            "[Last:sg] e ogni vertice su [Rand:un] orizzontale o verticale, più gli altri vertici "
+            "dei contorni; ogni coppia di [Knoten:pl] è [Stab:un] possibile se giace interamente "
+            "[Material:nel] – {moeglich} [Stab:pl]."),
+    (
+        "Aus der Form liest das Werkzeug das Fachwerk ({quelle}): ihre Mittellinien, mit Knoten, "
+        "wo eine endet, sich verzweigt oder knickt, und an jedem Lager und jeder Last; dazu ist "
+        "jede Ecke der Umrisse ein Knoten. Je zwei Knoten sind ein möglicher Stab, wenn er ganz im"
+        " Material liegt – {moeglich} Stäbe; einer neben der Form kostet in der Optimierung bis "
+        "{neben:g}-mal so viel wie in ihr. Dieselbe lineare Optimierung wie bei der Ground "
+        "Structure wählt die Kräfte im Gleichgewicht mit dem kleinsten V."):
+        (
+            "Dalla forma lo strumento legge [Fachwerk:il] ({quelle}): le sue linee mediane, con "
+            "[Knoten:pl] dove una termina, si dirama o fa un gomito, e in ogni [Auflager:sg] e "
+            "ogni [Last:sg]; inoltre ogni vertice dei contorni è [Knoten:un]. Ogni coppia di "
+            "[Knoten:pl] è [Stab:un] possibile se giace interamente [Material:nel] – {moeglich} "
+            "[Stab:pl]; una fuori dalla forma nell’ottimizzazione costa fino al fattore {neben:g} "
+            "rispetto a una al suo interno. La stessa ottimizzazione lineare della Ground "
+            "Structure sceglie le forze in [Gleichgewicht:sg] con il V minimo."),
+    (
+        "Mit der Rasterweite {weite:g} m lägen {anzahl} Knoten in der Scheibe – mehr als "
+        "{HOECHSTENS_KNOTEN} sucht das Werkzeug nicht. Auch ein gröberes Raster hilft nicht: seine"
+        " Linien gehen durch jedes Lager, jede Last und jede Ecke an einem waagrechten oder "
+        "senkrechten Rand, und das sind zu viele."):
+        (
+            "Con il passo della griglia di {weite:g} m, {anzahl} [Knoten:pl] si troverebbero "
+            "[Scheibe:nel] – lo strumento non ne cerca più di {HOECHSTENS_KNOTEN}. Nemmeno una "
+            "griglia più grossolana aiuta: le sue linee passano per ogni [Auflager:sg], ogni "
+            "[Last:sg] e ogni vertice su [Rand:un] orizzontale o verticale, e sono troppi."),
 }

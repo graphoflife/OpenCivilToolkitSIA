@@ -300,8 +300,8 @@ SAMMLUNG: Dict[str, Tuple[Beispiel, ...]] = {
               "Fachwerk – Runde um Runde, zum Zusehen."))),
         Beispiel(T("Zug nur waagrecht und senkrecht"), PRUEF, (
             T("Dieselbe Wand mit «Zug nur waagrecht und senkrecht»: Zugstäbe liegen wie eine "
-              "Bewehrung. Im Raster von 1 m ginge so kein Fachwerk auf, darum 0.5 m. Dann "
-              "«Fachwerk suchen».")), name="Wandscheibe, Zug waagrecht und senkrecht"),
+              "Bewehrung, hier im Raster von 0.5 m. Dann «Fachwerk suchen».")),
+                 name="Wandscheibe, Zug waagrecht und senkrecht"),
         Beispiel(T("Nach SIMP"), PRUEF, (
             T("Dieselbe Wand nach dem Verfahren SIMP im Netz von 0.2 m: «Fachwerk suchen» "
               "verteilt das Material zur steifsten Form, und daraus liest das Werkzeug ein "

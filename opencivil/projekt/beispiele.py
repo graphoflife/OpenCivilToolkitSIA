@@ -430,9 +430,8 @@ def _fachwerkmodell(p: Projekt) -> None:
     Eine Wandscheibe 6 × 3 m mit einer Türe, links fest, rechts auf einem
     Rollenlager, oben zwei Lasten -- eine schräg. Gesucht im Raster von 1 m;
     dieselbe Wand noch einmal mit «Zug nur waagrecht und senkrecht», im
-    Raster von 0.5 m: mit 1 m ginge so kein Fachwerk auf. Und ein drittes Mal
-    nach dem Verfahren SIMP, im Netz von 0.2 m. Ihre Fachwerke sucht erst
-    :func:`jeder_nachweis`.
+    Raster von 0.5 m, und ein drittes Mal nach dem Verfahren SIMP, im Netz
+    von 0.2 m. Ihre Fachwerke sucht erst :func:`jeder_nachweis`.
     """
     for name, art in WANDSCHEIBEN:
         _wandscheibe(p.fachwerkmodell(name), art)

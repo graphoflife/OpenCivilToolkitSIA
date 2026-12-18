@@ -108,7 +108,7 @@ const VORRAT = {
     "web/js/einrichtung.js?v=60b4b499e7ad",
     "web/js/einstellungen.js?v=2c849806c799",
     "web/js/erdbeben.js?v=fefe30ae80ae",
-    "web/js/fachwerkmodell.js?v=15cae03e397a",
+    "web/js/fachwerkmodell.js?v=832ad210eae1",
     "web/js/faelle.js?v=c34a135a9ff6",
     "web/js/fallantwort.js?v=cab91f08ea3e",
     "web/js/fassung.js?v=279beeab3c42",
@@ -190,11 +190,11 @@ const VORRAT = {
     "web/js/variablen.js?v=7af545f1ee32",
     "web/js/zeichnen.js?v=82915fe1c068",
     "web/js/zustand.js?v=61901577cbd7",
-    "web/kern/notizbuch.json?v=c0fe9ab7b70f",
-    "web/kern/quellen.json?v=e1def1da156e",
-    "web/sprachen/en.json?v=c6661bf16a60",
-    "web/sprachen/fr.json?v=3db5fc2e8939",
-    "web/sprachen/it.json?v=2458b4df75b8"
+    "web/kern/notizbuch.json?v=14217c13189d",
+    "web/kern/quellen.json?v=80333b8ca0bb",
+    "web/sprachen/en.json?v=e855fe489eea",
+    "web/sprachen/fr.json?v=d65023323559",
+    "web/sprachen/it.json?v=a9896b22be52"
   ],
   "fremd": {
     "web/vendor/jetbrains-mono/": {

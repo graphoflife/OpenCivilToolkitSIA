@@ -10,12 +10,14 @@ import unittest
 from opencivil.core.protokoll import HinweisArt, HinweisBlock, TabellenBlock, TextBlock
 from opencivil.fachwerkmodell.grundstruktur import liegt_achsparallel
 from opencivil.fachwerkmodell.optimierung import Gleichgewicht, optimieren
-from opencivil.fachwerkmodell.suche import ZUG_ACHSPARALLEL, _grundstruktur, abdruck, optimum
+from opencivil.fachwerkmodell.suche import (OFFEN_HOECHSTENS, ZUG_ACHSPARALLEL, _grundstruktur, abdruck,
+                                            optimum)
 from opencivil.fachwerkmodell.werk import IM_FENSTER, VERALTET
 from opencivil.projekt import Projekt, beispiele
 from opencivil.projekt.aufbau.fachwerkmodell import einstellung_von, modell_von
 from opencivil.web import dienst
 
+from tests.test_fachwerkmodell import wandscheibe
 from tests.test_fachwerksuche import befund_von, gesucht, konsole
 
 #: Was die Last des Streifens sagt, wenn kein Fachwerk sie trägt.
@@ -98,6 +100,63 @@ class TestKonsole(unittest.TestCase):
         alle = optimum(gs, range(len(gs.staebe)), e, skala)
         fw = gesucht(mit_schalter(konsole(0.5)))["fachwerk"]
         self.assertAlmostEqual(fw["V"], alle.ziel * skala / 1e3, places=3)
+
+
+class TestWandscheibe(unittest.TestCase):
+    """
+    Die Wand mit Türe aus tests/test_fachwerkmodell.py mit dem Schalter. Bis
+    2026-12-17 ging sie in manchen Rastern nicht auf: lagen keine Linien des
+    Rasters auf den Kanten der Türe, liess sich kein Zugband um die Türe
+    herum verankern -- im Raster von 1 m blieben bei (6, 0) 158.3 kN offen,
+    bei 0.75 m nichts, bei 0.8 m wieder 49.2 kN. Jetzt gehen Linien durch
+    jede Ecke der Türe, jedes Lager und jede Last.
+    """
+
+    #: Die Rasterweiten, in denen bis 2026-12-17 Kraft offen blieb.
+    OFFEN_BIS_HEUTE = (0.65, 0.7, 0.8, 0.85, 0.9, 0.95, 1.0, 1.05, 1.1, 1.15, 1.2, 1.25, 1.3,
+                       1.35, 1.4, 1.45, 1.5)
+
+    def test_jede_rasterweite_geht_auf(self):
+        """Die Optimierung über alle möglichen Stäbe trägt die Lasten ganz zu den Lagern."""
+        f = mit_schalter(wandscheibe()).fachwerkmodelle[0]
+        modell, _ = modell_von(f)
+        for weite in self.OFFEN_BIS_HEUTE:
+            with self.subTest(weite=weite):
+                f.rasterweite = weite
+                gs = _grundstruktur(modell, weite)
+                skala = max(map(abs, gs.last))
+                alle = optimum(gs, range(len(gs.staebe)), einstellung_von(f), skala)
+                self.assertLessEqual(max(map(abs, alle.rest)), OFFEN_HOECHSTENS)
+
+    def test_wie_die_seite_im_raster_von_1_m(self):
+        """
+        Das Beispiel «Zug nur waagrecht und senkrecht» in der Sandbox, das
+        Raster auf 1 m, gesucht, abgelegt und gerechnet wie auf der Seite:
+        keine Meldung, und kein geneigter Stab zieht.
+        """
+        geladen = dienst.bearbeite("sandboxbeispiel_laden", {
+            "projekt": Projekt(name="Probe").als_dict(), "liste": "fachwerkmodelle",
+            "beispiel": "Zug nur waagrecht und senkrecht"})
+        self.assertEqual(geladen.status, 200, geladen.daten)
+        roh, kennung = geladen.daten["projekt"], geladen.daten["kennung"]
+        eintrag = next(e for e in roh["fachwerkmodelle"] if e["kennung"] == kennung)
+        self.assertTrue(eintrag["zug_achsparallel"])
+        eintrag["rasterweite"] = 1.0
+        zustand = None
+        while True:
+            antwort = dienst.bearbeite("fachwerk_suchen",
+                                       {"projekt": roh, "kennung": kennung, "zustand": zustand})
+            self.assertEqual(antwort.status, 200, antwort.daten)
+            if antwort.daten["fertig"]:
+                break
+            zustand = antwort.daten["zustand"]
+        self.assertEqual(antwort.daten["meldungen"], [])
+        self.assertEqual(geneigt_auf_zug(antwort.daten["fachwerk"]), [])
+        eintrag["fachwerk"] = antwort.daten["gefunden"]
+        zeichnung = dienst.bearbeite("zeichnung", {"projekt": roh, "kennung": kennung})
+        self.assertEqual(zeichnung.status, 200, zeichnung.daten)
+        z = zeichnung.daten["zeichnung"]
+        self.assertEqual((z["stand"], z["meldungen"], z["zum_fachwerk"]), ("gefunden", [], []))
 
 
 class TestOptimierung(unittest.TestCase):

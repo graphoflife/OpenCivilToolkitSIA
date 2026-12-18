@@ -1,5 +1,5 @@
 ---
-erzeugt: 56ad26ec8b65
+erzeugt: a0df0f182724
 art: modul
 tags: [modul]
 ---
@@ -10,8 +10,7 @@ tags: [modul]
 ## VERANTWORTUNG
 
 Die Grundstruktur des Verfahrens Ground Structure (He, Gilbert & Song
-2019): Knoten in einem Raster der Weite h, soweit sie im Material liegen,
-dazu jeder Punkt eines Lagers und einer Last und jede Ecke eines Umrisses
+2019): Knoten in einem Raster, soweit sie im Material liegen
 ([[opencivil.fachwerkmodell.grundstruktur#grundstruktur|grundstruktur]]). Zwischen je zwei Knoten ein möglicher Stab, wenn
 er ganz im Material liegt – auf dem Rand eines Lochs zählt, quer durch
 sein Inneres nicht; ein Stück auf einem Rand nur, wo auf einer Seite
@@ -19,6 +18,32 @@ Material ist: unter einer Türe, deren Schwelle auf dem Rand der Scheibe
 liegt, ist keines. Liefe ein Stab über einen dritten Knoten, fällt er weg:
 aus zwei kürzeren ist er schon da, und doppelt trüge er dieselbe Kraft auf
 zwei Wegen.
+
+
+## DAS RASTER
+
+Seine Linien liegen alle h, von der Ecke unten links des Rechtecks um die
+Scheiben an. Dazu geht durch jedes Lager, jede Last und jede Ecke an einem
+waagrechten oder senkrechten Rand eine waagrechte und eine senkrechte
+Linie ([[opencivil.fachwerkmodell.grundstruktur#_besondere|_besondere]], [[opencivil.fachwerkmodell.grundstruktur#_linien|_linien]]). Knoten ist jeder
+Schnittpunkt zweier Linien im Material, mit den genauen Koordinaten des
+Lagers, der Last oder der Ecke, die dort liegt; die Ecken zwischen zwei
+schrägen Rändern sind Knoten für sich.
+
+Warum: mit «Zug nur waagrecht und senkrecht» trägt ein Zugband nur
+waagrecht oder senkrecht von Knoten zu Knoten – wie eine Bewehrung, die
+längs der Ränder einer Öffnung liegt und an Lagern und Lasten verankert
+ist. Bis 2026-12-17 waren Lager, Lasten und Ecken einzelne Knoten neben dem
+Raster: lag eine Ecke der Türe neben seinen Linien, hatte sie dort keinen
+Nachbarn, und kein Band liess sich um die Türe herum verankern. Die
+Wandscheibe mit Türe ging so im Raster von 1 m nicht auf – bei (6, 0)
+blieben 158.3 kN offen –, bei 0.75 m schon und bei 0.8 m wieder nicht: je
+nachdem, ob die Linien zufällig die Kanten der Türe trafen. Ohne den
+Schalter ging es immer auf, aber das Fachwerk hing ebenso am Zufall der
+Rasterweite. Eine Ecke zwischen zwei schrägen Rändern bekommt keine
+Linien: an ihren Rändern liegt ohnehin kein Zugband, und ein rundes Loch,
+als Vieleck mit 32 Ecken gezeichnet, gäbe sonst schon im Raster von 1 m
+über 800 Knoten. Beides ist nach Vorgabe, nicht nachgeschlagen.
 
 
 ## DAS GLEICHGEWICHT
@@ -56,7 +81,7 @@ class Grundstruktur
 Knoten, mögliche Stäbe und die Zeilen des Gleichgewichts einer Scheibe.
 
 - `modell: Modell`
-- `knoten: Tuple[Punkt, ...]` – In m: zuerst das Raster, Zeile um Zeile von unten, dann Lager, Lasten und Ecken.
+- `knoten: Tuple[Punkt, ...]` – In m: Zeile um Zeile des Rasters von unten, dann die Ecken zwischen zwei schrägen Rändern.
 - `staebe: Tuple[Tuple[int, int], ...]` – Je möglicher Stab seine zwei Knoten.
 - `laengen: Tuple[float, ...]`
 - `zeilen: Dict[Tuple[int, int], int]` – `(knoten, richtung)` -> Zeile des Gleichgewichts; Richtung 0 ist x, 1 ist y.
@@ -113,9 +138,7 @@ es hat eine Scheibe, Lager und Lasten, alle im Material.
 Wirft [[opencivil.fachwerkmodell.grundstruktur#ZuVieleKnoten|ZuVieleKnoten]], wenn das Raster zu fein ist.
 
 `drin` sagt, wo ein Knoten liegen darf, `liegt`, ob ein Stab von
-einem Punkt zum andern – ohne beide im Material. Das Verfahren SIMP
-gibt so nur, was in seiner Form liegt
-([[opencivil.fachwerkmodell.skelett|skelett]]).
+einem Punkt zum andern – ohne beide im Material.
 
 ### aus_staeben
 
@@ -136,32 +159,94 @@ def liegt_achsparallel(p: Punkt, q: Punkt) -> bool
 
 Ob ein Stab von `p` nach `q` waagrecht oder senkrecht liegt – bis auf [[opencivil.fachwerkmodell.grundstruktur#Konstanten|ACHSPARALLEL]].
 
+### _besondere
+
+```python
+def _besondere(modell: Modell, drin: Callable[[Punkt], bool]) -> Tuple[List[Punkt], List[Punkt]]
+```
+
+Die Punkte, durch die Linien des Rasters gehen – Lager, Lasten und die
+Ecken an einem waagrechten oder senkrechten Rand – und die übrigen
+Ecken, je soweit im Material.
+
+### _linien
+
+```python
+def _linien(anfang: float, weite: float, felder: int, besondere: Sequence[float]) -> List[float]
+```
+
+Die Linien des Rasters in einer Richtung, aufsteigend: alle `weite` ab
+`anfang`, `felder` Felder weit, dazu eine durch jeden Wert in
+`besondere`. Näher als [[opencivil.decke.geometrie#Konstanten|geo.TOLERANZ]] an einem besonderen Wert
+fällt eine Linie der Weite weg; besondere so nahe beieinander teilen
+sich eine, die des kleinsten.
+
+### _platz_von
+
+```python
+def _platz_von(linien: Linien, p: Punkt) -> Optional[Tuple[int, int]]
+```
+
+Der Platz `(i, j)` im Raster, auf dem `p` liegt, bis auf [[opencivil.decke.geometrie#Konstanten|geo.TOLERANZ]] – sonst `None`.
+
+### _netz
+
+```python
+def _netz(modell: Modell, weite: float, drin: Callable[[Punkt], bool]) -> Optional[Tuple[List[Punkt], Dict[Tuple[int, int], int], Linien]]
+```
+
+Die Knoten – Zeile um Zeile des Rasters von unten, dann die Ecken für
+sich –, je Platz `(i, j)` im Raster sein Knoten und die Linien des
+Rasters in x und in y; `None`, wenn das Raster mehr als
+[[opencivil.fachwerkmodell.grundstruktur#Konstanten|HOECHSTENS_RASTERPUNKTE]] Punkte hätte. Ein Lager, eine Last oder
+eine Ecke gibt ihrem Knoten ihre genauen Koordinaten.
+
 ### _knoten
 
 ```python
-def _knoten(modell: Modell, weite: float, drin: Callable[[Punkt], bool]) -> Tuple[List[Punkt], List[Optional[Tuple[int, int]]], Punkt]
+def _knoten(modell: Modell, weite: float, drin: Callable[[Punkt], bool]) -> Tuple[List[Punkt], Dict[Tuple[int, int], int], Linien]
 ```
 
-Die Knoten, je Knoten sein Platz im Raster `(i, j)` – `None` für
-die übrigen – und der Punkt `(0, 0)` des Rasters: die Ecke unten
-links des Rechtecks um die Scheiben. Ein Lager, eine Last oder eine
-Ecke auf einem Rasterpunkt gibt ihm ihre genauen Koordinaten.
+[[opencivil.fachwerkmodell.grundstruktur#_netz|_netz]] – oder [[opencivil.fachwerkmodell.grundstruktur#ZuVieleKnoten|ZuVieleKnoten]], wenn es mehr als [[opencivil.fachwerkmodell.grundstruktur#Konstanten|HOECHSTENS_KNOTEN]] gäbe.
+
+### _passt
+
+```python
+def _passt(modell: Modell, weite: float, drin: Callable[[Punkt], bool]) -> bool
+```
+
+Ob das Raster der Weite `weite` höchstens [[opencivil.fachwerkmodell.grundstruktur#Konstanten|HOECHSTENS_KNOTEN]] Knoten hat.
 
 ### _zu_viele
 
 ```python
-def _zu_viele(modell: Modell, weite: float, anzahl: str) -> str
+def _zu_viele(modell: Modell, weite: float, drin: Callable[[Punkt], bool], anzahl: str) -> str
 ```
 
-Der Satz, wenn das Raster zu fein ist – mit einer Rasterweite, die passt, auf 5 cm genau.
+Der Satz, wenn das Raster zu fein ist – mit der feinsten Rasterweite
+auf 5 cm, die passt: ab der, die die Fläche der Scheiben gibt, Schritt
+um Schritt gröber. Passt auch ein Raster nicht, das nur seine Ränder
+hätte, liegt es an den Linien durch Lager, Lasten und Ecken.
 
 ### _staebe
 
 ```python
-def _staebe(knoten: Sequence[Punkt], raster: Sequence[Optional[Tuple[int, int]]], ursprung: Punkt, weite: float, liegt: Callable[[Punkt, Punkt], bool]) -> List[Tuple[int, int]]
+def _staebe(knoten: Sequence[Punkt], platz: Dict[Tuple[int, int], int], linien: Linien, liegt: Callable[[Punkt, Punkt], bool]) -> List[Tuple[int, int]]
 ```
 
 Je zwei Knoten ein Stab, wenn kein dritter auf ihm liegt und er ganz im Material ist (`liegt`).
+
+### _auf_dem_raster
+
+```python
+def _auf_dem_raster(knoten: Sequence[Punkt], platz: Dict[Tuple[int, int], int], linien: Linien, a: Punkt, b: Punkt, zwischen: Sequence[Optional[Tuple[int, int]]]) -> bool
+```
+
+Ob ein Knoten des Rasters auf der Strecke `a → b` liegt, nicht an
+ihren Enden. Er läge auf einer Linie zwischen den Enden: gesucht wird,
+wo die Strecke die Linien der Richtung kreuzt, in der weniger zwischen
+ihren Enden liegen – `zwischen` sagt je Richtung, welche, `None`
+in der Richtung, in der die Strecke nicht vorankommt.
 
 ### _auf_innen
 
@@ -170,16 +255,6 @@ def _auf_innen(p: Punkt, a: Punkt, b: Punkt) -> bool
 ```
 
 Ob `p` auf der Strecke `a → b` liegt, nicht an ihren Enden.
-
-### _rasterknoten_auf
-
-```python
-def _rasterknoten_auf(knoten: Sequence[Punkt], ka: int, kb: int, im_raster: Dict[Tuple[int, int], int], ursprung: Punkt, weite: float) -> bool
-```
-
-Ob ein Knoten des Rasters auf der Strecke von Knoten `ka` zu `kb`
-liegt, ausser den beiden selbst: geprüft, wo sie die Linien des Rasters
-quer zu ihrer längeren Richtung kreuzt.
 
 ### im_material
 

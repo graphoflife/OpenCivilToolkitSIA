@@ -7,6 +7,50 @@ Wer das Werkzeug bloss benutzen will, liest [README.md](../../README.md).
 
 ---
 
+## 2026-12-18 · Fachwerkmodell: das Raster geht durch Lager, Lasten und Ecken
+
+Gemeldet: die «Wandscheibe mit Türe» fand manchmal kein Gleichgewicht. Mit
+«Zug nur waagrecht und senkrecht» ging sie im Raster von 0.5, 0.6 und
+0.75 m auf, bei 0.65, 0.7 und 0.8 bis 1.5 m nicht – bei 1 m blieben am
+Rollenlager 158.3 kN offen, rot «Bei (6.00, 0.00) geht das Gleichgewicht
+… nicht auf». Nach SIMP blieb bei wenig Material oder grobem Netz ein Teil
+der Lasten offen, in 20 von 48 Paaren aus Netzweite (0.1–0.5 m) und Anteil
+Material (10–60 %).
+
+- **Warum mit dem Schalter:** ein Zugband läuft dann nur waagrecht oder
+  senkrecht von Knoten zu Knoten. Die Linien des Rasters lagen alle h ab
+  der Ecke unten links, die Ecken der Türe waren Knoten daneben. Trafen die
+  Linien die Kanten der Türe (x = 3.5 und 4.5, y = 2.2) nicht, hatte eine
+  Ecke keinen Nachbarn waagrecht oder senkrecht; kein Band liess sich um
+  die Türe verankern, und die Wand wurde beweglich, ein Dreigelenkbogen auf
+  dem Rollenlager. Ob es aufging, hing am Zufall der Rasterweite.
+- **Jetzt** gehen durch jedes Lager, jede Last und jede Ecke an einem
+  waagrechten oder senkrechten Rand eine waagrechte und eine senkrechte
+  Linie des Rasters; Knoten ist jeder Schnittpunkt im Material. Eine Ecke
+  zwischen zwei schrägen Rändern bleibt ein Knoten für sich: ein rundes
+  Loch mit 32 Ecken gäbe sonst bei 1 m über 800 Knoten. Ob ein Stab über
+  einen dritten Knoten führt, prüft `_staebe` an den Kreuzungen mit den
+  Linien statt über den ggT der Rasterschritte.
+- **Die Fachwerke werden leichter**, weil Bänder und Streben liegen können,
+  wo die Türe sie braucht: ohne den Schalter bei 1 m 6985 statt 7110 kNm
+  (37 statt 22 Stäbe), mit ihm bei 0.5 m 7816 statt 10 175 kNm – das Band
+  über der Türe liegt auf ihrer Höhe statt 30 cm darüber. Bei 0.2 m sind
+  es 478 statt 450 Knoten, die Grundstruktur braucht 2.5 statt 2.0 s.
+- **Zu viele Knoten:** die Meldung schlägt die feinste Rasterweite vor, die
+  wirklich passt, in Schritten von 5 cm gesucht. Passt keine, weil zu
+  viele Linien durch Lager, Lasten und Ecken gehen, sagt sie das.
+- **SIMP:** das Fachwerk aus einer noch unscharfen Form hatte oft nur
+  Knoten an Lagern und Lasten, und jeder gerade Stab zwischen ihnen lief
+  quer durch die Türe. Jetzt ist jede Ecke von Umriss und Loch ein Knoten,
+  und alle 48 Paare gehen auf. Die Vorgabe 0.2 m und 30 % gibt 7566 statt
+  8706 kNm, 0.15 m 8194 statt 11 970 kNm.
+- Abgelegte Fachwerke bleiben, bis man neu sucht: Abdruck und Einstellungen
+  sind dieselben, die Datenfassung bleibt.
+- Der graue Hinweis «Ohne die Stäbe unter der kleinsten Stabkraft ginge das
+  Gleichgewicht nicht auf – sie bleiben.» ist kein Fehler: das Fachwerk ist
+  im Gleichgewicht und braucht nur einige dünne Stäbe. Sein Wortlaut ist in
+  [[TODO]] offen.
+
 ## 2026-12-17 · Fassung 1.3
 
 Vom Benutzer freigegeben am 2026-12-17: die App «Balkensysteme analytisch»

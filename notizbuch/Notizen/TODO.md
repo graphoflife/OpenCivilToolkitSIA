@@ -1170,15 +1170,26 @@ Vorschläge.
       Diagonalen –, endet die Optimierung in ihrer Mitte: beide mit halber
       Kraft. Danach fallen die Stäbe unter N_min der grössten Kraft weg
       (Vorgabe 1 %), und das Gleichgewicht wird ohne sie neu gesucht; was
-      darüber liegt, bleibt. Bei h = 0.4 m sind es so 74 statt 89 Stäbe,
+      darüber liegt, bleibt. Bei h = 0.4 m sind es so 116 statt 119 Stäbe,
       gleich leicht. Ein Schritt am Schluss, der unter den gleich leichten
       eines mit wenigen Stäben wählt, wäre eigene Arbeit. Ein höheres
       N_min hilft nur, wo das Gleichgewicht ohne die dünnen Stäbe aufgeht;
       sonst halbiert die Suche die Schwelle, bis es aufgeht, und ein grauer
       Hinweis sagt, dass dünne bleiben. Bei h = 0.4 m geben N_min = 1, 5
-      und 10 % dieselben 74 Stäbe: ohne die Stäbe unter 0.5 % der grössten
-      Kraft blieben 0.8 % der grössten Last offen. Vorschlag: so lassen.
-      Vorläufig: so.
+      und 10 % dieselben 116 Stäbe: ohne die Stäbe unter 0.5 % der
+      grössten Kraft blieben 0.9 % der grössten Last offen (gemessen
+      2026-12-18, mit dem Raster durch Lager, Lasten und Ecken). Vorschlag:
+      so lassen. Vorläufig: so.
+- [ ] **Fachwerkmodell: der graue Hinweis zu den dünnen Stäben wie ein
+      Fehler?** Er lautet «Ohne die Stäbe unter der kleinsten Stabkraft
+      ginge das Gleichgewicht nicht auf – sie bleiben.» Das Fachwerk ist
+      dabei im Gleichgewicht; die Suche hat nur die Schwelle gesenkt, bis
+      es ohne die übrigen dünnen Stäbe aufging. Der Satz enthält aber
+      «Gleichgewicht … nicht auf» wie die rote Meldung, wenn eine Last
+      offen bleibt, und lässt sich mit ihr verwechseln – gemeldet wurde am
+      2026-12-17 «kein Knotengleichgewicht». Vorschlag: umschreiben, etwa
+      «Einige Stäbe unter der kleinsten Stabkraft bleiben: ohne sie trüge
+      das Fachwerk nicht alle Lasten.» Vorläufig: so.
 - [ ] **Fachwerkmodell: mit «Zug nur waagrecht und senkrecht» im feinen
       Raster viele Bänder?** Die Konsole 1 × 2 m hat mit dem Schalter im
       Raster von 1 m 7 Stäbe (V = 400 kNm), bei 0.5 m 14 (375 kNm), bei
@@ -1192,8 +1203,15 @@ Vorschläge.
       - die Rasterweite h = 0.5 m;
       - waagrecht oder senkrecht heisst bis auf 10⁻⁹ der Länge, also nur
         Rundung;
+      - die Linien des Rasters: alle h ab der Ecke unten links des
+        Rechtecks um die Scheiben, dazu je eine waagrechte und eine
+        senkrechte durch jedes Lager, jede Last und jede Ecke an einem
+        waagrechten oder senkrechten Rand; eine Ecke zwischen zwei schrägen
+        Rändern ist ein Knoten ohne Linien (seit 2026-12-18);
       - höchstens 600 Knoten; ein Raster mit mehr als 200 000 Punkten im
-        Rechteck um die Scheibe wird gar nicht erst gelegt;
+        Rechteck um die Scheibe wird gar nicht erst gelegt; sind es zu
+        viele, schlägt die Meldung die feinste Rasterweite auf 5 cm vor, die
+        passt, gesucht ab der Weite, die die Fläche der Scheiben gibt;
       - die erste Runde nur mit Stäben bis 1.5 h;
       - w_Z = 1, Zug zählt wie Druck, wählbar von 0.1 bis 10; N_min = 1 %
         der grössten Kraft, wählbar von 0 bis 50 %;
@@ -1209,11 +1227,13 @@ Vorschläge.
         Tausendfache dessen, was die Last über die Diagonale der Scheibe zu
         tragen kostete.
 - [ ] **SIMP: das Fachwerk schwerer als das der Ground Structure?** Die
-      Wandscheibe mit Türe hat mit der Ground Structure V = 7110 kNm im
-      Raster von 1 m und 6819 kNm bei 0.5 m. Aus der Form von SIMP kommen
-      bei der Netzweite 0.1 m 7836 kNm (26 Stäbe), bei 0.2 m 8706 kNm
-      (20 Stäbe) und bei 0.15 m 11970 kNm (22 Stäbe): dort bleibt an der
-      Ecke über der Türe ein kleines Dreieck stehen. Die Form ist die
+      Wandscheibe mit Türe hat mit der Ground Structure V = 6985 kNm im
+      Raster von 1 m und 6787 kNm bei 0.5 m. Aus der Form von SIMP kommen
+      bei der Netzweite 0.1 m 7030 kNm (34 Stäbe), bei 0.2 m 7566 kNm
+      (20 Stäbe) und bei 0.15 m 8194 kNm (24 Stäbe), gemessen 2026-12-18.
+      Bis 2026-12-17, ohne die Ecken als Knoten, waren es 7836, 8706 und
+      11 970 kNm: bei 0.15 m blieb an der Ecke über der Türe ein kleines
+      Dreieck stehen. Die Form ist die
       steifste, nicht die mit dem kleinsten V; das Fachwerk folgt ihr und
       nimmt einen Stab neben ihr nur, wo es ohne nicht geht. Vorschlag: so
       lassen – SIMP zeigt, wie die steife Scheibe trägt, die Ground
@@ -1225,7 +1245,7 @@ Vorschläge.
         Browser 3 s;
       - bei 0.1 m 1580 Elemente und 114 Schritte: auf der Seite 89 s, ohne
         Browser 36 s; auf einem Handy länger (nicht gemessen).
-      Feiner wird das Fachwerk leichter, 7836 statt 8706 kNm (oben). Eine
+      Feiner wird das Fachwerk leichter, 7030 statt 7566 kNm (oben). Eine
       Wand von 10 × 5 m hätte bei 0.1 m 5000 Elemente, mehr als die 2500,
       die das Werkzeug rechnet; bei 0.2 m sind es 1250. Die Form wächst im
       Bild sichtbar, und «Anhalten» liest das Fachwerk jederzeit aus ihr.
@@ -1252,6 +1272,9 @@ Vorschläge.
         keiner Last hängt;
       - ein Stab weniger als 10° schief zur Senkrechten oder Waagrechten
         durch ein Lager oder eine Last wird genau so gerückt;
+      - jede Ecke von Umriss und Loch ist ein Knoten, auch wo die Form
+        keinen zeigt: sonst fand das Fachwerk um die Türe oft keinen Weg
+        (seit 2026-12-18);
       - jedes Paar von Knoten ist ein möglicher Stab, wenn er im Material
         liegt; neben der Form kostet er bis zum Zehnfachen.
       Vorschlag: so lassen. Vorläufig: so.
@@ -1267,7 +1290,7 @@ Vorschläge.
       - ein Lager und eine Last gehen an die nächste Ecke eines Elements;
       - Netzweite 0.2 m und Anteil Material 30 %, wählbar von 5 bis 80 %;
       - beim Lesen der Form 1.5 Netzweiten, 10°, das Zehnfache, das
-        Wegfallen freier Äste und die Paare (oben).
+        Wegfallen freier Äste, die Paare und die Ecken (oben).
 - [ ] **Aus dem Balkensystem: Kombinationen des Gebrauchs?** Eine
       Kombination des Systems hat keine Art. Jede wird Lastfall der
       Tragsicherheit, und die Analyse leitet daraus ihre häufigen und
@@ -2088,6 +2111,15 @@ Kräften je Geschoss und Wand, ohne Verbindung ins Balkensystem.
 
 ## Offen
 
+- [ ] **Programm: ein Test endete einmal mit einem Abbruch.**
+      `tests/test_programm.py` › `test_eine_neue_fassung_loest_es_ab`: das
+      erste Programm endete nach dem Anklopfen mit −6 (SIGABRT) statt 0,
+      am 2026-12-18 in `tests.alle`, während drei Subagents gleichzeitig
+      ihre Tests rechneten. Danach allein dreimal grün und nachgestellt
+      90-mal, sechs Läufe nebeneinander, ohne Fehler. Vermutlich ein Rennen
+      beim Beenden unter Last, etwa ein Faden, der noch schreibt, während
+      Python endet. Vorschlag: beobachten; kommt es wieder, die Ausgabe des
+      Programms in der Meldung des Tests zeigen. Vorläufig: so.
 - [x] **Aufbau: eine Analyse aus dem System rechnet bei jeder Anfrage
       vor.** Nimmt eine Querschnittsanalyse ihre Nachweise aus einem
       Balkensystem, rechnet der Aufbau dessen Befund samt den

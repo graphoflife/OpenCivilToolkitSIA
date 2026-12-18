@@ -78,14 +78,6 @@ SAETZE: Dict[str, str] = {
         (
             "at a [Knoten:sg], on the [Rand:sg] or inside: fixed in x and y, only in x or only in "
             "y – together they hold the [Scheibe:sg] so that it can neither move nor rotate"),
-    (
-        "aus den Mittellinien der Form gelesen: Knoten, wo eine Linie endet, sich verzweigt oder "
-        "knickt, und an Lagern und Lasten – die Kräfte wählt dieselbe Optimierung wie bei der "
-        "Ground Structure"):
-        (
-            "read from the centre lines of the shape: [Knoten:pl] where a line ends, branches or "
-            "kinks, and at [Auflager:pl] and [Last:pl] – the forces are chosen by the same "
-            "optimisation as in layout optimisation"),
     "bis [m]": "to [m]",
     (
         "die Scheibe in Quadrate der Netzweite geteilt, jedes mit einer Dichte zwischen 0 und 1 – "
@@ -150,4 +142,12 @@ SAETZE: Dict[str, str] = {
     "{n} {n:Stab|Stäbe}, V = {v} kNm": "{n} {n:[Stab:sg]|[Stab:pl]}, V = {v} kNm",
     "«{name}» gibt es nur bei der Ground Structure – die Form kennt keine Richtung des Zugs.":
         "“{name}” exists only for layout optimisation – the shape knows no direction of tension.",
+    (
+        "aus den Mittellinien der Form gelesen: Knoten, wo eine Linie endet, sich verzweigt oder "
+        "knickt, an Lagern und Lasten und an den Ecken – die Kräfte wählt dieselbe Optimierung wie"
+        " bei der Ground Structure"):
+        (
+            "read from the centre lines of the shape: [Knoten:pl] where a line ends, branches or "
+            "kinks, at [Auflager:pl] and [Last:pl] and at the [Ecke:pl] – the forces are chosen by"
+            " the same optimisation as in layout optimisation"),
 }

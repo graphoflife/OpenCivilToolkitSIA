@@ -872,13 +872,6 @@ SAETZE: Dict[str, str] = {
             "[Platte:sg]: every plot of the [Platte:sg], including the [Durchbiegung:sg], a "
             "[Schnitt:sg] across the [Feld:pl] and M and V of [Träger:a]."),
     (
-        "Dieselbe Wand mit «Zug nur waagrecht und senkrecht»: Zugstäbe liegen wie eine Bewehrung. "
-        "Im Raster von 1 m ginge so kein Fachwerk auf, darum 0.5 m. Dann «Fachwerk suchen»."):
-        (
-            "The same [Wand:sg] with “Tension only horizontal and vertical”: ties lie like "
-            "[Bewehrung:sg]. With a 1 m grid no [Fachwerk:sg] would work out this way, hence 0.5 "
-            "m. Then “Find [Fachwerk:sg]”."),
-    (
         "Dieselbe Wand nach dem Verfahren SIMP im Netz von 0.2 m: «Fachwerk suchen» verteilt das "
         "Material zur steifsten Form, und daraus liest das Werkzeug ein Fachwerk."):
         (
@@ -1567,4 +1560,10 @@ SAETZE: Dict[str, str] = {
             "takes F/2, at top and bottom with the [Moment:sg] FL/4, and the [Balken:sg] moves "
             "sideways by FL³/(24EI)."),
     "Zweifeldträger": "Two-[Feld:sg] [Balken:sg]",
+    (
+        "Dieselbe Wand mit «Zug nur waagrecht und senkrecht»: Zugstäbe liegen wie eine Bewehrung, "
+        "hier im Raster von 0.5 m. Dann «Fachwerk suchen»."):
+        (
+            "The same [Wand:sg] with “Tension only horizontal and vertical”: ties lie like "
+            "[Bewehrung:sg], here with a 0.5 m grid. Then “Find [Fachwerk:sg]”."),
 }

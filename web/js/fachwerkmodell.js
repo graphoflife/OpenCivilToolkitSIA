@@ -58,7 +58,7 @@ const HILFE = {
   simp: {
     zeilen: [
       ['SIMP', t('die Scheibe in Quadrate der Netzweite geteilt, jedes mit einer Dichte zwischen 0 und 1 – Schritt um Schritt verteilt sich der Anteil Material zur steifsten Form')],
-      [t('Fachwerk'), t('aus den Mittellinien der Form gelesen: Knoten, wo eine Linie endet, sich verzweigt oder knickt, und an Lagern und Lasten – die Kräfte wählt dieselbe Optimierung wie bei der Ground Structure')],
+      [t('Fachwerk'), t('aus den Mittellinien der Form gelesen: Knoten, wo eine Linie endet, sich verzweigt oder knickt, an Lagern und Lasten und an den Ecken – die Kräfte wählt dieselbe Optimierung wie bei der Ground Structure')],
       [t('Zug nur waagrecht und senkrecht'), t('gibt es nur bei der Ground Structure: die Form kennt keine Richtung des Zugs')],
       [t('Live'), t('nach jedem Schritt zeigt das Bild rechts die Form – «Anhalten» liest das Fachwerk aus ihr, so wie sie ist')],
       [t('Ergebnis'), t('Zug rot, Druck blau und gestrichelt, die Form grau darunter')],

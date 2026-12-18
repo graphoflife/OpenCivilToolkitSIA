@@ -76,7 +76,6 @@ SAETZE: Dict[str, str] = {
         "the share of the [Scheibe:sg] given to the shape – less gives slenderer [Stab:pl]",
     "um das Lager {an} drehen": "rotate about the [Auflager:sg] {an}",
     "um den Punkt {als_ort_pol} drehen": "rotate about the point {als_ort_pol}",
-    "über {HOECHSTENS_KNOTEN}": "over {HOECHSTENS_KNOTEN}",
     (
         "Geneigte Stäbe tragen nur Druck – den Zug nehmen waagrechte und senkrechte Stäbe auf, wie"
         " eine Bewehrung in x und y"):
@@ -240,31 +239,43 @@ SAETZE: Dict[str, str] = {
     "weit über {HOECHSTENS_KNOTEN}": "far more than {HOECHSTENS_KNOTEN}",
     "{wahl}: ein geneigter Stab trägt nur Druck.":
         "“{wahl}”: an inclined [Stab:sg] carries only compression.",
-    (
-        "Aus der Form liest das Werkzeug das Fachwerk ({quelle}): ihre Mittellinien, mit Knoten, "
-        "wo eine endet, sich verzweigt oder knickt, und an jedem Lager und jeder Last. Je zwei "
-        "Knoten sind ein möglicher Stab, wenn er ganz im Material liegt – {moeglich} Stäbe; einer "
-        "neben der Form kostet in der Optimierung bis {neben:g}-mal so viel wie in ihr. Dieselbe "
-        "lineare Optimierung wie bei der Ground Structure wählt die Kräfte im Gleichgewicht mit "
-        "dem kleinsten V."):
-        (
-            "From the shape the tool reads the [Fachwerk:sg] ({quelle}): its centrelines, with "
-            "[Knoten:pl] where one ends, branches or kinks, and at every [Auflager:sg] and every "
-            "[Last:sg]. Any two [Knoten:pl] form a possible [Stab:sg] if it lies entirely within "
-            "the [Material:sg] – {moeglich} [Stab:pl]; one outside the shape costs up to {neben:g}"
-            " times as much in the optimisation as one inside it. The same linear optimisation as "
-            "for the layout optimisation chooses the forces in [Gleichgewicht:sg] with the "
-            "smallest V."),
-    (
-        "Gesucht nach dem Verfahren Ground Structure ({quelle}): Knoten im Raster der Weite h = "
-        "{weite:g} m, dazu die Punkte der Lager und Lasten und die Ecken der Umrisse; je zwei "
-        "Knoten ein möglicher Stab, wenn er ganz im Material liegt – {moeglich} Stäbe."):
-        (
-            "Searched with the layout optimisation [Verfahren:sg] ({quelle}): [Knoten:pl] in a "
-            "grid of spacing h = {weite:g} m, plus the points of the [Auflager:pl] and [Last:pl] "
-            "and the [Ecke:pl] of the outlines; any two [Knoten:pl] a possible [Stab:sg] if it "
-            "lies entirely within the [Material:sg] – {moeglich} [Stab:pl]."),
     "x und y": "x and y",
     "nur x": "x only",
     "nur y": "y only",
+    (
+        "Gesucht nach dem Verfahren Ground Structure ({quelle}): Knoten im Raster der Weite h = "
+        "{weite:g} m, dessen Linien auch durch jedes Lager, jede Last und jede Ecke an einem "
+        "waagrechten oder senkrechten Rand gehen, dazu die übrigen Ecken der Umrisse; je zwei "
+        "Knoten ein möglicher Stab, wenn er ganz im Material liegt – {moeglich} Stäbe."):
+        (
+            "Searched with the layout optimisation [Verfahren:sg] ({quelle}): [Knoten:pl] in a "
+            "grid of spacing h = {weite:g} m whose lines also pass through every [Auflager:sg], "
+            "every [Last:sg] and every [Ecke:sg] on a horizontal or vertical [Rand:sg], plus the "
+            "other [Ecke:pl] of the outlines; any two [Knoten:pl] a possible [Stab:sg] if it lies "
+            "entirely within the [Material:sg] – {moeglich} [Stab:pl]."),
+    (
+        "Aus der Form liest das Werkzeug das Fachwerk ({quelle}): ihre Mittellinien, mit Knoten, "
+        "wo eine endet, sich verzweigt oder knickt, und an jedem Lager und jeder Last; dazu ist "
+        "jede Ecke der Umrisse ein Knoten. Je zwei Knoten sind ein möglicher Stab, wenn er ganz im"
+        " Material liegt – {moeglich} Stäbe; einer neben der Form kostet in der Optimierung bis "
+        "{neben:g}-mal so viel wie in ihr. Dieselbe lineare Optimierung wie bei der Ground "
+        "Structure wählt die Kräfte im Gleichgewicht mit dem kleinsten V."):
+        (
+            "From the shape the tool reads the [Fachwerk:sg] ({quelle}): its centrelines, with "
+            "[Knoten:pl] where one ends, branches or kinks, and at every [Auflager:sg] and every "
+            "[Last:sg]; in addition, every [Ecke:sg] of the outlines is [Knoten:a]. Any two "
+            "[Knoten:pl] form a possible [Stab:sg] if it lies entirely within the [Material:sg] – "
+            "{moeglich} [Stab:pl]; one outside the shape costs up to {neben:g} times as much in "
+            "the optimisation as one inside it. The same linear optimisation as for the layout "
+            "optimisation chooses the forces in [Gleichgewicht:sg] with the smallest V."),
+    (
+        "Mit der Rasterweite {weite:g} m lägen {anzahl} Knoten in der Scheibe – mehr als "
+        "{HOECHSTENS_KNOTEN} sucht das Werkzeug nicht. Auch ein gröberes Raster hilft nicht: seine"
+        " Linien gehen durch jedes Lager, jede Last und jede Ecke an einem waagrechten oder "
+        "senkrechten Rand, und das sind zu viele."):
+        (
+            "With the grid spacing {weite:g} m, {anzahl} [Knoten:pl] would lie in the [Scheibe:sg]"
+            " – the tool does not search more than {HOECHSTENS_KNOTEN}. A coarser grid does not "
+            "help either: its lines pass through every [Auflager:sg], every [Last:sg] and every "
+            "[Ecke:sg] on a horizontal or vertical [Rand:sg], and there are too many of them."),
 }

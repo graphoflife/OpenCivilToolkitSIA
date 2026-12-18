@@ -792,7 +792,7 @@ bestimmt – grau liegt die Form darunter. Danach ist es eine Eingabe wie
 jede andere: die Rechnung rechnet sein Gleichgewicht und die Lagerkräfte
 nach, und ändern sich Scheibe, Lager, Lasten oder Verfahren, sagt sie,
 dass neu zu suchen ist. Beispiel «Wandscheibe mit Türe» bei h = 1 m:
-22 Stäbe, V = 7109.6 kNm; mit SIMP bei h = 0.2 m 20 Stäbe, V = 8705.8 kNm.
+37 Stäbe, V = 6985.1 kNm; mit SIMP bei h = 0.2 m 20 Stäbe, V = 7566.3 kNm.
 
 **Mauerwerk:** eine Wand aus unbewehrtem Mauerwerk nach SIA 266:2015, in
 der Ansicht gezeichnet, in Metern: ihr Umriss und Türen und Fenster, je

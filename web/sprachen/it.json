@@ -1672,7 +1672,7 @@
   "auf {stab}": "su {stab}",
   "auf {was}": "a {was}",
   "aus dem Datenblatt des Blechs, aus Versuchen ermittelt – k darf negativ sein": "dalla scheda tecnica della lamiera, determinati con prove – k può essere negativo",
-  "aus den Mittellinien der Form gelesen: Knoten, wo eine Linie endet, sich verzweigt oder knickt, und an Lagern und Lasten – die Kräfte wählt dieselbe Optimierung wie bei der Ground Structure": "ricavata dalle linee mediane della forma: nodi dove una linea finisce, si dirama o piega, e agli appoggi e ai carichi – le forze sono scelte dalla stessa ottimizzazione della Ground Structure",
+  "aus den Mittellinien der Form gelesen: Knoten, wo eine Linie endet, sich verzweigt oder knickt, an Lagern und Lasten und an den Ecken – die Kräfte wählt dieselbe Optimierung wie bei der Ground Structure": "ricavata dalle linee mediane della forma: nodi dove una linea finisce, si dirama o piega, agli appoggi, ai carichi e ai vertici – le forze sono scelte dalla stessa ottimizzazione della Ground Structure",
   "aus der Auslenkung des Kerns (40) oder von Hand": "dallo spostamento del nucleo (40) o a mano",
   "aus zwei Dehnungsebenen des ganzen Querschnitts, gerissen, mit der Rechenwahl des Falls; elastisch ist v = V·S′/I": "da due distribuzioni piane di deformazione specifica della sezione intera, fessurata, con la scelta di calcolo del caso; in campo elastico v = V·S′/I",
   "ausgeschlossen": "escluso",

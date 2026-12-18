@@ -1672,7 +1672,7 @@
   "auf {stab}": "on {stab}",
   "auf {was}": "in {was}",
   "aus dem Datenblatt des Blechs, aus Versuchen ermittelt – k darf negativ sein": "from the data sheet of the plate, determined by tests – k may be negative",
-  "aus den Mittellinien der Form gelesen: Knoten, wo eine Linie endet, sich verzweigt oder knickt, und an Lagern und Lasten – die Kräfte wählt dieselbe Optimierung wie bei der Ground Structure": "read from the centre lines of the shape: nodes where a line ends, branches or kinks, and at supports and loads – the forces are chosen by the same optimisation as in layout optimisation",
+  "aus den Mittellinien der Form gelesen: Knoten, wo eine Linie endet, sich verzweigt oder knickt, an Lagern und Lasten und an den Ecken – die Kräfte wählt dieselbe Optimierung wie bei der Ground Structure": "read from the centre lines of the shape: nodes where a line ends, branches or kinks, at supports and loads and at the corners – the forces are chosen by the same optimisation as in layout optimisation",
   "aus der Auslenkung des Kerns (40) oder von Hand": "from the displacement of the core (40) or by hand",
   "aus zwei Dehnungsebenen des ganzen Querschnitts, gerissen, mit der Rechenwahl des Falls; elastisch ist v = V·S′/I": "from two strain planes of the whole cross-section, cracked, with the calculation option of the case; elastically v = V·S′/I",
   "ausgeschlossen": "excluded",

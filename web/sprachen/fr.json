@@ -1672,7 +1672,7 @@
   "auf {stab}": "sur {stab}",
   "auf {was}": "en {was}",
   "aus dem Datenblatt des Blechs, aus Versuchen ermittelt – k darf negativ sein": "selon la fiche technique de la tôle, déterminés par essais – k peut être négatif",
-  "aus den Mittellinien der Form gelesen: Knoten, wo eine Linie endet, sich verzweigt oder knickt, und an Lagern und Lasten – die Kräfte wählt dieselbe Optimierung wie bei der Ground Structure": "déduit des lignes médianes de la forme : nœuds là où une ligne se termine, se ramifie ou forme un coude, et aux appuis et aux charges – les forces sont choisies par la même optimisation que pour la Ground Structure",
+  "aus den Mittellinien der Form gelesen: Knoten, wo eine Linie endet, sich verzweigt oder knickt, an Lagern und Lasten und an den Ecken – die Kräfte wählt dieselbe Optimierung wie bei der Ground Structure": "déduit des lignes médianes de la forme : nœuds là où une ligne se termine, se ramifie ou forme un coude, aux appuis, aux charges et aux sommets – les forces sont choisies par la même optimisation que pour la Ground Structure",
   "aus der Auslenkung des Kerns (40) oder von Hand": "à partir du déplacement du noyau (40) ou à la main",
   "aus zwei Dehnungsebenen des ganzen Querschnitts, gerissen, mit der Rechenwahl des Falls; elastisch ist v = V·S′/I": "de deux plans de déformations spécifiques de la section entière, fissurée, avec le choix de calcul du cas ; en élastique, v = V·S′/I",
   "ausgeschlossen": "exclu",
