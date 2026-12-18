@@ -488,6 +488,18 @@ class TestNachziehen(unittest.TestCase):
         self.assertIn('ZU_PRUEFEN: FrozenSet[str] = frozenset({\n    "Die Fassung {nummer}",\n})',
                       self._lesen("fr", "__init__.py"))
 
+    def test_nacheinander_bleiben_alle_zu_pruefen(self):
+        """
+        Wie mit ``--vorschlaege``: zwei Sätze nacheinander. Bis 2026-12-18
+        las das Werkzeug ``ZU_PRUEFEN`` aus dem Modul, wie es beim Start war,
+        und jeder Satz überschrieb den vorigen.
+        """
+        zweiter_alt, zweiter_neu = "alle Fassungen", "Alle Fassungen"
+        self._orte(**{self.NEU: "web/js/fassung.js", zweiter_neu: "web/js/fassung.js"})
+        self.werkzeug.nachziehen(self.ALT, self.NEU, ("fr",))
+        self.werkzeug.nachziehen(zweiter_alt, zweiter_neu, ("fr",))
+        self.assertEqual(self.werkzeug.sprachquellen.zu_pruefen("fr"), {self.NEU, zweiter_neu})
+
     def test_steht_der_alte_noch_im_code_bekommt_der_neue_eine_kopie(self):
         """Sonst käme der alte Satz dort, wo er noch steht, still deutsch an."""
         self._orte(**{self.ALT: "web/js/fassung.js", self.NEU: "web/js/fassung.js"})

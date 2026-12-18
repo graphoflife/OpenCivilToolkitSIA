@@ -50,6 +50,11 @@ Material (10–60 %).
   Gleichgewicht nicht auf – sie bleiben.» ist kein Fehler: das Fachwerk ist
   im Gleichgewicht und braucht nur einige dünne Stäbe. Sein Wortlaut ist in
   [[TODO]] offen.
+- Nebenbei, im Werkzeug der Sprachen: `sprache_nachziehen.py --vorschlaege`
+  zog mehrere Sätze nacheinander nach, las `ZU_PRUEFEN` aber aus dem Modul,
+  wie es beim Start war – jeder Satz überschrieb den vorigen, und nur der
+  letzte blieb zu prüfen. Es liest sie jetzt aus der Datei
+  (`sprachquellen.zu_pruefen`).
 
 ## 2026-12-17 · Fassung 1.3
 

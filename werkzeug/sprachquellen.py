@@ -810,6 +810,16 @@ def eintrag_entfernen(sprache: str, deutsch: str) -> None:
     pfad.write_text(text[:anfang] + text[ende:], encoding="utf-8")
 
 
+def zu_pruefen(sprache: str) -> Set[str]:
+    """
+    Die Sätze unter ``ZU_PRUEFEN`` in ``sprache``, wie sie jetzt in der Datei
+    stehen -- nicht wie das Modul sie beim Laden las: wer mehrere Sätze
+    nacheinander nachzieht, verlöre sonst alle ausser dem letzten.
+    """
+    knoten = _dict_von(ast.parse(paketdatei(sprache).read_text(encoding="utf-8")), "ZU_PRUEFEN")
+    return set(ast.literal_eval(knoten.args[0])) if knoten.args else set()
+
+
 def zu_pruefen_setzen(sprache: str, saetze: Set[str]) -> None:
     """Schreibt ``ZU_PRUEFEN`` in ``sprache`` neu: die deutschen Sätze, sortiert."""
     pfad = paketdatei(sprache)
