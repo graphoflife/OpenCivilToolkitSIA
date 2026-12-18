@@ -442,8 +442,8 @@ SAETZE: Dict[str, str] = {
         "Wirksame statische Höhe, über die Breite gemittelt: die Oberseite fällt auch quer zum "
         "Schnitt"):
         (
-            "[statische Höhe:Sg] averaged over the width: the top surface also descends "
-            "transversely to the [Schnitt:sg]"),
+            "[Schub:Sg]-resisting [statische Höhe:sg], averaged over the width: the top surface "
+            "also descends transversely to the [Schnitt:sg]"),
     "Zugkraft der fliessenden Bewehrung": "[Zugkraft:Sg] of the yielding [Bewehrung:sg]",
     (
         "Zur Vertiefung zählt, was über ihrem Umriss an der Unterkante der Platte liegt, die "
