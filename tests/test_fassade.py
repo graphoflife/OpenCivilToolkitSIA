@@ -19,7 +19,7 @@ from opencivil.projekt import (
     RechenwahlEintrag,
 )
 
-from tests.karten import saetze, zeilen
+from tests.karten import arten, saetze, zeilen
 
 WURZEL = Path(__file__).resolve().parents[1]
 
@@ -235,7 +235,8 @@ class TestRechnen(unittest.TestCase):
         web = loesungsdaten.zusammenfassungen(loesung, aufbau)
         text = konsole.zusammenfassung(zusammenfassen(aufbau, loesung))
 
-        self.assertEqual(sorted(web), ["a1", "a2", "g1", "h1", "q1", "q2", "t1", "w1"])
+        self.assertEqual(sorted(web),
+                         ["a1", "a2", "g1", "h1", "k1", "k2", "q1", "q2", "t1", "w1"])
         namen = {b.kennung: b.name for b in aufbau.bauteile()}
         for kennung, karten in web.items():
             with self.subTest(bauteil=kennung):
@@ -245,7 +246,9 @@ class TestRechnen(unittest.TestCase):
                     # Der Anfang jedes Satzes -- die Konsole bricht ihn um.
                     for satz in karte["saetze"]:
                         self.assertIn(satz["text"][:40], teil)
-                for zeile in zeilen(karten):
+                # Die Wände im Erddruck führen keine Nachweise: sie haben nur
+                # ihre Kennzahlen, deren Titel oben steht.
+                for zeile in zeilen(karten) if "nachweise" in arten(karten) else ():
                     grad = zeile["zellen"][4]
                     self.assertIn(klartext(grad["mathe"]) if "mathe" in grad else grad["text"],
                                   teil)

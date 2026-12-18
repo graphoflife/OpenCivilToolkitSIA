@@ -374,21 +374,25 @@ class TestAngabengruppen(unittest.TestCase):
     def test_zwei_kaesten_statt_vier_zeilen(self):
         gruppen = self.gruppen()
         # Zwei Kästen der Platte, einer des Unterzugs, vier des Fundaments,
-        # sechs seiner Setzung, acht des Pfahls und fünf des Wohnhauses,
-        # dazu einer seines Kerns -- das «Fundament» der Setzung heisst wie
-        # das des Grundbruchs, die dritte Schicht des Pfahls wie die der
-        # Setzung, der Querschnitt des Kerns wie der des Unterzugs; sie
-        # stehen hier je in einer Liste.
+        # sechs seiner Setzung, acht des Pfahls, fünf des Wohnhauses,
+        # dazu einer seines Kerns, und je fünf der beiden Wände im Erddruck
+        # -- das «Fundament» der Setzung heisst wie das des Grundbruchs, die
+        # dritte Schicht des Pfahls wie die der Setzung, die Schichten der
+        # Kellerwand wie die des Pfahls, ihr Grundwasser wie das des Pfahls,
+        # der Querschnitt des Kerns wie der des Unterzugs; sie stehen hier je
+        # in einer Liste.
         self.assertEqual(sorted(gruppen),
-                         ["Abmessungen – Beton C30/37", "Boden", "Bruttoquerschnitt",
-                          "Fundament", "Gelände und Grundwasser", "Geschoss 1: EG",
+                         ["Abmessungen – Beton C30/37", "Bemessung", "Boden",
+                          "Bruttoquerschnitt", "Fundament", "Gelände und Auflast",
+                          "Gelände und Grundwasser", "Geschoss 1: EG",
                           "Geschoss 2: 1. OG", "Geschoss 3: 2. OG", "Geschoss 4: Dach",
                           "Grundwasser", "Kern «Kern aus vier Wänden»", "Nachweis", "Pfahl",
                           "Pressung in der Sohle",
                           "Querlast", "Querschnitt", "Schicht 1: Auffüllung",
-                          "Schicht 1: Kies, sandig", "Schicht 2: Kies, sandig",
-                          "Schicht 2: Silt, tonig", "Schicht 3: Moräne", "Sohlreibung",
-                          "Verhaltensbeiwert", "Äusserer Widerstand", "Überdeckungen"])
+                          "Schicht 1: Kies, sandig", "Schicht 1: Moräne",
+                          "Schicht 2: Kies, sandig", "Schicht 2: Silt, tonig",
+                          "Schicht 3: Moräne", "Sohlreibung", "Verhaltensbeiwert", "Wand",
+                          "Äusserer Widerstand", "Überdeckungen"])
         self.assertEqual(gruppen["Fundament"],
                          ["Breite des Fundaments", "Länge des Fundaments",
                           "Tiefe der Sohle unter Terrain", "Neigung der Sohle",
@@ -613,6 +617,13 @@ class TestAngabengruppen(unittest.TestCase):
             *(f"erdbeben.h1.{n}_{i}" for i in (1, 2, 3, 4)
               for n in ("h", "G_k", "Q_k", "psi_2", "eta_EI")),
             *(f"erdbeben.h1.kern.a2.{n}" for n in ("I_y", "I_z", "I_yz")),
+            *(f"erddruck.{k}.{n}" for k in ("k1", "k2")
+              for n in ("H", "alpha", "beta", "q_G", "q_Q")),
+            "erddruck.k1.t_w", "erddruck.k1.gamma_GQ", "erddruck.k1.gamma_W",
+            "erddruck.k2.gamma_M",
+            *(f"erddruck.k1.{n}_{i}" for i in (1, 2)
+              for n in ("d", "gamma", "gamma_g", "phi_k", "c_k")),
+            *(f"erddruck.k2.{n}_1" for n in ("d", "gamma", "gamma_g", "phi_k", "c_k")),
         })
 
 

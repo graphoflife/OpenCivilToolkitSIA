@@ -549,9 +549,12 @@ class TestBerichtWieBildschirm(unittest.TestCase):
         # Einen Abschnitt hat jedes Bauteil, das Nachweise fuehren kann, auch
         # die zwei Platten dieses Tests. Fuehrt es keinen, etwa eine Wand
         # ohne Lastfall, sagt sein Abschnitt das, wie die Seite; ein Bauteil,
-        # das keine fuehren kann, etwa ein Rahmen, hat keinen.
+        # das keine fuehren kann, etwa ein Rahmen, hat keinen -- ausser es
+        # hat Kennzahlen, wie die Waende im Erddruck mit ihren Bemessungswerten.
         self.assertEqual(sorted(self.web),
-                         sorted(b.kennung for b in self.aufbau.bauteile() if b.art.felder))
+                         sorted(b.kennung for b in self.aufbau.bauteile()
+                                if b.art.felder or b.kennzahlen))
+        self.assertIn("k1", self.web)
         self.assertLessEqual(self.neu, set(self.web))
         titel = {"platte": "Angaben zur Platte", "querschnittsanalyse": "Angaben zum Querschnitt",
                  "grundbruch": "Angaben zum Fundament", "setzung": "Angaben zum Fundament",

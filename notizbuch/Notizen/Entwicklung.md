@@ -72,6 +72,15 @@ Auflast mit 14.4 kN/m und das Wasser mit 7.2 kN/m.
   heisst der Boden der Erddrucksätze jetzt [Boden:…], «terreno sciolto»;
   «terreno» bleibt für das Gelände. Was fürs Gegenlesen auffiel, steht in
   [[TODO]].
+- **Formelsammlung:** 17 Formeln und das Thema «Erddruck», mit Theorie.
+  Die Seiten heissen nach ihrem Inhalt, «Ruhedruckbeiwert»,
+  «Aktiver Erddruck über die Tiefe»; die des Wassers heisst
+  «Bemessungswert des Grundwasserdrucks», denn kein Seitenname enthält den
+  Namen eines Materials, und «Wasser» ist eins. Die Theorie nennt die
+  Stellen in SIA 261:2020, 4.3.1.4, Tabelle 1 (welche Art bei welcher
+  Verschiebung) und SIA 260:2013, Tabelle 1 (1.35 und 0.70 für den
+  Erddruck, 1.20 und 0.90 für das Wasser, Fussnote 4 zum Erdwiderstand),
+  beide am Seitenbild nachgeschlagen.
 - **Nicht im Browser geprüft:** die Seite prüft der Benutzer.
 
 ---
