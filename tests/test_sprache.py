@@ -256,6 +256,17 @@ class TestAufzaehlung(unittest.TestCase):
         with self.assertRaises(KeyError):
             aufgezaehlt(["A", "B"], "sowie")
 
+    def test_eine_beschriftung_mitten_im_satz_klein(self):
+        """Wie in einem verbundenen Satz: nach dem ersten Teil, und mitten im Satz auch der erste."""
+        schicht = beschriftung(T("Schicht {nummer}", nummer=2))
+        with uebersetzt(fr, {"Schicht {nummer}": "Couche {nummer}",
+                             "Zu sehen: {was}.": "À voir\u202f: {was}."}):
+            self.assertEqual(aufgezaehlt(["S1", schicht]).auf("fr"), "S1 et couche 2")
+            self.assertEqual(aufgezaehlt([schicht, "S1"]).auf("fr"), "Couche 2 et S1")
+            self.assertEqual(T("Zu sehen: {was}.", was=aufgezaehlt([schicht, "S1"])).auf("fr"),
+                             "À voir\u202f: couche 2 et S1.")
+        self.assertEqual(aufgezaehlt(["S1", schicht]), "S1 und Schicht 2")
+
 
 class TestZusammenhang(unittest.TestCase):
     """Ein Wort, zwei Bedeutungen (Schritt 7.4): «Feld» der Maske, «Feld» eines Balkens."""

@@ -477,8 +477,13 @@ class Aufzaehlung(Satz):
         return satz
 
     def _in(self, sprache: str) -> str:
-        return _aufzaehlen([teil.auf(sprache) if isinstance(teil, Satz) else teil
-                            for teil in self.teile], self.wort.auf(sprache))
+        wort = self.wort.auf(sprache)
+        teile: List[str] = []
+        for i, teil in enumerate(self.teile):
+            text = teil.auf(sprache) if isinstance(teil, Satz) else teil
+            # Nach dem ersten steht jeder Teil mitten im Satz: «A, b und c».
+            teile.append(_im_satz(teil, text, "…" if i else "", sprache))
+        return _aufzaehlen(teile, wort)
 
 
 class Satzanfang(Satz):
@@ -522,10 +527,17 @@ def _im_satz(wert: Any, text: str, davor: str, sprache: str) -> str:
     :class:`Beschriftung` ist und nicht am Anfang eines Satzes steht – ausser
     auf Deutsch und in der Prüfsprache.
     """
-    if not isinstance(wert, Beschriftung) or sprache in ("de", PRUEFSPRACHE):
+    if not _beginnt_mit_beschriftung(wert) or sprache in ("de", PRUEFSPRACHE):
         return text
     davor = davor.rstrip()
     return text if not davor or davor[-1] in ".!?\n" else _klein(text)
+
+
+def _beginnt_mit_beschriftung(wert: Any) -> bool:
+    """Ob ``wert`` eine :class:`Beschriftung` ist oder eine Aufzählung, die mit einer beginnt."""
+    if isinstance(wert, Aufzaehlung):
+        return bool(wert.teile) and _beginnt_mit_beschriftung(wert.teile[0])
+    return isinstance(wert, Beschriftung)
 
 
 class Verbunden(Satz):
