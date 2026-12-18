@@ -1,5 +1,5 @@
 ---
-erzeugt: 1e4a8d6d55b7
+erzeugt: c33a40073521
 art: formel
 tags: [formel]
 normstelle: "SIA 262:2025, 4.1.4.2.5"
@@ -34,6 +34,7 @@ $$
 
 - [[Duktilität]]
 - [[Duktilität je Richtung]]
+- [[Druckzonenhöhe]]
 
 <!-- Ab hier von Hand: bleibt beim Neuerzeugen erhalten -->
 
@@ -46,3 +47,7 @@ Rand liegen. Darum steht $f_{yd}$ im Nenner: mit der Vorgabe $k = 0.35$ ist
 die Grenze bei B500 ($f_{yd} = 435\,\mathrm{N/mm^2}$) 0.35, bei B700B
 ($f_{yd} = 609\,\mathrm{N/mm^2}$) 0.25. Was die Grenze voraussetzt, steht
 bei der [[Bedingung der Duktilität]].
+
+Am Fundament gilt dieselbe Grenze, je Richtung am Anschnitt. Dort bleibt
+$x/d$ meist weit darunter, weil die Druckzone über die ganze Breite der
+Sohle reicht: im Beispiel 0.063.

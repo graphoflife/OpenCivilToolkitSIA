@@ -1,11 +1,11 @@
 ---
-erzeugt: 3587d5fe60bc
+erzeugt: f04d0b29f984
 art: formel
 tags: [formel]
-normstelle: "SIA 262:2025, 4.3.6.2.4"
+normstelle: ["SIA 262:2025, 4.3.6.2.4", "SIA 262:2025, 4.3.6.2.4, (57)"]
 ---
-> [!info] Normstelle
-> SIA 262:2025, 4.3.6.2.4
+> [!info] Normstellen
+> SIA 262:2025, 4.3.6.2.4 · SIA 262:2025, 4.3.6.2.4, (57)
 
 $$
 b = \sqrt{\frac{4 \cdot A_u}{\pi}}
@@ -28,14 +28,17 @@ $$
 ## Gebraucht von
 
 - [[Beiwert der Momentenübertragung]]
+- [[Beiwert k_e]]
 
 ## Im Code
 
 - [[opencivil.durchstanzen.herleitung#k_e|k_e]]
+- [[opencivil.fundament.durchstanzen#_k_e_schreiben|_k_e_schreiben]]
 
 ## Themen
 
 - [[Durchstanzen]]
+- [[Durchstanzen der Bodenplatte]]
 
 <!-- Ab hier von Hand: bleibt beim Neuerzeugen erhalten -->
 

@@ -1,5 +1,5 @@
 ---
-erzeugt: 4d03f5174d90
+erzeugt: 2a3b7cd832b3
 art: formel
 tags: [formel]
 normstelle: "SIA 262:2025, Tabelle 17"
@@ -28,6 +28,7 @@ $$
 ## Gebraucht von
 
 - [[Aufnehmbare Risskraft]]
+- [[Kraft der Bewehrung]]
 - [[Zulässige Dehnung]]
 
 ## Im Code
@@ -39,6 +40,7 @@ $$
 - [[Stahlspannung aus Rissbreite]]
 - [[Zwängung auf Normalkraft]]
 - [[Zwängung auf Biegung]]
+- [[Mindestbewehrung gegen Risse]]
 
 <!-- Ab hier von Hand: bleibt beim Neuerzeugen erhalten -->
 

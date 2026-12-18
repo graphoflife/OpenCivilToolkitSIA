@@ -1,5 +1,5 @@
 ---
-erzeugt: 8e2e328d6d40
+erzeugt: b46629b0fb3c
 art: formel
 tags: [formel]
 normstelle: "SIA 262:2025, 4.3.3.2.1, (36)"
@@ -29,6 +29,7 @@ $$
 
 ## Gebraucht von
 
+- [[Querkraftwiderstand je Meter Breite]]
 - [[Querkraftwiderstand ohne Querkraftbewehrung]]
 
 ## Im Code
@@ -39,6 +40,7 @@ $$
 
 - [[Kennzahlen]]
 - [[Querkraft]]
+- [[Querkraft der Bodenplatte]]
 
 <!-- Ab hier von Hand: bleibt beim Neuerzeugen erhalten -->
 

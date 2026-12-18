@@ -1,5 +1,5 @@
 ---
-erzeugt: 03559bdf5d4f
+erzeugt: 66e4cd622b13
 art: formel
 tags: [formel]
 normstelle: ["SIA 262:2025, 2.4.2.5, (4)", "SIA 262:2025, 2.4.2.5, (5); 4.2.3.1, Tabelle 10"]
@@ -44,6 +44,7 @@ $$
 ## Gebraucht von
 
 - [[Biegewiderstand im Stützstreifen]]
+- [[Dehnung der Bewehrung]]
 - [[Druckzonenhöhe aus dem Kräftegleichgewicht]]
 - [[Druckzonenhöhe im Stützstreifen]]
 - [[Durchstanzbewehrung an der Fliessgrenze]]
@@ -53,9 +54,13 @@ $$
 - [[Nominelle Dehnung der Zugbewehrung]]
 - [[Plattenrotation]]
 - [[Querkraftwiderstand des Tragglieds]]
+- [[Rotation der Platte]]
+- [[Rotation des Fundaments]]
 - [[Spannung in der Durchstanzbewehrung]]
+- [[Verankerungslänge nach Näherungsstufe 2]]
 - [[Widerstand der Bügel]]
 - [[Widerstand der Wendel]]
+- [[Zugkraft der Bewehrung]]
 - [[Zugwiderstand der Bewehrung]]
 - [[Zugwiderstand der Lage]]
 - [[Zulässige Stahlspannung]]

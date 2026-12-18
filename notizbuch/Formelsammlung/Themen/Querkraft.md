@@ -1,10 +1,10 @@
 ---
-erzeugt: 91cccc164e76
+erzeugt: 4d6ac5e9c354
 art: thema
 tags: [thema]
 ---
 > [!abstract] Platte
-> 16 Formeln, in der Folge, in der gerechnet wird.
+> 19 Formeln, in der Folge, in der gerechnet wird.
 
 ## Was die Rechnung dazu sagt
 
@@ -34,6 +34,9 @@ N\_Ed zählt mit Vorzeichen, Zug positiv: Druck hebt das Dekompressionsmoment un
 14. [[Nominelle Dehnung der Zugbewehrung]]
 15. [[Beiwert für den Querkraftwiderstand]]
 16. [[Wirksame Höhe ohne Abzug]]
+17. [[Dehnung der Bewehrung]]
+18. [[Querkraftwiderstand je Meter Breite]]
+19. [[Querkraftwiderstand über die Breite]]
 
 <!-- Ab hier von Hand: bleibt beim Neuerzeugen erhalten -->
 

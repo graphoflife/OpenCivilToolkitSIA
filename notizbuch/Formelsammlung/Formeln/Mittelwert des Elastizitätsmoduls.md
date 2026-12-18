@@ -1,5 +1,5 @@
 ---
-erzeugt: 2c5327459d8b
+erzeugt: ef5d4325d51a
 art: formel
 tags: [formel]
 normstelle: "SIA 262:2025, 3.1.2.3.3, (10)"
@@ -37,6 +37,7 @@ $$
 - [[Dehnsteifigkeit]]
 - [[Dehnsteifigkeit des Pfahls]]
 - [[Mittelwert des Schubmoduls]]
+- [[Relative Steifigkeit]]
 - [[Schubwiderstand eines Kopfbolzendübels – Betonstauchung]]
 - [[Wertigkeit im gerissenen Zustand]]
 - [[Wirksamer Elastizitätsmodul]]

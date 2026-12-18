@@ -1,10 +1,10 @@
 ---
-erzeugt: 503025f3b6ad
+erzeugt: 15484de982f2
 art: thema
 tags: [thema]
 ---
 > [!abstract] Platte
-> 4 Formeln, in der Folge, in der gerechnet wird.
+> 14 Formeln, in der Folge, in der gerechnet wird.
 
 ## Was die Rechnung dazu sagt
 
@@ -18,6 +18,16 @@ Ein zu schwach bewehrter Querschnitt reisst und versagt im selben Augenblick. Na
 2. [[Wirksame Zugfestigkeit]]
 3. [[Rissmoment des ungerissenen Querschnitts]]
 4. [[Erfüllungsgrad]]
+5. [[Rissmoment]]
+6. [[Statische Höhe]]
+7. [[Bewehrung je Meter]]
+8. [[Bewehrung über die Breite]]
+9. [[Zugkraft der Bewehrung]]
+10. [[Tiefe des Spannungsblocks]]
+11. [[Druckzonenhöhe aus dem Spannungsblock]]
+12. [[Innerer Hebelarm]]
+13. [[Biegewiderstand]]
+14. [[Gedrückte Fläche]]
 
 <!-- Ab hier von Hand: bleibt beim Neuerzeugen erhalten -->
 

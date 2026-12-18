@@ -1,5 +1,5 @@
 ---
-erzeugt: 3b600631a817
+erzeugt: eb58e6e03032
 art: formel
 tags: [formel]
 ---
@@ -29,18 +29,22 @@ $$
 
 ## Gebraucht von
 
+- [[Ausmitte, bezogen auf den Kern des Rechtecks]]
 - [[Bezogene Ausmitte am Rechteck]]
 - [[Wirksame Breite der Sohle]]
 - [[Wirksame Länge der Sohle]]
 
 ## Im Code
 
+- [[opencivil.fundament.herleitung|_fall_schreiben]]
 - [[opencivil.geotechnik.ausmitte#ausmitte_schreiben|ausmitte_schreiben]]
 
 ## Themen
 
 - [[Grundbruch]]
 - [[Kippen]]
+- [[Fundament]]
+- [[Resultierende im Kern]]
 
 <!-- Ab hier von Hand: bleibt beim Neuerzeugen erhalten -->
 

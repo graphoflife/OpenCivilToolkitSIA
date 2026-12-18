@@ -1,5 +1,5 @@
 ---
-erzeugt: b032ecbab9b1
+erzeugt: f94352968e3c
 art: formel
 tags: [formel]
 normstelle: "SIA 262:2025, 4.4.1.3, (100)"
@@ -23,7 +23,7 @@ $$
 
 | Zeichen | Bedeutung | Einheit | Woher |
 | --- | --- | --- | --- |
-| $h_{eff}$ | – | mm | [[Rissaktive Plattendicke]] |
+| $h_{eff}$ | – | mm | [[Rissaktive Plattendicke]], [[Rissaktive Dicke]] |
 | $h$ | Plattendicke | mm | Vorgabe, Zwischenwert |
 
 ## Beispiel
@@ -55,6 +55,7 @@ $$
 - [[Sprödes Versagen unter Zug]]
 - [[Zwängung auf Biegung]]
 - [[Sprödes Versagen je Richtung]]
+- [[Mindestbewehrung gegen Risse]]
 - [[Spannung-Dehnung-Analyse]]
 
 <!-- Ab hier von Hand: bleibt beim Neuerzeugen erhalten -->
