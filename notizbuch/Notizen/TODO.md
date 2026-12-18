@@ -5,6 +5,45 @@ gelernt wurde, steht in [[Entwicklung]].
 
 ---
 
+## Boden als Material (Teil A des Plans vom 2026-12-18)
+
+Gebaut am 2026-12-18, siehe [[Entwicklung]]. Offen:
+
+- [ ] **Die Moduln des Lockergesteins** – nach Vorgabe, nicht
+      nachgeschlagen: weder das Buch noch SIA 267 nennen eine Tabelle.
+      M_E = 30 MN/m² vorsichtig zu φ'_k = 30° (das Beispiel des Buches
+      nimmt für Sand 50, S. 290), M'_E = 3 · M_E wie die Vorgabe der
+      Setzung bis 2026-12-18 (das Buch: grob das 8- bis 10-Fache,
+      Kap. 5.3), E_s,k = 30 MN/m² wie die des Pfahls. Auch γ = 20 und
+      γ_g = 21 kN/m³ sind keine Tabelle, sondern die Vorgabe der Böschung.
+- [ ] **Undrainiert unter dem Grundwasser:** der Grundbruch rechnet
+      undrainiert mit totalen Spannungen und dort mit γ über die ganze
+      Tiefe, wie vor dem 2026-12-18. Unter dem Spiegel wäre γ_g die
+      totale Raumlast. Fragen, ob es so bleiben soll.
+- [ ] **Der Hang einer gezeichneten Böschung** bekommt im Übergang einen
+      Boden wie jede Schicht, obwohl er dort nicht rechnet – er rechnete
+      erst mit «unendlich lang», und seine Zahlen sollen dann bleiben.
+      Darum nennt der Satz beim Öffnen auch ihn («die Schichten S1, S2 und
+      der Hang wählen jetzt …»).
+- [ ] **Gegenlesen, Übersetzungen:** «Steifemodul» heisst “stiffness
+      modulus”, «module de rigidité», «modulo di rigidezza», der
+      Zusammendrückungsmodul “modulus of compressibility”, «module de
+      compressibilité», «modulo di compressibilità» – die französische
+      und italienische SIA 267 nachsehen. Das Erdbeben nennt den Baugrund
+      «sol meuble», das Lexikon das Lockergestein «roche meuble»; einer
+      ist anzugleichen. «ne correspond à aucun sol» für «ist kein Boden».
+- [ ] **«Verformungsmodul» in der Steifigkeit des Pfahls:** Schicht und
+      Boden nennen E_s,k jetzt Steifemodul (SIA 267:2013, 1.2.1); die
+      Sätze in `pfahl/steifigkeit.py` («Bemessungswert des
+      Verformungsmoduls», die Federn am Kopf) sagen noch
+      Verformungsmodul. Am Seitenbild klären, welches Wort die Norm dort
+      meint, und angleichen.
+- [ ] **Namen ohne Anführung:** eine Schicht ohne Namen heisst im Satz
+      beim Öffnen «Schicht 2», neben benannten in «…»: «die Schichten
+      «Kies» und Schicht 2». Ob das genügt.
+
+---
+
 ## Balkensystem analytisch (Plan vom 2026-12-17)
 
 Vom Benutzer am 2026-12-17 gewünscht und als Plan freigegeben: das

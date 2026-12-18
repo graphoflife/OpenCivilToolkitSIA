@@ -7,6 +7,73 @@ Wer das Werkzeug bloss benutzen will, liest [README.md](../../README.md).
 
 ---
 
+## 2026-12-18 · Der Boden ist ein Material
+
+Teil A des Plans vom 2026-12-18 (Boden, Erddruck, Fundamente): Grundbruch,
+Setzung, Pfahl und Böschung hatten je ihre eigenen Zahlen des Bodens, mit je
+eigener Vorgabe – γ = 21 kN/m³ im Grundbruch, 20 im Pfahl, M_E = 20 in der
+Setzung. Jetzt wählen sie einen Boden aus den Materialien, wie eine Platte
+ihren Beton. Ein Kies, den Fundament, Setzung und Pfahl gemeinsam haben,
+steht einmal da; wer seinen Reibungswinkel ändert, ändert ihn für alle.
+
+- **Die Art «Boden»** (`material/boden.py`), Kennung «bo», eigene «BO»:
+  γ feucht und γ_g gesättigt, φ'_k, c'_k, s_u,k, M_E, M'_E und E_s,k, alle
+  eingegeben, keiner gerechnet. Feste Sorte ist das Lockergestein,
+  γ = 20, γ_g = 21 kN/m³, φ'_k = 30°, c'_k = 0, keine undrainierte
+  Scherfestigkeit, M_E = 30, M'_E = 90, E_s,k = 30 MN/m²; die Moduln nach
+  Vorgabe, nicht nachgeschlagen ([[TODO]]). Ein neues Projekt hat es wie
+  das Wasser; einen anderen Boden legt man als eigenen an, BO1 …, mit
+  eigenem Namen. Je Kennwert eigene Grenzen (`ab`, `unter` in
+  `KennwertVorlage`): c'_k = 0 und s_u,k = 0 gehen, φ'_k unter 90°.
+- **Das Verhalten bleibt am Eintrag:** drainiert oder undrainiert ist eine
+  Wahl der Rechnung, kurz oder lange nach dem Belasten (SIA 267:2013,
+  8.5.1.5, 8.5.1.6), keine Eigenschaft des Bodens.
+- **Regeln:** undrainiert mit einem Boden ohne s_u,k ist rot und nennt ihn
+  («der Boden «Lockergestein» hat keine undrainierte Scherfestigkeit
+  s_u,k»), ebenso γ über γ_g und ein Boden, der gesättigt nicht schwerer
+  ist als das Wasser. Fehlt der Boden, ist es grau; ein Beton, wo ein
+  Boden hingehört, rot.
+- **Unter dem Grundwasser γ_g − γ_w** auch im Grundbruch und im Pfahl; bis
+  jetzt hatten beide nur eine Raumlast und rechneten γ − γ_w. Das Profil
+  der Spannungen über die Tiefe steht für alle in `geotechnik/profil.py`
+  (bis jetzt `pfahl/boden.py`).
+- **Die Herleitung** nennt je Wert, woher er kommt: «Reibungswinkel,
+  charakteristisch, «Kies»» (`geotechnik/boden.py`, nach dem Muster der
+  Raumlast des Grundwassers).
+- **Eine neue Schicht** bekommt den ersten Boden des Projekts vom Kern
+  (Anfrage `schicht_anlegen`); eine gezeichnete Schicht der Böschung den
+  der Vorlage des Werkzeugs, wie die Platte einer Decke ihren Beton
+  (`vorgabeBoden`).
+- **Datenfassung 4,** Übergang `boden_als_material`
+  (`projekt/uebergang_boden.py`): je Eintrag oder Schicht das volle Paket
+  der acht Zahlen – was die Datei nicht hat, die Vorgabe der App von
+  damals, was die App nie kannte, vom Lockergestein; Grundbruch und Pfahl
+  γ_g = γ. Gleiche Pakete teilen sich einen Boden, genau das
+  Lockergestein wählt die feste Sorte, sonst «BO1», «BO2» … mit allen
+  Zahlen als Abweichung. Je Eintrag ein Satz: «Setzung 'Fundament
+  Stütze': die Schichten «Kies, sandig», «Silt, tonig» und «Moräne»
+  wählen jetzt die Böden «BO4», «BO5» und «BO6», mit den bisherigen
+  Werten.» Das Archiv rechnet danach Zahl für Zahl wie vorher.
+- **Die Beispiele** wählen benannte Böden: «Kies, sandig» unter Fundament,
+  Setzung und Pfahl. Im Pfahl des Startbeispiels hatte der Kies 34°, im
+  Fundament 32°: jetzt ist es ein Boden, mit 32°. Mit γ_g = γ + 1 und dem
+  kleineren Winkel ändern sich einige Erfüllungsgrade ein wenig, keiner
+  kippt: der äussere Widerstand des Pfahls im Startbeispiel 1.10 → 1.15,
+  quer 3.39 → 3.30. Die Namen der Böden sind Vorlagen und kommen in der
+  Sprache der Seite («Gravier sableux»); im Index eines Formelzeichens
+  bleibt der Name, wie er gebaut ist.
+- **Sprachen:** «Boden» und «Lockergestein» im Lexikon (SIA 267:2013, 1.1).
+  Damit wurde «soil», «sol» und «terreno sciolto» in 186 Übersetzungen zu
+  `[Boden:…]`; «sous-sol» (Untergeschoss) umschrieben. Eine Beschriftung
+  mitten in einer Aufzählung beginnt jetzt klein, auch nach einem Namen
+  («the layers “Kies” and layer 2»; `Aufzaehlung` in `core/sprache/text.py`).
+- **Aufgeräumt:** das Löschen eines Eintrags klebte Sätze mit `+` und
+  `join`, `kern.py` baute einen als f-String und gab gewöhnlichen Text
+  zurück; der Pfahl nannte E_s,k «Verformungsmodul», nach SIA 267:2013,
+  1.2.1 heisst es Steifemodul.
+
+---
+
 ## 2026-12-17 · Fassung 1.3
 
 Vom Benutzer freigegeben am 2026-12-17: die App «Balkensysteme analytisch»
