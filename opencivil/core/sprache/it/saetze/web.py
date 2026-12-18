@@ -415,4 +415,18 @@ SAETZE: Dict[str, str] = {
     "eine Zahl oder ein Bruch als Text wie «1/3»":
         "un numero o una frazione come testo, ad esempio «1/3»",
     "{wo} hat keine Schichten.": "{wo} non ha strati.",
+    "Aussen daran der Wasserdruck.": "All’esterno, la pressione dell’acqua.",
+    "Beim Ruhedruck gleitet der Boden nicht – es gibt keinen Gleitkeil.":
+        "A riposo [Boden:il] non scivola – non c’è alcun cuneo di [Gleiten:sg].",
+    "Bemessungswerte je Meter Wand: {werte}.":
+        "[Bemessungswert:I] per metro di [Wand:sg]: {werte}.",
+    "Charakteristisch {E_h} und {E_v}, in der Tiefe {z}.":
+        "[charakteristischer Wert:I] {E_h} e {E_v}, alla profondità {z}.",
+    "Das Wasser {W}, in der Tiefe {z}.": "L’acqua {W}, alla profondità {z}.",
+    "Heller der Teil aus der veränderlichen Auflast.":
+        "Più chiara: la parte dovuta [Auflast:al] variabile.",
+    "Links der Erddruck waagrecht, charakteristisch, in kN/m².":
+        "A sinistra, [Erddruck:il] orizzontale, caratteristica, in kN/m².",
+    "Links der Erdwiderstand waagrecht, charakteristisch, in kN/m².":
+        "A sinistra, [Erdwiderstand:il] orizzontale, caratteristica, in kN/m².",
 }

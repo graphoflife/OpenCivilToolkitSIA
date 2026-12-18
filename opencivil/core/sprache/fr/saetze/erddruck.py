@@ -84,8 +84,6 @@ SAETZE: Dict[str, str] = {
             "[Grundwasserspiegel:Le] se trouve {hoehe:g} m au-dessus de la tête de [Wand:le] – il "
             "atteint au plus la tête, t_w = 0."),
     "Der Ruhedruck rechnet ohne Kohäsion.": "[Erddruck:Le] au repos se calcule sans [Kohäsion:sg].",
-    "Der Schicht {name} fehlt die Festigkeit: {grund}.":
-        "Il manque à la couche {name} [Scherfestigkeit:le] : {grund}.",
     "Der Verlauf ist nicht umgelagert; wie die Stützung der Wand ihn umlagert, sagt {stelle}.":
         (
             "La répartition n’est pas redistribuée ; {stelle} indique comment l’étayage de "
@@ -386,4 +384,162 @@ SAETZE: Dict[str, str] = {
         (
             "μ = {mu:g} n’est pas compris entre 0 et 1 – [Erddruck:le] active majorée se situe "
             "entre [Erddruck:le] active et [Erddruck:le] au repos."),
+    "Ab dem Kopf der Wand lotrecht nach unten; t_w = 0: das Wasser steht bis zum Kopf":
+        (
+            "Verticalement vers le bas depuis la tête de [Wand:le] ; t_w = 0 : l’eau monte jusqu’à"
+            " la tête"),
+    "Anteil des Ruhedrucks": "Part [Erddruck:du] au repos",
+    "Anteil des Ruhedrucks am erhöhten aktiven Erddruck":
+        "Part [Erddruck:du] au repos dans [Erddruck:le] active majorée",
+    "Bemessungswert je Meter Wand, aus Boden und Auflast, mit γ_G,Q":
+        (
+            "[Bemessungswert:Sg] par mètre de [Wand:sg], issue [Boden:du] et de [Auflast:le], avec"
+            " γ_G,Q"),
+    "Bemessungswert je Meter Wand, mit γ_G,Q; positiv, wo der Boden die Wand nach unten zieht":
+        (
+            "[Bemessungswert:Sg] par mètre de [Wand:sg], avec γ_G,Q ; positive là où [Boden:le] "
+            "entraîne [Wand:le] vers le bas"),
+    "Bemessungswert je Meter Wand, mit γ_W": "[Bemessungswert:Sg] par mètre de [Wand:sg], avec γ_W",
+    "Bemessungswert je Meter Wand: R_h,k / γ_M, ohne die veränderliche Auflast":
+        "[Bemessungswert:Sg] par mètre de [Wand:sg] : R_h,k / γ_M, sans [Auflast:le] variable",
+    "Bemessungswert je Meter Wand: R_v,k / γ_M; positiv, wo der Boden die Wand nach unten zieht":
+        (
+            "[Bemessungswert:Sg] par mètre de [Wand:sg] : R_v,k / γ_M ; positive là où [Boden:le] "
+            "entraîne [Wand:le] vers le bas"),
+    (
+        "Ein Grundwasserspiegel hinter der Wand in der Tiefe t_w; darunter steht das Wasser "
+        "hydrostatisch"):
+        (
+            "[Grundwasserspiegel:Un] derrière [Wand:le] à la profondeur t_w ; en dessous, l’eau "
+            "est hydrostatique"),
+    "Erddruck": "[Erddruck:Sg]",
+    "Erddruck lotrecht, Bemessungswert": "[Erddruck:Sg], verticale, [Bemessungswert:sg]",
+    "Erddruck waagrecht, Bemessungswert": "[Erddruck:Sg], horizontale, [Bemessungswert:sg]",
+    "Erddruck: {name}": "[Erddruck:Sg] : {name}",
+    "Erdwiderstand lotrecht, Bemessungswert": "[Erdwiderstand:Sg], verticale, [Bemessungswert:sg]",
+    "Erdwiderstand waagrecht, Bemessungswert":
+        "[Erdwiderstand:Sg], horizontale, [Bemessungswert:sg]",
+    "Gelände und Auflast": "Terrain et [Auflast:sg]",
+    "Gleichmässig und unbegrenzt, je m² Grundriss":
+        "Uniforme et illimitée, par m² en [Grundriss:sg]",
+    "Gleichmässig und unbegrenzt, je m² Grundriss – etwa Verkehr":
+        "Uniforme et illimitée, par m² en [Grundriss:sg] – par exemple le trafic",
+    "Grenzzustand Typ 2, ungünstig wirkend": "État limite de type 2, à effet défavorable",
+    "Grenzzustand Typ 2, ungünstig wirkend – auch für den Teil aus der veränderlichen Auflast":
+        (
+            "État limite de type 2, à effet défavorable – aussi pour la part due à [Auflast:le] "
+            "variable"),
+    "Hinter der Wand steht kein Grundwasser – oder tiefer als ihr Fuss":
+        "Derrière [Wand:le] ne se trouve [Grundwasser:aucun] – ou plus bas que son pied",
+    "Komponenten": "Composantes",
+    "Lastbeiwert des Erddrucks": "Facteur de [Last:sg] [Erddruck:du]",
+    "Lastbeiwert des Erddrucks aus Boden und Auflast":
+        "Facteur de [Last:sg] [Erddruck:du] due [Boden:au] et à [Auflast:le]",
+    "Lastbeiwert des Wasserdrucks": "Facteur de [Last:sg] de la pression de l’eau",
+    "Lastbeiwert des Wassers": "Facteur de [Last:sg] de l’eau",
+    "Lotrecht vom Kopf bis zum Fuss": "Verticalement, de la tête au pied",
+    "Neigung der Wand": "Inclinaison [Wand:du]",
+    "Neigung des Geländes hinter der Wand": "Inclinaison du terrain derrière [Wand:le]",
+    "Positiv, wo das Gelände von der Wand weg steigt":
+        "Positive là où le terrain monte en s’éloignant de [Wand:le]",
+    "Positiv, wo der Kopf der Wand über den Boden hängt":
+        "Positive là où la tête de [Wand:le] surplombe [Boden:le]",
+    "R_d = R_k / γ_M": "R_d = R_k / γ_M",
+    "Ständige Auflast": "[Auflast:Sg] permanente",
+    "Ständige Auflast auf dem Gelände": "[Auflast:Sg] permanente sur le terrain",
+    "Tiefe des Grundwasserspiegels hinter der Wand":
+        "Profondeur [Grundwasserspiegel:du] derrière [Wand:le]",
+    "Veränderliche Auflast auf dem Gelände": "[Auflast:Sg] variable sur le terrain",
+    "Wasserdruck waagrecht, Bemessungswert": "Pression de l’eau, horizontale, [Bemessungswert:sg]",
+    "Widerstandsbeiwert des Erdwiderstands": "[Widerstandsbeiwert:Sg] de [Erdwiderstand:le]",
+    "Zugzone": "Zone de traction",
+    (
+        "ab dem Kopf der Wand lotrecht nach unten; darunter steht das Wasser hydrostatisch und "
+        "drückt auf die Wand"):
+        (
+            "verticalement vers le bas depuis la tête de [Wand:le] ; en dessous, l’eau est "
+            "hydrostatique et pousse sur [Wand:le]"),
+    (
+        "an einer Grenze springt der Erddruck mit dem Beiwert der Schicht darunter; die Schichten "
+        "darüber drücken wie eine Auflast ({stelle})"):
+        (
+            "à une limite, [Erddruck:le] saute avec le coefficient de la couche du dessous ; les "
+            "couches du dessus agissent comme [Auflast:un] ({stelle})"),
+    "der Erdwiderstand ist ein Widerstand, R_d = R_k / γ_M: {wert:.2f} ({sia})":
+        "[Erdwiderstand:le] est [Widerstand:un], R_d = R_k / γ_M : {wert:.2f} ({sia})",
+    "der Erdwiderstand nach Coulomb, mit ebener Gleitfläche ({kap}; {sia})":
+        "[Erdwiderstand:le] selon Coulomb, avec [Gleitfläche:un] plane ({kap} ; {sia})",
+    (
+        "drainiert mit φ'_k und c'_k, undrainiert mit s_u,k ohne Reibung – dann nur bei "
+        "waagrechtem Gelände ({stelle})"):
+        (
+            "drainé avec φ'_k et c'_k, non drainé avec s_u,k sans frottement – alors seulement "
+            "avec un terrain horizontal ({stelle})"),
+    (
+        "e = e_a + μ · (e_0 − e_a), je Komponente; μ = {mu:g} nach Vorgabe – die Norm nennt keine "
+        "Zahl"):
+        (
+            "e = e_a + μ · (e_0 − e_a), par composante ; μ = {mu:g} par défaut – [Norm:le] ne "
+            "donne pas de valeur"),
+    (
+        "e = e_a + μ · (e_0 − e_a): 0 ist der aktive Erddruck, 1 der Ruhedruck – die Norm nennt "
+        "keine Zahl"):
+        (
+            "e = e_a + μ · (e_0 − e_a) : 0 est [Erddruck:le] active, 1 [Erddruck:le] au repos – "
+            "[Norm:le] ne donne pas de valeur"),
+    "eine Flüssigkeit aus den Materialien; γ_w ist ihre Raumlast":
+        "[Flüssigkeit:un] choisi parmi [Material:les] ; γ_w est sa [Raumlast:sg]",
+    "für den Erddruck aus Boden und Auflast, ungünstig, Typ 2: {wert:.2f} ({sia})":
+        (
+            "pour [Erddruck:le] due [Boden:au] et à [Auflast:le], défavorable, type 2 : {wert:.2f}"
+            " ({sia})"),
+    "für den Wasserdruck, ungünstig, Typ 2: {wert:.2f} ({sia})":
+        "pour la pression de l’eau, défavorable, type 2 : {wert:.2f} ({sia})",
+    (
+        "gleichmässig und unbegrenzt auf dem Gelände, je m² Grundriss ({stelle}); q_Q zählt im "
+        "Erdwiderstand nicht – dort wirkt sie günstig und liegt nicht immer"):
+        (
+            "uniforme et illimitée sur le terrain, par m² en [Grundriss:sg] ({stelle}) ; q_Q ne "
+            "compte pas dans [Erdwiderstand:le] – elle y agit favorablement et n’est pas toujours "
+            "présente"),
+    (
+        "je Schicht ein Boden aus den Materialien: seine Raumlasten und seine Festigkeit gelten "
+        "für sie"):
+        (
+            "par couche, [Boden:un] choisi parmi [Material:les] : ses [Raumlast:pl] et sa "
+            "[Scherfestigkeit:sg] valent pour elle"),
+    "jede Kraft mit allen ihren Komponenten und demselben Beiwert ({sia})":
+        "chaque force avec toutes ses composantes et le même coefficient ({sia})",
+    "lotrecht vom Kopf bis zum Fuss; gerechnet wird je Meter Wand":
+        "verticalement, de la tête au pied ; on calcule par mètre de [Wand:sg]",
+    "mit K_0, ohne Kohäsion ({sia})": "avec K_0, sans [Kohäsion:sg] ({sia})",
+    "mit|wasser": "présente",
+    "nach Coulomb, mit ebener Gleitfläche ({kap}; {sia})":
+        "selon Coulomb, avec [Gleitfläche:un] plane ({kap} ; {sia})",
+    "positiv, wo das Gelände von der Wand weg ansteigt ({stelle})":
+        "positive là où le terrain monte en s’éloignant de [Wand:le] ({stelle})",
+    "rau: δ nach {sia}; glatt: δ = 0": "rugueuse : δ selon {sia} ; lisse : δ = 0",
+    "unter dem Spiegel rechnet der Erddruck mit der gesättigten Raumlast unter Auftrieb":
+        (
+            "sous [Grundwasserspiegel:le], [Erddruck:le] se calcule avec [Raumlast:le] saturée, "
+            "sous poussée d’Archimède"),
+    (
+        "vom Kopf der Wand an nach unten, mit waagrechten Grenzen; die unterste reicht mindestens "
+        "bis zum Fuss"):
+        (
+            "depuis la tête de [Wand:le] vers le bas, avec des limites horizontales ; la plus "
+            "basse descend au moins jusqu’au pied"),
+    (
+        "wo die Kohäsion den aktiven Erddruck rechnerisch unter null drückt: mindestens {e:g} "
+        "kN/m² oder ohne Kohäsion ({sia})"):
+        (
+            "là où [Kohäsion:le] ferait passer [Erddruck:le] active sous zéro : au moins {e:g} "
+            "kN/m² ou sans [Kohäsion:sg] ({sia})"),
+    "Neigung der Wand gegen die Lotrechte": "Inclinaison [Wand:du], comptée depuis la verticale",
+    "gegen die Lotrechte, positiv, wo der Kopf der Wand über den Boden hängt ({stelle})":
+        (
+            "comptée depuis la verticale, positive là où la tête de [Wand:le] surplombe [Boden:le]"
+            " ({stelle})"),
+    "Die Wand rechnet nicht, obwohl sie beim Bauen rechnete.":
+        "[Wand:Le] ne se calcule pas, alors qu’elle se calculait à la construction.",
 }

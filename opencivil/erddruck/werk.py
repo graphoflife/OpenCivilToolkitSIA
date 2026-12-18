@@ -221,8 +221,8 @@ class Erddruckrechnung(Kennzahlprozedur):
         herleitung.schreiben(p, befund, self.id)
         if not befund.gerechnet:
             # Kommt nicht vor: dieselben Zahlen hat schon das Bauen gerechnet.
-            raise BerechnungsFehler(self.id, "Die Wand rechnet nicht, obwohl sie beim Bauen "
-                                             "rechnete.")
+            raise BerechnungsFehler(self.id, T("Die Wand rechnet nicht, obwohl sie beim Bauen "
+                                               "rechnete."))
         d = befund.bemessung
         kraefte = ({"R_hd": d.boden.h, "R_vd": d.boden.v} if self.wand.art is Erddruckart.PASSIV
                    else {"E_hd": d.erddruck.h, "E_vd": d.erddruck.v})

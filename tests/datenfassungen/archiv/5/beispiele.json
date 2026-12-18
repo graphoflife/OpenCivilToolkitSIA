@@ -14223,7 +14223,7 @@
         {
           "vergeben": {},
           "kennung": "k1",
-          "name": "Stützmauer, geneigt",
+          "name": "Geneigte Stützmauer",
           "H": 5.0,
           "alpha": 10.0,
           "beta": 20.0,
@@ -14258,7 +14258,7 @@
         {
           "vergeben": {},
           "kennung": "k2",
-          "name": "Kies, erhöht aktiv",
+          "name": "Erhöht aktiv",
           "H": 4.0,
           "alpha": -5.0,
           "beta": -10.0,
@@ -14287,7 +14287,7 @@
         {
           "vergeben": {},
           "kennung": "k3",
-          "name": "Seeton, undrainiert",
+          "name": "Undrainierter Ton",
           "H": 3.0,
           "alpha": 0.0,
           "beta": 0.0,
@@ -14345,7 +14345,7 @@
         {
           "vergeben": {},
           "kennung": "k5",
-          "name": "Ohne Schicht",
+          "name": "Wand ohne Schicht",
           "H": 3.0,
           "alpha": 0.0,
           "beta": 0.0,

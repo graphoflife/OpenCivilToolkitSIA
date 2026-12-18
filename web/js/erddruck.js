@@ -126,9 +126,11 @@ const SCHICHTEN = {
 
 /**
  * Die Kacheln: je Gruppe der Vorgaben eine, mit den Schaltern und dem
- * Wasser, nach denen sie fragt, dazu die Schichten. Die Zugzone zählt nur
- * mit dem aktiven Erddruck -- welche Art ihn hat, sagt der Katalog an
- * ihrer Stellung (`zugzone`).
+ * Wasser, nach denen sie fragt, dazu nach dem Gelände die Schichten -- sie
+ * sind keine Gruppe der Vorgaben. Die Gruppen stehen unter ihrem Schlüssel
+ * im Kern, in der Folge ihrer Kacheln. Die Zugzone zählt nur mit dem
+ * aktiven Erddruck -- welche Art ihn hat, sagt der Katalog an ihrer
+ * Stellung (`zugzone`).
  */
 function kapitel(e) {
   const aendern = aenderer(e);
@@ -139,25 +141,24 @@ function kapitel(e) {
     text: t('Wasser'), titel: t('Das Grundwasser: seine Raumlast ist γ_w'), setzen: setzen('wasser'),
   });
   const mitZugzone = stellung(katalog('erddruck', 'arten'), e.art).zugzone;
-  const kacheln = [
-    gruppenkapitel(vorgaben, 'Wand', {
+  const gruppen = {
+    Wand: {
       zeichen: 'ed-wand', werte: ['H', 'alpha'], hilfe: hilfeVon('wand'),
       nach: [neigungsbild('alpha')],
-    }),
-    gruppenkapitel(vorgaben, 'Gelände und Auflast', {
+    },
+    'Gelände und Auflast': {
       zeichen: 'ed-auflast', werte: ['beta', 'q_G', 'q_Q'], hilfe: hilfeVon('gelaende'),
       nach: [neigungsbild('beta')],
-    }),
-    SCHICHTEN,
-    gruppenkapitel(vorgaben, 'Grundwasser', {
+    },
+    Grundwasser: {
       zeichen: 'grundwasser', wort: wortVon('grundwasser', e.grundwasser), werte: ['t_w'],
       hilfe: hilfeVon('grundwasser'),
       vor: [feld(t('Grundwasser'), schalter(e.grundwasser, 'grundwasser', setzen('grundwasser'),
         t('Ob hinter der Wand Grundwasser steht')), '')],
       nach: [wasser?.zeile],
       fehlt: wasser?.fehlt || '',
-    }),
-    gruppenkapitel(vorgaben, 'Erddruck', {
+    },
+    Erddruck: {
       zeichen: 'ed-art', wort: [wortVon('arten', e.art), wortVon('wandreibungen', e.wandreibung)],
       werte: ['mu'], hilfe: hilfeVon('erddruck'),
       vor: [
@@ -171,13 +172,15 @@ function kapitel(e) {
           t('Was gilt, wo die Kohäsion den aktiven Erddruck rechnerisch unter null drückt'))) : null,
         mitZugzone ? erklaerungVon('zugzonen', e.zugzone) : null,
       ],
-    }),
-    gruppenkapitel(vorgaben, 'Bemessung', {
+    },
+    Bemessung: {
       zeichen: 'ed-bemessung', werte: ['gamma_GQ', 'gamma_W', 'gamma_M'], hilfe: hilfeVon('bemessung'),
-    }),
-  ];
+    },
+  };
+  const [wand, gelaende, ...rest] = Object.entries(gruppen)
+    .map(([gruppe, kachel]) => gruppenkapitel(vorgaben, gruppe, kachel));
   vorgaben.vollstaendig();
-  return [{ titel: '', kapitel: kacheln.filter(Boolean) }];
+  return [{ titel: '', kapitel: [wand, gelaende, SCHICHTEN, ...rest].filter(Boolean) }];
 }
 
 export function erddruckEditor(e) {

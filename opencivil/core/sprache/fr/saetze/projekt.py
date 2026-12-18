@@ -1648,4 +1648,60 @@ SAETZE: Dict[str, str] = {
     "Ton, steif": "Argile raide",
     "Ton, weich": "Argile molle",
     "Ufersand": "Sable de rive",
+    "Anteil des Ruhedrucks μ": "Part [Erddruck:du] au repos μ",
+    (
+        "Der Erdwiderstand vor dem Fuss einer Stützmauer, 1.5 m tief in der Moräne: die Mauer "
+        "drückt in den Boden, bis er vor ihr nach oben gleitet."):
+        (
+            "[Erdwiderstand:Le] devant le pied d’un mur de soutènement, à 1.5 m de profondeur dans"
+            " la moraine : le mur pousse contre [Boden:le] jusqu’à ce qu’il glisse vers le haut "
+            "devant lui."),
+    (
+        "Eine Kellerwand, 3 m hoch, von den Decken gehalten: auf sie drückt der Ruhedruck. Hinter "
+        "ihr eine Auffüllung über sandigem Kies, das Grundwasser 1.8 m tief, auf dem Gelände "
+        "Verkehr."):
+        (
+            "[Wand:Un] de cave, haute de 3 m, tenue par [Decke:les] : [Erddruck:le] au repos agit "
+            "sur elle. Derrière elle, un remblai sur du gravier sableux, [Grundwasser:le] à 1.8 m "
+            "de profondeur, du trafic sur le terrain."),
+    (
+        "Eine Stützmauer, 5 m hoch und um 10° geneigt, hinter ihr Gelände, das um 20° ansteigt, "
+        "mit Auflast, auf Hangschutt über Moräne. Der Gleitkeil knickt an der Grenze der "
+        "Schichten; ein Hinweis nennt für so steiles Gelände den erhöhten aktiven Erddruck."):
+        (
+            "Un mur de soutènement, haut de 5 m et incliné de 10°, derrière lui un terrain qui "
+            "monte de 20°, avec [Auflast:sg], sur des éboulis de pente au-dessus de la moraine. Le"
+            " coin de [Gleiten:sg] forme un coude à la limite entre les couches ; [Hinweis:un] "
+            "indique [Erddruck:le] active majorée pour un terrain aussi raide."),
+    (
+        "Eine Wand im Seeton, undrainiert: ohne Reibung, mit s_u. Oben drückte die Kohäsion den "
+        "Erddruck unter null – dort gilt der kleinste Erddruck von 5 kN/m²."):
+        (
+            "[Wand:Un] dans l’argile lacustre, non drainée : sans frottement, avec s_u. En haut, "
+            "[Kohäsion:le] ferait passer [Erddruck:le] sous zéro – là s’applique [Erddruck:le] "
+            "minimale de 5 kN/m²."),
+    (
+        "Eine glatte Wand im Kies, die nur wenig nachgibt: der erhöhte aktive Erddruck, halb "
+        "zwischen aktivem Erddruck und Ruhedruck. Das Gelände fällt, das Grundwasser steht 2 m "
+        "tief."):
+        (
+            "[Wand:Un] lisse dans le gravier, qui ne cède que peu : [Erddruck:le] active majorée, "
+            "à mi-chemin entre [Erddruck:le] active et [Erddruck:le] au repos. Le terrain descend,"
+            " [Grundwasser:le] se trouve à 2 m de profondeur."),
+    "Erhöht aktiv": "Active majorée",
+    "Geneigte Stützmauer": "Mur de soutènement incliné",
+    "Höhe der Wand H": "Hauteur [Wand:du] H",
+    "Kellerwand mit Wasser": "[Wand:Sg] de cave avec de l’eau",
+    "Lastbeiwert γ_G,Q": "Facteur de [Last:sg] γ_G,Q",
+    "Lastbeiwert γ_W": "Facteur de [Last:sg] γ_W",
+    "Neigung der Wand α": "Inclinaison [Wand:du] α",
+    "Neigung des Geländes β": "Inclinaison du terrain β",
+    "Ständige Auflast q_G": "[Auflast:Sg] permanente q_G",
+    "Stützmauer passiv": "Mur de soutènement en [Erdwiderstand:sg]",
+    "Undrainierter Ton": "Argile non drainée",
+    "Veränderliche Auflast q_Q": "[Auflast:Sg] variable q_Q",
+    "Erdwiderstand mit Wasser": "[Erdwiderstand:Sg] avec de l’eau",
+    "Kellerwand": "[Wand:Sg] de cave",
+    "Stützmauer": "Mur de soutènement",
+    "Wand ohne Schicht": "[Wand:Sg] sans couche",
 }

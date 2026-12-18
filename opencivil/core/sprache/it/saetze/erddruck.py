@@ -18,7 +18,7 @@ SAETZE: Dict[str, str] = {
         "Beim erhöhten aktiven Erddruck gleitet der Boden nicht: der Keil zeigt nur, wo der aktive"
         " Erddruck ihn gleiten liesse."):
         (
-            "Con [Erddruck:il] attiva maggiorata il terreno non scivola: il cuneo mostra solo dove"
+            "Con [Erddruck:il] attiva maggiorata [Boden:il] non scivola: il cuneo mostra solo dove"
             " [Erddruck:il] attiva lo farebbe scivolare."),
     "Beiwerte": "Coefficienti",
     (
@@ -28,7 +28,7 @@ SAETZE: Dict[str, str] = {
             "Fino alla profondità in cui [Erddruck:il] attiva con [Kohäsion:sg] diventa nulla, "
             "essa vale senza [Kohäsion:sg] ({stelle}); lì salta a zero e cresce poi con il valore "
             "calcolato."),
-    "Boden mit ständiger Auflast": "Terreno con [Auflast:sg] permanente",
+    "Boden mit ständiger Auflast": "[Boden:Sg] con [Auflast:sg] permanente",
     "Charakteristisch": "[charakteristischer Wert:Pl]",
     (
         "Das Gelände steigt mit β = {beta:.1f}° steiler an als φ'_k / 2 = {halb:.1f}° der Schicht "
@@ -58,7 +58,7 @@ SAETZE: Dict[str, str] = {
         "Die Partialfaktoren γ_φ und γ_c ({tabelle}) gehen darum nicht ein."):
         (
             "[Erddruck:Il] è [Einwirkung:un] [Baugrund:del]: calcolata con [charakteristischer "
-            "Wert:i] del terreno ({stelle_k}), dimensionata con il fattore di [Last:sg] della SIA "
+            "Wert:i] [Boden:del] ({stelle_k}), dimensionata con il fattore di [Last:sg] della SIA "
             "260 ({stelle_f}). [Partialfaktor:I] γ_φ e γ_c ({tabelle}) quindi non intervengono."),
     (
         "Der Erdwiderstand ist ein Widerstand des Baugrunds: gerechnet mit den charakteristischen "
@@ -66,15 +66,15 @@ SAETZE: Dict[str, str] = {
         "und γ_c ({tabelle}) gehen darum nicht ein."):
         (
             "[Erdwiderstand:Il] è [Widerstand:un] [Baugrund:del]: calcolata con "
-            "[charakteristischer Wert:i] del terreno ({stelle_k}), dimensionata con γ_M "
+            "[charakteristischer Wert:i] [Boden:del] ({stelle_k}), dimensionata con γ_M "
             "({stelle_m}). [Partialfaktor:I] γ_φ e γ_c ({tabelle}) quindi non intervengono."),
     (
         "Der Erdwiderstand setzt eine Verschiebung der Wand gegen den Boden voraus, die zum "
         "Tragwerk passen muss; passt sie nicht, zählt weniger, oder der Boden wird als Teil des "
         "Tragwerks gerechnet ({stelle})."):
         (
-            "[Erdwiderstand:Il] presuppone [Verschiebung:un] [Wand:del] verso il terreno "
-            "compatibile con [Tragwerk:il]; altrimenti conta di meno, oppure il terreno è "
+            "[Erdwiderstand:Il] presuppone [Verschiebung:un] [Wand:del] verso [Boden:il] "
+            "compatibile con [Tragwerk:il]; altrimenti conta di meno, oppure [Boden:il] è "
             "calcolato come parte [Tragwerk:del] ({stelle})."),
     (
         "Der Grundwasserspiegel liegt {hoehe:g} m über dem Kopf der Wand – höchstens reicht er bis"
@@ -84,8 +84,6 @@ SAETZE: Dict[str, str] = {
             "arriva alla testa, t_w = 0."),
     "Der Ruhedruck rechnet ohne Kohäsion.":
         "[Erddruck:Il] a riposo si calcola senza [Kohäsion:sg].",
-    "Der Schicht {name} fehlt die Festigkeit: {grund}.":
-        "Allo strato {name} manca [Scherfestigkeit:il]: {grund}.",
     "Der Verlauf ist nicht umgelagert; wie die Stützung der Wand ihn umlagert, sagt {stelle}.":
         (
             "La distribuzione non è ridistribuita; {stelle} indica come la puntellazione "
@@ -148,11 +146,11 @@ SAETZE: Dict[str, str] = {
             " strato o rendere più spesso quello più basso."),
     "Die Wand braucht eine Höhe über null.": "[Wand:Il] richiede un’altezza maggiore di zero.",
     "Die Wand drückt in den Boden, bis er vor ihr gleitet: der Erdwiderstand":
-        "[Wand:Il] spinge nel terreno finché esso scivola davanti a essa: [Erdwiderstand:il]",
+        "[Wand:Il] spinge [Boden:nel] finché esso scivola davanti a essa: [Erdwiderstand:il]",
     "Die Wand gibt nach, bis der Boden hinter ihr gleitet":
-        "[Wand:Il] cede finché il terreno dietro di essa scivola",
+        "[Wand:Il] cede finché [Boden:il] dietro di essa scivola",
     "Die Wand gibt nicht nach, der Boden bleibt in Ruhe":
-        "[Wand:Il] non cede, il terreno resta a riposo",
+        "[Wand:Il] non cede, [Boden:il] resta a riposo",
     "Die Wand gibt nur beschränkt nach: zwischen aktivem Erddruck und Ruhedruck":
         "[Wand:Il] cede solo in modo limitato: tra [Erddruck:il] attiva e [Erddruck:il] a riposo",
     (
@@ -187,8 +185,8 @@ SAETZE: Dict[str, str] = {
         "Ecken des Gleitkeils, x waagrecht ab dem Kopf der Wand in den Boden, z ab dem Kopf nach "
         "unten, in m: {ecken}."):
         (
-            "[Ecke:Pl] del cuneo di [Gleiten:sg], x in orizzontale dalla testa [Wand:del] verso il"
-            " terreno, z verso il basso dalla testa, in m: {ecken}."),
+            "[Ecke:Pl] del cuneo di [Gleiten:sg], x in orizzontale dalla testa [Wand:del] verso"
+            " [Boden:il], z verso il basso dalla testa, in m: {ecken}."),
     (
         "Eine undrainierte Schicht rechnet ohne Reibung, φ = 0, mit c = s_u,k und totalen "
         "Spannungen ({kap}): K_h = 1 und K_v = −tan α."):
@@ -280,13 +278,13 @@ SAETZE: Dict[str, str] = {
     "Resultierende": "Risultanti",
     "Ruhedruck": "[Erddruck:Sg] a riposo",
     "Ruhedruckbeiwert für normal konsolidierten Boden":
-        "Coefficiente di [Erddruck:sg] a riposo per terreno normalmente consolidato",
-    "Spannungen im Boden": "[Spannung:Pl] nel terreno",
+        "Coefficiente di [Erddruck:sg] a riposo per [Boden:un] normalmente consolidato",
+    "Spannungen im Boden": "[Spannung:Pl] [Boden:nel]",
     (
         "Steckt die Wand unten im Boden, gilt der Lastbeiwert nur über der Aushubkote; darunter "
         "zählt der aktive Erddruck charakteristisch ({stelle})."):
         (
-            "Se [Wand:il] è infissa nel terreno alla base, il fattore di [Last:sg] vale solo sopra"
+            "Se [Wand:il] è infissa [Boden:nel] alla base, il fattore di [Last:sg] vale solo sopra"
             " la quota di scavo; al di sotto [Erddruck:il] attiva conta senza fattore ({stelle})."),
     (
         "Undrainiert steht statt σ'_v die totale Spannung σ_v, statt c'_k die Scherfestigkeit "
@@ -307,7 +305,7 @@ SAETZE: Dict[str, str] = {
             "Dal piede [Wand:del] [Gleitfläche:il] sale in ogni strato con il suo ϑ fino al limite"
             " successivo, nel più alto fino alla superficie del terreno."),
     "Waagrecht und lotrecht": "Orizzontale e verticale",
-    "Wand und Boden": "[Wand:Sg] e terreno",
+    "Wand und Boden": "[Wand:Sg] e [Boden:sg]",
     "Was die veränderliche Auflast beiträgt, ist der Erddruck mit ihr weniger der ohne sie.":
         (
             "Il contributo [Auflast:del] variabile è [Erddruck:il] con esso meno quella senza di "
@@ -359,16 +357,16 @@ SAETZE: Dict[str, str] = {
         "weg steigt, δ, wo der Boden an der Wand absinkt ({stelle}). e_h drückt gegen die Wand, "
         "e_v ist positiv, wo der Boden die Wand nach unten zieht."):
         (
-            "α è positivo dove la testa [Wand:del] sporge sopra il terreno, β dove il terreno sale"
-            " allontanandosi [Wand:dal], δ dove il terreno scende lungo [Wand:il] ({stelle}). e_h "
-            "spinge contro [Wand:il], e_v è positivo dove il terreno trascina [Wand:il] verso il "
+            "α è positivo dove la testa [Wand:del] sporge sopra [Boden:il], β dove il terreno sale"
+            " allontanandosi [Wand:dal], δ dove [Boden:il] scende lungo [Wand:il] ({stelle}). e_h "
+            "spinge contro [Wand:il], e_v è positivo dove [Boden:il] trascina [Wand:il] verso il "
             "basso."),
     (
         "δ = 0: eine glatte Wand, etwa beschichtet, oder kaum Verschiebung zwischen Wand und Boden"
         " ({stelle})"):
         (
             "δ = 0: [Wand:un] liscia, ad esempio rivestita, o quasi [Verschiebung:nessun] tra "
-            "[Wand:il] e il terreno ({stelle})"),
+            "[Wand:il] e [Boden:il] ({stelle})"),
     "δ = 2/3 · φ'_k aktiv, δ = β beim Ruhedruck, δ = −φ'_k / 2 passiv ({stelle})":
         (
             "δ = 2/3 · φ'_k per [Erddruck:il] attiva, δ = β a riposo, δ = −φ'_k / 2 per "
@@ -379,4 +377,160 @@ SAETZE: Dict[str, str] = {
         (
             "μ = {mu:g} non è compreso tra 0 e 1 – [Erddruck:il] attiva maggiorata sta tra "
             "[Erddruck:il] attiva e [Erddruck:il] a riposo."),
+    "Ab dem Kopf der Wand lotrecht nach unten; t_w = 0: das Wasser steht bis zum Kopf":
+        (
+            "In verticale verso il basso dalla testa [Wand:del]; t_w = 0: l’acqua arriva fino alla"
+            " testa"),
+    "Anteil des Ruhedrucks": "Quota [Erddruck:del] a riposo",
+    "Anteil des Ruhedrucks am erhöhten aktiven Erddruck":
+        "Quota [Erddruck:del] a riposo [Erddruck:nel] attiva maggiorata",
+    "Bemessungswert je Meter Wand, aus Boden und Auflast, mit γ_G,Q":
+        "[Bemessungswert:Sg] per metro di [Wand:sg], dovuto [Boden:al] e [Auflast:al], con γ_G,Q",
+    "Bemessungswert je Meter Wand, mit γ_G,Q; positiv, wo der Boden die Wand nach unten zieht":
+        (
+            "[Bemessungswert:Sg] per metro di [Wand:sg], con γ_G,Q; positivo dove [Boden:il] "
+            "trascina [Wand:il] verso il basso"),
+    "Bemessungswert je Meter Wand, mit γ_W": "[Bemessungswert:Sg] per metro di [Wand:sg], con γ_W",
+    "Bemessungswert je Meter Wand: R_h,k / γ_M, ohne die veränderliche Auflast":
+        "[Bemessungswert:Sg] per metro di [Wand:sg]: R_h,k / γ_M, senza [Auflast:il] variabile",
+    "Bemessungswert je Meter Wand: R_v,k / γ_M; positiv, wo der Boden die Wand nach unten zieht":
+        (
+            "[Bemessungswert:Sg] per metro di [Wand:sg]: R_v,k / γ_M; positivo dove [Boden:il] "
+            "trascina [Wand:il] verso il basso"),
+    (
+        "Ein Grundwasserspiegel hinter der Wand in der Tiefe t_w; darunter steht das Wasser "
+        "hydrostatisch"):
+        (
+            "[Grundwasserspiegel:Un] dietro [Wand:il] alla profondità t_w; al di sotto l’acqua è "
+            "idrostatica"),
+    "Erddruck": "[Erddruck:Sg]",
+    "Erddruck lotrecht, Bemessungswert": "[Erddruck:Sg], verticale, [Bemessungswert:sg]",
+    "Erddruck waagrecht, Bemessungswert": "[Erddruck:Sg], orizzontale, [Bemessungswert:sg]",
+    "Erddruck: {name}": "[Erddruck:Sg]: {name}",
+    "Erdwiderstand lotrecht, Bemessungswert": "[Erdwiderstand:Sg], verticale, [Bemessungswert:sg]",
+    "Erdwiderstand waagrecht, Bemessungswert":
+        "[Erdwiderstand:Sg], orizzontale, [Bemessungswert:sg]",
+    "Gelände und Auflast": "Terreno e [Auflast:sg]",
+    "Gleichmässig und unbegrenzt, je m² Grundriss":
+        "Uniforme e illimitato, per m² in [Grundriss:sg]",
+    "Gleichmässig und unbegrenzt, je m² Grundriss – etwa Verkehr":
+        "Uniforme e illimitato, per m² in [Grundriss:sg] – ad esempio il traffico",
+    "Grenzzustand Typ 2, ungünstig wirkend": "Stato limite di tipo 2, ad effetto sfavorevole",
+    "Grenzzustand Typ 2, ungünstig wirkend – auch für den Teil aus der veränderlichen Auflast":
+        (
+            "Stato limite di tipo 2, ad effetto sfavorevole – anche per la parte dovuta "
+            "[Auflast:al] variabile"),
+    "Hinter der Wand steht kein Grundwasser – oder tiefer als ihr Fuss":
+        "Dietro [Wand:il] non c’è [Grundwasser:sg] – oppure si trova più in basso del suo piede",
+    "Komponenten": "Componenti",
+    "Lastbeiwert des Erddrucks": "Fattore di [Last:sg] [Erddruck:del]",
+    "Lastbeiwert des Erddrucks aus Boden und Auflast":
+        "Fattore di [Last:sg] [Erddruck:del] dovuta [Boden:al] e [Auflast:al]",
+    "Lastbeiwert des Wasserdrucks": "Fattore di [Last:sg] della pressione dell’acqua",
+    "Lastbeiwert des Wassers": "Fattore di [Last:sg] dell’acqua",
+    "Lotrecht vom Kopf bis zum Fuss": "In verticale, dalla testa al piede",
+    "Neigung der Wand": "Inclinazione [Wand:del]",
+    "Neigung der Wand gegen die Lotrechte": "Inclinazione [Wand:del] rispetto alla verticale",
+    "Neigung des Geländes hinter der Wand": "Inclinazione del terreno dietro [Wand:il]",
+    "Positiv, wo das Gelände von der Wand weg steigt":
+        "Positiva dove il terreno sale allontanandosi [Wand:dal]",
+    "Positiv, wo der Kopf der Wand über den Boden hängt":
+        "Positiva dove la testa [Wand:del] sporge sopra [Boden:il]",
+    "R_d = R_k / γ_M": "R_d = R_k / γ_M",
+    "Ständige Auflast": "[Auflast:Sg] permanente",
+    "Ständige Auflast auf dem Gelände": "[Auflast:Sg] permanente sul terreno",
+    "Tiefe des Grundwasserspiegels hinter der Wand":
+        "Profondità [Grundwasserspiegel:del] dietro [Wand:il]",
+    "Veränderliche Auflast auf dem Gelände": "[Auflast:Sg] variabile sul terreno",
+    "Wasserdruck waagrecht, Bemessungswert":
+        "Pressione dell’acqua, orizzontale, [Bemessungswert:sg]",
+    "Widerstandsbeiwert des Erdwiderstands": "[Widerstandsbeiwert:Sg] [Erdwiderstand:del]",
+    "Zugzone": "Zona di trazione",
+    (
+        "ab dem Kopf der Wand lotrecht nach unten; darunter steht das Wasser hydrostatisch und "
+        "drückt auf die Wand"):
+        (
+            "in verticale verso il basso dalla testa [Wand:del]; al di sotto l’acqua è idrostatica"
+            " e spinge [Wand:sul]"),
+    (
+        "an einer Grenze springt der Erddruck mit dem Beiwert der Schicht darunter; die Schichten "
+        "darüber drücken wie eine Auflast ({stelle})"):
+        (
+            "a un limite [Erddruck:il] salta con il coefficiente dello strato sottostante; gli "
+            "strati sovrastanti agiscono come [Auflast:un] ({stelle})"),
+    "der Erdwiderstand ist ein Widerstand, R_d = R_k / γ_M: {wert:.2f} ({sia})":
+        "[Erdwiderstand:il] è [Widerstand:un], R_d = R_k / γ_M: {wert:.2f} ({sia})",
+    "der Erdwiderstand nach Coulomb, mit ebener Gleitfläche ({kap}; {sia})":
+        "[Erdwiderstand:il] secondo Coulomb, con [Gleitfläche:un] piana ({kap}; {sia})",
+    (
+        "drainiert mit φ'_k und c'_k, undrainiert mit s_u,k ohne Reibung – dann nur bei "
+        "waagrechtem Gelände ({stelle})"):
+        (
+            "drenato con φ'_k e c'_k, non drenato con s_u,k senza attrito – allora solo con "
+            "terreno orizzontale ({stelle})"),
+    (
+        "e = e_a + μ · (e_0 − e_a), je Komponente; μ = {mu:g} nach Vorgabe – die Norm nennt keine "
+        "Zahl"):
+        (
+            "e = e_a + μ · (e_0 − e_a), per componente; μ = {mu:g} per impostazione – [Norm:il] "
+            "non indica alcun valore"),
+    (
+        "e = e_a + μ · (e_0 − e_a): 0 ist der aktive Erddruck, 1 der Ruhedruck – die Norm nennt "
+        "keine Zahl"):
+        (
+            "e = e_a + μ · (e_0 − e_a): 0 è [Erddruck:il] attiva, 1 [Erddruck:il] a riposo – "
+            "[Norm:il] non indica alcun valore"),
+    "eine Flüssigkeit aus den Materialien; γ_w ist ihre Raumlast":
+        "[Flüssigkeit:un] scelto tra [Material:i]; γ_w è il suo [Raumlast:sg]",
+    "für den Erddruck aus Boden und Auflast, ungünstig, Typ 2: {wert:.2f} ({sia})":
+        (
+            "per [Erddruck:il] dovuta [Boden:al] e [Auflast:al], sfavorevole, tipo 2: {wert:.2f} "
+            "({sia})"),
+    "für den Wasserdruck, ungünstig, Typ 2: {wert:.2f} ({sia})":
+        "per la pressione dell’acqua, sfavorevole, tipo 2: {wert:.2f} ({sia})",
+    "gegen die Lotrechte, positiv, wo der Kopf der Wand über den Boden hängt ({stelle})":
+        (
+            "rispetto alla verticale, positiva dove la testa [Wand:del] sporge sopra [Boden:il] "
+            "({stelle})"),
+    (
+        "gleichmässig und unbegrenzt auf dem Gelände, je m² Grundriss ({stelle}); q_Q zählt im "
+        "Erdwiderstand nicht – dort wirkt sie günstig und liegt nicht immer"):
+        (
+            "uniforme e illimitato sul terreno, per m² in [Grundriss:sg] ({stelle}); q_Q non conta"
+            " [Erdwiderstand:nel] – lì agisce in modo favorevole e non è sempre presente"),
+    (
+        "je Schicht ein Boden aus den Materialien: seine Raumlasten und seine Festigkeit gelten "
+        "für sie"):
+        (
+            "per strato [Boden:un] scelto tra [Material:i]: i suoi [Raumlast:pl] e la sua "
+            "[Scherfestigkeit:sg] valgono per esso"),
+    "jede Kraft mit allen ihren Komponenten und demselben Beiwert ({sia})":
+        "ogni forza con tutte le sue componenti e lo stesso coefficiente ({sia})",
+    "lotrecht vom Kopf bis zum Fuss; gerechnet wird je Meter Wand":
+        "in verticale, dalla testa al piede; si calcola per metro di [Wand:sg]",
+    "mit K_0, ohne Kohäsion ({sia})": "con K_0, senza [Kohäsion:sg] ({sia})",
+    "mit|wasser": "presente",
+    "nach Coulomb, mit ebener Gleitfläche ({kap}; {sia})":
+        "secondo Coulomb, con [Gleitfläche:un] piana ({kap}; {sia})",
+    "positiv, wo das Gelände von der Wand weg ansteigt ({stelle})":
+        "positiva dove il terreno sale allontanandosi [Wand:dal] ({stelle})",
+    "rau: δ nach {sia}; glatt: δ = 0": "scabra: δ secondo {sia}; liscia: δ = 0",
+    "unter dem Spiegel rechnet der Erddruck mit der gesättigten Raumlast unter Auftrieb":
+        (
+            "sotto [Grundwasserspiegel:il] [Erddruck:il] si calcola con [Raumlast:il] saturo, "
+            "ridotto dalla spinta idrostatica"),
+    (
+        "vom Kopf der Wand an nach unten, mit waagrechten Grenzen; die unterste reicht mindestens "
+        "bis zum Fuss"):
+        (
+            "dalla testa [Wand:del] verso il basso, con limiti orizzontali; il più basso arriva "
+            "almeno fino al piede"),
+    (
+        "wo die Kohäsion den aktiven Erddruck rechnerisch unter null drückt: mindestens {e:g} "
+        "kN/m² oder ohne Kohäsion ({sia})"):
+        (
+            "dove [Kohäsion:il] porterebbe [Erddruck:il] attiva sotto zero: almeno {e:g} kN/m² "
+            "oppure senza [Kohäsion:sg] ({sia})"),
+    "Die Wand rechnet nicht, obwohl sie beim Bauen rechnete.":
+        "[Wand:Il] non si calcola, benché si calcolasse alla costruzione.",
 }

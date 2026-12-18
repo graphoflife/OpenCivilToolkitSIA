@@ -1622,4 +1622,60 @@ SAETZE: Dict[str, str] = {
     "Ufersand": "Shore sand",
     "Hanglehm": "Hillside loam",
     "Hangschutt": "Scree",
+    "Anteil des Ruhedrucks μ": "Share of the [Erddruck:sg] at rest μ",
+    (
+        "Der Erdwiderstand vor dem Fuss einer Stützmauer, 1.5 m tief in der Moräne: die Mauer "
+        "drückt in den Boden, bis er vor ihr nach oben gleitet."):
+        (
+            "The [Erdwiderstand:sg] in front of the foot of a retaining [Wand:sg], 1.5 m deep in "
+            "the moraine: the [Wand:sg] pushes into the [Boden:sg] until it slides upwards in "
+            "front of it."),
+    (
+        "Eine Kellerwand, 3 m hoch, von den Decken gehalten: auf sie drückt der Ruhedruck. Hinter "
+        "ihr eine Auffüllung über sandigem Kies, das Grundwasser 1.8 m tief, auf dem Gelände "
+        "Verkehr."):
+        (
+            "A basement [Wand:sg], 3 m high, held by the [Decke:pl]: the [Erddruck:sg] at rest "
+            "acts on it. Behind it, a fill over sandy gravel, the [Grundwasser:sg] 1.8 m deep, "
+            "traffic on the terrain."),
+    (
+        "Eine Wand im Seeton, undrainiert: ohne Reibung, mit s_u. Oben drückte die Kohäsion den "
+        "Erddruck unter null – dort gilt der kleinste Erddruck von 5 kN/m²."):
+        (
+            "[Wand:A] in lake clay, undrained: without friction, with s_u. At the top, the "
+            "[Kohäsion:sg] would push the [Erddruck:sg] below zero – there the smallest "
+            "[Erddruck:sg] of 5 kN/m² applies."),
+    (
+        "Eine glatte Wand im Kies, die nur wenig nachgibt: der erhöhte aktive Erddruck, halb "
+        "zwischen aktivem Erddruck und Ruhedruck. Das Gelände fällt, das Grundwasser steht 2 m "
+        "tief."):
+        (
+            "A smooth [Wand:sg] in gravel that yields only a little: the increased active "
+            "[Erddruck:sg], halfway between active [Erddruck:sg] and [Erddruck:sg] at rest. The "
+            "terrain falls, the [Grundwasser:sg] lies 2 m deep."),
+    "Erhöht aktiv": "Increased active",
+    "Geneigte Stützmauer": "Inclined retaining [Wand:sg]",
+    "Höhe der Wand H": "Height of the [Wand:sg] H",
+    "Kellerwand mit Wasser": "Basement [Wand:sg] with water",
+    "Lastbeiwert γ_G,Q": "[Last:Sg] factor γ_G,Q",
+    "Lastbeiwert γ_W": "[Last:Sg] factor γ_W",
+    "Neigung der Wand α": "Inclination of the [Wand:sg] α",
+    "Neigung des Geländes β": "Inclination of the terrain β",
+    "Ständige Auflast q_G": "Permanent [Auflast:sg] q_G",
+    "Stützmauer passiv": "Retaining [Wand:sg], passive",
+    "Undrainierter Ton": "Undrained clay",
+    "Veränderliche Auflast q_Q": "Variable [Auflast:sg] q_Q",
+    (
+        "Eine Stützmauer, 5 m hoch und um 10° geneigt, hinter ihr Gelände, das um 20° ansteigt, "
+        "mit Auflast, auf Hangschutt über Moräne. Der Gleitkeil knickt an der Grenze der "
+        "Schichten; ein Hinweis nennt für so steiles Gelände den erhöhten aktiven Erddruck."):
+        (
+            "A retaining [Wand:sg], 5 m high and inclined by 10°, behind it terrain rising at 20°,"
+            " with [Auflast:sg], on scree over moraine. The [Gleiten:sg] wedge bends at the "
+            "boundary between the layers; [Hinweis:a] names the increased active [Erddruck:sg] for"
+            " terrain this steep."),
+    "Erdwiderstand mit Wasser": "[Erdwiderstand:Sg] with water",
+    "Kellerwand": "Basement [Wand:sg]",
+    "Stützmauer": "Retaining [Wand:sg]",
+    "Wand ohne Schicht": "[Wand:Sg] without a layer",
 }

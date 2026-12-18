@@ -143,11 +143,11 @@ def beispiel() -> Projekt:
     # drückt der Ruhedruck --, hinter ihr die Auffüllung über dem Kies, das
     # Grundwasser 1.8 m tief, auf dem Gelände Verkehr. Und der Erdwiderstand
     # vor dem Fuss einer Stützmauer, 1.5 m tief in der Moräne.
-    keller = projekt.erddruck("Kellerwand", art="ruhe", H=3.0, q_Q=10.0, grundwasser="mit",
+    keller = projekt.erddruck(T("Kellerwand"), art="ruhe", H=3.0, q_Q=10.0, grundwasser="mit",
                               t_w=1.8)
     keller.schicht(T("Auffüllung"), d=1.0, boden=auffuellung.kennung)
     keller.schicht(T("Kies, sandig"), d=2.5, boden=kies.kennung)
-    mauer = projekt.erddruck("Stützmauer", art="passiv", H=1.5)
+    mauer = projekt.erddruck(T("Stützmauer"), art="passiv", H=1.5)
     mauer.schicht(T("Moräne"), d=2.0, boden=moraene.kennung)
     # Und das Haus im Erdbeben: vier Geschosse auf einem Kern aus vier
     # getrennten Wänden 5000 × 250 mm, zwei in x an den Längsseiten, zwei
@@ -643,19 +643,19 @@ def _erddruecke(p: Projekt, boden: Dict[str, str]) -> None:
     Erdwiderstand mit Wasser und Kohäsion, ohne die veränderliche Auflast
     in der Bemessung. Und eine Wand ohne Schicht, die sagt, was fehlt.
     """
-    mauer = p.erddruck("Stützmauer, geneigt", H=5.0, alpha=10.0, beta=20.0, q_G=5.0, q_Q=10.0,
-                       zugzone="ohne_kohaesion")
-    mauer.schicht("Hangschutt", d=2.0, boden=boden["Hangschutt"])
-    mauer.schicht("Moräne", d=4.0, boden=boden["Moräne"])
-    kies = p.erddruck("Kies, erhöht aktiv", art="erhoeht", H=4.0, alpha=-5.0, beta=-10.0,
+    mauer = p.erddruck(T("Geneigte Stützmauer"), H=5.0, alpha=10.0, beta=20.0, q_G=5.0,
+                       q_Q=10.0, zugzone="ohne_kohaesion")
+    for name, d in ((T("Hangschutt"), 2.0), (T("Moräne"), 4.0)):
+        mauer.schicht(name, d=d, boden=boden[name])
+    kies = p.erddruck(T("Erhöht aktiv"), art="erhoeht", H=4.0, alpha=-5.0, beta=-10.0,
                       wandreibung="glatt", grundwasser="mit", t_w=2.0)
-    kies.schicht("Kies", d=4.5, boden=boden["Kies"])
-    ton = p.erddruck("Seeton, undrainiert", H=3.0, q_Q=5.0)
-    ton.schicht("Seeton", d=3.0, boden=boden["Seeton"], verhalten="undrainiert")
-    passiv = p.erddruck("Erdwiderstand mit Wasser", art="passiv", H=2.5, q_Q=10.0,
+    kies.schicht(T("Kies"), d=4.5, boden=boden["Kies"])
+    ton = p.erddruck(T("Undrainierter Ton"), H=3.0, q_Q=5.0)
+    ton.schicht(T("Seeton"), d=3.0, boden=boden["Seeton"], verhalten="undrainiert")
+    passiv = p.erddruck(T("Erdwiderstand mit Wasser"), art="passiv", H=2.5, q_Q=10.0,
                         grundwasser="mit", t_w=0.5)
-    passiv.schicht("Silt, sandig", d=3.0, boden=boden["Silt, sandig"])
-    p.erddruck("Ohne Schicht")
+    passiv.schicht(T("Silt, sandig"), d=3.0, boden=boden["Silt, sandig"])
+    p.erddruck(T("Wand ohne Schicht"))
 
 
 def _gebaeude(p: Projekt) -> None:

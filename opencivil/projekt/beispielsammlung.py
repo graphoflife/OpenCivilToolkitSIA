@@ -421,23 +421,23 @@ SAMMLUNG: Dict[str, Tuple[Beispiel, ...]] = {
         Beispiel(T("Kellerwand mit Wasser"), START, (
             T("Eine Kellerwand, 3 m hoch, von den Decken gehalten: auf sie drückt der Ruhedruck. "
               "Hinter ihr eine Auffüllung über sandigem Kies, das Grundwasser 1.8 m tief, auf dem "
-              "Gelände Verkehr.")), name="Kellerwand"),
+              "Gelände Verkehr.")), name=T("Kellerwand")),
         Beispiel(T("Stützmauer passiv"), START, (
             T("Der Erdwiderstand vor dem Fuss einer Stützmauer, 1.5 m tief in der Moräne: die "
-              "Mauer drückt in den Boden, bis er vor ihr nach oben gleitet.")), name="Stützmauer"),
+              "Mauer drückt in den Boden, bis er vor ihr nach oben gleitet.")),
+                 name=T("Stützmauer")),
         Beispiel(T("Geneigte Stützmauer"), PRUEF, (
             T("Eine Stützmauer, 5 m hoch und um 10° geneigt, hinter ihr Gelände, das um 20° "
               "ansteigt, mit Auflast, auf Hangschutt über Moräne. Der Gleitkeil knickt an der "
               "Grenze der Schichten; ein Hinweis nennt für so steiles Gelände den erhöhten "
-              "aktiven Erddruck.")), name="Stützmauer, geneigt"),
+              "aktiven Erddruck."))),
         Beispiel(T("Erhöht aktiv"), PRUEF, (
             T("Eine glatte Wand im Kies, die nur wenig nachgibt: der erhöhte aktive Erddruck, "
               "halb zwischen aktivem Erddruck und Ruhedruck. Das Gelände fällt, das Grundwasser "
-              "steht 2 m tief.")), name="Kies, erhöht aktiv"),
+              "steht 2 m tief."))),
         Beispiel(T("Undrainierter Ton"), PRUEF, (
             T("Eine Wand im Seeton, undrainiert: ohne Reibung, mit s_u. Oben drückte die "
-              "Kohäsion den Erddruck unter null – dort gilt der kleinste Erddruck von 5 kN/m².")),
-                 name="Seeton, undrainiert"),
+              "Kohäsion den Erddruck unter null – dort gilt der kleinste Erddruck von 5 kN/m²."))),
     ),
     "erdbeben": (
         Beispiel(T("Wohnhaus"), START, (
