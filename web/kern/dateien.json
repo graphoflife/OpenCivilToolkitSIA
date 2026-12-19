@@ -459,7 +459,7 @@
     "opencivil/geotechnik/fundament.py": "c178246af51a",
     "opencivil/geotechnik/fundamentform.py": "eca588d67ea3",
     "opencivil/geotechnik/gleiten.py": "f841487d5aff",
-    "opencivil/geotechnik/grundbruch.py": "b3448bdaa12b",
+    "opencivil/geotechnik/grundbruch.py": "33b52405a5ae",
     "opencivil/geotechnik/kippen.py": "af65884e5e67",
     "opencivil/geotechnik/profil.py": "0f2a14b0d215",
     "opencivil/geotechnik/setzung.py": "9a88956a1a30",

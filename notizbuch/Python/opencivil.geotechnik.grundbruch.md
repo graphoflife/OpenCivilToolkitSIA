@@ -1,5 +1,5 @@
 ---
-erzeugt: 7bfc86893ee3
+erzeugt: 1b2fd84a43c1
 art: modul
 tags: [modul]
 ---
@@ -348,7 +348,9 @@ Die Faktoren der Tragfähigkeitsformel in drei Spalten – Kohäsion,
 seitliche Auflast, Gewicht des Gleitkörpers –, wie der Benutzer sie
 tabelliert. Die Lastneigung je Kombination eine Zeile, die Form ebenso,
 wo eine Kombination ausmittig steht; undrainiert nur die Spalte der
-Kohäsion.
+Kohäsion. Die Sohlneigungsfaktoren heissen b_c, b_q und b_γ, wie in der
+Herleitung; bis 2026-12-19 hiessen sie hier b'_c, b'_q und b'_γ, wie in
+der Tabelle des Benutzers – aber b' ist die wirksame Breite.
 
 
 ## Konstanten

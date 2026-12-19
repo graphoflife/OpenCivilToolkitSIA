@@ -27,6 +27,11 @@ Aus den offenen Fragen in [[TODO]], je mit eigenem Commit.
   wie die rote Meldung einer offenen Last, obwohl das Fachwerk im
   Gleichgewicht ist. Die Übersetzungen sind neu geschrieben, nicht
   nachgezogen – der Sinn hat sich geändert.
+- **Grundbruch: b_c statt b'_c** in der Tabelle der Zusammenfassung,
+  ebenso b_q und b_γ. So hiessen die Sohlneigungsfaktoren in der Tabelle
+  des Benutzers, aber b' ist seit den Momenten die wirksame Breite. In
+  der Herleitung und der Formelsammlung hiessen sie schon so; keine Zahl
+  ändert sich.
 
 ---
 

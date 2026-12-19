@@ -61278,7 +61278,7 @@ $$
 | $i_{c,\ \text{Normal}}$ | $0.70$ | $i_{q,\ \text{Normal}}$ | $0.72$ | $i_{\gamma,\ \text{Normal}}$ | $0.63$ |
 | $i_{c,\ \text{Steil}}$ | $-0.07$ | $i_{q,\ \text{Steil}}$ | $0.00$ | $i_{\gamma,\ \text{Steil}}$ | $0.00$ |
 | $g_{c}$ | $0.90$ | $g_{q}$ | $0.49$ | $g_{\gamma}$ | $0.49$ |
-| $b'_{c}$ | $0.97$ | $b'_{q}$ | $0.91$ | $b'_{\gamma}$ | $0.88$ |
+| $b_{c}$ | $0.97$ | $b_{q}$ | $0.91$ | $b_{\gamma}$ | $0.88$ |
 
 | Nachweis | Bezeichnung | Widerstand | Einwirkung | $\alpha_{eff}$ |
 | :--- | :--- | ---: | ---: | ---: |
@@ -61312,7 +61312,7 @@ $$
 | $d_{c}$ | $1.24$ | $d_{q}$ | $1.18$ | $d_{\gamma}$ | $1.00$ |
 | $i_{c}$ | $0.79$ | $i_{q}$ | $0.81$ | $i_{\gamma}$ | $0.74$ |
 | $g_{c}$ | $1.00$ | $g_{q}$ | $1.00$ | $g_{\gamma}$ | $1.00$ |
-| $b'_{c}$ | $1.00$ | $b'_{q}$ | $1.00$ | $b'_{\gamma}$ | $1.00$ |
+| $b_{c}$ | $1.00$ | $b_{q}$ | $1.00$ | $b_{\gamma}$ | $1.00$ |
 
 | Nachweis | Bezeichnung | Widerstand | Einwirkung | $\alpha_{eff}$ |
 | :--- | :--- | ---: | ---: | ---: |
@@ -61341,7 +61341,7 @@ $$
 | $d_{c}$ | $1.26$ | $d_{q}$ | $1.20$ | $d_{\gamma}$ | $1.00$ |
 | $i_{c}$ | $0.90$ | $i_{q}$ | $0.91$ | $i_{\gamma}$ | $0.88$ |
 | $g_{c}$ | $1.00$ | $g_{q}$ | $1.00$ | $g_{\gamma}$ | $1.00$ |
-| $b'_{c}$ | $1.00$ | $b'_{q}$ | $1.00$ | $b'_{\gamma}$ | $1.00$ |
+| $b_{c}$ | $1.00$ | $b_{q}$ | $1.00$ | $b_{\gamma}$ | $1.00$ |
 
 | Nachweis | Bezeichnung | Widerstand | Einwirkung | $\alpha_{eff}$ |
 | :--- | :--- | ---: | ---: | ---: |
@@ -61369,7 +61369,7 @@ $$
 | $i_{c,\ \text{Normal}}$ | $0.15$ | – | – | – | – |
 | $i_{c,\ \text{Zu schräg}}$ | – | – | – | – | – |
 | $g_{c}$ | $0.07$ | – | – | – | – |
-| $b'_{c}$ | $0.03$ | – | – | – | – |
+| $b_{c}$ | $0.03$ | – | – | – | – |
 
 | Nachweis | Bezeichnung | Widerstand | Einwirkung | $\alpha_{eff}$ |
 | :--- | :--- | ---: | ---: | ---: |
@@ -61403,7 +61403,7 @@ $$
 | $d_{c}$ | $0.41$ | – | – | – | – |
 | $i_{c}$ | $0.15$ | – | – | – | – |
 | $g_{c}$ | $0.00$ | – | – | – | – |
-| $b'_{c}$ | $0.00$ | – | – | – | – |
+| $b_{c}$ | $0.00$ | – | – | – | – |
 
 | Nachweis | Bezeichnung | Widerstand | Einwirkung | $\alpha_{eff}$ |
 | :--- | :--- | ---: | ---: | ---: |
@@ -61433,7 +61433,7 @@ $$
 | $i_{c,\ \text{Tragsicherheit}}$ | $0.36$ | $i_{q,\ \text{Tragsicherheit}}$ | $0.46$ | $i_{\gamma,\ \text{Tragsicherheit}}$ | $0.33$ |
 | $i_{c,\ \text{Zu ausmittig}}$ | $0.36$ | $i_{q,\ \text{Zu ausmittig}}$ | $0.46$ | $i_{\gamma,\ \text{Zu ausmittig}}$ | $0.33$ |
 | $g_{c}$ | $1.00$ | $g_{q}$ | $1.00$ | $g_{\gamma}$ | $1.00$ |
-| $b'_{c}$ | $1.00$ | $b'_{q}$ | $1.00$ | $b'_{\gamma}$ | $1.00$ |
+| $b_{c}$ | $1.00$ | $b_{q}$ | $1.00$ | $b_{\gamma}$ | $1.00$ |
 
 | Nachweis | Bezeichnung | Widerstand | Einwirkung | $\alpha_{eff}$ |
 | :--- | :--- | ---: | ---: | ---: |
@@ -61469,7 +61469,7 @@ $$
 | $i_{c,\ \text{Tragsicherheit}}$ | $0.84$ | $i_{q,\ \text{Tragsicherheit}}$ | $0.85$ | $i_{\gamma,\ \text{Tragsicherheit}}$ | $0.79$ |
 | $i_{c,\ \text{Längs ausmittig}}$ | $0.84$ | $i_{q,\ \text{Längs ausmittig}}$ | $0.85$ | $i_{\gamma,\ \text{Längs ausmittig}}$ | $0.79$ |
 | $g_{c}$ | $1.00$ | $g_{q}$ | $1.00$ | $g_{\gamma}$ | $1.00$ |
-| $b'_{c}$ | $1.00$ | $b'_{q}$ | $1.00$ | $b'_{\gamma}$ | $1.00$ |
+| $b_{c}$ | $1.00$ | $b_{q}$ | $1.00$ | $b_{\gamma}$ | $1.00$ |
 
 | Nachweis | Bezeichnung | Widerstand | Einwirkung | $\alpha_{eff}$ |
 | :--- | :--- | ---: | ---: | ---: |
@@ -61637,7 +61637,7 @@ $$
 | $i_{c,\ \text{Nutzlast – ungünstig, γ\_G,sup}}$ | $0.97$ | $i_{q,\ \text{Nutzlast – ungünstig, γ\_G,sup}}$ | $0.97$ | $i_{\gamma,\ \text{Nutzlast – ungünstig, γ\_G,sup}}$ | $0.96$ |
 | $i_{c,\ \text{Nutzlast – günstig, γ\_G,inf}}$ | $0.97$ | $i_{q,\ \text{Nutzlast – günstig, γ\_G,inf}}$ | $0.97$ | $i_{\gamma,\ \text{Nutzlast – günstig, γ\_G,inf}}$ | $0.96$ |
 | $g_{c}$ | $1.00$ | $g_{q}$ | $1.00$ | $g_{\gamma}$ | $1.00$ |
-| $b'_{c}$ | $1.00$ | $b'_{q}$ | $1.00$ | $b'_{\gamma}$ | $1.00$ |
+| $b_{c}$ | $1.00$ | $b_{q}$ | $1.00$ | $b_{\gamma}$ | $1.00$ |
 
 | Nachweis | Bezeichnung | Widerstand | Einwirkung | $\alpha_{eff}$ |
 | :--- | :--- | ---: | ---: | ---: |
@@ -61743,7 +61743,7 @@ $$
 | $i_{c,\ \text{Tragsicherheit – ungünstig, γ\_G,sup}}$ | $0.95$ | $i_{q,\ \text{Tragsicherheit – ungünstig, γ\_G,sup}}$ | $0.96$ | $i_{\gamma,\ \text{Tragsicherheit – ungünstig, γ\_G,sup}}$ | $0.94$ |
 | $i_{c,\ \text{Tragsicherheit – günstig, γ\_G,inf}}$ | $0.95$ | $i_{q,\ \text{Tragsicherheit – günstig, γ\_G,inf}}$ | $0.96$ | $i_{\gamma,\ \text{Tragsicherheit – günstig, γ\_G,inf}}$ | $0.94$ |
 | $g_{c}$ | $1.00$ | $g_{q}$ | $1.00$ | $g_{\gamma}$ | $1.00$ |
-| $b'_{c}$ | $1.00$ | $b'_{q}$ | $1.00$ | $b'_{\gamma}$ | $1.00$ |
+| $b_{c}$ | $1.00$ | $b_{q}$ | $1.00$ | $b_{\gamma}$ | $1.00$ |
 
 | Nachweis | Bezeichnung | Widerstand | Einwirkung | $\alpha_{eff}$ |
 | :--- | :--- | ---: | ---: | ---: |
@@ -61833,7 +61833,7 @@ $$
 | $i_{c,\ \text{Tragsicherheit – ungünstig, γ\_G,sup}}$ | $0.87$ | $i_{q,\ \text{Tragsicherheit – ungünstig, γ\_G,sup}}$ | $0.88$ | $i_{\gamma,\ \text{Tragsicherheit – ungünstig, γ\_G,sup}}$ | $0.84$ |
 | $i_{c,\ \text{Tragsicherheit – günstig, γ\_G,inf}}$ | $0.86$ | $i_{q,\ \text{Tragsicherheit – günstig, γ\_G,inf}}$ | $0.88$ | $i_{\gamma,\ \text{Tragsicherheit – günstig, γ\_G,inf}}$ | $0.83$ |
 | $g_{c}$ | $1.00$ | $g_{q}$ | $1.00$ | $g_{\gamma}$ | $1.00$ |
-| $b'_{c}$ | $1.00$ | $b'_{q}$ | $1.00$ | $b'_{\gamma}$ | $1.00$ |
+| $b_{c}$ | $1.00$ | $b_{q}$ | $1.00$ | $b_{\gamma}$ | $1.00$ |
 
 | Nachweis | Bezeichnung | Widerstand | Einwirkung | $\alpha_{eff}$ |
 | :--- | :--- | ---: | ---: | ---: |
@@ -61922,7 +61922,7 @@ $$
 | $i_{c,\ \text{Tragsicherheit – ungünstig, γ\_G,sup}}$ | $1.00$ | $i_{q,\ \text{Tragsicherheit – ungünstig, γ\_G,sup}}$ | $1.00$ | $i_{\gamma,\ \text{Tragsicherheit – ungünstig, γ\_G,sup}}$ | $1.00$ |
 | $i_{c,\ \text{Tragsicherheit – günstig, γ\_G,inf}}$ | $1.00$ | $i_{q,\ \text{Tragsicherheit – günstig, γ\_G,inf}}$ | $1.00$ | $i_{\gamma,\ \text{Tragsicherheit – günstig, γ\_G,inf}}$ | $1.00$ |
 | $g_{c}$ | $1.00$ | $g_{q}$ | $1.00$ | $g_{\gamma}$ | $1.00$ |
-| $b'_{c}$ | $1.00$ | $b'_{q}$ | $1.00$ | $b'_{\gamma}$ | $1.00$ |
+| $b_{c}$ | $1.00$ | $b_{q}$ | $1.00$ | $b_{\gamma}$ | $1.00$ |
 
 | Nachweis | Bezeichnung | Widerstand | Einwirkung | $\alpha_{eff}$ |
 | :--- | :--- | ---: | ---: | ---: |

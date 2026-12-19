@@ -94,9 +94,10 @@ Fragen an den Benutzer:
       gehört nach Typ 1 gebildet (SIA 260:2013, Tabelle 1), Grundbruch und
       Gleiten nach Typ 2; das Werkzeug nimmt dieselbe Kombination und sagt
       es als Annahme. Je Kombination wählen, wofür sie gilt?
-- [ ] **b'_c, b'_q, b'_γ in der Tabelle der Zusammenfassung:** so heissen
+- [x] **b'_c, b'_q, b'_γ in der Tabelle der Zusammenfassung:** so hiessen
       dort die Sohlneigungsfaktoren, wie in der Tabelle des Benutzers –
-      jetzt heisst auch die wirksame Breite b'. Umbenennen, etwa in b_c?
+      jetzt heisst auch die wirksame Breite b'. **Umbenannt (Benutzer,
+      2026-12-19)** in b_c, b_q, b_γ, wie schon in der Herleitung.
 
 Nach Vorgabe, nicht nachgeschlagen – je prüfen, abhaken oder korrigieren:
 

@@ -844,7 +844,9 @@ def faktortabelle(befund: Grundbruchbefund) -> TabellenBlock:
     seitliche Auflast, Gewicht des Gleitkörpers --, wie der Benutzer sie
     tabelliert. Die Lastneigung je Kombination eine Zeile, die Form ebenso,
     wo eine Kombination ausmittig steht; undrainiert nur die Spalte der
-    Kohäsion.
+    Kohäsion. Die Sohlneigungsfaktoren heissen b_c, b_q und b_γ, wie in der
+    Herleitung; bis 2026-12-19 hiessen sie hier b'_c, b'_q und b'_γ, wie in
+    der Tabelle des Benutzers -- aber b' ist die wirksame Breite.
     """
     zeichen = {"c": "c", "q": "q", "g": r"\gamma"}
 
@@ -885,7 +887,7 @@ def faktortabelle(befund: Grundbruchbefund) -> TabellenBlock:
         *[zeile("i", lambda s, r=r: r.i.get(s), r.kombination.name if mehrere else "")
           for r in befund.ergebnisse],
         zeile("g", faktor("g")),
-        zeile("b'", faktor("b")),
+        zeile("b", faktor("b")),
     ]
     kopf: List[Zelle] = []
     for _, titel in SPALTEN:
