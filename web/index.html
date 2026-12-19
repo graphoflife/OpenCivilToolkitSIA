@@ -167,7 +167,7 @@
       "./js/zeichnen.js": "./js/zeichnen.js?v=82915fe1c068",
       "./js/zustand.js": "./js/zustand.js?v=23246df4d139",
       "./kern/notizbuch.json": "./kern/notizbuch.json?v=98d326843333",
-      "./kern/quellen.json": "./kern/quellen.json?v=611dca33f2da",
+      "./kern/quellen.json": "./kern/quellen.json?v=1acaa9c78f3a",
       "./sprachen/en.json": "./sprachen/en.json?v=5012660e06d2",
       "./sprachen/fr.json": "./sprachen/fr.json?v=8f33e54813d5",
       "./sprachen/it.json": "./sprachen/it.json?v=d6050125349b"
@@ -255,43 +255,43 @@
      in «Über» und die Einstellungen und zeigt nach einer Freigabe einmal,
      was neu ist. -->
 <!-- Fassung: geschrieben von «python3 -m opencivil.web.bruecke», nicht von Hand ändern -->
-<template id="fassung" data-fassung="1.3" data-datenfassung="7">
+<template id="fassung" data-fassung="1.4" data-datenfassung="7">
   <a href="https://github.com/graphoflife/OpenCivilToolkitSIA/releases" target="_blank" rel="noopener noreferrer">alle Fassungen</a>
   <ul lang="de">
-    <li>Neue App «Balkensysteme analytisch»: ein ebenes Stabwerk ohne Zahlenwerte. Knoten liegen auf Vielfachen von L, jeder Stab hat ein Vielfaches von EI und EA, die Lasten sind Vielfache von q, F und M. Heraus kommen Formeln, etwa qL²/8 in der Mitte des einfachen Balkens.</li>
-    <li>Normalkraft, Querkraft, Moment, die Verschiebungen u_x und u_z und die Verdrehung φ stehen als Formel und als Diagramm; wo der grösste oder kleinste Wert eindeutig liegt, steht auch seine Stelle, etwa x = L/2.</li>
-    <li>Unter «Vereinfachen» lässt sich alles in einer Steifigkeit (EI oder EA) und einer Last (q, F oder M) ausdrücken; so bleiben auch grössere Systeme lesbar.</li>
-    <li>Lasten können als Dreieck oder Trapez verlaufen; Lager halten fest, frei oder über eine Feder k bzw. k_φ; ein unendlich steifer Stab (∞) geht auch.</li>
-    <li>Sechs Beispiele zeigen die neue App, etwa der Zweifeldträger mit −qL²/8 über der Stütze.</li>
-    <li>2D Balkensysteme: Ein Lager lässt sich jetzt auch verschieben (in mm) oder verdrehen (in rad), als Last in einem Lastfall; in der analytischen App als Vielfaches von L.</li>
-    <li>Dateien, die vor Fassung 1.0 gespeichert wurden, öffnet das Werkzeug nicht mehr; die Meldung sagt, dass Fassung 1.2 sie noch öffnet.</li>
+    <li>Neue App «Erddruck»: der Druck des Bodens auf eine Wand – aktiv, erhöht aktiv, in Ruhe oder als Erdwiderstand –, mit mehreren Schichten, Grundwasser, Auflast, geneigter Wand und geneigtem Gelände. Die Zeichnung zeigt die Druckfigur und den Gleitkeil; heraus kommen die Bemessungswerte je Meter Wand.</li>
+    <li>Neue Apps «Einzelfundamente» und «Streifenfundamente» aus Stahlbeton, für sich oder in einer Bodenplatte, mit senkrechten oder geneigten Seiten. Jeder Nachweis steht als Handrechnung da, etwa Kippen, Biegung, Querkraft, Durchstanzen ohne Durchstanzbewehrung, Mindestbewehrung und Verankerung.</li>
+    <li>Grundbruch und Setzung eines Fundaments rechnen die Apps «Grundbruch» und «Setzung» aus seinen Eingaben. Dort stehen sie nur zum Lesen, mit einem Sprung zurück zum Fundament; «Frei kopieren» macht daraus einen gewöhnlichen Eintrag.</li>
+    <li>Der Boden ist jetzt ein Material wie der Beton: «Grundbruch», «Setzung», «Pfähle», «Böschungsstabilität» und «Erddruck» wählen ihn, und wer einen Boden ändert, ändert ihn überall. Ein neues Projekt hat das «Lockergestein» mit einem Reibungswinkel von 30°.</li>
+    <li>«Grundbruch» und «Setzung» rechnen auch einen Streifen, je Meter. Aus den Momenten bestimmt der Grundbruch die wirksame Fläche selbst und prüft das Kippen; örtliches Abscheren lässt sich wählen.</li>
+    <li>Fachwerkmodelle: Die «Wandscheibe mit Türe» findet ihr Gleichgewicht jetzt bei jeder Rasterweite, denn das Raster geht durch Lager, Lasten und Ecken; die Fachwerke werden dabei leichter.</li>
+    <li>Ältere Dateien öffnen wie bisher. Einträge in «Grundbruch», «Setzung», «Pfähle» und «Böschungsstabilität» bekommen dabei je einen Boden mit ihren bisherigen Zahlen, und eine Meldung sagt, welchen.</li>
   </ul>
   <ul lang="en">
-    <li>New app “Analytical beam systems”: a plane frame without numerical values. Nodes lie on multiples of L, each member has a multiple of EI and EA, and the loads are multiples of q, F and M. The results are formulas, for example qL²/8 at midspan of a simply supported beam.</li>
-    <li>Normal force, shear force, moment, the displacements u_x and u_z and the rotation φ appear as formulas and as diagrams; where the largest or smallest value lies unambiguously, its position is shown too, for example x = L/2.</li>
-    <li>Under “Simplify”, everything can be expressed in one stiffness (EI or EA) and one load (q, F or M); this keeps larger systems readable too.</li>
-    <li>Loads can be triangular or trapezoidal; supports are fixed, free or elastic with a spring k or k_φ; an infinitely stiff member (∞) is possible too.</li>
-    <li>Six examples show the new app, for example the two-span beam with −qL²/8 over the middle support.</li>
-    <li>2D beam systems: a support can now also be displaced (in mm) or rotated (in rad), as a load in a load case; in the analytical app, as a multiple of L.</li>
-    <li>Files saved before version 1.0 no longer open; the message says that version 1.2 still opens them.</li>
+    <li>New app “Earth pressure”: the pressure of the soil on a wall – active, increased active, at rest or passive –, with several layers, groundwater, surcharge, an inclined wall and sloping terrain. The drawing shows the pressure diagram and the sliding wedge; the results are the design values per metre of wall.</li>
+    <li>New apps “Pad foundations” and “Strip foundations” in reinforced concrete, on their own or in a base slab, with vertical or inclined sides. Every check is shown as a hand calculation, for example overturning, bending, shear force, punching shear without punching shear reinforcement, minimum reinforcement and anchorage.</li>
+    <li>The bearing capacity and the settlement of a foundation are calculated by the apps “Bearing capacity failure” and “Settlement” from its inputs. They appear there read-only, with a link back to the foundation; “Copy as independent entry” turns one into an ordinary entry.</li>
+    <li>Soil is now a material, like concrete: “Bearing capacity failure”, “Settlement”, “Piles”, “Slope stability” and “Earth pressure” select a soil, and changing a soil changes it everywhere. A new project has “Unconsolidated rock” with an angle of internal friction of 30°.</li>
+    <li>“Bearing capacity failure” and “Settlement” also calculate a strip, per metre. From the moments, the bearing capacity check determines the effective area itself and checks overturning; local shear can be selected.</li>
+    <li>Strut-and-tie models: the “Wall diaphragm with door” now finds equilibrium at every grid spacing, because the grid passes through supports, loads and corners; the trusses also become lighter.</li>
+    <li>Older files open as before. Entries in “Bearing capacity failure”, “Settlement”, “Piles” and “Slope stability” each receive a soil with their previous values, and a message says which one.</li>
   </ul>
   <ul lang="fr">
-    <li>Nouvelle application « Systèmes de poutres analytiques » : une structure plane sans valeurs numériques. Les nœuds se placent sur des multiples de L, chaque barre a un multiple de EI et de EA, et les charges sont des multiples de q, F et M. Les résultats sont des formules, par exemple qL²/8 au milieu d’une poutre simple.</li>
-    <li>L’effort normal, l’effort tranchant, le moment, les déplacements u_x et u_z et la rotation φ apparaissent sous forme de formules et de diagrammes ; là où la plus grande ou la plus petite valeur se trouve sans ambiguïté, sa position est aussi indiquée, par exemple x = L/2.</li>
-    <li>Sous « Simplifier », tout peut s’exprimer avec une seule rigidité (EI ou EA) et une seule charge (q, F ou M) ; ainsi, même les systèmes plus grands restent lisibles.</li>
-    <li>Les charges peuvent être triangulaires ou trapézoïdales ; les appuis sont fixes, libres ou élastiques avec un ressort k ou k_φ ; une barre infiniment rigide (∞) est aussi possible.</li>
-    <li>Six exemples présentent la nouvelle application, par exemple la poutre à deux travées avec −qL²/8 sur l’appui central.</li>
-    <li>Systèmes de poutres 2D : un appui peut désormais aussi être déplacé (en mm) ou tourné (en rad), comme charge d’un cas de charge ; dans l’application analytique, comme multiple de L.</li>
-    <li>Les fichiers enregistrés avant la version 1.0 ne s’ouvrent plus ; le message indique que la version 1.2 les ouvre encore.</li>
+    <li>Nouvelle application « Pression des terres » : la pression du sol sur une paroi – active, active majorée, au repos ou butée –, avec plusieurs couches, l’eau souterraine, une surcharge, une paroi inclinée et un terrain en pente. Le dessin montre le diagramme des pressions et le coin de glissement ; les résultats sont les valeurs de dimensionnement par mètre de paroi.</li>
+    <li>Nouvelles applications « Fondations isolées » et « Fondations filantes » en béton armé, seules ou dans un radier, avec des côtés verticaux ou inclinés. Chaque vérification figure comme calcul manuel, par exemple le basculement, la flexion, l’effort tranchant, le poinçonnement sans armature de poinçonnement, l’armature minimale et l’ancrage.</li>
+    <li>La rupture du sol de fondation et le tassement d’une fondation sont calculés par les applications « Rupture du sol de fondation » et « Tassement » à partir de ses données. Ils y figurent en lecture seule, avec un lien vers la fondation ; « Copier comme entrée indépendante » en fait une entrée ordinaire.</li>
+    <li>Le sol est désormais un matériau, comme le béton : « Rupture du sol de fondation », « Tassement », « Pieux », « Stabilité du talus » et « Pression des terres » choisissent un sol, et modifier un sol le modifie partout. Un nouveau projet contient la « Roche meuble » avec un angle de frottement interne de 30°.</li>
+    <li>« Rupture du sol de fondation » et « Tassement » calculent aussi une semelle filante, par mètre. À partir des moments, la vérification détermine elle-même la surface effective et vérifie le basculement ; le cisaillement local peut être choisi.</li>
+    <li>Modèles bielles-tirants : le « Voile avec porte » trouve désormais son équilibre pour tout pas de la grille, car la grille passe par les appuis, les charges et les coins ; les treillis deviennent aussi plus légers.</li>
+    <li>Les fichiers plus anciens s’ouvrent comme avant. Les entrées de « Rupture du sol de fondation », « Tassement », « Pieux » et « Stabilité du talus » reçoivent chacune un sol avec leurs valeurs précédentes, et un message indique lequel.</li>
   </ul>
   <ul lang="it">
-    <li>Nuova app «Sistemi di travi analitici»: una struttura piana senza valori numerici. I nodi si trovano su multipli di L, ogni asta ha un multiplo di EI e di EA, e i carichi sono multipli di q, F e M. I risultati sono formule, per esempio qL²/8 in mezzeria di una trave semplicemente appoggiata.</li>
-    <li>Sforzo normale, taglio, momento, gli spostamenti u_x e u_z e la rotazione φ compaiono come formule e come diagrammi; dove il valore massimo o minimo si trova in modo univoco, ne è indicata anche la posizione, per esempio x = L/2.</li>
-    <li>In «Semplifica» tutto si può esprimere con una sola rigidezza (EI o EA) e un solo carico (q, F o M); così anche i sistemi più grandi restano leggibili.</li>
-    <li>I carichi possono essere triangolari o trapezoidali; gli appoggi sono fissi, liberi o elastici con una molla k o k_φ; è possibile anche un’asta infinitamente rigida (∞).</li>
-    <li>Sei esempi mostrano la nuova app, per esempio la trave su due campate con −qL²/8 sull’appoggio centrale.</li>
-    <li>Sistemi di travi 2D: un appoggio può ora anche essere spostato (in mm) o ruotato (in rad), come carico in un caso di carico; nell’app analitica come multiplo di L.</li>
-    <li>I file salvati prima della versione 1.0 non si aprono più; il messaggio indica che la versione 1.2 li apre ancora.</li>
+    <li>Nuova app «Spinta delle terre»: la spinta del terreno su una parete – attiva, attiva maggiorata, a riposo o passiva –, con più strati, acqua sotterranea, sovraccarico, parete inclinata e terreno in pendenza. Il disegno mostra il diagramma delle pressioni e il cuneo di scorrimento; i risultati sono i valori di dimensionamento per metro di parete.</li>
+    <li>Nuove app «Fondazioni isolate» e «Fondazioni continue» in calcestruzzo armato, da sole o in una platea, con lati verticali o inclinati. Ogni verifica compare come calcolo a mano, per esempio ribaltamento, flessione, forza di taglio, punzonamento senza armatura a punzonamento, armatura minima e ancoraggio.</li>
+    <li>La rottura del terreno di fondazione e il cedimento di una fondazione sono calcolati dalle app «Rottura del terreno di fondazione» e «Cedimento» a partire dai suoi dati. Lì compaiono in sola lettura, con un collegamento alla fondazione; «Copiare come voce indipendente» ne fa una voce normale.</li>
+    <li>Il terreno è ora un materiale, come il calcestruzzo: «Rottura del terreno di fondazione», «Cedimento», «Pali», «Stabilità della scarpata» e «Spinta delle terre» scelgono un terreno, e chi modifica un terreno lo modifica ovunque. Un nuovo progetto contiene la «Roccia sciolta» con un angolo di attrito interno di 30°.</li>
+    <li>«Rottura del terreno di fondazione» e «Cedimento» calcolano anche una fondazione nastriforme, per metro. Dai momenti la verifica determina da sé l’area efficace e verifica il ribaltamento; si può scegliere il taglio locale.</li>
+    <li>Modelli tirante-puntone: la «Lastra con porta» trova ora l’equilibrio con ogni passo della griglia, perché la griglia passa per appoggi, carichi e spigoli; le travature reticolari diventano anche più leggere.</li>
+    <li>I file più vecchi si aprono come prima. Le voci di «Rottura del terreno di fondazione», «Cedimento», «Pali» e «Stabilità della scarpata» ricevono ciascuna un terreno con i valori precedenti, e un messaggio indica quale.</li>
   </ul>
 </template>
 <!-- Ende der Fassung -->
