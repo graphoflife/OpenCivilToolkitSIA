@@ -238,6 +238,6 @@ class Fachwerksystem(Rechenobjekt):
         kraefte = [abs(N) for _, _, N in fw.staebe]
         if kraefte and min(kraefte) < 0.999 * self.einstellung.N_min * max(kraefte):
             meldungen.append(Meldung(
-                T("Ohne die Stäbe unter der kleinsten Stabkraft ginge das Gleichgewicht nicht auf"
-                  " – sie bleiben."), fehler=False))
+                T("Einige Stäbe unter der kleinsten Stabkraft bleiben: ohne sie trüge das "
+                  "Fachwerk nicht alle Lasten."), fehler=False))
         return meldungen

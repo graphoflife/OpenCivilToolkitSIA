@@ -39,12 +39,6 @@ SAETZE: Dict[str, str] = {
     "Noch kein Lager – die Scheibe an einem Punkt halten.":
         "No [Auflager:sg] yet – hold the [Scheibe:sg] at a point.",
     "Noch keine Scheibe – ihren Umriss zeichnen.": "No [Scheibe:sg] yet – draw its outline.",
-    (
-        "Ohne die Stäbe unter der kleinsten Stabkraft ginge das Gleichgewicht nicht auf – sie "
-        "bleiben."):
-        (
-            "Without the [Stab:pl] below the smallest [Stab:sg] force, [Gleichgewicht:sg] would "
-            "not be satisfied – they remain."),
     "Seite eines Elements": "Side of an element",
     (
         "Stab {i} ist geneigt und trägt Zug, obwohl {ZUG_ACHSPARALLEL} gilt – neu suchen "
@@ -278,4 +272,10 @@ SAETZE: Dict[str, str] = {
             " – the tool does not search more than {HOECHSTENS_KNOTEN}. A coarser grid does not "
             "help either: its lines pass through every [Auflager:sg], every [Last:sg] and every "
             "[Ecke:sg] on a horizontal or vertical [Rand:sg], and there are too many of them."),
+    (
+        "Einige Stäbe unter der kleinsten Stabkraft bleiben: ohne sie trüge das Fachwerk nicht "
+        "alle Lasten."):
+        (
+            "Some [Stab:pl] below the smallest [Stab:sg] force remain: without them, the "
+            "[Fachwerk:sg] would not carry all the [Last:pl]."),
 }

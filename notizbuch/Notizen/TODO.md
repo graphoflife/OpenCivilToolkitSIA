@@ -1530,16 +1530,17 @@ Vorschläge.
       grössten Kraft blieben 0.9 % der grössten Last offen (gemessen
       2026-12-18, mit dem Raster durch Lager, Lasten und Ecken). Vorschlag:
       so lassen. Vorläufig: so.
-- [ ] **Fachwerkmodell: der graue Hinweis zu den dünnen Stäben wie ein
-      Fehler?** Er lautet «Ohne die Stäbe unter der kleinsten Stabkraft
+- [x] **Fachwerkmodell: der graue Hinweis zu den dünnen Stäben wie ein
+      Fehler?** Er lautete «Ohne die Stäbe unter der kleinsten Stabkraft
       ginge das Gleichgewicht nicht auf – sie bleiben.» Das Fachwerk ist
       dabei im Gleichgewicht; die Suche hat nur die Schwelle gesenkt, bis
-      es ohne die übrigen dünnen Stäbe aufging. Der Satz enthält aber
+      es ohne die übrigen dünnen Stäbe aufging. Der Satz enthielt aber
       «Gleichgewicht … nicht auf» wie die rote Meldung, wenn eine Last
-      offen bleibt, und lässt sich mit ihr verwechseln – gemeldet wurde am
-      2026-12-17 «kein Knotengleichgewicht». Vorschlag: umschreiben, etwa
-      «Einige Stäbe unter der kleinsten Stabkraft bleiben: ohne sie trüge
-      das Fachwerk nicht alle Lasten.» Vorläufig: so.
+      offen bleibt, und liess sich mit ihr verwechseln – gemeldet wurde am
+      2026-12-17 «kein Knotengleichgewicht». **Umgeschrieben (Benutzer,
+      2026-12-19):** «Einige Stäbe unter der kleinsten Stabkraft bleiben:
+      ohne sie trüge das Fachwerk nicht alle Lasten.» Die Übersetzungen
+      dazu sind neu geschrieben, nicht nachgezogen.
 - [ ] **Fachwerkmodell: mit «Zug nur waagrecht und senkrecht» im feinen
       Raster viele Bänder?** Die Konsole 1 × 2 m hat mit dem Schalter im
       Raster von 1 m 7 Stäbe (V = 400 kNm), bei 0.5 m 14 (375 kNm), bei

@@ -20,6 +20,13 @@ Aus den offenen Fragen in [[TODO]], je mit eigenem Commit.
   gespeichertes Fundament trägt seine Endausbildung in jeder Datei, die
   es haben kann (Datenfassung 7): keine Zahl wird umgedeutet, die
   Datenfassung bleibt.
+- **Fachwerkmodell: der graue Hinweis zu den dünnen Stäben** lautet jetzt
+  «Einige Stäbe unter der kleinsten Stabkraft bleiben: ohne sie trüge das
+  Fachwerk nicht alle Lasten.» Vorher «Ohne die Stäbe unter der kleinsten
+  Stabkraft ginge das Gleichgewicht nicht auf – sie bleiben.»: das klang
+  wie die rote Meldung einer offenen Last, obwohl das Fachwerk im
+  Gleichgewicht ist. Die Übersetzungen sind neu geschrieben, nicht
+  nachgezogen – der Sinn hat sich geändert.
 
 ---
 

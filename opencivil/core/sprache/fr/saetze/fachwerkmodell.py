@@ -44,12 +44,6 @@ SAETZE: Dict[str, str] = {
         "Pas encore [Auflager:de] – retenir [Scheibe:le] en un point.",
     "Noch keine Scheibe – ihren Umriss zeichnen.":
         "Pas encore [Scheibe:de] – dessiner son contour.",
-    (
-        "Ohne die Stäbe unter der kleinsten Stabkraft ginge das Gleichgewicht nicht auf – sie "
-        "bleiben."):
-        (
-            "Sans [Stab:les] sous le plus petit effort de [Stab:sg], [Gleichgewicht:le] ne serait "
-            "pas satisfait – elles restent."),
     "Seite eines Elements": "Côté d’un élément",
     (
         "Stab {i} ist geneigt und trägt Zug, obwohl {ZUG_ACHSPARALLEL} gilt – neu suchen "
@@ -290,4 +284,10 @@ SAETZE: Dict[str, str] = {
             "grossière n’y change rien non plus : ses lignes passent par chaque [Auflager:sg], "
             "chaque [Last:sg] et chaque sommet situé sur [Rand:un] horizontal ou vertical, et ils "
             "sont trop nombreux."),
+    (
+        "Einige Stäbe unter der kleinsten Stabkraft bleiben: ohne sie trüge das Fachwerk nicht "
+        "alle Lasten."):
+        (
+            "Certaines [Stab:pl] sous le plus petit effort de [Stab:sg] restent : sans elles, "
+            "[Fachwerk:le] ne reprendrait pas toutes [Last:les]."),
 }

@@ -43,12 +43,6 @@ SAETZE: Dict[str, str] = {
         "Ancora [Auflager:nessun] – trattenere [Scheibe:il] in un punto.",
     "Noch keine Scheibe – ihren Umriss zeichnen.":
         "Ancora [Scheibe:nessun] – disegnarne il contorno.",
-    (
-        "Ohne die Stäbe unter der kleinsten Stabkraft ginge das Gleichgewicht nicht auf – sie "
-        "bleiben."):
-        (
-            "Senza [Stab:i] sotto lo sforzo minimo, [Gleichgewicht:il] non sarebbe soddisfatto – "
-            "restano."),
     "Seite eines Elements": "Lato di un elemento",
     (
         "Stab {i} ist geneigt und trägt Zug, obwohl {ZUG_ACHSPARALLEL} gilt – neu suchen "
@@ -284,4 +278,10 @@ SAETZE: Dict[str, str] = {
             "[Scheibe:nel] – lo strumento non ne cerca più di {HOECHSTENS_KNOTEN}. Nemmeno una "
             "griglia più grossolana aiuta: le sue linee passano per ogni [Auflager:sg], ogni "
             "[Last:sg] e ogni vertice su [Rand:un] orizzontale o verticale, e sono troppi."),
+    (
+        "Einige Stäbe unter der kleinsten Stabkraft bleiben: ohne sie trüge das Fachwerk nicht "
+        "alle Lasten."):
+        (
+            "Alcune [Stab:pl] sotto lo sforzo minimo restano: senza di esse, [Fachwerk:il] non "
+            "porterebbe tutti [Last:i]."),
 }
