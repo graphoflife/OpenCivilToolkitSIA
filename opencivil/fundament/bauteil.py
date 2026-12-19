@@ -493,7 +493,7 @@ class Betonfundament(Rechenobjekt):
                  zuunterst: Richtung = Richtung.X, oben: bool = False,
                  untergrund: Untergrund = Untergrund.SAUBERKEITSSCHICHT,
                  expositionsklasse: Expositionsklasse = Expositionsklasse.XC2,
-                 endausbildung: Endausbildung = Endausbildung.GERADE,
+                 endausbildung: Endausbildung = Endausbildung.AUFGEBOGEN,
                  rissanforderung: Rissanforderung = Rissanforderung.NORMAL,
                  boden: Optional[Baustoff] = None) -> None:
         self.name = name

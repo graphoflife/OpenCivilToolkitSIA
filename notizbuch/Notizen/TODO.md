@@ -13,8 +13,8 @@ Beispiele, Datenfassung 7.
 
 Frage an den Benutzer:
 
-- [ ] **Welche Endausbildung gibt die App vor?** Vorläufig gerade, wie
-      der Kern. Damit erfüllt die Verankerung eines neuen Fundaments nie,
+- [x] **Welche Endausbildung gibt die App vor?** Bis 2026-12-19 gerade,
+      wie der Kern. Damit erfüllt die Verankerung eines neuen Fundaments nie,
       0.00, mit Haken ebenso; aufgebogen gäbe 0.97 beim Einzelfundament
       und 1.25 beim Streifen. Gerade Stäbe genügen bei gedrungenen
       Fundamenten nach 5.5.3.7 nie (siehe unten, Rechenkern); drei der
@@ -22,7 +22,8 @@ Frage an den Benutzer:
       dünner Streifen, Haken. Empfehlung: aufgebogen – so umschliesst die
       Bewehrung den freien Rand, wie 5.5.3.5 es für freie Plattenränder
       vorsieht. Ein gespeichertes Fundament trägt seine Endausbildung;
-      ändern würde sich nur, was neu angelegt wird.
+      ändern würde sich nur, was neu angelegt wird. **Entschieden
+      (Benutzer, 2026-12-19): aufgebogen**, im Eintrag und im Kern.
 - [ ] **Was ein neues Fundament sonst rot zeigt:** der Streifen mit den
       Stäben des Kerns, quer ⌀12 @ 150 und längs ⌀10 @ 200 bei
       h = 0.5 m, verfehlt die Mindestbewehrung gegen Risse (4.4.2.3),

@@ -7,6 +7,22 @@ Wer das Werkzeug bloss benutzen will, liest [README.md](../../README.md).
 
 ---
 
+## 2026-12-19 · Drei Entscheide des Benutzers vor Fassung 1.4
+
+Aus den offenen Fragen in [[TODO]], je mit eigenem Commit.
+
+- **Fundamente: die Stäbe am Rand sind als Vorgabe aufgebogen,** im
+  Eintrag und im Kern (`Betonfundament`). Ein neues Einzelfundament kam
+  bis jetzt mit geraden Stäben, und seine Verankerung stand auf 0.00 –
+  vom Beginn der Verankerung bis zum Rand bleibt bei einem gedrungenen
+  Fundament keine gerade Länge. Jetzt 0.97 – knapp nicht erfüllt, mit
+  l_b,vorh = 500 mm gegen l_bd = 514 mm –, ein neuer Streifen 1.25. Ein
+  gespeichertes Fundament trägt seine Endausbildung in jeder Datei, die
+  es haben kann (Datenfassung 7): keine Zahl wird umgedeutet, die
+  Datenfassung bleibt.
+
+---
+
 ## 2026-12-18 · Einzel- und Streifenfundamente: die Apps
 
 Teil D des Plans: der Rechenkern vom selben Tag als zwei Apps, mit

@@ -1,5 +1,5 @@
 ---
-erzeugt: f55415a3daaf
+erzeugt: 6415e065fa70
 art: modul
 tags: [modul]
 ---
@@ -189,7 +189,7 @@ Namen der Zahlen sind die Kurznamen der Vorgaben des Kerns.
 - `phi_o: float = bereich(12.0, heisst=T('Durchmesser oben ⌀_o'), einheit=MM, ueber=0.0)`
 - `s_o: float = bereich(200.0, heisst=T('Teilung oben s_o'), einheit=MM, ueber=0.0)`
 - `phi_P: float = bereich(12.0, heisst=T('Durchmesser in der Bodenplatte ⌀_P'), einheit…`
-- `endausbildung: Endausbildung = Endausbildung.GERADE` – Wie die Stäbe am Rand enden – gerade, wie im Kern (Benutzer entscheidet, Plan 2026-12-18).
+- `endausbildung: Endausbildung = Endausbildung.AUFGEBOGEN` – Wie die Stäbe am Rand enden: aufgebogen, wie im Kern (Benutzer, 2026-12-19). Bei einem gedrungenen Fundament bleibt vom Beginn der Verankerung (SIA 262:2025, 5.5.3.7) bis zum Rand keine gerade Länge; bis 2026-12-19 kam ein neues Fundament mit geraden Stäben, und seine Verankerung stand auf 0.00.
 - `untergrund: Untergrund = Untergrund.SAUBERKEITSSCHICHT`
 - `expositionsklasse: Expositionsklasse = Expositionsklasse.XC2`
 - `rissanforderung: Rissanforderung = Rissanforderung.NORMAL`
