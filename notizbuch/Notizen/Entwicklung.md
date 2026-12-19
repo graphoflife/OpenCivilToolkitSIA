@@ -7,6 +7,29 @@ Wer das Werkzeug bloss benutzen will, liest [README.md](../../README.md).
 
 ---
 
+## 2026-12-19 · Fassung 1.4
+
+Vom Benutzer freigegeben am 2026-12-19: die Apps «Erddruck»,
+«Einzelfundamente» und «Streifenfundamente», der Boden als Material,
+Grundbruch und Setzung auch für Streifen und mit Momenten, und die
+«Wandscheibe mit Türe», die ihr Gleichgewicht bei jeder Rasterweite
+findet. «Was ist neu» in vier Sprachen, `fassungen/1.4.md`, je sieben
+Sätze; der Benutzer hat den deutschen Abschnitt vor der Freigabe gelesen.
+Die Datenfassung ist 7.
+
+- **Der erste Lauf** war auf allen vier Rechnern grün, in knapp 17 Minuten;
+  die Freigabe trägt die vier Pakete, das Programm als Zip und
+  `SHA256SUMS`.
+- **Die Seite im Netz** steht auf 1.4, der Zweig `freigabe` auf `v1.4.0`;
+  eine Viertelminute nach dem Push lieferte sie die neuen Quellen.
+- **Beim Warten** auf den Lauf eine Abfrage alle 120 s: so bleibt es weit
+  unter den 60 Anfragen je Stunde, die GitHub ohne Anmeldung erlaubt.
+- **In [[TODO]]** sind die Schritte 6 bis 8 des Plans abgehakt, mit den
+  Fassungen 1.2 bis 1.4; 9 und 10 waren für 1.3 und 1.4 vorgesehen und
+  bleiben offen.
+
+---
+
 ## 2026-12-19 · Drei Entscheide des Benutzers vor Fassung 1.4
 
 Aus den offenen Fragen in [[TODO]], je mit eigenem Commit.

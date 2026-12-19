@@ -1309,11 +1309,20 @@ massgebend, Schlüssel in der Datei bleiben deutsch, Updates zu Beginn
       im Netz nachgezogen
 - [x] **Fassung 1.1.1**, freigegeben am 2026-12-11 (`v1.1.1`), zwei
       Korrekturen; die Seite im Netz nachgezogen
-- [ ] 6 Sprachen: Gerüst und Lexikon
-- [ ] 7 Oberfläche und Meldungen in vier Sprachen
-- [ ] 8 Herleitung und Bericht in vier Sprachen → **Fassung 1.2**
-- [ ] 9 Formelsammlung und Dokumentation auf Englisch → **Fassung 1.3**
-- [ ] 10 Claude live im offenen Fenster → **Fassung 1.4**
+- [x] 6 Sprachen: Gerüst und Lexikon
+- [x] 7 Oberfläche und Meldungen in vier Sprachen
+- [x] 8 Herleitung und Bericht in vier Sprachen → **Fassung 1.2**
+- [x] **Fassung 1.2**, freigegeben am 2026-12-17 (`v1.2.0`), die vier
+      Sprachen; die Seite im Netz nachgezogen
+- [x] **Fassung 1.3**, freigegeben am 2026-12-17 (`v1.3.0`), das
+      Balkensystem analytisch; die Seite im Netz nachgezogen
+- [x] **Fassung 1.4**, freigegeben am 2026-12-19 (`v1.4.0`), Erddruck,
+      Einzel- und Streifenfundamente, der Boden als Material; die Seite
+      im Netz nachgezogen
+- [ ] 9 Formelsammlung und Dokumentation auf Englisch – vorgesehen für
+      Fassung 1.3, die dann anderes brachte
+- [ ] 10 Claude live im offenen Fenster – vorgesehen für Fassung 1.4, die
+      dann anderes brachte
 
 Fassung 1.1 bringt zuerst den Umbau vom 2026-12-10 und seine
 Fehlerkorrekturen, die Sprachen kommen danach (Benutzer, 2026-12-11).
