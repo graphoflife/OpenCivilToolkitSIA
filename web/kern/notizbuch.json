@@ -7796,11 +7796,8 @@
       "stichworte": [
         "AnalytischerBefund",
         "AnalytischerBefund.extreme",
-        "AnalytischeProzedur",
-        "AnalytischeProzedur.rechne",
         "AnalytischesSystem",
         "AnalytischesSystem.abschnitt",
-        "AnalytischesSystem.ziele",
         "AnalytischesSystem.rechnen_und_schreiben"
       ]
     },
@@ -8395,12 +8392,9 @@
         "Boeschungsbefund.bereit",
         "Boeschungsbefund.kreis",
         "Boeschungsbefund.fall",
-        "BoeschungsProzedur",
-        "BoeschungsProzedur.rechne",
         "Boeschungsobjekt",
         "Boeschungsobjekt.baustoffe",
         "Boeschungsobjekt.abschnitt",
-        "Boeschungsobjekt.ziele",
         "Boeschungsobjekt.rechnen_und_schreiben",
         "Boeschungsobjekt._gezeichnet",
         "Boeschungsobjekt._schnitt",
@@ -8785,9 +8779,13 @@
       "kurz": "was ein Bauteil im Rechenwerk ist.",
       "stichworte": [
         "Rechenobjekt",
+        "Rechenobjekt.anmelden",
+        "Rechenobjekt.ziele",
         "Rechenobjekt.id_von",
         "Rechenobjekt.baustoffe",
-        "Rechenobjekt.ins_rechenwerk"
+        "Rechenobjekt.ins_rechenwerk",
+        "Bauteilprozedur",
+        "Bauteilprozedur.rechne"
       ]
     },
     {
@@ -9624,12 +9622,9 @@
       "stichworte": [
         "Art",
         "Deckenbefund",
-        "DeckenProzedur",
-        "DeckenProzedur.rechne",
         "Deckensystem",
         "Deckensystem.abschnitt",
         "Deckensystem.baustoffe",
-        "Deckensystem.ziele",
         "Deckensystem.rechnen_und_schreiben"
       ]
     },
@@ -10624,11 +10619,8 @@
       "stichworte": [
         "Fachwerkbefund",
         "offen_meldungen",
-        "FachwerkProzedur",
-        "FachwerkProzedur.rechne",
         "Fachwerksystem",
         "Fachwerksystem.abschnitt",
-        "Fachwerksystem.ziele",
         "Fachwerksystem.rechnen_und_schreiben",
         "Fachwerksystem._fachwerk",
         "Fachwerksystem._zum_fachwerk"
@@ -10710,15 +10702,12 @@
         "Fundamentbefund.G",
         "Fundamentbefund.sohlkraefte",
         "Fundamentbefund.fall",
-        "Fundamentrechnung",
-        "Fundamentrechnung.rechne",
         "Betonfundament",
         "Betonfundament.vorgabengruppen",
         "Betonfundament.baustoffe",
         "Betonfundament.abschnitt",
         "Betonfundament.platte_minus",
         "Betonfundament.bezuege",
-        "Betonfundament.ziele",
         "Betonfundament.geometrie",
         "Betonfundament.bewehrung",
         "Betonfundament.rechnen_und_schreiben",
@@ -11434,6 +11423,7 @@
       "stichworte": [
         "mit_index",
         "Baustoffart",
+        "erdbeschleunigung",
         "KennwertVorlage",
         "KennwertVorlage.ist_berechnet",
         "KennwertVorlage.bereich",
@@ -11963,12 +11953,9 @@
         "Wandbefund",
         "Wandbefund.alle_meldungen",
         "Wandbefund.bereit",
-        "WandProzedur",
-        "WandProzedur.rechne",
         "Mauerwerkswand",
         "Mauerwerkswand.baustoffe",
         "Mauerwerkswand.abschnitt",
-        "Mauerwerkswand.ziele",
         "Mauerwerkswand.rechnen_und_schreiben",
         "Mauerwerkswand._abtragen"
       ]
@@ -16583,12 +16570,9 @@
         "Systembefund",
         "Systembefund.verlaeufe",
         "Systembefund.lagerkraefte",
-        "SteifigkeitsmethodeProzedur",
-        "SteifigkeitsmethodeProzedur.rechne",
         "Stabwerksrechnung",
         "Stabwerksrechnung.abschnitt",
         "Stabwerksrechnung._kennwerte",
-        "Stabwerksrechnung._erdbeschleunigung",
         "Stabwerksrechnung._steifigkeit",
         "Stabwerksrechnung._eigengewicht",
         "Stabwerksrechnung.baustoffe",

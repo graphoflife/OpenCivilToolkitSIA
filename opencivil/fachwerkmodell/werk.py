@@ -28,14 +28,13 @@ mit Meldung und keine Ausnahme: der Rest des Projekts rechnet weiter.
 from __future__ import annotations
 
 from dataclasses import dataclass, field
-from typing import Dict, List, Mapping, Optional, Sequence, Union
+from typing import List, Mapping, Optional, Sequence, Union
 
-from opencivil.core.berechnung import Ausfuehrung, Eingabebezug, Eingaben, Prozedur
+from opencivil.core.berechnung import Ausfuehrung, Eingabebezug, Prozedur
 from opencivil.core.einheiten import Groesse
 from opencivil.core.protokoll import Abschnitt, Protokoll
-from opencivil.core.rechenobjekt import Rechenobjekt
+from opencivil.core.rechenobjekt import Bauteilprozedur, Rechenobjekt
 from opencivil.core.sprache import T
-from opencivil.core.wert import WertDef
 from opencivil.decke.herleitung import als_ort
 from opencivil.fachwerkmodell import herleitung
 from opencivil.fachwerkmodell.form import Formeinstellung
@@ -132,17 +131,6 @@ def offen_meldungen(n: Nachrechnung, einstellung: Verfahrenseinstellung) -> List
     return meldungen
 
 
-class FachwerkProzedur(Prozedur):
-    """Das ganze Fachwerkmodell, geprüft, nachgerechnet und aufgeschrieben."""
-
-    def __init__(self, system: "Fachwerksystem", **kwargs) -> None:
-        super().__init__(**kwargs)
-        self.system = system
-
-    def rechne(self, e: Eingaben, p: Protokoll) -> Ausfuehrung:
-        return self.system.rechnen_und_schreiben(p)
-
-
 class Fachwerksystem(Rechenobjekt):
     """Ein Fachwerkmodell, fertig für das Rechenwerk."""
 
@@ -158,9 +146,7 @@ class Fachwerksystem(Rechenobjekt):
         sie eingegeben ist; ``gefunden``, was im Projekt steht --
         ``unlesbar``, wenn dort eines steht, das keines ist.
         """
-        self.name = name
-        self.kennung = kennung
-        self.id = praefix
+        super().__init__(name, kennung, praefix)
         self.modell = modell
         self.meldungen = list(meldungen)
         self.einstellung = einstellung
@@ -169,15 +155,12 @@ class Fachwerksystem(Rechenobjekt):
         self.abdruck = abdruck(modell, einstellung)
         self.gefunden = gefunden
         self.unlesbar = unlesbar
-        self.definitionen: Dict[str, WertDef] = {}
-        self.berechnungen = []
         for gruppe in VORGABEN:
             for f in gruppe.fuer(self):
-                d, vorgabe = f.vorgabe(self.id, self.abschnitt(), gruppe.titel, vorgaben[f.kurz])
-                self.definitionen[f.kurz] = d
-                self.berechnungen.append(vorgabe)
-        self.rechnung = FachwerkProzedur(
-            self, id=f"{self.id}.rechnung", ausgaben=[],
+                self.anmelden(f.kurz, *f.vorgabe(self.id, self.abschnitt(), gruppe.titel,
+                                                 vorgaben[f.kurz]))
+        self.rechnung = Bauteilprozedur(
+            lambda e, p: self.rechnen_und_schreiben(p), id=f"{self.id}.rechnung", ausgaben=[],
             bezuege=[Eingabebezug(k, d.id) for k, d in self.definitionen.items()],
             titel=T("Fachwerkmodell"), abschnitt=self.abschnitt())
         """Die Prozedur, die das Modell rechnet -- ihr Befund ist der :class:`Fachwerkbefund`."""
@@ -185,10 +168,6 @@ class Fachwerksystem(Rechenobjekt):
 
     def abschnitt(self) -> Abschnitt:
         return Abschnitt(T("Fachwerkmodell: {name}", name=self.name), self.id, thema=THEMA)
-
-    def ziele(self) -> List[str]:
-        """Was ein Lauf rechnen muss: das Modell."""
-        return [self.rechnung.id]
 
     def rechnen_und_schreiben(self, p: Protokoll) -> Ausfuehrung:
         """Das Modell geprüft, das Fachwerk nachgerechnet, die Herleitung geschrieben."""

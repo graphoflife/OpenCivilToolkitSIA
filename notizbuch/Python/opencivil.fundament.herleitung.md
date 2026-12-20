@@ -1,5 +1,5 @@
 ---
-erzeugt: 8923164c9265
+erzeugt: a0c5c9c7237f
 art: modul
 tags: [modul]
 ---
@@ -9,7 +9,7 @@ tags: [modul]
 
 ## VERANTWORTUNG
 
-Die Herleitung der Prozedur ([[opencivil.fundament.bauteil#Fundamentrechnung|Fundamentrechnung]]): Volumen
+Die Herleitung der Prozedur ([[opencivil.fundament.bauteil#Betonfundament|rechnung]]): Volumen
 und Gewicht je Form, je Kombination die Kräfte an der Sohle mit jedem
 Lastbeiwert, ihre Ausmitte und die Pressung – eben im Kern, als Dreieck auf
 einer Achse, zweiachsig klaffend aus dem Gleichgewicht über der gedrückten

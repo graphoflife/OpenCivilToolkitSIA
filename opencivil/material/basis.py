@@ -97,6 +97,19 @@ class Baustoffart(Wahl):
 ERDBESCHLEUNIGUNG = Groesse(10.0, M_PRO_S2)
 
 
+def erdbeschleunigung(praefix: str, abschnitt: Abschnitt) -> Tuple[WertDef, Vorgabe]:
+    """
+    g des Bauteils mit dem Namensraum ``praefix``, als Vorgabe für sein
+    Eigengewicht. Bis 2026-12-20 schrieben das Decke, Mauerwerk, Fundament
+    und Balkensystem je selbst.
+    """
+    d = WertDef(id=f"{praefix}.g", symbol="g", einheit=M_PRO_S2,
+                beschreibung=T("Erdbeschleunigung"), stellen=0)
+    return d, Vorgabe(
+        id=d.id, ausgabe=d, groesse=ERDBESCHLEUNIGUNG, abschnitt=abschnitt,
+        titel=T("Erdbeschleunigung für das Eigengewicht (nach Vorgabe des Benutzers)"))
+
+
 # ===========================================================================
 # Vorlagen
 # ===========================================================================

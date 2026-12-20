@@ -1,5 +1,5 @@
 ---
-erzeugt: a68218cb8fc8
+erzeugt: 77831d620125
 art: modul
 tags: [modul]
 ---
@@ -212,22 +212,6 @@ festes Linienlager und die Bettung aufnehmen. Zusammen halten sie den
 Lasten das Gleichgewicht – darum fehlt keine davon, weder in der
 Herleitung noch am Bildschirm.
 
-### SteifigkeitsmethodeProzedur
-
-```python
-class SteifigkeitsmethodeProzedur(Prozedur)
-```
-
-Das ganze System, gerechnet und aufgeschrieben.
-
-- `THEMA = STEIFIGKEITSMETHODE`
-
-#### SteifigkeitsmethodeProzedur.rechne
-
-```python
-def rechne(self, e: Eingaben, p: Protokoll) -> Ausfuehrung
-```
-
 ### Stabwerksrechnung
 
 ```python
@@ -263,14 +247,6 @@ def _kennwerte(self, m: Stabmaterial) -> Dict[str, str]
 Die Wert-IDs der [[opencivil.stabwerk.rechnung#Stabwerksrechnung|MATERIALKENNWERTE]] eines Materials: die
 seines Baustoffs – oder bei einem eigenen Vorgaben von Hand, einmal
 je Material.
-
-#### Stabwerksrechnung._erdbeschleunigung
-
-```python
-def _erdbeschleunigung(self) -> str
-```
-
-`g` als Vorgabe des Systems – seine Wert-ID.
 
 #### Stabwerksrechnung._steifigkeit
 

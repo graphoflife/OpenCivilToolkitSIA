@@ -1,5 +1,5 @@
 ---
-erzeugt: c72dc481c9f1
+erzeugt: 1f8b5f8a9ea6
 art: modul
 tags: [modul]
 ---
@@ -285,20 +285,6 @@ def fall(self, name: str) -> Fall
 
 Das Ergebnis des Kreises, Polygons oder Rasters `name`, oder der Polygonsuche eines Rasters.
 
-### BoeschungsProzedur
-
-```python
-class BoeschungsProzedur(Prozedur)
-```
-
-Die ganze Böschung, geprüft, gerechnet und aufgeschrieben.
-
-#### BoeschungsProzedur.rechne
-
-```python
-def rechne(self, e: Eingaben, p: Protokoll) -> Ausfuehrung
-```
-
 ### Boeschungsobjekt
 
 ```python
@@ -321,14 +307,6 @@ def baustoffe(self) -> Sequence[Baustoff]
 ```python
 def abschnitt(self) -> Abschnitt
 ```
-
-#### Boeschungsobjekt.ziele
-
-```python
-def ziele(self) -> List[str]
-```
-
-Was ein Lauf rechnen muss: die Böschung.
 
 #### Boeschungsobjekt.rechnen_und_schreiben
 
@@ -485,7 +463,6 @@ Der Hinweis, wo der ungünstigste Kreis eines Rasters an dessen Rand liegt.
 - [[opencivil.core.protokoll]]
 - [[opencivil.core.rechenobjekt]]
 - [[opencivil.core.sprache]]
-- [[opencivil.core.wert]]
 - [[opencivil.geotechnik.wasser]]
 - [[opencivil.material.basis]]
 - [[opencivil.stabwerk.system]]

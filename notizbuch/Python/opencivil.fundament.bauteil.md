@@ -1,5 +1,5 @@
 ---
-erzeugt: 4edc0cb5db2c
+erzeugt: 3bfe7d8cad10
 art: modul
 tags: [modul]
 ---
@@ -12,7 +12,7 @@ tags: [modul]
 Was ein Einzel- oder Streifenfundament im Rechenwerk anmeldet: seine
 Vorgaben ([[opencivil.fundament.bauteil#Konstanten|VORGABEN_EINZEL]], [[opencivil.fundament.bauteil#Konstanten|VORGABEN_STREIFEN]]) – Form,
 Stütze oder Wand, Auflast, Bewehrung, Bodenplatte, Baugrund und die
-Beiwerte –, seine Baustoffe und eine Prozedur ([[opencivil.fundament.bauteil#Fundamentrechnung|Fundamentrechnung]]):
+Beiwerte –, seine Baustoffe und eine Prozedur ([[opencivil.fundament.bauteil#Betonfundament|Betonfundament.rechnung]]):
 aus Form, Gewicht und Lastkombinationen die Kräfte an der Sohle und die
 Pressungen, gerechnet und aufgeschrieben. Ihr Ergebnis ist der Befund
 ([[opencivil.fundament.bauteil#Fundamentbefund|Fundamentbefund]]); die Nachweise ([[opencivil.fundament.nachweise|.nachweise]]) lesen ihn,
@@ -335,20 +335,6 @@ Alle Kräfte an der Sohle, je Kombination und Beiwert – für die Geotechnik.
 def fall(self, name: str) -> Lastfall
 ```
 
-### Fundamentrechnung
-
-```python
-class Fundamentrechnung(Prozedur)
-```
-
-Form, Gewicht, Kräfte an der Sohle und Pressungen, gerechnet und aufgeschrieben.
-
-#### Fundamentrechnung.rechne
-
-```python
-def rechne(self, e: Eingaben, p: Protokoll) -> Ausfuehrung
-```
-
 ### Betonfundament
 
 ```python
@@ -400,12 +386,6 @@ def bezuege(self) -> List[Eingabebezug]
 ```
 
 Was die Rechnung und die Nachweise lesen: alle Vorgaben und die Kennwerte.
-
-#### Betonfundament.ziele
-
-```python
-def ziele(self) -> List[str]
-```
 
 #### Betonfundament.geometrie
 

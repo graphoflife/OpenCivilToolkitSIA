@@ -1,5 +1,5 @@
 ---
-erzeugt: 666f08c1f524
+erzeugt: 4fb22aa690a2
 art: modul
 tags: [modul]
 ---
@@ -299,11 +299,9 @@ def beschreibung(self) -> str
 
 ## Gebraucht von
 
-- [[opencivil.analytisch.werk]]
 - [[opencivil.bericht.gliederung]]
 - [[opencivil.bericht.zusammenfassung]]
 - [[opencivil.boeschung.nachweis]]
-- [[opencivil.boeschung.werk]]
 - [[opencivil.core.berechnung]]
 - [[opencivil.core.formelbaum]]
 - [[opencivil.core.kurzform]]
@@ -313,7 +311,6 @@ def beschreibung(self) -> str
 - [[opencivil.core.rechenobjekt]]
 - [[opencivil.core.rechenwerk]]
 - [[opencivil.core.vorgaben]]
-- [[opencivil.decke.werk]]
 - [[opencivil.durchstanzen.flaeche]]
 - [[opencivil.durchstanzen.herleitung]]
 - [[opencivil.durchstanzen.kennwerte]]
@@ -328,9 +325,7 @@ def beschreibung(self) -> str
 - [[opencivil.erdbeben.kern]]
 - [[opencivil.erdbeben.standort]]
 - [[opencivil.erddruck.herleitung]]
-- [[opencivil.erddruck.werk]]
 - [[opencivil.ergebnis]]
-- [[opencivil.fachwerkmodell.werk]]
 - [[opencivil.fundament.bauteil]]
 - [[opencivil.fundament.durchstanzen]]
 - [[opencivil.fundament.gemeinsam]]
@@ -351,7 +346,6 @@ def beschreibung(self) -> str
 - [[opencivil.mauerwerk.nachweise]]
 - [[opencivil.mauerwerk.querlast]]
 - [[opencivil.mauerwerk.schub]]
-- [[opencivil.mauerwerk.werk]]
 - [[opencivil.nachweis.biegung_normalkraft]]
 - [[opencivil.nachweis.duktilitaet]]
 - [[opencivil.nachweis.fehlende_bewehrung]]

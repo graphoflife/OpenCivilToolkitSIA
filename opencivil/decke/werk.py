@@ -27,21 +27,19 @@ Befund mit Meldung und keine Ausnahme: der Rest des Projekts rechnet weiter.
 from __future__ import annotations
 
 from dataclasses import dataclass, replace
-from typing import Any, Callable, Dict, List, Mapping, Optional, Sequence, Union
+from typing import Any, Callable, List, Mapping, Optional, Sequence, Union
 
-from opencivil.core.berechnung import Ausfuehrung, Eingabebezug, Eingaben, Prozedur, Vorgabe
-from opencivil.core.einheiten import M_PRO_S2
+from opencivil.core.berechnung import Ausfuehrung, Eingabebezug, Eingaben, Prozedur
 from opencivil.core.protokoll import Abschnitt, Protokoll
-from opencivil.core.rechenobjekt import Rechenobjekt
+from opencivil.core.rechenobjekt import Bauteilprozedur, Rechenobjekt
 from opencivil.core.sprache import T
-from opencivil.core.wert import WertDef
 from opencivil.decke import herleitung, rechnung
 from opencivil.decke.fem import herleitung as fem_herleitung
 from opencivil.decke.fem import rechnung as fem_rechnung
 from opencivil.decke.fem.rechnung import Femergebnis
 from opencivil.decke.modell import Decke, Verfahren
 from opencivil.decke.rechnung import Ergebnis
-from opencivil.material.basis import ERDBESCHLEUNIGUNG, Baustoff
+from opencivil.material.basis import Baustoff, erdbeschleunigung
 from opencivil.stabwerk.rechnung import STABKENNWERTE
 from opencivil.stabwerk.system import Meldung
 
@@ -83,17 +81,6 @@ class Deckenbefund:
     """``None``, wenn eine Meldung der Beschreibung die Rechnung aufhielt."""
 
 
-class DeckenProzedur(Prozedur):
-    """Die ganze Decke, gerechnet und aufgeschrieben -- ihr Thema ist das ihres Verfahrens."""
-
-    def __init__(self, system: "Deckensystem", **kwargs) -> None:
-        super().__init__(**kwargs)
-        self.system = system
-
-    def rechne(self, e: Eingaben, p: Protokoll) -> Ausfuehrung:
-        return self.system.rechnen_und_schreiben(e, p)
-
-
 class Deckensystem(Rechenobjekt):
     """Eine Decke, fertig fuer das Rechenwerk."""
 
@@ -106,15 +93,11 @@ class Deckensystem(Rechenobjekt):
         Namen) ihr Beton. Einer Platte ohne Beton fehlt er hier -- warum,
         steht in ``meldungen``.
         """
-        self.name = name
-        self.kennung = kennung
-        self.id = praefix
+        super().__init__(name, kennung, praefix)
         self.decke = decke
         self.betone = dict(betone)
         self.meldungen = list(meldungen)
         self.art = VERFAHREN[decke.verfahren]
-        self.definitionen: Dict[str, WertDef] = {}
-        self.berechnungen = []
         self._aufbauen()
 
     def abschnitt(self) -> Abschnitt:
@@ -134,22 +117,16 @@ class Deckensystem(Rechenobjekt):
             if self.art.querdehnung:
                 bezuege.append(Eingabebezug(f"nu_{i}", stoff.id_von("nu_c")))
         if bezuege:
-            g = WertDef(id=f"{self.id}.g", symbol="g", einheit=M_PRO_S2,
-                        beschreibung=T("Erdbeschleunigung"), stellen=0)
-            self.definitionen["g"] = g
-            self.berechnungen.append(Vorgabe(
-                id=g.id, ausgabe=g, groesse=ERDBESCHLEUNIGUNG, abschnitt=self.abschnitt(),
-                titel=T("Erdbeschleunigung für das Eigengewicht (nach Vorgabe des Benutzers)")))
+            g = self.anmelden("g", *erdbeschleunigung(self.id, self.abschnitt()))
             bezuege.append(Eingabebezug("g", g.id))
-        self.rechnung = DeckenProzedur(
-            self, id=f"{self.id}.rechnung", ausgaben=[], bezuege=bezuege,
+        self.rechnung = Bauteilprozedur(
+            self.rechnen_und_schreiben, id=f"{self.id}.rechnung", ausgaben=[], bezuege=bezuege,
             titel=self.art.titel, abschnitt=self.abschnitt())
-        """Die Prozedur, die die Decke rechnet -- ihr Befund ist der :class:`Deckenbefund`."""
+        """
+        Die Prozedur, die die Decke rechnet -- ihr Befund ist der
+        :class:`Deckenbefund`, ihr Thema das ihres Verfahrens.
+        """
         self.berechnungen.append(self.rechnung)
-
-    def ziele(self) -> List[str]:
-        """Was ein Lauf rechnen muss: die Decke."""
-        return [self.rechnung.id]
 
     # -- Rechnen ----------------------------------------------------------------
 

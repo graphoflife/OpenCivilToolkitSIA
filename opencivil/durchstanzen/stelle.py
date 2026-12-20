@@ -371,7 +371,5 @@ class Durchstanzstelle(Rechenobjekt):
         for gruppe in VORGABEN:
             for f in gruppe.fuer(self):
                 if f.kurz in gelesen:
-                    d, vorgabe = f.vorgabe(self.id, self.abschnitt, gruppe.titel,
-                                           getattr(self, f.kurz))
-                    self.definitionen[f.kurz] = d
-                    self.berechnungen.append(vorgabe)
+                    self.anmelden(f.kurz, *f.vorgabe(self.id, self.abschnitt, gruppe.titel,
+                                                     getattr(self, f.kurz)))

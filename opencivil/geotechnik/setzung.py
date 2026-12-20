@@ -292,13 +292,10 @@ class Setzungsfundament(Rechenobjekt):
             for f in AUS_DEM_BODEN:
                 feld = f.nummeriert(i)
                 wert = Bodenwert(feld, self.id, self.abschnitt, kasten, schicht.boden, f.kurz)
-                self.definitionen[feld.kurz] = wert.ausgabe
-                self.berechnungen.append(wert)
+                self.anmelden(feld.kurz, wert.ausgabe, wert)
 
     def _vorgabe(self, f: Feld, gruppe: str, groesse: Groesse) -> None:
-        d, vorgabe = f.vorgabe(self.id, self.abschnitt, gruppe, groesse)
-        self.definitionen[f.kurz] = d
-        self.berechnungen.append(vorgabe)
+        self.anmelden(f.kurz, *f.vorgabe(self.id, self.abschnitt, gruppe, groesse))
 
 
 # ===========================================================================

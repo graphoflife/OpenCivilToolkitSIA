@@ -323,9 +323,7 @@ class Gebaeude(Rechenobjekt):
         return Abschnitt(T("Erdbeben: {name}", name=self.name), self.id, thema=T("Erdbeben"))
 
     def _vorgabe(self, f: Feld, gruppe: str, groesse: Groesse) -> None:
-        d, vorgabe = f.vorgabe(self.id, self.abschnitt, gruppe, groesse)
-        self.definitionen[f.kurz] = d
-        self.berechnungen.append(vorgabe)
+        self.anmelden(f.kurz, *f.vorgabe(self.id, self.abschnitt, gruppe, groesse))
 
 
 # ===========================================================================

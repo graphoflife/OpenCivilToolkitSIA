@@ -1,5 +1,5 @@
 ---
-erzeugt: 785425d468f0
+erzeugt: 3e014cc7304c
 art: modul
 tags: [modul]
 ---
@@ -20,6 +20,12 @@ Bis 2026-11-10 schrieben sieben Klassen beides von Hand. Zwei nannten bei
 einem unbekannten Kurznamen die bekannten, die uebrigen warfen einen
 blanken `KeyError` mit dem Kurznamen allein.
 
+Ein Bauteil, das sich in einem Stück rechnet und aufschreibt, meldet dazu
+eine [[opencivil.core.rechenobjekt#Bauteilprozedur|Bauteilprozedur]] an; ohne Datenklasse legt
+`Rechenobjekt.__init__` Name, Kennung und ID an, [[opencivil.core.rechenobjekt#Rechenobjekt.anmelden|anmelden]]
+je Wert seine Definition und Berechnung. Bis 2026-12-20 schrieb das jede
+App selbst.
+
 ## Inhalt
 
 ### Rechenobjekt
@@ -36,6 +42,22 @@ Siehe Dateikopf. Wer erbt, hat `name`, `definitionen` und
 - `name: str`
 - `definitionen: Dict[str, 'WertDef']`
 - `berechnungen: List['Berechnung']`
+
+#### Rechenobjekt.anmelden
+
+```python
+def anmelden(self, kurz: str, definition: 'WertDef', berechnung: 'Berechnung') -> 'WertDef'
+```
+
+Ein Wert unter `kurz` und die Berechnung, die ihn liefert – seine Definition zurück.
+
+#### Rechenobjekt.ziele
+
+```python
+def ziele(self) -> List[str]
+```
+
+Was ein Lauf rechnen muss: die Prozedur des Bauteils, [[opencivil.core.rechenobjekt#Rechenobjekt|rechnung]].
 
 #### Rechenobjekt.id_von
 
@@ -64,10 +86,27 @@ Meldet erst die Baustoffe an, dann die eigenen Werte und Berechnungen.
 Einen Baustoff zweimal anzumelden ist wirkungslos – eine Platte weiss
 nicht, ob eine andere ihren Beton schon angemeldet hat.
 
+### Bauteilprozedur
+
+```python
+class Bauteilprozedur(Prozedur)
+```
+
+Die Prozedur eines Bauteils, das sich in einem Stück rechnet und
+aufschreibt: `rechnen(e, p)` gibt ihre Ausführung. Bis 2026-12-20
+schrieb jede App dafür eine eigene Klasse, sieben gleiche.
+
+#### Bauteilprozedur.rechne
+
+```python
+def rechne(self, e: Eingaben, p: Protokoll) -> Ausfuehrung
+```
+
 
 ## Braucht
 
 - [[opencivil.core.berechnung]]
+- [[opencivil.core.protokoll]]
 - [[opencivil.core.wert]]
 
 ## Gebraucht von

@@ -1,5 +1,5 @@
 ---
-erzeugt: cb195d126c1c
+erzeugt: 768731a2fc33
 art: modul
 tags: [modul]
 ---
@@ -67,20 +67,6 @@ Richtungen, die sie selbst wählt –, die Meldungen und das Ergebnis.
 - `meldungen: List[Meldung]` – Die der Beschreibung und die der Rechnung, in dieser Reihenfolge.
 - `ergebnis: Optional[Union[Ergebnis, Femergebnis]] = None` – `None`, wenn eine Meldung der Beschreibung die Rechnung aufhielt.
 
-### DeckenProzedur
-
-```python
-class DeckenProzedur(Prozedur)
-```
-
-Die ganze Decke, gerechnet und aufgeschrieben – ihr Thema ist das ihres Verfahrens.
-
-#### DeckenProzedur.rechne
-
-```python
-def rechne(self, e: Eingaben, p: Protokoll) -> Ausfuehrung
-```
-
 ### Deckensystem
 
 ```python
@@ -106,14 +92,6 @@ def baustoffe(self) -> List[Baustoff]
 
 Die Betone der Platten, jeder einmal.
 
-#### Deckensystem.ziele
-
-```python
-def ziele(self) -> List[str]
-```
-
-Was ein Lauf rechnen muss: die Decke.
-
 #### Deckensystem.rechnen_und_schreiben
 
 ```python
@@ -132,11 +110,9 @@ bleibt es bei ihr.
 ## Braucht
 
 - [[opencivil.core.berechnung]]
-- [[opencivil.core.einheiten]]
 - [[opencivil.core.protokoll]]
 - [[opencivil.core.rechenobjekt]]
 - [[opencivil.core.sprache]]
-- [[opencivil.core.wert]]
 - [[opencivil.decke.fem.herleitung]]
 - [[opencivil.decke.fem.rechnung]]
 - [[opencivil.decke.herleitung]]

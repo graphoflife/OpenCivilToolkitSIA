@@ -1,5 +1,5 @@
 ---
-erzeugt: d7d3fc7cfb77
+erzeugt: f4d69f6d17a5
 art: modul
 tags: [modul]
 ---
@@ -69,6 +69,16 @@ class Baustoffart(Wahl)
 - `FLUESSIGKEIT = ('fluessigkeit', T('Flüssigkeit'))`
 - `MAUERWERK = ('mauerwerk', T('Mauerwerk'))`
 - `BODEN = ('boden', T('Boden'))`
+
+### erdbeschleunigung
+
+```python
+def erdbeschleunigung(praefix: str, abschnitt: Abschnitt) -> Tuple[WertDef, Vorgabe]
+```
+
+g des Bauteils mit dem Namensraum `praefix`, als Vorgabe für sein
+Eigengewicht. Bis 2026-12-20 schrieben das Decke, Mauerwerk, Fundament
+und Balkensystem je selbst.
 
 ### KennwertVorlage
 

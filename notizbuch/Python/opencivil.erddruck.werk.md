@@ -1,5 +1,5 @@
 ---
-erzeugt: dba524437d16
+erzeugt: c9f87ee85fe0
 art: modul
 tags: [modul]
 ---
@@ -188,7 +188,6 @@ Der Befund einer Wand in einer Lösung – None, solange sie nicht gerechnet ist
 - [[opencivil.core.sprache]]
 - [[opencivil.core.vorgaben]]
 - [[opencivil.core.wahl]]
-- [[opencivil.core.wert]]
 - [[opencivil.erddruck.herleitung]]
 - [[opencivil.erddruck.wand]]
 - [[opencivil.geotechnik.boden]]

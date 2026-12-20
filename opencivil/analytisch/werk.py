@@ -20,17 +20,16 @@ rechnet weiter.
 from __future__ import annotations
 
 from dataclasses import dataclass, field, replace
-from typing import Dict, List, Sequence
+from typing import Dict, Sequence
 
 from opencivil.analytisch import herleitung
 from opencivil.analytisch.extremwerte import Extreme, extreme_des_falls
 from opencivil.analytisch.modell import System
 from opencivil.analytisch.rechnung import Ergebnis, rechnen
-from opencivil.core.berechnung import Ausfuehrung, Eingaben, Prozedur
+from opencivil.core.berechnung import Ausfuehrung
 from opencivil.core.protokoll import Abschnitt, Protokoll
-from opencivil.core.rechenobjekt import Rechenobjekt
+from opencivil.core.rechenobjekt import Bauteilprozedur, Rechenobjekt
 from opencivil.core.sprache import T
-from opencivil.core.wert import WertDef
 from opencivil.stabwerk.system import Meldung
 
 __all__ = ["AnalytischerBefund", "AnalytischesSystem", "THEMA"]
@@ -54,19 +53,6 @@ class AnalytischerBefund:
         return self._extreme[fall]
 
 
-class AnalytischeProzedur(Prozedur):
-    """Das ganze System, genau gerechnet und aufgeschrieben."""
-
-    THEMA = THEMA
-
-    def __init__(self, system: "AnalytischesSystem", **kwargs) -> None:
-        super().__init__(**kwargs)
-        self.system = system
-
-    def rechne(self, e: Eingaben, p: Protokoll) -> Ausfuehrung:
-        return self.system.rechnen_und_schreiben(p)
-
-
 class AnalytischesSystem(Rechenobjekt):
     """Ein analytisches Balkensystem, fertig fuer das Rechenwerk."""
 
@@ -75,24 +61,17 @@ class AnalytischesSystem(Rechenobjekt):
     def __init__(self, *, name: str, kennung: str, praefix: str, system: System,
                  meldungen: Sequence[Meldung]) -> None:
         """``meldungen`` sind die der Beschreibung: zwei Faelle gleichen Namens, eine Last ohne Lastfall."""
-        self.name = name
-        self.kennung = kennung
-        self.id = praefix
+        super().__init__(name, kennung, praefix)
         self.system = system
         self.meldungen = list(meldungen)
-        self.definitionen: Dict[str, WertDef] = {}
-        self.rechnung = AnalytischeProzedur(
-            self, id=f"{self.id}.rechnung", ausgaben=[], bezuege=[],
-            titel=T("Balkensystem analytisch"), abschnitt=self.abschnitt())
+        self.rechnung = Bauteilprozedur(
+            lambda e, p: self.rechnen_und_schreiben(p), id=f"{self.id}.rechnung", ausgaben=[],
+            bezuege=[], titel=T("Balkensystem analytisch"), abschnitt=self.abschnitt())
         """Die Prozedur, die das System rechnet -- ihr Befund ist der :class:`AnalytischerBefund`."""
-        self.berechnungen = [self.rechnung]
+        self.berechnungen.append(self.rechnung)
 
     def abschnitt(self) -> Abschnitt:
         return Abschnitt(T("Balkensystem analytisch: {name}", name=self.name), self.id, thema=THEMA)
-
-    def ziele(self) -> List[str]:
-        """Was ein Lauf rechnen muss: das System."""
-        return [self.rechnung.id]
 
     def rechnen_und_schreiben(self, p: Protokoll) -> Ausfuehrung:
         """

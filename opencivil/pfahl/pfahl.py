@@ -514,11 +514,8 @@ class Pfahl(Rechenobjekt):
                 d = vorgabe.ausgabe
             else:
                 d, vorgabe = f.vorgabe(self.id, self.abschnitt, kasten, quelle)
-            self.definitionen[f.kurz] = d
-            self.berechnungen.append(vorgabe)
-        d_w, gamma_w = raumlast(self.id, self.abschnitt, self.wasser)
-        self.definitionen["gamma_w"] = d_w
-        self.berechnungen.append(gamma_w)
+            self.anmelden(f.kurz, d, vorgabe)
+        self.anmelden("gamma_w", *raumlast(self.id, self.abschnitt, self.wasser))
 
     def kurznamen(self, *gruppen: str) -> List[str]:
         """
