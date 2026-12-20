@@ -64,20 +64,12 @@ THEMA = T("Erddruck")
 class Grundwasser(Wahl):
     """Ob hinter der Wand Grundwasser steht -- dann mit seinem Spiegel in der Tiefe t_w."""
 
-    OHNE = "ohne"
-    MIT = "mit"
-
-    @property
-    def beschriftung(self) -> str:
-        return {Grundwasser.OHNE: T("ohne", zusammenhang="wasser"),
-                Grundwasser.MIT: T("mit", zusammenhang="wasser")}[self]
-
-    @property
-    def erklaerung(self) -> str:
-        return {Grundwasser.OHNE: T("Hinter der Wand steht kein Grundwasser – oder tiefer als "
-                                    "ihr Fuss"),
-                Grundwasser.MIT: T("Ein Grundwasserspiegel hinter der Wand in der Tiefe t_w; "
-                                   "darunter steht das Wasser hydrostatisch")}[self]
+    OHNE = ("ohne", T("ohne", zusammenhang="wasser"),
+            T("Hinter der Wand steht kein Grundwasser – oder tiefer als "
+              "ihr Fuss"))
+    MIT = ("mit", T("mit", zusammenhang="wasser"),
+           T("Ein Grundwasserspiegel hinter der Wand in der Tiefe t_w; "
+             "darunter steht das Wasser hydrostatisch"))
 
 
 def _grundwasser(grundwasser: Grundwasser) -> Tuple[Feld, ...]:

@@ -1,5 +1,5 @@
 ---
-erzeugt: 0a6786f947fd
+erzeugt: 4edc0cb5db2c
 art: modul
 tags: [modul]
 ---
@@ -64,22 +64,8 @@ class Kombinationsart(Wahl)
 
 Wofür eine Lastkombination des Fundaments gilt.
 
-- `TRAGSICHERHEIT = 'tragsicherheit'`
-- `GEBRAUCH = 'gebrauch'`
-
-#### Kombinationsart.beschriftung
-
-```python
-@property
-def beschriftung(self) -> str
-```
-
-#### Kombinationsart.erklaerung
-
-```python
-@property
-def erklaerung(self) -> str
-```
+- `TRAGSICHERHEIT = ('tragsicherheit', beschriftung(T('Tragsicherheit')), T('Mit den Beme…`
+- `GEBRAUCH = ('gebrauch', beschriftung(T('Gebrauch')), T('Quasi-ständig: die Resul…`
 
 ### Lastkombination
 
@@ -121,17 +107,10 @@ class Lastfaktor(Wahl)
 
 Mit welchem Lastbeiwert das Gewicht an der Sohle steht.
 
-- `SUP = 'sup'`
-- `INF = 'inf'`
-- `KIPPEN = 'kippen'`
-- `GEBRAUCH = 'gebrauch'`
-
-#### Lastfaktor.beschriftung
-
-```python
-@property
-def beschriftung(self) -> str
-```
+- `SUP = ('sup', T('ungünstig, γ_G,sup'))`
+- `INF = ('inf', T('günstig, γ_G,inf'))`
+- `KIPPEN = ('kippen', T('Kippen, γ_G,inf nach Typ 1'))`
+- `GEBRAUCH = ('gebrauch', T('Gebrauch'))`
 
 #### Lastfaktor.an_der_sohle
 

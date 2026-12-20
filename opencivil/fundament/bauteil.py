@@ -82,21 +82,13 @@ STAHL = ("f_yd", "f_yk", "E_s")
 class Kombinationsart(Wahl):
     """Wofür eine Lastkombination des Fundaments gilt."""
 
-    TRAGSICHERHEIT = "tragsicherheit"
-    GEBRAUCH = "gebrauch"
-
-    @property
-    def beschriftung(self) -> str:
-        return beschriftung({Kombinationsart.TRAGSICHERHEIT: T("Tragsicherheit"),
-                             Kombinationsart.GEBRAUCH: T("Gebrauch")}[self])
-
-    @property
-    def erklaerung(self) -> str:
-        return {Kombinationsart.TRAGSICHERHEIT: T("Mit den Bemessungswerten der Lasten: Biegung, "
-                                                  "Querkraft, Durchstanzen, Kippen und die "
-                                                  "Kräfte für Grundbruch und Gleiten."),
-                Kombinationsart.GEBRAUCH: T("Quasi-ständig: die Resultierende im Kern und die "
-                                            "Pressung für die Setzung.")}[self]
+    TRAGSICHERHEIT = ("tragsicherheit", beschriftung(T("Tragsicherheit")),
+                      T("Mit den Bemessungswerten der Lasten: Biegung, "
+                        "Querkraft, Durchstanzen, Kippen und die "
+                        "Kräfte für Grundbruch und Gleiten."))
+    GEBRAUCH = ("gebrauch", beschriftung(T("Gebrauch")),
+                T("Quasi-ständig: die Resultierende im Kern und die "
+                  "Pressung für die Setzung."))
 
 
 @dataclass(frozen=True)
@@ -126,17 +118,10 @@ class Lastkombination:
 class Lastfaktor(Wahl):
     """Mit welchem Lastbeiwert das Gewicht an der Sohle steht."""
 
-    SUP = "sup"
-    INF = "inf"
-    KIPPEN = "kippen"
-    GEBRAUCH = "gebrauch"
-
-    @property
-    def beschriftung(self) -> str:
-        return {Lastfaktor.SUP: T("ungünstig, γ_G,sup"),
-                Lastfaktor.INF: T("günstig, γ_G,inf"),
-                Lastfaktor.KIPPEN: T("Kippen, γ_G,inf nach Typ 1"),
-                Lastfaktor.GEBRAUCH: T("Gebrauch")}[self]
+    SUP = "sup", T("ungünstig, γ_G,sup")
+    INF = "inf", T("günstig, γ_G,inf")
+    KIPPEN = "kippen", T("Kippen, γ_G,inf nach Typ 1")
+    GEBRAUCH = "gebrauch", T("Gebrauch")
 
     @property
     def an_der_sohle(self) -> str:

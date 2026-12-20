@@ -1,5 +1,5 @@
 ---
-erzeugt: 9e8c0d279eaf
+erzeugt: b0f01bf0e631
 art: modul
 tags: [modul]
 ---
@@ -121,23 +121,9 @@ class Lamellenverfahren(Wahl)
 
 Wie die Sicherheit eines Gleitkörpers gerechnet wird – siehe Dateikopf.
 
-- `BISHOP = 'bishop'`
-- `FELLENIUS = 'fellenius'`
-- `JANBU = 'janbu'`
-
-#### Lamellenverfahren.beschriftung
-
-```python
-@property
-def beschriftung(self) -> str
-```
-
-#### Lamellenverfahren.erklaerung
-
-```python
-@property
-def erklaerung(self) -> str
-```
+- `BISHOP = ('bishop', T('Bishop'), T('Vereinfacht nach Bishop: die Lamellen stüt…`
+- `FELLENIUS = ('fellenius', T('Fellenius'), T('Schwedische Methode: jede Lamelle fü…`
+- `JANBU = ('janbu', T('Janbu'), T('Vereinfacht nach Janbu: der Körper gleitet, …`
 
 #### Lamellenverfahren.anderes
 

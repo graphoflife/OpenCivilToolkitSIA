@@ -36,9 +36,10 @@ from opencivil.decke.geometrie import Punkt
 class Halt(Wahl):
     """In welchen Richtungen ein Lager die Scheibe hält."""
 
-    XY = "xy"
-    X = "x"
-    Y = "y"
+    XY = "xy", T("x und y"), T("Fest in x und in y – ein festes Lager.")
+    X = "x", T("nur x"), T("Fest nur in x – in y verschieblich.")
+    Y = ("y", T("nur y"), T("Fest nur in y – in x verschieblich, wie ein Rollenlager auf "
+                            "waagrechtem Grund."))
 
     @property
     def x(self) -> bool:
@@ -49,17 +50,6 @@ class Halt(Wahl):
     def y(self) -> bool:
         """Ob es senkrecht hält."""
         return self is not Halt.X
-
-    @property
-    def beschriftung(self) -> str:
-        return {Halt.XY: T("x und y"), Halt.X: T("nur x"), Halt.Y: T("nur y")}[self]
-
-    @property
-    def erklaerung(self) -> str:
-        return {Halt.XY: T("Fest in x und in y – ein festes Lager."),
-                Halt.X: T("Fest nur in x – in y verschieblich."),
-                Halt.Y: T("Fest nur in y – in x verschieblich, wie ein Rollenlager auf "
-                          "waagrechtem Grund.")}[self]
 
 
 @dataclass(frozen=True)

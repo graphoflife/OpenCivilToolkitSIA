@@ -1,5 +1,5 @@
 ---
-erzeugt: cb23a7d456f7
+erzeugt: 75e47b99f32a
 art: modul
 tags: [modul]
 ---
@@ -76,22 +76,8 @@ class Mauerung(Wahl)
 
 Wie die Wand über ihre Dicke gemauert ist – die Begriffe nach SIA 266:2015, 1.1.
 
-- `EINSTEIN = 'einstein'`
-- `VERBAND = 'verband'`
-
-#### Mauerung.beschriftung
-
-```python
-@property
-def beschriftung(self) -> str
-```
-
-#### Mauerung.erklaerung
-
-```python
-@property
-def erklaerung(self) -> str
-```
+- `EINSTEIN = ('einstein', T('Einsteinmauerwerk'), T('Die Wand ist so dick, wie ein…`
+- `VERBAND = ('verband', T('Verbandmauerwerk'), T('Über die Dicke liegen mehrere S…`
 
 ### Stossfugen
 
@@ -101,22 +87,8 @@ class Stossfugen(Wahl)
 
 Wie die Stossfugen vermauert sind – die Begriffe nach SIA 266:2015, 1.1.
 
-- `NICHT_VOLLFUGIG = 'nicht_vollfugig'`
-- `VOLLFUGIG = 'vollfugig'`
-
-#### Stossfugen.beschriftung
-
-```python
-@property
-def beschriftung(self) -> str
-```
-
-#### Stossfugen.erklaerung
-
-```python
-@property
-def erklaerung(self) -> str
-```
+- `NICHT_VOLLFUGIG = ('nicht_vollfugig', T('nicht vollfugig'), T('Die Stossfugen sind nich…`
+- `VOLLFUGIG = ('vollfugig', T('vollfugig'), T('Lager- und Stossfugen sind ganz mit …`
 
 ### Halterung
 
@@ -126,22 +98,8 @@ class Halterung(Wahl)
 
 Wie Kopf oder Fuss der Wand gehalten sind.
 
-- `GELENKIG = 'gelenkig'`
-- `EINGESPANNT = 'eingespannt'`
-
-#### Halterung.beschriftung
-
-```python
-@property
-def beschriftung(self) -> str
-```
-
-#### Halterung.erklaerung
-
-```python
-@property
-def erklaerung(self) -> str
-```
+- `GELENKIG = ('gelenkig', T('gelenkig'), T('Die Wand kann sich hier drehen, etwa u…`
+- `EINGESPANNT = ('eingespannt', T('eingespannt'), T('Die Wand kann sich hier nicht dr…`
 
 ### Seitenrand
 
@@ -151,22 +109,8 @@ class Seitenrand(Wahl)
 
 Wie ein senkrechter Rand der Wand gehalten ist – links oder rechts.
 
-- `FREI = 'frei'`
-- `GEHALTEN = 'gehalten'`
-
-#### Seitenrand.beschriftung
-
-```python
-@property
-def beschriftung(self) -> str
-```
-
-#### Seitenrand.erklaerung
-
-```python
-@property
-def erklaerung(self) -> str
-```
+- `FREI = ('frei', T('frei'), T('Der Rand endet frei.'))`
+- `GEHALTEN = ('gehalten', T('gehalten'), T('Eine Querwand oder ein Pfeiler hält de…`
 
 ### Sturzart
 
@@ -176,22 +120,8 @@ class Sturzart(Wahl)
 
 Was über einer Öffnung trägt.
 
-- `BETON = 'beton'`
-- `VORFABRIZIERT = 'vorfabriziert'`
-
-#### Sturzart.beschriftung
-
-```python
-@property
-def beschriftung(self) -> str
-```
-
-#### Sturzart.erklaerung
-
-```python
-@property
-def erklaerung(self) -> str
-```
+- `BETON = ('beton', T('Betonsturz'), T('Ein Sturz aus Stahlbeton, an Ort gegoss…`
+- `VORFABRIZIERT = ('vorfabriziert', T('vorfabriziert'), T('Ein vorfabrizierter Sturz, e…`
 
 ### Querlastart
 
@@ -201,22 +131,8 @@ class Querlastart(Wahl)
 
 Woher eine Querlast kommt.
 
-- `VON_HAND = 'von_hand'`
-- `ERDBEBEN = 'erdbeben'`
-
-#### Querlastart.beschriftung
-
-```python
-@property
-def beschriftung(self) -> str
-```
-
-#### Querlastart.erklaerung
-
-```python
-@property
-def erklaerung(self) -> str
-```
+- `VON_HAND = ('von_hand', T('von Hand'), T('Eine Last quer zur Wand, je m² Ansicht…`
+- `ERDBEBEN = ('erdbeben', T('Erdbeben'), T('Die Ersatzkraft des Erdbebens quer zur…`
 
 ### Verhaltensbeiwert
 
@@ -226,23 +142,9 @@ class Verhaltensbeiwert(Wahl)
 
 Mit welchem Verhaltensbeiwert q das Gebäude im Erdbeben rechnet – SIA 266:2015, 4.7.1.5.
 
-- `Q_15 = '1.5'`
-- `Q_20 = '2.0'`
-- `Q_25 = '2.5'`
-
-#### Verhaltensbeiwert.beschriftung
-
-```python
-@property
-def beschriftung(self) -> str
-```
-
-#### Verhaltensbeiwert.erklaerung
-
-```python
-@property
-def erklaerung(self) -> str
-```
+- `Q_15 = ('1.5', None, T('Im Allgemeinen.'))`
+- `Q_20 = ('2.0', None, T('Das Gebäude ist regelmässig nach SIA 261, und jede W…`
+- `Q_25 = ('2.5', None, T('Mauerwerk mit erhöhtem Verformungsvermögen, durch Ve…`
 
 ### Kombinationsart
 
@@ -254,22 +156,8 @@ Wofür eine Kombination der Wand gilt: die Tragsicherheit, mit den
 Bemessungswerten, oder den Gebrauch, quasi-ständig (SIA 266:2015,
 4.4.1.1 und 4.4.2.1; SIA 260:2013, 4.4.4.4, Gl. (22)).
 
-- `TRAGSICHERHEIT = 'tragsicherheit'`
-- `GEBRAUCH = 'gebrauch'`
-
-#### Kombinationsart.beschriftung
-
-```python
-@property
-def beschriftung(self) -> str
-```
-
-#### Kombinationsart.erklaerung
-
-```python
-@property
-def erklaerung(self) -> str
-```
+- `TRAGSICHERHEIT = ('tragsicherheit', T('Tragsicherheit'), T('Mit den Bemessungswerten d…`
+- `GEBRAUCH = ('gebrauch', T('Gebrauch'), T('Quasi-ständig, etwa g + 0.3 · q: Rissb…`
 
 ### Anforderung
 
@@ -280,8 +168,8 @@ class Anforderung(Wahl)
 Wie streng der Gebrauch der Wand begrenzt ist – die beiden Spalten der
 Tabelle 8 (SIA 266:2015, 4.2.2.2), mit ihren Richtwerten.
 
-- `NORMAL = 'normal'`
-- `HOCH = 'hoch'`
+- `NORMAL = ('normal', T('normal'))`
+- `HOCH = ('hoch', T('hoch'))`
 
 #### Anforderung.r
 
@@ -310,13 +198,6 @@ def epsilon(self) -> float
 
 Die grösste Randzugdehnung, ohne Einheit.
 
-#### Anforderung.beschriftung
-
-```python
-@property
-def beschriftung(self) -> str
-```
-
 #### Anforderung.erklaerung
 
 ```python
@@ -333,29 +214,15 @@ class Deckenauflager(Wahl)
 Wo die Wand steht und wie eine Decke auf ihr liegt – geregelt nur für
 Aussenwände (SIA 266:2015, 5.1.3.4).
 
-- `INNEN = 'innen'`
-- `GANZ = 'ganz'`
-- `TEILWEISE = 'teilweise'`
+- `INNEN = ('innen', T('Innenwand'), T('Die Wand steht im Gebäude – wie weit ein…`
+- `GANZ = ('ganz', T('aussen, ganz'), T('Eine Aussenwand: eine Decke liegt über…`
+- `TEILWEISE = ('teilweise', T('aussen, teilweise'), T('Eine Aussenwand: die Decke l…`
 
 #### Deckenauflager.aussen
 
 ```python
 @property
 def aussen(self) -> bool
-```
-
-#### Deckenauflager.beschriftung
-
-```python
-@property
-def beschriftung(self) -> str
-```
-
-#### Deckenauflager.erklaerung
-
-```python
-@property
-def erklaerung(self) -> str
 ```
 
 ### Feuerwiderstand
@@ -366,7 +233,7 @@ class Feuerwiderstand(Wahl)
 
 Wie lange die Wand einem Brand widerstehen muss – die Spalten der Tabelle 10.
 
-- `KEINER = 'keiner'`
+- `KEINER = ('keiner', T('keiner'))`
 - `MIN_30 = '30'`
 - `MIN_60 = '60'`
 - `MIN_90 = '90'`
@@ -383,13 +250,6 @@ def minuten(self) -> Optional[int]
 
 Die Dauer in Minuten – `None` ohne Anforderung.
 
-#### Feuerwiderstand.beschriftung
-
-```python
-@property
-def beschriftung(self) -> str
-```
-
 #### Feuerwiderstand.erklaerung
 
 ```python
@@ -405,22 +265,8 @@ class Raumabschluss(Wahl)
 
 Ob die Wand im Brand einen Raum abschliesst (SIA 266:2015, 4.6.1.3).
 
-- `NEIN = 'nein'`
-- `JA = 'ja'`
-
-#### Raumabschluss.beschriftung
-
-```python
-@property
-def beschriftung(self) -> str
-```
-
-#### Raumabschluss.erklaerung
-
-```python
-@property
-def erklaerung(self) -> str
-```
+- `NEIN = ('nein', T('nein'), T('Die Wand trennt keine Brandabschnitte: im Bran…`
+- `JA = ('ja', T('ja'), T('Die Wand trennt zwei Brandabschnitte: sie hält Fla…`
 
 ### Verputz
 
@@ -430,22 +276,8 @@ class Verputz(Wahl)
 
 Ob die Wand verputzt ist – für den Feuerwiderstand (SIA 266:2015, 4.6.2.4).
 
-- `OHNE = 'ohne'`
-- `BEIDSEITIG = 'beidseitig'`
-
-#### Verputz.beschriftung
-
-```python
-@property
-def beschriftung(self) -> str
-```
-
-#### Verputz.erklaerung
-
-```python
-@property
-def erklaerung(self) -> str
-```
+- `OHNE = ('ohne', T('ohne', zusammenhang='verputz'), T('Die Wand ist nicht ver…`
+- `BEIDSEITIG = ('beidseitig', T('beidseitig'), T('Auf beiden Seiten mindestens 10 mm…`
 
 ### Rechteck
 

@@ -79,29 +79,15 @@ def mit_index(symbol: str, index: str) -> str:
 
 
 class Baustoffart(Wahl):
-    BETON = "beton"
-    BETONSTAHL = "betonstahl"
-    BAUSTAHL = "baustahl"
-    SPANNSTAHL = "spannstahl"
-    HOLZ = "holz"
-    PROFILBLECH = "profilblech"
-    FLUESSIGKEIT = "fluessigkeit"
-    MAUERWERK = "mauerwerk"
-    BODEN = "boden"
-
-    @property
-    def beschriftung(self) -> str:
-        return {
-            Baustoffart.BETON: T("Beton"),
-            Baustoffart.BETONSTAHL: T("Betonstahl"),
-            Baustoffart.BAUSTAHL: T("Baustahl"),
-            Baustoffart.SPANNSTAHL: T("Spannstahl"),
-            Baustoffart.HOLZ: T("Holz"),
-            Baustoffart.PROFILBLECH: T("Profilblechstahl"),
-            Baustoffart.FLUESSIGKEIT: T("Flüssigkeit"),
-            Baustoffart.MAUERWERK: T("Mauerwerk"),
-            Baustoffart.BODEN: T("Boden"),
-        }[self]
+    BETON = "beton", T("Beton")
+    BETONSTAHL = "betonstahl", T("Betonstahl")
+    BAUSTAHL = "baustahl", T("Baustahl")
+    SPANNSTAHL = "spannstahl", T("Spannstahl")
+    HOLZ = "holz", T("Holz")
+    PROFILBLECH = "profilblech", T("Profilblechstahl")
+    FLUESSIGKEIT = "fluessigkeit", T("Flüssigkeit")
+    MAUERWERK = "mauerwerk", T("Mauerwerk")
+    BODEN = "boden", T("Boden")
 
 
 #: Die Erdbeschleunigung, die aus einer Dichte ein Gewicht macht -- 10 m/s²

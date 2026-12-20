@@ -1,5 +1,5 @@
 ---
-erzeugt: 4d1977d3ca3b
+erzeugt: 569115d3966d
 art: modul
 tags: [modul]
 ---
@@ -29,7 +29,10 @@ Wie die Oberfläche die Stellungen ihres Schalters bekommt, sagt
 class Wahl(StrEnum)
 ```
 
-Eine Wahl: das Mitglied ist sein Text.
+Eine Wahl: das Mitglied ist sein Text. Dahinter dürfen das Wort auf dem
+Knopf und die Erklärung stehen, `MIT = "mit", T("mit"), T("Dazu …")`;
+`None` als Wort heisst: der Text selbst. Bis 2026-12-20 stand beides
+je Wahl in einer eigenen Tabelle, `{Wahl.MIT: …}[self]`.
 
 #### Wahl.beschriftung
 

@@ -118,15 +118,11 @@ REFERENZ_62 = "SIA 263:2013, 5.3.9, (62), (63); 4.2.3.2, Figur 3"
 class Knickkurve(Wahl):
     """Die Knickspannungskurve einer Achse: die des Profils nach Figur 7 oder eine gewaehlte."""
 
-    PROFIL = "profil"
+    PROFIL = "profil", T("aus dem Profil")
     A = "a"
     B = "b"
     C = "c"
     D = "d"
-
-    @property
-    def beschriftung(self) -> str:
-        return T("aus dem Profil") if self is Knickkurve.PROFIL else self.value
 
     @property
     def erklaerung(self) -> str:

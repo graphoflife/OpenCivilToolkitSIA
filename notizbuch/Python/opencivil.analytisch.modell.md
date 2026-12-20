@@ -1,5 +1,5 @@
 ---
-erzeugt: 925c31079661
+erzeugt: ce888359bdd1
 art: modul
 tags: [modul]
 ---
@@ -193,16 +193,9 @@ class Steifigkeitsbezug(Wahl)
 
 Worin die Steifigkeiten stehen: allgemein, oder alle in EI oder in EA.
 
-- `ALLGEMEIN = 'allgemein'`
+- `ALLGEMEIN = ('allgemein', T('allgemein'))`
 - `EI = 'EI'`
 - `EA = 'EA'`
-
-#### Steifigkeitsbezug.beschriftung
-
-```python
-@property
-def beschriftung(self) -> str
-```
 
 ### Lastbezug
 
@@ -212,17 +205,10 @@ class Lastbezug(Wahl)
 
 Worin die Lasten stehen: allgemein, oder alle in q, in F oder in M.
 
-- `ALLGEMEIN = 'allgemein'`
+- `ALLGEMEIN = ('allgemein', T('allgemein'))`
 - `Q = 'q'`
 - `F = 'F'`
 - `M = 'M'`
-
-#### Lastbezug.beschriftung
-
-```python
-@property
-def beschriftung(self) -> str
-```
 
 ### Vereinfachung
 

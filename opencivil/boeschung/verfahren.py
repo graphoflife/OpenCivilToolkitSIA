@@ -128,27 +128,17 @@ NULL = 1e-9
 class Lamellenverfahren(Wahl):
     """Wie die Sicherheit eines Gleitkörpers gerechnet wird -- siehe Dateikopf."""
 
-    BISHOP = "bishop"
-    FELLENIUS = "fellenius"
-    JANBU = "janbu"
-
-    @property
-    def beschriftung(self) -> str:
-        return {Lamellenverfahren.BISHOP: T("Bishop"), Lamellenverfahren.FELLENIUS: T("Fellenius"),
-                Lamellenverfahren.JANBU: T("Janbu")}[self]
-
-    @property
-    def erklaerung(self) -> str:
-        return {
-            Lamellenverfahren.BISHOP: T("Vereinfacht nach Bishop: die Lamellen stützen einander "
-                                        "waagrecht – meist genauer, F etwas grösser"),
-            Lamellenverfahren.FELLENIUS: T("Schwedische Methode: jede Lamelle für sich, ohne "
-                                           "Kräfte zwischen ihnen – einfacher, F meist etwas "
-                                           "kleiner"),
-            Lamellenverfahren.JANBU: T("Vereinfacht nach Janbu: der Körper gleitet, ohne zu "
-                                       "drehen, die Lamellen stützen einander waagrecht – für "
-                                       "Gleitpolygone"),
-        }[self]
+    BISHOP = ("bishop", T("Bishop"),
+              T("Vereinfacht nach Bishop: die Lamellen stützen einander "
+                "waagrecht – meist genauer, F etwas grösser"))
+    FELLENIUS = ("fellenius", T("Fellenius"),
+                 T("Schwedische Methode: jede Lamelle für sich, ohne "
+                   "Kräfte zwischen ihnen – einfacher, F meist etwas "
+                   "kleiner"))
+    JANBU = ("janbu", T("Janbu"),
+             T("Vereinfacht nach Janbu: der Körper gleitet, ohne zu "
+               "drehen, die Lamellen stützen einander waagrecht – für "
+               "Gleitpolygone"))
 
     @property
     def anderes(self) -> "Lamellenverfahren":

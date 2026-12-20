@@ -106,14 +106,8 @@ class Steifigkeit(Wahl):
     gerechnet wird (Kap. 8.10).
     """
 
-    STARR = "starr"
-    SCHLAFF = "schlaff"
-
-    @property
-    def beschriftung(self) -> str:
-        """Wie sie an der Maske heisst."""
-        return {Steifigkeit.STARR: T("starr – Punkt K"),
-                Steifigkeit.SCHLAFF: T("schlaff – Mitte")}[self]
+    STARR = "starr", T("starr – Punkt K")
+    SCHLAFF = "schlaff", T("schlaff – Mitte")
 
     @property
     def punkt(self) -> str:

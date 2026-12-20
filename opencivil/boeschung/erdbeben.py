@@ -70,51 +70,30 @@ REFERENZ_PSI_2 = "SIA 260:2013, 4.4.3.5, Gl. (17); Anhang A, Tabelle 2"
 class Erdbeben(Wahl):
     """Ob die Böschung auch im Erdbeben nachgewiesen wird."""
 
-    OHNE = "ohne"
-    MIT = "mit"
-
-    @property
-    def beschriftung(self) -> str:
-        return {Erdbeben.OHNE: T("ohne"), Erdbeben.MIT: T("mit")}[self]
-
-    @property
-    def erklaerung(self) -> str:
-        return {Erdbeben.OHNE: T("Nur das Gewicht, die Lasten und das Wasser"),
-                Erdbeben.MIT: T("Dazu die Bemessungssituation Erdbeben: jede Lamelle trägt waagrecht "
-                                "die Ersatzkraft nach SIA 267, Gl. (23), die veränderlichen Lasten "
-                                "zählen ψ_2-fach – das kleinere F zählt")}[self]
+    OHNE = "ohne", T("ohne"), T("Nur das Gewicht, die Lasten und das Wasser")
+    MIT = ("mit", T("mit"), T("Dazu die Bemessungssituation Erdbeben: jede Lamelle trägt waagrecht "
+                              "die Ersatzkraft nach SIA 267, Gl. (23), die veränderlichen Lasten "
+                              "zählen ψ_2-fach – das kleinere F zählt"))
 
 
 class Verhaltensbeiwert(Wahl):
     """Der Verhaltensbeiwert q_a nach Tabelle 2: je nachdem, wie weit sich Böschung oder Wand verschieben dürfen."""
 
-    Q_10 = "1.0"
-    Q_15 = "1.5"
-    Q_20 = "2.0"
+    Q_10 = ("1.0", None, T("Eine verankerte Wand, die sich weniger als 200 · a_gd/g · "
+                           "S mm verschieben darf, oder eine Wand, die auf Biegung "
+                           "trägt, abgestützt oder ein Widerlager ist"))
+    Q_15 = ("1.5", None, T("Eine Böschung oder freie Schwergewichtsmauer mit der "
+                           "kleineren Verschiebung der Tabelle 2, 200 · a_gd/g · S mm,"
+                           " oder eine verankerte Wand, die sich 200 bis 300 · a_gd/g "
+                           "· S mm verschieben darf"))
+    Q_20 = ("2.0", None, T("Eine Böschung oder freie Schwergewichtsmauer mit der "
+                           "grösseren Verschiebung der Tabelle 2, 300 · a_gd/g · S mm,"
+                           " oder eine verankerte Wand, die sich mindestens so weit "
+                           "verschieben darf"))
 
     @property
     def q_a(self) -> float:
         return float(self.value)
-
-    @property
-    def beschriftung(self) -> str:
-        return self.value
-
-    @property
-    def erklaerung(self) -> str:
-        return {
-            Verhaltensbeiwert.Q_10: T("Eine verankerte Wand, die sich weniger als 200 · a_gd/g · "
-                                      "S mm verschieben darf, oder eine Wand, die auf Biegung "
-                                      "trägt, abgestützt oder ein Widerlager ist"),
-            Verhaltensbeiwert.Q_15: T("Eine Böschung oder freie Schwergewichtsmauer mit der "
-                                      "kleineren Verschiebung der Tabelle 2, 200 · a_gd/g · S mm,"
-                                      " oder eine verankerte Wand, die sich 200 bis 300 · a_gd/g "
-                                      "· S mm verschieben darf"),
-            Verhaltensbeiwert.Q_20: T("Eine Böschung oder freie Schwergewichtsmauer mit der "
-                                      "grösseren Verschiebung der Tabelle 2, 300 · a_gd/g · S mm,"
-                                      " oder eine verankerte Wand, die sich mindestens so weit "
-                                      "verschieben darf"),
-        }[self]
 
 
 #: Was im Erdbeben für jede Böschung gilt, gezeichnet oder unendlich lang, in eigenen Worten.

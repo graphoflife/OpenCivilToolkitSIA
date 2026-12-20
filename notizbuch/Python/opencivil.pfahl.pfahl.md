@@ -1,5 +1,5 @@
 ---
-erzeugt: d67883b54d6b
+erzeugt: 4952bf0a0033
 art: modul
 tags: [modul]
 ---
@@ -61,22 +61,8 @@ class Pfahlart(Wahl)
 
 Was für ein Pfahl – daran hängen sein Querschnitt und was der Durchmesser meint.
 
-- `BOHRPFAHL = 'bohrpfahl'`
-- `MIKROPFAHL = 'mikropfahl'`
-
-#### Pfahlart.beschriftung
-
-```python
-@property
-def beschriftung(self) -> str
-```
-
-#### Pfahlart.erklaerung
-
-```python
-@property
-def erklaerung(self) -> str
-```
+- `BOHRPFAHL = ('bohrpfahl', T('Bohrpfahl'), T('Bohrpfahl aus Stahlbeton, längs bewe…`
+- `MIKROPFAHL = ('mikropfahl', T('Mikropfahl'), T('Mikropfahl: ein Tragglied aus Stah…`
 
 ### Grundlage
 
@@ -89,24 +75,10 @@ darum, wie gross der Umrechnungsfaktor η_a höchstens ist
 (SIA 267:2013, 9.5.2.2.5). Aus einer Berechnung oder aus Erfahrung kommt
 R_a,k aus den Schichten, aus einem Versuch wird er eingegeben.
 
-- `BERECHNUNG = 'berechnung'`
-- `ERFAHRUNG = 'erfahrung'`
-- `DYNAMISCH = 'dynamisch'`
-- `STATISCH = 'statisch'`
-
-#### Grundlage.beschriftung
-
-```python
-@property
-def beschriftung(self) -> str
-```
-
-#### Grundlage.erklaerung
-
-```python
-@property
-def erklaerung(self) -> str
-```
+- `BERECHNUNG = ('berechnung', T('Berechnung'), T('R_a,k aus den Schichten gerechnet'…`
+- `ERFAHRUNG = ('erfahrung', T('vergleichbare Erfahrung'), T('R_a,k aus den Schichte…`
+- `DYNAMISCH = ('dynamisch', T('dynamischer Versuch'), T('R_a,k eingegeben: der klei…`
+- `STATISCH = ('statisch', T('statischer Versuch'), T('R_a,k eingegeben: der kleins…`
 
 #### Grundlage.eta_grenze
 
@@ -146,15 +118,8 @@ Grundlage, dann ist er ihr Grenzwert, oder von Hand, höchstens dieser
 Grenzwert ([[opencivil.pfahl.pfahl#Konstanten|GRENZWERT_GILT]]). Bis 2026-11-27 war η_a immer eine
 Zahl von Hand, Vorgabe 0.7 – auch nach einem statischen Versuch.
 
-- `GRUNDLAGE = 'grundlage'`
-- `HAND = 'hand'`
-
-#### Umrechnung.beschriftung
-
-```python
-@property
-def beschriftung(self) -> str
-```
+- `GRUNDLAGE = ('grundlage', T('aus der Grundlage'))`
+- `HAND = ('hand', T('von Hand'))`
 
 #### Umrechnung.erklaerung
 
@@ -171,23 +136,9 @@ class Spitze(Wahl)
 
 Ob und wie der Fuss trägt.
 
-- `RECHNEN = 'rechnen'`
-- `EINGEBEN = 'eingeben'`
-- `KEINE = 'keine'`
-
-#### Spitze.beschriftung
-
-```python
-@property
-def beschriftung(self) -> str
-```
-
-#### Spitze.erklaerung
-
-```python
-@property
-def erklaerung(self) -> str
-```
+- `RECHNEN = ('rechnen', T('gerechnet'), T('q_b,k aus der Schicht am Fuss (Kap. 12…`
+- `EINGEBEN = ('eingeben', T('eingegeben'), T('q_b,k eingegeben, etwa aus dem geote…`
+- `KEINE = ('keine', T('trägt nicht'), T('Der Fuss trägt nicht, nur der Mantel'))`
 
 ### Tragglied
 
@@ -197,22 +148,8 @@ class Tragglied(Wahl)
 
 Was im Mikropfahl trägt: ein Stahlrohr oder ein Vollstab.
 
-- `ROHR = 'rohr'`
-- `STAB = 'stab'`
-
-#### Tragglied.beschriftung
-
-```python
-@property
-def beschriftung(self) -> str
-```
-
-#### Tragglied.erklaerung
-
-```python
-@property
-def erklaerung(self) -> str
-```
+- `ROHR = ('rohr', T('Rohr'), T('Ein Stahlrohr; der Mörtel darin zählt nicht'))`
+- `STAB = ('stab', T('Vollstab'), T('Ein voller Stab aus Stahl'))`
 
 ### Kopf
 
@@ -222,22 +159,8 @@ class Kopf(Wahl)
 
 Wie der Pfahlkopf gehalten ist – daran hängt, was eine Querkraft mit ihm macht.
 
-- `FREI = 'frei'`
-- `EINGESPANNT = 'eingespannt'`
-
-#### Kopf.beschriftung
-
-```python
-@property
-def beschriftung(self) -> str
-```
-
-#### Kopf.erklaerung
-
-```python
-@property
-def erklaerung(self) -> str
-```
+- `FREI = ('frei', T('frei drehbar'), T('Der Kopf dreht sich frei; ein Moment a…`
+- `EINGESPANNT = ('eingespannt', T('eingespannt'), T('Der Kopf dreht sich nicht, etwa …`
 
 ### quer_belastet
 

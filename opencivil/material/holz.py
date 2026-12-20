@@ -143,24 +143,15 @@ class Feuchteklasse(Wahl):
     Brettschichtholz derselbe.
     """
 
-    EINS = "1"
-    ZWEI = "2"
-    DREI = "3"
+    EINS = ("1", None, T("Vor Regen und Wetter geschützt, etwa in einem Innenraum – im "
+                         "Mittel höchstens 12 % Holzfeuchte."))
+    ZWEI = ("2", None, T("Nur zum Teil geschützt oder dem Wetter ausgesetzt, etwa unter "
+                         "einem offenen Dach – im Mittel 12 bis 20 %."))
+    DREI = "3", None, T("Nass: feucht oder im Wasser – im Mittel über 20 %.")
 
     @property
     def beschriftung(self) -> str:
         return T("Klasse {self.value}", self=self)
-
-    @property
-    def erklaerung(self) -> str:
-        """Wo das Holz so feucht ist, in eigenen Worten."""
-        return {
-            Feuchteklasse.EINS: T("Vor Regen und Wetter geschützt, etwa in einem Innenraum – im "
-                                  "Mittel höchstens 12 % Holzfeuchte."),
-            Feuchteklasse.ZWEI: T("Nur zum Teil geschützt oder dem Wetter ausgesetzt, etwa unter "
-                                  "einem offenen Dach – im Mittel 12 bis 20 %."),
-            Feuchteklasse.DREI: T("Nass: feucht oder im Wasser – im Mittel über 20 %."),
-        }[self]
 
     @property
     def eta_w(self) -> float:

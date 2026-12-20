@@ -1,5 +1,5 @@
 ---
-erzeugt: 6cc5217b966e
+erzeugt: dc54bd654e31
 art: modul
 tags: [modul]
 ---
@@ -279,22 +279,8 @@ Wie eine Böschung beschrieben ist: gezeichnet, im Schnitt mit allem, was
 dazugehört, oder als unendlich lange Böschung, ein Hang aus einer Neigung
 und einer Tiefe ([[opencivil.boeschung.unendlich|unendlich]]).
 
-- `BELIEBIG = 'beliebig'`
-- `UNENDLICH = 'unendlich'`
-
-#### Boeschungsart.beschriftung
-
-```python
-@property
-def beschriftung(self) -> str
-```
-
-#### Boeschungsart.erklaerung
-
-```python
-@property
-def erklaerung(self) -> str
-```
+- `BELIEBIG = ('beliebig', T('beliebig'), T('Im Schnitt gezeichnet: Schichten, Wass…`
+- `UNENDLICH = ('unendlich', T('unendlich lang'), T('Ein Hang, der sich ohne Ende gl…`
 
 ### Lastart
 
@@ -304,22 +290,8 @@ class Lastart(Wahl)
 
 Wie lange eine Last auf dem Gelände liegt – und so, wie sie zählt.
 
-- `STAENDIG = 'staendig'`
-- `VERAENDERLICH = 'veraenderlich'`
-
-#### Lastart.beschriftung
-
-```python
-@property
-def beschriftung(self) -> str
-```
-
-#### Lastart.erklaerung
-
-```python
-@property
-def erklaerung(self) -> str
-```
+- `STAENDIG = ('staendig', T('ständig'), T('Liegt immer, etwa eine Aufschüttung: zä…`
+- `VERAENDERLICH = ('veraenderlich', T('veränderlich'), T('Liegt nicht immer, etwa Verke…`
 
 ### Last
 
@@ -359,22 +331,8 @@ class Wandwiderstand(Wahl)
 
 Woher der Widerstand einer Wand gegen einen Gleitkörper kommt.
 
-- `GERECHNET = 'gerechnet'`
-- `VON_HAND = 'von_hand'`
-
-#### Wandwiderstand.beschriftung
-
-```python
-@property
-def beschriftung(self) -> str
-```
-
-#### Wandwiderstand.erklaerung
-
-```python
-@property
-def erklaerung(self) -> str
-```
+- `GERECHNET = ('gerechnet', T('gerechnet'), T('Als Dübel unter der Gleitfläche, wie…`
+- `VON_HAND = ('von_hand', T('von Hand'), T('Was sie einem Gleitkörper entgegenhält…`
 
 ### Wand
 

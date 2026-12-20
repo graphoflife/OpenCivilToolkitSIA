@@ -94,7 +94,7 @@ RUNDEN = 60
 class Suchmodus(Wahl):
     """Was gesucht wird und wogegen."""
 
-    GRUND_OHNE = "grund_ohne"
+    GRUND_OHNE = "grund_ohne", T("Grundbew. ohne Kräfte")
     """
     Nur die Grundbewehrung, ohne Einwirkungen.
 
@@ -104,10 +104,10 @@ class Suchmodus(Wahl):
     Belastung braucht.
     """
 
-    GRUND_MIT = "grund_mit"
+    GRUND_MIT = "grund_mit", T("Grundbew. mit Kräften")
     """Nur die Grundbewehrung, aber gegen alle Nachweise."""
 
-    GRUND_OHNE_ZULAGE_MIT = "grund_ohne_zulage_mit"
+    GRUND_OHNE_ZULAGE_MIT = "grund_ohne_zulage_mit", T("Grundbew. ohne Kräfte, Zulage mit Kräften")
     """
     Zwei Schritte: erst die Grundbewehrung ohne Kraefte, dann die Zulage
     gegen alle Nachweise. So traegt die Grundbewehrung die Anforderungen der
@@ -117,15 +117,6 @@ class Suchmodus(Wahl):
     # Ob dazu die Plattendicke gesucht wird, ist keine vierte Art zu suchen,
     # sondern ein Schalter daneben (``automatik_dicke``). Als Modus trug es
     # einmal zwei Bedeutungen, und zwei Eigenschaften trennten sie wieder.
-
-    @property
-    def beschriftung(self) -> str:
-        return {
-            Suchmodus.GRUND_OHNE: T("Grundbew. ohne Kräfte"),
-            Suchmodus.GRUND_MIT: T("Grundbew. mit Kräften"),
-            Suchmodus.GRUND_OHNE_ZULAGE_MIT:
-                T("Grundbew. ohne Kräfte, Zulage mit Kräften"),
-        }[self]
 
 
 def teilungen_der_suche(teilungen: Sequence[float]) -> List[float]:

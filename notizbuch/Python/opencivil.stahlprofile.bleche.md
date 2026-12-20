@@ -1,5 +1,5 @@
 ---
-erzeugt: 5d363f684bc9
+erzeugt: 18500c5cf39e
 art: modul
 tags: [modul]
 ---
@@ -65,16 +65,9 @@ class Halterung(Wahl)
 
 Wie ein Blech gehalten ist – danach waehlt die Norm ihre Tabelle.
 
-- `BEIDSEITIG = 'beidseitig'`
-- `EINSEITIG = 'einseitig'`
-- `ROHR = T('Rundrohr')`
-
-#### Halterung.beschriftung
-
-```python
-@property
-def beschriftung(self) -> str
-```
+- `BEIDSEITIG = ('beidseitig', T('beidseitig'))`
+- `EINSEITIG = ('einseitig', T('einseitig'))`
+- `ROHR = (T('Rundrohr'), T('Rundrohr'))`
 
 #### Halterung.tabelle
 

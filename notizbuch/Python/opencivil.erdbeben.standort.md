@@ -1,5 +1,5 @@
 ---
-erzeugt: 2765f4e07cdc
+erzeugt: df6ff1104d7f
 art: modul
 tags: [modul]
 ---
@@ -85,11 +85,11 @@ class Baugrundklasse(Wahl)
 Die Klasse des Baugrunds (16.2.2, Tabelle 24). Klasse F gibt es hier
 nicht: dort braucht es eine spektrale Standortstudie (16.2.2.2).
 
-- `A = 'A'`
-- `B = 'B'`
-- `C = 'C'`
-- `D = 'D'`
-- `E = 'E'`
+- `A = ('A', None, T('Fels, darüber höchstens 5 m Lockergestein'))`
+- `B = ('B', None, T('sehr dichter Kies oder Sand, sehr steifer Ton – einige…`
+- `C = ('C', None, T('dichter bis mitteldichter Kies oder Sand, steifer Ton …`
+- `D = ('D', None, T('lockere bis mitteldichte oder weiche bis steife Ablage…`
+- `E = ('E', None, T('5 bis 20 m Lockergestein wie C oder D über steiferem G…`
 
 #### Baugrundklasse.werte
 
@@ -97,15 +97,6 @@ nicht: dort braucht es eine spektrale Standortstudie (16.2.2.2).
 @property
 def werte(self) -> Spektrumwerte
 ```
-
-#### Baugrundklasse.erklaerung
-
-```python
-@property
-def erklaerung(self) -> str
-```
-
-Der Baugrund der Klasse, kurz und in eigenen Worten – fuer den Titel des Schalters.
 
 ### Bauwerksklasse
 
@@ -115,9 +106,9 @@ class Bauwerksklasse(Wahl)
 
 Die Bauwerksklasse (16.3, Tabelle 25) – sie gibt den Bedeutungsbeiwert gamma_f.
 
-- `I = 'I'`
-- `II = 'II'`
-- `III = 'III'`
+- `I = ('I', None, T('Wohn-, Büro- und Gewerbebauten, Industrie, Parkhäuser …`
+- `II = ('II', None, T('grössere Gebäude, viele Personen, Schulen, Spitäler o…`
+- `III = ('III', None, T('lebenswichtige Infrastruktur: Akutspitäler, Feuerweh…`
 
 #### Bauwerksklasse.gamma_f
 
@@ -127,13 +118,6 @@ def gamma_f(self) -> float
 ```
 
 Der Bedeutungsbeiwert fuer die Tragsicherheit.
-
-#### Bauwerksklasse.erklaerung
-
-```python
-@property
-def erklaerung(self) -> str
-```
 
 ### Standort
 
@@ -178,7 +162,6 @@ schreibt, etwa je Querlast einer Wand.
 - `ZIFFER_BWK = f'{SIA}, 16.3, Tabelle 25'`
 - `_A_GD = {Erdbebenzone.Z1A: 0.6, Erdbebenzone.Z1B: 0.8, Erdbebenzone.Z2: 1.0, …`
 - `_SPEKTRUM = {Baugrundklasse.A: Spektrumwerte(1.0, 0.07, 0.25, 2.0), Baugrundklass…`
-- `_BAUGRUND = {Baugrundklasse.A: T('Fels, darüber höchstens 5 m Lockergestein'), Ba…`
 
 ## Braucht
 

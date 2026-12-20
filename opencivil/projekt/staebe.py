@@ -72,21 +72,11 @@ class Querschnittsart(Wahl):
     (:mod:`opencivil.stabwerk.stabquerschnitt`).
     """
 
-    VORLAGE = "vorlage"
-    PROFIL = "profil"
-    KENNWERTE = "kennwerte"
-    PLATTE = "platte"
-    ANALYSE = "analyse"
-
-    @property
-    def beschriftung(self) -> str:
-        return {
-            Querschnittsart.VORLAGE: T("nach Vorlage"),
-            Querschnittsart.PROFIL: T("ein Stahlprofil aus der Tabelle"),
-            Querschnittsart.KENNWERTE: T("Kennwerte von Hand"),
-            Querschnittsart.PLATTE: T("aus einer Platte"),
-            Querschnittsart.ANALYSE: T("aus einer Querschnittsanalyse"),
-        }[self]
+    VORLAGE = "vorlage", T("nach Vorlage")
+    PROFIL = "profil", T("ein Stahlprofil aus der Tabelle")
+    KENNWERTE = "kennwerte", T("Kennwerte von Hand")
+    PLATTE = "platte", T("aus einer Platte")
+    ANALYSE = "analyse", T("aus einer Querschnittsanalyse")
 
     @property
     def kurz(self) -> str:

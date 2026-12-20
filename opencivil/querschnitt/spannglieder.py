@@ -188,13 +188,15 @@ IM_QUERSCHNITT = T("Spannglied im Querschnitt")
 class Spannwirkung(Wahl):
     """Wie ein Spannglied im Widerstand zaehlt -- siehe Dateikopf."""
 
-    VORDEHNUNG = "vordehnung"
-    RESTFESTIGKEIT = "restfestigkeit"
-
-    @property
-    def beschriftung(self) -> str:
-        return {Spannwirkung.VORDEHNUNG: T("mit Vordehnung"),
-                Spannwirkung.RESTFESTIGKEIT: T("schlaff mit Restfestigkeit")}[self]
+    VORDEHNUNG = ("vordehnung", T("mit Vordehnung"),
+                  T("Die Vorspannung zählt zum Widerstand: das Glied trägt schon σ_p∞, bevor eine "
+                    "Last wirkt – die Lastfälle ohne Vorspannung eingeben ({REFERENZ_WIDERSTAND}).",
+                    REFERENZ_WIDERSTAND=REFERENZ_WIDERSTAND))
+    RESTFESTIGKEIT = (
+        "restfestigkeit", T("schlaff mit Restfestigkeit"),
+        T("Die Vorspannung steht schon als Einwirkung in den Lastfällen, samt dem, was "
+          "ihre Neigung zur Querkraft beiträgt: das Glied trägt nur noch, was über σ_p∞ "
+          "hinausgeht ({REFERENZ_EINWIRKUNG}).", REFERENZ_EINWIRKUNG=REFERENZ_EINWIRKUNG))
 
     @property
     def kurz(self) -> str:
@@ -207,29 +209,16 @@ class Spannwirkung(Wahl):
         """Ob die Neigung zaehlt -- nur mit Vordehnung, siehe Dateikopf."""
         return self is Spannwirkung.VORDEHNUNG
 
-    @property
-    def erklaerung(self) -> str:
-        return {
-            Spannwirkung.VORDEHNUNG:
-                T("Die Vorspannung zählt zum Widerstand: das Glied trägt schon σ_p∞, bevor eine "
-                  "Last wirkt – die Lastfälle ohne Vorspannung eingeben ({REFERENZ_WIDERSTAND}).",
-                  REFERENZ_WIDERSTAND=REFERENZ_WIDERSTAND),
-            Spannwirkung.RESTFESTIGKEIT:
-                T("Die Vorspannung steht schon als Einwirkung in den Lastfällen, samt dem, was "
-                  "ihre Neigung zur Querkraft beiträgt: das Glied trägt nur noch, was über σ_p∞ "
-                  "hinausgeht ({REFERENZ_EINWIRKUNG}).", REFERENZ_EINWIRKUNG=REFERENZ_EINWIRKUNG),
-        }[self]
-
 
 class Verbund(Wahl):
     """Ob das Glied mit dem Beton verbunden ist -- siehe Dateikopf."""
 
-    MIT = "mit"
-    OHNE = "ohne"
-
-    @property
-    def beschriftung(self) -> str:
-        return {Verbund.MIT: T("mit Verbund"), Verbund.OHNE: T("ohne Verbund")}[self]
+    MIT = ("mit", T("mit Verbund"),
+           T("Das Glied dehnt sich mit dem Beton an seiner Stelle ({referenz}).",
+             referenz=normstelle(REFERENZ_VORDEHNUNG)))
+    OHNE = ("ohne", T("ohne Verbund"),
+            T("Es wirkt die Kraft nach allen Verlusten, ohne Zuwachs ({referenz}).",
+              referenz=normstelle(REFERENZ_OHNE_VERBUND)))
 
     @property
     def kurz(self) -> str:
@@ -237,38 +226,17 @@ class Verbund(Wahl):
         return {Verbund.MIT: T("mit", zusammenhang="verbund"),
                 Verbund.OHNE: T("ohne", zusammenhang="verbund")}[self]
 
-    @property
-    def erklaerung(self) -> str:
-        return {
-            Verbund.MIT: T("Das Glied dehnt sich mit dem Beton an seiner Stelle ({referenz}).",
-                           referenz=normstelle(REFERENZ_VORDEHNUNG)),
-            Verbund.OHNE: T("Es wirkt die Kraft nach allen Verlusten, ohne Zuwachs ({referenz}).",
-                            referenz=normstelle(REFERENZ_OHNE_VERBUND)),
-        }[self]
-
 
 class Flaechenangabe(Wahl):
     """Woher die Flaeche eines Glieds kommt -- siehe Dateikopf."""
 
-    ERZEUGNIS = "erzeugnis"
-    FLAECHE = "flaeche"
-
-    @property
-    def beschriftung(self) -> str:
-        return {Flaechenangabe.ERZEUGNIS: T("Erzeugnis"),
-                Flaechenangabe.FLAECHE: T("Fläche A_p")}[self]
-
-    @property
-    def erklaerung(self) -> str:
-        return {
-            Flaechenangabe.ERZEUGNIS:
-                T("Drähte, Litzen oder Stäbe, die Tabelle 7 für die Sorte nennt, je mit ihrer "
-                  "Fläche aus der Tabelle, und wie viele davon ({TABELLE_7}).",
-                  TABELLE_7=normstelle(TABELLE_7)),
-            Flaechenangabe.FLAECHE:
-                T("Die Fläche A_p eingegeben, dazu nur die Art: von ihr hängt E_p ab (SIA "
-                  "262:2025, 3.3.2.4)."),
-        }[self]
+    ERZEUGNIS = ("erzeugnis", T("Erzeugnis"),
+                 T("Drähte, Litzen oder Stäbe, die Tabelle 7 für die Sorte nennt, je mit ihrer "
+                   "Fläche aus der Tabelle, und wie viele davon ({TABELLE_7}).",
+                   TABELLE_7=normstelle(TABELLE_7)))
+    FLAECHE = ("flaeche", T("Fläche A_p"),
+               T("Die Fläche A_p eingegeben, dazu nur die Art: von ihr hängt E_p ab (SIA "
+                 "262:2025, 3.3.2.4)."))
 
 
 # ===========================================================================

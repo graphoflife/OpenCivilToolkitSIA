@@ -1,5 +1,5 @@
 ---
-erzeugt: 72bc27e0ad38
+erzeugt: 66d892d989ec
 art: modul
 tags: [modul]
 ---
@@ -60,15 +60,8 @@ class Seite(Wahl)
 
 Auf welcher Seite der Platte die Stufe eines Bereichs liegt – siehe Dateikopf.
 
-- `STUETZE = 'stuetze'`
-- `GEGENSEITE = 'gegenseite'`
-
-#### Seite.beschriftung
-
-```python
-@property
-def beschriftung(self) -> str
-```
+- `STUETZE = ('stuetze', T('zur Stütze hin'))`
+- `GEGENSEITE = ('gegenseite', T('Gegenseite'))`
 
 #### Seite.figur
 

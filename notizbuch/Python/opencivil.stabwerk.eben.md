@@ -1,5 +1,5 @@
 ---
-erzeugt: dedaa3ec073b
+erzeugt: 3e4b1c0e3c69
 art: modul
 tags: [modul]
 ---
@@ -56,17 +56,10 @@ class Lastrichtung(Wahl)
 
 Wohin eine Kraftlast zeigt, wenn ihr Wert positiv ist.
 
-- `SENKRECHT = 'senkrecht'`
-- `WAAGRECHT = 'waagrecht'`
-- `QUER = 'quer'`
-- `LAENGS = 'laengs'`
-
-#### Lastrichtung.beschriftung
-
-```python
-@property
-def beschriftung(self) -> str
-```
+- `SENKRECHT = ('senkrecht', T('↓ senkrecht'))`
+- `WAAGRECHT = ('waagrecht', T('→ waagrecht'))`
+- `QUER = ('quer', T('quer zum Stab'))`
+- `LAENGS = ('laengs', T('längs zum Stab'))`
 
 #### Lastrichtung.stabachse
 

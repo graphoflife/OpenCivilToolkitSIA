@@ -172,26 +172,18 @@ Last = Union[Stablast, Knotenlast, Lagerverschiebung]
 class Steifigkeitsbezug(Wahl):
     """Worin die Steifigkeiten stehen: allgemein, oder alle in EI oder in EA."""
 
-    ALLGEMEIN = "allgemein"
+    ALLGEMEIN = "allgemein", T("allgemein")
     EI = "EI"
     EA = "EA"
-
-    @property
-    def beschriftung(self) -> str:
-        return T("allgemein") if self is Steifigkeitsbezug.ALLGEMEIN else self.value
 
 
 class Lastbezug(Wahl):
     """Worin die Lasten stehen: allgemein, oder alle in q, in F oder in M."""
 
-    ALLGEMEIN = "allgemein"
+    ALLGEMEIN = "allgemein", T("allgemein")
     Q = "q"
     F = "F"
     M = "M"
-
-    @property
-    def beschriftung(self) -> str:
-        return T("allgemein") if self is Lastbezug.ALLGEMEIN else self.value
 
 
 #: Je Art einer Last ihr Zeichen.

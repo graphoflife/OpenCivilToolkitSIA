@@ -1,5 +1,5 @@
 ---
-erzeugt: d12af6863a2a
+erzeugt: 041bcec83d4a
 art: modul
 tags: [modul]
 ---
@@ -62,9 +62,9 @@ class Feld(Wahl)
 
 Wo das Feld der Decke liegt – danach die Spannweite fuer den Laengsschub.
 
-- `EINFELD = 'einfeld'`
-- `ENDFELD = 'endfeld'`
-- `INNENFELD = 'innenfeld'`
+- `EINFELD = ('einfeld', T('Einfeld'), T('Einfeld auf zwei Auflagern: gerechnet wi…`
+- `ENDFELD = ('endfeld', T('Endfeld'), T('Endfeld einer durchlaufenden Decke: gere…`
+- `INNENFELD = ('innenfeld', T('Innenfeld'), T('Innenfeld einer durchlaufenden Decke…`
 
 #### Feld.faktor
 
@@ -75,20 +75,6 @@ def faktor(self) -> float
 
 Die Spannweite des gleichwertigen Einfelds, als Teil von `L` (5.4.3.5).
 
-#### Feld.beschriftung
-
-```python
-@property
-def beschriftung(self) -> str
-```
-
-#### Feld.erklaerung
-
-```python
-@property
-def erklaerung(self) -> str
-```
-
 ### Belastung
 
 ```python
@@ -97,15 +83,8 @@ class Belastung(Wahl)
 
 Wie die Last auf dem Feld steht – danach die Schublaenge `L_s`.
 
-- `GLEICHMAESSIG = 'gleichmaessig'`
-- `EINZELLASTEN = 'einzellasten'`
-
-#### Belastung.beschriftung
-
-```python
-@property
-def beschriftung(self) -> str
-```
+- `GLEICHMAESSIG = ('gleichmaessig', T('gleichmässig'), T('Gleichmässig über die ganze S…`
+- `EINZELLASTEN = ('einzellasten', T('zwei Einzellasten'), T('Zwei gleiche Einzellasten…`
 
 #### Belastung.mit_abstand
 
@@ -115,13 +94,6 @@ def mit_abstand(self) -> bool
 ```
 
 Ob die Schublaenge der Abstand `a` der Last ist – sonst kommt sie aus `L`.
-
-#### Belastung.erklaerung
-
-```python
-@property
-def erklaerung(self) -> str
-```
 
 ### Laengsschub
 

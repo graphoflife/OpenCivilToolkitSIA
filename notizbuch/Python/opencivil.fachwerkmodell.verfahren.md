@@ -1,5 +1,5 @@
 ---
-erzeugt: 377004cd2dac
+erzeugt: d031247c1bc4
 art: modul
 tags: [modul]
 ---
@@ -33,22 +33,8 @@ class Verfahren(Wahl)
 
 Wie ein Fachwerk gesucht wird – siehe Dateikopf.
 
-- `GROUND_STRUCTURE = 'ground_structure'`
-- `SIMP = 'simp'`
-
-#### Verfahren.beschriftung
-
-```python
-@property
-def beschriftung(self) -> str
-```
-
-#### Verfahren.erklaerung
-
-```python
-@property
-def erklaerung(self) -> str
-```
+- `GROUND_STRUCTURE = ('ground_structure', T('Ground Structure'), T('Knoten in einem Raster…`
+- `SIMP = ('simp', 'SIMP', T('Das Material verteilt sich zur steifsten Form – a…`
 
 ### _felder
 

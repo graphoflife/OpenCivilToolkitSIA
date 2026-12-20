@@ -59,14 +59,9 @@ TABELLE_7 = "SIA 262:2025, 3.3.2.2, Tabelle 7"
 class Erzeugnisart(Wahl):
     """Was Tabelle 7 unterscheidet: Draht, Litze oder Stab (glatt oder gerippt)."""
 
-    DRAHT = "draht"
-    LITZE = "litze"
-    STAB = "stab"
-
-    @property
-    def beschriftung(self) -> str:
-        return {Erzeugnisart.DRAHT: T("Draht"), Erzeugnisart.LITZE: T("Litze"),
-                Erzeugnisart.STAB: T("Stab")}[self]
+    DRAHT = "draht", T("Draht")
+    LITZE = "litze", T("Litze")
+    STAB = "stab", T("Stab")
 
     @property
     def mehrzahl(self) -> str:

@@ -1,5 +1,5 @@
 ---
-erzeugt: ae1570433509
+erzeugt: c2de100dc100
 art: modul
 tags: [modul]
 ---
@@ -68,16 +68,9 @@ einer Feder – an einer Linie heisst sie Bettung. Bis 2026-12-11 standen
 hier nur die Woerter, und die Oberflaeche fuehrte sie mit ihren
 Beschriftungen noch einmal.
 
-- `FREI = 'frei'`
-- `FEST = 'fest'`
-- `FEDER = 'feder'`
-
-#### Lagerhalt.beschriftung
-
-```python
-@property
-def beschriftung(self) -> str
-```
+- `FREI = ('frei', T('frei'))`
+- `FEST = ('fest', T('fest'))`
+- `FEDER = ('feder', T('Feder'))`
 
 #### Lagerhalt.an_linie
 
@@ -118,17 +111,10 @@ in Pfeilrichtung wie eine Kraft, und in rad, positiv im
 Gegenuhrzeigersinn wie ein Moment. Es wirkt, wo ein Lager in dieser
 Richtung haelt, fest oder mit einer Feder; sonst meldet es das System.
 
-- `KRAFT = 'kraft'`
-- `MOMENT = 'moment'`
-- `VERSCHIEBUNG = 'verschiebung'`
-- `VERDREHUNG = 'verdrehung'`
-
-#### Knotenlastart.beschriftung
-
-```python
-@property
-def beschriftung(self) -> str
-```
+- `KRAFT = ('kraft', T('Kraft'))`
+- `MOMENT = ('moment', T('Moment'))`
+- `VERSCHIEBUNG = ('verschiebung', T('Lagerverschiebung'))`
+- `VERDREHUNG = ('verdrehung', T('Lagerverdrehung'))`
 
 #### Knotenlastart.auf_stab
 
@@ -188,15 +174,8 @@ class Profilachse(Wahl)
 Um welche Achse ein Stahlprofil sich im Rahmen biegt: um `y`, die
 starke – der Steg liegt in der Ebene des Rahmens –, oder um `z`.
 
-- `Y = 'y'`
-- `Z = 'z'`
-
-#### Profilachse.beschriftung
-
-```python
-@property
-def beschriftung(self) -> str
-```
+- `Y = ('y', T('um y, die starke Achse'))`
+- `Z = ('z', T('um z, die schwache Achse'))`
 
 #### Profilachse.kurz
 

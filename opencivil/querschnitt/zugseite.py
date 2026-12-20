@@ -30,18 +30,13 @@ from opencivil.core.wahl import Wahl
 class Zugseite(Wahl):
     """Die Seite, die ein positives Moment zieht -- und die Richtung, die dazu gehoert."""
 
-    UNTEN = "unten"
-    OBEN = "oben"
-    LINKS = "links"
-    RECHTS = "rechts"
-
-    @property
-    def beschriftung(self) -> str:
-        # Je Seite ein ganzer Satz: «Zug {seite}» liesse sich nicht übersetzen.
-        # Eine Beschriftung: mitten in einem Titel beginnt sie ausser auf
-        # Deutsch klein, «…, traction en bas».
-        return beschriftung({Zugseite.UNTEN: T("Zug unten"), Zugseite.OBEN: T("Zug oben"),
-                             Zugseite.LINKS: T("Zug links"), Zugseite.RECHTS: T("Zug rechts")}[self])
+    # Je Seite ein ganzer Satz: «Zug {seite}» liesse sich nicht übersetzen.
+    # Eine Beschriftung: mitten in einem Titel beginnt sie ausser auf
+    # Deutsch klein, «…, traction en bas».
+    UNTEN = "unten", beschriftung(T("Zug unten"))
+    OBEN = "oben", beschriftung(T("Zug oben"))
+    LINKS = "links", beschriftung(T("Zug links"))
+    RECHTS = "rechts", beschriftung(T("Zug rechts"))
 
     @property
     def psi(self) -> float:

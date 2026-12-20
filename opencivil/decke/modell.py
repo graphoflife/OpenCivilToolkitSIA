@@ -46,44 +46,28 @@ NETZWEITE = 0.5
 class Verfahren(Wahl):
     """Wie die Decke gerechnet wird."""
 
-    STREIFEN = "streifen"
+    STREIFEN = ("streifen", T("Streifenmethode"),
+                T("Jede Last in Streifen zweier Richtungen, für die "
+                  "Tragsicherheit"))
     """Nach der Streifenmethode, für die Tragsicherheit -- :mod:`~opencivil.decke.rechnung`."""
 
-    FEM = "fem"
+    FEM = ("fem", "FEM", T("Die Platte linear elastisch und ungerissen, mit finiten "
+                           "Elementen – auch die Durchbiegung"))
     """Linear elastisch mit finiten Elementen -- :mod:`~opencivil.decke.fem`."""
-
-    @property
-    def beschriftung(self) -> str:
-        return {Verfahren.STREIFEN: T("Streifenmethode"), Verfahren.FEM: "FEM"}[self]
-
-    @property
-    def erklaerung(self) -> str:
-        return {Verfahren.STREIFEN: T("Jede Last in Streifen zweier Richtungen, für die "
-                                      "Tragsicherheit"),
-                Verfahren.FEM: T("Die Platte linear elastisch und ungerissen, mit finiten "
-                                 "Elementen – auch die Durchbiegung")}[self]
 
 
 class Aufteilung(Wahl):
     """Wie die Last ausserhalb der gezeichneten Zonen auf die beiden Richtungen geht."""
 
-    AUTOMATISCH = "automatisch"
+    AUTOMATISCH = ("automatisch", T("automatisch"),
+                   T("Je Stelle nach ihren Lagern: zum nahen Rand, sonst "
+                     "mehr in die kürzere Spannweite (Folie 31) – mit "
+                     "Bändern durch die Stützen und an offenen Rändern"))
     """Nach dem Muster der randnahen Lastabtragung -- siehe :mod:`~opencivil.decke.aufteilung`."""
 
-    FEST = "fest"
+    FEST = ("fest", T("fest"), T("Überall derselbe Anteil in Richtung 1 – ausser in den "
+                                 "Zonen"))
     """Überall derselbe Anteil in Richtung 1."""
-
-    @property
-    def beschriftung(self) -> str:
-        return {Aufteilung.AUTOMATISCH: T("automatisch"), Aufteilung.FEST: T("fest")}[self]
-
-    @property
-    def erklaerung(self) -> str:
-        return {Aufteilung.AUTOMATISCH: T("Je Stelle nach ihren Lagern: zum nahen Rand, sonst "
-                                          "mehr in die kürzere Spannweite (Folie 31) – mit "
-                                          "Bändern durch die Stützen und an offenen Rändern"),
-                Aufteilung.FEST: T("Überall derselbe Anteil in Richtung 1 – ausser in den "
-                                   "Zonen")}[self]
 
 
 @dataclass(frozen=True)

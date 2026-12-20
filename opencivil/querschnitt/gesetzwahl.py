@@ -91,12 +91,8 @@ class Werkstoffsatz(Wahl):
     Spannung-Dehnung-Analyse waehlt ihn je Analyse.
     """
 
-    BEMESSUNG = "bemessung"
-    CHARAKTERISTISCH = "charakteristisch"
-
-    @property
-    def beschriftung(self) -> str:
-        return T("Bemessungswerte") if self is Werkstoffsatz.BEMESSUNG else T("charakteristisch")
+    BEMESSUNG = "bemessung", T("Bemessungswerte")
+    CHARAKTERISTISCH = "charakteristisch", T("charakteristisch")
 
     @property
     def kurz(self) -> str:
@@ -167,13 +163,8 @@ class Holzrechnung(Wahl):
     nicht nachgeschlagen (:data:`~opencivil.material.holz.STAUCHBARKEIT`).
     """
 
-    LINEAR = "linear"
-    PLASTISCH = "plastisch"
-
-    @property
-    def beschriftung(self) -> str:
-        return {Holzrechnung.LINEAR: T("Linear bis zum Bruch"),
-                Holzrechnung.PLASTISCH: T("Auf Druck elastisch-plastisch")}[self]
+    LINEAR = "linear", T("Linear bis zum Bruch")
+    PLASTISCH = "plastisch", T("Auf Druck elastisch-plastisch")
 
     @property
     def kurz(self) -> str:
@@ -185,17 +176,9 @@ class Holzrechnung(Wahl):
 class Rechenart(Wahl):
     """Wie der Querschnitt gerechnet wird -- siehe Dateikopf."""
 
-    HANDRECHNUNG = "handrechnung"
-    BLOCK = "block"
-    PARABEL = "parabel"
-
-    @property
-    def beschriftung(self) -> str:
-        return {
-            Rechenart.HANDRECHNUNG: T("Handrechnung"),
-            Rechenart.BLOCK: T("{anteil}·x-Vereinfachung", anteil=BLOCKANTEIL),
-            Rechenart.PARABEL: T("Präzise ohne Vereinfachung"),
-        }[self]
+    HANDRECHNUNG = "handrechnung", T("Handrechnung")
+    BLOCK = "block", T("{anteil}·x-Vereinfachung", anteil=BLOCKANTEIL)
+    PARABEL = "parabel", T("Präzise ohne Vereinfachung")
 
     @property
     def kurz(self) -> str:

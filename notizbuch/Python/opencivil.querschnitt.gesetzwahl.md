@@ -1,5 +1,5 @@
 ---
-erzeugt: 9916b5b5141c
+erzeugt: d267abab4901
 art: modul
 tags: [modul]
 ---
@@ -91,15 +91,8 @@ Nutzer des Loesers nennt darum seinen Satz – der Knicknachweis
 `BEMESSUNG`, die Spannungsbegrenzung `CHARAKTERISTISCH`; die
 Spannung-Dehnung-Analyse waehlt ihn je Analyse.
 
-- `BEMESSUNG = 'bemessung'`
-- `CHARAKTERISTISCH = 'charakteristisch'`
-
-#### Werkstoffsatz.beschriftung
-
-```python
-@property
-def beschriftung(self) -> str
-```
+- `BEMESSUNG = ('bemessung', T('Bemessungswerte'))`
+- `CHARAKTERISTISCH = ('charakteristisch', T('charakteristisch'))`
 
 #### Werkstoffsatz.kurz
 
@@ -214,15 +207,8 @@ Spannung-Dehnung-Analysen (Benutzer, 2026-11-25): die Nachweise rechnen
 linear (4.1.2). Die Grenzstauchung des plastischen ist nach Vorgabe,
 nicht nachgeschlagen ([[opencivil.material.holz#Konstanten|STAUCHBARKEIT]]).
 
-- `LINEAR = 'linear'`
-- `PLASTISCH = 'plastisch'`
-
-#### Holzrechnung.beschriftung
-
-```python
-@property
-def beschriftung(self) -> str
-```
+- `LINEAR = ('linear', T('Linear bis zum Bruch'))`
+- `PLASTISCH = ('plastisch', T('Auf Druck elastisch-plastisch'))`
 
 #### Holzrechnung.kurz
 
@@ -241,16 +227,9 @@ class Rechenart(Wahl)
 
 Wie der Querschnitt gerechnet wird – siehe Dateikopf.
 
-- `HANDRECHNUNG = 'handrechnung'`
-- `BLOCK = 'block'`
-- `PARABEL = 'parabel'`
-
-#### Rechenart.beschriftung
-
-```python
-@property
-def beschriftung(self) -> str
-```
+- `HANDRECHNUNG = ('handrechnung', T('Handrechnung'))`
+- `BLOCK = ('block', T('{anteil}·x-Vereinfachung', anteil=BLOCKANTEIL))`
+- `PARABEL = ('parabel', T('Präzise ohne Vereinfachung'))`
 
 #### Rechenart.kurz
 

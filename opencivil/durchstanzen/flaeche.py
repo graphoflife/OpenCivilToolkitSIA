@@ -108,14 +108,9 @@ class Stuetzenform(Wahl):
     Leviat (DURA); der Name ist nicht aus der Norm.
     """
 
-    RECHTECK = "rechteck"
-    RUND = "rund"
-    OVAL = "oval"
-
-    @property
-    def beschriftung(self) -> str:
-        return {Stuetzenform.RECHTECK: T("Rechteckstütze"), Stuetzenform.RUND: T("Rundstütze"),
-                Stuetzenform.OVAL: T("Ovalstütze")}[self]
+    RECHTECK = "rechteck", T("Rechteckstütze")
+    RUND = "rund", T("Rundstütze")
+    OVAL = "oval", T("Ovalstütze")
 
     @property
     def masse(self) -> Tuple[str, ...]:
@@ -168,16 +163,11 @@ class Stuetzenform(Wahl):
 class Lage(Wahl):
     """Wo die gestützte Fläche in der Platte liegt -- :meth:`flaeche` macht daraus ihre Art."""
 
-    INNEN = "innen"
-    RAND = "rand"
-    ECKE = "ecke"
-    WANDENDE = "wandende"
-    WANDECKE = "wandecke"
-
-    @property
-    def beschriftung(self) -> str:
-        return {Lage.INNEN: T("Innenstütze"), Lage.RAND: T("Randstütze"), Lage.ECKE: T("Eckstütze"),
-                Lage.WANDENDE: T("Wandende"), Lage.WANDECKE: T("Wandecke")}[self]
+    INNEN = "innen", T("Innenstütze")
+    RAND = "rand", T("Randstütze")
+    ECKE = "ecke", T("Eckstütze")
+    WANDENDE = "wandende", T("Wandende")
+    WANDECKE = "wandecke", T("Wandecke")
 
     @property
     def mehrzahl(self) -> str:

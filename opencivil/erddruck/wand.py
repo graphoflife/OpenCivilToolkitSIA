@@ -110,24 +110,14 @@ _TOLERANZ = 1e-9
 class Erddruckart(Wahl):
     """Wie weit die Wand nachgibt -- und damit, welcher Erddruck auf sie wirkt (SIA 261:2020, Tabelle 1)."""
 
-    AKTIV = "aktiv"
-    ERHOEHT = "erhoeht"
-    RUHE = "ruhe"
-    PASSIV = "passiv"
-
-    @property
-    def beschriftung(self) -> str:
-        return {Erddruckart.AKTIV: T("aktiv"), Erddruckart.ERHOEHT: T("erhöht aktiv"),
-                Erddruckart.RUHE: T("in Ruhe"), Erddruckart.PASSIV: T("passiv")}[self]
-
-    @property
-    def erklaerung(self) -> str:
-        return {Erddruckart.AKTIV: T("Die Wand gibt nach, bis der Boden hinter ihr gleitet"),
-                Erddruckart.ERHOEHT: T("Die Wand gibt nur beschränkt nach: zwischen aktivem "
-                                       "Erddruck und Ruhedruck"),
-                Erddruckart.RUHE: T("Die Wand gibt nicht nach, der Boden bleibt in Ruhe"),
-                Erddruckart.PASSIV: T("Die Wand drückt in den Boden, bis er vor ihr gleitet: der "
-                                      "Erdwiderstand")}[self]
+    AKTIV = "aktiv", T("aktiv"), T("Die Wand gibt nach, bis der Boden hinter ihr gleitet")
+    ERHOEHT = ("erhoeht", T("erhöht aktiv"),
+               T("Die Wand gibt nur beschränkt nach: zwischen aktivem "
+                 "Erddruck und Ruhedruck"))
+    RUHE = "ruhe", T("in Ruhe"), T("Die Wand gibt nicht nach, der Boden bleibt in Ruhe")
+    PASSIV = ("passiv", T("passiv"),
+              T("Die Wand drückt in den Boden, bis er vor ihr gleitet: der "
+                "Erdwiderstand"))
 
     @property
     def mit_aktivem(self) -> bool:
@@ -143,42 +133,26 @@ class Erddruckart(Wahl):
 class Wandreibung(Wahl):
     """Ob die Wand Reibung aufnimmt (SIA 267:2013, 12.4.2.2)."""
 
-    RAU = "rau"
-    GLATT = "glatt"
-
-    @property
-    def beschriftung(self) -> str:
-        return {Wandreibung.RAU: T("rau"), Wandreibung.GLATT: T("glatt")}[self]
-
-    @property
-    def erklaerung(self) -> str:
-        return {Wandreibung.RAU: T("δ = 2/3 · φ'_k aktiv, δ = β beim Ruhedruck, δ = −φ'_k / 2 "
-                                   "passiv ({stelle})", stelle=regeln.SIA_WANDREIBUNG),
-                Wandreibung.GLATT: T("δ = 0: eine glatte Wand, etwa beschichtet, oder kaum "
-                                     "Verschiebung zwischen Wand und Boden ({stelle})",
-                                     stelle=normstelle("SIA 261:2020, 4.3.2.3; SIA 267:2013, "
-                                                       "12.4.2.2"))}[self]
+    RAU = ("rau", T("rau"), T("δ = 2/3 · φ'_k aktiv, δ = β beim Ruhedruck, δ = −φ'_k / 2 "
+                              "passiv ({stelle})", stelle=regeln.SIA_WANDREIBUNG))
+    GLATT = ("glatt", T("glatt"),
+             T("δ = 0: eine glatte Wand, etwa beschichtet, oder kaum "
+               "Verschiebung zwischen Wand und Boden ({stelle})",
+               stelle=normstelle("SIA 261:2020, 4.3.2.3; SIA 267:2013, "
+                                 "12.4.2.2")))
 
 
 class Zugzone(Wahl):
     """Was gilt, wo die Kohäsion den aktiven Erddruck rechnerisch unter null drückt (SIA 261:2020, 4.3.2.2)."""
 
-    MINDESTDRUCK = "mindestdruck"
-    OHNE_KOHAESION = "ohne_kohaesion"
-
-    @property
-    def beschriftung(self) -> str:
-        return {Zugzone.MINDESTDRUCK: T("mindestens 5 kN/m²"),
-                Zugzone.OHNE_KOHAESION: T("c' = 0 bis zur Tiefe, wo der Rechenwert null "
-                                          "wird")}[self]
-
-    @property
-    def erklaerung(self) -> str:
-        return {Zugzone.MINDESTDRUCK: T("Wo der Erddruck mit Kohäsion unter 5 kN/m² läge, gilt 5 "
-                                        "kN/m²"),
-                Zugzone.OHNE_KOHAESION: T("Wo der Erddruck mit Kohäsion unter null läge, gilt er "
-                                          "ohne Kohäsion; darunter springt er auf den "
-                                          "Rechenwert")}[self]
+    MINDESTDRUCK = ("mindestdruck", T("mindestens 5 kN/m²"),
+                    T("Wo der Erddruck mit Kohäsion unter 5 kN/m² läge, gilt 5 "
+                      "kN/m²"))
+    OHNE_KOHAESION = ("ohne_kohaesion", T("c' = 0 bis zur Tiefe, wo der Rechenwert null "
+                                          "wird"),
+                      T("Wo der Erddruck mit Kohäsion unter null läge, gilt er "
+                        "ohne Kohäsion; darunter springt er auf den "
+                        "Rechenwert"))
 
 
 # ===========================================================================

@@ -1,5 +1,5 @@
 ---
-erzeugt: a7b95e822b86
+erzeugt: f2170b37d859
 art: modul
 tags: [modul]
 ---
@@ -134,9 +134,9 @@ Tabelle 3, in eigenen Worten. Ihr Beiwert η_w mindert Festigkeit und
 Steifigkeit gegenueber Klasse 1 (Tabelle 4); fuer Vollholz und
 Brettschichtholz derselbe.
 
-- `EINS = '1'`
-- `ZWEI = '2'`
-- `DREI = '3'`
+- `EINS = ('1', None, T('Vor Regen und Wetter geschützt, etwa in einem Innenrau…`
+- `ZWEI = ('2', None, T('Nur zum Teil geschützt oder dem Wetter ausgesetzt, etw…`
+- `DREI = ('3', None, T('Nass: feucht oder im Wasser – im Mittel über 20 %.'))`
 
 #### Feuchteklasse.beschriftung
 
@@ -144,15 +144,6 @@ Brettschichtholz derselbe.
 @property
 def beschriftung(self) -> str
 ```
-
-#### Feuchteklasse.erklaerung
-
-```python
-@property
-def erklaerung(self) -> str
-```
-
-Wo das Holz so feucht ist, in eigenen Worten.
 
 #### Feuchteklasse.eta_w
 

@@ -1,5 +1,5 @@
 ---
-erzeugt: baf796eda1d9
+erzeugt: b18382f4b419
 art: modul
 tags: [modul]
 ---
@@ -356,16 +356,9 @@ class Linienart(Wahl)
 
 Wie die Menge einer Stablinie angegeben ist.
 
-- `FLAECHE = 'flaeche'` – Eine Stahlflaeche, gleichmaessig ueber die Linie verteilt.
-- `ANZAHL = 'anzahl'` – So viele Staebe, gleich weit voneinander.
-- `TEILUNG = 'teilung'` – Ein Wunschabstand – gerundet auf den naechsten, der aufgeht.
-
-#### Linienart.beschriftung
-
-```python
-@property
-def beschriftung(self) -> str
-```
+- `FLAECHE = ('flaeche', T('verschmiert'))` – Eine Stahlflaeche, gleichmaessig ueber die Linie verteilt.
+- `ANZAHL = ('anzahl', T('Anzahl'))` – So viele Staebe, gleich weit voneinander.
+- `TEILUNG = ('teilung', T('Teilung'))` – Ein Wunschabstand – gerundet auf den naechsten, der aufgeht.
 
 ### Stablinie
 

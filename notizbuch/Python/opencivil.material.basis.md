@@ -1,5 +1,5 @@
 ---
-erzeugt: d020ced43430
+erzeugt: d7d3fc7cfb77
 art: modul
 tags: [modul]
 ---
@@ -60,22 +60,15 @@ f_{yk}^{-}    -> f_{yk,\text{B500B}}^{-}
 class Baustoffart(Wahl)
 ```
 
-- `BETON = 'beton'`
-- `BETONSTAHL = 'betonstahl'`
-- `BAUSTAHL = 'baustahl'`
-- `SPANNSTAHL = 'spannstahl'`
-- `HOLZ = 'holz'`
-- `PROFILBLECH = 'profilblech'`
-- `FLUESSIGKEIT = 'fluessigkeit'`
-- `MAUERWERK = 'mauerwerk'`
-- `BODEN = 'boden'`
-
-#### Baustoffart.beschriftung
-
-```python
-@property
-def beschriftung(self) -> str
-```
+- `BETON = ('beton', T('Beton'))`
+- `BETONSTAHL = ('betonstahl', T('Betonstahl'))`
+- `BAUSTAHL = ('baustahl', T('Baustahl'))`
+- `SPANNSTAHL = ('spannstahl', T('Spannstahl'))`
+- `HOLZ = ('holz', T('Holz'))`
+- `PROFILBLECH = ('profilblech', T('Profilblechstahl'))`
+- `FLUESSIGKEIT = ('fluessigkeit', T('Flüssigkeit'))`
+- `MAUERWERK = ('mauerwerk', T('Mauerwerk'))`
+- `BODEN = ('boden', T('Boden'))`
 
 ### KennwertVorlage
 

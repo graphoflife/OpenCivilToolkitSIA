@@ -1,5 +1,5 @@
 ---
-erzeugt: fb0c6f4ceb37
+erzeugt: 4be425550dfb
 art: modul
 tags: [modul]
 ---
@@ -77,22 +77,8 @@ class Hangwasser(Wahl)
 
 Ob im Hang Wasser strömt – und wenn, parallel zu ihm.
 
-- `OHNE = 'ohne'`
-- `HANGPARALLEL = 'hangparallel'`
-
-#### Hangwasser.beschriftung
-
-```python
-@property
-def beschriftung(self) -> str
-```
-
-#### Hangwasser.erklaerung
-
-```python
-@property
-def erklaerung(self) -> str
-```
+- `OHNE = ('ohne', T('ohne', zusammenhang='wasser'), T('Der Hang ist trocken – …`
+- `HANGPARALLEL = ('hangparallel', T('hangparallel'), T('Das Wasser strömt parallel zum…`
 
 ### Hang
 

@@ -28,15 +28,9 @@ from opencivil.core.wahl import Wahl
 class Rissanforderung(Wahl):
     """Normal, erhoeht oder hoch -- wie die Maske und die Datei sie schreiben."""
 
-    NORMAL = "normal"
-    ERHOEHT = "erhoeht"
-    HOCH = "hoch"
-
-    @property
-    def beschriftung(self) -> str:
-        """Wie sie an der Maske heisst."""
-        return {Rissanforderung.NORMAL: T("Normal"), Rissanforderung.ERHOEHT: T("Erhöht"),
-                Rissanforderung.HOCH: T("Hoch")}[self]
+    NORMAL = "normal", T("Normal")
+    ERHOEHT = "erhoeht", T("Erhöht")
+    HOCH = "hoch", T("Hoch")
 
     @property
     def rissbreite(self) -> Optional[float]:

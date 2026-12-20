@@ -1,5 +1,5 @@
 ---
-erzeugt: 35255553f520
+erzeugt: 35e671eb4728
 art: modul
 tags: [modul]
 ---
@@ -79,22 +79,8 @@ class Verduebelung(Wahl)
 
 Wie Stahl und Beton verbunden sind – einmal fuer die ganze Analyse.
 
-- `VOLL = 'voll'`
-- `KOPFBOLZEN = 'kopfbolzen'`
-
-#### Verduebelung.beschriftung
-
-```python
-@property
-def beschriftung(self) -> str
-```
-
-#### Verduebelung.erklaerung
-
-```python
-@property
-def erklaerung(self) -> str
-```
+- `VOLL = ('voll', T('voll angenommen'), T('Stahl und Beton tragen zusammen, oh…`
+- `KOPFBOLZEN = ('kopfbolzen', T('Kopfbolzendübel'), T('Je Lastfall tragen die Dübel …`
 
 ### Kopfbolzen
 

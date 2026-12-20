@@ -1,5 +1,5 @@
 ---
-erzeugt: eaa2a58df144
+erzeugt: 89f3b8c8e7b2
 art: modul
 tags: [modul]
 ---
@@ -67,16 +67,9 @@ class Erzeugnisart(Wahl)
 
 Was Tabelle 7 unterscheidet: Draht, Litze oder Stab (glatt oder gerippt).
 
-- `DRAHT = 'draht'`
-- `LITZE = 'litze'`
-- `STAB = 'stab'`
-
-#### Erzeugnisart.beschriftung
-
-```python
-@property
-def beschriftung(self) -> str
-```
+- `DRAHT = ('draht', T('Draht'))`
+- `LITZE = ('litze', T('Litze'))`
+- `STAB = ('stab', T('Stab'))`
 
 #### Erzeugnisart.mehrzahl
 

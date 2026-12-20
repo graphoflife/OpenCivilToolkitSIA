@@ -32,21 +32,11 @@ from opencivil.fachwerkmodell.simp import HOECHSTENS_ELEMENTE
 class Verfahren(Wahl):
     """Wie ein Fachwerk gesucht wird -- siehe Dateikopf."""
 
-    GROUND_STRUCTURE = "ground_structure"
-    SIMP = "simp"
-
-    @property
-    def beschriftung(self) -> str:
-        return {Verfahren.GROUND_STRUCTURE: T("Ground Structure"), Verfahren.SIMP: "SIMP"}[self]
-
-    @property
-    def erklaerung(self) -> str:
-        return {
-            Verfahren.GROUND_STRUCTURE: T("Knoten in einem Raster, je zwei ein möglicher Stab – "
-                                          "eine lineare Optimierung wählt das leichteste Fachwerk"),
-            Verfahren.SIMP: T("Das Material verteilt sich zur steifsten Form – aus ihr liest das "
-                              "Werkzeug ein Fachwerk"),
-        }[self]
+    GROUND_STRUCTURE = ("ground_structure", T("Ground Structure"),
+                        T("Knoten in einem Raster, je zwei ein möglicher Stab – "
+                          "eine lineare Optimierung wählt das leichteste Fachwerk"))
+    SIMP = ("simp", "SIMP", T("Das Material verteilt sich zur steifsten Form – aus ihr liest das "
+                              "Werkzeug ein Fachwerk"))
 
 
 def _felder(verfahren: Verfahren) -> Tuple[Feld, ...]:
