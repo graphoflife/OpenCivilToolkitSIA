@@ -4499,6 +4499,58 @@ Je eine Annahme eingebaut, im Code mit «nach Vorgabe, nicht nachgeschlagen».
       statt aller drei Drehungen, auch der bestimmten; die Herleitung nennt
       den Knoten (`web/balkendaten.py`). Besser wäre je Achse.
 
+## Ideen für weitere Apps (2026-12-20)
+
+Gesammelt am 2026-12-20, auf die Frage des Benutzers, welche Apps
+Bauingenieuren in der Schweiz noch fehlen. Er wollte sie aufgeschrieben
+haben und zuerst anderes machen; entschieden ist noch nichts. Geordnet nach
+meiner Einschätzung, wie oft man sie braucht. Empfohlen habe ich zuerst
+«Schnee und Wind», dann die «Stützmauer», je mit einem Plan vorab wie bei
+den letzten Apps. Die Normen dazu liegen im Normenordner.
+
+- [ ] **Schnee und Wind (SIA 261:2020).** Damit beginnt fast jedes
+      Projekt. Eingabe: der Ort (Höhe, Windzone), die Dachform und die
+      Gebäudehöhe; heraus kommen Schneelast und Winddruck mit Herleitung,
+      übernehmbar als Lastfall ins Balkensystem und in die Decke. Klein
+      bis mittel. Vor dem Plan nachschlagen, welche Werte die Norm je Ort
+      gibt und wie man sie eingibt; mit dem Plan klären, ob auch die
+      Nutzlasten nach Kategorie und die Beiwerte ψ der Kombinationen
+      dazugehören.
+- [ ] **Stützmauer.** Eine Winkelstützmauer aus Stahlbeton, wahlweise
+      eine Schwergewichtsmauer. Ein Eintrag rechnet Erddruck, Gleiten,
+      Kippen, Grundbruch und die Bewehrung der Wand. Er setzt fast nur
+      zusammen, was es seit Fassung 1.4 gibt: Erddruck, Streifenfundament,
+      Grundbruch. Mittel. SIA 267, SIA 262 und das Buch.
+- [ ] **Verbindungen.** Im Holzbau nach SIA 265 Stabdübel, Schrauben und
+      Nägel; im Stahlbau nach SIA 263 Schrauben, Schweissnähte,
+      Stirnplatten und Fussplatten. Heute prüft das Werkzeug Träger und
+      Stützen, nicht aber, wie sie verbunden sind – oft der massgebende
+      Punkt. Gross; mit einer Art anfangen.
+- [ ] **Untergeschoss im Grundwasser.** Die Auftriebssicherheit und die
+      Bodenplatte unter Wasserdruck. Klein. SIA 260 und SIA 267.
+- [ ] **Bestehende Bauten (SIA 269).** Etwa die Betonfestigkeit aus
+      Bohrkernen aktualisieren (SIA 269/2). Im Normenordner liegt dazu die
+      Tabelle «Aktualisierung Betonfestigkeiten.xlsx» des Benutzers – dem
+      Namen nach die einzige seiner Tabellen dort ohne App; geöffnet habe
+      ich sie nicht. Klein bis mittel.
+- [ ] **Baugrubenwand.** Eine Spund- oder Rühlwand, mit oder ohne Anker:
+      Einbindetiefe, Ankerkraft und Moment in der Wand, aus dem Erddruck
+      und dem Erdwiderstand, den der Pfahl schon rechnet. Für den Tiefbau.
+      Gross.
+- [ ] **Seltener gebraucht, aber denkbar:** Wanderlasten und
+      Einflusslinien für Brücken und Kranbahnen (SIA 261); der Lastabtrag
+      über die Geschosse für die Vorbemessung; der Feuerwiderstand von
+      Stahlbeton (R 60, R 90) – ob die Normen im Ordner dafür reichen,
+      vorher nachschlagen.
+- [ ] **Nebenbei gefunden: «Noch offen» im README ist teils veraltet.**
+      Dort stehen die ausmittige Last im Grundbruch und die Übergabe der
+      Schnittkräfte vom Balkensystem an die Querschnittsanalyse noch als
+      offen; beides ist gebaut (`geotechnik/ausmitte.py`,
+      `projekt/aus_system.py`). Ebenso hier unter «Noch nicht gebaut» die
+      Zeile «Balkensysteme, nächste Schritte»: die Querschnittsanalyse
+      nimmt die Schnittkräfte schon, offen ist die Platte. Nachführen,
+      wenn der Benutzer es will.
+
 ## Noch nicht gebaut
 
 - [ ] **Stahlprofile, was fehlt:** L, INP, T und HEAA – die Tabelle des
