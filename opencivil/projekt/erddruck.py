@@ -26,7 +26,7 @@ from __future__ import annotations
 
 import math
 from dataclasses import dataclass, field
-from typing import Any, Iterator, List
+from typing import Iterator, List
 
 from opencivil.core.einheiten import GRAD, KN_PRO_M2, M
 from opencivil.core.sprache import T
@@ -38,10 +38,8 @@ from opencivil.geotechnik import erddruck as regeln
 from opencivil.projekt.boden import Bodenwahl, MitSchichten
 from opencivil.projekt.eintraege import BauteilEintrag
 from opencivil.projekt.felder import bereich
-from opencivil.projekt.lesen import lesen
 from opencivil.projekt.materialfelder import materialfeld, wenn
 from opencivil.projekt.meldung import ProjektFehler
-from opencivil.projekt.namen import erster_name
 
 
 @dataclass
@@ -109,23 +107,6 @@ class ErddruckEintrag(MitSchichten, BauteilEintrag):
 
     schichten: List[ErddruckschichtEintrag] = field(default_factory=list)
     """Vom Kopf der Wand an nach unten; die unterste reicht mindestens bis zu ihrem Fuss."""
-
-    @classmethod
-    def neu(cls, kennung: str = "", name: str = "", *, sprache: str = "de") -> "ErddruckEintrag":
-        """Eine frische Wand, wie die Oberfläche sie anlegt: mit einer Schicht, so tief wie sie."""
-        return cls(kennung=kennung, name=name,
-                   schichten=[ErddruckschichtEintrag(name=erster_name(T("Schicht"), sprache))])
-
-    def schicht(self, name: str, **felder: Any) -> ErddruckschichtEintrag:
-        """
-        Eine Schicht unten anfügen -- den Boden als Kennung eines Materials,
-        ``boden="bo1"``, die Dicke in m, ``verhalten`` als Wort, wie in der
-        Datei: ``verhalten="undrainiert"``.
-        """
-        eintrag = lesen(ErddruckschichtEintrag, {"name": name, **felder},
-                        T("Schicht '{name}'", name=name))
-        self.schichten.append(eintrag)
-        return eintrag
 
     def regeln(self, wo: str) -> Iterator[ProjektFehler]:
         """

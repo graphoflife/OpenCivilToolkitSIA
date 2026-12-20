@@ -50,12 +50,12 @@ from opencivil.core.einheiten import KN, KNM
 from opencivil.core.sprache import T, verbunden
 from opencivil.core.wahl import Wahl
 from opencivil.nachweis.rechenwahl import FASERARTEN
-from opencivil.projekt.eintraege import Beschreibung, JeMaterial
+from opencivil.projekt.eintraege import Beschreibung, JeMaterial, angehaengt
 from opencivil.projekt.faelle import kennung_von
 from opencivil.projekt.felder import bereich, einer_von, je_material, teil
 from opencivil.projekt.meldung import ProjektFehler, element_ort, ort
 from opencivil.querschnitt.gesetzwahl import Rechenart, Werkstoffsatz
-from opencivil.projekt.netz import LINIE, PUNKT, Netz, Ort, Teilart, neue_kennung
+from opencivil.projekt.netz import LINIE, PUNKT, Netz, Ort, Teilart, neue_kennung, teilart
 from opencivil.stahlprofile import tabelle
 from opencivil.stabwerk import querschnitte as qs
 from opencivil.stabwerk.modell import Lastart
@@ -490,13 +490,6 @@ class MitStabnetz:
         """Ein neuer Knoten an ``lage``, in den Zahlen, mit denen gerechnet wird."""
         return self.KNOTEN(kennung, *(self._gespeichert(c) for c in lage))
 
-    def _knoten(self, netz: Netz, ort: Ort) -> str:
-        return ort if isinstance(ort, str) else netz.an(*ort)
-
-    def teilart(self, liste: str) -> Teilart:
-        """Die Art der Teile der Liste ``liste``."""
-        return next(art for art in self.TEILE if art.liste == liste)
-
     def teile_der(self, art: Teilart) -> List[Any]:
         """
         Die Teile einer Art -- bei den Lasten auch die auf den Linien: sie
@@ -506,7 +499,7 @@ class MitStabnetz:
 
     def _neue_kennung(self, liste: str) -> str:
         """Die Kennung eines neuen Teils der Liste ``liste`` -- eine Last: ``knotenlasten``."""
-        art = self.teilart(liste)
+        art = teilart(self.TEILE, liste)
         return neue_kennung(self, art.vorsilbe, (e.kennung for e in self.teile_der(art)))
 
     def _gelesen(self, cls: type, roh: Dict[str, Any], liste: str, neben: Sequence[Any]) -> Any:
@@ -521,32 +514,26 @@ class MitStabnetz:
     def linie(self, von: Ort, bis: Ort, **felder: Any) -> Any:
         """Eine Linie von ``von`` nach ``bis`` -- weitere Felder wie die Klasse der Linien."""
         netz = self.netz()
-        eintrag = self._gelesen(self.LINIE, {
+        return angehaengt(self.linien, self._gelesen(self.LINIE, {
             "kennung": self._neue_kennung("linien"),
-            "von": self._knoten(netz, von), "bis": self._knoten(netz, bis), **felder},
-            "linien", self.linien)
-        self.linien.append(eintrag)
-        return eintrag
+            "von": netz.bei(von), "bis": netz.bei(bis), **felder},
+            "linien", self.linien))
 
     def lager_an(self, ort: Ort, art: str = "gelenkig", **felder: Any) -> Any:
         """Ein Lager -- eine der :attr:`LAGERARTEN`, einzelne Felder darueber."""
         if art not in self.LAGERARTEN:
             raise ProjektFehler(T("Eine Lagerart «{art}» gibt es nicht. Möglich sind: {moeglich}.",
                                   art=art, moeglich=", ".join(self.LAGERARTEN)))
-        eintrag = self._gelesen(self.LAGER, {
+        return angehaengt(self.lager, self._gelesen(self.LAGER, {
             "kennung": self._neue_kennung("lager"),
-            "knoten": self._knoten(self.netz(), ort),
+            "knoten": self.netz().bei(ort),
             **dict(zip(self.LAGERFELDER, self.LAGERARTEN[art])), **felder},
-            "lager", self.lager)
-        self.lager.append(eintrag)
-        return eintrag
+            "lager", self.lager))
 
     def diagramm(self, fall: Any, groesse: str) -> Any:
         """Ein Diagramm der Statik-Analyse -- ``fall`` ein Lastfall oder eine Kombination."""
-        eintrag = self._gelesen(self.DIAGRAMM, {"fall": kennung_von(fall), "groesse": groesse},
-                                "diagramme", self.diagramme)
-        self.diagramme.append(eintrag)
-        return eintrag
+        return angehaengt(self.diagramme, self._gelesen(self.DIAGRAMM, {
+            "fall": kennung_von(fall), "groesse": groesse}, "diagramme", self.diagramme))
 
     def stablast(self, lastfall: Any, linie: Any, art: Lastart = Lastart.LINIENLAST,
                  wert: Any = None, **felder: Any) -> Any:
@@ -555,13 +542,11 @@ class MitStabnetz:
         Vorgabe der Klasse; Felder wie die Klasse der Stablasten.
         """
         ziel = self.linie_von(kennung_von(linie))
-        eintrag = self._gelesen(self.STABLAST, {
+        return angehaengt(ziel.lasten, self._gelesen(self.STABLAST, {
             "kennung": self._neue_kennung("knotenlasten"),
             "lastfall": kennung_von(lastfall), "art": art,
             **({} if wert is None else {"wert_a": wert}), **felder},
-            "lasten", ziel.lasten)
-        ziel.lasten.append(eintrag)
-        return eintrag
+            "lasten", ziel.lasten))
 
     def knotenlast(self, lastfall: Any, ort: Ort, wert: Any = None, **felder: Any) -> Any:
         """
@@ -569,13 +554,11 @@ class MitStabnetz:
         Moment; ``art="verschiebung"`` oder ``"verdrehung"`` ein Lager, das
         sich bewegt. Ohne ``wert`` die Vorgabe der Klasse; Felder wie sie.
         """
-        eintrag = self._gelesen(self.KNOTENLAST, {
+        return angehaengt(self.knotenlasten, self._gelesen(self.KNOTENLAST, {
             "kennung": self._neue_kennung("knotenlasten"),
-            "knoten": self._knoten(self.netz(), ort), "lastfall": kennung_von(lastfall),
+            "knoten": self.netz().bei(ort), "lastfall": kennung_von(lastfall),
             **({} if wert is None else {"wert": wert}), **felder},
-            "knotenlasten", self.knotenlasten)
-        self.knotenlasten.append(eintrag)
-        return eintrag
+            "knotenlasten", self.knotenlasten))
 
     # -- Teilen und Umkehren ----------------------------------------------------
 
@@ -604,7 +587,7 @@ class MitStabnetz:
         Ende wandert mit ans neue Ende; an der Schnittstelle ist die Linie
         durchlaufend.
         """
-        knoten = self._knoten(self.netz(), tuple(schnitt))
+        knoten = self.netz().bei(tuple(schnitt))
         zweite = copy.deepcopy(linie)
         zweite.kennung = self._neue_kennung("linien")
         zweite.von, zweite.gelenk_anfang = knoten, False
@@ -735,18 +718,14 @@ class MitStaeben(MitStabnetz):
             gewaehlt = min(passend, key=lambda m: m.stoff != kennung)
             gewaehlt.stoff = kennung
             return gewaehlt
-        eintrag = self.MATERIAL(kennung=self._neue_kennung("stabmaterialien"),
-                                art=art, stoff=kennung)
-        self.stabmaterialien.append(eintrag)
-        return eintrag
+        return angehaengt(self.stabmaterialien, self.MATERIAL(
+            kennung=self._neue_kennung("stabmaterialien"), art=art, stoff=kennung))
 
     def eigenes_material(self, name: str, **werte: float) -> Any:
         """Ein eigenes Material des Systems -- E in N/mm², die Dichte in kg/m³, Felder wie seine Klasse."""
-        eintrag = self._gelesen(self.MATERIAL, {
+        return angehaengt(self.stabmaterialien, self._gelesen(self.MATERIAL, {
             "kennung": self._neue_kennung("stabmaterialien"), "art": "eigen",
-            "name": name, **werte}, "stabmaterialien", self.stabmaterialien)
-        self.stabmaterialien.append(eintrag)
-        return eintrag
+            "name": name, **werte}, "stabmaterialien", self.stabmaterialien))
 
     def querschnitt(self, name: str, vorlage: str = qs.RECHTECK.schluessel,
                     **masse: float) -> Any:
@@ -755,10 +734,9 @@ class MitStaeben(MitStabnetz):
             qs.vorlage(vorlage)
         except KeyError as fehler:
             raise ProjektFehler(fehler.args[0]) from None
-        eintrag = self.QUERSCHNITT(kennung=self._neue_kennung("querschnitte"),
-                                   name=name, vorlage=vorlage, masse=dict(masse))
-        self.querschnitte.append(eintrag)
-        return eintrag
+        return angehaengt(self.querschnitte, self.QUERSCHNITT(
+            kennung=self._neue_kennung("querschnitte"), name=name, vorlage=vorlage,
+            masse=dict(masse)))
 
     def stahlprofil(self, name: str, profil: str, **felder: Any) -> Any:
         """Ein Stahlprofil aus der Tabelle, «HEB 300» -- Felder wie die Klasse der Querschnitte."""
@@ -766,18 +744,15 @@ class MitStaeben(MitStabnetz):
             tabelle.profil(profil)
         except KeyError as fehler:
             raise ProjektFehler(fehler.args[0]) from None
-        eintrag = self._gelesen(self.QUERSCHNITT, {
+        return angehaengt(self.querschnitte, self._gelesen(self.QUERSCHNITT, {
             "kennung": self._neue_kennung("querschnitte"), "name": name,
-            "art": "profil", "profil": profil, **felder}, "querschnitte", self.querschnitte)
-        self.querschnitte.append(eintrag)
-        return eintrag
+            "art": "profil", "profil": profil, **felder}, "querschnitte", self.querschnitte))
 
     def querschnitt_mit_kennwerten(self, name: str, **kennwerte: float) -> Any:
         """Ein Querschnitt mit Kennwerten von Hand -- A in mm², Traegheitsmomente in 10⁶ mm⁴."""
-        eintrag = self.QUERSCHNITT(kennung=self._neue_kennung("querschnitte"),
-                                   name=name, art="kennwerte", kennwerte=dict(kennwerte))
-        self.querschnitte.append(eintrag)
-        return eintrag
+        return angehaengt(self.querschnitte, self.QUERSCHNITT(
+            kennung=self._neue_kennung("querschnitte"), name=name, art="kennwerte",
+            kennwerte=dict(kennwerte)))
 
     def querschnitt_aus(self, name: str, art: str, bezug: Any, *,
                         E_eq: Optional[Mapping[str, Any]] = None) -> Any:

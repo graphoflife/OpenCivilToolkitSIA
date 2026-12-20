@@ -37,10 +37,9 @@ from opencivil.core.sprache import T
 from opencivil.geotechnik.fundamentform import Fundamentform
 from opencivil.geotechnik.setzung import JE_SCHICHT, VORGABEN, Steifigkeit
 from opencivil.projekt.boden import MitSchichten
-from opencivil.projekt.eintraege import BauteilEintrag, Beschreibung
+from opencivil.projekt.eintraege import BauteilEintrag, Beschreibung, angehaengt
 from opencivil.projekt.felder import bereich
 from opencivil.projekt.materialfelder import materialfeld
-from opencivil.projekt.namen import erster_name
 
 
 @dataclass
@@ -108,14 +107,6 @@ class SetzungEintrag(MitSchichten, BauteilEintrag):
     schichten: List[SchichtEintrag] = field(default_factory=list)
     """Von der Sohle an nach unten; darunter gilt der Baugrund als unzusammendrückbar."""
 
-    @classmethod
-    def neu(cls, kennung: str = "", name: str = "", *, sprache: str = "de") -> "SetzungEintrag":
-        """Eine frische Berechnung, wie die Oberflaeche sie anlegt: mit einer Schicht."""
-        return cls(kennung=kennung, name=name,
-                   schichten=[SchichtEintrag(name=erster_name(T("Schicht"), sprache))])
-
     def schicht(self, name: str, *, d: float, boden: str) -> SchichtEintrag:
         """Eine Schicht unten anfügen -- Dicke in m, der Boden als Kennung eines Materials."""
-        eintrag = SchichtEintrag(name=name, d=d, boden=boden)
-        self.schichten.append(eintrag)
-        return eintrag
+        return angehaengt(self.schichten, SchichtEintrag(name=name, d=d, boden=boden))

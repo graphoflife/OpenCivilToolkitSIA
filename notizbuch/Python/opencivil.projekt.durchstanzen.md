@@ -1,5 +1,5 @@
 ---
-erzeugt: d6b40b23b048
+erzeugt: 789aeff0f63c
 art: modul
 tags: [modul]
 ---
@@ -129,15 +129,6 @@ Eine Durchstanzstelle – siehe Dateikopf. Gezeichnet in mm.
 - `knoten: List[GrundrissknotenEintrag] = field(default_factory=list)`
 - `aussparungen: List[AussparungEintrag] = field(default_factory=list)`
 - `plattenbereiche: List[PlattenbereichEintrag] = field(default_factory=list)`
-
-#### DurchstanzEintrag.neu
-
-```python
-@classmethod
-def neu(cls, kennung: str='', name: str='', *, sprache: str='de') -> 'DurchstanzEintrag'
-```
-
-Eine frische Stelle, wie die Oberflaeche sie anlegt – die Materialien setzt sie.
 
 #### DurchstanzEintrag.regeln
 

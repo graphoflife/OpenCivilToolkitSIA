@@ -1,5 +1,5 @@
 ---
-erzeugt: 98f125a3d0bd
+erzeugt: 408941cb9342
 art: modul
 tags: [modul]
 ---
@@ -52,6 +52,25 @@ einer Schicht.
 - `SCHICHT: ClassVar[type]`
 - `schichten: List[Any]`
 
+#### MitSchichten.neu
+
+```python
+@classmethod
+def neu(cls, kennung: str='', name: str='', *, sprache: str='de') -> Any
+```
+
+Ein frischer Eintrag, wie die Oberflaeche ihn anlegt: mit einer Schicht.
+
+#### MitSchichten.schicht
+
+```python
+def schicht(self, name: str, **felder: Any) -> Any
+```
+
+Eine Schicht unten anfügen – den Boden als Kennung eines Materials,
+`boden="bo1"`, die übrigen Felder wie [[opencivil.projekt.boden#MitSchichten|SCHICHT]], ein Wort wie
+in der Datei: `verhalten="undrainiert"`.
+
 #### MitSchichten.schicht_anlegen
 
 ```python
@@ -70,6 +89,7 @@ Katalogs: ohne Boden.
 - [[opencivil.core.sprache]]
 - [[opencivil.geotechnik.verhalten]]
 - [[opencivil.projekt.eintraege]]
+- [[opencivil.projekt.lesen]]
 - [[opencivil.projekt.materialfelder]]
 - [[opencivil.projekt.namen]]
 

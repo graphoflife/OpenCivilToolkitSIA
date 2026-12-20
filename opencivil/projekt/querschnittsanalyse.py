@@ -51,8 +51,8 @@ from opencivil.querschnitt import vorlagen
 from opencivil.querschnitt.zugseite import Zugseite
 from opencivil.projekt.eintraege import (
     HAEUFIG_ANTEIL, QUASISTAENDIG_ANTEIL, Gebrauchsliste, Gebrauchswahl, JeMaterial, KnickEintrag,
-    Querschnittsangaben, SpannungsfallEintrag, groesste_neigung, kleinste_neigung, knickspalten,
-    spannungsfallnamen,
+    Querschnittsangaben, SpannungsfallEintrag, angehaengt, groesste_neigung, kleinste_neigung,
+    knickspalten, spannungsfallnamen,
 )
 from opencivil.projekt.fallnamen import Fallnamen
 from opencivil.core.einheiten import MM, N_PRO_MM2, M
@@ -342,11 +342,9 @@ class QuerschnittsanalyseEintrag(Querschnittsangaben, JeMaterial):
     def polygon(self, punkte: Sequence[Ort], material: str = "") -> FlaecheEintrag:
         """Ein Polygon aus Ecken ``[y, z]`` in mm; ohne Material eine Aussparung."""
         netz = self.netz()
-        eintrag = FlaecheEintrag(kennung=self._kennung("flaechen"),
-                                 knoten=[self._knoten(netz, p) for p in punkte],
-                                 material=material)
-        self.flaechen.append(eintrag)
-        return eintrag
+        return angehaengt(self.flaechen, FlaecheEintrag(
+            kennung=self._kennung("flaechen"), knoten=[self._knoten(netz, p) for p in punkte],
+            material=material))
 
     def profil(self, y: float, z: float, profil: str, **felder: Any) -> ProfilEintrag:
         """
@@ -358,74 +356,58 @@ class QuerschnittsanalyseEintrag(Querschnittsangaben, JeMaterial):
             profiltabelle.profil(profil)
         except KeyError as fehler:
             raise ProjektFehler(fehler.args[0]) from None
-        eintrag = ProfilEintrag.aus_dict(
+        return angehaengt(self.profile, ProfilEintrag.aus_dict(
             {"kennung": self._kennung("profile"), "knoten": self._knoten(self.netz(), (y, z)),
-             "profil": profil, **felder}, ort_unter(ort_von(self), "profile"))
-        self.profile.append(eintrag)
-        return eintrag
+             "profil": profil, **felder}, ort_unter(ort_von(self), "profile")))
 
     def blechdecke(self, y: float, z: float, **felder: Any) -> BlechdeckeEintrag:
         """
         Eine Blechverbunddecke, die Ecke links unten bei ``(y, z)``; die
         Felder wie :class:`BlechdeckeEintrag`.
         """
-        eintrag = BlechdeckeEintrag.aus_dict(
+        return angehaengt(self.blechdecken, BlechdeckeEintrag.aus_dict(
             {"kennung": self._kennung("blechdecken"), "knoten": self._knoten(self.netz(), (y, z)),
-             **felder}, ort_unter(ort_von(self), "blechdecken"))
-        self.blechdecken.append(eintrag)
-        return eintrag
+             **felder}, ort_unter(ort_von(self), "blechdecken")))
 
     def stab(self, y: float, z: float, **felder: Any) -> StabEintrag:
         """Ein einzelner Stab bei ``(y, z)`` -- ``durchmesser``, ``stahl``."""
-        eintrag = StabEintrag.aus_dict(
+        return angehaengt(self.staebe, StabEintrag.aus_dict(
             {"kennung": self._kennung("staebe"), "knoten": self._knoten(self.netz(), (y, z)),
-             **felder}, ort_unter(ort_von(self), "staebe"))
-        self.staebe.append(eintrag)
-        return eintrag
+             **felder}, ort_unter(ort_von(self), "staebe")))
 
     def spannglied(self, y: float, z: float, **felder: Any) -> SpanngliedEintrag:
         """Ein Spannglied bei ``(y, z)``; die Felder wie :class:`SpanngliedEintrag`."""
-        eintrag = SpanngliedEintrag.aus_dict(
+        return angehaengt(self.spannglieder, SpanngliedEintrag.aus_dict(
             {"kennung": self._kennung("spannglieder"), "knoten": self._knoten(self.netz(), (y, z)),
-             **felder}, ort_unter(ort_von(self), "spannglieder"))
-        self.spannglieder.append(eintrag)
-        return eintrag
+             **felder}, ort_unter(ort_von(self), "spannglieder")))
 
     def stablinie(self, von: Ort, bis: Ort, **felder: Any) -> StablinieEintrag:
         """Eine Stablinie; die Felder wie :class:`StablinieEintrag`."""
         netz = self.netz()
-        eintrag = StablinieEintrag.aus_dict(
+        return angehaengt(self.stablinien, StablinieEintrag.aus_dict(
             {"kennung": self._kennung("stablinien"), "von": self._knoten(netz, von),
-             "bis": self._knoten(netz, bis), **felder}, ort_unter(ort_von(self), "stablinien"))
-        self.stablinien.append(eintrag)
-        return eintrag
+             "bis": self._knoten(netz, bis), **felder}, ort_unter(ort_von(self), "stablinien")))
 
     def schubwand(self, von: Ort, bis: Ort, **felder: Any) -> SchubwandEintrag:
         """Eine Schubwand; die Felder wie :class:`SchubwandEintrag`."""
         netz = self.netz()
-        eintrag = SchubwandEintrag.aus_dict(
+        return angehaengt(self.schubwaende, SchubwandEintrag.aus_dict(
             {"kennung": self._kennung("schubwaende"), "von": self._knoten(netz, von),
-             "bis": self._knoten(netz, bis), **felder}, ort_unter(ort_von(self), "schubwaende"))
-        self.schubwaende.append(eintrag)
-        return eintrag
+             "bis": self._knoten(netz, bis), **felder}, ort_unter(ort_von(self), "schubwaende")))
 
     def hilfslinie(self, von: Ort, bis: Ort) -> HilfslinieEintrag:
         """Eine Hilfslinie -- nur zum Konstruieren, gerechnet wird mit ihr nicht."""
         netz = self.netz()
-        eintrag = HilfslinieEintrag(kennung=self._kennung("hilfslinien"),
-                                    von=self._knoten(netz, von),
-                                    bis=self._knoten(netz, bis))
-        self.hilfslinien.append(eintrag)
-        return eintrag
+        return angehaengt(self.hilfslinien, HilfslinieEintrag(
+            kennung=self._kennung("hilfslinien"), von=self._knoten(netz, von),
+            bis=self._knoten(netz, bis)))
 
     def schnitt(self, von: Ort, bis: Ort, seite: str = "links") -> SchnittEintrag:
         """Ein Schnitt, der Pfeil ``links`` oder ``rechts`` von ihm, in seiner Richtung gesehen."""
         netz = self.netz()
-        eintrag = SchnittEintrag.aus_dict(
+        return angehaengt(self.schnitte, SchnittEintrag.aus_dict(
             {"kennung": self._kennung("schnitte"), "von": self._knoten(netz, von),
-             "bis": self._knoten(netz, bis), "seite": seite}, ort_unter(ort_von(self), "schnitte"))
-        self.schnitte.append(eintrag)
-        return eintrag
+             "bis": self._knoten(netz, bis), "seite": seite}, ort_unter(ort_von(self), "schnitte")))
 
     def lage(self, kennung: str) -> Optional[Tuple[float, float]]:
         """Wo ein Knoten liegt, in mm -- ``None``, wenn es ihn nicht gibt."""
@@ -496,21 +478,17 @@ class QuerschnittsanalyseEintrag(Querschnittsangaben, JeMaterial):
 
     def lastfall(self, name: str, **werte: float) -> QALastfallEintrag:
         """Einen Lastfall anfuegen, ohne Oberflaeche -- kN und kNm."""
-        eintrag = QALastfallEintrag.aus_dict({"name": name, **werte},
-                                             ort_unter(ort_von(self), "lastfaelle"))
-        self.lastfaelle.append(eintrag)
-        return eintrag
+        return angehaengt(self.lastfaelle, QALastfallEintrag.aus_dict(
+            {"name": name, **werte}, ort_unter(ort_von(self), "lastfaelle")))
 
     def knickfall(self, name: str, *, N_Ed: float, M_Ed_1: float = 0.0,
                   laenge: float = 3.0, knicklaenge: Optional[float] = None,
                   richtung: str = Zugseite.UNTEN.value) -> QAKnickEintrag:
         """Ein Knicknachweis -- N_Ed in kN (Druck negativ), Längen in m, die Zugseite."""
-        eintrag = QAKnickEintrag.aus_dict(
+        return angehaengt(self.knickfaelle, QAKnickEintrag.aus_dict(
             {"name": name, "N_Ed": N_Ed, "M_Ed_1": M_Ed_1, "laenge": laenge,
              "knicklaenge": laenge if knicklaenge is None else knicklaenge,
-             "richtung": richtung}, ort_unter(ort_von(self), "knickfaelle"))
-        self.knickfaelle.append(eintrag)
-        return eintrag
+             "richtung": richtung}, ort_unter(ort_von(self), "knickfaelle")))
 
     @property
     def knickkurven(self) -> Dict[str, Knickkurve]:
@@ -527,10 +505,8 @@ class QuerschnittsanalyseEintrag(Querschnittsangaben, JeMaterial):
         Momente in kNm, die Laengen in m; die Felder wie
         :class:`QAStabilitaetEintrag`.
         """
-        eintrag = QAStabilitaetEintrag.aus_dict({"name": name, **werte},
-                                                ort_unter(ort_von(self), "stabilitaetsfaelle"))
-        self.stabilitaetsfaelle.append(eintrag)
-        return eintrag
+        return angehaengt(self.stabilitaetsfaelle, QAStabilitaetEintrag.aus_dict(
+            {"name": name, **werte}, ort_unter(ort_von(self), "stabilitaetsfaelle")))
 
     def spannungsfall(self, name: str, *, art: str = "schnittgroessen",
                       **felder: Any) -> QASpannungsfallEintrag:
@@ -539,17 +515,13 @@ class QuerschnittsanalyseEintrag(Querschnittsangaben, JeMaterial):
         Richtung als Zugseite (``unten``, ``oben``, ``links``, ``rechts``).
         Gelesen wie aus einer Datei, also mit denselben Pruefungen.
         """
-        eintrag = QASpannungsfallEintrag.aus_dict(
-            {"name": name, "art": art, **felder}, ort_unter(ort_von(self), "spannungsfaelle"))
-        self.spannungsfaelle.append(eintrag)
-        return eintrag
+        return angehaengt(self.spannungsfaelle, QASpannungsfallEintrag.aus_dict(
+            {"name": name, "art": art, **felder}, ort_unter(ort_von(self), "spannungsfaelle")))
 
     def schubflussfall(self, name: str, **felder: Any) -> SchubflussfallEintrag:
         """Ein Lastfall des Schubflusses -- N_Ed, V_z_Ed in kN, M_y_Ed in kNm, die Rechenwahl."""
-        eintrag = SchubflussfallEintrag.aus_dict({"name": name, **felder},
-                                                 ort_unter(ort_von(self), "schubflussfaelle"))
-        self.schubflussfaelle.append(eintrag)
-        return eintrag
+        return angehaengt(self.schubflussfaelle, SchubflussfallEintrag.aus_dict(
+            {"name": name, **felder}, ort_unter(ort_von(self), "schubflussfaelle")))
 
     @classmethod
     def neu(cls, kennung: str = "", name: str = "", *,

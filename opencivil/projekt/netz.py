@@ -173,6 +173,10 @@ class Netz:
             self._merken(k)
         return self._an[lage]
 
+    def bei(self, ort: Ort) -> str:
+        """Die Kennung an ``ort`` -- steht dort keine, ein Punkt: der Knoten dort (:meth:`an`)."""
+        return ort if isinstance(ort, str) else self.an(*ort)
+
     def lage(self, kennung: str) -> Optional[Tuple[Any, ...]]:
         """Wo der Knoten liegt -- ``None``, wenn es ihn nicht gibt."""
         return self._lage.get(kennung)
@@ -262,6 +266,11 @@ class Teilart:
                 "vorlage": katalogname(self.klasse)}
 
 
+def teilart(teile: Sequence[Teilart], liste: str) -> Teilart:
+    """Die Art der Teile der Liste ``liste`` -- aus der Tafel ``TEILE`` eines Bauteils."""
+    return next(art for art in teile if art.liste == liste)
+
+
 class ZeichnungInDerEbene:
     """
     Zeichnen ohne Oberflaeche fuer ein Bauteil, das in der Ebene ``x``, ``y``
@@ -286,17 +295,9 @@ class ZeichnungInDerEbene:
         """Kennung -> ``(x, y)`` jedes Knotens, in m."""
         return {k.kennung: (k.x, k.y) for k in self.knoten}
 
-    def teilart(self, liste: str) -> Teilart:
-        """Die Art der Teile der Liste ``liste``."""
-        return next(art for art in self.TEILE if art.liste == liste)
-
     def netz(self) -> Netz:
         """Die Knoten zum Weiterzeichnen: gleiche Koordinaten sind ein Knoten."""
         return Netz(self, neu=self.KNOTEN, achsen=("x", "y"))
-
-    def _knoten(self, netz: Netz, ort: Ort) -> str:
-        """Die Kennung des Knotens an ``ort`` -- angelegt, wenn dort noch keiner liegt."""
-        return ort if isinstance(ort, str) else netz.an(*ort)
 
     def _zeichnen(self, liste: str, orte: Any, felder: Mapping[str, Any]) -> Any:
         """
@@ -304,7 +305,7 @@ class ZeichnungInDerEbene:
         Punkt, sonst der Reihe nach --, wie :meth:`_anlegen`.
         """
         netz = self.netz()
-        verweise = self.teilart(liste).form.verweise(lambda ort: self._knoten(netz, ort), orte)
+        verweise = teilart(self.TEILE, liste).form.verweise(netz.bei, orte)
         return self._anlegen(liste, {**verweise, **felder})
 
     def _anlegen(self, liste: str, felder: Mapping[str, Any]) -> Any:
@@ -313,7 +314,7 @@ class ZeichnungInDerEbene:
         aus ``felder`` wie aus der Datei, und angehaengt. Eine Meldung nennt
         das Bauteil und die Art: «Decke 'EG': Platte».
         """
-        art = self.teilart(liste)
+        art = teilart(self.TEILE, liste)
         teile = getattr(self, liste)
         eintrag = lesen(art.klasse, felder, gemeldet(ort_von(self), art.heisst), art.klasse(
             kennung=neue_kennung(self, art.vorsilbe, (e.kennung for e in teile))))

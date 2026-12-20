@@ -1,5 +1,5 @@
 ---
-erzeugt: 57ac1621142e
+erzeugt: 9015fda248b4
 art: modul
 tags: [modul]
 ---
@@ -117,6 +117,14 @@ def an(self, *koordinaten: Any) -> str
 
 Die Kennung des Knotens an diesen Koordinaten – angelegt, wenn es dort noch keinen gibt.
 
+#### Netz.bei
+
+```python
+def bei(self, ort: Ort) -> str
+```
+
+Die Kennung an `ort` – steht dort keine, ein Punkt: der Knoten dort ([[opencivil.projekt.netz#Netz.an|an]]).
+
 #### Netz.lage
 
 ```python
@@ -170,6 +178,14 @@ def als_dict(self) -> Dict[str, Any]
 
 Für die Seite: `vorlage` ist der Name der Klasse im Katalog, `form` ihr Wort.
 
+### teilart
+
+```python
+def teilart(teile: Sequence[Teilart], liste: str) -> Teilart
+```
+
+Die Art der Teile der Liste `liste` – aus der Tafel `TEILE` eines Bauteils.
+
 ### ZeichnungInDerEbene
 
 ```python
@@ -193,14 +209,6 @@ def lagen(self) -> Dict[str, Tuple[float, float]]
 
 Kennung -> `(x, y)` jedes Knotens, in m.
 
-#### ZeichnungInDerEbene.teilart
-
-```python
-def teilart(self, liste: str) -> Teilart
-```
-
-Die Art der Teile der Liste `liste`.
-
 #### ZeichnungInDerEbene.netz
 
 ```python
@@ -208,14 +216,6 @@ def netz(self) -> Netz
 ```
 
 Die Knoten zum Weiterzeichnen: gleiche Koordinaten sind ein Knoten.
-
-#### ZeichnungInDerEbene._knoten
-
-```python
-def _knoten(self, netz: Netz, ort: Ort) -> str
-```
-
-Die Kennung des Knotens an `ort` – angelegt, wenn dort noch keiner liegt.
 
 #### ZeichnungInDerEbene._zeichnen
 

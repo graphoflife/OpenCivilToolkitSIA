@@ -1,5 +1,5 @@
 ---
-erzeugt: 792a4f2eb892
+erzeugt: 29821811c6ed
 art: modul
 tags: [modul]
 ---
@@ -81,25 +81,6 @@ Eine Wand mit dem Boden dahinter – siehe Dateikopf.
 - `beschreibung: str = ''` – Freier Text – geht in keine Rechnung ein.
 - `schichten: List[ErddruckschichtEintrag] = field(default_factory=list)` – Vom Kopf der Wand an nach unten; die unterste reicht mindestens bis zu ihrem Fuss.
 
-#### ErddruckEintrag.neu
-
-```python
-@classmethod
-def neu(cls, kennung: str='', name: str='', *, sprache: str='de') -> 'ErddruckEintrag'
-```
-
-Eine frische Wand, wie die Oberfläche sie anlegt: mit einer Schicht, so tief wie sie.
-
-#### ErddruckEintrag.schicht
-
-```python
-def schicht(self, name: str, **felder: Any) -> ErddruckschichtEintrag
-```
-
-Eine Schicht unten anfügen – den Boden als Kennung eines Materials,
-`boden="bo1"`, die Dicke in m, `verhalten` als Wort, wie in der
-Datei: `verhalten="undrainiert"`.
-
 #### ErddruckEintrag.regeln
 
 ```python
@@ -122,10 +103,8 @@ schon das Feld ab.
 - [[opencivil.projekt.boden]]
 - [[opencivil.projekt.eintraege]]
 - [[opencivil.projekt.felder]]
-- [[opencivil.projekt.lesen]]
 - [[opencivil.projekt.materialfelder]]
 - [[opencivil.projekt.meldung]]
-- [[opencivil.projekt.namen]]
 
 ## Gebraucht von
 

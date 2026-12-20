@@ -14605,6 +14605,8 @@
       "stichworte": [
         "Bodenwahl",
         "MitSchichten",
+        "MitSchichten.neu",
+        "MitSchichten.schicht",
         "MitSchichten.schicht_anlegen"
       ]
     },
@@ -14716,7 +14718,6 @@
         "AussparungEintrag",
         "PlattenbereichEintrag",
         "DurchstanzEintrag",
-        "DurchstanzEintrag.neu",
         "DurchstanzEintrag.regeln",
         "DurchstanzEintrag.aussparung",
         "DurchstanzEintrag.plattenbereich",
@@ -14729,6 +14730,7 @@
       "art": "modul",
       "kurz": "die Teile einer Projektbeschreibung.",
       "stichworte": [
+        "angehaengt",
         "_feldnamen",
         "Beschreibung",
         "Beschreibung.regeln",
@@ -14802,8 +14804,6 @@
       "stichworte": [
         "ErddruckschichtEintrag",
         "ErddruckEintrag",
-        "ErddruckEintrag.neu",
-        "ErddruckEintrag.schicht",
         "ErddruckEintrag.regeln"
       ]
     },
@@ -15102,15 +15102,15 @@
         "_kennungen",
         "Netz",
         "Netz.an",
+        "Netz.bei",
         "Netz.lage",
         "Form",
         "Teilart",
         "Teilart.als_dict",
+        "teilart",
         "ZeichnungInDerEbene",
         "ZeichnungInDerEbene.lagen",
-        "ZeichnungInDerEbene.teilart",
         "ZeichnungInDerEbene.netz",
-        "ZeichnungInDerEbene._knoten",
         "ZeichnungInDerEbene._zeichnen",
         "ZeichnungInDerEbene._anlegen"
       ]
@@ -15127,7 +15127,6 @@
         "PfahlEintrag.neu",
         "PfahlEintrag.schichten_tragen",
         "PfahlEintrag.bohrpfahl",
-        "PfahlEintrag.schicht",
         "PfahlEintrag.kombination",
         "PfahlEintrag.boden_unter_dem_fuss",
         "PfahlEintrag.fallnamen",
@@ -15322,7 +15321,6 @@
       "stichworte": [
         "SchichtEintrag",
         "SetzungEintrag",
-        "SetzungEintrag.neu",
         "SetzungEintrag.schicht"
       ]
     },
@@ -15394,7 +15392,6 @@
         "MitStabnetz.anteil_auf",
         "MitStabnetz.netz",
         "MitStabnetz._neuer_knoten",
-        "MitStabnetz.teilart",
         "MitStabnetz.teile_der",
         "MitStabnetz._neue_kennung",
         "MitStabnetz._gelesen",

@@ -1,5 +1,5 @@
 ---
-erzeugt: b48ecd421304
+erzeugt: 95719011b183
 art: modul
 tags: [modul]
 ---
@@ -69,11 +69,9 @@ erste, den es unter `namen` noch nicht gibt, in `sprache`.
 - [[opencivil.mcp.sitzung]]
 - [[opencivil.projekt.boden]]
 - [[opencivil.projekt.erdbeben]]
-- [[opencivil.projekt.erddruck]]
 - [[opencivil.projekt.faelle]]
 - [[opencivil.projekt.fundament]]
 - [[opencivil.projekt.grundbruch]]
 - [[opencivil.projekt.pfahl]]
 - [[opencivil.projekt.platte]]
 - [[opencivil.projekt.projekt]]
-- [[opencivil.projekt.setzung]]

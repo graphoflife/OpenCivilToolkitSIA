@@ -17,7 +17,9 @@ from __future__ import annotations
 
 import functools
 from dataclasses import KW_ONLY, MISSING, asdict, dataclass, field, fields
-from typing import Any, Callable, ClassVar, Dict, Iterable, Iterator, List, Mapping, Optional, Tuple
+from typing import (
+    Any, Callable, ClassVar, Dict, Iterable, Iterator, List, Mapping, Optional, Tuple, TypeVar,
+)
 
 from opencivil.core.einheiten import (
     GRAD, KN, KN_PRO_M, KNM, M, MM, PROMILLE, PROZENT,
@@ -48,6 +50,15 @@ from opencivil.nachweis.knicken import KRIECHZAHL as KNICK_KRIECHZAHL
 from opencivil.nachweis.verformung import KRIECHZAHL as VERFORMUNG_KRIECHZAHL
 from opencivil.querschnitt.zugseite import UM_Y, Zugseite
 from opencivil.spannungsanalyse import Analyseart
+
+
+Neu = TypeVar("Neu")
+
+
+def angehaengt(liste: List[Neu], eintrag: Neu) -> Neu:
+    """``eintrag``, an ``liste`` angehaengt -- fuer die Methoden, die ihn zurueckgeben."""
+    liste.append(eintrag)
+    return eintrag
 
 
 # ===========================================================================
@@ -526,9 +537,8 @@ class VerformungEintrag(Beschreibung):
     def fall(self, name: str, *, w: float, laenge: float,
              zugseite: Zugseite = VerformungsfallEintrag.zugseite) -> VerformungsfallEintrag:
         """Einen Fall anfuegen -- w in mm, die Spannweite in m."""
-        eintrag = VerformungsfallEintrag(name=name, w=w, laenge=laenge, zugseite=zugseite)
-        self.faelle.append(eintrag)
-        return eintrag
+        return angehaengt(self.faelle, VerformungsfallEintrag(name=name, w=w, laenge=laenge,
+                                                              zugseite=zugseite))
 
 
 
@@ -777,9 +787,8 @@ class Gebrauchsliste(Beschreibung):
 
     def lastfall(self, name: str, **werte: float):
         """Einen eigenen Lastfall anfuegen -- kNm und kN, Zug positiv."""
-        eintrag = self.FALL.aus_dict({"name": name, **werte}, Ort(self.BAUTEIL, "faelle"))
-        self.faelle.append(eintrag)
-        return eintrag
+        return angehaengt(self.faelle, self.FALL.aus_dict({"name": name, **werte},
+                                                          Ort(self.BAUTEIL, "faelle")))
 
     def namensliste(self, feld: str, kombinationen: List[Any], was: str) -> Fallnamen:
         """
