@@ -12484,7 +12484,6 @@
       "kurz": "eine Blechverbunddecke nach SIA 264:2014, 5.4.",
       "stichworte": [
         "_stellen",
-        "_bezug",
         "KennzahlenBlechQA",
         "KennzahlenBlechQA.rechne",
         "KennzahlenBlechQA._form",
@@ -12611,7 +12610,6 @@
       "art": "modul",
       "kurz": "was ein gezeichneter Querschnitt aufnimmt, ohne Einwirkung.",
       "stichworte": [
-        "_achse",
         "_getragen",
         "_einheit",
         "KennzahlenQA",
@@ -12669,6 +12667,7 @@
         "StahlBiegungQA._linear",
         "minderung",
         "krafttabelle",
+        "bezug_von",
         "momentsummen",
         "probe",
         "glied_text",
@@ -12684,7 +12683,6 @@
       "kurz": "was ein gezeichneter Stahlquerschnitt aufnimmt, ohne Einwirkung.",
       "stichworte": [
         "_ohne_klammern",
-        "_achse",
         "KennzahlenStahlQA",
         "KennzahlenStahlQA.rechne",
         "KennzahlenStahlQA._summe",
@@ -12728,6 +12726,8 @@
       "kurz": "was Kennzahlen und Nachweise eines Stahlquerschnitts teilen.",
       "stichworte": [
         "stoffbezuege",
+        "querkraftrichtungen",
+        "hauptachsen_hinweis",
         "Stahlwerte",
         "Stahlwerte.wert",
         "Stahlwerte.zahl",
@@ -12767,7 +12767,6 @@
       "art": "modul",
       "kurz": "was ein Verbundquerschnitt aufnimmt, ohne Einwirkung.",
       "stichworte": [
-        "_achse",
         "verbund_von",
         "KennzahlenVerbundQA",
         "KennzahlenVerbundQA.rechne",
@@ -16226,6 +16225,7 @@
         "Zugseite.psi",
         "Zugseite.moment",
         "Zugseite.um_y",
+        "Zugseite.achse",
         "Zugseite.raender",
         "Zugseite.gegen",
         "Zugseite.positiv",

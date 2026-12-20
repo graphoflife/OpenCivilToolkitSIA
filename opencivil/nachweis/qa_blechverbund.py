@@ -50,7 +50,8 @@ from opencivil.core.wert import Wert
 from opencivil.material.basis import Baustoff
 from opencivil.nachweis.lastfallnachweis import Lastfallnachweis
 from opencivil.nachweis.qa_stahl import (
-    JENSEITS, MOMENT_UM, biegung_belastet, einwirkung, krafttabelle, momentsummen, probe,
+    JENSEITS, MOMENT_UM, bezug_von, biegung_belastet, einwirkung, krafttabelle, momentsummen,
+    probe,
 )
 from opencivil.nachweis.qa_verbund_kennzahlen import verbund_von
 from opencivil.nachweis.qa_verbund_werte import SPANNUNG, Verbundwerte, festigkeiten, stoffbezuege
@@ -110,11 +111,6 @@ def _stellen(zahl: float, hoechstens: int = 4) -> int:
         if abs(round(zahl, stellen) - zahl) < 1e-12:
             return stellen
     return hoechstens
-
-
-def _bezug(e: Eingaben) -> Tuple[float, float]:
-    """Der Schwerpunkt der Analyse in mm -- der Bezugspunkt der Momente."""
-    return e.g("y_S").si * 1e3, e.g("z_S").si * 1e3
 
 
 class KennzahlenBlechQA(Kennzahlprozedur):
@@ -185,7 +181,7 @@ class KennzahlenBlechQA(Kennzahlprozedur):
         form = self._form(p)
         self._normalkraft(p, werte, ergebnis)
         for seite in SEITEN:
-            self._biegung(p, werte, ergebnis, seite, _bezug(e))
+            self._biegung(p, werte, ergebnis, seite, bezug_von(e))
         self._querkraft(p, e, form, ergebnis)
         self._laengsschub(p, form, ergebnis)
         self._schlankheit(p, form, ergebnis)
@@ -413,7 +409,7 @@ class BlechBiegungQA(Lastfallnachweis):
         p.ansatz(r"\alpha_{eff} = \frac{M_{Rd}}{M_{Ed}} \qquad M_{Ed} = |M_{y,Ed}|",
                  titel=T("Erfüllungsgrad bei fester Normalkraft – einachsig um y"),
                  referenz=bd.REFERENZ_EINACHSIG)
-        bezug = _bezug(e)
+        bezug = bezug_von(e)
         return self.je_fall(p, lambda fall, zwischen: self._ein_fall(
             p, zwischen, werte, bezug, fall))
 

@@ -1,5 +1,5 @@
 ---
-erzeugt: b04a32e99edf
+erzeugt: bd46d771274e
 art: modul
 tags: [modul]
 ---
@@ -48,14 +48,6 @@ Die Schubwaende verteilen und widerstehen wie im Nachweis
 der Last, darum genuegt je Richtung eine Einheitslast.
 
 ## Inhalt
-
-### _achse
-
-```python
-def _achse(seite: Zugseite) -> str
-```
-
-Um welche Achse ein Moment diese Seite zieht: y fuer unten und oben, sonst z.
 
 ### _getragen
 

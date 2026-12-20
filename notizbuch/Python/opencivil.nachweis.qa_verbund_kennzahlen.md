@@ -1,5 +1,5 @@
 ---
-erzeugt: 3a950f88ea66
+erzeugt: e1d4cf1376bd
 art: modul
 tags: [modul]
 ---
@@ -40,14 +40,6 @@ voller Verduebelung; was die Duebel eines Lastfalls erlauben, rechnet sein
 Nachweis. Knicken und Kippen gehoeren dem Traeger.
 
 ## Inhalt
-
-### _achse
-
-```python
-def _achse(seite: Zugseite) -> str
-```
-
-Um welche Achse ein Moment diese Seite zieht.
 
 ### verbund_von
 
@@ -110,11 +102,11 @@ def _summe(self, p: Protokoll, werte: Verbundwerte, ergebnis: Dict[str, Groesse]
 - [[opencivil.material.basis]]
 - [[opencivil.nachweis.qa_stahl]]
 - [[opencivil.nachweis.qa_stahl_kennzahlen]]
+- [[opencivil.nachweis.qa_stahl_werte]]
 - [[opencivil.nachweis.qa_verbund_werte]]
 - [[opencivil.querschnitt.analyse]]
 - [[opencivil.querschnitt.plastisch]]
 - [[opencivil.querschnitt.zugseite]]
-- [[opencivil.stabwerk.stabquerschnitt]]
 - [[opencivil.stahlbau.querschnitt]]
 - [[opencivil.verbund.duebel]]
 - [[opencivil.verbund.querschnitt]]

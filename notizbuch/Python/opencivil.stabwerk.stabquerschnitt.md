@@ -1,5 +1,5 @@
 ---
-erzeugt: 244d91f6015d
+erzeugt: e96cd04256ef
 art: modul
 tags: [modul]
 ---
@@ -316,9 +316,7 @@ So viele Nachkommastellen, wie ein Mass hat – 8.75 bleibt 8.75, bis drei.
 ## Gebraucht von
 
 - [[opencivil.erdbeben.ersatzkraft]]
-- [[opencivil.nachweis.qa_holz_werte]]
-- [[opencivil.nachweis.qa_stahl_kennzahlen]]
-- [[opencivil.nachweis.qa_verbund_kennzahlen]]
+- [[opencivil.nachweis.qa_stahl_werte]]
 - [[opencivil.projekt.aufbau.balkensystem]]
 - [[opencivil.projekt.balkensystem]]
 - [[opencivil.projekt.balkensystem3d]]

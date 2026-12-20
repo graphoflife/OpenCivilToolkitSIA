@@ -1,5 +1,5 @@
 ---
-erzeugt: 3dacd6b9d664
+erzeugt: 6a9b9e678d4d
 art: modul
 tags: [modul]
 ---
@@ -161,6 +161,14 @@ ihre Summe `N` – der Anfang der Probe eines plastischen Zustands, im
 Stahl wie im Verbund. `namen` je Teil, auf den ein Block zeigt;
 `linien` je Nulllinie, wo sie liegt – im Verbund mit
 Teilverduebelung zwei, mit derselben Zugrichtung.
+
+### bezug_von
+
+```python
+def bezug_von(e: Eingaben) -> Tuple[float, float]
+```
+
+Der Schwerpunkt der Analyse in mm – der Bezugspunkt der Momente.
 
 ### momentsummen
 

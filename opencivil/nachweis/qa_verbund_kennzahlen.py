@@ -41,15 +41,15 @@ from opencivil.material.basis import Baustoffart
 from opencivil.core.latex import Mathe
 from opencivil.core.protokoll import Protokoll, Zwischenwerte
 from opencivil.core.sprache import T, verbunden
-from opencivil.nachweis.qa_stahl import MOMENT_UM, krafttabelle, momentsummen
+from opencivil.nachweis.qa_stahl import MOMENT_UM, bezug_von, krafttabelle, momentsummen
 from opencivil.nachweis.qa_stahl_kennzahlen import querkraft
+from opencivil.nachweis.qa_stahl_werte import hauptachsen_hinweis, querkraftrichtungen
 from opencivil.nachweis.qa_verbund_werte import (
     MIT_BETA, SPANNUNG, Verbundwerte, beta, festigkeiten, klassen, stoffbezuege,
 )
 from opencivil.querschnitt.analyse import Querschnittsanalyse
 from opencivil.querschnitt.plastisch import DRUCK
 from opencivil.querschnitt.zugseite import Zugseite
-from opencivil.stabwerk.stabquerschnitt import keine_hauptachsen
 from opencivil.stahlbau.querschnitt import normale
 from opencivil.verbund import duebel as vd
 from opencivil.verbund import widerstand as vw
@@ -69,11 +69,6 @@ AUF_NULL = T("Der Widerstand steht darum auf null.")
 VOLLE_VERDUEBELUNG = (T("Gerechnet mit voller Verdübelung, wie 5.1.2.1 es annimmt: Stahl und "
                         "Beton tragen zusammen, ohne Schlupf."))
 MIT_DUEBELN = T("Was die Dübel eines Lastfalls erlauben, rechnet sein Nachweis.")
-
-
-def _achse(seite: Zugseite) -> str:
-    """Um welche Achse ein Moment diese Seite zieht."""
-    return "y" if seite.um_y else "z"
 
 
 def verbund_von(analyse: Querschnittsanalyse) -> Verbundquerschnitt:
@@ -103,14 +98,12 @@ class KennzahlenVerbundQA(Kennzahlprozedur):
              T("plastisch, ohne Knicken – null, wo ein Blech über Klasse 2 liegt"),
              referenz=REFERENZ_14)
         for seite in analyse.zugseiten:
-            dazu(f"M_Rd_{seite.value}", rf"M_{{{_achse(seite)},Rd}}^{{{seite.zeichen}}}", KNM,
+            dazu(f"M_Rd_{seite.value}", rf"M_{{{seite.achse},Rd}}^{{{seite.zeichen}}}", KNM,
                  T("Plastischer Momentenwiderstand bei N = 0, {seite.beschriftung}", seite=seite),
                  verbunden((T("Momentenwiderstand"), seite.beschriftung), ", "),
                  T("plastisch, volle Verdübelung, ohne Kippen – null, wo er so nicht gilt"),
                  referenz=vw.REFERENZ_PLASTISCH)
-        # Querkraft tragen nur Profile; in y nur, wo auch um z gebogen wird.
-        self.richtungen = ([] if not self.stahl.profile
-                           else ["z", "y"] if Zugseite.LINKS in analyse.zugseiten else ["z"])
+        self.richtungen = querkraftrichtungen(self.stahl, analyse.zugseiten)
         for r in self.richtungen:
             dazu(f"V_{r}_Rd", rf"V_{{{r},Rd}}", KN, T("Querkraftwiderstand in {r}, Stahl allein",
                                                       r=r),
@@ -145,7 +138,7 @@ class KennzahlenVerbundQA(Kennzahlprozedur):
               "dabei."))
         ergebnis: Dict[str, Groesse] = {}
         werte = Verbundwerte(self.verbund, e, self.analyse.wahl)
-        bezug = (e.g("y_S").si * 1e3, e.g("z_S").si * 1e3)
+        bezug = bezug_von(e)
         self._hinweise(p, e)
         p.titel(T("Festigkeiten"), ebene=3)
         festigkeiten(p, werte)
@@ -214,13 +207,7 @@ class KennzahlenVerbundQA(Kennzahlprozedur):
                         "weiss das Werkzeug nicht: wo sie gedrückt sind, liegen sie über Klasse "
                         "2, und der Verbundquerschnitt rechnet dort nicht plastisch. Querkraft "
                         "tragen nur Profile.", namen=namen))
-        text = keine_hauptachsen(
-            T("Querschnittsanalyse «{self.analyse.name}»", self=self),
-            *(e.g(k).si for k in ("I_y", "I_z", "I_yz")), was=T("den Querschnitt"),
-            folge=T("Die Widerstände gelten mit der Nulllinie parallel zu y oder z und sind darum"
-                    " nur genähert."))
-        if text:
-            p.hinweis(text)
+        hauptachsen_hinweis(p, e, self)
         p.annahme(VOLLE_VERDUEBELUNG if self.duebel is None
                   else verbunden((VOLLE_VERDUEBELUNG, MIT_DUEBELN)))
 
@@ -283,7 +270,7 @@ class KennzahlenVerbundQA(Kennzahlprozedur):
         bloecke = x.starr.bloecke(x.linie)
         krafttabelle(p, zwischen, bloecke, self.verbund.namen, x.plastisch.linien,
                      titel=T("Kräfte im plastischen Zustand, {seite.beschriftung}", seite=seite))
-        achse = _achse(seite)
+        achse = seite.achse
         M = momentsummen(bloecke, bezug)[achse]
         M_pl = zwischen.moment(f"M_{achse}_int", f"M_{{{achse},pl,Rd}}", M,
                                T("Plastischer Momentenwiderstand, ohne β"))
