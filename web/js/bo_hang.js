@@ -105,7 +105,7 @@ export function hangBild(hang, kern) {
     linie([[xr, oben(xr)], [xr, oben(xr) + tpx]], 'bo-lamelle')]);
   const xt = xr + 26;
   const wasser = hang.grundwasser === 'hangparallel';
-  const tw = wasser ? Math.min(hang.t_w / hang.t, SPIEGEL_UNTEN) * t : null;
+  const tw = wasser ? Math.min(hang.t_w / hang.t, SPIEGEL_UNTEN) * tpx : null;
   // Die Schrift von t steht mitten in der grösseren Lücke, die der Spiegel zwischen Gelände und Gleitfläche lässt.
   const tiefe = wasser && tw > 0 && tw < tpx ? (tw > tpx / 2 ? tw / 2 : (tw + tpx) / 2) : tpx / 2;
   const teile = [boden, ...fort(0), ...fort(tpx),

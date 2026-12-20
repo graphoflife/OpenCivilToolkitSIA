@@ -17,6 +17,13 @@ Sie sind keine Vereinfachung und haben je einen eigenen Commit.
   Ziffer 4.3.6.3.1; dort steht aber der Durchstanzwiderstand (Gl. 58).
   k_r steht in 4.3.6.3.2 (SIA 262:2025, S. 62, am Seitenbild geprüft), wie
   es die App «Durchstanzen» schon sagte.
+- **Böschung: die Wasserlinie im unendlich langen Hang ist zurück.** Seit
+  den Sprachen (Commit c1e39102, 2026-12-14) rechnete das Bild die Tiefe
+  des Spiegels mit der Übersetzungsfunktion `t` statt mit der Tiefe `tpx`
+  im Bild; heraus kam keine Zahl. Bei hangparallelem Grundwasser fehlten
+  darum Wasserlinie, Wasserzeichen, Strömungspfeil und das Mass t_w. Im
+  Browser geprüft: mit α = 20°, t = 3 m und t_w = 1 m steht alles wieder
+  da.
 
 ---
 
