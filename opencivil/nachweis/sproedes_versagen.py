@@ -45,7 +45,8 @@ from opencivil.core.sprache import T
 from opencivil.core.wert import Wert
 from opencivil.nachweis.lagennachweis import Lagennachweis
 from opencivil.nachweis.rissgroessen import (
-    RissmomentRechteck, protokoll_rissmoment_rechteck, rissmoment_rechteck, rissmoment_wert,
+    RissmomentRechteck, protokoll_rissmoment_rechteck, rissbezuege_platte, rissmoment_rechteck,
+    rissmoment_wert,
 )
 from opencivil.querschnitt.platte import Bewehrungslage, Richtung
 
@@ -93,9 +94,7 @@ class SproedesVersagen(Lagennachweis):
             titel=T("Sprödes Versagen {richtung.beschriftung} – {querschnitt.name}",
                     richtung=richtung, querschnitt=querschnitt),
             bezuege=[
-                Eingabebezug("h", querschnitt.id_von("h")),
-                Eingabebezug("b", querschnitt.id_breite(richtung)),
-                Eingabebezug("f_ctm", querschnitt.beton.id_von("f_ctm")),
+                *rissbezuege_platte(querschnitt, richtung),
                 # Je Seite der passende Eckwert: die untere Lage traegt das
                 # positive Moment, die obere das negative.
                 *[Eingabebezug(f"M_Rd_{lage.nummer}",

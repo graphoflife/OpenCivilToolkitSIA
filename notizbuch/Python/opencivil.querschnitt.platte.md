@@ -1,5 +1,5 @@
 ---
-erzeugt: 77987386eafc
+erzeugt: e90933081ca5
 art: modul
 tags: [modul]
 ---
@@ -470,6 +470,7 @@ Rechnung sehen statt nur die Zahl.
 - [[opencivil.nachweis.mindestbewehrung]]
 - [[opencivil.nachweis.querkraft]]
 - [[opencivil.nachweis.querkraft_buegel]]
+- [[opencivil.nachweis.rissgroessen]]
 - [[opencivil.nachweis.spannungsbegrenzung]]
 - [[opencivil.nachweis.sproedes_versagen]]
 - [[opencivil.nachweis.sproedes_versagen_zug]]

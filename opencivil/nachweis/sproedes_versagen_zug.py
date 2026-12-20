@@ -39,14 +39,13 @@ from __future__ import annotations
 from dataclasses import dataclass
 from typing import Dict, List, Sequence, Tuple
 
-from opencivil.core.berechnung import Eingabebezug, Eingaben
+from opencivil.core.berechnung import Eingaben
 from opencivil.core.latex import angabe, vergleich
 from opencivil.core.nachweis import Fallausgang, Nachweis, Vergleich
 from opencivil.core.protokoll import Protokoll, Zwischenwerte
-from opencivil.core.sprache import T, verbunden
+from opencivil.core.sprache import T
 from opencivil.core.wert import Wert
-from opencivil.nachweis.lagennachweis import Lagennachweis
-from opencivil.nachweis.rissgroessen import protokoll_risskraft_platte
+from opencivil.nachweis.lagennachweis import Risskraftlagen
 from opencivil.nachweis.risskraftnachweis import Risskraftnachweis
 from opencivil.nachweis.spannungsgrenzen import je_stahl
 from opencivil.nachweis.stabgrenzen import Stabangabe
@@ -95,7 +94,7 @@ class Zuglage(Fallausgang):
         return self.a_s * self.f_yd
 
 
-class SproedesVersagenZug(Zugversagen, Lagennachweis):
+class SproedesVersagenZug(Zugversagen, Risskraftlagen):
     """
     Sproedes Versagen unter Zug an der Platte: je Lage der Tragrichtung ihr
     Widerstand gegen die Risskraft ihrer Haelfte
@@ -104,30 +103,11 @@ class SproedesVersagenZug(Zugversagen, Lagennachweis):
     ganze Dicke, und eine Haelfte ohne Stahl versagt.
     """
 
-    NUR_MIT_STAHL = False
-
     def __init__(self, querschnitt, richtung: Richtung) -> None:
-        super().__init__(
-            querschnitt, [l for l in querschnitt.lagen if l.richtung is richtung],
-            richtung=richtung,
-            basis=f"{querschnitt.id}.nachweis.sproede_zug.{richtung.value}",
-            titel=verbunden((verbunden((self.THEMA, richtung.beschriftung)), querschnitt.name),
-                            " – "),
-            bezuege=[
-                Eingabebezug("h", querschnitt.id_von("h")),
-                Eingabebezug("b", querschnitt.id_breite(richtung)),
-                Eingabebezug("f_ctm", querschnitt.beton.id_von("f_ctm")),
-            ],
-            posten=("a_s",), stahl=("f_yd",))
+        super().__init__(querschnitt, richtung, kurz="sproede_zug", posten=("a_s",),
+                         stahl=("f_yd",))
 
     # -- Rechnen ------------------------------------------------------------
-
-    def ansatz(self, e: Eingaben, p: Protokoll) -> Wert:
-        """Die Risskraft der gezogenen Querschnittshaelfte, ueber die ganze Dicke."""
-        p.titel(verbunden((self.THEMA, self.richtung.beschriftung), " – "))
-        p.erklaerung(self.EINLEITUNG)
-        return protokoll_risskraft_platte(p, e, Zwischenwerte(self.id), begrenzt=False,
-                                          referenz=self.REFERENZ)
 
     def eine_lage(self, e: Eingaben, lage: Bewehrungslage, N_Riss: Wert) -> Zuglage:
         erg = Zuglage(lage=lage)

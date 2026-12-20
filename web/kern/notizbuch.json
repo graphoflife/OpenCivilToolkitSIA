@@ -12397,7 +12397,9 @@
         "Lagennachweis.grad_des_teils",
         "Lagennachweis.ansatz",
         "Lagennachweis.eine_lage",
-        "Lagennachweis.protokoll_lage"
+        "Lagennachweis.protokoll_lage",
+        "Risskraftlagen",
+        "Risskraftlagen.ansatz"
       ]
     },
     {
@@ -12448,7 +12450,6 @@
         "Lagenergebnis",
         "Normalzwang",
         "ZwaengungNormalkraft",
-        "ZwaengungNormalkraft.ansatz",
         "ZwaengungNormalkraft.eine_lage",
         "ZwaengungNormalkraft._n_s_adm",
         "ZwaengungNormalkraft.protokoll_lage",
@@ -13034,6 +13035,7 @@
         "RisskraftPlatte",
         "risskraft_platte",
         "protokoll_risskraft_platte",
+        "rissbezuege_platte",
         "Ecke",
         "Druckglied",
         "Vorspannung",
@@ -13223,7 +13225,6 @@
         "Zuglage",
         "Zuglage.N_Rd",
         "SproedesVersagenZug",
-        "SproedesVersagenZug.ansatz",
         "SproedesVersagenZug.eine_lage",
         "SproedesVersagenZug._n_rd",
         "SproedesVersagenZug.protokoll_lage",

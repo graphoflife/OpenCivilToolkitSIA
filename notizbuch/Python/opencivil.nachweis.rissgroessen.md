@@ -1,5 +1,5 @@
 ---
-erzeugt: 6ce2c1dab4da
+erzeugt: acc3e6a80fd5
 art: modul
 tags: [modul]
 ---
@@ -183,6 +183,14 @@ Plattenhaelfte, gerechnet und hergeleitet – aus den Eingaben `h`,
 `b` und `f_ctm`, fuer die Zwaengung auf Normalkraft und das sproede
 Versagen unter Zug. `referenz` steht an der Risskraft: sie gehoert dem
 Nachweis, der sie braucht. Zurueck kommt `N_Riss`, die Einwirkung beider.
+
+### rissbezuege_platte
+
+```python
+def rissbezuege_platte(querschnitt, richtung: Richtung) -> List[Eingabebezug]
+```
+
+Was die Protokolle der Platte lesen: `h`, `b` in `richtung` und `f_ctm`.
 
 ### Ecke
 
@@ -532,17 +540,18 @@ mitwirken; `referenz` steht an der Risskraft.
 - [[opencivil.querschnitt.analyse]]
 - [[opencivil.querschnitt.biegung]]
 - [[opencivil.querschnitt.geometrie]]
+- [[opencivil.querschnitt.platte]]
 - [[opencivil.querschnitt.randzone]]
 
 ## Gebraucht von
 
 - [[opencivil.fundament.konstruktiv]]
+- [[opencivil.nachweis.lagennachweis]]
 - [[opencivil.nachweis.mindestbewehrung]]
 - [[opencivil.nachweis.qa_gebrauch]]
 - [[opencivil.nachweis.richtungsnachweise]]
 - [[opencivil.nachweis.risskraftnachweis]]
 - [[opencivil.nachweis.sproedes_versagen]]
-- [[opencivil.nachweis.sproedes_versagen_zug]]
 - [[opencivil.spannungsanalyse.platte]]
 - [[opencivil.spannungsanalyse.riss]]
 - [[opencivil.spannungsanalyse.rissfrei]]
