@@ -17,9 +17,9 @@
  */
 
 import { karte } from './bausteine.js';
-import { auswahl, el, svgEl, wegDurch } from './dom.js';
+import { auswahl, el } from './dom.js';
 import {
-  BREITE, bogen, legende, linie, mass, pfeil, schraffur, text, textzeile, wasserzeichen, zahl,
+  BREITE, bildflaeche, bogen, legende, linie, mass, pfeil, schraffur, text, textzeile, vieleck, wasserzeichen, zahl,
 } from './gb_skizze.js';
 import { t } from './sprache.js';
 import { aendern, ansichtVon, eintragVon, zustand } from './zustand.js';
@@ -110,12 +110,7 @@ function situationsbild(g, s, fall) {
 
   const px = ([X, Y]) => [RAND + (X - links) * k, RAND + (oben - Y) * k];
   const hoehe = Math.round(2 * RAND + (oben - unten) * k);
-  const svg = svgEl('svg', {
-    viewBox: `0 0 ${BREITE} ${hoehe}`, class: 'gb-bild', role: 'img',
-    'aria-label': t('Situation des Grundbruchs {name}', { name: g.name }),
-  });
-  // Ein zu kurzer Pfeil ist null -- und `append(null)` schriebe «null» ins Bild.
-  const zeichne = (...teile) => svg.append(...teile.filter(Boolean));
+  const [svg, zeichne] = bildflaeche(hoehe, t('Situation des Grundbruchs {name}', { name: g.name }));
 
   // -- Boden: Gelände links geneigt, rechts waagrecht, darunter schraffiert --
   const gelaendeLinks = [[links, links * tanB], [0, 0]];
@@ -150,7 +145,7 @@ function situationsbild(g, s, fall) {
 
   // -- Fundament ------------------------------------------------------------
   const fundament = [[0, kopf], [b, kopf], sohleR, sohleL].map(px);
-  zeichne(svgEl('path', { d: `${wegDurch(fundament)} Z`, class: 'gb-fundament' }));
+  zeichne(vieleck(fundament, 'gb-fundament'));
 
   // -- Ausmittig: die wirksame Breite an der Sohle, die Last in ihrer Mitte --
   if (ausmitte && ausmitte.breite > 0) {

@@ -27,11 +27,11 @@
  */
 
 import {
-  achsenkreuz, fest, flaeche, formelText, legende, NR, punkt, schrittweite, strich,
+  achsenkreuz, fest, flaeche, formelText, legende, NR, punkt, strich,
 } from './achsen.js';
 import { karte } from './bausteine.js';
 import { beschriftungenEntzerren } from './diagramm.js';
-import { el, stilfarbe, svgEl } from './dom.js';
+import { el, mitTitel, stilfarbe, svgEl } from './dom.js';
 import { span } from './mathe.js';
 import { t } from './sprache.js';
 
@@ -63,16 +63,6 @@ const hof = () => ({ 'paint-order': 'stroke', stroke: stilfarbe('flaeche'), 'str
 /** Die Schrift der Zahlen und Namen im Diagramm -- wie im M-N-Diagramm. */
 const SCHRIFTGROESSE = 11;
 
-/**
- * Die Teilung einer Achse mit so vielen Nachkommastellen, wie ihr Schritt
- * verlangt: eine Krümmung von 0.004 1/m hiesse mit ganzen Zahlen überall 0.
- */
-function teilung([a, b], ziel = 8) {
-  const schritt = schrittweite(Math.abs(b - a) || 1, ziel);
-  const stellen = Math.max(0, Math.ceil(-Math.log10(schritt) - 1e-9));
-  return { ziel, format: (v) => fest(v, stellen) };
-}
-
 /** Eine Zahl mit Einheit, «-» als Minus. */
 function mitEinheit(wert, stellen, einheit) {
   return `${fest(wert, stellen).replace('-', '−')} ${einheit}`;
@@ -83,14 +73,6 @@ function beschriftung(attribute, inhalt) {
   return formelText(svgEl('text', {
     'font-size': SCHRIFTGROESSE, fill: stilfarbe('schrift'), ...hof(), ...attribute,
   }), inhalt);
-}
-
-/** Ein Tooltip für einen Punkt -- wie im M-N-Diagramm über `title`. */
-function mitTitel(knoten, text) {
-  const titel = svgEl('title');
-  titel.textContent = text;
-  knoten.append(titel);
-  return knoten;
 }
 
 // ===========================================================================
@@ -161,12 +143,12 @@ function hoehenfeld(bild, {
   const { svg, daten, x, y, feld } = achsenkreuz({
     breite, hoehe: HOEHE, rand,
     attribute: { x: links ? 0 : TEILUNG_FELDER, y: 0, width: breite, height: HOEHE },
-    x: { bereich, teilung: teilung(bereich, 6), null: true, titel },
+    x: { bereich, teilung: { ziel: 6 }, null: true, titel },
     // Die Höhe läuft nach unten. Das rechte Feld zieht dieselben Linien,
     // ohne Zahlen daran.
     y: {
       bereich: [bild.h, 0],
-      teilung: links ? teilung([0, bild.h], 8) : { ziel: 8, format: () => '' },
+      teilung: links ? { ziel: 8 } : { ziel: 8, format: () => '' },
       // Bis 2026-11-19 stand hier immer «ab Oberkante», auch bei Zug oben.
       titel: links ? t('z [mm]  (ab Rand {rand})', { rand: raender[0] }) : null,
     },
@@ -362,8 +344,8 @@ function linienkreuz(xBereich, yBereich, xTitel, yTitel, beschreibung) {
   return achsenkreuz({
     breite: BREITE, hoehe: HOEHE, rand: RAND,
     attribute: { class: 'mn', xmlns: NR, role: 'img', 'aria-label': beschreibung },
-    x: { bereich: xBereich, teilung: teilung(xBereich), null: true, titel: xTitel },
-    y: { bereich: yBereich, teilung: teilung(yBereich), null: true, titel: yTitel },
+    x: { bereich: xBereich, teilung: {}, null: true, titel: xTitel },
+    y: { bereich: yBereich, teilung: {}, null: true, titel: yTitel },
   });
 }
 

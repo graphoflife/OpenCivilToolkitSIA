@@ -52,10 +52,10 @@ import {
 } from './cad_ansicht.js';
 import {
   auswahlEigenschaften, cadApp, cadBereichMitListe, frischeAntwort, kernfehler, laengenzeile,
-  lagefelder, meldungenJe, meldungszeilen, mitTitel, vorgabe, zugleich,
+  lagefelder, meldungenJe, meldungszeilen, vorgabe, zugleich,
 } from './cad_app.js';
 import { knotenname } from './cad_modell.js';
-import { el, svgEl } from './dom.js';
+import { el, mitTitel, svgEl } from './dom.js';
 import { aktionen } from './qa_aktionen.js';
 import { BLECHDECKE } from './qa_blechdecke.js';
 import {

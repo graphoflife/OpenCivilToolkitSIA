@@ -16,9 +16,7 @@
 
 import { karte } from './bausteine.js';
 import { el, svgEl } from './dom.js';
-import {
-  BREITE, gruppe, legende, linie, mass, pfeil, text, zahl,
-} from './gb_skizze.js';
+import { bildflaeche, gruppe, legende, linie, mass, pfeil, text, zahl } from './gb_skizze.js';
 import { t } from './sprache.js';
 
 /** So gross steht der Kreis D im Bild, in px. */
@@ -147,11 +145,9 @@ function mikropfahl(q) {
  */
 export function querschnittKarte(q) {
   if (!(q?.D > 0)) return null;
-  const svg = svgEl('svg', {
-    viewBox: `0 0 ${BREITE} ${HOEHE}`, class: 'gb-bild', role: 'img',
-    'aria-label': q.art === 'bohrpfahl' ? t('Querschnitt des Bohrpfahls') : t('Querschnitt des Mikropfahls'),
-  });
-  svg.append(...(q.art === 'bohrpfahl' ? bohrpfahl(q) : mikropfahl(q)).filter(Boolean));
+  const [svg, zeichne] = bildflaeche(HOEHE,
+    q.art === 'bohrpfahl' ? t('Querschnitt des Bohrpfahls') : t('Querschnitt des Mikropfahls'));
+  zeichne(...(q.art === 'bohrpfahl' ? bohrpfahl(q) : mikropfahl(q)));
   return karte(t('Querschnitt'), [
     el('div.gb-bildhuelle', {}, [svg]),
     legende(q.legende),

@@ -21,9 +21,9 @@
 
 import { masszahl } from './achsen.js';
 import { karte, materialname } from './bausteine.js';
-import { el, svgEl } from './dom.js';
+import { el } from './dom.js';
 import {
-  BREITE, lagen, legende, linie, mass, pfeil, text, textzeile, wasserzeichen, zahl,
+  BREITE, bildflaeche, lagen, legende, linie, mass, pfeil, rechteck, text, textzeile, wasserzeichen, zahl,
 } from './gb_skizze.js';
 import { querschnittKarte } from './pf_querschnitt.js';
 import { verlaufKarten } from './pf_verlauf.js';
@@ -76,19 +76,12 @@ function situationsbild(pfahl, d) {
   const y = (z) => y0 + z * k;
   const rechts = BREITE - RAND;
   const hoehe = Math.round(y(tiefe) + UNTEN + RAND);
-  const svg = svgEl('svg', {
-    viewBox: `0 0 ${BREITE} ${hoehe}`, class: 'gb-bild', role: 'img',
-    'aria-label': t('Situation des Pfahls {name}', { name: pfahl.name }),
-  });
-  const zeichne = (...teile) => svg.append(...teile.filter(Boolean));
+  const [svg, zeichne] = bildflaeche(hoehe, t('Situation des Pfahls {name}', { name: pfahl.name }));
 
   // -- Schichten: Bänder mit Namen und Kennwerten ---------------------------
   schichten.forEach(({ schicht, z_o, z_u }, i) => {
     const [oben, dicke] = [y(z_o), (z_u - z_o) * k];
-    zeichne(svgEl('rect', {
-      x: LINKS.toFixed(1), y: oben.toFixed(1), width: (rechts - LINKS).toFixed(1),
-      height: dicke.toFixed(1), class: `sz-schicht sz-schicht-${i % 2}`,
-    }));
+    zeichne(rechteck(LINKS, oben, rechts - LINKS, dicke, `sz-schicht sz-schicht-${i % 2}`));
     const zeilen = dicke >= 50
       ? [[schicht.name], [`d = ${zahl(schicht.d, 2)} m`], bodenzeile(schicht)]
       : dicke >= 36 ? [[schicht.name], bodenzeile(schicht)] : dicke >= 16 ? [[schicht.name]] : [];
@@ -122,16 +115,10 @@ function situationsbild(pfahl, d) {
   const [kopf, unten] = [y(Math.max(pfahl.t_K, 0)), y(fuss)];
   const [l, r] = [ACHSE - breite / 2, ACHSE + breite / 2];
   const mikro = pfahl.art === 'mikropfahl';
-  zeichne(svgEl('rect', {
-    x: l.toFixed(1), y: kopf.toFixed(1), width: breite.toFixed(1),
-    height: (unten - kopf).toFixed(1), class: mikro ? 'pf-verpresskoerper' : 'gb-fundament',
-  }));
+  zeichne(rechteck(l, kopf, breite, unten - kopf, mikro ? 'pf-verpresskoerper' : 'gb-fundament'));
   if (mikro) {
     const stab = Math.min(Math.max((pfahl.d_a / 1000) * k, 3), breite - 4);
-    zeichne(svgEl('rect', {
-      x: (ACHSE - stab / 2).toFixed(1), y: kopf.toFixed(1), width: stab.toFixed(1),
-      height: (unten - kopf).toFixed(1), class: 'pf-stahl',
-    }));
+    zeichne(rechteck(ACHSE - stab / 2, kopf, stab, unten - kopf, 'pf-stahl'));
   }
   zeichne(
     text(r + 6, kopf - 7, [`D = ${zahl(pfahl.D, 0)} mm`], { klasse: 'gb-masstext' }),
@@ -144,10 +131,7 @@ function situationsbild(pfahl, d) {
   for (const s of stuecke) {
     const [a, e] = [y(s.z_o), y(s.z_u)];
     const lang = groesste > 0 ? (s.q_s / groesste) * BALKEN : 0;
-    zeichne(svgEl('rect', {
-      x: (r + 3).toFixed(1), y: a.toFixed(1), width: lang.toFixed(1),
-      height: (e - a).toFixed(1), class: 'pf-mantel',
-    }));
+    zeichne(rechteck(r + 3, a, lang, e - a, 'pf-mantel'));
     if (e - a >= 14) {
       zeichne(text(r + 9 + lang, (a + e) / 2 + 4,
         ['q', { unten: 's,k' }, ` = ${masszahl(s.q_s, d.groessen.q_s)}`], { klasse: 'pf-widerstand' }));

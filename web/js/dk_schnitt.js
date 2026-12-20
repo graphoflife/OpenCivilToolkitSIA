@@ -27,9 +27,9 @@
  */
 
 import { anschreiben, verlaufskurve, zeigerEinrichten } from './achsen.js';
-import { lagerSymbol } from './bs_symbole.js';
-import { zahlText } from './cad_ansicht.js';
-import { el, svgEl, wegDurch } from './dom.js';
+import { lagerSymbol, linie as strich } from './bs_symbole.js';
+import { text, zahlText } from './cad_ansicht.js';
+import { el, svgEl } from './dom.js';
 import { t } from './sprache.js';
 
 const BREITE = 640;
@@ -49,14 +49,6 @@ const STELLEN = 1;
 
 /** Die Farbe eines Verlaufs: Momente -- m_x der Platte, M eines Trägers -- wie M, Querkräfte wie V im Balkensystem. */
 const familie = (groesse) => (/^m/i.test(groesse) ? 'bs-d-m' : 'bs-d-v');
-
-function schrift([x, y], inhalt, klasse, anker = 'middle') {
-  const marke = svgEl('text', { x: x.toFixed(1), y: y.toFixed(1), class: klasse, 'text-anchor': anker });
-  marke.textContent = inhalt;
-  return marke;
-}
-
-const strich = (p, q, klasse) => svgEl('path', { d: wegDurch([p, q]), class: klasse });
 
 /**
  * Die Lager an derselben Stelle als eines -- wo der Schnitt durch eine Ecke
@@ -103,7 +95,7 @@ function system(svg, s, X, y, yVerlauf, zeilen) {
     svg.append(svgEl('rect', {
       x: X(u.von).toFixed(1), y: (y - BAND / 2).toFixed(1), width: (X(u.bis) - X(u.von)).toFixed(1),
       height: BAND, class: 'dk-s-traeger',
-    }), schrift([(X(u.von) + X(u.bis)) / 2, y - BAND / 2 - 4 - NAMENSZEILE * zeilen.get(u)], u.name, 'dk-s-name'));
+    }), text((X(u.von) + X(u.bis)) / 2, y - BAND / 2 - 4 - NAMENSZEILE * zeilen.get(u), u.name, 'dk-s-name'));
   }
   for (const l of lagerstellen(s.lager)) {
     // Ein Lager, das nichts hält, zeigt nichts.
@@ -115,7 +107,7 @@ function system(svg, s, X, y, yVerlauf, zeilen) {
     svg.append(l.vertikal
       ? lagerSymbol([x, y], { x: 'fest', z: 'fest', phi: l.eingespannt ? 'fest' : 'frei' }, 'dk-s-lager')
       : strich([x, y - 14], [x, y + 22], 'dk-s-symmetrie'));
-    svg.append(schrift([x, y + SYSTEM_UNTEN - 6], l.namen.join(', '), 'dk-s-name'));
+    svg.append(text(x, y + SYSTEM_UNTEN - 6, l.namen.join(', '), 'dk-s-name'));
   }
 }
 

@@ -29,7 +29,7 @@
 
 import { blickrichtung, richtungImBild, text } from './cad_ansicht.js';
 import { abstand, einheit, minus, skalar } from './cad_modell.js';
-import { svgEl, wegDurch } from './dom.js';
+import { mitTitel, svgEl, wegDurch } from './dom.js';
 
 /** Wie gross die Zeichen sind, in Bildpunkten. */
 export const GROESSE = {
@@ -472,8 +472,5 @@ export function unbestimmtSymbol(p, titel) {
   const g = svgEl('g', { class: 'bs-unbestimmt' });
   g.append(svgEl('circle', { cx: p[0], cy: p[1], r: 7 }),
     text(p[0] + 10, p[1] - 8, '?', 'bs-unbestimmt-text', 'start'));
-  const t = svgEl('title');
-  t.textContent = titel;
-  g.append(t);
-  return g;
+  return mitTitel(g, titel);
 }

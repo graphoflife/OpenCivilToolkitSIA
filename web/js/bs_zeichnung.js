@@ -59,7 +59,7 @@ import {
 } from './bs_eigenschaften.js';
 import { nachBild, umrissVon, zahlText } from './cad_ansicht.js';
 import {
-  cadApp, cadBereichMitListe, frischeAntwort, meldungenJe, mitTitel, teilname,
+  cadApp, cadBereichMitListe, frischeAntwort, meldungenJe, teilname,
 } from './cad_app.js';
 import { NAEHE } from './cad_eingabe.js';
 import {
@@ -74,7 +74,7 @@ import {
   systemart, systemkatalog, systemliste, werkzeuglastart,
 } from './bs_teile.js';
 import { KOORDINATEN_GENAU, zahlen } from './bs_zahlen.js';
-import { el, melden, svgEl, wegDurch } from './dom.js';
+import { el, melden, mitTitel, svgEl, wegDurch } from './dom.js';
 import { aktiverLastfall, lastfallFuerNeue, lastfallLeiste } from './lastfaelle.js';
 import { t } from './sprache.js';
 import { ausVorlage, eintragVon, kernAntwort } from './zustand.js';

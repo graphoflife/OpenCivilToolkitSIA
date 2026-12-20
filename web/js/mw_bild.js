@@ -41,10 +41,9 @@
 
 import { blickSymbol, kraftpfeil, streckenlast } from './bs_symbole.js';
 import {
-  ansichtNeu, einpassen, nachBild, pfad, text, umrissVon, zahlText,
+  festesBild, legendeneintrag as probe, nachBild, pfad, text, umrissVon, zahlText,
 } from './cad_ansicht.js';
-import { mitTitel } from './cad_app.js';
-import { el, svgEl } from './dom.js';
+import { el, mitTitel, svgEl } from './dom.js';
 import { stellungWort } from './zustand.js';
 import { standwort } from './achsen.js';
 import { aufzaehlen, t } from './sprache.js';
@@ -355,15 +354,7 @@ const BILD = { breite: 720, hoehe: [240, 520], rand: 56 };
 /** Die Wand als Bild, fest im Massstab -- mit Rand für die Ränder und die Masse der Pfeiler. */
 export function wandBild(modell, daten, stellungen) {
   const umriss = umrissVon((modell.knoten || []).map((k) => [k.x, k.y]), [[0, 0], [6, 3]]);
-  const [[x0, y0], [x1, y1]] = umriss;
-  const breit = Math.max(x1 - x0, 1);
-  const hoch = Math.max(y1 - y0, 1);
-  const hoehe = Math.min(BILD.hoehe[1], Math.max(BILD.hoehe[0],
-    (hoch / breit) * (BILD.breite - 2 * BILD.rand) + 2 * BILD.rand));
-  const v = ansichtNeu([1e-3, 1e5]);
-  Object.assign(v, { breite: BILD.breite, hoehe });
-  einpassen(v, umriss, { rand: BILD.rand });
-  const svg = svgEl('svg', { viewBox: `0 0 ${BILD.breite} ${hoehe.toFixed(0)}`, class: 'gb-bild mw-bild' });
+  const { v, svg } = festesBild(umriss, BILD, 'mw-bild');
   svg.append(wand(v, modell, {
     stuerze: daten?.stuerze || [], pfeiler: daten?.pfeiler || [], urteile: daten?.urteile || {}, stellungen,
     masse: true,
@@ -373,11 +364,6 @@ export function wandBild(modell, daten, stellungen) {
 
 /** Was die Stürze, die Farben der Urteile und die Ränder im Bild heissen -- unter ihm. */
 export function wandLegende(stellungen) {
-  const probe = (inhalt, wort) => {
-    const svg = svgEl('svg', { viewBox: '0 0 26 14', width: 26, height: 14, 'aria-hidden': 'true' });
-    svg.append(inhalt);
-    return el('span.dk-legende-eintrag', {}, [svg, wort]);
-  };
   const sturz = (art) => probe(svgEl('rect', { x: 1, y: 3, width: 24, height: 8, class: `mw-sturz ist-${art}` }),
     t('Sturz: {art}', { art: stellungWort(stellungen.sturz, art) }));
   const urteil = (zustand, wort) => probe(svgEl('rect', {

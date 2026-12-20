@@ -48,11 +48,10 @@
  */
 
 import {
-  ansichtNeu, einpassen, nachBild, pfad, text, umrissVon, zahlText,
+  festesBild, legendeneintrag as probe, nachBild, pfad, text, umrissVon, zahlText,
 } from './cad_ansicht.js';
 import { streckenlast } from './bs_symbole.js';
-import { mitTitel } from './cad_app.js';
-import { el, svgEl, wegDurch } from './dom.js';
+import { el, mitTitel, svgEl, wegDurch } from './dom.js';
 import { wasserzeichen } from './gb_skizze.js';
 import { standwort } from './achsen.js';
 import { t } from './sprache.js';
@@ -491,15 +490,7 @@ export function boeschungBild(modell, daten, worte) {
   for (const k of alleKoerper(daten)) punkte.push(...k.linie, ...(k.mitte ? [k.mitte] : []));
   for (const r of daten?.raster || []) punkte.push(...r.punkte.flat());
   const umriss = umrissVon(punkte, [[0, 0], [30, 15]]);
-  const [[x0, y0], [x1, y1]] = umriss;
-  const breit = Math.max(x1 - x0, 1);
-  const hoch = Math.max(y1 - y0, 1);
-  const hoehe = Math.min(BILD.hoehe[1], Math.max(BILD.hoehe[0],
-    (hoch / breit) * (BILD.breite - 2 * BILD.rand) + 2 * BILD.rand));
-  const v = ansichtNeu([1e-3, 1e5]);
-  Object.assign(v, { breite: BILD.breite, hoehe });
-  einpassen(v, umriss, { rand: BILD.rand });
-  const svg = svgEl('svg', { viewBox: `0 0 ${BILD.breite} ${hoehe.toFixed(0)}`, class: 'gb-bild bo-bild' });
+  const { v, svg } = festesBild(umriss, BILD, 'bo-bild');
   svg.append(boeschung(v, modell, {
     flaechen: daten?.flaechen || [], koerper: daten?.koerper || [], raster: daten?.raster || [],
     skala: daten?.skala || null, ausgeschlossen: daten?.ausgeschlossen || [], lasten: daten?.lasten || [],
@@ -525,11 +516,6 @@ function ankerprobe() {
  */
 export function boeschungLegende(modell, worte, daten) {
   const koerper = alleKoerper(daten);
-  const probe = (inhalt, wort) => {
-    const svg = svgEl('svg', { viewBox: '0 0 26 14', width: 26, height: 14, 'aria-hidden': 'true' });
-    svg.append(inhalt);
-    return el('span.dk-legende-eintrag', {}, [svg, wort]);
-  };
   return el('div.dk-legende', {}, [
     ...(modell.schichten || []).map((s, i) => probe(svgEl('rect', {
       x: 1, y: 2, width: 24, height: 10, class: `bo-schicht ist-farbe-${i % FARBEN}`,

@@ -49,9 +49,7 @@ import {
 } from './cad_fenster.js';
 import { abstand, auswahlTeil, knotenname } from './cad_modell.js';
 import { cadZeile } from './cad_palette.js';
-import {
-  bruchfeld, el, svgEl, zahlfeld,
-} from './dom.js';
+import { bruchfeld, el, zahlfeld } from './dom.js';
 import { t } from './sprache.js';
 import {
   beimVergessen, eintragAendern, eintragVon, katalog, mitteAendern, zustand,
@@ -551,13 +549,4 @@ export function teilname(a, kennung) {
   return knotenname(kennung) ?? (art ? `${art.heisst} ${kennung}` : kennung);
 }
 
-/** Ein Teil der Zeichnung mit den Meldungen des Kerns als Titel -- zu lesen beim Darüberfahren. */
-export function mitTitel(knoten, texte) {
-  if (texte?.length) {
-    const titel = svgEl('title');
-    titel.textContent = texte.join('\n');
-    knoten.append(titel);
-  }
-  return knoten;
-}
 

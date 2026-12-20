@@ -91,12 +91,10 @@ function verlaufsbild(z, g) {
   if (spitze > 0) {
     const [x, y] = imBild(z[i], werte[i]);
     const rechts = x < (bild.feld.links + bild.feld.rechts) / 2;
-    const schrift = svgEl('text', {
+    bild.daten.append(extrempunkt([x, y], klasse), svgEl('text', {
       x: (x + (rechts ? 6 : -6)).toFixed(1), y: Math.max(y - 6, bild.feld.oben + 10).toFixed(1),
-      'text-anchor': rechts ? 'start' : 'end', class: 'bs-d-text',
-    });
-    schrift.textContent = zahl(werte[i], stellen);
-    bild.daten.append(extrempunkt([x, y], klasse), schrift);
+      'text-anchor': rechts ? 'start' : 'end', class: 'bs-d-text', text: zahl(werte[i], stellen),
+    }));
   }
   return bild.svg;
 }

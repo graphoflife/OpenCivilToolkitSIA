@@ -405,11 +405,9 @@ function vorzeichenbild(einachsig, { torsion = true } = {}) {
     viewBox: '0 0 168 120', width: 168, height: 120, class: 'vorzeichenbild',
     role: 'img', 'aria-label': t('Vorzeichen: {teile}', { teile: teile.join(', ') }),
   });
-  const text = (x, y, inhalt, klasse = '', anker = 'middle') => {
-    const knoten = svgEl('text', { x, y, 'text-anchor': anker, class: klasse });
-    knoten.textContent = inhalt;
-    return knoten;
-  };
+  const text = (x, y, inhalt, klasse = '', anker = 'middle') => svgEl('text', {
+    x, y, 'text-anchor': anker, class: klasse, text: inhalt,
+  });
   const pfeil = (x1, y1, x2, y2, klasse) => {
     const g = svgEl('g', { class: klasse });
     const winkel = Math.atan2(y2 - y1, x2 - x1);

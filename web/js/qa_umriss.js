@@ -27,7 +27,7 @@
  * nicht kennt (`ohneUmriss`).
  */
 
-import { mitTitel } from './cad_app.js';
+import { mitTitel } from './dom.js';
 import { stabKreis } from './qa_elemente.js';
 
 /**

@@ -58,10 +58,10 @@ import {
 import {
   nachBild, pfad, text, zahlText,
 } from './cad_ansicht.js';
-import { jaNein, mitTitel, zahlfeldMitVar } from './cad_app.js';
+import { jaNein, zahlfeldMitVar } from './cad_app.js';
 import { abstand } from './cad_modell.js';
 import { cadZeile } from './cad_palette.js';
-import { el, svgEl, zahlfeld } from './dom.js';
+import { el, mitTitel, svgEl, zahlfeld } from './dom.js';
 import { sinnbild } from './sinnbilder.js';
 import { t } from './sprache.js';
 import { anzeigename, eintragVon, feldangabe, katalog } from './zustand.js';

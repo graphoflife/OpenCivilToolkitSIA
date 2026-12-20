@@ -34,9 +34,9 @@
 
 import { VAR, mitVar, wahlSchalter } from './bausteine.js';
 import { zahlText } from './cad_ansicht.js';
-import { mitTitel, zahlfeldMitVar } from './cad_app.js';
+import { zahlfeldMitVar } from './cad_app.js';
 import { cadZeile, schalterzeile } from './cad_palette.js';
-import { el } from './dom.js';
+import { el, mitTitel } from './dom.js';
 import { stabKreis, stoffzeile } from './qa_elemente.js';
 import { t } from './sprache.js';
 import { eintragVon, feldangabe, katalog, stellung } from './zustand.js';

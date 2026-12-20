@@ -26,7 +26,8 @@ import {
 } from './bausteine.js';
 import { el, leerzustand, svgEl, wegDurch } from './dom.js';
 import {
-  BREITE, bogen, lagen, legende, linie, pfeil, text, textzeile, wasserzeichen, zahl, zeichenteile,
+  BREITE, bildflaeche, bogen, lagen, legende, linie, pfeil, text, textzeile, vieleck, wasserzeichen, zahl,
+  zeichenteile,
 } from './gb_skizze.js';
 import { t } from './sprache.js';
 import {
@@ -159,11 +160,7 @@ function bodenzeile(s) {
 function situationsbild(e, d, mitKeil) {
   const m = massstab(e, d);
   const { px, py } = m;
-  const svg = svgEl('svg', {
-    viewBox: `0 0 ${BREITE} ${m.hoehe}`, class: 'gb-bild', role: 'img',
-    'aria-label': t('Erddruck auf die Wand {name}', { name: e.name }),
-  });
-  const zeichne = (...teile) => svg.append(...teile.filter(Boolean));
+  const [svg, zeichne] = bildflaeche(m.hoehe, t('Erddruck auf die Wand {name}', { name: e.name }));
   const punkt = ([x, z]) => [px(x), py(z)];
   const vieleck = (punkte, klasse) => (punkte.length >= 3
     ? svgEl('path', { d: `${wegDurch(punkte.map(punkt))} Z`, class: klasse }) : null);
@@ -192,10 +189,7 @@ function situationsbild(e, d, mitKeil) {
   const [kopf, fuss] = [punkt([0, 0]), punkt([m.wand(m.H), m.H])];
   zeichne(
     linie([kopf, punkt(ende)], 'gb-gelaende'),
-    svgEl('path', {
-      d: `${wegDurch([[kopf[0] - WAND, kopf[1]], kopf, fuss, [fuss[0] - WAND, fuss[1]]])} Z`,
-      class: 'gb-fundament',
-    }),
+    vieleck([[kopf[0] - WAND, kopf[1]], kopf, fuss, [fuss[0] - WAND, fuss[1]]], 'gb-fundament'),
   );
 
   // -- Die Auflast: Pfeile auf das Gelände, darüber ihre Zahl ---------------
@@ -243,10 +237,8 @@ function situationsbild(e, d, mitKeil) {
   for (const s of strecken) {
     const [y1, y2] = [py(s.oben), py(s.unten)];
     const schicht = (innen, ausser, klasse) => (Math.max(...[0, 1].map((i) => Math.abs(ausser[i] - innen[i]))) > 1e-9
-      ? svgEl('path', {
-        d: `${wegDurch([[fx(innen[0]), y1], [fx(ausser[0]), y1], [fx(ausser[1]), y2], [fx(innen[1]), y2]])} Z`,
-        class: `ed-figur ${klasse}`,
-      }) : null);
+      ? vieleck([[fx(innen[0]), y1], [fx(ausser[0]), y1], [fx(ausser[1]), y2], [fx(innen[1]), y2]],
+        `ed-figur ${klasse}`) : null);
     const mitAuflast = [0, 1].map((i) => s.e[i] + s.e_q[i]);
     zeichne(
       schicht([0, 0], s.e, 'ed-figur-erddruck'),
@@ -386,15 +378,14 @@ export function neigungsbild(winkel) {
     'aria-label': winkel === 'alpha' ? 'α > 0' : 'β > 0',
   });
   const zeichne = (...teile) => svg.append(...teile.filter(Boolean));
-  const flaeche = (punkte, klasse) => svgEl('path', { d: `${wegDurch(punkte)} Z`, class: klasse });
   if (winkel === 'alpha') {
     // Die Wand, deren Kopf um α über den Boden hängt: die Lotrechte am Fuss gestrichelt.
     const [fuss, kopf] = [[92, 106], [114, 22]];
     const richtung = Math.atan2(kopf[1] - fuss[1], kopf[0] - fuss[0]);
     const mitte = (-Math.PI / 2 + richtung) / 2;
     zeichne(
-      flaeche([fuss, kopf, [212, 22], [212, 106]], 'bo-schicht ist-farbe-0'),
-      flaeche([[fuss[0] - WAND, fuss[1]], fuss, kopf, [kopf[0] - WAND, kopf[1]]], 'gb-fundament'),
+      vieleck([fuss, kopf, [212, 22], [212, 106]], 'bo-schicht ist-farbe-0'),
+      vieleck([[fuss[0] - WAND, fuss[1]], fuss, kopf, [kopf[0] - WAND, kopf[1]]], 'gb-fundament'),
       linie([kopf, [212, 22]], 'gb-gelaende'),
       linie([fuss, [fuss[0], 30]], 'gb-hilfslinie'),
       bogen(fuss, 50, -Math.PI / 2, richtung),
@@ -405,8 +396,8 @@ export function neigungsbild(winkel) {
     const [kopf, ende] = [[58, 52], [212, 14]];
     const richtung = Math.atan2(ende[1] - kopf[1], ende[0] - kopf[0]);
     zeichne(
-      flaeche([kopf, ende, [212, 106], [58, 106]], 'bo-schicht ist-farbe-0'),
-      flaeche([[kopf[0] - WAND, 106], [kopf[0], 106], kopf, [kopf[0] - WAND, kopf[1]]], 'gb-fundament'),
+      vieleck([kopf, ende, [212, 106], [58, 106]], 'bo-schicht ist-farbe-0'),
+      vieleck([[kopf[0] - WAND, 106], [kopf[0], 106], kopf, [kopf[0] - WAND, kopf[1]]], 'gb-fundament'),
       linie([kopf, ende], 'gb-gelaende'),
       linie([kopf, [176, kopf[1]]], 'gb-hilfslinie'),
       bogen(kopf, 92, 0, richtung),

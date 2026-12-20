@@ -21,9 +21,9 @@
  */
 
 import { karte } from './bausteine.js';
-import { el, svgEl, wegDurch } from './dom.js';
+import { el, svgEl } from './dom.js';
 import {
-  BREITE, lagen, legende, linie, mass, pfeil, schraffur, text, textzeile, zahl,
+  BREITE, bildflaeche, lagen, legende, linie, mass, pfeil, rechteck, schraffur, text, textzeile, vieleck, zahl,
 } from './gb_skizze.js';
 import { t } from './sprache.js';
 import { eintragVon, zustand } from './zustand.js';
@@ -52,10 +52,7 @@ function grundriss(s, d) {
   const x0 = BREITE - RAND - breite - 4;
   const y0 = RAND + 18;
   const klasse = s.steifigkeit === 'starr' ? 'gb-fundament' : 'sz-lastflaeche';
-  const flaeche = svgEl('rect', {
-    x: x0.toFixed(1), y: y0.toFixed(1), width: breite.toFixed(1), height: hoehe.toFixed(1),
-    class: streifen ? `${klasse} sz-streifen` : klasse,
-  });
+  const flaeche = rechteck(x0, y0, breite, hoehe, streifen ? `${klasse} sz-streifen` : klasse);
   const teile = [
     text(x0, y0 - 6, ['Grundriss'], { klasse: 'gb-zart' }),
     flaeche,
@@ -106,11 +103,7 @@ function situationsbild(s, d) {
   const y0 = RAND + OBEN;
   const px = ([x, z]) => [LINKS + x * k, y0 + z * kTiefe];
   const hoehe = Math.round(y0 + tiefe * kTiefe + (schichten.length ? UNTEN : 12) + RAND);
-  const svg = svgEl('svg', {
-    viewBox: `0 0 ${BREITE} ${hoehe}`, class: 'gb-bild', role: 'img',
-    'aria-label': t('Situation der Setzung {name}', { name: s.name }),
-  });
-  const zeichne = (...teile) => svg.append(...teile.filter(Boolean));
+  const [svg, zeichne] = bildflaeche(hoehe, t('Situation der Setzung {name}', { name: s.name }));
   const setzungen = d?.schichten || [];
 
   // -- Schichten: Bänder, Grenzen, Tiefen links, Beschriftung und Setzung --
@@ -119,10 +112,7 @@ function situationsbild(s, d) {
   schichten.forEach(({ schicht, z_o, z_u }, i) => {
     const [a, e] = [px([0, z_o]), px([sichtbar, z_u])];
     const dicke = e[1] - a[1];
-    zeichne(svgEl('rect', {
-      x: a[0].toFixed(1), y: a[1].toFixed(1), width: (e[0] - a[0]).toFixed(1),
-      height: dicke.toFixed(1), class: `sz-schicht sz-schicht-${i % 2}`,
-    }));
+    zeichne(rechteck(a[0], a[1], e[0] - a[0], dicke, `sz-schicht sz-schicht-${i % 2}`));
     if (dicke >= 36) {
       zeichne(
         text(a[0] + 6, a[1] + 17, [schicht.name], { klasse: 'sz-name' }),
@@ -196,7 +186,7 @@ function situationsbild(s, d) {
     const breite = Math.max(40, rechts - 150 - p[0]);
     const kurve = d.linie.map(([z, J]) => [p[0] + J * breite, y0 + z * kTiefe]);
     zeichne(
-      svgEl('path', { d: `${wegDurch([p, ...kurve, unten])} Z`, class: 'sz-flaeche' }),
+      vieleck([p, ...kurve, unten], 'sz-flaeche'),
       linie([p, unten], 'gb-hilfslinie'),
       linie(kurve, 'sz-linie'),
       svgEl('circle', { cx: p[0].toFixed(1), cy: p[1].toFixed(1), r: 3.5, class: 'sz-punkt' }),

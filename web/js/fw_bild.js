@@ -34,10 +34,9 @@
  */
 
 import {
-  ansichtNeu, einpassen, nachBild, pfad, umrissVon, zahlText,
+  festesBild, legendeneintrag, nachBild, pfad, umrissVon, zahlText,
 } from './cad_ansicht.js';
-import { mitTitel } from './cad_app.js';
-import { el, svgEl, wegDurch } from './dom.js';
+import { el, mitTitel, svgEl, wegDurch } from './dom.js';
 import { t } from './sprache.js';
 
 /** So lang ist ein Lastpfeil im Bild, in px -- gleich, wie gross die Kraft ist. */
@@ -46,11 +45,8 @@ const PFEIL = 38;
 /** Wie ein Lager hält, in Worten -- für den Titel beim Darüberfahren. */
 const HAELT = { xy: t('fest in x und y'), x: t('fest nur in x'), y: t('fest nur in y') };
 
-function text(p, inhalt, klasse) {
-  const schrift = svgEl('text', { x: p[0].toFixed(1), y: p[1].toFixed(1), class: klasse });
-  schrift.textContent = inhalt;
-  return schrift;
-}
+const text = (p, inhalt, klasse) => svgEl('text',
+  { x: p[0].toFixed(1), y: p[1].toFixed(1), class: klasse, text: inhalt });
 
 /** Der Betrag einer Last in kN, aus ihren beiden Teilen. */
 export const betrag = (f) => Math.hypot(f.F_h, f.F_v);
@@ -220,17 +216,12 @@ function formFelder(v, form, mitFachwerk) {
  * unter dem Bild. `ohneKraft`: an einem Stab fehlt im Bild die Zahl.
  */
 export function fachwerkLegende(fachwerk, form, ohneKraft = false) {
-  const probe = (klasse, text) => {
-    const svg = svgEl('svg', { viewBox: '0 0 26 8', width: 26, height: 8, 'aria-hidden': 'true' });
-    svg.append(svgEl('line', { x1: 1, y1: 4, x2: 25, y2: 4, class: klasse, 'stroke-width': 2.4 }));
-    return el('span.dk-legende-eintrag', {}, [svg, text]);
-  };
+  const probe = (klasse, text) => legendeneintrag(
+    svgEl('line', { x1: 1, y1: 4, x2: 25, y2: 4, class: klasse, 'stroke-width': 2.4 }), text, 8);
   const formProbe = () => {
-    const svg = svgEl('svg', { viewBox: '0 0 26 8', width: 26, height: 8, 'aria-hidden': 'true' });
     const g = svgEl('g', { class: 'fw-form' });
     g.append(svgEl('rect', { x: 1, y: 0, width: 24, height: 8 }));
-    svg.append(g);
-    return el('span.dk-legende-eintrag', {}, [svg, t('die Form: je dunkler, desto voller')]);
+    return legendeneintrag(g, t('die Form: je dunkler, desto voller'), 8);
   };
   return el('div.dk-legende', {}, [
     ...(fachwerk ? [probe('fw-stab ist-zug', t('Zug')), probe('fw-stab ist-druck', t('Druck')),
@@ -321,15 +312,7 @@ const BILD = { breite: 720, hoehe: [240, 520], rand: 48 };
  */
 export function scheibeBild(modell, fachwerk = null, form = null) {
   const umriss = umrissVon((modell.knoten || []).map((k) => [k.x, k.y]), [[0, 0], [6, 3]]);
-  const [[x0, y0], [x1, y1]] = umriss;
-  const breit = Math.max(x1 - x0, 1);
-  const hoch = Math.max(y1 - y0, 1);
-  const hoehe = Math.min(BILD.hoehe[1], Math.max(BILD.hoehe[0],
-    (hoch / breit) * (BILD.breite - 2 * BILD.rand) + 2 * BILD.rand));
-  const v = ansichtNeu([1e-3, 1e5]);
-  Object.assign(v, { breite: BILD.breite, hoehe });
-  einpassen(v, umriss, { rand: BILD.rand });
-  const svg = svgEl('svg', { viewBox: `0 0 ${BILD.breite} ${hoehe.toFixed(0)}`, class: 'gb-bild fw-bild' });
+  const { v, svg } = festesBild(umriss, BILD, 'fw-bild');
   svg.append(scheibe(v, modell, { fachwerk, form }));
   return svg;
 }

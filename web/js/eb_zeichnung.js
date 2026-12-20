@@ -24,11 +24,10 @@
  */
 
 import { karte } from './bausteine.js';
-import { mitTitel } from './cad_app.js';
-import { el, svgEl } from './dom.js';
+import { el, mitTitel, svgEl } from './dom.js';
 import { verlaufKarte } from './eb_verlauf.js';
 import {
-  BREITE, legende, linie, pfeil, schraffur, text, textzeile, zahl,
+  BREITE, bildflaeche, legende, linie, pfeil, schraffur, text, textzeile, zahl,
 } from './gb_skizze.js';
 import { t } from './sprache.js';
 import { eintragVon, zustand } from './zustand.js';
@@ -147,14 +146,10 @@ function bild(h, d, a) {
   const k = PFEIL / groesste;
   const breite = (BREITE - RAND * (richtungen.length + 1)) / richtungen.length;
   const hoehe = RAND + OBEN + a.hoch + UNTEN + RAND;
-  const svg = svgEl('svg', {
-    viewBox: `0 0 ${BREITE} ${hoehe}`, class: 'gb-bild', role: 'img',
-    'aria-label': t('Ersatzkräfte des Gebäudes {name}', { name: h.name }),
-  });
+  const [svg, zeichne] = bildflaeche(hoehe, t('Ersatzkräfte des Gebäudes {name}', { name: h.name }));
   richtungen.forEach((r, i) => {
     const titel = r ? t('Richtung {richtung}', { richtung: r.richtung }) : t('Ansicht');
-    svg.append(...ansicht(h, a, r, RAND + i * (breite + RAND), breite, k, titel, massen)
-      .filter(Boolean));
+    zeichne(...ansicht(h, a, r, RAND + i * (breite + RAND), breite, k, titel, massen));
   });
   return svg;
 }

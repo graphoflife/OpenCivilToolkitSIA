@@ -89,9 +89,7 @@ function legende(reihen, feld) {
       }
       if (r.marke) g.append(marke(r.marke, [12, mitte], 6, r.farbe));
     }
-    const text = svgEl('text', { x: 24, y: mitte + 4, 'font-size': 11, fill: stilfarbe('schrift') });
-    text.textContent = r.name;
-    g.append(text);
+    g.append(svgEl('text', { x: 24, y: mitte + 4, 'font-size': 11, fill: stilfarbe('schrift'), text: r.name }));
   });
   return g;
 }
@@ -136,12 +134,10 @@ export function bildZeichnen(bild) {
   });
 
   if (bild.titel) {
-    const titel = svgEl('text', {
+    svg.append(svgEl('text', {
       x: (feld.links + feld.rechts) / 2, y: 18, 'text-anchor': 'middle',
-      'font-size': 13, 'font-weight': 600, fill: stilfarbe('schrift'),
-    });
-    titel.textContent = bild.titel;
-    svg.append(titel);
+      'font-size': 13, 'font-weight': 600, fill: stilfarbe('schrift'), text: bild.titel,
+    }));
   }
 
   // Zuerst die Hilfslinien, darüber Balken, Linien und Punkte.

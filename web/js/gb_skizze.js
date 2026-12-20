@@ -15,6 +15,18 @@ import { span } from './mathe.js';
 export const BREITE = 720;
 
 /**
+ * Ein Bild über die ganze Breite, `hoehe` px hoch, mit seiner Beschreibung
+ * für Vorleser -- dazu `zeichne`, das hineinlegt, was nicht null ist: ein zu
+ * kurzer Pfeil ist null, und `append(null)` schriebe «null» ins Bild.
+ */
+export function bildflaeche(hoehe, beschreibung) {
+  const svg = svgEl('svg', {
+    viewBox: `0 0 ${BREITE} ${hoehe}`, class: 'gb-bild', role: 'img', 'aria-label': beschreibung,
+  });
+  return [svg, (...teile) => svg.append(...teile.filter(Boolean))];
+}
+
+/**
  * Eine Zahl mit fester Stellenzahl, für die Beschriftung: mit dem
  * Minuszeichen «−» wie die übrigen Bilder, nicht dem Bindestrich (bis
  * 2026-12-18), und ohne Vorzeichen, wo sie auf null rundet.
@@ -46,6 +58,20 @@ export function linie(punkte, klasse) {
   return svgEl('path', { d: wegDurch(punkte), class: klasse });
 }
 
+/** Eine geschlossene Fläche durch `punkte` in px. */
+export const vieleck = (punkte, klasse) => svgEl('path', { d: `${wegDurch(punkte)} Z`, class: klasse });
+
+/** Ein Rechteck in px: die Ecke links oben, Breite und Höhe. */
+export function rechteck(x, y, breite, hoehe, klasse) {
+  return svgEl('rect', {
+    x: x.toFixed(1), y: y.toFixed(1), width: breite.toFixed(1), height: hoehe.toFixed(1), class: klasse,
+  });
+}
+
+/** Ein Rechteck zwischen zwei Ecken in px, in beliebiger Folge. */
+export const kasten = ([xa, ya], [xe, ye], klasse) => rechteck(
+  Math.min(xa, xe), Math.min(ya, ye), Math.abs(xe - xa), Math.abs(ye - ya), klasse);
+
 /** Ein Pfeil von `von` nach `bis`, die Spitze bei `bis`. */
 export function pfeil(von, bis, klasse) {
   const [x1, y1] = von;
@@ -62,7 +88,7 @@ export function pfeil(von, bis, klasse) {
   ];
   return gruppe(klasse, [
     linie([von, [x2 - ux * s * 0.8, y2 - uy * s * 0.8]], 'gb-pfeil-schaft'),
-    svgEl('path', { d: `${wegDurch(spitze)} Z`, class: 'gb-pfeil-spitze' }),
+    vieleck(spitze, 'gb-pfeil-spitze'),
   ]);
 }
 

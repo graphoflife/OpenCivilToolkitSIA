@@ -61,12 +61,21 @@ function stileSetzen(knoten, stile) {
  *
  * Steht neben `el`, weil es dieselbe Aufgabe hat. Vorher lag es in
  * `diagramm.js` -- solange dort alles gezeichnet wurde, fiel das nicht auf.
+ * `text` setzt wie dort den Inhalt, kein Attribut.
  */
 export function svgEl(name, attribute = {}) {
   const knoten = document.createElementNS('http://www.w3.org/2000/svg', name);
   for (const [k, v] of Object.entries(attribute)) {
-    if (v !== null && v !== undefined) knoten.setAttribute(k, String(v));
+    if (v === null || v === undefined) continue;
+    if (k === 'text') knoten.textContent = String(v);
+    else knoten.setAttribute(k, String(v));
   }
+  return knoten;
+}
+
+/** Ein Teil einer Zeichnung mit Titel, zu lesen beim Darüberfahren: ein Text oder eine Liste, je Zeile einer. */
+export function mitTitel(knoten, texte) {
+  if (texte?.length) knoten.append(svgEl('title', { text: [].concat(texte).join('\n') }));
   return knoten;
 }
 

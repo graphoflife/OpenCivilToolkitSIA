@@ -24,7 +24,7 @@
  */
 
 import { skalar } from './cad_modell.js';
-import { svgEl, wegDurch } from './dom.js';
+import { el, svgEl, wegDurch } from './dom.js';
 
 /**
  * Eine leere Ansicht: noch nie gemessen, noch nie eingepasst. `grenzen`:
@@ -160,15 +160,38 @@ export function einpassen(v, umriss, { rand = 46 } = {}) {
   Object.assign(v, { massstab, ursprung });
 }
 
+/**
+ * Ein Bild fest im Massstab, für eine Karte: `bild.breite` px breit und so
+ * hoch, wie `umriss` es verlangt, zwischen `bild.hoehe[0]` und
+ * `bild.hoehe[1]`, mit `rand` px ringsum. Gibt die Ansicht und das leere SVG
+ * mit der Klasse `gb-bild` und `klasse`.
+ */
+export function festesBild(umriss, bild, klasse, rand = bild.rand) {
+  const [[x0, y0], [x1, y1]] = umriss;
+  const breit = Math.max(x1 - x0, 1);
+  const hoch = Math.max(y1 - y0, 1);
+  const hoehe = Math.min(bild.hoehe[1], Math.max(bild.hoehe[0],
+    (hoch / breit) * (bild.breite - 2 * rand) + 2 * rand));
+  const v = ansichtNeu([1e-3, 1e5]);
+  Object.assign(v, { breite: bild.breite, hoehe });
+  einpassen(v, umriss, { rand });
+  return { v, svg: svgEl('svg', { viewBox: `0 0 ${bild.breite} ${hoehe.toFixed(0)}`, class: `gb-bild ${klasse}` }) };
+}
+
+/** Ein Eintrag der Legende unter einem Bild: `inhalt` im Kleinen, `hoehe` px hoch, und sein Wort. */
+export function legendeneintrag(inhalt, wort, hoehe = 14) {
+  const svg = svgEl('svg', { viewBox: `0 0 26 ${hoehe}`, width: 26, height: hoehe, 'aria-hidden': 'true' });
+  svg.append(inhalt);
+  return el('span.dk-legende-eintrag', {}, [svg, wort]);
+}
+
 /** Ein Pfad durch Weltpunkte, als SVG-Anweisung. */
 export function pfad(v, punkte, zu = true) {
   return wegDurch(punkte.map((p) => nachBild(v, p))) + (zu && punkte.length > 2 ? ' Z' : '');
 }
 
 export function text(x, y, inhalt, klasse, anker = 'middle') {
-  const t = svgEl('text', { x: x.toFixed(1), y: y.toFixed(1), 'text-anchor': anker, class: klasse });
-  t.textContent = inhalt;
-  return t;
+  return svgEl('text', { x: x.toFixed(1), y: y.toFixed(1), 'text-anchor': anker, class: klasse, text: inhalt });
 }
 
 /**
