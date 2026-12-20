@@ -1,5 +1,5 @@
 ---
-erzeugt: c52e4cc93740
+erzeugt: 28228e9e6d8e
 art: modul
 tags: [modul]
 ---
@@ -124,7 +124,7 @@ def ein_teil(self, e, p, w, b, teil, k_g) -> Fallausgang
 ## Konstanten
 
 - `REFERENZ_DURCHSTANZEN = 'SIA 262:2025, 4.3.6.3.1, (58)'`
-- `REFERENZ_K_R = 'SIA 262:2025, 4.3.6.3.1, (59)'`
+- `REFERENZ_K_R = 'SIA 262:2025, 4.3.6.3.2, (59)'`
 - `REFERENZ_PSI = 'SIA 262:2025, 4.3.6.4.1, (60)'`
 - `REFERENZ_K_E = 'SIA 262:2025, 4.3.6.2.4, (57)'`
 - `REFERENZ_ABZUG = 'SIA 262:2025, 4.3.6.2.6'`

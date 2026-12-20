@@ -7,6 +7,19 @@ Wer das Werkzeug bloss benutzen will, liest [README.md](../../README.md).
 
 ---
 
+## 2026-12-20 · Zwei Fehler, die die Durchsicht des Codes fand
+
+Beim Suchen nach Code, der wegfallen kann, fanden die Prüfer zwei Fehler.
+Sie sind keine Vereinfachung und haben je einen eigenen Commit.
+
+- **Fundament: k_r nennt die richtige Ziffer.** Die Herleitung des
+  Durchstanzens im Fundament nannte für den Beiwert k_r (Gl. 59) die
+  Ziffer 4.3.6.3.1; dort steht aber der Durchstanzwiderstand (Gl. 58).
+  k_r steht in 4.3.6.3.2 (SIA 262:2025, S. 62, am Seitenbild geprüft), wie
+  es die App «Durchstanzen» schon sagte.
+
+---
+
 ## 2026-12-19 · Fassung 1.4
 
 Vom Benutzer freigegeben am 2026-12-19: die Apps «Erddruck»,

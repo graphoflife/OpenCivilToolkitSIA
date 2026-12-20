@@ -41,7 +41,7 @@ from opencivil.querschnitt.platte import Richtung
 
 
 REFERENZ_DURCHSTANZEN = "SIA 262:2025, 4.3.6.3.1, (58)"
-REFERENZ_K_R = "SIA 262:2025, 4.3.6.3.1, (59)"
+REFERENZ_K_R = "SIA 262:2025, 4.3.6.3.2, (59)"
 REFERENZ_PSI = "SIA 262:2025, 4.3.6.4.1, (60)"
 REFERENZ_K_E = "SIA 262:2025, 4.3.6.2.4, (57)"
 REFERENZ_ABZUG = "SIA 262:2025, 4.3.6.2.6"

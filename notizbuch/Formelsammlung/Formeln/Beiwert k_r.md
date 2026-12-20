@@ -1,11 +1,11 @@
 ---
-erzeugt: afdf895b6afe
+erzeugt: 1ad612f8f5d2
 art: formel
 tags: [formel]
-normstelle: ["SIA 262:2025, 4.3.6.3.2, (59)", "SIA 262:2025, 4.3.6.3.1, (59)"]
+normstelle: "SIA 262:2025, 4.3.6.3.2, (59)"
 ---
-> [!info] Normstellen
-> SIA 262:2025, 4.3.6.3.2, (59) · SIA 262:2025, 4.3.6.3.1, (59)
+> [!info] Normstelle
+> SIA 262:2025, 4.3.6.3.2, (59)
 
 *In der Herleitung: «Beiwert für Bauteilgrösse, Plattenrotation und Grösstkorn»*
 

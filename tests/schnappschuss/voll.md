@@ -40614,7 +40614,7 @@ $$
 k_e = \frac{1}{1 + \frac{e_u}{b}} = \frac{1}{1 + \frac{0.525\,\mathrm{m}}{1.016\,\mathrm{m}}} = 0.659
 $$
 
-**Beiwert der Rotation** *(SIA 262:2025, 4.3.6.3.1, (59))*
+**Beiwert der Rotation** *(SIA 262:2025, 4.3.6.3.2, (59))*
 
 $$
 \begin{aligned}
@@ -40742,7 +40742,7 @@ $$
 k_e = \frac{1}{1 + \frac{e_u}{b}} = \frac{1}{1 + \frac{0.079\,\mathrm{m}}{1.016\,\mathrm{m}}} = 0.928
 $$
 
-**Beiwert der Rotation** *(SIA 262:2025, 4.3.6.3.1, (59))*
+**Beiwert der Rotation** *(SIA 262:2025, 4.3.6.3.2, (59))*
 
 $$
 \begin{aligned}
@@ -43667,7 +43667,7 @@ $$
 k_e = \frac{1}{1 + \frac{e_u}{b}} = \frac{1}{1 + \frac{0.03\,\mathrm{m}}{1.034\,\mathrm{m}}} = 0.972
 $$
 
-**Beiwert der Rotation** *(SIA 262:2025, 4.3.6.3.1, (59))*
+**Beiwert der Rotation** *(SIA 262:2025, 4.3.6.3.2, (59))*
 
 $$
 \begin{aligned}
@@ -43759,7 +43759,7 @@ $$
 \psi = 1.5 \cdot \frac{r_s}{d_P} \cdot \frac{f_{yd}}{E_s} = 1.5 \cdot \frac{0.88\,\mathrm{m}}{238\,\mathrm{mm}} \cdot \frac{435\,\mathrm{N}/\mathrm{mm}^{2}}{200000\,\mathrm{N}/\mathrm{mm}^{2}} = 0.0121
 $$
 
-**Beiwert der Rotation** *(SIA 262:2025, 4.3.6.3.1, (59))*
+**Beiwert der Rotation** *(SIA 262:2025, 4.3.6.3.2, (59))*
 
 $$
 \begin{aligned}
