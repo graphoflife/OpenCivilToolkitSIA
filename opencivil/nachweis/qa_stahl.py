@@ -143,7 +143,7 @@ class StahlBiegungQA(Lastfallnachweis):
     def pruefe(self, e: Eingaben, p: Protokoll):
         p.titel(self.langname)
         sw = Stahlwerte(self.stahl, e, self.analyse.wahl)
-        bezug = (e.g("y_S").si * 1e3, e.g("z_S").si * 1e3)
+        bezug = bezug_von(e)
         faelle = {fall.name: self._rechnen(e, sw, bezug, fall)
                   for fall in self.faelle if self.belastet(fall)}
         self._ansatz(p, {x.klasse for x in faelle.values()
@@ -284,7 +284,7 @@ class StahlBiegungQA(Lastfallnachweis):
                      titel=T("Wirksames Widerstandsmoment, {seite.beschriftung}", seite=seite),
                      name=WIDERSTANDSMOMENT)
             vorlage, eingaben = sw.formel(g.gruppe, "@W")
-            p.formel(werte.moment(f"M_eff_{kurz}", rf"M_{{{_achse(seite)},Rd}}^{{{seite.zeichen}}}",
+            p.formel(werte.moment(f"M_eff_{kurz}", rf"M_{{{seite.achse},Rd}}^{{{seite.zeichen}}}",
                                   w.widerstaende.M[seite] / 1e3),
                      vorlage, {**eingaben, "W": W}, titel=T("Widerstand, {seite.beschriftung}", seite=seite),
                      referenz=wd.REFERENZ_60, name=ELASTISCH)
@@ -392,6 +392,11 @@ def krafttabelle(p: Protokoll, werte: Zwischenwerte, bloecke: Sequence[Block],
              titel=T("Probe: Normalkraft"))
 
 
+def bezug_von(e: Eingaben) -> Tuple[float, float]:
+    """Der Schwerpunkt der Analyse in mm -- der Bezugspunkt der Momente."""
+    return e.g("y_S").si * 1e3, e.g("z_S").si * 1e3
+
+
 def momentsummen(bloecke: Sequence[Block], bezug: Tuple[float, float]) -> Dict[str, float]:
     """Je Achse das Moment der Bloecke um ``bezug``, in Nm: ``M_y = -Σ F (z - z_S)``."""
     y_S, z_S = bezug
@@ -443,10 +448,6 @@ def glied_text(g: wd.Glied, faktor: float, mit_lambda: bool) -> str:
         innen = (rf"{innen} {'+' if g.b >= 0.0 else '-'} {fest(abs(g.b) / 1e6, 1)}" if innen
                  else fest(g.b / 1e6, 1))
     return rf"\frac{{|{innen}|}}{{{fest(g.widerstand(faktor) / 1e6, 1)}}}" if innen else ""
-
-
-def _achse(seite: Zugseite) -> str:
-    return "y" if seite.um_y else "z"
 
 
 class StahlQuerkraftQA(Lastfallnachweis):

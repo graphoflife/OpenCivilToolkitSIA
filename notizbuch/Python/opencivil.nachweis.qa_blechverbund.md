@@ -1,5 +1,5 @@
 ---
-erzeugt: 62a57d5c159a
+erzeugt: cad2ab0e8729
 art: modul
 tags: [modul]
 ---
@@ -54,14 +54,6 @@ def _stellen(zahl: float, hoechstens: int=4) -> int
 ```
 
 So viele Stellen, wie die eingegebene Zahl hat – sie wird nicht gerundet gezeigt.
-
-### _bezug
-
-```python
-def _bezug(e: Eingaben) -> Tuple[float, float]
-```
-
-Der Schwerpunkt der Analyse in mm – der Bezugspunkt der Momente.
 
 ### KennzahlenBlechQA
 

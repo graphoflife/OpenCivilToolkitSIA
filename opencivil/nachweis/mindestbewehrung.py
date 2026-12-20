@@ -54,10 +54,10 @@ from opencivil.core.latex import angabe, vergleich
 from opencivil.core.protokoll import Protokoll, Zwischenwerte
 from opencivil.core.sprache import T, verbunden
 from opencivil.core.wert import Wert
-from opencivil.nachweis.lagennachweis import Lagennachweis
+from opencivil.nachweis.lagennachweis import Lagennachweis, Risskraftlagen
 from opencivil.nachweis.rissgroessen import (
-    RissmomentRechteck, protokoll_risskraft_platte, protokoll_rissmoment_rechteck,
-    rissmoment_rechteck, rissmoment_wert,
+    RissmomentRechteck, protokoll_rissmoment_rechteck, rissbezuege_platte, rissmoment_rechteck,
+    rissmoment_wert,
 )
 from opencivil.nachweis.rissanforderung import Rissanforderung
 from opencivil.nachweis.zustand2 import gerissen, wertigkeit
@@ -206,7 +206,7 @@ class Normalzwang(Nachweis):
     )
 
 
-class ZwaengungNormalkraft(Normalzwang, Lagennachweis):
+class ZwaengungNormalkraft(Normalzwang, Risskraftlagen):
     """
     Zwängung auf Normalkraft: die Rissbreite bei Zwang, beim Erreichen von
     ``f_ct,eff`` (:class:`~.lagennachweis.Lagennachweis`).
@@ -218,41 +218,14 @@ class ZwaengungNormalkraft(Normalzwang, Lagennachweis):
     Frage gestempelt (siehe ``Nachweis.teilurteile``).
     """
 
-    # Genau zwei Lagen je Richtung -- auch die leeren, denn gerade sie
-    # fallen durch und sollen es sichtbar tun.
-    NUR_MIT_STAHL = False
-
-    def __init__(
-        self,
-        querschnitt,
-        richtung: Richtung,
-        *,
-        anforderung: Rissanforderung,
-        begrenzt: bool,
-    ) -> None:
+    def __init__(self, querschnitt, richtung: Richtung, *, anforderung: Rissanforderung,
+                 begrenzt: bool) -> None:
         self.anforderung = anforderung
         self.begrenzt = begrenzt
-        super().__init__(
-            querschnitt, [l for l in querschnitt.lagen if l.richtung is richtung],
-            richtung=richtung,
-            basis=f"{querschnitt.id}.nachweis.rissnormalkraft.{richtung.value}",
-            titel=verbunden((verbunden((self.THEMA, richtung.beschriftung)), querschnitt.name),
-                            " – "),
-            bezuege=[
-                Eingabebezug("h", querschnitt.id_von("h")),
-                Eingabebezug("b", querschnitt.id_breite(richtung)),
-                Eingabebezug("f_ctm", querschnitt.beton.id_von("f_ctm")),
-            ],
-            posten=("a_s", "phi"), stahl=("f_yk", "E_s"))
+        super().__init__(querschnitt, richtung, kurz="rissnormalkraft", posten=("a_s", "phi"),
+                         stahl=("f_yk", "E_s"))
 
     # -- Rechnen ------------------------------------------------------------
-
-    def ansatz(self, e: Eingaben, p: Protokoll) -> Wert:
-        """Die Risskraft der gezogenen Querschnittshälfte -- und ihre Herleitung."""
-        p.titel(verbunden((self.THEMA, self.richtung.beschriftung), " – "))
-        p.erklaerung(self.EINLEITUNG)
-        return protokoll_risskraft_platte(p, e, Zwischenwerte(self.id), begrenzt=self.begrenzt,
-                                          referenz=self.REFERENZ)
 
     def eine_lage(self, e: Eingaben, lage: Bewehrungslage, N_Riss: Wert) -> Lagenergebnis:
         erg = Lagenergebnis(lage=lage)
@@ -404,14 +377,8 @@ class ZwaengungBiegung(Biegezwang, Lagennachweis):
         super().__init__(
             querschnitt, self.lagen_waehlen(querschnitt, richtung, lagen), richtung=richtung,
             basis=f"{querschnitt.id}.nachweis.zwang_biegung.{richtung.value}",
-            titel=verbunden((verbunden((self.THEMA, richtung.beschriftung)), querschnitt.name),
-                            " – "),
-            bezuege=[
-                Eingabebezug("h", querschnitt.id_von("h")),
-                Eingabebezug("b", querschnitt.id_breite(richtung)),
-                Eingabebezug("f_ctm", querschnitt.beton.id_von("f_ctm")),
-                Eingabebezug("E_cm", querschnitt.beton.id_von("E_cm")),
-            ],
+            bezuege=[*rissbezuege_platte(querschnitt, richtung),
+                     Eingabebezug("E_cm", querschnitt.beton.id_von("E_cm"))],
             posten=("a_s", "z", "phi"), stahl=("f_yk", "E_s"))
 
     # -- Rechnen ------------------------------------------------------------

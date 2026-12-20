@@ -66,11 +66,6 @@ SCHUB = (
 )
 
 
-def _achse(seite: Zugseite) -> str:
-    """Um welche Achse ein Moment diese Seite zieht: y fuer unten und oben, sonst z."""
-    return "y" if seite.um_y else "z"
-
-
 def _getragen(analyse: Querschnittsanalyse) -> List[str]:
     """
     Welche Lasten die Schubwaende tragen koennen -- das haengt allein an ihrer
@@ -120,7 +115,7 @@ class KennzahlenQA(Kennzahlprozedur):
                STAHLDICHTE=STAHLDICHTE), stellen=0)
         for seite in analyse.zugseiten:
             dazu(f"M_Rd_{seite.value}",
-                 rf"M_{{{_achse(seite)},Rd}}^{{{seite.zeichen}}}(N_{{Ed}} = 0)", KNM,
+                 rf"M_{{{seite.achse},Rd}}^{{{seite.zeichen}}}(N_{{Ed}} = 0)", KNM,
                  T("Momentenwiderstand bei N_Ed = 0, {seite.beschriftung}", seite=seite),
                  verbunden((T("Momentenwiderstand"), seite.beschriftung), ", "), BRUCH)
         gleichmaessig = T("gleichmässige Dehnung – wie der M-N-Nachweis bei reiner Normalkraft")
@@ -133,7 +128,7 @@ class KennzahlenQA(Kennzahlprozedur):
         self.bewehrt = [s for s in analyse.zugseiten if self._bewehrt(s)]
         for seite in self.bewehrt:
             dazu(f"x_d_{seite.value}",
-                 rf"\left(x/d\right)_{{{_achse(seite)}}}^{{{seite.zeichen}}}", EINHEITSLOS,
+                 rf"\left(x/d\right)_{{{seite.achse}}}^{{{seite.zeichen}}}", EINHEITSLOS,
                  T("Bezogene Druckzonenhöhe bei N_Ed = 0, {seite.beschriftung}", seite=seite),
                  T("Bezogene Druckzonenhöhe, {seite.beschriftung}", seite=seite),
                  T("N_Ed = 0 – wie im Nachweis der Duktilität"), stellen=3)

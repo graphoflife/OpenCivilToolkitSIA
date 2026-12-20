@@ -1,5 +1,5 @@
 ---
-erzeugt: df2beca767ae
+erzeugt: 382b9294b468
 art: modul
 tags: [modul]
 ---
@@ -113,6 +113,28 @@ def protokoll_lage(self, p: Protokoll, e: Eingaben, erg: Any, ansatz: Any) -> No
 
 Die Herleitung einer Lage.
 
+### Risskraftlagen
+
+```python
+class Risskraftlagen(Lagennachweis)
+```
+
+Die Lagen einer Richtung gegen die Risskraft der gezogenen Plattenhaelfte
+– die Zwaengung auf Normalkraft und das sproede Versagen unter Zug. Alle
+Lagen der Richtung zaehlen, auch die leeren: gerade sie fallen durch und
+sollen es sichtbar tun.
+
+- `NUR_MIT_STAHL = False`
+- `begrenzt: bool = False` – Ob die rissaktive Dicke begrenzt ist – waehlen laesst es nur die Zwaengung.
+
+#### Risskraftlagen.ansatz
+
+```python
+def ansatz(self, e: Eingaben, p: Protokoll) -> Wert
+```
+
+Die Risskraft der gezogenen Querschnittshaelfte – und ihre Herleitung.
+
 
 ## Braucht
 
@@ -121,6 +143,7 @@ Die Herleitung einer Lage.
 - [[opencivil.core.protokoll]]
 - [[opencivil.core.sprache]]
 - [[opencivil.core.wert]]
+- [[opencivil.nachweis.rissgroessen]]
 - [[opencivil.querschnitt.platte]]
 
 ## Gebraucht von

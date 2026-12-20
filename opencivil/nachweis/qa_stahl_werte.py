@@ -33,6 +33,8 @@ from opencivil.core.protokoll import Protokoll
 from opencivil.core.sprache import T, verbunden
 from opencivil.core.wert import Wert
 from opencivil.querschnitt.gesetzwahl import Rechenwahl, Werkstoffsatz
+from opencivil.querschnitt.zugseite import Zugseite
+from opencivil.stabwerk.stabquerschnitt import keine_hauptachsen
 from opencivil.stahlbau import klasse as kl
 from opencivil.stahlbau import widerstand as wd
 from opencivil.stahlbau.querschnitt import (
@@ -64,6 +66,22 @@ def stoffbezuege(stahl: Stahlquerschnitt) -> List[Eingabebezug]:
     """Die Kennwerte aller Baustaehle des Querschnitts, als Eingaben."""
     stoffe = {g.stoff.id: g.stoff for g in stahl.gruppen}.values()
     return [stoff.bezug(k) for stoff in stoffe for k in KENNWERTE]
+
+
+def querkraftrichtungen(stahl: Stahlquerschnitt, zugseiten: Sequence[Zugseite]) -> List[str]:
+    """Querkraft tragen nur Profile; in y nur, wo auch um z gebogen wird."""
+    return [] if not stahl.profile else ["z", "y"] if Zugseite.LINKS in zugseiten else ["z"]
+
+
+def hauptachsen_hinweis(p: Protokoll, e: Eingaben, nachweis, folge: str = "") -> None:
+    """Der Hinweis, wo y und z keine Hauptachsen sind -- bei Stahl, Verbund und Holz."""
+    text = keine_hauptachsen(
+        T("Querschnittsanalyse «{self.analyse.name}»", self=nachweis),
+        *(e.g(k).si for k in ("I_y", "I_z", "I_yz")), was=T("den Querschnitt"),
+        folge=folge or T("Die Widerstände gelten mit der Nulllinie parallel zu y oder z und sind "
+                         "darum nur genähert."))
+    if text:
+        p.hinweis(text)
 
 
 class Stahlwerte:

@@ -1,5 +1,5 @@
 ---
-erzeugt: 57c0bad01d22
+erzeugt: 39aab9d3e53a
 art: modul
 tags: [modul]
 ---
@@ -148,7 +148,7 @@ die Risskraft des ganzen Betons.
 ### ZwaengungNormalkraft
 
 ```python
-class ZwaengungNormalkraft(Normalzwang, Lagennachweis)
+class ZwaengungNormalkraft(Normalzwang, Risskraftlagen)
 ```
 
 Zwängung auf Normalkraft: die Rissbreite bei Zwang, beim Erreichen von
@@ -159,16 +159,6 @@ die Risskraft aufnehmen können – ein Zwang kennt keine Zugseite, er
 beansprucht den Querschnitt über die ganze Höhe. In der Zusammenfassung
 steht die ungünstigere der beiden; die Urteile sind als Teile derselben
 Frage gestempelt (siehe `Nachweis.teilurteile`).
-
-- `NUR_MIT_STAHL = False`
-
-#### ZwaengungNormalkraft.ansatz
-
-```python
-def ansatz(self, e: Eingaben, p: Protokoll) -> Wert
-```
-
-Die Risskraft der gezogenen Querschnittshälfte – und ihre Herleitung.
 
 #### ZwaengungNormalkraft.eine_lage
 

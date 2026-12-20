@@ -34,7 +34,7 @@ from opencivil.core.wert import Wert
 from opencivil.nachweis.lastfallnachweis import (
     Lastfallnachweis, ansatz_erfuellungsgrad, einwirkungstabelle, richtungswiderstand,
 )
-from opencivil.nachweis.qa_stahl import glied_text
+from opencivil.nachweis.qa_stahl import bezug_von, glied_text
 from opencivil.nachweis.qa_stahl_kennzahlen import REFERENZ_38, REFERENZ_40, REFERENZ_55
 from opencivil.nachweis.qa_stahl_werte import (
     ELASTISCH, NORMALKRAFT, PLASTISCH, WIDERSTANDSMOMENT, Stahlwerte, breiten, klassen,
@@ -124,7 +124,7 @@ class StahlStabilitaetQA(Lastfallnachweis):
             self.stahl, sw.f, [sw.zahl(g, "f_y") for g in gruppen], sw.eps,
             E=sw.zahl(0, "E_a"), G=sw.zahl(0, "G_a"),
             I={"y": e.g("I_y").si * 1e12, "z": e.g("I_z").si * 1e12},
-            I_T=e.g("I_T").si * 1e12, bezug=(e.g("y_S").si * 1e3, e.g("z_S").si * 1e3),
+            I_T=e.g("I_T").si * 1e12, bezug=bezug_von(e),
             biegung=self.analyse.biegung, kurven=self.kurven, profil=self.profil)
         p.erklaerung(
             T("Der Stab hat den gezeichneten Querschnitt. Je Fall zuerst die Klasse bei N_Ed und "
@@ -253,7 +253,7 @@ class _Herleitung:
     def _biegung(self, seite: Zugseite) -> None:
         """Der Biegewiderstand zu einer Seite, nach der Klasse."""
         p, x, werte, sw, stahl = self.p, self.x, self.werte, self.sw, self.stab.stahl
-        achse = "y" if seite.um_y else "z"
+        achse = seite.achse
         kurz = seite.value
         M_Rd = werte.moment(f"M_Rd_{kurz}", rf"M_{{{achse},Rd}}^{{{seite.zeichen}}}",
                             x.rd.M[seite] / 1e3, T("Biegewiderstand des Querschnitts"))

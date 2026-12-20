@@ -53,7 +53,8 @@ from opencivil.core.sprache import T
 from opencivil.core.wert import Wert
 from opencivil.nachweis.lastfallnachweis import Lastfallnachweis, ansatz_erfuellungsgrad
 from opencivil.nachweis.qa_stahl import (
-    JENSEITS, StahlQuerkraftQA, biegung_belastet, einwirkung, minderung, probe, querkraefte,
+    JENSEITS, StahlQuerkraftQA, bezug_von, biegung_belastet, einwirkung, minderung, probe,
+    querkraefte,
 )
 from opencivil.nachweis.qa_stahl_werte import querschnittsklasse
 from opencivil.nachweis.qa_verbund_kennzahlen import REFERENZ_14, REFERENZ_ZUG, KennzahlenVerbundQA
@@ -151,7 +152,7 @@ class VerbundBiegungQA(Lastfallnachweis):
     def pruefe(self, e: Eingaben, p: Protokoll):
         p.titel(self.langname)
         werte = Verbundwerte(self.verbund, e, self.analyse.wahl)
-        bezug = (e.g("y_S").si * 1e3, e.g("z_S").si * 1e3)
+        bezug = bezug_von(e)
         self._ansatz(p, werte)
         return self.je_fall(p, lambda fall, zwischen: self._ein_fall(
             p, e, werte, zwischen, bezug, fall))

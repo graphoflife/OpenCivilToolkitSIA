@@ -60,6 +60,11 @@ class Zugseite(Wahl):
         return self in (Zugseite.UNTEN, Zugseite.OBEN)
 
     @property
+    def achse(self) -> str:
+        """Um welche Achse ein Moment diese Seite zieht: y fuer unten und oben, sonst z."""
+        return "y" if self.um_y else "z"
+
+    @property
     def raender(self) -> Tuple[str, str]:
         """Wie die beiden Raender heissen: der gedrueckte und der gezogene."""
         return (self.gegen.value, self.value)

@@ -1,5 +1,5 @@
 ---
-erzeugt: 1277f1b61c18
+erzeugt: b9dc768831b4
 art: modul
 tags: [modul]
 ---
@@ -56,14 +56,6 @@ def _ohne_klammern(symbol: str) -> str
 ```
 
 Ein Symbol als Teil einer Kennung: «W_{pl}» wird «W_pl».
-
-### _achse
-
-```python
-def _achse(seite: Zugseite) -> str
-```
-
-Um welche Achse ein Moment diese Seite zieht.
 
 ### KennzahlenStahlQA
 
@@ -141,7 +133,6 @@ Kennzahl zurueck.
 - [[opencivil.querschnitt.analyse]]
 - [[opencivil.querschnitt.plastisch]]
 - [[opencivil.querschnitt.zugseite]]
-- [[opencivil.stabwerk.stabquerschnitt]]
 - [[opencivil.stahlbau.klasse]]
 - [[opencivil.stahlbau.querschnitt]]
 - [[opencivil.stahlbau.schub]]

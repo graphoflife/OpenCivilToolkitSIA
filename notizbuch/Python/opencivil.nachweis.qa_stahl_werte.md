@@ -1,5 +1,5 @@
 ---
-erzeugt: 2fd937fc833c
+erzeugt: 885bfa57a5b3
 art: modul
 tags: [modul]
 ---
@@ -37,6 +37,22 @@ def stoffbezuege(stahl: Stahlquerschnitt) -> List[Eingabebezug]
 ```
 
 Die Kennwerte aller Baustaehle des Querschnitts, als Eingaben.
+
+### querkraftrichtungen
+
+```python
+def querkraftrichtungen(stahl: Stahlquerschnitt, zugseiten: Sequence[Zugseite]) -> List[str]
+```
+
+Querkraft tragen nur Profile; in y nur, wo auch um z gebogen wird.
+
+### hauptachsen_hinweis
+
+```python
+def hauptachsen_hinweis(p: Protokoll, e: Eingaben, nachweis, folge: str='') -> None
+```
+
+Der Hinweis, wo y und z keine Hauptachsen sind – bei Stahl, Verbund und Holz.
 
 ### Stahlwerte
 
@@ -161,6 +177,8 @@ Die mitwirkenden Breiten der Bleche in Klasse 4, als Tabelle mit ihren Formeln.
 - [[opencivil.core.sprache]]
 - [[opencivil.core.wert]]
 - [[opencivil.querschnitt.gesetzwahl]]
+- [[opencivil.querschnitt.zugseite]]
+- [[opencivil.stabwerk.stabquerschnitt]]
 - [[opencivil.stahlbau.klasse]]
 - [[opencivil.stahlbau.querschnitt]]
 - [[opencivil.stahlbau.widerstand]]
@@ -173,6 +191,7 @@ Die mitwirkenden Breiten der Bleche in Klasse 4, als Tabelle mit ihren Formeln.
 - [[opencivil.nachweis.qa_stahl_kennzahlen]]
 - [[opencivil.nachweis.qa_stahl_stabilitaet]]
 - [[opencivil.nachweis.qa_verbund]]
+- [[opencivil.nachweis.qa_verbund_kennzahlen]]
 - [[opencivil.nachweis.qa_verbund_werte]]
 
 ## Formeln aus diesem Modul

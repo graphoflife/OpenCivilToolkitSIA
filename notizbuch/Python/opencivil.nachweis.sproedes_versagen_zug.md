@@ -1,5 +1,5 @@
 ---
-erzeugt: bd7b50d769a1
+erzeugt: 827a74e026fe
 art: modul
 tags: [modul]
 ---
@@ -91,7 +91,7 @@ def N_Rd(self) -> float
 ### SproedesVersagenZug
 
 ```python
-class SproedesVersagenZug(Zugversagen, Lagennachweis)
+class SproedesVersagenZug(Zugversagen, Risskraftlagen)
 ```
 
 Sproedes Versagen unter Zug an der Platte: je Lage der Tragrichtung ihr
@@ -99,16 +99,6 @@ Widerstand gegen die Risskraft ihrer Haelfte
 ([[opencivil.nachweis.lagennachweis#Lagennachweis|Lagennachweis]]). Wie die Zwaengung auf
 Normalkraft jede Lage, auch die leere: der Querschnitt reisst ueber die
 ganze Dicke, und eine Haelfte ohne Stahl versagt.
-
-- `NUR_MIT_STAHL = False`
-
-#### SproedesVersagenZug.ansatz
-
-```python
-def ansatz(self, e: Eingaben, p: Protokoll) -> Wert
-```
-
-Die Risskraft der gezogenen Querschnittshaelfte, ueber die ganze Dicke.
 
 #### SproedesVersagenZug.eine_lage
 
@@ -163,7 +153,6 @@ Je Stahl seine Flaeche und sein `f_yd`, in der Folge seines ersten Stabs.
 - [[opencivil.core.sprache]]
 - [[opencivil.core.wert]]
 - [[opencivil.nachweis.lagennachweis]]
-- [[opencivil.nachweis.rissgroessen]]
 - [[opencivil.nachweis.risskraftnachweis]]
 - [[opencivil.nachweis.spannungsgrenzen]]
 - [[opencivil.nachweis.stabgrenzen]]

@@ -51,12 +51,11 @@ from opencivil.core.sprache import T, verbunden
 from opencivil.core.wert import Wert
 from opencivil.nachweis.qa_stahl_werte import (
     ELASTISCH, NORMALKRAFT, PLASTISCH, ROHR_KLASSE_4, SPANNUNG, WIDERSTANDSMOMENT, Stahlwerte,
-    breiten, klassen, querschnittsklasse, stoffbezuege,
+    breiten, hauptachsen_hinweis, klassen, querkraftrichtungen, querschnittsklasse, stoffbezuege,
 )
 from opencivil.querschnitt.analyse import Querschnittsanalyse
 from opencivil.querschnitt.plastisch import DRUCK, Linie
 from opencivil.querschnitt.zugseite import Zugseite
-from opencivil.stabwerk.stabquerschnitt import keine_hauptachsen
 from opencivil.stahlbau import klasse as kl
 from opencivil.stahlbau import schub
 from opencivil.stahlbau.querschnitt import (
@@ -83,11 +82,6 @@ def _ohne_klammern(symbol: str) -> str:
     return symbol.replace("{", "").replace("}", "")
 
 
-def _achse(seite: Zugseite) -> str:
-    """Um welche Achse ein Moment diese Seite zieht."""
-    return "y" if seite.um_y else "z"
-
-
 class KennzahlenStahlQA(Kennzahlprozedur):
     """Die Kennzahlen eines Stahlquerschnitts -- siehe Dateikopf."""
 
@@ -102,7 +96,7 @@ class KennzahlenStahlQA(Kennzahlprozedur):
              T("Querschnittsklasse, Druck"), T("das ungünstigste gedrückte Blech"),
              stellen=0, referenz=kl.REFERENZ_KLASSE)
         for seite in analyse.zugseiten:
-            dazu(f"klasse_{seite.value}", rf"\mathrm{{QK}}_{{{_achse(seite)}}}^{{{seite.zeichen}}}",
+            dazu(f"klasse_{seite.value}", rf"\mathrm{{QK}}_{{{seite.achse}}}^{{{seite.zeichen}}}",
                  EINHEITSLOS, T("Querschnittsklasse bei Biegung, {seite.beschriftung}",
                                 seite=seite),
                  verbunden((T("Querschnittsklasse"), seite.beschriftung), ", "), T("das ungünstigste gedrückte Blech"),
@@ -115,14 +109,12 @@ class KennzahlenStahlQA(Kennzahlprozedur):
              T("Druckwiderstand"), T("ohne Knicken, in Klasse 4 am wirksamen Querschnitt{nachsatz}",
                                   nachsatz=nachsatz))
         for seite in analyse.zugseiten:
-            dazu(f"M_Rd_{seite.value}", rf"M_{{{_achse(seite)},Rd}}^{{{seite.zeichen}}}", KNM,
+            dazu(f"M_Rd_{seite.value}", rf"M_{{{seite.achse},Rd}}^{{{seite.zeichen}}}", KNM,
                  T("Momentenwiderstand bei N = 0, {seite.beschriftung}", seite=seite),
                  verbunden((T("Momentenwiderstand"), seite.beschriftung), ", "),
                  T("ohne Kippen – plastisch, elastisch oder wirksam nach der Klasse{nachsatz}",
                    nachsatz=nachsatz))
-        # Querkraft tragen nur Profile; in y nur, wo auch um z gebogen wird.
-        self.richtungen = ([] if not self.stahl.profile
-                           else ["z", "y"] if Zugseite.LINKS in analyse.zugseiten else ["z"])
+        self.richtungen = querkraftrichtungen(self.stahl, analyse.zugseiten)
         for r in self.richtungen:
             dazu(f"V_{r}_Rd", rf"V_{{{r},Rd}}", KN, T("Querkraftwiderstand in {r}, allein", r=r),
                  T("Querkraftwiderstand in {r}", r=r),
@@ -169,13 +161,7 @@ class KennzahlenStahlQA(Kennzahlprozedur):
                         "Werkzeug nicht: wo sie gedrückt sind, rechnet der Querschnitt höchstens "
                         "elastisch, in Klasse 3, und ihr Beulen ist nicht geprüft. {schub_satz}",
                         namen=namen, schub_satz=schub_satz))
-        text = keine_hauptachsen(
-            T("Querschnittsanalyse «{self.analyse.name}»", self=self),
-            *(e.g(k).si for k in ("I_y", "I_z", "I_yz")), was=T("den Querschnitt"),
-            folge=T("Die Widerstände gelten mit der Nulllinie parallel zu y oder z und sind darum"
-                    " nur genähert."))
-        if text:
-            p.hinweis(text)
+        hauptachsen_hinweis(p, e, self)
         voll = [T("«{name}»", name=t.name) for t in self.stahl.profile if not t.bleche]
         if voll:
             p.annahme(T("Vollstahl hat keine Bleche, die beulen: {voll} {n:zählt|zählen} in "
@@ -310,7 +296,7 @@ class KennzahlenStahlQA(Kennzahlprozedur):
                         titel=T("Plastischer Widerstand in Klasse {klasse}", klasse=klasse), referenz=REFERENZ_40)
             return
         if klasse == 3:
-            self._elastisch(p, sw, werte, ergebnis, kurz, brutto, sw.e[f"I_{_achse(seite)}"],
+            self._elastisch(p, sw, werte, ergebnis, kurz, brutto, sw.e[f"I_{seite.achse}"],
                             seite, "W_{el}", T("Elastischer Widerstand in Klasse 3"), REFERENZ_52)
             return
         gefunden = self.stahl.wirksamer(zustaende, brutto.linie, sw.eps)

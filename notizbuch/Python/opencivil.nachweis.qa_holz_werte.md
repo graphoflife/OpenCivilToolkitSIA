@@ -1,5 +1,5 @@
 ---
-erzeugt: 47ff93bfb5d5
+erzeugt: 549e69efa404
 art: modul
 tags: [modul]
 ---
@@ -138,7 +138,6 @@ def rechne(self, e: Eingaben, p: Protokoll) -> Dict[str, Groesse]
 - [[opencivil.material.holz]]
 - [[opencivil.nachweis.qa_stahl_werte]]
 - [[opencivil.querschnitt.analyse]]
-- [[opencivil.stabwerk.stabquerschnitt]]
 
 ## Gebraucht von
 

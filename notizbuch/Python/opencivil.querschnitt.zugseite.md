@@ -1,5 +1,5 @@
 ---
-erzeugt: 7997b055ce62
+erzeugt: 41ed991ccc04
 art: modul
 tags: [modul]
 ---
@@ -69,6 +69,15 @@ def um_y(self) -> bool
 ```
 
 Ob die Biegung um die y-Achse geht – Zug unten oder oben.
+
+#### Zugseite.achse
+
+```python
+@property
+def achse(self) -> str
+```
+
+Um welche Achse ein Moment diese Seite zieht: y fuer unten und oben, sonst z.
 
 #### Zugseite.raender
 
@@ -168,6 +177,7 @@ die waagrechte Nulllinie einer einachsigen Rechnung es braucht.
 - [[opencivil.nachweis.qa_stahl]]
 - [[opencivil.nachweis.qa_stahl_kennzahlen]]
 - [[opencivil.nachweis.qa_stahl_stabilitaet]]
+- [[opencivil.nachweis.qa_stahl_werte]]
 - [[opencivil.nachweis.qa_verbund_kennzahlen]]
 - [[opencivil.nachweis.querkraft]]
 - [[opencivil.nachweis.querkraft_buegel]]

@@ -72,6 +72,7 @@ from opencivil.material.basis import Baustoff, mit_index
 from opencivil.querschnitt import geometrie as geo
 from opencivil.querschnitt.analyse import Querschnittsanalyse
 from opencivil.querschnitt.biegung import EINACHSIG, SCHIEF, Biegung
+from opencivil.querschnitt.platte import Richtung
 from opencivil.querschnitt.randzone import flaechen_am_rand
 
 #: Teiler der Hoehe in Biegerichtung im Beiwert: unter Biegung zaehlt bei
@@ -247,6 +248,13 @@ def protokoll_risskraft_platte(p: Protokoll, e: Eingaben, werte: Zwischenwerte, 
              {"h_eff": h_eff, "b": e["b"], "f_ct_eff": f_ct_eff},
              titel=T("Risskraft der gezogenen Querschnittshälfte"), referenz=referenz)
     return N_Riss
+
+
+def rissbezuege_platte(querschnitt, richtung: Richtung) -> List[Eingabebezug]:
+    """Was die Protokolle der Platte lesen: ``h``, ``b`` in ``richtung`` und ``f_ctm``."""
+    return [Eingabebezug("h", querschnitt.id_von("h")),
+            Eingabebezug("b", querschnitt.id_breite(richtung)),
+            Eingabebezug("f_ctm", querschnitt.beton.id_von("f_ctm"))]
 
 
 # ===========================================================================

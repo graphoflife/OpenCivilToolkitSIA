@@ -33,9 +33,10 @@ from typing import Any, Dict, List, Optional, Sequence
 
 from opencivil.core.berechnung import Ausfuehrung, Eingabebezug, Eingaben
 from opencivil.core.nachweis import Fallbefund, Teilnachweis, grad_def
-from opencivil.core.protokoll import Protokoll
-from opencivil.core.sprache import T
-from opencivil.core.wert import WertDef
+from opencivil.core.protokoll import Protokoll, Zwischenwerte
+from opencivil.core.sprache import T, verbunden
+from opencivil.core.wert import Wert, WertDef
+from opencivil.nachweis.rissgroessen import protokoll_risskraft_platte, rissbezuege_platte
 from opencivil.querschnitt.platte import Bewehrungslage, Richtung
 
 
@@ -56,14 +57,15 @@ class Lagennachweis(Teilnachweis):
     TEILE_EINER_FRAGE = True
 
     def __init__(self, querschnitt, lagen: Sequence[Bewehrungslage], *, basis: str,
-                 titel: str, bezuege: Sequence[Eingabebezug],
+                 bezuege: Sequence[Eingabebezug], titel: str = "",
                  richtung: Optional[Richtung] = None, posten: Sequence[str] = (),
                  stahl: Sequence[str] = (), weitere_ausgaben: Sequence[WertDef] = ()) -> None:
         """
         ``bezuege`` sind die des Nachweises selbst; dazu kommen je Posten
         einer Lage seine Werte ``posten`` (``a_s``, ``z`` ...) und je Stahl
         seine Kennwerte ``stahl``. ``richtung`` steht im Zeichen und im Namen
-        der Grade, wo der Nachweis eine hat.
+        der Grade, wo der Nachweis eine hat. Ohne ``titel`` heisst er nach
+        Thema, Richtung und Querschnitt.
         """
         leer = [l.nummer for l in lagen if not l.vorhanden]
         if self.NUR_MIT_STAHL and leer:
@@ -91,6 +93,8 @@ class Lagennachweis(Teilnachweis):
                     alle += q.bezuege(*posten)
         for s in {l.stahl.id: l.stahl for l in self.lagen if l.stahl}.values():
             alle += [s.bezug(k) for k in stahl]
+        titel = titel or verbunden((verbunden((self.THEMA, richtung.beschriftung)),
+                                    querschnitt.name), " – ")
         super().__init__(basis, ausgaben=[*self.d_ausnutzung.values(), *weitere_ausgaben],
                          bezuege=alle, titel=titel, referenz=self.REFERENZ,
                          abschnitt=querschnitt.abschnitt)
@@ -140,3 +144,31 @@ class Lagennachweis(Teilnachweis):
     @abstractmethod
     def protokoll_lage(self, p: Protokoll, e: Eingaben, erg: Any, ansatz: Any) -> None:
         """Die Herleitung einer Lage."""
+
+
+class Risskraftlagen(Lagennachweis):
+    """
+    Die Lagen einer Richtung gegen die Risskraft der gezogenen Plattenhaelfte
+    -- die Zwaengung auf Normalkraft und das sproede Versagen unter Zug. Alle
+    Lagen der Richtung zaehlen, auch die leeren: gerade sie fallen durch und
+    sollen es sichtbar tun.
+    """
+
+    NUR_MIT_STAHL = False
+
+    begrenzt: bool = False
+    """Ob die rissaktive Dicke begrenzt ist -- waehlen laesst es nur die Zwaengung."""
+
+    def __init__(self, querschnitt, richtung: Richtung, *, kurz: str, posten: Sequence[str],
+                 stahl: Sequence[str]) -> None:
+        super().__init__(
+            querschnitt, [l for l in querschnitt.lagen if l.richtung is richtung],
+            richtung=richtung, basis=f"{querschnitt.id}.nachweis.{kurz}.{richtung.value}",
+            bezuege=rissbezuege_platte(querschnitt, richtung), posten=posten, stahl=stahl)
+
+    def ansatz(self, e: Eingaben, p: Protokoll) -> Wert:
+        """Die Risskraft der gezogenen Querschnittshaelfte -- und ihre Herleitung."""
+        p.titel(verbunden((self.THEMA, self.richtung.beschriftung), " – "))
+        p.erklaerung(self.EINLEITUNG)
+        return protokoll_risskraft_platte(p, e, Zwischenwerte(self.id), begrenzt=self.begrenzt,
+                                          referenz=self.REFERENZ)

@@ -46,9 +46,8 @@ from opencivil.material.basis import Baustoff
 from opencivil.material.holz import (
     HOLZSORTEN, REFERENZ_ETA, REFERENZ_ETA_T, TABELLE_4, Feuchteklasse, Holzart, eta_t,
 )
-from opencivil.nachweis.qa_stahl_werte import WIDERSTANDSMOMENT
+from opencivil.nachweis.qa_stahl_werte import WIDERSTANDSMOMENT, hauptachsen_hinweis
 from opencivil.querschnitt.analyse import Querschnittsanalyse
-from opencivil.stabwerk.stabquerschnitt import keine_hauptachsen
 
 #: Was die Nachweise je Holz lesen -- die Bemessungswerte der Tabellen 6 und 7.
 KENNWERTE = ("f_m_d", "f_t_0_d", "f_c_0_d", "f_v_d")
@@ -169,13 +168,8 @@ class HolzwerteQA(Prozedur):
             T("Holz rechnet linear (SIA 265, 4.1.2): die Spannungen sind elastisch, am "
               "Bruttoquerschnitt. Was die Nachweise der Lastfälle, die Kennzahlen und der Stab "
               "daraus lesen, steht hier einmal."))
-        text = keine_hauptachsen(
-            T("Querschnittsanalyse «{self.analyse.name}»", self=self),
-            *(e.g(k).si for k in ("I_y", "I_z", "I_yz")), was=T("den Querschnitt"),
-            folge=T("Die Spannungen gelten mit der Nulllinie parallel zu y oder z und sind darum "
-                    "nur genähert."))
-        if text:
-            p.hinweis(text)
+        hauptachsen_hinweis(p, e, self, T("Die Spannungen gelten mit der Nulllinie parallel zu y "
+                                          "oder z und sind darum nur genähert."))
         werte = Zwischenwerte(self.id)
         ergebnis: Dict[str, Groesse] = {}
 
