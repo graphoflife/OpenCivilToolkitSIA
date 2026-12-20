@@ -1242,15 +1242,22 @@ Je Punkt ein Commit. Keine Zahl ändert sich, ausser bei 1.1. Der Bericht
         Konstanten des Kerns (2026-12-11): Knicken und Stahlspannungen
         nennen die Vorgaben ihrer Rechenwahl, der Pfahl jede Zahl aus
         `opencivil/pfahl/hilfe.py`
-  - [ ] Offen, mit Schritt 6: die Hilfe der übrigen Apps nennt Zahlen des
-        Kerns noch selbst – etwa 0.85·f_cd, k_d = 0.8, η_t = 1.4,
-        γ_v = 1.25, x_p/h ≤ 0.15 und 435 N/mm² in der
-        Querschnittsanalyse (`querschnittsanalyse.js`, `qa_*.js`),
-        0.85·x und k·435/f_yd bei der Platte (`plattenkapitel.js`), dazu
-        Decke, Durchstanzen, Mauerwerk, Grundbruch, Setzung, Böschung,
-        Erdbeben und Fachwerkmodell. Empfehlung: mit den Sprachen in den
-        Kern ziehen – Schritt 6 fasst jeden dieser Sätze ohnehin an, und
-        eine Tafel im Kern wird einmal übersetzt statt in der Seite
+  - [ ] Offen: die Hilfe der übrigen Apps nennt Zahlen und Formeln des
+        Kerns noch selbst, je in einer Tafel `HILFE` der Seite – 15 Module,
+        rund 740 Zeilen (Stand 2026-12-20): `querschnittsanalyse.js`,
+        `qa_stabilitaet.js`, `qa_laengsschub.js`, `plattenkapitel.js`,
+        `decke.js`, `durchstanzen.js`, `fachwerkmodell.js`, `mauerwerk.js`,
+        `mw_querlasten.js`, `grundbruch.js`, `setzung.js`, `boeschung.js`,
+        `bo_hang.js`, `fundament.js` und `erdbeben.js`. Etwa 0.85·f_cd,
+        k_d = 0.8, η_t = 1.4, γ_v = 1.25, x_p/h ≤ 0.15 und 435 N/mm² in der
+        Querschnittsanalyse, 0.85·x und k·435/f_yd bei der Platte,
+        φ_eff = arctan(tan φ'_k / γ_φ) samt Normstelle beim Grundbruch.
+        Ändert der Kern eine Zahl, steht in der Hilfe die alte. Schritt 6
+        hat diese Sätze übersetzt, aber in der Seite gelassen. Bei der
+        Durchsicht des Codes am 2026-12-20 wieder gefunden; der Benutzer
+        wollte es hier festgehalten. Empfehlung: wie beim Pfahl
+        (`opencivil/pfahl/hilfe.py`) je App eine Tafel im Kern, die Seite
+        zeigt sie nur
 - [x] 5.10 Einstellungen des Programms: je Tat ein Weg (2026-12-11)
   - [x] Was sich das Programm über die Updates merkt, liest es einmal
         geprüft (`Gemerkt`); welche Fassung sich holen lässt, sagt eine

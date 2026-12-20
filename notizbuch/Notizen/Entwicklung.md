@@ -7,6 +7,55 @@ Wer das Werkzeug bloss benutzen will, liest [README.md](../../README.md).
 
 ---
 
+## 2026-12-20 · Weniger Code bei gleicher Funktion
+
+Der Benutzer fand, die Codebasis sei unnötig angewachsen, und wünschte so
+viel Code weg wie möglich, ohne dass sich an der Funktion etwas ändert.
+Vier Prüfer lasen je einen Teil: die Leitungen von Projekt und Server, die
+Nachweise, die Rechnungen der Apps und die Seite.
+
+- **Der Befund: gut gebaut, gross vom Umfang her.** Von rund 312 000 Zeilen
+  sind 22 % Übersetzungen, 19 % Tests, 13 % die Seite und 45 % der Kern,
+  davon ein Viertel Erklärungen im Code. Doppelt war weniger als 1 %; die
+  Prüfer schätzten 2 200 Zeilen, die wegfallen könnten.
+- **Entschieden (Benutzer, 2026-12-20):** was schon fertig war, kommt nach
+  der Prüfung auf `main`; den Rest lassen wir. So fielen netto 1 329 Zeilen
+  weg:
+  - Wahlen: Beschriftung und Erklärung einer Stellung stehen bei ihr statt
+    in eigenen Tafeln daneben (−673);
+  - Rechenobjekte: ein gemeinsames Gerüst, `Bauteilprozedur` in
+    `core/rechenobjekt.py` (−129);
+  - Projekt und Server: `angehaengt`, `MitSchichten` und `Netz.bei` (−93);
+  - Nachweise: Achse, Bezugspunkt, Hinweis, Rissbezüge und Risskraft je an
+    einer Stelle (−31);
+  - Seite: Text in einem SVG in einem Aufruf, gemeinsame Bausteine der
+    Bilder, Kopf und Kacheln der Apps aus einem Stück (−403).
+- **Im Browser geprüft:** jede Ansicht aller Apps des Prüfprojekts «Jeder
+  Nachweis einmal», vor und nach dem Umbau der Seite: die Mitte, die
+  Zusammenfassung, die Diagramme und jedes Fenster, 1 092 Teile. Zwei
+  Fehler des Umbaus fielen dabei auf und sind vor dem Zusammenführen
+  behoben:
+  - Im Erddruck stand die Wand weit neben dem Bild. Ein lokales `vieleck`
+    in Metern verdeckte das gemeinsame in Pixeln.
+  - Beim Durchstanzen blieben die Diagramme leer, weil `BREITE` nicht mehr
+    importiert war.
+
+  Danach war jede Ansicht gleich wie vorher. Ein zweiter Prüfer las den
+  Umbau Stelle für Stelle gegen den alten Code, auch für Eingaben, die das
+  Prüfprojekt nicht hat, und fand sonst nichts.
+- **Was beim Vorbereiten auffiel und so bleibt:**
+  - Von den Bisektionen sind nur die in `durchstanzen/kennzahl.py` und
+    `fundament/geometrie.py` bitgenau gleich. Die übrigen ergäben
+    zusammengelegt andere Zahlen.
+  - Die Kopien der Mengenvereinigung (union-find) unterscheiden sich darin,
+    welche Wurzel gewinnt. Zusammengelegt änderte sich die Nummerierung.
+  - `prioritaet` und `Formel.bedingung` sind ein Grundgedanke des README
+    und bleiben (Benutzer).
+- **Offen, in [[TODO]]:** Die Hilfetexte von 15 Apps nennen Zahlen und
+  Formeln des Kerns selbst; damit steht eine Regel an zwei Stellen.
+
+---
+
 ## 2026-12-20 · Zwei Fehler, die die Durchsicht des Codes fand
 
 Beim Suchen nach Code, der wegfallen kann, fanden die Prüfer zwei Fehler.
