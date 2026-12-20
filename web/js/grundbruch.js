@@ -43,14 +43,12 @@
  * standen sie hier ein zweites Mal.
  */
 
-import {
-  beschreibung, feld, materialname, materialwahl, panel, verhaltenSchalter, wahlSchalter,
-} from './bausteine.js';
-import { bezeichnung, eingabegruppen } from './maske.js';
+import { feld, materialname, materialwahl, verhaltenSchalter, wahlSchalter } from './bausteine.js';
+import { eingabegruppen, kopfPanel } from './maske.js';
 import { el, zahlfeld } from './dom.js';
 import { anfuegenKnopf, fallkopf, fallzeile } from './faelle.js';
 import {
-  gruppenkapitel, kapitelFenster, kapitelPanel, zeilenstand,
+  gruppenkapitel, kachelApp, zeilenstand,
 } from './kapitel.js';
 import { span } from './mathe.js';
 import {
@@ -128,13 +126,6 @@ function bemessungswerte(g) {
       span(`${w.symbol} = ${w.latex}`),
     ]),
     alt ? el('span.gb-trenner', { text: t('· aus der Rechnung davor') }) : null,
-  ]);
-}
-
-function kopfPanel(g) {
-  const aendern = (veraenderer) => eintragAendern(g.kennung, veraenderer);
-  return panel({ schluessel: 'grundbruch/Situation', titel: t('Grundbruch') }, [
-    el('div.unterkapitel', {}, [bezeichnung(g, aendern), beschreibung(g, aendern)]),
   ]);
 }
 
@@ -260,12 +251,6 @@ function kapitel(g) {
   return [{ titel: '', kapitel: kacheln.filter(Boolean) }];
 }
 
-export function grundbruchEditor(g) {
-  return [kopfPanel(g),
-    kapitelPanel(g, kapitel(g), { schluessel: 'grundbruch/Kapitel', titel: t('Eingaben') })];
-}
-
-/** Das offene Fenster eines Grundbruchs -- oder null. */
-export function grundbruchFenster(g, schluessel) {
-  return kapitelFenster(g, kapitel(g), schluessel);
-}
+/** Editor und Fenster eines Grundbruchs. */
+export const grundbruchApp = kachelApp(kapitel, 'grundbruch/Kapitel',
+  (g) => [kopfPanel(g, { schluessel: 'grundbruch/Situation', titel: t('Grundbruch') })]);

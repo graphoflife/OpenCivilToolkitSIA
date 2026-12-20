@@ -21,10 +21,10 @@
  */
 
 import {
-  beschreibung, erklaerung, feld, karte, klappgruppe, meldungshinweise, panel, tabelle, wahlBlock,
+  erklaerung, feld, karte, klappgruppe, meldungshinweise, tabelle, wahlBlock,
   wahlSchalter,
 } from './bausteine.js';
-import { bezeichnung } from './maske.js';
+import { kopfPanel } from './maske.js';
 import { zahlText } from './cad_ansicht.js';
 import { listengruppen, listenzeilen, meldungsliste } from './cad_app.js';
 import { ergebnisKarten } from './dk_ergebnis.js';
@@ -33,7 +33,7 @@ import { unterlageVon, zeichenbereich } from './dk_zeichnung.js';
 import {
   auswahl, el, leerzustand, zahlfeld,
 } from './dom.js';
-import { kapitelFenster, kapitelPanel, zeilenstand } from './kapitel.js';
+import { kachelApp, zeilenstand } from './kapitel.js';
 import { diagrammzeilen, lastenKapitel, lastfallWaehlen } from './lastfaelle.js';
 import { t } from './sprache.js';
 import {
@@ -201,14 +201,12 @@ function liste(a) {
 // ===========================================================================
 
 function deckeGruppe(decke) {
-  const aendern = (veraenderer) => eintragAendern(decke.kennung, veraenderer);
-  return panel({
+  return kopfPanel(decke, {
     schluessel: 'decke/Decke', titel: t('Decke'), zusatz: t('x nach rechts, y nach oben, m'), breit: true,
-  }, [
-    bezeichnung(decke, aendern, erklaerung(HILFE.decke(decke).zeilen, HILFE.decke(decke).formel)),
-    zeichenbereich(decke, liste),
-    el('div.unterkapitel', {}, [beschreibung(decke, aendern)]),
-  ]);
+  }, {
+    hilfe: erklaerung(HILFE.decke(decke).zeilen, HILFE.decke(decke).formel),
+    mitte: [zeichenbereich(decke, liste)], zeichnung: true,
+  });
 }
 
 // ===========================================================================
@@ -365,13 +363,8 @@ const KAPITEL = [
 ];
 
 /** Die Fenster der Decke, nach ihrem Schlüssel: die Kapitel. */
-export function deckeFenster(decke, schluessel) {
-  return kapitelFenster(decke, KAPITEL, schluessel);
-}
-
-export function deckeEditor(decke) {
-  return [deckeGruppe(decke), kapitelPanel(decke, KAPITEL, { schluessel: 'decke/Eingaben', titel: t('Eingaben') })];
-}
+/** Editor und Fenster einer Decke. */
+export const deckeApp = kachelApp(() => KAPITEL, 'decke/Eingaben', (decke) => [deckeGruppe(decke)]);
 
 // ===========================================================================
 // Rechts: Diagramme und Zusammenfassung

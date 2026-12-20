@@ -17,9 +17,9 @@
  */
 
 import {
-  beschreibung, erklaerung, karte, meldungshinweise, panel, tabelle, wahlBlock, wahlSchalter,
+  erklaerung, karte, meldungshinweise, tabelle, wahlBlock, wahlSchalter,
 } from './bausteine.js';
-import { bezeichnung, eingabegruppen } from './maske.js';
+import { eingabegruppen, kopfPanel } from './maske.js';
 import { zahlText } from './cad_ansicht.js';
 import {
   jaNein, listengruppen, listenzeilen, meldungsliste,
@@ -30,7 +30,7 @@ import {
   anhalten, gezeigtesFachwerk, sucheLaeuft, sucheVon, suchen,
 } from './fw_suche.js';
 import { zeichenbereich } from './fw_zeichnung.js';
-import { gruppenkapitel, kapitelFenster, kapitelPanel } from './kapitel.js';
+import { gruppenkapitel, kachelApp } from './kapitel.js';
 import { t } from './sprache.js';
 import {
   eintragAendern, eintragVon, katalog, stellungWort, zustand,
@@ -127,14 +127,9 @@ function liste(a) {
 // ===========================================================================
 
 function scheibeGruppe(modell) {
-  const aendern = (veraenderer) => eintragAendern(modell.kennung, veraenderer);
-  return panel({
+  return kopfPanel(modell, {
     schluessel: 'fachwerkmodell/Scheibe', titel: t('Scheibe'), zusatz: t('x nach rechts, y nach oben, m'), breit: true,
-  }, [
-    bezeichnung(modell, aendern, erklaerung(HILFE.zeilen)),
-    zeichenbereich(modell, liste),
-    el('div.unterkapitel', {}, [beschreibung(modell, aendern)]),
-  ]);
+  }, { hilfe: erklaerung(HILFE.zeilen), mitte: [zeichenbereich(modell, liste)], zeichnung: true });
 }
 
 // ===========================================================================
@@ -275,15 +270,8 @@ function kapitel(modell) {
   return [{ titel: '', kapitel: kacheln.filter(Boolean) }];
 }
 
-export function fachwerkEditor(modell) {
-  return [scheibeGruppe(modell),
-    kapitelPanel(modell, kapitel(modell), { schluessel: 'fachwerkmodell/Eingaben', titel: t('Eingaben') })];
-}
-
-/** Das offene Fenster eines Fachwerkmodells -- oder null. */
-export function fachwerkFenster(modell, schluessel) {
-  return kapitelFenster(modell, kapitel(modell), schluessel);
-}
+/** Editor und Fenster eines Fachwerkmodells. */
+export const fachwerkApp = kachelApp(kapitel, 'fachwerkmodell/Eingaben', (modell) => [scheibeGruppe(modell)]);
 
 // ===========================================================================
 // Rechts: Diagramme und Zusammenfassung

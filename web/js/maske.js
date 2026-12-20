@@ -11,12 +11,12 @@
  */
 
 import { api } from './api.js';
-import { feld } from './bausteine.js';
+import { beschreibung, feld, panel } from './bausteine.js';
 import { el, melden, zahlfeld } from './dom.js';
 import { span } from './mathe.js';
 import { t } from './sprache.js';
 import {
-  feldangabe, istSandbox, katalog, vormerken, zustand,
+  eintragAendern, feldangabe, istSandbox, katalog, vormerken, zustand,
 } from './zustand.js';
 
 /**
@@ -227,6 +227,23 @@ export function bezeichnung(eintrag, aendern, hilfe) {
   return feld(t('Bezeichnung'), namensfeld({
     wert: eintrag.name, setzen: (name) => aendern((x) => { x.name = name; }), ...sandboxName(eintrag),
   }), hilfe);
+}
+
+/**
+ * Das Panel oben im Editor eines Bauteils (`kopf`: Schlüssel, Titel …):
+ * die Bezeichnung mit `hilfe`, darunter `mitte`, zuletzt die Beschreibung,
+ * in einem Unterkapitel. Über einer Zeichnung (`zeichnung`) stehen
+ * Bezeichnung und `mitte` frei, im Unterkapitel nur `unten` und die
+ * Beschreibung mit ihrem `stil`. `aendern` ändert den Eintrag.
+ */
+export function kopfPanel(eintrag, kopf, {
+  aendern = (veraenderer) => eintragAendern(eintrag.kennung, veraenderer),
+  hilfe, mitte = [], zeichnung = false, unten = [], stil,
+} = {}) {
+  const name = bezeichnung(eintrag, aendern, hilfe);
+  const text = beschreibung(eintrag, aendern, { stil });
+  return panel(kopf, zeichnung ? [name, ...mitte, el('div.unterkapitel', {}, [...unten, text])]
+    : [el('div.unterkapitel', {}, [name, ...mitte, text])]);
 }
 
 /**

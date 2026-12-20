@@ -29,19 +29,14 @@
  * Kapitel ebenso (`katalog.pfahl`).
  */
 
-import {
-  beschreibung, feld, karte, materialFehlt, materialwahl, panel, verhaltenSchalter, wahlBlock,
-  wahlSchalter,
-} from './bausteine.js';
-import { bezeichnung, eingabegruppen, eingabezeilen, namensfeld } from './maske.js';
+import { feld, materialwahl, wahlBlock, wahlSchalter } from './bausteine.js';
+import { eingabegruppen, kopfPanel } from './maske.js';
 import { el, zahlfeld } from './dom.js';
 import { span } from './mathe.js';
 import {
-  anfuegenKnopf, fallkopf, fallzeile, schichtKnopf,
+  anfuegenKnopf, fallkopf, fallzeile, schichtkarten,
 } from './faelle.js';
-import {
-  gruppenkapitel, kapitelFenster, kapitelPanel, standOhne, zeilenstand,
-} from './kapitel.js';
+import { gruppenkapitel, kachelApp, zeilenstand } from './kapitel.js';
 import {
   ausVorlage, eintragAendern, feldangabe, katalog, stellung, stellungWort,
 } from './zustand.js';
@@ -82,75 +77,30 @@ function erklaerungVon(liste, wert) {
   return titel ? el('p.hinweis', { text: titel }) : null;
 }
 
-function kopfPanel(pfahl) {
-  const aendern = aenderer(pfahl);
-  return panel({ schluessel: 'pfahl/Situation', titel: t('Pfahl') }, [
-    el('div.unterkapitel', {}, [
-      bezeichnung(pfahl, aendern),
-      feld(t('Pfahl'), schalter(pfahl.art, 'arten', (w) => aendern((x) => { x.art = w; }),
-        t('Bohrpfahl aus Stahlbeton oder Mikropfahl mit einem Tragglied aus Stahl')), ''),
-      beschreibung(pfahl, aendern),
-    ]),
-  ]);
-}
-
 /**
- * Eine Schicht als Karte: nur die Zahlen, die ihre Stellungen lesen
- * (`katalog.vorgaben`), die Schalter vor den Zahlen, nach denen sie fragen.
- * Nach der Dicke ihr Boden, ein Material, und womit er trägt: Raumlast,
- * Festigkeit und Steifemodul stehen am Boden (seit 2026-12-18).
+ * Die Schichten: je eine Karte, vom Terrain an nach unten -- nur die Zahlen,
+ * die ihre Stellungen lesen (`katalog.vorgaben`), die Schalter vor den
+ * Zahlen, nach denen sie fragen. Nach der Dicke ihr Boden, ein Material, und
+ * womit er trägt: Raumlast, Festigkeit und Steifemodul stehen am Boden (seit
+ * 2026-12-18).
  */
-function schichtKarte(pfahl, i) {
-  const s = pfahl.schichten[i];
-  const aendern = (veraenderer) => eintragAendern(pfahl.kennung, (x) => veraenderer(x.schichten[i]));
-  const weg = el('button.weg', {
-    text: '×', title: t('Schicht entfernen'),
-    on: { click: () => eintragAendern(pfahl.kennung, (x) => { x.schichten.splice(i, 1); }) },
-  });
-  const boden = materialwahl('pfahlschicht', s, 'boden', {
-    text: t('Boden'),
-    titel: t('Der Boden der Schicht – seine Raumlasten, seine Festigkeit und sein Steifemodul gelten für sie'),
-    setzen: (w) => aendern((x) => { x.boden = w; }),
-  });
-  return karte(t('Schicht {nr}', { nr: i + 1 }), [
-    feld(t('Bezeichnung'), namensfeld({
-      wert: s.name, setzen: (name) => aendern((x) => { x.name = name; }),
-    })),
-    ...eingabezeilen('pfahlschicht', s, aendern, {
-      dazu: {
-        Schicht: {
-          nach: [boden.zeile, feld(t('Verhalten'), verhaltenSchalter(s.verhalten,
-            (w) => aendern((x) => { x.verhalten = w; })), '')],
-        },
-        Mantelreibung: {
-          vor: [feld(t('Mantelreibung'), schalter(s.mantel, 'mantel',
-            (w) => aendern((x) => { x.mantel = w; }), t('Gerechnet aus der Schicht oder eingegeben')),
-          '')],
-        },
-      },
-    }),
-  ], { zusatz: weg });
-}
-
-/** Die Schichten: je eine Karte, vom Terrain an nach unten. */
-const SCHICHTEN = {
-  schluessel: 'schichten',
-  name: t('Schichten'), titel: t('Schichten'),
-  hilfe: () => hilfeVon('schichten'),
-  inhalt: (pfahl) => [
+const SCHICHTEN = schichtkarten({
+  klasse: 'pfahlschicht', hilfe: () => hilfeVon('schichten'),
+  boden: t('Der Boden der Schicht – seine Raumlasten, seine Festigkeit und sein Steifemodul gelten für sie'),
+  oben: (pfahl) => [
     ausVersuch(pfahl) ? el('div.leer', {
       text: t('R_a,k kommt aus dem Versuch: die Schichten gehen nicht in den äusseren Widerstand ein.'),
     }) : null,
     pfahl.schichten.length ? null : el('div.leer', { text: t('Ohne Schicht lässt sich R_a,k nicht rechnen.') }),
-    ...pfahl.schichten.map((_, i) => schichtKarte(pfahl, i)),
-    el('div.unterkapitel', {}, [schichtKnopf(pfahl)]),
-  ].filter(Boolean),
-  // Grau «kein Boden», solange einer Schicht ihr Boden fehlt.
-  stand: (pfahl) => standOhne(
-    zeilenstand(pfahl.schichten, (n) => t('{n} {n:Schicht|Schichten}', { n }), t('keine Schicht')),
-    pfahl.schichten.map((x) => materialFehlt('pfahlschicht', x, 'boden')).find(Boolean) || '',
-  ),
-};
+  ],
+  dazu: (s, aendern) => ({
+    Mantelreibung: {
+      vor: [feld(t('Mantelreibung'), schalter(s.mantel, 'mantel',
+        (w) => aendern((x) => { x.mantel = w; }), t('Gerechnet aus der Schicht oder eingegeben')),
+      '')],
+    },
+  }),
+});
 
 /** Die Kräfte am Kopf: N_Ed und H_Ed, M_Ed nur am frei drehbaren Kopf -- sonst ist es Reaktion. */
 function kraefte(pfahl) {
@@ -257,12 +207,11 @@ function kapitel(pfahl) {
   return [{ titel: '', kapitel: kacheln.filter(Boolean) }];
 }
 
-export function pfahlEditor(pfahl) {
-  return [kopfPanel(pfahl),
-    kapitelPanel(pfahl, kapitel(pfahl), { schluessel: 'pfahl/Kapitel', titel: t('Eingaben') })];
-}
+/** Oben: die Bezeichnung und die Art des Pfahls. */
+const situation = (pfahl) => kopfPanel(pfahl, { schluessel: 'pfahl/Situation', titel: t('Pfahl') }, {
+  mitte: [feld(t('Pfahl'), schalter(pfahl.art, 'arten', (w) => aenderer(pfahl)((x) => { x.art = w; }),
+    t('Bohrpfahl aus Stahlbeton oder Mikropfahl mit einem Tragglied aus Stahl')), '')],
+});
 
-/** Das offene Fenster eines Pfahls -- oder null. */
-export function pfahlFenster(pfahl, schluessel) {
-  return kapitelFenster(pfahl, kapitel(pfahl), schluessel);
-}
+/** Editor und Fenster eines Pfahls. */
+export const pfahlApp = kachelApp(kapitel, 'pfahl/Kapitel', (pfahl) => [situation(pfahl)]);

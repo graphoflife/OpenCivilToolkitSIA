@@ -20,17 +20,12 @@
  * zweites Mal.
  */
 
-import {
-  beschreibung, feld, materialFehlt, materialliste, panel, wahlSchalter,
-} from './bausteine.js';
-import { bezeichnung, eingabegruppen, vorgabefelder, vorgabetitel } from './maske.js';
-import { el, zahlfeld } from './dom.js';
-import { fallkopf, fallzeile, schichtKnopf } from './faelle.js';
-import {
-  gruppenkapitel, kapitelFenster, kapitelPanel, standOhne, zeilenstand,
-} from './kapitel.js';
+import { feld, wahlSchalter } from './bausteine.js';
+import { eingabegruppen, kopfPanel } from './maske.js';
+import { schichtzeilen } from './faelle.js';
+import { gruppenkapitel, kachelApp } from './kapitel.js';
 import { t } from './sprache.js';
-import { eintragAendern, feldangabe, katalog, stellungWort } from './zustand.js';
+import { eintragAendern, katalog, stellungWort } from './zustand.js';
 
 const HILFE = {
   fundament: {
@@ -69,55 +64,12 @@ const HILFE = {
   },
 };
 
-function kopfPanel(s) {
-  const aendern = (veraenderer) => eintragAendern(s.kennung, veraenderer);
-  return panel({ schluessel: 'setzung/Situation', titel: t('Setzung') }, [
-    el('div.unterkapitel', {}, [bezeichnung(s, aendern), beschreibung(s, aendern)]),
-  ]);
-}
-
-function schichtZeile(s, i) {
-  const schicht = s.schichten[i];
-  const aendern = (veraenderer) => eintragAendern(s.kennung, (x) => veraenderer(x.schichten[i]));
-  return fallzeile({
-    fall: schicht, aendern, nameTitel: t('Bezeichnung der Schicht'),
-    vorn: el('span.schicht-nummer', {
-      text: String(i + 1), title: t('{nummer}. Schicht unter der Sohle', { nummer: i + 1 }),
-    }),
-    zahlen: [...vorgabefelder('schicht', schicht).map((f) => zahlfeld({
-      wert: schicht[f.feld], schritt: f.schritt, angabe: feldangabe('schicht', f.feld),
-      titel: vorgabetitel(f), beiAenderung: (v) => aendern((x) => { x[f.feld] = v; }),
-    })), materialliste({
-      angabe: feldangabe('schicht', 'boden'), gewaehlt: schicht.boden,
-      titel: t('Der Boden der Schicht – seine M_E-Werte gelten für sie'),
-      setzen: (w) => aendern((x) => { x.boden = w; }),
-    })],
-    entfernenTitel: t('Schicht entfernen'),
-    entfernen: () => eintragAendern(s.kennung, (x) => { x.schichten.splice(i, 1); }),
-  });
-}
-
 /** Die Schichten: je eine Zeile, von der Sohle an nach unten. */
-const SCHICHTEN = {
-  schluessel: 'schichten',
-  name: t('Schichten'), titel: t('Schichten'),
-  hilfe: HILFE.schichten,
-  inhalt: (s) => [el('div.unterkapitel', {}, [
-    // Je Spalte ein Feld der Vorgaben: sein Zeichen und die Einheit des Kerns, «d [m]»;
-    // zuletzt der Boden.
-    s.schichten.length
-      ? fallkopf([...vorgabefelder('schicht', s.schichten[0])
-        .map((f) => [f.zeichen, feldangabe('schicht', f.feld).einheit]), t('Boden')])
-      : el('div.leer', { text: t('Ohne Schicht keine Setzung.') }),
-    ...s.schichten.map((_, i) => schichtZeile(s, i)),
-    schichtKnopf(s),
-  ])],
-  // Grau «kein Boden», solange einer Schicht ihr Boden fehlt.
-  stand: (s) => standOhne(
-    zeilenstand(s.schichten, (n) => t('{n} {n:Schicht|Schichten}', { n }), t('keine Schicht')),
-    s.schichten.map((x) => materialFehlt('schicht', x, 'boden')).find(Boolean) || '',
-  ),
-};
+const SCHICHTEN = schichtzeilen({
+  titel: t('Schichten'), hilfe: HILFE.schichten, leer: t('Ohne Schicht keine Setzung.'),
+  nummer: (nummer) => t('{nummer}. Schicht unter der Sohle', { nummer }),
+  boden: t('Der Boden der Schicht – seine M_E-Werte gelten für sie'),
+});
 
 /** Wie die Stellungen der Steifigkeit am Schalter heissen: kurz, der Satz des Kerns steht als Titel daneben. */
 const STEIFIGKEIT = { starr: t('starr'), schlaff: t('schlaff') };
@@ -158,12 +110,6 @@ function kapitel(s) {
   return [{ titel: '', kapitel: kacheln.filter(Boolean) }];
 }
 
-export function setzungEditor(s) {
-  return [kopfPanel(s),
-    kapitelPanel(s, kapitel(s), { schluessel: 'setzung/Kapitel', titel: t('Eingaben') })];
-}
-
-/** Das offene Fenster einer Setzung -- oder null. */
-export function setzungFenster(s, schluessel) {
-  return kapitelFenster(s, kapitel(s), schluessel);
-}
+/** Editor und Fenster einer Setzung. */
+export const setzungApp = kachelApp(kapitel, 'setzung/Kapitel',
+  (s) => [kopfPanel(s, { schluessel: 'setzung/Situation', titel: t('Setzung') })]);

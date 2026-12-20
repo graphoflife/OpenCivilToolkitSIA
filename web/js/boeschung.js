@@ -25,10 +25,10 @@
  */
 
 import {
-  beschreibung, erklaerung, feld, karte, materialwahl, meldungshinweise, panel, wahlBlock,
+  erklaerung, feld, karte, materialwahl, meldungshinweise, wahlBlock,
   wahlSchalter,
 } from './bausteine.js';
-import { bezeichnung, eingabegruppen } from './maske.js';
+import { eingabegruppen, kopfPanel } from './maske.js';
 import { boeschungBild, boeschungLegende } from './bo_bild.js';
 import { HILFE_HANG, hangBereich, hangKarte } from './bo_hang.js';
 import {
@@ -37,7 +37,7 @@ import {
 import { zahlText } from './cad_ansicht.js';
 import { listengruppen, listenzeilen, meldungsliste } from './cad_app.js';
 import { el, leerzustand } from './dom.js';
-import { gruppenkapitel, kapitelFenster, kapitelPanel } from './kapitel.js';
+import { gruppenkapitel, kachelApp } from './kapitel.js';
 import { span } from './mathe.js';
 import { t } from './sprache.js';
 import { standortWahl, standortWort } from './standort.js';
@@ -168,20 +168,21 @@ function liste(a) {
 function schnittGruppe(b) {
   const aendern = (veraenderer) => eintragAendern(b.kennung, veraenderer);
   const hang = b.art === 'unendlich';
-  return panel({
+  return kopfPanel(b, {
     schluessel: 'boeschung/Schnitt', titel: hang ? t('Hang') : t('Schnitt'),
     zusatz: hang ? t('unendlich lang, Tiefen lotrecht, m') : t('quer zum Hang, x nach rechts, y nach oben, m'),
     breit: true,
-  }, [
-    bezeichnung(b, aendern, erklaerung((hang ? HILFE_HANG : HILFE).zeilen)),
-    wahlBlock(t('Böschung'), wahlSchalter({
-      werte: katalog('boeschung', 'arten'), gewaehlt: b.art,
-      titel: t('Im Schnitt gezeichnet – oder ein Hang, der sich ohne Ende gleich fortsetzt'),
-      setzen: (w) => aendern((x) => { x.art = w; }),
-    })),
-    ...(hang ? hangBereich(b, zeichendaten(b.kennung), aendern) : [zeichenbereich(b, liste)]),
-    el('div.unterkapitel', {}, [beschreibung(b, aendern)]),
-  ]);
+  }, {
+    aendern, hilfe: erklaerung((hang ? HILFE_HANG : HILFE).zeilen), zeichnung: true,
+    mitte: [
+      wahlBlock(t('Böschung'), wahlSchalter({
+        werte: katalog('boeschung', 'arten'), gewaehlt: b.art,
+        titel: t('Im Schnitt gezeichnet – oder ein Hang, der sich ohne Ende gleich fortsetzt'),
+        setzen: (w) => aendern((x) => { x.art = w; }),
+      })),
+      ...(hang ? hangBereich(b, zeichendaten(b.kennung), aendern) : [zeichenbereich(b, liste)]),
+    ],
+  });
 }
 
 // ===========================================================================
@@ -249,14 +250,8 @@ function kapitel(b) {
   return [{ titel: '', kapitel: kacheln.filter(Boolean) }];
 }
 
-export function boeschungEditor(b) {
-  return [schnittGruppe(b), kapitelPanel(b, kapitel(b), { schluessel: 'boeschung/Eingaben', titel: t('Eingaben') })];
-}
-
-/** Das offene Fenster einer Böschung -- oder null. */
-export function boeschungFenster(b, schluessel) {
-  return kapitelFenster(b, kapitel(b), schluessel);
-}
+/** Editor und Fenster einer Böschung. */
+export const boeschungApp = kachelApp(kapitel, 'boeschung/Eingaben', (b) => [schnittGruppe(b)]);
 
 // ===========================================================================
 // Rechts: Diagramme

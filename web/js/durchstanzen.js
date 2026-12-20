@@ -29,12 +29,12 @@
  */
 
 import {
-  beschreibung, erklaerung, feld, karte, materialwahl, panel, wahlBlock, wahlSchalter,
+  erklaerung, feld, karte, materialwahl, panel, wahlBlock, wahlSchalter,
 } from './bausteine.js';
-import { bezeichnung, eingabegruppen } from './maske.js';
+import { eingabegruppen, kopfPanel } from './maske.js';
 import { el } from './dom.js';
 import { zeichenbereich } from './ds_zeichnung.js';
-import { gruppenkapitel, kapitelFenster, kapitelPanel } from './kapitel.js';
+import { gruppenkapitel, kachelApp } from './kapitel.js';
 import { t } from './sprache.js';
 import { eintragAendern, katalog, stellung, stellungWort } from './zustand.js';
 
@@ -156,21 +156,20 @@ function schalter(d, schluessel, liste, titel = '') {
   });
 }
 
-function kopfPanel(d) {
-  return panel({
+function stellePanel(d) {
+  return kopfPanel(d, {
     schluessel: 'durchstanzen/Stelle', titel: t('Durchstanzstelle'),
     zusatz: erklaerung(HILFE.platte.zeilen),
-  }, [
-    el('div.unterkapitel', {}, [
-      bezeichnung(d, aenderer(d)),
+  }, {
+    aendern: aenderer(d),
+    mitte: [
       feld(t('Platte'), schalter(d, 'plattenart', 'plattenarten',
         t('Decke: Zug oben – Bodenplatte: Zug unten, gegen die Bodenpressung')), ''),
       umgeschaltet === d.kennung ? el('p.hinweis', {
         text: stellung(katalog('durchstanzen', 'plattenarten'), d.plattenart).umgeschaltet,
       }) : null,
-      beschreibung(d, aenderer(d)),
-    ]),
-  ]);
+    ],
+  });
 }
 
 /**
@@ -250,12 +249,5 @@ function kapitel(d) {
   return [{ titel: '', kapitel: kacheln.filter(Boolean) }];
 }
 
-export function durchstanzEditor(d) {
-  return [kopfPanel(d), grundrissPanel(d),
-    kapitelPanel(d, kapitel(d), { schluessel: 'durchstanzen/Kapitel', titel: t('Eingaben') })];
-}
-
-/** Das offene Fenster einer Durchstanzstelle -- oder null. */
-export function durchstanzFenster(d, schluessel) {
-  return kapitelFenster(d, kapitel(d), schluessel);
-}
+/** Editor und Fenster einer Durchstanzstelle: oben die Stelle und ihr Grundriss. */
+export const durchstanzApp = kachelApp(kapitel, 'durchstanzen/Kapitel', (d) => [stellePanel(d), grundrissPanel(d)]);

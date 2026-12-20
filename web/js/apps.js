@@ -30,29 +30,21 @@ import { nichtsGezeichnet } from './cad_app.js';
 import { materialAnlegen } from './materialwahl.js';
 import { materialEditor, materialHinweis, sortenmarke } from './material.js';
 import { plattenEditor, plattenFenster } from './platte.js';
-import { analyseEditor, analyseFenster } from './querschnittsanalyse.js';
+import { analyseApp } from './querschnittsanalyse.js';
 import { balkensystemEditor, balkensystemFenster } from './balkensystem.js';
-import { analytischEditor, analytischFenster } from './analytisch.js';
+import { analytischApp } from './analytisch.js';
 import { analytischKarten, analytischZusammenfassung } from './an_diagramme.js';
-import {
-  deckeEditor, deckeFenster, deckenKarten, deckenZusammenfassung,
-} from './decke.js';
-import { durchstanzEditor, durchstanzFenster, stellenmass } from './durchstanzen.js';
-import {
-  fachwerkEditor, fachwerkFenster, fachwerkKarten, fachwerkZusammenfassung,
-} from './fachwerkmodell.js';
-import {
-  mauerwerkEditor, mauerwerkFenster, mauerwerkKarten,
-} from './mauerwerk.js';
-import { grundbruchEditor, grundbruchFenster } from './grundbruch.js';
-import { setzungEditor, setzungFenster } from './setzung.js';
-import { pfahlEditor, pfahlFenster } from './pfahl.js';
-import { boeschungEditor, boeschungFenster, boeschungKarten } from './boeschung.js';
-import { erddruckEditor, erddruckFenster, erddruckKurztext } from './erddruck.js';
-import { erdbebenEditor, erdbebenFenster } from './erdbeben.js';
-import {
-  einzelfundamentEditor, fundamentFenster, fundamentKurztext, streifenfundamentEditor,
-} from './fundament.js';
+import { deckeApp, deckenKarten, deckenZusammenfassung } from './decke.js';
+import { durchstanzApp, stellenmass } from './durchstanzen.js';
+import { fachwerkApp, fachwerkKarten, fachwerkZusammenfassung } from './fachwerkmodell.js';
+import { mauerwerkApp, mauerwerkKarten } from './mauerwerk.js';
+import { grundbruchApp } from './grundbruch.js';
+import { setzungApp } from './setzung.js';
+import { pfahlApp } from './pfahl.js';
+import { boeschungApp, boeschungKarten } from './boeschung.js';
+import { erddruckApp, erddruckKurztext } from './erddruck.js';
+import { erdbebenApp } from './erdbeben.js';
+import { einzelfundamentApp, fundamentKurztext, streifenfundamentApp } from './fundament.js';
 import { fundamentKarten } from './fu_zeichnung.js';
 import { skriptZeichnen } from './python.js';
 import { t } from './sprache.js';
@@ -303,11 +295,10 @@ const PLATTE = bauteil('querschnitt', {
  */
 const ANALYSE = bauteil('querschnittsanalyse', {
   kurztext: umriss,
-  editor: analyseEditor,
+  ...analyseApp,
   leer: nichtsGezeichnet,
   karten: (kennung, eintrag, loesung) => [
     ...analyseKarten(kennung), ...spannungskarten(kennung, loesung)],
-  fenster: analyseFenster,
 });
 
 /**
@@ -336,10 +327,9 @@ const SYSTEM3D = balkensystem('balkensystem3d');
  */
 const SYSTEM_ANALYTISCH = bauteil('balkensystem_analytisch', {
   kurztext: (s) => t('{n} {n:Stab|Stäbe}', { n: s.linien.length }),
-  editor: analytischEditor,
+  ...analytischApp,
   karten: analytischKarten,
   uebersicht: analytischZusammenfassung,
-  fenster: analytischFenster,
 });
 
 /**
@@ -349,10 +339,9 @@ const SYSTEM_ANALYTISCH = bauteil('balkensystem_analytisch', {
  */
 const DECKE = bauteil('decke', {
   kurztext: (d) => t('{n} {n:Platte|Platten}', { n: d.platten.length }),
-  editor: deckeEditor,
+  ...deckeApp,
   karten: deckenKarten,
   uebersicht: deckenZusammenfassung,
-  fenster: deckeFenster,
 });
 
 /**
@@ -362,9 +351,8 @@ const DECKE = bauteil('decke', {
  */
 const DURCHSTANZEN = bauteil('durchstanzen', {
   kurztext: stellenmass,
-  editor: durchstanzEditor,
+  ...durchstanzApp,
   karten: durchstanzKarten,
-  fenster: durchstanzFenster,
 });
 
 /**
@@ -376,10 +364,9 @@ const FACHWERKMODELL = bauteil('fachwerkmodell', {
     + '{lasten} {lasten:Last|Lasten}', {
     scheiben: f.scheiben.length, lager: f.lager.length, lasten: f.lasten.length,
   }),
-  editor: fachwerkEditor,
+  ...fachwerkApp,
   karten: fachwerkKarten,
   uebersicht: fachwerkZusammenfassung,
-  fenster: fachwerkFenster,
 });
 
 /**
@@ -388,25 +375,22 @@ const FACHWERKMODELL = bauteil('fachwerkmodell', {
  */
 const MAUERWERK = bauteil('mauerwerk', {
   kurztext: (w) => t('{n} {n:Öffnung|Öffnungen}', { n: w.oeffnungen.length }),
-  editor: mauerwerkEditor,
+  ...mauerwerkApp,
   karten: mauerwerkKarten,
-  fenster: mauerwerkFenster,
 });
 
 /** Ein Fundament mit den Vorgaben des Kerns und einer Kombination -- ohne Material. */
 const GRUNDBRUCH = bauteil('grundbruch', {
   kurztext: (g) => `${g.b}×${g.L} m`,
-  editor: grundbruchEditor,
+  ...grundbruchApp,
   karten: situationKarten,
-  fenster: grundbruchFenster,
 });
 
 /** Ein Fundament ohne Pressung, mit einer Schicht aus dem Kern -- ohne Material. */
 const SETZUNG = bauteil('setzung', {
   kurztext: (s) => `${s.B}×${s.L} m`,
-  editor: setzungEditor,
+  ...setzungApp,
   karten: setzungKarten,
-  fenster: setzungFenster,
 });
 
 /**
@@ -417,17 +401,15 @@ const SETZUNG = bauteil('setzung', {
  */
 const EINZELFUNDAMENT = bauteil('einzelfundament', {
   kurztext: fundamentKurztext,
-  editor: einzelfundamentEditor,
+  ...einzelfundamentApp,
   karten: fundamentKarten,
-  fenster: fundamentFenster,
 });
 
 /** Der Streifen unter einer Wand, wie das Einzelfundament, je Meter: «B = 1.2 m». */
 const STREIFENFUNDAMENT = bauteil('streifenfundament', {
   kurztext: fundamentKurztext,
-  editor: streifenfundamentEditor,
+  ...streifenfundamentApp,
   karten: fundamentKarten,
-  fenster: fundamentFenster,
 });
 
 /**
@@ -438,9 +420,8 @@ const STREIFENFUNDAMENT = bauteil('streifenfundament', {
  */
 const PFAHL = bauteil('pfahl', {
   kurztext: (pfahl) => `⌀${pfahl.D} mm, ${pfahl.L} m`,
-  editor: pfahlEditor,
+  ...pfahlApp,
   karten: pfahlKarten,
-  fenster: pfahlFenster,
 });
 
 /**
@@ -467,10 +448,9 @@ const BOESCHUNG = bauteil('boeschung', {
         .map(([n, satz]) => satz(n))),
     ...(b.erdbeben === 'mit' ? [t('mit Erdbeben')] : []),
   ].join(', '),
-  editor: boeschungEditor,
+  ...boeschungApp,
   leer: (b) => b.art !== 'unendlich' && nichtsGezeichnet(b),
   karten: boeschungKarten,
-  fenster: boeschungFenster,
 });
 
 /**
@@ -481,10 +461,9 @@ const BOESCHUNG = bauteil('boeschung', {
  */
 const ERDDRUCK = bauteil('erddruck', {
   kurztext: erddruckKurztext,
-  editor: erddruckEditor,
+  ...erddruckApp,
   karten: erddruckKarten,
   uebersicht: erddruckUebersicht,
-  fenster: erddruckFenster,
 });
 
 /**
@@ -500,9 +479,8 @@ const ERDBEBEN = bauteil('erdbeben', {
     return n ? t('{g} {g:Geschoss|Geschosse}, {n} {n:Kernquerschnitt|Kernquerschnitte}', { g, n })
       : t('{g} {g:Geschoss|Geschosse}, ohne Kern', { g });
   },
-  editor: erdbebenEditor,
+  ...erdbebenApp,
   karten: erdbebenKarten,
-  fenster: erdbebenFenster,
 });
 
 /**

@@ -24,16 +24,11 @@
  * und Gleitkeil unter «Diagramme» (ed_zeichnung.js).
  */
 
-import {
-  beschreibung, feld, karte, materialFehlt, materialwahl, panel, verhaltenSchalter, wahlBlock,
-  wahlSchalter,
-} from './bausteine.js';
+import { feld, materialwahl, wahlBlock, wahlSchalter } from './bausteine.js';
 import { neigungsbild } from './ed_zeichnung.js';
-import { schichtKnopf } from './faelle.js';
-import {
-  gruppenkapitel, kapitelFenster, kapitelPanel, standOhne, zeilenstand,
-} from './kapitel.js';
-import { bezeichnung, eingabegruppen, eingabezeilen, namensfeld } from './maske.js';
+import { schichtkarten } from './faelle.js';
+import { gruppenkapitel, kachelApp } from './kapitel.js';
+import { eingabegruppen, kopfPanel } from './maske.js';
 import { el } from './dom.js';
 import { t } from './sprache.js';
 import { eintragAendern, katalog, stellung, stellungWort } from './zustand.js';
@@ -64,65 +59,18 @@ function hilfeVon(kapitel) {
   return katalog('erddruck', 'hilfe', kapitel);
 }
 
-function kopfPanel(e) {
-  const aendern = aenderer(e);
-  return panel({ schluessel: 'erddruck/Situation', titel: t('Erddruck') }, [
-    el('div.unterkapitel', {}, [bezeichnung(e, aendern), beschreibung(e, aendern)]),
-  ]);
-}
-
 /**
- * Eine Schicht als Karte: Bezeichnung, Dicke, ihr Boden -- ein Material:
- * Raumlasten und Festigkeit stehen am Boden -- und wie er trägt.
+ * Die Schichten: je eine Karte, vom Kopf der Wand an nach unten -- der Boden
+ * ein Material: Raumlasten und Festigkeit stehen am Boden. Ohne eine sagt
+ * das Fenster, was fehlt.
  */
-function schichtKarte(e, i) {
-  const s = e.schichten[i];
-  const aendern = (veraenderer) => eintragAendern(e.kennung, (x) => veraenderer(x.schichten[i]));
-  const weg = el('button.weg', {
-    text: '×', title: t('Schicht entfernen'),
-    on: { click: () => eintragAendern(e.kennung, (x) => { x.schichten.splice(i, 1); }) },
-  });
-  const boden = materialwahl('erddruckschicht', s, 'boden', {
-    text: t('Boden'),
-    titel: t('Der Boden der Schicht – seine Raumlasten und seine Festigkeit gelten für sie'),
-    setzen: (w) => aendern((x) => { x.boden = w; }),
-  });
-  return karte(t('Schicht {nr}', { nr: i + 1 }), [
-    feld(t('Bezeichnung'), namensfeld({
-      wert: s.name, setzen: (name) => aendern((x) => { x.name = name; }),
-    })),
-    ...eingabezeilen('erddruckschicht', s, aendern, {
-      dazu: {
-        Schicht: {
-          nach: [boden.zeile, feld(t('Verhalten'), verhaltenSchalter(s.verhalten,
-            (w) => aendern((x) => { x.verhalten = w; })), '')],
-        },
-      },
-    }),
-  ], { zusatz: weg });
-}
-
-/**
- * Die Schichten: je eine Karte, vom Kopf der Wand an nach unten. Ohne eine
- * sagt das Fenster, was fehlt, mit dem Satz des Kerns.
- */
-const SCHICHTEN = {
-  schluessel: 'schichten',
-  name: t('Schichten'), titel: t('Schichten'),
-  hilfe: () => hilfeVon('schichten'),
-  inhalt: (e) => [
-    e.schichten.length ? null : el('div.leer', {
-      text: t('Noch keine Schicht – die Schichten hinter der Wand von oben nach unten eingeben.'),
-    }),
-    ...e.schichten.map((_, i) => schichtKarte(e, i)),
-    el('div.unterkapitel', {}, [schichtKnopf(e)]),
-  ].filter(Boolean),
-  // Grau «kein Boden», solange einer Schicht ihr Boden fehlt.
-  stand: (e) => standOhne(
-    zeilenstand(e.schichten, (n) => t('{n} {n:Schicht|Schichten}', { n }), t('keine Schicht')),
-    e.schichten.map((x) => materialFehlt('erddruckschicht', x, 'boden')).find(Boolean) || '',
-  ),
-};
+const SCHICHTEN = schichtkarten({
+  klasse: 'erddruckschicht', hilfe: () => hilfeVon('schichten'),
+  boden: t('Der Boden der Schicht – seine Raumlasten und seine Festigkeit gelten für sie'),
+  oben: (e) => [e.schichten.length ? null : el('div.leer', {
+    text: t('Noch keine Schicht – die Schichten hinter der Wand von oben nach unten eingeben.'),
+  })],
+});
 
 /**
  * Die Kacheln: je Gruppe der Vorgaben eine, mit den Schaltern und dem
@@ -183,15 +131,9 @@ function kapitel(e) {
   return [{ titel: '', kapitel: [wand, gelaende, SCHICHTEN, ...rest].filter(Boolean) }];
 }
 
-export function erddruckEditor(e) {
-  return [kopfPanel(e),
-    kapitelPanel(e, kapitel(e), { schluessel: 'erddruck/Kapitel', titel: t('Eingaben') })];
-}
-
-/** Das offene Fenster eines Erddrucks -- oder null. */
-export function erddruckFenster(e, schluessel) {
-  return kapitelFenster(e, kapitel(e), schluessel);
-}
+/** Editor und Fenster eines Erddrucks. */
+export const erddruckApp = kachelApp(kapitel, 'erddruck/Kapitel',
+  (e) => [kopfPanel(e, { schluessel: 'erddruck/Situation', titel: t('Erddruck') })]);
 
 /** Was die Liste links unter dem Namen zeigt: die Art, die Höhe, die Schichten -- «aktiv, H = 3 m, 2 Schichten». */
 export function erddruckKurztext(e) {

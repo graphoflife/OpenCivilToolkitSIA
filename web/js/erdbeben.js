@@ -27,14 +27,14 @@
  * (`zeichendaten`, opencivil/web/erdbebendaten.py).
  */
 
-import { bauteilliste, beschreibung, karte, panel, wahlBlock, wahlSchalter } from './bausteine.js';
-import { bezeichnung, eingabegruppen, vorgabefelder, vorgabetitel } from './maske.js';
+import { bauteilliste, karte, wahlBlock, wahlSchalter } from './bausteine.js';
+import { eingabegruppen, kopfPanel, vorgabefelder, vorgabetitel } from './maske.js';
 import { el, zahlfeld } from './dom.js';
 import { anfuegenKnopf, fallkopf, fallzeile } from './faelle.js';
 import { t } from './sprache.js';
 import { standortWahl, standortWort } from './standort.js';
 import {
-  gruppenkapitel, kapitelFenster, kapitelPanel, standOhne, zeilenstand,
+  gruppenkapitel, kachelApp, standOhne, zeilenstand,
 } from './kapitel.js';
 import {
   ausVorlage, eintragAendern, feldangabe, istSandbox, katalog, stellungWort, zustand,
@@ -102,13 +102,6 @@ function regelmaessigkeit(h, aendern, r) {
       t('Nein: das Ersatzkraftverfahren gilt nicht – Antwortspektrenverfahren (16.5.3.1)'),
       [{ wert: true, beschriftung: t('ja') }, { wert: false, beschriftung: t('nein') }])),
     el('ul.eb-kriterien', {}, r.kriterien.map((text) => el('li', { text }))),
-  ]);
-}
-
-function kopfPanel(h) {
-  const aendern = (veraenderer) => eintragAendern(h.kennung, veraenderer);
-  return panel({ schluessel: 'erdbeben/Gebäude', titel: t('Gebäude') }, [
-    el('div.unterkapitel', {}, [bezeichnung(h, aendern), beschreibung(h, aendern)]),
   ]);
 }
 
@@ -318,12 +311,6 @@ function kapitel(h) {
   return [{ titel: '', kapitel: kacheln.filter(Boolean) }];
 }
 
-export function erdbebenEditor(h) {
-  return [kopfPanel(h),
-    kapitelPanel(h, kapitel(h), { schluessel: 'erdbeben/Kapitel', titel: t('Eingaben') })];
-}
-
-/** Das offene Fenster eines Gebäudes -- oder null. */
-export function erdbebenFenster(h, schluessel) {
-  return kapitelFenster(h, kapitel(h), schluessel);
-}
+/** Editor und Fenster eines Gebäudes. */
+export const erdbebenApp = kachelApp(kapitel, 'erdbeben/Kapitel',
+  (h) => [kopfPanel(h, { schluessel: 'erdbeben/Gebäude', titel: t('Gebäude') })]);

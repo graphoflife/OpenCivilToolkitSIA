@@ -39,14 +39,14 @@
  */
 
 import {
-  beschreibung, erklaerung, karte, materialwahl, meldungshinweise, panel, wahlBlock, wahlSchalter,
+  erklaerung, karte, materialwahl, meldungshinweise, wahlBlock, wahlSchalter,
 } from './bausteine.js';
-import { bezeichnung, eingabegruppen } from './maske.js';
+import { eingabegruppen, kopfPanel } from './maske.js';
 import { zahlText } from './cad_ansicht.js';
 import { listengruppen, listenzeilen, meldungsliste } from './cad_app.js';
 import { el, leerzustand } from './dom.js';
 import {
-  gruppenkapitel, kapitelFenster, kapitelPanel, standOhne,
+  gruppenkapitel, kachelApp, standOhne,
 } from './kapitel.js';
 import { lastenKapitel, lastfallWaehlen } from './lastfaelle.js';
 import { wandBild, wandLegende } from './mw_bild.js';
@@ -167,15 +167,10 @@ function liste(a) {
 // ===========================================================================
 
 function wandGruppe(w) {
-  const aendern = (veraenderer) => eintragAendern(w.kennung, veraenderer);
-  return panel({
+  return kopfPanel(w, {
     schluessel: 'mauerwerk/Wand', titel: t('Wand'), zusatz: t('in der Ansicht, x nach rechts, y nach oben, m'),
     breit: true,
-  }, [
-    bezeichnung(w, aendern, erklaerung(HILFE.zeilen)),
-    zeichenbereich(w, liste),
-    el('div.unterkapitel', {}, [beschreibung(w, aendern)]),
-  ]);
+  }, { hilfe: erklaerung(HILFE.zeilen), mitte: [zeichenbereich(w, liste)], zeichnung: true });
 }
 
 // ===========================================================================
@@ -340,14 +335,8 @@ function kapitel(w) {
   })];
 }
 
-export function mauerwerkEditor(w) {
-  return [wandGruppe(w), kapitelPanel(w, kapitel(w), { schluessel: 'mauerwerk/Eingaben', titel: t('Eingaben') })];
-}
-
-/** Das offene Fenster einer Wand -- oder null. */
-export function mauerwerkFenster(w, schluessel) {
-  return kapitelFenster(w, kapitel(w), schluessel);
-}
+/** Editor und Fenster einer Wand. */
+export const mauerwerkApp = kachelApp(kapitel, 'mauerwerk/Eingaben', (w) => [wandGruppe(w)]);
 
 // ===========================================================================
 // Rechts: Diagramme und Zusammenfassung

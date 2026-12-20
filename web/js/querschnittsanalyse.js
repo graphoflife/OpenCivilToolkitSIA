@@ -27,15 +27,11 @@
  * Lastfällen zeigt es.
  */
 
-import {
-  beschreibung, erklaerung, feld, hakenSchalter, panel, wahlBlock, wahlSchalter,
-} from './bausteine.js';
-import { bezeichnung, spaltentitel, vorgabefelder } from './maske.js';
+import { erklaerung, feld, hakenSchalter, wahlBlock, wahlSchalter } from './bausteine.js';
+import { kopfPanel, spaltentitel, vorgabefelder } from './maske.js';
 import { el, svgEl, zahlfeld } from './dom.js';
 import { anfuegenKnopf, fallkopf, fallzeile } from './faelle.js';
-import {
-  kapitelFenster, kapitelPanel, zeilenstand,
-} from './kapitel.js';
+import { kachelApp, zeilenstand } from './kapitel.js';
 import { span } from './mathe.js';
 import {
   analysenKapitel, mitKopf, nachweisKapitel, werkstoffzeilen,
@@ -248,18 +244,11 @@ function duebelzeile(fall, aendern) {
 // ===========================================================================
 
 function querschnittGruppe(analyse) {
-  const aendern = (veraenderer) => eintragAendern(analyse.kennung, veraenderer);
-  return panel({
+  // Die Beschreibung: freier Text, der in keine Rechnung eingeht -- wie bei der Platte.
+  return kopfPanel(analyse, {
     schluessel: 'analyse/Querschnitt', titel: t('Querschnitt'), zusatz: t('y nach rechts, z nach oben, mm'),
     breit: true,
-  }, [
-    bezeichnung(analyse, aendern),
-    zeichenbereich(analyse, uebersicht),
-    el('div.unterkapitel', {}, [
-      // Freier Text, der in keine Rechnung eingeht -- wie bei der Platte.
-      beschreibung(analyse, aendern, { stil: { marginTop: 0 } }),
-    ]),
-  ]);
+  }, { mitte: [zeichenbereich(analyse, uebersicht)], zeichnung: true, stil: { marginTop: 0 } });
 }
 
 // ===========================================================================
@@ -746,16 +735,6 @@ function kapitel(analyse) {
   ];
 }
 
-/** Die mittlere Tafel für eine Querschnittsanalyse: oben der Querschnitt, darunter die Knöpfe. */
-export function analyseEditor(analyse) {
-  return [
-    querschnittGruppe(analyse),
-    kapitelPanel(analyse, kapitel(analyse),
-      { schluessel: 'analyse/Kapitel', titel: t('Nachweise und Analysen') }),
-  ];
-}
-
-/** Das offene Fenster einer Querschnittsanalyse -- oder null. */
-export function analyseFenster(analyse, schluessel) {
-  return kapitelFenster(analyse, kapitel(analyse), schluessel);
-}
+/** Die mittlere Tafel für eine Querschnittsanalyse -- oben der Querschnitt, darunter die Knöpfe -- und ihr Fenster. */
+export const analyseApp = kachelApp(kapitel, 'analyse/Kapitel', (analyse) => [querschnittGruppe(analyse)],
+  t('Nachweise und Analysen'));

@@ -20,15 +20,12 @@ SAETZE: Dict[str, str] = {
     "Ohne Schicht lässt sich R_a,k nicht rechnen.": "Senza strato, R_a,k non si può calcolare.",
     "R_a,k kommt aus dem Versuch: die Schichten gehen nicht in den äusseren Widerstand ein.":
         "R_a,k proviene dalla prova: gli strati non entrano [Widerstand:nel] esterna.",
-    "Schicht entfernen": "Rimuovi strato",
-    "Schicht {nr}": "Strato {nr}",
     "Tragglied": "Elemento portante",
     "Wie der Boden am Fuss bricht, wenn er drainiert trägt":
         "Come si rompe il terreno al piede quando porta in condizioni drenate",
     "Wie der Pfahlkopf gehalten ist": "Come è vincolata la testa [Pfahl:del]",
     "Worauf R_a,k beruht – danach richtet sich, wie gross η_a höchstens ist":
         "Su cosa si basa R_a,k – ne dipende il valore massimo di η_a",
-    "keine Schicht": "nessuno strato",
     (
         "Der Boden der Schicht – seine Raumlasten, seine Festigkeit und sein Steifemodul gelten "
         "für sie"):

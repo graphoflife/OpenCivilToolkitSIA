@@ -24,10 +24,10 @@
 
 import { formelText } from './achsen.js';
 import {
-  bauteilliste, beschreibung, erklaerung, feld, materialliste, meldungshinweise, panel, wahlBlock,
+  bauteilliste, erklaerung, feld, materialliste, meldungshinweise, wahlBlock,
   wahlSchalter,
 } from './bausteine.js';
-import { bezeichnung, namensfeld } from './maske.js';
+import { kopfPanel, namensfeld } from './maske.js';
 import {
   knotenlastart, lagertext, lastart, lastrichtung, materialname, systemart, systemkatalog, systemliste, teilart,
 } from './bs_teile.js';
@@ -139,16 +139,12 @@ export function uebersicht(a) {
 export function systemGruppe(system) {
   const art = systemart(system.kennung);
   const texteDerArt = texte(art);
-  const aendern = (veraenderer) => eintragAendern(system.kennung, veraenderer);
-  return panel({ schluessel: `${art}/System`, titel: t('System'), zusatz: texteDerArt.zusatz, breit: true }, [
-    // Der Lastfall der Zeichnung steht in ihrer Leiste, neben «Last».
-    bezeichnung(system, aendern, erklaerung(texteDerArt.hilfe.vorzeichen.zeilen, texteDerArt.hilfe.vorzeichen.formel)),
-    zeichenbereich(system, uebersicht),
-    el('div.unterkapitel', {}, [
-      el('details.bs-vorzeichen-huelle', {}, [el('summary', { text: t('Vorzeichen') }), texteDerArt.vorzeichenbild()]),
-      beschreibung(system, aendern),
-    ]),
-  ]);
+  // Der Lastfall der Zeichnung steht in ihrer Leiste, neben «Last».
+  return kopfPanel(system, { schluessel: `${art}/System`, titel: t('System'), zusatz: texteDerArt.zusatz, breit: true }, {
+    hilfe: erklaerung(texteDerArt.hilfe.vorzeichen.zeilen, texteDerArt.hilfe.vorzeichen.formel),
+    mitte: [zeichenbereich(system, uebersicht)], zeichnung: true,
+    unten: [el('details.bs-vorzeichen-huelle', {}, [el('summary', { text: t('Vorzeichen') }), texteDerArt.vorzeichenbild()])],
+  });
 }
 
 // ===========================================================================

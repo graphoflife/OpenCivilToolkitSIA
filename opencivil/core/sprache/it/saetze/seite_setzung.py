@@ -4,7 +4,6 @@
 from typing import Dict
 
 SAETZE: Dict[str, str] = {
-    "Bezeichnung der Schicht": "Designazione dello strato",
     "Modul der Erstbelastung – rechnet mit q_E": "Modulo di primo caricamento – calcola con q_E",
     "Pressung aus Erstbelastung: was darüber hinausgeht":
         "Pressione da primo caricamento: ciò che va oltre",
