@@ -1,5 +1,5 @@
 ---
-erzeugt: 51d7cd379be7
+erzeugt: 7997b055ce62
 art: modul
 tags: [modul]
 ---
@@ -36,17 +36,10 @@ class Zugseite(Wahl)
 
 Die Seite, die ein positives Moment zieht – und die Richtung, die dazu gehoert.
 
-- `UNTEN = 'unten'`
-- `OBEN = 'oben'`
-- `LINKS = 'links'`
-- `RECHTS = 'rechts'`
-
-#### Zugseite.beschriftung
-
-```python
-@property
-def beschriftung(self) -> str
-```
+- `UNTEN = ('unten', beschriftung(T('Zug unten')))`
+- `OBEN = ('oben', beschriftung(T('Zug oben')))`
+- `LINKS = ('links', beschriftung(T('Zug links')))`
+- `RECHTS = ('rechts', beschriftung(T('Zug rechts')))`
 
 #### Zugseite.psi
 

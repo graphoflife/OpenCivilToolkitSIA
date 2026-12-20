@@ -48,19 +48,10 @@ from opencivil.stabwerk.modell import FREI, Halt, Kombination, Lastart, Lastfall
 class Lastrichtung(Wahl):
     """Wohin eine Kraftlast zeigt, wenn ihr Wert positiv ist."""
 
-    SENKRECHT = "senkrecht"
-    WAAGRECHT = "waagrecht"
-    QUER = "quer"
-    LAENGS = "laengs"
-
-    @property
-    def beschriftung(self) -> str:
-        return {
-            Lastrichtung.SENKRECHT: T("↓ senkrecht"),
-            Lastrichtung.WAAGRECHT: T("→ waagrecht"),
-            Lastrichtung.QUER: T("quer zum Stab"),
-            Lastrichtung.LAENGS: T("längs zum Stab"),
-        }[self]
+    SENKRECHT = "senkrecht", T("↓ senkrecht")
+    WAAGRECHT = "waagrecht", T("→ waagrecht")
+    QUER = "quer", T("quer zum Stab")
+    LAENGS = "laengs", T("längs zum Stab")
 
     @property
     def stabachse(self) -> Optional[str]:

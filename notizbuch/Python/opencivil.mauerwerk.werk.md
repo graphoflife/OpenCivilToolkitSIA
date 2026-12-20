@@ -1,5 +1,5 @@
 ---
-erzeugt: 09382f427dfd
+erzeugt: 064d885fff0b
 art: modul
 tags: [modul]
 ---
@@ -81,20 +81,6 @@ def bereit(self) -> bool
 
 Ob die Wand rechnet: keine Meldung hält sie auf.
 
-### WandProzedur
-
-```python
-class WandProzedur(Prozedur)
-```
-
-Die ganze Wand, geprüft, umgerechnet und aufgeschrieben.
-
-#### WandProzedur.rechne
-
-```python
-def rechne(self, e: Eingaben, p: Protokoll) -> Ausfuehrung
-```
-
 ### Mauerwerkswand
 
 ```python
@@ -117,14 +103,6 @@ def baustoffe(self) -> Sequence[Baustoff]
 ```python
 def abschnitt(self) -> Abschnitt
 ```
-
-#### Mauerwerkswand.ziele
-
-```python
-def ziele(self) -> List[str]
-```
-
-Was ein Lauf rechnen muss: die Wand.
 
 #### Mauerwerkswand.rechnen_und_schreiben
 
@@ -159,7 +137,6 @@ Je Lastfall und Kombination, was Pfeiler und Stürze tragen – in den Befund.
 - [[opencivil.core.rechenobjekt]]
 - [[opencivil.core.sprache]]
 - [[opencivil.core.vorgaben]]
-- [[opencivil.core.wert]]
 - [[opencivil.material.basis]]
 - [[opencivil.mauerwerk.brand]]
 - [[opencivil.mauerwerk.herleitung]]

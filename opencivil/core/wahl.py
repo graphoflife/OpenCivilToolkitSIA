@@ -18,11 +18,25 @@ Wie die Oberfläche die Stellungen ihres Schalters bekommt, sagt
 from __future__ import annotations
 
 from enum import StrEnum
-from typing import Any, Callable, Dict, Iterable, List
+from typing import Any, Callable, Dict, Iterable, List, Optional
 
 
 class Wahl(StrEnum):
-    """Eine Wahl: das Mitglied ist sein Text."""
+    """
+    Eine Wahl: das Mitglied ist sein Text. Dahinter dürfen das Wort auf dem
+    Knopf und die Erklärung stehen, ``MIT = "mit", T("mit"), T("Dazu …")``;
+    ``None`` als Wort heisst: der Text selbst. Bis 2026-12-20 stand beides
+    je Wahl in einer eigenen Tabelle, ``{Wahl.MIT: …}[self]``.
+    """
+
+    def __new__(cls, wert: str, beschriftung: Optional[str] = None,
+                erklaerung: str = "") -> "Wahl":
+        wert = str(wert)
+        mitglied = str.__new__(cls, wert)
+        mitglied._value_ = wert
+        mitglied._beschriftung = wert if beschriftung is None else beschriftung
+        mitglied._erklaerung = erklaerung
+        return mitglied
 
     @classmethod
     def _missing_(cls, wert: object) -> "Wahl":
@@ -32,12 +46,12 @@ class Wahl(StrEnum):
     @property
     def beschriftung(self) -> str:
         """Das Wort auf dem Knopf; ohne eigenes der Text selbst, etwa die Zone «Z2»."""
-        return self.value
+        return self._beschriftung
 
     @property
     def erklaerung(self) -> str:
         """Was die Stellung heisst, im Titel ihres Knopfs; ohne eigene keine."""
-        return ""
+        return self._erklaerung
 
 
 def stellungen(wahlen: Iterable[Wahl], bild: str = "",

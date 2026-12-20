@@ -38,12 +38,8 @@ from opencivil.querschnitt.gesetzwahl import Holzrechnung, Rechenart, Werkstoffs
 class Pfeilseite(Wahl):
     """Zu welcher Seite der Strecke der Pfeil zeigt -- von ihrem Anfang zu ihrem Ende gesehen."""
 
-    LINKS = "links"
-    RECHTS = "rechts"
-
-    @property
-    def beschriftung(self) -> str:
-        return {Pfeilseite.LINKS: T("links"), Pfeilseite.RECHTS: T("rechts")}[self]
+    LINKS = "links", T("links")
+    RECHTS = "rechts", T("rechts")
 
 
 @dataclass

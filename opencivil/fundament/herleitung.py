@@ -2,7 +2,7 @@
 opencivil/fundament/herleitung.py -- was die Rechnung des Fundaments aufschreibt.
 
 VERANTWORTUNG:
-Die Herleitung der Prozedur (:class:`~.bauteil.Fundamentrechnung`): Volumen
+Die Herleitung der Prozedur (:attr:`~.bauteil.Betonfundament.rechnung`): Volumen
 und Gewicht je Form, je Kombination die Kräfte an der Sohle mit jedem
 Lastbeiwert, ihre Ausmitte und die Pressung -- eben im Kern, als Dreieck auf
 einer Achse, zweiachsig klaffend aus dem Gleichgewicht über der gedrückten

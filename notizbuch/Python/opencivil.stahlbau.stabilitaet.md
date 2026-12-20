@@ -1,5 +1,5 @@
 ---
-erzeugt: 63305016015f
+erzeugt: bff0c93782db
 art: modul
 tags: [modul]
 ---
@@ -118,18 +118,11 @@ class Knickkurve(Wahl)
 
 Die Knickspannungskurve einer Achse: die des Profils nach Figur 7 oder eine gewaehlte.
 
-- `PROFIL = 'profil'`
+- `PROFIL = ('profil', T('aus dem Profil'))`
 - `A = 'a'`
 - `B = 'b'`
 - `C = 'c'`
 - `D = 'd'`
-
-#### Knickkurve.beschriftung
-
-```python
-@property
-def beschriftung(self) -> str
-```
 
 #### Knickkurve.erklaerung
 

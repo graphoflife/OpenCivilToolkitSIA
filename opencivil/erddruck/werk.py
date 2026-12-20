@@ -45,7 +45,6 @@ from opencivil.core.rechenwerk import Rechenwerk
 from opencivil.core.sprache import T
 from opencivil.core.vorgaben import SCHICHT, Feld, Gruppe
 from opencivil.core.wahl import Wahl
-from opencivil.core.wert import WertDef
 from opencivil.erddruck import herleitung
 from opencivil.erddruck.wand import (
     GAMMA_ERDDRUCK, GAMMA_W, GAMMA_WASSER, MU, SIA_LASTBEIWERTE, Befund, Erddruckart, Schicht,
@@ -64,20 +63,12 @@ THEMA = T("Erddruck")
 class Grundwasser(Wahl):
     """Ob hinter der Wand Grundwasser steht -- dann mit seinem Spiegel in der Tiefe t_w."""
 
-    OHNE = "ohne"
-    MIT = "mit"
-
-    @property
-    def beschriftung(self) -> str:
-        return {Grundwasser.OHNE: T("ohne", zusammenhang="wasser"),
-                Grundwasser.MIT: T("mit", zusammenhang="wasser")}[self]
-
-    @property
-    def erklaerung(self) -> str:
-        return {Grundwasser.OHNE: T("Hinter der Wand steht kein Grundwasser – oder tiefer als "
-                                    "ihr Fuss"),
-                Grundwasser.MIT: T("Ein Grundwasserspiegel hinter der Wand in der Tiefe t_w; "
-                                   "darunter steht das Wasser hydrostatisch")}[self]
+    OHNE = ("ohne", T("ohne", zusammenhang="wasser"),
+            T("Hinter der Wand steht kein Grundwasser – oder tiefer als "
+              "ihr Fuss"))
+    MIT = ("mit", T("mit", zusammenhang="wasser"),
+           T("Ein Grundwasserspiegel hinter der Wand in der Tiefe t_w; "
+             "darunter steht das Wasser hydrostatisch"))
 
 
 def _grundwasser(grundwasser: Grundwasser) -> Tuple[Feld, ...]:
@@ -248,9 +239,7 @@ class Erddruckwand(Rechenobjekt):
         eingegeben ist; ``wasser`` die Flüssigkeit des Grundwassers -- nur mit
         Grundwasser gebraucht.
         """
-        self.name = name
-        self.kennung = kennung
-        self.id = praefix
+        super().__init__(name, kennung, praefix)
         self.art = art
         """Danach richten sich die Gruppen «Erddruck» und «Bemessung» der Vorgaben."""
         self.wandreibung, self.zugzone = wandreibung, zugzone
@@ -258,29 +247,22 @@ class Erddruckwand(Rechenobjekt):
         """Danach richten sich die Gruppen «Grundwasser» und «Bemessung»."""
         self.schichten = list(schichten)
         self.wasser = wasser if grundwasser is Grundwasser.MIT else None
-        self.definitionen: Dict[str, WertDef] = {}
-        self.berechnungen = []
         for gruppe in VORGABEN:
             for f in gruppe.fuer(self):
-                d, vorgabe = f.vorgabe(self.id, self.abschnitt(), gruppe.titel, vorgaben[f.kurz])
-                self.definitionen[f.kurz] = d
-                self.berechnungen.append(vorgabe)
+                self.anmelden(f.kurz, *f.vorgabe(self.id, self.abschnitt(), gruppe.titel,
+                                                 vorgaben[f.kurz]))
         for i, s in enumerate(self.schichten, start=1):
             kasten = T("Schicht {nummer}: {name}", nummer=i, name=s.name)
             for gruppe in JE_SCHICHT:
                 for f in gruppe.fuer(s):
                     d, vorgabe = f.nummeriert(i).vorgabe(self.id, self.abschnitt(), kasten,
                                                          getattr(s, f.kurz))
-                    self.definitionen[d.kurzname] = d
-                    self.berechnungen.append(vorgabe)
+                    self.anmelden(d.kurzname, d, vorgabe)
             for f in aus_dem_boden(s.verhalten):
                 wert = Bodenwert(f.nummeriert(i), self.id, self.abschnitt(), kasten, s.boden, f.kurz)
-                self.definitionen[wert.ausgabe.kurzname] = wert.ausgabe
-                self.berechnungen.append(wert)
+                self.anmelden(wert.ausgabe.kurzname, wert.ausgabe, wert)
         if self.wasser is not None:
-            d_w, gamma_w = raumlast(self.id, self.abschnitt(), self.wasser)
-            self.definitionen["gamma_w"] = d_w
-            self.berechnungen.append(gamma_w)
+            self.anmelden("gamma_w", *raumlast(self.id, self.abschnitt(), self.wasser))
         self.rechnung: Optional[Erddruckrechnung] = None
         """
         Die Prozedur, die die Wand rechnet -- ihr Befund ist der Befund des

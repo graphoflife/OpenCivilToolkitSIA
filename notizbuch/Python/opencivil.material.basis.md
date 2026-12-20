@@ -1,5 +1,5 @@
 ---
-erzeugt: d020ced43430
+erzeugt: f4d69f6d17a5
 art: modul
 tags: [modul]
 ---
@@ -60,22 +60,25 @@ f_{yk}^{-}    -> f_{yk,\text{B500B}}^{-}
 class Baustoffart(Wahl)
 ```
 
-- `BETON = 'beton'`
-- `BETONSTAHL = 'betonstahl'`
-- `BAUSTAHL = 'baustahl'`
-- `SPANNSTAHL = 'spannstahl'`
-- `HOLZ = 'holz'`
-- `PROFILBLECH = 'profilblech'`
-- `FLUESSIGKEIT = 'fluessigkeit'`
-- `MAUERWERK = 'mauerwerk'`
-- `BODEN = 'boden'`
+- `BETON = ('beton', T('Beton'))`
+- `BETONSTAHL = ('betonstahl', T('Betonstahl'))`
+- `BAUSTAHL = ('baustahl', T('Baustahl'))`
+- `SPANNSTAHL = ('spannstahl', T('Spannstahl'))`
+- `HOLZ = ('holz', T('Holz'))`
+- `PROFILBLECH = ('profilblech', T('Profilblechstahl'))`
+- `FLUESSIGKEIT = ('fluessigkeit', T('Flüssigkeit'))`
+- `MAUERWERK = ('mauerwerk', T('Mauerwerk'))`
+- `BODEN = ('boden', T('Boden'))`
 
-#### Baustoffart.beschriftung
+### erdbeschleunigung
 
 ```python
-@property
-def beschriftung(self) -> str
+def erdbeschleunigung(praefix: str, abschnitt: Abschnitt) -> Tuple[WertDef, Vorgabe]
 ```
+
+g des Bauteils mit dem Namensraum `praefix`, als Vorgabe für sein
+Eigengewicht. Bis 2026-12-20 schrieben das Decke, Mauerwerk, Fundament
+und Balkensystem je selbst.
 
 ### KennwertVorlage
 

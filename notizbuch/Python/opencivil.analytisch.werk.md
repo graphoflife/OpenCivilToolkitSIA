@@ -1,5 +1,5 @@
 ---
-erzeugt: 54af48c7a1c7
+erzeugt: 29bc24ee02f0
 art: modul
 tags: [modul]
 ---
@@ -48,22 +48,6 @@ def extreme(self, fall: str) -> Dict[str, Dict[str, Extreme]]
 
 Je Stab und Groesse die Extremwerte eines Falls – einmal gerechnet.
 
-### AnalytischeProzedur
-
-```python
-class AnalytischeProzedur(Prozedur)
-```
-
-Das ganze System, genau gerechnet und aufgeschrieben.
-
-- `THEMA = THEMA`
-
-#### AnalytischeProzedur.rechne
-
-```python
-def rechne(self, e: Eingaben, p: Protokoll) -> Ausfuehrung
-```
-
 ### AnalytischesSystem
 
 ```python
@@ -79,14 +63,6 @@ Ein analytisches Balkensystem, fertig fuer das Rechenwerk.
 ```python
 def abschnitt(self) -> Abschnitt
 ```
-
-#### AnalytischesSystem.ziele
-
-```python
-def ziele(self) -> List[str]
-```
-
-Was ein Lauf rechnen muss: das System.
 
 #### AnalytischesSystem.rechnen_und_schreiben
 
@@ -112,7 +88,6 @@ Meldung der Beschreibung die Rechnung auf, bleibt es bei ihr.
 - [[opencivil.core.protokoll]]
 - [[opencivil.core.rechenobjekt]]
 - [[opencivil.core.sprache]]
-- [[opencivil.core.wert]]
 - [[opencivil.stabwerk.system]]
 
 ## Gebraucht von

@@ -154,20 +154,10 @@ def traegheit(richtung: str) -> str:
 class Schwingzeit(Wahl):
     """Woher die Grundschwingzeit kommt."""
 
-    KERN = "kern"
-    HAND = "hand"
-
-    @property
-    def beschriftung(self) -> str:
-        return {Schwingzeit.KERN: T("aus dem Kern"), Schwingzeit.HAND: T("von Hand")}[self]
-
-    @property
-    def erklaerung(self) -> str:
-        return {
-            Schwingzeit.KERN: T("T₁ = 2·√u: u ist die Auslenkung des Dachs, wenn die Gewichte der"
-                                " Geschosse waagrecht auf den Kern wirken (40)"),
-            Schwingzeit.HAND: T("T₁ je Richtung selbst angeben, etwa nach Rayleigh (16.5.2.3)"),
-        }[self]
+    KERN = ("kern", T("aus dem Kern"),
+            T("T₁ = 2·√u: u ist die Auslenkung des Dachs, wenn die Gewichte der"
+              " Geschosse waagrecht auf den Kern wirken (40)"))
+    HAND = "hand", T("von Hand"), T("T₁ je Richtung selbst angeben, etwa nach Rayleigh (16.5.2.3)")
 
 
 @dataclass(frozen=True)
@@ -333,9 +323,7 @@ class Gebaeude(Rechenobjekt):
         return Abschnitt(T("Erdbeben: {name}", name=self.name), self.id, thema=T("Erdbeben"))
 
     def _vorgabe(self, f: Feld, gruppe: str, groesse: Groesse) -> None:
-        d, vorgabe = f.vorgabe(self.id, self.abschnitt, gruppe, groesse)
-        self.definitionen[f.kurz] = d
-        self.berechnungen.append(vorgabe)
+        self.anmelden(f.kurz, *f.vorgabe(self.id, self.abschnitt, gruppe, groesse))
 
 
 # ===========================================================================

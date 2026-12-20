@@ -1,5 +1,5 @@
 ---
-erzeugt: bf80789c7b8a
+erzeugt: ddf28656b38b
 art: modul
 tags: [modul]
 ---
@@ -86,17 +86,10 @@ class Lastart(Wahl)
 
 Was fuer eine Last auf einem Stab liegt.
 
-- `LINIENLAST = 'linienlast'` – Kraft je Laenge, von `wert_a` nach `wert_b` linear – gleichmaessig oder als Dreieck.
-- `EINZELLAST = 'einzellast'`
-- `MOMENT = 'moment'` – Ein Einzelmoment, im Gegenuhrzeigersinn.
-- `LINIENMOMENT = 'linienmoment'` – Moment je Laenge, linear.
-
-#### Lastart.beschriftung
-
-```python
-@property
-def beschriftung(self) -> str
-```
+- `LINIENLAST = ('linienlast', T('Linienlast'))` – Kraft je Laenge, von `wert_a` nach `wert_b` linear – gleichmaessig oder als Dreieck.
+- `EINZELLAST = ('einzellast', T('Einzellast'))`
+- `MOMENT = ('moment', T('Einzelmoment'))` – Ein Einzelmoment, im Gegenuhrzeigersinn.
+- `LINIENMOMENT = ('linienmoment', T('Linienmoment'))` – Moment je Laenge, linear.
 
 #### Lastart.verteilt
 
@@ -120,20 +113,13 @@ class Richtung(Wahl)
 
 Wohin eine Kraftlast zeigt – oder um welche Achse eine Momentlast dreht –, wenn ihr Wert positiv ist.
 
-- `SENKRECHT = 'senkrecht'`
-- `X = 'x'`
-- `Y = 'y'`
-- `Z = 'z'`
-- `LAENGS = 'laengs'`
-- `QUER_Y = 'quer_y'`
-- `QUER_Z = 'quer_z'`
-
-#### Richtung.beschriftung
-
-```python
-@property
-def beschriftung(self) -> str
-```
+- `SENKRECHT = ('senkrecht', T('↓ senkrecht'))`
+- `X = ('x', T('in x'))`
+- `Y = ('y', T('in y'))`
+- `Z = ('z', T('in z'))`
+- `LAENGS = ('laengs', T('längs zum Stab'))`
+- `QUER_Y = ('quer_y', T('quer, in y des Stabs'))`
+- `QUER_Z = ('quer_z', T('quer, in z des Stabs'))`
 
 #### Richtung.stabachse
 

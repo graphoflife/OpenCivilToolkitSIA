@@ -1,5 +1,5 @@
 ---
-erzeugt: ec7c4c0410dc
+erzeugt: 3a2198411f3b
 art: modul
 tags: [modul]
 ---
@@ -42,9 +42,9 @@ class Halt(Wahl)
 
 In welchen Richtungen ein Lager die Scheibe hält.
 
-- `XY = 'xy'`
-- `X = 'x'`
-- `Y = 'y'`
+- `XY = ('xy', T('x und y'), T('Fest in x und in y – ein festes Lager.'))`
+- `X = ('x', T('nur x'), T('Fest nur in x – in y verschieblich.'))`
+- `Y = ('y', T('nur y'), T('Fest nur in y – in x verschieblich, wie ein Roll…`
 
 #### Halt.x
 
@@ -63,20 +63,6 @@ def y(self) -> bool
 ```
 
 Ob es senkrecht hält.
-
-#### Halt.beschriftung
-
-```python
-@property
-def beschriftung(self) -> str
-```
-
-#### Halt.erklaerung
-
-```python
-@property
-def erklaerung(self) -> str
-```
 
 ### Umriss
 

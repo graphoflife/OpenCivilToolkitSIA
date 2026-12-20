@@ -1,5 +1,5 @@
 ---
-erzeugt: f5bbc5ef9aa5
+erzeugt: 9130ba3daef1
 art: modul
 tags: [modul]
 ---
@@ -41,22 +41,8 @@ class Verhalten(Wahl)
 
 Womit ein Boden traegt: drainiert mit Reibung und Kohaesion, undrainiert mit s_u.
 
-- `DRAINIERT = 'drainiert'`
-- `UNDRAINIERT = 'undrainiert'`
-
-#### Verhalten.beschriftung
-
-```python
-@property
-def beschriftung(self) -> str
-```
-
-#### Verhalten.erklaerung
-
-```python
-@property
-def erklaerung(self) -> str
-```
+- `DRAINIERT = ('drainiert', T('drainiert'), T("Wirksame Spannungen, mit dem Reibung…`
+- `UNDRAINIERT = ('undrainiert', T('undrainiert'), T('Totale Spannungen, mit der undra…`
 
 #### Verhalten.festigkeiten
 

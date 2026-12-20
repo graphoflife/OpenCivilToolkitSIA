@@ -1,5 +1,5 @@
 ---
-erzeugt: e6f444d8096f
+erzeugt: 013477528cf1
 art: modul
 tags: [modul]
 ---
@@ -35,22 +35,8 @@ class Mantel(Wahl)
 
 Woher die Mantelreibung einer Schicht kommt.
 
-- `RECHNEN = 'rechnen'`
-- `EINGEBEN = 'eingeben'`
-
-#### Mantel.beschriftung
-
-```python
-@property
-def beschriftung(self) -> str
-```
-
-#### Mantel.erklaerung
-
-```python
-@property
-def erklaerung(self) -> str
-```
+- `RECHNEN = ('rechnen', T('gerechnet'), T("q_s,k = K · σ'_v · tan δ oder α · s_u,…`
+- `EINGEBEN = ('eingeben', T('eingegeben'), T('q_s,k eingegeben, etwa aus dem geote…`
 
 ### Pfahlschicht
 

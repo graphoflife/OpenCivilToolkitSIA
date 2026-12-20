@@ -1,5 +1,5 @@
 ---
-erzeugt: f831cfc3cd24
+erzeugt: bd97e5ea0bfc
 art: modul
 tags: [modul]
 ---
@@ -66,20 +66,6 @@ Wo das Gleichgewicht nicht aufgeht, rot: je Last, die es nicht ganz
 trägt, eine Meldung – mit «Zug nur waagrecht und senkrecht» sagt sie
 es, denn ohne geht es oft.
 
-### FachwerkProzedur
-
-```python
-class FachwerkProzedur(Prozedur)
-```
-
-Das ganze Fachwerkmodell, geprüft, nachgerechnet und aufgeschrieben.
-
-#### FachwerkProzedur.rechne
-
-```python
-def rechne(self, e: Eingaben, p: Protokoll) -> Ausfuehrung
-```
-
 ### Fachwerksystem
 
 ```python
@@ -95,14 +81,6 @@ Ein Fachwerkmodell, fertig für das Rechenwerk.
 ```python
 def abschnitt(self) -> Abschnitt
 ```
-
-#### Fachwerksystem.ziele
-
-```python
-def ziele(self) -> List[str]
-```
-
-Was ein Lauf rechnen muss: das Modell.
 
 #### Fachwerksystem.rechnen_und_schreiben
 
@@ -148,7 +126,6 @@ keinen, nur eine Datei von Hand –, wo die Suche anhielt, was dünn blieb.
 - [[opencivil.core.protokoll]]
 - [[opencivil.core.rechenobjekt]]
 - [[opencivil.core.sprache]]
-- [[opencivil.core.wert]]
 - [[opencivil.decke.herleitung]]
 - [[opencivil.fachwerkmodell.form]]
 - [[opencivil.fachwerkmodell.grundstruktur]]

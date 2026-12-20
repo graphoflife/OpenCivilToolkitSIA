@@ -1,5 +1,5 @@
 ---
-erzeugt: 89dcb39a0fff
+erzeugt: 2a92b912095f
 art: modul
 tags: [modul]
 ---
@@ -56,15 +56,8 @@ class Plattenart(Wahl)
 
 Decke oder Bodenplatte – siehe Dateikopf.
 
-- `DECKE = 'decke'`
-- `BODENPLATTE = 'bodenplatte'`
-
-#### Plattenart.beschriftung
-
-```python
-@property
-def beschriftung(self) -> str
-```
+- `DECKE = ('decke', T('Decke'))`
+- `BODENPLATTE = ('bodenplatte', T('Bodenplatte'))`
 
 #### Plattenart.last
 
@@ -150,15 +143,8 @@ class KeArt(Wahl)
 
 Woher k_e kommt: aus der Näherung (4.3.6.2.5) oder aus der Exzentrizität (57).
 
-- `NAEHERUNG = 'naeherung'`
-- `EXZENTRIZITAET = 'exzentrizitaet'`
-
-#### KeArt.beschriftung
-
-```python
-@property
-def beschriftung(self) -> str
-```
+- `NAEHERUNG = ('naeherung', T('Näherung nach 4.3.6.2.5'))`
+- `EXZENTRIZITAET = ('exzentrizitaet', T('aus der Exzentrizität, Gleichung (57)'))`
 
 #### KeArt.eingaben
 

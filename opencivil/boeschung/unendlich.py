@@ -104,20 +104,12 @@ ERKLAERUNG = (
 class Hangwasser(Wahl):
     """Ob im Hang Wasser strömt -- und wenn, parallel zu ihm."""
 
-    OHNE = "ohne"
-    HANGPARALLEL = "hangparallel"
-
-    @property
-    def beschriftung(self) -> str:
-        return {Hangwasser.OHNE: T("ohne", zusammenhang="wasser"),
-                Hangwasser.HANGPARALLEL: T("hangparallel")}[self]
-
-    @property
-    def erklaerung(self) -> str:
-        return {Hangwasser.OHNE: T("Der Hang ist trocken – oder das Wasser steht tiefer als die "
-                                   "Gleitfläche"),
-                Hangwasser.HANGPARALLEL: T("Das Wasser strömt parallel zum Hang, sein Spiegel t_w"
-                                           " lotrecht unter dem Gelände")}[self]
+    OHNE = ("ohne", T("ohne", zusammenhang="wasser"),
+            T("Der Hang ist trocken – oder das Wasser steht tiefer als die "
+              "Gleitfläche"))
+    HANGPARALLEL = ("hangparallel", T("hangparallel"),
+                    T("Das Wasser strömt parallel zum Hang, sein Spiegel t_w"
+                      " lotrecht unter dem Gelände"))
 
 
 @dataclass(frozen=True)

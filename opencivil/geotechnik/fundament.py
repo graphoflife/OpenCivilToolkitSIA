@@ -291,13 +291,11 @@ class Fundament(Rechenobjekt):
         boden = VORGABEN[0].titel
         for f in bodenwerte(self.verhalten):
             wert = Bodenwert(f, self.id, abschnitt, boden, self.boden)
-            self.definitionen[f.kurz] = wert.ausgabe
-            self.berechnungen.append(wert)
+            self.anmelden(f.kurz, wert.ausgabe, wert)
         for gruppe in VORGABEN:
             for f in gruppe.fuer(self):
-                d, vorgabe = f.vorgabe(self.id, abschnitt, gruppe.titel, getattr(self, f.kurz))
-                self.definitionen[f.kurz] = d
-                self.berechnungen.append(vorgabe)
+                self.anmelden(f.kurz, *f.vorgabe(self.id, abschnitt, gruppe.titel,
+                                                 getattr(self, f.kurz)))
 
         if not drainiert:
             d_s = self._def("s_u_d", "s_{u,d}", KPA, T("Undrainierte Scherfestigkeit, "

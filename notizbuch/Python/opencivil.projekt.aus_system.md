@@ -1,5 +1,5 @@
 ---
-erzeugt: 06b2d7a4bc7b
+erzeugt: 1819f1f24e41
 art: modul
 tags: [modul]
 ---
@@ -26,22 +26,8 @@ class Stabwahl(Wahl)
 
 Welche Staebe des Systems zaehlen.
 
-- `MIT_QUERSCHNITT = 'mit_querschnitt'`
-- `GEWAEHLT = 'gewaehlt'`
-
-#### Stabwahl.beschriftung
-
-```python
-@property
-def beschriftung(self) -> str
-```
-
-#### Stabwahl.erklaerung
-
-```python
-@property
-def erklaerung(self) -> str
-```
+- `MIT_QUERSCHNITT = ('mit_querschnitt', T('alle mit diesem Querschnitt'), T('Jeder Stab d…`
+- `GEWAEHLT = ('gewaehlt', T('gewählte'), T('Nur die Stäbe, die hier gewählt sind –…`
 
 ### AusSystemEintrag
 

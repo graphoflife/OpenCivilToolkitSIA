@@ -1,5 +1,5 @@
 ---
-erzeugt: f630054b2259
+erzeugt: e79defe4e1ea
 art: modul
 tags: [modul]
 ---
@@ -39,22 +39,8 @@ class Fundamentform(Wahl)
 
 Rechteck oder Streifen – siehe Dateikopf.
 
-- `RECHTECK = 'rechteck'`
-- `STREIFEN = 'streifen'`
-
-#### Fundamentform.beschriftung
-
-```python
-@property
-def beschriftung(self) -> str
-```
-
-#### Fundamentform.erklaerung
-
-```python
-@property
-def erklaerung(self) -> str
-```
+- `RECHTECK = ('rechteck', T('Rechteck'), T('Breite und Länge zählen'))`
+- `STREIFEN = ('streifen', T('Streifen', zusammenhang='fundament'), T('So lang, das…`
 
 #### Fundamentform.streifen
 

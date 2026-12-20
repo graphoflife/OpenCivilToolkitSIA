@@ -28,14 +28,13 @@ from __future__ import annotations
 from dataclasses import dataclass, field
 from typing import Dict, List, Mapping, Optional, Sequence
 
-from opencivil.core.berechnung import Ausfuehrung, Eingabebezug, Eingaben, Prozedur, Vorgabe
-from opencivil.core.einheiten import M_PRO_S2, MM, Groesse
+from opencivil.core.berechnung import Ausfuehrung, Eingabebezug, Eingaben, Prozedur
+from opencivil.core.einheiten import MM, Groesse
 from opencivil.core.protokoll import Abschnitt, Protokoll
-from opencivil.core.rechenobjekt import Rechenobjekt
+from opencivil.core.rechenobjekt import Bauteilprozedur, Rechenobjekt
 from opencivil.core.sprache import T
 from opencivil.core.vorgaben import Feld, Gruppe
-from opencivil.core.wert import WertDef
-from opencivil.material.basis import ERDBESCHLEUNIGUNG, Baustoff
+from opencivil.material.basis import Baustoff, erdbeschleunigung
 from opencivil.mauerwerk import brand, herleitung, querlast, scheibe
 from opencivil.mauerwerk.kennwerte import GELESEN, Wandwerte, unter_mindestwerten, wandwerte
 from opencivil.mauerwerk.lasten import Abtrag, abtragen, kombinieren
@@ -171,17 +170,6 @@ class Wandbefund:
         return not any(m.haelt_an for m in self.alle_meldungen)
 
 
-class WandProzedur(Prozedur):
-    """Die ganze Wand, geprüft, umgerechnet und aufgeschrieben."""
-
-    def __init__(self, wand: "Mauerwerkswand", **kwargs) -> None:
-        super().__init__(**kwargs)
-        self.wand = wand
-
-    def rechne(self, e: Eingaben, p: Protokoll) -> Ausfuehrung:
-        return self.wand.rechnen_und_schreiben(e, p)
-
-
 class Mauerwerkswand(Rechenobjekt):
     """Eine Wand aus Mauerwerk, fertig für das Rechenwerk."""
 
@@ -194,9 +182,7 @@ class Mauerwerkswand(Rechenobjekt):
         eingegeben ist; ``meldungen`` sind die der Beschreibung: ein Verweis
         ins Leere, eine doppelte Kennung.
         """
-        self.name = name
-        self.kennung = kennung
-        self.id = praefix
+        super().__init__(name, kennung, praefix)
         self.wand = wand
         self.fuss = wand.fuss
         """Wie ihr Fuss gehalten ist: danach richtet sich die Gruppe «Ränder» der Vorgaben."""
@@ -204,20 +190,13 @@ class Mauerwerkswand(Rechenobjekt):
         """Danach richtet sich die Gruppe «Konstruktion»."""
         self.mauerwerk = mauerwerk
         self.meldungen = list(meldungen)
-        self.definitionen: Dict[str, WertDef] = {}
-        self.berechnungen = []
         for gruppe in VORGABEN:
             for f in gruppe.fuer(self):
-                d, vorgabe = f.vorgabe(self.id, self.abschnitt(), gruppe.titel, vorgaben[f.kurz])
-                self.definitionen[f.kurz] = d
-                self.berechnungen.append(vorgabe)
-        g = self.definitionen["g"] = WertDef(id=f"{self.id}.g", symbol="g", einheit=M_PRO_S2,
-                                             beschreibung=T("Erdbeschleunigung"), stellen=0)
-        self.berechnungen.append(Vorgabe(
-            id=g.id, ausgabe=g, groesse=ERDBESCHLEUNIGUNG, abschnitt=self.abschnitt(),
-            titel=T("Erdbeschleunigung für das Eigengewicht (nach Vorgabe des Benutzers)")))
-        self.rechnung = WandProzedur(
-            self, id=f"{self.id}.rechnung", ausgaben=[],
+                self.anmelden(f.kurz, *f.vorgabe(self.id, self.abschnitt(), gruppe.titel,
+                                                 vorgaben[f.kurz]))
+        self.anmelden("g", *erdbeschleunigung(self.id, self.abschnitt()))
+        self.rechnung = Bauteilprozedur(
+            self.rechnen_und_schreiben, id=f"{self.id}.rechnung", ausgaben=[],
             bezuege=[*(Eingabebezug(k, mauerwerk.id_von(k)) for k in (*GELESEN, "rho")),
                      *(Eingabebezug(k, d.id) for k, d in self.definitionen.items())],
             titel=T("Mauerwerkswand"), abschnitt=self.abschnitt())
@@ -230,10 +209,6 @@ class Mauerwerkswand(Rechenobjekt):
 
     def abschnitt(self) -> Abschnitt:
         return Abschnitt(T("Mauerwerk: {name}", name=self.name), self.id, thema=THEMA)
-
-    def ziele(self) -> List[str]:
-        """Was ein Lauf rechnen muss: die Wand."""
-        return [self.rechnung.id]
 
     def rechnen_und_schreiben(self, e: Eingaben, p: Protokoll) -> Ausfuehrung:
         """

@@ -1,5 +1,5 @@
 ---
-erzeugt: 098225c5236f
+erzeugt: 7d4375b71212
 art: modul
 tags: [modul]
 ---
@@ -95,17 +95,8 @@ class Steifigkeit(Wahl)
 Ob das Fundament der Setzungsmulde folgt – und darum, unter welchem Punkt
 gerechnet wird (Kap. 8.10).
 
-- `STARR = 'starr'`
-- `SCHLAFF = 'schlaff'`
-
-#### Steifigkeit.beschriftung
-
-```python
-@property
-def beschriftung(self) -> str
-```
-
-Wie sie an der Maske heisst.
+- `STARR = ('starr', T('starr – Punkt K'))`
+- `SCHLAFF = ('schlaff', T('schlaff – Mitte'))`
 
 #### Steifigkeit.punkt
 

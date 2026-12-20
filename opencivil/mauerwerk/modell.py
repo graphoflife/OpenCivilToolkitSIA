@@ -67,132 +67,75 @@ TOLERANZ = 1e-6
 class Mauerung(Wahl):
     """Wie die Wand über ihre Dicke gemauert ist -- die Begriffe nach SIA 266:2015, 1.1."""
 
-    EINSTEIN = "einstein"
-    VERBAND = "verband"
-
-    @property
-    def beschriftung(self) -> str:
-        return {Mauerung.EINSTEIN: T("Einsteinmauerwerk"),
-                Mauerung.VERBAND: T("Verbandmauerwerk")}[self]
-
-    @property
-    def erklaerung(self) -> str:
-        return {Mauerung.EINSTEIN: T("Die Wand ist so dick, wie ein Stein breit oder lang ist."),
-                Mauerung.VERBAND: T("Über die Dicke liegen mehrere Steine, die sich quer und "
-                                    "längs überlappen – alle Bemessungswerte der Tabelle 7 mal "
-                                    "0.85.")}[self]
+    EINSTEIN = ("einstein", T("Einsteinmauerwerk"),
+                T("Die Wand ist so dick, wie ein Stein breit oder lang ist."))
+    VERBAND = ("verband", T("Verbandmauerwerk"),
+               T("Über die Dicke liegen mehrere Steine, die sich quer und "
+                 "längs überlappen – alle Bemessungswerte der Tabelle 7 mal "
+                 "0.85."))
 
 
 class Stossfugen(Wahl):
     """Wie die Stossfugen vermauert sind -- die Begriffe nach SIA 266:2015, 1.1."""
 
-    NICHT_VOLLFUGIG = "nicht_vollfugig"
-    VOLLFUGIG = "vollfugig"
-
-    @property
-    def beschriftung(self) -> str:
-        return {Stossfugen.NICHT_VOLLFUGIG: T("nicht vollfugig"),
-                Stossfugen.VOLLFUGIG: T("vollfugig")}[self]
-
-    @property
-    def erklaerung(self) -> str:
-        return {Stossfugen.NICHT_VOLLFUGIG: T("Die Stossfugen sind nicht ganz mit Mörtel gefüllt,"
-                                              " etwa knirsch vermauert – f_yd der Tabelle 7."),
-                Stossfugen.VOLLFUGIG: T("Lager- und Stossfugen sind ganz mit Mörtel gefüllt – das"
-                                        " grössere f_yd der Tabelle 7.")}[self]
+    NICHT_VOLLFUGIG = ("nicht_vollfugig", T("nicht vollfugig"),
+                       T("Die Stossfugen sind nicht ganz mit Mörtel gefüllt,"
+                         " etwa knirsch vermauert – f_yd der Tabelle 7."))
+    VOLLFUGIG = ("vollfugig", T("vollfugig"),
+                 T("Lager- und Stossfugen sind ganz mit Mörtel gefüllt – das"
+                   " grössere f_yd der Tabelle 7."))
 
 
 class Halterung(Wahl):
     """Wie Kopf oder Fuss der Wand gehalten sind."""
 
-    GELENKIG = "gelenkig"
-    EINGESPANNT = "eingespannt"
-
-    @property
-    def beschriftung(self) -> str:
-        return {Halterung.GELENKIG: T("gelenkig"), Halterung.EINGESPANNT: T("eingespannt")}[self]
-
-    @property
-    def erklaerung(self) -> str:
-        return {Halterung.GELENKIG: T("Die Wand kann sich hier drehen, etwa unter einer Decke, "
-                                      "die nur aufliegt."),
-                Halterung.EINGESPANNT: T("Die Wand kann sich hier nicht drehen.")}[self]
+    GELENKIG = ("gelenkig", T("gelenkig"),
+                T("Die Wand kann sich hier drehen, etwa unter einer Decke, "
+                  "die nur aufliegt."))
+    EINGESPANNT = "eingespannt", T("eingespannt"), T("Die Wand kann sich hier nicht drehen.")
 
 
 class Seitenrand(Wahl):
     """Wie ein senkrechter Rand der Wand gehalten ist -- links oder rechts."""
 
-    FREI = "frei"
-    GEHALTEN = "gehalten"
-
-    @property
-    def beschriftung(self) -> str:
-        return {Seitenrand.FREI: T("frei"), Seitenrand.GEHALTEN: T("gehalten")}[self]
-
-    @property
-    def erklaerung(self) -> str:
-        return {Seitenrand.FREI: T("Der Rand endet frei."),
-                Seitenrand.GEHALTEN: T("Eine Querwand oder ein Pfeiler hält den Rand quer zur "
-                                       "Wand: er trägt Querlast über ein waagrechtes Gewölbe "
-                                       "ab.")}[self]
+    FREI = "frei", T("frei"), T("Der Rand endet frei.")
+    GEHALTEN = ("gehalten", T("gehalten"),
+                T("Eine Querwand oder ein Pfeiler hält den Rand quer zur "
+                  "Wand: er trägt Querlast über ein waagrechtes Gewölbe "
+                  "ab."))
 
 
 class Sturzart(Wahl):
     """Was über einer Öffnung trägt."""
 
-    BETON = "beton"
-    VORFABRIZIERT = "vorfabriziert"
-
-    @property
-    def beschriftung(self) -> str:
-        return {Sturzart.BETON: T("Betonsturz"), Sturzart.VORFABRIZIERT: T("vorfabriziert")}[self]
-
-    @property
-    def erklaerung(self) -> str:
-        return {Sturzart.BETON: T("Ein Sturz aus Stahlbeton, an Ort gegossen oder versetzt."),
-                Sturzart.VORFABRIZIERT: T("Ein vorfabrizierter Sturz, etwa ein Sturzbrett mit "
-                                          "Mauerwerk darüber.")}[self]
+    BETON = "beton", T("Betonsturz"), T("Ein Sturz aus Stahlbeton, an Ort gegossen oder versetzt.")
+    VORFABRIZIERT = ("vorfabriziert", T("vorfabriziert"),
+                     T("Ein vorfabrizierter Sturz, etwa ein Sturzbrett mit "
+                       "Mauerwerk darüber."))
 
 
 class Querlastart(Wahl):
     """Woher eine Querlast kommt."""
 
-    VON_HAND = "von_hand"
-    ERDBEBEN = "erdbeben"
-
-    @property
-    def beschriftung(self) -> str:
-        return {Querlastart.VON_HAND: T("von Hand"), Querlastart.ERDBEBEN: T("Erdbeben")}[self]
-
-    @property
-    def erklaerung(self) -> str:
-        return {Querlastart.VON_HAND: T("Eine Last quer zur Wand, je m² Ansicht, etwa Wind – "
-                                        "positiv zur Seite, von der aus man die Ansicht sieht."),
-                Querlastart.ERDBEBEN: T("Die Ersatzkraft des Erdbebens quer zur Wand aus ihrem "
-                                        "Eigengewicht, nach SIA 261:2020, Gl. (49) – in beiden "
-                                        "Richtungen.")}[self]
+    VON_HAND = ("von_hand", T("von Hand"),
+                T("Eine Last quer zur Wand, je m² Ansicht, etwa Wind – "
+                  "positiv zur Seite, von der aus man die Ansicht sieht."))
+    ERDBEBEN = ("erdbeben", T("Erdbeben"),
+                T("Die Ersatzkraft des Erdbebens quer zur Wand aus ihrem "
+                  "Eigengewicht, nach SIA 261:2020, Gl. (49) – in beiden "
+                  "Richtungen."))
 
 
 class Verhaltensbeiwert(Wahl):
     """Mit welchem Verhaltensbeiwert q das Gebäude im Erdbeben rechnet -- SIA 266:2015, 4.7.1.5."""
 
-    Q_15 = "1.5"
-    Q_20 = "2.0"
-    Q_25 = "2.5"
-
-    @property
-    def beschriftung(self) -> str:
-        return self.value
-
-    @property
-    def erklaerung(self) -> str:
-        return {Verhaltensbeiwert.Q_15: T("Im Allgemeinen."),
-                Verhaltensbeiwert.Q_20: T("Das Gebäude ist regelmässig nach SIA 261, und jede "
-                                          "Wand erfüllt Gl. (27) – das Werkzeug prüft Gl. (27) an"
-                                          " jedem Pfeiler."),
-                Verhaltensbeiwert.Q_25: T("Mauerwerk mit erhöhtem Verformungsvermögen, durch "
-                                          "Versuche nachgewiesen (4.7.2) – das prüft das Werkzeug"
-                                          " nicht.")}[self]
+    Q_15 = "1.5", None, T("Im Allgemeinen.")
+    Q_20 = ("2.0", None, T("Das Gebäude ist regelmässig nach SIA 261, und jede "
+                           "Wand erfüllt Gl. (27) – das Werkzeug prüft Gl. (27) an"
+                           " jedem Pfeiler."))
+    Q_25 = ("2.5", None, T("Mauerwerk mit erhöhtem Verformungsvermögen, durch "
+                           "Versuche nachgewiesen (4.7.2) – das prüft das Werkzeug"
+                           " nicht."))
 
 
 class Kombinationsart(Wahl):
@@ -202,22 +145,14 @@ class Kombinationsart(Wahl):
     4.4.1.1 und 4.4.2.1; SIA 260:2013, 4.4.4.4, Gl. (22)).
     """
 
-    TRAGSICHERHEIT = "tragsicherheit"
-    GEBRAUCH = "gebrauch"
-
-    @property
-    def beschriftung(self) -> str:
-        return {Kombinationsart.TRAGSICHERHEIT: T("Tragsicherheit"),
-                Kombinationsart.GEBRAUCH: T("Gebrauch")}[self]
-
-    @property
-    def erklaerung(self) -> str:
-        return {Kombinationsart.TRAGSICHERHEIT: T("Mit den Bemessungswerten der Lasten, etwa 1.35"
-                                                  " · g + 1.5 · q: Normalkraft, Teilflächen, "
-                                                  "Schub, Querlast und Erdbeben."),
-                Kombinationsart.GEBRAUCH: T("Quasi-ständig, etwa g + 0.3 · q: Rissbreite, "
-                                            "Stockwerksverschiebung und Randdehnung nach Tabelle "
-                                            "8, dazu die Lasten im Brand.")}[self]
+    TRAGSICHERHEIT = ("tragsicherheit", T("Tragsicherheit"),
+                      T("Mit den Bemessungswerten der Lasten, etwa 1.35"
+                        " · g + 1.5 · q: Normalkraft, Teilflächen, "
+                        "Schub, Querlast und Erdbeben."))
+    GEBRAUCH = ("gebrauch", T("Gebrauch"),
+                T("Quasi-ständig, etwa g + 0.3 · q: Rissbreite, "
+                  "Stockwerksverschiebung und Randdehnung nach Tabelle "
+                  "8, dazu die Lasten im Brand."))
 
 
 class Anforderung(Wahl):
@@ -226,8 +161,8 @@ class Anforderung(Wahl):
     Tabelle 8 (SIA 266:2015, 4.2.2.2), mit ihren Richtwerten.
     """
 
-    NORMAL = "normal"
-    HOCH = "hoch"
+    NORMAL = "normal", T("normal")
+    HOCH = "hoch", T("hoch")
 
     @property
     def r(self) -> float:
@@ -245,10 +180,6 @@ class Anforderung(Wahl):
         return {Anforderung.NORMAL: 1.0e-3, Anforderung.HOCH: 0.1e-3}[self]
 
     @property
-    def beschriftung(self) -> str:
-        return {Anforderung.NORMAL: T("normal"), Anforderung.HOCH: T("hoch")}[self]
-
-    @property
     def erklaerung(self) -> str:
         wann = {Anforderung.NORMAL: T("Die Wand ist vor Regen und Frost weitgehend sicher, ein "
                                       "Riss schadet nichts und darf zu sehen sein"),
@@ -264,34 +195,26 @@ class Deckenauflager(Wahl):
     Aussenwände (SIA 266:2015, 5.1.3.4).
     """
 
-    INNEN = "innen"
-    GANZ = "ganz"
-    TEILWEISE = "teilweise"
+    INNEN = ("innen", T("Innenwand"),
+             T("Die Wand steht im Gebäude – wie weit eine Decke in sie "
+               "einbindet, regelt die Norm nicht."))
+    GANZ = ("ganz", T("aussen, ganz"),
+            T("Eine Aussenwand: eine Decke liegt über ihre ganze Dicke "
+              "auf, oder es liegt keine auf ihr."))
+    TEILWEISE = ("teilweise", T("aussen, teilweise"),
+                 T("Eine Aussenwand: die Decke liegt nur auf einem Teil "
+                   "ihrer Dicke, etwa hinter einer Dämmung am Rand – wie"
+                   " tief, sagt die Einbindetiefe a_D (5.1.3.4)."))
 
     @property
     def aussen(self) -> bool:
         return self is not Deckenauflager.INNEN
 
-    @property
-    def beschriftung(self) -> str:
-        return {Deckenauflager.INNEN: T("Innenwand"), Deckenauflager.GANZ: T("aussen, ganz"),
-                Deckenauflager.TEILWEISE: T("aussen, teilweise")}[self]
-
-    @property
-    def erklaerung(self) -> str:
-        return {Deckenauflager.INNEN: T("Die Wand steht im Gebäude – wie weit eine Decke in sie "
-                                        "einbindet, regelt die Norm nicht."),
-                Deckenauflager.GANZ: T("Eine Aussenwand: eine Decke liegt über ihre ganze Dicke "
-                                       "auf, oder es liegt keine auf ihr."),
-                Deckenauflager.TEILWEISE: T("Eine Aussenwand: die Decke liegt nur auf einem Teil "
-                                            "ihrer Dicke, etwa hinter einer Dämmung am Rand – wie"
-                                            " tief, sagt die Einbindetiefe a_D (5.1.3.4).")}[self]
-
 
 class Feuerwiderstand(Wahl):
     """Wie lange die Wand einem Brand widerstehen muss -- die Spalten der Tabelle 10."""
 
-    KEINER = "keiner"
+    KEINER = "keiner", T("keiner")
     MIN_30 = "30"
     MIN_60 = "60"
     MIN_90 = "90"
@@ -305,10 +228,6 @@ class Feuerwiderstand(Wahl):
         return None if self is Feuerwiderstand.KEINER else int(self.value)
 
     @property
-    def beschriftung(self) -> str:
-        return T("keiner") if self is Feuerwiderstand.KEINER else self.value
-
-    @property
     def erklaerung(self) -> str:
         if self is Feuerwiderstand.KEINER:
             return T("Kein Feuerwiderstand gefordert – das Werkzeug prüft keinen.")
@@ -318,37 +237,21 @@ class Feuerwiderstand(Wahl):
 class Raumabschluss(Wahl):
     """Ob die Wand im Brand einen Raum abschliesst (SIA 266:2015, 4.6.1.3)."""
 
-    NEIN = "nein"
-    JA = "ja"
-
-    @property
-    def beschriftung(self) -> str:
-        return {Raumabschluss.NEIN: T("nein"), Raumabschluss.JA: T("ja")}[self]
-
-    @property
-    def erklaerung(self) -> str:
-        return {Raumabschluss.NEIN: T("Die Wand trennt keine Brandabschnitte: im Brand muss sie "
-                                      "nur tragen – R."),
-                Raumabschluss.JA: T("Die Wand trennt zwei Brandabschnitte: sie hält Flammen und "
-                                    "Hitze zurück – EI, und trägt sie Lasten, REI.")}[self]
+    NEIN = ("nein", T("nein"), T("Die Wand trennt keine Brandabschnitte: im Brand muss sie "
+                                 "nur tragen – R."))
+    JA = ("ja", T("ja"), T("Die Wand trennt zwei Brandabschnitte: sie hält Flammen und "
+                           "Hitze zurück – EI, und trägt sie Lasten, REI."))
 
 
 class Verputz(Wahl):
     """Ob die Wand verputzt ist -- für den Feuerwiderstand (SIA 266:2015, 4.6.2.4)."""
 
-    OHNE = "ohne"
-    BEIDSEITIG = "beidseitig"
-
-    @property
-    def beschriftung(self) -> str:
-        return {Verputz.OHNE: T("ohne", zusammenhang="verputz"), Verputz.BEIDSEITIG: T("beidseitig")}[self]
-
-    @property
-    def erklaerung(self) -> str:
-        return {Verputz.OHNE: T("Die Wand ist nicht verputzt, oder der Verputz zählt nicht."),
-                Verputz.BEIDSEITIG: T("Auf beiden Seiten mindestens 10 mm mineralischer Verputz –"
-                                      " er zählt im Brand nur, wo auch die Stossfugen vollfugig "
-                                      "sind.")}[self]
+    OHNE = ("ohne", T("ohne", zusammenhang="verputz"),
+            T("Die Wand ist nicht verputzt, oder der Verputz zählt nicht."))
+    BEIDSEITIG = ("beidseitig", T("beidseitig"),
+                  T("Auf beiden Seiten mindestens 10 mm mineralischer Verputz –"
+                    " er zählt im Brand nur, wo auch die Stossfugen vollfugig "
+                    "sind."))
 
 
 @dataclass(frozen=True)

@@ -78,20 +78,16 @@ class Baugrundklasse(Wahl):
     nicht: dort braucht es eine spektrale Standortstudie (16.2.2.2).
     """
 
-    A = "A"
-    B = "B"
-    C = "C"
-    D = "D"
-    E = "E"
+    A = "A", None, T("Fels, darüber höchstens 5 m Lockergestein")
+    B = ("B", None, T("sehr dichter Kies oder Sand, sehr steifer Ton – einige zehn Meter "
+                      "mächtig"))
+    C = "C", None, T("dichter bis mitteldichter Kies oder Sand, steifer Ton – mächtig")
+    D = "D", None, T("lockere bis mitteldichte oder weiche bis steife Ablagerungen")
+    E = "E", None, T("5 bis 20 m Lockergestein wie C oder D über steiferem Grund")
 
     @property
     def werte(self) -> Spektrumwerte:
         return _SPEKTRUM[self]
-
-    @property
-    def erklaerung(self) -> str:
-        """Der Baugrund der Klasse, kurz und in eigenen Worten -- fuer den Titel des Schalters."""
-        return _BAUGRUND[self]
 
 
 _SPEKTRUM = {Baugrundklasse.A: Spektrumwerte(1.00, 0.07, 0.25, 2.0),
@@ -100,38 +96,21 @@ _SPEKTRUM = {Baugrundklasse.A: Spektrumwerte(1.00, 0.07, 0.25, 2.0),
              Baugrundklasse.D: Spektrumwerte(1.70, 0.10, 0.50, 2.0),
              Baugrundklasse.E: Spektrumwerte(1.70, 0.09, 0.25, 2.0)}
 
-_BAUGRUND = {
-    Baugrundklasse.A: T("Fels, darüber höchstens 5 m Lockergestein"),
-    Baugrundklasse.B: T("sehr dichter Kies oder Sand, sehr steifer Ton – einige zehn Meter "
-                        "mächtig"),
-    Baugrundklasse.C: T("dichter bis mitteldichter Kies oder Sand, steifer Ton – mächtig"),
-    Baugrundklasse.D: T("lockere bis mitteldichte oder weiche bis steife Ablagerungen"),
-    Baugrundklasse.E: T("5 bis 20 m Lockergestein wie C oder D über steiferem Grund"),
-}
-
 
 class Bauwerksklasse(Wahl):
     """Die Bauwerksklasse (16.3, Tabelle 25) -- sie gibt den Bedeutungsbeiwert gamma_f."""
 
-    I = "I"  # noqa: E741 -- so heisst die Klasse
-    II = "II"
-    III = "III"
+    I = ("I", None, T("Wohn-, Büro- und Gewerbebauten, Industrie, Parkhäuser – alle "
+                      "übrigen Bauwerke"))
+    II = ("II", None, T("grössere Gebäude, viele Personen, Schulen, Spitäler ohne "
+                        "lebenswichtige Aufgabe"))
+    III = ("III", None, T("lebenswichtige Infrastruktur: Akutspitäler, Feuerwehr, "
+                          "Versorgung"))
 
     @property
     def gamma_f(self) -> float:
         """Der Bedeutungsbeiwert fuer die Tragsicherheit."""
         return {Bauwerksklasse.I: 1.0, Bauwerksklasse.II: 1.2, Bauwerksklasse.III: 1.5}[self]
-
-    @property
-    def erklaerung(self) -> str:
-        return {
-            Bauwerksklasse.I: T("Wohn-, Büro- und Gewerbebauten, Industrie, Parkhäuser – alle "
-                                "übrigen Bauwerke"),
-            Bauwerksklasse.II: T("grössere Gebäude, viele Personen, Schulen, Spitäler ohne "
-                                 "lebenswichtige Aufgabe"),
-            Bauwerksklasse.III: T("lebenswichtige Infrastruktur: Akutspitäler, Feuerwehr, "
-                                  "Versorgung"),
-        }[self]
 
 
 @dataclass(frozen=True)

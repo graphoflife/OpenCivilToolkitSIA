@@ -12,11 +12,20 @@ Kennung eines Werts (:meth:`~Rechenobjekt.id_von`) und das Anmelden
 Bis 2026-11-10 schrieben sieben Klassen beides von Hand. Zwei nannten bei
 einem unbekannten Kurznamen die bekannten, die uebrigen warfen einen
 blanken ``KeyError`` mit dem Kurznamen allein.
+
+Ein Bauteil, das sich in einem Stück rechnet und aufschreibt, meldet dazu
+eine :class:`Bauteilprozedur` an; ohne Datenklasse legt
+``Rechenobjekt.__init__`` Name, Kennung und ID an, :meth:`~Rechenobjekt.anmelden`
+je Wert seine Definition und Berechnung. Bis 2026-12-20 schrieb das jede
+App selbst.
 """
 
 from __future__ import annotations
 
-from typing import TYPE_CHECKING, Any, ClassVar, Dict, List, Sequence
+from typing import TYPE_CHECKING, Any, Callable, ClassVar, Dict, List, Sequence
+
+from opencivil.core.berechnung import Ausfuehrung, Eingaben, Prozedur
+from opencivil.core.protokoll import Protokoll
 
 if TYPE_CHECKING:
     from opencivil.core.berechnung import Berechnung
@@ -36,6 +45,22 @@ class Rechenobjekt:
     name: str
     definitionen: Dict[str, "WertDef"]
     berechnungen: List["Berechnung"]
+
+    def __init__(self, name: str, kennung: str, praefix: str) -> None:
+        """Ohne Datenklasse: Name, Kennung und ID -- und noch keine Werte."""
+        self.name, self.kennung, self.id = name, kennung, praefix
+        self.definitionen = {}
+        self.berechnungen = []
+
+    def anmelden(self, kurz: str, definition: "WertDef", berechnung: "Berechnung") -> "WertDef":
+        """Ein Wert unter ``kurz`` und die Berechnung, die ihn liefert -- seine Definition zurück."""
+        self.definitionen[kurz] = definition
+        self.berechnungen.append(berechnung)
+        return definition
+
+    def ziele(self) -> List[str]:
+        """Was ein Lauf rechnen muss: die Prozedur des Bauteils, :attr:`rechnung`."""
+        return [self.rechnung.id]
 
     def id_von(self, kurzname: str) -> str:
         """Die Wert-ID zu einem Kurznamen, etwa ``f_cd`` -> ``beton.C30_37.f_cd``."""
@@ -60,3 +85,18 @@ class Rechenobjekt:
         werk.definiere(*self.definitionen.values())
         werk.registriere(*self.berechnungen)
         return self
+
+
+class Bauteilprozedur(Prozedur):
+    """
+    Die Prozedur eines Bauteils, das sich in einem Stück rechnet und
+    aufschreibt: ``rechnen(e, p)`` gibt ihre Ausführung. Bis 2026-12-20
+    schrieb jede App dafür eine eigene Klasse, sieben gleiche.
+    """
+
+    def __init__(self, rechnen: Callable[[Eingaben, Protokoll], Ausfuehrung], **kwargs: Any) -> None:
+        super().__init__(**kwargs)
+        self.rechnen = rechnen
+
+    def rechne(self, e: Eingaben, p: Protokoll) -> Ausfuehrung:
+        return self.rechnen(e, p)

@@ -66,12 +66,8 @@ NACH_DEN_MASSEN = ("V_d", "q_d")
 class Plattenart(Wahl):
     """Decke oder Bodenplatte -- siehe Dateikopf."""
 
-    DECKE = "decke"
-    BODENPLATTE = "bodenplatte"
-
-    @property
-    def beschriftung(self) -> str:
-        return T("Decke") if self is Plattenart.DECKE else T("Bodenplatte")
+    DECKE = "decke", T("Decke")
+    BODENPLATTE = "bodenplatte", T("Bodenplatte")
 
     @property
     def last(self) -> str:
@@ -131,13 +127,8 @@ class Naeherungsstufe(Wahl):
 class KeArt(Wahl):
     """Woher k_e kommt: aus der Näherung (4.3.6.2.5) oder aus der Exzentrizität (57)."""
 
-    NAEHERUNG = "naeherung"
-    EXZENTRIZITAET = "exzentrizitaet"
-
-    @property
-    def beschriftung(self) -> str:
-        return (T("Näherung nach 4.3.6.2.5") if self is KeArt.NAEHERUNG
-                else T("aus der Exzentrizität, Gleichung (57)"))
+    NAEHERUNG = "naeherung", T("Näherung nach 4.3.6.2.5")
+    EXZENTRIZITAET = "exzentrizitaet", T("aus der Exzentrizität, Gleichung (57)")
 
     @property
     def eingaben(self) -> Tuple[str, ...]:
@@ -380,7 +371,5 @@ class Durchstanzstelle(Rechenobjekt):
         for gruppe in VORGABEN:
             for f in gruppe.fuer(self):
                 if f.kurz in gelesen:
-                    d, vorgabe = f.vorgabe(self.id, self.abschnitt, gruppe.titel,
-                                           getattr(self, f.kurz))
-                    self.definitionen[f.kurz] = d
-                    self.berechnungen.append(vorgabe)
+                    self.anmelden(f.kurz, *f.vorgabe(self.id, self.abschnitt, gruppe.titel,
+                                                     getattr(self, f.kurz)))

@@ -1,5 +1,5 @@
 ---
-erzeugt: 77987386eafc
+erzeugt: 652ae6331b9f
 art: modul
 tags: [modul]
 ---
@@ -59,21 +59,14 @@ class Richtung(Wahl)
 
 Tragrichtung einer Bewehrungslage.
 
-- `X = 'x'`
-- `Y = 'y'`
+- `X = ('x', T('x-Richtung'))`
+- `Y = ('y', T('y-Richtung'))`
 
 #### Richtung.gegenrichtung
 
 ```python
 @property
 def gegenrichtung(self) -> 'Richtung'
-```
-
-#### Richtung.beschriftung
-
-```python
-@property
-def beschriftung(self) -> str
 ```
 
 #### Richtung.breite

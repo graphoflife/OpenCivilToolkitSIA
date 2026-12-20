@@ -1,5 +1,5 @@
 ---
-erzeugt: 58346704ae38
+erzeugt: ceffcefa4224
 art: modul
 tags: [modul]
 ---
@@ -113,16 +113,9 @@ Die Form einer Stütze im Grundriss. Die Ovalstütze ist ein Rechteck mit
 halbrunden Enden, b_x × b_y über alles – so heisst sie in der Software von
 Leviat (DURA); der Name ist nicht aus der Norm.
 
-- `RECHTECK = 'rechteck'`
-- `RUND = 'rund'`
-- `OVAL = 'oval'`
-
-#### Stuetzenform.beschriftung
-
-```python
-@property
-def beschriftung(self) -> str
-```
+- `RECHTECK = ('rechteck', T('Rechteckstütze'))`
+- `RUND = ('rund', T('Rundstütze'))`
+- `OVAL = ('oval', T('Ovalstütze'))`
 
 #### Stuetzenform.masse
 
@@ -172,18 +165,11 @@ class Lage(Wahl)
 
 Wo die gestützte Fläche in der Platte liegt – [[opencivil.durchstanzen.flaeche#Lage.flaeche|flaeche]] macht daraus ihre Art.
 
-- `INNEN = 'innen'`
-- `RAND = 'rand'`
-- `ECKE = 'ecke'`
-- `WANDENDE = 'wandende'`
-- `WANDECKE = 'wandecke'`
-
-#### Lage.beschriftung
-
-```python
-@property
-def beschriftung(self) -> str
-```
+- `INNEN = ('innen', T('Innenstütze'))`
+- `RAND = ('rand', T('Randstütze'))`
+- `ECKE = ('ecke', T('Eckstütze'))`
+- `WANDENDE = ('wandende', T('Wandende'))`
+- `WANDECKE = ('wandecke', T('Wandecke'))`
 
 #### Lage.mehrzahl
 

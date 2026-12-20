@@ -63,17 +63,17 @@ from dataclasses import dataclass, field, replace
 from typing import Any, Dict, List, Mapping, Optional, Sequence, Tuple
 
 from opencivil.core.berechnung import (
-    Ausfuehrung, Befundbezug, Berechnung, Eingabebezug, Eingaben, Formel, Prozedur, Vorgabe,
+    Ausfuehrung, Befundbezug, Eingabebezug, Eingaben, Formel, Prozedur, Vorgabe,
 )
 from opencivil.core.einheiten import (
-    KG_PRO_M3, KN_PRO_M, KNM2, M_PRO_S2, MN, N_PRO_MM2, Einheit, Groesse,
+    KG_PRO_M3, KN_PRO_M, KNM2, MN, N_PRO_MM2, Einheit, Groesse,
 )
 from opencivil.core.protokoll import Abschnitt, Protokoll
-from opencivil.core.rechenobjekt import Rechenobjekt
+from opencivil.core.rechenobjekt import Bauteilprozedur, Rechenobjekt
 from opencivil.core.sprache import T, verbunden
 from opencivil.core.wert import Quelle, WertDef
 from opencivil.material.arten import rollen
-from opencivil.material.basis import ERDBESCHLEUNIGUNG, Baustoff, Baustoffart, mit_index
+from opencivil.material.basis import Baustoff, Baustoffart, erdbeschleunigung, mit_index
 from opencivil.stabwerk import herleitung
 from opencivil.stabwerk import eben, modell
 from opencivil.stabwerk.modell import Lastart
@@ -277,19 +277,6 @@ class Systembefund:
         return zeilen
 
 
-class SteifigkeitsmethodeProzedur(Prozedur):
-    """Das ganze System, gerechnet und aufgeschrieben."""
-
-    THEMA = STEIFIGKEITSMETHODE
-
-    def __init__(self, system: "Stabwerksrechnung", **kwargs) -> None:
-        super().__init__(**kwargs)
-        self.system = system
-
-    def rechne(self, e: Eingaben, p: Protokoll) -> Ausfuehrung:
-        return self.system.rechnen_und_schreiben(e, p)
-
-
 class Stabwerksrechnung(Rechenobjekt):
     """
     Ein Balkensystem, fertig fuer das Rechenwerk -- was die Ebene und der
@@ -318,16 +305,12 @@ class Stabwerksrechnung(Rechenobjekt):
         Material; ``eigengewicht`` der Lastfall, der das Eigengewicht der
         Staebe bekommt.
         """
-        self.name = name
-        self.kennung = kennung
-        self.id = praefix
+        super().__init__(name, kennung, praefix)
         self.system = system
         self.paare = dict(paare)
         self.meldungen = list(meldungen)
         self.querschnitte = list(querschnitte)
         self.eigengewicht = eigengewicht
-        self.definitionen: Dict[str, WertDef] = {}
-        self.berechnungen: List[Berechnung] = []
         self.flaechen: Dict[str, Dict[str, str]] = {}
         """Je Querschnitt die Wert-IDs seiner :attr:`KENNWERTE` -- eine Analyse im Raum mit ``I_yz``."""
 
@@ -394,7 +377,8 @@ class Stabwerksrechnung(Rechenobjekt):
         for q, m in self.paare.values():
             benutzt.setdefault((q, m.kennung), m)
         mehrere_stoffe = len({m for _, m in benutzt}) > 1
-        g = self._erdbeschleunigung() if self.eigengewicht and benutzt else None
+        g = (self.anmelden("g", *erdbeschleunigung(self.id, self.abschnitt(QUERSCHNITTE))).id
+             if self.eigengewicht and benutzt else None)
         for (q, _), m in benutzt.items():
             # Das Material des Querschnitts traegt keinen Index: je
             # Querschnitt gibt es davon eines, und es kann wie ein Material
@@ -416,8 +400,8 @@ class Stabwerksrechnung(Rechenobjekt):
         for q, werte in self.flaechen.items():
             if DEVIATIONSMOMENT.kurzname in werte:
                 bezuege += [Eingabebezug(f"{k}_{q}", werte[k]) for k in ("I_y", "I_z", "I_yz")]
-        self.rechnung = SteifigkeitsmethodeProzedur(
-            self, id=f"{self.id}.rechnung", ausgaben=[], bezuege=bezuege,
+        self.rechnung = Bauteilprozedur(
+            self.rechnen_und_schreiben, id=f"{self.id}.rechnung", ausgaben=[], bezuege=bezuege,
             befunde=[Befundbezug(f"modul_{q}", suche) for q, suche in self.modulsuchen.items()],
             titel=T("Steifigkeitsmethode"), abschnitt=self.abschnitt())
         """Die Prozedur, die das System rechnet -- ihr Befund ist der :class:`Systembefund`."""
@@ -445,14 +429,6 @@ class Stabwerksrechnung(Rechenobjekt):
                 ids[k.kurzname] = d.id
             self.materialwerte[m.kennung] = ids
         return self.materialwerte[m.kennung]
-
-    def _erdbeschleunigung(self) -> str:
-        """``g`` als Vorgabe des Systems -- seine Wert-ID."""
-        d = self._def("g", "g", M_PRO_S2, T("Erdbeschleunigung"), 0)
-        self.berechnungen.append(Vorgabe(
-            id=d.id, ausgabe=d, groesse=ERDBESCHLEUNIGUNG, abschnitt=self.abschnitt(QUERSCHNITTE),
-            titel=T("Erdbeschleunigung für das Eigengewicht (nach Vorgabe des Benutzers)")))
-        return d.id
 
     def _steifigkeit(self, q: str, m: Stabmaterial, index: str,
                      g: Optional[str] = None) -> Steifigkeit:

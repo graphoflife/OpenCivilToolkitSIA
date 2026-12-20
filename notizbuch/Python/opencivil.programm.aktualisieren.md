@@ -1,5 +1,5 @@
 ---
-erzeugt: 4586fa436edc
+erzeugt: 9bae3866d62d
 art: modul
 tags: [modul]
 ---
@@ -71,23 +71,9 @@ class Modus(Wahl)
 
 Die Stellungen des Schalters «Updates» – mit dem, was jede bewirkt.
 
-- `AUTOMATISCH = 'automatisch'`
-- `MELDEN = 'melden'`
-- `AUS = 'aus'`
-
-#### Modus.beschriftung
-
-```python
-@property
-def beschriftung(self) -> str
-```
-
-#### Modus.erklaerung
-
-```python
-@property
-def erklaerung(self) -> str
-```
+- `AUTOMATISCH = ('automatisch', T('automatisch'), T('Fragt GitHub beim Start, höchste…`
+- `MELDEN = ('melden', T('nur melden'), T('Fragt GitHub beim Start, höchstens ein…`
+- `AUS = ('aus', T('aus'), T('Fragt GitHub nie von selbst, nur mit «Jetzt prüf…`
 
 ### AktualisierungsFehler
 

@@ -75,30 +75,21 @@ from opencivil.querschnitt.platte import Plattenquerschnitt, Richtung
 class Erfuellungsart(Wahl):
     """Massstab, in dem der Abstand zur Resistenzlinie gemessen wird."""
 
-    AUTOMATISCH = "automatisch"
+    AUTOMATISCH = "automatisch", "automatisch"
     """Beide Wege werden gerechnet, massgebend ist der kleinere Erfuellungsgrad
     -- siehe :meth:`BiegungNormalkraft._auswerten`. Der Regelfall."""
 
-    NORMALKRAFT_KONSTANT = "N_konstant"
+    NORMALKRAFT_KONSTANT = "N_konstant", T("Normalkraft konstant")
     """Bei festgehaltener Normalkraft waagrecht bis zur Momentengrenze.
     Der Regelfall: die Normalkraft ist meist vorgegeben, aufnehmen muss der
     Querschnitt das Moment."""
 
-    MOMENT_KONSTANT = "M_konstant"
+    MOMENT_KONSTANT = "M_konstant", T("Moment konstant")
     """Bei festgehaltenem Moment senkrecht bis zur Normalkraftgrenze."""
 
-    NAECHSTER_PUNKT = "naechster_Punkt"
+    NAECHSTER_PUNKT = "naechster_Punkt", T("kürzester Abstand")
     """Kuerzester Weg zur Linie, gemessen im auf die Groesstwerte normierten
     Diagramm (sonst waere der Abstand von der Wahl der Einheiten abhaengig)."""
-
-    @property
-    def beschriftung(self) -> str:
-        return {
-            Erfuellungsart.AUTOMATISCH: "automatisch",
-            Erfuellungsart.NORMALKRAFT_KONSTANT: T("Normalkraft konstant"),
-            Erfuellungsart.MOMENT_KONSTANT: T("Moment konstant"),
-            Erfuellungsart.NAECHSTER_PUNKT: T("kürzester Abstand"),
-        }[self]
 
 
 @dataclass(frozen=True)

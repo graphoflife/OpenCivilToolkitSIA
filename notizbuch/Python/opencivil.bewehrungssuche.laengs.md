@@ -1,5 +1,5 @@
 ---
-erzeugt: 271c4cd28b32
+erzeugt: ec797694644a
 art: modul
 tags: [modul]
 ---
@@ -82,16 +82,9 @@ class Suchmodus(Wahl)
 
 Was gesucht wird und wogegen.
 
-- `GRUND_OHNE = 'grund_ohne'` – Nur die Grundbewehrung, ohne Einwirkungen. Es bleiben die Nachweise, die keine Schnittgroessen brauchen: Duktilitaet, sproedes Versagen und die Rissbreitenbegrenzung unter Zwaengung. Das ist die Bewehrung, die eine Platte unabhaengig von der Belastung braucht.
-- `GRUND_MIT = 'grund_mit'` – Nur die Grundbewehrung, aber gegen alle Nachweise.
-- `GRUND_OHNE_ZULAGE_MIT = 'grund_ohne_zulage_mit'` – Zwei Schritte: erst die Grundbewehrung ohne Kraefte, dann die Zulage gegen alle Nachweise. So traegt die Grundbewehrung die Anforderungen der Platte und die Zulage die der Belastung – getrennt sichtbar.
-
-#### Suchmodus.beschriftung
-
-```python
-@property
-def beschriftung(self) -> str
-```
+- `GRUND_OHNE = ('grund_ohne', T('Grundbew. ohne Kräfte'))` – Nur die Grundbewehrung, ohne Einwirkungen. Es bleiben die Nachweise, die keine Schnittgroessen brauchen: Duktilitaet, sproedes Versagen und die Rissbreitenbegrenzung unter Zwaengung. Das ist die Bewehrung, die eine Platte unabhaengig von der Belastung braucht.
+- `GRUND_MIT = ('grund_mit', T('Grundbew. mit Kräften'))` – Nur die Grundbewehrung, aber gegen alle Nachweise.
+- `GRUND_OHNE_ZULAGE_MIT = ('grund_ohne_zulage_mit', T('Grundbew. ohne Kräfte, Zulage mit Kräfte…` – Zwei Schritte: erst die Grundbewehrung ohne Kraefte, dann die Zulage gegen alle Nachweise. So traegt die Grundbewehrung die Anforderungen der Platte und die Zulage die der Belastung – getrennt sichtbar.
 
 ### teilungen_der_suche
 

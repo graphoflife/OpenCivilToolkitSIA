@@ -1,5 +1,5 @@
 ---
-erzeugt: 0287863337a6
+erzeugt: 1060ca9f058d
 art: modul
 tags: [modul]
 ---
@@ -66,17 +66,10 @@ class Erfuellungsart(Wahl)
 
 Massstab, in dem der Abstand zur Resistenzlinie gemessen wird.
 
-- `AUTOMATISCH = 'automatisch'` – Beide Wege werden gerechnet, massgebend ist der kleinere Erfuellungsgrad – siehe [[opencivil.nachweis.biegung_normalkraft#BiegungNormalkraft._auswerten|BiegungNormalkraft._auswerten]]. Der Regelfall.
-- `NORMALKRAFT_KONSTANT = 'N_konstant'` – Bei festgehaltener Normalkraft waagrecht bis zur Momentengrenze. Der Regelfall: die Normalkraft ist meist vorgegeben, aufnehmen muss der Querschnitt das Moment.
-- `MOMENT_KONSTANT = 'M_konstant'` – Bei festgehaltenem Moment senkrecht bis zur Normalkraftgrenze.
-- `NAECHSTER_PUNKT = 'naechster_Punkt'` – Kuerzester Weg zur Linie, gemessen im auf die Groesstwerte normierten Diagramm (sonst waere der Abstand von der Wahl der Einheiten abhaengig).
-
-#### Erfuellungsart.beschriftung
-
-```python
-@property
-def beschriftung(self) -> str
-```
+- `AUTOMATISCH = ('automatisch', 'automatisch')` – Beide Wege werden gerechnet, massgebend ist der kleinere Erfuellungsgrad – siehe [[opencivil.nachweis.biegung_normalkraft#BiegungNormalkraft._auswerten|BiegungNormalkraft._auswerten]]. Der Regelfall.
+- `NORMALKRAFT_KONSTANT = ('N_konstant', T('Normalkraft konstant'))` – Bei festgehaltener Normalkraft waagrecht bis zur Momentengrenze. Der Regelfall: die Normalkraft ist meist vorgegeben, aufnehmen muss der Querschnitt das Moment.
+- `MOMENT_KONSTANT = ('M_konstant', T('Moment konstant'))` – Bei festgehaltenem Moment senkrecht bis zur Normalkraftgrenze.
+- `NAECHSTER_PUNKT = ('naechster_Punkt', T('kürzester Abstand'))` – Kuerzester Weg zur Linie, gemessen im auf die Groesstwerte normierten Diagramm (sonst waere der Abstand von der Wahl der Einheiten abhaengig).
 
 ### Schnittgroessen
 

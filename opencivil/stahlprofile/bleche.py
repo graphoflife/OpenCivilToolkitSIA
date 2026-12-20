@@ -57,15 +57,11 @@ Punkt = Tuple[float, float]
 class Halterung(Wahl):
     """Wie ein Blech gehalten ist -- danach waehlt die Norm ihre Tabelle."""
 
-    BEIDSEITIG = "beidseitig"
-    EINSEITIG = "einseitig"
-    ROHR = T("Rundrohr")
-
-    @property
-    def beschriftung(self) -> str:
-        # Der Wert einer Wahl ist gewöhnlicher Text: auch «Rundrohr» oben.
-        return {Halterung.BEIDSEITIG: T("beidseitig"), Halterung.EINSEITIG: T("einseitig"),
-                Halterung.ROHR: T("Rundrohr")}[self]
+    BEIDSEITIG = "beidseitig", T("beidseitig")
+    EINSEITIG = "einseitig", T("einseitig")
+    # Der Wert einer Wahl ist gewöhnlicher Text, auch «Rundrohr» vorn: das Wort
+    # auf dem Knopf braucht die Vorlage noch einmal.
+    ROHR = T("Rundrohr"), T("Rundrohr")
 
     @property
     def tabelle(self) -> str:

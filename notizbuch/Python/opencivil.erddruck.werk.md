@@ -1,5 +1,5 @@
 ---
-erzeugt: 20d4fc8be200
+erzeugt: c9f87ee85fe0
 art: modul
 tags: [modul]
 ---
@@ -48,22 +48,8 @@ class Grundwasser(Wahl)
 
 Ob hinter der Wand Grundwasser steht – dann mit seinem Spiegel in der Tiefe t_w.
 
-- `OHNE = 'ohne'`
-- `MIT = 'mit'`
-
-#### Grundwasser.beschriftung
-
-```python
-@property
-def beschriftung(self) -> str
-```
-
-#### Grundwasser.erklaerung
-
-```python
-@property
-def erklaerung(self) -> str
-```
+- `OHNE = ('ohne', T('ohne', zusammenhang='wasser'), T('Hinter der Wand steht k…`
+- `MIT = ('mit', T('mit', zusammenhang='wasser'), T('Ein Grundwasserspiegel hi…`
 
 ### _grundwasser
 
@@ -202,7 +188,6 @@ Der Befund einer Wand in einer Lösung – None, solange sie nicht gerechnet ist
 - [[opencivil.core.sprache]]
 - [[opencivil.core.vorgaben]]
 - [[opencivil.core.wahl]]
-- [[opencivil.core.wert]]
 - [[opencivil.erddruck.herleitung]]
 - [[opencivil.erddruck.wand]]
 - [[opencivil.geotechnik.boden]]

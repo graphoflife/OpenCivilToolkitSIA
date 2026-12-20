@@ -1,5 +1,5 @@
 ---
-erzeugt: 255536b648e0
+erzeugt: 81fc1e8f4214
 art: modul
 tags: [modul]
 ---
@@ -108,15 +108,8 @@ class Spannwirkung(Wahl)
 
 Wie ein Spannglied im Widerstand zaehlt – siehe Dateikopf.
 
-- `VORDEHNUNG = 'vordehnung'`
-- `RESTFESTIGKEIT = 'restfestigkeit'`
-
-#### Spannwirkung.beschriftung
-
-```python
-@property
-def beschriftung(self) -> str
-```
+- `VORDEHNUNG = ('vordehnung', T('mit Vordehnung'), T('Die Vorspannung zählt zum Wide…`
+- `RESTFESTIGKEIT = ('restfestigkeit', T('schlaff mit Restfestigkeit'), T('Die Vorspannun…`
 
 #### Spannwirkung.kurz
 
@@ -136,13 +129,6 @@ def mit_neigung(self) -> bool
 
 Ob die Neigung zaehlt – nur mit Vordehnung, siehe Dateikopf.
 
-#### Spannwirkung.erklaerung
-
-```python
-@property
-def erklaerung(self) -> str
-```
-
 ### Verbund
 
 ```python
@@ -151,15 +137,8 @@ class Verbund(Wahl)
 
 Ob das Glied mit dem Beton verbunden ist – siehe Dateikopf.
 
-- `MIT = 'mit'`
-- `OHNE = 'ohne'`
-
-#### Verbund.beschriftung
-
-```python
-@property
-def beschriftung(self) -> str
-```
+- `MIT = ('mit', T('mit Verbund'), T('Das Glied dehnt sich mit dem Beton an se…`
+- `OHNE = ('ohne', T('ohne Verbund'), T('Es wirkt die Kraft nach allen Verluste…`
 
 #### Verbund.kurz
 
@@ -170,13 +149,6 @@ def kurz(self) -> str
 
 Im Schalter hinter dem Wort «Verbund».
 
-#### Verbund.erklaerung
-
-```python
-@property
-def erklaerung(self) -> str
-```
-
 ### Flaechenangabe
 
 ```python
@@ -185,22 +157,8 @@ class Flaechenangabe(Wahl)
 
 Woher die Flaeche eines Glieds kommt – siehe Dateikopf.
 
-- `ERZEUGNIS = 'erzeugnis'`
-- `FLAECHE = 'flaeche'`
-
-#### Flaechenangabe.beschriftung
-
-```python
-@property
-def beschriftung(self) -> str
-```
-
-#### Flaechenangabe.erklaerung
-
-```python
-@property
-def erklaerung(self) -> str
-```
+- `ERZEUGNIS = ('erzeugnis', T('Erzeugnis'), T('Drähte, Litzen oder Stäbe, die Tabel…`
+- `FLAECHE = ('flaeche', T('Fläche A_p'), T('Die Fläche A_p eingegeben, dazu nur d…`
 
 ### vorspannung
 

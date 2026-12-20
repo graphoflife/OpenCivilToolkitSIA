@@ -75,16 +75,12 @@ BREITE_Y_MM = 1000.0
 class Richtung(Wahl):
     """Tragrichtung einer Bewehrungslage."""
 
-    X = "x"
-    Y = "y"
+    X = "x", T("x-Richtung")
+    Y = "y", T("y-Richtung")
 
     @property
     def gegenrichtung(self) -> "Richtung":
         return Richtung.Y if self is Richtung.X else Richtung.X
-
-    @property
-    def beschriftung(self) -> str:
-        return T("x-Richtung") if self is Richtung.X else T("y-Richtung")
 
     @property
     def breite(self) -> str:

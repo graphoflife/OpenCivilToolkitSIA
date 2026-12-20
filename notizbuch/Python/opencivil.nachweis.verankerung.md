@@ -1,5 +1,5 @@
 ---
-erzeugt: 6d1b8a96275d
+erzeugt: 4bd1b9ab2aba
 art: modul
 tags: [modul]
 ---
@@ -35,23 +35,9 @@ class Endausbildung(Wahl)
 
 Wie die Stäbe am Rand enden.
 
-- `GERADE = 'gerade'`
-- `HAKEN = 'haken'`
-- `AUFGEBOGEN = 'aufgebogen'`
-
-#### Endausbildung.beschriftung
-
-```python
-@property
-def beschriftung(self) -> str
-```
-
-#### Endausbildung.erklaerung
-
-```python
-@property
-def erklaerung(self) -> str
-```
+- `GERADE = ('gerade', beschriftung(T('gerade')), T('Der Stab endet gerade: er br…`
+- `HAKEN = ('haken', beschriftung(T('mit Endhaken')), T('Ein Endhaken von mindes…`
+- `AUFGEBOGEN = ('aufgebogen', beschriftung(T('aufgebogen')), T('Der Stab ist am Rand…`
 
 ### rechnerische_ueberdeckung
 

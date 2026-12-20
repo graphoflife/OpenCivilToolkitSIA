@@ -18,23 +18,12 @@ from opencivil.core.wahl import Wahl
 class Analyseart(Wahl):
     """Welche der sechs Fragen gestellt wird."""
 
-    SCHNITTGROESSEN = "schnittgroessen"
-    DEHNUNGEN = "dehnungen"
-    MOMENT_KRUEMMUNG = "moment_kruemmung"
-    NORMALKRAFT_DEHNUNG = "normalkraft_dehnung"
-    MOMENT_EMODUL = "moment_emodul"
-    NORMALKRAFT_EMODUL = "normalkraft_emodul"
-
-    @property
-    def beschriftung(self) -> str:
-        return {
-            Analyseart.SCHNITTGROESSEN: T("Aus N und M"),
-            Analyseart.DEHNUNGEN: T("Aus Randdehnungen"),
-            Analyseart.MOMENT_KRUEMMUNG: T("Momenten-Krümmungs-Linie"),
-            Analyseart.NORMALKRAFT_DEHNUNG: T("Normalkraft-Dehnungs-Linie"),
-            Analyseart.MOMENT_EMODUL: T("Äquivalenter E-Modul über dem Moment"),
-            Analyseart.NORMALKRAFT_EMODUL: T("Äquivalenter E-Modul über der Normalkraft"),
-        }[self]
+    SCHNITTGROESSEN = "schnittgroessen", T("Aus N und M")
+    DEHNUNGEN = "dehnungen", T("Aus Randdehnungen")
+    MOMENT_KRUEMMUNG = "moment_kruemmung", T("Momenten-Krümmungs-Linie")
+    NORMALKRAFT_DEHNUNG = "normalkraft_dehnung", T("Normalkraft-Dehnungs-Linie")
+    MOMENT_EMODUL = "moment_emodul", T("Äquivalenter E-Modul über dem Moment")
+    NORMALKRAFT_EMODUL = "normalkraft_emodul", T("Äquivalenter E-Modul über der Normalkraft")
 
     @property
     def kurz(self) -> str:

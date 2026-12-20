@@ -1,5 +1,5 @@
 ---
-erzeugt: fa6990bb21c7
+erzeugt: 6fdb0ebe92d3
 art: modul
 tags: [modul]
 ---
@@ -48,22 +48,8 @@ weichen Tonen und locker gelagerten Böden, neben einem Graben, am Fuss
 eines Pfahls, wo der volle Spitzendruck erst bei grossen Setzungen
 käme (Kap. 9.2.7, 12.5).
 
-- `OERTLICH = 'oertlich'`
-- `ALLGEMEIN = 'allgemein'`
-
-#### Abscheren.beschriftung
-
-```python
-@property
-def beschriftung(self) -> str
-```
-
-#### Abscheren.erklaerung
-
-```python
-@property
-def erklaerung(self) -> str
-```
+- `OERTLICH = ('oertlich', T('örtlich'), T("Örtliches Abscheren: 2/3 von φ'_k und c…`
+- `ALLGEMEIN = ('allgemein', T('allgemein'), T("Allgemeines Abscheren: φ'_k und c'_k…`
 
 ### tragfaehigkeitsfaktoren
 

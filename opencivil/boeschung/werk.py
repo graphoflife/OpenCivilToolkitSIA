@@ -50,7 +50,7 @@ die Lastfälle des Erdbebens rechnet, und ihre Herleitung.
 from __future__ import annotations
 
 from dataclasses import dataclass, field
-from typing import Dict, List, Mapping, Optional, Sequence, Tuple, Union
+from typing import List, Mapping, Optional, Sequence, Tuple, Union
 
 from opencivil.boeschung import herleitung
 from opencivil.boeschung.erdbeben import (
@@ -75,9 +75,8 @@ from opencivil.boeschung.verfahren import (
 from opencivil.core.berechnung import Ausfuehrung, Eingabebezug, Eingaben, Prozedur
 from opencivil.core.einheiten import Groesse
 from opencivil.core.protokoll import Abschnitt, Protokoll
-from opencivil.core.rechenobjekt import Rechenobjekt
+from opencivil.core.rechenobjekt import Bauteilprozedur, Rechenobjekt
 from opencivil.core.sprache import T, aufgezaehlt, verbunden
-from opencivil.core.wert import WertDef
 from opencivil.geotechnik.wasser import raumlast
 from opencivil.material.basis import Baustoff
 from opencivil.stabwerk.system import Meldung
@@ -299,17 +298,6 @@ class Boeschungsbefund:
         return next(f for f in faelle if f.name == name)
 
 
-class BoeschungsProzedur(Prozedur):
-    """Die ganze Böschung, geprüft, gerechnet und aufgeschrieben."""
-
-    def __init__(self, boeschung: "Boeschungsobjekt", **kwargs) -> None:
-        super().__init__(**kwargs)
-        self.boeschung = boeschung
-
-    def rechne(self, e: Eingaben, p: Protokoll) -> Ausfuehrung:
-        return self.boeschung.rechnen_und_schreiben(e, p)
-
-
 class Boeschungsobjekt(Rechenobjekt):
     """Eine Böschung, fertig für das Rechenwerk."""
 
@@ -327,9 +315,7 @@ class Boeschungsobjekt(Rechenobjekt):
         für das Erdbeben gewählt ist, nur mit Erdbeben; ``meldungen`` die der
         Beschreibung: ein Verweis ins Leere, eine doppelte Kennung.
         """
-        self.name = name
-        self.kennung = kennung
-        self.id = praefix
+        super().__init__(name, kennung, praefix)
         self.boeschung = boeschung
         self.art = Boeschungsart.UNENDLICH if isinstance(boeschung, Hang) else Boeschungsart.BELIEBIG
         """Wie sie beschrieben ist -- danach richten sich ihre :data:`VORGABEN`, wie nach dem Erdbeben."""
@@ -339,19 +325,14 @@ class Boeschungsobjekt(Rechenobjekt):
         """Ob mit Erdbeben -- danach richten sich seine :data:`VORGABEN`."""
         self.wasser = wasser
         self.meldungen = list(meldungen)
-        self.definitionen: Dict[str, WertDef] = {}
-        self.berechnungen = []
         for gruppe in VORGABEN:
             for f in gruppe.fuer(self):
-                d, vorgabe = f.vorgabe(self.id, self.abschnitt(), gruppe.titel, vorgaben[f.kurz])
-                self.definitionen[f.kurz] = d
-                self.berechnungen.append(vorgabe)
+                self.anmelden(f.kurz, *f.vorgabe(self.id, self.abschnitt(), gruppe.titel,
+                                                 vorgaben[f.kurz]))
         if wasser is not None:
-            d_w, gamma_w = raumlast(self.id, self.abschnitt(), wasser)
-            self.definitionen["gamma_w"] = d_w
-            self.berechnungen.append(gamma_w)
-        self.rechnung = BoeschungsProzedur(
-            self, id=f"{self.id}.rechnung", ausgaben=[],
+            self.anmelden("gamma_w", *raumlast(self.id, self.abschnitt(), wasser))
+        self.rechnung = Bauteilprozedur(
+            self.rechnen_und_schreiben, id=f"{self.id}.rechnung", ausgaben=[],
             bezuege=[Eingabebezug(k, d.id) for k, d in self.definitionen.items()],
             titel=T("Böschung"), abschnitt=self.abschnitt())
         """Die Prozedur, die die Böschung rechnet -- ihr Befund: :class:`Boeschungsbefund`."""
@@ -363,10 +344,6 @@ class Boeschungsobjekt(Rechenobjekt):
 
     def abschnitt(self) -> Abschnitt:
         return Abschnitt(T("Böschung: {name}", name=self.name), self.id, thema=THEMA)
-
-    def ziele(self) -> List[str]:
-        """Was ein Lauf rechnen muss: die Böschung."""
-        return [self.rechnung.id]
 
     def rechnen_und_schreiben(self, e: Eingaben, p: Protokoll) -> Ausfuehrung:
         """

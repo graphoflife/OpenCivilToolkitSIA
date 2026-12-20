@@ -100,25 +100,13 @@ L_E_BIS = 25.0
 class Verduebelung(Wahl):
     """Wie Stahl und Beton verbunden sind -- einmal fuer die ganze Analyse."""
 
-    VOLL = "voll"
-    KOPFBOLZEN = "kopfbolzen"
-
-    @property
-    def beschriftung(self) -> str:
-        return {Verduebelung.VOLL: T("voll angenommen"),
-                Verduebelung.KOPFBOLZEN: T("Kopfbolzendübel")}[self]
-
-    @property
-    def erklaerung(self) -> str:
-        return {
-            Verduebelung.VOLL:
-                T("Stahl und Beton tragen zusammen, ohne Schlupf, wie 5.1.2.1 es annimmt – ob "
-                  "Dübel dafür reichen, prüft das Werkzeug nicht."),
-            Verduebelung.KOPFBOLZEN:
-                T("Je Lastfall tragen die Dübel bis zum Momentennullpunkt N · P_Rd: das Werkzeug "
-                  "prüft den Verdübelungsgrad (29) und rechnet, wo die Dübel nicht reichen, mit "
-                  "Teilverdübelung (6.1.1.6)."),
-        }[self]
+    VOLL = ("voll", T("voll angenommen"),
+            T("Stahl und Beton tragen zusammen, ohne Schlupf, wie 5.1.2.1 es annimmt – ob "
+              "Dübel dafür reichen, prüft das Werkzeug nicht."))
+    KOPFBOLZEN = ("kopfbolzen", T("Kopfbolzendübel"),
+                  T("Je Lastfall tragen die Dübel bis zum Momentennullpunkt N · P_Rd: das Werkzeug "
+                    "prüft den Verdübelungsgrad (29) und rechnet, wo die Dübel nicht reichen, mit "
+                    "Teilverdübelung (6.1.1.6)."))
 
 
 @dataclass(frozen=True)

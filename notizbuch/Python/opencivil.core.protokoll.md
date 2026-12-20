@@ -1,5 +1,5 @@
 ---
-erzeugt: ff3d53d5a060
+erzeugt: ca20deaaf6fb
 art: modul
 tags: [modul]
 ---
@@ -635,6 +635,7 @@ so von selbst übersetzt an. Der deutsche bleibt erreichbar
 - [[opencivil.core.berechnung]]
 - [[opencivil.core.kurzform]]
 - [[opencivil.core.nachweis]]
+- [[opencivil.core.rechenobjekt]]
 - [[opencivil.core.rechenwerk]]
 - [[opencivil.core.vorgaben]]
 - [[opencivil.decke.fem.herleitung]]

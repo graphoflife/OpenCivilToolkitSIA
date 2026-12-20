@@ -49,24 +49,15 @@ TABELLE_18 = {
 class Untergrund(Wahl):
     """Worauf der Beton einer Fundation kommt (5.2.2.5)."""
 
-    SAUBERKEITSSCHICHT = "sauberkeitsschicht"
-    VORBEREITET = "vorbereitet"
-    BODEN = "boden"
-
-    @property
-    def beschriftung(self) -> str:
-        return beschriftung({Untergrund.SAUBERKEITSSCHICHT: T("Sauberkeitsschicht"),
-                             Untergrund.VORBEREITET: T("vorbereiteter Untergrund"),
-                             Untergrund.BODEN: T("direkt auf den Boden")}[self])
-
-    @property
-    def erklaerung(self) -> str:
-        return {Untergrund.SAUBERKEITSSCHICHT: T("Auf eine genügend ebene Sauberkeitsschicht: "
-                                                 "c_nom nach Tabelle 18."),
-                Untergrund.VORBEREITET: T("Auf vorbereiteten Untergrund: c_nom mindestens "
-                                          "50 mm."),
-                Untergrund.BODEN: T("Direkt gegen das Erdreich betoniert: c_nom mindestens "
-                                    "90 mm.")}[self]
+    SAUBERKEITSSCHICHT = ("sauberkeitsschicht", beschriftung(T("Sauberkeitsschicht")),
+                          T("Auf eine genügend ebene Sauberkeitsschicht: "
+                            "c_nom nach Tabelle 18."))
+    VORBEREITET = ("vorbereitet", beschriftung(T("vorbereiteter Untergrund")),
+                   T("Auf vorbereiteten Untergrund: c_nom mindestens "
+                     "50 mm."))
+    BODEN = ("boden", beschriftung(T("direkt auf den Boden")),
+             T("Direkt gegen das Erdreich betoniert: c_nom mindestens "
+               "90 mm."))
 
 
 def kleinste_ueberdeckung(untergrund: Untergrund, klasse: Expositionsklasse) -> float:

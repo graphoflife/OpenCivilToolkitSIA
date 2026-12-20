@@ -54,12 +54,8 @@ from opencivil.querschnitt.geometrie import (
 class Seite(Wahl):
     """Auf welcher Seite der Platte die Stufe eines Bereichs liegt -- siehe Dateikopf."""
 
-    STUETZE = "stuetze"
-    GEGENSEITE = "gegenseite"
-
-    @property
-    def beschriftung(self) -> str:
-        return T("zur Stütze hin") if self is Seite.STUETZE else T("Gegenseite")
+    STUETZE = "stuetze", T("zur Stütze hin")
+    GEGENSEITE = "gegenseite", T("Gegenseite")
 
     @property
     def figur(self) -> str:

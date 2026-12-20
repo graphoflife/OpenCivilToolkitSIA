@@ -1,5 +1,5 @@
 ---
-erzeugt: 0a6786f947fd
+erzeugt: 3bfe7d8cad10
 art: modul
 tags: [modul]
 ---
@@ -12,7 +12,7 @@ tags: [modul]
 Was ein Einzel- oder Streifenfundament im Rechenwerk anmeldet: seine
 Vorgaben ([[opencivil.fundament.bauteil#Konstanten|VORGABEN_EINZEL]], [[opencivil.fundament.bauteil#Konstanten|VORGABEN_STREIFEN]]) – Form,
 Stütze oder Wand, Auflast, Bewehrung, Bodenplatte, Baugrund und die
-Beiwerte –, seine Baustoffe und eine Prozedur ([[opencivil.fundament.bauteil#Fundamentrechnung|Fundamentrechnung]]):
+Beiwerte –, seine Baustoffe und eine Prozedur ([[opencivil.fundament.bauteil#Betonfundament|Betonfundament.rechnung]]):
 aus Form, Gewicht und Lastkombinationen die Kräfte an der Sohle und die
 Pressungen, gerechnet und aufgeschrieben. Ihr Ergebnis ist der Befund
 ([[opencivil.fundament.bauteil#Fundamentbefund|Fundamentbefund]]); die Nachweise ([[opencivil.fundament.nachweise|.nachweise]]) lesen ihn,
@@ -64,22 +64,8 @@ class Kombinationsart(Wahl)
 
 Wofür eine Lastkombination des Fundaments gilt.
 
-- `TRAGSICHERHEIT = 'tragsicherheit'`
-- `GEBRAUCH = 'gebrauch'`
-
-#### Kombinationsart.beschriftung
-
-```python
-@property
-def beschriftung(self) -> str
-```
-
-#### Kombinationsart.erklaerung
-
-```python
-@property
-def erklaerung(self) -> str
-```
+- `TRAGSICHERHEIT = ('tragsicherheit', beschriftung(T('Tragsicherheit')), T('Mit den Beme…`
+- `GEBRAUCH = ('gebrauch', beschriftung(T('Gebrauch')), T('Quasi-ständig: die Resul…`
 
 ### Lastkombination
 
@@ -121,17 +107,10 @@ class Lastfaktor(Wahl)
 
 Mit welchem Lastbeiwert das Gewicht an der Sohle steht.
 
-- `SUP = 'sup'`
-- `INF = 'inf'`
-- `KIPPEN = 'kippen'`
-- `GEBRAUCH = 'gebrauch'`
-
-#### Lastfaktor.beschriftung
-
-```python
-@property
-def beschriftung(self) -> str
-```
+- `SUP = ('sup', T('ungünstig, γ_G,sup'))`
+- `INF = ('inf', T('günstig, γ_G,inf'))`
+- `KIPPEN = ('kippen', T('Kippen, γ_G,inf nach Typ 1'))`
+- `GEBRAUCH = ('gebrauch', T('Gebrauch'))`
 
 #### Lastfaktor.an_der_sohle
 
@@ -356,20 +335,6 @@ Alle Kräfte an der Sohle, je Kombination und Beiwert – für die Geotechnik.
 def fall(self, name: str) -> Lastfall
 ```
 
-### Fundamentrechnung
-
-```python
-class Fundamentrechnung(Prozedur)
-```
-
-Form, Gewicht, Kräfte an der Sohle und Pressungen, gerechnet und aufgeschrieben.
-
-#### Fundamentrechnung.rechne
-
-```python
-def rechne(self, e: Eingaben, p: Protokoll) -> Ausfuehrung
-```
-
 ### Betonfundament
 
 ```python
@@ -421,12 +386,6 @@ def bezuege(self) -> List[Eingabebezug]
 ```
 
 Was die Rechnung und die Nachweise lesen: alle Vorgaben und die Kennwerte.
-
-#### Betonfundament.ziele
-
-```python
-def ziele(self) -> List[str]
-```
 
 #### Betonfundament.geometrie
 

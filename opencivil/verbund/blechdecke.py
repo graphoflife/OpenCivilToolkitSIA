@@ -82,54 +82,33 @@ ANGABEN = {"m": T("der Beiwert m"), "k": T("der Beiwert k"), "L": T("die Spannwe
 class Feld(Wahl):
     """Wo das Feld der Decke liegt -- danach die Spannweite fuer den Laengsschub."""
 
-    EINFELD = "einfeld"
-    ENDFELD = "endfeld"
-    INNENFELD = "innenfeld"
+    EINFELD = ("einfeld", T("Einfeld"),
+               T("Einfeld auf zwei Auflagern: gerechnet wird mit der Spannweite L."))
+    ENDFELD = ("endfeld", T("Endfeld"),
+               T("Endfeld einer durchlaufenden Decke: gerechnet wird mit 0.9 L."))
+    INNENFELD = ("innenfeld", T("Innenfeld"),
+                 T("Innenfeld einer durchlaufenden Decke: gerechnet wird mit 0.8 L."))
 
     @property
     def faktor(self) -> float:
         """Die Spannweite des gleichwertigen Einfelds, als Teil von ``L`` (5.4.3.5)."""
         return {Feld.EINFELD: 1.0, Feld.ENDFELD: 0.9, Feld.INNENFELD: 0.8}[self]
 
-    @property
-    def beschriftung(self) -> str:
-        return {Feld.EINFELD: T("Einfeld"), Feld.ENDFELD: T("Endfeld"),
-                Feld.INNENFELD: T("Innenfeld")}[self]
-
-    @property
-    def erklaerung(self) -> str:
-        return {
-            Feld.EINFELD: T("Einfeld auf zwei Auflagern: gerechnet wird mit der Spannweite L."),
-            Feld.ENDFELD: T("Endfeld einer durchlaufenden Decke: gerechnet wird mit 0.9 L."),
-            Feld.INNENFELD: T("Innenfeld einer durchlaufenden Decke: gerechnet wird mit 0.8 L."),
-        }[self]
-
 
 class Belastung(Wahl):
     """Wie die Last auf dem Feld steht -- danach die Schublaenge ``L_s``."""
 
-    GLEICHMAESSIG = "gleichmaessig"
-    EINZELLASTEN = "einzellasten"
-
-    @property
-    def beschriftung(self) -> str:
-        return {Belastung.GLEICHMAESSIG: T("gleichmässig"),
-                Belastung.EINZELLASTEN: T("zwei Einzellasten")}[self]
+    GLEICHMAESSIG = ("gleichmaessig", T("gleichmässig"),
+                     T("Gleichmässig über die ganze Spannweite verteilt: die Schublänge ist L/4."))
+    EINZELLASTEN = (
+        "einzellasten", T("zwei Einzellasten"),
+        T("Zwei gleiche Einzellasten, symmetrisch im Feld: die Schublänge ist ihr Abstand"
+          " a vom nächsten Auflager."))
 
     @property
     def mit_abstand(self) -> bool:
         """Ob die Schublaenge der Abstand ``a`` der Last ist -- sonst kommt sie aus ``L``."""
         return self is Belastung.EINZELLASTEN
-
-    @property
-    def erklaerung(self) -> str:
-        return {
-            Belastung.GLEICHMAESSIG:
-                T("Gleichmässig über die ganze Spannweite verteilt: die Schublänge ist L/4."),
-            Belastung.EINZELLASTEN:
-                T("Zwei gleiche Einzellasten, symmetrisch im Feld: die Schublänge ist ihr Abstand"
-                  " a vom nächsten Auflager."),
-        }[self]
 
 
 @dataclass(frozen=True)

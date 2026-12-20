@@ -53,18 +53,10 @@ class Abscheren(Wahl):
     käme (Kap. 9.2.7, 12.5).
     """
 
-    OERTLICH = "oertlich"
-    ALLGEMEIN = "allgemein"
-
-    @property
-    def beschriftung(self) -> str:
-        return {Abscheren.OERTLICH: T("örtlich"), Abscheren.ALLGEMEIN: T("allgemein")}[self]
-
-    @property
-    def erklaerung(self) -> str:
-        return {Abscheren.OERTLICH: T("Örtliches Abscheren: 2/3 von φ'_k und c'_k (Kap. 9.2.7, "
-                                      "12.5)"),
-                Abscheren.ALLGEMEIN: T("Allgemeines Abscheren: φ'_k und c'_k")}[self]
+    OERTLICH = ("oertlich", T("örtlich"),
+                T("Örtliches Abscheren: 2/3 von φ'_k und c'_k (Kap. 9.2.7, "
+                  "12.5)"))
+    ALLGEMEIN = "allgemein", T("allgemein"), T("Allgemeines Abscheren: φ'_k und c'_k")
 
 
 def tragfaehigkeitsfaktoren(p: Protokoll, werte: Zwischenwerte, phi: Wert) -> Tuple[Wert, Wert]:

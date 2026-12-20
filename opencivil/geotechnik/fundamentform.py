@@ -34,19 +34,10 @@ JE_METER = {KN: KN_PRO_M, KNM: KNM_PRO_M}
 class Fundamentform(Wahl):
     """Rechteck oder Streifen -- siehe Dateikopf."""
 
-    RECHTECK = "rechteck"
-    STREIFEN = "streifen"
-
-    @property
-    def beschriftung(self) -> str:
-        return {Fundamentform.RECHTECK: T("Rechteck"),
-                Fundamentform.STREIFEN: T("Streifen", zusammenhang="fundament")}[self]
-
-    @property
-    def erklaerung(self) -> str:
-        return {Fundamentform.RECHTECK: T("Breite und Länge zählen"),
-                Fundamentform.STREIFEN: T("So lang, dass die Enden nicht zählen: L geht gegen "
-                                          "unendlich")}[self]
+    RECHTECK = "rechteck", T("Rechteck"), T("Breite und Länge zählen")
+    STREIFEN = ("streifen", T("Streifen", zusammenhang="fundament"),
+                T("So lang, dass die Enden nicht zählen: L geht gegen "
+                  "unendlich"))
 
     @property
     def streifen(self) -> bool:

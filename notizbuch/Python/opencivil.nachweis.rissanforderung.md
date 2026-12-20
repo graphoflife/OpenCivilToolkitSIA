@@ -1,5 +1,5 @@
 ---
-erzeugt: e6031796abb6
+erzeugt: 29d7314eef12
 art: modul
 tags: [modul]
 ---
@@ -33,18 +33,9 @@ class Rissanforderung(Wahl)
 
 Normal, erhoeht oder hoch – wie die Maske und die Datei sie schreiben.
 
-- `NORMAL = 'normal'`
-- `ERHOEHT = 'erhoeht'`
-- `HOCH = 'hoch'`
-
-#### Rissanforderung.beschriftung
-
-```python
-@property
-def beschriftung(self) -> str
-```
-
-Wie sie an der Maske heisst.
+- `NORMAL = ('normal', T('Normal'))`
+- `ERHOEHT = ('erhoeht', T('Erhöht'))`
+- `HOCH = ('hoch', T('Hoch'))`
 
 #### Rissanforderung.rissbreite
 

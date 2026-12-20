@@ -1,5 +1,5 @@
 ---
-erzeugt: caa0e7cffdb7
+erzeugt: 43b3af636956
 art: modul
 tags: [modul]
 ---
@@ -23,19 +23,12 @@ class Analyseart(Wahl)
 
 Welche der sechs Fragen gestellt wird.
 
-- `SCHNITTGROESSEN = 'schnittgroessen'`
-- `DEHNUNGEN = 'dehnungen'`
-- `MOMENT_KRUEMMUNG = 'moment_kruemmung'`
-- `NORMALKRAFT_DEHNUNG = 'normalkraft_dehnung'`
-- `MOMENT_EMODUL = 'moment_emodul'`
-- `NORMALKRAFT_EMODUL = 'normalkraft_emodul'`
-
-#### Analyseart.beschriftung
-
-```python
-@property
-def beschriftung(self) -> str
-```
+- `SCHNITTGROESSEN = ('schnittgroessen', T('Aus N und M'))`
+- `DEHNUNGEN = ('dehnungen', T('Aus Randdehnungen'))`
+- `MOMENT_KRUEMMUNG = ('moment_kruemmung', T('Momenten-Krümmungs-Linie'))`
+- `NORMALKRAFT_DEHNUNG = ('normalkraft_dehnung', T('Normalkraft-Dehnungs-Linie'))`
+- `MOMENT_EMODUL = ('moment_emodul', T('Äquivalenter E-Modul über dem Moment'))`
+- `NORMALKRAFT_EMODUL = ('normalkraft_emodul', T('Äquivalenter E-Modul über der Normalkraft'))`
 
 #### Analyseart.kurz
 

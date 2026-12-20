@@ -274,39 +274,25 @@ class Boeschungsart(Wahl):
     und einer Tiefe (:mod:`~opencivil.boeschung.unendlich`).
     """
 
-    BELIEBIG = "beliebig"
-    UNENDLICH = "unendlich"
-
-    @property
-    def beschriftung(self) -> str:
-        return {Boeschungsart.BELIEBIG: T("beliebig"), Boeschungsart.UNENDLICH: T("unendlich lang")}[self]
-
-    @property
-    def erklaerung(self) -> str:
-        return {Boeschungsart.BELIEBIG: T("Im Schnitt gezeichnet: Schichten, Wasser, Gleitkreise "
-                                          "und Gleitpolygone, Suchraster, Lasten, Wände und Anker"),
-                Boeschungsart.UNENDLICH: T("Ein Hang, der sich ohne Ende gleich fortsetzt: eine "
-                                           "Neigung, eine Gleitfläche parallel dazu und ein Boden – "
-                                           "eine Lamelle genügt")}[self]
+    BELIEBIG = ("beliebig", T("beliebig"),
+                T("Im Schnitt gezeichnet: Schichten, Wasser, Gleitkreise "
+                  "und Gleitpolygone, Suchraster, Lasten, Wände und Anker"))
+    UNENDLICH = ("unendlich", T("unendlich lang"),
+                 T("Ein Hang, der sich ohne Ende gleich fortsetzt: eine "
+                   "Neigung, eine Gleitfläche parallel dazu und ein Boden – "
+                   "eine Lamelle genügt"))
 
 
 class Lastart(Wahl):
     """Wie lange eine Last auf dem Gelände liegt -- und so, wie sie zählt."""
 
-    STAENDIG = "staendig"
-    VERAENDERLICH = "veraenderlich"
-
-    @property
-    def beschriftung(self) -> str:
-        return {Lastart.STAENDIG: T("ständig"), Lastart.VERAENDERLICH: T("veränderlich")}[self]
-
-    @property
-    def erklaerung(self) -> str:
-        return {Lastart.STAENDIG: T("Liegt immer, etwa eine Aufschüttung: zählt 1.0-fach wie das "
-                                    "Gewicht des Bodens"),
-                Lastart.VERAENDERLICH: T("Liegt nicht immer, etwa Verkehr: zählt γ_Q-fach – oder "
-                                         "gar nicht, wo der Gleitkörper ohne sie ungünstiger "
-                                         "ist")}[self]
+    STAENDIG = ("staendig", T("ständig"),
+                T("Liegt immer, etwa eine Aufschüttung: zählt 1.0-fach wie das "
+                  "Gewicht des Bodens"))
+    VERAENDERLICH = ("veraenderlich", T("veränderlich"),
+                     T("Liegt nicht immer, etwa Verkehr: zählt γ_Q-fach – oder "
+                       "gar nicht, wo der Gleitkörper ohne sie ungünstiger "
+                       "ist"))
 
 
 @dataclass(frozen=True)
@@ -333,20 +319,13 @@ class Last:
 class Wandwiderstand(Wahl):
     """Woher der Widerstand einer Wand gegen einen Gleitkörper kommt."""
 
-    GERECHNET = "gerechnet"
-    VON_HAND = "von_hand"
-
-    @property
-    def beschriftung(self) -> str:
-        return {Wandwiderstand.GERECHNET: T("gerechnet"), Wandwiderstand.VON_HAND: T("von Hand")}[self]
-
-    @property
-    def erklaerung(self) -> str:
-        return {Wandwiderstand.GERECHNET: T("Als Dübel unter der Gleitfläche, wie ein Pfahl quer "
-                                            "zu seiner Achse: aus dem Erdwiderstand und dem "
-                                            "Biegewiderstand M_Rd, höchstens V_Rd"),
-                Wandwiderstand.VON_HAND: T("Was sie einem Gleitkörper entgegenhält, den sie "
-                                           "kreuzt, je Meter eingegeben")}[self]
+    GERECHNET = ("gerechnet", T("gerechnet"),
+                 T("Als Dübel unter der Gleitfläche, wie ein Pfahl quer "
+                   "zu seiner Achse: aus dem Erdwiderstand und dem "
+                   "Biegewiderstand M_Rd, höchstens V_Rd"))
+    VON_HAND = ("von_hand", T("von Hand"),
+                T("Was sie einem Gleitkörper entgegenhält, den sie "
+                  "kreuzt, je Meter eingegeben"))
 
 
 #: Welche Werte einer Wand gelten, je Widerstand -- für Maske und Herleitung.

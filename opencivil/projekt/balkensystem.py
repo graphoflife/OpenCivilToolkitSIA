@@ -73,14 +73,9 @@ class Lagerhalt(Wahl):
     Beschriftungen noch einmal.
     """
 
-    FREI = "frei"
-    FEST = "fest"
-    FEDER = "feder"
-
-    @property
-    def beschriftung(self) -> str:
-        return {Lagerhalt.FREI: T("frei"), Lagerhalt.FEST: T("fest"),
-                Lagerhalt.FEDER: T("Feder")}[self]
+    FREI = "frei", T("frei")
+    FEST = "fest", T("fest")
+    FEDER = "feder", T("Feder")
 
     @property
     def an_linie(self) -> str:
@@ -132,19 +127,10 @@ class Knotenlastart(Wahl):
     Richtung haelt, fest oder mit einer Feder; sonst meldet es das System.
     """
 
-    KRAFT = "kraft"
-    MOMENT = "moment"
-    VERSCHIEBUNG = "verschiebung"
-    VERDREHUNG = "verdrehung"
-
-    @property
-    def beschriftung(self) -> str:
-        return {
-            Knotenlastart.KRAFT: T("Kraft"),
-            Knotenlastart.MOMENT: T("Moment"),
-            Knotenlastart.VERSCHIEBUNG: T("Lagerverschiebung"),
-            Knotenlastart.VERDREHUNG: T("Lagerverdrehung"),
-        }[self]
+    KRAFT = "kraft", T("Kraft")
+    MOMENT = "moment", T("Moment")
+    VERSCHIEBUNG = "verschiebung", T("Lagerverschiebung")
+    VERDREHUNG = "verdrehung", T("Lagerverdrehung")
 
     @property
     def auf_stab(self) -> Optional[Lastart]:
@@ -195,14 +181,8 @@ class Profilachse(Wahl):
     starke -- der Steg liegt in der Ebene des Rahmens --, oder um ``z``.
     """
 
-    Y = "y"
-    Z = "z"
-
-    @property
-    def beschriftung(self) -> str:
-        if self is Profilachse.Y:
-            return T("um y, die starke Achse")
-        return T("um z, die schwache Achse")
+    Y = "y", T("um y, die starke Achse")
+    Z = "z", T("um z, die schwache Achse")
 
     @property
     def kurz(self) -> str:

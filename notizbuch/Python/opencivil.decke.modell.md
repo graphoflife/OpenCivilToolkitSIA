@@ -1,5 +1,5 @@
 ---
-erzeugt: 6deb1edd7d40
+erzeugt: 58d63d61d201
 art: modul
 tags: [modul]
 ---
@@ -40,22 +40,8 @@ class Verfahren(Wahl)
 
 Wie die Decke gerechnet wird.
 
-- `STREIFEN = 'streifen'` – Nach der Streifenmethode, für die Tragsicherheit – [[opencivil.decke.rechnung|rechnung]].
-- `FEM = 'fem'` – Linear elastisch mit finiten Elementen – [[opencivil.decke.fem|fem]].
-
-#### Verfahren.beschriftung
-
-```python
-@property
-def beschriftung(self) -> str
-```
-
-#### Verfahren.erklaerung
-
-```python
-@property
-def erklaerung(self) -> str
-```
+- `STREIFEN = ('streifen', T('Streifenmethode'), T('Jede Last in Streifen zweier Ri…` – Nach der Streifenmethode, für die Tragsicherheit – [[opencivil.decke.rechnung|rechnung]].
+- `FEM = ('fem', 'FEM', T('Die Platte linear elastisch und ungerissen, mit fin…` – Linear elastisch mit finiten Elementen – [[opencivil.decke.fem|fem]].
 
 ### Aufteilung
 
@@ -65,22 +51,8 @@ class Aufteilung(Wahl)
 
 Wie die Last ausserhalb der gezeichneten Zonen auf die beiden Richtungen geht.
 
-- `AUTOMATISCH = 'automatisch'` – Nach dem Muster der randnahen Lastabtragung – siehe [[opencivil.decke.aufteilung|aufteilung]].
-- `FEST = 'fest'` – Überall derselbe Anteil in Richtung 1.
-
-#### Aufteilung.beschriftung
-
-```python
-@property
-def beschriftung(self) -> str
-```
-
-#### Aufteilung.erklaerung
-
-```python
-@property
-def erklaerung(self) -> str
-```
+- `AUTOMATISCH = ('automatisch', T('automatisch'), T('Je Stelle nach ihren Lagern: zum…` – Nach dem Muster der randnahen Lastabtragung – siehe [[opencivil.decke.aufteilung|aufteilung]].
+- `FEST = ('fest', T('fest'), T('Überall derselbe Anteil in Richtung 1 – ausser…` – Überall derselbe Anteil in Richtung 1.
 
 ### Platte
 

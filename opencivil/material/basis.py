@@ -79,29 +79,15 @@ def mit_index(symbol: str, index: str) -> str:
 
 
 class Baustoffart(Wahl):
-    BETON = "beton"
-    BETONSTAHL = "betonstahl"
-    BAUSTAHL = "baustahl"
-    SPANNSTAHL = "spannstahl"
-    HOLZ = "holz"
-    PROFILBLECH = "profilblech"
-    FLUESSIGKEIT = "fluessigkeit"
-    MAUERWERK = "mauerwerk"
-    BODEN = "boden"
-
-    @property
-    def beschriftung(self) -> str:
-        return {
-            Baustoffart.BETON: T("Beton"),
-            Baustoffart.BETONSTAHL: T("Betonstahl"),
-            Baustoffart.BAUSTAHL: T("Baustahl"),
-            Baustoffart.SPANNSTAHL: T("Spannstahl"),
-            Baustoffart.HOLZ: T("Holz"),
-            Baustoffart.PROFILBLECH: T("Profilblechstahl"),
-            Baustoffart.FLUESSIGKEIT: T("Flüssigkeit"),
-            Baustoffart.MAUERWERK: T("Mauerwerk"),
-            Baustoffart.BODEN: T("Boden"),
-        }[self]
+    BETON = "beton", T("Beton")
+    BETONSTAHL = "betonstahl", T("Betonstahl")
+    BAUSTAHL = "baustahl", T("Baustahl")
+    SPANNSTAHL = "spannstahl", T("Spannstahl")
+    HOLZ = "holz", T("Holz")
+    PROFILBLECH = "profilblech", T("Profilblechstahl")
+    FLUESSIGKEIT = "fluessigkeit", T("Flüssigkeit")
+    MAUERWERK = "mauerwerk", T("Mauerwerk")
+    BODEN = "boden", T("Boden")
 
 
 #: Die Erdbeschleunigung, die aus einer Dichte ein Gewicht macht -- 10 m/s²
@@ -109,6 +95,19 @@ class Baustoffart(Wahl):
 #: Wasser 10 kN/m³. Bis 2026-11-27 stand sie bei den Stabwerken; seither
 #: braucht sie auch die Fluessigkeit (:mod:`opencivil.material.fluessigkeit`).
 ERDBESCHLEUNIGUNG = Groesse(10.0, M_PRO_S2)
+
+
+def erdbeschleunigung(praefix: str, abschnitt: Abschnitt) -> Tuple[WertDef, Vorgabe]:
+    """
+    g des Bauteils mit dem Namensraum ``praefix``, als Vorgabe für sein
+    Eigengewicht. Bis 2026-12-20 schrieben das Decke, Mauerwerk, Fundament
+    und Balkensystem je selbst.
+    """
+    d = WertDef(id=f"{praefix}.g", symbol="g", einheit=M_PRO_S2,
+                beschreibung=T("Erdbeschleunigung"), stellen=0)
+    return d, Vorgabe(
+        id=d.id, ausgabe=d, groesse=ERDBESCHLEUNIGUNG, abschnitt=abschnitt,
+        titel=T("Erdbeschleunigung für das Eigengewicht (nach Vorgabe des Benutzers)"))
 
 
 # ===========================================================================

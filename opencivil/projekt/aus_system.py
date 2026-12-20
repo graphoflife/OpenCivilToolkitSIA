@@ -23,23 +23,13 @@ from opencivil.projekt.eintraege import Beschreibung
 class Stabwahl(Wahl):
     """Welche Staebe des Systems zaehlen."""
 
-    MIT_QUERSCHNITT = "mit_querschnitt"
-    GEWAEHLT = "gewaehlt"
-
-    @property
-    def beschriftung(self) -> str:
-        return {Stabwahl.MIT_QUERSCHNITT: T("alle mit diesem Querschnitt"),
-                Stabwahl.GEWAEHLT: T("gewählte")}[self]
-
-    @property
-    def erklaerung(self) -> str:
-        return {
-            Stabwahl.MIT_QUERSCHNITT: T("Jeder Stab des Systems, dessen Querschnitt diese "
-                                        "Querschnittsanalyse ist – auch einer, der später "
-                                        "dazukommt"),
-            Stabwahl.GEWAEHLT: T("Nur die Stäbe, die hier gewählt sind – mit welchem Querschnitt "
-                                 "auch immer"),
-        }[self]
+    MIT_QUERSCHNITT = ("mit_querschnitt", T("alle mit diesem Querschnitt"),
+                       T("Jeder Stab des Systems, dessen Querschnitt diese "
+                         "Querschnittsanalyse ist – auch einer, der später "
+                         "dazukommt"))
+    GEWAEHLT = ("gewaehlt", T("gewählte"),
+                T("Nur die Stäbe, die hier gewählt sind – mit welchem Querschnitt "
+                  "auch immer"))
 
 
 @dataclass

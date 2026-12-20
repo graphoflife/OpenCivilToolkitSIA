@@ -1,5 +1,5 @@
 ---
-erzeugt: cf5fcda84d30
+erzeugt: 6beefe19281f
 art: modul
 tags: [modul]
 ---
@@ -47,23 +47,9 @@ class Untergrund(Wahl)
 
 Worauf der Beton einer Fundation kommt (5.2.2.5).
 
-- `SAUBERKEITSSCHICHT = 'sauberkeitsschicht'`
-- `VORBEREITET = 'vorbereitet'`
-- `BODEN = 'boden'`
-
-#### Untergrund.beschriftung
-
-```python
-@property
-def beschriftung(self) -> str
-```
-
-#### Untergrund.erklaerung
-
-```python
-@property
-def erklaerung(self) -> str
-```
+- `SAUBERKEITSSCHICHT = ('sauberkeitsschicht', beschriftung(T('Sauberkeitsschicht')), T('Auf …`
+- `VORBEREITET = ('vorbereitet', beschriftung(T('vorbereiteter Untergrund')), T('Auf v…`
+- `BODEN = ('boden', beschriftung(T('direkt auf den Boden')), T('Direkt gegen da…`
 
 ### kleinste_ueberdeckung
 

@@ -61,62 +61,34 @@ SENKRECHT = math.pi / 2.0
 class Form(Wahl):
     """Die Form des Fundaments -- siehe Dateikopf."""
 
-    QUADER = "quader"
-    TROG = "trog"
-    ANZUG = "anzug"
-    VERTIEFUNG = "vertiefung"
-
-    @property
-    def beschriftung(self) -> str:
-        return {Form.QUADER: T("Quader"), Form.TROG: T("Trog"), Form.ANZUG: T("Anzug"),
-                Form.VERTIEFUNG: T("Vertiefung der Bodenplatte")}[self]
-
-    @property
-    def erklaerung(self) -> str:
-        return {Form.QUADER: T("Freistehend, mit senkrechten Seiten"),
-                Form.TROG: T("Freistehend, die Seiten geneigt, oben breiter als die Sohle"),
-                Form.ANZUG: T("Freistehend, die Oberseite fällt gegen den Rand"),
-                Form.VERTIEFUNG: T("In einer Bodenplatte, oben bündig mit ihr")}[self]
+    QUADER = "quader", T("Quader"), T("Freistehend, mit senkrechten Seiten")
+    TROG = "trog", T("Trog"), T("Freistehend, die Seiten geneigt, oben breiter als die Sohle")
+    ANZUG = "anzug", T("Anzug"), T("Freistehend, die Oberseite fällt gegen den Rand")
+    VERTIEFUNG = ("vertiefung", T("Vertiefung der Bodenplatte"),
+                  T("In einer Bodenplatte, oben bündig mit ihr"))
 
 
 class Seiten(Wahl):
     """Die Seiten einer Vertiefung."""
 
-    SENKRECHT = "senkrecht"
-    GENEIGT = "geneigt"
-
-    @property
-    def beschriftung(self) -> str:
-        return {Seiten.SENKRECHT: T("senkrecht"), Seiten.GENEIGT: T("geneigt")}[self]
+    SENKRECHT = "senkrecht", T("senkrecht")
+    GENEIGT = "geneigt", T("geneigt")
 
 
 class Stuetzenform(Wahl):
     """Der Querschnitt der Stütze."""
 
-    RECHTECK = "rechteck"
-    RUND = "rund"
-
-    @property
-    def beschriftung(self) -> str:
-        return {Stuetzenform.RECHTECK: T("rechteckig"), Stuetzenform.RUND: T("rund")}[self]
+    RECHTECK = "rechteck", T("rechteckig")
+    RUND = "rund", T("rund")
 
 
 class Plattenseiten(Wahl):
     """Wo die Bodenplatte an einem Streifen liegt."""
 
-    BEIDE = "beide"
-    EINE = "eine"
-
-    @property
-    def beschriftung(self) -> str:
-        return {Plattenseiten.BEIDE: T("auf beiden Seiten"),
-                Plattenseiten.EINE: T("auf einer Seite")}[self]
-
-    @property
-    def erklaerung(self) -> str:
-        return {Plattenseiten.BEIDE: "",
-                Plattenseiten.EINE: T("Die Platte liegt auf der Seite +x, die Seite −x ist frei "
-                                      "und senkrecht.")}[self]
+    BEIDE = "beide", T("auf beiden Seiten"), ""
+    EINE = ("eine", T("auf einer Seite"),
+            T("Die Platte liegt auf der Seite +x, die Seite −x ist frei "
+              "und senkrecht."))
 
 
 def quer(r: Richtung) -> Richtung:

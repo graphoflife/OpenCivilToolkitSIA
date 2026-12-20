@@ -48,25 +48,16 @@ K_CP_GUT = 1.0
 class Endausbildung(Wahl):
     """Wie die Stäbe am Rand enden."""
 
-    GERADE = "gerade"
-    HAKEN = "haken"
-    AUFGEBOGEN = "aufgebogen"
-
-    @property
-    def beschriftung(self) -> str:
-        return beschriftung({Endausbildung.GERADE: T("gerade"),
-                             Endausbildung.HAKEN: T("mit Endhaken"),
-                             Endausbildung.AUFGEBOGEN: T("aufgebogen")}[self])
-
-    @property
-    def erklaerung(self) -> str:
-        return {Endausbildung.GERADE: T("Der Stab endet gerade: er braucht die ganze "
-                                        "Verankerungslänge."),
-                Endausbildung.HAKEN: T("Ein Endhaken von mindestens 135° mit einem Schenkel von "
-                                       "5·Ø, mindestens 50 mm: die Verankerungslänge darf um 15·Ø "
-                                       "kürzer sein."),
-                Endausbildung.AUFGEBOGEN: T("Der Stab ist am Rand nach oben gebogen: der "
-                                            "lotrechte Schenkel zählt zur Länge.")}[self]
+    GERADE = ("gerade", beschriftung(T("gerade")),
+              T("Der Stab endet gerade: er braucht die ganze "
+                "Verankerungslänge."))
+    HAKEN = ("haken", beschriftung(T("mit Endhaken")),
+             T("Ein Endhaken von mindestens 135° mit einem Schenkel von "
+               "5·Ø, mindestens 50 mm: die Verankerungslänge darf um 15·Ø "
+               "kürzer sein."))
+    AUFGEBOGEN = ("aufgebogen", beschriftung(T("aufgebogen")),
+                  T("Der Stab ist am Rand nach oben gebogen: der "
+                    "lotrechte Schenkel zählt zur Länge."))
 
 
 def rechnerische_ueberdeckung(*, c_s: float, c_x: float, c_y: float, durchmesser: float) -> float:

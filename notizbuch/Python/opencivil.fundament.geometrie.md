@@ -1,5 +1,5 @@
 ---
-erzeugt: d7bd994f9402
+erzeugt: 0e264ced1ef7
 art: modul
 tags: [modul]
 ---
@@ -63,24 +63,10 @@ class Form(Wahl)
 
 Die Form des Fundaments – siehe Dateikopf.
 
-- `QUADER = 'quader'`
-- `TROG = 'trog'`
-- `ANZUG = 'anzug'`
-- `VERTIEFUNG = 'vertiefung'`
-
-#### Form.beschriftung
-
-```python
-@property
-def beschriftung(self) -> str
-```
-
-#### Form.erklaerung
-
-```python
-@property
-def erklaerung(self) -> str
-```
+- `QUADER = ('quader', T('Quader'), T('Freistehend, mit senkrechten Seiten'))`
+- `TROG = ('trog', T('Trog'), T('Freistehend, die Seiten geneigt, oben breiter …`
+- `ANZUG = ('anzug', T('Anzug'), T('Freistehend, die Oberseite fällt gegen den R…`
+- `VERTIEFUNG = ('vertiefung', T('Vertiefung der Bodenplatte'), T('In einer Bodenplat…`
 
 ### Seiten
 
@@ -90,15 +76,8 @@ class Seiten(Wahl)
 
 Die Seiten einer Vertiefung.
 
-- `SENKRECHT = 'senkrecht'`
-- `GENEIGT = 'geneigt'`
-
-#### Seiten.beschriftung
-
-```python
-@property
-def beschriftung(self) -> str
-```
+- `SENKRECHT = ('senkrecht', T('senkrecht'))`
+- `GENEIGT = ('geneigt', T('geneigt'))`
 
 ### Stuetzenform
 
@@ -108,15 +87,8 @@ class Stuetzenform(Wahl)
 
 Der Querschnitt der Stütze.
 
-- `RECHTECK = 'rechteck'`
-- `RUND = 'rund'`
-
-#### Stuetzenform.beschriftung
-
-```python
-@property
-def beschriftung(self) -> str
-```
+- `RECHTECK = ('rechteck', T('rechteckig'))`
+- `RUND = ('rund', T('rund'))`
 
 ### Plattenseiten
 
@@ -126,22 +98,8 @@ class Plattenseiten(Wahl)
 
 Wo die Bodenplatte an einem Streifen liegt.
 
-- `BEIDE = 'beide'`
-- `EINE = 'eine'`
-
-#### Plattenseiten.beschriftung
-
-```python
-@property
-def beschriftung(self) -> str
-```
-
-#### Plattenseiten.erklaerung
-
-```python
-@property
-def erklaerung(self) -> str
-```
+- `BEIDE = ('beide', T('auf beiden Seiten'), '')`
+- `EINE = ('eine', T('auf einer Seite'), T('Die Platte liegt auf der Seite +x, …`
 
 ### quer
 

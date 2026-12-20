@@ -1,5 +1,5 @@
 ---
-erzeugt: 1482c3a1c76a
+erzeugt: f90d34707136
 art: modul
 tags: [modul]
 ---
@@ -116,22 +116,8 @@ class Schwingzeit(Wahl)
 
 Woher die Grundschwingzeit kommt.
 
-- `KERN = 'kern'`
-- `HAND = 'hand'`
-
-#### Schwingzeit.beschriftung
-
-```python
-@property
-def beschriftung(self) -> str
-```
-
-#### Schwingzeit.erklaerung
-
-```python
-@property
-def erklaerung(self) -> str
-```
+- `KERN = ('kern', T('aus dem Kern'), T('T₁ = 2·√u: u ist die Auslenkung des Da…`
+- `HAND = ('hand', T('von Hand'), T('T₁ je Richtung selbst angeben, etwa nach R…`
 
 ### Regelmaessigkeit
 

@@ -1,5 +1,5 @@
 ---
-erzeugt: 706065bebc07
+erzeugt: 5bfcf6a6800b
 art: modul
 tags: [modul]
 ---
@@ -63,22 +63,8 @@ class Erdbeben(Wahl)
 
 Ob die Böschung auch im Erdbeben nachgewiesen wird.
 
-- `OHNE = 'ohne'`
-- `MIT = 'mit'`
-
-#### Erdbeben.beschriftung
-
-```python
-@property
-def beschriftung(self) -> str
-```
-
-#### Erdbeben.erklaerung
-
-```python
-@property
-def erklaerung(self) -> str
-```
+- `OHNE = ('ohne', T('ohne'), T('Nur das Gewicht, die Lasten und das Wasser'))`
+- `MIT = ('mit', T('mit'), T('Dazu die Bemessungssituation Erdbeben: jede Lame…`
 
 ### Verhaltensbeiwert
 
@@ -88,29 +74,15 @@ class Verhaltensbeiwert(Wahl)
 
 Der Verhaltensbeiwert q_a nach Tabelle 2: je nachdem, wie weit sich Böschung oder Wand verschieben dürfen.
 
-- `Q_10 = '1.0'`
-- `Q_15 = '1.5'`
-- `Q_20 = '2.0'`
+- `Q_10 = ('1.0', None, T('Eine verankerte Wand, die sich weniger als 200 · a_g…`
+- `Q_15 = ('1.5', None, T('Eine Böschung oder freie Schwergewichtsmauer mit der…`
+- `Q_20 = ('2.0', None, T('Eine Böschung oder freie Schwergewichtsmauer mit der…`
 
 #### Verhaltensbeiwert.q_a
 
 ```python
 @property
 def q_a(self) -> float
-```
-
-#### Verhaltensbeiwert.beschriftung
-
-```python
-@property
-def beschriftung(self) -> str
-```
-
-#### Verhaltensbeiwert.erklaerung
-
-```python
-@property
-def erklaerung(self) -> str
 ```
 
 ### Erdbebenwahl

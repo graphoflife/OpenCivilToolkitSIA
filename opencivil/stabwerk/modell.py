@@ -78,24 +78,15 @@ def feder(steifigkeit: float) -> Halt:
 class Lastart(Wahl):
     """Was fuer eine Last auf einem Stab liegt."""
 
-    LINIENLAST = "linienlast"
+    LINIENLAST = "linienlast", T("Linienlast")
     """Kraft je Laenge, von ``wert_a`` nach ``wert_b`` linear -- gleichmaessig oder als Dreieck."""
 
-    EINZELLAST = "einzellast"
-    MOMENT = "moment"
+    EINZELLAST = "einzellast", T("Einzellast")
+    MOMENT = "moment", T("Einzelmoment")
     """Ein Einzelmoment, im Gegenuhrzeigersinn."""
 
-    LINIENMOMENT = "linienmoment"
+    LINIENMOMENT = "linienmoment", T("Linienmoment")
     """Moment je Laenge, linear."""
-
-    @property
-    def beschriftung(self) -> str:
-        return {
-            Lastart.LINIENLAST: T("Linienlast"),
-            Lastart.EINZELLAST: T("Einzellast"),
-            Lastart.MOMENT: T("Einzelmoment"),
-            Lastart.LINIENMOMENT: T("Linienmoment"),
-        }[self]
 
     @property
     def verteilt(self) -> bool:
@@ -109,25 +100,13 @@ class Lastart(Wahl):
 class Richtung(Wahl):
     """Wohin eine Kraftlast zeigt -- oder um welche Achse eine Momentlast dreht --, wenn ihr Wert positiv ist."""
 
-    SENKRECHT = "senkrecht"
-    X = "x"
-    Y = "y"
-    Z = "z"
-    LAENGS = "laengs"
-    QUER_Y = "quer_y"
-    QUER_Z = "quer_z"
-
-    @property
-    def beschriftung(self) -> str:
-        return {
-            Richtung.SENKRECHT: T("↓ senkrecht"),
-            Richtung.X: T("in x"),
-            Richtung.Y: T("in y"),
-            Richtung.Z: T("in z"),
-            Richtung.LAENGS: T("längs zum Stab"),
-            Richtung.QUER_Y: T("quer, in y des Stabs"),
-            Richtung.QUER_Z: T("quer, in z des Stabs"),
-        }[self]
+    SENKRECHT = "senkrecht", T("↓ senkrecht")
+    X = "x", T("in x")
+    Y = "y", T("in y")
+    Z = "z", T("in z")
+    LAENGS = "laengs", T("längs zum Stab")
+    QUER_Y = "quer_y", T("quer, in y des Stabs")
+    QUER_Z = "quer_z", T("quer, in z des Stabs")
 
     @property
     def stabachse(self) -> Optional[str]:

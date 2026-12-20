@@ -32,17 +32,10 @@ from opencivil.material.basis import Baustoff
 class Mantel(Wahl):
     """Woher die Mantelreibung einer Schicht kommt."""
 
-    RECHNEN = "rechnen"
-    EINGEBEN = "eingeben"
-
-    @property
-    def beschriftung(self) -> str:
-        return {Mantel.RECHNEN: T("gerechnet"), Mantel.EINGEBEN: T("eingegeben")}[self]
-
-    @property
-    def erklaerung(self) -> str:
-        return {Mantel.RECHNEN: T("q_s,k = K · σ'_v · tan δ oder α · s_u,k ({kap})", kap=KAP_MANTEL),
-                Mantel.EINGEBEN: T("q_s,k eingegeben, etwa aus dem geotechnischen Bericht")}[self]
+    RECHNEN = ("rechnen", T("gerechnet"),
+               T("q_s,k = K · σ'_v · tan δ oder α · s_u,k ({kap})", kap=KAP_MANTEL))
+    EINGEBEN = ("eingeben", T("eingegeben"),
+                T("q_s,k eingegeben, etwa aus dem geotechnischen Bericht"))
 
 
 @dataclass(frozen=True)

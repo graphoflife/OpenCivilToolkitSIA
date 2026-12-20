@@ -1,5 +1,5 @@
 ---
-erzeugt: dde743d5c08a
+erzeugt: de12c859771c
 art: modul
 tags: [modul]
 ---
@@ -487,7 +487,6 @@ print(erg.einheiten)       # {'f_ck': N/mm^2, 'gamma_c': -}
 - [[opencivil.decke.aufteilung]]
 - [[opencivil.decke.fem.herleitung]]
 - [[opencivil.decke.herleitung]]
-- [[opencivil.decke.werk]]
 - [[opencivil.durchstanzen.herleitung]]
 - [[opencivil.durchstanzen.kennzahl]]
 - [[opencivil.durchstanzen.mit_bewehrung]]

@@ -5,7 +5,7 @@ VERANTWORTUNG:
 Was ein Einzel- oder Streifenfundament im Rechenwerk anmeldet: seine
 Vorgaben (:data:`VORGABEN_EINZEL`, :data:`VORGABEN_STREIFEN`) -- Form,
 Stütze oder Wand, Auflast, Bewehrung, Bodenplatte, Baugrund und die
-Beiwerte --, seine Baustoffe und eine Prozedur (:class:`Fundamentrechnung`):
+Beiwerte --, seine Baustoffe und eine Prozedur (:attr:`Betonfundament.rechnung`):
 aus Form, Gewicht und Lastkombinationen die Kräfte an der Sohle und die
 Pressungen, gerechnet und aufgeschrieben. Ihr Ergebnis ist der Befund
 (:class:`Fundamentbefund`); die Nachweise (:mod:`.nachweise`) lesen ihn,
@@ -48,21 +48,21 @@ from typing import Dict, List, Mapping, Optional, Sequence
 
 from opencivil.core.berechnung import Ausfuehrung, Eingabebezug, Eingaben, Prozedur, Vorgabe
 from opencivil.core.einheiten import (
-    EINHEITSLOS, GRAD, KN, KN_PRO_M, KN_PRO_M3, KNM, KNM_PRO_M, M, M2, M_PRO_S2, MM,
+    EINHEITSLOS, GRAD, KN, KN_PRO_M, KN_PRO_M3, KNM, KNM_PRO_M, M, M2, MM,
     MN_PRO_M2, Groesse,
 )
 from opencivil.core.protokoll import Abschnitt, Protokoll
-from opencivil.core.rechenobjekt import Rechenobjekt
+from opencivil.core.rechenobjekt import Bauteilprozedur, Rechenobjekt
 from opencivil.core.sprache import T, beschriftung
 from opencivil.core.vorgaben import Feld, Gruppe
 from opencivil.core.wahl import Wahl
-from opencivil.core.wert import WertDef, kennung_aus
+from opencivil.core.wert import kennung_aus
 from opencivil.fundament.geometrie import (
     Form, Geometrie, Plattenseiten, Seiten, Stuetzenform, pruefen, quer,
 )
 from opencivil.fundament.pressung import Pressung, sohlpressung
 from opencivil.geotechnik.boden import Bodenwert
-from opencivil.material.basis import ERDBESCHLEUNIGUNG, Baustoff
+from opencivil.material.basis import Baustoff, erdbeschleunigung
 from opencivil.nachweis.rissanforderung import Rissanforderung
 from opencivil.nachweis.ueberdeckung import Expositionsklasse, Untergrund
 from opencivil.nachweis.verankerung import Endausbildung
@@ -82,21 +82,13 @@ STAHL = ("f_yd", "f_yk", "E_s")
 class Kombinationsart(Wahl):
     """Wofür eine Lastkombination des Fundaments gilt."""
 
-    TRAGSICHERHEIT = "tragsicherheit"
-    GEBRAUCH = "gebrauch"
-
-    @property
-    def beschriftung(self) -> str:
-        return beschriftung({Kombinationsart.TRAGSICHERHEIT: T("Tragsicherheit"),
-                             Kombinationsart.GEBRAUCH: T("Gebrauch")}[self])
-
-    @property
-    def erklaerung(self) -> str:
-        return {Kombinationsart.TRAGSICHERHEIT: T("Mit den Bemessungswerten der Lasten: Biegung, "
-                                                  "Querkraft, Durchstanzen, Kippen und die "
-                                                  "Kräfte für Grundbruch und Gleiten."),
-                Kombinationsart.GEBRAUCH: T("Quasi-ständig: die Resultierende im Kern und die "
-                                            "Pressung für die Setzung.")}[self]
+    TRAGSICHERHEIT = ("tragsicherheit", beschriftung(T("Tragsicherheit")),
+                      T("Mit den Bemessungswerten der Lasten: Biegung, "
+                        "Querkraft, Durchstanzen, Kippen und die "
+                        "Kräfte für Grundbruch und Gleiten."))
+    GEBRAUCH = ("gebrauch", beschriftung(T("Gebrauch")),
+                T("Quasi-ständig: die Resultierende im Kern und die "
+                  "Pressung für die Setzung."))
 
 
 @dataclass(frozen=True)
@@ -126,17 +118,10 @@ class Lastkombination:
 class Lastfaktor(Wahl):
     """Mit welchem Lastbeiwert das Gewicht an der Sohle steht."""
 
-    SUP = "sup"
-    INF = "inf"
-    KIPPEN = "kippen"
-    GEBRAUCH = "gebrauch"
-
-    @property
-    def beschriftung(self) -> str:
-        return {Lastfaktor.SUP: T("ungünstig, γ_G,sup"),
-                Lastfaktor.INF: T("günstig, γ_G,inf"),
-                Lastfaktor.KIPPEN: T("Kippen, γ_G,inf nach Typ 1"),
-                Lastfaktor.GEBRAUCH: T("Gebrauch")}[self]
+    SUP = "sup", T("ungünstig, γ_G,sup")
+    INF = "inf", T("günstig, γ_G,inf")
+    KIPPEN = "kippen", T("Kippen, γ_G,inf nach Typ 1")
+    GEBRAUCH = "gebrauch", T("Gebrauch")
 
     @property
     def an_der_sohle(self) -> str:
@@ -460,17 +445,6 @@ class Fundamentbefund:
 # ===========================================================================
 
 
-class Fundamentrechnung(Prozedur):
-    """Form, Gewicht, Kräfte an der Sohle und Pressungen, gerechnet und aufgeschrieben."""
-
-    def __init__(self, fundament: "Betonfundament", **kwargs) -> None:
-        super().__init__(**kwargs)
-        self.fundament = fundament
-
-    def rechne(self, e: Eingaben, p: Protokoll) -> Ausfuehrung:
-        return Ausfuehrung({}, befund=self.fundament.rechnen_und_schreiben(e, p))
-
-
 class Betonfundament(Rechenobjekt):
     """
     Ein Fundament aus Stahlbeton, fertig für das Rechenwerk -- Einzel- oder
@@ -496,9 +470,7 @@ class Betonfundament(Rechenobjekt):
                  endausbildung: Endausbildung = Endausbildung.AUFGEBOGEN,
                  rissanforderung: Rissanforderung = Rissanforderung.NORMAL,
                  boden: Optional[Baustoff] = None) -> None:
-        self.name = name
-        self.kennung = kennung
-        self.id = praefix
+        super().__init__(name, kennung, praefix)
         self.form = form
         self.streifen = self.STREIFEN
         self.stuetzenform = Stuetzenform.RECHTECK if self.STREIFEN else stuetzenform
@@ -512,27 +484,20 @@ class Betonfundament(Rechenobjekt):
         self.rissanforderung = rissanforderung
         self.beton, self.stahl, self.boden = beton, stahl, boden
         self.kombinationen = list(kombinationen)
-        self.definitionen: Dict[str, WertDef] = {}
-        self.berechnungen = []
         abschnitt = self.abschnitt
         for gruppe in self.vorgabengruppen():
             for f in gruppe.fuer(self):
                 if boden is not None and gruppe is BAUGRUND:
                     wert = Bodenwert(f, self.id, abschnitt, gruppe.titel, boden)
-                    self.definitionen[f.kurz] = wert.ausgabe
-                    self.berechnungen.append(wert)
-                    continue
-                d, vorgabe = f.vorgabe(self.id, abschnitt, gruppe.titel, vorgaben[f.kurz])
-                self.definitionen[f.kurz] = d
-                self.berechnungen.append(vorgabe)
-        g = self.definitionen["g"] = WertDef(id=f"{self.id}.g", symbol="g", einheit=M_PRO_S2,
-                                             beschreibung=T("Erdbeschleunigung"), stellen=0)
-        self.berechnungen.append(Vorgabe(
-            id=g.id, ausgabe=g, groesse=ERDBESCHLEUNIGUNG, abschnitt=abschnitt,
-            titel=T("Erdbeschleunigung für das Eigengewicht (nach Vorgabe des Benutzers)")))
-        self.rechnung = Fundamentrechnung(
-            self, id=f"{self.id}.rechnung", ausgaben=[], bezuege=self.bezuege(),
-            titel=self.WAS, abschnitt=abschnitt)
+                    self.anmelden(f.kurz, wert.ausgabe, wert)
+                else:
+                    self.anmelden(f.kurz, *f.vorgabe(self.id, abschnitt, gruppe.titel,
+                                                     vorgaben[f.kurz]))
+        self.anmelden("g", *erdbeschleunigung(self.id, abschnitt))
+        self.rechnung = Bauteilprozedur(
+            lambda e, p: Ausfuehrung({}, befund=self.rechnen_und_schreiben(e, p)),
+            id=f"{self.id}.rechnung", ausgaben=[], bezuege=self.bezuege(), titel=self.WAS,
+            abschnitt=abschnitt)
         """Die Prozedur, die das Fundament rechnet -- ihr Befund ist der :class:`Fundamentbefund`."""
         self.berechnungen.append(self.rechnung)
 
@@ -558,9 +523,6 @@ class Betonfundament(Rechenobjekt):
         return [*(Eingabebezug(k, d.id) for k, d in self.definitionen.items()),
                 *(Eingabebezug(k, self.beton.id_von(k)) for k in BETON),
                 *(Eingabebezug(k, self.stahl.id_von(k)) for k in STAHL)]
-
-    def ziele(self) -> List[str]:
-        return [self.rechnung.id]
 
     # -- Aus den Eingaben ---------------------------------------------------
 

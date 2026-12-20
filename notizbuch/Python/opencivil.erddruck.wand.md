@@ -1,5 +1,5 @@
 ---
-erzeugt: a591b39bd88e
+erzeugt: acaa450b0ff8
 art: modul
 tags: [modul]
 ---
@@ -93,24 +93,10 @@ class Erddruckart(Wahl)
 
 Wie weit die Wand nachgibt – und damit, welcher Erddruck auf sie wirkt (SIA 261:2020, Tabelle 1).
 
-- `AKTIV = 'aktiv'`
-- `ERHOEHT = 'erhoeht'`
-- `RUHE = 'ruhe'`
-- `PASSIV = 'passiv'`
-
-#### Erddruckart.beschriftung
-
-```python
-@property
-def beschriftung(self) -> str
-```
-
-#### Erddruckart.erklaerung
-
-```python
-@property
-def erklaerung(self) -> str
-```
+- `AKTIV = ('aktiv', T('aktiv'), T('Die Wand gibt nach, bis der Boden hinter ihr…`
+- `ERHOEHT = ('erhoeht', T('erhöht aktiv'), T('Die Wand gibt nur beschränkt nach: …`
+- `RUHE = ('ruhe', T('in Ruhe'), T('Die Wand gibt nicht nach, der Boden bleibt …`
+- `PASSIV = ('passiv', T('passiv'), T('Die Wand drückt in den Boden, bis er vor i…`
 
 #### Erddruckart.mit_aktivem
 
@@ -138,22 +124,8 @@ class Wandreibung(Wahl)
 
 Ob die Wand Reibung aufnimmt (SIA 267:2013, 12.4.2.2).
 
-- `RAU = 'rau'`
-- `GLATT = 'glatt'`
-
-#### Wandreibung.beschriftung
-
-```python
-@property
-def beschriftung(self) -> str
-```
-
-#### Wandreibung.erklaerung
-
-```python
-@property
-def erklaerung(self) -> str
-```
+- `RAU = ('rau', T('rau'), T("δ = 2/3 · φ'_k aktiv, δ = β beim Ruhedruck, δ = …`
+- `GLATT = ('glatt', T('glatt'), T('δ = 0: eine glatte Wand, etwa beschichtet, o…`
 
 ### Zugzone
 
@@ -163,22 +135,8 @@ class Zugzone(Wahl)
 
 Was gilt, wo die Kohäsion den aktiven Erddruck rechnerisch unter null drückt (SIA 261:2020, 4.3.2.2).
 
-- `MINDESTDRUCK = 'mindestdruck'`
-- `OHNE_KOHAESION = 'ohne_kohaesion'`
-
-#### Zugzone.beschriftung
-
-```python
-@property
-def beschriftung(self) -> str
-```
-
-#### Zugzone.erklaerung
-
-```python
-@property
-def erklaerung(self) -> str
-```
+- `MINDESTDRUCK = ('mindestdruck', T('mindestens 5 kN/m²'), T('Wo der Erddruck mit Kohä…`
+- `OHNE_KOHAESION = ('ohne_kohaesion', T("c' = 0 bis zur Tiefe, wo der Rechenwert null wi…`
 
 ### Schicht
 

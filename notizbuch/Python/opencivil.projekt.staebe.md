@@ -1,5 +1,5 @@
 ---
-erzeugt: aace912561e7
+erzeugt: 8bb27e593f17
 art: modul
 tags: [modul]
 ---
@@ -63,18 +63,11 @@ Woher die Kennwerte eines Stabquerschnitts kommen. Aufgeloest wird die
 Art einmal, im Aufbau: je Art eine Klasse
 ([[opencivil.stabwerk.stabquerschnitt]]).
 
-- `VORLAGE = 'vorlage'`
-- `PROFIL = 'profil'`
-- `KENNWERTE = 'kennwerte'`
-- `PLATTE = 'platte'`
-- `ANALYSE = 'analyse'`
-
-#### Querschnittsart.beschriftung
-
-```python
-@property
-def beschriftung(self) -> str
-```
+- `VORLAGE = ('vorlage', T('nach Vorlage'))`
+- `PROFIL = ('profil', T('ein Stahlprofil aus der Tabelle'))`
+- `KENNWERTE = ('kennwerte', T('Kennwerte von Hand'))`
+- `PLATTE = ('platte', T('aus einer Platte'))`
+- `ANALYSE = ('analyse', T('aus einer Querschnittsanalyse'))`
 
 #### Querschnittsart.kurz
 

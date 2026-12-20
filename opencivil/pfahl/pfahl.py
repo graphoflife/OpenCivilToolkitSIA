@@ -78,19 +78,10 @@ ADHAESION = T("am Bohrpfahl etwa 0.6 in weichem, 0.9 in steifem Ton")
 class Pfahlart(Wahl):
     """Was für ein Pfahl -- daran hängen sein Querschnitt und was der Durchmesser meint."""
 
-    BOHRPFAHL = "bohrpfahl"
-    MIKROPFAHL = "mikropfahl"
-
-    @property
-    def beschriftung(self) -> str:
-        return {Pfahlart.BOHRPFAHL: T("Bohrpfahl"),
-                Pfahlart.MIKROPFAHL: T("Mikropfahl")}[self]
-
-    @property
-    def erklaerung(self) -> str:
-        return {Pfahlart.BOHRPFAHL: T("Bohrpfahl aus Stahlbeton, längs bewehrt"),
-                Pfahlart.MIKROPFAHL: T("Mikropfahl: ein Tragglied aus Stahl im "
-                                       "Verpresskörper")}[self]
+    BOHRPFAHL = "bohrpfahl", T("Bohrpfahl"), T("Bohrpfahl aus Stahlbeton, längs bewehrt")
+    MIKROPFAHL = ("mikropfahl", T("Mikropfahl"),
+                  T("Mikropfahl: ein Tragglied aus Stahl im "
+                    "Verpresskörper"))
 
 
 class Grundlage(Wahl):
@@ -101,27 +92,16 @@ class Grundlage(Wahl):
     R_a,k aus den Schichten, aus einem Versuch wird er eingegeben.
     """
 
-    BERECHNUNG = "berechnung"
-    ERFAHRUNG = "erfahrung"
-    DYNAMISCH = "dynamisch"
-    STATISCH = "statisch"
-
-    @property
-    def beschriftung(self) -> str:
-        return {Grundlage.BERECHNUNG: T("Berechnung"),
-                Grundlage.ERFAHRUNG: T("vergleichbare Erfahrung"),
-                Grundlage.DYNAMISCH: T("dynamischer Versuch"),
-                Grundlage.STATISCH: T("statischer Versuch")}[self]
-
-    @property
-    def erklaerung(self) -> str:
-        return {Grundlage.BERECHNUNG: T("R_a,k aus den Schichten gerechnet"),
-                Grundlage.ERFAHRUNG: T("R_a,k aus den Schichten, die Werte durch vergleichbare "
-                                       "Erfahrung belegt"),
-                Grundlage.DYNAMISCH: T("R_a,k eingegeben: der kleinste Wert der dynamischen "
-                                       "Versuche"),
-                Grundlage.STATISCH: T("R_a,k eingegeben: der kleinste Wert der statischen "
-                                      "Versuche")}[self]
+    BERECHNUNG = "berechnung", T("Berechnung"), T("R_a,k aus den Schichten gerechnet")
+    ERFAHRUNG = ("erfahrung", T("vergleichbare Erfahrung"),
+                 T("R_a,k aus den Schichten, die Werte durch vergleichbare "
+                   "Erfahrung belegt"))
+    DYNAMISCH = ("dynamisch", T("dynamischer Versuch"),
+                 T("R_a,k eingegeben: der kleinste Wert der dynamischen "
+                   "Versuche"))
+    STATISCH = ("statisch", T("statischer Versuch"),
+                T("R_a,k eingegeben: der kleinste Wert der statischen "
+                  "Versuche"))
 
     @property
     def eta_grenze(self) -> float:
@@ -156,12 +136,8 @@ class Umrechnung(Wahl):
     Zahl von Hand, Vorgabe 0.7 -- auch nach einem statischen Versuch.
     """
 
-    GRUNDLAGE = "grundlage"
-    HAND = "hand"
-
-    @property
-    def beschriftung(self) -> str:
-        return {Umrechnung.GRUNDLAGE: T("aus der Grundlage"), Umrechnung.HAND: T("von Hand")}[self]
+    GRUNDLAGE = "grundlage", T("aus der Grundlage")
+    HAND = "hand", T("von Hand")
 
     @property
     def erklaerung(self) -> str:
@@ -174,53 +150,27 @@ class Umrechnung(Wahl):
 class Spitze(Wahl):
     """Ob und wie der Fuss trägt."""
 
-    RECHNEN = "rechnen"
-    EINGEBEN = "eingeben"
-    KEINE = "keine"
-
-    @property
-    def beschriftung(self) -> str:
-        return {Spitze.RECHNEN: T("gerechnet"), Spitze.EINGEBEN: T("eingegeben"),
-                Spitze.KEINE: T("trägt nicht")}[self]
-
-    @property
-    def erklaerung(self) -> str:
-        return {Spitze.RECHNEN: T("q_b,k aus der Schicht am Fuss (Kap. 12.5)"),
-                Spitze.EINGEBEN: T("q_b,k eingegeben, etwa aus dem geotechnischen Bericht"),
-                Spitze.KEINE: T("Der Fuss trägt nicht, nur der Mantel")}[self]
+    RECHNEN = "rechnen", T("gerechnet"), T("q_b,k aus der Schicht am Fuss (Kap. 12.5)")
+    EINGEBEN = ("eingeben", T("eingegeben"),
+                T("q_b,k eingegeben, etwa aus dem geotechnischen Bericht"))
+    KEINE = "keine", T("trägt nicht"), T("Der Fuss trägt nicht, nur der Mantel")
 
 
 class Tragglied(Wahl):
     """Was im Mikropfahl trägt: ein Stahlrohr oder ein Vollstab."""
 
-    ROHR = "rohr"
-    STAB = "stab"
-
-    @property
-    def beschriftung(self) -> str:
-        return {Tragglied.ROHR: T("Rohr"), Tragglied.STAB: T("Vollstab")}[self]
-
-    @property
-    def erklaerung(self) -> str:
-        return {Tragglied.ROHR: T("Ein Stahlrohr; der Mörtel darin zählt nicht"),
-                Tragglied.STAB: T("Ein voller Stab aus Stahl")}[self]
+    ROHR = "rohr", T("Rohr"), T("Ein Stahlrohr; der Mörtel darin zählt nicht")
+    STAB = "stab", T("Vollstab"), T("Ein voller Stab aus Stahl")
 
 
 class Kopf(Wahl):
     """Wie der Pfahlkopf gehalten ist -- daran hängt, was eine Querkraft mit ihm macht."""
 
-    FREI = "frei"
-    EINGESPANNT = "eingespannt"
-
-    @property
-    def beschriftung(self) -> str:
-        return {Kopf.FREI: T("frei drehbar"), Kopf.EINGESPANNT: T("eingespannt")}[self]
-
-    @property
-    def erklaerung(self) -> str:
-        return {Kopf.FREI: T("Der Kopf dreht sich frei; ein Moment am Kopf ist eine Einwirkung"),
-                Kopf.EINGESPANNT: T("Der Kopf dreht sich nicht, etwa in einer steifen "
-                                    "Pfahlkopfplatte; das Moment dort ist die Reaktion")}[self]
+    FREI = ("frei", T("frei drehbar"),
+            T("Der Kopf dreht sich frei; ein Moment am Kopf ist eine Einwirkung"))
+    EINGESPANNT = ("eingespannt", T("eingespannt"),
+                   T("Der Kopf dreht sich nicht, etwa in einer steifen "
+                     "Pfahlkopfplatte; das Moment dort ist die Reaktion"))
 
 
 def quer_belastet(H: float, M: float, kopf: Kopf) -> bool:
@@ -564,11 +514,8 @@ class Pfahl(Rechenobjekt):
                 d = vorgabe.ausgabe
             else:
                 d, vorgabe = f.vorgabe(self.id, self.abschnitt, kasten, quelle)
-            self.definitionen[f.kurz] = d
-            self.berechnungen.append(vorgabe)
-        d_w, gamma_w = raumlast(self.id, self.abschnitt, self.wasser)
-        self.definitionen["gamma_w"] = d_w
-        self.berechnungen.append(gamma_w)
+            self.anmelden(f.kurz, d, vorgabe)
+        self.anmelden("gamma_w", *raumlast(self.id, self.abschnitt, self.wasser))
 
     def kurznamen(self, *gruppen: str) -> List[str]:
         """

@@ -35,19 +35,12 @@ from opencivil.core.wahl import Wahl
 class Verhalten(Wahl):
     """Womit ein Boden traegt: drainiert mit Reibung und Kohaesion, undrainiert mit s_u."""
 
-    DRAINIERT = "drainiert"
-    UNDRAINIERT = "undrainiert"
-
-    @property
-    def beschriftung(self) -> str:
-        return {Verhalten.DRAINIERT: T("drainiert"), Verhalten.UNDRAINIERT: T("undrainiert")}[self]
-
-    @property
-    def erklaerung(self) -> str:
-        return {Verhalten.DRAINIERT: T("Wirksame Spannungen, mit dem Reibungswinkel φ'_k und der "
-                                       "Kohäsion c'_k"),
-                Verhalten.UNDRAINIERT: T("Totale Spannungen, mit der undrainierten "
-                                         "Scherfestigkeit s_u,k")}[self]
+    DRAINIERT = ("drainiert", T("drainiert"),
+                 T("Wirksame Spannungen, mit dem Reibungswinkel φ'_k und der "
+                   "Kohäsion c'_k"))
+    UNDRAINIERT = ("undrainiert", T("undrainiert"),
+                   T("Totale Spannungen, mit der undrainierten "
+                     "Scherfestigkeit s_u,k"))
 
     @property
     def festigkeiten(self) -> Tuple[str, ...]:

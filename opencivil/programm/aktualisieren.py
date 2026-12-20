@@ -77,23 +77,14 @@ from opencivil.projekt.datei import DateiFehler, schreiben
 class Modus(Wahl):
     """Die Stellungen des Schalters «Updates» -- mit dem, was jede bewirkt."""
 
-    AUTOMATISCH = "automatisch"
-    MELDEN = "melden"
-    AUS = "aus"
-
-    @property
-    def beschriftung(self) -> str:
-        return {Modus.AUTOMATISCH: T("automatisch"), Modus.MELDEN: T("nur melden"),
-                Modus.AUS: T("aus")}[self]
-
-    @property
-    def erklaerung(self) -> str:
-        return {Modus.AUTOMATISCH: T("Fragt GitHub beim Start, höchstens einmal am Tag, und holt "
-                                     "eine neue Fassung von selbst; sie läuft ab dem nächsten "
-                                     "Start."),
-                Modus.MELDEN: T("Fragt GitHub beim Start, höchstens einmal am Tag, und sagt eine "
-                                "neue Fassung einmal an; geholt wird sie erst auf Klick."),
-                Modus.AUS: T("Fragt GitHub nie von selbst, nur mit «Jetzt prüfen».")}[self]
+    AUTOMATISCH = ("automatisch", T("automatisch"),
+                   T("Fragt GitHub beim Start, höchstens einmal am Tag, und holt "
+                     "eine neue Fassung von selbst; sie läuft ab dem nächsten "
+                     "Start."))
+    MELDEN = ("melden", T("nur melden"),
+              T("Fragt GitHub beim Start, höchstens einmal am Tag, und sagt eine "
+                "neue Fassung einmal an; geholt wird sie erst auf Klick."))
+    AUS = "aus", T("aus"), T("Fragt GitHub nie von selbst, nur mit «Jetzt prüfen».")
 
 
 #: Welche Stellung gilt, bis jemand waehlt.
