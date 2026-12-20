@@ -18,7 +18,7 @@ from dataclasses import dataclass, field
 from typing import Any, Dict, List, Tuple
 
 from opencivil.core.sprache import T
-from opencivil.projekt.eintraege import Beschreibung
+from opencivil.projekt.eintraege import Beschreibung, angehaengt
 from opencivil.projekt.lesen import lesen
 from opencivil.projekt.meldung import ProjektFehler, gebauter_ort, ort_von
 from opencivil.projekt.namen import naechster_name
@@ -75,10 +75,9 @@ class MitFaellen:
     kombinationen: List[LastkombinationEintrag]
 
     def lastfall(self, name: str, *, eigengewicht: bool = False) -> LastfallEintrag:
-        eintrag = LastfallEintrag(kennung=neue_kennung(self, "LF", (lf.kennung for lf in self.lastfaelle)),
-                                  name=name, eigengewicht=eigengewicht)
-        self.lastfaelle.append(eintrag)
-        return eintrag
+        return angehaengt(self.lastfaelle, LastfallEintrag(
+            kennung=neue_kennung(self, "LF", (lf.kennung for lf in self.lastfaelle)),
+            name=name, eigengewicht=eigengewicht))
 
     def kombination(self, name: str, *faktoren: Tuple[Any, float],
                     **felder: Any) -> LastkombinationEintrag:
@@ -86,11 +85,10 @@ class MitFaellen:
         Eine Kombination -- je Lastfall (Eintrag oder Kennung) ein Beiwert:
         ``(g, 1.35), (w, 1.5)``; was die Klasse sonst hat, als Stichwort.
         """
-        eintrag = lesen(self.KOMBINATION, felder, f"Kombination '{name}'", self.KOMBINATION(
-            kennung=neue_kennung(self, "LK", (k.kennung for k in self.kombinationen)), name=name,
-            faktoren={kennung_von(lf): float(beiwert) for lf, beiwert in faktoren}))
-        self.kombinationen.append(eintrag)
-        return eintrag
+        return angehaengt(self.kombinationen, lesen(
+            self.KOMBINATION, felder, f"Kombination '{name}'", self.KOMBINATION(
+                kennung=neue_kennung(self, "LK", (k.kennung for k in self.kombinationen)),
+                name=name, faktoren={kennung_von(lf): float(beiwert) for lf, beiwert in faktoren})))
 
     def alle_lasten(self) -> List[Any]:
         """Jede Last des Bauteils, gleich wo sie steht -- jede zeigt mit ``lastfall`` auf ihren."""

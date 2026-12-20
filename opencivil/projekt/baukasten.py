@@ -38,7 +38,7 @@ from opencivil.projekt.balkensystem_analytisch import BalkensystemAnalytischEint
 from opencivil.projekt.boeschung import BoeschungEintrag
 from opencivil.projekt.decke import DeckeEintrag
 from opencivil.projekt.durchstanzen import DurchstanzEintrag
-from opencivil.projekt.eintraege import MaterialEintrag
+from opencivil.projekt.eintraege import MaterialEintrag, angehaengt
 from opencivil.projekt.erdbeben import ErdbebenEintrag
 from opencivil.projekt.erddruck import ErddruckEintrag
 from opencivil.projekt.fachwerkmodell import FachwerkmodellEintrag
@@ -475,10 +475,8 @@ class Baukasten:
             eintrag = klasse(kennung="", name=name)
         eintrag.kennung = self.freie_kennung(vorsilbe)
         ersten_setzen(eintrag, self.materialien)
-        eintrag = lesen(klasse, felder, ort(klasse, {"name": name, "kennung": eintrag.kennung}),
-                        eintrag)
-        getattr(self, liste).append(eintrag)
-        return eintrag
+        return angehaengt(getattr(self, liste), lesen(
+            klasse, felder, ort(klasse, {"name": name, "kennung": eintrag.kennung}), eintrag))
 
     def _kennung(self, material: Materialangabe) -> str:
         """

@@ -22,9 +22,10 @@ from typing import Any, ClassVar, Iterable, List
 
 from opencivil.core.sprache import T
 from opencivil.geotechnik.verhalten import Verhalten
-from opencivil.projekt.eintraege import Beschreibung
+from opencivil.projekt.eintraege import Beschreibung, angehaengt
+from opencivil.projekt.lesen import lesen
 from opencivil.projekt.materialfelder import materialfeld
-from opencivil.projekt.namen import naechster_name
+from opencivil.projekt.namen import erster_name, naechster_name
 
 
 @dataclass(kw_only=True)
@@ -52,6 +53,21 @@ class MitSchichten:
 
     SCHICHT: ClassVar[type]
     schichten: List[Any]
+
+    @classmethod
+    def neu(cls, kennung: str = "", name: str = "", *, sprache: str = "de") -> Any:
+        """Ein frischer Eintrag, wie die Oberflaeche ihn anlegt: mit einer Schicht."""
+        return cls(kennung=kennung, name=name,
+                   schichten=[cls.SCHICHT(name=erster_name(T("Schicht"), sprache))])
+
+    def schicht(self, name: str, **felder: Any) -> Any:
+        """
+        Eine Schicht unten anfügen -- den Boden als Kennung eines Materials,
+        ``boden="bo1"``, die übrigen Felder wie :attr:`SCHICHT`, ein Wort wie
+        in der Datei: ``verhalten="undrainiert"``.
+        """
+        return angehaengt(self.schichten, lesen(self.SCHICHT, {"name": name, **felder},
+                                                T("Schicht '{name}'", name=name)))
 
     def schicht_anlegen(self, materialien: Iterable[Any] = (), sprache: str = "de") -> Any:
         """

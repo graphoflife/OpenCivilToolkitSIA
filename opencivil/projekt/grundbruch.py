@@ -55,7 +55,7 @@ from opencivil.geotechnik.fundamentform import Fundamentform
 from opencivil.geotechnik.tragfaehigkeit import Abscheren
 from opencivil.geotechnik.verhalten import Verhalten
 from opencivil.projekt.boden import Bodenwahl
-from opencivil.projekt.eintraege import BauteilEintrag, Beschreibung
+from opencivil.projekt.eintraege import BauteilEintrag, Beschreibung, angehaengt
 from opencivil.projekt.fallnamen import Fallnamen
 from opencivil.projekt.felder import als_groesse, bereich, bereiche_der_felder
 from opencivil.projekt.materialfelder import materialfeld, wenn
@@ -191,9 +191,8 @@ class GrundbruchEintrag(Bodenwahl, BauteilEintrag):
         Eine Kombination anfügen -- N normal zur Sohle, T in ihrer Richtung,
         in kN, die Momente in kNm; am Streifen je Meter.
         """
-        eintrag = GrundbruchkombinationEintrag(name=name, N_Ed=N_Ed, T_Ed=T_Ed, M_b=M_b, M_L=M_L)
-        self.kombinationen.append(eintrag)
-        return eintrag
+        return angehaengt(self.kombinationen, GrundbruchkombinationEintrag(
+            name=name, N_Ed=N_Ed, T_Ed=T_Ed, M_b=M_b, M_L=M_L))
 
     @property
     def drainiert(self) -> bool:

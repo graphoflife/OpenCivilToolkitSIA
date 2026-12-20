@@ -1,5 +1,5 @@
 ---
-erzeugt: e3bf15aad5dc
+erzeugt: f7238b3c0835
 art: modul
 tags: [modul]
 ---
@@ -164,16 +164,6 @@ quer belastet – der Erdwiderstand quer kommt aus den Schichten.
 def bohrpfahl(self) -> bool
 ```
 
-#### PfahlEintrag.schicht
-
-```python
-def schicht(self, name: str, **felder: Any) -> PfahlschichtEintrag
-```
-
-Eine Schicht unten anfügen – den Boden als Kennung eines Materials,
-`boden="bo1"`, die Dicke in m, Spannungen in kPa; `verhalten` und
-`mantel` als Wort, wie in der Datei: `verhalten="undrainiert"`.
-
 #### PfahlEintrag.kombination
 
 ```python
@@ -250,7 +240,6 @@ Das Tragglied muss nach der Abrostung noch Stahl haben und im Verpresskörper li
 - [[opencivil.projekt.eintraege]]
 - [[opencivil.projekt.fallnamen]]
 - [[opencivil.projekt.felder]]
-- [[opencivil.projekt.lesen]]
 - [[opencivil.projekt.materialfelder]]
 - [[opencivil.projekt.meldung]]
 - [[opencivil.projekt.namen]]

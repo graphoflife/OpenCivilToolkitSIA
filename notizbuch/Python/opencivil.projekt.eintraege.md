@@ -1,5 +1,5 @@
 ---
-erzeugt: a5650b6132ce
+erzeugt: 77c8390970e4
 art: modul
 tags: [modul]
 ---
@@ -20,6 +20,14 @@ Was nur die Platte hat – Posten, Lagen, Buegel –, steht bei ihr in
 Projekt steht in [[opencivil.projekt.projekt]].
 
 ## Inhalt
+
+### angehaengt
+
+```python
+def angehaengt(liste: List[Neu], eintrag: Neu) -> Neu
+```
+
+`eintrag`, an `liste` angehaengt – fuer die Methoden, die ihn zurueckgeben.
 
 ### _feldnamen
 

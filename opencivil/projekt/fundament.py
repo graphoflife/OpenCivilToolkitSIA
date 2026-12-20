@@ -67,7 +67,7 @@ from opencivil.nachweis.rissanforderung import Rissanforderung
 from opencivil.nachweis.ueberdeckung import Expositionsklasse, Untergrund
 from opencivil.nachweis.verankerung import Endausbildung
 from opencivil.projekt.boden import MitSchichten
-from opencivil.projekt.eintraege import BauteilEintrag, Beschreibung
+from opencivil.projekt.eintraege import BauteilEintrag, Beschreibung, angehaengt
 from opencivil.projekt.fallnamen import Fallnamen
 from opencivil.projekt.felder import als_groesse, bereich
 from opencivil.projekt.materialfelder import materialfeld
@@ -337,17 +337,13 @@ class Fundamenteintrag(MitSchichten, BauteilEintrag):
         """
         name = naechster_name(T("Kombination"), (k.name for k in self.kombinationen),
                               sprache=sprache)
-        kombination = self.KOMBINATION(name=name)
-        self.kombinationen.append(kombination)
-        return kombination
+        return angehaengt(self.kombinationen, self.KOMBINATION(name=name))
 
     # -- Fuer wer in Python baut (:mod:`opencivil.projekt.baukasten`) ------------
 
     def schicht(self, name: str, *, d: float, boden: str) -> SchichtEintrag:
         """Eine Schicht unten anfügen -- Dicke in m, der Boden als Kennung eines Materials."""
-        eintrag = SchichtEintrag(name=name, d=d, boden=boden)
-        self.schichten.append(eintrag)
-        return eintrag
+        return angehaengt(self.schichten, SchichtEintrag(name=name, d=d, boden=boden))
 
     def kombination(self, name: str, art: Kombinationsart = Kombinationsart.TRAGSICHERHEIT,
                     **lasten: float) -> Beschreibung:
@@ -357,9 +353,7 @@ class Fundamenteintrag(MitSchichten, BauteilEintrag):
         ``N``, ``M_x``, ``V_x`` ... Die Kennung ihrer Setzung vergibt das
         Rechnen (:meth:`~opencivil.projekt.projekt.Projekt.aufbauen`).
         """
-        kombination = self.KOMBINATION(name=name, art=art, **lasten)
-        self.kombinationen.append(kombination)
-        return kombination
+        return angehaengt(self.kombinationen, self.KOMBINATION(name=name, art=art, **lasten))
 
     def fallnamen(self) -> List[Fallnamen]:
         """Die Namen der Kombinationen muessen sich unterscheiden."""

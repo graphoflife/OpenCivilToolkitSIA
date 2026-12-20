@@ -623,7 +623,7 @@ class TestAussparungen(unittest.TestCase):
 class TestEingaben(unittest.TestCase):
 
     def test_neu_ohne_einwirkung(self):
-        neu = DurchstanzEintrag.neu(kennung="d1", name="S")
+        neu = DurchstanzEintrag(kennung="d1", name="S")
         self.assertEqual((neu.V_d, neu.q_d), (0.0, 0.0))
         self.assertEqual((neu.lage, neu.form), ("innen", "rechteck"))
 

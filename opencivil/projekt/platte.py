@@ -33,7 +33,7 @@ from opencivil.querschnitt.zugseite import Zugseite
 from opencivil.projekt.eintraege import (
     HAEUFIG_ANTEIL, QUASISTAENDIG_ANTEIL, Beschreibung, Gebrauchsliste, KnickEintrag,
     KombinationEintrag, Querschnittsangaben, RechenwahlEintrag, SpannungsfallEintrag,
-    VerformungEintrag, VerformungsfallEintrag, groesste_neigung, kleinste_neigung,
+    VerformungEintrag, VerformungsfallEintrag, angehaengt, groesste_neigung, kleinste_neigung,
     spannungsfallnamen,
 )
 from opencivil.projekt.fallnamen import Fallnamen
@@ -464,19 +464,16 @@ class QuerschnittEintrag(Querschnittsangaben):
     def einwirkung(self, name: str, *, M_Ed: float = 0.0, N_Ed: float = 0.0,
                    V_Ed: float = 0.0) -> KombinationEintrag:
         """Eine Tragsicherheitseinwirkung -- kNm, kN und kN/m, Zug positiv."""
-        eintrag = KombinationEintrag(name=name, M_Ed=M_Ed, N_Ed=N_Ed, V_Ed=V_Ed)
-        self.kombinationen.append(eintrag)
-        return eintrag
+        return angehaengt(self.kombinationen, KombinationEintrag(name=name, M_Ed=M_Ed, N_Ed=N_Ed,
+                                                                 V_Ed=V_Ed))
 
     def knickfall(self, name: str, *, N_Ed: float, M_Ed_1: float = 0.0,
                   laenge: float = 3.0,
                   knicklaenge: Optional[float] = None) -> KnickEintrag:
         """Ein Knicknachweis -- N_Ed in kN (Druck negativ), Laengen in m."""
-        eintrag = KnickEintrag(
+        return angehaengt(self.knickfaelle, KnickEintrag(
             name=name, N_Ed=N_Ed, M_Ed_1=M_Ed_1, laenge=laenge,
-            knicklaenge=laenge if knicklaenge is None else knicklaenge)
-        self.knickfaelle.append(eintrag)
-        return eintrag
+            knicklaenge=laenge if knicklaenge is None else knicklaenge))
 
     def verformungsfall(self, name: str, *, w: float, laenge: float,
                         zugseite: Zugseite = Zugseite.UNTEN) -> VerformungsfallEintrag:
@@ -491,11 +488,9 @@ class QuerschnittEintrag(Querschnittsangaben):
         ein Feld, eine Art oder ein Betongesetz, das es nicht gibt, meldet
         sich hier.
         """
-        eintrag = SpannungsfallEintrag.aus_dict(
+        return angehaengt(self.spannungsfaelle, SpannungsfallEintrag.aus_dict(
             {"name": name, "art": art, **felder}, T("Platte '{self.name}', spannungsfaelle",
-                                                    self=self))
-        self.spannungsfaelle.append(eintrag)
-        return eintrag
+                                                    self=self)))
 
 
     @classmethod

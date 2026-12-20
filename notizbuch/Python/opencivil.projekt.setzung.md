@@ -1,5 +1,5 @@
 ---
-erzeugt: 719c5365c6dd
+erzeugt: a3c121e42226
 art: modul
 tags: [modul]
 ---
@@ -76,15 +76,6 @@ Ein Flachfundament auf geschichtetem Baugrund, mit seinen Pressungen.
 - `beschreibung: str = ''` – Freier Text – geht in keine Rechnung ein.
 - `schichten: List[SchichtEintrag] = field(default_factory=list)` – Von der Sohle an nach unten; darunter gilt der Baugrund als unzusammendrückbar.
 
-#### SetzungEintrag.neu
-
-```python
-@classmethod
-def neu(cls, kennung: str='', name: str='', *, sprache: str='de') -> 'SetzungEintrag'
-```
-
-Eine frische Berechnung, wie die Oberflaeche sie anlegt: mit einer Schicht.
-
 #### SetzungEintrag.schicht
 
 ```python
@@ -104,7 +95,6 @@ Eine Schicht unten anfügen – Dicke in m, der Boden als Kennung eines Material
 - [[opencivil.projekt.eintraege]]
 - [[opencivil.projekt.felder]]
 - [[opencivil.projekt.materialfelder]]
-- [[opencivil.projekt.namen]]
 
 ## Gebraucht von
 

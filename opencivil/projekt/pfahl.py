@@ -43,7 +43,7 @@ from __future__ import annotations
 
 import math
 from dataclasses import dataclass, field
-from typing import Any, Iterator, List
+from typing import Iterator, List
 
 from opencivil.core.einheiten import KN, KNM, KPA, M, MM
 from opencivil.core.sprache import T
@@ -53,10 +53,9 @@ from opencivil.pfahl.pfahl import (
     Tragglied, Umrechnung, quer_belastet,
 )
 from opencivil.projekt.boden import Bodenwahl, MitSchichten
-from opencivil.projekt.eintraege import BauteilEintrag, Beschreibung
+from opencivil.projekt.eintraege import BauteilEintrag, Beschreibung, angehaengt
 from opencivil.projekt.fallnamen import Fallnamen
 from opencivil.projekt.felder import bereich
-from opencivil.projekt.lesen import lesen
 from opencivil.projekt.materialfelder import materialfeld, wenn
 from opencivil.projekt.meldung import ProjektFehler
 from opencivil.projekt.namen import erster_name
@@ -201,23 +200,11 @@ class PfahlEintrag(MitSchichten, BauteilEintrag):
     def bohrpfahl(self) -> bool:
         return self.art is Pfahlart.BOHRPFAHL
 
-    def schicht(self, name: str, **felder: Any) -> PfahlschichtEintrag:
-        """
-        Eine Schicht unten anfügen -- den Boden als Kennung eines Materials,
-        ``boden="bo1"``, die Dicke in m, Spannungen in kPa; ``verhalten`` und
-        ``mantel`` als Wort, wie in der Datei: ``verhalten="undrainiert"``.
-        """
-        eintrag = lesen(PfahlschichtEintrag, {"name": name, **felder}, T("Schicht '{name}'",
-                                                                         name=name))
-        self.schichten.append(eintrag)
-        return eintrag
-
     def kombination(self, name: str, *, N_Ed: float, H_Ed: float = 0.0,
                     M_Ed: float = 0.0) -> PfahlkombinationEintrag:
         """Eine Kombination anfügen -- N_Ed und H_Ed in kN, Druck positiv, M_Ed in kNm."""
-        eintrag = PfahlkombinationEintrag(name=name, N_Ed=N_Ed, H_Ed=H_Ed, M_Ed=M_Ed)
-        self.kombinationen.append(eintrag)
-        return eintrag
+        return angehaengt(self.kombinationen, PfahlkombinationEintrag(name=name, N_Ed=N_Ed,
+                                                                      H_Ed=H_Ed, M_Ed=M_Ed))
 
     @property
     def boden_unter_dem_fuss(self) -> bool:

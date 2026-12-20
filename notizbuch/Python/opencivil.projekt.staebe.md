@@ -1,5 +1,5 @@
 ---
-erzeugt: 8bb27e593f17
+erzeugt: 2137b8af0e77
 art: modul
 tags: [modul]
 ---
@@ -397,14 +397,6 @@ def _neuer_knoten(self, kennung: str, *lage: Any) -> Any
 ```
 
 Ein neuer Knoten an `lage`, in den Zahlen, mit denen gerechnet wird.
-
-#### MitStabnetz.teilart
-
-```python
-def teilart(self, liste: str) -> Teilart
-```
-
-Die Art der Teile der Liste `liste`.
 
 #### MitStabnetz.teile_der
 

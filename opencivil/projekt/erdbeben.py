@@ -31,7 +31,7 @@ from opencivil.core.einheiten import KN, M, S
 from opencivil.core.sprache import T
 from opencivil.erdbeben.ersatzkraft import JE_GESCHOSS, VORGABEN, Schwingzeit
 from opencivil.erdbeben.standort import Baugrundklasse, Bauwerksklasse, Erdbebenzone, Standort
-from opencivil.projekt.eintraege import BauteilEintrag, Beschreibung
+from opencivil.projekt.eintraege import BauteilEintrag, Beschreibung, angehaengt
 from opencivil.projekt.felder import bereich
 from opencivil.projekt.namen import erster_name
 
@@ -138,7 +138,5 @@ class ErdbebenEintrag(Standortwerte, BauteilEintrag):
         Ein Geschoss oben anfuegen -- h in m, Lasten in kN, ``kern`` die
         Kennung einer Querschnittsanalyse.
         """
-        eintrag = GeschossEintrag(name=name, h=h, G_k=G_k, Q_k=Q_k, psi_2=psi_2, kern=kern,
-                                  eta_EI=eta_EI)
-        self.geschosse.append(eintrag)
-        return eintrag
+        return angehaengt(self.geschosse, GeschossEintrag(name=name, h=h, G_k=G_k, Q_k=Q_k,
+                                                          psi_2=psi_2, kern=kern, eta_EI=eta_EI))

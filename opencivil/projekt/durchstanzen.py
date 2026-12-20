@@ -172,11 +172,6 @@ class DurchstanzEintrag(ZeichnungInDerEbene, BauteilEintrag):
     aussparungen: List[AussparungEintrag] = field(default_factory=list)
     plattenbereiche: List[PlattenbereichEintrag] = field(default_factory=list)
 
-    @classmethod
-    def neu(cls, kennung: str = "", name: str = "", *, sprache: str = "de") -> "DurchstanzEintrag":
-        """Eine frische Stelle, wie die Oberflaeche sie anlegt -- die Materialien setzt sie."""
-        return cls(kennung=kennung, name=name)
-
     def regeln(self, wo: str) -> Iterator[ProjektFehler]:
         """
         Die Platte und jeder Bereich sind dicker, als Überdeckung und Stäbe

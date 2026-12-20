@@ -52,7 +52,7 @@ from opencivil.decke.fem.rechnung import BILDGROESSEN
 from opencivil.decke.geometrie import Punkt
 from opencivil.decke.schnitt import BALKENGROESSEN
 from opencivil.decke.modell import BANDBREITE, NETZWEITE, VERTEILBREITE, Aufteilung, Verfahren
-from opencivil.projekt.eintraege import BauteilEintrag, Beschreibung
+from opencivil.projekt.eintraege import BauteilEintrag, Beschreibung, angehaengt
 from opencivil.projekt.faelle import LastfallEintrag, LastkombinationEintrag, MitFaellen, kennung_von
 from opencivil.projekt.felder import bereich, einer_von
 from opencivil.projekt.lesen import lesen
@@ -401,11 +401,9 @@ class DeckeEintrag(ZeichnungInDerEbene, MitFaellen, BauteilEintrag):
         ``schnitt`` einer der Schnitte oder Träger (Eintrag oder
         Kennung), ohne ihn die ganze Platte.
         """
-        eintrag = lesen(DeckendiagrammEintrag,
-                        {"fall": kennung_von(fall), "groesse": groesse, "schnitt": kennung_von(schnitt)},
-                        f"Decke '{self.name}', diagramme", DeckendiagrammEintrag())
-        self.diagramme.append(eintrag)
-        return eintrag
+        return angehaengt(self.diagramme, lesen(DeckendiagrammEintrag, {
+            "fall": kennung_von(fall), "groesse": groesse, "schnitt": kennung_von(schnitt)},
+            f"Decke '{self.name}', diagramme", DeckendiagrammEintrag()))
 
     # -- Die frische Anlage -------------------------------------------------------
 
