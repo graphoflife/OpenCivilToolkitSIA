@@ -44,14 +44,13 @@
 
 import { api } from './api.js';
 import { karte, tabelle } from './bausteine.js';
-import { nachBild, pfad, zahlText } from './cad_ansicht.js';
-import { mitTitel } from './cad_app.js';
+import { nachBild, pfad, text, zahlText } from './cad_ansicht.js';
 import {
   abstand, einheit, entlang, innen, minus,
 } from './cad_modell.js';
 import { grundrissBild } from './dk_grundriss.js';
 import { schnittbild } from './dk_schnitt.js';
-import { el, leerzustand, svgEl, wegDurch } from './dom.js';
+import { el, leerzustand, mitTitel, svgEl, wegDurch } from './dom.js';
 import { antwortZu } from './fallantwort.js';
 import { fallname, ohneFall } from './lastfaelle.js';
 import { t } from './sprache.js';
@@ -63,12 +62,6 @@ const STELLEN = 1;
 const AUSSCHLAG = 28;
 /** Platz um die Decke, in Bildpunkten: für Zahlen am Rand -- beim Bild der Lager für die Verläufe und Namen. */
 const RAND = { feld: 34, lager: AUSSCHLAG + 34 };
-
-function text([x, y], inhalt, klasse, anker = 'start') {
-  const marke = svgEl('text', { x: x.toFixed(1), y: y.toFixed(1), class: klasse, 'text-anchor': anker });
-  marke.textContent = inhalt;
-  return marke;
-}
 
 /** Steht ein Wert als «0» da, wird er nicht angeschrieben. */
 const nennbar = (wert) => zahlText(Math.abs(wert), STELLEN) !== '0';
@@ -158,7 +151,7 @@ function extremwerte(v, ergebnis, groesse, einheit) {
     const links = x > v.breite - 90;
     heraus.push(
       svgEl('circle', { cx: x.toFixed(1), cy: y.toFixed(1), r: 3.5, class: `dk-extrem ${klasse}` }),
-      text([x + (links ? -7 : 7), y - 7], `${zahlText(wert, STELLEN)} ${einheit}`, 'dk-extremtext',
+      text(x + (links ? -7 : 7), y - 7, `${zahlText(wert, STELLEN)} ${einheit}`, 'dk-extremtext',
         links ? 'end' : 'start'),
     );
   }
@@ -301,15 +294,13 @@ function linienlager(v, decke, ergebnis) {
       return l.eingespannt ? t('{von} bis {bis} m: r = {r} kN/m, m = {m} kNm/m', werte)
         : t('{von} bis {bis} m: r = {r} kN/m', werte);
     });
-    heraus.push(mitTitel(svgEl('path', {
-      d: `${wegDurch(punkte)} Z`,
-      class: 'dk-lagerverlauf',
-    }), [t('Linienlager {name}', { name: l.name }), ...titel]));
+    heraus.push(mitTitel(svgEl('path', { d: `${wegDurch(punkte)} Z`, class: 'dk-lagerverlauf' }),
+      [t('Linienlager {name}', { name: l.name }), ...titel]));
     // Hinter dem Verlauf, in der Mitte des Lagers: so weit draussen, wie er höchstens absteht.
     const [x, y] = am(L / 2, 0);
     const weg = AUSSCHLAG + 10;
     const anker = Math.abs(nb[0]) < 0.3 ? 'middle' : (nb[0] > 0 ? 'start' : 'end');
-    heraus.push(text([x + weg * nb[0], y + weg * nb[1] + 4], l.name, 'dk-lagertext', anker));
+    heraus.push(text(x + weg * nb[0], y + weg * nb[1] + 4, l.name, 'dk-lagertext', anker));
   }
   return heraus;
 }

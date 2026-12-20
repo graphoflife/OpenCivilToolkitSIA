@@ -20,12 +20,17 @@
  */
 
 import { api } from './api.js';
-import { hakenSchalter } from './bausteine.js';
-import { namensfeld } from './maske.js';
-import { el, melden } from './dom.js';
+import {
+  feld, hakenSchalter, karte, materialFehlt, materialliste, materialwahl, verhaltenSchalter,
+} from './bausteine.js';
+import { standOhne, zeilenstand } from './kapitel.js';
+import {
+  eingabezeilen, namensfeld, vorgabefelder, vorgabetitel,
+} from './maske.js';
+import { el, melden, zahlfeld } from './dom.js';
 import { span } from './mathe.js';
 import { t } from './sprache.js';
-import { kernTat, naechsterName } from './zustand.js';
+import { eintragAendern, feldangabe, kernTat, naechsterName } from './zustand.js';
 
 /**
  * Eine Zeile. `fall` ist der Eintrag, `aendern(veraenderer)` ändert ihn im
@@ -138,4 +143,101 @@ export function anfuegenKnopf(text, tun, { titel = null } = {}) {
 export function schichtKnopf(eintrag) {
   return anfuegenKnopf(t('Schicht'), () => kernTat((p) => api.schichtAnlegen(p, eintrag.kennung))
     .catch((fehler) => melden(t('Nicht angelegt: {meldung}', { meldung: fehler.message }), true)));
+}
+
+/** Wie `aendern` eines Eintrags, aber für seine Schicht `i`. */
+const schichtAenderer = (eintrag, i) => (veraenderer) => eintragAendern(eintrag.kennung,
+  (x) => veraenderer(x.schichten[i]));
+
+/** Die Schicht `i` löschen. */
+const schichtWeg = (eintrag, i) => () => eintragAendern(eintrag.kennung, (x) => { x.schichten.splice(i, 1); });
+
+/** Der Stand einer Kachel der Schichten -- grau «kein Boden», solange einer Schicht ihr Boden fehlt. */
+const schichtenstand = (klasse) => (e) => standOhne(
+  zeilenstand(e.schichten, (n) => t('{n} {n:Schicht|Schichten}', { n }), t('keine Schicht')),
+  e.schichten.map((x) => materialFehlt(klasse, x, 'boden')).find(Boolean) || '',
+);
+
+/**
+ * Die Kachel der Schichten in Zeilen -- Setzung, Fundament: je Schicht ihre
+ * Nummer, die Felder der Vorgaben, im Kopf je Spalte sein Zeichen und die
+ * Einheit des Kerns («d [m]»), zuletzt der Boden. Was je App anders heisst:
+ * `titel`, `leer` ohne Schicht, `nummer(n)` als Titel der Nummer und
+ * `boden` als Titel der Wahl des Bodens.
+ */
+export function schichtzeilen({ titel, hilfe, leer, nummer, boden }) {
+  const zeile = (e, i) => {
+    const schicht = e.schichten[i];
+    const aendern = schichtAenderer(e, i);
+    return fallzeile({
+      fall: schicht, aendern, nameTitel: t('Bezeichnung der Schicht'),
+      vorn: el('span.schicht-nummer', { text: String(i + 1), title: nummer(i + 1) }),
+      zahlen: [...vorgabefelder('schicht', schicht).map((f) => zahlfeld({
+        wert: schicht[f.feld], schritt: f.schritt, angabe: feldangabe('schicht', f.feld),
+        titel: vorgabetitel(f), beiAenderung: (v) => aendern((x) => { x[f.feld] = v; }),
+      })), materialliste({
+        angabe: feldangabe('schicht', 'boden'), gewaehlt: schicht.boden, titel: boden,
+        setzen: (w) => aendern((x) => { x.boden = w; }),
+      })],
+      entfernenTitel: t('Schicht entfernen'),
+      entfernen: schichtWeg(e, i),
+    });
+  };
+  return {
+    schluessel: 'schichten',
+    name: t('Schichten'), titel,
+    hilfe,
+    inhalt: (e) => [el('div.unterkapitel', {}, [
+      e.schichten.length
+        ? fallkopf([...vorgabefelder('schicht', e.schichten[0])
+          .map((f) => [f.zeichen, feldangabe('schicht', f.feld).einheit]), t('Boden')])
+        : el('div.leer', { text: leer }),
+      ...e.schichten.map((_, i) => zeile(e, i)),
+      schichtKnopf(e),
+    ])],
+    stand: schichtenstand('schicht'),
+  };
+}
+
+/**
+ * Die Kachel der Schichten als Karten -- Pfahl, Erddruck: je Schicht ihre
+ * Bezeichnung und die Zahlen der Klasse `klasse`, die ihre Stellungen lesen
+ * (`eingabezeilen`), nach der Gruppe «Schicht» ihr Boden (Titel `boden`)
+ * und wie er trägt; `dazu(schicht, aendern)` gibt, was in weitere Gruppen
+ * kommt. Über den Karten, was `oben(eintrag)` gibt.
+ */
+export function schichtkarten({ klasse, hilfe, boden, oben, dazu = () => ({}) }) {
+  const schichtkarte = (e, i) => {
+    const s = e.schichten[i];
+    const aendern = schichtAenderer(e, i);
+    const weg = el('button.weg', { text: '×', title: t('Schicht entfernen'), on: { click: schichtWeg(e, i) } });
+    const wahl = materialwahl(klasse, s, 'boden', {
+      text: t('Boden'), titel: boden, setzen: (w) => aendern((x) => { x.boden = w; }),
+    });
+    return karte(t('Schicht {nr}', { nr: i + 1 }), [
+      feld(t('Bezeichnung'), namensfeld({
+        wert: s.name, setzen: (name) => aendern((x) => { x.name = name; }),
+      })),
+      ...eingabezeilen(klasse, s, aendern, {
+        dazu: {
+          Schicht: {
+            nach: [wahl.zeile, feld(t('Verhalten'), verhaltenSchalter(s.verhalten,
+              (w) => aendern((x) => { x.verhalten = w; })), '')],
+          },
+          ...dazu(s, aendern),
+        },
+      }),
+    ], { zusatz: weg });
+  };
+  return {
+    schluessel: 'schichten',
+    name: t('Schichten'), titel: t('Schichten'),
+    hilfe,
+    inhalt: (e) => [
+      ...oben(e),
+      ...e.schichten.map((_, i) => schichtkarte(e, i)),
+      el('div.unterkapitel', {}, [schichtKnopf(e)]),
+    ].filter(Boolean),
+    stand: schichtenstand(klasse),
+  };
 }

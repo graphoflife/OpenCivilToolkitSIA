@@ -12,7 +12,7 @@
  * Es wird nichts nachgerechnet: sämtliche Koordinaten kommen aus der Lösung.
  */
 
-import { achsenkreuz, legende, NR, strich } from './achsen.js';
+import { achsenkreuz, bereichMitLuft, legende, NR, strich } from './achsen.js';
 import { hakenSchalter } from './bausteine.js';
 import { el, stilfarbe, svgEl } from './dom.js';
 import { t } from './sprache.js';
@@ -76,12 +76,7 @@ export function kurveZeichnen(gesetz, { zeigeZweite = true, beiUmschalten } = {}
   const eps = [...punkte, ...zweite].map((p) => p.eps);
   const sig = [...punkte, ...zweite].map((p) => p.sigma);
   // Der Nullpunkt gehört immer ins Bild, sonst hängt die Kurve im Nichts.
-  const spanne = (werte, luft = 0.08) => {
-    const min = Math.min(0, ...werte);
-    const max = Math.max(0, ...werte);
-    const d = (max - min) || 1;
-    return [min - d * luft, max + d * luft];
-  };
+  const spanne = (werte) => bereichMitLuft([0, ...werte]);
 
   const { svg, daten, x, y } = achsenkreuz({
     breite: 560, hoehe: 360, rand: { oben: 18, rechts: 22, unten: 40, links: 68 },
@@ -120,12 +115,11 @@ export function kurveZeichnen(gesetz, { zeigeZweite = true, beiUmschalten } = {}
       cx: x(marke.eps), cy: y(marke.sigma), r: 3.2,
       fill: stilfarbe('flaeche'), stroke: stilfarbe('blau'), 'stroke-width': 1.6,
     }));
-    const schrift = svgEl('text', {
+    daten.append(svgEl('text', {
       x: x(marke.eps), y: y(marke.sigma) + (marke.sigma < 0 ? 15 : -8),
       'text-anchor': 'middle', 'font-size': 10.5, fill: stilfarbe('blau-tief'), 'font-weight': 600,
-    });
-    schrift.textContent = marke.text;
-    daten.append(schrift);
+      text: marke.text,
+    }));
   }
 
   if (!gesetz.zweite) return el('div.diagramm-huelle', {}, [svg]);

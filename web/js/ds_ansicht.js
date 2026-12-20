@@ -21,7 +21,7 @@
 
 import { karte } from './bausteine.js';
 import { el, svgEl } from './dom.js';
-import { BREITE, gruppe, legende, linie, mass, text, zahl } from './gb_skizze.js';
+import { BREITE, bildflaeche, gruppe, kasten, legende, linie, mass, text, zahl } from './gb_skizze.js';
 import { t } from './sprache.js';
 
 /** Platz neben der Platte, in px: links, rechts für die Masse der Höhe. */
@@ -41,13 +41,6 @@ const ganz = (x) => zahl(x, 0);
 
 /** «x y» auf eine Stelle. */
 const p = (x, y) => `${x.toFixed(1)} ${y.toFixed(1)}`;
-
-function rechteck(x0, y0, x1, y1, klasse) {
-  return svgEl('rect', {
-    x: Math.min(x0, x1).toFixed(1), y: Math.min(y0, y1).toFixed(1),
-    width: Math.abs(x1 - x0).toFixed(1), height: Math.abs(y1 - y0).toFixed(1), class: klasse,
-  });
-}
 
 /** Eine Bruchlinie von `[x0, y0]` nach `[x1, y1]`, in der Mitte geknickt: dort geht das Bauteil weiter. */
 function bruch([x0, y0], [x1, y1]) {
@@ -101,7 +94,7 @@ function platte(a, b, von, bis, klasse) {
   const grenze = a.stufe ? Math.min(Math.max(a.stufe.x, von), bis) : bis;
   return [[von, grenze], [grenze, bis]].filter(([x0, x1]) => x1 > x0).map(([x0, x1]) => {
     const [druck, zug] = seiten(a, (x0 + x1) / 2);
-    return rechteck(X(x0), Z(druck), X(x1), Z(zug), klasse);
+    return kasten([X(x0), Z(druck)], [X(x1), Z(zug)], klasse);
   });
 }
 
@@ -125,7 +118,7 @@ function beton(a, b) {
   const [druck, zug] = seiten(a, b.rechts);
   const teile = [
     ...platte(a, b, b.links, b.rechts, 'ds-beton'),
-    rechteck(x0, Z(0), rand, fuss, 'ds-beton'),
+    kasten([x0, Z(0)], [rand, fuss], 'ds-beton'),
     kante(a, b, b.links, 1),
     kante(a, b, a.stuetze.rand, 0),
     linie([[rand, Z(0)], [rand, fuss]], 'ds-kante'),
@@ -139,7 +132,7 @@ function beton(a, b) {
     teile.push(text((x0 + rand) / 2, Z(0) + aussen * STUMPF * 0.55 + 4, [t('Stütze')],
       { anker: 'middle', klasse: 'gb-zart' }));
   }
-  if (a.pilz) teile.push(rechteck(x0, Z(0), X(0), Z(a.pilz.hoehe), 'ds-pilz'));
+  if (a.pilz) teile.push(kasten([x0, Z(0)], [X(0), Z(a.pilz.hoehe)], 'ds-pilz'));
   if (a.stufe) {
     teile.push(text((X(a.stufe.x) + x1) / 2, Z((druck + zug) / 2) + 4, [`h = ${ganz(a.stufe.h)}`],
       { anker: 'middle', klasse: 'gb-zart' }));
@@ -186,8 +179,8 @@ function kopfanker(x, fuss, kopf, dicke) {
   const [breite, stark] = [3 * dicke, Math.max(0.6 * dicke, 2)];
   return [
     svgEl('path', { d: `M${p(x, fuss)} L${p(x, kopf)}`, class: 'ds-element', 'stroke-width': dicke.toFixed(1) }),
-    rechteck(x - breite / 2, fuss, x + breite / 2, fuss - s * stark, 'ds-kopf'),
-    rechteck(x - breite / 2, kopf, x + breite / 2, kopf + s * stark, 'ds-kopf'),
+    kasten([x - breite / 2, fuss], [x + breite / 2, fuss - s * stark], 'ds-kopf'),
+    kasten([x - breite / 2, kopf], [x + breite / 2, kopf + s * stark], 'ds-kopf'),
   ];
 }
 
@@ -266,10 +259,7 @@ function hoehenmasse(a, b) {
 export function ansichtKarte(a) {
   if (!a) return null;
   const b = abbildung(a);
-  const svg = svgEl('svg', {
-    viewBox: `0 0 ${BREITE} ${b.hoehe.toFixed(0)}`, class: 'gb-bild', role: 'img',
-    'aria-label': t('Durchstanzbewehrung in der Ansicht'),
-  });
+  const [svg] = bildflaeche(b.hoehe.toFixed(0), t('Durchstanzbewehrung in der Ansicht'));
   svg.append(
     ...beton(a, b),
     ...platte(a, b, a.zaehlt[0], a.zaehlt[1], 'ds-zone'),

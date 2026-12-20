@@ -34,8 +34,7 @@ function masslinie(g, m, nach) {
     class: 'cad-mass',
   }));
   const [mx, my] = [(p[0] + q[0]) / 2, (p[1] + q[1]) / 2];
-  const t = svgEl('text', { class: 'cad-masstext', 'text-anchor': 'middle' });
-  t.textContent = m.text;
+  const t = svgEl('text', { class: 'cad-masstext', 'text-anchor': 'middle', text: m.text });
   if (dx) {
     const x = mx + (dx < 0 ? -4 : 11);
     t.setAttribute('x', x);

@@ -23,7 +23,7 @@ import {
   karte, meldungshinweise, wahlBlock, wahlSchalter,
 } from './bausteine.js';
 import { bodenFelder, bodenText, zahlzeile } from './bo_zeichnung.js';
-import { zahlText } from './cad_ansicht.js';
+import { legendeneintrag as probe, zahlText } from './cad_ansicht.js';
 import { el, svgEl } from './dom.js';
 import {
   BREITE, bogen, gruppe, legende, linie, mass, text, textzeile, wasserzeichen,
@@ -143,11 +143,6 @@ export function hangText(kern) {
 
 /** Was die Linien der Skizze heissen und der Boden des Hangs, dazu der Satz des Kerns. */
 function hangLegende(hang, kern) {
-  const probe = (inhalt, wort) => {
-    const svg = svgEl('svg', { viewBox: '0 0 26 14', width: 26, height: 14, 'aria-hidden': 'true' });
-    svg.append(inhalt);
-    return el('span.dk-legende-eintrag', {}, [svg, wort]);
-  };
   const gleit = svgEl('g', { class: `bo-kreis ${urteil(kern)}` });
   gleit.append(svgEl('path', { d: 'M1 4L25 11', class: 'bo-gleitflaeche' }));
   return el('div', {}, [

@@ -37,12 +37,9 @@
  * eine Beschriftung steht, wie gross eine Stütze im Bild ist.
  */
 
-import {
-  ansichtNeu, einpassen, nachBild, pfad, umrissVon, zahlText,
-} from './cad_ansicht.js';
-import { mitTitel } from './cad_app.js';
+import { festesBild, nachBild, pfad, umrissVon, zahlText } from './cad_ansicht.js';
 import { abstand, einheit, flaecheVon, innen, minus } from './cad_modell.js';
-import { el, svgEl, wegDurch } from './dom.js';
+import { el, mitTitel, svgEl, wegDurch } from './dom.js';
 import { t } from './sprache.js';
 
 /** So klein wird eine Stütze im Bild höchstens, in px -- sonst verschwände sie beim Herauszoomen. */
@@ -82,11 +79,8 @@ export function anteilText(anteil) {
   return `${zahlText(anteil, 0)} / ${zahlText(100 - anteil, 0)} %`;
 }
 
-function text(p, inhalt, klasse) {
-  const marke = svgEl('text', { x: p[0].toFixed(1), y: p[1].toFixed(1), class: klasse });
-  marke.textContent = inhalt;
-  return marke;
-}
+const text = (p, inhalt, klasse) => svgEl('text',
+  { x: p[0].toFixed(1), y: p[1].toFixed(1), class: klasse, text: inhalt });
 
 /** Der Schwerpunkt eines Vielecks -- ohne Fläche der Mittelwert seiner Ecken. */
 function schwerpunkt(punkte) {
@@ -394,15 +388,7 @@ const BILD = { breite: 720, hoehe: [260, 560], rand: 24 };
  */
 export function grundrissBild(decke, daten, was, { unter = null, oben = null, rand = BILD.rand } = {}) {
   const umriss = umrissVon(decke.knoten.map((k) => [k.x, k.y]), [[0, 0], [10, 8]]);
-  const [[x0, y0], [x1, y1]] = umriss;
-  const breit = Math.max(x1 - x0, 1);
-  const hoch = Math.max(y1 - y0, 1);
-  const hoehe = Math.min(BILD.hoehe[1], Math.max(BILD.hoehe[0],
-    (hoch / breit) * (BILD.breite - 2 * rand) + 2 * rand));
-  const v = ansichtNeu([1e-3, 1e5]);
-  Object.assign(v, { breite: BILD.breite, hoehe });
-  einpassen(v, umriss, { rand });
-  const svg = svgEl('svg', { viewBox: `0 0 ${BILD.breite} ${hoehe.toFixed(0)}`, class: 'gb-bild dk-bild' });
+  const { v, svg } = festesBild(umriss, BILD, 'dk-bild', rand);
   svg.append(grundriss(v, decke, daten, { was, unter: unter ? unter(v) : null }), ...(oben ? oben(v) : []));
   return svg;
 }

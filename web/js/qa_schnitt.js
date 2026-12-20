@@ -24,9 +24,8 @@
 
 import { mitVar, wahlSchalter } from './bausteine.js';
 import { nachBild, pfad, zahlText } from './cad_ansicht.js';
-import { mitTitel } from './cad_app.js';
 import { schalterzeile } from './cad_palette.js';
-import { el, svgEl } from './dom.js';
+import { el, mitTitel, svgEl } from './dom.js';
 import { t } from './sprache.js';
 
 /** Die Art der Elemente, wie qa_elemente.js sie beschreibt -- eine Linie wie die Hilfslinie. */
@@ -100,9 +99,8 @@ function breitentext(a, p, q, seite, breite) {
     x: (x + d[0] * weit).toFixed(1), y: (y + d[1] * weit + (d[1] > 0.35 ? 10 : 4)).toFixed(1),
     'text-anchor': anker, class: 'cad-beschriftung cad-schnitttext',
   });
-  const index = svgEl('tspan', { 'baseline-shift': 'sub', 'font-size': '8px' });
-  index.textContent = 'i';
-  beschriftung.append('b', index, ` = ${zahlText(breite, 0)} mm`);
+  beschriftung.append('b', svgEl('tspan', { 'baseline-shift': 'sub', 'font-size': '8px', text: 'i' }),
+    ` = ${zahlText(breite, 0)} mm`);
   return beschriftung;
 }
 

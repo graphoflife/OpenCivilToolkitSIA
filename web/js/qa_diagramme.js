@@ -34,15 +34,14 @@
  */
 
 import {
-  achsenkreuz, achsentitel, bemessungspunkt, flaeche, legende, masszahl, NR, punkt, standwort, strich,
+  achsenkreuz, achsentitel, bemessungspunkt, bereichMitLuft, flaeche, legende, masszahl, NR, punkt, standwort, strich,
   urteilsfarbe, urteilslegende,
 } from './achsen.js';
 import { api } from './api.js';
 import { karte, wahlSchalter } from './bausteine.js';
 import { einpassung, nachBild, umrissVon, zahlText } from './cad_ansicht.js';
-import { mitTitel } from './cad_app.js';
 import {
-  el, leerzustand, stilfarbe, svgEl, wegDurch, zahlfeld,
+  el, leerzustand, mitTitel, stilfarbe, svgEl, wegDurch, zahlfeld,
 } from './dom.js';
 import { band } from './qa_elemente.js';
 import { t } from './sprache.js';
@@ -146,11 +145,9 @@ function pfad(bild, punkte, zu = true) {
 }
 
 function text(x, y, inhalt, attribute = {}) {
-  const knoten = svgEl('text', {
-    x: x.toFixed(1), y: y.toFixed(1), 'font-size': 11, fill: stilfarbe('schrift-matt'), ...attribute,
+  return svgEl('text', {
+    x: x.toFixed(1), y: y.toFixed(1), 'font-size': 11, fill: stilfarbe('schrift-matt'), ...attribute, text: inhalt,
   });
-  knoten.textContent = inhalt;
-  return knoten;
 }
 
 /** Die Polygone, Eltern zuerst: Beton grau, Aussparungen weiss. */
@@ -342,16 +339,12 @@ function bruchbild(daten, fall) {
   for (const s of b.staebe) {
     const [x, y] = bild([s.y, s.z]);
     const gezogen = s.eps > 0;
-    const kreis = svgEl('circle', {
+    g.append(mitTitel(svgEl('circle', {
       cx: x, cy: y, r: Math.max(2.6, (m * s.d) / 2),
       fill: gezogen ? zug : stilfarbe('flaeche'), stroke: gezogen ? stilfarbe('stahl-tief') : druck,
       'stroke-width': 1.4,
-    });
-    const titel = svgEl('title');
-    titel.textContent = gezogen ? t('ε = {eps} ‰ (Zug)', { eps: s.eps.toFixed(2) })
-      : t('ε = {eps} ‰ (Druck)', { eps: s.eps.toFixed(2) });
-    kreis.append(titel);
-    g.append(kreis);
+    }), gezogen ? t('ε = {eps} ‰ (Zug)', { eps: s.eps.toFixed(2) })
+      : t('ε = {eps} ‰ (Druck)', { eps: s.eps.toFixed(2) })));
   }
   for (const s of b.spannglieder) {
     const [x, y] = bild([s.y, s.z]);
@@ -496,13 +489,6 @@ function schnittsteuerung(kennung, einachsig) {
   ]);
 }
 
-function bereich(werte, spiel = 0.08) {
-  const min = Math.min(...werte);
-  const max = Math.max(...werte);
-  const spanne = (max - min) || 1;
-  return [min - spanne * spiel, max + spanne * spiel];
-}
-
 /**
  * Das Bild: der Schnitt durch die Fläche, dazu jeder Lastfall. In dieser
  * Ebene liegt einer, wenn seine feste Grösse den Wert hat -- dann kräftig,
@@ -534,8 +520,8 @@ function interaktionsbild(kennung, i, faelle, x, y, einachsig) {
   };
   const alleX = [...punkte.map((q) => q[0]), ...faelle.map((f) => wert(f, x))];
   const alleY = [...punkte.map((q) => q[1]), ...faelle.map((f) => wert(f, y))];
-  let rx = bereich(alleX);
-  let ry = bereich(alleY);
+  let rx = bereichMitLuft(alleX);
+  let ry = bereichMitLuft(alleY);
   let breite = BREITE;
   if (x !== 'N' && y !== 'N') {
     const r = Math.max(...alleX.map(Math.abs), ...alleY.map(Math.abs)) * 1.12 || 1;

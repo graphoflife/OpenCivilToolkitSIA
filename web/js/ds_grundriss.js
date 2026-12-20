@@ -107,11 +107,9 @@ export function bereichTeile(b, bild) {
   const punkte = b.punkte.map(bild);
   const x = Math.min(...punkte.map((p) => p[0]));
   const y = Math.min(...punkte.map((p) => p[1]));
-  const schrift = svgEl('text', {
-    x: (x + 5).toFixed(1), y: (y + 13).toFixed(1), class: 'ds-bereich-text',
-  });
-  schrift.textContent = `${b.name} · h = ${b.h} mm`;
-  return [svgEl('path', { d: `${wegDurch(punkte)} Z`, class: 'ds-bereich' }), schrift];
+  return [svgEl('path', { d: `${wegDurch(punkte)} Z`, class: 'ds-bereich' }), svgEl('text', {
+    x: (x + 5).toFixed(1), y: (y + 13).toFixed(1), class: 'ds-bereich-text', text: `${b.name} · h = ${b.h} mm`,
+  })];
 }
 
 /** Der Stahlpilz: seine Stege, seine gestützte Fläche und der Schnitt um sie. */

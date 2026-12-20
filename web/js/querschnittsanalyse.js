@@ -27,15 +27,11 @@
  * Lastfällen zeigt es.
  */
 
-import {
-  beschreibung, erklaerung, feld, hakenSchalter, panel, wahlBlock, wahlSchalter,
-} from './bausteine.js';
-import { bezeichnung, spaltentitel, vorgabefelder } from './maske.js';
+import { erklaerung, feld, hakenSchalter, wahlBlock, wahlSchalter } from './bausteine.js';
+import { kopfPanel, spaltentitel, vorgabefelder } from './maske.js';
 import { el, svgEl, zahlfeld } from './dom.js';
 import { anfuegenKnopf, fallkopf, fallzeile } from './faelle.js';
-import {
-  kapitelFenster, kapitelPanel, zeilenstand,
-} from './kapitel.js';
+import { kachelApp, zeilenstand } from './kapitel.js';
 import { span } from './mathe.js';
 import {
   analysenKapitel, mitKopf, nachweisKapitel, werkstoffzeilen,
@@ -248,18 +244,11 @@ function duebelzeile(fall, aendern) {
 // ===========================================================================
 
 function querschnittGruppe(analyse) {
-  const aendern = (veraenderer) => eintragAendern(analyse.kennung, veraenderer);
-  return panel({
+  // Die Beschreibung: freier Text, der in keine Rechnung eingeht -- wie bei der Platte.
+  return kopfPanel(analyse, {
     schluessel: 'analyse/Querschnitt', titel: t('Querschnitt'), zusatz: t('y nach rechts, z nach oben, mm'),
     breit: true,
-  }, [
-    bezeichnung(analyse, aendern),
-    zeichenbereich(analyse, uebersicht),
-    el('div.unterkapitel', {}, [
-      // Freier Text, der in keine Rechnung eingeht -- wie bei der Platte.
-      beschreibung(analyse, aendern, { stil: { marginTop: 0 } }),
-    ]),
-  ]);
+  }, { mitte: [zeichenbereich(analyse, uebersicht)], zeichnung: true, stil: { marginTop: 0 } });
 }
 
 // ===========================================================================
@@ -405,11 +394,9 @@ function vorzeichenbild(einachsig, { torsion = true } = {}) {
     viewBox: '0 0 168 120', width: 168, height: 120, class: 'vorzeichenbild',
     role: 'img', 'aria-label': t('Vorzeichen: {teile}', { teile: teile.join(', ') }),
   });
-  const text = (x, y, inhalt, klasse = '', anker = 'middle') => {
-    const knoten = svgEl('text', { x, y, 'text-anchor': anker, class: klasse });
-    knoten.textContent = inhalt;
-    return knoten;
-  };
+  const text = (x, y, inhalt, klasse = '', anker = 'middle') => svgEl('text', {
+    x, y, 'text-anchor': anker, class: klasse, text: inhalt,
+  });
   const pfeil = (x1, y1, x2, y2, klasse) => {
     const g = svgEl('g', { class: klasse });
     const winkel = Math.atan2(y2 - y1, x2 - x1);
@@ -748,16 +735,6 @@ function kapitel(analyse) {
   ];
 }
 
-/** Die mittlere Tafel für eine Querschnittsanalyse: oben der Querschnitt, darunter die Knöpfe. */
-export function analyseEditor(analyse) {
-  return [
-    querschnittGruppe(analyse),
-    kapitelPanel(analyse, kapitel(analyse),
-      { schluessel: 'analyse/Kapitel', titel: t('Nachweise und Analysen') }),
-  ];
-}
-
-/** Das offene Fenster einer Querschnittsanalyse -- oder null. */
-export function analyseFenster(analyse, schluessel) {
-  return kapitelFenster(analyse, kapitel(analyse), schluessel);
-}
+/** Die mittlere Tafel für eine Querschnittsanalyse -- oben der Querschnitt, darunter die Knöpfe -- und ihr Fenster. */
+export const analyseApp = kachelApp(kapitel, 'analyse/Kapitel', (analyse) => [querschnittGruppe(analyse)],
+  t('Nachweise und Analysen'));

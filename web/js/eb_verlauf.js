@@ -25,10 +25,9 @@ import {
   extrempunkt, groessterBetrag, verlaufsfarbe, verlaufskurve,
 } from './achsen.js';
 import { karte } from './bausteine.js';
-import { mitTitel } from './cad_app.js';
-import { el, svgEl, wegDurch } from './dom.js';
+import { el, mitTitel } from './dom.js';
 import {
-  BREITE, legende, linie, schraffur, text, zahl,
+  BREITE, bildflaeche, legende, linie, schraffur, text, vieleck, zahl,
 } from './gb_skizze.js';
 import { t } from './sprache.js';
 
@@ -47,11 +46,6 @@ const REICHWEITE = 0.8;
 const LUFT = 6;
 /** Ab dieser Höhe eines Geschosses steht sein Wert im Streifen, in px. */
 const MIT_WERT = 24;
-
-/** Eine geschlossene Fläche durch `punkte` in px. */
-function flaeche(punkte, klasse) {
-  return svgEl('path', { d: `${wegDurch(punkte)} Z`, class: klasse });
-}
 
 /** Die Grenzen eines Umrisses, in mm: [x links, x rechts, y unten, y oben]. */
 function grenzen(kern) {
@@ -82,7 +76,7 @@ function kernbilder(kerne, baender, x0) {
     const [mx, my] = [x0 + KERN / 2, (oben + unten) / 2];
     const punkt = ([X, Y]) => [mx + (X - (a + b) / 2) * s, my - (Y - (c + d) / 2) * s];
     const flaechen = [...kern.polygone].sort((p, q) => p.tiefe - q.tiefe).map((p) => mitTitel(
-      flaeche(p.punkte.map(punkt), p.material ? `cad-${p.material}` : 'cad-loch'),
+      vieleck(p.punkte.map(punkt), p.material ? `cad-${p.material}` : 'cad-loch'),
       [t('{wort}: {wert}', { wort: kern.name, wert: p.stoff || t('Aussparung') })],
     ));
     const nummern = i === 0 ? kern.teile.map((teil) => {
@@ -144,10 +138,8 @@ export function verlaufKarte(h, d, a) {
   const spalten = richtungen.flatMap((r) => r.verlaeufe.map((g) => [r.richtung, g]));
   const anzahl = spalten.length;
   const breite = Math.min(STREIFEN, (BREITE - RAND - xStreifen - LUECKE * (anzahl - 1)) / (anzahl || 1));
-  const svg = svgEl('svg', {
-    viewBox: `0 0 ${BREITE} ${fuss + UNTEN + RAND}`, class: 'gb-bild', role: 'img',
-    'aria-label': t('Kern, Querkraft und Moment des Gebäudes {name}', { name: h.name }),
-  });
+  const [svg] = bildflaeche(fuss + UNTEN + RAND,
+    t('Kern, Querkraft und Moment des Gebäudes {name}', { name: h.name }));
   const rechtsAussen = xStreifen + anzahl * (breite + LUECKE);
   // Die Decken als zarte Linien über alles: ein Geschoss liest sich quer.
   svg.append(...z.map((zi) => linie([[xKern, y(zi)], [rechtsAussen, y(zi)]], 'gb-hilfslinie')));

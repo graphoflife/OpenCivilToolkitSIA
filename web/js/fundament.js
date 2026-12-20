@@ -26,16 +26,14 @@
  */
 
 import {
-  beschreibung, feld, materialFehlt, materialliste, materialwahl, panel, verhaltenSchalter,
+  feld, materialwahl, verhaltenSchalter,
   wahlBlock, wahlSchalter, zweiSchalter,
 } from './bausteine.js';
 import { api } from './api.js';
-import { bezeichnung, eingabegruppen, vorgabefelder, vorgabetitel } from './maske.js';
+import { eingabegruppen, kopfPanel } from './maske.js';
 import { el, melden, zahlfeld } from './dom.js';
-import { anfuegenKnopf, fallkopf, fallzeile, schichtKnopf } from './faelle.js';
-import {
-  gruppenkapitel, kapitelFenster, kapitelPanel, standOhne, zeilenstand,
-} from './kapitel.js';
+import { anfuegenKnopf, fallkopf, fallzeile, schichtzeilen } from './faelle.js';
+import { gruppenkapitel, kachelApp, zeilenstand } from './kapitel.js';
 import { t } from './sprache.js';
 import {
   eintragAendern, feldangabe, katalog, kernTat, stellungWort, zeigen, zustand,
@@ -134,57 +132,16 @@ export function fundamentKurztext(f) {
   return f.B_y === undefined ? `B = ${f.B_x} m` : `${f.B_x}×${f.B_y} m`;
 }
 
-function kopfPanel(art, f) {
-  const aendern = (veraenderer) => eintragAendern(f.kennung, veraenderer);
-  return panel({ schluessel: `${art.klasse}/Situation`, titel: art.titel }, [
-    el('div.unterkapitel', {}, [bezeichnung(f, aendern), beschreibung(f, aendern)]),
-  ]);
-}
-
 // ===========================================================================
 // Schichten und Kombinationen
 // ===========================================================================
 
-function schichtZeile(f, i) {
-  const schicht = f.schichten[i];
-  const aendern = (veraenderer) => eintragAendern(f.kennung, (x) => veraenderer(x.schichten[i]));
-  return fallzeile({
-    fall: schicht, aendern, nameTitel: t('Bezeichnung der Schicht'),
-    vorn: el('span.schicht-nummer', {
-      text: String(i + 1), title: t('{nummer}. Schicht unter dem Terrain', { nummer: i + 1 }),
-    }),
-    zahlen: [...vorgabefelder('schicht', schicht).map((x) => zahlfeld({
-      wert: schicht[x.feld], schritt: x.schritt, angabe: feldangabe('schicht', x.feld),
-      titel: vorgabetitel(x), beiAenderung: (v) => aendern((s) => { s[x.feld] = v; }),
-    })), materialliste({
-      angabe: feldangabe('schicht', 'boden'), gewaehlt: schicht.boden,
-      titel: t('Der Boden der Schicht – seine Raumlasten, seine Festigkeit und seine M_E-Werte gelten für sie'),
-      setzen: (w) => aendern((s) => { s.boden = w; }),
-    })],
-    entfernenTitel: t('Schicht entfernen'),
-    entfernen: () => eintragAendern(f.kennung, (x) => { x.schichten.splice(i, 1); }),
-  });
-}
-
 /** Die Schichten: je eine Zeile, vom Terrain an nach unten. */
-const SCHICHTEN = {
-  schluessel: 'schichten',
-  name: t('Schichten'), titel: t('Schichten ab Terrain'),
-  hilfe: HILFE.schichten,
-  inhalt: (f) => [el('div.unterkapitel', {}, [
-    f.schichten.length
-      ? fallkopf([...vorgabefelder('schicht', f.schichten[0])
-        .map((x) => [x.zeichen, feldangabe('schicht', x.feld).einheit]), t('Boden')])
-      : el('div.leer', { text: t('Ohne Schicht kein Baugrund.') }),
-    ...f.schichten.map((_, i) => schichtZeile(f, i)),
-    schichtKnopf(f),
-  ])],
-  // Grau «kein Boden», solange einer Schicht ihr Boden fehlt.
-  stand: (f) => standOhne(
-    zeilenstand(f.schichten, (n) => t('{n} {n:Schicht|Schichten}', { n }), t('keine Schicht')),
-    f.schichten.map((x) => materialFehlt('schicht', x, 'boden')).find(Boolean) || '',
-  ),
-};
+const SCHICHTEN = schichtzeilen({
+  titel: t('Schichten ab Terrain'), hilfe: HILFE.schichten, leer: t('Ohne Schicht kein Baugrund.'),
+  nummer: (nummer) => t('{nummer}. Schicht unter dem Terrain', { nummer }),
+  boden: t('Der Boden der Schicht – seine Raumlasten, seine Festigkeit und seine M_E-Werte gelten für sie'),
+});
 
 function kombinationZeile(art, f, i) {
   const k = f.kombinationen[i];
@@ -368,15 +325,9 @@ function kapitel(art, f) {
   return [{ titel: '', kapitel: kacheln.filter(Boolean) }];
 }
 
-function editor(art) {
-  return (f) => [kopfPanel(art, f),
-    kapitelPanel(f, kapitel(art, f), { schluessel: `${art.klasse}/Kapitel`, titel: t('Eingaben') })];
-}
+/** Editor und Fenster eines Fundaments der Art `art`. */
+const app = (art) => kachelApp((f) => kapitel(art, f), `${art.klasse}/Kapitel`,
+  (f) => [kopfPanel(f, { schluessel: `${art.klasse}/Situation`, titel: art.titel })]);
 
-export const einzelfundamentEditor = editor(EINZEL);
-export const streifenfundamentEditor = editor(STREIFEN);
-
-/** Das offene Fenster eines Fundaments -- oder null. Die Art sagt, ob es eine Breite in y hat. */
-export function fundamentFenster(f, schluessel) {
-  return kapitelFenster(f, kapitel(f.B_y === undefined ? STREIFEN : EINZEL, f), schluessel);
-}
+export const einzelfundamentApp = app(EINZEL);
+export const streifenfundamentApp = app(STREIFEN);

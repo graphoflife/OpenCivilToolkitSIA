@@ -23,7 +23,7 @@ import { statikInhalt, systemGruppe } from './balkensystem.js';
 import { systemkatalog } from './bs_teile.js';
 import { texte } from './bs_texte.js';
 import { bruchfeld, el } from './dom.js';
-import { kapitelFenster, kapitelPanel, zeilenstand } from './kapitel.js';
+import { kachelApp, zeilenstand } from './kapitel.js';
 import { lastenKapitel } from './lastfaelle.js';
 import { t } from './sprache.js';
 import { eintragAendern, katalog, zustand } from './zustand.js';
@@ -106,11 +106,5 @@ const kapitelVon = () => [
   },
 ];
 
-/** Die Fenster des Systems, nach ihrem Schlüssel. */
-export function analytischFenster(system, schluessel) {
-  return kapitelFenster(system, kapitelVon(), schluessel);
-}
-
-export function analytischEditor(system) {
-  return [systemGruppe(system), kapitelPanel(system, kapitelVon(), { schluessel: `${ART}/Eingaben`, titel: t('Eingaben') })];
-}
+/** Editor und Fenster des Systems. */
+export const analytischApp = kachelApp(kapitelVon, `${ART}/Eingaben`, (system) => [systemGruppe(system)]);

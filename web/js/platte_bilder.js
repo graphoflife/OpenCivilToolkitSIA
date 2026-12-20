@@ -15,14 +15,12 @@
  */
 
 import {
-  achsenkreuz, achsentitel, bemessungspunkt, legende, masszahl, NR, punkt, schrittweite, standwort, strich,
+  achsenkreuz, achsentitel, bemessungspunkt, bereichMitLuft, legende, masszahl, NR, punkt, schrittweite, standwort, strich,
   urteilsfarbe, urteilslegende,
 } from './achsen.js';
 import { karte } from './bausteine.js';
 import { beschriftungenEntzerren } from './diagramm.js';
-import {
-  el, stilfarbe, svgEl, zahlfeld,
-} from './dom.js';
+import { el, mitTitel, stilfarbe, svgEl, zahlfeld } from './dom.js';
 import { spannungskarten } from './spannungsbild.js';
 import { t } from './sprache.js';
 import { eintragAendern, eintragVon, feldangabe } from './zustand.js';
@@ -395,11 +393,7 @@ export function querschnittZeichnen(eintrag, werte) {
         fill: 'none', stroke: z.farbe, 'stroke-width': 0.8, opacity: 0.5,
       }));
     }
-    const beschriftung = svgEl('text', {
-      x: links, y: z.y + 3.5, 'font-size': 10.5, fill: z.schrift,
-    });
-    beschriftung.textContent = z.text;
-    svg.append(beschriftung);
+    svg.append(svgEl('text', { x: links, y: z.y + 3.5, 'font-size': 10.5, fill: z.schrift, text: z.text }));
   }
 
   // Höhenmass links
@@ -412,27 +406,20 @@ export function querschnittZeichnen(eintrag, werte) {
       x1: RAND.links - 21, y1: y(wert), x2: RAND.links - 11, y2: y(wert),
       stroke: stilfarbe('schrift-matt'), 'stroke-width': 1,
     }));
-    const m = svgEl('text', {
+    svg.append(svgEl('text', {
       x: RAND.links - 25, y: y(wert) + 4, 'text-anchor': 'end',
-      'font-size': 10.5, fill: stilfarbe('schrift-matt'),
-    });
-    m.textContent = text;
-    svg.append(m);
+      'font-size': 10.5, fill: stilfarbe('schrift-matt'), text,
+    }));
   }
-  const masstext = svgEl('text', {
+  svg.append(svgEl('text', {
     x: 14, y: RAND.oben + zeichenHoehe / 2, 'font-size': 11, fill: stilfarbe('schrift'),
     'font-weight': 600, 'text-anchor': 'middle',
-    transform: `rotate(-90 14 ${RAND.oben + zeichenHoehe / 2})`,
-  });
-  masstext.textContent = mass('h', eintrag.werte.h);
-  svg.append(masstext);
-
-  const breitentext = svgEl('text', {
+    transform: `rotate(-90 14 ${RAND.oben + zeichenHoehe / 2})`, text: mass('h', eintrag.werte.h),
+  }), svgEl('text', {
     x: RAND.links + (b * massstab) / 2, y: HOEHE - 12,
     'text-anchor': 'middle', 'font-size': 11, fill: stilfarbe('schrift'), 'font-weight': 600,
-  });
-  breitentext.textContent = mass('b', eintrag.werte.b);
-  svg.append(breitentext);
+    text: mass('b', eintrag.werte.b),
+  }));
 
   return el('div.diagramm-huelle', {}, [
     svg,
@@ -467,13 +454,8 @@ export function diagrammZeichnen(linie) {
     alleN.push(k.N_Ed, -Math.abs(k.N_Rd));
   }
 
-  const spielraum = 0.08;
-  const mSpanne = (Math.max(...alleM) - Math.min(...alleM)) || 1;
-  const nSpanne = (Math.max(...alleN) - Math.min(...alleN)) || 1;
-  const mMin = Math.min(...alleM) - mSpanne * spielraum;
-  const mMax = Math.max(...alleM) + mSpanne * spielraum;
-  const nMin = Math.min(...alleN) - nSpanne * spielraum;
-  const nMax = Math.max(...alleN) + nSpanne * spielraum;
+  const [mMin, mMax] = bereichMitLuft(alleM);
+  const [nMin, nMax] = bereichMitLuft(alleN);
 
   const { svg, daten, x, y } = achsenkreuz({
     breite: BREITE, hoehe: HOEHE, rand: RAND,
@@ -510,14 +492,10 @@ export function diagrammZeichnen(linie) {
   }));
   if (massgebend.ecken) {
     for (const p of massgebend.punkte) {
-      const ecke = svgEl('circle', {
+      daten.append(mitTitel(svgEl('circle', {
         cx: x(p.M), cy: y(p.N), r: 3, fill: ton.massgebend,
         stroke: stilfarbe('flaeche'), 'stroke-width': 1.2,
-      });
-      const eckentitel = svgEl('title');
-      eckentitel.textContent = `${p.name}\nM = ${masszahl(p.M, gM)}, N = ${masszahl(p.N, gN)}`;
-      ecke.append(eckentitel);
-      daten.append(ecke);
+      }), `${p.name}\nM = ${masszahl(p.M, gM)}, N = ${masszahl(p.N, gN)}`));
     }
   }
 
@@ -570,14 +548,11 @@ export function diagrammZeichnen(linie) {
         .map((q) => q.map((v) => v.toFixed(2)).join(',')).join(' '),
       fill: farbe, stroke: stilfarbe('flaeche'), 'stroke-width': 2,
     });
-    const kt = svgEl('title');
-    kt.textContent =
+    daten.append(mitTitel(raute,
       `${t('Knicken – {name}', { name: k.name })}\nN_Ed = ${masszahl(k.N_Ed, gN)}`
       + `\nM_Ed,1 = ${masszahl(k.M_Ed_1, gM)} → M_Ed,II = ${masszahl(k.M_Ed_II, gM)}`
       + `\n${t('N_Rd = {n} bei M = {m}', { n: masszahl(k.N_Rd, gN), m: masszahl(k.M_bei_N_Rd, gM) })}`
-      + `\nα_eff = ${k.grad_text} – ${standwort(k.stand)}`;
-    raute.append(kt);
-    daten.append(raute);
+      + `\nα_eff = ${k.grad_text} – ${standwort(k.stand)}`));
 
     // Dritter: der Widerstandspunkt, wie bei den Kombinationen hohl.
     daten.append(svgEl('circle', {
@@ -585,12 +560,10 @@ export function diagrammZeichnen(linie) {
       fill: stilfarbe('flaeche'), stroke: farbe, 'stroke-width': 1.8,
     }));
 
-    const marke = svgEl('text', {
+    daten.append(svgEl('text', {
       x: zwei[0] + 9, y: zwei[1] + 14,
-      'font-size': 11, 'font-weight': 600, fill: farbe,
-    });
-    marke.textContent = t('K: {name}', { name: k.name });
-    daten.append(marke);
+      'font-size': 11, 'font-weight': 600, fill: farbe, text: t('K: {name}', { name: k.name }),
+    }));
   }
 
   return el('div.diagramm-huelle', {}, [
@@ -664,12 +637,10 @@ export function querkraftkurveZeichnen(kurve) {
   });
 
   for (const [m, text] of [[mMin, t('Zug oben')], [mMax, t('Zug unten')]]) {
-    const seitentext = svgEl('text', {
+    daten.append(svgEl('text', {
       x: x(m / 2), y: feld.unten - 7, 'text-anchor': 'middle',
-      'font-size': 11, fill: stilfarbe('schrift-zart'),
-    });
-    seitentext.textContent = text;
-    daten.append(seitentext);
+      'font-size': 11, fill: stilfarbe('schrift-zart'), text,
+    }));
   }
 
   // -- Die Äste ------------------------------------------------------------
@@ -678,13 +649,12 @@ export function querkraftkurveZeichnen(kurve) {
       x1: x(ast.m_Rd), y1: feld.oben, x2: x(ast.m_Rd), y2: feld.unten,
       stroke: ton.massgebend, 'stroke-width': 1.4, 'stroke-dasharray': '4 4', opacity: .7,
     }));
-    const marke = svgEl('text', {
+    daten.append(svgEl('text', {
       x: x(ast.m_Rd) + (ast.seite === 'unten' ? -6 : 6), y: feld.oben + 13,
       'text-anchor': ast.seite === 'unten' ? 'end' : 'start',
       'font-size': 11, 'font-weight': 600, fill: ton.massgebend,
-    });
-    marke.textContent = `${kurve.m_name || 'm_Rd'} = ${masszahl(ast.m_Rd, gM)}`;
-    daten.append(marke);
+      text: `${kurve.m_name || 'm_Rd'} = ${masszahl(ast.m_Rd, gM)}`,
+    }));
 
     // Zwei Züge: bis m_Rd durchgezogen, darüber gestrichelt.
     for (const gestrichelt of [false, true]) {
@@ -718,14 +688,12 @@ export function querkraftkurveZeichnen(kurve) {
       fill: stilfarbe('flaeche'), stroke: ton.massgebend, 'stroke-width': 2,
     }));
     const rechts = x(p.M_Ed) > feld.links + (feld.rechts - feld.links) * 0.62;
-    const markentext = svgEl('text', {
+    daten.append(svgEl('text', {
       x: x(p.M_Ed) + (rechts ? -8 : 8),
       y: y(p.v_Rd) + (oben ? -9 : 17),
       'text-anchor': rechts ? 'end' : 'start',
-      'font-size': 11, 'font-weight': 600, fill: ton.massgebend,
-    });
-    markentext.textContent = `${name} = ${masszahl(p.v_Rd, gv)}`;
-    daten.append(markentext);
+      'font-size': 11, 'font-weight': 600, fill: ton.massgebend, text: `${name} = ${masszahl(p.v_Rd, gv)}`,
+    }));
   }
 
   // -- Bemessungspunkte ----------------------------------------------------
@@ -815,11 +783,10 @@ export function neigungskurveZeichnen(kurve) {
       x1: x(a), y1: feld.oben, x2: x(a), y2: feld.unten,
       stroke: stilfarbe('schrift-zart'), 'stroke-width': 1.3, 'stroke-dasharray': '4 4',
     }));
-    const grenztext = svgEl('text', {
+    daten.append(svgEl('text', {
       x: x(a) + 5, y: feld.oben + 13, 'font-size': 11, fill: stilfarbe('schrift-matt'),
-    });
-    grenztext.textContent = `${text} = ${masszahl(a, gAlpha)}`;
-    daten.append(grenztext);
+      text: `${text} = ${masszahl(a, gAlpha)}`,
+    }));
   }
 
   // -- Die beiden Äste ------------------------------------------------------
@@ -861,12 +828,10 @@ export function neigungskurveZeichnen(kurve) {
     ['V_Rd_c', DIAGONALE, t('V_Rd,c (Druckdiagonale)')],
   ]) {
     const letzter = punkte.at(-1);
-    const asttext = svgEl('text', {
+    daten.append(svgEl('text', {
       x: x(letzter.alpha) - 6, y: y(letzter[wert]) - 8, 'text-anchor': 'end',
-      'font-size': 11, 'font-weight': 600, fill: farbe,
-    });
-    asttext.textContent = text;
-    daten.append(asttext);
+      'font-size': 11, 'font-weight': 600, fill: farbe, text,
+    }));
   }
 
   // -- Die Bemessungsfälle --------------------------------------------------

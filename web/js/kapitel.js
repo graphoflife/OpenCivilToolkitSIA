@@ -181,3 +181,15 @@ export function kapitelFenster(eintrag, gruppen, schluessel) {
     breit: kapitel.breit || 0,
   });
 }
+
+/**
+ * Editor und Fenster einer App aus Kacheln: oben, was `oben(eintrag)`
+ * gibt, darunter das Panel der Kacheln (`kapitel(eintrag)`) unter
+ * `schluessel`, mit dem Titel `titel` -- ohne ihn «Eingaben».
+ */
+export function kachelApp(kapitel, schluessel, oben, titel) {
+  return {
+    editor: (e) => [...oben(e), kapitelPanel(e, kapitel(e), { schluessel, titel: titel ?? t('Eingaben') })],
+    fenster: (e, wahl) => kapitelFenster(e, kapitel(e), wahl),
+  };
+}

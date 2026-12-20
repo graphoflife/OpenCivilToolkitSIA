@@ -88,11 +88,7 @@ function vorzeichenbildRaum() {
 function bildMit(viewBox) {
   const s = svgEl('svg', { viewBox, class: 'bs-vorzeichen', role: 'img', 'aria-label': t('Vorzeichen') });
   const pfeil = (d) => svgEl('path', { d, class: 'bs-vz-pfeil' });
-  const text = (x, y, inhalt, k = '') => {
-    const e = svgEl('text', { x, y, class: `bs-vz-text ${k}` });
-    e.textContent = inhalt;
-    return e;
-  };
+  const text = (x, y, inhalt, k = '') => svgEl('text', { x, y, class: `bs-vz-text ${k}`, text: inhalt });
   return { s, pfeil, text };
 }
 

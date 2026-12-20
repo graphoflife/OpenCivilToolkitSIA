@@ -19,9 +19,9 @@
  */
 
 import { karte } from './bausteine.js';
-import { auswahl, el, svgEl, wegDurch } from './dom.js';
+import { auswahl, el, svgEl } from './dom.js';
 import {
-  BREITE, legende, linie, mass, schraffur, text, textzeile, wasserzeichen, zahl,
+  BREITE, bildflaeche, kasten, legende, linie, mass, schraffur, text, textzeile, vieleck, wasserzeichen, zahl,
 } from './gb_skizze.js';
 import { t } from './sprache.js';
 import { aendern, ansichtVon, eintragVon, zustand } from './zustand.js';
@@ -31,27 +31,6 @@ const RAND = 30;
 const DRUCK = 64;
 /** So hoch wird der Schnitt höchstens, in px, ohne Pressung und Masse. */
 const HOEHE = 420;
-
-/** Ein Rechteck zwischen zwei Ecken in px, in beliebiger Folge. */
-function kasten([xa, ya], [xe, ye], klasse) {
-  return svgEl('rect', {
-    x: Math.min(xa, xe).toFixed(1), y: Math.min(ya, ye).toFixed(1),
-    width: Math.abs(xe - xa).toFixed(1), height: Math.abs(ye - ya).toFixed(1), class: klasse,
-  });
-}
-
-/** Ein geschlossenes Vieleck in px. */
-function vieleck(punkte, klasse) {
-  return svgEl('path', { d: `${wegDurch(punkte)} Z`, class: klasse });
-}
-
-/** Das SVG eines Bilds, `hoehe` px hoch, mit seiner Beschreibung für Vorleser. */
-function bild(hoehe, beschreibung) {
-  return svgEl('svg', {
-    viewBox: `0 0 ${BREITE} ${Math.round(hoehe)}`, class: 'gb-bild', role: 'img',
-    'aria-label': beschreibung,
-  });
-}
 
 // ===========================================================================
 // Der Schnitt
@@ -115,8 +94,7 @@ function schnittbild(name, s, fall, groesste) {
   if (baugrund.wasser < 0 && Math.abs(gwY - massY) < 14) massY = gwY + 20;
   const hoehe = massY + 22;
   const tief = zVon(hoehe);
-  const svg = bild(hoehe, t('Schnitt durch das Fundament {name}', { name }));
-  const zeichne = (...teile) => svg.append(...teile.filter(Boolean));
+  const [svg, zeichne] = bildflaeche(Math.round(hoehe), t('Schnitt durch das Fundament {name}', { name }));
   const platten = (seite) => schnitt.platte.filter((p) => p.seite === seite).map((p) => [p.unten, p.oben]);
 
   // -- Die Schichten als Bänder, mit Namen und Boden rechts, neben der Platte --
@@ -250,8 +228,8 @@ function grundrissbild(name, s, fall) {
   const x0 = BREITE / 2;
   const y0 = RAND + 8 + (Y + rand) * k;
   const px = ([x, y]) => [x0 + x * k, y0 - y * k];
-  const svg = bild(y0 + (Y + rand) * k + RAND, t('Grundriss des Fundaments {name}', { name }));
-  const zeichne = (...teile) => svg.append(...teile.filter(Boolean));
+  const [svg, zeichne] = bildflaeche(Math.round(y0 + (Y + rand) * k + RAND),
+    t('Grundriss des Fundaments {name}', { name }));
   const rechteck = (xa, xe, ya, ye, klasse) => vieleck([[xa, ya], [xe, ya], [xe, ye], [xa, ye]].map(px), klasse);
 
   // -- Gedrückt: getönt, der Streifen über das ganze Stück -------------------

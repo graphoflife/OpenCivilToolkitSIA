@@ -4,7 +4,6 @@
 from typing import Dict
 
 SAETZE: Dict[str, str] = {
-    "Bezeichnung der Schicht": "Name of the layer",
     "Modul der Erstbelastung – rechnet mit q_E": "Modulus for first loading – calculates with q_E",
     "Pressung aus Erstbelastung: was darüber hinausgeht":
         "Contact pressure from first loading: what goes beyond that",

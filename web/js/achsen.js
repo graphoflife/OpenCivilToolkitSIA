@@ -21,9 +21,7 @@
  * `extrempunkt`).
  */
 
-import {
-  el, stilfarbe, svgEl, wegDurch,
-} from './dom.js';
+import { el, mitTitel, stilfarbe, svgEl, wegDurch } from './dom.js';
 import { katalog, stellungWort } from './zustand.js';
 
 export const NR = 'http://www.w3.org/2000/svg';
@@ -54,6 +52,14 @@ export function fest(wert, stellen) {
 export function masszahl(wert, angabe, stellen = angabe.stellen) {
   const { einheit = '', klebt = false } = angabe;
   return `${fest(wert, stellen)}${einheit && !klebt ? ' ' : ''}${einheit}`;
+}
+
+/** Der Bereich der `werte`, um `luft` ihrer Spanne weiter -- eine Spanne null zählt als 1. */
+export function bereichMitLuft(werte, luft = 0.08) {
+  const min = Math.min(...werte);
+  const max = Math.max(...werte);
+  const spanne = (max - min) || 1;
+  return [min - spanne * luft, max + spanne * luft];
 }
 
 /** Sucht einen runden Schrittabstand für die Achsenteilung. */
@@ -89,11 +95,7 @@ function schriftDerTeilung(bereich, teilung) {
   return (v) => fest(v, stellen);
 }
 
-function text(inhalt, attribute) {
-  const knoten = svgEl('text', attribute);
-  knoten.textContent = inhalt;
-  return knoten;
-}
+const text = (inhalt, attribute) => svgEl('text', { ...attribute, text: inhalt });
 
 /** Griechische Buchstaben, gross und klein, dazu ϑ, ϕ und ϵ. */
 const GRIECHISCH = /([\u0391-\u03A9\u03B1-\u03C9\u03D1\u03D5\u03F5]+)/;
@@ -128,9 +130,7 @@ export function formelText(knoten, inhalt) {
     (index ? teil.replace(/^_\{?|\}$/g, '') : teil).split(GRIECHISCH).forEach((stueck, i) => {
       if (!stueck) return;
       if (i % 2) {
-        const zeichen = svgEl('tspan', { 'font-family': 'KaTeX_Math', 'font-style': 'italic' });
-        zeichen.textContent = stueck;
-        ziel.append(zeichen);
+        ziel.append(svgEl('tspan', { 'font-family': 'KaTeX_Math', 'font-style': 'italic', text: stueck }));
       } else {
         ziel.append(document.createTextNode(stueck));
       }
@@ -315,13 +315,10 @@ export function bemessungspunkt(daten, {
       }),
     );
   }
-  const kreis = svgEl('circle', {
+  const kreis = mitTitel(svgEl('circle', {
     cx: ein[0], cy: ein[1], r: 6, fill: farbe, stroke: stilfarbe('flaeche'), 'stroke-width': 2,
     opacity: deckung,
-  });
-  const hinweis = svgEl('title');
-  hinweis.textContent = titel;
-  kreis.append(hinweis);
+  }), titel);
   daten.append(kreis, text(name, {
     x: ein[0] + 9, y: ein[1] + (unten ? 16 : -8),
     'font-size': 11, 'font-weight': 600, fill: farbe, opacity: deckung,

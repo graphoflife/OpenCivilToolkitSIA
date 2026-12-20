@@ -20,15 +20,12 @@ SAETZE: Dict[str, str] = {
     "Ohne Schicht lässt sich R_a,k nicht rechnen.": "Sans couche, R_a,k ne peut pas être calculé.",
     "R_a,k kommt aus dem Versuch: die Schichten gehen nicht in den äusseren Widerstand ein.":
         "R_a,k provient de l’essai : les couches n’entrent pas dans [Widerstand:le] externe.",
-    "Schicht entfernen": "Supprimer la couche",
-    "Schicht {nr}": "Couche {nr}",
     "Tragglied": "Élément porteur",
     "Wie der Boden am Fuss bricht, wenn er drainiert trägt":
         "Comment [Boden:le] se rompt au pied lorsqu’il porte en condition drainée",
     "Wie der Pfahlkopf gehalten ist": "Comment la tête [Pfahl:du] est tenue",
     "Worauf R_a,k beruht – danach richtet sich, wie gross η_a höchstens ist":
         "Ce sur quoi R_a,k repose – la valeur maximale de η_a en dépend",
-    "keine Schicht": "aucune couche",
     (
         "Der Boden der Schicht – seine Raumlasten, seine Festigkeit und sein Steifemodul gelten "
         "für sie"):
