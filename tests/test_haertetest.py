@@ -17,6 +17,7 @@ from unittest import mock
 from opencivil.projekt import BAUTEILE
 from opencivil.projekt.beispiele import pruefprojekt
 from opencivil.web.dienst import bearbeite
+from opencivil.web.fundamentdaten import HOECHSTENS_GEZEICHNET
 
 #: Liste, Kennung, Weg zum Feld, Zahl.
 FAELLE = (
@@ -67,6 +68,15 @@ class TestExtremeEingaben(unittest.TestCase):
                 for gruende in antwort.daten["unfertige"].values():
                     for unfertig in gruende.values():
                         self.assertNotIn(PROGRAMMFEHLER, unfertig["grund"])
+
+
+    def test_das_bild_bleibt_klein(self):
+        daten = bearbeite("rechnen", {"projekt": gesetzt("einzelfundamente", "i2", ("B_x",),
+                                                         1e6)}).daten
+        lagen = daten["zeichendaten"]["i2"]["bewehrung"]
+        self.assertTrue(lagen)
+        for lage in lagen:
+            self.assertLessEqual(len(lage.get("punkte", [])), HOECHSTENS_GEZEICHNET)
 
 
 class TestEinBauteilBrichtAb(unittest.TestCase):

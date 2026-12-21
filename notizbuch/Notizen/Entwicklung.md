@@ -13,8 +13,9 @@ Wer das Werkzeug bloss benutzen will, liest [README.md](../../README.md).
   I-Stab, der um die starke Achse gehalten ist (L_K = 0), brach in der
   Herleitung von (51) ab, obwohl die Rechnung ging; eine Decke zählt ihre
   Streifen, bevor sie sie baut; eine Stablinie hat höchstens 5000 Felder.
-  Was noch langsam ist und so bleibt: eine Stütze von 1 km Breite mit
-  Durchstanzbewehrung.
+  Das Bild eines Fundaments zeichnet höchstens 1000 Stäbe je Lage. Was noch
+  langsam ist und so bleibt: eine Stütze von über 100 m Breite mit
+  Durchstanzbewehrung. Geprüft ist rund die Hälfte der 10 500 Fälle.
 - **Der Importkreis Bewehrungssuche ↔ Projekt ist weg.** `Suchmodus` ist
   eine Wahl der Platte und steht jetzt bei ihr; die Suche liest das Projekt,
   das Projekt die Suche nicht mehr. Drei Importe mitten in Funktionen sind

@@ -1,5 +1,5 @@
 ---
-erzeugt: 3c34a972fd17
+erzeugt: 0bda438f5105
 art: modul
 tags: [modul]
 ---
@@ -103,7 +103,9 @@ der Oberseite und Punkte im Abstand s_o darunter.
 def _reihe(rand: float, s: float, hoehe) -> List[List[float]]
 ```
 
-Stäbe im Abstand `s`, um die Achse, so viele zwischen ±`rand` Platz haben – je auf `hoehe(x)`.
+Stäbe im Abstand `s`, um die Achse, so viele zwischen ±`rand` Platz
+haben – je auf `hoehe(x)`. Sind es mehr als [[opencivil.web.fundamentdaten#Konstanten|HOECHSTENS_GEZEICHNET]],
+nur jeder zweite, dritte …: eine Sohle von 1000 km gäbe 142 MB Bild.
 
 ### _stabzeilen
 
@@ -180,6 +182,10 @@ def katalog() -> Dict[str, Any]
 Die Wahlen eines Einzel- oder Streifenfundaments – je ein Schalter, die
 Form und ihre Seiten mit Bild –, und wofuer eine Kombination gilt.
 
+
+## Konstanten
+
+- `HOECHSTENS_GEZEICHNET = 1000` – So viele Stäbe zeichnet eine Lage höchstens; dichter ist es im Bild ohnehin eine Linie.
 
 ## Braucht
 

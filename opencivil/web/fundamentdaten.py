@@ -197,10 +197,18 @@ def _bewehrung(g: Geometrie, befund: Fundamentbefund) -> List[Dict[str, Any]]:
     return lagen
 
 
+#: So viele Stäbe zeichnet eine Lage höchstens; dichter ist es im Bild ohnehin eine Linie.
+HOECHSTENS_GEZEICHNET = 1000
+
+
 def _reihe(rand: float, s: float, hoehe) -> List[List[float]]:
-    """Stäbe im Abstand ``s``, um die Achse, so viele zwischen ±``rand`` Platz haben -- je auf ``hoehe(x)``."""
+    """
+    Stäbe im Abstand ``s``, um die Achse, so viele zwischen ±``rand`` Platz
+    haben -- je auf ``hoehe(x)``. Sind es mehr als :data:`HOECHSTENS_GEZEICHNET`,
+    nur jeder zweite, dritte …: eine Sohle von 1000 km gäbe 142 MB Bild.
+    """
     n = int(2.0 * rand / s + 1e-9) + 1 if rand > 0.0 and s > 0.0 else 0
-    return _punkte([(x, hoehe(x)) for x in ((i - (n - 1) / 2.0) * s for i in range(n))])
+    return _punkte([(x, hoehe(x)) for x in ((i - (n - 1) / 2.0) * s for i in range(0, n, 1 + (n - 1) // HOECHSTENS_GEZEICHNET))])
 
 
 def _stabzeilen(befund: Fundamentbefund) -> List[list]:
