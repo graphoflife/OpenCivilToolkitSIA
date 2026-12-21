@@ -14,9 +14,7 @@ import math
 import unittest
 
 from opencivil.fundament.geometrie import Form, Geometrie, Querschnittsform
-from opencivil.fundament.pressung import (
-    momente, pohl_w, rechteck, sohlpressung, steifigkeit, streifenpressung,
-)
+from opencivil.fundament.pressung import momente, rechteck, sohlpressung, steifigkeit
 from opencivil.geotechnik.ausmitte import (
     KERN, KIPPGRENZE, bezogene_ausmitte, kernausmitte, wirksame_breite,
 )
@@ -50,6 +48,14 @@ class TestPressungBuch(unittest.TestCase):
         K_B = steifigkeit(E=2e10, M_E=200e6, d=0.7, l=12.0)
         self.assertAlmostEqual(K_A, 0.1003, delta=0.0001)
         self.assertAlmostEqual(K_B, 0.00165, delta=0.00001)
+
+
+def pohl_w(e_x_bezogen: float, e_y_bezogen: float) -> float:
+    """
+    Der Beiwert w der Tabelle G des Buchs: die grösste Pressung, bezogen auf
+    N/A, bei der Ausmitte ``e_x/B_x``, ``e_y/B_y``.
+    """
+    return sohlpressung(1.0, e_x_bezogen, e_y_bezogen, 1.0, 1.0).maximum
 
 
 class TestPohl(unittest.TestCase):
@@ -104,7 +110,7 @@ class TestGleichgewicht(unittest.TestCase):
         self.assertIsNone(sohlpressung(100e3, 100e3, 0.0, 2.0, 2.0))
 
     def test_streifen(self):
-        p = streifenpressung(1000e3, 300e3, 3.0)
+        p = sohlpressung(1000e3, 300e3, 0.0, 3.0, 1.0)
         F, X, _ = p.ueber(p.sohle)
         self.assertAlmostEqual(F, 1000e3, delta=1e-3)
         self.assertAlmostEqual(X, 300e3, delta=1e-3)
@@ -176,7 +182,7 @@ class TestGeometrie(unittest.TestCase):
         mitte = (a + u) * (b + u)
         self.assertAlmostEqual(g.volumen, 0.6 / 6.0 * (a * b + 4 * mitte + oben))
         q = g.querschnitt(Richtung.X, 0.2)
-        self.assertAlmostEqual(q.breite_oben, 1.5 + 2 * u)
+        self.assertAlmostEqual(q.breite(q.hoehe), 1.5 + 2 * u)
         self.assertAlmostEqual(q.flaeche, 0.6 * (1.5 + u))
 
     def test_anzug_volumen(self):

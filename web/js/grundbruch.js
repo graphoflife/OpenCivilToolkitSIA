@@ -43,7 +43,9 @@
  * standen sie hier ein zweites Mal.
  */
 
-import { feld, materialname, materialwahl, verhaltenSchalter, wahlSchalter } from './bausteine.js';
+import {
+  abscherenWahl, feld, materialname, materialwahl, verhaltenSchalter, wahlSchalter,
+} from './bausteine.js';
 import { eingabegruppen, kopfPanel } from './maske.js';
 import { el, zahlfeld } from './dom.js';
 import { anfuegenKnopf, fallkopf, fallzeile } from './faelle.js';
@@ -205,18 +207,9 @@ function kapitel(g) {
     titel: t('Der Boden unter dem Fundament – seine Raumlasten und seine Festigkeit gelten hier'),
     setzen: (w) => aendern((x) => { x.boden = w; }),
   });
-  // Wie der Boden bricht, nur drainiert: undrainiert gibt es keinen
-  // Reibungswinkel, den das örtliche Abscheren mindern könnte.
-  const drainiert = g.verhalten === 'drainiert';
-  const oertlich = drainiert && g.abscheren === 'oertlich';
-  const abscheren = drainiert ? [
-    feld(t('Abscheren'), wahlSchalter({
-      werte: katalog('grundbruch', 'abscheren'), gewaehlt: g.abscheren,
-      setzen: (w) => aendern((x) => { x.abscheren = w; }),
-      titel: t('Wie der Boden unter dem Fundament bricht'),
-    }), ''),
-    oertlich ? null : el('p.hinweis', { text: katalog('grundbruch', 'hinweis_abscheren') }),
-  ] : [];
+  const oertlich = g.verhalten === 'drainiert' && g.abscheren === 'oertlich';
+  const abscheren = abscherenWahl(g.verhalten, g.abscheren,
+    (w) => aendern((x) => { x.abscheren = w; }));
   const kacheln = [
     gruppenkapitel(vorgaben, 'Boden', {
       zeichen: 'boden', hilfe: HILFE.boden,

@@ -26,7 +26,7 @@ from opencivil.fundament.bauteil import (
     Einzelfundament, Kombinationsart, Lastkombination, Streifenfundament,
 )
 from opencivil.fundament.geometrie import Form, Geometrie, Plattenseiten, Seiten, Stuetzenform
-from opencivil.fundament.pressung import streifenpressung
+from opencivil.fundament.pressung import sohlpressung
 from opencivil.material.beton import beton
 from opencivil.material.betonstahl import betonstahl
 from opencivil.nachweis import oertliche_pressung, ueberdeckung, verankerung
@@ -135,7 +135,7 @@ class TestPlanbeispiel(unittest.TestCase):
 
     def test_dieselbe_zahl_aus_den_schnitten(self):
         g = Geometrie(Form.QUADER, 3.0, 1.0, 0.8, 0.4, 1.0, streifen=True)
-        druck = streifenpressung(1000e3, 300e3, 3.0)
+        druck = sohlpressung(1000e3, 300e3, 0.0, 3.0, 1.0)
         stellen = schnitte.biegung(g, druck, Richtung.X, a_s=1e-3, d_von_h=lambda h: h - 0.06,
                                    f_yd=F_YD * 1e6, f_cd=F_CD * 1e6)
         self.assertAlmostEqual(schnitte.massgebend(stellen).M / 1e3, 401.8, delta=0.05)

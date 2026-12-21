@@ -24,7 +24,7 @@ from opencivil.core.sprache import T
 from opencivil.fundament import schnitte
 from opencivil.fundament.gemeinsam import (
     UEBERBEWEHRT, Fundamentnachweis, a_s_schreiben, bewehrung_je_meter, biegewiderstand_schreiben,
-    breite_schreiben, d_schreiben, fall_des_teils,
+    d_schreiben, fall_des_teils, sohlbreite,
 )
 from opencivil.fundament.geometrie import quer
 from opencivil.fundament.herleitung import kraft, meter, moment
@@ -106,10 +106,8 @@ class SproedesVersagen(Fundamentnachweis):
 
     def ein_teil(self, e, p, w, b, teil, vorweg) -> Fallausgang:
         g, bew, r = b.geometrie, b.bewehrung, teil.richtung
-        s = g.anschnitt(r)
-        form = g.querschnitt(r, s)
-        breite = 1.0 if g.streifen else g.B(quer(r))
-        wid = schnitte.biegewiderstand(form, bew.a_s(r) * breite, e.g("f_yd").si,
+        form = g.querschnitt(r, g.anschnitt(r))
+        wid = schnitte.biegewiderstand(form, bew.a_s(r) * g.B(quer(r)), e.g("f_yd").si,
                                        e.g("f_cd").si, bew.d(r, g.h))
         k_t = rissgroessen.beiwert_dicke(rissgroessen.rissaktive_dicke(h=g.h, zug=False))
         f_ct = rissgroessen.protokoll_zugfestigkeit(
@@ -125,7 +123,7 @@ class SproedesVersagen(Fundamentnachweis):
                          name="Rissmoment")
             else:
                 p.formel(M_r, r"@f_ct \cdot \frac{@B \cdot @h^{2}}{6}",
-                         {"f_ct": f_ct, "B": breite_schreiben(p, w, e, b, r), "h": e["h"]},
+                         {"f_ct": f_ct, "B": sohlbreite(e, b, r), "h": e["h"]},
                          titel=T("Rissmoment"), referenz=REFERENZ_SPROEDE, name="Rissmoment")
         else:
             I = w.wert("I", "I", Groesse.aus_si(form.traegheit, M2 * M2), 5)
@@ -136,10 +134,9 @@ class SproedesVersagen(Fundamentnachweis):
                          streifen)
             p.formel(M_r, r"@f_ct \cdot \frac{@I}{@z_u}", {"f_ct": f_ct, "I": I, "z_u": z_u},
                      titel=T("Rissmoment"), referenz=REFERENZ_SPROEDE, name="Rissmoment")
-        stelle = schnitte.Biegestelle(r, s, 1, True, 0.0, g.h, bew.d(r, g.h), form, breite, wid)
         d = d_schreiben(p, w, e, b, r, e["h"])
-        M_Rd = biegewiderstand_schreiben(p, w, e, b, stelle, a_s_schreiben(p, w, e, r), d,
-                                          breite_schreiben(p, w, e, b, r))
+        M_Rd = biegewiderstand_schreiben(p, w, e, b, form, wid, a_s_schreiben(p, w, e, r), d,
+                                          sohlbreite(e, b, r))
         if M_Rd is None:
             return Fallausgang(ausgang=VERFEHLT, begruendung=UEBERBEWEHRT)
         v = Vergleich(M_r, M_Rd)

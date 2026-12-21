@@ -202,7 +202,7 @@ def gewicht_schreiben(p: Protokoll, w: Zwischenwerte, e: "Eingaben", f: "Betonfu
                  name="Querschnittsfläche der Auflast")
     elif g.form is Form.ANZUG:
         p.formel(V_A, r"@h_A \cdot \left(@A_o - @A_c\right) + \left(@A \cdot @h - @V\right)",
-                 {"h_A": e["h_A"], "A_o": A, "A_c": _stuetzenflaeche(w, e, g), "A": A,
+                 {"h_A": e["h_A"], "A_o": A, "A_c": _stuetzenflaeche(w, g), "A": A,
                   "h": e["h"], "V": V},
                  titel=T("Auflast: über dem Fundament und auf der Schräge bis zur Höhe an der "
                          "Stütze"),
@@ -213,7 +213,7 @@ def gewicht_schreiben(p: Protokoll, w: Zwischenwerte, e: "Eingaben", f: "Betonfu
             p.wert(A_o, titel=T("Fläche oben"))
         p.formel(V_A, r"@h_A \cdot \left(@A_o - @A_c\right)",
                  {"h_A": e["h_A"], "A_o": A_o if g.A_oben != g.A else A,
-                  "A_c": _stuetzenflaeche(w, e, g)},
+                  "A_c": _stuetzenflaeche(w, g)},
                  titel=T("Auflast über dem Fundament, ohne die Stütze"),
                  name="Querschnittsfläche der Auflast" if streifen else "Volumen der Auflast")
     G_A = kraft(w, "G_A", "G_A", b.G_A, streifen)
@@ -229,7 +229,7 @@ def gewicht_schreiben(p: Protokoll, w: Zwischenwerte, e: "Eingaben", f: "Betonfu
     return G
 
 
-def _stuetzenflaeche(w: Zwischenwerte, e: "Eingaben", g: Geometrie) -> Wert:
+def _stuetzenflaeche(w: Zwischenwerte, g: Geometrie) -> Wert:
     """Was die Stütze oder Wand von der Auflast wegnimmt -- beim Streifen je Meter."""
     return w.wert("A_c", "A_c", Groesse.aus_si(g.A_stuetze, M2), 3)
 

@@ -96,12 +96,9 @@ def quer(r: Richtung) -> Richtung:
     return Richtung.Y if r is Richtung.X else Richtung.X
 
 
-def statische_hoehe(h: float, c: float, durchmesser: float, davor: float = 0.0) -> float:
-    """
-    Von der gedrückten Seite bis zur Mitte eines Stabs: ``h − c − davor − Ø/2``
-    -- ``davor`` der Durchmesser der Lage, die näher am Rand liegt.
-    """
-    return h - c - davor - durchmesser / 2.0
+def richtungen(streifen: bool) -> Tuple[Richtung, ...]:
+    """Die Richtungen, in denen das Fundament trägt: der Streifen nur quer, in x."""
+    return (Richtung.X,) if streifen else (Richtung.X, Richtung.Y)
 
 
 @dataclass(frozen=True)
@@ -118,14 +115,6 @@ class Querschnittsform:
     @property
     def hoehe(self) -> float:
         return self.punkte[-1][0]
-
-    @property
-    def breite_unten(self) -> float:
-        return self.punkte[0][1]
-
-    @property
-    def breite_oben(self) -> float:
-        return self.punkte[-1][1]
 
     @property
     def rechteck(self) -> Optional[float]:
@@ -213,9 +202,9 @@ class Geometrie:
     """
     Die Form eines Fundaments in Zahlen, in m und rad -- siehe Dateikopf.
     ``c_x``, ``c_y`` sind die Stütze, rund ihr Durchmesser; beim Streifen ist
-    ``c_x`` die Dicke der Wand, ``B_y`` und ``c_y`` sind 1 m. ``platte_minus``
-    und ``platte_plus`` sagen beim Streifen in einer Bodenplatte, auf welcher
-    Seite in x die Platte liegt; beim Einzelfundament liegt sie ringsum.
+    ``c_x`` die Dicke der Wand, ``B_y`` und ``c_y`` sind 1 m. In einer
+    Bodenplatte liegt die Platte beim Einzelfundament ringsum, beim Streifen
+    auf der Seite +x und, mit ``platte_minus``, auch auf −x.
     """
 
     form: Form
@@ -231,7 +220,6 @@ class Geometrie:
     alpha: float = SENKRECHT
     h_P: float = 0.0
     platte_minus: bool = True
-    platte_plus: bool = True
 
     # -- Grundrisse -------------------------------------------------------
 
@@ -262,10 +250,6 @@ class Geometrie:
             return self.c(r) * math.sqrt(math.pi) / 4.0
         return self.c(r) / 2.0
 
-    def ausladung(self, r: Richtung) -> float:
-        """Vom Anschnitt bis zum Rand der Sohle."""
-        return self.B(r) / 2.0 - self.anschnitt(r)
-
     @property
     def geneigt(self) -> bool:
         """Ob Trog oder Vertiefung geneigte Seiten haben."""
@@ -287,14 +271,21 @@ class Geometrie:
             return 0.0
         return self.hoehe_der_neigung / math.tan(self.alpha)
 
+    def platte_auf(self, seite: int) -> bool:
+        """Ob auf der Seite ``seite`` (+1, −1) in x eine Bodenplatte liegt -- siehe oben."""
+        if self.form is not Form.VERTIEFUNG:
+            return False
+        return seite > 0 or not self.streifen or self.platte_minus
+
     @property
     def seiten_mit_platte(self) -> int:
-        """Beim Streifen in einer Bodenplatte: auf wie vielen Seiten die Platte liegt."""
-        if self.form is not Form.VERTIEFUNG:
-            return 0
-        if not self.streifen:
-            return 2
-        return int(self.platte_minus) + int(self.platte_plus)
+        """Auf wie vielen Seiten in x die Platte liegt -- ohne Platte keiner."""
+        return int(self.platte_auf(1)) + int(self.platte_auf(-1))
+
+    @property
+    def einseitig(self) -> bool:
+        """Ob am Streifen die Platte nur auf +x liegt: dann liegt das Gewicht ausmittig."""
+        return self.streifen and self.seiten_mit_platte == 1
 
     def breite_oben(self, r: Richtung) -> float:
         """
@@ -307,8 +298,7 @@ class Geometrie:
         if self.form is Form.TROG:
             return self.B(r) + 2.0 * self.u
         if self.form is Form.VERTIEFUNG:
-            seiten = self.seiten_mit_platte if self.streifen else 2
-            return self.B(r) + seiten * self.u
+            return self.B(r) + self.seiten_mit_platte * self.u
         return self.B(r)
 
     @property
@@ -408,10 +398,7 @@ class Geometrie:
         if self.form is not Form.VERTIEFUNG:
             rand = self.breite_oben(Richtung.X) / 2.0
             return [(-rand, -wand), (wand, rand)]
-        frei = -self._einseitig
-        if frei == 0:
-            return []
-        return [(wand, self.B_x / 2.0)] if frei > 0 else [(-self.B_x / 2.0, -wand)]
+        return [(-self.B_x / 2.0, -wand)] if self.einseitig else []
 
     def auflastvolumen(self, h_A: float) -> float:
         """
@@ -429,24 +416,16 @@ class Geometrie:
         return V
 
     @property
-    def _einseitig(self) -> int:
-        """Beim Streifen mit Platte auf einer Seite: +1 oder −1, die Seite der Platte -- sonst 0."""
-        if not (self.streifen and self.form is Form.VERTIEFUNG and self.seiten_mit_platte == 1):
-            return 0
-        return 1 if self.platte_plus else -1
-
-    @property
     def volumen_moment_x(self) -> float:
         """
         ∫x dV des Betons: null, wo das Fundament symmetrisch ist. Beim Streifen
-        mit Platte auf einer Seite liegt jenseits von B/2 der Keil der
+        mit Platte auf einer Seite liegt jenseits von B/2, auf +x, der Keil der
         geneigten Seite und die Platte darüber.
         """
-        seite = self._einseitig
-        if seite == 0 or self.u == 0.0:
+        if not self.einseitig or self.u == 0.0:
             return 0.0
         rand, u, unten = self.B_x / 2.0, self.u, self.h - self.h_P
-        return seite * (unten * u / 2.0 * (rand + u / 3.0) + u * self.h_P * (rand + u / 2.0))
+        return unten * u / 2.0 * (rand + u / 3.0) + u * self.h_P * (rand + u / 2.0)
 
     def auflast_moment_x(self, h_A: float) -> float:
         """
@@ -454,7 +433,7 @@ class Geometrie:
         einseitig nicht null: dort liegt sie auf der Seite ohne Platte
         (:attr:`auflast_im_schnitt`).
         """
-        if self._einseitig == 0:
+        if not self.einseitig:
             return 0.0
         return h_A * sum(bis ** 2 - von ** 2 for von, bis in self.auflast_im_schnitt) / 2.0
 
@@ -514,7 +493,7 @@ def pruefen(g: Geometrie) -> List[str]:
             fehler.append(T("Die Höhe am Rand muss grösser als null sein und höchstens so gross "
                             "wie die Höhe an der Stütze."))
         if g.a_A < 0.0 or any(g.c(r) / 2.0 + g.a_A >= g.B(r) / 2.0
-                              for r in ((Richtung.X,) if g.streifen else tuple(Richtung))):
+                              for r in richtungen(g.streifen)):
             fehler.append(T("Der Absatz um die Stütze reicht bis an den Rand der Sohle."))
     if g.form in (Form.TROG, Form.VERTIEFUNG) and not 0.0 < g.alpha <= SENKRECHT + 1e-12:
         fehler.append(T("Die Neigung der Seiten muss grösser als 0° sein und höchstens 90°."))

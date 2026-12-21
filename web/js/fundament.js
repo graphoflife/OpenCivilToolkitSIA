@@ -30,7 +30,7 @@
  */
 
 import {
-  feld, materialwahl, verhaltenSchalter,
+  abscherenWahl, feld, materialwahl, verhaltenSchalter,
   wahlBlock, wahlSchalter, zweiSchalter,
 } from './bausteine.js';
 import { api } from './api.js';
@@ -235,7 +235,6 @@ function kapitel(art, f) {
   const wasser = material('wasser', t('Wasser'), t('Das Grundwasser: seine Raumlast ist γ_w'));
   const streifen = art === STREIFEN;
   const vertiefung = f.form === 'vertiefung';
-  const drainiert = f.verhalten === 'drainiert';
   const auflager = streifen
     ? { Wand: { zeichen: 'fu-wand', werte: ['c_x'] } }
     : {
@@ -292,12 +291,7 @@ function kapitel(art, f) {
       wort: stellungWort(katalog('verhalten'), f.verhalten),
       vor: [
         feld(t('Verhalten'), verhaltenSchalter(f.verhalten, setzen('verhalten')), ''),
-        drainiert ? feld(t('Abscheren'), wahlSchalter({
-          werte: katalog('grundbruch', 'abscheren'), gewaehlt: f.abscheren,
-          setzen: setzen('abscheren'), titel: t('Wie der Boden unter dem Fundament bricht'),
-        }), '') : null,
-        drainiert && f.abscheren !== 'oertlich'
-          ? el('p.hinweis', { text: katalog('grundbruch', 'hinweis_abscheren') }) : null,
+        ...abscherenWahl(f.verhalten, f.abscheren, setzen('abscheren')),
       ],
       nach: [gebundene(f)],
     },

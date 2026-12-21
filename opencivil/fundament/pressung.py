@@ -253,11 +253,6 @@ def sohlpressung(N: float, M_x: float, M_y: float, B_x: float, B_y: float) -> Op
     return _newton(N, M_x, M_y, B_x, B_y)
 
 
-def streifenpressung(N: float, M: float, B: float) -> Optional[Pressung]:
-    """Die Pressung unter einem Streifen der Breite B, je Meter: N in N/m, M in Nm/m."""
-    return sohlpressung(N, M, 0.0, B, 1.0)
-
-
 def steifigkeit(*, E: float, M_E: float, d: float, l: float) -> float:
     """
     Die relative Steifigkeit ``K = (1/12) · (E/M_E) · (d/l)³`` des Buchs
@@ -265,12 +260,3 @@ def steifigkeit(*, E: float, M_E: float, d: float, l: float) -> float:
     ``l`` die Länge in der Richtung, um die es geht.
     """
     return E / M_E * (d / l) ** 3 / 12.0
-
-
-def pohl_w(e_x_bezogen: float, e_y_bezogen: float) -> Optional[float]:
-    """
-    Der Beiwert w der Tabelle G des Buchs: die grösste Pressung, bezogen auf
-    N/A, bei der Ausmitte ``e_x/B_x``, ``e_y/B_y`` -- für die Probe.
-    """
-    p = sohlpressung(1.0, e_x_bezogen, e_y_bezogen, 1.0, 1.0)
-    return None if p is None else p.maximum

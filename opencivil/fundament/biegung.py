@@ -25,8 +25,8 @@ from opencivil.fundament import schnitte
 from opencivil.fundament.bauteil import Lastfaktor
 from opencivil.fundament.gemeinsam import (
     REFERENZ_BIEGUNG, STUETZE_ZIEHT, UEBERBEWEHRT, Fundamentnachweis, a_s_schreiben,
-    bewehrung_je_meter, biegewiderstand_schreiben, breite_schreiben, d_schreiben, fall_des_teils,
-    hoehe_schreiben, ohne_druck, stelle_schreiben,
+    bewehrung_je_meter, biegewiderstand_schreiben, d_schreiben, fall_des_teils, hoehe_schreiben,
+    ohne_druck, sohlbreite, stelle_schreiben,
 )
 from opencivil.fundament.geometrie import quer
 from opencivil.fundament.herleitung import kraft, meter, moment, pressung
@@ -64,8 +64,8 @@ class Biegung(Fundamentnachweis):
             return Fallausgang(ausgang=UNBESCHRAENKT, begruendung=OHNE_EINWIRKUNG)
         h = hoehe_schreiben(p, w, e, stelle.h_s)
         d = d_schreiben(p, w, e, b, r, h)
-        M_Rd = biegewiderstand_schreiben(p, w, e, b, stelle, a_s_schreiben(p, w, e, r), d,
-                                          breite_schreiben(p, w, e, b, r))
+        M_Rd = biegewiderstand_schreiben(p, w, e, b, stelle.form, stelle.widerstand,
+                                          a_s_schreiben(p, w, e, r), d, sohlbreite(e, b, r))
         if M_Rd is None:
             return Fallausgang(ausgang=VERFEHLT, begruendung=UEBERBEWEHRT)
         v = Vergleich(M_Ed, M_Rd)
@@ -86,11 +86,9 @@ class Druckzonenhoehe(Fundamentnachweis):
         if hindernis:
             return Fallausgang(ausgang=NICHT_FUEHRBAR, begruendung=hindernis)
         g, bew, r = b.geometrie, b.bewehrung, teil.richtung
-        s = g.anschnitt(r)
-        breite = 1.0 if g.streifen else g.B(quer(r))
         d_si = bew.d(r, g.h)
-        wid = schnitte.biegewiderstand(g.querschnitt(r, s), bew.a_s(r) * breite, e.g("f_yd").si,
-                                       e.g("f_cd").si, d_si)
+        wid = schnitte.biegewiderstand(g.querschnitt(r, g.anschnitt(r)), bew.a_s(r) * g.B(quer(r)),
+                                       e.g("f_yd").si, e.g("f_cd").si, d_si)
         d = d_schreiben(p, w, e, b, r, e["h"])
         if wid is None:
             return Fallausgang(ausgang=VERFEHLT, begruendung=UEBERBEWEHRT)
@@ -171,19 +169,16 @@ class ObereBewehrung(Fundamentnachweis):
             return Fallausgang(ausgang=VERFEHLT, begruendung=T(
                 "Die Fuge klafft: Über dem abgehobenen Teil hängt das Gewicht am Fundament, und "
                 "ohne obere Bewehrung trägt es nichts."))
-        breite = 1.0 if streifen else g.B(quer(r))
-        h_s = g.hoehe_im_schnitt(r, s)
-        d_si = bew.d_oben(h_s)
-        stelle = schnitte.Biegestelle(r, s, seite, True, M_A, h_s, d_si, g.querschnitt(r, s),
-                                      breite, schnitte.biegewiderstand(
-                                          g.querschnitt(r, s), bew.a_s_oben * breite,
-                                          e.g("f_yd").si, e.g("f_cd").si, d_si, von_oben=False))
+        d_si = bew.d_oben(g.hoehe_im_schnitt(r, s))
+        form = g.querschnitt(r, s)
+        wid = schnitte.biegewiderstand(form, bew.a_s_oben * g.B(quer(r)), e.g("f_yd").si,
+                                       e.g("f_cd").si, d_si, von_oben=False)
         d = w.laenge("d_o", "d_o", d_si, stellen=0)
         p.formel(d, r"@h - @c_o - @phi_o", {"h": e["h"], "c_o": e["c_o"], "phi_o": e["phi_o"]},
                  titel=T("Statische Höhe oben, bis zur Mitte beider Lagen"),
                  name="Statische Höhe oben")
         a_s = bewehrung_je_meter(p, w, e, "phi_o", "s_o", "a_so", "a_{s,o}")
-        M_Rd = biegewiderstand_schreiben(p, w, e, b, stelle, a_s, d, breite_schreiben(p, w, e, b, r),
+        M_Rd = biegewiderstand_schreiben(p, w, e, b, form, wid, a_s, d, sohlbreite(e, b, r),
                                           oben=True)
         if M_Rd is None:
             return Fallausgang(ausgang=VERFEHLT, begruendung=UEBERBEWEHRT)

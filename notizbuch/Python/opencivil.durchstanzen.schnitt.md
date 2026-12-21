@@ -1,5 +1,5 @@
 ---
-erzeugt: 53a9994cb4c1
+erzeugt: 492134b84d23
 art: modul
 tags: [modul]
 ---
@@ -322,13 +322,14 @@ Polygon der Fläche, die er umschliesst, und wie er heisst.
 ### kandidaten_stuetze
 
 ```python
-def kandidaten_stuetze(stuetze: Stuetzenflaeche, abstand: float, eckenbereich: float, raender: Sequence[Halbebene]=()) -> List[Kandidat]
+def kandidaten_stuetze(stuetze: Stuetzenflaeche, abstand: float, eckenbereich: float, raender: Sequence[Halbebene]=(), *, nur_geschlossen: bool=False) -> List[Kandidat]
 ```
 
 Die möglichen Schnitte um eine Stütze im Abstand `abstand`: der
 geschlossene und, je Teilmenge der Plattenränder, der Schnitt, der zu
-diesen Rändern läuft (Figur 22d). Zum Rand verlängert wird der Kern: er
-reicht dann bis über den Rand hinaus, und was jenseits liegt, zählt nicht.
+diesen Rändern läuft (Figur 22d); mit `nur_geschlossen` nur der
+geschlossene. Zum Rand verlängert wird der Kern: er reicht dann bis
+über den Rand hinaus, und was jenseits liegt, zählt nicht.
 
 Eine Strecke entlang einer Seite der Stütze zählt `eckenbereich` von
 jeder Ecke her (1.5·d_v, Figur 23a); eine, die zum Rand läuft, ganz –

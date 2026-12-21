@@ -14,7 +14,7 @@ from __future__ import annotations
 
 import math
 from dataclasses import dataclass
-from typing import Any, List, Optional
+from typing import List, Optional
 
 from opencivil.core.berechnung import Eingaben
 from opencivil.core.ebene import in_konvex
@@ -36,7 +36,7 @@ from opencivil.fundament.gemeinsam import (
     ohne_druck,
 )
 from opencivil.fundament.herleitung import kraft, meter
-from opencivil.nachweis.querkraft_ohne_buegel import beiwert_k_g, tau_cd_wert
+from opencivil.nachweis.querkraft_ohne_buegel import tau_cd_wert
 from opencivil.querschnitt.platte import Richtung
 
 
@@ -79,9 +79,7 @@ class Durchstanzen(Fundamentnachweis):
     THEMA = T("Durchstanzen")
     ART = "DS"
     FELD = "durchstanzen"
-
-    def vorweg(self, e, p, b) -> Any:
-        return beiwert_k_g(p, self.id, e["D_max"], e["f_ck"])
+    MIT_K_G = True
 
     def ein_teil(self, e, p, w, b, teil, k_g) -> Fallausgang:
         fall = fall_des_teils(b, teil)
@@ -91,7 +89,7 @@ class Durchstanzen(Fundamentnachweis):
         d_v = d_mittel_schreiben(p, w, e, b)
         psi = _psi_schreiben(p, w, e, b, d_v)
         punkte = self._punkte(e, b, fall, k_g.groesse.si, psi.groesse.si)
-        punkt = min(punkte, key=lambda q: q.grad)
+        punkt = schnitte.massgebend(punkte)
         if len(punkte) > 1:
             p.text(T("Geschnitten d_v/2 um die Stütze und an {n} {n:Stelle|Stellen} weiter aussen "
                      "auf der Schräge, je mit der kleinsten Höhe auf dem Schnitt; hier der "
@@ -101,12 +99,10 @@ class Durchstanzen(Fundamentnachweis):
 
     def _punkte(self, e: Eingaben, b: Fundamentbefund, fall: Lastfall, k_g: float,
                 psi: float) -> List[Durchstanzpunkt]:
-        g, bew = b.geometrie, b.bewehrung
         tau_cd = e.g("tau_cd").si
-        k = fall.kombination
-        e_u = math.hypot(k.M_x.si, k.M_y.si) / fall.N if fall.N > 0.0 else 0.0
+        e_u = _ausmitte(fall)
         punkte = []
-        for schnitt in schnitte.rundschnitte(g, bew.d_mittel):
+        for schnitt in b.rundschnitte:
             d_v = schnitt.d_v
             abzug = fall.beton.ueber(schnitt.polygon)[0]
             b_kreis = kreisdurchmesser(schnitt.flaeche)
@@ -143,16 +139,9 @@ class Durchstanzen(Fundamentnachweis):
                  name="Massgebende Querkraft beim Durchstanzen")
         if q.V_red <= 0.0:
             return Fallausgang(ausgang=UNBESCHRAENKT, begruendung=OHNE_EINWIRKUNG)
-        k_e = _k_e_schreiben(p, w, k, V_d, A, q)
-        k_r = w.zahl("k_r", "k_r", q.k_r, stellen=3)
-        p.formel(k_r, r"\min\left[2;\ \frac{1}{0.45 + 0.18 \cdot @psi \cdot @d \cdot @k_g}\right]",
-                 {"psi": psi, "d": d_v, "k_g": k_g}, empirisch={"d": MM},
-                 titel=T("Beiwert der Rotation"), referenz=REFERENZ_K_R, name="Beiwert k_r")
-        V_Rd = kraft(w, "V_Rd", "V_{Rd,c}", q.V_Rd, False)
-        p.formel(V_Rd, r"@k_r \cdot @tau_cd \cdot @d_v \cdot @k_e \cdot @u",
-                 {"k_r": k_r, "tau_cd": tau_cd_wert(w, e), "d_v": d_v, "k_e": k_e, "u": u},
-                 titel=T("Durchstanzwiderstand ohne Durchstanzbewehrung"),
-                 referenz=REFERENZ_DURCHSTANZEN, name="Durchstanzwiderstand")
+        k_e = _k_e_schreiben(p, w, k, V_d, A, q.e_u, q.b, q.k_e)
+        k_r = _k_r_schreiben(p, w, q.k_r, psi, d_v, k_g)
+        V_Rd = _widerstand_schreiben(p, w, e, q.V_Rd, k_r, d_v, k_e, u, platte=False)
         v = Vergleich(V_red, V_Rd)
         v.bedingung(p, T("Querkraft gegen Durchstanzwiderstand"))
         if v.erfuellt:
@@ -194,27 +183,59 @@ def _psi_schreiben(p: Protokoll, w: Zwischenwerte, e: Eingaben, b: Fundamentbefu
     return psi
 
 
-def _k_e_schreiben(p: Protokoll, w: Zwischenwerte, k, V_d: Wert, A: Wert,
-                   q: Durchstanzpunkt) -> Wert:
-    """k_e aus der Ausmitte der Stützenlast (57)."""
-    if q.e_u == 0.0:
+def _ausmitte(fall: Lastfall) -> float:
+    """e_u, die Ausmitte der Stützenlast aus ihren Momenten -- null ohne Druck."""
+    k = fall.kombination
+    return math.hypot(k.M_x.si, k.M_y.si) / fall.N if fall.N > 0.0 else 0.0
+
+
+def _k_e_schreiben(p: Protokoll, w: Zwischenwerte, k, V_d: Wert, A: Wert, e_u_si: float,
+                   b_si: float, k_e_si: float) -> Wert:
+    """k_e aus der Ausmitte der Stützenlast (57): ``e_u_si``, ``b_si`` und ``k_e_si`` gerechnet."""
+    if e_u_si == 0.0:
         k_e = w.zahl("k_e", "k_e", 1.0, stellen=3)
         p.wert(k_e, titel=T("Ohne Moment der Stütze keine Ausmitte"), referenz=REFERENZ_K_E)
         return k_e
     M_x = w.wert("M_x", "M_x", k.M_x, 1)
     M_y = w.wert("M_y", "M_y", k.M_y, 1)
-    e_u = meter(w, "e_u", "e_u", q.e_u)
+    e_u = meter(w, "e_u", "e_u", e_u_si)
     p.formel(e_u, r"\frac{\sqrt{@M_x^{2} + @M_y^{2}}}{@V_d}", {"M_x": M_x, "M_y": M_y, "V_d": V_d},
              titel=T("Ausmitte der Stützenlast zum Schwerpunkt des Schnitts"),
              referenz=REFERENZ_K_E, name="Ausmitte der Stützenlast")
-    b_kreis = meter(w, "b_u", "b", q.b)
+    b_kreis = meter(w, "b_u", "b", b_si)
     p.formel(b_kreis, r"\sqrt{\frac{4 \cdot @A}{\pi}}", {"A": A},
              titel=T("Durchmesser des Kreises gleicher Fläche"), referenz=REFERENZ_K_E,
              name="Durchmesser des flächengleichen Kreises")
-    k_e = w.zahl("k_e", "k_e", q.k_e, stellen=3)
+    k_e = w.zahl("k_e", "k_e", k_e_si, stellen=3)
     p.formel(k_e, r"\frac{1}{1 + \frac{@e_u}{@b}}", {"e_u": e_u, "b": b_kreis},
              titel=T("Beiwert der Ausmitte"), referenz=REFERENZ_K_E, name="Beiwert k_e")
     return k_e
+
+
+def _k_r_schreiben(p: Protokoll, w: Zwischenwerte, k_r_si: float, psi: Wert, d: Wert,
+                   k_g: Wert) -> Wert:
+    """k_r nach (59), gerechnet als ``k_r_si``, mit seiner Zeile."""
+    k_r = w.zahl("k_r", "k_r", k_r_si, stellen=3)
+    p.formel(k_r, r"\min\left[2;\ \frac{1}{0.45 + 0.18 \cdot @psi \cdot @d \cdot @k_g}\right]",
+             {"psi": psi, "d": d, "k_g": k_g}, empirisch={"d": MM},
+             titel=T("Beiwert der Rotation"), referenz=REFERENZ_K_R, name="Beiwert k_r")
+    return k_r
+
+
+def _widerstand_schreiben(p: Protokoll, w: Zwischenwerte, e: Eingaben, V_Rd_si: float,
+                          k_r: Wert, d_v: Wert, k_e: Wert, u: Wert, *, platte: bool) -> Wert:
+    """
+    V_Rd,c nach (58), gerechnet als ``V_Rd_si``, mit seiner Zeile: um die
+    Stütze oder in der Platte.
+    """
+    V_Rd = kraft(w, "V_Rd", "V_{Rd,c}", V_Rd_si, False)
+    p.formel(V_Rd, r"@k_r \cdot @tau_cd \cdot @d_v \cdot @k_e \cdot @u",
+             {"k_r": k_r, "tau_cd": tau_cd_wert(w, e), "d_v": d_v, "k_e": k_e, "u": u},
+             titel=(T("Durchstanzwiderstand der Platte") if platte
+                    else T("Durchstanzwiderstand ohne Durchstanzbewehrung")),
+             referenz=REFERENZ_DURCHSTANZEN,
+             name="Durchstanzwiderstand der Platte" if platte else "Durchstanzwiderstand")
+    return V_Rd
 
 
 class DurchstanzenPlatte(Fundamentnachweis):
@@ -232,9 +253,7 @@ class DurchstanzenPlatte(Fundamentnachweis):
     THEMA = T("Durchstanzen der Bodenplatte")
     ART = "DSP"
     FELD = "durchstanzen_platte"
-
-    def vorweg(self, e, p, b) -> Wert:
-        return beiwert_k_g(p, self.id, e["D_max"], e["f_ck"])
+    MIT_K_G = True
 
     def ein_teil(self, e, p, w, b, teil, k_g) -> Optional[Fallausgang]:
         fall = fall_des_teils(b, teil)
@@ -272,24 +291,15 @@ class DurchstanzenPlatte(Fundamentnachweis):
         p.wert(u, titel=T("Umfang des Schnitts; an Seiten über 3·d_v zählen je 1.5·d_v von der "
                           "Ecke"), referenz=REFERENZ_PLATTE)
         psi = _psi_schreiben(p, w, e, b, d_P)
-        k_r = w.zahl("k_r", "k_r", beiwert_k_r(psi.groesse.si, d_P.groesse.si, k_g.groesse.si),
-                     stellen=3)
-        p.formel(k_r, r"\min\left[2;\ \frac{1}{0.45 + 0.18 \cdot @psi \cdot @d \cdot @k_g}\right]",
-                 {"psi": psi, "d": d_P, "k_g": k_g}, empirisch={"d": MM},
-                 titel=T("Beiwert der Rotation"), referenz=REFERENZ_K_R, name="Beiwert k_r")
-        k = fall.kombination
-        e_u = math.hypot(k.M_x.si, k.M_y.si) / fall.N if fall.N > 0.0 else 0.0
+        k_r = _k_r_schreiben(p, w, beiwert_k_r(psi.groesse.si, d_P.groesse.si, k_g.groesse.si),
+                             psi, d_P, k_g)
+        e_u = _ausmitte(fall)
         b_kreis = kreisdurchmesser(auswertung.flaeche)
-        punkt = Durchstanzpunkt(schnitte.Rundschnitt(0.0, d_P.groesse.si, auswertung), 0.0,
-                                V_red.groesse.si, e_u, b_kreis, beiwert_k_e(e_u, b_kreis),
-                                k_r.groesse.si, 0.0)
-        k_e = _k_e_schreiben(p, w, k, V_d, A, punkt)
-        V_Rd = kraft(w, "V_Rd", "V_{Rd,c}", k_r.groesse.si * e.g("tau_cd").si * d_P.groesse.si
-                     * k_e.groesse.si * auswertung.u, False)
-        p.formel(V_Rd, r"@k_r \cdot @tau_cd \cdot @d_v \cdot @k_e \cdot @u",
-                 {"k_r": k_r, "tau_cd": tau_cd_wert(w, e), "d_v": d_P, "k_e": k_e, "u": u},
-                 titel=T("Durchstanzwiderstand der Platte"), referenz=REFERENZ_DURCHSTANZEN,
-                 name="Durchstanzwiderstand der Platte")
+        k_e = _k_e_schreiben(p, w, fall.kombination, V_d, A, e_u, b_kreis,
+                             beiwert_k_e(e_u, b_kreis))
+        V_Rd = _widerstand_schreiben(
+            p, w, e, k_r.groesse.si * e.g("tau_cd").si * d_P.groesse.si * k_e.groesse.si
+            * auswertung.u, k_r, d_P, k_e, u, platte=True)
         v = Vergleich(V_red, V_Rd)
         v.bedingung(p, T("Querkraft gegen Durchstanzwiderstand"))
         return Fallausgang(ausgang=v, begruendung=T("Schnitt in der Bodenplatte."))

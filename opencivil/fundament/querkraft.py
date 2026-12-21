@@ -23,13 +23,12 @@ from opencivil.core.sprache import T
 from opencivil.core.wert import Wert
 from opencivil.fundament import schnitte
 from opencivil.fundament.gemeinsam import (
-    REFERENZ_BIEGUNG, REFERENZ_PLATTE, Fundamentnachweis, breite_schreiben, d_platte_schreiben,
-    d_schreiben, fall_des_teils, hoehe_schreiben, ohne_druck,
+    REFERENZ_BIEGUNG, REFERENZ_PLATTE, Fundamentnachweis, d_platte_schreiben, d_schreiben,
+    fall_des_teils, hoehe_schreiben, ohne_druck, sohlbreite,
 )
 from opencivil.fundament.herleitung import kraft, meter
 from opencivil.nachweis.querkraft_ohne_buegel import (
-    PLASTISCH, REFERENZ_DEHNUNG, REFERENZ_PLASTISCH, beiwert_k_g, protokoll_ohne_buegel,
-    tau_cd_wert,
+    PLASTISCH, REFERENZ_DEHNUNG, REFERENZ_PLASTISCH, protokoll_ohne_buegel, tau_cd_wert,
 )
 from opencivil.querschnitt.platte import Richtung
 
@@ -47,9 +46,7 @@ class Querkraft(Fundamentnachweis):
     THEMA = T("Querkraft")
     ART = "V"
     FELD = "querkraft"
-
-    def vorweg(self, e, p, b) -> Wert:
-        return beiwert_k_g(p, self.id, e["D_max"], e["f_ck"])
+    MIT_K_G = True
 
     def ein_teil(self, e, p, w, b, teil, k_g) -> Fallausgang:
         fall = fall_des_teils(b, teil)
@@ -99,7 +96,7 @@ class Querkraft(Fundamentnachweis):
             V_Rd = v_Rd
         else:
             V_Rd = kraft(w, "V_Rd", "V_{Rd}", stelle.V_Rd, False)
-            p.formel(V_Rd, r"@v_Rd \cdot @B", {"v_Rd": v_Rd, "B": breite_schreiben(p, w, e, b, r)},
+            p.formel(V_Rd, r"@v_Rd \cdot @B", {"v_Rd": v_Rd, "B": sohlbreite(e, b, r)},
                      titel=T("Querkraftwiderstand über die ganze Breite"),
                      name="Querkraftwiderstand über die Breite")
         v = Vergleich(V_Ed, V_Rd)
@@ -150,9 +147,7 @@ class QuerkraftPlatte(Fundamentnachweis):
     THEMA = T("Querkraft der Bodenplatte")
     ART = "VP"
     FELD = "querkraft_platte"
-
-    def vorweg(self, e, p, b) -> Wert:
-        return beiwert_k_g(p, self.id, e["D_max"], e["f_ck"])
+    MIT_K_G = True
 
     def ein_teil(self, e, p, w, b, teil, k_g) -> Optional[Fallausgang]:
         fall = fall_des_teils(b, teil)
@@ -169,7 +164,7 @@ class QuerkraftPlatte(Fundamentnachweis):
             p.text(T("Der Schnitt in der Platte liegt ausserhalb der Sohle: Durch ihn geht keine "
                      "Pressung."))
             return None
-        seiten = [s for s, mit in ((1, g.platte_plus), (-1, g.platte_minus)) if mit]
+        seiten = [s for s in (1, -1) if g.platte_auf(s)]
         V_Ed = kraft(w, "V_Ed", "V_{Ed}", max(fall.beton.jenseits(Richtung.X, x_V, s)[0]
                                               for s in seiten), True)
         p.wert(V_Ed, titel=T("Querkraft am Schnitt: die Pressung unter der Sohle jenseits von ihm"))

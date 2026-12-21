@@ -1,5 +1,5 @@
 ---
-erzeugt: 0e9a9659a586
+erzeugt: b5a8d91d905d
 art: modul
 tags: [modul]
 ---
@@ -340,6 +340,7 @@ nicht nachrechnen konnte.
 
 - [[opencivil.durchstanzen.nachweis]]
 - [[opencivil.fundament.durchstanzen]]
+- [[opencivil.fundament.gemeinsam]]
 - [[opencivil.fundament.querkraft]]
 - [[opencivil.fundament.schnitte]]
 - [[opencivil.nachweis.kennzahlen]]

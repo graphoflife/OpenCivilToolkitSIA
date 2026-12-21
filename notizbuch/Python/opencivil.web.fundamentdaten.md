@@ -1,5 +1,5 @@
 ---
-erzeugt: 46b8d0a04612
+erzeugt: 4742ac4ad8c8
 art: modul
 tags: [modul]
 ---
@@ -43,14 +43,6 @@ def leer(meldungen: List[Dict[str, Any]]) -> Dict[str, Any]
 ```
 
 Ohne Befund: nichts zu zeichnen, nur, warum ([[opencivil.web.zeichendaten#unfertig|opencivil.web.zeichendaten.unfertig]]).
-
-### _seite_mit_platte
-
-```python
-def _seite_mit_platte(g: Geometrie, seite: int) -> bool
-```
-
-Ob auf der Seite `seite` (+1, −1) in x eine Bodenplatte liegt.
 
 ### _schnitt
 
@@ -155,11 +147,11 @@ wo die Fuge zu klaffen beginnt, dort – dazwischen ist sie gerade.
 def _faelle(befund: Fundamentbefund, streifen: bool) -> List[Dict[str, Any]]
 ```
 
-Je Kombination und Gewicht: Name, die Kräfte an der Sohle in kN und
-kNm – am Streifen je Meter –, die Pressung längs x, die gedrückte
-Fläche und je Ecke der Sohle x, y und die Pressung dort, null, wo die
-Fuge klafft. Ohne Gleichgewicht – die Resultierende ausserhalb der
-Sohle – keine Pressung.
+Je Kombination und Gewicht: Name, die Pressung längs x, die gedrückte
+Fläche, je Ecke der Sohle x, y und die Pressung dort, null, wo die Fuge
+klafft, und die Zeile der Legende mit N an der Sohle. Ohne
+Gleichgewicht – die Resultierende ausserhalb der Sohle – keine
+Pressung.
 
 ### _fallzeile
 

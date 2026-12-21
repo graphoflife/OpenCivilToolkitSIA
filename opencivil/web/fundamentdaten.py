@@ -31,7 +31,7 @@ from opencivil.core.sprache import T, verbunden
 from opencivil.fundament import schnitte
 from opencivil.fundament.bauteil import Betonfundament, Fundamentbefund
 from opencivil.fundament.gemeinsam import d_der_platte
-from opencivil.fundament.geometrie import Form, Geometrie
+from opencivil.fundament.geometrie import Form, Geometrie, richtungen
 from opencivil.fundament.pressung import Pressung
 from opencivil.projekt import Aufbau
 from opencivil.projekt.aufbau.fundament import baugrund_lesen
@@ -53,7 +53,6 @@ def situation(aufbau: Aufbau, kennung: str, loesung: Loesung) -> Dict[str, Any]:
         d = fundament.definitionen.get(kurz)
         return loesung.werte[d.id].groesse.si if d is not None and d.id in loesung.werte else 0.0
 
-    eintrag = teil.eintrag
     return {
         "streifen": g.streifen,
         "form": g.form.value,
@@ -67,8 +66,6 @@ def situation(aufbau: Aufbau, kennung: str, loesung: Loesung) -> Dict[str, Any]:
         "schnitte": _schnitte(g, befund, d_der_platte(wert("h_P"), wert("c_u"), wert("phi_P"))
                               if g.form is Form.VERTIEFUNG else 0.0),
         "faelle": _faelle(befund, g.streifen),
-        "gebunden": [{"kennung": k, "liste": b.liste, "name": b.name}
-                     for k, b in eintrag.gebunden().items()],
         "legende": [*_stabzeilen(befund), *_legende(g, befund)],
         "meldungen": [],
     }
@@ -78,21 +75,12 @@ def leer(meldungen: List[Dict[str, Any]]) -> Dict[str, Any]:
     """Ohne Befund: nichts zu zeichnen, nur, warum (:func:`opencivil.web.zeichendaten.unfertig`)."""
     return {"streifen": False, "form": "", "schnitt": None, "grundriss": None, "stuetze": None,
             "auflast": None, "baugrund": None, "bewehrung": [], "schnitte": None, "faelle": [],
-            "gebunden": [], "legende": [], "meldungen": meldungen}
+            "legende": [], "meldungen": meldungen}
 
 
 # ===========================================================================
 # Die Form
 # ===========================================================================
-
-
-def _seite_mit_platte(g: Geometrie, seite: int) -> bool:
-    """Ob auf der Seite ``seite`` (+1, −1) in x eine Bodenplatte liegt."""
-    if g.form is not Form.VERTIEFUNG:
-        return False
-    if not g.streifen:
-        return True
-    return g.platte_plus if seite > 0 else g.platte_minus
 
 
 def _schnitt(g: Geometrie) -> Dict[str, Any]:
@@ -112,21 +100,21 @@ def _schnitt(g: Geometrie) -> Dict[str, Any]:
     elif g.form is Form.VERTIEFUNG:
         unterkante = h - g.h_P
         rechts = ([(rand, 0.0), (rand + g.u, unterkante), (rand + g.u, h)]
-                  if _seite_mit_platte(g, 1) else [(rand, 0.0), (rand, h)])
+                  if g.platte_auf(1) else [(rand, 0.0), (rand, h)])
         links = ([(-rand - g.u, h), (-rand - g.u, unterkante), (-rand, 0.0)]
-                 if _seite_mit_platte(g, -1) else [(-rand, h), (-rand, 0.0)])
+                 if g.platte_auf(-1) else [(-rand, h), (-rand, 0.0)])
         umriss = [*rechts, *links]
     else:
         umriss = [(-rand, 0.0), (rand, 0.0), (rand, h), (-rand, h)]
     platte = [{"seite": seite, "von": seite * (rand + g.u), "unten": h - g.h_P, "oben": h}
-              for seite in (-1, 1) if _seite_mit_platte(g, seite)]
+              for seite in (-1, 1) if g.platte_auf(seite)]
     return {"umriss": [list(p) for p in umriss], "platte": platte, "h": h}
 
 
 def _oben_x(g: Geometrie) -> Tuple[float, float]:
     """Wie weit der Umriss oben in x reicht, links und rechts der Achse -- am Trog und neben der Platte weiter."""
-    links = g.B_x / 2.0 + (g.u if _seite_mit_platte(g, -1) or g.form is Form.TROG else 0.0)
-    rechts = g.B_x / 2.0 + (g.u if _seite_mit_platte(g, 1) or g.form is Form.TROG else 0.0)
+    links = g.B_x / 2.0 + (g.u if g.platte_auf(-1) or g.form is Form.TROG else 0.0)
+    rechts = g.B_x / 2.0 + (g.u if g.platte_auf(1) or g.form is Form.TROG else 0.0)
     return -links, rechts
 
 
@@ -157,14 +145,12 @@ def _baugrund(aufbau: Aufbau, kennung: str, g: Geometrie) -> Dict[str, Any]:
     innen = None
     if g.form is Form.VERTIEFUNG:
         wand = g.c_x / 2.0
-        innen = [None if _seite_mit_platte(g, -1) else -wand,
-                 None if _seite_mit_platte(g, 1) else wand]
+        innen = [None if g.platte_auf(-1) else -wand, None if g.platte_auf(1) else wand]
     return {
         "t": t, "wasser": t - grenzen.profil.t_w, "innen": innen,
         "schichten": [{"name": s.name, "boden": boden.name, "oben": t - oben, "unten": t - unten}
                       for (s, boden), (oben, unten) in zip(grenzen.schichten,
                                                            grenzen.profil.grenzen)],
-        "sohle_im_boden": eintrag.schichten[grenzen.unter_der_sohle].name,
     }
 
 
@@ -249,20 +235,19 @@ def _schnitte(g: Geometrie, befund: Fundamentbefund, d_P: float) -> Dict[str, An
     geschlossene Vielecke um die Stütze, in der Bodenplatte ihr Schnitt.
     """
     bew = befund.bewehrung
-    richtungen = (Richtung.X,) if g.streifen else (Richtung.X, Richtung.Y)
     heraus: Dict[str, Any] = {
-        "biegung": {r.value: [s for s, _ in schnitte.biegestellen(g, r)] for r in richtungen},
+        "biegung": {r.value: [s for s, _ in schnitte.biegestellen(g, r)]
+                    for r in richtungen(g.streifen)},
         "querkraft": {r.value: schnitte.querkraftstellen(g, r, lambda h_s, r=r: bew.d(r, h_s))
-                      for r in richtungen},
+                      for r in richtungen(g.streifen)},
         "durchstanzen": [], "platte": None, "platte_x": [],
     }
     if not g.streifen:
-        heraus["durchstanzen"] = [_punkte(s.polygon)
-                                  for s in schnitte.rundschnitte(g, bew.d_mittel)]
+        heraus["durchstanzen"] = [_punkte(s.polygon) for s in befund.rundschnitte]
     if g.form is Form.VERTIEFUNG and d_P > 0.0:
         if g.streifen:
             x_V = schnitte.schnitt_der_platte_am_streifen(g, d_P)
-            heraus["platte_x"] = [seite * x_V for seite in (-1, 1) if _seite_mit_platte(g, seite)]
+            heraus["platte_x"] = [seite * x_V for seite in (-1, 1) if g.platte_auf(seite)]
         else:
             kandidat = schnitte.schnitt_in_der_platte(g, d_P)
             if kandidat is not None:
@@ -296,11 +281,11 @@ def _verlauf(p: Pressung) -> List[List[float]]:
 
 def _faelle(befund: Fundamentbefund, streifen: bool) -> List[Dict[str, Any]]:
     """
-    Je Kombination und Gewicht: Name, die Kräfte an der Sohle in kN und
-    kNm -- am Streifen je Meter --, die Pressung längs x, die gedrückte
-    Fläche und je Ecke der Sohle x, y und die Pressung dort, null, wo die
-    Fuge klafft. Ohne Gleichgewicht -- die Resultierende ausserhalb der
-    Sohle -- keine Pressung.
+    Je Kombination und Gewicht: Name, die Pressung längs x, die gedrückte
+    Fläche, je Ecke der Sohle x, y und die Pressung dort, null, wo die Fuge
+    klafft, und die Zeile der Legende mit N an der Sohle. Ohne
+    Gleichgewicht -- die Resultierende ausserhalb der Sohle -- keine
+    Pressung.
     """
     heraus = []
     for fall in befund.faelle:
@@ -308,9 +293,6 @@ def _faelle(befund: Fundamentbefund, streifen: bool) -> List[Dict[str, Any]]:
             p = fall.pressungen.get(faktor)
             heraus.append({
                 "name": verbunden((fall.name, faktor.beschriftung), " – "),
-                "kombination": fall.name, "art": fall.kombination.art.value,
-                "faktor": faktor.value,
-                "N": s.N / 1e3, "M_x": s.M_x / 1e3, "M_y": s.M_y / 1e3,
                 "verlauf": _verlauf(p) if p is not None else [],
                 "gedrueckt": [list(q) for q in p.gedrueckt()] if p is not None else [],
                 "ecken": ([[x, y, p.sigma(x, y) / 1e3] for x, y in p.sohle]

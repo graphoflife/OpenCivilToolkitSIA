@@ -1,5 +1,5 @@
 ---
-erzeugt: 07157cefbd0d
+erzeugt: c8a16cf5c331
 art: modul
 tags: [modul]
 ---
@@ -32,12 +32,7 @@ Dehnung aus dem Moment am Schnitt (39).
 - `THEMA = T('Querkraft')`
 - `ART = 'V'`
 - `FELD = 'querkraft'`
-
-#### Querkraft.vorweg
-
-```python
-def vorweg(self, e, p, b) -> Wert
-```
+- `MIT_K_G = True`
 
 #### Querkraft.ein_teil
 
@@ -72,12 +67,7 @@ Sohle, geht nichts durch ihn, und es gibt keinen Nachweis.
 - `THEMA = T('Querkraft der Bodenplatte')`
 - `ART = 'VP'`
 - `FELD = 'querkraft_platte'`
-
-#### QuerkraftPlatte.vorweg
-
-```python
-def vorweg(self, e, p, b) -> Wert
-```
+- `MIT_K_G = True`
 
 #### QuerkraftPlatte.ein_teil
 

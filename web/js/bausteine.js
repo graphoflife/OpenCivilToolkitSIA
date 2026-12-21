@@ -354,6 +354,23 @@ export function verhaltenSchalter(gewaehlt, setzen) {
 }
 
 /**
+ * Wie der Boden unter einem Fundament bricht, allgemein oder örtlich, mit
+ * dem Hinweis, solange es allgemein ist -- im Grundbruch und im Fundament,
+ * das ihn bindet. Nur drainiert: undrainiert gibt es keinen
+ * Reibungswinkel, den das örtliche Abscheren mindern könnte.
+ */
+export function abscherenWahl(verhalten, gewaehlt, setzen) {
+  if (verhalten !== 'drainiert') return [];
+  return [
+    feld(t('Abscheren'), wahlSchalter({
+      werte: katalog('grundbruch', 'abscheren'), gewaehlt, setzen,
+      titel: t('Wie der Boden unter dem Fundament bricht'),
+    }), ''),
+    gewaehlt === 'oertlich' ? null : el('p.hinweis', { text: katalog('grundbruch', 'hinweis_abscheren') }),
+  ];
+}
+
+/**
  * Eine Gruppe einer Liste, die auf- und zuklappt -- zu Beginn zu (Benutzer,
  * 2026-10-24). `offen` merkt sich die Titel der aufgeklappten; das ist
  * Ansichtssache, nicht Teil des Projekts. `klasse` gibt die Namen: die

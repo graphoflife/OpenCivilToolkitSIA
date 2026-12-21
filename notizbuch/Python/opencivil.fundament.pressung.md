@@ -1,5 +1,5 @@
 ---
-erzeugt: 3ad57f8d043e
+erzeugt: 01c0440b3733
 art: modul
 tags: [modul]
 ---
@@ -227,14 +227,6 @@ Die Pressung unter der Sohle B_x × B_y aus N (Druck positiv) und den
 Momenten – `None` ohne Gleichgewicht: ohne Druck oder mit der
 Resultierenden auf oder ausserhalb des Rands der Sohle.
 
-### streifenpressung
-
-```python
-def streifenpressung(N: float, M: float, B: float) -> Optional[Pressung]
-```
-
-Die Pressung unter einem Streifen der Breite B, je Meter: N in N/m, M in Nm/m.
-
 ### steifigkeit
 
 ```python
@@ -244,15 +236,6 @@ def steifigkeit(*, E: float, M_E: float, d: float, l: float) -> float
 Die relative Steifigkeit `K = (1/12) · (E/M_E) · (d/l)³` des Buchs
 (Kap. 11.3): `E` des Fundaments, `M_E` des Bodens, `d` die Dicke,
 `l` die Länge in der Richtung, um die es geht.
-
-### pohl_w
-
-```python
-def pohl_w(e_x_bezogen: float, e_y_bezogen: float) -> Optional[float]
-```
-
-Der Beiwert w der Tabelle G des Buchs: die grösste Pressung, bezogen auf
-N/A, bei der Ausmitte `e_x/B_x`, `e_y/B_y` – für die Probe.
 
 
 ## Konstanten

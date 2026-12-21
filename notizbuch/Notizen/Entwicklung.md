@@ -7,6 +7,36 @@ Wer das Werkzeug bloss benutzen will, liest [README.md](../../README.md).
 
 ---
 
+## 2026-12-21 · Fundamente: einfacher bei gleichen Zahlen
+
+Danach die beiden Apps durchgesehen (Benutzer: «/simplify so viel das
+geht»), ohne dass sich eine Zahl, ein Satz der Herleitung oder die
+gespeicherte Form ändert: Schnappschuss und Datenfassungen blieben
+gleich, der Wertevergleich bis auf die Felder des Bilds, die wegfielen.
+
+- **Wo die Platte liegt,** sagt eine Regel, `Geometrie.platte_auf(seite)`:
+  am Einzelfundament ringsum, am Streifen auf +x, mit `platte_minus` auch
+  auf −x. Daneben stand bis dahin ein `platte_plus`, das immer wahr war.
+- **An einer Stelle statt mehrfach:** die Richtungen, in denen ein
+  Fundament trägt (`geometrie.richtungen`); k_g vor Querkraft und
+  Durchstanzen (`Fundamentnachweis.MIT_K_G`); beim Durchstanzen von
+  Stütze und Platte die Formeln von k_r, k_e und V_Rd – die Formelsammlung
+  zeigt sie darum je an einer Stelle im Code; die Wahl «Abscheren» im
+  Grundbruch und im Fundament (`abscherenWahl` in `bausteine.js`).
+- **Weniger gerechnet:** die Nachweisschnitte des Durchstanzens legt der
+  Befund einmal, für alle Kombinationen und das Bild
+  (`Fundamentbefund.rundschnitte`), und je Schnitt nur den geschlossenen
+  statt aller zu den Rändern (`kandidaten_stuetze(…,
+  nur_geschlossen=True)`).
+- **Weg, weil es niemand las:** Felder der Kräfte an der Sohle, die
+  Einheiten der Lasten, drei Masse der Form, Felder der Daten des Bilds.
+  Die beiden Prüfhilfen der Pressung (Streifen, Beiwert w des Buchs)
+  stehen jetzt in den Tests.
+
+Gelassen: `beiwerte(verhalten)` im Projekt wiederholt die Beiwerte des
+Grundbruchs, dessen Gruppen sind aber anders geschnitten; der Satz «nicht
+starr» im Aufbau und die Einheit in der Übersicht änderten eine Vorlage.
+
 ## 2026-12-21 · Fundamente: weniger Nachweise, mehr gewählt
 
 Der Benutzer fand an den Apps «Einzelfundamente» und «Streifenfundamente»

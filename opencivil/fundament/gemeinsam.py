@@ -28,8 +28,9 @@ from opencivil.core.sprache import T, verbunden
 from opencivil.core.wert import Wert
 from opencivil.fundament import schnitte
 from opencivil.fundament.bauteil import Betonfundament, Fundamentbefund, Kombinationsart, Lastfall
-from opencivil.fundament.geometrie import quer
+from opencivil.fundament.geometrie import Querschnittsform, quer, richtungen
 from opencivil.fundament.herleitung import kraft, meter, moment
+from opencivil.nachweis.querkraft_ohne_buegel import beiwert_k_g
 from opencivil.querschnitt.platte import Richtung
 from opencivil.querschnitt.werkstoffgesetz import BLOCKANTEIL
 
@@ -50,10 +51,6 @@ class Teil:
     fall: Optional[str] = None
     richtung: Optional[Richtung] = None
     oben: bool = False
-
-
-def _richtungen(f: Betonfundament) -> Sequence[Richtung]:
-    return (Richtung.X,) if f.streifen else (Richtung.X, Richtung.Y)
 
 
 def richtungsname(f: Betonfundament, r: Richtung) -> str:
@@ -77,7 +74,7 @@ def je_kombination_und_richtung(f: Betonfundament) -> List[Teil]:
 
 
 def je_richtung(f: Betonfundament) -> List[Teil]:
-    return [Teil(richtungsname(f, r), r.value, richtung=r) for r in _richtungen(f)]
+    return [Teil(richtungsname(f, r), r.value, richtung=r) for r in richtungen(f.streifen)]
 
 
 def je_lage(f: Betonfundament) -> List[Teil]:
@@ -97,6 +94,8 @@ class Fundamentnachweis(Teilnachweis):
     """
 
     FELD: str = ""
+    MIT_K_G = False
+    """Ob vor den Teilen k_g steht, der Beiwert des Grösstkorns: für Querkraft und Durchstanzen."""
 
     def __init__(self, fundament: Betonfundament, teile: Sequence[Teil]) -> None:
         self.fundament = fundament
@@ -130,7 +129,7 @@ class Fundamentnachweis(Teilnachweis):
 
     def vorweg(self, e: Eingaben, p: Protokoll, b: Fundamentbefund) -> Any:
         """Was vor den Teilen für alle gilt -- etwa k_g."""
-        return None
+        return beiwert_k_g(p, self.id, e["D_max"], e["f_ck"]) if self.MIT_K_G else None
 
     def frage_des_teils(self, teil: Teil) -> str:
         """
@@ -227,8 +226,7 @@ def d_schreiben(p: Protokoll, w: Zwischenwerte, e: Eingaben, b: Fundamentbefund,
     return d
 
 
-def breite_schreiben(p: Protokoll, w: Zwischenwerte, e: Eingaben, b: Fundamentbefund,
-            r: Richtung) -> Optional[Wert]:
+def sohlbreite(e: Eingaben, b: Fundamentbefund, r: Richtung) -> Optional[Wert]:
     """Die Breite der Sohle quer zum Schnitt -- beim Streifen keine: er rechnet je Meter."""
     if b.geometrie.streifen:
         return None
@@ -236,15 +234,15 @@ def breite_schreiben(p: Protokoll, w: Zwischenwerte, e: Eingaben, b: Fundamentbe
 
 
 def biegewiderstand_schreiben(p: Protokoll, w: Zwischenwerte, e: Eingaben, b: Fundamentbefund,
-                               stelle: schnitte.Biegestelle, a_s: Wert, d: Wert,
-                               breite: Optional[Wert], *, oben: bool = False) -> Optional[Wert]:
+                               form: Querschnittsform, wid: Optional[schnitte.Biegewiderstand],
+                               a_s: Wert, d: Wert, breite: Optional[Wert], *,
+                               oben: bool = False) -> Optional[Wert]:
     """
-    Der Biegewiderstand im Spannungsblock (Figur 12) mit seinen Zeilen:
-    F_s, die Tiefe des Blocks, x, z und M_Rd. ``None``, wo der Block den
-    Querschnitt sprengt.
+    Der Biegewiderstand ``wid`` im Spannungsblock (Figur 12) des
+    Querschnitts ``form`` mit seinen Zeilen: F_s, die Tiefe des Blocks, x, z
+    und M_Rd. ``None``, wo der Block den Querschnitt sprengt.
     """
     streifen = b.geometrie.streifen
-    wid = stelle.widerstand
     if breite is None:
         A_s = a_s
     else:
@@ -257,7 +255,7 @@ def biegewiderstand_schreiben(p: Protokoll, w: Zwischenwerte, e: Eingaben, b: Fu
     if wid is None:
         p.hinweis(UEBERBEWEHRT)
         return None
-    rechteck = stelle.form.rechteck is not None
+    rechteck = form.rechteck is not None
     a = w.laenge("a", "a", wid.a)
     if rechteck and breite is not None:
         p.formel(a, r"\frac{@F_s}{@B \cdot @f_cd}", {"F_s": F_s, "B": breite, "f_cd": e["f_cd"]},

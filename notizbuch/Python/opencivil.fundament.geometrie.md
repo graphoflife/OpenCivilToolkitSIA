@@ -1,5 +1,5 @@
 ---
-erzeugt: 3725ce963419
+erzeugt: 966a710964c1
 art: modul
 tags: [modul]
 ---
@@ -109,14 +109,13 @@ def quer(r: Richtung) -> Richtung
 
 Die andere Richtung.
 
-### statische_hoehe
+### richtungen
 
 ```python
-def statische_hoehe(h: float, c: float, durchmesser: float, davor: float=0.0) -> float
+def richtungen(streifen: bool) -> Tuple[Richtung, ...]
 ```
 
-Von der gedrückten Seite bis zur Mitte eines Stabs: `h − c − davor − Ø/2`
-– `davor` der Durchmesser der Lage, die näher am Rand liegt.
+Die Richtungen, in denen das Fundament trägt: der Streifen nur quer, in x.
 
 ### Querschnittsform
 
@@ -137,20 +136,6 @@ ein Spannungsblock gegebener Fläche von oben oder von unten reicht.
 ```python
 @property
 def hoehe(self) -> float
-```
-
-#### Querschnittsform.breite_unten
-
-```python
-@property
-def breite_unten(self) -> float
-```
-
-#### Querschnittsform.breite_oben
-
-```python
-@property
-def breite_oben(self) -> float
 ```
 
 #### Querschnittsform.rechteck
@@ -223,9 +208,9 @@ class Geometrie
 
 Die Form eines Fundaments in Zahlen, in m und rad – siehe Dateikopf.
 `c_x`, `c_y` sind die Stütze, rund ihr Durchmesser; beim Streifen ist
-`c_x` die Dicke der Wand, `B_y` und `c_y` sind 1 m. `platte_minus`
-und `platte_plus` sagen beim Streifen in einer Bodenplatte, auf welcher
-Seite in x die Platte liegt; beim Einzelfundament liegt sie ringsum.
+`c_x` die Dicke der Wand, `B_y` und `c_y` sind 1 m. In einer
+Bodenplatte liegt die Platte beim Einzelfundament ringsum, beim Streifen
+auf der Seite +x und, mit `platte_minus`, auch auf −x.
 
 - `form: Form`
 - `B_x: float`
@@ -240,7 +225,6 @@ Seite in x die Platte liegt; beim Einzelfundament liegt sie ringsum.
 - `alpha: float = SENKRECHT`
 - `h_P: float = 0.0`
 - `platte_minus: bool = True`
-- `platte_plus: bool = True`
 
 #### Geometrie.A
 
@@ -281,14 +265,6 @@ def anschnitt(self, r: Richtung) -> float
 Wie weit der Schnitt der Biegung von der Achse liegt: am Rand der
 Stütze, bei einer runden am Rand des flächengleichen Quadrats.
 
-#### Geometrie.ausladung
-
-```python
-def ausladung(self, r: Richtung) -> float
-```
-
-Vom Anschnitt bis zum Rand der Sohle.
-
 #### Geometrie.geneigt
 
 ```python
@@ -316,6 +292,14 @@ def u(self) -> float
 
 Was eine geneigte Seite oben mehr ausgreift als die Sohle – senkrecht null.
 
+#### Geometrie.platte_auf
+
+```python
+def platte_auf(self, seite: int) -> bool
+```
+
+Ob auf der Seite `seite` (+1, −1) in x eine Bodenplatte liegt – siehe oben.
+
 #### Geometrie.seiten_mit_platte
 
 ```python
@@ -323,7 +307,16 @@ Was eine geneigte Seite oben mehr ausgreift als die Sohle – senkrecht null.
 def seiten_mit_platte(self) -> int
 ```
 
-Beim Streifen in einer Bodenplatte: auf wie vielen Seiten die Platte liegt.
+Auf wie vielen Seiten in x die Platte liegt – ohne Platte keiner.
+
+#### Geometrie.einseitig
+
+```python
+@property
+def einseitig(self) -> bool
+```
+
+Ob am Streifen die Platte nur auf +x liegt: dann liegt das Gewicht ausmittig.
 
 #### Geometrie.breite_oben
 
@@ -435,15 +428,6 @@ Oberseite bis zu ihrer Höhe an der Stütze liegt. In einer Bodenplatte
 nur, wo [[opencivil.fundament.geometrie#Geometrie.auflast_im_schnitt|auflast_im_schnitt]] sie hat: dort trägt sie nur der
 Streifen, je Meter.
 
-#### Geometrie._einseitig
-
-```python
-@property
-def _einseitig(self) -> int
-```
-
-Beim Streifen mit Platte auf einer Seite: +1 oder −1, die Seite der Platte – sonst 0.
-
 #### Geometrie.volumen_moment_x
 
 ```python
@@ -452,7 +436,7 @@ def volumen_moment_x(self) -> float
 ```
 
 ∫x dV des Betons: null, wo das Fundament symmetrisch ist. Beim Streifen
-mit Platte auf einer Seite liegt jenseits von B/2 der Keil der
+mit Platte auf einer Seite liegt jenseits von B/2, auf +x, der Keil der
 geneigten Seite und die Platte darüber.
 
 #### Geometrie.auflast_moment_x

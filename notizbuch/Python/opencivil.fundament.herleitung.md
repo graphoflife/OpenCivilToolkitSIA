@@ -1,5 +1,5 @@
 ---
-erzeugt: 4616d85009ec
+erzeugt: c677be44c7ba
 art: modul
 tags: [modul]
 ---
@@ -96,7 +96,7 @@ Gewicht von Fundament und Auflast; zurück kommt die Summe G.
 ### _stuetzenflaeche
 
 ```python
-def _stuetzenflaeche(w: Zwischenwerte, e: 'Eingaben', g: Geometrie) -> Wert
+def _stuetzenflaeche(w: Zwischenwerte, g: Geometrie) -> Wert
 ```
 
 Was die Stütze oder Wand von der Auflast wegnimmt – beim Streifen je Meter.

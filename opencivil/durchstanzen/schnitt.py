@@ -349,12 +349,14 @@ class Kandidat:
 
 
 def kandidaten_stuetze(stuetze: Stuetzenflaeche, abstand: float, eckenbereich: float,
-                       raender: Sequence[Halbebene] = ()) -> List[Kandidat]:
+                       raender: Sequence[Halbebene] = (), *,
+                       nur_geschlossen: bool = False) -> List[Kandidat]:
     """
     Die möglichen Schnitte um eine Stütze im Abstand ``abstand``: der
     geschlossene und, je Teilmenge der Plattenränder, der Schnitt, der zu
-    diesen Rändern läuft (Figur 22d). Zum Rand verlängert wird der Kern: er
-    reicht dann bis über den Rand hinaus, und was jenseits liegt, zählt nicht.
+    diesen Rändern läuft (Figur 22d); mit ``nur_geschlossen`` nur der
+    geschlossene. Zum Rand verlängert wird der Kern: er reicht dann bis
+    über den Rand hinaus, und was jenseits liegt, zählt nicht.
 
     Eine Strecke entlang einer Seite der Stütze zählt ``eckenbereich`` von
     jeder Ecke her (1.5·d_v, Figur 23a); eine, die zum Rand läuft, ganz --
@@ -371,7 +373,7 @@ def kandidaten_stuetze(stuetze: Stuetzenflaeche, abstand: float, eckenbereich: f
 
     ergebnis: List[Kandidat] = []
     teilmengen = [()] + [tuple(r for j, r in enumerate(raender) if maske & (1 << j))
-                         for maske in range(1, 1 << len(raender))]
+                         for maske in range(1, 1 << len(raender)) if not nur_geschlossen]
     for zum_rand in teilmengen:
         kern = list(stuetze.kern)
         for h in zum_rand:

@@ -1,5 +1,5 @@
 ---
-erzeugt: 95ba374b5abf
+erzeugt: 6a0b9fc332fc
 art: modul
 tags: [modul]
 ---
@@ -121,13 +121,6 @@ def an_der_sohle(self) -> str
 
 Der Satz vor den Kräften an der Sohle – je Stellung ein ganzer.
 
-#### Lastfaktor.zeichen
-
-```python
-@property
-def zeichen(self) -> str
-```
-
 #### Lastfaktor.feld
 
 ```python
@@ -242,7 +235,6 @@ gerade bis vor den Rand, wo `gerade` die Verankerungslänge `l_bd`
 fasst; sonst dort um `schenkel` aufgebogen und, wo auch das nicht
 reicht, oben um `oben` weitergeführt. `reicht`: ob es so reicht.
 
-- `richtung: Richtung`
 - `l_bd: float`
 - `gerade: float`
 - `schenkel: float = 0.0`
@@ -258,13 +250,9 @@ class Sohlkraefte
 
 Was an der Sohle wirkt, für Grundbruch, Gleiten und Setzung: N mit dem
 Gewicht, die Momente um die Mitte der Sohle und die Kräfte in ihr, in
-N und Nm – beim Streifen je Meter. `e_x`, `e_y` die Ausmitten;
-`sigma_m` die mittlere Pressung, im Gebrauch die der Setzung.
+N und Nm – beim Streifen je Meter. `sigma_m` die mittlere Pressung,
+im Gebrauch die der Setzung.
 
-- `kombination: str`
-- `art: Kombinationsart`
-- `faktor: Lastfaktor`
-- `gamma_G: float`
 - `N: float`
 - `M_x: float`
 - `M_y: float`
@@ -272,20 +260,6 @@ N und Nm – beim Streifen je Meter. `e_x`, `e_y` die Ausmitten;
 - `T_y: float`
 - `B_x: float`
 - `B_y: float`
-
-#### Sohlkraefte.e_x
-
-```python
-@property
-def e_x(self) -> Optional[float]
-```
-
-#### Sohlkraefte.e_y
-
-```python
-@property
-def e_y(self) -> Optional[float]
-```
 
 #### Sohlkraefte.sigma_m
 
@@ -316,13 +290,6 @@ Eine Lastkombination, wie die Prozedur sie an der Sohle findet.
 ```python
 @property
 def name(self) -> str
-```
-
-#### Lastfall.kennung
-
-```python
-@property
-def kennung(self) -> str
 ```
 
 ### Fundamentbefund
@@ -374,14 +341,14 @@ def G(self) -> float
 
 Fundament und Auflast, ohne Beiwert.
 
-#### Fundamentbefund.sohlkraefte
+#### Fundamentbefund.rundschnitte
 
 ```python
-@property
-def sohlkraefte(self) -> List[Sohlkraefte]
+@cached_property
+def rundschnitte(self) -> List[schnitte.Rundschnitt]
 ```
 
-Alle Kräfte an der Sohle, je Kombination und Beiwert – für die Geotechnik.
+Die Nachweisschnitte des Durchstanzens – für jede Kombination und das Bild dieselben.
 
 #### Fundamentbefund.fall
 
@@ -497,7 +464,6 @@ Ein Streifenfundament unter einer Wand, je Meter.
 - `BAUGRUND = Gruppe(T('Baugrund'), _baugrund)` – Der Baugrund unter der Sohle: M_E, für die Steifigkeit. In der App kommt die Zahl aus dem Boden der Schicht unter der Sohle, nicht aus einem Feld ([[opencivil.projekt.fundament]]) – darum für sich.
 - `VORGABEN_EINZEL = (Gruppe(T('Form'), lambda form, seiten: _form(form, seiten, False), n…` – Die Vorgaben des Einzelfundaments, je Kasten der Herleitung und Karte der Maske.
 - `VORGABEN_STREIFEN = (Gruppe(T('Form'), lambda form, seiten: _form(form, seiten, True), na…` – Die Vorgaben des Streifenfundaments, je Meter.
-- `EINHEITEN_DER_LASTEN = {False: (KN, KNM), True: (KN_PRO_M, KNM_PRO_M)}` – Die Einheiten der Lasten je Art: beim Streifen je Meter.
 
 ## Braucht
 
@@ -513,6 +479,7 @@ Ein Streifenfundament unter einer Wand, je Meter.
 - [[opencivil.fundament.geometrie]]
 - [[opencivil.fundament.herleitung]]
 - [[opencivil.fundament.pressung]]
+- [[opencivil.fundament.schnitte]]
 - [[opencivil.geotechnik.boden]]
 - [[opencivil.material.basis]]
 - [[opencivil.nachweis.rissanforderung]]

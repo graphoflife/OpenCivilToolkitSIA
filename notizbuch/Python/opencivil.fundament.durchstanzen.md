@@ -1,5 +1,5 @@
 ---
-erzeugt: 0e1ebb2aa1d2
+erzeugt: 97c836252882
 art: modul
 tags: [modul]
 ---
@@ -61,12 +61,7 @@ und m_sd/m_Rd = 1, wie in Stufe 1 (nach Vorgabe, nicht nachgeschlagen).
 - `THEMA = T('Durchstanzen')`
 - `ART = 'DS'`
 - `FELD = 'durchstanzen'`
-
-#### Durchstanzen.vorweg
-
-```python
-def vorweg(self, e, p, b) -> Any
-```
+- `MIT_K_G = True`
 
 #### Durchstanzen.ein_teil
 
@@ -83,13 +78,38 @@ def _psi_schreiben(p: Protokoll, w: Zwischenwerte, e: Eingaben, b: Fundamentbefu
 ψ je Richtung nach (60), r_s von der Achse bis zum Rand der Sohle,
 m_sd/m_Rd = 1, mit der statischen Höhe `d`; die grössere gilt.
 
+### _ausmitte
+
+```python
+def _ausmitte(fall: Lastfall) -> float
+```
+
+e_u, die Ausmitte der Stützenlast aus ihren Momenten – null ohne Druck.
+
 ### _k_e_schreiben
 
 ```python
-def _k_e_schreiben(p: Protokoll, w: Zwischenwerte, k, V_d: Wert, A: Wert, q: Durchstanzpunkt) -> Wert
+def _k_e_schreiben(p: Protokoll, w: Zwischenwerte, k, V_d: Wert, A: Wert, e_u_si: float, b_si: float, k_e_si: float) -> Wert
 ```
 
-k_e aus der Ausmitte der Stützenlast (57).
+k_e aus der Ausmitte der Stützenlast (57): `e_u_si`, `b_si` und `k_e_si` gerechnet.
+
+### _k_r_schreiben
+
+```python
+def _k_r_schreiben(p: Protokoll, w: Zwischenwerte, k_r_si: float, psi: Wert, d: Wert, k_g: Wert) -> Wert
+```
+
+k_r nach (59), gerechnet als `k_r_si`, mit seiner Zeile.
+
+### _widerstand_schreiben
+
+```python
+def _widerstand_schreiben(p: Protokoll, w: Zwischenwerte, e: Eingaben, V_Rd_si: float, k_r: Wert, d_v: Wert, k_e: Wert, u: Wert, *, platte: bool) -> Wert
+```
+
+V_Rd,c nach (58), gerechnet als `V_Rd_si`, mit seiner Zeile: um die
+Stütze oder in der Platte.
 
 ### DurchstanzenPlatte
 
@@ -109,12 +129,7 @@ und d der Platte (nach Vorgabe, nicht nachgeschlagen).
 - `THEMA = T('Durchstanzen der Bodenplatte')`
 - `ART = 'DSP'`
 - `FELD = 'durchstanzen_platte'`
-
-#### DurchstanzenPlatte.vorweg
-
-```python
-def vorweg(self, e, p, b) -> Wert
-```
+- `MIT_K_G = True`
 
 #### DurchstanzenPlatte.ein_teil
 
@@ -161,11 +176,10 @@ def ein_teil(self, e, p, w, b, teil, k_g) -> Optional[Fallausgang]
 - [[Abstand bis zum Rand]] · `_psi_schreiben`
 - [[Ausmitte der Stützenlast]] · `_k_e_schreiben`
 - [[Beiwert k_e]] · `_k_e_schreiben`
-- [[Beiwert k_r]] · `Durchstanzen._schreiben`
-- [[Beiwert k_r]] · `DurchstanzenPlatte.ein_teil`
+- [[Beiwert k_r]] · `_k_r_schreiben`
 - [[Durchmesser des flächengleichen Kreises]] · `_k_e_schreiben`
-- [[Durchstanzwiderstand]] · `Durchstanzen._schreiben`
-- [[Durchstanzwiderstand der Platte]] · `DurchstanzenPlatte.ein_teil`
+- [[Durchstanzwiderstand]] · `_widerstand_schreiben`
+- [[Durchstanzwiderstand der Platte]] · `_widerstand_schreiben`
 - [[Massgebende Querkraft beim Durchstanzen]] · `Durchstanzen._schreiben`
 - [[Massgebende Rotation]] · `_psi_schreiben`
 - [[Querkraft durch den Schnitt in der Platte]] · `DurchstanzenPlatte.ein_teil`

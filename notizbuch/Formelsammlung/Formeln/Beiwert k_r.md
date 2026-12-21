@@ -1,5 +1,5 @@
 ---
-erzeugt: 98eef6644345
+erzeugt: c0f0bca37a08
 art: formel
 tags: [formel]
 normstelle: "SIA 262:2025, 4.3.6.3.2, (59)"
@@ -43,8 +43,7 @@ $$
 ## Im Code
 
 - [[opencivil.durchstanzen.herleitung#k_r|k_r]]
-- [[opencivil.fundament.durchstanzen#Durchstanzen|Durchstanzen._schreiben]]
-- [[opencivil.fundament.durchstanzen#DurchstanzenPlatte.ein_teil|DurchstanzenPlatte.ein_teil]]
+- [[opencivil.fundament.durchstanzen#_k_r_schreiben|_k_r_schreiben]]
 
 ## Themen
 

@@ -1,5 +1,5 @@
 ---
-erzeugt: 9a2b2865da73
+erzeugt: 4e84671562eb
 art: formel
 tags: [formel]
 normstelle: "SIA 262:2025, 4.3.6.3.1, (58)"
@@ -35,7 +35,7 @@ $$
 
 ## Im Code
 
-- [[opencivil.fundament.durchstanzen#DurchstanzenPlatte.ein_teil|DurchstanzenPlatte.ein_teil]]
+- [[opencivil.fundament.durchstanzen#_widerstand_schreiben|_widerstand_schreiben]]
 
 ## Themen
 

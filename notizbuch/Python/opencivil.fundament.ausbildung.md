@@ -1,5 +1,5 @@
 ---
-erzeugt: 386acb137b86
+erzeugt: af4ae0282ad7
 art: modul
 tags: [modul]
 ---
@@ -57,12 +57,12 @@ Ein Hinweis: in der Herleitung und unter den Nachweisen.
 ### _steifigkeit
 
 ```python
-def _steifigkeit(f: Betonfundament, b: Fundamentbefund, e: Eingaben, p: Protokoll, richtungen: Sequence[Richtung]) -> Dict[Richtung, float]
+def _steifigkeit(f: Betonfundament, b: Fundamentbefund, e: Eingaben, p: Protokoll) -> None
 ```
 
-K je Richtung (Kap. 11.3), mit E des Betons und M_E des Bodens unter der
-Sohle; beim Anzug zählt die mittlere Dicke V_F/A (nach Vorgabe, nicht
-nachgeschlagen). Der Streifen nur quer: längs ist er endlos.
+K je Richtung (Kap. 11.3), in den Befund, mit E des Betons und M_E des
+Bodens unter der Sohle; beim Anzug zählt die mittlere Dicke V_F/A (nach
+Vorgabe, nicht nachgeschlagen). Der Streifen nur quer: längs ist er endlos.
 
 ### _stabende
 

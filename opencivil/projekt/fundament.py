@@ -290,19 +290,14 @@ class Fundamenteintrag(MitSchichten, BauteilEintrag):
 
     # -- Fuer den Kern --------------------------------------------------------
 
-    @classmethod
-    def kerngruppen(cls) -> Tuple[Gruppe, ...]:
-        """Die Vorgaben des Kerns, wie er sie in seiner Herleitung zeigt."""
-        return VORGABEN_STREIFEN if cls.STREIFEN else VORGABEN_EINZEL
-
     def kernvorgaben(self) -> Dict[str, Groesse]:
         """
         Je Feld der Vorgaben des Kerns, das bei den Wahlen gilt, seine Zahl
         in der Einheit des Feldes (:func:`~opencivil.projekt.felder.als_groesse`)
         -- ohne M_E: das liest der Aufbau aus dem Boden unter der Sohle.
         """
-        return {f.kurz: als_groesse(self, f.kurz) for g in _ohne_baugrund(self.kerngruppen())
-                for f in g.fuer(self)}
+        return {f.kurz: als_groesse(self, f.kurz)
+                for g in _ohne_baugrund(self.KERN.vorgabengruppen()) for f in g.fuer(self)}
 
     def lastkombinationen(self) -> List[Lastkombination]:
         """Die eingeschalteten Kombinationen, wie der Kern sie liest."""
@@ -494,7 +489,3 @@ def _erste_kombinationen(klasse: type, sprache: str, N_ts: float, N_gz: float) -
     zweite = naechster_name(T("Kombination"), (erste,), sprache=sprache)
     return [klasse(name=erste, art=Kombinationsart.TRAGSICHERHEIT, N=N_ts),
             klasse(name=zweite, art=Kombinationsart.GEBRAUCH, N=N_gz)]
-
-
-#: Die beiden Klassen, für wen fragt, ob ein Eintrag ein Fundament ist.
-FUNDAMENTE = (EinzelfundamentEintrag, StreifenfundamentEintrag)

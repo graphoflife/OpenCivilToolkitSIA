@@ -138,7 +138,7 @@ def biegung(g: Geometrie, druck: Pressung, r: Richtung, *, a_s: float, d_von_h, 
     Je Stelle und Seite das Moment und der Widerstand; ``d_von_h`` gibt die
     statische Höhe zur Höhe am Schnitt.
     """
-    breite = g.B(quer(r)) if not g.streifen else 1.0
+    breite = g.B(quer(r))
     ergebnis = []
     for s, anschnitt in biegestellen(g, r):
         h_s = g.hoehe_im_schnitt(r, s)
@@ -254,7 +254,7 @@ def querkraft(g: Geometrie, druck: Pressung, r: Richtung, *, a_s: float, d_von_h
               f_yd: float, f_cd: float, E_s: float, tau_cd: float,
               k_g: float) -> List[Querkraftstelle]:
     """Je Schnitt und Seite Querkraft und Widerstand -- leer, wo der erste Schnitt jenseits des Rands liegt."""
-    breite = g.B(quer(r)) if not g.streifen else 1.0
+    breite = g.B(quer(r))
     stellen = querkraftstellen(g, r, d_von_h)
     ergebnis = []
     for s in stellen:
@@ -320,8 +320,8 @@ def rundschnitt(g: Geometrie, abstand: float, d_v: float) -> Rundschnitt:
     (Figur 22d), gilt hier nicht: unter einem Fundament ist der Rand frei und
     die Pressung drückt von unten (nach Vorgabe, nicht nachgeschlagen).
     """
-    kandidaten = kandidaten_stuetze(stuetzenflaeche(g), abstand, ECKENBEREICH * d_v, raender(g))
-    geschlossen: Kandidat = next(k for k in kandidaten if k.raender == 0)
+    geschlossen, = kandidaten_stuetze(stuetzenflaeche(g), abstand, ECKENBEREICH * d_v, raender(g),
+                                      nur_geschlossen=True)
     return Rundschnitt(abstand, d_v, auswerten(geschlossen, d_v=d_v, achse=(0.0, 0.0)))
 
 

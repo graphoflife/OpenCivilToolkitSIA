@@ -1,5 +1,5 @@
 ---
-erzeugt: 7c25a10960c0
+erzeugt: 3e1a5921aa4b
 art: modul
 tags: [modul]
 ---
@@ -81,6 +81,7 @@ Eingänge – alle Vorgaben, die Kennwerte und der Befund der Prozedur –,
 Titel und Abschnitt.
 
 - `FELD: str = ''`
+- `MIT_K_G = False` – Ob vor den Teilen k_g steht, der Beiwert des Grösstkorns: für Querkraft und Durchstanzen.
 
 #### Fundamentnachweis.pruefe
 
@@ -163,10 +164,10 @@ def d_schreiben(p: Protokoll, w: Zwischenwerte, e: Eingaben, b: Fundamentbefund,
 
 Die statische Höhe der unteren Lage `r` bei der Höhe `h`, mit ihrer Zeile.
 
-### breite_schreiben
+### sohlbreite
 
 ```python
-def breite_schreiben(p: Protokoll, w: Zwischenwerte, e: Eingaben, b: Fundamentbefund, r: Richtung) -> Optional[Wert]
+def sohlbreite(e: Eingaben, b: Fundamentbefund, r: Richtung) -> Optional[Wert]
 ```
 
 Die Breite der Sohle quer zum Schnitt – beim Streifen keine: er rechnet je Meter.
@@ -174,12 +175,12 @@ Die Breite der Sohle quer zum Schnitt – beim Streifen keine: er rechnet je Met
 ### biegewiderstand_schreiben
 
 ```python
-def biegewiderstand_schreiben(p: Protokoll, w: Zwischenwerte, e: Eingaben, b: Fundamentbefund, stelle: schnitte.Biegestelle, a_s: Wert, d: Wert, breite: Optional[Wert], *, oben: bool=False) -> Optional[Wert]
+def biegewiderstand_schreiben(p: Protokoll, w: Zwischenwerte, e: Eingaben, b: Fundamentbefund, form: Querschnittsform, wid: Optional[schnitte.Biegewiderstand], a_s: Wert, d: Wert, breite: Optional[Wert], *, oben: bool=False) -> Optional[Wert]
 ```
 
-Der Biegewiderstand im Spannungsblock (Figur 12) mit seinen Zeilen:
-F_s, die Tiefe des Blocks, x, z und M_Rd. `None`, wo der Block den
-Querschnitt sprengt.
+Der Biegewiderstand `wid` im Spannungsblock (Figur 12) des
+Querschnitts `form` mit seinen Zeilen: F_s, die Tiefe des Blocks, x, z
+und M_Rd. `None`, wo der Block den Querschnitt sprengt.
 
 ### stelle_schreiben
 
@@ -235,6 +236,7 @@ d der Platte bis zur Mitte ihrer beiden unteren Lagen.
 - [[opencivil.fundament.geometrie]]
 - [[opencivil.fundament.herleitung]]
 - [[opencivil.fundament.schnitte]]
+- [[opencivil.nachweis.querkraft_ohne_buegel]]
 - [[opencivil.querschnitt.platte]]
 - [[opencivil.querschnitt.werkstoffgesetz]]
 

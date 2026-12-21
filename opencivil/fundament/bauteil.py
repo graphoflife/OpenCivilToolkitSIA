@@ -44,11 +44,12 @@ from __future__ import annotations
 
 import math
 from dataclasses import dataclass, field
+from functools import cached_property
 from typing import Dict, List, Mapping, Optional, Sequence
 
 from opencivil.core.berechnung import Ausfuehrung, Eingabebezug, Eingaben
 from opencivil.core.einheiten import (
-    EINHEITSLOS, GRAD, KN, KN_PRO_M, KN_PRO_M3, KNM, KNM_PRO_M, M, MM, MN_PRO_M2, Groesse,
+    EINHEITSLOS, GRAD, KN, KN_PRO_M3, KNM, M, MM, MN_PRO_M2, Groesse,
 )
 from opencivil.core.protokoll import Abschnitt, Protokoll
 from opencivil.core.rechenobjekt import Bauteilprozedur, Rechenobjekt
@@ -56,6 +57,7 @@ from opencivil.core.sprache import T, beschriftung
 from opencivil.core.vorgaben import Feld, Gruppe
 from opencivil.core.wahl import Wahl
 from opencivil.core.wert import kennung_aus
+from opencivil.fundament import schnitte
 from opencivil.fundament.geometrie import (
     Form, Geometrie, Plattenseiten, Seiten, Stuetzenform, pruefen, quer,
 )
@@ -129,11 +131,6 @@ class Lastfaktor(Wahl):
                 Lastfaktor.KIPPEN: T("An der Sohle, für das Kippen mit dem Gewicht günstig nach "
                                      "Typ 1, γ_G,inf:"),
                 Lastfaktor.GEBRAUCH: T("An der Sohle, im Gebrauch:")}[self]
-
-    @property
-    def zeichen(self) -> str:
-        return {Lastfaktor.SUP: r"\gamma_{G,sup}", Lastfaktor.INF: r"\gamma_{G,inf}",
-                Lastfaktor.KIPPEN: r"\gamma_{G,inf,1}", Lastfaktor.GEBRAUCH: "1.0"}[self]
 
     @property
     def feld(self) -> Optional[str]:
@@ -362,7 +359,6 @@ class Stabende:
     reicht, oben um ``oben`` weitergeführt. ``reicht``: ob es so reicht.
     """
 
-    richtung: Richtung
     l_bd: float
     gerade: float
     schenkel: float = 0.0
@@ -375,14 +371,10 @@ class Sohlkraefte:
     """
     Was an der Sohle wirkt, für Grundbruch, Gleiten und Setzung: N mit dem
     Gewicht, die Momente um die Mitte der Sohle und die Kräfte in ihr, in
-    N und Nm -- beim Streifen je Meter. ``e_x``, ``e_y`` die Ausmitten;
-    ``sigma_m`` die mittlere Pressung, im Gebrauch die der Setzung.
+    N und Nm -- beim Streifen je Meter. ``sigma_m`` die mittlere Pressung,
+    im Gebrauch die der Setzung.
     """
 
-    kombination: str
-    art: Kombinationsart
-    faktor: Lastfaktor
-    gamma_G: float
     N: float
     M_x: float
     M_y: float
@@ -390,14 +382,6 @@ class Sohlkraefte:
     T_y: float
     B_x: float
     B_y: float
-
-    @property
-    def e_x(self) -> Optional[float]:
-        return self.M_x / self.N if self.N > 0.0 else None
-
-    @property
-    def e_y(self) -> Optional[float]:
-        return self.M_y / self.N if self.N > 0.0 else None
 
     @property
     def sigma_m(self) -> float:
@@ -422,10 +406,6 @@ class Lastfall:
     @property
     def name(self) -> str:
         return self.kombination.name
-
-    @property
-    def kennung(self) -> str:
-        return self.kombination.kennung
 
 
 @dataclass
@@ -468,10 +448,10 @@ class Fundamentbefund:
         """Fundament und Auflast, ohne Beiwert."""
         return self.G_F + self.G_A
 
-    @property
-    def sohlkraefte(self) -> List[Sohlkraefte]:
-        """Alle Kräfte an der Sohle, je Kombination und Beiwert -- für die Geotechnik."""
-        return [s for f in self.faelle for s in f.sohle.values()]
+    @cached_property
+    def rundschnitte(self) -> List[schnitte.Rundschnitt]:
+        """Die Nachweisschnitte des Durchstanzens -- für jede Kombination und das Bild dieselben."""
+        return schnitte.rundschnitte(self.geometrie, self.bewehrung.d_mittel)
 
     def fall(self, name: str) -> Lastfall:
         return next(f for f in self.faelle if f.name == name)
@@ -568,7 +548,7 @@ class Betonfundament(Rechenobjekt):
             h=zahl("h"), c_x=c_x, c_y=1.0 if self.STREIFEN else (c_x if rund else zahl("c_y")),
             rund=rund, streifen=self.STREIFEN, h_R=zahl("h_R"), a_A=zahl("a_A"),
             alpha=zahl("alpha", math.pi / 2.0), h_P=zahl("h_P"),
-            platte_minus=self.platte_minus, platte_plus=True)
+            platte_minus=self.platte_minus)
 
     def bewehrung(self, e: Eingaben) -> Bewehrung:
         def zahl(kurz: str) -> float:
@@ -609,8 +589,7 @@ class Betonfundament(Rechenobjekt):
             fall = Lastfall(k, N, M_x, M_y, sohlpressung(N, M_x, M_y, g.B_x, g.B_y))
             for faktor in FAKTOREN[k.art]:
                 gamma = 1.0 if faktor.feld is None else e.g(faktor.feld).si
-                s = Sohlkraefte(k.name, k.art, faktor, gamma, N + gamma * befund.G,
-                                M_x + gamma * befund.M_G, M_y, k.V_x.si,
+                s = Sohlkraefte(N + gamma * befund.G, M_x + gamma * befund.M_G, M_y, k.V_x.si,
                                 0.0 if self.STREIFEN else k.V_y.si, g.B_x, g.B_y)
                 fall.sohle[faktor] = s
                 fall.pressungen[faktor] = sohlpressung(s.N, s.M_x, s.M_y, g.B_x, g.B_y)
@@ -633,6 +612,3 @@ class Streifenfundament(Betonfundament):
     STREIFEN = True
     WAS = T("Streifenfundament")
 
-
-#: Die Einheiten der Lasten je Art: beim Streifen je Meter.
-EINHEITEN_DER_LASTEN = {False: (KN, KNM), True: (KN_PRO_M, KNM_PRO_M)}

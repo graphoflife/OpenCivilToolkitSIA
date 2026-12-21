@@ -1,5 +1,5 @@
 ---
-erzeugt: 98f6aefb615a
+erzeugt: c320a3acf206
 art: modul
 tags: [modul]
 ---
@@ -208,15 +208,6 @@ Namen der Zahlen sind die Kurznamen der Vorgaben des Kerns.
 - `beschreibung: str = ''` – Freier Text – geht in keine Rechnung ein.
 - `grundbruch: str = ''` – Die Kennung seines Grundbruchs, eines gebundenen Eintrags (Dateikopf).
 - `schichten: List[SchichtEintrag] = field(default_factory=list)` – Die Schichten des Baugrunds, vom Terrain an nach unten.
-
-#### Fundamenteintrag.kerngruppen
-
-```python
-@classmethod
-def kerngruppen(cls) -> Tuple[Gruppe, ...]
-```
-
-Die Vorgaben des Kerns, wie er sie in seiner Herleitung zeigt.
 
 #### Fundamenteintrag.kernvorgaben
 
@@ -462,7 +453,6 @@ Eine Kombination der Tragsicherheit und eine des Gebrauchs.
 ## Konstanten
 
 - `GEOTECHNIK = (Gruppe(T('Baugrund'), lambda: tuple((_feld(GRUNDBRUCHVORGABEN, n) fo…` – Die Kacheln des Baugrunds, nach den Vorgaben des Kerns – ausser seinem M_E: das kommt aus dem Boden unter der Sohle. Die Tiefen der Sohle und des Grundwassers wie beim Grundbruch; die Schichten stehen für sich. Die Beiwerte des gebundenen Grundbruchs je Verhalten, wie er sie zeigt, und s_zul der gebundenen Setzungen.
-- `FUNDAMENTE = (EinzelfundamentEintrag, StreifenfundamentEintrag)` – Die beiden Klassen, für wen fragt, ob ein Eintrag ein Fundament ist.
 
 ## Braucht
 

@@ -30,14 +30,12 @@ SI-Basis; der Streifen je Meter.
 
 from __future__ import annotations
 
-from typing import Dict, Sequence
-
 from opencivil.core.berechnung import Eingaben
 from opencivil.core.protokoll import Protokoll, Zwischenwerte
 from opencivil.core.sprache import T, normstelle
 from opencivil.fundament.bauteil import Betonfundament, Fundamentbefund, Stabende
 from opencivil.fundament.gemeinsam import a_s_schreiben, d_mittel_schreiben, d_schreiben
-from opencivil.fundament.geometrie import Form, quer
+from opencivil.fundament.geometrie import Form, quer, richtungen
 from opencivil.fundament.herleitung import meter, stuetze
 from opencivil.fundament.pressung import REFERENZ_STEIFIGKEIT, STARR, steifigkeit
 from opencivil.nachweis import konstruktive_regeln, verankerung
@@ -48,11 +46,10 @@ REFERENZ_ANKER = "SIA 262:2025, 5.5.3.7"
 
 def schreiben(f: Betonfundament, b: Fundamentbefund, e: Eingaben, p: Protokoll) -> None:
     """Steifigkeit, Stabenden und Regeln der Bewehrung -- in die Herleitung und in den Befund."""
-    richtungen = (Richtung.X,) if b.geometrie.streifen else (Richtung.X, Richtung.Y)
-    b.K = _steifigkeit(f, b, e, p, richtungen)
+    _steifigkeit(f, b, e, p)
     p.titel(T("Stabenden"))
     p.text(T("Jeder Stab ist so lang, dass er f_yd verankert, auch wo er weniger trägt."))
-    for r in richtungen:
+    for r in richtungen(b.geometrie.streifen):
         b.stabenden[r] = _stabende(f, b, e, p, r)
     _regeln(f, b, e, p)
 
@@ -63,12 +60,11 @@ def _hinweis(b: Fundamentbefund, p: Protokoll, satz: str) -> None:
     b.hinweise.append(satz)
 
 
-def _steifigkeit(f: Betonfundament, b: Fundamentbefund, e: Eingaben, p: Protokoll,
-                 richtungen: Sequence[Richtung]) -> Dict[Richtung, float]:
+def _steifigkeit(f: Betonfundament, b: Fundamentbefund, e: Eingaben, p: Protokoll) -> None:
     """
-    K je Richtung (Kap. 11.3), mit E des Betons und M_E des Bodens unter der
-    Sohle; beim Anzug zählt die mittlere Dicke V_F/A (nach Vorgabe, nicht
-    nachgeschlagen). Der Streifen nur quer: längs ist er endlos.
+    K je Richtung (Kap. 11.3), in den Befund, mit E des Betons und M_E des
+    Bodens unter der Sohle; beim Anzug zählt die mittlere Dicke V_F/A (nach
+    Vorgabe, nicht nachgeschlagen). Der Streifen nur quer: längs ist er endlos.
     """
     g = b.geometrie
     w = Zwischenwerte(f"{f.rechnung.id}.steifigkeit")
@@ -78,26 +74,24 @@ def _steifigkeit(f: Betonfundament, b: Fundamentbefund, e: Eingaben, p: Protokol
         p.wert(dicke, titel=T("Mittlere Dicke, Volumen durch Fläche der Sohle"))
     else:
         dicke = e["h"]
-    K: Dict[Richtung, float] = {}
-    for r in richtungen:
+    for r in richtungen(g.streifen):
         k = r.value
         laenge = e[f"B_{k}"]
-        K[r] = steifigkeit(E=e.g("E_cm").si, M_E=e.g("M_E").si, d=dicke.groesse.si,
-                           l=laenge.groesse.si)
-        p.formel(w.zahl(f"K_{k}", "K" if g.streifen else f"K_{k}", K[r], stellen=4),
+        b.K[r] = steifigkeit(E=e.g("E_cm").si, M_E=e.g("M_E").si, d=dicke.groesse.si,
+                             l=laenge.groesse.si)
+        p.formel(w.zahl(f"K_{k}", "K" if g.streifen else f"K_{k}", b.K[r], stellen=4),
                  r"\frac{1}{12} \cdot \frac{@E}{@M_E} \cdot \left(\frac{@d}{@l}\right)^{3}",
                  {"E": e["E_cm"], "M_E": e["M_E"], "d": dicke, "l": laenge},
                  titel=T("Relative Steifigkeit"), referenz=REFERENZ_STEIFIGKEIT,
                  name="Relative Steifigkeit")
     werte = dict(grenze=STARR, stelle=normstelle(REFERENZ_STEIFIGKEIT))
-    if min(K.values()) < STARR:
+    if not b.starr:
         _hinweis(b, p, T("Das Fundament ist gegenüber dem Boden nicht starr, K < {grenze} "
                          "({stelle}): Die Pressung ist nicht eben, und die Setzung rechnet "
                          "schlaff, unter der Mitte.", **werte))
     else:
         p.text(T("Das Fundament ist starr, K ≥ {grenze} ({stelle}): Es drückt eben auf den "
                  "Boden.", **werte))
-    return K
 
 
 def _stabende(f: Betonfundament, b: Fundamentbefund, e: Eingaben, p: Protokoll,
@@ -133,7 +127,7 @@ def _stabende(f: Betonfundament, b: Fundamentbefund, e: Eingaben, p: Protokoll,
     noetig = l_bd.groesse.si
     if gerade_si >= noetig:
         p.text(T("Die Stäbe enden gerade: Die Länge bis vor den Rand fasst l_bd."))
-        return Stabende(r, noetig, gerade_si)
+        return Stabende(noetig, gerade_si)
     oben = bew.c_o if bew.oben else bew.c_u
     hoechstens = max(0.0, g.hoehe_im_schnitt(r, g.B(r) / 2.0) - bew.c_u - oben)
     if gerade_si + hoechstens >= noetig:
@@ -141,7 +135,7 @@ def _stabende(f: Betonfundament, b: Fundamentbefund, e: Eingaben, p: Protokoll,
         p.formel(schenkel, r"@l_bd - @l_g", {"l_bd": l_bd, "l_g": gerade},
                  titel=T("Am Rand aufgebogen: Der lotrechte Schenkel bringt den Rest"),
                  name="Aufgebogener Schenkel")
-        return Stabende(r, noetig, gerade_si, schenkel.groesse.si)
+        return Stabende(noetig, gerade_si, schenkel.groesse.si)
     schenkel = w.laenge("l_s", "l_s", hoechstens, stellen=0)
     h_rand = e["h_R"] if g.form is Form.ANZUG else e["h"]
     if bew.oben:
@@ -164,7 +158,7 @@ def _stabende(f: Betonfundament, b: Fundamentbefund, e: Eingaben, p: Protokoll,
                  T("Die Stäbe in {r} lassen sich im Fundament nicht ganz verankern: Auch "
                    "aufgebogen und oben über die ganze Breite fehlen {fehlt:.0f} mm.", r=k,
                    **werte))
-    return Stabende(r, noetig, gerade_si, hoechstens, min(rest, breite), rest <= breite)
+    return Stabende(noetig, gerade_si, hoechstens, min(rest, breite), rest <= breite)
 
 
 def _regeln(f: Betonfundament, b: Fundamentbefund, e: Eingaben, p: Protokoll) -> None:

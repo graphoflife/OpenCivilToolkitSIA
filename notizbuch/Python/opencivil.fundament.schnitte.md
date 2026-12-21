@@ -1,5 +1,5 @@
 ---
-erzeugt: 8e6b1a60383e
+erzeugt: df50ae7e6d10
 art: modul
 tags: [modul]
 ---
@@ -333,6 +333,7 @@ einspringt – `None`, wo neben der Stütze kein 0.5·d_v Platz bleibt.
 
 ## Gebraucht von
 
+- [[opencivil.fundament.bauteil]]
 - [[opencivil.fundament.biegung]]
 - [[opencivil.fundament.durchstanzen]]
 - [[opencivil.fundament.gemeinsam]]
