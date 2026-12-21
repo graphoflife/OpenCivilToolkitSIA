@@ -25,8 +25,7 @@
  */
 
 import {
-  erklaerung, feld, karte, materialwahl, meldungshinweise, wahlBlock,
-  wahlSchalter,
+  erklaerung, karte, materialwahl, meldungshinweise, wahlBlock, wahlSchalter,
 } from './bausteine.js';
 import { eingabegruppen, kopfPanel } from './maske.js';
 import { boeschungBild, boeschungLegende } from './bo_bild.js';

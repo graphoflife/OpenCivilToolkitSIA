@@ -7,6 +7,43 @@ Wer das Werkzeug bloss benutzen will, liest [README.md](../../README.md).
 
 ---
 
+## 2026-12-21 · Ein Test für die Namen der Seite
+
+Beim Vereinfachen der Fundamente (Eintrag darunter) rief `grundbruch.js`
+`wahlSchalter` auf, ohne es aus `bausteine.js` einzuführen. Die App
+Grundbruch zeichnete nicht mehr – ein `ReferenceError` beim Öffnen –, und
+alle 4337 Tests waren grün; gefunden hat es erst die Prüfung im Browser,
+vor dem Commit. `node --check` prüft nur die Syntax, nicht, ob ein Name
+bekannt ist, und in node laufen nur wenige Module der Seite.
+
+- **`tests/test_bezeichner_js.py`** liest jedes Modul in `web/js` und
+  meldet mit der Zeile jeden Namen, der benutzt, aber weder eingeführt
+  noch im Modul angelegt ist – als `function`, `class`, `const`, `let`,
+  `var`, Parameter, ausgepackt oder in `catch` – und den der Browser nicht
+  kennt; dazu jeden eingeführten Namen, den niemand benutzt. Ohne den
+  Import von oben meldet er in `grundbruch.js` «226: wahlSchalter».
+- **Ein kleiner Leser, ohne fremdes Paket,** zerlegt den Quelltext in
+  Wörter – Texte, Backticks mit `${…}`, reguläre Ausdrücke, Kommentare –
+  und folgt den Bereichen, in denen ein Name gilt: Modul, Funktion, Block.
+  Ein Parameter gilt so nur in seiner Funktion; eine Methode in einem
+  Objekt (`vollstaendig() {`), ein Schlüssel und eine Eigenschaft nach dem
+  Punkt sind keine Namen. Was er nicht versteht, meldet er mit der Zeile,
+  statt zu raten. Alle 143 Module liest er in gut einer halben Sekunde.
+- **Die Namen des Browsers** stehen in einer Liste, nur die 29, die die
+  Seite braucht (`document`, `fetch`, `ResizeObserver` …): viele Namen
+  gehören auch dem Fenster, etwa `name` oder `status`, und ein vergessener
+  gleichnamiger fiele sonst nicht auf. Braucht die Seite einen neuen,
+  kommt er in `BROWSER`.
+- **Gefunden:** zwei Einführungen, die niemand benutzte – `feld` in
+  `boeschung.js`, wo nur ein Parameter so heisst, und `neueKennung` in
+  `lastfaelle.js`, das nur ein Kommentar nennt. Beide sind weg.
+
+Gelassen: `TestKeinLokalesTInDerSeite` in `tests/test_sprachen.py` prüft
+etwas anderes – eine Variable `t`, die die Übersetzung verdeckt – und
+bleibt, wie er ist. Nicht geprüft: ob es einen eingeführten Namen im
+anderen Modul auch gibt – ein Import aus dem falschen Modul fiele erst
+beim Laden der Seite auf.
+
 ## 2026-12-21 · Fundamente: einfacher bei gleichen Zahlen
 
 Danach die beiden Apps durchgesehen (Benutzer: «/simplify so viel das

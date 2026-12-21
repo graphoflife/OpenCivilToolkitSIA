@@ -33,7 +33,7 @@ import { anfuegenKnopf } from './faelle.js';
 import { zeilenstand } from './kapitel.js';
 import { t } from './sprache.js';
 import {
-  ausVorlage, eintragAendern, eintragVon, katalog, kernTat, mitteAendern, neueKennung,
+  ausVorlage, eintragAendern, eintragVon, katalog, kernTat, mitteAendern,
 } from './zustand.js';
 
 const lastenText = (n) => t('{n} {n:Last|Lasten}', { n });
