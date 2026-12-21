@@ -1,5 +1,5 @@
 ---
-erzeugt: 89f3b8c8e7b2
+erzeugt: 56c5cb167162
 art: modul
 tags: [modul]
 ---
@@ -204,6 +204,7 @@ Abweichungen und Index wie bei [[opencivil.material.basis#erzeuge|erzeuge]].
 - [[opencivil.projekt.spannglieder]]
 - [[opencivil.querschnitt.spannglieder]]
 - [[opencivil.web.katalogdaten]]
+- [[opencivil.web.qakatalog]]
 - [[opencivil.web.werkstoffkurven]]
 
 ## Formeln aus diesem Modul

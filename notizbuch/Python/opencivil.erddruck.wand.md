@@ -1,5 +1,5 @@
 ---
-erzeugt: acaa450b0ff8
+erzeugt: 52ae84981152
 art: modul
 tags: [modul]
 ---
@@ -638,4 +638,3 @@ Die Wand gerechnet – siehe Dateikopf. Was sie anhält, steht in den Meldungen 
 - [[opencivil.erddruck.werk]]
 - [[opencivil.projekt.erddruck]]
 - [[opencivil.web.erddruckdaten]]
-- [[opencivil.web.katalogdaten]]

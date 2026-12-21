@@ -1,5 +1,5 @@
 ---
-erzeugt: 7d0348e801d2
+erzeugt: ef76801e3a2d
 art: modul
 tags: [modul]
 ---
@@ -33,6 +33,7 @@ Browser laedt, samt dem Notizbuch.
 - [[opencivil.web.loesungsdaten]] – eine Loesung als JSON, fuer die Oberflaeche.
 - [[opencivil.web.mauerwerkdaten]] – was die Oberflaeche von einer Wand aus Mauerwerk zeichnet.
 - [[opencivil.web.pfahldaten]] – was die Oberflaeche von einem Pfahl zeichnet.
+- [[opencivil.web.qakatalog]] – was die Masken der Querschnittsanalyse brauchen.
 - [[opencivil.web.seitensprache]] – die Sätze der Seite in jeder Sprache.
 - [[opencivil.web.server]] – Schlanker HTTP-Server fuer die Oberflaeche.
 - [[opencivil.web.setzungsdaten]] – was die Oberflaeche von einer Setzung zeichnet.

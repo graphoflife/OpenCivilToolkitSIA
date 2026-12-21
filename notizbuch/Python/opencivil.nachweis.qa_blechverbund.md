@@ -1,5 +1,5 @@
 ---
-erzeugt: cad2ab0e8729
+erzeugt: 6dd1d87ab6b0
 art: modul
 tags: [modul]
 ---
@@ -187,7 +187,7 @@ def pruefe(self, e: Eingaben, p: Protokoll)
 ## Gebraucht von
 
 - [[opencivil.projekt.aufbau.querschnittsanalyse]]
-- [[opencivil.web.katalogdaten]]
+- [[opencivil.web.qakatalog]]
 
 ## Formeln aus diesem Modul
 

@@ -346,6 +346,7 @@
   display: inline-block; flex: none; width: 8px; height: 8px; border-radius: 50%;
   border: 1.5px solid var(--stand-offen); vertical-align: middle;
 }
+.standpunkt.ist-ohne { visibility: hidden; }
 .standpunkt.ist-erfuellt { border-color: var(--stand-erfuellt); background: var(--stand-erfuellt); }
 .standpunkt.ist-verfehlt {
   border-color: var(--stand-verfehlt); background: var(--stand-verfehlt);

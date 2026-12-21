@@ -1,5 +1,5 @@
 ---
-erzeugt: ebeedac8b811
+erzeugt: eb79220728d8
 art: modul
 tags: [modul]
 ---
@@ -79,6 +79,17 @@ def _bemessung(d: Kraefte, passiv: bool) -> List[Any]
 
 Die Bemessungswerte je Meter Wand, wie die Kennzahlen.
 
+### katalog
+
+```python
+def katalog() -> Dict[str, Any]
+```
+
+Die Wahlen einer Wand im Erddruck – je ein Schalter, das Wort auf dem
+Knopf, darüber, was es heisst –, die Art mit ihrem Bild: wie weit die
+Wand nachgibt, und ob mit ihr eine Zugzone zählt, nur mit dem aktiven
+Erddruck.
+
 
 ## Konstanten
 
@@ -91,6 +102,8 @@ Die Bemessungswerte je Meter Wand, wie die Kennzahlen.
 - [[opencivil.core.latex]]
 - [[opencivil.core.rechenwerk]]
 - [[opencivil.core.sprache]]
+- [[opencivil.core.wahl]]
+- [[opencivil.erddruck.hilfe]]
 - [[opencivil.erddruck.wand]]
 - [[opencivil.erddruck.werk]]
 - [[opencivil.projekt]]
@@ -98,4 +111,5 @@ Die Bemessungswerte je Meter Wand, wie die Kennzahlen.
 
 ## Gebraucht von
 
+- [[opencivil.web.katalogdaten]]
 - [[opencivil.web.zeichendaten]]

@@ -1,5 +1,5 @@
 ---
-erzeugt: 7d4375b71212
+erzeugt: 76fceaa99dbd
 art: modul
 tags: [modul]
 ---
@@ -440,7 +440,6 @@ Die Schichten, wie man sie im Schnitt sieht: Tiefe, M_E-Werte und ihr Beitrag zu
 - [[opencivil.projekt.aufbau.setzung]]
 - [[opencivil.projekt.fundament]]
 - [[opencivil.projekt.setzung]]
-- [[opencivil.web.katalogdaten]]
 - [[opencivil.web.setzungsdaten]]
 
 ## Formeln aus diesem Modul

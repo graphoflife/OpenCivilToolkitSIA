@@ -1,5 +1,5 @@
 ---
-erzeugt: a50d39ec70d7
+erzeugt: edcca1358a90
 art: modul
 tags: [modul]
 ---
@@ -42,6 +42,15 @@ def _legende(fundament: setzung.Setzungsfundament, befund: setzung.Setzungsbefun
 
 Wo gerechnet wurde, die Setzung gegen die zulaessige, was die Linie zeigt.
 
+### katalog
+
+```python
+def katalog() -> Dict[str, Any]
+```
+
+Wie ein Fundament der Setzung folgt – und wo darum gerechnet wird –,
+und ob es ein Rechteck ist oder ein Streifen.
+
 
 ## Braucht
 
@@ -50,10 +59,13 @@ Wo gerechnet wurde, die Setzung gegen die zulaessige, was die Linie zeigt.
 - [[opencivil.core.nachweis]]
 - [[opencivil.core.rechenwerk]]
 - [[opencivil.core.sprache]]
+- [[opencivil.core.wahl]]
+- [[opencivil.geotechnik.fundamentform]]
 - [[opencivil.geotechnik.setzung]]
 - [[opencivil.projekt]]
 - [[opencivil.web.anzeige]]
 
 ## Gebraucht von
 
+- [[opencivil.web.katalogdaten]]
 - [[opencivil.web.zeichendaten]]

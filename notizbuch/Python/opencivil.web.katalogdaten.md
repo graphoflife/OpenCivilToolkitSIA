@@ -1,5 +1,5 @@
 ---
-erzeugt: c34dbdc5862a
+erzeugt: 7281ac44dcf6
 art: modul
 tags: [modul]
 ---
@@ -12,8 +12,9 @@ tags: [modul]
 Der Katalog ([[opencivil.web.katalogdaten#katalog|katalog]]): Normsorten und Materialarten; je Klasse von
 Eintraegen ihre Feldangaben, ihre Vorlage und ihre Vorgaben; je Schalter
 seine Stellungen ([[opencivil.core.wahl#stellungen|stellungen]]); und was eine
-App sonst braucht, um ihre Maske zu bauen. Er haengt an keinem Projekt: die
-Oberflaeche holt ihn einmal.
+App sonst braucht, um ihre Maske zu bauen – das sagt jede App selbst, mit
+der Funktion `katalog` neben ihren Daten (`pfahldaten`, `qakatalog` …).
+Er haengt an keinem Projekt: die Oberflaeche holt ihn einmal.
 
 Wichtig: hier wird nichts gerechnet und nichts formatiert, was der Rechenkern
 nicht schon bestimmt hat. Bis 2026-12-11 stand der Katalog mit den Daten
@@ -82,12 +83,6 @@ def _erzeugnis_dict(erzeugnis: Erzeugnis, sorte: str) -> dict
 Ein Erzeugnis einer Sorte: Art, ⌀ in mm, Fläche in mm², Bezeichnung und sein Modul.
 
 
-## Konstanten
-
-- `_WERKSTOFFSAETZE = stellungen(Werkstoffsatz, kurz=lambda s: s.kurz)` – Die Wertesaetze und Betongesetze mit Beschriftung – dieselben in der Querschnittsanalyse und in jeder Spannung-Dehnung-Analyse. `kurz` fuer die Karte einer Analyse, in der die lange nicht Platz hat. Die Woerter stehen beim Wertesatz selbst.
-- `_VERSCHMIERUNGEN = {'flaeche': (T('Stahlfläche'), T('Die Stahlfläche der ganzen Linie, v…` – Wie die Angaben einer verschmierten Stablinie heissen: kurz im Schalter, lang in seinem Titel – je Angabe, die die Beschreibung kennt.
-- `_DECKENGROESSEN = {'m_x': ('m_x', T('Moment m_x')), 'm_y': ('m_y', T('Moment m_y')), 'm…` – Wie die Ergebnisbilder einer Decke heissen: kurz im Schalter, lang ueber dem Bild – je Groesse, die die Beschreibung kennt. M und V sind die eines ganzen Trägers.
-
 ## Braucht
 
 - [[opencivil.bewehrungssuche]]
@@ -95,67 +90,44 @@ Ein Erzeugnis einer Sorte: Art, ⌀ in mm, Fläche in mm², Bezeichnung und sein
 - [[opencivil.core.sprache]]
 - [[opencivil.core.sprache.normstelle]]
 - [[opencivil.core.wahl]]
-- [[opencivil.decke.modell]]
-- [[opencivil.decke.schnitt]]
-- [[opencivil.erdbeben.ersatzkraft]]
-- [[opencivil.erdbeben.standort]]
-- [[opencivil.erddruck.hilfe]]
-- [[opencivil.erddruck.wand]]
-- [[opencivil.erddruck.werk]]
-- [[opencivil.fundament.bauteil]]
-- [[opencivil.fundament.geometrie]]
-- [[opencivil.geotechnik.fundamentform]]
-- [[opencivil.geotechnik.grundbruch]]
-- [[opencivil.geotechnik.setzung]]
 - [[opencivil.geotechnik.verhalten]]
 - [[opencivil.material.arten]]
 - [[opencivil.material.beton]]
 - [[opencivil.material.betonstahl]]
-- [[opencivil.material.holz]]
 - [[opencivil.material.spannstahl]]
 - [[opencivil.nachweis.biegung_normalkraft]]
 - [[opencivil.nachweis.knicken]]
-- [[opencivil.nachweis.qa_blechverbund]]
 - [[opencivil.nachweis.rechenwahl]]
 - [[opencivil.nachweis.rissanforderung]]
 - [[opencivil.nachweis.spannungsbegrenzung]]
-- [[opencivil.pfahl.boden]]
-- [[opencivil.pfahl.hilfe]]
-- [[opencivil.pfahl.pfahl]]
-- [[opencivil.projekt.aus_system]]
 - [[opencivil.projekt.balkensystem]]
 - [[opencivil.projekt.balkensystem3d]]
-- [[opencivil.projekt.decke]]
 - [[opencivil.projekt.faelle]]
 - [[opencivil.projekt.felder]]
 - [[opencivil.projekt.feldkatalog]]
-- [[opencivil.projekt.grundbruch]]
 - [[opencivil.projekt.projekt]]
-- [[opencivil.projekt.qa_elemente]]
-- [[opencivil.querschnitt.bauweise]]
-- [[opencivil.querschnitt.geometrie]]
 - [[opencivil.querschnitt.gesetzwahl]]
 - [[opencivil.querschnitt.platte]]
-- [[opencivil.querschnitt.profilblech]]
-- [[opencivil.querschnitt.spannglieder]]
-- [[opencivil.querschnitt.vorlagen]]
 - [[opencivil.querschnitt.zugseite]]
 - [[opencivil.spannungsanalyse]]
 - [[opencivil.stabwerk.rechnung]]
-- [[opencivil.stahlbau.stabilitaet]]
 - [[opencivil.stahlprofile.lage]]
 - [[opencivil.stahlprofile.tabelle]]
-- [[opencivil.verbund.blechdecke]]
-- [[opencivil.verbund.duebel]]
 - [[opencivil.web.analytischdaten]]
-- [[opencivil.web.anzeige]]
 - [[opencivil.web.balkendaten]]
 - [[opencivil.web.boeschungsdaten]]
 - [[opencivil.web.deckendaten]]
 - [[opencivil.web.diagrammdaten]]
 - [[opencivil.web.durchstanzdaten]]
+- [[opencivil.web.erdbebendaten]]
+- [[opencivil.web.erddruckdaten]]
 - [[opencivil.web.fachwerkdaten]]
+- [[opencivil.web.fundamentdaten]]
+- [[opencivil.web.grundbruchdaten]]
 - [[opencivil.web.mauerwerkdaten]]
+- [[opencivil.web.pfahldaten]]
+- [[opencivil.web.qakatalog]]
+- [[opencivil.web.setzungsdaten]]
 - [[opencivil.web.systemkatalog]]
 
 ## Gebraucht von

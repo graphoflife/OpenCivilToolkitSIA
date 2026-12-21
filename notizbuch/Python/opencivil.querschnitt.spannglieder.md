@@ -1,5 +1,5 @@
 ---
-erzeugt: 81fc1e8f4214
+erzeugt: d4e0399bf515
 art: modul
 tags: [modul]
 ---
@@ -597,7 +597,7 @@ Die Werte eines Glieds, hergeleitet – und seine Zeile der Tabelle.
 - [[opencivil.projekt.spannglieder]]
 - [[opencivil.querschnitt.analyse]]
 - [[opencivil.spannungsanalyse.bild]]
-- [[opencivil.web.katalogdaten]]
+- [[opencivil.web.qakatalog]]
 - [[opencivil.web.zeichengeometrie]]
 
 ## Formeln aus diesem Modul

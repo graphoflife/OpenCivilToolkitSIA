@@ -1,5 +1,5 @@
 ---
-erzeugt: 2e4c4cb4ee54
+erzeugt: 75387c0b199b
 art: modul
 tags: [modul]
 ---
@@ -326,4 +326,5 @@ von `V_z` tragen, in kN – ohne sie `None`.
 - [[opencivil.web.erdbebendaten]]
 - [[opencivil.web.katalogdaten]]
 - [[opencivil.web.loesungsdaten]]
+- [[opencivil.web.qakatalog]]
 - [[opencivil.web.speicher]]

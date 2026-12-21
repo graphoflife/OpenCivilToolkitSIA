@@ -27,7 +27,10 @@ from opencivil.core.latex import Mathe
 from opencivil.core.nachweis import Stand
 from opencivil.core.rechenwerk import Loesung
 from opencivil.core.sprache import T
+from opencivil.core.wahl import stellungen
 from opencivil.geotechnik import setzung
+from opencivil.geotechnik.fundamentform import Fundamentform
+from opencivil.geotechnik.setzung import Steifigkeit
 from opencivil.projekt import Aufbau
 from opencivil.web.anzeige import masszahl, urteil, zahl, zahlformel, zeile
 
@@ -105,3 +108,12 @@ def _legende(fundament: setzung.Setzungsfundament, befund: setzung.Setzungsbefun
                 formel=Mathe(r"\Delta\sigma'_z = J \cdot q"),
                 J_fuss=zahlformel("J", befund.J_fuss, EINHEITSLOS, 3))),
     ]
+
+
+def katalog() -> Dict[str, Any]:
+    """
+    Wie ein Fundament der Setzung folgt -- und wo darum gerechnet wird --,
+    und ob es ein Rechteck ist oder ein Streifen.
+    """
+    return {"steifigkeiten": stellungen(Steifigkeit, bild="setzung"),
+            "formen": stellungen(Fundamentform, bild="form")}

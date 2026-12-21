@@ -1,5 +1,5 @@
 ---
-erzeugt: 2d912db9a279
+erzeugt: 87f662b3ab4e
 art: modul
 tags: [modul]
 ---
@@ -196,17 +196,29 @@ def _grenzen(e: Ergebnis) -> List[Dict[str, Any]]
 Je Richtung jeder Platte die Grenzen ihrer Feldstreifen, als Strecken
 in der Platte – in einem L zwei, wo die Grenze die Ecke quert.
 
+### katalog
+
+```python
+def katalog() -> Dict[str, Any]
+```
+
+Wie eine Decke die Last auf ihre zwei Richtungen aufteilt – und ihre
+Teile mit Vorsilbe, Namen und Form (`TEILE`).
+
 
 ## Konstanten
 
 - `STELLEN = 4` – Auf einen Zehntelmillimeter – fuers Bild genug, und die Antwort bleibt klein.
 - `EINHEITEN = {**{g: KNM_PRO_M if g.startswith('m') else KN_PRO_M for g in feld.BIL…` – Die Einheit der Anzeige je Groesse: Momente und Biegewiderstaende der Platte in kNm/m, Querkraefte in kN/m, die Durchbiegung in mm – die eines ganzen Trägers in kNm und kN.
 - `_BILDER = {Verfahren.STREIFEN: _Verfahren(feld.BILDGROESSEN, _streifen, feld.bi…` – Je Verfahren der Decke, woher ihre Bilder kommen – einmal gewaehlt, je Anfrage.
+- `_BILDTITEL = {'m_x': ('m_x', T('Moment m_x')), 'm_y': ('m_y', T('Moment m_y')), 'm…` – Wie die Ergebnisbilder einer Decke heissen: kurz im Schalter, lang ueber dem Bild – je Groesse, die die Beschreibung kennt. M und V sind die eines ganzen Trägers.
 
 ## Braucht
 
 - [[opencivil.core.einheiten]]
 - [[opencivil.core.rechenwerk]]
+- [[opencivil.core.sprache]]
+- [[opencivil.core.wahl]]
 - [[opencivil.decke.baender]]
 - [[opencivil.decke.feld]]
 - [[opencivil.decke.fem.auswertung]]
@@ -217,6 +229,7 @@ in der Platte – in einem L zwei, wo die Grenze die Ecke quert.
 - [[opencivil.decke.schnitt]]
 - [[opencivil.decke.werk]]
 - [[opencivil.projekt]]
+- [[opencivil.projekt.decke]]
 - [[opencivil.stabwerk.system]]
 - [[opencivil.web.anzeige]]
 

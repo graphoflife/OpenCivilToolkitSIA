@@ -25,8 +25,12 @@ from opencivil.core.einheiten import KN_PRO_M, M
 from opencivil.core.latex import Mathe
 from opencivil.core.rechenwerk import Loesung
 from opencivil.core.sprache import T, verbunden
-from opencivil.erddruck.wand import Befund, Erddruckart, Kraefte, Resultierende
-from opencivil.erddruck.werk import befund_von
+from opencivil.core.wahl import stellungen
+from opencivil.erddruck.hilfe import HILFE
+from opencivil.erddruck.wand import (
+    Befund, Erddruckart, Kraefte, Resultierende, Wandreibung, Zugzone,
+)
+from opencivil.erddruck.werk import Grundwasser, befund_von
 from opencivil.projekt import Aufbau
 from opencivil.web.anzeige import masszahl, si, zahlformel, zeile
 
@@ -141,3 +145,20 @@ def _bemessung(d: Kraefte, passiv: bool) -> List[Any]:
     formel = Mathe(r",\quad ".join(f"{zeichen} = {masszahl(si(wert, KN_PRO_M), KN_PRO_M, 1)}"
                                    for zeichen, wert in werte))
     return zeile(T("Bemessungswerte je Meter Wand: {werte}.", werte=formel))
+
+
+def katalog() -> Dict[str, Any]:
+    """
+    Die Wahlen einer Wand im Erddruck -- je ein Schalter, das Wort auf dem
+    Knopf, darüber, was es heisst --, die Art mit ihrem Bild: wie weit die
+    Wand nachgibt, und ob mit ihr eine Zugzone zählt, nur mit dem aktiven
+    Erddruck.
+    """
+    return {
+        "arten": stellungen(Erddruckart, bild="erddruckart", zugzone=lambda a: a.mit_aktivem),
+        "wandreibungen": stellungen(Wandreibung),
+        "zugzonen": stellungen(Zugzone),
+        "grundwasser": stellungen(Grundwasser),
+        # Die Hilfe je Kapitel, mit den Zahlen, mit denen der Kern rechnet.
+        "hilfe": HILFE,
+    }

@@ -1,5 +1,5 @@
 ---
-erzeugt: 4952bf0a0033
+erzeugt: e2afdffde23f
 art: modul
 tags: [modul]
 ---
@@ -420,5 +420,5 @@ Angabe aus allen. Die Schichten heissen zusammen «Schicht».
 - [[opencivil.projekt.aufbau.kern]]
 - [[opencivil.projekt.aufbau.pfahl]]
 - [[opencivil.projekt.pfahl]]
-- [[opencivil.web.katalogdaten]]
+- [[opencivil.web.grundbruchdaten]]
 - [[opencivil.web.pfahldaten]]

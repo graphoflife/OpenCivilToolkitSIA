@@ -1,5 +1,5 @@
 ---
-erzeugt: d45aa44a063b
+erzeugt: 6f99beedd083
 art: modul
 tags: [modul]
 ---
@@ -53,4 +53,4 @@ Was das Wasser wiegt, ρ·g – so, wie die Flüssigkeit es rechnet.
 
 ## Gebraucht von
 
-- [[opencivil.web.katalogdaten]]
+- [[opencivil.web.pfahldaten]]

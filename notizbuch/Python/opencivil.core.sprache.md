@@ -1,5 +1,5 @@
 ---
-erzeugt: 88e082529a3e
+erzeugt: ead5f7d45568
 art: modul
 tags: [modul]
 ---
@@ -426,6 +426,7 @@ Setzt die Sprache einer Ausgabe, die keine nennt ([[opencivil.core.sprache#vorga
 - [[opencivil.web.anzeige]]
 - [[opencivil.web.boeschungsdaten]]
 - [[opencivil.web.bruecke]]
+- [[opencivil.web.deckendaten]]
 - [[opencivil.web.diagrammdaten]]
 - [[opencivil.web.dienst]]
 - [[opencivil.web.durchstanzdaten]]
@@ -438,6 +439,7 @@ Setzt die Sprache einer Ausgabe, die keine nennt ([[opencivil.core.sprache#vorga
 - [[opencivil.web.loesungsdaten]]
 - [[opencivil.web.mauerwerkdaten]]
 - [[opencivil.web.pfahldaten]]
+- [[opencivil.web.qakatalog]]
 - [[opencivil.web.seitensprache]]
 - [[opencivil.web.server]]
 - [[opencivil.web.setzungsdaten]]

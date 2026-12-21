@@ -1,5 +1,5 @@
 ---
-erzeugt: 6a0b9fc332fc
+erzeugt: e1a12f3bb25c
 art: modul
 tags: [modul]
 ---
@@ -500,4 +500,3 @@ Ein Streifenfundament unter einer Wand, je Meter.
 - [[opencivil.projekt.beispiele_fundament]]
 - [[opencivil.projekt.fundament]]
 - [[opencivil.web.fundamentdaten]]
-- [[opencivil.web.katalogdaten]]

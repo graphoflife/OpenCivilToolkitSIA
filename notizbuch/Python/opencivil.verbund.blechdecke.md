@@ -1,5 +1,5 @@
 ---
-erzeugt: 041bcec83d4a
+erzeugt: 0944627a828c
 art: modul
 tags: [modul]
 ---
@@ -218,4 +218,4 @@ def laengsschub(b: float, d_p: float, A_p: float, L_s: float, m: float, k: float
 - [[opencivil.nachweis.qa_blechverbund]]
 - [[opencivil.projekt.beispiele_verbund]]
 - [[opencivil.projekt.querschnittsanalyse]]
-- [[opencivil.web.katalogdaten]]
+- [[opencivil.web.qakatalog]]

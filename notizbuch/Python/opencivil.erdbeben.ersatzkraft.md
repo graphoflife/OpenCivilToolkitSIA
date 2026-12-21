@@ -1,5 +1,5 @@
 ---
-erzeugt: f90d34707136
+erzeugt: 0442dc74a9b1
 art: modul
 tags: [modul]
 ---
@@ -493,7 +493,6 @@ Je Richtung T_1, S_d, F_d und das Kippmoment – mit q und mit q = 1.0.
 - [[opencivil.projekt.aufbau.erdbeben]]
 - [[opencivil.projekt.erdbeben]]
 - [[opencivil.web.erdbebendaten]]
-- [[opencivil.web.katalogdaten]]
 
 ## Formeln aus diesem Modul
 

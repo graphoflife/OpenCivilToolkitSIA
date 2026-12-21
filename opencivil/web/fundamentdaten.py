@@ -28,10 +28,13 @@ from opencivil.core.einheiten import KN, KN_PRO_M, KN_PRO_M2, MM
 from opencivil.core.latex import Mathe
 from opencivil.core.rechenwerk import Loesung
 from opencivil.core.sprache import T, verbunden
+from opencivil.core.wahl import stellungen
 from opencivil.fundament import schnitte
-from opencivil.fundament.bauteil import Betonfundament, Fundamentbefund
+from opencivil.fundament.bauteil import Betonfundament, Fundamentbefund, Kombinationsart
 from opencivil.fundament.gemeinsam import d_der_platte
-from opencivil.fundament.geometrie import Form, Geometrie, richtungen
+from opencivil.fundament.geometrie import (
+    Form, Geometrie, Plattenseiten, Seiten, Stuetzenform, richtungen,
+)
 from opencivil.fundament.pressung import Pressung
 from opencivil.projekt import Aufbau
 from opencivil.projekt.aufbau.fundament import baugrund_lesen
@@ -338,3 +341,17 @@ def _legende(g: Geometrie, befund: Fundamentbefund) -> List[list]:
                               "Pressung je Meter.")))
     return zeilen
 
+
+def katalog() -> Dict[str, Any]:
+    """
+    Die Wahlen eines Einzel- oder Streifenfundaments -- je ein Schalter, die
+    Form und ihre Seiten mit Bild --, und wofuer eine Kombination gilt.
+    """
+    return {
+        "formen": stellungen(Form, bild="fundament"),
+        "seiten": stellungen(Seiten, bild="fuseiten"),
+        "plattenseiten": stellungen(Plattenseiten, bild="plattenseiten"),
+        "stuetzenformen": stellungen(Stuetzenform, bild="stuetzenform"),
+        "richtungen": stellungen(Richtung),
+        "kombinationsarten": stellungen(Kombinationsart),
+    }

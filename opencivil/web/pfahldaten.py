@@ -33,10 +33,15 @@ from opencivil.core.latex import Mathe
 from opencivil.core.nachweis import massgebend
 from opencivil.core.rechenwerk import Loesung
 from opencivil.core.sprache import T
+from opencivil.core.wahl import stellungen
 from opencivil.pfahl.aussen import Aussenbefund
+from opencivil.pfahl.boden import Mantel
+from opencivil.pfahl.hilfe import HILFE
 from opencivil.pfahl.innen import Innenbefund, bewehrungsradius, nach_abrostung
 from opencivil.pfahl.innen_quer import Innenquerbefund
-from opencivil.pfahl.pfahl import Pfahl, Pfahlart, Tragglied
+from opencivil.pfahl.pfahl import (
+    Abscheren, Grundlage, Kopf, Pfahl, Pfahlart, Spitze, Tragglied, Umrechnung,
+)
 from opencivil.pfahl.quer import Querbefund
 from opencivil.pfahl.steifigkeit import GAMMA_E, Pfahlsteifigkeit, Steifigkeitsbefund, Verlauf
 from opencivil.projekt import Aufbau
@@ -217,3 +222,22 @@ def _legende(aussen: Aussenbefund, innen: Innenbefund, quer: Optional[Querbefund
                               fall=u.fall, urteil=u.stand.wort),
                             Mathe(rf"\alpha = {u.gradtext(latex=True)}"), "."))
     return zeilen
+
+
+def katalog() -> Dict[str, Any]:
+    """
+    Die Wahlen eines Pfahls -- je ein Schalter, das Wort auf dem Knopf, die
+    Erklärung darüber --, bei der Grundlage dazu, ob R_a,k aus einem Versuch
+    kommt. Den Grenzwert von eta_a sagt sein Feld (``vorgaben``).
+    """
+    return {
+        **{name: stellungen(wahl)
+           for name, wahl in (("arten", Pfahlart), ("spitzen", Spitze),
+                              ("abscheren", Abscheren), ("mantel", Mantel),
+                              ("umrechnungen", Umrechnung))},
+        "tragglieder": stellungen(Tragglied, bild="tragglied"),
+        "koepfe": stellungen(Kopf, bild="kopf"),
+        "grundlagen": stellungen(Grundlage, versuch=lambda g: g.aus_versuch),
+        # Die Hilfe je Kapitel, mit den Zahlen, mit denen der Kern rechnet.
+        "hilfe": HILFE,
+    }

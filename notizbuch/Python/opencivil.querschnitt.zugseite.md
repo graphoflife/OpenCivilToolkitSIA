@@ -1,5 +1,5 @@
 ---
-erzeugt: 41ed991ccc04
+erzeugt: 84c21c5b4697
 art: modul
 tags: [modul]
 ---
@@ -205,3 +205,4 @@ die waagrechte Nulllinie einer einachsigen Rechnung es braucht.
 - [[opencivil.stahlbau.widerstand]]
 - [[opencivil.verbund.widerstand]]
 - [[opencivil.web.katalogdaten]]
+- [[opencivil.web.qakatalog]]

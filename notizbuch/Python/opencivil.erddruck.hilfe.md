@@ -1,5 +1,5 @@
 ---
-erzeugt: bfa6508cd0cb
+erzeugt: e07b668d4a15
 art: modul
 tags: [modul]
 ---
@@ -33,4 +33,4 @@ der aus [[opencivil.geotechnik.erddruck]] oder
 
 ## Gebraucht von
 
-- [[opencivil.web.katalogdaten]]
+- [[opencivil.web.erddruckdaten]]

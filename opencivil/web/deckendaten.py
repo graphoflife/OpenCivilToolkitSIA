@@ -34,6 +34,8 @@ from typing import Any, Callable, Dict, List, Optional, Sequence, Tuple
 
 from opencivil.core.einheiten import KN, KN_PRO_M, KNM, KNM_PRO_M, MM
 from opencivil.core.rechenwerk import Loesung
+from opencivil.core.sprache import T
+from opencivil.core.wahl import stellungen
 from opencivil.decke import feld, schnitt
 from opencivil.decke.baender import art
 from opencivil.decke import geometrie as geo
@@ -43,8 +45,10 @@ from opencivil.decke.fem.rechnung import Femergebnis
 from opencivil.decke.geometrie import Punkt
 from opencivil.decke.modell import Aufteilung, Linienlager, Verfahren
 from opencivil.decke.rechnung import Ergebnis, Fall, Faelle, spitzen
+from opencivil.decke.schnitt import BALKENGROESSEN
 from opencivil.decke.werk import Deckenbefund
 from opencivil.projekt import Aufbau
+from opencivil.projekt.decke import DIAGRAMMGROESSEN, TEILE
 from opencivil.stabwerk.system import Meldung
 from opencivil.web.anzeige import zahl
 
@@ -328,3 +332,40 @@ def _grenzen(e: Ergebnis) -> List[Dict[str, Any]]:
                         heraus.append({"richtung": nummer, "punkte": _punkte(
                             [(a[0] + (b[0] - a[0]) * u, a[1] + (b[1] - a[1]) * u) for u in (u0, u1)])})
     return heraus
+
+
+#: Wie die Ergebnisbilder einer Decke heissen: kurz im Schalter, lang ueber
+#: dem Bild -- je Groesse, die die Beschreibung kennt. M und V sind die eines
+#: ganzen Trägers.
+_BILDTITEL = {
+    "m_x": ("m_x", T("Moment m_x")), "m_y": ("m_y", T("Moment m_y")),
+    "m_xy": ("m_xy", T("Drillmoment m_xy")),
+    "v_x": ("v_x", T("Querkraft v_x")), "v_y": ("v_y", T("Querkraft v_y")),
+    "v_0": ("v_0", T("Hauptquerkraft v_0")), "w": ("w", T("Durchbiegung w")),
+    "m_xu": ("m_xu", T("Erforderlicher Biegewiderstand m_xu, unten: m_x + |m_xy|")),
+    "m_yu": ("m_yu", T("Erforderlicher Biegewiderstand m_yu, unten: m_y + |m_xy|")),
+    "m_xu_oben": ("m′_xu", T("Erforderlicher Biegewiderstand m′_xu, oben: −m_x + |m_xy|")),
+    "m_yu_oben": ("m′_yu", T("Erforderlicher Biegewiderstand m′_yu, oben: −m_y + |m_xy|")),
+    "lager": (T("Lager"), T("Lagerkräfte")),
+    "M": ("M", T("Moment M")), "V": ("V", T("Querkraft V")),
+}
+
+
+def katalog() -> Dict[str, Any]:
+    """
+    Wie eine Decke die Last auf ihre zwei Richtungen aufteilt -- und ihre
+    Teile mit Vorsilbe, Namen und Form (``TEILE``).
+    """
+    return {
+        "teile": [art.als_dict() for art in TEILE],
+        "verfahren": stellungen(Verfahren, bild="verfahren"),
+        "aufteilungen": stellungen(Aufteilung),
+        # Was ein Ergebnisbild zeigt -- kurz im Schalter, lang ueber dem
+        # Bild; ``traeger``, ob es das eines Trägers ist, ``verfahren``,
+        # in welchen Verfahren es das gibt.
+        "diagrammgroessen": [{"wert": wert, "beschriftung": _BILDTITEL[wert][0],
+                              "titel": _BILDTITEL[wert][1],
+                              "traeger": wert in BALKENGROESSEN,
+                              "verfahren": verfahren_von(wert)}
+                             for wert in DIAGRAMMGROESSEN],
+    }

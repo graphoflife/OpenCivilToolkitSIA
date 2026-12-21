@@ -1,5 +1,5 @@
 ---
-erzeugt: 1b2fd84a43c1
+erzeugt: c4bb8d484481
 art: modul
 tags: [modul]
 ---
@@ -389,7 +389,6 @@ der Tabelle des Benutzers – aber b' ist die wirksame Breite.
 - [[opencivil.bericht.zusammenfassung]]
 - [[opencivil.projekt.aufbau.grundbruch]]
 - [[opencivil.web.grundbruchdaten]]
-- [[opencivil.web.katalogdaten]]
 
 ## Formeln aus diesem Modul
 

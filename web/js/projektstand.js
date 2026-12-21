@@ -21,10 +21,11 @@ const standVon = (kennung) => zustand.loesung?.stand?.eintraege[kennung] ?? null
 /** Ob ein Eintrag rot steht: ein Nachweis geht nicht auf, oder etwas ist falsch. */
 export const istVerfehlt = (kennung) => standVon(kennung)?.stand === 'verfehlt';
 
-/** Der Punkt eines Eintrags -- null, wo es nichts zu sagen gibt. */
+/** Der Punkt eines Eintrags -- ohne Nachweis unsichtbar, damit die Namen bündig bleiben. */
 export function standpunkt(kennung) {
   const s = standVon(kennung);
-  if (!s || s.stand === 'ohne') return null;
+  if (!s) return null;
+  if (s.stand === 'ohne') return el('span.standpunkt.ist-ohne');
   const titel = s.grund ? t('{stand}: {grund}', { stand: s.satz, grund: s.grund }) : s.satz;
   return el('span.standpunkt', {
     class: `ist-${s.stand}`, title: titel, role: 'img', 'aria-label': titel,

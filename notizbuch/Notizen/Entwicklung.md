@@ -7,6 +7,17 @@ Wer das Werkzeug bloss benutzen will, liest [README.md](../../README.md).
 
 ---
 
+## 2026-12-21 · Der Katalog: jede App bringt ihren Teil mit
+
+`katalog()` in `web/katalogdaten.py` war mit 317 Zeilen die längste Funktion
+im Projekt. Fünf Apps brachten ihren Teil schon selbst mit, acht standen
+darin ausgeschrieben – wer eine App suchte, fand ihre Wahlen an zwei Orten.
+Jetzt hat jede ihre Funktion `katalog` neben ihren Daten, die
+Querschnittsanalyse in `web/qakatalog.py`. Der Katalog ist Zeichen für
+Zeichen derselbe wie vorher (384 kB verglichen).
+
+---
+
 ## 2026-12-21 · Ein System, das nicht rechnet, steht auch so da
 
 Ein bewegliches Balkensystem sagte rot, dass es sich nicht rechnen lässt;

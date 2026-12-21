@@ -28,9 +28,14 @@ from opencivil.core.einheiten import GRAD, M
 from opencivil.core.latex import Mathe
 from opencivil.core.rechenwerk import Loesung
 from opencivil.core.sprache import T
+from opencivil.core.wahl import stellungen
 from opencivil.geotechnik import grundbruch
 from opencivil.geotechnik.fundament import Fundament, Sohle
+from opencivil.geotechnik.fundamentform import Fundamentform
+from opencivil.geotechnik.grundbruch import HINWEIS_ABSCHEREN
+from opencivil.pfahl.pfahl import Abscheren
 from opencivil.projekt import Aufbau
+from opencivil.projekt.grundbruch import einheiten_der_kombination
 from opencivil.web.anzeige import zahl, zahlformel, zeile
 
 
@@ -145,3 +150,17 @@ def _legende(fundament: Fundament, befund: Optional[grundbruch.Grundbruchbefund]
         zeilen.append(zeile(T("Länge des Fundaments {L}, senkrecht zum Bild.",
                               L=zahlformel("L", fundament.L.si, M, 2))))
     return zeilen
+
+
+def katalog() -> Dict[str, Any]:
+    """
+    Ein Fundament im Grundbruch: Rechteck oder Streifen -- je Form die
+    Einheiten der Zahlen einer Kombination, am Streifen je Meter --, wie der
+    Boden drainiert bricht und was das Buch dazu rät, wo er allgemein
+    bricht.
+    """
+    return {
+        "formen": stellungen(Fundamentform, bild="form", einheiten=einheiten_der_kombination),
+        "abscheren": stellungen((Abscheren.ALLGEMEIN, Abscheren.OERTLICH)),
+        "hinweis_abscheren": HINWEIS_ABSCHEREN,
+    }

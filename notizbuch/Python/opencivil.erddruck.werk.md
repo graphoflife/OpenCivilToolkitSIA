@@ -1,5 +1,5 @@
 ---
-erzeugt: c9f87ee85fe0
+erzeugt: 032f82f88528
 art: modul
 tags: [modul]
 ---
@@ -201,4 +201,3 @@ Der Befund einer Wand in einer Lösung – None, solange sie nicht gerechnet ist
 - [[opencivil.projekt.aufbau.erddruck]]
 - [[opencivil.projekt.erddruck]]
 - [[opencivil.web.erddruckdaten]]
-- [[opencivil.web.katalogdaten]]

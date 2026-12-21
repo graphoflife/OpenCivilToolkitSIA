@@ -1,5 +1,5 @@
 ---
-erzeugt: 013477528cf1
+erzeugt: 4f9c6bd59fee
 art: modul
 tags: [modul]
 ---
@@ -85,4 +85,4 @@ def drainiert(self) -> bool
 - [[opencivil.pfahl.steifigkeit]]
 - [[opencivil.projekt.aufbau.pfahl]]
 - [[opencivil.projekt.pfahl]]
-- [[opencivil.web.katalogdaten]]
+- [[opencivil.web.pfahldaten]]

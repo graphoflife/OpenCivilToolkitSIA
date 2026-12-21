@@ -38,13 +38,16 @@ from opencivil.core.latex import Mathe
 from opencivil.core.nachweis import OHNE_EINWIRKUNG
 from opencivil.core.rechenwerk import Loesung
 from opencivil.core.sprache import satzanfang, verbunden
+from opencivil.core.wahl import stellungen
 from opencivil.erdbeben.ersatzkraft import (
-    NICHT_GERECHNET, NICHT_ZULAESSIG, Erdbebenbefund, Richtungsbefund, gewicht,
+    NICHT_GERECHNET, NICHT_ZULAESSIG, REGELMAESSIG, Erdbebenbefund, Richtungsbefund,
+    Schwingzeit, gewicht,
 )
 from opencivil.erdbeben.kern import Kerndaten
 from opencivil.erdbeben.kragarm import (
     Linienzug, momente, momentenlinie, querkraefte, querkraftlinie,
 )
+from opencivil.erdbeben.standort import Baugrundklasse, Bauwerksklasse, Erdbebenzone
 from opencivil.material.basis import ERDBESCHLEUNIGUNG
 from opencivil.projekt import Aufbau
 from opencivil.projekt.aufbau.erdbeben import Kernbefund, kerne
@@ -227,3 +230,21 @@ def _legende(b: Richtungsbefund, nachweis, loesung: Loesung) -> List[list]:
                         F_d_1=zahlformel("F_d", b.F_d_1, KN, 0),
                         M_0_1=zahlformel("M_0", b.M_0_1, KNM, 0))),
     ]
+
+
+def katalog() -> Dict[str, Any]:
+    """
+    Die Wahlen eines Gebaeudes im Erdbeben -- je ein Schalter, das Wort auf
+    dem Knopf, darueber, was es heisst und gibt --, dazu je Regelmaessigkeit
+    ihre Kriterien in eigenen Worten.
+    """
+    return {
+        "zonen": stellungen(Erdbebenzone),
+        "baugrund": stellungen(Baugrundklasse),
+        "bauwerksklassen": stellungen(
+            Bauwerksklasse,
+            titel=lambda b: sprache.T("{erklaerung} – γ_f = {gamma_f:.1f}",
+                                      erklaerung=b.erklaerung, gamma_f=b.gamma_f)),
+        "schwingzeiten": stellungen(Schwingzeit),
+        "regelmaessigkeit": [r.als_dict() for r in REGELMAESSIG],
+    }

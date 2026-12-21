@@ -1,5 +1,5 @@
 ---
-erzeugt: e79defe4e1ea
+erzeugt: 2e915fc54d5f
 art: modul
 tags: [modul]
 ---
@@ -78,4 +78,5 @@ statt kN. Was keine Kraft und kein Moment ist, bleibt.
 - [[opencivil.projekt.fundament]]
 - [[opencivil.projekt.grundbruch]]
 - [[opencivil.projekt.setzung]]
-- [[opencivil.web.katalogdaten]]
+- [[opencivil.web.grundbruchdaten]]
+- [[opencivil.web.setzungsdaten]]

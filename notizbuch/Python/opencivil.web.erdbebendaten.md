@@ -1,5 +1,5 @@
 ---
-erzeugt: 8dba1ae1fb8f
+erzeugt: 331f79bd2bfb
 art: modul
 tags: [modul]
 ---
@@ -113,6 +113,16 @@ def _legende(b: Richtungsbefund, nachweis, loesung: Loesung) -> List[list]
 
 Je Richtung: T_1 gegen 4 T_C mit dem Urteil (39), dann F_d und M_0 – mit q und mit q = 1.
 
+### katalog
+
+```python
+def katalog() -> Dict[str, Any]
+```
+
+Die Wahlen eines Gebaeudes im Erdbeben – je ein Schalter, das Wort auf
+dem Knopf, darueber, was es heisst und gibt –, dazu je Regelmaessigkeit
+ihre Kriterien in eigenen Worten.
+
 
 ## Konstanten
 
@@ -126,9 +136,11 @@ Je Richtung: T_1 gegen 4 T_C mit dem Urteil (39), dann F_d und M_0 – mit q und
 - [[opencivil.core.nachweis]]
 - [[opencivil.core.rechenwerk]]
 - [[opencivil.core.sprache]]
+- [[opencivil.core.wahl]]
 - [[opencivil.erdbeben.ersatzkraft]]
 - [[opencivil.erdbeben.kern]]
 - [[opencivil.erdbeben.kragarm]]
+- [[opencivil.erdbeben.standort]]
 - [[opencivil.material.basis]]
 - [[opencivil.projekt]]
 - [[opencivil.projekt.aufbau.erdbeben]]
@@ -139,4 +151,5 @@ Je Richtung: T_1 gegen 4 T_C mit dem Urteil (39), dann F_d und M_0 – mit q und
 
 ## Gebraucht von
 
+- [[opencivil.web.katalogdaten]]
 - [[opencivil.web.zeichendaten]]

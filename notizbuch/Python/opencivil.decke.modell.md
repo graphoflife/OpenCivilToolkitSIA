@@ -1,5 +1,5 @@
 ---
-erzeugt: 58d63d61d201
+erzeugt: 1b2ba91e2c00
 art: modul
 tags: [modul]
 ---
@@ -287,4 +287,3 @@ class Decke
 - [[opencivil.projekt.aufbau.decke]]
 - [[opencivil.projekt.decke]]
 - [[opencivil.web.deckendaten]]
-- [[opencivil.web.katalogdaten]]

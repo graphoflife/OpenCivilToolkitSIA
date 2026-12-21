@@ -1,5 +1,5 @@
 ---
-erzeugt: 61e92e69cde9
+erzeugt: 160a67aa28cc
 art: modul
 tags: [modul]
 ---
@@ -59,6 +59,17 @@ Grundwasser, der Gleitkoerper – gezeichnet ist er ohne die Neigungen –
 und die Laenge senkrecht zum Bild, am Streifen, dass er je Meter
 gerechnet ist. Die Zeile der gezeigten Kombination steht bei ihr.
 
+### katalog
+
+```python
+def katalog() -> Dict[str, Any]
+```
+
+Ein Fundament im Grundbruch: Rechteck oder Streifen – je Form die
+Einheiten der Zahlen einer Kombination, am Streifen je Meter –, wie der
+Boden drainiert bricht und was das Buch dazu rät, wo er allgemein
+bricht.
+
 
 ## Braucht
 
@@ -66,11 +77,16 @@ gerechnet ist. Die Zeile der gezeigten Kombination steht bei ihr.
 - [[opencivil.core.latex]]
 - [[opencivil.core.rechenwerk]]
 - [[opencivil.core.sprache]]
+- [[opencivil.core.wahl]]
 - [[opencivil.geotechnik.fundament]]
+- [[opencivil.geotechnik.fundamentform]]
 - [[opencivil.geotechnik.grundbruch]]
+- [[opencivil.pfahl.pfahl]]
 - [[opencivil.projekt]]
+- [[opencivil.projekt.grundbruch]]
 - [[opencivil.web.anzeige]]
 
 ## Gebraucht von
 
+- [[opencivil.web.katalogdaten]]
 - [[opencivil.web.zeichendaten]]

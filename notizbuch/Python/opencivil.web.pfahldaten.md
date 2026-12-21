@@ -1,5 +1,5 @@
 ---
-erzeugt: 36d3802d640a
+erzeugt: aeeff0979721
 art: modul
 tags: [modul]
 ---
@@ -95,6 +95,16 @@ def _legende(aussen: Aussenbefund, innen: Innenbefund, quer: Optional[Querbefund
 
 Mantel und Fuss, die Bemessungswerte, quer je Kombination, der entscheidende Fall.
 
+### katalog
+
+```python
+def katalog() -> Dict[str, Any]
+```
+
+Die Wahlen eines Pfahls – je ein Schalter, das Wort auf dem Knopf, die
+Erklärung darüber –, bei der Grundlage dazu, ob R_a,k aus einem Versuch
+kommt. Den Grenzwert von eta_a sagt sein Feld (`vorgaben`).
+
 
 ## Konstanten
 
@@ -108,7 +118,10 @@ Mantel und Fuss, die Bemessungswerte, quer je Kombination, der entscheidende Fal
 - [[opencivil.core.nachweis]]
 - [[opencivil.core.rechenwerk]]
 - [[opencivil.core.sprache]]
+- [[opencivil.core.wahl]]
 - [[opencivil.pfahl.aussen]]
+- [[opencivil.pfahl.boden]]
+- [[opencivil.pfahl.hilfe]]
 - [[opencivil.pfahl.innen]]
 - [[opencivil.pfahl.innen_quer]]
 - [[opencivil.pfahl.pfahl]]
@@ -119,4 +132,5 @@ Mantel und Fuss, die Bemessungswerte, quer je Kombination, der entscheidende Fal
 
 ## Gebraucht von
 
+- [[opencivil.web.katalogdaten]]
 - [[opencivil.web.zeichendaten]]

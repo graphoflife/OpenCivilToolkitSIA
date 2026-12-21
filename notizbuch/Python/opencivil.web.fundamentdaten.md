@@ -1,5 +1,5 @@
 ---
-erzeugt: 4742ac4ad8c8
+erzeugt: 3c34a972fd17
 art: modul
 tags: [modul]
 ---
@@ -171,6 +171,15 @@ Die Zeilen, die für jede Kombination gelten: was die Schnitte zeigen,
 beim Anzug auch die auf der Schräge, in der Bodenplatte ihr Schnitt,
 am Streifen die Länge.
 
+### katalog
+
+```python
+def katalog() -> Dict[str, Any]
+```
+
+Die Wahlen eines Einzel- oder Streifenfundaments – je ein Schalter, die
+Form und ihre Seiten mit Bild –, und wofuer eine Kombination gilt.
+
 
 ## Braucht
 
@@ -178,6 +187,7 @@ am Streifen die Länge.
 - [[opencivil.core.latex]]
 - [[opencivil.core.rechenwerk]]
 - [[opencivil.core.sprache]]
+- [[opencivil.core.wahl]]
 - [[opencivil.fundament.bauteil]]
 - [[opencivil.fundament.gemeinsam]]
 - [[opencivil.fundament.geometrie]]
@@ -191,4 +201,5 @@ am Streifen die Länge.
 
 ## Gebraucht von
 
+- [[opencivil.web.katalogdaten]]
 - [[opencivil.web.zeichendaten]]

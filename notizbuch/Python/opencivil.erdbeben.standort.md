@@ -1,5 +1,5 @@
 ---
-erzeugt: df6ff1104d7f
+erzeugt: 25747b2590a0
 art: modul
 tags: [modul]
 ---
@@ -178,4 +178,4 @@ schreibt, etwa je Querlast einer Wand.
 - [[opencivil.mauerwerk.modell]]
 - [[opencivil.mauerwerk.querlast]]
 - [[opencivil.projekt.erdbeben]]
-- [[opencivil.web.katalogdaten]]
+- [[opencivil.web.erdbebendaten]]
