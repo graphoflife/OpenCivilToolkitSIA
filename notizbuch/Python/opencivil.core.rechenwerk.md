@@ -1,5 +1,5 @@
 ---
-erzeugt: e077239aeb92
+erzeugt: 931021224c3f
 art: modul
 tags: [modul]
 ---
@@ -459,6 +459,7 @@ def abschliessen(self) -> Loesung
 - [[opencivil.bericht.konsole]]
 - [[opencivil.bericht.latex_dokument]]
 - [[opencivil.bericht.markdown]]
+- [[opencivil.bericht.projektstand]]
 - [[opencivil.bericht.zusammenfassung]]
 - [[opencivil.erddruck.werk]]
 - [[opencivil.ergebnis]]

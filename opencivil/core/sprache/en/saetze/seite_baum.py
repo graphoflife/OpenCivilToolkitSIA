@@ -12,4 +12,5 @@ SAETZE: Dict[str, str] = {
     "Zum Ausprobieren – nicht im Bericht, nach jedem Laden der Seite neu":
         "For trying things out – not in the [Bericht:sg], new after each reload of the page",
     "Zurücksetzen – die Sandbox beginnt neu": "Reset – the sandbox starts afresh",
+    "Etwas darin ist nicht erfüllt oder falsch": "Something in it is not satisfied or wrong",
 }

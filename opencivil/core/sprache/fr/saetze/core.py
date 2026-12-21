@@ -89,4 +89,6 @@ SAETZE: Dict[str, str] = {
         "avec [Verfahren:le] Illinois, une sécante qui s’approche alternativement des deux côtés",
     "Massgebend: {fall} (kleinster Erfüllungsgrad).":
         "Déterminant : {fall} ([Erfüllungsgrad:le] le plus faible).",
+    "1 Nachweis, nicht erfüllt": "1 [Nachweis:sg], non satisfaite",
+    "1 Nachweis, nicht geführt": "1 [Nachweis:sg], non effectuée",
 }

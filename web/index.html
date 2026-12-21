@@ -11,11 +11,11 @@
   <link rel="stylesheet" href="vendor/katex/katex.min.css">
   <script defer src="vendor/katex/katex.min.js"></script>
   <!-- Versionsmarken: geschrieben von «python3 -m opencivil.web.bruecke», nicht von Hand ändern -->
-  <link rel="stylesheet" href="./css/10-grundlage.css?v=264c88e89426">
+  <link rel="stylesheet" href="./css/10-grundlage.css?v=a62d44198c9b">
   <link rel="stylesheet" href="./css/15-bausteine.css?v=cc9fa49b0d36">
-  <link rel="stylesheet" href="./css/20-seite.css?v=92c18d401e20">
+  <link rel="stylesheet" href="./css/20-seite.css?v=15fc772adda8">
   <link rel="stylesheet" href="./css/30-eingaben.css?v=7f32de0b1226">
-  <link rel="stylesheet" href="./css/40-bericht.css?v=2a03da925c78">
+  <link rel="stylesheet" href="./css/40-bericht.css?v=08a42241caf4">
   <link rel="stylesheet" href="./css/60-zeichenfenster.css?v=46ced8ce8fcb">
   <link rel="stylesheet" href="./css/70-notizbuch.css?v=3522d0ea3707">
   <link rel="stylesheet" href="./css/80-skizzen.css?v=b31ecdae3110">
@@ -29,14 +29,14 @@
       "./js/an_diagramme.js": "./js/an_diagramme.js?v=f81a78c26daf",
       "./js/analytisch.js": "./js/analytisch.js?v=6baaba5c5d46",
       "./js/api.js": "./js/api.js?v=e42e90bc909a",
-      "./js/app.js": "./js/app.js?v=b392b5083744",
-      "./js/apps.js": "./js/apps.js?v=2fe0337febec",
-      "./js/arten.js": "./js/arten.js?v=3dbb3ccab202",
+      "./js/app.js": "./js/app.js?v=bfdf03223490",
+      "./js/apps.js": "./js/apps.js?v=2038fefdf161",
+      "./js/arten.js": "./js/arten.js?v=4f1f4262a0db",
       "./js/balkensystem.js": "./js/balkensystem.js?v=c3a05fa0dc39",
-      "./js/baum.js": "./js/baum.js?v=012c3a709ac9",
+      "./js/baum.js": "./js/baum.js?v=bda1272c3e0a",
       "./js/bausteine.js": "./js/bausteine.js?v=524490bc3532",
       "./js/beispiele.js": "./js/beispiele.js?v=9bbf9e0ace6c",
-      "./js/bericht.js": "./js/bericht.js?v=7a4686396c94",
+      "./js/bericht.js": "./js/bericht.js?v=cb4748502045",
       "./js/bewehrungssuche.js": "./js/bewehrungssuche.js?v=894c3c635bfd",
       "./js/bo_bild.js": "./js/bo_bild.js?v=4ed4b52ad244",
       "./js/bo_hang.js": "./js/bo_hang.js?v=ae10d7c9a4d7",
@@ -124,6 +124,7 @@
       "./js/profilwahl.js": "./js/profilwahl.js?v=9ecfd88d341f",
       "./js/programm.js": "./js/programm.js?v=cf789b50c399",
       "./js/projekte.js": "./js/projekte.js?v=eea98302f26e",
+      "./js/projektstand.js": "./js/projektstand.js?v=0b9ee81c87e5",
       "./js/python.js": "./js/python.js?v=9493796fd74e",
       "./js/qa_aktionen.js": "./js/qa_aktionen.js?v=81cc3986ebfe",
       "./js/qa_aus_system.js": "./js/qa_aus_system.js?v=fc0720b3729c",
@@ -165,12 +166,12 @@
       "./js/sz_zeichnung.js": "./js/sz_zeichnung.js?v=f65d61727b3c",
       "./js/variablen.js": "./js/variablen.js?v=7af545f1ee32",
       "./js/zeichnen.js": "./js/zeichnen.js?v=d91a92918ea8",
-      "./js/zustand.js": "./js/zustand.js?v=23246df4d139",
-      "./kern/notizbuch.json": "./kern/notizbuch.json?v=62428d87188f",
-      "./kern/quellen.json": "./kern/quellen.json?v=f9c15bb37400",
-      "./sprachen/en.json": "./sprachen/en.json?v=4d76246f3217",
-      "./sprachen/fr.json": "./sprachen/fr.json?v=99131d49c6e8",
-      "./sprachen/it.json": "./sprachen/it.json?v=5ee4f4ec6865"
+      "./js/zustand.js": "./js/zustand.js?v=576f897ee775",
+      "./kern/notizbuch.json": "./kern/notizbuch.json?v=d963bfc45604",
+      "./kern/quellen.json": "./kern/quellen.json?v=68fad7a2cb0a",
+      "./sprachen/en.json": "./sprachen/en.json?v=2613cdd0999d",
+      "./sprachen/fr.json": "./sprachen/fr.json?v=adfeb9ebad75",
+      "./sprachen/it.json": "./sprachen/it.json?v=bfc91b2fe49e"
     }
   }
   </script>
@@ -309,7 +310,9 @@
 
   <!-- Was die letzte Rechnung ergab, gleich links neben «Rechnen» (Benutzer,
        2026-12-03; bis dahin rechts neben «Öffnen»). -->
-  <div id="zustandsanzeige" class="zustandsanzeige" role="status" aria-live="polite"></div>
+  <div class="zustand" role="status" aria-live="polite">
+    <button type="button" id="zustandsanzeige" class="zustandsanzeige"></button>
+  </div>
 
   <div class="kopf-knoepfe">
     <!-- Je ein Zeichen statt eines Worts (Benutzer, 2026-12-03): app.js setzt

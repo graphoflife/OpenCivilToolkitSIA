@@ -108,20 +108,20 @@ def rechnung(daten: Mapping[str, Any], projekt: Projekt, nur: str = "") -> str:
     stand je Bauteil nur die Tabelle der Nachweise da, ohne Kennzahlen,
     Schubfluss und Produkte.
     """
-    urteile = _je_eintrag(daten["urteile"])
+    staende = daten["stand"]["eintraege"]
     hinweise = _je_eintrag(daten["warnungen"])
-    unfertig = {k for je_liste in daten["unfertige"].values() for k in je_liste}
     gezeigt = ([m for m in projekt.materialien if m.kennung in hinweise]
                + [e for e, zu in _mit_gebundenen(projekt, daten.get("gebunden", {}))
                   if not nur or nur in (e.kennung, zu)])
-    alle = [u for e in gezeigt for u in urteile.get(e.kennung, ())]
-    kopf = T("# Projekt «{name}» – {stand}", name=projekt.name, stand=_stand(alle))
+    kopf = T("# Projekt «{name}» – {stand}", name=projekt.name,
+             stand=(staende[nur] if nur in staende else daten["stand"])["satz"])
     teile = [kopf if nur else
              verbunden((kopf, T("Ohne die Sandboxen gerechnet, wie der Bericht.")), "\n\n")]
     for e in gezeigt:
         teile.append(_bauteil(e, daten["zusammenfassungen"].get(e.kennung, []),
-                              urteile.get(e.kennung, []), hinweise.get(e.kennung, []),
-                              e.kennung in unfertig))
+                              hinweise.get(e.kennung, []),
+                              staende[e.kennung]["satz"] if e.kennung in staende
+                              else Stand.OHNE.wort))
     fehlende = [verbunden(("-", f["beschreibung"], f"({f['id']})")) for f in daten["fehlende"]]
     if fehlende:
         teile.append(verbunden((T("## Es fehlen Eingaben"), verbunden(fehlende, "\n")), "\n\n"))
@@ -143,17 +143,15 @@ def _mit_gebundenen(projekt: Projekt, gebunden: Mapping[str, Any]) -> List[Tuple
     return heraus
 
 
-def _bauteil(e: Any, karten: List[dict], urteile: List[dict], hinweise: List[dict],
-             unfertig: bool) -> str:
+def _bauteil(e: Any, karten: List[dict], hinweise: List[dict], stand: str) -> str:
     """
-    Ein Bauteil: sein Stand im Kopf, je Karte ihre Gleichungen und Tabellen
+    Ein Bauteil: sein ``stand`` im Kopf, je Karte ihre Gleichungen und Tabellen
     in Markdown, wie im Bericht, darunter ihre Saetze -- auch, welcher
     Nachweis nicht erfuellt ist und warum: eine rote Zeile gibt es hier
     nicht. Zuletzt die Hinweise des Kerns zum Bauteil. Dass es keinen
     Nachweis gibt, sagt schon der Kopf, und warum, sagt ein Hinweis; der
     Satz der Karte stuende doppelt da.
     """
-    stand = T("rechnet nicht") if unfertig else _stand(urteile)
     teile = [verbunden(("##", ort_von(e), f"({e.kennung})", "–", stand))]
     for karte in karten:
         teile += [b["markdown"].rstrip() for b in karte["bloecke"]]
@@ -166,32 +164,8 @@ def _punkte(texte: Iterable[str]) -> str:
     return verbunden([verbunden(("-", text)) for text in texte], "\n")
 
 
-def _stand(urteile: List[dict]) -> str:
-    """
-    «3 Nachweise, alle erfüllt», «1 von 4 Nachweisen nicht erfüllt, 1 nicht
-    geführt», «kein Nachweis» -- je Stand, der nicht aufgeht, seine Zahl
-    mit seinem Wort (:class:`~opencivil.core.nachweis.Stand`).
-    """
-    if not urteile:
-        return Stand.OHNE.wort
-    staende = [Stand(u["stand"]) for u in urteile]
-    gesamt, verfehlt, offen = len(staende), staende.count(Stand.VERFEHLT), staende.count(Stand.OFFEN)
-    if verfehlt:
-        teile = [T("{n} von {gesamt} {gesamt:Nachweis|Nachweisen} nicht erfüllt", n=verfehlt,
-                   gesamt=gesamt)]
-        if offen:
-            teile.append(T("{n} nicht geführt", n=offen))
-        return verbunden(teile, ", ")
-    if offen:
-        return T("{n} von {gesamt} {gesamt:Nachweis|Nachweisen} nicht geführt", n=offen,
-                 gesamt=gesamt)
-    if gesamt == 1:
-        return T("1 Nachweis, erfüllt")
-    return T("{n} Nachweise, alle erfüllt", n=gesamt)
-
-
 def _je_eintrag(stuecke: Iterable[dict]) -> Dict[str, List[dict]]:
-    """Urteile oder Hinweise nach dem Eintrag, dem ihr Namensraum gehoert (``raum``)."""
+    """Hinweise nach dem Eintrag, dem ihr Namensraum gehoert (``raum``)."""
     je: Dict[str, List[dict]] = {}
     for stueck in stuecke:
         je.setdefault(kennung_im_raum(stueck["raum"]), []).append(stueck)

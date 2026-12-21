@@ -1,5 +1,5 @@
 ---
-erzeugt: 5348447b0aa9
+erzeugt: 8ca5d4535ec5
 art: modul
 tags: [modul]
 ---
@@ -74,6 +74,17 @@ er kommt, kurz in der Liste («aus Einzelfundament «F1»») und ganz über
 seinen Eingaben, und wo er sich ändern lässt, wenn jemand es versucht.
 Gespeichert wird er nie ([[opencivil.projekt.aufbau.kern#Aufbau|gebunden]]).
 
+### stand
+
+```python
+def stand(projekt, aufbau: Aufbau, loesung: Loesung) -> dict
+```
+
+Wie es um das Projekt und jeden Eintrag steht
+([[opencivil.bericht.projektstand|projektstand]]): die Kopfzeile, der Punkt an
+jedem Eintrag links und die Uebersicht. `nachweis` und `grad` sind
+die des massgebenden Nachweises.
+
 ### obergrenzen
 
 ```python
@@ -145,6 +156,7 @@ Querschnitt und Material EA und EI.
 
 - [[opencivil.bericht.formelsammlung]]
 - [[opencivil.bericht.markdown]]
+- [[opencivil.bericht.projektstand]]
 - [[opencivil.bericht.zusammenfassung]]
 - [[opencivil.core.einheiten]]
 - [[opencivil.core.kurzform]]

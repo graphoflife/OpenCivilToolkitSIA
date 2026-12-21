@@ -517,6 +517,29 @@ def gesamturteil(urteile: Sequence[NachweisUrteil]) -> str:
     return T("Alle geführten Nachweise sind erfüllt.")
 
 
+def standsatz(staende: Iterable[Stand]) -> str:
+    """
+    Wie viele Nachweise nicht aufgehen: «3 Nachweise, alle erfüllt», «1 von 4
+    Nachweisen nicht erfüllt, 1 nicht geführt», «kein Nachweis». Wo nichts
+    nachzuweisen war (:attr:`Stand.OHNE`), zaehlt nicht mit.
+    """
+    gezaehlt = [s for s in staende if s is not Stand.OHNE]
+    gesamt, verfehlt, offen = len(gezaehlt), gezaehlt.count(Stand.VERFEHLT), gezaehlt.count(Stand.OFFEN)
+    if not gesamt:
+        return Stand.OHNE.wort
+    if gesamt == 1:
+        return (T("1 Nachweis, nicht erfüllt") if verfehlt else
+                T("1 Nachweis, nicht geführt") if offen else T("1 Nachweis, erfüllt"))
+    if verfehlt:
+        satz = T("{n} von {gesamt} {gesamt:Nachweis|Nachweisen} nicht erfüllt", n=verfehlt,
+                 gesamt=gesamt)
+        return verbunden([satz, T("{n} nicht geführt", n=offen)], ", ") if offen else satz
+    if offen:
+        return T("{n} von {gesamt} {gesamt:Nachweis|Nachweisen} nicht geführt", n=offen,
+                 gesamt=gesamt)
+    return T("{n} Nachweise, alle erfüllt", n=gesamt)
+
+
 def massgebend(urteile: Iterable[NachweisUrteil]) -> Optional[NachweisUrteil]:
     """
     Das Urteil, das von mehreren gilt: das mit dem kleinsten Rang seines

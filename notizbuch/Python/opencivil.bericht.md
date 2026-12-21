@@ -1,5 +1,5 @@
 ---
-erzeugt: ea38fb81711f
+erzeugt: 6d0e9cc0ad82
 art: modul
 tags: [modul]
 ---
@@ -19,4 +19,5 @@ hier nichts: alles steht schon in der Loesung.
 - [[opencivil.bericht.konsole]] – Ausgabe einer Loesung auf der Konsole.
 - [[opencivil.bericht.latex_dokument]] – Ausgabe einer Loesung als LaTeX-Dokument.
 - [[opencivil.bericht.markdown]] – Ausgabe einer Loesung als Markdown.
+- [[opencivil.bericht.projektstand]] – wie es um jeden Eintrag und ums Projekt steht.
 - [[opencivil.bericht.zusammenfassung]] – was in der Zusammenfassung steht.

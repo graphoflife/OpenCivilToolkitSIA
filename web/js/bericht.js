@@ -28,6 +28,7 @@ import { adresse, seiteVorhanden } from './notizbuch.js';
 import { kurveZeichnen } from './diagramm.js';
 import { appVon } from './apps.js';
 import { ARTEN } from './arten.js';
+import { projektuebersicht } from './projektstand.js';
 import { aufzaehlen, t } from './sprache.js';
 import {
   aendern, eintragVon, gebundeneIn, inSandbox, namensraum, zeigen, zustand,
@@ -394,9 +395,17 @@ const unfertigKarten = (unfertig) => [karte(null, [unfertigHinweis(unfertig)])];
  * Ist ein Material gewählt und "Aktuelle Seite" aktiv, bleibt sie leer -- ein
  * Baustoff hat keine Nachweise, und ein willkürlich herausgegriffenes Bauteil
  * zu zeigen wäre irreführend.
+ *
+ * Unter «Gesamt» steht zuoberst die Übersicht des Projekts. Ist links nichts
+ * gewählt, wie beim Start, steht sie allein da -- bis 2026-12-21 stand dann
+ * jedes Bauteil da, neben dem Schalter auf «Aktuelle Seite».
  */
 function zusammenfassung(loesung, verfolgen) {
   const raum = eingrenzung();
+  const uebersicht = raum ? null : projektuebersicht(loesung.stand);
+  if (uebersicht && zustand.umfang === 'seite') {
+    return stapel([uebersicht, lueckenPanel(luecken(loesung, raum))]);
+  }
   // Die mit Nachweisen zuerst, die ohne danach -- ein Balkensystem führt
   // keine, aber seine Grenzwerte und Lagerkräfte gehören in die Übersicht.
   const bauteile = bauteileDer(loesung, raum, [
@@ -419,6 +428,7 @@ function zusammenfassung(loesung, verfolgen) {
   // Kennzahlen hat, wie der Erddruck seine Bemessungswerte.
   const karten = loesung.zusammenfassungen || {};
   return stapel([
+    uebersicht,
     ...bauteile.map(({ art, kennung, eintrag, unfertig }) => panel({
       schluessel: `bericht/zusammenfassung/${kennung}`,
       titel: t('Zusammenfassung – {name}', { name: (eintrag || unfertig).name }),

@@ -47,4 +47,8 @@ SAETZE: Dict[str, str] = {
         "Una copia come [Eintrag:sg] normale – non dipende più [Fundament:dal]",
     "Frei kopieren": "Copiare come [Eintrag:sg] indipendente",
     "Zum Fundament «{name}»": "Andare [Fundament:al] «{name}»",
+    "Allgemein": "Generale",
+    "Baugrund und Fundamente": "[Baugrund:Sg] e [Fundament:pl]",
+    "Querschnitte und Bauteile": "[Querschnitt:Pl] e [Bauteil:pl]",
+    "Tragwerke": "[Tragwerk:Pl]",
 }

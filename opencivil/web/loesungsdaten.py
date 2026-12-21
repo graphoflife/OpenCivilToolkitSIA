@@ -21,6 +21,7 @@ from typing import Any, Callable, Dict, List, Optional, Sequence
 
 from opencivil.bericht.formelsammlung import formelname, in_sammlung
 from opencivil.bericht.markdown import block_markdown
+from opencivil.bericht.projektstand import projektstand
 from opencivil.bericht.zusammenfassung import Karte, zusammenfassen
 from opencivil.core.einheiten import MM
 from opencivil.core.kurzform import kurzform
@@ -201,10 +202,8 @@ def loesung_dict(loesung: Loesung, aufbau: Optional[Aufbau] = None, *,
                 "einwirkung": wert_dict(u.einwirkung) if u.einwirkung else None,
                 "widerstand": wert_dict(u.widerstand) if u.widerstand else None,
             }
-            # Die gefuehrten: diese Liste sagt, welche Nachweise gefuehrt
-            # wurden, und danach zaehlt die Anzeige oben rechts. Ein stiller
-            # Nachweis stuende dort als «nicht erfuellt», waere aber in keiner
-            # Tabelle zu finden. Wo er hingehoert, steht er: unter der
+            # Die gefuehrten: ein stiller Nachweis waere in keiner Tabelle zu
+            # finden. Wo er hingehoert, steht er: unter der
             # Zusammenfassung seiner Platte, als Hinweis.
             for u in loesung.gefuehrte_urteile
         ],
@@ -253,6 +252,27 @@ def gebunden(aufbau: Aufbau) -> Dict[str, Any]:
                               "herkunft": g.besitzer.herkunft(),
                               "gehoert": g.besitzer.gehoert()}}
             for kennung, g in aufbau.gebunden.items()}
+
+
+def stand(projekt, aufbau: Aufbau, loesung: Loesung) -> dict:
+    """
+    Wie es um das Projekt und jeden Eintrag steht
+    (:mod:`~opencivil.bericht.projektstand`): die Kopfzeile, der Punkt an
+    jedem Eintrag links und die Uebersicht. ``nachweis`` und ``grad`` sind
+    die des massgebenden Nachweises.
+    """
+    ganz = projektstand(projekt, aufbau, loesung)
+    return {
+        "stand": ganz.stand.value,
+        "satz": ganz.satz,
+        "eintraege": {
+            e.kennung: {
+                "name": e.name, "app": e.app, "stand": e.stand.value, "satz": e.satz,
+                "grund": e.grund, "zaehlt": e.zaehlt,
+                "nachweis": e.massgebend.name if e.urteile else "",
+                "grad": e.massgebend.gradtext() if e.urteile else "–",
+            } for e in ganz.eintraege},
+    }
 
 
 def obergrenzen(projekt) -> Dict[str, str]:

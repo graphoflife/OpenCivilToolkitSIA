@@ -12,4 +12,5 @@ SAETZE: Dict[str, str] = {
     "Zum Ausprobieren – nicht im Bericht, nach jedem Laden der Seite neu":
         "Per provare – non [Bericht:nel], nuova a ogni caricamento della pagina",
     "Zurücksetzen – die Sandbox beginnt neu": "Reimpostare – la sandbox ricomincia da capo",
+    "Etwas darin ist nicht erfüllt oder falsch": "Qualcosa qui non è soddisfatto o è errato",
 }

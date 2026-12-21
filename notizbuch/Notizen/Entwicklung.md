@@ -7,6 +7,58 @@ Wer das Werkzeug bloss benutzen will, liest [README.md](../../README.md).
 
 ---
 
+## 2026-12-21 · Übersichtlich: der Stand je Eintrag, die Übersicht, Bereiche
+
+Der Benutzer bat um eine strenge Durchsicht der ganzen Codebasis, die App
+solle übersichtlicher werden, notfalls von Grund auf neu. Neu geschrieben
+wird sie nicht: Schichten und Anmeldung der Apps tragen, wirklich doppelt
+ist unter 1 % des Codes, und keine Datei ist zu gross. Gefehlt hat die
+Übersicht.
+
+**Der Fund.** «Wie steht es?» beantworteten zwei Stellen, die Kopfzeile in
+JavaScript (60 Zeilen Fälle) und der Zugang für Claude in Python, jede mit
+eigenen Worten. Je Eintrag bildete es niemand: oben stand «ein Nachweis
+nicht erfüllt», und welcher Eintrag es war, fand nur, wer jeden öffnete.
+Jetzt sagt es der Kern einmal, `bericht/projektstand.py`, und vier lesen
+es: Kopfzeile, Liste, Übersicht und Claude. Der Satz selbst ist
+`standsatz` neben `gesamturteil`.
+
+**Was man sieht**
+
+- **Links ein Punkt je Eintrag:** grün und rund, rot und auf der Spitze,
+  grau und hohl – die Form sagt dasselbe wie die Farbe. Ohne Nachweis steht
+  keiner. Auf dem Knopf der App steht ein roter Punkt neben der Zahl; die
+  Zahl selbst rot las sich wie «7 Fehler».
+- **Die Übersicht:** je Eintrag eine Zeile mit massgebendem Nachweis und
+  α_eff, oder was ihm fehlt; ein Klick wählt ihn. Sie steht beim Start und
+  zuoberst unter «Gesamt»; ein Klick auf den Satz in der Kopfzeile führt
+  hin. Bis dahin stand beim Start jedes Bauteil da, obwohl der Schalter
+  «Aktuelle Seite» sagte.
+- **Die Kopfzeile** sagt «1 von 12 Nachweisen nicht erfüllt · 2 Einträge
+  sind unvollständig», wie Claude es sagt; «128 Werte bestimmt» gibt es
+  nicht mehr. Wo es keine Einwirkung gibt, zählt kein Nachweis mit; der
+  Zugang für Claude zählte ihn bisher als erfüllt.
+- **Vier Bereiche links** (`BEREICHE` in `apps.js`): Allgemein,
+  Querschnitte und Bauteile, Tragwerke, Baugrund und Fundamente. Ein Klick
+  auf den Namen klappt einen zu. Vier Knöpfe je Reihe wie bisher; die Folge
+  im Bericht bleibt die von ARTEN.
+- **In der Liste** steht die Kurzangabe unter dem Namen: nebeneinander
+  blieb von «Decke über EG» nur «Decke über …».
+
+**Die Tabelle der Nachweise** war fest 660 px breit (Benutzer, 2026-10-16,
+gemessen an 1536 px). Auf 1440 px lag α_eff damit bei den meisten
+Bauteilen ausserhalb des Bildes. Breiter wird sie weiterhin nie; schmaler
+schon, in zwei Stufen mit engeren Zellen und kleinerer Schrift
+(`@container` in `40-bericht.css`). Bei 1440 px rollen noch vier von
+29 Einträgen: zwei um wenige Pixel, dazu die Grenzwerte der beiden
+Balkensysteme.
+
+**Nicht geändert, mit Grund:** 143 JavaScript-Dateien in Ordner zu
+verteilen verschöbe nur Code; ARTEN in der Seite bleibt eine zweite Liste
+neben dem Kern, denn ein Test hält beide gleich.
+
+---
+
 ## 2026-12-21 · Fassung 1.4.1
 
 Vom Benutzer freigegeben am 2026-12-21: an den Fundamenten weniger

@@ -249,9 +249,8 @@
      der Nachweise in ihrer Karte, mehr nicht. Wie die Panels der Eingaben
      stehen sie mittig und werden nur schmaler, wo die Tafel nicht reicht. */
   --berichtbreite: 704px;
-  /* Die Tabelle der Nachweise hat eine feste Breite: sie skaliert nicht mit
-     der Tafel (Benutzer, 2026-10-16). Breiter wird sie nur, wo ihr Inhalt
-     es verlangt; ist die Tafel schmaler, rollt die Karte. */
+  /* Die Tabelle der Nachweise wächst nicht mit der Tafel (Benutzer,
+     2026-10-16); schmaler wird sie nur, wo die Tafel nicht reicht. */
   --tabellenbreite: 660px;
   /* Das Panel der Zeichnung wächst als einziges mit: etwa die Hälfte des
      Platzes rechts vom Baum, nie schmaler als die anderen. */

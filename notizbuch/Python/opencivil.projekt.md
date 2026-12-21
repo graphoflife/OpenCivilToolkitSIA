@@ -1,5 +1,5 @@
 ---
-erzeugt: 30ae6e8baf35
+erzeugt: 995c6ab412a0
 art: modul
 tags: [modul]
 ---
@@ -178,6 +178,7 @@ geschieht erst beim Aufbau, ueber die [[opencivil.core.einheiten#Groesse|Groesse
 - [[opencivil.bericht.konsole]]
 - [[opencivil.bericht.latex_dokument]]
 - [[opencivil.bericht.markdown]]
+- [[opencivil.bericht.projektstand]]
 - [[opencivil.bericht.zusammenfassung]]
 - [[opencivil.bewehrungssuche.laengs]]
 - [[opencivil.ergebnis]]

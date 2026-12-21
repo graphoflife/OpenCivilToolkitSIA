@@ -155,7 +155,7 @@ function bauteil(name, {
   }
   const zeile = {
     app: a.art, liste: a.liste, knopf: a.knopf, zeichen: a.zeichen,
-    vorsilbe: a.vorsilbe,
+    vorsilbe: a.vorsilbe, bereich: a.bereich,
     // Die eigenen, dahinter, was ein Fundament an diese App bindet.
     gruppen: (p) => [{
       titel: a.titel,
@@ -232,7 +232,7 @@ function gebundenHinweis(app, e, von) {
  * (Benutzer, 2026-10-16) --, aber ob es eine Normsorte ist.
  */
 const MATERIAL = {
-  app: 'material', liste: 'materialien', knopf: t('Mate\u00ADrialien'), zeichen: 'material',
+  app: 'material', liste: 'materialien', bereich: 'allgemein', knopf: t('Mate\u00ADrialien'), zeichen: 'material',
   gruppen: (p) => Object.entries(katalog('materialarten'))
     .map(([art, { titel, kein }]) => ({
       titel, leer: kein, eintraege: p.materialien.filter((m) => m.art === art),
@@ -491,7 +491,7 @@ const ERDBEBEN = bauteil('erdbeben', {
  */
 const SKRIPT = {
   app: 'skript', liste: 'skripte', knopf: 'Python', zeichen: 'python',
-  vorsilbe: 'p',
+  vorsilbe: 'p', bereich: 'allgemein',
   gruppen: (p) => [{
     titel: t('Python-Skripte'), leer: t('kein Skript'), eintraege: p.skripte || [],
     plus: { titel: t('Skript hinzufügen'), tun: () => anlegen(SKRIPT) },
@@ -519,6 +519,18 @@ export const APPS = [
   ERDBEBEN, SKRIPT,
 ];
 
+/**
+ * Die Bereiche links, je mit den Apps, die dazu gehören: neunzehn Knöpfe ohne
+ * Ordnung fand niemand mehr (Benutzer, 2026-12-21: «übersichtlich»). Die
+ * Folge in Bericht und Rechnung bleibt die von ARTEN.
+ */
+export const BEREICHE = [
+  { bereich: 'allgemein', titel: t('Allgemein') },
+  { bereich: 'bauteile', titel: t('Querschnitte und Bauteile') },
+  { bereich: 'tragwerke', titel: t('Tragwerke') },
+  { bereich: 'baugrund', titel: t('Baugrund und Fundamente') },
+].map((b) => ({ ...b, apps: APPS.filter((a) => a.bereich === b.bereich) }));
+
 /** Die App, wie die Auswahl sie nennt: 'material', 'skript' oder eine Bauteilart. */
 export function appVon(name) {
   return APPS.find((a) => a.app === name);
@@ -528,6 +540,8 @@ export function appVon(name) {
 // laut beim Laden als still beim ersten Klick.
 const ohneZeile = ARTEN.filter((a) => !appVon(a.art)).map((a) => a.art);
 if (ohneZeile.length) throw new Error(`apps.js: keine Zeile für ${ohneZeile.join(', ')}.`);
+const ohneBereich = APPS.filter((a) => !BEREICHE.some((b) => b.apps.includes(a))).map((a) => a.app);
+if (ohneBereich.length) throw new Error(`apps.js: kein Bereich für ${ohneBereich.join(', ')}.`);
 
 /** Der gewählte Eintrag samt seiner App -- `{app, eintrag}`, oder null. */
 export function gewaehlt() {

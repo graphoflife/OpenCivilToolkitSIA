@@ -120,11 +120,11 @@ SAETZE: Dict[str, str] = {
     "{name} ({kennung}, {art})": "{name} ({kennung}, {art})",
     "{name} ({kennung}, {art}, eigenes)": "{name} ({kennung}, {art}, custom)",
     "{n} Nachweise, alle erfüllt": "{n} [Nachweis:pl], all satisfied",
-    "{n} nicht geführt": "{n} not carried out",
+    "{n} nicht geführt": "{n} not performed",
     "{n} von {gesamt} {gesamt:Nachweis|Nachweisen} nicht erfüllt":
         "{n} of {gesamt} {gesamt:[Nachweis:sg]|[Nachweis:pl]} not satisfied",
     "{n} von {gesamt} {gesamt:Nachweis|Nachweisen} nicht geführt":
-        "{n} of {gesamt} {gesamt:[Nachweis:sg]|[Nachweis:pl]} not carried out",
+        "{n} of {gesamt} {gesamt:[Nachweis:sg]|[Nachweis:pl]} not performed",
     "{ort} rechnet nicht für sich: ein Material rechnet in den Bauteilen, die es nehmen.":
         (
             "{ort} does not compute on its own: a [Material:sg] is computed in the [Bauteil:pl] "

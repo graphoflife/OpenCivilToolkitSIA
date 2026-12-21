@@ -1,5 +1,5 @@
 ---
-erzeugt: 8d7209199f5e
+erzeugt: 265beed0d3c2
 art: modul
 tags: [modul]
 ---
@@ -390,6 +390,16 @@ Das Urteil ueber mehrere Nachweise als Satz – in Bericht und Konsole
 derselbe: ein verfehlter macht «nicht erfüllt»; offene
 ([[opencivil.core.nachweis#Stand|Stand.OFFEN]]) sagen, dass sich nicht alle fuehren liessen.
 
+### standsatz
+
+```python
+def standsatz(staende: Iterable[Stand]) -> str
+```
+
+Wie viele Nachweise nicht aufgehen: «3 Nachweise, alle erfüllt», «1 von 4
+Nachweisen nicht erfüllt, 1 nicht geführt», «kein Nachweis». Wo nichts
+nachzuweisen war ([[opencivil.core.nachweis#Stand|Stand.OHNE]]), zaehlt nicht mit.
+
 ### massgebend
 
 ```python
@@ -633,6 +643,7 @@ Das Urteil eines Teils: sein Grad, sein Name, Ausgang und Begruendung.
 
 ## Gebraucht von
 
+- [[opencivil.bericht.projektstand]]
 - [[opencivil.bericht.zusammenfassung]]
 - [[opencivil.boeschung.nachweis]]
 - [[opencivil.core.berechnung]]

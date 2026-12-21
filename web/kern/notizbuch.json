@@ -7794,6 +7794,23 @@
       ]
     },
     {
+      "name": "opencivil.bericht.projektstand",
+      "pfad": "Python/opencivil.bericht.projektstand.md",
+      "art": "modul",
+      "kurz": "wie es um jeden Eintrag und ums Projekt steht.",
+      "stichworte": [
+        "Eintragsstand",
+        "Eintragsstand.massgebend",
+        "Eintragsstand.stand",
+        "Eintragsstand.satz",
+        "Projektstand",
+        "Projektstand.gezaehlt",
+        "Projektstand.stand",
+        "Projektstand.satz",
+        "projektstand"
+      ]
+    },
+    {
       "name": "opencivil.bericht.zusammenfassung",
       "pfad": "Python/opencivil.bericht.zusammenfassung.md",
       "art": "modul",
@@ -8589,6 +8606,7 @@
         "NachweisUrteil.meldenswert",
         "NachweisUrteil.gradtext",
         "gesamturteil",
+        "standsatz",
         "massgebend",
         "Nachweis",
         "Nachweis.langname",
@@ -11886,7 +11904,6 @@
         "rechnung",
         "_mit_gebundenen",
         "_bauteil",
-        "_stand",
         "_je_eintrag"
       ]
     },
@@ -17447,6 +17464,7 @@
         "kurzform_liste",
         "loesung_dict",
         "gebunden",
+        "stand",
         "obergrenzen",
         "warnungen",
         "zusammenfassungen",

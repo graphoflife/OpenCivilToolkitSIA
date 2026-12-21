@@ -1,5 +1,5 @@
 ---
-erzeugt: 9fe65febe95e
+erzeugt: 528e4669ab11
 art: modul
 tags: [modul]
 ---
@@ -86,25 +86,15 @@ sich selbst, ein gebundener zu seinem Fundament.
 ### _bauteil
 
 ```python
-def _bauteil(e: Any, karten: List[dict], urteile: List[dict], hinweise: List[dict], unfertig: bool) -> str
+def _bauteil(e: Any, karten: List[dict], hinweise: List[dict], stand: str) -> str
 ```
 
-Ein Bauteil: sein Stand im Kopf, je Karte ihre Gleichungen und Tabellen
+Ein Bauteil: sein `stand` im Kopf, je Karte ihre Gleichungen und Tabellen
 in Markdown, wie im Bericht, darunter ihre Saetze – auch, welcher
 Nachweis nicht erfuellt ist und warum: eine rote Zeile gibt es hier
 nicht. Zuletzt die Hinweise des Kerns zum Bauteil. Dass es keinen
 Nachweis gibt, sagt schon der Kopf, und warum, sagt ein Hinweis; der
 Satz der Karte stuende doppelt da.
-
-### _stand
-
-```python
-def _stand(urteile: List[dict]) -> str
-```
-
-«3 Nachweise, alle erfüllt», «1 von 4 Nachweisen nicht erfüllt, 1 nicht
-geführt», «kein Nachweis» – je Stand, der nicht aufgeht, seine Zahl
-mit seinem Wort ([[opencivil.core.nachweis#Stand|Stand]]).
 
 ### _je_eintrag
 
@@ -112,7 +102,7 @@ mit seinem Wort ([[opencivil.core.nachweis#Stand|Stand]]).
 def _je_eintrag(stuecke: Iterable[dict]) -> Dict[str, List[dict]]
 ```
 
-Urteile oder Hinweise nach dem Eintrag, dem ihr Namensraum gehoert (`raum`).
+Hinweise nach dem Eintrag, dem ihr Namensraum gehoert (`raum`).
 
 
 ## Braucht

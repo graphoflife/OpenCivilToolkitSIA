@@ -47,4 +47,9 @@ SAETZE: Dict[str, str] = {
     "{name} lieferte kein PDF: {zeile}": "{name} n’a produit aucun PDF : {zeile}",
     "{name} lieferte kein PDF: keine Ausgabe": "{name} n’a produit aucun PDF : aucune sortie",
     "PDF war nicht verlangt.": "Aucun PDF n’était demandé.",
+    "{n} {n:Eingabe fehlt|Eingaben fehlen}": "{n} {n:[Eingabe:sg] manque|[Eingabe:pl] manquent}",
+    "{n} {n:Eintrag ist falsch|Einträge sind falsch}":
+        "{n} {n:[Eintrag:sg] est erronée|[Eintrag:pl] sont erronées}",
+    "{n} {n:Eintrag ist unvollständig|Einträge sind unvollständig}":
+        "{n} {n:[Eintrag:sg] est incomplète|[Eintrag:pl] sont incomplètes}",
 }

@@ -326,6 +326,7 @@ def rechnen(projekt: Projekt, ziele: Sequence[str] = (), sprache: Sprache = "de"
     analysen = lauf.analysen(loesung)
     return {**loesungsdaten.loesung_dict(loesung, lauf.aufbau, spannungsanalysen=analysen,
                                          sprache=sprache),
+            "stand": loesungsdaten.stand(projekt, lauf.aufbau, loesung),
             "obergrenzen": loesungsdaten.obergrenzen(projekt)}
 
 

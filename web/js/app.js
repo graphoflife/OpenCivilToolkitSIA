@@ -11,7 +11,7 @@
 
 import { api, kernBereitstellen, KernFehler } from './api.js';
 import {
-  ablageEinrichten, aendern, horchen, inSandbox, istSandbox, projektSetzen, zustand,
+  ablageEinrichten, aendern, horchen, projektSetzen, zustand,
 } from './zustand.js';
 import {
   alsDateiSichern, ausDateiLaden, gerettete, geretteteHerunterladen, geretteteVerwerfen,
@@ -26,7 +26,6 @@ import { dateiAufnehmen, namensfeldEinrichten, projekteZeichnen } from './projek
 import { berichtZeichnen } from './bericht.js';
 import { konsoleVerbinden } from './konsole.js';
 import { APPS, appVon } from './apps.js';
-import { ARTEN } from './arten.js';
 import { editorZeichnen } from './editor.js';
 import { einstellungenEinrichten } from './einstellungen.js';
 import { fensterEinrichten } from './fenster.js';
@@ -69,70 +68,22 @@ function zustandsanzeige(text, art = '') {
 }
 
 /**
- * Was links neben «Rechnen» steht, und in welcher Farbe: ob eine Eingabe
- * fehlt, wie viele Nachweise nicht erfüllt sind -- und wie viele Bauteile und
- * Materialien falsch sind oder wie vielen noch etwas fehlt. Was fehlt, ist
- * kein Fehler (Benutzer, 2026-11-19), aber auch nicht grün: «alle Nachweise
- * erfüllt» hiesse sonst auch, die Platte ohne Bewehrung sei nachgewiesen.
- * Was falsch ist, steht rot wie ein Nachweis, der nicht aufgeht (Benutzer,
- * 2026-12-03); bis dahin hiess es auch dort «fehlt noch etwas».
- *
- * Die Sandboxen zählen nicht mit, wie im Bericht und unter «Gesamt»: was
- * dort ausprobiert wird, ist nicht das Projekt.
+ * Je Stand des Projekts die Farbe des Satzes neben «Rechnen». Satz und Stand
+ * kommen aus dem Kern (opencivil/bericht/projektstand.py): was falsch ist,
+ * steht rot wie ein Nachweis, der nicht aufgeht, was nur fehlt, ohne Farbe
+ * (Benutzer, 2026-12-03), und die Sandboxen zählen nicht mit.
  */
-function stand(antwort) {
-  const zahl = (listen, falsch) => listen.reduce((n, liste) => n
-    + Object.entries(antwort.unfertige?.[liste] || {})
-      .filter(([k, u]) => !istSandbox(k) && Boolean(u.falsch) === falsch).length, 0);
-  const bauteile = ARTEN.map((a) => a.liste);
-  const [teileFalsch, stoffeFalsch] = [zahl(bauteile, true), zahl(['materialien'], true)];
-  const [teileOffen, stoffeOffen] = [zahl(bauteile, false), zahl(['materialien'], false)];
-  // Je Fall ein ganzer Satz; nur wo beides zutrifft, kommen zwei Teile in einen.
-  const falsch = Boolean(teileFalsch || stoffeFalsch);
-  const wem = Boolean(teileOffen || stoffeOffen);
-  const falschSatz = teileFalsch && stoffeFalsch
-    ? t('{teile} und {stoffe} sind falsch', {
-      teile: teileFalsch === 1 ? t('ein Bauteil') : t('{n} Bauteile', { n: teileFalsch }),
-      stoffe: stoffeFalsch === 1 ? t('ein Material') : t('{n} Materialien', { n: stoffeFalsch }),
-    })
-    : teileFalsch ? (teileFalsch === 1 ? t('ein Bauteil ist falsch')
-      : t('{n} Bauteile sind falsch', { n: teileFalsch }))
-      : stoffeFalsch === 1 ? t('ein Material ist falsch')
-        : t('{n} Materialien sind falsch', { n: stoffeFalsch });
-  const wemSatz = teileOffen && stoffeOffen
-    ? t('{teile} und {stoffe} fehlt noch etwas', {
-      teile: teileOffen === 1 ? t('einem Bauteil') : t('{n} Bauteilen', { n: teileOffen }),
-      stoffe: stoffeOffen === 1 ? t('einem Material') : t('{n} Materialien', { n: stoffeOffen }),
-    })
-    : teileOffen ? (teileOffen === 1 ? t('einem Bauteil fehlt noch etwas')
-      : t('{n} Bauteilen fehlt noch etwas', { n: teileOffen }))
-      : stoffeOffen === 1 ? t('einem Material fehlt noch etwas')
-        : t('{n} Materialien fehlt noch etwas', { n: stoffeOffen });
-  const dazu = [falsch && falschSatz, wem && wemSatz]
-    .filter(Boolean).map((satz) => ` · ${satz}`).join('');
-  // Rot, was falsch ist oder nicht aufgeht; ohne Farbe, wo nur etwas fehlt.
-  const farbe = (rot, offen) => (rot ? 'ist-fehler' : offen ? '' : 'ist-gut');
-  const fehlt = antwort.fehlende.filter((f) => !inSandbox(f.id)).length;
-  if (fehlt || antwort.nicht_berechenbar.some((s) => !inSandbox(s.ziel))) {
-    const satz = fehlt === 1 ? t('Eine Eingabe fehlt') : t('{n} Eingaben fehlen', { n: fehlt });
-    return [`${satz}${dazu}`, 'ist-fehler'];
-  }
-  const urteile = antwort.urteile.filter((u) => !inSandbox(u.raum));
-  if (urteile.length) {
-    // Was sich nicht führen liess, zählt für sich und ohne Rot: es fehlt
-    // etwas, falsch ist nichts (Stand.OFFEN im Kern).
-    const [offen, durchgefallen] = ['offen', 'verfehlt']
-      .map((stand) => urteile.filter((u) => u.stand === stand).length);
-    const text = [
-      durchgefallen && (durchgefallen === 1 ? t('ein Nachweis nicht erfüllt')
-        : t('{n} Nachweise nicht erfüllt', { n: durchgefallen })),
-      offen && (offen === 1 ? t('ein Nachweis nicht geführt')
-        : t('{n} Nachweise nicht geführt', { n: offen })),
-    ].filter(Boolean).join(', ') || t('alle Nachweise erfüllt');
-    return [`${text}${dazu}`, farbe(durchgefallen || falsch, offen || wem)];
-  }
-  const werte = Object.keys(antwort.werte).filter((w) => !inSandbox(w)).length;
-  return [`${t('{n} Werte bestimmt', { n: werte })}${dazu}`, farbe(falsch, wem)];
+const STANDFARBE = { verfehlt: 'ist-fehler', erfuellt: 'ist-gut' };
+
+/**
+ * Ein Klick auf den Stand zeigt die Übersicht des Projekts: welcher Eintrag
+ * es ist. Rechts darf dann nichts Eigenes stehen, wie bei Python.
+ */
+function uebersichtZeigen() {
+  const eigen = appVon(zustand.auswahl?.art)?.rechts;
+  aendern({ umfang: 'gesamt', reiter: 'nachweise', ...(eigen ? { auswahl: null } : {}) });
+  knoten.bericht.scrollTo({ top: 0 });
+  document.querySelector('#tafelwahl [data-tafel="rechts"]').click();
 }
 
 /**
@@ -170,7 +121,7 @@ async function einDurchgang() {
       rechenfehler: null,
     });
 
-    zustandsanzeige(...stand(antwort));
+    zustandsanzeige(antwort.stand.satz, STANDFARBE[antwort.stand.stand]);
     startzeitenMelden();
   } catch (fehler) {
     zustandsanzeige(t('Fehler'), 'ist-fehler');
@@ -624,8 +575,9 @@ function allesZeichnen(was) {
   const eingabe = nurMitte ? null : rechenstand();
   if (!nurMitte) {
     const eigen = appVon(zustand.auswahl?.art)?.rechts;
-    knoten.tafelBericht.classList.toggle('ist-ueberholt',
-      !eigen && Boolean(zustand.loesung) && eingabe !== geliefert);
+    const ueberholt = Boolean(zustand.loesung) && eingabe !== geliefert;
+    knoten.tafelBericht.classList.toggle('ist-ueberholt', !eigen && ueberholt);
+    knoten.baum.classList.toggle('ist-ueberholt', ueberholt);
   }
 
   // Ein Punkt am Zeichen, solange seit der letzten Datei etwas geändert ist.
@@ -696,6 +648,7 @@ async function starten() {
     k.append(sinnbild(k.dataset.zeichen));
   }
   knoten.btnRechnen.addEventListener('click', () => rechnen());
+  knoten.zustandsanzeige.addEventListener('click', uebersichtZeigen);
   knoten.btnSpeichern.addEventListener('click', speichern);
   knoten.btnOeffnen.addEventListener('click', oeffnen);
 

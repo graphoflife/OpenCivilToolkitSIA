@@ -405,13 +405,15 @@ export function gebundenVon(kennung) {
 }
 
 /**
- * Wählt das Bauteil mit dieser Kennung in seiner App -- den Sprung von
+ * Wählt den Eintrag mit dieser Kennung in seiner App -- aus der Übersicht des
+ * Projekts (projektstand.js), und den Sprung von
  * einem gebundenen Eintrag zu seinem Fundament und zurück (apps.js,
  * baum.js, bericht.js, fundament.js).
  */
 export function zeigen(kennung) {
-  const art = ARTEN.find((a) => a.liste === listeVon(kennung));
-  if (art) waehlen({ art: art.art, kennung });
+  const liste = listeVon(kennung);
+  const art = liste === 'materialien' ? 'material' : ARTEN.find((a) => a.liste === liste)?.art;
+  if (art) waehlen({ art, kennung });
 }
 
 /** Die gebundenen Einträge einer Liste, wie die letzte Lösung sie kennt -- hinter den eigenen. */

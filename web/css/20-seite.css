@@ -35,12 +35,14 @@
 /* Der Stand der letzten Rechnung steht links neben «Rechnen» und schiebt
    die Knöpfe nach rechts. Ist das Fenster schmal, bricht er um, in höchstens
    drei Zeilen -- so viele passen in die Leiste; den ganzen Satz nennt dann
-   der Titel (app.js). */
+   der Titel (app.js). Ein Klick zeigt die Übersicht des Projekts. */
+.zustand { margin-left: auto; min-width: 140px; display: flex; justify-content: flex-end; }
 .zustandsanzeige {
-  margin-left: auto; min-width: 140px; text-align: right;
+  padding: 0; border: 0; background: none; font-family: inherit; cursor: pointer; text-align: right;
   font-size: 12px; line-height: 1.25; color: rgba(255,255,255,.75);
   display: -webkit-box; -webkit-box-orient: vertical; -webkit-line-clamp: 3; overflow: hidden;
 }
+.zustandsanzeige:hover { text-decoration: underline; text-underline-offset: 3px; }
 .zustandsanzeige.ist-fehler { color: #ff9c90; font-weight: 600; }
 .zustandsanzeige.ist-gut    { color: #7ee0aa; }
 /* Die Knöpfe oben rechts tragen ein Zeichen statt eines Worts (Benutzer,
@@ -72,7 +74,7 @@
   /* Die Anzeige rückt ans Ende: so steht das Zahnrad in der Zeile der
      Knöpfe, ganz rechts. Unter der Anzeige machte es die Leiste höher, als
      sie ist, und schob die Marke oben hinaus. */
-  .zustandsanzeige { min-width: 0; order: 1; }
+  .zustand { min-width: 0; order: 1; }
 }
 
 /* -------------------------------------------------------------- Raster -- */
@@ -289,12 +291,24 @@
 }
 .app-wahl .kacheln {
   grid-template-columns: repeat(4, minmax(0, 1fr)); grid-auto-rows: auto;
-  gap: 5px; margin-bottom: 8px;
+  gap: 4px; margin-bottom: 6px;
 }
-.app-wahl .kachel { position: relative; min-height: 0; gap: 2px; padding: 7px 2px 5px; }
+/* Über jedem Bereich sein Name, klein: er ordnet, gelesen wird der Knopf.
+   Ein Klick klappt ihn zu und gibt der Liste darunter den Platz. */
+.app-wahl h3 { margin: 0; font-size: 10.5px; font-weight: 600; }
+.app-wahl h3 button {
+  display: block; width: 100%; padding: 0 0 2px 1px; border: 0; background: none;
+  font: inherit; color: var(--schrift-matt); text-align: left; cursor: pointer;
+}
+.app-wahl h3 button:hover { color: var(--schrift); }
+.app-wahl h3 .pfeil { display: inline-block; margin-right: 5px; font-size: 8px; transition: transform .12s; }
+.app-wahl .ist-zu .pfeil { transform: rotate(-90deg); }
+.app-wahl .ist-zu .kacheln { display: none; }
+.app-wahl .kachel { position: relative; min-height: 0; gap: 2px; padding: 5px 2px 4px; }
 .app-wahl .kachel .sinnbild { width: 18px; height: 18px; }
 .app-wahl .kachel-name { font-size: 10px; line-height: 1.15; }
 .app-wahl .kachel-stand { position: absolute; top: 2px; right: 4px; margin: 0; font-size: 9.5px; }
+.app-wahl .standpunkt { width: 7px; height: 7px; margin: -2px 4px 0 0; }
 .kachel.ist-gewaehlt { border-color: var(--blau); background: var(--blau-hell); }
 .kachel.ist-gewaehlt .sinnbild { color: var(--blau); }
 .kachel.ist-gewaehlt .kachel-stand { color: var(--blau-tief); }
@@ -326,14 +340,27 @@
   border: 1px solid transparent;
   border-radius: var(--radius); cursor: pointer;
 }
+/* Wie es um den Eintrag steht (projektstand.js): Farbe und Form sagen
+   dasselbe. Blass, solange die Rechnung zur letzten Eingabe noch läuft. */
+.standpunkt {
+  display: inline-block; flex: none; width: 8px; height: 8px; border-radius: 50%;
+  border: 1.5px solid var(--stand-offen); vertical-align: middle;
+}
+.standpunkt.ist-erfuellt { border-color: var(--stand-erfuellt); background: var(--stand-erfuellt); }
+.standpunkt.ist-verfehlt {
+  border-color: var(--stand-verfehlt); background: var(--stand-verfehlt);
+  border-radius: 1px; transform: rotate(45deg);
+}
+.ist-ueberholt .standpunkt { opacity: .3; transition: opacity .2s .3s; }
+
 .baum-eintrag:hover     { background: var(--flaeche-2); }
 .baum-eintrag.ist-aktiv { background: var(--blau-hell); border-color: var(--blau); }
-/* Der Name und die Kurzangabe teilen sich, was fehlt, nach ihrer Länge: so
-   bleibt vom Namen immer etwas stehen, auch neben einer langen Angabe. */
-.baum-eintrag .name {
-  flex: 1 1 auto; min-width: 3em; overflow: hidden; text-overflow: ellipsis; white-space: nowrap;
-}
-.baum-eintrag .art      { min-width: 0; font-size: 11px; color: var(--schrift-zart); }
+/* Der Name hat die Zeile für sich, die Kurzangabe steht klein darunter:
+   nebeneinander blieb von «Decke über EG» nur «Decke über …». */
+.baum-eintrag .beschrieb { flex: 1; min-width: 0; line-height: 1.3; }
+.baum-eintrag .name,
+.baum-eintrag .art      { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.baum-eintrag .art      { font-size: 11px; color: var(--schrift-zart); }
 .baum-eintrag.ist-sandbox {
   background: linear-gradient(100deg, var(--sandbox-hell), var(--flaeche) 85%);
   border-color: var(--sandbox-rand);
