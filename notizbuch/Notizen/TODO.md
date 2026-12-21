@@ -1358,6 +1358,9 @@ massgebend, Schlüssel in der Datei bleiben deutsch, Updates zu Beginn
 - [x] **Fassung 1.4**, freigegeben am 2026-12-19 (`v1.4.0`), Erddruck,
       Einzel- und Streifenfundamente, der Boden als Material; die Seite
       im Netz nachgezogen
+- [x] **Fassung 1.4.1**, freigegeben am 2026-12-21 (`v1.4.1`), an den
+      Fundamenten weniger Nachweise und mehr Gewähltes, drei Korrekturen;
+      die Seite im Netz nachgezogen
 - [ ] 9 Formelsammlung und Dokumentation auf Englisch – vorgesehen für
       Fassung 1.3, die dann anderes brachte
 - [ ] 10 Claude live im offenen Fenster – vorgesehen für Fassung 1.4, die

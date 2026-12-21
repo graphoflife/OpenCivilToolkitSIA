@@ -7,6 +7,28 @@ Wer das Werkzeug bloss benutzen will, liest [README.md](../../README.md).
 
 ---
 
+## 2026-12-21 · Fassung 1.4.1
+
+Vom Benutzer freigegeben am 2026-12-21: an den Fundamenten weniger
+Nachweise und mehr Gewähltes, dazu drei Korrekturen – die Ziffer von k_r,
+der Grundwasserspiegel im unendlich langen Hang und die Spitze des
+Momentbogens. «Was ist neu» in vier Sprachen, `fassungen/1.4.1.md`, je neun
+Sätze; der Benutzer hat den deutschen Abschnitt vor der Freigabe gelesen.
+Die Datenfassung ist 8.
+
+- **Die Nummer:** Claude hatte 1.5 vorgeschlagen, weil `main` Neues
+  brachte. Der Benutzer wollte kleinere Schritte, «einfach 1.41», also
+  1.4.1 – die Marke hat immer drei Zahlen. Die Regel steht jetzt so in
+  [[Arbeitsweise]].
+- **Der erste Lauf** war auf allen vier Rechnern grün, gut 20 Minuten vom
+  Push der Marke bis zur Freigabe; sie trägt die vier Pakete, das Programm
+  als Zip und `SHA256SUMS`.
+- **Die Seite im Netz** steht auf 1.4.1, der Zweig `freigabe` auf
+  `v1.4.1`; gut eine halbe Minute nach dem Push lieferte sie die neue
+  Fassung.
+
+---
+
 ## 2026-12-21 · Momentbogen: die Spitze im Drehsinn
 
 Der Benutzer fand den Pfeil des Moments bei den Lagerkräften im
