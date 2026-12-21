@@ -22,6 +22,13 @@ bekannt ist, und in node laufen nur wenige Module der Seite.
   `var`, Parameter, ausgepackt oder in `catch` – und den der Browser nicht
   kennt; dazu jeden eingeführten Namen, den niemand benutzt. Ohne den
   Import von oben meldet er in `grundbruch.js` «226: wahlSchalter».
+- **Auch, ob es den Namen im anderen Modul gibt:** der Leser merkt sich,
+  was jedes Modul exportiert, und der Test schlägt jeden eingeführten
+  Namen dort nach – heute 2171, dazu die zwei Module, die `index.html`
+  selbst enthält. Holte `grundbruch.js` `wahlSchalter` aus `dom.js` statt
+  aus `bausteine.js`, liefe nicht einmal `app.js` an: das Laden scheitert,
+  bevor eine Zeile läuft (in node nachgeprüft). Der Test meldet dann
+  «50: wahlSchalter aus ./dom.js».
 - **Ein kleiner Leser, ohne fremdes Paket,** zerlegt den Quelltext in
   Wörter – Texte, Backticks mit `${…}`, reguläre Ausdrücke, Kommentare –
   und folgt den Bereichen, in denen ein Name gilt: Modul, Funktion, Block.
@@ -40,9 +47,7 @@ bekannt ist, und in node laufen nur wenige Module der Seite.
 
 Gelassen: `TestKeinLokalesTInDerSeite` in `tests/test_sprachen.py` prüft
 etwas anderes – eine Variable `t`, die die Übersetzung verdeckt – und
-bleibt, wie er ist. Nicht geprüft: ob es einen eingeführten Namen im
-anderen Modul auch gibt – ein Import aus dem falschen Modul fiele erst
-beim Laden der Seite auf.
+bleibt, wie er ist.
 
 ## 2026-12-21 · Fundamente: einfacher bei gleichen Zahlen
 

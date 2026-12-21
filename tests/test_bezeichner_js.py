@@ -1,15 +1,18 @@
 """
-Jeder Name in den Modulen der Seite (``web/js``) ist bekannt: eingeführt
-(``import``), im Modul angelegt -- als ``function``, ``class``, ``const``,
-``let``, ``var``, Parameter, ausgepackt oder in ``catch`` -- oder einer, den
-der Browser selbst kennt (:data:`GLOBAL`). Und jeder eingeführte Name wird
-benutzt.
+Jeder Name in den Modulen der Seite -- ``web/js`` und, was ``index.html``
+selbst enthält -- ist bekannt: eingeführt (``import``), im Modul angelegt --
+als ``function``, ``class``, ``const``, ``let``, ``var``, Parameter,
+ausgepackt oder in ``catch`` -- oder einer, den der Browser selbst kennt
+(:data:`GLOBAL`). Jeder eingeführte Name wird benutzt, und das Modul, aus
+dem er kommt, exportiert ihn.
 
 Am 2026-12-21 rief ``grundbruch.js`` ``wahlSchalter`` auf, ohne es aus
 ``bausteine.js`` einzuführen: die App Grundbruch zeichnete nicht mehr, ein
 ``ReferenceError`` beim Öffnen, und alle Tests waren grün. ``node --check``
 prüft nur die Syntax, nicht, ob ein Name bekannt ist; gefunden hat es erst
-die Prüfung im Browser.
+die Prüfung im Browser. Aus dem falschen Modul eingeführt, etwa aus
+``dom.js``, hielte derselbe Name sogar die ganze Seite an: das Laden
+scheitert, bevor eine Zeile läuft.
 
 Gelesen wird ohne fremdes Paket, mit einem kleinen Leser: er zerlegt ein
 Modul in Wörter und folgt den Bereichen, in denen ein Name gilt -- Modul,
@@ -22,12 +25,14 @@ raten.
 from __future__ import annotations
 
 import re
+import tempfile
 import unittest
 from pathlib import Path
-from typing import Dict, List, NamedTuple, Optional, Set, Tuple
+from typing import Dict, FrozenSet, List, NamedTuple, Optional, Set, Tuple
 
 WURZEL = Path(__file__).resolve().parents[1]
 JS = WURZEL / "web" / "js"
+SEITE = WURZEL / "web" / "index.html"
 
 #: Was jede Umgebung von JavaScript kennt.
 SPRACHE = frozenset("""
@@ -207,6 +212,13 @@ class Leser:
         self.bezuege: List[Tuple[Wort, Bereich]] = []
         #: Je eingeführter Name sein Wort.
         self.eingefuehrt: Dict[str, Wort] = {}
+        #: Was das Modul exportiert, «default» für ``export default``.
+        self.exportiert: Set[str] = set()
+        #: Je Name aus einem anderen Modul sein Wort, wie er dort heisst -- «*»
+        #: für das ganze Modul -- und der Ort des Moduls, «./x.js».
+        self.herkunft: List[Tuple[Wort, str, str]] = []
+        #: Die Orte der Module, deren Exporte ``export * from …`` weitergibt.
+        self.weiter: List[str] = []
         while self.sieh().art != "ende":
             self.anweisung(self.modul)
 
@@ -397,48 +409,65 @@ class Leser:
                 self.anweisung(innen)
         self.nimm()
 
+    def ort(self) -> str:
+        """Der Ort eines Moduls, «'./x.js'» -- ohne die Anführungszeichen."""
+        wort = self.nimm()
+        if wort.art != "text":
+            raise Unverstanden(wort, "der Ort eines Moduls")
+        return wort.text[1:-1]
+
+    def auswahl(self) -> List[Tuple[Wort, Wort]]:
+        """«{ a, b as c }» -- die öffnende «{» ist gelesen; je Name, wie er vor und nach «as» heisst."""
+        namen = []
+        while not self.ist("}"):
+            vorne = hinten = self.nimm()
+            if self.ist("as"):
+                self.nimm()
+                hinten = self.nimm()
+            namen.append((vorne, hinten))
+            if not self.ist(","):
+                break
+            self.nimm()
+        self.erwarte("}")
+        return namen
+
     def einfuehrung(self) -> None:
         """«import …»: die eingeführten Namen gelten im ganzen Modul."""
         self.nimm()
-        if self.sieh().art == "text":
-            self.nimm()
+        if self.sieh().art == "text":                    # import './x.js';
+            wort = self.sieh()
+            self.herkunft.append((wort, "*", self.ort()))
             self.semikolon()
             return
-        namen = []
+        namen: List[Tuple[Wort, str]] = []               # je Name: wie er hier heisst, wie dort
         if self.sieh().art == "name":
-            namen.append(self.nimm())                    # «import a from …»
+            namen.append((self.nimm(), "default"))       # import a from …
             if self.ist(","):
                 self.nimm()
         if self.ist("*"):
             self.nimm()
             self.erwarte("as")
-            namen.append(self.nimm())
+            namen.append((self.nimm(), "*"))
         elif self.ist("{"):
             self.nimm()
-            while not self.ist("}"):
-                name = self.nimm()
-                if self.ist("as"):
-                    self.nimm()
-                    name = self.nimm()
-                namen.append(name)
-                if not self.ist(","):
-                    break
-                self.nimm()
-            self.erwarte("}")
+            namen += [(hier, dort.text) for dort, hier in self.auswahl()]
         self.erwarte("from")
-        ort = self.nimm()
-        if ort.art != "text":
-            raise Unverstanden(ort, "der Ort des Moduls")
+        quelle = self.ort()
         self.semikolon()
-        for name in namen:
-            self.anlegen(name, self.modul)
-            self.eingefuehrt[name.text] = name
+        for hier, dort in namen:
+            self.anlegen(hier, self.modul)
+            self.eingefuehrt[hier.text] = hier
+            self.herkunft.append((hier, dort, quelle))
 
     def ausfuhr(self, b: Bereich) -> None:
-        """«export …»: «export { a }» nennt «a», «export { a } from …» und «export * from …» nicht."""
+        """
+        «export …»: was das Modul exportiert. «export { a }» nennt «a»;
+        «export { a } from …» und «export * from …» holen aus einem anderen Modul.
+        """
         self.nimm()
         if self.ist("default"):
             self.nimm()
+            self.exportiert.add("default")
             if self.ist("function") or (self.ist("async") and self.ist("function", 1)):
                 self.funktion(b, deklaration=True)
             elif self.ist("class"):
@@ -448,26 +477,32 @@ class Leser:
                 self.semikolon()
             return
         if not (self.ist("*") or self.ist("{")):
+            vorher = set(b.namen)
             self.anweisung(b)                            # export const …, export function …
+            self.exportiert |= b.namen - vorher
             return
-        weiter = self.ist("*") or self.ist("from", self.paare[self.i] - self.i + 1)
-        if self.nimm().text == "{":
-            while not self.ist("}"):
-                name = self.nimm()
-                if not weiter:
-                    self.bezug(name, b)
-                if self.ist("as"):
-                    self.i += 2
-                if not self.ist(","):
-                    break
-                self.nimm()
-            self.erwarte("}")
-        elif self.ist("as"):
-            self.i += 2                                  # export * as m from …
-        if weiter:
-            self.erwarte("from")
+        anfang = self.nimm()
+        if anfang.text == "{":
+            namen = self.auswahl()
+        elif self.ist("as"):                             # export * as m from …
             self.nimm()
+            namen = [(anfang, self.nimm())]
+        else:
+            namen = []
+        quelle = None
+        if anfang.text == "*" or self.ist("from"):
+            self.erwarte("from")
+            quelle = self.ort()
         self.semikolon()
+        if anfang.text == "*" and not namen:             # export * from …
+            self.weiter.append(quelle)
+            self.herkunft.append((anfang, "*", quelle))
+        for dort, hier in namen:
+            self.exportiert.add(hier.text)
+            if quelle is None:
+                self.bezug(dort, b)
+            else:
+                self.herkunft.append((dort, dort.text, quelle))
 
     # Funktionen und Klassen
 
@@ -765,9 +800,8 @@ class Befund(NamedTuple):
     ungenutzt: List[str]
 
 
-def befund(quelltext: str) -> Befund:
-    """Liest ein Modul und sucht jeden genannten Namen in den Bereichen, von innen nach aussen."""
-    leser = Leser(quelltext)
+def befund(leser: Leser) -> Befund:
+    """Sucht jeden genannten Namen in den Bereichen, von innen nach aussen."""
     unbekannt, genutzt = [], set()
     for wort, bereich in leser.bezuege:
         while bereich is not None and wort.text not in bereich.namen:
@@ -781,31 +815,90 @@ def befund(quelltext: str) -> Befund:
     return Befund(unbekannt, ungenutzt)
 
 
+def exporte(module: Dict[Path, Leser]) -> Dict[Path, Set[str]]:
+    """Je Modul, was es exportiert -- mit dem, was ``export * from …`` aus einem anderen weitergibt."""
+    def von(ort: Path, unterwegs: FrozenSet[Path]) -> Set[str]:
+        namen = set(module[ort].exportiert)
+        for quelle in module[ort].weiter:
+            ziel = (ort.parent / quelle).resolve()
+            if ziel in module and ziel not in unterwegs:
+                namen |= von(ziel, unterwegs | {ort}) - {"default"}
+        return namen
+    return {ort: von(ort, frozenset()) for ort in module}
+
+
+def fehlt_dort(leser: Leser, ort: Path, exportiert: Dict[Path, Set[str]]) -> List[str]:
+    """
+    Was das Modul an ``ort`` aus einem anderen holt, das es dort nicht gibt:
+    «Zeile: Name aus ./x.js» -- oder «Zeile: ./x.js fehlt», wenn es das
+    Modul nicht gibt. ``exportiert`` kommt aus :func:`exporte`.
+    """
+    fehlt = []
+    for wort, name, quelle in leser.herkunft:
+        ziel = (ort.parent / quelle).resolve()
+        if not ziel.is_file():
+            fehlt.append(f"{wort.zeile}: {quelle} fehlt")
+        elif name != "*" and ziel in exportiert and name not in exportiert[ziel]:
+            fehlt.append(f"{wort.zeile}: {name} aus {quelle}")
+    return fehlt
+
+
+def module_der_seite() -> List[Tuple[str, Path, str]]:
+    """
+    Je Modul der Seite der Name der Datei, ihr Ort und der Quelltext: die
+    Dateien in ``web/js`` und, was ``index.html`` selbst als ``<script
+    type="module">`` enthält -- mit so vielen Zeilen davor, dass die Zeilen
+    stimmen.
+    """
+    module = [(pfad.name, pfad.resolve(), pfad.read_text(encoding="utf-8"))
+              for pfad in sorted(JS.glob("*.js"))]
+    html = SEITE.read_text(encoding="utf-8")
+    for treffer in re.finditer(r'<script type="module"[^>]*>(.*?)</script>', html, re.S):
+        davor = "\n" * html.count("\n", 0, treffer.start(1))
+        module.append((SEITE.name, SEITE.resolve(), davor + treffer.group(1)))
+    return module
+
+
 class TestBezeichner(unittest.TestCase):
-    """Die Module der Seite."""
+    """Die Module der Seite, in ``web/js`` und in ``index.html``."""
 
     @classmethod
     def setUpClass(cls) -> None:
-        cls.befunde = {}
-        for pfad in sorted(JS.glob("*.js")):
+        cls.module = []
+        for name, ort, quelltext in module_der_seite():
             try:
-                cls.befunde[pfad.name] = befund(pfad.read_text(encoding="utf-8"))
+                cls.module.append((name, ort, Leser(quelltext)))
             except Unverstanden as fehler:
-                cls.befunde[pfad.name] = fehler
+                cls.module.append((name, ort, fehler))
+        cls.exportiert = exporte({ort: leser for _, ort, leser in cls.module
+                                  if ort.suffix == ".js" and isinstance(leser, Leser)})
 
     def test_jeder_name_ist_bekannt(self) -> None:
-        self.assertGreater(len(self.befunde), 100)
-        for datei, ergebnis in self.befunde.items():
-            with self.subTest(datei=datei):
-                self.assertIsInstance(ergebnis, Befund, ergebnis)
-                self.assertEqual(ergebnis.unbekannt, [], "benutzt, aber weder eingeführt noch angelegt"
+        self.assertGreater(len(self.module), 100)
+        self.assertIn(SEITE.name, [name for name, _, _ in self.module])
+        for name, _, leser in self.module:
+            with self.subTest(datei=name):
+                self.assertIsInstance(leser, Leser, leser)
+                self.assertEqual(befund(leser).unbekannt, [], "benutzt, aber weder eingeführt noch angelegt"
                                  " -- ein Name des Browsers kommt in BROWSER")
 
     def test_jeder_eingefuehrte_name_wird_benutzt(self) -> None:
-        for datei, ergebnis in self.befunde.items():
-            with self.subTest(datei=datei):
-                self.assertIsInstance(ergebnis, Befund, ergebnis)
-                self.assertEqual(ergebnis.ungenutzt, [], "eingeführt, aber nirgends benutzt")
+        for name, _, leser in self.module:
+            with self.subTest(datei=name):
+                self.assertIsInstance(leser, Leser, leser)
+                self.assertEqual(befund(leser).ungenutzt, [], "eingeführt, aber nirgends benutzt")
+
+    def test_jeder_eingefuehrte_name_ist_dort_exportiert(self) -> None:
+        """
+        Was ein Modul aus einem anderen holt, gibt es dort. Ein Name, den jenes
+        nicht exportiert -- verschrieben oder aus dem falschen Modul geholt --,
+        hielte die ganze Seite beim Laden an, bevor eine Zeile läuft.
+        """
+        for name, ort, leser in self.module:
+            with self.subTest(datei=name):
+                self.assertIsInstance(leser, Leser, leser)
+                self.assertEqual(fehlt_dort(leser, ort, self.exportiert), [],
+                                 "eingeführt aus einem Modul, das den Namen nicht exportiert")
 
 
 class TestLeser(unittest.TestCase):
@@ -826,7 +919,7 @@ class TestLeser(unittest.TestCase):
                      "    setzen: (w) => aendern((x) => { x.form = w; }),\n"
                      "  }), '')];\n"
                      "}\n")
-        self.assertEqual(befund(quelltext), Befund(["5: wahlSchalter"], []))
+        self.assertEqual(befund(Leser(quelltext)), Befund(["5: wahlSchalter"], []))
 
     def test_meldet_was_fehlt(self) -> None:
         for quelltext, fehlt in (
@@ -847,7 +940,7 @@ class TestLeser(unittest.TestCase):
                 ("export { fehlt };", ["fehlt"]),
         ):
             with self.subTest(quelltext=quelltext):
-                self.assertEqual(self.namen(befund(quelltext).unbekannt), fehlt)
+                self.assertEqual(self.namen(befund(Leser(quelltext)).unbekannt), fehlt)
 
     def test_meldet_nichts_falsches(self) -> None:
         for quelltext in (
@@ -880,7 +973,7 @@ class TestLeser(unittest.TestCase):
                 "export { a as b }; const a = 1; export default function () { return a; }",
         ):
             with self.subTest(quelltext=quelltext):
-                self.assertEqual(befund(quelltext).unbekannt, [])
+                self.assertEqual(befund(Leser(quelltext)).unbekannt, [])
 
     def test_ungenutzt(self) -> None:
         for quelltext, ungenutzt in (
@@ -891,15 +984,45 @@ class TestLeser(unittest.TestCase):
                 ("import * as m from './m.js'; import d, { e as f } from './d.js'; m.x(d, f);", []),
         ):
             with self.subTest(quelltext=quelltext):
-                self.assertEqual(befund(quelltext).ungenutzt, ungenutzt)
+                self.assertEqual(befund(Leser(quelltext)).ungenutzt, ungenutzt)
+
+    def test_woher_und_was_exportiert(self) -> None:
+        leser = Leser("import { a, b as c } from './x.js';\nimport './y.js';\n"
+                      "export const d = 1, { e } = {}; export function f() {} export class K {}\n"
+                      "export { d as g }; export default c(a);\n"
+                      "export { h as i } from './z.js'; export * from './w.js'; export * as m from './v.js';\n")
+        self.assertEqual([(wort.zeile, name, quelle) for wort, name, quelle in leser.herkunft],
+                         [(1, "a", "./x.js"), (1, "b", "./x.js"), (2, "*", "./y.js"),
+                          (5, "h", "./z.js"), (5, "*", "./w.js"), (5, "*", "./v.js")])
+        self.assertEqual(leser.exportiert, {"d", "e", "f", "K", "g", "default", "i", "m"})
+        self.assertEqual(leser.weiter, ["./w.js"])
+
+    def test_was_es_dort_nicht_gibt(self) -> None:
+        """Ein Name, den das Modul nicht exportiert, und ein Modul, das es nicht gibt."""
+        dateien = {
+            "a.js": "export function f() {}\nexport default 1;\n",
+            "b.js": "export * from './a.js';\nexport const g = 2;\n",
+            "c.js": ("import { f, h } from './a.js';\n"
+                     "import y, { f as f2, g } from './b.js';\n"  # «export *» gibt kein «default» weiter
+                     "import { k } from './fehlt.js';\n"
+                     "import x from './a.js';\n"
+                     "f(h, y, f2, g, k, x);\n"),
+        }
+        with tempfile.TemporaryDirectory() as ordner:
+            ort = Path(ordner).resolve()
+            for name, quelltext in dateien.items():
+                (ort / name).write_text(quelltext, encoding="utf-8")
+            module = {ort / name: Leser(quelltext) for name, quelltext in dateien.items()}
+            self.assertEqual(fehlt_dort(module[ort / "c.js"], ort / "c.js", exporte(module)),
+                             ["1: h aus ./a.js", "2: default aus ./b.js", "3: ./fehlt.js fehlt"])
 
     def test_was_er_nicht_versteht_sagt_er_mit_der_zeile(self) -> None:
         for quelltext in ("const = 1;", "f(;", "a b", "const s = `${a`;", "f(]"):
             with self.subTest(quelltext=quelltext):
                 with self.assertRaises(Unverstanden):
-                    befund(quelltext)
+                    Leser(quelltext)
         with self.assertRaisesRegex(Unverstanden, "^Zeile 2: "):
-            befund("const a = 1;\nconst = 2;")
+            Leser("const a = 1;\nconst = 2;")
 
 
 if __name__ == "__main__":
