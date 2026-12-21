@@ -1,5 +1,5 @@
 ---
-erzeugt: ecbe79f3a456
+erzeugt: afe5f9ac3869
 art: modul
 tags: [modul]
 ---
@@ -93,7 +93,7 @@ in einer Datei von ueber tausend Zeilen.
 ### aufbauen
 
 ```python
-def aufbauen(projekt: 'Projekt', *, schnell: bool=False, vorrat: Optional[Befundquelle]=None) -> Aufbau
+def aufbauen(projekt: 'Projekt', *, schnell: bool=False, vorrat: Optional[Befundquelle]=None, gescheitert: Mapping[str, ProjektFehler]=MappingProxyType({})) -> Aufbau
 ```
 
 Baut aus der Beschreibung ein vollstaendiges Rechenwerk.
@@ -115,7 +115,15 @@ das nichts: dort soll die Zahl stehen, die auch in der Tabelle steht.
 
 Mit `vorrat` nimmt er Befunde, die ein frueherer Aufbau gerechnet hat
 ([[opencivil.projekt.aufbau.kern#Aufbau|Aufbau.vorrat]]) – der Dienst merkt sie sich zwischen zwei
-Anfragen.
+Anfragen. `gescheitert` sind die Bauteile, deren Rechnung in einem
+frueheren Aufbau abbrach, je Kennung mit dem Grund: sie gelten wie eines,
+dem etwas fehlt, und wer auf sie zeigt, hoert davon
+([[opencivil.web.speicher#Lauf.ohne_gescheiterte|ohne_gescheiterte]]).
+
+Bricht schon das Bauen ab, haelt auch das nur dieses Bauteil an
+([[opencivil.projekt.meldung#abbruch|abbruch]]) – ausser im schnellen
+Aufbau: die Bewehrungssuche soll einen Fehler des Programms nicht fuer
+ein Nein halten.
 
 ### _raum
 

@@ -48,7 +48,7 @@ from __future__ import annotations
 
 import math
 from dataclasses import dataclass
-from typing import List, Optional, Sequence, Tuple, Union
+from typing import List, NamedTuple, Optional, Sequence, Tuple, Union
 
 from opencivil.querschnitt.werkstoffgesetz import Gesetz
 
@@ -59,9 +59,12 @@ from opencivil.querschnitt.werkstoffgesetz import Gesetz
 FASERN = 60
 
 
-@dataclass(frozen=True)
-class Schnittkraefte:
-    """Was eine Dehnungsebene an inneren Kraeften erzeugt."""
+class Schnittkraefte(NamedTuple):
+    """
+    Was eine Dehnungsebene an inneren Kraeften erzeugt. Ein Tupel, keine
+    Datenklasse: es entsteht hunderttausendfach, und ein eingefrorenes Feld
+    zu setzen kostet dort mehr als die Rechnung an einem Stab.
+    """
 
     N: float
     """in N, Zug positiv."""
@@ -135,21 +138,29 @@ class Faserquerschnitt:
                 g.flaechen if isinstance(g.flaechen, tuple) else (g.flaechen,) * n,
                 g.quer if g.quer is not None else (0.0,) * n))
 
+        def zugfrei(gesetz: Gesetz) -> float:
+            # Ab dieser Dehnung traegt es nichts: ein reines Druckgesetz ab
+            # null. Gerissen sind das die meisten Fasern, und sie zu fragen
+            # kostete die Haelfte der ganzen Rechenzeit.
+            return 0.0 if gesetz.NUR_DRUCK else math.inf
+
         # Gerufen wird ``funktion`` jedes Gesetzes, ohne den Umweg ueber
         # ``__call__``, der je Aufruf ein Fuenftel kostete.
-        self._gleich = tuple((g.gesetz.funktion, g.arme, g.flaechen) for g in self.gruppen
+        self._gleich = tuple((g.gesetz.funktion, zugfrei(g.gesetz), g.arme, g.flaechen)
+                             for g in self.gruppen
                              if g.quer is None and not isinstance(g.flaechen, tuple)
                              and not gemittelt(g))
         self._einzeln = tuple(
-            (g.gesetz.funktion, einzeln(g)) for g in self.gruppen
+            (g.gesetz.funktion, zugfrei(g.gesetz), einzeln(g)) for g in self.gruppen
             if not (g.quer is None and not isinstance(g.flaechen, tuple)) and not gemittelt(g))
         self._gemittelt = tuple(
-            (g.gesetz.mittel, tuple((arm, a, u, d / 2.0)
-                                    for (arm, a, u), d in zip(einzeln(g), g.dicken)))
+            (g.gesetz.mittel, zugfrei(g.gesetz),
+             tuple((arm, a, u, d / 2.0) for (arm, a, u), d in zip(einzeln(g), g.dicken)))
             for g in self.gruppen if gemittelt(g))
         self._staebe = tuple(
             (s.arm, s.flaeche, s.gesetz.funktion,
-             None if s.verdraengt is None else s.verdraengt.funktion, s.quer,
+             None if s.verdraengt is None else s.verdraengt.funktion,
+             -math.inf if s.verdraengt is None else zugfrei(s.verdraengt), s.quer,
              s.verdraengt.mittel if s.verdraengt is not None and s.dicke > 0.0 else None,
              s.dicke / 2.0)
             for s in self.staebe)
@@ -160,7 +171,7 @@ class Faserquerschnitt:
         Ob ein Gesetz springt und darum ueber die Faser gemittelt wird -- der
         Spannungsblock, auch wo ein Stab ihn verdraengt.
         """
-        return bool(self._gemittelt) or any(s[5] is not None for s in self._staebe)
+        return bool(self._gemittelt) or any(s[6] is not None for s in self._staebe)
 
     def kraefte(self, eps_m: float, chi: float) -> Schnittkraefte:
         """
@@ -173,31 +184,39 @@ class Faserquerschnitt:
         N = 0.0
         M = 0.0
         M_quer = 0.0
-        for gesetz, arme, flaeche in self._gleich:
+        for gesetz, zugfrei, arme, flaeche in self._gleich:
             for arm in arme:
-                kraft = gesetz(eps_m + chi * arm) * flaeche
+                eps = eps_m + chi * arm
+                if eps >= zugfrei:
+                    continue
+                kraft = gesetz(eps) * flaeche
                 N += kraft
                 M += kraft * arm
-        for gesetz, fasern in self._einzeln:
+        for gesetz, zugfrei, fasern in self._einzeln:
             for arm, flaeche, u in fasern:
-                kraft = gesetz(eps_m + chi * arm) * flaeche
+                eps = eps_m + chi * arm
+                if eps >= zugfrei:
+                    continue
+                kraft = gesetz(eps) * flaeche
                 N += kraft
                 M += kraft * arm
                 M_quer += kraft * u
-        for mittel, fasern in self._gemittelt:
+        for mittel, zugfrei, fasern in self._gemittelt:
             for arm, flaeche, u, halb in fasern:
-                kraft = mittel(eps_m + chi * (arm - halb), eps_m + chi * (arm + halb)) * flaeche
+                eps_a, eps_b = eps_m + chi * (arm - halb), eps_m + chi * (arm + halb)
+                if eps_a >= zugfrei and eps_b >= zugfrei:
+                    continue
+                kraft = mittel(eps_a, eps_b) * flaeche
                 N += kraft
                 M += kraft * arm
                 M_quer += kraft * u
 
         schief = self.schief
-        for arm, flaeche, gesetz, verdraengt, quer, mittel, halb in self._staebe:
+        for arm, flaeche, gesetz, verdraengt, zugfrei, quer, mittel, halb in self._staebe:
             eps = eps_m + chi * arm
-            if verdraengt is None:
-                kraft = gesetz(eps) * flaeche
-            elif mittel is None:
-                kraft = (gesetz(eps) - verdraengt(eps)) * flaeche
+            if mittel is None:
+                # Was er verdraengt, zaehlt nur, wo es truege.
+                kraft = (gesetz(eps) if eps >= zugfrei else gesetz(eps) - verdraengt(eps)) * flaeche
             else:
                 kraft = (gesetz(eps) - mittel(eps - chi * halb, eps + chi * halb)) * flaeche
             N += kraft

@@ -50,6 +50,7 @@ from __future__ import annotations
 
 import math
 from dataclasses import dataclass
+from functools import lru_cache
 from typing import Callable, Dict, Iterator, List, Optional, Sequence, Set, Tuple
 
 from opencivil.core.sprache import T
@@ -121,7 +122,17 @@ def torsion(polygone: Sequence[Sequence[Punkt]], traegt: Sequence[bool],
     ``I_T`` der Polygone, in mm, wie sie die Zeichnung einer Analyse fuehrt:
     je Polygon, ob es Material hat, und in welchem es liegt. Material ist,
     wo das innerste Polygon Material hat.
+
+    Gemerkt je Form: ``I_T`` haengt an nichts anderem, und wer eine Last
+    aendert, wartete sonst jedes Mal auf dieselben zwei Gitter.
     """
+    return _torsion(tuple(tuple(tuple(q) for q in p) for p in polygone), tuple(traegt),
+                    tuple(eltern))
+
+
+@lru_cache(maxsize=64)
+def _torsion(polygone: Tuple[Tuple[Punkt, ...], ...], traegt: Tuple[bool, ...],
+             eltern: Tuple[Optional[int], ...]) -> Torsion:
     umriss = _Umriss(polygone, traegt, eltern)
     ys, zs = _gitter(polygone)
     grob = _lauf(umriss, ys, zs)

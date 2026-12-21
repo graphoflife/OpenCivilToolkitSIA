@@ -345,6 +345,17 @@ class Bewehrung:
         """Bis zur Mitte beider unteren Lagen (SIA 262:2025, 4.3.6.2.1)."""
         return 0.5 * (self.d(Richtung.X, h_s) + self.d(Richtung.Y, h_s))
 
+    def pruefen(self, h: float) -> List[str]:
+        """
+        Ob die Stäbe in die Höhe ``h`` passen, sonst ein Satz: läge d nicht über
+        null, gäbe es weder Biegung noch Durchstanzen zu rechnen.
+        """
+        lagen = [self.d(r, h) for r in Richtung] + ([self.d_oben(h)] if self.oben else [])
+        if min(lagen) > 0.0:
+            return []
+        return [T("Das Fundament ist mit h = {h:g} m zu dünn: Überdeckung und Stäbe brauchen "
+                  "{tiefe:.3f} m. Es muss dicker sein.", h=h, tiefe=h - min(lagen))]
+
     def d_oben(self, h_s: float) -> float:
         """Die statische Höhe der oberen Bewehrung: bis zur Mitte ihrer beiden Lagen."""
         return h_s - self.c_o - self.phi_o
@@ -569,7 +580,8 @@ class Betonfundament(Rechenobjekt):
         from opencivil.fundament import ausbildung, herleitung
 
         g = self.geometrie(e)
-        befund = Fundamentbefund(g, self.bewehrung(e), meldungen=pruefen(g))
+        bew = self.bewehrung(e)
+        befund = Fundamentbefund(g, bew, meldungen=pruefen(g) or bew.pruefen(g.h))
         if not befund.bereit:
             for satz in befund.meldungen:
                 p.hinweis(satz)

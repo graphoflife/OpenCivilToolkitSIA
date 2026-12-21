@@ -29,8 +29,9 @@ getrennt, heissen beide «Ton».
 
 from __future__ import annotations
 
+import math
 from dataclasses import dataclass, field
-from typing import List
+from typing import Iterator, List
 
 from opencivil.core.einheiten import KN_PRO_M2, M, MM
 from opencivil.core.sprache import T
@@ -40,6 +41,10 @@ from opencivil.projekt.boden import MitSchichten
 from opencivil.projekt.eintraege import BauteilEintrag, Beschreibung, angehaengt
 from opencivil.projekt.felder import bereich
 from opencivil.projekt.materialfelder import materialfeld
+from opencivil.projekt.meldung import ProjektFehler
+
+#: So viele Teilschichten hat eine Setzung höchstens, über alle Schichten.
+HOECHSTENS_TEILE = 2000
 
 
 @dataclass
@@ -106,6 +111,18 @@ class SetzungEintrag(MitSchichten, BauteilEintrag):
 
     schichten: List[SchichtEintrag] = field(default_factory=list)
     """Von der Sohle an nach unten; darunter gilt der Baugrund als unzusammendrückbar."""
+
+    def regeln(self, wo: str) -> Iterator[ProjektFehler]:
+        """
+        Nicht mehr als :data:`HOECHSTENS_TEILE` Teilschichten -- je eine Zeile
+        der Tabelle: mit Δz_max = 1e-6 m rechnete die Setzung ohne Ende.
+        """
+        n = sum(math.ceil(s.d / self.dz) for s in self.schichten) if self.dz > 0.0 else 0
+        if n > HOECHSTENS_TEILE:
+            yield ProjektFehler(
+                T("mit Δz_max = {dz:g} m gäbe es {n} Teilschichten, höchstens {grenze} sind "
+                  "vorgesehen – Δz_max grösser wählen oder die Schichten dünner.",
+                  dz=self.dz, n=n, grenze=HOECHSTENS_TEILE), wo=wo, falsch=True)
 
     def schicht(self, name: str, *, d: float, boden: str) -> SchichtEintrag:
         """Eine Schicht unten anfügen -- Dicke in m, der Boden als Kennung eines Materials."""

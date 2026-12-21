@@ -1,5 +1,5 @@
 ---
-erzeugt: 6fdb0ebe92d3
+erzeugt: 2e0d42efd2c4
 art: modul
 tags: [modul]
 ---
@@ -67,6 +67,7 @@ dieselben Formeln ([[opencivil.pfahl.aussen]]). `phi` grösser als null.
 - `KAP_FAKTOREN = 'Kap. 9.2.6'` – Die Tragfähigkeitsfaktoren im Buch.
 - `KAP_ABSCHEREN = 'Kap. 9.2.7'` – Allgemeines und örtliches Abscheren im Buch.
 - `ABSCHEREN = 2.0 / 3.0` – Örtliches Abscheren: φ'_k und c'_k zählen nur zu diesem Teil (Kap. 9.2.7).
+- `HOECHSTENS = math.radians(89.0)` – Darüber wüchse N_q über jede Zahl: e^(π·tan φ).
 
 ## Braucht
 

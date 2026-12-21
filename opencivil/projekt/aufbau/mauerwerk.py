@@ -159,7 +159,7 @@ def bauen(art: "Bauteilart", eintrag: MauerwerkEintrag, aufbau: Aufbau) -> Baute
     zeichnung = meldungen + pruefen(wand)
     if wand.flaeche is None and not any(m.fehler for m in zeichnung):
         aufbau.ohne_nachweis(teil, wo, OHNE_WAND)
-    elif any(m.haelt_an for m in zeichnung + lasten_pruefen(wand)):
+    elif any(m.haelt_an for m in zeichnung) or any(m.haelt_an for m in lasten_pruefen(wand)):
         aufbau.ohne_nachweis(teil, wo, FALSCH_GEZEICHNET)
     elif not wand.kombinationen:
         aufbau.ohne_nachweis(teil, wo, OHNE_KOMBINATION)

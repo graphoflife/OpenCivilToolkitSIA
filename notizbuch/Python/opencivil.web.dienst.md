@@ -1,5 +1,5 @@
 ---
-erzeugt: 62a47648a921
+erzeugt: 3f04020e3036
 art: modul
 tags: [modul]
 ---
@@ -604,6 +604,7 @@ entspricht dem, was der Server ueber HTTP melden wuerde.
 - [[opencivil.bericht.latex_dokument]]
 - [[opencivil.bericht.markdown]]
 - [[opencivil.bewehrungssuche]]
+- [[opencivil.core.berechnung]]
 - [[opencivil.core.rechenwerk]]
 - [[opencivil.core.sprache]]
 - [[opencivil.projekt]]

@@ -58,7 +58,8 @@ in einer Datei von ueber tausend Zeilen.
 from __future__ import annotations
 
 from dataclasses import dataclass
-from typing import TYPE_CHECKING, Any, Callable, Dict, List, Optional, Tuple
+from types import MappingProxyType
+from typing import TYPE_CHECKING, Any, Callable, Dict, List, Mapping, Optional, Tuple
 
 from opencivil.core.rechenwerk import Rechenwerk
 from opencivil.core.sprache import T
@@ -89,7 +90,7 @@ from opencivil.projekt.aufbau.kern import (
     Aufbau, Bauteil, Befundquelle, baustoff_bauen, ueberschreibungen_setzen,
 )
 from opencivil.projekt.lesen import inhalt_pruefen
-from opencivil.projekt.meldung import ProjektFehler, ort_von
+from opencivil.projekt.meldung import ProjektFehler, abbruch, ort_von
 
 if TYPE_CHECKING:
     from opencivil.projekt.projekt import Projekt
@@ -103,7 +104,8 @@ __all__ = [
 
 
 def aufbauen(projekt: "Projekt", *, schnell: bool = False,
-             vorrat: Optional[Befundquelle] = None) -> Aufbau:
+             vorrat: Optional[Befundquelle] = None,
+             gescheitert: Mapping[str, ProjektFehler] = MappingProxyType({})) -> Aufbau:
     """
     Baut aus der Beschreibung ein vollstaendiges Rechenwerk.
 
@@ -124,7 +126,15 @@ def aufbauen(projekt: "Projekt", *, schnell: bool = False,
 
     Mit ``vorrat`` nimmt er Befunde, die ein frueherer Aufbau gerechnet hat
     (:attr:`Aufbau.vorrat`) -- der Dienst merkt sie sich zwischen zwei
-    Anfragen.
+    Anfragen. ``gescheitert`` sind die Bauteile, deren Rechnung in einem
+    frueheren Aufbau abbrach, je Kennung mit dem Grund: sie gelten wie eines,
+    dem etwas fehlt, und wer auf sie zeigt, hoert davon
+    (:meth:`~opencivil.web.speicher.Lauf.ohne_gescheiterte`).
+
+    Bricht schon das Bauen ab, haelt auch das nur dieses Bauteil an
+    (:func:`~opencivil.projekt.meldung.abbruch`) -- ausser im schnellen
+    Aufbau: die Bewehrungssuche soll einen Fehler des Programms nicht fuer
+    ein Nein halten.
     """
     projekt.pruefen()
     inhalt_pruefen(projekt, T("Projekt"), ohne={"materialien", *(art.liste for art in BAUTEILE)})
@@ -155,14 +165,17 @@ def aufbauen(projekt: "Projekt", *, schnell: bool = False,
     # ihm. Die Bewehrungssuche loest nur Nachweisziele, ein System kostet sie
     # also nur das Anmelden.
     sandboxen = {e.kennung: e for e in projekt.bauteile() if projekt.ist_sandbox(e.kennung)}
+    faengt = ProjektFehler if schnell else Exception
     for art in BAUTEILE:
         for eintrag in getattr(projekt, art.liste):
             wo = ort_von(eintrag)
             try:
+                if eintrag.kennung in gescheitert:
+                    raise gescheitert[eintrag.kennung]
                 _vorab_pruefen(eintrag, wo, aufbau, sandboxen)
                 aufbau.teile[eintrag.kennung] = art.bauen(art, eintrag, aufbau)
-            except ProjektFehler as fehler:
-                aufbau.unfertig(art.liste, eintrag, wo, fehler, raum=_raum(art, eintrag))
+            except faengt as fehler:
+                aufbau.unfertig(art.liste, eintrag, wo, abbruch(fehler), raum=_raum(art, eintrag))
     # Der zweite Gang: was erst geht, wenn alle gebaut sind -- die Nachweise
     # einer Analyse, deren Lastfaelle aus einem Balkensystem kommen.
     for art in BAUTEILE:
@@ -175,9 +188,9 @@ def aufbauen(projekt: "Projekt", *, schnell: bool = False,
             wo = ort_von(eintrag)
             try:
                 art.danach(art, eintrag, teil, aufbau)
-            except ProjektFehler as fehler:
+            except faengt as fehler:
                 del aufbau.teile[eintrag.kennung]
-                aufbau.unfertig(art.liste, eintrag, wo, fehler, raum=_raum(art, eintrag))
+                aufbau.unfertig(art.liste, eintrag, wo, abbruch(fehler), raum=_raum(art, eintrag))
     # Die Hinweise in der Folge des Projekts, wie ohne den zweiten Gang: die
     # Materialien, dann die Bauteile, je Eintrag in der Folge ihres Entstehens,
     # hinter einem Fundament die Eintraege, die es bindet.

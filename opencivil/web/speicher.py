@@ -35,8 +35,8 @@ Rechenobjekten; die eines frischen Aufbaus taugen darum so gut wie die von
 damals.
 
 Daneben, in einem zweiten Speicher derselben Art, die Zeichendaten seiner
-Spannung-Dehnung-Analysen, unter demselben Abdruck: sie lesen nur seinen
-Eintrag, die Materialien und die Werte, die daraus folgen. Bis 2026-10-18
+Spannung-Dehnung-Analysen, unter demselben Abdruck ohne die Lastfaelle: sie
+lesen nur seinen Eintrag, die Materialien und die Werte, die daraus folgen. Bis 2026-10-18
 rechnete jede Rechnung alle Analysen neu, auch die unveraenderter Bauteile --
 am Pruefprojekt «jeder Nachweis» zwei Drittel jeder Rechnung.
 
@@ -69,12 +69,15 @@ from __future__ import annotations
 
 import json
 from typing import (
-    TYPE_CHECKING, Any, Callable, Dict, Generic, Iterable, Mapping, Optional, Sequence, Tuple,
-    TypeVar,
+    TYPE_CHECKING, Any, Callable, Collection, Dict, Generic, Iterable, Mapping, Optional, Sequence,
+    Tuple, TypeVar,
 )
 
+from opencivil.core.berechnung import BerechnungsFehler
 from opencivil.core.rechenwerk import Loesung
 from opencivil.projekt import BAUTEILE
+from opencivil.projekt.meldung import ProjektFehler, abbruch
+from opencivil.spannungsanalyse.analysen import LIEST_NICHT
 from opencivil.web import diagrammdaten
 
 if TYPE_CHECKING:
@@ -95,7 +98,7 @@ PLAETZE = 32
 
 
 def abdruck(projekt_dict: Mapping[str, Any], kennung: str,
-            bezuege: Sequence[str] = ()) -> str:
+            bezuege: Sequence[str] = (), ohne: Collection[str] = ()) -> str:
     """
     Der Fingerabdruck eines Bauteils: woran sich entscheidet, ob es noch gilt.
 
@@ -109,16 +112,22 @@ def abdruck(projekt_dict: Mapping[str, Any], kennung: str,
     :attr:`~opencivil.projekt.aufbau.Bauteil.bezuege`): ein Balkensystem
     rechnet mit der Dicke einer Platte, also gilt es nicht mehr, wenn sie
     sich aendert.
+
+    ``ohne`` nennt Felder des Eintrags, die nicht zaehlen -- nur fuer eine
+    Rechnung, die sie nachweislich nicht liest
+    (:data:`~opencivil.spannungsanalyse.analysen.LIEST_NICHT`).
     """
     eintraege = {e.get("kennung"): e for art in BAUTEILE
                  for e in (projekt_dict.get(art.liste) or [])}
+    eigen = {feld: w for feld, w in (eintraege.get(kennung) or {}).items() if feld not in ohne}
     return json.dumps(
-        {"querschnitt": eintraege.get(kennung), "materialien": projekt_dict.get("materialien"),
+        {"querschnitt": eigen, "materialien": projekt_dict.get("materialien"),
          "bezuege": [eintraege.get(b) for b in bezuege]},
         sort_keys=True, ensure_ascii=False, default=str)
 
 
-def abdruck_von(projekt: "Projekt", beschreibung: Mapping[str, Any], kennung: str) -> str:
+def abdruck_von(projekt: "Projekt", beschreibung: Mapping[str, Any], kennung: str,
+                ohne: Collection[str] = ()) -> str:
     """
     Der :func:`abdruck` des Bauteils ``kennung`` -- mit den Bauteilen, deren
     Werte es liest, auch ueber mehrere Stufen
@@ -130,7 +139,7 @@ def abdruck_von(projekt: "Projekt", beschreibung: Mapping[str, Any], kennung: st
     besitzer = projekt.gebundene().get(kennung)
     if besitzer is not None:
         kennung = besitzer.kennung
-    return abdruck(beschreibung, kennung, projekt.bezuege_von(kennung))
+    return abdruck(beschreibung, kennung, projekt.bezuege_von(kennung), ohne)
 
 
 class Ergebnisspeicher(Generic[Gemerkt]):
@@ -206,7 +215,7 @@ class Ergebnisspeicher(Generic[Gemerkt]):
 LOESUNGEN: Ergebnisspeicher[Loesung] = Ergebnisspeicher()
 
 #: Die Zeichendaten der Spannung-Dehnung-Analysen eines Bauteils, unter
-#: demselben Abdruck wie seine Loesung (:meth:`Lauf.analysen`).
+#: seinem Abdruck ohne die Lastfaelle (:meth:`Lauf.analysen`).
 ANALYSEN: Ergebnisspeicher[list] = Ergebnisspeicher()
 
 #: Die Loesung eines Bauteils ohne Herleitung (:meth:`Lauf.loesung_von`):
@@ -238,7 +247,31 @@ class Lauf:
         self.projekt = projekt
         self._beschreibung: Optional[Dict[str, Any]] = None
         self._befunde_eingestellt = False
+        self._gescheitert: Dict[str, ProjektFehler] = {}
         self.aufbau: "Aufbau" = projekt.aufbauen(vorrat=self.befund)
+
+    def ohne_gescheiterte(self, rechnen: Callable[[], Loesung]) -> Loesung:
+        """
+        ``rechnen()`` -- und wo die Rechnung eines Bauteils abbricht, noch
+        einmal ohne dieses. Es haelt mit seinem Grund an wie eines, dem etwas
+        fehlt (:func:`~opencivil.projekt.meldung.abbruch`), und der Rest
+        rechnet weiter: was schon gerechnet ist, liegt im Speicher. Bis
+        2026-12-21 fiel das ganze Projekt aus, mit einer Meldung aus dem Code.
+        Ein gebundener Eintrag haelt sein Fundament an, aus dem er entsteht.
+        """
+        while True:
+            try:
+                return rechnen()
+            except BerechnungsFehler as fehler:
+                kennung = next((k for k, teil in self.aufbau.teile.items()
+                                if fehler.berechnung_id.startswith(f"{teil.raum}.")), None)
+                besitzer = self.projekt.gebundene().get(kennung)
+                kennung = besitzer.kennung if besitzer is not None else kennung
+                if kennung is None or kennung in self._gescheitert:
+                    raise
+                self._gescheitert[kennung] = abbruch(fehler)
+                self.aufbau = self.projekt.aufbauen(vorrat=self.befund,
+                                                    gescheitert=self._gescheitert)
 
     @property
     def beschreibung(self) -> Dict[str, Any]:
@@ -247,14 +280,14 @@ class Lauf:
             self._beschreibung = self.projekt.als_dict()
         return self._beschreibung
 
-    def abdruck(self, kennung: str) -> str:
+    def abdruck(self, kennung: str, ohne: Collection[str] = ()) -> str:
         """
         Der Fingerabdruck des Bauteils ``kennung`` (:func:`abdruck_von`).
         Einem Bauteil, dem noch etwas fehlt, sagt der Fehler, was
         (:meth:`~opencivil.projekt.aufbau.kern.Aufbau.bauteil`).
         """
         self.aufbau.bauteil(kennung)
-        return abdruck_von(self.projekt, self.beschreibung, kennung)
+        return abdruck_von(self.projekt, self.beschreibung, kennung, ohne)
 
     def alles(self) -> Loesung:
         """
@@ -275,6 +308,9 @@ class Lauf:
         Reihenfolge verschoebe, aenderte den Bericht, und das waere keine
         Beschleunigung mehr, sondern eine andere Ausgabe.
         """
+        return self.ohne_gescheiterte(self._alles)
+
+    def _alles(self) -> Loesung:
         werk = self.aufbau.werk
         if not self.aufbau.alle_ziele():
             return werk.loese_alles()
@@ -293,16 +329,18 @@ class Lauf:
     def analysen(self, loesung: Loesung) -> Dict[str, list]:
         """
         Die Zeichendaten der Spannung-Dehnung-Analysen zu ``loesung``, je
-        Bauteil -- aus :data:`ANALYSEN`, solange sein Abdruck derselbe ist wie
-        bei seiner Loesung: eine Analyse liest nur den Eintrag ihres
-        Bauteils, die Materialien und die Werte, die daraus folgen. Gerechnet
+        Bauteil -- aus :data:`ANALYSEN`, solange sein Abdruck ohne die
+        Einwirkungen seiner Nachweise derselbe ist: eine Analyse liest nur den
+        Eintrag ihres Bauteils, die Materialien und die Werte, die daraus
+        folgen, und keinen Lastfall
+        (:data:`~opencivil.spannungsanalyse.analysen.LIEST_NICHT`). Gerechnet
         werden nur die uebrigen, in einem Lauf. Bis 2026-10-18 rechnete jede
         Rechnung alle Analysen neu, auch die unveraenderter Bauteile -- am
         Pruefprojekt «jeder Nachweis» zwei Drittel jeder Rechnung.
         """
         faelle = self.aufbau.spannungsfaelle
         ANALYSEN.aufraeumen(self.projekt.name, faelle)
-        stempel = {k: self.abdruck(k) for k in faelle}
+        stempel = {k: self.abdruck(k, LIEST_NICHT) for k in faelle}
         daten = {k: ANALYSEN.hole(self.projekt.name, k, s) for k, s in stempel.items()}
         neu = diagrammdaten.spannungsanalysen(
             self.aufbau, loesung, nur={k for k, d in daten.items() if d is None})

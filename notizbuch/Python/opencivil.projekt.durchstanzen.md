@@ -1,5 +1,5 @@
 ---
-erzeugt: 789aeff0f63c
+erzeugt: a3f109740b8c
 art: modul
 tags: [modul]
 ---
@@ -100,9 +100,9 @@ Eine Durchstanzstelle – siehe Dateikopf. Gezeichnet in mm.
 - `c_v: float = bereich(30.0, heisst=T('Abstand der Verankerung c_v'), einheit=MM, ab…` – Der Abstand der Verankerung der Durchstanzbewehrung – der Köpfe der Anker, der Biegung der Bügel – von der Oberfläche der Druckseite (SIA 262:2025, Figur 26).
 - `system: Durchstanzsystem = Durchstanzsystem.ANCOPLUS` – Woraus die Durchstanzbewehrung besteht, wo es eine braucht: ancoPLUS, HALFEN HDB oder Bügel.
 - `D_max: float = bereich(32.0, heisst=T('Grösstkorn D_max'), einheit=MM, ueber=0.0)`
-- `phi_x: float = bereich(16.0, heisst=T('Stabdurchmesser ⌀_x'), einheit=MM, ueber=0.0)`
+- `phi_x: float = bereich(16.0, heisst=T('Stabdurchmesser ⌀_x'), einheit=MM, ueber=0.0,…`
 - `s_x: float = bereich(150.0, heisst=T('Stababstand s_x'), einheit=MM, ueber=0.0)`
-- `phi_y: float = bereich(16.0, heisst=T('Stabdurchmesser ⌀_y'), einheit=MM, ueber=0.0)`
+- `phi_y: float = bereich(16.0, heisst=T('Stabdurchmesser ⌀_y'), einheit=MM, ueber=0.0,…`
 - `s_y: float = bereich(150.0, heisst=T('Stababstand s_y'), einheit=MM, ueber=0.0)`
 - `aussen: Richtung = Richtung.X` – Welche Lage der Zugbewehrung aussen liegt, näher am Plattenrand.
 - `form: Stuetzenform = Stuetzenform.RECHTECK`

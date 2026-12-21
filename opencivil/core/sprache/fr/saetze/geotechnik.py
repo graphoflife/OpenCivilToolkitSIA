@@ -544,4 +544,10 @@ SAETZE: Dict[str, str] = {
             "« {name} », qui commence {tiefe:.2f} m sous elle. On calcule uniquement avec "
             "[Boden:le] sous [Fundamentsohle:le] (par défaut, non vérifié dans [Norm:le]) : si "
             "l’autre est plus mou, on est du côté de l’insécurité."),
+    (
+        "Der Reibungswinkel liegt mit {phi}° so nahe bei 90°, dass die Formeln keine brauchbare "
+        "Zahl mehr geben – φ'_k und γ_φ prüfen."):
+        (
+            "Avec {phi}°, [Reibungswinkel:le] est si proche de 90° que les formules ne donnent "
+            "plus de nombre utilisable – vérifier φ'_k et γ_φ."),
 }

@@ -1,5 +1,5 @@
 ---
-erzeugt: e59899c26fa7
+erzeugt: 3fc78ff76577
 art: modul
 tags: [modul]
 ---
@@ -364,13 +364,14 @@ Die Form prueft [[opencivil.projekt.projekt#Projekt.pruefen|pruefen]].
 #### Projekt.aufbauen
 
 ```python
-def aufbauen(self, *, schnell: bool=False, vorrat: Optional[Befundquelle]=None) -> Aufbau
+def aufbauen(self, **wie: Any) -> Aufbau
 ```
 
 Baut aus der Beschreibung ein vollstaendiges Rechenwerk.
 
 Die Arbeit steht in [[opencivil.projekt.aufbau#aufbauen|opencivil.projekt.aufbau.aufbauen]], neben
-dem [[opencivil.projekt.aufbau.kern#Aufbau|Aufbau]], der dabei herauskommt. Fehlt einem gebundenen
+dem [[opencivil.projekt.aufbau.kern#Aufbau|Aufbau]], der dabei herauskommt; `wie` sind deren
+Angaben, etwa `schnell`. Fehlt einem gebundenen
 Eintrag die Kennung – wer in Python baut, legt Kombinationen ohne an
 –, bekommt er sie zuerst ([[opencivil.projekt.projekt#Projekt.gebundene_vergeben|gebundene_vergeben]]): die Seite hat
 sie schon, jede Tat am Projekt vergibt sie.

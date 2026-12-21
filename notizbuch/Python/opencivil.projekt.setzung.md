@@ -1,5 +1,5 @@
 ---
-erzeugt: a3c121e42226
+erzeugt: 8bcd47b9f1d5
 art: modul
 tags: [modul]
 ---
@@ -76,6 +76,15 @@ Ein Flachfundament auf geschichtetem Baugrund, mit seinen Pressungen.
 - `beschreibung: str = ''` – Freier Text – geht in keine Rechnung ein.
 - `schichten: List[SchichtEintrag] = field(default_factory=list)` – Von der Sohle an nach unten; darunter gilt der Baugrund als unzusammendrückbar.
 
+#### SetzungEintrag.regeln
+
+```python
+def regeln(self, wo: str) -> Iterator[ProjektFehler]
+```
+
+Nicht mehr als [[opencivil.projekt.setzung#Konstanten|HOECHSTENS_TEILE]] Teilschichten – je eine Zeile
+der Tabelle: mit Δz_max = 1e-6 m rechnete die Setzung ohne Ende.
+
 #### SetzungEintrag.schicht
 
 ```python
@@ -84,6 +93,10 @@ def schicht(self, name: str, *, d: float, boden: str) -> SchichtEintrag
 
 Eine Schicht unten anfügen – Dicke in m, der Boden als Kennung eines Materials.
 
+
+## Konstanten
+
+- `HOECHSTENS_TEILE = 2000` – So viele Teilschichten hat eine Setzung höchstens, über alle Schichten.
 
 ## Braucht
 
@@ -95,6 +108,7 @@ Eine Schicht unten anfügen – Dicke in m, der Boden als Kennung eines Material
 - [[opencivil.projekt.eintraege]]
 - [[opencivil.projekt.felder]]
 - [[opencivil.projekt.materialfelder]]
+- [[opencivil.projekt.meldung]]
 
 ## Gebraucht von
 

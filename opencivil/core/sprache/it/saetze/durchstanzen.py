@@ -1004,4 +1004,12 @@ SAETZE: Dict[str, str] = {
     "unten|platte": "inferiore",
     "in x": "in x",
     "in y": "in y",
+    (
+        "Die Biegebewehrung in {k} ist zu stark für diese Platte: Die Druckzone wäre x = {x} mm "
+        "hoch bei d = {d} mm, und es bliebe kein Biegewiderstand. Die Platte dicker machen oder "
+        "weniger Bewehrung wählen."):
+        (
+            "[Biegebewehrung:il] in {k} è troppo forte per questa [Platte:sg]: [Druckzone:il] "
+            "sarebbe alta x = {x} mm con d = {d} mm, e non resterebbe nulla per "
+            "[Biegewiderstand:il]. Scegliere una [Platte:sg] più spessa o meno [Bewehrung:sg]."),
 }

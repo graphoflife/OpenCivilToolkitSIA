@@ -1,5 +1,5 @@
 ---
-erzeugt: 6b9bec341061
+erzeugt: f5a35b7b2dc0
 art: modul
 tags: [modul]
 ---
@@ -65,11 +65,12 @@ SI-Basis wie im ganzen Querschnittsmodul: Meter, Quadratmeter, Pascal.
 ### Schnittkraefte
 
 ```python
-@dataclass(frozen=True)
-class Schnittkraefte
+class Schnittkraefte(NamedTuple)
 ```
 
-Was eine Dehnungsebene an inneren Kraeften erzeugt.
+Was eine Dehnungsebene an inneren Kraeften erzeugt. Ein Tupel, keine
+Datenklasse: es entsteht hunderttausendfach, und ein eingefrorenes Feld
+zu setzen kostet dort mehr als die Rechnung an einem Stab.
 
 - `N: float` – in N, Zug positiv.
 - `M: float` – in Nm um die Bezugsachse: `Σ F·v`.

@@ -1,5 +1,5 @@
 ---
-erzeugt: e1a12f3bb25c
+erzeugt: 1d7d73304ac2
 art: modul
 tags: [modul]
 ---
@@ -214,6 +214,15 @@ def d_mittel(self, h_s: float) -> float
 ```
 
 Bis zur Mitte beider unteren Lagen (SIA 262:2025, 4.3.6.2.1).
+
+#### Bewehrung.pruefen
+
+```python
+def pruefen(self, h: float) -> List[str]
+```
+
+Ob die Stäbe in die Höhe `h` passen, sonst ein Satz: läge d nicht über
+null, gäbe es weder Biegung noch Durchstanzen zu rechnen.
 
 #### Bewehrung.d_oben
 

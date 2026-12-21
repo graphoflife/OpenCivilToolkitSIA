@@ -42,6 +42,15 @@ if TYPE_CHECKING:
 # Die Analysen eines Projekts
 # ===========================================================================
 
+#: Was eine Analyse vom Eintrag ihres Bauteils nicht liest: die Einwirkungen
+#: seiner Nachweise. Sie fragt mit eigenen Zahlen (``spannungsfaelle``). Der
+#: Zwischenspeicher (:meth:`opencivil.web.speicher.Lauf.analysen`) laesst die
+#: Linien darum stehen, wenn sich nur ein Lastfall aendert; dass das stimmt,
+#: haelt ``tests/test_speicher.py`` fest. Ein neues Feld gilt als gelesen, bis
+#: es hier steht.
+LIEST_NICHT = ("lastfaelle", "kombinationen", "knickfaelle", "stabilitaetsfaelle",
+               "schubflussfaelle", "aus_system")
+
 
 @dataclass
 class Analyse:

@@ -1,5 +1,5 @@
 ---
-erzeugt: 1aaf3eb9ed66
+erzeugt: 5cfa4b542377
 art: modul
 tags: [modul]
 ---
@@ -108,6 +108,9 @@ def torsion(polygone: Sequence[Sequence[Punkt]], traegt: Sequence[bool], eltern:
 `I_T` der Polygone, in mm, wie sie die Zeichnung einer Analyse fuehrt:
 je Polygon, ob es Material hat, und in welchem es liegt. Material ist,
 wo das innerste Polygon Material hat.
+
+Gemerkt je Form: `I_T` haengt an nichts anderem, und wer eine Last
+aendert, wartete sonst jedes Mal auf dieselben zwei Gitter.
 
 ### _Umriss
 

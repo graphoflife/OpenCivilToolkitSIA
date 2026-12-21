@@ -1,5 +1,5 @@
 ---
-erzeugt: f0a04d933bed
+erzeugt: d5cffd49b402
 art: modul
 tags: [modul]
 ---
@@ -553,3 +553,5 @@ Die Kennzahl `kurz` mit dem Wert `si` in SI-Basis – auch in `ergebnis`.
 - [[opencivil.stabwerk.rechnung]]
 - [[opencivil.stabwerk.stabquerschnitt]]
 - [[opencivil.stabwerk.stellen]]
+- [[opencivil.web.dienst]]
+- [[opencivil.web.speicher]]

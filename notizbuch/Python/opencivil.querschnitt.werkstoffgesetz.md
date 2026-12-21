@@ -1,5 +1,5 @@
 ---
-erzeugt: be11cfff3881
+erzeugt: 29f98ffe3b87
 art: modul
 tags: [modul]
 ---
@@ -117,6 +117,7 @@ mit blanken SI-Zahlen –, es heisst wie seine Seite im Notizbuch
 - `ROLLEN: ClassVar[Tuple[str, ...]] = ()` – Die Rollen seiner Werte ([[opencivil.querschnitt.werkstoffgesetz#Konstanten|Werte]]), in der Folge der Angabe.
 - `WERTTITEL: ClassVar[str] = T('Werte des Betons')` – Was die Zeile mit den Werten heisst.
 - `mittel: ClassVar[Optional[Callable[[float, float], float]]] = None`
+- `NUR_DRUCK: ClassVar[bool] = False` – Ob es nur Druck traegt: gedehnt ist seine Spannung null. Die Summe ueber die Fasern ([[opencivil.querschnitt.fasern#Faserquerschnitt.kraefte|kraefte]]) fragt es dann fuer die gezogenen gar nicht erst.
 - `funktion: Funktion = field(init=False, repr=False, compare=False)`
 
 #### Gesetz.fliessbereich
@@ -185,6 +186,7 @@ Jenseits von `eps_c2d` null – siehe Dateikopf.
 - `WORT = T('Beton, Parabel-Rechteck')`
 - `REFERENZ = 'SIA 262:2025, 4.2.1.5, Figur 12; 4.2.1.6, (27)'`
 - `ROLLEN = ('f_c', 'eps_c1d', 'eps_c2d')`
+- `NUR_DRUCK = True`
 - `f_cd: float` – Festigkeit in N/m^2 (positiver Betrag) – je nach Werkstoffsatz `f_cd` oder `f_ck`.
 - `eps_c1d: float` – Dehnung am Ende des ansteigenden Astes (positiver Betrag).
 - `eps_c2d: float` – Bruchdehnung (positiver Betrag).
@@ -247,6 +249,7 @@ Vorgabe – die Norm regelt diesen Fall nicht.
 - `WORT = T('Beton, Spannungsblock {BLOCKANTEIL}·x', BLOCKANTEIL=BLOCKANTEIL)`
 - `REFERENZ = 'SIA 262:2025, 4.2.1.5, Figur 12'`
 - `ROLLEN = ('f_c', 'eps_c2d')`
+- `NUR_DRUCK = True`
 - `f_cd: float` – Festigkeit des Blocks in N/m^2 (positiver Betrag) – je nach Werkstoffsatz `f_cd` oder `f_ck`.
 - `eps_c2d: float` – Bruchdehnung (positiver Betrag).
 

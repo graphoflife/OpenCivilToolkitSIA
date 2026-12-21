@@ -536,4 +536,10 @@ SAETZE: Dict[str, str] = {
     "ausserhalb der Wand, über der Oberkante; 0 ohne Auflast":
         "all’esterno [Wand:del], sopra l’estradosso; 0 senza [Auflast:sg]",
     "Ø unten": "Ø inferiore",
+    (
+        "Das Fundament ist mit h = {h:g} m zu dünn: Überdeckung und Stäbe brauchen {tiefe:.3f} m. "
+        "Es muss dicker sein."):
+        (
+            "[Fundament:il] con h = {h:g} m è troppo sottile: [Betonüberdeckung:il] e le barre "
+            "richiedono {tiefe:.3f} m. Lo spessore deve essere maggiore."),
 }

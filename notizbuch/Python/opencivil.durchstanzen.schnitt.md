@@ -1,5 +1,5 @@
 ---
-erzeugt: 492134b84d23
+erzeugt: 412c02d93dc2
 art: modul
 tags: [modul]
 ---
@@ -206,8 +206,9 @@ def _paare(laenge: float, grenzen: Iterable[float]) -> List[Tuple[float, float]]
 ```
 
 Die Teilstücke eines Stücks der Länge `laenge`, je von--bis: höchstens
-[[opencivil.durchstanzen.schnitt#Konstanten|TEILSTUECK]] lang und an jeder Grenze dazwischen geteilt, damit
-jedes ganz auf einer Seite jeder Grenze liegt.
+[[opencivil.durchstanzen.schnitt#Konstanten|TEILSTUECK]] lang, bis [[opencivil.durchstanzen.schnitt#Konstanten|HOECHSTENS_TEILE]] reichen, und an jeder
+Grenze dazwischen geteilt, damit jedes ganz auf einer Seite jeder Grenze
+liegt.
 
 ### zaehlt_bei
 
@@ -573,6 +574,7 @@ er nach dem, der zum Rand läuft. `stelle` wie in [[opencivil.durchstanzen.schni
 ## Konstanten
 
 - `TEILSTUECK = 0.001` – Wie lang ein Teilstück des Schnitts höchstens ist, in m.
+- `HOECHSTENS_TEILE = 50000` – In so viele Teilstücke zerfällt ein Stück höchstens: ab 50 m werden sie länger, sonst rechnete ein Tippfehler in einem Mass Minuten.
 - `WECHSEL_GENAU = 1e-12` – Wie genau [[opencivil.durchstanzen.schnitt#_wechsel|_wechsel]] die Grenze zweier Dicken auf dem Schnitt sucht, in m.
 - `FEIN = 64` – In wie viele Schritte ein Viertelkreis zerfällt, wo eine Fläche gerechnet wird.
 - `ECKENBEREICH = 1.5` – Wie weit von einer Ecke eine gerade Strecke des Schnitts zählt, in d_v (SIA 262:2025, 4.3.6.2.3, Figur 23a bis c).

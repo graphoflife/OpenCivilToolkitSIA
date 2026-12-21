@@ -1,5 +1,5 @@
 ---
-erzeugt: 722bb460dc55
+erzeugt: 3c2fa9b77b2c
 art: modul
 tags: [modul]
 ---
@@ -48,8 +48,8 @@ Rechenobjekten; die eines frischen Aufbaus taugen darum so gut wie die von
 damals.
 
 Daneben, in einem zweiten Speicher derselben Art, die Zeichendaten seiner
-Spannung-Dehnung-Analysen, unter demselben Abdruck: sie lesen nur seinen
-Eintrag, die Materialien und die Werte, die daraus folgen. Bis 2026-10-18
+Spannung-Dehnung-Analysen, unter demselben Abdruck ohne die Lastfaelle: sie
+lesen nur seinen Eintrag, die Materialien und die Werte, die daraus folgen. Bis 2026-10-18
 rechnete jede Rechnung alle Analysen neu, auch die unveraenderter Bauteile –
 am Pruefprojekt «jeder Nachweis» zwei Drittel jeder Rechnung.
 
@@ -88,7 +88,7 @@ gerechnet.
 ### abdruck
 
 ```python
-def abdruck(projekt_dict: Mapping[str, Any], kennung: str, bezuege: Sequence[str]=()) -> str
+def abdruck(projekt_dict: Mapping[str, Any], kennung: str, bezuege: Sequence[str]=(), ohne: Collection[str]=()) -> str
 ```
 
 Der Fingerabdruck eines Bauteils: woran sich entscheidet, ob es noch gilt.
@@ -104,10 +104,14 @@ Dazu die Eintraege der Bauteile, deren Werte es liest (`bezuege`,
 rechnet mit der Dicke einer Platte, also gilt es nicht mehr, wenn sie
 sich aendert.
 
+`ohne` nennt Felder des Eintrags, die nicht zaehlen – nur fuer eine
+Rechnung, die sie nachweislich nicht liest
+([[opencivil.spannungsanalyse.analysen#Konstanten|LIEST_NICHT]]).
+
 ### abdruck_von
 
 ```python
-def abdruck_von(projekt: 'Projekt', beschreibung: Mapping[str, Any], kennung: str) -> str
+def abdruck_von(projekt: 'Projekt', beschreibung: Mapping[str, Any], kennung: str, ohne: Collection[str]=()) -> str
 ```
 
 Der [[opencivil.web.speicher#abdruck|abdruck]] des Bauteils `kennung` – mit den Bauteilen, deren
@@ -189,6 +193,19 @@ noch gilt. Die Beschreibung des Projekts, aus der jeder Abdruck liest,
 bildet er einmal und erst, wenn einer fragt – ein Aufbau aendert sie
 nicht, das zeigten am 2026-12-11 alle Beispiele.
 
+#### Lauf.ohne_gescheiterte
+
+```python
+def ohne_gescheiterte(self, rechnen: Callable[[], Loesung]) -> Loesung
+```
+
+`rechnen()` – und wo die Rechnung eines Bauteils abbricht, noch
+einmal ohne dieses. Es haelt mit seinem Grund an wie eines, dem etwas
+fehlt ([[opencivil.projekt.meldung#abbruch|abbruch]]), und der Rest
+rechnet weiter: was schon gerechnet ist, liegt im Speicher. Bis
+2026-12-21 fiel das ganze Projekt aus, mit einer Meldung aus dem Code.
+Ein gebundener Eintrag haelt sein Fundament an, aus dem er entsteht.
+
 #### Lauf.beschreibung
 
 ```python
@@ -201,7 +218,7 @@ def beschreibung(self) -> Dict[str, Any]
 #### Lauf.abdruck
 
 ```python
-def abdruck(self, kennung: str) -> str
+def abdruck(self, kennung: str, ohne: Collection[str]=()) -> str
 ```
 
 Der Fingerabdruck des Bauteils `kennung` ([[opencivil.web.speicher#abdruck_von|abdruck_von]]).
@@ -238,9 +255,11 @@ def analysen(self, loesung: Loesung) -> Dict[str, list]
 ```
 
 Die Zeichendaten der Spannung-Dehnung-Analysen zu `loesung`, je
-Bauteil – aus [[opencivil.web.speicher#Konstanten|ANALYSEN]], solange sein Abdruck derselbe ist wie
-bei seiner Loesung: eine Analyse liest nur den Eintrag ihres
-Bauteils, die Materialien und die Werte, die daraus folgen. Gerechnet
+Bauteil – aus [[opencivil.web.speicher#Konstanten|ANALYSEN]], solange sein Abdruck ohne die
+Einwirkungen seiner Nachweise derselbe ist: eine Analyse liest nur den
+Eintrag ihres Bauteils, die Materialien und die Werte, die daraus
+folgen, und keinen Lastfall
+([[opencivil.spannungsanalyse.analysen#Konstanten|LIEST_NICHT]]). Gerechnet
 werden nur die uebrigen, in einem Lauf. Bis 2026-10-18 rechnete jede
 Rechnung alle Analysen neu, auch die unveraenderter Bauteile – am
 Pruefprojekt «jeder Nachweis» zwei Drittel jeder Rechnung.
@@ -290,15 +309,18 @@ das eine eigene Klasse, mit einer eigenen Beschreibung des Projekts.
 - `Gemerkt = TypeVar('Gemerkt')` – Was ein Speicher je Bauteil aufbewahrt – eine Loesung oder Zeichendaten.
 - `PLAETZE = 32` – Wie viele Bauteile ein Speicher wenigstens aufbewahrt – und hoechstens, bis [[opencivil.web.speicher#Ergebnisspeicher.aufraeumen|Ergebnisspeicher.aufraeumen]] ihn auf die Bauteile eines Projekts einstellt: dann haben alle Platz. Bis 2026-12-03 blieb es bei dieser Zahl, und ein Projekt mit mehr Bauteilen verdraengte bei jeder Rechnung eines das naechste und traf nie: «Jeder Nachweis einmal», 63 Bauteile mit Nachweisen, rechnete warm 12.6 s statt 0.4 s (Benutzer: «So viele wie Bauteile»). Eine Grenze bleibt, gegen ein Gedaechtnis, das nie kleiner wird: was ein verlassenes Projekt zuruecklaesst.
 - `LOESUNGEN = Ergebnisspeicher()` – Die Loesung je Bauteil, mit Herleitung: daraus setzt die Rechnung des ganzen Projekts ihr Protokoll zusammen ([[opencivil.web.speicher#Lauf.alles|Lauf.alles]]).
-- `ANALYSEN = Ergebnisspeicher()` – Die Zeichendaten der Spannung-Dehnung-Analysen eines Bauteils, unter demselben Abdruck wie seine Loesung ([[opencivil.web.speicher#Lauf.analysen|Lauf.analysen]]).
+- `ANALYSEN = Ergebnisspeicher()` – Die Zeichendaten der Spannung-Dehnung-Analysen eines Bauteils, unter seinem Abdruck ohne die Lastfaelle ([[opencivil.web.speicher#Lauf.analysen|Lauf.analysen]]).
 - `OHNE_HERLEITUNG = Ergebnisspeicher(plaetze=4)` – Die Loesung eines Bauteils ohne Herleitung ([[opencivil.web.speicher#Lauf.loesung_von|Lauf.loesung_von]]): Zeichnung und Bilder fragen nach einer Aenderung nacheinander nach demselben Bauteil, oft bevor das ganze Projekt gerechnet ist. Wenige Plaetze – gefragt wird nach dem, das gerade offen ist.
 - `DIAGRAMME = Ergebnisspeicher()` – Die Diagramme einer Querschnittsanalyse, unter ihrem Abdruck und dem Schnitt ([[opencivil.web.speicher#Lauf.diagramme|Lauf.diagramme]]). Die Oberflaeche fragt nach jeder Aenderung am Projekt neu, gleich wo; ob sich fuer diese Analyse etwas geaendert hat, entscheidet erst der Abdruck.
 - `BEFUNDE = Ergebnisspeicher()` – Der Befund eines Balkensystems, den eine Querschnittsanalyse schon beim Bauen liest, unter dem Abdruck des Systems ([[opencivil.web.speicher#Lauf.befund|Lauf.befund]]).
 
 ## Braucht
 
+- [[opencivil.core.berechnung]]
 - [[opencivil.core.rechenwerk]]
 - [[opencivil.projekt]]
+- [[opencivil.projekt.meldung]]
+- [[opencivil.spannungsanalyse.analysen]]
 - [[opencivil.web.diagrammdaten]]
 
 ## Gebraucht von

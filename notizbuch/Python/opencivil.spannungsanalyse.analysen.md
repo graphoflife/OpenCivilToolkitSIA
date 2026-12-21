@@ -1,5 +1,5 @@
 ---
-erzeugt: 469d4430b1c8
+erzeugt: 58ed0ca649fd
 art: modul
 tags: [modul]
 ---
@@ -108,6 +108,7 @@ einem Import in dieser Funktion.
 
 ## Konstanten
 
+- `LIEST_NICHT = ('lastfaelle', 'kombinationen', 'knickfaelle', 'stabilitaetsfaelle', …` – Was eine Analyse vom Eintrag ihres Bauteils nicht liest: die Einwirkungen seiner Nachweise. Sie fragt mit eigenen Zahlen (`spannungsfaelle`). Der Zwischenspeicher ([[opencivil.web.speicher#Lauf.analysen|opencivil.web.speicher.Lauf.analysen]]) laesst die Linien darum stehen, wenn sich nur ein Lastfall aendert; dass das stimmt, haelt `tests/test_speicher.py` fest. Ein neues Feld gilt als gelesen, bis es hier steht.
 - `_BAUTEILARTEN = (_Bauteilart(teile=lambda aufbau: aufbau.querschnitte, paar=loeserpaa…` – Die Platte je Tragrichtung, der gezeichnete Querschnitt je Zugseite.
 
 ## Braucht
@@ -132,3 +133,4 @@ einem Import in dieser Funktion.
 ## Gebraucht von
 
 - [[opencivil.spannungsanalyse]]
+- [[opencivil.web.speicher]]

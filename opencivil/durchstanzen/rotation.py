@@ -181,6 +181,11 @@ def _m_Rd(s: Durchstanzstelle, e: Eingaben, p: Protokoll, w: Zwischenwerte, r: R
              referenz="SIA 262:2025, 4.2.1.5, Figur 12",
              name="Druckzonenhöhe im Stützstreifen")
     m_si = a_s_si * f_yd.groesse.si * (d_r.groesse.si - BLOCKANTEIL * x_si / 2.0)
+    if m_si <= 0.0:
+        raise ValueError(T("Die Biegebewehrung in {k} ist zu stark für diese Platte: Die Druckzone "
+                           "wäre x = {x} mm hoch bei d = {d} mm, und es bliebe kein "
+                           "Biegewiderstand. Die Platte dicker machen oder weniger Bewehrung "
+                           "wählen.", k=k, x=x.formatiert(), d=d_r.formatiert()))
     m = w.wert(f"m_Rd{k}", f"m_{{Rd,{k}}}", Groesse.aus_si(m_si, KNM_PRO_M), 1)
     p.formel(m, rf"@a_s \cdot @f_yd \cdot \left(@d - \frac{{{BLOCKANTEIL} \cdot @x}}{{2}}\right)",
              {"a_s": a_s, "f_yd": f_yd, "d": d_r, "x": x},

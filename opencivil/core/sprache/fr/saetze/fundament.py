@@ -539,4 +539,10 @@ SAETZE: Dict[str, str] = {
         (
             "[Moment:Sg] du poids autour du centre de [Fundamentsohle:le] : le radier et "
             "[Auflast:le] ne se trouvent chacun que d’un côté"),
+    (
+        "Das Fundament ist mit h = {h:g} m zu dünn: Überdeckung und Stäbe brauchen {tiefe:.3f} m. "
+        "Es muss dicker sein."):
+        (
+            "[Fundament:le] est trop mince avec h = {h:g} m : [Betonüberdeckung:le] et [Stab:les] "
+            "demandent {tiefe:.3f} m. L’épaisseur doit être plus grande."),
 }

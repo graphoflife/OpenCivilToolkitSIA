@@ -25,11 +25,12 @@ der Ort fertiger deutscher Text, und beide schnitten darin.
 from __future__ import annotations
 
 import difflib
+import traceback
 from contextlib import contextmanager
 from typing import Any, Iterable, Iterator, Mapping, Optional, Tuple
 
-from opencivil.core.sprache import T, ohne_punkt
-from opencivil.core.sprache.text import Verbunden
+from opencivil.core.sprache import T, meldung_von, ohne_punkt
+from opencivil.core.sprache.text import Satz, Verbunden
 
 
 class Ort(Verbunden):
@@ -111,6 +112,25 @@ class ProjektFehler(Exception):
         else:
             text = self.args[0]
         return ohne_punkt(text)
+
+
+def abbruch(fehler: BaseException) -> ProjektFehler:
+    """
+    Eine gescheiterte Rechnung als Fehler des Bauteils, das sie anhält: der
+    Rest rechnet weiter. Sagt die Ursache einen Satz -- «Der Pfahl ist nicht
+    gehalten» --, ist er der Grund; sonst ist es ein Fehler des Programms,
+    und der Grund sagt auch das, mit dem, was Python meldet.
+    """
+    if isinstance(fehler, ProjektFehler):
+        return fehler
+    while fehler.__cause__ is not None:
+        fehler = fehler.__cause__
+    grund = meldung_von(fehler)
+    if not isinstance(grund, Satz):
+        traceback.print_exception(fehler)
+        grund = T("mit diesen Eingaben bricht die Rechnung ab, ein Fehler des Programms "
+                  "({art}: {text}).", art=type(fehler).__name__, text=grund)
+    return ProjektFehler(grund, falsch=True)
 
 
 def falsch_wenn(grund: str, wo: str) -> Iterator[ProjektFehler]:

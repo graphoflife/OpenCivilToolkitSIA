@@ -536,4 +536,10 @@ SAETZE: Dict[str, str] = {
             "terreno «{name}», che inizia {tiefe:.2f} m sotto di esso. Si calcola solo con il "
             "terreno sotto [Fundamentsohle:il] (per impostazione, non verificato [Norm:nel]): se "
             "l’altro è più molle, ciò è a sfavore di sicurezza."),
+    (
+        "Der Reibungswinkel liegt mit {phi}° so nahe bei 90°, dass die Formeln keine brauchbare "
+        "Zahl mehr geben – φ'_k und γ_φ prüfen."):
+        (
+            "Con {phi}°, [Reibungswinkel:il] è così vicino a 90° che le formule non danno più un "
+            "numero utilizzabile – verificare φ'_k e γ_φ."),
 }

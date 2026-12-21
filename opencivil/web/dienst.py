@@ -52,7 +52,8 @@ from opencivil import bewehrungssuche
 from opencivil.algebra.text import Unlesbar, gekuerzt
 from opencivil.bericht.latex_dokument import als_tex
 from opencivil.bericht.markdown import als_markdown
-from opencivil.core.rechenwerk import RechenwerkFehler
+from opencivil.core.berechnung import BerechnungsFehler
+from opencivil.core.rechenwerk import Loesung, RechenwerkFehler
 from opencivil.core.sprache import T, auf, gueltig, meldung_von, ohne_punkt, satzanfang
 from opencivil.projekt import FachwerkmodellEintrag, Mappe, Projekt, ProjektFehler
 from opencivil.projekt import beispielsammlung
@@ -62,7 +63,7 @@ from opencivil.projekt.faelle import MitFaellen
 from opencivil.projekt.felder import art_von, typen_der_felder
 from opencivil.projekt.fundament import Fundamenteintrag
 from opencivil.projekt.lesen import inhalt_pruefen, widersprueche
-from opencivil.projekt.meldung import ort, ort_von
+from opencivil.projekt.meldung import abbruch, ort, ort_von
 from opencivil.projekt.staebe import MitStabnetz, MitStaeben
 from opencivil.querschnitt import profilblech, vorlagen
 from opencivil.querschnitt.widerstandsflaeche import GROESSEN
@@ -346,10 +347,13 @@ def bericht(projekt: Projekt, nur: str = "", sprache: Sprache = "de") -> Dict[st
     """
     # Sonst ohne die Sandboxen: sie sind zum Ausprobieren da (Benutzer, 2026-11-20).
     projekt = projekt.nur(nur) if nur else projekt.ohne_sandboxen()
-    aufbau = speicher.Lauf(projekt).aufbau
-    gewuenscht = aufbau.berichtsziele()
-    loesung = (aufbau.werk.loese(*gewuenscht) if gewuenscht
-               else aufbau.werk.loese_alles())
+    lauf = speicher.Lauf(projekt)
+
+    def rechnen() -> Loesung:
+        gewuenscht, werk = lauf.aufbau.berichtsziele(), lauf.aufbau.werk
+        return werk.loese(*gewuenscht) if gewuenscht else werk.loese_alles()
+
+    loesung, aufbau = lauf.ohne_gescheiterte(rechnen), lauf.aufbau
 
     untertitel = T("OpenCivilToolkitSIA – Berechnung nach den Normen des SIA")
     return {
@@ -848,6 +852,9 @@ def bearbeite(name: str, rumpf: Mapping[str, Any] | None = None,
     except (ProjektFehler, RechenwerkFehler) as exc:
         # Erwartbare Bedienfehler -- ohne Stapelspur, dafuer mit klarer Meldung.
         return _fehler(400, auf(meldung_von(exc), sprache))
+    except BerechnungsFehler as exc:
+        # Ein einzelnes Bauteil oder Ziel: sein Grund, ohne die Kennung der Rechnung.
+        return _fehler(500, auf(abbruch(exc).grund, sprache), traceback.format_exc())
     except Exception as exc:  # noqa: BLE001 -- Notnagel, damit nichts stumm bricht
         # Auch hier der Satz in der Sprache, wo die Ausnahme einen hat.
         return _fehler(500, f"{type(exc).__name__}: {auf(meldung_von(exc), sprache)}",

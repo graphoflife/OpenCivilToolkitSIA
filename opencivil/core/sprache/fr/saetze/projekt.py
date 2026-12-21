@@ -1920,4 +1920,12 @@ SAETZE: Dict[str, str] = {
     "Streifen mit klaffender Fuge": "[Fundament:Sg] filante dont le joint de la base s’ouvre",
     "Vertiefung mit schrägen Seiten": "Surépaisseur aux côtés inclinés",
     "Wand mit Moment": "[Wand:Sg] avec [Moment:sg]",
+    (
+        "mit Δz_max = {dz:g} m gäbe es {n} Teilschichten, höchstens {grenze} sind vorgesehen – "
+        "Δz_max grösser wählen oder die Schichten dünner."):
+        (
+            "avec Δz_max = {dz:g} m, il y aurait {n} sous-couches, {grenze} au plus sont prévues –"
+            " choisir un Δz_max plus grand ou des couches plus minces."),
+    "mit diesen Eingaben bricht die Rechnung ab, ein Fehler des Programms ({art}: {text}).":
+        "avec ces valeurs, tout s’interrompt, une erreur du programme ({art} : {text}).",
 }

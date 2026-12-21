@@ -125,9 +125,11 @@ class DurchstanzEintrag(ZeichnungInDerEbene, BauteilEintrag):
 
     D_max: float = bereich(32.0, heisst=T("Grösstkorn D_max"), einheit=MM, ueber=0.0)
 
-    phi_x: float = bereich(16.0, heisst=T("Stabdurchmesser ⌀_x"), einheit=MM, ueber=0.0)
+    phi_x: float = bereich(16.0, heisst=T("Stabdurchmesser ⌀_x"), einheit=MM, ueber=0.0,
+                           unter_feld="s_x")
     s_x: float = bereich(150.0, heisst=T("Stababstand s_x"), einheit=MM, ueber=0.0)
-    phi_y: float = bereich(16.0, heisst=T("Stabdurchmesser ⌀_y"), einheit=MM, ueber=0.0)
+    phi_y: float = bereich(16.0, heisst=T("Stabdurchmesser ⌀_y"), einheit=MM, ueber=0.0,
+                           unter_feld="s_y")
     s_y: float = bereich(150.0, heisst=T("Stababstand s_y"), einheit=MM, ueber=0.0)
     aussen: Richtung = Richtung.X
     """Welche Lage der Zugbewehrung aussen liegt, näher am Plattenrand."""

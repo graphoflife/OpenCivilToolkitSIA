@@ -589,18 +589,19 @@ class Projekt(Baukasten, Beschreibung):
 
     # -- Aufbau -------------------------------------------------------------
 
-    def aufbauen(self, *, schnell: bool = False, vorrat: Optional[Befundquelle] = None) -> Aufbau:
+    def aufbauen(self, **wie: Any) -> Aufbau:
         """
         Baut aus der Beschreibung ein vollstaendiges Rechenwerk.
 
         Die Arbeit steht in :func:`opencivil.projekt.aufbau.aufbauen`, neben
-        dem :class:`Aufbau`, der dabei herauskommt. Fehlt einem gebundenen
+        dem :class:`Aufbau`, der dabei herauskommt; ``wie`` sind deren
+        Angaben, etwa ``schnell``. Fehlt einem gebundenen
         Eintrag die Kennung -- wer in Python baut, legt Kombinationen ohne an
         --, bekommt er sie zuerst (:meth:`gebundene_vergeben`): die Seite hat
         sie schon, jede Tat am Projekt vergibt sie.
         """
         self.gebundene_vergeben()
-        return aufbauen(self, schnell=schnell, vorrat=vorrat)
+        return aufbauen(self, **wie)
 
     # -- Speichern ----------------------------------------------------------
 

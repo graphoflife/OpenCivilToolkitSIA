@@ -1890,4 +1890,12 @@ SAETZE: Dict[str, str] = {
     "Vertiefung mit schrägen Seiten": "Thickening with sloping sides",
     "Wand mit Moment": "[Wand:Sg] with [Moment:sg]",
     "Streifen mit klaffender Fuge": "Strip [Fundament:sg] whose base joint opens",
+    (
+        "mit Δz_max = {dz:g} m gäbe es {n} Teilschichten, höchstens {grenze} sind vorgesehen – "
+        "Δz_max grösser wählen oder die Schichten dünner."):
+        (
+            "with Δz_max = {dz:g} m there would be {n} sublayers, at most {grenze} are provided "
+            "for – choose a larger Δz_max or thinner layers."),
+    "mit diesen Eingaben bricht die Rechnung ab, ein Fehler des Programms ({art}: {text}).":
+        "it breaks off with these values, an error in the program ({art}: {text}).",
 }

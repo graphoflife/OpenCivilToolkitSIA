@@ -59,12 +59,20 @@ class Abscheren(Wahl):
     ALLGEMEIN = "allgemein", T("allgemein"), T("Allgemeines Abscheren: φ'_k und c'_k")
 
 
+#: Darüber wüchse N_q über jede Zahl: e^(π·tan φ).
+HOECHSTENS = math.radians(89.0)
+
+
 def tragfaehigkeitsfaktoren(p: Protokoll, werte: Zwischenwerte, phi: Wert) -> Tuple[Wert, Wert]:
     """
     N_q und N_c für den Reibungswinkel ``phi`` (Kap. 9.2.6), in die
     Herleitung geschrieben -- unter einem Fundament und am Fuss eines Pfahls
     dieselben Formeln (:mod:`opencivil.pfahl.aussen`). ``phi`` grösser als null.
     """
+    if phi.groesse.si > HOECHSTENS:
+        raise ValueError(T("Der Reibungswinkel liegt mit {phi}° so nahe bei 90°, dass die "
+                           "Formeln keine brauchbare Zahl mehr geben – φ'_k und γ_φ prüfen.",
+                           phi=phi.formatiert()))
     tan_phi = math.tan(phi.groesse.si)
     n_q = math.exp(math.pi * tan_phi) * math.tan(math.pi / 4 + phi.groesse.si / 2) ** 2
     N_q = werte.zahl("N_q", "N_q", n_q, T("Tragfähigkeitsfaktor der seitlichen Auflast"),

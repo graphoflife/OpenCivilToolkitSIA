@@ -7,6 +7,56 @@ Wer das Werkzeug bloss benutzen will, liest [README.md](../../README.md).
 
 ---
 
+## 2026-12-21 · Ein Bauteil, das abbricht, hält nur sich an
+
+Bisher fiel das ganze Projekt aus, wenn die Rechnung eines einzigen
+Bauteils abbrach, und es stand ein Satz aus dem Code da: «Berechnung
+'einzelfundament.i1.rechnung': TypeError: '>' not supported between
+instances of 'float' and 'complex'» – etwa bei einer Teilung von 15 mm mit
+Stäben ⌀ 16. Jetzt gilt es wie eines, dem etwas fehlt: es sagt rot seinen
+Grund, wer auf es zeigt, hört davon, und der Rest rechnet weiter
+(`Lauf.ohne_gescheiterte`, `abbruch` in `projekt/meldung.py`). Sagt die
+Ursache einen Satz («Der Pfahl ist nicht gehalten»), ist er der Grund;
+sonst heisst es ausdrücklich ein Fehler des Programms, und die Spur steht
+in der Konsole. Die Bewehrungssuche fängt nichts: dort soll ein Fehler des
+Programms nicht als Nein gelten.
+
+Gefunden hat es ein Härtetest: jede Zahl des Prüfprojekts auf null, −1, das
+Zehnfache, ein Zehntel, eine Million und ein Millionstel, eine Stichprobe
+von gut einem Fünftel der 10 500 Fälle. An der Ursache behoben, die Fälle stehen
+in `tests/test_haertetest.py`:
+
+- ⌀ ist kleiner als die Teilung (`unter_feld`, in Fundament und
+  Durchstanzen), die Überdeckung c_u und c_R eines Fundaments grösser als
+  null: darunter gäbe es keine Verankerung zu rechnen.
+- Ein Fundament ist höher, als Überdeckung und Stäbe brauchen.
+- Eine Biegebewehrung, deren Druckzone nicht in die Platte passt, meldet
+  das Durchstanzen, statt mit einem negativen Widerstand weiterzurechnen.
+- Höchstens 2000 Teilschichten in einer Setzung, höchstens 50 000 Stücke je
+  Teil eines Nachweisschnitts (feiner als 1 mm bis 50 m Länge): sonst
+  rechnete ein Tippfehler Minuten.
+- Ein Reibungswinkel bei 90° im Grundbruch; eine Last auf einer Wand,
+  deren Zeichnung nicht aufgeht.
+
+---
+
+## 2026-12-21 · Schneller nach einer geänderten Last
+
+Eine geänderte Last an der Querschnittsanalyse mit den vielen Diagrammen
+(a1 im Prüfprojekt) brauchte rund vier Sekunden, jetzt 0.7; das ganze
+Prüfprojekt kalt 13.4 statt 16.3 s. Die Ergebnisse sind Zeichen für Zeichen
+dieselben (Antwort von «rechnen» für Beispiel und Prüfprojekt verglichen).
+
+- **Die Spannung-Dehnung-Analysen lesen keine Lastfälle**, wurden aber bei
+  jeder neuen Last neu gerechnet. Ihr Abdruck lässt die sechs Listen der
+  Einwirkungen jetzt weg (`LIEST_NICHT`). Ein Test rechnet jede mit und
+  ohne diese Listen: liest eine Analyse doch einmal eine, wird er rot.
+- **Fasern ohne Spannung überspringt die Schleife**: gerissener Beton trägt
+  nichts, das sind gut 60 % der Fasern.
+- **I_T** hängt nur an der Form und wird behalten.
+
+---
+
 ## 2026-12-21 · Der Katalog: jede App bringt ihren Teil mit
 
 `katalog()` in `web/katalogdaten.py` war mit 317 Zeilen die längste Funktion

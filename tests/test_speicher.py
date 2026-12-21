@@ -18,6 +18,8 @@ from unittest import mock
 
 from opencivil.core.rechenwerk import Loesung
 from opencivil.projekt import KnickEintrag, Projekt, QuerschnittEintrag
+from opencivil.projekt.beispiele import pruefprojekt
+from opencivil.spannungsanalyse.analysen import LIEST_NICHT
 from opencivil.web import dienst, speicher
 from tests.test_decke_projekt import bilder, mit_lasten, zeichnung
 
@@ -341,6 +343,39 @@ class TestAnalysenAusDemSpeicher(unittest.TestCase):
         def aendern(d):
             d["querschnitte"][0]["spannungsfaelle"][1]["N_Ed"] = -500.0
         self.assertEqual(analysen_zaehlen(projekt_mit_analysen(), aendern), (1, 1))
+
+    def test_ein_lastfall_rechnet_keine_neu(self):
+        def aendern(d):
+            d["querschnitte"][0]["kombinationen"][0]["M_Ed"] = 55.0
+            d["querschnittsanalysen"][0]["lastfaelle"][0]["M_y_Ed"] = 120.0
+        self.assertEqual(analysen_zaehlen(projekt_mit_analysen(), aendern), (2, 0))
+
+    def test_die_lastfaelle_liest_keine(self):
+        """
+        ``LIEST_NICHT`` stimmt: an jedem Bauteil des Prüfprojekts mit Analysen
+        geben sie ohne seine Lastfälle dieselben Daten. Nur die Bilder, nicht
+        die Linien: dasselbe Paar, und jede Linie kostet Sekunden.
+        """
+        geprueft = set()
+        for voll, eintrag in ((p, e) for p in (
+                                  pruefprojekt(), Projekt.aus_dict(projekt_mit_analysen()))
+                              for e in p.querschnitte + p.querschnittsanalysen):
+            eintrag.spannungsfaelle = [f for f in eintrag.spannungsfaelle if f.art.linie is None]
+            felder = [f for f in LIEST_NICHT if getattr(eintrag, f, None)]
+            if not eintrag.spannungsfaelle or not felder:
+                continue
+            mit = voll.nur(eintrag.kennung)
+            ohne = copy.deepcopy(mit)
+            kopie = next(e for e in ohne.bauteile() if e.kennung == eintrag.kennung)
+            for feld in felder:
+                setattr(kopie, feld, getattr(type(eintrag)("x", "leer"), feld))
+            with self.subTest(bauteil=eintrag.name, felder=felder):
+                a, b = (rechnen(p.als_dict(), frisch=True).daten["spannungsanalysen"]
+                        for p in (mit, ohne))
+                self.assertTrue(a)
+                self.assertEqual(a, b)
+            geprueft.update(felder)
+        self.assertLessEqual({"lastfaelle", "kombinationen"}, geprueft)
 
     def test_ein_geaendertes_material_rechnet_alle_neu(self):
         def aendern(d):

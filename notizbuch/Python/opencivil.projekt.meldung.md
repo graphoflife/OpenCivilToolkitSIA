@@ -1,5 +1,5 @@
 ---
-erzeugt: be6e682e19ae
+erzeugt: 2cb316f8a882
 art: modul
 tags: [modul]
 ---
@@ -107,6 +107,17 @@ def grund_bei(self, wo: str) -> str
 Der Fehler, wie er an der Stelle `wo` steht, ohne Punkt am Ende:
 dort nur der Grund, unter ihr mit dem Rest des Orts – «Schicht 2:
 …» bei «Pfahl 'P'» –, anderswo die ganze Meldung.
+
+### abbruch
+
+```python
+def abbruch(fehler: BaseException) -> ProjektFehler
+```
+
+Eine gescheiterte Rechnung als Fehler des Bauteils, das sie anhält: der
+Rest rechnet weiter. Sagt die Ursache einen Satz – «Der Pfahl ist nicht
+gehalten» –, ist er der Grund; sonst ist es ein Fehler des Programms,
+und der Grund sagt auch das, mit dem, was Python meldet.
 
 ### falsch_wenn
 
@@ -296,8 +307,10 @@ def _benannt(bezeichnung: str, name: Any, kennung: Any) -> Optional[str]
 - [[opencivil.projekt.projekt]]
 - [[opencivil.projekt.qa_elemente]]
 - [[opencivil.projekt.querschnittsanalyse]]
+- [[opencivil.projekt.setzung]]
 - [[opencivil.projekt.staebe]]
 - [[opencivil.projekt.uebergang_boden]]
 - [[opencivil.web.dienst]]
 - [[opencivil.web.fachwerkdaten]]
 - [[opencivil.web.fundamentdaten]]
+- [[opencivil.web.speicher]]

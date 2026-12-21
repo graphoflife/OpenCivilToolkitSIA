@@ -160,6 +160,11 @@ class Gesetz:
 
     mittel: ClassVar[Optional[Callable[[float, float], float]]] = None
 
+    #: Ob es nur Druck traegt: gedehnt ist seine Spannung null. Die Summe ueber
+    #: die Fasern (:meth:`~opencivil.querschnitt.fasern.Faserquerschnitt.kraefte`)
+    #: fragt es dann fuer die gezogenen gar nicht erst.
+    NUR_DRUCK: ClassVar[bool] = False
+
     funktion: Funktion = field(init=False, repr=False, compare=False)
 
     @property
@@ -217,6 +222,7 @@ class Betongesetz(Gesetz):
     WORT = T("Beton, Parabel-Rechteck")
     REFERENZ = "SIA 262:2025, 4.2.1.5, Figur 12; 4.2.1.6, (27)"
     ROLLEN = ("f_c", "eps_c1d", "eps_c2d")
+    NUR_DRUCK = True
 
     f_cd: float
     """Festigkeit in N/m^2 (positiver Betrag) -- je nach Werkstoffsatz
@@ -306,6 +312,7 @@ class Spannungsblock(Gesetz):
     WORT = T("Beton, Spannungsblock {BLOCKANTEIL}·x", BLOCKANTEIL=BLOCKANTEIL)
     REFERENZ = "SIA 262:2025, 4.2.1.5, Figur 12"
     ROLLEN = ("f_c", "eps_c2d")
+    NUR_DRUCK = True
 
     f_cd: float
     """Festigkeit des Blocks in N/m^2 (positiver Betrag) -- je nach
@@ -339,7 +346,7 @@ class Spannungsblock(Gesetz):
         gut 20 kN --, und keine Ebene trifft N_Ed genau. Ueber die Faser
         gemittelt, waechst N stetig.
         """
-        unten, oben = min(eps_a, eps_b), max(eps_a, eps_b)
+        unten, oben = (eps_a, eps_b) if eps_a <= eps_b else (eps_b, eps_a)
         knick = -self.eps_knick
         if oben == unten:
             return self.funktion(unten)

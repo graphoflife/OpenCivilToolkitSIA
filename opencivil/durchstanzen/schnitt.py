@@ -70,6 +70,10 @@ from opencivil.querschnitt.geometrie import TOLERANZ
 #: Wie lang ein Teilstück des Schnitts höchstens ist, in m.
 TEILSTUECK = 1e-3
 
+#: In so viele Teilstücke zerfällt ein Stück höchstens: ab 50 m werden sie länger,
+#: sonst rechnete ein Tippfehler in einem Mass Minuten.
+HOECHSTENS_TEILE = 50_000
+
 #: Wie genau :func:`_wechsel` die Grenze zweier Dicken auf dem Schnitt sucht, in m.
 WECHSEL_GENAU = 1e-12
 
@@ -203,10 +207,11 @@ def _auf(a: Punkt, b: Punkt, t: float) -> Punkt:
 def _paare(laenge: float, grenzen: Iterable[float]) -> List[Tuple[float, float]]:
     """
     Die Teilstücke eines Stücks der Länge ``laenge``, je von--bis: höchstens
-    :data:`TEILSTUECK` lang und an jeder Grenze dazwischen geteilt, damit
-    jedes ganz auf einer Seite jeder Grenze liegt.
+    :data:`TEILSTUECK` lang, bis :data:`HOECHSTENS_TEILE` reichen, und an jeder
+    Grenze dazwischen geteilt, damit jedes ganz auf einer Seite jeder Grenze
+    liegt.
     """
-    n = max(1, math.ceil(laenge / TEILSTUECK))
+    n = max(1, min(HOECHSTENS_TEILE, math.ceil(laenge / TEILSTUECK)))
     stellen = sorted({laenge * i / n for i in range(n + 1)}
                      | {s for s in grenzen if 0.0 < s < laenge})
     return list(zip(stellen, stellen[1:]))
