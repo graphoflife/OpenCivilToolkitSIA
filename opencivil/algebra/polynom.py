@@ -633,11 +633,6 @@ def inhalt(p: Polynom, name: str) -> Polynom:
     return _inhalt(p.reihe(name)).normiert()
 
 
-def ggt_aller(polynome: Iterable[Polynom]) -> Polynom:
-    """Der ggT vieler Polynome, normiert -- null, wo alle null sind."""
-    return _inhalt(list(polynome)).normiert()
-
-
 def _ggt(a: Polynom, b: Polynom) -> Polynom:
     """
     Der ggT zweier Polynome ungleich null, bis auf einen konstanten Faktor.

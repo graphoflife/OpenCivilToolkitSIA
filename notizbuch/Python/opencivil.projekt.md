@@ -1,5 +1,5 @@
 ---
-erzeugt: 995c6ab412a0
+erzeugt: b62a09272cf1
 art: modul
 tags: [modul]
 ---
@@ -180,7 +180,6 @@ geschieht erst beim Aufbau, ueber die [[opencivil.core.einheiten#Groesse|Groesse
 - [[opencivil.bericht.markdown]]
 - [[opencivil.bericht.projektstand]]
 - [[opencivil.bericht.zusammenfassung]]
-- [[opencivil.bewehrungssuche.laengs]]
 - [[opencivil.ergebnis]]
 - [[opencivil.mcp.ausgabe]]
 - [[opencivil.mcp.sitzung]]

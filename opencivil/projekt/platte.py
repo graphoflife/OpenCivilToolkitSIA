@@ -20,9 +20,9 @@ import math
 from dataclasses import dataclass, field
 from typing import Any, Iterator, List, Optional
 
-from opencivil.bewehrungssuche.laengs import Suchmodus
 from opencivil.core.einheiten import KN, MM, MM2, Groesse
 from opencivil.core.sprache import T
+from opencivil.core.wahl import Wahl
 from opencivil.material.basis import Baustoff
 from opencivil.projekt.namen import erster_name
 from opencivil.querschnitt.geometrie import Linienart
@@ -50,6 +50,34 @@ from opencivil.projekt.materialfelder import materialfeld
 #: (:class:`~opencivil.projekt.qa_elemente.StablinieEintrag`), aber
 #: ohne verschmierte Flaeche: als Teilung oder als Stabzahl.
 MENGEN = (Linienart.TEILUNG, Linienart.ANZAHL)
+
+
+class Suchmodus(Wahl):
+    """Was gesucht wird und wogegen."""
+
+    GRUND_OHNE = "grund_ohne", T("Grundbew. ohne Kräfte")
+    """
+    Nur die Grundbewehrung, ohne Einwirkungen.
+
+    Es bleiben die Nachweise, die keine Schnittgroessen brauchen:
+    Duktilitaet, sproedes Versagen und die Rissbreitenbegrenzung unter
+    Zwaengung. Das ist die Bewehrung, die eine Platte unabhaengig von der
+    Belastung braucht.
+    """
+
+    GRUND_MIT = "grund_mit", T("Grundbew. mit Kräften")
+    """Nur die Grundbewehrung, aber gegen alle Nachweise."""
+
+    GRUND_OHNE_ZULAGE_MIT = "grund_ohne_zulage_mit", T("Grundbew. ohne Kräfte, Zulage mit Kräften")
+    """
+    Zwei Schritte: erst die Grundbewehrung ohne Kraefte, dann die Zulage
+    gegen alle Nachweise. So traegt die Grundbewehrung die Anforderungen der
+    Platte und die Zulage die der Belastung -- getrennt sichtbar.
+    """
+
+    # Ob dazu die Plattendicke gesucht wird, ist keine vierte Art zu suchen,
+    # sondern ein Schalter daneben (``automatik_dicke``). Als Modus trug es
+    # einmal zwei Bedeutungen, und zwei Eigenschaften trennten sie wieder.
 
 
 @dataclass
@@ -280,7 +308,7 @@ class QuerschnittEintrag(Querschnittsangaben):
     """Auswertungen am Querschnitt -- Bilder, keine Nachweise."""
 
     automatik_modus: Suchmodus = Suchmodus.GRUND_OHNE_ZULAGE_MIT
-    """Wonach das Bewehrungswerkzeug sucht -- siehe ``bewehrungssuche.Suchmodus``."""
+    """Wonach das Bewehrungswerkzeug sucht -- siehe :class:`Suchmodus`."""
 
     automatik_dicke: bool = False
     """

@@ -25,6 +25,7 @@ from opencivil.core.sprache import T, meldung_von, normstelle
 from opencivil.nachweis.konstruktive_regeln import (
     REFERENZ_TEILUNG, Stabreihe, groesste_teilung, kleinster_lichter_abstand, lagenabstaende,
 )
+from opencivil.projekt.meldung import ProjektFehler
 from opencivil.querschnitt.platte import Richtung
 
 
@@ -111,8 +112,6 @@ def bewerte(projekt) -> Bewertung:
     2026-12-10 wurde auch er ein Nein, und die Suche riet zu einer dickeren
     Platte.
     """
-    # Erst hier: das Paket projekt laedt beim Import die Suche.
-    from opencivil.projekt.meldung import ProjektFehler
     try:
         aufbau = projekt.aufbauen(schnell=True)
     except ProjektFehler as fehler:

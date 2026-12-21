@@ -1,5 +1,5 @@
 ---
-erzeugt: 4fb22aa690a2
+erzeugt: 8ddc998c53bb
 art: modul
 tags: [modul]
 ---
@@ -67,15 +67,6 @@ Woher ein Wert stammt – entscheidend fuer die Nachvollziehbarkeit.
 @property
 def beschriftung(self) -> str
 ```
-
-#### Quelle.ist_vorgegeben
-
-```python
-@property
-def ist_vorgegeben(self) -> bool
-```
-
-True, wenn der Wert nicht aus einer Berechnung stammt.
 
 ### grad_als_text
 

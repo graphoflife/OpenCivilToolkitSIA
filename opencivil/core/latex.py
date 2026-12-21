@@ -729,21 +729,3 @@ def tabelle(
         anfang, r"\hline", zeile(kopf), r"\hline", r"\endhead",
         *koerper, r"\hline", rf"\end{{{umgebung}}}",
     ])
-
-
-def fallunterscheidung(faelle: Sequence[tuple[str, str]], gewaehlt: int = -1) -> str:
-    """
-    Setzt eine ``cases``-Umgebung und hebt den zutreffenden Fall hervor.
-
-    Genau dafuer gedacht, dass eine Formel je nach Eingaben anders lautet: der
-    Leser sieht alle Zweige und erkennt, welcher gegriffen hat.
-
-    :param faelle: Paare aus (Ausdruck, Bedingung).
-    :param gewaehlt: Index des zutreffenden Falls, oder -1 fuer keine Hervorhebung.
-    """
-    zeilen = []
-    for i, (ausdruck, bed) in enumerate(faelle):
-        markierung = r"\quad \leftarrow" if i == gewaehlt else ""
-        zeilen.append(rf"{ausdruck} & {bed}{markierung}")
-    inhalt = " \\\\\n  ".join(zeilen)
-    return f"\\begin{{cases}}\n  {inhalt}\n\\end{{cases}}"

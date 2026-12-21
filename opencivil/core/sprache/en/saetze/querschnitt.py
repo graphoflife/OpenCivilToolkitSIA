@@ -585,4 +585,6 @@ SAETZE: Dict[str, str] = {
     "gemischt": "mixed",
     "mit|verbund": "bonded",
     "ohne|verbund": "unbonded",
+    "Auf der Linie lägen {n} Stäbe, höchstens {grenze} sind vorgesehen.":
+        "There would be {n} [Stab:pl] on the line, at most {grenze} are provided for.",
 }

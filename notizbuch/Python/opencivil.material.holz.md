@@ -1,5 +1,5 @@
 ---
-erzeugt: 0708dc975fa1
+erzeugt: 0bd35354b46e
 art: modul
 tags: [modul]
 ---
@@ -153,15 +153,6 @@ def eta_w(self) -> float
 ```
 
 Der Beiwert des Tragwiderstands – Tabelle 4.
-
-#### Feuchteklasse.eta_w_steifigkeit
-
-```python
-@property
-def eta_w_steifigkeit(self) -> float
-```
-
-Der Beiwert der Steifigkeit – Tabelle 4.
 
 ### Holzsorte
 

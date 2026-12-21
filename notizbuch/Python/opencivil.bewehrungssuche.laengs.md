@@ -1,5 +1,5 @@
 ---
-erzeugt: ec797694644a
+erzeugt: ae6ab6616015
 art: modul
 tags: [modul]
 ---
@@ -73,18 +73,6 @@ in Betracht. Findet sie mit keiner Teilung etwas, steht je Teilung der Grund
 da.
 
 ## Inhalt
-
-### Suchmodus
-
-```python
-class Suchmodus(Wahl)
-```
-
-Was gesucht wird und wogegen.
-
-- `GRUND_OHNE = ('grund_ohne', T('Grundbew. ohne Kräfte'))` – Nur die Grundbewehrung, ohne Einwirkungen. Es bleiben die Nachweise, die keine Schnittgroessen brauchen: Duktilitaet, sproedes Versagen und die Rissbreitenbegrenzung unter Zwaengung. Das ist die Bewehrung, die eine Platte unabhaengig von der Belastung braucht.
-- `GRUND_MIT = ('grund_mit', T('Grundbew. mit Kräften'))` – Nur die Grundbewehrung, aber gegen alle Nachweise.
-- `GRUND_OHNE_ZULAGE_MIT = ('grund_ohne_zulage_mit', T('Grundbew. ohne Kräfte, Zulage mit Kräfte…` – Zwei Schritte: erst die Grundbewehrung ohne Kraefte, dann die Zulage gegen alle Nachweise. So traegt die Grundbewehrung die Anforderungen der Platte und die Zulage die der Belastung – getrennt sichtbar.
 
 ### teilungen_der_suche
 
@@ -366,9 +354,8 @@ Die gefundenen Lagen in die Platte schreiben.
 - [[opencivil.bewehrungssuche.bewertung]]
 - [[opencivil.core.sprache]]
 - [[opencivil.core.sprache.normstelle]]
-- [[opencivil.core.wahl]]
 - [[opencivil.nachweis.konstruktive_regeln]]
-- [[opencivil.projekt]]
+- [[opencivil.projekt.platte]]
 - [[opencivil.querschnitt.geometrie]]
 - [[opencivil.querschnitt.platte]]
 
@@ -377,4 +364,3 @@ Die gefundenen Lagen in die Platte schreiben.
 - [[opencivil.bewehrungssuche]]
 - [[opencivil.bewehrungssuche.buegel]]
 - [[opencivil.bewehrungssuche.dicke]]
-- [[opencivil.projekt.platte]]

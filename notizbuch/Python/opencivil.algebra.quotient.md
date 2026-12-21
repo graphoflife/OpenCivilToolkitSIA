@@ -1,5 +1,5 @@
 ---
-erzeugt: 8a03269b3eaa
+erzeugt: 1507636d11f8
 art: modul
 tags: [modul]
 ---
@@ -82,13 +82,6 @@ def kehrwert(self) -> 'Quotient'
 ```python
 @property
 def variablen(self) -> FrozenSet[str]
-```
-
-#### Quotient.ist_polynom
-
-```python
-@property
-def ist_polynom(self) -> bool
 ```
 
 #### Quotient.ist_konstant

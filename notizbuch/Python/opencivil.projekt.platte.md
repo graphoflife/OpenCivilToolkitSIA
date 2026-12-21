@@ -1,5 +1,5 @@
 ---
-erzeugt: 783ab64ec42b
+erzeugt: a00b8cf9711b
 art: modul
 tags: [modul]
 ---
@@ -20,6 +20,18 @@ Bewehrungssuche und die Buegel.
 Was daraus gerechnet wird, steht in [[opencivil.projekt.aufbau]].
 
 ## Inhalt
+
+### Suchmodus
+
+```python
+class Suchmodus(Wahl)
+```
+
+Was gesucht wird und wogegen.
+
+- `GRUND_OHNE = ('grund_ohne', T('Grundbew. ohne Kräfte'))` – Nur die Grundbewehrung, ohne Einwirkungen. Es bleiben die Nachweise, die keine Schnittgroessen brauchen: Duktilitaet, sproedes Versagen und die Rissbreitenbegrenzung unter Zwaengung. Das ist die Bewehrung, die eine Platte unabhaengig von der Belastung braucht.
+- `GRUND_MIT = ('grund_mit', T('Grundbew. mit Kräften'))` – Nur die Grundbewehrung, aber gegen alle Nachweise.
+- `GRUND_OHNE_ZULAGE_MIT = ('grund_ohne_zulage_mit', T('Grundbew. ohne Kräfte, Zulage mit Kräfte…` – Zwei Schritte: erst die Grundbewehrung ohne Kraefte, dann die Zulage gegen alle Nachweise. So traegt die Grundbewehrung die Anforderungen der Platte und die Zulage die der Belastung – getrennt sichtbar.
 
 ### PostenEintrag
 
@@ -199,7 +211,7 @@ gezeichneten Querschnitt gleich angibt, steht in der Grundlage
 - `verformung: VerformungEintrag = teil(VerformungEintrag, heisst=T('Verformung'))` – Die Verformungsfaelle und das phi ihres Vergroesserungsfaktors.
 - `knickfaelle: List[KnickEintrag] = field(default_factory=list)` – Knicknachweise; leer heisst: keiner.
 - `spannungsfaelle: List[SpannungsfallEintrag] = field(default_factory=list)` – Auswertungen am Querschnitt – Bilder, keine Nachweise.
-- `automatik_modus: Suchmodus = Suchmodus.GRUND_OHNE_ZULAGE_MIT` – Wonach das Bewehrungswerkzeug sucht – siehe `bewehrungssuche.Suchmodus`.
+- `automatik_modus: Suchmodus = Suchmodus.GRUND_OHNE_ZULAGE_MIT` – Wonach das Bewehrungswerkzeug sucht – siehe [[opencivil.projekt.platte#Suchmodus|Suchmodus]].
 - `automatik_dicke: bool = False` – Ob das Werkzeug dazu die duennste Plattendicke sucht («Plattendicke optimieren»). Ein Schalter neben dem Modus und nicht ein eigener Modus: je Dicke laeuft dieselbe Suche im gewaehlten Modus.
 - `automatik_y_wie_x: bool = False` – Ob die y-Grundbewehrung jeder Seite der x-Grundbewehrung dieser Seite folgt – gleicher Durchmesser, gleiche Teilung. Ein Netz, wie es verlegt wird. Die Suche rechnet schon waehrend des Suchens damit: liegt y aussen, kostet ihr Durchmesser x die statische Hoehe.
 - `automatik_teilungen: List[float] = bereich(heisst=T('Teilung'), einheit=MM, ueber=0.0, fabrik=lambda: [1…` – Teilungen, die es versucht. Grundbewehrung und Zulage teilen sich eine. Jede ueber null – das Feld der Oberflaeche liest die Grenze von hier. Vorgabe ist die eine uebliche. Wer mehrere angibt, bekommt die mit der kleinsten Stahlflaeche – das kostet aber je Teilung einen ganzen Suchlauf, und meistens steht die Teilung ohnehin fest.
@@ -354,9 +366,9 @@ Kraft: eine neue Zeile bringt keine Einwirkung mit (Benutzer,
 
 ## Braucht
 
-- [[opencivil.bewehrungssuche.laengs]]
 - [[opencivil.core.einheiten]]
 - [[opencivil.core.sprache]]
+- [[opencivil.core.wahl]]
 - [[opencivil.material.basis]]
 - [[opencivil.projekt.eintraege]]
 - [[opencivil.projekt.fallnamen]]
@@ -370,6 +382,7 @@ Kraft: eine neue Zeile bringt keine Einwirkung mit (Benutzer,
 
 ## Gebraucht von
 
+- [[opencivil.bewehrungssuche.laengs]]
 - [[opencivil.projekt]]
 - [[opencivil.projekt.aufbau]]
 - [[opencivil.projekt.aufbau.platte]]

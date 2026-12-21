@@ -574,6 +574,10 @@ def _halb_auf(x: float) -> int:
     return int(math.floor(x + 0.5))
 
 
+#: Mehr Felder teilt eine Stablinie nicht: eine Teilung von 1e-6 mm gäbe Stäbe ohne Ende.
+HOECHSTENS_FELDER = 5000
+
+
 def stablinie(
     von: Punkt, bis: Punkt, art: Linienart, wert: float, *,
     starteisen: bool = True, endeisen: bool = True,
@@ -615,6 +619,9 @@ def stablinie(
                   "Starteisen oder Endeisen ausschalten."))
     else:
         felder = max(1, _halb_auf(laenge / wert))
+    if felder > HOECHSTENS_FELDER:
+        raise GeometrieFehler(T("Auf der Linie lägen {n} Stäbe, höchstens {grenze} sind vorgesehen.",
+                                n=felder + 1, grenze=HOECHSTENS_FELDER))
 
     erster = 0 if starteisen else 1
     letzter = felder if endeisen else felder - 1

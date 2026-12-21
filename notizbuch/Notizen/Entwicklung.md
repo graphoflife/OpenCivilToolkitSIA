@@ -7,6 +7,26 @@ Wer das Werkzeug bloss benutzen will, liest [README.md](../../README.md).
 
 ---
 
+## 2026-12-21 · Aufgeräumt nach dem Härtetest
+
+- **Der Härtetest ging weiter**, vier weitere Stellen sind behoben: ein
+  I-Stab, der um die starke Achse gehalten ist (L_K = 0), brach in der
+  Herleitung von (51) ab, obwohl die Rechnung ging; eine Decke zählt ihre
+  Streifen, bevor sie sie baut; eine Stablinie hat höchstens 5000 Felder.
+  Was noch langsam ist und so bleibt: eine Stütze von 1 km Breite mit
+  Durchstanzbewehrung.
+- **Der Importkreis Bewehrungssuche ↔ Projekt ist weg.** `Suchmodus` ist
+  eine Wahl der Platte und steht jetzt bei ihr; die Suche liest das Projekt,
+  das Projekt die Suche nicht mehr. Drei Importe mitten in Funktionen sind
+  damit oben.
+- **`geometrie()` der Querschnittsanalyse** (205 Zeilen) ist geteilt:
+  Materialien, Überdeckung und Stablinien haben je ihr Stück. 520
+  Zeichnungen, auch kaputte, sind Zeichen für Zeichen gleich.
+- **Toter Code:** zehn Funktionen und zwei Stilregeln, die niemand rief.
+  `eigenes_holz` bleibt: ein Baustein für die Skripte der App «Python».
+
+---
+
 ## 2026-12-21 · Ein Bauteil, das abbricht, hält nur sich an
 
 Bisher fiel das ganze Projekt aus, wenn die Rechnung eines einzigen

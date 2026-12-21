@@ -90,10 +90,6 @@ class FlaecheEintrag(Beschreibung):
     Gerechnet wird mit ihr nicht.
     """
 
-    @property
-    def ist_aussparung(self) -> bool:
-        return not self.material
-
 
 @dataclass
 class StabEintrag(Beschreibung):

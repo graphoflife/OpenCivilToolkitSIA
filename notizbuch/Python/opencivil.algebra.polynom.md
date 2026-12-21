@@ -1,5 +1,5 @@
 ---
-erzeugt: 3b608a1c451f
+erzeugt: 28a306aaa734
 art: modul
 tags: [modul]
 ---
@@ -335,14 +335,6 @@ def inhalt(p: Polynom, name: str) -> Polynom
 ```
 
 Der ggT der Koeffizienten von `p` in `name`, normiert – ein Polynom in den uebrigen.
-
-### ggt_aller
-
-```python
-def ggt_aller(polynome: Iterable[Polynom]) -> Polynom
-```
-
-Der ggT vieler Polynome, normiert – null, wo alle null sind.
 
 ### _ggt
 

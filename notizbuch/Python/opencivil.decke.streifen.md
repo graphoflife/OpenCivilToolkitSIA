@@ -1,5 +1,5 @@
 ---
-erzeugt: 722176aadde2
+erzeugt: f749fc5c8508
 art: modul
 tags: [modul]
 ---
@@ -361,10 +361,19 @@ Die Durchlaufträger, die `u` in `decke` wäre, mit den Lagern, die
 suchen ([[opencivil.decke.baender|baender]]). `u` gehört nicht zu
 `decke`; `stuecke` sind ihre Platten in Dreiecken.
 
+### _quer_geteilt
+
+```python
+def _quer_geteilt(r: Richtung, decke: Decke, traeger: Sequence[Streifen], bereiche: Dict[str, List[Punkt]]) -> List[Tuple[float, float, int]]
+```
+
+Quer zu `r` die Abschnitte zwischen Ecken, Trägern und Lagern, je von,
+bis und in wie viele Feldstreifen er zerfällt.
+
 ### _feldstreifen
 
 ```python
-def _feldstreifen(r: Richtung, platten: Sequence[Platte], decke: Decke, traeger: Sequence[Streifen], bereiche: Dict[str, List[Punkt]], stuecke: Dict[str, List[List[Punkt]]]) -> List[Streifen]
+def _feldstreifen(r: Richtung, abschnitte: Sequence[Tuple[float, float, int]]) -> List[Streifen]
 ```
 
 Die Feldstreifen einer Richtung, nach ihrer Lage quer geordnet und nummeriert.

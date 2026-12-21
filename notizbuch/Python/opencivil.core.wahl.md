@@ -1,5 +1,5 @@
 ---
-erzeugt: 1c0e0a27e2a0
+erzeugt: 8efc1381a811
 art: modul
 tags: [modul]
 ---
@@ -75,7 +75,6 @@ einmal.
 ## Gebraucht von
 
 - [[opencivil.analytisch.modell]]
-- [[opencivil.bewehrungssuche.laengs]]
 - [[opencivil.boeschung.erdbeben]]
 - [[opencivil.boeschung.modell]]
 - [[opencivil.boeschung.unendlich]]
@@ -109,6 +108,7 @@ einmal.
 - [[opencivil.programm.aktualisieren]]
 - [[opencivil.projekt.aus_system]]
 - [[opencivil.projekt.balkensystem]]
+- [[opencivil.projekt.platte]]
 - [[opencivil.projekt.schubfluss]]
 - [[opencivil.projekt.staebe]]
 - [[opencivil.querschnitt.bauweise]]

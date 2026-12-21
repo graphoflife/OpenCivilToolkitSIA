@@ -73,11 +73,6 @@ class Quelle(str, Enum):
             Quelle.UEBERSCHRIEBEN: T("vom Benutzer überschrieben"),
         }[self]
 
-    @property
-    def ist_vorgegeben(self) -> bool:
-        """True, wenn der Wert nicht aus einer Berechnung stammt."""
-        return self in (Quelle.EINGABE, Quelle.VORGABE, Quelle.UEBERSCHRIEBEN)
-
 
 def grad_als_text(grad: float, erfuellt: bool, *, latex: bool = False) -> str:
     """

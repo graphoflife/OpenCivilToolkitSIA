@@ -1,5 +1,5 @@
 ---
-erzeugt: 7469e92d8e22
+erzeugt: 8c42af74a2f9
 art: modul
 tags: [modul]
 ---
@@ -161,6 +161,15 @@ def _omega(self, achse: str) -> Wert
 ```python
 def gleichung_50(self) -> None
 ```
+
+#### _Herleitung._zweite_ordnung
+
+```python
+def _zweite_ordnung(self, achse: str) -> Tuple[str, Dict[str, Wert]]
+```
+
+Der Faktor 1 − N/N_cr um `achse` mit seiner Eingabe – leer, wo der
+Stab dort gehalten ist: N_cr geht gegen unendlich, der Faktor ist 1.
 
 #### _Herleitung.gleichung_51
 

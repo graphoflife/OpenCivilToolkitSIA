@@ -1,5 +1,5 @@
 ---
-erzeugt: fd93272d347d
+erzeugt: 8ae0bae54562
 art: modul
 tags: [modul]
 ---
@@ -557,6 +557,7 @@ Ueberdeckung, oder wenn die Linie dabei keine Laenge behielte.
 - `TOLERANZ = 1e-06` – Wie nahe zwei Lagen beieinander liegen duerfen, um als gleich zu gelten, in der Einheit der Punkte: im Querschnitt ein Millionstel Millimeter, beim Durchstanzen, das in Metern rechnet, ein Mikrometer. Beides liegt weit unter allem, was jemand zeichnet, und weit ueber dem Rauschen gerechneter Kreispunkte.
 - `NULL = Flaechenwerte(A=0.0, y_S=0.0, z_S=0.0, I_y=0.0, I_z=0.0, I_yz=0.0)` – Ein Querschnitt ohne Flaeche – der Anfang jeder Summe.
 - `WANDPROBE = 5.0` – Abstand der Proben entlang einer Wandlinie, in der Einheit der Punkte.
+- `HOECHSTENS_FELDER = 5000` – Mehr Felder teilt eine Stablinie nicht: eine Teilung von 1e-6 mm gäbe Stäbe ohne Ende.
 - `TEILUNG_VERSCHMIERT = 150.0` – Mit welcher Teilung eine verschmierte Stablinie als Staebe gilt, wo sie einen Durchmesser braucht: fuer die Grenze der Stahlspannung je Stab ([[opencivil.nachweis.stabgrenzen]], Annahme des Benutzers, 2026-10-15) und fuer die Ueberdeckung (Benutzer, 2026-10-23). In mm.
 - `VERSCHMIERT = ('flaeche', 'staebe')` – Wie die Flaeche einer verschmierten Stablinie angegeben ist: die Flaeche selbst – oder Staebe mit Durchmesser und Teilung ueber eine Laenge, verschmiert (Benutzer, 2026-10-24).
 

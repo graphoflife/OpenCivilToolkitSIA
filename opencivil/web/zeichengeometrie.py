@@ -93,39 +93,15 @@ def geometrie(eintrag, projekt) -> dict:
     2026-12-11 hiessen drei davon anders, und die Seite zaehlte sie von Hand
     auf.
     """
-    stoffe = {m.kennung: (m.art, m.anzeigename) for m in projekt.materialien}
     elemente = eintrag.elemente()
     flaechen = elemente.flaechen
-    vorab: List[dict] = [{**m, "fehler": True} for m in elemente.fehler]
-    passend: List[Tuple[str, str]] = []
-
-    def stoff_pruefen(e: dict, kennung: str, arten: Sequence[str]) -> None:
-        gefunden = stoffe.get(kennung)
-        grund = materialgrund(kennung, gefunden, arten)
-        if grund:
-            vorab.append({"text": T("{wo}: {grund}.", wo=e["name"], grund=grund.text), "elemente": [e["kennung"]],
-                          "fehler": grund.falsch})
-        else:
-            passend.append(gefunden)
-
-    # Der Beton einer Blechverbunddecke ist eine Flaeche wie jede, ihr Blech
-    # meldet sich unter seinem eigenen Namen: «Blechverbunddecke 1, Blech».
-    for f in flaechen:
-        if not f["aussparung"]:
-            stoff_pruefen(f, f["material"], f["stoffe"])
-    for d in elemente.blechdecken:
-        stoff_pruefen({**d, "name": d["namen"]["blech"]}, d["blech"],
-                      stoffe_des_felds(BlechdeckeEintrag, "blech"))
-    for klasse, liste in ((StabEintrag, elemente.staebe), (StablinieEintrag, elemente.linien),
-                          (SchubwandEintrag, elemente.waende),
-                          (SpanngliedEintrag, elemente.spannglieder)):
-        for e in liste:
-            stoff_pruefen(e, e["stahl"], stoffe_des_felds(klasse, "stahl"))
+    stoffe = _stoffe_geprueft(elemente, projekt)
+    vorab = [{**m, "fehler": True} for m in elemente.fehler] + stoffe.meldungen
     # Ohne Bauweise -- ohne Material oder aus einer Mischung -- hat der
     # Querschnitt weder Nachweise noch Analysen, und die Seite sagt warum.
     # Bis 2026-12-10 zeigte sie dann still die des Stahlbetons.
     try:
-        art = bauweise(passend)
+        art = bauweise(stoffe.passend)
         ohne_bauweise = "" if art is not None else OHNE_MATERIAL
     except Mischung as mischung:
         art = None
@@ -137,71 +113,14 @@ def geometrie(eintrag, projekt) -> dict:
     gross = {g["kennung"]: (glieder.gebaut[g["kennung"]].durchmesser
                             if g["kennung"] in glieder.gebaut else g["durchmesser"])
              for g in elemente.spannglieder}
-    # Bewehrung liegt nur im Beton -- nicht in Holz, nicht in Baustahl, nicht
-    # in einer Aussparung. Ein Material, das fehlt oder nicht passt, meldet
-    # sich selbst; bis es ersetzt ist, gilt seine Flaeche als Beton, wenn sie
-    # Beton sein darf -- sonst kaeme zu seiner Meldung eine an jedem Stab in
-    # ihr. Ein Profil ist nie Beton.
-    def im_beton(f: Mapping) -> bool:
-        if f["aussparung"] or BEWEHRT.value not in f["stoffe"]:
-            return False
-        return stoffe.get(f["material"], ("",))[0] not in set(f["stoffe"]) - {BEWEHRT.value}
-
-    beton = [im_beton(f) for f in flaechen]
     z = Zeichnung(
         polygone=[{**f, "traegt": not f["aussparung"], "beton": b}
-                  for f, b in zip(flaechen, beton)],
+                  for f, b in zip(flaechen, stoffe.beton)],
         staebe=elemente.staebe, linien=elemente.linien, waende=elemente.waende,
         spannglieder=[{**g, "durchmesser": gross[g["kennung"]]} for g in elemente.spannglieder])
-    # Die Ueberdeckung, eine Hilfe beim Zeichnen: je Polygon das gerueckte,
-    # je Stab, Stablinie und Spannglied, wo sie in ihr laegen -- fuer den
-    # Knopf «Überdeckung beachten». Ohne Ueberdeckung jeweils nichts. Fuer die
-    # Bewehrung ist jede Flaeche ohne Beton wie eine Aussparung: von ihrem
-    # Rand haelt sie Abstand, etwa im Verbund vom Stahlprofil.
-    punkte = [f["punkte"] for f in flaechen]
-    c = [f["ueberdeckung"] for f in flaechen]
+    ueberdeckung = _Ueberdeckung([f["punkte"] for f in flaechen], stoffe.beton,
+                                 [f["ueberdeckung"] for f in flaechen])
     tiefe = _tiefen(z.eltern, [f["kennung"] for f in flaechen])
-
-    def als_punkt(p):
-        return None if p is None else list(p)
-
-    def als_liste(punkte):
-        return None if punkte is None else [list(p) for p in punkte]
-
-    def punkt_ueberdeckt(lage, durchmesser):
-        return als_punkt(stab_in_ueberdeckung(lage, durchmesser / 2.0, punkte, beton, c))
-
-    def linie_ueberdeckt(l):
-        # Verschmiert mit der Flaeche von Hand: Staebe mit 150 mm Teilung;
-        # aus ⌀ und Teilung: dieser ⌀ (Benutzer, 2026-10-24).
-        if l["art"] == Linienart.FLAECHE and l["verschmiert"] != "staebe":
-            def radius(laenge):
-                return aequivalenter_durchmesser(l["flaeche"], laenge) / 2.0
-        else:
-            def radius(_laenge):
-                return l["durchmesser"] / 2.0
-        return als_liste(linie_in_ueberdeckung(l["von"], l["bis"], radius, punkte, beton, c))
-
-    linien = []
-    for l, linie in zip(elemente.linien, z.linien):
-        kopf = {"element": l["name"], "kennung": l["kennung"]}
-        if linie is None:
-            linien.append({**kopf, "punkte": [], "teilung": None,
-                           "felder": 0, "flaeche": 0.0, "je_meter": 0.0, "laenge": 0.0,
-                           "ueberdeckt": None})
-            continue
-        flaeche = linienflaeche(l, linie.laenge, len(linie.punkte))
-        linien.append({
-            **kopf,
-            "punkte": [list(p) for p in linie.punkte],
-            "teilung": linie.teilung,
-            "gewaehlt": l["teilung"] if l["art"] == "teilung" else None,
-            "felder": linie.felder,
-            "flaeche": flaeche,
-            "je_meter": flaeche / linie.laenge * 1000.0,
-            "laenge": linie.laenge,
-            "ueberdeckt": linie_ueberdeckt(l),
-        })
     b = z.brutto
     schnitte, ohne_schnitt = _schnitte(elemente.schnitte, z)
     return {
@@ -212,8 +131,7 @@ def geometrie(eintrag, projekt) -> dict:
         "flaechen": [
             {"element": f["name"], "kennung": f["kennung"], "tiefe": tiefe.get(f["kennung"], 0),
              "aussparung": not z.traegt[i],
-             "ueberdeckung": (als_liste(ueberdeckungspolygon(f["punkte"], c[i], beton[i]))
-                              if c[i] > 0.0 else None)}
+             "ueberdeckung": ueberdeckung.polygon(i)}
             for i, f in enumerate(elemente.polygone)],
         "profile": [_profil(p, tiefe.get(p["kennung"], 0)) for p in elemente.profile],
         "blechdecken": [_blechdecke(d, tiefe.get(d["kennung"], 0)) for d in elemente.blechdecken],
@@ -221,9 +139,10 @@ def geometrie(eintrag, projekt) -> dict:
             "A": b.A, "y_S": b.y_S, "z_S": b.z_S, "I_y": b.I_y, "I_z": b.I_z,
             "I_yz": b.I_yz},
         "staebe": [{"element": s["name"], "kennung": s["kennung"], "im_beton": gut,
-                    "ueberdeckt": punkt_ueberdeckt(s["lage"], s["durchmesser"])}
+                    "ueberdeckt": ueberdeckung.punkt(s["lage"], s["durchmesser"])}
                    for s, gut in zip(elemente.staebe, z.staebe)],
-        "stablinien": linien,
+        "stablinien": [_stablinie(l, linie, ueberdeckung)
+                       for l, linie in zip(elemente.linien, z.linien)],
         "schubwaende": [
             {"element": w["name"], "kennung": w["kennung"], "gut": gut,
              "laenge": math.dist(w["von"], w["bis"]),
@@ -236,7 +155,7 @@ def geometrie(eintrag, projekt) -> dict:
         "spannglieder": [
             {"element": g["name"], "kennung": g["kennung"], "im_beton": gut,
              "durchmesser": gross[g["kennung"]],
-             "ueberdeckt": punkt_ueberdeckt(g["lage"], gross[g["kennung"]]),
+             "ueberdeckt": ueberdeckung.punkt(g["lage"], gross[g["kennung"]]),
              "werte": glieder.werte.get(g["kennung"])}
             for g, gut in zip(elemente.spannglieder, z.spannglieder)],
         "zellen": [{"punkte": [list(p) for p in ecken], "flaeche": flaeche}
@@ -250,11 +169,112 @@ def geometrie(eintrag, projekt) -> dict:
         # Oberflaeche sie ein zweites Mal.
         "materialien": eintrag.materialien(),
         "bauweise": art.value if art is not None else "",
-        "ohne_nachweise": ohne_bauweise or _als_satz(ohne_nachweise(art, passend)),
+        "ohne_nachweise": ohne_bauweise or _als_satz(ohne_nachweise(art, stoffe.passend)),
         "ohne_analysen": ohne_bauweise or ohne_analysen(art),
         **_knickkurven(eintrag, flaechen, b),
         "laengsschub_fehlt": eintrag.laengsschub.fehlt_kurz if elemente.blechdecken else "",
     }
+
+
+class _Stoffe(NamedTuple):
+    """Die Materialien einer Zeichnung, geprueft (:func:`_stoffe_geprueft`)."""
+
+    meldungen: List[dict]
+    passend: List[Tuple[str, str]]
+    """Je Element, dessen Material passt, dessen Art und Name."""
+
+    beton: List[bool]
+    """Je Flaeche, ob Bewehrung in ihr liegen kann."""
+
+
+def _stoffe_geprueft(elemente, projekt) -> _Stoffe:
+    """
+    Je Element, ob sein Material passt (:func:`materialgrund`), und je
+    Flaeche, ob sie Beton ist: Bewehrung liegt nur im Beton -- nicht in Holz,
+    nicht in Baustahl, nicht in einer Aussparung. Ein Material, das fehlt
+    oder nicht passt, meldet sich selbst; bis es ersetzt ist, gilt seine
+    Flaeche als Beton, wenn sie Beton sein darf -- sonst kaeme zu seiner
+    Meldung eine an jedem Stab in ihr. Ein Profil ist nie Beton.
+    """
+    stoffe = {m.kennung: (m.art, m.anzeigename) for m in projekt.materialien}
+    # Der Beton einer Blechverbunddecke ist eine Flaeche wie jede, ihr Blech
+    # meldet sich unter seinem eigenen Namen: «Blechverbunddecke 1, Blech».
+    verlangt = [(f, f["name"], f["material"], f["stoffe"])
+                for f in elemente.flaechen if not f["aussparung"]]
+    verlangt += [(d, d["namen"]["blech"], d["blech"], stoffe_des_felds(BlechdeckeEintrag, "blech"))
+                 for d in elemente.blechdecken]
+    for klasse, liste in ((StabEintrag, elemente.staebe), (StablinieEintrag, elemente.linien),
+                          (SchubwandEintrag, elemente.waende),
+                          (SpanngliedEintrag, elemente.spannglieder)):
+        verlangt += [(e, e["name"], e["stahl"], stoffe_des_felds(klasse, "stahl")) for e in liste]
+
+    meldungen: List[dict] = []
+    passend: List[Tuple[str, str]] = []
+    for e, name, kennung, arten in verlangt:
+        gefunden = stoffe.get(kennung)
+        grund = materialgrund(kennung, gefunden, arten)
+        if grund:
+            meldungen.append({"text": T("{wo}: {grund}.", wo=name, grund=grund.text),
+                              "elemente": [e["kennung"]], "fehler": grund.falsch})
+        else:
+            passend.append(gefunden)
+
+    def im_beton(f: Mapping) -> bool:
+        if f["aussparung"] or BEWEHRT.value not in f["stoffe"]:
+            return False
+        return stoffe.get(f["material"], ("",))[0] not in set(f["stoffe"]) - {BEWEHRT.value}
+
+    return _Stoffe(meldungen, passend, [im_beton(f) for f in elemente.flaechen])
+
+
+class _Ueberdeckung(NamedTuple):
+    """
+    Die Ueberdeckung, eine Hilfe beim Zeichnen: je Polygon das gerueckte, je
+    Stab, Stablinie und Spannglied, wo sie in ihr laegen -- fuer den Knopf
+    «Überdeckung beachten». Ohne Ueberdeckung jeweils nichts. Fuer die
+    Bewehrung ist jede Flaeche ohne Beton wie eine Aussparung: von ihrem Rand
+    haelt sie Abstand, etwa im Verbund vom Stahlprofil.
+    """
+
+    punkte: List[Any]
+    beton: List[bool]
+    c: List[float]
+
+    def polygon(self, i: int) -> Optional[List[list]]:
+        if self.c[i] <= 0.0:
+            return None
+        return _als_liste(ueberdeckungspolygon(self.punkte[i], self.c[i], self.beton[i]))
+
+    def punkt(self, lage: Sequence[float], durchmesser: float) -> Optional[list]:
+        p = stab_in_ueberdeckung(lage, durchmesser / 2.0, *self)
+        return None if p is None else list(p)
+
+    def linie(self, l: Mapping) -> Optional[List[list]]:
+        """Verschmiert mit der Flaeche von Hand: Staebe mit 150 mm Teilung;
+        aus ⌀ und Teilung: dieser ⌀ (Benutzer, 2026-10-24)."""
+        def radius(laenge: float) -> float:
+            if l["art"] == Linienart.FLAECHE and l["verschmiert"] != "staebe":
+                return aequivalenter_durchmesser(l["flaeche"], laenge) / 2.0
+            return l["durchmesser"] / 2.0
+        return _als_liste(linie_in_ueberdeckung(l["von"], l["bis"], radius, *self))
+
+
+def _als_liste(punkte: Optional[Sequence[Sequence[float]]]) -> Optional[List[list]]:
+    return None if punkte is None else [list(p) for p in punkte]
+
+
+def _stablinie(l: Mapping, linie, ueberdeckung: _Ueberdeckung) -> dict:
+    """Eine Stablinie mit ihren Staeben -- ohne sie, wo sie nicht aufgeht (``linie`` ist ``None``)."""
+    kopf = {"element": l["name"], "kennung": l["kennung"]}
+    if linie is None:
+        return {**kopf, "punkte": [], "teilung": None, "felder": 0, "flaeche": 0.0,
+                "je_meter": 0.0, "laenge": 0.0, "ueberdeckt": None}
+    flaeche = linienflaeche(l, linie.laenge, len(linie.punkte))
+    return {**kopf, "punkte": _als_liste(linie.punkte), "teilung": linie.teilung,
+            "gewaehlt": l["teilung"] if l["art"] == "teilung" else None,
+            "felder": linie.felder, "flaeche": flaeche,
+            "je_meter": flaeche / linie.laenge * 1000.0, "laenge": linie.laenge,
+            "ueberdeckt": ueberdeckung.linie(l)}
 
 
 def _schnitte(schnitte: Sequence[Mapping],

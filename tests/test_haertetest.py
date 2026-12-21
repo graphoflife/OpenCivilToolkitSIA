@@ -34,9 +34,12 @@ FAELLE = (
     ("durchstanzstellen", "d4", ("s_x",), 1e-6),
     ("durchstanzstellen", "d5", ("phi_x",), 140.0),
     ("durchstanzstellen", "d5", ("h",), 1e6),
+    ("querschnittsanalysen", "a4", ("stabilitaetsfaelle", 0, "L_K_y"), 0.0),
+    ("querschnittsanalysen", "a6", ("stablinien", 0, "teilung"), 1e-6),
     ("mauerwerke", "m4", ("knoten", 0, "x"), 1e6),
     ("pfaehle", "t4", ("t_red",), 1e-6),
     ("setzungen", "w2", ("dz",), 1e-6),
+    ("decken", "e1", ("streifenbreite",), 1e-6),
     ("decken", "e2", ("platten", 0, "h"), 1e-6),
 )
 

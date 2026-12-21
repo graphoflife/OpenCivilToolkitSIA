@@ -390,16 +390,16 @@ def zerlegen(decke: Decke) -> Zerlegung:
                 richtungen.append(r)
     bereiche = {s.name: stuetzenbereich(s, decke.traeger) for s in decke.stuetzen}
     traeger = [_traeger(u) for u in decke.traeger]
-    feld: List[Streifen] = []
-    for r in richtungen:
-        platten = [p for p in decke.platten if any(r.parallel(q) for q in richtungen_der_platte(p))]
-        feld.extend(_feldstreifen(r, platten, decke, traeger, bereiche, stuecke))
-    if len(feld) > STREIFEN_HOECHSTENS:
+    abschnitte = [(r, _quer_geteilt(r, decke, traeger, bereiche)) for r in richtungen]
+    # Gezählt, bevor einer entsteht: mit einer Breite von 1e-6 m baute er sie sonst ohne Ende.
+    anzahl_feld = sum(anzahl for _, teile in abschnitte for _, _, anzahl in teile)
+    if anzahl_feld > STREIFEN_HOECHSTENS:
         meldungen.append(Meldung(T("Das gäbe {len_feld} Streifen – mehr als "
                                    "{STREIFEN_HOECHSTENS}. Bitte die Streifenbreite grösser "
                                    "wählen.",
-                                   len_feld=len(feld), STREIFEN_HOECHSTENS=STREIFEN_HOECHSTENS)))
+                                   len_feld=anzahl_feld, STREIFEN_HOECHSTENS=STREIFEN_HOECHSTENS)))
         return Zerlegung(richtungen, [], gruppen, bereiche, {}, meldungen)
+    feld = [s for r, teile in abschnitte for s in _feldstreifen(r, teile)]
     namen = {s.name for s in feld}
     for u in traeger:
         if u.name in namen:
@@ -444,9 +444,13 @@ def _traeger(u: Traeger) -> Streifen:
                     tuple(geo.rechteck(u.a, u.b, u.breite)))
 
 
-def _feldstreifen(r: Richtung, platten: Sequence[Platte], decke: Decke, traeger: Sequence[Streifen],
-                  bereiche: Dict[str, List[Punkt]], stuecke: Dict[str, List[List[Punkt]]]) -> List[Streifen]:
-    """Die Feldstreifen einer Richtung, nach ihrer Lage quer geordnet und nummeriert."""
+def _quer_geteilt(r: Richtung, decke: Decke, traeger: Sequence[Streifen],
+                  bereiche: Dict[str, List[Punkt]]) -> List[Tuple[float, float, int]]:
+    """
+    Quer zu ``r`` die Abschnitte zwischen Ecken, Trägern und Lagern, je von,
+    bis und in wie viele Feldstreifen er zerfällt.
+    """
+    platten = [p for p in decke.platten if any(r.parallel(q) for q in richtungen_der_platte(p))]
     unten, oben = math.inf, -math.inf
     teilung: List[float] = []
     for p in platten:
@@ -467,10 +471,15 @@ def _feldstreifen(r: Richtung, platten: Sequence[Platte], decke: Decke, traeger:
         if tau - stellen[-1] > TEILUNG and oben - tau > TEILUNG:
             stellen.append(tau)
     stellen.append(oben)
-    baender: List[Tuple[float, float]] = []
-    for a, b in zip(stellen, stellen[1:]):
-        anzahl = max(1, math.ceil((b - a) / decke.streifenbreite - 1e-9))
-        baender.extend((a + (b - a) * i / anzahl, a + (b - a) * (i + 1) / anzahl) for i in range(anzahl))
+    return [(a, b, max(1, math.ceil((b - a) / decke.streifenbreite - 1e-9)))
+            for a, b in zip(stellen, stellen[1:])]
+
+
+def _feldstreifen(r: Richtung,
+                  abschnitte: Sequence[Tuple[float, float, int]]) -> List[Streifen]:
+    """Die Feldstreifen einer Richtung, nach ihrer Lage quer geordnet und nummeriert."""
+    baender = [(a + (b - a) * i / anzahl, a + (b - a) * (i + 1) / anzahl)
+               for a, b, anzahl in abschnitte for i in range(anzahl)]
     # Nummeriert von links nach rechts, x-Streifen von unten nach oben.
     if r.t[0] < 0.0:
         baender.reverse()

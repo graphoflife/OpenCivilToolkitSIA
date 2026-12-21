@@ -1,5 +1,5 @@
 ---
-erzeugt: d5cffd49b402
+erzeugt: caacde270dbc
 art: modul
 tags: [modul]
 ---
@@ -150,14 +150,6 @@ def groessen(self) -> Dict[str, Groesse]
 
 Alle Eingaben als `name -> Groesse`, passend fuer `funktion(**...)`.
 
-#### Eingaben.teilmenge
-
-```python
-def teilmenge(self, *namen: str) -> 'Eingaben'
-```
-
-Auswahl einzelner Eingaben – praktisch fuer LaTeX-Vorlagen.
-
 ### Ausfuehrung
 
 ```python
@@ -213,29 +205,6 @@ def thema(self) -> str
 ```python
 @property
 def ausgabe_ids(self) -> Tuple[str, ...]
-```
-
-#### Berechnung.pflicht_eingaben
-
-```python
-@property
-def pflicht_eingaben(self) -> Tuple[str, ...]
-```
-
-Wert-IDs, ohne die nicht gerechnet werden kann.
-
-#### Berechnung.optionale_eingaben
-
-```python
-@property
-def optionale_eingaben(self) -> Tuple[str, ...]
-```
-
-#### Berechnung.alle_eingaben
-
-```python
-@property
-def alle_eingaben(self) -> Tuple[str, ...]
 ```
 
 #### Berechnung.ausgabe_def

@@ -181,10 +181,6 @@ class Quotient:
         return self.zaehler.variablen | self.nenner.variablen
 
     @property
-    def ist_polynom(self) -> bool:
-        return self.nenner == EINS
-
-    @property
     def ist_konstant(self) -> bool:
         return self.nenner == EINS and self.zaehler.ist_konstant
 

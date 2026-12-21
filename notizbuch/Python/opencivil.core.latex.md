@@ -1,5 +1,5 @@
 ---
-erzeugt: 1ae24a749cc2
+erzeugt: 30d7805e84c4
 art: modul
 tags: [modul]
 ---
@@ -461,20 +461,6 @@ Mit `lang` fuer den Bericht: die Tabelle darf ueber Seiten laufen und
 wiederholt dort ihren Kopf (`longtable`). Hat sie eine `L`-Spalte,
 nimmt sie die Zeilenbreite ein, und nur diese Spalten brechen um
 (`xltabular`).
-
-### fallunterscheidung
-
-```python
-def fallunterscheidung(faelle: Sequence[tuple[str, str]], gewaehlt: int=-1) -> str
-```
-
-Setzt eine `cases`-Umgebung und hebt den zutreffenden Fall hervor.
-
-Genau dafuer gedacht, dass eine Formel je nach Eingaben anders lautet: der
-Leser sieht alle Zweige und erkennt, welcher gegriffen hat.
-
-:param faelle: Paare aus (Ausdruck, Bedingung).
-:param gewaehlt: Index des zutreffenden Falls, oder -1 fuer keine Hervorhebung.
 
 
 ## Konstanten

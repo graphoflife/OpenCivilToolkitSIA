@@ -23,6 +23,7 @@ from opencivil.material.betonstahl import BUEGELDURCHMESSER
 from opencivil.nachweis.konstruktive_regeln import (
     REFERENZ_BUEGEL, buegelgehalt, kleinster_buegelgehalt,
 )
+from opencivil.projekt.aufbau.kern import kennwert
 from opencivil.querschnitt.geometrie import Linienart
 
 
@@ -129,10 +130,6 @@ def _kleinster_gehalt(arbeit, kennung: str) -> Optional[float]:
     rechnet: dann rechnet auch der Nachweis nicht, und die Suche scheitert
     ohnehin an der Bewertung.
     """
-    # Hier und nicht oben: der Aufbau kennt die Platte, und die Platte kennt
-    # die Suche -- ihren Suchmodus.
-    from opencivil.projekt.aufbau.kern import kennwert
-
     aufbau = arbeit.aufbauen(schnell=True)
     eintrag = arbeit.querschnitt(kennung)
     beton, stahl = aufbau.baustoffe.get(eintrag.beton), aufbau.baustoffe.get(eintrag.stahl)

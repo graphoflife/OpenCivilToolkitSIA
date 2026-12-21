@@ -1,5 +1,5 @@
 ---
-erzeugt: 54056e1b7738
+erzeugt: bbb4eb4beb63
 art: modul
 tags: [modul]
 ---
@@ -76,6 +76,76 @@ Analyse – `flaechen`, `stablinien`, `schubwaende` wie `staebe`
 –, je mit `kennung` und `element`, dem Namen im Bericht. Bis
 2026-12-11 hiessen drei davon anders, und die Seite zaehlte sie von Hand
 auf.
+
+### _Stoffe
+
+```python
+class _Stoffe(NamedTuple)
+```
+
+Die Materialien einer Zeichnung, geprueft ([[opencivil.web.zeichengeometrie#_stoffe_geprueft|_stoffe_geprueft]]).
+
+- `meldungen: List[dict]`
+- `passend: List[Tuple[str, str]]` – Je Element, dessen Material passt, dessen Art und Name.
+- `beton: List[bool]` – Je Flaeche, ob Bewehrung in ihr liegen kann.
+
+### _stoffe_geprueft
+
+```python
+def _stoffe_geprueft(elemente, projekt) -> _Stoffe
+```
+
+Je Element, ob sein Material passt ([[opencivil.projekt.aufbau.kern#materialgrund|materialgrund]]), und je
+Flaeche, ob sie Beton ist: Bewehrung liegt nur im Beton – nicht in Holz,
+nicht in Baustahl, nicht in einer Aussparung. Ein Material, das fehlt
+oder nicht passt, meldet sich selbst; bis es ersetzt ist, gilt seine
+Flaeche als Beton, wenn sie Beton sein darf – sonst kaeme zu seiner
+Meldung eine an jedem Stab in ihr. Ein Profil ist nie Beton.
+
+### _Ueberdeckung
+
+```python
+class _Ueberdeckung(NamedTuple)
+```
+
+Die Ueberdeckung, eine Hilfe beim Zeichnen: je Polygon das gerueckte, je
+Stab, Stablinie und Spannglied, wo sie in ihr laegen – fuer den Knopf
+«Überdeckung beachten». Ohne Ueberdeckung jeweils nichts. Fuer die
+Bewehrung ist jede Flaeche ohne Beton wie eine Aussparung: von ihrem Rand
+haelt sie Abstand, etwa im Verbund vom Stahlprofil.
+
+- `punkte: List[Any]`
+- `beton: List[bool]`
+- `c: List[float]`
+
+#### _Ueberdeckung.polygon
+
+```python
+def polygon(self, i: int) -> Optional[List[list]]
+```
+
+#### _Ueberdeckung.punkt
+
+```python
+def punkt(self, lage: Sequence[float], durchmesser: float) -> Optional[list]
+```
+
+#### _Ueberdeckung.linie
+
+```python
+def linie(self, l: Mapping) -> Optional[List[list]]
+```
+
+Verschmiert mit der Flaeche von Hand: Staebe mit 150 mm Teilung;
+aus ⌀ und Teilung: dieser ⌀ (Benutzer, 2026-10-24).
+
+### _stablinie
+
+```python
+def _stablinie(l: Mapping, linie, ueberdeckung: _Ueberdeckung) -> dict
+```
+
+Eine Stablinie mit ihren Staeben – ohne sie, wo sie nicht aufgeht (`linie` ist `None`).
 
 ### _schnitte
 

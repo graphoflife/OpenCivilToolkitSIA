@@ -1,5 +1,5 @@
 ---
-erzeugt: 1a6cc1d14398
+erzeugt: 77eda84df712
 art: modul
 tags: [modul]
 ---
@@ -61,13 +61,6 @@ Ein Polygon des Querschnitts. Ohne Material ist es eine Aussparung.
 - `knoten: List[str] = field(default_factory=list)` – Die Ecken als Knoten, der Reihe nach; die erste wird am Ende nicht wiederholt.
 - `material: str = materialfeld('beton', 'baustahl', 'holz')` – Kennung des Materials – Beton, Baustahl oder Holz; leer heisst Aussparung. Woraus die Flaechen sind, bestimmt die Bauweise der Analyse ([[opencivil.querschnitt.bauweise|bauweise]]).
 - `ueberdeckung: float = bereich(0.0, heisst=T('Überdeckung c'), einheit=MM, ab=0.0)` – Die Ueberdeckung der Bewehrung in mm, eine Hilfe beim Zeichnen: ueber null zeigt das Zeichenfenster das Polygon so weit nach innen gerueckt – bei einer Aussparung nach aussen – und «Überdeckung beachten» schiebt Bewehrung hinein ([[opencivil.querschnitt.geometrie#stab_in_ueberdeckung|stab_in_ueberdeckung]]). Gerechnet wird mit ihr nicht.
-
-#### FlaecheEintrag.ist_aussparung
-
-```python
-@property
-def ist_aussparung(self) -> bool
-```
 
 ### StabEintrag
 

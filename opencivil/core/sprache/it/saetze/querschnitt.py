@@ -583,4 +583,6 @@ SAETZE: Dict[str, str] = {
     "gemischt": "misto",
     "mit|verbund": "aderente",
     "ohne|verbund": "non aderente",
+    "Auf der Linie lägen {n} Stäbe, höchstens {grenze} sind vorgesehen.":
+        "Sulla linea ci sarebbero {n} [Stab:pl], al massimo ne sono previste {grenze}.",
 }

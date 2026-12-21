@@ -160,10 +160,6 @@ class Eingaben(Mapping[str, Wert]):
         """Alle Eingaben als ``name -> Groesse``, passend fuer ``funktion(**...)``."""
         return {name: wert.groesse for name, wert in self._werte.items()}
 
-    def teilmenge(self, *namen: str) -> "Eingaben":
-        """Auswahl einzelner Eingaben -- praktisch fuer LaTeX-Vorlagen."""
-        return Eingaben({n: self._werte[n] for n in namen if n in self._werte})
-
     def __repr__(self) -> str:
         return f"Eingaben({', '.join(sorted(self._werte))})"
 
@@ -264,19 +260,6 @@ class Berechnung(ABC):
     @property
     def ausgabe_ids(self) -> Tuple[str, ...]:
         return tuple(a.id for a in self.ausgaben)
-
-    @property
-    def pflicht_eingaben(self) -> Tuple[str, ...]:
-        """Wert-IDs, ohne die nicht gerechnet werden kann."""
-        return tuple(b.wert_id for b in self.bezuege if not b.optional)
-
-    @property
-    def optionale_eingaben(self) -> Tuple[str, ...]:
-        return tuple(b.wert_id for b in self.bezuege if b.optional)
-
-    @property
-    def alle_eingaben(self) -> Tuple[str, ...]:
-        return tuple(b.wert_id for b in self.bezuege)
 
     def ausgabe_def(self, wert_id: str) -> WertDef:
         for a in self.ausgaben:

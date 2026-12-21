@@ -58,19 +58,16 @@ from __future__ import annotations
 
 import copy
 from dataclasses import dataclass, field
-from typing import TYPE_CHECKING, List, Optional, Sequence, Tuple
+from typing import List, Optional, Sequence, Tuple
 
 from opencivil.bewehrungssuche.bewertung import (
     Bewertung, Regeln, arbeitskopie, bewerte, vorab_pruefen,
 )
 from opencivil.core.sprache import T, normstelle, satzanfang, verbunden
-from opencivil.core.wahl import Wahl
 from opencivil.nachweis.konstruktive_regeln import REFERENZ_ABSTAND
+from opencivil.projekt.platte import LageEintrag, Suchmodus
 from opencivil.querschnitt.geometrie import Linienart
 from opencivil.querschnitt.platte import Richtung
-
-if TYPE_CHECKING:
-    from opencivil.projekt import LageEintrag
 
 #: Lieferbare Stabdurchmesser in mm, aufsteigend. Die Suche geht sie der
 #: Reihe nach durch; was nicht in der Liste steht, kommt nicht heraus. Wie
@@ -89,34 +86,6 @@ MINDESTDURCHMESSER = 10.0
 #: Obergrenze der Runden je Teilung. Mehr Runden als Posten mal Durchmesser
 #: kann es nicht geben -- die Zahl ist der Riegel gegen einen Denkfehler.
 RUNDEN = 60
-
-
-class Suchmodus(Wahl):
-    """Was gesucht wird und wogegen."""
-
-    GRUND_OHNE = "grund_ohne", T("Grundbew. ohne Kräfte")
-    """
-    Nur die Grundbewehrung, ohne Einwirkungen.
-
-    Es bleiben die Nachweise, die keine Schnittgroessen brauchen:
-    Duktilitaet, sproedes Versagen und die Rissbreitenbegrenzung unter
-    Zwaengung. Das ist die Bewehrung, die eine Platte unabhaengig von der
-    Belastung braucht.
-    """
-
-    GRUND_MIT = "grund_mit", T("Grundbew. mit Kräften")
-    """Nur die Grundbewehrung, aber gegen alle Nachweise."""
-
-    GRUND_OHNE_ZULAGE_MIT = "grund_ohne_zulage_mit", T("Grundbew. ohne Kräfte, Zulage mit Kräften")
-    """
-    Zwei Schritte: erst die Grundbewehrung ohne Kraefte, dann die Zulage
-    gegen alle Nachweise. So traegt die Grundbewehrung die Anforderungen der
-    Platte und die Zulage die der Belastung -- getrennt sichtbar.
-    """
-
-    # Ob dazu die Plattendicke gesucht wird, ist keine vierte Art zu suchen,
-    # sondern ein Schalter daneben (``automatik_dicke``). Als Modus trug es
-    # einmal zwei Bedeutungen, und zwei Eigenschaften trennten sie wieder.
 
 
 def teilungen_der_suche(teilungen: Sequence[float]) -> List[float]:

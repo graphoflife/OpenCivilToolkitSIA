@@ -23,7 +23,7 @@ N < 0 Druck; M_y > 0 zieht unten, M_z > 0 links -- um den Schwerpunkt.
 
 from __future__ import annotations
 
-from typing import Dict, List, Optional, Sequence
+from typing import Dict, List, Optional, Sequence, Tuple
 
 from opencivil.core.berechnung import Eingabebezug, Eingaben
 from opencivil.core.einheiten import CM3, MIO_MM4, Groesse, fest, knapp
@@ -509,6 +509,15 @@ class _Herleitung:
                         "grössten Moment weist die Tragsicherheit nach – dafür einen Lastfall mit"
                         " N_Ed und diesem Moment anlegen."))
 
+    def _zweite_ordnung(self, achse: str) -> Tuple[str, Dict[str, Wert]]:
+        """
+        Der Faktor 1 − N/N_cr um ``achse`` mit seiner Eingabe -- leer, wo der
+        Stab dort gehalten ist: N_cr geht gegen unendlich, der Faktor ist 1.
+        """
+        if achse not in self.N_cr:
+            return "", {}
+        return r" \cdot \left(1 - \frac{@N}{@Ncr}\right)", {"Ncr": self.N_cr[achse]}
+
     def gleichung_51(self) -> None:
         p, x, werte = self.p, self.x, self.werte
         g = x.g51
@@ -527,21 +536,21 @@ class _Herleitung:
                  titel=T("Exponent der Interaktion"), referenz=st.REFERENZ_51,
                  name="Exponent β der Interaktion")
         M_D = self.M_D if self.M_D is not None else self.M_Rd[st.seite_von(s, x.M[s])]
+        faktor_s, ncr_s = self._zweite_ordnung(s)
+        faktor_w, ncr_w = self._zweite_ordnung(w)
         N_K_min = werte.kraft("N_K_min", r"N_{K,Rd,min}", x.N_K_Rd, T("Kleinerer Knickwiderstand"))
         p.formel(werte.moment("M_s_red", rf"M_{{{s},red,Rd}}", g.M_s_red / 1e3,
                               T("Abgeminderter Widerstand um die starke Achse")),
-                 r"\min\left(@MD \cdot \left(1 - \frac{@N}{@NK}\right) \cdot "
-                 r"\left(1 - \frac{@N}{@Ncr}\right);\ @omega \cdot @MDe\right)",
-                 {"MD": self.M_D_min or M_D, "N": self.N, "NK": N_K_min, "Ncr": self.N_cr[s],
+                 r"\min\left(@MD \cdot \left(1 - \frac{@N}{@NK}\right)" + faktor_s
+                 + r";\ @omega \cdot @MDe\right)",
+                 {"MD": self.M_D_min or M_D, "N": self.N, "NK": N_K_min, **ncr_s,
                   "omega": self._omega(s), "MDe": M_D},
                  titel=T("Abgeminderter Widerstand um die starke Achse {s}", s=s),
                  referenz=st.REFERENZ_51, name="Abgeminderter Kippwiderstand im Stab")
         p.formel(werte.moment("M_w_red", rf"M_{{{w},red,Rd}}", g.M_w_red / 1e3,
                               T("Abgeminderter Widerstand um die schwache Achse")),
-                 r"@MRd \cdot \left(1 - \frac{@N}{@NK}\right) \cdot "
-                 r"\left(1 - \frac{@N}{@Ncr}\right)",
-                 {"MRd": self.M_Rd[st.seite_von(w, x.M[w])], "N": self.N, "NK": N_K_min,
-                  "Ncr": self.N_cr[w]},
+                 r"@MRd \cdot \left(1 - \frac{@N}{@NK}\right)" + faktor_w,
+                 {"MRd": self.M_Rd[st.seite_von(w, x.M[w])], "N": self.N, "NK": N_K_min, **ncr_w},
                  titel=T("Abgeminderter Widerstand um die schwache Achse {w}", w=w),
                  referenz=st.REFERENZ_51,
                  name="Abgeminderter Biegewiderstand um die schwache Achse")
