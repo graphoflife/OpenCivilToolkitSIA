@@ -48,7 +48,7 @@ from typing import Dict, List, Tuple
 from opencivil.core.sprache import SPRACHEN
 
 #: Die zuletzt freigegebene Fassung.
-FASSUNG = "1.4"
+FASSUNG = "1.4.1"
 
 #: Wo das Werkzeug liegt, und seine Freigaben mit allem zum Herunterladen.
 REPO = "https://github.com/graphoflife/OpenCivilToolkitSIA"

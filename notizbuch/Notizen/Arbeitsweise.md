@@ -176,11 +176,17 @@ Code für die Form von damals. Für die ohne Nummer entschied er am
 
 Eine Fassung gibt es nur, wenn der Benutzer sie freigibt («Fassung 1.1
 freigeben»); vorschlagen darf Claude sie (Benutzer, 2026-12-04). Die Nummer
-steht an einer Stelle, `FASSUNG` in `opencivil/fassung.py`: 1.0, 1.1 und so
-fort, eine reine Korrektur 1.0.1. Sie nennt die zuletzt freigegebene
-Fassung und bleibt bis zur nächsten stehen; die Datenfassung kann
-dazwischen steigen. Freigegeben wird immer aus `main`: 1.0.1 heisst, seit
-1.0 kamen nur Korrekturen; bringt `main` Neues, ist es 1.1.
+steht an einer Stelle, `FASSUNG` in `opencivil/fassung.py`: 1.0, 1.1, 1.1.1
+und so fort. Sie nennt die zuletzt freigegebene Fassung und bleibt bis zur
+nächsten stehen; die Datenfassung kann dazwischen steigen. Freigegeben wird
+immer aus `main`.
+
+Die Nummer steigt in kleinen Schritten (Benutzer, 2026-12-21; ersetzt
+«bringt `main` Neues, ist es 1.1» vom 2026-12-04): die dritte Zahl auch,
+wenn `main` Verbesserungen bringt. Weniger Nachweise und mehr Gewähltes an
+den Fundamenten, dazu drei Korrekturen, waren ihm «einfach» 1.4.1 – Claude
+hatte 1.5 vorgeschlagen. Die zweite Zahl bleibt für Grösseres, wie die
+neuen Apps in 1.3 und 1.4; im Zweifel die kleinere Nummer vorschlagen.
 
 Die Seite kommt aus dem Zweig `freigabe`, nicht aus `main` (seit
 2026-12-05): sonst veröffentlichte schon der Push in Schritt 4 die neue
