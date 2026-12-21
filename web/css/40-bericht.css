@@ -192,7 +192,6 @@ table.gitter td:first-child, table.gitter th:first-child { text-align: left; }
 }
 @container (max-width: 520px) {
   .augen-tabelle, table.gitter { font-size: 10.8px; }
-  .projektuebersicht th, .projektuebersicht td { padding-inline: 4px; overflow-wrap: anywhere; }
 }
 
 /* Die Übersicht des Projekts (projektstand.js): je Eintrag eine Zeile, ein
@@ -218,6 +217,21 @@ table.gitter td:first-child, table.gitter th:first-child { text-align: left; }
 .projektuebersicht td.grad { font-weight: 700; color: var(--schrift-zart); }
 .projektuebersicht .ist-erfuellt td.grad { color: var(--gut); }
 .projektuebersicht .ist-verfehlt td.grad { color: var(--schlecht); }
+
+/* In einer schmalen Tafel stehen Nachweis oder Grund unter dem Namen statt
+   daneben: sonst bliebe dem Namen Platz für einen Buchstaben je Zeile. */
+@container (max-width: 380px) {
+  .projektuebersicht, .projektuebersicht tbody { display: block; }
+  .projektuebersicht thead { display: none; }
+  .projektuebersicht tbody tr {
+    display: grid; grid-template-columns: auto minmax(0, 1fr) auto; column-gap: 8px;
+    padding: 6px 4px; border-bottom: 1px solid var(--linie);
+  }
+  .projektuebersicht td, .projektuebersicht td:first-child {
+    width: auto; padding: 0; border: 0; overflow-wrap: break-word;
+  }
+  .projektuebersicht td:nth-child(3) { order: 1; grid-column: 2 / -1; }
+}
 
 .luecke { padding: 9px 12px; margin-bottom: 6px; border-radius: var(--radius);
           border: 1px solid var(--warn); border-left-width: 4px; background: var(--warn-hell); }

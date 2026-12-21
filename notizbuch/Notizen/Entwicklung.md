@@ -22,6 +22,9 @@ Wer das Werkzeug bloss benutzen will, liest [README.md](../../README.md).
 - **`geometrie()` der Querschnittsanalyse** (205 Zeilen) ist geteilt:
   Materialien, Überdeckung und Stablinien haben je ihr Stück. 520
   Zeichnungen, auch kaputte, sind Zeichen für Zeichen gleich.
+- **Die Übersicht des Projekts in einer schmalen Tafel** (gut 1000 px breites
+  Fenster) brach den Namen Buchstabe für Buchstabe um. Jetzt steht der
+  Nachweis oder der Grund dort unter dem Namen.
 - **Toter Code:** zehn Funktionen und zwei Stilregeln, die niemand rief.
   `eigenes_holz` bleibt: ein Baustein für die Skripte der App «Python».
 
