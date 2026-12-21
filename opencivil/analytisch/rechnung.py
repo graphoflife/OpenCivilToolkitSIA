@@ -432,7 +432,8 @@ class _Rechnung:
                 continue
             tragende.append(stab_)
         if not tragende and self.ergebnis.gueltig:
-            self._melden(T("Kein Stab – es gibt nichts zu rechnen."))
+            self.meldungen.append(Meldung(T("Kein Stab – es gibt nichts zu rechnen."),
+                                          fehler=False, unfertig=True))
         self.tragende = tragende
         return self.ergebnis.gueltig
 

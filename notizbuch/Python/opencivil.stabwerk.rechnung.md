@@ -1,5 +1,5 @@
 ---
-erzeugt: 77831d620125
+erzeugt: 2fa98400b80c
 art: modul
 tags: [modul]
 ---
@@ -191,6 +191,15 @@ Falls rechnet [[opencivil.stabwerk.rechnung#Systembefund.verlaeufe|verlaeufe]] e
 - `ergebnis: Ergebnis`
 - `eigengewicht: Dict[str, float] = field(default_factory=dict)` – Je tragenden Stab sein Eigengewicht in N/m – leer, wenn kein Lastfall es bekommt.
 - `_verlaeufe: Dict[str, Dict[str, Stabverlauf]] = field(default_factory=dict, repr=False)`
+
+#### Systembefund.meldungen
+
+```python
+@property
+def meldungen(self) -> List[Meldung]
+```
+
+Was die Rechnung zu sagen hat – wie bei jedem Befund eines Bauteils.
 
 #### Systembefund.verlaeufe
 

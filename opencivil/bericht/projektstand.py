@@ -17,7 +17,7 @@ fand nur, wer jeden oeffnete.
 from __future__ import annotations
 
 from dataclasses import dataclass
-from typing import TYPE_CHECKING, List, Optional, Tuple
+from typing import TYPE_CHECKING, List, NamedTuple, Optional, Tuple
 
 from opencivil.core.nachweis import NachweisUrteil, Stand, massgebend, standsatz
 from opencivil.core.rechenwerk import Loesung
@@ -25,6 +25,7 @@ from opencivil.core.sprache import T, verbunden
 
 if TYPE_CHECKING:
     from opencivil.projekt import Aufbau, Projekt
+    from opencivil.projekt.aufbau.kern import Bauteil
 
 
 @dataclass(frozen=True)
@@ -112,6 +113,28 @@ class Projektstand:
         return verbunden(teile, " · ")
 
 
+class _Halt(NamedTuple):
+    """Warum eine Rechnung anhielt, wie :class:`~opencivil.projekt.aufbau.kern.Unfertiges`."""
+
+    grund: str
+    falsch: bool
+
+
+def _angehalten(teil: "Bauteil", loesung: Loesung) -> Optional[_Halt]:
+    """
+    Die Meldung, die die Rechnung eines Tragwerks anhielt -- ein bewegliches
+    System, ein Stab ohne Querschnitt --, die falsche vor der, der nur etwas
+    fehlt. Bis 2026-12-21 stand ein solches System als «kein Nachweis» da.
+    """
+    rechnung = getattr(teil.objekt, "rechnung", None)
+    befund = loesung.befunde.get(rechnung.id) if rechnung is not None else None
+    halt = [m for m in getattr(befund, "meldungen", ()) if m.haelt_an]
+    if not halt:
+        return None
+    erste = min(halt, key=lambda m: not m.fehler)
+    return _Halt(erste.text, erste.fehler)
+
+
 def projektstand(projekt: "Projekt", aufbau: "Aufbau", loesung: Loesung) -> Projektstand:
     """
     Der Stand jedes Bauteils von ``projekt``, hinter einem Fundament seine
@@ -122,13 +145,15 @@ def projektstand(projekt: "Projekt", aufbau: "Aufbau", loesung: Loesung) -> Proj
 
     def einer(eintrag, besitzer=None) -> Eintragsstand:
         kennung = eintrag.kennung
-        unfertig = aufbau.unfertige.get(kennung)
+        eigene = tuple(aufbau.urteile_von(kennung, urteile)) if kennung in aufbau.teile else ()
+        unfertig = aufbau.unfertige.get(kennung) or (
+            None if eigene else _angehalten(aufbau.bauteil(kennung), loesung))
         sandbox = projekt.ist_sandbox((besitzer or eintrag).kennung)
         return Eintragsstand(
             kennung=kennung,
             name=getattr(eintrag, "anzeigename", eintrag.name),
             app=eintrag.BEZEICHNUNG,
-            urteile=() if unfertig else tuple(aufbau.urteile_von(kennung, urteile)),
+            urteile=eigene,
             rechnet=unfertig is None,
             grund=unfertig.grund if unfertig else aufbau.bauteil(kennung).ohne_nachweis,
             falsch=bool(unfertig and unfertig.falsch),

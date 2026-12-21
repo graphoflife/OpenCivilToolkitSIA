@@ -7,6 +7,18 @@ Wer das Werkzeug bloss benutzen will, liest [README.md](../../README.md).
 
 ---
 
+## 2026-12-21 · Ein System, das nicht rechnet, steht auch so da
+
+Ein bewegliches Balkensystem sagte rot, dass es sich nicht rechnen lässt;
+in der Kopfzeile stand trotzdem «alle Nachweise erfüllt», in der neuen
+Übersicht «kein Nachweis». Jetzt liest der Stand die Meldungen der
+Rechnung: hält eine sie an und gibt es keinen Nachweis, «rechnet» der
+Eintrag «nicht» – rot, wo etwas falsch ist, grau, wo nur etwas fehlt, etwa
+in einer leeren Zeichnung: «Kein Stab» steht darum neu grau statt rot. Der Grund steht in der Übersicht. Das gilt für
+alle Tragwerke; dafür nennt jeder Befund seine `meldungen` gleich.
+
+---
+
 ## 2026-12-21 · Übersichtlich: der Stand je Eintrag, die Übersicht, Bereiche
 
 Der Benutzer bat um eine strenge Durchsicht der ganzen Codebasis, die App

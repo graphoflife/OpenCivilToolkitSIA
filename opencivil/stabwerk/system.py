@@ -456,8 +456,9 @@ class _Rechnung:
                 self._melden(T("{stab_.name}: ein federndes Linienlager braucht einen Stab, der "
                                "darauf liegt.", stab_=stab_), stab_.name)
         if not tragende and self.ergebnis.gueltig:
-            self._melden(T("Kein Stab – es gibt nichts zu rechnen. Eine Linie wird zum Stab, "
-                           "sobald sie Querschnitt und Material hat."))
+            self.meldungen.append(Meldung(
+                T("Kein Stab – es gibt nichts zu rechnen. Eine Linie wird zum Stab, "
+                  "sobald sie Querschnitt und Material hat."), fehler=False, unfertig=True))
         self.tragende = tragende
         return self.ergebnis.gueltig
 

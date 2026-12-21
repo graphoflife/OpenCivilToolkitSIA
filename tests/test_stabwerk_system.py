@@ -225,6 +225,8 @@ class TestBeweglich(unittest.TestCase):
                            [Stab("L1", "K1", "K2", traegt=False)], []))
         self.assertFalse(e.gueltig)
         self.assertIn("Kein Stab", e.meldungen[0].text)
+        # Es fehlt nur etwas: grau, nicht rot -- angehalten ist die Rechnung trotzdem.
+        self.assertFalse(e.meldungen[0].fehler)
 
     def test_laenge_null(self):
         e = rechnen(system([("K1", 0, 0), ("K2", 0, 0)], [stab("L1", "K1", "K2")], []))

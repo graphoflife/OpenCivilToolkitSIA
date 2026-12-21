@@ -1,5 +1,5 @@
 ---
-erzeugt: 29bc24ee02f0
+erzeugt: 95f2fded7e0e
 art: modul
 tags: [modul]
 ---
@@ -39,6 +39,15 @@ Was die Rechnung fand: das System, wie es gerechnet wurde, und sein Ergebnis.
 - `system: System`
 - `ergebnis: Ergebnis`
 - `_extreme: Dict[str, Dict[str, Dict[str, Extreme]]] = field(default_factory=dict, repr=False)`
+
+#### AnalytischerBefund.meldungen
+
+```python
+@property
+def meldungen(self) -> List[Meldung]
+```
+
+Was die Rechnung zu sagen hat – wie bei jedem Befund eines Bauteils.
 
 #### AnalytischerBefund.extreme
 

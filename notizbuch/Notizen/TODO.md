@@ -445,13 +445,13 @@ Lösung ist kein Polynom, oder es fehlt das Material.
       oder sagt, dass es genähert ist, ist offen.
 - [ ] **App «Python»:** ein Beispielskript, das ein System in Zeichen
       rechnet (`opencivil.analytisch`), gibt es noch nicht.
-- [ ] **Gesehen bei Teil A, nicht Teil des Plans: die Kopfzeile zählt die
-      Meldungen eines Balkensystems nicht.** Hält bei einer Lagerverdrehung
-      kein Lager die Drehung oder ist ein System beweglich, meldet das
-      System es rot; oben steht trotzdem «alle Nachweise erfüllt». Die
-      Kopfzeile zählt Nachweise, fehlende Eingaben und falsche Einträge,
-      nicht die Meldungen der Rechnung (`app.js`, Zustand oben). Vorschlag:
-      eine rote Meldung der Rechnung zählt wie ein falscher Eintrag.
+- [x] **Die Kopfzeile zählte die Meldungen eines Balkensystems nicht:** ein
+      bewegliches System stand als «alle Nachweise erfüllt» da. Erledigt am
+      2026-12-21: hält eine Meldung die Rechnung an, rechnet der Eintrag
+      nicht, rot oder grau (`bericht/projektstand.py`).
+- [ ] **Offen davon: das Fachwerkmodell.** Trägt ein gefundenes Fachwerk
+      eine Last nicht ganz, sagt es das rot neben dem Fachwerk
+      (`zum_fachwerk`), im Stand steht der Eintrag als «kein Nachweis».
 
 ---
 

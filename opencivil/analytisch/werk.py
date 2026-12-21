@@ -20,7 +20,7 @@ rechnet weiter.
 from __future__ import annotations
 
 from dataclasses import dataclass, field, replace
-from typing import Dict, Sequence
+from typing import Dict, List, Sequence
 
 from opencivil.analytisch import herleitung
 from opencivil.analytisch.extremwerte import Extreme, extreme_des_falls
@@ -45,6 +45,11 @@ class AnalytischerBefund:
     system: System
     ergebnis: Ergebnis
     _extreme: Dict[str, Dict[str, Dict[str, Extreme]]] = field(default_factory=dict, repr=False)
+
+    @property
+    def meldungen(self) -> List[Meldung]:
+        """Was die Rechnung zu sagen hat -- wie bei jedem Befund eines Bauteils."""
+        return self.ergebnis.meldungen
 
     def extreme(self, fall: str) -> Dict[str, Dict[str, Extreme]]:
         """Je Stab und Groesse die Extremwerte eines Falls -- einmal gerechnet."""

@@ -74,6 +74,13 @@ class TestProjektstand(unittest.TestCase):
         self.assertIn("Schicht", wand.grund)
         self.assertIn("1 Eintrag ist unvollständig", str(self.ganz.satz))
 
+    def test_ein_bewegliches_system_ist_falsch(self):
+        """Es rechnet nicht und fuehrt keinen Nachweis -- «kein Nachweis» allein verschwiege das."""
+        system = next(e for e in self.ganz.eintraege if e.name == "Beweglich")
+        self.assertEqual((system.stand, str(system.satz)), (Stand.VERFEHLT, "rechnet nicht"))
+        self.assertIn("beweglich", system.grund)
+        self.assertIn("1 Eintrag ist falsch", str(self.ganz.satz))
+
     def test_falsches_ist_rot(self):
         """Ein Stahl, wo ein Beton hingehoert: rot wie ein Nachweis, der nicht aufgeht."""
         projekt = beispiele.beispiel()

@@ -1,5 +1,5 @@
 ---
-erzeugt: 32ed78bb9847
+erzeugt: e95d89db5f0f
 art: modul
 tags: [modul]
 ---
@@ -102,6 +102,27 @@ def satz(self) -> str
 
 «1 von 12 Nachweisen nicht erfüllt · 2 Einträge sind unvollständig».
 
+### _Halt
+
+```python
+class _Halt(NamedTuple)
+```
+
+Warum eine Rechnung anhielt, wie [[opencivil.projekt.aufbau.kern#Unfertiges|Unfertiges]].
+
+- `grund: str`
+- `falsch: bool`
+
+### _angehalten
+
+```python
+def _angehalten(teil: 'Bauteil', loesung: Loesung) -> Optional[_Halt]
+```
+
+Die Meldung, die die Rechnung eines Tragwerks anhielt – ein bewegliches
+System, ein Stab ohne Querschnitt –, die falsche vor der, der nur etwas
+fehlt. Bis 2026-12-21 stand ein solches System als «kein Nachweis» da.
+
 ### projektstand
 
 ```python
@@ -119,6 +140,7 @@ hat keinen.
 - [[opencivil.core.rechenwerk]]
 - [[opencivil.core.sprache]]
 - [[opencivil.projekt]]
+- [[opencivil.projekt.aufbau.kern]]
 
 ## Gebraucht von
 

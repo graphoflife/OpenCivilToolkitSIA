@@ -241,6 +241,11 @@ class Systembefund:
 
     _verlaeufe: Dict[str, Dict[str, Stabverlauf]] = field(default_factory=dict, repr=False)
 
+    @property
+    def meldungen(self) -> List[Meldung]:
+        """Was die Rechnung zu sagen hat -- wie bei jedem Befund eines Bauteils."""
+        return self.ergebnis.meldungen
+
     def verlaeufe(self, fall: str) -> Dict[str, Stabverlauf]:
         """Je Stab der Verlauf der Schnittgroessen und der Biegelinie in einem Fall -- einmal gerechnet."""
         if fall not in self._verlaeufe:
