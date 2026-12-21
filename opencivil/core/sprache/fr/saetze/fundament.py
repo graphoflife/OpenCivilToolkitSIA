@@ -4,21 +4,15 @@
 from typing import Dict
 
 SAETZE: Dict[str, str] = {
-    "Ab hier gilt das Fundament als starr":
-        "À partir de cette valeur, [Fundament:le] est considérée comme rigide",
     "Abgehobene Fläche jenseits des Anschnitts, mit dem Gewicht unter γ_G,inf":
         "Surface soulevée au-delà du nu, avec le poids sous γ_G,inf",
     "Absatz": "Méplat",
-    "Abstand der Stäbe.": "Entraxe [Stab:des].",
     "Abstand des Schnitts vom Rand der Stütze":
         "Distance de [Nachweisschnitt:le] [Rand:au] [Stütze:du]",
     "Abstand des Schwerpunkts von der Unterkante": "Distance [Schwerpunkt:du] à la face inférieure",
     "Abstand ihres Schwerpunkts vom Anschnitt": "Distance de son [Schwerpunkt:sg] au nu",
-    "Abstand zum Momentennullpunkt, aus der Einzugsfläche":
-        "Distance au point de [Moment:sg] nul, à partir de la surface d’influence",
     "Am Anschnitt, wo die Fuge klafft.": "Au nu, là où le joint de la base s’ouvre.",
     "Am Anschnitt.": "Au nu [Stütze:du] ou [Wand:du].",
-    "Am Rand, {wie}.": "[Rand:Au], [Stab:pl] {wie}.",
     "An der Sohle, für das Kippen mit dem Gewicht günstig nach Typ 1, γ_G,inf:":
         (
             "[Fundamentsohle:Au], pour le basculement avec le poids favorable selon le type 1, "
@@ -49,9 +43,7 @@ SAETZE: Dict[str, str] = {
     "Beiwert der Rotation": "Coefficient de [Verdrehung:sg]",
     "Beiwert der örtlichen Pressung": "Coefficient de pression localisée",
     "Belastete Fläche unter der Stütze": "Surface chargée sous [Stütze:le]",
-    "Belastete Länge jenseits des Schnitts": "Longueur chargée au-delà de [Schnitt:le]",
     "Bewehrung gegen Risskraft": "[Bewehrung:Sg] face à la force de fissuration",
-    "Bewehrung gegen ihr Minimum": "[Bewehrung:Sg] face à son minimum",
     "Bewehrung je Meter": "[Bewehrung:Sg] par mètre",
     "Bewehrung über die ganze Breite der Sohle":
         "[Bewehrung:Sg] sur toute la largeur de [Fundamentsohle:le]",
@@ -82,16 +74,10 @@ SAETZE: Dict[str, str] = {
     "Dicke der Bodenplatte": "Épaisseur du radier",
     "Die Bodenplatte muss dünner sein als das Fundament.":
         "Le radier doit être plus mince que [Fundament:le].",
-    "Die Einzugsbreite endet vor dem Schnitt: Durch die Platte geht keine Querkraft.":
-        (
-            "La largeur d’influence s’arrête avant [Schnitt:le] : [Querkraft:aucun] ne traverse le"
-            " radier."),
     "Die Form des Fundaments lässt sich nicht rechnen – siehe oben.":
         "La forme [Fundament:du] ne peut pas être calculée – voir plus haut.",
     "Die Fuge klafft nicht: Oben zieht nichts.":
         "Le joint de la base ne s’ouvre pas : rien ne tire en haut.",
-    "Die Fuge klafft nur innerhalb des Anschnitts.":
-        "Le joint de la base ne s’ouvre qu’à l’intérieur du nu [Stütze:du] ou [Wand:du].",
     (
         "Die Fuge klafft: Über dem abgehobenen Teil hängt das Gewicht am Fundament, und ohne obere"
         " Bewehrung trägt es nichts."):
@@ -148,10 +134,6 @@ SAETZE: Dict[str, str] = {
         "Les dimensions [Stütze:du] ou [Wand:du] doivent être supérieures à zéro.",
     "Die Stütze zieht: Unter ihr drückt nichts.":
         "[Stütze:Le] est en traction : rien ne presse en dessous.",
-    "Die Verankerung beginnt erst am Rand: Dort braucht es aufgebogene Stäbe.":
-        "[Verankerung:Le] ne commence qu’[Rand:au] : [Stab:des] relevées y sont nécessaires.",
-    "Die Verankerung beginnt erst am Rand: Gerade bleibt keine Länge.":
-        "[Verankerung:Le] ne commence qu’[Rand:au] : il ne reste aucune longueur droite.",
     "Die Vertiefung ist so knapp um die Stütze, dass in der Platte kein Schnitt Platz hat.":
         (
             "La surépaisseur entoure [Stütze:le] de si près que le radier n’offre pas de place "
@@ -171,10 +153,6 @@ SAETZE: Dict[str, str] = {
     "Durchstanzwiderstand der Platte": "[Durchstanzwiderstand:Sg] du radier",
     "Ebene Oberseite ab der Achse": "Face supérieure plane depuis [Achse:le]",
     "Ebener Absatz um die Stütze oder Wand": "Méplat autour [Stütze:du] ou [Wand:du]",
-    "Einzugsbreite": "Largeur d’influence",
-    "Einzugsbreite der Bodenplatte": "Largeur d’influence du radier",
-    "Einzugsfläche": "Surface d’influence",
-    "Einzugsfläche der Bodenplatte": "Surface d’influence du radier",
     "Erfüllungsgrad {thema}": "[Erfüllungsgrad:Sg] {thema}",
     "Erhöhte Druckfestigkeit": "[Druckfestigkeit:Sg] majorée",
     "Fläche der Sohle": "Aire de [Fundamentsohle:le]",
@@ -240,7 +218,6 @@ SAETZE: Dict[str, str] = {
     "Kippen des Fundaments": "Basculement de [Fundament:le]",
     "Kippen, γ_G,inf nach Typ 1": "Basculement, γ_G,inf selon le type 1",
     "Kleinste Pressung": "Pression minimale",
-    "Kleinste Überdeckung: {untergrund}": "[Betonüberdeckung:Sg] minimal : {untergrund}",
     "Last der Stütze": "[Last:Sg] [Stütze:du]",
     "Last der Stütze oder Wand": "[Last:Sg] [Stütze:du] ou [Wand:du]",
     "Lastbeiwert des Gewichts, günstig, für Grundbruch und Gleiten":
@@ -249,8 +226,6 @@ SAETZE: Dict[str, str] = {
         "Coefficient de [Last:sg] du poids, favorable, pour le basculement",
     "Lastbeiwert des Gewichts, ungünstig": "Coefficient de [Last:sg] du poids, défavorable",
     "Lichter Abstand der Stäbe": "Distance libre entre [Stab:les]",
-    "Lotrechter Schenkel am Rand, zwischen den Überdeckungen":
-        "Retour vertical [Rand:au], entre [Betonüberdeckung:les]",
     "Länge der Schräge": "Longueur de la partie inclinée",
     "Länge der Sohle in x": "Longueur de [Fundamentsohle:le] en x",
     "Länge der Sohle in y": "Longueur de [Fundamentsohle:le] en y",
@@ -259,8 +234,6 @@ SAETZE: Dict[str, str] = {
     "Massgebende Querkraft": "[Querkraft:Sg] déterminant",
     "Massgebende Rotation: die grössere": "[Verdrehung:Sg] déterminante : la plus grande",
     "Mindestbewehrung gegen Risse": "[Mindestbewehrung:Sg] contre la fissuration",
-    "Mindestens ein Fünftel der Bewehrung quer dazu":
-        "Au moins un cinquième de [Bewehrung:le] dans l’autre direction",
     "Mit dem Gewicht unter γ_G,inf drückt das Fundament nicht auf den Boden: Es hebt ab.":
         "Avec le poids sous γ_G,inf, [Fundament:le] ne presse pas sur [Boden:le] : elle se soulève.",
     (
@@ -286,12 +259,6 @@ SAETZE: Dict[str, str] = {
         "[Moment:Sg] [Fundamentsohle:au], y compris [Moment:le] du poids",
     "Moment aus der Pressung jenseits des Schnitts":
         "[Moment:Sg] dû à la pression au-delà de [Schnitt:le]",
-    (
-        "Moment des Gewichts um die Mitte der Sohle: die geneigte Seite und die Platte liegen nur "
-        "auf einer Seite"):
-        (
-            "[Moment:Sg] du poids autour du centre de [Fundamentsohle:le] : le côté incliné et le "
-            "radier ne se trouvent que d’un côté"),
     "Moment gegen Biegewiderstand oben":
         "[Moment:Sg] face à [Biegewiderstand:le] avec traction en haut",
     "Moment oben am Anschnitt": "[Moment:Sg] avec traction en haut, au nu",
@@ -318,28 +285,19 @@ SAETZE: Dict[str, str] = {
     "Pressung gegen erhöhte Druckfestigkeit": "Pression face à [Druckfestigkeit:le] majorée",
     "Pressung innerhalb des Schnitts": "Pression à l’intérieur de la [Nachweisschnitt:sg]",
     "Pressung unter der Stütze": "Pression sous [Stütze:le]",
-    "Pressung, gleichmässig über die Einzugsbreite":
-        "Pression, uniforme sur la largeur d’influence",
-    "Pressung, gleichmässig über die Einzugsfläche":
-        "Pression, uniforme sur la surface d’influence",
     "Quader": "Bloc",
     "Quasi-ständig: die Resultierende im Kern und die Pressung für die Setzung.":
         (
             "Quasi permanent : la résultante dans [Querschnittskern:le] et la pression pour "
             "[Setzung:le]."),
-    "Querbewehrung": "[Bewehrung:Sg] transversale",
-    "Querkraft am Schnitt": "[Querkraft:Sg] dans [Schnitt:le]",
     "Querkraft aus der Pressung jenseits des Schnitts":
         "[Querkraft:Sg] dû à la pression au-delà de [Schnitt:le]",
     "Querkraft der Bodenplatte": "[Querkraft:Sg] du radier",
-    "Querkraft durch den Schnitt: die Pressung ausserhalb":
-        "[Querkraft:Sg] à travers [Nachweisschnitt:le] : la pression à l’extérieur",
     "Querkraft gegen Widerstand": "[Querkraft:Sg] face à [Widerstand:le]",
     "Querkraftwiderstand über die ganze Breite": "[Querkraftwiderstand:Sg] sur toute la largeur",
     "Querschnitt des Fundaments": "[Querschnitt:Sg] [Fundament:du]",
     "Raumlast der Auflast": "[Raumlast:Sg] de [Auflast:le]",
     "Relative Steifigkeit": "[Steifigkeit:Sg] relative",
-    "Relative Steifigkeit des Fundaments.": "[Steifigkeit:Sg] relative [Fundament:du].",
     "Resultierende im Kern": "Résultante dans [Querschnittskern:le]",
     "Rissaktive Dicke, höchstens 0.5 m":
         "Épaisseur active vis-à-vis de la fissuration, au plus 0.5 m",
@@ -347,7 +305,6 @@ SAETZE: Dict[str, str] = {
         "Force de fissuration de la moitié tendue, par mètre",
     "Rissmoment": "[Rissmoment:Sg]",
     "Rissmoment, je Meter": "[Rissmoment:Sg], par mètre",
-    "Rotation der Platte, mit m_sd/m_Rd = 1": "[Verdrehung:Sg] du radier, avec m_sd/m_Rd = 1",
     "Rotation in {k}, mit m_sd/m_Rd = 1": "[Verdrehung:Sg] en {k}, avec m_sd/m_Rd = 1",
     "Schnitt am Anschnitt, auf der Seite +{r}": "[Schnitt:Sg] au nu, du côté +{r}",
     "Schnitt am Anschnitt, auf der Seite −{r}": "[Schnitt:Sg] au nu, du côté −{r}",
@@ -365,7 +322,6 @@ SAETZE: Dict[str, str] = {
     "Seite der Verteilfläche": "Côté de la surface de répartition",
     "Sohle – {name} ({art})": "[Fundamentsohle:Sg] – {name} ({art})",
     "Sohle, je Meter": "[Fundamentsohle:Sg], par mètre",
-    "Stababstand": "[Teilung:Sg]",
     "Statische Höhe bis zur Mitte beider unteren Lagen":
         "[statische Höhe:Sg] jusqu’au milieu des deux nappes inférieures",
     "Statische Höhe der Bodenplatte, bis zur Mitte ihrer unteren Lagen":
@@ -377,8 +333,6 @@ SAETZE: Dict[str, str] = {
         "[statische Höhe:Sg], la nappe au-dessus de l’autre",
     "Statische Höhe, die kleinste auf dem Schnitt":
         "[statische Höhe:Sg], la plus petite le long de [Nachweisschnitt:le]",
-    "Steif genug für eine ebene Pressung":
-        "Assez rigide pour une répartition linéaire de la pression",
     "Steifigkeit gegenüber dem Boden": "[Steifigkeit:Sg] vis-à-vis [Boden:du]",
     "Streifenfundament": "[Fundament:Sg] filante",
     "Teilung der Bewehrung oben": "[Teilung:Sg] de [Bewehrung:le] supérieure",
@@ -419,17 +373,11 @@ SAETZE: Dict[str, str] = {
         (
             "Périmètre de [Nachweisschnitt:le] ; sur les côtés de plus de 3·d_v, seuls comptent "
             "1.5·d_v depuis chaque [Ecke:sg]"),
-    "Unten, gegen den Boden.": "En bas, contre [Boden:le].",
     "Unter der Stütze oder Wand.": "Sous [Stütze:le] ou [Wand:le].",
-    "Verankerung": "[Verankerung:Sg]",
-    "Verhältnis der beiden Lagen.": "Proportion entre les deux nappes.",
     "Verteilfläche, b_1 = b_0 + a_1 − a_0": "Surface de répartition, b_1 = b_0 + a_1 − a_0",
     "Vertiefung der Bodenplatte": "Surépaisseur du radier",
     "Volumen des Fundaments": "Volume [Fundament:du]",
     "Von der Achse bis zum Rand in {k}": "De [Achse:le] [Rand:au] en {k}",
-    "Vorhandene Länge": "Longueur disponible",
-    "Vorhandene gegen nötige Verankerungslänge":
-        "Longueur disponible face à [Verankerungslänge:le] nécessaire",
     "Was die Bewehrung unter der zulässigen Spannung trägt":
         "Ce que [Bewehrung:le] reprend sous [Spannung:le] admissible",
     (
@@ -471,7 +419,6 @@ SAETZE: Dict[str, str] = {
         "là où la face supérieure commence à descendre, mesuré depuis [Rand:le] [Stütze:du]",
     "{was}: {name}": "{was} : {name}",
     "Örtliche Pressung": "Pression localisée",
-    "Ø Bodenplatte": "Ø radier",
     "Ø längs": "Ø longitudinal",
     "Ø oben": "Ø supérieur",
     "Ø quer": "Ø transversal",
@@ -479,15 +426,10 @@ SAETZE: Dict[str, str] = {
     "Ø y": "Ø y",
     "Überdeckung am Rand, vor den Stabenden":
         "[Betonüberdeckung:Sg] [Rand:au], devant les extrémités [Stab:des]",
-    "Überdeckung gegen ihr Minimum": "[Betonüberdeckung:Sg] face à son minimum",
     "Überdeckung seitlich": "[Betonüberdeckung:Sg] latéral",
     "Überdeckung unter der Lage": "[Betonüberdeckung:Sg] sous la nappe",
     "über der Oberkante an der Stütze; 0 ohne Auflast":
         "au-dessus de la face supérieure au droit [Stütze:du] ; 0 sans [Auflast:sg]",
-    "über diese Breite verteilt sich die Last gleichmässig":
-        "[Last:le] se répartit uniformément sur cette largeur",
-    "über diese Fläche verteilt sich die Last gleichmässig":
-        "[Last:le] se répartit uniformément sur cette surface",
     "γ_G,inf": "γ_G,inf",
     "γ_G,inf Kippen": "γ_G,inf basculement",
     "γ_G,sup": "γ_G,sup",
@@ -503,4 +445,98 @@ SAETZE: Dict[str, str] = {
             "[Normalkraft:le] stabilisant serait trop grand."),
     "Raumlast": "[Raumlast:Sg]",
     "Kräfte und Pressung an der Sohle": "Forces et pression [Fundamentsohle:au]",
+    "Abstand der Stäbe und Bewehrung quer zur anderen halten die Regeln ein.":
+        (
+            "[Teilung:Le] [Stab:des] et [Bewehrung:le] transversale à l’autre nappe respectent les"
+            " règles."),
+    "Am Rand aufgebogen, so hoch es geht": "Relevé [Rand:au], aussi haut que possible",
+    "Am Rand aufgebogen, so hoch es geht – oben mit der Überdeckung von unten":
+        "Relevé [Rand:au], aussi haut que possible – en haut avec [Betonüberdeckung:le] du bas",
+    "Am Rand aufgebogen: Der lotrechte Schenkel bringt den Rest":
+        "Relevé [Rand:au] : le retour vertical apporte le reste",
+    "Auflast nur ausserhalb der Wand, auf der Seite ohne Platte":
+        "[Auflast:Sg] seulement à l’extérieur de [Wand:le], du côté sans radier",
+    "Das Fundament ist starr, K ≥ {grenze} ({stelle}): Es drückt eben auf den Boden.":
+        (
+            "[Fundament:Le] est rigide, K ≥ {grenze} ({stelle}) : elle presse sur [Boden:le] selon"
+            " une répartition plane."),
+    "Der Schnitt in der Platte liegt ausserhalb der Sohle: Durch ihn geht keine Pressung.":
+        (
+            "[Schnitt:Le] dans le radier se trouve à l’extérieur de [Fundamentsohle:le] : aucune "
+            "pression ne la traverse."),
+    "Der Schnitt in der Platte umschliesst die ganze Sohle: Durch ihn geht keine Pressung.":
+        (
+            "[Nachweisschnitt:Le] dans le radier entoure toute [Fundamentsohle:le] : aucune "
+            "pression ne la traverse."),
+    (
+        "Die Bewehrung in {r} ist weniger als {anteil:.0f} % derjenigen in {q}: {a:.0f} gegen "
+        "{b:.0f} mm²/m ({stelle})."):
+        (
+            "[Bewehrung:Le] en {r} est inférieure à {anteil:.0f} % de celle en {q} : {a:.0f} "
+            "contre {b:.0f} mm²/m ({stelle})."),
+    "Die Fuge klafft nur innerhalb des Anschnitts: Oben zieht nichts.":
+        "Le joint de la base ne s’ouvre qu’à l’intérieur du nu : rien ne tire en haut.",
+    (
+        "Die Längsbewehrung ist weniger als {anteil:.0f} % der Querbewehrung: {a:.0f} gegen "
+        "{b:.0f} mm²/m ({stelle})."):
+        (
+            "[Längsbewehrung:Le] est inférieure à {anteil:.0f} % de [Bewehrung:le] transversale : "
+            "{a:.0f} contre {b:.0f} mm²/m ({stelle})."),
+    (
+        "Die Querbewehrung lässt sich im Fundament nicht ganz verankern: Auch aufgebogen und oben "
+        "über die ganze Breite fehlen {fehlt:.0f} mm."):
+        (
+            "[Bewehrung:Le] transversale ne peut pas être entièrement ancrée dans [Fundament:le] :"
+            " même relevée et prolongée en haut sur toute la largeur, il manque {fehlt:.0f} mm."),
+    "Die Stäbe enden gerade: Die Länge bis vor den Rand fasst l_bd.":
+        "[Stab:Les] se terminent droit : la longueur jusqu’[Rand:au] suffit pour l_bd.",
+    (
+        "Die Stäbe in {r} lassen sich im Fundament nicht ganz verankern: Auch aufgebogen und oben "
+        "über die ganze Breite fehlen {fehlt:.0f} mm."):
+        (
+            "[Stab:Les] en {r} ne peuvent pas être entièrement ancrées dans [Fundament:le] : même "
+            "relevées et prolongées en haut sur toute la largeur, il manque {fehlt:.0f} mm."),
+    (
+        "Die Stäbe liegen weiter auseinander, als die Norm vorsieht: {zeichen} = {s:.0f} mm, "
+        "höchstens {s_max:.0f} mm ({stelle})."):
+        (
+            "[Stab:Les] sont plus espacées que ne le prévoit [Norm:le] : {zeichen} = {s:.0f} mm, "
+            "au plus {s_max:.0f} mm ({stelle})."),
+    (
+        "Die Vertiefung liegt im Gebäude: Über ihr liegt kein Boden, das Gewicht ist das des "
+        "Fundaments."):
+        (
+            "La surépaisseur se trouve dans [Gebäude:le] : il n’y a pas de [Boden:sg] au-dessus, "
+            "et le poids est celui de [Fundament:le]."),
+    "Jeder Stab ist so lang, dass er f_yd verankert, auch wo er weniger trägt.":
+        "Chaque [Stab:sg] est assez longue pour ancrer f_yd, même là où elle porte moins.",
+    "Oben weitergeführt: der Rest": "Prolongé en haut : le reste",
+    "Pressung unter der Sohle innerhalb des Schnitts":
+        "Pression sous [Fundamentsohle:le] à l’intérieur de [Nachweisschnitt:le]",
+    "Querkraft am Schnitt: die Pressung unter der Sohle jenseits von ihm":
+        (
+            "[Querkraft:Sg] dans [Schnitt:le] : la pression sous [Fundamentsohle:le] au-delà de "
+            "celle-ci"),
+    "Querkraft durch den Schnitt: die Pressung unter der Sohle ausserhalb":
+        (
+            "[Querkraft:Sg] à travers [Nachweisschnitt:le] : la pression sous [Fundamentsohle:le] "
+            "à l’extérieur"),
+    "Regeln der Bewehrung": "Règles de [Bewehrung:le]",
+    "Stabenden": "Extrémités [Stab:des]",
+    "Stabenden in {r}": "Extrémités [Stab:des] en {r}",
+    "ausserhalb der Wand, über der Oberkante; 0 ohne Auflast":
+        "à l’extérieur de [Wand:le], au-dessus de la face supérieure ; 0 sans [Auflast:sg]",
+    "Ø unten": "Ø inférieur",
+    (
+        "Das Fundament ist gegenüber dem Boden nicht starr, K < {grenze} ({stelle}): Die Pressung "
+        "ist nicht eben, und die Setzung rechnet schlaff, unter der Mitte."):
+        (
+            "[Fundament:Le] n’est pas rigide vis-à-vis [Boden:du], K < {grenze} ({stelle}) : la "
+            "pression n’est pas plane, et [Setzung:le] se calcule comme souple, sous le centre."),
+    (
+        "Moment des Gewichts um die Mitte der Sohle: Platte und Auflast liegen je nur auf einer "
+        "Seite"):
+        (
+            "[Moment:Sg] du poids autour du centre de [Fundamentsohle:le] : le radier et "
+            "[Auflast:le] ne se trouvent chacun que d’un côté"),
 }

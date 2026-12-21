@@ -1714,7 +1714,6 @@ SAETZE: Dict[str, str] = {
     "Aussenwand": "Exterior [Wand:sg]",
     "Breite der Stütze c_x": "Width of the [Stütze:sg] c_x",
     "Breite der Stütze c_y": "Width of the [Stütze:sg] c_y",
-    "Breiter Streifen mit Haken": "Wide strip [Fundament:sg] with hooks",
     (
         "Das Fundament ist nicht starr, K < 0.1 (Kap. 11.3): die Setzung rechnet schlaff, unter "
         "der Mitte."):
@@ -1767,25 +1766,8 @@ SAETZE: Dict[str, str] = {
             "A strip [Fundament:sg] 1.2 m wide below an exterior [Wand:sg] of 300 mm, the base "
             "[Platte:sg] only on the inside, the [Fundamentsohle:sg] 1.0 m deep in stiff loam, "
             "with [Moment:sg] and [Querkraft:sg] from the [Wand:sg]. Satisfied."),
-    (
-        "Ein Streifen 3.0 m breit und nur 0.35 m dick unter einer Wand von 250 mm, auf steifem "
-        "Lehm. So weit hinaus bleibt den Stäben gerade Länge, und sie enden mit Haken. Erfüllt."):
-        (
-            "A strip [Fundament:sg] 3.0 m wide and only 0.35 m thick below [Wand:a] of 250 mm, on "
-            "stiff loam. That far out, the bars keep a straight length, and they end with hooks. "
-            "Satisfied."),
-    (
-        "Eine runde Stütze ⌀400 in einer Bodenplatte von 0.3 m, darunter eine Vertiefung 2.2 × 2.2"
-        " m, 0.7 m dick, mit schrägen Seiten. Durch die Platte geht, was die Pressung ausserhalb "
-        "der Vertiefung trägt. Erfüllt."):
-        (
-            "A circular [Stütze:sg] ⌀400 in a base [Platte:sg] of 0.3 m, below it a thickening 2.2"
-            " × 2.2 m, 0.7 m thick, with sloping sides. The share carried by the contact pressure "
-            "outside the thickening passes through the [Platte:sg]. Satisfied."),
     "Einzelfundament mit Moment": "Pad [Fundament:sg] with [Moment:sg]",
     "Einzelfundamente": "Pad [Fundament:pl]",
-    "Einzugsbreite b_E": "Tributary width b_E",
-    "Einzugsfläche A_E": "Tributary area A_E",
     (
         "Gehört zum Einzelfundament «{name}»: entsteht bei jeder Rechnung neu aus ihm und lässt "
         "sich nur dort ändern."):
@@ -1851,4 +1833,61 @@ SAETZE: Dict[str, str] = {
     "Überdeckung oben c_o": "[Betonüberdeckung:Sg] at top c_o",
     "Überdeckung seitlich c_R": "Side [Betonüberdeckung:sg] c_R",
     "Überdeckung unten c_u": "[Betonüberdeckung:Sg] at bottom c_u",
+    (
+        "{namen}: Die Auflast h_A liegt jetzt nur ausserhalb der Aussenwand, auf der Seite ohne "
+        "Platte."):
+        (
+            "{namen}: the [Auflast:sg] h_A now lies only outside the external [Wand:sg], on the "
+            "side without [Platte:a]."),
+    (
+        "{namen}: Durch den Schnitt der Bodenplatte geht jetzt, was die Pressung unter der Sohle "
+        "ausserhalb von ihm trägt; Einzugsfläche und Einzugsbreite gibt es nicht mehr."):
+        (
+            "{namen}: what passes through the [Schnitt:sg] of the base [Platte:sg] is now what the"
+            " contact pressure below the [Fundamentsohle:sg] carries outside it; tributary area "
+            "and tributary width no longer exist."),
+    (
+        "{namen}: In der Bodenplatte liegt über dem Fundament kein Boden: Die Auflast h_A zählt "
+        "nicht mehr."):
+        (
+            "{namen}: in the base [Platte:sg] there is no [Boden:sg] above the [Fundament:sg]: the"
+            " [Auflast:sg] h_A no longer counts."),
+    (
+        "{namen}: Wie die Stäbe am Rand enden, wählt jetzt die Rechnung, so dass sie f_yd "
+        "verankern. Untergrund und Expositionsklasse sind keine Wahl mehr: Die Überdeckung bleibt,"
+        " wie sie steht, und die Hilfe an ihrem Feld sagt, welche die Norm verlangt."):
+        (
+            "{namen}: how the bars end at the [Rand:sg] is now chosen by the [Berechnung:sg], so "
+            "that they anchor f_yd. Subgrade and [Expositionsklasse:sg] are no longer a choice: "
+            "the [Betonüberdeckung:sg] stays as it is, and the help next to its field says which "
+            "one the [Norm:sg] requires."),
+    "Breiter Streifen mit geraden Stäben": "Wide strip [Fundament:sg] with straight bars",
+    (
+        "Ein Streifen 2.0 m breit unter einer Wand von 300 mm mit Moment, oben und unten bewehrt, "
+        "auf siltigem Kies. Die Fuge klafft am Rand der Sohle, und die obere Bewehrung trägt das "
+        "Gewicht über dem abgehobenen Teil. Erfüllt."):
+        (
+            "A strip [Fundament:sg] 2.0 m wide below [Wand:a] of 300 mm with [Moment:sg], "
+            "reinforced at top and bottom, on silty gravel. The base joint opens at the [Rand:sg] "
+            "of the [Fundamentsohle:sg], and the top [Bewehrung:sg] carries the weight above the "
+            "lifted-off part. Satisfied."),
+    (
+        "Ein Streifen 3.0 m breit und nur 0.35 m dick unter einer Wand von 250 mm, auf steifem "
+        "Lehm. So weit hinaus bleibt den Stäben genug gerade Länge: Sie enden gerade. Erfüllt."):
+        (
+            "A strip [Fundament:sg] 3.0 m wide and only 0.35 m thick below [Wand:a] of 250 mm, on "
+            "stiff loam. That far out, the bars keep enough straight length: they end straight. "
+            "Satisfied."),
+    (
+        "Eine runde Stütze ⌀400 in einer Bodenplatte von 0.3 m, darunter eine Vertiefung 2.2 × 2.2"
+        " m, 0.7 m dick, mit senkrechten Seiten. Durch die Platte geht nur, was die Pressung unter"
+        " der Sohle ausserhalb des Schnitts in der Platte trägt. Erfüllt."):
+        (
+            "A circular [Stütze:sg] ⌀400 in a base [Platte:sg] of 0.3 m, below it a thickening 2.2"
+            " × 2.2 m, 0.7 m thick, with vertical sides. Only the share carried by the contact "
+            "pressure under the [Fundamentsohle:sg] outside the [Nachweisschnitt:sg] in the "
+            "[Platte:sg] passes through the [Platte:sg]. Satisfied."),
+    "Vertiefung mit schrägen Seiten": "Thickening with sloping sides",
+    "Wand mit Moment": "[Wand:Sg] with [Moment:sg]",
+    "Streifen mit klaffender Fuge": "Strip [Fundament:sg] whose base joint opens",
 }

@@ -1,10 +1,10 @@
 ---
-erzeugt: 876161c18e2e
+erzeugt: c235f1c8e287
 art: thema
 tags: [thema]
 ---
 > [!abstract] Grundbruch
-> 23 Formeln, in der Folge, in der gerechnet wird.
+> 35 Formeln, in der Folge, in der gerechnet wird.
 
 ## Formeln
 
@@ -28,9 +28,21 @@ tags: [thema]
 18. [[Grösste Pressung im Kern]]
 19. [[Kleinste Pressung im Kern]]
 20. [[Mittlere Pressung]]
-21. [[Ausgriff der geneigten Seite]]
-22. [[Querschnittsfläche des Fundaments]]
-23. [[Querschnittsfläche der Auflast]]
+21. [[Relative Steifigkeit]]
+22. [[Mittlere statische Höhe]]
+23. [[Beginn der Verankerung]]
+24. [[Gerade Länge der Verankerung]]
+25. [[Lichter Abstand]]
+26. [[Rechnerische Überdeckung für die Verankerung]]
+27. [[Verankerungslänge nach Näherungsstufe 2]]
+28. [[Aufgebogener Schenkel]]
+29. [[Überdeckung unter der Lage]]
+30. [[Grösster Stababstand]]
+31. [[Bewehrung je Meter]]
+32. [[Ausgriff der geneigten Seite]]
+33. [[Querschnittsfläche des Fundaments]]
+34. [[Querschnittsfläche der Auflast]]
+35. [[Statische Höhe]]
 
 <!-- Ab hier von Hand: bleibt beim Neuerzeugen erhalten -->
 

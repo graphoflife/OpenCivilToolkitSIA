@@ -1,79 +1,62 @@
 """
-opencivil/nachweis/ueberdeckung.py -- die kleinste Überdeckung c_nom des Betonstahls.
+opencivil/nachweis/ueberdeckung.py -- welche Überdeckung c_nom die Norm für einen Betonstahl verlangt.
 
 VERANTWORTUNG:
-Was die Bewehrungsüberdeckung c_nom eines Betonstahls mindestens ist: je
-Expositionsklasse nach Tabelle 18 (SIA 262:2025, 5.2.2.4), und wo der Beton
-gegen den Boden kommt, nach 5.2.2.5 -- direkt auf den Boden 90 mm, auf
-vorbereiteten Untergrund 50 mm, auf eine genügend ebene Sauberkeitsschicht
-die Zahl der Tabelle.
+Die Überdeckung ist eine Eingabe, kein Nachweis (Benutzer, 2026-12-21):
+die Hilfe an ihrem Feld sagt, welche die Norm wann verlangt
+(:data:`HILFE`). Je nach Umgebung des Betons nach Tabelle 18 (SIA
+262:2025, 5.2.2.4), wo er gegen den Boden kommt nach 5.2.2.5 -- direkt
+auf den Boden 90 mm, auf vorbereiteten Untergrund 50 mm, auf eine genügend
+ebene Sauberkeitsschicht die Zahl der Tabelle --, immer mehr als Grösstkorn
+und Durchmesser der Stäbe (5.2.2.2); von allem gilt die grösste (5.2.2.1).
+Ein Fundament im Boden ist meist XC2 (Tabelle 1, 2.5.2.1). Die Zahlen am
+Seitenbild geprüft (2026-12-21).
 
-EINHEITEN:
-SI-Basis: m.
+Bis 2026-12-21 war die Überdeckung am Fundament ein Nachweis, mit dem
+Untergrund und der Expositionsklasse als Wahl.
 """
 
 from __future__ import annotations
 
-from opencivil.core.sprache import T, beschriftung
-from opencivil.core.wahl import Wahl
+from typing import Dict, List, Tuple
 
+from opencivil.core.sprache import T, normstelle, verbunden
+
+REFERENZ_IMMER = "SIA 262:2025, 5.2.2.1; 5.2.2.2"
 REFERENZ_TABELLE = "SIA 262:2025, 5.2.2.4, Tabelle 18"
 REFERENZ_BODEN = "SIA 262:2025, 5.2.2.5"
+REFERENZ_KLASSEN = "SIA 262:2025, 2.5.2.1, Tabelle 1"
 
-#: c_nom direkt auf den Boden und auf vorbereiteten Untergrund (5.2.2.5), in m.
-AUF_DEN_BODEN = 0.090
-AUF_VORBEREITETEN_UNTERGRUND = 0.050
+#: c_nom direkt auf den Boden und auf vorbereiteten Untergrund (5.2.2.5), in mm.
+AUF_DEN_BODEN = 90
+AUF_VORBEREITETEN_UNTERGRUND = 50
 
-
-class Expositionsklasse(Wahl):
-    """Die Expositionsklasse nach Tabelle 1, so weit sie Tabelle 18 unterscheidet."""
-
-    XC1 = "XC1"
-    XC2 = "XC2"
-    XC3 = "XC3"
-    XC4 = "XC4"
-    XD1 = "XD1"
-    XD2A = "XD2a"
-    XD2B = "XD2b"
-    XD3 = "XD3"
+#: Tabelle 18, Betonstahl: c_nom in mm je Expositionsklasse.
+TABELLE_18 = {"XC1": 20, "XC2": 35, "XC3": 35, "XC4": 40, "XD1": 40, "XD2a": 40, "XD2b": 55,
+              "XD3": 55}
 
 
-#: Tabelle 18, Betonstahl: c_nom in m je Expositionsklasse.
-TABELLE_18 = {
-    Expositionsklasse.XC1: 0.020, Expositionsklasse.XC2: 0.035, Expositionsklasse.XC3: 0.035,
-    Expositionsklasse.XC4: 0.040, Expositionsklasse.XD1: 0.040, Expositionsklasse.XD2A: 0.040,
-    Expositionsklasse.XD2B: 0.055, Expositionsklasse.XD3: 0.055,
-}
+def _tabelle() -> str:
+    """Tabelle 18 in einer Zeile: gleiche Zahlen zusammen, «XC2, XC3: 35 mm»."""
+    je_zahl: Dict[int, List[str]] = {}
+    for klasse, c in TABELLE_18.items():
+        je_zahl.setdefault(c, []).append(klasse)
+    return verbunden([T("{klassen}: {c} mm", klassen=verbunden(klassen, ", "), c=c)
+                      for c, klassen in je_zahl.items()], "; ")
 
 
-class Untergrund(Wahl):
-    """Worauf der Beton einer Fundation kommt (5.2.2.5)."""
-
-    SAUBERKEITSSCHICHT = ("sauberkeitsschicht", beschriftung(T("Sauberkeitsschicht")),
-                          T("Auf eine genügend ebene Sauberkeitsschicht: "
-                            "c_nom nach Tabelle 18."))
-    VORBEREITET = ("vorbereitet", beschriftung(T("vorbereiteter Untergrund")),
-                   T("Auf vorbereiteten Untergrund: c_nom mindestens "
-                     "50 mm."))
-    BODEN = ("boden", beschriftung(T("direkt auf den Boden")),
-             T("Direkt gegen das Erdreich betoniert: c_nom mindestens "
-               "90 mm."))
-
-
-def kleinste_ueberdeckung(untergrund: Untergrund, klasse: Expositionsklasse) -> float:
-    """
-    c_nom, das die Norm mindestens verlangt, auf der Seite gegen den Boden
-    -- in m. Gegen den Boden und auf vorbereitetem Untergrund ist es ein
-    Mindestwert; verlangt die Tabelle 18 für die Expositionsklasse mehr,
-    gilt das Grössere (nach Vorgabe, nicht nachgeschlagen).
-    """
-    if untergrund is Untergrund.BODEN:
-        return max(AUF_DEN_BODEN, TABELLE_18[klasse])
-    if untergrund is Untergrund.VORBEREITET:
-        return max(AUF_VORBEREITETEN_UNTERGRUND, TABELLE_18[klasse])
-    return TABELLE_18[klasse]
-
-
-def referenz(untergrund: Untergrund) -> str:
-    """Wo die Zahl steht: 5.2.2.5, dazu die Tabelle."""
-    return f"{REFERENZ_BODEN}; {REFERENZ_TABELLE}"
+#: Die Hilfe an den Feldern der Überdeckung: je Zeile ein Stichwort und was gilt.
+HILFE: Tuple[Tuple[str, str], ...] = (
+    (T("Gegen den Boden"),
+     T("direkt auf den Boden betoniert mindestens {boden} mm, auf vorbereiteten Untergrund "
+       "{untergrund} mm, auf eine ebene Sauberkeitsschicht wie nach der Umgebung ({stelle})",
+       boden=AUF_DEN_BODEN, untergrund=AUF_VORBEREITETEN_UNTERGRUND,
+       stelle=normstelle(REFERENZ_BODEN))),
+    (T("Nach der Umgebung"),
+     T("{tabelle} ({stelle})", tabelle=_tabelle(), stelle=normstelle(REFERENZ_TABELLE))),
+    (T("Fundament im Boden"),
+     T("meist XC2: nass, selten trocken ({stelle})", stelle=normstelle(REFERENZ_KLASSEN))),
+    (T("Immer"),
+     T("mehr als das Grösstkorn und der Durchmesser der Stäbe; von allem gilt die grösste "
+       "({stelle})", stelle=normstelle(REFERENZ_IMMER))),
+)

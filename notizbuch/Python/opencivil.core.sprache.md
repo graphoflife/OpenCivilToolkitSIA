@@ -1,5 +1,5 @@
 ---
-erzeugt: 57b81b3bdb00
+erzeugt: 1b5ba5282f37
 art: modul
 tags: [modul]
 ---
@@ -174,6 +174,7 @@ Setzt die Sprache einer Ausgabe, die keine nennt ([[opencivil.core.sprache#vorga
 - [[opencivil.fachwerkmodell.verfahren]]
 - [[opencivil.fachwerkmodell.werk]]
 - [[opencivil.fassung]]
+- [[opencivil.fundament.ausbildung]]
 - [[opencivil.fundament.baugrund]]
 - [[opencivil.fundament.bauteil]]
 - [[opencivil.fundament.biegung]]
@@ -182,7 +183,6 @@ Setzt die Sprache einer Ausgabe, die keine nennt ([[opencivil.core.sprache#vorga
 - [[opencivil.fundament.geometrie]]
 - [[opencivil.fundament.herleitung]]
 - [[opencivil.fundament.konstruktiv]]
-- [[opencivil.fundament.nachweise]]
 - [[opencivil.fundament.querkraft]]
 - [[opencivil.fundament.uebersicht]]
 - [[opencivil.geotechnik.ausmitte]]

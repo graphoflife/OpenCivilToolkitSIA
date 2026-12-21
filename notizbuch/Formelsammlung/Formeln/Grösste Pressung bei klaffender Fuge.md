@@ -1,5 +1,5 @@
 ---
-erzeugt: aaac04c48f39
+erzeugt: 494dac1a16da
 art: formel
 tags: [formel]
 normstelle: "Kap. 11.4"
@@ -13,6 +13,12 @@ $$
 \sigma_{N,max} = \frac{2 \cdot N_d}{3 \cdot B_y \cdot \left(\frac{B_x}{2} - \frac{\left|M_{x,S}\right|}{N_d}\right)}
 $$
 
+*In der Herleitung: «Grösste Pressung: die Fuge klafft, ein Dreieck»*
+
+$$
+\sigma_{N,max} = \frac{2 \cdot N_d}{3 \cdot \left(\frac{B}{2} - \frac{\left|M_S\right|}{N_d}\right)}
+$$
+
 ## Grössen
 
 | Zeichen | Bedeutung | Einheit | Woher |
@@ -21,6 +27,8 @@ $$
 | $B_y$ | Länge der Sohle in y | m | Vorgabe |
 | $B_x$ | Länge der Sohle in x | m | Vorgabe |
 | $M_{x,S}$ | – | kNm | [[Moment an der Sohle]] |
+| $B$ | Breite der Sohle | m | Vorgabe |
+| $M_S$ | – | kNm/m | [[Moment an der Sohle]] |
 
 ## Beispiel
 
@@ -32,6 +40,12 @@ $$
   &= \frac{2 \cdot 800\,\mathrm{kN}}{3 \cdot 2.2\,\mathrm{m} \cdot \left(\frac{2.6\,\mathrm{m}}{2} - \frac{\left|456\,\mathrm{kNm}\right|}{800\,\mathrm{kN}}\right)} \\
   &= 332.1\,\mathrm{kN}/\mathrm{m}^{2}
 \end{aligned}
+$$
+
+Mit den Zahlen aus dem Prüfprojekt «Jeder Nachweis»:
+
+$$
+\sigma_{N,max} = \frac{2 \cdot N_d}{3 \cdot \left(\frac{B}{2} - \frac{\left|M_S\right|}{N_d}\right)} = \frac{2 \cdot 150\,\mathrm{kN}/\mathrm{m}}{3 \cdot \left(\frac{2\,\mathrm{m}}{2} - \frac{\left|70\,\mathrm{kNm}/\mathrm{m}\right|}{150\,\mathrm{kN}/\mathrm{m}}\right)} = 187.5\,\mathrm{kN}/\mathrm{m}^{2}
 $$
 
 ## Im Code

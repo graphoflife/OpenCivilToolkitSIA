@@ -377,18 +377,24 @@ SAMMLUNG: Dict[str, Tuple[Beispiel, ...]] = {
               "Fundament gebunden. Erfüllt.")), name=T("Stütze mit Moment")),
         Beispiel(T("Vertiefung in der Bodenplatte"), PRUEF, (
             T("Eine runde Stütze ⌀400 in einer Bodenplatte von 0.3 m, darunter eine Vertiefung "
-              "2.2 × 2.2 m, 0.7 m dick, mit schrägen Seiten. Durch die Platte geht, was die "
-              "Pressung ausserhalb der Vertiefung trägt. Erfüllt.")), name=T("Stütze in der Bodenplatte")),
+              "2.2 × 2.2 m, 0.7 m dick, mit senkrechten Seiten. Durch die Platte geht nur, was "
+              "die Pressung unter der Sohle ausserhalb des Schnitts in der Platte trägt. "
+              "Erfüllt.")), name=T("Stütze in der Bodenplatte")),
     ),
     "streifenfundamente": (
         Beispiel(T("Streifen unter einer Aussenwand"), PRUEF, (
             T("Ein Streifen 1.2 m breit unter einer Aussenwand von 300 mm, die Bodenplatte nur "
               "innen, die Sohle 1.0 m tief im steifen Lehm, mit Moment und Querkraft aus der Wand. "
               "Erfüllt.")), name=T("Aussenwand")),
-        Beispiel(T("Breiter Streifen mit Haken"), PRUEF, (
+        Beispiel(T("Breiter Streifen mit geraden Stäben"), PRUEF, (
             T("Ein Streifen 3.0 m breit und nur 0.35 m dick unter einer Wand von 250 mm, auf "
-              "steifem Lehm. So weit hinaus bleibt den Stäben gerade Länge, und sie enden mit "
-              "Haken. Erfüllt.")), name=T("Innenwand")),
+              "steifem Lehm. So weit hinaus bleibt den Stäben genug gerade Länge: Sie enden "
+              "gerade. Erfüllt.")), name=T("Innenwand")),
+        Beispiel(T("Streifen mit klaffender Fuge"), PRUEF, (
+            T("Ein Streifen 2.0 m breit unter einer Wand von 300 mm mit Moment, oben und unten "
+              "bewehrt, auf siltigem Kies. Die Fuge klafft am Rand der Sohle, und die obere "
+              "Bewehrung trägt das Gewicht über dem abgehobenen Teil. Erfüllt.")),
+                 name=T("Wand mit Moment")),
     ),
     "pfaehle": (
         Beispiel(T("Bohrpfahl"), START, (

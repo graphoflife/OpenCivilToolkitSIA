@@ -1,5 +1,5 @@
 ---
-erzeugt: 4ccc8b45963c
+erzeugt: f4d06d2bc816
 art: formel
 tags: [formel]
 normstelle: "SIA 262:2025, 5.2.5.6, (108)"
@@ -36,7 +36,7 @@ $$
 
 ## Gebraucht von
 
-- [[Verankerungslänge mit Endhaken]]
+- [[Aufgebogener Schenkel]]
 
 ## Im Code
 
@@ -44,7 +44,7 @@ $$
 
 ## Themen
 
-- [[Verankerung]]
+- [[Fundament]]
 
 <!-- Ab hier von Hand: bleibt beim Neuerzeugen erhalten -->
 

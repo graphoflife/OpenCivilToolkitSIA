@@ -46,10 +46,9 @@ import math
 from dataclasses import dataclass, field
 from typing import Dict, List, Mapping, Optional, Sequence
 
-from opencivil.core.berechnung import Ausfuehrung, Eingabebezug, Eingaben, Prozedur, Vorgabe
+from opencivil.core.berechnung import Ausfuehrung, Eingabebezug, Eingaben
 from opencivil.core.einheiten import (
-    EINHEITSLOS, GRAD, KN, KN_PRO_M, KN_PRO_M3, KNM, KNM_PRO_M, M, M2, MM,
-    MN_PRO_M2, Groesse,
+    EINHEITSLOS, GRAD, KN, KN_PRO_M, KN_PRO_M3, KNM, KNM_PRO_M, M, MM, MN_PRO_M2, Groesse,
 )
 from opencivil.core.protokoll import Abschnitt, Protokoll
 from opencivil.core.rechenobjekt import Bauteilprozedur, Rechenobjekt
@@ -60,12 +59,11 @@ from opencivil.core.wert import kennung_aus
 from opencivil.fundament.geometrie import (
     Form, Geometrie, Plattenseiten, Seiten, Stuetzenform, pruefen, quer,
 )
-from opencivil.fundament.pressung import Pressung, sohlpressung
+from opencivil.fundament.pressung import STARR, Pressung, sohlpressung
 from opencivil.geotechnik.boden import Bodenwert
 from opencivil.material.basis import Baustoff, erdbeschleunigung
+from opencivil.nachweis import ueberdeckung
 from opencivil.nachweis.rissanforderung import Rissanforderung
-from opencivil.nachweis.ueberdeckung import Expositionsklasse, Untergrund
-from opencivil.nachweis.verankerung import Endausbildung
 from opencivil.querschnitt.platte import Richtung
 
 #: Unter welchem Thema die Herleitung in der Formelsammlung steht.
@@ -176,9 +174,6 @@ def _form(form: Form, seiten: Seiten, streifen: bool) -> List[Feld]:
     if form is Form.TROG or (form is Form.VERTIEFUNG and seiten is Seiten.GENEIGT):
         felder.append(Feld("alpha", r"\alpha", GRAD, T("Neigung der Seiten gegen die Waagrechte"),
                            1, beschriftung=T("Neigung"), schritt=5))
-    if form is Form.VERTIEFUNG:
-        felder.append(Feld("h_P", "h_P", M, T("Dicke der Bodenplatte"), 2,
-                           beschriftung=T("Dicke der Bodenplatte"), schritt=0.05))
     return felder
 
 
@@ -196,12 +191,22 @@ def _wand() -> List[Feld]:
     return [Feld("c_x", "c", M, T("Dicke der Wand"), 2, beschriftung=T("Dicke"), schritt=0.05)]
 
 
-def _auflast() -> List[Feld]:
+def _auflast(form: Form, plattenseiten: Plattenseiten = Plattenseiten.BEIDE) -> List[Feld]:
+    """
+    Boden über dem Fundament -- in einer Bodenplatte nur ausserhalb der
+    Aussenwand: am Streifen mit der Platte auf einer Seite, jenseits der
+    Wand; liegt die Platte ringsum oder auf beiden Seiten, keiner
+    (Benutzer, 2026-12-21).
+    """
+    if form is Form.VERTIEFUNG and plattenseiten is not Plattenseiten.EINE:
+        return []
+    hinweis = (T("ausserhalb der Wand, über der Oberkante; 0 ohne Auflast")
+               if form is Form.VERTIEFUNG else
+               T("über der Oberkante an der Stütze; 0 ohne Auflast"))
     return [Feld("gamma_A", r"\gamma_A", KN_PRO_M3, T("Raumlast der Auflast"), 1,
                  beschriftung=T("Raumlast"), schritt=0.5),
             Feld("h_A", "h_A", M, T("Höhe der Auflast über dem Fundament"), 2,
-                 beschriftung=T("Höhe"), schritt=0.05,
-                 hinweis=T("über der Oberkante an der Stütze; 0 ohne Auflast"))]
+                 beschriftung=T("Höhe"), schritt=0.05, hinweis=hinweis)]
 
 
 def _bewehrung(oben: bool, streifen: bool) -> List[Feld]:
@@ -224,13 +229,13 @@ def _bewehrung(oben: bool, streifen: bool) -> List[Feld]:
                  Feld("s_y", "s_y", MM, T("Teilung der Bewehrung unten in y"), 0,
                       beschriftung=T("Teilung y"), schritt=10)]
     felder = [Feld("c_u", "c_u", MM, T("Überdeckung unten"), 0, beschriftung=T("Überdeckung unten"),
-                   schritt=5),
+                   schritt=5, hilfe=ueberdeckung.HILFE),
               Feld("c_R", "c_R", MM, T("Überdeckung am Rand, vor den Stabenden"), 0,
-                   beschriftung=T("Überdeckung seitlich"), schritt=5),
+                   beschriftung=T("Überdeckung seitlich"), schritt=5, hilfe=ueberdeckung.HILFE),
               *unten]
     if oben:
         felder += [Feld("c_o", "c_o", MM, T("Überdeckung oben"), 0,
-                        beschriftung=T("Überdeckung oben"), schritt=5),
+                        beschriftung=T("Überdeckung oben"), schritt=5, hilfe=ueberdeckung.HILFE),
                    Feld("phi_o", r"\varnothing_o", MM, T("Durchmesser der Bewehrung oben"), 0,
                         beschriftung=T("Ø oben"), schritt=2,
                         hinweis=T("in beiden Richtungen derselbe")),
@@ -239,19 +244,19 @@ def _bewehrung(oben: bool, streifen: bool) -> List[Feld]:
     return felder
 
 
-def _bodenplatte(form: Form, streifen: bool) -> List[Feld]:
+def _bodenplatte(form: Form) -> List[Feld]:
+    """
+    Die Platte neben der Vertiefung: ihre Dicke und ihre untere Bewehrung.
+    Was ihren Schnitt quert, ist die Pressung unter der Sohle jenseits davon
+    -- keine Einzugsfläche (Benutzer, 2026-12-21).
+    """
     if form is not Form.VERTIEFUNG:
         return []
-    einzug = (Feld("b_E", "b_E", M, T("Einzugsbreite der Bodenplatte"), 2,
-                   beschriftung=T("Einzugsbreite"), schritt=0.1,
-                   hinweis=T("über diese Breite verteilt sich die Last gleichmässig"))
-              if streifen else
-              Feld("A_E", "A_E", M2, T("Einzugsfläche der Bodenplatte"), 2,
-                   beschriftung=T("Einzugsfläche"), schritt=0.5,
-                   hinweis=T("über diese Fläche verteilt sich die Last gleichmässig")))
-    return [Feld("phi_P", r"\varnothing_P", MM, T("Durchmesser der Bewehrung unten in der "
+    return [Feld("h_P", "h_P", M, T("Dicke der Bodenplatte"), 2, beschriftung=T("Dicke"),
+                 schritt=0.05),
+            Feld("phi_P", r"\varnothing_P", MM, T("Durchmesser der Bewehrung unten in der "
                                                   "Bodenplatte"), 0,
-                 beschriftung=T("Ø Bodenplatte"), schritt=2), einzug]
+                 beschriftung=T("Ø unten"), schritt=2)]
 
 
 def _baugrund() -> List[Feld]:
@@ -284,10 +289,10 @@ BAUGRUND = Gruppe(T("Baugrund"), _baugrund)
 VORGABEN_EINZEL = (
     Gruppe(T("Form"), lambda form, seiten: _form(form, seiten, False), nach=("form", "seiten")),
     Gruppe(T("Stütze"), _stuetze, nach=("stuetzenform",)),
-    Gruppe(T("Auflast"), _auflast),
+    Gruppe(T("Auflast"), _auflast, nach=("form",)),
     Gruppe(T("Bewehrung"), lambda oben: _bewehrung(oben, False), nach=("oben",),
            stellungen=(("oben", (False, True)),)),
-    Gruppe(T("Bodenplatte"), lambda form: _bodenplatte(form, False), nach=("form",)),
+    Gruppe(T("Bodenplatte"), _bodenplatte, nach=("form",)),
     BAUGRUND,
     Gruppe(T("Beiwerte"), _beiwerte),
 )
@@ -296,10 +301,10 @@ VORGABEN_EINZEL = (
 VORGABEN_STREIFEN = (
     Gruppe(T("Form"), lambda form, seiten: _form(form, seiten, True), nach=("form", "seiten")),
     Gruppe(T("Wand"), _wand),
-    Gruppe(T("Auflast"), _auflast),
+    Gruppe(T("Auflast"), _auflast, nach=("form", "plattenseiten")),
     Gruppe(T("Bewehrung"), lambda oben: _bewehrung(oben, True), nach=("oben",),
            stellungen=(("oben", (False, True)),)),
-    Gruppe(T("Bodenplatte"), lambda form: _bodenplatte(form, True), nach=("form",)),
+    Gruppe(T("Bodenplatte"), _bodenplatte, nach=("form",)),
     BAUGRUND,
     Gruppe(T("Beiwerte"), _beiwerte),
 )
@@ -346,6 +351,23 @@ class Bewehrung:
     def d_oben(self, h_s: float) -> float:
         """Die statische Höhe der oberen Bewehrung: bis zur Mitte ihrer beiden Lagen."""
         return h_s - self.c_o - self.phi_o
+
+
+@dataclass(frozen=True)
+class Stabende:
+    """
+    Wie die unteren Stäbe einer Richtung am Rand enden, in m (:mod:`.ausbildung`):
+    gerade bis vor den Rand, wo ``gerade`` die Verankerungslänge ``l_bd``
+    fasst; sonst dort um ``schenkel`` aufgebogen und, wo auch das nicht
+    reicht, oben um ``oben`` weitergeführt. ``reicht``: ob es so reicht.
+    """
+
+    richtung: Richtung
+    l_bd: float
+    gerade: float
+    schenkel: float = 0.0
+    oben: float = 0.0
+    reicht: bool = True
 
 
 @dataclass(frozen=True)
@@ -421,10 +443,25 @@ class Fundamentbefund:
     M_G: float = 0.0
     """Das Moment des Gewichts um die Mitte der Sohle, ohne Beiwert -- null, wo es mittig liegt."""
     faelle: List[Lastfall] = field(default_factory=list)
+    K: Dict[Richtung, float] = field(default_factory=dict)
+    """Die relative Steifigkeit gegenüber dem Boden, je Richtung (:mod:`.ausbildung`)."""
+    stabenden: Dict[Richtung, Stabende] = field(default_factory=dict)
+    """Wie die unteren Stäbe je Richtung enden -- beim Streifen nur quer."""
+    hinweise: List[str] = field(default_factory=list)
+    """Was die Rechnung als Hinweis meldet: die Zusammenfassung zeigt es unter den Nachweisen."""
 
     @property
     def bereit(self) -> bool:
         return not self.meldungen
+
+    @property
+    def starr(self) -> bool:
+        """
+        Ob das Fundament in jeder Richtung starr ist, K ≥ 0.1 (Kap. 11.3):
+        so rechnet die Setzung, die es bindet, starr oder schlaff
+        (:mod:`opencivil.projekt.aufbau.fundament`).
+        """
+        return all(k >= STARR for k in self.K.values())
 
     @property
     def G(self) -> float:
@@ -465,9 +502,6 @@ class Betonfundament(Rechenobjekt):
                  seiten: Seiten = Seiten.GENEIGT,
                  plattenseiten: Plattenseiten = Plattenseiten.BEIDE,
                  zuunterst: Richtung = Richtung.X, oben: bool = False,
-                 untergrund: Untergrund = Untergrund.SAUBERKEITSSCHICHT,
-                 expositionsklasse: Expositionsklasse = Expositionsklasse.XC2,
-                 endausbildung: Endausbildung = Endausbildung.AUFGEBOGEN,
                  rissanforderung: Rissanforderung = Rissanforderung.NORMAL,
                  boden: Optional[Baustoff] = None) -> None:
         super().__init__(name, kennung, praefix)
@@ -478,9 +512,6 @@ class Betonfundament(Rechenobjekt):
         self.plattenseiten = plattenseiten
         self.zuunterst = Richtung.X if self.STREIFEN else zuunterst
         self.oben = oben
-        self.untergrund = untergrund
-        self.expositionsklasse = expositionsklasse
-        self.endausbildung = endausbildung
         self.rissanforderung = rissanforderung
         self.beton, self.stahl, self.boden = beton, stahl, boden
         self.kombinationen = list(kombinationen)
@@ -550,8 +581,12 @@ class Betonfundament(Rechenobjekt):
             phi_o=zahl("phi_o"), s_o=zahl("s_o"), c_o=zahl("c_o"))
 
     def rechnen_und_schreiben(self, e: Eingaben, p: Protokoll) -> Fundamentbefund:
-        """Die Form geprüft, Gewicht und Sohle gerechnet, die Herleitung geschrieben."""
-        from opencivil.fundament import herleitung
+        """
+        Die Form geprüft, Gewicht und Sohle gerechnet, die Herleitung
+        geschrieben -- dazu, was gewählt ist statt nachgewiesen
+        (:mod:`.ausbildung`).
+        """
+        from opencivil.fundament import ausbildung, herleitung
 
         g = self.geometrie(e)
         befund = Fundamentbefund(g, self.bewehrung(e), meldungen=pruefen(g))
@@ -562,10 +597,11 @@ class Betonfundament(Rechenobjekt):
         rho_g = e.g("rho_sb").si * e.g("g").si
         befund.V_F = g.volumen
         befund.G_F = rho_g * befund.V_F
-        h_A = e.g("h_A").si
+        # Ohne Felder der Auflast -- in der Bodenplatte innen -- liegt keine.
+        h_A, gamma_A = ((e.g("h_A").si, e.g("gamma_A").si) if e.hat("h_A") else (0.0, 0.0))
         befund.V_A = g.auflastvolumen(h_A)
-        befund.G_A = e.g("gamma_A").si * befund.V_A
-        befund.M_G = rho_g * g.volumen_moment_x + e.g("gamma_A").si * g.auflast_moment_x(h_A)
+        befund.G_A = gamma_A * befund.V_A
+        befund.M_G = rho_g * g.volumen_moment_x + gamma_A * g.auflast_moment_x(h_A)
         for k in self.kombinationen:
             N = k.N.si
             M_x = k.M_x.si + k.V_x.si * g.h
@@ -580,6 +616,7 @@ class Betonfundament(Rechenobjekt):
                 fall.pressungen[faktor] = sohlpressung(s.N, s.M_x, s.M_y, g.B_x, g.B_y)
             befund.faelle.append(fall)
         herleitung.rechnung_schreiben(self, befund, e, p)
+        ausbildung.schreiben(self, befund, e, p)
         return befund
 
 

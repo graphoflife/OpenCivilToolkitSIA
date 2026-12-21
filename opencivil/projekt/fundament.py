@@ -49,7 +49,7 @@ from types import SimpleNamespace
 from typing import Any, Callable, ClassVar, Dict, List, NamedTuple, Optional, Tuple
 
 from opencivil.core.einheiten import (
-    GRAD, KN, KN_PRO_M, KN_PRO_M3, KNM, KNM_PRO_M, M, M2, MM, Groesse,
+    GRAD, KN, KN_PRO_M, KN_PRO_M3, KNM, KNM_PRO_M, M, MM, Groesse,
 )
 from opencivil.core.sprache import T, verbunden
 from opencivil.core.vorgaben import Feld, Gruppe
@@ -64,8 +64,6 @@ from opencivil.geotechnik.setzung import VORGABEN as SETZUNGSVORGABEN
 from opencivil.geotechnik.tragfaehigkeit import Abscheren
 from opencivil.geotechnik.verhalten import Verhalten
 from opencivil.nachweis.rissanforderung import Rissanforderung
-from opencivil.nachweis.ueberdeckung import Expositionsklasse, Untergrund
-from opencivil.nachweis.verankerung import Endausbildung
 from opencivil.projekt.boden import MitSchichten
 from opencivil.projekt.eintraege import BauteilEintrag, Beschreibung, angehaengt
 from opencivil.projekt.fallnamen import Fallnamen
@@ -256,17 +254,6 @@ class Fundamenteintrag(MitSchichten, BauteilEintrag):
     s_o: float = bereich(200.0, heisst=T("Teilung oben s_o"), einheit=MM, ueber=0.0)
     phi_P: float = bereich(12.0, heisst=T("Durchmesser in der Bodenplatte ⌀_P"), einheit=MM,
                            ueber=0.0)
-    endausbildung: Endausbildung = Endausbildung.AUFGEBOGEN
-    """
-    Wie die Stäbe am Rand enden: aufgebogen, wie im Kern (Benutzer,
-    2026-12-19). Bei einem gedrungenen Fundament bleibt vom Beginn der
-    Verankerung (SIA 262:2025, 5.5.3.7) bis zum Rand keine gerade Länge;
-    bis 2026-12-19 kam ein neues Fundament mit geraden Stäben, und seine
-    Verankerung stand auf 0.00.
-    """
-
-    untergrund: Untergrund = Untergrund.SAUBERKEITSSCHICHT
-    expositionsklasse: Expositionsklasse = Expositionsklasse.XC2
     rissanforderung: Rissanforderung = Rissanforderung.NORMAL
 
     gamma_G_sup: float = bereich(1.35, heisst=T("Lastbeiwert γ_G,sup"), ueber=0.0)
@@ -324,8 +311,7 @@ class Fundamenteintrag(MitSchichten, BauteilEintrag):
     def wahlen(self) -> Dict[str, Any]:
         """Die Wahlen, wie der Kern sie nimmt (:class:`~opencivil.fundament.bauteil.Betonfundament`)."""
         return {"form": self.form, "seiten": self.seiten, "oben": self.oben,
-                "untergrund": self.untergrund, "expositionsklasse": self.expositionsklasse,
-                "endausbildung": self.endausbildung, "rissanforderung": self.rissanforderung}
+                "rissanforderung": self.rissanforderung}
 
     # -- Fuer die Oberflaeche -------------------------------------------------
 
@@ -446,7 +432,6 @@ class EinzelfundamentEintrag(Fundamenteintrag):
     zuunterst: Richtung = Richtung.X
     """Welche Lage der unteren Bewehrung zuunterst liegt."""
 
-    A_E: float = bereich(25.0, heisst=T("Einzugsfläche A_E"), einheit=M2, ueber=0.0)
     kombinationen: List[FundamentkombinationEintrag] = field(default_factory=list)
 
     @classmethod
@@ -487,7 +472,6 @@ class StreifenfundamentEintrag(Fundamenteintrag):
     plattenseiten: Plattenseiten = Plattenseiten.BEIDE
     """In einer Bodenplatte: auf beiden Seiten oder nur auf einer, +x -- die Aussenwand."""
 
-    b_E: float = bereich(5.0, heisst=T("Einzugsbreite b_E"), einheit=M, ueber=0.0)
     kombinationen: List[StreifenkombinationEintrag] = field(default_factory=list)
 
     @classmethod

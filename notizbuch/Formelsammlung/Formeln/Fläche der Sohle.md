@@ -1,5 +1,5 @@
 ---
-erzeugt: f561f05dd88b
+erzeugt: 96d06ac104c6
 art: formel
 tags: [formel]
 ---
@@ -42,6 +42,7 @@ $$
 
 ## Gebraucht von
 
+- [[Querschnittsfläche der Auflast]]
 - [[Volumen der Auflast]]
 
 ## Im Code

@@ -1,5 +1,5 @@
 ---
-erzeugt: 4fe96d35bec1
+erzeugt: 3ad57f8d043e
 art: modul
 tags: [modul]
 ---
@@ -270,7 +270,7 @@ N/A, bei der Ausmitte `e_x/B_x`, `e_y/B_y` – für die Probe.
 
 ## Gebraucht von
 
-- [[opencivil.fundament.baugrund]]
+- [[opencivil.fundament.ausbildung]]
 - [[opencivil.fundament.bauteil]]
 - [[opencivil.fundament.herleitung]]
 - [[opencivil.fundament.schnitte]]

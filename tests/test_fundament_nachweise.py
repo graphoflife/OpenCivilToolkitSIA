@@ -3,9 +3,10 @@ tests/test_fundament_nachweise.py -- die Nachweise der Fundamente aus Stahlbeton
 
 Das Beispiel des Plans (ein Streifen 3 m unter einer Wand 0.4 m), je Nachweis
 eine Rechnung von Hand, das Durchstanzen gegen die App «Durchstanzen» mit
-denselben Zahlen, der Schnitt in der Bodenplatte nach Figur 24c -- und für
-jede Form und Spielart, dass jede Formel der Herleitung rechnet, was sie
-zeigt.
+denselben Zahlen, der Schnitt in der Bodenplatte nach Figur 24c, was gewählt
+ist statt nachgewiesen -- Stabenden, Steifigkeit, Hinweise zur Bewehrung --
+und für jede Form und Spielart, dass jede Formel der Herleitung rechnet, was
+sie zeigt.
 """
 
 from __future__ import annotations
@@ -16,7 +17,7 @@ from itertools import product
 
 from opencivil.core import formelbaum as fb
 from opencivil.core.einheiten import (
-    EINHEITSLOS, GRAD, KN, KN_PRO_M, KN_PRO_M3, KNM, KNM_PRO_M, M, M2, MM, MN_PRO_M2, Groesse,
+    EINHEITSLOS, GRAD, KN, KN_PRO_M, KN_PRO_M3, KNM, KNM_PRO_M, M, MM, MN_PRO_M2, Groesse,
 )
 from opencivil.core.nachweis import Stand
 from opencivil.core.rechenwerk import Rechenwerk
@@ -29,7 +30,6 @@ from opencivil.fundament.pressung import streifenpressung
 from opencivil.material.beton import beton
 from opencivil.material.betonstahl import betonstahl
 from opencivil.nachweis import oertliche_pressung, ueberdeckung, verankerung
-from opencivil.nachweis.verankerung import Endausbildung
 from opencivil.projekt import Projekt
 from opencivil.querschnitt.platte import Richtung
 
@@ -54,7 +54,7 @@ def vorgaben(**mehr):
              c_u=Groesse(50, MM), c_R=Groesse(50, MM), phi_x=Groesse(16, MM), s_x=Groesse(150, MM),
              phi_y=Groesse(16, MM), s_y=Groesse(150, MM), c_o=Groesse(40, MM),
              phi_o=Groesse(12, MM), s_o=Groesse(200, MM), phi_P=Groesse(12, MM),
-             A_E=Groesse(25, M2), b_E=Groesse(5, M), M_E=Groesse(30, MN_PRO_M2),
+             M_E=Groesse(30, MN_PRO_M2),
              gamma_G_sup=Groesse(1.35, EINHEITSLOS), gamma_G_inf=Groesse(1.0, EINHEITSLOS),
              gamma_G_kipp=Groesse(0.9, EINHEITSLOS), D_max=Groesse(32, MM))
     v.update(mehr)
@@ -198,31 +198,46 @@ class TestDurchstanzenWieDieApp(unittest.TestCase):
 class TestBodenplatte(unittest.TestCase):
     """
     Figur 24c: der Schnitt in der Platte 0.5·d_v innerhalb der einspringenden
-    Ecke, d_v der Platte. Die Vertiefung ist oben 2.4 + 2·0.3/tan 60°
-    breit; der Schnitt umschliesst ein Rechteck, dessen Seiten länger als
-    3·d_v sind: es zählen nur die Ecken, 4 · 2 · 1.5·d_v (Figur 23a).
+    Ecke, d_v der Platte. Die ganze Last steht auf der Sohle der Vertiefung;
+    durch den Schnitt geht, was die Pressung unter der Sohle ausserhalb von
+    ihm trägt. Mit senkrechten Seiten liegt er 0.5·d_v innerhalb der Sohle
+    und umschliesst ein Rechteck, dessen Seiten länger als 3·d_v sind: es
+    zählen nur die Ecken, 4 · 2 · 1.5·d_v (Figur 23a). Geneigt reicht die
+    Vertiefung oben 0.3/tan 60° = 173 mm über die Sohle hinaus, mehr als
+    0.5·d_v = 119 mm: der Schnitt umschliesst die Sohle, und durch ihn geht
+    nichts.
     """
 
+    D_P = 0.300 - 0.050 - 0.012
+
     def test_schnitt(self):
-        _, loesung, _ = rechnen(form=Form.VERTIEFUNG,
+        _, loesung, _ = rechnen(form=Form.VERTIEFUNG, seiten=Seiten.SENKRECHT,
                                 kombinationen=[kombination("LK", TS, 1200)])
-        d_P = 0.300 - 0.050 - 0.012
-        zu = 2 * 0.3 / math.tan(math.radians(60))
-        A_u = (2.4 + zu - d_P) * (2.0 + zu - d_P)
+        A_u = (2.4 - self.D_P) * (2.0 - self.D_P)
         self.assertAlmostEqual(wert(loesung, "durchstanzen_platte.lk.A_u"), A_u, places=9)
-        self.assertAlmostEqual(wert(loesung, "durchstanzen_platte.lk.u"), 12 * d_P, places=9)
+        self.assertAlmostEqual(wert(loesung, "durchstanzen_platte.lk.u"), 12 * self.D_P, places=9)
         self.assertAlmostEqual(wert(loesung, "durchstanzen_platte.lk.V_red"),
-                               1200e3 / 25.0 * (25.0 - A_u), places=6)
+                               1200e3 * (1.0 - A_u / (2.4 * 2.0)), places=6)
 
     def test_streifen_mit_platte(self):
-        """Die Last über b_E = 5 m; der Schnitt 0.5·d_v vor der Ecke, gezählt bis zur Mitte von b_E."""
-        _, loesung, _ = rechnen(Streifenfundament, form=Form.VERTIEFUNG,
+        """Der Schnitt 0.5·d_v vor der Ecke; jenseits die gleichmässige Pressung N/B."""
+        _, loesung, _ = rechnen(Streifenfundament, form=Form.VERTIEFUNG, seiten=Seiten.SENKRECHT,
                                 kombinationen=[kombination("LK", TS, 500, streifen=True)])
-        d_P = 0.300 - 0.050 - 0.012
-        zu = 0.3 / math.tan(math.radians(60))
-        x_V = 1.2 + zu - d_P / 2
+        x_V = 1.2 - self.D_P / 2
         self.assertAlmostEqual(wert(loesung, "querkraft_platte.lk.V_Ed"),
-                               500e3 / 5.0 * (2.5 - x_V), places=6)
+                               500e3 / 2.4 * (1.2 - x_V), places=6)
+
+    def test_geneigt_ohne_nachweis(self):
+        """Umschliesst der Schnitt die Sohle, stellt sich die Frage nicht: keine Zeile."""
+        for klasse, thema in ((Einzelfundament, "Durchstanzen der Bodenplatte"),
+                              (Streifenfundament, "Querkraft der Bodenplatte")):
+            with self.subTest(thema=thema):
+                streifen = klasse is Streifenfundament
+                loesung = rechnen(klasse, Form.VERTIEFUNG, seiten=Seiten.GENEIGT,
+                                  kombinationen=[kombination("LK", TS, 800,
+                                                             streifen=streifen)])[1]
+                self.assertEqual([u.name for u in loesung.urteile if u.name.startswith(thema)],
+                                 [])
 
 
 class TestVonHand(unittest.TestCase):
@@ -230,7 +245,8 @@ class TestVonHand(unittest.TestCase):
 
     @classmethod
     def setUpClass(cls):
-        cls.fundament, cls.loesung, _ = rechnen(oben=True, endausbildung=Endausbildung.AUFGEBOGEN)
+        cls.fundament, cls.loesung, _ = rechnen(oben=True)
+        cls.befund = cls.loesung.befund(cls.fundament.rechnung.id)
 
     def grad(self, name):
         return urteil(self.loesung, name).erfuellungsgrad.si
@@ -259,28 +275,61 @@ class TestVonHand(unittest.TestCase):
         self.assertAlmostEqual(self.grad("Mindestbewehrung gegen Risse – unten, x-Richtung"),
                                a_s * 500e6 / (0.25 * 0.8 * f_ctm), places=9)
 
-    def test_verankerung_aufgebogen(self):
+    def test_stabenden_aufgebogen(self):
         """
-        Die Verankerung beginnt am Rand: 0.2 + 3·0.534 > 1.2. Es bleibt der
-        lotrechte Schenkel 600 − 50 − 40 = 510 mm gegen (108) mit c_d = 50 mm.
+        Die Verankerung beginnt am Rand: 0.2 + 3·0.534 > 1.2, gerade bleibt
+        nichts. l_bd nach (108) mit σ_sd = f_yd und c_d = 50 mm; der Schenkel
+        am Rand bringt sie ganz, Platz hätte er für 600 − 50 − 40 = 510 mm.
         """
         l_bd = (50 * 16 * (F_YD / 435) ** 1.5 * (25 / F_CK) ** 0.5 * (16 / 20) ** (1 / 3)
-                * (1.5 * 16 / 50) ** 0.5)
-        self.assertAlmostEqual(self.grad("Verankerung – x-Richtung"), 510 / l_bd, places=9)
-
-    def test_stababstand_und_querbewehrung(self):
-        self.assertAlmostEqual(self.grad("Stababstand – unten, x-Richtung"), 300 / 150)
-        self.assertAlmostEqual(self.grad("Querbewehrung – x-Richtung"), 5.0)
-
-    def test_ueberdeckung(self):
-        """Auf der Sauberkeitsschicht nach Tabelle 18, XC2: 35 mm gegen c_u = 50 mm."""
-        self.assertAlmostEqual(self.grad("Überdeckung – unten"), 50 / 35)
+                * (1.5 * 16 / 50) ** 0.5) / 1e3
+        ende = self.befund.stabenden[Richtung.X]
+        self.assertAlmostEqual(ende.l_bd, l_bd, places=9)
+        self.assertEqual((ende.gerade, ende.oben, ende.reicht), (0.0, 0.0, True))
+        self.assertAlmostEqual(ende.schenkel, l_bd, places=9)
 
     def test_steifigkeit(self):
-        """K = E_cm/(12·M_E)·(h/B)³."""
+        """K = E_cm/(12·M_E)·(h/B)³ je Richtung -- über 0.1: starr, ohne Hinweis."""
         E_cm = self.kennwert("E_cm")
-        K = E_cm / 30e6 / 12 * (0.6 / 2.4) ** 3
-        self.assertAlmostEqual(self.grad("Steifigkeit gegenüber dem Boden – x-Richtung"), K / 0.1)
+        self.assertAlmostEqual(self.befund.K[Richtung.X], E_cm / 30e6 / 12 * (0.6 / 2.4) ** 3)
+        self.assertTrue(self.befund.starr)
+
+    def test_kein_hinweis(self):
+        """s = 150 mm unter s_max = 300 mm, in beiden Richtungen gleich viel: nichts zu sagen."""
+        self.assertEqual(self.befund.hinweise, [])
+
+    def test_gewaehlt_statt_nachgewiesen(self):
+        """Stababstand, Querbewehrung, Überdeckung, Verankerung und Steifigkeit sind kein Nachweis."""
+        themen = {u.name.split(" – ")[0] for u in self.loesung.urteile}
+        for thema in ("Stababstand", "Querbewehrung", "Überdeckung", "Verankerung",
+                      "Steifigkeit gegenüber dem Boden"):
+            self.assertNotIn(thema, themen)
+
+
+class TestHinweise(unittest.TestCase):
+    """
+    Was eine Regel nicht einhält, sagt ein Hinweis: s_x = 350 mm über
+    300 mm, ⌀6 @ 300 in y weniger als 20 % von ⌀16 @ 350 in x, und auf
+    einem Boden mit M_E = 3000 MN/m² ist das Fundament nicht starr.
+    """
+
+    def test_drei_hinweise(self):
+        f, loesung, _ = rechnen(mehr=dict(s_x=Groesse(350, MM), phi_y=Groesse(6, MM),
+                                          s_y=Groesse(300, MM), M_E=Groesse(3000, MN_PRO_M2)))
+        befund = loesung.befund(f.rechnung.id)
+        self.assertFalse(befund.starr)
+        self.assertEqual(len(befund.hinweise), 3, befund.hinweise)
+
+    def test_streifen_reicht_nicht(self):
+        """⌀25 in 0.3 m Höhe auf 0.6 m Breite: auch oben weitergeführt reicht es nicht."""
+        f, loesung, _ = rechnen(Streifenfundament, mehr=dict(
+            B_x=Groesse(0.6, M), h=Groesse(0.3, M), c_x=Groesse(0.3, M), phi_x=Groesse(25, MM)),
+            kombinationen=[kombination("LK", TS, 100, streifen=True)])
+        befund = loesung.befund(f.rechnung.id)
+        ende = befund.stabenden[Richtung.X]
+        self.assertFalse(ende.reicht)
+        self.assertAlmostEqual(ende.oben, 0.6 - 2 * 0.05)
+        self.assertEqual(len(befund.hinweise), 1, befund.hinweise)
 
 
 class TestObereBewehrung(unittest.TestCase):
@@ -289,6 +338,13 @@ class TestObereBewehrung(unittest.TestCase):
     unter γ_G,inf klafft die Fuge. Das Gewicht über dem abgehobenen Teil
     jenseits des Anschnitts hängt mit γ_G,sup an der oberen Bewehrung.
     """
+
+    def test_ohne_klaffende_fuge_keine_zeile(self):
+        """Klafft die Fuge nicht, stellt sich die Frage nicht."""
+        loesung = rechnen(Streifenfundament, oben=True, kombinationen=[
+            kombination("LK", TS, 500, streifen=True)])[1]
+        self.assertEqual([u.name for u in loesung.urteile if u.name.startswith("Biegung oben")],
+                         [])
 
     def test_ohne_obere_bewehrung_verfehlt(self):
         loesung = rechnen(Streifenfundament, kombinationen=[
@@ -319,9 +375,8 @@ class TestJedeFormelRechnet(unittest.TestCase):
     """Für jede Form und Spielart: jede Formel der Herleitung rechnet, was sie zeigt."""
 
     def test_alle_formen(self):
-        for klasse, form, seiten, oben, ende in product(
-                (Einzelfundament, Streifenfundament), Form, Seiten, (False, True),
-                (Endausbildung.GERADE, Endausbildung.AUFGEBOGEN)):
+        for klasse, form, seiten, oben in product(
+                (Einzelfundament, Streifenfundament), Form, Seiten, (False, True)):
             streifen = klasse is Streifenfundament
             kombinationen = [kombination("LK 1", TS, 1200, 150, 0 if streifen else 80, 30,
                                          streifen=streifen),
@@ -329,20 +384,36 @@ class TestJedeFormelRechnet(unittest.TestCase):
                                          streifen=streifen),
                              kombination("Gebrauch", GZ, 850, 60, streifen=streifen)]
             with self.subTest(klasse=klasse.__name__, form=form.value, seiten=seiten.value,
-                              oben=oben, ende=ende.value):
-                loesung = rechnen(klasse, form, kombinationen, seiten=seiten, oben=oben,
-                                  endausbildung=ende)[1]
+                              oben=oben):
+                loesung = rechnen(klasse, form, kombinationen, seiten=seiten, oben=oben)[1]
                 self.assertEqual(falsch_gerechnet(loesung), [])
 
     def test_rund_und_einseitig(self):
-        for kw in (dict(stuetzenform=Stuetzenform.RUND),
-                   dict(stuetzenform=Stuetzenform.RUND, endausbildung=Endausbildung.HAKEN)):
-            for form in Form:
-                with self.subTest(form=form.value, **{k: v.value for k, v in kw.items()}):
-                    self.assertEqual(falsch_gerechnet(rechnen(form=form, **kw)[1]), [])
-        loesung = rechnen(Streifenfundament, Form.VERTIEFUNG,
-                          plattenseiten=Plattenseiten.EINE)[1]
-        self.assertEqual(falsch_gerechnet(loesung), [])
+        for form in Form:
+            with self.subTest(form=form.value):
+                self.assertEqual(falsch_gerechnet(rechnen(
+                    form=form, stuetzenform=Stuetzenform.RUND)[1]), [])
+        for seiten in Seiten:
+            with self.subTest(plattenseiten="eine", seiten=seiten.value):
+                loesung = rechnen(Streifenfundament, Form.VERTIEFUNG, seiten=seiten,
+                                  plattenseiten=Plattenseiten.EINE)[1]
+                self.assertEqual(falsch_gerechnet(loesung), [])
+
+    def test_jedes_stabende(self):
+        """Gerade am breiten, dünnen Streifen; oben weitergeführt bei ⌀25 in 0.3 m Höhe."""
+        for name, klasse, mehr in (
+                ("gerade", Streifenfundament, dict(B_x=Groesse(3.0, M), h=Groesse(0.35, M),
+                                                   phi_x=Groesse(12, MM))),
+                ("oben", Einzelfundament, dict(h=Groesse(0.3, M), phi_x=Groesse(25, MM),
+                                               phi_y=Groesse(25, MM)))):
+            with self.subTest(name):
+                streifen = klasse is Streifenfundament
+                f, loesung, _ = rechnen(klasse, mehr=mehr, kombinationen=[
+                    kombination("LK", TS, 300, streifen=streifen)])
+                ende = loesung.befund(f.rechnung.id).stabenden[Richtung.X]
+                self.assertEqual(ende.schenkel > 0.0, name == "oben")
+                self.assertEqual(ende.oben > 0.0, name == "oben")
+                self.assertEqual(falsch_gerechnet(loesung), [])
 
 
 class TestBausteine(unittest.TestCase):
@@ -355,8 +426,6 @@ class TestBausteine(unittest.TestCase):
         kurz = verankerung.verankerungslaenge(durchmesser=0.020, sigma_sd=50e6, f_ck=25e6,
                                               c_d=0.030, k_cp=1.0)
         self.assertAlmostEqual(kurz, 0.200)
-        self.assertAlmostEqual(verankerung.gemindert(0.5, 0.020), 0.5 - 0.3)
-        self.assertAlmostEqual(verankerung.gemindert(0.4, 0.020), 0.2)
 
     def test_rechnerische_ueberdeckung(self):
         """(105): c_d = min(0.5·c_s; c_x; c_y; 3.75·Ø)."""
@@ -365,14 +434,16 @@ class TestBausteine(unittest.TestCase):
         self.assertAlmostEqual(verankerung.rechnerische_ueberdeckung(
             c_s=0.080, c_x=0.050, c_y=0.066, durchmesser=0.016), 0.040)
 
-    def test_ueberdeckung_gegen_den_boden(self):
-        """5.2.2.5: direkt auf den Boden 90 mm, vorbereitet 50 mm, sonst Tabelle 18 -- das Grössere."""
-        U, K = ueberdeckung.Untergrund, ueberdeckung.Expositionsklasse
-        self.assertAlmostEqual(ueberdeckung.kleinste_ueberdeckung(U.BODEN, K.XC2), 0.090)
-        self.assertAlmostEqual(ueberdeckung.kleinste_ueberdeckung(U.VORBEREITET, K.XC2), 0.050)
-        self.assertAlmostEqual(ueberdeckung.kleinste_ueberdeckung(U.VORBEREITET, K.XD3), 0.055)
-        self.assertAlmostEqual(ueberdeckung.kleinste_ueberdeckung(U.SAUBERKEITSSCHICHT, K.XC4),
-                               0.040)
+    def test_hilfe_der_ueberdeckung(self):
+        """
+        Die Hilfe am Feld nennt, was die Norm verlangt: direkt auf den Boden
+        90 mm, auf vorbereiteten Untergrund 50 mm (5.2.2.5), Tabelle 18 nach
+        der Umgebung -- ein Fundament im Boden meist XC2, 35 mm.
+        """
+        text = " ".join(str(teil) for zeile in ueberdeckung.HILFE for teil in zeile)
+        for stelle in ("90 mm", "50 mm", "XC2, XC3: 35 mm", "XD2b, XD3: 55 mm", "5.2.2.5",
+                       "Tabelle 18"):
+            self.assertIn(stelle, text)
 
     def test_oertliche_pressung(self):
         """(32): k_c = √(A_c1/A_c0) höchstens 3; a_1 = min(a; h), b_1 = b_0 + a_1 − a_0."""

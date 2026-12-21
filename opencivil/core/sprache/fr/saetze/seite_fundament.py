@@ -27,9 +27,6 @@ SAETZE: Dict[str, str] = {
         (
             "[Boden:Le] de la couche – ses [Raumlast:pl], sa [Scherfestigkeit:sg] et ses valeurs "
             "M_E valent pour elle"),
-    "Die Umgebung des Betons": "L’environnement [Beton:du]",
-    "Endausbildung": "Extrémités [Stab:des]",
-    "Expositionsklasse": "[Expositionsklasse:Sg]",
     "Freistehend oder als Vertiefung einer Bodenplatte":
         "Indépendante ou comme surépaisseur d’un radier",
     "Grundbruch «{name}» zeigen": "Afficher [Grundbruch:le] « {name} »",
@@ -70,14 +67,10 @@ SAETZE: Dict[str, str] = {
     "Setzung «{name}» zeigen": "Afficher [Setzung:le] « {name} »",
     "Tragsicherheit oder Gebrauch": "[Tragsicherheit:Sg] ou [Gebrauchstauglichkeit:sg]",
     "Unten": "En bas",
-    "Untergrund": "Support",
     "Vertiefung": "Surépaisseur",
     "Welche Lage der unteren Bewehrung zuunterst liegt":
         "Quelle nappe de [Bewehrung:le] inférieure se trouve tout en bas",
     "Wie die Seiten der Vertiefung stehen": "Comment se présentent les côtés de la surépaisseur",
-    "Wie die Stäbe am Rand enden": "Comment [Stab:les] se terminent [Rand:au]",
-    "Worauf das Fundament betoniert wird – danach richtet sich die Überdeckung":
-        "Sur quoi [Fundament:le] est bétonnée – [Betonüberdeckung:le] en dépend",
     "Zuunterst": "Tout en bas",
     "bis zum höchsten Grundwasserspiegel; er zählt auch für die Spannung vor dem Aushub":
         (
@@ -150,11 +143,15 @@ SAETZE: Dict[str, str] = {
         "depuis la surface du terrain jusqu’à [Fundamentsohle:le]",
     "von der Sohle bis zur Oberkante an der Stütze oder Wand":
         "depuis [Fundamentsohle:le] jusqu’à la face supérieure au droit [Stütze:du] ou [Wand:du]",
-    (
-        "wie die Stäbe am Rand enden – danach richtet sich die Verankerung hinter dem Schnitt der "
-        "Biegung"):
-        (
-            "comment [Stab:les] se terminent [Rand:au] – [Verankerung:le] au-delà de [Schnitt:le] "
-            "de [Biegung:sg] en dépend"),
     "{nummer}. Schicht unter dem Terrain": "Couche {nummer} sous le terrain",
+    "nur ausserhalb der Aussenwand; im Gebäude liegt kein Boden darüber":
+        (
+            "seulement à l’extérieur de [Wand:le] extérieure ; dans [Gebäude:le], il n’y a pas de "
+            "[Boden:sg] au-dessus"),
+    (
+        "wählt die Rechnung: gerade, am Rand aufgebogen oder oben weitergeführt – so lang, dass "
+        "jeder Stab f_yd verankert"):
+        (
+            "choisies par [Berechnung:le] : droites, relevées [Rand:au] ou prolongées en haut – "
+            "assez longues pour que chaque [Stab:sg] ancre f_yd"),
 }

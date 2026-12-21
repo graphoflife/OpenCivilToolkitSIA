@@ -4,20 +4,15 @@
 from typing import Dict
 
 SAETZE: Dict[str, str] = {
-    "Ab hier gilt das Fundament als starr": "Da questo valore [Fundament:il] è considerata rigida",
     "Abgehobene Fläche jenseits des Anschnitts, mit dem Gewicht unter γ_G,inf":
         "Superficie sollevata oltre il filo, con il peso sotto γ_G,inf",
     "Absatz": "Risega",
-    "Abstand der Stäbe.": "Distanza delle barre.",
     "Abstand des Schnitts vom Rand der Stütze":
         "Distanza [Nachweisschnitt:del] [Rand:dal] [Stütze:del]",
     "Abstand des Schwerpunkts von der Unterkante": "Distanza [Schwerpunkt:del] dall’intradosso",
     "Abstand ihres Schwerpunkts vom Anschnitt": "Distanza del suo [Schwerpunkt:sg] dal filo",
-    "Abstand zum Momentennullpunkt, aus der Einzugsfläche":
-        "Distanza dal punto di [Moment:sg] nullo, dall’area di influenza",
     "Am Anschnitt, wo die Fuge klafft.": "Al filo, dove il giunto alla base si apre.",
     "Am Anschnitt.": "Al filo [Stütze:del] o [Wand:del].",
-    "Am Rand, {wie}.": "[Rand:Al], barre {wie}.",
     "An der Sohle, für das Kippen mit dem Gewicht günstig nach Typ 1, γ_G,inf:":
         (
             "[Fundamentsohle:Sul], per il ribaltamento con il peso favorevole secondo il tipo 1, "
@@ -46,9 +41,7 @@ SAETZE: Dict[str, str] = {
     "Beiwert der Rotation": "Coefficiente di [Verdrehung:sg]",
     "Beiwert der örtlichen Pressung": "Coefficiente di pressione localizzata",
     "Belastete Fläche unter der Stütze": "Superficie caricata sotto [Stütze:il]",
-    "Belastete Länge jenseits des Schnitts": "Lunghezza caricata oltre [Schnitt:il]",
     "Bewehrung gegen Risskraft": "[Bewehrung:Sg] rispetto alla forza di fessurazione",
-    "Bewehrung gegen ihr Minimum": "[Bewehrung:Sg] rispetto al suo minimo",
     "Bewehrung je Meter": "[Bewehrung:Sg] per metro",
     "Bewehrung über die ganze Breite der Sohle":
         "[Bewehrung:Sg] su tutta la larghezza [Fundamentsohle:del]",
@@ -78,16 +71,10 @@ SAETZE: Dict[str, str] = {
     "Dicke der Bodenplatte": "Spessore della platea",
     "Die Bodenplatte muss dünner sein als das Fundament.":
         "La platea deve essere più sottile [Fundament:del].",
-    "Die Einzugsbreite endet vor dem Schnitt: Durch die Platte geht keine Querkraft.":
-        (
-            "La larghezza di influenza termina prima [Schnitt:del]: [Querkraft:nessun] attraversa "
-            "la platea."),
     "Die Form des Fundaments lässt sich nicht rechnen – siehe oben.":
         "La forma [Fundament:del] non si può calcolare – vedi sopra.",
     "Die Fuge klafft nicht: Oben zieht nichts.":
         "Il giunto alla base non si apre: in alto non tira nulla.",
-    "Die Fuge klafft nur innerhalb des Anschnitts.":
-        "Il giunto alla base si apre solo all’interno del filo [Stütze:del] o [Wand:del].",
     (
         "Die Fuge klafft: Über dem abgehobenen Teil hängt das Gewicht am Fundament, und ohne obere"
         " Bewehrung trägt es nichts."):
@@ -146,10 +133,6 @@ SAETZE: Dict[str, str] = {
         "Le dimensioni [Stütze:del] o [Wand:del] devono essere maggiori di zero.",
     "Die Stütze zieht: Unter ihr drückt nichts.":
         "[Stütze:Il] è in trazione: sotto non preme nulla.",
-    "Die Verankerung beginnt erst am Rand: Dort braucht es aufgebogene Stäbe.":
-        "[Verankerung:Il] inizia solo [Rand:al]: lì servono barre piegate verso l’alto.",
-    "Die Verankerung beginnt erst am Rand: Gerade bleibt keine Länge.":
-        "[Verankerung:Il] inizia solo [Rand:al]: non resta alcuna lunghezza diritta.",
     "Die Vertiefung ist so knapp um die Stütze, dass in der Platte kein Schnitt Platz hat.":
         (
             "L’ispessimento è così stretto attorno [Stütze:al] che nella platea non c’è posto per "
@@ -169,10 +152,6 @@ SAETZE: Dict[str, str] = {
     "Durchstanzwiderstand der Platte": "[Durchstanzwiderstand:Sg] della platea",
     "Ebene Oberseite ab der Achse": "Estradosso orizzontale [Achse:dal]",
     "Ebener Absatz um die Stütze oder Wand": "Risega orizzontale attorno [Stütze:al] o [Wand:al]",
-    "Einzugsbreite": "Larghezza di influenza",
-    "Einzugsbreite der Bodenplatte": "Larghezza di influenza della platea",
-    "Einzugsfläche": "Area di influenza",
-    "Einzugsfläche der Bodenplatte": "Area di influenza della platea",
     "Erfüllungsgrad {thema}": "[Erfüllungsgrad:Sg] {thema}",
     "Erhöhte Druckfestigkeit": "[Druckfestigkeit:Sg] maggiorata",
     "Fläche der Sohle": "Area [Fundamentsohle:del]",
@@ -238,7 +217,6 @@ SAETZE: Dict[str, str] = {
     "Kippen des Fundaments": "Ribaltamento [Fundament:del]",
     "Kippen, γ_G,inf nach Typ 1": "Ribaltamento, γ_G,inf secondo il tipo 1",
     "Kleinste Pressung": "Pressione minima",
-    "Kleinste Überdeckung: {untergrund}": "[Betonüberdeckung:Sg] minimo: {untergrund}",
     "Last der Stütze": "[Last:Sg] [Stütze:del]",
     "Last der Stütze oder Wand": "[Last:Sg] [Stütze:del] o [Wand:del]",
     "Lastbeiwert des Gewichts, günstig, für Grundbruch und Gleiten":
@@ -247,8 +225,6 @@ SAETZE: Dict[str, str] = {
         "Coefficiente di [Last:sg] del peso, favorevole, per il ribaltamento",
     "Lastbeiwert des Gewichts, ungünstig": "Coefficiente di [Last:sg] del peso, sfavorevole",
     "Lichter Abstand der Stäbe": "Distanza libera tra le barre",
-    "Lotrechter Schenkel am Rand, zwischen den Überdeckungen":
-        "Risvolto verticale [Rand:al], tra [Betonüberdeckung:i]",
     "Länge der Schräge": "Lunghezza della parte inclinata",
     "Länge der Sohle in x": "Lunghezza [Fundamentsohle:del] in x",
     "Länge der Sohle in y": "Lunghezza [Fundamentsohle:del] in y",
@@ -257,8 +233,6 @@ SAETZE: Dict[str, str] = {
     "Massgebende Querkraft": "[Querkraft:Sg] determinante",
     "Massgebende Rotation: die grössere": "[Verdrehung:Sg] determinante: la maggiore",
     "Mindestbewehrung gegen Risse": "[Mindestbewehrung:Sg] contro la fessurazione",
-    "Mindestens ein Fünftel der Bewehrung quer dazu":
-        "Almeno un quinto [Bewehrung:del] nell’altra direzione",
     "Mit dem Gewicht unter γ_G,inf drückt das Fundament nicht auf den Boden: Es hebt ab.":
         "Con il peso sotto γ_G,inf, [Fundament:il] non preme [Boden:sul]: si solleva.",
     (
@@ -283,12 +257,6 @@ SAETZE: Dict[str, str] = {
         "[Moment:Sg] [Fundamentsohle:sul], compreso [Moment:il] del peso",
     "Moment aus der Pressung jenseits des Schnitts":
         "[Moment:Sg] dovuto alla pressione oltre [Schnitt:il]",
-    (
-        "Moment des Gewichts um die Mitte der Sohle: die geneigte Seite und die Platte liegen nur "
-        "auf einer Seite"):
-        (
-            "[Moment:Sg] del peso attorno al centro [Fundamentsohle:del]: il lato inclinato e la "
-            "platea stanno su un solo lato"),
     "Moment gegen Biegewiderstand oben":
         "[Moment:Sg] rispetto [Biegewiderstand:al] con trazione in alto",
     "Moment oben am Anschnitt": "[Moment:Sg] con trazione in alto, al filo",
@@ -315,32 +283,23 @@ SAETZE: Dict[str, str] = {
     "Pressung gegen erhöhte Druckfestigkeit": "Pressione rispetto [Druckfestigkeit:al] maggiorata",
     "Pressung innerhalb des Schnitts": "Pressione all’interno della [Nachweisschnitt:sg]",
     "Pressung unter der Stütze": "Pressione sotto [Stütze:il]",
-    "Pressung, gleichmässig über die Einzugsbreite":
-        "Pressione, uniforme sulla larghezza di influenza",
-    "Pressung, gleichmässig über die Einzugsfläche": "Pressione, uniforme sull’area di influenza",
     "Quader": "Blocco",
     "Quasi-ständig: die Resultierende im Kern und die Pressung für die Setzung.":
         "Quasi permanente: la risultante [Querschnittskern:nel] e la pressione per [Setzung:il].",
-    "Querbewehrung": "[Bewehrung:Sg] trasversale",
-    "Querkraft am Schnitt": "[Querkraft:Sg] [Schnitt:nel]",
     "Querkraft aus der Pressung jenseits des Schnitts":
         "[Querkraft:Sg] dovuta alla pressione oltre [Schnitt:il]",
     "Querkraft der Bodenplatte": "[Querkraft:Sg] della platea",
-    "Querkraft durch den Schnitt: die Pressung ausserhalb":
-        "[Querkraft:Sg] attraverso [Nachweisschnitt:il]: la pressione all’esterno",
     "Querkraft gegen Widerstand": "[Querkraft:Sg] rispetto [Widerstand:al]",
     "Querkraftwiderstand über die ganze Breite": "[Querkraftwiderstand:Sg] su tutta la larghezza",
     "Querschnitt des Fundaments": "[Querschnitt:Sg] [Fundament:del]",
     "Raumlast der Auflast": "[Raumlast:Sg] [Auflast:del]",
     "Relative Steifigkeit": "[Steifigkeit:Sg] relativa",
-    "Relative Steifigkeit des Fundaments.": "[Steifigkeit:Sg] relativa [Fundament:del].",
     "Resultierende im Kern": "Risultante [Querschnittskern:nel]",
     "Rissaktive Dicke, höchstens 0.5 m":
         "Spessore attivo ai fini della fessurazione, al massimo 0.5 m",
     "Risskraft der gezogenen Hälfte, je Meter": "Forza di fessurazione della metà tesa, per metro",
     "Rissmoment": "[Rissmoment:Sg]",
     "Rissmoment, je Meter": "[Rissmoment:Sg], per metro",
-    "Rotation der Platte, mit m_sd/m_Rd = 1": "[Verdrehung:Sg] della platea, con m_sd/m_Rd = 1",
     "Rotation in {k}, mit m_sd/m_Rd = 1": "[Verdrehung:Sg] in {k}, con m_sd/m_Rd = 1",
     "Schnitt am Anschnitt, auf der Seite +{r}": "[Schnitt:Sg] al filo, sul lato +{r}",
     "Schnitt am Anschnitt, auf der Seite −{r}": "[Schnitt:Sg] al filo, sul lato −{r}",
@@ -360,7 +319,6 @@ SAETZE: Dict[str, str] = {
     "Seite der Verteilfläche": "Lato della superficie di ripartizione",
     "Sohle – {name} ({art})": "[Fundamentsohle:Sg] – {name} ({art})",
     "Sohle, je Meter": "[Fundamentsohle:Sg], per metro",
-    "Stababstand": "[Teilung:Sg]",
     "Statische Höhe bis zur Mitte beider unteren Lagen":
         "[statische Höhe:Sg] fino a metà dei due strati inferiori",
     "Statische Höhe der Bodenplatte, bis zur Mitte ihrer unteren Lagen":
@@ -371,8 +329,6 @@ SAETZE: Dict[str, str] = {
     "Statische Höhe, die Lage über der anderen": "[statische Höhe:Sg], lo strato sopra l’altro",
     "Statische Höhe, die kleinste auf dem Schnitt":
         "[statische Höhe:Sg], la minima lungo [Nachweisschnitt:il]",
-    "Steif genug für eine ebene Pressung":
-        "Abbastanza rigida per una distribuzione lineare della pressione",
     "Steifigkeit gegenüber dem Boden": "[Steifigkeit:Sg] rispetto [Boden:al]",
     "Streifenfundament": "[Fundament:Sg] continua",
     "Teilung der Bewehrung oben": "[Teilung:Sg] [Bewehrung:del] superiore",
@@ -413,17 +369,11 @@ SAETZE: Dict[str, str] = {
         (
             "Perimetro [Nachweisschnitt:del]; sui lati più lunghi di 3·d_v contano solo 1.5·d_v da"
             " ogni [Ecke:sg]"),
-    "Unten, gegen den Boden.": "Sotto, contro [Boden:il].",
     "Unter der Stütze oder Wand.": "Sotto [Stütze:il] o [Wand:il].",
-    "Verankerung": "[Verankerung:Sg]",
-    "Verhältnis der beiden Lagen.": "Rapporto tra i due strati.",
     "Verteilfläche, b_1 = b_0 + a_1 − a_0": "Superficie di ripartizione, b_1 = b_0 + a_1 − a_0",
     "Vertiefung der Bodenplatte": "Ispessimento della platea",
     "Volumen des Fundaments": "Volume [Fundament:del]",
     "Von der Achse bis zum Rand in {k}": "[Achse:Dal] [Rand:al] in {k}",
-    "Vorhandene Länge": "Lunghezza disponibile",
-    "Vorhandene gegen nötige Verankerungslänge":
-        "Lunghezza disponibile rispetto [Verankerungslänge:al] necessaria",
     "Was die Bewehrung unter der zulässigen Spannung trägt":
         "Ciò che [Bewehrung:il] porta con [Spannung:il] ammissibile",
     (
@@ -465,7 +415,6 @@ SAETZE: Dict[str, str] = {
         "dove l’estradosso comincia a scendere, misurato [Rand:dal] [Stütze:del]",
     "{was}: {name}": "{was}: {name}",
     "Örtliche Pressung": "Pressione localizzata",
-    "Ø Bodenplatte": "Ø platea",
     "Ø längs": "Ø longitudinale",
     "Ø oben": "Ø superiore",
     "Ø quer": "Ø trasversale",
@@ -473,15 +422,10 @@ SAETZE: Dict[str, str] = {
     "Ø y": "Ø y",
     "Überdeckung am Rand, vor den Stabenden":
         "[Betonüberdeckung:Sg] [Rand:al], davanti alle estremità delle barre",
-    "Überdeckung gegen ihr Minimum": "[Betonüberdeckung:Sg] rispetto al suo minimo",
     "Überdeckung seitlich": "[Betonüberdeckung:Sg] laterale",
     "Überdeckung unter der Lage": "[Betonüberdeckung:Sg] sotto lo strato",
     "über der Oberkante an der Stütze; 0 ohne Auflast":
         "sopra l’estradosso in corrispondenza [Stütze:del]; 0 senza [Auflast:sg]",
-    "über diese Breite verteilt sich die Last gleichmässig":
-        "[Last:il] si ripartisce uniformemente su questa larghezza",
-    "über diese Fläche verteilt sich die Last gleichmässig":
-        "[Last:il] si ripartisce uniformemente su questa superficie",
     "γ_G,inf": "γ_G,inf",
     "γ_G,inf Kippen": "γ_G,inf ribaltamento",
     "γ_G,sup": "γ_G,sup",
@@ -497,4 +441,99 @@ SAETZE: Dict[str, str] = {
             "troppo grande."),
     "Raumlast": "[Raumlast:Sg]",
     "Kräfte und Pressung an der Sohle": "Forze e pressione [Fundamentsohle:sul]",
+    "Abstand der Stäbe und Bewehrung quer zur anderen halten die Regeln ein.":
+        (
+            "[Teilung:Il] delle barre e [Bewehrung:il] trasversale all’altro strato rispettano le "
+            "regole."),
+    "Am Rand aufgebogen, so hoch es geht": "Piegato verso l’alto [Rand:al], fin dove possibile",
+    "Am Rand aufgebogen, so hoch es geht – oben mit der Überdeckung von unten":
+        (
+            "Piegato verso l’alto [Rand:al], fin dove possibile – in alto con "
+            "[Betonüberdeckung:il] inferiore"),
+    "Am Rand aufgebogen: Der lotrechte Schenkel bringt den Rest":
+        "Piegato verso l’alto [Rand:al]: il tratto verticale fornisce il resto",
+    "Auflast nur ausserhalb der Wand, auf der Seite ohne Platte":
+        "[Auflast:Sg] solo all’esterno [Wand:del], sul lato senza platea",
+    (
+        "Das Fundament ist gegenüber dem Boden nicht starr, K < {grenze} ({stelle}): Die Pressung "
+        "ist nicht eben, und die Setzung rechnet schlaff, unter der Mitte."):
+        (
+            "[Fundament:Il] non è rigida rispetto [Boden:al], K < {grenze} ({stelle}): la "
+            "pressione non è piana, e [Setzung:il] si calcola come flessibile, sotto il centro."),
+    "Das Fundament ist starr, K ≥ {grenze} ({stelle}): Es drückt eben auf den Boden.":
+        (
+            "[Fundament:Il] è rigida, K ≥ {grenze} ({stelle}): preme [Boden:sul] con una pressione"
+            " piana."),
+    "Der Schnitt in der Platte liegt ausserhalb der Sohle: Durch ihn geht keine Pressung.":
+        (
+            "[Schnitt:Il] nella platea sta all’esterno [Fundamentsohle:del]: nessuna pressione la "
+            "attraversa."),
+    "Der Schnitt in der Platte umschliesst die ganze Sohle: Durch ihn geht keine Pressung.":
+        (
+            "[Nachweisschnitt:Il] nella platea racchiude tutto [Fundamentsohle:il]: nessuna "
+            "pressione la attraversa."),
+    (
+        "Die Bewehrung in {r} ist weniger als {anteil:.0f} % derjenigen in {q}: {a:.0f} gegen "
+        "{b:.0f} mm²/m ({stelle})."):
+        (
+            "[Bewehrung:Il] in {r} è inferiore al {anteil:.0f} % di quella in {q}: {a:.0f} contro "
+            "{b:.0f} mm²/m ({stelle})."),
+    "Die Fuge klafft nur innerhalb des Anschnitts: Oben zieht nichts.":
+        "Il giunto alla base si apre solo all’interno del filo: in alto non tira nulla.",
+    (
+        "Die Längsbewehrung ist weniger als {anteil:.0f} % der Querbewehrung: {a:.0f} gegen "
+        "{b:.0f} mm²/m ({stelle})."):
+        (
+            "[Längsbewehrung:Il] è inferiore al {anteil:.0f} % [Bewehrung:del] trasversale: "
+            "{a:.0f} contro {b:.0f} mm²/m ({stelle})."),
+    (
+        "Die Querbewehrung lässt sich im Fundament nicht ganz verankern: Auch aufgebogen und oben "
+        "über die ganze Breite fehlen {fehlt:.0f} mm."):
+        (
+            "[Bewehrung:Il] trasversale non si può ancorare completamente [Fundament:nel]: anche "
+            "piegata verso l’alto e proseguita in alto su tutta la larghezza, mancano {fehlt:.0f} "
+            "mm."),
+    "Die Stäbe enden gerade: Die Länge bis vor den Rand fasst l_bd.":
+        "Le barre terminano diritte: la lunghezza fino [Rand:al] basta per l_bd.",
+    (
+        "Die Stäbe in {r} lassen sich im Fundament nicht ganz verankern: Auch aufgebogen und oben "
+        "über die ganze Breite fehlen {fehlt:.0f} mm."):
+        (
+            "Le barre in {r} non si possono ancorare completamente [Fundament:nel]: anche piegate "
+            "verso l’alto e proseguite in alto su tutta la larghezza, mancano {fehlt:.0f} mm."),
+    (
+        "Die Stäbe liegen weiter auseinander, als die Norm vorsieht: {zeichen} = {s:.0f} mm, "
+        "höchstens {s_max:.0f} mm ({stelle})."):
+        (
+            "Le barre sono più distanti di quanto preveda [Norm:il]: {zeichen} = {s:.0f} mm, al "
+            "massimo {s_max:.0f} mm ({stelle})."),
+    (
+        "Die Vertiefung liegt im Gebäude: Über ihr liegt kein Boden, das Gewicht ist das des "
+        "Fundaments."):
+        (
+            "L’ispessimento sta [Gebäude:nel]: sopra non c’è [Boden:sg], e il peso è quello "
+            "[Fundament:del]."),
+    "Jeder Stab ist so lang, dass er f_yd verankert, auch wo er weniger trägt.":
+        "Ogni barra è lunga abbastanza da ancorare f_yd, anche dove porta meno.",
+    (
+        "Moment des Gewichts um die Mitte der Sohle: Platte und Auflast liegen je nur auf einer "
+        "Seite"):
+        (
+            "[Moment:Sg] del peso rispetto al centro [Fundamentsohle:del]: platea e [Auflast:sg] "
+            "stanno ciascuno su un solo lato"),
+    "Oben weitergeführt: der Rest": "Proseguito in alto: il resto",
+    "Pressung unter der Sohle innerhalb des Schnitts":
+        "Pressione sotto [Fundamentsohle:il] all’interno [Nachweisschnitt:del]",
+    "Querkraft am Schnitt: die Pressung unter der Sohle jenseits von ihm":
+        "[Querkraft:Sg] [Schnitt:nel]: la pressione sotto [Fundamentsohle:il] oltre di essa",
+    "Querkraft durch den Schnitt: die Pressung unter der Sohle ausserhalb":
+        (
+            "[Querkraft:Sg] attraverso [Nachweisschnitt:il]: la pressione sotto "
+            "[Fundamentsohle:il] all’esterno"),
+    "Regeln der Bewehrung": "Regole [Bewehrung:del]",
+    "Stabenden": "Estremità delle barre",
+    "Stabenden in {r}": "Estremità delle barre in {r}",
+    "ausserhalb der Wand, über der Oberkante; 0 ohne Auflast":
+        "all’esterno [Wand:del], sopra l’estradosso; 0 senza [Auflast:sg]",
+    "Ø unten": "Ø inferiore",
 }

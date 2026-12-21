@@ -246,7 +246,7 @@ class TestFuerClaude(unittest.TestCase):
         drei = [self.f.kennung, self.f.grundbruch, self.f.kombinationen[1].setzung]
         self.assertEqual(self._abschnitte(text), drei)
         urteile = [u for u in antwort.daten["urteile"] if kennung_im_raum(u["raum"]) in drei]
-        self.assertGreater(len(urteile), 25)
+        self.assertEqual({kennung_im_raum(u["raum"]) for u in urteile}, set(drei))
         self.assertRegex(text.splitlines()[0], rf"\b{len(urteile)} Nachweis")
 
     def test_nur_der_gebundene_allein(self):

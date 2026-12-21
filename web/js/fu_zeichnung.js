@@ -3,10 +3,11 @@
  *
  * Der Schnitt durch die Achse in x: das Terrain, die Schichten mit ihren
  * Namen, das Grundwasser, das Fundament -- in der Vertiefung mit der
- * Bodenplatte daneben --, die Stütze oder Wand, die Auflast und darunter
- * die Pressung der gezeigten Kombination, mit dem Gewicht von Fundament und
- * Auflast. Gestrichelt die Schnitte der Biegung, strichpunktiert die der
- * Querkraft. Der Grundriss: die Sohle, oben der Umriss, die Stütze, die
+ * Bodenplatte daneben, und über ihr im Gebäude kein Boden --, die
+ * Bewehrung mit ihren Stabenden, die Stütze oder Wand, die Auflast, wo sie
+ * liegt, und darunter die Pressung der gezeigten Kombination, mit dem
+ * Gewicht von Fundament und Auflast. Gestrichelt die Schnitte der Biegung,
+ * strichpunktiert die der Querkraft. Der Grundriss: die Sohle, oben der Umriss, die Stütze, die
  * Nachweisschnitte des Durchstanzens, getönt, wo die Sohle gedrückt ist,
  * und an den Ecken die Pressung -- am Streifen ein Stück mit der Wand.
  *
@@ -79,7 +80,7 @@ function schnittbild(name, s, fall, groesste) {
   const { schnitt, grundriss, baugrund, stuetze } = s;
   const B = grundriss.sohle[0];
   const aussen = Math.max(B / 2, -grundriss.oben[0], grundriss.oben[1]);
-  const kopf = Math.max(baugrund.t, schnitt.h + s.auflast) + Math.max(0.3, 0.15 * B);
+  const kopf = Math.max(baugrund.t, schnitt.h + (s.auflast?.h ?? 0)) + Math.max(0.3, 0.15 * B);
   const spanne = BREITE - LINKS - RAND;
   const k = Math.min(spanne / (2 * (aussen + Math.max(0.35 * B, 0.5))), HOEHE / (kopf + 0.4));
   // Der Boden reicht über die ganze Breite, auch wo die Höhe den Massstab setzt.
@@ -97,23 +98,35 @@ function schnittbild(name, s, fall, groesste) {
   const [svg, zeichne] = bildflaeche(Math.round(hoehe), t('Schnitt durch das Fundament {name}', { name }));
   const platten = (seite) => schnitt.platte.filter((p) => p.seite === seite).map((p) => [p.unten, p.oben]);
 
-  // -- Die Schichten als Bänder, mit Namen und Boden rechts, neben der Platte --
+  // -- Wo Boden liegt: aussen bis zum Terrain, im Gebäude -- in einer
+  //    Bodenplatte -- nur bis zu ihrer Oberkante. Je Stück von, bis, bis wohin.
+  const [iv, ib] = (baugrund.innen || []).map((x, i) => x ?? (i ? xRand : -xRand));
+  const stuecke = (baugrund.innen
+    ? [[-xRand, iv, baugrund.t], [iv, ib, Math.min(baugrund.t, schnitt.h)], [ib, xRand, baugrund.t]]
+    : [[-xRand, xRand, baugrund.t]]).filter(([a, e]) => e - a > 1e-9);
+
+  // -- Die Schichten als Bänder, mit Namen und Boden rechts im äussersten
+  //    Stück, wo es sie gibt -- neben der Platte. ----------------------------
   baugrund.schichten.forEach((lage, i) => {
-    const oben = Math.min(lage.oben, baugrund.t);
-    const unten = Math.max(lage.unten, tief);
-    if (oben <= unten) return;
-    zeichne(kasten(px([-xRand, oben]), px([xRand, unten]), `sz-schicht sz-schicht-${i % 2}`));
-    if (lage.unten > tief) zeichne(linie([px([-xRand, lage.unten]), px([xRand, lage.unten])], 'sz-strich'));
-    const [xr, ym] = [px([xRand, 0])[0] - 4, px([0, freieMitte(unten, oben, platten(1))])[1]];
+    const da = stuecke.map(([a, e, deckel]) => [a, e, Math.min(lage.oben, deckel), Math.max(lage.unten, tief)])
+      .filter(([, , oben, unten]) => oben > unten);
+    for (const [a, e, oben, unten] of da) {
+      zeichne(kasten(px([a, oben]), px([e, unten]), `sz-schicht sz-schicht-${i % 2}`));
+      if (lage.unten > tief) zeichne(linie([px([a, lage.unten]), px([e, lage.unten])], 'sz-strich'));
+    }
+    if (!da.length) return;
+    const [, e, oben, unten] = da.at(-1);
+    const [xr, ym] = [px([e, 0])[0] - 4, px([0, freieMitte(unten, oben, e >= xRand ? platten(1) : [])])[1]];
     zeichne(
       text(xr, ym - 2, [lage.name], { anker: 'end', klasse: 'sz-name' }),
       text(xr, ym + 12, [lage.boden], { anker: 'end', klasse: 'gb-zart' }),
     );
   });
 
-  // -- Terrain und Grundwasser --------------------------------------------
-  const terrain = [px([-xRand, baugrund.t]), px([xRand, baugrund.t])];
-  zeichne(schraffur([terrain]), linie(terrain, 'gb-gelaende'));
+  // -- Terrain, wo Boden bis zu ihm reicht, und Grundwasser -----------------
+  const terrain = stuecke.filter(([, , deckel]) => deckel === baugrund.t)
+    .map(([a, e]) => [px([a, baugrund.t]), px([e, baugrund.t])]);
+  zeichne(schraffur(terrain), ...terrain.map((strecke) => linie(strecke, 'gb-gelaende')));
   if (baugrund.wasser < baugrund.t && baugrund.wasser > tief) {
     zeichne(
       linie([px([-xRand, baugrund.wasser]), px([xRand, baugrund.wasser])], 'gb-wasser'),
@@ -131,20 +144,33 @@ function schnittbild(name, s, fall, groesste) {
     );
   }
   zeichne(vieleck(schnitt.umriss.map(px), 'gb-fundament'));
+  // Die Bewehrung, so dick wie ihr Durchmesser, doch sichtbar.
+  for (const lage of s.bewehrung || []) {
+    const dicke = Math.max(1.6, lage.phi * k);
+    if (lage.linie) {
+      const stab = linie(lage.linie.map(px), 'fu-stab');
+      stab.setAttribute('stroke-width', dicke.toFixed(1));
+      zeichne(stab);
+    }
+    for (const [cx, cy] of (lage.punkte || []).map(px)) {
+      zeichne(svgEl('circle', { cx: cx.toFixed(1), cy: cy.toFixed(1), r: (dicke / 2 + 0.4).toFixed(1), class: 'fu-stabpunkt' }));
+    }
+  }
   const c = stuetze.c_x;
   zeichne(vieleck([[-c / 2, schnitt.h], [c / 2, schnitt.h], [c / 2, kopf], [-c / 2, kopf]].map(px),
     'fu-stuetze'));
 
-  // -- Auflast: bis wohin sie reicht, über dem Fundament --------------------
-  if (s.auflast > 0) {
-    const z = schnitt.h + s.auflast;
-    const breite = Math.max(-grundriss.oben[0], grundriss.oben[1]);
-    const xa = Math.max(c / 2 + 0.25 * (breite - c / 2), breite - 0.1 * B);
+  // -- Auflast: bis wohin sie reicht, über dem Fundament, wo sie liegt; das
+  //    Mass im letzten Stück, nahe an seinem äusseren Ende --------------------
+  if (s.auflast) {
+    const z = schnitt.h + s.auflast.h;
+    const [a, e] = s.auflast.bereiche.at(-1);
+    const [rand, wand] = Math.abs(e) >= Math.abs(a) ? [e, a] : [a, e];
+    const xa = rand - Math.sign(rand) * Math.min(0.75 * Math.abs(rand - wand), 0.1 * B);
     zeichne(
-      linie([px([-breite, z]), px([-c / 2, z])], 'gb-hilfslinie'),
-      linie([px([c / 2, z]), px([breite, z])], 'gb-hilfslinie'),
+      ...s.auflast.bereiche.map(([von, bis]) => linie([px([von, z]), px([bis, z])], 'gb-hilfslinie')),
       mass(px([xa, oberkante(schnitt.umriss, xa, schnitt.h)]), px([xa, z]),
-        ['h', { unten: 'A' }, ' = ', zahl(s.auflast, 2), ' m']),
+        ['h', { unten: 'A' }, ' = ', zahl(s.auflast.h, 2), ' m']),
     );
   }
 
@@ -197,9 +223,10 @@ function schnittbild(name, s, fall, groesste) {
   if (px([xo, 0])[0] - xh > 16) zeichne(linie([[xh - 4, y0 - schnitt.h * k], px([xo, schnitt.h])], 'gb-masshilfe'));
   // t steht am Rand, vor dem Boden: Hilfslinien von der Sohle und vom Terrain.
   const xt = LINKS - 10;
+  const yt = px([0, baugrund.t])[1];
   zeichne(
     linie([[xt - 4, y0], [xl, y0]], 'gb-masshilfe'),
-    linie([[xt - 4, terrain[0][1]], [LINKS, terrain[0][1]]], 'gb-masshilfe'),
+    linie([[xt - 4, yt], [LINKS, yt]], 'gb-masshilfe'),
     mass([xt, y0], [xt, y0 - baugrund.t * k], ['t = ', zahl(baugrund.t, 2), ' m'], { seite: 'links' }),
   );
   return svg;

@@ -436,6 +436,14 @@ class NachweisUrteil:
     der naechste Durchmesser offensichtlich hilft.
     """
 
+    frage: str = ""
+    """
+    Welche Frage seines Nachweises es beantwortet, wo der mehrere hat -- am
+    Fundament je Kombination eine, beantwortet von der Richtung x oder y,
+    die schlechter abschneidet. Zusammengezogen wird je Nachweis und Frage
+    (:attr:`sammel`); leer: der Nachweis hat nur eine.
+    """
+
     still: bool = False
     """
     Ob dieses Urteil aus einem ausgeschalteten Nachweis stammt.
@@ -728,7 +736,8 @@ class Teilnachweis(Nachweis):
     Ob die Urteile Teile derselben Frage sind -- die Lagen einer Platte, die
     Seiten eines gezeichneten Querschnitts, nicht die Lastfaelle. Dann sagt
     die Herleitung, welcher Teil massgebend ist, und die Zusammenfassung
-    zeigt nur ihn (:meth:`~Nachweis.teilurteile`).
+    zeigt nur ihn (:meth:`~Nachweis.teilurteile`). Welche Frage ein Teil
+    beantwortet, wo es mehrere sind, sagt :meth:`frage_des_teils`.
     """
 
     d_ausnutzung: Dict[Any, WertDef]
@@ -745,7 +754,7 @@ class Teilnachweis(Nachweis):
         Schleife gerechnet ist.
         """
         ausgaben = {} if ausgaben is None else ausgaben
-        urteile: List[NachweisUrteil] = []
+        paare: List[Tuple[Any, Fallausgang]] = []
         for teil in teile:
             erg = ein_teil(teil)
             if erg is None:
@@ -753,11 +762,37 @@ class Teilnachweis(Nachweis):
             if befund is not None:
                 befund.ergebnisse.append(erg)
             ausgaben.update(self.ausgaben_des_teils(erg))
-            urteile += [self.urteil_des_teils(teil, erg), *erg.weitere]
-        if self.TEILE_EINER_FRAGE:
-            self.protokoll_massgebend(p, urteile)
-            urteile = self.teilurteile(urteile)
-        return Ausfuehrung(ausgaben, urteile, befund)
+            paare.append((teil, erg))
+        return Ausfuehrung(ausgaben, self.urteile_der_teile(p, paare), befund)
+
+    def urteile_der_teile(self, p: Protokoll,
+                          paare: Iterable[Tuple[Any, Fallausgang]]) -> List[NachweisUrteil]:
+        """
+        Je Teil mit seinem Ergebnis sein Urteil und die seiner weiteren
+        Fragen. Teile derselben Frage (:meth:`frage_des_teils`) zieht die
+        Zusammenfassung zusammen; die Herleitung sagt, welcher massgebend ist.
+        Auch fuer wer die Teile selbst rechnet, statt mit :meth:`je_teil`.
+        """
+        urteile: List[NachweisUrteil] = []
+        fragen: Dict[str, List[NachweisUrteil]] = {}
+        for teil, erg in paare:
+            neue = [self.urteil_des_teils(teil, erg), *erg.weitere]
+            frage = self.frage_des_teils(teil)
+            if frage is not None:
+                neue = [replace(u, sammel=True, frage=frage) for u in neue]
+                fragen.setdefault(frage, []).extend(neue)
+            urteile += neue
+        for gruppe in fragen.values():
+            self.protokoll_massgebend(p, gruppe)
+        return urteile
+
+    def frage_des_teils(self, teil: Any) -> Optional[str]:
+        """
+        Welche Frage ein Teil beantwortet: Teile derselben zieht die
+        Zusammenfassung auf den massgebenden zusammen. ``None``: seine eigene.
+        Ohne eigene Angabe alle dieselbe, wo :attr:`TEILE_EINER_FRAGE`.
+        """
+        return "" if self.TEILE_EINER_FRAGE else None
 
     def teilname(self, teil: Any) -> str:
         """Wie ein Teil im Urteil heisst -- ohne eigene Angabe sein ``name``."""

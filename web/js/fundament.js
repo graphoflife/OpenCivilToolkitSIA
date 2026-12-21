@@ -6,12 +6,16 @@
  *     Fundament  Bezeichnung und Beschreibung
  *     Eingaben   je eine Kachel mit Sinnbild und dem Wichtigsten, ein Klick
  *                öffnet ihr Fenster: Form -- mit dem Beton --, Stütze oder
- *                Wand, Auflast, Bewehrung -- mit dem Betonstahl und wie die
- *                Stäbe enden --, in der Vertiefung die Bodenplatte,
- *                Konstruktion, Beiwerte, Baugrund -- Sohle und Grundwasser
+ *                Wand, Auflast -- in einer Bodenplatte nur ausserhalb der
+ *                Aussenwand --, Bewehrung -- mit dem Betonstahl und der
+ *                Anforderung an die Rissbreite --, in der Vertiefung die
+ *                Bodenplatte, Beiwerte, Baugrund -- Sohle und Grundwasser
  *                --, die Schichten ab Terrain, Grundbruch und Setzung und
  *                die Kombinationen am Kopf, je der Tragsicherheit oder dem
  *                Gebrauch
+ *
+ * Wie die Stäbe enden, wählt die Rechnung (opencivil/fundament/ausbildung.py),
+ * die Überdeckung erklärt das «?» an ihrem Feld.
  *
  * Einzel- und Streifenfundament teilen die Maske; was der Streifen anders
  * hat -- die Wand, wo die Bodenplatte liegt, die Kräfte je Meter --, sagt
@@ -79,13 +83,14 @@ const HILFE = {
   auflast: {
     zeilen: [
       ['h_A', t('Boden oder Belag über dem Fundament, von seiner Oberkante an; mit seinem Gewicht drückt er wie das Fundament auf die Sohle')],
+      [t('Bodenplatte'), t('nur ausserhalb der Aussenwand; im Gebäude liegt kein Boden darüber')],
     ],
   },
   bewehrung: {
     zeilen: [
       [t('Unten'), t('in beiden Richtungen; zuunterst liegt die Lage mit dem grösseren d')],
       [t('Oben'), t('nur, wo die Pressung klafft und das Gewicht darüber oben Zug erzeugt')],
-      [t('Endausbildung'), t('wie die Stäbe am Rand enden – danach richtet sich die Verankerung hinter dem Schnitt der Biegung')],
+      [t('Stabenden'), t('wählt die Rechnung: gerade, am Rand aufgebogen oder oben weitergeführt – so lang, dass jeder Stab f_yd verankert')],
     ],
   },
   beiwerte: {
@@ -210,35 +215,13 @@ function gebundene(f) {
 // Die Kacheln
 // ===========================================================================
 
-/** Die Kachel «Konstruktion»: worauf betoniert wird, die Umgebung, die Risse -- keine Gruppe der Vorgaben. */
-function konstruktion(f, setzen) {
-  return {
-    schluessel: 'konstruktion',
-    name: t('Konstruktion'), titel: t('Konstruktion'),
-    inhalt: () => [el('div.unterkapitel', {}, [
-      wahlBlock(t('Untergrund'), schalter('untergruende', f.untergrund, setzen('untergrund'),
-        t('Worauf das Fundament betoniert wird – danach richtet sich die Überdeckung'))),
-      wahlBlock(t('Expositionsklasse'), schalter('expositionsklassen', f.expositionsklasse,
-        setzen('expositionsklasse'), t('Die Umgebung des Betons'))),
-      wahlBlock(t('Anforderung an die Rissbreite'), wahlSchalter({
-        werte: katalog('rissanforderungen'), gewaehlt: f.rissanforderung,
-        setzen: setzen('rissanforderung'), titel: t('Normal, erhöht oder hoch'),
-      })),
-    ])],
-    stand: () => ({
-      an: true,
-      text: [stellungWort(katalog('fundament', 'untergruende'), f.untergrund), ', ',
-        f.expositionsklasse],
-    }),
-  };
-}
-
 /**
  * Die Kacheln: je Gruppe der Vorgaben eine, unter ihrem Schlüssel im Kern
  * (opencivil/projekt/fundament.py) und in der Folge der Kacheln, mit den
- * Schaltern und Materialien, nach denen sie fragt; dazu Konstruktion,
- * Schichten und Kombinationen. Die Bodenplatte hat Felder und damit eine
- * Kachel nur in der Vertiefung.
+ * Schaltern und Materialien, nach denen sie fragt; dazu Schichten und
+ * Kombinationen. Eine Kachel hat nur, wer Felder hat: die Bodenplatte nur
+ * in der Vertiefung, die Auflast dort nur am Streifen mit der Platte auf
+ * einer Seite.
  */
 function kapitel(art, f) {
   const aendern = (veraenderer) => eintragAendern(f.kennung, veraenderer);
@@ -291,8 +274,10 @@ function kapitel(art, f) {
         }), ''),
         streifen ? null : feld(t('Zuunterst'), schalter('richtungen', f.zuunterst,
           setzen('zuunterst'), t('Welche Lage der unteren Bewehrung zuunterst liegt')), ''),
-        wahlBlock(t('Endausbildung'), schalter('endausbildungen', f.endausbildung,
-          setzen('endausbildung'), t('Wie die Stäbe am Rand enden'))),
+        wahlBlock(t('Anforderung an die Rissbreite'), wahlSchalter({
+          werte: katalog('rissanforderungen'), gewaehlt: f.rissanforderung,
+          setzen: setzen('rissanforderung'), titel: t('Normal, erhöht oder hoch'),
+        })),
       ],
       fehlt: stahl.fehlt,
     },
@@ -320,8 +305,8 @@ function kapitel(art, f) {
   const [form, stuetze, auflast, bewehrung, bodenplatte, beiwerte, baugrund, geotechnik] = Object
     .entries(gruppen).map(([gruppe, kachel]) => gruppenkapitel(vorgaben, gruppe, kachel));
   vorgaben.vollstaendig();
-  const kacheln = [form, stuetze, auflast, bewehrung, bodenplatte, konstruktion(f, setzen), beiwerte,
-    baugrund, SCHICHTEN, geotechnik, kombinationen(art)];
+  const kacheln = [form, stuetze, auflast, bewehrung, bodenplatte, beiwerte, baugrund, SCHICHTEN,
+    geotechnik, kombinationen(art)];
   return [{ titel: '', kapitel: kacheln.filter(Boolean) }];
 }
 

@@ -515,6 +515,14 @@ class Bauteil:
     ohne_nachweis: str = ""
     """Warum es keinen seiner Nachweise fuehrt -- leer, wenn nichts fehlt (:meth:`Aufbau.ohne_nachweis`)."""
 
+    hinweise: List[str] = field(default_factory=list)
+    """
+    Was die Zusammenfassung unter seinen Nachweisen als Hinweis zeigt, ohne
+    dass ein Nachweis es sagt -- beim Fundament, wo die Bewehrung eine Regel
+    nicht einhaelt oder es nicht starr ist
+    (:mod:`opencivil.fundament.ausbildung`).
+    """
+
     schubfluss: Any = None
     """
     Bei einer Querschnittsanalyse mit Schnitt und Fall ihr Schubfluss

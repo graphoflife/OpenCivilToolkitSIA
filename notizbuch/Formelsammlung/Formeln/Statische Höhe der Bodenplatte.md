@@ -1,5 +1,5 @@
 ---
-erzeugt: 30cd29eaf956
+erzeugt: f2a141c41686
 art: formel
 tags: [formel]
 ---
@@ -31,7 +31,6 @@ $$
 ## Gebraucht von
 
 - [[Durchstanzwiderstand der Platte]]
-- [[Rotation der Platte]]
 
 ## Im Code
 
@@ -53,6 +52,7 @@ Platte trägt. Die statische Höhe misst von der Oberseite bis zur Mitte der
 beiden unteren Lagen; haben beide den Durchmesser $\varnothing_P$, liegt
 diese Mitte $c_u + \varnothing_P$ über der Unterkante.
 
-Im Beispiel: $300 - 50 - 12 = 238$ mm. Mit $d_P$ rechnen die
-[[Rotation der Platte]] und der [[Durchstanzwiderstand der Platte]], am
-Streifen die [[Querkraft der Bodenplatte]], dort für $d$ wie für $d_v$.
+Im Beispiel: $300 - 50 - 12 = 238$ mm. Mit $d_P$ rechnen beim
+[[Durchstanzen der Bodenplatte]] die [[Rotation des Fundaments|Rotation]] und
+der [[Durchstanzwiderstand der Platte]], am Streifen die
+[[Querkraft der Bodenplatte]], dort für $d$ wie für $d_v$.

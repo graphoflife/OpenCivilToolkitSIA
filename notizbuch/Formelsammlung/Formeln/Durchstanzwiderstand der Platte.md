@@ -1,5 +1,5 @@
 ---
-erzeugt: 91485d044f54
+erzeugt: 9a2b2865da73
 art: formel
 tags: [formel]
 normstelle: "SIA 262:2025, 4.3.6.3.1, (58)"
@@ -28,8 +28,8 @@ Mit den Zahlen aus dem Prüfprojekt «Jeder Nachweis»:
 $$
 \begin{aligned}
   V_{Rd,c} &= k_r \cdot \tau_{cd} \cdot d_P \cdot k_e \cdot u \\
-  &= 0.935 \cdot 1.0954\,\mathrm{N}/\mathrm{mm}^{2} \cdot 238\,\mathrm{mm} \cdot 0.989 \cdot 2.856\,\mathrm{m} \\
-  &= 688.5\,\mathrm{kN}
+  &= 0.816 \cdot 1.0954\,\mathrm{N}/\mathrm{mm}^{2} \cdot 238\,\mathrm{mm} \cdot 0.987 \cdot 2.856\,\mathrm{m} \\
+  &= 599.8\,\mathrm{kN}
 \end{aligned}
 $$
 
@@ -52,8 +52,8 @@ Vertiefung stösst (SIA 262:2025, 4.3.6.2.7, Figur 24c), und es gilt dieselbe
 Gleichung wie um die Stütze (SIA 262:2025, 4.3.6.3.1, (58)), nur mit der
 [[Statische Höhe der Bodenplatte|statischen Höhe der Platte]] $d_P$.
 
-Durch diesen Schnitt geht nur die Last, die ausserhalb von ihm gegen die
-Platte drückt; das Werkzeug verteilt sie gleichmässig über die Einzugsfläche.
-Für die Rotation setzt es $r_s = 0.22 \cdot \sqrt{A_E}$ und
-$m_{sd}/m_{Rd} = 1$ – nach Vorgabe, nicht nachgeschlagen. Im Beispiel trägt
-die Platte 688.5 kN.
+Durch diesen Schnitt geht nur, was die Pressung unter der Sohle ausserhalb
+von ihm trägt ([[Querkraft durch den Schnitt in der Platte]]). Die Rotation
+rechnet wie innen, mit $r_s$ bis zum Rand der Sohle und
+$m_{sd}/m_{Rd} = 1$, nur mit $d_P$ ([[Rotation des Fundaments]]) – nach
+Vorgabe, nicht nachgeschlagen. Im Beispiel trägt die Platte 599.8 kN.

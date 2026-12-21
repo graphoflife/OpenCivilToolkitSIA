@@ -1,5 +1,5 @@
 ---
-erzeugt: 569115d3966d
+erzeugt: 760cdd762238
 art: modul
 tags: [modul]
 ---
@@ -104,8 +104,6 @@ einmal.
 - [[opencivil.mauerwerk.modell]]
 - [[opencivil.nachweis.biegung_normalkraft]]
 - [[opencivil.nachweis.rissanforderung]]
-- [[opencivil.nachweis.ueberdeckung]]
-- [[opencivil.nachweis.verankerung]]
 - [[opencivil.pfahl.boden]]
 - [[opencivil.pfahl.pfahl]]
 - [[opencivil.programm.aktualisieren]]

@@ -84,7 +84,7 @@ class TestFormelsammlung(unittest.TestCase):
         self.assertEqual(art["Böschung"], "boeschung")
         self.assertEqual(art["Erddruck"], "erddruck")
         # Was beide Fundamente rechnen, steht beim ersten, dem Einzelfundament.
-        for name in ("Resultierende im Kern", "Verankerung", "Durchstanzen der Bodenplatte"):
+        for name in ("Resultierende im Kern", "Obere Bewehrung", "Durchstanzen der Bodenplatte"):
             with self.subTest(thema=name):
                 self.assertEqual(art[name], "einzelfundament")
         self.assertEqual(art["Querkraft der Bodenplatte"], "streifenfundament")

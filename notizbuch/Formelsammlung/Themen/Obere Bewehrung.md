@@ -39,4 +39,6 @@ klafft, bestimmt es mit dem Gewicht unter $\gamma_{G,inf}$: so klafft sie
 am weitesten. Beides ist nach Vorgabe, nicht nachgeschlagen. Der Widerstand
 folgt wie unten, mit der [[Statische Höhe oben|statischen Höhe oben]] und
 dem Spannungsblock an der Unterseite. Klafft die Fuge und fehlt die obere
-Bewehrung, ist der Nachweis nicht erfüllt.
+Bewehrung, ist der Nachweis nicht erfüllt. Klafft sie nicht jenseits des
+Anschnitts, stellt sich die Frage nicht: Die Zusammenfassung zeigt dann
+keine Zeile.

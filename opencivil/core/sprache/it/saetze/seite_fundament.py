@@ -27,9 +27,6 @@ SAETZE: Dict[str, str] = {
         (
             "[Boden:Il] dello strato – i suoi [Raumlast:pl], la sua [Scherfestigkeit:sg] e i suoi "
             "valori M_E valgono per esso"),
-    "Die Umgebung des Betons": "L’ambiente [Beton:del]",
-    "Endausbildung": "Estremità delle barre",
-    "Expositionsklasse": "[Expositionsklasse:Sg]",
     "Freistehend oder als Vertiefung einer Bodenplatte":
         "Indipendente o come ispessimento di una platea",
     "Grundbruch «{name}» zeigen": "Mostrare [Grundbruch:il] «{name}»",
@@ -68,14 +65,10 @@ SAETZE: Dict[str, str] = {
     "Setzung «{name}» zeigen": "Mostrare [Setzung:il] «{name}»",
     "Tragsicherheit oder Gebrauch": "[Tragsicherheit:Sg] o [Gebrauchstauglichkeit:sg]",
     "Unten": "Sotto",
-    "Untergrund": "Sottofondo",
     "Vertiefung": "Ispessimento",
     "Welche Lage der unteren Bewehrung zuunterst liegt":
         "Quale strato [Bewehrung:del] inferiore sta più in basso",
     "Wie die Seiten der Vertiefung stehen": "Come sono disposti i lati dell’ispessimento",
-    "Wie die Stäbe am Rand enden": "Come terminano le barre [Rand:al]",
-    "Worauf das Fundament betoniert wird – danach richtet sich die Überdeckung":
-        "Su cosa viene gettata [Fundament:il] – [Betonüberdeckung:il] dipende da ciò",
     "Zuunterst": "Più in basso",
     "bis zum höchsten Grundwasserspiegel; er zählt auch für die Spannung vor dem Aushub":
         "fino [Grundwasserspiegel:al] più alto; vale anche per [Spannung:il] prima dello scavo",
@@ -142,11 +135,13 @@ SAETZE: Dict[str, str] = {
         "dalla superficie del terreno fino [Fundamentsohle:al]",
     "von der Sohle bis zur Oberkante an der Stütze oder Wand":
         "[Fundamentsohle:dal] fino all’estradosso in corrispondenza [Stütze:del] o [Wand:del]",
-    (
-        "wie die Stäbe am Rand enden – danach richtet sich die Verankerung hinter dem Schnitt der "
-        "Biegung"):
-        (
-            "come terminano le barre [Rand:al] – da ciò dipende [Verankerung:il] oltre "
-            "[Schnitt:il] di [Biegung:sg]"),
     "{nummer}. Schicht unter dem Terrain": "Strato {nummer} sotto la superficie del terreno",
+    "nur ausserhalb der Aussenwand; im Gebäude liegt kein Boden darüber":
+        "solo all’esterno [Wand:del] esterna; [Gebäude:nel] non c’è [Boden:sg] sopra",
+    (
+        "wählt die Rechnung: gerade, am Rand aufgebogen oder oben weitergeführt – so lang, dass "
+        "jeder Stab f_yd verankert"):
+        (
+            "le sceglie [Berechnung:il]: diritte, piegate verso l’alto [Rand:al] o proseguite in "
+            "alto – abbastanza lunghe perché ogni barra ancori f_yd"),
 }

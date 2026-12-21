@@ -1,5 +1,5 @@
 ---
-erzeugt: 461f7179f86e
+erzeugt: c34dbdc5862a
 art: modul
 tags: [modul]
 ---
@@ -119,8 +119,6 @@ Ein Erzeugnis einer Sorte: Art, ⌀ in mm, Fläche in mm², Bezeichnung und sein
 - [[opencivil.nachweis.rechenwahl]]
 - [[opencivil.nachweis.rissanforderung]]
 - [[opencivil.nachweis.spannungsbegrenzung]]
-- [[opencivil.nachweis.ueberdeckung]]
-- [[opencivil.nachweis.verankerung]]
 - [[opencivil.pfahl.boden]]
 - [[opencivil.pfahl.hilfe]]
 - [[opencivil.pfahl.pfahl]]

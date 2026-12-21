@@ -1,5 +1,5 @@
 ---
-erzeugt: 66e4cd622b13
+erzeugt: 0fae31e9cbda
 art: formel
 tags: [formel]
 normstelle: ["SIA 262:2025, 2.4.2.5, (4)", "SIA 262:2025, 2.4.2.5, (5); 4.2.3.1, Tabelle 10"]
@@ -54,7 +54,6 @@ $$
 - [[Nominelle Dehnung der Zugbewehrung]]
 - [[Plattenrotation]]
 - [[Querkraftwiderstand des Tragglieds]]
-- [[Rotation der Platte]]
 - [[Rotation des Fundaments]]
 - [[Spannung in der Durchstanzbewehrung]]
 - [[Verankerungslänge nach Näherungsstufe 2]]

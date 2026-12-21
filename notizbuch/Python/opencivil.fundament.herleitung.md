@@ -1,5 +1,5 @@
 ---
-erzeugt: a0c5c9c7237f
+erzeugt: 4616d85009ec
 art: modul
 tags: [modul]
 ---
@@ -146,6 +146,7 @@ Das Moment der Stütze an der Sohle: `M + V·h`.
 
 ## Gebraucht von
 
+- [[opencivil.fundament.ausbildung]]
 - [[opencivil.fundament.baugrund]]
 - [[opencivil.fundament.bauteil]]
 - [[opencivil.fundament.biegung]]

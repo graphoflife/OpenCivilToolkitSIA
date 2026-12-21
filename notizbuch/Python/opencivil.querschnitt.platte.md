@@ -1,5 +1,5 @@
 ---
-erzeugt: e445759a2e8f
+erzeugt: 8a0f6a996c46
 art: modul
 tags: [modul]
 ---
@@ -444,14 +444,13 @@ Rechnung sehen statt nur die Zahl.
 - [[opencivil.durchstanzen.rotation]]
 - [[opencivil.durchstanzen.stelle]]
 - [[opencivil.durchstanzen.stufen]]
-- [[opencivil.fundament.baugrund]]
+- [[opencivil.fundament.ausbildung]]
 - [[opencivil.fundament.bauteil]]
 - [[opencivil.fundament.durchstanzen]]
 - [[opencivil.fundament.gemeinsam]]
 - [[opencivil.fundament.geometrie]]
-- [[opencivil.fundament.konstruktiv]]
-- [[opencivil.fundament.nachweise]]
 - [[opencivil.fundament.pressung]]
+- [[opencivil.fundament.querkraft]]
 - [[opencivil.fundament.schnitte]]
 - [[opencivil.nachweis.biegung_normalkraft]]
 - [[opencivil.nachweis.duktilitaet]]

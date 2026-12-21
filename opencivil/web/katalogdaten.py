@@ -46,8 +46,6 @@ from opencivil.nachweis.knicken import HILFE as KNICKHILFE, KRIECHEN
 from opencivil.nachweis.qa_blechverbund import EINE_RICHTUNG
 from opencivil.nachweis.rechenwahl import RECHENARTEN
 from opencivil.nachweis.rissanforderung import Rissanforderung
-from opencivil.nachweis.ueberdeckung import Expositionsklasse, Untergrund
-from opencivil.nachweis.verankerung import Endausbildung
 from opencivil.nachweis.spannungsbegrenzung import HILFE as STAHLSPANNUNGSHILFE
 from opencivil.pfahl.boden import Mantel
 from opencivil.pfahl.hilfe import HILFE as PFAHLHILFE
@@ -298,9 +296,6 @@ def katalog(sprache: str = "de") -> dict:
             "plattenseiten": stellungen(Plattenseiten, bild="plattenseiten"),
             "stuetzenformen": stellungen(FundamentStuetze, bild="stuetzenform"),
             "richtungen": stellungen(Richtung),
-            "untergruende": stellungen(Untergrund),
-            "expositionsklassen": stellungen(Expositionsklasse),
-            "endausbildungen": stellungen(Endausbildung, bild="endausbildung"),
             "kombinationsarten": stellungen(Kombinationsart),
         },
         # Die Wahlen einer Wand im Erddruck -- je ein Schalter, das Wort auf

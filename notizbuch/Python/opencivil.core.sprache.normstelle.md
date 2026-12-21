@@ -1,5 +1,5 @@
 ---
-erzeugt: 342bacfbada3
+erzeugt: 5ca49cbdfdff
 art: modul
 tags: [modul]
 ---
@@ -95,6 +95,7 @@ Wortschatzes) noch in [[opencivil.core.sprache.normstelle#Konstanten|BLEIBT]] st
 - [[opencivil.erddruck.herleitung]]
 - [[opencivil.erddruck.wand]]
 - [[opencivil.fachwerkmodell.herleitung]]
+- [[opencivil.fundament.ausbildung]]
 - [[opencivil.fundament.baugrund]]
 - [[opencivil.geotechnik.erddruck]]
 - [[opencivil.geotechnik.fundament]]
@@ -109,6 +110,7 @@ Wortschatzes) noch in [[opencivil.core.sprache.normstelle#Konstanten|BLEIBT]] st
 - [[opencivil.mauerwerk.querlast]]
 - [[opencivil.nachweis.konstruktive_regeln]]
 - [[opencivil.nachweis.qa_verbund_werte]]
+- [[opencivil.nachweis.ueberdeckung]]
 - [[opencivil.pfahl.aussen]]
 - [[opencivil.pfahl.buch]]
 - [[opencivil.projekt.aufbau.fundament]]

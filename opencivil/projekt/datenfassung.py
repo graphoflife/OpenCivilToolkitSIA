@@ -54,7 +54,7 @@ from dataclasses import dataclass
 from typing import Any, Callable, Dict, List, Mapping, Optional, Tuple
 
 from opencivil.core.sprache import T, aufgezaehlt, meldung_von
-from opencivil.projekt.meldung import ProjektFehler
+from opencivil.projekt.meldung import ProjektFehler, benannter_ort
 from opencivil.projekt.uebergang_boden import VERBLEIB as BODEN_VERBLEIB
 from opencivil.projekt.uebergang_boden import boden_als_material
 
@@ -206,6 +206,83 @@ def fundamente(roh: Any) -> Tuple[Any, List[str]]:
     return roh, []
 
 
+#: Was ein Fundament seit dem 2026-12-21 nicht mehr speichert.
+_FUNDAMENT_WEG = ("endausbildung", "untergrund", "expositionsklasse", "A_E", "b_E")
+
+#: Die Woerter der Fundamente im Satz: «Einzelfundament 'F1'».
+_FUNDAMENTE = {"einzelfundamente": T("Einzelfundament"),
+               "streifenfundamente": T("Streifenfundament")}
+
+
+def fundamente_gewaehlt(roh: Any) -> Tuple[Any, List[str]]:
+    """
+    Der Uebergang 7 → 8 (2026-12-21): am Fundament ist gewaehlt, was ein
+    Nachweis war (Benutzer, 2026-12-21). Wie die Staebe enden, waehlt die
+    Rechnung; Untergrund und Expositionsklasse fragten nach der Ueberdeckung,
+    die nun eine Eingabe ist; durch die Bodenplatte geht die Pressung unter
+    der Sohle statt der ueber eine Einzugsflaeche oder -breite. Diese
+    Felder fallen weg. Dazu eine Bedeutung: in einer Bodenplatte liegt im
+    Gebaeude kein Boden ueber dem Fundament -- am Streifen mit der Platte
+    auf einer Seite zaehlt die Auflast nur noch ausserhalb der Wand, sonst
+    nicht mehr. Je Gruppe ein Satz mit den Namen.
+    """
+    if not isinstance(roh, Mapping):
+        return roh, []
+    weg: List[str] = []
+    platte: List[str] = []
+    ohne_auflast: List[str] = []
+    aussen: List[str] = []
+    projekte = []
+    for projekt in roh.get("projekte", []):
+        if isinstance(projekt, Mapping):
+            projekt = dict(projekt)
+            for liste in _FUNDAMENTE:
+                if isinstance(projekt.get(liste), list):
+                    projekt[liste] = [_fundament_gewaehlt(liste, e, weg, platte, ohne_auflast, aussen)
+                                      if isinstance(e, Mapping) else e
+                                      for e in projekt[liste]]
+        projekte.append(projekt)
+    saetze = []
+    if weg:
+        saetze.append(T("{namen}: Wie die Stäbe am Rand enden, wählt jetzt die Rechnung, so dass "
+                        "sie f_yd verankern. Untergrund und Expositionsklasse sind keine Wahl "
+                        "mehr: Die Überdeckung bleibt, wie sie steht, und die Hilfe an ihrem Feld "
+                        "sagt, welche die Norm verlangt.", namen=aufgezaehlt(weg)))
+    if platte:
+        saetze.append(T("{namen}: Durch den Schnitt der Bodenplatte geht jetzt, was die Pressung "
+                        "unter der Sohle ausserhalb von ihm trägt; Einzugsfläche und Einzugsbreite "
+                        "gibt es nicht mehr.", namen=aufgezaehlt(platte)))
+    if ohne_auflast:
+        saetze.append(T("{namen}: In der Bodenplatte liegt über dem Fundament kein Boden: Die "
+                        "Auflast h_A zählt nicht mehr.", namen=aufgezaehlt(ohne_auflast)))
+    if aussen:
+        saetze.append(T("{namen}: Die Auflast h_A liegt jetzt nur ausserhalb der Aussenwand, auf "
+                        "der Seite ohne Platte.", namen=aufgezaehlt(aussen)))
+    return {**roh, "projekte": projekte}, saetze
+
+
+def _fundament_gewaehlt(liste: str, eintrag: Mapping[str, Any], weg: List[str],
+                        platte: List[str], ohne_auflast: List[str],
+                        aussen: List[str]) -> Dict[str, Any]:
+    """Ein Fundament der Liste ``liste`` ohne die Felder, die wegfallen -- und in welche Saetze es gehoert."""
+    wo = benannter_ort(_FUNDAMENTE[liste], eintrag)
+    if any(k in eintrag for k in _FUNDAMENT_WEG):
+        weg.append(wo)
+    if eintrag.get("form") == "vertiefung":
+        platte.append(wo)
+        h_A = eintrag.get("h_A", 0.0)
+        if isinstance(h_A, (int, float)) and h_A > 0.0:
+            einseitig = liste == "streifenfundamente" and eintrag.get("plattenseiten") == "eine"
+            (aussen if einseitig else ohne_auflast).append(wo)
+    return {k: v for k, v in eintrag.items() if k not in _FUNDAMENT_WEG}
+
+
+#: Wohin die Felder gehen, die ein Fundament seit Datenfassung 8 nicht mehr hat: nirgends.
+FUNDAMENT_VERBLEIB = (
+    (r"\.(einzel|streifen)fundamente\[\d+\]\.(" + "|".join(_FUNDAMENT_WEG) + r")$", None),
+)
+
+
 #: Die Uebergaenge, der erste von Datenfassung 0 nach 1.
 UEBERGAENGE: Tuple[Uebergang, ...] = (
     Uebergang(ohne_nummer),
@@ -215,6 +292,7 @@ UEBERGAENGE: Tuple[Uebergang, ...] = (
     Uebergang(streifen_und_momente),
     Uebergang(erddruecke),
     Uebergang(fundamente),
+    Uebergang(fundamente_gewaehlt, FUNDAMENT_VERBLEIB),
 )
 
 #: Die Datenfassung von heute -- so viele Uebergaenge gibt es.

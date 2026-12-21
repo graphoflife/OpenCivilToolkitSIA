@@ -140,6 +140,12 @@ class Feld:
     Blechverbunddecke -- die Zahl soll sich löschen lassen.
     """
 
+    hilfe: Tuple[Tuple[str, str], ...] = ()
+    """
+    Was ein «?» neben dem Feld erklärt, je Zeile ein Stichwort und was gilt
+    -- an der Überdeckung eines Fundaments, welche die Norm wann verlangt.
+    """
+
     def __post_init__(self) -> None:
         if self.fest and self.bis is None:
             raise ValueError(f"Das Feld {self.kurz} ist fest, aber ohne Zahl (bis).")
@@ -165,7 +171,7 @@ class Feld:
     def als_dict(self) -> Dict[str, Any]:
         """
         Was die Maske von ihm braucht -- «#» steht dort für die Schicht ihrer
-        Karte. ``bis``, ``fest`` und ``leer`` nur, wo es sie gibt.
+        Karte. ``bis``, ``fest``, ``leer`` und ``hilfe`` nur, wo es sie gibt.
         """
         # Nicht ``str.replace``: es gäbe die Beschreibung deutsch zurück.
         beschreibung = eingesetzt(self.beschreibung, "#", SCHICHT)
@@ -180,6 +186,8 @@ class Feld:
             angabe["leer"] = self.leer
         if self.nur_mit_zahl:
             angabe["nur_mit_zahl"] = True
+        if self.hilfe:
+            angabe["hilfe"] = [list(zeile) for zeile in self.hilfe]
         return angabe
 
 

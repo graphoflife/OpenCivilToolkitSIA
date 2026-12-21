@@ -402,6 +402,15 @@ class Kombination:
     M_L: Optional[Groesse] = None
     """Das Moment um die Querachse: es schiebt die Last längs -- nur am Rechteck."""
 
+    frage: Optional[str] = None
+    """
+    Wo mehrere Kombinationen eine Frage beantworten, ihr Name: die
+    Zusammenfassung zeigt von ihnen nur die massgebende. Am Grundbruch eines
+    Fundaments die Kombination des Fundaments, mit dem Gewicht einmal unter
+    γ_G,sup und einmal unter γ_G,inf (:mod:`opencivil.projekt.aufbau.fundament`).
+    ``None``: jede ist ihre eigene.
+    """
+
     @property
     def kennung(self) -> str:
         return kennung_aus(self.name)
@@ -502,6 +511,9 @@ class Fundamentnachweis(Teilnachweis):
         super().__init__(basis, ausgaben=list(self.d_ausnutzung.values()), bezuege=bezuege,
                          titel=verbunden((self.THEMA, fundament.name), " – "),
                          abschnitt=fundament.abschnitt)
+
+    def frage_des_teils(self, teil: Kombination) -> Optional[str]:
+        return teil.frage
 
     def sohle(self, e: Eingaben) -> Sohle:
         """Die ganze Fläche unter der Last: b · L, am Streifen b je Meter."""

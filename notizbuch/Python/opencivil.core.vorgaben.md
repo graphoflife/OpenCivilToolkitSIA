@@ -1,5 +1,5 @@
 ---
-erzeugt: 9f8b7e694e65
+erzeugt: 7748c25c5428
 art: modul
 tags: [modul]
 ---
@@ -100,6 +100,7 @@ Eine Zahl, die ein Nachweis liest – in der Herleitung und in der Maske.
 - `fest: bool = False` – Ob die Wahlen die Zahl auf [[opencivil.core.vorgaben#Feld|bis]] festlegen: die Maske zeigt sie grau, und die Herleitung rechnet mit ihr statt mit der Zahl der Beschreibung ([[opencivil.core.vorgaben#Feld.vorgabe|vorgabe]]).
 - `leer: Optional[float] = None` – Was ein geleertes Feld in der Maske heisst – null bei einer Last: eine Last, die man leert, ist keine. `None`: es behält seine Zahl, denn null hiesse dort etwas, bei einer Knicklänge etwa gehalten.
 - `nur_mit_zahl: bool = False` – Ob die Maske die Spalte nur zeigt, solange ein Fall dort eine Zahl hat: was der Eintrag nach den Wahlen nicht trägt, etwa M_z einer Blechverbunddecke – die Zahl soll sich löschen lassen.
+- `hilfe: Tuple[Tuple[str, str], ...] = ()` – Was ein «?» neben dem Feld erklärt, je Zeile ein Stichwort und was gilt – an der Überdeckung eines Fundaments, welche die Norm wann verlangt.
 
 #### Feld.vorgabe
 
@@ -126,7 +127,7 @@ def als_dict(self) -> Dict[str, Any]
 ```
 
 Was die Maske von ihm braucht – «#» steht dort für die Schicht ihrer
-Karte. `bis`, `fest` und `leer` nur, wo es sie gibt.
+Karte. `bis`, `fest`, `leer` und `hilfe` nur, wo es sie gibt.
 
 ### Gruppe
 

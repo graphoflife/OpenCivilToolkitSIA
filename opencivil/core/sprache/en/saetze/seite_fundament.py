@@ -28,9 +28,6 @@ SAETZE: Dict[str, str] = {
         (
             "The [Boden:sg] of the layer – its [Raumlast:pl], its [Scherfestigkeit:sg] and its M_E"
             " values apply to it"),
-    "Die Umgebung des Betons": "The environment of the [Beton:sg]",
-    "Endausbildung": "Bar ends",
-    "Expositionsklasse": "[Expositionsklasse:Sg]",
     "Freistehend oder als Vertiefung einer Bodenplatte":
         "Free-standing or as a thickening of a base [Platte:sg]",
     "Grundbruch «{name}» zeigen": "Show [Grundbruch:sg] “{name}”",
@@ -71,14 +68,10 @@ SAETZE: Dict[str, str] = {
     "Setzung «{name}» zeigen": "Show [Setzung:sg] “{name}”",
     "Tragsicherheit oder Gebrauch": "[Tragsicherheit:Sg] or [Gebrauchstauglichkeit:sg]",
     "Unten": "Bottom",
-    "Untergrund": "Subgrade",
     "Vertiefung": "Thickening",
     "Welche Lage der unteren Bewehrung zuunterst liegt":
         "Which layer of the bottom [Bewehrung:sg] lies lowest",
     "Wie die Seiten der Vertiefung stehen": "How the sides of the thickening are oriented",
-    "Wie die Stäbe am Rand enden": "How the bars end at the [Rand:sg]",
-    "Worauf das Fundament betoniert wird – danach richtet sich die Überdeckung":
-        "What the [Fundament:sg] is cast on – the [Betonüberdeckung:sg] depends on it",
     "Zuunterst": "Lowest",
     "bis zum höchsten Grundwasserspiegel; er zählt auch für die Spannung vor dem Aushub":
         (
@@ -151,11 +144,15 @@ SAETZE: Dict[str, str] = {
         "from the top of the terrain to the [Fundamentsohle:sg]",
     "von der Sohle bis zur Oberkante an der Stütze oder Wand":
         "from the [Fundamentsohle:sg] to the top at the [Stütze:sg] or [Wand:sg]",
-    (
-        "wie die Stäbe am Rand enden – danach richtet sich die Verankerung hinter dem Schnitt der "
-        "Biegung"):
-        (
-            "how the bars end at the [Rand:sg] – the [Verankerung:sg] beyond the [Schnitt:sg] for "
-            "[Biegung:sg] depends on it"),
     "{nummer}. Schicht unter dem Terrain": "Layer {nummer} below the terrain",
+    "nur ausserhalb der Aussenwand; im Gebäude liegt kein Boden darüber":
+        (
+            "only outside the external [Wand:sg]; inside the [Gebäude:sg] there is no [Boden:sg] "
+            "above it"),
+    (
+        "wählt die Rechnung: gerade, am Rand aufgebogen oder oben weitergeführt – so lang, dass "
+        "jeder Stab f_yd verankert"):
+        (
+            "chosen by the [Berechnung:sg]: straight, bent up at the [Rand:sg] or continued along "
+            "the top – long enough for each bar to anchor f_yd"),
 }

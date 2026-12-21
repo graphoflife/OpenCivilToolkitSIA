@@ -1,5 +1,5 @@
 ---
-erzeugt: 0eef8685973d
+erzeugt: 98c48a1ec7d3
 art: formel
 tags: [formel]
 normstelle: "SIA 262:2025, 5.2.5.3, (105)"
@@ -44,7 +44,7 @@ $$
 
 ## Themen
 
-- [[Verankerung]]
+- [[Fundament]]
 
 <!-- Ab hier von Hand: bleibt beim Neuerzeugen erhalten -->
 

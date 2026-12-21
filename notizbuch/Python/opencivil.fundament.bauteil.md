@@ -1,5 +1,5 @@
 ---
-erzeugt: 3bfe7d8cad10
+erzeugt: 95ba374b5abf
 art: modul
 tags: [modul]
 ---
@@ -145,6 +145,27 @@ def _form(form: Form, seiten: Seiten, streifen: bool) -> List[Feld]
 
 Die Masse der Form – je Form, was sie braucht.
 
+### _auflast
+
+```python
+def _auflast(form: Form, plattenseiten: Plattenseiten=Plattenseiten.BEIDE) -> List[Feld]
+```
+
+Boden über dem Fundament – in einer Bodenplatte nur ausserhalb der
+Aussenwand: am Streifen mit der Platte auf einer Seite, jenseits der
+Wand; liegt die Platte ringsum oder auf beiden Seiten, keiner
+(Benutzer, 2026-12-21).
+
+### _bodenplatte
+
+```python
+def _bodenplatte(form: Form) -> List[Feld]
+```
+
+Die Platte neben der Vertiefung: ihre Dicke und ihre untere Bewehrung.
+Was ihren Schnitt quert, ist die Pressung unter der Sohle jenseits davon
+– keine Einzugsfläche (Benutzer, 2026-12-21).
+
 ### Bewehrung
 
 ```python
@@ -208,6 +229,25 @@ def d_oben(self, h_s: float) -> float
 ```
 
 Die statische Höhe der oberen Bewehrung: bis zur Mitte ihrer beiden Lagen.
+
+### Stabende
+
+```python
+@dataclass(frozen=True)
+class Stabende
+```
+
+Wie die unteren Stäbe einer Richtung am Rand enden, in m ([[opencivil.fundament.ausbildung|.ausbildung]]):
+gerade bis vor den Rand, wo `gerade` die Verankerungslänge `l_bd`
+fasst; sonst dort um `schenkel` aufgebogen und, wo auch das nicht
+reicht, oben um `oben` weitergeführt. `reicht`: ob es so reicht.
+
+- `richtung: Richtung`
+- `l_bd: float`
+- `gerade: float`
+- `schenkel: float = 0.0`
+- `oben: float = 0.0`
+- `reicht: bool = True`
 
 ### Sohlkraefte
 
@@ -303,6 +343,9 @@ Was die Prozedur findet: Form, Bewehrung, Gewicht und je Kombination die Sohle.
 - `G_A: float = 0.0`
 - `M_G: float = 0.0` – Das Moment des Gewichts um die Mitte der Sohle, ohne Beiwert – null, wo es mittig liegt.
 - `faelle: List[Lastfall] = field(default_factory=list)`
+- `K: Dict[Richtung, float] = field(default_factory=dict)` – Die relative Steifigkeit gegenüber dem Boden, je Richtung ([[opencivil.fundament.ausbildung|.ausbildung]]).
+- `stabenden: Dict[Richtung, Stabende] = field(default_factory=dict)` – Wie die unteren Stäbe je Richtung enden – beim Streifen nur quer.
+- `hinweise: List[str] = field(default_factory=list)` – Was die Rechnung als Hinweis meldet: die Zusammenfassung zeigt es unter den Nachweisen.
 
 #### Fundamentbefund.bereit
 
@@ -310,6 +353,17 @@ Was die Prozedur findet: Form, Bewehrung, Gewicht und je Kombination die Sohle.
 @property
 def bereit(self) -> bool
 ```
+
+#### Fundamentbefund.starr
+
+```python
+@property
+def starr(self) -> bool
+```
+
+Ob das Fundament in jeder Richtung starr ist, K ≥ 0.1 (Kap. 11.3):
+so rechnet die Setzung, die es bindet, starr oder schlaff
+([[opencivil.projekt.aufbau.fundament]]).
 
 #### Fundamentbefund.G
 
@@ -405,7 +459,9 @@ def bewehrung(self, e: Eingaben) -> Bewehrung
 def rechnen_und_schreiben(self, e: Eingaben, p: Protokoll) -> Fundamentbefund
 ```
 
-Die Form geprüft, Gewicht und Sohle gerechnet, die Herleitung geschrieben.
+Die Form geprüft, Gewicht und Sohle gerechnet, die Herleitung
+geschrieben – dazu, was gewählt ist statt nachgewiesen
+([[opencivil.fundament.ausbildung|.ausbildung]]).
 
 ### Einzelfundament
 
@@ -453,6 +509,7 @@ Ein Streifenfundament unter einer Wand, je Meter.
 - [[opencivil.core.vorgaben]]
 - [[opencivil.core.wahl]]
 - [[opencivil.core.wert]]
+- [[opencivil.fundament.ausbildung]]
 - [[opencivil.fundament.geometrie]]
 - [[opencivil.fundament.herleitung]]
 - [[opencivil.fundament.pressung]]
@@ -460,11 +517,11 @@ Ein Streifenfundament unter einer Wand, je Meter.
 - [[opencivil.material.basis]]
 - [[opencivil.nachweis.rissanforderung]]
 - [[opencivil.nachweis.ueberdeckung]]
-- [[opencivil.nachweis.verankerung]]
 - [[opencivil.querschnitt.platte]]
 
 ## Gebraucht von
 
+- [[opencivil.fundament.ausbildung]]
 - [[opencivil.fundament.baugrund]]
 - [[opencivil.fundament.biegung]]
 - [[opencivil.fundament.durchstanzen]]

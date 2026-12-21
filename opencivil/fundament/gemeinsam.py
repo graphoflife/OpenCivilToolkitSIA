@@ -20,8 +20,8 @@ from typing import Any, List, Optional, Sequence
 from opencivil.core.berechnung import Ausfuehrung, Befundbezug, Eingaben
 from opencivil.core.einheiten import M2, MM2, MM2_PRO_M, Groesse
 from opencivil.core.nachweis import (
-    NICHT_FUEHRBAR, OHNE_EINWIRKUNG, UNBESCHRAENKT, Fallausgang, Fallbefund, NachweisUrteil,
-    Teilnachweis, grade_je_fall,
+    NICHT_FUEHRBAR, OHNE_EINWIRKUNG, UNBESCHRAENKT, Fallausgang, Fallbefund, Teilnachweis,
+    grade_je_fall,
 )
 from opencivil.core.protokoll import Protokoll, Zwischenwerte
 from opencivil.core.sprache import T, verbunden
@@ -122,7 +122,8 @@ class Fundamentnachweis(Teilnachweis):
             p.titel(verbunden((self.THEMA, teil.name), " – "), ebene=3)
             w = Zwischenwerte(f"{self.id}.{teil.kennung}")
             erg = self.ein_teil(e, p, w, b, teil, vorweg)
-            erg.schluss(p, self.grad_des_teils(teil))
+            if erg is not None:
+                erg.schluss(p, self.grad_des_teils(teil))
             return erg
 
         return self.je_teil(p, self.teile, ein_teil, befund=Fallbefund())
@@ -131,18 +132,21 @@ class Fundamentnachweis(Teilnachweis):
         """Was vor den Teilen für alle gilt -- etwa k_g."""
         return None
 
-    def urteil_des_teils(self, teil: Teil, erg: Fallausgang) -> NachweisUrteil:
+    def frage_des_teils(self, teil: Teil) -> str:
         """
-        Je Kombination und Richtung: die Richtung zum Namen des Nachweises,
-        die Kombination als Fall -- «Biegung x – LK 1».
+        Je Kombination eine Frage: die Zusammenfassung zeigt je Kombination
+        die Richtung oder Lage, die entscheidet -- «Biegung, LK 1 – y» --,
+        ohne Kombination nur eine Zeile. Gerechnet wird jede.
         """
-        if teil.fall is None or teil.richtung is None or self.fundament.streifen:
-            return super().urteil_des_teils(teil, erg)
-        return self.urteil(self.grad_des_teils(teil), teil.fall, erg.ausgang, erg.begruendung,
-                           langname=verbunden((self.langname, teil.richtung.value)))
+        return teil.fall or ""
 
     def ein_teil(self, e: Eingaben, p: Protokoll, w: Zwischenwerte, b: Fundamentbefund,
-                 teil: Teil, vorweg: Any) -> Fallausgang:
+                 teil: Teil, vorweg: Any) -> Optional[Fallausgang]:
+        """
+        Ein Teil, mit seiner Herleitung. ``None``: in diesem Befund stellt sich
+        seine Frage nicht -- die obere Bewehrung, wo die Fuge nicht klafft --,
+        und die Zusammenfassung zeigt keine Zeile; die Herleitung sagt warum.
+        """
         raise NotImplementedError
 
 
@@ -312,15 +316,6 @@ def d_mittel_schreiben(p: Protokoll, w: Zwischenwerte, e: Eingaben, b: Fundament
              titel=T("Statische Höhe bis zur Mitte beider unteren Lagen"),
              referenz="SIA 262:2025, 4.3.6.2.1", name="Mittlere statische Höhe")
     return d_v
-
-
-def ohne_last(fall: Lastfall) -> Optional[Fallausgang]:
-    """Was die Platte neben der Vertiefung sagt, wo die Stütze nicht drückt."""
-    if fall.N > 0.0:
-        return None
-    if fall.N == 0.0:
-        return Fallausgang(ausgang=UNBESCHRAENKT, begruendung=OHNE_EINWIRKUNG)
-    return Fallausgang(ausgang=NICHT_FUEHRBAR, begruendung=STUETZE_ZIEHT)
 
 
 def d_der_platte(h_P: float, c_u: float, phi_P: float) -> float:

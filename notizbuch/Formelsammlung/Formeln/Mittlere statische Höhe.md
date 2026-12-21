@@ -1,5 +1,5 @@
 ---
-erzeugt: 4321f0d20389
+erzeugt: 427f7bf0241c
 art: formel
 tags: [formel]
 normstelle: "SIA 262:2025, 4.3.6.2.1"
@@ -42,8 +42,8 @@ $$
 
 ## Themen
 
+- [[Fundament]]
 - [[Durchstanzen]]
-- [[Verankerung]]
 
 <!-- Ab hier von Hand: bleibt beim Neuerzeugen erhalten -->
 

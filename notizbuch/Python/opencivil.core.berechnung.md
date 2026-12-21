@@ -1,5 +1,5 @@
 ---
-erzeugt: 86f68ddd9dc4
+erzeugt: f0a04d933bed
 art: modul
 tags: [modul]
 ---
@@ -475,6 +475,7 @@ Die Kennzahl `kurz` mit dem Wert `si` in SI-Basis – auch in `ergebnis`.
 - [[opencivil.erdbeben.kern]]
 - [[opencivil.erddruck.werk]]
 - [[opencivil.fachwerkmodell.werk]]
+- [[opencivil.fundament.ausbildung]]
 - [[opencivil.fundament.baugrund]]
 - [[opencivil.fundament.bauteil]]
 - [[opencivil.fundament.durchstanzen]]

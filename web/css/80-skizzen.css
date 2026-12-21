@@ -630,6 +630,10 @@
 .fu-plattenschnitt { fill: none; stroke: var(--system); stroke-width: 1.2; stroke-dasharray: 5 4; }
 .fu-pressung { fill: var(--lastflaeche); stroke: var(--last); stroke-width: 1.4; stroke-linejoin: round; }
 .fu-pressungstext { fill: var(--last); font-size: 12px; }
+/* Die Bewehrung im Schnitt, in der Farbe des Stahls: die Stäbe in der
+   Bildebene als Linie mit ihren Enden, die quer dazu als Punkte. */
+.fu-stab { fill: none; stroke: var(--stahl); stroke-linejoin: round; stroke-linecap: round; }
+.fu-stabpunkt { fill: var(--stahl); stroke: none; }
 
 /* ------------------------------------------------------------- Erddruck -- */
 

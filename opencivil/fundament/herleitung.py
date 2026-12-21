@@ -15,14 +15,13 @@ Jede Formel rechnet mit den Zahlen, die sie zeigt, dasselbe wie der Code
 
 from __future__ import annotations
 
-import math
 from typing import TYPE_CHECKING, Dict, Optional, Tuple
 
 from opencivil.core.einheiten import KN, KN_PRO_M, KN_PRO_M2, KNM, KNM_PRO_M, M, M2, M3, Groesse
 from opencivil.core.protokoll import Protokoll, Zwischenwerte
 from opencivil.core.sprache import T
 from opencivil.core.wert import Wert
-from opencivil.fundament.geometrie import Form, Geometrie, Seiten
+from opencivil.fundament.geometrie import Form, Geometrie
 from opencivil.fundament.pressung import REFERENZ_EBEN, Pressung
 
 if TYPE_CHECKING:
@@ -190,9 +189,18 @@ def gewicht_schreiben(p: Protokoll, w: Zwischenwerte, e: "Eingaben", f: "Betonfu
     G_F = kraft(w, "G_F", "G_F", b.G_F, streifen)
     p.formel(G_F, r"@rho \cdot @g \cdot @V", {"rho": e["rho_sb"], "g": e["g"], "V": V},
              titel=T("Gewicht des Fundaments"), name="Gewicht des Fundaments")
+    if not e.hat("h_A"):
+        p.text(T("Die Vertiefung liegt im Gebäude: Über ihr liegt kein Boden, das Gewicht ist das "
+                 "des Fundaments."))
+        return G_F
     V_A = w.wert("V_A", "A_A" if streifen else "V_A", Groesse.aus_si(b.V_A, M2 if streifen else M3),
                  3)
-    if g.form is Form.ANZUG:
+    if g.form is Form.VERTIEFUNG:
+        p.formel(V_A, r"@h_A \cdot \frac{@B - @c}{2}", {"h_A": e["h_A"], "B": e["B_x"],
+                                                        "c": e["c_x"]},
+                 titel=T("Auflast nur ausserhalb der Wand, auf der Seite ohne Platte"),
+                 name="Querschnittsfläche der Auflast")
+    elif g.form is Form.ANZUG:
         p.formel(V_A, r"@h_A \cdot \left(@A_o - @A_c\right) + \left(@A \cdot @h - @V\right)",
                  {"h_A": e["h_A"], "A_o": A, "A_c": _stuetzenflaeche(w, e, g), "A": A,
                   "h": e["h"], "V": V},
@@ -216,8 +224,8 @@ def gewicht_schreiben(p: Protokoll, w: Zwischenwerte, e: "Eingaben", f: "Betonfu
              name="Gewicht an der Sohle")
     if b.M_G != 0.0:
         M_G = moment(w, "M_G", "M_G", b.M_G, streifen)
-        p.wert(M_G, titel=T("Moment des Gewichts um die Mitte der Sohle: die geneigte Seite und "
-                            "die Platte liegen nur auf einer Seite"))
+        p.wert(M_G, titel=T("Moment des Gewichts um die Mitte der Sohle: Platte und Auflast liegen "
+                            "je nur auf einer Seite"))
     return G
 
 

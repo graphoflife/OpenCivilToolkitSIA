@@ -11,6 +11,8 @@ SI-Basis; der Streifen je Meter.
 
 from __future__ import annotations
 
+from typing import Optional
+
 from opencivil.core.berechnung import Eingaben
 from opencivil.core.einheiten import KNM_PRO_M, KN_PRO_M, Groesse
 from opencivil.core.nachweis import (
@@ -22,13 +24,14 @@ from opencivil.core.wert import Wert
 from opencivil.fundament import schnitte
 from opencivil.fundament.gemeinsam import (
     REFERENZ_BIEGUNG, REFERENZ_PLATTE, Fundamentnachweis, breite_schreiben, d_platte_schreiben,
-    d_schreiben, fall_des_teils, hoehe_schreiben, ohne_druck, ohne_last,
+    d_schreiben, fall_des_teils, hoehe_schreiben, ohne_druck,
 )
-from opencivil.fundament.herleitung import kraft, meter, pressung
+from opencivil.fundament.herleitung import kraft, meter
 from opencivil.nachweis.querkraft_ohne_buegel import (
     PLASTISCH, REFERENZ_DEHNUNG, REFERENZ_PLASTISCH, beiwert_k_g, protokoll_ohne_buegel,
     tau_cd_wert,
 )
+from opencivil.querschnitt.platte import Richtung
 
 
 REFERENZ_SCHNITT_V = "SIA 262:2025, 4.3.3.2.1"
@@ -136,8 +139,12 @@ class QuerkraftPlatte(Fundamentnachweis):
     """
     Am Streifen in einer Bodenplatte die Querkraft der Platte neben der
     Vertiefung, sinngemäss wie Figur 24c: der Schnitt 0.5·d_v innerhalb der
-    einspringenden Ecke, die Last gleichmässig über die Einzugsbreite, ε_v
-    nach Stufe 1 (38) (nach Vorgabe, nicht nachgeschlagen).
+    einspringenden Ecke, ε_v nach Stufe 1 (38) (nach Vorgabe, nicht
+    nachgeschlagen). Die ganze Last steht auf der Sohle der Vertiefung; durch
+    den Schnitt geht die Pressung unter der Sohle jenseits von ihm, auf der
+    Seite mit Platte, wo sie grösser ist (Benutzer, 2026-12-21; bis dahin die
+    Pressung über eine eingegebene Einzugsbreite). Liegt er ausserhalb der
+    Sohle, geht nichts durch ihn, und es gibt keinen Nachweis.
     """
 
     THEMA = T("Querkraft der Bodenplatte")
@@ -147,36 +154,25 @@ class QuerkraftPlatte(Fundamentnachweis):
     def vorweg(self, e, p, b) -> Wert:
         return beiwert_k_g(p, self.id, e["D_max"], e["f_ck"])
 
-    def ein_teil(self, e, p, w, b, teil, k_g) -> Fallausgang:
+    def ein_teil(self, e, p, w, b, teil, k_g) -> Optional[Fallausgang]:
         fall = fall_des_teils(b, teil)
-        ohne = ohne_last(fall)
+        ohne = ohne_druck(fall)
         if ohne is not None:
             return ohne
         g = b.geometrie
         d_P = d_platte_schreiben(p, w, e)
-        b_E = e["b_E"]
-        rand = g.B_x / 2.0
         x_V = schnitte.schnitt_der_platte_am_streifen(g, d_P.groesse.si)
-        if g.seiten_mit_platte == 2:
-            jenseits = b_E.groesse.si / 2.0 - x_V
-        else:
-            jenseits = -rand + b_E.groesse.si - x_V
-        q = pressung(w, "q", "q", fall.N / b_E.groesse.si)
-        N = kraft(w, "N_d", "N_d", fall.N, True)
-        p.formel(q, r"\frac{@N}{@b_E}", {"N": N, "b_E": b_E},
-                 titel=T("Pressung, gleichmässig über die Einzugsbreite"),
-                 name="Pressung über die Einzugsbreite")
-        lage = meter(w, "x_V", "x_V", x_V)
-        p.wert(lage, titel=T("Schnitt in der Platte, 0.5·d_v vor der einspringenden Ecke, von "
-                             "der Achse"), referenz=REFERENZ_PLATTE)
-        if jenseits <= 0.0:
-            return Fallausgang(ausgang=UNBESCHRAENKT, begruendung=T(
-                "Die Einzugsbreite endet vor dem Schnitt: Durch die Platte geht keine Querkraft."))
-        laenge = meter(w, "l_V", "l_V", jenseits)
-        p.wert(laenge, titel=T("Belastete Länge jenseits des Schnitts"))
-        V_Ed = kraft(w, "V_Ed", "V_{Ed}", fall.N / b_E.groesse.si * jenseits, True)
-        p.formel(V_Ed, r"@q \cdot @l", {"q": q, "l": laenge}, titel=T("Querkraft am Schnitt"),
-                 name="Querkraft in der Platte")
+        p.wert(meter(w, "x_V", "x_V", x_V), titel=T("Schnitt in der Platte, 0.5·d_v vor der "
+                                                    "einspringenden Ecke, von der Achse"),
+               referenz=REFERENZ_PLATTE)
+        if x_V >= g.B_x / 2.0:
+            p.text(T("Der Schnitt in der Platte liegt ausserhalb der Sohle: Durch ihn geht keine "
+                     "Pressung."))
+            return None
+        seiten = [s for s, mit in ((1, g.platte_plus), (-1, g.platte_minus)) if mit]
+        V_Ed = kraft(w, "V_Ed", "V_{Ed}", max(fall.beton.jenseits(Richtung.X, x_V, s)[0]
+                                              for s in seiten), True)
+        p.wert(V_Ed, titel=T("Querkraft am Schnitt: die Pressung unter der Sohle jenseits von ihm"))
         f_yd, E_s = e["f_yd"], e["E_s"]
         eps = w.dehnung("eps_v", r"\varepsilon_v", f_yd.groesse.si / E_s.groesse.si)
         p.formel(eps, r"\frac{@f_yd}{@E_s}", {"f_yd": f_yd, "E_s": E_s},

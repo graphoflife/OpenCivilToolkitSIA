@@ -1,5 +1,5 @@
 ---
-erzeugt: 75edb003d101
+erzeugt: 8cc0518d989f
 art: formel
 tags: [formel]
 ---
@@ -38,7 +38,7 @@ $$
 Mit den Zahlen aus dem Prüfprojekt «Jeder Nachweis»:
 
 $$
-\sigma_m = \frac{N_S}{B} = \frac{176.3\,\mathrm{kN}/\mathrm{m}}{1.2\,\mathrm{m}} = 146.9\,\mathrm{kN}/\mathrm{m}^{2}
+\sigma_m = \frac{N_S}{B} = \frac{170.7\,\mathrm{kN}/\mathrm{m}}{1.2\,\mathrm{m}} = 142.2\,\mathrm{kN}/\mathrm{m}^{2}
 $$
 
 ## Im Code

@@ -1,5 +1,5 @@
 ---
-erzeugt: 6415e065fa70
+erzeugt: 98f6aefb615a
 art: modul
 tags: [modul]
 ---
@@ -189,9 +189,6 @@ Namen der Zahlen sind die Kurznamen der Vorgaben des Kerns.
 - `phi_o: float = bereich(12.0, heisst=T('Durchmesser oben ⌀_o'), einheit=MM, ueber=0.0)`
 - `s_o: float = bereich(200.0, heisst=T('Teilung oben s_o'), einheit=MM, ueber=0.0)`
 - `phi_P: float = bereich(12.0, heisst=T('Durchmesser in der Bodenplatte ⌀_P'), einheit…`
-- `endausbildung: Endausbildung = Endausbildung.AUFGEBOGEN` – Wie die Stäbe am Rand enden: aufgebogen, wie im Kern (Benutzer, 2026-12-19). Bei einem gedrungenen Fundament bleibt vom Beginn der Verankerung (SIA 262:2025, 5.5.3.7) bis zum Rand keine gerade Länge; bis 2026-12-19 kam ein neues Fundament mit geraden Stäben, und seine Verankerung stand auf 0.00.
-- `untergrund: Untergrund = Untergrund.SAUBERKEITSSCHICHT`
-- `expositionsklasse: Expositionsklasse = Expositionsklasse.XC2`
 - `rissanforderung: Rissanforderung = Rissanforderung.NORMAL`
 - `gamma_G_sup: float = bereich(1.35, heisst=T('Lastbeiwert γ_G,sup'), ueber=0.0)`
 - `gamma_G_inf: float = bereich(1.0, heisst=T('Lastbeiwert γ_G,inf'), ueber=0.0)`
@@ -347,7 +344,6 @@ Ein Einzelfundament unter einer Stütze – siehe Dateikopf.
 - `c_y: float = bereich(0.4, heisst=T('Breite der Stütze c_y'), einheit=M, ueber=0.0)`
 - `D: float = bereich(0.4, heisst=T('Durchmesser der Stütze D'), einheit=M, ueber=0…`
 - `zuunterst: Richtung = Richtung.X` – Welche Lage der unteren Bewehrung zuunterst liegt.
-- `A_E: float = bereich(25.0, heisst=T('Einzugsfläche A_E'), einheit=M2, ueber=0.0)`
 - `kombinationen: List[FundamentkombinationEintrag] = field(default_factory=list)`
 
 #### EinzelfundamentEintrag.wahlen
@@ -405,7 +401,6 @@ Ein Streifenfundament unter einer Wand, je Meter – siehe Dateikopf.
 - `KERN = Streifenfundament`
 - `KOMBINATION = StreifenkombinationEintrag`
 - `plattenseiten: Plattenseiten = Plattenseiten.BEIDE` – In einer Bodenplatte: auf beiden Seiten oder nur auf einer, +x – die Aussenwand.
-- `b_E: float = bereich(5.0, heisst=T('Einzugsbreite b_E'), einheit=M, ueber=0.0)`
 - `kombinationen: List[StreifenkombinationEintrag] = field(default_factory=list)`
 
 #### StreifenfundamentEintrag.wahlen
@@ -482,8 +477,6 @@ Eine Kombination der Tragsicherheit und eine des Gebrauchs.
 - [[opencivil.geotechnik.tragfaehigkeit]]
 - [[opencivil.geotechnik.verhalten]]
 - [[opencivil.nachweis.rissanforderung]]
-- [[opencivil.nachweis.ueberdeckung]]
-- [[opencivil.nachweis.verankerung]]
 - [[opencivil.projekt.boden]]
 - [[opencivil.projekt.eintraege]]
 - [[opencivil.projekt.fallnamen]]

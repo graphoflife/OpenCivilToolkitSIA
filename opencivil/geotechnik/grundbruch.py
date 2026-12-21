@@ -265,8 +265,8 @@ class Grundbruch(Fundamentnachweis):
             befund = self._undrainiert(e, p)
         else:
             befund = self._drainiert(e, p)
-        return Ausfuehrung({}, [self.urteil_des_teils(r.kombination, r)
-                                for r in befund.ergebnisse], befund)
+        return Ausfuehrung({}, self.urteile_der_teile(p, [(r.kombination, r)
+                                                          for r in befund.ergebnisse]), befund)
 
     # -- Drainiert ----------------------------------------------------------
 

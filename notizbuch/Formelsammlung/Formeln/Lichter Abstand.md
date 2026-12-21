@@ -1,5 +1,5 @@
 ---
-erzeugt: 1a4114b13a30
+erzeugt: df70006b797d
 art: formel
 tags: [formel]
 ---
@@ -33,11 +33,11 @@ $$
 
 ## Im Code
 
-- [[opencivil.fundament.konstruktiv#Verankerung.ein_teil|Verankerung.ein_teil]]
+- [[opencivil.fundament.ausbildung#_stabende|_stabende]]
 
 ## Themen
 
-- [[Verankerung]]
+- [[Fundament]]
 
 <!-- Ab hier von Hand: bleibt beim Neuerzeugen erhalten -->
 

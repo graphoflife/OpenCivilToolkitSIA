@@ -1,5 +1,5 @@
 ---
-erzeugt: 6f2d23147663
+erzeugt: 7c25a10960c0
 art: modul
 tags: [modul]
 ---
@@ -96,20 +96,25 @@ def vorweg(self, e: Eingaben, p: Protokoll, b: Fundamentbefund) -> Any
 
 Was vor den Teilen für alle gilt – etwa k_g.
 
-#### Fundamentnachweis.urteil_des_teils
+#### Fundamentnachweis.frage_des_teils
 
 ```python
-def urteil_des_teils(self, teil: Teil, erg: Fallausgang) -> NachweisUrteil
+def frage_des_teils(self, teil: Teil) -> str
 ```
 
-Je Kombination und Richtung: die Richtung zum Namen des Nachweises,
-die Kombination als Fall – «Biegung x – LK 1».
+Je Kombination eine Frage: die Zusammenfassung zeigt je Kombination
+die Richtung oder Lage, die entscheidet – «Biegung, LK 1 – y» –,
+ohne Kombination nur eine Zeile. Gerechnet wird jede.
 
 #### Fundamentnachweis.ein_teil
 
 ```python
-def ein_teil(self, e: Eingaben, p: Protokoll, w: Zwischenwerte, b: Fundamentbefund, teil: Teil, vorweg: Any) -> Fallausgang
+def ein_teil(self, e: Eingaben, p: Protokoll, w: Zwischenwerte, b: Fundamentbefund, teil: Teil, vorweg: Any) -> Optional[Fallausgang]
 ```
+
+Ein Teil, mit seiner Herleitung. `None`: in diesem Befund stellt sich
+seine Frage nicht – die obere Bewehrung, wo die Fuge nicht klafft –,
+und die Zusammenfassung zeigt keine Zeile; die Herleitung sagt warum.
 
 ### fall_des_teils
 
@@ -192,14 +197,6 @@ def d_mittel_schreiben(p: Protokoll, w: Zwischenwerte, e: Eingaben, b: Fundament
 
 d_v bis zur Mitte beider unteren Lagen (4.3.6.2.1).
 
-### ohne_last
-
-```python
-def ohne_last(fall: Lastfall) -> Optional[Fallausgang]
-```
-
-Was die Platte neben der Vertiefung sagt, wo die Stütze nicht drückt.
-
 ### d_der_platte
 
 ```python
@@ -243,6 +240,7 @@ d der Platte bis zur Mitte ihrer beiden unteren Lagen.
 
 ## Gebraucht von
 
+- [[opencivil.fundament.ausbildung]]
 - [[opencivil.fundament.baugrund]]
 - [[opencivil.fundament.biegung]]
 - [[opencivil.fundament.durchstanzen]]

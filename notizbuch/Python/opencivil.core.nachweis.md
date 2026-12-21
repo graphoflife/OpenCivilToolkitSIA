@@ -1,5 +1,5 @@
 ---
-erzeugt: 17264282d53c
+erzeugt: 8d7209199f5e
 art: modul
 tags: [modul]
 ---
@@ -340,6 +340,7 @@ und mitgelesen werden.
 - `hinweis: str = ''` – Was in der Zusammenfassung sichtbar dabeistehen muss. Fuer den Fall, dass sich gar kein Widerstand bestimmen liess – keine Bewehrung auf der gezogenen Seite, eine Buegeldefinition ohne Bezug in dieser Richtung, eine Lage, die es nicht gibt. Dann steht in der Tabelle eine Null oder ein Strich, und eine Null erklaert sich nicht von selbst. Getrennt von [[opencivil.core.nachweis#NachweisUrteil|begruendung]]: die traegt jedes Urteil, auch das erfuellte, und gehoert in den Tooltip. Dieses Feld setzt nur, wer etwas zu melden hat – die Pruefung weiss es, die Schnittstelle soll es nicht aus einer Null erraten muessen.
 - `ziel: str = ''` – Wert-ID des Erfuellungsgrads, der dieses Urteil traegt. Das Ziel, mit dem sich genau dieser Nachweis samt allem, was er braucht, nachrechnen laesst – das Auge in der Zusammenfassung. Gesetzt von der Pruefung: nur sie weiss, welcher ihrer Grade zu welchem Fall gehoert.
 - `sammel: bool = False` – Ob dieses Urteil eines von mehreren zur selben Frage ist. Die Nachweise, die je Bewehrungslage rechnen, faellen ein Urteil je Lage. Beantwortet ist die Frage aber von der schlechtesten: geht die auf, gehen die anderen erst recht auf. In Tabelle und Bericht steht darum nur sie – siehe [[opencivil.core.nachweis#NachweisUrteil|Loesung.gefuehrte_urteile]]. Gerechnet und *gezaehlt* werden trotzdem alle. Die Bewehrungssuche misst ihren Fortschritt an der Summe der Rueckstaende; saehe sie nur das Minimum, stuende sie, sobald zwei Lagen gleich schlecht sind – kein einzelner Schritt hebt dann das Minimum, und die Suche gaebe auf, obwohl der naechste Durchmesser offensichtlich hilft.
+- `frage: str = ''` – Welche Frage seines Nachweises es beantwortet, wo der mehrere hat – am Fundament je Kombination eine, beantwortet von der Richtung x oder y, die schlechter abschneidet. Zusammengezogen wird je Nachweis und Frage ([[opencivil.core.nachweis#NachweisUrteil|sammel]]); leer: der Nachweis hat nur eine.
 - `still: bool = False` – Ob dieses Urteil aus einem ausgeschalteten Nachweis stammt. Es zaehlt dann nicht in der Zusammenfassung und nicht im Gesamturteil – sichtbar wird es nur als Hinweis darunter, und auch nur, wenn es nicht aufgeht.
 - `raum: str = ''` – Namensraum des Nachweises, der dieses Urteil gefaellt hat. Wird von [[opencivil.core.nachweis#Nachweis.rechne|Nachweis.rechne]] gesetzt, nicht beim Erzeugen – so kann kein Nachweis ihn vergessen oder falsch angeben. Die Oberflaeche gruppiert danach; ohne ihn muesste sie aus dem Anzeigetext zurueckschliessen, welche Platte gemeint ist, und das geht schief, sobald zwei Platten dieselben Richtungen tragen.
 
@@ -542,7 +543,7 @@ Abweichungen: der eine fuehrte den Befund mit, der andere nicht.
 Ohne eigene Angabe hat jeder Teil einen Namen (`name`) und seinen
 Erfuellungsgrad in `d_ausnutzung` unter diesem Namen.
 
-- `TEILE_EINER_FRAGE: bool = False` – Ob die Urteile Teile derselben Frage sind – die Lagen einer Platte, die Seiten eines gezeichneten Querschnitts, nicht die Lastfaelle. Dann sagt die Herleitung, welcher Teil massgebend ist, und die Zusammenfassung zeigt nur ihn ([[opencivil.core.nachweis#Nachweis.teilurteile|teilurteile]]).
+- `TEILE_EINER_FRAGE: bool = False` – Ob die Urteile Teile derselben Frage sind – die Lagen einer Platte, die Seiten eines gezeichneten Querschnitts, nicht die Lastfaelle. Dann sagt die Herleitung, welcher Teil massgebend ist, und die Zusammenfassung zeigt nur ihn ([[opencivil.core.nachweis#Nachweis.teilurteile|teilurteile]]). Welche Frage ein Teil beantwortet, wo es mehrere sind, sagt [[opencivil.core.nachweis#Teilnachweis.frage_des_teils|frage_des_teils]].
 - `d_ausnutzung: Dict[Any, WertDef]`
 
 #### Teilnachweis.je_teil
@@ -557,6 +558,27 @@ Seite ohne Bewehrung. Hinter dem Urteil eines Teils stehen die seiner
 weiteren Fragen ([[opencivil.core.nachweis#Fallausgang|Fallausgang.weitere]]). `befund` fuehrt die
 Ergebnisse in `ergebnisse`; `ausgaben` bringt mit, was vor der
 Schleife gerechnet ist.
+
+#### Teilnachweis.urteile_der_teile
+
+```python
+def urteile_der_teile(self, p: Protokoll, paare: Iterable[Tuple[Any, Fallausgang]]) -> List[NachweisUrteil]
+```
+
+Je Teil mit seinem Ergebnis sein Urteil und die seiner weiteren
+Fragen. Teile derselben Frage ([[opencivil.core.nachweis#Teilnachweis.frage_des_teils|frage_des_teils]]) zieht die
+Zusammenfassung zusammen; die Herleitung sagt, welcher massgebend ist.
+Auch fuer wer die Teile selbst rechnet, statt mit [[opencivil.core.nachweis#Teilnachweis.je_teil|je_teil]].
+
+#### Teilnachweis.frage_des_teils
+
+```python
+def frage_des_teils(self, teil: Any) -> Optional[str]
+```
+
+Welche Frage ein Teil beantwortet: Teile derselben zieht die
+Zusammenfassung auf den massgebenden zusammen. `None`: seine eigene.
+Ohne eigene Angabe alle dieselbe, wo [[opencivil.core.nachweis#Teilnachweis|TEILE_EINER_FRAGE]].
 
 #### Teilnachweis.teilname
 

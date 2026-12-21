@@ -4,10 +4,12 @@ opencivil/web/fundamentdaten.py -- was die Oberflaeche von einem Einzel- oder St
 VERANTWORTUNG:
 Je Fundament die Zahlen von Schnitt und Grundriss, in m und kN: der Umriss
 des Betons im Schnitt durch die Achse in x -- mit der Bodenplatte daneben
---, die Stuetze oder Wand, der Grundriss, der Baugrund mit Terrain,
-Grundwasser und Schichten, die Schnitte der Nachweise und je Kombination
-und Gewicht die Pressung unter der Sohle (``faelle``). Dazu die Legende
-unter dem Bild (:mod:`opencivil.web.anzeige`).
+--, die Stuetze oder Wand, die Auflast, wo sie liegt, der Grundriss, der
+Baugrund mit Terrain, Grundwasser und Schichten -- in einer Bodenplatte
+ohne Boden über ihr im Gebäude --, die Bewehrung mit ihren Stabenden, die
+Schnitte der Nachweise und je Kombination und Gewicht die Pressung unter
+der Sohle (``faelle``). Dazu die Legende unter dem Bild
+(:mod:`opencivil.web.anzeige`).
 
 Gerechnet wird hier nichts, was nicht der Kern schon weiss: die Schnitte
 legen dieselben Funktionen wie die Nachweise
@@ -20,9 +22,10 @@ dort, wo die Fuge zu klaffen beginnt -- dazwischen ist er gerade.
 
 from __future__ import annotations
 
-from typing import Any, Dict, List, Optional
+from typing import Any, Dict, List, Optional, Tuple
 
-from opencivil.core.einheiten import KN, KN_PRO_M, KN_PRO_M2
+from opencivil.core.einheiten import KN, KN_PRO_M, KN_PRO_M2, MM
+from opencivil.core.latex import Mathe
 from opencivil.core.rechenwerk import Loesung
 from opencivil.core.sprache import T, verbunden
 from opencivil.fundament import schnitte
@@ -34,7 +37,7 @@ from opencivil.projekt import Aufbau
 from opencivil.projekt.aufbau.fundament import baugrund_lesen
 from opencivil.projekt.meldung import ort_von
 from opencivil.querschnitt.platte import Richtung
-from opencivil.web.anzeige import zahlformel, zeile
+from opencivil.web.anzeige import masszahl, zahlformel, zeile
 
 
 def situation(aufbau: Aufbau, kennung: str, loesung: Loesung) -> Dict[str, Any]:
@@ -57,14 +60,16 @@ def situation(aufbau: Aufbau, kennung: str, loesung: Loesung) -> Dict[str, Any]:
         "schnitt": _schnitt(g),
         "grundriss": _grundriss(g),
         "stuetze": {"rund": g.rund, "c_x": g.c_x, "c_y": g.c_y},
-        "auflast": wert("h_A"),
-        "baugrund": _baugrund(aufbau, kennung),
+        "auflast": ({"h": wert("h_A"), "bereiche": [list(b) for b in g.auflast_im_schnitt]}
+                    if wert("h_A") > 0.0 and g.auflast_im_schnitt else None),
+        "baugrund": _baugrund(aufbau, kennung, g),
+        "bewehrung": _bewehrung(g, befund),
         "schnitte": _schnitte(g, befund, d_der_platte(wert("h_P"), wert("c_u"), wert("phi_P"))
                               if g.form is Form.VERTIEFUNG else 0.0),
         "faelle": _faelle(befund, g.streifen),
         "gebunden": [{"kennung": k, "liste": b.liste, "name": b.name}
                      for k, b in eintrag.gebunden().items()],
-        "legende": _legende(g, befund),
+        "legende": [*_stabzeilen(befund), *_legende(g, befund)],
         "meldungen": [],
     }
 
@@ -72,8 +77,8 @@ def situation(aufbau: Aufbau, kennung: str, loesung: Loesung) -> Dict[str, Any]:
 def leer(meldungen: List[Dict[str, Any]]) -> Dict[str, Any]:
     """Ohne Befund: nichts zu zeichnen, nur, warum (:func:`opencivil.web.zeichendaten.unfertig`)."""
     return {"streifen": False, "form": "", "schnitt": None, "grundriss": None, "stuetze": None,
-            "auflast": 0.0, "baugrund": None, "schnitte": None, "faelle": [], "gebunden": [],
-            "legende": [], "meldungen": meldungen}
+            "auflast": None, "baugrund": None, "bewehrung": [], "schnitte": None, "faelle": [],
+            "gebunden": [], "legende": [], "meldungen": meldungen}
 
 
 # ===========================================================================
@@ -118,6 +123,13 @@ def _schnitt(g: Geometrie) -> Dict[str, Any]:
     return {"umriss": [list(p) for p in umriss], "platte": platte, "h": h}
 
 
+def _oben_x(g: Geometrie) -> Tuple[float, float]:
+    """Wie weit der Umriss oben in x reicht, links und rechts der Achse -- am Trog und neben der Platte weiter."""
+    links = g.B_x / 2.0 + (g.u if _seite_mit_platte(g, -1) or g.form is Form.TROG else 0.0)
+    rechts = g.B_x / 2.0 + (g.u if _seite_mit_platte(g, 1) or g.form is Form.TROG else 0.0)
+    return -links, rechts
+
+
 def _grundriss(g: Geometrie) -> Dict[str, Any]:
     """
     Der Grundriss, um die Achse: die Sohle, oben der Umriss -- am Trog und
@@ -126,29 +138,103 @@ def _grundriss(g: Geometrie) -> Dict[str, Any]:
     ein Stück.
     """
     absatz = ([g.c_x + 2.0 * g.a_A, g.c_y + 2.0 * g.a_A] if g.form is Form.ANZUG else None)
-    links = g.B_x / 2.0 + (g.u if _seite_mit_platte(g, -1) or g.form is Form.TROG else 0.0)
-    rechts = g.B_x / 2.0 + (g.u if _seite_mit_platte(g, 1) or g.form is Form.TROG else 0.0)
     oben_y = g.breite_oben(Richtung.Y) / 2.0
-    return {"sohle": [g.B_x, g.B_y], "oben": [-links, rechts, -oben_y, oben_y],
-            "absatz": absatz}
+    return {"sohle": [g.B_x, g.B_y], "oben": [*_oben_x(g), -oben_y, oben_y], "absatz": absatz}
 
 
-def _baugrund(aufbau: Aufbau, kennung: str) -> Dict[str, Any]:
+def _baugrund(aufbau: Aufbau, kennung: str, g: Geometrie) -> Dict[str, Any]:
     """
     Terrain, Grundwasser und Schichten, in z von der Sohle nach oben: das
     Terrain in z = t, das Grundwasser in t − t_1, jede Schicht von bis.
+    ``innen``: in einer Bodenplatte, von wo bis wo in x das Gebäude ist --
+    dort liegt über der Platte kein Boden, ``None`` heisst ohne Ende --, am
+    Streifen mit der Platte auf einer Seite ab der Wand, sonst überall.
     """
     eintrag = aufbau.teile[kennung].eintrag
     # Liest, was das Bauen schon las: es ging, sonst gaebe es den Befund nicht.
     grenzen = baugrund_lesen(eintrag, aufbau, ort_von(eintrag))
     t = grenzen.t
+    innen = None
+    if g.form is Form.VERTIEFUNG:
+        wand = g.c_x / 2.0
+        innen = [None if _seite_mit_platte(g, -1) else -wand,
+                 None if _seite_mit_platte(g, 1) else wand]
     return {
-        "t": t, "wasser": t - grenzen.profil.t_w,
+        "t": t, "wasser": t - grenzen.profil.t_w, "innen": innen,
         "schichten": [{"name": s.name, "boden": boden.name, "oben": t - oben, "unten": t - unten}
                       for (s, boden), (oben, unten) in zip(grenzen.schichten,
                                                            grenzen.profil.grenzen)],
         "sohle_im_boden": eintrag.schichten[grenzen.unter_der_sohle].name,
     }
+
+
+# ===========================================================================
+# Die Bewehrung
+# ===========================================================================
+
+
+def _bewehrung(g: Geometrie, befund: Fundamentbefund) -> List[Dict[str, Any]]:
+    """
+    Die Stäbe im Schnitt durch die Achse in x, in m von der Sohle, je mit
+    ihrem Durchmesser: die unteren in x als Linie mit ihren Enden, wie die
+    Rechnung sie wählt (:class:`~opencivil.fundament.bauteil.Stabende`), die
+    in y als Punkte im Abstand s_y; oben, wo es sie gibt, eine Linie unter
+    der Oberseite und Punkte im Abstand s_o darunter.
+    """
+    bew, ende = befund.bewehrung, befund.stabenden.get(Richtung.X)
+    if ende is None:
+        return []
+    phi_x, phi_y = bew.phi[Richtung.X], bew.phi[Richtung.Y]
+    z = bew.c_u + bew.davor(Richtung.X) + phi_x / 2.0
+    x_e = g.B_x / 2.0 - bew.c_R - phi_x / 2.0
+    rechts = [(x_e, z)]
+    if ende.schenkel > 0.0:
+        rechts.append((x_e, z + ende.schenkel))
+    if ende.oben > 0.0:
+        rechts.append((x_e - ende.oben, z + ende.schenkel))
+    lagen = [{"linie": _punkte([(-x, h) for x, h in reversed(rechts)] + rechts), "phi": phi_x},
+             {"punkte": _reihe(g.B_x / 2.0 - bew.c_R - phi_y / 2.0, bew.s[Richtung.Y],
+                               lambda x: bew.c_u + bew.davor(Richtung.Y) + phi_y / 2.0),
+              "phi": phi_y}]
+    if bew.oben:
+        links, rechts_oben = _oben_x(g)
+        rand = min(-links, rechts_oben) - bew.c_R - bew.phi_o / 2.0
+        oberseite = (lambda x: g.hoehe(x) - bew.c_o - bew.phi_o / 2.0)
+        knicke = sorted({-rand, rand, *((-g.c_x / 2.0 - g.a_A, g.c_x / 2.0 + g.a_A)
+                                       if g.form is Form.ANZUG else ())})
+        lagen += [{"linie": _punkte([(x, oberseite(x)) for x in knicke]), "phi": bew.phi_o},
+                  {"punkte": _reihe(rand, bew.s_o, lambda x: oberseite(x) - bew.phi_o),
+                   "phi": bew.phi_o}]
+    return lagen
+
+
+def _reihe(rand: float, s: float, hoehe) -> List[List[float]]:
+    """Stäbe im Abstand ``s``, um die Achse, so viele zwischen ±``rand`` Platz haben -- je auf ``hoehe(x)``."""
+    n = int(2.0 * rand / s + 1e-9) + 1 if rand > 0.0 and s > 0.0 else 0
+    return _punkte([(x, hoehe(x)) for x in ((i - (n - 1) / 2.0) * s for i in range(n))])
+
+
+def _stabzeilen(befund: Fundamentbefund) -> List[list]:
+    """
+    Je Richtung der unteren Bewehrung eine Zeile der Legende: wie ihre Stäbe
+    enden -- am Streifen nur quer, die Längsbewehrung sind Punkte.
+    """
+    zeilen = []
+    for r, ende in befund.stabenden.items():
+        stab = Mathe(rf"\varnothing_{r.value} = {masszahl(befund.bewehrung.phi[r], MM, 0)}")
+        l_bd = zahlformel("l_{bd}", ende.l_bd, MM, 0)
+        if ende.oben > 0.0:
+            satz = T("Die Stäbe {stab} sind am Rand aufgebogen und oben weitergeführt, "
+                     "{l_o}; {l_bd}.", stab=stab, l_bd=l_bd,
+                     l_o=zahlformel("l_o", ende.oben, MM, 0))
+        elif ende.schenkel > 0.0:
+            satz = T("Die Stäbe {stab} sind am Rand aufgebogen, {l_s}; {l_bd}.", stab=stab,
+                     l_bd=l_bd, l_s=zahlformel("l_s", ende.schenkel, MM, 0))
+        else:
+            satz = T("Die Stäbe {stab} enden gerade: {l_g} bis vor den Rand fassen {l_bd}.",
+                     stab=stab, l_bd=l_bd, l_g=zahlformel("l_g", ende.gerade, MM, 0))
+        zeilen.append(zeile(satz))
+    return zeilen
 
 
 # ===========================================================================

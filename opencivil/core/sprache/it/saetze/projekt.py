@@ -1714,7 +1714,6 @@ SAETZE: Dict[str, str] = {
     "Aussenwand": "[Wand:Sg] esterna",
     "Breite der Stütze c_x": "Larghezza [Stütze:del] c_x",
     "Breite der Stütze c_y": "Larghezza [Stütze:del] c_y",
-    "Breiter Streifen mit Haken": "[Fundament:Sg] continua larga con uncini",
     (
         "Das Fundament ist nicht starr, K < 0.1 (Kap. 11.3): die Setzung rechnet schlaff, unter "
         "der Mitte."):
@@ -1767,25 +1766,8 @@ SAETZE: Dict[str, str] = {
             "[Fundament:Un] continua larga 1.2 m sotto [Wand:un] esterna di 300 mm, la platea solo"
             " all’interno, [Fundamentsohle:il] a 1.0 m di profondità in limo argilloso-sabbioso "
             "consistente, con [Moment:sg] e [Querkraft:sg] [Wand:dal]. Soddisfatto."),
-    (
-        "Ein Streifen 3.0 m breit und nur 0.35 m dick unter einer Wand von 250 mm, auf steifem "
-        "Lehm. So weit hinaus bleibt den Stäben gerade Länge, und sie enden mit Haken. Erfüllt."):
-        (
-            "[Fundament:Un] continua larga 3.0 m e spessa solo 0.35 m sotto [Wand:un] di 250 mm, "
-            "su limo argilloso-sabbioso consistente. Così lontano verso l’esterno alle barre resta"
-            " una lunghezza diritta, e terminano con uncini. Soddisfatto."),
-    (
-        "Eine runde Stütze ⌀400 in einer Bodenplatte von 0.3 m, darunter eine Vertiefung 2.2 × 2.2"
-        " m, 0.7 m dick, mit schrägen Seiten. Durch die Platte geht, was die Pressung ausserhalb "
-        "der Vertiefung trägt. Erfüllt."):
-        (
-            "[Stütze:Un] circolare ⌀400 in una platea di 0.3 m, sotto un ispessimento 2.2 × 2.2 m,"
-            " spesso 0.7 m, con lati inclinati. Attraverso la platea passa la parte portata dalla "
-            "pressione all’esterno dell’ispessimento. Soddisfatto."),
     "Einzelfundament mit Moment": "[Fundament:Sg] isolata con [Moment:sg]",
     "Einzelfundamente": "[Fundament:Pl] isolate",
-    "Einzugsbreite b_E": "Larghezza di influenza b_E",
-    "Einzugsfläche A_E": "Area di influenza A_E",
     (
         "Gehört zum Einzelfundament «{name}»: entsteht bei jeder Rechnung neu aus ihm und lässt "
         "sich nur dort ändern."):
@@ -1852,4 +1834,61 @@ SAETZE: Dict[str, str] = {
     "Überdeckung oben c_o": "[Betonüberdeckung:Sg] superiore c_o",
     "Überdeckung seitlich c_R": "[Betonüberdeckung:Sg] laterale c_R",
     "Überdeckung unten c_u": "[Betonüberdeckung:Sg] inferiore c_u",
+    (
+        "{namen}: Die Auflast h_A liegt jetzt nur ausserhalb der Aussenwand, auf der Seite ohne "
+        "Platte."):
+        (
+            "{namen}: [Auflast:il] h_A ora sta solo all’esterno [Wand:del] esterna, sul lato senza"
+            " platea."),
+    (
+        "{namen}: Durch den Schnitt der Bodenplatte geht jetzt, was die Pressung unter der Sohle "
+        "ausserhalb von ihm trägt; Einzugsfläche und Einzugsbreite gibt es nicht mehr."):
+        (
+            "{namen}: attraverso [Schnitt:il] della platea passa ora ciò che porta la pressione "
+            "sotto [Fundamentsohle:il] all’esterno di essa; area e larghezza d’influenza non "
+            "esistono più."),
+    (
+        "{namen}: In der Bodenplatte liegt über dem Fundament kein Boden: Die Auflast h_A zählt "
+        "nicht mehr."):
+        (
+            "{namen}: nella platea sopra [Fundament:il] non c’è [Boden:sg]: [Auflast:il] h_A non "
+            "conta più."),
+    (
+        "{namen}: Wie die Stäbe am Rand enden, wählt jetzt die Rechnung, so dass sie f_yd "
+        "verankern. Untergrund und Expositionsklasse sind keine Wahl mehr: Die Überdeckung bleibt,"
+        " wie sie steht, und die Hilfe an ihrem Feld sagt, welche die Norm verlangt."):
+        (
+            "{namen}: come le barre terminano [Rand:al] ora lo sceglie [Berechnung:il], in modo "
+            "che ancorino f_yd. Il sottofondo e [Expositionsklasse:il] non sono più una scelta: "
+            "[Betonüberdeckung:il] resta com’è, e l’aiuto accanto al suo campo dice quale richiede"
+            " [Norm:il]."),
+    "Breiter Streifen mit geraden Stäben": "[Fundament:Sg] continua larga con barre diritte",
+    (
+        "Ein Streifen 2.0 m breit unter einer Wand von 300 mm mit Moment, oben und unten bewehrt, "
+        "auf siltigem Kies. Die Fuge klafft am Rand der Sohle, und die obere Bewehrung trägt das "
+        "Gewicht über dem abgehobenen Teil. Erfüllt."):
+        (
+            "[Fundament:Un] continua larga 2.0 m sotto [Wand:un] di 300 mm con [Moment:sg], armata"
+            " sopra e sotto, su ghiaia limosa. Il giunto alla base si apre [Rand:al] "
+            "[Fundamentsohle:del], e [Bewehrung:il] superiore porta il peso sopra la parte "
+            "sollevata. Soddisfatto."),
+    (
+        "Ein Streifen 3.0 m breit und nur 0.35 m dick unter einer Wand von 250 mm, auf steifem "
+        "Lehm. So weit hinaus bleibt den Stäben genug gerade Länge: Sie enden gerade. Erfüllt."):
+        (
+            "[Fundament:Un] continua larga 3.0 m e spessa solo 0.35 m sotto [Wand:un] di 250 mm, "
+            "su limo argilloso-sabbioso consistente. Così lontano verso l’esterno alle barre resta"
+            " abbastanza lunghezza diritta: terminano diritte. Soddisfatto."),
+    (
+        "Eine runde Stütze ⌀400 in einer Bodenplatte von 0.3 m, darunter eine Vertiefung 2.2 × 2.2"
+        " m, 0.7 m dick, mit senkrechten Seiten. Durch die Platte geht nur, was die Pressung unter"
+        " der Sohle ausserhalb des Schnitts in der Platte trägt. Erfüllt."):
+        (
+            "[Stütze:Un] circolare ⌀400 in una platea di 0.3 m, sotto un ispessimento 2.2 × 2.2 m,"
+            " spesso 0.7 m, con lati verticali. Attraverso la platea passa solo la parte portata "
+            "dalla pressione sotto [Fundamentsohle:il] all’esterno [Nachweisschnitt:del] nella "
+            "platea. Soddisfatto."),
+    "Streifen mit klaffender Fuge": "[Fundament:Sg] continua con il giunto alla base aperto",
+    "Vertiefung mit schrägen Seiten": "Ispessimento con lati inclinati",
+    "Wand mit Moment": "[Wand:Sg] con [Moment:sg]",
 }

@@ -474,4 +474,12 @@ SAETZE: Dict[str, str] = {
             "{name}, {faktor}: {N} – la risultante non sta all’interno [Fundamentsohle:del], "
             "nessuna pressione."),
     "{name}, {faktor}: {N}, {sigma}": "{name}, {faktor}: {N}, {sigma}",
+    "Die Stäbe {stab} enden gerade: {l_g} bis vor den Rand fassen {l_bd}.":
+        "Le barre {stab} terminano diritte: {l_g} fino [Rand:al] bastano per {l_bd}.",
+    "Die Stäbe {stab} sind am Rand aufgebogen und oben weitergeführt, {l_o}; {l_bd}.":
+        (
+            "Le barre {stab} sono piegate verso l’alto [Rand:al] e proseguite in alto, {l_o}; "
+            "{l_bd}."),
+    "Die Stäbe {stab} sind am Rand aufgebogen, {l_s}; {l_bd}.":
+        "Le barre {stab} sono piegate verso l’alto [Rand:al], {l_s}; {l_bd}.",
 }

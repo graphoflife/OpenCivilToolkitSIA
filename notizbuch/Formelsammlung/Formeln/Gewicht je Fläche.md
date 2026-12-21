@@ -1,5 +1,5 @@
 ---
-erzeugt: 562a8514bc22
+erzeugt: c021f9f471ca
 art: formel
 tags: [formel]
 ---
@@ -12,12 +12,19 @@ $$
 g_m = \frac{G}{A}
 $$
 
+*In der Herleitung: «Gewicht von Fundament und Auflast, gleichmässig über die Sohle»*
+
+$$
+g_m = \frac{G}{B}
+$$
+
 ## Grössen
 
 | Zeichen | Bedeutung | Einheit | Woher |
 | --- | --- | --- | --- |
 | $G$ | – | kN | Zwischenwert |
 | $A$ | – | m² | Zwischenwert |
+| $B$ | Breite der Sohle | m | Vorgabe |
 
 ## Beispiel
 
@@ -25,6 +32,12 @@ Mit den Zahlen aus dem Prüfprojekt «Jeder Nachweis»:
 
 $$
 g_m = \frac{G}{A} = \frac{152.5\,\mathrm{kN}}{5.72\,\mathrm{m}^{2}} = 26.7\,\mathrm{kN}/\mathrm{m}^{2}
+$$
+
+Mit den Zahlen aus dem Prüfprojekt «Jeder Nachweis»:
+
+$$
+g_m = \frac{G}{B} = \frac{42\,\mathrm{kN}/\mathrm{m}}{2\,\mathrm{m}} = 21\,\mathrm{kN}/\mathrm{m}^{2}
 $$
 
 ## Gebraucht von

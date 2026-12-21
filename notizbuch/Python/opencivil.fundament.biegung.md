@@ -1,5 +1,5 @@
 ---
-erzeugt: 4ffc8b13dd2d
+erzeugt: 31b72980ff27
 art: modul
 tags: [modul]
 ---
@@ -71,7 +71,8 @@ Fundament: die obere Bewehrung trägt es als Kragarm vom Anschnitt, mit
 γ_G,sup, gleichmässig über die Sohle verteilt (nach Vorgabe, nicht
 nachgeschlagen). Die Fuge zählt mit dem Gewicht unter γ_G,inf, wo sie
 am weitesten klafft. Ohne obere Bewehrung ist der Nachweis nicht
-erfüllt.
+erfüllt. Klafft sie nicht jenseits des Anschnitts, stellt sich die
+Frage nicht: keine Zeile in der Zusammenfassung (Benutzer, 2026-12-21).
 
 - `THEMA = T('Obere Bewehrung')`
 - `LANGNAME = T('Biegung oben')`
@@ -81,7 +82,7 @@ erfüllt.
 #### ObereBewehrung.ein_teil
 
 ```python
-def ein_teil(self, e, p, w, b, teil, vorweg) -> Fallausgang
+def ein_teil(self, e, p, w, b, teil, vorweg) -> Optional[Fallausgang]
 ```
 
 

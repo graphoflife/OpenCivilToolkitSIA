@@ -1,5 +1,5 @@
 ---
-erzeugt: d54d4d743931
+erzeugt: b323749c9ffe
 art: verzeichnis
 tags: [verzeichnis]
 ---
@@ -149,6 +149,7 @@ Je Modul der Bibliothek `opencivil` eine Seite, aus seinen Docstrings: was es ve
     - [[opencivil.fachwerkmodell.werk]] – das Fachwerkmodell im Rechenwerk.
   - [[opencivil.fassung]] – welche Fassung des Werkzeugs das ist, und was jede neu bringt.
 - [[opencivil.fundament]] – Einzel- und Streifenfundamente aus Stahlbeton.
+    - [[opencivil.fundament.ausbildung]] – was am Fundament gewählt ist, statt es nachzuweisen.
     - [[opencivil.fundament.baugrund]] – die Nachweise eines Fundaments am Baugrund.
     - [[opencivil.fundament.bauteil]] – ein Fundament aus Stahlbeton im Rechenwerk.
     - [[opencivil.fundament.biegung]] – die Biegung eines Fundaments aus Stahlbeton.
@@ -156,7 +157,7 @@ Je Modul der Bibliothek `opencivil` eine Seite, aus seinen Docstrings: was es ve
     - [[opencivil.fundament.gemeinsam]] – was die Nachweise eines Fundaments teilen.
     - [[opencivil.fundament.geometrie]] – die Form eines Fundaments: Volumen, Höhe, Querschnitte.
     - [[opencivil.fundament.herleitung]] – was die Rechnung des Fundaments aufschreibt.
-    - [[opencivil.fundament.konstruktiv]] – örtliche Pressung und konstruktive Regeln.
+    - [[opencivil.fundament.konstruktiv]] – örtliche Pressung, sprödes Versagen und Mindestbewehrung.
     - [[opencivil.fundament.nachweise]] – die Nachweise eines Fundaments aus Stahlbeton.
     - [[opencivil.fundament.pressung]] – die Sohlpressung eines steifen Fundaments: eben, mit klaffender Fuge.
     - [[opencivil.fundament.querkraft]] – die Querkraft ohne Bügel in einem Fundament.
@@ -269,7 +270,7 @@ Je Modul der Bibliothek `opencivil` eine Seite, aus seinen Docstrings: was es ve
     - [[opencivil.nachweis.sproedes_versagen]] – Mindestbewehrung gegen sprödes Versagen.
     - [[opencivil.nachweis.sproedes_versagen_zug]] – sproedes Versagen unter Zug.
     - [[opencivil.nachweis.stabgrenzen]] – die zulaessige Stahlspannung je Stab des gezeichneten Querschnitts.
-    - [[opencivil.nachweis.ueberdeckung]] – die kleinste Überdeckung c_nom des Betonstahls.
+    - [[opencivil.nachweis.ueberdeckung]] – welche Überdeckung c_nom die Norm für einen Betonstahl verlangt.
     - [[opencivil.nachweis.verankerung]] – die Verankerungslänge eines Betonstahls (SIA 262:2025, 5.2.5).
     - [[opencivil.nachweis.verformung]] – die Durchbiegung der Platte.
     - [[opencivil.nachweis.zustand2]] – Der gerissene Querschnitt, linear elastisch.

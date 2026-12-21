@@ -5,13 +5,13 @@ VERANTWORTUNG:
 Je Frage ein Nachweis mit einem Erfüllungsgrad je Teil -- je Kombination,
 je Richtung oder beides --, alle aus dem Befund der Prozedur
 (:class:`~.bauteil.Fundamentbefund`). :func:`nachweise` gibt die, die für ein
-Fundament gelten.
+Fundament gelten. Die Zusammenfassung zeigt je Kombination nur die Richtung
+oder Lage, die entscheidet (:meth:`~.gemeinsam.Fundamentnachweis.frage_des_teils`).
 
 Am Baugrund (Ausmitte an der Sohle, :mod:`opencivil.geotechnik.ausmitte`):
 
 - Kippen, je Kombination der Tragsicherheit, mit γ_G,inf nach Typ 1;
-- Kern, je Kombination des Gebrauchs: die Fuge klafft nicht;
-- Steifigkeit, je Richtung: nur ein steifes Fundament drückt eben.
+- Kern, je Kombination des Gebrauchs: die Fuge klafft nicht.
 
 Im Beton (SIA 262:2025), je Kombination der Tragsicherheit:
 
@@ -24,9 +24,14 @@ Im Beton (SIA 262:2025), je Kombination der Tragsicherheit:
   Bodenplatte die Querkraft der Platte;
 - örtliche Pressung unter der Stütze oder Wand.
 
-Und je Richtung oder Lage, ohne Last: Druckzonenhöhe, sprödes Versagen,
-Mindestbewehrung gegen Risse, Stababstand, Querbewehrung, Überdeckung und
-Verankerung am Rand.
+Und je Richtung oder Lage, ohne Last: Druckzonenhöhe, sprödes Versagen und
+Mindestbewehrung gegen Risse.
+
+Kein Nachweis, sondern gewählt, mit einem Hinweis, wo eine Regel nicht
+eingehalten ist (Benutzer, 2026-12-21; :mod:`.ausbildung`): die
+Steifigkeit gegenüber dem Boden, die Stabenden -- so lang, dass sie f_yd
+verankern --, der Abstand der Stäbe und die Querbewehrung. Die Überdeckung
+ist eine Eingabe; was die Norm verlangt, sagt die Hilfe an ihrem Feld.
 
 Die Nachweise stehen je Gebiet in :mod:`.baugrund`, :mod:`.biegung`,
 :mod:`.querkraft`, :mod:`.durchstanzen` und :mod:`.konstruktiv`, was sie
@@ -40,30 +45,23 @@ from __future__ import annotations
 
 from typing import List, Sequence, Tuple
 
-from opencivil.core.sprache import T
-from opencivil.fundament.baugrund import Kern, Kippen, Steifigkeit
+from opencivil.fundament.baugrund import Kern, Kippen
 from opencivil.fundament.bauteil import Betonfundament, Kombinationsart
 from opencivil.fundament.biegung import Biegung, Druckzonenhoehe, ObereBewehrung
 from opencivil.fundament.durchstanzen import Durchstanzen, DurchstanzenPlatte
 from opencivil.fundament.gemeinsam import (
     Fundamentnachweis, Teil, je_kombination, je_kombination_und_richtung, je_lage, je_richtung,
-    richtungsname,
 )
 from opencivil.fundament.geometrie import Form
-from opencivil.fundament.konstruktiv import (
-    Mindestbewehrung, OertlichePressung, Querbewehrung, SproedesVersagen, Stababstand,
-    Ueberdeckung, Verankerung,
-)
+from opencivil.fundament.konstruktiv import Mindestbewehrung, OertlichePressung, SproedesVersagen
 from opencivil.fundament.querkraft import Querkraft, QuerkraftPlatte
-from opencivil.querschnitt.platte import Richtung
 
 
 #: Die Nachweise in der Folge ihrer Herleitung -- :func:`nachweise` gibt die,
 #: die für ein Fundament gelten, in dieser Folge.
-KLASSEN = (Kippen, Kern, Steifigkeit, Biegung, ObereBewehrung, Querkraft, Durchstanzen,
-           DurchstanzenPlatte, QuerkraftPlatte, OertlichePressung, Druckzonenhoehe,
-           SproedesVersagen, Mindestbewehrung, Stababstand, Querbewehrung, Ueberdeckung,
-           Verankerung)
+KLASSEN = (Kippen, Kern, Biegung, ObereBewehrung, Querkraft, Durchstanzen, DurchstanzenPlatte,
+           QuerkraftPlatte, OertlichePressung, Druckzonenhoehe, SproedesVersagen,
+           Mindestbewehrung)
 
 
 def klassen(streifen: bool) -> Tuple[type, ...]:
@@ -91,7 +89,6 @@ def nachweise(f: Betonfundament) -> List[Fundamentnachweis]:
 
     dazu(Kippen, ts)
     dazu(Kern, gebrauch)
-    dazu(Steifigkeit, richtungen)
     dazu(Biegung, beide)
     dazu(ObereBewehrung, beide)
     dazu(Querkraft, beide)
@@ -103,9 +100,4 @@ def nachweise(f: Betonfundament) -> List[Fundamentnachweis]:
     dazu(Druckzonenhoehe, richtungen)
     dazu(SproedesVersagen, richtungen)
     dazu(Mindestbewehrung, je_lage(f))
-    dazu(Stababstand, je_lage(f))
-    dazu(Querbewehrung, [Teil(richtungsname(f, Richtung.Y), "y", richtung=Richtung.Y)]
-         if f.streifen else richtungen)
-    dazu(Ueberdeckung, [Teil(T("unten"), "unten")])
-    dazu(Verankerung, richtungen)
     return liste

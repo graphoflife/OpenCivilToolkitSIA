@@ -479,4 +479,12 @@ SAETZE: Dict[str, str] = {
             "{name}, {faktor}: {N} – the resultant does not lie within the [Fundamentsohle:sg], no"
             " contact pressure."),
     "{name}, {faktor}: {N}, {sigma}": "{name}, {faktor}: {N}, {sigma}",
+    "Die Stäbe {stab} enden gerade: {l_g} bis vor den Rand fassen {l_bd}.":
+        "The bars {stab} end straight: {l_g} up to the [Rand:sg] accommodate {l_bd}.",
+    "Die Stäbe {stab} sind am Rand aufgebogen und oben weitergeführt, {l_o}; {l_bd}.":
+        (
+            "The bars {stab} are bent up at the [Rand:sg] and continued along the top, {l_o}; "
+            "{l_bd}."),
+    "Die Stäbe {stab} sind am Rand aufgebogen, {l_s}; {l_bd}.":
+        "The bars {stab} are bent up at the [Rand:sg], {l_s}; {l_bd}.",
 }

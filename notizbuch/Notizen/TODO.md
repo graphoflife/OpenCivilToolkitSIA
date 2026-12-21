@@ -24,10 +24,13 @@ Frage an den Benutzer:
       vorsieht. Ein gespeichertes Fundament trägt seine Endausbildung;
       ändern würde sich nur, was neu angelegt wird. **Entschieden
       (Benutzer, 2026-12-19): aufgebogen**, im Eintrag und im Kern.
+      **Abgelöst (Benutzer, 2026-12-21):** die Rechnung wählt die
+      Stabenden selbst, so dass jeder Stab f_yd verankert; siehe
+      [[Entwicklung]].
 - [ ] **Was ein neues Fundament sonst rot zeigt:** der Streifen mit den
       Stäben des Kerns, quer ⌀12 @ 150 und längs ⌀10 @ 200 bei
       h = 0.5 m, verfehlt die Mindestbewehrung gegen Risse (4.4.2.3),
-      quer 0.73, längs 0.38; ⌀14 @ 125 gäbe 1.18 (aufgebogen dann 0.99).
+      quer 0.73, längs 0.38; ⌀14 @ 125 gäbe 1.18.
       Der gebundene Grundbruch: 0.81 beim Einzelfundament, 0.49 beim
       Streifen – mit dem Grundwasser am Terrain und dem Boden
       «Lockergestein» eines neuen Projekts, wie die Sandbox des
@@ -46,12 +49,26 @@ Nach Vorgabe, nicht nachgeschlagen – je prüfen, abhaken oder korrigieren:
       höchsten Spiegel t_1 – das gibt die grössere Setzung. Ist das
       Fundament nach K ≥ 0.1 nicht starr, rechnet sie schlaff, unter der
       Mitte.
-- [ ] **Die Auflast h_A** liegt über der ganzen Oberseite, auch wo die
-      Bodenplatte nur auf einer Seite anschliesst.
-- [ ] **Querbewehrung** ist im Fundament ein Nachweis mit Urteil, in der
-      Platte nur ein Hinweis – gleich machen?
+- [ ] **Die Auflast h_A** liegt bei der Vertiefung nur ausserhalb der
+      Aussenwand, auf der Seite ohne Platte, von der Wand bis zum Rand der
+      Sohle (Benutzer, 2026-12-21); sonst über der ganzen Oberseite.
+- [x] **Querbewehrung** ist seit 2026-12-21 auch im Fundament ein Hinweis
+      (Benutzer).
 - [ ] **Stababstand beim Anzug** mit h an der Stütze; anders wäre es nur
-      bei h_R < 250 mm.
+      bei h_R < 250 mm. Seit 2026-12-21 ein Hinweis, kein Nachweis.
+- [ ] **Stabenden** (`fundament/ausbildung.py`): die Verankerung beginnt
+      c/2 + 3·d_v von der Achse (5.5.3.7, beim Streifen sinngemäss),
+      höchstens am Rand; l_bd nach (108) mit σ_sd = f_yd. Der Bogen am Rand
+      zählt mit seiner ganzen Länge; der lotrechte Schenkel reicht bis
+      unter die obere Überdeckung, ohne obere Bewehrung bis c_u unter die
+      Oberseite.
+- [ ] **Steifigkeit, Stababstand, Querbewehrung** als Hinweis statt
+      Nachweis (Benutzer, 2026-12-21): die Grenzen K ≥ 0.1, s_max nach
+      5.5.3.1 und 20 % nach 5.5.3.2 bleiben, nur ohne Urteil.
+- [ ] **Bodenplatte** (Benutzer, 2026-12-21: «Pressung unter der
+      Sohle»): durch den Schnitt der Platte geht, was die Pressung unter
+      der Sohle ausserhalb von ihm trägt. Liegt er fast am Rand der Sohle,
+      bleibt wenig: im Beispiel «Aussenwand» 1/195 des Widerstands.
 - [ ] **Durchstanzen, e_u:** aus den Momenten am Fuss der Stütze, ohne
       V · h und ohne die Pressung innerhalb des Schnitts – an (57) und
       ihrer Erläuterung prüfen, ob die Gegenwirkung des Bodens die
@@ -63,7 +80,15 @@ Fürs Gegenlesen der Übersetzungen (en, fr, it):
       «classe d’exposition», it «classe di esposizione» – aus einer Suche
       im Netz, nicht an der Norm geprüft, im Lexikon darum unsicher.
 - [ ] **Untergrund** (unter der Sohle: Magerbeton oder Boden): en
-      «Subgrade», fr «Support», it «Sottofondo».
+      «Subgrade», fr «Support», it «Sottofondo» – seit 2026-12-21 nur noch
+      in der Hilfe der Überdeckung und im Satz des Übergangs zu
+      Datenfassung 8.
+- [ ] **Stabenden und Hilfe der Überdeckung** (2026-12-21): «aufgebogen»
+      en bent up, fr relevé, it piegato verso l’alto; «oben weitergeführt»
+      en continued along the top, fr prolongé en haut, it proseguito in
+      alto; Sauberkeitsschicht en blinding layer, fr [Beton:un] de
+      propreté, it magrone; it «Fondazione nel terreno sciolto» klingt
+      schwer.
 - [ ] **«Lehm, steif»:** en «Loam, stiff», fr «Limon argilo-sableux
       raide», it «Limo argilloso-sabbioso consistente».
 - [ ] **it, der Boden einer Schicht:** «Il terreno sciolto dello strato»
@@ -166,16 +191,19 @@ Nach Vorgabe, nicht nachgeschlagen – je prüfen, abhaken oder korrigieren:
       Fundamente ausdrücklich (geklärt am Seitenbild, 2026-12-18).
 - [ ] **Bodenplatte bei der Vertiefung:** der Schnitt 0.5·d_v vor der
       einspringenden Ecke (Figur 24c), mit der Begrenzung der Ecken nach
-      4.3.6.2.3 wie um eine grosse Stütze; r_s = 0.22·√A_E und
-      m_sd/m_Rd = 1; k_e aus den Momenten der Stütze; ε_v in (38) nach
-      Stufe 1. Die ganze Last kommt auf die Sohle der Vertiefung.
+      4.3.6.2.3 wie um eine grosse Stütze; r_s = B/2 je Richtung wie innen
+      (seit 2026-12-21; vorher 0.22·√A_E) und m_sd/m_Rd = 1; k_e aus den
+      Momenten der Stütze; ε_v in (38) nach Stufe 1. Die ganze Last kommt
+      auf die Sohle der Vertiefung; durch den Schnitt geht die Pressung
+      unter der Sohle ausserhalb von ihm.
 - [ ] **Obere Bewehrung:** das Gewicht gleichmässig über den abgehobenen
       Teil, mal γ_G,sup = 1.35; beide Richtungen gleich, d bis zur Mitte
       der beiden oberen Lagen. Zieht die Stütze (N < 0), rechnet der Kern
       das Abheben nicht; liegt die Resultierende der Stützenlasten allein
       ausserhalb der Sohle, sagt der Nachweis, dass er nicht führbar ist.
-- [ ] **Verankerung – Frage an den Benutzer: welche Endausbildung gibt
-      die App vor?** Die Lesart ist geklärt am Seitenbild (2026-12-18):
+- [x] **Verankerung** – seit 2026-12-21 kein Nachweis mehr: die Rechnung
+      wählt die Stabenden (siehe oben, Apps). Was hier stand: die Lesart
+      ist geklärt am Seitenbild (2026-12-18):
       nach 5.5.3.7 (S. 90) ist die Verankerung 2.5·d_v ausserhalb des
       Durchstanzschnitts vollständig, spätestens ab dem Nullpunkt des
       Moments, beim Fundament dem Rand; dazu 5.5.3.5 (Figur 42): freie
@@ -187,12 +215,16 @@ Nach Vorgabe, nicht nachgeschlagen – je prüfen, abhaken oder korrigieren:
       vorläufig gerade vor; die Frage steht oben bei den Apps.
 - [ ] **Örtliche Pressung** (32) ohne die Momente der Stütze; die runde
       Stütze mit dem Kreis.
-- [ ] **Überdeckung:** die grössere aus dem Minimum auf dem Boden
-      (5.2.2.5) und Tabelle 18.
+- [x] **Überdeckung:** seit 2026-12-21 eine Eingabe mit Hilfe am Feld
+      (5.2.2.1, 5.2.2.2, 5.2.2.5, Tabelle 18 und Tabelle 1, am Seitenbild
+      geprüft), kein Nachweis mehr.
 - [ ] **Querkraft beim Anzug:** d_v über die Breite gemittelt, weil die
       Oberseite auch quer zum Schnitt fällt.
 - [ ] **Lagen beim Streifen:** die Stäbe quer zur Wand liegen zuunterst,
-      die Längsstäbe darüber; 5.5.3.2 prüft die längs gegen die quer.
+      die Längsstäbe darüber; der Hinweis nach 5.5.3.2 vergleicht die längs
+      mit denen quer.
+- [ ] **Steifigkeit, Stabenden:** K mit E_cm des Betons; beim Streifen nur
+      quer, längs ist er endlos.
 
 Fürs Gegenlesen der Übersetzungen (en, fr, it):
 

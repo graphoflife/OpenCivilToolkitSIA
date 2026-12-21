@@ -1,5 +1,5 @@
 ---
-erzeugt: cf0606a9692c
+erzeugt: 1702dcb0b87f
 art: modul
 tags: [modul]
 ---
@@ -210,6 +210,7 @@ dazu die Momente an der Sohle, ohne Angabe null.
 - `T_Ed: Groesse`
 - `M_b: Optional[Groesse] = None` – Das Moment um die Längsachse: es schiebt die Last quer, e_b = M_b/N_Ed.
 - `M_L: Optional[Groesse] = None` – Das Moment um die Querachse: es schiebt die Last längs – nur am Rechteck.
+- `frage: Optional[str] = None` – Wo mehrere Kombinationen eine Frage beantworten, ihr Name: die Zusammenfassung zeigt von ihnen nur die massgebende. Am Grundbruch eines Fundaments die Kombination des Fundaments, mit dem Gewicht einmal unter γ_G,sup und einmal unter γ_G,inf ([[opencivil.projekt.aufbau.fundament]]). `None`: jede ist ihre eigene.
 
 #### Kombination.kennung
 
@@ -306,6 +307,12 @@ Vorbild ist [[opencivil.pfahl.achse#Achsnachweis|Achsnachweis]].
 - `FELD: str = ''` – Wie der Nachweis im Aufbau und in seinen Kennungen heisst: «grundbruch».
 - `BODEN: Dict[Verhalten, Tuple[str, ...]] = {}` – Was er je Verhalten vom Boden liest – drainiert anderes als undrainiert.
 - `MASSE: Tuple[str, ...] = ()` – Was er sonst vom Fundament liest, unter jedem Verhalten – mit «gamma_R», wo er teilt.
+
+#### Fundamentnachweis.frage_des_teils
+
+```python
+def frage_des_teils(self, teil: Kombination) -> Optional[str]
+```
 
 #### Fundamentnachweis.sohle
 

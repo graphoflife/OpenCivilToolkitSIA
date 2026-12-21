@@ -1,5 +1,5 @@
 ---
-erzeugt: 0f765f41ee9b
+erzeugt: 2dac83480d64
 art: formel
 tags: [formel]
 normstelle: "Kap. 11.3"
@@ -8,7 +8,7 @@ normstelle: "Kap. 11.3"
 > Kap. 11.3
 
 $$
-K = \frac{1}{12} \cdot \frac{E_{cm}}{M_E} \cdot \left(\frac{h}{B_x}\right)^{3}
+K_x = \frac{1}{12} \cdot \frac{E_{cm}}{M_E} \cdot \left(\frac{h}{B_x}\right)^{3}
 $$
 
 ## Grössen
@@ -25,16 +25,16 @@ $$
 Mit den Zahlen aus dem Prüfprojekt «Jeder Nachweis»:
 
 $$
-K = \frac{1}{12} \cdot \frac{E_{cm}}{M_E} \cdot \left(\frac{h}{B_x}\right)^{3} = \frac{1}{12} \cdot \frac{33620\,\mathrm{N}/\mathrm{mm}^{2}}{50\,\mathrm{MN}/\mathrm{m}^{2}} \cdot \left(\frac{0.6\,\mathrm{m}}{2.6\,\mathrm{m}}\right)^{3} = 0.6886
+K_x = \frac{1}{12} \cdot \frac{E_{cm}}{M_E} \cdot \left(\frac{h}{B_x}\right)^{3} = \frac{1}{12} \cdot \frac{33620\,\mathrm{N}/\mathrm{mm}^{2}}{50\,\mathrm{MN}/\mathrm{m}^{2}} \cdot \left(\frac{0.6\,\mathrm{m}}{2.6\,\mathrm{m}}\right)^{3} = 0.6886
 $$
 
 ## Im Code
 
-- [[opencivil.fundament.baugrund#Steifigkeit.ein_teil|Steifigkeit.ein_teil]]
+- [[opencivil.fundament.ausbildung#_steifigkeit|_steifigkeit]]
 
 ## Themen
 
-- [[Steifigkeit]]
+- [[Fundament]]
 
 <!-- Ab hier von Hand: bleibt beim Neuerzeugen erhalten -->
 
@@ -49,6 +49,7 @@ $M_E \cdot B_x^3$. $E_{cm}$ in N/mm² und $M_E$ in MN/m² sind dieselbe
 Einheit: $K$ ist eine reine Zahl.
 
 Ab $K = 0.1$ gilt das Fundament als starr (Kap. 11.3). Im Beispiel ist
-$K = 0.69$, weit darüber. Gerechnet wird je Richtung mit der Länge der
+$K = 0.69$, weit darüber. Darunter sagt es ein Hinweis, und die
+[[Setzung]], die das Fundament bindet, rechnet schlaff. Gerechnet wird je Richtung mit der Länge der
 Sohle in dieser Richtung, am Streifen nur quer. Beim Anzug zählt statt $h$
 die mittlere Dicke $V_F/A$ – nach Vorgabe, nicht nachgeschlagen.

@@ -1,5 +1,5 @@
 ---
-erzeugt: 6939764cd066
+erzeugt: f6c90d1c919c
 art: formel
 tags: [formel]
 normstelle: "SIA 262:2025, 4.3.6.4.1, (60)"
@@ -41,6 +41,7 @@ $$
 ## Themen
 
 - [[Durchstanzen]]
+- [[Durchstanzen der Bodenplatte]]
 
 <!-- Ab hier von Hand: bleibt beim Neuerzeugen erhalten -->
 
@@ -57,4 +58,6 @@ nach Vorgabe, nicht nachgeschlagen.
 
 Im Beispiel in x: $1.5 \cdot 1.3/0.534 \cdot 435/200000 = 0.0079$, in y
 0.0067; die grössere gilt ([[Massgebende Rotation]]). Ein gedrungenes
-Fundament, kurz und dick, verdreht sich wenig.
+Fundament, kurz und dick, verdreht sich wenig. Beim
+[[Durchstanzen der Bodenplatte]] gilt dieselbe Rotation, nur mit der
+[[Statische Höhe der Bodenplatte|statischen Höhe der Platte]].

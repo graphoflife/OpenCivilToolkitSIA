@@ -1,5 +1,5 @@
 ---
-erzeugt: 259cbb70d81a
+erzeugt: 197c4e2c1eee
 art: modul
 tags: [modul]
 ---
@@ -34,7 +34,8 @@ Aushub und so die groessere Setzung.
 
 Je Kombination der Tragsicherheit zwei Kombinationen des Grundbruchs: das
 Gewicht G von Fundament und Auflast einmal mit gamma_G,sup, einmal mit
-gamma_G,inf (SIA 267:2013, 8.5.2.4) – massgebend ist die unguenstigere.
+gamma_G,inf (SIA 267:2013, 8.5.2.4) – massgebend ist die unguenstigere,
+und nur sie zeigt die Zusammenfassung (`frage` der Kombination).
 N_Ed = N + gamma_G · G, das Moment mit V · h, T_Ed aus V; am Rechteck b die
 kuerzere Seite. Gerechnet sind sie im Kern ([[opencivil.fundament.bauteil#Sohlkraefte|Sohlkraefte]]).
 
@@ -186,6 +187,14 @@ def _sohle(eintrag: Fundamenteintrag, befund: Fundamentbefund) -> Tuple[float, f
 
 b und L in m – b die kuerzere Seite – und ob b in x liegt; am Streifen L = b.
 
+### _grundbruchname
+
+```python
+def _grundbruchname(fall: str, faktor: Lastfaktor) -> str
+```
+
+Wie eine Kombination des gebundenen Grundbruchs heisst: «LK 1 – ungünstig, γ_G,sup».
+
 ### _grundbruch
 
 ```python
@@ -200,12 +209,14 @@ kNm, am Streifen je Meter.
 ### _grundbruch_bauen
 
 ```python
-def _grundbruch_bauen(art: 'Bauteilart', gb: GrundbruchEintrag, eintrag: Fundamenteintrag, grund: Baugrund, kippen: Sequence, aufbau: Aufbau) -> Bauteil
+def _grundbruch_bauen(art: 'Bauteilart', gb: GrundbruchEintrag, eintrag: Fundamenteintrag, befund: Fundamentbefund, grund: Baugrund, kippen: Sequence, aufbau: Aufbau) -> Bauteil
 ```
 
 Wie in der App Grundbruch, ohne das Kippen: Grundbruch und Gleiten, davor
 die Herkunft ([[opencivil.projekt.aufbau.fundament#Bindung|Bindung]]). Das Kippen des Fundaments zeigt die
-Tabelle mit, am Ort, wo es sonst stuende.
+Tabelle mit, am Ort, wo es sonst stuende. Die zwei Kombinationen einer
+des Fundaments beantworten eine Frage: die Zusammenfassung zeigt die
+ungünstigere.
 
 ### _pressungen
 
@@ -258,13 +269,16 @@ def rechne(self, e: Eingaben, p: Protokoll) -> Ausfuehrung
 ```
 
 
+## Konstanten
+
+- `_GEWICHTE = (Lastfaktor.SUP, Lastfaktor.INF)` – Mit welchen Beiwerten das Gewicht im Grundbruch steht – je Kombination der Tragsicherheit beide.
+
 ## Braucht
 
 - [[opencivil.core.berechnung]]
 - [[opencivil.core.protokoll]]
 - [[opencivil.core.sprache]]
 - [[opencivil.core.sprache.normstelle]]
-- [[opencivil.fundament.baugrund]]
 - [[opencivil.fundament.bauteil]]
 - [[opencivil.fundament.nachweise]]
 - [[opencivil.geotechnik.fundamentform]]

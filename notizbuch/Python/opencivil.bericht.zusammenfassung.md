@@ -1,5 +1,5 @@
 ---
-erzeugt: c03335e72fed
+erzeugt: 80a56979f045
 art: modul
 tags: [modul]
 ---
@@ -237,12 +237,13 @@ Nachweis gerechnet.» oder den Grund.
 ### _nachweiskarte
 
 ```python
-def _nachweiskarte(bauteil: Bauteil, grund: str) -> Karte
+def _nachweiskarte(bauteil: Bauteil, grund: str, weitere: Sequence[str]=()) -> Karte
 ```
 
 Die Nachweise: die Tabelle der gefuehrten, je Zeile mit ihrem Auge, und
 darunter, nach Grund gebuendelt, was eine Pruefung ausdruecklich meldet
-([[opencivil.bericht.zusammenfassung#hinweise|hinweise]]), jeder nicht erfuellte, den kein solcher Hinweis schon
+([[opencivil.bericht.zusammenfassung#hinweise|hinweise]]), die `weiteren` Hinweise des Bauteils, die kein
+Nachweis sagt, jeder nicht erfuellte, den kein solcher Hinweis schon
 erklaert, und die still verfehlten. Ist keiner gefuehrt, sagt es statt
 der Tabelle der Leersatz – auch, wo ausgeschaltete nicht aufgehen: bis
 2026-12-11 sagte das nur die Konsole, die Seite zeigte eine leere Tabelle.

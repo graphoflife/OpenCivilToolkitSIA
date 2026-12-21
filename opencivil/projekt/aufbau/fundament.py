@@ -23,7 +23,8 @@ Aushub und so die groessere Setzung.
 DIE KRAEFTE AN DER SOHLE:
 Je Kombination der Tragsicherheit zwei Kombinationen des Grundbruchs: das
 Gewicht G von Fundament und Auflast einmal mit gamma_G,sup, einmal mit
-gamma_G,inf (SIA 267:2013, 8.5.2.4) -- massgebend ist die unguenstigere.
+gamma_G,inf (SIA 267:2013, 8.5.2.4) -- massgebend ist die unguenstigere,
+und nur sie zeigt die Zusammenfassung (``frage`` der Kombination).
 N_Ed = N + gamma_G · G, das Moment mit V · h, T_Ed aus V; am Rechteck b die
 kuerzere Seite. Gerechnet sind sie im Kern (:class:`~opencivil.fundament.bauteil.Sohlkraefte`).
 
@@ -39,13 +40,12 @@ Tabelle zeigt das des Fundaments, und seine Herleitung sagt, warum
 from __future__ import annotations
 
 import math
-from dataclasses import dataclass
+from dataclasses import dataclass, replace
 from typing import TYPE_CHECKING, Callable, List, Optional, Sequence, Tuple
 
 from opencivil.core.berechnung import Ausfuehrung, Eingaben, Prozedur
 from opencivil.core.protokoll import Protokoll
 from opencivil.core.sprache import T, normstelle, verbunden
-from opencivil.fundament.baugrund import starr
 from opencivil.fundament.bauteil import (
     REFERENZ_GAMMA_G, REFERENZ_GAMMA_KIPPEN, Fundamentbefund, Kombinationsart, Lastfaktor,
 )
@@ -202,6 +202,7 @@ def bauen(art: "Bauteilart", eintrag: Fundamenteintrag, aufbau: Aufbau) -> Baute
     befund: Fundamentbefund = aufbau.befund_im_aufbau(teil)
     if not befund.bereit:
         raise ProjektFehler(verbunden(befund.meldungen), wo=wo, falsch=True)
+    teil.hinweise = list(befund.hinweise)
     for n in nachweise(fundament):
         aufbau.eintragen(teil, f"{art.name}_{n.FELD}", eintrag.kennung, n)
     aufbau.teile[eintrag.kennung] = teil
@@ -240,10 +241,8 @@ def _gebundene_bauen(art: "Bauteilart", eintrag: Fundamenteintrag, teil: Bauteil
     if eintrag.grundbruch:
         gb = _grundbruch(eintrag, befund, grund)
         binden(GRUNDBRUCH, gb,
-               lambda: _grundbruch_bauen(GRUNDBRUCH, gb, eintrag, grund, kippen, aufbau))
-    E = kennwert(aufbau, teil.objekt.beton, "E_cm").si
-    M_E = kennwert(aufbau, grund.boden, "M_E").si
-    steif = Steifigkeit.STARR if starr(befund, E, M_E) else Steifigkeit.SCHLAFF
+               lambda: _grundbruch_bauen(GRUNDBRUCH, gb, eintrag, befund, grund, kippen, aufbau))
+    steif = Steifigkeit.STARR if befund.starr else Steifigkeit.SCHLAFF
     for k in eintrag.setzungskombinationen():
         s = _setzung(eintrag, k, befund, grund, steif)
         binden(SETZUNG, s,
@@ -263,6 +262,15 @@ def _sohle(eintrag: Fundamenteintrag, befund: Fundamentbefund) -> Tuple[float, f
     return min(g.B_x, g.B_y), max(g.B_x, g.B_y), g.B_x <= g.B_y
 
 
+#: Mit welchen Beiwerten das Gewicht im Grundbruch steht -- je Kombination der Tragsicherheit beide.
+_GEWICHTE = (Lastfaktor.SUP, Lastfaktor.INF)
+
+
+def _grundbruchname(fall: str, faktor: Lastfaktor) -> str:
+    """Wie eine Kombination des gebundenen Grundbruchs heisst: «LK 1 – ungünstig, γ_G,sup»."""
+    return verbunden((fall, faktor.beschriftung), " – ")
+
+
 def _grundbruch(eintrag: Fundamenteintrag, befund: Fundamentbefund,
                 grund: Baugrund) -> GrundbruchEintrag:
     """
@@ -276,11 +284,11 @@ def _grundbruch(eintrag: Fundamenteintrag, befund: Fundamentbefund,
     for fall in befund.faelle:
         if fall.kombination.art is not Kombinationsart.TRAGSICHERHEIT:
             continue
-        for faktor in (Lastfaktor.SUP, Lastfaktor.INF):
+        for faktor in _GEWICHTE:
             s = fall.sohle[faktor]
             M_b, M_L = (s.M_x, s.M_y) if b_in_x else (s.M_y, s.M_x)
             kombinationen.append(GrundbruchkombinationEintrag(
-                name=verbunden((fall.name, faktor.beschriftung), " – "), N_Ed=s.N / 1e3,
+                name=_grundbruchname(fall.name, faktor), N_Ed=s.N / 1e3,
                 T_Ed=math.hypot(s.T_x, s.T_y) / 1e3, M_b=M_b / 1e3, M_L=M_L / 1e3))
     return GrundbruchEintrag(
         kennung=eintrag.grundbruch, name=eintrag.name, boden=grund.boden_kennung,
@@ -292,14 +300,20 @@ def _grundbruch(eintrag: Fundamenteintrag, befund: Fundamentbefund,
 
 
 def _grundbruch_bauen(art: "Bauteilart", gb: GrundbruchEintrag, eintrag: Fundamenteintrag,
-                      grund: Baugrund, kippen: Sequence, aufbau: Aufbau) -> Bauteil:
+                      befund: Fundamentbefund, grund: Baugrund, kippen: Sequence,
+                      aufbau: Aufbau) -> Bauteil:
     """
     Wie in der App Grundbruch, ohne das Kippen: Grundbruch und Gleiten, davor
     die Herkunft (:class:`Bindung`). Das Kippen des Fundaments zeigt die
-    Tabelle mit, am Ort, wo es sonst stuende.
+    Tabelle mit, am Ort, wo es sonst stuende. Die zwei Kombinationen einer
+    des Fundaments beantworten eine Frage: die Zusammenfassung zeigt die
+    ungünstigere.
     """
     teil, kombinationen = grundbruch.fundament_bauen(
         art, gb, aufbau, naechste_schicht=grund.naechste_schicht())
+    fragen = {_grundbruchname(fall.name, faktor): fall.name
+              for fall in befund.faelle for faktor in _GEWICHTE}
+    kombinationen = [replace(k, frage=fragen.get(k.name)) for k in kombinationen]
     _herkunft(teil, aufbau, eintrag, _grundbruchsaetze(eintrag, grund), _kippsatz(eintrag))
     if kombinationen:
         grundbruch.nachweise_eintragen(teil, kombinationen, aufbau, ("grundbruch", "gleiten"))

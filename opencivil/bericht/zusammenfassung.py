@@ -301,7 +301,8 @@ def karten(aufbau: Optional["Aufbau"], bauteil: Bauteil, loesung: Loesung) -> Tu
         if tabelle is not None:
             oben.append(Karte("uebersicht", tabelle.titel, (tabelle,)))
     teil = aufbau.bauteil(bauteil.kennung)
-    nachweise = (_nachweiskarte(bauteil, teil.ohne_nachweis),) if teil.art.felder else ()
+    nachweise = ((_nachweiskarte(bauteil, teil.ohne_nachweis, teil.hinweise),)
+                 if teil.art.felder else ())
     return (*oben, *nachweise, *_darunter(aufbau, bauteil.kennung, loesung))
 
 
@@ -315,17 +316,18 @@ def leersatz(grund: str) -> str:
     return T("Kein Nachweis: {grund}.", grund=grund) if grund else T("Kein Nachweis geführt.")
 
 
-def _nachweiskarte(bauteil: Bauteil, grund: str) -> Karte:
+def _nachweiskarte(bauteil: Bauteil, grund: str, weitere: Sequence[str] = ()) -> Karte:
     """
     Die Nachweise: die Tabelle der gefuehrten, je Zeile mit ihrem Auge, und
     darunter, nach Grund gebuendelt, was eine Pruefung ausdruecklich meldet
-    (:func:`hinweise`), jeder nicht erfuellte, den kein solcher Hinweis schon
+    (:func:`hinweise`), die ``weiteren`` Hinweise des Bauteils, die kein
+    Nachweis sagt, jeder nicht erfuellte, den kein solcher Hinweis schon
     erklaert, und die still verfehlten. Ist keiner gefuehrt, sagt es statt
     der Tabelle der Leersatz -- auch, wo ausgeschaltete nicht aufgehen: bis
     2026-12-11 sagte das nur die Konsole, die Seite zeigte eine leere Tabelle.
     """
     saetze = [] if bauteil.zeilen else [Kartensatz(leersatz(grund), Satzart.LEER)]
-    saetze += [Kartensatz(text) for text in hinweise(bauteil)]
+    saetze += [Kartensatz(text) for text in [*hinweise(bauteil), *weitere]]
     saetze += [Kartensatz(T("{nachweis}: nicht erfüllt. {begruendung}", nachweis=z.bezeichnung,
                             begruendung=z.urteil.begruendung) if z.urteil.begruendung
                           else T("{nachweis}: nicht erfüllt.", nachweis=z.bezeichnung),

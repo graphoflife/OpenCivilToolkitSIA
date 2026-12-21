@@ -1,5 +1,5 @@
 ---
-erzeugt: 95c9b4121b49
+erzeugt: 733e9edf4092
 art: modul
 tags: [modul]
 ---
@@ -62,7 +62,7 @@ Kapitel waehlt, womit es rechnet.
 - [[opencivil.nachweis.sproedes_versagen]] – Mindestbewehrung gegen sprödes Versagen.
 - [[opencivil.nachweis.sproedes_versagen_zug]] – sproedes Versagen unter Zug.
 - [[opencivil.nachweis.stabgrenzen]] – die zulaessige Stahlspannung je Stab des gezeichneten Querschnitts.
-- [[opencivil.nachweis.ueberdeckung]] – die kleinste Überdeckung c_nom des Betonstahls.
+- [[opencivil.nachweis.ueberdeckung]] – welche Überdeckung c_nom die Norm für einen Betonstahl verlangt.
 - [[opencivil.nachweis.verankerung]] – die Verankerungslänge eines Betonstahls (SIA 262:2025, 5.2.5).
 - [[opencivil.nachweis.verformung]] – die Durchbiegung der Platte.
 - [[opencivil.nachweis.zustand2]] – Der gerissene Querschnitt, linear elastisch.

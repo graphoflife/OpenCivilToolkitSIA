@@ -96,27 +96,29 @@ def _gesammelt(urteile: Sequence[NachweisUrteil]) -> List[NachweisUrteil]:
     Teilurteile derselben Frage auf das massgebende zusammenziehen
     (:func:`~opencivil.core.nachweis.massgebend`).
 
-    Gesammelt wird je Namensraum, also je Nachweis: die vier Lagen des
-    Duktilitaetsnachweises sind vier Antworten auf dieselbe Frage, die drei
-    Lastfaelle des M-N-Nachweises sind drei verschiedene Fragen. Welche von
-    beidem es ist, sagt das Urteil selbst -- nicht diese Stelle, die von den
-    Nachweisen nichts weiss.
+    Gesammelt wird je Namensraum, also je Nachweis, und darin je Frage: die
+    vier Lagen des Duktilitaetsnachweises sind vier Antworten auf dieselbe
+    Frage, die drei Lastfaelle des M-N-Nachweises sind drei verschiedene
+    Fragen, und am Fundament antworten je Kombination die Richtungen x und y.
+    Welche von allem es ist, sagt das Urteil selbst (``sammel``, ``frage``)
+    -- nicht diese Stelle, die von den Nachweisen nichts weiss.
 
     Die Reihenfolge bleibt die des ersten Teilurteils: eine Tabelle, in der
     Zeilen ihren Platz je nach Zahlenwert wechseln, laesst sich nicht
     vergleichen.
     """
     heraus: List[NachweisUrteil] = []
-    platz: Dict[str, int] = {}
+    platz: Dict[Tuple[str, str], int] = {}
     for u in urteile:
         if not u.sammel:
             heraus.append(u)
             continue
-        if u.raum not in platz:
-            platz[u.raum] = len(heraus)
+        frage = (u.raum, u.frage)
+        if frage not in platz:
+            platz[frage] = len(heraus)
             heraus.append(u)
         else:
-            heraus[platz[u.raum]] = massgebend((heraus[platz[u.raum]], u))
+            heraus[platz[frage]] = massgebend((heraus[platz[frage]], u))
     return heraus
 
 

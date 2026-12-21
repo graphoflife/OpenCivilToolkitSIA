@@ -1,5 +1,5 @@
 ---
-erzeugt: 0e264ced1ef7
+erzeugt: 3725ce963419
 art: modul
 tags: [modul]
 ---
@@ -410,6 +410,19 @@ def volumen(self) -> float
 
 Das Volumen des Betons – beim Streifen je Meter.
 
+#### Geometrie.auflast_im_schnitt
+
+```python
+@property
+def auflast_im_schnitt(self) -> List[Tuple[float, float]]
+```
+
+Wo im Schnitt durch die Achse in x Boden über dem Fundament liegt, je
+von bis in x: neben der Stütze bis zum Rand oben. In einer Bodenplatte
+liegt er nur ausserhalb der Aussenwand – am Streifen mit der Platte
+auf einer Seite auf der anderen, von der Wand bis zum Rand, sonst
+nirgends (Benutzer, 2026-12-21).
+
 #### Geometrie.auflastvolumen
 
 ```python
@@ -418,7 +431,9 @@ def auflastvolumen(self, h_A: float) -> float
 
 Die Auflast über dem Fundament bis `h_A` über seiner Oberkante an der
 Stütze, ohne die Stütze – am Anzug dazu, was über der fallenden
-Oberseite bis zu ihrer Höhe an der Stütze liegt.
+Oberseite bis zu ihrer Höhe an der Stütze liegt. In einer Bodenplatte
+nur, wo [[opencivil.fundament.geometrie#Geometrie.auflast_im_schnitt|auflast_im_schnitt]] sie hat: dort trägt sie nur der
+Streifen, je Meter.
 
 #### Geometrie._einseitig
 
@@ -446,7 +461,9 @@ geneigten Seite und die Platte darüber.
 def auflast_moment_x(self, h_A: float) -> float
 ```
 
-∫x dV der Auflast bis `h_A` – wie [[opencivil.fundament.geometrie#Geometrie.volumen_moment_x|volumen_moment_x]] nur einseitig nicht null.
+∫x dV der Auflast bis `h_A` – wie [[opencivil.fundament.geometrie#Geometrie.volumen_moment_x|volumen_moment_x]] nur
+einseitig nicht null: dort liegt sie auf der Seite ohne Platte
+([[opencivil.fundament.geometrie#Geometrie.auflast_im_schnitt|auflast_im_schnitt]]).
 
 #### Geometrie.querschnitt
 
@@ -489,7 +506,7 @@ Kern nie mit einer unmöglichen Form rechnet.
 
 ## Gebraucht von
 
-- [[opencivil.fundament.baugrund]]
+- [[opencivil.fundament.ausbildung]]
 - [[opencivil.fundament.bauteil]]
 - [[opencivil.fundament.biegung]]
 - [[opencivil.fundament.gemeinsam]]

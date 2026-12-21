@@ -1,5 +1,5 @@
 ---
-erzeugt: 2cc53684692f
+erzeugt: 46b8d0a04612
 art: modul
 tags: [modul]
 ---
@@ -11,10 +11,12 @@ tags: [modul]
 
 Je Fundament die Zahlen von Schnitt und Grundriss, in m und kN: der Umriss
 des Betons im Schnitt durch die Achse in x – mit der Bodenplatte daneben
-–, die Stuetze oder Wand, der Grundriss, der Baugrund mit Terrain,
-Grundwasser und Schichten, die Schnitte der Nachweise und je Kombination
-und Gewicht die Pressung unter der Sohle (`faelle`). Dazu die Legende
-unter dem Bild ([[opencivil.web.anzeige]]).
+–, die Stuetze oder Wand, die Auflast, wo sie liegt, der Grundriss, der
+Baugrund mit Terrain, Grundwasser und Schichten – in einer Bodenplatte
+ohne Boden über ihr im Gebäude –, die Bewehrung mit ihren Stabenden, die
+Schnitte der Nachweise und je Kombination und Gewicht die Pressung unter
+der Sohle (`faelle`). Dazu die Legende unter dem Bild
+([[opencivil.web.anzeige]]).
 
 Gerechnet wird hier nichts, was nicht der Kern schon weiss: die Schnitte
 legen dieselben Funktionen wie die Nachweise
@@ -60,6 +62,14 @@ Der Schnitt durch die Achse in x: der Umriss des Betons von der Sohle,
 z nach oben – die Platte daneben je Seite als ihre Unterkante und
 Oberkante ab dem Rand der Vertiefung.
 
+### _oben_x
+
+```python
+def _oben_x(g: Geometrie) -> Tuple[float, float]
+```
+
+Wie weit der Umriss oben in x reicht, links und rechts der Achse – am Trog und neben der Platte weiter.
+
 ### _grundriss
 
 ```python
@@ -74,11 +84,43 @@ ein Stück.
 ### _baugrund
 
 ```python
-def _baugrund(aufbau: Aufbau, kennung: str) -> Dict[str, Any]
+def _baugrund(aufbau: Aufbau, kennung: str, g: Geometrie) -> Dict[str, Any]
 ```
 
 Terrain, Grundwasser und Schichten, in z von der Sohle nach oben: das
 Terrain in z = t, das Grundwasser in t − t_1, jede Schicht von bis.
+`innen`: in einer Bodenplatte, von wo bis wo in x das Gebäude ist –
+dort liegt über der Platte kein Boden, `None` heisst ohne Ende –, am
+Streifen mit der Platte auf einer Seite ab der Wand, sonst überall.
+
+### _bewehrung
+
+```python
+def _bewehrung(g: Geometrie, befund: Fundamentbefund) -> List[Dict[str, Any]]
+```
+
+Die Stäbe im Schnitt durch die Achse in x, in m von der Sohle, je mit
+ihrem Durchmesser: die unteren in x als Linie mit ihren Enden, wie die
+Rechnung sie wählt ([[opencivil.fundament.bauteil#Stabende|Stabende]]), die
+in y als Punkte im Abstand s_y; oben, wo es sie gibt, eine Linie unter
+der Oberseite und Punkte im Abstand s_o darunter.
+
+### _reihe
+
+```python
+def _reihe(rand: float, s: float, hoehe) -> List[List[float]]
+```
+
+Stäbe im Abstand `s`, um die Achse, so viele zwischen ±`rand` Platz haben – je auf `hoehe(x)`.
+
+### _stabzeilen
+
+```python
+def _stabzeilen(befund: Fundamentbefund) -> List[list]
+```
+
+Je Richtung der unteren Bewehrung eine Zeile der Legende: wie ihre Stäbe
+enden – am Streifen nur quer, die Längsbewehrung sind Punkte.
 
 ### _schnitte
 
@@ -141,6 +183,7 @@ am Streifen die Länge.
 ## Braucht
 
 - [[opencivil.core.einheiten]]
+- [[opencivil.core.latex]]
 - [[opencivil.core.rechenwerk]]
 - [[opencivil.core.sprache]]
 - [[opencivil.fundament.bauteil]]

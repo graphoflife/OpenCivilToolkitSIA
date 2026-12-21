@@ -1,5 +1,5 @@
 ---
-erzeugt: e3b0484a313f
+erzeugt: aba85d5079bc
 art: formel
 tags: [formel]
 ---
@@ -37,6 +37,7 @@ $$
 ## Themen
 
 - [[Durchstanzen]]
+- [[Durchstanzen der Bodenplatte]]
 
 <!-- Ab hier von Hand: bleibt beim Neuerzeugen erhalten -->
 

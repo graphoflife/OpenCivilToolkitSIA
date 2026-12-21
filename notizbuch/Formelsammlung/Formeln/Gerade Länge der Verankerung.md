@@ -1,5 +1,5 @@
 ---
-erzeugt: ae89c4a0752e
+erzeugt: 08573b93cbfd
 art: formel
 tags: [formel]
 ---
@@ -9,14 +9,14 @@ tags: [formel]
 *In der Herleitung: «Gerade Länge bis vor den Rand»*
 
 $$
-l_{g} = \frac{B}{2} - c_R - x_A
+l_g = \max\left[\frac{B_x}{2} - c_R - x_A;\ 0\right]
 $$
 
 ## Grössen
 
 | Zeichen | Bedeutung | Einheit | Woher |
 | --- | --- | --- | --- |
-| $B$ | Breite der Sohle | m | Vorgabe |
+| $B_x$ | Länge der Sohle in x | m | Vorgabe |
 | $c_R$ | Überdeckung am Rand, vor den Stabenden | mm | Vorgabe |
 | $x_A$ | – | m | [[Beginn der Verankerung]] |
 
@@ -25,16 +25,20 @@ $$
 Mit den Zahlen aus dem Prüfprojekt «Jeder Nachweis»:
 
 $$
-l_{g} = \frac{B}{2} - c_R - x_A = \frac{3\,\mathrm{m}}{2} - 50\,\mathrm{mm} - 1.007\,\mathrm{m} = 443\,\mathrm{mm}
+l_g = \max\left[\frac{B_x}{2} - c_R - x_A;\ 0\right] = \max\left[\frac{2.6\,\mathrm{m}}{2} - 50\,\mathrm{mm} - 1.3\,\mathrm{m};\ 0\right] = 0\,\mathrm{mm}
 $$
+
+## Gebraucht von
+
+- [[Aufgebogener Schenkel]]
 
 ## Im Code
 
-- [[opencivil.fundament.konstruktiv#Verankerung.ein_teil|Verankerung.ein_teil]]
+- [[opencivil.fundament.ausbildung#_stabende|_stabende]]
 
 ## Themen
 
-- [[Verankerung]]
+- [[Fundament]]
 
 <!-- Ab hier von Hand: bleibt beim Neuerzeugen erhalten -->
 
@@ -42,15 +46,14 @@ $$
 
 Von dort, wo die Verankerung beginnt ([[Beginn der Verankerung]]), bis zum
 Stabende hat ein gerader Stab $l_g$ zur Verfügung: bis zum Rand der Sohle,
-weniger die Überdeckung $c_R$ vor den Stabenden. Im Beispiel
-$1.5\,\mathrm{m} - 50\,\mathrm{mm} - 1.007\,\mathrm{m} = 443\,\mathrm{mm}$.
-Diese Länge muss die nötige
-[[Verankerungslänge nach Näherungsstufe 2|Verankerungslänge]] erreichen; mit
-Endhaken darf die um $15 \cdot \varnothing$ kürzer sein
-(SIA 262:2025, 5.2.5.8), aufgebogen zählt der lotrechte Schenkel dazu
-([[Vorhandene Länge]]).
+weniger die Überdeckung $c_R$ vor den Stabenden. Fasst diese Länge die
+[[Verankerungslänge nach Näherungsstufe 2|Verankerungslänge]] für die volle
+Fliesskraft, enden die Stäbe gerade; sonst sind sie am Rand aufgebogen
+([[Aufgebogener Schenkel]]).
 
-Beginnt die Verankerung erst am Rand, bleibt gerade nichts, und es braucht
-aufgebogene Stäbe. Den Querdruck der Pressung, mit dem die nötige Länge kürzer
-sein dürfte, rechnet das Werkzeug nicht an – nach Vorgabe, nicht
-nachgeschlagen.
+Im Beispiel beginnt die Verankerung erst am Rand, und gerade bleibt nichts.
+Am breiten Streifen des Prüfprojekts, 3.0 m unter einer Wand von 250 mm,
+bleiben $1.5\,\mathrm{m} - 50\,\mathrm{mm} - 1.007\,\mathrm{m} = 443$ mm,
+mehr als die nötigen 292 mm: dort enden die Stäbe gerade. Den Querdruck der
+Pressung, mit dem die nötige Länge kürzer sein dürfte, rechnet das Werkzeug
+nicht an – nach Vorgabe, nicht nachgeschlagen.

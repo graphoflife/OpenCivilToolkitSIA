@@ -14,9 +14,10 @@ from __future__ import annotations
 
 import math
 from dataclasses import dataclass
-from typing import Any, List, Tuple
+from typing import Any, List, Optional
 
 from opencivil.core.berechnung import Eingaben
+from opencivil.core.ebene import in_konvex
 from opencivil.core.einheiten import M2, MM, Groesse
 from opencivil.core.nachweis import (
     NICHT_FUEHRBAR, OHNE_EINWIRKUNG, UNBESCHRAENKT, Fallausgang, Vergleich,
@@ -26,16 +27,15 @@ from opencivil.core.sprache import T
 from opencivil.core.wert import Wert
 from opencivil.durchstanzen.nachweis import TOTALEINSTURZ, hinweis_verformungsvermoegen
 from opencivil.durchstanzen.pruefung import beiwert_k_e, beiwert_k_r, kreisdurchmesser
-from opencivil.durchstanzen.rotation import R_S
 from opencivil.durchstanzen.schnitt import auswerten
 from opencivil.durchstanzen.stelle import Naeherungsstufe
 from opencivil.fundament import schnitte
 from opencivil.fundament.bauteil import Fundamentbefund, Lastfall
 from opencivil.fundament.gemeinsam import (
     REFERENZ_PLATTE, Fundamentnachweis, d_mittel_schreiben, d_platte_schreiben, fall_des_teils,
-    ohne_druck, ohne_last,
+    ohne_druck,
 )
-from opencivil.fundament.herleitung import kraft, meter, pressung
+from opencivil.fundament.herleitung import kraft, meter
 from opencivil.nachweis.querkraft_ohne_buegel import beiwert_k_g, tau_cd_wert
 from opencivil.querschnitt.platte import Richtung
 
@@ -88,7 +88,8 @@ class Durchstanzen(Fundamentnachweis):
         ohne = ohne_druck(fall)
         if ohne is not None:
             return ohne
-        psi, d_v = _psi_schreiben(p, w, e, b)
+        d_v = d_mittel_schreiben(p, w, e, b)
+        psi = _psi_schreiben(p, w, e, b, d_v)
         punkte = self._punkte(e, b, fall, k_g.groesse.si, psi.groesse.si)
         punkt = min(punkte, key=lambda q: q.grad)
         if len(punkte) > 1:
@@ -163,14 +164,13 @@ class Durchstanzen(Fundamentnachweis):
               "oder ein dickeres Fundament.")))
 
 
-def _psi_schreiben(p: Protokoll, w: Zwischenwerte, e: Eingaben,
-                   b: Fundamentbefund) -> Tuple[Wert, Wert]:
+def _psi_schreiben(p: Protokoll, w: Zwischenwerte, e: Eingaben, b: Fundamentbefund,
+                   d: Wert) -> Wert:
     """
-    ψ je Richtung nach (60), r_s bis zum Rand, m_sd/m_Rd = 1; die grössere
-    gilt. Zurück kommen ψ und d_v an der Stütze.
+    ψ je Richtung nach (60), r_s von der Achse bis zum Rand der Sohle,
+    m_sd/m_Rd = 1, mit der statischen Höhe ``d``; die grössere gilt.
     """
     g = b.geometrie
-    d = d_mittel_schreiben(p, w, e, b)
     d_si = d.groesse.si
     faktor = Naeherungsstufe.EINS.faktor
     f_yd, E_s = e["f_yd"], e["E_s"]
@@ -191,7 +191,7 @@ def _psi_schreiben(p: Protokoll, w: Zwischenwerte, e: Eingaben,
     p.formel(psi, r"\max\left[@psi_x;\ @psi_y\right]", {"psi_x": psis[0], "psi_y": psis[1]},
              titel=T("Massgebende Rotation: die grössere"), referenz="SIA 262:2025, 4.3.6.4.1",
              name="Massgebende Rotation")
-    return psi, d
+    return psi
 
 
 def _k_e_schreiben(p: Protokoll, w: Zwischenwerte, k, V_d: Wert, A: Wert,
@@ -221,10 +221,12 @@ class DurchstanzenPlatte(Fundamentnachweis):
     """
     In einer Bodenplatte: der Schnitt in der Platte 0.5·d_v vor der
     einspringenden Ecke, innerhalb des Umrisses der Vertiefung (SIA 262:2025,
-    Figur 24c). Die Last verteilt sich
-    gleichmässig über die Einzugsfläche; durch den Schnitt geht, was
-    ausserhalb liegt. ψ mit r_s = 0.22·√A_E und m_sd/m_Rd = 1 (nach Vorgabe,
-    nicht nachgeschlagen).
+    Figur 24c). Die ganze Last steht auf der Sohle der Vertiefung; durch den
+    Schnitt geht, was die Pressung unter der Sohle ausserhalb von ihm trägt
+    (Benutzer, 2026-12-21; bis dahin die Pressung über eine eingegebene
+    Einzugsfläche). Umschliesst er die ganze Sohle, geht nichts durch ihn,
+    und es gibt keinen Nachweis. ψ wie innen, mit r_s bis zum Rand der Sohle
+    und d der Platte (nach Vorgabe, nicht nachgeschlagen).
     """
 
     THEMA = T("Durchstanzen der Bodenplatte")
@@ -234,9 +236,9 @@ class DurchstanzenPlatte(Fundamentnachweis):
     def vorweg(self, e, p, b) -> Wert:
         return beiwert_k_g(p, self.id, e["D_max"], e["f_ck"])
 
-    def ein_teil(self, e, p, w, b, teil, k_g) -> Fallausgang:
+    def ein_teil(self, e, p, w, b, teil, k_g) -> Optional[Fallausgang]:
         fall = fall_des_teils(b, teil)
-        ohne = ohne_last(fall)
+        ohne = ohne_druck(fall)
         if ohne is not None:
             return ohne
         g = b.geometrie
@@ -246,37 +248,30 @@ class DurchstanzenPlatte(Fundamentnachweis):
             return Fallausgang(ausgang=NICHT_FUEHRBAR, begruendung=T(
                 "Die Vertiefung ist so knapp um die Stütze, dass in der Platte kein Schnitt "
                 "Platz hat."))
+        halb_x, halb_y = (max(abs(q[i]) for q in kandidat.umschlossen) for i in (0, 1))
+        if halb_x >= g.B_x / 2.0 and halb_y >= g.B_y / 2.0:
+            p.text(T("Der Schnitt in der Platte umschliesst die ganze Sohle: Durch ihn geht keine "
+                     "Pressung."))
+            return None
         auswertung = auswerten(kandidat, d_v=d_P.groesse.si, achse=(0.0, 0.0))
-        A_E = e["A_E"]
-        q = pressung(w, "q", "q", fall.N / A_E.groesse.si)
-        V_d = kraft(w, "V_d", "V_d", fall.N, False)
-        p.formel(q, r"\frac{@V_d}{@A_E}", {"V_d": V_d, "A_E": A_E},
-                 titel=T("Pressung, gleichmässig über die Einzugsfläche"),
-                 name="Pressung über die Einzugsfläche")
         A = w.wert("A_u", "A_u", Groesse.aus_si(auswertung.flaeche, M2), 3)
         p.wert(A, titel=T("Fläche innerhalb des Schnitts"), referenz=REFERENZ_PLATTE)
-        aussen = max(0.0, A_E.groesse.si - auswertung.flaeche)
-        V_red = kraft(w, "V_red", "V_{d,red}", fall.N / A_E.groesse.si * aussen, False)
-        p.formel(V_red, r"@q \cdot \left(@A_E - @A\right)", {"q": q, "A_E": A_E, "A": A},
-                 titel=T("Querkraft durch den Schnitt: die Pressung ausserhalb"),
+        V_d = kraft(w, "V_d", "V_d", fall.N, False)
+        p.wert(V_d, titel=T("Last der Stütze"))
+        innen = in_konvex(kandidat.umschlossen, fall.beton.sohle)
+        abzug = kraft(w, "V_p", r"\Delta V_d", fall.beton.ueber(innen)[0] if innen else 0.0,
+                      False)
+        p.wert(abzug, titel=T("Pressung unter der Sohle innerhalb des Schnitts"))
+        V_red = kraft(w, "V_red", "V_{d,red}", fall.N - abzug.groesse.si, False)
+        p.formel(V_red, r"@V_d - @dV", {"V_d": V_d, "dV": abzug},
+                 titel=T("Querkraft durch den Schnitt: die Pressung unter der Sohle ausserhalb"),
                  name="Querkraft durch den Schnitt in der Platte")
-        if aussen <= 0.0:
+        if V_red.groesse.si <= 0.0:
             return Fallausgang(ausgang=UNBESCHRAENKT, begruendung=OHNE_EINWIRKUNG)
         u = meter(w, "u", "u", auswertung.u)
         p.wert(u, titel=T("Umfang des Schnitts; an Seiten über 3·d_v zählen je 1.5·d_v von der "
                           "Ecke"), referenz=REFERENZ_PLATTE)
-        r_s = meter(w, "r_s", "r_s", R_S * math.sqrt(A_E.groesse.si))
-        p.formel(r_s, rf"{R_S} \cdot \sqrt{{@A_E}}", {"A_E": A_E},
-                 titel=T("Abstand zum Momentennullpunkt, aus der Einzugsfläche"),
-                 referenz="SIA 262:2025, 4.3.6.4.4", name="Abstand zum Momentennullpunkt")
-        faktor = Naeherungsstufe.EINS.faktor
-        f_yd, E_s = e["f_yd"], e["E_s"]
-        psi = w.zahl("psi", r"\psi", faktor * r_s.groesse.si / d_P.groesse.si * f_yd.groesse.si
-                     / E_s.groesse.si, stellen=4)
-        p.formel(psi, rf"{faktor} \cdot \frac{{@r_s}}{{@d}} \cdot \frac{{@f_yd}}{{@E_s}}",
-                 {"r_s": r_s, "d": d_P, "f_yd": f_yd, "E_s": E_s},
-                 titel=T("Rotation der Platte, mit m_sd/m_Rd = 1"), referenz=REFERENZ_PSI,
-                 name="Rotation der Platte")
+        psi = _psi_schreiben(p, w, e, b, d_P)
         k_r = w.zahl("k_r", "k_r", beiwert_k_r(psi.groesse.si, d_P.groesse.si, k_g.groesse.si),
                      stellen=3)
         p.formel(k_r, r"\min\left[2;\ \frac{1}{0.45 + 0.18 \cdot @psi \cdot @d \cdot @k_g}\right]",

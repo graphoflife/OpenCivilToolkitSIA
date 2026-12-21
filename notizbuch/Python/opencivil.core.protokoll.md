@@ -1,5 +1,5 @@
 ---
-erzeugt: ca20deaaf6fb
+erzeugt: 0627e6b71090
 art: modul
 tags: [modul]
 ---
@@ -658,6 +658,7 @@ so von selbst übersetzt an. Der deutsche bleibt erreichbar
 - [[opencivil.erddruck.werk]]
 - [[opencivil.fachwerkmodell.herleitung]]
 - [[opencivil.fachwerkmodell.werk]]
+- [[opencivil.fundament.ausbildung]]
 - [[opencivil.fundament.baugrund]]
 - [[opencivil.fundament.bauteil]]
 - [[opencivil.fundament.durchstanzen]]

@@ -1,5 +1,5 @@
 ---
-erzeugt: 69cd441d753b
+erzeugt: 253e46971104
 art: formel
 tags: [formel]
 ---
@@ -101,7 +101,7 @@ $$
 - [[Biegung]]
 - [[Druckzonenhöhe]]
 - [[Sprödes Versagen]]
-- [[Verankerung]]
+- [[Fundament]]
 
 <!-- Ab hier von Hand: bleibt beim Neuerzeugen erhalten -->
 

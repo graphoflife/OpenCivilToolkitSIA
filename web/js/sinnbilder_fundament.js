@@ -3,8 +3,8 @@
  *
  * Gebaut wie die Zeichen in sinnbilder.js und dort unter ihrem Namen zu haben
  * (`sinnbild`): ihre Knöpfe links, ihre Kacheln und die Bilder der Stellungen
- * ihrer Schalter -- die Form, die Seiten der Vertiefung, wo die Bodenplatte
- * am Streifen liegt und wie die Stäbe am Rand enden. Was mehr als eine App
+ * ihrer Schalter -- die Form, die Seiten der Vertiefung und wo die
+ * Bodenplatte am Streifen liegt. Was mehr als eine App
  * zeigt -- das Fundament im Schnitt, die Stütze, die Schichten --, steht
  * dort.
  *
@@ -96,16 +96,5 @@ export const ZEICHEN = {
   'plattenseiten-eine': {
     pfade: ['M8 8h14', 'M8 8v9h7l2-5.5h5'],
     flaechen: ['M11 2.5h2V8h-2z'],
-  },
-  // Wie die Stäbe am Rand enden, im Schnitt bei der Kante: gerade, mit
-  // einem Endhaken oder nach oben gebogen.
-  'endausbildung-gerade': {
-    pfade: ['M19.5 5v14H3', 'M3 15h14.5'],
-  },
-  'endausbildung-haken': {
-    pfade: ['M19.5 5v14H3', 'M3 15h12.5a2.2 2.2 0 0 0 0-4.4H13'],
-  },
-  'endausbildung-aufgebogen': {
-    pfade: ['M19.5 5v14H3', 'M3 15h14.5V7'],
   },
 };

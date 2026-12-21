@@ -1,5 +1,5 @@
 ---
-erzeugt: b98724aed587
+erzeugt: 058e24c3182f
 art: modul
 tags: [modul]
 ---
@@ -22,6 +22,7 @@ mit denen die Apps der Geotechnik rechnen sollen.
 
 ## Module
 
+- [[opencivil.fundament.ausbildung]] – was am Fundament gewählt ist, statt es nachzuweisen.
 - [[opencivil.fundament.baugrund]] – die Nachweise eines Fundaments am Baugrund.
 - [[opencivil.fundament.bauteil]] – ein Fundament aus Stahlbeton im Rechenwerk.
 - [[opencivil.fundament.biegung]] – die Biegung eines Fundaments aus Stahlbeton.
@@ -29,7 +30,7 @@ mit denen die Apps der Geotechnik rechnen sollen.
 - [[opencivil.fundament.gemeinsam]] – was die Nachweise eines Fundaments teilen.
 - [[opencivil.fundament.geometrie]] – die Form eines Fundaments: Volumen, Höhe, Querschnitte.
 - [[opencivil.fundament.herleitung]] – was die Rechnung des Fundaments aufschreibt.
-- [[opencivil.fundament.konstruktiv]] – örtliche Pressung und konstruktive Regeln.
+- [[opencivil.fundament.konstruktiv]] – örtliche Pressung, sprödes Versagen und Mindestbewehrung.
 - [[opencivil.fundament.nachweise]] – die Nachweise eines Fundaments aus Stahlbeton.
 - [[opencivil.fundament.pressung]] – die Sohlpressung eines steifen Fundaments: eben, mit klaffender Fuge.
 - [[opencivil.fundament.querkraft]] – die Querkraft ohne Bügel in einem Fundament.

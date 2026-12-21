@@ -1,5 +1,5 @@
 ---
-erzeugt: eb32c8218559
+erzeugt: a36e2584e4b9
 art: modul
 tags: [modul]
 ---
@@ -446,6 +446,7 @@ steht hier – niemand muss es aus einer Kennung wie «q1.x» zurueckgewinnen.
 - `weitere_ziele: List[str] = field(default_factory=list)` – Was es ausser seinen Nachweisen rechnet – ein Balkensystem seine Querschnitte und sich.
 - `kennzahlen: List[Kennzahl] = field(default_factory=list)` – Was es beschreibt, gleich welche Lastfaelle es gibt, in der Folge der Zusammenfassung – jede so, wie ihr Erzeuger sie nennt.
 - `ohne_nachweis: str = ''` – Warum es keinen seiner Nachweise fuehrt – leer, wenn nichts fehlt ([[opencivil.projekt.aufbau.kern#Aufbau.ohne_nachweis|Aufbau.ohne_nachweis]]).
+- `hinweise: List[str] = field(default_factory=list)` – Was die Zusammenfassung unter seinen Nachweisen als Hinweis zeigt, ohne dass ein Nachweis es sagt – beim Fundament, wo die Bewehrung eine Regel nicht einhaelt oder es nicht starr ist ([[opencivil.fundament.ausbildung]]).
 - `schubfluss: Any = None` – Bei einer Querschnittsanalyse mit Schnitt und Fall ihr Schubfluss ([[opencivil.nachweis.qa_schubfluss#SchubflussQA|SchubflussQA]]): seine Zeilen stehen unter dem Bauteil wie die Kennzahlen. Sonst keiner.
 - `aus_system: Any = None` – Bei einer Querschnittsanalyse mit Balkensystem, was sie daraus nahm ([[opencivil.projekt.aufbau.aus_system#AusDemSystem|AusDemSystem]]). Sonst nichts.
 - `mitgezeigt: List[Nachweis] = field(default_factory=list)` – Nachweise anderer Bauteile, die seine Tabelle nach den eigenen zeigt, je mit dem Auge zu ihrer Herleitung ([[opencivil.projekt.aufbau.kern#Aufbau.urteile_von|Aufbau.urteile_von]]): beim Fundament Grundbruch, Gleiten und Setzung seiner gebundenen Eintraege, beim gebundenen Grundbruch das Kippen des Fundaments ([[opencivil.projekt.aufbau.fundament|fundament]]). Gerechnet werden sie dort, wo sie angemeldet sind.

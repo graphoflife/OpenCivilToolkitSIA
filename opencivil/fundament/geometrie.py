@@ -395,12 +395,34 @@ class Geometrie:
             return self.A * self.h - (self.h - self.h_R) * self._anzug_integral()
         return self._stumpf(self.h - self.h_P) + self.A_oben * self.h_P
 
+    @property
+    def auflast_im_schnitt(self) -> List[Tuple[float, float]]:
+        """
+        Wo im Schnitt durch die Achse in x Boden über dem Fundament liegt, je
+        von bis in x: neben der Stütze bis zum Rand oben. In einer Bodenplatte
+        liegt er nur ausserhalb der Aussenwand -- am Streifen mit der Platte
+        auf einer Seite auf der anderen, von der Wand bis zum Rand, sonst
+        nirgends (Benutzer, 2026-12-21).
+        """
+        wand = min(self.c_x, self.B_x) / 2.0
+        if self.form is not Form.VERTIEFUNG:
+            rand = self.breite_oben(Richtung.X) / 2.0
+            return [(-rand, -wand), (wand, rand)]
+        frei = -self._einseitig
+        if frei == 0:
+            return []
+        return [(wand, self.B_x / 2.0)] if frei > 0 else [(-self.B_x / 2.0, -wand)]
+
     def auflastvolumen(self, h_A: float) -> float:
         """
         Die Auflast über dem Fundament bis ``h_A`` über seiner Oberkante an der
         Stütze, ohne die Stütze -- am Anzug dazu, was über der fallenden
-        Oberseite bis zu ihrer Höhe an der Stütze liegt.
+        Oberseite bis zu ihrer Höhe an der Stütze liegt. In einer Bodenplatte
+        nur, wo :attr:`auflast_im_schnitt` sie hat: dort trägt sie nur der
+        Streifen, je Meter.
         """
+        if self.form is Form.VERTIEFUNG:
+            return h_A * sum(bis - von for von, bis in self.auflast_im_schnitt)
         V = h_A * max(0.0, self.A_oben - self.A_stuetze)
         if self.form is Form.ANZUG:
             V += (self.h - self.h_R) * self._anzug_integral()
@@ -427,11 +449,14 @@ class Geometrie:
         return seite * (unten * u / 2.0 * (rand + u / 3.0) + u * self.h_P * (rand + u / 2.0))
 
     def auflast_moment_x(self, h_A: float) -> float:
-        """∫x dV der Auflast bis ``h_A`` -- wie :attr:`volumen_moment_x` nur einseitig nicht null."""
-        seite = self._einseitig
-        if seite == 0:
+        """
+        ∫x dV der Auflast bis ``h_A`` -- wie :attr:`volumen_moment_x` nur
+        einseitig nicht null: dort liegt sie auf der Seite ohne Platte
+        (:attr:`auflast_im_schnitt`).
+        """
+        if self._einseitig == 0:
             return 0.0
-        return seite * h_A * (self.B_x + self.u) * self.u / 2.0
+        return h_A * sum(bis ** 2 - von ** 2 for von, bis in self.auflast_im_schnitt) / 2.0
 
     # -- Querschnitte -------------------------------------------------------
 

@@ -4,22 +4,16 @@
 from typing import Dict
 
 SAETZE: Dict[str, str] = {
-    "Ab hier gilt das Fundament als starr":
-        "From this value on, the [Fundament:sg] counts as rigid",
     "Abgehobene Fläche jenseits des Anschnitts, mit dem Gewicht unter γ_G,inf":
         "Lifted-off area beyond the face, with the weight under γ_G,inf",
     "Absatz": "Ledge",
-    "Abstand der Stäbe.": "Spacing of the bars.",
     "Abstand des Schnitts vom Rand der Stütze":
         "Distance of the [Nachweisschnitt:sg] from the [Rand:sg] of the [Stütze:sg]",
     "Abstand des Schwerpunkts von der Unterkante":
         "Distance of the [Schwerpunkt:sg] from the underside",
     "Abstand ihres Schwerpunkts vom Anschnitt": "Distance of its [Schwerpunkt:sg] from the face",
-    "Abstand zum Momentennullpunkt, aus der Einzugsfläche":
-        "Distance to the point of zero [Moment:sg], from the tributary area",
     "Am Anschnitt, wo die Fuge klafft.": "At the face, where the base joint opens.",
     "Am Anschnitt.": "At the face of the [Stütze:sg] or [Wand:sg].",
-    "Am Rand, {wie}.": "Bar ends at the [Rand:sg]: {wie}.",
     "An der Sohle, für das Kippen mit dem Gewicht günstig nach Typ 1, γ_G,inf:":
         (
             "At the [Fundamentsohle:sg], for overturning with the weight favourable according to "
@@ -50,9 +44,7 @@ SAETZE: Dict[str, str] = {
     "Beiwert der Rotation": "[Verdrehung:Sg] coefficient",
     "Beiwert der örtlichen Pressung": "Local pressure coefficient",
     "Belastete Fläche unter der Stütze": "Loaded area below the [Stütze:sg]",
-    "Belastete Länge jenseits des Schnitts": "Loaded length beyond the [Schnitt:sg]",
     "Bewehrung gegen Risskraft": "[Bewehrung:Sg] against cracking force",
-    "Bewehrung gegen ihr Minimum": "[Bewehrung:Sg] against its minimum",
     "Bewehrung je Meter": "[Bewehrung:Sg] per metre",
     "Bewehrung über die ganze Breite der Sohle":
         "[Bewehrung:Sg] over the full width of the [Fundamentsohle:sg]",
@@ -83,16 +75,10 @@ SAETZE: Dict[str, str] = {
     "Dicke der Bodenplatte": "Thickness of the base [Platte:sg]",
     "Die Bodenplatte muss dünner sein als das Fundament.":
         "The base [Platte:sg] must be thinner than the [Fundament:sg].",
-    "Die Einzugsbreite endet vor dem Schnitt: Durch die Platte geht keine Querkraft.":
-        (
-            "The tributary width ends before the [Schnitt:sg]: no [Querkraft:sg] passes through "
-            "the [Platte:sg]."),
     "Die Form des Fundaments lässt sich nicht rechnen – siehe oben.":
         "The shape of the [Fundament:sg] cannot be calculated – see above.",
     "Die Fuge klafft nicht: Oben zieht nichts.":
         "The base joint does not open: nothing pulls at the top.",
-    "Die Fuge klafft nur innerhalb des Anschnitts.":
-        "The base joint opens only inside the faces of the [Stütze:sg] or [Wand:sg].",
     (
         "Die Fuge klafft: Über dem abgehobenen Teil hängt das Gewicht am Fundament, und ohne obere"
         " Bewehrung trägt es nichts."):
@@ -150,10 +136,6 @@ SAETZE: Dict[str, str] = {
         "The dimensions of the [Stütze:sg] or [Wand:sg] must be greater than zero.",
     "Die Stütze zieht: Unter ihr drückt nichts.":
         "The [Stütze:sg] is in tension: nothing presses below it.",
-    "Die Verankerung beginnt erst am Rand: Dort braucht es aufgebogene Stäbe.":
-        "The [Verankerung:sg] only begins at the [Rand:sg]: bent-up bars are needed there.",
-    "Die Verankerung beginnt erst am Rand: Gerade bleibt keine Länge.":
-        "The [Verankerung:sg] only begins at the [Rand:sg]: no straight length remains.",
     "Die Vertiefung ist so knapp um die Stütze, dass in der Platte kein Schnitt Platz hat.":
         (
             "The thickening fits so tightly around the [Stütze:sg] that there is no room in the "
@@ -173,10 +155,6 @@ SAETZE: Dict[str, str] = {
     "Durchstanzwiderstand der Platte": "[Durchstanzwiderstand:Sg] of the [Platte:sg]",
     "Ebene Oberseite ab der Achse": "Flat top surface from the [Achse:sg]",
     "Ebener Absatz um die Stütze oder Wand": "Flat ledge around the [Stütze:sg] or [Wand:sg]",
-    "Einzugsbreite": "Tributary width",
-    "Einzugsbreite der Bodenplatte": "Tributary width of the base [Platte:sg]",
-    "Einzugsfläche": "Tributary area",
-    "Einzugsfläche der Bodenplatte": "Tributary area of the base [Platte:sg]",
     "Erfüllungsgrad {thema}": "[Erfüllungsgrad:Sg] {thema}",
     "Erhöhte Druckfestigkeit": "Increased [Druckfestigkeit:sg]",
     "Fläche der Sohle": "Area of the [Fundamentsohle:sg]",
@@ -242,7 +220,6 @@ SAETZE: Dict[str, str] = {
     "Kippen des Fundaments": "Overturning of the [Fundament:sg]",
     "Kippen, γ_G,inf nach Typ 1": "Overturning, γ_G,inf according to type 1",
     "Kleinste Pressung": "Minimum contact pressure",
-    "Kleinste Überdeckung: {untergrund}": "Minimum [Betonüberdeckung:sg]: {untergrund}",
     "Last der Stütze": "[Last:Sg] of the [Stütze:sg]",
     "Last der Stütze oder Wand": "[Last:Sg] of the [Stütze:sg] or [Wand:sg]",
     "Lastbeiwert des Gewichts, günstig, für Grundbruch und Gleiten":
@@ -251,8 +228,6 @@ SAETZE: Dict[str, str] = {
         "[Last:Sg] factor of the weight, favourable, for overturning",
     "Lastbeiwert des Gewichts, ungünstig": "[Last:Sg] factor of the weight, unfavourable",
     "Lichter Abstand der Stäbe": "Clear spacing of the bars",
-    "Lotrechter Schenkel am Rand, zwischen den Überdeckungen":
-        "Vertical leg at the [Rand:sg], between the top and bottom [Betonüberdeckung:sg]",
     "Länge der Schräge": "Length of the sloping part",
     "Länge der Sohle in x": "Length of the [Fundamentsohle:sg] in x",
     "Länge der Sohle in y": "Length of the [Fundamentsohle:sg] in y",
@@ -261,8 +236,6 @@ SAETZE: Dict[str, str] = {
     "Massgebende Querkraft": "Governing [Querkraft:sg]",
     "Massgebende Rotation: die grössere": "Governing [Verdrehung:sg]: the larger",
     "Mindestbewehrung gegen Risse": "[Mindestbewehrung:Sg] against cracking",
-    "Mindestens ein Fünftel der Bewehrung quer dazu":
-        "At least one fifth of the [Bewehrung:sg] in the other direction",
     "Mit dem Gewicht unter γ_G,inf drückt das Fundament nicht auf den Boden: Es hebt ab.":
         (
             "With the weight under γ_G,inf, the [Fundament:sg] does not press on the [Boden:sg]: it "
@@ -289,12 +262,6 @@ SAETZE: Dict[str, str] = {
         "[Moment:Sg] at the [Fundamentsohle:sg], including the [Moment:sg] of the weight",
     "Moment aus der Pressung jenseits des Schnitts":
         "[Moment:Sg] from the contact pressure beyond the [Schnitt:sg]",
-    (
-        "Moment des Gewichts um die Mitte der Sohle: die geneigte Seite und die Platte liegen nur "
-        "auf einer Seite"):
-        (
-            "[Moment:Sg] of the weight about the centre of the [Fundamentsohle:sg]: the inclined "
-            "side and the [Platte:sg] lie on one side only"),
     "Moment gegen Biegewiderstand oben":
         "[Moment:Sg] against [Biegewiderstand:sg] with tension at the top",
     "Moment oben am Anschnitt": "[Moment:Sg] with tension at the top, at the face",
@@ -323,35 +290,24 @@ SAETZE: Dict[str, str] = {
     "Pressung gegen erhöhte Druckfestigkeit": "Pressure against increased [Druckfestigkeit:sg]",
     "Pressung innerhalb des Schnitts": "Contact pressure inside the [Nachweisschnitt:sg]",
     "Pressung unter der Stütze": "Pressure below the [Stütze:sg]",
-    "Pressung, gleichmässig über die Einzugsbreite":
-        "Contact pressure, uniform over the tributary width",
-    "Pressung, gleichmässig über die Einzugsfläche":
-        "Contact pressure, uniform over the tributary area",
     "Quader": "Block",
     "Quasi-ständig: die Resultierende im Kern und die Pressung für die Setzung.":
         (
             "Quasi-permanent: the resultant within the [Querschnittskern:sg] and the contact pressure for the "
             "[Setzung:sg]."),
-    "Querbewehrung": "Transverse [Bewehrung:sg]",
-    "Querkraft am Schnitt": "[Querkraft:Sg] at the [Schnitt:sg]",
     "Querkraft aus der Pressung jenseits des Schnitts":
         "[Querkraft:Sg] from the contact pressure beyond the [Schnitt:sg]",
     "Querkraft der Bodenplatte": "[Querkraft:Sg] of the base [Platte:sg]",
-    "Querkraft durch den Schnitt: die Pressung ausserhalb":
-        "[Querkraft:Sg] through the [Nachweisschnitt:sg]: the contact pressure outside",
     "Querkraft gegen Widerstand": "[Querkraft:Sg] against [Widerstand:sg]",
     "Querkraftwiderstand über die ganze Breite": "[Querkraftwiderstand:Sg] over the full width",
     "Querschnitt des Fundaments": "[Querschnitt:Sg] of the [Fundament:sg]",
     "Raumlast der Auflast": "[Raumlast:Sg] of the [Auflast:sg]",
     "Relative Steifigkeit": "Relative [Steifigkeit:sg]",
-    "Relative Steifigkeit des Fundaments.": "Relative [Steifigkeit:sg] of the [Fundament:sg].",
     "Resultierende im Kern": "Resultant within the [Querschnittskern:sg]",
     "Rissaktive Dicke, höchstens 0.5 m": "Thickness active in cracking, at most 0.5 m",
     "Risskraft der gezogenen Hälfte, je Meter": "Cracking force of the half in tension, per metre",
     "Rissmoment": "[Rissmoment:Sg]",
     "Rissmoment, je Meter": "[Rissmoment:Sg], per metre",
-    "Rotation der Platte, mit m_sd/m_Rd = 1":
-        "[Verdrehung:Sg] of the [Platte:sg], with m_sd/m_Rd = 1",
     "Rotation in {k}, mit m_sd/m_Rd = 1": "[Verdrehung:Sg] in {k}, with m_sd/m_Rd = 1",
     "Schnitt am Anschnitt, auf der Seite +{r}": "[Schnitt:Sg] at the face, on side +{r}",
     "Schnitt am Anschnitt, auf der Seite −{r}": "[Schnitt:Sg] at the face, on side −{r}",
@@ -371,7 +327,6 @@ SAETZE: Dict[str, str] = {
     "Seite der Verteilfläche": "Side of the distribution area",
     "Sohle – {name} ({art})": "[Fundamentsohle:Sg] – {name} ({art})",
     "Sohle, je Meter": "[Fundamentsohle:Sg], per metre",
-    "Stababstand": "[Teilung:Sg]",
     "Statische Höhe bis zur Mitte beider unteren Lagen":
         "[statische Höhe:Sg] to the middle of both bottom layers",
     "Statische Höhe der Bodenplatte, bis zur Mitte ihrer unteren Lagen":
@@ -382,8 +337,6 @@ SAETZE: Dict[str, str] = {
     "Statische Höhe, die Lage über der anderen": "[statische Höhe:Sg], the layer above the other",
     "Statische Höhe, die kleinste auf dem Schnitt":
         "[statische Höhe:Sg], the smallest along the [Nachweisschnitt:sg]",
-    "Steif genug für eine ebene Pressung":
-        "Stiff enough for a linear distribution of the contact pressure",
     "Steifigkeit gegenüber dem Boden": "[Steifigkeit:Sg] relative to the [Boden:sg]",
     "Streifenfundament": "Strip [Fundament:sg]",
     "Teilung der Bewehrung oben": "[Teilung:Sg] of the top [Bewehrung:sg]",
@@ -423,17 +376,11 @@ SAETZE: Dict[str, str] = {
         (
             "Length of the [Nachweisschnitt:sg]; on sides longer than 3·d_v, only 1.5·d_v from "
             "each [Ecke:sg] counts"),
-    "Unten, gegen den Boden.": "At the bottom, against the [Boden:sg].",
     "Unter der Stütze oder Wand.": "Below the [Stütze:sg] or [Wand:sg].",
-    "Verankerung": "[Verankerung:Sg]",
-    "Verhältnis der beiden Lagen.": "Ratio of the two layers.",
     "Verteilfläche, b_1 = b_0 + a_1 − a_0": "Distribution area, b_1 = b_0 + a_1 − a_0",
     "Vertiefung der Bodenplatte": "Thickening of the base [Platte:sg]",
     "Volumen des Fundaments": "Volume of the [Fundament:sg]",
     "Von der Achse bis zum Rand in {k}": "From the [Achse:sg] to the [Rand:sg] in {k}",
-    "Vorhandene Länge": "Available length",
-    "Vorhandene gegen nötige Verankerungslänge":
-        "Available against required [Verankerungslänge:sg]",
     "Was die Bewehrung unter der zulässigen Spannung trägt":
         "What the [Bewehrung:sg] carries at the admissible [Spannung:sg]",
     (
@@ -475,7 +422,6 @@ SAETZE: Dict[str, str] = {
         "where the top surface begins to descend, measured from the [Rand:sg] of the [Stütze:sg]",
     "{was}: {name}": "{was}: {name}",
     "Örtliche Pressung": "Local pressure",
-    "Ø Bodenplatte": "Ø base [Platte:sg]",
     "Ø längs": "Ø longitudinal",
     "Ø oben": "Ø top",
     "Ø quer": "Ø transverse",
@@ -483,15 +429,10 @@ SAETZE: Dict[str, str] = {
     "Ø y": "Ø y",
     "Überdeckung am Rand, vor den Stabenden":
         "[Betonüberdeckung:Sg] at the [Rand:sg], beyond the bar ends",
-    "Überdeckung gegen ihr Minimum": "[Betonüberdeckung:Sg] against its minimum",
     "Überdeckung seitlich": "Side [Betonüberdeckung:sg]",
     "Überdeckung unter der Lage": "[Betonüberdeckung:Sg] below the layer",
     "über der Oberkante an der Stütze; 0 ohne Auflast":
         "above the top at the [Stütze:sg]; 0 without [Auflast:sg]",
-    "über diese Breite verteilt sich die Last gleichmässig":
-        "the [Last:sg] spreads uniformly over this width",
-    "über diese Fläche verteilt sich die Last gleichmässig":
-        "the [Last:sg] spreads uniformly over this area",
     "γ_G,inf": "γ_G,inf",
     "γ_G,inf Kippen": "γ_G,inf overturning",
     "γ_G,sup": "γ_G,sup",
@@ -507,4 +448,101 @@ SAETZE: Dict[str, str] = {
             " would be too large."),
     "Raumlast": "[Raumlast:Sg]",
     "Kräfte und Pressung an der Sohle": "Forces and contact pressure at the [Fundamentsohle:sg]",
+    "Abstand der Stäbe und Bewehrung quer zur anderen halten die Regeln ein.":
+        (
+            "[Teilung:Sg] and the [Bewehrung:sg] transverse to the other layer comply with the "
+            "rules."),
+    "Am Rand aufgebogen, so hoch es geht": "Bent up at the [Rand:sg], as high as possible",
+    "Am Rand aufgebogen, so hoch es geht – oben mit der Überdeckung von unten":
+        (
+            "Bent up at the [Rand:sg], as high as possible – at the top with the bottom "
+            "[Betonüberdeckung:sg]"),
+    "Am Rand aufgebogen: Der lotrechte Schenkel bringt den Rest":
+        "Bent up at the [Rand:sg]: the vertical leg provides the rest",
+    "Auflast nur ausserhalb der Wand, auf der Seite ohne Platte":
+        "[Auflast:Sg] only outside the [Wand:sg], on the side without [Platte:a]",
+    (
+        "Das Fundament ist gegenüber dem Boden nicht starr, K < {grenze} ({stelle}): Die Pressung "
+        "ist nicht eben, und die Setzung rechnet schlaff, unter der Mitte."):
+        (
+            "The [Fundament:sg] is not rigid relative to the [Boden:sg], K < {grenze} ({stelle}): "
+            "the contact pressure is not planar, and the [Setzung:sg] is computed as flexible, "
+            "below the centre."),
+    "Das Fundament ist starr, K ≥ {grenze} ({stelle}): Es drückt eben auf den Boden.":
+        (
+            "The [Fundament:sg] is rigid, K ≥ {grenze} ({stelle}): it presses on the [Boden:sg] "
+            "with a planar contact pressure."),
+    "Der Schnitt in der Platte liegt ausserhalb der Sohle: Durch ihn geht keine Pressung.":
+        (
+            "The [Schnitt:sg] in the [Platte:sg] lies outside the [Fundamentsohle:sg]: no contact "
+            "pressure passes through it."),
+    "Der Schnitt in der Platte umschliesst die ganze Sohle: Durch ihn geht keine Pressung.":
+        (
+            "The [Nachweisschnitt:sg] in the [Platte:sg] encloses the whole [Fundamentsohle:sg]: "
+            "no contact pressure passes through it."),
+    (
+        "Die Bewehrung in {r} ist weniger als {anteil:.0f} % derjenigen in {q}: {a:.0f} gegen "
+        "{b:.0f} mm²/m ({stelle})."):
+        (
+            "The [Bewehrung:sg] in {r} is less than {anteil:.0f} % of that in {q}: {a:.0f} against"
+            " {b:.0f} mm²/m ({stelle})."),
+    "Die Fuge klafft nur innerhalb des Anschnitts: Oben zieht nichts.":
+        "The base joint opens only inside the face: nothing pulls at the top.",
+    (
+        "Die Längsbewehrung ist weniger als {anteil:.0f} % der Querbewehrung: {a:.0f} gegen "
+        "{b:.0f} mm²/m ({stelle})."):
+        (
+            "The [Längsbewehrung:sg] is less than {anteil:.0f} % of the transverse [Bewehrung:sg]:"
+            " {a:.0f} against {b:.0f} mm²/m ({stelle})."),
+    (
+        "Die Querbewehrung lässt sich im Fundament nicht ganz verankern: Auch aufgebogen und oben "
+        "über die ganze Breite fehlen {fehlt:.0f} mm."):
+        (
+            "The transverse [Bewehrung:sg] cannot be fully anchored in the [Fundament:sg]: even "
+            "bent up and continued along the top over the whole width, {fehlt:.0f} mm are missing."),
+    "Die Stäbe enden gerade: Die Länge bis vor den Rand fasst l_bd.":
+        "The bars end straight: the length up to the [Rand:sg] accommodates l_bd.",
+    (
+        "Die Stäbe in {r} lassen sich im Fundament nicht ganz verankern: Auch aufgebogen und oben "
+        "über die ganze Breite fehlen {fehlt:.0f} mm."):
+        (
+            "The bars in {r} cannot be fully anchored in the [Fundament:sg]: even bent up and "
+            "continued along the top over the whole width, {fehlt:.0f} mm are missing."),
+    (
+        "Die Stäbe liegen weiter auseinander, als die Norm vorsieht: {zeichen} = {s:.0f} mm, "
+        "höchstens {s_max:.0f} mm ({stelle})."):
+        (
+            "The bars are spaced further apart than the [Norm:sg] provides: {zeichen} = {s:.0f} "
+            "mm, at most {s_max:.0f} mm ({stelle})."),
+    (
+        "Die Vertiefung liegt im Gebäude: Über ihr liegt kein Boden, das Gewicht ist das des "
+        "Fundaments."):
+        (
+            "The thickening lies inside the [Gebäude:sg]: there is no [Boden:sg] above it, and the"
+            " weight is that of the [Fundament:sg]."),
+    "Jeder Stab ist so lang, dass er f_yd verankert, auch wo er weniger trägt.":
+        "Each bar is long enough to anchor f_yd, even where it carries less.",
+    (
+        "Moment des Gewichts um die Mitte der Sohle: Platte und Auflast liegen je nur auf einer "
+        "Seite"):
+        (
+            "[Moment:Sg] of the weight about the centre of the [Fundamentsohle:sg]: [Platte:sg] "
+            "and [Auflast:sg] each lie on one side only"),
+    "Oben weitergeführt: der Rest": "Continued along the top: the rest",
+    "Pressung unter der Sohle innerhalb des Schnitts":
+        "Contact pressure below the [Fundamentsohle:sg] inside the [Nachweisschnitt:sg]",
+    "Querkraft am Schnitt: die Pressung unter der Sohle jenseits von ihm":
+        (
+            "[Querkraft:Sg] at the [Schnitt:sg]: the contact pressure below the "
+            "[Fundamentsohle:sg] beyond it"),
+    "Querkraft durch den Schnitt: die Pressung unter der Sohle ausserhalb":
+        (
+            "[Querkraft:Sg] through the [Nachweisschnitt:sg]: the contact pressure below the "
+            "[Fundamentsohle:sg] outside it"),
+    "Regeln der Bewehrung": "Rules for the [Bewehrung:sg]",
+    "Stabenden": "Bar ends",
+    "Stabenden in {r}": "Bar ends in {r}",
+    "ausserhalb der Wand, über der Oberkante; 0 ohne Auflast":
+        "outside the [Wand:sg], above the top; 0 without [Auflast:sg]",
+    "Ø unten": "Ø bottom",
 }

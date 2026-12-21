@@ -7,6 +7,68 @@ Wer das Werkzeug bloss benutzen will, liest [README.md](../../README.md).
 
 ---
 
+## 2026-12-21 · Fundamente: weniger Nachweise, mehr gewählt
+
+Der Benutzer fand an den Apps «Einzelfundamente» und «Streifenfundamente»
+zu viele Nachweise, manche in x und y fast gleich. Die Verankerung war
+seltsam (mit geraden Stäben 0.00) und die Stäbe im Bild nicht zu sehen.
+Was die Norm als Regel vorgibt, soll die App wählen oder als Hinweis
+sagen, statt es nachzuweisen. Entschieden (Benutzer, 2026-12-21), mit den
+vier Vorschlägen zum Sparen und «Pressung unter der Sohle»:
+
+- **Je Frage eine Zeile.** Die Zusammenfassung zeigt von Teilen derselben
+  Frage nur den massgebenden: Biegung und Querkraft je Kombination die
+  Richtung, die entscheidet, Grundbruch und Gleiten den ungünstigeren der
+  Fälle γ_G,sup und γ_G,inf. Gerechnet und hergeleitet wird jeder. Dazu
+  trägt ein Urteil seine Frage (`NachweisUrteil.frage`, gesetzt über
+  `Teilnachweis.frage_des_teils`), und `_gesammelt` im Rechenwerk fasst je
+  Raum und Frage zusammen. Ein Einzelfundament mit einer Kombination der
+  Tragsicherheit und einer des Gebrauchs hatte 30 Zeilen, jetzt 12; ein
+  Streifen in der Bodenplatte 22, jetzt 12.
+- **Gewählt statt nachgewiesen** (`fundament/ausbildung.py`):
+  - Die Stabenden: jeder Stab so lang, dass er f_yd verankert, auch wo er
+    weniger trägt – gerade, wo die Länge bis vor den Rand l_bd fasst, sonst
+    am Rand aufgebogen, sonst oben weitergeführt. Reicht auch das nicht,
+    sagt es ein Hinweis. Der Schnitt zeichnet die Stäbe so, die Legende
+    nennt die Längen.
+  - Die Steifigkeit K: ein Hinweis, wo das Fundament nicht starr ist.
+  - Stababstand über s_max und Bewehrung quer unter 20 %: je ein Hinweis.
+  Die Hinweise stehen in der Herleitung und in der Zusammenfassung unter
+  den Nachweisen (`Bauteil.hinweise`).
+- **Die Überdeckung ist eine Eingabe.** Das «?» an ihrem Feld sagt, was die
+  Norm wann verlangt (`nachweis/ueberdeckung.py`, `Feld.hilfe`): gegen den
+  Boden 90 mm, auf vorbereiteten Untergrund 50 mm, sonst Tabelle 18, immer
+  mehr als Grösstkorn und Durchmesser. Die Zahlen am Seitenbild geprüft.
+  Untergrund und Expositionsklasse sind keine Wahl mehr.
+- **Biegung oben** nur, wo die Fuge jenseits des Anschnitts klafft; sonst
+  keine Zeile, und die Herleitung sagt warum (`ein_teil` gibt `None`).
+- **Bodenplatte ohne Einzugsfläche.** Die ganze Last steht auf der Sohle
+  der Vertiefung; durch den Schnitt der Platte geht, was die Pressung unter
+  der Sohle ausserhalb von ihm trägt. Umschliesst er die Sohle, etwa bei
+  geneigten Seiten, stellt sich die Frage nicht.
+- **Auflast bei der Vertiefung** nur ausserhalb der Aussenwand, auf der
+  Seite ohne Platte; im Gebäude liegt kein Boden darüber. Der Schnitt
+  zeichnet die Erde nur dort.
+- **Datenfassung 8:** der Übergang streicht Endausbildung, Untergrund,
+  Expositionsklasse, Einzugsfläche und -breite und sagt es je Fundament.
+  Der Wertevergleich zeigt Änderungen nur an den Fundamenten und ihren
+  Grundbrüchen und Setzungen. Beim Beispiel «Aussenwand» fehlt jetzt die
+  Auflast über der Platte: Kippen 5.15 → 5.77, Grundbruch 1.13 → 1.19,
+  Setzung 1.10 → 1.14; die Querkraft der Platte 1.06 → 195, weil der
+  Schnitt fast am Rand der Sohle liegt: nur 3.5 mm innerhalb, die Zeile
+  gibt es also knapp.
+- **Beispiele:** Im Prüfprojekt «Jeder Nachweis» hat «Stütze in der
+  Bodenplatte» jetzt senkrechte Seiten: so liegt der Schnitt der Platte
+  innerhalb der Sohle, und das Durchstanzen der Platte rechnet (2.93). Neu
+  sind «Vertiefung mit schrägen Seiten», für die gedrückte Fläche im
+  Trapez, und «Wand mit Moment», ein Streifen, dessen Fuge klafft, mit
+  oberer Bewehrung (Biegung oben 108). Unter «Beispiel öffnen» neu
+  «Streifen mit klaffender Fuge». In der Formelsammlung fielen zwölf
+  Seiten weg, die nur die alten Nachweise hatten; neu ist «Aufgebogener
+  Schenkel».
+
+---
+
 ## 2026-12-20 · Weniger Code bei gleicher Funktion
 
 Der Benutzer fand, die Codebasis sei unnötig angewachsen, und wünschte so

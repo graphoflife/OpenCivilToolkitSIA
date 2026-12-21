@@ -14,6 +14,8 @@ SI-Basis; der Streifen je Meter.
 
 from __future__ import annotations
 
+from typing import Optional
+
 from opencivil.core.einheiten import M2, Groesse
 from opencivil.core.nachweis import (
     NICHT_FUEHRBAR, OHNE_EINWIRKUNG, UNBESCHRAENKT, VERFEHLT, Fallausgang, Vergleich,
@@ -113,7 +115,8 @@ class ObereBewehrung(Fundamentnachweis):
     γ_G,sup, gleichmässig über die Sohle verteilt (nach Vorgabe, nicht
     nachgeschlagen). Die Fuge zählt mit dem Gewicht unter γ_G,inf, wo sie
     am weitesten klafft. Ohne obere Bewehrung ist der Nachweis nicht
-    erfüllt.
+    erfüllt. Klafft sie nicht jenseits des Anschnitts, stellt sich die
+    Frage nicht: keine Zeile in der Zusammenfassung (Benutzer, 2026-12-21).
     """
 
     THEMA = T("Obere Bewehrung")
@@ -121,7 +124,7 @@ class ObereBewehrung(Fundamentnachweis):
     ART = "Mo"
     FELD = "oben"
 
-    def ein_teil(self, e, p, w, b, teil, vorweg) -> Fallausgang:
+    def ein_teil(self, e, p, w, b, teil, vorweg) -> Optional[Fallausgang]:
         g, bew, r = b.geometrie, b.bewehrung, teil.richtung
         fall = fall_des_teils(b, teil)
         if fall.N < 0.0:
@@ -136,15 +139,15 @@ class ObereBewehrung(Fundamentnachweis):
                 "Mit dem Gewicht unter γ_G,inf liegt die Resultierende nicht innerhalb der Sohle: "
                 "Wie weit die Fuge klafft, lässt sich so nicht bestimmen."))
         if not druck.klafft:
-            return Fallausgang(ausgang=UNBESCHRAENKT,
-                               begruendung=T("Die Fuge klafft nicht: Oben zieht nichts."))
+            p.text(T("Die Fuge klafft nicht: Oben zieht nichts."))
+            return None
         flaeche = schnitte.abgehoben(druck)
         s = g.anschnitt(r)
         seite, A, M_A = max(((seite, *schnitte.jenseits_flaeche(flaeche, r, s, seite))
                              for seite in (1, -1)), key=lambda t: t[2])
         if A <= 0.0:
-            return Fallausgang(ausgang=UNBESCHRAENKT,
-                               begruendung=T("Die Fuge klafft nur innerhalb des Anschnitts."))
+            p.text(T("Die Fuge klafft nur innerhalb des Anschnitts: Oben zieht nichts."))
+            return None
         streifen = g.streifen
         stelle_schreiben(p, w, r, s, seite, True)
         A_ab = w.wert("A_ab", "A_{ab}", Groesse.aus_si(A, M2), 3)

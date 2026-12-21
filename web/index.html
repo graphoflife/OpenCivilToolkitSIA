@@ -18,7 +18,7 @@
   <link rel="stylesheet" href="./css/40-bericht.css?v=2a03da925c78">
   <link rel="stylesheet" href="./css/60-zeichenfenster.css?v=46ced8ce8fcb">
   <link rel="stylesheet" href="./css/70-notizbuch.css?v=3522d0ea3707">
-  <link rel="stylesheet" href="./css/80-skizzen.css?v=aade8a76de6d">
+  <link rel="stylesheet" href="./css/80-skizzen.css?v=b31ecdae3110">
   <link rel="stylesheet" href="./css/90-python.css?v=bec24d055c16">
   <script type="importmap">
   {
@@ -85,8 +85,8 @@
       "./js/fallantwort.js": "./js/fallantwort.js?v=cab91f08ea3e",
       "./js/fassung.js": "./js/fassung.js?v=279beeab3c42",
       "./js/fenster.js": "./js/fenster.js?v=7827628c1a05",
-      "./js/fu_zeichnung.js": "./js/fu_zeichnung.js?v=ae03e83a394a",
-      "./js/fundament.js": "./js/fundament.js?v=5214408883c3",
+      "./js/fu_zeichnung.js": "./js/fu_zeichnung.js?v=ffdb5aa0d650",
+      "./js/fundament.js": "./js/fundament.js?v=5b1ee5ae6219",
       "./js/fw_bild.js": "./js/fw_bild.js?v=3e2c1fe97b45",
       "./js/fw_suche.js": "./js/fw_suche.js?v=08c6baa9beb7",
       "./js/fw_zeichnung.js": "./js/fw_zeichnung.js?v=2864dcef2958",
@@ -102,7 +102,7 @@
       "./js/lagen.js": "./js/lagen.js?v=d1de89b1b40b",
       "./js/lastfaelle.js": "./js/lastfaelle.js?v=75c545b8301a",
       "./js/markdown.js": "./js/markdown.js?v=95b8ac3d60df",
-      "./js/maske.js": "./js/maske.js?v=2b0d99471741",
+      "./js/maske.js": "./js/maske.js?v=942e2a9b8f2d",
       "./js/material.js": "./js/material.js?v=e119f06e4a3b",
       "./js/materialwahl.js": "./js/materialwahl.js?v=80e8537f169f",
       "./js/mathe.js": "./js/mathe.js?v=5e7843836a7c",
@@ -152,7 +152,7 @@
       "./js/sinnbilder_erdbeben.js": "./js/sinnbilder_erdbeben.js?v=ae84ad42d2e6",
       "./js/sinnbilder_erddruck.js": "./js/sinnbilder_erddruck.js?v=7c09f8637785",
       "./js/sinnbilder_fachwerkmodell.js": "./js/sinnbilder_fachwerkmodell.js?v=e5790ed04867",
-      "./js/sinnbilder_fundament.js": "./js/sinnbilder_fundament.js?v=5e6e70f89b93",
+      "./js/sinnbilder_fundament.js": "./js/sinnbilder_fundament.js?v=619dc9a3137d",
       "./js/sinnbilder_grundbruch.js": "./js/sinnbilder_grundbruch.js?v=caf36b09761c",
       "./js/sinnbilder_mauerwerk.js": "./js/sinnbilder_mauerwerk.js?v=7ad7af700972",
       "./js/sinnbilder_pfahl.js": "./js/sinnbilder_pfahl.js?v=16e0fb0c83d1",
@@ -166,11 +166,11 @@
       "./js/variablen.js": "./js/variablen.js?v=7af545f1ee32",
       "./js/zeichnen.js": "./js/zeichnen.js?v=d91a92918ea8",
       "./js/zustand.js": "./js/zustand.js?v=23246df4d139",
-      "./kern/notizbuch.json": "./kern/notizbuch.json?v=ac4f5eead187",
-      "./kern/quellen.json": "./kern/quellen.json?v=8811115c3fbe",
-      "./sprachen/en.json": "./sprachen/en.json?v=5012660e06d2",
-      "./sprachen/fr.json": "./sprachen/fr.json?v=8f33e54813d5",
-      "./sprachen/it.json": "./sprachen/it.json?v=d6050125349b"
+      "./kern/notizbuch.json": "./kern/notizbuch.json?v=18a4b37c57c8",
+      "./kern/quellen.json": "./kern/quellen.json?v=841661880773",
+      "./sprachen/en.json": "./sprachen/en.json?v=4d76246f3217",
+      "./sprachen/fr.json": "./sprachen/fr.json?v=99131d49c6e8",
+      "./sprachen/it.json": "./sprachen/it.json?v=5ee4f4ec6865"
     }
   }
   </script>
@@ -255,7 +255,7 @@
      in «Über» und die Einstellungen und zeigt nach einer Freigabe einmal,
      was neu ist. -->
 <!-- Fassung: geschrieben von «python3 -m opencivil.web.bruecke», nicht von Hand ändern -->
-<template id="fassung" data-fassung="1.4" data-datenfassung="7">
+<template id="fassung" data-fassung="1.4" data-datenfassung="8">
   <a href="https://github.com/graphoflife/OpenCivilToolkitSIA/releases" target="_blank" rel="noopener noreferrer">alle Fassungen</a>
   <ul lang="de">
     <li>Neue App «Erddruck»: der Druck des Bodens auf eine Wand – aktiv, erhöht aktiv, in Ruhe oder als Erdwiderstand –, mit mehreren Schichten, Grundwasser, Auflast, geneigter Wand und geneigtem Gelände. Die Zeichnung zeigt die Druckfigur und den Gleitkeil; heraus kommen die Bemessungswerte je Meter Wand.</li>

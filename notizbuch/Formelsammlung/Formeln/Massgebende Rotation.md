@@ -1,5 +1,5 @@
 ---
-erzeugt: fe390d37b2c7
+erzeugt: 78a4fd0691f4
 art: formel
 tags: [formel]
 normstelle: "SIA 262:2025, 4.3.6.4.1"
@@ -39,6 +39,7 @@ $$
 ## Themen
 
 - [[Durchstanzen]]
+- [[Durchstanzen der Bodenplatte]]
 
 <!-- Ab hier von Hand: bleibt beim Neuerzeugen erhalten -->
 

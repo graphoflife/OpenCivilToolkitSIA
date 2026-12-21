@@ -1,5 +1,5 @@
 ---
-erzeugt: 686465e6f902
+erzeugt: fa60240e455d
 art: modul
 tags: [modul]
 ---
@@ -161,6 +161,30 @@ Listen, die Einzel- und die Streifenfundamente
 sie sind dann leer; was es gab, bleibt, wie es ist. Die Eintraege, die
 ein Fundament bindet, stehen in keiner Datei: sie entstehen beim Rechnen.
 
+### fundamente_gewaehlt
+
+```python
+def fundamente_gewaehlt(roh: Any) -> Tuple[Any, List[str]]
+```
+
+Der Uebergang 7 → 8 (2026-12-21): am Fundament ist gewaehlt, was ein
+Nachweis war (Benutzer, 2026-12-21). Wie die Staebe enden, waehlt die
+Rechnung; Untergrund und Expositionsklasse fragten nach der Ueberdeckung,
+die nun eine Eingabe ist; durch die Bodenplatte geht die Pressung unter
+der Sohle statt der ueber eine Einzugsflaeche oder -breite. Diese
+Felder fallen weg. Dazu eine Bedeutung: in einer Bodenplatte liegt im
+Gebaeude kein Boden ueber dem Fundament – am Streifen mit der Platte
+auf einer Seite zaehlt die Auflast nur noch ausserhalb der Wand, sonst
+nicht mehr. Je Gruppe ein Satz mit den Namen.
+
+### _fundament_gewaehlt
+
+```python
+def _fundament_gewaehlt(liste: str, eintrag: Mapping[str, Any], weg: List[str], platte: List[str], ohne_auflast: List[str], aussen: List[str]) -> Dict[str, Any]
+```
+
+Ein Fundament der Liste `liste` ohne die Felder, die wegfallen – und in welche Saetze es gehoert.
+
 ### angegebene_datenfassung
 
 ```python
@@ -196,6 +220,9 @@ einer Datei, die so nie geschrieben wurde, sagt es ein
 ## Konstanten
 
 - `Verbleib = Tuple[Tuple[str, Optional[str]], ...]` – Wohin ein Wert geht: je ein Muster fuer seinen Pfad und was an dessen Stelle tritt, `None`, wo er nicht bleibt ([[opencivil.projekt.datenfassung#Uebergang|Uebergang.verbleib]]).
+- `_FUNDAMENT_WEG = ('endausbildung', 'untergrund', 'expositionsklasse', 'A_E', 'b_E')` – Was ein Fundament seit dem 2026-12-21 nicht mehr speichert.
+- `_FUNDAMENTE = {'einzelfundamente': T('Einzelfundament'), 'streifenfundamente': T('S…` – Die Woerter der Fundamente im Satz: «Einzelfundament 'F1'».
+- `FUNDAMENT_VERBLEIB = (('\\.(einzel|streifen)fundamente\\[\\d+\\]\\.(' + '|'.join(_FUNDAMEN…` – Wohin die Felder gehen, die ein Fundament seit Datenfassung 8 nicht mehr hat: nirgends.
 - `UEBERGAENGE = (Uebergang(ohne_nummer), Uebergang(lager_die_sich_bewegen), Uebergang…` – Die Uebergaenge, der erste von Datenfassung 0 nach 1.
 - `DATENFASSUNG = len(UEBERGAENGE)` – Die Datenfassung von heute – so viele Uebergaenge gibt es.
 - `_UNERWARTET = (ArithmeticError, AttributeError, LookupError, TypeError, ValueError)` – Was ein Uebergang an einer Datei wirft, die so nie geschrieben wurde – von Hand veraendert etwa, mit einer Liste, wo ein Text steht.

@@ -1,5 +1,5 @@
 ---
-erzeugt: 1ad612f8f5d2
+erzeugt: 98eef6644345
 art: formel
 tags: [formel]
 normstelle: "SIA 262:2025, 4.3.6.3.2, (59)"
@@ -17,7 +17,7 @@ $$
 
 | Zeichen | Bedeutung | Einheit | Woher |
 | --- | --- | --- | --- |
-| $\psi$ | – | – | [[Massgebende Plattenrotation – die grössere]], [[Massgebende Rotation]], [[Rotation der Platte]] |
+| $\psi$ | – | – | [[Massgebende Plattenrotation – die grössere]], [[Massgebende Rotation]] |
 | $d$ | – | mm | [[Mittlere statische Höhe der beiden Lagen der Zugbewehrung]] |
 | $k_g$ | – | – | [[Beiwert der Gesteinskörnung]] |
 

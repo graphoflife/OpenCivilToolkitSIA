@@ -1,5 +1,5 @@
 ---
-erzeugt: 97f7585f0e75
+erzeugt: c370a73c9055
 art: formel
 tags: [formel]
 ---
@@ -116,16 +116,11 @@ $$
 - [[Mauerwerk]]
 - [[Kippen]]
 - [[Resultierende im Kern]]
-- [[Steifigkeit]]
 - [[Biegung]]
 - [[Obere Bewehrung]]
 - [[Örtliche Pressung]]
 - [[Druckzonenhöhe]]
 - [[Mindestbewehrung gegen Risse]]
-- [[Stababstand]]
-- [[Querbewehrung]]
-- [[Überdeckung]]
-- [[Verankerung]]
 - [[Durchstanzen der Bodenplatte]]
 - [[Querkraft der Bodenplatte]]
 - [[Böschung]]

@@ -1,5 +1,5 @@
 ---
-erzeugt: 28228e9e6d8e
+erzeugt: 0e1ebb2aa1d2
 art: modul
 tags: [modul]
 ---
@@ -77,11 +77,11 @@ def ein_teil(self, e, p, w, b, teil, k_g) -> Fallausgang
 ### _psi_schreiben
 
 ```python
-def _psi_schreiben(p: Protokoll, w: Zwischenwerte, e: Eingaben, b: Fundamentbefund) -> Tuple[Wert, Wert]
+def _psi_schreiben(p: Protokoll, w: Zwischenwerte, e: Eingaben, b: Fundamentbefund, d: Wert) -> Wert
 ```
 
-ψ je Richtung nach (60), r_s bis zum Rand, m_sd/m_Rd = 1; die grössere
-gilt. Zurück kommen ψ und d_v an der Stütze.
+ψ je Richtung nach (60), r_s von der Achse bis zum Rand der Sohle,
+m_sd/m_Rd = 1, mit der statischen Höhe `d`; die grössere gilt.
 
 ### _k_e_schreiben
 
@@ -99,10 +99,12 @@ class DurchstanzenPlatte(Fundamentnachweis)
 
 In einer Bodenplatte: der Schnitt in der Platte 0.5·d_v vor der
 einspringenden Ecke, innerhalb des Umrisses der Vertiefung (SIA 262:2025,
-Figur 24c). Die Last verteilt sich
-gleichmässig über die Einzugsfläche; durch den Schnitt geht, was
-ausserhalb liegt. ψ mit r_s = 0.22·√A_E und m_sd/m_Rd = 1 (nach Vorgabe,
-nicht nachgeschlagen).
+Figur 24c). Die ganze Last steht auf der Sohle der Vertiefung; durch den
+Schnitt geht, was die Pressung unter der Sohle ausserhalb von ihm trägt
+(Benutzer, 2026-12-21; bis dahin die Pressung über eine eingegebene
+Einzugsfläche). Umschliesst er die ganze Sohle, geht nichts durch ihn,
+und es gibt keinen Nachweis. ψ wie innen, mit r_s bis zum Rand der Sohle
+und d der Platte (nach Vorgabe, nicht nachgeschlagen).
 
 - `THEMA = T('Durchstanzen der Bodenplatte')`
 - `ART = 'DSP'`
@@ -117,7 +119,7 @@ def vorweg(self, e, p, b) -> Wert
 #### DurchstanzenPlatte.ein_teil
 
 ```python
-def ein_teil(self, e, p, w, b, teil, k_g) -> Fallausgang
+def ein_teil(self, e, p, w, b, teil, k_g) -> Optional[Fallausgang]
 ```
 
 
@@ -133,6 +135,7 @@ def ein_teil(self, e, p, w, b, teil, k_g) -> Fallausgang
 ## Braucht
 
 - [[opencivil.core.berechnung]]
+- [[opencivil.core.ebene]]
 - [[opencivil.core.einheiten]]
 - [[opencivil.core.nachweis]]
 - [[opencivil.core.protokoll]]
@@ -140,7 +143,6 @@ def ein_teil(self, e, p, w, b, teil, k_g) -> Fallausgang
 - [[opencivil.core.wert]]
 - [[opencivil.durchstanzen.nachweis]]
 - [[opencivil.durchstanzen.pruefung]]
-- [[opencivil.durchstanzen.rotation]]
 - [[opencivil.durchstanzen.schnitt]]
 - [[opencivil.durchstanzen.stelle]]
 - [[opencivil.fundament.bauteil]]
@@ -157,7 +159,6 @@ def ein_teil(self, e, p, w, b, teil, k_g) -> Fallausgang
 ## Formeln aus diesem Modul
 
 - [[Abstand bis zum Rand]] · `_psi_schreiben`
-- [[Abstand zum Momentennullpunkt]] · `DurchstanzenPlatte.ein_teil`
 - [[Ausmitte der Stützenlast]] · `_k_e_schreiben`
 - [[Beiwert k_e]] · `_k_e_schreiben`
 - [[Beiwert k_r]] · `Durchstanzen._schreiben`
@@ -167,7 +168,5 @@ def ein_teil(self, e, p, w, b, teil, k_g) -> Fallausgang
 - [[Durchstanzwiderstand der Platte]] · `DurchstanzenPlatte.ein_teil`
 - [[Massgebende Querkraft beim Durchstanzen]] · `Durchstanzen._schreiben`
 - [[Massgebende Rotation]] · `_psi_schreiben`
-- [[Pressung über die Einzugsfläche]] · `DurchstanzenPlatte.ein_teil`
 - [[Querkraft durch den Schnitt in der Platte]] · `DurchstanzenPlatte.ein_teil`
-- [[Rotation der Platte]] · `DurchstanzenPlatte.ein_teil`
 - [[Rotation des Fundaments]] · `_psi_schreiben`

@@ -1740,7 +1740,6 @@ SAETZE: Dict[str, str] = {
     "Aussenwand": "[Wand:Sg] extérieure",
     "Breite der Stütze c_x": "Largeur [Stütze:du] c_x",
     "Breite der Stütze c_y": "Largeur [Stütze:du] c_y",
-    "Breiter Streifen mit Haken": "Large [Fundament:sg] filante avec crochets",
     (
         "Das Fundament ist nicht starr, K < 0.1 (Kap. 11.3): die Setzung rechnet schlaff, unter "
         "der Mitte."):
@@ -1794,26 +1793,8 @@ SAETZE: Dict[str, str] = {
             "radier seulement à l’intérieur, [Fundamentsohle:le] à 1.0 m de profondeur dans du "
             "limon argilo-sableux raide, avec [Moment:sg] et [Querkraft:sg] provenant [Wand:du]. "
             "Satisfait."),
-    (
-        "Ein Streifen 3.0 m breit und nur 0.35 m dick unter einer Wand von 250 mm, auf steifem "
-        "Lehm. So weit hinaus bleibt den Stäben gerade Länge, und sie enden mit Haken. Erfüllt."):
-        (
-            "[Fundament:Un] filante de 3.0 m de large et de seulement 0.35 m d’épaisseur sous "
-            "[Wand:un] de 250 mm, sur du limon argilo-sableux raide. Aussi loin vers l’extérieur, "
-            "[Stab:les] gardent une longueur droite, et elles se terminent par des crochets. "
-            "Satisfait."),
-    (
-        "Eine runde Stütze ⌀400 in einer Bodenplatte von 0.3 m, darunter eine Vertiefung 2.2 × 2.2"
-        " m, 0.7 m dick, mit schrägen Seiten. Durch die Platte geht, was die Pressung ausserhalb "
-        "der Vertiefung trägt. Erfüllt."):
-        (
-            "[Stütze:Un] ronde ⌀400 dans un radier de 0.3 m, en dessous une surépaisseur de 2.2 × "
-            "2.2 m, épaisse de 0.7 m, aux côtés inclinés. La part que porte la pression hors de la"
-            " surépaisseur traverse le radier. Satisfait."),
     "Einzelfundament mit Moment": "[Fundament:Sg] isolée avec [Moment:sg]",
     "Einzelfundamente": "[Fundament:Pl] isolées",
-    "Einzugsbreite b_E": "Largeur d’influence b_E",
-    "Einzugsfläche A_E": "Surface d’influence A_E",
     (
         "Gehört zum Einzelfundament «{name}»: entsteht bei jeder Rechnung neu aus ihm und lässt "
         "sich nur dort ändern."):
@@ -1882,4 +1863,61 @@ SAETZE: Dict[str, str] = {
     "Überdeckung oben c_o": "[Betonüberdeckung:Sg] supérieur c_o",
     "Überdeckung seitlich c_R": "[Betonüberdeckung:Sg] latéral c_R",
     "Überdeckung unten c_u": "[Betonüberdeckung:Sg] inférieur c_u",
+    (
+        "{namen}: Die Auflast h_A liegt jetzt nur ausserhalb der Aussenwand, auf der Seite ohne "
+        "Platte."):
+        (
+            "{namen} : [Auflast:le] h_A se trouve désormais seulement à l’extérieur de [Wand:le] "
+            "extérieure, du côté sans radier."),
+    (
+        "{namen}: Durch den Schnitt der Bodenplatte geht jetzt, was die Pressung unter der Sohle "
+        "ausserhalb von ihm trägt; Einzugsfläche und Einzugsbreite gibt es nicht mehr."):
+        (
+            "{namen} : à travers [Schnitt:le] du radier passe désormais ce que porte la pression "
+            "sous [Fundamentsohle:le] à l’extérieur de celle-ci ; la surface et la largeur "
+            "d’influence n’existent plus."),
+    (
+        "{namen}: In der Bodenplatte liegt über dem Fundament kein Boden: Die Auflast h_A zählt "
+        "nicht mehr."):
+        (
+            "{namen} : dans le radier, il n’y a pas de [Boden:sg] au-dessus de [Fundament:le] : "
+            "[Auflast:le] h_A ne compte plus."),
+    (
+        "{namen}: Wie die Stäbe am Rand enden, wählt jetzt die Rechnung, so dass sie f_yd "
+        "verankern. Untergrund und Expositionsklasse sind keine Wahl mehr: Die Überdeckung bleibt,"
+        " wie sie steht, und die Hilfe an ihrem Feld sagt, welche die Norm verlangt."):
+        (
+            "{namen} : la façon dont [Stab:les] se terminent [Rand:au] est désormais choisie par "
+            "[Berechnung:le], de sorte qu’elles ancrent f_yd. Le support et [Expositionsklasse:le]"
+            " ne sont plus un choix : [Betonüberdeckung:le] reste tel quel, et l’aide à côté de "
+            "son champ indique celui qu’exige [Norm:le]."),
+    "Breiter Streifen mit geraden Stäben": "Large [Fundament:sg] filante avec [Stab:pl] droites",
+    (
+        "Ein Streifen 2.0 m breit unter einer Wand von 300 mm mit Moment, oben und unten bewehrt, "
+        "auf siltigem Kies. Die Fuge klafft am Rand der Sohle, und die obere Bewehrung trägt das "
+        "Gewicht über dem abgehobenen Teil. Erfüllt."):
+        (
+            "[Fundament:Un] filante de 2.0 m de large sous [Wand:un] de 300 mm avec [Moment:sg], "
+            "armée en haut et en bas, sur du gravier limoneux. Le joint de la base s’ouvre "
+            "[Rand:au] [Fundamentsohle:du], et [Bewehrung:le] supérieure porte le poids au-dessus "
+            "de la partie soulevée. Satisfait."),
+    (
+        "Ein Streifen 3.0 m breit und nur 0.35 m dick unter einer Wand von 250 mm, auf steifem "
+        "Lehm. So weit hinaus bleibt den Stäben genug gerade Länge: Sie enden gerade. Erfüllt."):
+        (
+            "[Fundament:Un] filante de 3.0 m de large et de seulement 0.35 m d’épaisseur sous "
+            "[Wand:un] de 250 mm, sur du limon argilo-sableux raide. Aussi loin vers l’extérieur, "
+            "[Stab:les] gardent assez de longueur droite : elles se terminent droites. Satisfait."),
+    (
+        "Eine runde Stütze ⌀400 in einer Bodenplatte von 0.3 m, darunter eine Vertiefung 2.2 × 2.2"
+        " m, 0.7 m dick, mit senkrechten Seiten. Durch die Platte geht nur, was die Pressung unter"
+        " der Sohle ausserhalb des Schnitts in der Platte trägt. Erfüllt."):
+        (
+            "[Stütze:Un] ronde ⌀400 dans un radier de 0.3 m, en dessous une surépaisseur de 2.2 × "
+            "2.2 m, épaisse de 0.7 m, aux côtés verticaux. Seule la part que porte la pression "
+            "sous [Fundamentsohle:le] hors de [Nachweisschnitt:le] dans le radier traverse le "
+            "radier. Satisfait."),
+    "Streifen mit klaffender Fuge": "[Fundament:Sg] filante dont le joint de la base s’ouvre",
+    "Vertiefung mit schrägen Seiten": "Surépaisseur aux côtés inclinés",
+    "Wand mit Moment": "[Wand:Sg] avec [Moment:sg]",
 }

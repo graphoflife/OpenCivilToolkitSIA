@@ -1,5 +1,5 @@
 ---
-erzeugt: 1396170bb67c
+erzeugt: cbb3ff125f0e
 art: verzeichnis
 tags: [verzeichnis]
 ---
@@ -58,7 +58,7 @@ Jede Formel des Werkzeugs steht auf einer eigenen Seite: die Formel, ihre Normst
 
 **Grundbruch**
 
-- [[Fundament]] · 23
+- [[Fundament]] · 35
 - [[Grundbruch]] · 32
 - [[Gleiten]] · 4
 - [[Kippen]] · 5
@@ -71,7 +71,6 @@ Jede Formel des Werkzeugs steht auf einer eigenen Seite: die Formel, ihre Normst
 
 - [[Pfahl]] · 1
 - [[Druckzonenhöhe]] · 4
-- [[Überdeckung]] · 1
 
 **Pfähle**
 
@@ -113,19 +112,15 @@ Jede Formel des Werkzeugs steht auf einer eigenen Seite: die Formel, ihre Normst
 **Einzelfundamente**
 
 - [[Resultierende im Kern]] · 5
-- [[Steifigkeit]] · 2
 - [[Biegung]] · 10
 - [[Obere Bewehrung]] · 11
 - [[Örtliche Pressung]] · 5
 - [[Mindestbewehrung gegen Risse]] · 8
-- [[Stababstand]] · 2
-- [[Querbewehrung]] · 3
-- [[Verankerung]] · 11
 - [[Durchstanzen der Bodenplatte]] · 12
 
 **Streifenfundamente**
 
-- [[Querkraft der Bodenplatte]] · 8
+- [[Querkraft der Bodenplatte]] · 6
 
 **Böschungen**
 
@@ -151,6 +146,7 @@ Jede Formel des Werkzeugs steht auf einer eigenen Seite: die Formel, ihre Normst
 - [[Äquivalenter E-Modul über der Normalkraft]]
 - [[Arbeitsgleiche Knotenkräfte]]
 - [[Arbeitsgleiche Knotenkräfte, genau]]
+- [[Aufgebogener Schenkel]] · $l_s$
 - [[Auflast am Keil nach Coulomb]]
 - [[Aufnehmbare Risskraft]] · $N_{s,adm,2,x}$
 - [[Aufnehmbares Moment der Bewehrung]] · $M_{s,adm,2,x}$
@@ -372,7 +368,7 @@ Jede Formel des Werkzeugs steht auf einer eigenen Seite: die Formel, ihre Normst
 - [[Geländebruch, Grenzzustand Typ 3]]
 - [[Geländeneigungsfaktor g_c]] · $g_c$
 - [[Geländeneigungsfaktor g_q]] · $g_q$
-- [[Gerade Länge der Verankerung]] · $l_{g}$
+- [[Gerade Länge der Verankerung]] · $l_g$
 - [[Gesamtsetzung]] · $s$
 - [[Gewicht an der Sohle]] · $G$
 - [[Gewicht der Auflast]] · $G_A$
@@ -484,7 +480,6 @@ Jede Formel des Werkzeugs steht auf einer eigenen Seite: die Formel, ihre Normst
 - [[Minderung durch grosse Querkraft]] · $\rho_{z}$
 - [[Mindestbreite eines Pfeilers aus Mauerwerk im Brand]] · $b_{min}$
 - [[Mindestdicke einer tragenden Wand aus Mauerwerk]] · $t_{min}$
-- [[Mindestens quer]] · $a_{s,min}$
 - [[Mittelwert der Zylinderdruckfestigkeit]] · $f_{cm}$
 - [[Mittelwert des Elastizitätsmoduls]] · $E_{cm}$
 - [[Mittelwert des Schubmoduls]] · $G_{cm}$
@@ -526,8 +521,6 @@ Jede Formel des Werkzeugs steht auf einer eigenen Seite: die Formel, ihre Normst
 - [[Plattenrotation]] · $\psi_x$
 - [[Platz für die Durchstanzbewehrung]] · $h_{frei}$
 - [[Pressung eines Flächenlagers]]
-- [[Pressung über die Einzugsbreite]] · $q$
-- [[Pressung über die Einzugsfläche]] · $q$
 - [[Pressung unter der Stütze]] · $\sigma_c$
 - [[Probe – Moment um y]] · $M_{y,Rd}$
 - [[Probe – Moment um z]] · $M_{z,Rd}$
@@ -540,7 +533,6 @@ Jede Formel des Werkzeugs steht auf einer eigenen Seite: die Formel, ihre Normst
 - [[Querkraft der Wände neben geneigten Spanngliedern]] · $V_{z,w}$
 - [[Querkraft durch den Schnitt in der Platte]] · $V_{d,red}$
 - [[Querkraft für die Durchstanzbewehrung]] · $V_{d,s}$
-- [[Querkraft in der Platte]] · $V_{Ed}$
 - [[Querkraft über die Federn der Wände]]
 - [[Querkraftbewehrungsgehalt einer Platte]] · $\rho_w$
 - [[Querkräfte aus den Momenten der Platte]]
@@ -577,7 +569,7 @@ Jede Formel des Werkzeugs steht auf einer eigenen Seite: die Formel, ihre Normst
 - [[Reichweite des Gleitkörpers]] · $L_{Gl}$
 - [[Relative Schlankheit beim Kippen von Holz]] · $\lambda_{rel,m}$
 - [[Relative Schlankheit beim Knicken von Holz]] · $\lambda_{rel,y}$
-- [[Relative Steifigkeit]] · $K$
+- [[Relative Steifigkeit]] · $K_x$
 - [[Resultierende des Erddrucks und ihr Angriffspunkt]]
 - [[Rippenbreite einer Blechverbunddecke]] · $b_0$
 - [[Rissaktive Dicke]] · $h_{eff}$
@@ -591,7 +583,6 @@ Jede Formel des Werkzeugs steht auf einer eigenen Seite: die Formel, ihre Normst
 - [[Rissmoment des ungerissenen Querschnitts]] · $M_{Riss}$
 - [[Rissmoment des ungerissenen, vorgespannten Querschnitts]] · $M_{Riss}$
 - [[Rissnormalkraft beim Moment]] · $N_{Riss}(M)$
-- [[Rotation der Platte]] · $\psi$
 - [[Rotation des Fundaments]] · $\psi_x$
 - [[Ruhedruck über die Tiefe]]
 - [[Ruhedruckbeiwert]]
@@ -702,7 +693,6 @@ Jede Formel des Werkzeugs steht auf einer eigenen Seite: die Formel, ihre Normst
 - [[Umfang des Pfahls]] · $U$
 - [[Ungewollte Ausmitte]] · $e_{0d}$
 - [[Ungewollte Ausmitte – allgemein]]
-- [[Verankerungslänge mit Endhaken]] · $l_{bd,red}$
 - [[Verankerungslänge nach Näherungsstufe 2]] · $l_{bd}$
 - [[Verdübelungsgrad]] · $\eta$
 - [[Vergrösserungsfaktor der Durchbiegung]] · $\omega_w$
@@ -715,7 +705,6 @@ Jede Formel des Werkzeugs steht auf einer eigenen Seite: die Formel, ihre Normst
 - [[Volumen der Auflast]] · $V_A$
 - [[Vordehnung eines Spannglieds]] · $\varepsilon_{p,1}$
 - [[Vorgegebene Verschiebungen der Lager]]
-- [[Vorhandene Länge]] · $l_{b,vorh}$
 - [[Was die Dübel tragen]] · $F_D$
 - [[Was die Zellen tragen]] · $T_{Zellen}$
 - [[Wertigkeit im gerissenen Zustand]] · $n$
@@ -769,7 +758,7 @@ Jede Formel des Werkzeugs steht auf einer eigenen Seite: die Formel, ihre Normst
 
 ## Normstelle fehlt noch
 
-194 von 633 Formeln haben im Code keine Normstelle – meist Geometrie oder Mechanik ohne Normbezug, oder eine Festlegung nach Vorgabe. Wo eine Norm oder das Buch die Formel regelt, wird die Stelle dort nachgeschlagen und im Code eingetragen, an der genannten Stelle – von dort kommt sie in Bericht und Notizbuch.
+191 von 627 Formeln haben im Code keine Normstelle – meist Geometrie oder Mechanik ohne Normbezug, oder eine Festlegung nach Vorgabe. Wo eine Norm oder das Buch die Formel regelt, wird die Stelle dort nachgeschlagen und im Code eingetragen, an der genannten Stelle – von dort kommt sie in Bericht und Notizbuch.
 
 - [[Abstand bis zum Rand]] · [[opencivil.fundament.durchstanzen#_psi_schreiben|_psi_schreiben]]
 - [[Achsen eines Stabs im Raum]] · [[opencivil.stabwerk.art#Ansatz.schreiben|Ansatz.schreiben]]
@@ -778,6 +767,7 @@ Jede Formel des Werkzeugs steht auf einer eigenen Seite: die Formel, ihre Normst
 - [[Äquivalenter E-Modul über der Normalkraft]] · [[opencivil.spannungsanalyse.herleitung#_herleitung_modul|_herleitung_modul]]
 - [[Arbeitsgleiche Knotenkräfte]] · [[opencivil.stabwerk.herleitung|_ansaetze]]
 - [[Arbeitsgleiche Knotenkräfte, genau]] · [[opencivil.analytisch.herleitung|_ansaetze]]
+- [[Aufgebogener Schenkel]] · [[opencivil.fundament.ausbildung#_stabende|_stabende]]
 - [[Ausgriff der geneigten Seite]] · [[opencivil.fundament.herleitung#_u_schreiben|_u_schreiben]]
 - [[Ausmitte am Kopf – sie bleibt, wenn die Lasten wachsen]] · [[opencivil.mauerwerk.nachweise#_kopf|_kopf]]
 - [[Ausmitte an der Sohle]] · [[opencivil.fundament.herleitung|_fall_schreiben]], [[opencivil.geotechnik.ausmitte#ausmitte_schreiben|ausmitte_schreiben]]
@@ -846,7 +836,7 @@ Jede Formel des Werkzeugs steht auf einer eigenen Seite: die Formel, ihre Normst
 - [[Flächenträgheitsmoment eines U-Profils mit geneigten Flanschen um z]] · [[opencivil.stahlprofile.formen]]
 - [[Flächenträgheitsmoment eines U-Profils mit parallelen Flanschen um y]] · [[opencivil.stahlprofile.formen]]
 - [[Flächenträgheitsmoment eines U-Profils mit parallelen Flanschen um z]] · [[opencivil.stahlprofile.formen]]
-- [[Gerade Länge der Verankerung]] · [[opencivil.fundament.konstruktiv#Verankerung.ein_teil|Verankerung.ein_teil]]
+- [[Gerade Länge der Verankerung]] · [[opencivil.fundament.ausbildung#_stabende|_stabende]]
 - [[Gewicht an der Sohle]] · [[opencivil.fundament.herleitung#gewicht_schreiben|gewicht_schreiben]]
 - [[Gewicht der Auflast]] · [[opencivil.fundament.herleitung#gewicht_schreiben|gewicht_schreiben]]
 - [[Gewicht des Fundaments]] · [[opencivil.fundament.herleitung#gewicht_schreiben|gewicht_schreiben]]
@@ -871,7 +861,7 @@ Jede Formel des Werkzeugs steht auf einer eigenen Seite: die Formel, ihre Normst
 - [[Kürzere Seite eines Rechtecks]] · [[opencivil.stabwerk.querschnitte#_seiten|_seiten]]
 - [[Kürzester Abstand zur Resistenzlinie]] · [[opencivil.nachweis.biegung_normalkraft#BiegungNormalkraft._protokoll_naechster|BiegungNormalkraft._protokoll_naechster]]
 - [[Längere Seite eines Rechtecks]] · [[opencivil.stabwerk.querschnitte#_seiten|_seiten]]
-- [[Lichter Abstand]] · [[opencivil.fundament.konstruktiv#Verankerung.ein_teil|Verankerung.ein_teil]]
+- [[Lichter Abstand]] · [[opencivil.fundament.ausbildung#_stabende|_stabende]]
 - [[Lichter Abstand einer Lage]] · [[opencivil.nachweis.konstruktive_regeln#KonstruktiveRegeln._abstand|KonstruktiveRegeln._abstand]]
 - [[Mittelwert des Schubmoduls]] · [[opencivil.material.beton]]
 - [[Mittlere Pressung]] · [[opencivil.fundament.herleitung|_fall_schreiben]]
@@ -887,14 +877,11 @@ Jede Formel des Werkzeugs steht auf einer eigenen Seite: die Formel, ihre Normst
 - [[Nulllinie auf halber Höhe]] · [[opencivil.nachweis.handrechnung#Handrechnung._halbe_hoehe|Handrechnung._halbe_hoehe]]
 - [[Nulllinie des gerissenen Querschnitts]] · [[opencivil.nachweis.mindestbewehrung#ZwaengungBiegung.protokoll_lage|ZwaengungBiegung.protokoll_lage]]
 - [[Platz für die Durchstanzbewehrung]] · [[opencivil.durchstanzen.mit_bewehrung#_werte|_werte]]
-- [[Pressung über die Einzugsbreite]] · [[opencivil.fundament.querkraft#QuerkraftPlatte.ein_teil|QuerkraftPlatte.ein_teil]]
-- [[Pressung über die Einzugsfläche]] · [[opencivil.fundament.durchstanzen#DurchstanzenPlatte.ein_teil|DurchstanzenPlatte.ein_teil]]
 - [[Pressung unter der Stütze]] · [[opencivil.fundament.konstruktiv#OertlichePressung.ein_teil|OertlichePressung.ein_teil]]
 - [[Probe – Moment um y]] · [[opencivil.nachweis.qa_blechverbund#KennzahlenBlechQA|KennzahlenBlechQA._biegung]], [[opencivil.nachweis.qa_stahl#probe|probe]], [[opencivil.nachweis.qa_verbund_kennzahlen#KennzahlenVerbundQA|KennzahlenVerbundQA._biegung]], [[opencivil.nachweis.schiefe_biegung#SchiefeBiegung|SchiefeBiegung._protokoll_bruchzustand]]
 - [[Probe – Moment um z]] · [[opencivil.nachweis.qa_stahl#probe|probe]], [[opencivil.nachweis.qa_verbund_kennzahlen#KennzahlenVerbundQA|KennzahlenVerbundQA._biegung]], [[opencivil.nachweis.schiefe_biegung#SchiefeBiegung|SchiefeBiegung._protokoll_bruchzustand]]
 - [[Probe – Normalkraft]] · [[opencivil.nachweis.qa_stahl#krafttabelle|krafttabelle]], [[opencivil.nachweis.schiefe_biegung#SchiefeBiegung|SchiefeBiegung._protokoll_bruchzustand]]
 - [[Querkraft durch den Schnitt in der Platte]] · [[opencivil.fundament.durchstanzen#DurchstanzenPlatte.ein_teil|DurchstanzenPlatte.ein_teil]]
-- [[Querkraft in der Platte]] · [[opencivil.fundament.querkraft#QuerkraftPlatte.ein_teil|QuerkraftPlatte.ein_teil]]
 - [[Querkraft über die Federn der Wände]] · [[opencivil.nachweis.schubwandnachweis#Schubwandnachweis|Schubwandnachweis._protokoll_ansatz]]
 - [[Querkraftbewehrungsgehalt einer Platte]] · [[opencivil.nachweis.konstruktive_regeln#KonstruktiveRegeln._buegelgehalt|KonstruktiveRegeln._buegelgehalt]]
 - [[Querkräfte aus den Momenten der Platte]] · [[opencivil.decke.fem.herleitung#_ansaetze|_ansaetze]]
@@ -946,7 +933,7 @@ Jede Formel des Werkzeugs steht auf einer eigenen Seite: die Formel, ihre Normst
 - [[Torsionswiderstandsmoment des Rechtecks]] · [[opencivil.nachweis.qa_holz_werte#HolzwerteQA|HolzwerteQA._torsion]]
 - [[Träger in der Platte]] · [[opencivil.decke.fem.herleitung#_ansaetze|_ansaetze]]
 - [[Trägheitsmomente eines Polygons, bezogen auf den Schwerpunkt]] · [[opencivil.querschnitt.analyse#Querschnittsanalyse.aufbau_protokollieren|Querschnittsanalyse.aufbau_protokollieren]]
-- [[Überdeckung unter der Lage]] · [[opencivil.fundament.konstruktiv#Verankerung.ein_teil|Verankerung.ein_teil]]
+- [[Überdeckung unter der Lage]] · [[opencivil.fundament.ausbildung#_stabende|_stabende]]
 - [[Umfang des Pfahls]] · [[opencivil.pfahl.aussen#AeussererWiderstand._mantel|AeussererWiderstand._mantel]]
 - [[Verhältnisse ohne Einheiten]] · [[opencivil.analytisch.herleitung|_annahmen]]
 - [[Versatz – Moment der Querkraftanteile um den Schwerpunkt]] · [[opencivil.nachweis.schubwandnachweis#Schubwandnachweis|Schubwandnachweis._ein_fall]]
@@ -954,7 +941,6 @@ Jede Formel des Werkzeugs steht auf einer eigenen Seite: die Formel, ihre Normst
 - [[Volumen]] · [[opencivil.fundament.herleitung#volumen_schreiben|volumen_schreiben]]
 - [[Volumen der Auflast]] · [[opencivil.fundament.herleitung#gewicht_schreiben|gewicht_schreiben]]
 - [[Vorgegebene Verschiebungen der Lager]] · [[opencivil.stabwerk.herleitung#vorgegeben_ansatz|vorgegeben_ansatz]]
-- [[Vorhandene Länge]] · [[opencivil.fundament.konstruktiv#Verankerung.ein_teil|Verankerung.ein_teil]]
 - [[Was die Zellen tragen]] · [[opencivil.nachweis.schubwandnachweis#Schubwandnachweis|Schubwandnachweis._ein_fall]]
 - [[Widerstand bei festgehaltenem M_Ed]] · [[opencivil.nachweis.resistenzlinie#Handlinie.protokoll_treffer|Handlinie.protokoll_treffer]]
 - [[Widerstand bei festgehaltenem N_Ed]] · [[opencivil.nachweis.resistenzlinie#Handlinie.protokoll_treffer|Handlinie.protokoll_treffer]]

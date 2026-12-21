@@ -1,5 +1,5 @@
 ---
-erzeugt: 3a457f63390d
+erzeugt: d2f583f79397
 art: thema
 tags: [thema]
 ---
@@ -10,10 +10,10 @@ tags: [thema]
 
 1. [[Beiwert der Gesteinskörnung]]
 2. [[Statische Höhe der Bodenplatte]]
-3. [[Pressung über die Einzugsfläche]]
-4. [[Querkraft durch den Schnitt in der Platte]]
-5. [[Abstand zum Momentennullpunkt]]
-6. [[Rotation der Platte]]
+3. [[Querkraft durch den Schnitt in der Platte]]
+4. [[Abstand bis zum Rand]]
+5. [[Rotation des Fundaments]]
+6. [[Massgebende Rotation]]
 7. [[Beiwert k_r]]
 8. [[Ausmitte der Stützenlast]]
 9. [[Durchmesser des flächengleichen Kreises]]
@@ -31,14 +31,18 @@ Vertiefung durch die dünnere Platte. Der Nachweisschnitt liegt
 $0.5 \cdot d_v$ der Platte innerhalb der einspringenden Ecke an ihrer
 Unterseite (SIA 262:2025, 4.3.6.2.7, Figur 24c). An Seiten über
 $3 \cdot d_v$ zählen von jeder Ecke nur $1.5 \cdot d_v$: im Beispiel sind
-die Seiten 2.42 m lang, und $u$ ist 2.856 m. Bleibt neben der Stütze kein
+die Seiten 1.96 m lang, und $u$ ist 2.856 m. Bleibt neben der Stütze kein
 Platz für den Schnitt, ist der Nachweis nicht zu führen.
 
-Die Last der Stütze verteilt sich gleichmässig über die Einzugsfläche
-([[Pressung über die Einzugsfläche]]); durch den Schnitt geht, was
-ausserhalb liegt ([[Querkraft durch den Schnitt in der Platte]]). Der
-Widerstand folgt dem Durchstanzen ohne Durchstanzbewehrung
-(SIA 262:2025, 4.3.6.3.1, (58)): die [[Rotation der Platte]] gibt $k_r$,
-die Momente der Stütze geben $k_e$. $r_s$ aus der Einzugsfläche und
-$m_{sd}/m_{Rd} = 1$ sind nach Vorgabe, nicht nachgeschlagen. Im Beispiel
-gehen 632.8 kN durch den Schnitt, und die Platte trägt 688.5 kN.
+Die ganze Last der Stütze steht auf der Sohle der Vertiefung; durch den
+Schnitt geht, was die Pressung unter der Sohle ausserhalb von ihm trägt
+([[Querkraft durch den Schnitt in der Platte]]). Mit schrägen Seiten ist die
+Vertiefung an der Platte breiter als unten; ist sie es um mehr als
+$0.5 \cdot d_v$ je Seite, umschliesst der Schnitt die ganze Sohle, und es
+gibt keinen Nachweis. Der Widerstand folgt dem Durchstanzen ohne
+Durchstanzbewehrung (SIA 262:2025, 4.3.6.3.1, (58)), mit der Rotation wie
+innen, nur mit $d_P$ ([[Rotation des Fundaments]]), und mit den Momenten der
+Stütze in $k_e$. Dass die Platte selbst keine Pressung trägt, $r_s$ bis zum
+Rand der Sohle und $m_{sd}/m_{Rd} = 1$ sind nach Vorgabe, nicht
+nachgeschlagen. Im Beispiel gehen 204.7 kN durch den Schnitt, und die
+Platte trägt 599.8 kN.

@@ -1,5 +1,5 @@
 ---
-erzeugt: a8b20eac955f
+erzeugt: 07157cefbd0d
 art: modul
 tags: [modul]
 ---
@@ -62,8 +62,12 @@ class QuerkraftPlatte(Fundamentnachweis)
 
 Am Streifen in einer Bodenplatte die Querkraft der Platte neben der
 Vertiefung, sinngemäss wie Figur 24c: der Schnitt 0.5·d_v innerhalb der
-einspringenden Ecke, die Last gleichmässig über die Einzugsbreite, ε_v
-nach Stufe 1 (38) (nach Vorgabe, nicht nachgeschlagen).
+einspringenden Ecke, ε_v nach Stufe 1 (38) (nach Vorgabe, nicht
+nachgeschlagen). Die ganze Last steht auf der Sohle der Vertiefung; durch
+den Schnitt geht die Pressung unter der Sohle jenseits von ihm, auf der
+Seite mit Platte, wo sie grösser ist (Benutzer, 2026-12-21; bis dahin die
+Pressung über eine eingegebene Einzugsbreite). Liegt er ausserhalb der
+Sohle, geht nichts durch ihn, und es gibt keinen Nachweis.
 
 - `THEMA = T('Querkraft der Bodenplatte')`
 - `ART = 'VP'`
@@ -78,7 +82,7 @@ def vorweg(self, e, p, b) -> Wert
 #### QuerkraftPlatte.ein_teil
 
 ```python
-def ein_teil(self, e, p, w, b, teil, k_g) -> Fallausgang
+def ein_teil(self, e, p, w, b, teil, k_g) -> Optional[Fallausgang]
 ```
 
 
@@ -98,6 +102,7 @@ def ein_teil(self, e, p, w, b, teil, k_g) -> Fallausgang
 - [[opencivil.fundament.herleitung]]
 - [[opencivil.fundament.schnitte]]
 - [[opencivil.nachweis.querkraft_ohne_buegel]]
+- [[opencivil.querschnitt.platte]]
 
 ## Gebraucht von
 
@@ -107,6 +112,4 @@ def ein_teil(self, e, p, w, b, teil, k_g) -> Fallausgang
 
 - [[Dehnung der Bewehrung]] · `Querkraft._dehnung`
 - [[Dehnung der Bewehrung]] · `QuerkraftPlatte.ein_teil`
-- [[Pressung über die Einzugsbreite]] · `QuerkraftPlatte.ein_teil`
-- [[Querkraft in der Platte]] · `QuerkraftPlatte.ein_teil`
 - [[Querkraftwiderstand über die Breite]] · `Querkraft.ein_teil`

@@ -11,7 +11,7 @@
  */
 
 import { api } from './api.js';
-import { beschreibung, feld, panel } from './bausteine.js';
+import { beschreibung, erklaerung, feld, panel } from './bausteine.js';
 import { el, melden, zahlfeld } from './dom.js';
 import { span } from './mathe.js';
 import { t } from './sprache.js';
@@ -150,10 +150,11 @@ function vorgabewert(f, eintrag) {
 function vorgabezeile(klasse, eintrag, f, aendern) {
   const angabe = feldangabe(klasse, f.feld);
   const titel = vorgabetitel(f);
+  const einheit = angabe.einheit || '';
   return feld([`${f.beschriftung} `, span(f.zeichen)], zahlfeld({
     wert: vorgabewert(f, eintrag), schritt: f.schritt, titel, readonly: f.fest, angabe, max: f.bis,
     beiAenderung: (v) => aendern((x) => { x[f.feld] = v; }),
-  }), angabe.einheit || '', titel);
+  }), f.hilfe ? el('span', {}, [einheit, ' ', erklaerung(f.hilfe)]) : einheit, titel);
 }
 
 /**

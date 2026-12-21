@@ -89,4 +89,9 @@
 - (nichts angepasst)
 
 == 7/beispiele.json (Datenfassung 7)
+- Einzelfundament 'Sandbox', Streifenfundament 'Sandbox', Einzelfundament 'Stütze mit Moment', Einzelfundament 'Stütze in der Bodenplatte', Streifenfundament 'Aussenwand' und Streifenfundament 'Innenwand': Wie die Stäbe am Rand enden, wählt jetzt die Rechnung, so dass sie f_yd verankern. Untergrund und Expositionsklasse sind keine Wahl mehr: Die Überdeckung bleibt, wie sie steht, und die Hilfe an ihrem Feld sagt, welche die Norm verlangt.
+- Einzelfundament 'Stütze in der Bodenplatte' und Streifenfundament 'Aussenwand': Durch den Schnitt der Bodenplatte geht jetzt, was die Pressung unter der Sohle ausserhalb von ihm trägt; Einzugsfläche und Einzugsbreite gibt es nicht mehr.
+- Streifenfundament 'Aussenwand': Die Auflast h_A liegt jetzt nur ausserhalb der Aussenwand, auf der Seite ohne Platte.
+
+== 8/beispiele.json (Datenfassung 8)
 - (nichts angepasst)

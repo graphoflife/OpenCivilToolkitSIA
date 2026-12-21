@@ -1,5 +1,5 @@
 ---
-erzeugt: 36c1e762897e
+erzeugt: 97fc56e47589
 art: formel
 tags: [formel]
 normstelle: "SIA 262:2025, 5.5.3.7"
@@ -35,11 +35,11 @@ $$
 
 ## Im Code
 
-- [[opencivil.fundament.konstruktiv#Verankerung.ein_teil|Verankerung.ein_teil]]
+- [[opencivil.fundament.ausbildung#_stabende|_stabende]]
 
 ## Themen
 
-- [[Verankerung]]
+- [[Fundament]]
 
 <!-- Ab hier von Hand: bleibt beim Neuerzeugen erhalten -->
 
@@ -53,8 +53,8 @@ Achse aus sind das $c/2 + 3 \cdot d_v$; reicht das über den Rand der Sohle
 hinaus, beginnt sie am Rand, $x_A = B/2$.
 
 Im Beispiel ist $0.2 + 3 \cdot 0.534 = 1.80$ m mehr als $B_x/2 = 1.3$ m: für
-gerade Stäbe bleibt keine Länge ([[Gerade Länge der Verankerung]]), und es
-braucht aufgebogene Stäbe, deren lotrechter Schenkel zählt. Am Einzelfundament
+gerade Stäbe bleibt keine Länge ([[Gerade Länge der Verankerung]]), und
+die Stäbe sind am Rand aufgebogen ([[Aufgebogener Schenkel]]). Am Einzelfundament
 misst $d_v$ bis zur [[Mittlere statische Höhe|Mitte beider unteren Lagen]]; am
 Streifen gilt die Regel sinngemäss, mit der statischen Höhe der Bewehrung quer
 zur Wand.

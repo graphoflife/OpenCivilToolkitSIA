@@ -1,5 +1,5 @@
 ---
-erzeugt: 4eb3cd5505a0
+erzeugt: 9dd4040f368e
 art: modul
 tags: [modul]
 ---
@@ -195,6 +195,7 @@ doppelt zählt.
 - [[opencivil.durchstanzen.mit_bewehrung]]
 - [[opencivil.durchstanzen.schnitt]]
 - [[opencivil.durchstanzen.weg]]
+- [[opencivil.fundament.durchstanzen]]
 - [[opencivil.fundament.pressung]]
 - [[opencivil.fundament.schnitte]]
 - [[opencivil.querschnitt.geometrie]]

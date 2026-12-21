@@ -1,11 +1,12 @@
 """
-opencivil/fundament/konstruktiv.py -- örtliche Pressung und konstruktive Regeln.
+opencivil/fundament/konstruktiv.py -- örtliche Pressung, sprödes Versagen und Mindestbewehrung.
 
 VERANTWORTUNG:
 Die örtliche Pressung unter der Stütze oder Wand, je Kombination der
-Tragsicherheit. Je Richtung oder Lage, ohne Last: sprödes Versagen,
-Mindestbewehrung gegen Risse, Stababstand, Querbewehrung, Überdeckung und
-Verankerung am Rand.
+Tragsicherheit. Je Richtung oder Lage, ohne Last: sprödes Versagen und
+Mindestbewehrung gegen Risse. Was gewählt ist statt nachgewiesen --
+Stabenden, Abstand der Stäbe, Querbewehrung --, steht in
+:mod:`.ausbildung`, die Überdeckung ist eine Eingabe.
 
 EINHEITEN:
 SI-Basis; der Streifen je Meter.
@@ -15,7 +16,7 @@ from __future__ import annotations
 
 from typing import Any
 
-from opencivil.core.einheiten import M2, MM2_PRO_M, Groesse
+from opencivil.core.einheiten import M2, Groesse
 from opencivil.core.nachweis import (
     OHNE_EINWIRKUNG, UNBESCHRAENKT, VERFEHLT, Fallausgang, Vergleich,
 )
@@ -23,22 +24,17 @@ from opencivil.core.sprache import T
 from opencivil.fundament import schnitte
 from opencivil.fundament.gemeinsam import (
     UEBERBEWEHRT, Fundamentnachweis, a_s_schreiben, bewehrung_je_meter, biegewiderstand_schreiben,
-    breite_schreiben, d_mittel_schreiben, d_schreiben, fall_des_teils,
+    breite_schreiben, d_schreiben, fall_des_teils,
 )
 from opencivil.fundament.geometrie import quer
-from opencivil.fundament.herleitung import kraft, meter, moment, stuetze
-from opencivil.nachweis import (
-    konstruktive_regeln, oertliche_pressung, rissgroessen, ueberdeckung, verankerung,
-)
+from opencivil.fundament.herleitung import kraft, meter, moment
+from opencivil.nachweis import oertliche_pressung, rissgroessen
 from opencivil.nachweis.mindestbewehrung import (
     protokoll_zulaessige_stahlspannung, zulaessige_stahlspannung,
 )
-from opencivil.nachweis.verankerung import Endausbildung
-from opencivil.querschnitt.platte import Richtung
 
 
 REFERENZ_SPROEDE = "SIA 262:2025, 4.3.1.2"
-REFERENZ_ANKER = "SIA 262:2025, 5.5.3.7"
 
 
 class OertlichePressung(Fundamentnachweis):
@@ -206,137 +202,3 @@ class Mindestbewehrung(Fundamentnachweis):
             p.hinweis(T("Ohne obere Bewehrung bleibt die Oberseite unbewehrt: Risse dort begrenzt "
                         "nichts."))
         return None
-
-
-class Stababstand(Fundamentnachweis):
-    """Der Abstand der Stäbe je Lage: höchstens 1.2·h und 300 mm (SIA 262:2025, 5.5.3.1)."""
-
-    THEMA = T("Stababstand")
-    ART = "s"
-    FELD = "stababstand"
-
-    def ein_teil(self, e, p, w, b, teil, vorweg) -> Fallausgang:
-        s = e["s_o"] if teil.oben else e[f"s_{teil.richtung.value}"]
-        grenze = w.laenge("s_max", "s_{max}", konstruktive_regeln.groesste_teilung(e.g("h").si),
-                          stellen=0)
-        p.formel(grenze, rf"\min\left[{konstruktive_regeln.TEILUNG_IN_DICKEN} \cdot @h;\ "
-                         r"300\,\mathrm{mm}\right]", {"h": e["h"]},
-                 titel=T("Grösster Abstand der Stäbe"), referenz=konstruktive_regeln.REFERENZ_TEILUNG,
-                 name="Grösster Stababstand")
-        v = Vergleich(s, grenze)
-        v.bedingung(p, T("Abstand der Stäbe"))
-        return Fallausgang(ausgang=v, begruendung=T("Abstand der Stäbe."))
-
-
-class Querbewehrung(Fundamentnachweis):
-    """
-    Die Bewehrung quer zur anderen mindestens 20 % von ihr (SIA 262:2025,
-    5.5.3.2) -- beim Streifen die Längsbewehrung gegen die Querbewehrung.
-    """
-
-    THEMA = T("Querbewehrung")
-    ART = "q"
-    FELD = "querbewehrung"
-
-    def ein_teil(self, e, p, w, b, teil, vorweg) -> Fallausgang:
-        r = teil.richtung
-        a_s = a_s_schreiben(p, w, e, r)
-        andere = a_s_schreiben(p, w, e, quer(r))
-        mindestens = w.wert("a_s_min", "a_{s,min}", Groesse.aus_si(
-            konstruktive_regeln.QUER_ANTEIL * andere.groesse.si, MM2_PRO_M), 0)
-        p.formel(mindestens, rf"{konstruktive_regeln.QUER_ANTEIL} \cdot @a", {"a": andere},
-                 titel=T("Mindestens ein Fünftel der Bewehrung quer dazu"),
-                 referenz=konstruktive_regeln.REFERENZ_QUER, name="Mindestens quer")
-        v = Vergleich(mindestens, a_s)
-        v.bedingung(p, T("Bewehrung gegen ihr Minimum"))
-        return Fallausgang(ausgang=v, begruendung=T("Verhältnis der beiden Lagen."))
-
-
-class Ueberdeckung(Fundamentnachweis):
-    """Die Überdeckung unten gegen den Boden (SIA 262:2025, 5.2.2.5; Tabelle 18)."""
-
-    THEMA = T("Überdeckung")
-    ART = "c"
-    FELD = "ueberdeckung"
-
-    def ein_teil(self, e, p, w, b, teil, vorweg) -> Fallausgang:
-        f = self.fundament
-        mindestens = w.laenge("c_min", "c_{nom,min}", ueberdeckung.kleinste_ueberdeckung(
-            f.untergrund, f.expositionsklasse), stellen=0)
-        p.wert(mindestens, titel=T("Kleinste Überdeckung: {untergrund}",
-                                   untergrund=f.untergrund.beschriftung),
-               referenz=ueberdeckung.referenz(f.untergrund))
-        v = Vergleich(mindestens, e["c_u"])
-        v.bedingung(p, T("Überdeckung gegen ihr Minimum"))
-        return Fallausgang(ausgang=v, begruendung=T("Unten, gegen den Boden."))
-
-
-class Verankerung(Fundamentnachweis):
-    """
-    Die Verankerung der unteren Bewehrung am Rand je Richtung: sie beginnt
-    2.5·d_v jenseits des Nachweisschnitts des Durchstanzens, 3·d_v vom Rand
-    der Stütze (SIA 262:2025, 5.5.3.7; beim Streifen sinngemäss, 4.3.2.2),
-    und reicht bis vor den Rand. Nötig ist l_bd nach (108) mit σ_sd = f_yd,
-    mit Endhaken 15·Ø weniger (5.2.5.8); aufgebogen zählt der lotrechte
-    Schenkel dazu. Den Querdruck der Pressung rechnet der Nachweis nicht an
-    (nach Vorgabe, nicht nachgeschlagen).
-    """
-
-    THEMA = T("Verankerung")
-    ART = "lb"
-    FELD = "verankerung"
-
-    def ein_teil(self, e, p, w, b, teil, vorweg) -> Fallausgang:
-        f = self.fundament
-        g, bew, r = b.geometrie, b.bewehrung, teil.richtung
-        k = r.value
-        d_v = d_schreiben(p, w, e, b, r, e["h"]) if g.streifen else d_mittel_schreiben(p, w, e, b)
-        c = stuetze(e, r is Richtung.X)
-        anfang_si = min(g.c(r) / 2.0 + 3.0 * d_v.groesse.si, g.B(r) / 2.0)
-        anfang = meter(w, "x_A", "x_A", anfang_si)
-        p.formel(anfang, r"\min\left[\frac{@c}{2} + 3 \cdot @d_v;\ \frac{@B}{2}\right]",
-                 {"c": c, "d_v": d_v, "B": e[f"B_{k}"]},
-                 titel=T("Beginn der Verankerung, von der Achse"), referenz=REFERENZ_ANKER,
-                 name="Beginn der Verankerung")
-        gerade_si = g.B(r) / 2.0 - bew.c_R - anfang_si
-        if gerade_si > 0.0:
-            gerade = w.laenge("l_g", "l_{g}", gerade_si, stellen=0)
-            p.formel(gerade, r"\frac{@B}{2} - @c_R - @x_A",
-                     {"B": e[f"B_{k}"], "c_R": e["c_R"], "x_A": anfang},
-                     titel=T("Gerade Länge bis vor den Rand"), name="Gerade Länge der Verankerung")
-        else:
-            gerade_si = 0.0
-            gerade = w.laenge("l_g", "l_{g}", gerade_si, stellen=0)
-            p.wert(gerade, titel=T("Die Verankerung beginnt erst am Rand: Gerade bleibt keine "
-                                   "Länge."))
-        if f.endausbildung is Endausbildung.AUFGEBOGEN:
-            h_rand = g.hoehe_im_schnitt(r, g.B(r) / 2.0)
-            c_oben = bew.c_o if bew.oben else bew.c_u
-            schenkel_si = max(0.0, h_rand - bew.c_u - c_oben)
-            schenkel = w.laenge("l_s", "l_{s}", schenkel_si, stellen=0)
-            p.wert(schenkel, titel=T("Lotrechter Schenkel am Rand, zwischen den Überdeckungen"))
-            vorhanden = w.laenge("l_vorh", r"l_{b,vorh}", gerade_si + schenkel_si, stellen=0)
-            p.formel(vorhanden, r"@l_g + @l_s", {"l_g": gerade, "l_s": schenkel},
-                     titel=T("Vorhandene Länge"), name="Vorhandene Länge")
-        else:
-            vorhanden = gerade
-        phi = e[f"phi_{k}"]
-        c_s_licht = w.laenge("c_s_licht", "c_s", bew.s[r] - bew.phi[r], stellen=0)
-        p.formel(c_s_licht, r"@s - @phi", {"s": e[f"s_{k}"], "phi": phi},
-                 titel=T("Lichter Abstand der Stäbe"), name="Lichter Abstand")
-        c_y = w.laenge("c_y", "c_y", bew.c_u + bew.davor(r), stellen=0)
-        if bew.davor(r) > 0.0:
-            p.formel(c_y, r"@c_u + @phi_u", {"c_u": e["c_u"], "phi_u": e[f"phi_{quer(r).value}"]},
-                     titel=T("Überdeckung unter der Lage"), name="Überdeckung unter der Lage")
-        else:
-            c_y = e["c_u"]
-        noetig = verankerung.schreiben(
-            p, w, durchmesser=phi, sigma_sd=e["f_yd"], f_ck=e["f_ck"], c_s=c_s_licht,
-            c_x=e["c_R"], c_y=c_y, haken=f.endausbildung is Endausbildung.HAKEN)
-        v = Vergleich(noetig, vorhanden)
-        v.bedingung(p, T("Vorhandene gegen nötige Verankerungslänge"))
-        if vorhanden.groesse.si <= 0.0:
-            return Fallausgang(ausgang=v, begruendung=T(
-                "Die Verankerung beginnt erst am Rand: Dort braucht es aufgebogene Stäbe."))
-        return Fallausgang(ausgang=v, begruendung=T("Am Rand, {wie}.",
-                                                    wie=f.endausbildung.beschriftung))
