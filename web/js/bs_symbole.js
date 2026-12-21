@@ -248,11 +248,14 @@ export function linienlagerSymbol(p, q, quer, laengs, klasse = '') {
   return g;
 }
 
+/** Wie lang eine Pfeilspitze ist, in Bildpunkten; breit ist sie halb so viel zu jeder Seite. */
+const SPITZE = 7;
+
 /** Eine Pfeilspitze an `q`, aus Richtung `t` kommend. */
 function spitze(q, t, klasse) {
   const n = [-t[1], t[0]];
-  const a = [q[0] - t[0] * 7 + n[0] * 3.5, q[1] - t[1] * 7 + n[1] * 3.5];
-  const b = [q[0] - t[0] * 7 - n[0] * 3.5, q[1] - t[1] * 7 - n[1] * 3.5];
+  const a = [q[0] - t[0] * SPITZE + n[0] * SPITZE / 2, q[1] - t[1] * SPITZE + n[1] * SPITZE / 2];
+  const b = [q[0] - t[0] * SPITZE - n[0] * SPITZE / 2, q[1] - t[1] * SPITZE - n[1] * SPITZE / 2];
   return pfadAus([q, a, b], `${klasse} bs-spitze`, true);
 }
 
@@ -266,7 +269,7 @@ export function kraftpfeil(p, r, laenge, beschriftung, klasse = 'bs-last') {
   const anfang = [p[0] - r[0] * laenge, p[1] - r[1] * laenge];
   g.append(linie(anfang, p, klasse), spitze(p, r, klasse));
   // Getroffen wird der Schaft, nicht die Spitze: dort liegt der Knoten oder Stab.
-  g.formen = [{ art: 'strecke', von: anfang, bis: [p[0] - r[0] * 7, p[1] - r[1] * 7] }];
+  g.formen = [{ art: 'strecke', von: anfang, bis: [p[0] - r[0] * SPITZE, p[1] - r[1] * SPITZE] }];
   if (beschriftung) {
     g.append(text(anfang[0] - r[0] * 4 + (Math.abs(r[0]) < 0.5 ? 6 : 0),
       anfang[1] - r[1] * 4 + (Math.abs(r[1]) < 0.5 ? -5 : 4), beschriftung,
@@ -293,10 +296,13 @@ export function momentSymbol(p, wert, beschriftung, klasse = 'bs-last') {
       + `A${r} ${r} 0 1 ${wert >= 0 ? 0 : 1} ${e[0].toFixed(1)} ${e[1].toFixed(1)}`,
     class: `${klasse} bs-bogen`,
   }));
-  // Die Spitze tangential am Ende des Bogens.
-  const w = wert >= 0 ? a1 : a0;
-  const tangente = wert >= 0 ? [Math.sin(w), Math.cos(w)] : [-Math.sin(w), -Math.cos(w)];
-  g.append(spitze(e, tangente, klasse));
+  // Die Spitze am Ende des Bogens, in seinem Lauf: ihr Fuss liegt eine
+  // Spitzenlänge zurück auf dem Bogen -- so folgt sie ihm, statt tangential
+  // über den kleinen Kreis hinauszustehen.
+  const zurueck = SPITZE / r;
+  const fuss = wert >= 0 ? punkt(a1 - zurueck) : punkt(a0 + zurueck);
+  const sehne = Math.hypot(e[0] - fuss[0], e[1] - fuss[1]);
+  g.append(spitze(e, [(e[0] - fuss[0]) / sehne, (e[1] - fuss[1]) / sehne], klasse));
   if (beschriftung) g.append(text(x, y - r - 5, beschriftung, `bs-lasttext ${klasse}`));
   g.formen = [{ art: 'bogen', mitte: p, r }];
   return g;

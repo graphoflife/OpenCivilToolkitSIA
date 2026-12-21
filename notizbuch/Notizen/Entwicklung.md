@@ -7,6 +7,21 @@ Wer das Werkzeug bloss benutzen will, liest [README.md](../../README.md).
 
 ---
 
+## 2026-12-21 · Momentbogen: die Spitze im Drehsinn
+
+Der Benutzer fand den Pfeil des Moments bei den Lagerkräften im
+Balkensystem analytisch seltsam. Die Spitze am Ende des Bogens zeigte seit
+Oktober zurück in den Bogen: Die Tangente in `momentSymbol`
+(`bs_symbole.js`) hatte das falsche Vorzeichen. Die Spitze hing darum unter
+dem Ende des Bogens, und man las den Drehsinn verkehrt – bei jedem
+Momentbogen, wo man die Achse des Moments von vorne sieht, für Lasten wie
+für Lagerkräfte. Gerechnet war richtig, nur gezeichnet falsch.
+
+Jetzt liegt der Fuss der Spitze eine Spitzenlänge zurück auf dem Bogen, und
+sie zeigt von dort zum Ende: so folgt sie dem kleinen Kreis (r = 13 px),
+statt tangential über ihn hinauszustehen. Die Länge der Spitze steht an
+einer Stelle, `SPITZE`.
+
 ## 2026-12-21 · Ein Test für die Namen der Seite
 
 Beim Vereinfachen der Fundamente (Eintrag darunter) rief `grundbruch.js`
