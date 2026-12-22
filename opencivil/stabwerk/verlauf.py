@@ -386,7 +386,8 @@ class Stabverlauf:
         return Polynom.durch(0.0, getattr(erstes, groesse)(0.0),
                              self.L, getattr(letztes, groesse)(self.L))
 
-    def _polynom(self, teil: Intervall, groesse: str) -> Polynom:
+    def polynom(self, teil: Intervall, groesse: str) -> Polynom:
+        """Eine Groesse auf einem Stueck -- ``f_y`` und ``f_z`` gegenueber ihrem Bezug."""
         quer = QUER.get(groesse)
         if quer is None:
             return getattr(teil, groesse)
@@ -402,7 +403,7 @@ class Stabverlauf:
     def _werte(self, teil: Intervall, x: float) -> Dict[str, float]:
         werte = {"x": x}
         for groesse in POLYNOME + ("f_y", "f_z"):
-            werte[groesse] = self._polynom(teil, groesse)(x)
+            werte[groesse] = self.polynom(teil, groesse)(x)
         werte["ux"], werte["uy"], werte["uz"] = im_system(
             self.achsen, (werte["u"], werte["v"], werte["w"]))
         return werte
@@ -433,7 +434,7 @@ class Stabverlauf:
         Schnittgroesse, einer Verschiebung oder Verdrehung oder von ``f_y``
         und ``f_z``, den Durchbiegungen. Mit ``teile`` nur auf diesen Stuecken.
         """
-        return extremwerte(self.intervalle if teile is None else teile, lambda teil: self._polynom(teil, groesse))
+        return extremwerte(self.intervalle if teile is None else teile, lambda teil: self.polynom(teil, groesse))
 
     def groesste_verschiebung(self) -> Tuple[float, float]:
         """

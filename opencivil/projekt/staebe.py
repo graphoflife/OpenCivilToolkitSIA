@@ -62,6 +62,7 @@ from opencivil.stahlprofile import tabelle
 from opencivil.stabwerk import querschnitte as qs
 from opencivil.stabwerk.modell import Lastart
 from opencivil.stabwerk.stabquerschnitt import Kennwert
+from opencivil.stabwerk.umhuellende import Umfang
 
 #: Ein Punkt in m, mit so vielen Koordinaten, wie das System Achsen hat.
 Punkt = Tuple[float, ...]
@@ -383,7 +384,7 @@ class MitStabnetz:
     """Die Richtungen eines Linienlagers -- Felder der Linie wie des Stabs im Rechenkern."""
 
     NEUE_DIAGRAMME: Tuple[str, ...]
-    """Was ein frisches System von der GZT zeigt -- dazu die Verschiebung der GZG."""
+    """Was ein frisches System von der GZT zeigt -- dazu die Verschiebung im Gebrauch."""
 
     LAUFRICHTUNGEN: Tuple[Tuple[float, ...], ...]
     """
@@ -522,10 +523,14 @@ class MitStabnetz:
             **dict(zip(self.LAGERFELDER, self.LAGERARTEN[art])), **felder},
             "lager", self.lager))
 
-    def diagramm(self, fall: Any, groesse: str) -> Any:
-        """Ein Diagramm der Statik-Analyse -- ``fall`` ein Lastfall oder eine Kombination."""
+    def diagramm(self, fall: Any, groesse: str, **felder: Any) -> Any:
+        """
+        Ein Diagramm der Statik-Analyse -- ``fall`` ein Lastfall, eine
+        Kombination oder, wo das System sie hat, eine Umhuellende
+        (:class:`~opencivil.stabwerk.umhuellende.Umfang`).
+        """
         return angehaengt(self.diagramme, self._gelesen(self.DIAGRAMM, {
-            "fall": kennung_von(fall), "groesse": groesse}, "diagramme", self.diagramme))
+            "fall": kennung_von(fall), "groesse": groesse, **felder}, "diagramme", self.diagramme))
 
     def stablast(self, lastfall: Any, linie: Any, art: Lastart = Lastart.LINIENLAST,
                  wert: Any = None, **felder: Any) -> Any:
@@ -657,8 +662,9 @@ class MitStaeben(MitStabnetz):
         den Lastfaellen Eigengewicht -- es kommt von selbst --, Auflast und
         Nutzlast, die beiden ohne Last; die Kombinationen bilden sich selbst
         (Benutzer, 2026-12-22; bis dahin GZT, «GZT günstig» und GZG von Hand).
-        Dazu die Diagramme :attr:`NEUE_DIAGRAMME` der Tragsicherheit mit der
-        Nutzlast und die Verschiebung im seltenen Lastfall mit ihr, und das
+        Dazu die Diagramme :attr:`NEUE_DIAGRAMME` als Umhuellende der
+        Tragsicherheit und die Verschiebung im seltenen Lastfall mit der
+        Nutzlast, und das
         Material M1, ein Beton -- der erste des
         Projekts, damit ein gezeichneter Stab gleich eines hat
         (:func:`~opencivil.projekt.materialfelder.ersten_setzen`).
@@ -668,7 +674,7 @@ class MitStaeben(MitStabnetz):
                                               art="beton"))
         faelle = s.automatische_faelle(sprache)
         for groesse in cls.NEUE_DIAGRAMME:
-            s.diagramm(faelle[Grenzzustand.TRAGSICHERHEIT], groesse)
+            s.diagramm(Umfang.TRAGSICHERHEIT.value, groesse)
         s.diagramm(faelle[Grenzzustand.SELTEN], "verschiebung")
         return s
 

@@ -48,6 +48,10 @@
  * Den Rahmen -- vom System ins Bild, die Richtung der Ordinaten, die leere
  * Fläche -- nimmt auch das Balkensystem analytisch (an_diagramme.js).
  *
+ * Statt eines Falls zeigt ein Diagramm auch eine Umhüllende: je Stab die
+ * grösste und die kleinste Linie über mehrere Kombinationen, und an jeder
+ * Stelle, aus welcher der Wert kommt (Anfrage `umhuellende`).
+ *
  * Die Verläufe kommen mit der Zeichnung in einem Fall (Anfrage `zeichnung`),
  * erst wenn jemand sie sehen will (fallantwort.js) -- wie die Diagramme der
  * Querschnittsanalyse. Gerechnet wird hier nichts: die Werte kommen fertig
@@ -70,7 +74,9 @@ import { abstand, aufStrecke, skalar } from './cad_modell.js';
 import { ANSICHTEN, achsenkreuz, basisAus } from './cad_raum.js';
 import { el, leerzustand, svgEl, wegDurch } from './dom.js';
 import { antwortZu } from './fallantwort.js';
-import { fallname, ohneFall } from './lastfaelle.js';
+import {
+  fallname, gewaehlteNamen, huelleVon, ohneFall,
+} from './lastfaelle.js';
 import { t } from './sprache.js';
 import { aendern, eintragVon, stellung, zustand } from './zustand.js';
 
@@ -268,6 +274,41 @@ function lagerbild(r, daten, lagerkraefte, e) {
   return svg;
 }
 
+/** Je Stab und Grösse die Stellen einer Umhüllenden, mit Namen statt der Folge des Kerns. */
+const huellstellen = (stellen) => stellen.map(([x, kleinst, k, groesst, g]) => ({ x, kleinst, k, groesst, g }));
+
+/**
+ * Eine Umhüllende: je Stab das Band zwischen der kleinsten und der grössten
+ * Linie, angeschrieben ihre Extremwerte. `groessen` meist eine; die
+ * Durchbiegungen im Raum sind zwei, jede zu ihrer Achse, im selben Massstab.
+ */
+function huellbild(r, daten, groessen) {
+  const svg = bildflaeche(r, daten.staebe);
+  const groesste = Math.max(0, ...groessen.map((g) => Math.abs(daten.grenzen[g.feld].massgebend.wert)));
+  const k = groesste > 1e-9 ? AUSSCHLAG / groesste : 0;
+  for (const s of Object.values(daten.staebe)) {
+    for (const g of groessen) {
+      const { d, seite: n } = auftrag(r, s, g.achse);
+      const { stellen, kleinst, groesst } = s.linien[g.feld];
+      const ordinate = (x, v) => {
+        const [bx, by] = r.bild(amStab(s, x));
+        return [bx + d[0] * k * v, by + d[1] * k * v];
+      };
+      const punkte = huellstellen(stellen);
+      const [unten, oben] = ['kleinst', 'groesst'].map((wo) => punkte.map((p) => ordinate(p.x, p[wo])));
+      svg.append(
+        svgEl('path', { d: `${wegDurch([...oben, ...[...unten].reverse()])} Z`, class: `bs-d-flaeche ${g.klasse}` }),
+        ...[unten, oben].map((kurve) => svgEl('path', { d: wegDurch(kurve), class: `bs-d-kurve ${g.klasse}` })),
+      );
+      for (const [[x, v], seite] of [[groesst, n], [kleinst, [-n[0], -n[1]]]]) {
+        if (Math.abs(v) < groesste * 0.01) continue;
+        anschreiben(svg, ordinate(x, v), seite, fest(v, g.stellen), { punkt: true, stelle: x, klasse: g.klasse });
+      }
+    }
+  }
+  return svg;
+}
+
 // ===========================================================================
 // Fahren mit der Maus
 // ===========================================================================
@@ -298,7 +339,7 @@ const verschiebungText = (e, u) => e.achsen.map((a, i) => `u_${a} = ${fest(u[i],
 function finden(r, daten, e, punkt, zeilen) {
   for (const [k, w] of Object.entries(daten.knoten)) {
     const [x, y] = r.bild(w.lage);
-    if (abstand(punkt, [x, y]) <= 10) {
+    if (w.u && abstand(punkt, [x, y]) <= 10) {
       const drehung = w.unbestimmt ? daten.unbestimmt_text
         : e.drehungen.map((z, i) => `${z} = ${fest(w.phi[i], 3)} mrad`).join('   ');
       return { ort: [x, y], text: [t('Knoten {knoten}', { knoten: k }), verschiebungText(e, w.u), drehung] };
@@ -341,6 +382,7 @@ function diagrammKarte(kennung, system, zeile) {
   const e = systemkatalog(art, 'ergebnisse');
   const groesse = stellung(systemkatalog(art, 'diagrammgroessen'), zeile.groesse);
   const { titel } = groesse;
+  if (huelleVon(zeile)) return huellkarte(kennung, system, zeile, groesse, e);
   const fall = fallname(system, zeile.fall);
   if (fall === null) {
     return karte(titel, [leerzustand(ohneFall(zeile, system),
@@ -351,11 +393,8 @@ function diagrammKarte(kennung, system, zeile) {
   const antwort = eintrag.daten || eintrag.alt;
   const daten = antwort?.im_fall;
   if (!daten) return karte(`${titel} – ${fall}`, [leerzustand(t('Diagramm wird gerechnet …'))]);
-  const raum = e.achsen.length === 3;
-  const ansicht = ANSICHTEN.find((x) => x.name === ansichten.get(zeile)) || ANSICHTEN[0];
-  const r = bildrahmen(daten.staebe, raum ? basisAus(ansicht) : null, e.achsen);
-  const uebersicht = antwort.zeichnung.uebersicht.faelle.find((f) => f.name === daten.fall);
-  const extreme = uebersicht?.staebe || {};
+  const { r, zusatz } = imRahmen(daten.staebe, zeile, e);
+  const { staebe: extreme, lagerkraefte: lager } = daten.werte;
   let svg;
   const durchbiegungBei = (s, x) => e.durchbiegungen
     .map(({ feld }) => wertText(e.groessen[feld], zwischen(s.proben, x, (p) => p[feld]))).join('   ');
@@ -364,7 +403,6 @@ function diagrammKarte(kennung, system, zeile) {
   if (zeile.groesse === 'verschiebung') {
     svg = verformungsbild(r, daten, extreme, e);
   } else if (zeile.groesse === 'lagerkraefte') {
-    const lager = uebersicht?.lagerkraefte || [];
     svg = lagerbild(r, daten, lager, e);
     // Was keinen Knoten hat -- eine Stelle auf einem Stab, die Summe von
     // Linienlager oder Bettung --, steht unter dem Bild. Ohne sie ginge das
@@ -374,22 +412,113 @@ function diagrammKarte(kennung, system, zeile) {
         wo: l.wo, grund: e.lagerkraefte.map((g) => wertText(g, l[g.zeichen])).join(' · '),
       }),
     })));
-    if (lager.some((l) => l.summe)) unten.push(el('p.bs-einheiten', { text: antwort.uebersicht.summen_text }));
+    if (lager.some((l) => l.summe)) unten.push(el('p.bs-einheiten', { text: antwort.zeichnung.uebersicht.summen_text }));
   } else {
-    const g = {
-      ...e.groessen[groesse.feld], feld: groesse.feld, achse: groesse.achse,
-      // Die Farbe nach der Familie: N; V, V_y, V_z; M, M_y, M_z; T; φ.
-      klasse: verlaufsfarbe(groesse.feld.split('_')[0]),
-    };
+    const g = gezeichnet(e, groesse);
     svg = verlaufsbild(r, daten, g, extreme);
     zeilen = (s, x) => [wertText(g, zwischen(s.proben, x, (p) => p[g.feld]))];
   }
   const huelle = el('div.bs-diagramm-huelle', {}, [svg]);
   zeigerEinrichten(huelle, svg, (punkt) => finden(r, daten, e, punkt, zeilen));
   return karte(`${titel} – ${daten.fall}`, [huelle, ...unten], {
-    bild: svg, klasse: eintrag.daten ? '' : 'ist-veraltet',
-    zusatz: raum ? ansichtsschalter(zeile, ansicht.name) : null,
+    bild: svg, klasse: eintrag.daten ? '' : 'ist-veraltet', zusatz,
   });
+}
+
+/** Der Rahmen eines Diagramms und, im Raum, der Schalter seiner Ansicht. */
+function imRahmen(staebe, zeile, e) {
+  if (e.achsen.length < 3) return { r: bildrahmen(staebe, null, e.achsen), zusatz: null };
+  const ansicht = ANSICHTEN.find((x) => x.name === ansichten.get(zeile)) || ANSICHTEN[0];
+  return { r: bildrahmen(staebe, basisAus(ansicht), e.achsen), zusatz: ansichtsschalter(zeile, ansicht.name) };
+}
+
+/** Eine Grösse des Katalogs, wie ein Bild sie zeichnet: mit Feld, Achse und Farbe. */
+const gezeichnet = (e, { feld, achse }) => ({
+  ...e.groessen[feld], feld, achse,
+  // Die Farbe nach der Familie: N; V, V_y, V_z; M, M_y, M_z; T; φ.
+  klasse: verlaufsfarbe(feld.split('_')[0]),
+});
+
+/**
+ * Eine Umhüllende als Karte: das Bild, darunter der grösste und der kleinste
+ * Wert mit ihrer Kombination. Die Verschiebung zeigt sie als Durchbiegung
+ * gegenüber den Auflagern -- ein verschobenes System gibt es nur je Fall.
+ */
+function huellkarte(kennung, system, zeile, groesse, e) {
+  const huelle = huelleVon(zeile);
+  const durchbiegung = zeile.groesse === 'verschiebung';
+  const lager = zeile.groesse === 'lagerkraefte';
+  const titel = `${durchbiegung ? t('Durchbiegung gegenüber den Auflagern') : groesse.titel} – ${huelle.beschriftung}`;
+  const namen = huelle.eigen ? gewaehlteNamen(zeile, system) : [];
+  if (huelle.eigen && !namen.length) {
+    return karte(titel, [leerzustand(t('Noch keine Kombination gewählt.'),
+      t('Unter «Statik-Analyse» die Kombinationen anklicken, die zählen.'))]);
+  }
+  const groessen = (durchbiegung ? e.durchbiegungen : lager ? [] : [groesse])
+    .map((g) => (durchbiegung ? { ...e.groessen[g.feld], ...g, klasse: 'bs-d-w' } : gezeichnet(e, g)));
+  const felder = groessen.map((g) => g.feld);
+  const eintrag = antwortZu(kennung, JSON.stringify([huelle.wert, felder, namen]),
+    () => api.umhuellende(zustand.projekt, kennung, huelle.wert, felder, namen));
+  if (eintrag.fehler) return karte(titel, [el('p.hinweis.hinweis-warnung', { text: eintrag.fehler })]);
+  const antwort = eintrag.daten || eintrag.alt;
+  if (!antwort) return karte(titel, [leerzustand(t('Diagramm wird gerechnet …'))]);
+  const daten = antwort.huelle;
+  if (!daten?.faelle.length) return karte(titel, [leerzustand(t('Keine Kombination dafür.'))]);
+  const { r, zusatz } = imRahmen(daten.staebe, zeile, e);
+  const ausWievielen = el('p.bs-einheiten', {
+    text: t('Aus {n} {n:Kombination|Kombinationen}. Werte aus verschiedenen Kombinationen wirken nicht gleichzeitig.',
+      { n: daten.faelle.length }),
+  });
+  let svg;
+  let unten;
+  if (lager) {
+    // Im Bild je Wert der mit dem grössten Betrag, in der Tabelle beide.
+    svg = lagerbild(r, daten, daten.lagerkraefte.map((l) => ({
+      knoten: l.knoten, ...Object.fromEntries(Object.entries(l.massgebend).map(([z, [wert]]) => [z, wert])),
+    })), e);
+    unten = [el('p.bs-einheiten', { text: t('Im Bild je Wert der grösste Betrag.') }), lagertabelle(daten.lagerkraefte, e),
+      daten.lagerkraefte.some((l) => l.summe) ? el('p.bs-einheiten', { text: daten.summen_text }) : null];
+  } else {
+    svg = huellbild(r, daten, groessen);
+    unten = groessen.flatMap((g) => ['groesst', 'kleinst'].map((wo) => el('p.bs-einheiten', {
+      text: grenztext(wo, wertText(g, daten.grenzen[g.feld][wo].wert), daten.grenzen[g.feld][wo]),
+    })));
+  }
+  const bild = el('div.bs-diagramm-huelle', {}, [svg]);
+  const zeilen = (s, x) => groessen.flatMap((g) => {
+    const stellen = huellstellen(s.linien[g.feld].stellen);
+    const naechste = stellen.reduce((a, b) => (Math.abs(b.x - x) < Math.abs(a.x - x) ? b : a));
+    return [['groesst', 'g'], ['kleinst', 'k']].map(([wo, nr]) => t('{wert} aus «{fall}»', {
+      wert: wertText(g, zwischen(stellen, x, (p) => p[wo])), fall: daten.faelle[naechste[nr]],
+    }));
+  });
+  if (!lager) zeigerEinrichten(bild, svg, (punkt) => finden(r, daten, e, punkt, zeilen));
+  return karte(titel, [bild, ...unten, ausWievielen], {
+    bild: svg, klasse: eintrag.daten ? '' : 'ist-veraltet', zusatz,
+  });
+}
+
+/** «Grösster Wert: M = 107.2 kNm, L2 bei x = 6.53 m, aus «GZT: Schnee + Wind»». */
+function grenztext(wo, wert, { stab, x, fall }) {
+  const werte = { wert, stab, x: fest(x, 2), fall };
+  return wo === 'groesst' ? t('Grösster Wert: {wert}, {stab} bei x = {x} m, aus «{fall}»', werte)
+    : t('Kleinster Wert: {wert}, {stab} bei x = {x} m, aus «{fall}»', werte);
+}
+
+/** Je Lager und Lagerkraft der kleinste und der grösste Wert einer Umhüllenden, je mit seiner Kombination. */
+function lagertabelle(lager, e) {
+  return el('div.tabelle-huelle', {}, [el('table.bs-tabelle', {}, [
+    el('thead', {}, [el('tr', {}, [
+      ...[t('Lager'), t('Grösse')].map((name) => el('th.bs-text', { text: name })),
+      ...[t('kleinst'), t('grösst')].flatMap((name) => [
+        el('th', { text: name }), el('th.bs-text', { text: t('aus', {}, 'herkunft') })]),
+    ])]),
+    el('tbody', {}, lager.flatMap((l) => e.lagerkraefte.map((g) => el('tr', {}, [
+      el('td', { text: l.wo }), el('td', { text: `${g.zeichen} [${g.einheit}]` }),
+      ...['kleinst', 'groesst'].flatMap((wo) => [
+        el('td.bs-zahl', { text: fest(l[wo][g.zeichen][0], g.stellen) }), el('td', { text: l[wo][g.zeichen][1] })]),
+    ])))),
+  ])]);
 }
 
 /**
@@ -413,9 +542,12 @@ export function systemKarten(kennung) {
 // Zusammenfassung
 // ===========================================================================
 
-/** Ein Grenzwert über alle Stäbe vom Kern, `{stab, x, wert}` -- mit Stab und Stelle. */
+/** Ein Grenzwert über alle Stäbe vom Kern, `{stab, x, wert}` -- mit Stab und Stelle, bei einer Umhüllenden dem Fall. */
 function wertzelle(w, stellen) {
-  return el('td.bs-zahl', { title: t('{stab} bei x = {x} m', { stab: w.stab, x: fest(w.x, 2) }) }, [
+  const wo = { stab: w.stab, x: fest(w.x, 2), fall: w.fall };
+  return el('td.bs-zahl', {
+    title: w.fall ? t('{stab} bei x = {x} m, aus «{fall}»', wo) : t('{stab} bei x = {x} m', wo),
+  }, [
     fest(w.wert, stellen), el('span.bs-wo', { text: ` ${w.stab}` })]);
 }
 
@@ -444,7 +576,8 @@ function einheitenText(e) {
 
 /**
  * Die Zusammenfassung eines Systems als Karten: Meldungen, je Fall die
- * Grenzwerte, die Lagerkräfte. Das Panel darum baut bericht.js.
+ * Grenzwerte, die Lagerkräfte. Kombinationen, die sich selbst bildeten,
+ * stehen zusammen in ihrer Umhüllenden. Das Panel darum baut bericht.js.
  */
 export function systemZusammenfassung(kennung) {
   const u = zustand.loesung?.zeichendaten?.[kennung]?.uebersicht;
@@ -453,13 +586,13 @@ export function systemZusammenfassung(kennung) {
   // Ein System, das nicht rechnet, hat keine Fälle -- auch mit Lastfällen:
   // dann sagen es seine Meldungen, nicht «Kein Lastfall.».
   if (!u.gueltig) return [karte(null, meldungen)];
-  if (!u.faelle.length) return [karte(null, [...meldungen, leerzustand(t('Kein Lastfall.'))])];
+  if (!u.faelle.length && !u.huellen.length) return [karte(null, [...meldungen, leerzustand(t('Kein Lastfall.'))])];
   const e = systemkatalog(systemart(kennung), 'ergebnisse');
   const schnitt = e.schnittgroessen.map((feld) => ({ feld, ...e.groessen[feld] }));
   const biegung = e.durchbiegungen.map(({ feld }) => ({ feld, ...e.groessen[feld] }));
   const kopf = [t('Fall'), ...schnitt.flatMap((g) => [grenzname(g.zeichen, 'min'), grenzname(g.zeichen, 'max')]),
     ...biegung.map((g) => grenzname(g.zeichen, 'max'))].map((kopftext) => el('th', { text: kopftext }));
-  const zeilen = u.faelle.map((f) => el('tr', {}, [
+  const zeilen = [...u.faelle, ...u.huellen].map((f) => el('tr', {}, [
     el('td', { text: f.kombination ? t('{fall} (Kombination)', { fall: f.name }) : f.name }),
     ...schnitt.flatMap((g) => [wertzelle(f.grenzen[g.feld].kleinst, g.stellen),
       wertzelle(f.grenzen[g.feld].groesst, g.stellen)]),
@@ -467,21 +600,30 @@ export function systemZusammenfassung(kennung) {
   ]));
   // Alle Zeilen, wie in der Herleitung -- auch die Summen von Linienlager
   // und Bettung. Mit den Knoten allein gingen die Kräfte nicht auf.
-  const lagerzeilen = u.faelle.flatMap((f) => f.lagerkraefte.map((l) => el('tr', {}, [
-    el('td', { text: f.name }), el('td', { text: l.wo }),
-    ...e.lagerkraefte.map((g) => el('td.bs-zahl', { text: fest(l[g.zeichen], g.stellen) })),
-  ])));
+  const lagerzeile = (fall, wo, zelle) => el('tr', {}, [
+    el('td', { text: fall }), el('td', { text: wo }), ...e.lagerkraefte.map(zelle)]);
+  const lagerzeilen = [
+    ...u.faelle.flatMap((f) => f.lagerkraefte.map((l) => lagerzeile(f.name, l.wo,
+      (g) => el('td.bs-zahl', { text: fest(l[g.zeichen], g.stellen) })))),
+    ...u.huellen.flatMap((h) => h.lagerkraefte.flatMap((l) => [
+      [t('{name}, kleinst', { name: h.name }), l.kleinst], [t('{name}, grösst', { name: h.name }), l.groesst],
+    ].map(([name, werte]) => lagerzeile(name, l.wo, (g) => {
+      const [wert, fall] = werte[g.zeichen];
+      return el('td.bs-zahl', { text: fest(wert, g.stellen), title: t('aus «{fall}»', { fall }) });
+    })))),
+  ];
   // Je Fall und Feld die grösste Durchbiegung -- der Kern sagt, von wo bis wo.
   const f = biegung.length > 1 ? 'f' : biegung[0].zeichen;
-  const feldzeilen = u.faelle.flatMap((fall) => fall.felder.map((w) => el('tr', {}, [
-    el('td', { text: fall.name }),
+  // Bei einer Umhüllenden nennt jedes seine Kombination.
+  const feldzeilen = [...u.faelle, ...u.huellen].flatMap((fall) => fall.felder.map((w) => el('tr', {}, [
+    el('td', { text: w.fall ?? fall.name }),
     el('td', { text: w.kragarm ? t('{feld} (Kragarm)', { feld: w.feld }) : w.feld }),
     ...(biegung.length > 1 ? [el('td', { text: e.groessen[w.groesse].zeichen })] : []),
     el('td.bs-zahl', { text: w.L ? fest(w.L, 2) : '–' }), el('td', { text: w.stab }),
     el('td.bs-zahl', { text: fest(w.x, 2) }), el('td.bs-zahl', { text: fest(w.wert, 2) }),
     el('td.bs-zahl', { text: w.verhaeltnis ? fest(w.verhaeltnis, 0) : '–' }),
   ])));
-  const summen = u.faelle.some((f) => f.lagerkraefte.some((l) => l.summe));
+  const summen = [...u.faelle, ...u.huellen].some((f) => f.lagerkraefte.some((l) => l.summe));
   return [
     karte(t('Grenzwerte je Fall'), [
       ...meldungen,

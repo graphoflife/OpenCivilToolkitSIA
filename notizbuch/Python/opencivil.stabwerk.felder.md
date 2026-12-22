@@ -1,5 +1,5 @@
 ---
-erzeugt: ec1bdc7d901c
+erzeugt: 944486232484
 art: modul
 tags: [modul]
 ---
@@ -296,4 +296,5 @@ zuerst – ohne die Felder, die sich kaum durchbiegen ([[opencivil.stabwerk.feld
 
 - [[opencivil.stabwerk.herleitung]]
 - [[opencivil.stabwerk.rechnung]]
+- [[opencivil.stabwerk.umhuellende]]
 - [[opencivil.web.balkendaten]]

@@ -1,5 +1,5 @@
 {
-  "datenfassung": 15,
+  "datenfassung": 16,
   "projekte": [
     {
       "name": "OCT Projekt",
@@ -1368,19 +1368,23 @@
           "diagramme": [
             {
               "fall": "LK1",
-              "groesse": "M"
+              "groesse": "M",
+              "auswahl": []
             },
             {
               "fall": "LK1",
-              "groesse": "V"
+              "groesse": "V",
+              "auswahl": []
             },
             {
               "fall": "LK1",
-              "groesse": "N"
+              "groesse": "N",
+              "auswahl": []
             },
             {
               "fall": "LK3",
-              "groesse": "verschiebung"
+              "groesse": "verschiebung",
+              "auswahl": []
             }
           ],
           "beschreibung": ""
@@ -1652,23 +1656,28 @@
           "diagramme": [
             {
               "fall": "LK1",
-              "groesse": "M"
+              "groesse": "M",
+              "auswahl": []
             },
             {
               "fall": "LK1",
-              "groesse": "V"
+              "groesse": "V",
+              "auswahl": []
             },
             {
               "fall": "LK1",
-              "groesse": "N"
+              "groesse": "N",
+              "auswahl": []
             },
             {
               "fall": "LK1",
-              "groesse": "lagerkraefte"
+              "groesse": "lagerkraefte",
+              "auswahl": []
             },
             {
               "fall": "LK2",
-              "groesse": "verschiebung"
+              "groesse": "verschiebung",
+              "auswahl": []
             }
           ],
           "beschreibung": ""
@@ -1772,19 +1781,23 @@
           "diagramme": [
             {
               "fall": "LK1",
-              "groesse": "M_y"
+              "groesse": "M_y",
+              "auswahl": []
             },
             {
               "fall": "LK1",
-              "groesse": "M_z"
+              "groesse": "M_z",
+              "auswahl": []
             },
             {
               "fall": "LK1",
-              "groesse": "N"
+              "groesse": "N",
+              "auswahl": []
             },
             {
               "fall": "LK3",
-              "groesse": "verschiebung"
+              "groesse": "verschiebung",
+              "auswahl": []
             }
           ],
           "beschreibung": ""
@@ -9210,35 +9223,43 @@
           "diagramme": [
             {
               "fall": "LK1",
-              "groesse": "N"
+              "groesse": "N",
+              "auswahl": []
             },
             {
               "fall": "LK1",
-              "groesse": "V"
+              "groesse": "V",
+              "auswahl": []
             },
             {
               "fall": "LK1",
-              "groesse": "M"
+              "groesse": "M",
+              "auswahl": []
             },
             {
               "fall": "LK1",
-              "groesse": "verschiebung"
+              "groesse": "verschiebung",
+              "auswahl": []
             },
             {
               "fall": "LK1",
-              "groesse": "verdrehung"
+              "groesse": "verdrehung",
+              "auswahl": []
             },
             {
               "fall": "LK1",
-              "groesse": "lagerkraefte"
+              "groesse": "lagerkraefte",
+              "auswahl": []
             },
             {
               "fall": "LF2",
-              "groesse": "M"
+              "groesse": "M",
+              "auswahl": []
             },
             {
               "fall": "LF3",
-              "groesse": "M"
+              "groesse": "M",
+              "auswahl": []
             }
           ],
           "beschreibung": ""
@@ -10058,39 +10079,48 @@
           "diagramme": [
             {
               "fall": "LK1",
-              "groesse": "N"
+              "groesse": "N",
+              "auswahl": []
             },
             {
               "fall": "LK1",
-              "groesse": "V_y"
+              "groesse": "V_y",
+              "auswahl": []
             },
             {
               "fall": "LK1",
-              "groesse": "V_z"
+              "groesse": "V_z",
+              "auswahl": []
             },
             {
               "fall": "LK1",
-              "groesse": "T"
+              "groesse": "T",
+              "auswahl": []
             },
             {
               "fall": "LK1",
-              "groesse": "M_y"
+              "groesse": "M_y",
+              "auswahl": []
             },
             {
               "fall": "LK1",
-              "groesse": "M_z"
+              "groesse": "M_z",
+              "auswahl": []
             },
             {
               "fall": "LK1",
-              "groesse": "verschiebung"
+              "groesse": "verschiebung",
+              "auswahl": []
             },
             {
               "fall": "LK1",
-              "groesse": "lagerkraefte"
+              "groesse": "lagerkraefte",
+              "auswahl": []
             },
             {
               "fall": "LF2",
-              "groesse": "T"
+              "groesse": "T",
+              "auswahl": []
             }
           ],
           "beschreibung": ""
@@ -16599,19 +16629,23 @@
           "diagramme": [
             {
               "fall": "LK1",
-              "groesse": "M"
+              "groesse": "M",
+              "auswahl": []
             },
             {
               "fall": "LK1",
-              "groesse": "V"
+              "groesse": "V",
+              "auswahl": []
             },
             {
               "fall": "LK1",
-              "groesse": "lagerkraefte"
+              "groesse": "lagerkraefte",
+              "auswahl": []
             },
             {
               "fall": "LK2",
-              "groesse": "verschiebung"
+              "groesse": "verschiebung",
+              "auswahl": []
             }
           ],
           "beschreibung": ""
@@ -17110,23 +17144,28 @@
           "diagramme": [
             {
               "fall": "LK1",
-              "groesse": "M_y"
+              "groesse": "M_y",
+              "auswahl": []
             },
             {
               "fall": "LK1",
-              "groesse": "M_z"
+              "groesse": "M_z",
+              "auswahl": []
             },
             {
               "fall": "LK1",
-              "groesse": "N"
+              "groesse": "N",
+              "auswahl": []
             },
             {
               "fall": "LK1",
-              "groesse": "verschiebung"
+              "groesse": "verschiebung",
+              "auswahl": []
             },
             {
               "fall": "LK1",
-              "groesse": "lagerkraefte"
+              "groesse": "lagerkraefte",
+              "auswahl": []
             }
           ],
           "beschreibung": ""

@@ -431,4 +431,24 @@ SAETZE: Dict[str, str] = {
     "{durchbiegung} gegenüber den Auflagern": "{durchbiegung} from the [Auflager:pl]",
     "{groessen} in {einheit} gegenüber den Auflagern":
         "{groessen} in {einheit} from the [Auflager:pl]",
+    (
+        "Aus {n} {n:Kombination|Kombinationen}. Werte aus verschiedenen Kombinationen wirken nicht"
+        " gleichzeitig."):
+        (
+            "From {n} {n:combination|combinations}. Values from different combinations do not act "
+            "at the same time."),
+    "Grösster Wert: {wert}, {stab} bei x = {x} m, aus «{fall}»":
+        "Largest value: {wert}, {stab} at x = {x} m, from “{fall}”",
+    "Kleinster Wert: {wert}, {stab} bei x = {x} m, aus «{fall}»":
+        "Smallest value: {wert}, {stab} at x = {x} m, from “{fall}”",
+    "Im Bild je Wert der grösste Betrag.": "The picture shows the largest magnitude of each value.",
+    "Keine Kombination dafür.": "No combination for this.",
+    "Noch keine Kombination gewählt.": "No combination selected yet.",
+    "Unter «Statik-Analyse» die Kombinationen anklicken, die zählen.":
+        "Under “Static analysis”, click on the combinations that count.",
+    "aus «{fall}»": "from “{fall}”",
+    "{name}, grösst": "{name}, largest",
+    "{name}, kleinst": "{name}, smallest",
+    "{stab} bei x = {x} m, aus «{fall}»": "{stab} at x = {x} m, from “{fall}”",
+    "{wert} aus «{fall}»": "{wert} from “{fall}”",
 }

@@ -1,5 +1,5 @@
 ---
-erzeugt: e36dc63a165e
+erzeugt: 2b801ebabeda
 art: modul
 tags: [modul]
 ---
@@ -169,3 +169,4 @@ def rechne(self, e: Eingaben, p: Protokoll) -> Ausfuehrung
 ## Gebraucht von
 
 - [[opencivil.projekt.aufbau.aus_system]]
+- [[opencivil.stabwerk.umhuellende]]

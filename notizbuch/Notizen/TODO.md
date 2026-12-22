@@ -234,9 +234,8 @@ Die alte Liste mit allem Erledigten steht in git:
 
 Je App zuerst ein Plan, den der Benutzer freigibt (2026-12-22).
 
-- [ ] **Lastkombinationen, Teil 2 und 3:** die Umhüllende als Diagramm in
-      den Balkensystemen, dann die Querschnittsanalyse, die je Nachweis die
-      richtige Art nimmt. Freigegeben am 2026-12-22 ([[Entscheide]]).
+- [ ] **Lastkombinationen, Teil 3:** die Querschnittsanalyse nimmt aus dem
+      Balkensystem je Nachweis die richtige Art. Freigegeben am 2026-12-22 ([[Entscheide]]).
 
 - [ ] **Verbindungen.** Im Holzbau nach SIA 265 Stabdübel, Schrauben und
       Nägel; im Stahlbau nach SIA 263 Schrauben, Schweissnähte,
@@ -450,8 +449,7 @@ Je App zuerst ein Plan, den der Benutzer freigibt (2026-12-22).
       gibt es seit 2026-11-26, HALFEN HDB seit 2026-11-27);
       Sicherung gegen Totaleinsturz (4.3.6.7).
 
-- [ ] **Balkensysteme, nächste Schritte:** Umhüllende der Kombinationen,
-      Theorie 2. Ordnung, Schubverformung, schiefe Lager, und die
+- [ ] **Balkensysteme, nächste Schritte:** Theorie 2. Ordnung, Schubverformung, schiefe Lager, und die
       Schnittgrössen eines Stabs als Einwirkung einer Platte oder
       Querschnittsanalyse.
 

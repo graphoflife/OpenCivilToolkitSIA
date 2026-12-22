@@ -1,5 +1,5 @@
 ---
-erzeugt: 1c898f2527a8
+erzeugt: 0b73d5509d42
 art: modul
 tags: [modul]
 ---
@@ -14,7 +14,10 @@ nachrechnen kann: das System in Tabellen, die Ansaetze – Steifigkeitsmatrix
 eines Stabs, Drehung, Bettung, arbeitsgleiche Lasten, Gleichungssystem –,
 die Matrizen mit Zahlen, solange sie klein genug sind, und je Lastfall und
 Kombination die Verschiebungen der Knoten, die Kraefte an den Stabenden, die
-Lagerkraefte, die Extremwerte und die Gleichgewichtsprobe.
+Lagerkraefte, die Extremwerte und die Gleichgewichtsprobe. Davor je
+Grenzzustand die Umhuellende ([[opencivil.stabwerk.umhuellende|umhuellende]]); von
+den Kombinationen, die sich selbst bildeten, stehen dann nur die
+massgebenden ausgeschrieben da.
 
 
 ## EBEN UND IM RAUM
@@ -50,6 +53,27 @@ def schreiben(p: Protokoll, system: 'Stabwerksrechnung', befund: 'Systembefund')
 ```
 
 Die ganze Herleitung eines gerechneten Systems.
+
+### _umhuellende
+
+```python
+def _umhuellende(p: Protokoll, art: Art, befund: 'Systembefund') -> None
+```
+
+Je Grenzzustand mit mehr als einer Kombination: je Stab und Groesse der
+kleinste und der groesste Wert, und aus welcher. Im Gebrauch dazu je Feld
+die strengste Durchbiegung.
+
+### _nicht_ausgeschrieben
+
+```python
+def _nicht_ausgeschrieben(p: Protokoll, art: Art, befund: 'Systembefund') -> Set[str]
+```
+
+Welche Kombinationen nur in den Tabellen stehen: die sich selbst
+bildeten und im ganzen System nichts bestimmen
+([[opencivil.stabwerk.umhuellende#massgebende|massgebende]]). Dreissig Mal alle
+Lager und Stabenden liest niemand.
 
 ### halt_text
 
@@ -156,13 +180,24 @@ def _extremwerte(p: Protokoll, art: Art, verlaeufe) -> None
 Kleinster und groesster Wert je Stab und Groesse – dazu je Feld die
 groesste Durchbiegung, wie der Bildschirm sie zeigt.
 
+### _groessen
+
+```python
+def _groessen(art: Art) -> List[Tuple[str, str, str, float, int]]
+```
+
+Wovon die Herleitung Extremwerte nennt, je ihr Feld im Verlauf, Zeichen,
+Einheit, Faktor dazu und Stellen: die Schnittgroessen, dann die
+Durchbiegungen.
+
 ### _felder
 
 ```python
-def _felder(p: Protokoll, art: Art, verlaeufe) -> None
+def _felder(p: Protokoll, art: Art, werte: Sequence[Tuple[Feldwert, str]], mit_fall: bool=False) -> None
 ```
 
-Je Feld seine groesste Durchbiegung mit L/w ([[opencivil.stabwerk.felder|felder]]).
+Je Feld seine groesste Durchbiegung mit L/w ([[opencivil.stabwerk.felder|felder]]),
+mit `mit_fall` dazu die Kombination, aus der sie kommt.
 
 ### _gleichgewicht
 
@@ -193,6 +228,7 @@ def matrix_latex(zeilen: Sequence[Sequence[float]], faktor: float) -> str
 - `GLEICHUNGSSYSTEM_LATEX = '\\mathbf{K} = \\sum_{\\text{Stäbe}} \\mathbf{T}^{\\mathsf{T}} \\cdot…` – Das Gleichungssystem in Zeichen.
 - `VORGEGEBEN_LATEX = '\\mathbf{F} = \\mathbf{F}_L - \\mathbf{K}_{fs} \\cdot \\mathbf{u}_s …` – Ein Lager, das sich verschiebt: fest gehalten geht seine Verschiebung ueber die Steifigkeit der Staebe ein, an einer Feder mit ihrem Fusspunkt.
 - `EINHEITEN = {'N': 'kN', 'V_y': 'kN', 'V_z': 'kN', 'T': 'kNm', 'M_y': 'kNm', 'M_z'…` – Je Schnittgroesse im Raum ihre Einheit – Kraefte in kN, Momente in kNm.
+- `_AUS = T('aus', zusammenhang='herkunft')` – Die Spalte mit der Kombination, aus der ein Wert kommt.
 
 ## Braucht
 
@@ -210,6 +246,7 @@ def matrix_latex(zeilen: Sequence[Sequence[float]], faktor: float) -> str
 - [[opencivil.stabwerk.rechnung]]
 - [[opencivil.stabwerk.stab]]
 - [[opencivil.stabwerk.system]]
+- [[opencivil.stabwerk.umhuellende]]
 
 ## Gebraucht von
 

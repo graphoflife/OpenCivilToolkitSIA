@@ -7,6 +7,50 @@ Wer das Werkzeug bloss benutzen will, liest [README.md](../../README.md).
 
 ---
 
+## 2026-12-22 · Umhüllende der Kombinationen
+
+Der zweite Teil der Lastkombinationen ([[Entscheide]]). Am Hallenbinder des
+Startprojekts bilden sich gut 30 Kombinationen; einzeln angesehen sagt keine
+davon, was massgebend ist. Neu lässt sich an einem Diagramm der
+Balkensysteme, in der Ebene und im Raum, statt eines Falls eine Umhüllende
+wählen: GZT, GZG über alle drei Arten oder nur selten, häufig, quasi-ständig,
+oder eine eigene aus Kombinationen, die man anklickt.
+
+Das Bild zeigt je Stab die grösste und die kleinste Linie mit dem Band
+dazwischen, darunter den grössten und den kleinsten Wert mit Stab, Stelle und
+Kombination: «Grösster Wert: M = 161.8 kNm, L4 bei x = 6.00 m, aus «GZT: Wind
++ Schnee»». Beim Darüberfahren steht an jeder Stelle, aus welcher Kombination
+sie kommt. Die Lagerkräfte zeigen im Bild den grössten Betrag, in der Tabelle
+beide Enden.
+
+Warum so gebaut:
+
+- **An jeder Stelle gerechnet, nicht aus Bildern überlagert.** Die
+  Extremwerte kommen aus dem Verlauf jeder Kombination, genau, und stehen
+  als Stelle in der Linie; an einem Sprung zählt jede Seite für sich
+  (`opencivil/stabwerk/umhuellende.py`). `tests/test_umhuellende.py`
+  vergleicht mit jeder Kombination einzeln.
+- **«Verschiebung» wird zur Durchbiegung.** Ein verschobenes System gibt es
+  nur je Fall; gegenüber den Auflagern dagegen zählt der grösste Wert.
+- **Werte verschiedener Kombinationen wirken nicht zusammen**, das sagt ein
+  Satz unter jedem Bild: M und N aus zwei Zeilen dürfen nicht in denselben
+  Nachweis.
+- **Der Bericht schreibt nur aus, was etwas bestimmt.** Lastfälle und
+  Kombinationen von Hand immer, eine selbst gebildete nur, wenn sie im
+  ganzen System einen Extremwert oder die strengste Durchbiegung gibt; ein
+  Satz nennt, wie viele nur in der Tabelle stehen. Am Hallenbinder sind es
+  gut 1600 Zeilen weniger.
+- **Die Zusammenfassung rechts** führt die selbst gebildeten nicht mehr
+  einzeln, sondern je Art in einer Zeile.
+- **Datenfassung 16:** ein Diagramm merkt sich die eigene Wahl. Alte Dateien
+  haben keine und rechnen wie vorher.
+
+Dabei gefunden: das Diagramm «Lagerkräfte» eines Systems mit Linienlager oder
+Bettung zeigte seinen Satz zur Summe nicht, sondern einen Fehler – die Seite
+suchte ihn am falschen Ort. Behoben.
+
+---
+
 ## 2026-12-22 · Lastkombinationen, die sich selbst bilden
 
 Bis jetzt legte man jede Kombination von Hand an und tippte jeden Beiwert.

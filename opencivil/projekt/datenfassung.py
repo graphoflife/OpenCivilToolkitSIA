@@ -437,6 +437,16 @@ def art_der_kombinationen(roh: Any) -> Tuple[Any, List[str]]:
         "nichts.", namen=aufgezaehlt(namen))]
 
 
+def eigene_umhuellende(roh: Any) -> Tuple[Any, List[str]]:
+    """
+    Der Uebergang zu den Umhuellenden (2026-12-22): ein Diagramm eines
+    Balkensystems nennt neu die Kombinationen einer Umhuellenden aus eigener
+    Wahl. Einer alten Datei fehlt die Wahl, und keines ihrer Diagramme zeigt
+    eine Umhuellende.
+    """
+    return roh, []
+
+
 #: Die Uebergaenge, der erste von Datenfassung 0 nach 1.
 UEBERGAENGE: Tuple[Uebergang, ...] = (
     Uebergang(ohne_nummer),
@@ -454,6 +464,7 @@ UEBERGAENGE: Tuple[Uebergang, ...] = (
     Uebergang(bewehrte_stuetzmauern),
     Uebergang(bauart_der_stuetzmauern),
     Uebergang(art_der_kombinationen),
+    Uebergang(eigene_umhuellende),
 )
 
 #: Die Datenfassung von heute -- so viele Uebergaenge gibt es.

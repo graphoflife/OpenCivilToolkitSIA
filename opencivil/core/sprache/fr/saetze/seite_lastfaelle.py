@@ -36,7 +36,6 @@ SAETZE: Dict[str, str] = {
     "von selbst, {formel}": "automatique, {formel}",
     "von selbst, {formel} · dazu {n} {n:Last|Lasten}":
         "automatique, {formel} · plus {n} {n:charge|charges}",
-    "{name} (Kombination)": "{name} (combinaison)",
     "{n} {n:Lastfall|Lastfälle}": "{n} {n:cas de charge|cas de charge}",
     "– Fall wählen –": "– choisir un cas –",
     "– kein Lastfall –": "– [Lastfall:aucun] –",
@@ -61,4 +60,10 @@ SAETZE: Dict[str, str] = {
     "Welche Einwirkung der Lastfall ist": "De quelle [Einwirkung:sg] relève [Lastfall:le]",
     "Wofür die Fläche genutzt wird": "À quoi sert la surface",
     "– gibt es nicht mehr, einen Fall wählen –": "– n’existe plus, choisir un cas –",
+    "Umhüllende": "Enveloppe",
+    "Aus der Wahl nehmen": "Retirer du choix",
+    "{n} {n:gewählte Kombination gibt es|gewählte Kombinationen gibt es} nicht mehr.":
+        "{n} {n:combinaison choisie n’existe|combinaisons choisies n’existent} plus.",
+    "Welcher Lastfall, welche Kombination oder welche Umhüllende":
+        "Choisir [Lastfall:un], une combinaison ou une enveloppe",
 }

@@ -1,5 +1,5 @@
 ---
-erzeugt: 3f8731f579cc
+erzeugt: 38f47ea24952
 art: modul
 tags: [modul]
 ---
@@ -302,7 +302,7 @@ wie sie ihre Zahlen speichert, sagen [[opencivil.projekt.staebe#MitStabnetz._zah
 - `LAGERFELDER: Tuple[str, ...]` – Die Richtungen eines Lagers, in der Folge der Vorwahlen in [[opencivil.projekt.staebe#MitStabnetz|LAGERARTEN]] – Felder des Lagers wie des Lagers im Rechenkern.
 - `LAGERARTEN: Mapping[str, Tuple[str, ...]]` – Die Vorwahlen eines Lagers – je Richtung frei oder fest.
 - `LINIENLAGER: Tuple[str, ...]` – Die Richtungen eines Linienlagers – Felder der Linie wie des Stabs im Rechenkern.
-- `NEUE_DIAGRAMME: Tuple[str, ...]` – Was ein frisches System von der GZT zeigt – dazu die Verschiebung der GZG.
+- `NEUE_DIAGRAMME: Tuple[str, ...]` – Was ein frisches System von der GZT zeigt – dazu die Verschiebung im Gebrauch.
 - `LAUFRICHTUNGEN: Tuple[Tuple[float, ...], ...]` – Wohin eine neue Linie laeuft, wie herum sie auch gezeichnet ist: in die erste dieser Richtungen, auf der sie nicht senkrecht steht. Keine: wie gezeichnet. Die Oberflaeche legt danach Anfang und Ende.
 - `TEILE: Tuple[Teilart, ...]` – Die Arten seiner Teile mit Kennung, gebaut aus den Klassen unten ([[opencivil.projekt.staebe#stabteile|stabteile]]).
 - `KNOTEN: type`
@@ -445,10 +445,12 @@ Ein Lager – eine der [[opencivil.projekt.staebe#MitStabnetz|LAGERARTEN]], einz
 #### MitStabnetz.diagramm
 
 ```python
-def diagramm(self, fall: Any, groesse: str) -> Any
+def diagramm(self, fall: Any, groesse: str, **felder: Any) -> Any
 ```
 
-Ein Diagramm der Statik-Analyse – `fall` ein Lastfall oder eine Kombination.
+Ein Diagramm der Statik-Analyse – `fall` ein Lastfall, eine
+Kombination oder, wo das System sie hat, eine Umhuellende
+([[opencivil.stabwerk.umhuellende#Umfang|Umfang]]).
 
 #### MitStabnetz.stablast
 
@@ -540,8 +542,9 @@ Knoten, Linie, Lager und Querschnitt (Benutzer, 2026-10-19), aber mit
 den Lastfaellen Eigengewicht – es kommt von selbst –, Auflast und
 Nutzlast, die beiden ohne Last; die Kombinationen bilden sich selbst
 (Benutzer, 2026-12-22; bis dahin GZT, «GZT günstig» und GZG von Hand).
-Dazu die Diagramme [[opencivil.projekt.staebe#MitStaeben|NEUE_DIAGRAMME]] der Tragsicherheit mit der
-Nutzlast und die Verschiebung im seltenen Lastfall mit ihr, und das
+Dazu die Diagramme [[opencivil.projekt.staebe#MitStaeben|NEUE_DIAGRAMME]] als Umhuellende der
+Tragsicherheit und die Verschiebung im seltenen Lastfall mit der
+Nutzlast, und das
 Material M1, ein Beton – der erste des
 Projekts, damit ein gezeichneter Stab gleich eines hat
 ([[opencivil.projekt.materialfelder#ersten_setzen|ersten_setzen]]).
@@ -670,6 +673,7 @@ Teilt eine Linie bei `stelle` m ab ihrem Anfang – siehe
 - [[opencivil.stabwerk.modell]]
 - [[opencivil.stabwerk.querschnitte]]
 - [[opencivil.stabwerk.stabquerschnitt]]
+- [[opencivil.stabwerk.umhuellende]]
 - [[opencivil.stahlprofile.tabelle]]
 
 ## Gebraucht von

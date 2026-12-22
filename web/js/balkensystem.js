@@ -671,6 +671,8 @@ export function statikInhalt(system) {
   const art = systemart(system.kennung);
   return diagrammzeilen(system, {
     groessen: () => systemkatalog(art, 'diagrammgroessen'), vorlage: systemkatalog(art, 'klassen', 'diagramm'),
+    // Analytisch sagt eine Kombination nicht, wofür sie gilt.
+    huellen: 'automatisch' in system ? katalog('faelle', 'umhuellende') : [],
   });
 }
 

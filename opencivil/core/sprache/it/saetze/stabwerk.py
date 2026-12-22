@@ -408,4 +408,40 @@ SAETZE: Dict[str, str] = {
             "supera (per impostazione, non verificato [Norm:nel]). Valgono a breve termine, con "
             "l’E inserito e [Querschnitt:il] non fessurata; [Riss:i] e [Kriechen:il] non sono "
             "considerate."),
+    "aus|herkunft": "da",
+    "Der grösste und der kleinste Wert aus allen Kombinationen der Tragsicherheit":
+        "Il valore più grande e il più piccolo tra tutte le combinazioni per [Tragsicherheit:il]",
+    "Der grösste und der kleinste Wert aus allen Kombinationen des Gebrauchs":
+        (
+            "Il valore più grande e il più piccolo tra tutte le combinazioni per "
+            "[Gebrauchstauglichkeit:il]"),
+    "Der grösste und der kleinste Wert aus den Kombinationen, die angeklickt sind":
+        "Il valore più grande e il più piccolo tra le combinazioni selezionate",
+    "Der grösste und der kleinste Wert aus den häufigen Kombinationen":
+        "Il valore più grande e il più piccolo tra le combinazioni frequenti",
+    "Der grösste und der kleinste Wert aus den quasi-ständigen Kombinationen":
+        "Il valore più grande e il più piccolo tra le combinazioni quasi permanenti",
+    "Der grösste und der kleinste Wert aus den seltenen Kombinationen":
+        "Il valore più grande e il più piccolo tra le combinazioni rare",
+    (
+        "Der kleinste und der grösste Wert aus {n} Kombinationen, je mit der, aus der er kommt. "
+        "Werte aus verschiedenen Kombinationen wirken nicht gleichzeitig."):
+        (
+            "Il valore più piccolo e il più grande tra {n} combinazioni, ciascuno con quella da "
+            "cui proviene. Valori di combinazioni diverse non agiscono contemporaneamente."),
+    "Umhüllende GZT": "Inviluppo SLU",
+    "Umhüllende GZG": "Inviluppo SLE",
+    "Umhüllende GZG selten": "Inviluppo SLE raro",
+    "Umhüllende GZG häufig": "Inviluppo SLE frequente",
+    "Umhüllende GZG quasi-ständig": "Inviluppo SLE quasi permanente",
+    "Umhüllende, eigene Wahl": "Inviluppo, scelta propria",
+    (
+        "Ausgeschrieben sind die Lastfälle, die Kombinationen von Hand und die, die im ganzen "
+        "System etwas bestimmen: den kleinsten oder den grössten Wert einer Schnittgrösse oder die"
+        " strengste Durchbiegung. {n} {n:weitere steht|weitere stehen} nur in den Tabellen oben."):
+        (
+            "Sono riportati per esteso [Lastfall:i], le combinazioni a mano e quelle che "
+            "determinano qualcosa nell’intero sistema: il valore più piccolo o più grande di "
+            "[Schnittgrösse:un] o [Durchbiegung:il] più severa. {n} {n:altra figura|altre "
+            "figurano} solo nelle tabelle qui sopra."),
 }

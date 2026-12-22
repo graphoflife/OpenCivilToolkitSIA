@@ -1,5 +1,5 @@
 ---
-erzeugt: 9c684df462f4
+erzeugt: 8247a8e4d0c3
 art: modul
 tags: [modul]
 ---
@@ -9,8 +9,8 @@ tags: [modul]
 
 ## VERANTWORTUNG
 
-Was die Seite an einem Lastfall und einer Kombination wählen lässt
-([[opencivil.web.falldaten#katalog|katalog]]), und was sich an einem Bauteil selbst bildete
+Was die Seite an einem Lastfall, einer Kombination und einem Diagramm wählen
+lässt ([[opencivil.web.falldaten#katalog|katalog]]), und was sich an einem Bauteil selbst bildete
 ([[opencivil.web.falldaten#automatik|automatik]]): je Lastfall seine Beiwerte und je Kombination ihr Name,
 wofür sie gilt und ihre Beiwerte. Die Seite rechnet davon nichts, sie zeigt
 es nur; gespeichert ist es nirgends.
@@ -45,6 +45,7 @@ welchem Titel sie steht.
 - [[opencivil.core.wahl]]
 - [[opencivil.einwirkungen.kombinationen]]
 - [[opencivil.einwirkungen.nutzlast]]
+- [[opencivil.stabwerk.umhuellende]]
 
 ## Gebraucht von
 

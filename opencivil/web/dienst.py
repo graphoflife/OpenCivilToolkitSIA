@@ -67,9 +67,10 @@ from opencivil.projekt.meldung import abbruch, ort, ort_von
 from opencivil.projekt.staebe import MitStabnetz, MitStaeben
 from opencivil.querschnitt import profilblech, vorlagen
 from opencivil.querschnitt.widerstandsflaeche import GROESSEN
+from opencivil.stabwerk.umhuellende import Umfang
 from opencivil.stahlprofile import lage as profillage
 from opencivil.web import (
-    fachwerkdaten, katalogdaten, loesungsdaten, speicher, zeichendaten, zeichengeometrie,
+    balkendaten, fachwerkdaten, katalogdaten, loesungsdaten, speicher, zeichendaten, zeichengeometrie,
 )
 from opencivil.web.anfrage import Anfrage, DienstFehler, GenaueZahl, Sprache
 from opencivil.web.umschlag import fehlerdaten, umschlag
@@ -651,6 +652,30 @@ def zeichnung(projekt: Projekt, kennung: str, fall: str = "") -> Dict[str, Any]:
                                   "Gerechnet sind: {gerechnet}.", fall=fall, teil=teil,
                                   gerechnet=", ".join(gerechnet)))
     return {"zeichnung": daten, "im_fall": art.im_fall.bilder(teil, befund, fall)}
+
+
+@anfrage
+def umhuellende(projekt: Projekt, kennung: str, umfang: Umfang, groessen: Sequence[str] = (),
+                auswahl: Sequence[str] = ()) -> Dict[str, Any]:
+    """
+    Der kleinste und der groesste Verlauf der ``groessen`` eines
+    Balkensystems ueber mehrere Kombinationen, ``huelle``: die eines
+    Grenzzustands oder die mit den Namen ``auswahl``
+    (:func:`~opencivil.web.balkendaten.umhuellung`) -- ``None``, wo das
+    System nicht rechnet. Fuer ein Bild, erst wenn jemand hinsieht.
+    """
+    if not isinstance(projekt.bauteil(kennung), MitStaeben):
+        raise DienstFehler(400, T("Eine Umhüllende gibt es nur im Balkensystem und im 3D-Balkensystem."))
+    lauf = speicher.Lauf(projekt)
+    teil = lauf.aufbau.bauteil(kennung)
+    befund = lauf.loesung_von(kennung).befunde.get(teil.objekt.rechnung.id)
+    if not balkendaten.faelle(befund):
+        return {"huelle": None}
+    unbekannt = [g for g in groessen if g not in balkendaten.groessen(befund)]
+    if unbekannt:
+        raise DienstFehler(400, T("Eine Grösse «{groesse}» hat dieses System nicht. Möglich sind: {groessen}.",
+                                  groesse=unbekannt[0], groessen=", ".join(balkendaten.groessen(befund))))
+    return {"huelle": balkendaten.umhuellung(befund, umfang, groessen, auswahl)}
 
 
 def _balkensystem(projekt: Projekt, kennung: str) -> MitStabnetz:

@@ -409,4 +409,43 @@ SAETZE: Dict[str, str] = {
             "jusqu’à lui ou celle qui passe au-dessus de lui (par défaut, non vérifié dans "
             "[Norm:le]). Elles valent à court terme, avec le E introduit et [Querschnitt:le] non "
             "fissurée ; [Riss:les] et [Kriechen:le] ne sont pas pris en compte."),
+    "aus|herkunft": "de",
+    "Der grösste und der kleinste Wert aus allen Kombinationen der Tragsicherheit":
+        (
+            "La plus grande et la plus petite valeur parmi toutes les combinaisons pour "
+            "[Tragsicherheit:le]"),
+    "Der grösste und der kleinste Wert aus allen Kombinationen des Gebrauchs":
+        (
+            "La plus grande et la plus petite valeur parmi toutes les combinaisons pour "
+            "[Gebrauchstauglichkeit:le]"),
+    "Der grösste und der kleinste Wert aus den Kombinationen, die angeklickt sind":
+        "La plus grande et la plus petite valeur parmi les combinaisons cochées",
+    "Der grösste und der kleinste Wert aus den häufigen Kombinationen":
+        "La plus grande et la plus petite valeur parmi les combinaisons fréquentes",
+    "Der grösste und der kleinste Wert aus den quasi-ständigen Kombinationen":
+        "La plus grande et la plus petite valeur parmi les combinaisons quasi permanentes",
+    "Der grösste und der kleinste Wert aus den seltenen Kombinationen":
+        "La plus grande et la plus petite valeur parmi les combinaisons rares",
+    (
+        "Der kleinste und der grösste Wert aus {n} Kombinationen, je mit der, aus der er kommt. "
+        "Werte aus verschiedenen Kombinationen wirken nicht gleichzeitig."):
+        (
+            "La plus petite et la plus grande valeur parmi {n} combinaisons, chacune avec celle "
+            "dont elle provient. Des valeurs de combinaisons différentes n’agissent pas en même "
+            "temps."),
+    "Umhüllende GZT": "Enveloppe ELU",
+    "Umhüllende GZG": "Enveloppe ELS",
+    "Umhüllende GZG selten": "Enveloppe ELS rare",
+    "Umhüllende GZG häufig": "Enveloppe ELS fréquente",
+    "Umhüllende GZG quasi-ständig": "Enveloppe ELS quasi permanente",
+    "Umhüllende, eigene Wahl": "Enveloppe, choix propre",
+    (
+        "Ausgeschrieben sind die Lastfälle, die Kombinationen von Hand und die, die im ganzen "
+        "System etwas bestimmen: den kleinsten oder den grössten Wert einer Schnittgrösse oder die"
+        " strengste Durchbiegung. {n} {n:weitere steht|weitere stehen} nur in den Tabellen oben."):
+        (
+            "Sont détaillés [Lastfall:les], les combinaisons à la main et celles qui déterminent "
+            "quelque chose dans tout le système : la plus petite ou la plus grande valeur "
+            "[Schnittgrösse:de] ou [Durchbiegung:le] la plus sévère. {n} {n:autre ne figure|autres"
+            " ne figurent} que dans les tableaux ci-dessus."),
 }

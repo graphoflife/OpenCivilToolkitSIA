@@ -18,7 +18,7 @@
   <link rel="stylesheet" href="./css/40-bericht.css?v=d3056883ca47">
   <link rel="stylesheet" href="./css/60-zeichenfenster.css?v=3fe2a5d329fc">
   <link rel="stylesheet" href="./css/70-notizbuch.css?v=3522d0ea3707">
-  <link rel="stylesheet" href="./css/80-skizzen.css?v=cd573e942ebc">
+  <link rel="stylesheet" href="./css/80-skizzen.css?v=b2f7d3ed1b48">
   <link rel="stylesheet" href="./css/90-python.css?v=bec24d055c16">
   <script type="importmap">
   {
@@ -28,11 +28,11 @@
       "./js/aktualisierung.js": "./js/aktualisierung.js?v=69eeef2cedfc",
       "./js/an_diagramme.js": "./js/an_diagramme.js?v=f429e0e8246e",
       "./js/analytisch.js": "./js/analytisch.js?v=6baaba5c5d46",
-      "./js/api.js": "./js/api.js?v=d5219794c51f",
+      "./js/api.js": "./js/api.js?v=f083d972c3b9",
       "./js/app.js": "./js/app.js?v=bfdf03223490",
       "./js/apps.js": "./js/apps.js?v=d4928ce736dc",
       "./js/arten.js": "./js/arten.js?v=a17d8c43666b",
-      "./js/balkensystem.js": "./js/balkensystem.js?v=ffb3ee57502c",
+      "./js/balkensystem.js": "./js/balkensystem.js?v=ada31db1e8ac",
       "./js/baum.js": "./js/baum.js?v=bffd1880a985",
       "./js/bausteine.js": "./js/bausteine.js?v=4abde3a7635d",
       "./js/beispiele.js": "./js/beispiele.js?v=9bbf9e0ace6c",
@@ -42,7 +42,7 @@
       "./js/bo_hang.js": "./js/bo_hang.js?v=ae10d7c9a4d7",
       "./js/bo_zeichnung.js": "./js/bo_zeichnung.js?v=16203cdf48ef",
       "./js/boeschung.js": "./js/boeschung.js?v=fb81927637ba",
-      "./js/bs_diagramme.js": "./js/bs_diagramme.js?v=d5137340df90",
+      "./js/bs_diagramme.js": "./js/bs_diagramme.js?v=2f8735949b04",
       "./js/bs_eigenschaften.js": "./js/bs_eigenschaften.js?v=b6da68e7539e",
       "./js/bs_symbole.js": "./js/bs_symbole.js?v=30194343b894",
       "./js/bs_teile.js": "./js/bs_teile.js?v=c69802a77e0a",
@@ -100,7 +100,7 @@
       "./js/konsole.js": "./js/konsole.js?v=1ab1521c8c01",
       "./js/kopierleiste.js": "./js/kopierleiste.js?v=b4f0783311f8",
       "./js/lagen.js": "./js/lagen.js?v=d1de89b1b40b",
-      "./js/lastfaelle.js": "./js/lastfaelle.js?v=b66bed1c8c4e",
+      "./js/lastfaelle.js": "./js/lastfaelle.js?v=8837b7a7fedd",
       "./js/markdown.js": "./js/markdown.js?v=95b8ac3d60df",
       "./js/maske.js": "./js/maske.js?v=942e2a9b8f2d",
       "./js/material.js": "./js/material.js?v=e119f06e4a3b",
@@ -175,11 +175,11 @@
       "./js/variablen.js": "./js/variablen.js?v=7af545f1ee32",
       "./js/zeichnen.js": "./js/zeichnen.js?v=d91a92918ea8",
       "./js/zustand.js": "./js/zustand.js?v=576f897ee775",
-      "./kern/notizbuch.json": "./kern/notizbuch.json?v=0a6e3b58cf5e",
-      "./kern/quellen.json": "./kern/quellen.json?v=cb2b28bc7ae4",
-      "./sprachen/en.json": "./sprachen/en.json?v=c285964263f4",
-      "./sprachen/fr.json": "./sprachen/fr.json?v=f7f4bb57fa00",
-      "./sprachen/it.json": "./sprachen/it.json?v=f7f798a01d08"
+      "./kern/notizbuch.json": "./kern/notizbuch.json?v=c37e37165542",
+      "./kern/quellen.json": "./kern/quellen.json?v=24665c02d1f5",
+      "./sprachen/en.json": "./sprachen/en.json?v=8236c4576f22",
+      "./sprachen/fr.json": "./sprachen/fr.json?v=bd953a713c23",
+      "./sprachen/it.json": "./sprachen/it.json?v=b9ae6aa17f6c"
     }
   }
   </script>
@@ -264,7 +264,7 @@
      in «Über» und die Einstellungen und zeigt nach einer Freigabe einmal,
      was neu ist. -->
 <!-- Fassung: geschrieben von «python3 -m opencivil.web.bruecke», nicht von Hand ändern -->
-<template id="fassung" data-fassung="1.5" data-datenfassung="15">
+<template id="fassung" data-fassung="1.5" data-datenfassung="16">
   <a href="https://github.com/graphoflife/OpenCivilToolkitSIA/releases" target="_blank" rel="noopener noreferrer">alle Fassungen</a>
   <ul lang="de">
     <li>Neue App «Schnee und Wind»: Aus Ort, Grundriss und Dach rechnet sie die Schneelast und die Windlast nach SIA 261 auf jede Fläche des Gebäudes, mit Bild für jede Windrichtung.</li>

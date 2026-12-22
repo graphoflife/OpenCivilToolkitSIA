@@ -1,5 +1,5 @@
 ---
-erzeugt: 76dc4e902b0f
+erzeugt: 7e9fd203bda8
 art: verzeichnis
 tags: [verzeichnis]
 ---
@@ -458,6 +458,7 @@ Je Modul der Bibliothek `opencivil` eine Seite, aus seinen Docstrings: was es ve
     - [[opencivil.stabwerk.stabquerschnitt]] – woher A und I eines Stabs kommen.
     - [[opencivil.stabwerk.stellen]] – die massgebenden Stellen eines Balkensystems fuer einen Querschnitt.
     - [[opencivil.stabwerk.system]] – das Stabwerk, eben und im Raum: Unbekannte, Zusammenbau, Loesen.
+    - [[opencivil.stabwerk.umhuellende]] – der kleinste und der grösste Wert über mehrere Kombinationen.
     - [[opencivil.stabwerk.verlauf]] – Schnittgroessen und Biegelinien laengs eines Stabs, eben und im Raum.
 - [[opencivil.stahlbau]] – Stahlquerschnitte nach SIA 263:2013.
     - [[opencivil.stahlbau.klasse]] – die Querschnittsklasse nach SIA 263:2013.

@@ -1,5 +1,5 @@
 ---
-erzeugt: f0df5c8a1743
+erzeugt: 96512ccedfa2
 art: modul
 tags: [modul]
 ---
@@ -355,7 +355,6 @@ massgebenden Stellen ihres Stabs als Lastfälle zurück, mit M_z, V_y und T.
 - [[opencivil.core.sprache]]
 - [[opencivil.decke.feld]]
 - [[opencivil.decke.schnitt]]
-- [[opencivil.einwirkungen.kombinationen]]
 - [[opencivil.fachwerkmodell.verfahren]]
 - [[opencivil.projekt.balkensystem]]
 - [[opencivil.projekt.balkensystem3d]]
@@ -377,6 +376,7 @@ massgebenden Stellen ihres Stabs als Lastfälle zurück, mit M_z, V_y und T.
 - [[opencivil.projekt.staebe]]
 - [[opencivil.querschnitt.geometrie]]
 - [[opencivil.querschnitt.gesetzwahl]]
+- [[opencivil.stabwerk.umhuellende]]
 
 ## Gebraucht von
 

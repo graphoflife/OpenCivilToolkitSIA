@@ -312,4 +312,5 @@ Sprache liegt als Vorlage in `tests/schnappschuss/beispiel.{en,fr,it}.md`.
       «führend» leading, prépondérant, dominante; «entlasten» relieve,
       soulager, scaricare; «Versammlung» assembly, réunion, riunione;
       «Achse» eines Fahrzeugs it «coppia di ruote», weil asse im Lexikon die
-      Achse des Querschnitts ist
+      Achse des Querschnitts ist; «Umhüllende» envelope, enveloppe,
+      inviluppo, «SLS envelope, characteristic»

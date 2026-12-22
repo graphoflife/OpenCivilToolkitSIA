@@ -1,5 +1,5 @@
 ---
-erzeugt: 455bd88f487b
+erzeugt: 439e917e5dbf
 art: modul
 tags: [modul]
 ---
@@ -371,8 +371,9 @@ es von ihm zeigt. Gerechnet wird damit nichts – das System rechnet jeden
 Fall; die Liste sagt nur, welche Diagramme rechts stehen.
 
 - `IM_ORT = T('Diagramm')`
-- `fall: str = ''` – Die Kennung eines Lastfalls (`LF1`) oder einer Kombination (`LK1`).
+- `fall: str = ''` – Die Kennung eines Lastfalls (`LF1`) oder einer Kombination (`LK1`) – oder eine Umhuellende ([[opencivil.stabwerk.umhuellende#Umfang|Umfang]]).
 - `groesse: str = einer_von(DIAGRAMMGROESSEN, 'M')`
+- `auswahl: List[str] = field(default_factory=list)` – Nur bei der Umhuellenden aus eigener Wahl: die Kennungen ihrer Kombinationen.
 
 ### BalkensystemEintrag
 

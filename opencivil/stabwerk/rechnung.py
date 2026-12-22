@@ -85,7 +85,7 @@ from opencivil.stabwerk.stabquerschnitt import (
 from opencivil.stabwerk.art import EBENE, RAUM, Art
 from opencivil.stabwerk.system import Ergebnis, Fall, Meldung, rechnen
 from opencivil.stabwerk.felder import Flucht, felder_messen, fluchten
-from opencivil.stabwerk.verlauf import Stabverlauf, verlaeufe
+from opencivil.stabwerk.verlauf import Extrem, Stabverlauf, verlaeufe
 
 
 #: Woraus ein Stab sein kann. Betonstahl ist keines; welche Kennwerte er
@@ -244,6 +244,7 @@ class Systembefund:
 
     _verlaeufe: Dict[str, Dict[str, Stabverlauf]] = field(default_factory=dict, repr=False)
     _fluchten: Optional[List[Flucht]] = field(default=None, repr=False)
+    _extreme: Dict[Tuple[str, str], Dict[str, Extrem]] = field(default_factory=dict, repr=False)
 
     @property
     def meldungen(self) -> List[Meldung]:
@@ -259,6 +260,13 @@ class Systembefund:
             felder_messen(self._fluchten, gerechnet)
             self._verlaeufe[fall] = gerechnet
         return self._verlaeufe[fall]
+
+    def extreme(self, fall: str, groesse: str) -> Dict[str, Extrem]:
+        """Je Stab der kleinste und der groesste Wert einer Groesse in einem Fall -- einmal gerechnet."""
+        if (fall, groesse) not in self._extreme:
+            self._extreme[fall, groesse] = {stab: v.extrem(groesse)
+                                            for stab, v in self.verlaeufe(fall).items()}
+        return self._extreme[fall, groesse]
 
     def lagerkraefte(self, fall: Fall) -> List[Lagerkraft]:
         """

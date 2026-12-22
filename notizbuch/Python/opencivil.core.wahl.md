@@ -1,5 +1,5 @@
 ---
-erzeugt: 970e40b30173
+erzeugt: d67bd5569c77
 art: modul
 tags: [modul]
 ---
@@ -126,6 +126,7 @@ einmal.
 - [[opencivil.spannungsanalyse.art]]
 - [[opencivil.stabwerk.eben]]
 - [[opencivil.stabwerk.modell]]
+- [[opencivil.stabwerk.umhuellende]]
 - [[opencivil.stahlbau.stabilitaet]]
 - [[opencivil.stahlprofile.bleche]]
 - [[opencivil.stuetzmauer.beton]]

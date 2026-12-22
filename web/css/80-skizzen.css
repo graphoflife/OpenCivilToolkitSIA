@@ -137,6 +137,9 @@
 }
 .bs-diagrammzeile-kopf { display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: 6px; align-items: center; }
 .bs-diagrammzeile-kopf select { min-width: 0; }
+/* Je Kombination ein Schalter -- es sind schnell vierzig. Gerollt wird das
+   Fenster: nur sein Stand bleibt beim Neuzeichnen (app.js, `ohneSprung`). */
+.bs-huellwahl { display: flex; flex-direction: column; gap: 4px; padding: 4px 2px; }
 
 /* Die Ergebnisse rechts: je Bild ein Blatt, Werte beim Darüberfahren. */
 .bs-diagramm-huelle { position: relative; }

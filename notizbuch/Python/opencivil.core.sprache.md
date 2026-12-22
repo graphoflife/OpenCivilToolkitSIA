@@ -1,5 +1,5 @@
 ---
-erzeugt: c187b65a82d4
+erzeugt: a9474ed7196c
 art: modul
 tags: [modul]
 ---
@@ -427,6 +427,7 @@ Setzt die Sprache einer Ausgabe, die keine nennt ([[opencivil.core.sprache#vorga
 - [[opencivil.stabwerk.stabquerschnitt]]
 - [[opencivil.stabwerk.stellen]]
 - [[opencivil.stabwerk.system]]
+- [[opencivil.stabwerk.umhuellende]]
 - [[opencivil.stahlbau.querschnitt]]
 - [[opencivil.stahlbau.schub]]
 - [[opencivil.stahlbau.stabilitaet]]

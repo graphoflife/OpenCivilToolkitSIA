@@ -1,5 +1,5 @@
 ---
-erzeugt: 66531cde2f86
+erzeugt: d3e0331ac312
 art: modul
 tags: [modul]
 ---
@@ -53,4 +53,5 @@ Nur die Standardbibliothek: das Werkzeug rechnet auch im Browser.
 - [[opencivil.stabwerk.stabquerschnitt]] – woher A und I eines Stabs kommen.
 - [[opencivil.stabwerk.stellen]] – die massgebenden Stellen eines Balkensystems fuer einen Querschnitt.
 - [[opencivil.stabwerk.system]] – das Stabwerk, eben und im Raum: Unbekannte, Zusammenbau, Loesen.
+- [[opencivil.stabwerk.umhuellende]] – der kleinste und der grösste Wert über mehrere Kombinationen.
 - [[opencivil.stabwerk.verlauf]] – Schnittgroessen und Biegelinien laengs eines Stabs, eben und im Raum.

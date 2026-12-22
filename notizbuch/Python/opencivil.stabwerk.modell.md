@@ -1,5 +1,5 @@
 ---
-erzeugt: ddf28656b38b
+erzeugt: 3f7a40b39af5
 art: modul
 tags: [modul]
 ---
@@ -330,6 +330,8 @@ Eine Kombination: je Lastfall ein Beiwert. Was nicht dasteht, zaehlt null.
 
 - `name: str`
 - `faktoren: Dict[str, float] = field(default_factory=dict)`
+- `art: Optional[Grenzzustand] = None` – Wofuer sie gilt – `None` im Balkensystem analytisch: dort sagt sie es nicht.
+- `gebildet: bool = False` – Ob sie sich aus den Einwirkungen selbst bildete – sonst ist sie von Hand.
 
 ### System
 
@@ -365,6 +367,7 @@ gewichteten Lastfaelle. Eben wie raeumlich: eine Last kann `mal`.
 
 - [[opencivil.core.sprache]]
 - [[opencivil.core.wahl]]
+- [[opencivil.einwirkungen.kombinationen]]
 - [[opencivil.stabwerk.raum]]
 
 ## Gebraucht von
@@ -385,5 +388,6 @@ gewichteten Lastfaelle. Eben wie raeumlich: eine Last kann `mal`.
 - [[opencivil.stabwerk.raumstab]]
 - [[opencivil.stabwerk.rechnung]]
 - [[opencivil.stabwerk.system]]
+- [[opencivil.stabwerk.umhuellende]]
 - [[opencivil.web.analytischdaten]]
 - [[opencivil.web.systemkatalog]]

@@ -1,5 +1,5 @@
 ---
-erzeugt: ffce3f5c8894
+erzeugt: 03dce54136b4
 art: modul
 tags: [modul]
 ---
@@ -265,6 +265,17 @@ bleiben alle von Hand, und sie rechnet wie vorher. Eine Kombination eines
 Balkensystems oder einer Decke sagt neu, wofuer sie gilt; das folgt aus
 ihren Beiwerten – hoechstens 1.0 und einer davon genau 1.0 heisst
 Gebrauch, seltene Lastfaelle –, und ein Satz sagt es.
+
+### eigene_umhuellende
+
+```python
+def eigene_umhuellende(roh: Any) -> Tuple[Any, List[str]]
+```
+
+Der Uebergang zu den Umhuellenden (2026-12-22): ein Diagramm eines
+Balkensystems nennt neu die Kombinationen einer Umhuellenden aus eigener
+Wahl. Einer alten Datei fehlt die Wahl, und keines ihrer Diagramme zeigt
+eine Umhuellende.
 
 ### angegebene_datenfassung
 

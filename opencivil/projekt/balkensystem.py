@@ -400,9 +400,15 @@ class StatikdiagrammEintrag(Beschreibung):
     IM_ORT = T("Diagramm")
 
     fall: str = ""
-    """Die Kennung eines Lastfalls (``LF1``) oder einer Kombination (``LK1``)."""
+    """
+    Die Kennung eines Lastfalls (``LF1``) oder einer Kombination (``LK1``) --
+    oder eine Umhuellende (:class:`~opencivil.stabwerk.umhuellende.Umfang`).
+    """
 
     groesse: str = einer_von(DIAGRAMMGROESSEN, "M")
+
+    auswahl: List[str] = field(default_factory=list)
+    """Nur bei der Umhuellenden aus eigener Wahl: die Kennungen ihrer Kombinationen."""
 
 
 # ===========================================================================

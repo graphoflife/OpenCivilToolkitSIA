@@ -1,5 +1,5 @@
 ---
-erzeugt: 4486f9965e3d
+erzeugt: eb51559609ca
 art: modul
 tags: [modul]
 ---
@@ -239,11 +239,13 @@ Die ψ des Schnees auf der Bezugshöhe `h_0` in m – unter 60 m null.
 - [[opencivil.mauerwerk.werk]]
 - [[opencivil.projekt.aufbau.balkensystem]]
 - [[opencivil.projekt.aufbau.faelle]]
-- [[opencivil.projekt.beispiele]]
 - [[opencivil.projekt.decke]]
 - [[opencivil.projekt.einwirkungen]]
 - [[opencivil.projekt.mauerwerk]]
 - [[opencivil.projekt.staebe]]
 - [[opencivil.stabwerk.herleitung]]
+- [[opencivil.stabwerk.modell]]
 - [[opencivil.stabwerk.rechnung]]
+- [[opencivil.stabwerk.umhuellende]]
+- [[opencivil.web.balkendaten]]
 - [[opencivil.web.falldaten]]

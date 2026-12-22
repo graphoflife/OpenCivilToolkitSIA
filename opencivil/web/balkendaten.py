@@ -15,6 +15,9 @@ Oberflaeche, in den Einheiten der Anzeige -- kN, kNm, mm, mrad, Stellen in m:
   je Stab seine Lage und Proben der Schnittgroessen und der Verschiebung,
   je Knoten seine Verschiebung und Drehung -- oder dass seine Drehung nicht
   bestimmbar ist --, und die groesste Verschiebung;
+* ebenso die Umhuellende mehrerer Kombinationen (:func:`umhuellung`): je
+  Stab die kleinste und die groesste Linie, je Wert mit der Kombination, aus
+  der er kommt (:mod:`~opencivil.stabwerk.umhuellende`);
 * je Querschnitt sein Umriss fuer das Bildchen in seiner Zeile
   (:func:`umrisse`);
 * je Linie ihre Achsen, eben und im Raum (:func:`stabachsen`), fuer die
@@ -43,15 +46,17 @@ from __future__ import annotations
 
 import math
 from dataclasses import dataclass, field
-from typing import Any, Dict, List, Mapping, Optional, Tuple
+from typing import Any, Dict, List, Mapping, Optional, Sequence, Tuple
 
 from opencivil.core.einheiten import KN, KNM, KN_PRO_M, MM, MRAD
-from opencivil.stabwerk import art
+from opencivil.einwirkungen.kombinationen import Grenzzustand
+from opencivil.stabwerk import art, umhuellende
 from opencivil.stabwerk.rechnung import Stabwerksrechnung, Systembefund
 from opencivil.stabwerk.system import SUMMEN, UNBESTIMMT, Fall
-from opencivil.stabwerk.felder import feldwerte
-from opencivil.stabwerk.verlauf import Grenzwert, grenzwerte
+from opencivil.stabwerk.felder import Feldwert, feldwerte
 from opencivil.stabwerk.raum import TOLERANZ, Vektor
+from opencivil.stabwerk.umhuellende import Huellextrem, Huellwert, Umfang
+from opencivil.stabwerk.verlauf import Grenzwert, grenzwerte, massgebender
 from opencivil.web.anzeige import Anzeigegroesse, groessen_als_dict, zahl
 
 #: Wie viele Stuecke ein Stab im Bild mindestens hat -- dazu jede Grenze und jeder Extremwert.
@@ -181,6 +186,10 @@ def uebersicht(befund: Optional[Systembefund]) -> Dict[str, Any]:
         return {"gerechnet": False}
     e = befund.ergebnis
     d = _darstellung(befund)
+    # Eine Kombination, die sich selbst bildete, steht nicht fuer sich da --
+    # es sind schnell vierzig --, sondern in der Umhuellenden ihrer Art. Ihr
+    # eigenes Bild bringt seine Werte mit (:func:`verlauf`).
+    gebildet = {k.name for k in befund.gerechnet.kombinationen if k.gebildet}
     return {
         "gerechnet": True,
         "gueltig": e.gueltig,
@@ -190,7 +199,8 @@ def uebersicht(befund: Optional[Systembefund]) -> Dict[str, Any]:
         "summen_text": SUMMEN,
         "beweglich": list(e.beweglich),
         "unbekannte": len(e.unbekannte),
-        "faelle": [_fall(befund, d, f) for f in e.faelle],
+        "faelle": [_fall(befund, d, f) for f in e.faelle if f.name not in gebildet],
+        "huellen": _huellen(befund, d) if e.faelle else [],
         # Das Eigengewicht je Stab in kN/m -- das Zeichenfenster zeigt es im
         # Lastfall, der es bekommt; gewaehlt und geloescht wird es nicht.
         "eigengewicht": {stab: zahl(g, KN_PRO_M) for stab, g in befund.eigengewicht.items()},
@@ -205,10 +215,10 @@ def _fall(befund: Systembefund, d: Darstellung, fall: Fall) -> Dict[str, Any]:
     """
     verlaeufe = befund.verlaeufe(fall.name)
     staebe: Dict[str, Dict[str, Any]] = {name: {} for name in verlaeufe}
-    felder = {d.feld(g): g for g, _ in d.durchbiegungen}
+    felder = _durchbiegungsfelder(d)
     grenzen = {}
     for groesse, anzeige in d.groessen.items():
-        extreme = {name: v.extrem(d.feld(groesse)) for name, v in verlaeufe.items()}
+        extreme = befund.extreme(fall.name, d.feld(groesse))
         for name, e in extreme.items():
             staebe[name][groesse] = {wo: [x, anzeige.zahl(w)] for wo, (x, w) in (
                 ("kleinst", e.kleinst), ("groesst", e.groesst), ("massgebend", e.massgebend))}
@@ -221,11 +231,7 @@ def _fall(befund: Systembefund, d: Darstellung, fall: Fall) -> Dict[str, Any]:
         "staebe": staebe,
         "grenzen": grenzen,
         # Je Feld die groesste Durchbiegung mit L/w, wie in der Herleitung.
-        "felder": [
-            {"feld": f.feld.name, "kragarm": f.feld.kragarm, "L": f.feld.laenge or None,
-             "groesse": felder[f.groesse], "stab": f.stab, "x": f.x,
-             "wert": zahl(f.wert, MM), "verhaeltnis": f.verhaeltnis}
-            for f in feldwerte(verlaeufe, list(felder))],
+        "felder": [_feld(f, felder) for f in feldwerte(verlaeufe, list(felder))],
         # Dieselben Zeilen wie in der Herleitung -- mit den Summen von
         # Linienlager und Bettung, sonst gingen die Kraefte nicht auf.
         "lagerkraefte": [
@@ -235,8 +241,110 @@ def _fall(befund: Systembefund, d: Darstellung, fall: Fall) -> Dict[str, Any]:
     }
 
 
+def _durchbiegungsfelder(d: Darstellung) -> Dict[str, str]:
+    """Je Durchbiegung im Verlauf, wie die Darstellung sie nennt."""
+    return {d.feld(g): g for g, _ in d.durchbiegungen}
+
+
+def _feld(f: Feldwert, groessen: Mapping[str, str]) -> Dict[str, Any]:
+    return {"feld": f.feld.name, "kragarm": f.feld.kragarm, "L": f.feld.laenge or None,
+            "groesse": groessen[f.groesse], "stab": f.stab, "x": f.x,
+            "wert": zahl(f.wert, MM), "verhaeltnis": f.verhaeltnis}
+
+
 def _grenzwert(w: Grenzwert, anzeige: Anzeigegroesse) -> Dict[str, Any]:
     return {"stab": w.stab, "x": w.x, "wert": anzeige.zahl(w.wert)}
+
+
+# ===========================================================================
+# Die Umhuellende
+# ===========================================================================
+
+
+def _huellen(befund: Systembefund, d: Darstellung) -> List[Dict[str, Any]]:
+    """
+    Je Grenzzustand mit mehr als einer Kombination -- oder mit einer, die
+    sich selbst bildete, denn die steht sonst nirgends --, was
+    :func:`_fall` von einem Fall zeigt. Je Feld die strengste Durchbiegung
+    nur im Gebrauch.
+    """
+    felder = _durchbiegungsfelder(d)
+    kombinationen = befund.gerechnet.kombinationen
+    gebildet = {k.name for k in kombinationen if k.gebildet}
+    heraus = []
+    for zustand, umfang in umhuellende.JE_ART.items():
+        faelle = umhuellende.kombinationen_im(umfang, kombinationen)
+        if len(faelle) < 2 and not gebildet.intersection(faelle):
+            continue
+        grenzen = {}
+        for groesse, anzeige in d.groessen.items():
+            je_stab = umhuellende.extremwerte_je_stab(befund, faelle, d.feld(groesse))
+            grenzen[groesse] = _huellgrenzen(umhuellende.grenzen(je_stab), anzeige)
+        heraus.append({
+            "umfang": umfang.value, "name": umfang.beschriftung, "anzahl": len(faelle), "grenzen": grenzen,
+            "felder": [] if zustand is Grenzzustand.TRAGSICHERHEIT else [
+                {**_feld(f, felder), "fall": fall}
+                for f, fall in umhuellende.strengste_felder(befund, faelle, list(felder))],
+            "lagerkraefte": _huelllager(befund, d, faelle)})
+    return heraus
+
+
+def _huellgrenzen(e: Huellextrem, anzeige: Anzeigegroesse) -> Dict[str, Dict[str, Any]]:
+    massgebend, _ = massgebender([(e.kleinst, e.kleinst.wert), (e.groesst, e.groesst.wert)])
+    return {wo: {"stab": w.stab, "x": w.x, "wert": anzeige.zahl(w.wert), "fall": w.fall}
+            for wo, w in (("kleinst", e.kleinst), ("groesst", e.groesst), ("massgebend", massgebend))}
+
+
+def _huelllager(befund: Systembefund, d: Darstellung, faelle: Sequence[str]) -> List[Dict[str, Any]]:
+    """Je Lager der kleinste, der groesste und der massgebende Wert jeder Lagerkraft, je ``[Wert, Fall]``."""
+    heraus = []
+    for h in umhuellende.lager(befund, faelle):
+        massgebend = [massgebender([(f, w) for w, f in paar])[::-1] for paar in zip(h.kleinst, h.groesst)]
+        heraus.append({"wo": h.lager.wo, "knoten": h.lager.knoten, "summe": h.lager.summe, **{
+            wo: {g.zeichen: [g.zahl(w), fall] for g, (w, fall) in zip(d.lagerkraefte, werte)}
+            for wo, werte in (("kleinst", h.kleinst), ("groesst", h.groesst), ("massgebend", massgebend))}})
+    return heraus
+
+
+def umhuellung(befund: Systembefund, umfang: Umfang, groessen: Sequence[str],
+               auswahl: Sequence[str]) -> Dict[str, Any]:
+    """
+    Das Bild einer Umhuellenden: je Stab und Groesse der Darstellung die
+    beiden Linien, je Stelle ``[x, kleinst, Nr., groesst, Nr.]`` -- die Nr.
+    in ``faelle``, den Namen ihrer Kombinationen --, die Extremwerte je Stab
+    und ueber alle, und die Lagerkraefte. ``auswahl``: die Namen der
+    Kombinationen bei der eigenen Wahl. Ohne eine Kombination leer.
+    """
+    d = _darstellung(befund)
+    faelle = umhuellende.kombinationen_im(umfang, befund.gerechnet.kombinationen, auswahl)
+    kopf = {"umfang": umfang.value, "name": umfang.beschriftung, "faelle": faelle}
+    if not faelle:
+        return {**kopf, "staebe": {}, "knoten": {}, "grenzen": {}, "lagerkraefte": []}
+    nr = {fall: i for i, fall in enumerate(faelle)}
+    staebe = {stab: {"L": v.L, **d.lage(v), "linien": {}} for stab, v in befund.verlaeufe(faelle[0]).items()}
+    grenzen = {}
+    for groesse in groessen:
+        anzeige, feld = d.groessen[groesse], d.feld(groesse)
+
+        def spitze(w: Huellwert) -> List[Any]:
+            return [w.x, anzeige.zahl(w.wert), nr[w.fall]]
+
+        je_stab = umhuellende.extremwerte_je_stab(befund, faelle, feld)
+        for stab, stellen in umhuellende.linien(befund, faelle, feld, PROBEN_JE_STAB).items():
+            staebe[stab]["linien"][groesse] = {
+                "stellen": [[s.x, anzeige.zahl(s.kleinst[0]), nr[s.kleinst[1]],
+                             anzeige.zahl(s.groesst[0]), nr[s.groesst[1]]] for s in stellen],
+                "kleinst": spitze(je_stab[stab].kleinst), "groesst": spitze(je_stab[stab].groesst)}
+        grenzen[groesse] = _huellgrenzen(umhuellende.grenzen(je_stab), anzeige)
+    return {**kopf, "staebe": staebe, "grenzen": grenzen, "lagerkraefte": _huelllager(befund, d, faelle),
+            "summen_text": SUMMEN,
+            "knoten": {o.knoten: {"lage": [getattr(o, achse) for achse in d.achsen]}
+                       for o in befund.ergebnis.orte.values() if o.knoten}}
+
+
+# ===========================================================================
+# Ein Fall
+# ===========================================================================
 
 
 def verlauf(befund: Systembefund, name: str) -> Dict[str, Any]:
@@ -271,12 +379,19 @@ def verlauf(befund: Systembefund, name: str) -> Dict[str, Any]:
     groesste = max(v.groesste_verschiebung()[1] for v in verlaeufe.values())
     return {"fall": name, "kombination": fall.kombination, "staebe": staebe,
             "knoten": knoten, "groesste_verschiebung": zahl(groesste, MM),
+            # Was die Uebersicht je Fall hat -- die einer gebildeten Kombination nicht.
+            "werte": _fall(befund, d, fall),
             "unbestimmt_text": UNBESTIMMT}
 
 
 def faelle(befund: Optional[Systembefund]) -> List[str]:
     """Die Namen der gerechneten Faelle, Lastfaelle zuerst."""
     return [f.name for f in befund.ergebnis.faelle] if befund is not None else []
+
+
+def groessen(befund: Systembefund) -> List[str]:
+    """Wovon es Verlaeufe gibt -- wie die Darstellung sie nennt."""
+    return list(_darstellung(befund).groessen)
 
 
 def umrisse(system: Stabwerksrechnung) -> Dict[str, List[List[List[float]]]]:

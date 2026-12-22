@@ -26,7 +26,9 @@
  */
 
 import { api } from './api.js';
-import { gemeinsam, mitVar, wahlBlock, wahlSchalter } from './bausteine.js';
+import {
+  gemeinsam, hakenSchalter, mitVar, wahlBlock, wahlSchalter,
+} from './bausteine.js';
 import { namensfeld } from './maske.js';
 import {
   amKnoten, jaNein, meldungszeilen, teilAnlegen, zugleich,
@@ -418,54 +420,111 @@ export function ohneFall(zeile, eintrag) {
 }
 
 /**
+ * Die Umhüllende, die eine Diagrammzeile statt eines Falls zeigt -- ihre
+ * Stellung aus dem Katalog --, oder null.
+ */
+export const huelleVon = (zeile) => katalog('faelle', 'umhuellende').find((u) => u.wert === zeile.fall) ?? null;
+
+/** Bei der eigenen Wahl die Namen ihrer Kombinationen -- ohne die, die es nicht mehr gibt. */
+export const gewaehlteNamen = (zeile, eintrag) => zeile.auswahl.map((k) => fallname(eintrag, k)).filter((n) => n !== null);
+
+/** Was sich als Fall wählen lässt, in Gruppen -- eine Umhüllende nur, wo es Kombinationen dafür gibt. */
+function fallwahl(eintrag, zeile, huellen) {
+  const alle = alleKombinationen(eintrag);
+  const gruppe = (name, faelle) => faelle.map((f) => ({ wert: f.kennung, beschriftung: f.name, gruppe: name ?? f.gruppe }));
+  return [
+    ...gruppe(t('Lastfälle'), eintrag.lastfaelle),
+    ...huellen.filter((u) => u.wert === zeile.fall || (u.eigen ? alle.length : alle.some((k) => u.arten.includes(k.art))))
+      .map((u) => ({ wert: u.wert, beschriftung: u.beschriftung, gruppe: t('Umhüllende') })),
+    ...gruppe(t('Kombinationen'), eintrag.kombinationen),
+    ...gruppe(null, automatik(eintrag)?.kombinationen ?? []),
+  ];
+}
+
+/** Bei der eigenen Wahl je Kombination ein Schalter: zählt sie oder nicht. */
+function huellwahl(eintrag, zeile, aendern) {
+  const gewaehlt = new Set(zeile.auswahl);
+  const fehlen = zeile.auswahl.filter((k) => fallname(eintrag, k) === null);
+  const fertig = !eintrag.automatisch || automatik(eintrag);
+  return el('div.bs-huellwahl', {}, [
+    ...alleKombinationen(eintrag).map((k) => el('span.qa-stab', {}, [
+      hakenSchalter(gewaehlt.has(k.kennung), (an) => aendern((d) => {
+        d.auswahl = an ? [...d.auswahl, k.kennung] : d.auswahl.filter((x) => x !== k.kennung);
+      }), k.name),
+      el('span', { text: k.name }),
+    ])),
+    fehlen.length && fertig ? el('span.qa-stab', {}, [
+      el('button.weg', {
+        type: 'button', text: '×', title: t('Aus der Wahl nehmen'),
+        on: { click: () => aendern((d) => { d.auswahl = d.auswahl.filter((x) => !fehlen.includes(x)); }) },
+      }),
+      el('span.cad-hinweis-klein', {
+        text: t('{n} {n:gewählte Kombination gibt es|gewählte Kombinationen gibt es} nicht mehr.', { n: fehlen.length }),
+      }),
+    ]) : null,
+  ]);
+}
+
+/**
  * Welche Diagramme rechts stehen -- wie in der Spannung-Dehnung-Analyse: je
- * Zeile ein Fall, Lastfall oder Kombination, und was das Diagramm von ihm
- * zeigt (Benutzer, 2026-10-23), im Balkensystem wie in der Decke. Gerechnet
- * wird damit nichts, das Bauteil rechnet jeden Fall. Ein Fall, den es nicht
- * mehr gibt, steht als «– gibt es nicht mehr, einen Fall wählen –» da. `groessen(zeile)` gibt die
- * Stellungen des Schalters aus dem Katalog -- je Zeile, denn in der Decke
- * hat ein Träger andere als die Platte --, `vorlage` die Art einer neuen
- * Zeile.
+ * Zeile ein Fall, Lastfall, Kombination oder im Balkensystem eine Umhüllende
+ * (`huellen`, ihre Stellungen), und was das Diagramm von ihm zeigt
+ * (Benutzer, 2026-10-23), im Balkensystem wie in der Decke. Gerechnet wird
+ * damit nichts, das Bauteil rechnet jeden Fall. Ein Fall, den es nicht mehr
+ * gibt, steht als «– gibt es nicht mehr, einen Fall wählen –» da.
+ * `groessen(zeile)` gibt die Stellungen des Schalters aus dem Katalog -- je
+ * Zeile, denn in der Decke hat ein Träger andere als die Platte --,
+ * `vorlage` die Art einer neuen Zeile.
  * `zusatz(zeile, aendern)` gibt, was ein Bauteil unter dem Fall mehr
  * wählen lässt -- die Decke, wo das Bild hinsieht --, oder null.
  */
-export function diagrammzeilen(eintrag, { groessen, vorlage, zusatz = () => null }) {
+export function diagrammzeilen(eintrag, {
+  groessen, vorlage, huellen = [], zusatz = () => null,
+}) {
   const aendern = (veraenderer) => eintragAendern(eintrag.kennung, veraenderer);
-  const faelle = [
-    ...eintrag.lastfaelle.map((lf) => ({ wert: lf.kennung, beschriftung: lf.name })),
-    ...eintrag.kombinationen.map((k) => ({ wert: k.kennung, beschriftung: t('{name} (Kombination)', { name: k.name }) })),
-    ...(automatik(eintrag)?.kombinationen ?? []).map((k) => ({ wert: k.kennung, beschriftung: k.name })),
-  ];
-  const zeile = (d, i) => el('div.bs-diagrammzeile', {}, [
-    el('div.bs-diagrammzeile-kopf', {}, [
-      auswahl({
-        werte: faelle.some((f) => f.wert === d.fall) ? faelle
-          : [{ wert: d.fall, beschriftung: d.fall ? t('– gibt es nicht mehr, einen Fall wählen –') : t('– Fall wählen –') },
-            ...faelle],
-        gewaehlt: d.fall,
-        titel: t('Welcher Lastfall oder welche Kombination'),
-        beiAenderung: (w) => aendern((s) => { s.diagramme[i].fall = w; }),
+  const zeile = (d, i) => {
+    const faelle = fallwahl(eintrag, d, huellen);
+    const hier = (veraenderer) => aendern((s) => veraenderer(s.diagramme[i]));
+    return el('div.bs-diagrammzeile', {}, [
+      el('div.bs-diagrammzeile-kopf', {}, [
+        auswahl({
+          werte: faelle.some((f) => f.wert === d.fall) ? faelle
+            : [{ wert: d.fall, beschriftung: d.fall ? t('– gibt es nicht mehr, einen Fall wählen –') : t('– Fall wählen –') },
+              ...faelle],
+          gewaehlt: d.fall,
+          titel: huellen.length ? t('Welcher Lastfall, welche Kombination oder welche Umhüllende')
+            : t('Welcher Lastfall oder welche Kombination'),
+          beiAenderung: (w) => hier((x) => { x.fall = w; }),
+        }),
+        el('button.weg', {
+          type: 'button', text: '×', title: t('Diagramm löschen'),
+          on: { click: () => aendern((s) => { s.diagramme.splice(i, 1); }) },
+        }),
+      ]),
+      huellen.length && huelleVon(d)?.eigen ? huellwahl(eintrag, d, hier) : null,
+      zusatz(d, hier),
+      wahlSchalter({
+        werte: groessen(d).map((g) => ({ wert: g.wert, beschriftung: g.beschriftung, titel: g.titel })),
+        gewaehlt: d.groesse, titel: t('Was das Diagramm zeigt'),
+        setzen: (w) => hier((x) => { x.groesse = w; }),
+        klasse: '.ist-umbruch',
       }),
-      el('button.weg', {
-        type: 'button', text: '×', title: t('Diagramm löschen'),
-        on: { click: () => aendern((s) => { s.diagramme.splice(i, 1); }) },
-      }),
-    ]),
-    zusatz(d, (veraenderer) => aendern((s) => veraenderer(s.diagramme[i]))),
-    wahlSchalter({
-      werte: groessen(d).map((g) => ({ wert: g.wert, beschriftung: g.beschriftung, titel: g.titel })),
-      gewaehlt: d.groesse, titel: t('Was das Diagramm zeigt'),
-      setzen: (w) => aendern((s) => { s.diagramme[i].groesse = w; }),
-      klasse: '.ist-umbruch',
-    }),
-  ]);
+    ]);
+  };
   return [
     ...(eintrag.diagramme.length ? eintrag.diagramme.map(zeile)
       : [el('div.leer', { text: t('Noch kein Diagramm.') })]),
     anfuegenKnopf(t('Diagramm'), () => aendern((s) => {
       s.diagramme.push(ausVorlage(vorlage, {
-        fall: alleKombinationen(s)[0]?.kennung || s.lastfaelle[0]?.kennung || '',
+        fall: neuerFall(s, huellen) || s.lastfaelle[0]?.kennung || '',
       }));
     })),
   ];
 }
+
+/**
+ * Was ein neues Diagramm zeigt: die erste Kombination -- bilden sie sich
+ * selbst, die erste Umhüllende.
+ */
+const neuerFall = (eintrag, huellen) => (eintrag.automatisch && huellen[0]?.wert)
+  || alleKombinationen(eintrag)[0]?.kennung;

@@ -24,7 +24,6 @@ from typing import Dict
 from opencivil.core.sprache import T
 from opencivil.decke.feld import BILDGROESSEN as STREIFENGROESSEN
 from opencivil.decke.schnitt import BALKENGROESSEN
-from opencivil.einwirkungen.kombinationen import GAMMA_G_SUP, Grenzzustand, kennung
 from opencivil.fachwerkmodell.verfahren import Verfahren
 from opencivil.projekt import beispiele_analysen as analysen
 from opencivil.projekt import beispiele_boeschung as boeschung
@@ -48,6 +47,7 @@ from opencivil.projekt.skript import VORLAGE
 from opencivil.projekt.staebe import MATERIAL_DES_QUERSCHNITTS
 from opencivil.querschnitt.geometrie import Linienart
 from opencivil.querschnitt.gesetzwahl import Rechenart, Werkstoffsatz
+from opencivil.stabwerk.umhuellende import Umfang
 
 
 def beispiel() -> Projekt:
@@ -226,10 +226,8 @@ def _hallenbinder(p: Projekt, halle: SchneeWindEintrag) -> None:
         s.stablast(wind, stab, aus={"quelle": "wind", "gebaeude": halle.kennung, "phi": "0",
                                     "flaeche": flaeche})
     s.automatisch = True
-    # Der Schnee führt, der Wind begleitet ihn.
-    gzt = kennung(Grenzzustand.TRAGSICHERHEIT, GAMMA_G_SUP, [schnee], [wind])
     for groesse in ("M", "N", "lagerkraefte"):
-        s.diagramm(gzt, groesse)
+        s.diagramm(Umfang.TRAGSICHERHEIT.value, groesse)
 
 
 def jeder_nachweis() -> Projekt:

@@ -115,9 +115,9 @@ class TestBeschreibung(unittest.TestCase):
         self.assertEqual((s.automatisch, s.kombinationen), (True, []))
         self.assertEqual([lf.einwirkung.value for lf in s.lastfaelle],
                          ["staendig", "staendig", "nutzlast"])
-        # Die Diagramme der Statik-Analyse: M, V, N der Tragsicherheit mit der
-        # Nutzlast, die Verschiebung im seltenen Lastfall.
-        gzt, gzg = "tragsicherheit:1.35:LF3:", "selten:1:LF3:"
+        # Die Diagramme der Statik-Analyse: die Umhüllende der Tragsicherheit für
+        # M, V und N, die Verschiebung im seltenen Lastfall mit der Nutzlast.
+        gzt, gzg = "umhuellende:tragsicherheit", "selten:1:LF3:"
         self.assertEqual([(d.fall, d.groesse) for d in s.diagramme],
                          [(gzt, "M"), (gzt, "V"), (gzt, "N"), (gzg, "verschiebung")])
 

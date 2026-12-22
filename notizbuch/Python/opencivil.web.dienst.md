@@ -1,5 +1,5 @@
 ---
-erzeugt: b6dfb5be0c68
+erzeugt: 8a0da491194c
 art: modul
 tags: [modul]
 ---
@@ -457,6 +457,19 @@ nicht, gibt es keine. Einen Fall, den es nicht gibt, weist die Anfrage
 ab, ebenso einen Fall bei einem Bauteil, das gar nicht gebaut ist: das
 Bild sagt dann, warum.
 
+### umhuellende
+
+```python
+@anfrage
+def umhuellende(projekt: Projekt, kennung: str, umfang: Umfang, groessen: Sequence[str]=(), auswahl: Sequence[str]=()) -> Dict[str, Any]
+```
+
+Der kleinste und der groesste Verlauf der `groessen` eines
+Balkensystems ueber mehrere Kombinationen, `huelle`: die eines
+Grenzzustands oder die mit den Namen `auswahl`
+([[opencivil.web.balkendaten#umhuellung|umhuellung]]) – `None`, wo das
+System nicht rechnet. Fuer ein Bild, erst wenn jemand hinsieht.
+
 ### _balkensystem
 
 ```python
@@ -631,8 +644,10 @@ entspricht dem, was der Server ueber HTTP melden wuerde.
 - [[opencivil.querschnitt.profilblech]]
 - [[opencivil.querschnitt.vorlagen]]
 - [[opencivil.querschnitt.widerstandsflaeche]]
+- [[opencivil.stabwerk.umhuellende]]
 - [[opencivil.stahlprofile.lage]]
 - [[opencivil.web.anfrage]]
+- [[opencivil.web.balkendaten]]
 - [[opencivil.web.fachwerkdaten]]
 - [[opencivil.web.katalogdaten]]
 - [[opencivil.web.loesungsdaten]]

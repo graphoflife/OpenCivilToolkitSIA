@@ -1,5 +1,5 @@
 ---
-erzeugt: 3ad9acb4e084
+erzeugt: df5a39dc018c
 art: modul
 tags: [modul]
 ---
@@ -192,6 +192,7 @@ Falls rechnet [[opencivil.stabwerk.rechnung#Systembefund.verlaeufe|verlaeufe]] e
 - `eigengewicht: Dict[str, float] = field(default_factory=dict)` – Je tragenden Stab sein Eigengewicht in N/m – leer, wenn kein Lastfall es bekommt.
 - `_verlaeufe: Dict[str, Dict[str, Stabverlauf]] = field(default_factory=dict, repr=False)`
 - `_fluchten: Optional[List[Flucht]] = field(default=None, repr=False)`
+- `_extreme: Dict[Tuple[str, str], Dict[str, Extrem]] = field(default_factory=dict, repr=False)`
 
 #### Systembefund.meldungen
 
@@ -209,6 +210,14 @@ def verlaeufe(self, fall: str) -> Dict[str, Stabverlauf]
 ```
 
 Je Stab der Verlauf der Schnittgroessen und der Biegelinie in einem Fall – einmal gerechnet.
+
+#### Systembefund.extreme
+
+```python
+def extreme(self, fall: str, groesse: str) -> Dict[str, Extrem]
+```
+
+Je Stab der kleinste und der groesste Wert einer Groesse in einem Fall – einmal gerechnet.
 
 #### Systembefund.lagerkraefte
 
@@ -437,6 +446,7 @@ Modul mal Kennwert ([[opencivil.stabwerk.rechnung#Steifigkeitsformel|Steifigkeit
 - [[opencivil.projekt.aufbau.kern]]
 - [[opencivil.projekt.balkensystem]]
 - [[opencivil.stabwerk.herleitung]]
+- [[opencivil.stabwerk.umhuellende]]
 - [[opencivil.web.balkendaten]]
 - [[opencivil.web.katalogdaten]]
 - [[opencivil.web.systemkatalog]]

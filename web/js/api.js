@@ -246,6 +246,14 @@ export const api = {
    * Schnittkräfte und Lager einer Decke.
    */
   zeichnung: (projekt, kennung, fall = '') => ruf('zeichnung', { projekt, kennung, fall }),
+  /**
+   * Die Umhüllende `umfang` eines Balkensystems (`huelle`): je Stab die
+   * kleinste und die grösste Linie jeder Grösse in `groessen` -- bei der
+   * eigenen Wahl aus den Kombinationen mit den Namen `auswahl`.
+   */
+  umhuellende: (projekt, kennung, umfang, groessen, auswahl) => ruf('umhuellende', {
+    projekt, kennung, umfang, groessen, auswahl,
+  }),
   /** Teilt Linien oder kehrt sie um -- `auftrag` = {aktion, linie, anteil|punkt|stelle} oder {aktion, linien}. */
   balkensystemBearbeiten: (projekt, kennung, auftrag) =>
     ruf('balkensystem_bearbeiten', { projekt, kennung, ...auftrag }),

@@ -234,7 +234,9 @@ class Uebersetzung:
                 knoten=[knoten(k.kennung, *(getattr(k, a) for a in e.ACHSEN)) for k in e.knoten],
                 staebe=staebe, lager=lager,
                 lastfaelle=[Lastfall(lf.name, self.lasten[lf.kennung]) for lf in e.lastfaelle],
-                kombinationen=[Kombination(name, je_fall) for name, je_fall in self.faelle.faktoren]),
+                kombinationen=[Kombination(name, je_fall, k.art, gebildet=i >= len(e.kombinationen))
+                               for i, (k, (name, je_fall)) in enumerate(zip(
+                                   self.faelle.kombinationen, self.faelle.faktoren))]),
             paare=self.paare, meldungen=self.meldungen + self.gebaeude.meldungen,
             genommen=self.gebaeude.genommen, gebildet=self.faelle.gebildet,
             eigengewicht=eigen[0].name if eigen else None)

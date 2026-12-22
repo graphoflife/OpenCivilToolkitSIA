@@ -556,4 +556,8 @@ SAETZE: Dict[str, str] = {
     "γ {gamma:.2f} · ψ₀ {psi_0:.2f} · ψ₁ {psi_1:.2f} · ψ₂ {psi_2:.2f}":
         "γ {gamma:.2f} · ψ₀ {psi_0:.2f} · ψ₁ {psi_1:.2f} · ψ₂ {psi_2:.2f}",
     "γ {sup:.2f} oder {inf:.2f}": "γ {sup:.2f} ou {inf:.2f}",
+    "Eine Grösse «{groesse}» hat dieses System nicht. Möglich sind: {groessen}.":
+        "Ce système n’a pas de grandeur « {groesse} ». Sont possibles : {groessen}.",
+    "Eine Umhüllende gibt es nur im Balkensystem und im 3D-Balkensystem.":
+        "Une enveloppe n’existe que dans [Balkensystem:le] et [Balkensystem:le] 3D.",
 }

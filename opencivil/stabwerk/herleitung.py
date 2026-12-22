@@ -7,7 +7,10 @@ nachrechnen kann: das System in Tabellen, die Ansaetze -- Steifigkeitsmatrix
 eines Stabs, Drehung, Bettung, arbeitsgleiche Lasten, Gleichungssystem --,
 die Matrizen mit Zahlen, solange sie klein genug sind, und je Lastfall und
 Kombination die Verschiebungen der Knoten, die Kraefte an den Stabenden, die
-Lagerkraefte, die Extremwerte und die Gleichgewichtsprobe.
+Lagerkraefte, die Extremwerte und die Gleichgewichtsprobe. Davor je
+Grenzzustand die Umhuellende (:mod:`~opencivil.stabwerk.umhuellende`); von
+den Kombinationen, die sich selbst bildeten, stehen dann nur die
+massgebenden ausgeschrieben da.
 
 EBEN UND IM RAUM:
 Eine Herleitung fuer beide. Sie liest das System, wie der Kern es rechnet:
@@ -32,19 +35,20 @@ Vorzeichen der Baustatik (:mod:`~opencivil.stabwerk.verlauf`).
 from __future__ import annotations
 
 import math
-from typing import TYPE_CHECKING, Sequence, Tuple
+from typing import TYPE_CHECKING, List, Sequence, Set, Tuple
 
 from opencivil.core.einheiten import fest
 from opencivil.core.latex import Mathe, text_latex
 from opencivil.core.protokoll import Protokoll
 from opencivil.core.sprache import T, verbunden
 from opencivil.einwirkungen import kombinationen, lastwahl
-from opencivil.stabwerk import stab as st
+from opencivil.einwirkungen.kombinationen import Grenzzustand
+from opencivil.stabwerk import stab as st, umhuellende
 from opencivil.stabwerk.art import Art, Saetze, drehzeichen
 from opencivil.stabwerk.matrix import dicht
 from opencivil.stabwerk.modell import Halt
 from opencivil.stabwerk.system import SUMMEN, UNBESTIMMT, Ergebnis, Fall
-from opencivil.stabwerk.felder import feldwerte
+from opencivil.stabwerk.felder import Feldwert, feldwerte
 from opencivil.stabwerk.modell import Lagerverschiebung, Stablast, System
 from opencivil.stabwerk.raum import betrag, minus, punkt, skalar
 
@@ -70,6 +74,9 @@ VORGEGEBEN_LATEX = (
 #: Je Schnittgroesse im Raum ihre Einheit -- Kraefte in kN, Momente in kNm.
 EINHEITEN = {"N": "kN", "V_y": "kN", "V_z": "kN", "T": "kNm", "M_y": "kNm", "M_z": "kNm"}
 
+#: Die Spalte mit der Kombination, aus der ein Wert kommt.
+_AUS = T("aus", zusammenhang="herkunft")
+
 
 def schreiben(p: Protokoll, system: "Stabwerksrechnung", befund: "Systembefund") -> None:
     """Die ganze Herleitung eines gerechneten Systems."""
@@ -87,8 +94,75 @@ def schreiben(p: Protokoll, system: "Stabwerksrechnung", befund: "Systembefund")
         return
     _ansaetze(p, art, e, modell)
     unbekannte(p, e)
+    _umhuellende(p, art, befund)
+    stumm = _nicht_ausgeschrieben(p, art, befund)
     for fall in e.faelle:
-        _fall(p, art, befund, fall)
+        if fall.name not in stumm:
+            _fall(p, art, befund, fall)
+
+
+# ===========================================================================
+# Die Umhuellende
+# ===========================================================================
+
+
+def _umhuellende(p: Protokoll, art: Art, befund: "Systembefund") -> None:
+    """
+    Je Grenzzustand mit mehr als einer Kombination: je Stab und Groesse der
+    kleinste und der groesste Wert, und aus welcher. Im Gebrauch dazu je Feld
+    die strengste Durchbiegung.
+    """
+    durchbiegungen = [art.feld(g) for g in art.durchbiegungen]
+    for zustand, umfang in umhuellende.JE_ART.items():
+        faelle = umhuellende.kombinationen_im(umfang, befund.gerechnet.kombinationen)
+        if len(faelle) < 2:
+            continue
+        p.titel(umfang.beschriftung, ebene=3)
+        p.text(T("Der kleinste und der grösste Wert aus {n} Kombinationen, je mit der, aus der er "
+                 "kommt. Werte aus verschiedenen Kombinationen wirken nicht gleichzeitig.", n=len(faelle)))
+        groessen = _groessen(art)
+        if zustand is Grenzzustand.TRAGSICHERHEIT:
+            groessen = groessen[:len(art.schnittgroessen)]
+        je_groesse = [(zeichen, einheit, faktor, stellen,
+                       umhuellende.extremwerte_je_stab(befund, faelle, feld))
+                      for feld, zeichen, einheit, faktor, stellen in groessen]
+        zeilen = []
+        for stab in je_groesse[0][-1]:
+            for zeichen, einheit, faktor, stellen, extreme in je_groesse:
+                e = extreme[stab]
+                zeilen.append([stab, Mathe(zeichen), *(
+                    zelle for w in (e.kleinst, e.groesst) for zelle in (
+                        _wert(w.wert * faktor, stellen, einheit), Mathe(fest(w.x, 2)), w.fall))])
+        p.tabelle([T("Stab"), T("Grösse"), T("kleinst"), Mathe(r"x\ [\mathrm{m}]"), _AUS,
+                   T("grösst"), Mathe(r"x\ [\mathrm{m}]"), _AUS], zeilen, titel=T("Extremwerte"))
+        if zustand is not Grenzzustand.TRAGSICHERHEIT:
+            _felder(p, art, umhuellende.strengste_felder(befund, faelle, durchbiegungen), mit_fall=True)
+        lager = umhuellende.lager(befund, faelle)
+        if lager:
+            p.tabelle([T("Lager"), T("Grösse"), T("kleinst"), _AUS, T("grösst"), _AUS],
+                      [[h.lager.wo, Mathe(g), *(zelle for w, fall in (h.kleinst[i], h.groesst[i])
+                                                for zelle in (_wert(w / 1e3, 1, einheit), fall))]
+                       for h in lager for i, (g, einheit) in enumerate(art.lagerkraefte)],
+                      titel=T("Lagerkräfte, auf das Tragwerk"))
+
+
+def _nicht_ausgeschrieben(p: Protokoll, art: Art, befund: "Systembefund") -> Set[str]:
+    """
+    Welche Kombinationen nur in den Tabellen stehen: die sich selbst
+    bildeten und im ganzen System nichts bestimmen
+    (:func:`~opencivil.stabwerk.umhuellende.massgebende`). Dreissig Mal alle
+    Lager und Stabenden liest niemand.
+    """
+    kombinationen = befund.gerechnet.kombinationen
+    bestimmt = umhuellende.massgebende(befund, kombinationen, [art.feld(g) for g in art.schnittgroessen],
+                                       [art.feld(g) for g in art.durchbiegungen])
+    stumm = {k.name for k in kombinationen if k.gebildet and k.name not in bestimmt}
+    if stumm:
+        p.text(T("Ausgeschrieben sind die Lastfälle, die Kombinationen von Hand und die, die im "
+                 "ganzen System etwas bestimmen: den kleinsten oder den grössten Wert einer "
+                 "Schnittgrösse oder die strengste Durchbiegung. {n} {n:weitere steht|weitere stehen} "
+                 "nur in den Tabellen oben.", n=len(stumm)))
+    return stumm
 
 
 # ===========================================================================
@@ -339,43 +413,54 @@ def _extremwerte(p: Protokoll, art: Art, verlaeufe) -> None:
     Kleinster und groesster Wert je Stab und Groesse -- dazu je Feld die
     groesste Durchbiegung, wie der Bildschirm sie zeigt.
     """
-    groessen: Sequence[Tuple[str, str, str, float, int]] = (
-        *((art.feld(g), g, EINHEITEN[art.feld(g)], 1e-3, 1) for g in art.schnittgroessen),
-        *((art.feld(g), g, "mm", 1e3, 2) for g in art.durchbiegungen))
+    groessen = _groessen(art)
     extreme = {feld: {name: v.extrem(feld) for name, v in verlaeufe.items()}
                for feld, *_ in groessen}
     zeilen = []
     for name in verlaeufe:
         for feld, zeichen, einheit, faktor, stellen in groessen:
             (x0, klein), (x1, gross) = extreme[feld][name].kleinst, extreme[feld][name].groesst
-            zeilen.append([name, Mathe(zeichen),
-                           Mathe(f"{fest(klein * faktor, stellen)}\\ \\mathrm{{{einheit}}}"),
-                           Mathe(fest(x0, 2)),
-                           Mathe(f"{fest(gross * faktor, stellen)}\\ \\mathrm{{{einheit}}}"),
-                           Mathe(fest(x1, 2))])
+            zeilen.append([name, Mathe(zeichen), _wert(klein * faktor, stellen, einheit), Mathe(fest(x0, 2)),
+                           _wert(gross * faktor, stellen, einheit), Mathe(fest(x1, 2))])
     p.tabelle([T("Stab"), T("Grösse"), T("kleinst"), Mathe(r"x\ [\mathrm{m}]"), T("grösst"),
                Mathe(r"x\ [\mathrm{m}]")], zeilen, titel=T("Extremwerte"))
-    _felder(p, art, verlaeufe)
+    _felder(p, art, [(f, "") for f in feldwerte(verlaeufe, [art.feld(g) for g in art.durchbiegungen])])
 
 
-def _felder(p: Protokoll, art: Art, verlaeufe) -> None:
-    """Je Feld seine groesste Durchbiegung mit L/w (:mod:`~opencivil.stabwerk.felder`)."""
+def _groessen(art: Art) -> List[Tuple[str, str, str, float, int]]:
+    """
+    Wovon die Herleitung Extremwerte nennt, je ihr Feld im Verlauf, Zeichen,
+    Einheit, Faktor dazu und Stellen: die Schnittgroessen, dann die
+    Durchbiegungen.
+    """
+    return [*((art.feld(g), g, EINHEITEN[art.feld(g)], 1e-3, 1) for g in art.schnittgroessen),
+            *((art.feld(g), g, "mm", 1e3, 2) for g in art.durchbiegungen)]
+
+
+def _wert(zahl: float, stellen: int, einheit: str) -> Mathe:
+    return Mathe(f"{fest(zahl, stellen)}\\ \\mathrm{{{einheit}}}")
+
+
+def _felder(p: Protokoll, art: Art, werte: Sequence[Tuple[Feldwert, str]], mit_fall: bool = False) -> None:
+    """
+    Je Feld seine groesste Durchbiegung mit L/w (:mod:`~opencivil.stabwerk.felder`),
+    mit ``mit_fall`` dazu die Kombination, aus der sie kommt.
+    """
     zeichen = {art.feld(g): g for g in art.durchbiegungen}
-    werte = feldwerte(verlaeufe, list(zeichen))
     if not werte:
         return
     f_ = art.durchbiegungen[0] if len(zeichen) == 1 else "f"
     kopf = ([T("Feld", zusammenhang="balken")] + ([T("Grösse")] if len(zeichen) > 1 else [])
             + [Mathe(r"L\ [\mathrm{m}]"), T("Stab"), Mathe(r"x\ [\mathrm{m}]"),
-               Mathe(rf"{f_}\ [\mathrm{{mm}}]"), Mathe(rf"L/|{f_}|")])
+               Mathe(rf"{f_}\ [\mathrm{{mm}}]"), Mathe(rf"L/|{f_}|")] + ([_AUS] if mit_fall else []))
     zeilen = []
-    for f in werte:
+    for f, fall in werte:
         zeilen.append(
             [T("{feld} (Kragarm)", feld=f.feld.name) if f.feld.kragarm else f.feld.name]
             + ([Mathe(zeichen[f.groesse])] if len(zeichen) > 1 else [])
             + [Mathe(fest(f.feld.laenge, 2)) if f.feld.laenge else "–", f.stab,
                Mathe(fest(f.x, 2)), Mathe(fest(f.wert * 1e3, 2)),
-               Mathe(fest(f.verhaeltnis, 0)) if f.verhaeltnis else "–"])
+               Mathe(fest(f.verhaeltnis, 0)) if f.verhaeltnis else "–"] + ([fall] if mit_fall else []))
     p.tabelle(kopf, zeilen, titel=T("Durchbiegung gegenüber den Auflagern"))
 
 

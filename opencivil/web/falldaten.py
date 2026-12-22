@@ -2,8 +2,8 @@
 opencivil/web/falldaten.py -- Lastfälle und Kombinationen, wie die Fenster beider sie zeigen.
 
 VERANTWORTUNG:
-Was die Seite an einem Lastfall und einer Kombination wählen lässt
-(:func:`katalog`), und was sich an einem Bauteil selbst bildete
+Was die Seite an einem Lastfall, einer Kombination und einem Diagramm wählen
+lässt (:func:`katalog`), und was sich an einem Bauteil selbst bildete
 (:func:`automatik`): je Lastfall seine Beiwerte und je Kombination ihr Name,
 wofür sie gilt und ihre Beiwerte. Die Seite rechnet davon nichts, sie zeigt
 es nur; gespeichert ist es nirgends.
@@ -19,6 +19,7 @@ from opencivil.einwirkungen.kombinationen import (
     GAMMA_G_INF, GAMMA_G_SUP, Einwirkung, Einwirkungsfall, Gebildet, Grenzzustand,
 )
 from opencivil.einwirkungen.nutzlast import Kategorie
+from opencivil.stabwerk.umhuellende import Umfang
 
 
 def katalog() -> Dict[str, Any]:
@@ -28,6 +29,9 @@ def katalog() -> Dict[str, Any]:
         "einwirkungen": stellungen([e for e in Einwirkung if e is not Einwirkung.OFFEN]),
         "kategorien": stellungen(Kategorie, beschriftung=lambda k: verbunden((k.value, k.beschriftung), " ")),
         "arten": stellungen(Grenzzustand),
+        # Was an einem Diagramm ausser einem einzelnen Fall zu wählen ist.
+        "umhuellende": stellungen(Umfang, eigen=lambda u: u is Umfang.EIGEN,
+                                  arten=lambda u: [a.value for a in u.arten]),
     }
 
 

@@ -1,5 +1,5 @@
 ---
-erzeugt: b2cf9f787c42
+erzeugt: e466e1603280
 art: modul
 tags: [modul]
 ---
@@ -22,6 +22,9 @@ Oberflaeche, in den Einheiten der Anzeige – kN, kNm, mm, mrad, Stellen in m:
   je Stab seine Lage und Proben der Schnittgroessen und der Verschiebung,
   je Knoten seine Verschiebung und Drehung – oder dass seine Drehung nicht
   bestimmbar ist –, und die groesste Verschiebung;
+* ebenso die Umhuellende mehrerer Kombinationen ([[opencivil.web.balkendaten#umhuellung|umhuellung]]): je
+  Stab die kleinste und die groesste Linie, je Wert mit der Kombination, aus
+  der er kommt ([[opencivil.stabwerk.umhuellende|umhuellende]]);
 * je Querschnitt sein Umriss fuer das Bildchen in seiner Zeile
   ([[opencivil.web.balkendaten#umrisse|umrisse]]);
 * je Linie ihre Achsen, eben und im Raum ([[opencivil.web.balkendaten#stabachsen|stabachsen]]), fuer die
@@ -143,6 +146,45 @@ Je Stab und Groesse der kleinste, der groesste und der massgebende Wert
 als `[x, Wert]`, je Groesse dieselben ueber alle Staebe mit dem Stab –
 und die Lagerkraefte.
 
+### _durchbiegungsfelder
+
+```python
+def _durchbiegungsfelder(d: Darstellung) -> Dict[str, str]
+```
+
+Je Durchbiegung im Verlauf, wie die Darstellung sie nennt.
+
+### _huellen
+
+```python
+def _huellen(befund: Systembefund, d: Darstellung) -> List[Dict[str, Any]]
+```
+
+Je Grenzzustand mit mehr als einer Kombination – oder mit einer, die
+sich selbst bildete, denn die steht sonst nirgends –, was
+[[opencivil.web.balkendaten#_fall|_fall]] von einem Fall zeigt. Je Feld die strengste Durchbiegung
+nur im Gebrauch.
+
+### _huelllager
+
+```python
+def _huelllager(befund: Systembefund, d: Darstellung, faelle: Sequence[str]) -> List[Dict[str, Any]]
+```
+
+Je Lager der kleinste, der groesste und der massgebende Wert jeder Lagerkraft, je `[Wert, Fall]`.
+
+### umhuellung
+
+```python
+def umhuellung(befund: Systembefund, umfang: Umfang, groessen: Sequence[str], auswahl: Sequence[str]) -> Dict[str, Any]
+```
+
+Das Bild einer Umhuellenden: je Stab und Groesse der Darstellung die
+beiden Linien, je Stelle `[x, kleinst, Nr., groesst, Nr.]` – die Nr.
+in `faelle`, den Namen ihrer Kombinationen –, die Extremwerte je Stab
+und ueber alle, und die Lagerkraefte. `auswahl`: die Namen der
+Kombinationen bei der eigenen Wahl. Ohne eine Kombination leer.
+
 ### verlauf
 
 ```python
@@ -160,6 +202,14 @@ def faelle(befund: Optional[Systembefund]) -> List[str]
 ```
 
 Die Namen der gerechneten Faelle, Lastfaelle zuerst.
+
+### groessen
+
+```python
+def groessen(befund: Systembefund) -> List[str]
+```
+
+Wovon es Verlaeufe gibt – wie die Darstellung sie nennt.
 
 ### umrisse
 
@@ -207,17 +257,20 @@ fuer eine Linie ohne Stab, in den Koordinaten der Zeichnung
 ## Braucht
 
 - [[opencivil.core.einheiten]]
+- [[opencivil.einwirkungen.kombinationen]]
 - [[opencivil.stabwerk.art]]
 - [[opencivil.stabwerk.felder]]
 - [[opencivil.stabwerk.raum]]
 - [[opencivil.stabwerk.rechnung]]
 - [[opencivil.stabwerk.system]]
+- [[opencivil.stabwerk.umhuellende]]
 - [[opencivil.stabwerk.verlauf]]
 - [[opencivil.web.anzeige]]
 
 ## Gebraucht von
 
 - [[opencivil.web.analytischdaten]]
+- [[opencivil.web.dienst]]
 - [[opencivil.web.katalogdaten]]
 - [[opencivil.web.systemkatalog]]
 - [[opencivil.web.zeichendaten]]

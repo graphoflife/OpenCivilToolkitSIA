@@ -412,4 +412,38 @@ SAETZE: Dict[str, str] = {
             "and [Kriechen:sg] are not included."),
     "Durchbiegung gegenüber den Auflagern": "[Durchbiegung:Sg] from the [Auflager:pl]",
     "{feld} (Kragarm)": "{feld} ([Kragarm:sg])",
+    "aus|herkunft": "from",
+    "Der grösste und der kleinste Wert aus allen Kombinationen der Tragsicherheit":
+        "The largest and the smallest value from all combinations for [Tragsicherheit:sg]",
+    "Der grösste und der kleinste Wert aus allen Kombinationen des Gebrauchs":
+        "The largest and the smallest value from all combinations for [Gebrauchstauglichkeit:sg]",
+    "Der grösste und der kleinste Wert aus den Kombinationen, die angeklickt sind":
+        "The largest and the smallest value from the combinations that are clicked on",
+    "Der grösste und der kleinste Wert aus den häufigen Kombinationen":
+        "The largest and the smallest value from the frequent combinations",
+    "Der grösste und der kleinste Wert aus den quasi-ständigen Kombinationen":
+        "The largest and the smallest value from the quasi-permanent combinations",
+    "Der grösste und der kleinste Wert aus den seltenen Kombinationen":
+        "The largest and the smallest value from the characteristic combinations",
+    (
+        "Der kleinste und der grösste Wert aus {n} Kombinationen, je mit der, aus der er kommt. "
+        "Werte aus verschiedenen Kombinationen wirken nicht gleichzeitig."):
+        (
+            "The smallest and the largest value from {n} combinations, each with the one it comes "
+            "from. Values from different combinations do not act at the same time."),
+    "Umhüllende GZT": "ULS envelope",
+    "Umhüllende GZG": "SLS envelope",
+    "Umhüllende GZG selten": "SLS envelope, characteristic",
+    "Umhüllende GZG häufig": "SLS envelope, frequent",
+    "Umhüllende GZG quasi-ständig": "SLS envelope, quasi-permanent",
+    "Umhüllende, eigene Wahl": "Envelope, own selection",
+    (
+        "Ausgeschrieben sind die Lastfälle, die Kombinationen von Hand und die, die im ganzen "
+        "System etwas bestimmen: den kleinsten oder den grössten Wert einer Schnittgrösse oder die"
+        " strengste Durchbiegung. {n} {n:weitere steht|weitere stehen} nur in den Tabellen oben."):
+        (
+            "Written out are the [Lastfall:pl], the combinations entered by hand and those that "
+            "determine something in the whole system: the smallest or largest value of "
+            "[Schnittgrösse:a] or the most severe [Durchbiegung:sg]. {n} {n:further combination "
+            "appears|further combinations appear} only in the tables above."),
 }

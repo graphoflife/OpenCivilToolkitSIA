@@ -41,11 +41,14 @@ from __future__ import annotations
 
 import math
 from dataclasses import dataclass, field, replace
-from typing import Any, Dict, List, Optional, Sequence, Tuple, Union
+from typing import TYPE_CHECKING, Any, Dict, List, Optional, Sequence, Tuple, Union
 
 from opencivil.core.sprache import T
 from opencivil.core.wahl import Wahl
 from opencivil.stabwerk.raum import Vektor
+
+if TYPE_CHECKING:
+    from opencivil.einwirkungen.kombinationen import Grenzzustand
 
 
 @dataclass(frozen=True)
@@ -289,6 +292,11 @@ class Kombination:
 
     name: str
     faktoren: Dict[str, float] = field(default_factory=dict)
+    art: Optional[Grenzzustand] = None
+    """Wofuer sie gilt -- ``None`` im Balkensystem analytisch: dort sagt sie es nicht."""
+
+    gebildet: bool = False
+    """Ob sie sich aus den Einwirkungen selbst bildete -- sonst ist sie von Hand."""
 
 
 @dataclass

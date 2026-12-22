@@ -67,7 +67,7 @@ class TestBeschreibung(unittest.TestCase):
 
     def test_neu_mit_den_diagrammen_des_raums(self):
         s = Balkensystem3dEintrag.neu("u1", "Raum")
-        gzt, gzg = "tragsicherheit:1.35:LF3:", "selten:1:LF3:"
+        gzt, gzg = "umhuellende:tragsicherheit", "selten:1:LF3:"
         self.assertEqual([(d.fall, d.groesse) for d in s.diagramme],
                          [(gzt, "M_y"), (gzt, "M_z"), (gzt, "N"), (gzg, "verschiebung")])
 

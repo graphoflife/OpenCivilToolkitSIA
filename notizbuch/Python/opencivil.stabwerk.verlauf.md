@@ -1,5 +1,5 @@
 ---
-erzeugt: d569ead7a7f3
+erzeugt: 2ec4b69a1cbb
 art: modul
 tags: [modul]
 ---
@@ -351,6 +351,14 @@ def sehne(self, groesse: str) -> Polynom
 
 Die Gerade zwischen den Werten von `v` oder `w` an den Stabenden.
 
+#### Stabverlauf.polynom
+
+```python
+def polynom(self, teil: Intervall, groesse: str) -> Polynom
+```
+
+Eine Groesse auf einem Stueck – `f_y` und `f_z` gegenueber ihrem Bezug.
+
 #### Stabverlauf.feld
 
 ```python
@@ -478,4 +486,5 @@ Dasselbe Intervall in x ab dem Anfang des ganzen Stabs.
 - [[opencivil.stabwerk.felder]]
 - [[opencivil.stabwerk.rechnung]]
 - [[opencivil.stabwerk.stellen]]
+- [[opencivil.stabwerk.umhuellende]]
 - [[opencivil.web.balkendaten]]
