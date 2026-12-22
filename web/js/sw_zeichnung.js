@@ -11,6 +11,7 @@
  * bevor es gerechnet ist --, die Lasten, wo sie anfangen und enden, die
  * Hinweise und die Legende aus der Lösung (opencivil/web/schneewinddaten.py).
  * Dach, Tiefe und Höhensprung sind massstäblich, die Höhe der Wände nicht.
+ * Die Karte des Winds steht in sw_wind.js.
  */
 
 import { karte, meldungshinweise } from './bausteine.js';
@@ -19,6 +20,7 @@ import {
   BREITE, bildflaeche, legende, linie, mass, schraffur, text, textzeile, vieleck, zahl,
 } from './gb_skizze.js';
 import { t } from './sprache.js';
+import { windkarte } from './sw_wind.js';
 import { eintragVon, feldangabe, zustand } from './zustand.js';
 
 const RAND = 16;
@@ -117,7 +119,7 @@ function schnittbild(e, d) {
   return svg;
 }
 
-/** Die Karte im Reiter «Diagramme»: der Schnitt, darunter Legende und Hinweise des Kerns. */
+/** Die Karten im Reiter «Diagramme»: der Schnitt mit dem Schnee, darunter Legende und Hinweise des Kerns, und der Wind. */
 export function schneeWindKarten(kennung) {
   const e = eintragVon(kennung);
   if (!e) return [];
@@ -127,7 +129,7 @@ export function schneeWindKarten(kennung) {
     el('div.gb-bildhuelle', {}, [bild]),
     legende(d?.gerechnet ? d.legende : [textzeile(t('Noch nicht gerechnet.'))]),
     ...meldungshinweise(d?.meldungen),
-  ], { bild, klasse: 'ist-breit' })];
+  ], { bild, klasse: 'ist-breit' }), ...windkarte(e, d?.wind, dachlinie(e))];
 }
 
 /** Über den Kennzahlen des Kerns nur, dass noch nicht gerechnet ist. */

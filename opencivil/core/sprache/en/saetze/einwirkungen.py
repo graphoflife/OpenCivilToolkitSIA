@@ -212,4 +212,222 @@ SAETZE: Dict[str, str] = {
             "Above {grenze:g} m [Meereshöhe:sg], [Schnee:sg] hangs over the [Rand:sg] of "
             "projecting [Dach:sg] parts, half as high and half as wide as its depth on the "
             "[Dach:sg]."),
+    (
+        "1.0 bis {bis:g} m Höhe, und mit Wänden oder Rahmen bis {hoch:g} m, solange das Gebäude "
+        "nicht höher ist als viermal seine Länge ({stelle})"):
+        (
+            "1.0 up to a height of {bis:g} m, and with [Wand:pl] or [Rahmen:pl] up to {hoch:g} m, "
+            "as long as the [Gebäude:sg] is no taller than four times its length ({stelle})"),
+    "Am Ufer eines Sees": "On the shore of a lake",
+    (
+        "An den Rändern m, n und o ist der Druck örtlich höher; diese Streifen sind b/10 und d/10 "
+        "breit, wo sie liegen, zeigt die Figur zur Tabelle {nummer}. Ihre Kräfte zählen nicht zu "
+        "denen der grossen Flächen dazu. Für Ziegel, Scheiben und ihre Befestigung gilt an "
+        "ungünstigen Stellen der Beiwert −2.0 ({stelle})."):
+        (
+            "At the strips m, n and o the pressure is locally higher; these strips are b/10 and "
+            "d/10 wide, and the figure for table {nummer} shows where they lie. Their forces are "
+            "not added to those of the large areas. For tiles, panes and their fixings, the "
+            "coefficient −2.0 applies at unfavourable points ({stelle})."),
+    "Aus der Karte der Norm oder aus einer Untersuchung des Orts":
+        "From the map in the [Norm:sg] or from a study of the site",
+    "Aussen weniger innen, in kN/m²: was die Fläche trägt":
+        "Outside minus inside, in kN/m²: what the area carries",
+    "Bezugsfläche b · d": "Reference area b · d",
+    "Bezugsfläche b · h": "Reference area b · h",
+    "Bezugsfläche: der Giebel": "Reference area: the [Giebel:sg]",
+    "Charakteristisch, auf das ganze Dach: Negativ hebt der Wind es ab":
+        "Characteristic, on the whole [Dach:sg]: if negative, the [Wind:sg] lifts it",
+    "Charakteristisch, auf das ganze Gebäude, nach rechts positiv":
+        "Characteristic, on the whole [Gebäude:sg], positive to the right",
+    "Charakteristisch, auf das ganze Gebäude, nach vorn positiv":
+        "Characteristic, on the whole [Gebäude:sg], positive to the front",
+    "Charakteristisch, über die ganze Höhe gleich": "Characteristic, the same over the full height",
+    "Dach links hinten": "[Dach:Sg], left rear",
+    "Dach links vorn": "[Dach:Sg], left front",
+    "Dach rechts hinten": "[Dach:Sg], right rear",
+    "Dach rechts vorn": "[Dach:Sg], right front",
+    "Dachrand m": "[Dach:Sg] strip m",
+    "Dachrand n": "[Dach:Sg] strip n",
+    "Wandrand o": "[Wand:Sg] strip o",
+    (
+        "Das Gebäude hat h : b : d = {h:.2f} : {b:.2f} : 1. Es gelten die Beiwerte der Tabelle "
+        "{nummer} für {form} ({stelle}); zwischen den Tabellen wird nicht gerechnet."):
+        (
+            "The [Gebäude:sg] has h : b : d = {h:.2f} : {b:.2f} : 1. The coefficients of table "
+            "{nummer} for {form} apply ({stelle}); there is no interpolation between the tables."),
+    (
+        "Der Referenzwert des Staudrucks ist in der Karte abgelesen ({stelle}); das Werkzeug kennt"
+        " sie nicht und prüft ihn nicht."):
+        (
+            "The reference value of the [Staudruck:sg] is read from the map ({stelle}); the tool "
+            "does not know the map and does not check the value."),
+    "Der Wind von rechts ist der gespiegelte von links.":
+        "The [Wind:sg] from the right is the mirror image of that from the left.",
+    (
+        "Die Form passt nicht gut zu Tabelle {nummer}: Das Gebäude hat h : b : d = {h_d:.2f} : "
+        "{b_d:.2f} : 1, die Tabelle {form}. Die Beiwerte sind darum nur eine Näherung ({stelle})."):
+        (
+            "The shape does not match table {nummer} well: the [Gebäude:sg] has h : b : d = "
+            "{h_d:.2f} : {b_d:.2f} : 1, the table {form}. The coefficients are therefore only "
+            "[Näherung:a] ({stelle})."),
+    (
+        "Die Norm gibt sie nur für bestimmte Formen. Das Werkzeug nimmt die, der das Gebäude am "
+        "nächsten kommt; eine andere lässt sich wählen ({stelle})"):
+        (
+            "The [Norm:sg] gives them only for certain shapes. The tool takes the one closest to "
+            "the [Gebäude:sg]; another can be chosen ({stelle})"),
+    "Die Tabelle, deren Form dem Gebäude am nächsten kommt":
+        "The table whose shape is closest to the [Gebäude:sg]",
+    "Druckbeiwerte, Druck positiv, Sog negativ":
+        "Pressure coefficients, pressure positive, suction negative",
+    (
+        "Durch Tore und Fugen drückt der Wind auch innen gegen die Wände, je nachdem, auf welcher "
+        "Seite sie liegen"):
+        (
+            "Through doors and gaps the [Wind:sg] also presses against the [Wand:pl] from inside, "
+            "depending on which side they are on"),
+    "Dynamischer Faktor": "Dynamic factor",
+    "Fläche": "Area",
+    (
+        "Für ein so hohes und schlankes Gebäude ist c_d nicht ohne Weiteres 1.0 ({stelle}): Der "
+        "Wind kann es zum Schwingen bringen. Den Wert nach SIA 261/1 ermitteln und eingeben."):
+        (
+            "For such a tall and slender [Gebäude:sg], c_d is not simply 1.0 ({stelle}): the "
+            "[Wind:sg] can make it vibrate. Determine the value according to SIA 261/1 and enter "
+            "it."),
+    "Giebel hinten": "[Giebel:Sg], rear",
+    "Giebel vorn": "[Giebel:Sg], front",
+    "Höhe des Gebäudes bis zum höchsten Punkt":
+        "Height of the [Gebäude:sg] up to the highest point",
+    "In Ortschaften und im freien Feld": "In villages and towns and in open country",
+    "In einer grossen Ebene": "On a large plain",
+    "Innen": "Inside",
+    "Innen, undicht: {wo}": "Inside, leaky: {wo}",
+    "Keine Wand ist deutlich undichter als die anderen":
+        "No [Wand:sg] is clearly leakier than the others",
+    "Kraftbeiwert": "Force coefficient",
+    "Kräfte in kN: quer nach rechts, längs nach vorn, nach unten":
+        "Forces in kN: across to the right, along to the front, downwards",
+    (
+        "Längs einer Achse gilt der Reduktionsfaktor der Wand, die der Wind trifft, schräg der "
+        "ungünstigere der beiden; für die Kraft auf das Dach ist er 1.0. Er ist aus dem Diagramm "
+        "der Norm abgelesen ({stelle})."):
+        (
+            "Along [Achse:a], the reduction factor of the [Wand:sg] hit by the [Wind:sg] applies, "
+            "at an angle the less favourable of the two; for the force on the [Dach:sg] it is 1.0."
+            " It is read from the [Diagramm:sg] in the [Norm:sg] ({stelle})."),
+    "Meist 1.0; grösser, wo der Wind ein hohes, schlankes Gebäude zum Schwingen bringt":
+        "Usually 1.0; larger where the [Wind:sg] makes a tall, slender [Gebäude:sg] vibrate",
+    "Mitten in einem grossen Stadtgebiet": "In the middle of a large urban area",
+    (
+        "Nicht dabei sind offene Hallen, Vordächer, Sheddächer und Hochhäuser, die Reibung längs "
+        "grosser Flächen, Nachbarbauten und ein Steilabfall neben dem Gebäude."):
+        (
+            "Not included are open halls, canopies, sawtooth [Dach:pl] and high-rises, friction "
+            "along large areas, neighbouring [Gebäude:pl] and a steep drop next to the "
+            "[Gebäude:sg]."),
+    "Nur die Schneelast": "Only the [Schneelast:sg]",
+    "Profilbeiwert": "Profile coefficient",
+    "Profilbeiwert in der Geländekategorie {gelaende}":
+        "Profile coefficient in [Geländekategorie:sg] {gelaende}",
+    "Reduktionsbeiwerte des Winds": "Reduction factors of the [Wind:sg]",
+    "Reduktionsfaktor": "Reduction factor",
+    "Referenzwert des Staudrucks": "Reference value of the [Staudruck:sg]",
+    "Selbst eingeben – auf Kämmen, in Übergangszonen und an windigen Hängen":
+        "Enter it yourself – on crests, in transition zones and on exposed hillsides",
+    (
+        "Sie greifen mindestens 5 % der Gebäudelänge neben der Mitte an und verdrehen das Gebäude "
+        "({stelle})."):
+        (
+            "They act at least 5 % of the [Gebäude:sg] length away from the centre and twist the "
+            "[Gebäude:sg] ({stelle})."),
+    "Staudruck": "[Staudruck:Sg]",
+    "Staudruck am höchsten Punkt": "[Staudruck:Sg] at the highest point",
+    "Staudruck des Winds": "[Staudruck:Sg] of the [Wind:sg]",
+    "Staudruck, Drücke je Fläche und Gesamtkräfte":
+        "[Staudruck:Sg], pressures per area and overall forces",
+    "Tore oder Öffnungen vor allem im Giebel hinten":
+        "Doors or [Öffnung:pl] mainly in the rear [Giebel:sg]",
+    "Tore oder Öffnungen vor allem im Giebel vorn":
+        "Doors or [Öffnung:pl] mainly in the front [Giebel:sg]",
+    "Tore oder Öffnungen vor allem in der Wand links":
+        "Doors or [Öffnung:pl] mainly in the left-hand [Wand:sg]",
+    "Tore oder Öffnungen vor allem in der Wand rechts":
+        "Doors or [Öffnung:pl] mainly in the right-hand [Wand:sg]",
+    "Undicht": "Leaky",
+    (
+        "Unter {z:g} m bleibt der Staudruck in dieser Geländekategorie gleich: Gerechnet wird mit "
+        "dieser Höhe."):
+        (
+            "Below {z:g} m the [Staudruck:sg] stays the same in this [Geländekategorie:sg]: this "
+            "height is used."),
+    "Wind lotrecht": "[Wind:Sg], vertical",
+    "Wind längs": "[Wind:Sg], along",
+    "Wind quer": "[Wind:Sg], across",
+    "Winddruck auf die Flächen": "[Wind:Sg] pressure on the areas",
+    "Winddruck aussen und innen, in kN/m²": "[Wind:Sg] pressure outside and inside, in kN/m²",
+    "Windkraft lotrecht": "Vertical [Wind:sg] force",
+    "Windkraft längs des Firsts": "[Wind:Sg] force along the [First:sg]",
+    "Windkraft quer zum First": "[Wind:Sg] force across the [First:sg]",
+    "Windkräfte auf das ganze Gebäude": "[Wind:Sg] forces on the whole [Gebäude:sg]",
+    "Windlast": "[Windlast:Sg]",
+    "Zum Beispiel: {flaeche}, Wind {richtung}": "For example: {flaeche}, [Wind:sg] {richtung}",
+    "anderer|staudruck": "other",
+    "die nächste": "the closest",
+    "h : b : d = {h} : {b:g} : 1, Flachdach": "h : b : d = {h} : {b:g} : 1, [Flachdach:sg]",
+    "h : b : d = {h} : {b:g} : 1, Pultdach {neigung:g}°":
+        "h : b : d = {h} : {b:g} : 1, [Pultdach:sg] {neigung:g}°",
+    "h : b : d = {h} : {b:g} : 1, Satteldach {links:g}° und {rechts:g}°":
+        "h : b : d = {h} : {b:g} : 1, [Satteldach:sg] {links:g}° and {rechts:g}°",
+    "h : b : d = {h} : {b:g} : 1, Satteldach {neigung:g}°":
+        "h : b : d = {h} : {b:g} : 1, [Satteldach:sg] {neigung:g}°",
+    "hinten": "rear",
+    "vorn": "front",
+    (
+        "in der Karte der Norm am Standort ablesen ({stelle}); auf Kämmen und in den "
+        "Übergangszonen gilt ein anderer Wert"):
+        (
+            "read it at the site from the map in the [Norm:sg] ({stelle}); on crests and in the "
+            "transition zones another value applies"),
+    "mit|wind": "with",
+    "ohne|wind": "without",
+    "{kraft}, Wind {richtung}": "{kraft}, [Wind:sg] {richtung}",
+    "{phi:g}°, schräg von links": "{phi:g}°, obliquely from the left",
+    "{phi:g}°, schräg von rechts": "{phi:g}°, obliquely from the right",
+    "{phi:g}°, von hinten": "{phi:g}°, from the rear",
+    "{phi:g}°, von links": "{phi:g}°, from the left",
+    "{phi:g}°, von rechts": "{phi:g}°, from the right",
+    "Über {grenze:g} m gilt in der Geländekategorie {gewaehlt} das Profil der Kategorie {gilt}.":
+        (
+            "Above {grenze:g} m, the velocity profile of category {gilt} applies in "
+            "[Geländekategorie:sg] {gewaehlt}."),
+    "überall gleich": "the same everywhere",
+    (
+        "Der Staudruck gilt am höchsten Punkt des Gebäudes und über seine ganze Höhe gleich "
+        "({stelle}). Alle Werte sind charakteristisch, ohne Lastbeiwert."):
+        (
+            "The [Staudruck:sg] is taken at the highest point of the [Gebäude:sg] and is the same "
+            "over its full height ({stelle}). All values are characteristic, without a "
+            "[Last:sg] factor."),
+    (
+        "Die Höhe h = {h:g} m reicht nicht bis unter das Dach: Mit seiner Neigung ist es allein "
+        "{hoch:.2f} m hoch. h zählt vom Boden bis zum höchsten Punkt."):
+        (
+            "The height h = {h:g} m does not even reach the eaves: with its pitch, the [Dach:sg] "
+            "alone is {hoch:.2f} m high. h is measured from the terrain to the highest point."),
+    "Vom Boden bis zum höchsten Punkt des Dachs":
+        "From the terrain to the highest point of the [Dach:sg]",
+    (
+        "je rauher der Boden rundherum, desto schwächer der Wind: Am Seeufer ist der Staudruck "
+        "fast doppelt so gross wie mitten in der Stadt ({stelle})"):
+        (
+            "the rougher the terrain all around, the weaker the [Wind:sg]: on a lake shore the "
+            "[Staudruck:sg] is almost twice as large as in the middle of a city ({stelle})"),
+    (
+        "vom Boden bis zum höchsten Punkt des Dachs, nur für den Wind: Dort gilt der Staudruck, "
+        "für das ganze Gebäude ({stelle})"):
+        (
+            "from the terrain to the highest point of the [Dach:sg], only for the [Wind:sg]: the "
+            "[Staudruck:sg] is taken there, for the whole [Gebäude:sg] ({stelle})"),
 }

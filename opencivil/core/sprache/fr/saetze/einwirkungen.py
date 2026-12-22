@@ -215,4 +215,231 @@ SAETZE: Dict[str, str] = {
         (
             "depuis l’horizontale : jusqu’à {voll:g}° toute [Schnee:le] reste, dès {null:g}° elle "
             "glisse ({stelle})"),
+    (
+        "1.0 bis {bis:g} m Höhe, und mit Wänden oder Rahmen bis {hoch:g} m, solange das Gebäude "
+        "nicht höher ist als viermal seine Länge ({stelle})"):
+        (
+            "1.0 jusqu’à {bis:g} m de hauteur, et avec des [Wand:pl] ou des [Rahmen:pl] jusqu’à "
+            "{hoch:g} m, tant que la hauteur [Gebäude:du] ne dépasse pas quatre fois sa longueur "
+            "({stelle})"),
+    (
+        "An den Rändern m, n und o ist der Druck örtlich höher; diese Streifen sind b/10 und d/10 "
+        "breit, wo sie liegen, zeigt die Figur zur Tabelle {nummer}. Ihre Kräfte zählen nicht zu "
+        "denen der grossen Flächen dazu. Für Ziegel, Scheiben und ihre Befestigung gilt an "
+        "ungünstigen Stellen der Beiwert −2.0 ({stelle})."):
+        (
+            "Sur les bandes m, n et o, la pression est localement plus élevée ; ces bandes ont une"
+            " largeur de b/10 et d/10, et la figure du tableau {nummer} montre où elles se "
+            "trouvent. Leurs forces ne s’ajoutent pas à celles des grandes surfaces. Pour les "
+            "tuiles, les vitres et leurs fixations, le coefficient −2.0 est valable aux endroits "
+            "défavorables ({stelle})."),
+    "Aus der Karte der Norm oder aus einer Untersuchung des Orts":
+        "D’après la carte [Norm:du] ou une étude du site",
+    "Aussen weniger innen, in kN/m²: was die Fläche trägt":
+        "Extérieur moins intérieur, en kN/m² : ce que la surface supporte",
+    "Bezugsfläche b · d": "Surface de référence b · d",
+    "Bezugsfläche b · h": "Surface de référence b · h",
+    "Bezugsfläche: der Giebel": "Surface de référence : [Giebel:le]",
+    "Charakteristisch, auf das ganze Dach: Negativ hebt der Wind es ab":
+        (
+            "Caractéristique, sur l’ensemble [Dach:du] : négatif, [Wind:le] tend à soulever "
+            "l’ensemble"),
+    "Charakteristisch, auf das ganze Gebäude, nach rechts positiv":
+        "Caractéristique, sur l’ensemble [Gebäude:du], positif vers la droite",
+    "Charakteristisch, auf das ganze Gebäude, nach vorn positiv":
+        "Caractéristique, sur l’ensemble [Gebäude:du], positif vers l’avant",
+    "Charakteristisch, über die ganze Höhe gleich":
+        "Caractéristique, identique sur toute la hauteur",
+    "Dach links hinten": "[Dach:Sg], gauche, arrière",
+    "Dach links vorn": "[Dach:Sg], gauche, avant",
+    "Dach rechts hinten": "[Dach:Sg], droite, arrière",
+    "Dach rechts vorn": "[Dach:Sg], droite, avant",
+    "Dachrand m": "Bande [Dach:de] m",
+    "Dachrand n": "Bande [Dach:de] n",
+    "Wandrand o": "Bande [Wand:de] o",
+    (
+        "Das Gebäude hat h : b : d = {h:.2f} : {b:.2f} : 1. Es gelten die Beiwerte der Tabelle "
+        "{nummer} für {form} ({stelle}); zwischen den Tabellen wird nicht gerechnet."):
+        (
+            "[Gebäude:Le] a h : b : d = {h:.2f} : {b:.2f} : 1. Les coefficients du tableau "
+            "{nummer} pour {form} sont valables ({stelle}) ; aucune interpolation n’est faite "
+            "entre les tableaux."),
+    (
+        "Der Referenzwert des Staudrucks ist in der Karte abgelesen ({stelle}); das Werkzeug kennt"
+        " sie nicht und prüft ihn nicht."):
+        (
+            "La valeur de référence [Staudruck:du] est lue sur la carte ({stelle}) ; l’outil ne "
+            "connaît pas la carte et ne contrôle pas la valeur."),
+    "Der Wind von rechts ist der gespiegelte von links.":
+        "[Wind:Le] de droite est l’image en miroir de celui de gauche.",
+    (
+        "Die Form passt nicht gut zu Tabelle {nummer}: Das Gebäude hat h : b : d = {h_d:.2f} : "
+        "{b_d:.2f} : 1, die Tabelle {form}. Die Beiwerte sind darum nur eine Näherung ({stelle})."):
+        (
+            "La forme ne correspond pas bien au tableau {nummer} : [Gebäude:le] a h : b : d = "
+            "{h_d:.2f} : {b_d:.2f} : 1, le tableau {form}. Les coefficients ne sont donc "
+            "qu’[Näherung:un] ({stelle})."),
+    (
+        "Die Höhe h = {h:g} m reicht nicht bis unter das Dach: Mit seiner Neigung ist es allein "
+        "{hoch:.2f} m hoch. h zählt vom Boden bis zum höchsten Punkt."):
+        (
+            "La hauteur h = {h:g} m n’atteint pas la base [Dach:du] : avec sa pente, [Dach:le] "
+            "mesure à elle seule {hoch:.2f} m de haut. h se mesure du terrain au point le plus "
+            "haut."),
+    (
+        "Die Norm gibt sie nur für bestimmte Formen. Das Werkzeug nimmt die, der das Gebäude am "
+        "nächsten kommt; eine andere lässt sich wählen ({stelle})"):
+        (
+            "[Norm:Le] ne les donne que pour certaines formes. L’outil prend la forme la plus "
+            "proche [Gebäude:du] ; une autre peut être choisie ({stelle})"),
+    "Die Tabelle, deren Form dem Gebäude am nächsten kommt":
+        "Le tableau dont la forme est la plus proche [Gebäude:du]",
+    "Druckbeiwerte, Druck positiv, Sog negativ":
+        "Coefficients de pression, pression positive, succion négative",
+    (
+        "Durch Tore und Fugen drückt der Wind auch innen gegen die Wände, je nachdem, auf welcher "
+        "Seite sie liegen"):
+        (
+            "Par les portes et les joints, [Wind:le] presse aussi contre [Wand:les] de "
+            "l’intérieur, selon le côté où ils se trouvent"),
+    "Dynamischer Faktor": "Facteur dynamique",
+    "Fläche": "Surface",
+    (
+        "Für ein so hohes und schlankes Gebäude ist c_d nicht ohne Weiteres 1.0 ({stelle}): Der "
+        "Wind kann es zum Schwingen bringen. Den Wert nach SIA 261/1 ermitteln und eingeben."):
+        (
+            "Pour [Gebäude:un] aussi haut et élancé, c_d ne vaut pas d’office 1.0 ({stelle}) : "
+            "[Wind:le] peut provoquer des vibrations. Déterminer la valeur selon SIA 261/1 et la "
+            "saisir."),
+    "Giebel hinten": "[Giebel:Sg] arrière",
+    "Giebel vorn": "[Giebel:Sg] avant",
+    "Höhe des Gebäudes bis zum höchsten Punkt": "Hauteur [Gebäude:du] jusqu’au point le plus haut",
+    "In Ortschaften und im freien Feld": "Dans les localités et en rase campagne",
+    "In einer grossen Ebene": "Dans une grande plaine",
+    "Innen": "Intérieur",
+    "Innen, undicht: {wo}": "Intérieur, non étanche : {wo}",
+    "Keine Wand ist deutlich undichter als die anderen":
+        "[Wand:Aucun] n’est nettement moins étanche que les autres",
+    "Kraftbeiwert": "Coefficient de force",
+    "Kräfte in kN: quer nach rechts, längs nach vorn, nach unten":
+        "Forces en kN : transversale vers la droite, longitudinale vers l’avant, vers le bas",
+    (
+        "Längs einer Achse gilt der Reduktionsfaktor der Wand, die der Wind trifft, schräg der "
+        "ungünstigere der beiden; für die Kraft auf das Dach ist er 1.0. Er ist aus dem Diagramm "
+        "der Norm abgelesen ({stelle})."):
+        (
+            "Le long d’[Achse:un], le facteur de réduction [Wand:du] frappée par [Wind:le] est "
+            "valable, en oblique le plus défavorable des deux ; pour la force sur [Dach:le], il "
+            "vaut 1.0. Il est lu sur [Diagramm:le] [Norm:du] ({stelle})."),
+    "Meist 1.0; grösser, wo der Wind ein hohes, schlankes Gebäude zum Schwingen bringt":
+        "En général 1.0 ; plus grand là où [Wind:le] fait vibrer [Gebäude:un] haut et élancé",
+    "Mitten in einem grossen Stadtgebiet": "Au milieu d’une grande zone urbaine",
+    (
+        "Nicht dabei sind offene Hallen, Vordächer, Sheddächer und Hochhäuser, die Reibung längs "
+        "grosser Flächen, Nachbarbauten und ein Steilabfall neben dem Gebäude."):
+        (
+            "Ne sont pas compris les halles ouvertes, les auvents, les [Dach:pl] en sheds et les "
+            "tours, le frottement le long des grandes surfaces, les constructions voisines et un "
+            "escarpement à côté [Gebäude:du]."),
+    "Nur die Schneelast": "Seulement [Schneelast:le]",
+    "Profilbeiwert": "Coefficient de profil de vitesse",
+    "Profilbeiwert in der Geländekategorie {gelaende}":
+        "Coefficient de profil de vitesse dans [Geländekategorie:le] {gelaende}",
+    "Reduktionsbeiwerte des Winds": "Coefficients de réduction [Wind:du]",
+    "Reduktionsfaktor": "Facteur de réduction",
+    "Referenzwert des Staudrucks": "Valeur de référence [Staudruck:du]",
+    "Selbst eingeben – auf Kämmen, in Übergangszonen und an windigen Hängen":
+        (
+            "À saisir soi-même – sur les crêtes, dans les zones de transition et sur les versants "
+            "exposés"),
+    "Staudruck": "[Staudruck:Sg]",
+    "Staudruck am höchsten Punkt": "[Staudruck:Sg] au point le plus haut",
+    "Staudruck des Winds": "[Staudruck:Sg] [Wind:du]",
+    "Staudruck, Drücke je Fläche und Gesamtkräfte":
+        "[Staudruck:Sg], pressions par surface et forces globales",
+    "Tore oder Öffnungen vor allem im Giebel hinten":
+        "Portes ou [Öffnung:pl] surtout dans [Giebel:le] arrière",
+    "Tore oder Öffnungen vor allem im Giebel vorn":
+        "Portes ou [Öffnung:pl] surtout dans [Giebel:le] avant",
+    "Tore oder Öffnungen vor allem in der Wand links":
+        "Portes ou [Öffnung:pl] surtout dans [Wand:le] de gauche",
+    "Tore oder Öffnungen vor allem in der Wand rechts":
+        "Portes ou [Öffnung:pl] surtout dans [Wand:le] de droite",
+    "Undicht": "Non étanche",
+    "Vom Boden bis zum höchsten Punkt des Dachs": "Du terrain au point le plus haut [Dach:du]",
+    "Wind lotrecht": "[Wind:Sg], vertical",
+    "Wind längs": "[Wind:Sg], longitudinal",
+    "Wind quer": "[Wind:Sg], transversal",
+    "Winddruck auf die Flächen": "Pression [Wind:du] sur les surfaces",
+    "Winddruck aussen und innen, in kN/m²":
+        "Pression [Wind:du] à l’extérieur et à l’intérieur, en kN/m²",
+    "Windkraft lotrecht": "Force verticale [Wind:du]",
+    "Windkraft längs des Firsts": "Force [Wind:du] le long [First:du]",
+    "Windkraft quer zum First": "Force [Wind:du] perpendiculaire [First:au]",
+    "Windkräfte auf das ganze Gebäude": "Forces [Wind:du] sur l’ensemble [Gebäude:du]",
+    "Windlast": "[Windlast:Sg]",
+    "Zum Beispiel: {flaeche}, Wind {richtung}": "Par exemple : {flaeche}, [Wind:sg] {richtung}",
+    "anderer|staudruck": "autre",
+    "die nächste": "le plus proche",
+    "h : b : d = {h} : {b:g} : 1, Flachdach": "h : b : d = {h} : {b:g} : 1, [Flachdach:sg]",
+    "h : b : d = {h} : {b:g} : 1, Pultdach {neigung:g}°":
+        "h : b : d = {h} : {b:g} : 1, [Pultdach:sg] {neigung:g}°",
+    "h : b : d = {h} : {b:g} : 1, Satteldach {links:g}° und {rechts:g}°":
+        "h : b : d = {h} : {b:g} : 1, [Satteldach:sg] {links:g}° et {rechts:g}°",
+    "h : b : d = {h} : {b:g} : 1, Satteldach {neigung:g}°":
+        "h : b : d = {h} : {b:g} : 1, [Satteldach:sg] {neigung:g}°",
+    "hinten": "arrière",
+    "vorn": "avant",
+    "mit|wind": "avec",
+    "ohne|wind": "sans",
+    (
+        "vom Boden bis zum höchsten Punkt des Dachs, nur für den Wind: Dort gilt der Staudruck, "
+        "für das ganze Gebäude ({stelle})"):
+        (
+            "du terrain au point le plus haut [Dach:du], seulement pour [Wind:le] : [Staudruck:le]"
+            " y est calculée, pour l’ensemble [Gebäude:du] ({stelle})"),
+    "{kraft}, Wind {richtung}": "{kraft}, [Wind:sg] {richtung}",
+    "{phi:g}°, schräg von links": "{phi:g}°, en oblique de gauche",
+    "{phi:g}°, schräg von rechts": "{phi:g}°, en oblique de droite",
+    "{phi:g}°, von hinten": "{phi:g}°, de l’arrière",
+    "{phi:g}°, von links": "{phi:g}°, de gauche",
+    "{phi:g}°, von rechts": "{phi:g}°, de droite",
+    "Über {grenze:g} m gilt in der Geländekategorie {gewaehlt} das Profil der Kategorie {gilt}.":
+        (
+            "Au-dessus de {grenze:g} m, la répartition de la vitesse de la catégorie {gilt} est "
+            "valable dans [Geländekategorie:le] {gewaehlt}."),
+    "überall gleich": "partout pareil",
+    (
+        "Der Staudruck gilt am höchsten Punkt des Gebäudes und über seine ganze Höhe gleich "
+        "({stelle}). Alle Werte sind charakteristisch, ohne Lastbeiwert."):
+        (
+            "[Staudruck:Le] est calculée au point le plus haut [Gebäude:du] et reste identique sur"
+            " toute la hauteur ({stelle}). Toutes les valeurs sont caractéristiques, sans "
+            "facteur [Last:de]."),
+    (
+        "je rauher der Boden rundherum, desto schwächer der Wind: Am Seeufer ist der Staudruck "
+        "fast doppelt so gross wie mitten in der Stadt ({stelle})"):
+        (
+            "plus le terrain alentour est rugueux, plus [Wind:le] est faible : sur la rive d’un "
+            "lac, [Staudruck:le] est presque deux fois plus grande qu’au milieu d’une ville "
+            "({stelle})"),
+    "Am Ufer eines Sees": "Sur la rive d’un lac",
+    (
+        "Sie greifen mindestens 5 % der Gebäudelänge neben der Mitte an und verdrehen das Gebäude "
+        "({stelle})."):
+        (
+            "Elles agissent à au moins 5 % de la longueur [Gebäude:du] à côté du centre et le font"
+            " tourner sur lui-même ({stelle})."),
+    (
+        "Unter {z:g} m bleibt der Staudruck in dieser Geländekategorie gleich: Gerechnet wird mit "
+        "dieser Höhe."):
+        (
+            "En dessous de {z:g} m, [Staudruck:le] reste identique dans cette "
+            "[Geländekategorie:sg] : c’est cette hauteur qui est retenue."),
+    (
+        "in der Karte der Norm am Standort ablesen ({stelle}); auf Kämmen und in den "
+        "Übergangszonen gilt ein anderer Wert"):
+        (
+            "à lire pour le site sur la carte [Norm:du] ({stelle}) ; sur les crêtes et dans les "
+            "zones de transition, une autre valeur est valable"),
 }

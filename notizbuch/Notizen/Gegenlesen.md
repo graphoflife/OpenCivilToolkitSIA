@@ -14,6 +14,13 @@ Sprache liegt als Vorlage in `tests/schnappschuss/beispiel.{en,fr,it}.md`.
       «salto di quota» und der Zuschlag als «increment», «supplément»,
       «supplemento».
 
+- [ ] **Wind** (2026-12-22): neu im Lexikon Staudruck (en «velocity
+      pressure», fr «pression dynamique», it «pressione dinamica»),
+      Windlast (it «carico del vento»), Geländekategorie und Giebel (en
+      «gable wall», fr «mur pignon», it «parete di testata»), alle aus dem
+      Fachgebrauch. Dazu Sog als «suction», «succion», «depressione» und
+      undicht als «leaky», «non étanche», «non ermetico».
+
 - [ ] **Neuer Begriff [Expositionsklasse]:** en «exposure class», fr
       «classe d’exposition», it «classe di esposizione» – aus einer Suche
       im Netz, nicht an der Norm geprüft, im Lexikon darum unsicher.

@@ -2,7 +2,7 @@
 opencivil/einwirkungen/hilfe.py -- was hinter dem Fragezeichen der Kacheln steht.
 
 VERANTWORTUNG:
-Die Hilfe je Kapitel der Maske -- Ort, Gebäude, Dach, Höhensprung --, je mit
+Die Hilfe je Kapitel der Maske -- Ort, Gebäude, Dach, Höhensprung, Wind --, je mit
 ihren Zeilen und, wo es eine gibt, der Formel, wie beim Erddruck
 (:mod:`opencivil.erddruck.hilfe`). Die Seite zeigt sie nur. Jede Zahl darin
 ist die Konstante, mit der der Kern rechnet.
@@ -13,7 +13,7 @@ from __future__ import annotations
 from typing import Dict
 
 from opencivil.core.sprache import T, normstelle
-from opencivil.einwirkungen import schnee
+from opencivil.einwirkungen import schnee, wind
 
 #: Was ein Kapitel zeigt: ``zeilen`` je Zeichen und Satz, dazu ``formel``.
 HILFE: Dict[str, dict] = {
@@ -35,6 +35,9 @@ HILFE: Dict[str, dict] = {
         "zeilen": [
             ["b", T("längs des Firsts; bei einem Flachdach eine der beiden Seiten")],
             ["d", T("quer zum First – so liegt der Schnitt im Bild")],
+            ["h", T("vom Boden bis zum höchsten Punkt des Dachs, nur für den Wind: Dort gilt der "
+                    "Staudruck, für das ganze Gebäude ({stelle})",
+                    stelle=normstelle(wind.SIA_HOEHE))],
             [T("Grosse Dächer"), T("Ist ein fast waagrechtes Dach in beiden Richtungen länger als "
                                    "{ab:g} m, steigt μ₁ von 0.8 auf 1.0 ({stelle})",
                                    ab=schnee.GROSS_AB, stelle=normstelle(schnee.SIA_GROSS))],
@@ -60,5 +63,24 @@ HILFE: Dict[str, dict] = {
                      "({stelle})", stelle=normstelle(schnee.SIA_SPRUNG))],
         ],
         "formel": r"l_s = 2 \cdot \Delta h",
+    },
+    "wind": {
+        "zeilen": [
+            ["q_p0", T("in der Karte der Norm am Standort ablesen ({stelle}); auf Kämmen und in den "
+                       "Übergangszonen gilt ein anderer Wert",
+                       stelle=normstelle(wind.SIA_WINDKARTE))],
+            [T("Gelände"), T("je rauher der Boden rundherum, desto schwächer der Wind: Am Seeufer "
+                             "ist der Staudruck fast doppelt so gross wie mitten in der Stadt "
+                             "({stelle})", stelle=normstelle(wind.SIA_PROFIL))],
+            [T("Beiwerte"), T("Die Norm gibt sie nur für bestimmte Formen. Das Werkzeug nimmt die, "
+                              "der das Gebäude am nächsten kommt; eine andere lässt sich wählen "
+                              "({stelle})", stelle=normstelle(wind.SIA_ANHANG_C))],
+            [T("Undicht"), T("Durch Tore und Fugen drückt der Wind auch innen gegen die Wände, je "
+                             "nachdem, auf welcher Seite sie liegen")],
+            ["c_d", T("1.0 bis {bis:g} m Höhe, und mit Wänden oder Rahmen bis {hoch:g} m, solange "
+                      "das Gebäude nicht höher ist als viermal seine Länge ({stelle})",
+                      bis=wind.C_D_BIS, hoch=wind.C_D_WAENDE_BIS, stelle=normstelle(wind.SIA_C_D))],
+        ],
+        "formel": r"q_p = c_h \cdot q_{p0} \qquad q_{ek} = c_{pe} \cdot q_p",
     },
 }

@@ -8,8 +8,9 @@
  *                       Klick öffnet ihr Fenster: der Ort -- Meereshöhe,
  *                       Zuschlag aus der Karte der Norm, Lage zum Wind --,
  *                       das Gebäude im Grundriss, das Dach -- Form mit Bild,
- *                       Neigungen, Schneefang -- und der Höhensprung zu einem
- *                       höheren Bau
+ *                       Neigungen, Schneefang --, der Höhensprung zu einem
+ *                       höheren Bau und der Wind: Staudruck aus der Karte,
+ *                       Gelände, Beiwerte, wo das Gebäude undicht ist
  *
  * Kacheln, Felder, Zeichen und Hinweise kommen aus dem Kern, wie beim
  * Erddruck (`katalog.vorgaben`, opencivil/einwirkungen/werk.py), die
@@ -53,7 +54,7 @@ function kapitel(e) {
         erklaerung('windlagen', e.windlage),
       ],
     },
-    Gebäude: { zeichen: 'sw-gebaeude', werte: ['b', 'd'], hilfe: hilfeVon('gebaeude') },
+    Gebäude: { zeichen: 'sw-gebaeude', werte: ['b', 'd', 'h'], hilfe: hilfeVon('gebaeude') },
     Dach: {
       zeichen: `dachform-${e.dachform}`, wort: wortVon('dachformen', e.dachform),
       werte: ['alpha', 'alpha_1', 'alpha_2'], hilfe: hilfeVon('dach'),
@@ -71,6 +72,25 @@ function kapitel(e) {
         schalter(t('Höherer Bau daneben'), 'hoehenspruenge', 'hoehensprung',
           t('Ob das Dach an einen höheren Bau stösst')),
         erklaerung('hoehenspruenge', e.hoehensprung),
+      ],
+    },
+    Wind: {
+      zeichen: 'sw-wind', hilfe: hilfeVon('wind'), werte: ['q_p0', 'c_d'],
+      wort: e.wind === 'mit' ? t('Gelände {gelaende}', { gelaende: wortVon('gelaende', e.gelaende) }) : wortVon('winde', e.wind),
+      vor: [
+        schalter(t('Windlast'), 'winde', 'wind', t('Ob zum Gebäude auch die Windlast gerechnet wird')),
+        ...(e.wind === 'mit' ? [
+          schalter(t('Staudruck aus der Karte, kN/m²'), 'staudruecke', 'staudruck',
+            t('In der Karte der Norm, Anhang E, am Standort ablesen')),
+        ] : []),
+      ],
+      nach: e.wind !== 'mit' ? [] : [
+        schalter(t('Geländekategorie'), 'gelaende', 'gelaende', t('Wie rauh der Boden rundherum ist')),
+        erklaerung('gelaende', e.gelaende),
+        schalter(t('Undicht'), 'undichtheiten', 'undichtheit', t('Wo Luft in das Gebäude dringt – danach richtet sich der Innendruck')),
+        erklaerung('undichtheiten', e.undichtheit),
+        schalter(t('Beiwerte aus Tabelle'), 'beiwerte', 'beiwerte', t('Welche Tabelle des Anhangs C gilt')),
+        erklaerung('beiwerte', e.beiwerte),
       ],
     },
   };

@@ -1,5 +1,5 @@
 ---
-erzeugt: 5463d8a238b6
+erzeugt: 3bb8359f3baa
 art: modul
 tags: [modul]
 ---
@@ -161,6 +161,15 @@ def first(self) -> Optional[float]
 ```
 
 Wo der First eines Satteldachs liegt, in m ab dem linken Rand – die Traufen gleich hoch.
+
+#### Dach.hoch
+
+```python
+@property
+def hoch(self) -> float
+```
+
+Wie hoch das Dach selbst ist, von der tiefsten Traufe bis zum höchsten Punkt, in m.
 
 #### Dach.fast_waagrecht
 
@@ -373,5 +382,7 @@ def _ueberhang(ort: Schneeort, q: float) -> Optional[Ueberhang]
 - [[opencivil.einwirkungen.herleitung]]
 - [[opencivil.einwirkungen.hilfe]]
 - [[opencivil.einwirkungen.werk]]
+- [[opencivil.einwirkungen.wind]]
+- [[opencivil.einwirkungen.windherleitung]]
 - [[opencivil.projekt.schnee_wind]]
 - [[opencivil.web.schneewinddaten]]

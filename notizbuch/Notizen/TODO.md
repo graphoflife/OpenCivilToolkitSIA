@@ -279,9 +279,8 @@ Die alte Liste mit allem Erledigten steht in git:
 Je App zuerst ein Plan, den der Benutzer freigibt (2026-12-22): «Schnee und
 Wind» ist freigegeben, danach kommt «Stützmauer».
 
-- [ ] **Schnee und Wind (SIA 261:2020), Teil 2 und 3.** Der Schnee
-      rechnet seit 2026-12-22. Es fehlen der Wind (Kap. 6, Anhang C) und
-      die Verbindung: eine Last im Balkensystem oder in der Decke wählt
+- [ ] **Schnee und Wind (SIA 261:2020), Teil 3.** Schnee und Wind
+      rechnen seit 2026-12-22. Es fehlt die Verbindung: eine Last im Balkensystem oder in der Decke wählt
       «aus Schnee und Wind» statt einer Zahl. Festgelegt ist es in
       [[Entscheide]].
 
@@ -325,6 +324,10 @@ Wind» ist freigegeben, danach kommt «Stützmauer».
 ---
 
 ## Noch nicht gebaut
+
+- [ ] **Wind auf offene Hallen, Vordächer, Sheddächer und Hochhäuser**
+      (SIA 261:2020, Anhang C, übrige Tabellen) und die Reibung längs
+      grosser Flächen. Die App «Schnee und Wind» sagt, dass sie fehlen.
 
 - [ ] **Schnee auf Shed- und Tonnendächern** (SIA 261:2020, Figur 3: μ_2
       und μ_3). Die App «Schnee und Wind» sagt, dass sie fehlen.

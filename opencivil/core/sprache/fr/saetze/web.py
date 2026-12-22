@@ -508,4 +508,13 @@ SAETZE: Dict[str, str] = {
         "À côté [Gebäude:du] plus haut : {q}, et le triangle s’étend sur {l_s}.",
     "Reduktionsbeiwerte {psi_0}, {psi_1} und {psi_2}.":
         "Coefficients de réduction {psi_0}, {psi_1} et {psi_2}.",
+    "Beiwerte der Tabelle {nummer}: {form}.": "Coefficients du tableau {nummer} : {form}.",
+    "Charakteristische Winddrücke in kN/m², Druck positiv, Sog negativ; der Staudruck ist {q_p}.":
+        (
+            "Pressions caractéristiques [Wind:du] en kN/m², pression positive, succion négative ; "
+            "[Staudruck:le] est {q_p}."),
+    "Kräfte auf das ganze Gebäude: {Q_1} quer, {Q_2} längs, {Q_3} lotrecht.":
+        (
+            "Forces sur l’ensemble [Gebäude:du] : {Q_1} transversale, {Q_2} longitudinale, {Q_3} "
+            "verticale."),
 }

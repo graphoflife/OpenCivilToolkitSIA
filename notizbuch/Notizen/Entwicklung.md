@@ -7,6 +7,35 @@ Wer das Werkzeug bloss benutzen will, liest [README.md](../../README.md).
 
 ---
 
+## 2026-12-22 · Schnee und Wind, zweiter Teil: der Wind
+
+Die App rechnet jetzt auch die Windlast nach SIA 261:2020, Kap. 6 und
+Anhang C. Die Halle des Beispiels, 30 × 15 m und 10 m hoch, bekommt bei
+q_p0 = 0.9 einen Staudruck von 0.90 kN/m²; quer drückt der Wind mit 195 kN,
+längs mit 84 kN, und das Dach hebt er mit 175 kN an. Das Bild zeigt je
+Windrichtung Druck und Sog auf jede Fläche.
+
+Warum so gebaut:
+
+- **Die Tabellen 31 bis 41 stehen als Text im Code,** Zeile für Zeile wie in
+  der Norm (`windbeiwerte.py`): so vergleicht man sie von Auge mit der
+  Seite. Jede Zahl ist am Seitenbild gelesen.
+- **Die Norm prüft sich selbst.** Jede Tabelle hat neben den Drücken auch
+  die Kraftbeiwerte des ganzen Gebäudes. `tests/test_wind.py` summiert die
+  Drücke und vergleicht. So fielen zwei wahrscheinliche Druckfehler auf;
+  wie die App sie liest, steht in [[Annahmen]].
+- **Steht das steilere Dach rechts,** gilt die Tabelle gespiegelt. Eine
+  zweite, gespiegelte Tabelle gibt es nicht.
+- **Zwischen zwei Tabellen wird nicht gerechnet** ([[Entscheide]]). Passt
+  die Form schlecht, sagt es ein Hinweis mit beiden Verhältnissen.
+- **Ein Gebäude ohne Wind** bleibt möglich: dann zählt seine Höhe nicht.
+
+Die Datenfassung steigt auf 10. Bei einem Gebäude aus einer älteren Datei
+ist der Wind ausgeschaltet, weil seine Höhe dort nicht stand; das Öffnen
+sagt es.
+
+---
+
 ## 2026-12-22 · Neue App: Schnee und Wind, erster Teil
 
 Bisher rechnete man die Schneelast von Hand und tippte die Zahl ein. Neu

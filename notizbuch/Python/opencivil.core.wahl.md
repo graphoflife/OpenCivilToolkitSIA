@@ -1,5 +1,5 @@
 ---
-erzeugt: 3a1746987f48
+erzeugt: 9304ebada4fe
 art: modul
 tags: [modul]
 ---
@@ -86,6 +86,7 @@ einmal.
 - [[opencivil.durchstanzen.stelle]]
 - [[opencivil.durchstanzen.systeme]]
 - [[opencivil.einwirkungen.schnee]]
+- [[opencivil.einwirkungen.wind]]
 - [[opencivil.erdbeben.ersatzkraft]]
 - [[opencivil.erdbeben.standort]]
 - [[opencivil.erddruck.wand]]

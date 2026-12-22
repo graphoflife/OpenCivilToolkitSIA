@@ -1911,14 +1911,6 @@ SAETZE: Dict[str, str] = {
         (
             "Un [Pultdach:sg] ripido in pianura. [Schneefang:Il] trattiene [Schnee:il], perciò la "
             "pendenza non conta; sul terreno vale il valore minimo di 0.9 kN/m²."),
-    (
-        "Eine Halle auf 600 m mit einem flachen und einem steilen Dach: links bleibt der Schnee "
-        "ganz liegen, rechts gleitet die Hälfte ab. Dazu die Bilder, in denen der Wind eine Seite "
-        "verweht."):
-        (
-            "Un capannone a 600 m con un lato [Dach:del] poco inclinato e uno ripido: a sinistra "
-            "resta tutta [Schnee:il], a destra ne scivola via la metà. In più gli schemi in cui "
-            "[Wind:il] spazza un lato."),
     "Flachdach neben Hochbau": "[Flachdach:Sg] accanto a [Gebäude:un] più alto",
     "Halle mit Satteldach": "Capannone con [Satteldach:sg]",
     "Höhenunterschied Δh": "Differenza di altezza Δh",
@@ -1930,4 +1922,29 @@ SAETZE: Dict[str, str] = {
     "Pultdach mit Schneefang": "[Pultdach:Sg] con [Schneefang:sg]",
     "Thermischer Beiwert C_T": "Coefficiente termico C_T",
     "Tiefe d": "Profondità d",
+    "Dynamischer Faktor c_d": "Fattore dinamico c_d",
+    "Staudruck q_p0": "[Staudruck:Sg] q_p0",
+    "Turm in der Stadt": "Torre in città",
+    (
+        "{namen}: Die App rechnet jetzt auch die Windlast. Hier ist sie ausgeschaltet, denn die "
+        "Höhe des Gebäudes stand nicht in der Datei."):
+        (
+            "{namen}: l’app calcola ora anche [Windlast:il]. Qui è disattivato, perché l’altezza "
+            "[Gebäude:del] non era [Datei:nel]."),
+    (
+        "Eine Halle auf 600 m mit einem flachen und einem steilen Dach: links bleibt der Schnee "
+        "ganz liegen, rechts gleitet die Hälfte ab. Dazu die Bilder, in denen der Wind eine Seite "
+        "verweht. Der Wind drückt mit 195 kN auf die Längswand und hebt das Dach an."):
+        (
+            "Un capannone a 600 m con un lato [Dach:del] poco inclinato e uno ripido: a sinistra "
+            "resta tutta [Schnee:il], a destra ne scivola via la metà. In più gli schemi in cui "
+            "[Wind:il] spazza un lato. [Wind:Il] spinge con 195 kN contro [Wand:il] longitudinale "
+            "e solleva [Dach:il]."),
+    (
+        "36 m hoch und nur 6 m tief: So schlank ist keine Form der Norm, die Beiwerte sind eine "
+        "Näherung. Und der Wind kann ihn zum Schwingen bringen; beides sagt ein Hinweis."):
+        (
+            "Alta 36 m e profonda solo 6 m: nessuna forma [Norm:del] è così snella, i coefficienti"
+            " sono [Näherung:un]. E [Wind:il] può farla vibrare; [Hinweis:un] segnala entrambe le "
+            "cose."),
 }

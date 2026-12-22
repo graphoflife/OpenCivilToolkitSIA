@@ -1,5 +1,5 @@
 ---
-erzeugt: dd24209a0000
+erzeugt: 2d093b9bcec9
 art: modul
 tags: [modul]
 ---
@@ -9,7 +9,7 @@ tags: [modul]
 
 ## VERANTWORTUNG
 
-Die Hilfe je Kapitel der Maske – Ort, Gebäude, Dach, Höhensprung –, je mit
+Die Hilfe je Kapitel der Maske – Ort, Gebäude, Dach, Höhensprung, Wind –, je mit
 ihren Zeilen und, wo es eine gibt, der Formel, wie beim Erddruck
 ([[opencivil.erddruck.hilfe]]). Die Seite zeigt sie nur. Jede Zahl darin
 ist die Konstante, mit der der Kern rechnet.
@@ -23,6 +23,7 @@ ist die Konstante, mit der der Kern rechnet.
 - [[opencivil.core.sprache]]
 - [[opencivil.core.sprache.normstelle]]
 - [[opencivil.einwirkungen.schnee]]
+- [[opencivil.einwirkungen.wind]]
 
 ## Gebraucht von
 

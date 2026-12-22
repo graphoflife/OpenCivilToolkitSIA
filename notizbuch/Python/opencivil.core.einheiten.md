@@ -1,5 +1,5 @@
 ---
-erzeugt: 3b28ed3e743e
+erzeugt: 905a20f63b88
 art: modul
 tags: [modul]
 ---
@@ -495,6 +495,7 @@ print(erg.einheiten)       # {'f_ck': N/mm^2, 'gamma_c': -}
 - [[opencivil.durchstanzen.stelle]]
 - [[opencivil.einwirkungen.herleitung]]
 - [[opencivil.einwirkungen.werk]]
+- [[opencivil.einwirkungen.windherleitung]]
 - [[opencivil.erdbeben.ersatzkraft]]
 - [[opencivil.erdbeben.kern]]
 - [[opencivil.erdbeben.standort]]

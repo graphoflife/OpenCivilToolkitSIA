@@ -1654,6 +1654,32 @@ sie hier heraus. Was zu entscheiden ist, steht in [[TODO]].
 
 ---
 
+## Wind
+
+- Die App «Schnee und Wind», SIA 261:2020, Kap. 6 und Anhang C – vorläufig
+  entschieden:
+  - **Zwei Druckfehler der Norm, wie wir sie lesen.** Tabelle 40, Wind 90°,
+    Fläche A: gedruckt ist +0.55, die App nimmt −0.55, denn nur damit gibt
+    die Summe den Kraftbeiwert derselben Zeile (−0.18). Tabellen 40 und 41,
+    Wind 0°, Streifen o: gedruckt ist +1.0, die App nimmt +1.0 und −1.0,
+    weil alle anderen Tabellen dort Sog haben. Beides gehört am Original
+    nachgesehen.
+  - **c_red aus Figur 9** ist im Bild ausgemessen, auf etwa 0.003 genau;
+    zwischen den Kurven und ausserhalb wird im Logarithmus gerechnet.
+  - **Die nächste Tabelle** ist die mit dem kleinsten Abstand aus h : d,
+    b : d (je im Logarithmus) und den Neigungen, 20° zählen so viel wie ein
+    Verhältnis von e. Das Mass ist unseres, die Norm nennt keines.
+  - **«Die Form passt nicht gut»** kommt ab einem Verhältnis, das zweimal
+    so gross oder klein ist wie das der Tabelle, oder ab 15° Unterschied
+    in der Neigung.
+  - **Die Bezugsfläche längs** ist der wirkliche Giebel, nicht der Faktor
+    der Tabelle; am Gebäude der Tabelle geben beide dasselbe.
+  - **Schräger Wind:** c_red ist der ungünstigere der beiden Wände.
+  - **Was ein neues Gebäude mitbringt,** aus keiner Quelle: 8 m hoch,
+    q_p0 = 0.9 kN/m², Kategorie III, gleichmässig undicht, c_d = 1.0.
+
+---
+
 ## Pfahl
 
 - **Pfähle, nach Vorgabe eingebaut** (`opencivil/pfahl/`). Beim

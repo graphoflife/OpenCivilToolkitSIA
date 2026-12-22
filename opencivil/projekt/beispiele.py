@@ -156,7 +156,7 @@ def beispiel() -> Projekt:
     # Und die Schneelast auf einer Halle mit Satteldach auf 600 m, links flach
     # genug, dass der Schnee ganz liegen bleibt, rechts so steil, dass die
     # Hälfte abgleitet.
-    projekt.lastgebaeude(T("Halle mit Satteldach"), H_M=600.0, b=30.0, d=15.0, alpha_1=20.0,
+    projekt.lastgebaeude(T("Halle mit Satteldach"), H_M=600.0, b=30.0, d=15.0, h=10.0, alpha_1=20.0,
                          alpha_2=45.0)
     # Und das Haus im Erdbeben: vier Geschosse auf einem Kern aus vier
     # getrennten Wänden 5000 × 250 mm, zwei in x an den Längsseiten, zwei
@@ -694,16 +694,22 @@ def _lastgebaeude(p: Projekt) -> None:
     Bergen, dem Wind ausgesetzt, neben einem höheren Bau: der höhere
     Beiwert, das Dreieck und der Überhang am Dachrand. Ein steiles
     Pultdach mit Schneefang, geschützt und tief gelegen, wo der kleinste
-    Wert gilt; das Dreieck reicht über das Dach hinaus. Und eine Hütte
-    über 2000 m: dort gilt die Norm nicht, und sie sagt es.
+    Wert gilt; das Dreieck reicht über das Dach hinaus. Eine Hütte über
+    2000 m: dort gilt die Norm nicht, und sie sagt es. Im Wind steht das
+    Flachdach am See, mit Toren links, das Pultdach in der Stadt, mit einem
+    Staudruck von Hand; ein Turm dort ist so schlank, dass keine Tabelle gut
+    passt und c_d nicht ohne Weiteres 1.0 ist.
     """
     p.lastgebaeude(T("Flachdach neben Hochbau"), H_M=1000.0, zuschlag="+200",
                    windlage="ausgesetzt", b=30.0, d=24.0, dachform="flach", hoehensprung="mit",
-                   delta_h=4.0)
+                   delta_h=4.0, h=9.0, staudruck="1.3", gelaende="II", undichtheit="A")
     p.lastgebaeude(T("Pultdach mit Schneefang"), H_M=350.0, zuschlag="-200",
                    windlage="geschuetzt", b=12.0, d=5.0, dachform="pult", alpha=40.0,
-                   schneefang="mit", C_T=0.9, hoehensprung="mit", delta_h=3.0)
+                   schneefang="mit", C_T=0.9, hoehensprung="mit", delta_h=3.0, h=8.0,
+                   staudruck="eigen", q_p0=2.4, gelaende="IV")
     p.lastgebaeude(T("Hütte über 2000 m"), H_M=2400.0)
+    p.lastgebaeude(T("Turm in der Stadt"), H_M=450.0, b=10.0, d=6.0, dachform="flach", h=36.0,
+                   gelaende="IV", beiwerte="34")
 
 
 def _gebaeude(p: Projekt) -> None:

@@ -1,6 +1,6 @@
 # Beispiel
 
-257 calculations carried out, 385 values determined.
+260 calculations carried out, 391 values determined.
 
 ## Derivation
 
@@ -1695,6 +1695,12 @@ $$
 d = 15\,\mathrm{m}
 $$
 
+**Height of the building up to the highest point** *(SIA 261:2020, 6.2.2.3)*
+
+$$
+h = 10\,\mathrm{m}
+$$
+
 **Pitch of the left roof side** *(SIA 261:2020, 5.2.3, figure 2)*
 
 $$
@@ -1711,6 +1717,12 @@ $$
 
 $$
 C_T = 1
+$$
+
+**Dynamic factor** *(SIA 261:2020, 6.3.5)*
+
+$$
+c_d = 1
 $$
 
 #### Snow on the terrain
@@ -1806,6 +1818,154 @@ $$
 #### Not calculated
 
 > **Note:** Not included are the load patterns of adjoining duopitch roofs and of curved roofs (SIA 261:2020, figure 3).
+
+#### Velocity pressure
+
+> **Assumption:** The reference value of the velocity pressure is read from the map (SIA 261:2020, Annex E); the tool does not know the map and does not check the value.
+
+> **Assumption:** The velocity pressure is taken at the highest point of the building and is the same over its full height (SIA 261:2020, 6.2.2.3). All values are characteristic, without a load factor.
+
+**Profile coefficient in terrain category III** *(SIA 261:2020, 6.2.1.2, eq. (12), table 4)*
+
+$$
+c_h = 1.6 \cdot \left[\left(\frac{z}{z_g}\right)^{\alpha_r} + 0.375\right]^2 = 1.6 \cdot \left[\left(\frac{10\,\mathrm{m}}{450\,\mathrm{m}}\right)^{0.23} + 0.375\right]^2 = 1.003
+$$
+
+**Velocity pressure at the highest point** *(SIA 261:2020, 6.2.1.1, eq. (11))*
+
+$$
+q_p = c_h \cdot q_{p0} = 1.003 \cdot 0.9\,\mathrm{kN}/\mathrm{m}^{2} = 0.9\,\mathrm{kN}/\mathrm{m}^{2}
+$$
+
+#### Coefficients
+
+The building has h : b : d = 0.67 : 2.00 : 1. The coefficients of table 36 for h : b : d = 0.5 : 2 : 1, duopitch roof 30° apply (SIA 261:2020, Annex C); there is no interpolation between the tables.
+
+The wind from the right is the mirror image of that from the left.
+
+**Pressure coefficients, pressure positive, suction negative**
+
+| Area | $\varphi = 0^{\circ}$ | $\varphi = 15^{\circ}$ | $\varphi = 45^{\circ}$ | $\varphi = 90^{\circ}$ | $\varphi = 180^{\circ}$ |
+| ---: | ---: | ---: | ---: | ---: | ---: |
+| Left wall | $0.60$ | $0.35$ | $0.30$ | $-0.20$ | $-0.35$ |
+| Right wall | $-0.35$ | $-0.35$ | $-0.35$ | $-0.20$ | $0.60$ |
+| Gable wall, rear | $-0.30$ | $-0.20$ | $0.30$ | $0.65$ | $-0.30$ |
+| Gable wall, front | $-0.30$ | $-0.30$ | $-0.35$ | $-0.25$ | $-0.30$ |
+| Roof, left rear | $0.30$ | $0.30$ | $0.20\ /\ -0.20$ | $-0.45$ | $-0.55$ |
+| Roof, left front | $0.30$ | $0.20\ /\ -0.20$ | $-0.15$ | $-0.20$ | $-0.55$ |
+| Roof, right rear | $-0.55$ | $-0.55$ | $-0.80$ | $-0.45$ | $0.30$ |
+| Roof, right front | $-0.55$ | $-0.55$ | $-0.55$ | $-0.20$ | $0.30$ |
+| Roof strip m | $-0.65$ | $-0.85$ | $-1.10$ | $-0.25$ | $-0.65$ |
+| Roof strip n | $-0.55$ | $-0.60$ | $-0.95$ | $-1.20$ | $-0.55$ |
+| Wall strip o | $-0.90$ | $-1.00$ | $-0.65$ | $-0.50$ | $-0.90$ |
+| Inside, leaky: the same everywhere | $0.10\ /\ -0.10$ | $-0.15$ | $0.10\ /\ -0.10$ | $0.10\ /\ -0.10$ | $0.10\ /\ -0.10$ |
+
+#### Wind pressure on the areas
+
+**For example: Left wall, wind 0°, from the left** *(SIA 261:2020, 6.2.2.1, eq. (13))*
+
+$$
+q_{ek,\mathrm{A}} = c_{pe,\mathrm{A}} \cdot q_p = 0.6 \cdot 0.9\,\mathrm{kN}/\mathrm{m}^{2} = 0.54\,\mathrm{kN}/\mathrm{m}^{2}
+$$
+
+**Wind pressure outside and inside, in kN/m²**
+
+| Area | $\varphi = 0^{\circ}$ | $\varphi = 15^{\circ}$ | $\varphi = 45^{\circ}$ | $\varphi = 90^{\circ}$ | $\varphi = 180^{\circ}$ |
+| ---: | ---: | ---: | ---: | ---: | ---: |
+| Left wall | $0.54$ | $0.32$ | $0.27$ | $-0.18$ | $-0.32$ |
+| Right wall | $-0.32$ | $-0.32$ | $-0.32$ | $-0.18$ | $0.54$ |
+| Gable wall, rear | $-0.27$ | $-0.18$ | $0.27$ | $0.59$ | $-0.27$ |
+| Gable wall, front | $-0.27$ | $-0.27$ | $-0.32$ | $-0.23$ | $-0.27$ |
+| Roof, left rear | $0.27$ | $0.27$ | $0.18\ /\ -0.18$ | $-0.41$ | $-0.50$ |
+| Roof, left front | $0.27$ | $0.18\ /\ -0.18$ | $-0.14$ | $-0.18$ | $-0.50$ |
+| Roof, right rear | $-0.50$ | $-0.50$ | $-0.72$ | $-0.41$ | $0.27$ |
+| Roof, right front | $-0.50$ | $-0.50$ | $-0.50$ | $-0.18$ | $0.27$ |
+| Roof strip m | $-0.59$ | $-0.77$ | $-0.99$ | $-0.23$ | $-0.59$ |
+| Roof strip n | $-0.50$ | $-0.54$ | $-0.86$ | $-1.08$ | $-0.50$ |
+| Wall strip o | $-0.81$ | $-0.90$ | $-0.59$ | $-0.45$ | $-0.81$ |
+| Inside | $0.09\ /\ -0.09$ | $-0.14$ | $0.09\ /\ -0.09$ | $0.09\ /\ -0.09$ | $0.09\ /\ -0.09$ |
+
+**Outside minus inside, in kN/m²: what the area carries**
+
+| Area | $\varphi = 0^{\circ}$ | $\varphi = 15^{\circ}$ | $\varphi = 45^{\circ}$ | $\varphi = 90^{\circ}$ | $\varphi = 180^{\circ}$ |
+| ---: | ---: | ---: | ---: | ---: | ---: |
+| Left wall | $0.63\ /\ 0.45$ | $0.45$ | $0.36\ /\ 0.18$ | $-0.09\ /\ -0.27$ | $-0.23\ /\ -0.41$ |
+| Right wall | $-0.23\ /\ -0.41$ | $-0.18$ | $-0.23\ /\ -0.41$ | $-0.09\ /\ -0.27$ | $0.63\ /\ 0.45$ |
+| Gable wall, rear | $-0.18\ /\ -0.36$ | $-0.05$ | $0.36\ /\ 0.18$ | $0.68\ /\ 0.50$ | $-0.18\ /\ -0.36$ |
+| Gable wall, front | $-0.18\ /\ -0.36$ | $-0.14$ | $-0.23\ /\ -0.41$ | $-0.14\ /\ -0.32$ | $-0.18\ /\ -0.36$ |
+| Roof, left rear | $0.36\ /\ 0.18$ | $0.41$ | $0.27\ /\ -0.27$ | $-0.32\ /\ -0.50$ | $-0.41\ /\ -0.59$ |
+| Roof, left front | $0.36\ /\ 0.18$ | $0.32\ /\ -0.05$ | $-0.05\ /\ -0.23$ | $-0.09\ /\ -0.27$ | $-0.41\ /\ -0.59$ |
+| Roof, right rear | $-0.41\ /\ -0.59$ | $-0.36$ | $-0.63\ /\ -0.81$ | $-0.32\ /\ -0.50$ | $0.36\ /\ 0.18$ |
+| Roof, right front | $-0.41\ /\ -0.59$ | $-0.36$ | $-0.41\ /\ -0.59$ | $-0.09\ /\ -0.27$ | $0.36\ /\ 0.18$ |
+| Roof strip m | $-0.50\ /\ -0.68$ | $-0.63$ | $-0.90\ /\ -1.08$ | $-0.14\ /\ -0.32$ | $-0.50\ /\ -0.68$ |
+| Roof strip n | $-0.41\ /\ -0.59$ | $-0.41$ | $-0.77\ /\ -0.95$ | $-0.99\ /\ -1.17$ | $-0.41\ /\ -0.59$ |
+| Wall strip o | $-0.72\ /\ -0.90$ | $-0.77$ | $-0.50\ /\ -0.68$ | $-0.36\ /\ -0.54$ | $-0.72\ /\ -0.90$ |
+
+At the strips m, n and o the pressure is locally higher; these strips are b/10 and d/10 wide, and the figure for table 36 shows where they lie. Their forces are not added to those of the large areas. For tiles, panes and their fixings, the coefficient −2.0 applies at unfavourable points (SIA 261:2020, Annex C, figure 22).
+
+#### Wind forces on the whole building
+
+Along an axis, the reduction factor of the wall hit by the wind applies, at an angle the less favourable of the two; for the force on the roof it is 1.0. It is read from the diagram in the standard (SIA 261:2020, 6.3.3, figure 9).
+
+**Wind force across the ridge, wind 0°, from the left** *(SIA 261:2020, 6.2.3.2, eq. (15))*
+
+$$
+\begin{aligned}
+  Q_{k,1} &= c_{red,1} \cdot c_d \cdot c_{f1} \cdot q_p \cdot A_{ref,1} \\
+  &= 0.81 \cdot 1 \cdot 0.89 \cdot 0.9\,\mathrm{kN}/\mathrm{m}^{2} \cdot 300\,\mathrm{m}^{2} \\
+  &= 194.9\,\mathrm{kN}
+\end{aligned}
+$$
+
+**Wind force along the ridge, wind 90°, from the rear** *(SIA 261:2020, 6.2.3.2, eq. (15))*
+
+$$
+\begin{aligned}
+  Q_{k,2} &= c_{red,2} \cdot c_d \cdot c_{f2} \cdot q_p \cdot A_{ref,2} \\
+  &= 0.86 \cdot 1 \cdot 0.9 \cdot 0.9\,\mathrm{kN}/\mathrm{m}^{2} \cdot 120\,\mathrm{m}^{2} \\
+  &= 83.7\,\mathrm{kN}
+\end{aligned}
+$$
+
+**Vertical wind force, wind 45°, obliquely from the left** *(SIA 261:2020, 6.2.3.2, eq. (15))*
+
+$$
+\begin{aligned}
+  Q_{k,3} &= c_{red,3} \cdot c_d \cdot c_{f3} \cdot q_p \cdot A_{ref,3} \\
+  &= 1 \cdot 1 \cdot \left(-0.43\right) \cdot 0.9\,\mathrm{kN}/\mathrm{m}^{2} \cdot 450\,\mathrm{m}^{2} \\
+  &= -174.6\,\mathrm{kN}
+\end{aligned}
+$$
+
+**Forces in kN: across to the right, along to the front, downwards**
+
+| Wind | $c_{red}$ | $Q_{k,1}$ | $Q_{k,2}$ | $Q_{k,3}$ |
+| ---: | ---: | ---: | ---: | ---: |
+| 0°, from the left | $0.81$ | $194.9$ | $0.0$ | $-52.8$ |
+| 15°, obliquely from the left | $0.86$ | $176.8$ | $9.3$ | $-101.5$ |
+| 45°, obliquely from the left | $0.86$ | $158.2$ | $60.5$ | $-174.6$ |
+| 90°, from the rear | $0.86$ | $0.0$ | $83.7$ | $-134.0$ |
+| 180°, from the right | $0.81$ | $-194.9$ | $0.0$ | $-52.8$ |
+
+They act at least 5 % of the building length away from the centre and twist the building (SIA 261:2020, 6.2.3.4).
+
+#### Reduction factors of the wind
+
+$$
+\psi_0 = 0.6
+$$
+
+$$
+\psi_1 = 0.5
+$$
+
+$$
+\psi_2 = 0
+$$
+
+#### Not calculated
+
+> **Note:** Not included are open halls, canopies, sawtooth roofs and high-rises, friction along large areas, neighbouring buildings and a steep drop next to the building.
 
 ### Beam system: Rahmen
 
@@ -5299,6 +5459,30 @@ $$
 \psi_2 = \max\left(1 - \frac{1000}{h_0};\ 0\right) \quad \left(h_0\ \text{in}\ \mathrm{m}\right)
 $$
 
+**Profile coefficient in terrain category III** *(SIA 261:2020, 6.2.1.2, eq. (12), table 4)*
+
+$$
+c_h = 1.6 \cdot \left[\left(\frac{z}{z_g}\right)^{\alpha_r} + 0.375\right]^2
+$$
+
+**Velocity pressure at the highest point** *(SIA 261:2020, 6.2.1.1, eq. (11))*
+
+$$
+q_p = c_h \cdot q_{p0}
+$$
+
+**For example: Left wall, wind 0°, from the left** *(SIA 261:2020, 6.2.2.1, eq. (13))*
+
+$$
+q_{ek,\mathrm{A}} = c_{pe,\mathrm{A}} \cdot q_p
+$$
+
+**Wind force across the ridge, wind 0°, from the left** *(SIA 261:2020, 6.2.3.2, eq. (15))*
+
+$$
+Q_{k,1} = c_{red,1} \cdot c_d \cdot c_{f1} \cdot q_p \cdot A_{ref,1}
+$$
+
 ### Cross-sections of the members
 
 **Cross-section area, “Stütze 300×300” (Rectangle)**
@@ -6214,6 +6398,10 @@ No verification carried out.
 | Reduction factor, rare | $\psi_0$ | $0.9$ |
 | Reduction factor, frequent | $\psi_1$ | $0.58$ |
 | Reduction factor, quasi-permanent | $\psi_2$ | $0$ |
+| Velocity pressure of the wind | $q_p$ | $0.9\,\mathrm{kN}/\mathrm{m}^{2}$ |
+| Wind, across | $Q_{k,1}$ | $194.9\,\mathrm{kN}$ |
+| Wind, along | $Q_{k,2}$ | $83.7\,\mathrm{kN}$ |
+| Wind, vertical | $Q_{k,3}$ | $-174.6\,\mathrm{kN}$ |
 
 ### Fundament Stütze
 
@@ -6706,13 +6894,19 @@ All verifications performed are satisfied.
 | Pitch of the left roof side | $\alpha_1$ | $20$ | ° | Default |
 | Pitch of the right roof side | $\alpha_2$ | $45$ | ° | Default |
 | Width of the building along the ridge | $b$ | $30$ | m | Default |
+| Dynamic factor | $c_d$ | $1$ |  | Default |
 | Depth of the building across the ridge | $d$ | $15$ | m | Default |
+| Height of the building up to the highest point | $h$ | $10$ | m | Default |
 | Reduction factor, rare | $\psi_0$ | $0.9$ |  | calculated |
 | Reduction factor, frequent | $\psi_1$ | $0.58$ |  | calculated |
 | Reduction factor, quasi-permanent | $\psi_2$ | $0$ |  | calculated |
 | Snow load: Roof, left | $q_{k,1}$ | $1.26$ | kN/m² | calculated |
 | Snow load: Roof, right | $q_{k,2}$ | $0.63$ | kN/m² | calculated |
 | Snow load on horizontal terrain | $s_k$ | $1.58$ | kN/m² | calculated |
+| Wind force across the ridge | $Q_{k,1}$ | $194.9$ | kN | calculated |
+| Wind force along the ridge | $Q_{k,2}$ | $83.7$ | kN | calculated |
+| Vertical wind force | $Q_{k,3}$ | $-174.6$ | kN | calculated |
+| Velocity pressure at the highest point | $q_p$ | $0.9$ | kN/m² | calculated |
 | Width of the foundation | $B$ | $2$ | m | Default |
 | Length of the foundation | $L$ | $2.5$ | m | Default |
 | M\_E value of Layer 1, first loading | $M_{E,1}$ | $60$ | MN/m² | calculated |

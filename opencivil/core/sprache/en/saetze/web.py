@@ -503,4 +503,11 @@ SAETZE: Dict[str, str] = {
         (
             "If the [Dach:sg] extends beyond the [Wand:sg], the [Schnee:sg] overhang is added at "
             "its [Rand:sg]: {Q}."),
+    "Beiwerte der Tabelle {nummer}: {form}.": "Coefficients of table {nummer}: {form}.",
+    "Charakteristische Winddrücke in kN/m², Druck positiv, Sog negativ; der Staudruck ist {q_p}.":
+        (
+            "Characteristic [Wind:sg] pressures in kN/m², pressure positive, suction negative; the"
+            " [Staudruck:sg] is {q_p}."),
+    "Kräfte auf das ganze Gebäude: {Q_1} quer, {Q_2} längs, {Q_3} lotrecht.":
+        "Forces on the whole [Gebäude:sg]: {Q_1} across, {Q_2} along, {Q_3} vertical.",
 }

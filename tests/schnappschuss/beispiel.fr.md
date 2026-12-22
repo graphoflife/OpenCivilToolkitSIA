@@ -1,6 +1,6 @@
 # Beispiel
 
-257 calculs effectués, 385 valeurs déterminées.
+260 calculs effectués, 391 valeurs déterminées.
 
 ## Développement
 
@@ -1695,6 +1695,12 @@ $$
 d = 15\,\mathrm{m}
 $$
 
+**Hauteur du bâtiment jusqu’au point le plus haut** *(SIA 261:2020, 6.2.2.3)*
+
+$$
+h = 10\,\mathrm{m}
+$$
+
 **Pente du côté gauche de la toiture** *(SIA 261:2020, 5.2.3, figure 2)*
 
 $$
@@ -1711,6 +1717,12 @@ $$
 
 $$
 C_T = 1
+$$
+
+**Facteur dynamique** *(SIA 261:2020, 6.3.5)*
+
+$$
+c_d = 1
 $$
 
 #### Neige sur le terrain
@@ -1806,6 +1818,154 @@ $$
 #### Non calculé
 
 > **Remarque:** Ne sont pas compris les schémas de charge des toitures à deux versants juxtaposées et des toitures cintrées (SIA 261:2020, figure 3).
+
+#### Pression dynamique
+
+> **Hypothèse:** La valeur de référence de la pression dynamique est lue sur la carte (SIA 261:2020, annexe E) ; l’outil ne connaît pas la carte et ne contrôle pas la valeur.
+
+> **Hypothèse:** La pression dynamique est calculée au point le plus haut du bâtiment et reste identique sur toute la hauteur (SIA 261:2020, 6.2.2.3). Toutes les valeurs sont caractéristiques, sans facteur de charge.
+
+**Coefficient de profil de vitesse dans la catégorie de terrain III** *(SIA 261:2020, 6.2.1.2, éq. (12), tableau 4)*
+
+$$
+c_h = 1.6 \cdot \left[\left(\frac{z}{z_g}\right)^{\alpha_r} + 0.375\right]^2 = 1.6 \cdot \left[\left(\frac{10\,\mathrm{m}}{450\,\mathrm{m}}\right)^{0.23} + 0.375\right]^2 = 1.003
+$$
+
+**Pression dynamique au point le plus haut** *(SIA 261:2020, 6.2.1.1, éq. (11))*
+
+$$
+q_p = c_h \cdot q_{p0} = 1.003 \cdot 0.9\,\mathrm{kN}/\mathrm{m}^{2} = 0.9\,\mathrm{kN}/\mathrm{m}^{2}
+$$
+
+#### Coefficients
+
+Le bâtiment a h : b : d = 0.67 : 2.00 : 1. Les coefficients du tableau 36 pour h : b : d = 0.5 : 2 : 1, toiture à deux versants 30° sont valables (SIA 261:2020, annexe C) ; aucune interpolation n’est faite entre les tableaux.
+
+Le vent de droite est l’image en miroir de celui de gauche.
+
+**Coefficients de pression, pression positive, succion négative**
+
+| Surface | $\varphi = 0^{\circ}$ | $\varphi = 15^{\circ}$ | $\varphi = 45^{\circ}$ | $\varphi = 90^{\circ}$ | $\varphi = 180^{\circ}$ |
+| ---: | ---: | ---: | ---: | ---: | ---: |
+| Paroi gauche | $0.60$ | $0.35$ | $0.30$ | $-0.20$ | $-0.35$ |
+| Paroi droite | $-0.35$ | $-0.35$ | $-0.35$ | $-0.20$ | $0.60$ |
+| Mur pignon arrière | $-0.30$ | $-0.20$ | $0.30$ | $0.65$ | $-0.30$ |
+| Mur pignon avant | $-0.30$ | $-0.30$ | $-0.35$ | $-0.25$ | $-0.30$ |
+| Toiture, gauche, arrière | $0.30$ | $0.30$ | $0.20\ /\ -0.20$ | $-0.45$ | $-0.55$ |
+| Toiture, gauche, avant | $0.30$ | $0.20\ /\ -0.20$ | $-0.15$ | $-0.20$ | $-0.55$ |
+| Toiture, droite, arrière | $-0.55$ | $-0.55$ | $-0.80$ | $-0.45$ | $0.30$ |
+| Toiture, droite, avant | $-0.55$ | $-0.55$ | $-0.55$ | $-0.20$ | $0.30$ |
+| Bande de toiture m | $-0.65$ | $-0.85$ | $-1.10$ | $-0.25$ | $-0.65$ |
+| Bande de toiture n | $-0.55$ | $-0.60$ | $-0.95$ | $-1.20$ | $-0.55$ |
+| Bande de paroi o | $-0.90$ | $-1.00$ | $-0.65$ | $-0.50$ | $-0.90$ |
+| Intérieur, non étanche : partout pareil | $0.10\ /\ -0.10$ | $-0.15$ | $0.10\ /\ -0.10$ | $0.10\ /\ -0.10$ | $0.10\ /\ -0.10$ |
+
+#### Pression du vent sur les surfaces
+
+**Par exemple : Paroi gauche, vent 0°, de gauche** *(SIA 261:2020, 6.2.2.1, éq. (13))*
+
+$$
+q_{ek,\mathrm{A}} = c_{pe,\mathrm{A}} \cdot q_p = 0.6 \cdot 0.9\,\mathrm{kN}/\mathrm{m}^{2} = 0.54\,\mathrm{kN}/\mathrm{m}^{2}
+$$
+
+**Pression du vent à l’extérieur et à l’intérieur, en kN/m²**
+
+| Surface | $\varphi = 0^{\circ}$ | $\varphi = 15^{\circ}$ | $\varphi = 45^{\circ}$ | $\varphi = 90^{\circ}$ | $\varphi = 180^{\circ}$ |
+| ---: | ---: | ---: | ---: | ---: | ---: |
+| Paroi gauche | $0.54$ | $0.32$ | $0.27$ | $-0.18$ | $-0.32$ |
+| Paroi droite | $-0.32$ | $-0.32$ | $-0.32$ | $-0.18$ | $0.54$ |
+| Mur pignon arrière | $-0.27$ | $-0.18$ | $0.27$ | $0.59$ | $-0.27$ |
+| Mur pignon avant | $-0.27$ | $-0.27$ | $-0.32$ | $-0.23$ | $-0.27$ |
+| Toiture, gauche, arrière | $0.27$ | $0.27$ | $0.18\ /\ -0.18$ | $-0.41$ | $-0.50$ |
+| Toiture, gauche, avant | $0.27$ | $0.18\ /\ -0.18$ | $-0.14$ | $-0.18$ | $-0.50$ |
+| Toiture, droite, arrière | $-0.50$ | $-0.50$ | $-0.72$ | $-0.41$ | $0.27$ |
+| Toiture, droite, avant | $-0.50$ | $-0.50$ | $-0.50$ | $-0.18$ | $0.27$ |
+| Bande de toiture m | $-0.59$ | $-0.77$ | $-0.99$ | $-0.23$ | $-0.59$ |
+| Bande de toiture n | $-0.50$ | $-0.54$ | $-0.86$ | $-1.08$ | $-0.50$ |
+| Bande de paroi o | $-0.81$ | $-0.90$ | $-0.59$ | $-0.45$ | $-0.81$ |
+| Intérieur | $0.09\ /\ -0.09$ | $-0.14$ | $0.09\ /\ -0.09$ | $0.09\ /\ -0.09$ | $0.09\ /\ -0.09$ |
+
+**Extérieur moins intérieur, en kN/m² : ce que la surface supporte**
+
+| Surface | $\varphi = 0^{\circ}$ | $\varphi = 15^{\circ}$ | $\varphi = 45^{\circ}$ | $\varphi = 90^{\circ}$ | $\varphi = 180^{\circ}$ |
+| ---: | ---: | ---: | ---: | ---: | ---: |
+| Paroi gauche | $0.63\ /\ 0.45$ | $0.45$ | $0.36\ /\ 0.18$ | $-0.09\ /\ -0.27$ | $-0.23\ /\ -0.41$ |
+| Paroi droite | $-0.23\ /\ -0.41$ | $-0.18$ | $-0.23\ /\ -0.41$ | $-0.09\ /\ -0.27$ | $0.63\ /\ 0.45$ |
+| Mur pignon arrière | $-0.18\ /\ -0.36$ | $-0.05$ | $0.36\ /\ 0.18$ | $0.68\ /\ 0.50$ | $-0.18\ /\ -0.36$ |
+| Mur pignon avant | $-0.18\ /\ -0.36$ | $-0.14$ | $-0.23\ /\ -0.41$ | $-0.14\ /\ -0.32$ | $-0.18\ /\ -0.36$ |
+| Toiture, gauche, arrière | $0.36\ /\ 0.18$ | $0.41$ | $0.27\ /\ -0.27$ | $-0.32\ /\ -0.50$ | $-0.41\ /\ -0.59$ |
+| Toiture, gauche, avant | $0.36\ /\ 0.18$ | $0.32\ /\ -0.05$ | $-0.05\ /\ -0.23$ | $-0.09\ /\ -0.27$ | $-0.41\ /\ -0.59$ |
+| Toiture, droite, arrière | $-0.41\ /\ -0.59$ | $-0.36$ | $-0.63\ /\ -0.81$ | $-0.32\ /\ -0.50$ | $0.36\ /\ 0.18$ |
+| Toiture, droite, avant | $-0.41\ /\ -0.59$ | $-0.36$ | $-0.41\ /\ -0.59$ | $-0.09\ /\ -0.27$ | $0.36\ /\ 0.18$ |
+| Bande de toiture m | $-0.50\ /\ -0.68$ | $-0.63$ | $-0.90\ /\ -1.08$ | $-0.14\ /\ -0.32$ | $-0.50\ /\ -0.68$ |
+| Bande de toiture n | $-0.41\ /\ -0.59$ | $-0.41$ | $-0.77\ /\ -0.95$ | $-0.99\ /\ -1.17$ | $-0.41\ /\ -0.59$ |
+| Bande de paroi o | $-0.72\ /\ -0.90$ | $-0.77$ | $-0.50\ /\ -0.68$ | $-0.36\ /\ -0.54$ | $-0.72\ /\ -0.90$ |
+
+Sur les bandes m, n et o, la pression est localement plus élevée ; ces bandes ont une largeur de b/10 et d/10, et la figure du tableau 36 montre où elles se trouvent. Leurs forces ne s’ajoutent pas à celles des grandes surfaces. Pour les tuiles, les vitres et leurs fixations, le coefficient −2.0 est valable aux endroits défavorables (SIA 261:2020, annexe C, figure 22).
+
+#### Forces du vent sur l’ensemble du bâtiment
+
+Le long d’un axe, le facteur de réduction de la paroi frappée par le vent est valable, en oblique le plus défavorable des deux ; pour la force sur la toiture, il vaut 1.0. Il est lu sur le diagramme de la norme (SIA 261:2020, 6.3.3, figure 9).
+
+**Force du vent perpendiculaire au faîte, vent 0°, de gauche** *(SIA 261:2020, 6.2.3.2, éq. (15))*
+
+$$
+\begin{aligned}
+  Q_{k,1} &= c_{red,1} \cdot c_d \cdot c_{f1} \cdot q_p \cdot A_{ref,1} \\
+  &= 0.81 \cdot 1 \cdot 0.89 \cdot 0.9\,\mathrm{kN}/\mathrm{m}^{2} \cdot 300\,\mathrm{m}^{2} \\
+  &= 194.9\,\mathrm{kN}
+\end{aligned}
+$$
+
+**Force du vent le long du faîte, vent 90°, de l’arrière** *(SIA 261:2020, 6.2.3.2, éq. (15))*
+
+$$
+\begin{aligned}
+  Q_{k,2} &= c_{red,2} \cdot c_d \cdot c_{f2} \cdot q_p \cdot A_{ref,2} \\
+  &= 0.86 \cdot 1 \cdot 0.9 \cdot 0.9\,\mathrm{kN}/\mathrm{m}^{2} \cdot 120\,\mathrm{m}^{2} \\
+  &= 83.7\,\mathrm{kN}
+\end{aligned}
+$$
+
+**Force verticale du vent, vent 45°, en oblique de gauche** *(SIA 261:2020, 6.2.3.2, éq. (15))*
+
+$$
+\begin{aligned}
+  Q_{k,3} &= c_{red,3} \cdot c_d \cdot c_{f3} \cdot q_p \cdot A_{ref,3} \\
+  &= 1 \cdot 1 \cdot \left(-0.43\right) \cdot 0.9\,\mathrm{kN}/\mathrm{m}^{2} \cdot 450\,\mathrm{m}^{2} \\
+  &= -174.6\,\mathrm{kN}
+\end{aligned}
+$$
+
+**Forces en kN : transversale vers la droite, longitudinale vers l’avant, vers le bas**
+
+| Vent | $c_{red}$ | $Q_{k,1}$ | $Q_{k,2}$ | $Q_{k,3}$ |
+| ---: | ---: | ---: | ---: | ---: |
+| 0°, de gauche | $0.81$ | $194.9$ | $0.0$ | $-52.8$ |
+| 15°, en oblique de gauche | $0.86$ | $176.8$ | $9.3$ | $-101.5$ |
+| 45°, en oblique de gauche | $0.86$ | $158.2$ | $60.5$ | $-174.6$ |
+| 90°, de l’arrière | $0.86$ | $0.0$ | $83.7$ | $-134.0$ |
+| 180°, de droite | $0.81$ | $-194.9$ | $0.0$ | $-52.8$ |
+
+Elles agissent à au moins 5 % de la longueur du bâtiment à côté du centre et le font tourner sur lui-même (SIA 261:2020, 6.2.3.4).
+
+#### Coefficients de réduction du vent
+
+$$
+\psi_0 = 0.6
+$$
+
+$$
+\psi_1 = 0.5
+$$
+
+$$
+\psi_2 = 0
+$$
+
+#### Non calculé
+
+> **Remarque:** Ne sont pas compris les halles ouvertes, les auvents, les toitures en sheds et les tours, le frottement le long des grandes surfaces, les constructions voisines et un escarpement à côté du bâtiment.
 
 ### Système de poutres : Rahmen
 
@@ -5299,6 +5459,30 @@ $$
 \psi_2 = \max\left(1 - \frac{1000}{h_0};\ 0\right) \quad \left(h_0\ \text{en}\ \mathrm{m}\right)
 $$
 
+**Coefficient de profil de vitesse dans la catégorie de terrain III** *(SIA 261:2020, 6.2.1.2, éq. (12), tableau 4)*
+
+$$
+c_h = 1.6 \cdot \left[\left(\frac{z}{z_g}\right)^{\alpha_r} + 0.375\right]^2
+$$
+
+**Pression dynamique au point le plus haut** *(SIA 261:2020, 6.2.1.1, éq. (11))*
+
+$$
+q_p = c_h \cdot q_{p0}
+$$
+
+**Par exemple : Paroi gauche, vent 0°, de gauche** *(SIA 261:2020, 6.2.2.1, éq. (13))*
+
+$$
+q_{ek,\mathrm{A}} = c_{pe,\mathrm{A}} \cdot q_p
+$$
+
+**Force du vent perpendiculaire au faîte, vent 0°, de gauche** *(SIA 261:2020, 6.2.3.2, éq. (15))*
+
+$$
+Q_{k,1} = c_{red,1} \cdot c_d \cdot c_{f1} \cdot q_p \cdot A_{ref,1}
+$$
+
 ### Sections des barres
 
 **Aire de la section, « Stütze 300×300 » (Rectangle)**
@@ -6214,6 +6398,10 @@ Aucune vérification effectuée.
 | Coefficient de réduction, rare | $\psi_0$ | $0.9$ |
 | Coefficient de réduction, fréquent | $\psi_1$ | $0.58$ |
 | Coefficient de réduction, quasi permanent | $\psi_2$ | $0$ |
+| Pression dynamique du vent | $q_p$ | $0.9\,\mathrm{kN}/\mathrm{m}^{2}$ |
+| Vent, transversal | $Q_{k,1}$ | $194.9\,\mathrm{kN}$ |
+| Vent, longitudinal | $Q_{k,2}$ | $83.7\,\mathrm{kN}$ |
+| Vent, vertical | $Q_{k,3}$ | $-174.6\,\mathrm{kN}$ |
 
 ### Fundament Stütze
 
@@ -6706,13 +6894,19 @@ Toutes les vérifications effectuées sont satisfaites.
 | Pente du côté gauche de la toiture | $\alpha_1$ | $20$ | ° | Valeur par défaut |
 | Pente du côté droit de la toiture | $\alpha_2$ | $45$ | ° | Valeur par défaut |
 | Largeur du bâtiment le long du faîte | $b$ | $30$ | m | Valeur par défaut |
+| Facteur dynamique | $c_d$ | $1$ |  | Valeur par défaut |
 | Profondeur du bâtiment perpendiculairement au faîte | $d$ | $15$ | m | Valeur par défaut |
+| Hauteur du bâtiment jusqu’au point le plus haut | $h$ | $10$ | m | Valeur par défaut |
 | Coefficient de réduction, rare | $\psi_0$ | $0.9$ |  | calculé |
 | Coefficient de réduction, fréquent | $\psi_1$ | $0.58$ |  | calculé |
 | Coefficient de réduction, quasi permanent | $\psi_2$ | $0$ |  | calculé |
 | Charge de neige : Toiture, côté gauche | $q_{k,1}$ | $1.26$ | kN/m² | calculé |
 | Charge de neige : Toiture, côté droit | $q_{k,2}$ | $0.63$ | kN/m² | calculé |
 | Charge de neige sur terrain horizontal | $s_k$ | $1.58$ | kN/m² | calculé |
+| Force du vent perpendiculaire au faîte | $Q_{k,1}$ | $194.9$ | kN | calculé |
+| Force du vent le long du faîte | $Q_{k,2}$ | $83.7$ | kN | calculé |
+| Force verticale du vent | $Q_{k,3}$ | $-174.6$ | kN | calculé |
+| Pression dynamique au point le plus haut | $q_p$ | $0.9$ | kN/m² | calculé |
 | Largeur de la fondation | $B$ | $2$ | m | Valeur par défaut |
 | Longueur de la fondation | $L$ | $2.5$ | m | Valeur par défaut |
 | Valeur M\_E de Couche 1, premier chargement | $M_{E,1}$ | $60$ | MN/m² | calculé |

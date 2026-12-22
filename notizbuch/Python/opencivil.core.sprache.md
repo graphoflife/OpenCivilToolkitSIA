@@ -1,5 +1,5 @@
 ---
-erzeugt: 6d598756e156
+erzeugt: 2bd10271804b
 art: modul
 tags: [modul]
 ---
@@ -162,6 +162,8 @@ Setzt die Sprache einer Ausgabe, die keine nennt ([[opencivil.core.sprache#vorga
 - [[opencivil.einwirkungen.hilfe]]
 - [[opencivil.einwirkungen.schnee]]
 - [[opencivil.einwirkungen.werk]]
+- [[opencivil.einwirkungen.wind]]
+- [[opencivil.einwirkungen.windherleitung]]
 - [[opencivil.erdbeben.ersatzkraft]]
 - [[opencivil.erdbeben.kern]]
 - [[opencivil.erdbeben.standort]]

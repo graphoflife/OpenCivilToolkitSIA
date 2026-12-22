@@ -406,6 +406,22 @@ WOERTER: Dict[str, Wort] = {
         "pare-neige", "pare-neige", "m",
         quelle="Fachgebrauch Hochbau (nicht online gelesen)",
         unsicher="nicht nachgeschlagen, aus dem Fachgebrauch; Auch «arrêt de neige»."),
+    "Staudruck": Wort(
+        "pression dynamique", "pressions dynamiques", "f",
+        quelle="EN 1991-1-4, Titel und Begriffe (aus Fachgebrauch, nicht online gelesen)",
+        unsicher="nicht nachgeschlagen, aus dem Fachgebrauch"),
+    "Windlast": Wort(
+        "charge de vent", "charges de vent", "f",
+        quelle="EN 1991-1-4, Titel und Begriffe (aus Fachgebrauch, nicht online gelesen)",
+        unsicher="nicht nachgeschlagen, aus dem Fachgebrauch"),
+    "Geländekategorie": Wort(
+        "catégorie de terrain", "catégories de terrain", "f",
+        quelle="EN 1991-1-4, Titel und Begriffe (aus Fachgebrauch, nicht online gelesen)",
+        unsicher="nicht nachgeschlagen, aus dem Fachgebrauch"),
+    "Giebel": Wort(
+        "mur pignon", "murs pignons", "m",
+        quelle="Fachgebrauch Hochbau (nicht online gelesen)",
+        unsicher="nicht nachgeschlagen, aus dem Fachgebrauch"),
     "Meereshöhe": Wort(
         "altitude", "altitudes", "f",
         quelle="EN 1991-1-3, Titel und Dachformen (aus Fachgebrauch, nicht online gelesen)",

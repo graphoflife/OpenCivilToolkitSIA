@@ -28,6 +28,10 @@ export const ZEICHEN = {
     pfade: ['M2.5 21V3H9v18', 'M9 13.5h12.5V21', 'M9 6.5 18 13.5'],
     strich: ['M2 21h20'],
   },
+  // Drei Böen gegen eine Wand.
+  'sw-wind': {
+    pfade: ['M17 3v18h4.5V3z', 'M2 7h11 M11 5l2 2-2 2', 'M4.5 12H13 M11 10l2 2-2 2', 'M2 17h11 M11 15l2 2-2 2'],
+  },
   'dachform-flach': { pfade: ['M4 20V8h16v12z'] },
   'dachform-sattel': { pfade: ['M4 20v-8l8-6 8 6v8z'] },
   'dachform-pult': { pfade: ['M4 20V6l16 6v8z'] },

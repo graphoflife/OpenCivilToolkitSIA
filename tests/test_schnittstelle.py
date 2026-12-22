@@ -392,7 +392,7 @@ class TestAngabengruppen(unittest.TestCase):
                           "Querlast", "Querschnitt", "Schicht 1: Auffüllung",
                           "Schicht 1: Kies, sandig", "Schicht 1: Moräne",
                           "Schicht 2: Kies, sandig", "Schicht 2: Silt, tonig",
-                          "Schicht 3: Moräne", "Sohlreibung", "Verhaltensbeiwert", "Wand",
+                          "Schicht 3: Moräne", "Sohlreibung", "Verhaltensbeiwert", "Wand", "Wind",
                           "Äusserer Widerstand", "Überdeckungen"])
         self.assertEqual(gruppen["Fundament"],
                          ["Breite des Fundaments", "Länge des Fundaments",
@@ -620,7 +620,8 @@ class TestAngabengruppen(unittest.TestCase):
             *(f"erdbeben.h1.kern.a2.{n}" for n in ("I_y", "I_z", "I_yz")),
             *(f"erddruck.{k}.{n}" for k in ("k1", "k2")
               for n in ("H", "alpha", "beta", "q_G", "q_Q")),
-            *(f"schnee_wind.v1.{n}" for n in ("H_M", "b", "d", "alpha_1", "alpha_2", "C_T")),
+            *(f"schnee_wind.v1.{n}" for n in ("H_M", "b", "d", "h", "alpha_1", "alpha_2", "C_T",
+                                             "c_d")),
             "erddruck.k1.t_w", "erddruck.k1.gamma_GQ", "erddruck.k1.gamma_W",
             "erddruck.k2.gamma_M",
             *(f"erddruck.k1.{n}_{i}" for i in (1, 2)

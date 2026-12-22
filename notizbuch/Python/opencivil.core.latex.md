@@ -1,5 +1,5 @@
 ---
-erzeugt: bf0c2fc9ce59
+erzeugt: 97e4ac0e42a0
 art: modul
 tags: [modul]
 ---
@@ -506,6 +506,7 @@ nimmt sie die Zeilenbreite ein, und nur diese Spalten brechen um
 - [[opencivil.decke.herleitung]]
 - [[opencivil.durchstanzen.kennwerte]]
 - [[opencivil.einwirkungen.herleitung]]
+- [[opencivil.einwirkungen.windherleitung]]
 - [[opencivil.erdbeben.ersatzkraft]]
 - [[opencivil.erdbeben.kern]]
 - [[opencivil.erddruck.herleitung]]

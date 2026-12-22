@@ -664,6 +664,12 @@
 .sw-last { fill: color-mix(in srgb, var(--last) 30%, transparent); stroke: var(--last); stroke-width: 1; }
 .sw-dreieck { fill: color-mix(in srgb, var(--last) 14%, transparent); }
 .sw-grund { fill: none; stroke: var(--schrift); stroke-width: 1.2; }
+/* Der Wind: Sog heller als Druck, gestrichelt First und Mitte im Grundriss. */
+.sw-sog { fill: color-mix(in srgb, var(--last) 10%, transparent); stroke-dasharray: 4 2; }
+.sw-first { fill: none; stroke: var(--schrift-zart); stroke-width: 1; stroke-dasharray: 5 4; }
+.sw-eng { font-size: 9.5px; }
+.sw-windpfeil .gb-pfeil-schaft { stroke: var(--blau); stroke-width: 3; }
+.sw-windpfeil .gb-pfeil-spitze { fill: var(--blau); }
 /* Im Fenster der Wand und des Geländes: wohin α und β zählen. */
 .ed-neigung { display: block; width: 100%; max-width: 260px; height: auto; margin: 6px 0 2px; }
 .ed-winkeltext { font-weight: 700; }

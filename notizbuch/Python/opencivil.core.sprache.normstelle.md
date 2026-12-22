@@ -1,5 +1,5 @@
 ---
-erzeugt: 7f02b65c2799
+erzeugt: 97709bb1a763
 art: modul
 tags: [modul]
 ---
@@ -95,6 +95,8 @@ Wortschatzes) noch in [[opencivil.core.sprache.normstelle#Konstanten|BLEIBT]] st
 - [[opencivil.einwirkungen.herleitung]]
 - [[opencivil.einwirkungen.hilfe]]
 - [[opencivil.einwirkungen.schnee]]
+- [[opencivil.einwirkungen.wind]]
+- [[opencivil.einwirkungen.windherleitung]]
 - [[opencivil.erddruck.herleitung]]
 - [[opencivil.erddruck.wand]]
 - [[opencivil.fachwerkmodell.herleitung]]

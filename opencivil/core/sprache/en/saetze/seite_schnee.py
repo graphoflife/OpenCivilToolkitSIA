@@ -16,4 +16,16 @@ SAETZE: Dict[str, str] = {
         "Whether something holds the [Schnee:sg] on the pitched [Dach:sg]",
     "Wie der Wind das Dach trifft": "How the [Wind:sg] hits the [Dach:sg]",
     "Zuschlag aus der Karte": "Increment from the map",
+    "Beiwerte aus Tabelle": "Coefficients from table",
+    "Gelände {gelaende}": "Terrain {gelaende}",
+    "Geländekategorie": "[Geländekategorie:Sg]",
+    "In der Karte der Norm, Anhang E, am Standort ablesen":
+        "Read it at the site from the map in the [Norm:sg], Annex E",
+    "Ob zum Gebäude auch die Windlast gerechnet wird":
+        "Whether the [Windlast:sg] is also calculated for the [Gebäude:sg]",
+    "Staudruck aus der Karte, kN/m²": "[Staudruck:Sg] from the map, kN/m²",
+    "Welche Tabelle des Anhangs C gilt": "Which table of Annex C applies",
+    "Wo Luft in das Gebäude dringt – danach richtet sich der Innendruck":
+        "Where air gets into the [Gebäude:sg] – the internal pressure depends on it",
+    "Wie rauh der Boden rundherum ist": "How rough the terrain all around is",
 }

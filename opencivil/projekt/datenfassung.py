@@ -293,6 +293,33 @@ def schnee_und_wind(roh: Any) -> Tuple[Any, List[str]]:
     return roh, []
 
 
+def gebaeude_im_wind(roh: Any) -> Tuple[Any, List[str]]:
+    """
+    Der Uebergang zum Wind in der App Schnee und Wind (2026-12-22): ein
+    Gebaeude hat neu eine Hoehe, einen Staudruck, ein Gelaende und die Wahl
+    seiner Beiwerte. Eine alte Datei kennt seine Hoehe nicht -- darum bleibt
+    dort der Wind weg, bis ihn jemand einschaltet, und der Schnee steht da
+    wie vorher.
+    """
+    if not isinstance(roh, Mapping):
+        return roh, []
+    namen: List[str] = []
+    projekte = []
+    for projekt in roh.get("projekte", []):
+        if isinstance(projekt, Mapping) and isinstance(projekt.get("schnee_wind"), list):
+            namen += [benannter_ort(T("Schnee und Wind"), e) for e in projekt["schnee_wind"]
+                      if isinstance(e, Mapping)]
+            projekt = {**projekt, "schnee_wind": [
+                {**e, "wind": "ohne"} if isinstance(e, Mapping) else e
+                for e in projekt["schnee_wind"]]}
+        projekte.append(projekt)
+    if not namen:
+        return {**roh, "projekte": projekte}, []
+    return {**roh, "projekte": projekte}, [T(
+        "{namen}: Die App rechnet jetzt auch die Windlast. Hier ist sie ausgeschaltet, denn die "
+        "Höhe des Gebäudes stand nicht in der Datei.", namen=aufgezaehlt(namen))]
+
+
 #: Die Uebergaenge, der erste von Datenfassung 0 nach 1.
 UEBERGAENGE: Tuple[Uebergang, ...] = (
     Uebergang(ohne_nummer),
@@ -304,6 +331,7 @@ UEBERGAENGE: Tuple[Uebergang, ...] = (
     Uebergang(fundamente),
     Uebergang(fundamente_gewaehlt, FUNDAMENT_VERBLEIB),
     Uebergang(schnee_und_wind),
+    Uebergang(gebaeude_im_wind),
 )
 
 #: Die Datenfassung von heute -- so viele Uebergaenge gibt es.

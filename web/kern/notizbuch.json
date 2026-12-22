@@ -4863,6 +4863,17 @@
       ]
     },
     {
+      "name": "Profilbeiwert des Winds",
+      "pfad": "Formelsammlung/Formeln/Profilbeiwert des Winds.md",
+      "art": "formel",
+      "zeichen": [
+        "c_h"
+      ],
+      "themen": [
+        "Schnee und Wind"
+      ]
+    },
+    {
       "name": "Querbruch am eingespannten Kopf",
       "pfad": "Formelsammlung/Formeln/Querbruch am eingespannten Kopf.md",
       "art": "formel",
@@ -6334,6 +6345,17 @@
       ]
     },
     {
+      "name": "Staudruck des Winds",
+      "pfad": "Formelsammlung/Formeln/Staudruck des Winds.md",
+      "art": "formel",
+      "zeichen": [
+        "q_p"
+      ],
+      "themen": [
+        "Schnee und Wind"
+      ]
+    },
+    {
       "name": "Steg ohne Schubbeulen",
       "pfad": "Formelsammlung/Formeln/Steg ohne Schubbeulen.md",
       "art": "formel",
@@ -7137,6 +7159,28 @@
         "Sprödes Versagen je Richtung",
         "Zwängung auf Biegung",
         "Spannung-Dehnung-Analyse"
+      ]
+    },
+    {
+      "name": "Winddruck auf eine Fläche",
+      "pfad": "Formelsammlung/Formeln/Winddruck auf eine Fläche.md",
+      "art": "formel",
+      "zeichen": [
+        "q_{ek,\\mathrm{A}}"
+      ],
+      "themen": [
+        "Schnee und Wind"
+      ]
+    },
+    {
+      "name": "Windkraft auf das Gebäude",
+      "pfad": "Formelsammlung/Formeln/Windkraft auf das Gebäude.md",
+      "art": "formel",
+      "zeichen": [
+        "Q_{k,1}"
+      ],
+      "themen": [
+        "Schnee und Wind"
       ]
     },
     {
@@ -10259,6 +10303,7 @@
         "Schneeort.h_0",
         "Dach",
         "Dach.first",
+        "Dach.hoch",
         "Dach.fast_waagrecht",
         "Dach.gross",
         "Dachseite",
@@ -10286,13 +10331,85 @@
       "kurz": "ein Gebäude mit seinen Lasten im Rechenwerk.",
       "stichworte": [
         "_dach",
+        "_gebaeude",
         "Schneerechnung",
         "Schneerechnung.rechne",
+        "Windrechnung",
+        "Windrechnung.rechne",
         "Lastgebaeude",
         "Lastgebaeude.abschnitt",
         "Lastgebaeude.vorab",
         "Lastgebaeude.schnee_aus",
-        "befund_von"
+        "Lastgebaeude.wind_aus",
+        "befunde_von"
+      ]
+    },
+    {
+      "name": "opencivil.einwirkungen.wind",
+      "pfad": "Python/opencivil.einwirkungen.wind.md",
+      "art": "modul",
+      "kurz": "die Windlast nach SIA 261:2020, Kap. 6.",
+      "stichworte": [
+        "Windrechnen",
+        "Staudruck",
+        "Gelaende",
+        "Gelaende.z_g",
+        "Gelaende.alpha_r",
+        "Gelaende.z_min",
+        "Undichtheit",
+        "_form",
+        "Beiwertwahl",
+        "Windort",
+        "Windbild",
+        "Windbild.phi",
+        "Windbild.netto",
+        "Windbefund",
+        "Windbefund.gerechnet",
+        "Windbefund.A_ref",
+        "Windbefund.groesste",
+        "profil",
+        "c_h",
+        "_zwischen",
+        "c_red",
+        "c_red_bei",
+        "bezugsflaechen",
+        "neigungen",
+        "rechne",
+        "c_d_ist_eins",
+        "_hinweise"
+      ]
+    },
+    {
+      "name": "opencivil.einwirkungen.windbeiwerte",
+      "pfad": "Python/opencivil.einwirkungen.windbeiwerte.md",
+      "art": "modul",
+      "kurz": "die Druck- und Kraftbeiwerte des Winds, SIA 261:2020, Anhang C.",
+      "stichworte": [
+        "Beiwerte",
+        "Beiwerte.gespiegelt",
+        "Tabelle",
+        "Tabelle.gleichseitig",
+        "Tabelle.abstand",
+        "Tabelle.fuer",
+        "_paar",
+        "_lesen",
+        "naechste"
+      ]
+    },
+    {
+      "name": "opencivil.einwirkungen.windherleitung",
+      "pfad": "Python/opencivil.einwirkungen.windherleitung.md",
+      "art": "modul",
+      "kurz": "wie ein Gebäude seine Windlast aufschreibt.",
+      "stichworte": [
+        "richtung",
+        "paartext",
+        "schreiben",
+        "_staudruck",
+        "_je_richtung",
+        "_beiwerte",
+        "_druecke",
+        "_kraefte"
       ]
     },
     {
@@ -14688,6 +14805,7 @@
         "fundamente_gewaehlt",
         "_fundament_gewaehlt",
         "schnee_und_wind",
+        "gebaeude_im_wind",
         "angegebene_datenfassung",
         "datenfassung_von",
         "hochbringen"
@@ -17779,6 +17897,7 @@
       "stichworte": [
         "leer",
         "situation",
+        "_wind",
         "_legende",
         "katalog"
       ]

@@ -15,4 +15,16 @@ SAETZE: Dict[str, str] = {
     "Wie der Wind das Dach trifft": "Comment [Wind:le] atteint [Dach:le]",
     "Zuschlag aus der Karte": "Supplément selon la carte",
     "Lage zum Wind": "Situation face [Wind:au]",
+    "Beiwerte aus Tabelle": "Coefficients du tableau",
+    "Gelände {gelaende}": "Terrain {gelaende}",
+    "Geländekategorie": "[Geländekategorie:Sg]",
+    "Ob zum Gebäude auch die Windlast gerechnet wird":
+        "Si [Windlast:le] est aussi calculée pour [Gebäude:le]",
+    "Staudruck aus der Karte, kN/m²": "[Staudruck:Sg] d’après la carte, kN/m²",
+    "Welche Tabelle des Anhangs C gilt": "Quel tableau de l’annexe C est valable",
+    "Wie rauh der Boden rundherum ist": "À quel point le terrain alentour est rugueux",
+    "Wo Luft in das Gebäude dringt – danach richtet sich der Innendruck":
+        "Par où l’air entre dans [Gebäude:le] – la pression intérieure en dépend",
+    "In der Karte der Norm, Anhang E, am Standort ablesen":
+        "À lire pour le site sur la carte [Norm:du], annexe E",
 }

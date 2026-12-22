@@ -3,18 +3,20 @@ opencivil/web/schneewinddaten.py -- was die Oberflaeche von Schnee und Wind zeic
 
 VERANTWORTUNG:
 Je Gebäude die Zahlen seines Bilds, wie der Kern sie gerechnet hat
-(:class:`~opencivil.einwirkungen.schnee.Schneebefund`), in kN und m: je
-Lastbild die Last über jeder Dachseite von ``von`` bis ``bis``, das Dreieck
-am Höhensprung, dazu die Legende und die Hinweise. Masse und Form des Dachs
+(:class:`~opencivil.einwirkungen.schnee.Schneebefund`,
+:class:`~opencivil.einwirkungen.wind.Windbefund`), in kN und m: je Lastbild
+des Schnees die Last über jeder Dachseite von ``von`` bis ``bis``, das
+Dreieck am Höhensprung; je Windrichtung der grösste und der kleinste Druck
+jeder Fläche und innen; dazu je eine Legende und die Hinweise. Masse und Form des Dachs
 liest die Oberfläche aus dem Eintrag: so steht das Gebäude auch da, solange
 es nicht rechnet. Gerechnet wird hier nichts.
 """
 
 from __future__ import annotations
 
-from typing import Any, Dict, List, Optional
+from typing import Any, Dict, List
 
-from opencivil.core.einheiten import EINHEITSLOS, KN_PRO_M, KN_PRO_M2, M
+from opencivil.core.einheiten import EINHEITSLOS, KN, KN_PRO_M, KN_PRO_M2, M
 from opencivil.core.rechenwerk import Loesung
 from opencivil.core.sprache import T
 from opencivil.core.wahl import stellungen
@@ -23,22 +25,27 @@ from opencivil.einwirkungen.hilfe import HILFE
 from opencivil.einwirkungen.schnee import (
     Dachform, Hoehensprung, Hoehenzuschlag, Schneebefund, Schneefang, Windlage,
 )
-from opencivil.einwirkungen.werk import befund_von
+from opencivil.einwirkungen.werk import befunde_von
+from opencivil.einwirkungen.wind import (
+    PSI, Beiwertwahl, Gelaende, Staudruck, Undichtheit, Windbefund, Windrechnen,
+)
+from opencivil.einwirkungen.windbeiwerte import DACH, WAENDE
+from opencivil.einwirkungen.windherleitung import richtung
 from opencivil.projekt import Aufbau
 from opencivil.web.anzeige import si, zahlformel, zeile
 
 
 def leer(meldungen: List[Dict[str, Any]]) -> Dict[str, Any]:
     """Was die Zeichnung eines Gebäudes bekommt, das nicht rechnet: nur, warum."""
-    return {"gerechnet": False, "schnee": [], "sprung": None, "legende": [],
+    return {"gerechnet": False, "schnee": [], "sprung": None, "legende": [], "wind": None,
             "meldungen": meldungen}
 
 
 def situation(aufbau: Aufbau, kennung: str, loesung: Loesung) -> Dict[str, Any]:
     """Was die Zeichnung eines Gebäudes braucht -- leer, solange der Lauf es nicht gerechnet hat."""
-    befund: Optional[Schneebefund] = befund_von(loesung, aufbau.bauteil(kennung).objekt)
-    if befund is None or not befund.gerechnet:
-        return leer([m.als_dict() for m in befund.meldungen] if befund is not None else [])
+    befund, windbefund = befunde_von(loesung, aufbau.bauteil(kennung).objekt)
+    if befund is None:
+        return leer([])
     dach, sprung = befund.dach, befund.sprung
     grenzen = [0.0, *([dach.first] if dach.first is not None else []), dach.d]
     return {
@@ -49,6 +56,31 @@ def situation(aufbau: Aufbau, kennung: str, loesung: Loesung) -> Dict[str, Any]:
         "sprung": None if sprung is None else {
             "l_s": sprung.l_s, "q_1": sprung.q_1, "q_max": sprung.q_max, "q_rand": sprung.q_rand},
         "legende": _legende(befund),
+        "wind": None if windbefund is None else _wind(windbefund),
+        "meldungen": [m.als_dict() for m in befund.meldungen],
+    }
+
+
+def _wind(befund: Windbefund) -> Dict[str, Any]:
+    """Je Windrichtung die Drücke der grossen Flächen und innen, dazu die Legende."""
+    return {
+        "richtungen": [{"phi": bild.phi, "name": richtung(bild.phi),
+                        "aussen": {f: bild.q_e[f] for f in (*WAENDE, *DACH)}, "innen": bild.q_i,
+                        "legende": [zeile(T("Kräfte auf das ganze Gebäude: {Q_1} quer, {Q_2} längs, "
+                                            "{Q_3} lotrecht.", **{
+                                                f"Q_{i + 1}": zahlformel(f"Q_{{k,{i + 1}}}", si(q, KN), KN, 1)
+                                                for i, q in enumerate(bild.Q)}))]}
+                       for bild in befund.bilder],
+        "legende": [
+            zeile(T("Charakteristische Winddrücke in kN/m², Druck positiv, Sog negativ; der "
+                    "Staudruck ist {q_p}.", q_p=zahlformel("q_p", si(befund.q_p, KN_PRO_M2),
+                                                           KN_PRO_M2, 2))),
+            zeile(T("Beiwerte der Tabelle {nummer}: {form}.", nummer=befund.tabelle.nummer,
+                    form=Beiwertwahl(str(befund.tabelle.nummer)).erklaerung)),
+            zeile(T("Reduktionsbeiwerte {psi_0}, {psi_1} und {psi_2}.", **{
+                f"psi_{i}": zahlformel(rf"\psi_{i}", psi, EINHEITSLOS, 1)
+                for i, psi in enumerate(PSI)})),
+        ],
         "meldungen": [m.als_dict() for m in befund.meldungen],
     }
 
@@ -84,5 +116,10 @@ def katalog() -> Dict[str, Any]:
         "dachformen": stellungen(Dachform, bild="dachform"),
         "schneefaenge": stellungen(Schneefang),
         "hoehenspruenge": stellungen(Hoehensprung),
+        "winde": stellungen(Windrechnen),
+        "staudruecke": stellungen(Staudruck),
+        "gelaende": stellungen(Gelaende),
+        "undichtheiten": stellungen(Undichtheit),
+        "beiwerte": stellungen(Beiwertwahl),
         "hilfe": HILFE,
     }

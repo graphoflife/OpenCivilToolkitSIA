@@ -1,5 +1,5 @@
 ---
-erzeugt: 580393cfb7ff
+erzeugt: 163a76e604c9
 art: modul
 tags: [modul]
 ---
@@ -195,6 +195,18 @@ Der Uebergang zur App Schnee und Wind (2026-12-22): ein Projekt hat eine
 neue Liste, die Gebaeude mit ihren Lasten
 ([[opencivil.projekt.schnee_wind#SchneeWindEintrag|SchneeWindEintrag]]). Einer alten
 Datei fehlt sie, und sie ist dann leer; was es gab, bleibt, wie es ist.
+
+### gebaeude_im_wind
+
+```python
+def gebaeude_im_wind(roh: Any) -> Tuple[Any, List[str]]
+```
+
+Der Uebergang zum Wind in der App Schnee und Wind (2026-12-22): ein
+Gebaeude hat neu eine Hoehe, einen Staudruck, ein Gelaende und die Wahl
+seiner Beiwerte. Eine alte Datei kennt seine Hoehe nicht – darum bleibt
+dort der Wind weg, bis ihn jemand einschaltet, und der Schnee steht da
+wie vorher.
 
 ### angegebene_datenfassung
 

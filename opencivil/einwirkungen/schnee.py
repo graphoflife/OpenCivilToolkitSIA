@@ -166,6 +166,12 @@ class Dach:
         return self.d * (rechts / (links + rechts) if links + rechts > 0.0 else 0.5)
 
     @property
+    def hoch(self) -> float:
+        """Wie hoch das Dach selbst ist, von der tiefsten Traufe bis zum höchsten Punkt, in m."""
+        weit = self.d if self.first is None else self.first
+        return weit * math.tan(math.radians(self.alpha[0]))
+
+    @property
     def fast_waagrecht(self) -> bool:
         return all(a < NEIGUNG_WAAGRECHT for a in self.alpha)
 

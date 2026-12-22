@@ -358,6 +358,22 @@ WOERTER: Dict[str, Wort] = {
         "snow guard", "snow guards", "",
         quelle="Fachgebrauch Hochbau (nicht online gelesen)",
         unsicher="nicht nachgeschlagen, aus dem Fachgebrauch"),
+    "Staudruck": Wort(
+        "velocity pressure", "velocity pressures", "",
+        quelle="EN 1991-1-4, Titel und Begriffe (aus Fachgebrauch, nicht online gelesen)",
+        unsicher="nicht nachgeschlagen, aus dem Fachgebrauch"),
+    "Windlast": Wort(
+        "wind load", "wind loads", "",
+        quelle="EN 1991-1-4, Titel und Begriffe (aus Fachgebrauch, nicht online gelesen)",
+        unsicher="nicht nachgeschlagen, aus dem Fachgebrauch"),
+    "Geländekategorie": Wort(
+        "terrain category", "terrain categories", "",
+        quelle="EN 1991-1-4, Titel und Begriffe (aus Fachgebrauch, nicht online gelesen)",
+        unsicher="nicht nachgeschlagen, aus dem Fachgebrauch"),
+    "Giebel": Wort(
+        "gable wall", "gable walls", "",
+        quelle="Fachgebrauch Hochbau (nicht online gelesen)",
+        unsicher="nicht nachgeschlagen, aus dem Fachgebrauch"),
     "Meereshöhe": Wort(
         "altitude", "altitudes", "",
         quelle="EN 1991-1-3, Titel und Dachformen (aus Fachgebrauch, nicht online gelesen)",

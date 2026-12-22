@@ -97,4 +97,7 @@
 - (nichts angepasst)
 
 == 9/beispiele.json (Datenfassung 9)
+- Schnee und Wind 'Sandbox', Schnee und Wind 'Halle mit Satteldach', Schnee und Wind 'Flachdach neben Hochbau', Schnee und Wind 'Pultdach mit Schneefang' und Schnee und Wind 'Hütte über 2000 m': Die App rechnet jetzt auch die Windlast. Hier ist sie ausgeschaltet, denn die Höhe des Gebäudes stand nicht in der Datei.
+
+== 10/beispiele.json (Datenfassung 10)
 - (nichts angepasst)

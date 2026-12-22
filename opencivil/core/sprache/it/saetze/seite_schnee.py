@@ -15,4 +15,16 @@ SAETZE: Dict[str, str] = {
         "Se qualcosa trattiene [Schnee:il] [Dach:sul] in pendenza",
     "Wie der Wind das Dach trifft": "Come [Wind:il] colpisce [Dach:il]",
     "Zuschlag aus der Karte": "Supplemento dalla carta",
+    "Beiwerte aus Tabelle": "Coefficienti della tabella",
+    "Gelände {gelaende}": "Terreno {gelaende}",
+    "Geländekategorie": "[Geländekategorie:Sg]",
+    "In der Karte der Norm, Anhang E, am Standort ablesen":
+        "Da leggere per il luogo sulla carta [Norm:del], appendice E",
+    "Ob zum Gebäude auch die Windlast gerechnet wird":
+        "Se per [Gebäude:il] si calcola anche [Windlast:il]",
+    "Staudruck aus der Karte, kN/m²": "[Staudruck:Sg] dalla carta, kN/m²",
+    "Welche Tabelle des Anhangs C gilt": "Quale tabella dell’appendice C vale",
+    "Wie rauh der Boden rundherum ist": "Quanto è scabro il terreno intorno",
+    "Wo Luft in das Gebäude dringt – danach richtet sich der Innendruck":
+        "Da dove l’aria entra [Gebäude:nel] – ne dipende la pressione interna",
 }

@@ -1,5 +1,5 @@
 ---
-erzeugt: a5a8b059991f
+erzeugt: 27aaafaef435
 art: modul
 tags: [modul]
 ---
@@ -11,9 +11,9 @@ tags: [modul]
 
 Aus einem [[opencivil.projekt.schnee_wind#SchneeWindEintrag|SchneeWindEintrag]] das
 Gebäude im Rechenwerk mit seinen Lasten als Kennzahlen ([[opencivil.projekt.aufbau.schnee_wind#bauen|bauen]]). Ob
-die Norm für seinen Ort gilt, prüft der Kern
-([[opencivil.einwirkungen.schnee#pruefen|pruefen]]), mit den Zahlen des
-Projekts schon beim Bauen; hält ihn etwas an, bleibt das Gebäude unfertig,
+die Norm für seinen Ort gilt und seine Höhe zum Dach passt, prüft der Kern
+([[opencivil.einwirkungen.werk#Lastgebaeude.vorab|vorab]]), mit den Zahlen
+des Projekts schon beim Bauen; hält ihn etwas an, bleibt das Gebäude unfertig,
 und der Rest rechnet weiter – wie beim Erddruck
 ([[opencivil.projekt.aufbau.erddruck]]).
 

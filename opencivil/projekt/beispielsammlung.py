@@ -185,13 +185,18 @@ SAMMLUNG: Dict[str, Tuple[Beispiel, ...]] = {
         Beispiel(T("Halle mit Satteldach"), START, (
             T("Eine Halle auf 600 m mit einem flachen und einem steilen Dach: links bleibt der "
               "Schnee ganz liegen, rechts gleitet die Hälfte ab. Dazu die Bilder, in denen der "
-              "Wind eine Seite verweht."))),
+              "Wind eine Seite verweht. Der Wind drückt mit 195 kN auf die Längswand und hebt das "
+              "Dach an."))),
         Beispiel(T("Flachdach neben Hochbau"), PRUEF, (
             T("Ein grosses Flachdach auf 1000 m neben einem höheren Bau: An dessen Wand liegt "
               "doppelt so viel Schnee, und am Dachrand hängt er über."))),
         Beispiel(T("Pultdach mit Schneefang"), PRUEF, (
             T("Ein steiles Pultdach im Tiefland. Der Schneefang hält den Schnee, darum zählt die "
               "Neigung nicht; auf dem Gelände gilt der kleinste Wert von 0.9 kN/m²."))),
+        Beispiel(T("Turm in der Stadt"), PRUEF, (
+            T("36 m hoch und nur 6 m tief: So schlank ist keine Form der Norm, die Beiwerte sind "
+              "eine Näherung. Und der Wind kann ihn zum Schwingen bringen; beides sagt ein "
+              "Hinweis."))),
     ),
     "balkensysteme": (
         Beispiel(T("Durchlaufträger"), EINFACH, (

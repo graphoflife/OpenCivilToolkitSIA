@@ -1,5 +1,5 @@
 ---
-erzeugt: 818292de872e
+erzeugt: 5b90c337a440
 art: modul
 tags: [modul]
 ---
@@ -10,17 +10,19 @@ tags: [modul]
 ## VERANTWORTUNG
 
 Was ein Gebäude im Rechenwerk anmeldet: seine Zahlen ([[opencivil.einwirkungen.werk#Konstanten|VORGABEN]]) –
-in der Maske die Kacheln «Ort», «Gebäude», «Dach» und «Höhensprung», in der
-Herleitung je ein Kasten – und die Prozedur, die daraus die Schneelast
-rechnet ([[opencivil.einwirkungen.schnee#rechne|rechne]]) und aufschreibt
-([[opencivil.einwirkungen.herleitung|herleitung]]).
+in der Maske die Kacheln «Ort», «Gebäude», «Dach», «Höhensprung» und «Wind»,
+in der Herleitung je ein Kasten – und die beiden Prozeduren, die daraus
+Schnee ([[opencivil.einwirkungen.schnee#rechne|rechne]]) und Wind
+([[opencivil.einwirkungen.wind#rechne|rechne]]) rechnen und aufschreiben
+([[opencivil.einwirkungen.herleitung|herleitung]], [[opencivil.einwirkungen.windherleitung|windherleitung]]).
 
 
 ## DAS ERGEBNIS
 
-Der Befund ([[opencivil.einwirkungen.schnee#Schneebefund|Schneebefund]]) kommt in
-die Lösung; die Zeichnung liest ihn dort. Unter dem Gebäude stehen seine
-Lasten als Kennzahlen, charakteristisch, dazu die Reduktionsbeiwerte ψ –
+Je ein Befund ([[opencivil.einwirkungen.schnee#Schneebefund|Schneebefund]],
+[[opencivil.einwirkungen.wind#Windbefund|Windbefund]]) kommt in die Lösung; die
+Zeichnung liest ihn dort. Unter dem Gebäude stehen seine Lasten als
+Kennzahlen, charakteristisch, dazu die Reduktionsbeiwerte ψ des Schnees –
 einen Nachweis führt die App nicht.
 
 
@@ -28,7 +30,8 @@ einen Nachweis führt die App nicht.
 
 Wie beim Erddruck steht schon beim Bauen fest, ob das Gebäude rechnet und
 welche Kennzahlen es gibt ([[opencivil.einwirkungen.werk#Lastgebaeude.vorab|Lastgebaeude.vorab]]): den Überhang am
-Dachrand gibt es nur über 800 m, das Dreieck nur am Höhensprung.
+Dachrand gibt es nur über 800 m, das Dreieck nur am Höhensprung, den Wind
+nur, wo er gewählt ist.
 
 ## Inhalt
 
@@ -39,6 +42,14 @@ def _dach(dachform: Dachform) -> Tuple[Feld, ...]
 ```
 
 Die Neigungen nach der Form und, wie viel Wärme durch das Dach geht.
+
+### _gebaeude
+
+```python
+def _gebaeude(wind: Windrechnen) -> Tuple[Feld, ...]
+```
+
+Der Grundriss; wie hoch es ist, zählt nur für den Wind.
 
 ### Schneerechnung
 
@@ -51,6 +62,20 @@ unter derselben Kennung in der Herleitung; welche es gibt, sagt der
 `befund`, den das Bauen schon gerechnet hat ([[opencivil.einwirkungen.werk#Lastgebaeude.vorab|Lastgebaeude.vorab]]).
 
 #### Schneerechnung.rechne
+
+```python
+def rechne(self, e: Eingaben, p: Protokoll) -> Ausfuehrung
+```
+
+### Windrechnung
+
+```python
+class Windrechnung(Kennzahlprozedur)
+```
+
+Die Windlast gerechnet und aufgeschrieben, mit dem Staudruck und den Kräften als Kennzahlen.
+
+#### Windrechnung.rechne
 
 ```python
 def rechne(self, e: Eingaben, p: Protokoll) -> Ausfuehrung
@@ -75,13 +100,13 @@ def abschnitt(self) -> Abschnitt
 #### Lastgebaeude.vorab
 
 ```python
-def vorab(self, werk: Rechenwerk) -> Schneebefund
+def vorab(self, werk: Rechenwerk) -> List[Meldung]
 ```
 
-Die Schneelast, wie das Rechenwerk sie rechnen wird, mit seinen
-Zahlen, aber ohne Herleitung. Rechnet sie, steht danach die
-Rechnung fest ([[opencivil.einwirkungen.werk#Lastgebaeude|rechnung]]). Erst wenn das Gebäude im Werk
-steht ([[opencivil.einwirkungen.werk#Lastgebaeude|ins_rechenwerk]]).
+Was Schnee und Wind zu sagen haben, mit den Zahlen des Rechenwerks
+gerechnet, aber ohne Herleitung. Danach steht fest, was rechnet
+([[opencivil.einwirkungen.werk#Lastgebaeude|rechnungen]]). Erst wenn das Gebäude im Werk steht
+([[opencivil.einwirkungen.werk#Lastgebaeude|ins_rechenwerk]]).
 
 #### Lastgebaeude.schnee_aus
 
@@ -91,13 +116,21 @@ def schnee_aus(self, g: Callable[[str], Groesse]) -> Schneebefund
 
 Die Schneelast aus den Zahlen `g(kurzname)`, wie das Rechenwerk sie liefert.
 
-### befund_von
+#### Lastgebaeude.wind_aus
 
 ```python
-def befund_von(loesung: Any, gebaeude: Lastgebaeude) -> Optional[Schneebefund]
+def wind_aus(self, g: Callable[[str], Groesse]) -> Windbefund
 ```
 
-Der Befund eines Gebäudes in einer Lösung – None, solange es nicht gerechnet ist.
+Die Windlast aus den Zahlen `g(kurzname)`, wie das Rechenwerk sie liefert.
+
+### befunde_von
+
+```python
+def befunde_von(loesung: Any, gebaeude: Lastgebaeude) -> Tuple[Optional[Schneebefund], Optional[Windbefund]]
+```
+
+Schnee und Wind eines Gebäudes in einer Lösung – None, was dort nicht gerechnet ist.
 
 
 ## Konstanten
@@ -117,6 +150,9 @@ Der Befund eines Gebäudes in einer Lösung – None, solange es nicht gerechnet
 - [[opencivil.core.vorgaben]]
 - [[opencivil.einwirkungen.herleitung]]
 - [[opencivil.einwirkungen.schnee]]
+- [[opencivil.einwirkungen.wind]]
+- [[opencivil.einwirkungen.windherleitung]]
+- [[opencivil.stabwerk.system]]
 
 ## Gebraucht von
 

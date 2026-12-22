@@ -211,4 +211,222 @@ SAETZE: Dict[str, str] = {
         (
             "Sopra {grenze:g} m di [Meereshöhe:sg], [Schnee:il] sporge oltre [Rand:il] delle parti"
             " aggettanti [Dach:del], alta la metà e larga la metà della sua altezza [Dach:sul]."),
+    "Am Ufer eines Sees": "In riva a un lago",
+    (
+        "An den Rändern m, n und o ist der Druck örtlich höher; diese Streifen sind b/10 und d/10 "
+        "breit, wo sie liegen, zeigt die Figur zur Tabelle {nummer}. Ihre Kräfte zählen nicht zu "
+        "denen der grossen Flächen dazu. Für Ziegel, Scheiben und ihre Befestigung gilt an "
+        "ungünstigen Stellen der Beiwert −2.0 ({stelle})."):
+        (
+            "Sulle strisce m, n e o la pressione è localmente più alta; queste strisce sono larghe"
+            " b/10 e d/10, e la figura della tabella {nummer} mostra dove si trovano. Le loro "
+            "forze non si sommano a quelle delle grandi superfici. Per tegole, vetri e i loro "
+            "fissaggi, nei punti sfavorevoli vale il coefficiente −2.0 ({stelle})."),
+    "Aus der Karte der Norm oder aus einer Untersuchung des Orts":
+        "Dalla carta [Norm:del] o da uno studio del luogo",
+    "Aussen weniger innen, in kN/m²: was die Fläche trägt":
+        "Esterno meno interno, in kN/m²: ciò che la superficie sopporta",
+    "Bezugsfläche b · d": "Superficie di riferimento b · d",
+    "Bezugsfläche b · h": "Superficie di riferimento b · h",
+    "Bezugsfläche: der Giebel": "Superficie di riferimento: [Giebel:il]",
+    "Charakteristisch, auf das ganze Dach: Negativ hebt der Wind es ab":
+        (
+            "Caratteristico, sull’insieme [Dach:del]: se negativo, [Wind:il] tende a sollevare "
+            "l’insieme"),
+    "Charakteristisch, auf das ganze Gebäude, nach rechts positiv":
+        "Caratteristico, sull’insieme [Gebäude:del], positivo verso destra",
+    "Charakteristisch, auf das ganze Gebäude, nach vorn positiv":
+        "Caratteristico, sull’insieme [Gebäude:del], positivo verso il davanti",
+    "Charakteristisch, über die ganze Höhe gleich": "Caratteristico, uguale su tutta l’altezza",
+    "Dach links hinten": "[Dach:Sg], sinistra, dietro",
+    "Dach links vorn": "[Dach:Sg], sinistra, davanti",
+    "Dach rechts hinten": "[Dach:Sg], destra, dietro",
+    "Dach rechts vorn": "[Dach:Sg], destra, davanti",
+    "Dachrand m": "Striscia [Dach:del] m",
+    "Dachrand n": "Striscia [Dach:del] n",
+    "Wandrand o": "Striscia [Wand:del] o",
+    (
+        "Das Gebäude hat h : b : d = {h:.2f} : {b:.2f} : 1. Es gelten die Beiwerte der Tabelle "
+        "{nummer} für {form} ({stelle}); zwischen den Tabellen wird nicht gerechnet."):
+        (
+            "[Gebäude:Il] ha h : b : d = {h:.2f} : {b:.2f} : 1. Valgono i coefficienti della "
+            "tabella {nummer} per {form} ({stelle}); tra le tabelle non si interpola."),
+    (
+        "Der Referenzwert des Staudrucks ist in der Karte abgelesen ({stelle}); das Werkzeug kennt"
+        " sie nicht und prüft ihn nicht."):
+        (
+            "Il valore di riferimento [Staudruck:del] è letto sulla carta ({stelle}); lo strumento"
+            " non conosce la carta e non controlla il valore."),
+    "Der Wind von rechts ist der gespiegelte von links.":
+        "[Wind:Il] da destra è l’immagine speculare di quello da sinistra.",
+    (
+        "Die Form passt nicht gut zu Tabelle {nummer}: Das Gebäude hat h : b : d = {h_d:.2f} : "
+        "{b_d:.2f} : 1, die Tabelle {form}. Die Beiwerte sind darum nur eine Näherung ({stelle})."):
+        (
+            "La forma non corrisponde bene alla tabella {nummer}: [Gebäude:il] ha h : b : d = "
+            "{h_d:.2f} : {b_d:.2f} : 1, la tabella {form}. I coefficienti sono quindi solo "
+            "[Näherung:un] ({stelle})."),
+    (
+        "Die Höhe h = {h:g} m reicht nicht bis unter das Dach: Mit seiner Neigung ist es allein "
+        "{hoch:.2f} m hoch. h zählt vom Boden bis zum höchsten Punkt."):
+        (
+            "L’altezza h = {h:g} m non arriva alla base [Dach:del]: con la sua pendenza, [Dach:il]"
+            " da solo è alto {hoch:.2f} m. h si misura dal terreno al punto più alto."),
+    (
+        "Die Norm gibt sie nur für bestimmte Formen. Das Werkzeug nimmt die, der das Gebäude am "
+        "nächsten kommt; eine andere lässt sich wählen ({stelle})"):
+        (
+            "[Norm:Il] li dà solo per certe forme. Lo strumento prende la forma più vicina "
+            "[Gebäude:al]; se ne può scegliere un’altra ({stelle})"),
+    "Die Tabelle, deren Form dem Gebäude am nächsten kommt":
+        "La tabella la cui forma è più vicina [Gebäude:al]",
+    "Druckbeiwerte, Druck positiv, Sog negativ":
+        "Coefficienti di pressione, pressione positiva, depressione negativa",
+    (
+        "Durch Tore und Fugen drückt der Wind auch innen gegen die Wände, je nachdem, auf welcher "
+        "Seite sie liegen"):
+        (
+            "Attraverso portoni e fughe [Wind:il] preme anche dall’interno contro [Wand:i], a "
+            "seconda del lato in cui si trovano"),
+    "Dynamischer Faktor": "Fattore dinamico",
+    "Fläche": "Superficie",
+    (
+        "Für ein so hohes und schlankes Gebäude ist c_d nicht ohne Weiteres 1.0 ({stelle}): Der "
+        "Wind kann es zum Schwingen bringen. Den Wert nach SIA 261/1 ermitteln und eingeben."):
+        (
+            "Per [Gebäude:un] così alto e snello c_d non è senz’altro 1.0 ({stelle}): [Wind:il] "
+            "può provocare vibrazioni. Determinare il valore secondo SIA 261/1 e inserirlo."),
+    "Giebel hinten": "[Giebel:Sg], dietro",
+    "Giebel vorn": "[Giebel:Sg], davanti",
+    "Höhe des Gebäudes bis zum höchsten Punkt": "Altezza [Gebäude:del] fino al punto più alto",
+    "In Ortschaften und im freien Feld": "Nelle località e in aperta campagna",
+    "In einer grossen Ebene": "In una grande pianura",
+    "Innen": "Interno",
+    "Innen, undicht: {wo}": "Interno, non ermetico: {wo}",
+    "Keine Wand ist deutlich undichter als die anderen":
+        "[Wand:Nessun] è nettamente meno ermetica delle altre",
+    "Kraftbeiwert": "Coefficiente di forza",
+    "Kräfte in kN: quer nach rechts, längs nach vorn, nach unten":
+        "Forze in kN: trasversale verso destra, longitudinale verso il davanti, verso il basso",
+    (
+        "Längs einer Achse gilt der Reduktionsfaktor der Wand, die der Wind trifft, schräg der "
+        "ungünstigere der beiden; für die Kraft auf das Dach ist er 1.0. Er ist aus dem Diagramm "
+        "der Norm abgelesen ({stelle})."):
+        (
+            "Lungo [Achse:un] vale il fattore di riduzione [Wand:del] colpita [Wind:dal], in "
+            "obliquo il più sfavorevole dei due; per la forza [Dach:sul] è 1.0. È letto "
+            "[Diagramm:dal] [Norm:del] ({stelle})."),
+    "Meist 1.0; grösser, wo der Wind ein hohes, schlankes Gebäude zum Schwingen bringt":
+        "Di regola 1.0; maggiore dove [Wind:il] fa vibrare [Gebäude:un] alto e snello",
+    "Mitten in einem grossen Stadtgebiet": "In mezzo a una grande area urbana",
+    (
+        "Nicht dabei sind offene Hallen, Vordächer, Sheddächer und Hochhäuser, die Reibung längs "
+        "grosser Flächen, Nachbarbauten und ein Steilabfall neben dem Gebäude."):
+        (
+            "Non sono compresi i capannoni aperti, le pensiline, le coperture a shed e i "
+            "grattacieli, l’attrito lungo le grandi superfici, le costruzioni vicine e un dirupo "
+            "accanto [Gebäude:al]."),
+    "Nur die Schneelast": "Solo [Schneelast:il]",
+    "Profilbeiwert": "Coefficiente di profilo della velocità",
+    "Profilbeiwert in der Geländekategorie {gelaende}":
+        "Coefficiente di profilo della velocità [Geländekategorie:nel] {gelaende}",
+    "Reduktionsbeiwerte des Winds": "Coefficienti di riduzione [Wind:del]",
+    "Reduktionsfaktor": "Fattore di riduzione",
+    "Referenzwert des Staudrucks": "Valore di riferimento [Staudruck:del]",
+    "Selbst eingeben – auf Kämmen, in Übergangszonen und an windigen Hängen":
+        "Da inserire a mano – sulle creste, nelle zone di transizione e sui versanti esposti",
+    (
+        "Sie greifen mindestens 5 % der Gebäudelänge neben der Mitte an und verdrehen das Gebäude "
+        "({stelle})."):
+        (
+            "Agiscono ad almeno il 5 % della lunghezza [Gebäude:del] dal centro e fanno ruotare "
+            "l’insieme ({stelle})."),
+    "Staudruck": "[Staudruck:Sg]",
+    "Staudruck am höchsten Punkt": "[Staudruck:Sg] nel punto più alto",
+    "Staudruck des Winds": "[Staudruck:Sg] [Wind:del]",
+    "Staudruck, Drücke je Fläche und Gesamtkräfte":
+        "[Staudruck:Sg], pressioni per superficie e forze globali",
+    "Tore oder Öffnungen vor allem im Giebel hinten":
+        "Portoni o [Öffnung:pl] soprattutto [Giebel:nel] dietro",
+    "Tore oder Öffnungen vor allem im Giebel vorn":
+        "Portoni o [Öffnung:pl] soprattutto [Giebel:nel] davanti",
+    "Tore oder Öffnungen vor allem in der Wand links":
+        "Portoni o [Öffnung:pl] soprattutto [Wand:nel] a sinistra",
+    "Tore oder Öffnungen vor allem in der Wand rechts":
+        "Portoni o [Öffnung:pl] soprattutto [Wand:nel] a destra",
+    "Undicht": "Non ermetico",
+    (
+        "Unter {z:g} m bleibt der Staudruck in dieser Geländekategorie gleich: Gerechnet wird mit "
+        "dieser Höhe."):
+        (
+            "Sotto {z:g} m [Staudruck:il] resta uguale in questa [Geländekategorie:sg]: si calcola"
+            " con questa altezza."),
+    "Vom Boden bis zum höchsten Punkt des Dachs": "Dal terreno al punto più alto [Dach:del]",
+    "Wind lotrecht": "[Wind:Sg], verticale",
+    "Wind längs": "[Wind:Sg], longitudinale",
+    "Wind quer": "[Wind:Sg], trasversale",
+    "Winddruck auf die Flächen": "Pressione [Wind:del] sulle superfici",
+    "Winddruck aussen und innen, in kN/m²":
+        "Pressione [Wind:del] all’esterno e all’interno, in kN/m²",
+    "Windkraft lotrecht": "Forza verticale [Wind:del]",
+    "Windkraft längs des Firsts": "Forza [Wind:del] lungo [First:il]",
+    "Windkraft quer zum First": "Forza [Wind:del] perpendicolare [First:al]",
+    "Windkräfte auf das ganze Gebäude": "Forze [Wind:del] sull’insieme [Gebäude:del]",
+    "Windlast": "[Windlast:Sg]",
+    "Zum Beispiel: {flaeche}, Wind {richtung}": "Per esempio: {flaeche}, [Wind:sg] {richtung}",
+    "anderer|staudruck": "altra",
+    "die nächste": "la più vicina",
+    "h : b : d = {h} : {b:g} : 1, Flachdach": "h : b : d = {h} : {b:g} : 1, [Flachdach:sg]",
+    "h : b : d = {h} : {b:g} : 1, Pultdach {neigung:g}°":
+        "h : b : d = {h} : {b:g} : 1, [Pultdach:sg] {neigung:g}°",
+    "h : b : d = {h} : {b:g} : 1, Satteldach {links:g}° und {rechts:g}°":
+        "h : b : d = {h} : {b:g} : 1, [Satteldach:sg] {links:g}° e {rechts:g}°",
+    "h : b : d = {h} : {b:g} : 1, Satteldach {neigung:g}°":
+        "h : b : d = {h} : {b:g} : 1, [Satteldach:sg] {neigung:g}°",
+    "hinten": "dietro",
+    "vorn": "davanti",
+    (
+        "in der Karte der Norm am Standort ablesen ({stelle}); auf Kämmen und in den "
+        "Übergangszonen gilt ein anderer Wert"):
+        (
+            "da leggere per il luogo sulla carta [Norm:del] ({stelle}); sulle creste e nelle zone "
+            "di transizione vale un altro valore"),
+    (
+        "je rauher der Boden rundherum, desto schwächer der Wind: Am Seeufer ist der Staudruck "
+        "fast doppelt so gross wie mitten in der Stadt ({stelle})"):
+        (
+            "più il terreno intorno è scabro, più [Wind:il] è debole: in riva a un lago "
+            "[Staudruck:il] è quasi il doppio che in mezzo a una città ({stelle})"),
+    "mit|wind": "con",
+    "ohne|wind": "senza",
+    (
+        "vom Boden bis zum höchsten Punkt des Dachs, nur für den Wind: Dort gilt der Staudruck, "
+        "für das ganze Gebäude ({stelle})"):
+        (
+            "dal terreno al punto più alto [Dach:del], solo per [Wind:il]: lì si calcola "
+            "[Staudruck:il], per l’insieme [Gebäude:del] ({stelle})"),
+    "{kraft}, Wind {richtung}": "{kraft}, [Wind:sg] {richtung}",
+    "{phi:g}°, schräg von links": "{phi:g}°, in obliquo da sinistra",
+    "{phi:g}°, schräg von rechts": "{phi:g}°, in obliquo da destra",
+    "{phi:g}°, von hinten": "{phi:g}°, da dietro",
+    "{phi:g}°, von links": "{phi:g}°, da sinistra",
+    "{phi:g}°, von rechts": "{phi:g}°, da destra",
+    "Über {grenze:g} m gilt in der Geländekategorie {gewaehlt} das Profil der Kategorie {gilt}.":
+        (
+            "Sopra {grenze:g} m, [Geländekategorie:nel] {gewaehlt} vale l’andamento della velocità"
+            " della categoria {gilt}."),
+    "überall gleich": "uguale ovunque",
+    (
+        "Der Staudruck gilt am höchsten Punkt des Gebäudes und über seine ganze Höhe gleich "
+        "({stelle}). Alle Werte sind charakteristisch, ohne Lastbeiwert."):
+        (
+            "[Staudruck:Il] è calcolata nel punto più alto [Gebäude:del] e resta uguale su tutta "
+            "l’altezza ({stelle}). Tutti i valori sono caratteristici, senza fattore di "
+            "[Last:sg]."),
+    (
+        "1.0 bis {bis:g} m Höhe, und mit Wänden oder Rahmen bis {hoch:g} m, solange das Gebäude "
+        "nicht höher ist als viermal seine Länge ({stelle})"):
+        (
+            "1.0 fino a {bis:g} m di altezza, e con [Wand:pl] o [Rahmen:pl] fino a {hoch:g} m, "
+            "finché l’altezza [Gebäude:del] non supera il quadruplo della sua lunghezza ({stelle})"),
 }

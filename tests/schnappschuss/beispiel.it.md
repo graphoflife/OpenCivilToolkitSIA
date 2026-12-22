@@ -1,6 +1,6 @@
 # Beispiel
 
-257 calcoli eseguiti, 385 valori determinati.
+260 calcoli eseguiti, 391 valori determinati.
 
 ## Sviluppo
 
@@ -1695,6 +1695,12 @@ $$
 d = 15\,\mathrm{m}
 $$
 
+**Altezza dell’edificio fino al punto più alto** *(SIA 261:2020, 6.2.2.3)*
+
+$$
+h = 10\,\mathrm{m}
+$$
+
 **Pendenza del lato sinistro del tetto** *(SIA 261:2020, 5.2.3, figura 2)*
 
 $$
@@ -1711,6 +1717,12 @@ $$
 
 $$
 C_T = 1
+$$
+
+**Fattore dinamico** *(SIA 261:2020, 6.3.5)*
+
+$$
+c_d = 1
 $$
 
 #### Neve sul terreno
@@ -1806,6 +1818,154 @@ $$
 #### Non calcolato
 
 > **Nota:** Non sono compresi gli schemi di carico dei tetti a due falde affiancati e dei tetti curvi (SIA 261:2020, figura 3).
+
+#### Pressione dinamica
+
+> **Ipotesi:** Il valore di riferimento della pressione dinamica è letto sulla carta (SIA 261:2020, allegato E); lo strumento non conosce la carta e non controlla il valore.
+
+> **Ipotesi:** La pressione dinamica è calcolata nel punto più alto dell’edificio e resta uguale su tutta l’altezza (SIA 261:2020, 6.2.2.3). Tutti i valori sono caratteristici, senza fattore di carico.
+
+**Coefficiente di profilo della velocità nella categoria di terreno III** *(SIA 261:2020, 6.2.1.2, eq. (12), tabella 4)*
+
+$$
+c_h = 1.6 \cdot \left[\left(\frac{z}{z_g}\right)^{\alpha_r} + 0.375\right]^2 = 1.6 \cdot \left[\left(\frac{10\,\mathrm{m}}{450\,\mathrm{m}}\right)^{0.23} + 0.375\right]^2 = 1.003
+$$
+
+**Pressione dinamica nel punto più alto** *(SIA 261:2020, 6.2.1.1, eq. (11))*
+
+$$
+q_p = c_h \cdot q_{p0} = 1.003 \cdot 0.9\,\mathrm{kN}/\mathrm{m}^{2} = 0.9\,\mathrm{kN}/\mathrm{m}^{2}
+$$
+
+#### Coefficienti
+
+L’edificio ha h : b : d = 0.67 : 2.00 : 1. Valgono i coefficienti della tabella 36 per h : b : d = 0.5 : 2 : 1, tetto a due falde 30° (SIA 261:2020, allegato C); tra le tabelle non si interpola.
+
+Il vento da destra è l’immagine speculare di quello da sinistra.
+
+**Coefficienti di pressione, pressione positiva, depressione negativa**
+
+| Superficie | $\varphi = 0^{\circ}$ | $\varphi = 15^{\circ}$ | $\varphi = 45^{\circ}$ | $\varphi = 90^{\circ}$ | $\varphi = 180^{\circ}$ |
+| ---: | ---: | ---: | ---: | ---: | ---: |
+| Parete sinistra | $0.60$ | $0.35$ | $0.30$ | $-0.20$ | $-0.35$ |
+| Parete destra | $-0.35$ | $-0.35$ | $-0.35$ | $-0.20$ | $0.60$ |
+| Parete di testata, dietro | $-0.30$ | $-0.20$ | $0.30$ | $0.65$ | $-0.30$ |
+| Parete di testata, davanti | $-0.30$ | $-0.30$ | $-0.35$ | $-0.25$ | $-0.30$ |
+| Tetto, sinistra, dietro | $0.30$ | $0.30$ | $0.20\ /\ -0.20$ | $-0.45$ | $-0.55$ |
+| Tetto, sinistra, davanti | $0.30$ | $0.20\ /\ -0.20$ | $-0.15$ | $-0.20$ | $-0.55$ |
+| Tetto, destra, dietro | $-0.55$ | $-0.55$ | $-0.80$ | $-0.45$ | $0.30$ |
+| Tetto, destra, davanti | $-0.55$ | $-0.55$ | $-0.55$ | $-0.20$ | $0.30$ |
+| Striscia del tetto m | $-0.65$ | $-0.85$ | $-1.10$ | $-0.25$ | $-0.65$ |
+| Striscia del tetto n | $-0.55$ | $-0.60$ | $-0.95$ | $-1.20$ | $-0.55$ |
+| Striscia della parete o | $-0.90$ | $-1.00$ | $-0.65$ | $-0.50$ | $-0.90$ |
+| Interno, non ermetico: uguale ovunque | $0.10\ /\ -0.10$ | $-0.15$ | $0.10\ /\ -0.10$ | $0.10\ /\ -0.10$ | $0.10\ /\ -0.10$ |
+
+#### Pressione del vento sulle superfici
+
+**Per esempio: Parete sinistra, vento 0°, da sinistra** *(SIA 261:2020, 6.2.2.1, eq. (13))*
+
+$$
+q_{ek,\mathrm{A}} = c_{pe,\mathrm{A}} \cdot q_p = 0.6 \cdot 0.9\,\mathrm{kN}/\mathrm{m}^{2} = 0.54\,\mathrm{kN}/\mathrm{m}^{2}
+$$
+
+**Pressione del vento all’esterno e all’interno, in kN/m²**
+
+| Superficie | $\varphi = 0^{\circ}$ | $\varphi = 15^{\circ}$ | $\varphi = 45^{\circ}$ | $\varphi = 90^{\circ}$ | $\varphi = 180^{\circ}$ |
+| ---: | ---: | ---: | ---: | ---: | ---: |
+| Parete sinistra | $0.54$ | $0.32$ | $0.27$ | $-0.18$ | $-0.32$ |
+| Parete destra | $-0.32$ | $-0.32$ | $-0.32$ | $-0.18$ | $0.54$ |
+| Parete di testata, dietro | $-0.27$ | $-0.18$ | $0.27$ | $0.59$ | $-0.27$ |
+| Parete di testata, davanti | $-0.27$ | $-0.27$ | $-0.32$ | $-0.23$ | $-0.27$ |
+| Tetto, sinistra, dietro | $0.27$ | $0.27$ | $0.18\ /\ -0.18$ | $-0.41$ | $-0.50$ |
+| Tetto, sinistra, davanti | $0.27$ | $0.18\ /\ -0.18$ | $-0.14$ | $-0.18$ | $-0.50$ |
+| Tetto, destra, dietro | $-0.50$ | $-0.50$ | $-0.72$ | $-0.41$ | $0.27$ |
+| Tetto, destra, davanti | $-0.50$ | $-0.50$ | $-0.50$ | $-0.18$ | $0.27$ |
+| Striscia del tetto m | $-0.59$ | $-0.77$ | $-0.99$ | $-0.23$ | $-0.59$ |
+| Striscia del tetto n | $-0.50$ | $-0.54$ | $-0.86$ | $-1.08$ | $-0.50$ |
+| Striscia della parete o | $-0.81$ | $-0.90$ | $-0.59$ | $-0.45$ | $-0.81$ |
+| Interno | $0.09\ /\ -0.09$ | $-0.14$ | $0.09\ /\ -0.09$ | $0.09\ /\ -0.09$ | $0.09\ /\ -0.09$ |
+
+**Esterno meno interno, in kN/m²: ciò che la superficie sopporta**
+
+| Superficie | $\varphi = 0^{\circ}$ | $\varphi = 15^{\circ}$ | $\varphi = 45^{\circ}$ | $\varphi = 90^{\circ}$ | $\varphi = 180^{\circ}$ |
+| ---: | ---: | ---: | ---: | ---: | ---: |
+| Parete sinistra | $0.63\ /\ 0.45$ | $0.45$ | $0.36\ /\ 0.18$ | $-0.09\ /\ -0.27$ | $-0.23\ /\ -0.41$ |
+| Parete destra | $-0.23\ /\ -0.41$ | $-0.18$ | $-0.23\ /\ -0.41$ | $-0.09\ /\ -0.27$ | $0.63\ /\ 0.45$ |
+| Parete di testata, dietro | $-0.18\ /\ -0.36$ | $-0.05$ | $0.36\ /\ 0.18$ | $0.68\ /\ 0.50$ | $-0.18\ /\ -0.36$ |
+| Parete di testata, davanti | $-0.18\ /\ -0.36$ | $-0.14$ | $-0.23\ /\ -0.41$ | $-0.14\ /\ -0.32$ | $-0.18\ /\ -0.36$ |
+| Tetto, sinistra, dietro | $0.36\ /\ 0.18$ | $0.41$ | $0.27\ /\ -0.27$ | $-0.32\ /\ -0.50$ | $-0.41\ /\ -0.59$ |
+| Tetto, sinistra, davanti | $0.36\ /\ 0.18$ | $0.32\ /\ -0.05$ | $-0.05\ /\ -0.23$ | $-0.09\ /\ -0.27$ | $-0.41\ /\ -0.59$ |
+| Tetto, destra, dietro | $-0.41\ /\ -0.59$ | $-0.36$ | $-0.63\ /\ -0.81$ | $-0.32\ /\ -0.50$ | $0.36\ /\ 0.18$ |
+| Tetto, destra, davanti | $-0.41\ /\ -0.59$ | $-0.36$ | $-0.41\ /\ -0.59$ | $-0.09\ /\ -0.27$ | $0.36\ /\ 0.18$ |
+| Striscia del tetto m | $-0.50\ /\ -0.68$ | $-0.63$ | $-0.90\ /\ -1.08$ | $-0.14\ /\ -0.32$ | $-0.50\ /\ -0.68$ |
+| Striscia del tetto n | $-0.41\ /\ -0.59$ | $-0.41$ | $-0.77\ /\ -0.95$ | $-0.99\ /\ -1.17$ | $-0.41\ /\ -0.59$ |
+| Striscia della parete o | $-0.72\ /\ -0.90$ | $-0.77$ | $-0.50\ /\ -0.68$ | $-0.36\ /\ -0.54$ | $-0.72\ /\ -0.90$ |
+
+Sulle strisce m, n e o la pressione è localmente più alta; queste strisce sono larghe b/10 e d/10, e la figura della tabella 36 mostra dove si trovano. Le loro forze non si sommano a quelle delle grandi superfici. Per tegole, vetri e i loro fissaggi, nei punti sfavorevoli vale il coefficiente −2.0 (SIA 261:2020, allegato C, figura 22).
+
+#### Forze del vento sull’insieme dell’edificio
+
+Lungo un asse vale il fattore di riduzione della parete colpita dal vento, in obliquo il più sfavorevole dei due; per la forza sul tetto è 1.0. È letto dal diagramma della norma (SIA 261:2020, 6.3.3, figura 9).
+
+**Forza del vento perpendicolare al colmo, vento 0°, da sinistra** *(SIA 261:2020, 6.2.3.2, eq. (15))*
+
+$$
+\begin{aligned}
+  Q_{k,1} &= c_{red,1} \cdot c_d \cdot c_{f1} \cdot q_p \cdot A_{ref,1} \\
+  &= 0.81 \cdot 1 \cdot 0.89 \cdot 0.9\,\mathrm{kN}/\mathrm{m}^{2} \cdot 300\,\mathrm{m}^{2} \\
+  &= 194.9\,\mathrm{kN}
+\end{aligned}
+$$
+
+**Forza del vento lungo il colmo, vento 90°, da dietro** *(SIA 261:2020, 6.2.3.2, eq. (15))*
+
+$$
+\begin{aligned}
+  Q_{k,2} &= c_{red,2} \cdot c_d \cdot c_{f2} \cdot q_p \cdot A_{ref,2} \\
+  &= 0.86 \cdot 1 \cdot 0.9 \cdot 0.9\,\mathrm{kN}/\mathrm{m}^{2} \cdot 120\,\mathrm{m}^{2} \\
+  &= 83.7\,\mathrm{kN}
+\end{aligned}
+$$
+
+**Forza verticale del vento, vento 45°, in obliquo da sinistra** *(SIA 261:2020, 6.2.3.2, eq. (15))*
+
+$$
+\begin{aligned}
+  Q_{k,3} &= c_{red,3} \cdot c_d \cdot c_{f3} \cdot q_p \cdot A_{ref,3} \\
+  &= 1 \cdot 1 \cdot \left(-0.43\right) \cdot 0.9\,\mathrm{kN}/\mathrm{m}^{2} \cdot 450\,\mathrm{m}^{2} \\
+  &= -174.6\,\mathrm{kN}
+\end{aligned}
+$$
+
+**Forze in kN: trasversale verso destra, longitudinale verso il davanti, verso il basso**
+
+| Vento | $c_{red}$ | $Q_{k,1}$ | $Q_{k,2}$ | $Q_{k,3}$ |
+| ---: | ---: | ---: | ---: | ---: |
+| 0°, da sinistra | $0.81$ | $194.9$ | $0.0$ | $-52.8$ |
+| 15°, in obliquo da sinistra | $0.86$ | $176.8$ | $9.3$ | $-101.5$ |
+| 45°, in obliquo da sinistra | $0.86$ | $158.2$ | $60.5$ | $-174.6$ |
+| 90°, da dietro | $0.86$ | $0.0$ | $83.7$ | $-134.0$ |
+| 180°, da destra | $0.81$ | $-194.9$ | $0.0$ | $-52.8$ |
+
+Agiscono ad almeno il 5 % della lunghezza dell’edificio dal centro e fanno ruotare l’insieme (SIA 261:2020, 6.2.3.4).
+
+#### Coefficienti di riduzione del vento
+
+$$
+\psi_0 = 0.6
+$$
+
+$$
+\psi_1 = 0.5
+$$
+
+$$
+\psi_2 = 0
+$$
+
+#### Non calcolato
+
+> **Nota:** Non sono compresi i capannoni aperti, le pensiline, le coperture a shed e i grattacieli, l’attrito lungo le grandi superfici, le costruzioni vicine e un dirupo accanto all’edificio.
 
 ### Sistema di travi: Rahmen
 
@@ -5299,6 +5459,30 @@ $$
 \psi_2 = \max\left(1 - \frac{1000}{h_0};\ 0\right) \quad \left(h_0\ \text{in}\ \mathrm{m}\right)
 $$
 
+**Coefficiente di profilo della velocità nella categoria di terreno III** *(SIA 261:2020, 6.2.1.2, eq. (12), tabella 4)*
+
+$$
+c_h = 1.6 \cdot \left[\left(\frac{z}{z_g}\right)^{\alpha_r} + 0.375\right]^2
+$$
+
+**Pressione dinamica nel punto più alto** *(SIA 261:2020, 6.2.1.1, eq. (11))*
+
+$$
+q_p = c_h \cdot q_{p0}
+$$
+
+**Per esempio: Parete sinistra, vento 0°, da sinistra** *(SIA 261:2020, 6.2.2.1, eq. (13))*
+
+$$
+q_{ek,\mathrm{A}} = c_{pe,\mathrm{A}} \cdot q_p
+$$
+
+**Forza del vento perpendicolare al colmo, vento 0°, da sinistra** *(SIA 261:2020, 6.2.3.2, eq. (15))*
+
+$$
+Q_{k,1} = c_{red,1} \cdot c_d \cdot c_{f1} \cdot q_p \cdot A_{ref,1}
+$$
+
 ### Sezioni delle aste
 
 **Area della sezione, «Stütze 300×300» (Rettangolo)**
@@ -6214,6 +6398,10 @@ Nessuna verifica eseguita.
 | Coefficiente di riduzione, raro | $\psi_0$ | $0.9$ |
 | Coefficiente di riduzione, frequente | $\psi_1$ | $0.58$ |
 | Coefficiente di riduzione, quasi permanente | $\psi_2$ | $0$ |
+| Pressione dinamica del vento | $q_p$ | $0.9\,\mathrm{kN}/\mathrm{m}^{2}$ |
+| Vento, trasversale | $Q_{k,1}$ | $194.9\,\mathrm{kN}$ |
+| Vento, longitudinale | $Q_{k,2}$ | $83.7\,\mathrm{kN}$ |
+| Vento, verticale | $Q_{k,3}$ | $-174.6\,\mathrm{kN}$ |
 
 ### Fundament Stütze
 
@@ -6706,13 +6894,19 @@ Tutte le verifiche eseguite sono soddisfatte.
 | Pendenza del lato sinistro del tetto | $\alpha_1$ | $20$ | ° | Valore predefinito |
 | Pendenza del lato destro del tetto | $\alpha_2$ | $45$ | ° | Valore predefinito |
 | Larghezza dell’edificio lungo il colmo | $b$ | $30$ | m | Valore predefinito |
+| Fattore dinamico | $c_d$ | $1$ |  | Valore predefinito |
 | Profondità dell’edificio perpendicolarmente al colmo | $d$ | $15$ | m | Valore predefinito |
+| Altezza dell’edificio fino al punto più alto | $h$ | $10$ | m | Valore predefinito |
 | Coefficiente di riduzione, raro | $\psi_0$ | $0.9$ |  | calcolato |
 | Coefficiente di riduzione, frequente | $\psi_1$ | $0.58$ |  | calcolato |
 | Coefficiente di riduzione, quasi permanente | $\psi_2$ | $0$ |  | calcolato |
 | Carico da neve: Tetto, lato sinistro | $q_{k,1}$ | $1.26$ | kN/m² | calcolato |
 | Carico da neve: Tetto, lato destro | $q_{k,2}$ | $0.63$ | kN/m² | calcolato |
 | Carico da neve su terreno orizzontale | $s_k$ | $1.58$ | kN/m² | calcolato |
+| Forza del vento perpendicolare al colmo | $Q_{k,1}$ | $194.9$ | kN | calcolato |
+| Forza del vento lungo il colmo | $Q_{k,2}$ | $83.7$ | kN | calcolato |
+| Forza verticale del vento | $Q_{k,3}$ | $-174.6$ | kN | calcolato |
+| Pressione dinamica nel punto più alto | $q_p$ | $0.9$ | kN/m² | calcolato |
 | Larghezza della fondazione | $B$ | $2$ | m | Valore predefinito |
 | Lunghezza della fondazione | $L$ | $2.5$ | m | Valore predefinito |
 | Valore M\_E di Strato 1, primo carico | $M_{E,1}$ | $60$ | MN/m² | calcolato |

@@ -4,9 +4,9 @@ opencivil/projekt/aufbau/schnee_wind.py -- ein Gebäude mit Schnee und Wind wird
 VERANTWORTUNG:
 Aus einem :class:`~opencivil.projekt.schnee_wind.SchneeWindEintrag` das
 Gebäude im Rechenwerk mit seinen Lasten als Kennzahlen (:func:`bauen`). Ob
-die Norm für seinen Ort gilt, prüft der Kern
-(:func:`~opencivil.einwirkungen.schnee.pruefen`), mit den Zahlen des
-Projekts schon beim Bauen; hält ihn etwas an, bleibt das Gebäude unfertig,
+die Norm für seinen Ort gilt und seine Höhe zum Dach passt, prüft der Kern
+(:meth:`~opencivil.einwirkungen.werk.Lastgebaeude.vorab`), mit den Zahlen
+des Projekts schon beim Bauen; hält ihn etwas an, bleibt das Gebäude unfertig,
 und der Rest rechnet weiter -- wie beim Erddruck
 (:mod:`opencivil.projekt.aufbau.erddruck`).
 """
@@ -32,12 +32,15 @@ def bauen(art: "Bauteilart", eintrag: SchneeWindEintrag, aufbau: Aufbau) -> Baut
     gebaeude = Lastgebaeude(
         name=eintrag.name, kennung=eintrag.kennung, praefix=f"{art.raum}.{eintrag.kennung}",
         zuschlag=eintrag.zuschlag, windlage=eintrag.windlage, dachform=eintrag.dachform,
-        schneefang=eintrag.schneefang, hoehensprung=eintrag.hoehensprung,
+        schneefang=eintrag.schneefang, hoehensprung=eintrag.hoehensprung, wind=eintrag.wind,
+        staudruck=eintrag.staudruck, gelaende=eintrag.gelaende, undichtheit=eintrag.undichtheit,
+        beiwerte=eintrag.beiwerte,
         vorgaben={f.kurz: als_groesse(eintrag, f.kurz) for g in VORGABEN for f in g.fuer(eintrag)})
     gebaeude.ins_rechenwerk(aufbau.werk)
-    halt = next((m for m in gebaeude.vorab(aufbau.werk).meldungen if m.haelt_an), None)
+    halt = next((m for m in gebaeude.vorab(aufbau.werk) if m.haelt_an), None)
     if halt is not None:
         raise ProjektFehler(ohne_punkt(halt.text), wo=ort_von(eintrag), falsch=halt.fehler)
     teil = Bauteil(eintrag, art, gebaeude)
-    aufbau.kennzahlen_eintragen(teil, gebaeude.rechnung)
+    for rechnung in gebaeude.rechnungen:
+        aufbau.kennzahlen_eintragen(teil, rechnung)
     return teil

@@ -1,5 +1,5 @@
 ---
-erzeugt: 41678256a07d
+erzeugt: c9c6dc42f0a2
 art: modul
 tags: [modul]
 ---
@@ -446,6 +446,8 @@ Wie u, v, w und θx, θy, θz eines Stabendes an den Unbekannten haengen.
 - [[opencivil.decke.streifen]]
 - [[opencivil.decke.werk]]
 - [[opencivil.einwirkungen.schnee]]
+- [[opencivil.einwirkungen.werk]]
+- [[opencivil.einwirkungen.wind]]
 - [[opencivil.erddruck.wand]]
 - [[opencivil.fachwerkmodell.pruefen]]
 - [[opencivil.fachwerkmodell.werk]]

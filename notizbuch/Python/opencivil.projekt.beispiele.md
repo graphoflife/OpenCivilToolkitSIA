@@ -1,5 +1,5 @@
 ---
-erzeugt: 223ae28f18e1
+erzeugt: d3f5a2acdb81
 art: modul
 tags: [modul]
 ---
@@ -230,8 +230,11 @@ Was die Halle des Beispiels nie zeigt. Ein grosses Flachdach in den
 Bergen, dem Wind ausgesetzt, neben einem höheren Bau: der höhere
 Beiwert, das Dreieck und der Überhang am Dachrand. Ein steiles
 Pultdach mit Schneefang, geschützt und tief gelegen, wo der kleinste
-Wert gilt; das Dreieck reicht über das Dach hinaus. Und eine Hütte
-über 2000 m: dort gilt die Norm nicht, und sie sagt es.
+Wert gilt; das Dreieck reicht über das Dach hinaus. Eine Hütte über
+2000 m: dort gilt die Norm nicht, und sie sagt es. Im Wind steht das
+Flachdach am See, mit Toren links, das Pultdach in der Stadt, mit einem
+Staudruck von Hand; ein Turm dort ist so schlank, dass keine Tabelle gut
+passt und c_d nicht ohne Weiteres 1.0 ist.
 
 ### _gebaeude
 

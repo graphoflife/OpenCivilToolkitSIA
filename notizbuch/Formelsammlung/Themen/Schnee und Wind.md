@@ -1,10 +1,10 @@
 ---
-erzeugt: 808c900f73f7
+erzeugt: 2e671b6a2eb7
 art: thema
 tags: [thema]
 ---
 > [!abstract] Schnee und Wind
-> 10 Formeln, in der Folge, in der gerechnet wird.
+> 14 Formeln, in der Folge, in der gerechnet wird.
 
 ## Formeln
 
@@ -13,22 +13,26 @@ tags: [thema]
 3. [[Dachformbeiwert nach der Neigung]]
 4. [[Schneelast auf dem Dach]]
 5. [[Reduktionsbeiwerte des Schnees]]
-6. [[Dachformbeiwert grosser flacher Dächer]]
-7. [[Länge des Dreiecks am Höhensprung]]
-8. [[Schneelast am Höhensprung]]
-9. [[Schneehöhe auf dem Dach]]
-10. [[Schneeüberhang am Dachrand]]
+6. [[Profilbeiwert des Winds]]
+7. [[Staudruck des Winds]]
+8. [[Winddruck auf eine Fläche]]
+9. [[Windkraft auf das Gebäude]]
+10. [[Dachformbeiwert grosser flacher Dächer]]
+11. [[Länge des Dreiecks am Höhensprung]]
+12. [[Schneelast am Höhensprung]]
+13. [[Schneehöhe auf dem Dach]]
+14. [[Schneeüberhang am Dachrand]]
 
 <!-- Ab hier von Hand: bleibt beim Neuerzeugen erhalten -->
 
 ## Theorie
 
 Die App «Schnee und Wind» rechnet die Lasten, die ein Gebäude von aussen
-bekommt. Bis jetzt ist es der Schnee, nach SIA 261:2020, Kapitel 5; der
-Wind folgt. Sie führt keinen Nachweis: heraus kommen charakteristische
+bekommt: den Schnee nach SIA 261:2020, Kapitel 5, und den Wind nach
+Kapitel 6 mit dem Anhang C. Sie führt keinen Nachweis: heraus kommen charakteristische
 Lasten für ein Tragwerk.
 
-Gerechnet wird in dieser Folge:
+Der Schnee, in dieser Folge:
 
 - aus der Meereshöhe und dem Zuschlag der Karte die Bezugshöhe
   ([[Bezugshöhe der Schneelast]]), daraus die Last auf waagrechtem Gelände
@@ -46,3 +50,17 @@ Gerechnet wird in dieser Folge:
 Über 2000 m gelten die Bestimmungen der Norm nicht (5.1.4); die App rechnet
 dort nicht und sagt es. Nicht gerechnet sind aneinandergereihte Satteldächer
 und Tonnendächer (Figur 3).
+
+Der Wind:
+
+- aus der Höhe und der Umgebung der Beiwert des Profils
+  ([[Profilbeiwert des Winds]]), mit dem Wert der Karte der Staudruck am
+  höchsten Punkt ([[Staudruck des Winds]]);
+- je Windrichtung Druck und Sog auf jede Wand und Dachfläche, aussen und
+  innen ([[Winddruck auf eine Fläche]]);
+- die Kräfte auf das ganze Gebäude, quer, längs und lotrecht
+  ([[Windkraft auf das Gebäude]]).
+
+Die Beiwerte des Anhangs C gelten für elf Gebäudeformen (Tabellen 31 bis
+41). Die App nimmt die, der das Gebäude am nächsten kommt, und zeigt beide
+Verhältnisse. Zwischen den Formen rechnet sie nicht um.

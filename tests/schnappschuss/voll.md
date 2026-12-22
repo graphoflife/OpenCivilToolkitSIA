@@ -1,6 +1,6 @@
 # Voll
 
-1747 Berechnungen ausgeführt, 2543 Werte bestimmt.
+1762 Berechnungen ausgeführt, 2571 Werte bestimmt.
 
 ## Herleitung
 
@@ -20637,6 +20637,12 @@ $$
 d = 24\,\mathrm{m}
 $$
 
+**Höhe des Gebäudes bis zum höchsten Punkt** *(SIA 261:2020, 6.2.2.3)*
+
+$$
+h = 9\,\mathrm{m}
+$$
+
 **Thermischer Beiwert** *(SIA 261:2020, 5.2.5)*
 
 $$
@@ -20647,6 +20653,12 @@ $$
 
 $$
 \Delta h = 4\,\mathrm{m}
+$$
+
+**Dynamischer Faktor** *(SIA 261:2020, 6.3.5)*
+
+$$
+c_d = 1
 $$
 
 #### Schnee auf dem Gelände
@@ -20759,6 +20771,154 @@ $$
 
 > **Hinweis:** Nicht dabei sind die Lastbilder aneinandergereihter Satteldächer und gewölbter Dächer (SIA 261:2020, Figur 3).
 
+#### Staudruck
+
+> **Annahme:** Der Referenzwert des Staudrucks ist in der Karte abgelesen (SIA 261:2020, Anhang E); das Werkzeug kennt sie nicht und prüft ihn nicht.
+
+> **Annahme:** Der Staudruck gilt am höchsten Punkt des Gebäudes und über seine ganze Höhe gleich (SIA 261:2020, 6.2.2.3). Alle Werte sind charakteristisch, ohne Lastbeiwert.
+
+**Profilbeiwert in der Geländekategorie II** *(SIA 261:2020, 6.2.1.2, Gl. (12), Tabelle 4)*
+
+$$
+c_h = 1.6 \cdot \left[\left(\frac{z}{z_g}\right)^{\alpha_r} + 0.375\right]^2 = 1.6 \cdot \left[\left(\frac{9\,\mathrm{m}}{300\,\mathrm{m}}\right)^{0.16} + 0.375\right]^2 = 1.431
+$$
+
+**Staudruck am höchsten Punkt** *(SIA 261:2020, 6.2.1.1, Gl. (11))*
+
+$$
+q_p = c_h \cdot q_{p0} = 1.431 \cdot 1.3\,\mathrm{kN}/\mathrm{m}^{2} = 1.86\,\mathrm{kN}/\mathrm{m}^{2}
+$$
+
+#### Beiwerte
+
+Das Gebäude hat h : b : d = 0.38 : 1.25 : 1. Es gelten die Beiwerte der Tabelle 31 für h : b : d = 0.05–0.3 : 1 : 1, Flachdach (SIA 261:2020, Anhang C); zwischen den Tabellen wird nicht gerechnet.
+
+Der Wind von rechts ist der gespiegelte von links.
+
+**Druckbeiwerte, Druck positiv, Sog negativ**
+
+| Fläche | $\varphi = 0^{\circ}$ | $\varphi = 15^{\circ}$ | $\varphi = 45^{\circ}$ | $\varphi = 90^{\circ}$ | $\varphi = 180^{\circ}$ |
+| ---: | ---: | ---: | ---: | ---: | ---: |
+| Wand links | $0.70$ | $0.55$ | $0.40$ | $-0.35$ | $-0.25$ |
+| Wand rechts | $-0.25$ | $-0.25$ | $-0.40$ | $-0.35$ | $0.70$ |
+| Giebel hinten | $-0.35$ | $-0.20$ | $0.40$ | $0.70$ | $-0.35$ |
+| Giebel vorn | $-0.35$ | $-0.35$ | $-0.40$ | $-0.25$ | $-0.35$ |
+| Dach links hinten | $-0.50$ | $-0.50$ | $-0.45$ | $-0.50$ | $-0.25$ |
+| Dach links vorn | $-0.50$ | $-0.55$ | $-0.45$ | $-0.25$ | $-0.25$ |
+| Dach rechts hinten | $-0.25$ | $-0.25$ | $-0.45$ | $-0.50$ | $-0.50$ |
+| Dach rechts vorn | $-0.25$ | $-0.30$ | $-0.25$ | $-0.25$ | $-0.50$ |
+| Dachrand m | $-0.85$ | $-0.85$ | $-0.85$ | $-0.45$ | $-0.85$ |
+| Dachrand n | $-0.45$ | $-0.45$ | $-0.85$ | $-0.85$ | $-0.45$ |
+| Wandrand o | $-0.80$ | $-1.00$ | $-0.45$ | $0.45$ | $-0.80$ |
+| Innen, undicht: links | $0.70$ | $0.55$ | $0.40$ | $-0.35$ | $-0.25$ |
+
+#### Winddruck auf die Flächen
+
+**Zum Beispiel: Wand links, Wind 0°, von links** *(SIA 261:2020, 6.2.2.1, Gl. (13))*
+
+$$
+q_{ek,\mathrm{A}} = c_{pe,\mathrm{A}} \cdot q_p = 0.7 \cdot 1.86\,\mathrm{kN}/\mathrm{m}^{2} = 1.3\,\mathrm{kN}/\mathrm{m}^{2}
+$$
+
+**Winddruck aussen und innen, in kN/m²**
+
+| Fläche | $\varphi = 0^{\circ}$ | $\varphi = 15^{\circ}$ | $\varphi = 45^{\circ}$ | $\varphi = 90^{\circ}$ | $\varphi = 180^{\circ}$ |
+| ---: | ---: | ---: | ---: | ---: | ---: |
+| Wand links | $1.30$ | $1.02$ | $0.74$ | $-0.65$ | $-0.46$ |
+| Wand rechts | $-0.46$ | $-0.46$ | $-0.74$ | $-0.65$ | $1.30$ |
+| Giebel hinten | $-0.65$ | $-0.37$ | $0.74$ | $1.30$ | $-0.65$ |
+| Giebel vorn | $-0.65$ | $-0.65$ | $-0.74$ | $-0.46$ | $-0.65$ |
+| Dach links hinten | $-0.93$ | $-0.93$ | $-0.84$ | $-0.93$ | $-0.46$ |
+| Dach links vorn | $-0.93$ | $-1.02$ | $-0.84$ | $-0.46$ | $-0.46$ |
+| Dach rechts hinten | $-0.46$ | $-0.46$ | $-0.84$ | $-0.93$ | $-0.93$ |
+| Dach rechts vorn | $-0.46$ | $-0.56$ | $-0.46$ | $-0.46$ | $-0.93$ |
+| Dachrand m | $-1.58$ | $-1.58$ | $-1.58$ | $-0.84$ | $-1.58$ |
+| Dachrand n | $-0.84$ | $-0.84$ | $-1.58$ | $-1.58$ | $-0.84$ |
+| Wandrand o | $-1.49$ | $-1.86$ | $-0.84$ | $0.84$ | $-1.49$ |
+| Innen | $1.30$ | $1.02$ | $0.74$ | $-0.65$ | $-0.46$ |
+
+**Aussen weniger innen, in kN/m²: was die Fläche trägt**
+
+| Fläche | $\varphi = 0^{\circ}$ | $\varphi = 15^{\circ}$ | $\varphi = 45^{\circ}$ | $\varphi = 90^{\circ}$ | $\varphi = 180^{\circ}$ |
+| ---: | ---: | ---: | ---: | ---: | ---: |
+| Wand links | $0.00$ | $0.00$ | $0.00$ | $0.00$ | $0.00$ |
+| Wand rechts | $-1.77$ | $-1.49$ | $-1.49$ | $0.00$ | $1.77$ |
+| Giebel hinten | $-1.95$ | $-1.39$ | $0.00$ | $1.95$ | $-0.19$ |
+| Giebel vorn | $-1.95$ | $-1.67$ | $-1.49$ | $0.19$ | $-0.19$ |
+| Dach links hinten | $-2.23$ | $-1.95$ | $-1.58$ | $-0.28$ | $0.00$ |
+| Dach links vorn | $-2.23$ | $-2.05$ | $-1.58$ | $0.19$ | $0.00$ |
+| Dach rechts hinten | $-1.77$ | $-1.49$ | $-1.58$ | $-0.28$ | $-0.46$ |
+| Dach rechts vorn | $-1.77$ | $-1.58$ | $-1.21$ | $0.19$ | $-0.46$ |
+| Dachrand m | $-2.88$ | $-2.60$ | $-2.32$ | $-0.19$ | $-1.12$ |
+| Dachrand n | $-2.14$ | $-1.86$ | $-2.32$ | $-0.93$ | $-0.37$ |
+| Wandrand o | $-2.79$ | $-2.88$ | $-1.58$ | $1.49$ | $-1.02$ |
+
+An den Rändern m, n und o ist der Druck örtlich höher; diese Streifen sind b/10 und d/10 breit, wo sie liegen, zeigt die Figur zur Tabelle 31. Ihre Kräfte zählen nicht zu denen der grossen Flächen dazu. Für Ziegel, Scheiben und ihre Befestigung gilt an ungünstigen Stellen der Beiwert −2.0 (SIA 261:2020, Anhang C, Figur 22).
+
+#### Windkräfte auf das ganze Gebäude
+
+Längs einer Achse gilt der Reduktionsfaktor der Wand, die der Wind trifft, schräg der ungünstigere der beiden; für die Kraft auf das Dach ist er 1.0. Er ist aus dem Diagramm der Norm abgelesen (SIA 261:2020, 6.3.3, Figur 9).
+
+**Windkraft quer zum First, Wind 0°, von links** *(SIA 261:2020, 6.2.3.2, Gl. (15))*
+
+$$
+\begin{aligned}
+  Q_{k,1} &= c_{red,1} \cdot c_d \cdot c_{f1} \cdot q_p \cdot A_{ref,1} \\
+  &= 0.81 \cdot 1 \cdot 0.95 \cdot 1.86\,\mathrm{kN}/\mathrm{m}^{2} \cdot 270\,\mathrm{m}^{2} \\
+  &= 386\,\mathrm{kN}
+\end{aligned}
+$$
+
+**Windkraft längs des Firsts, Wind 90°, von hinten** *(SIA 261:2020, 6.2.3.2, Gl. (15))*
+
+$$
+\begin{aligned}
+  Q_{k,2} &= c_{red,2} \cdot c_d \cdot c_{f2} \cdot q_p \cdot A_{ref,2} \\
+  &= 0.83 \cdot 1 \cdot 0.95 \cdot 1.86\,\mathrm{kN}/\mathrm{m}^{2} \cdot 216\,\mathrm{m}^{2} \\
+  &= 315.6\,\mathrm{kN}
+\end{aligned}
+$$
+
+**Windkraft lotrecht, Wind 15°, schräg von links** *(SIA 261:2020, 6.2.3.2, Gl. (15))*
+
+$$
+\begin{aligned}
+  Q_{k,3} &= c_{red,3} \cdot c_d \cdot c_{f3} \cdot q_p \cdot A_{ref,3} \\
+  &= 1 \cdot 1 \cdot \left(-0.4\right) \cdot 1.86\,\mathrm{kN}/\mathrm{m}^{2} \cdot 720\,\mathrm{m}^{2} \\
+  &= -535.6\,\mathrm{kN}
+\end{aligned}
+$$
+
+**Kräfte in kN: quer nach rechts, längs nach vorn, nach unten**
+
+| Wind | $c_{red}$ | $Q_{k,1}$ | $Q_{k,2}$ | $Q_{k,3}$ |
+| ---: | ---: | ---: | ---: | ---: |
+| 0°, von links | $0.81$ | $386.0$ | $0.0$ | $-508.9$ |
+| 15°, schräg von links | $0.83$ | $332.2$ | $49.8$ | $-535.6$ |
+| 45°, schräg von links | $0.83$ | $332.2$ | $265.8$ | $-535.6$ |
+| 90°, von hinten | $0.83$ | $0.0$ | $315.6$ | $-508.9$ |
+| 180°, von rechts | $0.81$ | $-386.0$ | $0.0$ | $-508.9$ |
+
+Sie greifen mindestens 5 % der Gebäudelänge neben der Mitte an und verdrehen das Gebäude (SIA 261:2020, 6.2.3.4).
+
+#### Reduktionsbeiwerte des Winds
+
+$$
+\psi_0 = 0.6
+$$
+
+$$
+\psi_1 = 0.5
+$$
+
+$$
+\psi_2 = 0
+$$
+
+#### Nicht gerechnet
+
+> **Hinweis:** Nicht dabei sind offene Hallen, Vordächer, Sheddächer und Hochhäuser, die Reibung längs grosser Flächen, Nachbarbauten und ein Steilabfall neben dem Gebäude.
+
 ### Schnee und Wind: Pultdach mit Schneefang
 
 **Meereshöhe des Standorts** *(SIA 261:2020, Anhang D)*
@@ -20779,6 +20939,12 @@ $$
 d = 5\,\mathrm{m}
 $$
 
+**Höhe des Gebäudes bis zum höchsten Punkt** *(SIA 261:2020, 6.2.2.3)*
+
+$$
+h = 8\,\mathrm{m}
+$$
+
 **Neigung des Pultdachs** *(SIA 261:2020, 5.2.3, Figur 2)*
 
 $$
@@ -20795,6 +20961,18 @@ $$
 
 $$
 \Delta h = 3\,\mathrm{m}
+$$
+
+**Referenzwert des Staudrucks** *(SIA 261:2020, Anhang E)*
+
+$$
+q_{p0} = 2.4\,\mathrm{kN}/\mathrm{m}^{2}
+$$
+
+**Dynamischer Faktor** *(SIA 261:2020, 6.3.5)*
+
+$$
+c_d = 1
 $$
 
 #### Schnee auf dem Gelände
@@ -20888,6 +21066,417 @@ $$
 #### Nicht gerechnet
 
 > **Hinweis:** Nicht dabei sind die Lastbilder aneinandergereihter Satteldächer und gewölbter Dächer (SIA 261:2020, Figur 3).
+
+#### Staudruck
+
+> **Annahme:** Der Referenzwert des Staudrucks ist in der Karte abgelesen (SIA 261:2020, Anhang E); das Werkzeug kennt sie nicht und prüft ihn nicht.
+
+> **Annahme:** Der Staudruck gilt am höchsten Punkt des Gebäudes und über seine ganze Höhe gleich (SIA 261:2020, 6.2.2.3). Alle Werte sind charakteristisch, ohne Lastbeiwert.
+
+Unter 10 m bleibt der Staudruck in dieser Geländekategorie gleich: Gerechnet wird mit dieser Höhe.
+
+**Profilbeiwert in der Geländekategorie IV** *(SIA 261:2020, 6.2.1.2, Gl. (12), Tabelle 4)*
+
+$$
+c_h = 1.6 \cdot \left[\left(\frac{z}{z_g}\right)^{\alpha_r} + 0.375\right]^2 = 1.6 \cdot \left[\left(\frac{10\,\mathrm{m}}{526\,\mathrm{m}}\right)^{0.3} + 0.375\right]^2 = 0.739
+$$
+
+**Staudruck am höchsten Punkt** *(SIA 261:2020, 6.2.1.1, Gl. (11))*
+
+$$
+q_p = c_h \cdot q_{p0} = 0.739 \cdot 2.4\,\mathrm{kN}/\mathrm{m}^{2} = 1.77\,\mathrm{kN}/\mathrm{m}^{2}
+$$
+
+#### Beiwerte
+
+Das Gebäude hat h : b : d = 1.60 : 2.40 : 1. Es gelten die Beiwerte der Tabelle 40 für h : b : d = 1 : 4 : 1, Pultdach 30° (SIA 261:2020, Anhang C); zwischen den Tabellen wird nicht gerechnet.
+
+**Druckbeiwerte, Druck positiv, Sog negativ**
+
+| Fläche | $\varphi = 0^{\circ}$ | $\varphi = 45^{\circ}$ | $\varphi = 90^{\circ}$ | $\varphi = 180^{\circ}$ |
+| ---: | ---: | ---: | ---: | ---: |
+| Wand links | $0.80$ | $0.40$ | $-0.55$ | $-0.50$ |
+| Wand rechts | $-0.70$ | $-0.40$ | $-0.25$ | $0.60$ |
+| Giebel hinten | $-0.80$ | $0.10\ /\ -0.10$ | $0.65$ | $-0.55$ |
+| Giebel vorn | $-0.80$ | $-0.40$ | $-0.20$ | $-0.55$ |
+| Dach links hinten | $-0.65$ | $-1.15$ | $-0.20$ | $-0.15$ |
+| Dach links vorn | $-0.65$ | $-0.60$ | $-0.80$ | $-0.15$ |
+| Dach rechts hinten | $-0.75$ | $-0.55$ | $-0.30$ | $0.35$ |
+| Dach rechts vorn | $-0.75$ | $-0.65$ | $-0.55$ | $0.35$ |
+| Dachrand m | $-0.55$ | $-1.40$ | $-0.35$ | $-0.25$ |
+| Dachrand n | $-0.70$ | $-1.05$ | $-0.70$ | $-0.25$ |
+| Wandrand o | $1.00\ /\ -1.00$ | $-1.00$ | $-0.50$ | $-0.50$ |
+| Innen, undicht: überall gleich | $-0.20$ | $0.10\ /\ -0.10$ | $0.10\ /\ -0.10$ | $0.10\ /\ -0.10$ |
+
+#### Winddruck auf die Flächen
+
+**Zum Beispiel: Wand links, Wind 0°, von links** *(SIA 261:2020, 6.2.2.1, Gl. (13))*
+
+$$
+q_{ek,\mathrm{A}} = c_{pe,\mathrm{A}} \cdot q_p = 0.8 \cdot 1.77\,\mathrm{kN}/\mathrm{m}^{2} = 1.42\,\mathrm{kN}/\mathrm{m}^{2}
+$$
+
+**Winddruck aussen und innen, in kN/m²**
+
+| Fläche | $\varphi = 0^{\circ}$ | $\varphi = 45^{\circ}$ | $\varphi = 90^{\circ}$ | $\varphi = 180^{\circ}$ |
+| ---: | ---: | ---: | ---: | ---: |
+| Wand links | $1.42$ | $0.71$ | $-0.98$ | $-0.89$ |
+| Wand rechts | $-1.24$ | $-0.71$ | $-0.44$ | $1.06$ |
+| Giebel hinten | $-1.42$ | $0.18\ /\ -0.18$ | $1.15$ | $-0.98$ |
+| Giebel vorn | $-1.42$ | $-0.71$ | $-0.35$ | $-0.98$ |
+| Dach links hinten | $-1.15$ | $-2.04$ | $-0.35$ | $-0.27$ |
+| Dach links vorn | $-1.15$ | $-1.06$ | $-1.42$ | $-0.27$ |
+| Dach rechts hinten | $-1.33$ | $-0.98$ | $-0.53$ | $0.62$ |
+| Dach rechts vorn | $-1.33$ | $-1.15$ | $-0.98$ | $0.62$ |
+| Dachrand m | $-0.98$ | $-2.48$ | $-0.62$ | $-0.44$ |
+| Dachrand n | $-1.24$ | $-1.86$ | $-1.24$ | $-0.44$ |
+| Wandrand o | $1.77\ /\ -1.77$ | $-1.77$ | $-0.89$ | $-0.89$ |
+| Innen | $-0.35$ | $0.18\ /\ -0.18$ | $0.18\ /\ -0.18$ | $0.18\ /\ -0.18$ |
+
+**Aussen weniger innen, in kN/m²: was die Fläche trägt**
+
+| Fläche | $\varphi = 0^{\circ}$ | $\varphi = 45^{\circ}$ | $\varphi = 90^{\circ}$ | $\varphi = 180^{\circ}$ |
+| ---: | ---: | ---: | ---: | ---: |
+| Wand links | $1.77$ | $0.89\ /\ 0.53$ | $-0.80\ /\ -1.15$ | $-0.71\ /\ -1.06$ |
+| Wand rechts | $-0.89$ | $-0.53\ /\ -0.89$ | $-0.27\ /\ -0.62$ | $1.24\ /\ 0.89$ |
+| Giebel hinten | $-1.06$ | $0.35\ /\ -0.35$ | $1.33\ /\ 0.98$ | $-0.80\ /\ -1.15$ |
+| Giebel vorn | $-1.06$ | $-0.53\ /\ -0.89$ | $-0.18\ /\ -0.53$ | $-0.80\ /\ -1.15$ |
+| Dach links hinten | $-0.80$ | $-1.86\ /\ -2.22$ | $-0.18\ /\ -0.53$ | $-0.09\ /\ -0.44$ |
+| Dach links vorn | $-0.80$ | $-0.89\ /\ -1.24$ | $-1.24\ /\ -1.60$ | $-0.09\ /\ -0.44$ |
+| Dach rechts hinten | $-0.98$ | $-0.80\ /\ -1.15$ | $-0.35\ /\ -0.71$ | $0.80\ /\ 0.44$ |
+| Dach rechts vorn | $-0.98$ | $-0.98\ /\ -1.33$ | $-0.80\ /\ -1.15$ | $0.80\ /\ 0.44$ |
+| Dachrand m | $-0.62$ | $-2.31\ /\ -2.66$ | $-0.44\ /\ -0.80$ | $-0.27\ /\ -0.62$ |
+| Dachrand n | $-0.89$ | $-1.68\ /\ -2.04$ | $-1.06\ /\ -1.42$ | $-0.27\ /\ -0.62$ |
+| Wandrand o | $2.13\ /\ -1.42$ | $-1.60\ /\ -1.95$ | $-0.71\ /\ -1.06$ | $-0.71\ /\ -1.06$ |
+
+An den Rändern m, n und o ist der Druck örtlich höher; diese Streifen sind b/10 und d/10 breit, wo sie liegen, zeigt die Figur zur Tabelle 40. Ihre Kräfte zählen nicht zu denen der grossen Flächen dazu. Für Ziegel, Scheiben und ihre Befestigung gilt an ungünstigen Stellen der Beiwert −2.0 (SIA 261:2020, Anhang C, Figur 22).
+
+#### Windkräfte auf das ganze Gebäude
+
+Längs einer Achse gilt der Reduktionsfaktor der Wand, die der Wind trifft, schräg der ungünstigere der beiden; für die Kraft auf das Dach ist er 1.0. Er ist aus dem Diagramm der Norm abgelesen (SIA 261:2020, 6.3.3, Figur 9).
+
+**Windkraft quer zum First, Wind 0°, von links** *(SIA 261:2020, 6.2.3.2, Gl. (15))*
+
+$$
+\begin{aligned}
+  Q_{k,1} &= c_{red,1} \cdot c_d \cdot c_{f1} \cdot q_p \cdot A_{ref,1} \\
+  &= 0.87 \cdot 1 \cdot 1.5 \cdot 1.77\,\mathrm{kN}/\mathrm{m}^{2} \cdot 96\,\mathrm{m}^{2} \\
+  &= 223.2\,\mathrm{kN}
+\end{aligned}
+$$
+
+**Windkraft längs des Firsts, Wind 90°, von hinten** *(SIA 261:2020, 6.2.3.2, Gl. (15))*
+
+$$
+\begin{aligned}
+  Q_{k,2} &= c_{red,2} \cdot c_d \cdot c_{f2} \cdot q_p \cdot A_{ref,2} \\
+  &= 0.92 \cdot 1 \cdot 0.85 \cdot 1.77\,\mathrm{kN}/\mathrm{m}^{2} \cdot 29.5\,\mathrm{m}^{2} \\
+  &= 40.7\,\mathrm{kN}
+\end{aligned}
+$$
+
+**Windkraft lotrecht, Wind 45°, schräg von links** *(SIA 261:2020, 6.2.3.2, Gl. (15))*
+
+$$
+\begin{aligned}
+  Q_{k,3} &= c_{red,3} \cdot c_d \cdot c_{f3} \cdot q_p \cdot A_{ref,3} \\
+  &= 1 \cdot 1 \cdot \left(-0.74\right) \cdot 1.77\,\mathrm{kN}/\mathrm{m}^{2} \cdot 60\,\mathrm{m}^{2} \\
+  &= -78.7\,\mathrm{kN}
+\end{aligned}
+$$
+
+**Kräfte in kN: quer nach rechts, längs nach vorn, nach unten**
+
+| Wind | $c_{red}$ | $Q_{k,1}$ | $Q_{k,2}$ | $Q_{k,3}$ |
+| ---: | ---: | ---: | ---: | ---: |
+| 0°, von links | $0.87$ | $223.2$ | $0.0$ | $-74.5$ |
+| 45°, schräg von links | $0.92$ | $154.3$ | $24.0$ | $-78.7$ |
+| 90°, von hinten | $0.92$ | $-28.1$ | $40.7$ | $-48.9$ |
+| 180°, von rechts | $0.87$ | $-120.5$ | $0.0$ | $10.6$ |
+
+Sie greifen mindestens 5 % der Gebäudelänge neben der Mitte an und verdrehen das Gebäude (SIA 261:2020, 6.2.3.4).
+
+#### Reduktionsbeiwerte des Winds
+
+$$
+\psi_0 = 0.6
+$$
+
+$$
+\psi_1 = 0.5
+$$
+
+$$
+\psi_2 = 0
+$$
+
+#### Nicht gerechnet
+
+> **Hinweis:** Nicht dabei sind offene Hallen, Vordächer, Sheddächer und Hochhäuser, die Reibung längs grosser Flächen, Nachbarbauten und ein Steilabfall neben dem Gebäude.
+
+### Schnee und Wind: Turm in der Stadt
+
+**Meereshöhe des Standorts** *(SIA 261:2020, Anhang D)*
+
+$$
+H_M = 450\,\mathrm{m}
+$$
+
+**Breite des Gebäudes längs des Firsts**
+
+$$
+b = 10\,\mathrm{m}
+$$
+
+**Tiefe des Gebäudes quer zum First**
+
+$$
+d = 6\,\mathrm{m}
+$$
+
+**Höhe des Gebäudes bis zum höchsten Punkt** *(SIA 261:2020, 6.2.2.3)*
+
+$$
+h = 36\,\mathrm{m}
+$$
+
+**Thermischer Beiwert** *(SIA 261:2020, 5.2.5)*
+
+$$
+C_T = 1
+$$
+
+**Dynamischer Faktor** *(SIA 261:2020, 6.3.5)*
+
+$$
+c_d = 1
+$$
+
+#### Schnee auf dem Gelände
+
+> **Annahme:** Die Schneelast wirkt lotrecht und gilt je m² Grundriss, nicht je m² Dachfläche (SIA 261:2020, 5.2.2, Gl. (9)). Alle Werte sind charakteristisch, ohne Lastbeiwert.
+
+> **Annahme:** Der Zuschlag zur Meereshöhe ist in der Karte abgelesen (SIA 261:2020, Anhang D); das Werkzeug kennt sie nicht und prüft ihn nicht.
+
+**Bezugshöhe** *(SIA 261:2020, Anhang D)*
+
+$$
+h_0 = H_M + \Delta h_0 = 450\,\mathrm{m} + 0\,\mathrm{m} = 450\,\mathrm{m}
+$$
+
+**Schneelast auf waagrechtem Gelände** *(SIA 261:2020, 5.2.6, Gl. (10))*
+
+$$
+\begin{aligned}
+  s_k &= \max\left\{\left[1 + \left(\frac{h_0}{350}\right)^2\right] \cdot 0.4;\ 0.9\right\} \\
+  &= \max\left\{\left[1 + \left(\frac{450}{350}\right)^2\right] \cdot 0.4;\ 0.9\right\} \\
+  &= 1.06\,\mathrm{kN}/\mathrm{m}^{2} \quad \left(h_0\ \text{in}\ \mathrm{m}\right)
+\end{aligned}
+$$
+
+#### Schnee auf dem Dach
+
+**Expositionsbeiwert, Lage zum Wind normal** *(SIA 261:2020, 5.2.4)*
+
+$$
+C_e = 1
+$$
+
+**Dachformbeiwert: Dach** *(SIA 261:2020, 5.2.3, Figur 2)*
+
+$$
+\begin{aligned}
+  \mu_1 &= 0.8 \cdot \min\left[\max\left(\frac{60 - \alpha}{30};\ 0\right);\ 1\right] \\
+  &= 0.8 \cdot \min\left[\max\left(\frac{60 - 0}{30};\ 0\right);\ 1\right] \\
+  &= 0.8 \quad \left(\alpha\ \text{in}\ {}^{\circ}\right)
+\end{aligned}
+$$
+
+**Schneelast: Dach** *(SIA 261:2020, 5.2.2, Gl. (9))*
+
+$$
+q_k = \mu_1 \cdot C_e \cdot C_T \cdot s_k = 0.8 \cdot 1 \cdot 1 \cdot 1.06\,\mathrm{kN}/\mathrm{m}^{2} = 0.85\,\mathrm{kN}/\mathrm{m}^{2}
+$$
+
+**Lastmodelle, q in kN/m²**
+
+| Lastmodell | Dach |
+| ---: | ---: |
+| 1, gleichmässig | $0.85$ |
+
+#### Reduktionsbeiwerte
+
+**Reduktionsbeiwert, selten** *(SIA 260:2013, Tabelle 2)*
+
+$$
+\psi_0 = \max\left(1 - \frac{60}{h_0};\ 0\right) = \max\left(1 - \frac{60}{450};\ 0\right) = 0.87 \quad \left(h_0\ \text{in}\ \mathrm{m}\right)
+$$
+
+**Reduktionsbeiwert, häufig** *(SIA 260:2013, Tabelle 2)*
+
+$$
+\psi_1 = \max\left(1 - \frac{250}{h_0};\ 0\right) = \max\left(1 - \frac{250}{450};\ 0\right) = 0.44 \quad \left(h_0\ \text{in}\ \mathrm{m}\right)
+$$
+
+**Reduktionsbeiwert, quasi-ständig** *(SIA 260:2013, Tabelle 2)*
+
+$$
+\psi_2 = \max\left(1 - \frac{1000}{h_0};\ 0\right) = \max\left(1 - \frac{1000}{450};\ 0\right) = 0 \quad \left(h_0\ \text{in}\ \mathrm{m}\right)
+$$
+
+#### Nicht gerechnet
+
+> **Hinweis:** Nicht dabei sind die Lastbilder aneinandergereihter Satteldächer und gewölbter Dächer (SIA 261:2020, Figur 3).
+
+#### Staudruck
+
+> **Annahme:** Der Referenzwert des Staudrucks ist in der Karte abgelesen (SIA 261:2020, Anhang E); das Werkzeug kennt sie nicht und prüft ihn nicht.
+
+> **Annahme:** Der Staudruck gilt am höchsten Punkt des Gebäudes und über seine ganze Höhe gleich (SIA 261:2020, 6.2.2.3). Alle Werte sind charakteristisch, ohne Lastbeiwert.
+
+Über 30 m gilt in der Geländekategorie IV das Profil der Kategorie III.
+
+**Profilbeiwert in der Geländekategorie III** *(SIA 261:2020, 6.2.1.2, Gl. (12), Tabelle 4)*
+
+$$
+c_h = 1.6 \cdot \left[\left(\frac{z}{z_g}\right)^{\alpha_r} + 0.375\right]^2 = 1.6 \cdot \left[\left(\frac{36\,\mathrm{m}}{450\,\mathrm{m}}\right)^{0.23} + 0.375\right]^2 = 1.397
+$$
+
+**Staudruck am höchsten Punkt** *(SIA 261:2020, 6.2.1.1, Gl. (11))*
+
+$$
+q_p = c_h \cdot q_{p0} = 1.397 \cdot 0.9\,\mathrm{kN}/\mathrm{m}^{2} = 1.26\,\mathrm{kN}/\mathrm{m}^{2}
+$$
+
+#### Beiwerte
+
+Das Gebäude hat h : b : d = 6.00 : 1.67 : 1. Es gelten die Beiwerte der Tabelle 34 für h : b : d = 2.5 : 1 : 1, Satteldach 10° (SIA 261:2020, Anhang C); zwischen den Tabellen wird nicht gerechnet.
+
+Der Wind von rechts ist der gespiegelte von links.
+
+**Druckbeiwerte, Druck positiv, Sog negativ**
+
+| Fläche | $\varphi = 0^{\circ}$ | $\varphi = 15^{\circ}$ | $\varphi = 45^{\circ}$ | $\varphi = 90^{\circ}$ | $\varphi = 180^{\circ}$ |
+| ---: | ---: | ---: | ---: | ---: | ---: |
+| Wand links | $0.85$ | $0.60$ | $0.35$ | $-1.00$ | $-0.50$ |
+| Wand rechts | $-0.50$ | $-0.50$ | $-0.60$ | $-1.00$ | $0.85$ |
+| Giebel hinten | $-1.00$ | $-0.70$ | $0.35$ | $0.85$ | $-1.00$ |
+| Giebel vorn | $-1.00$ | $-0.80$ | $-0.60$ | $-0.50$ | $-1.00$ |
+| Dach links hinten | $-1.30$ | $-1.05$ | $-1.50$ | $-1.30$ | $-0.50$ |
+| Dach links vorn | $-1.30$ | $-1.00$ | $-0.65$ | $-0.70$ | $-0.50$ |
+| Dach rechts hinten | $-0.50$ | $-0.45$ | $-0.75$ | $-1.30$ | $-1.30$ |
+| Dach rechts vorn | $-0.50$ | $-0.50$ | $-0.45$ | $-0.70$ | $-1.30$ |
+| Dachrand m | $-1.55$ | $-1.40$ | $-1.90$ | $-1.55$ | $-1.55$ |
+| Dachrand n | $-1.55$ | $-1.50$ | $-1.10$ | $-0.90$ | $-1.55$ |
+| Wandrand o | $-1.20$ | $-0.90$ | $-0.70$ | $-1.20$ | $-1.20$ |
+| Innen, undicht: überall gleich | $-0.50$ | $-0.40$ | $-0.15$ | $-0.50$ | $-0.50$ |
+
+#### Winddruck auf die Flächen
+
+**Zum Beispiel: Wand links, Wind 0°, von links** *(SIA 261:2020, 6.2.2.1, Gl. (13))*
+
+$$
+q_{ek,\mathrm{A}} = c_{pe,\mathrm{A}} \cdot q_p = 0.85 \cdot 1.26\,\mathrm{kN}/\mathrm{m}^{2} = 1.07\,\mathrm{kN}/\mathrm{m}^{2}
+$$
+
+**Winddruck aussen und innen, in kN/m²**
+
+| Fläche | $\varphi = 0^{\circ}$ | $\varphi = 15^{\circ}$ | $\varphi = 45^{\circ}$ | $\varphi = 90^{\circ}$ | $\varphi = 180^{\circ}$ |
+| ---: | ---: | ---: | ---: | ---: | ---: |
+| Wand links | $1.07$ | $0.75$ | $0.44$ | $-1.26$ | $-0.63$ |
+| Wand rechts | $-0.63$ | $-0.63$ | $-0.75$ | $-1.26$ | $1.07$ |
+| Giebel hinten | $-1.26$ | $-0.88$ | $0.44$ | $1.07$ | $-1.26$ |
+| Giebel vorn | $-1.26$ | $-1.01$ | $-0.75$ | $-0.63$ | $-1.26$ |
+| Dach links hinten | $-1.63$ | $-1.32$ | $-1.89$ | $-1.63$ | $-0.63$ |
+| Dach links vorn | $-1.63$ | $-1.26$ | $-0.82$ | $-0.88$ | $-0.63$ |
+| Dach rechts hinten | $-0.63$ | $-0.57$ | $-0.94$ | $-1.63$ | $-1.63$ |
+| Dach rechts vorn | $-0.63$ | $-0.63$ | $-0.57$ | $-0.88$ | $-1.63$ |
+| Dachrand m | $-1.95$ | $-1.76$ | $-2.39$ | $-1.95$ | $-1.95$ |
+| Dachrand n | $-1.95$ | $-1.89$ | $-1.38$ | $-1.13$ | $-1.95$ |
+| Wandrand o | $-1.51$ | $-1.13$ | $-0.88$ | $-1.51$ | $-1.51$ |
+| Innen | $-0.63$ | $-0.50$ | $-0.19$ | $-0.63$ | $-0.63$ |
+
+**Aussen weniger innen, in kN/m²: was die Fläche trägt**
+
+| Fläche | $\varphi = 0^{\circ}$ | $\varphi = 15^{\circ}$ | $\varphi = 45^{\circ}$ | $\varphi = 90^{\circ}$ | $\varphi = 180^{\circ}$ |
+| ---: | ---: | ---: | ---: | ---: | ---: |
+| Wand links | $1.70$ | $1.26$ | $0.63$ | $-0.63$ | $0.00$ |
+| Wand rechts | $0.00$ | $-0.13$ | $-0.57$ | $-0.63$ | $1.70$ |
+| Giebel hinten | $-0.63$ | $-0.38$ | $0.63$ | $1.70$ | $-0.63$ |
+| Giebel vorn | $-0.63$ | $-0.50$ | $-0.57$ | $0.00$ | $-0.63$ |
+| Dach links hinten | $-1.01$ | $-0.82$ | $-1.70$ | $-1.01$ | $0.00$ |
+| Dach links vorn | $-1.01$ | $-0.75$ | $-0.63$ | $-0.25$ | $0.00$ |
+| Dach rechts hinten | $0.00$ | $-0.06$ | $-0.75$ | $-1.01$ | $-1.01$ |
+| Dach rechts vorn | $0.00$ | $-0.13$ | $-0.38$ | $-0.25$ | $-1.01$ |
+| Dachrand m | $-1.32$ | $-1.26$ | $-2.20$ | $-1.32$ | $-1.32$ |
+| Dachrand n | $-1.32$ | $-1.38$ | $-1.19$ | $-0.50$ | $-1.32$ |
+| Wandrand o | $-0.88$ | $-0.63$ | $-0.69$ | $-0.88$ | $-0.88$ |
+
+An den Rändern m, n und o ist der Druck örtlich höher; diese Streifen sind b/10 und d/10 breit, wo sie liegen, zeigt die Figur zur Tabelle 34. Ihre Kräfte zählen nicht zu denen der grossen Flächen dazu. Für Ziegel, Scheiben und ihre Befestigung gilt an ungünstigen Stellen der Beiwert −2.0 (SIA 261:2020, Anhang C, Figur 22).
+
+#### Windkräfte auf das ganze Gebäude
+
+Längs einer Achse gilt der Reduktionsfaktor der Wand, die der Wind trifft, schräg der ungünstigere der beiden; für die Kraft auf das Dach ist er 1.0. Er ist aus dem Diagramm der Norm abgelesen (SIA 261:2020, 6.3.3, Figur 9).
+
+**Windkraft quer zum First, Wind 0°, von links** *(SIA 261:2020, 6.2.3.2, Gl. (15))*
+
+$$
+\begin{aligned}
+  Q_{k,1} &= c_{red,1} \cdot c_d \cdot c_{f1} \cdot q_p \cdot A_{ref,1} \\
+  &= 0.86 \cdot 1 \cdot 1.27 \cdot 1.26\,\mathrm{kN}/\mathrm{m}^{2} \cdot 360\,\mathrm{m}^{2} \\
+  &= 493.7\,\mathrm{kN}
+\end{aligned}
+$$
+
+**Windkraft längs des Firsts, Wind 90°, von hinten** *(SIA 261:2020, 6.2.3.2, Gl. (15))*
+
+$$
+\begin{aligned}
+  Q_{k,2} &= c_{red,2} \cdot c_d \cdot c_{f2} \cdot q_p \cdot A_{ref,2} \\
+  &= 0.88 \cdot 1 \cdot 1.35 \cdot 1.26\,\mathrm{kN}/\mathrm{m}^{2} \cdot 216\,\mathrm{m}^{2} \\
+  &= 321.4\,\mathrm{kN}
+\end{aligned}
+$$
+
+**Windkraft lotrecht, Wind 90°, von hinten** *(SIA 261:2020, 6.2.3.2, Gl. (15))*
+
+$$
+\begin{aligned}
+  Q_{k,3} &= c_{red,3} \cdot c_d \cdot c_{f3} \cdot q_p \cdot A_{ref,3} \\
+  &= 1 \cdot 1 \cdot \left(-1\right) \cdot 1.26\,\mathrm{kN}/\mathrm{m}^{2} \cdot 60\,\mathrm{m}^{2} \\
+  &= -75.4\,\mathrm{kN}
+\end{aligned}
+$$
+
+**Kräfte in kN: quer nach rechts, längs nach vorn, nach unten**
+
+| Wind | $c_{red}$ | $Q_{k,1}$ | $Q_{k,2}$ | $Q_{k,3}$ |
+| ---: | ---: | ---: | ---: | ---: |
+| 0°, von links | $0.86$ | $493.7$ | $0.0$ | $-67.9$ |
+| 15°, schräg von links | $0.88$ | $412.6$ | $23.8$ | $-56.6$ |
+| 45°, schräg von links | $0.88$ | $357.1$ | $226.1$ | $-63.4$ |
+| 90°, von hinten | $0.88$ | $0.0$ | $321.4$ | $-75.4$ |
+| 180°, von rechts | $0.86$ | $-493.7$ | $0.0$ | $-67.9$ |
+
+Sie greifen mindestens 5 % der Gebäudelänge neben der Mitte an und verdrehen das Gebäude (SIA 261:2020, 6.2.3.4).
+
+#### Reduktionsbeiwerte des Winds
+
+$$
+\psi_0 = 0.6
+$$
+
+$$
+\psi_1 = 0.5
+$$
+
+$$
+\psi_2 = 0
+$$
+
+#### Nicht gerechnet
+
+> **Hinweis:** Nicht dabei sind offene Hallen, Vordächer, Sheddächer und Hochhäuser, die Reibung längs grosser Flächen, Nachbarbauten und ein Steilabfall neben dem Gebäude.
 
 ### Balkensystem: Alles einmal
 
@@ -61062,6 +61651,36 @@ $$
 \psi_2 = \max\left(1 - \frac{1000}{h_0};\ 0\right) \quad \left(h_0\ \text{in}\ \mathrm{m}\right)
 $$
 
+**Profilbeiwert in der Geländekategorie II** *(SIA 261:2020, 6.2.1.2, Gl. (12), Tabelle 4)*
+
+$$
+c_h = 1.6 \cdot \left[\left(\frac{z}{z_g}\right)^{\alpha_r} + 0.375\right]^2
+$$
+
+**Staudruck am höchsten Punkt** *(SIA 261:2020, 6.2.1.1, Gl. (11))*
+
+$$
+q_p = c_h \cdot q_{p0}
+$$
+
+**Zum Beispiel: Wand links, Wind 0°, von links** *(SIA 261:2020, 6.2.2.1, Gl. (13))*
+
+$$
+q_{ek,\mathrm{A}} = c_{pe,\mathrm{A}} \cdot q_p
+$$
+
+**Windkraft quer zum First, Wind 0°, von links** *(SIA 261:2020, 6.2.3.2, Gl. (15))*
+
+$$
+Q_{k,1} = c_{red,1} \cdot c_d \cdot c_{f1} \cdot q_p \cdot A_{ref,1}
+$$
+
+**Dachformbeiwert: Dach** *(SIA 261:2020, 5.2.3, Figur 2)*
+
+$$
+\mu_1 = 0.8 \cdot \min\left[\max\left(\frac{60 - \alpha}{30};\ 0\right);\ 1\right] \quad \left(\alpha\ \text{in}\ {}^{\circ}\right)
+$$
+
 ### Stabquerschnitte
 
 Der äquivalente E-Modul eines Stabs: der Modul, den ein reiner, ungerissener Betonquerschnitt bräuchte, um sich unter dem Moment gleich stark zu krümmen wie der bewehrte. An derselben Stelle wie die Linie M–E\_eq der Spannung-Dehnung-Analyse: ungerissen bis zum Rissmoment, darüber gerissen, gezählt ab der Krümmung ohne Moment. Er gilt für EA und EI jedes Stabs mit diesem Querschnitt und seinem Material.
@@ -64575,6 +65194,10 @@ $$
 | Reduktionsbeiwert, selten | $\psi_0$ | $0.95$ |
 | Reduktionsbeiwert, häufig | $\psi_1$ | $0.79$ |
 | Reduktionsbeiwert, quasi-ständig | $\psi_2$ | $0.17$ |
+| Staudruck des Winds | $q_p$ | $1.86\,\mathrm{kN}/\mathrm{m}^{2}$ |
+| Wind quer | $Q_{k,1}$ | $386\,\mathrm{kN}$ |
+| Wind längs | $Q_{k,2}$ | $315.6\,\mathrm{kN}$ |
+| Wind lotrecht | $Q_{k,3}$ | $-535.6\,\mathrm{kN}$ |
 
 ### Pultdach mit Schneefang
 
@@ -64589,6 +65212,26 @@ $$
 | Reduktionsbeiwert, selten | $\psi_0$ | $0.6$ |
 | Reduktionsbeiwert, häufig | $\psi_1$ | $0$ |
 | Reduktionsbeiwert, quasi-ständig | $\psi_2$ | $0$ |
+| Staudruck des Winds | $q_p$ | $1.77\,\mathrm{kN}/\mathrm{m}^{2}$ |
+| Wind quer | $Q_{k,1}$ | $223.2\,\mathrm{kN}$ |
+| Wind längs | $Q_{k,2}$ | $40.7\,\mathrm{kN}$ |
+| Wind lotrecht | $Q_{k,3}$ | $-78.7\,\mathrm{kN}$ |
+
+### Turm in der Stadt
+
+**Kennzahlen**
+
+| Kennzahl | Zeichen | Wert |
+| :--- | :--- | ---: |
+| Schneelast auf dem Gelände | $s_k$ | $1.06\,\mathrm{kN}/\mathrm{m}^{2}$ |
+| Schnee: Dach | $q_k$ | $0.85\,\mathrm{kN}/\mathrm{m}^{2}$ |
+| Reduktionsbeiwert, selten | $\psi_0$ | $0.87$ |
+| Reduktionsbeiwert, häufig | $\psi_1$ | $0.44$ |
+| Reduktionsbeiwert, quasi-ständig | $\psi_2$ | $0$ |
+| Staudruck des Winds | $q_p$ | $1.26\,\mathrm{kN}/\mathrm{m}^{2}$ |
+| Wind quer | $Q_{k,1}$ | $493.7\,\mathrm{kN}$ |
+| Wind längs | $Q_{k,2}$ | $321.4\,\mathrm{kN}$ |
+| Wind lotrecht | $Q_{k,3}$ | $-75.4\,\mathrm{kN}$ |
 
 ### Innenstütze
 
@@ -68492,8 +69135,10 @@ Mindestens ein Nachweis ist nicht erfüllt.
 | Thermischer Beiwert | $C_T$ | $1$ |  | Vorgabe |
 | Meereshöhe des Standorts | $H_M$ | $1000$ | m | Vorgabe |
 | Breite des Gebäudes längs des Firsts | $b$ | $30$ | m | Vorgabe |
+| Dynamischer Faktor | $c_d$ | $1$ |  | Vorgabe |
 | Tiefe des Gebäudes quer zum First | $d$ | $24$ | m | Vorgabe |
 | Höhenunterschied zum höheren Bau | $\Delta h$ | $4$ | m | Vorgabe |
+| Höhe des Gebäudes bis zum höchsten Punkt | $h$ | $9$ | m | Vorgabe |
 | Schneeüberhang am Dachrand | $Q_{k,\mathrm{U}}$ | $1.39$ | kN/m | berechnet |
 | Länge des Dreiecks am Höhensprung | $l_s$ | $8$ | m | berechnet |
 | Reduktionsbeiwert, selten | $\psi_0$ | $0.95$ |  | berechnet |
@@ -68502,12 +69147,19 @@ Mindestens ein Nachweis ist nicht erfüllt.
 | Schneelast: Dach | $q_k$ | $4.08$ | kN/m² | berechnet |
 | Schneelast am Höhensprung | $q_{k,\max}$ | $8.16$ | kN/m² | berechnet |
 | Schneelast auf waagrechtem Gelände | $s_k$ | $5.1$ | kN/m² | berechnet |
+| Windkraft quer zum First | $Q_{k,1}$ | $386$ | kN | berechnet |
+| Windkraft längs des Firsts | $Q_{k,2}$ | $315.6$ | kN | berechnet |
+| Windkraft lotrecht | $Q_{k,3}$ | $-535.6$ | kN | berechnet |
+| Staudruck am höchsten Punkt | $q_p$ | $1.86$ | kN/m² | berechnet |
 | Thermischer Beiwert | $C_T$ | $0.9$ |  | Vorgabe |
 | Meereshöhe des Standorts | $H_M$ | $350$ | m | Vorgabe |
 | Neigung des Pultdachs | $\alpha$ | $40$ | ° | Vorgabe |
 | Breite des Gebäudes längs des Firsts | $b$ | $12$ | m | Vorgabe |
+| Dynamischer Faktor | $c_d$ | $1$ |  | Vorgabe |
 | Tiefe des Gebäudes quer zum First | $d$ | $5$ | m | Vorgabe |
 | Höhenunterschied zum höheren Bau | $\Delta h$ | $3$ | m | Vorgabe |
+| Höhe des Gebäudes bis zum höchsten Punkt | $h$ | $8$ | m | Vorgabe |
+| Referenzwert des Staudrucks | $q_{p0}$ | $2.4$ | kN/m² | Vorgabe |
 | Länge des Dreiecks am Höhensprung | $l_s$ | $6$ | m | berechnet |
 | Reduktionsbeiwert, selten | $\psi_0$ | $0.6$ |  | berechnet |
 | Reduktionsbeiwert, häufig | $\psi_1$ | $0$ |  | berechnet |
@@ -68515,6 +69167,25 @@ Mindestens ein Nachweis ist nicht erfüllt.
 | Schneelast: Dach | $q_k$ | $0.78$ | kN/m² | berechnet |
 | Schneelast am Höhensprung | $q_{k,\max}$ | $1.56$ | kN/m² | berechnet |
 | Schneelast auf waagrechtem Gelände | $s_k$ | $0.9$ | kN/m² | berechnet |
+| Windkraft quer zum First | $Q_{k,1}$ | $223.2$ | kN | berechnet |
+| Windkraft längs des Firsts | $Q_{k,2}$ | $40.7$ | kN | berechnet |
+| Windkraft lotrecht | $Q_{k,3}$ | $-78.7$ | kN | berechnet |
+| Staudruck am höchsten Punkt | $q_p$ | $1.77$ | kN/m² | berechnet |
+| Thermischer Beiwert | $C_T$ | $1$ |  | Vorgabe |
+| Meereshöhe des Standorts | $H_M$ | $450$ | m | Vorgabe |
+| Breite des Gebäudes längs des Firsts | $b$ | $10$ | m | Vorgabe |
+| Dynamischer Faktor | $c_d$ | $1$ |  | Vorgabe |
+| Tiefe des Gebäudes quer zum First | $d$ | $6$ | m | Vorgabe |
+| Höhe des Gebäudes bis zum höchsten Punkt | $h$ | $36$ | m | Vorgabe |
+| Reduktionsbeiwert, selten | $\psi_0$ | $0.87$ |  | berechnet |
+| Reduktionsbeiwert, häufig | $\psi_1$ | $0.44$ |  | berechnet |
+| Reduktionsbeiwert, quasi-ständig | $\psi_2$ | $0$ |  | berechnet |
+| Schneelast: Dach | $q_k$ | $0.85$ | kN/m² | berechnet |
+| Schneelast auf waagrechtem Gelände | $s_k$ | $1.06$ | kN/m² | berechnet |
+| Windkraft quer zum First | $Q_{k,1}$ | $493.7$ | kN | berechnet |
+| Windkraft längs des Firsts | $Q_{k,2}$ | $321.4$ | kN | berechnet |
+| Windkraft lotrecht | $Q_{k,3}$ | $-75.4$ | kN | berechnet |
+| Staudruck am höchsten Punkt | $q_p$ | $1.26$ | kN/m² | berechnet |
 | Breite des Fundaments | $B$ | $8$ | m | Vorgabe |
 | Länge des Fundaments | $L$ | $15$ | m | Vorgabe |
 | M\_E-Wert der Schicht 1, Erstbelastung | $M_{E,1}$ | $1000$ | MN/m² | berechnet |

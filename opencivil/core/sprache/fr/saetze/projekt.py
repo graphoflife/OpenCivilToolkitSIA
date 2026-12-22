@@ -1940,14 +1940,6 @@ SAETZE: Dict[str, str] = {
         (
             "Une [Pultdach:sg] raide en plaine. [Schneefang:Le] retient [Schnee:le], la pente ne "
             "compte donc pas ; sur le terrain vaut la plus petite valeur, 0.9 kN/m²."),
-    (
-        "Eine Halle auf 600 m mit einem flachen und einem steilen Dach: links bleibt der Schnee "
-        "ganz liegen, rechts gleitet die Hälfte ab. Dazu die Bilder, in denen der Wind eine Seite "
-        "verweht."):
-        (
-            "Une halle à 600 m avec un côté [Dach:de] peu incliné et un côté raide : à gauche "
-            "toute [Schnee:le] reste, à droite la moitié glisse. En plus, les schémas où [Wind:le]"
-            " balaie un côté."),
     "Flachdach neben Hochbau": "[Flachdach:Sg] à côté d’[Gebäude:un] plus haut",
     "Halle mit Satteldach": "Halle avec [Satteldach:sg]",
     "Höhenunterschied Δh": "Différence de hauteur Δh",
@@ -1959,4 +1951,29 @@ SAETZE: Dict[str, str] = {
     "Pultdach mit Schneefang": "[Pultdach:Sg] avec [Schneefang:sg]",
     "Thermischer Beiwert C_T": "Coefficient thermique C_T",
     "Tiefe d": "Profondeur d",
+    "Dynamischer Faktor c_d": "Facteur dynamique c_d",
+    "Staudruck q_p0": "[Staudruck:Sg] q_p0",
+    "Turm in der Stadt": "Tour en ville",
+    (
+        "{namen}: Die App rechnet jetzt auch die Windlast. Hier ist sie ausgeschaltet, denn die "
+        "Höhe des Gebäudes stand nicht in der Datei."):
+        (
+            "{namen} : l’application calcule maintenant aussi [Windlast:le]. Ici, elle est "
+            "désactivée, car la hauteur [Gebäude:du] ne figurait pas dans [Datei:le]."),
+    (
+        "Eine Halle auf 600 m mit einem flachen und einem steilen Dach: links bleibt der Schnee "
+        "ganz liegen, rechts gleitet die Hälfte ab. Dazu die Bilder, in denen der Wind eine Seite "
+        "verweht. Der Wind drückt mit 195 kN auf die Längswand und hebt das Dach an."):
+        (
+            "Une halle à 600 m avec un côté [Dach:de] peu incliné et un côté raide : à gauche "
+            "toute [Schnee:le] reste, à droite la moitié glisse. En plus, les schémas où [Wind:le]"
+            " balaie un côté. [Wind:Le] pousse avec 195 kN contre [Wand:le] longitudinale et "
+            "soulève [Dach:le]."),
+    (
+        "36 m hoch und nur 6 m tief: So schlank ist keine Form der Norm, die Beiwerte sind eine "
+        "Näherung. Und der Wind kann ihn zum Schwingen bringen; beides sagt ein Hinweis."):
+        (
+            "36 m de haut et seulement 6 m de profondeur : aucune forme [Norm:du] n’est aussi "
+            "élancée, les coefficients sont [Näherung:un]. Et [Wind:le] peut la faire vibrer ; "
+            "[Hinweis:un] signale les deux."),
 }

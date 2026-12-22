@@ -427,6 +427,22 @@ WOERTER: Dict[str, Wort] = {
         "paraneve", "paraneve", "m",
         quelle="Fachgebrauch Hochbau (nicht online gelesen)",
         unsicher="nicht nachgeschlagen, aus dem Fachgebrauch; Auch «fermaneve»."),
+    "Staudruck": Wort(
+        "pressione dinamica", "pressioni dinamiche", "f",
+        quelle="EN 1991-1-4, Titel und Begriffe (aus Fachgebrauch, nicht online gelesen)",
+        unsicher="nicht nachgeschlagen, aus dem Fachgebrauch"),
+    "Windlast": Wort(
+        "carico del vento", "carichi del vento", "m",
+        quelle="EN 1991-1-4, Titel und Begriffe (aus Fachgebrauch, nicht online gelesen)",
+        unsicher="nicht nachgeschlagen, aus dem Fachgebrauch"),
+    "Geländekategorie": Wort(
+        "categoria di terreno", "categorie di terreno", "f",
+        quelle="EN 1991-1-4, Titel und Begriffe (aus Fachgebrauch, nicht online gelesen)",
+        unsicher="nicht nachgeschlagen, aus dem Fachgebrauch"),
+    "Giebel": Wort(
+        "parete di testata", "pareti di testata", "f",
+        quelle="Fachgebrauch Hochbau (nicht online gelesen)",
+        unsicher="nicht nachgeschlagen, aus dem Fachgebrauch"),
     "Meereshöhe": Wort(
         "altitudine", "altitudini", "f",
         quelle="EN 1991-1-3, Titel und Dachformen (aus Fachgebrauch, nicht online gelesen)",

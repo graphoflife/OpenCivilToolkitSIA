@@ -1,5 +1,5 @@
 ---
-erzeugt: 7157eec09355
+erzeugt: 4e65f6fe0071
 art: lexikon
 tags: [lexikon]
 ---
@@ -17,7 +17,7 @@ heisst darum: unsicher – die Quellen sind sich nicht einig, der Begriff
 stand nur in den Auszügen einer Suche, oder er ist nicht nachgeschlagen,
 sondern aus dem Fachgebrauch gewählt. Warum, steht unter der Tafel.
 
-263 Begriffe.
+267 Begriffe.
 
 | Deutsch | English | Français | Italiano |
 |---|---|---|---|
@@ -123,9 +123,11 @@ sondern aus dem Fachgebrauch gewählt. Warum, steht unter der Tafel.
 | die Fundamentsohle · die Fundamentsohlen | foundation base · foundation bases ? | la base de la fondation · les bases des fondations ? | il piano di posa della fondazione · i piani di posa delle fondazioni ? |
 | das Gebäude · die Gebäude | building · buildings | le bâtiment · les bâtiments | l’edificio · gli edifici |
 | die Gebrauchstauglichkeit · die Gebrauchstauglichkeiten | serviceability | l’aptitude au service · les aptitude au service | l’efficienza funzionale · le efficienza funzionale ? |
+| die Geländekategorie · die Geländekategorien | terrain category · terrain categories ? | la catégorie de terrain · les catégories de terrain ? | la categoria di terreno · le categorie di terreno ? |
 | das Gelenk · die Gelenke | hinge · hinges ? | l’articulation · les articulations ? | la cerniera · le cerniere ? |
 | das Geschoss · die Geschosse | storey · storeys | l’étage · les étages | il piano · i piani |
 | das Gewölbe · die Gewölbe | vault · vaults ? | la voûte · les voûtes | la volta · le volte |
+| der Giebel · die Giebel | gable wall · gable walls ? | le mur pignon · les murs pignons ? | la parete di testata · le pareti di testata ? |
 | das Gleichgewicht · die Gleichgewichte | equilibrium · equilibria ? | l’équilibre · les équilibres ? | l’equilibrio · gli equilibri ? |
 | das Gleiten · die Gleiten | sliding | le glissement · les glissement | lo scorrimento · gli scorrimento ? |
 | die Gleitfläche · die Gleitflächen | slip surface · slip surfaces ? | la surface de glissement · les surfaces de glissement ? | la superficie di scorrimento · le superfici di scorrimento ? |
@@ -240,6 +242,7 @@ sondern aus dem Fachgebrauch gewählt. Warum, steht unter der Tafel.
 | der Stahlbeton · die Stahlbetone | reinforced concrete · reinforced concretes | le béton armé · les bétons armés | il calcestruzzo armato · i calcestruzzi armati ? |
 | der Stahlpilz · die Stahlpilze | steel shearhead · steel shearheads ? | la tête de poinçonnement en acier · les têtes de poinçonnement en acier ? | il fungo in acciaio · i funghi in acciaio ? |
 | die statische Höhe · die statische Höhen | effective depth · effective depths | la hauteur statique · les hauteurs statiques ? | l’altezza statica · le altezze statiche ? |
+| der Staudruck · die Staudrücke | velocity pressure · velocity pressures ? | la pression dynamique · les pressions dynamiques ? | la pressione dinamica · le pressioni dinamiche ? |
 | der Steg · die Stege | web · webs ? | l’âme · les âmes ? | l’anima · le anime ? |
 | die Steifigkeit · die Steifigkeiten | stiffness · stiffnesses | la rigidité · les rigidités | la rigidezza · le rigidezze |
 | die Stossfuge · die Stossfugen | perpend joint · perpend joints ? | le joint vertical · les joints verticaux ? | il giunto verticale · i giunti verticali ? |
@@ -278,6 +281,7 @@ sondern aus dem Fachgebrauch gewählt. Warum, steht unter der Tafel.
 | der Widerstandsbeiwert · die Widerstandsbeiwerte | resistance factor · resistance factors ? | le coefficient de résistance · les coefficients de résistance ? | il coefficiente di resistenza · i coefficienti di resistenza ? |
 | das Widerstandsmoment · die Widerstandsmomente | section modulus · section moduli | le module de résistance · les modules de résistance ? | il modulo di resistenza · i moduli di resistenza ? |
 | der Wind · die Winde | wind · winds ? | le vent · les vents ? | il vento · i venti ? |
+| die Windlast · die Windlasten | wind load · wind loads ? | la charge de vent · les charges de vent ? | il carico del vento · i carichi del vento ? |
 | die Zeichnung · die Zeichnungen | drawing · drawings | le dessin · les dessins ? | il disegno · i disegni ? |
 | die Zugbewehrung · die Zugbewehrungen | tension reinforcement ? | l’armature tendue · les armatures tendues ? | l’armatura tesa · le armature tese ? |
 | die Zugfestigkeit · die Zugfestigkeiten | tensile strength · tensile strengths | la résistance à la traction · les résistances à la traction ? | la resistenza alla trazione · le resistenze alla trazione ? |
@@ -498,10 +502,16 @@ sondern aus dem Fachgebrauch gewählt. Warum, steht unter der Tafel.
 - **Fundamentsohle**, Français: nicht nachgeschlagen, aus dem Fachgebrauch; auch «niveau de fondation», «fond de fouille»; Dlubal sagt «semelle» für das Fundament selbst
 - **Fundamentsohle**, Italiano: nicht nachgeschlagen, aus dem Fachgebrauch; auch «base della fondazione»
 - **Gebrauchstauglichkeit**, Italiano: nur aus Auszügen einer Suche belegt; Schweizer SIA-Fassung nur aus Suchauszügen (PDF nicht geöffnet). Eurocode/Italien: «funzionalità» (IATE 1452358) bzw. «idoneità al servizio»; Grenzzustand «stato limite di esercizio».
+- **Geländekategorie**, English: nicht nachgeschlagen, aus dem Fachgebrauch
+- **Geländekategorie**, Français: nicht nachgeschlagen, aus dem Fachgebrauch
+- **Geländekategorie**, Italiano: nicht nachgeschlagen, aus dem Fachgebrauch
 - **Gelenk**, English: nicht nachgeschlagen, aus dem Fachgebrauch
 - **Gelenk**, Français: nicht nachgeschlagen, aus dem Fachgebrauch; keine gelesene Quelle, gängiger Fachbegriff
 - **Gelenk**, Italiano: nicht nachgeschlagen, aus dem Fachgebrauch; keine gelesene Quelle, gängiger Fachbegriff
 - **Gewölbe**, English: als Bogen «arch»
+- **Giebel**, English: nicht nachgeschlagen, aus dem Fachgebrauch
+- **Giebel**, Français: nicht nachgeschlagen, aus dem Fachgebrauch
+- **Giebel**, Italiano: nicht nachgeschlagen, aus dem Fachgebrauch
 - **Gleichgewicht**, English: nicht nachgeschlagen, aus dem Fachgebrauch
 - **Gleichgewicht**, Français: nicht nachgeschlagen, aus dem Fachgebrauch
 - **Gleichgewicht**, Italiano: nicht nachgeschlagen, aus dem Fachgebrauch
@@ -756,6 +766,9 @@ sondern aus dem Fachgebrauch gewählt. Warum, steht unter der Tafel.
 - **Stahlpilz**, Italiano: nur aus Auszügen einer Suche belegt
 - **statische Höhe**, Français: nur aus Auszügen einer Suche belegt; Schweizer Form; Eurocode/Frankreich: «hauteur utile».
 - **statische Höhe**, Italiano: nur aus Auszügen einer Suche belegt; Schweizer Form; Eurocode/Italien: «altezza utile».
+- **Staudruck**, English: nicht nachgeschlagen, aus dem Fachgebrauch
+- **Staudruck**, Français: nicht nachgeschlagen, aus dem Fachgebrauch
+- **Staudruck**, Italiano: nicht nachgeschlagen, aus dem Fachgebrauch
 - **Steg**, English: nicht nachgeschlagen, aus dem Fachgebrauch
 - **Steg**, Français: nicht nachgeschlagen, aus dem Fachgebrauch; keine gelesene Quelle, gängiger Fachbegriff
 - **Steg**, Italiano: nicht nachgeschlagen, aus dem Fachgebrauch; keine gelesene Quelle, gängiger Fachbegriff
@@ -844,6 +857,9 @@ sondern aus dem Fachgebrauch gewählt. Warum, steht unter der Tafel.
 - **Wind**, English: nicht nachgeschlagen, aus dem Fachgebrauch
 - **Wind**, Français: nicht nachgeschlagen, aus dem Fachgebrauch
 - **Wind**, Italiano: nicht nachgeschlagen, aus dem Fachgebrauch
+- **Windlast**, English: nicht nachgeschlagen, aus dem Fachgebrauch
+- **Windlast**, Français: nicht nachgeschlagen, aus dem Fachgebrauch
+- **Windlast**, Italiano: nicht nachgeschlagen, aus dem Fachgebrauch
 - **Zeichnung**, Français: Für das Planblatt im Bau sagt man «plan» (m).
 - **Zeichnung**, Italiano: Im Tessin heisst das Planblatt «piano» (m) oder «tavola» (f).
 - **Zugbewehrung**, English: nicht nachgeschlagen, aus dem Fachgebrauch; EC2 sagt «tension reinforcement»; «tensile reinforcement» ebenfalls üblich
@@ -898,6 +914,7 @@ sondern aus dem Fachgebrauch gewählt. Warum, steht unter der Tafel.
 - EN 1990/EN 1992-1-1, britische Fachsprache (z): Hebelarm (en)
 - EN 1990/EN 1992-1-1, britische Fachsprache; https://iate.europa.eu/entry/result/1452371: Tragsicherheit (en)
 - EN 1991-1-3, Titel und Dachformen (aus Fachgebrauch, nicht online gelesen): Dach (en), Dach (fr), Dach (it), Flachdach (en), Flachdach (fr), Flachdach (it), Meereshöhe (en), Meereshöhe (fr), Meereshöhe (it), Pultdach (en), Pultdach (fr), Pultdach (it), Satteldach (en), Satteldach (fr), Satteldach (it), Schnee (en), Schnee (fr), Schnee (it), Schneelast (en), Schneelast (fr), Schneelast (it)
+- EN 1991-1-4, Titel und Begriffe (aus Fachgebrauch, nicht online gelesen): Geländekategorie (en), Geländekategorie (fr), Geländekategorie (it), Staudruck (en), Staudruck (fr), Staudruck (it), Windlast (en), Windlast (fr), Windlast (it)
 - EN 1992 IT; nicht online gelesen: Fachwerkmodell (it)
 - EN 1992-1-1 (Eurocode 2), Terminologie der Sprachfassung; nicht online eingesehen: Betonüberdeckung (en), Betonüberdeckung (fr), Betonüberdeckung (it), Bewehrung (en), Bewehrungslage (en), Bewehrungslage (fr), Bewehrungslage (it), Biegebewehrung (en), Biegebewehrung (fr), Biegebewehrung (it), Bügel (en), Bügel (fr), Durchstanzbewehrung (en), Festigkeitsklasse (en), Festigkeitsklasse (it), Grösstkorn (en), Längsbewehrung (en), Längsbewehrung (fr), Längsbewehrung (it), Litze (en), Litze (fr), Litze (it), Querkraftbewehrung (en), Querkraftbewehrung (it), Spannglied (en), Spannglied (fr), Spannglied (it), Stabdurchmesser (en), Teilung (en), Übergreifungsstoss (en), Übergreifungsstoss (fr), Übergreifungsstoss (it), Verankerung (en), Verankerung (fr), Verankerungslänge (en), Verankerungslänge (fr), Verankerungslänge (it), Verbund (en), Verbund (fr), Verbund (it), Zugbewehrung (en), Zugbewehrung (fr), Zugbewehrung (it)
 - EN 1993-1-1 fr (nicht online gelesen): Ersatzimperfektion (fr)
@@ -935,7 +952,7 @@ sondern aus dem Fachgebrauch gewählt. Warum, steht unter der Tafel.
 - Fachgebrauch (it.); nicht online eingesehen: Einbindetiefe (it), Fundamentsohle (it), Gleitkörper (it), Grösstkorn (it), Querschnittskern (it), Teilung (it), Verputz (it)
 - Fachgebrauch Baustatik (nicht online gelesen): Auflagerkraft (en), Auflagerkraft (fr), Auflagerkraft (it), Auflast (en), Auflast (fr), Auflast (it), Dehnung (fr), Dehnung (it), Durchbiegung (it), Einzellast (en), Einzellast (fr), Einzellast (it), Erddruck (fr), Erddruck (it), Ersatzkraft (en), Ersatzkraft (it), Ersatzkraftverfahren (en), Ersatzkraftverfahren (it), Flächenlast (en), Flächenlast (fr), Flächenlast (it), Gleichgewicht (en), Gleichgewicht (fr), Gleichgewicht (it), Lastfall (fr), Lastfall (it), Lastkombination (fr), Lastkombination (it), Linienlast (en), Linienlast (fr), Linienlast (it), Moment (en), Moment (fr), Moment (it), Querlast (en), Querlast (fr), Querlast (it), Raumlast (en), Raumlast (fr), Raumlast (it), Schnittgrösse (en), Schnittgrösse (it), Schubfluss (fr), Schubfluss (it), Setzung (en), Setzung (fr), Setzung (it), Torsion (en), Torsion (fr), Torsion (it), Verdrehung (en), Verdrehung (fr), Verdrehung (it), Verformung (en), Verformung (fr), Verformung (it), Verschiebung (en), Verschiebung (fr), Verschiebung (it), Zwängung (it)
 - Fachgebrauch Geotecnica (it.); nicht online eingesehen: Wichte (it)
-- Fachgebrauch Hochbau (nicht online gelesen): First (en), First (fr), First (it), Schneefang (en), Schneefang (fr), Schneefang (it)
+- Fachgebrauch Hochbau (nicht online gelesen): First (en), First (fr), First (it), Giebel (en), Giebel (fr), Giebel (it), Schneefang (en), Schneefang (fr), Schneefang (it)
 - FOEN/llv.li (Suchergebnis «structure classes (I to III)»): Bauwerksklasse (en)
 - gängige Fachsprache (Eurocode-Terminologie), keine Online-Quelle gelesen: Achse (en), Balken (en), Balken (fr), Balken (it), Bauteil (en), Blech (en), Ecke (en), Einspannung (en), Feld (en), Gelenk (en), Kante (en), Kern (en), Knoten (en), Öffnung (en), Plattenrand (en), Profil (en), Rahmen (en), Rand (en), Rohr (en), Schubwand (en), Stab (en), Steg (en), Stütze (en), Träger (en), Träger (fr), Träger (it)
 - gängige Fachsprache (Eurocode-Terminologie), keine Online-Quelle gelesen (EN 1990 1.5.1.1): Bauwerk (en)

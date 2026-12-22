@@ -1,5 +1,5 @@
 ---
-erzeugt: ad0e60baca1d
+erzeugt: 359c6ab13b1b
 art: verzeichnis
 tags: [verzeichnis]
 ---
@@ -53,7 +53,7 @@ Jede Formel des Werkzeugs steht auf einer eigenen Seite: die Formel, ihre Normst
 
 **Schnee und Wind**
 
-- [[Schnee und Wind]] · 10
+- [[Schnee und Wind]] · 14
 
 **Balkensysteme**
 
@@ -533,6 +533,7 @@ Jede Formel des Werkzeugs steht auf einer eigenen Seite: die Formel, ihre Normst
 - [[Probe – Moment um y]] · $M_{y,Rd}$
 - [[Probe – Moment um z]] · $M_{z,Rd}$
 - [[Probe – Normalkraft]] · $N_{Rd}$
+- [[Profilbeiwert des Winds]] · $c_h$
 - [[Querbruch am eingespannten Kopf]]
 - [[Querbruch am frei drehbaren Kopf]]
 - [[Querbruch durch Verschieben]]
@@ -667,6 +668,7 @@ Jede Formel des Werkzeugs steht auf einer eigenen Seite: die Formel, ihre Normst
 - [[Statische Höhe einer Blechverbunddecke]] · $d_p$
 - [[Statische Höhe oben]] · $d_o$
 - [[Stauchung an der Druckgrenze in Faserrichtung]] · $\varepsilon_{c,0,d}$
+- [[Staudruck des Winds]] · $q_p$
 - [[Steg ohne Schubbeulen]]
 - [[Stegbreite des Kreisquerschnitts]] · $b_w$
 - [[Steifigkeitsmatrix eines Stabs]]
@@ -742,6 +744,8 @@ Jede Formel des Werkzeugs steht auf einer eigenen Seite: die Formel, ihre Normst
 - [[Widerstandsmoment bis zur weitesten Faser]] · $W_{eff}$
 - [[Widerstandsmoment zum gezogenen Rand]] · $W$
 - [[Widerstandsmoment zum gezogensten Betonpunkt]] · $W$
+- [[Winddruck auf eine Fläche]] · $q_{ek,\mathrm{A}}$
+- [[Windkraft auf das Gebäude]] · $Q_{k,1}$
 - [[Winkel der Einbindetiefe]] · $\vartheta_t$
 - [[Wirksame Breite der Sohle]] · $b'$
 - [[Wirksame Durchbiegung]] · $w_{eff}$
@@ -773,7 +777,7 @@ Jede Formel des Werkzeugs steht auf einer eigenen Seite: die Formel, ihre Normst
 
 ## Normstelle fehlt noch
 
-191 von 638 Formeln haben im Code keine Normstelle – meist Geometrie oder Mechanik ohne Normbezug, oder eine Festlegung nach Vorgabe. Wo eine Norm oder das Buch die Formel regelt, wird die Stelle dort nachgeschlagen und im Code eingetragen, an der genannten Stelle – von dort kommt sie in Bericht und Notizbuch.
+191 von 642 Formeln haben im Code keine Normstelle – meist Geometrie oder Mechanik ohne Normbezug, oder eine Festlegung nach Vorgabe. Wo eine Norm oder das Buch die Formel regelt, wird die Stelle dort nachgeschlagen und im Code eingetragen, an der genannten Stelle – von dort kommt sie in Bericht und Notizbuch.
 
 - [[Abstand bis zum Rand]] · [[opencivil.fundament.durchstanzen#_psi_schreiben|_psi_schreiben]]
 - [[Achsen eines Stabs im Raum]] · [[opencivil.stabwerk.art#Ansatz.schreiben|Ansatz.schreiben]]

@@ -1,5 +1,5 @@
 ---
-erzeugt: 4df5d2e90a61
+erzeugt: c21706cf0e3d
 art: verzeichnis
 tags: [verzeichnis]
 ---
@@ -129,6 +129,9 @@ Je Modul der Bibliothek `opencivil` eine Seite, aus seinen Docstrings: was es ve
     - [[opencivil.einwirkungen.hilfe]] – was hinter dem Fragezeichen der Kacheln steht.
     - [[opencivil.einwirkungen.schnee]] – die Schneelast nach SIA 261:2020, Kap. 5.
     - [[opencivil.einwirkungen.werk]] – ein Gebäude mit seinen Lasten im Rechenwerk.
+    - [[opencivil.einwirkungen.wind]] – die Windlast nach SIA 261:2020, Kap. 6.
+    - [[opencivil.einwirkungen.windbeiwerte]] – die Druck- und Kraftbeiwerte des Winds, SIA 261:2020, Anhang C.
+    - [[opencivil.einwirkungen.windherleitung]] – wie ein Gebäude seine Windlast aufschreibt.
 - [[opencivil.erdbeben]] – Erdbeben nach SIA 261:2020, Kapitel 16.
     - [[opencivil.erdbeben.ersatzkraft]] – das Ersatzkraftverfahren nach SIA 261:2020, 16.5.2.
     - [[opencivil.erdbeben.kern]] – der Kern eines Geschosses: seine Teile, je um ihren Schwerpunkt.

@@ -1910,14 +1910,6 @@ SAETZE: Dict[str, str] = {
         (
             "A steep [Pultdach:sg] in the lowlands. The [Schneefang:sg] holds the [Schnee:sg], so "
             "the pitch does not count; on the terrain the smallest value of 0.9 kN/m² applies."),
-    (
-        "Eine Halle auf 600 m mit einem flachen und einem steilen Dach: links bleibt der Schnee "
-        "ganz liegen, rechts gleitet die Hälfte ab. Dazu die Bilder, in denen der Wind eine Seite "
-        "verweht."):
-        (
-            "A hall at 600 m with one shallow and one steep [Dach:sg] side: on the left all the "
-            "[Schnee:sg] stays, on the right half of it slides off. Plus the patterns in which the"
-            " [Wind:sg] blows one side off."),
     "Flachdach neben Hochbau": "[Flachdach:Sg] next to a taller [Gebäude:sg]",
     "Halle mit Satteldach": "Hall with [Satteldach:sg]",
     "Höhenunterschied Δh": "Height difference Δh",
@@ -1929,4 +1921,29 @@ SAETZE: Dict[str, str] = {
     "Pultdach mit Schneefang": "[Pultdach:Sg] with [Schneefang:sg]",
     "Thermischer Beiwert C_T": "Thermal coefficient C_T",
     "Tiefe d": "Depth d",
+    "Dynamischer Faktor c_d": "Dynamic factor c_d",
+    "Staudruck q_p0": "[Staudruck:Sg] q_p0",
+    "Turm in der Stadt": "Tower in the city",
+    (
+        "{namen}: Die App rechnet jetzt auch die Windlast. Hier ist sie ausgeschaltet, denn die "
+        "Höhe des Gebäudes stand nicht in der Datei."):
+        (
+            "{namen}: the app now also calculates the [Windlast:sg]. It is switched off here "
+            "because the height of the [Gebäude:sg] was not in the [Datei:sg]."),
+    (
+        "Eine Halle auf 600 m mit einem flachen und einem steilen Dach: links bleibt der Schnee "
+        "ganz liegen, rechts gleitet die Hälfte ab. Dazu die Bilder, in denen der Wind eine Seite "
+        "verweht. Der Wind drückt mit 195 kN auf die Längswand und hebt das Dach an."):
+        (
+            "A hall at 600 m with one shallow and one steep [Dach:sg] side: on the left all the "
+            "[Schnee:sg] stays, on the right half of it slides off. Plus the patterns in which the"
+            " [Wind:sg] blows one side off. The [Wind:sg] pushes with 195 kN against the long "
+            "[Wand:sg] and lifts the [Dach:sg]."),
+    (
+        "36 m hoch und nur 6 m tief: So schlank ist keine Form der Norm, die Beiwerte sind eine "
+        "Näherung. Und der Wind kann ihn zum Schwingen bringen; beides sagt ein Hinweis."):
+        (
+            "36 m high and only 6 m deep: no shape in the [Norm:sg] is this slender, so the "
+            "coefficients are [Näherung:a]. And the [Wind:sg] can make it vibrate; [Hinweis:a] "
+            "says both."),
 }
