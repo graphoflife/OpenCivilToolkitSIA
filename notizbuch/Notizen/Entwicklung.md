@@ -7,6 +7,36 @@ Wer das Werkzeug bloss benutzen will, liest [README.md](../../README.md).
 
 ---
 
+## 2026-12-22 · Risse: der Steg zählt, nicht das umschreibende Rechteck
+
+Die erste von fünf Korrekturen, die der Benutzer am 2026-12-22 bestellt hat:
+Stellen, an denen das Werkzeug zu günstig rechnete.
+
+Wie viel Zug der Beton trägt, bevor er reisst, hängt von der rissaktiven
+Dicke `t` ab: `k_t = 1/(1 + 0.5·t)`. Die Norm nimmt die kleinste Abmessung
+des gezogenen Teils (SIA 262:2025, 4.4.1.3), gerechnet wurde mit dem
+umschreibenden Rechteck. Bei Stegen, Platten und Kästen war `t` darum zu
+gross, und mit ihm waren das Rissmoment und die Mindestbewehrung zu klein.
+
+- **Der Plattenbalken** (Steg 200 mm, 1000 mm hoch), Zug unten: t = 200
+  statt 333 mm, das Rissmoment ist 6 % grösser.
+- **Der Gebäudekern** aus vier Wänden von 250 mm im Beispiel: bisher galt
+  die Dicke des ganzen Hauses, t = 10 m unter Zug, und `k_t` war 0.17 statt
+  0.89. Die Rissnormalkraft fällt von 6.36 auf 1.19, das spröde Versagen
+  unter Zug von 5.53 auf 1.04. Erfüllt bleiben beide.
+- **Gemessen wird in der Zeichnung** (`querschnitt/wanddicke.py`): jede
+  Randkante geteilt, wo ihr eine Ecke gegenüberliegt, und von der Mitte
+  jedes Stücks senkrecht durch den Beton. Unter Biegung nur, was gezogen
+  ist. Wo zwei Betone aneinandergrenzen, ist kein Rand.
+- **Voll ist ein Querschnitt**, dessen Beton höchstens 1 % kleiner ist als
+  seine konvexe Hülle: Rechteck, Trapez, Kreis. Dort bleibt alles, wie es
+  war. Eine grössere Aussparung macht Wände, auch ein Leerrohr nahe am Rand
+  – das liegt auf der sicheren Seite.
+- **`werkzeug/werteabdruck.py`** rechnet jetzt auf mehreren Kernen und auf
+  Wunsch nur ein Projekt (`--vergleichen beispiel`).
+
+---
+
 ## 2026-12-22 · Fassung 1.4.2
 
 Vom Benutzer freigegeben am 2026-12-22: der Stand je Eintrag und die

@@ -94,19 +94,9 @@ SAETZE: Dict[str, str] = {
         "M_Rd con N = 0 per direzione rispetto [Rissmoment:al] [Querschnitt:del] lorda",
     "M_Rd nach Werkstoffwahl, M_Riss mit f_ct,eff = k_t·f_ctm":
         "M_Rd secondo la scelta [Werkstoff:dei], M_Riss con f_ct,eff = k_t·f_ctm",
-    (
-        "der ganze Querschnitt reisst: Σ A_c·k_t·f_ctm, t = kleinere Abmessung; gegen alle Stäbe "
-        "mit f_yd, ohne Begrenzung auf 500 mm"):
-        (
-            "tutta [Querschnitt:il] è fessurata: Σ A_c·k_t·f_ctm, t = dimensione minore; rispetto "
-            "a tutte le barre con f_yd, senza limitazione a 500 mm"),
     "je Fall zur gewählten Zugseite": "per caso, verso il lato teso scelto",
     "vom gedrückten Rand bis zum entferntesten Stab in Zugrichtung":
         "[Rand:dal] compresso fino alla barra più lontana in direzione della trazione",
-    "der ganze Querschnitt reisst: Σ A_c·k_t·f_ctm, t = kleinere Abmessung; gegen alle Stäbe":
-        (
-            "tutta [Querschnitt:il] è fessurata: Σ A_c·k_t·f_ctm, t = dimensione minore; rispetto "
-            "a tutte le barre"),
     "nur massige Bauteile: Beton bis 250 mm vom Rand, k_t für 500 mm (SIA 262:2025, 4.4.2.3.7)":
         (
             "solo [Bauteil:pl] massicci: [Beton:il] fino a 250 mm [Rand:dal], k_t per 500 mm (SIA "
@@ -291,4 +281,14 @@ SAETZE: Dict[str, str] = {
             "l’acciaio da solo, per direzione rispetto a V_Rd [Profil:dei]; oltre la metà di V_Rd "
             "[Blech:i] che lo portano contano per M-N solo 1 − (V/V_Rd)²"),
     "nicht nachgewiesen": "non verificato",
+    "der ganze Querschnitt reisst: Σ A_c·k_t·f_ctm, t = kleinste Abmessung; gegen alle Stäbe":
+        (
+            "tutta [Querschnitt:il] è fessurata: Σ A_c·k_t·f_ctm, t = dimensione minima; rispetto "
+            "a tutte le barre"),
+    (
+        "der ganze Querschnitt reisst: Σ A_c·k_t·f_ctm, t = kleinste Abmessung; gegen alle Stäbe "
+        "mit f_yd, ohne Begrenzung auf 500 mm"):
+        (
+            "tutta [Querschnitt:il] è fessurata: Σ A_c·k_t·f_ctm, t = dimensione minima; rispetto "
+            "a tutte le barre con f_yd, senza limitazione a 500 mm"),
 }

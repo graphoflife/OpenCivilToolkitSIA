@@ -1,5 +1,5 @@
 ---
-erzeugt: 8ae0bae54562
+erzeugt: 5d72673e1c29
 art: modul
 tags: [modul]
 ---
@@ -596,6 +596,7 @@ Ueberdeckung, oder wenn die Linie dabei keine Laenge behielte.
 - [[opencivil.querschnitt.randzone]]
 - [[opencivil.querschnitt.torsion]]
 - [[opencivil.querschnitt.vorlagen]]
+- [[opencivil.querschnitt.wanddicke]]
 - [[opencivil.querschnitt.zeichnung]]
 - [[opencivil.stahlbau.querschnitt]]
 - [[opencivil.stahlbau.schub]]

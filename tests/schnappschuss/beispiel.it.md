@@ -6481,16 +6481,16 @@ Tutte le verifiche eseguite sono soddisfatte.
 | Grado di conformità, duttilità – trazione in basso | $\alpha_{eff,x/d,\text{Zug unten}}$ | $15.32$ |  | calcolato |
 | Forza di compressione massima sopportabile | $N_{Rd}^{-}$ | $-111689.7$ | kN | calcolato |
 | Forza di trazione massima sopportabile | $N_{Rd}^{+}$ | $13375$ | kN | calcolato |
-| Grado di conformità, Sforzo normale di fessurazione – sezione intera | $\alpha_{eff,NR}$ | $6.36$ |  | calcolato |
-| Grado di conformità, rottura fragile – trazione a sinistra | $\alpha_{eff,Riss,\text{Zug links}}$ | $5.36$ |  | calcolato |
-| Grado di conformità, rottura fragile – trazione in alto | $\alpha_{eff,Riss,\text{Zug oben}}$ | $4.68$ |  | calcolato |
-| Grado di conformità, rottura fragile – trazione a destra | $\alpha_{eff,Riss,\text{Zug rechts}}$ | $5.36$ |  | calcolato |
-| Grado di conformità, rottura fragile – trazione in basso | $\alpha_{eff,Riss,\text{Zug unten}}$ | $4.68$ |  | calcolato |
-| Grado di conformità, rottura fragile a trazione – sezione intera | $\alpha_{eff,SZ}$ | $5.53$ |  | calcolato |
-| Grado di conformità, Coazione a flessione – trazione a sinistra | $\alpha_{eff,ZB,\text{Zug links}}$ | $4.58$ |  | calcolato |
-| Grado di conformità, Coazione a flessione – trazione in alto | $\alpha_{eff,ZB,\text{Zug oben}}$ | $4.02$ |  | calcolato |
-| Grado di conformità, Coazione a flessione – trazione a destra | $\alpha_{eff,ZB,\text{Zug rechts}}$ | $4.58$ |  | calcolato |
-| Grado di conformità, Coazione a flessione – trazione in basso | $\alpha_{eff,ZB,\text{Zug unten}}$ | $4.02$ |  | calcolato |
+| Grado di conformità, Sforzo normale di fessurazione – sezione intera | $\alpha_{eff,NR}$ | $1.19$ |  | calcolato |
+| Grado di conformità, rottura fragile – trazione a sinistra | $\alpha_{eff,Riss,\text{Zug links}}$ | $2.01$ |  | calcolato |
+| Grado di conformità, rottura fragile – trazione in alto | $\alpha_{eff,Riss,\text{Zug oben}}$ | $1.97$ |  | calcolato |
+| Grado di conformità, rottura fragile – trazione a destra | $\alpha_{eff,Riss,\text{Zug rechts}}$ | $2.01$ |  | calcolato |
+| Grado di conformità, rottura fragile – trazione in basso | $\alpha_{eff,Riss,\text{Zug unten}}$ | $1.97$ |  | calcolato |
+| Grado di conformità, rottura fragile a trazione – sezione intera | $\alpha_{eff,SZ}$ | $1.04$ |  | calcolato |
+| Grado di conformità, Coazione a flessione – trazione a sinistra | $\alpha_{eff,ZB,\text{Zug links}}$ | $1.72$ |  | calcolato |
+| Grado di conformità, Coazione a flessione – trazione in alto | $\alpha_{eff,ZB,\text{Zug oben}}$ | $1.70$ |  | calcolato |
+| Grado di conformità, Coazione a flessione – trazione a destra | $\alpha_{eff,ZB,\text{Zug rechts}}$ | $1.72$ |  | calcolato |
+| Grado di conformità, Coazione a flessione – trazione in basso | $\alpha_{eff,ZB,\text{Zug unten}}$ | $1.70$ |  | calcolato |
 | Baricentro, y | $y_S$ | $6000$ | mm | calcolato |
 | Baricentro, z | $z_S$ | $5000$ | mm | calcolato |
 | Larghezza della fondazione | $B$ | $2$ | m | Valore predefinito |

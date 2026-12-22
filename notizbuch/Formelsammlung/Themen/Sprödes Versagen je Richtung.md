@@ -1,10 +1,10 @@
 ---
-erzeugt: ec064a3baeb7
+erzeugt: 65c6d64128c0
 art: thema
 tags: [thema]
 ---
 > [!abstract] Querschnittsanalyse
-> 11 Formeln, in der Folge, in der gerechnet wird.
+> 12 Formeln, in der Folge, in der gerechnet wird.
 
 ## Was die Rechnung dazu sagt
 
@@ -16,15 +16,16 @@ Die Spannglieder mit Vordehnung drücken den Beton schon ohne Last, je mit ihrer
 
 1. [[Spannung im ungerissenen Querschnitt]]
 2. [[Bedingung gegen sprödes Versagen]]
-3. [[Beiwert für die Dicke]]
-4. [[Wirksame Zugfestigkeit]]
-5. [[Widerstandsmoment zum gezogensten Betonpunkt]]
-6. [[Rissmoment des ungerissenen Querschnitts]]
-7. [[Erfüllungsgrad]]
-8. [[Normalkraft aus der Vorspannung]]
-9. [[Moment aus der Vorspannung]]
-10. [[Spannung aus der Vorspannung an der Ecke]]
-11. [[Rissmoment des ungerissenen, vorgespannten Querschnitts]]
+3. [[Rissaktive Dicke unter Biegung]]
+4. [[Beiwert für die Dicke]]
+5. [[Wirksame Zugfestigkeit]]
+6. [[Widerstandsmoment zum gezogensten Betonpunkt]]
+7. [[Rissmoment des ungerissenen Querschnitts]]
+8. [[Erfüllungsgrad]]
+9. [[Normalkraft aus der Vorspannung]]
+10. [[Moment aus der Vorspannung]]
+11. [[Spannung aus der Vorspannung an der Ecke]]
+12. [[Rissmoment des ungerissenen, vorgespannten Querschnitts]]
 
 <!-- Ab hier von Hand: bleibt beim Neuerzeugen erhalten -->
 

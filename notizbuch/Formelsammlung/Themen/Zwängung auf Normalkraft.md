@@ -1,5 +1,5 @@
 ---
-erzeugt: f6d3304012a2
+erzeugt: 5dee10e7bbae
 art: thema
 tags: [thema]
 ---
@@ -10,7 +10,7 @@ tags: [thema]
 
 Eine aufgezwungene oder behinderte Verkürzung zieht den Querschnitt, bis er reisst. Die Kraft, die der Beton dabei abgibt, muss die Bewehrung übernehmen – ohne über die zulässige Stahlspannung zu kommen; so bleiben die Risse fein. Nicht zu verwechseln mit dem Nachweis gegen sprödes Versagen: dort steht der Widerstand gegen die Rissbeanspruchung.
 
-Am gezeichneten Querschnitt reisst der ganze Beton, und alle Stäbe teilen sich seine Risskraft, jeder bis zu seiner zulässigen Spannung. Die rissaktive Dicke t ist die kleinere Abmessung des umschreibenden Rechtecks. Die Norm nimmt die kleinste Abmessung des gezogenen Teils: bei einem Rechteck dasselbe, bei anderen Formen ist es eine Annahme.
+Am gezeichneten Querschnitt reisst der ganze Beton, und alle Stäbe teilen sich seine Risskraft, jeder bis zu seiner zulässigen Spannung. Die rissaktive Dicke t ist die kleinste Abmessung des Betons: bei einem vollen Querschnitt die kleinere Seite des umschreibenden Rechtecks, bei einem mit Stegen und Platten die dünnste Wand.
 
 Eine verschmierte Linie mit ihrer Fläche von Hand hat keinen Durchmesser – sie bekommt einen fiktiven, als lägen ihre Stäbe 150 mm auseinander (Annahme). Eine aus ⌀ und Teilung behält ihren ⌀.
 

@@ -94,21 +94,11 @@ SAETZE: Dict[str, str] = {
         "M_Rd pour N = 0 par direction face [Rissmoment:au] de [Querschnitt:le] brute",
     "M_Rd nach Werkstoffwahl, M_Riss mit f_ct,eff = k_t·f_ctm":
         "M_Rd selon le choix [Werkstoff:des], M_Riss avec f_ct,eff = k_t·f_ctm",
-    (
-        "der ganze Querschnitt reisst: Σ A_c·k_t·f_ctm, t = kleinere Abmessung; gegen alle Stäbe "
-        "mit f_yd, ohne Begrenzung auf 500 mm"):
-        (
-            "toute [Querschnitt:le] est fissurée : Σ A_c·k_t·f_ctm, t = plus petite dimension ; "
-            "face à toutes les [Stab:pl] avec f_yd, sans limitation à 500 mm"),
     "je Fall zur gewählten Zugseite": "par cas, vers le côté tendu choisi",
     "vom gedrückten Rand bis zum entferntesten Stab in Zugrichtung":
         (
             "[Rand:du] comprimé jusqu’à la [Stab:sg] la plus éloignée dans la direction de la "
             "traction"),
-    "der ganze Querschnitt reisst: Σ A_c·k_t·f_ctm, t = kleinere Abmessung; gegen alle Stäbe":
-        (
-            "toute [Querschnitt:le] est fissurée : Σ A_c·k_t·f_ctm, t = plus petite dimension ; "
-            "face à toutes les [Stab:pl]"),
     "nur massige Bauteile: Beton bis 250 mm vom Rand, k_t für 500 mm (SIA 262:2025, 4.4.2.3.7)":
         (
             "seulement [Bauteil:les] massifs : [Beton:le] jusqu’à 250 mm [Rand:du], k_t pour 500 "
@@ -291,4 +281,14 @@ SAETZE: Dict[str, str] = {
             "l’acier seul, par direction face à V_Rd [Profil:des] ; au-delà de la moitié de V_Rd, "
             "[Blech:les] qui le reprennent ne portent plus que 1 − (V/V_Rd)² pour M-N"),
     "nicht nachgewiesen": "non vérifié",
+    "der ganze Querschnitt reisst: Σ A_c·k_t·f_ctm, t = kleinste Abmessung; gegen alle Stäbe":
+        (
+            "toute [Querschnitt:le] est fissurée : Σ A_c·k_t·f_ctm, t = plus petite dimension ; "
+            "face à toutes les [Stab:pl]"),
+    (
+        "der ganze Querschnitt reisst: Σ A_c·k_t·f_ctm, t = kleinste Abmessung; gegen alle Stäbe "
+        "mit f_yd, ohne Begrenzung auf 500 mm"):
+        (
+            "toute [Querschnitt:le] est fissurée : Σ A_c·k_t·f_ctm, t = plus petite dimension ; "
+            "face à toutes les [Stab:pl] avec f_yd, sans limitation à 500 mm"),
 }

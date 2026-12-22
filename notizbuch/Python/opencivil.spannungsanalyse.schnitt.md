@@ -1,5 +1,5 @@
 ---
-erzeugt: 9575f0ed52dd
+erzeugt: db39f75e9716
 art: modul
 tags: [modul]
 ---
@@ -318,12 +318,12 @@ Herleitung braucht.
 - `brutto: Bruttoquerschnitt`
 - `riss: Rissmoment` – Das Rissmoment unter reiner Biegung, ohne Normalkraft – und die Ecke, die zuerst reisst.
 - `breite: float` – Die Ausdehnung des Betons quer zur Zugrichtung, m.
-- `t_zug: float` – Die rissaktive Dicke unter Zug, m: die kleinere Abmessung `min(h; b)` (Benutzer, 2026-10-17). Bis dahin die ganze Tiefe in Zugrichtung, auch wo der Querschnitt quer dazu schmaler ist.
+- `t_zug: float` – Die rissaktive Dicke unter Zug, m: die kleinere Abmessung `min(h; b)` (Benutzer, 2026-10-17), mit Stegen und Platten die duennste Wand. Bis dahin die ganze Tiefe in Zugrichtung, auch wo der Querschnitt quer dazu schmaler ist.
 - `E_cm: float` – Der Modul des Betons der Ecke, die zuerst reisst – Massstab des aequivalenten Moduls.
 - `staehle: Tuple[Baustoff, ...] = ()`
 - `ids: Mapping[str, str] = field(default_factory=dict)` – Kurzname -> Wert-ID der Eingaben, fuer die Herleitung: der Beton der Ecke, die zuerst reisst, und A, I – dazu die Zugfestigkeit jedes Betons unter ihrer eigenen ID, denn welche Ecke unter Zug zuerst reisst, haengt am Moment.
 - `ZUR_ANDEREN_ACHSE = T('Das Moment um die andere Achse, das ein unsymmetrischer Querschnit…`
-- `DICKE_UNTER_ZUG = T('die kleinere Abmessung des Betons')`
+- `DICKE_UNTER_ZUG = T('die kleinste Abmessung des Betons')`
 
 #### Schnittpaar.ebenen
 
@@ -355,7 +355,7 @@ def herleitung_bruttoquerschnitt(self, p: Protokoll, w: Zwischenwerte, ein: Call
 def herleitung_dicke_unter_zug(self, p: Protokoll, w: Zwischenwerte, h: 'Wert') -> 'Wert'
 ```
 
-Die kleinere Abmessung des Betons, `min(h; b)`.
+Die kleinste Abmessung des Betons, `min(h; b)` und die duennste Wand.
 
 ### schnittpaar
 

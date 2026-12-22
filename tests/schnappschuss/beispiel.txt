@@ -4393,16 +4393,16 @@ Werte
     Erfüllungsgrad Duktilität – Zug unten                                                     \alpha_{eff,x/d,\text{Zug unten}}                           15.32            berechnet
     Grösste aufnehmbare Druckkraft                                                            N_{Rd}^{-}                                              -111689.7  kN        berechnet
     Grösste aufnehmbare Zugkraft                                                              N_{Rd}^{+}                                                  13375  kN        berechnet
-    Erfüllungsgrad Rissnormalkraft – ganzer Querschnitt                                       \alpha_{eff,NR}                                              6.36            berechnet
-    Erfüllungsgrad sprödes Versagen – Zug links                                               \alpha_{eff,Riss,\text{Zug links}}                           5.36            berechnet
-    Erfüllungsgrad sprödes Versagen – Zug oben                                                \alpha_{eff,Riss,\text{Zug oben}}                            4.68            berechnet
-    Erfüllungsgrad sprödes Versagen – Zug rechts                                              \alpha_{eff,Riss,\text{Zug rechts}}                          5.36            berechnet
-    Erfüllungsgrad sprödes Versagen – Zug unten                                               \alpha_{eff,Riss,\text{Zug unten}}                           4.68            berechnet
-    Erfüllungsgrad sprödes Versagen unter Zug – ganzer Querschnitt                            \alpha_{eff,SZ}                                              5.53            berechnet
-    Erfüllungsgrad Zwängung auf Biegung – Zug links                                           \alpha_{eff,ZB,\text{Zug links}}                             4.58            berechnet
-    Erfüllungsgrad Zwängung auf Biegung – Zug oben                                            \alpha_{eff,ZB,\text{Zug oben}}                              4.02            berechnet
-    Erfüllungsgrad Zwängung auf Biegung – Zug rechts                                          \alpha_{eff,ZB,\text{Zug rechts}}                            4.58            berechnet
-    Erfüllungsgrad Zwängung auf Biegung – Zug unten                                           \alpha_{eff,ZB,\text{Zug unten}}                             4.02            berechnet
+    Erfüllungsgrad Rissnormalkraft – ganzer Querschnitt                                       \alpha_{eff,NR}                                              1.19            berechnet
+    Erfüllungsgrad sprödes Versagen – Zug links                                               \alpha_{eff,Riss,\text{Zug links}}                           2.01            berechnet
+    Erfüllungsgrad sprödes Versagen – Zug oben                                                \alpha_{eff,Riss,\text{Zug oben}}                            1.97            berechnet
+    Erfüllungsgrad sprödes Versagen – Zug rechts                                              \alpha_{eff,Riss,\text{Zug rechts}}                          2.01            berechnet
+    Erfüllungsgrad sprödes Versagen – Zug unten                                               \alpha_{eff,Riss,\text{Zug unten}}                           1.97            berechnet
+    Erfüllungsgrad sprödes Versagen unter Zug – ganzer Querschnitt                            \alpha_{eff,SZ}                                              1.04            berechnet
+    Erfüllungsgrad Zwängung auf Biegung – Zug links                                           \alpha_{eff,ZB,\text{Zug links}}                             1.72            berechnet
+    Erfüllungsgrad Zwängung auf Biegung – Zug oben                                            \alpha_{eff,ZB,\text{Zug oben}}                              1.70            berechnet
+    Erfüllungsgrad Zwängung auf Biegung – Zug rechts                                          \alpha_{eff,ZB,\text{Zug rechts}}                            1.72            berechnet
+    Erfüllungsgrad Zwängung auf Biegung – Zug unten                                           \alpha_{eff,ZB,\text{Zug unten}}                             1.70            berechnet
     Schwerpunkt, y                                                                            y_S                                                          6000  mm        berechnet
     Schwerpunkt, z                                                                            z_S                                                          5000  mm        berechnet
     Breite des Fundaments                                                                     B                                                               2  m         Vorgabe

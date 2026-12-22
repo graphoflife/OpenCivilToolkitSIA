@@ -1,5 +1,5 @@
 ---
-erzeugt: 2a64b7791106
+erzeugt: cb7af03b5895
 art: formel
 tags: [formel]
 normstelle: ["SIA 262:2025, 4.3.1.2", "SIA 262:2025, 4.4.2.3.4, Tabelle 17"]
@@ -23,7 +23,7 @@ $$
 Mit den Zahlen aus dem Prüfprojekt «Jeder Nachweis»:
 
 $$
-N_{Riss} = A_c \cdot f_{ct,eff} = 330000\,\mathrm{mm}^{2} \cdot 2.23\,\mathrm{N}/\mathrm{mm}^{2} = 736.2\,\mathrm{kN}
+N_{Riss} = A_c \cdot f_{ct,eff} = 330000\,\mathrm{mm}^{2} \cdot 2.7\,\mathrm{N}/\mathrm{mm}^{2} = 890.2\,\mathrm{kN}
 $$
 
 ## Im Code

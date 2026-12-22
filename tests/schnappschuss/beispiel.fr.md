@@ -6481,16 +6481,16 @@ Toutes les vérifications effectuées sont satisfaites.
 | Degré de conformité, ductilité – traction en bas | $\alpha_{eff,x/d,\text{Zug unten}}$ | $15.32$ |  | calculé |
 | Force de compression maximale pouvant être reprise | $N_{Rd}^{-}$ | $-111689.7$ | kN | calculé |
 | Force de traction maximale pouvant être reprise | $N_{Rd}^{+}$ | $13375$ | kN | calculé |
-| Degré de conformité, Effort normal de fissuration – section entière | $\alpha_{eff,NR}$ | $6.36$ |  | calculé |
-| Degré de conformité, rupture fragile – traction à gauche | $\alpha_{eff,Riss,\text{Zug links}}$ | $5.36$ |  | calculé |
-| Degré de conformité, rupture fragile – traction en haut | $\alpha_{eff,Riss,\text{Zug oben}}$ | $4.68$ |  | calculé |
-| Degré de conformité, rupture fragile – traction à droite | $\alpha_{eff,Riss,\text{Zug rechts}}$ | $5.36$ |  | calculé |
-| Degré de conformité, rupture fragile – traction en bas | $\alpha_{eff,Riss,\text{Zug unten}}$ | $4.68$ |  | calculé |
-| Degré de conformité, rupture fragile en traction – section entière | $\alpha_{eff,SZ}$ | $5.53$ |  | calculé |
-| Degré de conformité, Déformation imposée en flexion – traction à gauche | $\alpha_{eff,ZB,\text{Zug links}}$ | $4.58$ |  | calculé |
-| Degré de conformité, Déformation imposée en flexion – traction en haut | $\alpha_{eff,ZB,\text{Zug oben}}$ | $4.02$ |  | calculé |
-| Degré de conformité, Déformation imposée en flexion – traction à droite | $\alpha_{eff,ZB,\text{Zug rechts}}$ | $4.58$ |  | calculé |
-| Degré de conformité, Déformation imposée en flexion – traction en bas | $\alpha_{eff,ZB,\text{Zug unten}}$ | $4.02$ |  | calculé |
+| Degré de conformité, Effort normal de fissuration – section entière | $\alpha_{eff,NR}$ | $1.19$ |  | calculé |
+| Degré de conformité, rupture fragile – traction à gauche | $\alpha_{eff,Riss,\text{Zug links}}$ | $2.01$ |  | calculé |
+| Degré de conformité, rupture fragile – traction en haut | $\alpha_{eff,Riss,\text{Zug oben}}$ | $1.97$ |  | calculé |
+| Degré de conformité, rupture fragile – traction à droite | $\alpha_{eff,Riss,\text{Zug rechts}}$ | $2.01$ |  | calculé |
+| Degré de conformité, rupture fragile – traction en bas | $\alpha_{eff,Riss,\text{Zug unten}}$ | $1.97$ |  | calculé |
+| Degré de conformité, rupture fragile en traction – section entière | $\alpha_{eff,SZ}$ | $1.04$ |  | calculé |
+| Degré de conformité, Déformation imposée en flexion – traction à gauche | $\alpha_{eff,ZB,\text{Zug links}}$ | $1.72$ |  | calculé |
+| Degré de conformité, Déformation imposée en flexion – traction en haut | $\alpha_{eff,ZB,\text{Zug oben}}$ | $1.70$ |  | calculé |
+| Degré de conformité, Déformation imposée en flexion – traction à droite | $\alpha_{eff,ZB,\text{Zug rechts}}$ | $1.72$ |  | calculé |
+| Degré de conformité, Déformation imposée en flexion – traction en bas | $\alpha_{eff,ZB,\text{Zug unten}}$ | $1.70$ |  | calculé |
 | Centre de gravité, y | $y_S$ | $6000$ | mm | calculé |
 | Centre de gravité, z | $z_S$ | $5000$ | mm | calculé |
 | Largeur de la fondation | $B$ | $2$ | m | Valeur par défaut |

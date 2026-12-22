@@ -1654,14 +1654,6 @@ SAETZE: Dict[str, str] = {
             "The largest force in the [Spannglied:sg]: with [Verbund:sg] up to the "
             "[Fliessgrenze:sg], without [Verbund:sg] the force after stressing"),
     (
-        "Die rissaktive Dicke t ist die kleinere Abmessung des umschreibenden Rechtecks. Die Norm "
-        "nimmt die kleinste Abmessung des gezogenen Teils: bei einem Rechteck dasselbe, bei "
-        "anderen Formen ist es eine Annahme."):
-        (
-            "The thickness t active in cracking is the smaller dimension of the circumscribing "
-            "rectangle. The [Norm:sg] takes the smallest dimension of the part in tension: the "
-            "same for a rectangle, for other shapes it is [Annahme:a]."),
-    (
         "Dieselbe Wahl wie die Tragsicherheit: der Momentenwiderstand bei der Druckkraft kommt aus"
         " deren Resistenzlinie."):
         (
@@ -3399,4 +3391,20 @@ SAETZE: Dict[str, str] = {
     "meist XC2: nass, selten trocken ({stelle})": "usually XC2: wet, rarely dry ({stelle})",
     "{klassen}: {c} mm": "{klassen}: {c} mm",
     "{tabelle} ({stelle})": "{tabelle} ({stelle})",
+    (
+        "Die rissaktive Dicke t ist die kleinste Abmessung des Betons: bei einem vollen "
+        "Querschnitt die kleinere Seite des umschreibenden Rechtecks, bei einem mit Stegen und "
+        "Platten die dünnste Wand."):
+        (
+            "The thickness t active in cracking is the smallest dimension of the [Beton:sg]: for a"
+            " solid [Querschnitt:sg] the smaller side of the circumscribing rectangle, for one "
+            "with [Steg:pl] and [Platte:pl] the thinnest [Wand:sg]."),
+    "Rissaktive Dicke unter Biegung: höchstens die dünnste Wand im gezogenen Teil":
+        (
+            "[Riss:Sg]-active thickness in [Biegung:sg]: at most the thinnest [Wand:sg] in the "
+            "part in tension"),
+    "Rissaktive Dicke: die dünnste Wand": "[Riss:Sg]-active thickness: the thinnest [Wand:sg]",
+    "Rissaktive Dicke: die dünnste Wand, höchstens 500 mm":
+        "[Riss:Sg]-active thickness: the thinnest [Wand:sg], at most 500 mm",
+    "Dicke der dünnsten Wand": "Thickness of the thinnest [Wand:sg]",
 }

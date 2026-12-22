@@ -141,7 +141,7 @@ const HILFE = {
     zeilen: [
       [t('Biegung'), t('M_Rd bei N = 0 je Richtung gegen das Rissmoment des Bruttoquerschnitts')],
       [t('Werte'), t('M_Rd nach Werkstoffwahl, M_Riss mit f_ct,eff = k_t·f_ctm')],
-      [t('Zug'), t('der ganze Querschnitt reisst: Σ A_c·k_t·f_ctm, t = kleinere Abmessung; '
+      [t('Zug'), t('der ganze Querschnitt reisst: Σ A_c·k_t·f_ctm, t = kleinste Abmessung; '
         + 'gegen alle Stäbe mit f_yd, ohne Begrenzung auf 500 mm')],
     ],
     formel: 'M_Rd(N = 0) ≥ M_Riss = f_ct,eff · W    Σ A_s·f_yd ≥ N_Riss',
@@ -154,7 +154,7 @@ const HILFE = {
   },
   zwang: {
     zeilen: [
-      [t('Normalkraft'), t('der ganze Querschnitt reisst: Σ A_c·k_t·f_ctm, t = kleinere Abmessung; gegen alle Stäbe')],
+      [t('Normalkraft'), t('der ganze Querschnitt reisst: Σ A_c·k_t·f_ctm, t = kleinste Abmessung; gegen alle Stäbe')],
       ['500 mm', t('nur massige Bauteile: Beton bis 250 mm vom Rand, k_t für 500 mm (SIA 262:2025, 4.4.2.3.7)')],
       [t('Biegung'), t('je Richtung M_Riss wie beim spröden Versagen, gegen das Moment, bei dem der erste gezogene Stab σ_s,adm erreicht – gerissen, präzise, eigenes φ')],
       ['σ_s,adm', t('je Stab nach Tab. 17 mit seinem ⌀; verschmiert: fiktiver ⌀ bei 150 mm Teilung')],

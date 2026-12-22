@@ -15,14 +15,14 @@ Versagen (:mod:`opencivil.nachweis.rissgroessen`)::
     N_Riss(M) = (f_ct,eff,t - σ_M) · A      σ_M aus M, an der Ecke, die zuerst reisst
 
 Unter reiner Biegung mit dem Deviationsmoment ``I_yz``, «einachsig» mit
-``W = I/v``. ``f_ct,eff`` mit ``k_t`` fuer ein Drittel der Tiefe, unter Zug
-fuer die rissaktive Dicke; der Beton der Ecke gibt ``f_ctm``. Die Platte ist
+``W = I/v``. ``f_ct,eff`` mit ``k_t`` fuer ein Drittel der Tiefe, hoechstens
+die duennste Wand im gezogenen Teil, unter Zug fuer die rissaktive Dicke; der Beton der Ecke gibt ``f_ctm``. Die Platte ist
 ein Rechteck ``b × h`` und immer einachsig: ``A = b·h``, ``W = b·h²/6``.
 
 Was nur das Paar weiss, schreibt es selbst: woher ``A`` und ``I`` kommen --
 aus der Querschnittsanalyse oder aus ``b`` und ``h`` -- und welche Dicke
 unter Zug reisst: beim gezeichneten Querschnitt die kleinere Abmessung
-``min(h; b)``, bei der Platte ihre Dicke ``h``, denn ihr Streifen ``b`` ist
+``min(h; b)`` oder die duennste Wand, bei der Platte ihre Dicke ``h``, denn ihr Streifen ``b`` ist
 keine Abmessung der Platte
 (:func:`~opencivil.nachweis.rissgroessen.rissaktive_dicke`). Bis 2026-11-21
 rechnete die Platte ihren Riss selbst, in ``b`` und ``h``:
@@ -56,9 +56,10 @@ from opencivil.material.basis import mit_index
 from opencivil.material.betonstahl import FLIESSDEHNUNG
 from opencivil.nachweis.querschnittsloeser import Faserloeser
 from opencivil.nachweis.rissgroessen import (
-    MOMENTENTEILER, REFERENZ_VORSPANNUNG, Bruttoquerschnitt, Rissmoment, Rissnormalkraft,
-    beiwert_dicke, protokoll_ecke, protokoll_spannung_ungerissen, protokoll_traegheit,
-    protokoll_vorspannung, protokoll_widerstandsmoment, protokoll_zugfestigkeit, rissnormalkraft,
+    REFERENZ_VORSPANNUNG, Bruttoquerschnitt, Rissmoment, Rissnormalkraft, beiwert_dicke,
+    protokoll_dicke_unter_biegung, protokoll_ecke, protokoll_spannung_ungerissen,
+    protokoll_traegheit, protokoll_vorspannung, protokoll_widerstandsmoment,
+    protokoll_zugfestigkeit, rissnormalkraft,
 )
 from opencivil.querschnitt.gesetzwahl import (
     REFERENZ_KRIECHEN, Rechenart, Rechenwahl, Werkstoffsatz, arten_text, betongesetz,
@@ -355,9 +356,10 @@ class Bruttoriss:
         if not self.einachsig:
             protokoll_ecke(p, ecke)
             W = protokoll_widerstandsmoment(p, w, self.brutto, ecke, self.W, *self.seite.moment)
+        t, teiler = protokoll_dicke_unter_biegung(p, w, h, self.riss.wand)
         f_ct_eff = protokoll_zugfestigkeit(
-            p, w, k_t=self.riss.k_t, f_ct_eff=self.riss.f_ct_eff, h=h,
-            f_ctm=ein(ecke.stoff.id_von("f_ctm")), teiler=MOMENTENTEILER,
+            p, w, k_t=self.riss.k_t, f_ct_eff=self.riss.f_ct_eff, h=t,
+            f_ctm=ein(ecke.stoff.id_von("f_ctm")), teiler=teiler,
             titel=T("Beiwert für die Tiefe in Biegerichtung"))
         vorspannung = _Abzug(protokoll_vorspannung(p, w, self.brutto, ecke, ein))
         p.formel(w.moment("M_Riss_N", "M_{Riss}(N)", linie.riss),
@@ -372,7 +374,7 @@ class Bruttoriss:
         """Die Rissnormalkraft beim Moment der Linie."""
         p.erklaerung(
             T("Dieselbe Rissbedingung, nach der Normalkraft aufgelöst. Unter Zug gilt k_t für die"
-              " rissaktive Dicke t, {dicke} – nicht für h/3 wie beim Rissmoment. "
+              " rissaktive Dicke t, {dicke} – nicht für die unter Biegung wie beim Rissmoment. "
               "Ein negatives Moment zieht den anderen Rand: dann gilt dessen Abstand.",
               dicke=self.DICKE_UNTER_ZUG))
         t = self.herleitung_dicke_unter_zug(p, w, h)

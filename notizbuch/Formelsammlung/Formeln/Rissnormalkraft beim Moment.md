@@ -1,5 +1,5 @@
 ---
-erzeugt: a5ceaa844134
+erzeugt: 6637826b394f
 art: formel
 tags: [formel]
 ---
@@ -46,8 +46,8 @@ Mit den Zahlen aus dem Prüfprojekt «Jeder Nachweis»:
 $$
 \begin{aligned}
   N_{Riss}(M) &= \left(f_{ct,eff} - \sigma_M\right) \cdot A \\
-  &= \left(2.23\,\mathrm{N}/\mathrm{mm}^{2} - 1.13\,\mathrm{N}/\mathrm{mm}^{2}\right) \cdot 330000\,\mathrm{mm}^{2} \\
-  &= 363.3\,\mathrm{kN}
+  &= \left(2.7\,\mathrm{N}/\mathrm{mm}^{2} - 1.13\,\mathrm{N}/\mathrm{mm}^{2}\right) \cdot 330000\,\mathrm{mm}^{2} \\
+  &= 517.4\,\mathrm{kN}
 \end{aligned}
 $$
 
@@ -71,6 +71,6 @@ beim Rissmoment – nach Vorgabe, nicht nachgeschlagen. Bei der Platte zählt
 das Vorzeichen des Moments nicht: sie ist oben wie unten dieselbe.
 
 Beim gezeichneten Querschnitt gilt die kleinere Abmessung $\min(h; b)$ als
-rissaktive Dicke, und es reisst die Ecke zuerst, an der das am wenigsten Zug
+rissaktive Dicke, mit Stegen und Platten die dünnste Wand, und es reisst die Ecke zuerst, an der das am wenigsten Zug
 braucht: mit der [[Spannung aus dem Moment an der Ecke, die zuerst reisst]],
 «einachsig» mit dem Abstand des Rands, den das Moment zieht.

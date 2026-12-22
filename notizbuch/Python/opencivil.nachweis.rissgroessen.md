@@ -1,5 +1,5 @@
 ---
-erzeugt: acc3e6a80fd5
+erzeugt: 0dfb88683d87
 art: modul
 tags: [modul]
 ---
@@ -14,7 +14,8 @@ gezeichneten Querschnitts wie fuer ihre Spannung-Dehnung-Analysen:
 
 * **die rissaktive Dicke** ([[opencivil.nachweis.rissgroessen#rissaktive_dicke|rissaktive_dicke]]): unter Biegung ein
   Drittel der Hoehe in Biegerichtung, unter Zug die kleinere Abmessung
-  `min(h; b)`, wahlweise hoechstens 500 mm;
+  `min(h; b)`, wahlweise hoechstens 500 mm – und nie mehr als die
+  duennste Wand im gezogenen Teil (unten, «Stege und Platten»);
 * **der Beiwert** `k_t = 1/(1 + 0.5·t)` und mit ihm `f_ct,eff = k_t·f_ctm`
   ([[opencivil.nachweis.rissgroessen#beiwert_dicke|beiwert_dicke]], [[opencivil.nachweis.rissgroessen#protokoll_zugfestigkeit|protokoll_zugfestigkeit]]);
 * **das Rissmoment unter reiner Biegung**: das Moment, bei dem `f_ct,eff`
@@ -62,10 +63,17 @@ ebenfalls mit ihr gerechnet ist, und die Spannung-Dehnung-Analysen
 (4.4.3.2.4). Schlaff angesetzte Glieder zaehlen nicht: ihre Vorspannung
 steht in den Lastfaellen.
 
-Die Uebertragung der Regeln der Platte auf den gezeichneten Querschnitt
-geschieht nach Vorgabe: SIA 262:2025, 4.4.1.3 nimmt die kleinste Abmessung
-des Zuggurts und legt `h/3` nur fuer Platten und Rechtecke unter Biegung
-fest. Fuer andere Formen ist das offen (`notizbuch/Notizen/TODO.md`).
+
+## STEGE UND PLATTEN
+
+SIA 262:2025, 4.4.1.3 nimmt die kleinste Abmessung des Zuggurts und legt
+`h/3` fuer Platten und Rechtecke unter Biegung fest. Hat der gezeichnete
+Querschnitt Waende – Plattenbalken, Hohlkasten, Winkel –, zaehlt darum die
+duennste im gezogenen Teil ([[opencivil.querschnitt.wanddicke]]), sofern
+sie duenner ist als `h/3`. Bis 2026-12-22 zaehlte das umschreibende
+Rechteck: beim Steg 200 mm eines 1000 mm hohen Plattenbalkens t = 333 statt
+200 mm, und das Rissmoment war 6 % zu klein. Fuer volle Formen, die kein
+Rechteck sind, etwa den Kreis, gilt `h/3` nach Vorgabe.
 
 ## Inhalt
 
@@ -84,13 +92,14 @@ Dicke gilt, sagt [[opencivil.nachweis.rissgroessen#rissaktive_dicke|rissaktive_d
 ### rissaktive_dicke
 
 ```python
-def rissaktive_dicke(*, h: float, b: float=math.inf, zug: bool, begrenzt: bool=False) -> float
+def rissaktive_dicke(*, h: float, b: float=math.inf, wand: float=math.inf, zug: bool, begrenzt: bool=False) -> float
 ```
 
 Wie dick der Beton reisst, in m. Unter Biegung ein Drittel der Hoehe `h`
 in Biegerichtung; unter Zug die kleinere Abmessung `min(h; b)`, mit
 `begrenzt` hoechstens [[opencivil.nachweis.rissgroessen#Konstanten|DICKENGRENZE]]. Ohne `b` – bei der
-Platte, siehe Dateikopf – die Dicke `h`.
+Platte, siehe Dateikopf – die Dicke `h`. Nie mehr als `wand`, die
+duennste Wand im gezogenen Teil ([[opencivil.nachweis.rissgroessen#Bruttoquerschnitt.wanddicke|Bruttoquerschnitt.wanddicke]]).
 
 ### protokoll_zugfestigkeit
 
@@ -284,6 +293,16 @@ ein Spannglied mit Vordehnung den Beton drueckt.
 - `ecken: Tuple[Ecke, ...]`
 - `biegung: Biegung = SCHIEF` – Ob die Nulllinie kippt oder waagrecht bleibt – wie die Analyse rechnet.
 - `vorspannung: Optional[Vorspannung] = None`
+- `waende: Optional[Waende] = None` – Seine Stege und Platten – `None`, wenn er voll ist.
+
+#### Bruttoquerschnitt.wanddicke
+
+```python
+def wanddicke(self, moment: Optional[Tuple[float, float]]=None) -> float
+```
+
+Die duennste Wand im Teil, den `moment` = `(M_y, M_z)` zieht, in m
+– ohne es, unter Zug, die duennste ueberhaupt; unendlich ohne Waende.
 
 #### Bruttoquerschnitt.traegheit
 
@@ -348,6 +367,14 @@ zu einer Wert-ID die Zahl in SI – aus den Eingaben eines Nachweises mit
 [[opencivil.nachweis.rissgroessen#rissbezuege|rissbezuege]] ([[opencivil.core.berechnung#Eingaben.si_nach_id|si_nach_id]])
 oder aus einer Loesung.
 
+### waende_von
+
+```python
+def waende_von(analyse: Querschnittsanalyse) -> Optional[Waende]
+```
+
+Die Stege und Platten eines gezeichneten Querschnitts – `None`, wenn er voll ist.
+
 ### _vorspannung
 
 ```python
@@ -378,6 +405,7 @@ Das Rissmoment in einer Richtung – und woraus es entsteht.
 - `ecke: Ecke` – Die Ecke, die zuerst ihre Zugfestigkeit erreicht.
 - `W: float` – Das Widerstandsmoment zu ihr, m³.
 - `hoehe: float` – Die Ausdehnung des Betons in Biegerichtung, m – fuer `k_t`.
+- `wand: float` – Die duennste Wand im gezogenen Teil, m – unendlich, wenn der Querschnitt voll ist.
 - `k_t: float`
 - `f_ct_eff: float`
 - `M_Riss: float` – in Nm.
@@ -440,6 +468,24 @@ def protokoll_traegheit(p: Protokoll, werte: Zwischenwerte, q: Bruttoquerschnitt
 
 [[opencivil.nachweis.rissgroessen#Bruttoquerschnitt.traegheit|Bruttoquerschnitt.traegheit]] in die Herleitung, unter `name` und
 `symbol`: einachsig `I` selbst, gekippt `I - I_yz²/I_quer`.
+
+### protokoll_dicke_unter_biegung
+
+```python
+def protokoll_dicke_unter_biegung(p: Protokoll, werte: Zwischenwerte, h: Wert, wand: float) -> Tuple[Wert, float]
+```
+
+Die rissaktive Dicke unter Biegung fuer [[opencivil.nachweis.rissgroessen#protokoll_zugfestigkeit|protokoll_zugfestigkeit]],
+`h` und `teiler`: am vollen Querschnitt `h` und ein Drittel davon,
+mit Waenden eine eigene Zeile fuer `t`.
+
+### wert_wanddicke
+
+```python
+def wert_wanddicke(werte: Zwischenwerte, wand: float) -> Wert
+```
+
+Die duennste Wand als Wert der Herleitung – aus der Zeichnung gemessen.
 
 ### protokoll_ecke
 
@@ -542,6 +588,7 @@ mitwirken; `referenz` steht an der Risskraft.
 - [[opencivil.querschnitt.geometrie]]
 - [[opencivil.querschnitt.platte]]
 - [[opencivil.querschnitt.randzone]]
+- [[opencivil.querschnitt.wanddicke]]
 
 ## Gebraucht von
 
@@ -563,6 +610,7 @@ mitwirken; `referenz` steht an der Risskraft.
 - [[Moment aus der Vorspannung]] · `protokoll_vorspannung`
 - [[Normalkraft aus der Vorspannung]] · `protokoll_vorspannung`
 - [[Rissaktive Dicke des gezeichneten Querschnitts]] · `protokoll_risskraft_querschnitt`
+- [[Rissaktive Dicke unter Biegung]] · `protokoll_dicke_unter_biegung`
 - [[Rissaktive Plattendicke]] · `protokoll_risskraft_platte`
 - [[Risskraft der gezogenen Querschnittshälfte]] · `protokoll_risskraft_platte`
 - [[Risskraft des ganzen Querschnitts]] · `protokoll_risskraft_querschnitt`

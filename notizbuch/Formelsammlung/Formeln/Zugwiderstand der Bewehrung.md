@@ -1,5 +1,5 @@
 ---
-erzeugt: a1ef967ee84e
+erzeugt: eed9ec4de3b2
 art: formel
 tags: [formel]
 normstelle: "SIA 262:2025, 4.3.1.2"
@@ -23,7 +23,7 @@ $$
 Mit den Zahlen aus dem Prüfprojekt «Jeder Nachweis»:
 
 $$
-N_{Rd} = A_s \cdot f_{yd} = 2491\,\mathrm{mm}^{2} \cdot 435\,\mathrm{N}/\mathrm{mm}^{2} = 1082.9\,\mathrm{kN} \quad \ge \quad N_{Riss} = 736.2\,\mathrm{kN}
+N_{Rd} = A_s \cdot f_{yd} = 2491\,\mathrm{mm}^{2} \cdot 435\,\mathrm{N}/\mathrm{mm}^{2} = 1082.9\,\mathrm{kN} \quad \ge \quad N_{Riss} = 890.2\,\mathrm{kN}
 $$
 
 ## Im Code

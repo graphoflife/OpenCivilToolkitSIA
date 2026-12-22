@@ -7,7 +7,8 @@ gezeichneten Querschnitts wie fuer ihre Spannung-Dehnung-Analysen:
 
 * **die rissaktive Dicke** (:func:`rissaktive_dicke`): unter Biegung ein
   Drittel der Hoehe in Biegerichtung, unter Zug die kleinere Abmessung
-  ``min(h; b)``, wahlweise hoechstens 500 mm;
+  ``min(h; b)``, wahlweise hoechstens 500 mm -- und nie mehr als die
+  duennste Wand im gezogenen Teil (unten, «Stege und Platten»);
 * **der Beiwert** ``k_t = 1/(1 + 0.5·t)`` und mit ihm ``f_ct,eff = k_t·f_ctm``
   (:func:`beiwert_dicke`, :func:`protokoll_zugfestigkeit`);
 * **das Rissmoment unter reiner Biegung**: das Moment, bei dem ``f_ct,eff``
@@ -51,16 +52,21 @@ ebenfalls mit ihr gerechnet ist, und die Spannung-Dehnung-Analysen
 (4.4.3.2.4). Schlaff angesetzte Glieder zaehlen nicht: ihre Vorspannung
 steht in den Lastfaellen.
 
-Die Uebertragung der Regeln der Platte auf den gezeichneten Querschnitt
-geschieht nach Vorgabe: SIA 262:2025, 4.4.1.3 nimmt die kleinste Abmessung
-des Zuggurts und legt ``h/3`` nur fuer Platten und Rechtecke unter Biegung
-fest. Fuer andere Formen ist das offen (``notizbuch/Notizen/TODO.md``).
+STEGE UND PLATTEN:
+SIA 262:2025, 4.4.1.3 nimmt die kleinste Abmessung des Zuggurts und legt
+``h/3`` fuer Platten und Rechtecke unter Biegung fest. Hat der gezeichnete
+Querschnitt Waende -- Plattenbalken, Hohlkasten, Winkel --, zaehlt darum die
+duennste im gezogenen Teil (:mod:`opencivil.querschnitt.wanddicke`), sofern
+sie duenner ist als ``h/3``. Bis 2026-12-22 zaehlte das umschreibende
+Rechteck: beim Steg 200 mm eines 1000 mm hohen Plattenbalkens t = 333 statt
+200 mm, und das Rissmoment war 6 % zu klein. Fuer volle Formen, die kein
+Rechteck sind, etwa den Kreis, gilt ``h/3`` nach Vorgabe.
 """
 
 from __future__ import annotations
 
 import math
-from dataclasses import dataclass
+from dataclasses import dataclass, replace
 from typing import Any, Callable, Dict, List, Optional, Tuple
 
 from opencivil.core.berechnung import Eingabebezug, Eingaben
@@ -74,6 +80,7 @@ from opencivil.querschnitt.analyse import Querschnittsanalyse
 from opencivil.querschnitt.biegung import EINACHSIG, SCHIEF, Biegung
 from opencivil.querschnitt.platte import Richtung
 from opencivil.querschnitt.randzone import flaechen_am_rand
+from opencivil.querschnitt.wanddicke import Waende, waende
 
 #: Teiler der Hoehe in Biegerichtung im Beiwert: unter Biegung zaehlt bei
 #: Platten und Rechtecken ein Drittel der Hoehe, unter Zug die kleinste
@@ -110,17 +117,18 @@ def beiwert_dicke(t: float) -> float:
     return 1.0 / (1.0 + 0.5 * t)
 
 
-def rissaktive_dicke(*, h: float, b: float = math.inf, zug: bool,
+def rissaktive_dicke(*, h: float, b: float = math.inf, wand: float = math.inf, zug: bool,
                      begrenzt: bool = False) -> float:
     """
     Wie dick der Beton reisst, in m. Unter Biegung ein Drittel der Hoehe ``h``
     in Biegerichtung; unter Zug die kleinere Abmessung ``min(h; b)``, mit
     ``begrenzt`` hoechstens :data:`DICKENGRENZE`. Ohne ``b`` -- bei der
-    Platte, siehe Dateikopf -- die Dicke ``h``.
+    Platte, siehe Dateikopf -- die Dicke ``h``. Nie mehr als ``wand``, die
+    duennste Wand im gezogenen Teil (:meth:`Bruttoquerschnitt.wanddicke`).
     """
     if not zug:
-        return h / MOMENTENTEILER
-    t = min(h, b)
+        return min(h / MOMENTENTEILER, wand)
+    t = min(h, b, wand)
     return min(DICKENGRENZE, t) if begrenzt else t
 
 
@@ -337,6 +345,23 @@ class Bruttoquerschnitt:
 
     vorspannung: Optional[Vorspannung] = None
 
+    waende: Optional[Waende] = None
+    """Seine Stege und Platten -- ``None``, wenn er voll ist."""
+
+    def wanddicke(self, moment: Optional[Tuple[float, float]] = None) -> float:
+        """
+        Die duennste Wand im Teil, den ``moment`` = ``(M_y, M_z)`` zieht, in m
+        -- ohne es, unter Zug, die duennste ueberhaupt; unendlich ohne Waende.
+        """
+        if self.waende is None:
+            return math.inf
+        if moment is None:
+            return self.waende.duennste() * 1e-3
+        ecke = self.ecken[0]
+        y_S, z_S = ecke.punkt[0] * 1e-3 - ecke.y, ecke.punkt[1] * 1e-3 - ecke.z
+        return 1e-3 * self.waende.duennste(lambda p: self.einheitsspannung(
+            replace(ecke, y=p[0] * 1e-3 - y_S, z=p[1] * 1e-3 - z_S, punkt=p), *moment))
+
     def traegheit(self, um_y: bool) -> float:
         """
         Wie stark sich der Querschnitt unter reiner Biegung um eine Achse
@@ -404,7 +429,14 @@ def bruttoquerschnitt(analyse: Querschnittsanalyse,
         ecken=tuple(Ecke(y=p[0] * 1e-3 - y_S, z=p[1] * 1e-3 - z_S, punkt=p, stoff=stoff,
                          f_ctm=abs(wert(stoff.id_von("f_ctm"))))
                     for p, stoff in analyse.beton_ecken),
-        biegung=analyse.biegung, vorspannung=_vorspannung(analyse, wert, y_S, z_S))
+        biegung=analyse.biegung, vorspannung=_vorspannung(analyse, wert, y_S, z_S),
+        waende=waende_von(analyse))
+
+
+def waende_von(analyse: Querschnittsanalyse) -> Optional[Waende]:
+    """Die Stege und Platten eines gezeichneten Querschnitts -- ``None``, wenn er voll ist."""
+    return waende(tuple(tuple(f.punkte) for f in analyse.flaechen), tuple(analyse.eltern),
+                  tuple(f.stoff is not None for f in analyse.flaechen))
 
 
 def _vorspannung(analyse: Querschnittsanalyse, wert: Callable[[str], float],
@@ -447,6 +479,9 @@ class Rissmoment:
     hoehe: float
     """Die Ausdehnung des Betons in Biegerichtung, m -- fuer ``k_t``."""
 
+    wand: float
+    """Die duennste Wand im gezogenen Teil, m -- unendlich, wenn der Querschnitt voll ist."""
+
     k_t: float
     f_ct_eff: float
     M_Riss: float
@@ -466,14 +501,15 @@ def rissmoment(q: Bruttoquerschnitt, M_y: float, M_z: float) -> Rissmoment:
     am wenigsten aufzuheben ist.
     """
     hoehe, _ = q.ausdehnung(M_y != 0.0)
-    k_t = beiwert_dicke(rissaktive_dicke(h=hoehe, zug=False))
+    wand = q.wanddicke((M_y, M_z))
+    k_t = beiwert_dicke(rissaktive_dicke(h=hoehe, wand=wand, zug=False))
     gezogen = [(ecke, q.einheitsspannung(ecke, M_y, M_z)) for ecke in q.ecken]
     ecke, sigma = min((es for es in gezogen if es[1] > 0.0),
                       key=lambda es: (k_t * es[0].f_ctm - q.vorspannung_an(es[0])) / es[1])
     W = 1.0 / sigma
     f_ct_eff = k_t * ecke.f_ctm
     sigma_p = q.vorspannung_an(ecke)
-    return Rissmoment(ecke=ecke, W=W, hoehe=hoehe, k_t=k_t, f_ct_eff=f_ct_eff,
+    return Rissmoment(ecke=ecke, W=W, hoehe=hoehe, wand=wand, k_t=k_t, f_ct_eff=f_ct_eff,
                       M_Riss=(f_ct_eff - sigma_p) * W, sigma_p=sigma_p)
 
 
@@ -546,6 +582,28 @@ def protokoll_traegheit(p: Protokoll, werte: Zwischenwerte, q: Bruttoquerschnitt
               "quer": quer},
              titel=T("{titel}, Nulllinie gekippt", titel=titel))
     return bezug
+
+
+def protokoll_dicke_unter_biegung(p: Protokoll, werte: Zwischenwerte, h: Wert,
+                                  wand: float) -> Tuple[Wert, float]:
+    """
+    Die rissaktive Dicke unter Biegung fuer :func:`protokoll_zugfestigkeit`,
+    ``h`` und ``teiler``: am vollen Querschnitt ``h`` und ein Drittel davon,
+    mit Waenden eine eigene Zeile fuer ``t``.
+    """
+    if wand == math.inf:
+        return h, MOMENTENTEILER
+    t = werte.laenge("t", "t", rissaktive_dicke(h=h.groesse.si, wand=wand, zug=False))
+    p.formel(t, rf"\min\left[\frac{{@h}}{{{MOMENTENTEILER:.0f}}};\ @t_w\right]",
+             {"h": h, "t_w": wert_wanddicke(werte, wand)},
+             titel=T("Rissaktive Dicke unter Biegung: höchstens die dünnste Wand im gezogenen "
+                     "Teil"), referenz=REFERENZ_DICKE, name="Rissaktive Dicke unter Biegung")
+    return t, 1.0
+
+
+def wert_wanddicke(werte: Zwischenwerte, wand: float) -> Wert:
+    """Die duennste Wand als Wert der Herleitung -- aus der Zeichnung gemessen."""
+    return werte.laenge("t_w", "t_w", wand, T("Dicke der dünnsten Wand"))
 
 
 def protokoll_ecke(p: Protokoll, ecke: Ecke) -> None:
@@ -649,9 +707,10 @@ def protokoll_rissmoment(p: Protokoll, e: Eingaben, analyse: Querschnittsanalyse
     ecke = riss.ecke
     protokoll_ecke(p, ecke)
     h = werte.laenge("h", "h", riss.hoehe)
+    t, teiler = protokoll_dicke_unter_biegung(p, werte, h, riss.wand)
     f_ct_eff = protokoll_zugfestigkeit(
-        p, werte, k_t=riss.k_t, f_ct_eff=riss.f_ct_eff, h=h,
-        f_ctm=e[ecke.stoff.eingabename("f_ctm")], teiler=MOMENTENTEILER,
+        p, werte, k_t=riss.k_t, f_ct_eff=riss.f_ct_eff, h=t,
+        f_ctm=e[ecke.stoff.eingabename("f_ctm")], teiler=teiler,
         titel=T("Beiwert für die Höhe in Biegerichtung"))
     W = protokoll_widerstandsmoment(p, werte, q, ecke, riss.W, M_y, M_z)
     M_Riss = werte.moment("M_Riss", "M_{Riss}", riss.M_Riss)
@@ -735,13 +794,20 @@ def protokoll_risskraft_querschnitt(p: Protokoll, e: Eingaben, werte: Zwischenwe
     grenze = ""
     if begrenzt:
         grenze = Groesse.aus_si(DICKENGRENZE, MM).als_latex(0) + r";\ "
-    t = werte.laenge("t", "t", rissaktive_dicke(h=h, b=b, zug=True, begrenzt=begrenzt))
-    p.formel(t, rf"\min\left[{grenze}@b;\ @h\right]",
-             {"b": werte.laenge("b", "b", b, T("Ausdehnung des Betons in y")),
-              "h": werte.laenge("h", "h", h, T("Ausdehnung des Betons in z"))},
-             titel=(T("Rissaktive Dicke: die kleinere Abmessung, höchstens 500 mm")
-                    if begrenzt else T("Rissaktive Dicke: die kleinere Abmessung")),
-             name="Rissaktive Dicke des gezeichneten Querschnitts",
+    stege = waende_von(analyse)
+    wand = math.inf if stege is None else stege.duennste() * 1e-3
+    t = werte.laenge("t", "t", rissaktive_dicke(h=h, b=b, wand=wand, zug=True, begrenzt=begrenzt))
+    glieder_t = {"b": werte.laenge("b", "b", b, T("Ausdehnung des Betons in y")),
+                 "h": werte.laenge("h", "h", h, T("Ausdehnung des Betons in z"))}
+    if stege is None:
+        titel = (T("Rissaktive Dicke: die kleinere Abmessung, höchstens 500 mm") if begrenzt
+                 else T("Rissaktive Dicke: die kleinere Abmessung"))
+    else:
+        glieder_t["t_w"] = wert_wanddicke(werte, wand)
+        titel = (T("Rissaktive Dicke: die dünnste Wand, höchstens 500 mm") if begrenzt
+                 else T("Rissaktive Dicke: die dünnste Wand"))
+    p.formel(t, rf"\min\left[{grenze}{r';\ '.join('@' + k for k in glieder_t)}\right]", glieder_t,
+             titel=titel, name="Rissaktive Dicke des gezeichneten Querschnitts",
              referenz=REFERENZ_RANDZONE if begrenzt else REFERENZ_DICKE)
     k_t = beiwert_dicke(t.groesse.si)
     flaechen = betonflaechen(analyse)

@@ -1668,14 +1668,6 @@ SAETZE: Dict[str, str] = {
             "La plus grande force dans [Spannglied:le] : avec [Verbund:sg] jusqu’à "
             "[Fliessgrenze:le], sans [Verbund:sg] celle après la mise en tension"),
     (
-        "Die rissaktive Dicke t ist die kleinere Abmessung des umschreibenden Rechtecks. Die Norm "
-        "nimmt die kleinste Abmessung des gezogenen Teils: bei einem Rechteck dasselbe, bei "
-        "anderen Formen ist es eine Annahme."):
-        (
-            "L’épaisseur t active vis-à-vis de la fissuration est la plus petite dimension du "
-            "rectangle circonscrit. [Norm:Le] prend la plus petite dimension de la partie tendue :"
-            " pour un rectangle, c’est la même, pour d’autres formes, c’est [Annahme:un]."),
-    (
         "Dieselbe Wahl wie die Tragsicherheit: der Momentenwiderstand bei der Druckkraft kommt aus"
         " deren Resistenzlinie."):
         (
@@ -3430,4 +3422,22 @@ SAETZE: Dict[str, str] = {
         "généralement XC2 : humide, rarement sec ({stelle})",
     "{klassen}: {c} mm": "{klassen} : {c} mm",
     "{tabelle} ({stelle})": "{tabelle} ({stelle})",
+    (
+        "Die rissaktive Dicke t ist die kleinste Abmessung des Betons: bei einem vollen "
+        "Querschnitt die kleinere Seite des umschreibenden Rechtecks, bei einem mit Stegen und "
+        "Platten die dünnste Wand."):
+        (
+            "L’épaisseur t active vis-à-vis de la fissuration est la plus petite dimension "
+            "[Beton:du] : pour une [Querschnitt:sg] pleine, le plus petit côté du rectangle "
+            "circonscrit, pour une autre avec des [Steg:pl] et des [Platte:pl], [Wand:le] la plus "
+            "mince."),
+    "Rissaktive Dicke unter Biegung: höchstens die dünnste Wand im gezogenen Teil":
+        (
+            "Épaisseur active pour la fissuration en [Biegung:sg] : au plus [Wand:le] la plus "
+            "mince de la partie tendue"),
+    "Rissaktive Dicke: die dünnste Wand":
+        "Épaisseur active pour la fissuration : [Wand:le] la plus mince",
+    "Rissaktive Dicke: die dünnste Wand, höchstens 500 mm":
+        "Épaisseur active pour la fissuration : [Wand:le] la plus mince, au plus 500 mm",
+    "Dicke der dünnsten Wand": "Épaisseur de [Wand:le] la plus mince",
 }

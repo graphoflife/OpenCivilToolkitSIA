@@ -4357,20 +4357,12 @@ Je eine Annahme eingebaut, im Code mit «nach Vorgabe, nicht nachgeschlagen».
       (Vorgabe aus) und bei der Platte mit Bügeln gar nicht. Vorschlag: in
       der Analyse Vorgabe ein, bei der Platte im Bericht als nicht
       nachgewiesen ausweisen. Entscheid des Benutzers.
-- [ ] **k_t bei beliebiger Form.** Eingebaut: beim Moment `t` = ein Drittel
-      der Ausdehnung des Betons in Biegerichtung (z für M_y, y für M_z), unter
-      Zug die kleinere Seite des umschreibenden Rechtecks. Die Norm nimmt die
-      kleinste Abmessung des gezogenen Teils, ein Drittel der Höhe nur bei
-      Biegung von Platten und Rechtecken (SIA 262:2025, 4.4.1.3). Bei Steg,
-      Flansch oder Hohlkasten liegt `k_t` darum zu tief, auf der unsicheren
-      Seite. Beispiel Plattenbalken, Steg 200 × 800 mm unter einer Platte
-      600 × 200 mm, Zug unten: heute t = 333 mm und `k_t` = 0.857, nach der
-      Norm zählt der Steg, t = 200 mm und `k_t` = 0.909 – Rissmoment und
-      Mindestbewehrung rund 6 % zu klein. Unter Zug heute `k_t` = 0.769
-      (t = 600 mm) statt 0.909 – das gilt für die Zwängung und seit
-      2026-12-03 auch für das spröde Versagen unter Zug. Vorschlag: `t` aus der Dicke des gezogenen
-      Teils (Steg- oder Plattendicke); einfach und sicher wäre die dünnste
-      Wand des Querschnitts. Entscheid des Benutzers.
+- [x] **k_t bei beliebiger Form.** Seit 2026-12-22 zählt bei Stegen und
+      Platten die dünnste Wand im gezogenen Teil
+      (`querschnitt/wanddicke.py`), wie SIA 262:2025, 4.4.1.3 die kleinste
+      Abmessung des Zuggurts nimmt. Volle Formen, die kein Rechteck sind,
+      etwa der Kreis, bleiben bei `h/3` bzw. der kleineren Seite des
+      umschreibenden Rechtecks: nach Vorgabe.
 - [ ] **Wanddicke im vollen Querschnitt.** Für die Torsion zählt eine Wand
       eines Vollquerschnitts höchstens `d_k/8` dick, `d_k` der grösste Kreis
       in `A_k` (SIA 262:2025, 4.3.5.3, (56)); für die Querkraft allein zählt
@@ -4412,8 +4404,8 @@ Je eine Annahme eingebaut, im Code mit «nach Vorgabe, nicht nachgeschlagen».
       `A`), gekippt mit `I_y − I_yz²/I_z`.
 - [ ] **Gebrauchsnachweise.** Eingebaut (`nachweis/qa_gebrauch.py`), je auf
       Vorgabe des Benutzers vom 2026-10-15: die Zwängung auf Normalkraft am
-      ganzen Querschnitt, `N_Riss = Σ A_c·k_t·f_ctm` mit `t` als kleinerer
-      Seite des umschreibenden Rechtecks (siehe «k_t bei beliebiger Form»),
+      ganzen Querschnitt, `N_Riss = Σ A_c·k_t·f_ctm` mit `t` als kleinster
+      Abmessung des Betons (siehe «k_t bei beliebiger Form»),
       gegen `Σ A_s·σ_s,adm` aller Stäbe. Mit dem Schalter «500 mm» zählt bei
       massigen Bauteilen nur der Beton bis 250 mm vom Rand, und `k_t` gilt
       für 500 mm (SIA 262:2025, 4.4.2.3.7) – seit 2026-11-14, vorher

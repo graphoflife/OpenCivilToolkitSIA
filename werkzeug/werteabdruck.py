@@ -13,6 +13,10 @@ umdeutet. Ein zweiter Lauf sagt, was sich bewegt hat::
 
     python3 werkzeug/werteabdruck.py --schreiben     # vor dem Umbau
     python3 werkzeug/werteabdruck.py --vergleichen   # danach
+    python3 werkzeug/werteabdruck.py --vergleichen beispiel   # nur ein Projekt
+
+Die Dateien rechnen gleichzeitig, auf :data:`KERNE` Prozesse verteilt:
+nacheinander brauchte ein Lauf am 2026-12-22 über fünf Minuten.
 
 Abgelegt wird unter ``ausgabe/werteabdruck/``; der Ordner gehört nicht ins
 Repo. Gleitkommazahlen schreibt ``json`` umkehrbar genau. Verglichen wird
@@ -25,9 +29,13 @@ from __future__ import annotations
 import argparse
 import json
 import math
+import multiprocessing
+import os
 import sys
+from concurrent.futures import ProcessPoolExecutor
+from functools import lru_cache
 from pathlib import Path
-from typing import Any, Dict, Iterator, List, Tuple
+from typing import Any, Callable, Dict, Iterator, List, Sequence, Tuple
 
 WURZEL = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(WURZEL))
@@ -40,7 +48,15 @@ ARCHIV = WURZEL / "tests" / "datenfassungen" / "archiv"
 #: So viele Abweichungen stehen je Datei da; die Zahl aller kommt dazu.
 ZEIGEN = 30
 
+#: So viele Prozesse rechnen zugleich -- ein Kern bleibt für alles andere.
+KERNE = max(1, (os.cpu_count() or 1) - 1)
 
+
+#: Neben den Projekten: die Antwort des Dienstes «katalog».
+KATALOG = "katalog"
+
+
+@lru_cache(maxsize=1)
 def _projekte() -> Dict[str, Any]:
     """
     Dieselben Projekte wie der Schnappschuss, dazu die des Archivs: je Datei
@@ -85,11 +101,23 @@ def _abdruck(projekt) -> dict:
     }
 
 
-def abdruecke() -> Dict[str, Any]:
-    """Dateiname auf Inhalt -- alles, was abgelegt und verglichen wird."""
-    dateien = {f"{name}.json": _abdruck(p) for name, p in _projekte().items()}
-    dateien["katalog.json"] = _dienst("katalog", {})
-    return dateien
+def _inhalt(name: str) -> Any:
+    """Was unter ``name`` abgelegt und verglichen wird: ein Projekt oder der Katalog."""
+    return _dienst("katalog", {}) if name == KATALOG else _abdruck(_projekte()[name])
+
+
+def _je_datei(tu: Callable[[str], Any], namen: Sequence[str]) -> Iterator[Any]:
+    """
+    ``tu`` für jeden Namen, ohne ``namen`` für alle, gleichzeitig -- die
+    Ergebnisse in fester Folge. Die Projekte sind schon geöffnet, wenn sich
+    die Prozesse abzweigen: sie öffnen das Archiv nicht selbst.
+    """
+    alle = [*_projekte(), KATALOG]
+    fremd = sorted(set(namen) - set(alle))
+    if fremd:
+        raise SystemExit(f"Unbekannt: {', '.join(fremd)}. Es gibt: {', '.join(alle)}")
+    with ProcessPoolExecutor(KERNE, multiprocessing.get_context("fork")) as pool:
+        yield from pool.map(tu, namen or alle)
 
 
 def _unterschiede(alt: Any, neu: Any, pfad: str = "") -> Iterator[Tuple[str, Any, Any]]:
@@ -122,35 +150,42 @@ def _kurz(wert: Any) -> str:
     return text if len(text) <= 80 else text[:77] + "..."
 
 
-def schreiben() -> None:
+def _schreiben(name: str) -> Path:
+    pfad = ORDNER / f"{name}.json"
+    pfad.write_text(json.dumps(_inhalt(name), ensure_ascii=False, indent=1, sort_keys=True),
+                    encoding="utf-8")
+    return pfad
+
+
+def schreiben(namen: Sequence[str] = ()) -> None:
     ORDNER.mkdir(parents=True, exist_ok=True)
-    for datei, inhalt in abdruecke().items():
-        (ORDNER / datei).write_text(json.dumps(inhalt, ensure_ascii=False, indent=1,
-                                               sort_keys=True), encoding="utf-8")
-        print(f"geschrieben: {ORDNER / datei}")
+    for pfad in _je_datei(_schreiben, namen):
+        print(f"geschrieben: {pfad}", flush=True)
 
 
-def vergleichen() -> int:
+def _vergleichen(name: str) -> Tuple[int, List[str]]:
+    """Wie viele Stellen einer Datei abweichen, und was davon dasteht."""
+    pfad = ORDNER / f"{name}.json"
+    if not pfad.exists():
+        return 1, [f"{pfad.name}: kein Abdruck da -- zuerst --schreiben."]
+    alt = json.loads(pfad.read_text(encoding="utf-8"))
+    neu = json.loads(json.dumps(_inhalt(name), ensure_ascii=False))
+    liste: List[Tuple[str, Any, Any]] = list(_unterschiede(alt, neu))
+    if not liste:
+        return 0, [f"{pfad.name}: gleich"]
+    zeilen = [f"{pfad.name}: {len(liste)} Abweichungen"]
+    zeilen += [f"  {stelle}: {_kurz(a)} -> {_kurz(n)}" for stelle, a, n in liste[:ZEIGEN]]
+    if len(liste) > ZEIGEN:
+        zeilen.append(f"  ... und {len(liste) - ZEIGEN} weitere")
+    return len(liste), zeilen
+
+
+def vergleichen(namen: Sequence[str] = ()) -> int:
     """Gibt die Zahl der Abweichungen zurück -- null heisst: alles gleich."""
     gesamt = 0
-    for datei, neu in abdruecke().items():
-        pfad = ORDNER / datei
-        if not pfad.exists():
-            print(f"{datei}: kein Abdruck da -- zuerst --schreiben.")
-            gesamt += 1
-            continue
-        alt = json.loads(pfad.read_text(encoding="utf-8"))
-        neu = json.loads(json.dumps(neu, ensure_ascii=False))
-        liste: List[Tuple[str, Any, Any]] = list(_unterschiede(alt, neu))
-        gesamt += len(liste)
-        if not liste:
-            print(f"{datei}: gleich")
-            continue
-        print(f"{datei}: {len(liste)} Abweichungen")
-        for stelle, a, n in liste[:ZEIGEN]:
-            print(f"  {stelle}: {_kurz(a)} -> {_kurz(n)}")
-        if len(liste) > ZEIGEN:
-            print(f"  ... und {len(liste) - ZEIGEN} weitere")
+    for anzahl, zeilen in _je_datei(_vergleichen, namen):
+        gesamt += anzahl
+        print("\n".join(zeilen), flush=True)
     return gesamt
 
 
@@ -159,10 +194,12 @@ def main() -> int:
     wahl = parser.add_mutually_exclusive_group(required=True)
     wahl.add_argument("--schreiben", action="store_true", help="den Abdruck ablegen")
     wahl.add_argument("--vergleichen", action="store_true", help="gegen den Abdruck prüfen")
-    if parser.parse_args().schreiben:
-        schreiben()
+    parser.add_argument("namen", nargs="*", help="nur diese Projekte, sonst alle")
+    argumente = parser.parse_args()
+    if argumente.schreiben:
+        schreiben(argumente.namen)
         return 0
-    return 1 if vergleichen() else 0
+    return 1 if vergleichen(argumente.namen) else 0
 
 
 if __name__ == "__main__":

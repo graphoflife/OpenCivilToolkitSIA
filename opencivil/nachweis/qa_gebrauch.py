@@ -29,7 +29,8 @@ ZWAENGUNG AUF NORMALKRAFT:
 Es reisst der ganze Querschnitt, und die Bewehrung muss aufnehmen, was der
 Beton dabei abgibt (Benutzer, 2026-10-15)::
 
-    t        = min(b; h)                  kleinere Abmessung des Betons,
+    t        = min(b; h; t_w)             kleinste Abmessung des Betons, t_w die
+                                          duennste Wand, wenn er Waende hat,
                                           wahlweise hoechstens 500 mm
     k_t      = 1 / (1 + 0.5 · t)
     N_Riss   = Σ A_c · k_t · f_ctm        je Beton
@@ -58,11 +59,12 @@ Beide Zwaengungen begrenzen die Rissbreite beim Erreichen von ``f_ct,eff``
 (SIA 262:2025, 4.4.2.3.4, Tabelle 17, Zeile 2); gerechnet wird gerissen,
 ohne Zug im Beton (4.1.4.1.4), und praezise mit der Parabel -- bis
 2026-11-25 linear, «elastisch». ``t`` ist nach 4.4.1.3 die
-kleinste Abmessung des Zuggurts, bei Rechtecken unter Biegung ``h/3``.
+kleinste Abmessung des Zuggurts, bei Rechtecken unter Biegung ``h/3``, bei
+Stegen und Platten die duennste Wand (:mod:`opencivil.nachweis.rissgroessen`).
 
 NACH VORGABE, IN SIA 262:2025 NICHT GEFUNDEN:
-``t`` aus dem umschreibenden Rechteck auch bei anderen Formen als dem
-Rechteck, die Grenze je Stab und der fiktive Durchmesser. Siehe
+``t`` aus dem umschreibenden Rechteck bei vollen Formen, die kein Rechteck
+sind, die Grenze je Stab und der fiktive Durchmesser. Siehe
 ``notizbuch/Notizen/TODO.md``.
 
 EINHEITEN:

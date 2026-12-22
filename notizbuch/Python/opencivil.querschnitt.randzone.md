@@ -1,5 +1,5 @@
 ---
-erzeugt: 891687e223a8
+erzeugt: c8b00a0615a1
 art: modul
 tags: [modul]
 ---
@@ -54,10 +54,10 @@ Rand des Bauteils liegt. `eltern` sagt, worin jedes liegt
 ([[opencivil.querschnitt.geometrie#verschachteln|verschachteln]]), `traegt`, ob
 es Material hat; eine Aussparung besitzt nichts, ihre Flaeche ist null.
 
-### _randkanten
+### randkanten
 
 ```python
-def _randkanten(polygone: Sequence[Sequence[Punkt]], eltern: Sequence[Optional[int]], traegt: Sequence[bool]) -> List[Kante]
+def randkanten(polygone: Sequence[Sequence[Punkt]], eltern: Sequence[Optional[int]], traegt: Sequence[bool]) -> List[Kante]
 ```
 
 Die Kanten zwischen Material und Leere. Ein Polygon traegt sie bei, wenn
@@ -151,3 +151,4 @@ Was in `a` liegt und nicht in `b` – beide sortiert und ohne Ueberlappung.
 ## Gebraucht von
 
 - [[opencivil.nachweis.rissgroessen]]
+- [[opencivil.querschnitt.wanddicke]]

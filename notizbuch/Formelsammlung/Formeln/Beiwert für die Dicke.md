@@ -72,5 +72,5 @@ $f_{ctm}$ mit der Dicke $t$, die reisst – in Metern eingesetzt.
 - Unter Biegung reisst nur die gezogene Randzone; angesetzt wird ein Drittel
   der Höhe.
 - Beim gezeichneten Querschnitt zählt ein Drittel der Höhe in
-  Biegerichtung – die Regel der Platte, übertragen, nach Vorgabe und nicht
-  nachgeschlagen.
+  Biegerichtung, mit Stegen und Platten höchstens die dünnste Wand im
+  gezogenen Teil: [[Rissaktive Dicke unter Biegung]].

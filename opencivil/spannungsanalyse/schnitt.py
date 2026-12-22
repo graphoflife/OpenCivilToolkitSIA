@@ -81,6 +81,7 @@ from opencivil.nachweis.querschnittsloeser import (
 )
 from opencivil.nachweis.rissgroessen import (
     Bruttoquerschnitt, Rissmoment, bruttoquerschnitt, rissaktive_dicke, rissmoment,
+    wert_wanddicke,
 )
 from opencivil.querschnitt.analyse import Querschnittsanalyse
 from opencivil.querschnitt.bewehrungselemente import Bewehrungselement
@@ -440,7 +441,7 @@ class Schnittpaar(AmSchnitt, Bruttoriss):
     t_zug: float
     """
     Die rissaktive Dicke unter Zug, m: die kleinere Abmessung ``min(h; b)``
-    (Benutzer, 2026-10-17). Bis dahin die ganze Tiefe in Zugrichtung, auch wo
+    (Benutzer, 2026-10-17), mit Stegen und Platten die duennste Wand. Bis dahin die ganze Tiefe in Zugrichtung, auch wo
     der Querschnitt quer dazu schmaler ist.
     """
 
@@ -457,7 +458,7 @@ class Schnittpaar(AmSchnitt, Bruttoriss):
 
     ZUR_ANDEREN_ACHSE = T("Das Moment um die andere Achse, das ein unsymmetrischer Querschnitt "
                           "dabei weckt, zählt nicht.")
-    DICKE_UNTER_ZUG = T("die kleinere Abmessung des Betons")
+    DICKE_UNTER_ZUG = T("die kleinste Abmessung des Betons")
 
     def ebenen(self) -> Zustaende:
         """Die Ebenen beider Zustaende (:meth:`AmSchnitt.zustand`)."""
@@ -478,12 +479,14 @@ class Schnittpaar(AmSchnitt, Bruttoriss):
         return ein("A"), ein("I")
 
     def herleitung_dicke_unter_zug(self, p: Protokoll, w: Zwischenwerte, h: "Wert") -> "Wert":
-        """Die kleinere Abmessung des Betons, ``min(h; b)``."""
+        """Die kleinste Abmessung des Betons, ``min(h; b)`` und die duennste Wand."""
         t = w.laenge("t", "t", self.t_zug)
-        p.formel(t, r"\min\left[@h;\ @b\right]",
-                 {"h": h, "b": w.laenge("b", "b", self.breite,
-                                         T("Ausdehnung des Betons quer zur Zugrichtung"))},
-                 titel=T("Rissaktive Dicke unter Zug: die kleinere Abmessung"),
+        glieder = {"h": h, "b": w.laenge("b", "b", self.breite,
+                                         T("Ausdehnung des Betons quer zur Zugrichtung"))}
+        if self.brutto.waende is not None:
+            glieder["t_w"] = wert_wanddicke(w, self.brutto.wanddicke())
+        p.formel(t, rf"\min\left[{r';\ '.join('@' + k for k in glieder)}\right]", glieder,
+                 titel=T("Rissaktive Dicke unter Zug: die kleinste Abmessung"),
                  name="Rissaktive Dicke des gezeichneten Querschnitts")
         return t
 
@@ -514,7 +517,7 @@ def schnittpaar(analyse: Querschnittsanalyse, seite: Zugseite, wert: Callable[[s
            **{i: i for i in (brutto.vorspannung.ids if brutto.vorspannung else ())}}
     quer = [p[0 if seite.um_y else 1] for p, _ in analyse.beton_ecken]
     breite = (max(quer) - min(quer)) * 1e-3
-    t_zug = rissaktive_dicke(h=gerissen.loeser.h, b=breite, zug=True)
+    t_zug = rissaktive_dicke(h=gerissen.loeser.h, b=breite, wand=brutto.wanddicke(), zug=True)
     stahlstoffe = tuple({g.stahl.id: g.stahl for g in analyse.bewehrungselemente}.values())
     return Schnittpaar(
         gerissen=gerissen.loeser, ungerissen=ungerissen.loeser, seite=seite, wahl=wahl,

@@ -1,5 +1,5 @@
 ---
-erzeugt: cbb3ff125f0e
+erzeugt: c1b0b0c5924c
 art: verzeichnis
 tags: [verzeichnis]
 ---
@@ -29,11 +29,11 @@ Jede Formel des Werkzeugs steht auf einer eigenen Seite: die Formel, ihre Normst
 - [[Zwängung auf Normalkraft]] · 13
 - [[Sprödes Versagen]] · 14
 - [[Sprödes Versagen unter Zug]] · 10
-- [[Zwängung auf Biegung]] · 29
+- [[Zwängung auf Biegung]] · 30
 - [[Stahlspannung aus Rissbreite]] · 14
 - [[Stahlspannung gegen Fliessen]] · 7
 - [[Knicken]] · 14
-- [[Spannung-Dehnung-Analyse]] · 26
+- [[Spannung-Dehnung-Analyse]] · 27
 
 **Querschnittsanalyse**
 
@@ -41,7 +41,7 @@ Jede Formel des Werkzeugs steht auf einer eigenen Seite: die Formel, ihre Normst
 - [[Schiefe Biegung]] · 12
 - [[Querkraft und Torsion]] · 12
 - [[Duktilität je Richtung]] · 4
-- [[Sprödes Versagen je Richtung]] · 11
+- [[Sprödes Versagen je Richtung]] · 12
 - [[Stahlquerschnitt]] · 11
 - [[Knicken und Kippen]] · 31
 - [[Holzquerschnitt]] · 28
@@ -574,6 +574,7 @@ Jede Formel des Werkzeugs steht auf einer eigenen Seite: die Formel, ihre Normst
 - [[Rippenbreite einer Blechverbunddecke]] · $b_0$
 - [[Rissaktive Dicke]] · $h_{eff}$
 - [[Rissaktive Dicke des gezeichneten Querschnitts]] · $t$
+- [[Rissaktive Dicke unter Biegung]] · $t$
 - [[Rissaktive Plattendicke]] · $h_{eff}$
 - [[Risskraft]] · $n_r$
 - [[Risskraft der gezogenen Querschnittshälfte]] · $N_{Riss}$
@@ -758,7 +759,7 @@ Jede Formel des Werkzeugs steht auf einer eigenen Seite: die Formel, ihre Normst
 
 ## Normstelle fehlt noch
 
-191 von 627 Formeln haben im Code keine Normstelle – meist Geometrie oder Mechanik ohne Normbezug, oder eine Festlegung nach Vorgabe. Wo eine Norm oder das Buch die Formel regelt, wird die Stelle dort nachgeschlagen und im Code eingetragen, an der genannten Stelle – von dort kommt sie in Bericht und Notizbuch.
+191 von 628 Formeln haben im Code keine Normstelle – meist Geometrie oder Mechanik ohne Normbezug, oder eine Festlegung nach Vorgabe. Wo eine Norm oder das Buch die Formel regelt, wird die Stelle dort nachgeschlagen und im Code eingetragen, an der genannten Stelle – von dort kommt sie in Bericht und Notizbuch.
 
 - [[Abstand bis zum Rand]] · [[opencivil.fundament.durchstanzen#_psi_schreiben|_psi_schreiben]]
 - [[Achsen eines Stabs im Raum]] · [[opencivil.stabwerk.art#Ansatz.schreiben|Ansatz.schreiben]]

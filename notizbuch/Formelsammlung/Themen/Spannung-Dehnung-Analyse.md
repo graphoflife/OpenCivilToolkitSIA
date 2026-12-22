@@ -1,10 +1,10 @@
 ---
-erzeugt: 8fd6d2dad0cb
+erzeugt: 1d05c9542190
 art: thema
 tags: [thema]
 ---
 > [!abstract] Platte
-> 26 Formeln, in der Folge, in der gerechnet wird.
+> 27 Formeln, in der Folge, in der gerechnet wird.
 
 ## Was die Rechnung dazu sagt
 
@@ -22,7 +22,7 @@ Den gerissenen Teil rechnet die Linie über die Verformung, nicht über die Kraf
 
 Der Spannungsblock ist ein Modell für den Bruch: unter (1 − 0.85)·ε\_c2d trägt der Beton darin nichts. Über dem Riss ist die Linie mit ihm darum weicher als der Querschnitt; ihr Ende ist der Widerstand der 0.85·x-Vereinfachung. Ein Modul hängt an ihm nicht: die Kriechzahl wirkt nur auf den ungerissenen Teil.
 
-Dieselbe Rissbedingung, nach der Normalkraft aufgelöst. Unter Zug gilt k\_t für die rissaktive Dicke t, die Dicke der Platte – nicht für h/3 wie beim Rissmoment. Ein negatives Moment zieht den anderen Rand: dann gilt dessen Abstand.
+Dieselbe Rissbedingung, nach der Normalkraft aufgelöst. Unter Zug gilt k\_t für die rissaktive Dicke t, die Dicke der Platte – nicht für die unter Biegung wie beim Rissmoment. Ein negatives Moment zieht den anderen Rand: dann gilt dessen Abstand.
 
 Der Streifen b ist keine Abmessung der Platte: in ihrer Ebene ist sie unbegrenzt. Darum ist t = h.
 
@@ -36,7 +36,7 @@ Unter reiner Biegung kippt die Nulllinie, bis kein Moment um die andere Achse bl
 
 Am Ende ist die Nulllinie um ϑ gegen die Achse der Biegung gedreht, im Gegenuhrzeigersinn positiv: so bleibt kein Moment um die andere Achse. Die Randdehnungen gelten senkrecht zu ihr, über die Tiefe h\_ϑ des Querschnitts in dieser Richtung.
 
-Dieselbe Rissbedingung, nach der Normalkraft aufgelöst. Unter Zug gilt k\_t für die rissaktive Dicke t, die kleinere Abmessung des Betons – nicht für h/3 wie beim Rissmoment. Ein negatives Moment zieht den anderen Rand: dann gilt dessen Abstand.
+Dieselbe Rissbedingung, nach der Normalkraft aufgelöst. Unter Zug gilt k\_t für die rissaktive Dicke t, die kleinste Abmessung des Betons – nicht für die unter Biegung wie beim Rissmoment. Ein negatives Moment zieht den anderen Rand: dann gilt dessen Abstand.
 
 Die Nulllinie bleibt parallel zur Achse der Biegung: gezogen wird der Rand oben, gedrückt der Rand unten. Das Moment um die andere Achse, das ein unsymmetrischer Querschnitt dabei weckt, zählt nicht. Am Bruttoquerschnitt reisst der gezogene Rand, wenn N/A + M/W = f\_ct,eff; W gehört zu diesem Rand, v\_z ist sein Abstand vom Schwerpunkt.
 
@@ -64,12 +64,13 @@ Der reine Betonquerschnitt ist der Bruttoquerschnitt, um die Achse der Biegung: 
 18. [[Äquivalenter E-Modul über der Normalkraft]]
 19. [[Spannung im ungerissenen Querschnitt]]
 20. [[Widerstandsmoment zum gezogensten Betonpunkt]]
-21. [[Rissaktive Dicke des gezeichneten Querschnitts]]
-22. [[Spannung aus dem Moment an der Ecke, die zuerst reisst]]
-23. [[Grösste Dehnung im Schwerpunkt]]
-24. [[Normalkraft aus der Vorspannung]]
-25. [[Moment aus der Vorspannung]]
-26. [[Spannung aus der Vorspannung an der Ecke]]
+21. [[Rissaktive Dicke unter Biegung]]
+22. [[Rissaktive Dicke des gezeichneten Querschnitts]]
+23. [[Spannung aus dem Moment an der Ecke, die zuerst reisst]]
+24. [[Grösste Dehnung im Schwerpunkt]]
+25. [[Normalkraft aus der Vorspannung]]
+26. [[Moment aus der Vorspannung]]
+27. [[Spannung aus der Vorspannung an der Ecke]]
 
 <!-- Ab hier von Hand: bleibt beim Neuerzeugen erhalten -->
 

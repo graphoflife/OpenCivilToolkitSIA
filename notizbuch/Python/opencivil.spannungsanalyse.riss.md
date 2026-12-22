@@ -1,5 +1,5 @@
 ---
-erzeugt: bde21948dd07
+erzeugt: 22af2c802ea4
 art: modul
 tags: [modul]
 ---
@@ -24,14 +24,14 @@ N_Riss(M) = (f_ct,eff,t - σ_M) · A      σ_M aus M, an der Ecke, die zuerst re
 ```
 
 Unter reiner Biegung mit dem Deviationsmoment `I_yz`, «einachsig» mit
-`W = I/v`. `f_ct,eff` mit `k_t` fuer ein Drittel der Tiefe, unter Zug
-fuer die rissaktive Dicke; der Beton der Ecke gibt `f_ctm`. Die Platte ist
+`W = I/v`. `f_ct,eff` mit `k_t` fuer ein Drittel der Tiefe, hoechstens
+die duennste Wand im gezogenen Teil, unter Zug fuer die rissaktive Dicke; der Beton der Ecke gibt `f_ctm`. Die Platte ist
 ein Rechteck `b × h` und immer einachsig: `A = b·h`, `W = b·h²/6`.
 
 Was nur das Paar weiss, schreibt es selbst: woher `A` und `I` kommen –
 aus der Querschnittsanalyse oder aus `b` und `h` – und welche Dicke
 unter Zug reisst: beim gezeichneten Querschnitt die kleinere Abmessung
-`min(h; b)`, bei der Platte ihre Dicke `h`, denn ihr Streifen `b` ist
+`min(h; b)` oder die duennste Wand, bei der Platte ihre Dicke `h`, denn ihr Streifen `b` ist
 keine Abmessung der Platte
 ([[opencivil.nachweis.rissgroessen#rissaktive_dicke|rissaktive_dicke]]). Bis 2026-11-21
 rechnete die Platte ihren Riss selbst, in `b` und `h`:

@@ -1,5 +1,5 @@
 ---
-erzeugt: 0c9f02ffee60
+erzeugt: bd8af86f9f40
 art: thema
 tags: [thema]
 ---
@@ -10,7 +10,7 @@ tags: [thema]
 
 Unter Zug reisst ein zu schwach bewehrter Querschnitt und versagt im selben Augenblick: die Kraft, die der Beton beim Reissen abgibt, kann die Bewehrung nicht übernehmen. Nachgewiesen wird darum, dass ihr Widerstand die Risskraft übertrifft – mit f\_yd, nicht mit der zulässigen Spannung der Zwängung. Die Begrenzung massiger Bauteile auf 500 mm gilt der Rissbreite (SIA 262:2025, 4.4.2.3.7), nicht dem Widerstand: hier reisst der ganze Querschnitt.
 
-Am gezeichneten Querschnitt reisst der ganze Beton, und alle Stäbe zusammen tragen seine Risskraft, jeder bis zu seinem f\_yd. Die rissaktive Dicke t ist die kleinere Abmessung des umschreibenden Rechtecks. Die Norm nimmt die kleinste Abmessung des gezogenen Teils: bei einem Rechteck dasselbe, bei anderen Formen ist es eine Annahme.
+Am gezeichneten Querschnitt reisst der ganze Beton, und alle Stäbe zusammen tragen seine Risskraft, jeder bis zu seinem f\_yd. Die rissaktive Dicke t ist die kleinste Abmessung des Betons: bei einem vollen Querschnitt die kleinere Seite des umschreibenden Rechtecks, bei einem mit Stegen und Platten die dünnste Wand.
 
 ## Formeln
 

@@ -193,14 +193,6 @@ SAETZE: Dict[str, str] = {
         (
             "[Nulllinie:Le] reste parallèle à [Achse:le] de [Biegung:sg] : [Rand:le] {unten} est "
             "tendu, [Rand:le] {oben} comprimé."),
-    (
-        "Dieselbe Rissbedingung, nach der Normalkraft aufgelöst. Unter Zug gilt k_t für die "
-        "rissaktive Dicke t, {dicke} – nicht für h/3 wie beim Rissmoment. Ein negatives Moment "
-        "zieht den anderen Rand: dann gilt dessen Abstand."):
-        (
-            "La même condition de fissuration, résolue pour [Normalkraft:le]. En traction, k_t "
-            "vaut pour l’épaisseur active t, {dicke} – non pour h/3 comme pour [Rissmoment:le]. "
-            "[Moment:Un] négatif tend l’autre [Rand:sg] : c’est alors sa distance qui vaut."),
     "E-Modul, {name}": "Module E, {name}",
     "E-Modul, «{name}» (E_eq)": "Module E, « {name} » (E_eq)",
     (
@@ -269,8 +261,6 @@ SAETZE: Dict[str, str] = {
     "Neigung der Nulllinie am Ende": "Inclinaison [Nulllinie:du] à la fin",
     "Normalkraft für E_eq, «{name}»": "[Normalkraft:Sg] pour E_eq, « {name} »",
     "Reiner Betonquerschnitt": "[Querschnitt:Sg] de [Beton:sg] seul",
-    "Rissaktive Dicke unter Zug: die kleinere Abmessung":
-        "Épaisseur active à la fissuration en traction : la plus petite dimension",
     "Rissmoment bei der Normalkraft": "[Rissmoment:Sg] sous [Normalkraft:le]",
     "Rissmoment bei dieser Normalkraft": "[Rissmoment:Sg] sous cet [Normalkraft:sg]",
     "Rissnormalkraft beim Moment": "[Normalkraft:Sg] de fissuration sous [Moment:le]",
@@ -319,7 +309,6 @@ SAETZE: Dict[str, str] = {
             "[Querschnitt:le] n’a pas d’[Bewehrung:sg] – sans elle, il n’y a pas de ligne "
             "[Moment:sg]-[Krümmung:sg]."),
     "die Dicke der Platte": "l’épaisseur [Platte:du]",
-    "die kleinere Abmessung des Betons": "la plus petite dimension [Beton:du]",
     "gerissen, beim Riss": "fissuré, à la fissuration",
     "in x-Richtung liegt keine Bewehrung – ohne sie gibt es keine Momenten-Krümmungs-Linie.":
         (
@@ -473,4 +462,16 @@ SAETZE: Dict[str, str] = {
     "Normalkraft-Dehnungs-Linie": "Courbe [Normalkraft:sg]–[Dehnung:sg]",
     "ε oben/unten": "ε haut/bas",
     "Momenten-Krümmungs-Linie": "Courbe [Moment:sg]–[Krümmung:sg]",
+    "Rissaktive Dicke unter Zug: die kleinste Abmessung":
+        "Épaisseur active pour la fissuration en traction : la plus petite dimension",
+    "die kleinste Abmessung des Betons": "la plus petite dimension [Beton:du]",
+    (
+        "Dieselbe Rissbedingung, nach der Normalkraft aufgelöst. Unter Zug gilt k_t für die "
+        "rissaktive Dicke t, {dicke} – nicht für die unter Biegung wie beim Rissmoment. Ein "
+        "negatives Moment zieht den anderen Rand: dann gilt dessen Abstand."):
+        (
+            "La même condition de fissuration, résolue pour [Normalkraft:le]. En traction, k_t "
+            "vaut pour l’épaisseur active t, {dicke} – non pour celle en [Biegung:sg] comme pour "
+            "[Rissmoment:le]. [Moment:Un] négatif tend l’autre [Rand:sg] : c’est alors sa distance"
+            " qui vaut."),
 }

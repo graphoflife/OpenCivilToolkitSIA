@@ -6481,16 +6481,16 @@ All verifications performed are satisfied.
 | Degree of compliance, ductility – tension at bottom | $\alpha_{eff,x/d,\text{Zug unten}}$ | $15.32$ |  | calculated |
 | Maximum compressive force that can be resisted | $N_{Rd}^{-}$ | $-111689.7$ | kN | calculated |
 | Maximum tensile force that can be resisted | $N_{Rd}^{+}$ | $13375$ | kN | calculated |
-| Degree of compliance, Cracking axial force – whole cross-section | $\alpha_{eff,NR}$ | $6.36$ |  | calculated |
-| Degree of compliance, brittle failure – tension on the left | $\alpha_{eff,Riss,\text{Zug links}}$ | $5.36$ |  | calculated |
-| Degree of compliance, brittle failure – tension at top | $\alpha_{eff,Riss,\text{Zug oben}}$ | $4.68$ |  | calculated |
-| Degree of compliance, brittle failure – tension on the right | $\alpha_{eff,Riss,\text{Zug rechts}}$ | $5.36$ |  | calculated |
-| Degree of compliance, brittle failure – tension at bottom | $\alpha_{eff,Riss,\text{Zug unten}}$ | $4.68$ |  | calculated |
-| Degree of compliance, brittle failure in tension – whole cross-section | $\alpha_{eff,SZ}$ | $5.53$ |  | calculated |
-| Degree of compliance, Restraint in bending – tension on the left | $\alpha_{eff,ZB,\text{Zug links}}$ | $4.58$ |  | calculated |
-| Degree of compliance, Restraint in bending – tension at top | $\alpha_{eff,ZB,\text{Zug oben}}$ | $4.02$ |  | calculated |
-| Degree of compliance, Restraint in bending – tension on the right | $\alpha_{eff,ZB,\text{Zug rechts}}$ | $4.58$ |  | calculated |
-| Degree of compliance, Restraint in bending – tension at bottom | $\alpha_{eff,ZB,\text{Zug unten}}$ | $4.02$ |  | calculated |
+| Degree of compliance, Cracking axial force – whole cross-section | $\alpha_{eff,NR}$ | $1.19$ |  | calculated |
+| Degree of compliance, brittle failure – tension on the left | $\alpha_{eff,Riss,\text{Zug links}}$ | $2.01$ |  | calculated |
+| Degree of compliance, brittle failure – tension at top | $\alpha_{eff,Riss,\text{Zug oben}}$ | $1.97$ |  | calculated |
+| Degree of compliance, brittle failure – tension on the right | $\alpha_{eff,Riss,\text{Zug rechts}}$ | $2.01$ |  | calculated |
+| Degree of compliance, brittle failure – tension at bottom | $\alpha_{eff,Riss,\text{Zug unten}}$ | $1.97$ |  | calculated |
+| Degree of compliance, brittle failure in tension – whole cross-section | $\alpha_{eff,SZ}$ | $1.04$ |  | calculated |
+| Degree of compliance, Restraint in bending – tension on the left | $\alpha_{eff,ZB,\text{Zug links}}$ | $1.72$ |  | calculated |
+| Degree of compliance, Restraint in bending – tension at top | $\alpha_{eff,ZB,\text{Zug oben}}$ | $1.70$ |  | calculated |
+| Degree of compliance, Restraint in bending – tension on the right | $\alpha_{eff,ZB,\text{Zug rechts}}$ | $1.72$ |  | calculated |
+| Degree of compliance, Restraint in bending – tension at bottom | $\alpha_{eff,ZB,\text{Zug unten}}$ | $1.70$ |  | calculated |
 | Centroid, y | $y_S$ | $6000$ | mm | calculated |
 | Centroid, z | $z_S$ | $5000$ | mm | calculated |
 | Width of the foundation | $B$ | $2$ | m | Default |

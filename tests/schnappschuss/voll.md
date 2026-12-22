@@ -9039,16 +9039,22 @@ $$
 
 Gezogenster Betonpunkt: y = 0 mm, z = 0 mm (C30/37).
 
+**Rissaktive Dicke unter Biegung: höchstens die dünnste Wand im gezogenen Teil** *(SIA 262:2025, 4.4.1.3)*
+
+$$
+t = \min\left[\frac{h}{3};\ t_w\right] = \min\left[\frac{600\,\mathrm{mm}}{3};\ 150\,\mathrm{mm}\right] = 150\,\mathrm{mm}
+$$
+
 **Beiwert für die Höhe in Biegerichtung** *(SIA 262:2025, 4.4.1.3, (100))*
 
 $$
-k_t = \frac{1}{1 + 0.5 \cdot h/3} = \frac{1}{1 + 0.5 \cdot 0.6/3} = 0.909 \quad \left(h\ \text{in}\ \mathrm{m}\right)
+k_t = \frac{1}{1 + 0.5 \cdot t} = \frac{1}{1 + 0.5 \cdot 0.15} = 0.93 \quad \left(t\ \text{in}\ \mathrm{m}\right)
 $$
 
 **Wirksame Zugfestigkeit** *(SIA 262:2025, 4.4.1.3, (99))*
 
 $$
-f_{ct,eff} = k_t \cdot f_{ctm} = 0.909 \cdot 2.9\,\mathrm{N}/\mathrm{mm}^{2} = 2.64\,\mathrm{N}/\mathrm{mm}^{2}
+f_{ct,eff} = k_t \cdot f_{ctm} = 0.93 \cdot 2.9\,\mathrm{N}/\mathrm{mm}^{2} = 2.7\,\mathrm{N}/\mathrm{mm}^{2}
 $$
 
 **Widerstandsmoment zum gezogensten Betonpunkt**
@@ -9064,7 +9070,7 @@ $$
 **Rissmoment des ungerissenen Querschnitts** *(SIA 262:2025, 4.3.1.2)*
 
 $$
-M_{Riss} = f_{ct,eff} \cdot W = 2.64\,\mathrm{N}/\mathrm{mm}^{2} \cdot 44.25\,\cdot 10^{6}\,\mathrm{mm}^{3} = 116.7\,\mathrm{kNm}
+M_{Riss} = f_{ct,eff} \cdot W = 2.7\,\mathrm{N}/\mathrm{mm}^{2} \cdot 44.25\,\cdot 10^{6}\,\mathrm{mm}^{3} = 119.4\,\mathrm{kNm}
 $$
 
 **Biegewiderstand bei N = 0 in dieser Richtung**
@@ -9076,23 +9082,29 @@ $$
 **Erfüllungsgrad**
 
 $$
-\alpha_{eff,Riss,\text{Zug unten}} = \frac{M_{Rd}}{M_{Riss}} = \frac{372.3\,\mathrm{kNm}}{116.7\,\mathrm{kNm}} = 3.19 \quad \Rightarrow \quad \text{erfüllt}
+\alpha_{eff,Riss,\text{Zug unten}} = \frac{M_{Rd}}{M_{Riss}} = \frac{372.3\,\mathrm{kNm}}{119.4\,\mathrm{kNm}} = 3.12 \quad \Rightarrow \quad \text{erfüllt}
 $$
 
 #### Zug oben
 
 Gezogenster Betonpunkt: y = 800 mm, z = 600 mm (C30/37).
 
+**Rissaktive Dicke unter Biegung: höchstens die dünnste Wand im gezogenen Teil** *(SIA 262:2025, 4.4.1.3)*
+
+$$
+t = \min\left[\frac{h}{3};\ t_w\right] = \min\left[\frac{600\,\mathrm{mm}}{3};\ 150\,\mathrm{mm}\right] = 150\,\mathrm{mm}
+$$
+
 **Beiwert für die Höhe in Biegerichtung** *(SIA 262:2025, 4.4.1.3, (100))*
 
 $$
-k_t = \frac{1}{1 + 0.5 \cdot h/3} = \frac{1}{1 + 0.5 \cdot 0.6/3} = 0.909 \quad \left(h\ \text{in}\ \mathrm{m}\right)
+k_t = \frac{1}{1 + 0.5 \cdot t} = \frac{1}{1 + 0.5 \cdot 0.15} = 0.93 \quad \left(t\ \text{in}\ \mathrm{m}\right)
 $$
 
 **Wirksame Zugfestigkeit** *(SIA 262:2025, 4.4.1.3, (99))*
 
 $$
-f_{ct,eff} = k_t \cdot f_{ctm} = 0.909 \cdot 2.9\,\mathrm{N}/\mathrm{mm}^{2} = 2.64\,\mathrm{N}/\mathrm{mm}^{2}
+f_{ct,eff} = k_t \cdot f_{ctm} = 0.93 \cdot 2.9\,\mathrm{N}/\mathrm{mm}^{2} = 2.7\,\mathrm{N}/\mathrm{mm}^{2}
 $$
 
 **Widerstandsmoment zum gezogensten Betonpunkt**
@@ -9108,7 +9120,7 @@ $$
 **Rissmoment des ungerissenen Querschnitts** *(SIA 262:2025, 4.3.1.2)*
 
 $$
-M_{Riss} = f_{ct,eff} \cdot W = 2.64\,\mathrm{N}/\mathrm{mm}^{2} \cdot 44.25\,\cdot 10^{6}\,\mathrm{mm}^{3} = 116.7\,\mathrm{kNm}
+M_{Riss} = f_{ct,eff} \cdot W = 2.7\,\mathrm{N}/\mathrm{mm}^{2} \cdot 44.25\,\cdot 10^{6}\,\mathrm{mm}^{3} = 119.4\,\mathrm{kNm}
 $$
 
 **Biegewiderstand bei N = 0 in dieser Richtung**
@@ -9120,23 +9132,29 @@ $$
 **Erfüllungsgrad**
 
 $$
-\alpha_{eff,Riss,\text{Zug oben}} = \frac{M_{Rd}}{M_{Riss}} = \frac{207.6\,\mathrm{kNm}}{116.7\,\mathrm{kNm}} = 1.78 \quad \Rightarrow \quad \text{erfüllt}
+\alpha_{eff,Riss,\text{Zug oben}} = \frac{M_{Rd}}{M_{Riss}} = \frac{207.6\,\mathrm{kNm}}{119.4\,\mathrm{kNm}} = 1.74 \quad \Rightarrow \quad \text{erfüllt}
 $$
 
 #### Zug links
 
 Gezogenster Betonpunkt: y = 0 mm, z = 0 mm (C30/37).
 
+**Rissaktive Dicke unter Biegung: höchstens die dünnste Wand im gezogenen Teil** *(SIA 262:2025, 4.4.1.3)*
+
+$$
+t = \min\left[\frac{h}{3};\ t_w\right] = \min\left[\frac{800\,\mathrm{mm}}{3};\ 150\,\mathrm{mm}\right] = 150\,\mathrm{mm}
+$$
+
 **Beiwert für die Höhe in Biegerichtung** *(SIA 262:2025, 4.4.1.3, (100))*
 
 $$
-k_t = \frac{1}{1 + 0.5 \cdot h/3} = \frac{1}{1 + 0.5 \cdot 0.8/3} = 0.882 \quad \left(h\ \text{in}\ \mathrm{m}\right)
+k_t = \frac{1}{1 + 0.5 \cdot t} = \frac{1}{1 + 0.5 \cdot 0.15} = 0.93 \quad \left(t\ \text{in}\ \mathrm{m}\right)
 $$
 
 **Wirksame Zugfestigkeit** *(SIA 262:2025, 4.4.1.3, (99))*
 
 $$
-f_{ct,eff} = k_t \cdot f_{ctm} = 0.882 \cdot 2.9\,\mathrm{N}/\mathrm{mm}^{2} = 2.56\,\mathrm{N}/\mathrm{mm}^{2}
+f_{ct,eff} = k_t \cdot f_{ctm} = 0.93 \cdot 2.9\,\mathrm{N}/\mathrm{mm}^{2} = 2.7\,\mathrm{N}/\mathrm{mm}^{2}
 $$
 
 **Widerstandsmoment zum gezogensten Betonpunkt**
@@ -9152,7 +9170,7 @@ $$
 **Rissmoment des ungerissenen Querschnitts** *(SIA 262:2025, 4.3.1.2)*
 
 $$
-M_{Riss} = f_{ct,eff} \cdot W = 2.56\,\mathrm{N}/\mathrm{mm}^{2} \cdot 56.19\,\cdot 10^{6}\,\mathrm{mm}^{3} = 143.8\,\mathrm{kNm}
+M_{Riss} = f_{ct,eff} \cdot W = 2.7\,\mathrm{N}/\mathrm{mm}^{2} \cdot 56.19\,\cdot 10^{6}\,\mathrm{mm}^{3} = 151.6\,\mathrm{kNm}
 $$
 
 **Biegewiderstand bei N = 0 in dieser Richtung**
@@ -9164,23 +9182,29 @@ $$
 **Erfüllungsgrad**
 
 $$
-\alpha_{eff,Riss,\text{Zug links}} = \frac{M_{Rd}}{M_{Riss}} = \frac{421.1\,\mathrm{kNm}}{143.8\,\mathrm{kNm}} = 2.93 \quad \Rightarrow \quad \text{erfüllt}
+\alpha_{eff,Riss,\text{Zug links}} = \frac{M_{Rd}}{M_{Riss}} = \frac{421.1\,\mathrm{kNm}}{151.6\,\mathrm{kNm}} = 2.78 \quad \Rightarrow \quad \text{erfüllt}
 $$
 
 #### Zug rechts
 
 Gezogenster Betonpunkt: y = 800 mm, z = 0 mm (C30/37).
 
+**Rissaktive Dicke unter Biegung: höchstens die dünnste Wand im gezogenen Teil** *(SIA 262:2025, 4.4.1.3)*
+
+$$
+t = \min\left[\frac{h}{3};\ t_w\right] = \min\left[\frac{800\,\mathrm{mm}}{3};\ 150\,\mathrm{mm}\right] = 150\,\mathrm{mm}
+$$
+
 **Beiwert für die Höhe in Biegerichtung** *(SIA 262:2025, 4.4.1.3, (100))*
 
 $$
-k_t = \frac{1}{1 + 0.5 \cdot h/3} = \frac{1}{1 + 0.5 \cdot 0.8/3} = 0.882 \quad \left(h\ \text{in}\ \mathrm{m}\right)
+k_t = \frac{1}{1 + 0.5 \cdot t} = \frac{1}{1 + 0.5 \cdot 0.15} = 0.93 \quad \left(t\ \text{in}\ \mathrm{m}\right)
 $$
 
 **Wirksame Zugfestigkeit** *(SIA 262:2025, 4.4.1.3, (99))*
 
 $$
-f_{ct,eff} = k_t \cdot f_{ctm} = 0.882 \cdot 2.9\,\mathrm{N}/\mathrm{mm}^{2} = 2.56\,\mathrm{N}/\mathrm{mm}^{2}
+f_{ct,eff} = k_t \cdot f_{ctm} = 0.93 \cdot 2.9\,\mathrm{N}/\mathrm{mm}^{2} = 2.7\,\mathrm{N}/\mathrm{mm}^{2}
 $$
 
 **Widerstandsmoment zum gezogensten Betonpunkt**
@@ -9196,7 +9220,7 @@ $$
 **Rissmoment des ungerissenen Querschnitts** *(SIA 262:2025, 4.3.1.2)*
 
 $$
-M_{Riss} = f_{ct,eff} \cdot W = 2.56\,\mathrm{N}/\mathrm{mm}^{2} \cdot 56.19\,\cdot 10^{6}\,\mathrm{mm}^{3} = 143.8\,\mathrm{kNm}
+M_{Riss} = f_{ct,eff} \cdot W = 2.7\,\mathrm{N}/\mathrm{mm}^{2} \cdot 56.19\,\cdot 10^{6}\,\mathrm{mm}^{3} = 151.6\,\mathrm{kNm}
 $$
 
 **Biegewiderstand bei N = 0 in dieser Richtung**
@@ -9208,73 +9232,73 @@ $$
 **Erfüllungsgrad**
 
 $$
-\alpha_{eff,Riss,\text{Zug rechts}} = \frac{M_{Rd}}{M_{Riss}} = \frac{364.4\,\mathrm{kNm}}{143.8\,\mathrm{kNm}} = 2.53 \quad \Rightarrow \quad \text{erfüllt}
+\alpha_{eff,Riss,\text{Zug rechts}} = \frac{M_{Rd}}{M_{Riss}} = \frac{364.4\,\mathrm{kNm}}{151.6\,\mathrm{kNm}} = 2.40 \quad \Rightarrow \quad \text{erfüllt}
 $$
 
 Massgebend: Zug oben (kleinster Erfüllungsgrad).
 
 ### Sprödes Versagen unter Zug
 
-**Rissaktive Dicke: die kleinere Abmessung** *(SIA 262:2025, 4.4.1.3)*
+**Rissaktive Dicke: die dünnste Wand** *(SIA 262:2025, 4.4.1.3)*
 
 $$
-t = \min\left[b;\ h\right] = \min\left[800\,\mathrm{mm};\ 600\,\mathrm{mm}\right] = 600\,\mathrm{mm}
+t = \min\left[b;\ h;\ t_w\right] = \min\left[800\,\mathrm{mm};\ 600\,\mathrm{mm};\ 150\,\mathrm{mm}\right] = 150\,\mathrm{mm}
 $$
 
 **Beiwert für die rissaktive Dicke, C30/37** *(SIA 262:2025, 4.4.1.3, (100))*
 
 $$
-k_t = \frac{1}{1 + 0.5 \cdot t} = \frac{1}{1 + 0.5 \cdot 0.6} = 0.769 \quad \left(t\ \text{in}\ \mathrm{m}\right)
+k_t = \frac{1}{1 + 0.5 \cdot t} = \frac{1}{1 + 0.5 \cdot 0.15} = 0.93 \quad \left(t\ \text{in}\ \mathrm{m}\right)
 $$
 
 **Wirksame Zugfestigkeit** *(SIA 262:2025, 4.4.1.3, (99))*
 
 $$
-f_{ct,eff} = k_t \cdot f_{ctm} = 0.769 \cdot 2.9\,\mathrm{N}/\mathrm{mm}^{2} = 2.23\,\mathrm{N}/\mathrm{mm}^{2}
+f_{ct,eff} = k_t \cdot f_{ctm} = 0.93 \cdot 2.9\,\mathrm{N}/\mathrm{mm}^{2} = 2.7\,\mathrm{N}/\mathrm{mm}^{2}
 $$
 
 **Risskraft des ganzen Querschnitts** *(SIA 262:2025, 4.3.1.2)*
 
 $$
-N_{Riss} = A_c \cdot f_{ct,eff} = 330000\,\mathrm{mm}^{2} \cdot 2.23\,\mathrm{N}/\mathrm{mm}^{2} = 736.2\,\mathrm{kN}
+N_{Riss} = A_c \cdot f_{ct,eff} = 330000\,\mathrm{mm}^{2} \cdot 2.7\,\mathrm{N}/\mathrm{mm}^{2} = 890.2\,\mathrm{kN}
 $$
 
 **Zugwiderstand der Bewehrung** *(SIA 262:2025, 4.3.1.2)*
 
 $$
-N_{Rd} = A_s \cdot f_{yd} = 2491\,\mathrm{mm}^{2} \cdot 435\,\mathrm{N}/\mathrm{mm}^{2} = 1082.9\,\mathrm{kN} \quad \ge \quad N_{Riss} = 736.2\,\mathrm{kN}
+N_{Rd} = A_s \cdot f_{yd} = 2491\,\mathrm{mm}^{2} \cdot 435\,\mathrm{N}/\mathrm{mm}^{2} = 1082.9\,\mathrm{kN} \quad \ge \quad N_{Riss} = 890.2\,\mathrm{kN}
 $$
 
 **Erfüllungsgrad**
 
 $$
-\alpha_{eff,SZ} = \frac{N_{Rd}}{N_{Riss}} = \frac{1082.9\,\mathrm{kN}}{736.2\,\mathrm{kN}} = 1.47 \quad \Rightarrow \quad \text{erfüllt}
+\alpha_{eff,SZ} = \frac{N_{Rd}}{N_{Riss}} = \frac{1082.9\,\mathrm{kN}}{890.2\,\mathrm{kN}} = 1.22 \quad \Rightarrow \quad \text{erfüllt}
 $$
 
 ### Zwängung auf Normalkraft
 
-**Rissaktive Dicke: die kleinere Abmessung, höchstens 500 mm** *(SIA 262:2025, 4.4.2.3.7)*
+**Rissaktive Dicke: die dünnste Wand, höchstens 500 mm** *(SIA 262:2025, 4.4.2.3.7)*
 
 $$
-t = \min\left[500\,\mathrm{mm};\ b;\ h\right] = \min\left[500\,\mathrm{mm};\ 800\,\mathrm{mm};\ 600\,\mathrm{mm}\right] = 500\,\mathrm{mm}
+t = \min\left[500\,\mathrm{mm};\ b;\ h;\ t_w\right] = \min\left[500\,\mathrm{mm};\ 800\,\mathrm{mm};\ 600\,\mathrm{mm};\ 150\,\mathrm{mm}\right] = 150\,\mathrm{mm}
 $$
 
 **Beiwert für die rissaktive Dicke, C30/37** *(SIA 262:2025, 4.4.1.3, (100))*
 
 $$
-k_t = \frac{1}{1 + 0.5 \cdot t} = \frac{1}{1 + 0.5 \cdot 0.5} = 0.8 \quad \left(t\ \text{in}\ \mathrm{m}\right)
+k_t = \frac{1}{1 + 0.5 \cdot t} = \frac{1}{1 + 0.5 \cdot 0.15} = 0.93 \quad \left(t\ \text{in}\ \mathrm{m}\right)
 $$
 
 **Wirksame Zugfestigkeit** *(SIA 262:2025, 4.4.1.3, (99))*
 
 $$
-f_{ct,eff} = k_t \cdot f_{ctm} = 0.8 \cdot 2.9\,\mathrm{N}/\mathrm{mm}^{2} = 2.32\,\mathrm{N}/\mathrm{mm}^{2}
+f_{ct,eff} = k_t \cdot f_{ctm} = 0.93 \cdot 2.9\,\mathrm{N}/\mathrm{mm}^{2} = 2.7\,\mathrm{N}/\mathrm{mm}^{2}
 $$
 
 **Risskraft des ganzen Querschnitts** *(SIA 262:2025, 4.4.2.3.4, Tabelle 17)*
 
 $$
-N_{Riss} = A_c \cdot f_{ct,eff} = 330000\,\mathrm{mm}^{2} \cdot 2.32\,\mathrm{N}/\mathrm{mm}^{2} = 765.6\,\mathrm{kN}
+N_{Riss} = A_c \cdot f_{ct,eff} = 330000\,\mathrm{mm}^{2} \cdot 2.7\,\mathrm{N}/\mathrm{mm}^{2} = 890.2\,\mathrm{kN}
 $$
 
 **Linie 3: verschmiert, als Stäbe mit 150 mm Teilung**
@@ -9349,14 +9373,14 @@ $$
 \begin{aligned}
   N_{s,adm} &= A_{s,1} \cdot \sigma_{s,adm,1} + A_{s,2} \cdot \sigma_{s,adm,2} + A_{s,3} \cdot \sigma_{s,adm,3} + A_{s,4} \cdot \sigma_{s,adm,4} + A_{s,5} \cdot \sigma_{s,adm,5} \\
   &= 314\,\mathrm{mm}^{2} \cdot 361\,\mathrm{N}/\mathrm{mm}^{2} + 1206\,\mathrm{mm}^{2} \cdot 404\,\mathrm{N}/\mathrm{mm}^{2} + 452\,\mathrm{mm}^{2} \cdot 466\,\mathrm{N}/\mathrm{mm}^{2} + 400\,\mathrm{mm}^{2} \cdot 404\,\mathrm{N}/\mathrm{mm}^{2} + 118\,\mathrm{mm}^{2} \cdot 500\,\mathrm{N}/\mathrm{mm}^{2} \\
-  &= 1032.4\,\mathrm{kN} \quad \ge \quad N_{Riss} = 765.6\,\mathrm{kN}
+  &= 1032.4\,\mathrm{kN} \quad \ge \quad N_{Riss} = 890.2\,\mathrm{kN}
 \end{aligned}
 $$
 
 **Erfüllungsgrad**
 
 $$
-\alpha_{eff,NR} = \frac{N_{s,adm}}{N_{Riss}} = \frac{1032.4\,\mathrm{kN}}{765.6\,\mathrm{kN}} = 1.35 \quad \Rightarrow \quad \text{erfüllt}
+\alpha_{eff,NR} = \frac{N_{s,adm}}{N_{Riss}} = \frac{1032.4\,\mathrm{kN}}{890.2\,\mathrm{kN}} = 1.16 \quad \Rightarrow \quad \text{erfüllt}
 $$
 
 ### Zwängung auf Biegung
@@ -9491,16 +9515,22 @@ $$
 
 Gezogenster Betonpunkt: y = 0 mm, z = 0 mm (C30/37).
 
+**Rissaktive Dicke unter Biegung: höchstens die dünnste Wand im gezogenen Teil** *(SIA 262:2025, 4.4.1.3)*
+
+$$
+t = \min\left[\frac{h}{3};\ t_w\right] = \min\left[\frac{600\,\mathrm{mm}}{3};\ 150\,\mathrm{mm}\right] = 150\,\mathrm{mm}
+$$
+
 **Beiwert für die Höhe in Biegerichtung** *(SIA 262:2025, 4.4.1.3, (100))*
 
 $$
-k_t = \frac{1}{1 + 0.5 \cdot h/3} = \frac{1}{1 + 0.5 \cdot 0.6/3} = 0.909 \quad \left(h\ \text{in}\ \mathrm{m}\right)
+k_t = \frac{1}{1 + 0.5 \cdot t} = \frac{1}{1 + 0.5 \cdot 0.15} = 0.93 \quad \left(t\ \text{in}\ \mathrm{m}\right)
 $$
 
 **Wirksame Zugfestigkeit** *(SIA 262:2025, 4.4.1.3, (99))*
 
 $$
-f_{ct,eff} = k_t \cdot f_{ctm} = 0.909 \cdot 2.9\,\mathrm{N}/\mathrm{mm}^{2} = 2.64\,\mathrm{N}/\mathrm{mm}^{2}
+f_{ct,eff} = k_t \cdot f_{ctm} = 0.93 \cdot 2.9\,\mathrm{N}/\mathrm{mm}^{2} = 2.7\,\mathrm{N}/\mathrm{mm}^{2}
 $$
 
 **Widerstandsmoment zum gezogensten Betonpunkt**
@@ -9516,7 +9546,7 @@ $$
 **Rissmoment des ungerissenen Querschnitts** *(SIA 262:2025, 4.4.2.3.4, Tabelle 17)*
 
 $$
-M_{Riss} = f_{ct,eff} \cdot W = 2.64\,\mathrm{N}/\mathrm{mm}^{2} \cdot 44.25\,\cdot 10^{6}\,\mathrm{mm}^{3} = 116.7\,\mathrm{kNm}
+M_{Riss} = f_{ct,eff} \cdot W = 2.7\,\mathrm{N}/\mathrm{mm}^{2} \cdot 44.25\,\cdot 10^{6}\,\mathrm{mm}^{3} = 119.4\,\mathrm{kNm}
 $$
 
 **Moment, bei dem der erste gezogene Stab σ\_s,adm erreicht**
@@ -9546,29 +9576,35 @@ $$
 **Zwängung auf Biegung**
 
 $$
-M_{s,adm} = 283.3\,\mathrm{kNm} \quad \ge \quad M_{Riss} = 116.7\,\mathrm{kNm}
+M_{s,adm} = 283.3\,\mathrm{kNm} \quad \ge \quad M_{Riss} = 119.4\,\mathrm{kNm}
 $$
 
 **Erfüllungsgrad**
 
 $$
-\alpha_{eff,ZB,\text{Zug unten}} = \frac{M_{s,adm}}{M_{Riss}} = \frac{283.3\,\mathrm{kNm}}{116.7\,\mathrm{kNm}} = 2.43 \quad \Rightarrow \quad \text{erfüllt}
+\alpha_{eff,ZB,\text{Zug unten}} = \frac{M_{s,adm}}{M_{Riss}} = \frac{283.3\,\mathrm{kNm}}{119.4\,\mathrm{kNm}} = 2.37 \quad \Rightarrow \quad \text{erfüllt}
 $$
 
 #### Zug oben
 
 Gezogenster Betonpunkt: y = 800 mm, z = 600 mm (C30/37).
 
+**Rissaktive Dicke unter Biegung: höchstens die dünnste Wand im gezogenen Teil** *(SIA 262:2025, 4.4.1.3)*
+
+$$
+t = \min\left[\frac{h}{3};\ t_w\right] = \min\left[\frac{600\,\mathrm{mm}}{3};\ 150\,\mathrm{mm}\right] = 150\,\mathrm{mm}
+$$
+
 **Beiwert für die Höhe in Biegerichtung** *(SIA 262:2025, 4.4.1.3, (100))*
 
 $$
-k_t = \frac{1}{1 + 0.5 \cdot h/3} = \frac{1}{1 + 0.5 \cdot 0.6/3} = 0.909 \quad \left(h\ \text{in}\ \mathrm{m}\right)
+k_t = \frac{1}{1 + 0.5 \cdot t} = \frac{1}{1 + 0.5 \cdot 0.15} = 0.93 \quad \left(t\ \text{in}\ \mathrm{m}\right)
 $$
 
 **Wirksame Zugfestigkeit** *(SIA 262:2025, 4.4.1.3, (99))*
 
 $$
-f_{ct,eff} = k_t \cdot f_{ctm} = 0.909 \cdot 2.9\,\mathrm{N}/\mathrm{mm}^{2} = 2.64\,\mathrm{N}/\mathrm{mm}^{2}
+f_{ct,eff} = k_t \cdot f_{ctm} = 0.93 \cdot 2.9\,\mathrm{N}/\mathrm{mm}^{2} = 2.7\,\mathrm{N}/\mathrm{mm}^{2}
 $$
 
 **Widerstandsmoment zum gezogensten Betonpunkt**
@@ -9584,7 +9620,7 @@ $$
 **Rissmoment des ungerissenen Querschnitts** *(SIA 262:2025, 4.4.2.3.4, Tabelle 17)*
 
 $$
-M_{Riss} = f_{ct,eff} \cdot W = 2.64\,\mathrm{N}/\mathrm{mm}^{2} \cdot 44.25\,\cdot 10^{6}\,\mathrm{mm}^{3} = 116.7\,\mathrm{kNm}
+M_{Riss} = f_{ct,eff} \cdot W = 2.7\,\mathrm{N}/\mathrm{mm}^{2} \cdot 44.25\,\cdot 10^{6}\,\mathrm{mm}^{3} = 119.4\,\mathrm{kNm}
 $$
 
 **Moment, bei dem der erste gezogene Stab σ\_s,adm erreicht**
@@ -9614,29 +9650,35 @@ $$
 **Zwängung auf Biegung**
 
 $$
-M_{s,adm} = 158.4\,\mathrm{kNm} \quad \ge \quad M_{Riss} = 116.7\,\mathrm{kNm}
+M_{s,adm} = 158.4\,\mathrm{kNm} \quad \ge \quad M_{Riss} = 119.4\,\mathrm{kNm}
 $$
 
 **Erfüllungsgrad**
 
 $$
-\alpha_{eff,ZB,\text{Zug oben}} = \frac{M_{s,adm}}{M_{Riss}} = \frac{158.4\,\mathrm{kNm}}{116.7\,\mathrm{kNm}} = 1.36 \quad \Rightarrow \quad \text{erfüllt}
+\alpha_{eff,ZB,\text{Zug oben}} = \frac{M_{s,adm}}{M_{Riss}} = \frac{158.4\,\mathrm{kNm}}{119.4\,\mathrm{kNm}} = 1.33 \quad \Rightarrow \quad \text{erfüllt}
 $$
 
 #### Zug links
 
 Gezogenster Betonpunkt: y = 0 mm, z = 0 mm (C30/37).
 
+**Rissaktive Dicke unter Biegung: höchstens die dünnste Wand im gezogenen Teil** *(SIA 262:2025, 4.4.1.3)*
+
+$$
+t = \min\left[\frac{h}{3};\ t_w\right] = \min\left[\frac{800\,\mathrm{mm}}{3};\ 150\,\mathrm{mm}\right] = 150\,\mathrm{mm}
+$$
+
 **Beiwert für die Höhe in Biegerichtung** *(SIA 262:2025, 4.4.1.3, (100))*
 
 $$
-k_t = \frac{1}{1 + 0.5 \cdot h/3} = \frac{1}{1 + 0.5 \cdot 0.8/3} = 0.882 \quad \left(h\ \text{in}\ \mathrm{m}\right)
+k_t = \frac{1}{1 + 0.5 \cdot t} = \frac{1}{1 + 0.5 \cdot 0.15} = 0.93 \quad \left(t\ \text{in}\ \mathrm{m}\right)
 $$
 
 **Wirksame Zugfestigkeit** *(SIA 262:2025, 4.4.1.3, (99))*
 
 $$
-f_{ct,eff} = k_t \cdot f_{ctm} = 0.882 \cdot 2.9\,\mathrm{N}/\mathrm{mm}^{2} = 2.56\,\mathrm{N}/\mathrm{mm}^{2}
+f_{ct,eff} = k_t \cdot f_{ctm} = 0.93 \cdot 2.9\,\mathrm{N}/\mathrm{mm}^{2} = 2.7\,\mathrm{N}/\mathrm{mm}^{2}
 $$
 
 **Widerstandsmoment zum gezogensten Betonpunkt**
@@ -9652,7 +9694,7 @@ $$
 **Rissmoment des ungerissenen Querschnitts** *(SIA 262:2025, 4.4.2.3.4, Tabelle 17)*
 
 $$
-M_{Riss} = f_{ct,eff} \cdot W = 2.56\,\mathrm{N}/\mathrm{mm}^{2} \cdot 56.19\,\cdot 10^{6}\,\mathrm{mm}^{3} = 143.8\,\mathrm{kNm}
+M_{Riss} = f_{ct,eff} \cdot W = 2.7\,\mathrm{N}/\mathrm{mm}^{2} \cdot 56.19\,\cdot 10^{6}\,\mathrm{mm}^{3} = 151.6\,\mathrm{kNm}
 $$
 
 **Moment, bei dem der erste gezogene Stab σ\_s,adm erreicht**
@@ -9682,29 +9724,35 @@ $$
 **Zwängung auf Biegung**
 
 $$
-M_{s,adm} = 277.2\,\mathrm{kNm} \quad \ge \quad M_{Riss} = 143.8\,\mathrm{kNm}
+M_{s,adm} = 277.2\,\mathrm{kNm} \quad \ge \quad M_{Riss} = 151.6\,\mathrm{kNm}
 $$
 
 **Erfüllungsgrad**
 
 $$
-\alpha_{eff,ZB,\text{Zug links}} = \frac{M_{s,adm}}{M_{Riss}} = \frac{277.2\,\mathrm{kNm}}{143.8\,\mathrm{kNm}} = 1.93 \quad \Rightarrow \quad \text{erfüllt}
+\alpha_{eff,ZB,\text{Zug links}} = \frac{M_{s,adm}}{M_{Riss}} = \frac{277.2\,\mathrm{kNm}}{151.6\,\mathrm{kNm}} = 1.83 \quad \Rightarrow \quad \text{erfüllt}
 $$
 
 #### Zug rechts
 
 Gezogenster Betonpunkt: y = 800 mm, z = 0 mm (C30/37).
 
+**Rissaktive Dicke unter Biegung: höchstens die dünnste Wand im gezogenen Teil** *(SIA 262:2025, 4.4.1.3)*
+
+$$
+t = \min\left[\frac{h}{3};\ t_w\right] = \min\left[\frac{800\,\mathrm{mm}}{3};\ 150\,\mathrm{mm}\right] = 150\,\mathrm{mm}
+$$
+
 **Beiwert für die Höhe in Biegerichtung** *(SIA 262:2025, 4.4.1.3, (100))*
 
 $$
-k_t = \frac{1}{1 + 0.5 \cdot h/3} = \frac{1}{1 + 0.5 \cdot 0.8/3} = 0.882 \quad \left(h\ \text{in}\ \mathrm{m}\right)
+k_t = \frac{1}{1 + 0.5 \cdot t} = \frac{1}{1 + 0.5 \cdot 0.15} = 0.93 \quad \left(t\ \text{in}\ \mathrm{m}\right)
 $$
 
 **Wirksame Zugfestigkeit** *(SIA 262:2025, 4.4.1.3, (99))*
 
 $$
-f_{ct,eff} = k_t \cdot f_{ctm} = 0.882 \cdot 2.9\,\mathrm{N}/\mathrm{mm}^{2} = 2.56\,\mathrm{N}/\mathrm{mm}^{2}
+f_{ct,eff} = k_t \cdot f_{ctm} = 0.93 \cdot 2.9\,\mathrm{N}/\mathrm{mm}^{2} = 2.7\,\mathrm{N}/\mathrm{mm}^{2}
 $$
 
 **Widerstandsmoment zum gezogensten Betonpunkt**
@@ -9720,7 +9768,7 @@ $$
 **Rissmoment des ungerissenen Querschnitts** *(SIA 262:2025, 4.4.2.3.4, Tabelle 17)*
 
 $$
-M_{Riss} = f_{ct,eff} \cdot W = 2.56\,\mathrm{N}/\mathrm{mm}^{2} \cdot 56.19\,\cdot 10^{6}\,\mathrm{mm}^{3} = 143.8\,\mathrm{kNm}
+M_{Riss} = f_{ct,eff} \cdot W = 2.7\,\mathrm{N}/\mathrm{mm}^{2} \cdot 56.19\,\cdot 10^{6}\,\mathrm{mm}^{3} = 151.6\,\mathrm{kNm}
 $$
 
 **Moment, bei dem der erste gezogene Stab σ\_s,adm erreicht**
@@ -9750,13 +9798,13 @@ $$
 **Zwängung auf Biegung**
 
 $$
-M_{s,adm} = 211\,\mathrm{kNm} \quad \ge \quad M_{Riss} = 143.8\,\mathrm{kNm}
+M_{s,adm} = 211\,\mathrm{kNm} \quad \ge \quad M_{Riss} = 151.6\,\mathrm{kNm}
 $$
 
 **Erfüllungsgrad**
 
 $$
-\alpha_{eff,ZB,\text{Zug rechts}} = \frac{M_{s,adm}}{M_{Riss}} = \frac{211\,\mathrm{kNm}}{143.8\,\mathrm{kNm}} = 1.47 \quad \Rightarrow \quad \text{erfüllt}
+\alpha_{eff,ZB,\text{Zug rechts}} = \frac{M_{s,adm}}{M_{Riss}} = \frac{211\,\mathrm{kNm}}{151.6\,\mathrm{kNm}} = 1.39 \quad \Rightarrow \quad \text{erfüllt}
 $$
 
 Massgebend: Zug oben (kleinster Erfüllungsgrad).
@@ -21004,7 +21052,7 @@ Querschnittsanalyse «Kastenträger», Zug unten, Präzise ohne Vereinfachung, �
 **Rissmoment bei dieser Normalkraft**
 
 $$
-M_{Riss} = 130.1\,\mathrm{kNm}
+M_{Riss} = 132.8\,\mathrm{kNm}
 $$
 
 Das Moment liegt über dem Rissmoment: der Querschnitt gilt gerissen.
@@ -58928,7 +58976,7 @@ $$
 
 Eine aufgezwungene oder behinderte Verkürzung zieht den Querschnitt, bis er reisst. Die Kraft, die der Beton dabei abgibt, muss die Bewehrung übernehmen – ohne über die zulässige Stahlspannung zu kommen; so bleiben die Risse fein. Nicht zu verwechseln mit dem Nachweis gegen sprödes Versagen: dort steht der Widerstand gegen die Rissbeanspruchung.
 
-Am gezeichneten Querschnitt reisst der ganze Beton, und alle Stäbe teilen sich seine Risskraft, jeder bis zu seiner zulässigen Spannung. Die rissaktive Dicke t ist die kleinere Abmessung des umschreibenden Rechtecks. Die Norm nimmt die kleinste Abmessung des gezogenen Teils: bei einem Rechteck dasselbe, bei anderen Formen ist es eine Annahme.
+Am gezeichneten Querschnitt reisst der ganze Beton, und alle Stäbe teilen sich seine Risskraft, jeder bis zu seiner zulässigen Spannung. Die rissaktive Dicke t ist die kleinste Abmessung des Betons: bei einem vollen Querschnitt die kleinere Seite des umschreibenden Rechtecks, bei einem mit Stegen und Platten die dünnste Wand.
 
 Eine verschmierte Linie mit ihrer Fläche von Hand hat keinen Durchmesser – sie bekommt einen fiktiven, als lägen ihre Stäbe 150 mm auseinander (Annahme). Eine aus ⌀ und Teilung behält ihren ⌀.
 
@@ -58974,10 +59022,10 @@ $$
 N_{s,adm,2,x} = A_{s,2,x} \cdot \sigma_{s,adm,2,x}
 $$
 
-**Rissaktive Dicke: die kleinere Abmessung, höchstens 500 mm** *(SIA 262:2025, 4.4.2.3.7)*
+**Rissaktive Dicke: die dünnste Wand, höchstens 500 mm** *(SIA 262:2025, 4.4.2.3.7)*
 
 $$
-t = \min\left[500\,\mathrm{mm};\ b;\ h\right]
+t = \min\left[500\,\mathrm{mm};\ b;\ h;\ t_w\right]
 $$
 
 **Linie 3: verschmiert, als Stäbe mit 150 mm Teilung**
@@ -58990,6 +59038,12 @@ $$
 
 $$
 N_{s,adm} = A_{s,1} \cdot \sigma_{s,adm,1} + A_{s,2} \cdot \sigma_{s,adm,2} + A_{s,3} \cdot \sigma_{s,adm,3} + A_{s,4} \cdot \sigma_{s,adm,4} + A_{s,5} \cdot \sigma_{s,adm,5}
+$$
+
+**Rissaktive Dicke: die kleinere Abmessung** *(SIA 262:2025, 4.4.1.3)*
+
+$$
+t = \min\left[b;\ h\right]
 $$
 
 **Aufnehmbare Risskraft** *(SIA 262:2025, Tabelle 17)*
@@ -59038,7 +59092,7 @@ $$
 
 Unter Zug reisst ein zu schwach bewehrter Querschnitt und versagt im selben Augenblick: die Kraft, die der Beton beim Reissen abgibt, kann die Bewehrung nicht übernehmen. Nachgewiesen wird darum, dass ihr Widerstand die Risskraft übertrifft – mit f\_yd, nicht mit der zulässigen Spannung der Zwängung. Die Begrenzung massiger Bauteile auf 500 mm gilt der Rissbreite (SIA 262:2025, 4.4.2.3.7), nicht dem Widerstand: hier reisst der ganze Querschnitt.
 
-Am gezeichneten Querschnitt reisst der ganze Beton, und alle Stäbe zusammen tragen seine Risskraft, jeder bis zu seinem f\_yd. Die rissaktive Dicke t ist die kleinere Abmessung des umschreibenden Rechtecks. Die Norm nimmt die kleinste Abmessung des gezogenen Teils: bei einem Rechteck dasselbe, bei anderen Formen ist es eine Annahme.
+Am gezeichneten Querschnitt reisst der ganze Beton, und alle Stäbe zusammen tragen seine Risskraft, jeder bis zu seinem f\_yd. Die rissaktive Dicke t ist die kleinste Abmessung des Betons: bei einem vollen Querschnitt die kleinere Seite des umschreibenden Rechtecks, bei einem mit Stegen und Platten die dünnste Wand.
 
 **Rissaktive Plattendicke** *(SIA 262:2025, 4.4.1.3)*
 
@@ -59052,10 +59106,10 @@ $$
 N_{Rd,2,x} = A_{s,2,x} \cdot f_{yd}
 $$
 
-**Rissaktive Dicke: die kleinere Abmessung** *(SIA 262:2025, 4.4.1.3)*
+**Rissaktive Dicke: die dünnste Wand** *(SIA 262:2025, 4.4.1.3)*
 
 $$
-t = \min\left[b;\ h\right]
+t = \min\left[b;\ h;\ t_w\right]
 $$
 
 **Risskraft des ganzen Querschnitts** *(SIA 262:2025, 4.3.1.2)*
@@ -59888,6 +59942,12 @@ $$
 
 $$
 M_{Rd}(N = 0) \ge M_{Riss} = f_{ct,eff} \cdot W
+$$
+
+**Rissaktive Dicke unter Biegung: höchstens die dünnste Wand im gezogenen Teil** *(SIA 262:2025, 4.4.1.3)*
+
+$$
+t = \min\left[\frac{h}{3};\ t_w\right]
 $$
 
 **Widerstandsmoment zum gezogensten Betonpunkt**
@@ -63595,10 +63655,10 @@ $$
 | Biegung und Normalkraft | Tragsicherheit, L7 bei x = 0.00 m | $M_{Rd} = 349.0\,\mathrm{kNm}$ | $M_{Ed} = 27.9\,\mathrm{kNm}$ | $12.52$ |
 | Biegung und Normalkraft | Tragsicherheit, L7 bei x = 7.21 m | $M_{Rd} = 323.2\,\mathrm{kNm}$ | $M_{Ed} = 22.7\,\mathrm{kNm}$ | $14.22$ |
 | Duktilität | Zug links | $\left(x/d\right)_{max} = 0.350$ | $x/d = 0.168$ | $2.09$ |
-| Sprödes Versagen | Zug oben | $M_{Rd} = 207.6\,\mathrm{kNm}$ | $M_{Riss} = 116.7\,\mathrm{kNm}$ | $1.78$ |
-| Sprödes Versagen unter Zug | ganzer Querschnitt | $N_{Rd} = 1082.9\,\mathrm{kN}$ | $N_{Riss} = 736.2\,\mathrm{kN}$ | $1.47$ |
-| Risse: Zwängung Normalkraft | ganzer Querschnitt | $N_{s,adm} = 1032.4\,\mathrm{kN}$ | $N_{Riss} = 765.6\,\mathrm{kN}$ | $1.35$ |
-| Risse: Zwängung Biegung | Zug oben | $M_{s,adm} = 158.4\,\mathrm{kNm}$ | $M_{Riss} = 116.7\,\mathrm{kNm}$ | $1.36$ |
+| Sprödes Versagen | Zug oben | $M_{Rd} = 207.6\,\mathrm{kNm}$ | $M_{Riss} = 119.4\,\mathrm{kNm}$ | $1.74$ |
+| Sprödes Versagen unter Zug | ganzer Querschnitt | $N_{Rd} = 1082.9\,\mathrm{kN}$ | $N_{Riss} = 890.2\,\mathrm{kN}$ | $1.22$ |
+| Risse: Zwängung Normalkraft | ganzer Querschnitt | $N_{s,adm} = 1032.4\,\mathrm{kN}$ | $N_{Riss} = 890.2\,\mathrm{kN}$ | $1.16$ |
+| Risse: Zwängung Biegung | Zug oben | $M_{s,adm} = 158.4\,\mathrm{kNm}$ | $M_{Riss} = 119.4\,\mathrm{kNm}$ | $1.33$ |
 | Risse: Quasi-ständige Lastfälle | Feld (60 %) | $\sigma_{s,adm,2} = 404\,\mathrm{N}/\mathrm{mm}^{2}$ | $\sigma_s = 249\,\mathrm{N}/\mathrm{mm}^{2}$ | $1.62$ |
 | Risse: Quasi-ständige Lastfälle | Schief (60 %) | $\sigma_{s,adm,2} = 404\,\mathrm{N}/\mathrm{mm}^{2}$ | $\sigma_s = 14\,\mathrm{N}/\mathrm{mm}^{2}$ | $28.29$ |
 | Risse: Quasi-ständige Lastfälle | Tragsicherheit, L7 bei x = 3.77 m (60 %) | $\sigma_{s,adm,2} = 404\,\mathrm{N}/\mathrm{mm}^{2}$ | $\sigma_s = 56\,\mathrm{N}/\mathrm{mm}^{2}$ | $7.19$ |
@@ -67630,7 +67690,7 @@ Mindestens ein Nachweis ist nicht erfüllt.
 | Erfüllungsgrad Biegung und Normalkraft – Tragsicherheit, L7 bei x = 0.00 m | $\alpha_{eff,\text{Tragsicherheit, L7 bei x = 0.00 m}}$ | $12.52$ |  | berechnet |
 | Erfüllungsgrad Biegung und Normalkraft – Tragsicherheit, L7 bei x = 3.77 m | $\alpha_{eff,\text{Tragsicherheit, L7 bei x = 3.77 m}}$ | $4.51$ |  | berechnet |
 | Erfüllungsgrad Biegung und Normalkraft – Tragsicherheit, L7 bei x = 7.21 m | $\alpha_{eff,\text{Tragsicherheit, L7 bei x = 7.21 m}}$ | $14.22$ |  | berechnet |
-| Erfüllungsgrad Rissnormalkraft – ganzer Querschnitt | $\alpha_{eff,NR}$ | $1.35$ |  | berechnet |
+| Erfüllungsgrad Rissnormalkraft – ganzer Querschnitt | $\alpha_{eff,NR}$ | $1.16$ |  | berechnet |
 | Erfüllungsgrad Stahlspannung gegen Fliessen – Feld (70 %) | $\alpha_{eff,\sigma,\text{Feld (70 \%)}}$ | $1.22$ |  | berechnet |
 | Erfüllungsgrad Stahlspannung gegen Fliessen – Häufig schief | $\alpha_{eff,\sigma,\text{Häufig schief}}$ | $2.45$ |  | berechnet |
 | Erfüllungsgrad Stahlspannung gegen Fliessen – Schief (70 %) | $\alpha_{eff,\sigma,\text{Schief (70 \%)}}$ | $20.79$ |  | berechnet |
@@ -67643,11 +67703,11 @@ Mindestens ein Nachweis ist nicht erfüllt.
 | Erfüllungsgrad Stahlspannung aus Rissbreite – Tragsicherheit, L7 bei x = 0.00 m (60 %) | $\alpha_{eff,\sigma,w,\text{Tragsicherheit, L7 bei x = 0.00 m (60 \%)}}$ | $144.66$ |  | berechnet |
 | Erfüllungsgrad Stahlspannung aus Rissbreite – Tragsicherheit, L7 bei x = 3.77 m (60 %) | $\alpha_{eff,\sigma,w,\text{Tragsicherheit, L7 bei x = 3.77 m (60 \%)}}$ | $7.19$ |  | berechnet |
 | Erfüllungsgrad Stahlspannung aus Rissbreite – Tragsicherheit, L7 bei x = 7.21 m (60 %) | $\alpha_{eff,\sigma,w,\text{Tragsicherheit, L7 bei x = 7.21 m (60 \%)}}$ | $178.27$ |  | berechnet |
-| Erfüllungsgrad sprödes Versagen – Zug links | $\alpha_{eff,Riss,\text{Zug links}}$ | $2.93$ |  | berechnet |
-| Erfüllungsgrad sprödes Versagen – Zug oben | $\alpha_{eff,Riss,\text{Zug oben}}$ | $1.78$ |  | berechnet |
-| Erfüllungsgrad sprödes Versagen – Zug rechts | $\alpha_{eff,Riss,\text{Zug rechts}}$ | $2.53$ |  | berechnet |
-| Erfüllungsgrad sprödes Versagen – Zug unten | $\alpha_{eff,Riss,\text{Zug unten}}$ | $3.19$ |  | berechnet |
-| Erfüllungsgrad sprödes Versagen unter Zug – ganzer Querschnitt | $\alpha_{eff,SZ}$ | $1.47$ |  | berechnet |
+| Erfüllungsgrad sprödes Versagen – Zug links | $\alpha_{eff,Riss,\text{Zug links}}$ | $2.78$ |  | berechnet |
+| Erfüllungsgrad sprödes Versagen – Zug oben | $\alpha_{eff,Riss,\text{Zug oben}}$ | $1.74$ |  | berechnet |
+| Erfüllungsgrad sprödes Versagen – Zug rechts | $\alpha_{eff,Riss,\text{Zug rechts}}$ | $2.40$ |  | berechnet |
+| Erfüllungsgrad sprödes Versagen – Zug unten | $\alpha_{eff,Riss,\text{Zug unten}}$ | $3.12$ |  | berechnet |
+| Erfüllungsgrad sprödes Versagen unter Zug – ganzer Querschnitt | $\alpha_{eff,SZ}$ | $1.22$ |  | berechnet |
 | Moment der Längszugkraft um y – Feld | $\Delta M_y$ | $0$ | kNm | berechnet |
 | Moment der Längszugkraft um z – Feld | $\Delta M_z$ | $-52$ | kNm | berechnet |
 | Längszugkraft aus Querkraft und Torsion – Feld | $\Delta N$ | $664$ | kN | berechnet |
@@ -67668,10 +67728,10 @@ Mindestens ein Nachweis ist nicht erfüllt.
 | Moment der Längszugkraft um z – Tragsicherheit, L7 bei x = 7.21 m | $\Delta M_z$ | $-21.6$ | kNm | berechnet |
 | Längszugkraft aus Querkraft und Torsion – Tragsicherheit, L7 bei x = 7.21 m | $\Delta N$ | $186.4$ | kN | berechnet |
 | Erfüllungsgrad Querkraft und Torsion – Tragsicherheit, L7 bei x = 7.21 m | $\alpha_{eff,V,\text{Tragsicherheit, L7 bei x = 7.21 m}}$ | $4.31$ |  | berechnet |
-| Erfüllungsgrad Zwängung auf Biegung – Zug links | $\alpha_{eff,ZB,\text{Zug links}}$ | $1.93$ |  | berechnet |
-| Erfüllungsgrad Zwängung auf Biegung – Zug oben | $\alpha_{eff,ZB,\text{Zug oben}}$ | $1.36$ |  | berechnet |
-| Erfüllungsgrad Zwängung auf Biegung – Zug rechts | $\alpha_{eff,ZB,\text{Zug rechts}}$ | $1.47$ |  | berechnet |
-| Erfüllungsgrad Zwängung auf Biegung – Zug unten | $\alpha_{eff,ZB,\text{Zug unten}}$ | $2.43$ |  | berechnet |
+| Erfüllungsgrad Zwängung auf Biegung – Zug links | $\alpha_{eff,ZB,\text{Zug links}}$ | $1.83$ |  | berechnet |
+| Erfüllungsgrad Zwängung auf Biegung – Zug oben | $\alpha_{eff,ZB,\text{Zug oben}}$ | $1.33$ |  | berechnet |
+| Erfüllungsgrad Zwängung auf Biegung – Zug rechts | $\alpha_{eff,ZB,\text{Zug rechts}}$ | $1.39$ |  | berechnet |
+| Erfüllungsgrad Zwängung auf Biegung – Zug unten | $\alpha_{eff,ZB,\text{Zug unten}}$ | $2.37$ |  | berechnet |
 | Schwerpunkt, y | $y_S$ | $400$ | mm | berechnet |
 | Schwerpunkt, z | $z_S$ | $300$ | mm | berechnet |
 | Fläche des Bruttoquerschnitts | $A$ | $250000$ | mm² | berechnet |

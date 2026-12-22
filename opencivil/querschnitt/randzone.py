@@ -53,7 +53,7 @@ def flaechen_am_rand(polygone: Sequence[Sequence[Punkt]], eltern: Sequence[Optio
     es Material hat; eine Aussparung besitzt nichts, ihre Flaeche ist null.
     """
     kinder = [[c for c, e in enumerate(eltern) if e == i] for i in range(len(polygone))]
-    kanten = _randkanten(polygone, eltern, traegt)
+    kanten = randkanten(polygone, eltern, traegt)
     hoehen = _bandgrenzen(polygone, kanten, abstand)
     gesamt = hoehen[-1] - hoehen[0]
     flaechen = [0.0] * len(polygone)
@@ -82,7 +82,7 @@ def _kanten(punkte: Sequence[Punkt]) -> List[Kante]:
     return [(punkte[i - 1], punkte[i]) for i in range(len(punkte))]
 
 
-def _randkanten(polygone: Sequence[Sequence[Punkt]], eltern: Sequence[Optional[int]],
+def randkanten(polygone: Sequence[Sequence[Punkt]], eltern: Sequence[Optional[int]],
                 traegt: Sequence[bool]) -> List[Kante]:
     """
     Die Kanten zwischen Material und Leere. Ein Polygon traegt sie bei, wenn

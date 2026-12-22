@@ -1,5 +1,5 @@
 ---
-erzeugt: e044e84d6164
+erzeugt: a413a539a486
 art: formel
 tags: [formel]
 normstelle: ["SIA 262:2025, 4.3.1.2", "SIA 262:2025, 4.4.2.3.4, Tabelle 17"]
@@ -39,7 +39,7 @@ $$
 Mit den Zahlen aus dem Prüfprojekt «Jeder Nachweis»:
 
 $$
-M_{Riss} = f_{ct,eff} \cdot W = 2.64\,\mathrm{N}/\mathrm{mm}^{2} \cdot 44.25\,\cdot 10^{6}\,\mathrm{mm}^{3} = 116.7\,\mathrm{kNm}
+M_{Riss} = f_{ct,eff} \cdot W = 2.7\,\mathrm{N}/\mathrm{mm}^{2} \cdot 44.25\,\cdot 10^{6}\,\mathrm{mm}^{3} = 119.4\,\mathrm{kNm}
 $$
 
 ## Im Code

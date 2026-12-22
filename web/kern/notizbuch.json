@@ -5347,6 +5347,19 @@
       ]
     },
     {
+      "name": "Rissaktive Dicke unter Biegung",
+      "pfad": "Formelsammlung/Formeln/Rissaktive Dicke unter Biegung.md",
+      "art": "formel",
+      "zeichen": [
+        "t"
+      ],
+      "themen": [
+        "Sprödes Versagen je Richtung",
+        "Zwängung auf Biegung",
+        "Spannung-Dehnung-Analyse"
+      ]
+    },
+    {
       "name": "Rissaktive Plattendicke",
       "pfad": "Formelsammlung/Formeln/Rissaktive Plattendicke.md",
       "art": "formel",
@@ -12856,12 +12869,14 @@
         "Vorspannung.M_z",
         "Vorspannung.ids",
         "Bruttoquerschnitt",
+        "Bruttoquerschnitt.wanddicke",
         "Bruttoquerschnitt.traegheit",
         "Bruttoquerschnitt.ausdehnung",
         "Bruttoquerschnitt.einheitsspannung",
         "Bruttoquerschnitt.vorspannung_an",
         "rissbezuege",
         "bruttoquerschnitt",
+        "waende_von",
         "_vorspannung",
         "bruttoquerschnitt_rechteck",
         "Rissmoment",
@@ -12870,6 +12885,8 @@
         "rissnormalkraft",
         "protokoll_spannung_ungerissen",
         "protokoll_traegheit",
+        "protokoll_dicke_unter_biegung",
+        "wert_wanddicke",
         "protokoll_ecke",
         "protokoll_widerstandsmoment",
         "protokoll_vorspannung",
@@ -15697,7 +15714,7 @@
       "kurz": "der Beton nahe am Rand eines gezeichneten Querschnitts.",
       "stichworte": [
         "flaechen_am_rand",
-        "_randkanten",
+        "randkanten",
         "_deckung",
         "_reste",
         "_bandgrenzen",
@@ -15873,6 +15890,20 @@
         "_nichts",
         "_unten_oben",
         "vorlage"
+      ]
+    },
+    {
+      "name": "opencivil.querschnitt.wanddicke",
+      "pfad": "Python/opencivil.querschnitt.wanddicke.md",
+      "art": "modul",
+      "kurz": "wie dick die duennste Wand eines Querschnitts ist.",
+      "stichworte": [
+        "Waende",
+        "Waende.duennste",
+        "waende",
+        "_eigene_flaeche",
+        "_geteilt",
+        "_treffer"
       ]
     },
     {

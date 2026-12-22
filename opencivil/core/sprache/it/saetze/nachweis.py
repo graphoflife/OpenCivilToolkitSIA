@@ -1661,14 +1661,6 @@ SAETZE: Dict[str, str] = {
             "La forza massima [Spannglied:nel]: con [Verbund:sg] fino [Fliessgrenze:al], senza "
             "[Verbund:sg] quella dopo il tesaggio"),
     (
-        "Die rissaktive Dicke t ist die kleinere Abmessung des umschreibenden Rechtecks. Die Norm "
-        "nimmt die kleinste Abmessung des gezogenen Teils: bei einem Rechteck dasselbe, bei "
-        "anderen Formen ist es eine Annahme."):
-        (
-            "Lo spessore t attivo ai fini della fessurazione è la dimensione minore del rettangolo"
-            " circoscritto. [Norm:Il] prende la dimensione minima della parte tesa: per un "
-            "rettangolo è lo stesso, per altre forme è [Annahme:un]."),
-    (
         "Dieselbe Wahl wie die Tragsicherheit: der Momentenwiderstand bei der Druckkraft kommt aus"
         " deren Resistenzlinie."):
         (
@@ -3396,4 +3388,21 @@ SAETZE: Dict[str, str] = {
         (
             "gettato direttamente contro [Boden:il] almeno {boden} mm, su un sottofondo preparato "
             "{untergrund} mm, su un magrone ben spianato come secondo l’ambiente ({stelle})"),
+    (
+        "Die rissaktive Dicke t ist die kleinste Abmessung des Betons: bei einem vollen "
+        "Querschnitt die kleinere Seite des umschreibenden Rechtecks, bei einem mit Stegen und "
+        "Platten die dünnste Wand."):
+        (
+            "Lo spessore t attivo ai fini della fessurazione è la dimensione minima [Beton:del]: "
+            "per una [Querschnitt:sg] piena il lato minore del rettangolo circoscritto, per una "
+            "con [Steg:pl] e [Platte:pl] [Wand:il] più sottile."),
+    "Rissaktive Dicke unter Biegung: höchstens die dünnste Wand im gezogenen Teil":
+        (
+            "Spessore attivo per la fessurazione a [Biegung:sg]: al massimo [Wand:il] più sottile "
+            "della parte tesa"),
+    "Rissaktive Dicke: die dünnste Wand":
+        "Spessore attivo per la fessurazione: [Wand:il] più sottile",
+    "Rissaktive Dicke: die dünnste Wand, höchstens 500 mm":
+        "Spessore attivo per la fessurazione: [Wand:il] più sottile, al massimo 500 mm",
+    "Dicke der dünnsten Wand": "Spessore [Wand:del] più sottile",
 }

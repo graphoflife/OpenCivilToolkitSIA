@@ -90,19 +90,9 @@ SAETZE: Dict[str, str] = {
         "M_Rd at N = 0 per direction against the [Rissmoment:sg] of the gross [Querschnitt:sg]",
     "M_Rd nach Werkstoffwahl, M_Riss mit f_ct,eff = k_t·f_ctm":
         "M_Rd according to the selected [Werkstoff:pl], M_Riss with f_ct,eff = k_t·f_ctm",
-    (
-        "der ganze Querschnitt reisst: Σ A_c·k_t·f_ctm, t = kleinere Abmessung; gegen alle Stäbe "
-        "mit f_yd, ohne Begrenzung auf 500 mm"):
-        (
-            "the whole [Querschnitt:sg] is cracked: Σ A_c·k_t·f_ctm, t = smaller dimension; "
-            "against all bars at f_yd, without the limit of 500 mm"),
     "je Fall zur gewählten Zugseite": "per case, towards the selected tension side",
     "vom gedrückten Rand bis zum entferntesten Stab in Zugrichtung":
         "from the compressed [Rand:sg] to the farthest bar in the direction of tension",
-    "der ganze Querschnitt reisst: Σ A_c·k_t·f_ctm, t = kleinere Abmessung; gegen alle Stäbe":
-        (
-            "the whole [Querschnitt:sg] is cracked: Σ A_c·k_t·f_ctm, t = smaller dimension; "
-            "against all bars"),
     "nur massige Bauteile: Beton bis 250 mm vom Rand, k_t für 500 mm (SIA 262:2025, 4.4.2.3.7)":
         (
             "massive [Bauteil:pl] only: [Beton:sg] up to 250 mm from the [Rand:sg], k_t for 500 mm"
@@ -284,4 +274,14 @@ SAETZE: Dict[str, str] = {
             "the steel alone, per direction against V_Rd of the [Profil:pl]; above half of V_Rd, "
             "the [Blech:pl] carrying it count for M-N with only 1 − (V/V_Rd)²"),
     "nicht nachgewiesen": "not verified",
+    "der ganze Querschnitt reisst: Σ A_c·k_t·f_ctm, t = kleinste Abmessung; gegen alle Stäbe":
+        (
+            "the whole [Querschnitt:sg] is cracked: Σ A_c·k_t·f_ctm, t = smallest dimension; "
+            "against all bars"),
+    (
+        "der ganze Querschnitt reisst: Σ A_c·k_t·f_ctm, t = kleinste Abmessung; gegen alle Stäbe "
+        "mit f_yd, ohne Begrenzung auf 500 mm"):
+        (
+            "the whole [Querschnitt:sg] is cracked: Σ A_c·k_t·f_ctm, t = smallest dimension; "
+            "against all bars at f_yd, without the limit of 500 mm"),
 }

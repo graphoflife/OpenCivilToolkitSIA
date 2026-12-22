@@ -173,7 +173,7 @@ const VORRAT = {
     "web/js/qa_umriss.js?v=b15b0bf80cee",
     "web/js/qa_vorlagen.js?v=ee2bd0bd03a6",
     "web/js/qa_zeichnung.js?v=b93f3099a755",
-    "web/js/querschnittsanalyse.js?v=ef1d86a456d4",
+    "web/js/querschnittsanalyse.js?v=76415b2234e7",
     "web/js/setzung.js?v=666133b64242",
     "web/js/sinnbilder.js?v=5a805684b2a0",
     "web/js/sinnbilder_balkensystem.js?v=5dd5e79f5dd3",
@@ -197,11 +197,11 @@ const VORRAT = {
     "web/js/variablen.js?v=7af545f1ee32",
     "web/js/zeichnen.js?v=d91a92918ea8",
     "web/js/zustand.js?v=576f897ee775",
-    "web/kern/notizbuch.json?v=6ede4a3d722e",
-    "web/kern/quellen.json?v=106efdfb15c9",
-    "web/sprachen/en.json?v=2613cdd0999d",
-    "web/sprachen/fr.json?v=adfeb9ebad75",
-    "web/sprachen/it.json?v=bfc91b2fe49e"
+    "web/kern/notizbuch.json?v=577f7e3bcbb6",
+    "web/kern/quellen.json?v=067673dd9ec1",
+    "web/sprachen/en.json?v=bccf77217846",
+    "web/sprachen/fr.json?v=a620de5e04ee",
+    "web/sprachen/it.json?v=94c7d93dd3b2"
   ],
   "fremd": {
     "web/vendor/jetbrains-mono/": {
