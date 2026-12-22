@@ -68,8 +68,8 @@ from opencivil.pfahl.pfahl import Kombination, Pfahl
 from opencivil.pfahl.steifigkeit import Steifigkeitsbefund, Verlauf
 from opencivil.querschnitt.werkstoffe import KENNWERTE, Gruppe, werkstoff
 from opencivil.querschnitt.fachwerk import (
-    ALPHA_MAX, ALPHA_MIN, K_C, REFERENZ_ALPHA_MAX, REFERENZ_ALPHA_MIN, REFERENZ_K_C, fachwerk,
-    guenstigste,
+    ALPHA_MAX, ALPHA_MIN, K_C, REFERENZ_ALPHA_MAX, REFERENZ_ALPHA_MIN, REFERENZ_K_C,
+    REFERENZ_LAENGSZUG, fachwerk, guenstigste,
 )
 from opencivil.querschnitt.interaktion import Querschnitt
 
@@ -84,7 +84,6 @@ REFERENZ_HEBELARM = "SIA 262:2025, 4.3.3.4.2"
 WENDEL = 0.7
 REFERENZ_WENDEL = "SIA 262:2025, 4.3.3.4.3, (45); 4.3.3.4.4"
 
-REFERENZ_LAENGSZUG = "SIA 262:2025, 4.3.3.4.11, (51)"
 REFERENZ_ETA = "SIA 267:2013, 9.5.2.4.1, (50)"
 REFERENZ_STAHL = "SIA 263:2013, 5.1.4.1, (41)"
 

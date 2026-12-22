@@ -1,5 +1,5 @@
 ---
-erzeugt: b587850d8f18
+erzeugt: 5139cb024464
 art: formel
 tags: [formel]
 ---
@@ -17,7 +17,7 @@ $$
 Mit den Zahlen aus dem Beispielprojekt:
 
 $$
-N_{Rd} = \sum F_i = 0\,\mathrm{kN}
+N_{Rd} = \sum F_i = 311.8\,\mathrm{kN}
 $$
 
 ## Im Code

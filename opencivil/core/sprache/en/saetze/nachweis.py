@@ -3407,4 +3407,13 @@ SAETZE: Dict[str, str] = {
     "Rissaktive Dicke: die dünnste Wand, höchstens 500 mm":
         "[Riss:Sg]-active thickness: the thinnest [Wand:sg], at most 500 mm",
     "Dicke der dünnsten Wand": "Thickness of the thinnest [Wand:sg]",
+    (
+        "Die Längszugkraft aus der Querkraft ist nicht nachgewiesen. Ihre Hälfte zieht zusätzlich "
+        "an der Längsbewehrung der Zugseite ({stelle}); Biegung und Normalkraft rechnen ohne sie."):
+        (
+            "The longitudinal [Zugkraft:sg] from the [Querkraft:sg] is not verified. Half of it "
+            "pulls additionally on the [Längsbewehrung:sg] of the tension side ({stelle}); "
+            "[Biegung:sg] and [Normalkraft:sg] are calculated without it."),
+    "Längszugkraft aus der Querkraft, je zur Hälfte an beiden Gurten":
+        "Longitudinal [Zugkraft:sg] from the [Querkraft:sg], half at each chord",
 }

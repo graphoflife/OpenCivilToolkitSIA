@@ -1,5 +1,5 @@
 ---
-erzeugt: d358c484f03d
+erzeugt: b8bf0294cf83
 art: formel
 tags: [formel]
 normstelle: ["SIA 263:2013, 5.1.1.2; 5.1.8", "SIA 264:2014, 5.1.2.1; 4.1.3"]
@@ -33,7 +33,7 @@ $$
 Mit den Zahlen aus dem Beispielprojekt:
 
 $$
-M_{Rd} = \sqrt{M_{y,Rd}^{2} + M_{z,Rd}^{2}} = \sqrt{\left(211.8\,\mathrm{kNm}\right)^{2} + \left(0\,\mathrm{kNm}\right)^{2}} = 211.8\,\mathrm{kNm}
+M_{Rd} = \sqrt{M_{y,Rd}^{2} + M_{z,Rd}^{2}} = \sqrt{\left(200.3\,\mathrm{kNm}\right)^{2} + \left(-17.3\,\mathrm{kNm}\right)^{2}} = 201.1\,\mathrm{kNm}
 $$
 
 Mit den Zahlen aus dem Prüfprojekt «Jeder Nachweis»:

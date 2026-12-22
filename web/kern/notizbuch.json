@@ -83,14 +83,14 @@
       "bereich": "Querschnittsanalyse"
     },
     {
-      "name": "Schiefe Biegung",
-      "pfad": "Formelsammlung/Themen/Schiefe Biegung.md",
+      "name": "Querkraft und Torsion",
+      "pfad": "Formelsammlung/Themen/Querkraft und Torsion.md",
       "art": "thema",
       "bereich": "Querschnittsanalyse"
     },
     {
-      "name": "Querkraft und Torsion",
-      "pfad": "Formelsammlung/Themen/Querkraft und Torsion.md",
+      "name": "Schiefe Biegung",
+      "pfad": "Formelsammlung/Themen/Schiefe Biegung.md",
       "art": "thema",
       "bereich": "Querschnittsanalyse"
     },
@@ -2340,8 +2340,8 @@
         "Biegung und Normalkraft",
         "Verformung",
         "Konstruktive Regeln",
-        "Schiefe Biegung",
         "Querkraft und Torsion",
+        "Schiefe Biegung",
         "Grundbruch",
         "Gleiten",
         "Setzung",
@@ -4069,7 +4069,8 @@
         "F_{tVd}"
       ],
       "themen": [
-        "Innerer Pfahlwiderstand quer"
+        "Innerer Pfahlwiderstand quer",
+        "Querkraft"
       ]
     },
     {
@@ -12694,7 +12695,9 @@
         "QuerkraftMitBuegeln.buegelwerte",
         "QuerkraftMitBuegeln.teilung_y",
         "QuerkraftMitBuegeln.protokoll_teilung_y",
-        "QuerkraftMitBuegeln.pruefe"
+        "QuerkraftMitBuegeln.pruefe",
+        "QuerkraftMitBuegeln._zieht_laengs",
+        "QuerkraftMitBuegeln.urteil_des_teils"
       ]
     },
     {

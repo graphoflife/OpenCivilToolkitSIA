@@ -166,7 +166,7 @@ def _stahlbeton(eintrag: QuerschnittsanalyseEintrag, analyse: Querschnittsanalys
     """
     Ein Querschnitt aus Stahlbeton nach SIA 262. Biegung und Normalkraft
     immer -- ihre Eckwerte gehoeren dem Querschnitt. Querkraft und Torsion,
-    sobald ein Lastfall sie hat oder die Laengszugkraft zaehlt. Duktilitaet,
+    sobald ein Lastfall sie hat. Duktilitaet,
     sproedes Versagen unter Biegung und unter Zug und die Zwaengungen immer,
     still, wenn ausgeschaltet -- wie bei der Platte. Ebenso die Stahlspannungen, sobald es Lastfaelle
     gibt (:func:`~opencivil.projekt.aufbau.kern.spannungsnachweise`), und
@@ -176,8 +176,7 @@ def _stahlbeton(eintrag: QuerschnittsanalyseEintrag, analyse: Querschnittsanalys
     lastfaelle = _lastfaelle(eintrag)
 
     schub = None
-    if any(schub_belastet(analyse.biegung, l) for l in lastfaelle) \
-            or (eintrag.laengszugkraft and lastfaelle):
+    if any(schub_belastet(analyse.biegung, l) for l in lastfaelle):
         schub = Schubwandnachweis(analyse, lastfaelle, mit_laengszug=eintrag.laengszugkraft)
         aufbau.eintragen(teil, "qa_schub", eintrag.kennung, schub)
     aufbau.eintragen(teil, "qa_biegung", eintrag.kennung, SchiefeBiegung(

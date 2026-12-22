@@ -1,5 +1,5 @@
 ---
-erzeugt: b92839de7fca
+erzeugt: 169f6b59cd3f
 art: modul
 tags: [modul]
 ---
@@ -401,7 +401,7 @@ die Mitten nicht im Schwerpunkt, gibt das auch Momente:
 - `REFERENZ_ZELLE = 'SIA 262:2025, 4.3.5.2, (55), Figur 20'` – Wo die Torsion einer Zelle steht.
 - `REFERENZ_KRAFT = 'SIA 262:2025, 4.3.5.2, (55); 4.3.5.5'` – Wo die Kraft einer Wand steht: die Torsion als Kraft je Wand, mit der Querkraft zusammengezaehlt.
 - `REFERENZ_TORSION = 'SIA 262:2025, 4.3.5.2, (55); 4.3.5.5; 4.3.3.4.3, (45); 4.3.3.4.6, (4…` – Querkraft und Torsion zusammen: die Zelle, kombiniert nach 4.3.5.5, und je Wand das Fachwerk.
-- `REFERENZ_LAENGSZUG = 'SIA 262:2025, 4.3.3.4.11, (51); 4.3.5.4'` – Wo die Laengszugkraft aus dem Druckfeld steht.
+- `REFERENZ_LAENGSZUG = f'{LAENGSZUG_IM_FACHWERK}; 4.3.5.4'` – Wo die Laengszugkraft aus dem Druckfeld steht.
 - `KNOTEN_TOLERANZ = 1e-06` – Wann zwei Punkte im Graphen der Wandachsen derselbe Knoten sind, in Metern. Gezeichnet wird auf Millimeter; ein Tausendstel davon fasst alles Rundungsrauschen und trennt alles, was jemand absichtlich auseinanderlegt.
 - `A = TypeVar('A', bound=Wandachse)` – Eine Wandachse oder eine ganze Wand: die Zellen kommen mit dem zurueck, was man gibt.
 

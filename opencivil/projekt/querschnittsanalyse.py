@@ -205,7 +205,7 @@ class QuerschnittsanalyseEintrag(Querschnittsangaben, JeMaterial):
     alpha_max: int = groesste_neigung()
     """Die Grenzen der Druckfeldneigung in den Schubwaenden -- wie bei den Buegeln der Platte."""
 
-    laengszugkraft: bool = False
+    laengszugkraft: bool = True
     """
     Ob die Laengszugkraft aus Querkraft und Torsion in den M-N-Nachweis
     eingeht: das Druckfeld jeder Schubwand braucht in Laengsrichtung Zug.

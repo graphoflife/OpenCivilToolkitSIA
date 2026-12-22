@@ -1,6 +1,6 @@
 # Beispiel
 
-250 calculations carried out, 370 values determined.
+250 calculations carried out, 373 values determined.
 
 ## Derivation
 
@@ -1124,13 +1124,13 @@ $$
 
 | Element | $\text{Position}\ [\mathrm{mm}]$ | Reinforcement | Steel | $A_s\ [\mathrm{mm}^2]$ |
 | :--- | :--- | :--- | ---: | ---: |
-| Line 1 | $(50;\ 50) \rightarrow (250;\ 50)$ | $3 \varnothing 20\ @\ 100.0$ | B500B | $942$ |
+| Line 1 | $(50;\ 50) \rightarrow (250;\ 50)$ | $4 \varnothing 20\ @\ 66.7$ | B500B | $1257$ |
 | Line 2 | $(50;\ 550) \rightarrow (250;\ 550)$ | $2 \varnothing 12\ @\ 200.0$ | B500B | $226$ |
 
 **Steel area of the reinforcement**
 
 $$
-A_{s,tot} = 1169\,\mathrm{mm}^{2}
+A_{s,tot} = 1483\,\mathrm{mm}^{2}
 $$
 
 **Stirrup area per length of a shear wall (n legs)**
@@ -1147,111 +1147,6 @@ $$
 | Wall 2 | $(250;\ 50) \rightarrow (250;\ 550)$ | $500$ | $100$ | $1 \times \varnothing 10\ @\ 150$ | $524$ |
 | Wall 3 | $(250;\ 550) \rightarrow (50;\ 550)$ | $200$ | $100$ | $1 \times \varnothing 10\ @\ 150$ | $524$ |
 | Wall 4 | $(50;\ 550) \rightarrow (50;\ 50)$ | $500$ | $100$ | $1 \times \varnothing 10\ @\ 150$ | $524$ |
-
-**Strain plane and inner forces** *(SIA 262:2025, 4.3.2.3)*
-
-$$
-\varepsilon(y, z) = \varepsilon_0 + \kappa \cdot v \qquad v = n_y (y - y_S) + n_z (z - z_S) \qquad N = \int_A \sigma\,\mathrm{d}A \qquad M_y = -\int_A \sigma\,(z - z_S)\,\mathrm{d}A \qquad M_z = -\int_A \sigma\,(y - y_S)\,\mathrm{d}A
-$$
-
-**Degree of compliance at fixed axial force and fixed direction**
-
-$$
-\alpha_{eff} = \frac{M_{Rd}}{M_{Ed}} \qquad M = \sqrt{M_y^2 + M_z^2}
-$$
-
-**Constitutive law C30/37, Design values: parabola coefficient** *(SIA 262:2025, 4.2.1.6, (27); lower bound 1 by default)*
-
-$$
-k_{\sigma} = \max\left(1;\ \frac{E_{cm}}{400 \cdot f_{cd}}\right) = \max\left(1;\ \frac{33620\,\mathrm{N}/\mathrm{mm}^{2}}{400 \cdot 20\,\mathrm{N}/\mathrm{mm}^{2}}\right) = 4.2
-$$
-
-**Constitutive law C30/37, Design values: Concrete, parabola-rectangle** *(SIA 262:2025, 4.2.1.5, figure 12; 4.2.1.6, (27))*
-
-$$
-\sigma_c(\varepsilon_c) = \begin{cases} -f_{cd} \cdot \dfrac{k_\sigma\,\eta - \eta^2}{1 + (k_\sigma - 2)\,\eta} & 0 \le |\varepsilon_c| \le \varepsilon_{c1d},\ \eta = \dfrac{|\varepsilon_c|}{\varepsilon_{c1d}} \\[2ex] -f_{cd} & \varepsilon_{c1d} < |\varepsilon_c| \le \varepsilon_{c2d} \\[1ex] 0 & |\varepsilon_c| > \varepsilon_{c2d} \quad (\text{beyond the ultimate compressive strain}) \\[1ex] 0 & \varepsilon_c > 0 \quad (\text{tension, cracked}) \end{cases}
-$$
-
-**Constitutive law C30/37, Design values: Values of concrete**
-
-$$
-f_{cd} = 20\,\mathrm{N}/\mathrm{mm}^{2} \quad \varepsilon_{c1d} = 2\,\text{‰} \quad \varepsilon_{c2d} = 3.5\,\text{‰}
-$$
-
-**Constitutive law B500B, Design values: Steel, bilinear** *(SIA 262:2025, 4.2.2.2, figure 16; 4.2.2.5)*
-
-$$
-\sigma_s(\varepsilon_s) = \begin{cases} \min(E_s\,\varepsilon_s;\ f_{yd}) & 0 \le \varepsilon_s \le \varepsilon_{ud} \\[1ex] \max(E_s\,\varepsilon_s;\ -f_{yd}^{-}) & -\varepsilon_{ud} \le \varepsilon_s < 0 \\[1ex] 0 & |\varepsilon_s| > \varepsilon_{ud} \quad (\text{beyond the ultimate strain}) \end{cases}
-$$
-
-**Constitutive law B500B, Design values: Values of the steel**
-
-$$
-f_{yd} = 435\,\mathrm{N}/\mathrm{mm}^{2} \quad f_{yd}^{-} = 435\,\mathrm{N}/\mathrm{mm}^{2} \quad E_s = 200000\,\mathrm{N}/\mathrm{mm}^{2} \quad \varepsilon_{ud} = 4.5\,\%
-$$
-
-**Pure axial force**
-
-| Limit | Value |
-| :--- | ---: |
-| pure tension, uniform | $N_{Rd}^{+} = 508.1\,\mathrm{kN}$ |
-| pure compression, uniform | $N_{Rd}^{-} = -4044.1\,\mathrm{kN}$ |
-
-#### Feld
-
-**Action**
-
-| Action | Value |  |
-| :--- | ---: | :--- |
-| N\_Ed | $0.0$ | kN |
-| M\_y,Ed | $150.0$ | kNm |
-| M\_z,Ed | $0.0$ | kNm |
-
-Failure state: direction of tension n = (0.000; -1.000), -90.0° to the y-axis. The neutral axis is perpendicular to the direction of tension, 229.4 mm on the compression side of the centroid.
-
-**Strain plane**
-
-| $\varepsilon_0\ [\text{‰}]$ | $\kappa\ [\mathrm{1/m}]$ |
-| ---: | ---: |
-| $11.371$ | $0.04957$ |
-
-**Forces in the failure state – concrete as a resultant, reinforcement per element**
-
-| Part | $F\ [\mathrm{kN}]$ | $y\ [\mathrm{mm}]$ | $z\ [\mathrm{mm}]$ | $\varepsilon\ [\text{‰}]$ | $\sigma\ [\mathrm{N/mm^2}]$ |
-| :--- | ---: | ---: | ---: | ---: | ---: |
-| C30/37 | $-367.6$ | $150.0$ | $568.8$ | – | – |
-| Line 1 | $409.8$ | $150.0$ | $50.0$ | $23.76$ | $435$ |
-| Line 2 | $-42.2$ | $150.0$ | $550.0$ | $-1.02$ | $-204$ |
-
-**Check: axial force**
-
-$$
-N_{Rd} = \sum F_i = 0\,\mathrm{kN}
-$$
-
-**Check: moment about y**
-
-$$
-M_{y,Rd} = -\sum F_i \cdot (z_i - z_S) = 211.8\,\mathrm{kNm}
-$$
-
-**Check: moment about z**
-
-$$
-M_{z,Rd} = -\sum F_i \cdot (y_i - y_S) = 0\,\mathrm{kNm}
-$$
-
-**Resistance in the direction of the action**
-
-$$
-M_{Rd} = \sqrt{M_{y,Rd}^{2} + M_{z,Rd}^{2}} = \sqrt{\left(211.8\,\mathrm{kNm}\right)^{2} + \left(0\,\mathrm{kNm}\right)^{2}} = 211.8\,\mathrm{kNm}
-$$
-
-**Degree of compliance**
-
-$$
-\alpha_{eff,\text{Feld}} = \frac{M_{Rd}}{M_{Ed}} = \frac{211.8\,\mathrm{kNm}}{150\,\mathrm{kNm}} = 1.41 \quad \Rightarrow \quad \text{satisfied}
-$$
 
 **Shear force via the springs of the walls**
 
@@ -1339,12 +1234,133 @@ $$
 \alpha_{eff,V,\text{Feld}} = \frac{V_{Rd}}{V_{Ed}} = \frac{197.2\,\mathrm{kN}}{112.5\,\mathrm{kN}} = 1.75 \quad \Rightarrow \quad \text{satisfied}
 $$
 
+**Longitudinal tensile force from the compression field of the walls, per wall at its centre**
+
+| Longitudinal tensile force | Value |  |
+| :--- | ---: | :--- |
+| $\Delta N = \sum \vert q\vert \, l \cot\alpha$ | $311.8$ | kN |
+| $\Delta M_y = -\sum \Delta N_i (z_i - z_S)$ | $0.0$ | kNm |
+| $\Delta M_z = -\sum \Delta N_i (y_i - y_S)$ | $-13.0$ | kNm |
+
+For each wall ΔN\_i = \|q\|·l·cot α, half in each chord (SIA 262:2025, 4.3.3.4.11, (51); 4.3.5.4).
+
+**Strain plane and inner forces** *(SIA 262:2025, 4.3.2.3)*
+
+$$
+\varepsilon(y, z) = \varepsilon_0 + \kappa \cdot v \qquad v = n_y (y - y_S) + n_z (z - z_S) \qquad N = \int_A \sigma\,\mathrm{d}A \qquad M_y = -\int_A \sigma\,(z - z_S)\,\mathrm{d}A \qquad M_z = -\int_A \sigma\,(y - y_S)\,\mathrm{d}A
+$$
+
+**Degree of compliance at fixed axial force and fixed direction**
+
+$$
+\alpha_{eff} = \frac{M_{Rd}}{M_{Ed}} \qquad M = \sqrt{M_y^2 + M_z^2}
+$$
+
+**Constitutive law C30/37, Design values: parabola coefficient** *(SIA 262:2025, 4.2.1.6, (27); lower bound 1 by default)*
+
+$$
+k_{\sigma} = \max\left(1;\ \frac{E_{cm}}{400 \cdot f_{cd}}\right) = \max\left(1;\ \frac{33620\,\mathrm{N}/\mathrm{mm}^{2}}{400 \cdot 20\,\mathrm{N}/\mathrm{mm}^{2}}\right) = 4.2
+$$
+
+**Constitutive law C30/37, Design values: Concrete, parabola-rectangle** *(SIA 262:2025, 4.2.1.5, figure 12; 4.2.1.6, (27))*
+
+$$
+\sigma_c(\varepsilon_c) = \begin{cases} -f_{cd} \cdot \dfrac{k_\sigma\,\eta - \eta^2}{1 + (k_\sigma - 2)\,\eta} & 0 \le |\varepsilon_c| \le \varepsilon_{c1d},\ \eta = \dfrac{|\varepsilon_c|}{\varepsilon_{c1d}} \\[2ex] -f_{cd} & \varepsilon_{c1d} < |\varepsilon_c| \le \varepsilon_{c2d} \\[1ex] 0 & |\varepsilon_c| > \varepsilon_{c2d} \quad (\text{beyond the ultimate compressive strain}) \\[1ex] 0 & \varepsilon_c > 0 \quad (\text{tension, cracked}) \end{cases}
+$$
+
+**Constitutive law C30/37, Design values: Values of concrete**
+
+$$
+f_{cd} = 20\,\mathrm{N}/\mathrm{mm}^{2} \quad \varepsilon_{c1d} = 2\,\text{‰} \quad \varepsilon_{c2d} = 3.5\,\text{‰}
+$$
+
+**Constitutive law B500B, Design values: Steel, bilinear** *(SIA 262:2025, 4.2.2.2, figure 16; 4.2.2.5)*
+
+$$
+\sigma_s(\varepsilon_s) = \begin{cases} \min(E_s\,\varepsilon_s;\ f_{yd}) & 0 \le \varepsilon_s \le \varepsilon_{ud} \\[1ex] \max(E_s\,\varepsilon_s;\ -f_{yd}^{-}) & -\varepsilon_{ud} \le \varepsilon_s < 0 \\[1ex] 0 & |\varepsilon_s| > \varepsilon_{ud} \quad (\text{beyond the ultimate strain}) \end{cases}
+$$
+
+**Constitutive law B500B, Design values: Values of the steel**
+
+$$
+f_{yd} = 435\,\mathrm{N}/\mathrm{mm}^{2} \quad f_{yd}^{-} = 435\,\mathrm{N}/\mathrm{mm}^{2} \quad E_s = 200000\,\mathrm{N}/\mathrm{mm}^{2} \quad \varepsilon_{ud} = 4.5\,\%
+$$
+
+**Pure axial force**
+
+| Limit | Value |
+| :--- | ---: |
+| pure tension, uniform | $N_{Rd}^{+} = 644.7\,\mathrm{kN}$ |
+| pure compression, uniform | $N_{Rd}^{-} = -4163.5\,\mathrm{kN}$ |
+
+#### Feld
+
+**Action**
+
+| Action | Value |  |
+| :--- | ---: | :--- |
+| N\_Ed | $0.0$ | kN |
+| M\_y,Ed | $150.0$ | kNm |
+| M\_z,Ed | $0.0$ | kNm |
+| ΔN from shear force and torsion | $311.8$ | kN |
+| ΔM\_y | $0.0$ | kNm |
+| ΔM\_z | $-13.0$ | kNm |
+| N (verified) | $311.8$ | kN |
+| M\_y (verified) | $150.0$ | kNm |
+| M\_z (verified) | $-13.0$ | kNm |
+
+Failure state: direction of tension n = (0.282; -0.959), -73.6° to the y-axis. The neutral axis is perpendicular to the direction of tension, 239.0 mm on the compression side of the centroid.
+
+**Strain plane**
+
+| $\varepsilon_0\ [\text{‰}]$ | $\kappa\ [\mathrm{1/m}]$ |
+| ---: | ---: |
+| $9.183$ | $0.03841$ |
+
+**Forces in the failure state – concrete as a resultant, reinforcement per element**
+
+| Part | $F\ [\mathrm{kN}]$ | $y\ [\mathrm{mm}]$ | $z\ [\mathrm{mm}]$ | $\varepsilon\ [\text{‰}]$ | $\sigma\ [\mathrm{N/mm^2}]$ |
+| :--- | ---: | ---: | ---: | ---: | ---: |
+| C30/37 | $-235.3$ | $96.2$ | $571.6$ | – | – |
+| Line 1 | $546.4$ | $150.0$ | $50.0$ | $17.31 \ldots 19.48$ | $435$ |
+| Line 2 | $0.7$ | $7006.6$ | $550.0$ | $-1.12 \ldots 1.05$ | $-223 \ldots 211$ |
+
+**Check: axial force**
+
+$$
+N_{Rd} = \sum F_i = 311.8\,\mathrm{kN}
+$$
+
+**Check: moment about y**
+
+$$
+M_{y,Rd} = -\sum F_i \cdot (z_i - z_S) = 200.3\,\mathrm{kNm}
+$$
+
+**Check: moment about z**
+
+$$
+M_{z,Rd} = -\sum F_i \cdot (y_i - y_S) = -17.3\,\mathrm{kNm}
+$$
+
+**Resistance in the direction of the action**
+
+$$
+M_{Rd} = \sqrt{M_{y,Rd}^{2} + M_{z,Rd}^{2}} = \sqrt{\left(200.3\,\mathrm{kNm}\right)^{2} + \left(-17.3\,\mathrm{kNm}\right)^{2}} = 201.1\,\mathrm{kNm}
+$$
+
+**Degree of compliance**
+
+$$
+\alpha_{eff,\text{Feld}} = \frac{M_{Rd}}{M_{Ed}} = \frac{201.1\,\mathrm{kNm}}{150.6\,\mathrm{kNm}} = 1.34 \quad \Rightarrow \quad \text{satisfied}
+$$
+
 ### Key figures
 
 **Reinforcement quantity per cubic metre of concrete, without stirrups**
 
 $$
-\mu_s = \frac{A_{s,tot} \cdot 7850\,\mathrm{kg}/\mathrm{m}^{3}}{A} = \frac{1169\,\mathrm{mm}^{2} \cdot 7850\,\mathrm{kg}/\mathrm{m}^{3}}{180000\,\mathrm{mm}^{2}} = 51\,\mathrm{kg}/\mathrm{m}^{3}
+\mu_s = \frac{A_{s,tot} \cdot 7850\,\mathrm{kg}/\mathrm{m}^{3}}{A} = \frac{1483\,\mathrm{mm}^{2} \cdot 7850\,\mathrm{kg}/\mathrm{m}^{3}}{180000\,\mathrm{mm}^{2}} = 65\,\mathrm{kg}/\mathrm{m}^{3}
 $$
 
 #### Bending and axial force
@@ -1352,61 +1368,61 @@ $$
 **Moment resistance at N\_Ed = 0, tension at bottom**
 
 $$
-M_{y,Rd}^{+}(N_{Ed} = 0) = 211.8\,\mathrm{kNm}
+M_{y,Rd}^{+}(N_{Ed} = 0) = 277.7\,\mathrm{kNm}
 $$
 
 **Relative depth of the compression zone at N\_Ed = 0, tension at bottom**
 
 $$
-\left(x/d\right)_{y}^{+} = \frac{x}{d} = \frac{70.6\,\mathrm{mm}}{550\,\mathrm{mm}} = 0.128
+\left(x/d\right)_{y}^{+} = \frac{x}{d} = \frac{91.9\,\mathrm{mm}}{550\,\mathrm{mm}} = 0.167
 $$
 
 **Moment resistance at N\_Ed = 0, tension at top**
 
 $$
-M_{y,Rd}^{-}(N_{Ed} = 0) = -56.1\,\mathrm{kNm}
+M_{y,Rd}^{-}(N_{Ed} = 0) = -56.2\,\mathrm{kNm}
 $$
 
 **Relative depth of the compression zone at N\_Ed = 0, tension at top**
 
 $$
-\left(x/d\right)_{y}^{-} = \frac{x}{d} = \frac{42.2\,\mathrm{mm}}{550\,\mathrm{mm}} = 0.077
+\left(x/d\right)_{y}^{-} = \frac{x}{d} = \frac{43.6\,\mathrm{mm}}{550\,\mathrm{mm}} = 0.079
 $$
 
 **Moment resistance at N\_Ed = 0, tension on the left**
 
 $$
-M_{z,Rd}^{+}(N_{Ed} = 0) = 60.8\,\mathrm{kNm}
+M_{z,Rd}^{+}(N_{Ed} = 0) = 70.4\,\mathrm{kNm}
 $$
 
 **Relative depth of the compression zone at N\_Ed = 0, tension on the left**
 
 $$
-\left(x/d\right)_{z}^{+} = \frac{x}{d} = \frac{66.8\,\mathrm{mm}}{267.4\,\mathrm{mm}} = 0.25
+\left(x/d\right)_{z}^{+} = \frac{x}{d} = \frac{87.3\,\mathrm{mm}}{275.1\,\mathrm{mm}} = 0.317
 $$
 
 **Moment resistance at N\_Ed = 0, tension on the right**
 
 $$
-M_{z,Rd}^{-}(N_{Ed} = 0) = -60.8\,\mathrm{kNm}
+M_{z,Rd}^{-}(N_{Ed} = 0) = -70.4\,\mathrm{kNm}
 $$
 
 **Relative depth of the compression zone at N\_Ed = 0, tension on the right**
 
 $$
-\left(x/d\right)_{z}^{-} = \frac{x}{d} = \frac{66.8\,\mathrm{mm}}{267.4\,\mathrm{mm}} = 0.25
+\left(x/d\right)_{z}^{-} = \frac{x}{d} = \frac{87.3\,\mathrm{mm}}{275.1\,\mathrm{mm}} = 0.317
 $$
 
 **Pure tension, uniform strain**
 
 $$
-N_{Rd}^{+} = 508.1\,\mathrm{kN}
+N_{Rd}^{+} = 644.7\,\mathrm{kN}
 $$
 
 **Pure compression, uniform strain**
 
 $$
-N_{Rd}^{-} = -4044.1\,\mathrm{kN}
+N_{Rd}^{-} = -4163.5\,\mathrm{kN}
 $$
 
 #### Shear force and torsion of the shear walls
@@ -5007,6 +5023,46 @@ $$
 \frac{A_{sw}}{s} = \frac{n \cdot \pi\, \varnothing^2 / 4}{s}
 $$
 
+### Shear force and torsion
+
+Each shear wall carries a force along its axis; its length is the lever arm of the truss. The distribution is elastic: the cross-section displaces, and each wall resists like a spring with the stiffness b\_w·l. The moment of these shear force shares about the centroid is the offset ΔT; the rest of the torsion is carried by the closed cells as circulating shear flow according to Bredt, for several cells with equal twist of all cells. Without a cell, the torsion is carried by the same springs with rotation. The wall forces thus always give V\_y, V\_z and, about the centroid, T. A drawn wall is divided where another one ends on it or crosses it (Wall 1.1, Wall 1.2 …): each thus carries the same flow everywhere and is verified on its own, with its whole force, not per metre – for a cell, the force from the shear force and that from the torsion together. The summary shows the governing wall.
+
+**Shear force via the springs of the walls**
+
+$$
+k_i = b_{w,i} \cdot l_i \qquad \sum_i k_i\, e_i e_i^T\, u = V \qquad V_i = k_i\, e_i \cdot u \qquad \Delta T = \sum_i V_i\, r_i
+$$
+
+**Torsion in the cells (Bredt, multi-cell)** *(SIA 262:2025, 4.3.5.2, (55), figure 20)*
+
+$$
+T - \Delta T = \sum_k 2 A_k\, q_k \qquad \oint_k \frac{q}{b_w}\, \mathrm{d}s = 2 A_k\, \theta
+$$
+
+**Force of a wall: its shear flow over its length** *(SIA 262:2025, 4.3.5.2, (55); 4.3.5.5)*
+
+$$
+V_{Ed} = |q| \cdot l
+$$
+
+**Resistance of a wall (truss, its length l as lever arm)** *(SIA 262:2025, 4.3.3.4.3, (45); 4.3.3.4.6, (47))*
+
+$$
+V_{Rd,s} = \frac{A_{sw}}{s}\, l\, f_{yd} \cot\alpha \qquad V_{Rd,c} = b_w\, l\, k_c\, f_{cd} \sin\alpha \cos\alpha \qquad V_{Rd} = \max_\alpha \min(V_{Rd,s};\ V_{Rd,c})
+$$
+
+**Offset: moment of the shear force components about the centroid**
+
+$$
+\Delta T = \sum_i V_i \cdot r_i
+$$
+
+**What the cells carry**
+
+$$
+T_{Zellen} = T_{Ed} - \Delta T
+$$
+
 ### Biaxial bending
 
 The cross-section remains plane (Bernoulli). The strain depends only on the distance v in the direction of tension n, measured from the centroid; the neutral axis is perpendicular to n and may be inclined. For each strain plane, N, M\_y and M\_z follow by integration over the area – as a sum over strips across n whose boundaries fall on every polygon corner, and bar by bar.
@@ -5065,46 +5121,6 @@ $$
 
 $$
 M_{Rd} = \sqrt{M_{y,Rd}^{2} + M_{z,Rd}^{2}}
-$$
-
-### Shear force and torsion
-
-Each shear wall carries a force along its axis; its length is the lever arm of the truss. The distribution is elastic: the cross-section displaces, and each wall resists like a spring with the stiffness b\_w·l. The moment of these shear force shares about the centroid is the offset ΔT; the rest of the torsion is carried by the closed cells as circulating shear flow according to Bredt, for several cells with equal twist of all cells. Without a cell, the torsion is carried by the same springs with rotation. The wall forces thus always give V\_y, V\_z and, about the centroid, T. A drawn wall is divided where another one ends on it or crosses it (Wall 1.1, Wall 1.2 …): each thus carries the same flow everywhere and is verified on its own, with its whole force, not per metre – for a cell, the force from the shear force and that from the torsion together. The summary shows the governing wall.
-
-**Shear force via the springs of the walls**
-
-$$
-k_i = b_{w,i} \cdot l_i \qquad \sum_i k_i\, e_i e_i^T\, u = V \qquad V_i = k_i\, e_i \cdot u \qquad \Delta T = \sum_i V_i\, r_i
-$$
-
-**Torsion in the cells (Bredt, multi-cell)** *(SIA 262:2025, 4.3.5.2, (55), figure 20)*
-
-$$
-T - \Delta T = \sum_k 2 A_k\, q_k \qquad \oint_k \frac{q}{b_w}\, \mathrm{d}s = 2 A_k\, \theta
-$$
-
-**Force of a wall: its shear flow over its length** *(SIA 262:2025, 4.3.5.2, (55); 4.3.5.5)*
-
-$$
-V_{Ed} = |q| \cdot l
-$$
-
-**Resistance of a wall (truss, its length l as lever arm)** *(SIA 262:2025, 4.3.3.4.3, (45); 4.3.3.4.6, (47))*
-
-$$
-V_{Rd,s} = \frac{A_{sw}}{s}\, l\, f_{yd} \cot\alpha \qquad V_{Rd,c} = b_w\, l\, k_c\, f_{cd} \sin\alpha \cos\alpha \qquad V_{Rd} = \max_\alpha \min(V_{Rd,s};\ V_{Rd,c})
-$$
-
-**Offset: moment of the shear force components about the centroid**
-
-$$
-\Delta T = \sum_i V_i \cdot r_i
-$$
-
-**What the cells carry**
-
-$$
-T_{Zellen} = T_{Ed} - \Delta T
 $$
 
 ### Cross-sections of the members
@@ -5959,7 +5975,7 @@ $$
 
 | Element | Reinforcement | Steel |
 | :--- | :--- | :--- |
-| Line 1 | $3 \varnothing 20$ | B500B |
+| Line 1 | $4 \varnothing 20$ | B500B |
 | Line 2 | $2 \varnothing 12$ | B500B |
 | Wall 1 | $b_w = 100,\ 1 \times \varnothing 10\ @\ 150$ | B500B |
 | Wall 2 | $b_w = 100,\ 1 \times \varnothing 10\ @\ 150$ | B500B |
@@ -5968,24 +5984,24 @@ $$
 
 | Verification | Designation | Resistance | Action | $\alpha_{eff}$ |
 | :--- | :--- | ---: | ---: | ---: |
-| Bending and axial force | Feld | $M_{Rd} = 211.8\,\mathrm{kNm}$ | $M_{Ed} = 150.0\,\mathrm{kNm}$ | $1.41$ |
 | Shear force and torsion | Feld | $V_{Rd} = 197.2\,\mathrm{kN}$ | $V_{Ed} = 112.5\,\mathrm{kN}$ | $1.75$ |
+| Bending and axial force | Feld | $M_{Rd} = 201.1\,\mathrm{kNm}$ | $M_{Ed} = 150.6\,\mathrm{kNm}$ | $1.34$ |
 
 **Key figures**
 
 | Key figure | Symbol | Value |
 | :--- | :--- | ---: |
-| Reinforcement quantity | $\mu_s$ | $51\,\mathrm{kg}/\mathrm{m}^{3}$ |
-| Moment resistance, tension at bottom | $M_{y,Rd}^{+}(N_{Ed} = 0)$ | $211.8\,\mathrm{kNm}$ |
-| Moment resistance, tension at top | $M_{y,Rd}^{-}(N_{Ed} = 0)$ | $-56.1\,\mathrm{kNm}$ |
-| Moment resistance, tension on the left | $M_{z,Rd}^{+}(N_{Ed} = 0)$ | $60.8\,\mathrm{kNm}$ |
-| Moment resistance, tension on the right | $M_{z,Rd}^{-}(N_{Ed} = 0)$ | $-60.8\,\mathrm{kNm}$ |
-| Tensile resistance | $N_{Rd}^{+}$ | $508.1\,\mathrm{kN}$ |
-| Compressive resistance | $N_{Rd}^{-}$ | $-4044.1\,\mathrm{kN}$ |
-| Relative depth of the compression zone, tension at bottom | $\left(x/d\right)_{y}^{+}$ | $0.128$ |
-| Relative depth of the compression zone, tension at top | $\left(x/d\right)_{y}^{-}$ | $0.077$ |
-| Relative depth of the compression zone, tension on the left | $\left(x/d\right)_{z}^{+}$ | $0.25$ |
-| Relative depth of the compression zone, tension on the right | $\left(x/d\right)_{z}^{-}$ | $0.25$ |
+| Reinforcement quantity | $\mu_s$ | $65\,\mathrm{kg}/\mathrm{m}^{3}$ |
+| Moment resistance, tension at bottom | $M_{y,Rd}^{+}(N_{Ed} = 0)$ | $277.7\,\mathrm{kNm}$ |
+| Moment resistance, tension at top | $M_{y,Rd}^{-}(N_{Ed} = 0)$ | $-56.2\,\mathrm{kNm}$ |
+| Moment resistance, tension on the left | $M_{z,Rd}^{+}(N_{Ed} = 0)$ | $70.4\,\mathrm{kNm}$ |
+| Moment resistance, tension on the right | $M_{z,Rd}^{-}(N_{Ed} = 0)$ | $-70.4\,\mathrm{kNm}$ |
+| Tensile resistance | $N_{Rd}^{+}$ | $644.7\,\mathrm{kN}$ |
+| Compressive resistance | $N_{Rd}^{-}$ | $-4163.5\,\mathrm{kN}$ |
+| Relative depth of the compression zone, tension at bottom | $\left(x/d\right)_{y}^{+}$ | $0.167$ |
+| Relative depth of the compression zone, tension at top | $\left(x/d\right)_{y}^{-}$ | $0.079$ |
+| Relative depth of the compression zone, tension on the left | $\left(x/d\right)_{z}^{+}$ | $0.317$ |
+| Relative depth of the compression zone, tension on the right | $\left(x/d\right)_{z}^{-}$ | $0.317$ |
 | Shear resistance in z | $V_{z,Rd}$ | $394.3\,\mathrm{kN}$ |
 | Shear resistance in y | $V_{y,Rd}$ | $157.7\,\mathrm{kN}$ |
 | Torsional resistance | $T_{Rd}$ | $78.9\,\mathrm{kNm}$ |
@@ -6414,46 +6430,49 @@ All verifications performed are satisfied.
 | Amplification factor of the deflection, tension at top | $\omega_w'$ | $7.86$ |  | calculated |
 | Amplification factor of the deflection, tension at bottom | $\omega_w$ | $4.18$ |  | calculated |
 | Area of the gross cross-section | $A$ | $180000$ | mm² | calculated |
-| Steel area of the reinforcement | $A_{s,tot}$ | $1169$ | mm² | calculated |
+| Steel area of the reinforcement | $A_{s,tot}$ | $1483$ | mm² | calculated |
 | Second moment of area about y | $I_y$ | $5400$ | ·10⁶ mm⁴ | calculated |
 | Product of inertia | $I_{yz}$ | $0$ | ·10⁶ mm⁴ | calculated |
 | Second moment of area about z | $I_z$ | $1350$ | ·10⁶ mm⁴ | calculated |
 | Largest inclination of the compression diagonals | $\alpha_{max}$ | $45$ | ° | Default |
 | Smallest inclination of the compression diagonals | $\alpha_{min}$ | $30$ | ° | Default |
 | Reduction of the concrete compressive strength in the compression diagonals | $k_c$ | $0.55$ |  | Default |
-| Moment resistance at N\_Ed = 0, tension on the left | $M_{z,Rd}^{+}(N_{Ed} = 0)$ | $60.8$ | kNm | calculated |
-| Moment resistance at N\_Ed = 0, tension at top | $M_{y,Rd}^{-}(N_{Ed} = 0)$ | $-56.1$ | kNm | calculated |
-| Moment resistance at N\_Ed = 0, tension on the right | $M_{z,Rd}^{-}(N_{Ed} = 0)$ | $-60.8$ | kNm | calculated |
-| Moment resistance at N\_Ed = 0, tension at bottom | $M_{y,Rd}^{+}(N_{Ed} = 0)$ | $211.8$ | kNm | calculated |
-| Compressive resistance at uniform strain | $N_{Rd}^{-}$ | $-4044.1$ | kN | calculated |
-| Tensile resistance at uniform strain | $N_{Rd}^{+}$ | $508.1$ | kN | calculated |
+| Moment resistance at N\_Ed = 0, tension on the left | $M_{z,Rd}^{+}(N_{Ed} = 0)$ | $70.4$ | kNm | calculated |
+| Moment resistance at N\_Ed = 0, tension at top | $M_{y,Rd}^{-}(N_{Ed} = 0)$ | $-56.2$ | kNm | calculated |
+| Moment resistance at N\_Ed = 0, tension on the right | $M_{z,Rd}^{-}(N_{Ed} = 0)$ | $-70.4$ | kNm | calculated |
+| Moment resistance at N\_Ed = 0, tension at bottom | $M_{y,Rd}^{+}(N_{Ed} = 0)$ | $277.7$ | kNm | calculated |
+| Compressive resistance at uniform strain | $N_{Rd}^{-}$ | $-4163.5$ | kN | calculated |
+| Tensile resistance at uniform strain | $N_{Rd}^{+}$ | $644.7$ | kN | calculated |
 | Torsional resistance of the shear walls, alone | $T_{Rd}$ | $78.9$ | kNm | calculated |
 | Shear resistance in y of the shear walls, alone | $V_{y,Rd}$ | $157.7$ | kN | calculated |
 | Shear resistance in z of the shear walls, alone | $V_{z,Rd}$ | $394.3$ | kN | calculated |
-| Reinforcement quantity per cubic metre of concrete | $\mu_s$ | $51$ | kg/m³ | calculated |
-| Relative depth of the compression zone at N\_Ed = 0, tension on the left | $\left(x/d\right)_{z}^{+}$ | $0.25$ |  | calculated |
-| Relative depth of the compression zone at N\_Ed = 0, tension at top | $\left(x/d\right)_{y}^{-}$ | $0.077$ |  | calculated |
-| Relative depth of the compression zone at N\_Ed = 0, tension on the right | $\left(x/d\right)_{z}^{-}$ | $0.25$ |  | calculated |
-| Relative depth of the compression zone at N\_Ed = 0, tension at bottom | $\left(x/d\right)_{y}^{+}$ | $0.128$ |  | calculated |
-| Degree of compliance, ductility – tension on the left | $\alpha_{eff,x/d,\text{Zug links}}$ | $1.40$ |  | calculated |
-| Degree of compliance, ductility – tension at top | $\alpha_{eff,x/d,\text{Zug oben}}$ | $4.56$ |  | calculated |
-| Degree of compliance, ductility – tension on the right | $\alpha_{eff,x/d,\text{Zug rechts}}$ | $1.40$ |  | calculated |
-| Degree of compliance, ductility – tension at bottom | $\alpha_{eff,x/d,\text{Zug unten}}$ | $2.73$ |  | calculated |
-| Degree of compliance, bending and axial force – Feld | $\alpha_{eff,\text{Feld}}$ | $1.41$ |  | calculated |
-| Maximum compressive force that can be resisted | $N_{Rd}^{-}$ | $-4044.1$ | kN | calculated |
-| Maximum tensile force that can be resisted | $N_{Rd}^{+}$ | $508.1$ | kN | calculated |
-| Degree of compliance, Cracking axial force – whole cross-section | $\alpha_{eff,NR}$ | $1.29$ |  | calculated |
-| Degree of compliance, Steel stress from crack width – Feld (60 %) | $\alpha_{eff,\sigma,w,\text{Feld (60 \%)}}$ | $2.67$ |  | calculated |
-| Degree of compliance, brittle failure – tension on the left | $\alpha_{eff,Riss,\text{Zug links}}$ | $2.45$ |  | calculated |
+| Reinforcement quantity per cubic metre of concrete | $\mu_s$ | $65$ | kg/m³ | calculated |
+| Relative depth of the compression zone at N\_Ed = 0, tension on the left | $\left(x/d\right)_{z}^{+}$ | $0.317$ |  | calculated |
+| Relative depth of the compression zone at N\_Ed = 0, tension at top | $\left(x/d\right)_{y}^{-}$ | $0.079$ |  | calculated |
+| Relative depth of the compression zone at N\_Ed = 0, tension on the right | $\left(x/d\right)_{z}^{-}$ | $0.317$ |  | calculated |
+| Relative depth of the compression zone at N\_Ed = 0, tension at bottom | $\left(x/d\right)_{y}^{+}$ | $0.167$ |  | calculated |
+| Degree of compliance, ductility – tension on the left | $\alpha_{eff,x/d,\text{Zug links}}$ | $1.10$ |  | calculated |
+| Degree of compliance, ductility – tension at top | $\alpha_{eff,x/d,\text{Zug oben}}$ | $4.41$ |  | calculated |
+| Degree of compliance, ductility – tension on the right | $\alpha_{eff,x/d,\text{Zug rechts}}$ | $1.10$ |  | calculated |
+| Degree of compliance, ductility – tension at bottom | $\alpha_{eff,x/d,\text{Zug unten}}$ | $2.10$ |  | calculated |
+| Degree of compliance, bending and axial force – Feld | $\alpha_{eff,\text{Feld}}$ | $1.34$ |  | calculated |
+| Maximum compressive force that can be resisted | $N_{Rd}^{-}$ | $-4163.5$ | kN | calculated |
+| Maximum tensile force that can be resisted | $N_{Rd}^{+}$ | $644.7$ | kN | calculated |
+| Degree of compliance, Cracking axial force – whole cross-section | $\alpha_{eff,NR}$ | $1.63$ |  | calculated |
+| Degree of compliance, Steel stress from crack width – Feld (60 %) | $\alpha_{eff,\sigma,w,\text{Feld (60 \%)}}$ | $3.52$ |  | calculated |
+| Degree of compliance, brittle failure – tension on the left | $\alpha_{eff,Riss,\text{Zug links}}$ | $2.83$ |  | calculated |
 | Degree of compliance, brittle failure – tension at top | $\alpha_{eff,Riss,\text{Zug oben}}$ | $1.18$ |  | calculated |
-| Degree of compliance, brittle failure – tension on the right | $\alpha_{eff,Riss,\text{Zug rechts}}$ | $2.45$ |  | calculated |
-| Degree of compliance, brittle failure – tension at bottom | $\alpha_{eff,Riss,\text{Zug unten}}$ | $4.46$ |  | calculated |
-| Degree of compliance, brittle failure in tension – whole cross-section | $\alpha_{eff,SZ}$ | $1.12$ |  | calculated |
+| Degree of compliance, brittle failure – tension on the right | $\alpha_{eff,Riss,\text{Zug rechts}}$ | $2.83$ |  | calculated |
+| Degree of compliance, brittle failure – tension at bottom | $\alpha_{eff,Riss,\text{Zug unten}}$ | $5.85$ |  | calculated |
+| Degree of compliance, brittle failure in tension – whole cross-section | $\alpha_{eff,SZ}$ | $1.42$ |  | calculated |
+| Moment of the longitudinal tensile force about y – Feld | $\Delta M_y$ | $0$ | kNm | calculated |
+| Moment of the longitudinal tensile force about z – Feld | $\Delta M_z$ | $-13$ | kNm | calculated |
+| Longitudinal tensile force from shear force and torsion – Feld | $\Delta N$ | $311.8$ | kN | calculated |
 | Degree of compliance, shear force and torsion – Feld | $\alpha_{eff,V,\text{Feld}}$ | $1.75$ |  | calculated |
-| Degree of compliance, Restraint in bending – tension on the left | $\alpha_{eff,ZB,\text{Zug links}}$ | $2.00$ |  | calculated |
+| Degree of compliance, Restraint in bending – tension on the left | $\alpha_{eff,ZB,\text{Zug links}}$ | $2.21$ |  | calculated |
 | Degree of compliance, Restraint in bending – tension at top | $\alpha_{eff,ZB,\text{Zug oben}}$ | $1.26$ |  | calculated |
-| Degree of compliance, Restraint in bending – tension on the right | $\alpha_{eff,ZB,\text{Zug rechts}}$ | $2.00$ |  | calculated |
-| Degree of compliance, Restraint in bending – tension at bottom | $\alpha_{eff,ZB,\text{Zug unten}}$ | $5.07$ |  | calculated |
+| Degree of compliance, Restraint in bending – tension on the right | $\alpha_{eff,ZB,\text{Zug rechts}}$ | $2.21$ |  | calculated |
+| Degree of compliance, Restraint in bending – tension at bottom | $\alpha_{eff,ZB,\text{Zug unten}}$ | $6.70$ |  | calculated |
 | Centroid, y | $y_S$ | $150$ | mm | calculated |
 | Centroid, z | $z_S$ | $300$ | mm | calculated |
 | Area of the gross cross-section | $A$ | $5000000$ | mm² | calculated |

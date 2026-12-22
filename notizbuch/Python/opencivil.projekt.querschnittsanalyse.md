@@ -1,5 +1,5 @@
 ---
-erzeugt: 74ed4d44c50a
+erzeugt: 7bed5e6be878
 art: modul
 tags: [modul]
 ---
@@ -147,7 +147,7 @@ Was er mit der Platte gleich angibt, steht in der Grundlage
 - `einachsig: bool = False` – Nur Biegung um y: die Nulllinie bleibt waagrecht, M_z und V_y zaehlen nicht, und Duktilitaet und sproedes Versagen gibt es nur in y. Torsion bleibt. Bei einem unsymmetrischen Querschnitt ist das eine Naeherung – dasselbe, was die Platte immer tut.
 - `alpha_min: int = kleinste_neigung()`
 - `alpha_max: int = groesste_neigung()` – Die Grenzen der Druckfeldneigung in den Schubwaenden – wie bei den Buegeln der Platte.
-- `laengszugkraft: bool = False` – Ob die Laengszugkraft aus Querkraft und Torsion in den M-N-Nachweis eingeht: das Druckfeld jeder Schubwand braucht in Laengsrichtung Zug.
+- `laengszugkraft: bool = True` – Ob die Laengszugkraft aus Querkraft und Torsion in den M-N-Nachweis eingeht: das Druckfeld jeder Schubwand braucht in Laengsrichtung Zug.
 - `quasistaendig: QAGebrauchsliste = teil(lambda: QAGebrauchsliste(anteil=QUASISTAENDIG_ANTEIL), heisst='S…` – Die quasi-staendigen Lastfaelle – fuer die Rissbreite.
 - `haeufig: QAGebrauchsliste = teil(lambda: QAGebrauchsliste(anteil=HAEUFIG_ANTEIL), heisst='Fliesse…` – Die haeufigen Lastfaelle – gegen das Fliessen, bei erhoehter und hoher Anforderung.
 - `knickfaelle: List[QAKnickEintrag] = field(default_factory=list)` – Knicknachweise, je in einer Richtung; leer heisst: keiner.

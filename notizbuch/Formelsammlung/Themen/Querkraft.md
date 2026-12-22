@@ -1,10 +1,10 @@
 ---
-erzeugt: 4d6ac5e9c354
+erzeugt: 0692564ddbfc
 art: thema
 tags: [thema]
 ---
 > [!abstract] Platte
-> 19 Formeln, in der Folge, in der gerechnet wird.
+> 20 Formeln, in der Folge, in der gerechnet wird.
 
 ## Was die Rechnung dazu sagt
 
@@ -25,18 +25,19 @@ N\_Ed zählt mit Vorzeichen, Zug positiv: Druck hebt das Dekompressionsmoment un
 5. [[Widerstand der Bügel]]
 6. [[Widerstand der Druckdiagonalen]]
 7. [[Erfüllungsgrad]]
-8. [[Querkraftwiderstand ohne Querkraftbewehrung]]
-9. [[Dekompressionsmoment und Dehnung]]
-10. [[Beiwert der Gesteinskörnung]]
-11. [[Wirksame Höhe, um die Einlage vermindert]]
-12. [[Dekompressionsmoment]]
-13. [[Widerstand bei festgehaltenem N_Ed]]
-14. [[Nominelle Dehnung der Zugbewehrung]]
-15. [[Beiwert für den Querkraftwiderstand]]
-16. [[Wirksame Höhe ohne Abzug]]
-17. [[Dehnung der Bewehrung]]
-18. [[Querkraftwiderstand je Meter Breite]]
-19. [[Querkraftwiderstand über die Breite]]
+8. [[Längszugkraft aus der Querkraft]]
+9. [[Querkraftwiderstand ohne Querkraftbewehrung]]
+10. [[Dekompressionsmoment und Dehnung]]
+11. [[Beiwert der Gesteinskörnung]]
+12. [[Wirksame Höhe, um die Einlage vermindert]]
+13. [[Dekompressionsmoment]]
+14. [[Widerstand bei festgehaltenem N_Ed]]
+15. [[Nominelle Dehnung der Zugbewehrung]]
+16. [[Beiwert für den Querkraftwiderstand]]
+17. [[Wirksame Höhe ohne Abzug]]
+18. [[Dehnung der Bewehrung]]
+19. [[Querkraftwiderstand je Meter Breite]]
+20. [[Querkraftwiderstand über die Breite]]
 
 <!-- Ab hier von Hand: bleibt beim Neuerzeugen erhalten -->
 

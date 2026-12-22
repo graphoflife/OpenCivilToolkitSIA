@@ -577,6 +577,13 @@ class TestNachweisMitBuegeln(unittest.TestCase):
                 texte = [getattr(b, "text", "") for b in loesung.protokoll.bloecke]
                 self.assertIs(any("flacher als 30°" in t for t in texte), gesagt)
 
+    def test_die_laengszugkraft_ist_nicht_nachgewiesen_und_wird_gesagt(self):
+        """Mit Bügeln zieht das Fachwerk an der Längsbewehrung (SIA 262:2025, 4.3.3.4.11)."""
+        _, mit = urteile(projekt_mit_buegeln())
+        _, ohne = urteile(projekt_mit_querkraft())
+        self.assertIn("nicht nachgewiesen", mit["Querkraft x – Feld"].hinweis)
+        self.assertNotIn("nicht nachgewiesen", ohne["Querkraft x – Feld"].hinweis)
+
     def test_der_widerstand_kommt_aus_dem_fachwerkmodell(self):
         erg = querkraftbefund(projekt_mit_buegeln()).ergebnisse[0]
         self.assertIsNotNone(erg.massgebend)

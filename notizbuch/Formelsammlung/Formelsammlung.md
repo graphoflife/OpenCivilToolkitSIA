@@ -1,5 +1,5 @@
 ---
-erzeugt: c1b0b0c5924c
+erzeugt: 255511f46a8e
 art: verzeichnis
 tags: [verzeichnis]
 ---
@@ -24,7 +24,7 @@ Jede Formel des Werkzeugs steht auf einer eigenen Seite: die Formel, ihre Normst
 - [[Verformung]] · 9
 - [[Konstruktive Regeln]] · 7
 - [[Kennzahlen]] · 51
-- [[Querkraft]] · 19
+- [[Querkraft]] · 20
 - [[Duktilität]] · 9
 - [[Zwängung auf Normalkraft]] · 13
 - [[Sprödes Versagen]] · 14
@@ -38,8 +38,8 @@ Jede Formel des Werkzeugs steht auf einer eigenen Seite: die Formel, ihre Normst
 **Querschnittsanalyse**
 
 - [[Querschnittsanalyse]] · 13
-- [[Schiefe Biegung]] · 12
 - [[Querkraft und Torsion]] · 12
+- [[Schiefe Biegung]] · 12
 - [[Duktilität je Richtung]] · 4
 - [[Sprödes Versagen je Richtung]] · 12
 - [[Stahlquerschnitt]] · 11

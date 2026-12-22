@@ -23,21 +23,22 @@ des Ansatzes ohne Buegel geht nicht zusaetzlich ein.
 
 from __future__ import annotations
 
-from dataclasses import dataclass, field
+import math
+from dataclasses import dataclass, field, replace
 from typing import List, Mapping, Optional, Sequence, Tuple
 
 from opencivil.core.berechnung import Eingabebezug, Eingaben
-from opencivil.core.nachweis import Vergleich
+from opencivil.core.nachweis import NachweisUrteil, Vergleich
 from opencivil.core.einheiten import GRAD, KN, KN_PRO_M, KNM, Groesse
 from opencivil.core.protokoll import Kurz, Protokoll, Zwischenwerte
-from opencivil.core.sprache import T, verbunden
+from opencivil.core.sprache import T, normstelle, verbunden
 from opencivil.core.wert import Wert
 from opencivil.nachweis.querkraft import (
     Querkraft, Querkraftergebnis, Querkraftfall, _hoch, _ohne_zugbewehrung, protokoll_hoehen,
     statische_hoehen, zugposten,
 )
 from opencivil.querschnitt.fachwerk import (
-    ALPHA_ZUG, Buegelpunkt, Neigungssuche, fachwerk, guenstigste, zu_flach,
+    ALPHA_ZUG, REFERENZ_LAENGSZUG, Buegelpunkt, Neigungssuche, fachwerk, guenstigste, zu_flach,
 )
 from opencivil.querschnitt.platte import Richtung
 from opencivil.querschnitt.zugseite import Zugseite
@@ -49,6 +50,13 @@ REFERENZ_BUEGEL = "SIA 262:2025, 4.3.3.4.3, (45)"
 REFERENZ_DIAGONALE = "SIA 262:2025, 4.3.3.4.6, (47)"
 #: Der Ansatz als Ganzes: der Hebelarm 0.9 · d und beide Gleichungen.
 REFERENZ = "SIA 262:2025, 4.3.3.4.2; 4.3.3.4.3, (45); 4.3.3.4.6, (47)"
+
+#: Was der Platte mit Buegeln fehlt, unter ihren Nachweisen: die Norm verlangt
+#: die Laengszugkraft, Biegung und Normalkraft rechnen ohne sie.
+LAENGSZUG_FEHLT = T(
+    "Die Längszugkraft aus der Querkraft ist nicht nachgewiesen. Ihre Hälfte zieht zusätzlich "
+    "an der Längsbewehrung der Zugseite ({stelle}); Biegung und Normalkraft rechnen ohne sie.",
+    stelle=normstelle(REFERENZ_LAENGSZUG))
 
 
 def buegelwiderstand(
@@ -136,12 +144,12 @@ def buegelteilung_y(buegel, b: float, menge_y: float) -> float:
 def protokoll_mit_buegeln(p: Protokoll, werte: Zwischenwerte, widerstand: Wert,
                           q: Buegelpunkt, *, e: Eingaben, s_y: Wert, d: Wert,
                           alpha_min: int, alpha_max: int, seite: Optional[Zugseite] = None,
-                          zeichen: str = "") -> None:
+                          zeichen: str = "") -> Wert:
     """
     Der Widerstand mit Buegeln bei der guenstigsten Neigung ``q``: welche es
     ist, die Buegel, die Druckdiagonale und das Kleinere beider.
     ``widerstand`` ist der Wert, der dabei herauskommt; ``seite`` steht in
-    den Titeln, wo zwei Seiten nebeneinander stehen.
+    den Titeln, wo zwei Seiten nebeneinander stehen. Gibt die Neigung zurueck.
     """
     zug = verbunden(("", seite.beschriftung), ", ") if seite else ""
     neigung = T("α = {alpha_min}° … {alpha_max}° ganzgradig → grösster Widerstand bei "
@@ -165,6 +173,7 @@ def protokoll_mit_buegeln(p: Protokoll, werte: Zwischenwerte, widerstand: Wert,
              name="Widerstand der Druckdiagonalen", kurz=Kurz.ZEILE)
     p.formel(widerstand, r"\min\left[@s;\ @c\right]", {"s": buegel, "c": diagonale},
              titel=T("Querkraftwiderstand{zug}", zug=zug), name=MIT_BUEGELN, kurz=Kurz.EINSETZEN)
+    return alpha
 
 
 @dataclass
@@ -387,10 +396,30 @@ class QuerkraftMitBuegeln(Querkraft):
             p.text(T("N_Ed = {N} kN (Zug) → α_min = {alpha_min}°, α_max = {alpha_max}°.",
                      N=fall.N_Ed.formatiert(1, KN), alpha_min=erg.alpha_min,
                      alpha_max=erg.alpha_max))
-        protokoll_mit_buegeln(p, werte, self._widerstand(erg), erg.massgebend, e=e, s_y=s_y,
-                              d=d, alpha_min=erg.alpha_min, alpha_max=erg.alpha_max)
+        alpha = protokoll_mit_buegeln(p, werte, self._widerstand(erg), erg.massgebend, e=e,
+                                      s_y=s_y, d=d, alpha_min=erg.alpha_min,
+                                      alpha_max=erg.alpha_max)
 
         flach = zu_flach(erg.massgebend.alpha)
         if flach:
             p.hinweis(flach)
         self._protokoll_grad(p, erg)
+        if self._zieht_laengs(erg):
+            V = self._einwirkung(fall)
+            F = werte.wert("F_tVd", "F_{tVd}",
+                           Groesse.aus_si(V.groesse.si / math.tan(alpha.groesse.si), KN_PRO_M),
+                           beschreibung=T("Längszugkraft aus der Querkraft"))
+            p.formel(F, r"@V \cdot \cot @alpha", {"V": V, "alpha": alpha},
+                     titel=T("Längszugkraft aus der Querkraft, je zur Hälfte an beiden Gurten"),
+                     referenz=REFERENZ_LAENGSZUG, name="Längszugkraft aus der Querkraft")
+            p.hinweis(LAENGSZUG_FEHLT)
+
+    @staticmethod
+    def _zieht_laengs(erg: ErgebnisMitBuegeln) -> bool:
+        """Ob das Fachwerk dieses Falls an der Laengsbewehrung zieht."""
+        return erg.massgebend is not None and erg.fall.V_Ed.si != 0.0
+
+    def urteil_des_teils(self, fall: Querkraftfall, erg: ErgebnisMitBuegeln) -> NachweisUrteil:
+        """Wie jedes, dazu unter der Tabelle, was dem Nachweis fehlt."""
+        urteil = super().urteil_des_teils(fall, erg)
+        return replace(urteil, hinweis=LAENGSZUG_FEHLT) if self._zieht_laengs(erg) else urteil

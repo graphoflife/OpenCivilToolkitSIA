@@ -3405,4 +3405,13 @@ SAETZE: Dict[str, str] = {
     "Rissaktive Dicke: die dünnste Wand, höchstens 500 mm":
         "Spessore attivo per la fessurazione: [Wand:il] più sottile, al massimo 500 mm",
     "Dicke der dünnsten Wand": "Spessore [Wand:del] più sottile",
+    (
+        "Die Längszugkraft aus der Querkraft ist nicht nachgewiesen. Ihre Hälfte zieht zusätzlich "
+        "an der Längsbewehrung der Zugseite ({stelle}); Biegung und Normalkraft rechnen ohne sie."):
+        (
+            "[Zugkraft:Il] longitudinale dovuta [Querkraft:al] non è verificata. La sua metà tira "
+            "in aggiunta [Längsbewehrung:sul] del lato teso ({stelle}); [Biegung:sg] e "
+            "[Normalkraft:sg] sono calcolati senza di essa."),
+    "Längszugkraft aus der Querkraft, je zur Hälfte an beiden Gurten":
+        "[Zugkraft:Sg] longitudinale dovuta alla [Querkraft:sg], per metà a ciascun corrente",
 }

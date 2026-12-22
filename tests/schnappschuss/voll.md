@@ -1,6 +1,6 @@
 # Voll
 
-1734 Berechnungen ausgeführt, 2511 Werte bestimmt.
+1734 Berechnungen ausgeführt, 2517 Werte bestimmt.
 
 ## Herleitung
 
@@ -1353,6 +1353,14 @@ $$
 \alpha_{eff,V,x,\text{Feld}} = \frac{V_{Rd,x}}{V_{Ed,x}} = \frac{207\,\mathrm{kN}/\mathrm{m}}{80\,\mathrm{kN}/\mathrm{m}} = 2.59 \quad \Rightarrow \quad \text{erfüllt}
 $$
 
+**Längszugkraft aus der Querkraft, je zur Hälfte an beiden Gurten** *(SIA 262:2025, 4.3.3.4.11, (51))*
+
+$$
+F_{tVd} = V_{Ed,x} \cdot \cot \alpha = 80\,\mathrm{kN}/\mathrm{m} \cdot \cot 30{}^{\circ} = 138.6\,\mathrm{kN}/\mathrm{m}
+$$
+
+> **Hinweis:** Die Längszugkraft aus der Querkraft ist nicht nachgewiesen. Ihre Hälfte zieht zusätzlich an der Längsbewehrung der Zugseite (SIA 262:2025, 4.3.3.4.11, (51)); Biegung und Normalkraft rechnen ohne sie.
+
 #### Nachweis – Stütze
 
 **Einwirkung**
@@ -1404,6 +1412,14 @@ $$
 $$
 \alpha_{eff,V,x,\text{Stütze}} = \frac{V_{Rd,x}}{V_{Ed,x}} = \frac{210.4\,\mathrm{kN}/\mathrm{m}}{60\,\mathrm{kN}/\mathrm{m}} = 3.51 \quad \Rightarrow \quad \text{erfüllt}
 $$
+
+**Längszugkraft aus der Querkraft, je zur Hälfte an beiden Gurten** *(SIA 262:2025, 4.3.3.4.11, (51))*
+
+$$
+F_{tVd} = V_{Ed,x} \cdot \cot \alpha = 60\,\mathrm{kN}/\mathrm{m} \cdot \cot 30{}^{\circ} = 103.9\,\mathrm{kN}/\mathrm{m}
+$$
+
+> **Hinweis:** Die Längszugkraft aus der Querkraft ist nicht nachgewiesen. Ihre Hälfte zieht zusätzlich an der Längsbewehrung der Zugseite (SIA 262:2025, 4.3.3.4.11, (51)); Biegung und Normalkraft rechnen ohne sie.
 
 ### Duktilität
 
@@ -11318,213 +11334,6 @@ $$
 | Spannglied 2 | $(120;\ 160)$ | Litzen, Y1860 | $280$ | $1100$ | $5.64$ | $307.9$ | mit Vordehnung | ohne Verbund | $-4.0$ |
 | Spannglied 3 | $(280;\ 160)$ | 2 × Litze ⌀12.9, Y1860 | $200$ | $1107$ | $5.68$ | $221.3$ | schlaff mit Restfestigkeit | mit Verbund | – |
 
-**Dehnungsebene und innere Kräfte** *(SIA 262:2025, 4.3.2.3)*
-
-$$
-\varepsilon(y, z) = \varepsilon_0 + \kappa \cdot v \qquad v = n_y (y - y_S) + n_z (z - z_S) \qquad N = \int_A \sigma\,\mathrm{d}A \qquad M_y = -\int_A \sigma\,(z - z_S)\,\mathrm{d}A \qquad M_z = -\int_A \sigma\,(y - y_S)\,\mathrm{d}A
-$$
-
-**Erfüllungsgrad bei fester Normalkraft und fester Richtung**
-
-$$
-\alpha_{eff} = \frac{M_{Rd}}{M_{Ed}} \qquad M = \sqrt{M_y^2 + M_z^2}
-$$
-
-**Werkstoffgesetz C30/37, Bemessungswerte: Beiwert der Parabel** *(SIA 262:2025, 4.2.1.6, (27); Untergrenze 1 nach Vorgabe)*
-
-$$
-k_{\sigma} = \max\left(1;\ \frac{E_{cm}}{400 \cdot f_{cd}}\right) = \max\left(1;\ \frac{33620\,\mathrm{N}/\mathrm{mm}^{2}}{400 \cdot 20\,\mathrm{N}/\mathrm{mm}^{2}}\right) = 4.2
-$$
-
-**Werkstoffgesetz C30/37, Bemessungswerte: Beton, Parabel-Rechteck** *(SIA 262:2025, 4.2.1.5, Figur 12; 4.2.1.6, (27))*
-
-$$
-\sigma_c(\varepsilon_c) = \begin{cases} -f_{cd} \cdot \dfrac{k_\sigma\,\eta - \eta^2}{1 + (k_\sigma - 2)\,\eta} & 0 \le |\varepsilon_c| \le \varepsilon_{c1d},\ \eta = \dfrac{|\varepsilon_c|}{\varepsilon_{c1d}} \\[2ex] -f_{cd} & \varepsilon_{c1d} < |\varepsilon_c| \le \varepsilon_{c2d} \\[1ex] 0 & |\varepsilon_c| > \varepsilon_{c2d} \quad (\text{jenseits der Bruchstauchung}) \\[1ex] 0 & \varepsilon_c > 0 \quad (\text{Zug, gerissen}) \end{cases}
-$$
-
-**Werkstoffgesetz C30/37, Bemessungswerte: Werte des Betons**
-
-$$
-f_{cd} = 20\,\mathrm{N}/\mathrm{mm}^{2} \quad \varepsilon_{c1d} = 2\,\text{‰} \quad \varepsilon_{c2d} = 3.5\,\text{‰}
-$$
-
-**Werkstoffgesetz B500B, Bemessungswerte: Stahl, bilinear** *(SIA 262:2025, 4.2.2.2, Figur 16; 4.2.2.5)*
-
-$$
-\sigma_s(\varepsilon_s) = \begin{cases} \min(E_s\,\varepsilon_s;\ f_{yd}) & 0 \le \varepsilon_s \le \varepsilon_{ud} \\[1ex] \max(E_s\,\varepsilon_s;\ -f_{yd}^{-}) & -\varepsilon_{ud} \le \varepsilon_s < 0 \\[1ex] 0 & |\varepsilon_s| > \varepsilon_{ud} \quad (\text{jenseits der Bruchdehnung}) \end{cases}
-$$
-
-**Werkstoffgesetz B500B, Bemessungswerte: Werte des Stahls**
-
-$$
-f_{yd} = 435\,\mathrm{N}/\mathrm{mm}^{2} \quad f_{yd}^{-} = 435\,\mathrm{N}/\mathrm{mm}^{2} \quad E_s = 200000\,\mathrm{N}/\mathrm{mm}^{2} \quad \varepsilon_{ud} = 4.5\,\%
-$$
-
-**Werkstoffgesetz Spannglied 1, Bemessungswerte: mit Vordehnung** *(SIA 262:2025, 4.1.5.1.5; SIA 262:2025, 4.1.5.5.1; 4.2.3.3, Figur 17)*
-
-$$
-\sigma_p(\varepsilon) = \begin{cases} \min\left(E_p\,(\varepsilon + \varepsilon_p);\ f_{pd}\right) & -\varepsilon_p < \varepsilon \le \varepsilon_{ud} - \varepsilon_p \\[1ex] 0 & \varepsilon \le -\varepsilon_p \quad (\text{entspannt}) \\[1ex] 0 & \varepsilon > \varepsilon_{ud} - \varepsilon_p \quad (\text{jenseits der Bruchdehnung}) \end{cases}
-$$
-
-**Werkstoffgesetz Spannglied 1, Bemessungswerte: Werte des Spannglieds**
-
-$$
-f_{pd} = 1391\,\mathrm{N}/\mathrm{mm}^{2} \quad E_p^{\mathrm{Litze}} = 195000\,\mathrm{N}/\mathrm{mm}^{2} \quad \varepsilon_{ud} = 2\,\% \quad \varepsilon_{p,1} = 5.68\,\text{‰}
-$$
-
-**Werkstoffgesetz Spannglied 2, Bemessungswerte: ohne Verbund** *(SIA 262:2025, 4.1.5.1.6)*
-
-$$
-\sigma_p(\varepsilon) = \sigma_{p\infty}
-$$
-
-**Werkstoffgesetz Spannglied 2, Bemessungswerte: Werte des Spannglieds**
-
-$$
-\sigma_{p\infty,2} = 1100\,\mathrm{N}/\mathrm{mm}^{2}
-$$
-
-**Werkstoffgesetz Spannglied 3, Bemessungswerte: schlaff mit Restfestigkeit** *(SIA 262:2025, 4.1.5.5.2; SIA 262:2025, 4.1.5.1.5; 4.2.3.3, Figur 17)*
-
-$$
-\sigma_p(\varepsilon) = \begin{cases} \min\left(E_p\,(\varepsilon + \varepsilon_p);\ f_{pd}\right) - \sigma_{p\infty} & -\varepsilon_p < \varepsilon \le \varepsilon_{ud} - \varepsilon_p \\[1ex] -\sigma_{p\infty} & \varepsilon \le -\varepsilon_p \quad (\text{entspannt}) \\[1ex] -\sigma_{p\infty} & \varepsilon > \varepsilon_{ud} - \varepsilon_p \quad (\text{jenseits der Bruchdehnung}) \end{cases}
-$$
-
-**Werkstoffgesetz Spannglied 3, Bemessungswerte: Werte des Spannglieds**
-
-$$
-f_{pd} = 1391\,\mathrm{N}/\mathrm{mm}^{2} \quad E_p^{\mathrm{Litze}} = 195000\,\mathrm{N}/\mathrm{mm}^{2} \quad \varepsilon_{ud} = 2\,\% \quad \varepsilon_{p,3} = 5.68\,\text{‰} \quad \sigma_{p\infty,3} = 1107\,\mathrm{N}/\mathrm{mm}^{2}
-$$
-
-**Reine Normalkraft**
-
-| Grenze | Wert |
-| :--- | ---: |
-| reiner Zug, gleichmässig | $N_{Rd}^{+} = 1614.9\,\mathrm{kN}$ |
-| reiner Druck, gleichmässig | $N_{Rd}^{-} = -6081.3\,\mathrm{kN}$ |
-
-#### Feld
-
-**Einwirkung**
-
-| Einwirkung | Wert |  |
-| :--- | ---: | :--- |
-| N\_Ed | $0.0$ | kN |
-| M\_y,Ed | $600.0$ | kNm |
-| M\_z,Ed | $0.0$ | kNm |
-
-Bruchzustand: Zugrichtung n = (0.174; -0.985), -80.0° gegen die y-Achse. Die Nulllinie steht senkrecht zur Zugrichtung, 199.5 mm auf der Druckseite des Schwerpunkts.
-
-**Dehnungsebene**
-
-| $\varepsilon_0\ [\text{‰}]$ | $\kappa\ [\mathrm{1/m}]$ |
-| ---: | ---: |
-| $3.045$ | $0.01527$ |
-
-**Kräfte im Bruchzustand – Beton als Resultierende, Bewehrung je Element**
-
-| Teil | $F\ [\mathrm{kN}]$ | $y\ [\mathrm{mm}]$ | $z\ [\mathrm{mm}]$ | $\varepsilon\ [\text{‰}]$ | $\sigma\ [\mathrm{N/mm^2}]$ |
-| :--- | ---: | ---: | ---: | ---: | ---: |
-| C30/37 | $-1334.7$ | $185.9$ | $713.2$ | – | – |
-| Linie 1 | $267.7$ | $200.0$ | $50.0$ | $7.91 \ldots 8.71$ | $435$ |
-| Linie 2 | $-132.7$ | $190.9$ | $750.0$ | $-2.62 \ldots -1.82$ | $-435 \ldots -364$ |
-| Spannglied 1 | $834.8$ | $200.0$ | $120.0$ | $7.26$ | $1391$ |
-| Spannglied 2 | $307.9$ | $120.0$ | $160.0$ | $6.44$ | $1100$ |
-| Spannglied 3 | $56.9$ | $280.0$ | $160.0$ | $6.87$ | $285$ |
-
-Bei einem Spannglied ist ε die Dehnung des Betons an seiner Stelle: mit Verbund ist der Stahl um seine Vordehnung ε\_p mehr gedehnt, ohne Verbund hängt seine Spannung nicht an ε.
-
-**Probe: Normalkraft**
-
-$$
-N_{Rd} = \sum F_i = 0\,\mathrm{kN}
-$$
-
-**Probe: Moment um y**
-
-$$
-M_{y,Rd} = -\sum F_i \cdot (z_i - z_S) = 879.4\,\mathrm{kNm}
-$$
-
-**Probe: Moment um z**
-
-$$
-M_{z,Rd} = -\sum F_i \cdot (y_i - y_S) = 0\,\mathrm{kNm}
-$$
-
-**Widerstand in der Richtung der Einwirkung**
-
-$$
-M_{Rd} = \sqrt{M_{y,Rd}^{2} + M_{z,Rd}^{2}} = \sqrt{\left(879.4\,\mathrm{kNm}\right)^{2} + \left(0\,\mathrm{kNm}\right)^{2}} = 879.4\,\mathrm{kNm}
-$$
-
-**Erfüllungsgrad**
-
-$$
-\alpha_{eff,\text{Feld}} = \frac{M_{Rd}}{M_{Ed}} = \frac{879.4\,\mathrm{kNm}}{600\,\mathrm{kNm}} = 1.47 \quad \Rightarrow \quad \text{erfüllt}
-$$
-
-#### Auflager
-
-**Einwirkung**
-
-| Einwirkung | Wert |  |
-| :--- | ---: | :--- |
-| N\_Ed | $0.0$ | kN |
-| M\_y,Ed | $150.0$ | kNm |
-| M\_z,Ed | $0.0$ | kNm |
-
-Bruchzustand: Zugrichtung n = (0.174; -0.985), -80.0° gegen die y-Achse. Die Nulllinie steht senkrecht zur Zugrichtung, 199.5 mm auf der Druckseite des Schwerpunkts.
-
-**Dehnungsebene**
-
-| $\varepsilon_0\ [\text{‰}]$ | $\kappa\ [\mathrm{1/m}]$ |
-| ---: | ---: |
-| $3.045$ | $0.01527$ |
-
-**Kräfte im Bruchzustand – Beton als Resultierende, Bewehrung je Element**
-
-| Teil | $F\ [\mathrm{kN}]$ | $y\ [\mathrm{mm}]$ | $z\ [\mathrm{mm}]$ | $\varepsilon\ [\text{‰}]$ | $\sigma\ [\mathrm{N/mm^2}]$ |
-| :--- | ---: | ---: | ---: | ---: | ---: |
-| C30/37 | $-1334.7$ | $185.9$ | $713.2$ | – | – |
-| Linie 1 | $267.7$ | $200.0$ | $50.0$ | $7.91 \ldots 8.71$ | $435$ |
-| Linie 2 | $-132.7$ | $190.9$ | $750.0$ | $-2.62 \ldots -1.82$ | $-435 \ldots -364$ |
-| Spannglied 1 | $834.8$ | $200.0$ | $120.0$ | $7.26$ | $1391$ |
-| Spannglied 2 | $307.9$ | $120.0$ | $160.0$ | $6.44$ | $1100$ |
-| Spannglied 3 | $56.9$ | $280.0$ | $160.0$ | $6.87$ | $285$ |
-
-Bei einem Spannglied ist ε die Dehnung des Betons an seiner Stelle: mit Verbund ist der Stahl um seine Vordehnung ε\_p mehr gedehnt, ohne Verbund hängt seine Spannung nicht an ε.
-
-**Probe: Normalkraft**
-
-$$
-N_{Rd} = \sum F_i = 0\,\mathrm{kN}
-$$
-
-**Probe: Moment um y**
-
-$$
-M_{y,Rd} = -\sum F_i \cdot (z_i - z_S) = 879.4\,\mathrm{kNm}
-$$
-
-**Probe: Moment um z**
-
-$$
-M_{z,Rd} = -\sum F_i \cdot (y_i - y_S) = 0\,\mathrm{kNm}
-$$
-
-**Widerstand in der Richtung der Einwirkung**
-
-$$
-M_{Rd} = \sqrt{M_{y,Rd}^{2} + M_{z,Rd}^{2}} = \sqrt{\left(879.4\,\mathrm{kNm}\right)^{2} + \left(0\,\mathrm{kNm}\right)^{2}} = 879.4\,\mathrm{kNm}
-$$
-
-**Erfüllungsgrad**
-
-$$
-\alpha_{eff,\text{Auflager}} = \frac{M_{Rd}}{M_{Ed}} = \frac{879.4\,\mathrm{kNm}}{150\,\mathrm{kNm}} = 5.86 \quad \Rightarrow \quad \text{erfüllt}
-$$
-
 **Querkraft über die Federn der Wände**
 
 $$
@@ -11678,6 +11487,235 @@ Massgebend: Wand 4.
 
 $$
 \alpha_{eff,V,\text{Auflager}} = \frac{V_{Rd}}{V_{Ed}} = \frac{276\,\mathrm{kN}}{212.9\,\mathrm{kN}} = 1.30 \quad \Rightarrow \quad \text{erfüllt}
+$$
+
+**Längszugkraft aus dem Druckfeld der Wände, je Wand in ihrer Mitte**
+
+| Längszugkraft | Wert |  |
+| :--- | ---: | :--- |
+| $\Delta N = \sum \vert q\vert \, l \cot\alpha$ | $730.4$ | kN |
+| $\Delta M_y = -\sum \Delta N_i (z_i - z_S)$ | $0.0$ | kNm |
+| $\Delta M_z = -\sum \Delta N_i (y_i - y_S)$ | $1.8$ | kNm |
+
+Je Wand ΔN\_i = \|q\|·l·cot α, halb in jedem Gurt (SIA 262:2025, 4.3.3.4.11, (51); 4.3.5.4).
+
+**Dehnungsebene und innere Kräfte** *(SIA 262:2025, 4.3.2.3)*
+
+$$
+\varepsilon(y, z) = \varepsilon_0 + \kappa \cdot v \qquad v = n_y (y - y_S) + n_z (z - z_S) \qquad N = \int_A \sigma\,\mathrm{d}A \qquad M_y = -\int_A \sigma\,(z - z_S)\,\mathrm{d}A \qquad M_z = -\int_A \sigma\,(y - y_S)\,\mathrm{d}A
+$$
+
+**Erfüllungsgrad bei fester Normalkraft und fester Richtung**
+
+$$
+\alpha_{eff} = \frac{M_{Rd}}{M_{Ed}} \qquad M = \sqrt{M_y^2 + M_z^2}
+$$
+
+**Werkstoffgesetz C30/37, Bemessungswerte: Beiwert der Parabel** *(SIA 262:2025, 4.2.1.6, (27); Untergrenze 1 nach Vorgabe)*
+
+$$
+k_{\sigma} = \max\left(1;\ \frac{E_{cm}}{400 \cdot f_{cd}}\right) = \max\left(1;\ \frac{33620\,\mathrm{N}/\mathrm{mm}^{2}}{400 \cdot 20\,\mathrm{N}/\mathrm{mm}^{2}}\right) = 4.2
+$$
+
+**Werkstoffgesetz C30/37, Bemessungswerte: Beton, Parabel-Rechteck** *(SIA 262:2025, 4.2.1.5, Figur 12; 4.2.1.6, (27))*
+
+$$
+\sigma_c(\varepsilon_c) = \begin{cases} -f_{cd} \cdot \dfrac{k_\sigma\,\eta - \eta^2}{1 + (k_\sigma - 2)\,\eta} & 0 \le |\varepsilon_c| \le \varepsilon_{c1d},\ \eta = \dfrac{|\varepsilon_c|}{\varepsilon_{c1d}} \\[2ex] -f_{cd} & \varepsilon_{c1d} < |\varepsilon_c| \le \varepsilon_{c2d} \\[1ex] 0 & |\varepsilon_c| > \varepsilon_{c2d} \quad (\text{jenseits der Bruchstauchung}) \\[1ex] 0 & \varepsilon_c > 0 \quad (\text{Zug, gerissen}) \end{cases}
+$$
+
+**Werkstoffgesetz C30/37, Bemessungswerte: Werte des Betons**
+
+$$
+f_{cd} = 20\,\mathrm{N}/\mathrm{mm}^{2} \quad \varepsilon_{c1d} = 2\,\text{‰} \quad \varepsilon_{c2d} = 3.5\,\text{‰}
+$$
+
+**Werkstoffgesetz B500B, Bemessungswerte: Stahl, bilinear** *(SIA 262:2025, 4.2.2.2, Figur 16; 4.2.2.5)*
+
+$$
+\sigma_s(\varepsilon_s) = \begin{cases} \min(E_s\,\varepsilon_s;\ f_{yd}) & 0 \le \varepsilon_s \le \varepsilon_{ud} \\[1ex] \max(E_s\,\varepsilon_s;\ -f_{yd}^{-}) & -\varepsilon_{ud} \le \varepsilon_s < 0 \\[1ex] 0 & |\varepsilon_s| > \varepsilon_{ud} \quad (\text{jenseits der Bruchdehnung}) \end{cases}
+$$
+
+**Werkstoffgesetz B500B, Bemessungswerte: Werte des Stahls**
+
+$$
+f_{yd} = 435\,\mathrm{N}/\mathrm{mm}^{2} \quad f_{yd}^{-} = 435\,\mathrm{N}/\mathrm{mm}^{2} \quad E_s = 200000\,\mathrm{N}/\mathrm{mm}^{2} \quad \varepsilon_{ud} = 4.5\,\%
+$$
+
+**Werkstoffgesetz Spannglied 1, Bemessungswerte: mit Vordehnung** *(SIA 262:2025, 4.1.5.1.5; SIA 262:2025, 4.1.5.5.1; 4.2.3.3, Figur 17)*
+
+$$
+\sigma_p(\varepsilon) = \begin{cases} \min\left(E_p\,(\varepsilon + \varepsilon_p);\ f_{pd}\right) & -\varepsilon_p < \varepsilon \le \varepsilon_{ud} - \varepsilon_p \\[1ex] 0 & \varepsilon \le -\varepsilon_p \quad (\text{entspannt}) \\[1ex] 0 & \varepsilon > \varepsilon_{ud} - \varepsilon_p \quad (\text{jenseits der Bruchdehnung}) \end{cases}
+$$
+
+**Werkstoffgesetz Spannglied 1, Bemessungswerte: Werte des Spannglieds**
+
+$$
+f_{pd} = 1391\,\mathrm{N}/\mathrm{mm}^{2} \quad E_p^{\mathrm{Litze}} = 195000\,\mathrm{N}/\mathrm{mm}^{2} \quad \varepsilon_{ud} = 2\,\% \quad \varepsilon_{p,1} = 5.68\,\text{‰}
+$$
+
+**Werkstoffgesetz Spannglied 2, Bemessungswerte: ohne Verbund** *(SIA 262:2025, 4.1.5.1.6)*
+
+$$
+\sigma_p(\varepsilon) = \sigma_{p\infty}
+$$
+
+**Werkstoffgesetz Spannglied 2, Bemessungswerte: Werte des Spannglieds**
+
+$$
+\sigma_{p\infty,2} = 1100\,\mathrm{N}/\mathrm{mm}^{2}
+$$
+
+**Werkstoffgesetz Spannglied 3, Bemessungswerte: schlaff mit Restfestigkeit** *(SIA 262:2025, 4.1.5.5.2; SIA 262:2025, 4.1.5.1.5; 4.2.3.3, Figur 17)*
+
+$$
+\sigma_p(\varepsilon) = \begin{cases} \min\left(E_p\,(\varepsilon + \varepsilon_p);\ f_{pd}\right) - \sigma_{p\infty} & -\varepsilon_p < \varepsilon \le \varepsilon_{ud} - \varepsilon_p \\[1ex] -\sigma_{p\infty} & \varepsilon \le -\varepsilon_p \quad (\text{entspannt}) \\[1ex] -\sigma_{p\infty} & \varepsilon > \varepsilon_{ud} - \varepsilon_p \quad (\text{jenseits der Bruchdehnung}) \end{cases}
+$$
+
+**Werkstoffgesetz Spannglied 3, Bemessungswerte: Werte des Spannglieds**
+
+$$
+f_{pd} = 1391\,\mathrm{N}/\mathrm{mm}^{2} \quad E_p^{\mathrm{Litze}} = 195000\,\mathrm{N}/\mathrm{mm}^{2} \quad \varepsilon_{ud} = 2\,\% \quad \varepsilon_{p,3} = 5.68\,\text{‰} \quad \sigma_{p\infty,3} = 1107\,\mathrm{N}/\mathrm{mm}^{2}
+$$
+
+**Reine Normalkraft**
+
+| Grenze | Wert |
+| :--- | ---: |
+| reiner Zug, gleichmässig | $N_{Rd}^{+} = 1614.9\,\mathrm{kN}$ |
+| reiner Druck, gleichmässig | $N_{Rd}^{-} = -6081.3\,\mathrm{kN}$ |
+
+#### Feld
+
+**Einwirkung**
+
+| Einwirkung | Wert |  |
+| :--- | ---: | :--- |
+| N\_Ed | $0.0$ | kN |
+| M\_y,Ed | $600.0$ | kNm |
+| M\_z,Ed | $0.0$ | kNm |
+| ΔN aus Querkraft und Torsion | $0.0$ | kN |
+| ΔM\_y | $0.0$ | kNm |
+| ΔM\_z | $0.0$ | kNm |
+| N (nachgewiesen) | $0.0$ | kN |
+| M\_y (nachgewiesen) | $600.0$ | kNm |
+| M\_z (nachgewiesen) | $0.0$ | kNm |
+
+Bruchzustand: Zugrichtung n = (0.174; -0.985), -80.0° gegen die y-Achse. Die Nulllinie steht senkrecht zur Zugrichtung, 199.5 mm auf der Druckseite des Schwerpunkts.
+
+**Dehnungsebene**
+
+| $\varepsilon_0\ [\text{‰}]$ | $\kappa\ [\mathrm{1/m}]$ |
+| ---: | ---: |
+| $3.045$ | $0.01527$ |
+
+**Kräfte im Bruchzustand – Beton als Resultierende, Bewehrung je Element**
+
+| Teil | $F\ [\mathrm{kN}]$ | $y\ [\mathrm{mm}]$ | $z\ [\mathrm{mm}]$ | $\varepsilon\ [\text{‰}]$ | $\sigma\ [\mathrm{N/mm^2}]$ |
+| :--- | ---: | ---: | ---: | ---: | ---: |
+| C30/37 | $-1334.7$ | $185.9$ | $713.2$ | – | – |
+| Linie 1 | $267.7$ | $200.0$ | $50.0$ | $7.91 \ldots 8.71$ | $435$ |
+| Linie 2 | $-132.7$ | $190.9$ | $750.0$ | $-2.62 \ldots -1.82$ | $-435 \ldots -364$ |
+| Spannglied 1 | $834.8$ | $200.0$ | $120.0$ | $7.26$ | $1391$ |
+| Spannglied 2 | $307.9$ | $120.0$ | $160.0$ | $6.44$ | $1100$ |
+| Spannglied 3 | $56.9$ | $280.0$ | $160.0$ | $6.87$ | $285$ |
+
+Bei einem Spannglied ist ε die Dehnung des Betons an seiner Stelle: mit Verbund ist der Stahl um seine Vordehnung ε\_p mehr gedehnt, ohne Verbund hängt seine Spannung nicht an ε.
+
+**Probe: Normalkraft**
+
+$$
+N_{Rd} = \sum F_i = 0\,\mathrm{kN}
+$$
+
+**Probe: Moment um y**
+
+$$
+M_{y,Rd} = -\sum F_i \cdot (z_i - z_S) = 879.4\,\mathrm{kNm}
+$$
+
+**Probe: Moment um z**
+
+$$
+M_{z,Rd} = -\sum F_i \cdot (y_i - y_S) = 0\,\mathrm{kNm}
+$$
+
+**Widerstand in der Richtung der Einwirkung**
+
+$$
+M_{Rd} = \sqrt{M_{y,Rd}^{2} + M_{z,Rd}^{2}} = \sqrt{\left(879.4\,\mathrm{kNm}\right)^{2} + \left(0\,\mathrm{kNm}\right)^{2}} = 879.4\,\mathrm{kNm}
+$$
+
+**Erfüllungsgrad**
+
+$$
+\alpha_{eff,\text{Feld}} = \frac{M_{Rd}}{M_{Ed}} = \frac{879.4\,\mathrm{kNm}}{600\,\mathrm{kNm}} = 1.47 \quad \Rightarrow \quad \text{erfüllt}
+$$
+
+#### Auflager
+
+**Einwirkung**
+
+| Einwirkung | Wert |  |
+| :--- | ---: | :--- |
+| N\_Ed | $0.0$ | kN |
+| M\_y,Ed | $150.0$ | kNm |
+| M\_z,Ed | $0.0$ | kNm |
+| ΔN aus Querkraft und Torsion | $730.4$ | kN |
+| ΔM\_y | $0.0$ | kNm |
+| ΔM\_z | $1.8$ | kNm |
+| N (nachgewiesen) | $730.4$ | kN |
+| M\_y (nachgewiesen) | $150.0$ | kNm |
+| M\_z (nachgewiesen) | $1.8$ | kNm |
+
+Bruchzustand: Zugrichtung n = (0.089; -0.996), -84.9° gegen die y-Achse. Die Nulllinie steht senkrecht zur Zugrichtung, 298.0 mm auf der Druckseite des Schwerpunkts.
+
+**Dehnungsebene**
+
+| $\varepsilon_0\ [\text{‰}]$ | $\kappa\ [\mathrm{1/m}]$ |
+| ---: | ---: |
+| $7.399$ | $0.02483$ |
+
+**Kräfte im Bruchzustand – Beton als Resultierende, Bewehrung je Element**
+
+| Teil | $F\ [\mathrm{kN}]$ | $y\ [\mathrm{mm}]$ | $z\ [\mathrm{mm}]$ | $\varepsilon\ [\text{‰}]$ | $\sigma\ [\mathrm{N/mm^2}]$ |
+| :--- | ---: | ---: | ---: | ---: | ---: |
+| C30/37 | $-658.0$ | $185.4$ | $756.6$ | – | – |
+| Linie 1 | $267.7$ | $200.0$ | $50.0$ | $15.72 \ldots 16.39$ | $435$ |
+| Linie 2 | $-79.0$ | $172.1$ | $750.0$ | $-1.59 \ldots -0.93$ | $-318 \ldots -185$ |
+| Spannglied 1 | $834.8$ | $200.0$ | $120.0$ | $14.32$ | $1391$ |
+| Spannglied 2 | $307.9$ | $120.0$ | $160.0$ | $13.16$ | $1100$ |
+| Spannglied 3 | $56.9$ | $280.0$ | $160.0$ | $13.51$ | $285$ |
+
+Bei einem Spannglied ist ε die Dehnung des Betons an seiner Stelle: mit Verbund ist der Stahl um seine Vordehnung ε\_p mehr gedehnt, ohne Verbund hängt seine Spannung nicht an ε.
+
+**Probe: Normalkraft**
+
+$$
+N_{Rd} = \sum F_i = 730.4\,\mathrm{kN}
+$$
+
+**Probe: Moment um y**
+
+$$
+M_{y,Rd} = -\sum F_i \cdot (z_i - z_S) = 677.3\,\mathrm{kNm}
+$$
+
+**Probe: Moment um z**
+
+$$
+M_{z,Rd} = -\sum F_i \cdot (y_i - y_S) = 8.3\,\mathrm{kNm}
+$$
+
+**Widerstand in der Richtung der Einwirkung**
+
+$$
+M_{Rd} = \sqrt{M_{y,Rd}^{2} + M_{z,Rd}^{2}} = \sqrt{\left(677.3\,\mathrm{kNm}\right)^{2} + \left(8.3\,\mathrm{kNm}\right)^{2}} = 677.4\,\mathrm{kNm}
+$$
+
+**Erfüllungsgrad**
+
+$$
+\alpha_{eff,\text{Auflager}} = \frac{M_{Rd}}{M_{Ed}} = \frac{677.4\,\mathrm{kNm}}{150\,\mathrm{kNm}} = 4.52 \quad \Rightarrow \quad \text{erfüllt}
 $$
 
 **Bedingung** *(SIA 262:2025, 4.1.4.2.5)*
@@ -58862,6 +58900,12 @@ $$
 V_{Rd,x} = \min\left[V_{Rd,s};\ V_{Rd,c}\right]
 $$
 
+**Längszugkraft aus der Querkraft, je zur Hälfte an beiden Gurten** *(SIA 262:2025, 4.3.3.4.11, (51))*
+
+$$
+F_{tVd} = V_{Ed,x} \cdot \cot \alpha
+$$
+
 **Ansatz** *(SIA 262:2025, 4.3.3.2.1, (35), (36))*
 
 $$
@@ -62936,12 +62980,6 @@ $$
 V_{Rd} = \eta_i \cdot \min\left[V_{Rd,s};\ V_{Rd,c}\right]
 $$
 
-**Längszugkraft aus der Querkraft, je zur Hälfte an beiden Gurten: ein Zug in der Achse** *(SIA 262:2025, 4.3.3.4.11, (51))*
-
-$$
-F_{tVd} = \left|V\right| \cdot \cot \alpha
-$$
-
 **Normalkraft, mit der der Querschnitt biegt**
 
 $$
@@ -63320,6 +63358,8 @@ $$
 | Verformung | Kragarm | $w_{max} = 7.1\,\mathrm{mm}$ | $w_{eff} = 6.3\,\mathrm{mm}$ | $1.14$ |
 | Knicken | Wand | $N_{Rd,K} = 4452.9\,\mathrm{kN}$ | $N_{Ed} = 800.0\,\mathrm{kN}$ | $5.57$ |
 | Konstruktive Regeln | Bügelgehalt | $\rho_w = 0.126\,\%$ | $\rho_{w,min} = 0.100\,\%$ | $1.26$ |
+
+> **Hinweis:** Querkraft – Feld, Querkraft – Stütze: Die Längszugkraft aus der Querkraft ist nicht nachgewiesen. Ihre Hälfte zieht zusätzlich an der Längsbewehrung der Zugseite (SIA 262:2025, 4.3.3.4.11, (51)); Biegung und Normalkraft rechnen ohne sie.
 
 > **Warnung:** Risse: Zwängung Normalkraft – 3. Lage: nicht erfüllt. N\_s,adm = 754 mm² · 466 N/mm² = 351.6 kN \< N\_Riss = 378.3 kN.
 
@@ -63748,9 +63788,9 @@ $$
 
 | Nachweis | Bezeichnung | Widerstand | Einwirkung | $\alpha_{eff}$ |
 | :--- | :--- | ---: | ---: | ---: |
-| Biegung und Normalkraft | Feld | $M_{Rd} = 879.4\,\mathrm{kNm}$ | $M_{Ed} = 600.0\,\mathrm{kNm}$ | $1.47$ |
-| Biegung und Normalkraft | Auflager | $M_{Rd} = 879.4\,\mathrm{kNm}$ | $M_{Ed} = 150.0\,\mathrm{kNm}$ | $5.86$ |
 | Querkraft und Torsion | Auflager | $V_{Rd} = 276.0\,\mathrm{kN}$ | $V_{Ed} = 212.9\,\mathrm{kN}$ | $1.30$ |
+| Biegung und Normalkraft | Feld | $M_{Rd} = 879.4\,\mathrm{kNm}$ | $M_{Ed} = 600.0\,\mathrm{kNm}$ | $1.47$ |
+| Biegung und Normalkraft | Auflager | $M_{Rd} = 677.4\,\mathrm{kNm}$ | $M_{Ed} = 150.0\,\mathrm{kNm}$ | $4.52$ |
 | Duktilität | Zug rechts | $\left(x/d\right)_{max} = 0.350$ | $x/d = 0.492$ | $0.71$ |
 | Sprödes Versagen | Zug unten | $M_{Rd} = 879.4\,\mathrm{kNm}$ | $M_{Riss} = 449.3\,\mathrm{kNm}$ | $1.96$ |
 | Risse: Zwängung Biegung | Zug unten | $M_{s,adm} = 949.2\,\mathrm{kNm}$ | $M_{Riss} = 449.3\,\mathrm{kNm}$ | $2.11$ |
@@ -67889,7 +67929,7 @@ Mindestens ein Nachweis ist nicht erfüllt.
 | Erfüllungsgrad Duktilität – Zug oben | $\alpha_{eff,x/d,\text{Zug oben}}$ | $1.62$ |  | berechnet |
 | Erfüllungsgrad Duktilität – Zug rechts | $\alpha_{eff,x/d,\text{Zug rechts}}$ | $0.71$ |  | berechnet |
 | Erfüllungsgrad Duktilität – Zug unten | $\alpha_{eff,x/d,\text{Zug unten}}$ | $0.00$ |  | berechnet |
-| Erfüllungsgrad Biegung und Normalkraft – Auflager | $\alpha_{eff,\text{Auflager}}$ | $5.86$ |  | berechnet |
+| Erfüllungsgrad Biegung und Normalkraft – Auflager | $\alpha_{eff,\text{Auflager}}$ | $4.52$ |  | berechnet |
 | Erfüllungsgrad Biegung und Normalkraft – Feld | $\alpha_{eff,\text{Feld}}$ | $1.47$ |  | berechnet |
 | Grösste aufnehmbare Druckkraft | $N_{Rd}^{-}$ | $-6081.3$ | kN | berechnet |
 | Grösste aufnehmbare Zugkraft | $N_{Rd}^{+}$ | $1614.9$ | kN | berechnet |
@@ -67900,7 +67940,13 @@ Mindestens ein Nachweis ist nicht erfüllt.
 | Erfüllungsgrad sprödes Versagen – Zug links | $\alpha_{eff,Riss,\text{Zug links}}$ | $11.59$ |  | berechnet |
 | Erfüllungsgrad sprödes Versagen – Zug unten | $\alpha_{eff,Riss,\text{Zug unten}}$ | $1.96$ |  | berechnet |
 | Erfüllungsgrad sprödes Versagen unter Zug – ganzer Querschnitt | $\alpha_{eff,SZ}$ | $0.54$ |  | berechnet |
+| Moment der Längszugkraft um y – Auflager | $\Delta M_y$ | $0$ | kNm | berechnet |
+| Moment der Längszugkraft um z – Auflager | $\Delta M_z$ | $1.8$ | kNm | berechnet |
+| Längszugkraft aus Querkraft und Torsion – Auflager | $\Delta N$ | $730.4$ | kN | berechnet |
 | Erfüllungsgrad Querkraft und Torsion – Auflager | $\alpha_{eff,V,\text{Auflager}}$ | $1.30$ |  | berechnet |
+| Moment der Längszugkraft um y – Feld | $\Delta M_y$ | $0$ | kNm | berechnet |
+| Moment der Längszugkraft um z – Feld | $\Delta M_z$ | $0$ | kNm | berechnet |
+| Längszugkraft aus Querkraft und Torsion – Feld | $\Delta N$ | $0$ | kN | berechnet |
 | Erfüllungsgrad Zwängung auf Biegung – Zug links | $\alpha_{eff,ZB,\text{Zug links}}$ | $11.95$ |  | berechnet |
 | Erfüllungsgrad Zwängung auf Biegung – Zug oben | $\alpha_{eff,ZB,\text{Zug oben}}$ | $13.47$ |  | berechnet |
 | Erfüllungsgrad Zwängung auf Biegung – Zug rechts | $\alpha_{eff,ZB,\text{Zug rechts}}$ | $6.54$ |  | berechnet |

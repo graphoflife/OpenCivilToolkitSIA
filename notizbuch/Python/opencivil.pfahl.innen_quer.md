@@ -1,5 +1,5 @@
 ---
-erzeugt: d4dc403f563c
+erzeugt: 4e844c4904bb
 art: modul
 tags: [modul]
 ---
@@ -212,7 +212,6 @@ In jeder Tiefe \|V\| gegen V_Rd – massgebend die knappste.
 - `REFERENZ_HEBELARM = 'SIA 262:2025, 4.3.3.4.2'`
 - `WENDEL = 0.7` – Was eine Wendel ohne weiteren Nachweis trägt, als Teil senkrechter Bügel.
 - `REFERENZ_WENDEL = 'SIA 262:2025, 4.3.3.4.3, (45); 4.3.3.4.4'`
-- `REFERENZ_LAENGSZUG = 'SIA 262:2025, 4.3.3.4.11, (51)'`
 - `REFERENZ_ETA = 'SIA 267:2013, 9.5.2.4.1, (50)'`
 - `REFERENZ_STAHL = 'SIA 263:2013, 5.1.4.1, (41)'`
 - `S_W_REGEL = 0.4` – Die Ganghöhe der Wendel, die in der Regel nicht überschritten wird.

@@ -89,7 +89,9 @@ from opencivil.core import ebene
 # Als Modul: ``T`` heisst hier auch die Torsion, ein Parameter verdeckte die Vorlage.
 from opencivil.core import sprache
 from opencivil.core.ebene import Punkt
-from opencivil.querschnitt.fachwerk import Buegelpunkt, fachwerk, guenstigste
+from opencivil.querschnitt.fachwerk import (
+    REFERENZ_LAENGSZUG as LAENGSZUG_IM_FACHWERK, Buegelpunkt, fachwerk, guenstigste,
+)
 
 #: Wo der Widerstand einer Wand steht: Buegel und Druckdiagonale.
 REFERENZ_WAND = "SIA 262:2025, 4.3.3.4.3, (45); 4.3.3.4.6, (47)"
@@ -106,7 +108,7 @@ REFERENZ_KRAFT = "SIA 262:2025, 4.3.5.2, (55); 4.3.5.5"
 REFERENZ_TORSION = "SIA 262:2025, 4.3.5.2, (55); 4.3.5.5; 4.3.3.4.3, (45); 4.3.3.4.6, (47)"
 
 #: Wo die Laengszugkraft aus dem Druckfeld steht.
-REFERENZ_LAENGSZUG = "SIA 262:2025, 4.3.3.4.11, (51); 4.3.5.4"
+REFERENZ_LAENGSZUG = f"{LAENGSZUG_IM_FACHWERK}; 4.3.5.4"
 
 #: Wann zwei Punkte im Graphen der Wandachsen derselbe Knoten sind, in Metern.
 #: Gezeichnet wird auf Millimeter; ein Tausendstel davon fasst alles

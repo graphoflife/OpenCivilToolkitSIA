@@ -310,6 +310,16 @@ class TestBiegung(unittest.TestCase):
             return urteile(p.rechnen(), "M-N")["Feld"].erfuellungsgrad.si
         self.assertLess(grad(True), grad(False))
 
+    def test_laengszugkraft_zaehlt_nach_vorgabe(self):
+        """V = 150 kN bei 30° zieht mit 150 · cot 30° = 260 kN, die Torsion mit weiteren 52 kN."""
+        a = Projekt.beispiel().querschnittsanalysen[0]
+        self.assertIs(a.laengszugkraft, True)
+        aufbau = Projekt.beispiel().aufbauen()
+        loesung = aufbau.werk.loese(*aufbau.berichtsziele())
+        zug = next(t for b in loesung.protokoll.bloecke if hasattr(b, "zeilen")
+                   for t in b.zeilen if t[0] == "ΔN aus Querkraft und Torsion")
+        self.assertIn("311.8", str(zug[1]))
+
     def test_charakteristisch_traegt_mehr(self):
         def grad(satz):
             p = projekt(werkstoffsaetze={"b1": satz, "s1": satz})
@@ -603,6 +613,16 @@ class TestGeometrieEndpunkt(unittest.TestCase):
         self.assertTrue(urteile(p.rechnen(), "V+T")["Torsion"].erfuellt)
 
 
+def beispiel_ohne_laengszug():
+    """
+    Das Startbeispiel, sein Unterzug ohne Längszugkraft: so hat der Fall N = 0
+    und M_z = 0, und sein Widerstand liegt auf dem Diagramm.
+    """
+    p = Projekt.beispiel()
+    p.querschnittsanalysen[0].laengszugkraft = False
+    return p
+
+
 class TestDiagramme(unittest.TestCase):
     """
     Die Diagramme der Analyse: was sie zeigen, muss zu den Nachweisen passen.
@@ -613,7 +633,7 @@ class TestDiagramme(unittest.TestCase):
 
     @classmethod
     def setUpClass(cls):
-        projekt = Projekt.beispiel()
+        projekt = beispiel_ohne_laengszug()
         cls.antwort = dienst.bearbeite(
             "analysediagramme", {"projekt": projekt.als_dict(), "kennung": "a1"})
         cls.d = cls.antwort.daten["diagramme"]
@@ -624,7 +644,7 @@ class TestDiagramme(unittest.TestCase):
         self.assertEqual(self.d["name"], "Unterzug")
         z = self.d["zeichnung"]
         self.assertEqual(len(z["polygone"]), 1)
-        self.assertEqual(len(z["staebe"]), 5)
+        self.assertEqual(len(z["staebe"]), 6)
         self.assertEqual(len(self.fall["schub"]["waende"]), 4)
         self.assertEqual(z["schwerpunkt"], [150.0, 300.0])
 
@@ -652,7 +672,7 @@ class TestDiagramme(unittest.TestCase):
         """Je Lastfall der Bruchzustand, gegen den gemessen wurde -- alle drei Grössen."""
         w = self.fall["widerstand"]
         self.assertAlmostEqual(w["N"], 0.0, places=3)
-        self.assertAlmostEqual(w["M_y"], 211.8, places=1)
+        self.assertAlmostEqual(w["M_y"], 277.7, places=1)
         self.assertAlmostEqual(w["M_z"], 0.0, places=3)
 
     def test_der_widerstand_liegt_auf_dem_diagramm(self):
@@ -673,7 +693,7 @@ class TestDiagramme(unittest.TestCase):
     def test_bei_festem_n_rundum_wie_der_nachweis(self):
         """Bei N = N_Ed geschnitten: Zug unten ergibt dasselbe M_y wie der Nachweis."""
         i = dienst.bearbeite("analysediagramme", {
-            "projekt": Projekt.beispiel().als_dict(), "kennung": "a1",
+            "projekt": beispiel_ohne_laengszug().als_dict(), "kennung": "a1",
             "schnitt": {"fest": "N", "wert": 0.0}}).daten["diagramme"]["interaktion"]
         self.assertEqual(len(i["punkte"]), 72)
         self.assertAlmostEqual(max(p["M_y"] for p in i["punkte"]),
@@ -716,13 +736,13 @@ class TestDiagramme(unittest.TestCase):
         self.assertEqual(schwach["grad_text"], "1.75")
 
     def test_einachsig(self):
-        projekt = Projekt.beispiel()
+        projekt = beispiel_ohne_laengszug()
         projekt.querschnittsanalysen[0].einachsig = True
         d = dienst.bearbeite("analysediagramme", {
             "projekt": projekt.als_dict(), "kennung": "a1"}).daten["diagramme"]
         self.assertTrue(d["einachsig"])
         self.assertIsNone(d["interaktion"]["fest"])
-        self.assertAlmostEqual(d["faelle"][0]["widerstand"]["M_y"], 211.8, places=1)
+        self.assertAlmostEqual(d["faelle"][0]["widerstand"]["M_y"], 277.7, places=1)
 
     def test_unbekannte_analyse(self):
         antwort = dienst.bearbeite("analysediagramme", {
@@ -760,7 +780,7 @@ class TestDiagramme(unittest.TestCase):
         oben = min((p for p in rechts if p["N"] >= 0), key=lambda p: p["N"])
         unten = max((p for p in rechts if p["N"] < 0), key=lambda p: p["N"])
         t = oben["N"] / (oben["N"] - unten["N"])
-        self.assertAlmostEqual(oben["M_y"] + t * (unten["M_y"] - oben["M_y"]), 211.8, delta=0.5)
+        self.assertAlmostEqual(oben["M_y"] + t * (unten["M_y"] - oben["M_y"]), 277.7, delta=0.5)
 
     def test_falscher_schnitt(self):
         antwort = dienst.bearbeite("analysediagramme", {

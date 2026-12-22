@@ -1,6 +1,6 @@
 # Beispiel
 
-250 calculs effectués, 370 valeurs déterminées.
+250 calculs effectués, 373 valeurs déterminées.
 
 ## Développement
 
@@ -1124,13 +1124,13 @@ $$
 
 | Élément | $\text{Position}\ [\mathrm{mm}]$ | Armature | Acier | $A_s\ [\mathrm{mm}^2]$ |
 | :--- | :--- | :--- | ---: | ---: |
-| Ligne 1 | $(50;\ 50) \rightarrow (250;\ 50)$ | $3 \varnothing 20\ @\ 100.0$ | B500B | $942$ |
+| Ligne 1 | $(50;\ 50) \rightarrow (250;\ 50)$ | $4 \varnothing 20\ @\ 66.7$ | B500B | $1257$ |
 | Ligne 2 | $(50;\ 550) \rightarrow (250;\ 550)$ | $2 \varnothing 12\ @\ 200.0$ | B500B | $226$ |
 
 **Aire d’acier de l’armature**
 
 $$
-A_{s,tot} = 1169\,\mathrm{mm}^{2}
+A_{s,tot} = 1483\,\mathrm{mm}^{2}
 $$
 
 **Aire des étriers par longueur de paroi de contreventement (n brins)**
@@ -1147,111 +1147,6 @@ $$
 | Paroi 2 | $(250;\ 50) \rightarrow (250;\ 550)$ | $500$ | $100$ | $1 \times \varnothing 10\ @\ 150$ | $524$ |
 | Paroi 3 | $(250;\ 550) \rightarrow (50;\ 550)$ | $200$ | $100$ | $1 \times \varnothing 10\ @\ 150$ | $524$ |
 | Paroi 4 | $(50;\ 550) \rightarrow (50;\ 50)$ | $500$ | $100$ | $1 \times \varnothing 10\ @\ 150$ | $524$ |
-
-**Plan des déformations spécifiques et forces intérieures** *(SIA 262:2025, 4.3.2.3)*
-
-$$
-\varepsilon(y, z) = \varepsilon_0 + \kappa \cdot v \qquad v = n_y (y - y_S) + n_z (z - z_S) \qquad N = \int_A \sigma\,\mathrm{d}A \qquad M_y = -\int_A \sigma\,(z - z_S)\,\mathrm{d}A \qquad M_z = -\int_A \sigma\,(y - y_S)\,\mathrm{d}A
-$$
-
-**Degré de conformité à effort normal fixe et direction fixe**
-
-$$
-\alpha_{eff} = \frac{M_{Rd}}{M_{Ed}} \qquad M = \sqrt{M_y^2 + M_z^2}
-$$
-
-**Loi de comportement C30/37, Valeurs de dimensionnement : coefficient de la parabole** *(SIA 262:2025, 4.2.1.6, (27); borne inférieure 1 par défaut)*
-
-$$
-k_{\sigma} = \max\left(1;\ \frac{E_{cm}}{400 \cdot f_{cd}}\right) = \max\left(1;\ \frac{33620\,\mathrm{N}/\mathrm{mm}^{2}}{400 \cdot 20\,\mathrm{N}/\mathrm{mm}^{2}}\right) = 4.2
-$$
-
-**Loi de comportement C30/37, Valeurs de dimensionnement : Béton, parabole-rectangle** *(SIA 262:2025, 4.2.1.5, figure 12; 4.2.1.6, (27))*
-
-$$
-\sigma_c(\varepsilon_c) = \begin{cases} -f_{cd} \cdot \dfrac{k_\sigma\,\eta - \eta^2}{1 + (k_\sigma - 2)\,\eta} & 0 \le |\varepsilon_c| \le \varepsilon_{c1d},\ \eta = \dfrac{|\varepsilon_c|}{\varepsilon_{c1d}} \\[2ex] -f_{cd} & \varepsilon_{c1d} < |\varepsilon_c| \le \varepsilon_{c2d} \\[1ex] 0 & |\varepsilon_c| > \varepsilon_{c2d} \quad (\text{au-delà de la déformation spécifique ultime en compression}) \\[1ex] 0 & \varepsilon_c > 0 \quad (\text{traction, fissuré}) \end{cases}
-$$
-
-**Loi de comportement C30/37, Valeurs de dimensionnement : Valeurs du béton**
-
-$$
-f_{cd} = 20\,\mathrm{N}/\mathrm{mm}^{2} \quad \varepsilon_{c1d} = 2\,\text{‰} \quad \varepsilon_{c2d} = 3.5\,\text{‰}
-$$
-
-**Loi de comportement B500B, Valeurs de dimensionnement : Acier, bilinéaire** *(SIA 262:2025, 4.2.2.2, figure 16; 4.2.2.5)*
-
-$$
-\sigma_s(\varepsilon_s) = \begin{cases} \min(E_s\,\varepsilon_s;\ f_{yd}) & 0 \le \varepsilon_s \le \varepsilon_{ud} \\[1ex] \max(E_s\,\varepsilon_s;\ -f_{yd}^{-}) & -\varepsilon_{ud} \le \varepsilon_s < 0 \\[1ex] 0 & |\varepsilon_s| > \varepsilon_{ud} \quad (\text{au-delà de l’allongement à la rupture}) \end{cases}
-$$
-
-**Loi de comportement B500B, Valeurs de dimensionnement : Valeurs de l’acier**
-
-$$
-f_{yd} = 435\,\mathrm{N}/\mathrm{mm}^{2} \quad f_{yd}^{-} = 435\,\mathrm{N}/\mathrm{mm}^{2} \quad E_s = 200000\,\mathrm{N}/\mathrm{mm}^{2} \quad \varepsilon_{ud} = 4.5\,\%
-$$
-
-**Effort normal pur**
-
-| Limite | Valeur |
-| :--- | ---: |
-| traction pure, uniforme | $N_{Rd}^{+} = 508.1\,\mathrm{kN}$ |
-| compression pure, uniforme | $N_{Rd}^{-} = -4044.1\,\mathrm{kN}$ |
-
-#### Feld
-
-**Action**
-
-| Action | Valeur |  |
-| :--- | ---: | :--- |
-| N\_Ed | $0.0$ | kN |
-| M\_y,Ed | $150.0$ | kNm |
-| M\_z,Ed | $0.0$ | kNm |
-
-État de rupture : direction de traction n = (0.000 ; -1.000), -90.0° à partir de l’axe y. L’axe neutre est perpendiculaire à la direction de traction, à 229.4 mm du côté comprimé du centre de gravité.
-
-**Plan des déformations spécifiques**
-
-| $\varepsilon_0\ [\text{‰}]$ | $\kappa\ [\mathrm{1/m}]$ |
-| ---: | ---: |
-| $11.371$ | $0.04957$ |
-
-**Forces à l’état de rupture – béton comme résultante, armature par élément**
-
-| Partie | $F\ [\mathrm{kN}]$ | $y\ [\mathrm{mm}]$ | $z\ [\mathrm{mm}]$ | $\varepsilon\ [\text{‰}]$ | $\sigma\ [\mathrm{N/mm^2}]$ |
-| :--- | ---: | ---: | ---: | ---: | ---: |
-| C30/37 | $-367.6$ | $150.0$ | $568.8$ | – | – |
-| Ligne 1 | $409.8$ | $150.0$ | $50.0$ | $23.76$ | $435$ |
-| Ligne 2 | $-42.2$ | $150.0$ | $550.0$ | $-1.02$ | $-204$ |
-
-**Contrôle : effort normal**
-
-$$
-N_{Rd} = \sum F_i = 0\,\mathrm{kN}
-$$
-
-**Contrôle : moment autour de y**
-
-$$
-M_{y,Rd} = -\sum F_i \cdot (z_i - z_S) = 211.8\,\mathrm{kNm}
-$$
-
-**Contrôle : moment autour de z**
-
-$$
-M_{z,Rd} = -\sum F_i \cdot (y_i - y_S) = 0\,\mathrm{kNm}
-$$
-
-**Résistance dans la direction de l’action**
-
-$$
-M_{Rd} = \sqrt{M_{y,Rd}^{2} + M_{z,Rd}^{2}} = \sqrt{\left(211.8\,\mathrm{kNm}\right)^{2} + \left(0\,\mathrm{kNm}\right)^{2}} = 211.8\,\mathrm{kNm}
-$$
-
-**Degré de conformité**
-
-$$
-\alpha_{eff,\text{Feld}} = \frac{M_{Rd}}{M_{Ed}} = \frac{211.8\,\mathrm{kNm}}{150\,\mathrm{kNm}} = 1.41 \quad \Rightarrow \quad \text{satisfait}
-$$
 
 **Effort tranchant via les ressorts des parois**
 
@@ -1339,12 +1234,133 @@ $$
 \alpha_{eff,V,\text{Feld}} = \frac{V_{Rd}}{V_{Ed}} = \frac{197.2\,\mathrm{kN}}{112.5\,\mathrm{kN}} = 1.75 \quad \Rightarrow \quad \text{satisfait}
 $$
 
+**Force de traction longitudinale due au champ de compression des parois, par paroi en son milieu**
+
+| Force de traction longitudinale | Valeur |  |
+| :--- | ---: | :--- |
+| $\Delta N = \sum \vert q\vert \, l \cot\alpha$ | $311.8$ | kN |
+| $\Delta M_y = -\sum \Delta N_i (z_i - z_S)$ | $0.0$ | kNm |
+| $\Delta M_z = -\sum \Delta N_i (y_i - y_S)$ | $-13.0$ | kNm |
+
+Pour chaque paroi, ΔN\_i = \|q\|·l·cot α, moitié dans chaque membrure (SIA 262:2025, 4.3.3.4.11, (51); 4.3.5.4).
+
+**Plan des déformations spécifiques et forces intérieures** *(SIA 262:2025, 4.3.2.3)*
+
+$$
+\varepsilon(y, z) = \varepsilon_0 + \kappa \cdot v \qquad v = n_y (y - y_S) + n_z (z - z_S) \qquad N = \int_A \sigma\,\mathrm{d}A \qquad M_y = -\int_A \sigma\,(z - z_S)\,\mathrm{d}A \qquad M_z = -\int_A \sigma\,(y - y_S)\,\mathrm{d}A
+$$
+
+**Degré de conformité à effort normal fixe et direction fixe**
+
+$$
+\alpha_{eff} = \frac{M_{Rd}}{M_{Ed}} \qquad M = \sqrt{M_y^2 + M_z^2}
+$$
+
+**Loi de comportement C30/37, Valeurs de dimensionnement : coefficient de la parabole** *(SIA 262:2025, 4.2.1.6, (27); borne inférieure 1 par défaut)*
+
+$$
+k_{\sigma} = \max\left(1;\ \frac{E_{cm}}{400 \cdot f_{cd}}\right) = \max\left(1;\ \frac{33620\,\mathrm{N}/\mathrm{mm}^{2}}{400 \cdot 20\,\mathrm{N}/\mathrm{mm}^{2}}\right) = 4.2
+$$
+
+**Loi de comportement C30/37, Valeurs de dimensionnement : Béton, parabole-rectangle** *(SIA 262:2025, 4.2.1.5, figure 12; 4.2.1.6, (27))*
+
+$$
+\sigma_c(\varepsilon_c) = \begin{cases} -f_{cd} \cdot \dfrac{k_\sigma\,\eta - \eta^2}{1 + (k_\sigma - 2)\,\eta} & 0 \le |\varepsilon_c| \le \varepsilon_{c1d},\ \eta = \dfrac{|\varepsilon_c|}{\varepsilon_{c1d}} \\[2ex] -f_{cd} & \varepsilon_{c1d} < |\varepsilon_c| \le \varepsilon_{c2d} \\[1ex] 0 & |\varepsilon_c| > \varepsilon_{c2d} \quad (\text{au-delà de la déformation spécifique ultime en compression}) \\[1ex] 0 & \varepsilon_c > 0 \quad (\text{traction, fissuré}) \end{cases}
+$$
+
+**Loi de comportement C30/37, Valeurs de dimensionnement : Valeurs du béton**
+
+$$
+f_{cd} = 20\,\mathrm{N}/\mathrm{mm}^{2} \quad \varepsilon_{c1d} = 2\,\text{‰} \quad \varepsilon_{c2d} = 3.5\,\text{‰}
+$$
+
+**Loi de comportement B500B, Valeurs de dimensionnement : Acier, bilinéaire** *(SIA 262:2025, 4.2.2.2, figure 16; 4.2.2.5)*
+
+$$
+\sigma_s(\varepsilon_s) = \begin{cases} \min(E_s\,\varepsilon_s;\ f_{yd}) & 0 \le \varepsilon_s \le \varepsilon_{ud} \\[1ex] \max(E_s\,\varepsilon_s;\ -f_{yd}^{-}) & -\varepsilon_{ud} \le \varepsilon_s < 0 \\[1ex] 0 & |\varepsilon_s| > \varepsilon_{ud} \quad (\text{au-delà de l’allongement à la rupture}) \end{cases}
+$$
+
+**Loi de comportement B500B, Valeurs de dimensionnement : Valeurs de l’acier**
+
+$$
+f_{yd} = 435\,\mathrm{N}/\mathrm{mm}^{2} \quad f_{yd}^{-} = 435\,\mathrm{N}/\mathrm{mm}^{2} \quad E_s = 200000\,\mathrm{N}/\mathrm{mm}^{2} \quad \varepsilon_{ud} = 4.5\,\%
+$$
+
+**Effort normal pur**
+
+| Limite | Valeur |
+| :--- | ---: |
+| traction pure, uniforme | $N_{Rd}^{+} = 644.7\,\mathrm{kN}$ |
+| compression pure, uniforme | $N_{Rd}^{-} = -4163.5\,\mathrm{kN}$ |
+
+#### Feld
+
+**Action**
+
+| Action | Valeur |  |
+| :--- | ---: | :--- |
+| N\_Ed | $0.0$ | kN |
+| M\_y,Ed | $150.0$ | kNm |
+| M\_z,Ed | $0.0$ | kNm |
+| ΔN dû à l’effort tranchant et à la torsion | $311.8$ | kN |
+| ΔM\_y | $0.0$ | kNm |
+| ΔM\_z | $-13.0$ | kNm |
+| N (vérifié) | $311.8$ | kN |
+| M\_y (vérifié) | $150.0$ | kNm |
+| M\_z (vérifié) | $-13.0$ | kNm |
+
+État de rupture : direction de traction n = (0.282 ; -0.959), -73.6° à partir de l’axe y. L’axe neutre est perpendiculaire à la direction de traction, à 239.0 mm du côté comprimé du centre de gravité.
+
+**Plan des déformations spécifiques**
+
+| $\varepsilon_0\ [\text{‰}]$ | $\kappa\ [\mathrm{1/m}]$ |
+| ---: | ---: |
+| $9.183$ | $0.03841$ |
+
+**Forces à l’état de rupture – béton comme résultante, armature par élément**
+
+| Partie | $F\ [\mathrm{kN}]$ | $y\ [\mathrm{mm}]$ | $z\ [\mathrm{mm}]$ | $\varepsilon\ [\text{‰}]$ | $\sigma\ [\mathrm{N/mm^2}]$ |
+| :--- | ---: | ---: | ---: | ---: | ---: |
+| C30/37 | $-235.3$ | $96.2$ | $571.6$ | – | – |
+| Ligne 1 | $546.4$ | $150.0$ | $50.0$ | $17.31 \ldots 19.48$ | $435$ |
+| Ligne 2 | $0.7$ | $7006.6$ | $550.0$ | $-1.12 \ldots 1.05$ | $-223 \ldots 211$ |
+
+**Contrôle : effort normal**
+
+$$
+N_{Rd} = \sum F_i = 311.8\,\mathrm{kN}
+$$
+
+**Contrôle : moment autour de y**
+
+$$
+M_{y,Rd} = -\sum F_i \cdot (z_i - z_S) = 200.3\,\mathrm{kNm}
+$$
+
+**Contrôle : moment autour de z**
+
+$$
+M_{z,Rd} = -\sum F_i \cdot (y_i - y_S) = -17.3\,\mathrm{kNm}
+$$
+
+**Résistance dans la direction de l’action**
+
+$$
+M_{Rd} = \sqrt{M_{y,Rd}^{2} + M_{z,Rd}^{2}} = \sqrt{\left(200.3\,\mathrm{kNm}\right)^{2} + \left(-17.3\,\mathrm{kNm}\right)^{2}} = 201.1\,\mathrm{kNm}
+$$
+
+**Degré de conformité**
+
+$$
+\alpha_{eff,\text{Feld}} = \frac{M_{Rd}}{M_{Ed}} = \frac{201.1\,\mathrm{kNm}}{150.6\,\mathrm{kNm}} = 1.34 \quad \Rightarrow \quad \text{satisfait}
+$$
+
 ### Indicateurs
 
 **Quantité d’armature par mètre cube de béton, sans étriers**
 
 $$
-\mu_s = \frac{A_{s,tot} \cdot 7850\,\mathrm{kg}/\mathrm{m}^{3}}{A} = \frac{1169\,\mathrm{mm}^{2} \cdot 7850\,\mathrm{kg}/\mathrm{m}^{3}}{180000\,\mathrm{mm}^{2}} = 51\,\mathrm{kg}/\mathrm{m}^{3}
+\mu_s = \frac{A_{s,tot} \cdot 7850\,\mathrm{kg}/\mathrm{m}^{3}}{A} = \frac{1483\,\mathrm{mm}^{2} \cdot 7850\,\mathrm{kg}/\mathrm{m}^{3}}{180000\,\mathrm{mm}^{2}} = 65\,\mathrm{kg}/\mathrm{m}^{3}
 $$
 
 #### Flexion et effort normal
@@ -1352,61 +1368,61 @@ $$
 **Moment résistant pour N\_Ed = 0, traction en bas**
 
 $$
-M_{y,Rd}^{+}(N_{Ed} = 0) = 211.8\,\mathrm{kNm}
+M_{y,Rd}^{+}(N_{Ed} = 0) = 277.7\,\mathrm{kNm}
 $$
 
 **Hauteur de la zone comprimée relative pour N\_Ed = 0, traction en bas**
 
 $$
-\left(x/d\right)_{y}^{+} = \frac{x}{d} = \frac{70.6\,\mathrm{mm}}{550\,\mathrm{mm}} = 0.128
+\left(x/d\right)_{y}^{+} = \frac{x}{d} = \frac{91.9\,\mathrm{mm}}{550\,\mathrm{mm}} = 0.167
 $$
 
 **Moment résistant pour N\_Ed = 0, traction en haut**
 
 $$
-M_{y,Rd}^{-}(N_{Ed} = 0) = -56.1\,\mathrm{kNm}
+M_{y,Rd}^{-}(N_{Ed} = 0) = -56.2\,\mathrm{kNm}
 $$
 
 **Hauteur de la zone comprimée relative pour N\_Ed = 0, traction en haut**
 
 $$
-\left(x/d\right)_{y}^{-} = \frac{x}{d} = \frac{42.2\,\mathrm{mm}}{550\,\mathrm{mm}} = 0.077
+\left(x/d\right)_{y}^{-} = \frac{x}{d} = \frac{43.6\,\mathrm{mm}}{550\,\mathrm{mm}} = 0.079
 $$
 
 **Moment résistant pour N\_Ed = 0, traction à gauche**
 
 $$
-M_{z,Rd}^{+}(N_{Ed} = 0) = 60.8\,\mathrm{kNm}
+M_{z,Rd}^{+}(N_{Ed} = 0) = 70.4\,\mathrm{kNm}
 $$
 
 **Hauteur de la zone comprimée relative pour N\_Ed = 0, traction à gauche**
 
 $$
-\left(x/d\right)_{z}^{+} = \frac{x}{d} = \frac{66.8\,\mathrm{mm}}{267.4\,\mathrm{mm}} = 0.25
+\left(x/d\right)_{z}^{+} = \frac{x}{d} = \frac{87.3\,\mathrm{mm}}{275.1\,\mathrm{mm}} = 0.317
 $$
 
 **Moment résistant pour N\_Ed = 0, traction à droite**
 
 $$
-M_{z,Rd}^{-}(N_{Ed} = 0) = -60.8\,\mathrm{kNm}
+M_{z,Rd}^{-}(N_{Ed} = 0) = -70.4\,\mathrm{kNm}
 $$
 
 **Hauteur de la zone comprimée relative pour N\_Ed = 0, traction à droite**
 
 $$
-\left(x/d\right)_{z}^{-} = \frac{x}{d} = \frac{66.8\,\mathrm{mm}}{267.4\,\mathrm{mm}} = 0.25
+\left(x/d\right)_{z}^{-} = \frac{x}{d} = \frac{87.3\,\mathrm{mm}}{275.1\,\mathrm{mm}} = 0.317
 $$
 
 **Traction pure, déformation spécifique uniforme**
 
 $$
-N_{Rd}^{+} = 508.1\,\mathrm{kN}
+N_{Rd}^{+} = 644.7\,\mathrm{kN}
 $$
 
 **Compression pure, déformation spécifique uniforme**
 
 $$
-N_{Rd}^{-} = -4044.1\,\mathrm{kN}
+N_{Rd}^{-} = -4163.5\,\mathrm{kN}
 $$
 
 #### Effort tranchant et torsion des parois de contreventement
@@ -5007,6 +5023,46 @@ $$
 \frac{A_{sw}}{s} = \frac{n \cdot \pi\, \varnothing^2 / 4}{s}
 $$
 
+### Effort tranchant et torsion
+
+Chaque paroi de contreventement porte une force le long de son axe ; sa longueur est le bras de levier du treillis. La répartition est élastique : la section se déplace, et chaque paroi résiste comme un ressort de rigidité b\_w·l. Le moment de ces parts de l’effort tranchant autour du centre de gravité est le décalage ΔT ; le reste de la torsion est repris par les cellules fermées sous forme de flux de cisaillement circulaire selon Bredt, pour plusieurs cellules avec la même torsion unitaire pour toutes. Sans cellule, la torsion est reprise par les mêmes ressorts avec une rotation. Les forces des parois donnent ainsi toujours V\_y, V\_z et, autour du centre de gravité, T. Une paroi dessinée est divisée là où une autre s’y termine ou la croise (Paroi 1.1, Paroi 1.2 …) : chacune porte ainsi partout le même flux et est vérifiée séparément, avec toute sa force, non par mètre – pour une cellule, la force due à l’effort tranchant et celle due à la torsion ensemble. Le résumé indique la paroi déterminante.
+
+**Effort tranchant via les ressorts des parois**
+
+$$
+k_i = b_{w,i} \cdot l_i \qquad \sum_i k_i\, e_i e_i^T\, u = V \qquad V_i = k_i\, e_i \cdot u \qquad \Delta T = \sum_i V_i\, r_i
+$$
+
+**Torsion dans les cellules (Bredt, multicellulaire)** *(SIA 262:2025, 4.3.5.2, (55), figure 20)*
+
+$$
+T - \Delta T = \sum_k 2 A_k\, q_k \qquad \oint_k \frac{q}{b_w}\, \mathrm{d}s = 2 A_k\, \theta
+$$
+
+**Force d’une paroi : son flux de cisaillement sur sa longueur** *(SIA 262:2025, 4.3.5.2, (55); 4.3.5.5)*
+
+$$
+V_{Ed} = |q| \cdot l
+$$
+
+**Résistance d’une paroi (treillis, sa longueur l comme bras de levier)** *(SIA 262:2025, 4.3.3.4.3, (45); 4.3.3.4.6, (47))*
+
+$$
+V_{Rd,s} = \frac{A_{sw}}{s}\, l\, f_{yd} \cot\alpha \qquad V_{Rd,c} = b_w\, l\, k_c\, f_{cd} \sin\alpha \cos\alpha \qquad V_{Rd} = \max_\alpha \min(V_{Rd,s};\ V_{Rd,c})
+$$
+
+**Décalage : moment des composantes de l’effort tranchant autour du centre de gravité**
+
+$$
+\Delta T = \sum_i V_i \cdot r_i
+$$
+
+**Ce que reprennent les cellules**
+
+$$
+T_{Zellen} = T_{Ed} - \Delta T
+$$
+
 ### Flexion déviée
 
 La section reste plane (Bernoulli). La déformation spécifique ne dépend que de la distance v dans la direction de traction n, mesurée depuis le centre de gravité ; l’axe neutre est perpendiculaire à n et peut être incliné. Pour chaque plan des déformations spécifiques, N, M\_y et M\_z s’obtiennent par intégration sur l’aire – comme somme sur des bandes transversales à n, dont les limites tombent sur chaque angle du polygone, et barre par barre.
@@ -5065,46 +5121,6 @@ $$
 
 $$
 M_{Rd} = \sqrt{M_{y,Rd}^{2} + M_{z,Rd}^{2}}
-$$
-
-### Effort tranchant et torsion
-
-Chaque paroi de contreventement porte une force le long de son axe ; sa longueur est le bras de levier du treillis. La répartition est élastique : la section se déplace, et chaque paroi résiste comme un ressort de rigidité b\_w·l. Le moment de ces parts de l’effort tranchant autour du centre de gravité est le décalage ΔT ; le reste de la torsion est repris par les cellules fermées sous forme de flux de cisaillement circulaire selon Bredt, pour plusieurs cellules avec la même torsion unitaire pour toutes. Sans cellule, la torsion est reprise par les mêmes ressorts avec une rotation. Les forces des parois donnent ainsi toujours V\_y, V\_z et, autour du centre de gravité, T. Une paroi dessinée est divisée là où une autre s’y termine ou la croise (Paroi 1.1, Paroi 1.2 …) : chacune porte ainsi partout le même flux et est vérifiée séparément, avec toute sa force, non par mètre – pour une cellule, la force due à l’effort tranchant et celle due à la torsion ensemble. Le résumé indique la paroi déterminante.
-
-**Effort tranchant via les ressorts des parois**
-
-$$
-k_i = b_{w,i} \cdot l_i \qquad \sum_i k_i\, e_i e_i^T\, u = V \qquad V_i = k_i\, e_i \cdot u \qquad \Delta T = \sum_i V_i\, r_i
-$$
-
-**Torsion dans les cellules (Bredt, multicellulaire)** *(SIA 262:2025, 4.3.5.2, (55), figure 20)*
-
-$$
-T - \Delta T = \sum_k 2 A_k\, q_k \qquad \oint_k \frac{q}{b_w}\, \mathrm{d}s = 2 A_k\, \theta
-$$
-
-**Force d’une paroi : son flux de cisaillement sur sa longueur** *(SIA 262:2025, 4.3.5.2, (55); 4.3.5.5)*
-
-$$
-V_{Ed} = |q| \cdot l
-$$
-
-**Résistance d’une paroi (treillis, sa longueur l comme bras de levier)** *(SIA 262:2025, 4.3.3.4.3, (45); 4.3.3.4.6, (47))*
-
-$$
-V_{Rd,s} = \frac{A_{sw}}{s}\, l\, f_{yd} \cot\alpha \qquad V_{Rd,c} = b_w\, l\, k_c\, f_{cd} \sin\alpha \cos\alpha \qquad V_{Rd} = \max_\alpha \min(V_{Rd,s};\ V_{Rd,c})
-$$
-
-**Décalage : moment des composantes de l’effort tranchant autour du centre de gravité**
-
-$$
-\Delta T = \sum_i V_i \cdot r_i
-$$
-
-**Ce que reprennent les cellules**
-
-$$
-T_{Zellen} = T_{Ed} - \Delta T
 $$
 
 ### Sections des barres
@@ -5959,7 +5975,7 @@ $$
 
 | Élément | Armature | Acier |
 | :--- | :--- | :--- |
-| Ligne 1 | $3 \varnothing 20$ | B500B |
+| Ligne 1 | $4 \varnothing 20$ | B500B |
 | Ligne 2 | $2 \varnothing 12$ | B500B |
 | Paroi 1 | $b_w = 100,\ 1 \times \varnothing 10\ @\ 150$ | B500B |
 | Paroi 2 | $b_w = 100,\ 1 \times \varnothing 10\ @\ 150$ | B500B |
@@ -5968,24 +5984,24 @@ $$
 
 | Vérification | Désignation | Résistance | Action | $\alpha_{eff}$ |
 | :--- | :--- | ---: | ---: | ---: |
-| Flexion et effort normal | Feld | $M_{Rd} = 211.8\,\mathrm{kNm}$ | $M_{Ed} = 150.0\,\mathrm{kNm}$ | $1.41$ |
 | Effort tranchant et torsion | Feld | $V_{Rd} = 197.2\,\mathrm{kN}$ | $V_{Ed} = 112.5\,\mathrm{kN}$ | $1.75$ |
+| Flexion et effort normal | Feld | $M_{Rd} = 201.1\,\mathrm{kNm}$ | $M_{Ed} = 150.6\,\mathrm{kNm}$ | $1.34$ |
 
 **Indicateurs**
 
 | Indicateur | Symbole | Valeur |
 | :--- | :--- | ---: |
-| Quantité d’armature | $\mu_s$ | $51\,\mathrm{kg}/\mathrm{m}^{3}$ |
-| Moment résistant, traction en bas | $M_{y,Rd}^{+}(N_{Ed} = 0)$ | $211.8\,\mathrm{kNm}$ |
-| Moment résistant, traction en haut | $M_{y,Rd}^{-}(N_{Ed} = 0)$ | $-56.1\,\mathrm{kNm}$ |
-| Moment résistant, traction à gauche | $M_{z,Rd}^{+}(N_{Ed} = 0)$ | $60.8\,\mathrm{kNm}$ |
-| Moment résistant, traction à droite | $M_{z,Rd}^{-}(N_{Ed} = 0)$ | $-60.8\,\mathrm{kNm}$ |
-| Résistance en traction | $N_{Rd}^{+}$ | $508.1\,\mathrm{kN}$ |
-| Résistance en compression | $N_{Rd}^{-}$ | $-4044.1\,\mathrm{kN}$ |
-| Hauteur de la zone comprimée relative, traction en bas | $\left(x/d\right)_{y}^{+}$ | $0.128$ |
-| Hauteur de la zone comprimée relative, traction en haut | $\left(x/d\right)_{y}^{-}$ | $0.077$ |
-| Hauteur de la zone comprimée relative, traction à gauche | $\left(x/d\right)_{z}^{+}$ | $0.25$ |
-| Hauteur de la zone comprimée relative, traction à droite | $\left(x/d\right)_{z}^{-}$ | $0.25$ |
+| Quantité d’armature | $\mu_s$ | $65\,\mathrm{kg}/\mathrm{m}^{3}$ |
+| Moment résistant, traction en bas | $M_{y,Rd}^{+}(N_{Ed} = 0)$ | $277.7\,\mathrm{kNm}$ |
+| Moment résistant, traction en haut | $M_{y,Rd}^{-}(N_{Ed} = 0)$ | $-56.2\,\mathrm{kNm}$ |
+| Moment résistant, traction à gauche | $M_{z,Rd}^{+}(N_{Ed} = 0)$ | $70.4\,\mathrm{kNm}$ |
+| Moment résistant, traction à droite | $M_{z,Rd}^{-}(N_{Ed} = 0)$ | $-70.4\,\mathrm{kNm}$ |
+| Résistance en traction | $N_{Rd}^{+}$ | $644.7\,\mathrm{kN}$ |
+| Résistance en compression | $N_{Rd}^{-}$ | $-4163.5\,\mathrm{kN}$ |
+| Hauteur de la zone comprimée relative, traction en bas | $\left(x/d\right)_{y}^{+}$ | $0.167$ |
+| Hauteur de la zone comprimée relative, traction en haut | $\left(x/d\right)_{y}^{-}$ | $0.079$ |
+| Hauteur de la zone comprimée relative, traction à gauche | $\left(x/d\right)_{z}^{+}$ | $0.317$ |
+| Hauteur de la zone comprimée relative, traction à droite | $\left(x/d\right)_{z}^{-}$ | $0.317$ |
 | Résistance à l’effort tranchant en z | $V_{z,Rd}$ | $394.3\,\mathrm{kN}$ |
 | Résistance à l’effort tranchant en y | $V_{y,Rd}$ | $157.7\,\mathrm{kN}$ |
 | Résistance à la torsion | $T_{Rd}$ | $78.9\,\mathrm{kNm}$ |
@@ -6414,46 +6430,49 @@ Toutes les vérifications effectuées sont satisfaites.
 | Facteur d’amplification de la flèche, traction en haut | $\omega_w'$ | $7.86$ |  | calculé |
 | Facteur d’amplification de la flèche, traction en bas | $\omega_w$ | $4.18$ |  | calculé |
 | Aire de la section brute | $A$ | $180000$ | mm² | calculé |
-| Aire d’acier de l’armature | $A_{s,tot}$ | $1169$ | mm² | calculé |
+| Aire d’acier de l’armature | $A_{s,tot}$ | $1483$ | mm² | calculé |
 | Moment d’inertie autour de y | $I_y$ | $5400$ | ·10⁶ mm⁴ | calculé |
 | Produit d’inertie | $I_{yz}$ | $0$ | ·10⁶ mm⁴ | calculé |
 | Moment d’inertie autour de z | $I_z$ | $1350$ | ·10⁶ mm⁴ | calculé |
 | Inclinaison maximale des bielles de compression | $\alpha_{max}$ | $45$ | ° | Valeur par défaut |
 | Inclinaison minimale des bielles de compression | $\alpha_{min}$ | $30$ | ° | Valeur par défaut |
 | Réduction de la résistance à la compression du béton dans les bielles de compression | $k_c$ | $0.55$ |  | Valeur par défaut |
-| Moment résistant pour N\_Ed = 0, traction à gauche | $M_{z,Rd}^{+}(N_{Ed} = 0)$ | $60.8$ | kNm | calculé |
-| Moment résistant pour N\_Ed = 0, traction en haut | $M_{y,Rd}^{-}(N_{Ed} = 0)$ | $-56.1$ | kNm | calculé |
-| Moment résistant pour N\_Ed = 0, traction à droite | $M_{z,Rd}^{-}(N_{Ed} = 0)$ | $-60.8$ | kNm | calculé |
-| Moment résistant pour N\_Ed = 0, traction en bas | $M_{y,Rd}^{+}(N_{Ed} = 0)$ | $211.8$ | kNm | calculé |
-| Résistance en compression pour une déformation spécifique uniforme | $N_{Rd}^{-}$ | $-4044.1$ | kN | calculé |
-| Résistance en traction pour une déformation spécifique uniforme | $N_{Rd}^{+}$ | $508.1$ | kN | calculé |
+| Moment résistant pour N\_Ed = 0, traction à gauche | $M_{z,Rd}^{+}(N_{Ed} = 0)$ | $70.4$ | kNm | calculé |
+| Moment résistant pour N\_Ed = 0, traction en haut | $M_{y,Rd}^{-}(N_{Ed} = 0)$ | $-56.2$ | kNm | calculé |
+| Moment résistant pour N\_Ed = 0, traction à droite | $M_{z,Rd}^{-}(N_{Ed} = 0)$ | $-70.4$ | kNm | calculé |
+| Moment résistant pour N\_Ed = 0, traction en bas | $M_{y,Rd}^{+}(N_{Ed} = 0)$ | $277.7$ | kNm | calculé |
+| Résistance en compression pour une déformation spécifique uniforme | $N_{Rd}^{-}$ | $-4163.5$ | kN | calculé |
+| Résistance en traction pour une déformation spécifique uniforme | $N_{Rd}^{+}$ | $644.7$ | kN | calculé |
 | Résistance à la torsion des parois de contreventement, seules | $T_{Rd}$ | $78.9$ | kNm | calculé |
 | Résistance à l’effort tranchant en y des parois de contreventement, seules | $V_{y,Rd}$ | $157.7$ | kN | calculé |
 | Résistance à l’effort tranchant en z des parois de contreventement, seules | $V_{z,Rd}$ | $394.3$ | kN | calculé |
-| Quantité d’armature par mètre cube de béton | $\mu_s$ | $51$ | kg/m³ | calculé |
-| Hauteur de la zone comprimée relative pour N\_Ed = 0, traction à gauche | $\left(x/d\right)_{z}^{+}$ | $0.25$ |  | calculé |
-| Hauteur de la zone comprimée relative pour N\_Ed = 0, traction en haut | $\left(x/d\right)_{y}^{-}$ | $0.077$ |  | calculé |
-| Hauteur de la zone comprimée relative pour N\_Ed = 0, traction à droite | $\left(x/d\right)_{z}^{-}$ | $0.25$ |  | calculé |
-| Hauteur de la zone comprimée relative pour N\_Ed = 0, traction en bas | $\left(x/d\right)_{y}^{+}$ | $0.128$ |  | calculé |
-| Degré de conformité, ductilité – traction à gauche | $\alpha_{eff,x/d,\text{Zug links}}$ | $1.40$ |  | calculé |
-| Degré de conformité, ductilité – traction en haut | $\alpha_{eff,x/d,\text{Zug oben}}$ | $4.56$ |  | calculé |
-| Degré de conformité, ductilité – traction à droite | $\alpha_{eff,x/d,\text{Zug rechts}}$ | $1.40$ |  | calculé |
-| Degré de conformité, ductilité – traction en bas | $\alpha_{eff,x/d,\text{Zug unten}}$ | $2.73$ |  | calculé |
-| Degré de conformité, flexion et effort normal – Feld | $\alpha_{eff,\text{Feld}}$ | $1.41$ |  | calculé |
-| Force de compression maximale pouvant être reprise | $N_{Rd}^{-}$ | $-4044.1$ | kN | calculé |
-| Force de traction maximale pouvant être reprise | $N_{Rd}^{+}$ | $508.1$ | kN | calculé |
-| Degré de conformité, Effort normal de fissuration – section entière | $\alpha_{eff,NR}$ | $1.29$ |  | calculé |
-| Degré de conformité, Contrainte dans l’acier selon l’ouverture des fissures – Feld (60 %) | $\alpha_{eff,\sigma,w,\text{Feld (60 \%)}}$ | $2.67$ |  | calculé |
-| Degré de conformité, rupture fragile – traction à gauche | $\alpha_{eff,Riss,\text{Zug links}}$ | $2.45$ |  | calculé |
+| Quantité d’armature par mètre cube de béton | $\mu_s$ | $65$ | kg/m³ | calculé |
+| Hauteur de la zone comprimée relative pour N\_Ed = 0, traction à gauche | $\left(x/d\right)_{z}^{+}$ | $0.317$ |  | calculé |
+| Hauteur de la zone comprimée relative pour N\_Ed = 0, traction en haut | $\left(x/d\right)_{y}^{-}$ | $0.079$ |  | calculé |
+| Hauteur de la zone comprimée relative pour N\_Ed = 0, traction à droite | $\left(x/d\right)_{z}^{-}$ | $0.317$ |  | calculé |
+| Hauteur de la zone comprimée relative pour N\_Ed = 0, traction en bas | $\left(x/d\right)_{y}^{+}$ | $0.167$ |  | calculé |
+| Degré de conformité, ductilité – traction à gauche | $\alpha_{eff,x/d,\text{Zug links}}$ | $1.10$ |  | calculé |
+| Degré de conformité, ductilité – traction en haut | $\alpha_{eff,x/d,\text{Zug oben}}$ | $4.41$ |  | calculé |
+| Degré de conformité, ductilité – traction à droite | $\alpha_{eff,x/d,\text{Zug rechts}}$ | $1.10$ |  | calculé |
+| Degré de conformité, ductilité – traction en bas | $\alpha_{eff,x/d,\text{Zug unten}}$ | $2.10$ |  | calculé |
+| Degré de conformité, flexion et effort normal – Feld | $\alpha_{eff,\text{Feld}}$ | $1.34$ |  | calculé |
+| Force de compression maximale pouvant être reprise | $N_{Rd}^{-}$ | $-4163.5$ | kN | calculé |
+| Force de traction maximale pouvant être reprise | $N_{Rd}^{+}$ | $644.7$ | kN | calculé |
+| Degré de conformité, Effort normal de fissuration – section entière | $\alpha_{eff,NR}$ | $1.63$ |  | calculé |
+| Degré de conformité, Contrainte dans l’acier selon l’ouverture des fissures – Feld (60 %) | $\alpha_{eff,\sigma,w,\text{Feld (60 \%)}}$ | $3.52$ |  | calculé |
+| Degré de conformité, rupture fragile – traction à gauche | $\alpha_{eff,Riss,\text{Zug links}}$ | $2.83$ |  | calculé |
 | Degré de conformité, rupture fragile – traction en haut | $\alpha_{eff,Riss,\text{Zug oben}}$ | $1.18$ |  | calculé |
-| Degré de conformité, rupture fragile – traction à droite | $\alpha_{eff,Riss,\text{Zug rechts}}$ | $2.45$ |  | calculé |
-| Degré de conformité, rupture fragile – traction en bas | $\alpha_{eff,Riss,\text{Zug unten}}$ | $4.46$ |  | calculé |
-| Degré de conformité, rupture fragile en traction – section entière | $\alpha_{eff,SZ}$ | $1.12$ |  | calculé |
+| Degré de conformité, rupture fragile – traction à droite | $\alpha_{eff,Riss,\text{Zug rechts}}$ | $2.83$ |  | calculé |
+| Degré de conformité, rupture fragile – traction en bas | $\alpha_{eff,Riss,\text{Zug unten}}$ | $5.85$ |  | calculé |
+| Degré de conformité, rupture fragile en traction – section entière | $\alpha_{eff,SZ}$ | $1.42$ |  | calculé |
+| Moment de la force de traction longitudinale autour de y – Feld | $\Delta M_y$ | $0$ | kNm | calculé |
+| Moment de la force de traction longitudinale autour de z – Feld | $\Delta M_z$ | $-13$ | kNm | calculé |
+| Force de traction longitudinale due à l’effort tranchant et à la torsion – Feld | $\Delta N$ | $311.8$ | kN | calculé |
 | Degré de conformité, effort tranchant et torsion – Feld | $\alpha_{eff,V,\text{Feld}}$ | $1.75$ |  | calculé |
-| Degré de conformité, Déformation imposée en flexion – traction à gauche | $\alpha_{eff,ZB,\text{Zug links}}$ | $2.00$ |  | calculé |
+| Degré de conformité, Déformation imposée en flexion – traction à gauche | $\alpha_{eff,ZB,\text{Zug links}}$ | $2.21$ |  | calculé |
 | Degré de conformité, Déformation imposée en flexion – traction en haut | $\alpha_{eff,ZB,\text{Zug oben}}$ | $1.26$ |  | calculé |
-| Degré de conformité, Déformation imposée en flexion – traction à droite | $\alpha_{eff,ZB,\text{Zug rechts}}$ | $2.00$ |  | calculé |
-| Degré de conformité, Déformation imposée en flexion – traction en bas | $\alpha_{eff,ZB,\text{Zug unten}}$ | $5.07$ |  | calculé |
+| Degré de conformité, Déformation imposée en flexion – traction à droite | $\alpha_{eff,ZB,\text{Zug rechts}}$ | $2.21$ |  | calculé |
+| Degré de conformité, Déformation imposée en flexion – traction en bas | $\alpha_{eff,ZB,\text{Zug unten}}$ | $6.70$ |  | calculé |
 | Centre de gravité, y | $y_S$ | $150$ | mm | calculé |
 | Centre de gravité, z | $z_S$ | $300$ | mm | calculé |
 | Aire de la section brute | $A$ | $5000000$ | mm² | calculé |

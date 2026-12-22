@@ -86,8 +86,11 @@ def beispiel() -> Projekt:
     platte.verformungsfall("Feld", w=3.5, laenge=6.0)
     # Ein gezeichneter Querschnitt: der Unterzug, 300 × 600 mm. Vier
     # Schubwände auf der Bügelachse umschliessen eine Zelle -- so trägt
-    # er auch Torsion; jede Wand kreuzt ein Schenkel des Bügels.
+    # er auch Torsion; jede Wand kreuzt ein Schenkel des Bügels. Unten
+    # ein Stab mehr als bei einem neuen: Querkraft und Torsion ziehen an
+    # der Längsbewehrung mit.
     unterzug = projekt.analyse("Unterzug")
+    unterzug.stablinien[0].anzahl += 1
     stahl = unterzug.stablinien[0].stahl
     for von, bis in (([50.0, 50.0], [250.0, 50.0]), ([250.0, 50.0], [250.0, 550.0]),
                      ([250.0, 550.0], [50.0, 550.0]), ([50.0, 550.0], [50.0, 50.0])):

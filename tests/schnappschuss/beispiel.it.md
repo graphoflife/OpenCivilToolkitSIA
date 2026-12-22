@@ -1,6 +1,6 @@
 # Beispiel
 
-250 calcoli eseguiti, 370 valori determinati.
+250 calcoli eseguiti, 373 valori determinati.
 
 ## Sviluppo
 
@@ -1124,13 +1124,13 @@ $$
 
 | Elemento | $\text{Posizione}\ [\mathrm{mm}]$ | Armatura | Acciaio | $A_s\ [\mathrm{mm}^2]$ |
 | :--- | :--- | :--- | ---: | ---: |
-| Linea 1 | $(50;\ 50) \rightarrow (250;\ 50)$ | $3 \varnothing 20\ @\ 100.0$ | B500B | $942$ |
+| Linea 1 | $(50;\ 50) \rightarrow (250;\ 50)$ | $4 \varnothing 20\ @\ 66.7$ | B500B | $1257$ |
 | Linea 2 | $(50;\ 550) \rightarrow (250;\ 550)$ | $2 \varnothing 12\ @\ 200.0$ | B500B | $226$ |
 
 **Area d’acciaio dell’armatura**
 
 $$
-A_{s,tot} = 1169\,\mathrm{mm}^{2}
+A_{s,tot} = 1483\,\mathrm{mm}^{2}
 $$
 
 **Area delle staffe per lunghezza di parete di taglio (n bracci)**
@@ -1147,111 +1147,6 @@ $$
 | Parete 2 | $(250;\ 50) \rightarrow (250;\ 550)$ | $500$ | $100$ | $1 \times \varnothing 10\ @\ 150$ | $524$ |
 | Parete 3 | $(250;\ 550) \rightarrow (50;\ 550)$ | $200$ | $100$ | $1 \times \varnothing 10\ @\ 150$ | $524$ |
 | Parete 4 | $(50;\ 550) \rightarrow (50;\ 50)$ | $500$ | $100$ | $1 \times \varnothing 10\ @\ 150$ | $524$ |
-
-**Distribuzione piana delle deformazioni specifiche e forze interne** *(SIA 262:2025, 4.3.2.3)*
-
-$$
-\varepsilon(y, z) = \varepsilon_0 + \kappa \cdot v \qquad v = n_y (y - y_S) + n_z (z - z_S) \qquad N = \int_A \sigma\,\mathrm{d}A \qquad M_y = -\int_A \sigma\,(z - z_S)\,\mathrm{d}A \qquad M_z = -\int_A \sigma\,(y - y_S)\,\mathrm{d}A
-$$
-
-**Grado di conformità con sforzo normale fisso e direzione fissa**
-
-$$
-\alpha_{eff} = \frac{M_{Rd}}{M_{Ed}} \qquad M = \sqrt{M_y^2 + M_z^2}
-$$
-
-**Legame costitutivo C30/37, Valori di dimensionamento: coefficiente della parabola** *(SIA 262:2025, 4.2.1.6, (27); limite inferiore 1 per impostazione)*
-
-$$
-k_{\sigma} = \max\left(1;\ \frac{E_{cm}}{400 \cdot f_{cd}}\right) = \max\left(1;\ \frac{33620\,\mathrm{N}/\mathrm{mm}^{2}}{400 \cdot 20\,\mathrm{N}/\mathrm{mm}^{2}}\right) = 4.2
-$$
-
-**Legame costitutivo C30/37, Valori di dimensionamento: Calcestruzzo, parabola-rettangolo** *(SIA 262:2025, 4.2.1.5, figura 12; 4.2.1.6, (27))*
-
-$$
-\sigma_c(\varepsilon_c) = \begin{cases} -f_{cd} \cdot \dfrac{k_\sigma\,\eta - \eta^2}{1 + (k_\sigma - 2)\,\eta} & 0 \le |\varepsilon_c| \le \varepsilon_{c1d},\ \eta = \dfrac{|\varepsilon_c|}{\varepsilon_{c1d}} \\[2ex] -f_{cd} & \varepsilon_{c1d} < |\varepsilon_c| \le \varepsilon_{c2d} \\[1ex] 0 & |\varepsilon_c| > \varepsilon_{c2d} \quad (\text{oltre la deformazione specifica ultima a compressione}) \\[1ex] 0 & \varepsilon_c > 0 \quad (\text{trazione, fessurato}) \end{cases}
-$$
-
-**Legame costitutivo C30/37, Valori di dimensionamento: Valori del calcestruzzo**
-
-$$
-f_{cd} = 20\,\mathrm{N}/\mathrm{mm}^{2} \quad \varepsilon_{c1d} = 2\,\text{‰} \quad \varepsilon_{c2d} = 3.5\,\text{‰}
-$$
-
-**Legame costitutivo B500B, Valori di dimensionamento: Acciaio, bilineare** *(SIA 262:2025, 4.2.2.2, figura 16; 4.2.2.5)*
-
-$$
-\sigma_s(\varepsilon_s) = \begin{cases} \min(E_s\,\varepsilon_s;\ f_{yd}) & 0 \le \varepsilon_s \le \varepsilon_{ud} \\[1ex] \max(E_s\,\varepsilon_s;\ -f_{yd}^{-}) & -\varepsilon_{ud} \le \varepsilon_s < 0 \\[1ex] 0 & |\varepsilon_s| > \varepsilon_{ud} \quad (\text{oltre l’allungamento a rottura}) \end{cases}
-$$
-
-**Legame costitutivo B500B, Valori di dimensionamento: Valori dell’acciaio**
-
-$$
-f_{yd} = 435\,\mathrm{N}/\mathrm{mm}^{2} \quad f_{yd}^{-} = 435\,\mathrm{N}/\mathrm{mm}^{2} \quad E_s = 200000\,\mathrm{N}/\mathrm{mm}^{2} \quad \varepsilon_{ud} = 4.5\,\%
-$$
-
-**Sforzo normale puro**
-
-| Limite | Valore |
-| :--- | ---: |
-| trazione pura, uniforme | $N_{Rd}^{+} = 508.1\,\mathrm{kN}$ |
-| compressione pura, uniforme | $N_{Rd}^{-} = -4044.1\,\mathrm{kN}$ |
-
-#### Feld
-
-**Azione**
-
-| Azione | Valore |  |
-| :--- | ---: | :--- |
-| N\_Ed | $0.0$ | kN |
-| M\_y,Ed | $150.0$ | kNm |
-| M\_z,Ed | $0.0$ | kNm |
-
-Stato di rottura: direzione di trazione n = (0.000; -1.000), -90.0° rispetto all’asse y. L’asse neutro è perpendicolare alla direzione di trazione, 229.4 mm sul lato compresso del baricentro.
-
-**Distribuzione piana delle deformazioni specifiche**
-
-| $\varepsilon_0\ [\text{‰}]$ | $\kappa\ [\mathrm{1/m}]$ |
-| ---: | ---: |
-| $11.371$ | $0.04957$ |
-
-**Forze allo stato di rottura – calcestruzzo come risultante, armatura per elemento**
-
-| Parte | $F\ [\mathrm{kN}]$ | $y\ [\mathrm{mm}]$ | $z\ [\mathrm{mm}]$ | $\varepsilon\ [\text{‰}]$ | $\sigma\ [\mathrm{N/mm^2}]$ |
-| :--- | ---: | ---: | ---: | ---: | ---: |
-| C30/37 | $-367.6$ | $150.0$ | $568.8$ | – | – |
-| Linea 1 | $409.8$ | $150.0$ | $50.0$ | $23.76$ | $435$ |
-| Linea 2 | $-42.2$ | $150.0$ | $550.0$ | $-1.02$ | $-204$ |
-
-**Controllo: sforzo normale**
-
-$$
-N_{Rd} = \sum F_i = 0\,\mathrm{kN}
-$$
-
-**Controllo: momento attorno a y**
-
-$$
-M_{y,Rd} = -\sum F_i \cdot (z_i - z_S) = 211.8\,\mathrm{kNm}
-$$
-
-**Controllo: momento attorno a z**
-
-$$
-M_{z,Rd} = -\sum F_i \cdot (y_i - y_S) = 0\,\mathrm{kNm}
-$$
-
-**Resistenza nella direzione dell’azione**
-
-$$
-M_{Rd} = \sqrt{M_{y,Rd}^{2} + M_{z,Rd}^{2}} = \sqrt{\left(211.8\,\mathrm{kNm}\right)^{2} + \left(0\,\mathrm{kNm}\right)^{2}} = 211.8\,\mathrm{kNm}
-$$
-
-**Grado di conformità**
-
-$$
-\alpha_{eff,\text{Feld}} = \frac{M_{Rd}}{M_{Ed}} = \frac{211.8\,\mathrm{kNm}}{150\,\mathrm{kNm}} = 1.41 \quad \Rightarrow \quad \text{soddisfatto}
-$$
 
 **Forza di taglio tramite le molle delle pareti**
 
@@ -1339,12 +1234,133 @@ $$
 \alpha_{eff,V,\text{Feld}} = \frac{V_{Rd}}{V_{Ed}} = \frac{197.2\,\mathrm{kN}}{112.5\,\mathrm{kN}} = 1.75 \quad \Rightarrow \quad \text{soddisfatto}
 $$
 
+**Forza di trazione longitudinale dovuta al campo di compressione delle pareti, per parete nella sua mezzeria**
+
+| Forza di trazione longitudinale | Valore |  |
+| :--- | ---: | :--- |
+| $\Delta N = \sum \vert q\vert \, l \cot\alpha$ | $311.8$ | kN |
+| $\Delta M_y = -\sum \Delta N_i (z_i - z_S)$ | $0.0$ | kNm |
+| $\Delta M_z = -\sum \Delta N_i (y_i - y_S)$ | $-13.0$ | kNm |
+
+Per ogni parete ΔN\_i = \|q\|·l·cot α, metà in ogni corrente (SIA 262:2025, 4.3.3.4.11, (51); 4.3.5.4).
+
+**Distribuzione piana delle deformazioni specifiche e forze interne** *(SIA 262:2025, 4.3.2.3)*
+
+$$
+\varepsilon(y, z) = \varepsilon_0 + \kappa \cdot v \qquad v = n_y (y - y_S) + n_z (z - z_S) \qquad N = \int_A \sigma\,\mathrm{d}A \qquad M_y = -\int_A \sigma\,(z - z_S)\,\mathrm{d}A \qquad M_z = -\int_A \sigma\,(y - y_S)\,\mathrm{d}A
+$$
+
+**Grado di conformità con sforzo normale fisso e direzione fissa**
+
+$$
+\alpha_{eff} = \frac{M_{Rd}}{M_{Ed}} \qquad M = \sqrt{M_y^2 + M_z^2}
+$$
+
+**Legame costitutivo C30/37, Valori di dimensionamento: coefficiente della parabola** *(SIA 262:2025, 4.2.1.6, (27); limite inferiore 1 per impostazione)*
+
+$$
+k_{\sigma} = \max\left(1;\ \frac{E_{cm}}{400 \cdot f_{cd}}\right) = \max\left(1;\ \frac{33620\,\mathrm{N}/\mathrm{mm}^{2}}{400 \cdot 20\,\mathrm{N}/\mathrm{mm}^{2}}\right) = 4.2
+$$
+
+**Legame costitutivo C30/37, Valori di dimensionamento: Calcestruzzo, parabola-rettangolo** *(SIA 262:2025, 4.2.1.5, figura 12; 4.2.1.6, (27))*
+
+$$
+\sigma_c(\varepsilon_c) = \begin{cases} -f_{cd} \cdot \dfrac{k_\sigma\,\eta - \eta^2}{1 + (k_\sigma - 2)\,\eta} & 0 \le |\varepsilon_c| \le \varepsilon_{c1d},\ \eta = \dfrac{|\varepsilon_c|}{\varepsilon_{c1d}} \\[2ex] -f_{cd} & \varepsilon_{c1d} < |\varepsilon_c| \le \varepsilon_{c2d} \\[1ex] 0 & |\varepsilon_c| > \varepsilon_{c2d} \quad (\text{oltre la deformazione specifica ultima a compressione}) \\[1ex] 0 & \varepsilon_c > 0 \quad (\text{trazione, fessurato}) \end{cases}
+$$
+
+**Legame costitutivo C30/37, Valori di dimensionamento: Valori del calcestruzzo**
+
+$$
+f_{cd} = 20\,\mathrm{N}/\mathrm{mm}^{2} \quad \varepsilon_{c1d} = 2\,\text{‰} \quad \varepsilon_{c2d} = 3.5\,\text{‰}
+$$
+
+**Legame costitutivo B500B, Valori di dimensionamento: Acciaio, bilineare** *(SIA 262:2025, 4.2.2.2, figura 16; 4.2.2.5)*
+
+$$
+\sigma_s(\varepsilon_s) = \begin{cases} \min(E_s\,\varepsilon_s;\ f_{yd}) & 0 \le \varepsilon_s \le \varepsilon_{ud} \\[1ex] \max(E_s\,\varepsilon_s;\ -f_{yd}^{-}) & -\varepsilon_{ud} \le \varepsilon_s < 0 \\[1ex] 0 & |\varepsilon_s| > \varepsilon_{ud} \quad (\text{oltre l’allungamento a rottura}) \end{cases}
+$$
+
+**Legame costitutivo B500B, Valori di dimensionamento: Valori dell’acciaio**
+
+$$
+f_{yd} = 435\,\mathrm{N}/\mathrm{mm}^{2} \quad f_{yd}^{-} = 435\,\mathrm{N}/\mathrm{mm}^{2} \quad E_s = 200000\,\mathrm{N}/\mathrm{mm}^{2} \quad \varepsilon_{ud} = 4.5\,\%
+$$
+
+**Sforzo normale puro**
+
+| Limite | Valore |
+| :--- | ---: |
+| trazione pura, uniforme | $N_{Rd}^{+} = 644.7\,\mathrm{kN}$ |
+| compressione pura, uniforme | $N_{Rd}^{-} = -4163.5\,\mathrm{kN}$ |
+
+#### Feld
+
+**Azione**
+
+| Azione | Valore |  |
+| :--- | ---: | :--- |
+| N\_Ed | $0.0$ | kN |
+| M\_y,Ed | $150.0$ | kNm |
+| M\_z,Ed | $0.0$ | kNm |
+| ΔN dovuto alla forza di taglio e alla torsione | $311.8$ | kN |
+| ΔM\_y | $0.0$ | kNm |
+| ΔM\_z | $-13.0$ | kNm |
+| N (verificato) | $311.8$ | kN |
+| M\_y (verificato) | $150.0$ | kNm |
+| M\_z (verificato) | $-13.0$ | kNm |
+
+Stato di rottura: direzione di trazione n = (0.282; -0.959), -73.6° rispetto all’asse y. L’asse neutro è perpendicolare alla direzione di trazione, 239.0 mm sul lato compresso del baricentro.
+
+**Distribuzione piana delle deformazioni specifiche**
+
+| $\varepsilon_0\ [\text{‰}]$ | $\kappa\ [\mathrm{1/m}]$ |
+| ---: | ---: |
+| $9.183$ | $0.03841$ |
+
+**Forze allo stato di rottura – calcestruzzo come risultante, armatura per elemento**
+
+| Parte | $F\ [\mathrm{kN}]$ | $y\ [\mathrm{mm}]$ | $z\ [\mathrm{mm}]$ | $\varepsilon\ [\text{‰}]$ | $\sigma\ [\mathrm{N/mm^2}]$ |
+| :--- | ---: | ---: | ---: | ---: | ---: |
+| C30/37 | $-235.3$ | $96.2$ | $571.6$ | – | – |
+| Linea 1 | $546.4$ | $150.0$ | $50.0$ | $17.31 \ldots 19.48$ | $435$ |
+| Linea 2 | $0.7$ | $7006.6$ | $550.0$ | $-1.12 \ldots 1.05$ | $-223 \ldots 211$ |
+
+**Controllo: sforzo normale**
+
+$$
+N_{Rd} = \sum F_i = 311.8\,\mathrm{kN}
+$$
+
+**Controllo: momento attorno a y**
+
+$$
+M_{y,Rd} = -\sum F_i \cdot (z_i - z_S) = 200.3\,\mathrm{kNm}
+$$
+
+**Controllo: momento attorno a z**
+
+$$
+M_{z,Rd} = -\sum F_i \cdot (y_i - y_S) = -17.3\,\mathrm{kNm}
+$$
+
+**Resistenza nella direzione dell’azione**
+
+$$
+M_{Rd} = \sqrt{M_{y,Rd}^{2} + M_{z,Rd}^{2}} = \sqrt{\left(200.3\,\mathrm{kNm}\right)^{2} + \left(-17.3\,\mathrm{kNm}\right)^{2}} = 201.1\,\mathrm{kNm}
+$$
+
+**Grado di conformità**
+
+$$
+\alpha_{eff,\text{Feld}} = \frac{M_{Rd}}{M_{Ed}} = \frac{201.1\,\mathrm{kNm}}{150.6\,\mathrm{kNm}} = 1.34 \quad \Rightarrow \quad \text{soddisfatto}
+$$
+
 ### Indicatori
 
 **Quantità di armatura per metro cubo di calcestruzzo, senza staffe**
 
 $$
-\mu_s = \frac{A_{s,tot} \cdot 7850\,\mathrm{kg}/\mathrm{m}^{3}}{A} = \frac{1169\,\mathrm{mm}^{2} \cdot 7850\,\mathrm{kg}/\mathrm{m}^{3}}{180000\,\mathrm{mm}^{2}} = 51\,\mathrm{kg}/\mathrm{m}^{3}
+\mu_s = \frac{A_{s,tot} \cdot 7850\,\mathrm{kg}/\mathrm{m}^{3}}{A} = \frac{1483\,\mathrm{mm}^{2} \cdot 7850\,\mathrm{kg}/\mathrm{m}^{3}}{180000\,\mathrm{mm}^{2}} = 65\,\mathrm{kg}/\mathrm{m}^{3}
 $$
 
 #### Flessione e sforzo normale
@@ -1352,61 +1368,61 @@ $$
 **Momento resistente con N\_Ed = 0, trazione in basso**
 
 $$
-M_{y,Rd}^{+}(N_{Ed} = 0) = 211.8\,\mathrm{kNm}
+M_{y,Rd}^{+}(N_{Ed} = 0) = 277.7\,\mathrm{kNm}
 $$
 
 **Altezza della zona compressa relativa con N\_Ed = 0, trazione in basso**
 
 $$
-\left(x/d\right)_{y}^{+} = \frac{x}{d} = \frac{70.6\,\mathrm{mm}}{550\,\mathrm{mm}} = 0.128
+\left(x/d\right)_{y}^{+} = \frac{x}{d} = \frac{91.9\,\mathrm{mm}}{550\,\mathrm{mm}} = 0.167
 $$
 
 **Momento resistente con N\_Ed = 0, trazione in alto**
 
 $$
-M_{y,Rd}^{-}(N_{Ed} = 0) = -56.1\,\mathrm{kNm}
+M_{y,Rd}^{-}(N_{Ed} = 0) = -56.2\,\mathrm{kNm}
 $$
 
 **Altezza della zona compressa relativa con N\_Ed = 0, trazione in alto**
 
 $$
-\left(x/d\right)_{y}^{-} = \frac{x}{d} = \frac{42.2\,\mathrm{mm}}{550\,\mathrm{mm}} = 0.077
+\left(x/d\right)_{y}^{-} = \frac{x}{d} = \frac{43.6\,\mathrm{mm}}{550\,\mathrm{mm}} = 0.079
 $$
 
 **Momento resistente con N\_Ed = 0, trazione a sinistra**
 
 $$
-M_{z,Rd}^{+}(N_{Ed} = 0) = 60.8\,\mathrm{kNm}
+M_{z,Rd}^{+}(N_{Ed} = 0) = 70.4\,\mathrm{kNm}
 $$
 
 **Altezza della zona compressa relativa con N\_Ed = 0, trazione a sinistra**
 
 $$
-\left(x/d\right)_{z}^{+} = \frac{x}{d} = \frac{66.8\,\mathrm{mm}}{267.4\,\mathrm{mm}} = 0.25
+\left(x/d\right)_{z}^{+} = \frac{x}{d} = \frac{87.3\,\mathrm{mm}}{275.1\,\mathrm{mm}} = 0.317
 $$
 
 **Momento resistente con N\_Ed = 0, trazione a destra**
 
 $$
-M_{z,Rd}^{-}(N_{Ed} = 0) = -60.8\,\mathrm{kNm}
+M_{z,Rd}^{-}(N_{Ed} = 0) = -70.4\,\mathrm{kNm}
 $$
 
 **Altezza della zona compressa relativa con N\_Ed = 0, trazione a destra**
 
 $$
-\left(x/d\right)_{z}^{-} = \frac{x}{d} = \frac{66.8\,\mathrm{mm}}{267.4\,\mathrm{mm}} = 0.25
+\left(x/d\right)_{z}^{-} = \frac{x}{d} = \frac{87.3\,\mathrm{mm}}{275.1\,\mathrm{mm}} = 0.317
 $$
 
 **Trazione pura, deformazione specifica uniforme**
 
 $$
-N_{Rd}^{+} = 508.1\,\mathrm{kN}
+N_{Rd}^{+} = 644.7\,\mathrm{kN}
 $$
 
 **Compressione pura, deformazione specifica uniforme**
 
 $$
-N_{Rd}^{-} = -4044.1\,\mathrm{kN}
+N_{Rd}^{-} = -4163.5\,\mathrm{kN}
 $$
 
 #### Forza di taglio e torsione delle pareti di taglio
@@ -5007,6 +5023,46 @@ $$
 \frac{A_{sw}}{s} = \frac{n \cdot \pi\, \varnothing^2 / 4}{s}
 $$
 
+### Forza di taglio e torsione
+
+Ogni parete di taglio porta una forza lungo il proprio asse; la sua lunghezza è il braccio di leva della travatura reticolare. La ripartizione è elastica: la sezione si sposta, e ogni parete reagisce come una molla con rigidezza b\_w·l. Il momento di queste quote della forza di taglio rispetto al baricentro è lo scostamento ΔT; il resto della torsione è portato dalle celle chiuse come flusso di taglio circolatorio secondo Bredt, con più celle con uguale torsione unitaria per tutte. Senza cella la torsione è portata dalle stesse molle con rotazione. Le forze delle pareti danno così sempre V\_y, V\_z e, rispetto al baricentro, T. Una parete disegnata è suddivisa dove un’altra termina su di essa o la incrocia (Parete 1.1, Parete 1.2 …): ciascuna porta così ovunque lo stesso flusso e viene verificata a sé, con tutta la sua forza, non per metro – per una cella, la forza dovuta alla forza di taglio e quella dovuta alla torsione insieme. Il riepilogo indica la parete determinante.
+
+**Forza di taglio tramite le molle delle pareti**
+
+$$
+k_i = b_{w,i} \cdot l_i \qquad \sum_i k_i\, e_i e_i^T\, u = V \qquad V_i = k_i\, e_i \cdot u \qquad \Delta T = \sum_i V_i\, r_i
+$$
+
+**Torsione nelle celle (Bredt, pluricellulare)** *(SIA 262:2025, 4.3.5.2, (55), figura 20)*
+
+$$
+T - \Delta T = \sum_k 2 A_k\, q_k \qquad \oint_k \frac{q}{b_w}\, \mathrm{d}s = 2 A_k\, \theta
+$$
+
+**Forza di una parete: il suo flusso di taglio sulla sua lunghezza** *(SIA 262:2025, 4.3.5.2, (55); 4.3.5.5)*
+
+$$
+V_{Ed} = |q| \cdot l
+$$
+
+**Resistenza di una parete (travatura reticolare, la sua lunghezza l come braccio di leva)** *(SIA 262:2025, 4.3.3.4.3, (45); 4.3.3.4.6, (47))*
+
+$$
+V_{Rd,s} = \frac{A_{sw}}{s}\, l\, f_{yd} \cot\alpha \qquad V_{Rd,c} = b_w\, l\, k_c\, f_{cd} \sin\alpha \cos\alpha \qquad V_{Rd} = \max_\alpha \min(V_{Rd,s};\ V_{Rd,c})
+$$
+
+**Scostamento: momento delle componenti della forza di taglio attorno al baricentro**
+
+$$
+\Delta T = \sum_i V_i \cdot r_i
+$$
+
+**Ciò che portano le celle**
+
+$$
+T_{Zellen} = T_{Ed} - \Delta T
+$$
+
 ### Flessione deviata
 
 La sezione resta piana (Bernoulli). La deformazione specifica dipende solo dalla distanza v nella direzione di trazione n, misurata dal baricentro; l’asse neutro è perpendicolare a n e può essere inclinato. Per ogni distribuzione piana delle deformazioni specifiche N, M\_y e M\_z risultano per integrazione sull’area – come somma su strisce trasversali a n, i cui limiti cadono su ogni angolo del poligono, e barra per barra.
@@ -5065,46 +5121,6 @@ $$
 
 $$
 M_{Rd} = \sqrt{M_{y,Rd}^{2} + M_{z,Rd}^{2}}
-$$
-
-### Forza di taglio e torsione
-
-Ogni parete di taglio porta una forza lungo il proprio asse; la sua lunghezza è il braccio di leva della travatura reticolare. La ripartizione è elastica: la sezione si sposta, e ogni parete reagisce come una molla con rigidezza b\_w·l. Il momento di queste quote della forza di taglio rispetto al baricentro è lo scostamento ΔT; il resto della torsione è portato dalle celle chiuse come flusso di taglio circolatorio secondo Bredt, con più celle con uguale torsione unitaria per tutte. Senza cella la torsione è portata dalle stesse molle con rotazione. Le forze delle pareti danno così sempre V\_y, V\_z e, rispetto al baricentro, T. Una parete disegnata è suddivisa dove un’altra termina su di essa o la incrocia (Parete 1.1, Parete 1.2 …): ciascuna porta così ovunque lo stesso flusso e viene verificata a sé, con tutta la sua forza, non per metro – per una cella, la forza dovuta alla forza di taglio e quella dovuta alla torsione insieme. Il riepilogo indica la parete determinante.
-
-**Forza di taglio tramite le molle delle pareti**
-
-$$
-k_i = b_{w,i} \cdot l_i \qquad \sum_i k_i\, e_i e_i^T\, u = V \qquad V_i = k_i\, e_i \cdot u \qquad \Delta T = \sum_i V_i\, r_i
-$$
-
-**Torsione nelle celle (Bredt, pluricellulare)** *(SIA 262:2025, 4.3.5.2, (55), figura 20)*
-
-$$
-T - \Delta T = \sum_k 2 A_k\, q_k \qquad \oint_k \frac{q}{b_w}\, \mathrm{d}s = 2 A_k\, \theta
-$$
-
-**Forza di una parete: il suo flusso di taglio sulla sua lunghezza** *(SIA 262:2025, 4.3.5.2, (55); 4.3.5.5)*
-
-$$
-V_{Ed} = |q| \cdot l
-$$
-
-**Resistenza di una parete (travatura reticolare, la sua lunghezza l come braccio di leva)** *(SIA 262:2025, 4.3.3.4.3, (45); 4.3.3.4.6, (47))*
-
-$$
-V_{Rd,s} = \frac{A_{sw}}{s}\, l\, f_{yd} \cot\alpha \qquad V_{Rd,c} = b_w\, l\, k_c\, f_{cd} \sin\alpha \cos\alpha \qquad V_{Rd} = \max_\alpha \min(V_{Rd,s};\ V_{Rd,c})
-$$
-
-**Scostamento: momento delle componenti della forza di taglio attorno al baricentro**
-
-$$
-\Delta T = \sum_i V_i \cdot r_i
-$$
-
-**Ciò che portano le celle**
-
-$$
-T_{Zellen} = T_{Ed} - \Delta T
 $$
 
 ### Sezioni delle aste
@@ -5959,7 +5975,7 @@ $$
 
 | Elemento | Armatura | Acciaio |
 | :--- | :--- | :--- |
-| Linea 1 | $3 \varnothing 20$ | B500B |
+| Linea 1 | $4 \varnothing 20$ | B500B |
 | Linea 2 | $2 \varnothing 12$ | B500B |
 | Parete 1 | $b_w = 100,\ 1 \times \varnothing 10\ @\ 150$ | B500B |
 | Parete 2 | $b_w = 100,\ 1 \times \varnothing 10\ @\ 150$ | B500B |
@@ -5968,24 +5984,24 @@ $$
 
 | Verifica | Designazione | Resistenza | Azione | $\alpha_{eff}$ |
 | :--- | :--- | ---: | ---: | ---: |
-| Flessione e sforzo normale | Feld | $M_{Rd} = 211.8\,\mathrm{kNm}$ | $M_{Ed} = 150.0\,\mathrm{kNm}$ | $1.41$ |
 | Forza di taglio e torsione | Feld | $V_{Rd} = 197.2\,\mathrm{kN}$ | $V_{Ed} = 112.5\,\mathrm{kN}$ | $1.75$ |
+| Flessione e sforzo normale | Feld | $M_{Rd} = 201.1\,\mathrm{kNm}$ | $M_{Ed} = 150.6\,\mathrm{kNm}$ | $1.34$ |
 
 **Indicatori**
 
 | Indicatore | Simbolo | Valore |
 | :--- | :--- | ---: |
-| Quantità di armatura | $\mu_s$ | $51\,\mathrm{kg}/\mathrm{m}^{3}$ |
-| Momento resistente, trazione in basso | $M_{y,Rd}^{+}(N_{Ed} = 0)$ | $211.8\,\mathrm{kNm}$ |
-| Momento resistente, trazione in alto | $M_{y,Rd}^{-}(N_{Ed} = 0)$ | $-56.1\,\mathrm{kNm}$ |
-| Momento resistente, trazione a sinistra | $M_{z,Rd}^{+}(N_{Ed} = 0)$ | $60.8\,\mathrm{kNm}$ |
-| Momento resistente, trazione a destra | $M_{z,Rd}^{-}(N_{Ed} = 0)$ | $-60.8\,\mathrm{kNm}$ |
-| Resistenza a trazione | $N_{Rd}^{+}$ | $508.1\,\mathrm{kN}$ |
-| Resistenza a compressione | $N_{Rd}^{-}$ | $-4044.1\,\mathrm{kN}$ |
-| Altezza della zona compressa relativa, trazione in basso | $\left(x/d\right)_{y}^{+}$ | $0.128$ |
-| Altezza della zona compressa relativa, trazione in alto | $\left(x/d\right)_{y}^{-}$ | $0.077$ |
-| Altezza della zona compressa relativa, trazione a sinistra | $\left(x/d\right)_{z}^{+}$ | $0.25$ |
-| Altezza della zona compressa relativa, trazione a destra | $\left(x/d\right)_{z}^{-}$ | $0.25$ |
+| Quantità di armatura | $\mu_s$ | $65\,\mathrm{kg}/\mathrm{m}^{3}$ |
+| Momento resistente, trazione in basso | $M_{y,Rd}^{+}(N_{Ed} = 0)$ | $277.7\,\mathrm{kNm}$ |
+| Momento resistente, trazione in alto | $M_{y,Rd}^{-}(N_{Ed} = 0)$ | $-56.2\,\mathrm{kNm}$ |
+| Momento resistente, trazione a sinistra | $M_{z,Rd}^{+}(N_{Ed} = 0)$ | $70.4\,\mathrm{kNm}$ |
+| Momento resistente, trazione a destra | $M_{z,Rd}^{-}(N_{Ed} = 0)$ | $-70.4\,\mathrm{kNm}$ |
+| Resistenza a trazione | $N_{Rd}^{+}$ | $644.7\,\mathrm{kN}$ |
+| Resistenza a compressione | $N_{Rd}^{-}$ | $-4163.5\,\mathrm{kN}$ |
+| Altezza della zona compressa relativa, trazione in basso | $\left(x/d\right)_{y}^{+}$ | $0.167$ |
+| Altezza della zona compressa relativa, trazione in alto | $\left(x/d\right)_{y}^{-}$ | $0.079$ |
+| Altezza della zona compressa relativa, trazione a sinistra | $\left(x/d\right)_{z}^{+}$ | $0.317$ |
+| Altezza della zona compressa relativa, trazione a destra | $\left(x/d\right)_{z}^{-}$ | $0.317$ |
 | Resistenza al taglio in z | $V_{z,Rd}$ | $394.3\,\mathrm{kN}$ |
 | Resistenza al taglio in y | $V_{y,Rd}$ | $157.7\,\mathrm{kN}$ |
 | Resistenza alla torsione | $T_{Rd}$ | $78.9\,\mathrm{kNm}$ |
@@ -6414,46 +6430,49 @@ Tutte le verifiche eseguite sono soddisfatte.
 | Fattore di amplificazione della freccia, trazione in alto | $\omega_w'$ | $7.86$ |  | calcolato |
 | Fattore di amplificazione della freccia, trazione in basso | $\omega_w$ | $4.18$ |  | calcolato |
 | Area della sezione lorda | $A$ | $180000$ | mm² | calcolato |
-| Area d’acciaio dell’armatura | $A_{s,tot}$ | $1169$ | mm² | calcolato |
+| Area d’acciaio dell’armatura | $A_{s,tot}$ | $1483$ | mm² | calcolato |
 | Momento d’inerzia attorno a y | $I_y$ | $5400$ | ·10⁶ mm⁴ | calcolato |
 | Prodotto d’inerzia | $I_{yz}$ | $0$ | ·10⁶ mm⁴ | calcolato |
 | Momento d’inerzia attorno a z | $I_z$ | $1350$ | ·10⁶ mm⁴ | calcolato |
 | Inclinazione massima delle diagonali compresse | $\alpha_{max}$ | $45$ | ° | Valore predefinito |
 | Inclinazione minima delle diagonali compresse | $\alpha_{min}$ | $30$ | ° | Valore predefinito |
 | Riduzione della resistenza alla compressione del calcestruzzo nelle diagonali compresse | $k_c$ | $0.55$ |  | Valore predefinito |
-| Momento resistente con N\_Ed = 0, trazione a sinistra | $M_{z,Rd}^{+}(N_{Ed} = 0)$ | $60.8$ | kNm | calcolato |
-| Momento resistente con N\_Ed = 0, trazione in alto | $M_{y,Rd}^{-}(N_{Ed} = 0)$ | $-56.1$ | kNm | calcolato |
-| Momento resistente con N\_Ed = 0, trazione a destra | $M_{z,Rd}^{-}(N_{Ed} = 0)$ | $-60.8$ | kNm | calcolato |
-| Momento resistente con N\_Ed = 0, trazione in basso | $M_{y,Rd}^{+}(N_{Ed} = 0)$ | $211.8$ | kNm | calcolato |
-| Resistenza a compressione con deformazione specifica uniforme | $N_{Rd}^{-}$ | $-4044.1$ | kN | calcolato |
-| Resistenza a trazione con deformazione specifica uniforme | $N_{Rd}^{+}$ | $508.1$ | kN | calcolato |
+| Momento resistente con N\_Ed = 0, trazione a sinistra | $M_{z,Rd}^{+}(N_{Ed} = 0)$ | $70.4$ | kNm | calcolato |
+| Momento resistente con N\_Ed = 0, trazione in alto | $M_{y,Rd}^{-}(N_{Ed} = 0)$ | $-56.2$ | kNm | calcolato |
+| Momento resistente con N\_Ed = 0, trazione a destra | $M_{z,Rd}^{-}(N_{Ed} = 0)$ | $-70.4$ | kNm | calcolato |
+| Momento resistente con N\_Ed = 0, trazione in basso | $M_{y,Rd}^{+}(N_{Ed} = 0)$ | $277.7$ | kNm | calcolato |
+| Resistenza a compressione con deformazione specifica uniforme | $N_{Rd}^{-}$ | $-4163.5$ | kN | calcolato |
+| Resistenza a trazione con deformazione specifica uniforme | $N_{Rd}^{+}$ | $644.7$ | kN | calcolato |
 | Resistenza alla torsione delle pareti di taglio, da sole | $T_{Rd}$ | $78.9$ | kNm | calcolato |
 | Resistenza al taglio in y delle pareti di taglio, da sole | $V_{y,Rd}$ | $157.7$ | kN | calcolato |
 | Resistenza al taglio in z delle pareti di taglio, da sole | $V_{z,Rd}$ | $394.3$ | kN | calcolato |
-| Quantità di armatura per metro cubo di calcestruzzo | $\mu_s$ | $51$ | kg/m³ | calcolato |
-| Altezza della zona compressa relativa con N\_Ed = 0, trazione a sinistra | $\left(x/d\right)_{z}^{+}$ | $0.25$ |  | calcolato |
-| Altezza della zona compressa relativa con N\_Ed = 0, trazione in alto | $\left(x/d\right)_{y}^{-}$ | $0.077$ |  | calcolato |
-| Altezza della zona compressa relativa con N\_Ed = 0, trazione a destra | $\left(x/d\right)_{z}^{-}$ | $0.25$ |  | calcolato |
-| Altezza della zona compressa relativa con N\_Ed = 0, trazione in basso | $\left(x/d\right)_{y}^{+}$ | $0.128$ |  | calcolato |
-| Grado di conformità, duttilità – trazione a sinistra | $\alpha_{eff,x/d,\text{Zug links}}$ | $1.40$ |  | calcolato |
-| Grado di conformità, duttilità – trazione in alto | $\alpha_{eff,x/d,\text{Zug oben}}$ | $4.56$ |  | calcolato |
-| Grado di conformità, duttilità – trazione a destra | $\alpha_{eff,x/d,\text{Zug rechts}}$ | $1.40$ |  | calcolato |
-| Grado di conformità, duttilità – trazione in basso | $\alpha_{eff,x/d,\text{Zug unten}}$ | $2.73$ |  | calcolato |
-| Grado di conformità, flessione e sforzo normale – Feld | $\alpha_{eff,\text{Feld}}$ | $1.41$ |  | calcolato |
-| Forza di compressione massima sopportabile | $N_{Rd}^{-}$ | $-4044.1$ | kN | calcolato |
-| Forza di trazione massima sopportabile | $N_{Rd}^{+}$ | $508.1$ | kN | calcolato |
-| Grado di conformità, Sforzo normale di fessurazione – sezione intera | $\alpha_{eff,NR}$ | $1.29$ |  | calcolato |
-| Grado di conformità, Tensione nell’acciaio in base all’ampiezza delle fessure – Feld (60 %) | $\alpha_{eff,\sigma,w,\text{Feld (60 \%)}}$ | $2.67$ |  | calcolato |
-| Grado di conformità, rottura fragile – trazione a sinistra | $\alpha_{eff,Riss,\text{Zug links}}$ | $2.45$ |  | calcolato |
+| Quantità di armatura per metro cubo di calcestruzzo | $\mu_s$ | $65$ | kg/m³ | calcolato |
+| Altezza della zona compressa relativa con N\_Ed = 0, trazione a sinistra | $\left(x/d\right)_{z}^{+}$ | $0.317$ |  | calcolato |
+| Altezza della zona compressa relativa con N\_Ed = 0, trazione in alto | $\left(x/d\right)_{y}^{-}$ | $0.079$ |  | calcolato |
+| Altezza della zona compressa relativa con N\_Ed = 0, trazione a destra | $\left(x/d\right)_{z}^{-}$ | $0.317$ |  | calcolato |
+| Altezza della zona compressa relativa con N\_Ed = 0, trazione in basso | $\left(x/d\right)_{y}^{+}$ | $0.167$ |  | calcolato |
+| Grado di conformità, duttilità – trazione a sinistra | $\alpha_{eff,x/d,\text{Zug links}}$ | $1.10$ |  | calcolato |
+| Grado di conformità, duttilità – trazione in alto | $\alpha_{eff,x/d,\text{Zug oben}}$ | $4.41$ |  | calcolato |
+| Grado di conformità, duttilità – trazione a destra | $\alpha_{eff,x/d,\text{Zug rechts}}$ | $1.10$ |  | calcolato |
+| Grado di conformità, duttilità – trazione in basso | $\alpha_{eff,x/d,\text{Zug unten}}$ | $2.10$ |  | calcolato |
+| Grado di conformità, flessione e sforzo normale – Feld | $\alpha_{eff,\text{Feld}}$ | $1.34$ |  | calcolato |
+| Forza di compressione massima sopportabile | $N_{Rd}^{-}$ | $-4163.5$ | kN | calcolato |
+| Forza di trazione massima sopportabile | $N_{Rd}^{+}$ | $644.7$ | kN | calcolato |
+| Grado di conformità, Sforzo normale di fessurazione – sezione intera | $\alpha_{eff,NR}$ | $1.63$ |  | calcolato |
+| Grado di conformità, Tensione nell’acciaio in base all’ampiezza delle fessure – Feld (60 %) | $\alpha_{eff,\sigma,w,\text{Feld (60 \%)}}$ | $3.52$ |  | calcolato |
+| Grado di conformità, rottura fragile – trazione a sinistra | $\alpha_{eff,Riss,\text{Zug links}}$ | $2.83$ |  | calcolato |
 | Grado di conformità, rottura fragile – trazione in alto | $\alpha_{eff,Riss,\text{Zug oben}}$ | $1.18$ |  | calcolato |
-| Grado di conformità, rottura fragile – trazione a destra | $\alpha_{eff,Riss,\text{Zug rechts}}$ | $2.45$ |  | calcolato |
-| Grado di conformità, rottura fragile – trazione in basso | $\alpha_{eff,Riss,\text{Zug unten}}$ | $4.46$ |  | calcolato |
-| Grado di conformità, rottura fragile a trazione – sezione intera | $\alpha_{eff,SZ}$ | $1.12$ |  | calcolato |
+| Grado di conformità, rottura fragile – trazione a destra | $\alpha_{eff,Riss,\text{Zug rechts}}$ | $2.83$ |  | calcolato |
+| Grado di conformità, rottura fragile – trazione in basso | $\alpha_{eff,Riss,\text{Zug unten}}$ | $5.85$ |  | calcolato |
+| Grado di conformità, rottura fragile a trazione – sezione intera | $\alpha_{eff,SZ}$ | $1.42$ |  | calcolato |
+| Momento della forza di trazione longitudinale attorno a y – Feld | $\Delta M_y$ | $0$ | kNm | calcolato |
+| Momento della forza di trazione longitudinale attorno a z – Feld | $\Delta M_z$ | $-13$ | kNm | calcolato |
+| Forza di trazione longitudinale da forza di taglio e torsione – Feld | $\Delta N$ | $311.8$ | kN | calcolato |
 | Grado di conformità, forza di taglio e torsione – Feld | $\alpha_{eff,V,\text{Feld}}$ | $1.75$ |  | calcolato |
-| Grado di conformità, Coazione a flessione – trazione a sinistra | $\alpha_{eff,ZB,\text{Zug links}}$ | $2.00$ |  | calcolato |
+| Grado di conformità, Coazione a flessione – trazione a sinistra | $\alpha_{eff,ZB,\text{Zug links}}$ | $2.21$ |  | calcolato |
 | Grado di conformità, Coazione a flessione – trazione in alto | $\alpha_{eff,ZB,\text{Zug oben}}$ | $1.26$ |  | calcolato |
-| Grado di conformità, Coazione a flessione – trazione a destra | $\alpha_{eff,ZB,\text{Zug rechts}}$ | $2.00$ |  | calcolato |
-| Grado di conformità, Coazione a flessione – trazione in basso | $\alpha_{eff,ZB,\text{Zug unten}}$ | $5.07$ |  | calcolato |
+| Grado di conformità, Coazione a flessione – trazione a destra | $\alpha_{eff,ZB,\text{Zug rechts}}$ | $2.21$ |  | calcolato |
+| Grado di conformità, Coazione a flessione – trazione in basso | $\alpha_{eff,ZB,\text{Zug unten}}$ | $6.70$ |  | calcolato |
 | Baricentro, y | $y_S$ | $150$ | mm | calcolato |
 | Baricentro, z | $z_S$ | $300$ | mm | calcolato |
 | Area della sezione lorda | $A$ | $5000000$ | mm² | calcolato |

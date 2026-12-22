@@ -3440,4 +3440,13 @@ SAETZE: Dict[str, str] = {
     "Rissaktive Dicke: die dünnste Wand, höchstens 500 mm":
         "Épaisseur active pour la fissuration : [Wand:le] la plus mince, au plus 500 mm",
     "Dicke der dünnsten Wand": "Épaisseur de [Wand:le] la plus mince",
+    (
+        "Die Längszugkraft aus der Querkraft ist nicht nachgewiesen. Ihre Hälfte zieht zusätzlich "
+        "an der Längsbewehrung der Zugseite ({stelle}); Biegung und Normalkraft rechnen ohne sie."):
+        (
+            "[Zugkraft:Le] longitudinale due à [Querkraft:le] n’est pas vérifiée. Sa moitié tire "
+            "en plus sur [Längsbewehrung:le] du côté tendu ({stelle}) ; [Biegung:le] et "
+            "[Normalkraft:le] sont calculés sans elle."),
+    "Längszugkraft aus der Querkraft, je zur Hälfte an beiden Gurten":
+        "[Zugkraft:Sg] longitudinale due à [Querkraft:le], pour moitié à chaque membrure",
 }

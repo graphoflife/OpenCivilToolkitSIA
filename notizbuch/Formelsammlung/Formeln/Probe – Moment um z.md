@@ -1,5 +1,5 @@
 ---
-erzeugt: 4c0fb2326ce4
+erzeugt: 7466542ac7bc
 art: formel
 tags: [formel]
 ---
@@ -17,7 +17,7 @@ $$
 Mit den Zahlen aus dem Beispielprojekt:
 
 $$
-M_{z,Rd} = -\sum F_i \cdot (y_i - y_S) = 0\,\mathrm{kNm}
+M_{z,Rd} = -\sum F_i \cdot (y_i - y_S) = -17.3\,\mathrm{kNm}
 $$
 
 ## Gebraucht von

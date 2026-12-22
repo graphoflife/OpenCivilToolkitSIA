@@ -1,5 +1,5 @@
 ---
-erzeugt: ab5db6fb896d
+erzeugt: 042e2a225fcc
 art: modul
 tags: [modul]
 ---
@@ -119,13 +119,13 @@ betrachtete Breite `b`. Die Formel kennt nur Teilungen.
 ### protokoll_mit_buegeln
 
 ```python
-def protokoll_mit_buegeln(p: Protokoll, werte: Zwischenwerte, widerstand: Wert, q: Buegelpunkt, *, e: Eingaben, s_y: Wert, d: Wert, alpha_min: int, alpha_max: int, seite: Optional[Zugseite]=None, zeichen: str='') -> None
+def protokoll_mit_buegeln(p: Protokoll, werte: Zwischenwerte, widerstand: Wert, q: Buegelpunkt, *, e: Eingaben, s_y: Wert, d: Wert, alpha_min: int, alpha_max: int, seite: Optional[Zugseite]=None, zeichen: str='') -> Wert
 ```
 
 Der Widerstand mit Buegeln bei der guenstigsten Neigung `q`: welche es
 ist, die Buegel, die Druckdiagonale und das Kleinere beider.
 `widerstand` ist der Wert, der dabei herauskommt; `seite` steht in
-den Titeln, wo zwei Seiten nebeneinander stehen.
+den Titeln, wo zwei Seiten nebeneinander stehen. Gibt die Neigung zurueck.
 
 ### BefundMitBuegeln
 
@@ -208,6 +208,23 @@ Der Betonanteil des bügellosen Ansatzes entfällt hier vollständig –
 beides zu addieren wäre ein anderes Modell, und dieses Werkzeug rechnet
 nur, was es auch herleitet.
 
+#### QuerkraftMitBuegeln._zieht_laengs
+
+```python
+@staticmethod
+def _zieht_laengs(erg: ErgebnisMitBuegeln) -> bool
+```
+
+Ob das Fachwerk dieses Falls an der Laengsbewehrung zieht.
+
+#### QuerkraftMitBuegeln.urteil_des_teils
+
+```python
+def urteil_des_teils(self, fall: Querkraftfall, erg: ErgebnisMitBuegeln) -> NachweisUrteil
+```
+
+Wie jedes, dazu unter der Tabelle, was dem Nachweis fehlt.
+
 
 ## Konstanten
 
@@ -215,6 +232,7 @@ nur, was es auch herleitet.
 - `REFERENZ_BUEGEL = 'SIA 262:2025, 4.3.3.4.3, (45)'` – Wo die Gleichungen stehen, je eine Stelle.
 - `REFERENZ_DIAGONALE = 'SIA 262:2025, 4.3.3.4.6, (47)'`
 - `REFERENZ = 'SIA 262:2025, 4.3.3.4.2; 4.3.3.4.3, (45); 4.3.3.4.6, (47)'` – Der Ansatz als Ganzes: der Hebelarm 0.9 · d und beide Gleichungen.
+- `LAENGSZUG_FEHLT = T('Die Längszugkraft aus der Querkraft ist nicht nachgewiesen. Ihre H…` – Was der Platte mit Buegeln fehlt, unter ihren Nachweisen: die Norm verlangt die Laengszugkraft, Biegung und Normalkraft rechnen ohne sie.
 - `OHNE_EINWIRKUNG = Querkraftfall(name=T('ohne Einwirkung'), V_Ed=Groesse(0.0, KN_PRO_M),…` – Was der Nachweis mit Buegeln ohne Lastfall rechnet, nur fuer sein Bild (siehe [[opencivil.nachweis.querkraft_buegel#BefundMitBuegeln|BefundMitBuegeln.ohne_einwirkung]]).
 
 ## Braucht
@@ -224,6 +242,7 @@ nur, was es auch herleitet.
 - [[opencivil.core.nachweis]]
 - [[opencivil.core.protokoll]]
 - [[opencivil.core.sprache]]
+- [[opencivil.core.sprache.normstelle]]
 - [[opencivil.core.wert]]
 - [[opencivil.nachweis.querkraft]]
 - [[opencivil.querschnitt.fachwerk]]
@@ -239,6 +258,7 @@ nur, was es auch herleitet.
 
 ## Formeln aus diesem Modul
 
+- [[Längszugkraft aus der Querkraft]] · `QuerkraftMitBuegeln._protokoll_fall_buegel`
 - [[Querkraftwiderstand mit Querkraftbewehrung]] · `QuerkraftMitBuegeln._protokoll_ansatz_buegel`
 - [[Querkraftwiderstand mit Querkraftbewehrung]] · `protokoll_mit_buegeln`
 - [[Teilung in y aus der Stabzahl]] · `QuerkraftMitBuegeln.protokoll_teilung_y`

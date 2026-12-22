@@ -1,6 +1,6 @@
 # Beispiel
 
-250 Berechnungen ausgeführt, 370 Werte bestimmt.
+250 Berechnungen ausgeführt, 373 Werte bestimmt.
 
 ## Herleitung
 
@@ -1124,13 +1124,13 @@ $$
 
 | Element | $\text{Lage}\ [\mathrm{mm}]$ | Bewehrung | Stahl | $A_s\ [\mathrm{mm}^2]$ |
 | :--- | :--- | :--- | ---: | ---: |
-| Linie 1 | $(50;\ 50) \rightarrow (250;\ 50)$ | $3 \varnothing 20\ @\ 100.0$ | B500B | $942$ |
+| Linie 1 | $(50;\ 50) \rightarrow (250;\ 50)$ | $4 \varnothing 20\ @\ 66.7$ | B500B | $1257$ |
 | Linie 2 | $(50;\ 550) \rightarrow (250;\ 550)$ | $2 \varnothing 12\ @\ 200.0$ | B500B | $226$ |
 
 **Stahlfläche der Bewehrung**
 
 $$
-A_{s,tot} = 1169\,\mathrm{mm}^{2}
+A_{s,tot} = 1483\,\mathrm{mm}^{2}
 $$
 
 **Bügelquerschnitt je Länge einer Schubwand (n Schnitte)**
@@ -1147,111 +1147,6 @@ $$
 | Wand 2 | $(250;\ 50) \rightarrow (250;\ 550)$ | $500$ | $100$ | $1 \times \varnothing 10\ @\ 150$ | $524$ |
 | Wand 3 | $(250;\ 550) \rightarrow (50;\ 550)$ | $200$ | $100$ | $1 \times \varnothing 10\ @\ 150$ | $524$ |
 | Wand 4 | $(50;\ 550) \rightarrow (50;\ 50)$ | $500$ | $100$ | $1 \times \varnothing 10\ @\ 150$ | $524$ |
-
-**Dehnungsebene und innere Kräfte** *(SIA 262:2025, 4.3.2.3)*
-
-$$
-\varepsilon(y, z) = \varepsilon_0 + \kappa \cdot v \qquad v = n_y (y - y_S) + n_z (z - z_S) \qquad N = \int_A \sigma\,\mathrm{d}A \qquad M_y = -\int_A \sigma\,(z - z_S)\,\mathrm{d}A \qquad M_z = -\int_A \sigma\,(y - y_S)\,\mathrm{d}A
-$$
-
-**Erfüllungsgrad bei fester Normalkraft und fester Richtung**
-
-$$
-\alpha_{eff} = \frac{M_{Rd}}{M_{Ed}} \qquad M = \sqrt{M_y^2 + M_z^2}
-$$
-
-**Werkstoffgesetz C30/37, Bemessungswerte: Beiwert der Parabel** *(SIA 262:2025, 4.2.1.6, (27); Untergrenze 1 nach Vorgabe)*
-
-$$
-k_{\sigma} = \max\left(1;\ \frac{E_{cm}}{400 \cdot f_{cd}}\right) = \max\left(1;\ \frac{33620\,\mathrm{N}/\mathrm{mm}^{2}}{400 \cdot 20\,\mathrm{N}/\mathrm{mm}^{2}}\right) = 4.2
-$$
-
-**Werkstoffgesetz C30/37, Bemessungswerte: Beton, Parabel-Rechteck** *(SIA 262:2025, 4.2.1.5, Figur 12; 4.2.1.6, (27))*
-
-$$
-\sigma_c(\varepsilon_c) = \begin{cases} -f_{cd} \cdot \dfrac{k_\sigma\,\eta - \eta^2}{1 + (k_\sigma - 2)\,\eta} & 0 \le |\varepsilon_c| \le \varepsilon_{c1d},\ \eta = \dfrac{|\varepsilon_c|}{\varepsilon_{c1d}} \\[2ex] -f_{cd} & \varepsilon_{c1d} < |\varepsilon_c| \le \varepsilon_{c2d} \\[1ex] 0 & |\varepsilon_c| > \varepsilon_{c2d} \quad (\text{jenseits der Bruchstauchung}) \\[1ex] 0 & \varepsilon_c > 0 \quad (\text{Zug, gerissen}) \end{cases}
-$$
-
-**Werkstoffgesetz C30/37, Bemessungswerte: Werte des Betons**
-
-$$
-f_{cd} = 20\,\mathrm{N}/\mathrm{mm}^{2} \quad \varepsilon_{c1d} = 2\,\text{‰} \quad \varepsilon_{c2d} = 3.5\,\text{‰}
-$$
-
-**Werkstoffgesetz B500B, Bemessungswerte: Stahl, bilinear** *(SIA 262:2025, 4.2.2.2, Figur 16; 4.2.2.5)*
-
-$$
-\sigma_s(\varepsilon_s) = \begin{cases} \min(E_s\,\varepsilon_s;\ f_{yd}) & 0 \le \varepsilon_s \le \varepsilon_{ud} \\[1ex] \max(E_s\,\varepsilon_s;\ -f_{yd}^{-}) & -\varepsilon_{ud} \le \varepsilon_s < 0 \\[1ex] 0 & |\varepsilon_s| > \varepsilon_{ud} \quad (\text{jenseits der Bruchdehnung}) \end{cases}
-$$
-
-**Werkstoffgesetz B500B, Bemessungswerte: Werte des Stahls**
-
-$$
-f_{yd} = 435\,\mathrm{N}/\mathrm{mm}^{2} \quad f_{yd}^{-} = 435\,\mathrm{N}/\mathrm{mm}^{2} \quad E_s = 200000\,\mathrm{N}/\mathrm{mm}^{2} \quad \varepsilon_{ud} = 4.5\,\%
-$$
-
-**Reine Normalkraft**
-
-| Grenze | Wert |
-| :--- | ---: |
-| reiner Zug, gleichmässig | $N_{Rd}^{+} = 508.1\,\mathrm{kN}$ |
-| reiner Druck, gleichmässig | $N_{Rd}^{-} = -4044.1\,\mathrm{kN}$ |
-
-#### Feld
-
-**Einwirkung**
-
-| Einwirkung | Wert |  |
-| :--- | ---: | :--- |
-| N\_Ed | $0.0$ | kN |
-| M\_y,Ed | $150.0$ | kNm |
-| M\_z,Ed | $0.0$ | kNm |
-
-Bruchzustand: Zugrichtung n = (0.000; -1.000), -90.0° gegen die y-Achse. Die Nulllinie steht senkrecht zur Zugrichtung, 229.4 mm auf der Druckseite des Schwerpunkts.
-
-**Dehnungsebene**
-
-| $\varepsilon_0\ [\text{‰}]$ | $\kappa\ [\mathrm{1/m}]$ |
-| ---: | ---: |
-| $11.371$ | $0.04957$ |
-
-**Kräfte im Bruchzustand – Beton als Resultierende, Bewehrung je Element**
-
-| Teil | $F\ [\mathrm{kN}]$ | $y\ [\mathrm{mm}]$ | $z\ [\mathrm{mm}]$ | $\varepsilon\ [\text{‰}]$ | $\sigma\ [\mathrm{N/mm^2}]$ |
-| :--- | ---: | ---: | ---: | ---: | ---: |
-| C30/37 | $-367.6$ | $150.0$ | $568.8$ | – | – |
-| Linie 1 | $409.8$ | $150.0$ | $50.0$ | $23.76$ | $435$ |
-| Linie 2 | $-42.2$ | $150.0$ | $550.0$ | $-1.02$ | $-204$ |
-
-**Probe: Normalkraft**
-
-$$
-N_{Rd} = \sum F_i = 0\,\mathrm{kN}
-$$
-
-**Probe: Moment um y**
-
-$$
-M_{y,Rd} = -\sum F_i \cdot (z_i - z_S) = 211.8\,\mathrm{kNm}
-$$
-
-**Probe: Moment um z**
-
-$$
-M_{z,Rd} = -\sum F_i \cdot (y_i - y_S) = 0\,\mathrm{kNm}
-$$
-
-**Widerstand in der Richtung der Einwirkung**
-
-$$
-M_{Rd} = \sqrt{M_{y,Rd}^{2} + M_{z,Rd}^{2}} = \sqrt{\left(211.8\,\mathrm{kNm}\right)^{2} + \left(0\,\mathrm{kNm}\right)^{2}} = 211.8\,\mathrm{kNm}
-$$
-
-**Erfüllungsgrad**
-
-$$
-\alpha_{eff,\text{Feld}} = \frac{M_{Rd}}{M_{Ed}} = \frac{211.8\,\mathrm{kNm}}{150\,\mathrm{kNm}} = 1.41 \quad \Rightarrow \quad \text{erfüllt}
-$$
 
 **Querkraft über die Federn der Wände**
 
@@ -1339,12 +1234,133 @@ $$
 \alpha_{eff,V,\text{Feld}} = \frac{V_{Rd}}{V_{Ed}} = \frac{197.2\,\mathrm{kN}}{112.5\,\mathrm{kN}} = 1.75 \quad \Rightarrow \quad \text{erfüllt}
 $$
 
+**Längszugkraft aus dem Druckfeld der Wände, je Wand in ihrer Mitte**
+
+| Längszugkraft | Wert |  |
+| :--- | ---: | :--- |
+| $\Delta N = \sum \vert q\vert \, l \cot\alpha$ | $311.8$ | kN |
+| $\Delta M_y = -\sum \Delta N_i (z_i - z_S)$ | $0.0$ | kNm |
+| $\Delta M_z = -\sum \Delta N_i (y_i - y_S)$ | $-13.0$ | kNm |
+
+Je Wand ΔN\_i = \|q\|·l·cot α, halb in jedem Gurt (SIA 262:2025, 4.3.3.4.11, (51); 4.3.5.4).
+
+**Dehnungsebene und innere Kräfte** *(SIA 262:2025, 4.3.2.3)*
+
+$$
+\varepsilon(y, z) = \varepsilon_0 + \kappa \cdot v \qquad v = n_y (y - y_S) + n_z (z - z_S) \qquad N = \int_A \sigma\,\mathrm{d}A \qquad M_y = -\int_A \sigma\,(z - z_S)\,\mathrm{d}A \qquad M_z = -\int_A \sigma\,(y - y_S)\,\mathrm{d}A
+$$
+
+**Erfüllungsgrad bei fester Normalkraft und fester Richtung**
+
+$$
+\alpha_{eff} = \frac{M_{Rd}}{M_{Ed}} \qquad M = \sqrt{M_y^2 + M_z^2}
+$$
+
+**Werkstoffgesetz C30/37, Bemessungswerte: Beiwert der Parabel** *(SIA 262:2025, 4.2.1.6, (27); Untergrenze 1 nach Vorgabe)*
+
+$$
+k_{\sigma} = \max\left(1;\ \frac{E_{cm}}{400 \cdot f_{cd}}\right) = \max\left(1;\ \frac{33620\,\mathrm{N}/\mathrm{mm}^{2}}{400 \cdot 20\,\mathrm{N}/\mathrm{mm}^{2}}\right) = 4.2
+$$
+
+**Werkstoffgesetz C30/37, Bemessungswerte: Beton, Parabel-Rechteck** *(SIA 262:2025, 4.2.1.5, Figur 12; 4.2.1.6, (27))*
+
+$$
+\sigma_c(\varepsilon_c) = \begin{cases} -f_{cd} \cdot \dfrac{k_\sigma\,\eta - \eta^2}{1 + (k_\sigma - 2)\,\eta} & 0 \le |\varepsilon_c| \le \varepsilon_{c1d},\ \eta = \dfrac{|\varepsilon_c|}{\varepsilon_{c1d}} \\[2ex] -f_{cd} & \varepsilon_{c1d} < |\varepsilon_c| \le \varepsilon_{c2d} \\[1ex] 0 & |\varepsilon_c| > \varepsilon_{c2d} \quad (\text{jenseits der Bruchstauchung}) \\[1ex] 0 & \varepsilon_c > 0 \quad (\text{Zug, gerissen}) \end{cases}
+$$
+
+**Werkstoffgesetz C30/37, Bemessungswerte: Werte des Betons**
+
+$$
+f_{cd} = 20\,\mathrm{N}/\mathrm{mm}^{2} \quad \varepsilon_{c1d} = 2\,\text{‰} \quad \varepsilon_{c2d} = 3.5\,\text{‰}
+$$
+
+**Werkstoffgesetz B500B, Bemessungswerte: Stahl, bilinear** *(SIA 262:2025, 4.2.2.2, Figur 16; 4.2.2.5)*
+
+$$
+\sigma_s(\varepsilon_s) = \begin{cases} \min(E_s\,\varepsilon_s;\ f_{yd}) & 0 \le \varepsilon_s \le \varepsilon_{ud} \\[1ex] \max(E_s\,\varepsilon_s;\ -f_{yd}^{-}) & -\varepsilon_{ud} \le \varepsilon_s < 0 \\[1ex] 0 & |\varepsilon_s| > \varepsilon_{ud} \quad (\text{jenseits der Bruchdehnung}) \end{cases}
+$$
+
+**Werkstoffgesetz B500B, Bemessungswerte: Werte des Stahls**
+
+$$
+f_{yd} = 435\,\mathrm{N}/\mathrm{mm}^{2} \quad f_{yd}^{-} = 435\,\mathrm{N}/\mathrm{mm}^{2} \quad E_s = 200000\,\mathrm{N}/\mathrm{mm}^{2} \quad \varepsilon_{ud} = 4.5\,\%
+$$
+
+**Reine Normalkraft**
+
+| Grenze | Wert |
+| :--- | ---: |
+| reiner Zug, gleichmässig | $N_{Rd}^{+} = 644.7\,\mathrm{kN}$ |
+| reiner Druck, gleichmässig | $N_{Rd}^{-} = -4163.5\,\mathrm{kN}$ |
+
+#### Feld
+
+**Einwirkung**
+
+| Einwirkung | Wert |  |
+| :--- | ---: | :--- |
+| N\_Ed | $0.0$ | kN |
+| M\_y,Ed | $150.0$ | kNm |
+| M\_z,Ed | $0.0$ | kNm |
+| ΔN aus Querkraft und Torsion | $311.8$ | kN |
+| ΔM\_y | $0.0$ | kNm |
+| ΔM\_z | $-13.0$ | kNm |
+| N (nachgewiesen) | $311.8$ | kN |
+| M\_y (nachgewiesen) | $150.0$ | kNm |
+| M\_z (nachgewiesen) | $-13.0$ | kNm |
+
+Bruchzustand: Zugrichtung n = (0.282; -0.959), -73.6° gegen die y-Achse. Die Nulllinie steht senkrecht zur Zugrichtung, 239.0 mm auf der Druckseite des Schwerpunkts.
+
+**Dehnungsebene**
+
+| $\varepsilon_0\ [\text{‰}]$ | $\kappa\ [\mathrm{1/m}]$ |
+| ---: | ---: |
+| $9.183$ | $0.03841$ |
+
+**Kräfte im Bruchzustand – Beton als Resultierende, Bewehrung je Element**
+
+| Teil | $F\ [\mathrm{kN}]$ | $y\ [\mathrm{mm}]$ | $z\ [\mathrm{mm}]$ | $\varepsilon\ [\text{‰}]$ | $\sigma\ [\mathrm{N/mm^2}]$ |
+| :--- | ---: | ---: | ---: | ---: | ---: |
+| C30/37 | $-235.3$ | $96.2$ | $571.6$ | – | – |
+| Linie 1 | $546.4$ | $150.0$ | $50.0$ | $17.31 \ldots 19.48$ | $435$ |
+| Linie 2 | $0.7$ | $7006.6$ | $550.0$ | $-1.12 \ldots 1.05$ | $-223 \ldots 211$ |
+
+**Probe: Normalkraft**
+
+$$
+N_{Rd} = \sum F_i = 311.8\,\mathrm{kN}
+$$
+
+**Probe: Moment um y**
+
+$$
+M_{y,Rd} = -\sum F_i \cdot (z_i - z_S) = 200.3\,\mathrm{kNm}
+$$
+
+**Probe: Moment um z**
+
+$$
+M_{z,Rd} = -\sum F_i \cdot (y_i - y_S) = -17.3\,\mathrm{kNm}
+$$
+
+**Widerstand in der Richtung der Einwirkung**
+
+$$
+M_{Rd} = \sqrt{M_{y,Rd}^{2} + M_{z,Rd}^{2}} = \sqrt{\left(200.3\,\mathrm{kNm}\right)^{2} + \left(-17.3\,\mathrm{kNm}\right)^{2}} = 201.1\,\mathrm{kNm}
+$$
+
+**Erfüllungsgrad**
+
+$$
+\alpha_{eff,\text{Feld}} = \frac{M_{Rd}}{M_{Ed}} = \frac{201.1\,\mathrm{kNm}}{150.6\,\mathrm{kNm}} = 1.34 \quad \Rightarrow \quad \text{erfüllt}
+$$
+
 ### Kennzahlen
 
 **Bewehrungsmass je Kubikmeter Beton, ohne Bügel**
 
 $$
-\mu_s = \frac{A_{s,tot} \cdot 7850\,\mathrm{kg}/\mathrm{m}^{3}}{A} = \frac{1169\,\mathrm{mm}^{2} \cdot 7850\,\mathrm{kg}/\mathrm{m}^{3}}{180000\,\mathrm{mm}^{2}} = 51\,\mathrm{kg}/\mathrm{m}^{3}
+\mu_s = \frac{A_{s,tot} \cdot 7850\,\mathrm{kg}/\mathrm{m}^{3}}{A} = \frac{1483\,\mathrm{mm}^{2} \cdot 7850\,\mathrm{kg}/\mathrm{m}^{3}}{180000\,\mathrm{mm}^{2}} = 65\,\mathrm{kg}/\mathrm{m}^{3}
 $$
 
 #### Biegung und Normalkraft
@@ -1352,61 +1368,61 @@ $$
 **Momentenwiderstand bei N\_Ed = 0, Zug unten**
 
 $$
-M_{y,Rd}^{+}(N_{Ed} = 0) = 211.8\,\mathrm{kNm}
+M_{y,Rd}^{+}(N_{Ed} = 0) = 277.7\,\mathrm{kNm}
 $$
 
 **Bezogene Druckzonenhöhe bei N\_Ed = 0, Zug unten**
 
 $$
-\left(x/d\right)_{y}^{+} = \frac{x}{d} = \frac{70.6\,\mathrm{mm}}{550\,\mathrm{mm}} = 0.128
+\left(x/d\right)_{y}^{+} = \frac{x}{d} = \frac{91.9\,\mathrm{mm}}{550\,\mathrm{mm}} = 0.167
 $$
 
 **Momentenwiderstand bei N\_Ed = 0, Zug oben**
 
 $$
-M_{y,Rd}^{-}(N_{Ed} = 0) = -56.1\,\mathrm{kNm}
+M_{y,Rd}^{-}(N_{Ed} = 0) = -56.2\,\mathrm{kNm}
 $$
 
 **Bezogene Druckzonenhöhe bei N\_Ed = 0, Zug oben**
 
 $$
-\left(x/d\right)_{y}^{-} = \frac{x}{d} = \frac{42.2\,\mathrm{mm}}{550\,\mathrm{mm}} = 0.077
+\left(x/d\right)_{y}^{-} = \frac{x}{d} = \frac{43.6\,\mathrm{mm}}{550\,\mathrm{mm}} = 0.079
 $$
 
 **Momentenwiderstand bei N\_Ed = 0, Zug links**
 
 $$
-M_{z,Rd}^{+}(N_{Ed} = 0) = 60.8\,\mathrm{kNm}
+M_{z,Rd}^{+}(N_{Ed} = 0) = 70.4\,\mathrm{kNm}
 $$
 
 **Bezogene Druckzonenhöhe bei N\_Ed = 0, Zug links**
 
 $$
-\left(x/d\right)_{z}^{+} = \frac{x}{d} = \frac{66.8\,\mathrm{mm}}{267.4\,\mathrm{mm}} = 0.25
+\left(x/d\right)_{z}^{+} = \frac{x}{d} = \frac{87.3\,\mathrm{mm}}{275.1\,\mathrm{mm}} = 0.317
 $$
 
 **Momentenwiderstand bei N\_Ed = 0, Zug rechts**
 
 $$
-M_{z,Rd}^{-}(N_{Ed} = 0) = -60.8\,\mathrm{kNm}
+M_{z,Rd}^{-}(N_{Ed} = 0) = -70.4\,\mathrm{kNm}
 $$
 
 **Bezogene Druckzonenhöhe bei N\_Ed = 0, Zug rechts**
 
 $$
-\left(x/d\right)_{z}^{-} = \frac{x}{d} = \frac{66.8\,\mathrm{mm}}{267.4\,\mathrm{mm}} = 0.25
+\left(x/d\right)_{z}^{-} = \frac{x}{d} = \frac{87.3\,\mathrm{mm}}{275.1\,\mathrm{mm}} = 0.317
 $$
 
 **Reiner Zug, gleichmässig gedehnt**
 
 $$
-N_{Rd}^{+} = 508.1\,\mathrm{kN}
+N_{Rd}^{+} = 644.7\,\mathrm{kN}
 $$
 
 **Reiner Druck, gleichmässig gedehnt**
 
 $$
-N_{Rd}^{-} = -4044.1\,\mathrm{kN}
+N_{Rd}^{-} = -4163.5\,\mathrm{kN}
 $$
 
 #### Querkraft und Torsion der Schubwände
@@ -5007,6 +5023,46 @@ $$
 \frac{A_{sw}}{s} = \frac{n \cdot \pi\, \varnothing^2 / 4}{s}
 $$
 
+### Querkraft und Torsion
+
+Jede Schubwand trägt eine Kraft entlang ihrer Achse; ihre Länge ist der Hebelarm des Fachwerks. Verteilt wird elastisch: der Querschnitt verschiebt sich, und jede Wand wehrt sich wie eine Feder mit der Steifigkeit b\_w·l. Das Moment dieser Querkraftanteile um den Schwerpunkt ist der Versatz ΔT; den Rest der Torsion tragen die geschlossenen Zellen als Umlauf-Schubfluss nach Bredt, mehrzellig mit gleicher Verdrillung aller Zellen. Ohne Zelle trägt die Torsion über dieselben Federn mit Drehung. Die Wandkräfte ergeben so immer V\_y, V\_z und um den Schwerpunkt T. Eine gezeichnete Wand ist dort geteilt, wo eine andere auf ihr endet oder sie kreuzt (Wand 1.1, Wand 1.2 …): jede trägt so überall denselben Fluss und wird für sich nachgewiesen, mit ihrer ganzen Kraft, nicht je Meter – bei einer Zelle die Kraft aus der Querkraft und die aus der Torsion zusammen. In der Zusammenfassung steht die massgebende Wand.
+
+**Querkraft über die Federn der Wände**
+
+$$
+k_i = b_{w,i} \cdot l_i \qquad \sum_i k_i\, e_i e_i^T\, u = V \qquad V_i = k_i\, e_i \cdot u \qquad \Delta T = \sum_i V_i\, r_i
+$$
+
+**Torsion in den Zellen (Bredt, mehrzellig)** *(SIA 262:2025, 4.3.5.2, (55), Figur 20)*
+
+$$
+T - \Delta T = \sum_k 2 A_k\, q_k \qquad \oint_k \frac{q}{b_w}\, \mathrm{d}s = 2 A_k\, \theta
+$$
+
+**Kraft einer Wand: ihr Schubfluss über ihre Länge** *(SIA 262:2025, 4.3.5.2, (55); 4.3.5.5)*
+
+$$
+V_{Ed} = |q| \cdot l
+$$
+
+**Widerstand einer Wand (Fachwerk, ihre Länge l als Hebelarm)** *(SIA 262:2025, 4.3.3.4.3, (45); 4.3.3.4.6, (47))*
+
+$$
+V_{Rd,s} = \frac{A_{sw}}{s}\, l\, f_{yd} \cot\alpha \qquad V_{Rd,c} = b_w\, l\, k_c\, f_{cd} \sin\alpha \cos\alpha \qquad V_{Rd} = \max_\alpha \min(V_{Rd,s};\ V_{Rd,c})
+$$
+
+**Versatz: Moment der Querkraftanteile um den Schwerpunkt**
+
+$$
+\Delta T = \sum_i V_i \cdot r_i
+$$
+
+**Was die Zellen tragen**
+
+$$
+T_{Zellen} = T_{Ed} - \Delta T
+$$
+
 ### Schiefe Biegung
 
 Der Querschnitt bleibt eben (Bernoulli). Die Dehnung hängt nur vom Abstand v in Zugrichtung n ab, gemessen ab dem Schwerpunkt; die Nulllinie steht senkrecht zu n und darf schräg liegen. Zu jeder Dehnungsebene ergeben sich N, M\_y und M\_z durch Integration über die Fläche – als Summe über Streifen quer zu n, deren Grenzen auf jede Polygonecke fallen, und Stab für Stab.
@@ -5065,46 +5121,6 @@ $$
 
 $$
 M_{Rd} = \sqrt{M_{y,Rd}^{2} + M_{z,Rd}^{2}}
-$$
-
-### Querkraft und Torsion
-
-Jede Schubwand trägt eine Kraft entlang ihrer Achse; ihre Länge ist der Hebelarm des Fachwerks. Verteilt wird elastisch: der Querschnitt verschiebt sich, und jede Wand wehrt sich wie eine Feder mit der Steifigkeit b\_w·l. Das Moment dieser Querkraftanteile um den Schwerpunkt ist der Versatz ΔT; den Rest der Torsion tragen die geschlossenen Zellen als Umlauf-Schubfluss nach Bredt, mehrzellig mit gleicher Verdrillung aller Zellen. Ohne Zelle trägt die Torsion über dieselben Federn mit Drehung. Die Wandkräfte ergeben so immer V\_y, V\_z und um den Schwerpunkt T. Eine gezeichnete Wand ist dort geteilt, wo eine andere auf ihr endet oder sie kreuzt (Wand 1.1, Wand 1.2 …): jede trägt so überall denselben Fluss und wird für sich nachgewiesen, mit ihrer ganzen Kraft, nicht je Meter – bei einer Zelle die Kraft aus der Querkraft und die aus der Torsion zusammen. In der Zusammenfassung steht die massgebende Wand.
-
-**Querkraft über die Federn der Wände**
-
-$$
-k_i = b_{w,i} \cdot l_i \qquad \sum_i k_i\, e_i e_i^T\, u = V \qquad V_i = k_i\, e_i \cdot u \qquad \Delta T = \sum_i V_i\, r_i
-$$
-
-**Torsion in den Zellen (Bredt, mehrzellig)** *(SIA 262:2025, 4.3.5.2, (55), Figur 20)*
-
-$$
-T - \Delta T = \sum_k 2 A_k\, q_k \qquad \oint_k \frac{q}{b_w}\, \mathrm{d}s = 2 A_k\, \theta
-$$
-
-**Kraft einer Wand: ihr Schubfluss über ihre Länge** *(SIA 262:2025, 4.3.5.2, (55); 4.3.5.5)*
-
-$$
-V_{Ed} = |q| \cdot l
-$$
-
-**Widerstand einer Wand (Fachwerk, ihre Länge l als Hebelarm)** *(SIA 262:2025, 4.3.3.4.3, (45); 4.3.3.4.6, (47))*
-
-$$
-V_{Rd,s} = \frac{A_{sw}}{s}\, l\, f_{yd} \cot\alpha \qquad V_{Rd,c} = b_w\, l\, k_c\, f_{cd} \sin\alpha \cos\alpha \qquad V_{Rd} = \max_\alpha \min(V_{Rd,s};\ V_{Rd,c})
-$$
-
-**Versatz: Moment der Querkraftanteile um den Schwerpunkt**
-
-$$
-\Delta T = \sum_i V_i \cdot r_i
-$$
-
-**Was die Zellen tragen**
-
-$$
-T_{Zellen} = T_{Ed} - \Delta T
 $$
 
 ### Stabquerschnitte
@@ -5959,7 +5975,7 @@ $$
 
 | Element | Bewehrung | Stahl |
 | :--- | :--- | :--- |
-| Linie 1 | $3 \varnothing 20$ | B500B |
+| Linie 1 | $4 \varnothing 20$ | B500B |
 | Linie 2 | $2 \varnothing 12$ | B500B |
 | Wand 1 | $b_w = 100,\ 1 \times \varnothing 10\ @\ 150$ | B500B |
 | Wand 2 | $b_w = 100,\ 1 \times \varnothing 10\ @\ 150$ | B500B |
@@ -5968,24 +5984,24 @@ $$
 
 | Nachweis | Bezeichnung | Widerstand | Einwirkung | $\alpha_{eff}$ |
 | :--- | :--- | ---: | ---: | ---: |
-| Biegung und Normalkraft | Feld | $M_{Rd} = 211.8\,\mathrm{kNm}$ | $M_{Ed} = 150.0\,\mathrm{kNm}$ | $1.41$ |
 | Querkraft und Torsion | Feld | $V_{Rd} = 197.2\,\mathrm{kN}$ | $V_{Ed} = 112.5\,\mathrm{kN}$ | $1.75$ |
+| Biegung und Normalkraft | Feld | $M_{Rd} = 201.1\,\mathrm{kNm}$ | $M_{Ed} = 150.6\,\mathrm{kNm}$ | $1.34$ |
 
 **Kennzahlen**
 
 | Kennzahl | Zeichen | Wert |
 | :--- | :--- | ---: |
-| Bewehrungsmass | $\mu_s$ | $51\,\mathrm{kg}/\mathrm{m}^{3}$ |
-| Momentenwiderstand, Zug unten | $M_{y,Rd}^{+}(N_{Ed} = 0)$ | $211.8\,\mathrm{kNm}$ |
-| Momentenwiderstand, Zug oben | $M_{y,Rd}^{-}(N_{Ed} = 0)$ | $-56.1\,\mathrm{kNm}$ |
-| Momentenwiderstand, Zug links | $M_{z,Rd}^{+}(N_{Ed} = 0)$ | $60.8\,\mathrm{kNm}$ |
-| Momentenwiderstand, Zug rechts | $M_{z,Rd}^{-}(N_{Ed} = 0)$ | $-60.8\,\mathrm{kNm}$ |
-| Zugwiderstand | $N_{Rd}^{+}$ | $508.1\,\mathrm{kN}$ |
-| Druckwiderstand | $N_{Rd}^{-}$ | $-4044.1\,\mathrm{kN}$ |
-| Bezogene Druckzonenhöhe, Zug unten | $\left(x/d\right)_{y}^{+}$ | $0.128$ |
-| Bezogene Druckzonenhöhe, Zug oben | $\left(x/d\right)_{y}^{-}$ | $0.077$ |
-| Bezogene Druckzonenhöhe, Zug links | $\left(x/d\right)_{z}^{+}$ | $0.25$ |
-| Bezogene Druckzonenhöhe, Zug rechts | $\left(x/d\right)_{z}^{-}$ | $0.25$ |
+| Bewehrungsmass | $\mu_s$ | $65\,\mathrm{kg}/\mathrm{m}^{3}$ |
+| Momentenwiderstand, Zug unten | $M_{y,Rd}^{+}(N_{Ed} = 0)$ | $277.7\,\mathrm{kNm}$ |
+| Momentenwiderstand, Zug oben | $M_{y,Rd}^{-}(N_{Ed} = 0)$ | $-56.2\,\mathrm{kNm}$ |
+| Momentenwiderstand, Zug links | $M_{z,Rd}^{+}(N_{Ed} = 0)$ | $70.4\,\mathrm{kNm}$ |
+| Momentenwiderstand, Zug rechts | $M_{z,Rd}^{-}(N_{Ed} = 0)$ | $-70.4\,\mathrm{kNm}$ |
+| Zugwiderstand | $N_{Rd}^{+}$ | $644.7\,\mathrm{kN}$ |
+| Druckwiderstand | $N_{Rd}^{-}$ | $-4163.5\,\mathrm{kN}$ |
+| Bezogene Druckzonenhöhe, Zug unten | $\left(x/d\right)_{y}^{+}$ | $0.167$ |
+| Bezogene Druckzonenhöhe, Zug oben | $\left(x/d\right)_{y}^{-}$ | $0.079$ |
+| Bezogene Druckzonenhöhe, Zug links | $\left(x/d\right)_{z}^{+}$ | $0.317$ |
+| Bezogene Druckzonenhöhe, Zug rechts | $\left(x/d\right)_{z}^{-}$ | $0.317$ |
 | Querkraftwiderstand in z | $V_{z,Rd}$ | $394.3\,\mathrm{kN}$ |
 | Querkraftwiderstand in y | $V_{y,Rd}$ | $157.7\,\mathrm{kN}$ |
 | Torsionswiderstand | $T_{Rd}$ | $78.9\,\mathrm{kNm}$ |
@@ -6414,46 +6430,49 @@ Alle geführten Nachweise sind erfüllt.
 | Vergrösserungsfaktor der Durchbiegung, Zug oben | $\omega_w'$ | $7.86$ |  | berechnet |
 | Vergrösserungsfaktor der Durchbiegung, Zug unten | $\omega_w$ | $4.18$ |  | berechnet |
 | Fläche des Bruttoquerschnitts | $A$ | $180000$ | mm² | berechnet |
-| Stahlfläche der Bewehrung | $A_{s,tot}$ | $1169$ | mm² | berechnet |
+| Stahlfläche der Bewehrung | $A_{s,tot}$ | $1483$ | mm² | berechnet |
 | Trägheitsmoment um y | $I_y$ | $5400$ | ·10⁶ mm⁴ | berechnet |
 | Deviationsmoment | $I_{yz}$ | $0$ | ·10⁶ mm⁴ | berechnet |
 | Trägheitsmoment um z | $I_z$ | $1350$ | ·10⁶ mm⁴ | berechnet |
 | Grösste Neigung der Druckdiagonalen | $\alpha_{max}$ | $45$ | ° | Vorgabe |
 | Kleinste Neigung der Druckdiagonalen | $\alpha_{min}$ | $30$ | ° | Vorgabe |
 | Abminderung der Betondruckfestigkeit in der Druckdiagonalen | $k_c$ | $0.55$ |  | Vorgabe |
-| Momentenwiderstand bei N\_Ed = 0, Zug links | $M_{z,Rd}^{+}(N_{Ed} = 0)$ | $60.8$ | kNm | berechnet |
-| Momentenwiderstand bei N\_Ed = 0, Zug oben | $M_{y,Rd}^{-}(N_{Ed} = 0)$ | $-56.1$ | kNm | berechnet |
-| Momentenwiderstand bei N\_Ed = 0, Zug rechts | $M_{z,Rd}^{-}(N_{Ed} = 0)$ | $-60.8$ | kNm | berechnet |
-| Momentenwiderstand bei N\_Ed = 0, Zug unten | $M_{y,Rd}^{+}(N_{Ed} = 0)$ | $211.8$ | kNm | berechnet |
-| Druckwiderstand bei gleichmässiger Dehnung | $N_{Rd}^{-}$ | $-4044.1$ | kN | berechnet |
-| Zugwiderstand bei gleichmässiger Dehnung | $N_{Rd}^{+}$ | $508.1$ | kN | berechnet |
+| Momentenwiderstand bei N\_Ed = 0, Zug links | $M_{z,Rd}^{+}(N_{Ed} = 0)$ | $70.4$ | kNm | berechnet |
+| Momentenwiderstand bei N\_Ed = 0, Zug oben | $M_{y,Rd}^{-}(N_{Ed} = 0)$ | $-56.2$ | kNm | berechnet |
+| Momentenwiderstand bei N\_Ed = 0, Zug rechts | $M_{z,Rd}^{-}(N_{Ed} = 0)$ | $-70.4$ | kNm | berechnet |
+| Momentenwiderstand bei N\_Ed = 0, Zug unten | $M_{y,Rd}^{+}(N_{Ed} = 0)$ | $277.7$ | kNm | berechnet |
+| Druckwiderstand bei gleichmässiger Dehnung | $N_{Rd}^{-}$ | $-4163.5$ | kN | berechnet |
+| Zugwiderstand bei gleichmässiger Dehnung | $N_{Rd}^{+}$ | $644.7$ | kN | berechnet |
 | Torsionswiderstand der Schubwände, allein | $T_{Rd}$ | $78.9$ | kNm | berechnet |
 | Querkraftwiderstand in y der Schubwände, allein | $V_{y,Rd}$ | $157.7$ | kN | berechnet |
 | Querkraftwiderstand in z der Schubwände, allein | $V_{z,Rd}$ | $394.3$ | kN | berechnet |
-| Bewehrungsmass je Kubikmeter Beton | $\mu_s$ | $51$ | kg/m³ | berechnet |
-| Bezogene Druckzonenhöhe bei N\_Ed = 0, Zug links | $\left(x/d\right)_{z}^{+}$ | $0.25$ |  | berechnet |
-| Bezogene Druckzonenhöhe bei N\_Ed = 0, Zug oben | $\left(x/d\right)_{y}^{-}$ | $0.077$ |  | berechnet |
-| Bezogene Druckzonenhöhe bei N\_Ed = 0, Zug rechts | $\left(x/d\right)_{z}^{-}$ | $0.25$ |  | berechnet |
-| Bezogene Druckzonenhöhe bei N\_Ed = 0, Zug unten | $\left(x/d\right)_{y}^{+}$ | $0.128$ |  | berechnet |
-| Erfüllungsgrad Duktilität – Zug links | $\alpha_{eff,x/d,\text{Zug links}}$ | $1.40$ |  | berechnet |
-| Erfüllungsgrad Duktilität – Zug oben | $\alpha_{eff,x/d,\text{Zug oben}}$ | $4.56$ |  | berechnet |
-| Erfüllungsgrad Duktilität – Zug rechts | $\alpha_{eff,x/d,\text{Zug rechts}}$ | $1.40$ |  | berechnet |
-| Erfüllungsgrad Duktilität – Zug unten | $\alpha_{eff,x/d,\text{Zug unten}}$ | $2.73$ |  | berechnet |
-| Erfüllungsgrad Biegung und Normalkraft – Feld | $\alpha_{eff,\text{Feld}}$ | $1.41$ |  | berechnet |
-| Grösste aufnehmbare Druckkraft | $N_{Rd}^{-}$ | $-4044.1$ | kN | berechnet |
-| Grösste aufnehmbare Zugkraft | $N_{Rd}^{+}$ | $508.1$ | kN | berechnet |
-| Erfüllungsgrad Rissnormalkraft – ganzer Querschnitt | $\alpha_{eff,NR}$ | $1.29$ |  | berechnet |
-| Erfüllungsgrad Stahlspannung aus Rissbreite – Feld (60 %) | $\alpha_{eff,\sigma,w,\text{Feld (60 \%)}}$ | $2.67$ |  | berechnet |
-| Erfüllungsgrad sprödes Versagen – Zug links | $\alpha_{eff,Riss,\text{Zug links}}$ | $2.45$ |  | berechnet |
+| Bewehrungsmass je Kubikmeter Beton | $\mu_s$ | $65$ | kg/m³ | berechnet |
+| Bezogene Druckzonenhöhe bei N\_Ed = 0, Zug links | $\left(x/d\right)_{z}^{+}$ | $0.317$ |  | berechnet |
+| Bezogene Druckzonenhöhe bei N\_Ed = 0, Zug oben | $\left(x/d\right)_{y}^{-}$ | $0.079$ |  | berechnet |
+| Bezogene Druckzonenhöhe bei N\_Ed = 0, Zug rechts | $\left(x/d\right)_{z}^{-}$ | $0.317$ |  | berechnet |
+| Bezogene Druckzonenhöhe bei N\_Ed = 0, Zug unten | $\left(x/d\right)_{y}^{+}$ | $0.167$ |  | berechnet |
+| Erfüllungsgrad Duktilität – Zug links | $\alpha_{eff,x/d,\text{Zug links}}$ | $1.10$ |  | berechnet |
+| Erfüllungsgrad Duktilität – Zug oben | $\alpha_{eff,x/d,\text{Zug oben}}$ | $4.41$ |  | berechnet |
+| Erfüllungsgrad Duktilität – Zug rechts | $\alpha_{eff,x/d,\text{Zug rechts}}$ | $1.10$ |  | berechnet |
+| Erfüllungsgrad Duktilität – Zug unten | $\alpha_{eff,x/d,\text{Zug unten}}$ | $2.10$ |  | berechnet |
+| Erfüllungsgrad Biegung und Normalkraft – Feld | $\alpha_{eff,\text{Feld}}$ | $1.34$ |  | berechnet |
+| Grösste aufnehmbare Druckkraft | $N_{Rd}^{-}$ | $-4163.5$ | kN | berechnet |
+| Grösste aufnehmbare Zugkraft | $N_{Rd}^{+}$ | $644.7$ | kN | berechnet |
+| Erfüllungsgrad Rissnormalkraft – ganzer Querschnitt | $\alpha_{eff,NR}$ | $1.63$ |  | berechnet |
+| Erfüllungsgrad Stahlspannung aus Rissbreite – Feld (60 %) | $\alpha_{eff,\sigma,w,\text{Feld (60 \%)}}$ | $3.52$ |  | berechnet |
+| Erfüllungsgrad sprödes Versagen – Zug links | $\alpha_{eff,Riss,\text{Zug links}}$ | $2.83$ |  | berechnet |
 | Erfüllungsgrad sprödes Versagen – Zug oben | $\alpha_{eff,Riss,\text{Zug oben}}$ | $1.18$ |  | berechnet |
-| Erfüllungsgrad sprödes Versagen – Zug rechts | $\alpha_{eff,Riss,\text{Zug rechts}}$ | $2.45$ |  | berechnet |
-| Erfüllungsgrad sprödes Versagen – Zug unten | $\alpha_{eff,Riss,\text{Zug unten}}$ | $4.46$ |  | berechnet |
-| Erfüllungsgrad sprödes Versagen unter Zug – ganzer Querschnitt | $\alpha_{eff,SZ}$ | $1.12$ |  | berechnet |
+| Erfüllungsgrad sprödes Versagen – Zug rechts | $\alpha_{eff,Riss,\text{Zug rechts}}$ | $2.83$ |  | berechnet |
+| Erfüllungsgrad sprödes Versagen – Zug unten | $\alpha_{eff,Riss,\text{Zug unten}}$ | $5.85$ |  | berechnet |
+| Erfüllungsgrad sprödes Versagen unter Zug – ganzer Querschnitt | $\alpha_{eff,SZ}$ | $1.42$ |  | berechnet |
+| Moment der Längszugkraft um y – Feld | $\Delta M_y$ | $0$ | kNm | berechnet |
+| Moment der Längszugkraft um z – Feld | $\Delta M_z$ | $-13$ | kNm | berechnet |
+| Längszugkraft aus Querkraft und Torsion – Feld | $\Delta N$ | $311.8$ | kN | berechnet |
 | Erfüllungsgrad Querkraft und Torsion – Feld | $\alpha_{eff,V,\text{Feld}}$ | $1.75$ |  | berechnet |
-| Erfüllungsgrad Zwängung auf Biegung – Zug links | $\alpha_{eff,ZB,\text{Zug links}}$ | $2.00$ |  | berechnet |
+| Erfüllungsgrad Zwängung auf Biegung – Zug links | $\alpha_{eff,ZB,\text{Zug links}}$ | $2.21$ |  | berechnet |
 | Erfüllungsgrad Zwängung auf Biegung – Zug oben | $\alpha_{eff,ZB,\text{Zug oben}}$ | $1.26$ |  | berechnet |
-| Erfüllungsgrad Zwängung auf Biegung – Zug rechts | $\alpha_{eff,ZB,\text{Zug rechts}}$ | $2.00$ |  | berechnet |
-| Erfüllungsgrad Zwängung auf Biegung – Zug unten | $\alpha_{eff,ZB,\text{Zug unten}}$ | $5.07$ |  | berechnet |
+| Erfüllungsgrad Zwängung auf Biegung – Zug rechts | $\alpha_{eff,ZB,\text{Zug rechts}}$ | $2.21$ |  | berechnet |
+| Erfüllungsgrad Zwängung auf Biegung – Zug unten | $\alpha_{eff,ZB,\text{Zug unten}}$ | $6.70$ |  | berechnet |
 | Schwerpunkt, y | $y_S$ | $150$ | mm | berechnet |
 | Schwerpunkt, z | $z_S$ | $300$ | mm | berechnet |
 | Fläche des Bruttoquerschnitts | $A$ | $5000000$ | mm² | berechnet |

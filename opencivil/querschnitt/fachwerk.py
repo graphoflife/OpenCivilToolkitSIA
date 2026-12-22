@@ -58,6 +58,10 @@ REFERENZ_ALPHA_MIN = "SIA 262:2025, 4.3.3.3.3"
 REFERENZ_ALPHA_MAX = "SIA 262:2025, 4.3.3.3.2, (42)"
 REFERENZ_K_C = "SIA 262:2025, 4.2.1.7"
 
+#: Die schiefen Druckdiagonalen ziehen an der Laengsbewehrung: F_tVd = V · cot
+#: alpha, je zur Haelfte in beiden Gurten.
+REFERENZ_LAENGSZUG = "SIA 262:2025, 4.3.3.4.11, (51)"
+
 
 @dataclass(frozen=True)
 class Buegelpunkt:

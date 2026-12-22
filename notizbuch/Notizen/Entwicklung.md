@@ -7,6 +7,27 @@ Wer das Werkzeug bloss benutzen will, liest [README.md](../../README.md).
 
 ---
 
+## 2026-12-22 · Die Längszugkraft aus der Querkraft zählt
+
+Die letzte der fünf Korrekturen. Schiefe Druckdiagonalen ziehen an der
+Längsbewehrung, F_tVd = V · cot α, je zur Hälfte in beiden Gurten (SIA
+262:2025, 4.3.3.4.11, (51)). Die Querschnittsanalyse rechnete das nur auf
+Wunsch; eine neue rechnet es jetzt von selbst, abschalten lässt es sich
+weiter. Wer schon eine gespeichert hat, behält seine Wahl.
+
+Am Unterzug des Startbeispiels, 300 × 600 mit 3 ⌀20 unten, M = 150 kNm,
+V = 150 kN und T = 15 kNm: ohne die Längszugkraft 1.41, mit ihr 0.88 – nicht
+erfüllt. Er hat darum jetzt 4 ⌀20, damit sind es 1.34.
+
+Die Platte mit Bügeln rechnet ihre Biegung weiter ohne. Bisher sagte sie
+davon nichts; jetzt steht die Kraft in der Herleitung und unter den
+Nachweisen, dass sie nicht nachgewiesen ist.
+
+Der Nachweis der Schubwände steht nur noch da, wo ein Lastfall Querkraft oder
+Torsion hat – vorher auch leer, sobald die Längszugkraft zählte.
+
+---
+
 ## 2026-12-22 · Was falsch ist, steht rot
 
 Die vierte der fünf Korrekturen. Die Regel «rot ist, was falsch ist» galt in

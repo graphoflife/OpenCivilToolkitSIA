@@ -1,5 +1,5 @@
 ---
-erzeugt: 2c96442a15f4
+erzeugt: 16a872382fb4
 art: formel
 tags: [formel]
 normstelle: "SIA 262:2025, 4.3.3.4.11, (51)"
@@ -34,21 +34,27 @@ $$
 
 ## Im Code
 
+- [[opencivil.nachweis.querkraft_buegel#QuerkraftMitBuegeln|QuerkraftMitBuegeln._protokoll_fall_buegel]]
 - [[opencivil.pfahl.innen_quer#InnererQuerwiderstand._biegung|InnererQuerwiderstand._biegung]]
 
 ## Themen
 
 - [[Innerer Pfahlwiderstand quer]]
+- [[Querkraft]]
 
 <!-- Ab hier von Hand: bleibt beim Neuerzeugen erhalten -->
 
 ## Theorie
 
 Im Fachwerk drücken die Diagonalen schräg: ein Teil ihrer Kraft wirkt längs
-des Pfahls, und den nehmen die Längsstäbe als Zug auf, je zur Hälfte im Zug-
-und im Druckgurt (SIA 262:2025, 4.3.3.4.11, (51)). Mit der Wendel senkrecht
-zur Achse fällt cot β weg. Je flacher die Diagonalen, desto grösser der Zug:
+des Bauteils, und den nehmen die Längsstäbe als Zug auf, je zur Hälfte im Zug-
+und im Druckgurt (SIA 262:2025, 4.3.3.4.11, (51)). Mit Bügeln oder einer
+Wendel senkrecht zur Achse fällt cot β weg. Je flacher die Diagonalen, desto grösser der Zug:
 bei 30° das 1.73-fache der Querkraft, bei 45° gleich viel.
 
-H = 100 kN am Kopf, α = 30°: F_tVd = 173 kN. Der Mikropfahl hat kein
+Der Pfahl rechnet sie in seinen Biegewiderstand ein, die Querschnittsanalyse
+als Zug ΔN ihrer Schubwände. Die Platte mit Bügeln nennt sie nur: ihre
+Biegung und Normalkraft rechnen ohne sie.
+
+Am Pfahl, H = 100 kN am Kopf, α = 30°: F_tVd = 173 kN. Der Mikropfahl hat kein
 Fachwerk und darum keine solche Kraft.

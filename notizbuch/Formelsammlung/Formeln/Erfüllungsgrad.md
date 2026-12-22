@@ -1,5 +1,5 @@
 ---
-erzeugt: c370a73c9055
+erzeugt: bde051722df6
 art: formel
 tags: [formel]
 ---
@@ -84,8 +84,8 @@ $$
 - [[Biegung und Normalkraft]]
 - [[Verformung]]
 - [[Konstruktive Regeln]]
-- [[Schiefe Biegung]]
 - [[Querkraft und Torsion]]
+- [[Schiefe Biegung]]
 - [[Grundbruch]]
 - [[Gleiten]]
 - [[Setzung]]

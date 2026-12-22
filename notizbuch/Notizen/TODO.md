@@ -4338,13 +4338,13 @@ Je eine Annahme eingebaut, im Code mit «nach Vorgabe, nicht nachgeschlagen».
       Zelle ist das die Norm: (55) gibt die Torsion als Kraft je Wand,
       V_d,i = T_d·z_i/(2·A_k), und 4.3.5.5 zählt sie mit der Querkraft
       zusammen (nachgeschlagen, S. 59).
-- [ ] **Längszugkraft aus Querkraft und Torsion.** Die Formel ist bestätigt
-      (SIA 262:2025, 4.3.3.4.11, (51); 4.3.5.4): je Wand
-      `ΔN = |q|·l·cot α`, halb in jedem Gurt. Die Norm verlangt sie immer;
-      das Werkzeug rechnet sie in der Querschnittsanalyse nur auf Wunsch
-      (Vorgabe aus) und bei der Platte mit Bügeln gar nicht. Vorschlag: in
-      der Analyse Vorgabe ein, bei der Platte im Bericht als nicht
-      nachgewiesen ausweisen. Entscheid des Benutzers.
+- [x] **Längszugkraft aus Querkraft und Torsion.** Seit 2026-12-22 zählt sie
+      in einer neuen Querschnittsanalyse nach Vorgabe, und die Platte mit
+      Bügeln sagt, dass sie nicht nachgewiesen ist.
+- [ ] **Platte mit Bügeln: die Längszugkraft nachweisen.** Bisher sagt sie
+      nur, dass F_tVd = V_Ed · cot α fehlt (SIA 262:2025, 4.3.3.4.11, (51)).
+      Vorschlag: die Hälfte davon bei Biegung und Normalkraft auf die Zugseite
+      legen, wie die Querschnittsanalyse.
 - [x] **k_t bei beliebiger Form.** Seit 2026-12-22 zählt bei Stegen und
       Platten die dünnste Wand im gezogenen Teil
       (`querschnitt/wanddicke.py`), wie SIA 262:2025, 4.4.1.3 die kleinste
