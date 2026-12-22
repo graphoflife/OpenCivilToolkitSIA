@@ -7,6 +7,22 @@ Wer das Werkzeug bloss benutzen will, liest [README.md](../../README.md).
 
 ---
 
+## 2026-12-22 · Fassung 1.4.2
+
+Vom Benutzer freigegeben am 2026-12-22: der Stand je Eintrag und die
+Übersicht des Projekts, die Apps in vier Bereichen, und eine unmögliche
+Zahl hält nur noch ihren Eintrag an. «Was ist neu» in vier Sprachen,
+`fassungen/1.4.2.md`, je neun Sätze; der Benutzer hat den deutschen
+Abschnitt vor der Freigabe gelesen. Die Datenfassung bleibt 8.
+
+- **Der erste Lauf** war auf allen vier Rechnern grün, eine halbe Stunde
+  vom Push der Marke bis zur Freigabe: der Mac mit Intel brauchte allein
+  28 Minuten, Linux und Windows gut sechs.
+- **Die Seite im Netz** steht auf 1.4.2, der Zweig `freigabe` auf
+  `v1.4.2`.
+
+---
+
 ## 2026-12-22 · Ein Test, der manchmal rot war
 
 `test_eine_neue_fassung_loest_es_ab` verlangte, dass «Kein Fenster mehr
