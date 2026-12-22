@@ -79,7 +79,13 @@ class TestProjektstand(unittest.TestCase):
         system = next(e for e in self.ganz.eintraege if e.name == "Beweglich")
         self.assertEqual((system.stand, str(system.satz)), (Stand.VERFEHLT, "rechnet nicht"))
         self.assertIn("beweglich", system.grund)
-        self.assertIn("1 Eintrag ist falsch", str(self.ganz.satz))
+
+    def test_ausserhalb_der_norm_ist_falsch(self):
+        """Über 2000 m gelten die Schneelasten nicht: ändern müsste man die Höhe, nicht ergänzen."""
+        huette = next(e for e in self.ganz.eintraege if e.name == "Hütte über 2000 m")
+        self.assertEqual((huette.stand, str(huette.satz)), (Stand.VERFEHLT, "rechnet nicht"))
+        self.assertIn("2000 m", huette.grund)
+        self.assertIn("2 Einträge sind falsch", str(self.ganz.satz))
 
     def test_falsches_ist_rot(self):
         """Ein Stahl, wo ein Beton hingehoert: rot wie ein Nachweis, der nicht aufgeht."""

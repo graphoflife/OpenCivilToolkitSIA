@@ -67,4 +67,5 @@ SAETZE: Dict[str, str] = {
     "Streifen­funda­mente": "[Fundament:Pl] filantes",
     "kein Einzelfundament": "[Fundament:aucun] isolée",
     "kein Streifenfundament": "[Fundament:aucun] filante",
+    "Lasten aus Schnee und Wind": "[Last:Pl] dues [Schnee:au] et [Wind:au]",
 }

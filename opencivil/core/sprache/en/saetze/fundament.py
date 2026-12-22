@@ -97,7 +97,7 @@ SAETZE: Dict[str, str] = {
         "Die Oberseite ist ein Walmdach: an jedem Punkt fällt sie in der Richtung, in der sie "
         "steiler ist."):
         (
-            "The top surface is a hipped roof: at every point it descends in the direction in "
+            "The top surface is a hipped [Dach:sg]: at every point it descends in the direction in "
             "which it is steeper."),
     "Die Platte liegt auf der Seite +x, die Seite −x ist frei und senkrecht.":
         "The [Platte:sg] lies on side +x; side −x is free and vertical.",

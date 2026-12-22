@@ -6,6 +6,30 @@ Was der Benutzer zu den grossen Plänen festgelegt hat, aus der alten Liste
 
 ---
 
+## Schnee und Wind (2026-12-22)
+
+Vom Benutzer am 2026-12-22 als Plan freigegeben, in drei Teilen mit je
+eigenem Commit: Schnee, Wind, Verbindung mit Balkensystem und Decke.
+
+- **Die Karten** der Anhänge D und E kommen nicht ins Werkzeug; der
+  Benutzer liest den Zuschlag und den Staudruck dort ab.
+- **Kein Nachweis:** die App liefert charakteristische Lasten und die ψ.
+- **Wind, Gebäudeform:** die nächste Tabelle des Anhangs C nach h : b : d
+  ist ein Vorschlag, beide Verhältnisse stehen da, eine andere ist
+  wählbar; zwischen Tabellen wird nicht umgerechnet.
+- **Zuerst nur geschlossene Gebäude,** Tabellen 31 bis 41 – ohne Sheddach,
+  offene Hallen, Vordächer, Hochhäuser, Brücken und Fachwerke.
+- **c_red** ist aus Figur 9 abgelesen, und die Herleitung sagt es;
+  **c_d = 1.0,** wo 6.3.5 es erlaubt, sonst eine Eingabe.
+- **Verbindung:** die Last wählt Eintrag, Fläche und im Balkensystem die
+  Einflussbreite; der Kern rechnet die Zahl, und sie zieht nach. Schnee
+  lotrecht je Meter Grundriss, Wind senkrecht zum Stab. Nur gleichmässige
+  Lasten; das Dreieck am Höhensprung gibt man von Hand als Trapez ein.
+  Lastfälle und Kombinationen bleiben von Hand.
+- **Nutzlasten nach Kategorie** gehören nicht dazu ([[TODO]]).
+
+---
+
 ## Balkensystem analytisch (2026-12-17)
 
 Vom Benutzer am 2026-12-17 gewünscht und als Plan freigegeben: das

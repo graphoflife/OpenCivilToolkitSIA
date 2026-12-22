@@ -1,5 +1,5 @@
 ---
-erzeugt: 0627e6b71090
+erzeugt: 0bd11152619c
 art: modul
 tags: [modul]
 ---
@@ -651,6 +651,8 @@ so von selbst übersetzt an. Der deutsche bleibt erreichbar
 - [[opencivil.durchstanzen.stufen]]
 - [[opencivil.durchstanzen.stufenleisten]]
 - [[opencivil.durchstanzen.weg]]
+- [[opencivil.einwirkungen.herleitung]]
+- [[opencivil.einwirkungen.werk]]
 - [[opencivil.erdbeben.ersatzkraft]]
 - [[opencivil.erdbeben.kern]]
 - [[opencivil.erdbeben.standort]]

@@ -35,6 +35,7 @@ from opencivil.projekt.balkensystem3d import Balkensystem3dEintrag
 from opencivil.projekt.balkensystem_analytisch import BalkensystemAnalytischEintrag
 from opencivil.projekt.erdbeben import ErdbebenEintrag
 from opencivil.projekt.erddruck import ErddruckEintrag
+from opencivil.projekt.schnee_wind import SchneeWindEintrag
 from opencivil.projekt.grundbruch import GrundbruchEintrag
 from opencivil.projekt.pfahl import PfahlEintrag
 from opencivil.projekt.lesen import felder_pruefen, inhalt_pruefen
@@ -93,6 +94,9 @@ class Projekt(Baukasten, Beschreibung):
     querschnitte: List[QuerschnittEintrag] = field(default_factory=list)
     querschnittsanalysen: List[QuerschnittsanalyseEintrag] = field(default_factory=list)
     """Gezeichnete Querschnitte: Polygone, Bewehrung, Schubwände."""
+
+    schnee_wind: List[SchneeWindEintrag] = field(default_factory=list)
+    """Gebäude an ihrem Ort, für ihre Lasten aus Schnee nach SIA 261."""
 
     balkensysteme: List[BalkensystemEintrag] = field(default_factory=list)
     """Ebene Rahmen: Knoten, Stäbe, Lager, Lasten, Lastfälle."""

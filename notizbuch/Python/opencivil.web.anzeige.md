@@ -1,5 +1,5 @@
 ---
-erzeugt: 61e6fa40c5ec
+erzeugt: db018d38c025
 art: modul
 tags: [modul]
 ---
@@ -178,5 +178,6 @@ Text, ein Strich, wo keiner gilt; `titel` in Worten, wer wie ausging,
 - [[opencivil.web.mauerwerkdaten]]
 - [[opencivil.web.pfahldaten]]
 - [[opencivil.web.qakatalog]]
+- [[opencivil.web.schneewinddaten]]
 - [[opencivil.web.setzungsdaten]]
 - [[opencivil.web.werkstoffkurven]]

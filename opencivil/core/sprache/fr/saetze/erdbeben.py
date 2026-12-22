@@ -14,7 +14,7 @@ SAETZE: Dict[str, str] = {
     "Aufriss regelmässig": "Régulier en élévation",
     "Auslenkung des Dachs, die Gewichte waagrecht in {r} auf den Kern":
         (
-            "[Verschiebung:Sg] de la toiture, les poids agissant horizontalement en {r} sur "
+            "[Verschiebung:Sg] [Dach:du], les poids agissant horizontalement en {r} sur "
             "[Kern:le]"),
     "Beiwert der Nutzlast, quasi-ständig": "Coefficient de [Nutzlast:le], quasi permanent",
     "Erfüllungsgrad Ersatzkraftverfahren in {r}":
@@ -68,7 +68,7 @@ SAETZE: Dict[str, str] = {
         "T₁ = 2·√u: u ist die Auslenkung des Dachs, wenn die Gewichte der Geschosse waagrecht auf "
         "den Kern wirken (40)"):
         (
-            "T₁ = 2·√u : u est [Verschiebung:le] de la toiture lorsque les poids [Geschoss:des] "
+            "T₁ = 2·√u : u est [Verschiebung:le] [Dach:du] lorsque les poids [Geschoss:des] "
             "agissent horizontalement sur [Kern:le] (40)"),
     "T₁ je Richtung selbst angeben, etwa nach Rayleigh (16.5.2.3)":
         "Saisir soi-même T₁ par direction, p. ex. selon Rayleigh (16.5.2.3)",
@@ -77,7 +77,7 @@ SAETZE: Dict[str, str] = {
     "Wohn- und Büroflächen 0.3; Versammlung und Verkauf 0.6; Lager 0.8; Dächer 0":
         (
             "Surfaces d’habitation et de bureaux 0.3 ; réunion et vente 0.6 ; entrepôts 0.8 ; "
-            "toitures 0"),
+            "[Dach:pl] 0"),
     "Wohn-, Büro- und Gewerbebauten, Industrie, Parkhäuser – alle übrigen Bauwerke":
         (
             "[Gebäude:Pl] d’habitation, de bureaux et commerciaux, industrie, parkings – tous les "
@@ -170,9 +170,9 @@ SAETZE: Dict[str, str] = {
         "Auslenkung des Dachs aus einem Geschoss – nach dem Arbeitssatz, M aus den Gewichten, a "
         "aus einer Kraft 1 am Dach"):
         (
-            "[Verschiebung:Sg] de la toiture dû à [Geschoss:un] – selon le principe des travaux "
-            "virtuels, M des poids, a d’une force unitaire à la toiture"),
-    "Auslenkung des Dachs in {r}": "[Verschiebung:Sg] de la toiture en {r}",
+            "[Verschiebung:Sg] [Dach:du] dû à [Geschoss:un] – selon le principe des travaux "
+            "virtuels, M des poids, a d’une force unitaire [Dach:au]"),
+    "Auslenkung des Dachs in {r}": "[Verschiebung:Sg] [Dach:du] en {r}",
     "Auslenkung je Geschoss in {r}, von unten – u: an der Decke darunter, o: an seiner":
         (
             "[Verschiebung:Sg] par [Geschoss:sg] en {r}, depuis le bas – u : au [Decke:sg] en "

@@ -244,6 +244,14 @@ b = p.boeschung("Hang ohne Ende")
 b.unendlich_lang(alpha=20, t=3, boden="bo1", grundwasser="hangparallel", t_w=0)  # γ' / γ_g · tan φ / tan α
 ```
 
+Der Schnee auf einem Gebäude -- Längen und Höhen in m, Neigungen in Grad:
+
+```python
+p.lastgebaeude("Halle", H_M=600, zuschlag="0", windlage="normal",  # "ausgesetzt", "geschuetzt"
+               b=30, d=15, dachform="sattel", alpha_1=20, alpha_2=45,  # "flach", "pult" mit alpha
+               schneefang="ohne", hoehensprung="mit", delta_h=3)
+```
+
 Ein Gebäude im Erdbeben -- Höhen in m, Lasten in kN, die Geschosse von der
 Einspannung an nach oben. Jedes Geschoss nimmt seinen Kern aus einer
 Querschnittsanalyse: den ganzen Kern mit allen Wänden, in mm gezeichnet, wie
@@ -384,6 +392,7 @@ Fertig und getestet (am 2026-11-21: 2145 Tests):
 | `erdbeben/kern`, `kragarm` | der Kern eines Geschosses aus seiner Querschnittsanalyse: seine zusammenhängenden Teile, je um ihren eigenen Schwerpunkt (`kern`); der Kern als Kragarm, Querkraft und Moment unter jedem Geschoss und die Auslenkung des Dachs mit dem EI jedes Geschosses (`kragarm`) |
 | `pfahl/` | ein Einzelpfahl nach SIA 267:2013, Kapitel 9: Bohr- oder Mikropfahl in seinen Schichten, der äussere Widerstand aus Mantel und Fuss oder aus Versuchen, der innere aus dem Querschnitt, je auf Druck und Zug; die Steifigkeit als gebetteter Stab (`steifigkeit`, `bettung`): Federn am Kopf und Verläufe über die Tiefe; der äussere Widerstand quer (`quer`, `erdwiderstand`): Erdwiderstand, Bruchmechanismen und die Bettungskraft |
 | `erddruck/` | eine Wand und ihr Erddruck: die Schichten aus dem Profil ihrer Böden, je Ursache der Verlauf über die Tiefe und die Resultierende, die Bemessungswerte und der Gleitkeil (`wand`), im Rechenwerk mit den Bemessungswerten als Kennzahlen (`werk`), die Hilfe je Kapitel (`hilfe`) und wie sie ihre Rechnung aufschreibt (`herleitung`) |
+| `einwirkungen/` | die Schneelast eines Gebäudes nach SIA 261:2020, Kap. 5: auf dem Gelände, je Dachseite in den Lastmodellen 1 und 2, das Dreieck am Höhensprung, der Überhang am Dachrand und die ψ nach SIA 260 (`schnee`), im Rechenwerk mit den Lasten als Kennzahlen (`werk`), die Hilfe je Kapitel (`hilfe`) und die Herleitung (`herleitung`) |
 | `nachweis/linie` | Geometrie einer M-N-Linie, `Achse` als Wert |
 | `nachweis/handrechnung` | die von Hand nachrechenbaren Eckpunkte |
 | `nachweis/resistenzlinie` | Handlinie und Ebenenlinie hinter einer Schnittstelle: Urteil, Widerstand bei N_Ed, Eckwerte, Probe |
@@ -422,6 +431,7 @@ Fertig und getestet (am 2026-11-21: 2145 Tests):
 | `web/erdbebendaten.py` | was die Ansicht eines Gebäudes im Erdbeben braucht: Gewicht und Masse jedes Geschosses, je Richtung die Kräfte, Querkräfte und Momente und was jeder Teil des Kerns am Fuss trägt; je Geschoss, warum sein Kern nicht rechnet, und je Kern sein Umriss im Grundriss |
 | `web/pfahldaten.py` | was die Bilder eines Pfahls vom Kern brauchen: die Mantelreibung je Stück, den Spitzendruck, die Legende, je Kombination die Verläufe über die Tiefe, neben dem Bettungsdruck der Erdwiderstand |
 | `web/erddruckdaten.py` | was das Bild einer Wand vom Kern braucht: je Strecke der Erddruck, der Anteil der veränderlichen Auflast und der Wasserdruck, die Resultierenden mit ihrem Angriffspunkt, der Gleitkeil aus seinen Ecken oder der Satz, warum es keinen gibt, die Legende |
+| `web/schneewinddaten.py` | was das Bild eines Gebäudes im Schnee vom Kern braucht: je Lastbild die Last jeder Dachseite, das Dreieck am Höhensprung, die Legende oder der Satz, warum nicht gerechnet wird |
 | `web/speicher.py` | Ergebnisse je Bauteil, damit nur Geändertes neu rechnet |
 | `web/dienst.py` | der Rechendienst, unabhängig vom Transportweg |
 | `web/server.py` | HTTP-Hülle darum (nur Standardbibliothek) |
@@ -449,6 +459,7 @@ Fertig und getestet (am 2026-11-21: 2145 Tests):
 | `web/js/fundament.js`, `fu_zeichnung.js`, `sinnbilder_fundament.js` | die Eingabe eines Einzel- oder Streifenfundaments mit den Bildern seiner Formen und der Ausbildung der Stäbe am Rand, sein Schnitt und Grundriss mit der Pressung der gewählten Kombination, und seine Zeichen |
 | `web/js/pfahl.js`, `pf_zeichnung.js`, `pf_verlauf.js`, `sinnbilder_pfahl.js` | die Eingabe eines Pfahls, das Bild seiner Situation, seine Verläufe über die Tiefe und seine Zeichen |
 | `web/js/erddruck.js`, `ed_zeichnung.js`, `sinnbilder_erddruck.js` | die Eingabe einer Wand mit den Bildern ihrer Neigungen und der Arten des Erddrucks, das Bild ihres Erddrucks mit Druckfigur, Kräften und Gleitkeil, und ihre Zeichen |
+| `web/js/schnee_wind.js`, `sw_zeichnung.js`, `sinnbilder_schnee_wind.js` | die Eingabe von Ort, Gebäude und Dach mit den Bildern der Dachformen, der Schnitt mit den Lastbildern darüber, und ihre Zeichen |
 | `web/js/erdbeben.js`, `eb_zeichnung.js`, `eb_verlauf.js`, `sinnbilder_erdbeben.js` | die Eingabe eines Gebäudes im Erdbeben, seine Ansicht je Richtung mit den Massen und Kräften, daneben der Kern je Geschoss mit Querkraft und Moment über die Höhe, und seine Zeichen |
 | `web/js/python.js`, `konsole.js`, `variablen.js`, `zeichnen.js` | die App «Python»: Code und Konsole, der Faden der Sitzung, die Variablen rechts, die Diagramme |
 
@@ -463,8 +474,8 @@ eine Tafel allein und ein Umschalter am unteren Rand wechselt zwischen ihnen --
 dieselbe Aufteilung, nur nacheinander.
 
 Links steht zuoberst der Name des Projekts, darunter je App ein Knopf mit
-Zeichen und Anzahl -- Materialien, Stahlbeton-Platten, Querschnittsanalyse, 2D
-und 3D Balkensysteme, Balkensysteme analytisch, Decken, Durchstanzen,
+Zeichen und Anzahl -- Materialien, Stahlbeton-Platten, Querschnittsanalyse,
+Schnee und Wind, 2D und 3D Balkensysteme, Balkensysteme analytisch, Decken, Durchstanzen,
 Fachwerkmodelle, Mauerwerk,
 Grundbruch, Setzung, Einzel- und Streifenfundamente, Pfähle, Böschungsstabilität, Erddruck,
 Erdbeben, Python -- und
@@ -1064,6 +1075,20 @@ Nachweis führt die App nicht – der Erddruck wirkt auf ein anderes Bauteil.
 Das Bild zeigt die Schichten in der Farbe ihres Bodens, die Druckfigur je
 Strecke, die Resultierenden an ihrem Angriffspunkt und den Gleitkeil, den
 man aus- und einblenden kann; beim Ruhedruck sagt es, dass es keinen gibt.
+
+**Schnee und Wind:** die Lasten auf ein Gebäude, bis jetzt der Schnee nach
+SIA 261:2020, Kap. 5. Die Kacheln: der Ort mit Meereshöhe, dem Zuschlag aus
+der Karte des Anhangs D -- man liest ihn dort ab, die Karte steht nicht in
+der App -- und der Lage zum Wind; das Gebäude mit b längs des Firsts und d
+quer dazu; das Dach als Flach-, Sattel- oder Pultdach mit seinen Neigungen,
+C_T und der Frage, ob etwas den Schnee hält; der Höhensprung zu einem
+höheren Bau links. Rechts stehen s_k auf dem Gelände, q_k je Dachseite in
+kN/m² Grundriss, neben dem höheren Bau die Last an seiner Wand und wie weit
+das Dreieck reicht, über 800 m der Überhang am Dachrand und die ψ für die
+Kombinationen. Das Bild zeigt den Schnitt und darüber jedes Lastbild:
+gleichmässig, und beim Satteldach je eine Seite halb freigeblasen. Alle
+Werte sind charakteristisch; einen Nachweis führt die App nicht. Über
+2000 m gilt die Norm nicht, dort sagt sie es statt zu rechnen.
 
 **Erdbeben:** ein Gebäude nach dem Ersatzkraftverfahren, SIA 261:2020,
 16.5.2. Oben der Standort -- Erdbebenzone, Baugrundklasse und

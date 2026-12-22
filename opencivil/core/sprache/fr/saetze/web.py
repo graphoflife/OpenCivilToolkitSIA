@@ -494,4 +494,18 @@ SAETZE: Dict[str, str] = {
         "[Stab:Les] {stab} sont relevées [Rand:au] et prolongées en haut, {l_o} ; {l_bd}.",
     "Die Stäbe {stab} sind am Rand aufgebogen, {l_s}; {l_bd}.":
         "[Stab:Les] {stab} sont relevées [Rand:au], {l_s} ; {l_bd}.",
+    "Charakteristische Schneelasten in kN/m² Grundriss; auf dem Gelände liegen {s_k}.":
+        "[Schneelast:Pl] caractéristiques en kN/m² en plan ; sur le terrain : {s_k}.",
+    "Kragt das Dach aus, kommt an seinem Rand der Überhang dazu: {Q}.":
+        "Si [Dach:le] est en saillie, le débord s’ajoute à son [Rand:sg] : {Q}.",
+    (
+        "Lastmodell 2: Der Wind hat von einer Seite die Hälfte des Schnees weggetragen. Jedes der "
+        "drei Bilder kann massgebend sein."):
+        (
+            "Schéma [Last:de] 2 : [Wind:le] a emporté la moitié [Schnee:du] d’un côté. Chacune des"
+            " trois images peut être déterminante."),
+    "Neben dem höheren Bau liegen {q}, das Dreieck reicht {l_s} weit.":
+        "À côté [Gebäude:du] plus haut : {q}, et le triangle s’étend sur {l_s}.",
+    "Reduktionsbeiwerte {psi_0}, {psi_1} und {psi_2}.":
+        "Coefficients de réduction {psi_0}, {psi_1} et {psi_2}.",
 }

@@ -30,7 +30,7 @@ def mit_sandboxen():
 #: Die Apps ohne Nachweise, wie ``nachweise: false`` in arten.js: ihr
 #: Ergebnis steht in der Zeichnung.
 OHNE_NACHWEISE = ("balkensysteme", "balkensysteme3d", "balkensysteme_analytisch", "decken",
-                  "fachwerkmodelle", "erddruecke")
+                  "fachwerkmodelle", "erddruecke", "schnee_wind")
 
 #: Was mit Absicht nichts rechnet: es zeigt, was noch fehlt.
 NICHTS_ZU_RECHNEN = ("Kern ohne Querschnitt",)

@@ -1,5 +1,5 @@
 ---
-erzeugt: a62650d4bae7
+erzeugt: 2e62efb13a01
 art: modul
 tags: [modul]
 ---
@@ -791,6 +791,7 @@ Feldes; `mehr` fuer die Analyse.
 - [[opencivil.projekt.aufbau.pfahl]]
 - [[opencivil.projekt.aufbau.platte]]
 - [[opencivil.projekt.aufbau.querschnittsanalyse]]
+- [[opencivil.projekt.aufbau.schnee_wind]]
 - [[opencivil.projekt.aufbau.setzung]]
 - [[opencivil.projekt.projekt]]
 - [[opencivil.web.erdbebendaten]]

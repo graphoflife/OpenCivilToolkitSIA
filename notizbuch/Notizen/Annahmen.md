@@ -1636,6 +1636,24 @@ sie hier heraus. Was zu entscheiden ist, steht in [[TODO]].
 
 ---
 
+## Schnee
+
+- Die App «Schnee und Wind», SIA 261:2020, Kap. 5 – vorläufig entschieden:
+  - **Der höhere Bau steht immer links,** und das Dreieck liegt auf der
+    linken Dachseite, auch wo es über den First hinausreicht. Es kommt nur
+    zum gleichmässigen Lastmodell 1.
+  - **«Fast waagrecht»** heisst unter 10° auf allen Seiten; die Norm sagt
+    «ca. 10°» (5.3.5).
+  - **Die Raumlast für den Überhang** ist überall 3 kN/m³. Der Mittelwert
+    der Norm gilt bis 1000 m, darüber wird Schnee schwerer (5.4.1);
+    5.3.7 nennt für den Überhang nur die 3 kN/m³.
+  - **Der Überhang** steht als Kennzahl da, sobald der Ort über 800 m
+    liegt; ob das Dach auskragt, fragt die App nicht, die Legende sagt es.
+  - **Was ein neues Gebäude mitbringt,** aus keiner Quelle: 500 m,
+    20 × 10 m, Satteldach mit 20° auf beiden Seiten, der Schnee gleitet.
+
+---
+
 ## Pfahl
 
 - **Pfähle, nach Vorgabe eingebaut** (`opencivil/pfahl/`). Beim

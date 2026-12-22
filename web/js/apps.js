@@ -42,6 +42,7 @@ import { grundbruchApp } from './grundbruch.js';
 import { setzungApp } from './setzung.js';
 import { pfahlApp } from './pfahl.js';
 import { boeschungApp, boeschungKarten } from './boeschung.js';
+import { schneeWindApp, schneeWindKurztext } from './schnee_wind.js';
 import { erddruckApp, erddruckKurztext } from './erddruck.js';
 import { erdbebenApp } from './erdbeben.js';
 import { einzelfundamentApp, fundamentKurztext, streifenfundamentApp } from './fundament.js';
@@ -58,6 +59,7 @@ import { situationKarten } from './gb_zeichnung.js';
 import { setzungKarten } from './sz_zeichnung.js';
 import { pfahlKarten } from './pf_zeichnung.js';
 import { erdbebenKarten } from './eb_zeichnung.js';
+import { schneeWindKarten, schneeWindUebersicht } from './sw_zeichnung.js';
 import { erddruckKarten, erddruckUebersicht } from './ed_zeichnung.js';
 import {
   ansichtVergessen, anzeigename, eintragVon, gebundeneIn, gebundenVon, istSandbox, katalog,
@@ -454,6 +456,17 @@ const BOESCHUNG = bauteil('boeschung', {
 });
 
 /**
+ * Ein Gebäude mit den Vorgaben des Kerns. Es führt keinen Nachweis: die
+ * Zusammenfassung zeigt seine Lasten als Kennzahlen.
+ */
+const SCHNEE_WIND = bauteil('schnee_wind', {
+  kurztext: schneeWindKurztext,
+  ...schneeWindApp,
+  karten: schneeWindKarten,
+  uebersicht: schneeWindUebersicht,
+});
+
+/**
  * Eine Wand mit den Vorgaben des Kerns und einer Schicht im ersten Boden
  * des Projekts -- ohne Grundwasser, darum ohne Wasser. Sie führt keinen
  * Nachweis: die Zusammenfassung zeigt über den Bemessungswerten des Kerns
@@ -514,9 +527,9 @@ const SKRIPT = {
 
 /** Die Apps, in der Folge ihrer Knöpfe: das Material, die Bauteilarten wie ARTEN, Python. */
 export const APPS = [
-  MATERIAL, PLATTE, ANALYSE, SYSTEM, SYSTEM3D, SYSTEM_ANALYTISCH, DECKE, DURCHSTANZEN, FACHWERKMODELL,
-  MAUERWERK, GRUNDBRUCH, SETZUNG, EINZELFUNDAMENT, STREIFENFUNDAMENT, PFAHL, BOESCHUNG, ERDDRUCK,
-  ERDBEBEN, SKRIPT,
+  MATERIAL, PLATTE, ANALYSE, SCHNEE_WIND, SYSTEM, SYSTEM3D, SYSTEM_ANALYTISCH, DECKE,
+  DURCHSTANZEN, FACHWERKMODELL, MAUERWERK, GRUNDBRUCH, SETZUNG, EINZELFUNDAMENT,
+  STREIFENFUNDAMENT, PFAHL, BOESCHUNG, ERDDRUCK, ERDBEBEN, SKRIPT,
 ];
 
 /**

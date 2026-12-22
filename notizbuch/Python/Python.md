@@ -1,5 +1,5 @@
 ---
-erzeugt: 02376e68ea1e
+erzeugt: 4df5d2e90a61
 art: verzeichnis
 tags: [verzeichnis]
 ---
@@ -124,6 +124,11 @@ Je Modul der Bibliothek `opencivil` eine Seite, aus seinen Docstrings: was es ve
     - [[opencivil.durchstanzen.stufenleisten]] – Leisten an der Stufe eines Bereichs zur Stütze hin.
     - [[opencivil.durchstanzen.systeme]] – woraus die Durchstanzbewehrung besteht.
     - [[opencivil.durchstanzen.weg]] – ein Schnitt um die Stütze durch verschiedene Dicken.
+- [[opencivil.einwirkungen]] – Lasten, die der Ort und die Form eines Gebäudes geben, nach SIA 261:2020.
+    - [[opencivil.einwirkungen.herleitung]] – wie ein Gebäude seine Schneelast aufschreibt.
+    - [[opencivil.einwirkungen.hilfe]] – was hinter dem Fragezeichen der Kacheln steht.
+    - [[opencivil.einwirkungen.schnee]] – die Schneelast nach SIA 261:2020, Kap. 5.
+    - [[opencivil.einwirkungen.werk]] – ein Gebäude mit seinen Lasten im Rechenwerk.
 - [[opencivil.erdbeben]] – Erdbeben nach SIA 261:2020, Kapitel 16.
     - [[opencivil.erdbeben.ersatzkraft]] – das Ersatzkraftverfahren nach SIA 261:2020, 16.5.2.
     - [[opencivil.erdbeben.kern]] – der Kern eines Geschosses: seine Teile, je um ihren Schwerpunkt.
@@ -333,6 +338,7 @@ Je Modul der Bibliothek `opencivil` eine Seite, aus seinen Docstrings: was es ve
       - [[opencivil.projekt.aufbau.pfahl]] – ein Pfahl wird Rechnung.
       - [[opencivil.projekt.aufbau.platte]] – eine Platte wird Rechnung.
       - [[opencivil.projekt.aufbau.querschnittsanalyse]] – ein gezeichneter Querschnitt wird Rechnung.
+      - [[opencivil.projekt.aufbau.schnee_wind]] – ein Gebäude mit Schnee und Wind wird Rechnung.
       - [[opencivil.projekt.aufbau.setzung]] – eine Setzungsberechnung wird Rechnung.
       - [[opencivil.projekt.aufbau.zeichnung]] – was die Zeichnungen in der Ebene gleich lesen.
     - [[opencivil.projekt.aus_system]] – was eine Querschnittsanalyse aus einem Balkensystem nimmt.
@@ -379,6 +385,7 @@ Je Modul der Bibliothek `opencivil` eine Seite, aus seinen Docstrings: was es ve
     - [[opencivil.projekt.qa_elemente]] – die Elemente einer Querschnittsanalyse, wie der Kern sie sieht.
     - [[opencivil.projekt.qa_lastfaelle]] – die Lastfaelle einer Querschnittsanalyse und die Spalten ihrer Maske.
     - [[opencivil.projekt.querschnittsanalyse]] – ein gezeichneter Querschnitt, wie die Oberflaeche ihn beschreibt.
+    - [[opencivil.projekt.schnee_wind]] – ein Gebäude für Schnee und Wind, wie die Oberfläche es beschreibt.
     - [[opencivil.projekt.schubfluss]] – Schnitte und Lastfaelle des Schubflusses, wie beschrieben.
     - [[opencivil.projekt.setzung]] – eine Setzungsberechnung, wie die Oberflaeche sie beschreibt.
     - [[opencivil.projekt.skript]] – ein Python-Skript der App «Python», wie es
@@ -477,6 +484,7 @@ Je Modul der Bibliothek `opencivil` eine Seite, aus seinen Docstrings: was es ve
     - [[opencivil.web.mauerwerkdaten]] – was die Oberflaeche von einer Wand aus Mauerwerk zeichnet.
     - [[opencivil.web.pfahldaten]] – was die Oberflaeche von einem Pfahl zeichnet.
     - [[opencivil.web.qakatalog]] – was die Masken der Querschnittsanalyse brauchen.
+    - [[opencivil.web.schneewinddaten]] – was die Oberflaeche von Schnee und Wind zeichnet.
     - [[opencivil.web.seitensprache]] – die Sätze der Seite in jeder Sprache.
     - [[opencivil.web.server]] – Schlanker HTTP-Server fuer die Oberflaeche.
     - [[opencivil.web.setzungsdaten]] – was die Oberflaeche von einer Setzung zeichnet.

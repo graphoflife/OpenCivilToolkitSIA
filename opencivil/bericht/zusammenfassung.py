@@ -552,6 +552,7 @@ ANGABEN: Dict[str, Optional[Callable[[Any, Loesung], Angaben]]] = {
     "platte": lambda teil, loesung: (plattenangaben(teil.objekt),
                                      bewehrungsuebersicht(teil.objekt, loesung.werte)),
     "querschnittsanalyse": lambda teil, loesung: teil.objekt.angaben(),
+    "schnee_wind": None,
     "balkensystem": None,
     "balkensystem3d": None,
     "balkensystem_analytisch": None,

@@ -482,4 +482,18 @@ SAETZE: Dict[str, str] = {
             "{l_bd}."),
     "Die Stäbe {stab} sind am Rand aufgebogen, {l_s}; {l_bd}.":
         "Le barre {stab} sono piegate verso l’alto [Rand:al], {l_s}; {l_bd}.",
+    "Charakteristische Schneelasten in kN/m² Grundriss; auf dem Gelände liegen {s_k}.":
+        "[Schneelast:Pl] caratteristici in kN/m² in [Grundriss:sg]; sul terreno: {s_k}.",
+    "Kragt das Dach aus, kommt an seinem Rand der Überhang dazu: {Q}.":
+        "Se [Dach:il] sporge, al suo [Rand:sg] si aggiunge la sporgenza [Schnee:del]: {Q}.",
+    (
+        "Lastmodell 2: Der Wind hat von einer Seite die Hälfte des Schnees weggetragen. Jedes der "
+        "drei Bilder kann massgebend sein."):
+        (
+            "Schema di [Last:sg] 2: [Wind:il] ha portato via da un lato metà [Schnee:del]. Ognuna "
+            "delle tre immagini può essere determinante."),
+    "Neben dem höheren Bau liegen {q}, das Dreieck reicht {l_s} weit.":
+        "Accanto [Gebäude:al] più alto: {q}, e il triangolo si estende per {l_s}.",
+    "Reduktionsbeiwerte {psi_0}, {psi_1} und {psi_2}.":
+        "Coefficienti di riduzione {psi_0}, {psi_1} e {psi_2}.",
 }

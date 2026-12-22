@@ -1,5 +1,5 @@
 {
-  "datenfassung": 8,
+  "datenfassung": 9,
   "projekte": [
     {
       "name": "OCT Projekt",
@@ -1346,6 +1346,7 @@
           }
         }
       ],
+      "schnee_wind": [],
       "balkensysteme": [
         {
           "vergeben": {
@@ -7915,6 +7916,7 @@
           }
         }
       ],
+      "schnee_wind": [],
       "balkensysteme": [
         {
           "vergeben": {
@@ -14397,6 +14399,7 @@
           }
         }
       ],
+      "schnee_wind": [],
       "balkensysteme": [
         {
           "vergeben": {

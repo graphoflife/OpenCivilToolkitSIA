@@ -939,7 +939,7 @@ SAETZE: Dict[str, str] = {
             "loading. Below the gravel a soft silt, below that moraine."),
     "Ein Gebäude, dessen Dach noch keinen Kern hat: statt zu rechnen sagt es, was fehlt.":
         (
-            "[Gebäude:A] whose roof has no [Kern:sg] yet: instead of calculating, it says what is "
+            "[Gebäude:A] whose [Dach:sg] has no [Kern:sg] yet: instead of calculating, it says what is "
             "missing."),
     (
         "Ein HEA 300 aus S460 unter einer Betonplatte 1500 × 120 mm, Beton auch zwischen den "
@@ -1353,7 +1353,7 @@ SAETZE: Dict[str, str] = {
         (
             "T₁ by hand and without [Kern:a]: the forces per [Geschoss:sg] are not distributed to "
             "[Wand:pl]. In y, T₁ is longer than 4·T_C, the [Grundriss:sg] is not regular and the "
-            "roof is heavier than the lowest [Geschoss:sg] – the [Verfahren:sg] does not apply "
+            "[Dach:sg] is heavier than the lowest [Geschoss:sg] – the [Verfahren:sg] does not apply "
             "here."),
     "Undrainiert": "Undrained",
     (
@@ -1898,4 +1898,35 @@ SAETZE: Dict[str, str] = {
             "for – choose a larger Δz_max or thinner layers."),
     "mit diesen Eingaben bricht die Rechnung ab, ein Fehler des Programms ({art}: {text}).":
         "it breaks off with these values, an error in the program ({art}: {text}).",
+    (
+        "Ein grosses Flachdach auf 1000 m neben einem höheren Bau: An dessen Wand liegt doppelt so"
+        " viel Schnee, und am Dachrand hängt er über."):
+        (
+            "A large [Flachdach:sg] at 1000 m next to a taller [Gebäude:sg]: twice as much "
+            "[Schnee:sg] lies at its [Wand:sg], and it overhangs the eaves."),
+    (
+        "Ein steiles Pultdach im Tiefland. Der Schneefang hält den Schnee, darum zählt die Neigung"
+        " nicht; auf dem Gelände gilt der kleinste Wert von 0.9 kN/m²."):
+        (
+            "A steep [Pultdach:sg] in the lowlands. The [Schneefang:sg] holds the [Schnee:sg], so "
+            "the pitch does not count; on the terrain the smallest value of 0.9 kN/m² applies."),
+    (
+        "Eine Halle auf 600 m mit einem flachen und einem steilen Dach: links bleibt der Schnee "
+        "ganz liegen, rechts gleitet die Hälfte ab. Dazu die Bilder, in denen der Wind eine Seite "
+        "verweht."):
+        (
+            "A hall at 600 m with one shallow and one steep [Dach:sg] side: on the left all the "
+            "[Schnee:sg] stays, on the right half of it slides off. Plus the patterns in which the"
+            " [Wind:sg] blows one side off."),
+    "Flachdach neben Hochbau": "[Flachdach:Sg] next to a taller [Gebäude:sg]",
+    "Halle mit Satteldach": "Hall with [Satteldach:sg]",
+    "Höhenunterschied Δh": "Height difference Δh",
+    "Hütte über 2000 m": "Hut above 2000 m",
+    "Meereshöhe H_M": "[Meereshöhe:Sg] H_M",
+    "Neigung der linken Dachseite α_1": "Pitch of the left [Dach:sg] side α_1",
+    "Neigung der rechten Dachseite α_2": "Pitch of the right [Dach:sg] side α_2",
+    "Neigung des Pultdachs α": "Pitch of the [Pultdach:sg] α",
+    "Pultdach mit Schneefang": "[Pultdach:Sg] with [Schneefang:sg]",
+    "Thermischer Beiwert C_T": "Thermal coefficient C_T",
+    "Tiefe d": "Depth d",
 }

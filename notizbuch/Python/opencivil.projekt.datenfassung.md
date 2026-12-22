@@ -1,5 +1,5 @@
 ---
-erzeugt: fa60240e455d
+erzeugt: 580393cfb7ff
 art: modul
 tags: [modul]
 ---
@@ -184,6 +184,17 @@ def _fundament_gewaehlt(liste: str, eintrag: Mapping[str, Any], weg: List[str], 
 ```
 
 Ein Fundament der Liste `liste` ohne die Felder, die wegfallen – und in welche Saetze es gehoert.
+
+### schnee_und_wind
+
+```python
+def schnee_und_wind(roh: Any) -> Tuple[Any, List[str]]
+```
+
+Der Uebergang zur App Schnee und Wind (2026-12-22): ein Projekt hat eine
+neue Liste, die Gebaeude mit ihren Lasten
+([[opencivil.projekt.schnee_wind#SchneeWindEintrag|SchneeWindEintrag]]). Einer alten
+Datei fehlt sie, und sie ist dann leer; was es gab, bleibt, wie es ist.
 
 ### angegebene_datenfassung
 

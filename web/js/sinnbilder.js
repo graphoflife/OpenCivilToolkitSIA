@@ -44,6 +44,7 @@ import { ZEICHEN as MAUERWERK } from './sinnbilder_mauerwerk.js';
 import { ZEICHEN as PFAHL } from './sinnbilder_pfahl.js';
 import { ZEICHEN as PLATTE } from './sinnbilder_platte.js';
 import { ZEICHEN as QUERSCHNITTSANALYSE } from './sinnbilder_querschnittsanalyse.js';
+import { ZEICHEN as SCHNEE_WIND } from './sinnbilder_schnee_wind.js';
 import { ZEICHEN as SETZUNG } from './sinnbilder_setzung.js';
 
 /** Die Achsen eines Diagramms, unten und links (`achsen`). */
@@ -290,7 +291,7 @@ const ZEICHEN = {
  * meldet es: in JavaScript gälte sonst wortlos der zweite.
  */
 for (const tafel of [BALKENSYSTEM, BOESCHUNG, DECKE, DURCHSTANZEN, ERDBEBEN, ERDDRUCK, FACHWERKMODELL,
-  FUNDAMENT, GRUNDBRUCH, MAUERWERK, PFAHL, PLATTE, QUERSCHNITTSANALYSE, SETZUNG]) {
+  FUNDAMENT, GRUNDBRUCH, MAUERWERK, PFAHL, PLATTE, QUERSCHNITTSANALYSE, SCHNEE_WIND, SETZUNG]) {
   for (const [name, zeichen] of Object.entries(tafel)) {
     if (ZEICHEN[name]) throw new Error(`sinnbilder.js: das Zeichen «${name}» gibt es schon.`);
     ZEICHEN[name] = zeichen;

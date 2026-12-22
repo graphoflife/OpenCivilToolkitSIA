@@ -277,16 +277,18 @@ Die alte Liste mit allem Erledigten steht in git:
 ## Als Nächstes: neue Apps
 
 Je App zuerst ein Plan, den der Benutzer freigibt (2026-12-22): «Schnee und
-Wind», danach «Stützmauer».
+Wind» ist freigegeben, danach kommt «Stützmauer».
 
-- [ ] **Schnee und Wind (SIA 261:2020).** Damit beginnt fast jedes
-      Projekt. Eingabe: der Ort (Höhe, Windzone), die Dachform und die
-      Gebäudehöhe; heraus kommen Schneelast und Winddruck mit Herleitung,
-      übernehmbar als Lastfall ins Balkensystem und in die Decke. Klein
-      bis mittel. Vor dem Plan nachschlagen, welche Werte die Norm je Ort
-      gibt und wie man sie eingibt; mit dem Plan klären, ob auch die
-      Nutzlasten nach Kategorie und die Beiwerte ψ der Kombinationen
-      dazugehören.
+- [ ] **Schnee und Wind (SIA 261:2020), Teil 2 und 3.** Der Schnee
+      rechnet seit 2026-12-22. Es fehlen der Wind (Kap. 6, Anhang C) und
+      die Verbindung: eine Last im Balkensystem oder in der Decke wählt
+      «aus Schnee und Wind» statt einer Zahl. Festgelegt ist es in
+      [[Entscheide]].
+
+- [ ] **Kombinationen, die sich aus den ψ selbst bilden,** und dazu die
+      Nutzlasten nach Kategorie (SIA 260:2013, Tabelle 2; SIA 261:2020,
+      Kap. 8). Heute legt man Lastfälle und Kombinationen von Hand an; die
+      ψ des Schnees stehen schon in der App «Schnee und Wind».
 
 - [ ] **Stützmauer.** Eine Winkelstützmauer aus Stahlbeton, wahlweise
       eine Schwergewichtsmauer. Ein Eintrag rechnet Erddruck, Gleiten,
@@ -323,6 +325,9 @@ Wind», danach «Stützmauer».
 ---
 
 ## Noch nicht gebaut
+
+- [ ] **Schnee auf Shed- und Tonnendächern** (SIA 261:2020, Figur 3: μ_2
+      und μ_3). Die App «Schnee und Wind» sagt, dass sie fehlen.
 
 - [ ] **Nur als Hinweis, nicht gerechnet:** Verdichtungsdruck, Umlagerung
       nach SIA 261:2020, Tabelle 2, die Verschiebung, die der

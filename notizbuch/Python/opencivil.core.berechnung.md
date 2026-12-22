@@ -1,5 +1,5 @@
 ---
-erzeugt: caacde270dbc
+erzeugt: 5b4a6ef76f45
 art: modul
 tags: [modul]
 ---
@@ -440,6 +440,7 @@ Die Kennzahl `kurz` mit dem Wert `si` in SI-Basis – auch in `ergebnis`.
 - [[opencivil.durchstanzen.stufen]]
 - [[opencivil.durchstanzen.stufenleisten]]
 - [[opencivil.durchstanzen.weg]]
+- [[opencivil.einwirkungen.werk]]
 - [[opencivil.erdbeben.ersatzkraft]]
 - [[opencivil.erdbeben.kern]]
 - [[opencivil.erddruck.werk]]

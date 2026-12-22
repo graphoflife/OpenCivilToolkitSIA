@@ -1,6 +1,6 @@
 # Beispiel
 
-250 calcoli eseguiti, 373 valori determinati.
+257 calcoli eseguiti, 385 valori determinati.
 
 ## Sviluppo
 
@@ -1674,6 +1674,138 @@ $$
 $$
 N_{Rd}^{-} = -111689.7\,\mathrm{kN}
 $$
+
+### Neve e vento: Capannone con tetto a due falde
+
+**Altitudine del sito** *(SIA 261:2020, allegato D)*
+
+$$
+H_M = 600\,\mathrm{m}
+$$
+
+**Larghezza dell’edificio lungo il colmo**
+
+$$
+b = 30\,\mathrm{m}
+$$
+
+**Profondità dell’edificio perpendicolarmente al colmo**
+
+$$
+d = 15\,\mathrm{m}
+$$
+
+**Pendenza del lato sinistro del tetto** *(SIA 261:2020, 5.2.3, figura 2)*
+
+$$
+\alpha_1 = 20{}^{\circ}
+$$
+
+**Pendenza del lato destro del tetto** *(SIA 261:2020, 5.2.3, figura 2)*
+
+$$
+\alpha_2 = 45{}^{\circ}
+$$
+
+**Coefficiente termico** *(SIA 261:2020, 5.2.5)*
+
+$$
+C_T = 1
+$$
+
+#### Neve sul terreno
+
+> **Ipotesi:** Il carico da neve agisce verticalmente e vale per m² in pianta, non per m² di superficie del tetto (SIA 261:2020, 5.2.2, eq. (9)). Tutti i valori sono caratteristici, senza fattore di carico.
+
+> **Ipotesi:** Il supplemento all’altitudine è letto sulla carta (SIA 261:2020, allegato D); lo strumento non la conosce e non lo controlla.
+
+**Altitudine di riferimento** *(SIA 261:2020, allegato D)*
+
+$$
+h_0 = H_M + \Delta h_0 = 600\,\mathrm{m} + 0\,\mathrm{m} = 600\,\mathrm{m}
+$$
+
+**Carico da neve su terreno orizzontale** *(SIA 261:2020, 5.2.6, eq. (10))*
+
+$$
+\begin{aligned}
+  s_k &= \max\left\{\left[1 + \left(\frac{h_0}{350}\right)^2\right] \cdot 0.4;\ 0.9\right\} \\
+  &= \max\left\{\left[1 + \left(\frac{600}{350}\right)^2\right] \cdot 0.4;\ 0.9\right\} \\
+  &= 1.58\,\mathrm{kN}/\mathrm{m}^{2} \quad \left(h_0\ \text{in}\ \mathrm{m}\right)
+\end{aligned}
+$$
+
+#### Neve sul tetto
+
+**Coefficiente di esposizione, posizione normale rispetto al vento** *(SIA 261:2020, 5.2.4)*
+
+$$
+C_e = 1
+$$
+
+**Coefficiente di forma del tetto: Tetto, lato sinistro** *(SIA 261:2020, 5.2.3, figura 2)*
+
+$$
+\begin{aligned}
+  \mu_{1,1} &= 0.8 \cdot \min\left[\max\left(\frac{60 - \alpha_1}{30};\ 0\right);\ 1\right] \\
+  &= 0.8 \cdot \min\left[\max\left(\frac{60 - 20}{30};\ 0\right);\ 1\right] \\
+  &= 0.8 \quad \left(\alpha_1\ \text{in}\ {}^{\circ}\right)
+\end{aligned}
+$$
+
+**Carico da neve: Tetto, lato sinistro** *(SIA 261:2020, 5.2.2, eq. (9))*
+
+$$
+q_{k,1} = \mu_{1,1} \cdot C_e \cdot C_T \cdot s_k = 0.8 \cdot 1 \cdot 1 \cdot 1.58\,\mathrm{kN}/\mathrm{m}^{2} = 1.26\,\mathrm{kN}/\mathrm{m}^{2}
+$$
+
+**Coefficiente di forma del tetto: Tetto, lato destro** *(SIA 261:2020, 5.2.3, figura 2)*
+
+$$
+\begin{aligned}
+  \mu_{1,2} &= 0.8 \cdot \min\left[\max\left(\frac{60 - \alpha_2}{30};\ 0\right);\ 1\right] \\
+  &= 0.8 \cdot \min\left[\max\left(\frac{60 - 45}{30};\ 0\right);\ 1\right] \\
+  &= 0.4 \quad \left(\alpha_2\ \text{in}\ {}^{\circ}\right)
+\end{aligned}
+$$
+
+**Carico da neve: Tetto, lato destro** *(SIA 261:2020, 5.2.2, eq. (9))*
+
+$$
+q_{k,2} = \mu_{1,2} \cdot C_e \cdot C_T \cdot s_k = 0.4 \cdot 1 \cdot 1 \cdot 1.58\,\mathrm{kN}/\mathrm{m}^{2} = 0.63\,\mathrm{kN}/\mathrm{m}^{2}
+$$
+
+**Schemi di carico, q in kN/m²**
+
+| Schema di carico | Tetto, lato sinistro | Tetto, lato destro |
+| ---: | ---: | ---: |
+| 1, uniforme | $1.26$ | $0.63$ |
+| 2, lato sinistro spazzato | $0.63$ | $0.63$ |
+| 2, lato destro spazzato | $1.26$ | $0.32$ |
+
+#### Coefficienti di riduzione
+
+**Coefficiente di riduzione, raro** *(SIA 260:2013, tabella 2)*
+
+$$
+\psi_0 = \max\left(1 - \frac{60}{h_0};\ 0\right) = \max\left(1 - \frac{60}{600};\ 0\right) = 0.9 \quad \left(h_0\ \text{in}\ \mathrm{m}\right)
+$$
+
+**Coefficiente di riduzione, frequente** *(SIA 260:2013, tabella 2)*
+
+$$
+\psi_1 = \max\left(1 - \frac{250}{h_0};\ 0\right) = \max\left(1 - \frac{250}{600};\ 0\right) = 0.58 \quad \left(h_0\ \text{in}\ \mathrm{m}\right)
+$$
+
+**Coefficiente di riduzione, quasi permanente** *(SIA 260:2013, tabella 2)*
+
+$$
+\psi_2 = \max\left(1 - \frac{1000}{h_0};\ 0\right) = \max\left(1 - \frac{1000}{600};\ 0\right) = 0 \quad \left(h_0\ \text{in}\ \mathrm{m}\right)
+$$
+
+#### Non calcolato
+
+> **Nota:** Non sono compresi gli schemi di carico dei tetti a due falde affiancati e dei tetti curvi (SIA 261:2020, figura 3).
 
 ### Sistema di travi: Rahmen
 
@@ -5123,6 +5255,50 @@ $$
 M_{Rd} = \sqrt{M_{y,Rd}^{2} + M_{z,Rd}^{2}}
 $$
 
+### Neve e vento
+
+**Altitudine di riferimento** *(SIA 261:2020, allegato D)*
+
+$$
+h_0 = H_M + \Delta h_0
+$$
+
+**Carico da neve su terreno orizzontale** *(SIA 261:2020, 5.2.6, eq. (10))*
+
+$$
+s_k = \max\left\{\left[1 + \left(\frac{h_0}{350}\right)^2\right] \cdot 0.4;\ 0.9\right\} \quad \left(h_0\ \text{in}\ \mathrm{m}\right)
+$$
+
+**Coefficiente di forma del tetto: Tetto, lato sinistro** *(SIA 261:2020, 5.2.3, figura 2)*
+
+$$
+\mu_{1,1} = 0.8 \cdot \min\left[\max\left(\frac{60 - \alpha_1}{30};\ 0\right);\ 1\right] \quad \left(\alpha_1\ \text{in}\ {}^{\circ}\right)
+$$
+
+**Carico da neve: Tetto, lato sinistro** *(SIA 261:2020, 5.2.2, eq. (9))*
+
+$$
+q_{k,1} = \mu_{1,1} \cdot C_e \cdot C_T \cdot s_k
+$$
+
+**Coefficiente di riduzione, raro** *(SIA 260:2013, tabella 2)*
+
+$$
+\psi_0 = \max\left(1 - \frac{60}{h_0};\ 0\right) \quad \left(h_0\ \text{in}\ \mathrm{m}\right)
+$$
+
+**Coefficiente di riduzione, frequente** *(SIA 260:2013, tabella 2)*
+
+$$
+\psi_1 = \max\left(1 - \frac{250}{h_0};\ 0\right) \quad \left(h_0\ \text{in}\ \mathrm{m}\right)
+$$
+
+**Coefficiente di riduzione, quasi permanente** *(SIA 260:2013, tabella 2)*
+
+$$
+\psi_2 = \max\left(1 - \frac{1000}{h_0};\ 0\right) \quad \left(h_0\ \text{in}\ \mathrm{m}\right)
+$$
+
 ### Sezioni delle aste
 
 **Area della sezione, «Stütze 300×300» (Rettangolo)**
@@ -6026,6 +6202,19 @@ Nessuna verifica eseguita.
 | Altezza della zona compressa relativa, trazione a sinistra | $\left(x/d\right)_{z}^{+}$ | $0.021$ |
 | Altezza della zona compressa relativa, trazione a destra | $\left(x/d\right)_{z}^{-}$ | $0.021$ |
 
+### Capannone con tetto a due falde
+
+**Indicatori**
+
+| Indicatore | Simbolo | Valore |
+| :--- | :--- | ---: |
+| Carico da neve sul terreno | $s_k$ | $1.58\,\mathrm{kN}/\mathrm{m}^{2}$ |
+| Neve: Tetto, lato sinistro | $q_{k,1}$ | $1.26\,\mathrm{kN}/\mathrm{m}^{2}$ |
+| Neve: Tetto, lato destro | $q_{k,2}$ | $0.63\,\mathrm{kN}/\mathrm{m}^{2}$ |
+| Coefficiente di riduzione, raro | $\psi_0$ | $0.9$ |
+| Coefficiente di riduzione, frequente | $\psi_1$ | $0.58$ |
+| Coefficiente di riduzione, quasi permanente | $\psi_2$ | $0$ |
+
 ### Fundament Stütze
 
 **Dati della fondazione**
@@ -6512,6 +6701,18 @@ Tutte le verifiche eseguite sono soddisfatte.
 | Grado di conformità, Coazione a flessione – trazione in basso | $\alpha_{eff,ZB,\text{Zug unten}}$ | $1.70$ |  | calcolato |
 | Baricentro, y | $y_S$ | $6000$ | mm | calcolato |
 | Baricentro, z | $z_S$ | $5000$ | mm | calcolato |
+| Coefficiente termico | $C_T$ | $1$ |  | Valore predefinito |
+| Altitudine del sito | $H_M$ | $600$ | m | Valore predefinito |
+| Pendenza del lato sinistro del tetto | $\alpha_1$ | $20$ | ° | Valore predefinito |
+| Pendenza del lato destro del tetto | $\alpha_2$ | $45$ | ° | Valore predefinito |
+| Larghezza dell’edificio lungo il colmo | $b$ | $30$ | m | Valore predefinito |
+| Profondità dell’edificio perpendicolarmente al colmo | $d$ | $15$ | m | Valore predefinito |
+| Coefficiente di riduzione, raro | $\psi_0$ | $0.9$ |  | calcolato |
+| Coefficiente di riduzione, frequente | $\psi_1$ | $0.58$ |  | calcolato |
+| Coefficiente di riduzione, quasi permanente | $\psi_2$ | $0$ |  | calcolato |
+| Carico da neve: Tetto, lato sinistro | $q_{k,1}$ | $1.26$ | kN/m² | calcolato |
+| Carico da neve: Tetto, lato destro | $q_{k,2}$ | $0.63$ | kN/m² | calcolato |
+| Carico da neve su terreno orizzontale | $s_k$ | $1.58$ | kN/m² | calcolato |
 | Larghezza della fondazione | $B$ | $2$ | m | Valore predefinito |
 | Lunghezza della fondazione | $L$ | $2.5$ | m | Valore predefinito |
 | Valore M\_E di Strato 1, primo carico | $M_{E,1}$ | $60$ | MN/m² | calcolato |

@@ -14,8 +14,8 @@ auffallen koennen -- ein Verweis auf ein geloeschtes Material, eine Platte
 ohne Bewehrung.
 
 DIE BAUTEILARTEN:
-Platte, Querschnittsanalyse, 2D- und 3D-Balkensystem, Balkensystem analytisch, Decke, Durchstanzen,
-Fachwerkmodell, Mauerwerk, Grundbruch, Setzung, Einzel- und Streifenfundament, Pfahl, Böschung,
+Platte, Querschnittsanalyse, Schnee und Wind, 2D- und 3D-Balkensystem, Balkensystem analytisch,
+Decke, Durchstanzen, Fachwerkmodell, Mauerwerk, Grundbruch, Setzung, Einzel- und Streifenfundament, Pfahl, Böschung,
 Erddruck und Erdbeben haben je einen Steckbrief
 (:class:`Bauteilart`) in :data:`BAUTEILE` -- Liste in der Datei, Klasse der
 Eintraege, Vorsilbe der Kennungen, Namensraum, Baufunktion, die Felder ihrer
@@ -36,6 +36,7 @@ Hier der Steckbrief, die Liste der Arten und :func:`aufbauen`, das sie
 durchgeht. Je Art ein Modul mit ihrer Baufunktion ``bauen``
 (:mod:`~opencivil.projekt.aufbau.platte`,
 :mod:`~opencivil.projekt.aufbau.querschnittsanalyse`,
+:mod:`~opencivil.projekt.aufbau.schnee_wind`,
 :mod:`~opencivil.projekt.aufbau.balkensystem`,
 :mod:`~opencivil.projekt.aufbau.balkensystem3d`,
 :mod:`~opencivil.projekt.aufbau.balkensystem_analytisch`,
@@ -78,13 +79,13 @@ from opencivil.projekt.mauerwerk import MauerwerkEintrag
 from opencivil.projekt.pfahl import PfahlEintrag
 from opencivil.projekt.platte import QuerschnittEintrag
 from opencivil.projekt.querschnittsanalyse import QuerschnittsanalyseEintrag
+from opencivil.projekt.schnee_wind import SchneeWindEintrag
 from opencivil.projekt.setzung import SetzungEintrag
 
 from opencivil.projekt.aufbau import (
     balkensystem, balkensystem3d, balkensystem_analytisch, boeschung, decke, durchstanzen,
     erdbeben, erddruck, fachwerkmodell, fundament, grundbruch, mauerwerk, pfahl, platte,
-    querschnittsanalyse,
-    setzung,
+    querschnittsanalyse, schnee_wind, setzung,
 )
 from opencivil.projekt.aufbau.kern import (
     Aufbau, Bauteil, Befundquelle, baustoff_bauen, ueberschreibungen_setzen,
@@ -99,7 +100,7 @@ __all__ = [
     "ANALYSE", "Aufbau", "BALKENSYSTEM", "BALKENSYSTEM3D", "BALKENSYSTEM_ANALYTISCH", "BAUTEILE",
     "Bauteil", "Bauteilart",
     "DECKE", "DURCHSTANZEN", "EINZELFUNDAMENT", "ERDBEBEN", "ERDDRUCK", "FACHWERKMODELL",
-    "GRUNDBRUCH", "PFAHL", "PLATTE", "SETZUNG", "STREIFENFUNDAMENT", "aufbauen",
+    "GRUNDBRUCH", "PFAHL", "PLATTE", "SCHNEE_WIND", "SETZUNG", "STREIFENFUNDAMENT", "aufbauen",
 ]
 
 
@@ -317,6 +318,10 @@ ANALYSE = Bauteilart("querschnittsanalyse", "querschnittsanalysen",
                      QuerschnittsanalyseEintrag, "a", "querschnittsanalyse",
                      "Querschnittsanalyse", querschnittsanalyse.bauen,
                      danach=querschnittsanalyse.danach, felder=querschnittsanalyse.FELDER)
+#: Die Kennungen v1, v2 ...: «s» tragen schon die Betonstaehle und «w» die Setzungen -- v wie
+#: Verwehung. Sie führt keine Nachweise: ihre Lasten stehen als Kennzahlen unter ihr.
+SCHNEE_WIND = Bauteilart("schnee_wind", "schnee_wind", SchneeWindEintrag, "v", "schnee_wind",
+                         T("Schnee und Wind"), schnee_wind.bauen)
 BALKENSYSTEM = Bauteilart("balkensystem", "balkensysteme", BalkensystemEintrag, "r",
                           "balkensystem", "Balkensysteme", balkensystem.bauen)
 #: Die Kennungen u1, u2 ...: «r» tragen die Rahmen in der Ebene.
@@ -376,12 +381,13 @@ ERDBEBEN = Bauteilart("erdbeben", "erdbeben", ErdbebenEintrag, "h", "erdbeben", 
 #: ihnen, das Erdbeben ebenso; die Nachweise einer Analyse koennen Stellen
 #: eines Balkensystems lesen, darum baut sie sie im zweiten Gang
 #: (:attr:`Bauteilart.danach`). Decke, Durchstanzen, Fachwerkmodell,
-#: Mauerwerk, Grundbruch, Setzung, Pfahl, Böschung und Erddruck lesen nichts von den anderen.
+#: Mauerwerk, Grundbruch, Setzung, Pfahl, Böschung und Erddruck lesen nichts von den anderen,
+#: Schnee und Wind auch nicht -- sie stehen vor den Tragwerken, die ihre Lasten tragen.
 #: Ein Fundament bindet einen Grundbruch und Setzungen; sie stehen gleich hinter
 #: ihm (:mod:`~opencivil.projekt.aufbau.fundament`), nach den freien.
 #: Wer alle Bauteile durchgeht (Lesen, Kennungen, Aufbau, Zwischenspeicher,
 #: Erkennen einer Datei), geht diese Liste durch.
-BAUTEILE: Tuple[Bauteilart, ...] = (PLATTE, ANALYSE, BALKENSYSTEM, BALKENSYSTEM3D,
-                                     BALKENSYSTEM_ANALYTISCH, DECKE, DURCHSTANZEN, FACHWERKMODELL,
+BAUTEILE: Tuple[Bauteilart, ...] = (PLATTE, ANALYSE, SCHNEE_WIND, BALKENSYSTEM,
+                                     BALKENSYSTEM3D, BALKENSYSTEM_ANALYTISCH, DECKE, DURCHSTANZEN, FACHWERKMODELL,
                                      MAUERWERK, GRUNDBRUCH, SETZUNG, EINZELFUNDAMENT,
                                      STREIFENFUNDAMENT, PFAHL, BOESCHUNG, ERDDRUCK, ERDBEBEN)

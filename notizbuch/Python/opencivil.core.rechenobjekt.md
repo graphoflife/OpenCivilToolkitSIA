@@ -1,5 +1,5 @@
 ---
-erzeugt: 3e014cc7304c
+erzeugt: a138f66905e2
 art: modul
 tags: [modul]
 ---
@@ -115,6 +115,7 @@ def rechne(self, e: Eingaben, p: Protokoll) -> Ausfuehrung
 - [[opencivil.boeschung.werk]]
 - [[opencivil.decke.werk]]
 - [[opencivil.durchstanzen.stelle]]
+- [[opencivil.einwirkungen.werk]]
 - [[opencivil.erdbeben.ersatzkraft]]
 - [[opencivil.erddruck.werk]]
 - [[opencivil.fachwerkmodell.werk]]

@@ -1,5 +1,5 @@
 ---
-erzeugt: c60726f65bf2
+erzeugt: 223ae28f18e1
 art: modul
 tags: [modul]
 ---
@@ -219,6 +219,19 @@ Kies, erhöht aktiv, das Gelände fallend, mit Grundwasser. Eine Wand im
 Seeton, undrainiert, oben mit dem kleinsten Erddruck von 5 kN/m². Der
 Erdwiderstand mit Wasser und Kohäsion, ohne die veränderliche Auflast
 in der Bemessung. Und eine Wand ohne Schicht, die sagt, was fehlt.
+
+### _lastgebaeude
+
+```python
+def _lastgebaeude(p: Projekt) -> None
+```
+
+Was die Halle des Beispiels nie zeigt. Ein grosses Flachdach in den
+Bergen, dem Wind ausgesetzt, neben einem höheren Bau: der höhere
+Beiwert, das Dreieck und der Überhang am Dachrand. Ein steiles
+Pultdach mit Schneefang, geschützt und tief gelegen, wo der kleinste
+Wert gilt; das Dreieck reicht über das Dach hinaus. Und eine Hütte
+über 2000 m: dort gilt die Norm nicht, und sie sagt es.
 
 ### _gebaeude
 

@@ -1,5 +1,5 @@
 ---
-erzeugt: 38c724102427
+erzeugt: 2c17299c37f6
 art: modul
 tags: [modul]
 ---
@@ -291,6 +291,7 @@ Was fuer ein Feld es ist: `optional`, `liste`, `zuordnung`,
 - [[opencivil.projekt.aufbau.pfahl]]
 - [[opencivil.projekt.aufbau.platte]]
 - [[opencivil.projekt.aufbau.querschnittsanalyse]]
+- [[opencivil.projekt.aufbau.schnee_wind]]
 - [[opencivil.projekt.aufbau.setzung]]
 - [[opencivil.projekt.balkensystem]]
 - [[opencivil.projekt.balkensystem3d]]
@@ -315,6 +316,7 @@ Was fuer ein Feld es ist: `optional`, `liste`, `zuordnung`,
 - [[opencivil.projekt.qa_elemente]]
 - [[opencivil.projekt.qa_lastfaelle]]
 - [[opencivil.projekt.querschnittsanalyse]]
+- [[opencivil.projekt.schnee_wind]]
 - [[opencivil.projekt.schubfluss]]
 - [[opencivil.projekt.setzung]]
 - [[opencivil.projekt.spannglieder]]

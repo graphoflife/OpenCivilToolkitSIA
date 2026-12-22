@@ -326,6 +326,42 @@ WOERTER: Dict[str, Wort] = {
                    "Eurocode-Terminologie EN 1990/1991 fr/it (aus Fachgebrauch, nicht online "
                    "gelesen)"),
         unsicher="nicht nachgeschlagen, aus dem Fachgebrauch"),
+    "Schnee": Wort(
+        "snow", "snow", "",
+        quelle="EN 1991-1-3, Titel und Dachformen (aus Fachgebrauch, nicht online gelesen)",
+        unsicher="nicht nachgeschlagen, aus dem Fachgebrauch"),
+    "Schneelast": Wort(
+        "snow load", "snow loads", "",
+        quelle="EN 1991-1-3, Titel und Dachformen (aus Fachgebrauch, nicht online gelesen)",
+        unsicher="nicht nachgeschlagen, aus dem Fachgebrauch"),
+    "Dach": Wort(
+        "roof", "roofs", "",
+        quelle="EN 1991-1-3, Titel und Dachformen (aus Fachgebrauch, nicht online gelesen)",
+        unsicher="nicht nachgeschlagen, aus dem Fachgebrauch"),
+    "Flachdach": Wort(
+        "flat roof", "flat roofs", "",
+        quelle="EN 1991-1-3, Titel und Dachformen (aus Fachgebrauch, nicht online gelesen)",
+        unsicher="nicht nachgeschlagen, aus dem Fachgebrauch"),
+    "Satteldach": Wort(
+        "duopitch roof", "duopitch roofs", "",
+        quelle="EN 1991-1-3, Titel und Dachformen (aus Fachgebrauch, nicht online gelesen)",
+        unsicher="nicht nachgeschlagen, aus dem Fachgebrauch; Umgangssprachlich «gable roof»."),
+    "Pultdach": Wort(
+        "monopitch roof", "monopitch roofs", "",
+        quelle="EN 1991-1-3, Titel und Dachformen (aus Fachgebrauch, nicht online gelesen)",
+        unsicher="nicht nachgeschlagen, aus dem Fachgebrauch"),
+    "First": Wort(
+        "ridge", "ridges", "",
+        quelle="Fachgebrauch Hochbau (nicht online gelesen)",
+        unsicher="nicht nachgeschlagen, aus dem Fachgebrauch"),
+    "Schneefang": Wort(
+        "snow guard", "snow guards", "",
+        quelle="Fachgebrauch Hochbau (nicht online gelesen)",
+        unsicher="nicht nachgeschlagen, aus dem Fachgebrauch"),
+    "Meereshöhe": Wort(
+        "altitude", "altitudes", "",
+        quelle="EN 1991-1-3, Titel und Dachformen (aus Fachgebrauch, nicht online gelesen)",
+        unsicher="nicht nachgeschlagen, aus dem Fachgebrauch"),
     "Erdbeben": Wort(
         "earthquake", "earthquakes", "",
         quelle="Eurocode-Terminologie EN 1998-1 fr/it (aus Fachgebrauch, nicht online gelesen)",

@@ -939,7 +939,7 @@ SAETZE: Dict[str, str] = {
             " molle, più sotto morena."),
     "Ein Gebäude, dessen Dach noch keinen Kern hat: statt zu rechnen sagt es, was fehlt.":
         (
-            "[Gebäude:Un] il cui tetto non ha ancora [Kern:nessun]: invece di calcolare, dice cosa"
+            "[Gebäude:Un] il cui [Dach:sg] non ha ancora [Kern:nessun]: invece di calcolare, dice cosa"
             " manca."),
     (
         "Ein HEA 300 aus S460 unter einer Betonplatte 1500 × 120 mm, Beton auch zwischen den "
@@ -1352,7 +1352,7 @@ SAETZE: Dict[str, str] = {
         (
             "T₁ a mano e senza [Kern:sg]: le forze per [Geschoss:sg] restano senza ripartizione "
             "sulle [Wand:pl]. In y T₁ è più lungo di 4·T_C, [Grundriss:il] non è regolare e il "
-            "tetto è più pesante del pianterreno – [Verfahren:il] qui non vale."),
+            "[Dach:sg] è più pesante del pianterreno – [Verfahren:il] qui non vale."),
     "Undrainiert": "Non drenato",
     (
         "Undrainierter Ton mit geneigter Sohle und geneigtem Gelände. Eine Kombination ist so "
@@ -1899,4 +1899,35 @@ SAETZE: Dict[str, str] = {
             "{grenze} – scegliere un Δz_max più grande o strati più sottili."),
     "mit diesen Eingaben bricht die Rechnung ab, ein Fehler des Programms ({art}: {text}).":
         "con questi valori tutto si interrompe, un errore del programma ({art}: {text}).",
+    (
+        "Ein grosses Flachdach auf 1000 m neben einem höheren Bau: An dessen Wand liegt doppelt so"
+        " viel Schnee, und am Dachrand hängt er über."):
+        (
+            "Un grande [Flachdach:sg] a 1000 m accanto a [Gebäude:un] più alto: contro la sua "
+            "[Wand:sg] si deposita il doppio [Schnee:del], che sporge anche [Dach:dal]."),
+    (
+        "Ein steiles Pultdach im Tiefland. Der Schneefang hält den Schnee, darum zählt die Neigung"
+        " nicht; auf dem Gelände gilt der kleinste Wert von 0.9 kN/m²."):
+        (
+            "Un [Pultdach:sg] ripido in pianura. [Schneefang:Il] trattiene [Schnee:il], perciò la "
+            "pendenza non conta; sul terreno vale il valore minimo di 0.9 kN/m²."),
+    (
+        "Eine Halle auf 600 m mit einem flachen und einem steilen Dach: links bleibt der Schnee "
+        "ganz liegen, rechts gleitet die Hälfte ab. Dazu die Bilder, in denen der Wind eine Seite "
+        "verweht."):
+        (
+            "Un capannone a 600 m con un lato [Dach:del] poco inclinato e uno ripido: a sinistra "
+            "resta tutta [Schnee:il], a destra ne scivola via la metà. In più gli schemi in cui "
+            "[Wind:il] spazza un lato."),
+    "Flachdach neben Hochbau": "[Flachdach:Sg] accanto a [Gebäude:un] più alto",
+    "Halle mit Satteldach": "Capannone con [Satteldach:sg]",
+    "Höhenunterschied Δh": "Differenza di altezza Δh",
+    "Hütte über 2000 m": "Capanna sopra 2000 m",
+    "Meereshöhe H_M": "[Meereshöhe:Sg] H_M",
+    "Neigung der linken Dachseite α_1": "Pendenza del lato sinistro [Dach:del] α_1",
+    "Neigung der rechten Dachseite α_2": "Pendenza del lato destro [Dach:del] α_2",
+    "Neigung des Pultdachs α": "Pendenza [Pultdach:del] α",
+    "Pultdach mit Schneefang": "[Pultdach:Sg] con [Schneefang:sg]",
+    "Thermischer Beiwert C_T": "Coefficiente termico C_T",
+    "Tiefe d": "Profondità d",
 }

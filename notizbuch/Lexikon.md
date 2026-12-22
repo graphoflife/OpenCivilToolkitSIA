@@ -1,5 +1,5 @@
 ---
-erzeugt: fbedb313f797
+erzeugt: 7157eec09355
 art: lexikon
 tags: [lexikon]
 ---
@@ -17,7 +17,7 @@ heisst darum: unsicher – die Quellen sind sich nicht einig, der Begriff
 stand nur in den Auszügen einer Suche, oder er ist nicht nachgeschlagen,
 sondern aus dem Fachgebrauch gewählt. Warum, steht unter der Tafel.
 
-254 Begriffe.
+263 Begriffe.
 
 | Deutsch | English | Français | Italiano |
 |---|---|---|---|
@@ -67,6 +67,7 @@ sondern aus dem Fachgebrauch gewählt. Warum, steht unter der Tafel.
 | die Bruchdehnung · die Bruchdehnungen | ultimate strain · ultimate strains ? | l’allongement à la rupture · les allongements à la rupture ? | l’allungamento a rottura · gli allungamenti a rottura ? |
 | der Bügel · die Bügel | stirrup · stirrups ? | l’étrier · les étriers ? | la staffa · le staffe |
 | der charakteristischer Wert · die charakteristische Werte | characteristic value · characteristic values | la valeur caractéristique · les valeurs caractéristiques | il valore caratteristico · i valori caratteristici |
+| das Dach · die Dächer | roof · roofs ? | la toiture · les toitures ? | il tetto · i tetti ? |
 | die Datei · die Dateien | file · files | le fichier · les fichiers | il file · i file |
 | die Decke · die Decken | floor slab · floor slabs ? | le plancher · les planchers ? | il solaio · i solai ? |
 | die Dehnung · die Dehnungen | strain · strains | la déformation spécifique · les déformations spécifiques ? | la deformazione specifica · le deformazioni specifiche ? |
@@ -110,6 +111,8 @@ sondern aus dem Fachgebrauch gewählt. Warum, steht unter der Tafel.
 | das Feld · die Felder | span · spans ? | la travée · les travées ? | la campata · le campate ? |
 | die Festigkeitsklasse · die Festigkeitsklassen | strength class · strength classes ? | la classe de résistance · les classes de résistance ? | la classe di resistenza · le classi di resistenza ? |
 | die Feuchteklasse · die Feuchteklassen | service class · service classes ? | la classe d’humidité · les classes d’humidité ? | la classe di umidità · le classi di umidità ? |
+| der First · die Firste | ridge · ridges ? | le faîte · les faîtes ? | il colmo · i colmi ? |
+| das Flachdach · die Flachdächer | flat roof · flat roofs ? | la toiture plate · les toitures plates ? | il tetto piano · i tetti piani ? |
 | die Flächenlast · die Flächenlasten | area load · area loads ? | la charge surfacique · les charges surfaciques ? | il carico superficiale · i carichi superficiali ? |
 | der Flansch · die Flansche | flange · flanges | l’aile · les ailes ? | l’ala · le ali ? |
 | die Fliessdehnung · die Fliessdehnungen | yield strain · yield strains | la déformation d’écoulement · les déformations d’écoulement ? | la deformazione di snervamento · le deformazioni di snervamento ? |
@@ -167,6 +170,7 @@ sondern aus dem Fachgebrauch gewählt. Warum, steht unter der Tafel.
 | das Material · die Materialien | material · materials | le matériau · les matériaux | il materiale · i materiali |
 | der Mauerstein · die Mauersteine | masonry unit · masonry units ? | l’élément de maçonnerie · les éléments de maçonnerie ? | l’elemento per muratura · gli elementi per muratura ? |
 | das Mauerwerk · die Mauerwerke | masonry · masonries ? | la maçonnerie · les maçonneries ? | la muratura · le murature ? |
+| die Meereshöhe · die Meereshöhen | altitude · altitudes ? | l’altitude · les altitudes ? | l’altitudine · le altitudini ? |
 | der Mikropfahl · die Mikropfähle | micropile · micropiles ? | le micropieu · les micropieux ? | il micropalo · i micropali ? |
 | die Mindestbewehrung · die Mindestbewehrungen | minimum reinforcement | l’armature minimale · les armatures minimales ? | l’armatura minima · le armature minime ? |
 | der Mittelwert · die Mittelwerte | mean value · mean values | la valeur moyenne · les valeurs moyennes ? | il valore medio · i valori medi |
@@ -190,6 +194,7 @@ sondern aus dem Fachgebrauch gewählt. Warum, steht unter der Tafel.
 | das Profil · die Profile | section · sections ? | le profilé · les profilés | il profilato · i profilati |
 | der Profilblechstahl · die Profilblechstähle | profiled sheet steel · profiled sheet steels ? | l’acier pour tôles profilées · les aciers pour tôles profilées ? | l’acciaio per lamiere grecate · gli acciai per lamiere grecate ? |
 | das Projekt · die Projekte | project · projects | le projet · les projets | il progetto · i progetti |
+| das Pultdach · die Pultdächer | monopitch roof · monopitch roofs ? | la toiture à un versant · les toitures à un versant ? | il tetto a una falda · i tetti a una falda ? |
 | die Querkraft · die Querkräfte | shear force · shear forces | l’effort tranchant · les efforts tranchants ? | la forza di taglio · le forze di taglio ? |
 | die Querkraftbewehrung · die Querkraftbewehrungen | shear reinforcement ? | l’armature d’effort tranchant · les armatures d’effort tranchant ? | l’armatura a taglio · le armature a taglio ? |
 | der Querkraftwiderstand · die Querkraftwiderstände | shear resistance · shear resistances | la résistance à l’effort tranchant · les résistances à l’effort tranchant | la resistenza al taglio · le resistenze al taglio ? |
@@ -206,9 +211,13 @@ sondern aus dem Fachgebrauch gewählt. Warum, steht unter der Tafel.
 | die Rissbreite · die Rissbreiten | crack width · crack widths | l’ouverture des fissures · les ouvertures des fissures ? | l’ampiezza delle fessure · le ampiezze delle fessure ? |
 | das Rissmoment · die Rissmomente | cracking moment · cracking moments | le moment de fissuration · les moments de fissuration | il momento di fessurazione · i momenti di fessurazione ? |
 | das Rohr · die Rohre | tube · tubes ? | le tube · les tubes ? | il tubo · i tubi ? |
+| das Satteldach · die Satteldächer | duopitch roof · duopitch roofs ? | la toiture à deux versants · les toitures à deux versants ? | il tetto a due falde · i tetti a due falde ? |
 | die Scheibe · die Scheiben | diaphragm · diaphragms ? | le voile · les voiles ? | la lastra · le lastre ? |
 | die Scherfestigkeit · die Scherfestigkeiten | shear strength · shear strengths | la résistance au cisaillement · les résistances au cisaillement | la resistenza al taglio · le resistenze al taglio |
 | die Schlankheit · die Schlankheiten | slenderness | l’élancement · les élancements | la snellezza · le snellezze |
+| der Schnee · die Schnee | snow ? | la neige · les neiges ? | la neve · le nevi ? |
+| der Schneefang · die Schneefänge | snow guard · snow guards ? | le pare-neige · les pare-neige ? | il paraneve · i paraneve ? |
+| die Schneelast · die Schneelasten | snow load · snow loads ? | la charge de neige · les charges de neige ? | il carico da neve · i carichi da neve ? |
 | der Schnitt · die Schnitte | section · sections | la coupe · les coupes | la sezione · le sezioni |
 | die Schnittgrösse · die Schnittgrössen | internal force · internal forces ? | l’effort intérieur · les efforts intérieurs ? | la sollecitazione · le sollecitazioni ? |
 | der Schub · die Schübe | shear ? | le cisaillement · les cisaillement ? | il taglio · i taglio ? |
@@ -376,6 +385,9 @@ sondern aus dem Fachgebrauch gewählt. Warum, steht unter der Tafel.
 - **Bruchdehnung**, Italiano: Für Beton eher «deformazione ultima».
 - **Bügel**, English: nicht nachgeschlagen, aus dem Fachgebrauch; britisch auch «link»
 - **Bügel**, Français: nicht nachgeschlagen, aus dem Fachgebrauch; Dlubal sagt «cadre» (geschlossener Bügel)
+- **Dach**, English: nicht nachgeschlagen, aus dem Fachgebrauch
+- **Dach**, Français: nicht nachgeschlagen, aus dem Fachgebrauch; Auch «toit» (m).
+- **Dach**, Italiano: nicht nachgeschlagen, aus dem Fachgebrauch; Auch «copertura».
 - **Decke**, English: nicht nachgeschlagen, aus dem Fachgebrauch; keine gelesene Quelle, gängiger Fachbegriff; Alternative «floor»
 - **Decke**, Français: nicht nachgeschlagen, aus dem Fachgebrauch; in der Schweiz oft auch «dalle»; «plancher» trennt von Platte
 - **Decke**, Italiano: nur aus Auszügen einer Suche belegt; im Tessin auch «soletta»
@@ -460,6 +472,12 @@ sondern aus dem Fachgebrauch gewählt. Warum, steht unter der Tafel.
 - **Feuchteklasse**, English: nicht nachgeschlagen, aus dem Fachgebrauch; SIA 265 wörtlich «moisture class»; Eurocode 5 «service class»
 - **Feuchteklasse**, Français: nicht nachgeschlagen, aus dem Fachgebrauch; nicht online belegt; Eurocode 5 fr. «classe de service»
 - **Feuchteklasse**, Italiano: nur aus Auszügen einer Suche belegt
+- **First**, English: nicht nachgeschlagen, aus dem Fachgebrauch
+- **First**, Français: nicht nachgeschlagen, aus dem Fachgebrauch; Auch «faîtage».
+- **First**, Italiano: nicht nachgeschlagen, aus dem Fachgebrauch
+- **Flachdach**, English: nicht nachgeschlagen, aus dem Fachgebrauch
+- **Flachdach**, Français: nicht nachgeschlagen, aus dem Fachgebrauch
+- **Flachdach**, Italiano: nicht nachgeschlagen, aus dem Fachgebrauch
 - **Flächenlast**, English: nicht nachgeschlagen, aus dem Fachgebrauch; Eurocode spricht meist von «uniformly distributed load» (kN/m²); Alternative «distributed load».
 - **Flächenlast**, Français: nicht nachgeschlagen, aus dem Fachgebrauch; Alternative «charge répartie» (aber ohne Bezug auf die Fläche).
 - **Flächenlast**, Italiano: nicht nachgeschlagen, aus dem Fachgebrauch; Alternative «carico distribuito» oder «carico per unità di superficie»; kein Schweizer Beleg gefunden.
@@ -596,6 +614,9 @@ sondern aus dem Fachgebrauch gewählt. Warum, steht unter der Tafel.
 - **Mauerwerk**, English: Plural «masonries» kaum gebräuchlich.
 - **Mauerwerk**, Français: SIA-266-Titel «Construction en maçonnerie» nur im Suchauszug (CRB; PDF nicht geöffnet).
 - **Mauerwerk**, Italiano: SIA-266-Titel «Costruzioni di muratura» nur im Suchauszug (CRB; PDF nicht geöffnet).
+- **Meereshöhe**, English: nicht nachgeschlagen, aus dem Fachgebrauch
+- **Meereshöhe**, Français: nicht nachgeschlagen, aus dem Fachgebrauch
+- **Meereshöhe**, Italiano: nicht nachgeschlagen, aus dem Fachgebrauch
 - **Mikropfahl**, English: nur aus Auszügen einer Suche belegt
 - **Mikropfahl**, Français: nur aus Auszügen einer Suche belegt
 - **Mikropfahl**, Italiano: nicht nachgeschlagen, aus dem Fachgebrauch
@@ -639,6 +660,9 @@ sondern aus dem Fachgebrauch gewählt. Warum, steht unter der Tafel.
 - **Profilblechstahl**, English: nicht nachgeschlagen, aus dem Fachgebrauch; Die Wendung selbst nicht belegt.
 - **Profilblechstahl**, Français: Belegt ist nur «tôles profilées en acier» (EN 1994 fr, AFNOR); die Zusammensetzung «acier pour …» nicht.
 - **Profilblechstahl**, Italiano: Belegt ist «lamiera grecata» (Italien, nicht Schweiz); «acciaio per …» nicht. Alternative «lamiere profilate».
+- **Pultdach**, English: nicht nachgeschlagen, aus dem Fachgebrauch
+- **Pultdach**, Français: nicht nachgeschlagen, aus dem Fachgebrauch; In der Schweiz auch «toit à un pan».
+- **Pultdach**, Italiano: nicht nachgeschlagen, aus dem Fachgebrauch
 - **Querkraft**, Français: nicht nachgeschlagen, aus dem Fachgebrauch
 - **Querkraft**, Italiano: nicht nachgeschlagen, aus dem Fachgebrauch; Oft nur «taglio» (m, pl. «tagli») oder «sforzo di taglio»; kein Schweizer Beleg gefunden.
 - **Querkraftbewehrung**, English: nicht nachgeschlagen, aus dem Fachgebrauch
@@ -675,9 +699,21 @@ sondern aus dem Fachgebrauch gewählt. Warum, steht unter der Tafel.
 - **Rohr**, English: nicht nachgeschlagen, aus dem Fachgebrauch; als Querschnittsform «hollow section» (CHS/RHS)
 - **Rohr**, Français: nicht nachgeschlagen, aus dem Fachgebrauch; als Querschnitt «profil creux» (m)
 - **Rohr**, Italiano: nicht nachgeschlagen, aus dem Fachgebrauch; als Querschnitt «profilo cavo» (m)
+- **Satteldach**, English: nicht nachgeschlagen, aus dem Fachgebrauch; Umgangssprachlich «gable roof».
+- **Satteldach**, Français: nicht nachgeschlagen, aus dem Fachgebrauch; In der Schweiz auch «toit à deux pans».
+- **Satteldach**, Italiano: nicht nachgeschlagen, aus dem Fachgebrauch
 - **Scheibe**, English: nicht nachgeschlagen, aus dem Fachgebrauch; kein einheitlicher Begriff; Alternativen «plate loaded in its plane», «deep beam» (Wandscheibe), «wall»
 - **Scheibe**, Français: nicht nachgeschlagen, aus dem Fachgebrauch; Alternativen «paroi» (Schweiz, Wandscheibe), «poutre-cloison» (wandartiger Träger); «voile» auch Schale
 - **Scheibe**, Italiano: nicht nachgeschlagen, aus dem Fachgebrauch; «lastra» (in der Ebene belastet) gegenüber «piastra» (Biegung) ist Lehrbuchgebrauch; keine gelesene Quelle
+- **Schnee**, English: nicht nachgeschlagen, aus dem Fachgebrauch
+- **Schnee**, Français: nicht nachgeschlagen, aus dem Fachgebrauch
+- **Schnee**, Italiano: nicht nachgeschlagen, aus dem Fachgebrauch
+- **Schneefang**, English: nicht nachgeschlagen, aus dem Fachgebrauch
+- **Schneefang**, Français: nicht nachgeschlagen, aus dem Fachgebrauch; Auch «arrêt de neige».
+- **Schneefang**, Italiano: nicht nachgeschlagen, aus dem Fachgebrauch; Auch «fermaneve».
+- **Schneelast**, English: nicht nachgeschlagen, aus dem Fachgebrauch
+- **Schneelast**, Français: nicht nachgeschlagen, aus dem Fachgebrauch
+- **Schneelast**, Italiano: nicht nachgeschlagen, aus dem Fachgebrauch; Auch «carico di neve».
 - **Schnittgrösse**, English: nicht nachgeschlagen, aus dem Fachgebrauch; Alternativen «stress resultant», «action effect» (Eurocode für die Wirkung allgemein).
 - **Schnittgrösse**, Français: nur aus Auszügen einer Suche belegt; Auch «sollicitation» (f) gebräuchlich, besonders für die Bemessungswerte.
 - **Schnittgrösse**, Italiano: nicht nachgeschlagen, aus dem Fachgebrauch; Auch «caratteristica di sollecitazione» oder «forza interna»; kein Schweizer Beleg gefunden.
@@ -861,6 +897,7 @@ sondern aus dem Fachgebrauch gewählt. Warum, steht unter der Tafel.
 - EN 1990/EN 1992-1-1, britische Fachsprache (f_y): Fliessgrenze (en)
 - EN 1990/EN 1992-1-1, britische Fachsprache (z): Hebelarm (en)
 - EN 1990/EN 1992-1-1, britische Fachsprache; https://iate.europa.eu/entry/result/1452371: Tragsicherheit (en)
+- EN 1991-1-3, Titel und Dachformen (aus Fachgebrauch, nicht online gelesen): Dach (en), Dach (fr), Dach (it), Flachdach (en), Flachdach (fr), Flachdach (it), Meereshöhe (en), Meereshöhe (fr), Meereshöhe (it), Pultdach (en), Pultdach (fr), Pultdach (it), Satteldach (en), Satteldach (fr), Satteldach (it), Schnee (en), Schnee (fr), Schnee (it), Schneelast (en), Schneelast (fr), Schneelast (it)
 - EN 1992 IT; nicht online gelesen: Fachwerkmodell (it)
 - EN 1992-1-1 (Eurocode 2), Terminologie der Sprachfassung; nicht online eingesehen: Betonüberdeckung (en), Betonüberdeckung (fr), Betonüberdeckung (it), Bewehrung (en), Bewehrungslage (en), Bewehrungslage (fr), Bewehrungslage (it), Biegebewehrung (en), Biegebewehrung (fr), Biegebewehrung (it), Bügel (en), Bügel (fr), Durchstanzbewehrung (en), Festigkeitsklasse (en), Festigkeitsklasse (it), Grösstkorn (en), Längsbewehrung (en), Längsbewehrung (fr), Längsbewehrung (it), Litze (en), Litze (fr), Litze (it), Querkraftbewehrung (en), Querkraftbewehrung (it), Spannglied (en), Spannglied (fr), Spannglied (it), Stabdurchmesser (en), Teilung (en), Übergreifungsstoss (en), Übergreifungsstoss (fr), Übergreifungsstoss (it), Verankerung (en), Verankerung (fr), Verankerungslänge (en), Verankerungslänge (fr), Verankerungslänge (it), Verbund (en), Verbund (fr), Verbund (it), Zugbewehrung (en), Zugbewehrung (fr), Zugbewehrung (it)
 - EN 1993-1-1 fr (nicht online gelesen): Ersatzimperfektion (fr)
@@ -898,6 +935,7 @@ sondern aus dem Fachgebrauch gewählt. Warum, steht unter der Tafel.
 - Fachgebrauch (it.); nicht online eingesehen: Einbindetiefe (it), Fundamentsohle (it), Gleitkörper (it), Grösstkorn (it), Querschnittskern (it), Teilung (it), Verputz (it)
 - Fachgebrauch Baustatik (nicht online gelesen): Auflagerkraft (en), Auflagerkraft (fr), Auflagerkraft (it), Auflast (en), Auflast (fr), Auflast (it), Dehnung (fr), Dehnung (it), Durchbiegung (it), Einzellast (en), Einzellast (fr), Einzellast (it), Erddruck (fr), Erddruck (it), Ersatzkraft (en), Ersatzkraft (it), Ersatzkraftverfahren (en), Ersatzkraftverfahren (it), Flächenlast (en), Flächenlast (fr), Flächenlast (it), Gleichgewicht (en), Gleichgewicht (fr), Gleichgewicht (it), Lastfall (fr), Lastfall (it), Lastkombination (fr), Lastkombination (it), Linienlast (en), Linienlast (fr), Linienlast (it), Moment (en), Moment (fr), Moment (it), Querlast (en), Querlast (fr), Querlast (it), Raumlast (en), Raumlast (fr), Raumlast (it), Schnittgrösse (en), Schnittgrösse (it), Schubfluss (fr), Schubfluss (it), Setzung (en), Setzung (fr), Setzung (it), Torsion (en), Torsion (fr), Torsion (it), Verdrehung (en), Verdrehung (fr), Verdrehung (it), Verformung (en), Verformung (fr), Verformung (it), Verschiebung (en), Verschiebung (fr), Verschiebung (it), Zwängung (it)
 - Fachgebrauch Geotecnica (it.); nicht online eingesehen: Wichte (it)
+- Fachgebrauch Hochbau (nicht online gelesen): First (en), First (fr), First (it), Schneefang (en), Schneefang (fr), Schneefang (it)
 - FOEN/llv.li (Suchergebnis «structure classes (I to III)»): Bauwerksklasse (en)
 - gängige Fachsprache (Eurocode-Terminologie), keine Online-Quelle gelesen: Achse (en), Balken (en), Balken (fr), Balken (it), Bauteil (en), Blech (en), Ecke (en), Einspannung (en), Feld (en), Gelenk (en), Kante (en), Kern (en), Knoten (en), Öffnung (en), Plattenrand (en), Profil (en), Rahmen (en), Rand (en), Rohr (en), Schubwand (en), Stab (en), Steg (en), Stütze (en), Träger (en), Träger (fr), Träger (it)
 - gängige Fachsprache (Eurocode-Terminologie), keine Online-Quelle gelesen (EN 1990 1.5.1.1): Bauwerk (en)

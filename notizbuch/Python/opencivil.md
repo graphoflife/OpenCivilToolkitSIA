@@ -1,5 +1,5 @@
 ---
-erzeugt: c909404e16c9
+erzeugt: 6071f579d1f9
 art: modul
 tags: [modul]
 ---
@@ -57,6 +57,7 @@ alldem die Formelsammlung und diese Seiten.
 - [[opencivil.core]] – das Geruest, auf dem jede Rechnung steht.
 - [[opencivil.decke]] – Stahlbetondecken nach der Streifenmethode.
 - [[opencivil.durchstanzen]] – der Durchstanznachweis nach SIA 262:2025, 4.3.6.
+- [[opencivil.einwirkungen]] – Lasten, die der Ort und die Form eines Gebäudes geben, nach SIA 261:2020.
 - [[opencivil.erdbeben]] – Erdbeben nach SIA 261:2020, Kapitel 16.
 - [[opencivil.erddruck]] – der Erddruck auf eine Wand, im Schnitt.
 - [[opencivil.ergebnis]] – ein gerechnetes Projekt, wie man es ohne Oberflaeche braucht.

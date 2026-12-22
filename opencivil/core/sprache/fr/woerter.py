@@ -374,6 +374,42 @@ WOERTER: Dict[str, Wort] = {
                    "Eurocode-Terminologie EN 1990/1991 fr/it (aus Fachgebrauch, nicht online "
                    "gelesen)"),
         unsicher="nicht nachgeschlagen, aus dem Fachgebrauch"),
+    "Schnee": Wort(
+        "neige", "neiges", "f",
+        quelle="EN 1991-1-3, Titel und Dachformen (aus Fachgebrauch, nicht online gelesen)",
+        unsicher="nicht nachgeschlagen, aus dem Fachgebrauch"),
+    "Schneelast": Wort(
+        "charge de neige", "charges de neige", "f",
+        quelle="EN 1991-1-3, Titel und Dachformen (aus Fachgebrauch, nicht online gelesen)",
+        unsicher="nicht nachgeschlagen, aus dem Fachgebrauch"),
+    "Dach": Wort(
+        "toiture", "toitures", "f",
+        quelle="EN 1991-1-3, Titel und Dachformen (aus Fachgebrauch, nicht online gelesen)",
+        unsicher="nicht nachgeschlagen, aus dem Fachgebrauch; Auch «toit» (m)."),
+    "Flachdach": Wort(
+        "toiture plate", "toitures plates", "f",
+        quelle="EN 1991-1-3, Titel und Dachformen (aus Fachgebrauch, nicht online gelesen)",
+        unsicher="nicht nachgeschlagen, aus dem Fachgebrauch"),
+    "Satteldach": Wort(
+        "toiture à deux versants", "toitures à deux versants", "f",
+        quelle="EN 1991-1-3, Titel und Dachformen (aus Fachgebrauch, nicht online gelesen)",
+        unsicher="nicht nachgeschlagen, aus dem Fachgebrauch; In der Schweiz auch «toit à deux pans»."),
+    "Pultdach": Wort(
+        "toiture à un versant", "toitures à un versant", "f",
+        quelle="EN 1991-1-3, Titel und Dachformen (aus Fachgebrauch, nicht online gelesen)",
+        unsicher="nicht nachgeschlagen, aus dem Fachgebrauch; In der Schweiz auch «toit à un pan»."),
+    "First": Wort(
+        "faîte", "faîtes", "m",
+        quelle="Fachgebrauch Hochbau (nicht online gelesen)",
+        unsicher="nicht nachgeschlagen, aus dem Fachgebrauch; Auch «faîtage»."),
+    "Schneefang": Wort(
+        "pare-neige", "pare-neige", "m",
+        quelle="Fachgebrauch Hochbau (nicht online gelesen)",
+        unsicher="nicht nachgeschlagen, aus dem Fachgebrauch; Auch «arrêt de neige»."),
+    "Meereshöhe": Wort(
+        "altitude", "altitudes", "f",
+        quelle="EN 1991-1-3, Titel und Dachformen (aus Fachgebrauch, nicht online gelesen)",
+        unsicher="nicht nachgeschlagen, aus dem Fachgebrauch"),
     "Erdbeben": Wort(
         "séisme", "séismes", "m",
         quelle="https://www.bafu.admin.ch/fr/nouvelles-constructions"),

@@ -41,6 +41,7 @@ from opencivil.projekt.durchstanzen import DurchstanzEintrag
 from opencivil.projekt.eintraege import MaterialEintrag, angehaengt
 from opencivil.projekt.erdbeben import ErdbebenEintrag
 from opencivil.projekt.erddruck import ErddruckEintrag
+from opencivil.projekt.schnee_wind import SchneeWindEintrag
 from opencivil.projekt.fachwerkmodell import FachwerkmodellEintrag
 from opencivil.projekt.fundament import EinzelfundamentEintrag, StreifenfundamentEintrag
 from opencivil.projekt.grundbruch import GrundbruchEintrag
@@ -440,6 +441,15 @@ class Baukasten:
         Masse in m, Winkel in Grad, Auflasten in kN/m².
         """
         return self._anlegen("erddruecke", name, felder)
+
+    def lastgebaeude(self, name: str, **felder: Any) -> SchneeWindEintrag:
+        """
+        Ein Gebäude für seine Lasten aus Schnee, mit den Vorgaben der
+        Oberfläche. Alles Weitere -- ``H_M``, ``zuschlag="+200"``,
+        ``dachform="flach"``, ``hoehensprung="mit"`` ... -- geht als
+        Stichwort an den Eintrag; Höhen und Masse in m, Winkel in Grad.
+        """
+        return self._anlegen("schnee_wind", name, felder)
 
     def gebaeude(self, name: str, **felder: Any) -> ErdbebenEintrag:
         """

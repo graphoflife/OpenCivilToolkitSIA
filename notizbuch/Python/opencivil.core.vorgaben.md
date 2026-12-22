@@ -1,5 +1,5 @@
 ---
-erzeugt: 7748c25c5428
+erzeugt: 043db47b6c5a
 art: modul
 tags: [modul]
 ---
@@ -202,6 +202,7 @@ Wie eine Stellung im Katalog heisst: ihr Wert – ja und nein wie in JavaScript.
 - [[opencivil.boeschung.erdbeben]]
 - [[opencivil.boeschung.verfahren]]
 - [[opencivil.durchstanzen.stelle]]
+- [[opencivil.einwirkungen.werk]]
 - [[opencivil.erdbeben.ersatzkraft]]
 - [[opencivil.erddruck.werk]]
 - [[opencivil.fachwerkmodell.verfahren]]

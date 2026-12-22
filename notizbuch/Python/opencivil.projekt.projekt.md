@@ -1,5 +1,5 @@
 ---
-erzeugt: 3fc78ff76577
+erzeugt: c7cb31e55fc2
 art: modul
 tags: [modul]
 ---
@@ -37,6 +37,7 @@ Die vollstaendige, speicherbare Beschreibung eines Projekts.
 - `materialien: List[MaterialEintrag] = field(default_factory=list)`
 - `querschnitte: List[QuerschnittEintrag] = field(default_factory=list)`
 - `querschnittsanalysen: List[QuerschnittsanalyseEintrag] = field(default_factory=list)` – Gezeichnete Querschnitte: Polygone, Bewehrung, Schubwände.
+- `schnee_wind: List[SchneeWindEintrag] = field(default_factory=list)` – Gebäude an ihrem Ort, für ihre Lasten aus Schnee nach SIA 261.
 - `balkensysteme: List[BalkensystemEintrag] = field(default_factory=list)` – Ebene Rahmen: Knoten, Stäbe, Lager, Lasten, Lastfälle.
 - `balkensysteme3d: List[Balkensystem3dEintrag] = field(default_factory=list)` – Rahmen im Raum: wie die ebenen, mit x, y und z und Torsion.
 - `balkensysteme_analytisch: List[BalkensystemAnalytischEintrag] = field(default_factory=list)` – Ebene Rahmen in Zeichen – Vielfache von L, EI, EA, q, F und M –, mit Formeln als Ergebnis.
@@ -472,6 +473,7 @@ Jeder Nachweis einmal laut – gebaut in [[opencivil.projekt.beispiele|.beispiel
 - [[opencivil.projekt.pfahl]]
 - [[opencivil.projekt.platte]]
 - [[opencivil.projekt.querschnittsanalyse]]
+- [[opencivil.projekt.schnee_wind]]
 - [[opencivil.projekt.setzung]]
 - [[opencivil.projekt.skript]]
 

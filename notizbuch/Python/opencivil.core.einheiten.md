@@ -1,5 +1,5 @@
 ---
-erzeugt: de12c859771c
+erzeugt: 3b28ed3e743e
 art: modul
 tags: [modul]
 ---
@@ -493,6 +493,8 @@ print(erg.einheiten)       # {'f_ck': N/mm^2, 'gamma_c': -}
 - [[opencivil.durchstanzen.nachweis]]
 - [[opencivil.durchstanzen.rotation]]
 - [[opencivil.durchstanzen.stelle]]
+- [[opencivil.einwirkungen.herleitung]]
+- [[opencivil.einwirkungen.werk]]
 - [[opencivil.erdbeben.ersatzkraft]]
 - [[opencivil.erdbeben.kern]]
 - [[opencivil.erdbeben.standort]]
@@ -605,6 +607,7 @@ print(erg.einheiten)       # {'f_ck': N/mm^2, 'gamma_c': -}
 - [[opencivil.projekt.qa_elemente]]
 - [[opencivil.projekt.qa_lastfaelle]]
 - [[opencivil.projekt.querschnittsanalyse]]
+- [[opencivil.projekt.schnee_wind]]
 - [[opencivil.projekt.schubfluss]]
 - [[opencivil.projekt.setzung]]
 - [[opencivil.projekt.spannglieder]]
@@ -638,5 +641,6 @@ print(erg.einheiten)       # {'f_ck': N/mm^2, 'gamma_c': -}
 - [[opencivil.web.grundbruchdaten]]
 - [[opencivil.web.loesungsdaten]]
 - [[opencivil.web.pfahldaten]]
+- [[opencivil.web.schneewinddaten]]
 - [[opencivil.web.setzungsdaten]]
 - [[opencivil.web.werkstoffkurven]]

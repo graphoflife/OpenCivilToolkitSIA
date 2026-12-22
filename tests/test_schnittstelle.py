@@ -375,7 +375,8 @@ class TestAngabengruppen(unittest.TestCase):
         gruppen = self.gruppen()
         # Zwei Kästen der Platte, einer des Unterzugs, vier des Fundaments,
         # sechs seiner Setzung, acht des Pfahls, fünf des Wohnhauses,
-        # dazu einer seines Kerns, und je fünf der beiden Wände im Erddruck
+        # dazu einer seines Kerns, drei der Halle im Schnee, und je fünf der
+        # beiden Wände im Erddruck
         # -- das «Fundament» der Setzung heisst wie das des Grundbruchs, die
         # dritte Schicht des Pfahls wie die der Setzung, die Schichten der
         # Kellerwand wie die des Pfahls, ihr Grundwasser wie das des Pfahls,
@@ -383,10 +384,10 @@ class TestAngabengruppen(unittest.TestCase):
         # in einer Liste.
         self.assertEqual(sorted(gruppen),
                          ["Abmessungen – Beton C30/37", "Bemessung", "Boden",
-                          "Bruttoquerschnitt", "Fundament", "Gelände und Auflast",
+                          "Bruttoquerschnitt", "Dach", "Fundament", "Gebäude", "Gelände und Auflast",
                           "Gelände und Grundwasser", "Geschoss 1: EG",
                           "Geschoss 2: 1. OG", "Geschoss 3: 2. OG", "Geschoss 4: Dach",
-                          "Grundwasser", "Kern «Kern aus vier Wänden»", "Nachweis", "Pfahl",
+                          "Grundwasser", "Kern «Kern aus vier Wänden»", "Nachweis", "Ort", "Pfahl",
                           "Pressung in der Sohle",
                           "Querlast", "Querschnitt", "Schicht 1: Auffüllung",
                           "Schicht 1: Kies, sandig", "Schicht 1: Moräne",
@@ -619,6 +620,7 @@ class TestAngabengruppen(unittest.TestCase):
             *(f"erdbeben.h1.kern.a2.{n}" for n in ("I_y", "I_z", "I_yz")),
             *(f"erddruck.{k}.{n}" for k in ("k1", "k2")
               for n in ("H", "alpha", "beta", "q_G", "q_Q")),
+            *(f"schnee_wind.v1.{n}" for n in ("H_M", "b", "d", "alpha_1", "alpha_2", "C_T")),
             "erddruck.k1.t_w", "erddruck.k1.gamma_GQ", "erddruck.k1.gamma_W",
             "erddruck.k2.gamma_M",
             *(f"erddruck.k1.{n}_{i}" for i in (1, 2)

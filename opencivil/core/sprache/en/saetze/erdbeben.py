@@ -13,7 +13,7 @@ SAETZE: Dict[str, str] = {
     "Anteil der ungerissenen Biegesteifigkeit": "Share of the uncracked [Biegesteifigkeit:sg]",
     "Aufriss regelmässig": "Regular in elevation",
     "Auslenkung des Dachs, die Gewichte waagrecht in {r} auf den Kern":
-        "[Verschiebung:Sg] of the roof, the weights acting horizontally in {r} on the [Kern:sg]",
+        "[Verschiebung:Sg] of the [Dach:sg], the weights acting horizontally in {r} on the [Kern:sg]",
     "Beiwert der Nutzlast, quasi-ständig": "Coefficient of the [Nutzlast:sg], quasi-permanent",
     "Erfüllungsgrad Ersatzkraftverfahren in {r}":
         "[Erfüllungsgrad:Sg] of the [Ersatzkraftverfahren:sg] in {r}",
@@ -66,14 +66,14 @@ SAETZE: Dict[str, str] = {
         "T₁ = 2·√u: u ist die Auslenkung des Dachs, wenn die Gewichte der Geschosse waagrecht auf "
         "den Kern wirken (40)"):
         (
-            "T₁ = 2·√u: u is the [Verschiebung:sg] of the roof when the weights of the "
+            "T₁ = 2·√u: u is the [Verschiebung:sg] of the [Dach:sg] when the weights of the "
             "[Geschoss:pl] act horizontally on the [Kern:sg] (40)"),
     "T₁ je Richtung selbst angeben, etwa nach Rayleigh (16.5.2.3)":
         "Enter T₁ per direction yourself, e.g. according to Rayleigh (16.5.2.3)",
     "Verhaltensbeiwert": "[Verhaltensbeiwert:Sg]",
     "Verhaltensbeiwert in {r}": "[Verhaltensbeiwert:Sg] in {r}",
     "Wohn- und Büroflächen 0.3; Versammlung und Verkauf 0.6; Lager 0.8; Dächer 0":
-        "Residential and office areas 0.3; assembly and retail 0.6; storage 0.8; roofs 0",
+        "Residential and office areas 0.3; assembly and retail 0.6; storage 0.8; [Dach:pl] 0",
     "Wohn-, Büro- und Gewerbebauten, Industrie, Parkhäuser – alle übrigen Bauwerke":
         (
             "Residential, office and commercial [Gebäude:pl], industry, car parks – all other "
@@ -164,9 +164,9 @@ SAETZE: Dict[str, str] = {
         "Auslenkung des Dachs aus einem Geschoss – nach dem Arbeitssatz, M aus den Gewichten, a "
         "aus einer Kraft 1 am Dach"):
         (
-            "[Verschiebung:Sg] of the roof from one [Geschoss:sg] – by the principle of virtual "
-            "work, M from the weights, a from a force of 1 at the roof"),
-    "Auslenkung des Dachs in {r}": "[Verschiebung:Sg] of the roof in {r}",
+            "[Verschiebung:Sg] of the [Dach:sg] from one [Geschoss:sg] – by the principle of virtual "
+            "work, M from the weights, a from a force of 1 at the [Dach:sg]"),
+    "Auslenkung des Dachs in {r}": "[Verschiebung:Sg] of the [Dach:sg] in {r}",
     "Auslenkung je Geschoss in {r}, von unten – u: an der Decke darunter, o: an seiner":
         (
             "[Verschiebung:Sg] per [Geschoss:sg] in {r}, from the bottom – u: at the [Decke:sg] "

@@ -5,6 +5,15 @@ oder Italienisch spricht. Die Fachwörter selbst stehen im [[Lexikon]]; was
 geklärt ist, kommt hier heraus. Der Bericht des Startbeispiels in jeder
 Sprache liegt als Vorlage in `tests/schnappschuss/beispiel.{en,fr,it}.md`.
 
+- [ ] **Schnee und Wind** (2026-12-22): neu im Lexikon Schnee, Schneelast,
+      Dach, Flachdach, Satteldach (en «duopitch roof», fr «toiture à deux
+      versants», it «tetto a due falde»), Pultdach, First, Schneefang (en
+      «snow guard», fr «pare-neige», it «paraneve») und Meereshöhe, alle
+      aus dem Fachgebrauch. Dazu «verweht» als «blown off», «balayé»,
+      «spazzato», der Höhensprung als «step in height», «décrochement»,
+      «salto di quota» und der Zuschlag als «increment», «supplément»,
+      «supplemento».
+
 - [ ] **Neuer Begriff [Expositionsklasse]:** en «exposure class», fr
       «classe d’exposition», it «classe di esposizione» – aus einer Suche
       im Netz, nicht an der Norm geprüft, im Lexikon darum unsicher.

@@ -54,6 +54,22 @@ export const ARTEN = [
     nachweise: true,
   },
   {
+    // Ohne Nachweis: die Lasten stehen als Kennzahlen in der Zusammenfassung,
+    // für die Tragwerke, die sie tragen.
+    art: 'schnee_wind',
+    liste: 'schnee_wind',
+    vorsilbe: 'v',
+    bereich: 'tragwerke',
+    zeichen: 'schnee_wind',
+    knopf: t('Schnee und Wind'),
+    titel: t('Schnee und Wind'),
+    bezeichnung: t('Lasten aus Schnee und Wind'),
+    einzahl: t('Gebäude'),
+    plus: t('Gebäude hinzufügen'),
+    leer: t('kein Gebäude'),
+    nachweise: false,
+  },
+  {
     art: 'balkensystem',
     liste: 'balkensysteme',
     vorsilbe: 'r',

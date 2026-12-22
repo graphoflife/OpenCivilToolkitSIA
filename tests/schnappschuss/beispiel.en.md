@@ -1,6 +1,6 @@
 # Beispiel
 
-250 calculations carried out, 373 values determined.
+257 calculations carried out, 385 values determined.
 
 ## Derivation
 
@@ -1674,6 +1674,138 @@ $$
 $$
 N_{Rd}^{-} = -111689.7\,\mathrm{kN}
 $$
+
+### Snow and wind: Hall with duopitch roof
+
+**Altitude of the site** *(SIA 261:2020, Annex D)*
+
+$$
+H_M = 600\,\mathrm{m}
+$$
+
+**Width of the building along the ridge**
+
+$$
+b = 30\,\mathrm{m}
+$$
+
+**Depth of the building across the ridge**
+
+$$
+d = 15\,\mathrm{m}
+$$
+
+**Pitch of the left roof side** *(SIA 261:2020, 5.2.3, figure 2)*
+
+$$
+\alpha_1 = 20{}^{\circ}
+$$
+
+**Pitch of the right roof side** *(SIA 261:2020, 5.2.3, figure 2)*
+
+$$
+\alpha_2 = 45{}^{\circ}
+$$
+
+**Thermal coefficient** *(SIA 261:2020, 5.2.5)*
+
+$$
+C_T = 1
+$$
+
+#### Snow on the terrain
+
+> **Assumption:** The snow load acts vertically and applies per m² of plan view, not per m² of roof surface (SIA 261:2020, 5.2.2, eq. (9)). All values are characteristic, without a load factor.
+
+> **Assumption:** The increment to the altitude is read off the map (SIA 261:2020, Annex D); the tool does not know the map and does not check it.
+
+**Reference altitude** *(SIA 261:2020, Annex D)*
+
+$$
+h_0 = H_M + \Delta h_0 = 600\,\mathrm{m} + 0\,\mathrm{m} = 600\,\mathrm{m}
+$$
+
+**Snow load on horizontal terrain** *(SIA 261:2020, 5.2.6, eq. (10))*
+
+$$
+\begin{aligned}
+  s_k &= \max\left\{\left[1 + \left(\frac{h_0}{350}\right)^2\right] \cdot 0.4;\ 0.9\right\} \\
+  &= \max\left\{\left[1 + \left(\frac{600}{350}\right)^2\right] \cdot 0.4;\ 0.9\right\} \\
+  &= 1.58\,\mathrm{kN}/\mathrm{m}^{2} \quad \left(h_0\ \text{in}\ \mathrm{m}\right)
+\end{aligned}
+$$
+
+#### Snow on the roof
+
+**Exposure coefficient, wind exposure normal** *(SIA 261:2020, 5.2.4)*
+
+$$
+C_e = 1
+$$
+
+**Roof shape coefficient: Roof, left** *(SIA 261:2020, 5.2.3, figure 2)*
+
+$$
+\begin{aligned}
+  \mu_{1,1} &= 0.8 \cdot \min\left[\max\left(\frac{60 - \alpha_1}{30};\ 0\right);\ 1\right] \\
+  &= 0.8 \cdot \min\left[\max\left(\frac{60 - 20}{30};\ 0\right);\ 1\right] \\
+  &= 0.8 \quad \left(\alpha_1\ \text{in}\ {}^{\circ}\right)
+\end{aligned}
+$$
+
+**Snow load: Roof, left** *(SIA 261:2020, 5.2.2, eq. (9))*
+
+$$
+q_{k,1} = \mu_{1,1} \cdot C_e \cdot C_T \cdot s_k = 0.8 \cdot 1 \cdot 1 \cdot 1.58\,\mathrm{kN}/\mathrm{m}^{2} = 1.26\,\mathrm{kN}/\mathrm{m}^{2}
+$$
+
+**Roof shape coefficient: Roof, right** *(SIA 261:2020, 5.2.3, figure 2)*
+
+$$
+\begin{aligned}
+  \mu_{1,2} &= 0.8 \cdot \min\left[\max\left(\frac{60 - \alpha_2}{30};\ 0\right);\ 1\right] \\
+  &= 0.8 \cdot \min\left[\max\left(\frac{60 - 45}{30};\ 0\right);\ 1\right] \\
+  &= 0.4 \quad \left(\alpha_2\ \text{in}\ {}^{\circ}\right)
+\end{aligned}
+$$
+
+**Snow load: Roof, right** *(SIA 261:2020, 5.2.2, eq. (9))*
+
+$$
+q_{k,2} = \mu_{1,2} \cdot C_e \cdot C_T \cdot s_k = 0.4 \cdot 1 \cdot 1 \cdot 1.58\,\mathrm{kN}/\mathrm{m}^{2} = 0.63\,\mathrm{kN}/\mathrm{m}^{2}
+$$
+
+**Load models, q in kN/m²**
+
+| Load model | Roof, left | Roof, right |
+| ---: | ---: | ---: |
+| 1, uniform | $1.26$ | $0.63$ |
+| 2, left side blown off | $0.63$ | $0.63$ |
+| 2, right side blown off | $1.26$ | $0.32$ |
+
+#### Reduction factors
+
+**Reduction factor, rare** *(SIA 260:2013, table 2)*
+
+$$
+\psi_0 = \max\left(1 - \frac{60}{h_0};\ 0\right) = \max\left(1 - \frac{60}{600};\ 0\right) = 0.9 \quad \left(h_0\ \text{in}\ \mathrm{m}\right)
+$$
+
+**Reduction factor, frequent** *(SIA 260:2013, table 2)*
+
+$$
+\psi_1 = \max\left(1 - \frac{250}{h_0};\ 0\right) = \max\left(1 - \frac{250}{600};\ 0\right) = 0.58 \quad \left(h_0\ \text{in}\ \mathrm{m}\right)
+$$
+
+**Reduction factor, quasi-permanent** *(SIA 260:2013, table 2)*
+
+$$
+\psi_2 = \max\left(1 - \frac{1000}{h_0};\ 0\right) = \max\left(1 - \frac{1000}{600};\ 0\right) = 0 \quad \left(h_0\ \text{in}\ \mathrm{m}\right)
+$$
+
+#### Not calculated
+
+> **Note:** Not included are the load patterns of adjoining duopitch roofs and of curved roofs (SIA 261:2020, figure 3).
 
 ### Beam system: Rahmen
 
@@ -5123,6 +5255,50 @@ $$
 M_{Rd} = \sqrt{M_{y,Rd}^{2} + M_{z,Rd}^{2}}
 $$
 
+### Snow and wind
+
+**Reference altitude** *(SIA 261:2020, Annex D)*
+
+$$
+h_0 = H_M + \Delta h_0
+$$
+
+**Snow load on horizontal terrain** *(SIA 261:2020, 5.2.6, eq. (10))*
+
+$$
+s_k = \max\left\{\left[1 + \left(\frac{h_0}{350}\right)^2\right] \cdot 0.4;\ 0.9\right\} \quad \left(h_0\ \text{in}\ \mathrm{m}\right)
+$$
+
+**Roof shape coefficient: Roof, left** *(SIA 261:2020, 5.2.3, figure 2)*
+
+$$
+\mu_{1,1} = 0.8 \cdot \min\left[\max\left(\frac{60 - \alpha_1}{30};\ 0\right);\ 1\right] \quad \left(\alpha_1\ \text{in}\ {}^{\circ}\right)
+$$
+
+**Snow load: Roof, left** *(SIA 261:2020, 5.2.2, eq. (9))*
+
+$$
+q_{k,1} = \mu_{1,1} \cdot C_e \cdot C_T \cdot s_k
+$$
+
+**Reduction factor, rare** *(SIA 260:2013, table 2)*
+
+$$
+\psi_0 = \max\left(1 - \frac{60}{h_0};\ 0\right) \quad \left(h_0\ \text{in}\ \mathrm{m}\right)
+$$
+
+**Reduction factor, frequent** *(SIA 260:2013, table 2)*
+
+$$
+\psi_1 = \max\left(1 - \frac{250}{h_0};\ 0\right) \quad \left(h_0\ \text{in}\ \mathrm{m}\right)
+$$
+
+**Reduction factor, quasi-permanent** *(SIA 260:2013, table 2)*
+
+$$
+\psi_2 = \max\left(1 - \frac{1000}{h_0};\ 0\right) \quad \left(h_0\ \text{in}\ \mathrm{m}\right)
+$$
+
 ### Cross-sections of the members
 
 **Cross-section area, “Stütze 300×300” (Rectangle)**
@@ -6026,6 +6202,19 @@ No verification carried out.
 | Relative depth of the compression zone, tension on the left | $\left(x/d\right)_{z}^{+}$ | $0.021$ |
 | Relative depth of the compression zone, tension on the right | $\left(x/d\right)_{z}^{-}$ | $0.021$ |
 
+### Hall with duopitch roof
+
+**Key figures**
+
+| Key figure | Symbol | Value |
+| :--- | :--- | ---: |
+| Snow load on the terrain | $s_k$ | $1.58\,\mathrm{kN}/\mathrm{m}^{2}$ |
+| Snow: Roof, left | $q_{k,1}$ | $1.26\,\mathrm{kN}/\mathrm{m}^{2}$ |
+| Snow: Roof, right | $q_{k,2}$ | $0.63\,\mathrm{kN}/\mathrm{m}^{2}$ |
+| Reduction factor, rare | $\psi_0$ | $0.9$ |
+| Reduction factor, frequent | $\psi_1$ | $0.58$ |
+| Reduction factor, quasi-permanent | $\psi_2$ | $0$ |
+
 ### Fundament Stütze
 
 **Foundation data**
@@ -6512,6 +6701,18 @@ All verifications performed are satisfied.
 | Degree of compliance, Restraint in bending – tension at bottom | $\alpha_{eff,ZB,\text{Zug unten}}$ | $1.70$ |  | calculated |
 | Centroid, y | $y_S$ | $6000$ | mm | calculated |
 | Centroid, z | $z_S$ | $5000$ | mm | calculated |
+| Thermal coefficient | $C_T$ | $1$ |  | Default |
+| Altitude of the site | $H_M$ | $600$ | m | Default |
+| Pitch of the left roof side | $\alpha_1$ | $20$ | ° | Default |
+| Pitch of the right roof side | $\alpha_2$ | $45$ | ° | Default |
+| Width of the building along the ridge | $b$ | $30$ | m | Default |
+| Depth of the building across the ridge | $d$ | $15$ | m | Default |
+| Reduction factor, rare | $\psi_0$ | $0.9$ |  | calculated |
+| Reduction factor, frequent | $\psi_1$ | $0.58$ |  | calculated |
+| Reduction factor, quasi-permanent | $\psi_2$ | $0$ |  | calculated |
+| Snow load: Roof, left | $q_{k,1}$ | $1.26$ | kN/m² | calculated |
+| Snow load: Roof, right | $q_{k,2}$ | $0.63$ | kN/m² | calculated |
+| Snow load on horizontal terrain | $s_k$ | $1.58$ | kN/m² | calculated |
 | Width of the foundation | $B$ | $2$ | m | Default |
 | Length of the foundation | $L$ | $2.5$ | m | Default |
 | M\_E value of Layer 1, first loading | $M_{E,1}$ | $60$ | MN/m² | calculated |

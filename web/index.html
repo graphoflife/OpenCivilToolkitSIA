@@ -18,7 +18,7 @@
   <link rel="stylesheet" href="./css/40-bericht.css?v=d3056883ca47">
   <link rel="stylesheet" href="./css/60-zeichenfenster.css?v=46ced8ce8fcb">
   <link rel="stylesheet" href="./css/70-notizbuch.css?v=3522d0ea3707">
-  <link rel="stylesheet" href="./css/80-skizzen.css?v=77d800f328c0">
+  <link rel="stylesheet" href="./css/80-skizzen.css?v=a7b08af47328">
   <link rel="stylesheet" href="./css/90-python.css?v=bec24d055c16">
   <script type="importmap">
   {
@@ -30,8 +30,8 @@
       "./js/analytisch.js": "./js/analytisch.js?v=6baaba5c5d46",
       "./js/api.js": "./js/api.js?v=e42e90bc909a",
       "./js/app.js": "./js/app.js?v=bfdf03223490",
-      "./js/apps.js": "./js/apps.js?v=2038fefdf161",
-      "./js/arten.js": "./js/arten.js?v=4f1f4262a0db",
+      "./js/apps.js": "./js/apps.js?v=16c1a39f489a",
+      "./js/arten.js": "./js/arten.js?v=eca1524d51e6",
       "./js/balkensystem.js": "./js/balkensystem.js?v=c3a05fa0dc39",
       "./js/baum.js": "./js/baum.js?v=bda1272c3e0a",
       "./js/bausteine.js": "./js/bausteine.js?v=4abde3a7635d",
@@ -144,8 +144,9 @@
       "./js/qa_vorlagen.js": "./js/qa_vorlagen.js?v=ee2bd0bd03a6",
       "./js/qa_zeichnung.js": "./js/qa_zeichnung.js?v=b93f3099a755",
       "./js/querschnittsanalyse.js": "./js/querschnittsanalyse.js?v=76415b2234e7",
+      "./js/schnee_wind.js": "./js/schnee_wind.js?v=31e9454fce8f",
       "./js/setzung.js": "./js/setzung.js?v=666133b64242",
-      "./js/sinnbilder.js": "./js/sinnbilder.js?v=5a805684b2a0",
+      "./js/sinnbilder.js": "./js/sinnbilder.js?v=25eb792e58d1",
       "./js/sinnbilder_balkensystem.js": "./js/sinnbilder_balkensystem.js?v=5dd5e79f5dd3",
       "./js/sinnbilder_boeschung.js": "./js/sinnbilder_boeschung.js?v=e375c2d6f083",
       "./js/sinnbilder_decke.js": "./js/sinnbilder_decke.js?v=6a92cfbfa94f",
@@ -159,19 +160,21 @@
       "./js/sinnbilder_pfahl.js": "./js/sinnbilder_pfahl.js?v=16e0fb0c83d1",
       "./js/sinnbilder_platte.js": "./js/sinnbilder_platte.js?v=c32d77f9d165",
       "./js/sinnbilder_querschnittsanalyse.js": "./js/sinnbilder_querschnittsanalyse.js?v=5952695b3b0b",
+      "./js/sinnbilder_schnee_wind.js": "./js/sinnbilder_schnee_wind.js?v=8e8f02a8d242",
       "./js/sinnbilder_setzung.js": "./js/sinnbilder_setzung.js?v=bcf09064d076",
       "./js/spannungsbild.js": "./js/spannungsbild.js?v=92b5e19c7031",
       "./js/sprache.js": "./js/sprache.js?v=bfd6b0eafa96",
       "./js/standort.js": "./js/standort.js?v=76c1d602582d",
+      "./js/sw_zeichnung.js": "./js/sw_zeichnung.js?v=057597f04704",
       "./js/sz_zeichnung.js": "./js/sz_zeichnung.js?v=f65d61727b3c",
       "./js/variablen.js": "./js/variablen.js?v=7af545f1ee32",
       "./js/zeichnen.js": "./js/zeichnen.js?v=d91a92918ea8",
       "./js/zustand.js": "./js/zustand.js?v=576f897ee775",
-      "./kern/notizbuch.json": "./kern/notizbuch.json?v=4b0525ecfcef",
-      "./kern/quellen.json": "./kern/quellen.json?v=aeaaab12c8cc",
-      "./sprachen/en.json": "./sprachen/en.json?v=bccf77217846",
-      "./sprachen/fr.json": "./sprachen/fr.json?v=a620de5e04ee",
-      "./sprachen/it.json": "./sprachen/it.json?v=94c7d93dd3b2"
+      "./kern/notizbuch.json": "./kern/notizbuch.json?v=e5bfe0176cd1",
+      "./kern/quellen.json": "./kern/quellen.json?v=a67e6e943fab",
+      "./sprachen/en.json": "./sprachen/en.json?v=2b5f2dd98f21",
+      "./sprachen/fr.json": "./sprachen/fr.json?v=e529ec70d678",
+      "./sprachen/it.json": "./sprachen/it.json?v=279b1725ac67"
     }
   }
   </script>
@@ -256,7 +259,7 @@
      in «Über» und die Einstellungen und zeigt nach einer Freigabe einmal,
      was neu ist. -->
 <!-- Fassung: geschrieben von «python3 -m opencivil.web.bruecke», nicht von Hand ändern -->
-<template id="fassung" data-fassung="1.4.2" data-datenfassung="8">
+<template id="fassung" data-fassung="1.4.2" data-datenfassung="9">
   <a href="https://github.com/graphoflife/OpenCivilToolkitSIA/releases" target="_blank" rel="noopener noreferrer">alle Fassungen</a>
   <ul lang="de">
     <li>Links steht bei jedem Eintrag ein Punkt: grün und rund, wenn alle Nachweise erfüllt sind, rot und auf der Spitze, wenn einer nicht erfüllt oder eine Eingabe falsch ist, grau und hohl, wenn noch etwas fehlt. Ein roter Punkt auf dem Knopf einer App sagt, dass dort etwas rot ist.</li>

@@ -14,6 +14,7 @@ from opencivil.core.einheiten import EINHEITSLOS, M
 from opencivil.core.vorgaben import Feld, Gruppe, mit_index
 from opencivil.durchstanzen.flaeche import Lage, Stuetzenform
 from opencivil.durchstanzen.stelle import KeArt, Naeherungsstufe, Plattenart
+from opencivil.einwirkungen.schnee import Dachform, Hoehensprung
 from opencivil.erddruck.wand import Erddruckart
 from opencivil.erddruck.werk import Grundwasser
 from opencivil.geotechnik.verhalten import Verhalten
@@ -168,6 +169,15 @@ class TestMaskeWieHerleitung(unittest.TestCase):
                     erwartet += [(f"Schicht {i}: {schicht['name']}", f"{feld}_{i}")
                                  for _, feld in maske("erddruckschicht", schicht)]
                 self.assertEqual(erwartet, herleitung(p.aufbauen().objekte("erddruck")[k.kennung]))
+
+    def test_schnee_und_wind(self):
+        """Jede Dachform, mit und ohne Höhensprung."""
+        for form, sprung in itertools.product(Dachform, Hoehensprung):
+            with self.subTest(form=form, sprung=sprung):
+                p = Projekt(name="Probe")
+                v = p.lastgebaeude("V", dachform=form.value, hoehensprung=sprung.value)
+                self.assertEqual(maske("schneewind", v.als_dict()),
+                                 herleitung(p.aufbauen().objekte("schnee_wind")[v.kennung]))
 
     def test_mauerwerk(self):
         """

@@ -83,6 +83,7 @@ class TestFormelsammlung(unittest.TestCase):
         self.assertEqual(art["Mauerwerk"], "mauerwerk")
         self.assertEqual(art["Böschung"], "boeschung")
         self.assertEqual(art["Erddruck"], "erddruck")
+        self.assertEqual(art["Schnee und Wind"], "schnee_wind")
         # Was beide Fundamente rechnen, steht beim ersten, dem Einzelfundament.
         for name in ("Resultierende im Kern", "Obere Bewehrung", "Durchstanzen der Bodenplatte"):
             with self.subTest(thema=name):
@@ -96,7 +97,7 @@ class TestFormelsammlung(unittest.TestCase):
                           "fluessigkeit", "querschnitt", "querschnittsanalyse",
                           "balkensystem", "balkensystem_analytisch", "decke", "durchstanzen",
                           "grundbruch", "setzung", "pfahl", "erdbeben", "fachwerkmodell", "mauerwerk",
-                          "boeschung", "erddruck", "einzelfundament", "streifenfundament"})
+                          "boeschung", "erddruck", "schnee_wind", "einzelfundament", "streifenfundament"})
 
     def test_die_linien_der_analysen_stehen_darin(self):
         """

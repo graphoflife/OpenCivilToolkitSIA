@@ -95,6 +95,12 @@
       "bereich": "Querschnittsanalyse"
     },
     {
+      "name": "Schnee und Wind",
+      "pfad": "Formelsammlung/Themen/Schnee und Wind.md",
+      "art": "thema",
+      "bereich": "Schnee und Wind"
+    },
+    {
       "name": "Stabquerschnitte",
       "pfad": "Formelsammlung/Themen/Stabquerschnitte.md",
       "art": "thema",
@@ -1580,6 +1586,17 @@
       ]
     },
     {
+      "name": "Bezugshöhe der Schneelast",
+      "pfad": "Formelsammlung/Formeln/Bezugshöhe der Schneelast.md",
+      "art": "formel",
+      "zeichen": [
+        "h_0"
+      ],
+      "themen": [
+        "Schnee und Wind"
+      ]
+    },
+    {
       "name": "Bezugswert der Knicklänge einer Wand",
       "pfad": "Formelsammlung/Formeln/Bezugswert der Knicklänge einer Wand.md",
       "art": "formel",
@@ -1858,6 +1875,28 @@
       "zeichen": [],
       "themen": [
         "Querschnittsanalyse"
+      ]
+    },
+    {
+      "name": "Dachformbeiwert grosser flacher Dächer",
+      "pfad": "Formelsammlung/Formeln/Dachformbeiwert grosser flacher Dächer.md",
+      "art": "formel",
+      "zeichen": [
+        "\\mu_1"
+      ],
+      "themen": [
+        "Schnee und Wind"
+      ]
+    },
+    {
+      "name": "Dachformbeiwert nach der Neigung",
+      "pfad": "Formelsammlung/Formeln/Dachformbeiwert nach der Neigung.md",
+      "art": "formel",
+      "zeichen": [
+        "\\mu_{1,1}"
+      ],
+      "themen": [
+        "Schnee und Wind"
       ]
     },
     {
@@ -4029,6 +4068,17 @@
       ]
     },
     {
+      "name": "Länge des Dreiecks am Höhensprung",
+      "pfad": "Formelsammlung/Formeln/Länge des Dreiecks am Höhensprung.md",
+      "art": "formel",
+      "zeichen": [
+        "l_s"
+      ],
+      "themen": [
+        "Schnee und Wind"
+      ]
+    },
+    {
       "name": "Längere Seite eines Rechtecks",
       "pfad": "Formelsammlung/Formeln/Längere Seite eines Rechtecks.md",
       "art": "formel",
@@ -5214,6 +5264,19 @@
       ]
     },
     {
+      "name": "Reduktionsbeiwerte des Schnees",
+      "pfad": "Formelsammlung/Formeln/Reduktionsbeiwerte des Schnees.md",
+      "art": "formel",
+      "zeichen": [
+        "\\psi_0",
+        "\\psi_1",
+        "\\psi_2"
+      ],
+      "themen": [
+        "Schnee und Wind"
+      ]
+    },
+    {
       "name": "Reduzierte Kipplänge",
       "pfad": "Formelsammlung/Formeln/Reduzierte Kipplänge.md",
       "art": "formel",
@@ -5570,6 +5633,61 @@
       ],
       "themen": [
         "Knicken und Kippen eines Holzstabs"
+      ]
+    },
+    {
+      "name": "Schneehöhe auf dem Dach",
+      "pfad": "Formelsammlung/Formeln/Schneehöhe auf dem Dach.md",
+      "art": "formel",
+      "zeichen": [
+        "h_S"
+      ],
+      "themen": [
+        "Schnee und Wind"
+      ]
+    },
+    {
+      "name": "Schneelast am Höhensprung",
+      "pfad": "Formelsammlung/Formeln/Schneelast am Höhensprung.md",
+      "art": "formel",
+      "zeichen": [
+        "q_{k,\\max}"
+      ],
+      "themen": [
+        "Schnee und Wind"
+      ]
+    },
+    {
+      "name": "Schneelast auf dem Dach",
+      "pfad": "Formelsammlung/Formeln/Schneelast auf dem Dach.md",
+      "art": "formel",
+      "zeichen": [
+        "q_{k,1}"
+      ],
+      "themen": [
+        "Schnee und Wind"
+      ]
+    },
+    {
+      "name": "Schneelast auf dem Gelände",
+      "pfad": "Formelsammlung/Formeln/Schneelast auf dem Gelände.md",
+      "art": "formel",
+      "zeichen": [
+        "s_k"
+      ],
+      "themen": [
+        "Schnee und Wind"
+      ]
+    },
+    {
+      "name": "Schneeüberhang am Dachrand",
+      "pfad": "Formelsammlung/Formeln/Schneeüberhang am Dachrand.md",
+      "art": "formel",
+      "zeichen": [
+        "Q_{k,\\mathrm{U}}"
+      ],
+      "themen": [
+        "Schnee und Wind"
       ]
     },
     {
@@ -10095,6 +10213,89 @@
       ]
     },
     {
+      "name": "opencivil.einwirkungen",
+      "pfad": "Python/opencivil.einwirkungen.md",
+      "art": "modul",
+      "kurz": "Lasten, die der Ort und die Form eines Gebäudes geben, nach SIA 261:2020.",
+      "stichworte": []
+    },
+    {
+      "name": "opencivil.einwirkungen.herleitung",
+      "pfad": "Python/opencivil.einwirkungen.herleitung.md",
+      "art": "modul",
+      "kurz": "wie ein Gebäude seine Schneelast aufschreibt.",
+      "stichworte": [
+        "zeichen",
+        "schreiben",
+        "_gelaende",
+        "_dach",
+        "lastbilder",
+        "_sprung",
+        "_ueberhang",
+        "_psi"
+      ]
+    },
+    {
+      "name": "opencivil.einwirkungen.hilfe",
+      "pfad": "Python/opencivil.einwirkungen.hilfe.md",
+      "art": "modul",
+      "kurz": "was hinter dem Fragezeichen der Kacheln steht.",
+      "stichworte": []
+    },
+    {
+      "name": "opencivil.einwirkungen.schnee",
+      "pfad": "Python/opencivil.einwirkungen.schnee.md",
+      "art": "modul",
+      "kurz": "die Schneelast nach SIA 261:2020, Kap. 5.",
+      "stichworte": [
+        "Hoehenzuschlag",
+        "Hoehenzuschlag.meter",
+        "Windlage",
+        "Windlage.C_e",
+        "Dachform",
+        "Schneefang",
+        "Hoehensprung",
+        "Schneeort",
+        "Schneeort.h_0",
+        "Dach",
+        "Dach.first",
+        "Dach.fast_waagrecht",
+        "Dach.gross",
+        "Dachseite",
+        "Dachseite.q_halb",
+        "Sprung",
+        "Sprung.q_max",
+        "Ueberhang",
+        "Ueberhang.a",
+        "Schneebefund",
+        "Schneebefund.gerechnet",
+        "s_k",
+        "psi",
+        "mu_1",
+        "seitennamen",
+        "pruefen",
+        "rechne",
+        "_sprung",
+        "_ueberhang"
+      ]
+    },
+    {
+      "name": "opencivil.einwirkungen.werk",
+      "pfad": "Python/opencivil.einwirkungen.werk.md",
+      "art": "modul",
+      "kurz": "ein Gebäude mit seinen Lasten im Rechenwerk.",
+      "stichworte": [
+        "_dach",
+        "Schneerechnung",
+        "Schneerechnung.rechne",
+        "Lastgebaeude",
+        "Lastgebaeude.abschnitt",
+        "Lastgebaeude.vorab",
+        "Lastgebaeude.schnee_aus",
+        "befund_von"
+      ]
+    },
+    {
       "name": "opencivil.erdbeben",
       "pfad": "Python/opencivil.erdbeben.md",
       "art": "modul",
@@ -14119,6 +14320,15 @@
       ]
     },
     {
+      "name": "opencivil.projekt.aufbau.schnee_wind",
+      "pfad": "Python/opencivil.projekt.aufbau.schnee_wind.md",
+      "art": "modul",
+      "kurz": "ein Gebäude mit Schnee und Wind wird Rechnung.",
+      "stichworte": [
+        "bauen"
+      ]
+    },
+    {
       "name": "opencivil.projekt.aufbau.setzung",
       "pfad": "Python/opencivil.projekt.aufbau.setzung.md",
       "art": "modul",
@@ -14267,6 +14477,7 @@
         "Baukasten.pfahl",
         "Baukasten.boeschung",
         "Baukasten.erddruck",
+        "Baukasten.lastgebaeude",
         "Baukasten.gebaeude",
         "Baukasten.skript",
         "Baukasten._anlegen",
@@ -14293,6 +14504,7 @@
         "_setzungen",
         "_pfaehle",
         "_erddruecke",
+        "_lastgebaeude",
         "_gebaeude",
         "_tragwand",
         "_wand",
@@ -14475,6 +14687,7 @@
         "fundamente",
         "fundamente_gewaehlt",
         "_fundament_gewaehlt",
+        "schnee_und_wind",
         "angegebene_datenfassung",
         "datenfassung_von",
         "hochbringen"
@@ -15105,6 +15318,15 @@
         "QuerschnittsanalyseEintrag.spannungsfall",
         "QuerschnittsanalyseEintrag.schubflussfall",
         "QuerschnittsanalyseEintrag.neu"
+      ]
+    },
+    {
+      "name": "opencivil.projekt.schnee_wind",
+      "pfad": "Python/opencivil.projekt.schnee_wind.md",
+      "art": "modul",
+      "kurz": "ein Gebäude für Schnee und Wind, wie die Oberfläche es beschreibt.",
+      "stichworte": [
+        "SchneeWindEintrag"
       ]
     },
     {
@@ -17546,6 +17768,18 @@
       "art": "modul",
       "kurz": "was die Masken der Querschnittsanalyse brauchen.",
       "stichworte": [
+        "katalog"
+      ]
+    },
+    {
+      "name": "opencivil.web.schneewinddaten",
+      "pfad": "Python/opencivil.web.schneewinddaten.md",
+      "art": "modul",
+      "kurz": "was die Oberflaeche von Schnee und Wind zeichnet.",
+      "stichworte": [
+        "leer",
+        "situation",
+        "_legende",
         "katalog"
       ]
     },

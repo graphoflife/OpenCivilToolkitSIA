@@ -1,5 +1,5 @@
 ---
-erzeugt: b62a09272cf1
+erzeugt: 37fe8369c136
 art: modul
 tags: [modul]
 ---
@@ -31,6 +31,8 @@ platte.py      eine Platte mit ihren vier Lagen und allen Schaltern
 querschnittsanalyse.py
                ein gezeichneter Querschnitt: Polygone, Bewehrung,
                Schubwaende, Lastfaelle
+schnee_wind.py ein Gebäude an seinem Ort: Meereshöhe, Dach und
+               Höhensprung, für seine Lasten aus Schnee
 balkensystem.py
                ein ebener Rahmen: Knoten, Linien als Staebe und
                Linienlager, Lager, Lasten, Lastfaelle, Kombinationen
@@ -136,6 +138,7 @@ geschieht erst beim Aufbau, ueber die [[opencivil.core.einheiten#Groesse|Groesse
 - [[opencivil.projekt.qa_elemente]] – die Elemente einer Querschnittsanalyse, wie der Kern sie sieht.
 - [[opencivil.projekt.qa_lastfaelle]] – die Lastfaelle einer Querschnittsanalyse und die Spalten ihrer Maske.
 - [[opencivil.projekt.querschnittsanalyse]] – ein gezeichneter Querschnitt, wie die Oberflaeche ihn beschreibt.
+- [[opencivil.projekt.schnee_wind]] – ein Gebäude für Schnee und Wind, wie die Oberfläche es beschreibt.
 - [[opencivil.projekt.schubfluss]] – Schnitte und Lastfaelle des Schubflusses, wie beschrieben.
 - [[opencivil.projekt.setzung]] – eine Setzungsberechnung, wie die Oberflaeche sie beschreibt.
 - [[opencivil.projekt.skript]] – ein Python-Skript der App «Python», wie es
@@ -167,6 +170,7 @@ geschieht erst beim Aufbau, ueber die [[opencivil.core.einheiten#Groesse|Groesse
 - [[opencivil.projekt.projekt]]
 - [[opencivil.projekt.qa_elemente]]
 - [[opencivil.projekt.querschnittsanalyse]]
+- [[opencivil.projekt.schnee_wind]]
 - [[opencivil.projekt.setzung]]
 - [[opencivil.projekt.skript]]
 
@@ -199,6 +203,7 @@ geschieht erst beim Aufbau, ueber die [[opencivil.core.einheiten#Groesse|Groesse
 - [[opencivil.web.loesungsdaten]]
 - [[opencivil.web.mauerwerkdaten]]
 - [[opencivil.web.pfahldaten]]
+- [[opencivil.web.schneewinddaten]]
 - [[opencivil.web.setzungsdaten]]
 - [[opencivil.web.speicher]]
 - [[opencivil.web.werkstoffkurven]]

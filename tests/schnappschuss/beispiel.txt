@@ -2,7 +2,7 @@
 Beispiel
 ====================================================================================================
 
-250 Berechnungen ausgeführt, 373 Werte bestimmt.
+257 Berechnungen ausgeführt, 385 Werte bestimmt.
 
 ====================================================================================================
 Herleitung
@@ -1054,6 +1054,94 @@ Reiner Zug, gleichmässig gedehnt
 
 Reiner Druck, gleichmässig gedehnt
     N_{Rd}^{-} = -111689.7\,\mathrm{kN}
+
+Schnee und Wind: Halle mit Satteldach
+-------------------------------------
+
+Meereshöhe des Standorts   [SIA 261:2020, Anhang D]
+    H_M = 600\,\mathrm{m}
+
+Breite des Gebäudes längs des Firsts
+    b = 30\,\mathrm{m}
+
+Tiefe des Gebäudes quer zum First
+    d = 15\,\mathrm{m}
+
+Neigung der linken Dachseite   [SIA 261:2020, 5.2.3, Figur 2]
+    \alpha_1 = 20{}^{\circ}
+
+Neigung der rechten Dachseite   [SIA 261:2020, 5.2.3, Figur 2]
+    \alpha_2 = 45{}^{\circ}
+
+Thermischer Beiwert   [SIA 261:2020, 5.2.5]
+    C_T = 1
+
+Schnee auf dem Gelände
+----------------------
+[*] Annahme: Die Schneelast wirkt lotrecht und gilt je m² Grundriss, nicht je m² Dachfläche (SIA
+261:2020, 5.2.2, Gl. (9)). Alle Werte sind charakteristisch, ohne Lastbeiwert.
+[*] Annahme: Der Zuschlag zur Meereshöhe ist in der Karte abgelesen (SIA 261:2020, Anhang D); das
+Werkzeug kennt sie nicht und prüft ihn nicht.
+
+Bezugshöhe   [SIA 261:2020, Anhang D]
+    h_0 = H_M + \Delta h_0 = 600\,\mathrm{m} + 0\,\mathrm{m} = 600\,\mathrm{m}
+
+Schneelast auf waagrechtem Gelände   [SIA 261:2020, 5.2.6, Gl. (10)]
+    \begin{aligned}
+      s_k &= \max\left\{\left[1 + \left(\frac{h_0}{350}\right)^2\right] \cdot 0.4;\ 0.9\right\} \\
+      &= \max\left\{\left[1 + \left(\frac{600}{350}\right)^2\right] \cdot 0.4;\ 0.9\right\} \\
+      &= 1.58\,\mathrm{kN}/\mathrm{m}^{2} \quad \left(h_0\ \text{in}\ \mathrm{m}\right)
+    \end{aligned}
+
+Schnee auf dem Dach
+-------------------
+
+Expositionsbeiwert, Lage zum Wind normal   [SIA 261:2020, 5.2.4]
+    C_e = 1
+
+Dachformbeiwert: Dach links   [SIA 261:2020, 5.2.3, Figur 2]
+    \begin{aligned}
+      \mu_{1,1} &= 0.8 \cdot \min\left[\max\left(\frac{60 - \alpha_1}{30};\ 0\right);\ 1\right] \\
+      &= 0.8 \cdot \min\left[\max\left(\frac{60 - 20}{30};\ 0\right);\ 1\right] \\
+      &= 0.8 \quad \left(\alpha_1\ \text{in}\ {}^{\circ}\right)
+    \end{aligned}
+
+Schneelast: Dach links   [SIA 261:2020, 5.2.2, Gl. (9)]
+    q_{k,1} = \mu_{1,1} \cdot C_e \cdot C_T \cdot s_k = 0.8 \cdot 1 \cdot 1 \cdot 1.58\,\mathrm{kN}/\mathrm{m}^{2} = 1.26\,\mathrm{kN}/\mathrm{m}^{2}
+
+Dachformbeiwert: Dach rechts   [SIA 261:2020, 5.2.3, Figur 2]
+    \begin{aligned}
+      \mu_{1,2} &= 0.8 \cdot \min\left[\max\left(\frac{60 - \alpha_2}{30};\ 0\right);\ 1\right] \\
+      &= 0.8 \cdot \min\left[\max\left(\frac{60 - 45}{30};\ 0\right);\ 1\right] \\
+      &= 0.4 \quad \left(\alpha_2\ \text{in}\ {}^{\circ}\right)
+    \end{aligned}
+
+Schneelast: Dach rechts   [SIA 261:2020, 5.2.2, Gl. (9)]
+    q_{k,2} = \mu_{1,2} \cdot C_e \cdot C_T \cdot s_k = 0.4 \cdot 1 \cdot 1 \cdot 1.58\,\mathrm{kN}/\mathrm{m}^{2} = 0.63\,\mathrm{kN}/\mathrm{m}^{2}
+
+Lastmodelle, q in kN/m²
+           Lastmodell  Dach links  Dach rechts
+    -----------------  ----------  -----------
+      1, gleichmässig        1.26         0.63
+     2, links verweht        0.63         0.63
+    2, rechts verweht        1.26         0.32
+
+Reduktionsbeiwerte
+------------------
+
+Reduktionsbeiwert, selten   [SIA 260:2013, Tabelle 2]
+    \psi_0 = \max\left(1 - \frac{60}{h_0};\ 0\right) = \max\left(1 - \frac{60}{600};\ 0\right) = 0.9 \quad \left(h_0\ \text{in}\ \mathrm{m}\right)
+
+Reduktionsbeiwert, häufig   [SIA 260:2013, Tabelle 2]
+    \psi_1 = \max\left(1 - \frac{250}{h_0};\ 0\right) = \max\left(1 - \frac{250}{600};\ 0\right) = 0.58 \quad \left(h_0\ \text{in}\ \mathrm{m}\right)
+
+Reduktionsbeiwert, quasi-ständig   [SIA 260:2013, Tabelle 2]
+    \psi_2 = \max\left(1 - \frac{1000}{h_0};\ 0\right) = \max\left(1 - \frac{1000}{600};\ 0\right) = 0 \quad \left(h_0\ \text{in}\ \mathrm{m}\right)
+
+Nicht gerechnet
+---------------
+[i] Hinweis: Nicht dabei sind die Lastbilder aneinandergereihter Satteldächer und gewölbter Dächer
+(SIA 261:2020, Figur 3).
 
 Balkensystem: Rahmen
 --------------------
@@ -3366,6 +3454,30 @@ Probe: Moment um z
 Widerstand in der Richtung der Einwirkung
     M_{Rd} = \sqrt{M_{y,Rd}^{2} + M_{z,Rd}^{2}}
 
+Schnee und Wind
+---------------
+
+Bezugshöhe   [SIA 261:2020, Anhang D]
+    h_0 = H_M + \Delta h_0
+
+Schneelast auf waagrechtem Gelände   [SIA 261:2020, 5.2.6, Gl. (10)]
+    s_k = \max\left\{\left[1 + \left(\frac{h_0}{350}\right)^2\right] \cdot 0.4;\ 0.9\right\} \quad \left(h_0\ \text{in}\ \mathrm{m}\right)
+
+Dachformbeiwert: Dach links   [SIA 261:2020, 5.2.3, Figur 2]
+    \mu_{1,1} = 0.8 \cdot \min\left[\max\left(\frac{60 - \alpha_1}{30};\ 0\right);\ 1\right] \quad \left(\alpha_1\ \text{in}\ {}^{\circ}\right)
+
+Schneelast: Dach links   [SIA 261:2020, 5.2.2, Gl. (9)]
+    q_{k,1} = \mu_{1,1} \cdot C_e \cdot C_T \cdot s_k
+
+Reduktionsbeiwert, selten   [SIA 260:2013, Tabelle 2]
+    \psi_0 = \max\left(1 - \frac{60}{h_0};\ 0\right) \quad \left(h_0\ \text{in}\ \mathrm{m}\right)
+
+Reduktionsbeiwert, häufig   [SIA 260:2013, Tabelle 2]
+    \psi_1 = \max\left(1 - \frac{250}{h_0};\ 0\right) \quad \left(h_0\ \text{in}\ \mathrm{m}\right)
+
+Reduktionsbeiwert, quasi-ständig   [SIA 260:2013, Tabelle 2]
+    \psi_2 = \max\left(1 - \frac{1000}{h_0};\ 0\right) \quad \left(h_0\ \text{in}\ \mathrm{m}\right)
+
 Stabquerschnitte
 ----------------
 
@@ -3948,6 +4060,19 @@ Kennzahlen
     Bezogene Druckzonenhöhe, Zug links   \left(x/d\right)_{z}^{+}                           0.021
     Bezogene Druckzonenhöhe, Zug rechts  \left(x/d\right)_{z}^{-}                           0.021
 
+Halle mit Satteldach
+--------------------
+
+Kennzahlen
+    Kennzahl                          Zeichen                              Wert
+    --------------------------------  -------  --------------------------------
+    Schneelast auf dem Gelände        s_k      1.58\,\mathrm{kN}/\mathrm{m}^{2}
+    Schnee: Dach links                q_{k,1}  1.26\,\mathrm{kN}/\mathrm{m}^{2}
+    Schnee: Dach rechts               q_{k,2}  0.63\,\mathrm{kN}/\mathrm{m}^{2}
+    Reduktionsbeiwert, selten         \psi_0                                0.9
+    Reduktionsbeiwert, häufig         \psi_1                               0.58
+    Reduktionsbeiwert, quasi-ständig  \psi_2                                  0
+
 Fundament Stütze
 ----------------
 
@@ -4423,6 +4548,18 @@ Werte
     Erfüllungsgrad Zwängung auf Biegung – Zug unten                                           \alpha_{eff,ZB,\text{Zug unten}}                             1.70            berechnet
     Schwerpunkt, y                                                                            y_S                                                          6000  mm        berechnet
     Schwerpunkt, z                                                                            z_S                                                          5000  mm        berechnet
+    Thermischer Beiwert                                                                       C_T                                                             1            Vorgabe
+    Meereshöhe des Standorts                                                                  H_M                                                           600  m         Vorgabe
+    Neigung der linken Dachseite                                                              \alpha_1                                                       20  °         Vorgabe
+    Neigung der rechten Dachseite                                                             \alpha_2                                                       45  °         Vorgabe
+    Breite des Gebäudes längs des Firsts                                                      b                                                              30  m         Vorgabe
+    Tiefe des Gebäudes quer zum First                                                         d                                                              15  m         Vorgabe
+    Reduktionsbeiwert, selten                                                                 \psi_0                                                        0.9            berechnet
+    Reduktionsbeiwert, häufig                                                                 \psi_1                                                       0.58            berechnet
+    Reduktionsbeiwert, quasi-ständig                                                          \psi_2                                                          0            berechnet
+    Schneelast: Dach links                                                                    q_{k,1}                                                      1.26  kN/m²     berechnet
+    Schneelast: Dach rechts                                                                   q_{k,2}                                                      0.63  kN/m²     berechnet
+    Schneelast auf waagrechtem Gelände                                                        s_k                                                          1.58  kN/m²     berechnet
     Breite des Fundaments                                                                     B                                                               2  m         Vorgabe
     Länge des Fundaments                                                                      L                                                             2.5  m         Vorgabe
     M_E-Wert der Schicht 1, Erstbelastung                                                     M_{E,1}                                                        60  MN/m²     berechnet

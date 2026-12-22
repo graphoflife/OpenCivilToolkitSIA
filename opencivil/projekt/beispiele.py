@@ -153,6 +153,11 @@ def beispiel() -> Projekt:
     keller.schicht(T("Kies, sandig"), d=2.5, boden=kies.kennung)
     mauer = projekt.erddruck(T("Stützmauer"), art="passiv", H=1.5)
     mauer.schicht(T("Moräne"), d=2.0, boden=moraene.kennung)
+    # Und die Schneelast auf einer Halle mit Satteldach auf 600 m, links flach
+    # genug, dass der Schnee ganz liegen bleibt, rechts so steil, dass die
+    # Hälfte abgleitet.
+    projekt.lastgebaeude(T("Halle mit Satteldach"), H_M=600.0, b=30.0, d=15.0, alpha_1=20.0,
+                         alpha_2=45.0)
     # Und das Haus im Erdbeben: vier Geschosse auf einem Kern aus vier
     # getrennten Wänden 5000 × 250 mm, zwei in x an den Längsseiten, zwei
     # in y an den Stirnseiten, gezeichnet wie im Grundriss, jede an beiden
@@ -349,7 +354,7 @@ def pruefprojekt() -> Projekt:
     # sich nicht rechnen lässt -- dazu ein Rahmen im Raum. Dazu jede Lage
     # beim Durchstanzen, eine Wandscheibe als Fachwerkmodell, eine Wand aus
     # Mauerwerk, jede Spielart von Grundbruch, Setzung und Pfahl, ein Hang und
-    # die Wände für ihren Erddruck.
+    # die Wände für ihren Erddruck, dazu Gebäude im Schnee.
     _alles_einmal(p, decke, p.querschnittsanalysen[0])
     _beweglich(p)
     _raumrahmen(p, decke, p.querschnittsanalysen[0])
@@ -364,6 +369,7 @@ def pruefprojekt() -> Projekt:
     _pfaehle(p, boden)
     boeschung.boeschungen(p)
     _erddruecke(p, boden)
+    _lastgebaeude(p)
     _gebaeude(p)
     # Zwei Verbundstützen und zwei Blechverbunddecken zuletzt: so behalten
     # die Analysen davor ihre Kennung.
@@ -680,6 +686,24 @@ def _erddruecke(p: Projekt, boden: Dict[str, str]) -> None:
                         grundwasser="mit", t_w=0.5)
     passiv.schicht(T("Silt, sandig"), d=3.0, boden=boden["Silt, sandig"])
     p.erddruck(T("Wand ohne Schicht"))
+
+
+def _lastgebaeude(p: Projekt) -> None:
+    """
+    Was die Halle des Beispiels nie zeigt. Ein grosses Flachdach in den
+    Bergen, dem Wind ausgesetzt, neben einem höheren Bau: der höhere
+    Beiwert, das Dreieck und der Überhang am Dachrand. Ein steiles
+    Pultdach mit Schneefang, geschützt und tief gelegen, wo der kleinste
+    Wert gilt; das Dreieck reicht über das Dach hinaus. Und eine Hütte
+    über 2000 m: dort gilt die Norm nicht, und sie sagt es.
+    """
+    p.lastgebaeude(T("Flachdach neben Hochbau"), H_M=1000.0, zuschlag="+200",
+                   windlage="ausgesetzt", b=30.0, d=24.0, dachform="flach", hoehensprung="mit",
+                   delta_h=4.0)
+    p.lastgebaeude(T("Pultdach mit Schneefang"), H_M=350.0, zuschlag="-200",
+                   windlage="geschuetzt", b=12.0, d=5.0, dachform="pult", alpha=40.0,
+                   schneefang="mit", C_T=0.9, hoehensprung="mit", delta_h=3.0)
+    p.lastgebaeude(T("Hütte über 2000 m"), H_M=2400.0)
 
 
 def _gebaeude(p: Projekt) -> None:

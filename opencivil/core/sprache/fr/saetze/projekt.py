@@ -1928,4 +1928,35 @@ SAETZE: Dict[str, str] = {
             " choisir un Δz_max plus grand ou des couches plus minces."),
     "mit diesen Eingaben bricht die Rechnung ab, ein Fehler des Programms ({art}: {text}).":
         "avec ces valeurs, tout s’interrompt, une erreur du programme ({art} : {text}).",
+    (
+        "Ein grosses Flachdach auf 1000 m neben einem höheren Bau: An dessen Wand liegt doppelt so"
+        " viel Schnee, und am Dachrand hängt er über."):
+        (
+            "Une grande [Flachdach:sg] à 1000 m à côté d’[Gebäude:un] plus haut : deux fois plus "
+            "de [Schnee:sg] se dépose contre sa [Wand:sg], et elle déborde [Dach:du]."),
+    (
+        "Ein steiles Pultdach im Tiefland. Der Schneefang hält den Schnee, darum zählt die Neigung"
+        " nicht; auf dem Gelände gilt der kleinste Wert von 0.9 kN/m²."):
+        (
+            "Une [Pultdach:sg] raide en plaine. [Schneefang:Le] retient [Schnee:le], la pente ne "
+            "compte donc pas ; sur le terrain vaut la plus petite valeur, 0.9 kN/m²."),
+    (
+        "Eine Halle auf 600 m mit einem flachen und einem steilen Dach: links bleibt der Schnee "
+        "ganz liegen, rechts gleitet die Hälfte ab. Dazu die Bilder, in denen der Wind eine Seite "
+        "verweht."):
+        (
+            "Une halle à 600 m avec un côté [Dach:de] peu incliné et un côté raide : à gauche "
+            "toute [Schnee:le] reste, à droite la moitié glisse. En plus, les schémas où [Wind:le]"
+            " balaie un côté."),
+    "Flachdach neben Hochbau": "[Flachdach:Sg] à côté d’[Gebäude:un] plus haut",
+    "Halle mit Satteldach": "Halle avec [Satteldach:sg]",
+    "Höhenunterschied Δh": "Différence de hauteur Δh",
+    "Hütte über 2000 m": "Cabane au-dessus de 2000 m",
+    "Meereshöhe H_M": "[Meereshöhe:Sg] H_M",
+    "Neigung der linken Dachseite α_1": "Pente du côté gauche [Dach:du] α_1",
+    "Neigung der rechten Dachseite α_2": "Pente du côté droit [Dach:du] α_2",
+    "Neigung des Pultdachs α": "Pente [Pultdach:du] α",
+    "Pultdach mit Schneefang": "[Pultdach:Sg] avec [Schneefang:sg]",
+    "Thermischer Beiwert C_T": "Coefficient thermique C_T",
+    "Tiefe d": "Profondeur d",
 }

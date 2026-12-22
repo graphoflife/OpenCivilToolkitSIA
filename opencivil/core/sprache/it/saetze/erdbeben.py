@@ -74,7 +74,7 @@ SAETZE: Dict[str, str] = {
     "Verhaltensbeiwert": "[Verhaltensbeiwert:Sg]",
     "Verhaltensbeiwert in {r}": "[Verhaltensbeiwert:Sg] in {r}",
     "Wohn- und Büroflächen 0.3; Versammlung und Verkauf 0.6; Lager 0.8; Dächer 0":
-        "Superfici residenziali e uffici 0.3; riunione e vendita 0.6; depositi 0.8; tetti 0",
+        "Superfici residenziali e uffici 0.3; riunione e vendita 0.6; depositi 0.8; [Dach:pl] 0",
     "Wohn-, Büro- und Gewerbebauten, Industrie, Parkhäuser – alle übrigen Bauwerke":
         (
             "[Gebäude:Pl] residenziali, per uffici e commerciali, industria, autosilo – tutte le "

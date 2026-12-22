@@ -93,7 +93,7 @@ SAETZE: Dict[str, str] = {
         "Die Oberseite ist ein Walmdach: an jedem Punkt fällt sie in der Richtung, in der sie "
         "steiler ist."):
         (
-            "L’estradosso è un tetto a padiglione: in ogni punto scende nella direzione in cui è "
+            "L’estradosso è [Dach:un] a padiglione: in ogni punto scende nella direzione in cui è "
             "più ripido."),
     "Die Platte liegt auf der Seite +x, die Seite −x ist frei und senkrecht.":
         "La platea si trova sul lato +x; il lato −x è libero e verticale.",

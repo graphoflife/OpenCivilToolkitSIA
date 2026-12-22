@@ -395,6 +395,42 @@ WOERTER: Dict[str, Wort] = {
                    "Eurocode-Terminologie EN 1990/1991 fr/it (aus Fachgebrauch, nicht online "
                    "gelesen)"),
         unsicher="nicht nachgeschlagen, aus dem Fachgebrauch"),
+    "Schnee": Wort(
+        "neve", "nevi", "f",
+        quelle="EN 1991-1-3, Titel und Dachformen (aus Fachgebrauch, nicht online gelesen)",
+        unsicher="nicht nachgeschlagen, aus dem Fachgebrauch"),
+    "Schneelast": Wort(
+        "carico da neve", "carichi da neve", "m",
+        quelle="EN 1991-1-3, Titel und Dachformen (aus Fachgebrauch, nicht online gelesen)",
+        unsicher="nicht nachgeschlagen, aus dem Fachgebrauch; Auch «carico di neve»."),
+    "Dach": Wort(
+        "tetto", "tetti", "m",
+        quelle="EN 1991-1-3, Titel und Dachformen (aus Fachgebrauch, nicht online gelesen)",
+        unsicher="nicht nachgeschlagen, aus dem Fachgebrauch; Auch «copertura»."),
+    "Flachdach": Wort(
+        "tetto piano", "tetti piani", "m",
+        quelle="EN 1991-1-3, Titel und Dachformen (aus Fachgebrauch, nicht online gelesen)",
+        unsicher="nicht nachgeschlagen, aus dem Fachgebrauch"),
+    "Satteldach": Wort(
+        "tetto a due falde", "tetti a due falde", "m",
+        quelle="EN 1991-1-3, Titel und Dachformen (aus Fachgebrauch, nicht online gelesen)",
+        unsicher="nicht nachgeschlagen, aus dem Fachgebrauch"),
+    "Pultdach": Wort(
+        "tetto a una falda", "tetti a una falda", "m",
+        quelle="EN 1991-1-3, Titel und Dachformen (aus Fachgebrauch, nicht online gelesen)",
+        unsicher="nicht nachgeschlagen, aus dem Fachgebrauch"),
+    "First": Wort(
+        "colmo", "colmi", "m",
+        quelle="Fachgebrauch Hochbau (nicht online gelesen)",
+        unsicher="nicht nachgeschlagen, aus dem Fachgebrauch"),
+    "Schneefang": Wort(
+        "paraneve", "paraneve", "m",
+        quelle="Fachgebrauch Hochbau (nicht online gelesen)",
+        unsicher="nicht nachgeschlagen, aus dem Fachgebrauch; Auch «fermaneve»."),
+    "Meereshöhe": Wort(
+        "altitudine", "altitudini", "f",
+        quelle="EN 1991-1-3, Titel und Dachformen (aus Fachgebrauch, nicht online gelesen)",
+        unsicher="nicht nachgeschlagen, aus dem Fachgebrauch"),
     "Erdbeben": Wort(
         "terremoto", "terremoti", "m",
         quelle="https://www.bafu.admin.ch/it/protezione-dai-terremoti",

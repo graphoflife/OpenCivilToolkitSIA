@@ -283,6 +283,16 @@ FUNDAMENT_VERBLEIB = (
 )
 
 
+def schnee_und_wind(roh: Any) -> Tuple[Any, List[str]]:
+    """
+    Der Uebergang zur App Schnee und Wind (2026-12-22): ein Projekt hat eine
+    neue Liste, die Gebaeude mit ihren Lasten
+    (:class:`~opencivil.projekt.schnee_wind.SchneeWindEintrag`). Einer alten
+    Datei fehlt sie, und sie ist dann leer; was es gab, bleibt, wie es ist.
+    """
+    return roh, []
+
+
 #: Die Uebergaenge, der erste von Datenfassung 0 nach 1.
 UEBERGAENGE: Tuple[Uebergang, ...] = (
     Uebergang(ohne_nummer),
@@ -293,6 +303,7 @@ UEBERGAENGE: Tuple[Uebergang, ...] = (
     Uebergang(erddruecke),
     Uebergang(fundamente),
     Uebergang(fundamente_gewaehlt, FUNDAMENT_VERBLEIB),
+    Uebergang(schnee_und_wind),
 )
 
 #: Die Datenfassung von heute -- so viele Uebergaenge gibt es.

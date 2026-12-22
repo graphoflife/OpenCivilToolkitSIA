@@ -150,7 +150,7 @@ SAETZE: Dict[str, str] = {
         "Nur zum Teil geschützt oder dem Wetter ausgesetzt, etwa unter einem offenen Dach – im "
         "Mittel 12 bis 20 %."):
         (
-            "Only partly protected or exposed to the weather, e.g. under an open roof – on average"
+            "Only partly protected or exposed to the weather, e.g. under an open [Dach:sg] – on average"
             " 12 to 20 %."),
     "Profilblechstahl": "[Profilblechstahl:Sg]",
     "Querdehnungszahl des Baustahls": "Poisson’s ratio of [Baustahl:sg]",

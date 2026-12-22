@@ -1,5 +1,5 @@
 ---
-erzeugt: 8ddc998c53bb
+erzeugt: 98525accc79e
 art: modul
 tags: [modul]
 ---
@@ -312,6 +312,7 @@ def beschreibung(self) -> str
 - [[opencivil.durchstanzen.stufen]]
 - [[opencivil.durchstanzen.stufenleisten]]
 - [[opencivil.durchstanzen.weg]]
+- [[opencivil.einwirkungen.herleitung]]
 - [[opencivil.erdbeben.ersatzkraft]]
 - [[opencivil.erdbeben.kern]]
 - [[opencivil.erdbeben.standort]]

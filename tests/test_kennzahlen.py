@@ -167,14 +167,14 @@ class TestImmer(unittest.TestCase):
     def test_ohne_kennzahlen_keine_tabelle(self):
         """
         Ein Bauteil ohne Kennzahlen hat keine Karte dafuer, statt einer leeren:
-        im Beispiel haben Platte, Analysen, Pfahl und die Wände im Erddruck
-        welche, der Grundbruch nicht.
+        im Beispiel haben Platte, Analysen, Pfahl, die Wände im Erddruck und
+        die Halle unter Schnee welche, der Grundbruch nicht.
         """
         projekt = Projekt.beispiel()
         antwort = dienst.rechnen({"projekt": projekt.als_dict()})
         mit = {k for k, karten in antwort["zusammenfassungen"].items()
                if "kennzahlen" in arten(karten)}
-        self.assertEqual(mit, {"q1", "a1", "a2", "t1", "k1", "k2"})
+        self.assertEqual(mit, {"q1", "a1", "a2", "t1", "k1", "k2", "v1"})
         self.assertTrue(all(zeilen(antwort["zusammenfassungen"][k], "kennzahlen") for k in mit))
 
     def test_ohne_nachweis_im_bericht(self):

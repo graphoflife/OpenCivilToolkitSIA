@@ -2,7 +2,7 @@
 Voll
 ====================================================================================================
 
-1734 Berechnungen ausgeführt, 2517 Werte bestimmt.
+1747 Berechnungen ausgeführt, 2543 Werte bestimmt.
 
 ====================================================================================================
 Herleitung
@@ -13514,6 +13514,193 @@ Torsionsträgheitsmoment, nach Richardson aus beiden Gittern
       &= \frac{4 \cdot 997\,\cdot 10^{6}\,\mathrm{mm}^{4} - 1026.3\,\cdot 10^{6}\,\mathrm{mm}^{4}}{3} \\
       &= 987.2\,\cdot 10^{6}\,\mathrm{mm}^{4}
     \end{aligned}
+
+Schnee und Wind: Flachdach neben Hochbau
+----------------------------------------
+
+Meereshöhe des Standorts   [SIA 261:2020, Anhang D]
+    H_M = 1000\,\mathrm{m}
+
+Breite des Gebäudes längs des Firsts
+    b = 30\,\mathrm{m}
+
+Tiefe des Gebäudes quer zum First
+    d = 24\,\mathrm{m}
+
+Thermischer Beiwert   [SIA 261:2020, 5.2.5]
+    C_T = 1
+
+Höhenunterschied zum höheren Bau   [SIA 261:2020, 5.3.6, Figur 5]
+    \Delta h = 4\,\mathrm{m}
+
+Schnee auf dem Gelände
+----------------------
+[*] Annahme: Die Schneelast wirkt lotrecht und gilt je m² Grundriss, nicht je m² Dachfläche (SIA
+261:2020, 5.2.2, Gl. (9)). Alle Werte sind charakteristisch, ohne Lastbeiwert.
+[*] Annahme: Der Zuschlag zur Meereshöhe ist in der Karte abgelesen (SIA 261:2020, Anhang D); das
+Werkzeug kennt sie nicht und prüft ihn nicht.
+
+Bezugshöhe   [SIA 261:2020, Anhang D]
+    h_0 = H_M + \Delta h_0 = 1000\,\mathrm{m} + 200\,\mathrm{m} = 1200\,\mathrm{m}
+
+Schneelast auf waagrechtem Gelände   [SIA 261:2020, 5.2.6, Gl. (10)]
+    \begin{aligned}
+      s_k &= \max\left\{\left[1 + \left(\frac{h_0}{350}\right)^2\right] \cdot 0.4;\ 0.9\right\} \\
+      &= \max\left\{\left[1 + \left(\frac{1200}{350}\right)^2\right] \cdot 0.4;\ 0.9\right\} \\
+      &= 5.1\,\mathrm{kN}/\mathrm{m}^{2} \quad \left(h_0\ \text{in}\ \mathrm{m}\right)
+    \end{aligned}
+
+Schnee auf dem Dach
+-------------------
+
+Expositionsbeiwert, Lage zum Wind ausgesetzt   [SIA 261:2020, 5.2.4]
+    C_e = 0.8
+
+Dachformbeiwert: Dach   [SIA 261:2020, 5.3.5, Figur 4]
+    \begin{aligned}
+      \mu_1 &= 0.8 + 0.2 \cdot \min\left[\frac{\max(b;\ d) - 20}{5};\ 1\right] \\
+      &= 0.8 + 0.2 \cdot \min\left[\frac{\max(30;\ 24) - 20}{5};\ 1\right] \\
+      &= 1 \quad \left(b\ \text{in}\ \mathrm{m},\ d\ \text{in}\ \mathrm{m}\right)
+    \end{aligned}
+
+Schneelast: Dach   [SIA 261:2020, 5.2.2, Gl. (9)]
+    q_k = \mu_1 \cdot C_e \cdot C_T \cdot s_k = 1 \cdot 0.8 \cdot 1 \cdot 5.1\,\mathrm{kN}/\mathrm{m}^{2} = 4.08\,\mathrm{kN}/\mathrm{m}^{2}
+
+Das Dach ist fast waagrecht und in beiden Richtungen länger als 20 m: Der Beiwert steigt mit der
+längeren Seite.
+
+Lastmodelle, q in kN/m²
+         Lastmodell  Dach
+    ---------------  ----
+    1, gleichmässig  4.08
+
+Höhensprung
+-----------
+
+Links steht ein höherer Bau: An seiner Wand liegt doppelt so viel Schnee, und der Überschuss nimmt
+geradlinig bis null ab.
+
+Länge des Dreiecks am Höhensprung   [SIA 261:2020, 5.3.6, Figur 5]
+    l_s = 2 \cdot \Delta h = 2 \cdot 4\,\mathrm{m} = 8\,\mathrm{m}
+
+Schneelast am Höhensprung   [SIA 261:2020, 5.3.6, Figur 5]
+    q_{k,\max} = 2 \cdot q_k = 2 \cdot 4.08\,\mathrm{kN}/\mathrm{m}^{2} = 8.16\,\mathrm{kN}/\mathrm{m}^{2}
+
+Schneeüberhang
+--------------
+
+Über 800 m Meereshöhe hängt an auskragenden Dachteilen Schnee über den Rand, halb so hoch und halb
+so breit, wie er auf dem Dach hoch liegt.
+
+Schneehöhe auf dem Dach   [SIA 261:2020, 5.3.7]
+    h_S = \frac{q_k}{\gamma_S} = \frac{4.08\,\mathrm{kN}/\mathrm{m}^{2}}{3\,\mathrm{kN}/\mathrm{m}^{3}} = 1.36\,\mathrm{m}
+
+Schneeüberhang am Dachrand   [SIA 261:2020, 5.3.7]
+    Q_{k,\mathrm{U}} = \left(\frac{h_S}{2}\right)^2 \cdot \gamma_S = \left(\frac{1.36\,\mathrm{m}}{2}\right)^2 \cdot 3\,\mathrm{kN}/\mathrm{m}^{3} = 1.39\,\mathrm{kN}/\mathrm{m}
+
+Reduktionsbeiwerte
+------------------
+
+Reduktionsbeiwert, selten   [SIA 260:2013, Tabelle 2]
+    \psi_0 = \max\left(1 - \frac{60}{h_0};\ 0\right) = \max\left(1 - \frac{60}{1200};\ 0\right) = 0.95 \quad \left(h_0\ \text{in}\ \mathrm{m}\right)
+
+Reduktionsbeiwert, häufig   [SIA 260:2013, Tabelle 2]
+    \psi_1 = \max\left(1 - \frac{250}{h_0};\ 0\right) = \max\left(1 - \frac{250}{1200};\ 0\right) = 0.79 \quad \left(h_0\ \text{in}\ \mathrm{m}\right)
+
+Reduktionsbeiwert, quasi-ständig   [SIA 260:2013, Tabelle 2]
+    \psi_2 = \max\left(1 - \frac{1000}{h_0};\ 0\right) = \max\left(1 - \frac{1000}{1200};\ 0\right) = 0.17 \quad \left(h_0\ \text{in}\ \mathrm{m}\right)
+
+Nicht gerechnet
+---------------
+[i] Hinweis: Nicht dabei sind die Lastbilder aneinandergereihter Satteldächer und gewölbter Dächer
+(SIA 261:2020, Figur 3).
+
+Schnee und Wind: Pultdach mit Schneefang
+----------------------------------------
+
+Meereshöhe des Standorts   [SIA 261:2020, Anhang D]
+    H_M = 350\,\mathrm{m}
+
+Breite des Gebäudes längs des Firsts
+    b = 12\,\mathrm{m}
+
+Tiefe des Gebäudes quer zum First
+    d = 5\,\mathrm{m}
+
+Neigung des Pultdachs   [SIA 261:2020, 5.2.3, Figur 2]
+    \alpha = 40{}^{\circ}
+
+Thermischer Beiwert   [SIA 261:2020, 5.2.5]
+    C_T = 0.9
+
+Höhenunterschied zum höheren Bau   [SIA 261:2020, 5.3.6, Figur 5]
+    \Delta h = 3\,\mathrm{m}
+
+Schnee auf dem Gelände
+----------------------
+[*] Annahme: Die Schneelast wirkt lotrecht und gilt je m² Grundriss, nicht je m² Dachfläche (SIA
+261:2020, 5.2.2, Gl. (9)). Alle Werte sind charakteristisch, ohne Lastbeiwert.
+[*] Annahme: Der Zuschlag zur Meereshöhe ist in der Karte abgelesen (SIA 261:2020, Anhang D); das
+Werkzeug kennt sie nicht und prüft ihn nicht.
+
+Bezugshöhe   [SIA 261:2020, Anhang D]
+    h_0 = H_M + \Delta h_0 = 350\,\mathrm{m} + \left(-200\,\mathrm{m}\right) = 150\,\mathrm{m}
+
+Schneelast auf waagrechtem Gelände   [SIA 261:2020, 5.2.6, Gl. (10)]
+    \begin{aligned}
+      s_k &= \max\left\{\left[1 + \left(\frac{h_0}{350}\right)^2\right] \cdot 0.4;\ 0.9\right\} \\
+      &= \max\left\{\left[1 + \left(\frac{150}{350}\right)^2\right] \cdot 0.4;\ 0.9\right\} \\
+      &= 0.9\,\mathrm{kN}/\mathrm{m}^{2} \quad \left(h_0\ \text{in}\ \mathrm{m}\right)
+    \end{aligned}
+
+Schnee auf dem Dach
+-------------------
+
+Expositionsbeiwert, Lage zum Wind geschützt   [SIA 261:2020, 5.2.4]
+    C_e = 1.2
+
+Ein Pultdach zählt wie eine Seite eines Satteldachs (SIA 261:2020, 5.3.2).
+
+Dachformbeiwert: Dach, der Schnee wird gehalten   [SIA 261:2020, 5.3.4]
+    \mu_1 = 0.8
+
+Schneelast: Dach   [SIA 261:2020, 5.2.2, Gl. (9)]
+    q_k = \mu_1 \cdot C_e \cdot C_T \cdot s_k = 0.8 \cdot 1.2 \cdot 0.9 \cdot 0.9\,\mathrm{kN}/\mathrm{m}^{2} = 0.78\,\mathrm{kN}/\mathrm{m}^{2}
+
+Lastmodelle, q in kN/m²
+         Lastmodell  Dach
+    ---------------  ----
+    1, gleichmässig  0.78
+
+Höhensprung
+-----------
+
+Links steht ein höherer Bau: An seiner Wand liegt doppelt so viel Schnee, und der Überschuss nimmt
+geradlinig bis null ab.
+
+Länge des Dreiecks am Höhensprung   [SIA 261:2020, 5.3.6, Figur 5]
+    l_s = 2 \cdot \Delta h = 2 \cdot 3\,\mathrm{m} = 6\,\mathrm{m}
+
+Schneelast am Höhensprung   [SIA 261:2020, 5.3.6, Figur 5]
+    q_{k,\max} = 2 \cdot q_k = 2 \cdot 0.78\,\mathrm{kN}/\mathrm{m}^{2} = 1.56\,\mathrm{kN}/\mathrm{m}^{2}
+[i] Hinweis: Das Dreieck reicht über das Dach hinaus: Am freien Rand bleiben davon noch 0.13 kN/m².
+
+Reduktionsbeiwerte
+------------------
+
+Reduktionsbeiwert, selten   [SIA 260:2013, Tabelle 2]
+    \psi_0 = \max\left(1 - \frac{60}{h_0};\ 0\right) = \max\left(1 - \frac{60}{150};\ 0\right) = 0.6 \quad \left(h_0\ \text{in}\ \mathrm{m}\right)
+
+Reduktionsbeiwert, häufig   [SIA 260:2013, Tabelle 2]
+    \psi_1 = \max\left(1 - \frac{250}{h_0};\ 0\right) = \max\left(1 - \frac{250}{150};\ 0\right) = 0 \quad \left(h_0\ \text{in}\ \mathrm{m}\right)
+
+Reduktionsbeiwert, quasi-ständig   [SIA 260:2013, Tabelle 2]
+    \psi_2 = \max\left(1 - \frac{1000}{h_0};\ 0\right) = \max\left(1 - \frac{1000}{150};\ 0\right) = 0 \quad \left(h_0\ \text{in}\ \mathrm{m}\right)
+
+Nicht gerechnet
+---------------
+[i] Hinweis: Nicht dabei sind die Lastbilder aneinandergereihter Satteldächer und gewölbter Dächer
+(SIA 261:2020, Figur 3).
 
 Balkensystem: Alles einmal
 --------------------------
@@ -39692,6 +39879,42 @@ Festigkeiten im plastischen Zustand – der Beton nur gedrückt, das Blech nur g
 Rippenbreite, hinterschnitten: oben, wo die Rippe am schmalsten ist   [SIA 264:2014, Figur 18]
     b_0 = b_o
 
+Schnee und Wind
+---------------
+
+Bezugshöhe   [SIA 261:2020, Anhang D]
+    h_0 = H_M + \Delta h_0
+
+Schneelast auf waagrechtem Gelände   [SIA 261:2020, 5.2.6, Gl. (10)]
+    s_k = \max\left\{\left[1 + \left(\frac{h_0}{350}\right)^2\right] \cdot 0.4;\ 0.9\right\} \quad \left(h_0\ \text{in}\ \mathrm{m}\right)
+
+Dachformbeiwert: Dach   [SIA 261:2020, 5.3.5, Figur 4]
+    \mu_1 = 0.8 + 0.2 \cdot \min\left[\frac{\max(b;\ d) - 20}{5};\ 1\right] \quad \left(b\ \text{in}\ \mathrm{m},\ d\ \text{in}\ \mathrm{m}\right)
+
+Schneelast: Dach   [SIA 261:2020, 5.2.2, Gl. (9)]
+    q_k = \mu_1 \cdot C_e \cdot C_T \cdot s_k
+
+Länge des Dreiecks am Höhensprung   [SIA 261:2020, 5.3.6, Figur 5]
+    l_s = 2 \cdot \Delta h
+
+Schneelast am Höhensprung   [SIA 261:2020, 5.3.6, Figur 5]
+    q_{k,\max} = 2 \cdot q_k
+
+Schneehöhe auf dem Dach   [SIA 261:2020, 5.3.7]
+    h_S = \frac{q_k}{\gamma_S}
+
+Schneeüberhang am Dachrand   [SIA 261:2020, 5.3.7]
+    Q_{k,\mathrm{U}} = \left(\frac{h_S}{2}\right)^2 \cdot \gamma_S
+
+Reduktionsbeiwert, selten   [SIA 260:2013, Tabelle 2]
+    \psi_0 = \max\left(1 - \frac{60}{h_0};\ 0\right) \quad \left(h_0\ \text{in}\ \mathrm{m}\right)
+
+Reduktionsbeiwert, häufig   [SIA 260:2013, Tabelle 2]
+    \psi_1 = \max\left(1 - \frac{250}{h_0};\ 0\right) \quad \left(h_0\ \text{in}\ \mathrm{m}\right)
+
+Reduktionsbeiwert, quasi-ständig   [SIA 260:2013, Tabelle 2]
+    \psi_2 = \max\left(1 - \frac{1000}{h_0};\ 0\right) \quad \left(h_0\ \text{in}\ \mathrm{m}\right)
+
 Stabquerschnitte
 ----------------
 
@@ -42101,6 +42324,35 @@ Kennzahlen
     Längsschubwiderstand           V_{L,Rd}          36.5\,\mathrm{kN}
     Schlankheit                    L/d_p                          21.3
 
+Flachdach neben Hochbau
+-----------------------
+
+Kennzahlen
+    Kennzahl                          Zeichen                                       Wert
+    --------------------------------  ----------------  --------------------------------
+    Schneelast auf dem Gelände        s_k                5.1\,\mathrm{kN}/\mathrm{m}^{2}
+    Schnee: Dach                      q_k               4.08\,\mathrm{kN}/\mathrm{m}^{2}
+    Schnee am Höhensprung             q_{k,\max}        8.16\,\mathrm{kN}/\mathrm{m}^{2}
+    Länge des Dreiecks                l_s                                  8\,\mathrm{m}
+    Schneeüberhang                    Q_{k,\mathrm{U}}      1.39\,\mathrm{kN}/\mathrm{m}
+    Reduktionsbeiwert, selten         \psi_0                                        0.95
+    Reduktionsbeiwert, häufig         \psi_1                                        0.79
+    Reduktionsbeiwert, quasi-ständig  \psi_2                                        0.17
+
+Pultdach mit Schneefang
+-----------------------
+
+Kennzahlen
+    Kennzahl                          Zeichen                                 Wert
+    --------------------------------  ----------  --------------------------------
+    Schneelast auf dem Gelände        s_k          0.9\,\mathrm{kN}/\mathrm{m}^{2}
+    Schnee: Dach                      q_k         0.78\,\mathrm{kN}/\mathrm{m}^{2}
+    Schnee am Höhensprung             q_{k,\max}  1.56\,\mathrm{kN}/\mathrm{m}^{2}
+    Länge des Dreiecks                l_s                            6\,\mathrm{m}
+    Reduktionsbeiwert, selten         \psi_0                                   0.6
+    Reduktionsbeiwert, häufig         \psi_1                                     0
+    Reduktionsbeiwert, quasi-ständig  \psi_2                                     0
+
 Innenstütze
 -----------
 
@@ -43583,6 +43835,9 @@ Verbundquerschnitt nicht nach (nach Vorgabe, nicht nachgeschlagen).
 [!] Warnung: Querschnittsanalyse 'Hinterschnittene Blechdecke', Schief: Eine Blechverbunddecke trägt
 in Richtung ihrer Rippen (5.4.1.1): nachgewiesen werden N, M_y und V_z über die ganze gezeichnete
 Breite b – M_z, V_y und T nicht.
+[!] Warnung: Schnee und Wind 'Hütte über 2000 m': Über 2000 m Meereshöhe gelten die Schneelasten der
+Norm nicht – dort braucht es eine eigene Untersuchung des Orts (SIA 261:2020, 5.1.4) → nichts zu
+rechnen.
 [!] Warnung: Setzung 'Ohne Schicht': noch keine Schicht – unter «Schichten» eine anlegen → kein
 Nachweis.
 [!] Warnung: Pfahl 'Mikropfahl, Versuch': die Schichten reichen nicht bis unter den Fuss → keine
@@ -45825,6 +46080,32 @@ Werte
     Erfüllungsgrad sprödes Versagen unter Zug – ganzer Querschnitt                            \alpha_{eff,SZ}                                                              0.00            berechnet
     Schwerpunkt, y                                                                            y_S                                                                        1410.3  mm        berechnet
     Schwerpunkt, z                                                                            z_S                                                                         410.3  mm        berechnet
+    Thermischer Beiwert                                                                       C_T                                                                             1            Vorgabe
+    Meereshöhe des Standorts                                                                  H_M                                                                          1000  m         Vorgabe
+    Breite des Gebäudes längs des Firsts                                                      b                                                                              30  m         Vorgabe
+    Tiefe des Gebäudes quer zum First                                                         d                                                                              24  m         Vorgabe
+    Höhenunterschied zum höheren Bau                                                          \Delta h                                                                        4  m         Vorgabe
+    Schneeüberhang am Dachrand                                                                Q_{k,\mathrm{U}}                                                             1.39  kN/m      berechnet
+    Länge des Dreiecks am Höhensprung                                                         l_s                                                                             8  m         berechnet
+    Reduktionsbeiwert, selten                                                                 \psi_0                                                                       0.95            berechnet
+    Reduktionsbeiwert, häufig                                                                 \psi_1                                                                       0.79            berechnet
+    Reduktionsbeiwert, quasi-ständig                                                          \psi_2                                                                       0.17            berechnet
+    Schneelast: Dach                                                                          q_k                                                                          4.08  kN/m²     berechnet
+    Schneelast am Höhensprung                                                                 q_{k,\max}                                                                   8.16  kN/m²     berechnet
+    Schneelast auf waagrechtem Gelände                                                        s_k                                                                           5.1  kN/m²     berechnet
+    Thermischer Beiwert                                                                       C_T                                                                           0.9            Vorgabe
+    Meereshöhe des Standorts                                                                  H_M                                                                           350  m         Vorgabe
+    Neigung des Pultdachs                                                                     \alpha                                                                         40  °         Vorgabe
+    Breite des Gebäudes längs des Firsts                                                      b                                                                              12  m         Vorgabe
+    Tiefe des Gebäudes quer zum First                                                         d                                                                               5  m         Vorgabe
+    Höhenunterschied zum höheren Bau                                                          \Delta h                                                                        3  m         Vorgabe
+    Länge des Dreiecks am Höhensprung                                                         l_s                                                                             6  m         berechnet
+    Reduktionsbeiwert, selten                                                                 \psi_0                                                                        0.6            berechnet
+    Reduktionsbeiwert, häufig                                                                 \psi_1                                                                          0            berechnet
+    Reduktionsbeiwert, quasi-ständig                                                          \psi_2                                                                          0            berechnet
+    Schneelast: Dach                                                                          q_k                                                                          0.78  kN/m²     berechnet
+    Schneelast am Höhensprung                                                                 q_{k,\max}                                                                   1.56  kN/m²     berechnet
+    Schneelast auf waagrechtem Gelände                                                        s_k                                                                           0.9  kN/m²     berechnet
     Breite des Fundaments                                                                     B                                                                               8  m         Vorgabe
     Länge des Fundaments                                                                      L                                                                              15  m         Vorgabe
     M_E-Wert der Schicht 1, Erstbelastung                                                     M_{E,1}                                                                      1000  MN/m²     berechnet

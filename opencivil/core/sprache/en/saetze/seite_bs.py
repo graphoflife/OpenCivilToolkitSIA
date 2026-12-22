@@ -78,7 +78,7 @@ SAETZE: Dict[str, str] = {
         "einem geneigten Dach"):
         (
             "In a direction of the system, per metre of projection instead of per metre of "
-            "[Stab:sg] – like snow on a pitched roof"),
+            "[Stab:sg] – like [Schnee:sg] on a pitched [Dach:sg]"),
     "Kein Lager": "No [Auflager:sg]",
     "Kein Lastfall gewählt – oben neben «Last» einen wählen.":
         "No [Lastfall:sg] selected – choose one at the top next to “[Last:Sg]”.",

@@ -1,5 +1,5 @@
 ---
-erzeugt: 931021224c3f
+erzeugt: f006b9022715
 art: modul
 tags: [modul]
 ---
@@ -461,6 +461,7 @@ def abschliessen(self) -> Loesung
 - [[opencivil.bericht.markdown]]
 - [[opencivil.bericht.projektstand]]
 - [[opencivil.bericht.zusammenfassung]]
+- [[opencivil.einwirkungen.werk]]
 - [[opencivil.erddruck.werk]]
 - [[opencivil.ergebnis]]
 - [[opencivil.material.beton]]
@@ -480,6 +481,7 @@ def abschliessen(self) -> Loesung
 - [[opencivil.web.loesungsdaten]]
 - [[opencivil.web.mauerwerkdaten]]
 - [[opencivil.web.pfahldaten]]
+- [[opencivil.web.schneewinddaten]]
 - [[opencivil.web.setzungsdaten]]
 - [[opencivil.web.speicher]]
 - [[opencivil.web.werkstoffkurven]]

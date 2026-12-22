@@ -1,6 +1,6 @@
 # Beispiel
 
-250 calculs effectués, 373 valeurs déterminées.
+257 calculs effectués, 385 valeurs déterminées.
 
 ## Développement
 
@@ -1674,6 +1674,138 @@ $$
 $$
 N_{Rd}^{-} = -111689.7\,\mathrm{kN}
 $$
+
+### Neige et vent : Halle avec toiture à deux versants
+
+**Altitude du site** *(SIA 261:2020, annexe D)*
+
+$$
+H_M = 600\,\mathrm{m}
+$$
+
+**Largeur du bâtiment le long du faîte**
+
+$$
+b = 30\,\mathrm{m}
+$$
+
+**Profondeur du bâtiment perpendiculairement au faîte**
+
+$$
+d = 15\,\mathrm{m}
+$$
+
+**Pente du côté gauche de la toiture** *(SIA 261:2020, 5.2.3, figure 2)*
+
+$$
+\alpha_1 = 20{}^{\circ}
+$$
+
+**Pente du côté droit de la toiture** *(SIA 261:2020, 5.2.3, figure 2)*
+
+$$
+\alpha_2 = 45{}^{\circ}
+$$
+
+**Coefficient thermique** *(SIA 261:2020, 5.2.5)*
+
+$$
+C_T = 1
+$$
+
+#### Neige sur le terrain
+
+> **Hypothèse:** La charge de neige agit verticalement et vaut par m² en plan, non par m² de surface de toiture (SIA 261:2020, 5.2.2, éq. (9)). Toutes les valeurs sont caractéristiques, sans facteur de charge.
+
+> **Hypothèse:** Le supplément à l’altitude est lu sur la carte (SIA 261:2020, annexe D) ; l’outil ne la connaît pas et ne le contrôle pas.
+
+**Altitude de référence** *(SIA 261:2020, annexe D)*
+
+$$
+h_0 = H_M + \Delta h_0 = 600\,\mathrm{m} + 0\,\mathrm{m} = 600\,\mathrm{m}
+$$
+
+**Charge de neige sur terrain horizontal** *(SIA 261:2020, 5.2.6, éq. (10))*
+
+$$
+\begin{aligned}
+  s_k &= \max\left\{\left[1 + \left(\frac{h_0}{350}\right)^2\right] \cdot 0.4;\ 0.9\right\} \\
+  &= \max\left\{\left[1 + \left(\frac{600}{350}\right)^2\right] \cdot 0.4;\ 0.9\right\} \\
+  &= 1.58\,\mathrm{kN}/\mathrm{m}^{2} \quad \left(h_0\ \text{en}\ \mathrm{m}\right)
+\end{aligned}
+$$
+
+#### Neige sur la toiture
+
+**Coefficient d’exposition, situation face au vent normale** *(SIA 261:2020, 5.2.4)*
+
+$$
+C_e = 1
+$$
+
+**Coefficient de forme de la toiture : Toiture, côté gauche** *(SIA 261:2020, 5.2.3, figure 2)*
+
+$$
+\begin{aligned}
+  \mu_{1,1} &= 0.8 \cdot \min\left[\max\left(\frac{60 - \alpha_1}{30};\ 0\right);\ 1\right] \\
+  &= 0.8 \cdot \min\left[\max\left(\frac{60 - 20}{30};\ 0\right);\ 1\right] \\
+  &= 0.8 \quad \left(\alpha_1\ \text{en}\ {}^{\circ}\right)
+\end{aligned}
+$$
+
+**Charge de neige : Toiture, côté gauche** *(SIA 261:2020, 5.2.2, éq. (9))*
+
+$$
+q_{k,1} = \mu_{1,1} \cdot C_e \cdot C_T \cdot s_k = 0.8 \cdot 1 \cdot 1 \cdot 1.58\,\mathrm{kN}/\mathrm{m}^{2} = 1.26\,\mathrm{kN}/\mathrm{m}^{2}
+$$
+
+**Coefficient de forme de la toiture : Toiture, côté droit** *(SIA 261:2020, 5.2.3, figure 2)*
+
+$$
+\begin{aligned}
+  \mu_{1,2} &= 0.8 \cdot \min\left[\max\left(\frac{60 - \alpha_2}{30};\ 0\right);\ 1\right] \\
+  &= 0.8 \cdot \min\left[\max\left(\frac{60 - 45}{30};\ 0\right);\ 1\right] \\
+  &= 0.4 \quad \left(\alpha_2\ \text{en}\ {}^{\circ}\right)
+\end{aligned}
+$$
+
+**Charge de neige : Toiture, côté droit** *(SIA 261:2020, 5.2.2, éq. (9))*
+
+$$
+q_{k,2} = \mu_{1,2} \cdot C_e \cdot C_T \cdot s_k = 0.4 \cdot 1 \cdot 1 \cdot 1.58\,\mathrm{kN}/\mathrm{m}^{2} = 0.63\,\mathrm{kN}/\mathrm{m}^{2}
+$$
+
+**Schémas de charge, q en kN/m²**
+
+| Schéma de charge | Toiture, côté gauche | Toiture, côté droit |
+| ---: | ---: | ---: |
+| 1, uniforme | $1.26$ | $0.63$ |
+| 2, côté gauche balayé | $0.63$ | $0.63$ |
+| 2, côté droit balayé | $1.26$ | $0.32$ |
+
+#### Coefficients de réduction
+
+**Coefficient de réduction, rare** *(SIA 260:2013, tableau 2)*
+
+$$
+\psi_0 = \max\left(1 - \frac{60}{h_0};\ 0\right) = \max\left(1 - \frac{60}{600};\ 0\right) = 0.9 \quad \left(h_0\ \text{en}\ \mathrm{m}\right)
+$$
+
+**Coefficient de réduction, fréquent** *(SIA 260:2013, tableau 2)*
+
+$$
+\psi_1 = \max\left(1 - \frac{250}{h_0};\ 0\right) = \max\left(1 - \frac{250}{600};\ 0\right) = 0.58 \quad \left(h_0\ \text{en}\ \mathrm{m}\right)
+$$
+
+**Coefficient de réduction, quasi permanent** *(SIA 260:2013, tableau 2)*
+
+$$
+\psi_2 = \max\left(1 - \frac{1000}{h_0};\ 0\right) = \max\left(1 - \frac{1000}{600};\ 0\right) = 0 \quad \left(h_0\ \text{en}\ \mathrm{m}\right)
+$$
+
+#### Non calculé
+
+> **Remarque:** Ne sont pas compris les schémas de charge des toitures à deux versants juxtaposées et des toitures cintrées (SIA 261:2020, figure 3).
 
 ### Système de poutres : Rahmen
 
@@ -5123,6 +5255,50 @@ $$
 M_{Rd} = \sqrt{M_{y,Rd}^{2} + M_{z,Rd}^{2}}
 $$
 
+### Neige et vent
+
+**Altitude de référence** *(SIA 261:2020, annexe D)*
+
+$$
+h_0 = H_M + \Delta h_0
+$$
+
+**Charge de neige sur terrain horizontal** *(SIA 261:2020, 5.2.6, éq. (10))*
+
+$$
+s_k = \max\left\{\left[1 + \left(\frac{h_0}{350}\right)^2\right] \cdot 0.4;\ 0.9\right\} \quad \left(h_0\ \text{en}\ \mathrm{m}\right)
+$$
+
+**Coefficient de forme de la toiture : Toiture, côté gauche** *(SIA 261:2020, 5.2.3, figure 2)*
+
+$$
+\mu_{1,1} = 0.8 \cdot \min\left[\max\left(\frac{60 - \alpha_1}{30};\ 0\right);\ 1\right] \quad \left(\alpha_1\ \text{en}\ {}^{\circ}\right)
+$$
+
+**Charge de neige : Toiture, côté gauche** *(SIA 261:2020, 5.2.2, éq. (9))*
+
+$$
+q_{k,1} = \mu_{1,1} \cdot C_e \cdot C_T \cdot s_k
+$$
+
+**Coefficient de réduction, rare** *(SIA 260:2013, tableau 2)*
+
+$$
+\psi_0 = \max\left(1 - \frac{60}{h_0};\ 0\right) \quad \left(h_0\ \text{en}\ \mathrm{m}\right)
+$$
+
+**Coefficient de réduction, fréquent** *(SIA 260:2013, tableau 2)*
+
+$$
+\psi_1 = \max\left(1 - \frac{250}{h_0};\ 0\right) \quad \left(h_0\ \text{en}\ \mathrm{m}\right)
+$$
+
+**Coefficient de réduction, quasi permanent** *(SIA 260:2013, tableau 2)*
+
+$$
+\psi_2 = \max\left(1 - \frac{1000}{h_0};\ 0\right) \quad \left(h_0\ \text{en}\ \mathrm{m}\right)
+$$
+
 ### Sections des barres
 
 **Aire de la section, « Stütze 300×300 » (Rectangle)**
@@ -6026,6 +6202,19 @@ Aucune vérification effectuée.
 | Hauteur de la zone comprimée relative, traction à gauche | $\left(x/d\right)_{z}^{+}$ | $0.021$ |
 | Hauteur de la zone comprimée relative, traction à droite | $\left(x/d\right)_{z}^{-}$ | $0.021$ |
 
+### Halle avec toiture à deux versants
+
+**Indicateurs**
+
+| Indicateur | Symbole | Valeur |
+| :--- | :--- | ---: |
+| Charge de neige sur le terrain | $s_k$ | $1.58\,\mathrm{kN}/\mathrm{m}^{2}$ |
+| Neige : Toiture, côté gauche | $q_{k,1}$ | $1.26\,\mathrm{kN}/\mathrm{m}^{2}$ |
+| Neige : Toiture, côté droit | $q_{k,2}$ | $0.63\,\mathrm{kN}/\mathrm{m}^{2}$ |
+| Coefficient de réduction, rare | $\psi_0$ | $0.9$ |
+| Coefficient de réduction, fréquent | $\psi_1$ | $0.58$ |
+| Coefficient de réduction, quasi permanent | $\psi_2$ | $0$ |
+
 ### Fundament Stütze
 
 **Données de la fondation**
@@ -6512,6 +6701,18 @@ Toutes les vérifications effectuées sont satisfaites.
 | Degré de conformité, Déformation imposée en flexion – traction en bas | $\alpha_{eff,ZB,\text{Zug unten}}$ | $1.70$ |  | calculé |
 | Centre de gravité, y | $y_S$ | $6000$ | mm | calculé |
 | Centre de gravité, z | $z_S$ | $5000$ | mm | calculé |
+| Coefficient thermique | $C_T$ | $1$ |  | Valeur par défaut |
+| Altitude du site | $H_M$ | $600$ | m | Valeur par défaut |
+| Pente du côté gauche de la toiture | $\alpha_1$ | $20$ | ° | Valeur par défaut |
+| Pente du côté droit de la toiture | $\alpha_2$ | $45$ | ° | Valeur par défaut |
+| Largeur du bâtiment le long du faîte | $b$ | $30$ | m | Valeur par défaut |
+| Profondeur du bâtiment perpendiculairement au faîte | $d$ | $15$ | m | Valeur par défaut |
+| Coefficient de réduction, rare | $\psi_0$ | $0.9$ |  | calculé |
+| Coefficient de réduction, fréquent | $\psi_1$ | $0.58$ |  | calculé |
+| Coefficient de réduction, quasi permanent | $\psi_2$ | $0$ |  | calculé |
+| Charge de neige : Toiture, côté gauche | $q_{k,1}$ | $1.26$ | kN/m² | calculé |
+| Charge de neige : Toiture, côté droit | $q_{k,2}$ | $0.63$ | kN/m² | calculé |
+| Charge de neige sur terrain horizontal | $s_k$ | $1.58$ | kN/m² | calculé |
 | Largeur de la fondation | $B$ | $2$ | m | Valeur par défaut |
 | Longueur de la fondation | $L$ | $2.5$ | m | Valeur par défaut |
 | Valeur M\_E de Couche 1, premier chargement | $M_{E,1}$ | $60$ | MN/m² | calculé |

@@ -21,6 +21,8 @@ Aufgabe ein Modul::
     querschnittsanalyse.py
                    ein gezeichneter Querschnitt: Polygone, Bewehrung,
                    Schubwaende, Lastfaelle
+    schnee_wind.py ein Gebäude an seinem Ort: Meereshöhe, Dach und
+                   Höhensprung, für seine Lasten aus Schnee
     balkensystem.py
                    ein ebener Rahmen: Knoten, Linien als Staebe und
                    Linienlager, Lager, Lasten, Lastfaelle, Kombinationen
@@ -107,6 +109,7 @@ from opencivil.projekt.pfahl import (
 )
 from opencivil.projekt.erdbeben import ErdbebenEintrag, GeschossEintrag
 from opencivil.projekt.erddruck import ErddruckEintrag, ErddruckschichtEintrag
+from opencivil.projekt.schnee_wind import SchneeWindEintrag
 from opencivil.projekt.durchstanzen import (
     AussparungEintrag, DurchstanzEintrag, GrundrissknotenEintrag,
 )
@@ -150,6 +153,7 @@ __all__ = [
     "SchichtEintrag", "SetzungEintrag",
     "PfahlEintrag", "PfahlkombinationEintrag", "PfahlschichtEintrag",
     "ErdbebenEintrag", "GeschossEintrag", "ErddruckEintrag", "ErddruckschichtEintrag",
+    "SchneeWindEintrag",
     "AussparungEintrag", "DurchstanzEintrag", "GrundrissknotenEintrag",
     "DeckeEintrag", "DeckendiagrammEintrag", "DeckenknotenEintrag", "DeckenplatteEintrag",
     "DeckenschnittEintrag", "FlaechenlastEintrag",

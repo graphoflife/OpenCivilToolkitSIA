@@ -657,6 +657,13 @@
 .ed-wassertext { fill: var(--wasser-tief); font-weight: 700; }
 .ed-angriff { fill: var(--schrift); stroke: var(--flaeche); stroke-width: 1.2; }
 .ed-ohne-keil { fill: var(--schrift-matt); font-style: italic; }
+/* Schnee und Wind: das Gebäude im Schnitt, darüber je Lastbild die Last in
+   der Farbe der Lasten; heller das Dreieck am Höhensprung. */
+.sw-gebaeude { fill: var(--flaeche-2); stroke: var(--schrift); stroke-width: 1.6; stroke-linejoin: round; }
+.sw-nachbar { fill: var(--flaeche-2); stroke: var(--schrift-zart); stroke-width: 1.2; }
+.sw-last { fill: color-mix(in srgb, var(--last) 30%, transparent); stroke: var(--last); stroke-width: 1; }
+.sw-dreieck { fill: color-mix(in srgb, var(--last) 14%, transparent); }
+.sw-grund { fill: none; stroke: var(--schrift); stroke-width: 1.2; }
 /* Im Fenster der Wand und des Geländes: wohin α und β zählen. */
 .ed-neigung { display: block; width: 100%; max-width: 260px; height: auto; margin: 6px 0 2px; }
 .ed-winkeltext { font-weight: 700; }

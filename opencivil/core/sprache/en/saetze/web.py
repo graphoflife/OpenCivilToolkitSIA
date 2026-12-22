@@ -487,4 +487,20 @@ SAETZE: Dict[str, str] = {
             "{l_bd}."),
     "Die Stäbe {stab} sind am Rand aufgebogen, {l_s}; {l_bd}.":
         "The bars {stab} are bent up at the [Rand:sg], {l_s}; {l_bd}.",
+    "Charakteristische Schneelasten in kN/m² Grundriss; auf dem Gelände liegen {s_k}.":
+        "Characteristic [Schneelast:pl] in kN/m² of [Grundriss:sg]; on the terrain lie {s_k}.",
+    (
+        "Lastmodell 2: Der Wind hat von einer Seite die Hälfte des Schnees weggetragen. Jedes der "
+        "drei Bilder kann massgebend sein."):
+        (
+            "[Last:Sg] model 2: the [Wind:sg] has carried off half of the [Schnee:sg] from one "
+            "side. Any of the three pictures can govern."),
+    "Neben dem höheren Bau liegen {q}, das Dreieck reicht {l_s} weit.":
+        "Next to the taller [Gebäude:sg] lie {q}, and the triangle extends {l_s}.",
+    "Reduktionsbeiwerte {psi_0}, {psi_1} und {psi_2}.":
+        "Reduction factors {psi_0}, {psi_1} and {psi_2}.",
+    "Kragt das Dach aus, kommt an seinem Rand der Überhang dazu: {Q}.":
+        (
+            "If the [Dach:sg] extends beyond the [Wand:sg], the [Schnee:sg] overhang is added at "
+            "its [Rand:sg]: {Q}."),
 }

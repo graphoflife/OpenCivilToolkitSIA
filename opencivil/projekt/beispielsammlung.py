@@ -181,6 +181,18 @@ SAMMLUNG: Dict[str, Tuple[Beispiel, ...]] = {
               "bleibt grau: so hohe Rippen rechnet das Werkzeug dafür noch nicht.")),
                  grau=("Querkraft – Stütze", "Querkraft – Feld")),
     ),
+    "schnee_wind": (
+        Beispiel(T("Halle mit Satteldach"), START, (
+            T("Eine Halle auf 600 m mit einem flachen und einem steilen Dach: links bleibt der "
+              "Schnee ganz liegen, rechts gleitet die Hälfte ab. Dazu die Bilder, in denen der "
+              "Wind eine Seite verweht."))),
+        Beispiel(T("Flachdach neben Hochbau"), PRUEF, (
+            T("Ein grosses Flachdach auf 1000 m neben einem höheren Bau: An dessen Wand liegt "
+              "doppelt so viel Schnee, und am Dachrand hängt er über."))),
+        Beispiel(T("Pultdach mit Schneefang"), PRUEF, (
+            T("Ein steiles Pultdach im Tiefland. Der Schneefang hält den Schnee, darum zählt die "
+              "Neigung nicht; auf dem Gelände gilt der kleinste Wert von 0.9 kN/m²."))),
+    ),
     "balkensysteme": (
         Beispiel(T("Durchlaufträger"), EINFACH, (
             T("Ein Balken 300 × 600 mm über drei Felder von 5, 6 und 5 m. Das Eigengewicht rechnet "

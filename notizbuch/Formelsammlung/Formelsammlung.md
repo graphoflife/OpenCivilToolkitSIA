@@ -1,5 +1,5 @@
 ---
-erzeugt: 255511f46a8e
+erzeugt: ad0e60baca1d
 art: verzeichnis
 tags: [verzeichnis]
 ---
@@ -50,6 +50,10 @@ Jede Formel des Werkzeugs steht auf einer eigenen Seite: die Formel, ihre Normst
 - [[Schubfluss]] · 3
 - [[Verbundstütze]] · 20
 - [[Blechverbunddecke]] · 12
+
+**Schnee und Wind**
+
+- [[Schnee und Wind]] · 10
 
 **Balkensysteme**
 
@@ -233,6 +237,7 @@ Jede Formel des Werkzeugs steht auf einer eigenen Seite: die Formel, ihre Normst
 - [[Bezogene Schlankheit einer Verbundstütze]] · $\bar{\lambda}_{z}$
 - [[Bezugsgrösse der Normalkraft]] · $N_{ref}$
 - [[Bezugsgrösse des Moments]] · $M_{ref}$
+- [[Bezugshöhe der Schneelast]] · $h_0$
 - [[Bezugswert der Knicklänge einer Wand]] · $h_{Ed}$
 - [[Biegebewehrung im Stützstreifen je Meter]] · $a_{s,x}$
 - [[Biegelinie eines Stabs]]
@@ -259,6 +264,8 @@ Jede Formel des Werkzeugs steht auf einer eigenen Seite: die Formel, ihre Normst
 - [[Breite des Stützstreifens senkrecht zum Rand]] · $b_{s,y}$
 - [[Bruchspannung in der Sohle]] · $\sigma_f$
 - [[Bügelquerschnitt je Länge einer Schubwand (n Schnitte)]]
+- [[Dachformbeiwert grosser flacher Dächer]] · $\mu_1$
+- [[Dachformbeiwert nach der Neigung]] · $\mu_{1,1}$
 - [[Dehnsteifigkeit]] · $EA_{\text{Q1}}$
 - [[Dehnsteifigkeit des Pfahls]] · $EA$
 - [[Dehnung beim Zugbruch in Faserrichtung]] · $\varepsilon_{t,0,d}$
@@ -455,6 +462,7 @@ Jede Formel des Werkzeugs steht auf einer eigenen Seite: die Formel, ihre Normst
 - [[Lage des Punktes längs L]] · $x_K$
 - [[Lage des Punktes quer zum Streifen]] · $y_K$
 - [[Lamelle einer unendlich langen Böschung]]
+- [[Länge des Dreiecks am Höhensprung]] · $l_s$
 - [[Längere Seite eines Rechtecks]] · $s_{\text{Q1}}$
 - [[Längsfeder des Pfahlkopfs]] · $k_v$
 - [[Längsschubwiderstand nach der m-k-Methode]] · $V_{L,Rd}$
@@ -562,6 +570,7 @@ Jede Formel des Werkzeugs steht auf einer eigenen Seite: die Formel, ihre Normst
 - [[Raumlast unter Auftrieb]] · $\gamma'$
 - [[Rechnerische Rissbreite einer Wand aus Mauerwerk]] · $r$
 - [[Rechnerische Überdeckung für die Verankerung]] · $c_d$
+- [[Reduktionsbeiwerte des Schnees]] · $\psi_0$
 - [[Reduzierte Kipplänge]] · $L_{K}$
 - [[Reibungswinkel der Sohlfuge]] · $\delta_k$
 - [[Reibungswinkel des Gleitkörpers]] · $\varphi_{Gl}$
@@ -594,6 +603,11 @@ Jede Formel des Werkzeugs steht auf einer eigenen Seite: die Formel, ihre Normst
 - [[Schlankheit beim Knicken]] · $\bar{\lambda}_{K,y}$
 - [[Schlankheit einer Blechverbunddecke]] · $L/d_p$
 - [[Schlankheit eines Holzstabs]] · $\lambda_y$
+- [[Schneehöhe auf dem Dach]] · $h_S$
+- [[Schneelast am Höhensprung]] · $q_{k,\max}$
+- [[Schneelast auf dem Dach]] · $q_{k,1}$
+- [[Schneelast auf dem Gelände]] · $s_k$
+- [[Schneeüberhang am Dachrand]] · $Q_{k,\mathrm{U}}$
 - [[Schnittgrössen aus der Spannungsverteilung]]
 - [[Schnittgrössen eines Stabs im Raum]]
 - [[Schnittgrössen längs eines Stabs]]
@@ -759,7 +773,7 @@ Jede Formel des Werkzeugs steht auf einer eigenen Seite: die Formel, ihre Normst
 
 ## Normstelle fehlt noch
 
-191 von 628 Formeln haben im Code keine Normstelle – meist Geometrie oder Mechanik ohne Normbezug, oder eine Festlegung nach Vorgabe. Wo eine Norm oder das Buch die Formel regelt, wird die Stelle dort nachgeschlagen und im Code eingetragen, an der genannten Stelle – von dort kommt sie in Bericht und Notizbuch.
+191 von 638 Formeln haben im Code keine Normstelle – meist Geometrie oder Mechanik ohne Normbezug, oder eine Festlegung nach Vorgabe. Wo eine Norm oder das Buch die Formel regelt, wird die Stelle dort nachgeschlagen und im Code eingetragen, an der genannten Stelle – von dort kommt sie in Bericht und Notizbuch.
 
 - [[Abstand bis zum Rand]] · [[opencivil.fundament.durchstanzen#_psi_schreiben|_psi_schreiben]]
 - [[Achsen eines Stabs im Raum]] · [[opencivil.stabwerk.art#Ansatz.schreiben|Ansatz.schreiben]]

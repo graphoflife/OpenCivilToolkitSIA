@@ -7,6 +7,32 @@ Wer das Werkzeug bloss benutzen will, liest [README.md](../../README.md).
 
 ---
 
+## 2026-12-22 · Neue App: Schnee und Wind, erster Teil
+
+Bisher rechnete man die Schneelast von Hand und tippte die Zahl ein. Neu
+gibt man Ort und Gebäude ein: eine Halle auf 600 m mit 20° und 45° Neigung
+bekommt 1.58 kN/m² auf dem Gelände, 1.26 links und 0.63 rechts, dazu die
+beiden Bilder, in denen der Wind eine Seite halb freiblies. Was in der App
+steckt, sagt [[Schnee und Wind]]; was der Benutzer festgelegt hat,
+[[Entscheide]]; was vorläufig ist, [[Annahmen]].
+
+Warum so gebaut:
+
+- **Der Kern liegt in `opencivil/einwirkungen/`,** nicht unter «schnee»:
+  der Wind kommt ins gleiche Gebäude und in denselben Eintrag, weil beide
+  Ort, Grundriss und Dach teilen.
+- **Der Eintrag steht vor den Balkensystemen** in der Reihenfolge des
+  Aufbaus. Im dritten Teil lesen deren Lasten seine Werte.
+- **Die Dachform steht im Bild, die Lasten kommen vom Kern.** Die Seite
+  zeichnet nur den Umriss aus den Eingaben.
+- **Über 2000 m rechnet die App nicht** und sagt es rot: man muss ändern,
+  was dasteht. Der Rest des Projekts rechnet weiter.
+
+Die Datenfassung steigt auf 9: das Projekt hat eine Liste mehr. Eine ältere
+Datei bekommt sie leer, sonst ändert sich an ihr nichts.
+
+---
+
 ## 2026-12-22 · Die Liste des Offenen ist wieder kurz
 
 [[TODO]] hatte 5000 Zeilen: 250 erledigte Punkte, und dazwischen gut 200, bei

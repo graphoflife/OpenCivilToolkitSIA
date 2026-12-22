@@ -1,5 +1,5 @@
 ---
-erzeugt: 9c5ac7157a0b
+erzeugt: 31a2f8e6b019
 art: modul
 tags: [modul]
 ---
@@ -419,6 +419,17 @@ Fluessigkeit des Projekts. Alles Weitere – `H`, `art`,
 `grundwasser`, `t_w` ... – geht als Stichwort an den Eintrag;
 Masse in m, Winkel in Grad, Auflasten in kN/m².
 
+#### Baukasten.lastgebaeude
+
+```python
+def lastgebaeude(self, name: str, **felder: Any) -> SchneeWindEintrag
+```
+
+Ein Gebäude für seine Lasten aus Schnee, mit den Vorgaben der
+Oberfläche. Alles Weitere – `H_M`, `zuschlag="+200"`,
+`dachform="flach"`, `hoehensprung="mit"` ... – geht als
+Stichwort an den Eintrag; Höhen und Masse in m, Winkel in Grad.
+
 #### Baukasten.gebaeude
 
 ```python
@@ -506,6 +517,7 @@ passende – bei Platte, Durchstanzen und Pfahl gleich.
 - [[opencivil.projekt.pfahl]]
 - [[opencivil.projekt.platte]]
 - [[opencivil.projekt.querschnittsanalyse]]
+- [[opencivil.projekt.schnee_wind]]
 - [[opencivil.projekt.setzung]]
 - [[opencivil.projekt.skript]]
 - [[opencivil.querschnitt.platte]]
