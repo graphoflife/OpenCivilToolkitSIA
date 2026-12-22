@@ -1,5 +1,5 @@
 ---
-erzeugt: 97709bb1a763
+erzeugt: 016c4e8a5df9
 art: modul
 tags: [modul]
 ---
@@ -120,7 +120,10 @@ Wortschatzes) noch in [[opencivil.core.sprache.normstelle#Konstanten|BLEIBT]] st
 - [[opencivil.pfahl.aussen]]
 - [[opencivil.pfahl.buch]]
 - [[opencivil.projekt.aufbau.fundament]]
+- [[opencivil.projekt.aufbau.stuetzmauer]]
 - [[opencivil.querschnitt.spannglieder]]
+- [[opencivil.stuetzmauer.herleitung]]
+- [[opencivil.stuetzmauer.hilfe]]
 - [[opencivil.verbund.stuetze]]
 - [[opencivil.web.katalogdaten]]
 - [[opencivil.web.qakatalog]]

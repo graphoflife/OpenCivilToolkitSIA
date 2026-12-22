@@ -1,5 +1,5 @@
 ---
-erzeugt: aefba9827062
+erzeugt: 0fb7dda369fd
 art: modul
 tags: [modul]
 ---
@@ -282,6 +282,14 @@ Die Eintraege, die es bindet, je Kennung – die es schon vergeben hat:
 der Grundbruch und die Setzungen seiner [[opencivil.projekt.fundament#Fundamenteintrag.setzungskombinationen|setzungskombinationen]].
 Gebaut werden sie erst im Aufbau, genau diese.
 
+#### Fundamenteintrag.aus
+
+```python
+def aus(self) -> str
+```
+
+Der Titel ueber der Herkunft eines gebundenen Eintrags.
+
 #### Fundamenteintrag.setzungskombinationen
 
 ```python
@@ -452,7 +460,8 @@ Eine Kombination der Tragsicherheit und eine des Gebrauchs.
 
 ## Konstanten
 
-- `GEOTECHNIK = (Gruppe(T('Baugrund'), lambda: tuple((_feld(GRUNDBRUCHVORGABEN, n) fo…` – Die Kacheln des Baugrunds, nach den Vorgaben des Kerns – ausser seinem M_E: das kommt aus dem Boden unter der Sohle. Die Tiefen der Sohle und des Grundwassers wie beim Grundbruch; die Schichten stehen für sich. Die Beiwerte des gebundenen Grundbruchs je Verhalten, wie er sie zeigt, und s_zul der gebundenen Setzungen.
+- `GRUNDBRUCH_UND_SETZUNG = Gruppe(T('Grundbruch und Setzung'), lambda verhalten: (*(_feld(GRUNDB…` – Die Kacheln des Baugrunds, nach den Vorgaben des Kerns – ausser seinem M_E: das kommt aus dem Boden unter der Sohle. Die Tiefen der Sohle und des Grundwassers wie beim Grundbruch; die Schichten stehen für sich. Die Beiwerte des gebundenen Grundbruchs je Verhalten, wie er sie zeigt, und s_zul der gebundenen Setzungen.
+- `GEOTECHNIK = (Gruppe(T('Baugrund'), lambda: tuple((_feld(GRUNDBRUCHVORGABEN, n) fo…`
 
 ## Braucht
 
@@ -482,4 +491,5 @@ Eine Kombination der Tragsicherheit und eine des Gebrauchs.
 - [[opencivil.projekt.aufbau.fundament]]
 - [[opencivil.projekt.baukasten]]
 - [[opencivil.projekt.projekt]]
+- [[opencivil.projekt.stuetzmauer]]
 - [[opencivil.web.dienst]]

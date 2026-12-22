@@ -1,5 +1,5 @@
 ---
-erzeugt: 31a2f8e6b019
+erzeugt: 95e6f47af614
 art: modul
 tags: [modul]
 ---
@@ -419,6 +419,20 @@ Fluessigkeit des Projekts. Alles Weitere – `H`, `art`,
 `grundwasser`, `t_w` ... – geht als Stichwort an den Eintrag;
 Masse in m, Winkel in Grad, Auflasten in kN/m².
 
+#### Baukasten.stuetzmauer
+
+```python
+def stuetzmauer(self, name: str, beton: Materialangabe=None, **felder: Any) -> StuetzmauerEintrag
+```
+
+Eine Winkelstützmauer, je Meter, mit den Vorgaben der Oberfläche, aber
+ohne ihre Startschicht: wer rechnet, gibt die Schichten mit
+`schicht` selbst an, von der Oberkante der Mauer an nach unten, bis
+unter die Sohle. Beton und Wasser sind wie in der Oberfläche die
+ersten des Projekts. Alles Weitere – `H`, `l_H`, `q_Q`,
+`grundwasser` ... – geht als Stichwort an den Eintrag; Masse in m,
+Winkel in Grad, Auflasten in kN/m², Lasten am Kopf in kN/m und kNm/m.
+
 #### Baukasten.lastgebaeude
 
 ```python
@@ -520,6 +534,7 @@ passende – bei Platte, Durchstanzen und Pfahl gleich.
 - [[opencivil.projekt.schnee_wind]]
 - [[opencivil.projekt.setzung]]
 - [[opencivil.projekt.skript]]
+- [[opencivil.projekt.stuetzmauer]]
 - [[opencivil.querschnitt.platte]]
 - [[opencivil.querschnitt.vorlagen]]
 

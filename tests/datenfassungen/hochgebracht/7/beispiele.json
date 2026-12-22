@@ -1,5 +1,5 @@
 {
-  "datenfassung": 11,
+  "datenfassung": 12,
   "projekte": [
     {
       "name": "OCT Projekt",
@@ -2498,6 +2498,7 @@
           ]
         }
       ],
+      "stuetzmauern": [],
       "erdbeben": [
         {
           "vergeben": {},
@@ -15287,6 +15288,7 @@
           "schichten": []
         }
       ],
+      "stuetzmauern": [],
       "erdbeben": [
         {
           "vergeben": {},
@@ -16988,6 +16990,7 @@
       "pfaehle": [],
       "boeschungen": [],
       "erddruecke": [],
+      "stuetzmauern": [],
       "erdbeben": [
         {
           "vergeben": {},

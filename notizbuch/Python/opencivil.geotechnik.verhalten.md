@@ -1,5 +1,5 @@
 ---
-erzeugt: 9130ba3daef1
+erzeugt: 6dbecdd071f1
 art: modul
 tags: [modul]
 ---
@@ -121,4 +121,6 @@ aendern muss man ihn dort – oder das Verhalten.
 - [[opencivil.projekt.boden]]
 - [[opencivil.projekt.fundament]]
 - [[opencivil.projekt.grundbruch]]
+- [[opencivil.projekt.stuetzmauer]]
+- [[opencivil.stuetzmauer.bauteil]]
 - [[opencivil.web.katalogdaten]]

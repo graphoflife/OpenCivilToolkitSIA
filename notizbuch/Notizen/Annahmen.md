@@ -1636,6 +1636,41 @@ sie hier heraus. Was zu entscheiden ist, steht in [[TODO]].
 
 ---
 
+## Stützmauer
+
+- Nach Vorgabe, nicht nachgeschlagen – je prüfen:
+  - **Die gedachte Ebene steht lotrecht** am hinteren Ende der Fussplatte,
+    und der Erddruck wirkt dort parallel zum Gelände, δ = β. Das Buch
+    (Kap. 9.3.17) nimmt eine schräge Ebene. Bei langer Fussplatte und einem
+    Boden geben beide dasselbe – ein Test vergleicht sie –, bei kurzer ist
+    die lotrechte auf der sicheren Seite.
+  - **Der Auftrieb unter der Sohle** verläuft geradlinig vom Spiegel hinten
+    zum Spiegel vorn. Steht der Spiegel vorn höher als hinten, sagt es ein
+    Hinweis: das Wasser stützt dann die Mauer.
+  - **Ohne Grundwasser** rechnen Grundbruch und Setzung mit einem Spiegel
+    auf der Höhe der Sohle: dort hält ihn die Drainage.
+  - **Eine veränderliche lotrechte Last,** die Auflast über der Fussplatte
+    oder die am Kopf, zählt nur, wo sie schadet.
+  - **Der Erdwiderstand vor dem Fuss,** wenn man ihn einschaltet: an einer
+    glatten Wand, ohne sein Moment und höchstens so gross wie der Schub;
+    das Gelände vorn liegt für ihn um 10 % der Höhe tiefer, höchstens
+    0.50 m.
+  - **Im Gebrauch** zählt die veränderliche Last mit ψ = 1.0, bis man es
+    ändert; der Anteil des Ruhedrucks ist μ = 0.5 wie in der App «Erddruck».
+- **Die Setzung** rechnet nur mit der Pressung unter der Sohle. Die
+  Hinterfüllung neben der Fussplatte belastet den Baugrund auch; das sagt
+  ihre Herleitung, gerechnet wird es nicht.
+- **Die seitliche Auflast im Grundbruch** hat das Gewicht des Bodens unter
+  der Sohle, auch wo vor der Mauer ein anderer liegt – wie beim Fundament.
+- **Fällt das Gelände hinter der Mauer,** nimmt die App es nicht an: β ist
+  null oder positiv.
+- **Was eine neue Mauer mitbringt,** aus keiner Quelle: H = 4 m, Wand
+  0.3 m, Fussplatte 0.4 m dick, 0.7 m nach vorn und 2.4 m nach hinten, die
+  Sohle 1.0 m tief, 10 kN/m² veränderlich auf dem Gelände. Mit dem ersten
+  Boden eines neuen Projekts ist sie knapp erfüllt.
+
+---
+
 ## Schnee
 
 - Die App «Schnee und Wind», SIA 261:2020, Kap. 5 – vorläufig entschieden:

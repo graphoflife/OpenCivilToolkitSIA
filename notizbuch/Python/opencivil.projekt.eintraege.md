@@ -1,5 +1,5 @@
 ---
-erzeugt: c5d26a706037
+erzeugt: 3663279777f9
 art: modul
 tags: [modul]
 ---
@@ -130,7 +130,7 @@ def gebunden(self) -> Dict[str, Any]
 ```
 
 Die Eintraege anderer Apps, die er bindet, je Kennung – keine, ausser
-beim Fundament: einen Grundbruch und Setzungen
+beim Fundament und bei der Stützmauer: einen Grundbruch und Setzungen
 ([[opencivil.projekt.fundament#Fundamenteintrag.gebunden|gebunden]]).
 Gespeichert wird nur ihre Kennung; gebaut werden sie im Aufbau.
 
@@ -791,3 +791,4 @@ Eine zu pruefende Schnittgroessenkombination.
 - [[opencivil.projekt.spannglieder]]
 - [[opencivil.projekt.stabilitaet]]
 - [[opencivil.projekt.staebe]]
+- [[opencivil.projekt.stuetzmauer]]

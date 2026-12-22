@@ -142,6 +142,18 @@ class Pressung:
     def A_gedrueckt(self) -> float:
         return momente(self.gedrueckt()).A
 
+    def laengs_x(self) -> List[Punkt]:
+        """
+        Die Pressung längs x in y = 0, je Punkt x und σ: an den Rändern der
+        Sohle und, wo die Fuge zu klaffen beginnt, dort -- dazwischen ist sie
+        gerade.
+        """
+        rand = self.B_x / 2.0
+        xs = [-rand, rand]
+        if self.k_x != 0.0 and -rand < -self.sigma_0 / self.k_x < rand:
+            xs.insert(1, -self.sigma_0 / self.k_x)
+        return [(x, self.sigma(x)) for x in xs]
+
     def ueber(self, punkte: Sequence[Punkt]) -> Tuple[float, float, float]:
         """
         Über dem Vieleck ``punkte`` (gegen den Uhrzeigersinn): die Kraft ∫σ und

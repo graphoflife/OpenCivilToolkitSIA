@@ -37,6 +37,7 @@ import { fenster, fensterOeffnen } from './fenster.js';
 import { span } from './mathe.js';
 import { sinnbild } from './sinnbilder.js';
 import { t } from './sprache.js';
+import { zeigen, zustand } from './zustand.js';
 
 /** «1 Fall», «3 Fälle» -- der Stand der meisten Listen von Fällen. */
 export const fallstand = (n) => t('{n} {n:Fall|Fälle}', { n });
@@ -132,6 +133,23 @@ function kachelwert({ zeichen, wert, einheit }) {
   return el('span.kachel-wert', {}, [
     span(`${zeichen} = ${wert}`), einheit === '°' || !einheit ? einheit : ` ${einheit}`,
   ]);
+}
+
+/**
+ * Was ein Eintrag an Grundbruch und Setzung bindet -- ein Fundament, eine
+ * Stützmauer --, je mit einem Knopf dorthin, aus der letzten Lösung; vor
+ * der ersten Rechnung nichts.
+ */
+export function gebundeneKnoepfe(e) {
+  const eintraege = Object.entries(zustand.loesung?.gebunden ?? {})
+    .filter(([, g]) => g.von.kennung === e.kennung);
+  if (!eintraege.length) return null;
+  const satz = (g) => (g.liste === 'grundbrueche'
+    ? t('Grundbruch «{name}» zeigen', { name: g.eintrag.name })
+    : t('Setzung «{name}» zeigen', { name: g.eintrag.name }));
+  return el('div.gebundene-knoepfe', {}, eintraege.map(([kennung, g]) => el('button.knopf', {
+    type: 'button', text: satz(g), on: { click: () => zeigen(kennung) },
+  })));
 }
 
 function kachel(eintrag, kapitel) {

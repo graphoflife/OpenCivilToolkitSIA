@@ -247,6 +247,14 @@ class Wand:
     gamma_m: float = regeln.GAMMA_M
     """γ_M: der Widerstandsbeiwert des Erdwiderstands."""
 
+    im_boden: bool = False
+    """
+    Ob die «Wand» eine gedachte Ebene im Boden ist, wie hinter der Fussplatte
+    einer Stützmauer (:mod:`opencivil.stuetzmauer`): dort reibt Boden auf
+    Boden, und der aktive Erddruck wirkt parallel zum Gelände, δ = β -- bei
+    lotrechter Ebene ist das der Erddruck nach Rankine.
+    """
+
     @property
     def grenzen(self) -> List[Tuple[float, float]]:
         """Ober- und Unterkante jeder Schicht, ab dem Kopf der Wand."""
@@ -400,12 +408,19 @@ def _hinweise(wand: Wand) -> List[Meldung]:
 
 
 def delta_aktiv(wand: Wand, schicht: Schicht) -> float:
-    """Der Wandreibungswinkel des aktiven Erddrucks in rad -- an einer glatten Wand null."""
+    """
+    Der Wandreibungswinkel des aktiven Erddrucks in rad -- an einer glatten
+    Wand null, in einer Ebene im Boden β.
+    """
+    if wand.im_boden:
+        return math.radians(wand.beta)
     return regeln.delta_aktiv(schicht.phi) if wand.wandreibung is Wandreibung.RAU else 0.0
 
 
 def delta_ruhe(wand: Wand) -> float:
     """Der Wandreibungswinkel des Ruhedrucks in rad -- an einer glatten Wand null."""
+    if wand.im_boden:
+        return regeln.delta_ruhe(math.radians(wand.beta))
     return regeln.delta_ruhe(math.radians(wand.beta)) if wand.wandreibung is Wandreibung.RAU else 0.0
 
 

@@ -1970,4 +1970,102 @@ SAETZE: Dict[str, str] = {
             "and [Wind:sg] come from the “[Schnee:Sg] and [Wind:sg]” app, times the "
             "[Einflussbreite:sg]: if the [Meereshöhe:sg] changes there, the [Biegemoment:pl] "
             "change here."),
+    "Anteil ψ im Gebrauch": "Share ψ in service",
+    "Aus der Stützmauer «{name}»": "From the retaining [Wand:sg] “{name}”",
+    (
+        "Das Kippen prüft die Mauer selbst, nach Typ 1 mit γ_G,inf = {kipp:.2f} ({stelle}); die "
+        "Tabelle zeigt es mit."):
+        (
+            "The retaining [Wand:sg] checks overturning itself, according to type 1 with γ_G,inf ="
+            " {kipp:.2f} ({stelle}); the table shows it as well."),
+    "Dicke der Fussplatte h_F": "Thickness of the base [Platte:sg] h_F",
+    "Dicke der Wand oben d_o": "Thickness of the stem at the top d_o",
+    "Dicke der Wand unten d_u": "Thickness of the stem at the bottom d_u",
+    (
+        "Die Fussplatte ist nicht starr, K < 0.1 (Kap. 11.3): die Setzung rechnet schlaff, unter "
+        "der Mitte."):
+        (
+            "The base [Platte:sg] is not rigid, K < 0.1 (Kap. 11.3): the [Setzung:sg] is computed as "
+            "flexible, below the middle."),
+    (
+        "Eine Mauer von 2.5 m im Ruhedruck, unter ihr Ton, der gleich nach dem Bau undrainiert "
+        "trägt. Ihre Fussplatte ist dünn: gegenüber dem Boden ist sie nicht starr. Erfüllt."):
+        (
+            "A retaining [Wand:sg] of 2.5 m with [Erddruck:sg] at rest, below it clay that acts "
+            "undrained right after construction. Its base [Platte:sg] is thin: relative to the "
+            "[Boden:sg] it is not rigid. Satisfied."),
+    (
+        "Eine Mauer von 4 m, die Fussplatte 3.1 m breit, hinter ihr Kies mit einer Drainage, unter"
+        " ihr Moräne, auf dem Gelände Verkehr. Grundbruch, Gleiten und Setzung rechnen mit, an die"
+        " Mauer gebunden. Erfüllt."):
+        (
+            "A retaining [Wand:sg] of 4 m, the base [Platte:sg] 3.1 m wide, behind it gravel with a "
+            "drain, below it moraine, traffic on the terrain. [Grundbruch:Sg], [Gleiten:sg] and "
+            "[Setzung:sg] are computed along with it, bound to the [Wand:sg]. Satisfied."),
+    (
+        "Eine Mauer von 5 m unter einem Hang, der um 10° steigt, das Grundwasser hinten höher als "
+        "vorn. Die Wand wird nach oben dünner, am Kopf wirkt ein Geländer, und der Boden vor dem "
+        "Fuss hilft gegen das Gleiten. Erfüllt."):
+        (
+            "A retaining [Wand:sg] of 5 m below a hillside rising at 10°, the [Grundwasser:sg] "
+            "higher behind than in front. The stem becomes thinner towards the top, a railing acts"
+            " at the head, and the [Boden:sg] in front of the foot helps against [Gleiten:sg]. "
+            "Satisfied."),
+    "Fussplatte hinten l_H": "Base [Platte:sg] behind l_H",
+    "Fussplatte vorn l_V": "Base [Platte:sg] in front l_V",
+    (
+        "Gehört zur Stützmauer «{name}»: entsteht bei jeder Rechnung neu aus ihr und lässt sich "
+        "nur dort ändern."):
+        (
+            "This [Eintrag:sg] belongs to the retaining [Wand:sg] “{name}”: every [Berechnung:sg] "
+            "recreates it from the [Wand:sg], and it can only be changed there."),
+    "Hangschutt, dicht": "Scree, dense",
+    "Höhe H": "Height H",
+    "Kies hinter der Mauer": "Gravel behind the retaining [Wand:sg]",
+    "Lastbeiwert γ_W für das Kippen": "[Last:Sg] factor γ_W for overturning",
+    "Lastbeiwert γ_W,inf": "[Last:Sg] factor γ_W,inf",
+    "Mauer am Hang mit Wasser": "Retaining [Wand:sg] on a hillside with water",
+    "Mauer auf Ton": "Retaining [Wand:sg] on clay",
+    "Mauer ohne Schicht": "Retaining [Wand:sg] without a layer",
+    "Moment M_G": "[Moment:Sg] M_G",
+    "Moment M_Q": "[Moment:Sg] M_Q",
+    "Normalkraft N_G": "[Normalkraft:Sg] N_G",
+    "Normalkraft N_Q": "[Normalkraft:Sg] N_Q",
+    "Spiegel hinten t_w": "Water level behind t_w",
+    "Spiegel vorn t_1": "Water level in front t_1",
+    "Stützmauern": "Retaining [Wand:pl]",
+    "Tiefe der Sohle t": "Depth of the [Fundamentsohle:sg] t",
+    "Ton unter der Mauer": "Clay below the retaining [Wand:sg]",
+    "Waagrechte Kraft H_G": "Horizontal force H_G",
+    "Waagrechte Kraft H_Q": "Horizontal force H_Q",
+    "Winkelstützmauer": "L-shaped retaining [Wand:sg]",
+    "Winkelstützmauer im Kies": "L-shaped retaining [Wand:sg] in gravel",
+    (
+        "Zwei Kombinationen der Mauer: ihr Gewicht einmal mit γ_G,sup = {sup:.2f} und mit der "
+        "veränderlichen Auflast auf der Fussplatte, einmal mit γ_G,inf = {inf:.2f} und ohne sie "
+        "({stelle}); massgebend ist die ungünstigere. Der Erddruck trägt in beiden γ_G,Q. Die "
+        "Tiefe t zählt ab dem Gelände vorn. Wie gross die Kräfte sind, steht in der Herleitung der"
+        " Mauer."):
+        (
+            "Two combinations of the retaining [Wand:sg]: its weight once with γ_G,sup = {sup:.2f}"
+            " and with the variable [Auflast:sg] on the base [Platte:sg], once with γ_G,inf = {inf:.2f}"
+            " and without it ({stelle}); the less favourable one governs. The [Erddruck:sg] "
+            "carries γ_G,Q in both. The depth t counts from the terrain in front. How large the "
+            "forces are is shown in the [Herleitung:sg] of the [Wand:sg]."),
+    "aus Stützmauer «{name}»": "from the retaining [Wand:sg] “{name}”",
+    "gehört zur Stützmauer «{name}» – dort ändern":
+        "belongs to the retaining [Wand:sg] “{name}” – change it there",
+    (
+        "Aus der Mauer im Gebrauch: die mittlere Pressung in der Sohle, σ = {sigma:.1f} kN/m². Bis"
+        " zur wirksamen Spannung, die der Boden dort vor dem Aushub trug, gerechnet ab dem Gelände"
+        " vorn, σ'_v = {sigma_v:.1f} kN/m², belastet sie ihn wieder, q_W = {q_W:.1f} kN/m²; der "
+        "Rest zum ersten Mal, q_E = {q_E:.1f} kN/m². Die Hinterfüllung neben der Fussplatte "
+        "belastet den Baugrund auch; ihre Setzung rechnet die App nicht."):
+        (
+            "From the [Wand:sg] in service: the mean contact pressure in the [Fundamentsohle:sg], "
+            "σ = {sigma:.1f} kN/m². Up to the effective [Spannung:sg] that the [Boden:sg] carried "
+            "there before excavation, measured from the terrain in front, σ'_v = {sigma_v:.1f} "
+            "kN/m², it presses the [Boden:sg] again, q_W = {q_W:.1f} kN/m²; the rest presses it "
+            "for the first time, q_E = {q_E:.1f} kN/m². The backfill beside the base [Platte:sg] "
+            "also presses on the [Baugrund:sg]; the app does not compute its [Setzung:sg]."),
 }

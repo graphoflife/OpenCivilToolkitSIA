@@ -23,9 +23,9 @@ seit 2026-12-18 ebenso.
   Fläche ``A' = B'_x · B'_y``, auf der die Last mittig steht.
 
 Je Regel die Zahl und die Herleitung dazu. Ein Streifen ist ein Rechteck
-ohne zweite Richtung: ohne ``B_y`` und ``e_y``. Längen zeigt die Herleitung
-in mm, wo der Aufrufer keine andere Einheit nennt -- der Grundbruch rechnet
-in m.
+ohne zweite Richtung: ohne ``B_y`` und ``e_y``. Eine Grenze der Ausmitte
+zeigt die Herleitung in der Einheit der Ausmitte, die wirksame Breite in mm,
+wo der Aufrufer keine andere nennt -- der Grundbruch rechnet in m.
 
 Das Kippen ist ein Grenzzustand Typ 1: die Kombination, mit der es geprüft
 wird, gehört nach Typ 1 gebildet (:data:`REFERENZ_TYP_1`) -- das sagt die
@@ -99,6 +99,11 @@ def _betrag(w: Zwischenwerte, e: Wert, name: str) -> Wert:
                   e.stellen)
 
 
+def _grenze(w: Zwischenwerte, name: str, symbol: str, si: float, e: Wert) -> Wert:
+    """Die Grenze der Ausmitte ``e``, in derselben Einheit -- so liest man beide nebeneinander."""
+    return w.wert(name, symbol, Groesse.aus_si(si, e.groesse.anzeige), e.stellen)
+
+
 def ausmitte_schreiben(p: Protokoll, w: Zwischenwerte, *, M: Wert, N: Wert, name: str,
                        symbol: str) -> Wert:
     """
@@ -113,18 +118,16 @@ def ausmitte_schreiben(p: Protokoll, w: Zwischenwerte, *, M: Wert, N: Wert, name
 
 
 def kippen_schreiben(p: Protokoll, w: Zwischenwerte, *, e_x: Wert, B_x: Wert,
-                     e_y: Optional[Wert] = None, B_y: Optional[Wert] = None,
-                     einheit: Einheit = MM, stellen: int = 0) -> Vergleich:
+                     e_y: Optional[Wert] = None, B_y: Optional[Wert] = None) -> Vergleich:
     """
     Kippen (8.5.3.6): am Streifen ``|e| ≤ e_gr = B/3`` (38), am Rechteck die
     bezogene Ausmitte gegen 1/3 -- (39), gleichwertig. Zurück kommt der
-    Vergleich; die Zeile des Grads schreibt, wer urteilt. ``einheit`` und
-    ``stellen`` gelten für e_gr.
+    Vergleich; die Zeile des Grads schreibt, wer urteilt. e_gr steht in der
+    Einheit der Ausmitte.
     """
     if B_y is None or e_y is None:
         betrag = _betrag(w, e_x, "e_betrag")
-        e_gr = w.wert("e_gr", "e_{gr}", Groesse.aus_si(KIPPGRENZE * B_x.groesse.si, einheit),
-                      stellen)
+        e_gr = _grenze(w, "e_gr", "e_{gr}", KIPPGRENZE * B_x.groesse.si, e_x)
         p.formel(e_gr, r"\frac{@B}{3}", {"B": B_x},
                  titel=T("Grenzausmitte: die doppelte Kernweite"), referenz=REFERENZ_KIPPEN,
                  name="Grenzausmitte des Kippens am Streifen")
@@ -154,7 +157,7 @@ def kern_schreiben(p: Protokoll, w: Zwischenwerte, *, e_x: Wert, B_x: Wert,
     """
     if B_y is None or e_y is None:
         betrag = _betrag(w, e_x, "e_betrag")
-        kern = w.laenge("e_K", "e_K", KERN * B_x.groesse.si, stellen=0)
+        kern = _grenze(w, "e_K", "e_K", KERN * B_x.groesse.si, e_x)
         p.formel(kern, r"\frac{@B}{6}", {"B": B_x}, titel=T("Kernweite"),
                  referenz=REFERENZ_KERNFORM, name="Kernweite am Streifen")
         vergleich = Vergleich(betrag, kern)

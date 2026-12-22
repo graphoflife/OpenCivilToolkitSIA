@@ -95,6 +95,14 @@ Sprache liegt als Vorlage in `tests/schnappschuss/beispiel.{en,fr,it}.md`.
       soutènement», it «muro di sostegno», nicht [Wand] – im Lexikon gibt
       es keine Mauer.
 
+- [ ] **Übersetzungen der Stützmauer gegenlesen** (2026-12-22): die Mauer
+      als Ganzes heisst en «retaining wall», ihre Wand «stem», fr «mur» und
+      «paroi», it «muro» und «parete». Die Fussplatte heisst «base slab»,
+      «semelle», «soletta di base»; die Winkelstützmauer «L-shaped retaining
+      wall», «mur en L», «muro a L» (in der Schweiz auch «mur de
+      soutènement en T renversé»?). Auftrieb ist «uplift», «sous-pression»,
+      «sottospinta». Keines dieser Wörter steht im [[Lexikon]].
+
 - [ ] **Zum Gegenlesen der Übersetzungen (Balkensystem analytisch).**
       «Stelle offen» heisst “Position open”, « Position ouverte »,
       «Posizione aperta» – vielleicht besser «unbestimmt». «Verhältnis» ist

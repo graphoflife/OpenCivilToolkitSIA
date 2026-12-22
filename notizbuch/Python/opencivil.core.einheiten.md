@@ -1,5 +1,5 @@
 ---
-erzeugt: 4124eca49326
+erzeugt: d75aad20b7bb
 art: modul
 tags: [modul]
 ---
@@ -519,7 +519,6 @@ print(erg.einheiten)       # {'f_ck': N/mm^2, 'gamma_c': -}
 - [[opencivil.geotechnik.fundamentform]]
 - [[opencivil.geotechnik.gleiten]]
 - [[opencivil.geotechnik.grundbruch]]
-- [[opencivil.geotechnik.kippen]]
 - [[opencivil.geotechnik.setzung]]
 - [[opencivil.geotechnik.wasser]]
 - [[opencivil.material.basis]]
@@ -617,6 +616,7 @@ print(erg.einheiten)       # {'f_ck': N/mm^2, 'gamma_c': -}
 - [[opencivil.projekt.spannglieder]]
 - [[opencivil.projekt.stabilitaet]]
 - [[opencivil.projekt.staebe]]
+- [[opencivil.projekt.stuetzmauer]]
 - [[opencivil.querschnitt.analyse]]
 - [[opencivil.querschnitt.lagenaufbau]]
 - [[opencivil.querschnitt.platte]]
@@ -632,6 +632,9 @@ print(erg.einheiten)       # {'f_ck': N/mm^2, 'gamma_c': -}
 - [[opencivil.stabwerk.stabquerschnitt]]
 - [[opencivil.stabwerk.stellen]]
 - [[opencivil.stahlprofile.formen]]
+- [[opencivil.stuetzmauer.bauteil]]
+- [[opencivil.stuetzmauer.herleitung]]
+- [[opencivil.stuetzmauer.uebersicht]]
 - [[opencivil.web.anzeige]]
 - [[opencivil.web.balkendaten]]
 - [[opencivil.web.boeschungsdaten]]
@@ -647,4 +650,5 @@ print(erg.einheiten)       # {'f_ck': N/mm^2, 'gamma_c': -}
 - [[opencivil.web.pfahldaten]]
 - [[opencivil.web.schneewinddaten]]
 - [[opencivil.web.setzungsdaten]]
+- [[opencivil.web.stuetzmauerdaten]]
 - [[opencivil.web.werkstoffkurven]]

@@ -1,5 +1,5 @@
 ---
-erzeugt: 0ac1847cf74f
+erzeugt: 6f8d6118efcd
 art: modul
 tags: [modul]
 ---
@@ -30,9 +30,9 @@ seit 2026-12-18 ebenso.
   Fläche `A' = B'_x · B'_y`, auf der die Last mittig steht.
 
 Je Regel die Zahl und die Herleitung dazu. Ein Streifen ist ein Rechteck
-ohne zweite Richtung: ohne `B_y` und `e_y`. Längen zeigt die Herleitung
-in mm, wo der Aufrufer keine andere Einheit nennt – der Grundbruch rechnet
-in m.
+ohne zweite Richtung: ohne `B_y` und `e_y`. Eine Grenze der Ausmitte
+zeigt die Herleitung in der Einheit der Ausmitte, die wirksame Breite in mm,
+wo der Aufrufer keine andere nennt – der Grundbruch rechnet in m.
 
 Das Kippen ist ein Grenzzustand Typ 1: die Kombination, mit der es geprüft
 wird, gehört nach Typ 1 gebildet ([[opencivil.geotechnik.ausmitte#Konstanten|REFERENZ_TYP_1]]) – das sagt die
@@ -87,6 +87,14 @@ def _betrag(w: Zwischenwerte, e: Wert, name: str) -> Wert
 
 `|e|` als Wert, mit Betragsstrichen um das Zeichen.
 
+### _grenze
+
+```python
+def _grenze(w: Zwischenwerte, name: str, symbol: str, si: float, e: Wert) -> Wert
+```
+
+Die Grenze der Ausmitte `e`, in derselben Einheit – so liest man beide nebeneinander.
+
 ### ausmitte_schreiben
 
 ```python
@@ -99,13 +107,13 @@ ist ein Druck, grösser als null ([[opencivil.geotechnik.ausmitte#ausmitte|ausmi
 ### kippen_schreiben
 
 ```python
-def kippen_schreiben(p: Protokoll, w: Zwischenwerte, *, e_x: Wert, B_x: Wert, e_y: Optional[Wert]=None, B_y: Optional[Wert]=None, einheit: Einheit=MM, stellen: int=0) -> Vergleich
+def kippen_schreiben(p: Protokoll, w: Zwischenwerte, *, e_x: Wert, B_x: Wert, e_y: Optional[Wert]=None, B_y: Optional[Wert]=None) -> Vergleich
 ```
 
 Kippen (8.5.3.6): am Streifen `|e| ≤ e_gr = B/3` (38), am Rechteck die
 bezogene Ausmitte gegen 1/3 – (39), gleichwertig. Zurück kommt der
-Vergleich; die Zeile des Grads schreibt, wer urteilt. `einheit` und
-`stellen` gelten für e_gr.
+Vergleich; die Zeile des Grads schreibt, wer urteilt. e_gr steht in der
+Einheit der Ausmitte.
 
 ### kern_schreiben
 
@@ -168,6 +176,7 @@ def ausmitten(N: float, M_x: float, M_y: float=0.0) -> Optional[Tuple[float, flo
 - [[opencivil.fundament.baugrund]]
 - [[opencivil.geotechnik.fundament]]
 - [[opencivil.geotechnik.kippen]]
+- [[opencivil.stuetzmauer.baugrund]]
 
 ## Formeln aus diesem Modul
 

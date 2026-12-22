@@ -44,7 +44,8 @@ class TestProjektBeschreibung(unittest.TestCase):
         # beim Fundament Grundbruch, Gleiten und Kippen -- ohne Moment «kein
         # Nachweis» -- und seine Setzung, beim Pfahl
         # äusserer und innerer Widerstand, beim Wohnhaus je Richtung die
-        # Grenze der Grundschwingzeit (39). Die uebrigen rechnen still mit:
+        # Grenze der Grundschwingzeit (39), bei der Stützmauer Kippen und Kern
+        # und, was sie bindet: je zweimal Grundbruch und Gleiten, einmal die Setzung. Die uebrigen rechnen still mit:
         # eingeschaltet hat sie niemand, und ungefragt in der Tabelle staenden
         # sie sonst bei jedem Bauteil.
         laut = [u for u in loesung.urteile if not u.still]
@@ -61,8 +62,11 @@ class TestProjektBeschreibung(unittest.TestCase):
         self.assertEqual(sorted(u.art for u in pfahl),
                          ["M-N", "R_a", "R_i", "R_tr", "V", "q_d"])
         self.assertEqual(sorted(u.fall for u in haus), ["Richtung x", "Richtung y"])
+        mauer = [u for u in laut if u.raum.startswith(("stuetzmauer.z1.", "grundbruch.g2.",
+                                                       "setzung.w2."))]
+        self.assertEqual(sorted(u.art for u in mauer), ["GB", "GB", "GL", "GL", "KF", "KW", "s"])
         self.assertEqual(len(laut), len(platte) + len(unterzug) + len(fundament) + len(setzung)
-                         + len(pfahl) + len(haus))
+                         + len(pfahl) + len(haus) + len(mauer))
         self.assertTrue(all(u.erfuellt for u in laut))
         self.assertTrue([u for u in loesung.urteile if u.still])
 
@@ -801,7 +805,8 @@ class TestNachweisfelder(unittest.TestCase):
         """Sonst käme ein Ergebnis beim Zwischenspeichern doppelt oder gar nicht -- auch ein System."""
         aufbau = self.aufbau()
         je_bauteil = [z for b in aufbau.bauteile() for z in aufbau.ziele_von(b.kennung)]
-        systeme = [z for b in aufbau.bauteile() for z in b.weitere_ziele]
+        # Ein Gebundenes stellt seinen Nachweisen voran, woher es kommt.
+        systeme = [z for b in aufbau.bauteile() for z in b.vorab + b.weitere_ziele]
         self.assertTrue(systeme)
         self.assertEqual(sorted(je_bauteil), sorted(aufbau.alle_nachweisziele() + systeme))
         for b in aufbau.bauteile():

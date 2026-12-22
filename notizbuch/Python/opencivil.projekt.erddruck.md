@@ -1,5 +1,5 @@
 ---
-erzeugt: 29821811c6ed
+erzeugt: 9708674094a4
 art: modul
 tags: [modul]
 ---
@@ -113,3 +113,4 @@ schon das Feld ab.
 - [[opencivil.projekt.aufbau.erddruck]]
 - [[opencivil.projekt.baukasten]]
 - [[opencivil.projekt.projekt]]
+- [[opencivil.projekt.stuetzmauer]]

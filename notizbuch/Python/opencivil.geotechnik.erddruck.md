@@ -1,5 +1,5 @@
 ---
-erzeugt: 3e4b76786a1b
+erzeugt: b62a07bb4f07
 art: modul
 tags: [modul]
 ---
@@ -305,3 +305,7 @@ für einen Anteil, den sie nicht hat.
 - [[opencivil.erddruck.wand]]
 - [[opencivil.erddruck.werk]]
 - [[opencivil.projekt.erddruck]]
+- [[opencivil.projekt.stuetzmauer]]
+- [[opencivil.stuetzmauer.bauteil]]
+- [[opencivil.stuetzmauer.hilfe]]
+- [[opencivil.stuetzmauer.kraefte]]

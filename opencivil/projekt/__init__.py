@@ -45,6 +45,8 @@ Aufgabe ein Modul::
     erddruck.py    eine Wand mit dem Boden dahinter: Höhe und Neigung,
                    Gelände mit Auflast, Schichten mit ihrem Boden,
                    Grundwasser, Art des Erddrucks und Beiwerte
+    stuetzmauer.py eine Winkelstützmauer: Form, Gelände mit Auflast, Schichten
+                   mit ihrem Boden, Grundwasser, Last am Kopf und Beiwerte
     erdbeben.py    ein Gebaeude im Erdbeben: Standort, Verhaltensbeiwerte,
                    Geschosse, jedes mit seinem Kern aus einer
                    Querschnittsanalyse
@@ -110,6 +112,7 @@ from opencivil.projekt.pfahl import (
 from opencivil.projekt.erdbeben import ErdbebenEintrag, GeschossEintrag
 from opencivil.projekt.erddruck import ErddruckEintrag, ErddruckschichtEintrag
 from opencivil.projekt.schnee_wind import SchneeWindEintrag
+from opencivil.projekt.stuetzmauer import StuetzmauerEintrag
 from opencivil.projekt.durchstanzen import (
     AussparungEintrag, DurchstanzEintrag, GrundrissknotenEintrag,
 )
@@ -153,6 +156,7 @@ __all__ = [
     "SchichtEintrag", "SetzungEintrag",
     "PfahlEintrag", "PfahlkombinationEintrag", "PfahlschichtEintrag",
     "ErdbebenEintrag", "GeschossEintrag", "ErddruckEintrag", "ErddruckschichtEintrag",
+    "StuetzmauerEintrag",
     "SchneeWindEintrag",
     "AussparungEintrag", "DurchstanzEintrag", "GrundrissknotenEintrag",
     "DeckeEintrag", "DeckendiagrammEintrag", "DeckenknotenEintrag", "DeckenplatteEintrag",

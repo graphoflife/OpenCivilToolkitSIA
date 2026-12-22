@@ -1,5 +1,5 @@
 ---
-erzeugt: 5b4a6ef76f45
+erzeugt: 782ff8dff176
 art: modul
 tags: [modul]
 ---
@@ -512,7 +512,7 @@ Die Kennzahl `kurz` mit dem Wert `si` in SI-Basis – auch in `ergebnis`.
 - [[opencivil.pfahl.pfahl]]
 - [[opencivil.pfahl.quer]]
 - [[opencivil.pfahl.steifigkeit]]
-- [[opencivil.projekt.aufbau.fundament]]
+- [[opencivil.projekt.aufbau.bindung]]
 - [[opencivil.projekt.aufbau.kern]]
 - [[opencivil.querschnitt.analyse]]
 - [[opencivil.querschnitt.lagenaufbau]]
@@ -523,5 +523,8 @@ Die Kennzahl `kurz` mit dem Wert `si` in SI-Basis – auch in `ergebnis`.
 - [[opencivil.stabwerk.rechnung]]
 - [[opencivil.stabwerk.stabquerschnitt]]
 - [[opencivil.stabwerk.stellen]]
+- [[opencivil.stuetzmauer.baugrund]]
+- [[opencivil.stuetzmauer.bauteil]]
+- [[opencivil.stuetzmauer.herleitung]]
 - [[opencivil.web.dienst]]
 - [[opencivil.web.speicher]]

@@ -1,5 +1,5 @@
 ---
-erzeugt: 6071f579d1f9
+erzeugt: e40fbd54f68e
 art: modul
 tags: [modul]
 ---
@@ -81,6 +81,7 @@ alldem die Formelsammlung und diese Seiten.
 - [[opencivil.stabwerk]] – Stabwerke nach der Steifigkeitsmethode, eben und im Raum.
 - [[opencivil.stahlbau]] – Stahlquerschnitte nach SIA 263:2013.
 - [[opencivil.stahlprofile]] – die Stahlprofile: ihre Formen, welche es gibt, wie eines im Querschnitt liegt.
+- [[opencivil.stuetzmauer]] – eine Stützmauer im Schnitt, je Meter.
 - [[opencivil.verbund]] – Verbundbau nach SIA 264:2014.
 - [[opencivil.web]] – die Oberflaeche, von der Seite des Rechenkerns.
 

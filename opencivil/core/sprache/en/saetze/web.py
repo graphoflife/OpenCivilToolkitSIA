@@ -510,4 +510,26 @@ SAETZE: Dict[str, str] = {
             " [Staudruck:sg] is {q_p}."),
     "Kräfte auf das ganze Gebäude: {Q_1} quer, {Q_2} längs, {Q_3} lotrecht.":
         "Forces on the whole [Gebäude:sg]: {Q_1} across, {Q_2} along, {Q_3} vertical.",
+    (
+        "Die Pfeile sind die Gewichte, charakteristisch; unter der Sohle die Pressung mit den "
+        "Beiwerten des gewählten Falls und wo ihre Resultierende steht. Alles je Meter Mauer."):
+        (
+            "The arrows are the weights, characteristic; below the [Fundamentsohle:sg] the contact"
+            " pressure with the factors of the selected case and where its resultant acts. "
+            "Everything per metre of retaining [Wand:sg]."),
+    (
+        "Gestrichelt die gedachte Ebene am Ende der Fussplatte, rechts daran der Erddruck "
+        "waagrecht, charakteristisch, in kN/m²; heller der Teil aus der veränderlichen Auflast."):
+        (
+            "Dashed, the imaginary plane at the end of the base [Platte:sg]; to its right the "
+            "horizontal [Erddruck:sg], characteristic, in kN/m²; lighter, the part from the "
+            "variable [Auflast:sg]."),
+    "{fall}: {N}, {T}, {M} – die Resultierende liegt nicht innerhalb der Sohle, keine Pressung.":
+        (
+            "{fall}: {N}, {T}, {M} – the resultant is not within the [Fundamentsohle:sg], no "
+            "contact pressure."),
+    "{fall}: {N}, {T}, {M}, {e}, {sigma}": "{fall}: {N}, {T}, {M}, {e}, {sigma}",
+    "Kern|sohle": "[Querschnittskern:Sg]",
+    "Gewicht ungünstig": "Weight unfavourable",
+    "Gewicht günstig": "Weight favourable",
 }

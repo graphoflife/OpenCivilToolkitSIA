@@ -1,5 +1,5 @@
 ---
-erzeugt: 70cc93ee1867
+erzeugt: 96030d9c10b1
 art: modul
 tags: [modul]
 ---
@@ -744,7 +744,7 @@ so von selbst übersetzt an. Der deutsche bleibt erreichbar
 - [[opencivil.pfahl.quer]]
 - [[opencivil.pfahl.steifigkeit]]
 - [[opencivil.pfahl.uebersicht]]
-- [[opencivil.projekt.aufbau.fundament]]
+- [[opencivil.projekt.aufbau.bindung]]
 - [[opencivil.querschnitt.analyse]]
 - [[opencivil.querschnitt.lagenaufbau]]
 - [[opencivil.querschnitt.platte]]
@@ -764,5 +764,9 @@ so von selbst übersetzt an. Der deutsche bleibt erreichbar
 - [[opencivil.stabwerk.rechnung]]
 - [[opencivil.stabwerk.stabquerschnitt]]
 - [[opencivil.stabwerk.stellen]]
+- [[opencivil.stuetzmauer.baugrund]]
+- [[opencivil.stuetzmauer.bauteil]]
+- [[opencivil.stuetzmauer.herleitung]]
+- [[opencivil.stuetzmauer.uebersicht]]
 - [[opencivil.web.loesungsdaten]]
 - [[opencivil.web.zeichengeometrie]]

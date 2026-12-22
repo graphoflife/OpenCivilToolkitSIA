@@ -1,5 +1,5 @@
 ---
-erzeugt: 29fe8732d409
+erzeugt: 7d404caa6976
 art: verzeichnis
 tags: [verzeichnis]
 ---
@@ -64,8 +64,8 @@ Jede Formel des Werkzeugs steht auf einer eigenen Seite: die Formel, ihre Normst
 
 - [[Fundament]] · 35
 - [[Grundbruch]] · 32
-- [[Gleiten]] · 4
-- [[Kippen]] · 5
+- [[Gleiten]] · 6
+- [[Kippen]] · 6
 
 **Setzung**
 
@@ -87,6 +87,11 @@ Jede Formel des Werkzeugs steht auf einer eigenen Seite: die Formel, ihre Normst
 **Erddruck**
 
 - [[Erddruck]] · 18
+
+**Stützmauern**
+
+- [[Stützmauer]] · 21
+- [[Resultierende im Kern]] · 6
 
 **Erdbeben**
 
@@ -115,7 +120,6 @@ Jede Formel des Werkzeugs steht auf einer eigenen Seite: die Formel, ihre Normst
 
 **Einzelfundamente**
 
-- [[Resultierende im Kern]] · 5
 - [[Biegung]] · 10
 - [[Obere Bewehrung]] · 11
 - [[Örtliche Pressung]] · 5
@@ -158,7 +162,7 @@ Jede Formel des Werkzeugs steht auf einer eigenen Seite: die Formel, ihre Normst
 - [[Auslenkung aus einem Geschoss]]
 - [[Auslenkung des Dachs]] · $u_x$
 - [[Ausmitte am Kopf – sie bleibt, wenn die Lasten wachsen]] · $e_o$
-- [[Ausmitte an der Sohle]] · $e_b$
+- [[Ausmitte an der Sohle]] · $e$
 - [[Ausmitte der Stützenlast]] · $e_u$
 - [[Ausmitte einer Wand unter Querlast]]
 - [[Ausmitte, bezogen auf den Kern des Rechtecks]] · $\eta_K$
@@ -258,6 +262,7 @@ Jede Formel des Werkzeugs steht auf einer eigenen Seite: die Formel, ihre Normst
 - [[Biegung und Druck im Holz]]
 - [[Biegung und Zug im Holz]]
 - [[Bilineare Beziehung des Betonstahls]]
+- [[Breite der Sohle einer Winkelstützmauer]] · $B$
 - [[Breite des Randstreifens an der Eckstütze]] · $b_{s,x}$
 - [[Breite des Stützstreifens]] · $b_s$
 - [[Breite des Stützstreifens am Plattenrand]] · $b_{sr,y}$
@@ -379,6 +384,8 @@ Jede Formel des Werkzeugs steht auf einer eigenen Seite: die Formel, ihre Normst
 - [[Gesamtsetzung]] · $s$
 - [[Gewicht an der Sohle]] · $G$
 - [[Gewicht der Auflast]] · $G_A$
+- [[Gewicht der Fussplatte einer Stützmauer]] · $G_F$
+- [[Gewicht der Wand einer Stützmauer]] · $G_W$
 - [[Gewicht des Fundaments]] · $G_F$
 - [[Gewicht des Gebäudes]] · $\sum W$
 - [[Gewicht eines Geschosses]]
@@ -405,7 +412,7 @@ Jede Formel des Werkzeugs steht auf einer eigenen Seite: die Formel, ihre Normst
 - [[Grösste Kraft eines geneigten Spannglieds]] · $P_{max,1}$
 - [[Grösste Krümmung]] · $\chi_{u}$
 - [[Grösste Pressung bei klaffender Fuge]] · $\sigma_{N,max}$
-- [[Grösste Pressung im Kern]] · $\sigma_{N,max}$
+- [[Grösste Pressung im Kern]] · $\sigma_{max}$
 - [[Grösste Teilung der Hauptbewehrung]] · $s_{max}$
 - [[Grösster Achsabstand einer Lage]] · $s_{2,x}$
 - [[Grösster Stababstand]] · $s_{max}$
@@ -432,7 +439,7 @@ Jede Formel des Werkzeugs steht auf einer eigenen Seite: die Formel, ihre Normst
 - [[Kippspannung eines Rechtecks aus Holz]] · $\sigma_{m,crit}$
 - [[Kippwiderstand]] · $M_{D,Rd}$
 - [[Kleinerer Widerstand beider Seiten]] · $V_{Rd,max}$
-- [[Kleinste Pressung im Kern]] · $\sigma_{N,min}$
+- [[Kleinste Pressung im Kern]] · $\sigma_{min}$
 - [[Kleinster lichter Abstand der Bewehrung]] · $a_{min,1,y}$
 - [[Kleinster Querkraftbewehrungsgehalt]] · $\rho_{w,min}$
 - [[Kleinster Verdübelungsgrad]] · $\eta_{min}$
@@ -449,6 +456,7 @@ Jede Formel des Werkzeugs steht auf einer eigenen Seite: die Formel, ihre Normst
 - [[Kraft der Bewehrung]] · $n_s$
 - [[Kraft einer Wand – ihr Schubfluss über ihre Länge]]
 - [[Kraft im Beton bei voller Verdübelung]] · $N_{c,f}$
+- [[Kräfte an der Sohle einer Stützmauer]]
 - [[Kräfte mal Hebelarm um die halbe Höhe]] · $M_{Rd}(N_{Rd}^{+})$
 - [[Kräftegleichgewicht]] · $N_{Rd}^{+}$
 - [[Kräftegleichgewicht bei M_Ed = 0]]
@@ -460,7 +468,7 @@ Jede Formel des Werkzeugs steht auf einer eigenen Seite: die Formel, ihre Normst
 - [[Kürzester Abstand zur Resistenzlinie]] · $a$
 - [[Lage des Punktes längs B]] · $y_K$
 - [[Lage des Punktes längs L]] · $x_K$
-- [[Lage des Punktes quer zum Streifen]] · $y_K$
+- [[Lage des Punktes quer zum Streifen]] · $y_M$
 - [[Lamelle einer unendlich langen Böschung]]
 - [[Länge des Dreiecks am Höhensprung]] · $l_s$
 - [[Längere Seite eines Rechtecks]] · $s_{\text{Q1}}$
@@ -567,6 +575,7 @@ Jede Formel des Werkzeugs steht auf einer eigenen Seite: die Formel, ihre Normst
 - [[Randzugdehnung einer Wand aus Mauerwerk]] · $\varepsilon_{x,max}$
 - [[Raumlast der Flüssigkeit]] · $\gamma_{fl}$
 - [[Raumlast des Grundwassers]] · $\gamma_w$
+- [[Raumlast des Stahlbetons einer Stützmauer]] · $\gamma_c$
 - [[Raumlast im Gleitkörper]] · $\gamma_G$
 - [[Raumlast unter Auftrieb]] · $\gamma'$
 - [[Rechnerische Rissbreite einer Wand aus Mauerwerk]] · $r$
@@ -579,7 +588,7 @@ Jede Formel des Werkzeugs steht auf einer eigenen Seite: die Formel, ihre Normst
 - [[Reichweite des Gleitkörpers]] · $L_{Gl}$
 - [[Relative Schlankheit beim Kippen von Holz]] · $\lambda_{rel,m}$
 - [[Relative Schlankheit beim Knicken von Holz]] · $\lambda_{rel,y}$
-- [[Relative Steifigkeit]] · $K_x$
+- [[Relative Steifigkeit]] · $K$
 - [[Resultierende des Erddrucks und ihr Angriffspunkt]]
 - [[Rippenbreite einer Blechverbunddecke]] · $b_0$
 - [[Rissaktive Dicke]] · $h_{eff}$
@@ -777,7 +786,7 @@ Jede Formel des Werkzeugs steht auf einer eigenen Seite: die Formel, ihre Normst
 
 ## Normstelle fehlt noch
 
-191 von 642 Formeln haben im Code keine Normstelle – meist Geometrie oder Mechanik ohne Normbezug, oder eine Festlegung nach Vorgabe. Wo eine Norm oder das Buch die Formel regelt, wird die Stelle dort nachgeschlagen und im Code eingetragen, an der genannten Stelle – von dort kommt sie in Bericht und Notizbuch.
+196 von 647 Formeln haben im Code keine Normstelle – meist Geometrie oder Mechanik ohne Normbezug, oder eine Festlegung nach Vorgabe. Wo eine Norm oder das Buch die Formel regelt, wird die Stelle dort nachgeschlagen und im Code eingetragen, an der genannten Stelle – von dort kommt sie in Bericht und Notizbuch.
 
 - [[Abstand bis zum Rand]] · [[opencivil.fundament.durchstanzen#_psi_schreiben|_psi_schreiben]]
 - [[Achsen eines Stabs im Raum]] · [[opencivil.stabwerk.art#Ansatz.schreiben|Ansatz.schreiben]]
@@ -809,6 +818,7 @@ Jede Formel des Werkzeugs steht auf einer eigenen Seite: die Formel, ihre Normst
 - [[Biegesteifigkeit des Pfahls]] · [[opencivil.pfahl.steifigkeit#Pfahlsteifigkeit._querschnitt|Pfahlsteifigkeit._querschnitt]]
 - [[Biegesteifigkeit um y]] · [[opencivil.stabwerk.rechnung#_modul_mal_kennwert|_modul_mal_kennwert]]
 - [[Biegesteifigkeit um z]] · [[opencivil.stabwerk.rechnung#_modul_mal_kennwert|_modul_mal_kennwert]]
+- [[Breite der Sohle einer Winkelstützmauer]] · [[opencivil.stuetzmauer.herleitung#breite_schreiben|breite_schreiben]]
 - [[Bügelquerschnitt je Länge einer Schubwand (n Schnitte)]] · [[opencivil.querschnitt.analyse#Querschnittsanalyse|Querschnittsanalyse._waende_protokollieren]]
 - [[Dehnsteifigkeit]] · [[opencivil.stabwerk.rechnung#_modul_mal_kennwert|_modul_mal_kennwert]]
 - [[Dehnsteifigkeit des Pfahls]] · [[opencivil.pfahl.steifigkeit#Pfahlsteifigkeit._querschnitt|Pfahlsteifigkeit._querschnitt]]
@@ -858,6 +868,8 @@ Jede Formel des Werkzeugs steht auf einer eigenen Seite: die Formel, ihre Normst
 - [[Gerade Länge der Verankerung]] · [[opencivil.fundament.ausbildung#_stabende|_stabende]]
 - [[Gewicht an der Sohle]] · [[opencivil.fundament.herleitung#gewicht_schreiben|gewicht_schreiben]]
 - [[Gewicht der Auflast]] · [[opencivil.fundament.herleitung#gewicht_schreiben|gewicht_schreiben]]
+- [[Gewicht der Fussplatte einer Stützmauer]] · [[opencivil.stuetzmauer.herleitung#_gewichte|_gewichte]]
+- [[Gewicht der Wand einer Stützmauer]] · [[opencivil.stuetzmauer.herleitung#_gewichte|_gewichte]]
 - [[Gewicht des Fundaments]] · [[opencivil.fundament.herleitung#gewicht_schreiben|gewicht_schreiben]]
 - [[Gewicht je Fläche]] · [[opencivil.fundament.biegung#ObereBewehrung.ein_teil|ObereBewehrung.ein_teil]]
 - [[Gleichgewicht der verformten Wand – Ausmitte der Last und Auslenkung w]] · [[opencivil.mauerwerk.nachweise#Normalkraft.ansatz|Normalkraft.ansatz]]
@@ -874,6 +886,7 @@ Jede Formel des Werkzeugs steht auf einer eigenen Seite: die Formel, ihre Normst
 - [[Kennwerte eines Profilblechs]] · [[opencivil.nachweis.qa_blechverbund#KennzahlenBlechQA._form|KennzahlenBlechQA._form]]
 - [[Kraft der Bewehrung]] · [[opencivil.fundament.konstruktiv#Mindestbewehrung.ein_teil|Mindestbewehrung.ein_teil]]
 - [[Kraft im Beton bei voller Verdübelung]] · [[opencivil.nachweis.qa_verbund#VerbundBiegungQA._verduebelung|VerbundBiegungQA._verduebelung]]
+- [[Kräfte an der Sohle einer Stützmauer]] · [[opencivil.stuetzmauer.herleitung#_sohlen|_sohlen]]
 - [[Kräfte mal Hebelarm um die halbe Höhe]] · [[opencivil.nachweis.handrechnung#Handrechnung._groesste_zugkraft|Handrechnung._groesste_zugkraft]]
 - [[Kräftegleichgewicht]] · [[opencivil.nachweis.handrechnung#Handrechnung._halbe_hoehe|Handrechnung._halbe_hoehe]]
 - [[Kreis im Knoten eines I-Profils]] · [[opencivil.stahlprofile.formen]]
@@ -912,6 +925,7 @@ Jede Formel des Werkzeugs steht auf einer eigenen Seite: die Formel, ihre Normst
 - [[Radius des Bewehrungskreises]] · [[opencivil.pfahl.innen#InnererWiderstand|InnererWiderstand._bohrpfahl]]
 - [[Raumlast der Flüssigkeit]] · [[opencivil.material.fluessigkeit]]
 - [[Raumlast des Grundwassers]] · [[opencivil.geotechnik.wasser|_raumlast]]
+- [[Raumlast des Stahlbetons einer Stützmauer]] · [[opencivil.stuetzmauer.herleitung#_gewichte|_gewichte]]
 - [[Raumlast unter Auftrieb]] · [[opencivil.geotechnik.fundament|_gamma_auftrieb]]
 - [[Resultierende des Erddrucks und ihr Angriffspunkt]] · [[opencivil.erddruck.herleitung#_resultierende|_resultierende]]
 - [[Rissnormalkraft beim Moment]] · [[opencivil.spannungsanalyse.riss#Bruttoriss._herleitung_rissnormalkraft|Bruttoriss._herleitung_rissnormalkraft]]

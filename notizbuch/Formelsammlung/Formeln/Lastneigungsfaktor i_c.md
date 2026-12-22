@@ -1,5 +1,5 @@
 ---
-erzeugt: 404a22c4d180
+erzeugt: 353da46e5457
 art: formel
 tags: [formel]
 normstelle: ["Kap. 9.2.14", "Kap. 9.2.17"]
@@ -19,6 +19,12 @@ $$
 i_c = 0.5 - \frac{1}{2} \sqrt{1 - \frac{T_{Ed}}{s_{u,d} \cdot b \cdot L}}
 $$
 
+*In der Herleitung: «Lastneigungsfaktor, undrainiert»*
+
+$$
+i_c = 0.5 - \frac{1}{2} \sqrt{1 - \frac{T_{Ed}}{s_{u,d} \cdot b'}}
+$$
+
 ## Grössen
 
 | Zeichen | Bedeutung | Einheit | Woher |
@@ -29,6 +35,7 @@ $$
 | $s_{u,d}$ | Undrainierte Scherfestigkeit, Bemessungswert | kPa | [[Bemessungswert der undrainierten Scherfestigkeit]] |
 | $b$ | Breite des Fundaments | m | Vorgabe |
 | $L$ | Länge des Fundaments | m | Vorgabe |
+| $b'$ | Wirksame Breite | m | [[Wirksame Breite der Sohle]] |
 
 ## Beispiel
 
@@ -42,6 +49,12 @@ Mit den Zahlen aus dem Prüfprojekt «Jeder Nachweis»:
 
 $$
 i_c = 0.5 - \frac{1}{2} \sqrt{1 - \frac{T_{Ed}}{s_{u,d} \cdot b \cdot L}} = 0.5 - \frac{1}{2} \sqrt{1 - \frac{40\,\mathrm{kN}}{26.7\,\mathrm{kPa} \cdot 1.5\,\mathrm{m} \cdot 2\,\mathrm{m}}} = 0.15
+$$
+
+Mit den Zahlen aus dem Prüfprojekt «Jeder Nachweis»:
+
+$$
+i_c = 0.5 - \frac{1}{2} \sqrt{1 - \frac{T_{Ed}}{s_{u,d} \cdot b'}} = 0.5 - \frac{1}{2} \sqrt{1 - \frac{50.1\,\mathrm{kN}/\mathrm{m}}{60\,\mathrm{kPa} \cdot 2.12\,\mathrm{m}}} = 0.11
 $$
 
 ## Gebraucht von

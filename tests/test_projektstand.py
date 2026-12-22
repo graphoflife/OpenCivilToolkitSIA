@@ -72,7 +72,7 @@ class TestProjektstand(unittest.TestCase):
         wand = next(e for e in self.ganz.eintraege if e.name == "Wand ohne Schicht")
         self.assertEqual((wand.stand, str(wand.satz)), (Stand.OFFEN, "rechnet nicht"))
         self.assertIn("Schicht", wand.grund)
-        self.assertIn("1 Eintrag ist unvollständig", str(self.ganz.satz))
+        self.assertIn("2 Einträge sind unvollständig", str(self.ganz.satz))
 
     def test_ein_bewegliches_system_ist_falsch(self):
         """Es rechnet nicht und fuehrt keinen Nachweis -- «kein Nachweis» allein verschwiege das."""

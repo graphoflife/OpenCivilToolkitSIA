@@ -1,5 +1,5 @@
 ---
-erzeugt: 70e6b08f6cdb
+erzeugt: 624865629ff3
 art: modul
 tags: [modul]
 ---
@@ -44,4 +44,4 @@ ein Material – fehlt er einer, steht das am Ort der Schicht.
 ## Gebraucht von
 
 - [[opencivil.projekt.aufbau]]
-- [[opencivil.projekt.aufbau.fundament]]
+- [[opencivil.projekt.aufbau.bindung]]

@@ -1,11 +1,17 @@
 ---
-erzeugt: ad18d9dc5d33
+erzeugt: f7488ba21e47
 art: formel
 tags: [formel]
-normstelle: "Kap. 8.10, Bild 8.15"
+normstelle: ["Kap. 8.10", "Kap. 8.10, Bild 8.15"]
 ---
-> [!info] Normstelle
-> Kap. 8.10, Bild 8.15
+> [!info] Normstellen
+> Kap. 8.10 · Kap. 8.10, Bild 8.15
+
+*In der Herleitung: «Abstand der Mitte vom Rand»*
+
+$$
+y_M = \frac{B}{2}
+$$
 
 *In der Herleitung: «Abstand des Punktes K vom Rand»*
 
@@ -20,6 +26,12 @@ $$
 | $B$ | Breite des Fundaments | m | Vorgabe |
 
 ## Beispiel
+
+Mit den Zahlen aus dem Beispielprojekt:
+
+$$
+y_M = \frac{B}{2} = \frac{3.1\,\mathrm{m}}{2} = 1.55\,\mathrm{m}
+$$
 
 Mit den Zahlen aus dem Prüfprojekt «Jeder Nachweis»:
 

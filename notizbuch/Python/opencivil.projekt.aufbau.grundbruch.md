@@ -1,5 +1,5 @@
 ---
-erzeugt: fcdf3df1e633
+erzeugt: 605ef8f7292c
 art: modul
 tags: [modul]
 ---
@@ -77,4 +77,4 @@ Die Nachweise in `felder`, je mit allen `kombinationen`.
 ## Gebraucht von
 
 - [[opencivil.projekt.aufbau]]
-- [[opencivil.projekt.aufbau.fundament]]
+- [[opencivil.projekt.aufbau.bindung]]

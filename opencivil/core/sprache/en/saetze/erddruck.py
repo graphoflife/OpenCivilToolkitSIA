@@ -541,4 +541,10 @@ SAETZE: Dict[str, str] = {
             "{e:g} kN/m² or without [Kohäsion:sg] ({sia})"),
     "Die Wand rechnet nicht, obwohl sie beim Bauen rechnete.":
         "The [Wand:sg] does not compute, although it did when it was built.",
+    (
+        "Die «Wand» ist eine gedachte Ebene im Boden: dort reibt Boden auf Boden, und der Erddruck"
+        " wirkt parallel zum Gelände, δ = β ({kap})."):
+        (
+            "The “[Wand:sg]” is an imaginary plane in the [Boden:sg]: [Boden:sg] rubs against "
+            "[Boden:sg] there, and the [Erddruck:sg] acts parallel to the terrain, δ = β ({kap})."),
 }

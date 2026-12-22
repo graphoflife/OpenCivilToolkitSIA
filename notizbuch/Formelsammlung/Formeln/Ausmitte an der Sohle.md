@@ -1,5 +1,5 @@
 ---
-erzeugt: eb58e6e03032
+erzeugt: 9939919fa580
 art: formel
 tags: [formel]
 ---
@@ -9,22 +9,22 @@ tags: [formel]
 *In der Herleitung: «Ausmitte»*
 
 $$
-e_b = \frac{M_b}{N_{Ed}}
+e = \frac{M_S}{N_S}
 $$
 
 ## Grössen
 
 | Zeichen | Bedeutung | Einheit | Woher |
 | --- | --- | --- | --- |
-| $M_b$ | Moment um die Längsachse, es schiebt die Last quer | kNm/m | Zwischenwert |
-| $N_{Ed}$ | Einwirkung normal zur Sohle | kN/m | Zwischenwert |
+| $M_S$ | – | kNm/m | Zwischenwert, [[Moment an der Sohle]] |
+| $N_S$ | – | kN/m | Zwischenwert, [[Normalkraft an der Sohle]] |
 
 ## Beispiel
 
-Mit den Zahlen aus dem Prüfprojekt «Jeder Nachweis»:
+Mit den Zahlen aus dem Beispielprojekt:
 
 $$
-e_b = \frac{M_b}{N_{Ed}} = \frac{7.5\,\mathrm{kNm}/\mathrm{m}}{47.1\,\mathrm{kN}/\mathrm{m}} = 0.159\,\mathrm{m}
+e = \frac{M_S}{N_S} = \frac{78.9\,\mathrm{kNm}/\mathrm{m}}{203.5\,\mathrm{kN}/\mathrm{m}} = 0.388\,\mathrm{m}
 $$
 
 ## Gebraucht von
@@ -41,10 +41,11 @@ $$
 
 ## Themen
 
-- [[Grundbruch]]
 - [[Kippen]]
-- [[Fundament]]
 - [[Resultierende im Kern]]
+- [[Grundbruch]]
+- [[Fundament]]
+- [[Gleiten]]
 
 <!-- Ab hier von Hand: bleibt beim Neuerzeugen erhalten -->
 

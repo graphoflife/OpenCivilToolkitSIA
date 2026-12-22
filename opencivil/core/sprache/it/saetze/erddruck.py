@@ -533,4 +533,10 @@ SAETZE: Dict[str, str] = {
             "oppure senza [Kohäsion:sg] ({sia})"),
     "Die Wand rechnet nicht, obwohl sie beim Bauen rechnete.":
         "[Wand:Il] non si calcola, benché si calcolasse alla costruzione.",
+    (
+        "Die «Wand» ist eine gedachte Ebene im Boden: dort reibt Boden auf Boden, und der Erddruck"
+        " wirkt parallel zum Gelände, δ = β ({kap})."):
+        (
+            "«[Wand:Il]» è una superficie fittizia [Boden:nel]: lì [Boden:il] sfrega [Boden:sul], "
+            "e [Erddruck:il] agisce parallelamente al terreno, δ = β ({kap})."),
 }

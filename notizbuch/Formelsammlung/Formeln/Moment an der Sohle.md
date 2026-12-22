@@ -1,5 +1,5 @@
 ---
-erzeugt: dd64f7e13385
+erzeugt: 824dcf5cedcc
 art: formel
 tags: [formel]
 ---
@@ -28,6 +28,7 @@ $$
 
 ## Gebraucht von
 
+- [[Ausmitte an der Sohle]]
 - [[Grösste Pressung bei klaffender Fuge]]
 - [[Grösste Pressung im Kern]]
 - [[Kleinste Pressung im Kern]]

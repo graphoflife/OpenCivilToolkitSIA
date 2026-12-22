@@ -330,6 +330,16 @@ def lasten_mit_herkunft(roh: Any) -> Tuple[Any, List[str]]:
     return roh, []
 
 
+def stuetzmauern(roh: Any) -> Tuple[Any, List[str]]:
+    """
+    Der Uebergang zur App Stützmauer (2026-12-22): ein Projekt hat eine neue
+    Liste, die Stützmauern mit ihrem Boden
+    (:class:`~opencivil.projekt.stuetzmauer.StuetzmauerEintrag`). Einer alten
+    Datei fehlt sie, und sie ist dann leer; was es gab, bleibt, wie es ist.
+    """
+    return roh, []
+
+
 #: Die Uebergaenge, der erste von Datenfassung 0 nach 1.
 UEBERGAENGE: Tuple[Uebergang, ...] = (
     Uebergang(ohne_nummer),
@@ -343,6 +353,7 @@ UEBERGAENGE: Tuple[Uebergang, ...] = (
     Uebergang(schnee_und_wind),
     Uebergang(gebaeude_im_wind),
     Uebergang(lasten_mit_herkunft),
+    Uebergang(stuetzmauern),
 )
 
 #: Die Datenfassung von heute -- so viele Uebergaenge gibt es.

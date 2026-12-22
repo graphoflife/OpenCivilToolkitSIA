@@ -45,9 +45,9 @@ Herleitung selbst.
 Eine Projektdatei ist eine Mappe mit einem oder mehreren Projekten. Ein Projekt hat \
 Materialien und je App Einträge, dazu in jeder App eine Sandbox zum Ausprobieren: sie kommt \
 nicht in den Bericht, lässt sich nicht löschen, nur zurücksetzen. Ein Einzel- oder \
-Streifenfundament bringt seinen Grundbruch und je Kombination des Gebrauchs eine Setzung mit: \
-sie stehen in deren Apps, nur zum Lesen; ändern lässt sie das Fundament, eintrag_kopieren macht \
-eine freie Kopie.
+Streifenfundament bringt seinen Grundbruch und je Kombination des Gebrauchs eine Setzung mit, \
+eine Stützmauer ihren Grundbruch und eine Setzung: sie stehen in deren Apps, nur zum Lesen; \
+ändern lässt sie das Fundament oder die Mauer, eintrag_kopieren macht eine freie Kopie.
 
 Ablauf: datei_oeffnen oder datei_neu → eintraege → felder (Einheit und Grenzen je Feld) → \
 eintrag_anlegen, eintrag_aendern → rechnen → datei_speichern. Jede Änderung prüft der Kern \

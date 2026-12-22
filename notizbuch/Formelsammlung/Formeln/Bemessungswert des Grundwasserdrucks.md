@@ -1,5 +1,5 @@
 ---
-erzeugt: a39e7abfdb37
+erzeugt: d04761a8c0de
 art: formel
 tags: [formel]
 normstelle: "SIA 260:2013, Tabelle 1"
@@ -35,6 +35,7 @@ $$
 ## Themen
 
 - [[Erddruck]]
+- [[Stützmauer]]
 
 <!-- Ab hier von Hand: bleibt beim Neuerzeugen erhalten -->
 

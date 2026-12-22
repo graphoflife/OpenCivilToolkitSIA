@@ -1,5 +1,5 @@
 ---
-erzeugt: 2e0d42efd2c4
+erzeugt: ef3a003c5fef
 art: modul
 tags: [modul]
 ---
@@ -85,6 +85,7 @@ dieselben Formeln ([[opencivil.pfahl.aussen]]). `phi` grösser als null.
 - [[opencivil.pfahl.pfahl]]
 - [[opencivil.projekt.fundament]]
 - [[opencivil.projekt.grundbruch]]
+- [[opencivil.projekt.stuetzmauer]]
 
 ## Formeln aus diesem Modul
 

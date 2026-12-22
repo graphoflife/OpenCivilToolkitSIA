@@ -36,7 +36,7 @@ from opencivil.core.sprache import T, normstelle
 from opencivil.fundament.bauteil import Betonfundament, Fundamentbefund, Stabende
 from opencivil.fundament.gemeinsam import a_s_schreiben, d_mittel_schreiben, d_schreiben
 from opencivil.fundament.geometrie import Form, quer, richtungen
-from opencivil.fundament.herleitung import meter, stuetze
+from opencivil.fundament.herleitung import meter, steifigkeit_schreiben, stuetze
 from opencivil.fundament.pressung import REFERENZ_STEIFIGKEIT, STARR, steifigkeit
 from opencivil.nachweis import konstruktive_regeln, verankerung
 from opencivil.querschnitt.platte import Richtung
@@ -79,11 +79,8 @@ def _steifigkeit(f: Betonfundament, b: Fundamentbefund, e: Eingaben, p: Protokol
         laenge = e[f"B_{k}"]
         b.K[r] = steifigkeit(E=e.g("E_cm").si, M_E=e.g("M_E").si, d=dicke.groesse.si,
                              l=laenge.groesse.si)
-        p.formel(w.zahl(f"K_{k}", "K" if g.streifen else f"K_{k}", b.K[r], stellen=4),
-                 r"\frac{1}{12} \cdot \frac{@E}{@M_E} \cdot \left(\frac{@d}{@l}\right)^{3}",
-                 {"E": e["E_cm"], "M_E": e["M_E"], "d": dicke, "l": laenge},
-                 titel=T("Relative Steifigkeit"), referenz=REFERENZ_STEIFIGKEIT,
-                 name="Relative Steifigkeit")
+        steifigkeit_schreiben(p, w.zahl(f"K_{k}", "K" if g.streifen else f"K_{k}", b.K[r],
+                                        stellen=4), e, dicke, laenge)
     werte = dict(grenze=STARR, stelle=normstelle(REFERENZ_STEIFIGKEIT))
     if not b.starr:
         _hinweis(b, p, T("Das Fundament ist gegenüber dem Boden nicht starr, K < {grenze} "

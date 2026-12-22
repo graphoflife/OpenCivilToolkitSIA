@@ -1,5 +1,5 @@
 ---
-erzeugt: 046085a13e8e
+erzeugt: e6d229cd4bec
 art: formel
 tags: [formel]
 normstelle: "SIA 267:2013, 8.4.4.5; Kap. 11.4"
@@ -10,28 +10,35 @@ normstelle: "SIA 267:2013, 8.4.4.5; Kap. 11.4"
 *In der Herleitung: «Kleinste Pressung»*
 
 $$
-\sigma_{N,min} = \frac{N_d}{B_x \cdot B_y} - \frac{6 \cdot \left|M_{x,S}\right|}{B_y \cdot B_x^{2}} - \frac{6 \cdot \left|M_{y,S}\right|}{B_x \cdot B_y^{2}}
+\sigma_{min} = \frac{N_S}{B} - \frac{6 \cdot \left|M_S\right|}{B^{2}}
 $$
 
 *In der Herleitung: «Kleinste Pressung»*
 
 $$
-\sigma_{N,min} = \frac{N_d}{B} - \frac{6 \cdot \left|M_S\right|}{B^{2}}
+\sigma_{N,min} = \frac{N_d}{B_x \cdot B_y} - \frac{6 \cdot \left|M_{x,S}\right|}{B_y \cdot B_x^{2}} - \frac{6 \cdot \left|M_{y,S}\right|}{B_x \cdot B_y^{2}}
 $$
 
 ## Grössen
 
 | Zeichen | Bedeutung | Einheit | Woher |
 | --- | --- | --- | --- |
+| $N_S$ | – | kN/m | Zwischenwert, [[Normalkraft an der Sohle]] |
+| $B$ | Breite der Sohle | m | [[Breite der Sohle einer Winkelstützmauer]], Vorgabe |
+| $M_S$ | – | kNm/m | Zwischenwert, [[Moment an der Sohle]] |
 | $N_d$ | – | kN | Zwischenwert |
 | $B_x$ | Länge der Sohle in x | m | Vorgabe |
 | $B_y$ | Länge der Sohle in y | m | Vorgabe |
 | $M_{x,S}$ | – | kNm | [[Moment an der Sohle]], Zwischenwert |
 | $M_{y,S}$ | – | kNm | [[Moment an der Sohle]], Zwischenwert |
-| $B$ | Breite der Sohle | m | Vorgabe |
-| $M_S$ | – | kNm/m | [[Moment an der Sohle]], Zwischenwert |
 
 ## Beispiel
+
+Mit den Zahlen aus dem Beispielprojekt:
+
+$$
+\sigma_{min} = \frac{N_S}{B} - \frac{6 \cdot \left|M_S\right|}{B^{2}} = \frac{336.8\,\mathrm{kN}/\mathrm{m}}{3.1\,\mathrm{m}} - \frac{6 \cdot \left|40.7\,\mathrm{kNm}/\mathrm{m}\right|}{\left(3.1\,\mathrm{m}\right)^{2}} = 83.2\,\mathrm{kN}/\mathrm{m}^{2}
+$$
 
 Mit den Zahlen aus dem Prüfprojekt «Jeder Nachweis»:
 
@@ -43,18 +50,13 @@ $$
 \end{aligned}
 $$
 
-Mit den Zahlen aus dem Prüfprojekt «Jeder Nachweis»:
-
-$$
-\sigma_{N,min} = \frac{N_d}{B} - \frac{6 \cdot \left|M_S\right|}{B^{2}} = \frac{200\,\mathrm{kN}/\mathrm{m}}{1.2\,\mathrm{m}} - \frac{6 \cdot \left|16\,\mathrm{kNm}/\mathrm{m}\right|}{\left(1.2\,\mathrm{m}\right)^{2}} = 100\,\mathrm{kN}/\mathrm{m}^{2}
-$$
-
 ## Im Code
 
 - [[opencivil.fundament.herleitung#pressung_schreiben|pressung_schreiben]]
 
 ## Themen
 
+- [[Stützmauer]]
 - [[Fundament]]
 
 <!-- Ab hier von Hand: bleibt beim Neuerzeugen erhalten -->

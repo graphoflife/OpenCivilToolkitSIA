@@ -1,5 +1,5 @@
 ---
-erzeugt: 2b33e6d7ed58
+erzeugt: 07ff2c9e0b48
 art: formel
 tags: [formel]
 normstelle: "Kap. 9.2.14"
@@ -44,13 +44,13 @@ $$
 \end{aligned}
 $$
 
-Mit den Zahlen aus dem Prüfprojekt «Jeder Nachweis»:
+Mit den Zahlen aus dem Beispielprojekt:
 
 $$
 \begin{aligned}
   i_{\gamma} &= \left[1 - \frac{\left(0.7 - \frac{\alpha}{450^\circ}\right) \cdot T_{Ed}}{N_{Ed} + b' \cdot c_{eff} \cdot \cot \varphi_{eff}}\right]^{5} \\
-  &= \left[1 - \frac{\left(0.7 - \frac{0{}^{\circ}}{450^\circ}\right) \cdot 13.5\,\mathrm{kN}/\mathrm{m}}{47.1\,\mathrm{kN}/\mathrm{m} + 0.68\,\mathrm{m} \cdot 0\,\mathrm{kPa} \cdot \cot 19.77{}^{\circ}}\right]^{5} \\
-  &= 0.33
+  &= \left[1 - \frac{\left(0.7 - \frac{0{}^{\circ}}{450^\circ}\right) \cdot 78.8\,\mathrm{kN}/\mathrm{m}}{336.8\,\mathrm{kN}/\mathrm{m} + 2.86\,\mathrm{m} \cdot 3.3\,\mathrm{kPa} \cdot \cot 31.19{}^{\circ}}\right]^{5} \\
+  &= 0.43
 \end{aligned}
 $$
 

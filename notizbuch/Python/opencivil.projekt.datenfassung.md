@@ -1,5 +1,5 @@
 ---
-erzeugt: e12a97e30867
+erzeugt: 8971b85268c5
 art: modul
 tags: [modul]
 ---
@@ -218,6 +218,17 @@ Der Uebergang zu den Lasten aus Schnee und Wind (2026-12-22): eine
 Linienlast eines Balkensystems und eine Flaechenlast einer Decke sagen
 neu, woher ihr Wert kommt. Einer alten fehlt das Feld, und ohne es gilt
 ihre Zahl, von Hand, wie vorher.
+
+### stuetzmauern
+
+```python
+def stuetzmauern(roh: Any) -> Tuple[Any, List[str]]
+```
+
+Der Uebergang zur App Stützmauer (2026-12-22): ein Projekt hat eine neue
+Liste, die Stützmauern mit ihrem Boden
+([[opencivil.projekt.stuetzmauer#StuetzmauerEintrag|StuetzmauerEintrag]]). Einer alten
+Datei fehlt sie, und sie ist dann leer; was es gab, bleibt, wie es ist.
 
 ### angegebene_datenfassung
 

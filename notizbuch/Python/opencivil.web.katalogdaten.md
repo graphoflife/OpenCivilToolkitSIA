@@ -1,5 +1,5 @@
 ---
-erzeugt: 8bf85bc781b4
+erzeugt: 1d4ea71795f3
 art: modul
 tags: [modul]
 ---
@@ -129,6 +129,7 @@ Ein Erzeugnis einer Sorte: Art, ⌀ in mm, Fläche in mm², Bezeichnung und sein
 - [[opencivil.web.qakatalog]]
 - [[opencivil.web.schneewinddaten]]
 - [[opencivil.web.setzungsdaten]]
+- [[opencivil.web.stuetzmauerdaten]]
 - [[opencivil.web.systemkatalog]]
 
 ## Gebraucht von

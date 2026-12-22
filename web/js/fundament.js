@@ -37,10 +37,10 @@ import { api } from './api.js';
 import { eingabegruppen, kopfPanel } from './maske.js';
 import { el, melden, zahlfeld } from './dom.js';
 import { anfuegenKnopf, fallkopf, fallzeile, schichtzeilen } from './faelle.js';
-import { gruppenkapitel, kachelApp, zeilenstand } from './kapitel.js';
+import { gebundeneKnoepfe, gruppenkapitel, kachelApp, zeilenstand } from './kapitel.js';
 import { t } from './sprache.js';
 import {
-  eintragAendern, feldangabe, katalog, kernTat, stellungWort, zeigen, zustand,
+  eintragAendern, feldangabe, katalog, kernTat, stellungWort,
 } from './zustand.js';
 
 /**
@@ -192,26 +192,6 @@ function kombinationen(art) {
 }
 
 // ===========================================================================
-// Grundbruch und Setzung
-// ===========================================================================
-
-/**
- * Was das Fundament an Grundbruch und Setzung bindet, je mit einem Knopf
- * dorthin -- aus der letzten Lösung; vor der ersten Rechnung nichts.
- */
-function gebundene(f) {
-  const eintraege = Object.entries(zustand.loesung?.gebunden ?? {})
-    .filter(([, g]) => g.von.kennung === f.kennung);
-  if (!eintraege.length) return null;
-  const satz = (g) => (g.liste === 'grundbrueche'
-    ? t('Grundbruch «{name}» zeigen', { name: g.eintrag.name })
-    : t('Setzung «{name}» zeigen', { name: g.eintrag.name }));
-  return el('div.gebundene-knoepfe', {}, eintraege.map(([kennung, g]) => el('button.knopf', {
-    type: 'button', text: satz(g), on: { click: () => zeigen(kennung) },
-  })));
-}
-
-// ===========================================================================
 // Die Kacheln
 // ===========================================================================
 
@@ -293,7 +273,7 @@ function kapitel(art, f) {
         feld(t('Verhalten'), verhaltenSchalter(f.verhalten, setzen('verhalten')), ''),
         ...abscherenWahl(f.verhalten, f.abscheren, setzen('abscheren')),
       ],
-      nach: [gebundene(f)],
+      nach: [gebundeneKnoepfe(f)],
     },
   };
   const [form, stuetze, auflast, bewehrung, bodenplatte, beiwerte, baugrund, geotechnik] = Object

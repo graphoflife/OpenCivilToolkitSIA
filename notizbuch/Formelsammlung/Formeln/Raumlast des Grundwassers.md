@@ -1,5 +1,5 @@
 ---
-erzeugt: 126ca844fa41
+erzeugt: e1d542f93c1b
 art: formel
 tags: [formel]
 ---
@@ -40,6 +40,7 @@ $$
 - [[Pfahl]]
 - [[Erddruck]]
 - [[Böschung]]
+- [[Stützmauer]]
 
 <!-- Ab hier von Hand: bleibt beim Neuerzeugen erhalten -->
 

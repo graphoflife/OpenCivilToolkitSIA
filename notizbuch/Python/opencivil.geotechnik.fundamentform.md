@@ -1,5 +1,5 @@
 ---
-erzeugt: 2e915fc54d5f
+erzeugt: fc2d7679c39c
 art: modul
 tags: [modul]
 ---
@@ -75,6 +75,7 @@ statt kN. Was keine Kraft und kein Moment ist, bleibt.
 - [[opencivil.geotechnik.fundament]]
 - [[opencivil.geotechnik.setzung]]
 - [[opencivil.projekt.aufbau.fundament]]
+- [[opencivil.projekt.aufbau.stuetzmauer]]
 - [[opencivil.projekt.fundament]]
 - [[opencivil.projekt.grundbruch]]
 - [[opencivil.projekt.setzung]]

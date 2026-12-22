@@ -505,4 +505,26 @@ SAETZE: Dict[str, str] = {
         (
             "Forze sull’insieme [Gebäude:del]: {Q_1} trasversale, {Q_2} longitudinale, {Q_3} "
             "verticale."),
+    "{fall}: {N}, {T}, {M} – die Resultierende liegt nicht innerhalb der Sohle, keine Pressung.":
+        (
+            "{fall}: {N}, {T}, {M} – la risultante non si trova entro [Fundamentsohle:il], nessuna"
+            " pressione."),
+    "{fall}: {N}, {T}, {M}, {e}, {sigma}": "{fall}: {N}, {T}, {M}, {e}, {sigma}",
+    (
+        "Die Pfeile sind die Gewichte, charakteristisch; unter der Sohle die Pressung mit den "
+        "Beiwerten des gewählten Falls und wo ihre Resultierende steht. Alles je Meter Mauer."):
+        (
+            "I vettori sono i pesi, caratteristici; sotto [Fundamentsohle:il] la pressione con i "
+            "coefficienti del caso scelto e il punto in cui agisce la sua risultante. Tutto per "
+            "metro di muro."),
+    (
+        "Gestrichelt die gedachte Ebene am Ende der Fussplatte, rechts daran der Erddruck "
+        "waagrecht, charakteristisch, in kN/m²; heller der Teil aus der veränderlichen Auflast."):
+        (
+            "Tratteggiata, la superficie fittizia all’estremità della soletta di base; alla destra"
+            " di essa [Erddruck:il] orizzontale, caratteristica, in kN/m²; più chiara, la parte "
+            "dovuta [Auflast:al] variabile."),
+    "Kern|sohle": "[Querschnittskern:Sg]",
+    "Gewicht ungünstig": "Peso sfavorevole",
+    "Gewicht günstig": "Peso favorevole",
 }

@@ -517,4 +517,26 @@ SAETZE: Dict[str, str] = {
         (
             "Forces sur l’ensemble [Gebäude:du] : {Q_1} transversale, {Q_2} longitudinale, {Q_3} "
             "verticale."),
+    (
+        "Gestrichelt die gedachte Ebene am Ende der Fussplatte, rechts daran der Erddruck "
+        "waagrecht, charakteristisch, in kN/m²; heller der Teil aus der veränderlichen Auflast."):
+        (
+            "En tirets, le plan fictif à l’extrémité de la semelle ; à sa droite, [Erddruck:le] "
+            "horizontale, caractéristique, en kN/m² ; plus claire, la part due à [Auflast:le] "
+            "variable."),
+    "{fall}: {N}, {T}, {M} – die Resultierende liegt nicht innerhalb der Sohle, keine Pressung.":
+        (
+            "{fall} : {N}, {T}, {M} – la résultante ne se trouve pas dans [Fundamentsohle:le], pas"
+            " de pression."),
+    "{fall}: {N}, {T}, {M}, {e}, {sigma}": "{fall} : {N}, {T}, {M}, {e}, {sigma}",
+    (
+        "Die Pfeile sind die Gewichte, charakteristisch; unter der Sohle die Pressung mit den "
+        "Beiwerten des gewählten Falls und wo ihre Resultierende steht. Alles je Meter Mauer."):
+        (
+            "Les vecteurs sont les poids, caractéristiques ; sous [Fundamentsohle:le], la pression"
+            " avec les coefficients du cas choisi et l’endroit où agit sa résultante. Tout par "
+            "mètre de mur."),
+    "Kern|sohle": "[Querschnittskern:Sg]",
+    "Gewicht ungünstig": "Poids défavorable",
+    "Gewicht günstig": "Poids favorable",
 }

@@ -1,5 +1,5 @@
 ---
-erzeugt: 32030dca530a
+erzeugt: 719b04799667
 art: modul
 tags: [modul]
 ---
@@ -58,7 +58,6 @@ def pruefe(self, e: Eingaben, p: Protokoll) -> Ausfuehrung
 ## Braucht
 
 - [[opencivil.core.berechnung]]
-- [[opencivil.core.einheiten]]
 - [[opencivil.core.nachweis]]
 - [[opencivil.core.protokoll]]
 - [[opencivil.core.sprache]]

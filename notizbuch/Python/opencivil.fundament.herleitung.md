@@ -1,5 +1,5 @@
 ---
-erzeugt: c677be44c7ba
+erzeugt: 3e1b1f03629f
 art: modul
 tags: [modul]
 ---
@@ -112,6 +112,14 @@ Achse ausserhalb das Dreieck, zweiachsig klaffend das Ergebnis des
 Gleichgewichts. Zurück kommt die grösste – `None` ohne Gleichgewicht.
 `index` kommt vor «max» und «min» in den Index: «N» gibt σ_{N,max}.
 
+### steifigkeit_schreiben
+
+```python
+def steifigkeit_schreiben(p: Protokoll, K: Wert, e: 'Eingaben', d: Wert, l: Wert) -> None
+```
+
+Die Zeile der relativen Steifigkeit ([[opencivil.fundament.pressung#steifigkeit|steifigkeit]]), mit E_cm und M_E.
+
 ### rechnung_schreiben
 
 ```python
@@ -154,6 +162,7 @@ Das Moment der Stütze an der Sohle: `M + V·h`.
 - [[opencivil.fundament.gemeinsam]]
 - [[opencivil.fundament.konstruktiv]]
 - [[opencivil.fundament.querkraft]]
+- [[opencivil.stuetzmauer.herleitung]]
 
 ## Formeln aus diesem Modul
 
@@ -171,5 +180,6 @@ Das Moment der Stütze an der Sohle: `M + V·h`.
 - [[Normalkraft an der Sohle]] · `_fall_schreiben`
 - [[Querschnittsfläche der Auflast]] · `gewicht_schreiben`
 - [[Querschnittsfläche des Fundaments]] · `volumen_schreiben`
+- [[Relative Steifigkeit]] · `steifigkeit_schreiben`
 - [[Volumen]] · `volumen_schreiben`
 - [[Volumen der Auflast]] · `gewicht_schreiben`

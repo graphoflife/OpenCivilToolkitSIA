@@ -1,5 +1,5 @@
 ---
-erzeugt: a138f66905e2
+erzeugt: bebba3e51e66
 art: modul
 tags: [modul]
 ---
@@ -128,3 +128,4 @@ def rechne(self, e: Eingaben, p: Protokoll) -> Ausfuehrung
 - [[opencivil.querschnitt.analyse]]
 - [[opencivil.querschnitt.platte]]
 - [[opencivil.stabwerk.rechnung]]
+- [[opencivil.stuetzmauer.bauteil]]

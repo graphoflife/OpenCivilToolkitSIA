@@ -1,5 +1,5 @@
 ---
-erzeugt: af4ae0282ad7
+erzeugt: 11667f7636c0
 art: modul
 tags: [modul]
 ---
@@ -111,5 +111,4 @@ Der grösste Abstand der Stäbe je Lage (5.5.3.1) und die Bewehrung quer zur and
 - [[Gerade Länge der Verankerung]] · `_stabende`
 - [[Grösster Stababstand]] · `_regeln`
 - [[Lichter Abstand]] · `_stabende`
-- [[Relative Steifigkeit]] · `_steifigkeit`
 - [[Überdeckung unter der Lage]] · `_stabende`

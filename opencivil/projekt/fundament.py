@@ -173,11 +173,12 @@ def beiwerte(verhalten: Verhalten) -> Tuple[str, ...]:
 #: des Grundwassers wie beim Grundbruch; die Schichten stehen für sich. Die
 #: Beiwerte des gebundenen Grundbruchs je Verhalten, wie er sie zeigt, und
 #: s_zul der gebundenen Setzungen.
+GRUNDBRUCH_UND_SETZUNG = Gruppe(T("Grundbruch und Setzung"), lambda verhalten: (
+    *(_feld(GRUNDBRUCHVORGABEN, n) for n in beiwerte(verhalten)),
+    _feld(SETZUNGSVORGABEN, "s_zul")), nach=("verhalten",))
 GEOTECHNIK = (
     Gruppe(T("Baugrund"), lambda: tuple(_feld(GRUNDBRUCHVORGABEN, n) for n in ("t", "t1"))),
-    Gruppe(T("Grundbruch und Setzung"), lambda verhalten: (
-        *(_feld(GRUNDBRUCHVORGABEN, n) for n in beiwerte(verhalten)),
-        _feld(SETZUNGSVORGABEN, "s_zul")), nach=("verhalten",)),
+    GRUNDBRUCH_UND_SETZUNG,
 )
 
 
@@ -355,6 +356,10 @@ class Fundamenteintrag(MitSchichten, BauteilEintrag):
         heraus.update({k.setzung: Bindung("setzungen", self.setzungsname(k))
                        for k in self.setzungskombinationen()})
         return heraus
+
+    def aus(self) -> str:
+        """Der Titel ueber der Herkunft eines gebundenen Eintrags."""
+        return T("Aus dem Fundament «{name}»", name=self.name)
 
     def setzungskombinationen(self) -> List[Beschreibung]:
         """

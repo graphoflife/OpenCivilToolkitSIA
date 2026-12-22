@@ -68,4 +68,7 @@ SAETZE: Dict[str, str] = {
     "kein Einzelfundament": "[Fundament:nessun] isolata",
     "kein Streifenfundament": "[Fundament:nessun] continua",
     "Lasten aus Schnee und Wind": "[Last:Pl] da [Schnee:sg] e [Wind:sg]",
+    "Stützmauer hinzufügen": "Aggiungere un muro di sostegno",
+    "Stütz­mauern": "Muri di sostegno",
+    "keine Stützmauer": "nessun muro di sostegno",
 }

@@ -31,14 +31,14 @@ from opencivil.projekt import Aufbau, Bauteil
 from opencivil.projekt.aufbau import (
     ANALYSE, BALKENSYSTEM, BALKENSYSTEM3D, BALKENSYSTEM_ANALYTISCH, BAUTEILE, BOESCHUNG, DECKE,
     DURCHSTANZEN, EINZELFUNDAMENT, ERDBEBEN, ERDDRUCK, FACHWERKMODELL, GRUNDBRUCH, MAUERWERK, PFAHL,
-    PLATTE, SCHNEE_WIND, SETZUNG, STREIFENFUNDAMENT,
+    PLATTE, SCHNEE_WIND, SETZUNG, STREIFENFUNDAMENT, STUETZMAUER,
 )
 from opencivil.projekt.aufbau.kern import Unfertiges
 from opencivil.stabwerk.system import Meldung
 from opencivil.web import (
     analytischdaten, balkendaten, boeschungsdaten, deckendaten, durchstanzdaten, erdbebendaten,
     erddruckdaten, fachwerkdaten, fundamentdaten, grundbruchdaten, mauerwerkdaten, pfahldaten,
-    schneewinddaten, setzungsdaten,
+    schneewinddaten, setzungsdaten, stuetzmauerdaten,
 )
 
 #: Die Meldungen einer Zeichnung, je ``{text, elemente, fehler, unfertig}``.
@@ -197,6 +197,7 @@ ZEICHNUNGEN: Dict[str, Zeichnung] = {
                               _leer(lambda befund: boeschungsdaten.uebersicht(befund, {}))),
     SCHNEE_WIND.name: Zeichnung(schneewinddaten.situation, schneewinddaten.leer),
     ERDDRUCK.name: Zeichnung(erddruckdaten.situation, erddruckdaten.leer),
+    STUETZMAUER.name: Zeichnung(stuetzmauerdaten.situation, stuetzmauerdaten.leer),
     ERDBEBEN.name: Zeichnung(erdbebendaten.ansicht),
 }
 

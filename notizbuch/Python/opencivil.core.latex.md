@@ -1,5 +1,5 @@
 ---
-erzeugt: e1b3606f5eb3
+erzeugt: de05288c703e
 art: modul
 tags: [modul]
 ---
@@ -567,6 +567,8 @@ nimmt sie die Zeilenbreite ein, und nur diese Spalten brechen um
 - [[opencivil.stabwerk.querschnitte]]
 - [[opencivil.stabwerk.stabquerschnitt]]
 - [[opencivil.stabwerk.stellen]]
+- [[opencivil.stuetzmauer.herleitung]]
+- [[opencivil.stuetzmauer.uebersicht]]
 - [[opencivil.web.anzeige]]
 - [[opencivil.web.durchstanzdaten]]
 - [[opencivil.web.erdbebendaten]]

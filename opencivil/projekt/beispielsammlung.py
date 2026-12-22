@@ -487,6 +487,21 @@ SAMMLUNG: Dict[str, Tuple[Beispiel, ...]] = {
             T("Eine Wand im Seeton, undrainiert: ohne Reibung, mit s_u. Oben drückte die "
               "Kohäsion den Erddruck unter null – dort gilt der kleinste Erddruck von 5 kN/m²."))),
     ),
+    "stuetzmauern": (
+        Beispiel(T("Winkelstützmauer im Kies"), START, (
+            T("Eine Mauer von 4 m, die Fussplatte 3.1 m breit, hinter ihr Kies mit einer "
+              "Drainage, unter ihr Moräne, auf dem Gelände Verkehr. Grundbruch, Gleiten und "
+              "Setzung rechnen mit, an die Mauer gebunden. Erfüllt.")),
+                 name=T("Winkelstützmauer")),
+        Beispiel(T("Mauer am Hang mit Wasser"), PRUEF, (
+            T("Eine Mauer von 5 m unter einem Hang, der um 10° steigt, das Grundwasser hinten "
+              "höher als vorn. Die Wand wird nach oben dünner, am Kopf wirkt ein Geländer, und "
+              "der Boden vor dem Fuss hilft gegen das Gleiten. Erfüllt."))),
+        Beispiel(T("Mauer auf Ton"), PRUEF, (
+            T("Eine Mauer von 2.5 m im Ruhedruck, unter ihr Ton, der gleich nach dem Bau "
+              "undrainiert trägt. Ihre Fussplatte ist dünn: gegenüber dem Boden ist sie nicht "
+              "starr. Erfüllt."))),
+    ),
     "erdbeben": (
         Beispiel(T("Wohnhaus"), START, (
             T("Vier Geschosse auf einem Kern aus vier getrennten Wänden, gezeichnet in der "

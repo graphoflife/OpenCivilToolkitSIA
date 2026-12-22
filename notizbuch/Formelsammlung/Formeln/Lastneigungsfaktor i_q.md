@@ -1,5 +1,5 @@
 ---
-erzeugt: 8a2830c2af04
+erzeugt: 9bd380fea890
 art: formel
 tags: [formel]
 normstelle: "Kap. 9.2.14"
@@ -43,13 +43,13 @@ $$
 \end{aligned}
 $$
 
-Mit den Zahlen aus dem Prüfprojekt «Jeder Nachweis»:
+Mit den Zahlen aus dem Beispielprojekt:
 
 $$
 \begin{aligned}
   i_q &= \left[1 - \frac{0.5 \cdot T_{Ed}}{N_{Ed} + b' \cdot c_{eff} \cdot \cot \varphi_{eff}}\right]^{5} \\
-  &= \left[1 - \frac{0.5 \cdot 13.5\,\mathrm{kN}/\mathrm{m}}{47.1\,\mathrm{kN}/\mathrm{m} + 0.68\,\mathrm{m} \cdot 0\,\mathrm{kPa} \cdot \cot 19.77{}^{\circ}}\right]^{5} \\
-  &= 0.46
+  &= \left[1 - \frac{0.5 \cdot 78.8\,\mathrm{kN}/\mathrm{m}}{336.8\,\mathrm{kN}/\mathrm{m} + 2.86\,\mathrm{m} \cdot 3.3\,\mathrm{kPa} \cdot \cot 31.19{}^{\circ}}\right]^{5} \\
+  &= 0.55
 \end{aligned}
 $$
 

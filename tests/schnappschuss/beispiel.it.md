@@ -1,6 +1,6 @@
 # Beispiel
 
-274 calcoli eseguiti, 404 valori determinati.
+343 calcoli eseguiti, 472 valori determinati.
 
 ## Sviluppo
 
@@ -4882,6 +4882,1438 @@ Il sovraccarico variabile non conta nella spinta passiva: agisce in modo favorev
 
 > **Nota:** Se la stabilità dipende dalla spinta passiva, il fondo dello scavo davanti alla parete si trova Δa più in basso: per una parete autoportante 10 % della sua altezza, per una parete puntellata 10 % dell’altezza tra il puntello più basso e il fondo dello scavo, al massimo 0.50 m in ciascun caso (SIA 267:2013, 12.4.2.1).
 
+### Muro di sostegno: Muro a L
+
+**Altezza del muro dal piano di posa della fondazione alla sommità**
+
+$$
+H = 4\,\mathrm{m}
+$$
+
+**Spessore della parete in alto**
+
+$$
+d_o = 0.3\,\mathrm{m}
+$$
+
+**Spessore della parete in basso, alla soletta di base**
+
+$$
+d_u = 0.3\,\mathrm{m}
+$$
+
+**Spessore della soletta di base**
+
+$$
+h_F = 0.4\,\mathrm{m}
+$$
+
+**Lunghezza della soletta di base davanti alla parete**
+
+$$
+l_V = 0.7\,\mathrm{m}
+$$
+
+**Lunghezza della soletta di base dietro la parete**
+
+$$
+l_H = 2.1\,\mathrm{m}
+$$
+
+**Inclinazione del terreno dietro il muro** *(cap. 9.3.13)*
+
+$$
+\beta = 0{}^{\circ}
+$$
+
+**Sovraccarico permanente sul terreno** *(cap. 9.3.10)*
+
+$$
+q_G = 0\,\mathrm{kN}/\mathrm{m}^{2}
+$$
+
+**Sovraccarico variabile sul terreno** *(cap. 9.3.10)*
+
+$$
+q_Q = 10\,\mathrm{kN}/\mathrm{m}^{2}
+$$
+
+**Profondità del piano di posa della fondazione sotto il terreno davanti**
+
+$$
+t = 1\,\mathrm{m}
+$$
+
+**Sforzo normale permanente in testa al muro**
+
+$$
+N_G = 0\,\mathrm{kN}/\mathrm{m}
+$$
+
+**Forza orizzontale permanente in testa al muro**
+
+$$
+H_G = 0\,\mathrm{kN}/\mathrm{m}
+$$
+
+**Momento permanente in testa al muro**
+
+$$
+M_G = 0\,\mathrm{kNm}/\mathrm{m}
+$$
+
+**Sforzo normale variabile in testa al muro**
+
+$$
+N_Q = 0\,\mathrm{kN}/\mathrm{m}
+$$
+
+**Forza orizzontale variabile in testa al muro**
+
+$$
+H_Q = 0\,\mathrm{kN}/\mathrm{m}
+$$
+
+**Momento variabile in testa al muro**
+
+$$
+M_Q = 0\,\mathrm{kNm}/\mathrm{m}
+$$
+
+**Quota della spinta delle terre a riposo nella spinta delle terre attiva maggiorata**
+
+$$
+\mu = 0.5
+$$
+
+**Coefficiente di carico del peso, sfavorevole** *(SIA 260:2013, tabella 1)*
+
+$$
+\gamma_{G,sup} = 1.35
+$$
+
+**Coefficiente di carico del peso, favorevole, per la rottura del terreno di fondazione e lo scorrimento** *(SIA 267:2013, 12.5.2.4, (82))*
+
+$$
+\gamma_{G,inf} = 1
+$$
+
+**Coefficiente di carico del peso, favorevole, per il ribaltamento** *(SIA 260:2013, 4.4.3.2, tabella 1)*
+
+$$
+\gamma_{G,inf,1} = 0.9
+$$
+
+**Coefficiente di carico dei carichi variabili sulla soletta di base e in testa** *(SIA 260:2013, tabella 1)*
+
+$$
+\gamma_Q = 1.5
+$$
+
+**Coefficiente di carico della spinta delle terre dovuta al terreno sciolto e al sovraccarico** *(SIA 260:2013, tabella 1)*
+
+$$
+\gamma_{G,Q} = 1.35
+$$
+
+**Quota dei carichi variabili in esercizio**
+
+$$
+\psi = 1
+$$
+
+**Spessore di Strato 1**
+
+$$
+d_{1} = 3.4\,\mathrm{m}
+$$
+
+**Carico volumico di Strato 1 sopra l’acqua sotterranea, «Ghiaia sabbiosa»**
+
+$$
+\gamma_{1} = 21\,\mathrm{kN}/\mathrm{m}^{3}
+$$
+
+**Carico volumico di Strato 1 sotto l’acqua sotterranea, «Ghiaia sabbiosa»**
+
+$$
+\gamma_{g,1} = 22\,\mathrm{kN}/\mathrm{m}^{3}
+$$
+
+**Angolo di attrito interno di Strato 1, caratteristico, «Ghiaia sabbiosa»**
+
+$$
+\varphi'_{k,1} = 32{}^{\circ}
+$$
+
+**Coesione di Strato 1, caratteristica, «Ghiaia sabbiosa»**
+
+$$
+c'_{k,1} = 0\,\mathrm{kPa}
+$$
+
+**Spessore di Strato 2**
+
+$$
+d_{2} = 6\,\mathrm{m}
+$$
+
+**Carico volumico di Strato 2 sopra l’acqua sotterranea, «Morena»**
+
+$$
+\gamma_{2} = 22\,\mathrm{kN}/\mathrm{m}^{3}
+$$
+
+**Carico volumico di Strato 2 sotto l’acqua sotterranea, «Morena»**
+
+$$
+\gamma_{g,2} = 23\,\mathrm{kN}/\mathrm{m}^{3}
+$$
+
+**Angolo di attrito interno di Strato 2, caratteristico, «Morena»**
+
+$$
+\varphi'_{k,2} = 36{}^{\circ}
+$$
+
+**Coesione di Strato 2, caratteristica, «Morena»**
+
+$$
+c'_{k,2} = 5\,\mathrm{kPa}
+$$
+
+**Modulo di compressibilità del terreno di fondazione, «Morena»** *(cap. 11.3)*
+
+$$
+M_E = 100\,\mathrm{MN}/\mathrm{m}^{2}
+$$
+
+**Accelerazione di gravità per il peso proprio (secondo l’utente)**
+
+$$
+g = 10\,\mathrm{m}/\mathrm{s}^{2}
+$$
+
+#### Forma
+
+> **Ipotesi:** Il muro in sezione, per metro di lunghezza. x conta dallo spigolo anteriore del piano di posa della fondazione verso il retro, la profondità dalla sommità del muro verso il basso; gli strati sono orizzontali, davanti come dietro.
+
+**Larghezza del piano di posa della fondazione**
+
+$$
+B = l_V + d_u + l_H = 0.7\,\mathrm{m} + 0.3\,\mathrm{m} + 2.1\,\mathrm{m} = 3.1\,\mathrm{m}
+$$
+
+#### Pesi
+
+**Peso per volume del calcestruzzo armato**
+
+$$
+\gamma_c = \rho_{sb} \cdot g = 2500\,\mathrm{kg}/\mathrm{m}^{3} \cdot 10\,\mathrm{m}/\mathrm{s}^{2} = 25\,\mathrm{kN}/\mathrm{m}^{3}
+$$
+
+**Peso della parete**
+
+$$
+\begin{aligned}
+  G_W &= \gamma_c \cdot \frac{d_o + d_u}{2} \cdot \left(H - h_F\right) \\
+  &= 25\,\mathrm{kN}/\mathrm{m}^{3} \cdot \frac{0.3\,\mathrm{m} + 0.3\,\mathrm{m}}{2} \cdot \left(4\,\mathrm{m} - 0.4\,\mathrm{m}\right) \\
+  &= 27\,\mathrm{kN}/\mathrm{m}
+\end{aligned}
+$$
+
+**Peso della soletta di base**
+
+$$
+G_F = \gamma_c \cdot B \cdot h_F = 25\,\mathrm{kN}/\mathrm{m}^{3} \cdot 3.1\,\mathrm{m} \cdot 0.4\,\mathrm{m} = 31\,\mathrm{kN}/\mathrm{m}
+$$
+
+Il terreno sciolto sulla soletta di base conta come peso, sopra l’acqua sotterranea con γ, sotto con γ\_g. Un peso alla distanza x dallo spigolo anteriore ruota con G · (B/2 − x) attorno al centro del piano di posa della fondazione.
+
+**I pesi e la loro posizione**
+
+| Corpo | $G$ | $G\ [\mathrm{kN/m}]$ | $x\ [\mathrm{m}]$ |
+| ---: | ---: | ---: | ---: |
+| Parete | $G_W$ | $27.0$ | $0.850$ |
+| Soletta di base | $G_F$ | $31.0$ | $1.550$ |
+| Terreno sciolto sulla soletta di base dietro | $G_B$ | $159.2$ | $2.050$ |
+| Terreno sciolto sulla soletta di base davanti | $G_V$ | $9.0$ | $0.350$ |
+
+### Spinta delle terre per la stabilità
+
+> **Ipotesi:** La spinta delle terre agisce su una superficie verticale fittizia all’estremità posteriore della soletta di base, dal piano di posa della fondazione fino al terreno soprastante, parallelamente al terreno; il terreno sciolto davanti a essa conta come peso (per impostazione, non verificato nella norma). Il libro usa invece una superficie inclinata (cap. 9.3.17): con una soletta di base lunga entrambe danno lo stesso, con una corta quella verticale è a favore di sicurezza.
+
+> **Ipotesi:** La parete in sezione, per metro di lunghezza. La profondità z si misura in verticale verso il basso dalla testa della parete; gli strati giacciono orizzontali uno sotto l’altro a partire dalla testa, il terreno inizia alla testa ed è inclinato di β. Il sovraccarico è illimitato e uniforme sul terreno, per metro quadrato in pianta; sotto il livello della falda l’acqua è idrostatica.
+
+> **Ipotesi:** α è positivo dove la testa della parete sporge sopra il terreno sciolto, β dove il terreno sale allontanandosi dalla parete, δ dove il terreno sciolto scende lungo la parete (cap. 9.3.13, figura 9.3.12 e 9.3.13). e\_h spinge contro la parete, e\_v è positivo dove il terreno sciolto trascina la parete verso il basso.
+
+> **Ipotesi:** La spinta delle terre è un’azione del terreno di fondazione: calcolata con i valori caratteristici del terreno sciolto (SIA 261:2020, 4.3.2.1, eq. (2)), dimensionata con il coefficiente di carico della SIA 260 (SIA 267:2013, 5.3.3.1). I fattori parziali γ\_φ e γ\_c (SIA 267:2013, tabella 1) quindi non intervengono.
+
+#### Parete e terreno sciolto
+
+**Parete**
+
+| $H\ [\mathrm{m}]$ | $\alpha\ [^\circ]$ | $\beta\ [^\circ]$ | $q_G\ [\mathrm{kN/m^2}]$ | $q_Q\ [\mathrm{kN/m^2}]$ | $t_w\ [\mathrm{m}]$ | $\gamma_w\ [\mathrm{kN/m^3}]$ |
+| ---: | ---: | ---: | ---: | ---: | ---: | ---: |
+| $4.00$ | $0.0$ | $0.0$ | $0.0$ | $10.0$ | nessun’acqua sotterranea | – |
+
+Si calcola la spinta delle terre attiva. «La parete» è una superficie fittizia nel terreno sciolto: lì il terreno sciolto sfrega sul terreno sciolto, e la spinta delle terre agisce parallelamente al terreno, δ = β (cap. 9.3.17).
+
+**Strati**
+
+| Strato | Comportamento | $z_o\ [\mathrm{m}]$ | $z_u\ [\mathrm{m}]$ | $\gamma\ [\mathrm{kN/m^3}]$ | $\gamma_g\ [\mathrm{kN/m^3}]$ | $\varphi'_k\ [^\circ]$ | $c'_k\ [\mathrm{kN/m^2}]$ | $s_{u,k}\ [\mathrm{kN/m^2}]$ |
+| ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: |
+| Ghiaia sabbiosa | drenato | $0.00$ | $3.40$ | $21.0$ | $22.0$ | $32.0$ | $0.0$ | – |
+| Morena | drenato | $3.40$ | $4.00$ | $22.0$ | $23.0$ | $36.0$ | $5.0$ | – |
+
+#### Coefficienti
+
+**Spinta delle terre attiva secondo Coulomb** *(cap. 9.3.13)*
+
+$$
+K_a = \frac{\cos^2(\varphi' + \alpha)}{\cos^2\alpha \cdot \cos(\delta - \alpha) \cdot \left[1 + \sqrt{\dfrac{\sin(\varphi' + \delta) \cdot \sin(\varphi' - \beta)}{\cos(\delta - \alpha) \cdot \cos(\alpha + \beta)}}\right]^2}
+$$
+
+**Orizzontale e verticale** *(cap. 9.3.13)*
+
+$$
+K_h = K \cdot \cos(\delta - \alpha), \quad K_v = K \cdot \sin(\delta - \alpha)
+$$
+
+**Spinta delle terre attiva**
+
+| Strato | $\varphi\ [^\circ]$ | $\delta\ [^\circ]$ | $K$ | $K_h$ | $K_v$ |
+| ---: | ---: | ---: | ---: | ---: | ---: |
+| Ghiaia sabbiosa | $32.0$ | $0.0$ | $0.307$ | $0.307$ | $0.000$ |
+| Morena | $36.0$ | $0.0$ | $0.260$ | $0.260$ | $0.000$ |
+
+#### Distribuzione lungo la profondità
+
+**Tensioni nel terreno sciolto** *(cap. 9.3.12, 9.3.16)*
+
+$$
+\sigma_v = \sum \gamma_i \cdot \Delta z_i, \quad u = \gamma_w \cdot (z - t_w), \quad \sigma'_v = \sigma_v - u
+$$
+
+**Spinta delle terre attiva** *(SIA 261:2020, 4.3.2.3, eq. (3), (4))*
+
+$$
+e_{ah} = K_{ah} \cdot (\sigma'_v + f_q \cdot q) - 2 \cdot c'_k \cdot \sqrt{K_{ah}}, \quad e_{av} = e_{ah} \cdot \tan(\delta - \alpha)
+$$
+
+Dove la spinta delle terre attiva con coesione sarebbe sotto 5 kN/m², vale 5 kN/m² (SIA 261:2020, 4.3.2.2). Fin dove è per impostazione, non verificato nella norma: finché il valore calcolato raggiunge 5 kN/m² – così la distribuzione non salta.
+
+Il contributo del sovraccarico variabile è la spinta delle terre con esso meno quella senza di esso; dove esso sposta la zona di trazione, può essere localmente negativo.
+
+**Distribuzione, caratteristica**
+
+| $z\ [\mathrm{m}]$ | Strato | $\sigma_v\ [\mathrm{kN/m^2}]$ | $u\ [\mathrm{kN/m^2}]$ | $e_h\ [\mathrm{kN/m^2}]$ | $e_v\ [\mathrm{kN/m^2}]$ | $w\ [\mathrm{kN/m^2}]$ |
+| ---: | ---: | ---: | ---: | ---: | ---: | ---: |
+| $0.00$ | Ghiaia sabbiosa | $0.00$ | $0.00$ | $3.07$ | $0.00$ | $0.00$ |
+| $3.40$ | Ghiaia sabbiosa | $71.40$ | $0.00$ | $25.01$ | $0.00$ | $0.00$ |
+| $3.40$ | Morena | $71.40$ | $0.00$ | $16.04$ | $0.00$ | $0.00$ |
+| $4.00$ | Morena | $84.60$ | $0.00$ | $19.46$ | $0.00$ | $0.00$ |
+
+#### Risultanti
+
+**Forza e punto di applicazione per metro di parete**
+
+$$
+E_h = \int_0^H e_h \,\mathrm{d}z, \quad z_h = \frac{1}{E_h} \int_0^H e_h \cdot z \,\mathrm{d}z
+$$
+
+**Valori caratteristici**
+
+| Causa | $E_h\ [\mathrm{kN/m}]$ | $E_v\ [\mathrm{kN/m}]$ | $z_h\ [\mathrm{m}]$ | $z_v\ [\mathrm{m}]$ |
+| ---: | ---: | ---: | ---: | ---: |
+| Terreno sciolto con sovraccarico permanente | $46.4$ | $0.0$ | $2.55$ | – |
+| Sovraccarico variabile | $12.0$ | $0.0$ | $1.96$ | – |
+| Acqua | $0.0$ | $0.0$ | – | – |
+| Totale | $58.4$ | $0.0$ | $2.43$ | – |
+
+### Spinta delle terre in esercizio
+
+In esercizio il muro si sposta meno, e dietro di esso si compatta: lì vale di regola almeno la spinta delle terre attiva maggiorata (SIA 267:2013, 12.4.3.2, 12.4.3.3).
+
+#### Parete e terreno sciolto
+
+**Parete**
+
+| $H\ [\mathrm{m}]$ | $\alpha\ [^\circ]$ | $\beta\ [^\circ]$ | $q_G\ [\mathrm{kN/m^2}]$ | $q_Q\ [\mathrm{kN/m^2}]$ | $t_w\ [\mathrm{m}]$ | $\gamma_w\ [\mathrm{kN/m^3}]$ |
+| ---: | ---: | ---: | ---: | ---: | ---: | ---: |
+| $4.00$ | $0.0$ | $0.0$ | $0.0$ | $10.0$ | nessun’acqua sotterranea | – |
+
+Si calcola la spinta delle terre attiva maggiorata, con μ = 0.5 tra la spinta delle terre attiva e la spinta delle terre a riposo. «La parete» è una superficie fittizia nel terreno sciolto: lì il terreno sciolto sfrega sul terreno sciolto, e la spinta delle terre agisce parallelamente al terreno, δ = β (cap. 9.3.17).
+
+**Strati**
+
+| Strato | Comportamento | $z_o\ [\mathrm{m}]$ | $z_u\ [\mathrm{m}]$ | $\gamma\ [\mathrm{kN/m^3}]$ | $\gamma_g\ [\mathrm{kN/m^3}]$ | $\varphi'_k\ [^\circ]$ | $c'_k\ [\mathrm{kN/m^2}]$ | $s_{u,k}\ [\mathrm{kN/m^2}]$ |
+| ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: |
+| Ghiaia sabbiosa | drenato | $0.00$ | $3.40$ | $21.0$ | $22.0$ | $32.0$ | $0.0$ | – |
+| Morena | drenato | $3.40$ | $4.00$ | $22.0$ | $23.0$ | $36.0$ | $5.0$ | – |
+
+#### Coefficienti
+
+**Spinta delle terre attiva secondo Coulomb** *(cap. 9.3.13)*
+
+$$
+K_a = \frac{\cos^2(\varphi' + \alpha)}{\cos^2\alpha \cdot \cos(\delta - \alpha) \cdot \left[1 + \sqrt{\dfrac{\sin(\varphi' + \delta) \cdot \sin(\varphi' - \beta)}{\cos(\delta - \alpha) \cdot \cos(\alpha + \beta)}}\right]^2}
+$$
+
+**Coefficiente di spinta delle terre a riposo per un terreno sciolto normalmente consolidato** *(SIA 261:2020, 4.3.2.4, eq. (5))*
+
+$$
+K_0 = \frac{(1 - \sin\varphi'_k) \cdot (1 + \sin\beta)}{\cos\beta}
+$$
+
+**Orizzontale e verticale** *(cap. 9.3.13)*
+
+$$
+K_h = K \cdot \cos(\delta - \alpha), \quad K_v = K \cdot \sin(\delta - \alpha)
+$$
+
+**Spinta delle terre attiva**
+
+| Strato | $\varphi\ [^\circ]$ | $\delta\ [^\circ]$ | $K$ | $K_h$ | $K_v$ |
+| ---: | ---: | ---: | ---: | ---: | ---: |
+| Ghiaia sabbiosa | $32.0$ | $0.0$ | $0.307$ | $0.307$ | $0.000$ |
+| Morena | $36.0$ | $0.0$ | $0.260$ | $0.260$ | $0.000$ |
+
+**Spinta delle terre a riposo**
+
+| Strato | $\varphi\ [^\circ]$ | $\delta\ [^\circ]$ | $K$ | $K_h$ | $K_v$ |
+| ---: | ---: | ---: | ---: | ---: | ---: |
+| Ghiaia sabbiosa | $32.0$ | $0.0$ | $0.470$ | $0.470$ | $0.000$ |
+| Morena | $36.0$ | $0.0$ | $0.412$ | $0.412$ | $0.000$ |
+
+#### Distribuzione lungo la profondità
+
+**Tensioni nel terreno sciolto** *(cap. 9.3.12, 9.3.16)*
+
+$$
+\sigma_v = \sum \gamma_i \cdot \Delta z_i, \quad u = \gamma_w \cdot (z - t_w), \quad \sigma'_v = \sigma_v - u
+$$
+
+**Spinta delle terre attiva** *(SIA 261:2020, 4.3.2.3, eq. (3), (4))*
+
+$$
+e_{ah} = K_{ah} \cdot (\sigma'_v + f_q \cdot q) - 2 \cdot c'_k \cdot \sqrt{K_{ah}}, \quad e_{av} = e_{ah} \cdot \tan(\delta - \alpha)
+$$
+
+**Spinta delle terre a riposo** *(SIA 261:2020, 4.3.2.4, eq. (5))*
+
+$$
+e_{0h} = K_{0h} \cdot (\sigma'_v + q), \quad e_{0v} = e_{0h} \cdot \tan(\delta - \alpha)
+$$
+
+**Attiva maggiorata, per componente** *(per impostazione, non verificato nella norma)*
+
+$$
+e = e_a + \mu \cdot (e_0 - e_a)
+$$
+
+> **Ipotesi:** La quota μ è per impostazione, non verificata nella norma; l’impostazione è μ = 0.5, la media tra la spinta delle terre attiva e la spinta delle terre a riposo.
+
+La spinta delle terre a riposo si calcola senza coesione.
+
+Dove la spinta delle terre attiva con coesione sarebbe sotto 5 kN/m², vale 5 kN/m² (SIA 261:2020, 4.3.2.2). Fin dove è per impostazione, non verificato nella norma: finché il valore calcolato raggiunge 5 kN/m² – così la distribuzione non salta.
+
+Il contributo del sovraccarico variabile è la spinta delle terre con esso meno quella senza di esso; dove esso sposta la zona di trazione, può essere localmente negativo.
+
+**Distribuzione, caratteristica**
+
+| $z\ [\mathrm{m}]$ | Strato | $\sigma_v\ [\mathrm{kN/m^2}]$ | $u\ [\mathrm{kN/m^2}]$ | $e_h\ [\mathrm{kN/m^2}]$ | $e_v\ [\mathrm{kN/m^2}]$ | $w\ [\mathrm{kN/m^2}]$ |
+| ---: | ---: | ---: | ---: | ---: | ---: | ---: |
+| $0.00$ | Ghiaia sabbiosa | $0.00$ | $0.00$ | $3.89$ | $0.00$ | $0.00$ |
+| $3.40$ | Ghiaia sabbiosa | $71.40$ | $0.00$ | $31.64$ | $0.00$ | $0.00$ |
+| $3.40$ | Morena | $71.40$ | $0.00$ | $24.80$ | $0.00$ | $0.00$ |
+| $4.00$ | Morena | $84.60$ | $0.00$ | $29.23$ | $0.00$ | $0.00$ |
+
+#### Risultanti
+
+**Forza e punto di applicazione per metro di parete**
+
+$$
+E_h = \int_0^H e_h \,\mathrm{d}z, \quad z_h = \frac{1}{E_h} \int_0^H e_h \cdot z \,\mathrm{d}z
+$$
+
+**Valori caratteristici**
+
+| Causa | $E_h\ [\mathrm{kN/m}]$ | $E_v\ [\mathrm{kN/m}]$ | $z_h\ [\mathrm{m}]$ | $z_v\ [\mathrm{m}]$ |
+| ---: | ---: | ---: | ---: | ---: |
+| Terreno sciolto con sovraccarico permanente | $61.4$ | $0.0$ | $2.60$ | – |
+| Sovraccarico variabile | $15.2$ | $0.0$ | $1.96$ | – |
+| Acqua | $0.0$ | $0.0$ | – | – |
+| Totale | $76.6$ | $0.0$ | $2.47$ | – |
+
+> **Ipotesi:** Senza acqua sotterranea: un drenaggio mantiene l’acqua dietro il muro sotto il piano di posa della fondazione. La rottura del terreno di fondazione si calcola con un livello dell’acqua alla sua altezza.
+
+### Forze alla base
+
+N preme verso il basso, T spinge in avanti, M ruota attorno al centro del piano di posa della fondazione ed è positivo dove aumenta la pressione allo spigolo anteriore. Tutte le forze per metro di muro.
+
+**Somma alla base**
+
+$$
+N = \sum \gamma \cdot N_k, \quad T = \sum \gamma \cdot T_k, \quad M = \sum \gamma \cdot M_k
+$$
+
+#### Peso sfavorevole, γ\_G,sup
+
+Per la rottura del terreno di fondazione e lo scorrimento: il peso sfavorevole, con il sovraccarico variabile sulla soletta di base.
+
+**Azioni, caratteristiche, e i loro coefficienti**
+
+| Azione | $N_k\ [\mathrm{kN/m}]$ | $T_k\ [\mathrm{kN/m}]$ | $M_k\ [\mathrm{kNm/m}]$ | $\gamma$ |
+| ---: | ---: | ---: | ---: | ---: |
+| Parete | $27.0$ | $0.0$ | $18.9$ | $1.35$ |
+| Soletta di base | $31.0$ | $0.0$ | $0.0$ | $1.35$ |
+| Terreno sciolto sulla soletta di base dietro | $159.2$ | $0.0$ | $-79.6$ | $1.35$ |
+| Terreno sciolto sulla soletta di base davanti | $9.0$ | $0.0$ | $10.8$ | $1.35$ |
+| Sovraccarico variabile sulla soletta di base | $21.0$ | $0.0$ | $-10.5$ | $1.50$ |
+| Spinta delle terre dovuta al terreno sciolto e al sovraccarico permanente | $0.0$ | $46.4$ | $67.3$ | $1.35$ |
+| Spinta delle terre dovuta al sovraccarico variabile | $0.0$ | $12.0$ | $24.5$ | $1.35$ |
+
+**Sforzo normale sul piano di posa della fondazione**
+
+$$
+N_S = 336.8\,\mathrm{kN}/\mathrm{m}
+$$
+
+**Taglio alla base**
+
+$$
+T_S = 78.8\,\mathrm{kN}/\mathrm{m}
+$$
+
+**Momento attorno al centro del piano di posa della fondazione, positivo in avanti**
+
+$$
+M_S = 40.7\,\mathrm{kNm}/\mathrm{m}
+$$
+
+**Pressione massima** *(SIA 267:2013, 8.4.4.5; cap. 11.4)*
+
+$$
+\sigma_{max} = \frac{N_S}{B} + \frac{6 \cdot \left|M_S\right|}{B^{2}} = \frac{336.8\,\mathrm{kN}/\mathrm{m}}{3.1\,\mathrm{m}} + \frac{6 \cdot \left|40.7\,\mathrm{kNm}/\mathrm{m}\right|}{\left(3.1\,\mathrm{m}\right)^{2}} = 134.1\,\mathrm{kN}/\mathrm{m}^{2}
+$$
+
+**Pressione minima** *(SIA 267:2013, 8.4.4.5; cap. 11.4)*
+
+$$
+\sigma_{min} = \frac{N_S}{B} - \frac{6 \cdot \left|M_S\right|}{B^{2}} = \frac{336.8\,\mathrm{kN}/\mathrm{m}}{3.1\,\mathrm{m}} - \frac{6 \cdot \left|40.7\,\mathrm{kNm}/\mathrm{m}\right|}{\left(3.1\,\mathrm{m}\right)^{2}} = 83.2\,\mathrm{kN}/\mathrm{m}^{2}
+$$
+
+#### Peso favorevole, γ\_G,inf
+
+Per la rottura del terreno di fondazione e lo scorrimento: il peso favorevole, senza il sovraccarico variabile sulla soletta di base.
+
+**Azioni, caratteristiche, e i loro coefficienti**
+
+| Azione | $N_k\ [\mathrm{kN/m}]$ | $T_k\ [\mathrm{kN/m}]$ | $M_k\ [\mathrm{kNm/m}]$ | $\gamma$ |
+| ---: | ---: | ---: | ---: | ---: |
+| Parete | $27.0$ | $0.0$ | $18.9$ | $1.00$ |
+| Soletta di base | $31.0$ | $0.0$ | $0.0$ | $1.00$ |
+| Terreno sciolto sulla soletta di base dietro | $159.2$ | $0.0$ | $-79.6$ | $1.00$ |
+| Terreno sciolto sulla soletta di base davanti | $9.0$ | $0.0$ | $10.8$ | $1.00$ |
+| Sovraccarico variabile sulla soletta di base | $21.0$ | $0.0$ | $-10.5$ | $0.00$ |
+| Spinta delle terre dovuta al terreno sciolto e al sovraccarico permanente | $0.0$ | $46.4$ | $67.3$ | $1.35$ |
+| Spinta delle terre dovuta al sovraccarico variabile | $0.0$ | $12.0$ | $24.5$ | $1.35$ |
+
+**Sforzo normale sul piano di posa della fondazione**
+
+$$
+N_S = 226.1\,\mathrm{kN}/\mathrm{m}
+$$
+
+**Taglio alla base**
+
+$$
+T_S = 78.8\,\mathrm{kN}/\mathrm{m}
+$$
+
+**Momento attorno al centro del piano di posa della fondazione, positivo in avanti**
+
+$$
+M_S = 73.9\,\mathrm{kNm}/\mathrm{m}
+$$
+
+**Pressione massima** *(SIA 267:2013, 8.4.4.5; cap. 11.4)*
+
+$$
+\sigma_{max} = \frac{N_S}{B} + \frac{6 \cdot \left|M_S\right|}{B^{2}} = \frac{226.1\,\mathrm{kN}/\mathrm{m}}{3.1\,\mathrm{m}} + \frac{6 \cdot \left|73.9\,\mathrm{kNm}/\mathrm{m}\right|}{\left(3.1\,\mathrm{m}\right)^{2}} = 119.1\,\mathrm{kN}/\mathrm{m}^{2}
+$$
+
+**Pressione minima** *(SIA 267:2013, 8.4.4.5; cap. 11.4)*
+
+$$
+\sigma_{min} = \frac{N_S}{B} - \frac{6 \cdot \left|M_S\right|}{B^{2}} = \frac{226.1\,\mathrm{kN}/\mathrm{m}}{3.1\,\mathrm{m}} - \frac{6 \cdot \left|73.9\,\mathrm{kNm}/\mathrm{m}\right|}{\left(3.1\,\mathrm{m}\right)^{2}} = 26.8\,\mathrm{kN}/\mathrm{m}^{2}
+$$
+
+#### Ribaltamento, tipo 1
+
+Per il ribaltamento, stato limite di tipo 1: il peso favorevole; un carico verticale variabile conta solo dove aumenta l’eccentricità.
+
+**Azioni, caratteristiche, e i loro coefficienti**
+
+| Azione | $N_k\ [\mathrm{kN/m}]$ | $T_k\ [\mathrm{kN/m}]$ | $M_k\ [\mathrm{kNm/m}]$ | $\gamma$ |
+| ---: | ---: | ---: | ---: | ---: |
+| Parete | $27.0$ | $0.0$ | $18.9$ | $0.90$ |
+| Soletta di base | $31.0$ | $0.0$ | $0.0$ | $0.90$ |
+| Terreno sciolto sulla soletta di base dietro | $159.2$ | $0.0$ | $-79.6$ | $0.90$ |
+| Terreno sciolto sulla soletta di base davanti | $9.0$ | $0.0$ | $10.8$ | $0.90$ |
+| Sovraccarico variabile sulla soletta di base | $21.0$ | $0.0$ | $-10.5$ | $0.00$ |
+| Spinta delle terre dovuta al terreno sciolto e al sovraccarico permanente | $0.0$ | $46.4$ | $67.3$ | $1.35$ |
+| Spinta delle terre dovuta al sovraccarico variabile | $0.0$ | $12.0$ | $24.5$ | $1.35$ |
+
+**Sforzo normale sul piano di posa della fondazione**
+
+$$
+N_S = 203.5\,\mathrm{kN}/\mathrm{m}
+$$
+
+**Momento attorno al centro del piano di posa della fondazione, positivo in avanti**
+
+$$
+M_S = 78.9\,\mathrm{kNm}/\mathrm{m}
+$$
+
+**Pressione massima** *(SIA 267:2013, 8.4.4.5; cap. 11.4)*
+
+$$
+\sigma_{max} = \frac{N_S}{B} + \frac{6 \cdot \left|M_S\right|}{B^{2}} = \frac{203.5\,\mathrm{kN}/\mathrm{m}}{3.1\,\mathrm{m}} + \frac{6 \cdot \left|78.9\,\mathrm{kNm}/\mathrm{m}\right|}{\left(3.1\,\mathrm{m}\right)^{2}} = 114.9\,\mathrm{kN}/\mathrm{m}^{2}
+$$
+
+**Pressione minima** *(SIA 267:2013, 8.4.4.5; cap. 11.4)*
+
+$$
+\sigma_{min} = \frac{N_S}{B} - \frac{6 \cdot \left|M_S\right|}{B^{2}} = \frac{203.5\,\mathrm{kN}/\mathrm{m}}{3.1\,\mathrm{m}} - \frac{6 \cdot \left|78.9\,\mathrm{kNm}/\mathrm{m}\right|}{\left(3.1\,\mathrm{m}\right)^{2}} = 16.4\,\mathrm{kN}/\mathrm{m}^{2}
+$$
+
+#### Esercizio, per il nocciolo centrale d’inerzia
+
+In esercizio, per il nocciolo centrale d’inerzia: tutto con coefficiente 1, i carichi variabili moltiplicati per ψ; un carico verticale variabile conta solo dove aumenta l’eccentricità.
+
+**Azioni, caratteristiche, e i loro coefficienti**
+
+| Azione | $N_k\ [\mathrm{kN/m}]$ | $T_k\ [\mathrm{kN/m}]$ | $M_k\ [\mathrm{kNm/m}]$ | $\gamma$ |
+| ---: | ---: | ---: | ---: | ---: |
+| Parete | $27.0$ | $0.0$ | $18.9$ | $1.00$ |
+| Soletta di base | $31.0$ | $0.0$ | $0.0$ | $1.00$ |
+| Terreno sciolto sulla soletta di base dietro | $159.2$ | $0.0$ | $-79.6$ | $1.00$ |
+| Terreno sciolto sulla soletta di base davanti | $9.0$ | $0.0$ | $10.8$ | $1.00$ |
+| Sovraccarico variabile sulla soletta di base | $21.0$ | $0.0$ | $-10.5$ | $0.00$ |
+| Spinta delle terre dovuta al terreno sciolto e al sovraccarico permanente | $0.0$ | $61.4$ | $85.9$ | $1.00$ |
+| Spinta delle terre dovuta al sovraccarico variabile | $0.0$ | $15.2$ | $31.0$ | $1.00$ |
+
+**Sforzo normale sul piano di posa della fondazione**
+
+$$
+N_S = 226.1\,\mathrm{kN}/\mathrm{m}
+$$
+
+**Momento attorno al centro del piano di posa della fondazione, positivo in avanti**
+
+$$
+M_S = 67\,\mathrm{kNm}/\mathrm{m}
+$$
+
+**Pressione massima** *(SIA 267:2013, 8.4.4.5; cap. 11.4)*
+
+$$
+\sigma_{max} = \frac{N_S}{B} + \frac{6 \cdot \left|M_S\right|}{B^{2}} = \frac{226.1\,\mathrm{kN}/\mathrm{m}}{3.1\,\mathrm{m}} + \frac{6 \cdot \left|67\,\mathrm{kNm}/\mathrm{m}\right|}{\left(3.1\,\mathrm{m}\right)^{2}} = 114.8\,\mathrm{kN}/\mathrm{m}^{2}
+$$
+
+**Pressione minima** *(SIA 267:2013, 8.4.4.5; cap. 11.4)*
+
+$$
+\sigma_{min} = \frac{N_S}{B} - \frac{6 \cdot \left|M_S\right|}{B^{2}} = \frac{226.1\,\mathrm{kN}/\mathrm{m}}{3.1\,\mathrm{m}} - \frac{6 \cdot \left|67\,\mathrm{kNm}/\mathrm{m}\right|}{\left(3.1\,\mathrm{m}\right)^{2}} = 31.1\,\mathrm{kN}/\mathrm{m}^{2}
+$$
+
+#### Esercizio, per il cedimento
+
+In esercizio, per il cedimento: tutto con coefficiente 1, i carichi variabili moltiplicati per ψ.
+
+**Azioni, caratteristiche, e i loro coefficienti**
+
+| Azione | $N_k\ [\mathrm{kN/m}]$ | $T_k\ [\mathrm{kN/m}]$ | $M_k\ [\mathrm{kNm/m}]$ | $\gamma$ |
+| ---: | ---: | ---: | ---: | ---: |
+| Parete | $27.0$ | $0.0$ | $18.9$ | $1.00$ |
+| Soletta di base | $31.0$ | $0.0$ | $0.0$ | $1.00$ |
+| Terreno sciolto sulla soletta di base dietro | $159.2$ | $0.0$ | $-79.6$ | $1.00$ |
+| Terreno sciolto sulla soletta di base davanti | $9.0$ | $0.0$ | $10.8$ | $1.00$ |
+| Sovraccarico variabile sulla soletta di base | $21.0$ | $0.0$ | $-10.5$ | $1.00$ |
+| Spinta delle terre dovuta al terreno sciolto e al sovraccarico permanente | $0.0$ | $61.4$ | $85.9$ | $1.00$ |
+| Spinta delle terre dovuta al sovraccarico variabile | $0.0$ | $15.2$ | $31.0$ | $1.00$ |
+
+**Sforzo normale sul piano di posa della fondazione**
+
+$$
+N_S = 247.1\,\mathrm{kN}/\mathrm{m}
+$$
+
+**Momento attorno al centro del piano di posa della fondazione, positivo in avanti**
+
+$$
+M_S = 56.5\,\mathrm{kNm}/\mathrm{m}
+$$
+
+**Pressione massima** *(SIA 267:2013, 8.4.4.5; cap. 11.4)*
+
+$$
+\sigma_{max} = \frac{N_S}{B} + \frac{6 \cdot \left|M_S\right|}{B^{2}} = \frac{247.1\,\mathrm{kN}/\mathrm{m}}{3.1\,\mathrm{m}} + \frac{6 \cdot \left|56.5\,\mathrm{kNm}/\mathrm{m}\right|}{\left(3.1\,\mathrm{m}\right)^{2}} = 115\,\mathrm{kN}/\mathrm{m}^{2}
+$$
+
+**Pressione minima** *(SIA 267:2013, 8.4.4.5; cap. 11.4)*
+
+$$
+\sigma_{min} = \frac{N_S}{B} - \frac{6 \cdot \left|M_S\right|}{B^{2}} = \frac{247.1\,\mathrm{kN}/\mathrm{m}}{3.1\,\mathrm{m}} - \frac{6 \cdot \left|56.5\,\mathrm{kNm}/\mathrm{m}\right|}{\left(3.1\,\mathrm{m}\right)^{2}} = 44.5\,\mathrm{kN}/\mathrm{m}^{2}
+$$
+
+#### Rigidezza rispetto al terreno sciolto
+
+**Rigidezza relativa** *(cap. 11.3)*
+
+$$
+K = \frac{1}{12} \cdot \frac{E_{cm}}{M_E} \cdot \left(\frac{h_F}{B}\right)^{3} = \frac{1}{12} \cdot \frac{33620\,\mathrm{N}/\mathrm{mm}^{2}}{100\,\mathrm{MN}/\mathrm{m}^{2}} \cdot \left(\frac{0.4\,\mathrm{m}}{3.1\,\mathrm{m}}\right)^{3} = 0.0602
+$$
+
+#### Non calcolato
+
+> **Nota:** La soletta di base non è rigida rispetto al terreno sciolto, K \< 0.1 (cap. 11.3): la pressione non è lineare, e il cedimento si calcola come flessibile, sotto il centro.
+
+> **Nota:** Questa app non controlla se l’intero pendio scivola con il muro: lo calcola l’app «Scarpata».
+
+### Ribaltamento
+
+Alla base, dal calcolo del muro – Ribaltamento, tipo 1.
+
+**Sforzo normale sul piano di posa della fondazione**
+
+$$
+N_S = 203.5\,\mathrm{kN}/\mathrm{m}
+$$
+
+**Momento attorno al centro del piano di posa della fondazione, positivo in avanti**
+
+$$
+M_S = 78.9\,\mathrm{kNm}/\mathrm{m}
+$$
+
+**Eccentricità**
+
+$$
+e = \frac{M_S}{N_S} = \frac{78.9\,\mathrm{kNm}/\mathrm{m}}{203.5\,\mathrm{kN}/\mathrm{m}} = 0.388\,\mathrm{m}
+$$
+
+**Larghezza del piano di posa della fondazione**
+
+$$
+B = l_V + d_u + l_H = 0.7\,\mathrm{m} + 0.3\,\mathrm{m} + 2.1\,\mathrm{m} = 3.1\,\mathrm{m}
+$$
+
+**Eccentricità limite: il doppio del raggio del nocciolo centrale d’inerzia** *(SIA 267:2013, 8.5.3.6, (38))*
+
+$$
+e_{gr} = \frac{B}{3} = \frac{3.1\,\mathrm{m}}{3} = 1.033\,\mathrm{m}
+$$
+
+**Il giunto alla base si apre al massimo fino all’asse**
+
+$$
+\left|e\right| = 0.388\,\mathrm{m} \quad \le \quad e_{gr} = 1.033\,\mathrm{m}
+$$
+
+**Grado di conformità**
+
+$$
+\alpha_{eff,KF} = \frac{e_{gr}}{\left|e\right|} = \frac{1.033\,\mathrm{m}}{0.388\,\mathrm{m}} = 2.66 \quad \Rightarrow \quad \text{soddisfatto}
+$$
+
+### Risultante nel nocciolo centrale d’inerzia
+
+Alla base, dal calcolo del muro – Esercizio, per il nocciolo centrale d’inerzia.
+
+**Sforzo normale sul piano di posa della fondazione**
+
+$$
+N_S = 226.1\,\mathrm{kN}/\mathrm{m}
+$$
+
+**Momento attorno al centro del piano di posa della fondazione, positivo in avanti**
+
+$$
+M_S = 67\,\mathrm{kNm}/\mathrm{m}
+$$
+
+**Eccentricità**
+
+$$
+e = \frac{M_S}{N_S} = \frac{67\,\mathrm{kNm}/\mathrm{m}}{226.1\,\mathrm{kN}/\mathrm{m}} = 0.296\,\mathrm{m}
+$$
+
+**Larghezza del piano di posa della fondazione**
+
+$$
+B = l_V + d_u + l_H = 0.7\,\mathrm{m} + 0.3\,\mathrm{m} + 2.1\,\mathrm{m} = 3.1\,\mathrm{m}
+$$
+
+**Raggio del nocciolo centrale d’inerzia** *(cap. 11.4)*
+
+$$
+e_K = \frac{B}{6} = \frac{3.1\,\mathrm{m}}{6} = 0.517\,\mathrm{m}
+$$
+
+**La risultante sta nel nocciolo centrale d’inerzia**
+
+$$
+\left|e\right| = 0.296\,\mathrm{m} \quad \le \quad e_K = 0.517\,\mathrm{m}
+$$
+
+**Grado di conformità**
+
+$$
+\alpha_{eff,KW} = \frac{e_K}{\left|e\right|} = \frac{0.517\,\mathrm{m}}{0.296\,\mathrm{m}} = 1.74 \quad \Rightarrow \quad \text{soddisfatto}
+$$
+
+### Rottura del terreno di fondazione: Muro a L
+
+### Dal muro di sostegno «Muro a L»
+
+Questa voce appartiene al muro di sostegno «Muro a L»: ogni calcolo la ricrea a partire dal muro, e si può modificare solo lì. Due combinazioni del muro: il suo peso prima con γ\_G,sup = 1.35 e con il sovraccarico variabile sulla soletta di base, poi con γ\_G,inf = 1.00 e senza di esso (SIA 267:2013, 12.5.2.4, (82)); è determinante la più sfavorevole. La spinta delle terre porta γ\_G,Q in entrambe. La profondità t conta dal terreno davanti. Quanto sono grandi le forze lo dice lo sviluppo del muro. Per il sovraccarico laterale, la rottura del terreno di fondazione è calcolata con il terreno sotto il piano di posa della fondazione, «Morena», anche dove sopra si trova «Ghiaia sabbiosa» (per impostazione, non verificato nella norma).
+
+> **Nota:** Il muro controlla da sé il ribaltamento, secondo il tipo 1 con γ\_G,inf = 0.90 (SIA 260:2013, 4.4.3.2, tabella 1); la tabella lo mostra pure.
+
+**Angolo di attrito interno, caratteristico, «Morena»**
+
+$$
+\varphi'_k = 36{}^{\circ}
+$$
+
+**Fattore parziale dell’angolo di attrito interno** *(SIA 267:2013, 5.3.2.2, tabella 1)*
+
+$$
+\gamma_{\varphi} = 1.2
+$$
+
+**Angolo di attrito interno, valore di dimensionamento** *(SIA 267:2013, 5.3.2.1, (5))*
+
+$$
+\varphi_{eff} = \arctan\left(\frac{\tan \varphi'_k}{\gamma_{\varphi}}\right) = \arctan\left(\frac{\tan 36{}^{\circ}}{1.2}\right) = 31.19{}^{\circ}
+$$
+
+**Coesione, caratteristica, «Morena»**
+
+$$
+c'_k = 5\,\mathrm{kPa}
+$$
+
+**Fattore parziale della coesione** *(SIA 267:2013, 5.3.2.2, tabella 1)*
+
+$$
+\gamma_c = 1.5
+$$
+
+**Coesione, valore di dimensionamento** *(SIA 267:2013, 5.3.2.1, (5))*
+
+$$
+c_{eff} = \frac{c'_k}{\gamma_c} = \frac{5\,\mathrm{kPa}}{1.5} = 3.3\,\mathrm{kPa}
+$$
+
+**Carico volumico del terreno, senza fattore parziale, «Morena»** *(SIA 267:2013, 5.3.2.2, tabella 1)*
+
+$$
+\gamma = 22\,\mathrm{kN}/\mathrm{m}^{3}
+$$
+
+**Carico volumico del terreno sciolto sotto l’acqua sotterranea, saturo, «Morena»** *(SIA 267:2013, 5.3.2.2, tabella 1)*
+
+$$
+\gamma_g = 23\,\mathrm{kN}/\mathrm{m}^{3}
+$$
+
+**Carico volumico dell’acqua sotterranea, «Acqua»**
+
+$$
+\gamma_w = \gamma_{fl} = 10\,\mathrm{kN}/\mathrm{m}^{3}
+$$
+
+**Carico volumico del terreno immerso**
+
+$$
+\gamma' = \gamma_g - \gamma_w = 23\,\mathrm{kN}/\mathrm{m}^{3} - 10\,\mathrm{kN}/\mathrm{m}^{3} = 13\,\mathrm{kN}/\mathrm{m}^{3}
+$$
+
+**Sovraccarico permanente accanto alla fondazione** *(cap. 9.2.5)*
+
+$$
+q_{Ed} = 0\,\mathrm{kPa}
+$$
+
+**Larghezza della fondazione**
+
+$$
+b = 3.1\,\mathrm{m}
+$$
+
+**Profondità del livello della falda più alto sotto il terreno** *(SIA 267:2013, 4.2.2.3)*
+
+$$
+t_1 = 1\,\mathrm{m}
+$$
+
+**Profondità del piano di posa della fondazione sotto il terreno**
+
+$$
+t = 1\,\mathrm{m}
+$$
+
+**Inclinazione del piano di posa della fondazione**
+
+$$
+\alpha = 0{}^{\circ}
+$$
+
+**Inclinazione del terreno**
+
+$$
+\beta = 0{}^{\circ}
+$$
+
+**Coefficiente di resistenza per la rottura del terreno di fondazione e lo scorrimento** *(SIA 267:2013, 8.5.2.1, (29), (30))*
+
+$$
+\gamma_R = 1.2
+$$
+
+### Rottura del terreno di fondazione
+
+**Formula estesa della capacità portante** *(cap. 9.2.10)*
+
+$$
+\sigma_f = c \, N_c s_c d_c i_c g_c b_c + \sigma_{v,0} \, N_q s_q d_q i_q g_q b_q + \tfrac{1}{2} \gamma_G \, b' \, N_{\gamma} s_{\gamma} d_{\gamma} i_{\gamma} g_{\gamma} b_{\gamma} \qquad N_{Rd} = \frac{\sigma_f \cdot b'}{\gamma_R}
+$$
+
+> **Nota:** Taglio generale. Sotto plinti e fondazioni nastriformi, piastre flessibili e opere senza rigidezza sufficiente, il libro consiglia di assumere un taglio locale o di calcolare con una larghezza di circa b/2: lì il terreno sciolto può rompersi su entrambi i lati contemporaneamente (cap. 9.2.7).
+
+> **Ipotesi:** Se il carico è eccentrico, nel fattore di profondità e per la massa scivolante vale ancora l’intero b: il libro non dice quale. Con b il fattore di profondità è più piccolo e la massa scivolante più grande, così che l’acqua sotterranea vi arriva prima – entrambi a favore di sicurezza (per impostazione, non verificato nella norma).
+
+#### Fattori di capacità portante
+
+**Fattore di capacità portante del sovraccarico laterale** *(cap. 9.2.6)*
+
+$$
+N_q = e^{\pi \tan \varphi_{eff}} \cdot \tan^{2}\left(45^\circ + \frac{\varphi_{eff}}{2}\right) = e^{\pi \tan 31.19{}^{\circ}} \cdot \tan^{2}\left(45^\circ + \frac{31.19{}^{\circ}}{2}\right) = 21.1
+$$
+
+**Fattore di capacità portante della coesione** *(cap. 9.2.6)*
+
+$$
+N_c = \frac{N_q - 1}{\tan \varphi_{eff}} = \frac{21.1 - 1}{\tan 31.19{}^{\circ}} = 33.19
+$$
+
+**Fattore di capacità portante del peso della massa scivolante** *(cap. 9.2.6)*
+
+$$
+N_{\gamma} = 1.8 \cdot \left(N_q - 1\right) \cdot \tan \varphi_{eff} = 1.8 \cdot \left(21.1 - 1\right) \cdot \tan 31.19{}^{\circ} = 21.9
+$$
+
+#### Massa scivolante e acqua sotterranea
+
+**Estensione della massa scivolante** *(cap. 9.2.10)*
+
+$$
+\begin{aligned}
+  L_{Gl} &= b \cdot \tan\left(45^\circ + \frac{\varphi_{eff}}{2}\right) \cdot e^{\frac{\pi}{2} \tan \varphi_{eff}} \\
+  &= 3.1\,\mathrm{m} \cdot \tan\left(45^\circ + \frac{31.19{}^{\circ}}{2}\right) \cdot e^{\frac{\pi}{2} \tan 31.19{}^{\circ}} \\
+  &= 14.24\,\mathrm{m}
+\end{aligned}
+$$
+
+**Profondità della massa scivolante** *(cap. 9.2.10)*
+
+$$
+\begin{aligned}
+  H_{Gl} &= b \cdot \frac{\cos \varphi_{eff}}{2 \cos\left(45^\circ + \frac{\varphi_{eff}}{2}\right)} \cdot e^{\frac{\pi}{180^\circ}\left(45^\circ + \frac{\varphi_{eff}}{2}\right) \tan \varphi_{eff}} \\
+  &= 3.1\,\mathrm{m} \cdot \frac{\cos 31.19{}^{\circ}}{2 \cos\left(45^\circ + \frac{31.19{}^{\circ}}{2}\right)} \cdot e^{\frac{\pi}{180^\circ}\left(45^\circ + \frac{31.19{}^{\circ}}{2}\right) \tan 31.19{}^{\circ}} \\
+  &= 5.12\,\mathrm{m}
+\end{aligned}
+$$
+
+> **Ipotesi:** Il terreno è omogeneo fino a H\_Gl sotto il piano di posa della fondazione, come presuppone il libro (cap. 9.2.10). In presenza di strati, SIA 267:2013, 8.4.4.1, ammette valori mediati con prudenza sugli strati interessati dalla rottura.
+
+**Sovrapressione litostatica alla quota del piano di posa della fondazione, Caso 2: acqua sotterranea al livello del piano di posa della fondazione** *(cap. 9.2.8)*
+
+$$
+\begin{aligned}
+  \sigma_{v,0} &= \gamma \cdot t_1 + \gamma' \cdot \left(t - t_1\right) + q_{Ed} \\
+  &= 22\,\mathrm{kN}/\mathrm{m}^{3} \cdot 1\,\mathrm{m} + 13\,\mathrm{kN}/\mathrm{m}^{3} \cdot \left(1\,\mathrm{m} - 1\,\mathrm{m}\right) + 0\,\mathrm{kPa} \\
+  &= 22\,\mathrm{kPa}
+\end{aligned}
+$$
+
+**Carico volumico nella massa scivolante, sotto falda** *(cap. 9.2.8)*
+
+$$
+\gamma_G = \gamma' = 13\,\mathrm{kN}/\mathrm{m}^{3}
+$$
+
+#### Forma, profondità, terreno e base
+
+Fondazione nastriforme: L tende all’infinito e b/L a zero – i fattori di forma valgono 1.
+
+**Fattore di forma della coesione** *(cap. 9.2.12, tabella 9.2.13)*
+
+$$
+s_c = 1
+$$
+
+**Fattore di forma del sovraccarico laterale** *(cap. 9.2.12, tabella 9.2.13)*
+
+$$
+s_q = 1
+$$
+
+**Fattore di forma del peso della massa scivolante** *(cap. 9.2.12, tabella 9.2.13)*
+
+$$
+s_{\gamma} = 1
+$$
+
+**Misura angolare della profondità di incastro, in gradi** *(cap. 9.2.13)*
+
+$$
+\vartheta_t = \arctan\frac{t}{b} = \arctan\frac{1\,\mathrm{m}}{3.1\,\mathrm{m}} = 17.9{}^{\circ}
+$$
+
+**Fattore di profondità della coesione** *(cap. 9.2.13)*
+
+$$
+d_c = 1 + 0.007 \cdot \vartheta_t = 1 + 0.007 \cdot 17.9 = 1.13 \quad \left(\vartheta_t\ \text{in}\ {}^{\circ}\right)
+$$
+
+**Fattore di profondità del sovraccarico laterale** *(cap. 9.2.13)*
+
+$$
+\begin{aligned}
+  d_q &= 1 + 0.035 \cdot \tan \varphi_{eff} \cdot \left(1 - \sin \varphi_{eff}\right)^{2} \cdot \vartheta_t \\
+  &= 1 + 0.035 \cdot \tan 31.19{}^{\circ} \cdot \left(1 - \sin 31.19{}^{\circ}\right)^{2} \cdot 17.9 \\
+  &= 1.09 \quad \left(\vartheta_t\ \text{in}\ {}^{\circ}\right)
+\end{aligned}
+$$
+
+**Fattore di profondità del peso della massa scivolante** *(cap. 9.2.13)*
+
+$$
+d_{\gamma} = 1
+$$
+
+**Fattore di inclinazione del terreno della coesione** *(cap. 9.2.15)*
+
+$$
+g_c = 1 - \frac{\beta}{147^\circ} = 1 - \frac{0{}^{\circ}}{147^\circ} = 1
+$$
+
+**Fattore di inclinazione del terreno del sovraccarico e della massa scivolante** *(cap. 9.2.15)*
+
+$$
+g_q = \left(1 - 0.5 \cdot \tan \beta\right)^{5} = \left(1 - 0.5 \cdot \tan 0{}^{\circ}\right)^{5} = 1
+$$
+
+Per il peso della massa scivolante vale lo stesso fattore: g\_γ = g\_q.
+
+**Fattore di inclinazione della base della coesione** *(cap. 9.2.16)*
+
+$$
+b_c = 1 - \frac{\alpha}{147^\circ} = 1 - \frac{0{}^{\circ}}{147^\circ} = 1
+$$
+
+**Fattore di inclinazione della base del sovraccarico laterale** *(cap. 9.2.16)*
+
+$$
+b_q = e^{-0.035 \cdot \alpha \cdot \tan \varphi_{eff}} = e^{-0.035 \cdot 0 \cdot \tan 31.19{}^{\circ}} = 1 \quad \left(\alpha\ \text{in}\ {}^{\circ}\right)
+$$
+
+**Fattore di inclinazione della base del peso della massa scivolante** *(cap. 9.2.16)*
+
+$$
+b_{\gamma} = e^{-0.047 \cdot \alpha \cdot \tan \varphi_{eff}} = e^{-0.047 \cdot 0 \cdot \tan 31.19{}^{\circ}} = 1 \quad \left(\alpha\ \text{in}\ {}^{\circ}\right)
+$$
+
+> **Ipotesi:** b\_γ con tan φ come nella tabella 9.2.18 – il testo del capitolo riporta tan α; la tabella e la formula di b\_q usano tan φ.
+
+#### Rottura del terreno di fondazione – Peso sfavorevole, γ\_G,sup
+
+Il carico è eccentrico: si calcola sulla superficie efficace su cui è centrato (SIA 267:2013, figura 4; cap. 9.2.11).
+
+**Momento attorno all’asse longitudinale; sposta il carico trasversalmente**
+
+$$
+M_b = 40.7\,\mathrm{kNm}/\mathrm{m}
+$$
+
+**Eccentricità**
+
+$$
+e_b = \frac{M_b}{N_{Ed}} = \frac{40.7\,\mathrm{kNm}/\mathrm{m}}{336.8\,\mathrm{kN}/\mathrm{m}} = 0.121\,\mathrm{m}
+$$
+
+**Larghezza efficace** *(SIA 267:2013, figura 4)*
+
+$$
+b' = b - 2 \cdot \left|e_b\right| = 3.1\,\mathrm{m} - 2 \cdot \left|0.121\,\mathrm{m}\right| = 2.86\,\mathrm{m}
+$$
+
+**Inclinazione del carico** *(cap. 9.2.14)*
+
+$$
+\delta_R = \arctan\frac{T_{Ed}}{N_{Ed}} = \arctan\frac{78.8\,\mathrm{kN}/\mathrm{m}}{336.8\,\mathrm{kN}/\mathrm{m}} = 13.2{}^{\circ}
+$$
+
+**Fattore di inclinazione del carico del sovraccarico laterale** *(cap. 9.2.14)*
+
+$$
+\begin{aligned}
+  i_q &= \left[1 - \frac{0.5 \cdot T_{Ed}}{N_{Ed} + b' \cdot c_{eff} \cdot \cot \varphi_{eff}}\right]^{5} \\
+  &= \left[1 - \frac{0.5 \cdot 78.8\,\mathrm{kN}/\mathrm{m}}{336.8\,\mathrm{kN}/\mathrm{m} + 2.86\,\mathrm{m} \cdot 3.3\,\mathrm{kPa} \cdot \cot 31.19{}^{\circ}}\right]^{5} \\
+  &= 0.55
+\end{aligned}
+$$
+
+**Fattore di inclinazione del carico della coesione** *(cap. 9.2.14)*
+
+$$
+i_c = i_q - \frac{1 - i_q}{N_q - 1} = 0.55 - \frac{1 - 0.55}{21.1 - 1} = 0.53
+$$
+
+**Fattore di inclinazione del carico del peso della massa scivolante** *(cap. 9.2.14)*
+
+$$
+\begin{aligned}
+  i_{\gamma} &= \left[1 - \frac{\left(0.7 - \frac{\alpha}{450^\circ}\right) \cdot T_{Ed}}{N_{Ed} + b' \cdot c_{eff} \cdot \cot \varphi_{eff}}\right]^{5} \\
+  &= \left[1 - \frac{\left(0.7 - \frac{0{}^{\circ}}{450^\circ}\right) \cdot 78.8\,\mathrm{kN}/\mathrm{m}}{336.8\,\mathrm{kN}/\mathrm{m} + 2.86\,\mathrm{m} \cdot 3.3\,\mathrm{kPa} \cdot \cot 31.19{}^{\circ}}\right]^{5} \\
+  &= 0.43
+\end{aligned}
+$$
+
+**Tensione di rottura sul piano di posa della fondazione** *(cap. 9.2.10)*
+
+$$
+\begin{aligned}
+  \sigma_f &= c_{eff} \cdot N_c \cdot s_c \cdot d_c \cdot i_c \cdot g_c \cdot b_c + \sigma_{v,0} \cdot N_q \cdot s_q \cdot d_q \cdot i_q \cdot g_q \cdot b_q + \tfrac{1}{2} \cdot \gamma_G \cdot b' \cdot N_{\gamma} \cdot s_{\gamma} \cdot d_{\gamma} \cdot i_{\gamma} \cdot g_q \cdot b_{\gamma} \\
+  &= 3.3\,\mathrm{kPa} \cdot 33.19 \cdot 1 \cdot 1.13 \cdot 0.53 \cdot 1 \cdot 1 + 22\,\mathrm{kPa} \cdot 21.1 \cdot 1 \cdot 1.09 \cdot 0.55 \cdot 1 \cdot 1 + \tfrac{1}{2} \cdot 13\,\mathrm{kN}/\mathrm{m}^{3} \cdot 2.86\,\mathrm{m} \cdot 21.9 \cdot 1 \cdot 1 \cdot 0.43 \cdot 1 \cdot 1 \\
+  &= 518.9\,\mathrm{kPa}
+\end{aligned}
+$$
+
+**Resistenza alla rottura del terreno di fondazione** *(cap. 9.2.11; SIA 267:2013, 8.5.2.1, (29); 8.5.3.5)*
+
+$$
+N_{Rd} = \frac{\max\left[0;\ \sigma_f\right] \cdot b'}{\gamma_R} = \frac{\max\left[0;\ 518.9\,\mathrm{kPa}\right] \cdot 2.86\,\mathrm{m}}{1.2} = 1235.9\,\mathrm{kN}/\mathrm{m}
+$$
+
+**Azione rispetto alla resistenza**
+
+$$
+N_{Ed} = 336.8\,\mathrm{kN}/\mathrm{m} \quad \le \quad N_{Rd} = 1235.9\,\mathrm{kN}/\mathrm{m}
+$$
+
+**Grado di conformità**
+
+$$
+\alpha_{eff,GB,\text{Gewicht ungünstig, γ\_G,sup}} = \frac{N_{Rd}}{N_{Ed}} = \frac{1235.9\,\mathrm{kN}/\mathrm{m}}{336.8\,\mathrm{kN}/\mathrm{m}} = 3.67 \quad \Rightarrow \quad \text{soddisfatto}
+$$
+
+#### Rottura del terreno di fondazione – Peso favorevole, γ\_G,inf
+
+Il carico è eccentrico: si calcola sulla superficie efficace su cui è centrato (SIA 267:2013, figura 4; cap. 9.2.11).
+
+**Momento attorno all’asse longitudinale; sposta il carico trasversalmente**
+
+$$
+M_b = 73.9\,\mathrm{kNm}/\mathrm{m}
+$$
+
+**Eccentricità**
+
+$$
+e_b = \frac{M_b}{N_{Ed}} = \frac{73.9\,\mathrm{kNm}/\mathrm{m}}{226.1\,\mathrm{kN}/\mathrm{m}} = 0.327\,\mathrm{m}
+$$
+
+**Larghezza efficace** *(SIA 267:2013, figura 4)*
+
+$$
+b' = b - 2 \cdot \left|e_b\right| = 3.1\,\mathrm{m} - 2 \cdot \left|0.327\,\mathrm{m}\right| = 2.45\,\mathrm{m}
+$$
+
+**Inclinazione del carico** *(cap. 9.2.14)*
+
+$$
+\delta_R = \arctan\frac{T_{Ed}}{N_{Ed}} = \arctan\frac{78.8\,\mathrm{kN}/\mathrm{m}}{226.1\,\mathrm{kN}/\mathrm{m}} = 19.2{}^{\circ}
+$$
+
+**Fattore di inclinazione del carico del sovraccarico laterale** *(cap. 9.2.14)*
+
+$$
+\begin{aligned}
+  i_q &= \left[1 - \frac{0.5 \cdot T_{Ed}}{N_{Ed} + b' \cdot c_{eff} \cdot \cot \varphi_{eff}}\right]^{5} \\
+  &= \left[1 - \frac{0.5 \cdot 78.8\,\mathrm{kN}/\mathrm{m}}{226.1\,\mathrm{kN}/\mathrm{m} + 2.45\,\mathrm{m} \cdot 3.3\,\mathrm{kPa} \cdot \cot 31.19{}^{\circ}}\right]^{5} \\
+  &= 0.41
+\end{aligned}
+$$
+
+**Fattore di inclinazione del carico della coesione** *(cap. 9.2.14)*
+
+$$
+i_c = i_q - \frac{1 - i_q}{N_q - 1} = 0.41 - \frac{1 - 0.41}{21.1 - 1} = 0.38
+$$
+
+**Fattore di inclinazione del carico del peso della massa scivolante** *(cap. 9.2.14)*
+
+$$
+\begin{aligned}
+  i_{\gamma} &= \left[1 - \frac{\left(0.7 - \frac{\alpha}{450^\circ}\right) \cdot T_{Ed}}{N_{Ed} + b' \cdot c_{eff} \cdot \cot \varphi_{eff}}\right]^{5} \\
+  &= \left[1 - \frac{\left(0.7 - \frac{0{}^{\circ}}{450^\circ}\right) \cdot 78.8\,\mathrm{kN}/\mathrm{m}}{226.1\,\mathrm{kN}/\mathrm{m} + 2.45\,\mathrm{m} \cdot 3.3\,\mathrm{kPa} \cdot \cot 31.19{}^{\circ}}\right]^{5} \\
+  &= 0.27
+\end{aligned}
+$$
+
+**Tensione di rottura sul piano di posa della fondazione** *(cap. 9.2.10)*
+
+$$
+\begin{aligned}
+  \sigma_f &= c_{eff} \cdot N_c \cdot s_c \cdot d_c \cdot i_c \cdot g_c \cdot b_c + \sigma_{v,0} \cdot N_q \cdot s_q \cdot d_q \cdot i_q \cdot g_q \cdot b_q + \tfrac{1}{2} \cdot \gamma_G \cdot b' \cdot N_{\gamma} \cdot s_{\gamma} \cdot d_{\gamma} \cdot i_{\gamma} \cdot g_q \cdot b_{\gamma} \\
+  &= 3.3\,\mathrm{kPa} \cdot 33.19 \cdot 1 \cdot 1.13 \cdot 0.38 \cdot 1 \cdot 1 + 22\,\mathrm{kPa} \cdot 21.1 \cdot 1 \cdot 1.09 \cdot 0.41 \cdot 1 \cdot 1 + \tfrac{1}{2} \cdot 13\,\mathrm{kN}/\mathrm{m}^{3} \cdot 2.45\,\mathrm{m} \cdot 21.9 \cdot 1 \cdot 1 \cdot 0.27 \cdot 1 \cdot 1 \\
+  &= 346.7\,\mathrm{kPa}
+\end{aligned}
+$$
+
+**Resistenza alla rottura del terreno di fondazione** *(cap. 9.2.11; SIA 267:2013, 8.5.2.1, (29); 8.5.3.5)*
+
+$$
+N_{Rd} = \frac{\max\left[0;\ \sigma_f\right] \cdot b'}{\gamma_R} = \frac{\max\left[0;\ 346.7\,\mathrm{kPa}\right] \cdot 2.45\,\mathrm{m}}{1.2} = 706.6\,\mathrm{kN}/\mathrm{m}
+$$
+
+**Azione rispetto alla resistenza**
+
+$$
+N_{Ed} = 226.1\,\mathrm{kN}/\mathrm{m} \quad \le \quad N_{Rd} = 706.6\,\mathrm{kN}/\mathrm{m}
+$$
+
+**Grado di conformità**
+
+$$
+\alpha_{eff,GB,\text{Gewicht günstig, γ\_G,inf}} = \frac{N_{Rd}}{N_{Ed}} = \frac{706.6\,\mathrm{kN}/\mathrm{m}}{226.1\,\mathrm{kN}/\mathrm{m}} = 3.12 \quad \Rightarrow \quad \text{soddisfatto}
+$$
+
+Determinante: Peso favorevole, γ\_G,inf (il grado di conformità minimo).
+
+**Attrito alla base rispetto all’angolo di attrito interno, δ\_k/φ'\_k** *(SIA 267:2013, 8.4.1.1)*
+
+$$
+k_{\delta} = 1
+$$
+
+### Scorrimento
+
+**Attrito alla base, valore caratteristico** *(SIA 267:2013, 8.4.1.1, (27), (28))*
+
+$$
+\delta_k = \min\left[k_{\delta} \cdot \varphi'_k;\ 35^\circ\right] = \min\left[1 \cdot 36{}^{\circ};\ 35^\circ\right] = 35{}^{\circ}
+$$
+
+**Attrito alla base, valore di dimensionamento** *(SIA 267:2013, 8.5.2.2)*
+
+$$
+\delta_d = \arctan\left(\frac{\tan \delta_k}{\gamma_{\varphi}}\right) = \arctan\left(\frac{\tan 35{}^{\circ}}{1.2}\right) = 30.26{}^{\circ}
+$$
+
+La coesione non conta nel giunto alla base: SIA 267:2013, 8.4.1.2, la ammette solo dove è certo che permanga stabilmente.
+
+#### Scorrimento – Peso sfavorevole, γ\_G,sup
+
+**Resistenza allo scorrimento** *(SIA 267:2013, 8.5.2.2, (31))*
+
+$$
+T_{Rd} = \frac{N_{Ed} \cdot \tan \delta_d}{\gamma_R} = \frac{336.8\,\mathrm{kN}/\mathrm{m} \cdot \tan 30.26{}^{\circ}}{1.2} = 163.8\,\mathrm{kN}/\mathrm{m}
+$$
+
+**Azione rispetto alla resistenza**
+
+$$
+T_{Ed} = 78.8\,\mathrm{kN}/\mathrm{m} \quad \le \quad T_{Rd} = 163.8\,\mathrm{kN}/\mathrm{m}
+$$
+
+**Grado di conformità**
+
+$$
+\alpha_{eff,GL,\text{Gewicht ungünstig, γ\_G,sup}} = \frac{T_{Rd}}{T_{Ed}} = \frac{163.8\,\mathrm{kN}/\mathrm{m}}{78.8\,\mathrm{kN}/\mathrm{m}} = 2.08 \quad \Rightarrow \quad \text{soddisfatto}
+$$
+
+#### Scorrimento – Peso favorevole, γ\_G,inf
+
+**Resistenza allo scorrimento** *(SIA 267:2013, 8.5.2.2, (31))*
+
+$$
+T_{Rd} = \frac{N_{Ed} \cdot \tan \delta_d}{\gamma_R} = \frac{226.1\,\mathrm{kN}/\mathrm{m} \cdot \tan 30.26{}^{\circ}}{1.2} = 110\,\mathrm{kN}/\mathrm{m}
+$$
+
+**Azione rispetto alla resistenza**
+
+$$
+T_{Ed} = 78.8\,\mathrm{kN}/\mathrm{m} \quad \le \quad T_{Rd} = 110\,\mathrm{kN}/\mathrm{m}
+$$
+
+**Grado di conformità**
+
+$$
+\alpha_{eff,GL,\text{Gewicht günstig, γ\_G,inf}} = \frac{T_{Rd}}{T_{Ed}} = \frac{110\,\mathrm{kN}/\mathrm{m}}{78.8\,\mathrm{kN}/\mathrm{m}} = 1.39 \quad \Rightarrow \quad \text{soddisfatto}
+$$
+
+Determinante: Peso favorevole, γ\_G,inf (il grado di conformità minimo).
+
+### Cedimento: Muro a L
+
+### Dal muro di sostegno «Muro a L»
+
+Questa voce appartiene al muro di sostegno «Muro a L»: ogni calcolo la ricrea a partire dal muro, e si può modificare solo lì. Dal muro in esercizio: la pressione media nel piano di posa della fondazione, σ = 79.7 kN/m². Fino alla tensione efficace che il terreno sciolto vi portava prima dello scavo, contata dal terreno davanti, σ'\_v = 21.6 kN/m², essa lo comprime di nuovo, q\_W = 21.6 kN/m²; il resto lo comprime come primo caricamento, q\_E = 58.1 kN/m². Anche il rinterro accanto alla soletta di base preme sul terreno di fondazione; l’app non calcola il suo cedimento.
+
+> **Nota:** La soletta di base non è rigida, K \< 0.1 (Kap. 11.3): il cedimento si calcola come flessibile, sotto il centro.
+
+> **Ipotesi:** L’eccentricità del carico inclina la fondazione; il cedimento è calcolato con la pressione media (per impostazione, non verificato nella norma).
+
+**Larghezza della fondazione**
+
+$$
+B = 3.1\,\mathrm{m}
+$$
+
+**Pressione da ricarico** *(cap. 8.5)*
+
+$$
+q_W = 21.6\,\mathrm{kN}/\mathrm{m}^{2}
+$$
+
+**Pressione da primo carico** *(cap. 8.5)*
+
+$$
+q_E = 58.1\,\mathrm{kN}/\mathrm{m}^{2}
+$$
+
+**Cedimento ammissibile, da stabilire per ogni opera** *(SIA 267:2013, 8.5.4.1; cap. 8.12)*
+
+$$
+s_{zul} = 20\,\mathrm{mm}
+$$
+
+**Spessore massimo di uno strato parziale** *(cap. 8.3)*
+
+$$
+\Delta z_{max} = 0.5\,\mathrm{m}
+$$
+
+**Spessore di Strato 1**
+
+$$
+d_{1} = 5.4\,\mathrm{m}
+$$
+
+**Valore M\_E di Strato 1, primo carico, «Morena»** *(cap. 5.3, 8.5; SIA 267:2013, 5.3.2.8)*
+
+$$
+M_{E,1} = 100\,\mathrm{MN}/\mathrm{m}^{2}
+$$
+
+**Valore M\_E di Strato 1, ricarico, «Morena»** *(cap. 5.3, 8.5; SIA 267:2013, 5.3.2.8)*
+
+$$
+M'_{E,1} = 250\,\mathrm{MN}/\mathrm{m}^{2}
+$$
+
+### Cedimento
+
+**Cedimento di uno strato parziale** *(cap. 8.5)*
+
+$$
+\Delta s = \frac{\bar{J} \, q_W \, \Delta z}{M'_E} + \frac{\bar{J} \, q_E \, \Delta z}{M_E} \qquad \bar{J} = \frac{J_o + J_u}{2} \qquad s = \sum \Delta s
+$$
+
+#### Fattore d’influenza sotto il centro
+
+Fondazione nastriforme flessibile: si calcola sotto il centro, dove il bacino di cedimento è più profondo.
+
+**Distanza del centro dal bordo** *(cap. 8.10)*
+
+$$
+y_M = \frac{B}{2} = \frac{3.1\,\mathrm{m}}{2} = 1.55\,\mathrm{m}
+$$
+
+**Fattore d’influenza della fondazione nastriforme: la formula dell’angolo quando la lunghezza a tende all’infinito – da ogni lato del punto due rettangoli, in lungo nelle due direzioni** *(cap. 3.5; allegato, tabella A1)*
+
+$$
+\begin{aligned} \lim_{a \to \infty} \frac{a \, b}{z \, R} &= \frac{b}{z} \qquad \lim_{a \to \infty} \frac{a \, b \, z}{R \left(a^2 + z^2\right)} = 0 \qquad \lim_{a \to \infty} \frac{a \, b \, z}{R \left(b^2 + z^2\right)} = \frac{b \, z}{b^2 + z^2} \\ J_{E,\infty}(b) &= \lim_{a \to \infty} J_E(a, b) = \frac{1}{2\pi} \left[\arctan\frac{b}{z} + \frac{b \, z}{b^2 + z^2}\right] \\ J &= 2 \left[J_{E,\infty}(y) + J_{E,\infty}(B - y)\right] \end{aligned}
+$$
+
+#### Strati parziali
+
+Ogni strato in strati parziali di uguale spessore di al massimo Δz\_max = 0.5 m; J al limite superiore e inferiore, mediato (cap. 8.3, tabella 8.4). z a partire dal piano di posa della fondazione.
+
+**Cedimento per strato parziale**
+
+| Strato | $z_o\ [\mathrm{m}]$ | $z_u\ [\mathrm{m}]$ | $J_o$ | $J_u$ | $\bar{J}$ | $\Delta s_W\ [\mathrm{mm}]$ | $\Delta s_E\ [\mathrm{mm}]$ |
+| :--- | ---: | ---: | ---: | ---: | ---: | ---: | ---: |
+| Morena | $0.00$ | $0.49$ | $1.000$ | $0.988$ | $0.994$ | $0.04$ | $0.28$ |
+| Morena | $0.49$ | $0.98$ | $0.988$ | $0.928$ | $0.958$ | $0.04$ | $0.27$ |
+| Morena | $0.98$ | $1.47$ | $0.928$ | $0.834$ | $0.881$ | $0.04$ | $0.25$ |
+| Morena | $1.47$ | $1.96$ | $0.834$ | $0.735$ | $0.785$ | $0.03$ | $0.22$ |
+| Morena | $1.96$ | $2.45$ | $0.735$ | $0.646$ | $0.690$ | $0.03$ | $0.20$ |
+| Morena | $2.45$ | $2.95$ | $0.646$ | $0.571$ | $0.608$ | $0.03$ | $0.17$ |
+| Morena | $2.95$ | $3.44$ | $0.571$ | $0.508$ | $0.540$ | $0.02$ | $0.15$ |
+| Morena | $3.44$ | $3.93$ | $0.508$ | $0.457$ | $0.483$ | $0.02$ | $0.14$ |
+| Morena | $3.93$ | $4.42$ | $0.457$ | $0.414$ | $0.435$ | $0.02$ | $0.12$ |
+| Morena | $4.42$ | $4.91$ | $0.414$ | $0.377$ | $0.396$ | $0.02$ | $0.11$ |
+| Morena | $4.91$ | $5.40$ | $0.377$ | $0.347$ | $0.362$ | $0.02$ | $0.10$ |
+
+**Cedimento per strato**
+
+| Strato | $z_o\ [\mathrm{m}]$ | $z_u\ [\mathrm{m}]$ | $M'_E\ [\mathrm{MN}/\mathrm{m}^{2}]$ | $M_E\ [\mathrm{MN}/\mathrm{m}^{2}]$ | $s_W\ [\mathrm{mm}]$ | $s_E\ [\mathrm{mm}]$ | $s\ [\mathrm{mm}]$ |
+| :--- | ---: | ---: | ---: | ---: | ---: | ---: | ---: |
+| Morena | $0.00$ | $5.40$ | $250.0$ | $100.0$ | $0.30$ | $2.03$ | $2.34$ |
+
+Alla base dello strato più profondo, z = 5.40 m sotto il piano di posa della fondazione, arriva ancora J = 0.347 della pressione; al di sotto il terreno di fondazione è considerato incomprimibile (cap. 8.4).
+
+#### Cedimento rispetto al cedimento ammissibile
+
+**Cedimento da ricarico** *(cap. 8.5)*
+
+$$
+s_W = \sum \Delta s_W = 0.3\,\mathrm{mm}
+$$
+
+**Cedimento da primo carico** *(cap. 8.5)*
+
+$$
+s_E = \sum \Delta s_E = 2\,\mathrm{mm}
+$$
+
+**Cedimento** *(cap. 8.2, 8.5)*
+
+$$
+s = s_W + s_E = 0.3\,\mathrm{mm} + 2\,\mathrm{mm} = 2.3\,\mathrm{mm}
+$$
+
+**Cedimento rispetto al cedimento ammissibile**
+
+$$
+s = 2.3\,\mathrm{mm} \quad \le \quad s_{zul} = 20\,\mathrm{mm}
+$$
+
+**Grado di conformità**
+
+$$
+\alpha_{eff,s} = \frac{s_{zul}}{s} = \frac{20\,\mathrm{mm}}{2.3\,\mathrm{mm}} = 8.56 \quad \Rightarrow \quad \text{soddisfatto}
+$$
+
 ### Terremoto: Wohnhaus
 
 **Fattore di comportamento in x** *(SIA 262:2025, 4.3.9; SIA 263:2013, 4.9.1)*
@@ -6182,6 +7614,48 @@ $$
 N_{Rd} = \frac{\max\left[0;\ \sigma_f\right] \cdot b \cdot L}{\gamma_R}
 $$
 
+**Formula estesa della capacità portante** *(cap. 9.2.10)*
+
+$$
+\sigma_f = c \, N_c s_c d_c i_c g_c b_c + \sigma_{v,0} \, N_q s_q d_q i_q g_q b_q + \tfrac{1}{2} \gamma_G \, b' \, N_{\gamma} s_{\gamma} d_{\gamma} i_{\gamma} g_{\gamma} b_{\gamma} \qquad N_{Rd} = \frac{\sigma_f \cdot b'}{\gamma_R}
+$$
+
+**Sovrapressione litostatica alla quota del piano di posa della fondazione, Caso 2: acqua sotterranea al livello del piano di posa della fondazione** *(cap. 9.2.8)*
+
+$$
+\sigma_{v,0} = \gamma \cdot t_1 + \gamma' \cdot \left(t - t_1\right) + q_{Ed}
+$$
+
+**Carico volumico nella massa scivolante, sotto falda** *(cap. 9.2.8)*
+
+$$
+\gamma_G = \gamma'
+$$
+
+**Larghezza efficace** *(SIA 267:2013, figura 4)*
+
+$$
+b' = b - 2 \cdot \left|e_b\right|
+$$
+
+**Fattore di inclinazione del carico del sovraccarico laterale** *(cap. 9.2.14)*
+
+$$
+i_q = \left[1 - \frac{0.5 \cdot T_{Ed}}{N_{Ed} + b' \cdot c_{eff} \cdot \cot \varphi_{eff}}\right]^{5}
+$$
+
+**Fattore di inclinazione del carico del peso della massa scivolante** *(cap. 9.2.14)*
+
+$$
+i_{\gamma} = \left[1 - \frac{\left(0.7 - \frac{\alpha}{450^\circ}\right) \cdot T_{Ed}}{N_{Ed} + b' \cdot c_{eff} \cdot \cot \varphi_{eff}}\right]^{5}
+$$
+
+**Resistenza alla rottura del terreno di fondazione** *(cap. 9.2.11; SIA 267:2013, 8.5.2.1, (29); 8.5.3.5)*
+
+$$
+N_{Rd} = \frac{\max\left[0;\ \sigma_f\right] \cdot b'}{\gamma_R}
+$$
+
 ### Scorrimento
 
 Il giunto alla base deve assorbire la forza T sul piano di posa della fondazione: in condizioni drenate per attrito tra fondazione e terreno, in condizioni non drenate per la resistenza al taglio del terreno. Non si considera nessuna spinta passiva davanti alla fondazione.
@@ -6207,6 +7681,18 @@ $$
 ### Ribaltamento
 
 Il ribaltamento è uno stato limite di tipo 1: il carico deve agire così vicino al centro del piano di posa della fondazione che il giunto si apre al massimo fino all’asse della fondazione. La sua eccentricità è quindi al massimo l’eccentricità limite, il doppio del raggio del nocciolo centrale d’inerzia.
+
+**Eccentricità**
+
+$$
+e = \frac{M_S}{N_S}
+$$
+
+**Eccentricità limite: il doppio del raggio del nocciolo centrale d’inerzia** *(SIA 267:2013, 8.5.3.6, (38))*
+
+$$
+e_{gr} = \frac{B}{3}
+$$
 
 ### Cedimento
 
@@ -6252,6 +7738,18 @@ $$
 
 $$
 s = s_W + s_E
+$$
+
+**Distanza del centro dal bordo** *(cap. 8.10)*
+
+$$
+y_M = \frac{B}{2}
+$$
+
+**Fattore d’influenza della fondazione nastriforme: la formula dell’angolo quando la lunghezza a tende all’infinito – da ogni lato del punto due rettangoli, in lungo nelle due direzioni** *(cap. 3.5; allegato, tabella A1)*
+
+$$
+\begin{aligned} \lim_{a \to \infty} \frac{a \, b}{z \, R} &= \frac{b}{z} \qquad \lim_{a \to \infty} \frac{a \, b \, z}{R \left(a^2 + z^2\right)} = 0 \qquad \lim_{a \to \infty} \frac{a \, b \, z}{R \left(b^2 + z^2\right)} = \frac{b \, z}{b^2 + z^2} \\ J_{E,\infty}(b) &= \lim_{a \to \infty} J_E(a, b) = \frac{1}{2\pi} \left[\arctan\frac{b}{z} + \frac{b \, z}{b^2 + z^2}\right] \\ J &= 2 \left[J_{E,\infty}(y) + J_{E,\infty}(B - y)\right] \end{aligned}
 $$
 
 ### Resistenza esterna del palo
@@ -6630,6 +8128,82 @@ $$
 R_{h,d} = \frac{E_{ph,G,k}}{\gamma_M}
 $$
 
+### Muro di sostegno
+
+**Larghezza del piano di posa della fondazione**
+
+$$
+B = l_V + d_u + l_H
+$$
+
+**Peso per volume del calcestruzzo armato**
+
+$$
+\gamma_c = \rho_{sb} \cdot g
+$$
+
+**Peso della parete**
+
+$$
+G_W = \gamma_c \cdot \frac{d_o + d_u}{2} \cdot \left(H - h_F\right)
+$$
+
+**Peso della soletta di base**
+
+$$
+G_F = \gamma_c \cdot B \cdot h_F
+$$
+
+**Spinta delle terre attiva secondo Coulomb** *(cap. 9.3.13)*
+
+$$
+K_a = \frac{\cos^2(\varphi' + \alpha)}{\cos^2\alpha \cdot \cos(\delta - \alpha) \cdot \left[1 + \sqrt{\dfrac{\sin(\varphi' + \delta) \cdot \sin(\varphi' - \beta)}{\cos(\delta - \alpha) \cdot \cos(\alpha + \beta)}}\right]^2}
+$$
+
+**Spinta delle terre attiva** *(SIA 261:2020, 4.3.2.3, eq. (3), (4))*
+
+$$
+e_{ah} = K_{ah} \cdot (\sigma'_v + f_q \cdot q) - 2 \cdot c'_k \cdot \sqrt{K_{ah}}, \quad e_{av} = e_{ah} \cdot \tan(\delta - \alpha)
+$$
+
+**Attiva maggiorata, per componente** *(per impostazione, non verificato nella norma)*
+
+$$
+e = e_a + \mu \cdot (e_0 - e_a)
+$$
+
+**Somma alla base**
+
+$$
+N = \sum \gamma \cdot N_k, \quad T = \sum \gamma \cdot T_k, \quad M = \sum \gamma \cdot M_k
+$$
+
+**Pressione massima** *(SIA 267:2013, 8.4.4.5; cap. 11.4)*
+
+$$
+\sigma_{max} = \frac{N_S}{B} + \frac{6 \cdot \left|M_S\right|}{B^{2}}
+$$
+
+**Pressione minima** *(SIA 267:2013, 8.4.4.5; cap. 11.4)*
+
+$$
+\sigma_{min} = \frac{N_S}{B} - \frac{6 \cdot \left|M_S\right|}{B^{2}}
+$$
+
+**Rigidezza relativa** *(cap. 11.3)*
+
+$$
+K = \frac{1}{12} \cdot \frac{E_{cm}}{M_E} \cdot \left(\frac{h_F}{B}\right)^{3}
+$$
+
+### Risultante nel nocciolo centrale d’inerzia
+
+**Raggio del nocciolo centrale d’inerzia** *(cap. 11.4)*
+
+$$
+e_K = \frac{B}{6}
+$$
+
 ### Terremoto
 
 Parti separate del nucleo sono collegate solo dai solai: ciascuna si inflette attorno al proprio baricentro e i loro momenti d’inerzia si sommano, senza termine di Steiner tra di esse. All’interno di una parte esso rimane – le sue pareti sono collegate rigidamente e si inflettono insieme.
@@ -6943,6 +8517,80 @@ $$
 | Spinta passiva, orizzontale | $R_{h,d}$ | $164.5\,\mathrm{kN}/\mathrm{m}$ |
 | Spinta passiva, verticale | $R_{v,d}$ | $-53.4\,\mathrm{kN}/\mathrm{m}$ |
 
+### Muro a L
+
+**Dati del muro di sostegno**
+
+$$
+H = 4\,\mathrm{m} \qquad l_V = 0.7\,\mathrm{m} \qquad d_u = 0.3\,\mathrm{m} \qquad l_H = 2.1\,\mathrm{m} \qquad h_F = 0.4\,\mathrm{m} \qquad t = 1\,\mathrm{m}
+$$
+
+**Forze e pressione sul piano di posa della fondazione**
+
+| Coefficienti | $N\ [\mathrm{kN/m}]$ | $T\ [\mathrm{kN/m}]$ | $M\ [\mathrm{kNm/m}]$ | $e\ [\mathrm{m}]$ | $\sigma_{vorn}\ [\mathrm{kN/m^2}]$ | $\sigma_{hinten}\ [\mathrm{kN/m^2}]$ |
+| :--- | ---: | ---: | ---: | ---: | ---: | ---: |
+| Peso sfavorevole, γ\_G,sup | $337$ | $79$ | $41$ | $0.12$ | $134$ | $83$ |
+| Peso favorevole, γ\_G,inf | $226$ | $79$ | $74$ | $0.33$ | $119$ | $27$ |
+| Ribaltamento, tipo 1 | $204$ | $79$ | $79$ | $0.39$ | $115$ | $16$ |
+| Esercizio, per il nocciolo centrale d’inerzia | $226$ | $77$ | $67$ | $0.30$ | $115$ | $31$ |
+| Esercizio, per il cedimento | $247$ | $77$ | $56$ | $0.23$ | $115$ | $44$ |
+
+| Verifica | Designazione | Resistenza | Azione | $\alpha_{eff}$ |
+| :--- | :--- | ---: | ---: | ---: |
+| Ribaltamento del muro | – | $e_{gr} = 1.033\,\mathrm{m}$ | $\left\vert e\right\vert  = 0.388\,\mathrm{m}$ | $2.66$ |
+| Risultante nel nocciolo centrale d’inerzia | – | $e_K = 0.517\,\mathrm{m}$ | $\left\vert e\right\vert  = 0.296\,\mathrm{m}$ | $1.74$ |
+| Rottura del terreno di fondazione | Peso favorevole, γ\_G,inf | $N_{Rd} = 706.6\,\mathrm{kN}/\mathrm{m}$ | $N_{Ed} = 226.1\,\mathrm{kN}/\mathrm{m}$ | $3.12$ |
+| Scorrimento | Peso favorevole, γ\_G,inf | $T_{Rd} = 110.0\,\mathrm{kN}/\mathrm{m}$ | $T_{Ed} = 78.8\,\mathrm{kN}/\mathrm{m}$ | $1.39$ |
+| Cedimento | flessibile, centro | $s_{zul} = 20.0\,\mathrm{mm}$ | $s = 2.3\,\mathrm{mm}$ | $8.56$ |
+
+> **Nota:** La soletta di base non è rigida rispetto al terreno sciolto, K \< 0.1 (cap. 11.3): la pressione non è lineare, e il cedimento si calcola come flessibile, sotto il centro.
+
+> **Nota:** Questa app non controlla se l’intero pendio scivola con il muro: lo calcola l’app «Scarpata».
+
+### Muro a L
+
+**Dati della fondazione**
+
+$$
+\begin{aligned} & \varphi_{eff} = 31.19{}^{\circ} \qquad c_{eff} = 3.3\,\mathrm{kPa} \qquad \gamma = 22\,\mathrm{kN}/\mathrm{m}^{3} \qquad \gamma' = 13\,\mathrm{kN}/\mathrm{m}^{3} \qquad \gamma_R = 1.2 \\ & b = 3.1\,\mathrm{m} \qquad t = 1\,\mathrm{m} \qquad t_1 = 1\,\mathrm{m} \qquad \text{Fondazione nastriforme, per metro} \end{aligned}
+$$
+
+**Fattori di capacità portante**
+
+| Coesione |  | Sovraccarico laterale |  | Peso della massa scivolante |  |
+| :--- | ---: | :--- | ---: | :--- | ---: |
+| $N_{c}$ | $33.19$ | $N_{q}$ | $21.10$ | $N_{\gamma}$ | $21.90$ |
+| $s_{c}$ | $1.00$ | $s_{q}$ | $1.00$ | $s_{\gamma}$ | $1.00$ |
+| $d_{c}$ | $1.13$ | $d_{q}$ | $1.09$ | $d_{\gamma}$ | $1.00$ |
+| $i_{c,\ \text{Gewicht ungünstig, γ\_G,sup}}$ | $0.53$ | $i_{q,\ \text{Gewicht ungünstig, γ\_G,sup}}$ | $0.55$ | $i_{\gamma,\ \text{Gewicht ungünstig, γ\_G,sup}}$ | $0.43$ |
+| $i_{c,\ \text{Gewicht günstig, γ\_G,inf}}$ | $0.38$ | $i_{q,\ \text{Gewicht günstig, γ\_G,inf}}$ | $0.41$ | $i_{\gamma,\ \text{Gewicht günstig, γ\_G,inf}}$ | $0.27$ |
+| $g_{c}$ | $1.00$ | $g_{q}$ | $1.00$ | $g_{\gamma}$ | $1.00$ |
+| $b_{c}$ | $1.00$ | $b_{q}$ | $1.00$ | $b_{\gamma}$ | $1.00$ |
+
+| Verifica | Designazione | Resistenza | Azione | $\alpha_{eff}$ |
+| :--- | :--- | ---: | ---: | ---: |
+| Rottura del terreno di fondazione | Peso favorevole, γ\_G,inf | $N_{Rd} = 706.6\,\mathrm{kN}/\mathrm{m}$ | $N_{Ed} = 226.1\,\mathrm{kN}/\mathrm{m}$ | $3.12$ |
+| Scorrimento | Peso favorevole, γ\_G,inf | $T_{Rd} = 110.0\,\mathrm{kN}/\mathrm{m}$ | $T_{Ed} = 78.8\,\mathrm{kN}/\mathrm{m}$ | $1.39$ |
+| Ribaltamento del muro | – | $e_{gr} = 1.033\,\mathrm{m}$ | $\left\vert e\right\vert  = 0.388\,\mathrm{m}$ | $2.66$ |
+
+### Muro a L
+
+**Dati della fondazione**
+
+$$
+B = 3.1\,\mathrm{m} \qquad \text{Fondazione nastriforme} \qquad q_W = 21.6\,\mathrm{kN}/\mathrm{m}^{2} \qquad q_E = 58.1\,\mathrm{kN}/\mathrm{m}^{2} \qquad \text{flessibile, centro}
+$$
+
+**Strati**
+
+| Strato | $z\ [\mathrm{m}]$ | $M_E\ [\mathrm{MN}/\mathrm{m}^{2}]$ | $M'_E\ [\mathrm{MN}/\mathrm{m}^{2}]$ | $s_W\ [\mathrm{mm}]$ | $s_E\ [\mathrm{mm}]$ | $s\ [\mathrm{mm}]$ |
+| :--- | ---: | ---: | ---: | ---: | ---: | ---: |
+| Morena | $0.00 – 5.40$ | $100.0$ | $250.0$ | $0.3$ | $2.0$ | $2.3$ |
+
+| Verifica | Designazione | Resistenza | Azione | $\alpha_{eff}$ |
+| :--- | :--- | ---: | ---: | ---: |
+| Cedimento | flessibile, centro | $s_{zul} = 20.0\,\mathrm{mm}$ | $s = 2.3\,\mathrm{mm}$ | $8.56$ |
+
 ### Wohnhaus
 
 **Dati dell’edificio**
@@ -7132,6 +8780,28 @@ Tutte le verifiche eseguite sono soddisfatte.
 | Sovraccarico permanente accanto alla fondazione | $q_{Ed}$ | $0$ | kPa | Valore predefinito |
 | Profondità del piano di posa della fondazione sotto il terreno | $t$ | $1.2$ | m | Valore predefinito |
 | Profondità del livello della falda più alto sotto il terreno | $t_1$ | $5$ | m | Valore predefinito |
+| Inclinazione del piano di posa della fondazione | $\alpha$ | $0$ | ° | Valore predefinito |
+| Larghezza della fondazione | $b$ | $3.1$ | m | Valore predefinito |
+| Inclinazione del terreno | $\beta$ | $0$ | ° | Valore predefinito |
+| Coesione, valore di dimensionamento | $c_{eff}$ | $3.3$ | kPa | calcolato |
+| Coesione, caratteristica | $c'_k$ | $5$ | kPa | calcolato |
+| Attrito alla base rispetto all’angolo di attrito interno, δ\_k/φ'\_k | $k_{\delta}$ | $1$ |  | Valore predefinito |
+| Carico volumico del terreno, senza fattore parziale | $\gamma$ | $22$ | kN/m³ | calcolato |
+| Coefficiente di resistenza per la rottura del terreno di fondazione e lo scorrimento | $\gamma_R$ | $1.2$ |  | Valore predefinito |
+| Carico volumico del terreno immerso | $\gamma'$ | $13$ | kN/m³ | calcolato |
+| Fattore parziale della coesione | $\gamma_c$ | $1.5$ |  | Valore predefinito |
+| Carico volumico del terreno sciolto sotto l’acqua sotterranea, saturo | $\gamma_g$ | $23$ | kN/m³ | calcolato |
+| Fattore parziale dell’angolo di attrito interno | $\gamma_{\varphi}$ | $1.2$ |  | Valore predefinito |
+| Carico volumico dell’acqua sotterranea | $\gamma_w$ | $10$ | kN/m³ | calcolato |
+| Grado di conformità Scorrimento – Peso favorevole, γ\_G,inf | $\alpha_{eff,GL,\text{Gewicht günstig, γ\_G,inf}}$ | $1.39$ |  | calcolato |
+| Grado di conformità Scorrimento – Peso sfavorevole, γ\_G,sup | $\alpha_{eff,GL,\text{Gewicht ungünstig, γ\_G,sup}}$ | $2.08$ |  | calcolato |
+| Grado di conformità Rottura del terreno di fondazione – Peso favorevole, γ\_G,inf | $\alpha_{eff,GB,\text{Gewicht günstig, γ\_G,inf}}$ | $3.12$ |  | calcolato |
+| Grado di conformità Rottura del terreno di fondazione – Peso sfavorevole, γ\_G,sup | $\alpha_{eff,GB,\text{Gewicht ungünstig, γ\_G,sup}}$ | $3.67$ |  | calcolato |
+| Angolo di attrito interno, valore di dimensionamento | $\varphi_{eff}$ | $31.19$ | ° | calcolato |
+| Angolo di attrito interno, caratteristico | $\varphi'_k$ | $36$ | ° | calcolato |
+| Sovraccarico permanente accanto alla fondazione | $q_{Ed}$ | $0$ | kPa | Valore predefinito |
+| Profondità del piano di posa della fondazione sotto il terreno | $t$ | $1$ | m | Valore predefinito |
+| Profondità del livello della falda più alto sotto il terreno | $t_1$ | $1$ | m | Valore predefinito |
 | Diametro del palo | $D$ | $900$ | mm | Valore predefinito |
 | Modulo di rigidezza di Strato 1, caratteristico | $E_{s,k,1}$ | $10$ | MN/m² | calcolato |
 | Modulo di rigidezza di Strato 2, caratteristico | $E_{s,k,2}$ | $60$ | MN/m² | calcolato |
@@ -7371,3 +9041,49 @@ Tutte le verifiche eseguite sono soddisfatte.
 | Pressione da primo carico | $q_E$ | $196$ | kN/m² | Valore predefinito |
 | Pressione da ricarico | $q_W$ | $24$ | kN/m² | Valore predefinito |
 | Cedimento ammissibile, da stabilire per ogni opera | $s_{zul}$ | $25$ | mm | Valore predefinito |
+| Larghezza della fondazione | $B$ | $3.1$ | m | Valore predefinito |
+| Valore M\_E di Strato 1, primo carico | $M_{E,1}$ | $100$ | MN/m² | calcolato |
+| Valore M\_E di Strato 1, ricarico | $M'_{E,1}$ | $250$ | MN/m² | calcolato |
+| Spessore di Strato 1 | $d_{1}$ | $5.4$ | m | Valore predefinito |
+| Spessore massimo di uno strato parziale | $\Delta z_{max}$ | $0.5$ | m | Valore predefinito |
+| Grado di conformità del cedimento | $\alpha_{eff,s}$ | $8.56$ |  | calcolato |
+| Pressione da primo carico | $q_E$ | $58.1$ | kN/m² | Valore predefinito |
+| Pressione da ricarico | $q_W$ | $21.6$ | kN/m² | Valore predefinito |
+| Cedimento ammissibile, da stabilire per ogni opera | $s_{zul}$ | $20$ | mm | Valore predefinito |
+| Altezza del muro dal piano di posa della fondazione alla sommità | $H$ | $4$ | m | Valore predefinito |
+| Forza orizzontale permanente in testa al muro | $H_G$ | $0$ | kN/m | Valore predefinito |
+| Forza orizzontale variabile in testa al muro | $H_Q$ | $0$ | kN/m | Valore predefinito |
+| Modulo di compressibilità del terreno di fondazione | $M_E$ | $100$ | MN/m² | calcolato |
+| Momento permanente in testa al muro | $M_G$ | $0$ | kNm/m | Valore predefinito |
+| Momento variabile in testa al muro | $M_Q$ | $0$ | kNm/m | Valore predefinito |
+| Sforzo normale permanente in testa al muro | $N_G$ | $0$ | kN/m | Valore predefinito |
+| Sforzo normale variabile in testa al muro | $N_Q$ | $0$ | kN/m | Valore predefinito |
+| Inclinazione del terreno dietro il muro | $\beta$ | $0$ | ° | Valore predefinito |
+| Coesione di Strato 1, caratteristica | $c'_{k,1}$ | $0$ | kPa | calcolato |
+| Coesione di Strato 2, caratteristica | $c'_{k,2}$ | $5$ | kPa | calcolato |
+| Spessore di Strato 1 | $d_{1}$ | $3.4$ | m | Valore predefinito |
+| Spessore di Strato 2 | $d_{2}$ | $6$ | m | Valore predefinito |
+| Spessore della parete in alto | $d_o$ | $0.3$ | m | Valore predefinito |
+| Spessore della parete in basso, alla soletta di base | $d_u$ | $0.3$ | m | Valore predefinito |
+| Accelerazione di gravità | $g$ | $10$ | m/s² | Valore predefinito |
+| Carico volumico di Strato 1 sopra l’acqua sotterranea | $\gamma_{1}$ | $21$ | kN/m³ | calcolato |
+| Carico volumico di Strato 2 sopra l’acqua sotterranea | $\gamma_{2}$ | $22$ | kN/m³ | calcolato |
+| Coefficiente di carico della spinta delle terre dovuta al terreno sciolto e al sovraccarico | $\gamma_{G,Q}$ | $1.35$ |  | Valore predefinito |
+| Coefficiente di carico del peso, favorevole, per la rottura del terreno di fondazione e lo scorrimento | $\gamma_{G,inf}$ | $1$ |  | Valore predefinito |
+| Coefficiente di carico del peso, favorevole, per il ribaltamento | $\gamma_{G,inf,1}$ | $0.9$ |  | Valore predefinito |
+| Coefficiente di carico del peso, sfavorevole | $\gamma_{G,sup}$ | $1.35$ |  | Valore predefinito |
+| Coefficiente di carico dei carichi variabili sulla soletta di base e in testa | $\gamma_Q$ | $1.5$ |  | Valore predefinito |
+| Carico volumico di Strato 1 sotto l’acqua sotterranea | $\gamma_{g,1}$ | $22$ | kN/m³ | calcolato |
+| Carico volumico di Strato 2 sotto l’acqua sotterranea | $\gamma_{g,2}$ | $23$ | kN/m³ | calcolato |
+| Spessore della soletta di base | $h_F$ | $0.4$ | m | Valore predefinito |
+| Lunghezza della soletta di base dietro la parete | $l_H$ | $2.1$ | m | Valore predefinito |
+| Lunghezza della soletta di base davanti alla parete | $l_V$ | $0.7$ | m | Valore predefinito |
+| Quota della spinta delle terre a riposo nella spinta delle terre attiva maggiorata | $\mu$ | $0.5$ |  | Valore predefinito |
+| Grado di conformità Risultante nel nocciolo centrale d’inerzia | $\alpha_{eff,KW}$ | $1.74$ |  | calcolato |
+| Grado di conformità Ribaltamento | $\alpha_{eff,KF}$ | $2.66$ |  | calcolato |
+| Angolo di attrito interno di Strato 1, caratteristico | $\varphi'_{k,1}$ | $32$ | ° | calcolato |
+| Angolo di attrito interno di Strato 2, caratteristico | $\varphi'_{k,2}$ | $36$ | ° | calcolato |
+| Quota dei carichi variabili in esercizio | $\psi$ | $1$ |  | Valore predefinito |
+| Sovraccarico permanente sul terreno | $q_G$ | $0$ | kN/m² | Valore predefinito |
+| Sovraccarico variabile sul terreno | $q_Q$ | $10$ | kN/m² | Valore predefinito |
+| Profondità del piano di posa della fondazione sotto il terreno davanti | $t$ | $1$ | m | Valore predefinito |

@@ -1,5 +1,5 @@
 ---
-erzeugt: 0bda438f5105
+erzeugt: 1fc92d70490f
 art: modul
 tags: [modul]
 ---
@@ -133,15 +133,6 @@ def _punkte(polygon) -> List[List[float]]
 ```
 
 Die Ecken eines Schnitts, auf den Zehntelmillimeter – fürs Bild genug.
-
-### _verlauf
-
-```python
-def _verlauf(p: Pressung) -> List[List[float]]
-```
-
-Die Pressung längs x in y = 0, in kN/m²: an den Rändern der Sohle und,
-wo die Fuge zu klaffen beginnt, dort – dazwischen ist sie gerade.
 
 ### _faelle
 

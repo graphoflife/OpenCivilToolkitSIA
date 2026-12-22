@@ -48,7 +48,8 @@ from opencivil.stahlprofile.tabelle import PROFILREIHEN
 from opencivil.web import (
     analytischdaten, balkendaten, boeschungsdaten, deckendaten, diagrammdaten, durchstanzdaten,
     erdbebendaten, erddruckdaten, fachwerkdaten, fundamentdaten, grundbruchdaten,
-    mauerwerkdaten, pfahldaten, qakatalog, schneewinddaten, setzungsdaten, systemkatalog,
+    mauerwerkdaten, pfahldaten, qakatalog, schneewinddaten, setzungsdaten, stuetzmauerdaten,
+    systemkatalog,
 )
 
 
@@ -201,6 +202,7 @@ def katalog(sprache: str = "de") -> dict:
         "grundbruch": grundbruchdaten.katalog(),
         "fundament": fundamentdaten.katalog(),
         "erddruck": erddruckdaten.katalog(),
+        "stuetzmauer": stuetzmauerdaten.katalog(),
         "schnee_wind": schneewinddaten.katalog(),
         # Wie ein Boden trägt -- der Schalter, den Pfahl, Grundbruch und Böschung
         # teilen -- und je Stellung die Felder, mit denen er so trägt.

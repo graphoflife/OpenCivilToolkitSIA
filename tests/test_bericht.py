@@ -559,7 +559,8 @@ class TestBerichtWieBildschirm(unittest.TestCase):
         self.assertLessEqual(self.neu, set(self.web))
         titel = {"platte": "Angaben zur Platte", "querschnittsanalyse": "Angaben zum Querschnitt",
                  "grundbruch": "Angaben zum Fundament", "setzung": "Angaben zum Fundament",
-                 "pfahl": "Angaben zum Pfahl", "erdbeben": "Angaben zum Gebäude"}
+                 "pfahl": "Angaben zum Pfahl", "erdbeben": "Angaben zum Gebäude",
+                 "stuetzmauer": "Angaben zur Stützmauer"}
         for bauteil in self.aufbau.bauteile():
             name = bauteil.name
             karten = self.web.get(bauteil.kennung)

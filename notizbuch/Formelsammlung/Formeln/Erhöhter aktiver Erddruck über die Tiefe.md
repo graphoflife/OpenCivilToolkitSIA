@@ -1,5 +1,5 @@
 ---
-erzeugt: ebff0c00abf3
+erzeugt: 74b6c5f92d8b
 art: formel
 tags: [formel]
 normstelle: "nach Vorgabe, nicht nachgeschlagen"
@@ -19,6 +19,7 @@ $$
 
 ## Themen
 
+- [[Stützmauer]]
 - [[Erddruck]]
 
 <!-- Ab hier von Hand: bleibt beim Neuerzeugen erhalten -->

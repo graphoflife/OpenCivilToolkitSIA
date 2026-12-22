@@ -542,4 +542,10 @@ SAETZE: Dict[str, str] = {
             " ({stelle})"),
     "Die Wand rechnet nicht, obwohl sie beim Bauen rechnete.":
         "[Wand:Le] ne se calcule pas, alors qu’elle se calculait à la construction.",
+    (
+        "Die «Wand» ist eine gedachte Ebene im Boden: dort reibt Boden auf Boden, und der Erddruck"
+        " wirkt parallel zum Gelände, δ = β ({kap})."):
+        (
+            "« [Wand:Le] » est un plan fictif dans [Boden:le] : [Boden:sg] y frotte contre "
+            "[Boden:sg], et [Erddruck:le] agit parallèlement au terrain, δ = β ({kap})."),
 }

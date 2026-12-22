@@ -1,5 +1,5 @@
 ---
-erzeugt: 2300b297bf10
+erzeugt: a5cb8dbbace5
 art: formel
 tags: [formel]
 normstelle: "Kap. 9.2.17"
@@ -7,8 +7,16 @@ normstelle: "Kap. 9.2.17"
 > [!info] Normstelle
 > Kap. 9.2.17
 
+*In der Herleitung: «Tragfähigkeitsformel undrainiert»*
+
 $$
 \sigma_f = 5.1 \, s_u \left(1 + s_c + d_c - i_c - b_c - g_c\right) + \left(\gamma t + q\right) \qquad N_{Rd} = \frac{\sigma_f \cdot b \cdot L}{\gamma_R}
+$$
+
+*In der Herleitung: «Tragfähigkeitsformel undrainiert»*
+
+$$
+\sigma_f = 5.1 \, s_u \left(1 + s_c + d_c - i_c - b_c - g_c\right) + \left(\gamma t + q\right) \qquad N_{Rd} = \frac{\sigma_f \cdot b'}{\gamma_R}
 $$
 
 ## Im Code

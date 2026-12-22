@@ -1,10 +1,10 @@
 ---
-erzeugt: 0bc849bd6866
+erzeugt: c90194b5a388
 art: thema
 tags: [thema]
 ---
 > [!abstract] Grundbruch
-> 5 Formeln, in der Folge, in der gerechnet wird.
+> 6 Formeln, in der Folge, in der gerechnet wird.
 
 ## Was die Rechnung dazu sagt
 
@@ -13,10 +13,11 @@ Kippen ist ein Grenzzustand Typ 1: die Last muss so nahe bei der Mitte der Sohle
 ## Formeln
 
 1. [[Ausmitte an der Sohle]]
-2. [[Grenzausmitte des Kippens am Streifen]]
-3. [[Erfüllungsgrad]]
-4. [[Bezogene Ausmitte am Rechteck]]
-5. [[Grenze nach (39)]]
+2. [[Breite der Sohle einer Winkelstützmauer]]
+3. [[Grenzausmitte des Kippens am Streifen]]
+4. [[Erfüllungsgrad]]
+5. [[Bezogene Ausmitte am Rechteck]]
+6. [[Grenze nach (39)]]
 
 <!-- Ab hier von Hand: bleibt beim Neuerzeugen erhalten -->
 

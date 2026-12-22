@@ -1,5 +1,5 @@
 ---
-erzeugt: 6f284b9d9171
+erzeugt: 075475a3428f
 art: modul
 tags: [modul]
 ---
@@ -55,6 +55,8 @@ boeschung.py   eine Böschung im Schnitt: Schichten als Linien ihrer
 erddruck.py    eine Wand mit dem Boden dahinter: Höhe und Neigung,
                Gelände mit Auflast, Schichten mit ihrem Boden,
                Grundwasser, Art des Erddrucks und Beiwerte
+stuetzmauer.py eine Winkelstützmauer: Form, Gelände mit Auflast, Schichten
+               mit ihrem Boden, Grundwasser, Last am Kopf und Beiwerte
 erdbeben.py    ein Gebaeude im Erdbeben: Standort, Verhaltensbeiwerte,
                Geschosse, jedes mit seinem Kern aus einer
                Querschnittsanalyse
@@ -106,6 +108,7 @@ geschieht erst beim Aufbau, ueber die [[opencivil.core.einheiten#Groesse|Groesse
 - [[opencivil.projekt.beispiele_einfach]] – was nur die Sandbox lädt.
 - [[opencivil.projekt.beispiele_fundament]] – die Fundamente des Prüfprojekts.
 - [[opencivil.projekt.beispiele_mauerwerk]] – die Wände des Prüfprojekts.
+- [[opencivil.projekt.beispiele_stuetzmauer]] – die Stützmauern des Prüfprojekts.
 - [[opencivil.projekt.beispiele_verbund]] – die Querschnitte im Verbund des Pruefprojekts.
 - [[opencivil.projekt.beispielsammlung]] – Beispiele zum Laden in die Sandbox.
 - [[opencivil.projekt.blechdecken]] – eine Blechverbunddecke, wie die Oberflaeche sie beschreibt.
@@ -146,6 +149,7 @@ geschieht erst beim Aufbau, ueber die [[opencivil.core.einheiten#Groesse|Groesse
 - [[opencivil.projekt.spannglieder]] – ein Spannglied, wie die Oberflaeche es beschreibt.
 - [[opencivil.projekt.stabilitaet]] – ein Fall von Knicken und Kippen, wie die Oberflaeche ihn beschreibt.
 - [[opencivil.projekt.staebe]] – der Baukasten eines Stabwerks, eben und im Raum.
+- [[opencivil.projekt.stuetzmauer]] – eine Stützmauer, wie die Oberfläche sie beschreibt.
 - [[opencivil.projekt.uebergang_boden]] – der Uebergang 3 → 4: der Boden wird ein Material.
 
 ## Braucht
@@ -174,6 +178,7 @@ geschieht erst beim Aufbau, ueber die [[opencivil.core.einheiten#Groesse|Groesse
 - [[opencivil.projekt.schnee_wind]]
 - [[opencivil.projekt.setzung]]
 - [[opencivil.projekt.skript]]
+- [[opencivil.projekt.stuetzmauer]]
 
 ## Gebraucht von
 
@@ -207,5 +212,6 @@ geschieht erst beim Aufbau, ueber die [[opencivil.core.einheiten#Groesse|Groesse
 - [[opencivil.web.schneewinddaten]]
 - [[opencivil.web.setzungsdaten]]
 - [[opencivil.web.speicher]]
+- [[opencivil.web.stuetzmauerdaten]]
 - [[opencivil.web.werkstoffkurven]]
 - [[opencivil.web.zeichendaten]]

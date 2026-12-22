@@ -1,5 +1,5 @@
 ---
-erzeugt: ba3e3a3aa5db
+erzeugt: 45f82b9be6de
 art: formel
 tags: [formel]
 normstelle: "SIA 261:2020, 4.3.2.4, Gl. (5)"
@@ -20,6 +20,7 @@ $$
 ## Themen
 
 - [[Erddruck]]
+- [[Stützmauer]]
 
 <!-- Ab hier von Hand: bleibt beim Neuerzeugen erhalten -->
 

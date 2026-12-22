@@ -1,5 +1,5 @@
 ---
-erzeugt: 52ae84981152
+erzeugt: db86571be3f2
 art: modul
 tags: [modul]
 ---
@@ -208,6 +208,7 @@ Eine Wand mit dem Boden dahinter, wie sie gerechnet wird – die Felder siehe Da
 - `gamma_erddruck: float = GAMMA_ERDDRUCK` – γ_G,Q: der Lastbeiwert des Erddrucks aus Boden und Auflast.
 - `gamma_wasser: float = GAMMA_WASSER` – γ_W: der Lastbeiwert des Wasserdrucks.
 - `gamma_m: float = regeln.GAMMA_M` – γ_M: der Widerstandsbeiwert des Erdwiderstands.
+- `im_boden: bool = False` – Ob die «Wand» eine gedachte Ebene im Boden ist, wie hinter der Fussplatte einer Stützmauer ([[opencivil.stuetzmauer]]): dort reibt Boden auf Boden, und der aktive Erddruck wirkt parallel zum Gelände, δ = β – bei lotrechter Ebene ist das der Erddruck nach Rankine.
 
 #### Wand.grenzen
 
@@ -270,7 +271,8 @@ Was die Rechnung nicht hält, aber zu bedenken ist: steiles Gelände hinter eine
 def delta_aktiv(wand: Wand, schicht: Schicht) -> float
 ```
 
-Der Wandreibungswinkel des aktiven Erddrucks in rad – an einer glatten Wand null.
+Der Wandreibungswinkel des aktiven Erddrucks in rad – an einer glatten
+Wand null, in einer Ebene im Boden β.
 
 ### delta_ruhe
 
@@ -637,4 +639,9 @@ Die Wand gerechnet – siehe Dateikopf. Was sie anhält, steht in den Meldungen 
 - [[opencivil.erddruck.hilfe]]
 - [[opencivil.erddruck.werk]]
 - [[opencivil.projekt.erddruck]]
+- [[opencivil.projekt.stuetzmauer]]
+- [[opencivil.stuetzmauer.bauteil]]
+- [[opencivil.stuetzmauer.geometrie]]
+- [[opencivil.stuetzmauer.kraefte]]
 - [[opencivil.web.erddruckdaten]]
+- [[opencivil.web.stuetzmauerdaten]]

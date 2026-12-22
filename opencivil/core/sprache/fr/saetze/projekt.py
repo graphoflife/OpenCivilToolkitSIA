@@ -1999,4 +1999,101 @@ SAETZE: Dict[str, str] = {
             "[Rahmen:Un] en acier sous [Satteldach:le] d’une halle, un tous les 5 m. [Schnee:Le] "
             "et [Wind:le] viennent de l’app « [Schnee:Sg] et [Wind:sg] », multipliés par "
             "[Einflussbreite:le] : si [Meereshöhe:le] y change, [Biegemoment:les] changent ici."),
+    "Anteil ψ im Gebrauch": "Part ψ en service",
+    "Aus der Stützmauer «{name}»": "Du mur de soutènement « {name} »",
+    (
+        "Das Kippen prüft die Mauer selbst, nach Typ 1 mit γ_G,inf = {kipp:.2f} ({stelle}); die "
+        "Tabelle zeigt es mit."):
+        (
+            "Le mur vérifie lui-même le basculement, selon le type 1 avec γ_G,inf = {kipp:.2f} "
+            "({stelle}) ; le tableau le montre aussi."),
+    "Dicke der Fussplatte h_F": "Épaisseur de la semelle h_F",
+    "Dicke der Wand oben d_o": "Épaisseur [Wand:du] en haut d_o",
+    "Dicke der Wand unten d_u": "Épaisseur [Wand:du] en bas d_u",
+    (
+        "Die Fussplatte ist nicht starr, K < 0.1 (Kap. 11.3): die Setzung rechnet schlaff, unter "
+        "der Mitte."):
+        (
+            "La semelle n’est pas rigide, K < 0.1 (Kap. 11.3) : [Setzung:le] se calcule comme "
+            "souple, sous le milieu."),
+    (
+        "Eine Mauer von 4 m, die Fussplatte 3.1 m breit, hinter ihr Kies mit einer Drainage, unter"
+        " ihr Moräne, auf dem Gelände Verkehr. Grundbruch, Gleiten und Setzung rechnen mit, an die"
+        " Mauer gebunden. Erfüllt."):
+        (
+            "Un mur de 4 m, la semelle large de 3.1 m, derrière lui du gravier avec un drainage, "
+            "sous lui de la moraine, sur le terrain du trafic. [Grundbruch:Sg], [Gleiten:sg] et "
+            "[Setzung:sg] sont calculés avec lui, liés au mur. Satisfait."),
+    (
+        "Eine Mauer von 5 m unter einem Hang, der um 10° steigt, das Grundwasser hinten höher als "
+        "vorn. Die Wand wird nach oben dünner, am Kopf wirkt ein Geländer, und der Boden vor dem "
+        "Fuss hilft gegen das Gleiten. Erfüllt."):
+        (
+            "Un mur de 5 m sous une pente qui monte de 10°, [Grundwasser:le] plus haute derrière "
+            "que devant. [Wand:Le] s’amincit vers le haut, un garde-corps agit en tête, et "
+            "[Boden:le] devant le pied aide contre [Gleiten:le]. Satisfait."),
+    "Fussplatte hinten l_H": "Semelle derrière l_H",
+    "Fussplatte vorn l_V": "Semelle devant l_V",
+    (
+        "Gehört zur Stützmauer «{name}»: entsteht bei jeder Rechnung neu aus ihr und lässt sich "
+        "nur dort ändern."):
+        (
+            "Cette [Eintrag:sg] appartient au mur de soutènement « {name} » : chaque "
+            "[Berechnung:sg] la recrée à partir du mur, et on ne peut la modifier que là."),
+    "Hangschutt, dicht": "Éboulis de pente, denses",
+    "Höhe H": "Hauteur H",
+    "Kies hinter der Mauer": "Gravier derrière le mur",
+    "Lastbeiwert γ_W für das Kippen": "Coefficient de [Last:sg] γ_W pour le basculement",
+    "Lastbeiwert γ_W,inf": "Coefficient de [Last:sg] γ_W,inf",
+    "Mauer am Hang mit Wasser": "Mur à flanc de coteau avec de l’eau",
+    "Mauer auf Ton": "Mur sur argile",
+    "Mauer ohne Schicht": "Mur sans couche",
+    "Moment M_G": "[Moment:Sg] M_G",
+    "Moment M_Q": "[Moment:Sg] M_Q",
+    "Normalkraft N_G": "[Normalkraft:Sg] N_G",
+    "Normalkraft N_Q": "[Normalkraft:Sg] N_Q",
+    "Spiegel hinten t_w": "Niveau d’eau derrière t_w",
+    "Spiegel vorn t_1": "Niveau d’eau devant t_1",
+    "Stützmauern": "Murs de soutènement",
+    "Tiefe der Sohle t": "Profondeur de [Fundamentsohle:le] t",
+    "Ton unter der Mauer": "Argile sous le mur",
+    "Waagrechte Kraft H_G": "Force horizontale H_G",
+    "Waagrechte Kraft H_Q": "Force horizontale H_Q",
+    "Winkelstützmauer": "Mur en L",
+    "Winkelstützmauer im Kies": "Mur en L dans le gravier",
+    (
+        "Zwei Kombinationen der Mauer: ihr Gewicht einmal mit γ_G,sup = {sup:.2f} und mit der "
+        "veränderlichen Auflast auf der Fussplatte, einmal mit γ_G,inf = {inf:.2f} und ohne sie "
+        "({stelle}); massgebend ist die ungünstigere. Der Erddruck trägt in beiden γ_G,Q. Die "
+        "Tiefe t zählt ab dem Gelände vorn. Wie gross die Kräfte sind, steht in der Herleitung der"
+        " Mauer."):
+        (
+            "Deux combinaisons du mur : son poids une fois avec γ_G,sup = {sup:.2f} et avec "
+            "[Auflast:le] variable sur la semelle, une fois avec γ_G,inf = {inf:.2f} et sans elle "
+            "({stelle}) ; la plus défavorable est déterminante. [Erddruck:Le] porte γ_G,Q dans les"
+            " deux. La profondeur t compte depuis le terrain à l’avant. La grandeur des forces "
+            "figure dans [Herleitung:le] du mur."),
+    "aus Stützmauer «{name}»": "du mur de soutènement « {name} »",
+    "gehört zur Stützmauer «{name}» – dort ändern":
+        "appartient au mur de soutènement « {name} » – à modifier là-bas",
+    (
+        "Aus der Mauer im Gebrauch: die mittlere Pressung in der Sohle, σ = {sigma:.1f} kN/m². Bis"
+        " zur wirksamen Spannung, die der Boden dort vor dem Aushub trug, gerechnet ab dem Gelände"
+        " vorn, σ'_v = {sigma_v:.1f} kN/m², belastet sie ihn wieder, q_W = {q_W:.1f} kN/m²; der "
+        "Rest zum ersten Mal, q_E = {q_E:.1f} kN/m². Die Hinterfüllung neben der Fussplatte "
+        "belastet den Baugrund auch; ihre Setzung rechnet die App nicht."):
+        (
+            "Du mur en service : la pression moyenne dans [Fundamentsohle:le], σ = {sigma:.1f} "
+            "kN/m². Jusqu’à [Spannung:le] effective que [Boden:le] y portait avant l’excavation, "
+            "comptée depuis le terrain à l’avant, σ'_v = {sigma_v:.1f} kN/m², elle le comprime de "
+            "nouveau, q_W = {q_W:.1f} kN/m² ; le reste le comprime pour la première fois, q_E = "
+            "{q_E:.1f} kN/m². Le remblai à côté de la semelle appuie aussi sur [Baugrund:le] ; "
+            "l’app ne calcule pas son [Setzung:sg]."),
+    (
+        "Eine Mauer von 2.5 m im Ruhedruck, unter ihr Ton, der gleich nach dem Bau undrainiert "
+        "trägt. Ihre Fussplatte ist dünn: gegenüber dem Boden ist sie nicht starr. Erfüllt."):
+        (
+            "Un mur de 2.5 m avec [Erddruck:sg] au repos, sous lui de l’argile qui porte à l’état "
+            "non drainé juste après la construction. Sa semelle est mince : vis-à-vis [Boden:du], "
+            "elle n’est pas rigide. Satisfait."),
 }

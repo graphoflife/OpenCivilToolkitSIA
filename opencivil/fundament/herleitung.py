@@ -22,7 +22,7 @@ from opencivil.core.protokoll import Protokoll, Zwischenwerte
 from opencivil.core.sprache import T
 from opencivil.core.wert import Wert
 from opencivil.fundament.geometrie import Form, Geometrie
-from opencivil.fundament.pressung import REFERENZ_EBEN, Pressung
+from opencivil.fundament.pressung import REFERENZ_EBEN, REFERENZ_STEIFIGKEIT, Pressung
 
 if TYPE_CHECKING:
     from opencivil.core.berechnung import Eingaben
@@ -291,6 +291,14 @@ def pressung_schreiben(p: Protokoll, w: Zwischenwerte, druck: Optional[Pressung]
                  Groesse.aus_si(druck.A_gedrueckt, M2), 2)
     p.wert(A_c, titel=T("Gedrückte Fläche der Sohle"))
     return hoch
+
+
+def steifigkeit_schreiben(p: Protokoll, K: Wert, e: "Eingaben", d: Wert, l: Wert) -> None:
+    """Die Zeile der relativen Steifigkeit (:func:`~.pressung.steifigkeit`), mit E_cm und M_E."""
+    p.formel(K, r"\frac{1}{12} \cdot \frac{@E}{@M_E} \cdot \left(\frac{@d}{@l}\right)^{3}",
+             {"E": e["E_cm"], "M_E": e["M_E"], "d": d, "l": l},
+             titel=T("Relative Steifigkeit"), referenz=REFERENZ_STEIFIGKEIT,
+             name="Relative Steifigkeit")
 
 
 def rechnung_schreiben(f: "Betonfundament", b: "Fundamentbefund", e: "Eingaben",

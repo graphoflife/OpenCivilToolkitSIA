@@ -1,5 +1,5 @@
 ---
-erzeugt: 8595ae902519
+erzeugt: 8642371430a6
 art: formel
 tags: [formel]
 normstelle: ["SIA 267:2013, 8.5.2.2, (31)", "SIA 267:2013, 8.5.2.2, (32)"]
@@ -19,6 +19,12 @@ $$
 T_{Rd} = \frac{b \cdot L \cdot s_{u,d}}{\gamma_R}
 $$
 
+*In der Herleitung: «Gleitwiderstand, undrainiert»*
+
+$$
+T_{Rd} = \frac{b' \cdot s_{u,d}}{\gamma_R}
+$$
+
 ## Grössen
 
 | Zeichen | Bedeutung | Einheit | Woher |
@@ -29,6 +35,7 @@ $$
 | $b$ | Breite des Fundaments | m | Vorgabe |
 | $L$ | Länge des Fundaments | m | Vorgabe |
 | $s_{u,d}$ | Undrainierte Scherfestigkeit, Bemessungswert | kPa | [[Bemessungswert der undrainierten Scherfestigkeit]] |
+| $b'$ | Wirksame Breite | m | [[Wirksame Breite der Sohle]] |
 
 ## Beispiel
 
@@ -42,6 +49,12 @@ Mit den Zahlen aus dem Prüfprojekt «Jeder Nachweis»:
 
 $$
 T_{Rd} = \frac{b \cdot L \cdot s_{u,d}}{\gamma_R} = \frac{1.5\,\mathrm{m} \cdot 2\,\mathrm{m} \cdot 26.7\,\mathrm{kPa}}{1.2} = 66.7\,\mathrm{kN}
+$$
+
+Mit den Zahlen aus dem Prüfprojekt «Jeder Nachweis»:
+
+$$
+T_{Rd} = \frac{b' \cdot s_{u,d}}{\gamma_R} = \frac{2.12\,\mathrm{m} \cdot 60\,\mathrm{kPa}}{1.2} = 105.8\,\mathrm{kN}/\mathrm{m}
 $$
 
 ## Im Code

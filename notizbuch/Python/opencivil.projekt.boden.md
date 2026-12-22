@@ -1,5 +1,5 @@
 ---
-erzeugt: 408941cb9342
+erzeugt: d6daedfa1b63
 art: modul
 tags: [modul]
 ---
@@ -102,4 +102,5 @@ Katalogs: ohne Boden.
 - [[opencivil.projekt.grundbruch]]
 - [[opencivil.projekt.pfahl]]
 - [[opencivil.projekt.setzung]]
+- [[opencivil.projekt.stuetzmauer]]
 - [[opencivil.web.dienst]]

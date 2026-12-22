@@ -1,5 +1,5 @@
 ---
-erzeugt: ed7352cc6bb9
+erzeugt: a51fec97a7be
 art: modul
 tags: [modul]
 ---
@@ -187,6 +187,7 @@ widerspricht, etwa ein Beton als Wasser.
 - [[opencivil.web.pfahldaten]]
 - [[opencivil.web.schneewinddaten]]
 - [[opencivil.web.setzungsdaten]]
+- [[opencivil.web.stuetzmauerdaten]]
 
 ## Gebraucht von
 

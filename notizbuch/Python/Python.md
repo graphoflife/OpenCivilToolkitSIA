@@ -1,5 +1,5 @@
 ---
-erzeugt: ce4783039cff
+erzeugt: 964a1d6b66d0
 art: verzeichnis
 tags: [verzeichnis]
 ---
@@ -329,6 +329,7 @@ Je Modul der Bibliothek `opencivil` eine Seite, aus seinen Docstrings: was es ve
       - [[opencivil.projekt.aufbau.balkensystem]] – ein Balkensystem wird Rechnung.
       - [[opencivil.projekt.aufbau.balkensystem3d]] – ein 3D-Balkensystem wird Rechnung.
       - [[opencivil.projekt.aufbau.balkensystem_analytisch]] – ein Balkensystem in Zeichen wird Rechnung.
+      - [[opencivil.projekt.aufbau.bindung]] – was Fundamente und Stützmauer teilen, die Grundbruch und Setzung binden.
       - [[opencivil.projekt.aufbau.boeschung]] – eine Böschung wird Rechnung.
       - [[opencivil.projekt.aufbau.decke]] – eine Decke wird Rechnung.
       - [[opencivil.projekt.aufbau.durchstanzen]] – eine Durchstanzstelle wird Rechnung.
@@ -345,6 +346,7 @@ Je Modul der Bibliothek `opencivil` eine Seite, aus seinen Docstrings: was es ve
       - [[opencivil.projekt.aufbau.querschnittsanalyse]] – ein gezeichneter Querschnitt wird Rechnung.
       - [[opencivil.projekt.aufbau.schnee_wind]] – ein Gebäude mit Schnee und Wind wird Rechnung.
       - [[opencivil.projekt.aufbau.setzung]] – eine Setzungsberechnung wird Rechnung.
+      - [[opencivil.projekt.aufbau.stuetzmauer]] – eine Stützmauer wird Rechnung.
       - [[opencivil.projekt.aufbau.zeichnung]] – was die Zeichnungen in der Ebene gleich lesen.
     - [[opencivil.projekt.aus_schnee_wind]] – eine Last, die aus der App «Schnee und Wind» kommt.
     - [[opencivil.projekt.aus_system]] – was eine Querschnittsanalyse aus einem Balkensystem nimmt.
@@ -358,6 +360,7 @@ Je Modul der Bibliothek `opencivil` eine Seite, aus seinen Docstrings: was es ve
     - [[opencivil.projekt.beispiele_einfach]] – was nur die Sandbox lädt.
     - [[opencivil.projekt.beispiele_fundament]] – die Fundamente des Prüfprojekts.
     - [[opencivil.projekt.beispiele_mauerwerk]] – die Wände des Prüfprojekts.
+    - [[opencivil.projekt.beispiele_stuetzmauer]] – die Stützmauern des Prüfprojekts.
     - [[opencivil.projekt.beispiele_verbund]] – die Querschnitte im Verbund des Pruefprojekts.
     - [[opencivil.projekt.beispielsammlung]] – Beispiele zum Laden in die Sandbox.
     - [[opencivil.projekt.blechdecken]] – eine Blechverbunddecke, wie die Oberflaeche sie beschreibt.
@@ -398,6 +401,7 @@ Je Modul der Bibliothek `opencivil` eine Seite, aus seinen Docstrings: was es ve
     - [[opencivil.projekt.spannglieder]] – ein Spannglied, wie die Oberflaeche es beschreibt.
     - [[opencivil.projekt.stabilitaet]] – ein Fall von Knicken und Kippen, wie die Oberflaeche ihn beschreibt.
     - [[opencivil.projekt.staebe]] – der Baukasten eines Stabwerks, eben und im Raum.
+    - [[opencivil.projekt.stuetzmauer]] – eine Stützmauer, wie die Oberfläche sie beschreibt.
     - [[opencivil.projekt.uebergang_boden]] – der Uebergang 3 → 4: der Boden wird ein Material.
 - [[opencivil.querschnitt]] – die Querschnitte: die Platte und der gezeichnete.
     - [[opencivil.querschnitt.abtrennen]] – was ein Schnitt vom Querschnitt abtrennt.
@@ -463,6 +467,14 @@ Je Modul der Bibliothek `opencivil` eine Seite, aus seinen Docstrings: was es ve
     - [[opencivil.stahlprofile.lage]] – ein Stahlprofil im gezeichneten Querschnitt.
     - [[opencivil.stahlprofile.tabelle]] – welche Stahlprofile es gibt, mit ihren Massen.
     - [[opencivil.stahlprofile.zeilen]] – die Masse der Stahlprofile, Zeile fuer Zeile.
+- [[opencivil.stuetzmauer]] – eine Stützmauer im Schnitt, je Meter.
+    - [[opencivil.stuetzmauer.baugrund]] – die Nachweise einer Stützmauer an der Sohle: Kippen und Kern.
+    - [[opencivil.stuetzmauer.bauteil]] – eine Winkelstützmauer im Rechenwerk.
+    - [[opencivil.stuetzmauer.geometrie]] – die Form einer Winkelstützmauer und ihre Körper.
+    - [[opencivil.stuetzmauer.herleitung]] – wie eine Stützmauer ihre Rechnung aufschreibt.
+    - [[opencivil.stuetzmauer.hilfe]] – was hinter dem Fragezeichen einer Stützmauer steht.
+    - [[opencivil.stuetzmauer.kraefte]] – was auf eine Stützmauer wirkt und was davon an der Sohle ankommt.
+    - [[opencivil.stuetzmauer.uebersicht]] – was über der Nachweistabelle einer Stützmauer steht.
 - [[opencivil.verbund]] – Verbundbau nach SIA 264:2014.
     - [[opencivil.verbund.blechdecke]] – Blechverbunddecken nach SIA 264:2014, 5.4.
     - [[opencivil.verbund.duebel]] – Kopfbolzenduebel nach SIA 264:2014, 6.1.
@@ -495,6 +507,7 @@ Je Modul der Bibliothek `opencivil` eine Seite, aus seinen Docstrings: was es ve
     - [[opencivil.web.server]] – Schlanker HTTP-Server fuer die Oberflaeche.
     - [[opencivil.web.setzungsdaten]] – was die Oberflaeche von einer Setzung zeichnet.
     - [[opencivil.web.speicher]] – was vom letzten Lauf noch gilt.
+    - [[opencivil.web.stuetzmauerdaten]] – was die Oberfläche von einer Stützmauer zeichnet.
     - [[opencivil.web.systemkatalog]] – was die Oberflaeche an einem Balkensystem waehlen laesst.
     - [[opencivil.web.uebersetzt]] – das Uebersetzte fuer den naechsten Start.
     - [[opencivil.web.umschlag]] – wie eine Antwort an die Oberfläche verpackt wird.

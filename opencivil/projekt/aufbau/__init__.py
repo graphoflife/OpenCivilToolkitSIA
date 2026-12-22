@@ -16,7 +16,7 @@ ohne Bewehrung.
 DIE BAUTEILARTEN:
 Platte, Querschnittsanalyse, Schnee und Wind, 2D- und 3D-Balkensystem, Balkensystem analytisch,
 Decke, Durchstanzen, Fachwerkmodell, Mauerwerk, Grundbruch, Setzung, Einzel- und Streifenfundament, Pfahl, Böschung,
-Erddruck und Erdbeben haben je einen Steckbrief
+Erddruck, Stützmauer und Erdbeben haben je einen Steckbrief
 (:class:`Bauteilart`) in :data:`BAUTEILE` -- Liste in der Datei, Klasse der
 Eintraege, Vorsilbe der Kennungen, Namensraum, Baufunktion, die Felder ihrer
 Nachweise. Wer alle Bauteile durchgeht, geht diese Liste durch, auch der
@@ -50,6 +50,7 @@ durchgeht. Je Art ein Modul mit ihrer Baufunktion ``bauen``
 :mod:`~opencivil.projekt.aufbau.pfahl`,
 :mod:`~opencivil.projekt.aufbau.boeschung`,
 :mod:`~opencivil.projekt.aufbau.erddruck`,
+:mod:`~opencivil.projekt.aufbau.stuetzmauer`,
 :mod:`~opencivil.projekt.aufbau.erdbeben`); was mehr als eine braucht, im
 Kern (:mod:`~opencivil.projekt.aufbau.kern`): der Aufbau, das Bauteil, die
 Baustoffe, die Stahlspannungen und der Knickfall. Bis 2026-10-17 stand alles
@@ -81,11 +82,12 @@ from opencivil.projekt.platte import QuerschnittEintrag
 from opencivil.projekt.querschnittsanalyse import QuerschnittsanalyseEintrag
 from opencivil.projekt.schnee_wind import SchneeWindEintrag
 from opencivil.projekt.setzung import SetzungEintrag
+from opencivil.projekt.stuetzmauer import StuetzmauerEintrag
 
 from opencivil.projekt.aufbau import (
     balkensystem, balkensystem3d, balkensystem_analytisch, boeschung, decke, durchstanzen,
     erdbeben, erddruck, fachwerkmodell, fundament, grundbruch, mauerwerk, pfahl, platte,
-    querschnittsanalyse, schnee_wind, setzung,
+    querschnittsanalyse, schnee_wind, setzung, stuetzmauer,
 )
 from opencivil.projekt.aufbau.kern import (
     Aufbau, Bauteil, Befundquelle, baustoff_bauen, ueberschreibungen_setzen,
@@ -100,7 +102,8 @@ __all__ = [
     "ANALYSE", "Aufbau", "BALKENSYSTEM", "BALKENSYSTEM3D", "BALKENSYSTEM_ANALYTISCH", "BAUTEILE",
     "Bauteil", "Bauteilart",
     "DECKE", "DURCHSTANZEN", "EINZELFUNDAMENT", "ERDBEBEN", "ERDDRUCK", "FACHWERKMODELL",
-    "GRUNDBRUCH", "PFAHL", "PLATTE", "SCHNEE_WIND", "SETZUNG", "STREIFENFUNDAMENT", "aufbauen",
+    "GRUNDBRUCH", "PFAHL", "PLATTE", "SCHNEE_WIND", "SETZUNG", "STREIFENFUNDAMENT",
+    "STUETZMAUER", "aufbauen",
 ]
 
 
@@ -378,6 +381,9 @@ BOESCHUNG = Bauteilart("boeschung", "boeschungen", BoeschungEintrag, "n", "boesc
 #: ihre Bemessungswerte stehen als Kennzahlen unter ihr.
 ERDDRUCK = Bauteilart("erddruck", "erddruecke", ErddruckEintrag, "k", "erddruck",
                       T("Erddruck"), erddruck.bauen)
+#: Die Kennungen z1, z2 ...: «s» tragen schon die Betonstaehle -- z wie Zurückhalten.
+STUETZMAUER = Bauteilart("stuetzmauer", "stuetzmauern", StuetzmauerEintrag, "z", "stuetzmauer",
+                         T("Stützmauern"), stuetzmauer.bauen, felder=stuetzmauer.FELDER)
 #: Die Kennungen h1, h2 ...: «e» tragen schon die Decken -- h wie Haus.
 ERDBEBEN = Bauteilart("erdbeben", "erdbeben", ErdbebenEintrag, "h", "erdbeben", "Erdbeben",
                       erdbeben.bauen, felder=erdbeben.FELDER)
@@ -389,11 +395,12 @@ ERDBEBEN = Bauteilart("erdbeben", "erdbeben", ErdbebenEintrag, "h", "erdbeben", 
 #: (:attr:`Bauteilart.danach`). Decke, Durchstanzen, Fachwerkmodell,
 #: Mauerwerk, Grundbruch, Setzung, Pfahl, Böschung und Erddruck lesen nichts von den anderen,
 #: Schnee und Wind auch nicht -- sie stehen vor den Tragwerken, die ihre Lasten tragen.
-#: Ein Fundament bindet einen Grundbruch und Setzungen; sie stehen gleich hinter
-#: ihm (:mod:`~opencivil.projekt.aufbau.fundament`), nach den freien.
+#: Ein Fundament und eine Stützmauer binden einen Grundbruch und Setzungen; sie stehen gleich
+#: hinter ihnen (:mod:`~opencivil.projekt.aufbau.bindung`), nach den freien.
 #: Wer alle Bauteile durchgeht (Lesen, Kennungen, Aufbau, Zwischenspeicher,
 #: Erkennen einer Datei), geht diese Liste durch.
 BAUTEILE: Tuple[Bauteilart, ...] = (PLATTE, ANALYSE, SCHNEE_WIND, BALKENSYSTEM,
                                      BALKENSYSTEM3D, BALKENSYSTEM_ANALYTISCH, DECKE, DURCHSTANZEN, FACHWERKMODELL,
                                      MAUERWERK, GRUNDBRUCH, SETZUNG, EINZELFUNDAMENT,
-                                     STREIFENFUNDAMENT, PFAHL, BOESCHUNG, ERDDRUCK, ERDBEBEN)
+                                     STREIFENFUNDAMENT, PFAHL, BOESCHUNG, ERDDRUCK, STUETZMAUER,
+                                     ERDBEBEN)

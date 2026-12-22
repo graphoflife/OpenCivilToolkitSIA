@@ -7,6 +7,40 @@ Wer das Werkzeug bloss benutzen will, liest [README.md](../../README.md).
 
 ---
 
+## 2026-12-22 · Neue App: Stützmauer, erster Teil – am Baugrund
+
+Eine Winkelstützmauer brauchte bisher drei Apps: Erddruck rechnen, die Kräfte
+von Hand an die Sohle bringen, dort Grundbruch und Gleiten prüfen. Jetzt ist
+es ein Eintrag. Das Beispiel im Startprojekt, 4 m hoch mit 3.1 m breiter
+Sohle auf Moräne: Kippen 2.66, Resultierende im Kern 1.74, Gleiten 1.39,
+Grundbruch 3.12, Setzung 2.3 mm. Der Plan steht in [[Entscheide]], was nach
+Vorgabe gilt, in [[Annahmen]].
+
+Warum so gebaut:
+
+- **Eine lotrechte gedachte Ebene statt der schrägen des Buchs.** Sie geht
+  auch mit mehreren Schichten, mit Wasser und mit einer kurzen Fussplatte,
+  und die App «Erddruck» rechnet sie schon. `tests/test_stuetzmauer.py`
+  vergleicht beide: bei langer Fussplatte sind sie gleich.
+- **Die Wandreibung parallel zum Gelände gibt es nur im Kern.** In der App
+  «Erddruck» wäre sie eine Wahl, die bei einer richtigen Wand nicht stimmt.
+- **Fünf Fälle an der Sohle, keine Kombinationen.** Gewicht ungünstig,
+  Gewicht günstig, Kippen, Kern, Setzung: das Bild zeigt sie zum
+  Umschalten, die Tabelle nebeneinander. Von Hand würde man das Kippen
+  leicht mit den falschen Beiwerten rechnen.
+- **Grundbruch und Setzung binden Fundament und Mauer jetzt gleich,** über
+  ein gemeinsames Modul (`projekt/aufbau/bindung.py`). Vorher stand es beim
+  Fundament.
+- **Die Hinterfüllung trägt vorn nicht mit.** Der Grundbruch zählt die Tiefe
+  ab dem Gelände vorn, und die Schichten darüber fallen für ihn weg.
+
+Nebenbei: beim Kippen und im Kern stand die Ausmitte in m neben ihrer Grenze
+in mm (0.069 m neben 400 mm). Beide stehen jetzt in m, auch am Fundament.
+
+Die Datenfassung steigt auf 12. Eine ältere Datei hat noch keine Mauer.
+
+---
+
 ## 2026-12-22 · Schnee und Wind, dritter Teil: die Last im Tragwerk
 
 Eine Linienlast im 2D- und 3D-Balkensystem und eine Flächenlast in der Decke

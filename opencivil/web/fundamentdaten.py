@@ -276,20 +276,6 @@ def _punkte(polygon) -> List[List[float]]:
 # ===========================================================================
 
 
-def _verlauf(p: Pressung) -> List[List[float]]:
-    """
-    Die Pressung längs x in y = 0, in kN/m²: an den Rändern der Sohle und,
-    wo die Fuge zu klaffen beginnt, dort -- dazwischen ist sie gerade.
-    """
-    rand = p.B_x / 2.0
-    xs = [-rand, rand]
-    if p.k_x != 0.0:
-        null = -p.sigma_0 / p.k_x
-        if -rand < null < rand:
-            xs.insert(1, null)
-    return [[x, p.sigma(x, 0.0) / 1e3] for x in xs]
-
-
 def _faelle(befund: Fundamentbefund, streifen: bool) -> List[Dict[str, Any]]:
     """
     Je Kombination und Gewicht: Name, die Pressung längs x, die gedrückte
@@ -304,7 +290,8 @@ def _faelle(befund: Fundamentbefund, streifen: bool) -> List[Dict[str, Any]]:
             p = fall.pressungen.get(faktor)
             heraus.append({
                 "name": verbunden((fall.name, faktor.beschriftung), " – "),
-                "verlauf": _verlauf(p) if p is not None else [],
+                "verlauf": ([[x, sigma / 1e3] for x, sigma in p.laengs_x()]
+                            if p is not None else []),
                 "gedrueckt": [list(q) for q in p.gedrueckt()] if p is not None else [],
                 "ecken": ([[x, y, p.sigma(x, y) / 1e3] for x, y in p.sohle]
                           if p is not None else []),

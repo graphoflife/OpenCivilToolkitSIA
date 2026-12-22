@@ -36,6 +36,7 @@ from opencivil.projekt.balkensystem_analytisch import BalkensystemAnalytischEint
 from opencivil.projekt.erdbeben import ErdbebenEintrag
 from opencivil.projekt.erddruck import ErddruckEintrag
 from opencivil.projekt.schnee_wind import SchneeWindEintrag
+from opencivil.projekt.stuetzmauer import StuetzmauerEintrag
 from opencivil.projekt.grundbruch import GrundbruchEintrag
 from opencivil.projekt.pfahl import PfahlEintrag
 from opencivil.projekt.lesen import felder_pruefen, inhalt_pruefen
@@ -142,6 +143,9 @@ class Projekt(Baukasten, Beschreibung):
 
     erddruecke: List[ErddruckEintrag] = field(default_factory=list)
     """Wände mit dem Boden dahinter, für ihren Erddruck -- Schichten, Grundwasser und Auflast."""
+
+    stuetzmauern: List[StuetzmauerEintrag] = field(default_factory=list)
+    """Winkelstützmauern mit ihrem Boden, je Meter -- sie binden Grundbruch und Setzung."""
 
     erdbeben: List[ErdbebenEintrag] = field(default_factory=list)
     """Gebäude im Erdbeben, nach dem Ersatzkraftverfahren -- Geschosse, jedes mit seinem Kern."""

@@ -95,7 +95,7 @@ function massstab(e, d) {
 }
 
 /** Was von einem Vieleck dort liegt, wo `f` nicht negativ ist -- `f` linear in [x, z]. */
-function abschneiden(punkte, f) {
+export function abschneiden(punkte, f) {
   const heraus = [];
   punkte.forEach((p, i) => {
     const q = punkte[(i + 1) % punkte.length];
@@ -141,7 +141,7 @@ function umbrochen(satz, zeichen) {
 // ===========================================================================
 
 /** Die Farbe einer Schicht: die ihres Bodens, nach seiner Stelle unter den Böden -- ohne Boden grau. */
-function farbe(schicht) {
+export function bodenfarbe(schicht) {
   const i = materialien('boden').findIndex((b) => b.kennung === schicht.boden);
   return i < 0 ? 'ed-schicht-ohne' : `bo-schicht ist-farbe-${i % FARBEN}`;
 }
@@ -169,7 +169,7 @@ function situationsbild(e, d, mitKeil) {
   // -- Die Schichten, in der Farbe ihres Bodens, und ihre Grenzen -----------
   const schichten = lagen(e.schichten).filter(({ z_o: zo }) => zo < m.H);
   schichten.forEach(({ schicht, z_o: zo, z_u: zu }, i) => {
-    zeichne(imModell(imBoden(m, i ? zo : m.zOben, Math.min(zu, m.H)), farbe(schicht)));
+    zeichne(imModell(imBoden(m, i ? zo : m.zOben, Math.min(zu, m.H)), bodenfarbe(schicht)));
   });
   schichten.slice(0, -1).forEach(({ z_u: zu }) => {
     if (zu > 0 && zu < m.H) zeichne(linie([punkt([m.wand(zu), zu]), punkt([bisGelaende(m, zu), zu])], 'ed-grenze'));

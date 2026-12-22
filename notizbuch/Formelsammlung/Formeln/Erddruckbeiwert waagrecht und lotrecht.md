@@ -1,5 +1,5 @@
 ---
-erzeugt: 595fe1ea9d5d
+erzeugt: 9ea0ea557197
 art: formel
 tags: [formel]
 normstelle: "Kap. 9.3.13"
@@ -20,6 +20,7 @@ $$
 ## Themen
 
 - [[Erddruck]]
+- [[Stützmauer]]
 
 <!-- Ab hier von Hand: bleibt beim Neuerzeugen erhalten -->
 

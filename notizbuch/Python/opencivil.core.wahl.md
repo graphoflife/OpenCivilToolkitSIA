@@ -1,5 +1,5 @@
 ---
-erzeugt: 1a2ea2ef456c
+erzeugt: 06849802e3b6
 art: modul
 tags: [modul]
 ---
@@ -125,6 +125,7 @@ einmal.
 - [[opencivil.stabwerk.modell]]
 - [[opencivil.stahlbau.stabilitaet]]
 - [[opencivil.stahlprofile.bleche]]
+- [[opencivil.stuetzmauer.kraefte]]
 - [[opencivil.verbund.blechdecke]]
 - [[opencivil.verbund.duebel]]
 - [[opencivil.web.analytischdaten]]
@@ -143,4 +144,5 @@ einmal.
 - [[opencivil.web.qakatalog]]
 - [[opencivil.web.schneewinddaten]]
 - [[opencivil.web.setzungsdaten]]
+- [[opencivil.web.stuetzmauerdaten]]
 - [[opencivil.web.systemkatalog]]

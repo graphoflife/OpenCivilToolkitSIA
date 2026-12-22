@@ -63,9 +63,10 @@ def bauteile(beschreibung: dict) -> int:
     """
     Wie viele Bauteile die Beschreibung hat -- jedes hat seinen Platz im
     Speicher. Gezaehlt, nicht festgeschrieben: wer das Beispiel um eine App
-    erweitert, muss hier nichts nachziehen.
+    erweitert, muss hier nichts nachziehen. Auch der Grundbruch und die
+    Setzung, die eine Stützmauer bindet, haben ihren.
     """
-    return len(Projekt.aus_dict(beschreibung).bauteile())
+    return len(Projekt.aus_dict(beschreibung).aufbauen().bauteile())
 
 
 def rechnen(beschreibung: dict, *, frisch: bool):

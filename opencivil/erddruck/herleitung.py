@@ -80,17 +80,21 @@ def annahmen(wand: Wand) -> List[str]:
     return saetze
 
 
-def schreiben(p: Protokoll, befund: Befund, basis: str) -> None:
+def schreiben(p: Protokoll, befund: Befund, basis: str, *, im_bauteil: bool = False) -> None:
     """
     Die ganze Herleitung -- nichts davon geht in den Befund ein, also still
     gar keine. ``basis``: die Kennung der Wand, unter der die Zwischenwerte
-    der Bemessung stehen.
+    der Bemessung stehen. ``im_bauteil``: wo der Erddruck ein Schritt in der
+    Rechnung eines Bauteils ist, einer Stützmauer etwa -- ohne die
+    Gleitfläche, die nur fürs Bild da ist, ohne die Bemessungswerte des
+    Erddrucks, der dort mit eigenen Beiwerten zählt, und ohne Annahmen und
+    was zu bedenken bleibt: das sagt das Bauteil selbst, einmal für alle.
     """
     if p.still:
         return
     wand = befund.wand
     p.titel(T("Wand und Boden"), ebene=3)
-    for satz in annahmen(wand):
+    for satz in () if im_bauteil else annahmen(wand):
         p.annahme(satz)
     p.tabelle(*_wandtabelle(wand), titel=T("Wand"))
     p.text(_art_satz(wand))
@@ -101,12 +105,14 @@ def schreiben(p: Protokoll, befund: Befund, basis: str) -> None:
     if not befund.gerechnet:
         return
     _beiwerte(p, befund)
-    if befund.wand.art is not Erddruckart.RUHE:
+    if not im_bauteil and befund.wand.art is not Erddruckart.RUHE:
         _gleitflaeche(p, befund)
     _verlauf(p, befund)
     _resultierende(p, befund)
-    _bemessung(p, befund, Zwischenwerte(basis))
-    _hinweise(p, befund)
+    if not im_bauteil or wand.art is Erddruckart.PASSIV:
+        _bemessung(p, befund, Zwischenwerte(basis))
+    if not im_bauteil:
+        _hinweise(p, befund)
 
 
 # ===========================================================================
@@ -139,6 +145,10 @@ def _art_satz(wand: Wand) -> str:
                                   "zwischen aktivem Erddruck und Ruhedruck.", mu=wand.mu),
            Erddruckart.RUHE: T("Gerechnet wird der Ruhedruck."),
            Erddruckart.PASSIV: T("Gerechnet wird der Erdwiderstand.")}[wand.art]
+    if wand.im_boden:
+        return verbunden((art, T("Die «Wand» ist eine gedachte Ebene im Boden: dort reibt Boden "
+                                 "auf Boden, und der Erddruck wirkt parallel zum Gelände, δ = β "
+                                 "({kap}).", kap=normstelle("Kap. 9.3.17"))))
     reibung = {Wandreibung.RAU: T("Die Wand ist rau: δ = 2/3 · φ'_k beim aktiven Erddruck, δ = β "
                                   "beim Ruhedruck, δ = −φ'_k / 2 beim Erdwiderstand ({stelle}).",
                                   stelle=regeln.SIA_WANDREIBUNG),

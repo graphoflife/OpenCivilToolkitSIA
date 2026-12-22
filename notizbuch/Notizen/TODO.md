@@ -276,19 +276,17 @@ Die alte Liste mit allem Erledigten steht in git:
 
 ## Als Nächstes: neue Apps
 
-Je App zuerst ein Plan, den der Benutzer freigibt (2026-12-22): als Nächstes
-kommt «Stützmauer».
+Je App zuerst ein Plan, den der Benutzer freigibt (2026-12-22).
 
 - [ ] **Kombinationen, die sich aus den ψ selbst bilden,** und dazu die
       Nutzlasten nach Kategorie (SIA 260:2013, Tabelle 2; SIA 261:2020,
       Kap. 8). Heute legt man Lastfälle und Kombinationen von Hand an; die
       ψ des Schnees stehen schon in der App «Schnee und Wind».
 
-- [ ] **Stützmauer.** Eine Winkelstützmauer aus Stahlbeton, wahlweise
-      eine Schwergewichtsmauer. Ein Eintrag rechnet Erddruck, Gleiten,
-      Kippen, Grundbruch und die Bewehrung der Wand. Er setzt fast nur
-      zusammen, was es seit Fassung 1.4 gibt: Erddruck, Streifenfundament,
-      Grundbruch. Mittel. SIA 267, SIA 262 und das Buch.
+- [ ] **Stützmauer, zweiter und dritter Teil.** Der erste, die
+      Winkelstützmauer am Baugrund, ist gebaut (2026-12-22). Es fehlen die
+      Bewehrung von Wand und Fussplatte und die Schwergewichtsmauer; der
+      Plan ist freigegeben, siehe [[Entscheide]].
 
 - [ ] **Verbindungen.** Im Holzbau nach SIA 265 Stabdübel, Schrauben und
       Nägel; im Stahlbau nach SIA 263 Schrauben, Schweissnähte,
@@ -319,6 +317,12 @@ kommt «Stützmauer».
 ---
 
 ## Noch nicht gebaut
+
+- [ ] **Stützmauer, was der Plan weglässt:** der Geländebruch mit der Mauer
+      (heute ein Hinweis auf die App «Böschung»), Anker, ein Zahn unter der
+      Sohle, das Erdbeben, eine abgestufte Bewehrung, die Ausbildung der
+      Ecke, Gelände, das hinter der Mauer fällt, und die Setzung aus der
+      Hinterfüllung neben der Fussplatte.
 
 - [ ] **Wind auf offene Hallen, Vordächer, Sheddächer und Hochhäuser**
       (SIA 261:2020, Anhang C, übrige Tabellen) und die Reibung längs

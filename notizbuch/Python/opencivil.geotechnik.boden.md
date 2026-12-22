@@ -1,5 +1,5 @@
 ---
-erzeugt: d03804392b91
+erzeugt: 22330bda81c1
 art: modul
 tags: [modul]
 ---
@@ -79,3 +79,4 @@ def rechne(self, e: Eingaben, p: Protokoll) -> Mapping[str, Groesse]
 - [[opencivil.geotechnik.fundament]]
 - [[opencivil.geotechnik.setzung]]
 - [[opencivil.pfahl.pfahl]]
+- [[opencivil.stuetzmauer.bauteil]]

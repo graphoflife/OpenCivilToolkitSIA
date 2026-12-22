@@ -1,5 +1,5 @@
 ---
-erzeugt: 86dd266277d3
+erzeugt: bb3463ef034c
 art: formel
 tags: [formel]
 normstelle: ["Kap. 9.2.8", "Kap. 9.2.17"]
@@ -13,7 +13,7 @@ $$
 \sigma_{v,0} = \gamma \cdot t + q_{Ed}
 $$
 
-*In der Herleitung: «Überlagerung auf Höhe der Sohle, Lage 1: Grundwasser über der Sohle»*
+*In der Herleitung: «Überlagerung auf Höhe der Sohle, Lage 2: Grundwasser auf Höhe der Sohle»*
 
 $$
 \sigma_{v,0} = \gamma \cdot t_1 + \gamma' \cdot \left(t - t_1\right) + q_{Ed}
@@ -37,13 +37,13 @@ $$
 \sigma_{v,0} = \gamma \cdot t + q_{Ed} = 21\,\mathrm{kN}/\mathrm{m}^{3} \cdot 1.2\,\mathrm{m} + 0\,\mathrm{kPa} = 25.2\,\mathrm{kPa}
 $$
 
-Mit den Zahlen aus dem Prüfprojekt «Jeder Nachweis»:
+Mit den Zahlen aus dem Beispielprojekt:
 
 $$
 \begin{aligned}
   \sigma_{v,0} &= \gamma \cdot t_1 + \gamma' \cdot \left(t - t_1\right) + q_{Ed} \\
-  &= 20\,\mathrm{kN}/\mathrm{m}^{3} \cdot 0.4\,\mathrm{m} + 11\,\mathrm{kN}/\mathrm{m}^{3} \cdot \left(1\,\mathrm{m} - 0.4\,\mathrm{m}\right) + 0\,\mathrm{kPa} \\
-  &= 14.6\,\mathrm{kPa}
+  &= 22\,\mathrm{kN}/\mathrm{m}^{3} \cdot 1\,\mathrm{m} + 13\,\mathrm{kN}/\mathrm{m}^{3} \cdot \left(1\,\mathrm{m} - 1\,\mathrm{m}\right) + 0\,\mathrm{kPa} \\
+  &= 22\,\mathrm{kPa}
 \end{aligned}
 $$
 

@@ -1,5 +1,5 @@
 ---
-erzeugt: a297b7b6e7ff
+erzeugt: 5872555b3af2
 art: modul
 tags: [modul]
 ---
@@ -39,6 +39,7 @@ Browser laedt, samt dem Notizbuch.
 - [[opencivil.web.server]] – Schlanker HTTP-Server fuer die Oberflaeche.
 - [[opencivil.web.setzungsdaten]] – was die Oberflaeche von einer Setzung zeichnet.
 - [[opencivil.web.speicher]] – was vom letzten Lauf noch gilt.
+- [[opencivil.web.stuetzmauerdaten]] – was die Oberfläche von einer Stützmauer zeichnet.
 - [[opencivil.web.systemkatalog]] – was die Oberflaeche an einem Balkensystem waehlen laesst.
 - [[opencivil.web.uebersetzt]] – das Uebersetzte fuer den naechsten Start.
 - [[opencivil.web.umschlag]] – wie eine Antwort an die Oberfläche verpackt wird.

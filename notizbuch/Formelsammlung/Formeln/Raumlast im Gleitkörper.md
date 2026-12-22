@@ -1,5 +1,5 @@
 ---
-erzeugt: afa8e78b36e9
+erzeugt: b7fc9cd92fbd
 art: formel
 tags: [formel]
 normstelle: "Kap. 9.2.8"
@@ -34,10 +34,10 @@ $$
 \gamma_G = \gamma = 21\,\mathrm{kN}/\mathrm{m}^{3}
 $$
 
-Mit den Zahlen aus dem Prüfprojekt «Jeder Nachweis»:
+Mit den Zahlen aus dem Beispielprojekt:
 
 $$
-\gamma_G = \gamma' = 12\,\mathrm{kN}/\mathrm{m}^{3}
+\gamma_G = \gamma' = 13\,\mathrm{kN}/\mathrm{m}^{3}
 $$
 
 ## Gebraucht von

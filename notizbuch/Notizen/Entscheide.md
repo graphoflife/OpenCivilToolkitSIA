@@ -6,6 +6,32 @@ Was der Benutzer zu den grossen Plänen festgelegt hat, aus der alten Liste
 
 ---
 
+## Stützmauer (2026-12-22)
+
+Vom Benutzer am 2026-12-22 als Plan freigegeben, in drei Teilen mit je
+eigenem Commit: die Winkelstützmauer am Baugrund, ihre Bewehrung, die
+Schwergewichtsmauer.
+
+- **Keine Kombinationen von Hand:** die App bildet sie selbst.
+- **Der Erddruck auf eine gedachte lotrechte Ebene** am hinteren Ende der
+  Fussplatte, parallel zum Gelände; der Boden davor ist Gewicht. Das Buch
+  (Kap. 9.3.17) nimmt eine schräge Ebene.
+- **Zwei Erddrücke:** aktiv für die Standsicherheit, erhöht aktiv für den
+  Gebrauch und die Bewehrung (SIA 267, 12.4.3.2 und 12.4.3.3); beide
+  umstellbar.
+- **Beiwerte** nach SIA 260, Tabelle 1, und SIA 267, 12.5.2.4: Erddruck
+  1.35, Gewicht 1.35 oder 1.0, beim Kippen 0.9. Die veränderliche Auflast
+  über der Fussplatte zählt nur, wo sie schadet.
+- **Der Erdwiderstand vor dem Fuss** zählt nur auf Wunsch, durch 1.4.
+- **Grundbruch und Setzung** gebunden wie beim Streifenfundament.
+- **Schwergewichtsmauer:** unbewehrt, Rückseite geneigt möglich, der
+  Erddruck direkt auf der Rückseite; in der Mauer Pressung, Klaffen der
+  Fuge und Abscheren, wo die Norm schweigt «nach Vorgabe».
+- **Nicht dabei:** Geländebruch, Anker, Zahn, Erdbeben, abgestufte
+  Bewehrung, Ausbildung der Ecke ([[TODO]]).
+
+---
+
 ## Schnee und Wind (2026-12-22)
 
 Vom Benutzer am 2026-12-22 als Plan freigegeben, in drei Teilen mit je

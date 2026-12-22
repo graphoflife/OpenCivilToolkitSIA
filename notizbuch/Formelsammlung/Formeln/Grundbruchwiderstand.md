@@ -1,5 +1,5 @@
 ---
-erzeugt: 669b51844486
+erzeugt: bb6031231938
 art: formel
 tags: [formel]
 normstelle: "Kap. 9.2.11; SIA 267:2013, 8.5.2.1, (29); 8.5.3.5"
@@ -37,10 +37,10 @@ $$
 N_{Rd} = \frac{\max\left[0;\ \sigma_f\right] \cdot b \cdot L}{\gamma_R} = \frac{\max\left[0;\ 568.8\,\mathrm{kPa}\right] \cdot 2\,\mathrm{m} \cdot 2.5\,\mathrm{m}}{1.2} = 2369.8\,\mathrm{kN}
 $$
 
-Mit den Zahlen aus dem Prüfprojekt «Jeder Nachweis»:
+Mit den Zahlen aus dem Beispielprojekt:
 
 $$
-N_{Rd} = \frac{\max\left[0;\ \sigma_f\right] \cdot b'}{\gamma_R} = \frac{\max\left[0;\ 42.7\,\mathrm{kPa}\right] \cdot 0.68\,\mathrm{m}}{1.2} = 24.2\,\mathrm{kN}/\mathrm{m}
+N_{Rd} = \frac{\max\left[0;\ \sigma_f\right] \cdot b'}{\gamma_R} = \frac{\max\left[0;\ 518.9\,\mathrm{kPa}\right] \cdot 2.86\,\mathrm{m}}{1.2} = 1235.9\,\mathrm{kN}/\mathrm{m}
 $$
 
 ## Im Code

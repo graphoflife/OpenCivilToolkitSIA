@@ -23,12 +23,13 @@ class TestUrteilsraum(unittest.TestCase):
         # Nur Platten: um sie geht es hier. Der Unterzug des Beispiels hat
         # seinen eigenen Namensraum und zählte sonst bei keiner mit -- und der
         # Rahmen, der seinen Querschnitt nimmt, geht mit ihm. Das Fundament
-        # ebenso, mit seiner Setzung, und der Pfahl.
+        # ebenso, mit seiner Setzung, der Pfahl und die Stützmauer.
         projekt.querschnittsanalysen = []
         projekt.balkensysteme = []
         projekt.grundbrueche = []
         projekt.setzungen = []
         projekt.pfaehle = []
+        projekt.stuetzmauern = []
         zweite = Projekt.aus_dict(json.loads(json.dumps(projekt.als_dict()))).querschnitt("q1")
         zweite.kennung, zweite.name = "q2", "Decke über 1. OG"
         projekt.querschnitte.append(zweite)
@@ -375,29 +376,32 @@ class TestAngabengruppen(unittest.TestCase):
         gruppen = self.gruppen()
         # Zwei Kästen der Platte, einer des Unterzugs, vier des Fundaments,
         # sechs seiner Setzung, acht des Pfahls, fünf des Wohnhauses,
-        # dazu einer seines Kerns, drei der Halle im Schnee, und je fünf der
-        # beiden Wände im Erddruck
+        # dazu einer seines Kerns, drei der Halle im Schnee, je fünf der
+        # beiden Wände im Erddruck, acht der Stützmauer und die ihres
+        # Grundbruchs und ihrer Setzung
         # -- das «Fundament» der Setzung heisst wie das des Grundbruchs, die
         # dritte Schicht des Pfahls wie die der Setzung, die Schichten der
         # Kellerwand wie die des Pfahls, ihr Grundwasser wie das des Pfahls,
         # der Querschnitt des Kerns wie der des Unterzugs; sie stehen hier je
         # in einer Liste.
         self.assertEqual(sorted(gruppen),
-                         ["Abmessungen – Beton C30/37", "Bemessung", "Boden",
-                          "Bruttoquerschnitt", "Dach", "Fundament", "Gebäude", "Gelände und Auflast",
+                         ["Abmessungen – Beton C30/37", "Baugrund", "Beiwerte", "Bemessung", "Boden",
+                          "Bruttoquerschnitt", "Dach", "Erddruck", "Form", "Fundament", "Gebäude", "Gelände und Auflast",
                           "Gelände und Grundwasser", "Geschoss 1: EG",
                           "Geschoss 2: 1. OG", "Geschoss 3: 2. OG", "Geschoss 4: Dach",
-                          "Grundwasser", "Kern «Kern aus vier Wänden»", "Nachweis", "Ort", "Pfahl",
+                          "Grundwasser", "Kern «Kern aus vier Wänden»", "Last am Kopf", "Nachweis", "Ort", "Pfahl",
                           "Pressung in der Sohle",
                           "Querlast", "Querschnitt", "Schicht 1: Auffüllung",
                           "Schicht 1: Kies, sandig", "Schicht 1: Moräne",
-                          "Schicht 2: Kies, sandig", "Schicht 2: Silt, tonig",
-                          "Schicht 3: Moräne", "Sohlreibung", "Verhaltensbeiwert", "Wand", "Wind",
+                          "Schicht 2: Kies, sandig", "Schicht 2: Moräne",
+                          "Schicht 2: Silt, tonig", "Schicht 3: Moräne", "Sohlreibung", "Verhaltensbeiwert", "Wand", "Wind",
                           "Äusserer Widerstand", "Überdeckungen"])
         self.assertEqual(gruppen["Fundament"],
                          ["Breite des Fundaments", "Länge des Fundaments",
                           "Tiefe der Sohle unter Terrain", "Neigung der Sohle",
-                          "Breite des Fundaments", "Länge des Fundaments"])
+                          "Breite des Fundaments", "Länge des Fundaments",
+                          "Breite des Fundaments", "Tiefe der Sohle unter Terrain",
+                          "Neigung der Sohle", "Breite des Fundaments"])
         self.assertEqual(gruppen["Schicht 2: Silt, tonig"],
                          ["Dicke der Schicht 2",
                           "M_E-Wert der Schicht 2, Erstbelastung, «Silt, tonig»",
@@ -627,6 +631,17 @@ class TestAngabengruppen(unittest.TestCase):
             *(f"erddruck.k1.{n}_{i}" for i in (1, 2)
               for n in ("d", "gamma", "gamma_g", "phi_k", "c_k")),
             *(f"erddruck.k2.{n}_1" for n in ("d", "gamma", "gamma_g", "phi_k", "c_k")),
+            *(f"stuetzmauer.z1.{n}" for n in (
+                "H", "d_o", "d_u", "h_F", "l_V", "l_H", "beta", "q_G", "q_Q", "t", "N_G", "H_G",
+                "M_G", "N_Q", "H_Q", "M_Q", "mu", "gamma_G_sup", "gamma_G_inf", "gamma_G_kipp",
+                "gamma_Q", "gamma_GQ", "psi", "M_E")),
+            *(f"stuetzmauer.z1.{n}_{i}" for i in (1, 2)
+              for n in ("d", "gamma", "gamma_g", "phi_k", "c_k")),
+            *(f"grundbruch.g2.{n}" for n in (
+                "phi_k", "gamma_phi", "c_k", "gamma_c", "gamma", "gamma_g", "b", "t",
+                "alpha", "t1", "beta", "q_Ed", "delta_faktor", "gamma_R")),
+            *(f"setzung.w2.{n}" for n in ("B", "q_W", "q_E", "s_zul", "dz", "d_1", "M_E_1",
+                                          "M_E_strich_1")),
         })
 
 

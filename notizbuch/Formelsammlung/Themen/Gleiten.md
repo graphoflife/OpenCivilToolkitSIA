@@ -1,10 +1,10 @@
 ---
-erzeugt: b56de6062c9d
+erzeugt: e1625315d1a5
 art: thema
 tags: [thema]
 ---
 > [!abstract] Grundbruch
-> 4 Formeln, in der Folge, in der gerechnet wird.
+> 6 Formeln, in der Folge, in der gerechnet wird.
 
 ## Was die Rechnung dazu sagt
 
@@ -16,6 +16,8 @@ Die Kraft T in der Sohle muss die Sohlfuge aufnehmen: drainiert durch Reibung zw
 2. [[Bemessungswert des Sohlreibungswinkels]]
 3. [[Gleitwiderstand]]
 4. [[Erfüllungsgrad]]
+5. [[Ausmitte an der Sohle]]
+6. [[Wirksame Breite der Sohle]]
 
 <!-- Ab hier von Hand: bleibt beim Neuerzeugen erhalten -->
 

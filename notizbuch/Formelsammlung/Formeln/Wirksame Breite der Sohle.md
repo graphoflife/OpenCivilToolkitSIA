@@ -1,5 +1,5 @@
 ---
-erzeugt: 857d5f99c4ca
+erzeugt: 8cc6514524a0
 art: formel
 tags: [formel]
 normstelle: "SIA 267:2013, Figur 4"
@@ -22,15 +22,17 @@ $$
 
 ## Beispiel
 
-Mit den Zahlen aus dem Prüfprojekt «Jeder Nachweis»:
+Mit den Zahlen aus dem Beispielprojekt:
 
 $$
-b' = b - 2 \cdot \left|e_b\right| = 1\,\mathrm{m} - 2 \cdot \left|0.159\,\mathrm{m}\right| = 0.68\,\mathrm{m}
+b' = b - 2 \cdot \left|e_b\right| = 3.1\,\mathrm{m} - 2 \cdot \left|0.121\,\mathrm{m}\right| = 2.86\,\mathrm{m}
 $$
 
 ## Gebraucht von
 
+- [[Gleitwiderstand]]
 - [[Grundbruchwiderstand]]
+- [[Lastneigungsfaktor i_c]]
 - [[Lastneigungsfaktor i_q]]
 - [[Lastneigungsfaktor i_γ]]
 
@@ -41,6 +43,7 @@ $$
 ## Themen
 
 - [[Grundbruch]]
+- [[Gleiten]]
 
 <!-- Ab hier von Hand: bleibt beim Neuerzeugen erhalten -->
 

@@ -1,5 +1,5 @@
 ---
-erzeugt: 6d3cabe36bd7
+erzeugt: 5ce7e460cffc
 art: modul
 tags: [modul]
 ---
@@ -42,6 +42,7 @@ def raumlast(praefix: str, abschnitt: Abschnitt, wasser: Baustoff) -> Tuple[Wert
 - [[opencivil.erddruck.werk]]
 - [[opencivil.geotechnik.fundament]]
 - [[opencivil.pfahl.pfahl]]
+- [[opencivil.stuetzmauer.bauteil]]
 
 ## Formeln aus diesem Modul
 

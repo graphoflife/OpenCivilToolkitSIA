@@ -1,5 +1,5 @@
 ---
-erzeugt: db91fcc0f343
+erzeugt: 3c063e2ed9b5
 art: modul
 tags: [modul]
 ---
@@ -36,12 +36,16 @@ Was das Werkzeug für diese Wand annimmt, je als Satz.
 ### schreiben
 
 ```python
-def schreiben(p: Protokoll, befund: Befund, basis: str) -> None
+def schreiben(p: Protokoll, befund: Befund, basis: str, *, im_bauteil: bool=False) -> None
 ```
 
 Die ganze Herleitung – nichts davon geht in den Befund ein, also still
 gar keine. `basis`: die Kennung der Wand, unter der die Zwischenwerte
-der Bemessung stehen.
+der Bemessung stehen. `im_bauteil`: wo der Erddruck ein Schritt in der
+Rechnung eines Bauteils ist, einer Stützmauer etwa – ohne die
+Gleitfläche, die nur fürs Bild da ist, ohne die Bemessungswerte des
+Erddrucks, der dort mit eigenen Beiwerten zählt, und ohne Annahmen und
+was zu bedenken bleibt: das sagt das Bauteil selbst, einmal für alle.
 
 ### _wandtabelle
 
@@ -193,6 +197,7 @@ Was zu bedenken bleibt – je Art.
 ## Gebraucht von
 
 - [[opencivil.erddruck.werk]]
+- [[opencivil.stuetzmauer.herleitung]]
 
 ## Formeln aus diesem Modul
 

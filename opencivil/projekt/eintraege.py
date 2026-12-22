@@ -175,7 +175,7 @@ class Beschreibung:
     def gebunden(self) -> Dict[str, Any]:
         """
         Die Eintraege anderer Apps, die er bindet, je Kennung -- keine, ausser
-        beim Fundament: einen Grundbruch und Setzungen
+        beim Fundament und bei der Stützmauer: einen Grundbruch und Setzungen
         (:meth:`~opencivil.projekt.fundament.Fundamenteintrag.gebunden`).
         Gespeichert wird nur ihre Kennung; gebaut werden sie im Aufbau.
         """

@@ -1,5 +1,5 @@
 ---
-erzeugt: 945cc1f842b7
+erzeugt: 13422cabc169
 art: formel
 tags: [formel]
 normstelle: "SIA 267:2013, 8.5.3.6, (38)"
@@ -10,21 +10,21 @@ normstelle: "SIA 267:2013, 8.5.3.6, (38)"
 *In der Herleitung: «Grenzausmitte: die doppelte Kernweite»*
 
 $$
-e_{gr} = \frac{b}{3}
+e_{gr} = \frac{B}{3}
 $$
 
 ## Grössen
 
 | Zeichen | Bedeutung | Einheit | Woher |
 | --- | --- | --- | --- |
-| $b$ | Breite des Fundaments | m | Vorgabe |
+| $B$ | Breite der Sohle | m | [[Breite der Sohle einer Winkelstützmauer]], Vorgabe |
 
 ## Beispiel
 
-Mit den Zahlen aus dem Prüfprojekt «Jeder Nachweis»:
+Mit den Zahlen aus dem Beispielprojekt:
 
 $$
-e_{gr} = \frac{b}{3} = \frac{1\,\mathrm{m}}{3} = 0.333\,\mathrm{m}
+e_{gr} = \frac{B}{3} = \frac{3.1\,\mathrm{m}}{3} = 1.033\,\mathrm{m}
 $$
 
 ## Im Code

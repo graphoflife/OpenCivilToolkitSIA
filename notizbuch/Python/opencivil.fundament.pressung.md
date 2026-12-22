@@ -1,5 +1,5 @@
 ---
-erzeugt: 01c0440b3733
+erzeugt: ba2e315fa600
 art: modul
 tags: [modul]
 ---
@@ -166,6 +166,16 @@ def klafft(self) -> bool
 def A_gedrueckt(self) -> float
 ```
 
+#### Pressung.laengs_x
+
+```python
+def laengs_x(self) -> List[Punkt]
+```
+
+Die Pressung längs x in y = 0, je Punkt x und σ: an den Rändern der
+Sohle und, wo die Fuge zu klaffen beginnt, dort – dazwischen ist sie
+gerade.
+
 #### Pressung.ueber
 
 ```python
@@ -258,4 +268,8 @@ Die relative Steifigkeit `K = (1/12) · (E/M_E) · (d/l)³` des Buchs
 - [[opencivil.fundament.herleitung]]
 - [[opencivil.fundament.schnitte]]
 - [[opencivil.fundament.uebersicht]]
+- [[opencivil.projekt.aufbau.stuetzmauer]]
+- [[opencivil.stuetzmauer.bauteil]]
+- [[opencivil.stuetzmauer.herleitung]]
+- [[opencivil.stuetzmauer.kraefte]]
 - [[opencivil.web.fundamentdaten]]

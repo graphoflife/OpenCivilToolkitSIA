@@ -27,7 +27,7 @@ from opencivil.decke.schnitt import BALKENGROESSEN
 from opencivil.fachwerkmodell.verfahren import Verfahren
 from opencivil.projekt import beispiele_analysen as analysen
 from opencivil.projekt import beispiele_boeschung as boeschung
-from opencivil.projekt import beispiele_fundament
+from opencivil.projekt import beispiele_fundament, beispiele_stuetzmauer
 from opencivil.projekt import beispiele_mauerwerk as mauerwerk
 from opencivil.projekt import beispiele_verbund as verbund
 from opencivil.projekt.balkensystem import DIAGRAMMGROESSEN
@@ -154,6 +154,15 @@ def beispiel() -> Projekt:
     keller.schicht(T("Kies, sandig"), d=2.5, boden=kies.kennung)
     mauer = projekt.erddruck(T("Stützmauer"), art="passiv", H=1.5)
     mauer.schicht(T("Moräne"), d=2.0, boden=moraene.kennung)
+    # Und eine Winkelstützmauer von 4 m im Kies, gegründet auf der Moräne,
+    # auf dem Gelände Verkehr, hinter ihr eine Drainage -- grün, wie der
+    # Rest; am knappsten im Gleiten.
+    winkel = projekt.stuetzmauer(T("Winkelstützmauer"), l_H=2.1)
+    winkel.schicht(T("Kies, sandig"), d=3.4, boden=kies.kennung)
+    winkel.schicht(T("Moräne"), d=6.0, boden=moraene.kennung)
+    # Ihr Grundbruch und ihre Setzung bekommen ihre Kennungen gleich, wie
+    # nach jeder Tat in der Seite.
+    projekt.gebundene_vergeben()
     # Und die Schneelast auf einer Halle mit Satteldach auf 600 m, links flach
     # genug, dass der Schnee ganz liegen bleibt, rechts so steil, dass die
     # Hälfte abgleitet.
@@ -406,9 +415,10 @@ def pruefprojekt() -> Projekt:
     p.querschnittsanalysen.append(verbund.rohr(p.freie_kennung("a")))
     p.querschnittsanalysen.append(verbund.blechdecke(p.freie_kennung("a")))
     p.querschnittsanalysen.append(verbund.hinterschnittene_blechdecke(p.freie_kennung("a")))
-    # Die Fundamente ganz zuletzt, mit ihren eigenen Böden: so behält jedes
+    # Die Fundamente ganz zuletzt, und nach ihnen die Stützmauern, mit ihren eigenen Böden: so behält jedes
     # Material davor seine Kennung.
     beispiele_fundament.fundamente(p)
+    beispiele_stuetzmauer.stuetzmauern(p)
     return p
 
 

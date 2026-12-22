@@ -185,6 +185,24 @@
       "bereich": "Erddruck"
     },
     {
+      "name": "Stützmauer",
+      "pfad": "Formelsammlung/Themen/Stützmauer.md",
+      "art": "thema",
+      "bereich": "Stützmauern"
+    },
+    {
+      "name": "Kippen",
+      "pfad": "Formelsammlung/Themen/Kippen.md",
+      "art": "thema",
+      "bereich": "Grundbruch"
+    },
+    {
+      "name": "Resultierende im Kern",
+      "pfad": "Formelsammlung/Themen/Resultierende im Kern.md",
+      "art": "thema",
+      "bereich": "Stützmauern"
+    },
+    {
       "name": "Erdbeben",
       "pfad": "Formelsammlung/Themen/Erdbeben.md",
       "art": "thema",
@@ -357,18 +375,6 @@
       "pfad": "Formelsammlung/Themen/Fachwerkmodell.md",
       "art": "thema",
       "bereich": "Fachwerkmodelle"
-    },
-    {
-      "name": "Kippen",
-      "pfad": "Formelsammlung/Themen/Kippen.md",
-      "art": "thema",
-      "bereich": "Grundbruch"
-    },
-    {
-      "name": "Resultierende im Kern",
-      "pfad": "Formelsammlung/Themen/Resultierende im Kern.md",
-      "art": "thema",
-      "bereich": "Einzelfundamente"
     },
     {
       "name": "Biegung",
@@ -548,6 +554,7 @@
       "art": "formel",
       "zeichen": [],
       "themen": [
+        "Stützmauer",
         "Erddruck"
       ]
     },
@@ -699,13 +706,14 @@
       "pfad": "Formelsammlung/Formeln/Ausmitte an der Sohle.md",
       "art": "formel",
       "zeichen": [
-        "e_b"
+        "e"
       ],
       "themen": [
-        "Grundbruch",
         "Kippen",
+        "Resultierende im Kern",
+        "Grundbruch",
         "Fundament",
-        "Resultierende im Kern"
+        "Gleiten"
       ]
     },
     {
@@ -921,6 +929,7 @@
       "art": "formel",
       "zeichen": [],
       "themen": [
+        "Stützmauer",
         "Erddruck"
       ]
     },
@@ -930,7 +939,8 @@
       "art": "formel",
       "zeichen": [],
       "themen": [
-        "Erddruck"
+        "Erddruck",
+        "Stützmauer"
       ]
     },
     {
@@ -1297,7 +1307,8 @@
         "R_{h,d}"
       ],
       "themen": [
-        "Erddruck"
+        "Erddruck",
+        "Stützmauer"
       ]
     },
     {
@@ -1319,7 +1330,8 @@
         "W_{h,d}"
       ],
       "themen": [
-        "Erddruck"
+        "Erddruck",
+        "Stützmauer"
       ]
     },
     {
@@ -1811,6 +1823,19 @@
         "Knicken",
         "Biegung und Normalkraft",
         "Zwängung auf Biegung"
+      ]
+    },
+    {
+      "name": "Breite der Sohle einer Winkelstützmauer",
+      "pfad": "Formelsammlung/Formeln/Breite der Sohle einer Winkelstützmauer.md",
+      "art": "formel",
+      "zeichen": [
+        "B"
+      ],
+      "themen": [
+        "Stützmauer",
+        "Kippen",
+        "Resultierende im Kern"
       ]
     },
     {
@@ -2326,7 +2351,8 @@
       "art": "formel",
       "zeichen": [],
       "themen": [
-        "Erddruck"
+        "Erddruck",
+        "Stützmauer"
       ]
     },
     {
@@ -2353,7 +2379,8 @@
       "art": "formel",
       "zeichen": [],
       "themen": [
-        "Erddruck"
+        "Erddruck",
+        "Stützmauer"
       ]
     },
     {
@@ -2388,6 +2415,8 @@
         "Innerer Pfahlwiderstand",
         "Äusserer Pfahlwiderstand quer",
         "Innerer Pfahlwiderstand quer",
+        "Kippen",
+        "Resultierende im Kern",
         "Erdbeben",
         "Querkraft",
         "Duktilität",
@@ -2409,8 +2438,6 @@
         "Blechverbunddecke",
         "Durchstanzen",
         "Mauerwerk",
-        "Kippen",
-        "Resultierende im Kern",
         "Biegung",
         "Obere Bewehrung",
         "Örtliche Pressung",
@@ -2461,6 +2488,7 @@
       "art": "formel",
       "zeichen": [],
       "themen": [
+        "Stützmauer",
         "Erddruck"
       ]
     },
@@ -3171,6 +3199,28 @@
       ]
     },
     {
+      "name": "Gewicht der Fussplatte einer Stützmauer",
+      "pfad": "Formelsammlung/Formeln/Gewicht der Fussplatte einer Stützmauer.md",
+      "art": "formel",
+      "zeichen": [
+        "G_F"
+      ],
+      "themen": [
+        "Stützmauer"
+      ]
+    },
+    {
+      "name": "Gewicht der Wand einer Stützmauer",
+      "pfad": "Formelsammlung/Formeln/Gewicht der Wand einer Stützmauer.md",
+      "art": "formel",
+      "zeichen": [
+        "G_W"
+      ],
+      "themen": [
+        "Stützmauer"
+      ]
+    },
+    {
       "name": "Gewicht des Fundaments",
       "pfad": "Formelsammlung/Formeln/Gewicht des Fundaments.md",
       "art": "formel",
@@ -3454,9 +3504,11 @@
       "pfad": "Formelsammlung/Formeln/Grösste Pressung im Kern.md",
       "art": "formel",
       "zeichen": [
+        "\\sigma_{max}",
         "\\sigma_{N,max}"
       ],
       "themen": [
+        "Stützmauer",
         "Fundament"
       ]
     },
@@ -3746,9 +3798,11 @@
       "pfad": "Formelsammlung/Formeln/Kleinste Pressung im Kern.md",
       "art": "formel",
       "zeichen": [
+        "\\sigma_{min}",
         "\\sigma_{N,min}"
       ],
       "themen": [
+        "Stützmauer",
         "Fundament"
       ]
     },
@@ -3926,6 +3980,15 @@
       ]
     },
     {
+      "name": "Kräfte an der Sohle einer Stützmauer",
+      "pfad": "Formelsammlung/Formeln/Kräfte an der Sohle einer Stützmauer.md",
+      "art": "formel",
+      "zeichen": [],
+      "themen": [
+        "Stützmauer"
+      ]
+    },
+    {
       "name": "Kräfte mal Hebelarm um die halbe Höhe",
       "pfad": "Formelsammlung/Formeln/Kräfte mal Hebelarm um die halbe Höhe.md",
       "art": "formel",
@@ -4051,6 +4114,7 @@
       "pfad": "Formelsammlung/Formeln/Lage des Punktes quer zum Streifen.md",
       "art": "formel",
       "zeichen": [
+        "y_M",
         "y_K"
       ],
       "themen": [
@@ -5226,7 +5290,19 @@
         "Fundament",
         "Pfahl",
         "Erddruck",
-        "Böschung"
+        "Böschung",
+        "Stützmauer"
+      ]
+    },
+    {
+      "name": "Raumlast des Stahlbetons einer Stützmauer",
+      "pfad": "Formelsammlung/Formeln/Raumlast des Stahlbetons einer Stützmauer.md",
+      "art": "formel",
+      "zeichen": [
+        "\\gamma_c"
+      ],
+      "themen": [
+        "Stützmauer"
       ]
     },
     {
@@ -5370,9 +5446,10 @@
       "pfad": "Formelsammlung/Formeln/Relative Steifigkeit.md",
       "art": "formel",
       "zeichen": [
-        "K_x"
+        "K"
       ],
       "themen": [
+        "Stützmauer",
         "Fundament"
       ]
     },
@@ -5382,7 +5459,8 @@
       "art": "formel",
       "zeichen": [],
       "themen": [
-        "Erddruck"
+        "Erddruck",
+        "Stützmauer"
       ]
     },
     {
@@ -5556,7 +5634,8 @@
       "art": "formel",
       "zeichen": [],
       "themen": [
-        "Erddruck"
+        "Erddruck",
+        "Stützmauer"
       ]
     },
     {
@@ -5565,7 +5644,8 @@
       "art": "formel",
       "zeichen": [],
       "themen": [
-        "Erddruck"
+        "Erddruck",
+        "Stützmauer"
       ]
     },
     {
@@ -6172,7 +6252,8 @@
       "art": "formel",
       "zeichen": [],
       "themen": [
-        "Erddruck"
+        "Erddruck",
+        "Stützmauer"
       ]
     },
     {
@@ -7201,7 +7282,8 @@
         "b'"
       ],
       "themen": [
-        "Grundbruch"
+        "Grundbruch",
+        "Gleiten"
       ]
     },
     {
@@ -11129,6 +11211,7 @@
         "gewicht_schreiben",
         "_stuetzenflaeche",
         "pressung_schreiben",
+        "steifigkeit_schreiben",
         "rechnung_schreiben",
         "_sohlmoment"
       ]
@@ -11178,6 +11261,7 @@
         "Pressung.minimum",
         "Pressung.klafft",
         "Pressung.A_gedrueckt",
+        "Pressung.laengs_x",
         "Pressung.ueber",
         "Pressung.jenseits",
         "_linear",
@@ -11264,6 +11348,7 @@
         "kernausmitte",
         "wirksame_breite",
         "_betrag",
+        "_grenze",
         "ausmitte_schreiben",
         "kippen_schreiben",
         "kern_schreiben",
@@ -14228,6 +14313,30 @@
       ]
     },
     {
+      "name": "opencivil.projekt.aufbau.bindung",
+      "pfad": "Python/opencivil.projekt.aufbau.bindung.md",
+      "art": "modul",
+      "kurz": "was Fundamente und Stützmauer teilen, die Grundbruch und Setzung binden.",
+      "stichworte": [
+        "Baugrund",
+        "Baugrund.unter_der_sohle",
+        "Baugrund.boden",
+        "Baugrund.boden_kennung",
+        "Baugrund.sigma_v",
+        "Baugrund.ab_der_sohle",
+        "Baugrund.naechste_schicht",
+        "Baugrund.anderer_boden_darueber",
+        "baugrund",
+        "binden",
+        "herkunft",
+        "Bindung",
+        "Bindung.rechne",
+        "grundbruch_bauen",
+        "wiederbelastung",
+        "setzung_bauen"
+      ]
+    },
+    {
       "name": "opencivil.projekt.aufbau.boeschung",
       "pfad": "Python/opencivil.projekt.aufbau.boeschung.md",
       "art": "modul",
@@ -14313,14 +14422,6 @@
       "kurz": "ein Einzel- oder Streifenfundament wird Rechnung.",
       "stichworte": [
         "felder",
-        "Baugrund",
-        "Baugrund.unter_der_sohle",
-        "Baugrund.boden",
-        "Baugrund.boden_kennung",
-        "Baugrund.sigma_v",
-        "Baugrund.ab_der_sohle",
-        "Baugrund.naechste_schicht",
-        "Baugrund.anderer_boden_darueber",
         "baugrund_lesen",
         "bauen",
         "_gebundene_bauen",
@@ -14330,10 +14431,7 @@
         "_grundbruch_bauen",
         "_pressungen",
         "_setzung",
-        "_setzung_bauen",
-        "_herkunft",
-        "Bindung",
-        "Bindung.rechne"
+        "_setzung_bauen"
       ]
     },
     {
@@ -14491,6 +14589,19 @@
       ]
     },
     {
+      "name": "opencivil.projekt.aufbau.stuetzmauer",
+      "pfad": "Python/opencivil.projekt.aufbau.stuetzmauer.md",
+      "art": "modul",
+      "kurz": "eine Stützmauer wird Rechnung.",
+      "stichworte": [
+        "bauen",
+        "ab_dem_gelaende_vorn",
+        "_spiegel",
+        "_gebundene_bauen",
+        "_grundbruch"
+      ]
+    },
+    {
       "name": "opencivil.projekt.aufbau.zeichnung",
       "pfad": "Python/opencivil.projekt.aufbau.zeichnung.md",
       "art": "modul",
@@ -14645,6 +14756,7 @@
         "Baukasten.pfahl",
         "Baukasten.boeschung",
         "Baukasten.erddruck",
+        "Baukasten.stuetzmauer",
         "Baukasten.lastgebaeude",
         "Baukasten.gebaeude",
         "Baukasten.skript",
@@ -14738,6 +14850,15 @@
       "stichworte": [
         "waende",
         "_kellerwand"
+      ]
+    },
+    {
+      "name": "opencivil.projekt.beispiele_stuetzmauer",
+      "pfad": "Python/opencivil.projekt.beispiele_stuetzmauer.md",
+      "art": "modul",
+      "kurz": "die Stützmauern des Prüfprojekts.",
+      "stichworte": [
+        "stuetzmauern"
       ]
     },
     {
@@ -14859,6 +14980,7 @@
         "schnee_und_wind",
         "gebaeude_im_wind",
         "lasten_mit_herkunft",
+        "stuetzmauern",
         "angegebene_datenfassung",
         "datenfassung_von",
         "hochbringen"
@@ -15124,6 +15246,7 @@
         "Fundamenteintrag.kombination",
         "Fundamenteintrag.fallnamen",
         "Fundamenteintrag.gebunden",
+        "Fundamenteintrag.aus",
         "Fundamenteintrag.setzungskombinationen",
         "Fundamenteintrag.setzungsname",
         "Fundamenteintrag.gebundene_vergeben",
@@ -15616,6 +15739,24 @@
         "MitStaeben.querschnitt_aus",
         "MitStaeben.bezuege",
         "MitStaeben.teilen"
+      ]
+    },
+    {
+      "name": "opencivil.projekt.stuetzmauer",
+      "pfad": "Python/opencivil.projekt.stuetzmauer.md",
+      "art": "modul",
+      "kurz": "eine Stützmauer, wie die Oberfläche sie beschreibt.",
+      "stichworte": [
+        "StuetzmauerEintrag",
+        "StuetzmauerEintrag.neu",
+        "StuetzmauerEintrag.form",
+        "StuetzmauerEintrag.regeln",
+        "StuetzmauerEintrag.gebunden",
+        "StuetzmauerEintrag.gebundene_vergeben",
+        "StuetzmauerEintrag.gehoert",
+        "StuetzmauerEintrag.marke",
+        "StuetzmauerEintrag.herkunft",
+        "StuetzmauerEintrag.aus"
       ]
     },
     {
@@ -17354,6 +17495,131 @@
       "stichworte": []
     },
     {
+      "name": "opencivil.stuetzmauer",
+      "pfad": "Python/opencivil.stuetzmauer.md",
+      "art": "modul",
+      "kurz": "eine Stützmauer im Schnitt, je Meter.",
+      "stichworte": []
+    },
+    {
+      "name": "opencivil.stuetzmauer.baugrund",
+      "pfad": "Python/opencivil.stuetzmauer.baugrund.md",
+      "art": "modul",
+      "kurz": "die Nachweise einer Stützmauer an der Sohle: Kippen und Kern.",
+      "stichworte": [
+        "Sohlnachweis",
+        "Sohlnachweis.pruefe",
+        "Kippen",
+        "Kern",
+        "nachweise"
+      ]
+    },
+    {
+      "name": "opencivil.stuetzmauer.bauteil",
+      "pfad": "Python/opencivil.stuetzmauer.bauteil.md",
+      "art": "modul",
+      "kurz": "eine Winkelstützmauer im Rechenwerk.",
+      "stichworte": [
+        "Stuetzmauer",
+        "Stuetzmauer.baustoffe",
+        "Stuetzmauer.abschnitt",
+        "Stuetzmauer.bezuege",
+        "Stuetzmauer.mauer",
+        "Stuetzmauer.rechnen_und_schreiben"
+      ]
+    },
+    {
+      "name": "opencivil.stuetzmauer.geometrie",
+      "pfad": "Python/opencivil.stuetzmauer.geometrie.md",
+      "art": "modul",
+      "kurz": "die Form einer Winkelstützmauer und ihre Körper.",
+      "stichworte": [
+        "Form",
+        "Form.B",
+        "Form.h_W",
+        "Form.x_R",
+        "Form.x_kopf",
+        "Form.vorderseite",
+        "Koerper",
+        "pruefen",
+        "ohne_boden",
+        "beton",
+        "_lagen",
+        "boden_hinten",
+        "boden_vorn"
+      ]
+    },
+    {
+      "name": "opencivil.stuetzmauer.herleitung",
+      "pfad": "Python/opencivil.stuetzmauer.herleitung.md",
+      "art": "modul",
+      "kurz": "wie eine Stützmauer ihre Rechnung aufschreibt.",
+      "stichworte": [
+        "breite_schreiben",
+        "summe_schreiben",
+        "schreiben",
+        "hinweise",
+        "_gewichte",
+        "_erddruck",
+        "_sohlen",
+        "_posten",
+        "_steifigkeit"
+      ]
+    },
+    {
+      "name": "opencivil.stuetzmauer.hilfe",
+      "pfad": "Python/opencivil.stuetzmauer.hilfe.md",
+      "art": "modul",
+      "kurz": "was hinter dem Fragezeichen einer Stützmauer steht.",
+      "stichworte": []
+    },
+    {
+      "name": "opencivil.stuetzmauer.kraefte",
+      "pfad": "Python/opencivil.stuetzmauer.kraefte.md",
+      "art": "modul",
+      "kurz": "was auf eine Stützmauer wirkt und was davon an der Sohle ankommt.",
+      "stichworte": [
+        "Sohlfall",
+        "Sohlfall.gebrauch",
+        "Mauerdruck",
+        "Mauerdruck.art",
+        "Beiwerte",
+        "Kopflast",
+        "Wasserstand",
+        "Mauer",
+        "Mauer.ueber_kopf",
+        "Mauer.spiegel_vorn",
+        "Mauer.spiegel_hinten",
+        "ausschnitt",
+        "ebene",
+        "zuschlag",
+        "vor_dem_fuss",
+        "Gruppe",
+        "Einwirkung",
+        "Sohle",
+        "Sohle.e",
+        "Befund",
+        "Befund.bereit",
+        "einwirkungen",
+        "_wasser_vorn_und_unten",
+        "beiwert",
+        "_auswahlen",
+        "sohle",
+        "pruefen",
+        "rechne"
+      ]
+    },
+    {
+      "name": "opencivil.stuetzmauer.uebersicht",
+      "pfad": "Python/opencivil.stuetzmauer.uebersicht.md",
+      "art": "modul",
+      "kurz": "was über der Nachweistabelle einer Stützmauer steht.",
+      "stichworte": [
+        "angaben",
+        "sohltabelle"
+      ]
+    },
+    {
       "name": "opencivil.verbund",
       "pfad": "Python/opencivil.verbund.md",
       "art": "modul",
@@ -17853,7 +18119,6 @@
         "_stabzeilen",
         "_schnitte",
         "_punkte",
-        "_verlauf",
         "_faelle",
         "_fallzeile",
         "_legende",
@@ -18040,6 +18305,21 @@
         "Lauf.loesung_von",
         "Lauf.diagramme",
         "Lauf.befund"
+      ]
+    },
+    {
+      "name": "opencivil.web.stuetzmauerdaten",
+      "pfad": "Python/opencivil.web.stuetzmauerdaten.md",
+      "art": "modul",
+      "kurz": "was die Oberfläche von einer Stützmauer zeichnet.",
+      "stichworte": [
+        "leer",
+        "situation",
+        "_fall",
+        "_strecken",
+        "_fallzeile",
+        "_legende",
+        "katalog"
       ]
     },
     {

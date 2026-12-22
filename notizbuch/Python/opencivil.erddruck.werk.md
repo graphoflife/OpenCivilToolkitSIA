@@ -1,5 +1,5 @@
 ---
-erzeugt: 032f82f88528
+erzeugt: aac4b7e6ab98
 art: modul
 tags: [modul]
 ---
@@ -199,5 +199,9 @@ Der Befund einer Wand in einer Lösung – None, solange sie nicht gerechnet ist
 ## Gebraucht von
 
 - [[opencivil.projekt.aufbau.erddruck]]
+- [[opencivil.projekt.aufbau.stuetzmauer]]
 - [[opencivil.projekt.erddruck]]
+- [[opencivil.projekt.stuetzmauer]]
+- [[opencivil.stuetzmauer.bauteil]]
 - [[opencivil.web.erddruckdaten]]
+- [[opencivil.web.stuetzmauerdaten]]

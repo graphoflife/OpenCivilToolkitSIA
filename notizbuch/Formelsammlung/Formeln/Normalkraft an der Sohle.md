@@ -1,5 +1,5 @@
 ---
-erzeugt: f5db079b21a6
+erzeugt: d0b7ee414aa2
 art: formel
 tags: [formel]
 ---
@@ -42,6 +42,9 @@ $$
 
 ## Gebraucht von
 
+- [[Ausmitte an der Sohle]]
+- [[Grösste Pressung im Kern]]
+- [[Kleinste Pressung im Kern]]
 - [[Mittlere Pressung]]
 
 ## Im Code

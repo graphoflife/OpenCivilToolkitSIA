@@ -115,7 +115,7 @@ function eintrag(a, e) {
   const sandbox = istSandbox(e.kennung);
   const von = gebundenVon(e.kennung);
   let rechts = knopf('×', t('Entfernen'), () => a.loeschen(e), '.knopf-gefahr');
-  if (von) rechts = knopf('↗', t('Zum Fundament «{name}»', { name: von.name }), () => zeigen(von.kennung));
+  if (von) rechts = knopf('↗', t('Zu «{name}»', { name: von.name }), () => zeigen(von.kennung));
   else if (sandbox) rechts = knopf('↺', t('Zurücksetzen – die Sandbox beginnt neu'), () => a.zuruecksetzen(e));
   let titel = a.name(e);
   if (von) titel = von.herkunft;

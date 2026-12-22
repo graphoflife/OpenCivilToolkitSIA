@@ -1,5 +1,5 @@
 ---
-erzeugt: 80a56979f045
+erzeugt: 19b36823b702
 art: modul
 tags: [modul]
 ---
@@ -448,6 +448,7 @@ hoch, beide, getrennt durch `/`.
 - [[opencivil.projekt]]
 - [[opencivil.querschnitt.platte]]
 - [[opencivil.stabwerk.system]]
+- [[opencivil.stuetzmauer.uebersicht]]
 
 ## Gebraucht von
 

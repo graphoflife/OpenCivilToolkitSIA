@@ -1,5 +1,5 @@
 ---
-erzeugt: faa16f88faf6
+erzeugt: e0fd18330a91
 art: thema
 tags: [thema]
 ---
@@ -41,10 +41,10 @@ Wird ein gesättigter Ton schnell belastet, kann das Porenwasser nicht entweiche
 25. [[Bruchspannung in der Sohle]]
 26. [[Grundbruchwiderstand]]
 27. [[Erfüllungsgrad]]
-28. [[Tragfähigkeitsformel undrainiert]]
-29. [[Reibungswinkel des Gleitkörpers]]
-30. [[Ausmitte an der Sohle]]
-31. [[Wirksame Breite der Sohle]]
+28. [[Ausmitte an der Sohle]]
+29. [[Wirksame Breite der Sohle]]
+30. [[Tragfähigkeitsformel undrainiert]]
+31. [[Reibungswinkel des Gleitkörpers]]
 32. [[Wirksame Länge der Sohle]]
 
 <!-- Ab hier von Hand: bleibt beim Neuerzeugen erhalten -->

@@ -1,5 +1,5 @@
 ---
-erzeugt: c23c5a211097
+erzeugt: 178651a8b2b8
 art: modul
 tags: [modul]
 ---
@@ -407,6 +407,8 @@ def beschreibung(self) -> str
 - [[opencivil.stabwerk.rechnung]]
 - [[opencivil.stabwerk.stabquerschnitt]]
 - [[opencivil.stahlbau.stabilitaet]]
+- [[opencivil.stuetzmauer.herleitung]]
+- [[opencivil.stuetzmauer.uebersicht]]
 - [[opencivil.web.diagrammdaten]]
 - [[opencivil.web.durchstanzdaten]]
 - [[opencivil.web.loesungsdaten]]

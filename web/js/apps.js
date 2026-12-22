@@ -13,8 +13,8 @@
  * editor.js, zustand.js und app.js, und was eine Bauteilart im Baum und im
  * Editor ausmacht, stand in sieben Tabellen.
  *
- * GEBUNDENE EINTRÄGE (seit 2026-12-18): ein Fundament bindet einen
- * Grundbruch und Setzungen. Sie stehen in der Liste ihrer App hinter den
+ * GEBUNDENE EINTRÄGE (seit 2026-12-18): ein Fundament oder eine Stützmauer
+ * bindet einen Grundbruch und Setzungen. Sie stehen in der Liste ihrer App hinter den
  * eigenen, aus der letzten Lösung (`gebundeneIn`, zustand.js) -- die der
  * Sandbox eines Fundaments nur, solange sie gewählt sind (`gelistet`) --,
  * mit einem Hinweis über den Eingaben, woher sie kommen, und gesperrt:
@@ -47,6 +47,8 @@ import { erddruckApp, erddruckKurztext } from './erddruck.js';
 import { erdbebenApp } from './erdbeben.js';
 import { einzelfundamentApp, fundamentKurztext, streifenfundamentApp } from './fundament.js';
 import { fundamentKarten } from './fu_zeichnung.js';
+import { stuetzmauerApp } from './stuetzmauer.js';
+import { stuetzmauerKarten } from './sm_zeichnung.js';
 import { skriptZeichnen } from './python.js';
 import { t } from './sprache.js';
 import { variablenZeichnen } from './variablen.js';
@@ -214,7 +216,7 @@ function gebundenHinweis(app, e, von) {
     el('span', { text: von.herkunft }),
     el('span.hinweis-knoepfe', {}, [
       el('button.knopf', {
-        type: 'button', text: t('Zum Fundament «{name}»', { name: von.name }),
+        type: 'button', text: t('Zu «{name}»', { name: von.name }),
         on: { click: () => zeigen(von.kennung) },
       }),
       el('button.knopf', {
@@ -480,6 +482,17 @@ const ERDDRUCK = bauteil('erddruck', {
 });
 
 /**
+ * Eine Winkelstützmauer mit den Vorgaben des Kerns und einer Schicht im
+ * ersten Boden des Projekts. Die Liste nennt Höhe. Den Grundbruch
+ * und die Setzung zeigen deren Apps, gebunden.
+ */
+const STUETZMAUER = bauteil('stuetzmauer', {
+  kurztext: (e) => `H = ${e.H} m`,
+  ...stuetzmauerApp,
+  karten: stuetzmauerKarten,
+});
+
+/**
  * Ein Gebäude mit den Vorgaben des Kerns und einem Geschoss ohne Last und
  * ohne Kern -- ohne Material: das nimmt der Kern aus seiner Analyse. Die
  * Liste nennt, wie viele Geschosse und wie viele Querschnitte ihre Kerne
@@ -529,7 +542,7 @@ const SKRIPT = {
 export const APPS = [
   MATERIAL, PLATTE, ANALYSE, SCHNEE_WIND, SYSTEM, SYSTEM3D, SYSTEM_ANALYTISCH, DECKE,
   DURCHSTANZEN, FACHWERKMODELL, MAUERWERK, GRUNDBRUCH, SETZUNG, EINZELFUNDAMENT,
-  STREIFENFUNDAMENT, PFAHL, BOESCHUNG, ERDDRUCK, ERDBEBEN, SKRIPT,
+  STREIFENFUNDAMENT, PFAHL, BOESCHUNG, ERDDRUCK, STUETZMAUER, ERDBEBEN, SKRIPT,
 ];
 
 /**

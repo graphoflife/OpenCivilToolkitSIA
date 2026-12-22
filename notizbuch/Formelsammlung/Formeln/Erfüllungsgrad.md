@@ -1,5 +1,5 @@
 ---
-erzeugt: bde051722df6
+erzeugt: 7baaacbe416d
 art: formel
 tags: [formel]
 ---
@@ -93,6 +93,8 @@ $$
 - [[Innerer Pfahlwiderstand]]
 - [[Äusserer Pfahlwiderstand quer]]
 - [[Innerer Pfahlwiderstand quer]]
+- [[Kippen]]
+- [[Resultierende im Kern]]
 - [[Erdbeben]]
 - [[Querkraft]]
 - [[Duktilität]]
@@ -114,8 +116,6 @@ $$
 - [[Blechverbunddecke]]
 - [[Durchstanzen]]
 - [[Mauerwerk]]
-- [[Kippen]]
-- [[Resultierende im Kern]]
 - [[Biegung]]
 - [[Obere Bewehrung]]
 - [[Örtliche Pressung]]

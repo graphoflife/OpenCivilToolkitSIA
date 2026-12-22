@@ -21,7 +21,6 @@ SI-Basis; am Streifen je Meter.
 from __future__ import annotations
 
 from opencivil.core.berechnung import Ausfuehrung, Eingaben
-from opencivil.core.einheiten import M
 from opencivil.core.nachweis import UNBESCHRAENKT, Fallausgang
 from opencivil.core.protokoll import Protokoll, Zwischenwerte
 from opencivil.core.sprache import T, normstelle
@@ -67,7 +66,7 @@ class Kippen(Fundamentnachweis):
             p.wert(N, titel=T("Einwirkung normal zur Sohle"))
             e_b, e_L = self.ausmitten_schreiben(p, zw, k, N)
             if e_L is None:
-                v = ausmitte.kippen_schreiben(p, zw, e_x=e_b, B_x=e["b"], einheit=M, stellen=3)
+                v = ausmitte.kippen_schreiben(p, zw, e_x=e_b, B_x=e["b"])
             else:
                 v = ausmitte.kippen_schreiben(p, zw, e_x=e_b, B_x=e["b"], e_y=e_L, B_y=e["L"])
             v.zeile(p, self.d_ausnutzung[k.name])

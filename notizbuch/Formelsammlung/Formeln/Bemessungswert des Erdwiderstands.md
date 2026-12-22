@@ -1,5 +1,5 @@
 ---
-erzeugt: e352c8ff8197
+erzeugt: f9bb3549c3af
 art: formel
 tags: [formel]
 normstelle: "SIA 267:2013, 5.3.5.5 bis 5.3.5.7, Gl. (13), (14)"
@@ -35,6 +35,7 @@ $$
 ## Themen
 
 - [[Erddruck]]
+- [[Stützmauer]]
 
 <!-- Ab hier von Hand: bleibt beim Neuerzeugen erhalten -->
 

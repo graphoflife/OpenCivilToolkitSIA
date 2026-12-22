@@ -1970,4 +1970,101 @@ SAETZE: Dict[str, str] = {
             "[Rahmen:Un] in acciaio sotto [Satteldach:il] di un capannone, uno ogni 5 m. "
             "[Schnee:Il] e [Wind:il] vengono dall’app «[Schnee:Sg] e [Wind:sg]», moltiplicati per "
             "[Einflussbreite:il]: se lì cambia [Meereshöhe:il], qui cambiano [Biegemoment:i]."),
+    "Anteil ψ im Gebrauch": "Quota ψ in esercizio",
+    "Aus der Stützmauer «{name}»": "Dal muro di sostegno «{name}»",
+    "Dicke der Fussplatte h_F": "Spessore della soletta di base h_F",
+    "Dicke der Wand oben d_o": "Spessore [Wand:del] in alto d_o",
+    "Dicke der Wand unten d_u": "Spessore [Wand:del] in basso d_u",
+    (
+        "Die Fussplatte ist nicht starr, K < 0.1 (Kap. 11.3): die Setzung rechnet schlaff, unter "
+        "der Mitte."):
+        (
+            "La soletta di base non è rigida, K < 0.1 (Kap. 11.3): [Setzung:il] si calcola come flessibile, "
+            "sotto il centro."),
+    (
+        "Eine Mauer von 4 m, die Fussplatte 3.1 m breit, hinter ihr Kies mit einer Drainage, unter"
+        " ihr Moräne, auf dem Gelände Verkehr. Grundbruch, Gleiten und Setzung rechnen mit, an die"
+        " Mauer gebunden. Erfüllt."):
+        (
+            "Un muro di 4 m, la soletta di base larga 3.1 m, dietro di esso ghiaia con un drenaggio, sotto "
+            "di esso morena, sul terreno il traffico. [Grundbruch:Sg], [Gleiten:sg] e [Setzung:sg]"
+            " si calcolano insieme, legati al muro. Soddisfatto."),
+    "Fussplatte hinten l_H": "Soletta di base dietro l_H",
+    "Fussplatte vorn l_V": "Soletta di base davanti l_V",
+    (
+        "Gehört zur Stützmauer «{name}»: entsteht bei jeder Rechnung neu aus ihr und lässt sich "
+        "nur dort ändern."):
+        (
+            "Questa [Eintrag:sg] appartiene al muro di sostegno «{name}»: ogni [Berechnung:sg] la "
+            "ricrea a partire dal muro, e si può modificare solo lì."),
+    "Hangschutt, dicht": "Detrito di versante, denso",
+    "Höhe H": "Altezza H",
+    "Kies hinter der Mauer": "Ghiaia dietro il muro",
+    "Lastbeiwert γ_W für das Kippen": "Coefficiente di [Last:sg] γ_W per il ribaltamento",
+    "Lastbeiwert γ_W,inf": "Coefficiente di [Last:sg] γ_W,inf",
+    "Mauer am Hang mit Wasser": "Muro su pendio con acqua",
+    "Mauer auf Ton": "Muro su argilla",
+    "Mauer ohne Schicht": "Muro senza strato",
+    "Moment M_G": "[Moment:Sg] M_G",
+    "Moment M_Q": "[Moment:Sg] M_Q",
+    "Normalkraft N_G": "[Normalkraft:Sg] N_G",
+    "Normalkraft N_Q": "[Normalkraft:Sg] N_Q",
+    "Spiegel hinten t_w": "Livello dell’acqua dietro t_w",
+    "Spiegel vorn t_1": "Livello dell’acqua davanti t_1",
+    "Stützmauern": "Muri di sostegno",
+    "Tiefe der Sohle t": "Profondità [Fundamentsohle:del] t",
+    "Ton unter der Mauer": "Argilla sotto il muro",
+    "Waagrechte Kraft H_G": "Forza orizzontale H_G",
+    "Waagrechte Kraft H_Q": "Forza orizzontale H_Q",
+    "Winkelstützmauer": "Muro a L",
+    "Winkelstützmauer im Kies": "Muro a L nella ghiaia",
+    "aus Stützmauer «{name}»": "dal muro di sostegno «{name}»",
+    "gehört zur Stützmauer «{name}» – dort ändern":
+        "appartiene al muro di sostegno «{name}» – da modificare lì",
+    (
+        "Das Kippen prüft die Mauer selbst, nach Typ 1 mit γ_G,inf = {kipp:.2f} ({stelle}); die "
+        "Tabelle zeigt es mit."):
+        (
+            "Il muro controlla da sé il ribaltamento, secondo il tipo 1 con γ_G,inf = {kipp:.2f} "
+            "({stelle}); la tabella lo mostra pure."),
+    (
+        "Zwei Kombinationen der Mauer: ihr Gewicht einmal mit γ_G,sup = {sup:.2f} und mit der "
+        "veränderlichen Auflast auf der Fussplatte, einmal mit γ_G,inf = {inf:.2f} und ohne sie "
+        "({stelle}); massgebend ist die ungünstigere. Der Erddruck trägt in beiden γ_G,Q. Die "
+        "Tiefe t zählt ab dem Gelände vorn. Wie gross die Kräfte sind, steht in der Herleitung der"
+        " Mauer."):
+        (
+            "Due combinazioni del muro: il suo peso prima con γ_G,sup = {sup:.2f} e con "
+            "[Auflast:il] variabile sulla soletta di base, poi con γ_G,inf = {inf:.2f} e senza di "
+            "esso ({stelle}); è determinante la più sfavorevole. [Erddruck:Il] porta γ_G,Q in "
+            "entrambe. La profondità t conta dal terreno davanti. Quanto sono grandi le forze lo "
+            "dice [Herleitung:il] del muro."),
+    (
+        "Aus der Mauer im Gebrauch: die mittlere Pressung in der Sohle, σ = {sigma:.1f} kN/m². Bis"
+        " zur wirksamen Spannung, die der Boden dort vor dem Aushub trug, gerechnet ab dem Gelände"
+        " vorn, σ'_v = {sigma_v:.1f} kN/m², belastet sie ihn wieder, q_W = {q_W:.1f} kN/m²; der "
+        "Rest zum ersten Mal, q_E = {q_E:.1f} kN/m². Die Hinterfüllung neben der Fussplatte "
+        "belastet den Baugrund auch; ihre Setzung rechnet die App nicht."):
+        (
+            "Dal muro in esercizio: la pressione media [Fundamentsohle:nel], σ = {sigma:.1f} "
+            "kN/m². Fino [Spannung:al] efficace che [Boden:il] vi portava prima dello scavo, "
+            "contata dal terreno davanti, σ'_v = {sigma_v:.1f} kN/m², essa lo comprime di nuovo, "
+            "q_W = {q_W:.1f} kN/m²; il resto lo comprime come primo caricamento, q_E = {q_E:.1f} "
+            "kN/m². Anche il rinterro accanto alla soletta di base preme [Baugrund:sul]; l’app non"
+            " calcola il suo [Setzung:sg]."),
+    (
+        "Eine Mauer von 2.5 m im Ruhedruck, unter ihr Ton, der gleich nach dem Bau undrainiert "
+        "trägt. Ihre Fussplatte ist dünn: gegenüber dem Boden ist sie nicht starr. Erfüllt."):
+        (
+            "Un muro di 2.5 m con [Erddruck:sg] a riposo, sotto di esso argilla che subito dopo la"
+            " costruzione porta in condizioni non drenate. La sua soletta di base è sottile: "
+            "rispetto [Boden:al] non è rigida. Soddisfatto."),
+    (
+        "Eine Mauer von 5 m unter einem Hang, der um 10° steigt, das Grundwasser hinten höher als "
+        "vorn. Die Wand wird nach oben dünner, am Kopf wirkt ein Geländer, und der Boden vor dem "
+        "Fuss hilft gegen das Gleiten. Erfüllt."):
+        (
+            "Un muro di 5 m sotto un pendio che sale di 10°, [Grundwasser:il] più alta dietro che "
+            "davanti. [Wand:Il] si assottiglia verso l’alto, in testa agisce un parapetto, e "
+            "[Boden:il] davanti al piede aiuta contro [Gleiten:il]. Soddisfatto."),
 }
