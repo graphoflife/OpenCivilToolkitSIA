@@ -3447,4 +3447,10 @@ SAETZE: Dict[str, str] = {
             "largely cracked [Platte:sg], ω_II applies. The extent of cracking is not known "
             "exactly; the true [Durchbiegung:sg] lies between the two, and the larger factor is "
             "used."),
+    (
+        "ΔN und ΔM rechnet «Querkraft und Torsion» für diesen Lastfall; hergeleitet steht dort nur"
+        " der massgebende."):
+        (
+            "ΔN and ΔM are computed for this [Lastfall:sg] under “[Querkraft:Sg] and "
+            "[Torsion:sg]”; only the governing one is written out there."),
 }

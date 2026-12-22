@@ -91,4 +91,12 @@ SAETZE: Dict[str, str] = {
         "n’agit qu’avec [Zwängung:le] en [Normalkraft:sg]",
     "σ_s,adm nach Tab. 17 und ob «Fliessen häufig» gefordert ist":
         "σ_s,adm selon le tab. 17 et si « Écoulement, fréquent » est exigé",
+    (
+        "Dazu {n:kommt|kommen} {n} {n:Stelle|Stellen} aus dem Balkensystem, mit seinen eigenen "
+        "Kombinationen gerechnet. Der Anteil gilt nur für die Lastfälle dieser Analyse."):
+        (
+            "S’y {n:ajoute|ajoutent} {n} {n:position|positions} [Balkensystem:du], "
+            "{n:calculée|calculées} avec ses propres combinaisons. La part ne vaut que pour "
+            "[Lastfall:les] de cette analyse."),
+    "Kein eigener Lastfall.": "Aucun [Lastfall:sg] propre.",
 }

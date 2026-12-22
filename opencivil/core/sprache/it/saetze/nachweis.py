@@ -3446,4 +3446,10 @@ SAETZE: Dict[str, str] = {
             "[Querschnitt:sul] non fessurata. Il fattore ω_w del lato teso vi aggiunge la "
             "fessurazione e [Kriechen:il] sotto [Last:un] di lunga durata; [Nachweis:il] confronta"
             " [Durchbiegung:il] così aumentata con L/350."),
+    (
+        "ΔN und ΔM rechnet «Querkraft und Torsion» für diesen Lastfall; hergeleitet steht dort nur"
+        " der massgebende."):
+        (
+            "ΔN e ΔM sono calcolati per questo [Lastfall:sg] sotto «[Querkraft:Sg] e "
+            "[Torsion:sg]»; lì è riportato per esteso solo quello determinante."),
 }

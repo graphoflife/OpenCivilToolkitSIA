@@ -133,7 +133,7 @@ def bauen(art: "Bauteilart", eintrag: QuerschnittEintrag, aufbau: Aufbau) -> Bau
 
         _lagennachweise(eintrag, querschnitt, richtung, bemessung, aufbau, teil)
         spannungsnachweise(
-            eintrag, PlattenStellen(querschnitt, richtung), eintrag.kombinationen,
+            eintrag, PlattenStellen(querschnitt, richtung), lambda art: eintrag.kombinationen,
             lambda name, k, faktor: Gebrauchsfall(name=name, M_Ed=faktor * als_groesse(k, "M_Ed"),
                                                    N_Ed=faktor * als_groesse(k, "N_Ed")),
             praefix="", kennung=kennung_x, aufbau=aufbau, teil=teil)

@@ -682,6 +682,7 @@ class TestDiagramme(unittest.TestCase):
         d = Projekt.beispiel().als_dict()
         a1, = [q for q in d["querschnittsanalysen"] if q["kennung"] == "a1"]
         a1["lastfaelle"] = []
+        a1["aus_system"]["system"] = ""
         antwort = dienst.bearbeite("analysediagramme", {"projekt": d, "kennung": "a1"})
         self.assertEqual(antwort.status, 200)
         diagramme = antwort.daten["diagramme"]
@@ -837,6 +838,7 @@ class TestFaelleOhneBruchzustand(unittest.TestCase):
     def setUpClass(cls):
         p = Projekt.beispiel()
         a = p.querschnittsanalysen[0]
+        a.aus_system.system = ""
         a.lastfall("Leer")
         a.lastfall("Nur N", N_Ed=-500.0)
         cls.projekt = p.als_dict()

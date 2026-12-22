@@ -562,6 +562,10 @@ def analyse(aufbau: Aufbau, loesung: Loesung, kennung: str,
     Die Einwirkung steht so da, wie nachgewiesen: mit der Laengszugkraft aus
     Querkraft und Torsion, wo sie zugeschaltet ist.
 
+    Von den Stellen eines Balkensystems stehen nur die da, die in einem der
+    beiden Nachweise massgebend sind, wie in deren Herleitung; ``weitere``
+    zaehlt die uebrigen.
+
     Ein Querschnitt ohne Interaktionsdiagramm -- aus Holz oder Stahl -- hat
     weder die Flaeche noch Lastfaelle; ``ohne_diagramm`` sagt in einem Satz,
     warum (:func:`~opencivil.projekt.aufbau.querschnittsanalyse.ohne_diagramm`).
@@ -576,7 +580,14 @@ def analyse(aufbau: Aufbau, loesung: Loesung, kennung: str,
     q = gebogen.querschnitt if gebogen is not None else None
 
     faelle = []
+    weitere = 0
+    gefuehrt = {u.fall for u in loesung.gefuehrte_urteile
+                if u.raum in {n.id for n in (biegung, schub) if n is not None}}
     for erg in (gebogen.ergebnisse if gebogen is not None else []):
+        if (biegung.sammlung is not None and erg.fall.name in biegung.sammlung.namen
+                and erg.fall.name not in gefuehrt):
+            weitere += 1
+            continue
         p = erg.punkt
         faelle.append({
             "name": erg.fall.name,
@@ -604,6 +615,7 @@ def analyse(aufbau: Aufbau, loesung: Loesung, kennung: str,
         "zeichnung": zeichnung(bauteil),
         "interaktion": _interaktion(q, einachsig, *schnitt) if q is not None else None,
         "faelle": faelle,
+        "weitere": weitere,
         "ohne_diagramm": ohne_diagramm(bauteil.bauweise,
                                        [(s.art, s.name) for s in bauteil.baustoffe]),
     }

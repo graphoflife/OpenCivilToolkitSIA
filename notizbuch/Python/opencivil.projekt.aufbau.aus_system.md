@@ -1,5 +1,5 @@
 ---
-erzeugt: 390994e95c87
+erzeugt: 235d9a701d01
 art: modul
 tags: [modul]
 ---
@@ -17,6 +17,17 @@ die massgebenden Stellen ihrer Staebe
 Lastfall der Analyse, dazu die Herleitung. Das geht erst, wenn alle
 Balkensysteme gebaut sind – darum baut die Analyse ihre Nachweise im
 zweiten Gang des Aufbaus ([[opencivil.projekt.aufbau#Bauteilart|danach]]).
+
+
+## JE ART DER KOMBINATION (Benutzer, 2026-12-22)
+
+Die Stellen der Tragsicherheit sind Lastfaelle der Analyse, die haeufigen
+und die quasi-staendigen eigene Faelle ihrer Stahlspannungen
+([[opencivil.projekt.aufbau.aus_system#AusDemSystem.eingesetzt|AusDemSystem.eingesetzt]]). Hat das System eine Art, schaetzt die
+Analyse sie nicht mehr mit einem Anteil der Tragsicherheit: aus seinen
+Stellen leitet sie dann nichts ab ([[opencivil.projekt.aufbau.aus_system#AusDemSystem.gibt|AusDemSystem.gibt]]), aus ihren
+eigenen Lastfaellen weiter. Bis dahin war jede Kombination ein Lastfall der
+Tragsicherheit. Die seltenen gehen in keinen Nachweis eines Querschnitts.
 
 
 ## KEIN KREIS
@@ -54,8 +65,9 @@ Was eine Analyse aus ihrem Balkensystem nahm – oder warum nichts.
 - `staebe: List[str] = field(default_factory=list)` – Die Kennungen der Linien, die zaehlen, in der Folge des Systems.
 - `fehlen: List[str] = field(default_factory=list)` – Gewaehlte Linien, die im System kein Stab mehr sind – geloescht oder ohne Querschnitt.
 - `kandidaten: List[Tuple[str, str]] = field(default_factory=list)` – Was sich im System waehlen laesst: je Stab seine Kennung und der Name seines Querschnitts.
-- `stellen: List[Tuple[str, Stelle]] = field(default_factory=list)` – Je Stelle ihr Name als Lastfall – eindeutig in der Analyse.
-- `ohne: str = ''` – Warum es keine Stelle gibt, ein Satz – leer, wenn es welche gibt.
+- `stellen: Dict[Grenzzustand, List[Tuple[str, Stelle]]] = field(default_factory=dict)` – Je Art, die das System hat und die Analyse nachweist, ihre Stellen, jede mit ihrem Namen als Lastfall – eindeutig in der Analyse. Leer unter einer Art, deren Kombinationen auf die Staebe nichts bringen.
+- `ungenutzt: List[Grenzzustand] = field(default_factory=list)` – Die Arten, die das System hat und die in keinen Nachweis der Analyse gehen.
+- `ohne: str = ''` – Warum es keine Stelle der Tragsicherheit gibt, ein Satz – leer, wenn es welche gibt.
 
 #### AusDemSystem.hinweise
 
@@ -64,16 +76,41 @@ Was eine Analyse aus ihrem Balkensystem nahm – oder warum nichts.
 def hinweise(self) -> List[str]
 ```
 
-Was grau an der Analyse steht, je ein Satz: warum es keine Stelle gibt, was fehlt.
+Was grau an der Analyse steht, je ein Satz: warum kein Lastfall kommt, was fehlt.
+
+#### AusDemSystem.gibt
+
+```python
+def gibt(self, art: Grenzzustand) -> bool
+```
+
+Ob das System Kombinationen dieser Art hat – dann schaetzt die Analyse sie nicht.
+
+#### AusDemSystem.eingesetzt
+
+```python
+def eingesetzt(self, eintrag: QuerschnittsanalyseEintrag) -> QuerschnittsanalyseEintrag
+```
+
+Die Analyse mit den Stellen neben ihren eigenen Faellen: die der
+Tragsicherheit als Lastfaelle, die des Gebrauchs in der Liste ihrer
+Stahlspannung.
+
+#### AusDemSystem.sammlung
+
+```python
+def sammlung(self, eintrag: QuerschnittsanalyseEintrag) -> Sammlung
+```
+
+Alle Faelle, die aus dem System kommen, auch die geschaetzten: gezeigt wird der massgebende.
 
 #### AusDemSystem.lastfaelle
 
 ```python
-@property
-def lastfaelle(self) -> List[QALastfallEintrag]
+def lastfaelle(self, art: Grenzzustand) -> List[QALastfallEintrag]
 ```
 
-Die Stellen als Lastfaelle der Analyse, in kN und kNm.
+Die Stellen einer Art als Lastfaelle der Analyse, in kN und kNm.
 
 #### AusDemSystem.herleitung
 
@@ -96,11 +133,12 @@ Der graue Satz, wenn das Balkensystem `name` nicht rechnet.
 ### aus_dem_system
 
 ```python
-def aus_dem_system(eintrag: QuerschnittsanalyseEintrag, aufbau: Aufbau) -> Optional[AusDemSystem]
+def aus_dem_system(eintrag: QuerschnittsanalyseEintrag, aufbau: Aufbau, arten: Sequence[Grenzzustand]) -> Optional[AusDemSystem]
 ```
 
 Was die Analyse `eintrag` aus ihrem Balkensystem nimmt – `None`
-ohne System. Siehe Dateikopf.
+ohne System. `arten`: welche Kombinationen sie nachweist. Siehe
+Dateikopf.
 
 ### _staebe
 
@@ -129,10 +167,13 @@ gaebe es die schon, bekommt er eine Nummer dazu.
 
 ## Braucht
 
+- [[opencivil.core.nachweis]]
 - [[opencivil.core.sprache]]
 - [[opencivil.core.wert]]
+- [[opencivil.einwirkungen.kombinationen]]
 - [[opencivil.projekt.aufbau.kern]]
 - [[opencivil.projekt.aus_system]]
+- [[opencivil.projekt.eintraege]]
 - [[opencivil.projekt.qa_lastfaelle]]
 - [[opencivil.projekt.querschnittsanalyse]]
 - [[opencivil.projekt.staebe]]
@@ -141,3 +182,4 @@ gaebe es die schon, bekommt er eine Nummer dazu.
 ## Gebraucht von
 
 - [[opencivil.projekt.aufbau.querschnittsanalyse]]
+- [[opencivil.web.zeichendaten]]

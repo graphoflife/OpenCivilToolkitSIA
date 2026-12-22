@@ -1,5 +1,5 @@
 ---
-erzeugt: da3cc6cd6b31
+erzeugt: 451629f40650
 art: modul
 tags: [modul]
 ---
@@ -120,10 +120,20 @@ def _analyse(aufbau: Aufbau, kennung: str, loesung: Loesung) -> Dict[str, Any]
 Was die Kachel «Aus dem Balkensystem» vom Kern braucht – `None` ohne
 System: welches gerechnet ist (die Oberflaeche zeigt es nur, solange es
 das gewaehlte ist), welche Staebe sich waehlen lassen und welche zaehlen,
-die Saetze, die grau dastehen, und je Stelle ihr Name, wofuer sie
-massgebend ist und ihre Werte als Lastfall, in kN und kNm
-([[opencivil.projekt.aufbau.aus_system|aus_system]]). Ihre Bilder holt die
-Analyse anders.
+die Saetze, die grau dastehen, und je Art der Kombination ihre Stellen
+([[opencivil.projekt.aufbau.aus_system|aus_system]]): wie viele, und die
+aeussersten je mit Name, Grund und Werten als Lastfall, in kN und kNm.
+`gebrauch` sagt je Liste einer Stahlspannung, wie viele Stellen in sie
+gehen – `None`, wo das System die Art nicht hat und die Analyse
+schaetzt. Ihre Bilder holt die Analyse anders.
+
+### _stellengruppe
+
+```python
+def _stellengruppe(aus: AusDemSystem, art: Grenzzustand) -> Dict[str, Any]
+```
+
+Die Stellen einer Art: wie sie heisst, wie viele gerechnet sind, und die aeussersten.
 
 ### zeichnung
 
@@ -170,10 +180,13 @@ widerspricht, etwa ein Beton als Wasser.
 
 - [[opencivil.core.rechenwerk]]
 - [[opencivil.core.sprache]]
+- [[opencivil.einwirkungen.kombinationen]]
 - [[opencivil.projekt]]
 - [[opencivil.projekt.aufbau]]
+- [[opencivil.projekt.aufbau.aus_system]]
 - [[opencivil.projekt.aufbau.kern]]
 - [[opencivil.projekt.einwirkungen]]
+- [[opencivil.stabwerk.stellen]]
 - [[opencivil.stabwerk.system]]
 - [[opencivil.web.analytischdaten]]
 - [[opencivil.web.balkendaten]]

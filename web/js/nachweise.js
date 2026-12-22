@@ -111,7 +111,7 @@ export function nachweisKapitel(ort) {
       titel: t('Stahlspannungsbegrenzung bei quasi-ständigen Lastfällen'), bezug: ort.bezug,
       hilfe: stahlspannung('quasistaendig'),
       inhalt: (e) => quasistaendigInhalt(e, ort),
-      stand: (e) => gebrauchsstand(e.quasistaendig, ort.gebrauch.aus(e)),
+      stand: (e) => gebrauchslage(e, ort, 'quasistaendig'),
     },
     {
       schluessel: 'haeufig',
@@ -119,7 +119,7 @@ export function nachweisKapitel(ort) {
       bezug: ort.bezug,
       hilfe: stahlspannung('haeufig'),
       inhalt: (e) => haeufigInhalt(e, ort),
-      stand: (e) => (fliessenGefordert(e) ? gebrauchsstand(e.haeufig, ort.gebrauch.aus(e))
+      stand: (e) => (fliessenGefordert(e) ? gebrauchslage(e, ort, 'haeufig')
         : { an: false, text: t('entfällt') }),
     },
   ];
@@ -406,6 +406,14 @@ function haeufigInhalt(eintrag, ort) {
   });
 }
 
+/** Wie viele Stellen eines Balkensystems in die Liste `feld` gehen -- bei der Platte nie eine. */
+const ausSystem = (eintrag, ort, feld) => ort.gebrauch.stellen?.(eintrag, feld) || 0;
+
+/** Was auf der Kachel der Gebrauchsliste `feld` steht. */
+function gebrauchslage(eintrag, ort, feld) {
+  return gebrauchsstand(eintrag[feld], ort.gebrauch.aus(eintrag, feld), ausSystem(eintrag, ort, feld));
+}
+
 /**
  * Ein Stahlspannungsnachweis unter Gebrauchslast: Rechenwahl, der Anteil
  * der Tragsicherheitseinwirkungen und die eigenen Lastfälle.
@@ -418,7 +426,9 @@ function haeufigInhalt(eintrag, ort) {
  * `feld` ist die Gebrauchsliste des Bauteils -- `haeufig` oder
  * `quasistaendig`, je mit `anteil`, `aus_tragsicherheit` und `faelle`. Was
  * ein Fall trägt und welche Rechenarten gelten, sagt `ort.gebrauch`: bei der
- * Platte M und N, beim gezeichneten Querschnitt N, M_y und M_z.
+ * Platte M und N, beim gezeichneten Querschnitt N, M_y und M_z -- dort
+ * kommen auch die Stellen eines Balkensystems dazu, wenn seine
+ * Kombinationen für diese Liste gelten.
  *
  * Der Anteil steht in der Schalterzeile und nicht darunter: «[✓] [60] % der
  * Tragsicherheitseinwirkungen» liest sich als ein Satz, und man sieht beim
@@ -433,6 +443,7 @@ function gebrauchsKapitel(eintrag, ort, {
   const faelle = liste.faelle;
   const aendern = (veraenderer) => eintragAendern(eintrag.kennung, (e) => veraenderer(e[feld]));
   const spalten = ort.gebrauch.spalten(eintrag, faelle);
+  const stellen = ausSystem(eintrag, ort, feld);
 
   return [
     rissanforderungZeile(eintrag, ort),
@@ -457,6 +468,11 @@ function gebrauchsKapitel(eintrag, ort, {
       el('span.kurvenhinweis', { text: '' }),
     ]),
 
+    stellen ? el('p.qa-erlaeuterung', {
+      text: t('Dazu {n:kommt|kommen} {n} {n:Stelle|Stellen} aus dem Balkensystem, mit seinen eigenen '
+        + 'Kombinationen gerechnet. Der Anteil gilt nur für die Lastfälle dieser Analyse.', { n: stellen }),
+    }) : null,
+
     // Die abgeleiteten Fälle und eigene schliessen sich nicht aus: wer den
     // Anteil nimmt, kann trotzdem einen Fall von Hand dazustellen, den keine
     // Tragsicherheitskombination abbildet.
@@ -464,8 +480,8 @@ function gebrauchsKapitel(eintrag, ort, {
     ...(faelle.length
       ? faelle.map((_, i) => gebrauchsfallZeile(eintrag, ort, spalten, { feld, wort, saetze }, i))
       : [el('div.leer', {
-        text: !abgeleitet ? saetze.leer
-          : eingeschaltet(ort.gebrauch.aus(eintrag)) ? t('Nur die abgeleiteten Fälle.')
+        text: !abgeleitet ? (stellen ? t('Kein eigener Lastfall.') : saetze.leer)
+          : eingeschaltet(ort.gebrauch.aus(eintrag, feld)) ? t('Nur die abgeleiteten Fälle.')
             : t('Noch keine eingeschaltete Einwirkung der Tragsicherheit – abgeleitet wird nichts.'),
       })]),
     // Ein neuer Gebrauchsfall heisst nach seiner Art, «Häufig 1», nicht wie

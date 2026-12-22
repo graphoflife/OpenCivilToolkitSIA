@@ -74,20 +74,6 @@ SAETZE: Dict[str, str] = {
             "réalité, [Moment:un] autour de [Achse:le] le plus rigide {was} produit aussi "
             "[Krümmung:un] autour de l’autre, à raison de {anteil}. {folge}"),
     (
-        "Aus dem Balkensystem «{self.system}»: {self.wahl}, {aufgezaehlt_self_staebe}. Je "
-        "Kombination über diese Stäbe zusammen die Stellen mit {regel} – was überall null ist, "
-        "gibt keine –, je mit den übrigen Schnittgrössen an derselben Stelle. Jede ist ein "
-        "Lastfall der Nachweise. Wo etwas springt, sagt ihr Name die Seite – links zum Anfang des "
-        "Stabs hin, rechts zu seinem Ende –, und hat eine Grösse dort ihren Extremwert auf beiden "
-        "Seiten, zählen beide."):
-        (
-            "Tiré [Balkensystem:du] « {self.system} » : {self.wahl}, {aufgezaehlt_self_staebe}. "
-            "Pour chaque combinaison, sur l’ensemble de ces [Stab:pl], les endroits avec {regel} –"
-            " ce qui est nul partout n’en donne aucun –, chacun avec les autres [Schnittgrösse:pl]"
-            " au même endroit. Chacun est [Lastfall:un] [Nachweis:des]. Là où quelque chose saute,"
-            " son nom indique le côté – gauche vers le début [Stab:du], droite vers sa fin –, et "
-            "si une grandeur y atteint sa valeur extrême des deux côtés, les deux comptent."),
-    (
         "Das System ist beweglich – die Steifigkeitsmatrix ist singulär und lässt sich nicht "
         "invertieren. Ohne Widerstand bewegen sich: {liste}. {rat}"):
         (
@@ -448,4 +434,39 @@ SAETZE: Dict[str, str] = {
             "quelque chose dans tout le système : la plus petite ou la plus grande valeur "
             "[Schnittgrösse:de] ou [Durchbiegung:le] la plus sévère. {n} {n:autre ne figure|autres"
             " ne figurent} que dans les tableaux ci-dessus."),
+    (
+        "Aus dem Balkensystem «{self.system}»: {self.wahl}, {aufgezaehlt_self_staebe}. Je "
+        "Kombination über diese Stäbe zusammen die Stellen mit {regel} – was überall null ist, "
+        "gibt keine –, je mit den übrigen Schnittgrössen an derselben Stelle. Jede ist ein "
+        "Lastfall. Wo etwas springt, sagt ihr Name die Seite – links zum Anfang des Stabs hin, "
+        "rechts zu seinem Ende –, und hat eine Grösse dort ihren Extremwert auf beiden Seiten, "
+        "zählen beide."):
+        (
+            "Tiré [Balkensystem:du] « {self.system} » : {self.wahl}, {aufgezaehlt_self_staebe}. "
+            "Pour chaque combinaison, sur l’ensemble de ces [Stab:pl], les endroits avec {regel} –"
+            " ce qui est nul partout n’en donne aucun –, chacun avec les autres [Schnittgrösse:pl]"
+            " au même endroit. Chacun est [Lastfall:un]. Là où quelque chose saute, son nom "
+            "indique le côté – gauche vers le début [Stab:du], droite vers sa fin –, et si une "
+            "grandeur y atteint sa valeur extrême des deux côtés, les deux comptent."),
+    (
+        "Das sind die äussersten Werte über alle Kombinationen. Gerechnet sind alle {n} Stellen "
+        "aus {kombinationen} Kombinationen."):
+        (
+            "Ce sont les valeurs extrêmes sur toutes les combinaisons. Les {n} endroits issus de "
+            "{kombinationen} combinaisons sont tous calculés."),
+    "Gebrauch, häufig: ihre Stellen gehen in die Stahlspannung gegen das Fliessen.":
+        (
+            "[Gebrauchstauglichkeit:Sg], fréquent : leurs endroits entrent dans [Spannung:le] de "
+            "l’acier contre l’écoulement."),
+    "Gebrauch, quasi-ständig: ihre Stellen gehen in die Stahlspannung aus der Rissbreite.":
+        (
+            "[Gebrauchstauglichkeit:Sg], quasi permanent : leurs endroits entrent dans "
+            "[Spannung:le] de l’acier issue [Rissbreite:du]."),
+    "Kombinationen unter {arten} gehen in keinen Nachweis dieser Analyse.":
+        "Les combinaisons sous {arten} n’entrent dans aucune [Nachweis:sg] de cette analyse.",
+    "Tragsicherheit: ihre Stellen gehen in jeden Nachweis, der je Lastfall rechnet.":
+        (
+            "[Tragsicherheit:Sg] : leurs endroits entrent dans chaque [Nachweis:sg] calculée par "
+            "[Lastfall:sg]."),
+    "«{titel}»": "« {titel} »",
 }

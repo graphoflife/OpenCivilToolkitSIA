@@ -71,15 +71,6 @@ SAETZE: Dict[str, str] = {
         "The positions appear as soon as the analysis computes.",
     "Wird gerechnet …": "Computing …",
     "Gerechnet: {staebe}.": "Computed: {staebe}.",
-    (
-        "Je Kombination des Systems die massgebenden Stellen der Stäbe: grösstes und kleinstes "
-        "M_y, M_z und N, grösstes |V_z|, |V_y| und |T|, je mit den übrigen Schnittgrössen dort. "
-        "Jede ist ein Lastfall aller Nachweise dieser Analyse, neben den eigenen."):
-        (
-            "For each combination of the system, the governing positions of the [Stab:pl]: largest"
-            " and smallest M_y, M_z and N, largest |V_z|, |V_y| and |T|, each with the other "
-            "[Schnittgrösse:pl] there. Each one is [Lastfall:a] of all [Nachweis:pl] of this "
-            "analysis, alongside its own."),
     "Hinterschnittenes Blech: t = {dicke} mm, e = {e} mm, A = {a} mm² über die Breite b":
         "Re-entrant [Blech:sg]: t = {dicke} mm, e = {e} mm, A = {a} mm² over the width b",
     "Offenes Blech: t = {dicke} mm, e = {e} mm, A = {a} mm² über die Breite b":
@@ -522,4 +513,29 @@ SAETZE: Dict[str, str] = {
     "{name}: V_Ed = {V_Ed} kN, V_Rd = {V_Rd} kN, α_eff = {grad} (α = {alpha}°)":
         "{name}: V_Ed = {V_Ed} kN, V_Rd = {V_Rd} kN, α_eff = {grad} (α = {alpha}°)",
     "{name}: ⌀{d} {stahl}": "{name}: ⌀{d} {stahl}",
+    "Das sind die äussersten Werte. Gerechnet sind alle {n} Stellen.":
+        "These are the extreme values. All {n} positions are computed.",
+    (
+        "Je Kombination des Systems die massgebenden Stellen der Stäbe: grösstes und kleinstes "
+        "M_y, M_z und N, grösstes |V_z|, |V_y| und |T|, je mit den übrigen Schnittgrössen dort. "
+        "Jede ist ein Lastfall der Nachweise, für die ihre Kombination gilt, neben den eigenen; "
+        "gezeigt wird der massgebende."):
+        (
+            "For each combination of the system, the governing positions of the [Stab:pl]: largest"
+            " and smallest M_y, M_z and N, largest |V_z|, |V_y| and |T|, each with the other "
+            "[Schnittgrösse:pl] there. Each one is [Lastfall:a] of the [Nachweis:pl] its "
+            "combination applies to, alongside the analysis’s own; the governing one is shown."),
+    (
+        "häufige Stellen gehen in das Fliessen, quasi-ständige in die Stahlspannung aus der "
+        "Rissbreite; seltene zählen am Querschnitt nicht. Hat das System eine Art nicht, bleibt "
+        "der Anteil der Tragsicherheit"):
+        (
+            "frequent positions go into the yielding check, quasi-permanent ones into the steel "
+            "[Spannung:sg] from the [Rissbreite:sg]; characteristic ones do not count for the "
+            "[Querschnitt:sg]. If the system lacks a type, the share of [Tragsicherheit:sg] "
+            "remains"),
+    "ihre Stellen sind Lastfälle jedes Nachweises der Tragsicherheit":
+        "their positions are [Lastfall:pl] of every [Nachweis:sg] for [Tragsicherheit:sg]",
+    "{n} weitere {n:Stelle|Stellen} aus dem Balkensystem gerechnet":
+        "{n} more {n:position|positions} from the [Balkensystem:sg] computed",
 }

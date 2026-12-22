@@ -1,5 +1,5 @@
 ---
-erzeugt: 03dce54136b4
+erzeugt: da341076d3e4
 art: modul
 tags: [modul]
 ---
@@ -264,7 +264,10 @@ seine Kombinationen selbst bilden. Einer alten Datei fehlt beides: dort
 bleiben alle von Hand, und sie rechnet wie vorher. Eine Kombination eines
 Balkensystems oder einer Decke sagt neu, wofuer sie gilt; das folgt aus
 ihren Beiwerten – hoechstens 1.0 und einer davon genau 1.0 heisst
-Gebrauch, seltene Lastfaelle –, und ein Satz sagt es.
+Gebrauch, seltene Lastfaelle –, und ein Satz sagt es. Hat ein Bauteil
+nur solche, bleiben sie Tragsicherheit: seine Lasten sind dann oft schon
+Bemessungswerte, und als Gebrauch fielen sie aus den Nachweisen der
+Querschnittsanalyse ([[opencivil.projekt.datenfassung#stellen_nach_art|stellen_nach_art]]).
 
 ### eigene_umhuellende
 
@@ -276,6 +279,18 @@ Der Uebergang zu den Umhuellenden (2026-12-22): ein Diagramm eines
 Balkensystems nennt neu die Kombinationen einer Umhuellenden aus eigener
 Wahl. Einer alten Datei fehlt die Wahl, und keines ihrer Diagramme zeigt
 eine Umhuellende.
+
+### stellen_nach_art
+
+```python
+def stellen_nach_art(roh: Any) -> Tuple[Any, List[str]]
+```
+
+Der Uebergang zu den Stellen je Art der Kombination (2026-12-22): eine
+Querschnittsanalyse nimmt aus ihrem Balkensystem als Lastfaelle nur noch
+die Kombinationen der Tragsicherheit; bis dahin war jede einer. An der
+Form aendert sich nichts. Ein Satz nennt die Analysen, deren System
+Kombinationen des Gebrauchs hat.
 
 ### angegebene_datenfassung
 

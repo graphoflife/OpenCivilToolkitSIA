@@ -89,4 +89,12 @@ SAETZE: Dict[str, str] = {
         "acts only with the [Zwängung:sg] in [Normalkraft:sg]",
     "σ_s,adm nach Tab. 17 und ob «Fliessen häufig» gefordert ist":
         "σ_s,adm per Table 17 and whether “Yielding, frequent” is required",
+    (
+        "Dazu {n:kommt|kommen} {n} {n:Stelle|Stellen} aus dem Balkensystem, mit seinen eigenen "
+        "Kombinationen gerechnet. Der Anteil gilt nur für die Lastfälle dieser Analyse."):
+        (
+            "In addition, {n} {n:position comes|positions come} from the [Balkensystem:sg], "
+            "computed with its own combinations. The share applies only to the [Lastfall:pl] of "
+            "this analysis."),
+    "Kein eigener Lastfall.": "No own [Lastfall:sg].",
 }

@@ -3481,4 +3481,10 @@ SAETZE: Dict[str, str] = {
             "Pour [Platte:le] largement fissurée, ω_II s’applique. L’étendue de la fissuration "
             "n’est pas connue exactement ; [Durchbiegung:le] réelle se situe entre les deux, et "
             "l’on retient le plus grand facteur."),
+    (
+        "ΔN und ΔM rechnet «Querkraft und Torsion» für diesen Lastfall; hergeleitet steht dort nur"
+        " der massgebende."):
+        (
+            "ΔN et ΔM sont calculés pour ce [Lastfall:sg] sous « [Querkraft:Sg] et "
+            "[Torsion:sg] » ; seul le déterminant y est détaillé."),
 }

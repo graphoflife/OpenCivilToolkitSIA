@@ -1,5 +1,5 @@
 ---
-erzeugt: 007456eaeaea
+erzeugt: be4a0a392a6f
 art: modul
 tags: [modul]
 ---
@@ -55,9 +55,20 @@ def danach(art: 'Bauteilart', eintrag: QuerschnittsanalyseEintrag, teil: Bauteil
 Wenn alle Bauteile gebaut sind: die Nachweise und Kennzahlen nach der
 Bauweise ([[opencivil.projekt.aufbau.querschnittsanalyse#_nachweise|_nachweise]]) und der Schubfluss in den Schnitten
 ([[opencivil.projekt.aufbau.querschnittsanalyse#_schubfluss|_schubfluss]]). Nimmt die Analyse Stellen eines Balkensystems
-([[opencivil.projekt.aufbau.aus_system#aus_dem_system|aus_dem_system]]), sind sie
-Lastfaelle nach ihren eigenen – fuer jeden Nachweis, wie von Hand
-eingegeben –, und ihre Herleitung steht vor den Nachweisen.
+([[opencivil.projekt.aufbau.aus_system#aus_dem_system|aus_dem_system]]), stehen sie
+nach ihren eigenen Faellen, je nach der Art ihrer Kombination als
+Lastfall oder als Gebrauchsfall; jeder Nachweis rechnet alle und zeigt
+den massgebenden. Ihre Herleitung steht vor den Nachweisen.
+
+### _nachgewiesen
+
+```python
+def _nachgewiesen(eintrag: QuerschnittsanalyseEintrag, analyse: Querschnittsanalyse) -> List[Grenzzustand]
+```
+
+Unter welchen Kombinationen die Analyse etwas nachweist: immer der
+Tragsicherheit, beim Stahlbeton dazu die der Stahlspannungen, die ihre
+Rissanforderung verlangt.
 
 ### _nachweise
 
@@ -252,6 +263,7 @@ seine Art fuer die Sorte nicht, fehlt die Wahl noch ([[opencivil.querschnitt.spa
 ## Braucht
 
 - [[opencivil.core.sprache]]
+- [[opencivil.einwirkungen.kombinationen]]
 - [[opencivil.material.basis]]
 - [[opencivil.nachweis.qa_blechverbund]]
 - [[opencivil.nachweis.qa_gebrauch]]

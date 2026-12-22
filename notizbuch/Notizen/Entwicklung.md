@@ -7,6 +7,40 @@ Wer das Werkzeug bloss benutzen will, liest [README.md](../../README.md).
 
 ---
 
+## 2026-12-22 · Querschnittsanalyse: jeder Nachweis mit seiner Kombination
+
+Der dritte und letzte Teil der Lastkombinationen ([[Entscheide]]). Bis jetzt
+war jede Kombination eines Balkensystems ein Lastfall der Tragsicherheit, und
+die Stahlspannungen schätzte die Analyse mit 60 % und 70 % davon. Neu geht
+jede in den Nachweis, für den sie gilt: GZT in die Tragsicherheit, häufig in
+das Fliessen, quasi-ständig in die Stahlspannung aus der Rissbreite. Seltene
+gehen in keinen Nachweis des Querschnitts. Am Unterzug des Startprojekts:
+vorher keine Stahlspannung, jetzt die quasi-ständige aus dem Rahmen,
+«Quasi-ständig, L2 bei x = 3.04 m».
+
+Warum so gebaut:
+
+- **Gerechnet wird jede Stelle, gezeigt die massgebende.** M und N zählen
+  zusammen; das grösste M allein sagt nicht, was massgebend ist. Bilden sich
+  die Kombinationen selbst, sind es am Zweifeldträger 67 Stellen. Der
+  Bericht schrumpft dort von 14 580 auf 3 149 Zeilen, und beim massgebenden
+  Fall steht, von wie vielen er es ist (`Sammlung` in
+  `opencivil/core/nachweis.py`). Ein eigener Lastfall steht immer da.
+- **Die Tabelle der Stellen** zeigt je Art die äussersten Werte über alle
+  Kombinationen, darunter, wie viele gerechnet sind.
+- **Geschätzt wird nur noch, was fehlt.** Hat das System quasi-ständige
+  Kombinationen, leitet die Analyse aus seinen Stellen keine mehr ab; für
+  ihre eigenen Lastfälle bleibt der Anteil. Hat es keine, bleibt alles wie
+  vorher.
+- **Datenfassung 17:** an der Form ändert sich nichts, an der Bedeutung
+  schon. Eine alte Datei, deren System Kombinationen des Gebrauchs hat, sagt
+  es beim Öffnen: dort galten sie bisher als Tragsicherheit. Hat es nur
+  Kombinationen mit Beiwerten bis 1.0, bleiben sie Tragsicherheit – die
+  Lasten sind dann oft schon Bemessungswerte, und als Gebrauch fielen sie
+  aus den Nachweisen heraus.
+
+---
+
 ## 2026-12-22 · Umhüllende der Kombinationen
 
 Der zweite Teil der Lastkombinationen ([[Entscheide]]). Am Hallenbinder des

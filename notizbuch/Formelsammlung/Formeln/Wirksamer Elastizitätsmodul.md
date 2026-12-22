@@ -1,11 +1,13 @@
 ---
-erzeugt: f3fb3afc4c14
+erzeugt: 9e6aa9cddffc
 art: formel
 tags: [formel]
 normstelle: "SIA 262:2025, 3.1.2.6.1, (12)"
 ---
 > [!info] Normstelle
 > SIA 262:2025, 3.1.2.6.1, (12)
+
+*In der Herleitung: «Wirksamer Elastizitätsmodul C30/37»*
 
 $$
 E_{c,eff} = \frac{E_{cm}}{1 + \varphi}
@@ -20,10 +22,10 @@ $$
 
 ## Beispiel
 
-Mit den Zahlen aus dem Prüfprojekt «Jeder Nachweis»:
+Mit den Zahlen aus dem Beispielprojekt:
 
 $$
-E_{c,eff} = \frac{E_{cm}}{1 + \varphi} = \frac{33620\,\mathrm{N}/\mathrm{mm}^{2}}{1 + 2} = 11207\,\mathrm{N}/\mathrm{mm}^{2}
+E_{c,eff} = \frac{E_{cm}}{1 + \varphi} = \frac{33620\,\mathrm{N}/\mathrm{mm}^{2}}{1 + 0} = 33620\,\mathrm{N}/\mathrm{mm}^{2}
 $$
 
 ## Im Code

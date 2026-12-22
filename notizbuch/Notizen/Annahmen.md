@@ -89,15 +89,6 @@ sie hier heraus. Was zu entscheiden ist, steht in [[TODO]].
   ist und welche Fläche A′ dasteht. Vorschlag: so lassen. Vorläufig:
   links.
 
-- **Aus dem Balkensystem: Kombinationen des Gebrauchs?** Eine
-  Kombination des Systems hat keine Art. Jede wird Lastfall der
-  Tragsicherheit, und die Analyse leitet daraus ihre häufigen und
-  quasi-ständigen ab wie aus den eigenen – auch aus einer Kombination,
-  die im System schon quasi-ständig gemeint ist. Vorschlag: so lassen;
-  später bekommt eine Kombination des Systems eine Art [Tragsicherheit |
-  häufig | quasi-ständig] und geht nur in ihre Nachweise. Vorläufig:
-  jede als Tragsicherheit.
-
 - **Aus dem Balkensystem: System und Analyse lassen sich nicht
   löschen?** Nimmt eine Analyse die Stellen eines Systems, zeigt sie auf
   es; ist sie zugleich Querschnitt eines seiner Stäbe, zeigt auch das

@@ -26,25 +26,28 @@ from __future__ import annotations
 from dataclasses import dataclass, field
 from typing import (
     TYPE_CHECKING, Any, Callable, Dict, Iterable, List, Mapping, NamedTuple, Optional, Sequence,
-    Tuple, Union,
+    Tuple, Type, Union,
 )
 
 from opencivil.core.berechnung import Kennzahlprozedur
 from opencivil.core.einheiten import GRAD, KN_PRO_M3, KPA, Groesse
-from opencivil.core.nachweis import Nachweis, NachweisUrteil
+from opencivil.core.nachweis import Nachweis, NachweisUrteil, Sammlung
 from opencivil.core.rechenwerk import Rechenwerk
 from opencivil.core.wert import Kennzahl
 from opencivil.material.arten import MATERIALARTEN, keines
 from opencivil.material.basis import Baustoff
 from opencivil.nachweis.knicken import Knickfall
 from opencivil.nachweis.spannungsbegrenzung import Spannungsbegrenzung, Stahlspannungsort
-from opencivil.nachweis.spannungsgrenzen import GrenzeAusRissbreite, GrenzeGegenFliessen
+from opencivil.nachweis.spannungsgrenzen import (
+    GrenzeAusRissbreite, GrenzeGegenFliessen, Spannungsgrenze,
+)
 from opencivil.nachweis.kennzahlen import Plattenkennzahlen
 from opencivil.querschnitt.gesetzwahl import Rechenwahl
 from opencivil.querschnitt.platte import Plattenquerschnitt
 from opencivil.projekt.eintraege import (
     Gebrauchsliste, KnickEintrag, MaterialEintrag, SpannungsfallEintrag, abgeleiteter_fallname,
 )
+from opencivil.einwirkungen.kombinationen import Grenzzustand
 from opencivil.geotechnik.fundament import Fundament
 from opencivil.geotechnik.verhalten import Festigkeit, Verhalten, fehlende_festigkeit
 from opencivil.geotechnik.setzung import Setzungsfundament
@@ -322,6 +325,7 @@ class Aufbau:
                 f"ihre Felder (Bauteilart.felder) ordnen Herleitung und Bericht.")
         if self.schnell and nachweis.still:
             return
+        nachweis.sammlung = teil.sammlung
         self.werk.registriere(nachweis)
         teil.nachweise.append((feld, schluessel, nachweis))
         # Python sortiert stabil: im selben Feld bleibt die Folge der Anmeldung.
@@ -534,6 +538,12 @@ class Bauteil:
     """
     Bei einer Querschnittsanalyse mit Balkensystem, was sie daraus nahm
     (:class:`~opencivil.projekt.aufbau.aus_system.AusDemSystem`). Sonst nichts.
+    """
+
+    sammlung: Optional[Sammlung] = None
+    """
+    Welche seiner Faelle jeder Nachweis nur mit dem massgebenden zeigt: bei
+    einer Analyse die Stellen ihres Balkensystems. ``None``: jeden.
     """
 
     mitgezeigt: List[Nachweis] = field(default_factory=list)
@@ -799,7 +809,30 @@ def spannungsfaelle(eintrag, stoffe: Mapping[str, Baustoff], aufbau: Aufbau) -> 
         aufbau.spannungsfaelle[eintrag.kennung] = aktive
 
 
-def spannungsnachweise(eintrag, ort: Stahlspannungsort, kombinationen: Sequence[Any],
+class Spannungsart(NamedTuple):
+    """Einer der beiden Nachweise der Stahlspannung: wo er steht, was er rechnet, wogegen."""
+
+    feld: str
+    """Sein Feld im Aufbau, beim gezeichneten Querschnitt mit «qa_» davor."""
+
+    liste: str
+    """Das Feld des Bauteils mit seinen Faellen (:class:`~opencivil.projekt.eintraege.Gebrauchsliste`)."""
+
+    art: Grenzzustand
+    """Unter welchen Kombinationen er gilt."""
+
+    grenze: Type[Spannungsgrenze]
+
+
+#: Die beiden, in der Folge der Herleitung.
+SPANNUNGEN: Tuple[Spannungsart, ...] = (
+    Spannungsart("spannung_riss", "quasistaendig", Grenzzustand.QUASISTAENDIG, GrenzeAusRissbreite),
+    Spannungsart("spannung", "haeufig", Grenzzustand.HAEUFIG, GrenzeGegenFliessen),
+)
+
+
+def spannungsnachweise(eintrag, ort: Stahlspannungsort,
+                        kombinationen: Callable[[Grenzzustand], Sequence[Any]],
                         fall: Callable[[str, Any, float], Any], *, praefix: str, kennung: str,
                         aufbau: Aufbau, teil: Bauteil) -> None:
     """
@@ -808,16 +841,16 @@ def spannungsnachweise(eintrag, ort: Stahlspannungsort, kombinationen: Sequence[
     (nur bei erhoehter und hoher). Welche wann gilt, weiss die Grenze selbst.
 
     Fuer die Platte und den gezeichneten Querschnitt dieselbe Schleife: ``ort``
-    sagt, wo gemessen wird, ``fall`` macht die Faelle
+    sagt, wo gemessen wird, ``kombinationen`` zur Art, woraus sie ihre Faelle
+    ableitet, ``fall`` macht die Faelle
     (:func:`_gebrauchsfaelle`), ``praefix`` das Feld des Aufbaus -- «qa_»
     beim gezeichneten Querschnitt. Bis 2026-10-17 stand sie zweimal da.
     """
-    for feld, liste, grenze in (
-            ("spannung_riss", eintrag.quasistaendig, GrenzeAusRissbreite),
-            ("spannung", eintrag.haeufig, GrenzeGegenFliessen)):
+    for feld, name, art, grenze in SPANNUNGEN:
+        liste = getattr(eintrag, name)
         if not grenze.gilt_bei(eintrag.rissanforderung):
             continue
-        faelle, laute, anteil = _gebrauchsfaelle(kombinationen, liste, fall)
+        faelle, laute, anteil = _gebrauchsfaelle(kombinationen(art), liste, fall)
         if not faelle:
             continue
         spannung = Spannungsbegrenzung(ort, faelle, grenze=grenze,

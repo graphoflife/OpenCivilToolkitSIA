@@ -5,7 +5,7 @@ VERANTWORTUNG:
 Das ebene oder raeumliche Balkensystem einer Querschnittsanalyse und seine
 Staebe (:class:`AusSystemEintrag`): alle, deren Querschnitt diese Analyse
 ist, oder gewaehlte (:class:`Stabwahl`). Je Kombination werden ihre
-massgebenden Stellen Lastfaelle der Analyse (Plan vom 2026-11-27, Schritt
+massgebenden Stellen Lastfaelle der Nachweise, fuer die sie gilt (Plan vom 2026-11-27, Schritt
 12) -- gebaut in :mod:`opencivil.projekt.aufbau.aus_system`, gewaehlt in
 :mod:`opencivil.stabwerk.stellen`.
 """

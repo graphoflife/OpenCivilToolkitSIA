@@ -27,14 +27,17 @@ from typing import Any, Callable, Dict, List, Optional
 
 from opencivil.core.rechenwerk import Loesung
 from opencivil.core.sprache import T, satzanfang, verbunden
+from opencivil.einwirkungen.kombinationen import Grenzzustand
 from opencivil.projekt import Aufbau, Bauteil
 from opencivil.projekt.aufbau import (
     ANALYSE, BALKENSYSTEM, BALKENSYSTEM3D, BALKENSYSTEM_ANALYTISCH, BAUTEILE, BOESCHUNG, DECKE,
     DURCHSTANZEN, EINZELFUNDAMENT, ERDBEBEN, ERDDRUCK, FACHWERKMODELL, GRUNDBRUCH, MAUERWERK, PFAHL,
     PLATTE, SCHNEE_WIND, SETZUNG, STREIFENFUNDAMENT, STUETZMAUER,
 )
-from opencivil.projekt.aufbau.kern import Unfertiges
+from opencivil.projekt.aufbau.aus_system import AusDemSystem
+from opencivil.projekt.aufbau.kern import SPANNUNGEN, Unfertiges
 from opencivil.projekt.einwirkungen import MitEinwirkungen
+from opencivil.stabwerk.stellen import aeusserste_stellen
 from opencivil.stabwerk.system import Meldung
 from opencivil.web import (
     analytischdaten, balkendaten, boeschungsdaten, deckendaten, durchstanzdaten, erdbebendaten,
@@ -156,24 +159,36 @@ def _analyse(aufbau: Aufbau, kennung: str, loesung: Loesung) -> Dict[str, Any]:
     Was die Kachel «Aus dem Balkensystem» vom Kern braucht -- ``None`` ohne
     System: welches gerechnet ist (die Oberflaeche zeigt es nur, solange es
     das gewaehlte ist), welche Staebe sich waehlen lassen und welche zaehlen,
-    die Saetze, die grau dastehen, und je Stelle ihr Name, wofuer sie
-    massgebend ist und ihre Werte als Lastfall, in kN und kNm
-    (:mod:`~opencivil.projekt.aufbau.aus_system`). Ihre Bilder holt die
-    Analyse anders.
+    die Saetze, die grau dastehen, und je Art der Kombination ihre Stellen
+    (:mod:`~opencivil.projekt.aufbau.aus_system`): wie viele, und die
+    aeussersten je mit Name, Grund und Werten als Lastfall, in kN und kNm.
+    ``gebrauch`` sagt je Liste einer Stahlspannung, wie viele Stellen in sie
+    gehen -- ``None``, wo das System die Art nicht hat und die Analyse
+    schaetzt. Ihre Bilder holt die Analyse anders.
     """
     teil = aufbau.teile[kennung]
     aus = teil.aus_system
     if aus is None:
         return {"aus_system": None}
-    felder = ("N_Ed", "V_y_Ed", "V_z_Ed", "T_Ed", "M_y_Ed", "M_z_Ed")
     return {"aus_system": {
         "system": teil.eintrag.aus_system.system, "name": aus.system,
         "kandidaten": [{"kennung": k, "querschnitt": q} for k, q in aus.kandidaten],
         "staebe": aus.staebe, "hinweise": aus.hinweise,
-        "stellen": [{"name": l.name, "gruende": verbunden(list(s.gruende), ", "),
-                     **{f: getattr(l, f) for f in felder}}
-                    for (_, s), l in zip(aus.stellen, aus.lastfaelle)],
+        "gruppen": [_stellengruppe(aus, art) for art, stellen in aus.stellen.items() if stellen],
+        "gebrauch": {s.liste: len(aus.stellen[s.art]) if aus.gibt(s.art) else None
+                     for s in SPANNUNGEN},
     }}
+
+
+def _stellengruppe(aus: AusDemSystem, art: Grenzzustand) -> Dict[str, Any]:
+    """Die Stellen einer Art: wie sie heisst, wie viele gerechnet sind, und die aeussersten."""
+    felder = ("N_Ed", "V_y_Ed", "V_z_Ed", "T_Ed", "M_y_Ed", "M_z_Ed")
+    stellen = aus.stellen[art]
+    faelle = {l.name: l for l in aus.lastfaelle(art)}
+    return {"art": art.value, "titel": art.titel, "anzahl": len(stellen),
+            "stellen": [{"name": name, "gruende": verbunden(list(s.gruende), ", "),
+                         **{f: getattr(faelle[name], f) for f in felder}}
+                        for name, s in aeusserste_stellen(stellen)]}
 
 
 #: Je Bauteilart, nach ihrem Namen, was die Oberflaeche von einem Eintrag

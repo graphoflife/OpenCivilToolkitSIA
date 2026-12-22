@@ -188,9 +188,10 @@ class Schubwandnachweis(Nachweis):
             if not schub_belastet(self.analyse.biegung, fall):
                 self._laengszug_null(ergebnis, fall)
                 continue
-            p.titel(fall.name, ebene=3)
-            urteil, laengs = self._ein_fall(p, befund, fall, V_y, bezug, alpha_min, alpha_max,
-                                            geneigte)
+            with p.fall(fall.name):
+                p.titel(fall.name, ebene=3)
+                urteil, laengs = self._ein_fall(p, befund, fall, V_y, bezug, alpha_min, alpha_max,
+                                                geneigte)
             urteile.append(urteil)
             if self.mit_laengszug:
                 d = self.d_laengszug[fall.name]

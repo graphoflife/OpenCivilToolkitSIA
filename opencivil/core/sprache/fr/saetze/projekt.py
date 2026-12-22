@@ -1471,8 +1471,6 @@ SAETZE: Dict[str, str] = {
         "[Balkensystem:Le] choisi n’existe plus – en choisir un autre.",
     "Im System hat noch kein Stab «{name}» als Querschnitt.":
         "Dans le système, [Stab:aucun] n’a encore « {name} » comme [Querschnitt:sg].",
-    "In keiner Kombination wirkt auf diese Stäbe eine Schnittgrösse.":
-        "Aucune combinaison ne fait agir [Schnittgrösse:un] sur ces [Stab:pl].",
     "Noch kein Stab gewählt.": "Pas encore [Stab:de] choisie.",
     "Stellen aus dem Balkensystem «{system}»": "Endroits issus [Balkensystem:du] « {system} »",
     "das Material «{name}»": "[Material:le] « {name} »",
@@ -2146,14 +2144,6 @@ SAETZE: Dict[str, str] = {
     "h₀ = {h_0:g} m aus «{name}»": "h₀ = {h_0:g} m de « {name} »",
     "Bezugshöhe h₀": "[Meereshöhe:Sg] de référence h₀",
     (
-        "{namen}: Eine Kombination sagt jetzt, wofür sie gilt. Die mit Beiwerten bis 1.0 stehen "
-        "unter Gebrauch, selten, die übrigen unter Tragsicherheit. An den Ergebnissen ändert das "
-        "nichts."):
-        (
-            "{namen} : une combinaison dit maintenant à quoi elle s’applique. Celles dont les "
-            "facteurs vont jusqu’à 1.0 sont sous [Gebrauchstauglichkeit:sg], rare, les autres sous"
-            " [Tragsicherheit:sg]. Les valeurs calculées ne changent pas."),
-    (
         "Ein Stahlrahmen unter dem Satteldach einer Halle, alle 5 m einer. Schnee und Wind kommen "
         "aus der App «Schnee und Wind», mal die Einflussbreite: ändert sich dort die Meereshöhe, "
         "ändern sich hier die Momente. Die Kombinationen bilden sich selbst."):
@@ -2162,4 +2152,32 @@ SAETZE: Dict[str, str] = {
             "et [Wind:le] viennent de l’app « [Schnee:Sg] et [Wind:sg] », multipliés par "
             "[Einflussbreite:le] : si [Meereshöhe:le] y change, [Biegemoment:les] changent ici. "
             "Les combinaisons se forment d’elles-mêmes."),
+    "Das Balkensystem «{name}» hat noch keine Kombination der Tragsicherheit.":
+        "[Balkensystem:Le] « {name} » n’a pas encore de combinaison pour [Tragsicherheit:le].",
+    "In keiner Kombination der Tragsicherheit wirkt auf diese Stäbe eine Schnittgrösse.":
+        (
+            "Aucune combinaison pour [Tragsicherheit:le] ne fait agir [Schnittgrösse:un] sur ces "
+            "[Stab:pl]."),
+    (
+        "Massgebend von {n} Stellen aus dem Balkensystem: gerechnet sind alle, hergeleitet ist nur"
+        " diese."):
+        (
+            "Déterminant parmi {n} endroits [Balkensystem:du] : tous sont calculés, seul celui-ci "
+            "est détaillé."),
+    (
+        "{namen}: Aus dem Balkensystem kommen als Lastfälle nur noch die Kombinationen der "
+        "Tragsicherheit. Häufige und quasi-ständige gehen in die Stahlspannungen, seltene in "
+        "keinen Nachweis des Querschnitts. Bisher galt jede als Tragsicherheit."):
+        (
+            "{namen} : seules les combinaisons pour [Tragsicherheit:le] viennent encore "
+            "[Balkensystem:du] comme [Lastfall:pl]. Les fréquentes et les quasi permanentes "
+            "entrent dans [Spannung:les] de l’acier, les rares dans aucune [Nachweis:sg] "
+            "[Querschnitt:du]. Jusqu’ici, chacune comptait pour [Tragsicherheit:le]."),
+    (
+        "{namen}: Eine Kombination sagt jetzt, wofür sie gilt. Die mit Beiwerten bis 1.0 stehen "
+        "unter Gebrauch, selten, die übrigen unter Tragsicherheit. Die Beiwerte bleiben."):
+        (
+            "{namen} : une combinaison dit maintenant à quoi elle s’applique. Celles dont les "
+            "facteurs vont jusqu’à 1.0 sont sous [Gebrauchstauglichkeit:sg], rare, les autres sous"
+            " [Tragsicherheit:sg]. Les facteurs restent les mêmes."),
 }

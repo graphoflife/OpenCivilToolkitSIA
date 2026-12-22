@@ -1,5 +1,5 @@
 ---
-erzeugt: 2b801ebabeda
+erzeugt: 63a97551b058
 art: modul
 tags: [modul]
 ---
@@ -11,7 +11,8 @@ tags: [modul]
 
 Aus dem Befund eines ebenen oder raeumlichen Balkensystems je Kombination
 die Stellen, an denen die Schnittgroessen einer Gruppe von Staeben
-massgebend sind ([[opencivil.stabwerk.stellen#massgebende_stellen|massgebende_stellen]]) – fuer die Nachweise einer
+massgebend sind ([[opencivil.stabwerk.stellen#massgebende_stellen|massgebende_stellen]]), und die aeussersten ueber
+alle Kombinationen ([[opencivil.stabwerk.stellen#aeusserste_stellen|aeusserste_stellen]]) – fuer die Nachweise einer
 Querschnittsanalyse, deren Querschnitt diese Staebe haben (Plan vom
 2026-11-27, Schritt 12). Dazu ihre Herleitung ([[opencivil.stabwerk.stellen#Stellenherleitung|Stellenherleitung]]).
 
@@ -29,6 +30,17 @@ mehreres zugleich ist, steht einmal da, mit allen Gruenden. Bei gleichen
 Werten gilt die vorderste Stelle des ersten Stabs
 ([[opencivil.stabwerk.verlauf#grenzwerte|grenzwerte]]). Die Folge: die
 Kombinationen wie im System, darin die Gruende wie in [[opencivil.stabwerk.stellen#Konstanten|KRITERIEN]].
+
+
+## JE ART DER KOMBINATION
+
+Wofuer eine Kombination gilt, bestimmt, in welche Nachweise ihre Stellen
+gehen ([[opencivil.projekt.aufbau.aus_system|aus_system]]): die der Tragsicherheit
+in jeden Nachweis je Lastfall, die haeufigen und die quasi-staendigen in die
+Stahlspannungen. Gerechnet wird jede Stelle, denn massgebend ist oft das
+Moment mit seiner Normalkraft und nicht der groesste Wert allein. Die
+Tabelle der Herleitung zeigt nur die aeussersten – bilden sich die
+Kombinationen selbst, sind es sonst rasch hundert Zeilen.
 
 
 ## VORZEICHEN – NACH VORGABE, NICHT NACHGESCHLAGEN
@@ -93,6 +105,18 @@ Je Kombination – `(Name, je Stab sein Verlauf)` – die massgebenden
 Stellen der Staebe `staebe`, siehe Dateikopf. Ein Stab, den eine
 Kombination nicht kennt, zaehlt dort nicht.
 
+### aeusserste_stellen
+
+```python
+def aeusserste_stellen(stellen: Sequence[Tuple[str, Stelle]]) -> List[Tuple[str, Stelle]]
+```
+
+Von den Stellen aller Kombinationen, je mit ihrem Namen, die, an denen
+ein Kriterium ueber alle seinen aeussersten Wert hat, mit nur diesen
+Gruenden und in derselben Folge. Bei gleichen Werten zaehlt die erste
+Kombination; bei ihr beide Seiten eines Sprungs. Bei einer Kombination
+sind es alle.
+
 ### _gewaehlt
 
 ```python
@@ -149,6 +173,23 @@ des Querschnitts.
 def rechne(self, e: Eingaben, p: Protokoll) -> Ausfuehrung
 ```
 
+#### Stellenherleitung._ungenutzt
+
+```python
+def _ungenutzt(self) -> List[str]
+```
+
+Der Satz zu den Kombinationen, die in keinen Nachweis gehen – oder nichts.
+
+#### Stellenherleitung._tabelle
+
+```python
+@staticmethod
+def _tabelle(p: Protokoll, art: Grenzzustand, stellen: Sequence[Tuple[str, Stelle]]) -> None
+```
+
+Die aeussersten Stellen einer Art – und wie viele darueber hinaus gerechnet sind.
+
 
 ## Konstanten
 
@@ -156,6 +197,7 @@ def rechne(self, e: Eingaben, p: Protokoll) -> Ausfuehrung
 - `KRITERIEN = (('M_y', 'max'), ('M_y', 'min'), ('M_z', 'max'), ('M_z', 'min'), ('N'…` – Welche Stellen massgebend sind, je `(Groesse, Art)`: `max` und `min` der Wert mit Vorzeichen, `betrag` der groesste Betrag – in dieser Folge stehen ihre Gruende.
 - `NULL = 0.001` – Was als null gilt, in N und Nm: darunter gibt eine Groesse keine Stelle.
 - `SPALTEN = (('N', 'N', 'kN'), ('V_y', 'V_y', 'kN'), ('V_z', 'V_z', 'kN'), ('T', …` – Die Spalten der Tabelle: Groesse, Kopf und Einheit – die Folge der Felder eines Lastfalls.
+- `_WOFUER = {Grenzzustand.TRAGSICHERHEIT: T('Tragsicherheit: ihre Stellen gehen i…` – Je Art der Kombination, in welche Nachweise ihre Stellen gehen.
 
 ## Braucht
 
@@ -164,9 +206,11 @@ def rechne(self, e: Eingaben, p: Protokoll) -> Ausfuehrung
 - [[opencivil.core.latex]]
 - [[opencivil.core.protokoll]]
 - [[opencivil.core.sprache]]
+- [[opencivil.einwirkungen.kombinationen]]
 - [[opencivil.stabwerk.verlauf]]
 
 ## Gebraucht von
 
 - [[opencivil.projekt.aufbau.aus_system]]
 - [[opencivil.stabwerk.umhuellende]]
+- [[opencivil.web.zeichendaten]]

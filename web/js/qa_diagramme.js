@@ -649,6 +649,9 @@ export function analyseKarten(kennung) {
         text: einwirkungText(gewaehlt, ' · ', daten.einachsig ? 'M_z' : null)
           + (daten.laengszug ? ` ${t('(mit Längszugkraft)')}` : ''),
       }),
+      daten.weitere ? el('span.kurvenhinweis', {
+        text: t('{n} weitere {n:Stelle|Stellen} aus dem Balkensystem gerechnet', { n: daten.weitere }),
+      }) : null,
       veraltet ? el('span.qa-nachfuehren', { text: t('wird nachgeführt …') }) : null,
     ]),
   ], { klasse: 'ist-breit' });

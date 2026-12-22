@@ -1,6 +1,6 @@
 # Beispiel
 
-432 calculs effectués, 573 valeurs déterminées.
+433 calculs effectués, 584 valeurs déterminées.
 
 ## Développement
 
@@ -1186,6 +1186,34 @@ $$
 | Paroi 3 | $(250;\ 550) \rightarrow (50;\ 550)$ | $200$ | $100$ | $1 \times \varnothing 10\ @\ 150$ | $524$ |
 | Paroi 4 | $(50;\ 550) \rightarrow (50;\ 50)$ | $500$ | $100$ | $1 \times \varnothing 10\ @\ 150$ | $524$ |
 
+### Endroits issus du système de poutres
+
+Tiré du système de poutres « Rahmen » : les barres ayant cette analyse de section comme section, L2. Pour chaque combinaison, sur l’ensemble de ces barres, les endroits avec max M\_y, min M\_y, max M\_z, min M\_z, max N, min N, max \|V\_z\|, max \|V\_y\|, max \|T\| – ce qui est nul partout n’en donne aucun –, chacun avec les autres efforts intérieurs au même endroit. Chacun est un cas de charge. Là où quelque chose saute, son nom indique le côté – gauche vers le début de la barre, droite vers sa fin –, et si une grandeur y atteint sa valeur extrême des deux côtés, les deux comptent.
+
+Sécurité structurale : leurs endroits entrent dans chaque vérification calculée par cas de charge.
+
+Aptitude au service, quasi permanent : leurs endroits entrent dans la contrainte de l’acier issue de l’ouverture des fissures.
+
+Les combinaisons sous « Aptitude au service, rare » n’entrent dans aucune vérification de cette analyse.
+
+> **Hypothèse:** L’axe de la barre passe par le centre de gravité de la section, y\_S = 150 mm et z\_S = 300 mm : c’est là qu’agissent les efforts intérieurs du système, comme chaque cas de charge de l’analyse.
+
+> **Hypothèse:** La section est regardée depuis le début de la barre, sa face inférieure sur la fibre en traits interrompus : N, V\_z, M\_y et T sont ceux du système, M\_z et V\_y ont le signe opposé (par défaut, non vérifié dans la norme).
+
+**Les endroits déterminants – Sécurité structurale**
+
+| Cas de charge | déterminant pour | $N\ [\mathrm{kN}]$ | $V_y\ [\mathrm{kN}]$ | $V_z\ [\mathrm{kN}]$ | $T\ [\mathrm{kNm}]$ | $M_y\ [\mathrm{kNm}]$ | $M_z\ [\mathrm{kNm}]$ |
+| :--- | :--- | ---: | ---: | ---: | ---: | ---: | ---: |
+| GZT, L2 à x = 2.99 m | max M\_y | $0.00$ | $0.00$ | $0.00$ | $0.00$ | $150.11$ | $0.00$ |
+| GZT, L2 à x = 6.00 m | max \|V\_z\| | $0.00$ | $0.00$ | $-99.65$ | $0.00$ | $0.00$ | $0.00$ |
+
+**Les endroits déterminants – Aptitude au service, quasi permanent**
+
+| Cas de charge | déterminant pour | $N\ [\mathrm{kN}]$ | $V_y\ [\mathrm{kN}]$ | $V_z\ [\mathrm{kN}]$ | $T\ [\mathrm{kNm}]$ | $M_y\ [\mathrm{kNm}]$ | $M_z\ [\mathrm{kNm}]$ |
+| :--- | :--- | ---: | ---: | ---: | ---: | ---: | ---: |
+| Quasi permanent, L2 à x = 3.04 m | max M\_y | $0.00$ | $0.00$ | $0.00$ | $0.00$ | $107.03$ | $0.00$ |
+| Quasi permanent, L2 à x = 0.00 m | min M\_y, max \|V\_z\| | $0.00$ | $0.00$ | $74.58$ | $0.00$ | $-6.48$ | $0.00$ |
+
 **Effort tranchant via les ressorts des parois**
 
 $$
@@ -1279,6 +1307,61 @@ $$
 | $\Delta N = \sum \vert q\vert \, l \cot\alpha$ | $311.8$ | kN |
 | $\Delta M_y = -\sum \Delta N_i (z_i - z_S)$ | $0.0$ | kNm |
 | $\Delta M_z = -\sum \Delta N_i (y_i - y_S)$ | $-13.0$ | kNm |
+
+Pour chaque paroi, ΔN\_i = \|q\|·l·cot α, moitié dans chaque membrure (SIA 262:2025, 4.3.3.4.11, (51); 4.3.5.4).
+
+#### GZT, L2 à x = 6.00 m
+
+**Action**
+
+| Action | Valeur |  |
+| :--- | ---: | :--- |
+| V\_y,Ed | $0.0$ | kN |
+| V\_z,Ed | $-99.6$ | kN |
+| T\_Ed | $0.0$ | kNm |
+
+**Décalage : moment des composantes de l’effort tranchant autour du centre de gravité**
+
+$$
+\Delta T = \sum_i V_i \cdot r_i = 0\,\mathrm{kNm}
+$$
+
+**Ce que reprennent les cellules**
+
+$$
+T_{Zellen} = T_{Ed} - \Delta T = 0\,\mathrm{kNm} - \left(0\,\mathrm{kNm}\right) = 0\,\mathrm{kNm}
+$$
+
+**Flux de cisaillement de circulation des cellules (Bredt)**
+
+| Cellule | $A_k\ [\mathrm{mm}^2]$ | $q_k\ [\mathrm{kN/m}]$ |
+| :--- | ---: | ---: |
+| Cellule 1 | $100000$ | $0.0$ |
+
+**Pour chaque paroi : force du ressort, force totale, résistance**
+
+| Paroi | $V_i\ [\mathrm{kN}]$ | $V_{Ed}\ [\mathrm{kN}]$ | $\alpha\ [{}^{\circ}]$ | $V_{Rd,s}\ [\mathrm{kN}]$ | $V_{Rd,c}\ [\mathrm{kN}]$ | $V_{Rd}\ [\mathrm{kN}]$ | $\alpha_{eff}$ |
+| :--- | ---: | ---: | ---: | ---: | ---: | ---: | ---: |
+| Paroi 1 | $0.0$ | $0.0$ | $30$ | $78.9$ | $95.3$ | $78.9$ | $\infty$ |
+| Paroi 2 | $-49.8$ | $49.8$ | $30$ | $197.2$ | $238.2$ | $197.2$ | $3.96$ |
+| Paroi 3 | $0.0$ | $0.0$ | $30$ | $78.9$ | $95.3$ | $78.9$ | $\infty$ |
+| Paroi 4 | $49.8$ | $49.8$ | $30$ | $197.2$ | $238.2$ | $197.2$ | $3.96$ |
+
+Déterminant : Paroi 2.
+
+**Degré de conformité**
+
+$$
+\alpha_{eff,V,\text{GZT, L2 bei x = 6.00 m}} = \frac{V_{Rd}}{V_{Ed}} = \frac{197.2\,\mathrm{kN}}{49.8\,\mathrm{kN}} = 3.96 \quad \Rightarrow \quad \text{satisfait}
+$$
+
+**Force de traction longitudinale due au champ de compression des parois, par paroi en son milieu**
+
+| Force de traction longitudinale | Valeur |  |
+| :--- | ---: | :--- |
+| $\Delta N = \sum \vert q\vert \, l \cot\alpha$ | $172.6$ | kN |
+| $\Delta M_y = -\sum \Delta N_i (z_i - z_S)$ | $0.0$ | kNm |
+| $\Delta M_z = -\sum \Delta N_i (y_i - y_S)$ | $0.0$ | kNm |
 
 Pour chaque paroi, ΔN\_i = \|q\|·l·cot α, moitié dans chaque membrure (SIA 262:2025, 4.3.3.4.11, (51); 4.3.5.4).
 
@@ -1391,6 +1474,178 @@ $$
 
 $$
 \alpha_{eff,\text{Feld}} = \frac{M_{Rd}}{M_{Ed}} = \frac{201.1\,\mathrm{kNm}}{150.6\,\mathrm{kNm}} = 1.34 \quad \Rightarrow \quad \text{satisfait}
+$$
+
+#### GZT, L2 à x = 2.99 m
+
+Déterminant parmi 2 endroits du système de poutres : tous sont calculés, seul celui-ci est détaillé.
+
+**Action**
+
+| Action | Valeur |  |
+| :--- | ---: | :--- |
+| N\_Ed | $0.0$ | kN |
+| M\_y,Ed | $150.1$ | kNm |
+| M\_z,Ed | $0.0$ | kNm |
+| ΔN dû à l’effort tranchant et à la torsion | $0.0$ | kN |
+| ΔM\_y | $0.0$ | kNm |
+| ΔM\_z | $0.0$ | kNm |
+| N (vérifié) | $0.0$ | kN |
+| M\_y (vérifié) | $150.1$ | kNm |
+| M\_z (vérifié) | $0.0$ | kNm |
+
+ΔN et ΔM sont calculés pour ce cas de charge sous « Effort tranchant et torsion » ; seul le déterminant y est détaillé.
+
+État de rupture : direction de traction n = (0.000 ; -1.000), -90.0° à partir de l’axe y. L’axe neutre est perpendiculaire à la direction de traction, à 208.1 mm du côté comprimé du centre de gravité.
+
+**Plan des déformations spécifiques**
+
+| $\varepsilon_0\ [\text{‰}]$ | $\kappa\ [\mathrm{1/m}]$ |
+| ---: | ---: |
+| $7.929$ | $0.03810$ |
+
+**Forces à l’état de rupture – béton comme résultante, armature par élément**
+
+| Partie | $F\ [\mathrm{kN}]$ | $y\ [\mathrm{mm}]$ | $z\ [\mathrm{mm}]$ | $\varepsilon\ [\text{‰}]$ | $\sigma\ [\mathrm{N/mm^2}]$ |
+| :--- | ---: | ---: | ---: | ---: | ---: |
+| C30/37 | $-478.7$ | $150.0$ | $559.4$ | – | – |
+| Ligne 1 | $546.4$ | $150.0$ | $50.0$ | $17.45$ | $435$ |
+| Ligne 2 | $-67.7$ | $150.0$ | $550.0$ | $-1.60$ | $-319$ |
+
+**Contrôle : effort normal**
+
+$$
+N_{Rd} = \sum F_i = 0\,\mathrm{kN}
+$$
+
+**Contrôle : moment autour de y**
+
+$$
+M_{y,Rd} = -\sum F_i \cdot (z_i - z_S) = 277.7\,\mathrm{kNm}
+$$
+
+**Contrôle : moment autour de z**
+
+$$
+M_{z,Rd} = -\sum F_i \cdot (y_i - y_S) = 0\,\mathrm{kNm}
+$$
+
+**Résistance dans la direction de l’action**
+
+$$
+M_{Rd} = \sqrt{M_{y,Rd}^{2} + M_{z,Rd}^{2}} = \sqrt{\left(277.7\,\mathrm{kNm}\right)^{2} + \left(0\,\mathrm{kNm}\right)^{2}} = 277.7\,\mathrm{kNm}
+$$
+
+**Degré de conformité**
+
+$$
+\alpha_{eff,\text{GZT, L2 bei x = 2.99 m}} = \frac{M_{Rd}}{M_{Ed}} = \frac{277.7\,\mathrm{kNm}}{150.1\,\mathrm{kNm}} = 1.85 \quad \Rightarrow \quad \text{satisfait}
+$$
+
+### Contrainte dans l’acier sous action quasi permanente
+
+**Options de calcul**
+
+$$
+\varphi = 0 \qquad \text{caractéristique}\ f_{ck},\ f_{yk} \qquad \text{Précis, sans simplification}
+$$
+
+**Contrainte admissible dans l’acier (exigence normale)** *(SIA 262:2025, tableau 17)*
+
+$$
+\sigma_{s,adm} = f_{yk} = 500\,\mathrm{N}/\mathrm{mm}^{2}
+$$
+
+#### Quelles valeurs sont adoptées
+
+**Module d’élasticité effectif C30/37** *(SIA 262:2025, 3.1.2.6.1, (12))*
+
+$$
+E_{c,eff} = \frac{E_{cm}}{1 + \varphi} = \frac{33620\,\mathrm{N}/\mathrm{mm}^{2}}{1 + 0} = 33620\,\mathrm{N}/\mathrm{mm}^{2}
+$$
+
+**Lois de comportement à l’état de service, C30/37 : coefficient de la parabole** *(SIA 262:2025, 4.2.1.6, (27); borne inférieure 1 par défaut)*
+
+$$
+k_{\sigma} = \max\left(1;\ \frac{E_{c,eff}}{400 \cdot f_{ck}}\right) = \max\left(1;\ \frac{33620\,\mathrm{N}/\mathrm{mm}^{2}}{400 \cdot 30\,\mathrm{N}/\mathrm{mm}^{2}}\right) = 2.8
+$$
+
+**Lois de comportement à l’état de service, C30/37 : Béton, parabole-rectangle** *(SIA 262:2025, 4.2.1.5, figure 12; 4.2.1.6, (27))*
+
+$$
+\sigma_c(\varepsilon_c) = \begin{cases} -f_{ck} \cdot \dfrac{k_\sigma\,\eta - \eta^2}{1 + (k_\sigma - 2)\,\eta} & 0 \le |\varepsilon_c| \le \varepsilon_{c1d},\ \eta = \dfrac{|\varepsilon_c|}{\varepsilon_{c1d}} \\[2ex] -f_{ck} & \varepsilon_{c1d} < |\varepsilon_c| \le \varepsilon_{c2d} \\[1ex] 0 & |\varepsilon_c| > \varepsilon_{c2d} \quad (\text{au-delà de la déformation spécifique ultime en compression}) \\[1ex] 0 & \varepsilon_c > 0 \quad (\text{traction, fissuré}) \end{cases}
+$$
+
+**Lois de comportement à l’état de service, C30/37 : Valeurs du béton**
+
+$$
+f_{ck} = 30\,\mathrm{N}/\mathrm{mm}^{2} \quad \varepsilon_{c1d} = 2\,\text{‰} \quad \varepsilon_{c2d} = 3.5\,\text{‰}
+$$
+
+**Lois de comportement à l’état de service, B500B : Acier, bilinéaire** *(SIA 262:2025, 4.2.2.2, figure 16; 4.2.2.5)*
+
+$$
+\sigma_s(\varepsilon_s) = \begin{cases} \min(E_s\,\varepsilon_s;\ f_{yk}) & 0 \le \varepsilon_s \le \varepsilon_{ud} \\[1ex] \max(E_s\,\varepsilon_s;\ -f_{yk}^{-}) & -\varepsilon_{ud} \le \varepsilon_s < 0 \\[1ex] 0 & |\varepsilon_s| > \varepsilon_{ud} \quad (\text{au-delà de l’allongement à la rupture}) \end{cases}
+$$
+
+**Lois de comportement à l’état de service, B500B : Valeurs de l’acier**
+
+$$
+f_{yk} = 500\,\mathrm{N}/\mathrm{mm}^{2} \quad f_{yk}^{-} = 500\,\mathrm{N}/\mathrm{mm}^{2} \quad E_s = 200000\,\mathrm{N}/\mathrm{mm}^{2} \quad \varepsilon_{ud} = 4.5\,\%
+$$
+
+#### Comment le plan des déformations spécifiques est trouvé
+
+**Plan des déformations spécifiques et forces intérieures** *(SIA 262:2025, 4.3.2.3)*
+
+$$
+\varepsilon(y, z) = \varepsilon_0 + \kappa \cdot v \qquad v = n_y (y - y_S) + n_z (z - z_S) \qquad N = \int_A \sigma\,\mathrm{d}A \qquad M_y = -\int_A \sigma\,(z - z_S)\,\mathrm{d}A \qquad M_z = -\int_A \sigma\,(y - y_S)\,\mathrm{d}A
+$$
+
+#### Cas de charge quasi permanent – Quasi permanent, L2 à x = 3.04 m
+
+Déterminant parmi 2 endroits du système de poutres : tous sont calculés, seul celui-ci est détaillé.
+
+**Action**
+
+$$
+N_{Ed,\text{quasi-ständig}} = 0.0\ \mathrm{kN} \qquad M_{y,Ed,\text{quasi-ständig}} = 107.0\ \mathrm{kNm} \qquad M_{z,Ed,\text{quasi-ständig}} = 0.0\ \mathrm{kNm}
+$$
+
+**Plan des déformations spécifiques trouvé : direction de la traction, déformation spécifique au centre de gravité, courbure**
+
+$$
+\psi = -90.0^\circ \qquad \varepsilon_0 = 0.3375\,\text{‰} \qquad \kappa = 0.00203\,\mathrm{m}^{-1}
+$$
+
+**Contrôle : le plan produit l’action**
+
+$$
+N_{int} = 0\,\mathrm{kN} \;\checkmark \qquad M_{y,int} = 107\,\mathrm{kNm} \;\checkmark \qquad M_{z,int} = 0\,\mathrm{kNm} \;\checkmark
+$$
+
+**Armature tendue, par élément la barre la plus défavorable**
+
+| Élément | $\varepsilon_s\ [‰]$ | $\sigma_s\ [\mathrm{N/mm^2}]$ | $\sigma_{s,adm}\ [\mathrm{N/mm^2}]$ |
+| :--- | ---: | ---: | ---: |
+| Ligne 1 | $0.845$ | $169$ | $500$ |
+
+Déterminant : Ligne 1 (y = 50 mm, z = 50 mm).
+
+**Plus grande contrainte de traction dans l’armature**
+
+$$
+\sigma_s = 169\,\mathrm{N}/\mathrm{mm}^{2} \quad \le \quad \sigma_{s,adm} = 500\,\mathrm{N}/\mathrm{mm}^{2}
+$$
+
+**Degré de conformité**
+
+$$
+\begin{aligned}
+  \alpha_{eff,\sigma,w,\text{Quasi-ständig, L2 bei x = 3.04 m}} &= \frac{\sigma_{s,adm}}{\sigma_s} \\
+  &= \frac{500\,\mathrm{N}/\mathrm{mm}^{2}}{169\,\mathrm{N}/\mathrm{mm}^{2}} \\
+  &= 2.96 \quad \Rightarrow \quad \text{satisfait}
+\end{aligned}
 $$
 
 ### Indicateurs
@@ -2479,6 +2734,72 @@ $$
 | $\sum F_x$ | $12.000$ | $-12.000$ | $0.000$ | kN |
 | $\sum F_z$ | $-165.000$ | $165.000$ | $0.000$ | kN |
 | $\sum M_0$ | $-519.000$ | $519.000$ | $0.000$ | kNm |
+
+#### Combinaison « Quasi permanent »
+
+1 · Eigengewicht + 1 · Auflast
+
+**Vecteur des charges (kN, kNm) et solution (m, rad)**
+
+$$
+\mathbf{F} = \begin{bmatrix} 0 \\ -78.00 \\ -73.50 \\ 0 \\ -78.00 \\ 73.50 \\ 0 \\ 0 \end{bmatrix} \qquad \mathbf{x} = \mathbf{K}^{-1} \cdot \mathbf{F} = \begin{bmatrix} 0.002285 \\ -1.045 \cdot 10^{-4} \\ -0.001143 \\ 0.002285 \\ -1.017 \cdot 10^{-4} \\ 0.001179 \\ -5.713 \cdot 10^{-4} \\ -5.713 \cdot 10^{-4} \end{bmatrix}
+$$
+
+**Déplacements des nœuds**
+
+| Nœuds | $u_x\ [\mathrm{mm}]$ | $u_z\ [\mathrm{mm}]$ | $\varphi\ [\mathrm{mrad}]$ |
+| ---: | ---: | ---: | ---: |
+| K1 | $0.00$ | $0.00$ | $0.000$ |
+| K2 | $2.29$ | $-0.10$ | $-1.143$ |
+| K3 | $2.29$ | $-0.10$ | $1.179$ |
+| K4 | $0.00$ | $0.00$ | $-0.571$ |
+
+**Efforts intérieurs aux extrémités des barres**
+
+| Barre | $N_{a}\ [\mathrm{kN}]$ | $V_{a}\ [\mathrm{kN}]$ | $M_{a}\ [\mathrm{kNm}]$ | $N_{b}\ [\mathrm{kN}]$ | $V_{b}\ [\mathrm{kN}]$ | $M_{b}\ [\mathrm{kNm}]$ |
+| ---: | ---: | ---: | ---: | ---: | ---: | ---: |
+| L1 | $-83.6$ | $0.0$ | $-6.5$ | $-74.6$ | $0.0$ | $-6.5$ |
+| L2 | $0.0$ | $74.6$ | $-6.5$ | $0.0$ | $-72.4$ | $0.0$ |
+| L3 | $-72.4$ | $0.0$ | $0.0$ | $-81.4$ | $0.0$ | $0.0$ |
+
+**Réactions d’appui, agissant sur la structure porteuse**
+
+| Appui | $R_x\ [\mathrm{kN}]$ | $R_z\ [\mathrm{kN}]$ | $M\ [\mathrm{kNm}]$ |
+| ---: | ---: | ---: | ---: |
+| A1 (K1) | $0.0$ | $83.6$ | $6.5$ |
+| A2 (K4) | $0.0$ | $81.4$ | $0.0$ |
+
+**Valeurs extrêmes**
+
+| Barre | Grandeur | minimum | $x\ [\mathrm{m}]$ | plus grand | $x\ [\mathrm{m}]$ |
+| ---: | ---: | ---: | ---: | ---: | ---: |
+| L1 | $N$ | $-83.6\ \mathrm{kN}$ | $0.00$ | $-74.6\ \mathrm{kN}$ | $4.00$ |
+| L1 | $V$ | $0.0\ \mathrm{kN}$ | $0.00$ | $0.0\ \mathrm{kN}$ | $0.00$ |
+| L1 | $M$ | $-6.5\ \mathrm{kNm}$ | $0.00$ | $-6.5\ \mathrm{kNm}$ | $0.00$ |
+| L1 | $w$ | $-0.57\ \mathrm{mm}$ | $2.00$ | $0.00\ \mathrm{mm}$ | $0.00$ |
+| L2 | $N$ | $0.0\ \mathrm{kN}$ | $0.00$ | $0.0\ \mathrm{kN}$ | $0.00$ |
+| L2 | $V$ | $-72.4\ \mathrm{kN}$ | $6.00$ | $74.6\ \mathrm{kN}$ | $0.00$ |
+| L2 | $M$ | $-6.5\ \mathrm{kNm}$ | $0.00$ | $107.0\ \mathrm{kNm}$ | $3.04$ |
+| L2 | $w$ | $0.00\ \mathrm{mm}$ | $0.00$ | $2.20\ \mathrm{mm}$ | $3.02$ |
+| L3 | $N$ | $-81.4\ \mathrm{kN}$ | $4.00$ | $-72.4\ \mathrm{kN}$ | $0.00$ |
+| L3 | $V$ | $0.0\ \mathrm{kN}$ | $0.00$ | $0.0\ \mathrm{kN}$ | $0.00$ |
+| L3 | $M$ | $0.0\ \mathrm{kNm}$ | $0.00$ | $0.0\ \mathrm{kNm}$ | $0.00$ |
+| L3 | $w$ | $0.00\ \mathrm{mm}$ | $0.00$ | $0.00\ \mathrm{mm}$ | $0.00$ |
+
+**Flèche depuis les appuis**
+
+| Travée | $L\ [\mathrm{m}]$ | Barre | $x\ [\mathrm{m}]$ | $w\ [\mathrm{mm}]$ | $L/\vert w\vert $ |
+| ---: | ---: | ---: | ---: | ---: | ---: |
+| L2 | $6.00$ | L2 | $3.02$ | $2.20$ | $2731$ |
+| L1 | $4.00$ | L1 | $2.00$ | $-0.57$ | $7001$ |
+
+**Contrôle de l’équilibre (moment autour de l’origine)**
+
+|  | Charges | Appui | Somme |  |
+| ---: | ---: | ---: | ---: | ---: |
+| $\sum F_x$ | $0.000$ | $0.000$ | $0.000$ | kN |
+| $\sum F_z$ | $-165.000$ | $165.000$ | $0.000$ | kN |
+| $\sum M_0$ | $-495.000$ | $495.000$ | $0.000$ | kNm |
 
 ### Système de poutres : Cadre d’une halle
 
@@ -11001,6 +11322,46 @@ $$
 M_{Rd} = \sqrt{M_{y,Rd}^{2} + M_{z,Rd}^{2}}
 $$
 
+### Contrainte dans l’acier selon l’ouverture des fissures
+
+Sous action quasi permanente, la contrainte dans l’acier limite l’ouverture des fissures – la même limite que pour la déformation imposée, sauf qu’ici la contrainte provient des charges et non d’une déformation imposée. Le calcul porte sur la section fissurée : le béton ne reprend pas de traction (SIA 262:2025, 4.1.4.1.4), l’armature agit en traction et en compression. Chaque barre tendue est comparée à sa limite ; est déterminante celle qui a le degré de conformité le plus petit.
+
+Trois choix se trouvent dans chaque nombre ci-dessous, et tous trois relèvent de l’interprétation de la norme, non du calcul. Premièrement le fluage : on applique le φ de ce chapitre. Un φ plus grand assouplit le béton, la zone comprimée s’agrandit, le bras de levier diminue et la contrainte de l’acier augmente donc ; avec φ = 0, les contraintes diminuent, et la vérification est plus facilement satisfaite. Avec le diagramme rectangulaire des contraintes, aucune loi ne dépend du module – φ n’y a pas d’effet.
+
+Deuxièmement, les lois de comportement : elles s’appliquent sans facteurs partiels. L’acier est linéaire jusqu’à f\_yk puis s’écoule ; le béton porte au plus f\_ck. Pour l’aptitude au service, la norme exige des valeurs moyennes (SIA 262:2025, 4.4.1.2). Elle ne donne aucune valeur moyenne de la limite d’écoulement, d’où f\_yk. Pour le béton, ce serait f\_cm, qui est plus élevé : avec f\_ck, le béton atteint plus tôt sa limite, et la contrainte dans l’acier tend à être plus grande – c’est du côté de la sécurité. Si le palier de l’acier se situait à f\_yd, toute contrainte dans l’acier resterait en dessous, et une limite au-delà ne pourrait jamais être dépassée.
+
+Troisièmement, la limite : la même que pour la déformation imposée, avec f\_yk et, pour des exigences accrues et élevées, limitée en plus par l’ouverture des fissures. Chaque barre tendue est comparée à sa propre limite, avec son diamètre et le f\_ctm du béton dans lequel elle se trouve ; est déterminante la barre qui a le degré de conformité le plus petit.
+
+Lorsque l’armature se plastifie, sa contrainte reste sur le palier tandis que la déformation spécifique continue de croître. On compare alors la déformation spécifique : ε\_s face à ε\_s,adm = σ\_s,adm / E\_s. Tant que l’acier reste élastique, c’est exactement la comparaison des contraintes ; s’il se plastifie, la vérification n’est pas satisfaite, et d’autant plus nettement qu’il est allongé.
+
+On cherche le plan qui reprend à la fois N, M\_y et M\_z. Pour une direction de traction n fixe, c’est la même tâche que pour la dalle : deux recherches imbriquées trouvent ε\_0 et κ pour lesquels N et le moment autour de l’axe neutre concordent, les deux avec la méthode Illinois, une sécante qui s’approche alternativement des deux côtés ; les deux partent du plan trouvé en dernier et encadrent l’endroit à partir de là par pas croissants. Il reste le moment le long de l’axe neutre ; la direction de traction est tournée jusqu’à ce qu’il concorde aussi – elle est perpendiculaire au moment si la section est symétrique, pas sinon. On vérifie le résultat : le contrôle que le plan produit l’action.
+
+Si le plan trouvé ne produit pas l’action, il n’existe pas de plan pour elle, et la vérification le dit au lieu de cocher le contrôle. Cela arrive là où une loi de comportement présente un saut, comme le diagramme rectangulaire des contraintes : avec beaucoup de compression et peu de moment, le bloc se trouve toujours entièrement contre un bord et donne plus de moment qu’il n’en agit.
+
+**Contrainte admissible dans l’acier (exigence normale)** *(SIA 262:2025, tableau 17)*
+
+$$
+\sigma_{s,adm} = f_{yk}
+$$
+
+**Module d’élasticité effectif C30/37** *(SIA 262:2025, 3.1.2.6.1, (12))*
+
+$$
+E_{c,eff} = \frac{E_{cm}}{1 + \varphi}
+$$
+
+**Lois de comportement à l’état de service, C30/37 : Béton, parabole-rectangle** *(SIA 262:2025, 4.2.1.5, figure 12; 4.2.1.6, (27))*
+
+$$
+\sigma_c(\varepsilon_c) = \begin{cases} -f_{ck} \cdot \dfrac{k_\sigma\,\eta - \eta^2}{1 + (k_\sigma - 2)\,\eta} & 0 \le |\varepsilon_c| \le \varepsilon_{c1d},\ \eta = \dfrac{|\varepsilon_c|}{\varepsilon_{c1d}} \\[2ex] -f_{ck} & \varepsilon_{c1d} < |\varepsilon_c| \le \varepsilon_{c2d} \\[1ex] 0 & |\varepsilon_c| > \varepsilon_{c2d} \quad (\text{au-delà de la déformation spécifique ultime en compression}) \\[1ex] 0 & \varepsilon_c > 0 \quad (\text{traction, fissuré}) \end{cases}
+$$
+
+**Lois de comportement à l’état de service, B500B : Acier, bilinéaire** *(SIA 262:2025, 4.2.2.2, figure 16; 4.2.2.5)*
+
+$$
+\sigma_s(\varepsilon_s) = \begin{cases} \min(E_s\,\varepsilon_s;\ f_{yk}) & 0 \le \varepsilon_s \le \varepsilon_{ud} \\[1ex] \max(E_s\,\varepsilon_s;\ -f_{yk}^{-}) & -\varepsilon_{ud} \le \varepsilon_s < 0 \\[1ex] 0 & |\varepsilon_s| > \varepsilon_{ud} \quad (\text{au-delà de l’allongement à la rupture}) \end{cases}
+$$
+
 ### Neige et vent
 
 **Altitude de référence** *(SIA 261:2020, annexe D)*
@@ -12059,12 +12420,6 @@ $$
 n_r = \frac{h_{eff}}{2} \cdot f_{ct,eff}
 $$
 
-**Contrainte admissible dans l’acier (exigence normale)** *(SIA 262:2025, tableau 17)*
-
-$$
-\sigma_{s,adm} = f_{yk}
-$$
-
 **Ce que l’armature reprend sous la contrainte admissible**
 
 $$
@@ -12281,7 +12636,10 @@ $$
 | Vérification | Désignation | Résistance | Action | $\alpha_{eff}$ |
 | :--- | :--- | ---: | ---: | ---: |
 | Effort tranchant et torsion | Feld | $V_{Rd} = 197.2\,\mathrm{kN}$ | $V_{Ed} = 112.5\,\mathrm{kN}$ | $1.75$ |
+| Effort tranchant et torsion | GZT, L2 à x = 6.00 m | $V_{Rd} = 197.2\,\mathrm{kN}$ | $V_{Ed} = 49.8\,\mathrm{kN}$ | $3.96$ |
 | Flexion et effort normal | Feld | $M_{Rd} = 201.1\,\mathrm{kNm}$ | $M_{Ed} = 150.6\,\mathrm{kNm}$ | $1.34$ |
+| Flexion et effort normal | GZT, L2 à x = 2.99 m | $M_{Rd} = 277.7\,\mathrm{kNm}$ | $M_{Ed} = 150.1\,\mathrm{kNm}$ | $1.85$ |
+| Fissures : cas de charge quasi permanents | Quasi permanent, L2 à x = 3.04 m | $\sigma_{s,adm} = 500\,\mathrm{N}/\mathrm{mm}^{2}$ | $\sigma_s = 169\,\mathrm{N}/\mathrm{mm}^{2}$ | $2.96$ |
 
 **Indicateurs**
 
@@ -12987,10 +13345,14 @@ Toutes les vérifications effectuées sont satisfaites.
 | Degré de conformité, ductilité – traction à droite | $\alpha_{eff,x/d,\text{Zug rechts}}$ | $1.10$ |  | calculé |
 | Degré de conformité, ductilité – traction en bas | $\alpha_{eff,x/d,\text{Zug unten}}$ | $2.10$ |  | calculé |
 | Degré de conformité, flexion et effort normal – Feld | $\alpha_{eff,\text{Feld}}$ | $1.34$ |  | calculé |
+| Degré de conformité, flexion et effort normal – GZT, L2 à x = 2.99 m | $\alpha_{eff,\text{GZT, L2 bei x = 2.99 m}}$ | $1.85$ |  | calculé |
+| Degré de conformité, flexion et effort normal – GZT, L2 à x = 6.00 m | $\alpha_{eff,\text{GZT, L2 bei x = 6.00 m}}$ | $3.74$ |  | calculé |
 | Force de compression maximale pouvant être reprise | $N_{Rd}^{-}$ | $-4163.5$ | kN | calculé |
 | Force de traction maximale pouvant être reprise | $N_{Rd}^{+}$ | $644.7$ | kN | calculé |
 | Degré de conformité, Effort normal de fissuration – section entière | $\alpha_{eff,NR}$ | $1.63$ |  | calculé |
 | Degré de conformité, Contrainte dans l’acier selon l’ouverture des fissures – Feld (60 %) | $\alpha_{eff,\sigma,w,\text{Feld (60 \%)}}$ | $3.52$ |  | calculé |
+| Degré de conformité, Contrainte dans l’acier selon l’ouverture des fissures – Quasi permanent, L2 à x = 0.00 m | $\alpha_{eff,\sigma,w,\text{Quasi-ständig, L2 bei x = 0.00 m}}$ | $9.22$ |  | calculé |
+| Degré de conformité, Contrainte dans l’acier selon l’ouverture des fissures – Quasi permanent, L2 à x = 3.04 m | $\alpha_{eff,\sigma,w,\text{Quasi-ständig, L2 bei x = 3.04 m}}$ | $2.96$ |  | calculé |
 | Degré de conformité, rupture fragile – traction à gauche | $\alpha_{eff,Riss,\text{Zug links}}$ | $2.83$ |  | calculé |
 | Degré de conformité, rupture fragile – traction en haut | $\alpha_{eff,Riss,\text{Zug oben}}$ | $1.18$ |  | calculé |
 | Degré de conformité, rupture fragile – traction à droite | $\alpha_{eff,Riss,\text{Zug rechts}}$ | $2.83$ |  | calculé |
@@ -13000,6 +13362,13 @@ Toutes les vérifications effectuées sont satisfaites.
 | Moment de la force de traction longitudinale autour de z – Feld | $\Delta M_z$ | $-13$ | kNm | calculé |
 | Force de traction longitudinale due à l’effort tranchant et à la torsion – Feld | $\Delta N$ | $311.8$ | kN | calculé |
 | Degré de conformité, effort tranchant et torsion – Feld | $\alpha_{eff,V,\text{Feld}}$ | $1.75$ |  | calculé |
+| Moment de la force de traction longitudinale autour de y – GZT, L2 à x = 2.99 m | $\Delta M_y$ | $0$ | kNm | calculé |
+| Moment de la force de traction longitudinale autour de z – GZT, L2 à x = 2.99 m | $\Delta M_z$ | $0$ | kNm | calculé |
+| Force de traction longitudinale due à l’effort tranchant et à la torsion – GZT, L2 à x = 2.99 m | $\Delta N$ | $0$ | kN | calculé |
+| Moment de la force de traction longitudinale autour de y – GZT, L2 à x = 6.00 m | $\Delta M_y$ | $0$ | kNm | calculé |
+| Moment de la force de traction longitudinale autour de z – GZT, L2 à x = 6.00 m | $\Delta M_z$ | $0$ | kNm | calculé |
+| Force de traction longitudinale due à l’effort tranchant et à la torsion – GZT, L2 à x = 6.00 m | $\Delta N$ | $172.6$ | kN | calculé |
+| Degré de conformité, effort tranchant et torsion – GZT, L2 à x = 6.00 m | $\alpha_{eff,V,\text{GZT, L2 bei x = 6.00 m}}$ | $3.96$ |  | calculé |
 | Degré de conformité, Déformation imposée en flexion – traction à gauche | $\alpha_{eff,ZB,\text{Zug links}}$ | $2.21$ |  | calculé |
 | Degré de conformité, Déformation imposée en flexion – traction en haut | $\alpha_{eff,ZB,\text{Zug oben}}$ | $1.26$ |  | calculé |
 | Degré de conformité, Déformation imposée en flexion – traction à droite | $\alpha_{eff,ZB,\text{Zug rechts}}$ | $2.21$ |  | calculé |

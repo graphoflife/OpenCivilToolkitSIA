@@ -74,20 +74,6 @@ SAETZE: Dict[str, str] = {
             "[Moment:un] attorno [Achse:al] più rigido {was} produce anche [Krümmung:un] attorno "
             "all’altro, nella misura del {anteil}. {folge}"),
     (
-        "Aus dem Balkensystem «{self.system}»: {self.wahl}, {aufgezaehlt_self_staebe}. Je "
-        "Kombination über diese Stäbe zusammen die Stellen mit {regel} – was überall null ist, "
-        "gibt keine –, je mit den übrigen Schnittgrössen an derselben Stelle. Jede ist ein "
-        "Lastfall der Nachweise. Wo etwas springt, sagt ihr Name die Seite – links zum Anfang des "
-        "Stabs hin, rechts zu seinem Ende –, und hat eine Grösse dort ihren Extremwert auf beiden "
-        "Seiten, zählen beide."):
-        (
-            "[Balkensystem:Dal] «{self.system}»: {self.wahl}, {aufgezaehlt_self_staebe}. Per ogni "
-            "combinazione, su queste [Stab:pl] insieme, i punti con {regel} – ciò che è nullo "
-            "ovunque non ne dà nessuno –, ciascuno con le altre [Schnittgrösse:pl] nello stesso "
-            "punto. Ognuno è [Lastfall:un] [Nachweis:dei]. Dove qualcosa salta, il suo nome indica"
-            " il lato – sinistra verso l’inizio [Stab:del], destra verso la sua fine –, e se una "
-            "grandezza ha lì il suo valore estremo su entrambi i lati, contano entrambi."),
-    (
         "Das System ist beweglich – die Steifigkeitsmatrix ist singulär und lässt sich nicht "
         "invertieren. Ohne Widerstand bewegen sich: {liste}. {rat}"):
         (
@@ -444,4 +430,39 @@ SAETZE: Dict[str, str] = {
             "determinano qualcosa nell’intero sistema: il valore più piccolo o più grande di "
             "[Schnittgrösse:un] o [Durchbiegung:il] più severa. {n} {n:altra figura|altre "
             "figurano} solo nelle tabelle qui sopra."),
+    (
+        "Aus dem Balkensystem «{self.system}»: {self.wahl}, {aufgezaehlt_self_staebe}. Je "
+        "Kombination über diese Stäbe zusammen die Stellen mit {regel} – was überall null ist, "
+        "gibt keine –, je mit den übrigen Schnittgrössen an derselben Stelle. Jede ist ein "
+        "Lastfall. Wo etwas springt, sagt ihr Name die Seite – links zum Anfang des Stabs hin, "
+        "rechts zu seinem Ende –, und hat eine Grösse dort ihren Extremwert auf beiden Seiten, "
+        "zählen beide."):
+        (
+            "[Balkensystem:Dal] «{self.system}»: {self.wahl}, {aufgezaehlt_self_staebe}. Per ogni "
+            "combinazione, su queste [Stab:pl] insieme, i punti con {regel} – ciò che è nullo "
+            "ovunque non ne dà nessuno –, ciascuno con le altre [Schnittgrösse:pl] nello stesso "
+            "punto. Ognuno è [Lastfall:un]. Dove qualcosa salta, il suo nome indica il lato – "
+            "sinistra verso l’inizio [Stab:del], destra verso la sua fine –, e se una grandezza ha"
+            " lì il suo valore estremo su entrambi i lati, contano entrambi."),
+    (
+        "Das sind die äussersten Werte über alle Kombinationen. Gerechnet sind alle {n} Stellen "
+        "aus {kombinationen} Kombinationen."):
+        (
+            "Questi sono i valori estremi su tutte le combinazioni. Sono calcolati tutti i {n} "
+            "punti di {kombinationen} combinazioni."),
+    "Gebrauch, häufig: ihre Stellen gehen in die Stahlspannung gegen das Fliessen.":
+        (
+            "[Gebrauchstauglichkeit:Sg], frequente: i loro punti entrano [Spannung:nel] "
+            "dell’acciaio contro lo snervamento."),
+    "Gebrauch, quasi-ständig: ihre Stellen gehen in die Stahlspannung aus der Rissbreite.":
+        (
+            "[Gebrauchstauglichkeit:Sg], quasi permanente: i loro punti entrano [Spannung:nel] "
+            "dell’acciaio [Rissbreite:dal]."),
+    "Kombinationen unter {arten} gehen in keinen Nachweis dieser Analyse.":
+        "Le combinazioni sotto {arten} non entrano in nessuna [Nachweis:sg] di questa analisi.",
+    "Tragsicherheit: ihre Stellen gehen in jeden Nachweis, der je Lastfall rechnet.":
+        (
+            "[Tragsicherheit:Sg]: i loro punti entrano in ogni [Nachweis:sg] calcolata per "
+            "[Lastfall:sg]."),
+    "«{titel}»": "«{titel}»",
 }

@@ -22,10 +22,10 @@ sein (:mod:`~opencivil.projekt.aufbau.aus_system`).
 
 from __future__ import annotations
 
-from dataclasses import replace
 from typing import TYPE_CHECKING, Any, Callable, Dict, Iterable, List, Mapping, Tuple
 
 from opencivil.core.sprache import meldung_von
+from opencivil.einwirkungen.kombinationen import Grenzzustand
 from opencivil.material.basis import Baustoff, Baustoffart
 from opencivil.projekt.felder import als_groesse
 from opencivil.projekt.meldung import Ort, ProjektFehler, gemeldet, ort_von
@@ -70,7 +70,7 @@ from opencivil.verbund import duebel as vd
 
 from opencivil.projekt.aufbau.aus_system import aus_dem_system
 from opencivil.projekt.aufbau.kern import (
-    Aufbau, Bauteil, knickfall, material, spannungsfaelle, spannungsnachweise, stoffe_von,
+    SPANNUNGEN, Aufbau, Bauteil, knickfall, material, spannungsfaelle, spannungsnachweise, stoffe_von,
 )
 
 if TYPE_CHECKING:
@@ -120,12 +120,13 @@ def danach(art: "Bauteilart", eintrag: QuerschnittsanalyseEintrag, teil: Bauteil
     Wenn alle Bauteile gebaut sind: die Nachweise und Kennzahlen nach der
     Bauweise (:func:`_nachweise`) und der Schubfluss in den Schnitten
     (:func:`_schubfluss`). Nimmt die Analyse Stellen eines Balkensystems
-    (:func:`~opencivil.projekt.aufbau.aus_system.aus_dem_system`), sind sie
-    Lastfaelle nach ihren eigenen -- fuer jeden Nachweis, wie von Hand
-    eingegeben --, und ihre Herleitung steht vor den Nachweisen.
+    (:func:`~opencivil.projekt.aufbau.aus_system.aus_dem_system`), stehen sie
+    nach ihren eigenen Faellen, je nach der Art ihrer Kombination als
+    Lastfall oder als Gebrauchsfall; jeder Nachweis rechnet alle und zeigt
+    den massgebenden. Ihre Herleitung steht vor den Nachweisen.
     """
     analyse = teil.objekt
-    aus = aus_dem_system(eintrag, aufbau)
+    aus = aus_dem_system(eintrag, aufbau, _nachgewiesen(eintrag, analyse))
     if aus is not None:
         teil.aus_system = aus
         herleitung = aus.herleitung(f"{analyse.id}.aus_system", abschnitt=analyse.abschnitt,
@@ -134,9 +135,23 @@ def danach(art: "Bauteilart", eintrag: QuerschnittsanalyseEintrag, teil: Bauteil
         teil.vorab.append(herleitung.id)
         for satz in aus.hinweise:
             aufbau.warnen(teil.raum, gemeldet(ort_von(eintrag), satz))
-        eintrag = replace(eintrag, lastfaelle=[*eintrag.lastfaelle, *aus.lastfaelle])
+        teil.sammlung = aus.sammlung(eintrag)
+        eintrag = aus.eingesetzt(eintrag)
     _nachweise(eintrag, analyse, teil, aufbau)
     _schubfluss(eintrag, analyse, teil, aufbau)
+
+
+def _nachgewiesen(eintrag: QuerschnittsanalyseEintrag,
+                  analyse: Querschnittsanalyse) -> List[Grenzzustand]:
+    """
+    Unter welchen Kombinationen die Analyse etwas nachweist: immer der
+    Tragsicherheit, beim Stahlbeton dazu die der Stahlspannungen, die ihre
+    Rissanforderung verlangt.
+    """
+    arten = [Grenzzustand.TRAGSICHERHEIT]
+    if analyse.bauweise is Bauweise.STAHLBETON:
+        arten += [s.art for s in SPANNUNGEN if s.grenze.gilt_bei(eintrag.rissanforderung)]
+    return arten
 
 
 def _nachweise(eintrag: QuerschnittsanalyseEintrag, analyse: Querschnittsanalyse,
@@ -201,7 +216,10 @@ def _stahlbeton(eintrag: QuerschnittsanalyseEintrag, analyse: Querschnittsanalys
     biegung.still = not eintrag.zwaengung_biegung
     aufbau.eintragen(teil, "qa_zwaengung_biegung", eintrag.kennung, biegung)
     spannungsnachweise(
-        eintrag, AnalyseStellen(analyse), eintrag.lastfaelle,
+        eintrag, AnalyseStellen(analyse),
+        # Was das System selbst hat, wird aus seinen Stellen nicht noch geschaetzt.
+        lambda art: (teil.eintrag if teil.aus_system is not None and teil.aus_system.gibt(art)
+                     else eintrag).lastfaelle,
         lambda name, l, faktor: Lastfall(name=name, **{
             k: faktor * v for k, v in _in_si(l, "N", "M_y", "M_z").items()}),
         praefix="qa_", kennung=eintrag.kennung, aufbau=aufbau, teil=teil)

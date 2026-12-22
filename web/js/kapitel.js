@@ -74,16 +74,18 @@ export function fehltHinweis(fehlt) {
 
 /**
  * Was eine Gebrauchsliste rechnet: der Anteil der Tragsicherheit, wenn er
- * eingeschaltet ist, und die eigenen Lastfälle -- «60 % + 1 Fall».
+ * eingeschaltet ist, die eigenen Lastfälle und die `stellen` aus einem
+ * Balkensystem -- «60 % + 1 Fall + 9 Stellen».
  * Abgeleitet wird aus den eingeschalteten `einwirkungen` der Tragsicherheit;
  * ohne eine rechnet der Anteil nichts. Bis 2026-11-19 stand dann trotzdem
  * «60 %» in Blau.
  */
-export function gebrauchsstand(liste, einwirkungen) {
+export function gebrauchsstand(liste, einwirkungen, stellen = 0) {
   const eigene = eingeschaltet(liste.faelle);
   const teile = [
     liste.aus_tragsicherheit && eingeschaltet(einwirkungen) ? `${liste.anteil} %` : null,
     eigene ? fallstand(eigene) : null,
+    stellen ? t('{n} {n:Stelle|Stellen}', { n: stellen }) : null,
   ].filter(Boolean);
   if (teile.length) return { an: true, text: teile.join(' + ') };
   return { an: false, text: liste.aus_tragsicherheit ? t('keine Einwirkung') : t('kein Fall') };

@@ -492,7 +492,8 @@ class BlechSchubQA(Nachweis):
               "beide aus den Kennzahlen."))
         urteile: List[NachweisUrteil] = []
         for fall in self.lastfaelle:
-            urteile += self._ein_fall(p, e, fall)
+            with p.fall(fall.name):
+                urteile += self._ein_fall(p, e, fall)
         return Ausfuehrung({}, urteile)
 
     def _ein_fall(self, p: Protokoll, e: Eingaben, fall: Lastfall) -> List[NachweisUrteil]:

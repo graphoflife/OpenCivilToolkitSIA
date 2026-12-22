@@ -160,13 +160,14 @@ class Lastfallnachweis(Teilnachweis):
         Zeile seines Ausgangs (:meth:`~opencivil.core.nachweis.Fallausgang.schluss`).
         """
         def ein_teil(fall: Any) -> Fallausgang:
-            p.titel(fall.name, ebene=3)
-            self.einwirkung(p, fall)
-            if self.belastet(fall):
-                erg = ein_fall(fall, Zwischenwerte(f"{self.id}.{fall.kennung}"))
-            else:
-                erg = Fallausgang(ausgang=UNBESCHRAENKT, begruendung=OHNE_EINWIRKUNG)
-            erg.schluss(p, self.grad_des_teils(fall))
+            with p.fall(fall.name):
+                p.titel(fall.name, ebene=3)
+                self.einwirkung(p, fall)
+                if self.belastet(fall):
+                    erg = ein_fall(fall, Zwischenwerte(f"{self.id}.{fall.kennung}"))
+                else:
+                    erg = Fallausgang(ausgang=UNBESCHRAENKT, begruendung=OHNE_EINWIRKUNG)
+                erg.schluss(p, self.grad_des_teils(fall))
             return erg
 
         return self.je_teil(p, self.faelle, ein_teil)

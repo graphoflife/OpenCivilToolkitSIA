@@ -1,5 +1,5 @@
 ---
-erzeugt: 41570e5e6f3f
+erzeugt: 23551f46c953
 art: modul
 tags: [modul]
 ---
@@ -449,6 +449,7 @@ steht hier – niemand muss es aus einer Kennung wie «q1.x» zurueckgewinnen.
 - `hinweise: List[str] = field(default_factory=list)` – Was die Zusammenfassung unter seinen Nachweisen als Hinweis zeigt, ohne dass ein Nachweis es sagt – beim Fundament, wo die Bewehrung eine Regel nicht einhaelt oder es nicht starr ist ([[opencivil.fundament.ausbildung]]).
 - `schubfluss: Any = None` – Bei einer Querschnittsanalyse mit Schnitt und Fall ihr Schubfluss ([[opencivil.nachweis.qa_schubfluss#SchubflussQA|SchubflussQA]]): seine Zeilen stehen unter dem Bauteil wie die Kennzahlen. Sonst keiner.
 - `aus_system: Any = None` – Bei einer Querschnittsanalyse mit Balkensystem, was sie daraus nahm ([[opencivil.projekt.aufbau.aus_system#AusDemSystem|AusDemSystem]]). Sonst nichts.
+- `sammlung: Optional[Sammlung] = None` – Welche seiner Faelle jeder Nachweis nur mit dem massgebenden zeigt: bei einer Analyse die Stellen ihres Balkensystems. `None`: jeden.
 - `mitgezeigt: List[Nachweis] = field(default_factory=list)` – Nachweise anderer Bauteile, die seine Tabelle nach den eigenen zeigt, je mit dem Auge zu ihrer Herleitung ([[opencivil.projekt.aufbau.kern#Aufbau.urteile_von|Aufbau.urteile_von]]): beim Fundament Grundbruch, Gleiten und Setzung seiner gebundenen Eintraege, beim gebundenen Grundbruch das Kippen des Fundaments ([[opencivil.projekt.aufbau.fundament|fundament]]). Gerechnet werden sie dort, wo sie angemeldet sind.
 
 #### Bauteil.kennung
@@ -664,10 +665,23 @@ def spannungsfaelle(eintrag, stoffe: Mapping[str, Baustoff], aufbau: Aufbau) -> 
 
 Die eingeschalteten Spannung-Dehnung-Analysen eines Bauteils, jede mit ihrer Wahl an ihm.
 
+### Spannungsart
+
+```python
+class Spannungsart(NamedTuple)
+```
+
+Einer der beiden Nachweise der Stahlspannung: wo er steht, was er rechnet, wogegen.
+
+- `feld: str` – Sein Feld im Aufbau, beim gezeichneten Querschnitt mit «qa_» davor.
+- `liste: str` – Das Feld des Bauteils mit seinen Faellen ([[opencivil.projekt.eintraege#Gebrauchsliste|Gebrauchsliste]]).
+- `art: Grenzzustand` – Unter welchen Kombinationen er gilt.
+- `grenze: Type[Spannungsgrenze]`
+
 ### spannungsnachweise
 
 ```python
-def spannungsnachweise(eintrag, ort: Stahlspannungsort, kombinationen: Sequence[Any], fall: Callable[[str, Any, float], Any], *, praefix: str, kennung: str, aufbau: Aufbau, teil: Bauteil) -> None
+def spannungsnachweise(eintrag, ort: Stahlspannungsort, kombinationen: Callable[[Grenzzustand], Sequence[Any]], fall: Callable[[str, Any, float], Any], *, praefix: str, kennung: str, aufbau: Aufbau, teil: Bauteil) -> None
 ```
 
 Die Stahlspannung, zweimal: aus der Rissbreite unter quasi-staendiger
@@ -675,7 +689,8 @@ Einwirkung (bei jeder Anforderung) und gegen Fliessen unter haeufiger
 (nur bei erhoehter und hoher). Welche wann gilt, weiss die Grenze selbst.
 
 Fuer die Platte und den gezeichneten Querschnitt dieselbe Schleife: `ort`
-sagt, wo gemessen wird, `fall` macht die Faelle
+sagt, wo gemessen wird, `kombinationen` zur Art, woraus sie ihre Faelle
+ableitet, `fall` macht die Faelle
 ([[opencivil.projekt.aufbau.kern#_gebrauchsfaelle|_gebrauchsfaelle]]), `praefix` das Feld des Aufbaus – «qa_»
 beim gezeichneten Querschnitt. Bis 2026-10-17 stand sie zweimal da.
 
@@ -736,6 +751,7 @@ Feldes; `mehr` fuer die Analyse.
 ## Konstanten
 
 - `Befundquelle = Callable[[str, Callable[[], Any]], Any]` – Woher ein Aufbau einen Befund nimmt, den ein frueherer schon gerechnet hat ([[opencivil.projekt.aufbau.kern#Aufbau|Aufbau.vorrat]]): die Kennung des Bauteils und was den Befund rechnet hinein, der Befund heraus – der gemerkte oder der gerechnete.
+- `SPANNUNGEN = (Spannungsart('spannung_riss', 'quasistaendig', Grenzzustand.QUASISTA…` – Die beiden, in der Folge der Herleitung.
 
 ## Braucht
 
@@ -747,6 +763,7 @@ Feldes; `mehr` fuer die Analyse.
 - [[opencivil.core.sprache]]
 - [[opencivil.core.wert]]
 - [[opencivil.decke.werk]]
+- [[opencivil.einwirkungen.kombinationen]]
 - [[opencivil.fachwerkmodell.werk]]
 - [[opencivil.geotechnik.fundament]]
 - [[opencivil.geotechnik.setzung]]

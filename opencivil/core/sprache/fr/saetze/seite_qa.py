@@ -77,15 +77,6 @@ SAETZE: Dict[str, str] = {
         "Les positions apparaissent dès que l’analyse calcule.",
     "Wird gerechnet …": "[Berechnung:Sg] en cours …",
     "Gerechnet: {staebe}.": "Calculé : {staebe}.",
-    (
-        "Je Kombination des Systems die massgebenden Stellen der Stäbe: grösstes und kleinstes "
-        "M_y, M_z und N, grösstes |V_z|, |V_y| und |T|, je mit den übrigen Schnittgrössen dort. "
-        "Jede ist ein Lastfall aller Nachweise dieser Analyse, neben den eigenen."):
-        (
-            "Pour chaque combinaison du système, les positions déterminantes [Stab:des] : M_y, M_z"
-            " et N maximaux et minimaux, |V_z|, |V_y| et |T| maximaux, chacun avec "
-            "[Schnittgrösse:les] restants à cet endroit. Chacune est [Lastfall:un] de toutes "
-            "[Nachweis:les] de cette analyse, en plus de ceux qui lui sont propres."),
     "Hinterschnittenes Blech: t = {dicke} mm, e = {e} mm, A = {a} mm² über die Breite b":
         "[Blech:Sg] à profil rentrant : t = {dicke} mm, e = {e} mm, A = {a} mm² sur la largeur b",
     "Offenes Blech: t = {dicke} mm, e = {e} mm, A = {a} mm² über die Breite b":
@@ -539,4 +530,29 @@ SAETZE: Dict[str, str] = {
     "{name}: V_Ed = {V_Ed} kN, V_Rd = {V_Rd} kN, α_eff = {grad} (α = {alpha}°)":
         "{name} : V_Ed = {V_Ed} kN, V_Rd = {V_Rd} kN, α_eff = {grad} (α = {alpha}°)",
     "{name}: ⌀{d} {stahl}": "{name} : ⌀{d} {stahl}",
+    "Das sind die äussersten Werte. Gerechnet sind alle {n} Stellen.":
+        "Ce sont les valeurs extrêmes. Les {n} positions sont toutes calculées.",
+    (
+        "Je Kombination des Systems die massgebenden Stellen der Stäbe: grösstes und kleinstes "
+        "M_y, M_z und N, grösstes |V_z|, |V_y| und |T|, je mit den übrigen Schnittgrössen dort. "
+        "Jede ist ein Lastfall der Nachweise, für die ihre Kombination gilt, neben den eigenen; "
+        "gezeigt wird der massgebende."):
+        (
+            "Pour chaque combinaison du système, les positions déterminantes [Stab:des] : M_y, M_z"
+            " et N maximaux et minimaux, |V_z|, |V_y| et |T| maximaux, chacun avec "
+            "[Schnittgrösse:les] restants à cet endroit. Chacune est [Lastfall:un] [Nachweis:des] "
+            "auxquelles sa combinaison s’applique, en plus de ceux de l’analyse ; seul le "
+            "déterminant est montré."),
+    (
+        "häufige Stellen gehen in das Fliessen, quasi-ständige in die Stahlspannung aus der "
+        "Rissbreite; seltene zählen am Querschnitt nicht. Hat das System eine Art nicht, bleibt "
+        "der Anteil der Tragsicherheit"):
+        (
+            "les positions fréquentes entrent dans l’écoulement, les quasi permanentes dans "
+            "[Spannung:le] de l’acier issue [Rissbreite:du] ; les rares ne comptent pas pour "
+            "[Querschnitt:le]. S’il manque un type au système, la part [Tragsicherheit:du] reste"),
+    "ihre Stellen sind Lastfälle jedes Nachweises der Tragsicherheit":
+        "leurs positions sont [Lastfall:des] pour chaque [Nachweis:sg] [Tragsicherheit:du]",
+    "{n} weitere {n:Stelle|Stellen} aus dem Balkensystem gerechnet":
+        "{n} {n:autre position|autres positions} [Balkensystem:du] {n:calculée|calculées}",
 }

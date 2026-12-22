@@ -76,21 +76,6 @@ SAETZE: Dict[str, str] = {
             " [Moment:sg] about the stiffer [Achse:sg] {was} also produces [Krümmung:sg] about the"
             " other one, {anteil} of it. {folge}"),
     (
-        "Aus dem Balkensystem «{self.system}»: {self.wahl}, {aufgezaehlt_self_staebe}. Je "
-        "Kombination über diese Stäbe zusammen die Stellen mit {regel} – was überall null ist, "
-        "gibt keine –, je mit den übrigen Schnittgrössen an derselben Stelle. Jede ist ein "
-        "Lastfall der Nachweise. Wo etwas springt, sagt ihr Name die Seite – links zum Anfang des "
-        "Stabs hin, rechts zu seinem Ende –, und hat eine Grösse dort ihren Extremwert auf beiden "
-        "Seiten, zählen beide."):
-        (
-            "From the [Balkensystem:sg] “{self.system}”: {self.wahl}, {aufgezaehlt_self_staebe}. "
-            "For each combination, over these [Stab:pl] together, the locations with {regel} – "
-            "what is zero everywhere gives none –, each with the other [Schnittgrösse:pl] at the "
-            "same location. Each one is a [Lastfall:sg] of the [Nachweis:pl]. Where something "
-            "jumps, its name states the side – left towards the start of the [Stab:sg], right "
-            "towards its end –, and if a quantity has its extreme value there on both sides, both "
-            "count."),
-    (
         "Das System ist beweglich – die Steifigkeitsmatrix ist singulär und lässt sich nicht "
         "invertieren. Ohne Widerstand bewegen sich: {liste}. {rat}"):
         (
@@ -446,4 +431,39 @@ SAETZE: Dict[str, str] = {
             "determine something in the whole system: the smallest or largest value of "
             "[Schnittgrösse:a] or the most severe [Durchbiegung:sg]. {n} {n:further combination "
             "appears|further combinations appear} only in the tables above."),
+    (
+        "Aus dem Balkensystem «{self.system}»: {self.wahl}, {aufgezaehlt_self_staebe}. Je "
+        "Kombination über diese Stäbe zusammen die Stellen mit {regel} – was überall null ist, "
+        "gibt keine –, je mit den übrigen Schnittgrössen an derselben Stelle. Jede ist ein "
+        "Lastfall. Wo etwas springt, sagt ihr Name die Seite – links zum Anfang des Stabs hin, "
+        "rechts zu seinem Ende –, und hat eine Grösse dort ihren Extremwert auf beiden Seiten, "
+        "zählen beide."):
+        (
+            "From the [Balkensystem:sg] “{self.system}”: {self.wahl}, {aufgezaehlt_self_staebe}. "
+            "For each combination, over these [Stab:pl] together, the locations with {regel} – "
+            "what is zero everywhere gives none –, each with the other [Schnittgrösse:pl] at the "
+            "same location. Each one is a [Lastfall:sg]. Where something jumps, its name states "
+            "the side – left towards the start of the [Stab:sg], right towards its end –, and if a"
+            " quantity has its extreme value there on both sides, both count."),
+    (
+        "Das sind die äussersten Werte über alle Kombinationen. Gerechnet sind alle {n} Stellen "
+        "aus {kombinationen} Kombinationen."):
+        (
+            "These are the extreme values over all combinations. All {n} locations from "
+            "{kombinationen} combinations are computed."),
+    "Gebrauch, häufig: ihre Stellen gehen in die Stahlspannung gegen das Fliessen.":
+        (
+            "[Gebrauchstauglichkeit:Sg], frequent: their locations go into the steel [Spannung:sg]"
+            " check against yielding."),
+    "Gebrauch, quasi-ständig: ihre Stellen gehen in die Stahlspannung aus der Rissbreite.":
+        (
+            "[Gebrauchstauglichkeit:Sg], quasi-permanent: their locations go into the steel "
+            "[Spannung:sg] check from the [Rissbreite:sg]."),
+    "Kombinationen unter {arten} gehen in keinen Nachweis dieser Analyse.":
+        "Combinations under {arten} do not go into any [Nachweis:sg] of this analysis.",
+    "Tragsicherheit: ihre Stellen gehen in jeden Nachweis, der je Lastfall rechnet.":
+        (
+            "[Tragsicherheit:Sg]: their locations go into every [Nachweis:sg] computed per "
+            "[Lastfall:sg]."),
+    "«{titel}»": "“{titel}”",
 }

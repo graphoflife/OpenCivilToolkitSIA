@@ -1,5 +1,5 @@
 ---
-erzeugt: c2589b42cb6d
+erzeugt: f1e1bf9f9e01
 art: verzeichnis
 tags: [verzeichnis]
 ---
@@ -24,13 +24,13 @@ Jede Formel des Werkzeugs steht auf einer eigenen Seite: die Formel, ihre Normst
 - [[Verformung]] · 11
 - [[Konstruktive Regeln]] · 7
 - [[Kennzahlen]] · 51
+- [[Stahlspannung aus Rissbreite]] · 14
 - [[Querkraft]] · 22
 - [[Sprödes Versagen]] · 14
 - [[Duktilität]] · 9
 - [[Zwängung auf Normalkraft]] · 13
 - [[Sprödes Versagen unter Zug]] · 10
 - [[Zwängung auf Biegung]] · 30
-- [[Stahlspannung aus Rissbreite]] · 14
 - [[Stahlspannung gegen Fliessen]] · 7
 - [[Knicken]] · 14
 - [[Spannung-Dehnung-Analyse]] · 27

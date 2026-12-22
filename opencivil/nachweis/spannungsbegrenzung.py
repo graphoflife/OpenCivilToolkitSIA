@@ -656,7 +656,8 @@ class Spannungsbegrenzung(Teilnachweis):
             erg = self._einen_fall(zustand, grenzen, fall)
             # Ausgeschaltete Lastfaelle rechnen mit und schweigen dabei.
             if not self.leise(fall.name):
-                self._protokoll_fall(p, e, zustand, grenzen, erg)
+                with p.fall(fall.name):
+                    self._protokoll_fall(p, e, zustand, grenzen, erg)
             return erg
 
         return self.je_teil(p, self.faelle, ein_teil, befund=Fallbefund())

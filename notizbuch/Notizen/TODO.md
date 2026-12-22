@@ -234,9 +234,6 @@ Die alte Liste mit allem Erledigten steht in git:
 
 Je App zuerst ein Plan, den der Benutzer freigibt (2026-12-22).
 
-- [ ] **Lastkombinationen, Teil 3:** die Querschnittsanalyse nimmt aus dem
-      Balkensystem je Nachweis die richtige Art. Freigegeben am 2026-12-22 ([[Entscheide]]).
-
 - [ ] **Verbindungen.** Im Holzbau nach SIA 265 Stabdübel, Schrauben und
       Nägel; im Stahlbau nach SIA 263 Schrauben, Schweissnähte,
       Stirnplatten und Fussplatten. Heute prüft das Werkzeug Träger und

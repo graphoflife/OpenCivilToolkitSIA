@@ -101,6 +101,12 @@
       "bereich": "Querschnittsanalyse"
     },
     {
+      "name": "Stahlspannung aus Rissbreite",
+      "pfad": "Formelsammlung/Themen/Stahlspannung aus Rissbreite.md",
+      "art": "thema",
+      "bereich": "Platte"
+    },
+    {
       "name": "Schnee und Wind",
       "pfad": "Formelsammlung/Themen/Schnee und Wind.md",
       "art": "thema",
@@ -301,12 +307,6 @@
     {
       "name": "Zwängung auf Biegung",
       "pfad": "Formelsammlung/Themen/Zwängung auf Biegung.md",
-      "art": "thema",
-      "bereich": "Platte"
-    },
-    {
-      "name": "Stahlspannung aus Rissbreite",
-      "pfad": "Formelsammlung/Themen/Stahlspannung aus Rissbreite.md",
       "art": "thema",
       "bereich": "Platte"
     },
@@ -923,8 +923,8 @@
       ],
       "themen": [
         "Schiefe Biegung",
-        "Innerer Pfahlwiderstand",
         "Stahlspannung aus Rissbreite",
+        "Innerer Pfahlwiderstand",
         "Stahlspannung gegen Fliessen",
         "Knicken",
         "Biegung und Normalkraft",
@@ -1848,8 +1848,8 @@
       "zeichen": [],
       "themen": [
         "Schiefe Biegung",
-        "Innerer Pfahlwiderstand",
         "Stahlspannung aus Rissbreite",
+        "Innerer Pfahlwiderstand",
         "Stahlspannung gegen Fliessen",
         "Knicken",
         "Biegung und Normalkraft",
@@ -2499,6 +2499,7 @@
         "Konstruktive Regeln",
         "Querkraft und Torsion",
         "Schiefe Biegung",
+        "Stahlspannung aus Rissbreite",
         "Grundbruch",
         "Gleiten",
         "Setzung",
@@ -2521,7 +2522,6 @@
         "Zwängung auf Normalkraft",
         "Sprödes Versagen unter Zug",
         "Zwängung auf Biegung",
-        "Stahlspannung aus Rissbreite",
         "Stahlspannung gegen Fliessen",
         "Knicken",
         "Duktilität je Richtung",
@@ -4947,8 +4947,8 @@
       "zeichen": [],
       "themen": [
         "Schiefe Biegung",
-        "Innerer Pfahlwiderstand",
         "Stahlspannung aus Rissbreite",
+        "Innerer Pfahlwiderstand",
         "Stahlspannung gegen Fliessen",
         "Knicken",
         "Biegung und Normalkraft",
@@ -7763,8 +7763,8 @@
         "\\sigma_{s,adm}"
       ],
       "themen": [
-        "Mindestbewehrung gegen Risse",
         "Stahlspannung aus Rissbreite",
+        "Mindestbewehrung gegen Risse",
         "Zwängung auf Normalkraft",
         "Zwängung auf Biegung"
       ]
@@ -9079,6 +9079,7 @@
         "gesamturteil",
         "standsatz",
         "massgebend",
+        "Sammlung",
         "Nachweis",
         "Nachweis.langname",
         "Nachweis.urteilsname",
@@ -9088,6 +9089,7 @@
         "Nachweis.teilurteile",
         "Nachweis.stillstellen",
         "Nachweis.pruefe",
+        "Nachweis._nur_massgebende",
         "Nachweis.rechne",
         "Teilnachweis",
         "Teilnachweis.je_teil",
@@ -9131,6 +9133,7 @@
         "Protokoll.hinweis",
         "Protokoll.warnung",
         "Protokoll.annahme",
+        "Protokoll.fall",
         "Protokoll.herkunft_stempeln",
         "Protokoll.ist_leer",
         "Protokoll.alle_bloecke",
@@ -14526,6 +14529,9 @@
       "stichworte": [
         "AusDemSystem",
         "AusDemSystem.hinweise",
+        "AusDemSystem.gibt",
+        "AusDemSystem.eingesetzt",
+        "AusDemSystem.sammlung",
         "AusDemSystem.lastfaelle",
         "AusDemSystem.herleitung",
         "_rechnet_nicht",
@@ -14785,6 +14791,7 @@
         "baustoff_im_werk",
         "stoffe_von",
         "spannungsfaelle",
+        "Spannungsart",
         "spannungsnachweise",
         "_gebrauchsfaelle",
         "knickfall"
@@ -14833,6 +14840,7 @@
       "stichworte": [
         "bauen",
         "danach",
+        "_nachgewiesen",
         "_nachweise",
         "_stahlbeton",
         "_lastfaelle",
@@ -15265,6 +15273,7 @@
         "bauart_der_stuetzmauern",
         "art_der_kombinationen",
         "eigene_umhuellende",
+        "stellen_nach_art",
         "angegebene_datenfassung",
         "datenfassung_von",
         "hochbringen"
@@ -17477,12 +17486,15 @@
         "Stelle",
         "Stelle.name",
         "massgebende_stellen",
+        "aeusserste_stellen",
         "_gewaehlt",
         "_in_der_analyse",
         "_seiten",
         "_gleich",
         "Stellenherleitung",
-        "Stellenherleitung.rechne"
+        "Stellenherleitung.rechne",
+        "Stellenherleitung._ungenutzt",
+        "Stellenherleitung._tabelle"
       ]
     },
     {
@@ -18933,6 +18945,7 @@
         "_balkensystem_leer",
         "_platte",
         "_analyse",
+        "_stellengruppe",
         "zeichnung",
         "zeichendaten",
         "unfertig"

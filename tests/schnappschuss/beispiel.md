@@ -1,6 +1,6 @@
 # Beispiel
 
-432 Berechnungen ausgeführt, 573 Werte bestimmt.
+433 Berechnungen ausgeführt, 584 Werte bestimmt.
 
 ## Herleitung
 
@@ -1186,6 +1186,34 @@ $$
 | Wand 3 | $(250;\ 550) \rightarrow (50;\ 550)$ | $200$ | $100$ | $1 \times \varnothing 10\ @\ 150$ | $524$ |
 | Wand 4 | $(50;\ 550) \rightarrow (50;\ 50)$ | $500$ | $100$ | $1 \times \varnothing 10\ @\ 150$ | $524$ |
 
+### Stellen aus dem Balkensystem
+
+Aus dem Balkensystem «Rahmen»: die Stäbe mit dieser Querschnittsanalyse als Querschnitt, L2. Je Kombination über diese Stäbe zusammen die Stellen mit max M\_y, min M\_y, max M\_z, min M\_z, max N, min N, max \|V\_z\|, max \|V\_y\|, max \|T\| – was überall null ist, gibt keine –, je mit den übrigen Schnittgrössen an derselben Stelle. Jede ist ein Lastfall. Wo etwas springt, sagt ihr Name die Seite – links zum Anfang des Stabs hin, rechts zu seinem Ende –, und hat eine Grösse dort ihren Extremwert auf beiden Seiten, zählen beide.
+
+Tragsicherheit: ihre Stellen gehen in jeden Nachweis, der je Lastfall rechnet.
+
+Gebrauch, quasi-ständig: ihre Stellen gehen in die Stahlspannung aus der Rissbreite.
+
+Kombinationen unter «Gebrauch, selten» gehen in keinen Nachweis dieser Analyse.
+
+> **Annahme:** Die Achse des Stabs liegt im Schwerpunkt des Querschnitts, y\_S = 150 mm und z\_S = 300 mm: dort wirken die Schnittgrössen des Systems wie jeder Lastfall der Analyse.
+
+> **Annahme:** Der Querschnitt ist vom Anfang des Stabs her gesehen, seine Unterseite auf der gestrichelten Faser: N, V\_z, M\_y und T sind die des Systems, M\_z und V\_y haben das andere Vorzeichen (nach Vorgabe, nicht nachgeschlagen).
+
+**Die massgebenden Stellen – Tragsicherheit**
+
+| Lastfall | massgebend für | $N\ [\mathrm{kN}]$ | $V_y\ [\mathrm{kN}]$ | $V_z\ [\mathrm{kN}]$ | $T\ [\mathrm{kNm}]$ | $M_y\ [\mathrm{kNm}]$ | $M_z\ [\mathrm{kNm}]$ |
+| :--- | :--- | ---: | ---: | ---: | ---: | ---: | ---: |
+| GZT, L2 bei x = 2.99 m | max M\_y | $0.00$ | $0.00$ | $0.00$ | $0.00$ | $150.11$ | $0.00$ |
+| GZT, L2 bei x = 6.00 m | max \|V\_z\| | $0.00$ | $0.00$ | $-99.65$ | $0.00$ | $0.00$ | $0.00$ |
+
+**Die massgebenden Stellen – Gebrauch, quasi-ständig**
+
+| Lastfall | massgebend für | $N\ [\mathrm{kN}]$ | $V_y\ [\mathrm{kN}]$ | $V_z\ [\mathrm{kN}]$ | $T\ [\mathrm{kNm}]$ | $M_y\ [\mathrm{kNm}]$ | $M_z\ [\mathrm{kNm}]$ |
+| :--- | :--- | ---: | ---: | ---: | ---: | ---: | ---: |
+| Quasi-ständig, L2 bei x = 3.04 m | max M\_y | $0.00$ | $0.00$ | $0.00$ | $0.00$ | $107.03$ | $0.00$ |
+| Quasi-ständig, L2 bei x = 0.00 m | min M\_y, max \|V\_z\| | $0.00$ | $0.00$ | $74.58$ | $0.00$ | $-6.48$ | $0.00$ |
+
 **Querkraft über die Federn der Wände**
 
 $$
@@ -1279,6 +1307,61 @@ $$
 | $\Delta N = \sum \vert q\vert \, l \cot\alpha$ | $311.8$ | kN |
 | $\Delta M_y = -\sum \Delta N_i (z_i - z_S)$ | $0.0$ | kNm |
 | $\Delta M_z = -\sum \Delta N_i (y_i - y_S)$ | $-13.0$ | kNm |
+
+Je Wand ΔN\_i = \|q\|·l·cot α, halb in jedem Gurt (SIA 262:2025, 4.3.3.4.11, (51); 4.3.5.4).
+
+#### GZT, L2 bei x = 6.00 m
+
+**Einwirkung**
+
+| Einwirkung | Wert |  |
+| :--- | ---: | :--- |
+| V\_y,Ed | $0.0$ | kN |
+| V\_z,Ed | $-99.6$ | kN |
+| T\_Ed | $0.0$ | kNm |
+
+**Versatz: Moment der Querkraftanteile um den Schwerpunkt**
+
+$$
+\Delta T = \sum_i V_i \cdot r_i = 0\,\mathrm{kNm}
+$$
+
+**Was die Zellen tragen**
+
+$$
+T_{Zellen} = T_{Ed} - \Delta T = 0\,\mathrm{kNm} - \left(0\,\mathrm{kNm}\right) = 0\,\mathrm{kNm}
+$$
+
+**Umlauf-Schubfluss der Zellen (Bredt)**
+
+| Zelle | $A_k\ [\mathrm{mm}^2]$ | $q_k\ [\mathrm{kN/m}]$ |
+| :--- | ---: | ---: |
+| Zelle 1 | $100000$ | $0.0$ |
+
+**Je Wand: Kraft der Feder, ganze Kraft, Widerstand**
+
+| Wand | $V_i\ [\mathrm{kN}]$ | $V_{Ed}\ [\mathrm{kN}]$ | $\alpha\ [{}^{\circ}]$ | $V_{Rd,s}\ [\mathrm{kN}]$ | $V_{Rd,c}\ [\mathrm{kN}]$ | $V_{Rd}\ [\mathrm{kN}]$ | $\alpha_{eff}$ |
+| :--- | ---: | ---: | ---: | ---: | ---: | ---: | ---: |
+| Wand 1 | $0.0$ | $0.0$ | $30$ | $78.9$ | $95.3$ | $78.9$ | $\infty$ |
+| Wand 2 | $-49.8$ | $49.8$ | $30$ | $197.2$ | $238.2$ | $197.2$ | $3.96$ |
+| Wand 3 | $0.0$ | $0.0$ | $30$ | $78.9$ | $95.3$ | $78.9$ | $\infty$ |
+| Wand 4 | $49.8$ | $49.8$ | $30$ | $197.2$ | $238.2$ | $197.2$ | $3.96$ |
+
+Massgebend: Wand 2.
+
+**Erfüllungsgrad**
+
+$$
+\alpha_{eff,V,\text{GZT, L2 bei x = 6.00 m}} = \frac{V_{Rd}}{V_{Ed}} = \frac{197.2\,\mathrm{kN}}{49.8\,\mathrm{kN}} = 3.96 \quad \Rightarrow \quad \text{erfüllt}
+$$
+
+**Längszugkraft aus dem Druckfeld der Wände, je Wand in ihrer Mitte**
+
+| Längszugkraft | Wert |  |
+| :--- | ---: | :--- |
+| $\Delta N = \sum \vert q\vert \, l \cot\alpha$ | $172.6$ | kN |
+| $\Delta M_y = -\sum \Delta N_i (z_i - z_S)$ | $0.0$ | kNm |
+| $\Delta M_z = -\sum \Delta N_i (y_i - y_S)$ | $0.0$ | kNm |
 
 Je Wand ΔN\_i = \|q\|·l·cot α, halb in jedem Gurt (SIA 262:2025, 4.3.3.4.11, (51); 4.3.5.4).
 
@@ -1391,6 +1474,178 @@ $$
 
 $$
 \alpha_{eff,\text{Feld}} = \frac{M_{Rd}}{M_{Ed}} = \frac{201.1\,\mathrm{kNm}}{150.6\,\mathrm{kNm}} = 1.34 \quad \Rightarrow \quad \text{erfüllt}
+$$
+
+#### GZT, L2 bei x = 2.99 m
+
+Massgebend von 2 Stellen aus dem Balkensystem: gerechnet sind alle, hergeleitet ist nur diese.
+
+**Einwirkung**
+
+| Einwirkung | Wert |  |
+| :--- | ---: | :--- |
+| N\_Ed | $0.0$ | kN |
+| M\_y,Ed | $150.1$ | kNm |
+| M\_z,Ed | $0.0$ | kNm |
+| ΔN aus Querkraft und Torsion | $0.0$ | kN |
+| ΔM\_y | $0.0$ | kNm |
+| ΔM\_z | $0.0$ | kNm |
+| N (nachgewiesen) | $0.0$ | kN |
+| M\_y (nachgewiesen) | $150.1$ | kNm |
+| M\_z (nachgewiesen) | $0.0$ | kNm |
+
+ΔN und ΔM rechnet «Querkraft und Torsion» für diesen Lastfall; hergeleitet steht dort nur der massgebende.
+
+Bruchzustand: Zugrichtung n = (0.000; -1.000), -90.0° gegen die y-Achse. Die Nulllinie steht senkrecht zur Zugrichtung, 208.1 mm auf der Druckseite des Schwerpunkts.
+
+**Dehnungsebene**
+
+| $\varepsilon_0\ [\text{‰}]$ | $\kappa\ [\mathrm{1/m}]$ |
+| ---: | ---: |
+| $7.929$ | $0.03810$ |
+
+**Kräfte im Bruchzustand – Beton als Resultierende, Bewehrung je Element**
+
+| Teil | $F\ [\mathrm{kN}]$ | $y\ [\mathrm{mm}]$ | $z\ [\mathrm{mm}]$ | $\varepsilon\ [\text{‰}]$ | $\sigma\ [\mathrm{N/mm^2}]$ |
+| :--- | ---: | ---: | ---: | ---: | ---: |
+| C30/37 | $-478.7$ | $150.0$ | $559.4$ | – | – |
+| Linie 1 | $546.4$ | $150.0$ | $50.0$ | $17.45$ | $435$ |
+| Linie 2 | $-67.7$ | $150.0$ | $550.0$ | $-1.60$ | $-319$ |
+
+**Probe: Normalkraft**
+
+$$
+N_{Rd} = \sum F_i = 0\,\mathrm{kN}
+$$
+
+**Probe: Moment um y**
+
+$$
+M_{y,Rd} = -\sum F_i \cdot (z_i - z_S) = 277.7\,\mathrm{kNm}
+$$
+
+**Probe: Moment um z**
+
+$$
+M_{z,Rd} = -\sum F_i \cdot (y_i - y_S) = 0\,\mathrm{kNm}
+$$
+
+**Widerstand in der Richtung der Einwirkung**
+
+$$
+M_{Rd} = \sqrt{M_{y,Rd}^{2} + M_{z,Rd}^{2}} = \sqrt{\left(277.7\,\mathrm{kNm}\right)^{2} + \left(0\,\mathrm{kNm}\right)^{2}} = 277.7\,\mathrm{kNm}
+$$
+
+**Erfüllungsgrad**
+
+$$
+\alpha_{eff,\text{GZT, L2 bei x = 2.99 m}} = \frac{M_{Rd}}{M_{Ed}} = \frac{277.7\,\mathrm{kNm}}{150.1\,\mathrm{kNm}} = 1.85 \quad \Rightarrow \quad \text{erfüllt}
+$$
+
+### Stahlspannung unter quasi-ständiger Einwirkung
+
+**Rechenwahl**
+
+$$
+\varphi = 0 \qquad \text{charakteristisch}\ f_{ck},\ f_{yk} \qquad \text{Präzise ohne Vereinfachung}
+$$
+
+**Zulässige Stahlspannung (normale Anforderung)** *(SIA 262:2025, Tabelle 17)*
+
+$$
+\sigma_{s,adm} = f_{yk} = 500\,\mathrm{N}/\mathrm{mm}^{2}
+$$
+
+#### Welche Werte angesetzt werden
+
+**Wirksamer Elastizitätsmodul C30/37** *(SIA 262:2025, 3.1.2.6.1, (12))*
+
+$$
+E_{c,eff} = \frac{E_{cm}}{1 + \varphi} = \frac{33620\,\mathrm{N}/\mathrm{mm}^{2}}{1 + 0} = 33620\,\mathrm{N}/\mathrm{mm}^{2}
+$$
+
+**Werkstoffgesetze im Gebrauchszustand, C30/37: Beiwert der Parabel** *(SIA 262:2025, 4.2.1.6, (27); Untergrenze 1 nach Vorgabe)*
+
+$$
+k_{\sigma} = \max\left(1;\ \frac{E_{c,eff}}{400 \cdot f_{ck}}\right) = \max\left(1;\ \frac{33620\,\mathrm{N}/\mathrm{mm}^{2}}{400 \cdot 30\,\mathrm{N}/\mathrm{mm}^{2}}\right) = 2.8
+$$
+
+**Werkstoffgesetze im Gebrauchszustand, C30/37: Beton, Parabel-Rechteck** *(SIA 262:2025, 4.2.1.5, Figur 12; 4.2.1.6, (27))*
+
+$$
+\sigma_c(\varepsilon_c) = \begin{cases} -f_{ck} \cdot \dfrac{k_\sigma\,\eta - \eta^2}{1 + (k_\sigma - 2)\,\eta} & 0 \le |\varepsilon_c| \le \varepsilon_{c1d},\ \eta = \dfrac{|\varepsilon_c|}{\varepsilon_{c1d}} \\[2ex] -f_{ck} & \varepsilon_{c1d} < |\varepsilon_c| \le \varepsilon_{c2d} \\[1ex] 0 & |\varepsilon_c| > \varepsilon_{c2d} \quad (\text{jenseits der Bruchstauchung}) \\[1ex] 0 & \varepsilon_c > 0 \quad (\text{Zug, gerissen}) \end{cases}
+$$
+
+**Werkstoffgesetze im Gebrauchszustand, C30/37: Werte des Betons**
+
+$$
+f_{ck} = 30\,\mathrm{N}/\mathrm{mm}^{2} \quad \varepsilon_{c1d} = 2\,\text{‰} \quad \varepsilon_{c2d} = 3.5\,\text{‰}
+$$
+
+**Werkstoffgesetze im Gebrauchszustand, B500B: Stahl, bilinear** *(SIA 262:2025, 4.2.2.2, Figur 16; 4.2.2.5)*
+
+$$
+\sigma_s(\varepsilon_s) = \begin{cases} \min(E_s\,\varepsilon_s;\ f_{yk}) & 0 \le \varepsilon_s \le \varepsilon_{ud} \\[1ex] \max(E_s\,\varepsilon_s;\ -f_{yk}^{-}) & -\varepsilon_{ud} \le \varepsilon_s < 0 \\[1ex] 0 & |\varepsilon_s| > \varepsilon_{ud} \quad (\text{jenseits der Bruchdehnung}) \end{cases}
+$$
+
+**Werkstoffgesetze im Gebrauchszustand, B500B: Werte des Stahls**
+
+$$
+f_{yk} = 500\,\mathrm{N}/\mathrm{mm}^{2} \quad f_{yk}^{-} = 500\,\mathrm{N}/\mathrm{mm}^{2} \quad E_s = 200000\,\mathrm{N}/\mathrm{mm}^{2} \quad \varepsilon_{ud} = 4.5\,\%
+$$
+
+#### Wie die Dehnungsebene gefunden wird
+
+**Dehnungsebene und innere Kräfte** *(SIA 262:2025, 4.3.2.3)*
+
+$$
+\varepsilon(y, z) = \varepsilon_0 + \kappa \cdot v \qquad v = n_y (y - y_S) + n_z (z - z_S) \qquad N = \int_A \sigma\,\mathrm{d}A \qquad M_y = -\int_A \sigma\,(z - z_S)\,\mathrm{d}A \qquad M_z = -\int_A \sigma\,(y - y_S)\,\mathrm{d}A
+$$
+
+#### Quasi-ständiger Lastfall – Quasi-ständig, L2 bei x = 3.04 m
+
+Massgebend von 2 Stellen aus dem Balkensystem: gerechnet sind alle, hergeleitet ist nur diese.
+
+**Einwirkung**
+
+$$
+N_{Ed,\text{quasi-ständig}} = 0.0\ \mathrm{kN} \qquad M_{y,Ed,\text{quasi-ständig}} = 107.0\ \mathrm{kNm} \qquad M_{z,Ed,\text{quasi-ständig}} = 0.0\ \mathrm{kNm}
+$$
+
+**Gefundene Dehnungsebene: Zugrichtung, Dehnung im Schwerpunkt, Krümmung**
+
+$$
+\psi = -90.0^\circ \qquad \varepsilon_0 = 0.3375\,\text{‰} \qquad \kappa = 0.00203\,\mathrm{m}^{-1}
+$$
+
+**Probe: die Ebene erzeugt die Einwirkung**
+
+$$
+N_{int} = 0\,\mathrm{kN} \;\checkmark \qquad M_{y,int} = 107\,\mathrm{kNm} \;\checkmark \qquad M_{z,int} = 0\,\mathrm{kNm} \;\checkmark
+$$
+
+**Gezogene Bewehrung, je Element der ungünstigste Stab**
+
+| Element | $\varepsilon_s\ [‰]$ | $\sigma_s\ [\mathrm{N/mm^2}]$ | $\sigma_{s,adm}\ [\mathrm{N/mm^2}]$ |
+| :--- | ---: | ---: | ---: |
+| Linie 1 | $0.845$ | $169$ | $500$ |
+
+Massgebend: Linie 1 (y = 50 mm, z = 50 mm).
+
+**Grösste Zugspannung in der Bewehrung**
+
+$$
+\sigma_s = 169\,\mathrm{N}/\mathrm{mm}^{2} \quad \le \quad \sigma_{s,adm} = 500\,\mathrm{N}/\mathrm{mm}^{2}
+$$
+
+**Erfüllungsgrad**
+
+$$
+\begin{aligned}
+  \alpha_{eff,\sigma,w,\text{Quasi-ständig, L2 bei x = 3.04 m}} &= \frac{\sigma_{s,adm}}{\sigma_s} \\
+  &= \frac{500\,\mathrm{N}/\mathrm{mm}^{2}}{169\,\mathrm{N}/\mathrm{mm}^{2}} \\
+  &= 2.96 \quad \Rightarrow \quad \text{erfüllt}
+\end{aligned}
 $$
 
 ### Kennzahlen
@@ -2479,6 +2734,72 @@ $$
 | $\sum F_x$ | $12.000$ | $-12.000$ | $0.000$ | kN |
 | $\sum F_z$ | $-165.000$ | $165.000$ | $0.000$ | kN |
 | $\sum M_0$ | $-519.000$ | $519.000$ | $0.000$ | kNm |
+
+#### Kombination «Quasi-ständig»
+
+1 · Eigengewicht + 1 · Auflast
+
+**Lastvektor (kN, kNm) und Lösung (m, rad)**
+
+$$
+\mathbf{F} = \begin{bmatrix} 0 \\ -78.00 \\ -73.50 \\ 0 \\ -78.00 \\ 73.50 \\ 0 \\ 0 \end{bmatrix} \qquad \mathbf{x} = \mathbf{K}^{-1} \cdot \mathbf{F} = \begin{bmatrix} 0.002285 \\ -1.045 \cdot 10^{-4} \\ -0.001143 \\ 0.002285 \\ -1.017 \cdot 10^{-4} \\ 0.001179 \\ -5.713 \cdot 10^{-4} \\ -5.713 \cdot 10^{-4} \end{bmatrix}
+$$
+
+**Verschiebungen der Knoten**
+
+| Knoten | $u_x\ [\mathrm{mm}]$ | $u_z\ [\mathrm{mm}]$ | $\varphi\ [\mathrm{mrad}]$ |
+| ---: | ---: | ---: | ---: |
+| K1 | $0.00$ | $0.00$ | $0.000$ |
+| K2 | $2.29$ | $-0.10$ | $-1.143$ |
+| K3 | $2.29$ | $-0.10$ | $1.179$ |
+| K4 | $0.00$ | $0.00$ | $-0.571$ |
+
+**Schnittgrössen an den Stabenden**
+
+| Stab | $N_{a}\ [\mathrm{kN}]$ | $V_{a}\ [\mathrm{kN}]$ | $M_{a}\ [\mathrm{kNm}]$ | $N_{b}\ [\mathrm{kN}]$ | $V_{b}\ [\mathrm{kN}]$ | $M_{b}\ [\mathrm{kNm}]$ |
+| ---: | ---: | ---: | ---: | ---: | ---: | ---: |
+| L1 | $-83.6$ | $0.0$ | $-6.5$ | $-74.6$ | $0.0$ | $-6.5$ |
+| L2 | $0.0$ | $74.6$ | $-6.5$ | $0.0$ | $-72.4$ | $0.0$ |
+| L3 | $-72.4$ | $0.0$ | $0.0$ | $-81.4$ | $0.0$ | $0.0$ |
+
+**Lagerkräfte, auf das Tragwerk**
+
+| Lager | $R_x\ [\mathrm{kN}]$ | $R_z\ [\mathrm{kN}]$ | $M\ [\mathrm{kNm}]$ |
+| ---: | ---: | ---: | ---: |
+| A1 (K1) | $0.0$ | $83.6$ | $6.5$ |
+| A2 (K4) | $0.0$ | $81.4$ | $0.0$ |
+
+**Extremwerte**
+
+| Stab | Grösse | kleinst | $x\ [\mathrm{m}]$ | grösst | $x\ [\mathrm{m}]$ |
+| ---: | ---: | ---: | ---: | ---: | ---: |
+| L1 | $N$ | $-83.6\ \mathrm{kN}$ | $0.00$ | $-74.6\ \mathrm{kN}$ | $4.00$ |
+| L1 | $V$ | $0.0\ \mathrm{kN}$ | $0.00$ | $0.0\ \mathrm{kN}$ | $0.00$ |
+| L1 | $M$ | $-6.5\ \mathrm{kNm}$ | $0.00$ | $-6.5\ \mathrm{kNm}$ | $0.00$ |
+| L1 | $w$ | $-0.57\ \mathrm{mm}$ | $2.00$ | $0.00\ \mathrm{mm}$ | $0.00$ |
+| L2 | $N$ | $0.0\ \mathrm{kN}$ | $0.00$ | $0.0\ \mathrm{kN}$ | $0.00$ |
+| L2 | $V$ | $-72.4\ \mathrm{kN}$ | $6.00$ | $74.6\ \mathrm{kN}$ | $0.00$ |
+| L2 | $M$ | $-6.5\ \mathrm{kNm}$ | $0.00$ | $107.0\ \mathrm{kNm}$ | $3.04$ |
+| L2 | $w$ | $0.00\ \mathrm{mm}$ | $0.00$ | $2.20\ \mathrm{mm}$ | $3.02$ |
+| L3 | $N$ | $-81.4\ \mathrm{kN}$ | $4.00$ | $-72.4\ \mathrm{kN}$ | $0.00$ |
+| L3 | $V$ | $0.0\ \mathrm{kN}$ | $0.00$ | $0.0\ \mathrm{kN}$ | $0.00$ |
+| L3 | $M$ | $0.0\ \mathrm{kNm}$ | $0.00$ | $0.0\ \mathrm{kNm}$ | $0.00$ |
+| L3 | $w$ | $0.00\ \mathrm{mm}$ | $0.00$ | $0.00\ \mathrm{mm}$ | $0.00$ |
+
+**Durchbiegung gegenüber den Auflagern**
+
+| Feld | $L\ [\mathrm{m}]$ | Stab | $x\ [\mathrm{m}]$ | $w\ [\mathrm{mm}]$ | $L/\vert w\vert $ |
+| ---: | ---: | ---: | ---: | ---: | ---: |
+| L2 | $6.00$ | L2 | $3.02$ | $2.20$ | $2731$ |
+| L1 | $4.00$ | L1 | $2.00$ | $-0.57$ | $7001$ |
+
+**Gleichgewichtsprobe (Moment um den Ursprung)**
+
+|  | Lasten | Lager | Summe |  |
+| ---: | ---: | ---: | ---: | ---: |
+| $\sum F_x$ | $0.000$ | $0.000$ | $0.000$ | kN |
+| $\sum F_z$ | $-165.000$ | $165.000$ | $0.000$ | kN |
+| $\sum M_0$ | $-495.000$ | $495.000$ | $0.000$ | kNm |
 
 ### Balkensystem: Hallenbinder
 
@@ -11001,6 +11322,46 @@ $$
 M_{Rd} = \sqrt{M_{y,Rd}^{2} + M_{z,Rd}^{2}}
 $$
 
+### Stahlspannung aus Rissbreite
+
+Unter quasi-ständiger Einwirkung begrenzt die Stahlspannung die Rissbreite – dieselbe Grenze wie bei der Zwängung, nur dass die Spannung hier aus den Lasten kommt und nicht aus einer aufgezwungenen Verformung. Gerechnet wird am gerissenen Querschnitt: der Beton nimmt keinen Zug auf (SIA 262:2025, 4.1.4.1.4), die Bewehrung wirkt auf Zug und auf Druck. Jeder gezogene Stab hält gegen seine Grenze; massgebend ist der mit dem kleinsten Erfüllungsgrad.
+
+Drei Festlegungen stecken in jeder Zahl unten, und alle drei sind Auslegung der Norm und nicht Rechnung. Erstens das Kriechen: angesetzt wird das φ dieses Kapitels. Ein grösseres φ weicht den Beton auf, die Druckzone wächst, der Hebelarm wird kleiner und die Stahlspannung damit grösser; mit φ = 0 gehen die Spannungen zurück, und der Nachweis geht leichter auf. Mit dem Spannungsblock hängt kein Gesetz am Modul – dort wirkt φ nicht.
+
+Zweitens die Werkstoffgesetze: sie rechnen ohne Teilsicherheitsbeiwerte. Der Stahl ist linear bis f\_yk und fliesst dann, der Beton trägt höchstens f\_ck. Die Norm verlangt im Gebrauch Mittelwerte (SIA 262:2025, 4.4.1.2). Einen Mittelwert der Fliessgrenze nennt sie nicht, darum f\_yk. Beim Beton wäre es f\_cm, das höher liegt: mit f\_ck kommt der Beton früher an seine Grenze, und die Stahlspannung wird eher grösser – das liegt auf der sicheren Seite. Läge das Plateau des Stahls bei f\_yd, bliebe jede Stahlspannung darunter, und eine Grenze darüber könnte nie überschritten werden.
+
+Drittens die Grenze: dieselbe wie bei der Zwängung, mit f\_yk und bei erhöhter und hoher Anforderung zusätzlich begrenzt durch die Rissbreite. Jeder gezogene Stab hält gegen seine eigene Grenze, mit seinem Durchmesser und dem f\_ctm des Betons, in dem er liegt; massgebend ist der Stab mit dem kleinsten Erfüllungsgrad.
+
+Fliesst die Bewehrung, bleibt ihre Spannung am Plateau stehen, während die Dehnung weiterwächst. Verglichen wird dann die Dehnung: ε\_s gegen ε\_s,adm = σ\_s,adm / E\_s. Solange der Stahl elastisch bleibt, ist das genau der Spannungsvergleich; fliesst er, fällt der Nachweis durch, und zwar um so deutlicher, je weiter er gedehnt ist.
+
+Gesucht wird die Ebene, die N, M\_y und M\_z zugleich trägt. Zu einer festen Zugrichtung n ist es dieselbe Aufgabe wie bei der Platte: zwei geschachtelte Suchen finden ε\_0 und κ, mit denen N und das Moment um die Nulllinie stimmen, beide mit dem Illinois-Verfahren, einer Sekante, die abwechselnd von beiden Seiten herankommt; beide beginnen bei der Ebene, die zuletzt gefunden wurde, und grenzen die Stelle von dort mit wachsenden Schritten ein. Übrig bleibt das Moment entlang der Nulllinie; die Zugrichtung wird gedreht, bis auch es stimmt – bei einem symmetrischen Querschnitt steht sie senkrecht zum Moment, bei einem unsymmetrischen nicht. Nachgewiesen wird das Ergebnis: die Probe, dass die Ebene die Einwirkung erzeugt.
+
+Erzeugt die gefundene Ebene die Einwirkung nicht, gibt es zu ihr keine Ebene, und der Nachweis sagt das, statt die Probe abzuhaken. Das kommt vor, wo ein Gesetz springt wie der Spannungsblock: bei viel Druck und wenig Moment liegt der Block immer ganz an einem Rand und gibt mehr Moment, als einwirkt.
+
+**Zulässige Stahlspannung (normale Anforderung)** *(SIA 262:2025, Tabelle 17)*
+
+$$
+\sigma_{s,adm} = f_{yk}
+$$
+
+**Wirksamer Elastizitätsmodul C30/37** *(SIA 262:2025, 3.1.2.6.1, (12))*
+
+$$
+E_{c,eff} = \frac{E_{cm}}{1 + \varphi}
+$$
+
+**Werkstoffgesetze im Gebrauchszustand, C30/37: Beton, Parabel-Rechteck** *(SIA 262:2025, 4.2.1.5, Figur 12; 4.2.1.6, (27))*
+
+$$
+\sigma_c(\varepsilon_c) = \begin{cases} -f_{ck} \cdot \dfrac{k_\sigma\,\eta - \eta^2}{1 + (k_\sigma - 2)\,\eta} & 0 \le |\varepsilon_c| \le \varepsilon_{c1d},\ \eta = \dfrac{|\varepsilon_c|}{\varepsilon_{c1d}} \\[2ex] -f_{ck} & \varepsilon_{c1d} < |\varepsilon_c| \le \varepsilon_{c2d} \\[1ex] 0 & |\varepsilon_c| > \varepsilon_{c2d} \quad (\text{jenseits der Bruchstauchung}) \\[1ex] 0 & \varepsilon_c > 0 \quad (\text{Zug, gerissen}) \end{cases}
+$$
+
+**Werkstoffgesetze im Gebrauchszustand, B500B: Stahl, bilinear** *(SIA 262:2025, 4.2.2.2, Figur 16; 4.2.2.5)*
+
+$$
+\sigma_s(\varepsilon_s) = \begin{cases} \min(E_s\,\varepsilon_s;\ f_{yk}) & 0 \le \varepsilon_s \le \varepsilon_{ud} \\[1ex] \max(E_s\,\varepsilon_s;\ -f_{yk}^{-}) & -\varepsilon_{ud} \le \varepsilon_s < 0 \\[1ex] 0 & |\varepsilon_s| > \varepsilon_{ud} \quad (\text{jenseits der Bruchdehnung}) \end{cases}
+$$
+
 ### Schnee und Wind
 
 **Bezugshöhe** *(SIA 261:2020, Anhang D)*
@@ -12059,12 +12420,6 @@ $$
 n_r = \frac{h_{eff}}{2} \cdot f_{ct,eff}
 $$
 
-**Zulässige Stahlspannung (normale Anforderung)** *(SIA 262:2025, Tabelle 17)*
-
-$$
-\sigma_{s,adm} = f_{yk}
-$$
-
 **Was die Bewehrung unter der zulässigen Spannung trägt**
 
 $$
@@ -12281,7 +12636,10 @@ $$
 | Nachweis | Bezeichnung | Widerstand | Einwirkung | $\alpha_{eff}$ |
 | :--- | :--- | ---: | ---: | ---: |
 | Querkraft und Torsion | Feld | $V_{Rd} = 197.2\,\mathrm{kN}$ | $V_{Ed} = 112.5\,\mathrm{kN}$ | $1.75$ |
+| Querkraft und Torsion | GZT, L2 bei x = 6.00 m | $V_{Rd} = 197.2\,\mathrm{kN}$ | $V_{Ed} = 49.8\,\mathrm{kN}$ | $3.96$ |
 | Biegung und Normalkraft | Feld | $M_{Rd} = 201.1\,\mathrm{kNm}$ | $M_{Ed} = 150.6\,\mathrm{kNm}$ | $1.34$ |
+| Biegung und Normalkraft | GZT, L2 bei x = 2.99 m | $M_{Rd} = 277.7\,\mathrm{kNm}$ | $M_{Ed} = 150.1\,\mathrm{kNm}$ | $1.85$ |
+| Risse: Quasi-ständige Lastfälle | Quasi-ständig, L2 bei x = 3.04 m | $\sigma_{s,adm} = 500\,\mathrm{N}/\mathrm{mm}^{2}$ | $\sigma_s = 169\,\mathrm{N}/\mathrm{mm}^{2}$ | $2.96$ |
 
 **Kennzahlen**
 
@@ -12987,10 +13345,14 @@ Alle geführten Nachweise sind erfüllt.
 | Erfüllungsgrad Duktilität – Zug rechts | $\alpha_{eff,x/d,\text{Zug rechts}}$ | $1.10$ |  | berechnet |
 | Erfüllungsgrad Duktilität – Zug unten | $\alpha_{eff,x/d,\text{Zug unten}}$ | $2.10$ |  | berechnet |
 | Erfüllungsgrad Biegung und Normalkraft – Feld | $\alpha_{eff,\text{Feld}}$ | $1.34$ |  | berechnet |
+| Erfüllungsgrad Biegung und Normalkraft – GZT, L2 bei x = 2.99 m | $\alpha_{eff,\text{GZT, L2 bei x = 2.99 m}}$ | $1.85$ |  | berechnet |
+| Erfüllungsgrad Biegung und Normalkraft – GZT, L2 bei x = 6.00 m | $\alpha_{eff,\text{GZT, L2 bei x = 6.00 m}}$ | $3.74$ |  | berechnet |
 | Grösste aufnehmbare Druckkraft | $N_{Rd}^{-}$ | $-4163.5$ | kN | berechnet |
 | Grösste aufnehmbare Zugkraft | $N_{Rd}^{+}$ | $644.7$ | kN | berechnet |
 | Erfüllungsgrad Rissnormalkraft – ganzer Querschnitt | $\alpha_{eff,NR}$ | $1.63$ |  | berechnet |
 | Erfüllungsgrad Stahlspannung aus Rissbreite – Feld (60 %) | $\alpha_{eff,\sigma,w,\text{Feld (60 \%)}}$ | $3.52$ |  | berechnet |
+| Erfüllungsgrad Stahlspannung aus Rissbreite – Quasi-ständig, L2 bei x = 0.00 m | $\alpha_{eff,\sigma,w,\text{Quasi-ständig, L2 bei x = 0.00 m}}$ | $9.22$ |  | berechnet |
+| Erfüllungsgrad Stahlspannung aus Rissbreite – Quasi-ständig, L2 bei x = 3.04 m | $\alpha_{eff,\sigma,w,\text{Quasi-ständig, L2 bei x = 3.04 m}}$ | $2.96$ |  | berechnet |
 | Erfüllungsgrad sprödes Versagen – Zug links | $\alpha_{eff,Riss,\text{Zug links}}$ | $2.83$ |  | berechnet |
 | Erfüllungsgrad sprödes Versagen – Zug oben | $\alpha_{eff,Riss,\text{Zug oben}}$ | $1.18$ |  | berechnet |
 | Erfüllungsgrad sprödes Versagen – Zug rechts | $\alpha_{eff,Riss,\text{Zug rechts}}$ | $2.83$ |  | berechnet |
@@ -13000,6 +13362,13 @@ Alle geführten Nachweise sind erfüllt.
 | Moment der Längszugkraft um z – Feld | $\Delta M_z$ | $-13$ | kNm | berechnet |
 | Längszugkraft aus Querkraft und Torsion – Feld | $\Delta N$ | $311.8$ | kN | berechnet |
 | Erfüllungsgrad Querkraft und Torsion – Feld | $\alpha_{eff,V,\text{Feld}}$ | $1.75$ |  | berechnet |
+| Moment der Längszugkraft um y – GZT, L2 bei x = 2.99 m | $\Delta M_y$ | $0$ | kNm | berechnet |
+| Moment der Längszugkraft um z – GZT, L2 bei x = 2.99 m | $\Delta M_z$ | $0$ | kNm | berechnet |
+| Längszugkraft aus Querkraft und Torsion – GZT, L2 bei x = 2.99 m | $\Delta N$ | $0$ | kN | berechnet |
+| Moment der Längszugkraft um y – GZT, L2 bei x = 6.00 m | $\Delta M_y$ | $0$ | kNm | berechnet |
+| Moment der Längszugkraft um z – GZT, L2 bei x = 6.00 m | $\Delta M_z$ | $0$ | kNm | berechnet |
+| Längszugkraft aus Querkraft und Torsion – GZT, L2 bei x = 6.00 m | $\Delta N$ | $172.6$ | kN | berechnet |
+| Erfüllungsgrad Querkraft und Torsion – GZT, L2 bei x = 6.00 m | $\alpha_{eff,V,\text{GZT, L2 bei x = 6.00 m}}$ | $3.96$ |  | berechnet |
 | Erfüllungsgrad Zwängung auf Biegung – Zug links | $\alpha_{eff,ZB,\text{Zug links}}$ | $2.21$ |  | berechnet |
 | Erfüllungsgrad Zwängung auf Biegung – Zug oben | $\alpha_{eff,ZB,\text{Zug oben}}$ | $1.26$ |  | berechnet |
 | Erfüllungsgrad Zwängung auf Biegung – Zug rechts | $\alpha_{eff,ZB,\text{Zug rechts}}$ | $2.21$ |  | berechnet |

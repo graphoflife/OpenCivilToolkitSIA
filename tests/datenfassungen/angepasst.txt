@@ -24,7 +24,7 @@
 - Böschung 'Hang ohne Ende': der Hang wählt jetzt den Boden «BO2», mit den bisherigen Werten.
 - Böschung 'Hang ohne Ende im Erdbeben': der Hang wählt jetzt den Boden «BO24», mit den bisherigen Werten.
 - Grundbrüche «Sandbox», «Fundament Stütze», «Hang», «Ufer», «Kai», «Seeton» und «Schacht»: neu stehen je Kombination die Momente M_b und M_L, auf 0 – aus ihnen rechnet das Werkzeug b' und L' und das Kippen. b und L gelten, wie sie dastehen, auch wo dort von Hand b' und L' stehen.
-- Balkensystem 'Sandbox', Balkensystem 'Rahmen', 3D-Balkensystem 'Sandbox' und Balkensystem 'Durchlaufträger': Eine Kombination sagt jetzt, wofür sie gilt. Die mit Beiwerten bis 1.0 stehen unter Gebrauch, selten, die übrigen unter Tragsicherheit. An den Ergebnissen ändert das nichts.
+- Balkensystem 'Sandbox', Balkensystem 'Rahmen', 3D-Balkensystem 'Sandbox' und Balkensystem 'Durchlaufträger': Eine Kombination sagt jetzt, wofür sie gilt. Die mit Beiwerten bis 1.0 stehen unter Gebrauch, selten, die übrigen unter Tragsicherheit. Die Beiwerte bleiben.
 
 == 2/beispiele.json (Datenfassung 2)
 - Grundbruch 'Sandbox': statt γ = 21 kN/m³, φ'_k = 30°, c'_k = 0 kPa und s_u,k = 50 kPa ist jetzt der Boden «BO1» mit diesen Werten gewählt, unter dem Grundwasser mit γ_g = 21 kN/m³ wie bisher.
@@ -52,7 +52,7 @@
 - Böschung 'Hang ohne Ende': der Hang wählt jetzt den Boden «BO2», mit den bisherigen Werten.
 - Böschung 'Hang ohne Ende im Erdbeben': der Hang wählt jetzt den Boden «BO24», mit den bisherigen Werten.
 - Grundbrüche «Sandbox», «Fundament Stütze», «Hang», «Ufer», «Kai», «Seeton» und «Schacht»: neu stehen je Kombination die Momente M_b und M_L, auf 0 – aus ihnen rechnet das Werkzeug b' und L' und das Kippen. b und L gelten, wie sie dastehen, auch wo dort von Hand b' und L' stehen.
-- Balkensystem 'Sandbox', Balkensystem 'Rahmen', 3D-Balkensystem 'Sandbox' und Balkensystem 'Durchlaufträger': Eine Kombination sagt jetzt, wofür sie gilt. Die mit Beiwerten bis 1.0 stehen unter Gebrauch, selten, die übrigen unter Tragsicherheit. An den Ergebnissen ändert das nichts.
+- Balkensystem 'Sandbox', Balkensystem 'Rahmen', 3D-Balkensystem 'Sandbox' und Balkensystem 'Durchlaufträger': Eine Kombination sagt jetzt, wofür sie gilt. Die mit Beiwerten bis 1.0 stehen unter Gebrauch, selten, die übrigen unter Tragsicherheit. Die Beiwerte bleiben.
 
 == 3/beispiele.json (Datenfassung 3)
 - Grundbruch 'Sandbox': statt γ = 21 kN/m³, φ'_k = 30°, c'_k = 0 kPa und s_u,k = 50 kPa ist jetzt der Boden «BO1» mit diesen Werten gewählt, unter dem Grundwasser mit γ_g = 21 kN/m³ wie bisher.
@@ -80,49 +80,52 @@
 - Böschung 'Hang ohne Ende': der Hang wählt jetzt den Boden «BO2», mit den bisherigen Werten.
 - Böschung 'Hang ohne Ende im Erdbeben': der Hang wählt jetzt den Boden «BO24», mit den bisherigen Werten.
 - Grundbrüche «Sandbox», «Fundament Stütze», «Hang», «Ufer», «Kai», «Seeton» und «Schacht»: neu stehen je Kombination die Momente M_b und M_L, auf 0 – aus ihnen rechnet das Werkzeug b' und L' und das Kippen. b und L gelten, wie sie dastehen, auch wo dort von Hand b' und L' stehen.
-- Balkensystem 'Sandbox', Balkensystem 'Rahmen', 3D-Balkensystem 'Sandbox' und Balkensystem 'Durchlaufträger': Eine Kombination sagt jetzt, wofür sie gilt. Die mit Beiwerten bis 1.0 stehen unter Gebrauch, selten, die übrigen unter Tragsicherheit. An den Ergebnissen ändert das nichts.
+- Balkensystem 'Sandbox', Balkensystem 'Rahmen', 3D-Balkensystem 'Sandbox' und Balkensystem 'Durchlaufträger': Eine Kombination sagt jetzt, wofür sie gilt. Die mit Beiwerten bis 1.0 stehen unter Gebrauch, selten, die übrigen unter Tragsicherheit. Die Beiwerte bleiben.
 
 == 4/beispiele.json (Datenfassung 4)
 - Grundbrüche «Sandbox», «Fundament Stütze», «Hang», «Ufer», «Kai», «Seeton» und «Schacht»: neu stehen je Kombination die Momente M_b und M_L, auf 0 – aus ihnen rechnet das Werkzeug b' und L' und das Kippen. b und L gelten, wie sie dastehen, auch wo dort von Hand b' und L' stehen.
-- Balkensystem 'Sandbox', Balkensystem 'Rahmen', 3D-Balkensystem 'Sandbox' und Balkensystem 'Durchlaufträger': Eine Kombination sagt jetzt, wofür sie gilt. Die mit Beiwerten bis 1.0 stehen unter Gebrauch, selten, die übrigen unter Tragsicherheit. An den Ergebnissen ändert das nichts.
+- Balkensystem 'Sandbox', Balkensystem 'Rahmen', 3D-Balkensystem 'Sandbox' und Balkensystem 'Durchlaufträger': Eine Kombination sagt jetzt, wofür sie gilt. Die mit Beiwerten bis 1.0 stehen unter Gebrauch, selten, die übrigen unter Tragsicherheit. Die Beiwerte bleiben.
 
 == 5/beispiele.json (Datenfassung 5)
-- Balkensystem 'Sandbox', Balkensystem 'Rahmen', 3D-Balkensystem 'Sandbox' und Balkensystem 'Durchlaufträger': Eine Kombination sagt jetzt, wofür sie gilt. Die mit Beiwerten bis 1.0 stehen unter Gebrauch, selten, die übrigen unter Tragsicherheit. An den Ergebnissen ändert das nichts.
+- Balkensystem 'Sandbox', Balkensystem 'Rahmen', 3D-Balkensystem 'Sandbox' und Balkensystem 'Durchlaufträger': Eine Kombination sagt jetzt, wofür sie gilt. Die mit Beiwerten bis 1.0 stehen unter Gebrauch, selten, die übrigen unter Tragsicherheit. Die Beiwerte bleiben.
 
 == 6/beispiele.json (Datenfassung 6)
-- Balkensystem 'Sandbox', Balkensystem 'Rahmen', 3D-Balkensystem 'Sandbox' und Balkensystem 'Durchlaufträger': Eine Kombination sagt jetzt, wofür sie gilt. Die mit Beiwerten bis 1.0 stehen unter Gebrauch, selten, die übrigen unter Tragsicherheit. An den Ergebnissen ändert das nichts.
+- Balkensystem 'Sandbox', Balkensystem 'Rahmen', 3D-Balkensystem 'Sandbox' und Balkensystem 'Durchlaufträger': Eine Kombination sagt jetzt, wofür sie gilt. Die mit Beiwerten bis 1.0 stehen unter Gebrauch, selten, die übrigen unter Tragsicherheit. Die Beiwerte bleiben.
 
 == 7/beispiele.json (Datenfassung 7)
 - Einzelfundament 'Sandbox', Streifenfundament 'Sandbox', Einzelfundament 'Stütze mit Moment', Einzelfundament 'Stütze in der Bodenplatte', Streifenfundament 'Aussenwand' und Streifenfundament 'Innenwand': Wie die Stäbe am Rand enden, wählt jetzt die Rechnung, so dass sie f_yd verankern. Untergrund und Expositionsklasse sind keine Wahl mehr: Die Überdeckung bleibt, wie sie steht, und die Hilfe an ihrem Feld sagt, welche die Norm verlangt.
 - Einzelfundament 'Stütze in der Bodenplatte' und Streifenfundament 'Aussenwand': Durch den Schnitt der Bodenplatte geht jetzt, was die Pressung unter der Sohle ausserhalb von ihm trägt; Einzugsfläche und Einzugsbreite gibt es nicht mehr.
 - Streifenfundament 'Aussenwand': Die Auflast h_A liegt jetzt nur ausserhalb der Aussenwand, auf der Seite ohne Platte.
-- Balkensystem 'Sandbox', Balkensystem 'Rahmen', 3D-Balkensystem 'Sandbox' und Balkensystem 'Durchlaufträger': Eine Kombination sagt jetzt, wofür sie gilt. Die mit Beiwerten bis 1.0 stehen unter Gebrauch, selten, die übrigen unter Tragsicherheit. An den Ergebnissen ändert das nichts.
+- Balkensystem 'Sandbox', Balkensystem 'Rahmen', 3D-Balkensystem 'Sandbox' und Balkensystem 'Durchlaufträger': Eine Kombination sagt jetzt, wofür sie gilt. Die mit Beiwerten bis 1.0 stehen unter Gebrauch, selten, die übrigen unter Tragsicherheit. Die Beiwerte bleiben.
 
 == 8/beispiele.json (Datenfassung 8)
-- Balkensystem 'Sandbox', Balkensystem 'Rahmen', 3D-Balkensystem 'Sandbox' und Balkensystem 'Durchlaufträger': Eine Kombination sagt jetzt, wofür sie gilt. Die mit Beiwerten bis 1.0 stehen unter Gebrauch, selten, die übrigen unter Tragsicherheit. An den Ergebnissen ändert das nichts.
+- Balkensystem 'Sandbox', Balkensystem 'Rahmen', 3D-Balkensystem 'Sandbox' und Balkensystem 'Durchlaufträger': Eine Kombination sagt jetzt, wofür sie gilt. Die mit Beiwerten bis 1.0 stehen unter Gebrauch, selten, die übrigen unter Tragsicherheit. Die Beiwerte bleiben.
 
 == 9/beispiele.json (Datenfassung 9)
 - Schnee und Wind 'Sandbox', Schnee und Wind 'Halle mit Satteldach', Schnee und Wind 'Flachdach neben Hochbau', Schnee und Wind 'Pultdach mit Schneefang' und Schnee und Wind 'Hütte über 2000 m': Die App rechnet jetzt auch die Windlast. Hier ist sie ausgeschaltet, denn die Höhe des Gebäudes stand nicht in der Datei.
-- Balkensystem 'Sandbox', Balkensystem 'Rahmen', 3D-Balkensystem 'Sandbox' und Balkensystem 'Durchlaufträger': Eine Kombination sagt jetzt, wofür sie gilt. Die mit Beiwerten bis 1.0 stehen unter Gebrauch, selten, die übrigen unter Tragsicherheit. An den Ergebnissen ändert das nichts.
+- Balkensystem 'Sandbox', Balkensystem 'Rahmen', 3D-Balkensystem 'Sandbox' und Balkensystem 'Durchlaufträger': Eine Kombination sagt jetzt, wofür sie gilt. Die mit Beiwerten bis 1.0 stehen unter Gebrauch, selten, die übrigen unter Tragsicherheit. Die Beiwerte bleiben.
 
 == 10/beispiele.json (Datenfassung 10)
-- Balkensystem 'Sandbox', Balkensystem 'Rahmen', 3D-Balkensystem 'Sandbox' und Balkensystem 'Durchlaufträger': Eine Kombination sagt jetzt, wofür sie gilt. Die mit Beiwerten bis 1.0 stehen unter Gebrauch, selten, die übrigen unter Tragsicherheit. An den Ergebnissen ändert das nichts.
+- Balkensystem 'Sandbox', Balkensystem 'Rahmen', 3D-Balkensystem 'Sandbox' und Balkensystem 'Durchlaufträger': Eine Kombination sagt jetzt, wofür sie gilt. Die mit Beiwerten bis 1.0 stehen unter Gebrauch, selten, die übrigen unter Tragsicherheit. Die Beiwerte bleiben.
 
 == 11/beispiele.json (Datenfassung 11)
-- Balkensystem 'Sandbox', Balkensystem 'Rahmen', 3D-Balkensystem 'Sandbox' und Balkensystem 'Durchlaufträger': Eine Kombination sagt jetzt, wofür sie gilt. Die mit Beiwerten bis 1.0 stehen unter Gebrauch, selten, die übrigen unter Tragsicherheit. An den Ergebnissen ändert das nichts.
+- Balkensystem 'Sandbox', Balkensystem 'Rahmen', 3D-Balkensystem 'Sandbox' und Balkensystem 'Durchlaufträger': Eine Kombination sagt jetzt, wofür sie gilt. Die mit Beiwerten bis 1.0 stehen unter Gebrauch, selten, die übrigen unter Tragsicherheit. Die Beiwerte bleiben.
 
 == 12/beispiele.json (Datenfassung 12)
 - Stützmauer 'Sandbox', Stützmauer 'Winkelstützmauer', Stützmauer 'Mauer am Hang mit Wasser', Stützmauer 'Mauer auf Ton' und Stützmauer 'Mauer ohne Schicht': Die App weist jetzt auch den Beton nach. Die Bewehrung stand nicht in der Datei; hier steht eine übliche, bitte anpassen.
-- Balkensystem 'Sandbox', Balkensystem 'Rahmen', 3D-Balkensystem 'Sandbox' und Balkensystem 'Durchlaufträger': Eine Kombination sagt jetzt, wofür sie gilt. Die mit Beiwerten bis 1.0 stehen unter Gebrauch, selten, die übrigen unter Tragsicherheit. An den Ergebnissen ändert das nichts.
+- Balkensystem 'Sandbox', Balkensystem 'Rahmen', 3D-Balkensystem 'Sandbox' und Balkensystem 'Durchlaufträger': Eine Kombination sagt jetzt, wofür sie gilt. Die mit Beiwerten bis 1.0 stehen unter Gebrauch, selten, die übrigen unter Tragsicherheit. Die Beiwerte bleiben.
 
 == 13/beispiele.json (Datenfassung 13)
-- Balkensystem 'Sandbox', Balkensystem 'Rahmen', 3D-Balkensystem 'Sandbox' und Balkensystem 'Durchlaufträger': Eine Kombination sagt jetzt, wofür sie gilt. Die mit Beiwerten bis 1.0 stehen unter Gebrauch, selten, die übrigen unter Tragsicherheit. An den Ergebnissen ändert das nichts.
+- Balkensystem 'Sandbox', Balkensystem 'Rahmen', 3D-Balkensystem 'Sandbox' und Balkensystem 'Durchlaufträger': Eine Kombination sagt jetzt, wofür sie gilt. Die mit Beiwerten bis 1.0 stehen unter Gebrauch, selten, die übrigen unter Tragsicherheit. Die Beiwerte bleiben.
 
 == 14/beispiele.json (Datenfassung 14)
-- Balkensystem 'Sandbox', Balkensystem 'Rahmen', 3D-Balkensystem 'Sandbox' und Balkensystem 'Durchlaufträger': Eine Kombination sagt jetzt, wofür sie gilt. Die mit Beiwerten bis 1.0 stehen unter Gebrauch, selten, die übrigen unter Tragsicherheit. An den Ergebnissen ändert das nichts.
+- Balkensystem 'Sandbox', Balkensystem 'Rahmen', 3D-Balkensystem 'Sandbox' und Balkensystem 'Durchlaufträger': Eine Kombination sagt jetzt, wofür sie gilt. Die mit Beiwerten bis 1.0 stehen unter Gebrauch, selten, die übrigen unter Tragsicherheit. Die Beiwerte bleiben.
 
 == 15/beispiele.json (Datenfassung 15)
 - (nichts angepasst)
 
 == 16/beispiele.json (Datenfassung 16)
+- (nichts angepasst)
+
+== 17/beispiele.json (Datenfassung 17)
 - (nichts angepasst)

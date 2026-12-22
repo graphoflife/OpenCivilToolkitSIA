@@ -1451,8 +1451,6 @@ SAETZE: Dict[str, str] = {
         "The selected [Balkensystem:sg] no longer exists – choose another one.",
     "Im System hat noch kein Stab «{name}» als Querschnitt.":
         "No [Stab:sg] in the system has “{name}” as its [Querschnitt:sg] yet.",
-    "In keiner Kombination wirkt auf diese Stäbe eine Schnittgrösse.":
-        "In no combination does [Schnittgrösse:a] act on these [Stab:pl].",
     "Noch kein Stab gewählt.": "No [Stab:sg] selected yet.",
     "Stellen aus dem Balkensystem «{system}»": "Locations from the [Balkensystem:sg] “{system}”",
     "das Material «{name}»": "the [Material:sg] “{name}”",
@@ -2116,14 +2114,6 @@ SAETZE: Dict[str, str] = {
     "h₀ = {h_0:g} m aus «{name}»": "h₀ = {h_0:g} m from “{name}”",
     "Bezugshöhe h₀": "Reference [Meereshöhe:sg] h₀",
     (
-        "{namen}: Eine Kombination sagt jetzt, wofür sie gilt. Die mit Beiwerten bis 1.0 stehen "
-        "unter Gebrauch, selten, die übrigen unter Tragsicherheit. An den Ergebnissen ändert das "
-        "nichts."):
-        (
-            "{namen}: a combination now says what it applies to. Those with factors up to 1.0 are "
-            "under [Gebrauchstauglichkeit:sg], characteristic, the others under "
-            "[Tragsicherheit:sg]. The computed values do not change."),
-    (
         "Ein Stahlrahmen unter dem Satteldach einer Halle, alle 5 m einer. Schnee und Wind kommen "
         "aus der App «Schnee und Wind», mal die Einflussbreite: ändert sich dort die Meereshöhe, "
         "ändern sich hier die Momente. Die Kombinationen bilden sich selbst."):
@@ -2132,4 +2122,32 @@ SAETZE: Dict[str, str] = {
             "and [Wind:sg] come from the “[Schnee:Sg] and [Wind:sg]” app, times the "
             "[Einflussbreite:sg]: if the [Meereshöhe:sg] changes there, the [Biegemoment:pl] "
             "change here. The combinations form by themselves."),
+    "Das Balkensystem «{name}» hat noch keine Kombination der Tragsicherheit.":
+        "The [Balkensystem:sg] “{name}” does not yet have a combination for [Tragsicherheit:sg].",
+    "In keiner Kombination der Tragsicherheit wirkt auf diese Stäbe eine Schnittgrösse.":
+        (
+            "In no combination for [Tragsicherheit:sg] does [Schnittgrösse:a] act on these "
+            "[Stab:pl]."),
+    (
+        "Massgebend von {n} Stellen aus dem Balkensystem: gerechnet sind alle, hergeleitet ist nur"
+        " diese."):
+        (
+            "Governing among {n} locations from the [Balkensystem:sg]: all are computed, only this"
+            " one is written out."),
+    (
+        "{namen}: Aus dem Balkensystem kommen als Lastfälle nur noch die Kombinationen der "
+        "Tragsicherheit. Häufige und quasi-ständige gehen in die Stahlspannungen, seltene in "
+        "keinen Nachweis des Querschnitts. Bisher galt jede als Tragsicherheit."):
+        (
+            "{namen}: only the combinations for [Tragsicherheit:sg] now come from the "
+            "[Balkensystem:sg] as [Lastfall:pl]. Frequent and quasi-permanent ones go into the "
+            "steel [Spannung:pl], characteristic ones into no [Nachweis:sg] of the "
+            "[Querschnitt:sg]. Until now, each one counted as [Tragsicherheit:sg]."),
+    (
+        "{namen}: Eine Kombination sagt jetzt, wofür sie gilt. Die mit Beiwerten bis 1.0 stehen "
+        "unter Gebrauch, selten, die übrigen unter Tragsicherheit. Die Beiwerte bleiben."):
+        (
+            "{namen}: a combination now says what it applies to. Those with factors up to 1.0 are "
+            "under [Gebrauchstauglichkeit:sg], characteristic, the others under "
+            "[Tragsicherheit:sg]. The factors stay the same."),
 }

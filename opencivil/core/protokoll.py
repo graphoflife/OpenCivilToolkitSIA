@@ -25,10 +25,11 @@ mit hunderten Dehnungsebenen) will man nichts mitschreiben. Dafuer gibt es
 from __future__ import annotations
 
 import sys
+from contextlib import contextmanager
 from dataclasses import dataclass, field, fields, replace
 from enum import Enum
 from typing import (
-    Any, Callable, Dict, Iterable, List, Mapping, Optional, Sequence, Type,
+    Any, Callable, Dict, Iterable, Iterator, List, Mapping, Optional, Sequence, Type,
     TypeVar,
 )
 
@@ -87,6 +88,12 @@ class Kurz(str, Enum):
 @dataclass
 class Block:
     """Basis aller Protokollbausteine."""
+
+    fall = ""
+    """
+    Der Fall, zu dem er gehoert (:meth:`Protokoll.fall`) -- leer, was fuer
+    alle Faelle gilt.
+    """
 
     @property
     def deutsch(self) -> "Block":
@@ -414,6 +421,18 @@ class Protokoll:
         offenlegen (siehe ``einheiten.empirisch``).
         """
         self._anfuegen(HinweisBlock(text=text, art=HinweisArt.ANNAHME))
+
+    @contextmanager
+    def fall(self, name: str) -> Iterator[None]:
+        """
+        Was darin geschrieben wird, gehoert zum Fall ``name`` -- so kann ein
+        Nachweis mit vielen Faellen danach nur den massgebenden stehen
+        lassen (:class:`~opencivil.core.nachweis.Sammlung`).
+        """
+        ab = len(self.bloecke)
+        yield
+        for block in self.bloecke[ab:]:
+            block.fall = name
 
     def herkunft_stempeln(self, thema: str, ab: int = 0) -> None:
         """

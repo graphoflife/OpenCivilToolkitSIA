@@ -1,5 +1,5 @@
 ---
-erzeugt: 92cf326b5a2b
+erzeugt: 56512acc2244
 art: formel
 tags: [formel]
 normstelle: "SIA 262:2025, 4.2.1.6, (27); Untergrenze 1 nach Vorgabe"
@@ -35,8 +35,8 @@ $$
 ## Themen
 
 - [[Schiefe Biegung]]
-- [[Innerer Pfahlwiderstand]]
 - [[Stahlspannung aus Rissbreite]]
+- [[Innerer Pfahlwiderstand]]
 - [[Stahlspannung gegen Fliessen]]
 - [[Knicken]]
 - [[Biegung und Normalkraft]]

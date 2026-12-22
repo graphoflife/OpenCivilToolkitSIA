@@ -1,6 +1,6 @@
 # Beispiel
 
-432 calcoli eseguiti, 573 valori determinati.
+433 calcoli eseguiti, 584 valori determinati.
 
 ## Sviluppo
 
@@ -1186,6 +1186,34 @@ $$
 | Parete 3 | $(250;\ 550) \rightarrow (50;\ 550)$ | $200$ | $100$ | $1 \times \varnothing 10\ @\ 150$ | $524$ |
 | Parete 4 | $(50;\ 550) \rightarrow (50;\ 50)$ | $500$ | $100$ | $1 \times \varnothing 10\ @\ 150$ | $524$ |
 
+### Punti dal sistema di travi
+
+Dal sistema di travi «Rahmen»: le aste con questa analisi della sezione come sezione, L2. Per ogni combinazione, su queste aste insieme, i punti con max M\_y, min M\_y, max M\_z, min M\_z, max N, min N, max \|V\_z\|, max \|V\_y\|, max \|T\| – ciò che è nullo ovunque non ne dà nessuno –, ciascuno con le altre sollecitazioni nello stesso punto. Ognuno è un caso di carico. Dove qualcosa salta, il suo nome indica il lato – sinistra verso l’inizio dell’asta, destra verso la sua fine –, e se una grandezza ha lì il suo valore estremo su entrambi i lati, contano entrambi.
+
+Sicurezza strutturale: i loro punti entrano in ogni verifica calcolata per caso di carico.
+
+Efficienza funzionale, quasi permanente: i loro punti entrano nella tensione dell’acciaio dall’ampiezza delle fessure.
+
+Le combinazioni sotto «Efficienza funzionale, raro» non entrano in nessuna verifica di questa analisi.
+
+> **Ipotesi:** L’asse dell’asta passa per il baricentro della sezione, y\_S = 150 mm e z\_S = 300 mm: lì agiscono le sollecitazioni del sistema, come ogni caso di carico dell’analisi.
+
+> **Ipotesi:** La sezione è osservata dall’inizio dell’asta, con il lato inferiore sulla fibra tratteggiata: N, V\_z, M\_y e T sono quelli del sistema, M\_z e V\_y hanno il segno opposto (per impostazione, non verificato nella norma).
+
+**I punti determinanti – Sicurezza strutturale**
+
+| Caso di carico | determinante per | $N\ [\mathrm{kN}]$ | $V_y\ [\mathrm{kN}]$ | $V_z\ [\mathrm{kN}]$ | $T\ [\mathrm{kNm}]$ | $M_y\ [\mathrm{kNm}]$ | $M_z\ [\mathrm{kNm}]$ |
+| :--- | :--- | ---: | ---: | ---: | ---: | ---: | ---: |
+| GZT, L2 a x = 2.99 m | max M\_y | $0.00$ | $0.00$ | $0.00$ | $0.00$ | $150.11$ | $0.00$ |
+| GZT, L2 a x = 6.00 m | max \|V\_z\| | $0.00$ | $0.00$ | $-99.65$ | $0.00$ | $0.00$ | $0.00$ |
+
+**I punti determinanti – Efficienza funzionale, quasi permanente**
+
+| Caso di carico | determinante per | $N\ [\mathrm{kN}]$ | $V_y\ [\mathrm{kN}]$ | $V_z\ [\mathrm{kN}]$ | $T\ [\mathrm{kNm}]$ | $M_y\ [\mathrm{kNm}]$ | $M_z\ [\mathrm{kNm}]$ |
+| :--- | :--- | ---: | ---: | ---: | ---: | ---: | ---: |
+| Quasi permanente, L2 a x = 3.04 m | max M\_y | $0.00$ | $0.00$ | $0.00$ | $0.00$ | $107.03$ | $0.00$ |
+| Quasi permanente, L2 a x = 0.00 m | min M\_y, max \|V\_z\| | $0.00$ | $0.00$ | $74.58$ | $0.00$ | $-6.48$ | $0.00$ |
+
 **Forza di taglio tramite le molle delle pareti**
 
 $$
@@ -1279,6 +1307,61 @@ $$
 | $\Delta N = \sum \vert q\vert \, l \cot\alpha$ | $311.8$ | kN |
 | $\Delta M_y = -\sum \Delta N_i (z_i - z_S)$ | $0.0$ | kNm |
 | $\Delta M_z = -\sum \Delta N_i (y_i - y_S)$ | $-13.0$ | kNm |
+
+Per ogni parete ΔN\_i = \|q\|·l·cot α, metà in ogni corrente (SIA 262:2025, 4.3.3.4.11, (51); 4.3.5.4).
+
+#### GZT, L2 a x = 6.00 m
+
+**Azione**
+
+| Azione | Valore |  |
+| :--- | ---: | :--- |
+| V\_y,Ed | $0.0$ | kN |
+| V\_z,Ed | $-99.6$ | kN |
+| T\_Ed | $0.0$ | kNm |
+
+**Scostamento: momento delle componenti della forza di taglio attorno al baricentro**
+
+$$
+\Delta T = \sum_i V_i \cdot r_i = 0\,\mathrm{kNm}
+$$
+
+**Ciò che portano le celle**
+
+$$
+T_{Zellen} = T_{Ed} - \Delta T = 0\,\mathrm{kNm} - \left(0\,\mathrm{kNm}\right) = 0\,\mathrm{kNm}
+$$
+
+**Flusso di taglio circolatorio delle celle (Bredt)**
+
+| Cella | $A_k\ [\mathrm{mm}^2]$ | $q_k\ [\mathrm{kN/m}]$ |
+| :--- | ---: | ---: |
+| Cella 1 | $100000$ | $0.0$ |
+
+**Per ogni parete: forza della molla, forza totale, resistenza**
+
+| Parete | $V_i\ [\mathrm{kN}]$ | $V_{Ed}\ [\mathrm{kN}]$ | $\alpha\ [{}^{\circ}]$ | $V_{Rd,s}\ [\mathrm{kN}]$ | $V_{Rd,c}\ [\mathrm{kN}]$ | $V_{Rd}\ [\mathrm{kN}]$ | $\alpha_{eff}$ |
+| :--- | ---: | ---: | ---: | ---: | ---: | ---: | ---: |
+| Parete 1 | $0.0$ | $0.0$ | $30$ | $78.9$ | $95.3$ | $78.9$ | $\infty$ |
+| Parete 2 | $-49.8$ | $49.8$ | $30$ | $197.2$ | $238.2$ | $197.2$ | $3.96$ |
+| Parete 3 | $0.0$ | $0.0$ | $30$ | $78.9$ | $95.3$ | $78.9$ | $\infty$ |
+| Parete 4 | $49.8$ | $49.8$ | $30$ | $197.2$ | $238.2$ | $197.2$ | $3.96$ |
+
+Determinante: Parete 2.
+
+**Grado di conformità**
+
+$$
+\alpha_{eff,V,\text{GZT, L2 bei x = 6.00 m}} = \frac{V_{Rd}}{V_{Ed}} = \frac{197.2\,\mathrm{kN}}{49.8\,\mathrm{kN}} = 3.96 \quad \Rightarrow \quad \text{soddisfatto}
+$$
+
+**Forza di trazione longitudinale dovuta al campo di compressione delle pareti, per parete nella sua mezzeria**
+
+| Forza di trazione longitudinale | Valore |  |
+| :--- | ---: | :--- |
+| $\Delta N = \sum \vert q\vert \, l \cot\alpha$ | $172.6$ | kN |
+| $\Delta M_y = -\sum \Delta N_i (z_i - z_S)$ | $0.0$ | kNm |
+| $\Delta M_z = -\sum \Delta N_i (y_i - y_S)$ | $0.0$ | kNm |
 
 Per ogni parete ΔN\_i = \|q\|·l·cot α, metà in ogni corrente (SIA 262:2025, 4.3.3.4.11, (51); 4.3.5.4).
 
@@ -1391,6 +1474,178 @@ $$
 
 $$
 \alpha_{eff,\text{Feld}} = \frac{M_{Rd}}{M_{Ed}} = \frac{201.1\,\mathrm{kNm}}{150.6\,\mathrm{kNm}} = 1.34 \quad \Rightarrow \quad \text{soddisfatto}
+$$
+
+#### GZT, L2 a x = 2.99 m
+
+Determinante tra 2 punti del sistema di travi: tutti sono calcolati, solo questo è riportato per esteso.
+
+**Azione**
+
+| Azione | Valore |  |
+| :--- | ---: | :--- |
+| N\_Ed | $0.0$ | kN |
+| M\_y,Ed | $150.1$ | kNm |
+| M\_z,Ed | $0.0$ | kNm |
+| ΔN dovuto alla forza di taglio e alla torsione | $0.0$ | kN |
+| ΔM\_y | $0.0$ | kNm |
+| ΔM\_z | $0.0$ | kNm |
+| N (verificato) | $0.0$ | kN |
+| M\_y (verificato) | $150.1$ | kNm |
+| M\_z (verificato) | $0.0$ | kNm |
+
+ΔN e ΔM sono calcolati per questo caso di carico sotto «Forza di taglio e torsione»; lì è riportato per esteso solo quello determinante.
+
+Stato di rottura: direzione di trazione n = (0.000; -1.000), -90.0° rispetto all’asse y. L’asse neutro è perpendicolare alla direzione di trazione, 208.1 mm sul lato compresso del baricentro.
+
+**Distribuzione piana delle deformazioni specifiche**
+
+| $\varepsilon_0\ [\text{‰}]$ | $\kappa\ [\mathrm{1/m}]$ |
+| ---: | ---: |
+| $7.929$ | $0.03810$ |
+
+**Forze allo stato di rottura – calcestruzzo come risultante, armatura per elemento**
+
+| Parte | $F\ [\mathrm{kN}]$ | $y\ [\mathrm{mm}]$ | $z\ [\mathrm{mm}]$ | $\varepsilon\ [\text{‰}]$ | $\sigma\ [\mathrm{N/mm^2}]$ |
+| :--- | ---: | ---: | ---: | ---: | ---: |
+| C30/37 | $-478.7$ | $150.0$ | $559.4$ | – | – |
+| Linea 1 | $546.4$ | $150.0$ | $50.0$ | $17.45$ | $435$ |
+| Linea 2 | $-67.7$ | $150.0$ | $550.0$ | $-1.60$ | $-319$ |
+
+**Controllo: sforzo normale**
+
+$$
+N_{Rd} = \sum F_i = 0\,\mathrm{kN}
+$$
+
+**Controllo: momento attorno a y**
+
+$$
+M_{y,Rd} = -\sum F_i \cdot (z_i - z_S) = 277.7\,\mathrm{kNm}
+$$
+
+**Controllo: momento attorno a z**
+
+$$
+M_{z,Rd} = -\sum F_i \cdot (y_i - y_S) = 0\,\mathrm{kNm}
+$$
+
+**Resistenza nella direzione dell’azione**
+
+$$
+M_{Rd} = \sqrt{M_{y,Rd}^{2} + M_{z,Rd}^{2}} = \sqrt{\left(277.7\,\mathrm{kNm}\right)^{2} + \left(0\,\mathrm{kNm}\right)^{2}} = 277.7\,\mathrm{kNm}
+$$
+
+**Grado di conformità**
+
+$$
+\alpha_{eff,\text{GZT, L2 bei x = 2.99 m}} = \frac{M_{Rd}}{M_{Ed}} = \frac{277.7\,\mathrm{kNm}}{150.1\,\mathrm{kNm}} = 1.85 \quad \Rightarrow \quad \text{soddisfatto}
+$$
+
+### Tensione nell’acciaio sotto azione quasi permanente
+
+**Opzioni di calcolo**
+
+$$
+\varphi = 0 \qquad \text{caratteristico}\ f_{ck},\ f_{yk} \qquad \text{Preciso, senza semplificazione}
+$$
+
+**Tensione ammissibile nell’acciaio (requisito normale)** *(SIA 262:2025, tabella 17)*
+
+$$
+\sigma_{s,adm} = f_{yk} = 500\,\mathrm{N}/\mathrm{mm}^{2}
+$$
+
+#### Quali valori si adottano
+
+**Modulo di elasticità efficace C30/37** *(SIA 262:2025, 3.1.2.6.1, (12))*
+
+$$
+E_{c,eff} = \frac{E_{cm}}{1 + \varphi} = \frac{33620\,\mathrm{N}/\mathrm{mm}^{2}}{1 + 0} = 33620\,\mathrm{N}/\mathrm{mm}^{2}
+$$
+
+**Legami costitutivi allo stato di servizio, C30/37: coefficiente della parabola** *(SIA 262:2025, 4.2.1.6, (27); limite inferiore 1 per impostazione)*
+
+$$
+k_{\sigma} = \max\left(1;\ \frac{E_{c,eff}}{400 \cdot f_{ck}}\right) = \max\left(1;\ \frac{33620\,\mathrm{N}/\mathrm{mm}^{2}}{400 \cdot 30\,\mathrm{N}/\mathrm{mm}^{2}}\right) = 2.8
+$$
+
+**Legami costitutivi allo stato di servizio, C30/37: Calcestruzzo, parabola-rettangolo** *(SIA 262:2025, 4.2.1.5, figura 12; 4.2.1.6, (27))*
+
+$$
+\sigma_c(\varepsilon_c) = \begin{cases} -f_{ck} \cdot \dfrac{k_\sigma\,\eta - \eta^2}{1 + (k_\sigma - 2)\,\eta} & 0 \le |\varepsilon_c| \le \varepsilon_{c1d},\ \eta = \dfrac{|\varepsilon_c|}{\varepsilon_{c1d}} \\[2ex] -f_{ck} & \varepsilon_{c1d} < |\varepsilon_c| \le \varepsilon_{c2d} \\[1ex] 0 & |\varepsilon_c| > \varepsilon_{c2d} \quad (\text{oltre la deformazione specifica ultima a compressione}) \\[1ex] 0 & \varepsilon_c > 0 \quad (\text{trazione, fessurato}) \end{cases}
+$$
+
+**Legami costitutivi allo stato di servizio, C30/37: Valori del calcestruzzo**
+
+$$
+f_{ck} = 30\,\mathrm{N}/\mathrm{mm}^{2} \quad \varepsilon_{c1d} = 2\,\text{‰} \quad \varepsilon_{c2d} = 3.5\,\text{‰}
+$$
+
+**Legami costitutivi allo stato di servizio, B500B: Acciaio, bilineare** *(SIA 262:2025, 4.2.2.2, figura 16; 4.2.2.5)*
+
+$$
+\sigma_s(\varepsilon_s) = \begin{cases} \min(E_s\,\varepsilon_s;\ f_{yk}) & 0 \le \varepsilon_s \le \varepsilon_{ud} \\[1ex] \max(E_s\,\varepsilon_s;\ -f_{yk}^{-}) & -\varepsilon_{ud} \le \varepsilon_s < 0 \\[1ex] 0 & |\varepsilon_s| > \varepsilon_{ud} \quad (\text{oltre l’allungamento a rottura}) \end{cases}
+$$
+
+**Legami costitutivi allo stato di servizio, B500B: Valori dell’acciaio**
+
+$$
+f_{yk} = 500\,\mathrm{N}/\mathrm{mm}^{2} \quad f_{yk}^{-} = 500\,\mathrm{N}/\mathrm{mm}^{2} \quad E_s = 200000\,\mathrm{N}/\mathrm{mm}^{2} \quad \varepsilon_{ud} = 4.5\,\%
+$$
+
+#### Come si trova la distribuzione piana delle deformazioni specifiche
+
+**Distribuzione piana delle deformazioni specifiche e forze interne** *(SIA 262:2025, 4.3.2.3)*
+
+$$
+\varepsilon(y, z) = \varepsilon_0 + \kappa \cdot v \qquad v = n_y (y - y_S) + n_z (z - z_S) \qquad N = \int_A \sigma\,\mathrm{d}A \qquad M_y = -\int_A \sigma\,(z - z_S)\,\mathrm{d}A \qquad M_z = -\int_A \sigma\,(y - y_S)\,\mathrm{d}A
+$$
+
+#### Caso di carico quasi permanente – Quasi permanente, L2 a x = 3.04 m
+
+Determinante tra 2 punti del sistema di travi: tutti sono calcolati, solo questo è riportato per esteso.
+
+**Azione**
+
+$$
+N_{Ed,\text{quasi-ständig}} = 0.0\ \mathrm{kN} \qquad M_{y,Ed,\text{quasi-ständig}} = 107.0\ \mathrm{kNm} \qquad M_{z,Ed,\text{quasi-ständig}} = 0.0\ \mathrm{kNm}
+$$
+
+**Distribuzione piana delle deformazioni specifiche trovata: direzione della trazione, deformazione specifica nel baricentro, curvatura**
+
+$$
+\psi = -90.0^\circ \qquad \varepsilon_0 = 0.3375\,\text{‰} \qquad \kappa = 0.00203\,\mathrm{m}^{-1}
+$$
+
+**Controllo: lo stato deformativo produce l’azione**
+
+$$
+N_{int} = 0\,\mathrm{kN} \;\checkmark \qquad M_{y,int} = 107\,\mathrm{kNm} \;\checkmark \qquad M_{z,int} = 0\,\mathrm{kNm} \;\checkmark
+$$
+
+**Armatura tesa, per elemento la barra più sfavorevole**
+
+| Elemento | $\varepsilon_s\ [‰]$ | $\sigma_s\ [\mathrm{N/mm^2}]$ | $\sigma_{s,adm}\ [\mathrm{N/mm^2}]$ |
+| :--- | ---: | ---: | ---: |
+| Linea 1 | $0.845$ | $169$ | $500$ |
+
+Determinante: Linea 1 (y = 50 mm, z = 50 mm).
+
+**Massima tensione di trazione nell’armatura**
+
+$$
+\sigma_s = 169\,\mathrm{N}/\mathrm{mm}^{2} \quad \le \quad \sigma_{s,adm} = 500\,\mathrm{N}/\mathrm{mm}^{2}
+$$
+
+**Grado di conformità**
+
+$$
+\begin{aligned}
+  \alpha_{eff,\sigma,w,\text{Quasi-ständig, L2 bei x = 3.04 m}} &= \frac{\sigma_{s,adm}}{\sigma_s} \\
+  &= \frac{500\,\mathrm{N}/\mathrm{mm}^{2}}{169\,\mathrm{N}/\mathrm{mm}^{2}} \\
+  &= 2.96 \quad \Rightarrow \quad \text{soddisfatto}
+\end{aligned}
 $$
 
 ### Indicatori
@@ -2479,6 +2734,72 @@ $$
 | $\sum F_x$ | $12.000$ | $-12.000$ | $0.000$ | kN |
 | $\sum F_z$ | $-165.000$ | $165.000$ | $0.000$ | kN |
 | $\sum M_0$ | $-519.000$ | $519.000$ | $0.000$ | kNm |
+
+#### Combinazione «Quasi permanente»
+
+1 · Eigengewicht + 1 · Auflast
+
+**Vettore dei carichi (kN, kNm) e soluzione (m, rad)**
+
+$$
+\mathbf{F} = \begin{bmatrix} 0 \\ -78.00 \\ -73.50 \\ 0 \\ -78.00 \\ 73.50 \\ 0 \\ 0 \end{bmatrix} \qquad \mathbf{x} = \mathbf{K}^{-1} \cdot \mathbf{F} = \begin{bmatrix} 0.002285 \\ -1.045 \cdot 10^{-4} \\ -0.001143 \\ 0.002285 \\ -1.017 \cdot 10^{-4} \\ 0.001179 \\ -5.713 \cdot 10^{-4} \\ -5.713 \cdot 10^{-4} \end{bmatrix}
+$$
+
+**Spostamenti dei nodi**
+
+| Nodi | $u_x\ [\mathrm{mm}]$ | $u_z\ [\mathrm{mm}]$ | $\varphi\ [\mathrm{mrad}]$ |
+| ---: | ---: | ---: | ---: |
+| K1 | $0.00$ | $0.00$ | $0.000$ |
+| K2 | $2.29$ | $-0.10$ | $-1.143$ |
+| K3 | $2.29$ | $-0.10$ | $1.179$ |
+| K4 | $0.00$ | $0.00$ | $-0.571$ |
+
+**Sollecitazioni alle estremità delle aste**
+
+| Asta | $N_{a}\ [\mathrm{kN}]$ | $V_{a}\ [\mathrm{kN}]$ | $M_{a}\ [\mathrm{kNm}]$ | $N_{b}\ [\mathrm{kN}]$ | $V_{b}\ [\mathrm{kN}]$ | $M_{b}\ [\mathrm{kNm}]$ |
+| ---: | ---: | ---: | ---: | ---: | ---: | ---: |
+| L1 | $-83.6$ | $0.0$ | $-6.5$ | $-74.6$ | $0.0$ | $-6.5$ |
+| L2 | $0.0$ | $74.6$ | $-6.5$ | $0.0$ | $-72.4$ | $0.0$ |
+| L3 | $-72.4$ | $0.0$ | $0.0$ | $-81.4$ | $0.0$ | $0.0$ |
+
+**Reazioni vincolari, agenti sulla struttura portante**
+
+| Appoggio | $R_x\ [\mathrm{kN}]$ | $R_z\ [\mathrm{kN}]$ | $M\ [\mathrm{kNm}]$ |
+| ---: | ---: | ---: | ---: |
+| A1 (K1) | $0.0$ | $83.6$ | $6.5$ |
+| A2 (K4) | $0.0$ | $81.4$ | $0.0$ |
+
+**Valori estremi**
+
+| Asta | Grandezza | minimo | $x\ [\mathrm{m}]$ | più grande | $x\ [\mathrm{m}]$ |
+| ---: | ---: | ---: | ---: | ---: | ---: |
+| L1 | $N$ | $-83.6\ \mathrm{kN}$ | $0.00$ | $-74.6\ \mathrm{kN}$ | $4.00$ |
+| L1 | $V$ | $0.0\ \mathrm{kN}$ | $0.00$ | $0.0\ \mathrm{kN}$ | $0.00$ |
+| L1 | $M$ | $-6.5\ \mathrm{kNm}$ | $0.00$ | $-6.5\ \mathrm{kNm}$ | $0.00$ |
+| L1 | $w$ | $-0.57\ \mathrm{mm}$ | $2.00$ | $0.00\ \mathrm{mm}$ | $0.00$ |
+| L2 | $N$ | $0.0\ \mathrm{kN}$ | $0.00$ | $0.0\ \mathrm{kN}$ | $0.00$ |
+| L2 | $V$ | $-72.4\ \mathrm{kN}$ | $6.00$ | $74.6\ \mathrm{kN}$ | $0.00$ |
+| L2 | $M$ | $-6.5\ \mathrm{kNm}$ | $0.00$ | $107.0\ \mathrm{kNm}$ | $3.04$ |
+| L2 | $w$ | $0.00\ \mathrm{mm}$ | $0.00$ | $2.20\ \mathrm{mm}$ | $3.02$ |
+| L3 | $N$ | $-81.4\ \mathrm{kN}$ | $4.00$ | $-72.4\ \mathrm{kN}$ | $0.00$ |
+| L3 | $V$ | $0.0\ \mathrm{kN}$ | $0.00$ | $0.0\ \mathrm{kN}$ | $0.00$ |
+| L3 | $M$ | $0.0\ \mathrm{kNm}$ | $0.00$ | $0.0\ \mathrm{kNm}$ | $0.00$ |
+| L3 | $w$ | $0.00\ \mathrm{mm}$ | $0.00$ | $0.00\ \mathrm{mm}$ | $0.00$ |
+
+**Freccia dagli appoggi**
+
+| Campata | $L\ [\mathrm{m}]$ | Asta | $x\ [\mathrm{m}]$ | $w\ [\mathrm{mm}]$ | $L/\vert w\vert $ |
+| ---: | ---: | ---: | ---: | ---: | ---: |
+| L2 | $6.00$ | L2 | $3.02$ | $2.20$ | $2731$ |
+| L1 | $4.00$ | L1 | $2.00$ | $-0.57$ | $7001$ |
+
+**Controllo dell’equilibrio (momento rispetto all’origine)**
+
+|  | Carichi | Appoggio | Somma |  |
+| ---: | ---: | ---: | ---: | ---: |
+| $\sum F_x$ | $0.000$ | $0.000$ | $0.000$ | kN |
+| $\sum F_z$ | $-165.000$ | $165.000$ | $0.000$ | kN |
+| $\sum M_0$ | $-495.000$ | $495.000$ | $0.000$ | kNm |
 
 ### Sistema di travi: Telaio di capannone
 
@@ -11001,6 +11322,46 @@ $$
 M_{Rd} = \sqrt{M_{y,Rd}^{2} + M_{z,Rd}^{2}}
 $$
 
+### Tensione nell’acciaio in base all’ampiezza delle fessure
+
+Sotto azione quasi permanente la tensione nell’acciaio limita l’ampiezza delle fessure – lo stesso limite che per la coazione, solo che qui la tensione proviene dai carichi e non da una deformazione impressa. Si calcola sulla sezione fessurata: il calcestruzzo non porta trazione (SIA 262:2025, 4.1.4.1.4), l’armatura agisce a trazione e a compressione. Ogni barra tesa è confrontata con il proprio limite; è determinante quella con il grado di conformità minimo.
+
+Tre scelte stanno in ogni numero sotto, e tutte e tre sono interpretazione della norma e non calcolo. Primo, la viscosità: si applica il φ di questo capitolo. Un φ maggiore rende più cedevole il calcestruzzo, la zona compressa cresce, il braccio di leva diminuisce e la tensione dell’acciaio aumenta quindi; con φ = 0 le tensioni diminuiscono e la verifica è soddisfatta più facilmente. Con il diagramma rettangolare delle tensioni nessuna legge dipende dal modulo – lì φ non ha effetto.
+
+In secondo luogo i legami costitutivi: si applicano senza fattori parziali. L’acciaio è lineare fino a f\_yk e poi si snerva; il calcestruzzo porta al massimo f\_ck. Per l’efficienza funzionale la norma richiede valori medi (SIA 262:2025, 4.4.1.2). Non indica nessun valore medio del limite di snervamento, perciò f\_yk. Per il calcestruzzo sarebbe f\_cm, che è più alto: con f\_ck il calcestruzzo raggiunge prima il suo limite, e la tensione nell’acciaio tende a essere maggiore – ciò è a favore di sicurezza. Se il plateau dell’acciaio fosse a f\_yd, ogni tensione nell’acciaio resterebbe al di sotto, e un limite superiore non potrebbe mai essere superato.
+
+In terzo luogo il limite: lo stesso che per la coazione, con f\_yk e, per requisiti accresciuti ed elevati, limitato inoltre dall’ampiezza delle fessure. Ogni barra tesa è confrontata con il proprio limite, con il suo diametro e il f\_ctm del calcestruzzo in cui si trova; è determinante la barra con il grado di conformità minimo.
+
+Se l’armatura snerva, la sua tensione resta ferma sul plateau mentre la deformazione specifica continua a crescere. Si confronta allora la deformazione specifica: ε\_s rispetto a ε\_s,adm = σ\_s,adm / E\_s. Finché l’acciaio resta elastico, è esattamente il confronto delle tensioni; se snerva, la verifica non è soddisfatta, e tanto più nettamente quanto più è allungato.
+
+Si cerca la distribuzione piana che porta insieme N, M\_y e M\_z. Per una direzione di trazione n fissa è lo stesso compito che per la piastra: due ricerche annidate trovano ε\_0 e κ per cui N e il momento attorno all’asse neutro coincidono, entrambe con il metodo Illinois, una secante che si avvicina alternativamente dai due lati; entrambe partono dalla distribuzione trovata per ultima e da lì circoscrivono il punto con passi crescenti. Resta il momento lungo l’asse neutro; la direzione di trazione viene ruotata finché coincide anch’esso – se la sezione è simmetrica, è perpendicolare al momento, altrimenti no. Viene controllato il risultato: la prova che la distribuzione piana generi l’azione.
+
+Se la distribuzione piana trovata non genera l’azione, per essa non esiste alcuna distribuzione piana, e la verifica lo dice invece di spuntare il controllo. Ciò accade dove un legame costitutivo presenta un salto, come il diagramma rettangolare delle tensioni: con molta compressione e poco momento, il blocco si trova sempre interamente su un bordo e dà più momento di quanto agisca.
+
+**Tensione ammissibile nell’acciaio (requisito normale)** *(SIA 262:2025, tabella 17)*
+
+$$
+\sigma_{s,adm} = f_{yk}
+$$
+
+**Modulo di elasticità efficace C30/37** *(SIA 262:2025, 3.1.2.6.1, (12))*
+
+$$
+E_{c,eff} = \frac{E_{cm}}{1 + \varphi}
+$$
+
+**Legami costitutivi allo stato di servizio, C30/37: Calcestruzzo, parabola-rettangolo** *(SIA 262:2025, 4.2.1.5, figura 12; 4.2.1.6, (27))*
+
+$$
+\sigma_c(\varepsilon_c) = \begin{cases} -f_{ck} \cdot \dfrac{k_\sigma\,\eta - \eta^2}{1 + (k_\sigma - 2)\,\eta} & 0 \le |\varepsilon_c| \le \varepsilon_{c1d},\ \eta = \dfrac{|\varepsilon_c|}{\varepsilon_{c1d}} \\[2ex] -f_{ck} & \varepsilon_{c1d} < |\varepsilon_c| \le \varepsilon_{c2d} \\[1ex] 0 & |\varepsilon_c| > \varepsilon_{c2d} \quad (\text{oltre la deformazione specifica ultima a compressione}) \\[1ex] 0 & \varepsilon_c > 0 \quad (\text{trazione, fessurato}) \end{cases}
+$$
+
+**Legami costitutivi allo stato di servizio, B500B: Acciaio, bilineare** *(SIA 262:2025, 4.2.2.2, figura 16; 4.2.2.5)*
+
+$$
+\sigma_s(\varepsilon_s) = \begin{cases} \min(E_s\,\varepsilon_s;\ f_{yk}) & 0 \le \varepsilon_s \le \varepsilon_{ud} \\[1ex] \max(E_s\,\varepsilon_s;\ -f_{yk}^{-}) & -\varepsilon_{ud} \le \varepsilon_s < 0 \\[1ex] 0 & |\varepsilon_s| > \varepsilon_{ud} \quad (\text{oltre l’allungamento a rottura}) \end{cases}
+$$
+
 ### Neve e vento
 
 **Altitudine di riferimento** *(SIA 261:2020, allegato D)*
@@ -12059,12 +12420,6 @@ $$
 n_r = \frac{h_{eff}}{2} \cdot f_{ct,eff}
 $$
 
-**Tensione ammissibile nell’acciaio (requisito normale)** *(SIA 262:2025, tabella 17)*
-
-$$
-\sigma_{s,adm} = f_{yk}
-$$
-
 **Ciò che l’armatura porta con la tensione ammissibile**
 
 $$
@@ -12281,7 +12636,10 @@ $$
 | Verifica | Designazione | Resistenza | Azione | $\alpha_{eff}$ |
 | :--- | :--- | ---: | ---: | ---: |
 | Forza di taglio e torsione | Feld | $V_{Rd} = 197.2\,\mathrm{kN}$ | $V_{Ed} = 112.5\,\mathrm{kN}$ | $1.75$ |
+| Forza di taglio e torsione | GZT, L2 a x = 6.00 m | $V_{Rd} = 197.2\,\mathrm{kN}$ | $V_{Ed} = 49.8\,\mathrm{kN}$ | $3.96$ |
 | Flessione e sforzo normale | Feld | $M_{Rd} = 201.1\,\mathrm{kNm}$ | $M_{Ed} = 150.6\,\mathrm{kNm}$ | $1.34$ |
+| Flessione e sforzo normale | GZT, L2 a x = 2.99 m | $M_{Rd} = 277.7\,\mathrm{kNm}$ | $M_{Ed} = 150.1\,\mathrm{kNm}$ | $1.85$ |
+| Fessure: casi di carico quasi permanenti | Quasi permanente, L2 a x = 3.04 m | $\sigma_{s,adm} = 500\,\mathrm{N}/\mathrm{mm}^{2}$ | $\sigma_s = 169\,\mathrm{N}/\mathrm{mm}^{2}$ | $2.96$ |
 
 **Indicatori**
 
@@ -12987,10 +13345,14 @@ Tutte le verifiche eseguite sono soddisfatte.
 | Grado di conformità, duttilità – trazione a destra | $\alpha_{eff,x/d,\text{Zug rechts}}$ | $1.10$ |  | calcolato |
 | Grado di conformità, duttilità – trazione in basso | $\alpha_{eff,x/d,\text{Zug unten}}$ | $2.10$ |  | calcolato |
 | Grado di conformità, flessione e sforzo normale – Feld | $\alpha_{eff,\text{Feld}}$ | $1.34$ |  | calcolato |
+| Grado di conformità, flessione e sforzo normale – GZT, L2 a x = 2.99 m | $\alpha_{eff,\text{GZT, L2 bei x = 2.99 m}}$ | $1.85$ |  | calcolato |
+| Grado di conformità, flessione e sforzo normale – GZT, L2 a x = 6.00 m | $\alpha_{eff,\text{GZT, L2 bei x = 6.00 m}}$ | $3.74$ |  | calcolato |
 | Forza di compressione massima sopportabile | $N_{Rd}^{-}$ | $-4163.5$ | kN | calcolato |
 | Forza di trazione massima sopportabile | $N_{Rd}^{+}$ | $644.7$ | kN | calcolato |
 | Grado di conformità, Sforzo normale di fessurazione – sezione intera | $\alpha_{eff,NR}$ | $1.63$ |  | calcolato |
 | Grado di conformità, Tensione nell’acciaio in base all’ampiezza delle fessure – Feld (60 %) | $\alpha_{eff,\sigma,w,\text{Feld (60 \%)}}$ | $3.52$ |  | calcolato |
+| Grado di conformità, Tensione nell’acciaio in base all’ampiezza delle fessure – Quasi permanente, L2 a x = 0.00 m | $\alpha_{eff,\sigma,w,\text{Quasi-ständig, L2 bei x = 0.00 m}}$ | $9.22$ |  | calcolato |
+| Grado di conformità, Tensione nell’acciaio in base all’ampiezza delle fessure – Quasi permanente, L2 a x = 3.04 m | $\alpha_{eff,\sigma,w,\text{Quasi-ständig, L2 bei x = 3.04 m}}$ | $2.96$ |  | calcolato |
 | Grado di conformità, rottura fragile – trazione a sinistra | $\alpha_{eff,Riss,\text{Zug links}}$ | $2.83$ |  | calcolato |
 | Grado di conformità, rottura fragile – trazione in alto | $\alpha_{eff,Riss,\text{Zug oben}}$ | $1.18$ |  | calcolato |
 | Grado di conformità, rottura fragile – trazione a destra | $\alpha_{eff,Riss,\text{Zug rechts}}$ | $2.83$ |  | calcolato |
@@ -13000,6 +13362,13 @@ Tutte le verifiche eseguite sono soddisfatte.
 | Momento della forza di trazione longitudinale attorno a z – Feld | $\Delta M_z$ | $-13$ | kNm | calcolato |
 | Forza di trazione longitudinale da forza di taglio e torsione – Feld | $\Delta N$ | $311.8$ | kN | calcolato |
 | Grado di conformità, forza di taglio e torsione – Feld | $\alpha_{eff,V,\text{Feld}}$ | $1.75$ |  | calcolato |
+| Momento della forza di trazione longitudinale attorno a y – GZT, L2 a x = 2.99 m | $\Delta M_y$ | $0$ | kNm | calcolato |
+| Momento della forza di trazione longitudinale attorno a z – GZT, L2 a x = 2.99 m | $\Delta M_z$ | $0$ | kNm | calcolato |
+| Forza di trazione longitudinale da forza di taglio e torsione – GZT, L2 a x = 2.99 m | $\Delta N$ | $0$ | kN | calcolato |
+| Momento della forza di trazione longitudinale attorno a y – GZT, L2 a x = 6.00 m | $\Delta M_y$ | $0$ | kNm | calcolato |
+| Momento della forza di trazione longitudinale attorno a z – GZT, L2 a x = 6.00 m | $\Delta M_z$ | $0$ | kNm | calcolato |
+| Forza di trazione longitudinale da forza di taglio e torsione – GZT, L2 a x = 6.00 m | $\Delta N$ | $172.6$ | kN | calcolato |
+| Grado di conformità, forza di taglio e torsione – GZT, L2 a x = 6.00 m | $\alpha_{eff,V,\text{GZT, L2 bei x = 6.00 m}}$ | $3.96$ |  | calcolato |
 | Grado di conformità, Coazione a flessione – trazione a sinistra | $\alpha_{eff,ZB,\text{Zug links}}$ | $2.21$ |  | calcolato |
 | Grado di conformità, Coazione a flessione – trazione in alto | $\alpha_{eff,ZB,\text{Zug oben}}$ | $1.26$ |  | calcolato |
 | Grado di conformità, Coazione a flessione – trazione a destra | $\alpha_{eff,ZB,\text{Zug rechts}}$ | $2.21$ |  | calcolato |

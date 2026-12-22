@@ -91,4 +91,12 @@ SAETZE: Dict[str, str] = {
         "agisce solo con [Zwängung:il] a [Normalkraft:sg]",
     "σ_s,adm nach Tab. 17 und ob «Fliessen häufig» gefordert ist":
         "σ_s,adm secondo la tab. 17 e se «Snervamento, frequente» è richiesto",
+    (
+        "Dazu {n:kommt|kommen} {n} {n:Stelle|Stellen} aus dem Balkensystem, mit seinen eigenen "
+        "Kombinationen gerechnet. Der Anteil gilt nur für die Lastfälle dieser Analyse."):
+        (
+            "Si {n:aggiunge|aggiungono} {n} {n:posizione|posizioni} [Balkensystem:del], "
+            "{n:calcolata|calcolate} con le sue combinazioni. La quota vale solo per [Lastfall:i] "
+            "di questa analisi."),
+    "Kein eigener Lastfall.": "Nessun [Lastfall:sg] proprio.",
 }

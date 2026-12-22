@@ -1,5 +1,5 @@
 ---
-erzeugt: a42b752b630f
+erzeugt: b863672baf31
 art: formel
 tags: [formel]
 normstelle: "SIA 262:2025, 4.2.1.5, Figur 12; 4.2.1.6, (27)"
@@ -13,7 +13,7 @@ $$
 \sigma_c(\varepsilon_c) = \begin{cases} -f_{cd} \cdot \dfrac{k_\sigma\,\eta - \eta^2}{1 + (k_\sigma - 2)\,\eta} & 0 \le |\varepsilon_c| \le \varepsilon_{c1d},\ \eta = \dfrac{|\varepsilon_c|}{\varepsilon_{c1d}} \\[2ex] -f_{cd} & \varepsilon_{c1d} < |\varepsilon_c| \le \varepsilon_{c2d} \\[1ex] 0 & |\varepsilon_c| > \varepsilon_{c2d} \quad (\text{jenseits der Bruchstauchung}) \\[1ex] 0 & \varepsilon_c > 0 \quad (\text{Zug, gerissen}) \end{cases}
 $$
 
-*In der Herleitung: «Werkstoffgesetze im Gebrauchszustand: Beton, Parabel-Rechteck»*
+*In der Herleitung: «Werkstoffgesetze im Gebrauchszustand, C30/37: Beton, Parabel-Rechteck»*
 
 $$
 \sigma_c(\varepsilon_c) = \begin{cases} -f_{ck} \cdot \dfrac{k_\sigma\,\eta - \eta^2}{1 + (k_\sigma - 2)\,\eta} & 0 \le |\varepsilon_c| \le \varepsilon_{c1d},\ \eta = \dfrac{|\varepsilon_c|}{\varepsilon_{c1d}} \\[2ex] -f_{ck} & \varepsilon_{c1d} < |\varepsilon_c| \le \varepsilon_{c2d} \\[1ex] 0 & |\varepsilon_c| > \varepsilon_{c2d} \quad (\text{jenseits der Bruchstauchung}) \\[1ex] 0 & \varepsilon_c > 0 \quad (\text{Zug, gerissen}) \end{cases}
@@ -26,8 +26,8 @@ $$
 ## Themen
 
 - [[Schiefe Biegung]]
-- [[Innerer Pfahlwiderstand]]
 - [[Stahlspannung aus Rissbreite]]
+- [[Innerer Pfahlwiderstand]]
 - [[Stahlspannung gegen Fliessen]]
 - [[Knicken]]
 - [[Biegung und Normalkraft]]

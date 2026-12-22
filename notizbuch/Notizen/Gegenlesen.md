@@ -314,3 +314,9 @@ Sprache liegt als Vorlage in `tests/schnappschuss/beispiel.{en,fr,it}.md`.
       «Achse» eines Fahrzeugs it «coppia di ruote», weil asse im Lexikon die
       Achse des Querschnitts ist; «Umhüllende» envelope, enveloppe,
       inviluppo, «SLS envelope, characteristic»
+
+- [ ] Fürs Gegenlesen, aus den Stellen je Kombination: «Stelle» heisst auf
+      der Seite position/position/posizione, im Bericht location/endroit/
+      punto; «massgebend von n Stellen» governing among, déterminant parmi,
+      determinante tra; «hergeleitet» written out, détaillé, riportato per
+      esteso

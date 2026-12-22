@@ -40,7 +40,7 @@ import {
   HOLZ_RECHNET, biegungsWahl, dauerSchalter,
 } from './qa_fallteile.js';
 import { LAENGSSCHUB } from './qa_laengsschub.js';
-import { AUS_SYSTEM, stellenVon } from './qa_aus_system.js';
+import { AUS_SYSTEM, abgeleitetAus, gebrauchsstellen } from './qa_aus_system.js';
 import { SCHUBFLUSS } from './qa_schubfluss.js';
 import { STABILITAET, STABILITAET_HOLZ, STABILITAET_VERBUND } from './qa_stabilitaet.js';
 import { uebersicht } from './qa_uebersicht.js';
@@ -666,7 +666,8 @@ const ORT = {
     wahl: 'qagebrauchswahl',
     // Woraus «aus der Tragsicherheit» ableitet: die Lastfälle der Analyse,
     // auch die aus einem Balkensystem.
-    aus: (a) => [...a.lastfaelle, ...stellenVon(a)],
+    aus: abgeleitetAus,
+    stellen: gebrauchsstellen,
     vorlage: 'qagebrauchsfall',
     // Nur der Stahlbeton weist Stahlspannungen nach -- eine Decke ist er nie.
     spalten: (a, faelle) => fallspalten('qagebrauchsfall', a, faelle, false).map((s) => ({

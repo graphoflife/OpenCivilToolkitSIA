@@ -682,7 +682,10 @@ ebenes oder räumliches System des Projekts und seine Stäbe -- alle, deren
 Querschnitt diese Analyse ist, oder gewählte. Je Kombination nimmt sie die
 massgebenden Stellen: grösstes und kleinstes M_y, M_z und N, grösstes |V_z|,
 |V_y| und |T|, je mit den übrigen Schnittgrössen dort. Jede ist ein Lastfall
-aller Nachweise der Analyse, neben den eigenen, und heisst nach Kombination,
+der Nachweise, für die ihre Kombination gilt, neben den eigenen: GZT für die
+Tragsicherheit, häufig für das Fliessen, quasi-ständig für die Stahlspannung
+aus der Rissbreite. Gerechnet werden alle, gezeigt wird je Nachweis die
+massgebende. Eine Stelle heisst nach Kombination,
 Stab und Ort, etwa «Tragsicherheit, L7 bei x = 3.77 m», wo etwas springt
 mit «links» oder «rechts»; wofür sie massgebend ist, steht daneben. Der
 Querschnitt gilt vom Anfang des Stabs her gesehen: M_z und V_y kehren sich

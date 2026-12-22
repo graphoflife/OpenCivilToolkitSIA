@@ -5,10 +5,11 @@
  * Querschnitt diese Analyse ist, oder gewählte. Je Kombination nimmt der
  * Kern ihre massgebenden Stellen -- grösstes und kleinstes M_y, M_z und N,
  * grösstes |V_z|, |V_y| und |T|, je mit den übrigen Schnittgrössen dort --,
- * und jede ist ein Lastfall aller Nachweise der Analyse, neben den eigenen
- * (opencivil/projekt/aufbau/aus_system.py). Was sich wählen lässt, welche
- * Stäbe zählen und die Stellen sagt der Kern (`zeichendaten`); hier stehen
- * sie nur da, und nur, solange sie zum gewählten System gehören.
+ * und jede ist ein Lastfall der Nachweise, für die ihre Kombination gilt,
+ * neben den eigenen (opencivil/projekt/aufbau/aus_system.py). Was sich
+ * wählen lässt, welche Stäbe zählen und die Stellen je Art sagt der Kern
+ * (`zeichendaten`); hier stehen sie nur da, und nur, solange sie zum
+ * gewählten System gehören. Gezeigt sind je Art die äussersten.
  */
 
 import {
@@ -79,9 +80,20 @@ function ergebnis(analyse, d) {
   return [
     ...d.hinweise.map((text) => el('p.hinweis', { text })),
     d.staebe.length ? el('p.qa-erlaeuterung', { text: t('Gerechnet: {staebe}.', { staebe: d.staebe.join(', ') }) }) : null,
-    d.stellen.length ? tabelle([t('Lastfall'), t('massgebend für'), ...SPALTEN.map(([, kopf]) => kopf)],
-      d.stellen.map((s) => [s.name, s.gruende, ...SPALTEN.map(([feld]) => s[feld].toFixed(1))]),
-      { textspalten: 2 }) : null,
+    ...d.gruppen.flatMap(gruppe),
+  ];
+}
+
+/** Die Stellen einer Art: ihr Name, die äussersten als Tabelle und wie viele darüber hinaus gerechnet sind. */
+function gruppe(g) {
+  return [
+    el('h4.qa-stellenart', { text: g.titel }),
+    tabelle([t('Lastfall'), t('massgebend für'), ...SPALTEN.map(([, kopf]) => kopf)],
+      g.stellen.map((s) => [s.name, s.gruende, ...SPALTEN.map(([feld]) => s[feld].toFixed(1))]),
+      { textspalten: 2 }),
+    g.anzahl > g.stellen.length ? el('p.qa-erlaeuterung', {
+      text: t('Das sind die äussersten Werte. Gerechnet sind alle {n} Stellen.', { n: g.anzahl }),
+    }) : null,
   ];
 }
 
@@ -93,8 +105,8 @@ function inhalt(analyse) {
     el('p.qa-erlaeuterung', {
       text: t('Je Kombination des Systems die massgebenden Stellen der Stäbe: grösstes und '
         + 'kleinstes M_y, M_z und N, grösstes |V_z|, |V_y| und |T|, je mit den übrigen '
-        + 'Schnittgrössen dort. Jede ist ein Lastfall aller Nachweise dieser Analyse, neben '
-        + 'den eigenen.'),
+        + 'Schnittgrössen dort. Jede ist ein Lastfall der Nachweise, für die ihre Kombination '
+        + 'gilt, neben den eigenen; gezeigt wird der massgebende.'),
     }),
     wahlBlock(t('Balkensystem'), bauteilliste({
       alle: systeme(), gewaehlt: wahl.system, inSandbox: istSandbox(analyse.kennung),
@@ -117,7 +129,7 @@ function stand(analyse) {
   if (!analyse.aus_system.system) return { an: false, text: t('kein System') };
   const d = befund(analyse);
   if (!d) return { an: false, text: t('wird gerechnet') };
-  const n = d.stellen.length;
+  const n = d.gruppen.reduce((summe, g) => summe + g.anzahl, 0);
   return n ? { an: true, text: t('{n} {n:Stelle|Stellen}', { n }) }
     : { an: false, text: t('keine Stelle') };
 }
@@ -136,16 +148,26 @@ export const AUS_SYSTEM = {
       [t('Sprung'), t('wo eine Schnittgrösse springt, sagt der Name die Seite: links zum Anfang des Stabs hin, rechts zu seinem Ende; gilt der Extremwert auf beiden Seiten, zählen beide')],
       [t('Vorzeichen'), t('der Querschnitt vom Anfang des Stabs her gesehen, unten auf der gestrichelten Faser: M_z und V_y kehren sich um')],
       [t('Lastfälle'), t('nur die Kombinationen des Systems, nicht seine einzelnen Lastfälle')],
+      [t('Tragsicherheit'), t('ihre Stellen sind Lastfälle jedes Nachweises der Tragsicherheit')],
+      [t('Gebrauch'), t('häufige Stellen gehen in das Fliessen, quasi-ständige in die Stahlspannung aus der Rissbreite; seltene zählen am Querschnitt nicht. Hat das System eine Art nicht, bleibt der Anteil der Tragsicherheit')],
     ],
   },
   inhalt,
   stand,
 };
 
+/** Wie viele Stellen des Systems in die Gebrauchsliste `feld` gehen -- `null`: es hat keine dieser Art. */
+export function gebrauchsstellen(analyse, feld) {
+  return befund(analyse)?.gebrauch[feld] ?? null;
+}
+
 /**
- * Die Stellen, die zur Analyse gehören -- je mit ihrem Namen: für den
- * Stand der Gebrauchsnachweise, die auch aus ihnen ableiten.
+ * Woraus die Gebrauchsliste `feld` ihren Anteil ableitet: die Lastfälle der
+ * Analyse und die Stellen der Tragsicherheit -- diese nur, solange das
+ * System die Art nicht selbst hat.
  */
-export function stellenVon(analyse) {
-  return befund(analyse)?.stellen || [];
+export function abgeleitetAus(analyse, feld) {
+  const d = befund(analyse);
+  const stellen = d?.gruppen.find((g) => g.art === 'tragsicherheit')?.stellen || [];
+  return gebrauchsstellen(analyse, feld) === null ? [...analyse.lastfaelle, ...stellen] : analyse.lastfaelle;
 }

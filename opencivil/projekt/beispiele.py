@@ -120,6 +120,10 @@ def beispiel() -> Projekt:
     rahmen.stablast(wind, links, wert=3.0, richtung="waagrecht")
     gzt = rahmen.kombination("GZT", (eigengewicht, 1.35), (auflast, 1.35), (wind, 1.5))
     gzg = rahmen.kombination("GZG", (eigengewicht, 1.0), (auflast, 1.0), (wind, 1.0), art="selten")
+    rahmen.kombination(T("Quasi-ständig"), (eigengewicht, 1.0), (auflast, 1.0), art="quasi_staendig")
+    # Der Unterzug nimmt daraus, was am Riegel massgebend ist: die GZT für die
+    # Tragsicherheit, die quasi-ständige für die Stahlspannung.
+    unterzug.aus_system.system = rahmen.kennung
     for groesse in ("M", "V", "N", "lagerkraefte"):
         rahmen.diagramm(gzt, groesse)
     rahmen.diagramm(gzg, "verschiebung")

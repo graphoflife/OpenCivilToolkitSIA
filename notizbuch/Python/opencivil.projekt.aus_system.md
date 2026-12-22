@@ -1,5 +1,5 @@
 ---
-erzeugt: 2cbef4f4f06a
+erzeugt: 95da5e4ffb82
 art: modul
 tags: [modul]
 ---
@@ -12,7 +12,7 @@ tags: [modul]
 Das ebene oder raeumliche Balkensystem einer Querschnittsanalyse und seine
 Staebe ([[opencivil.projekt.aus_system#AusSystemEintrag|AusSystemEintrag]]): alle, deren Querschnitt diese Analyse
 ist, oder gewaehlte ([[opencivil.projekt.aus_system#Stabwahl|Stabwahl]]). Je Kombination werden ihre
-massgebenden Stellen Lastfaelle der Analyse (Plan vom 2026-11-27, Schritt
+massgebenden Stellen Lastfaelle der Nachweise, fuer die sie gilt (Plan vom 2026-11-27, Schritt
 12) – gebaut in [[opencivil.projekt.aufbau.aus_system]], gewaehlt in
 [[opencivil.stabwerk.stellen]].
 

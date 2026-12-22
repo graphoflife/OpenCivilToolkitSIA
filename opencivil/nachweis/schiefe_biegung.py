@@ -177,7 +177,8 @@ class SchiefeBiegung(Nachweis):
 
         urteile: List[NachweisUrteil] = []
         for fall in self.lastfaelle:
-            urteil, erg = self._ein_fall(p, e, q, herkunft, fall, zug, druck)
+            with p.fall(fall.name):
+                urteil, erg = self._ein_fall(p, e, q, herkunft, fall, zug, druck)
             befund.ergebnisse.append(erg)
             if urteil is not None:
                 urteile.append(urteil)
@@ -291,6 +292,9 @@ class SchiefeBiegung(Nachweis):
                        for a, m in momente(M_y, M_z)]
         p.tabelle(kopf=[T("Einwirkung"), T("Wert"), ""], zeilen=zeilen,
                   titel=T("Einwirkung"), ausrichtung="lrl")
+        if self.laengszug is not None and self.sammlung is not None and fall.name in self.sammlung.namen:
+            p.text(T("ΔN und ΔM rechnet «Querkraft und Torsion» für diesen Lastfall; hergeleitet "
+                     "steht dort nur der massgebende."))
 
     def _protokoll_bruchzustand(self, p: Protokoll, werte: Zwischenwerte, q: Querschnitt,
                                 punkt: Bruchpunkt, herkunft: Sequence[Bewehrungselement]) -> None:

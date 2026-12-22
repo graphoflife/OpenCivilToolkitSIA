@@ -1,5 +1,5 @@
 ---
-erzeugt: 65b0f063f71d
+erzeugt: d378a580125c
 art: modul
 tags: [modul]
 ---
@@ -71,6 +71,8 @@ class Block
 ```
 
 Basis aller Protokollbausteine.
+
+- `fall = ''` – Der Fall, zu dem er gehoert ([[opencivil.core.protokoll#Protokoll.fall|Protokoll.fall]]) – leer, was fuer alle Faelle gilt.
 
 #### Block.deutsch
 
@@ -309,6 +311,17 @@ Haelt eine getroffene Annahme fest.
 
 Dafuer gedacht, dass empirische Normformeln ihre Einheiten-Konvention
 offenlegen (siehe `einheiten.empirisch`).
+
+#### Protokoll.fall
+
+```python
+@contextmanager
+def fall(self, name: str) -> Iterator[None]
+```
+
+Was darin geschrieben wird, gehoert zum Fall `name` – so kann ein
+Nachweis mit vielen Faellen danach nur den massgebenden stehen
+lassen ([[opencivil.core.nachweis#Sammlung|Sammlung]]).
 
 #### Protokoll.herkunft_stempeln
 

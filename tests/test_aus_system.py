@@ -8,11 +8,13 @@ was am Ort steht, wenn etwas fehlt.
 import unittest
 from unittest import mock
 
+from opencivil.einwirkungen.kombinationen import Grenzzustand
 from opencivil.projekt import Projekt
 from opencivil.projekt.aus_system import Stabwahl
+from opencivil.projekt.datenfassung import art_der_kombinationen, stellen_nach_art
 from opencivil.stabwerk import system as stabwerk_system
-from opencivil.stabwerk.stellen import IN_DER_ANALYSE
-from opencivil.web import dienst, speicher
+from opencivil.stabwerk.stellen import IN_DER_ANALYSE, aeusserste_stellen
+from opencivil.web import diagrammdaten, dienst, speicher, zeichendaten
 from tests.traeger import traeger
 
 
@@ -36,21 +38,29 @@ def aus_dem_system(p: Projekt, a):
     return p.aufbauen().bauteil(a.kennung).aus_system
 
 
+TRAG = Grenzzustand.TRAGSICHERHEIT
+
+
+def stellen_von(p: Projekt, a):
+    """Die Stellen der Tragsicherheit, je mit ihrem Namen."""
+    return aus_dem_system(p, a).stellen[TRAG]
+
+
 class TestStellen(unittest.TestCase):
     def test_einfeldtraeger_gegen_die_handrechnung(self):
         """max M = 1.35 · 10 · 6²/8 = 60.75 kNm in der Mitte, max V = 1.35 · 30 = 40.5 kN am Lager."""
         p, a, _ = mit_system()
         aus = aus_dem_system(p, a)
         self.assertEqual(aus.staebe, ["L1"])
-        self.assertEqual([n for n, _ in aus.stellen],
+        self.assertEqual([n for n, _ in aus.stellen[TRAG]],
                          ["GZT, L1 bei x = 3.00 m", "GZT, L1 bei x = 0.00 m"])
-        self.assertEqual([s.gruende for _, s in aus.stellen], [("max M_y",), ("max |V_z|",)])
-        feld, lager = aus.lastfaelle
+        self.assertEqual([s.gruende for _, s in aus.stellen[TRAG]], [("max M_y",), ("max |V_z|",)])
+        feld, lager = aus.lastfaelle(TRAG)
         self.assertAlmostEqual(feld.M_y_Ed, 60.75, places=9)
         self.assertAlmostEqual(feld.V_z_Ed, 0.0, places=9)
         self.assertAlmostEqual(lager.V_z_Ed, 40.5, places=9)
         self.assertAlmostEqual(lager.M_y_Ed, 0.0, places=9)
-        for fall in aus.lastfaelle:
+        for fall in aus.lastfaelle(TRAG):
             for feld_ in ("N_Ed", "M_z_Ed", "V_y_Ed", "T_Ed"):
                 self.assertEqual(getattr(fall, feld_), 0.0)
 
@@ -59,7 +69,7 @@ class TestStellen(unittest.TestCase):
         p, a, s = mit_system()
         s.lager.clear()
         s.lager_an((0, 0), "eingespannt")
-        (name, stelle), = aus_dem_system(p, a).stellen
+        (name, stelle), = stellen_von(p, a)
         self.assertEqual(name, "GZT, L1 bei x = 0.00 m")
         self.assertEqual(stelle.gruende, ("min M_y", "max |V_z|"))
         self.assertAlmostEqual(stelle.werte["M_y"], -1.35 * 10e3 * 6 ** 2 / 2, delta=1e-6)
@@ -76,7 +86,7 @@ class TestStellen(unittest.TestCase):
         s.linien[0].lasten.clear()
         s.stablast(s.lastfaelle[0], s.linien[0], art="moment", wert=30.0, stelle=50.0)
         s.kombination("GZT", (s.lastfaelle[0], 1.0))
-        stellen = dict(aus_dem_system(p, a).stellen)
+        stellen = dict(stellen_von(p, a))
         mitte = "GZT, L1 bei x = 3.00 m"
         self.assertEqual(set(stellen), {f"{mitte} links", f"{mitte} rechts", "GZT, L1 bei x = 0.00 m"})
         links, rechts = stellen[f"{mitte} links"], stellen[f"{mitte} rechts"]
@@ -95,7 +105,7 @@ class TestStellen(unittest.TestCase):
         s.linien[0].lasten.clear()
         s.stablast(s.lastfaelle[0], s.linien[0], art="einzellast", wert=40.0, stelle=25.0)
         s.kombination("GZT", (s.lastfaelle[0], 1.0))
-        stellen = dict(aus_dem_system(p, a).stellen)
+        stellen = dict(stellen_von(p, a))
         links, rechts = (stellen[f"GZT, L1 bei x = 1.50 m {s}"] for s in ("links", "rechts"))
         for stelle, v in ((links, 30e3), (rechts, -10e3)):
             self.assertEqual(stelle.gruende[0], "max M_y")
@@ -107,7 +117,7 @@ class TestStellen(unittest.TestCase):
         """Die Lastfälle des Systems geben keine Stelle -- ohne Kombination steht es grau da."""
         p, a, _ = mit_system(kombination=False)
         aus = aus_dem_system(p, a)
-        self.assertEqual(aus.stellen, [])
+        self.assertEqual(aus.stellen, {})
         self.assertEqual(aus.hinweise, ["Das Balkensystem «Träger» hat noch keine Kombination."])
 
     def test_im_raum_kehren_sich_m_z_und_v_y_um(self):
@@ -132,7 +142,7 @@ class TestStellen(unittest.TestCase):
         s.kombination("GZT", (lf, 1.0))
         a.aus_system.system = s.kennung
         aufbau = p.aufbauen()
-        (name, stelle), = aufbau.bauteil(a.kennung).aus_system.stellen
+        (name, stelle), = aufbau.bauteil(a.kennung).aus_system.stellen[TRAG]
         self.assertEqual(name, "GZT, L1 bei x = 0.00 m")
         self.assertEqual(stelle.gruende, ("min M_y", "min M_z", "max |V_z|", "max |V_y|", "max |T|"))
         for groesse, soll in (("M_y", -40e3), ("M_z", -20e3), ("T", 2e3), ("V_z", 10e3)):
@@ -168,7 +178,7 @@ class TestNachweise(unittest.TestCase):
         """Heisst ein eigener Lastfall wie eine Stelle, bekommt die Stelle eine Nummer."""
         p, a, _ = mit_system()
         a.lastfall("GZT, L1 bei x = 3.00 m", M_y_Ed=10.0)
-        namen = [n for n, _ in aus_dem_system(p, a).stellen]
+        namen = [n for n, _ in stellen_von(p, a)]
         self.assertEqual(namen[0], "GZT, L1 bei x = 3.00 m (2)")
 
     def test_ohne_system_nichts(self):
@@ -177,6 +187,165 @@ class TestNachweise(unittest.TestCase):
         teil = p.aufbauen().bauteil(a.kennung)
         self.assertIsNone(teil.aus_system)
         self.assertEqual(teil.vorab, [])
+
+
+def urteile(e, a, nachweis: str):
+    return [u for u in e.loesung.urteile if u.raum == f"querschnittsanalyse.{a.kennung}.nachweis.{nachweis}"]
+
+
+class TestJeArt(unittest.TestCase):
+    """Jede Kombination geht in die Nachweise, für die sie gilt (Benutzer, 2026-12-22)."""
+
+    def mit_arten(self, **werte):
+        """Der Träger mit GZT (1.35), selten (1.0), häufig (0.8) und quasi-ständig (0.6)."""
+        p, a, s = mit_system()
+        for name, faktor, art in (("Selten", 1.0, "selten"), ("Häufig", 0.8, "haeufig"),
+                                  ("Dauernd", 0.6, "quasi_staendig")):
+            s.kombination(name, (s.lastfaelle[0], faktor), art=art)
+        for feld, wert in werte.items():
+            setattr(a, feld, wert)
+        return p, a, s
+
+    def spannungen(self, p, a):
+        """Je Stahlspannung ihre Fälle und deren M_y in kNm, laute und stille getrennt."""
+        teil = p.aufbauen().bauteil(a.kennung)
+        return {feld: {f.name: (round(f.M_y / 1e3, 6), not n.leise(f.name)) for f in n.faelle}
+                for feld, _, n in teil.nachweise if feld.startswith("qa_spannung")}
+
+    def test_die_stellen_je_art(self):
+        """M = q·6²/8 mit 10 kN/m: 60.75, 36 und 27 kNm -- nur die GZT ist Lastfall."""
+        p, a, _ = self.mit_arten(rissanforderung="hoch")
+        aus = aus_dem_system(p, a)
+        self.assertEqual({art.value: round(aus.lastfaelle(art)[0].M_y_Ed, 6) for art in aus.stellen},
+                         {"tragsicherheit": 60.75, "haeufig": 36.0, "quasi_staendig": 27.0})
+        self.assertEqual(aus.ungenutzt, [Grenzzustand.SELTEN])
+        self.assertEqual({u.fall for u in urteile(p.rechnen(), a, "mn")},
+                         {"GZT, L1 bei x = 3.00 m", "GZT, L1 bei x = 0.00 m"})
+
+    def test_die_stahlspannung_rechnet_mit_der_richtigen_kombination(self):
+        """Nicht mehr 60 % und 70 % der GZT: 27 und 36 kNm aus dem System, laut."""
+        p, a, _ = self.mit_arten(rissanforderung="hoch")
+        self.assertEqual(self.spannungen(p, a), {
+            "qa_spannung_riss": {"Dauernd, L1 bei x = 3.00 m": (27.0, True),
+                                 "Dauernd, L1 bei x = 0.00 m": (0.0, True)},
+            "qa_spannung": {"Häufig, L1 bei x = 3.00 m": (36.0, True),
+                            "Häufig, L1 bei x = 0.00 m": (0.0, True)}})
+
+    def test_eigene_lastfaelle_werden_weiter_geschaetzt(self):
+        p, a, _ = self.mit_arten()
+        a.lastfall("Von Hand", M_y_Ed=10.0)
+        a.quasistaendig.aus_tragsicherheit = True
+        self.assertEqual(self.spannungen(p, a)["qa_spannung_riss"]["Von Hand (60 %)"], (6.0, True))
+
+    def test_was_das_system_nicht_hat_wird_geschaetzt(self):
+        """Nur eine GZT: 60 % davon, still, bis der Schalter ein ist -- wie vorher."""
+        p, a, _ = mit_system()
+        faelle = self.spannungen(p, a)["qa_spannung_riss"]
+        self.assertEqual(faelle["GZT, L1 bei x = 3.00 m (60 %)"], (36.45, False))
+
+    def test_haeufige_nur_wo_die_anforderung_sie_verlangt(self):
+        p, a, _ = self.mit_arten(rissanforderung="normal")
+        aus = aus_dem_system(p, a)
+        self.assertEqual(aus.ungenutzt, [Grenzzustand.SELTEN, Grenzzustand.HAEUFIG])
+        self.assertNotIn("qa_spannung", self.spannungen(p, a))
+
+    def test_ohne_tragsicherheit_sagt_es_ein_satz(self):
+        p, a, s = self.mit_arten()
+        s.kombinationen = [k for k in s.kombinationen if k.name != "GZT"]
+        aus = aus_dem_system(p, a)
+        self.assertEqual(aus.hinweise, ["Das Balkensystem «Träger» hat noch keine Kombination der "
+                                        "Tragsicherheit."])
+        self.assertEqual(list(aus.stellen), [Grenzzustand.QUASISTAENDIG])
+
+    def test_die_kachel_sagt_je_liste_wie_viele(self):
+        p, a, _ = self.mit_arten()
+        e = p.rechnen()
+        daten = zeichendaten.zeichnung(e.aufbau, a.kennung, e.loesung)["aus_system"]
+        self.assertEqual([(g["art"], g["anzahl"]) for g in daten["gruppen"]],
+                         [("tragsicherheit", 2), ("quasi_staendig", 2)])
+        self.assertEqual(daten["gebrauch"], {"quasistaendig": 2, "haeufig": None})
+
+
+class TestNurDieMassgebende(unittest.TestCase):
+    """Gerechnet wird jede Stelle, gezeigt die massgebende."""
+
+    def setUp(self):
+        self.p, self.a, s = mit_system()
+        for name, faktor in (("Klein", 0.5), ("Gross", 2.0), ("Mittel", 1.0)):
+            s.kombination(name, (s.lastfaelle[0], faktor))
+        self.a.lastfall("Von Hand", M_y_Ed=10.0)
+        self.e = self.p.rechnen()
+
+    def test_gerechnet_sind_alle(self):
+        alle = urteile(self.e, self.a, "mn")
+        self.assertEqual(len(alle), 1 + 4 * 2)
+        gefuehrt = [u for u in self.e.loesung.gefuehrte_urteile if u in alle]
+        self.assertEqual([u.fall for u in gefuehrt], ["Von Hand", "Gross, L1 bei x = 3.00 m"])
+        self.assertEqual(min(u.erfuellungsgrad.si for u in alle), gefuehrt[1].erfuellungsgrad.si)
+
+    def test_wie_von_hand_eingegeben(self):
+        """Jede Stelle bekommt denselben Grad wie als eigener Lastfall."""
+        p, a, _ = mit_system()
+        a.aus_system.system = ""
+        for l in self.e.aufbau.bauteil(self.a.kennung).aus_system.lastfaelle(TRAG):
+            a.lastfaelle.append(l)
+        von_hand = {u.fall: u.erfuellungsgrad.si for u in urteile(p.rechnen(), a, "mn")}
+        self.assertEqual(len(von_hand), 8)
+        for u in urteile(self.e, self.a, "mn"):
+            if u.fall != "Von Hand":
+                self.assertEqual(u.erfuellungsgrad.si, von_hand[u.fall])
+
+    def test_die_herleitung_zeigt_sie_und_sagt_wie_viele(self):
+        self.a.laengszugkraft = False  # sonst steht die Querkraft mit da
+        ziel = f"querschnittsanalyse.{self.a.kennung}.nachweis.mn"
+        bloecke = self.p.aufbauen().werk.loese(ziel).protokoll.alle_bloecke()
+        faelle = {b.fall for b in bloecke if b.fall}
+        self.assertEqual(faelle, {"Von Hand", "Gross, L1 bei x = 3.00 m"})
+        titel = next(i for i, b in enumerate(bloecke)
+                     if getattr(b, "text", "") == "Gross, L1 bei x = 3.00 m")
+        self.assertEqual(bloecke[titel + 1].text,
+                         "Massgebend von 8 Stellen aus dem Balkensystem: gerechnet sind alle, "
+                         "hergeleitet ist nur diese.")
+
+    def test_die_tabelle_zeigt_die_aeussersten(self):
+        stellen = aus_dem_system(self.p, self.a).stellen[TRAG]
+        self.assertEqual([(n, s.gruende) for n, s in aeusserste_stellen(stellen)],
+                         [("Gross, L1 bei x = 3.00 m", ("max M_y",)),
+                          ("Gross, L1 bei x = 0.00 m", ("max |V_z|",))])
+
+    def test_das_diagramm_auch(self):
+        d = diagrammdaten.analyse(self.e.aufbau, self.e.loesung, self.a.kennung)
+        # Die mittlere ist die der Querkraft: ohne Schubwand ist jede nicht führbar, die erste zählt.
+        self.assertEqual([f["name"] for f in d["faelle"]],
+                         ["Von Hand", "GZT, L1 bei x = 0.00 m", "Gross, L1 bei x = 3.00 m"])
+        self.assertEqual(d["weitere"], 6)
+
+
+class TestAlteDateien(unittest.TestCase):
+    """Was der Übergang zu den Arten einer alten Datei tut und sagt."""
+
+    def test_das_oeffnen_nennt_die_analyse(self):
+        """Hat ihr System Kombinationen des Gebrauchs, zählen sie anders als bisher."""
+        p, a, s = mit_system()
+        self.assertEqual(stellen_nach_art({"projekte": [p.als_dict()]})[1], [])
+        s.kombination("Dauernd", (s.lastfaelle[0], 0.6), art="quasi_staendig")
+        roh = {"projekte": [p.als_dict()]}
+        neu, saetze = stellen_nach_art(roh)
+        self.assertEqual(neu, roh)
+        self.assertEqual(len(saetze), 1)
+        self.assertIn("Träger", saetze[0])
+
+    def test_nur_beiwerte_bis_1_bleiben_tragsicherheit(self):
+        """Lasten als Bemessungswerte mit 1.0 · LF: als Gebrauch fielen sie aus den Nachweisen."""
+        def arten(*faktoren):
+            roh = {"projekte": [{"balkensysteme": [{
+                "kennung": "r1", "name": "Rahmen",
+                "kombinationen": [{"faktoren": {"LF1": f}} for f in faktoren]}]}]}
+            neu, saetze = art_der_kombinationen(roh)
+            return ([k.get("art") for k in neu["projekte"][0]["balkensysteme"][0]["kombinationen"]],
+                    len(saetze))
+        self.assertEqual(arten(1.0, 1.0), ([None, None], 0))
+        self.assertEqual(arten(1.35, 1.0), ([None, "selten"], 1))
 
 
 class TestAmOrt(unittest.TestCase):
@@ -196,7 +365,7 @@ class TestAmOrt(unittest.TestCase):
         a.aus_system.staebe = ["L1", "L9"]
         aus = aus_dem_system(p, a)
         self.assertEqual(aus.hinweise, ["L9 ist im System kein Stab mehr."])
-        self.assertEqual(len(aus.stellen), 2)
+        self.assertEqual(len(aus.stellen[TRAG]), 2)
         self.assertEqual(aus.kandidaten, [("L1", "Träger")])
 
     def test_kein_stab_mit_diesem_querschnitt(self):
@@ -227,7 +396,7 @@ class TestEinmalGeloest(unittest.TestCase):
         self.assertEqual(geloest.call_count, 1)
         befund = loesung.befund(aufbau.bauteil(s.kennung).objekt.rechnung.id)
         self.assertEqual([f.name for f in befund.ergebnis.faelle], ["G", "GZT"])
-        self.assertEqual(len(aufbau.bauteil(a.kennung).aus_system.stellen), 2)
+        self.assertEqual(len(aufbau.bauteil(a.kennung).aus_system.stellen[TRAG]), 2)
 
 
 class TestZwischenspeicher(unittest.TestCase):
@@ -252,10 +421,12 @@ class TestZwischenspeicher(unittest.TestCase):
         antwort = dienst.bearbeite("rechnen", {"projekt": d})
         self.assertEqual((speicher.LOESUNGEN.treffer, speicher.LOESUNGEN.fehlgriffe), (0, 3))
         daten = antwort.daten["zeichendaten"][stellen.kennung]["aus_system"]
-        self.assertEqual([(z["name"], z["gruende"]) for z in daten["stellen"]],
+        gruppe, = daten["gruppen"]
+        self.assertEqual((gruppe["art"], gruppe["anzahl"]), ("tragsicherheit", 2))
+        self.assertEqual([(z["name"], z["gruende"]) for z in gruppe["stellen"]],
                          [("GZT, L1 bei x = 3.00 m", "max M_y"),
                           ("GZT, L1 bei x = 0.00 m", "max |V_z|")])
-        self.assertAlmostEqual(daten["stellen"][0]["M_y_Ed"], 60.75, places=9)
+        self.assertAlmostEqual(gruppe["stellen"][0]["M_y_Ed"], 60.75, places=9)
 
 
 if __name__ == "__main__":

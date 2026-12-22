@@ -1,5 +1,5 @@
 ---
-erzeugt: 7463f60edff7
+erzeugt: 1d8d39751d8b
 art: formel
 tags: [formel]
 ---
@@ -86,6 +86,7 @@ $$
 - [[Konstruktive Regeln]]
 - [[Querkraft und Torsion]]
 - [[Schiefe Biegung]]
+- [[Stahlspannung aus Rissbreite]]
 - [[Grundbruch]]
 - [[Gleiten]]
 - [[Setzung]]
@@ -108,7 +109,6 @@ $$
 - [[Zwängung auf Normalkraft]]
 - [[Sprödes Versagen unter Zug]]
 - [[Zwängung auf Biegung]]
-- [[Stahlspannung aus Rissbreite]]
 - [[Stahlspannung gegen Fliessen]]
 - [[Knicken]]
 - [[Duktilität je Richtung]]

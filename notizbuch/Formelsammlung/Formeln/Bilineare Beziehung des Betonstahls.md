@@ -1,5 +1,5 @@
 ---
-erzeugt: 91ca8b839117
+erzeugt: 447db72ea0a9
 art: formel
 tags: [formel]
 normstelle: "SIA 262:2025, 4.2.2.2, Figur 16; 4.2.2.5"
@@ -13,7 +13,7 @@ $$
 \sigma_s(\varepsilon_s) = \begin{cases} \min(E_s\,\varepsilon_s;\ f_{yd}) & 0 \le \varepsilon_s \le \varepsilon_{ud} \\[1ex] \max(E_s\,\varepsilon_s;\ -f_{yd}^{-}) & -\varepsilon_{ud} \le \varepsilon_s < 0 \\[1ex] 0 & |\varepsilon_s| > \varepsilon_{ud} \quad (\text{jenseits der Bruchdehnung}) \end{cases}
 $$
 
-*In der Herleitung: «Werkstoffgesetze im Gebrauchszustand: Stahl, bilinear»*
+*In der Herleitung: «Werkstoffgesetze im Gebrauchszustand, B500B: Stahl, bilinear»*
 
 $$
 \sigma_s(\varepsilon_s) = \begin{cases} \min(E_s\,\varepsilon_s;\ f_{yk}) & 0 \le \varepsilon_s \le \varepsilon_{ud} \\[1ex] \max(E_s\,\varepsilon_s;\ -f_{yk}^{-}) & -\varepsilon_{ud} \le \varepsilon_s < 0 \\[1ex] 0 & |\varepsilon_s| > \varepsilon_{ud} \quad (\text{jenseits der Bruchdehnung}) \end{cases}
@@ -26,8 +26,8 @@ $$
 ## Themen
 
 - [[Schiefe Biegung]]
-- [[Innerer Pfahlwiderstand]]
 - [[Stahlspannung aus Rissbreite]]
+- [[Innerer Pfahlwiderstand]]
 - [[Stahlspannung gegen Fliessen]]
 - [[Knicken]]
 - [[Biegung und Normalkraft]]

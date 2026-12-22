@@ -1,5 +1,5 @@
 ---
-erzeugt: 2561e7e6b818
+erzeugt: 5a2910092a71
 art: formel
 tags: [formel]
 normstelle: "SIA 262:2025, Tabelle 17"
@@ -37,8 +37,8 @@ $$
 
 ## Themen
 
-- [[Mindestbewehrung gegen Risse]]
 - [[Stahlspannung aus Rissbreite]]
+- [[Mindestbewehrung gegen Risse]]
 - [[Zwängung auf Normalkraft]]
 - [[Zwängung auf Biegung]]
 

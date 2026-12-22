@@ -77,15 +77,6 @@ SAETZE: Dict[str, str] = {
         "Le posizioni compaiono non appena l’analisi calcola.",
     "Wird gerechnet …": "[Berechnung:Sg] in corso …",
     "Gerechnet: {staebe}.": "Calcolato: {staebe}.",
-    (
-        "Je Kombination des Systems die massgebenden Stellen der Stäbe: grösstes und kleinstes "
-        "M_y, M_z und N, grösstes |V_z|, |V_y| und |T|, je mit den übrigen Schnittgrössen dort. "
-        "Jede ist ein Lastfall aller Nachweise dieser Analyse, neben den eigenen."):
-        (
-            "Per ogni combinazione del sistema, le posizioni determinanti [Stab:dei]: M_y, M_z e N"
-            " massimi e minimi, |V_z|, |V_y| e |T| massimi, ciascuno con [Schnittgrösse:i] "
-            "restanti in quel punto. Ognuna è [Lastfall:un] di tutte [Nachweis:i] di questa "
-            "analisi, accanto ai propri."),
     "Hinterschnittenes Blech: t = {dicke} mm, e = {e} mm, A = {a} mm² über die Breite b":
         (
             "[Blech:Sg] a profilo rientrante: t = {dicke} mm, e = {e} mm, A = {a} mm² sulla "
@@ -536,4 +527,28 @@ SAETZE: Dict[str, str] = {
     "{name}: V_Ed = {V_Ed} kN, V_Rd = {V_Rd} kN, α_eff = {grad} (α = {alpha}°)":
         "{name}: V_Ed = {V_Ed} kN, V_Rd = {V_Rd} kN, α_eff = {grad} (α = {alpha}°)",
     "{name}: ⌀{d} {stahl}": "{name}: ⌀{d} {stahl}",
+    "Das sind die äussersten Werte. Gerechnet sind alle {n} Stellen.":
+        "Questi sono i valori estremi. Sono calcolate tutte le {n} posizioni.",
+    (
+        "Je Kombination des Systems die massgebenden Stellen der Stäbe: grösstes und kleinstes "
+        "M_y, M_z und N, grösstes |V_z|, |V_y| und |T|, je mit den übrigen Schnittgrössen dort. "
+        "Jede ist ein Lastfall der Nachweise, für die ihre Kombination gilt, neben den eigenen; "
+        "gezeigt wird der massgebende."):
+        (
+            "Per ogni combinazione del sistema, le posizioni determinanti [Stab:dei]: M_y, M_z e N"
+            " massimi e minimi, |V_z|, |V_y| e |T| massimi, ciascuno con [Schnittgrösse:i] "
+            "restanti in quel punto. Ognuna è [Lastfall:un] [Nachweis:dei] per cui vale la sua "
+            "combinazione, accanto ai propri; è mostrato quello determinante."),
+    (
+        "häufige Stellen gehen in das Fliessen, quasi-ständige in die Stahlspannung aus der "
+        "Rissbreite; seltene zählen am Querschnitt nicht. Hat das System eine Art nicht, bleibt "
+        "der Anteil der Tragsicherheit"):
+        (
+            "le posizioni frequenti entrano nello snervamento, quelle quasi permanenti [Spannung:nel] "
+            "dell’acciaio [Rissbreite:dal]; quelle rare non contano per [Querschnitt:il]. Se al "
+            "sistema manca un tipo, resta la quota [Tragsicherheit:del]"),
+    "ihre Stellen sind Lastfälle jedes Nachweises der Tragsicherheit":
+        "le loro posizioni sono [Lastfall:pl] di ogni [Nachweis:sg] [Tragsicherheit:del]",
+    "{n} weitere {n:Stelle|Stellen} aus dem Balkensystem gerechnet":
+        "{n} {n:altra posizione|altre posizioni} [Balkensystem:del] {n:calcolata|calcolate}",
 }

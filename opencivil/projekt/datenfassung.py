@@ -408,7 +408,10 @@ def art_der_kombinationen(roh: Any) -> Tuple[Any, List[str]]:
     bleiben alle von Hand, und sie rechnet wie vorher. Eine Kombination eines
     Balkensystems oder einer Decke sagt neu, wofuer sie gilt; das folgt aus
     ihren Beiwerten -- hoechstens 1.0 und einer davon genau 1.0 heisst
-    Gebrauch, seltene Lastfaelle --, und ein Satz sagt es.
+    Gebrauch, seltene Lastfaelle --, und ein Satz sagt es. Hat ein Bauteil
+    nur solche, bleiben sie Tragsicherheit: seine Lasten sind dann oft schon
+    Bemessungswerte, und als Gebrauch fielen sie aus den Nachweisen der
+    Querschnittsanalyse (:func:`stellen_nach_art`).
     """
     if not isinstance(roh, Mapping):
         return roh, []
@@ -422,8 +425,10 @@ def art_der_kombinationen(roh: Any) -> Tuple[Any, List[str]]:
         if not isinstance(e, Mapping) or not isinstance(e.get("kombinationen"), list):
             return e
         neu = [mit_art(k) for k in e["kombinationen"]]
-        if neu != e["kombinationen"]:
-            namen.append(benannter_ort(was, e))
+        if neu == e["kombinationen"] or all(k.get("art") == "selten" for k in neu
+                                            if isinstance(k, Mapping)):
+            return e
+        namen.append(benannter_ort(was, e))
         return {**e, "kombinationen": neu}
 
     projekte = [{**p, **{liste: [eintrag(e, was) for e in p[liste]] for liste, was in _MIT_ART.items()
@@ -433,8 +438,8 @@ def art_der_kombinationen(roh: Any) -> Tuple[Any, List[str]]:
         return {**roh, "projekte": projekte}, []
     return {**roh, "projekte": projekte}, [T(
         "{namen}: Eine Kombination sagt jetzt, wofür sie gilt. Die mit Beiwerten bis 1.0 stehen "
-        "unter Gebrauch, selten, die übrigen unter Tragsicherheit. An den Ergebnissen ändert das "
-        "nichts.", namen=aufgezaehlt(namen))]
+        "unter Gebrauch, selten, die übrigen unter Tragsicherheit. Die Beiwerte bleiben.",
+        namen=aufgezaehlt(namen))]
 
 
 def eigene_umhuellende(roh: Any) -> Tuple[Any, List[str]]:
@@ -445,6 +450,37 @@ def eigene_umhuellende(roh: Any) -> Tuple[Any, List[str]]:
     eine Umhuellende.
     """
     return roh, []
+
+
+def stellen_nach_art(roh: Any) -> Tuple[Any, List[str]]:
+    """
+    Der Uebergang zu den Stellen je Art der Kombination (2026-12-22): eine
+    Querschnittsanalyse nimmt aus ihrem Balkensystem als Lastfaelle nur noch
+    die Kombinationen der Tragsicherheit; bis dahin war jede einer. An der
+    Form aendert sich nichts. Ein Satz nennt die Analysen, deren System
+    Kombinationen des Gebrauchs hat.
+    """
+    if not isinstance(roh, Mapping):
+        return roh, []
+    namen: List[str] = []
+    for p in roh.get("projekte", []):
+        if not isinstance(p, Mapping):
+            continue
+        mit_gebrauch = {
+            s.get("kennung") for liste in ("balkensysteme", "balkensysteme3d")
+            for s in p.get(liste) or [] if isinstance(s, Mapping)
+            and (s.get("automatisch") or any(k.get("art", "tragsicherheit") != "tragsicherheit"
+                                             for k in s.get("kombinationen") or []))}
+        namen += [benannter_ort(T("Querschnittsanalyse"), a)
+                  for a in p.get("querschnittsanalysen") or [] if isinstance(a, Mapping)
+                  and (a.get("aus_system") or {}).get("system") in mit_gebrauch]
+    if not namen:
+        return roh, []
+    return roh, [T(
+        "{namen}: Aus dem Balkensystem kommen als Lastfälle nur noch die Kombinationen der "
+        "Tragsicherheit. Häufige und quasi-ständige gehen in die Stahlspannungen, seltene in "
+        "keinen Nachweis des Querschnitts. Bisher galt jede als Tragsicherheit.",
+        namen=aufgezaehlt(namen))]
 
 
 #: Die Uebergaenge, der erste von Datenfassung 0 nach 1.
@@ -465,6 +501,7 @@ UEBERGAENGE: Tuple[Uebergang, ...] = (
     Uebergang(bauart_der_stuetzmauern),
     Uebergang(art_der_kombinationen),
     Uebergang(eigene_umhuellende),
+    Uebergang(stellen_nach_art),
 )
 
 #: Die Datenfassung von heute -- so viele Uebergaenge gibt es.

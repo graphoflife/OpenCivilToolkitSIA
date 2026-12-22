@@ -22,12 +22,14 @@ from __future__ import annotations
 import math
 from abc import abstractmethod
 from dataclasses import dataclass, field, replace
-from typing import Any, Callable, Dict, Iterable, List, Mapping, Optional, Sequence, Tuple, Union
+from typing import (
+    Any, Callable, Dict, FrozenSet, Iterable, List, Mapping, Optional, Sequence, Tuple, Union,
+)
 
 from opencivil.core import latex as tex
 from opencivil.core.berechnung import Ausfuehrung, Berechnung, BerechnungsFehler, Eingaben
 from opencivil.core.einheiten import EINHEITSLOS, Groesse
-from opencivil.core.protokoll import Protokoll
+from opencivil.core.protokoll import Protokoll, TextBlock, TitelBlock
 from opencivil.core.sprache import T, verbunden
 from opencivil.core.wahl import Wahl
 from opencivil.core.wert import Wert, WertDef, grad_als_text
@@ -554,6 +556,21 @@ def massgebend(urteile: Iterable[NachweisUrteil]) -> Optional[NachweisUrteil]:
     return min(urteile, key=lambda u: (u.stand.rang, u.erfuellungsgrad.si), default=None)
 
 
+@dataclass(frozen=True)
+class Sammlung:
+    """
+    Faelle, die ein Nachweis alle rechnet, von denen er aber nur den
+    massgebenden zeigt -- die Stellen eines Balkensystems, dessen
+    Kombinationen sich selbst bilden, sind rasch hundert. Gesetzt vom
+    Aufbau (:attr:`Nachweis.sammlung`), denn der Nachweis weiss nicht, woher
+    seine Faelle kommen.
+    """
+
+    namen: FrozenSet[str]
+    satz: Callable[[int], str]
+    """Zur Zahl der gerechneten Faelle der Satz, der beim massgebenden steht."""
+
+
 class Nachweis(Berechnung):
     """
     Vergleicht Einwirkung und Widerstand und faellt ein Urteil.
@@ -593,6 +610,9 @@ class Nachweis(Berechnung):
 
     ART: str = ""
     """Das Kurzzeichen der Nachweisart in jedem Urteil -- siehe :attr:`NachweisUrteil.art`."""
+
+    sammlung: Optional[Sammlung] = None
+    """Von welchen seiner Faelle er nur den massgebenden zeigt -- ``None``: er zeigt jeden."""
 
     richtung = None
     """Die Tragrichtung, in der nachgewiesen wird -- ``None``, wo es keine gibt."""
@@ -705,7 +725,39 @@ class Nachweis(Berechnung):
             und dem Befund
         """
 
+    def _nur_massgebende(self, p: Protokoll, ab: int,
+                         urteile: Sequence[NachweisUrteil]) -> List[NachweisUrteil]:
+        """
+        Die Faelle der :attr:`sammlung` auf den massgebenden zusammenziehen,
+        je Art von Urteil: die Urteile sind Teile einer Frage
+        (:attr:`NachweisUrteil.sammel`), und von den Bloecken ab ``ab``
+        bleiben neben denen der uebrigen Faelle nur seine, mit dem Satz, wie
+        viele gerechnet sind.
+        """
+        namen = self.sammlung.namen
+        heraus = [replace(u, sammel=True, frage=u.art) if u.fall in namen else u for u in urteile]
+        fragen: Dict[str, List[NachweisUrteil]] = {}
+        for u in heraus:
+            if u.fall in namen and not u.still:
+                fragen.setdefault(u.frage, []).append(u)
+        zeigen = {massgebend(gruppe).fall for gruppe in fragen.values()}
+        anzahl = len({u.fall for gruppe in fragen.values() for u in gruppe})
+        if anzahl <= len(zeigen):
+            return heraus
+        bloecke = p.bloecke[ab:]
+        del p.bloecke[ab:]
+        offen = set(zeigen)
+        for block in bloecke:
+            if block.fall in namen and block.fall not in zeigen:
+                continue
+            p.bloecke.append(block)
+            if block.fall in offen and isinstance(block, TitelBlock):
+                offen.discard(block.fall)
+                p.bloecke.append(TextBlock(self.sammlung.satz(anzahl)))
+        return heraus
+
     def rechne(self, e: Eingaben, p: Protokoll) -> Ausfuehrung:
+        ab = len(p.bloecke)
         pruefung = self.pruefe(e, p)
         # Der Namensraum wird hier gestempelt und nicht von den Unterklassen
         # mitgegeben: er ist immer derselbe, naemlich der des Nachweises.
@@ -719,6 +771,8 @@ class Nachweis(Berechnung):
                 u, raum=self.id, langname=langname,
                 name=u.name or self.urteilsname(langname, u.fall),
                 still=self.still or u.still))
+        if self.sammlung is not None:
+            urteile = self._nur_massgebende(p, ab, urteile)
         # Der Grad eines Urteils ist zugleich die Ausgabe, die es traegt: die
         # Pruefung nennt ihn einmal, im Urteil. Vorher schrieb sie ihn zweimal.
         ausgaben = {**pruefung.ausgaben, **{u.ziel: u.erfuellungsgrad for u in urteile if u.ziel}}

@@ -1,5 +1,5 @@
 ---
-erzeugt: 75387c0b199b
+erzeugt: 8d979af3f192
 art: modul
 tags: [modul]
 ---
@@ -207,6 +207,10 @@ demselben Querschnitt.
 
 Die Einwirkung steht so da, wie nachgewiesen: mit der Laengszugkraft aus
 Querkraft und Torsion, wo sie zugeschaltet ist.
+
+Von den Stellen eines Balkensystems stehen nur die da, die in einem der
+beiden Nachweise massgebend sind, wie in deren Herleitung; `weitere`
+zaehlt die uebrigen.
 
 Ein Querschnitt ohne Interaktionsdiagramm – aus Holz oder Stahl – hat
 weder die Flaeche noch Lastfaelle; `ohne_diagramm` sagt in einem Satz,

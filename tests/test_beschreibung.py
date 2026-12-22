@@ -59,7 +59,9 @@ class TestProjektBeschreibung(unittest.TestCase):
         pfahl = [u for u in laut if u.raum.startswith("pfahl.t1.")]
         haus = [u for u in laut if u.raum.startswith("erdbeben.h1.")]
         self.assertEqual(sorted(u.art for u in platte), ["KR"] * 6 + ["M-N", "M-N", "M-N", "w"])
-        self.assertEqual(sorted(u.art for u in unterzug), ["M-N", "V+T"])
+        # Der eigene Lastfall, dazu aus dem Rahmen je zwei Stellen der GZT und der quasi-ständigen.
+        self.assertEqual(sorted(u.art for u in unterzug),
+                         ["M-N"] * 3 + ["V+T"] * 2 + ["σ_s,w"] * 2)
         self.assertEqual(sorted(u.art for u in fundament), ["GB", "GL", "KF"])
         self.assertEqual([u.art for u in setzung], ["s"])
         self.assertEqual(sorted(u.art for u in pfahl),

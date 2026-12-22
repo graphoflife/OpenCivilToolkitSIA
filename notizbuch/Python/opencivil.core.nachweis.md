@@ -1,5 +1,5 @@
 ---
-erzeugt: 264a51cd2535
+erzeugt: f87605a69363
 art: modul
 tags: [modul]
 ---
@@ -415,6 +415,22 @@ Bis 2026-12-10 ordnete nur die Mauerwerk-App nach dem Stand; der Rest
 nahm den kleinsten Grad, und ein offenes Urteil, Grad null, verdeckte
 dort ein verfehltes.
 
+### Sammlung
+
+```python
+@dataclass(frozen=True)
+class Sammlung
+```
+
+Faelle, die ein Nachweis alle rechnet, von denen er aber nur den
+massgebenden zeigt – die Stellen eines Balkensystems, dessen
+Kombinationen sich selbst bilden, sind rasch hundert. Gesetzt vom
+Aufbau ([[opencivil.core.nachweis#Nachweis|Nachweis.sammlung]]), denn der Nachweis weiss nicht, woher
+seine Faelle kommen.
+
+- `namen: FrozenSet[str]`
+- `satz: Callable[[int], str]` – Zur Zahl der gerechneten Faelle der Satz, der beim massgebenden steht.
+
 ### Nachweis
 
 ```python
@@ -432,6 +448,7 @@ Nachweis, die Loesung haelt fest, wie er ausging.
 - `still: bool = False` – Ob der Nachweis mitrechnet, ohne in die Herleitung zu kommen. Ausgeschaltete Nachweise verschwinden nicht, sie werden still: gerechnet wird weiter, in der Zusammenfassung stehen sie nicht, und wenn einer von ihnen nicht aufgeht, steht darunter ein Hinweis. Das ist der Unterschied zwischen «interessiert mich gerade nicht» und «gilt nicht» – und nur das erste trifft auf einen Schalter zu, den jemand umgelegt hat.
 - `LANGNAME: str = ''` – Wie der Nachweis in der Zusammenfassung heisst, Spalte «Nachweis». Leer: sein Thema. Getrennt vom Thema, weil beide anders ordnen. Die Formelsammlung ordnet nach dem, was gerechnet wird – «Zwängung auf Biegung». Die Zusammenfassung ordnet nach der Frage, die beantwortet wird – «Risse: Zwängung Biegung», bei den anderen Rissnachweisen.
 - `ART: str = ''` – Das Kurzzeichen der Nachweisart in jedem Urteil – siehe [[opencivil.core.nachweis#NachweisUrteil|NachweisUrteil.art]].
+- `sammlung: Optional[Sammlung] = None` – Von welchen seiner Faelle er nur den massgebenden zeigt – `None`: er zeigt jeden.
 - `richtung = None` – Die Tragrichtung, in der nachgewiesen wird – `None`, wo es keine gibt.
 
 #### Nachweis.langname
@@ -527,6 +544,18 @@ einen Befund, wo jemand nach dem Lauf mehr lesen will als Zahlen.
 
 :return: [[opencivil.core.berechnung#Ausfuehrung|Ausfuehrung]] mit `{Wert-ID: Groesse}`, den Urteilen
 und dem Befund
+
+#### Nachweis._nur_massgebende
+
+```python
+def _nur_massgebende(self, p: Protokoll, ab: int, urteile: Sequence[NachweisUrteil]) -> List[NachweisUrteil]
+```
+
+Die Faelle der [[opencivil.core.nachweis#Nachweis|sammlung]] auf den massgebenden zusammenziehen,
+je Art von Urteil: die Urteile sind Teile einer Frage
+([[opencivil.core.nachweis#NachweisUrteil|NachweisUrteil.sammel]]), und von den Bloecken ab `ab`
+bleiben neben denen der uebrigen Faelle nur seine, mit dem Satz, wie
+viele gerechnet sind.
 
 #### Nachweis.rechne
 
@@ -702,6 +731,7 @@ Das Urteil eines Teils: sein Grad, sein Name, Ausgang und Begruendung.
 - [[opencivil.pfahl.achse]]
 - [[opencivil.pfahl.innen_quer]]
 - [[opencivil.pfahl.quer]]
+- [[opencivil.projekt.aufbau.aus_system]]
 - [[opencivil.projekt.aufbau.kern]]
 - [[opencivil.stuetzmauer.baugrund]]
 - [[opencivil.stuetzmauer.beton]]

@@ -1,6 +1,6 @@
 # Beispiel
 
-432 calculations carried out, 573 values determined.
+433 calculations carried out, 584 values determined.
 
 ## Derivation
 
@@ -1186,6 +1186,34 @@ $$
 | Wall 3 | $(250;\ 550) \rightarrow (50;\ 550)$ | $200$ | $100$ | $1 \times \varnothing 10\ @\ 150$ | $524$ |
 | Wall 4 | $(50;\ 550) \rightarrow (50;\ 50)$ | $500$ | $100$ | $1 \times \varnothing 10\ @\ 150$ | $524$ |
 
+### Locations from the beam system
+
+From the beam system “Rahmen”: the members with this cross-section analysis as cross-section, L2. For each combination, over these members together, the locations with max M\_y, min M\_y, max M\_z, min M\_z, max N, min N, max \|V\_z\|, max \|V\_y\|, max \|T\| – what is zero everywhere gives none –, each with the other internal forces at the same location. Each one is a load case. Where something jumps, its name states the side – left towards the start of the member, right towards its end –, and if a quantity has its extreme value there on both sides, both count.
+
+Structural safety: their locations go into every verification computed per load case.
+
+Serviceability, quasi-permanent: their locations go into the steel stress check from the crack width.
+
+Combinations under “Serviceability, characteristic” do not go into any verification of this analysis.
+
+> **Assumption:** The axis of the member lies at the centroid of the cross-section, y\_S = 150 mm and z\_S = 300 mm: the internal forces of the system act there, as does every load case of the analysis.
+
+> **Assumption:** The cross-section is viewed from the start of the member, its underside on the dashed fibre: N, V\_z, M\_y and T are those of the system, M\_z and V\_y have the opposite sign (by default, not looked up).
+
+**The governing locations – Structural safety**
+
+| Load case | governing for | $N\ [\mathrm{kN}]$ | $V_y\ [\mathrm{kN}]$ | $V_z\ [\mathrm{kN}]$ | $T\ [\mathrm{kNm}]$ | $M_y\ [\mathrm{kNm}]$ | $M_z\ [\mathrm{kNm}]$ |
+| :--- | :--- | ---: | ---: | ---: | ---: | ---: | ---: |
+| GZT, L2 at x = 2.99 m | max M\_y | $0.00$ | $0.00$ | $0.00$ | $0.00$ | $150.11$ | $0.00$ |
+| GZT, L2 at x = 6.00 m | max \|V\_z\| | $0.00$ | $0.00$ | $-99.65$ | $0.00$ | $0.00$ | $0.00$ |
+
+**The governing locations – Serviceability, quasi-permanent**
+
+| Load case | governing for | $N\ [\mathrm{kN}]$ | $V_y\ [\mathrm{kN}]$ | $V_z\ [\mathrm{kN}]$ | $T\ [\mathrm{kNm}]$ | $M_y\ [\mathrm{kNm}]$ | $M_z\ [\mathrm{kNm}]$ |
+| :--- | :--- | ---: | ---: | ---: | ---: | ---: | ---: |
+| Quasi-permanent, L2 at x = 3.04 m | max M\_y | $0.00$ | $0.00$ | $0.00$ | $0.00$ | $107.03$ | $0.00$ |
+| Quasi-permanent, L2 at x = 0.00 m | min M\_y, max \|V\_z\| | $0.00$ | $0.00$ | $74.58$ | $0.00$ | $-6.48$ | $0.00$ |
+
 **Shear force via the springs of the walls**
 
 $$
@@ -1279,6 +1307,61 @@ $$
 | $\Delta N = \sum \vert q\vert \, l \cot\alpha$ | $311.8$ | kN |
 | $\Delta M_y = -\sum \Delta N_i (z_i - z_S)$ | $0.0$ | kNm |
 | $\Delta M_z = -\sum \Delta N_i (y_i - y_S)$ | $-13.0$ | kNm |
+
+For each wall ΔN\_i = \|q\|·l·cot α, half in each chord (SIA 262:2025, 4.3.3.4.11, (51); 4.3.5.4).
+
+#### GZT, L2 at x = 6.00 m
+
+**Action**
+
+| Action | Value |  |
+| :--- | ---: | :--- |
+| V\_y,Ed | $0.0$ | kN |
+| V\_z,Ed | $-99.6$ | kN |
+| T\_Ed | $0.0$ | kNm |
+
+**Offset: moment of the shear force components about the centroid**
+
+$$
+\Delta T = \sum_i V_i \cdot r_i = 0\,\mathrm{kNm}
+$$
+
+**What the cells carry**
+
+$$
+T_{Zellen} = T_{Ed} - \Delta T = 0\,\mathrm{kNm} - \left(0\,\mathrm{kNm}\right) = 0\,\mathrm{kNm}
+$$
+
+**Circulating shear flow of the cells (Bredt)**
+
+| Cell | $A_k\ [\mathrm{mm}^2]$ | $q_k\ [\mathrm{kN/m}]$ |
+| :--- | ---: | ---: |
+| Cell 1 | $100000$ | $0.0$ |
+
+**For each wall: spring force, total force, resistance**
+
+| Wall | $V_i\ [\mathrm{kN}]$ | $V_{Ed}\ [\mathrm{kN}]$ | $\alpha\ [{}^{\circ}]$ | $V_{Rd,s}\ [\mathrm{kN}]$ | $V_{Rd,c}\ [\mathrm{kN}]$ | $V_{Rd}\ [\mathrm{kN}]$ | $\alpha_{eff}$ |
+| :--- | ---: | ---: | ---: | ---: | ---: | ---: | ---: |
+| Wall 1 | $0.0$ | $0.0$ | $30$ | $78.9$ | $95.3$ | $78.9$ | $\infty$ |
+| Wall 2 | $-49.8$ | $49.8$ | $30$ | $197.2$ | $238.2$ | $197.2$ | $3.96$ |
+| Wall 3 | $0.0$ | $0.0$ | $30$ | $78.9$ | $95.3$ | $78.9$ | $\infty$ |
+| Wall 4 | $49.8$ | $49.8$ | $30$ | $197.2$ | $238.2$ | $197.2$ | $3.96$ |
+
+Governing: Wall 2.
+
+**Degree of compliance**
+
+$$
+\alpha_{eff,V,\text{GZT, L2 bei x = 6.00 m}} = \frac{V_{Rd}}{V_{Ed}} = \frac{197.2\,\mathrm{kN}}{49.8\,\mathrm{kN}} = 3.96 \quad \Rightarrow \quad \text{satisfied}
+$$
+
+**Longitudinal tensile force from the compression field of the walls, per wall at its centre**
+
+| Longitudinal tensile force | Value |  |
+| :--- | ---: | :--- |
+| $\Delta N = \sum \vert q\vert \, l \cot\alpha$ | $172.6$ | kN |
+| $\Delta M_y = -\sum \Delta N_i (z_i - z_S)$ | $0.0$ | kNm |
+| $\Delta M_z = -\sum \Delta N_i (y_i - y_S)$ | $0.0$ | kNm |
 
 For each wall ΔN\_i = \|q\|·l·cot α, half in each chord (SIA 262:2025, 4.3.3.4.11, (51); 4.3.5.4).
 
@@ -1391,6 +1474,178 @@ $$
 
 $$
 \alpha_{eff,\text{Feld}} = \frac{M_{Rd}}{M_{Ed}} = \frac{201.1\,\mathrm{kNm}}{150.6\,\mathrm{kNm}} = 1.34 \quad \Rightarrow \quad \text{satisfied}
+$$
+
+#### GZT, L2 at x = 2.99 m
+
+Governing among 2 locations from the beam system: all are computed, only this one is written out.
+
+**Action**
+
+| Action | Value |  |
+| :--- | ---: | :--- |
+| N\_Ed | $0.0$ | kN |
+| M\_y,Ed | $150.1$ | kNm |
+| M\_z,Ed | $0.0$ | kNm |
+| ΔN from shear force and torsion | $0.0$ | kN |
+| ΔM\_y | $0.0$ | kNm |
+| ΔM\_z | $0.0$ | kNm |
+| N (verified) | $0.0$ | kN |
+| M\_y (verified) | $150.1$ | kNm |
+| M\_z (verified) | $0.0$ | kNm |
+
+ΔN and ΔM are computed for this load case under “Shear force and torsion”; only the governing one is written out there.
+
+Failure state: direction of tension n = (0.000; -1.000), -90.0° to the y-axis. The neutral axis is perpendicular to the direction of tension, 208.1 mm on the compression side of the centroid.
+
+**Strain plane**
+
+| $\varepsilon_0\ [\text{‰}]$ | $\kappa\ [\mathrm{1/m}]$ |
+| ---: | ---: |
+| $7.929$ | $0.03810$ |
+
+**Forces in the failure state – concrete as a resultant, reinforcement per element**
+
+| Part | $F\ [\mathrm{kN}]$ | $y\ [\mathrm{mm}]$ | $z\ [\mathrm{mm}]$ | $\varepsilon\ [\text{‰}]$ | $\sigma\ [\mathrm{N/mm^2}]$ |
+| :--- | ---: | ---: | ---: | ---: | ---: |
+| C30/37 | $-478.7$ | $150.0$ | $559.4$ | – | – |
+| Line 1 | $546.4$ | $150.0$ | $50.0$ | $17.45$ | $435$ |
+| Line 2 | $-67.7$ | $150.0$ | $550.0$ | $-1.60$ | $-319$ |
+
+**Check: axial force**
+
+$$
+N_{Rd} = \sum F_i = 0\,\mathrm{kN}
+$$
+
+**Check: moment about y**
+
+$$
+M_{y,Rd} = -\sum F_i \cdot (z_i - z_S) = 277.7\,\mathrm{kNm}
+$$
+
+**Check: moment about z**
+
+$$
+M_{z,Rd} = -\sum F_i \cdot (y_i - y_S) = 0\,\mathrm{kNm}
+$$
+
+**Resistance in the direction of the action**
+
+$$
+M_{Rd} = \sqrt{M_{y,Rd}^{2} + M_{z,Rd}^{2}} = \sqrt{\left(277.7\,\mathrm{kNm}\right)^{2} + \left(0\,\mathrm{kNm}\right)^{2}} = 277.7\,\mathrm{kNm}
+$$
+
+**Degree of compliance**
+
+$$
+\alpha_{eff,\text{GZT, L2 bei x = 2.99 m}} = \frac{M_{Rd}}{M_{Ed}} = \frac{277.7\,\mathrm{kNm}}{150.1\,\mathrm{kNm}} = 1.85 \quad \Rightarrow \quad \text{satisfied}
+$$
+
+### Steel stress under quasi-permanent action
+
+**Calculation options**
+
+$$
+\varphi = 0 \qquad \text{characteristic}\ f_{ck},\ f_{yk} \qquad \text{Precise, without simplification}
+$$
+
+**Permissible steel stress (normal requirement)** *(SIA 262:2025, table 17)*
+
+$$
+\sigma_{s,adm} = f_{yk} = 500\,\mathrm{N}/\mathrm{mm}^{2}
+$$
+
+#### Which values are used
+
+**Effective modulus of elasticity C30/37** *(SIA 262:2025, 3.1.2.6.1, (12))*
+
+$$
+E_{c,eff} = \frac{E_{cm}}{1 + \varphi} = \frac{33620\,\mathrm{N}/\mathrm{mm}^{2}}{1 + 0} = 33620\,\mathrm{N}/\mathrm{mm}^{2}
+$$
+
+**Constitutive laws in the service state, C30/37: parabola coefficient** *(SIA 262:2025, 4.2.1.6, (27); lower bound 1 by default)*
+
+$$
+k_{\sigma} = \max\left(1;\ \frac{E_{c,eff}}{400 \cdot f_{ck}}\right) = \max\left(1;\ \frac{33620\,\mathrm{N}/\mathrm{mm}^{2}}{400 \cdot 30\,\mathrm{N}/\mathrm{mm}^{2}}\right) = 2.8
+$$
+
+**Constitutive laws in the service state, C30/37: Concrete, parabola-rectangle** *(SIA 262:2025, 4.2.1.5, figure 12; 4.2.1.6, (27))*
+
+$$
+\sigma_c(\varepsilon_c) = \begin{cases} -f_{ck} \cdot \dfrac{k_\sigma\,\eta - \eta^2}{1 + (k_\sigma - 2)\,\eta} & 0 \le |\varepsilon_c| \le \varepsilon_{c1d},\ \eta = \dfrac{|\varepsilon_c|}{\varepsilon_{c1d}} \\[2ex] -f_{ck} & \varepsilon_{c1d} < |\varepsilon_c| \le \varepsilon_{c2d} \\[1ex] 0 & |\varepsilon_c| > \varepsilon_{c2d} \quad (\text{beyond the ultimate compressive strain}) \\[1ex] 0 & \varepsilon_c > 0 \quad (\text{tension, cracked}) \end{cases}
+$$
+
+**Constitutive laws in the service state, C30/37: Values of concrete**
+
+$$
+f_{ck} = 30\,\mathrm{N}/\mathrm{mm}^{2} \quad \varepsilon_{c1d} = 2\,\text{‰} \quad \varepsilon_{c2d} = 3.5\,\text{‰}
+$$
+
+**Constitutive laws in the service state, B500B: Steel, bilinear** *(SIA 262:2025, 4.2.2.2, figure 16; 4.2.2.5)*
+
+$$
+\sigma_s(\varepsilon_s) = \begin{cases} \min(E_s\,\varepsilon_s;\ f_{yk}) & 0 \le \varepsilon_s \le \varepsilon_{ud} \\[1ex] \max(E_s\,\varepsilon_s;\ -f_{yk}^{-}) & -\varepsilon_{ud} \le \varepsilon_s < 0 \\[1ex] 0 & |\varepsilon_s| > \varepsilon_{ud} \quad (\text{beyond the ultimate strain}) \end{cases}
+$$
+
+**Constitutive laws in the service state, B500B: Values of the steel**
+
+$$
+f_{yk} = 500\,\mathrm{N}/\mathrm{mm}^{2} \quad f_{yk}^{-} = 500\,\mathrm{N}/\mathrm{mm}^{2} \quad E_s = 200000\,\mathrm{N}/\mathrm{mm}^{2} \quad \varepsilon_{ud} = 4.5\,\%
+$$
+
+#### How the strain plane is found
+
+**Strain plane and inner forces** *(SIA 262:2025, 4.3.2.3)*
+
+$$
+\varepsilon(y, z) = \varepsilon_0 + \kappa \cdot v \qquad v = n_y (y - y_S) + n_z (z - z_S) \qquad N = \int_A \sigma\,\mathrm{d}A \qquad M_y = -\int_A \sigma\,(z - z_S)\,\mathrm{d}A \qquad M_z = -\int_A \sigma\,(y - y_S)\,\mathrm{d}A
+$$
+
+#### Quasi-permanent load case – Quasi-permanent, L2 at x = 3.04 m
+
+Governing among 2 locations from the beam system: all are computed, only this one is written out.
+
+**Action**
+
+$$
+N_{Ed,\text{quasi-ständig}} = 0.0\ \mathrm{kN} \qquad M_{y,Ed,\text{quasi-ständig}} = 107.0\ \mathrm{kNm} \qquad M_{z,Ed,\text{quasi-ständig}} = 0.0\ \mathrm{kNm}
+$$
+
+**Strain plane found: tension direction, strain at the centroid, curvature**
+
+$$
+\psi = -90.0^\circ \qquad \varepsilon_0 = 0.3375\,\text{‰} \qquad \kappa = 0.00203\,\mathrm{m}^{-1}
+$$
+
+**Check: the plane produces the action**
+
+$$
+N_{int} = 0\,\mathrm{kN} \;\checkmark \qquad M_{y,int} = 107\,\mathrm{kNm} \;\checkmark \qquad M_{z,int} = 0\,\mathrm{kNm} \;\checkmark
+$$
+
+**Reinforcement in tension, per element the most unfavourable bar**
+
+| Element | $\varepsilon_s\ [‰]$ | $\sigma_s\ [\mathrm{N/mm^2}]$ | $\sigma_{s,adm}\ [\mathrm{N/mm^2}]$ |
+| :--- | ---: | ---: | ---: |
+| Line 1 | $0.845$ | $169$ | $500$ |
+
+Governing: Line 1 (y = 50 mm, z = 50 mm).
+
+**Largest tensile stress in the reinforcement**
+
+$$
+\sigma_s = 169\,\mathrm{N}/\mathrm{mm}^{2} \quad \le \quad \sigma_{s,adm} = 500\,\mathrm{N}/\mathrm{mm}^{2}
+$$
+
+**Degree of compliance**
+
+$$
+\begin{aligned}
+  \alpha_{eff,\sigma,w,\text{Quasi-ständig, L2 bei x = 3.04 m}} &= \frac{\sigma_{s,adm}}{\sigma_s} \\
+  &= \frac{500\,\mathrm{N}/\mathrm{mm}^{2}}{169\,\mathrm{N}/\mathrm{mm}^{2}} \\
+  &= 2.96 \quad \Rightarrow \quad \text{satisfied}
+\end{aligned}
 $$
 
 ### Key figures
@@ -2479,6 +2734,72 @@ $$
 | $\sum F_x$ | $12.000$ | $-12.000$ | $0.000$ | kN |
 | $\sum F_z$ | $-165.000$ | $165.000$ | $0.000$ | kN |
 | $\sum M_0$ | $-519.000$ | $519.000$ | $0.000$ | kNm |
+
+#### Combination “Quasi-permanent”
+
+1 · Eigengewicht + 1 · Auflast
+
+**Load vector (kN, kNm) and solution (m, rad)**
+
+$$
+\mathbf{F} = \begin{bmatrix} 0 \\ -78.00 \\ -73.50 \\ 0 \\ -78.00 \\ 73.50 \\ 0 \\ 0 \end{bmatrix} \qquad \mathbf{x} = \mathbf{K}^{-1} \cdot \mathbf{F} = \begin{bmatrix} 0.002285 \\ -1.045 \cdot 10^{-4} \\ -0.001143 \\ 0.002285 \\ -1.017 \cdot 10^{-4} \\ 0.001179 \\ -5.713 \cdot 10^{-4} \\ -5.713 \cdot 10^{-4} \end{bmatrix}
+$$
+
+**Displacements of the nodes**
+
+| Nodes | $u_x\ [\mathrm{mm}]$ | $u_z\ [\mathrm{mm}]$ | $\varphi\ [\mathrm{mrad}]$ |
+| ---: | ---: | ---: | ---: |
+| K1 | $0.00$ | $0.00$ | $0.000$ |
+| K2 | $2.29$ | $-0.10$ | $-1.143$ |
+| K3 | $2.29$ | $-0.10$ | $1.179$ |
+| K4 | $0.00$ | $0.00$ | $-0.571$ |
+
+**Internal forces at the ends of the members**
+
+| Member | $N_{a}\ [\mathrm{kN}]$ | $V_{a}\ [\mathrm{kN}]$ | $M_{a}\ [\mathrm{kNm}]$ | $N_{b}\ [\mathrm{kN}]$ | $V_{b}\ [\mathrm{kN}]$ | $M_{b}\ [\mathrm{kNm}]$ |
+| ---: | ---: | ---: | ---: | ---: | ---: | ---: |
+| L1 | $-83.6$ | $0.0$ | $-6.5$ | $-74.6$ | $0.0$ | $-6.5$ |
+| L2 | $0.0$ | $74.6$ | $-6.5$ | $0.0$ | $-72.4$ | $0.0$ |
+| L3 | $-72.4$ | $0.0$ | $0.0$ | $-81.4$ | $0.0$ | $0.0$ |
+
+**Support reactions, acting on the structure**
+
+| Support | $R_x\ [\mathrm{kN}]$ | $R_z\ [\mathrm{kN}]$ | $M\ [\mathrm{kNm}]$ |
+| ---: | ---: | ---: | ---: |
+| A1 (K1) | $0.0$ | $83.6$ | $6.5$ |
+| A2 (K4) | $0.0$ | $81.4$ | $0.0$ |
+
+**Extreme values**
+
+| Member | Quantity | smallest | $x\ [\mathrm{m}]$ | largest | $x\ [\mathrm{m}]$ |
+| ---: | ---: | ---: | ---: | ---: | ---: |
+| L1 | $N$ | $-83.6\ \mathrm{kN}$ | $0.00$ | $-74.6\ \mathrm{kN}$ | $4.00$ |
+| L1 | $V$ | $0.0\ \mathrm{kN}$ | $0.00$ | $0.0\ \mathrm{kN}$ | $0.00$ |
+| L1 | $M$ | $-6.5\ \mathrm{kNm}$ | $0.00$ | $-6.5\ \mathrm{kNm}$ | $0.00$ |
+| L1 | $w$ | $-0.57\ \mathrm{mm}$ | $2.00$ | $0.00\ \mathrm{mm}$ | $0.00$ |
+| L2 | $N$ | $0.0\ \mathrm{kN}$ | $0.00$ | $0.0\ \mathrm{kN}$ | $0.00$ |
+| L2 | $V$ | $-72.4\ \mathrm{kN}$ | $6.00$ | $74.6\ \mathrm{kN}$ | $0.00$ |
+| L2 | $M$ | $-6.5\ \mathrm{kNm}$ | $0.00$ | $107.0\ \mathrm{kNm}$ | $3.04$ |
+| L2 | $w$ | $0.00\ \mathrm{mm}$ | $0.00$ | $2.20\ \mathrm{mm}$ | $3.02$ |
+| L3 | $N$ | $-81.4\ \mathrm{kN}$ | $4.00$ | $-72.4\ \mathrm{kN}$ | $0.00$ |
+| L3 | $V$ | $0.0\ \mathrm{kN}$ | $0.00$ | $0.0\ \mathrm{kN}$ | $0.00$ |
+| L3 | $M$ | $0.0\ \mathrm{kNm}$ | $0.00$ | $0.0\ \mathrm{kNm}$ | $0.00$ |
+| L3 | $w$ | $0.00\ \mathrm{mm}$ | $0.00$ | $0.00\ \mathrm{mm}$ | $0.00$ |
+
+**Deflection from the supports**
+
+| Span | $L\ [\mathrm{m}]$ | Member | $x\ [\mathrm{m}]$ | $w\ [\mathrm{mm}]$ | $L/\vert w\vert $ |
+| ---: | ---: | ---: | ---: | ---: | ---: |
+| L2 | $6.00$ | L2 | $3.02$ | $2.20$ | $2731$ |
+| L1 | $4.00$ | L1 | $2.00$ | $-0.57$ | $7001$ |
+
+**Equilibrium check (moment about the origin)**
+
+|  | Loads | Support | Sum |  |
+| ---: | ---: | ---: | ---: | ---: |
+| $\sum F_x$ | $0.000$ | $0.000$ | $0.000$ | kN |
+| $\sum F_z$ | $-165.000$ | $165.000$ | $0.000$ | kN |
+| $\sum M_0$ | $-495.000$ | $495.000$ | $0.000$ | kNm |
 
 ### Beam system: Frame of a hall
 
@@ -11001,6 +11322,46 @@ $$
 M_{Rd} = \sqrt{M_{y,Rd}^{2} + M_{z,Rd}^{2}}
 $$
 
+### Steel stress from crack width
+
+Under quasi-permanent action, the steel stress limits the crack width – the same limit as for restraint, except that the stress here comes from the loads and not from an imposed deformation. The calculation uses the cracked cross-section: the concrete takes no tension (SIA 262:2025, 4.1.4.1.4), the reinforcement acts in tension and in compression. Each bar in tension is checked against its limit; the one with the smallest degree of compliance governs.
+
+Three choices are in every number below, and all three are interpretation of the standard, not calculation. First, creep: the φ of this chapter is applied. A larger φ softens the concrete, the compression zone grows, the lever arm becomes smaller and the steel stress thus larger; with φ = 0 the stresses decrease and the verification is satisfied more easily. With the rectangular stress block no law depends on the modulus – there φ has no effect.
+
+Second, the constitutive laws: they are used without partial factors. The steel is linear up to f\_yk and then yields; the concrete carries at most f\_ck. For serviceability, the standard requires mean values (SIA 262:2025, 4.4.1.2). It gives no mean value of the yield strength, hence f\_yk. For the concrete it would be f\_cm, which is higher: with f\_ck the concrete reaches its limit earlier, and the steel stress tends to be larger – this is on the safe side. If the plateau of the steel were at f\_yd, every steel stress would stay below it, and a limit above it could never be exceeded.
+
+Third, the limit: the same as for restraint, with f\_yk and, for increased and high requirements, additionally limited by the crack width. Each bar in tension is checked against its own limit, with its diameter and the f\_ctm of the concrete in which it lies; the bar with the smallest degree of compliance governs.
+
+When the reinforcement yields, its stress stays on the plateau while the strain keeps growing. The strain is then compared: ε\_s against ε\_s,adm = σ\_s,adm / E\_s. As long as the steel remains elastic, this is exactly the comparison of stresses; if it yields, the verification fails, and the more clearly the further it is strained.
+
+The plane sought is the one that carries N, M\_y and M\_z at the same time. For a fixed tension direction n it is the same task as for the slab: two nested searches find ε\_0 and κ for which N and the moment about the neutral axis match, both with the Illinois method, a secant that approaches alternately from both sides; both start from the plane found last and narrow down the location from there in growing steps. What remains is the moment along the neutral axis; the tension direction is rotated until it matches too – for a symmetrical cross-section it is perpendicular to the moment, for an unsymmetrical one it is not. The result is verified: the check that the plane produces the action.
+
+If the plane found does not produce the action, there is no plane for it, and the verification says so instead of ticking off the check. This happens where a constitutive law jumps, like the rectangular stress block: with much compression and little moment, the block always lies entirely at one edge and gives more moment than is acting.
+
+**Permissible steel stress (normal requirement)** *(SIA 262:2025, table 17)*
+
+$$
+\sigma_{s,adm} = f_{yk}
+$$
+
+**Effective modulus of elasticity C30/37** *(SIA 262:2025, 3.1.2.6.1, (12))*
+
+$$
+E_{c,eff} = \frac{E_{cm}}{1 + \varphi}
+$$
+
+**Constitutive laws in the service state, C30/37: Concrete, parabola-rectangle** *(SIA 262:2025, 4.2.1.5, figure 12; 4.2.1.6, (27))*
+
+$$
+\sigma_c(\varepsilon_c) = \begin{cases} -f_{ck} \cdot \dfrac{k_\sigma\,\eta - \eta^2}{1 + (k_\sigma - 2)\,\eta} & 0 \le |\varepsilon_c| \le \varepsilon_{c1d},\ \eta = \dfrac{|\varepsilon_c|}{\varepsilon_{c1d}} \\[2ex] -f_{ck} & \varepsilon_{c1d} < |\varepsilon_c| \le \varepsilon_{c2d} \\[1ex] 0 & |\varepsilon_c| > \varepsilon_{c2d} \quad (\text{beyond the ultimate compressive strain}) \\[1ex] 0 & \varepsilon_c > 0 \quad (\text{tension, cracked}) \end{cases}
+$$
+
+**Constitutive laws in the service state, B500B: Steel, bilinear** *(SIA 262:2025, 4.2.2.2, figure 16; 4.2.2.5)*
+
+$$
+\sigma_s(\varepsilon_s) = \begin{cases} \min(E_s\,\varepsilon_s;\ f_{yk}) & 0 \le \varepsilon_s \le \varepsilon_{ud} \\[1ex] \max(E_s\,\varepsilon_s;\ -f_{yk}^{-}) & -\varepsilon_{ud} \le \varepsilon_s < 0 \\[1ex] 0 & |\varepsilon_s| > \varepsilon_{ud} \quad (\text{beyond the ultimate strain}) \end{cases}
+$$
+
 ### Snow and wind
 
 **Reference altitude** *(SIA 261:2020, Annex D)*
@@ -12059,12 +12420,6 @@ $$
 n_r = \frac{h_{eff}}{2} \cdot f_{ct,eff}
 $$
 
-**Permissible steel stress (normal requirement)** *(SIA 262:2025, table 17)*
-
-$$
-\sigma_{s,adm} = f_{yk}
-$$
-
 **What the reinforcement carries at the admissible stress**
 
 $$
@@ -12281,7 +12636,10 @@ $$
 | Verification | Designation | Resistance | Action | $\alpha_{eff}$ |
 | :--- | :--- | ---: | ---: | ---: |
 | Shear force and torsion | Feld | $V_{Rd} = 197.2\,\mathrm{kN}$ | $V_{Ed} = 112.5\,\mathrm{kN}$ | $1.75$ |
+| Shear force and torsion | GZT, L2 at x = 6.00 m | $V_{Rd} = 197.2\,\mathrm{kN}$ | $V_{Ed} = 49.8\,\mathrm{kN}$ | $3.96$ |
 | Bending and axial force | Feld | $M_{Rd} = 201.1\,\mathrm{kNm}$ | $M_{Ed} = 150.6\,\mathrm{kNm}$ | $1.34$ |
+| Bending and axial force | GZT, L2 at x = 2.99 m | $M_{Rd} = 277.7\,\mathrm{kNm}$ | $M_{Ed} = 150.1\,\mathrm{kNm}$ | $1.85$ |
+| Cracks: quasi-permanent load cases | Quasi-permanent, L2 at x = 3.04 m | $\sigma_{s,adm} = 500\,\mathrm{N}/\mathrm{mm}^{2}$ | $\sigma_s = 169\,\mathrm{N}/\mathrm{mm}^{2}$ | $2.96$ |
 
 **Key figures**
 
@@ -12987,10 +13345,14 @@ All verifications performed are satisfied.
 | Degree of compliance, ductility – tension on the right | $\alpha_{eff,x/d,\text{Zug rechts}}$ | $1.10$ |  | calculated |
 | Degree of compliance, ductility – tension at bottom | $\alpha_{eff,x/d,\text{Zug unten}}$ | $2.10$ |  | calculated |
 | Degree of compliance, bending and axial force – Feld | $\alpha_{eff,\text{Feld}}$ | $1.34$ |  | calculated |
+| Degree of compliance, bending and axial force – GZT, L2 at x = 2.99 m | $\alpha_{eff,\text{GZT, L2 bei x = 2.99 m}}$ | $1.85$ |  | calculated |
+| Degree of compliance, bending and axial force – GZT, L2 at x = 6.00 m | $\alpha_{eff,\text{GZT, L2 bei x = 6.00 m}}$ | $3.74$ |  | calculated |
 | Maximum compressive force that can be resisted | $N_{Rd}^{-}$ | $-4163.5$ | kN | calculated |
 | Maximum tensile force that can be resisted | $N_{Rd}^{+}$ | $644.7$ | kN | calculated |
 | Degree of compliance, Cracking axial force – whole cross-section | $\alpha_{eff,NR}$ | $1.63$ |  | calculated |
 | Degree of compliance, Steel stress from crack width – Feld (60 %) | $\alpha_{eff,\sigma,w,\text{Feld (60 \%)}}$ | $3.52$ |  | calculated |
+| Degree of compliance, Steel stress from crack width – Quasi-permanent, L2 at x = 0.00 m | $\alpha_{eff,\sigma,w,\text{Quasi-ständig, L2 bei x = 0.00 m}}$ | $9.22$ |  | calculated |
+| Degree of compliance, Steel stress from crack width – Quasi-permanent, L2 at x = 3.04 m | $\alpha_{eff,\sigma,w,\text{Quasi-ständig, L2 bei x = 3.04 m}}$ | $2.96$ |  | calculated |
 | Degree of compliance, brittle failure – tension on the left | $\alpha_{eff,Riss,\text{Zug links}}$ | $2.83$ |  | calculated |
 | Degree of compliance, brittle failure – tension at top | $\alpha_{eff,Riss,\text{Zug oben}}$ | $1.18$ |  | calculated |
 | Degree of compliance, brittle failure – tension on the right | $\alpha_{eff,Riss,\text{Zug rechts}}$ | $2.83$ |  | calculated |
@@ -13000,6 +13362,13 @@ All verifications performed are satisfied.
 | Moment of the longitudinal tensile force about z – Feld | $\Delta M_z$ | $-13$ | kNm | calculated |
 | Longitudinal tensile force from shear force and torsion – Feld | $\Delta N$ | $311.8$ | kN | calculated |
 | Degree of compliance, shear force and torsion – Feld | $\alpha_{eff,V,\text{Feld}}$ | $1.75$ |  | calculated |
+| Moment of the longitudinal tensile force about y – GZT, L2 at x = 2.99 m | $\Delta M_y$ | $0$ | kNm | calculated |
+| Moment of the longitudinal tensile force about z – GZT, L2 at x = 2.99 m | $\Delta M_z$ | $0$ | kNm | calculated |
+| Longitudinal tensile force from shear force and torsion – GZT, L2 at x = 2.99 m | $\Delta N$ | $0$ | kN | calculated |
+| Moment of the longitudinal tensile force about y – GZT, L2 at x = 6.00 m | $\Delta M_y$ | $0$ | kNm | calculated |
+| Moment of the longitudinal tensile force about z – GZT, L2 at x = 6.00 m | $\Delta M_z$ | $0$ | kNm | calculated |
+| Longitudinal tensile force from shear force and torsion – GZT, L2 at x = 6.00 m | $\Delta N$ | $172.6$ | kN | calculated |
+| Degree of compliance, shear force and torsion – GZT, L2 at x = 6.00 m | $\alpha_{eff,V,\text{GZT, L2 bei x = 6.00 m}}$ | $3.96$ |  | calculated |
 | Degree of compliance, Restraint in bending – tension on the left | $\alpha_{eff,ZB,\text{Zug links}}$ | $2.21$ |  | calculated |
 | Degree of compliance, Restraint in bending – tension at top | $\alpha_{eff,ZB,\text{Zug oben}}$ | $1.26$ |  | calculated |
 | Degree of compliance, Restraint in bending – tension on the right | $\alpha_{eff,ZB,\text{Zug rechts}}$ | $2.21$ |  | calculated |
