@@ -31,7 +31,7 @@ zweimal: mit frei drehbarem Kopf (k_h = H / y_0) und mit eingespanntem
 (K_HH = H / y_0, K_HM = M_0 / y_0, M_0 die Reaktion). Weil k_h = K_HH −
 K_HM² / K_MM, folgt daraus die Drehfeder K_MM ohne dritte Rechnung.
 
-NACH VORGABE, NICHT NACHGESCHLAGEN (notizbuch/Notizen/TODO.md):
+NACH VORGABE, NICHT NACHGESCHLAGEN (notizbuch/Notizen/Annahmen.md):
 * Die Abminderung nahe dem Terrain, linear von null bis t_red: die Norm
   verlangt nur, k_s dort abzumindern, das Buch sagt, die Stützkraft an der
   Oberfläche sei null (Kap. 12.10).

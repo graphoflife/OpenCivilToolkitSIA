@@ -1,5 +1,5 @@
 ---
-erzeugt: 8533242cd475
+erzeugt: 76419351df8b
 art: modul
 tags: [modul]
 ---
@@ -60,7 +60,7 @@ V_Rd). Von Hand ist ΔR_d eingegeben. Beim Kreis zählt S längs der
 Gleitfläche, also ganz; nach Janbu waagrecht, wie im Buch.
 
 
-## NACH VORGABE, NICHT NACHGESCHLAGEN (notizbuch/Notizen/TODO.md)
+## NACH VORGABE, NICHT NACHGESCHLAGEN (notizbuch/Notizen/Annahmen.md)
 
 - Der Erdwiderstand vor der Wand nach Rankine, ohne Wandreibung, aus der
   Säule auf der Seite, auf die der Körper zu rutscht – dort liegt das

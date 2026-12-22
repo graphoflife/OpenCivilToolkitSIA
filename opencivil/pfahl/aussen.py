@@ -24,7 +24,7 @@ c* = 2/3 · c'_k, sonst mit φ'_k und c'_k; X aus Bild 12.4 nach φ'_k und
 der Einbindung h in die Schicht am Fuss. Undrainiert q_b,k = s_u,k · N_c
 mit N_c aus Bild 12.5 nach L/D. R_b,k = A_b · q_b,k.
 
-NACH VORGABE, NICHT NACHGESCHLAGEN (notizbuch/Notizen/TODO.md):
+NACH VORGABE, NICHT NACHGESCHLAGEN (notizbuch/Notizen/Annahmen.md):
 * Die Faktoren des örtlichen Abscherens und dazu η_a und γ_M,a: das Buch
   rechnet mit einer globalen Sicherheit und führt nach dem Abmindern keine
   weitere ein. Hier gilt die Norm, und sie verlangt R_a,d.

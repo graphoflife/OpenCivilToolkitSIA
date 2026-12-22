@@ -33,7 +33,10 @@ Entfernen: [[Installation]].
 - **Notizen**
   - [[Arbeitsweise]] – wie Claude an diesem Projekt arbeitet.
   - [[Entwicklung]] – was gebaut wurde und warum, neueste Einträge oben.
-  - [[TODO]] – was noch offen ist.
+  - [[TODO]] – was zu entscheiden und zu bauen ist.
+  - [[Annahmen]] – was nach Vorgabe eingebaut ist, ohne Stelle in der Norm.
+  - [[Umbau]] – Aufräumen im Code; [[Gegenlesen]] – Fragen zu Übersetzungen;
+    [[Entscheide]] – was der Benutzer zu den grossen Plänen festgelegt hat.
 
 ## In Obsidian öffnen
 

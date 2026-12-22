@@ -44,4 +44,4 @@ ob er den Gleitkörper erreicht. Ist $T$ mindestens so gross wie die
 
 Dazwischen verlangt das Kapitel eine Stabilitätsberechnung. Das Werkzeug
 rechnet dann so, als stünde das Wasser auf der Sohle – auf der sicheren
-Seite, aber eine eigene Annahme, im TODO vermerkt.
+Seite, aber eine eigene Annahme, in [[Annahmen]].

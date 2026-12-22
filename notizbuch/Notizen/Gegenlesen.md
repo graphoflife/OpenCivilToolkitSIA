@@ -1,0 +1,274 @@
+# Gegenlesen
+
+Fragen zu den Übersetzungen, für jemanden vom Fach, der Englisch, Französisch
+oder Italienisch spricht. Die Fachwörter selbst stehen im [[Lexikon]]; was
+geklärt ist, kommt hier heraus. Der Bericht des Startbeispiels in jeder
+Sprache liegt als Vorlage in `tests/schnappschuss/beispiel.{en,fr,it}.md`.
+
+- [ ] **Neuer Begriff [Expositionsklasse]:** en «exposure class», fr
+      «classe d’exposition», it «classe di esposizione» – aus einer Suche
+      im Netz, nicht an der Norm geprüft, im Lexikon darum unsicher.
+
+- [ ] **Untergrund** (unter der Sohle: Magerbeton oder Boden): en
+      «Subgrade», fr «Support», it «Sottofondo» – seit 2026-12-21 nur noch
+      in der Hilfe der Überdeckung und im Satz des Übergangs zu
+      Datenfassung 8.
+
+- [ ] **Stabenden und Hilfe der Überdeckung** (2026-12-21): «aufgebogen»
+      en bent up, fr relevé, it piegato verso l’alto; «oben weitergeführt»
+      en continued along the top, fr prolongé en haut, it proseguito in
+      alto; Sauberkeitsschicht en blinding layer, fr [Beton:un] de
+      propreté, it magrone; it «Fondazione nel terreno sciolto» klingt
+      schwer.
+
+- [ ] **«Lehm, steif»:** en «Loam, stiff», fr «Limon argilo-sableux
+      raide», it «Limo argilloso-sabbioso consistente».
+
+- [ ] **it, der Boden einer Schicht:** «Il terreno sciolto dello strato»
+      klingt schwer; fr nennt die Stäbe über [Stab] «barres»; die Knöpfe
+      im Italienischen stehen im Infinitiv.
+
+- [ ] «Streifen» als Form: en “Strip”, fr «Semelle filante», it
+      «Fondazione nastriforme» – am Streifen der Setzung ebenso.
+
+- [ ] «Abscheren» über [Schub]: “general/local shear”, «cisaillement
+      généralisé/local», «taglio generale/locale», wie beim Pfahl.
+
+- [ ] «Kippen» des Fundaments ohne Lexikon: “overturning”, «basculement»,
+      «ribaltamento» – [Kippen] ist dort das Biegedrillknicken.
+
+- [ ] «Ausmittig» an einer Kombination: fr «excentrée», it «eccentrica»
+      (die Kombination ist weiblich); an der Last fr «excentrée», it
+      «eccentrico».
+
+- [ ] **Wörter der Formen:** Quader en Block, Trog en Flared, Anzug en
+      Sloped top, Vertiefung en Thickening of the base slab (fr
+      Surépaisseur du radier, it Ispessimento della platea); Sohle über
+      [Fundamentsohle]; Anschnitt en face, fr nu, it filo.
+
+- [ ] **Gegenlesen, Übersetzungen:** «Steifemodul» heisst “stiffness
+      modulus”, «module de rigidité», «modulo di rigidezza», der
+      Zusammendrückungsmodul “modulus of compressibility”, «module de
+      compressibilité», «modulo di compressibilità» – die französische
+      und italienische SIA 267 nachsehen. Das Erdbeben nennt den Baugrund
+      «sol meuble», das Lexikon das Lockergestein «roche meuble»; einer
+      ist anzugleichen. «ne correspond à aucun sol» für «ist kein Boden».
+
+- [ ] **Namen ohne Anführung:** eine Schicht ohne Namen heisst im Satz
+      beim Öffnen «Schicht 2», neben benannten in «…»: «die Schichten
+      «Kies» und Schicht 2». Ob das genügt.
+
+- [ ] **Übersetzungen gegenlesen:** fr «pression des terres active» statt
+      «poussée active» (im Lexikon ist Erddruck der Oberbegriff); «angle»
+      gehört in fr der Ecke, darum «frottement de paroi δ» statt «angle de
+      frottement de paroi»; it «Angoli del cuneo» für die Ecken des Keils
+      («vertici»?); en «The share μ is by default, not looked up» holpert.
+      Im Italienischen stand «terreno» für den Boden und für das Gelände;
+      die Erddrucksätze nennen den Boden jetzt über das Lexikon,
+      [Boden:…], «terreno sciolto» (2026-12-18). In Pfahl, Grundbruch,
+      Setzung und Böschung steht noch «terreno» für den Boden, etwa
+      «Reazione del terreno», «il terreno cede» – dort ebenso umstellen.
+
+- [ ] **Übersetzungen der App gegenlesen** (2026-12-18): en «The
+      surcharge lies unlimited and uniform on the terrain surface» holpert;
+      «rechnet nicht» heisst wie anderswo «does not compute», «ne se
+      calcule pas». Der Lastbeiwert heisst wie in Böschung und Fundament
+      «Coefficient de [Last]», «Coefficiente di [Last]», en «[Last] factor».
+      Mit Wasser heisst «present», «présente», «presente», neben «none»,
+      «aucune», «nessuna» ohne. Die Stützmauer heisst fr «mur de
+      soutènement», it «muro di sostegno», nicht [Wand] – im Lexikon gibt
+      es keine Mauer.
+
+- [ ] **Zum Gegenlesen der Übersetzungen (Balkensystem analytisch).**
+      «Stelle offen» heisst “Position open”, « Position ouverte »,
+      «Posizione aperta» – vielleicht besser «unbestimmt». «Verhältnis» ist
+      im Französischen «quotient», weil das Lexikon «rapport» für den
+      Bericht braucht. Der Riegel heisst englisch “beam”, wie im Beispiel
+      des Rahmens mit Zahlen; «Einfacher Balken» “Simply supported beam”,
+      « Poutre simple », «Trave semplice».
+
+- [ ] Die unsicheren Wörter des [[Lexikon]]s bestätigen: vom Benutzer
+      oder aus den französischen und italienischen Fassungen von SIA 260,
+      261, 262 und 267, falls sie in den Ordner der Normen kommen.
+
+- [ ] Fürs Gegenlesen: «wo sie V mitträgt» ist «where it carries part
+      of V too», «là où il porte une part de V lui aussi», «dove porta
+      una parte di V anch’esso»; «x-Vereinfachung» «x-simplification»
+
+- [ ] Fürs Gegenlesen: «nach Vorgabe» ist «by default», «par défaut»,
+      «per impostazione»; «Bild» (Buch) wie «Figur»; «Buch» «Book»,
+      «Livre», «Libro»
+
+- [ ] Fürs Gegenlesen: «Herkunft» ist «Origin», «Origine»;
+      «vom Benutzer überschrieben» «overridden by the user»
+
+- [ ] Fürs Gegenlesen, von den Helfern gemeldet:
+  - «Mitwirkende Breite» (Stahl, Klasse 4): largeur efficace oder
+    «largeur participante»? larghezza efficace
+  - «Rissaktive Dicke»: épaisseur active pour la fissuration /
+    spessore attivo per la fessurazione – in zwei Fassungen, angleichen
+  - «Schlupf» (Verbund): einmal glissement relatif / scorrimento
+    relativo, einmal mouvement relatif / movimento relativo –
+    angleichen; das Lexikon meint mit «Gleiten» das Fundament
+  - «Ungewollte Ausmitte»: excentricité non intentionnelle /
+    eccentricità non intenzionale – sagt die SIA «involontaire»?
+  - «Wertigkeit» n: modular ratio / coefficient d’équivalence /
+    coefficiente di omogeneizzazione
+  - «Kammerbeton» umschrieben: béton entre les ailes / calcestruzzo
+    tra le ali; «Kopfbolzendübel»: connecteur goujon à tête /
+    connettore a piolo con testa
+  - «ideelle Kippspannung», «ideale Knicklast»: fr/it «critique /
+    critico», en «ideal»
+  - «Schublänge»: luce di taglio (it unüblich); «Sicken»: raidisseurs
+    emboutis / irrigidimenti stampati; «hinterschnitten»: en queue
+    d’aronde / a coda di rondine
+  - «Spalte EE» (SIA 263, Fig. 3): en «case EE», fr «cas EE», weil
+    column/colonne im Lexikon die Stütze sind
+  - «Stab» der Bewehrung: en «bar», it «barra» als Wort; das Lexikon
+    meint mit «Stab» member/asta
+  - it «Knicken aus der Ebene»: «instabilità flessionale laterale» nur
+    angenähert; «Tabelle 17, Fussnote 1»: «annotazione 1»
+  - fr «Résistance à la flexion plastique» holprig; besser
+    «résistance plastique à …», braucht eigene Lexikonformen
+
+- [ ] Fürs Gegenlesen, vom Helfer gemeldet:
+  - fr: die Sätze mit `{system.ELEMENT}` stimmen männlich ab
+    («goujons … ancrés»); bei Bügeln, «branches d’étriers», weiblich,
+    lesen sie sich falsch – je System ganze Sätze oder ein Geschlecht
+    im Lexikon
+  - «Gutachten» des Herstellers: expert opinion / expertise / perizia
+  - Stufe eines Plattenbereichs: fr «ressaut», teils schon «palier» –
+    angleichen; it «gradino»
+  - Einspringende Wandecke nur «angle de paroi» / «angolo di parete»
+  - Mauerwerk: Brandschutz «tragend, raumabschliessend»
+    loadbearing/separating, porteur/séparant, portante/separante;
+    die Klasse fr «durée», it «durata»
+
+- [ ] Fürs Gegenlesen, vom Helfer gemeldet:
+  - fr «angle», it «angolo» meint im Lexikon die Ecke: darum
+    «Sohlreibungswinkel» → «Frottement à la base» / «Attrito alla
+    base», «Winkel der Einbindetiefe» → «Mesure angulaire …»
+  - «Überlagerung auf Höhe der Sohle»: «Poids des terres
+    sus-jacentes …» / «Sovrapressione litostatica …»
+  - Pfahl: Spitzenwiderstand «Toe resistance» / «résistance au pied»;
+    Gurt chord / membrure / corrente; Einbindung pénétration /
+    penetrazione
+  - Böschung: Verankerungskörper anchor body / bulbe de scellement /
+    bulbo d’ancoraggio
+  - Ältere Sätze in `geotechnik` schreiben «Kap.» noch als Wort in der
+    Übersetzung – auf «chap.»/«cap.» angleichen
+
+- [ ] Fürs Gegenlesen, vom Helfer gemeldet:
+  - «Lager» im Balkensystem: bearing / appareil d’appui / apparecchio
+    d’appoggio – passt es zum Stabwerk?
+  - Erdbeben: «Eckperiode» Limit period / Période limite / Periodo
+    limite; «Dach» roof / toiture / copertura; «Bedeutungsbeiwert»
+    Importance factor
+  - Mauersteine eigene Wörter (Clay bricks, Briques de terre cuite,
+    Mattoni in laterizio, Calcium silicate bricks, Blocs de ciment)
+  - Holz: Bois massif résineux, Bois lamellé-collé, Legno lamellare
+    incollato di conifera
+  - Stahlbau «mitwirkende Breite»: largeur participante / larghezza
+    collaborante – in nachweis steht largeur efficace / larghezza
+    efficace: angleichen
+  - Verbund «Kammer» chamber / chambre / camera – gängiger Begriff?
+    «kammerbetoniert» partially encased
+  - it «X volte» als «moltiplicata per X» (volte = Gewölbe im Lexikon)
+
+- [ ] Fürs Gegenlesen, vom Helfer gemeldet:
+  - Ground Structure: en «layout optimisation», fr/it bleibt
+  - «Zugglieder» tension chords / membrures tendues / correnti tesi
+  - «reisst» umschrieben (produces a crack / fait apparaître une
+    fissure / provoca una fessura)
+  - Ecke fr «sommet», it «vertice»; Band fr «bande renforcée», it
+    «fascia»; fr Träger und Balken beide «poutre»
+
+- [ ] Fürs Gegenlesen: «trazione sotto/sopra» und «trazione in basso/in
+      alto» standen nebeneinander, jetzt überall «in basso/in alto»;
+      «nappe extrême» für die äusserste Lage; «Rand links» en «Left edge»,
+      fr «Bord gauche», it «Bordo sinistro»
+
+- [ ] Fürs Gegenlesen, Entscheid 1 – Wörter im Index eines
+      Formelzeichens, die aus dem Code kommen (die übrigen sind Namen
+      des Beispiels, «Feld mit Druck»): `_{Riss}`, `_{gewählt}`,
+      `_{Ed,häufig}`, `_{Ed,\text{quasi-ständig}}`, `_{Einlage}`,
+      `_{Dist}`, `_{Zellen}`, `_{\text{Stäbe}}`, `_{oben}`, `_{unten}`,
+      `_{T,fein}`, `_{T,grob}`, `_{fikt}`, `_{frei}`, `_{\text{Rand}}`,
+      `_{d,\mathrm{Tab}}`, `\mathrm{Litze}`, `\mathrm{runde}`,
+      `\mathrm{vollfugig}`, `_{\mathrm{Balken}}`, `_{\mathrm{Lager}}`,
+      `_{\mathrm{daneben}}`, `_{\mathrm{nicht\ getragen}}`,
+      `_{\mathrm{kurz}}`, `_{\mathrm{lang}}`,
+      `_{\mathrm{Beton,\ Betonstahl}}`; dazu die Seite im Erfüllungsgrad,
+      `η_{eff,Riss,\text{Zug unten}}`, `η_{eff,x/d,\text{Zug oben}}`.
+      Gesammelt aus den deutschen Schnappschüssen
+
+- [ ] Fürs Gegenlesen vor 1.2, von den Helfern gemeldet: «Bemessungswert»
+      heisst in den SIA-Normen wohl «valeur de calcul» – das Lexikon
+      sagt «valeur de dimensionnement», «valore di dimensionamento»;
+      «Festigkeit» hat kein eigenes Wort und nimmt fr/it «Widerstand»
+      (résistance); «Bruchdehnung» des Betons ist eine Stauchung, fr
+      «déformation spécifique ultime» statt «allongement à la rupture»;
+      «Stab» als Bewehrungsstab (bar, barre, barra) gegen den Stab eines
+      Stabwerks (member, asta); «Mappe» als en «binder», fr «classeur»,
+      it «raccoglitore»; einzelne Urteilswörter stehen männlich
+      («satisfait»), wo meist eine «vérification» gemeint ist. Dem
+      Lexikon fehlen «Klasse» (Querschnittsklasse; fr/it laufen über
+      «Sorte»), «Versagen» (über «Bruch»), «Profilblech» (en «profiled
+      sheeting» frei) und «Ebene» der Dehnung (it «piano» ist das
+      Geschoss); «Stab» als Bewehrungsstab steht en/it frei («bars»,
+      «barre»). Die Stufen der Rissanforderung fr/it («accrue», «élevée»)
+      an der SIA 262 in Französisch und Italienisch prüfen. Ebenso an
+      SIA 266 und 261: «Verbandmauerwerk» (appareillée, ammorsata),
+      «Überbindemass» (recouvrement), «Stockwerksverschiebung»
+      (déplacement relatif d’étage, spostamento di interpiano),
+      «Vordehnung» (prestrain, pré-allongement); «Ground Structure» heisst
+      en «layout optimisation», weil «ground» und «structure» Wörter des
+      Lexikons sind. Beim Durchstanzen heissen die Doppelkopfanker
+      «anchors», «goujons», «pioli» frei, weil «Anker» im Lexikon der
+      Erdanker ist – ein eigener Begriff «Doppelkopfanker» wäre sauberer;
+      «Bettungskraft» heisst «soil reaction», «Terrain» en «soil surface»
+
+- [ ] Fürs Gegenlesen: «Pfeil» ohne Wort (pointe/punta);
+      «Reibungswinkel Pfahl–Boden» fr/it ohne «Winkel», weil angle
+      und angolo im Lexikon die Ecke sind; «Eckpunkte» vertices,
+      sommets, vertici; «Wirksame Höhe (Einlage nicht massgebend)»
+      en «effective shear depth»; Duktilitäts- und
+      Querschnittsklasse fr/it über «Sorte»; die Wand als Dübel der
+      Böschung dowel, goujon, spinotto; Schlupf über «Gleiten»
+
+- [ ] Fürs Gegenlesen: «Pfeil» heisst fr/it «Pointe/Punta», weil
+      flèche und freccia gesperrt sind; «Ebene» it giacitura/sezione;
+      «Enter» bleibt fr, weil «Entrée» ein Wort des Lexikons ist;
+      «Tragend» en «[Last]-carrying», «Tragglied» «Steel element»
+
+- [ ] Fürs Gegenlesen: «Mappe» en binder, fr classeur, it
+      raccoglitore; «Kennung» ID, identifiant, identificativo;
+      «Fassung» version/versione, «Freigabe» release/publication/
+      pubblicazione, «Paket» package/paquet/pacchetto; «Verbindung»
+      (Netz) fr transfert, it trasferimento, weil connexion und
+      connessione im Lexikon die Verbindung des Tragwerks sind; «Eintrag
+      im Menü» fr inscription
+
+- [ ] Fürs Gegenlesen: «Riegel» fr traverse, it traverso (nicht im
+      Lexikon); «Unterzug» downstand beam, poutre en retombée, trave
+      ribassata; «Pendelstütze» pin-ended column, colonne pendulaire,
+      pilastro pendolare; «Wandscheibe» it lastra (setto?);
+      «Erdgeschoss» en «lowest storey», weil ground der Baugrund ist;
+      «Hang» en über [Böschung]; «Sohle» it «piano di posa della
+      fondazione»; «tief eingebunden» fr/it encastré/incastrato;
+      «geht nicht auf» is not satisfied, n’est pas satisfait, non è
+      soddisfatto; «Beweglich» it Labile; «Einzelfundament» it
+      fondazione isolata (plinto?); «Schubwände» im dünnwandigen
+      Querschnitt über [Schubwand] – shear wall passt dort kaum; it
+      «una volta» und «piano» gesperrt, darum «insieme», «prima …
+      poi», «parallelamente a essa»
+
+- [ ] Fürs Gegenlesen – ein Rechtstext, von Claude übersetzt:
+      «Gewähr» warranty/garantie/garanzia, «Fachperson» qualified
+      professional, personne qualifiée, persona qualificata; fr «encore
+      en cours d’élaboration», it «in fase di elaborazione», weil
+      développement und sviluppo im Lexikon die Herleitung sind
+
+- [ ] Fürs Gegenlesen: «Leiste», «Anker» und «Bügelschenkel» stehen
+      in den Tafeln gross, als Beschriftung – mitten im Satz der Gründe
+      beim Durchstanzen dann auch («aucun élément «Rail»»)

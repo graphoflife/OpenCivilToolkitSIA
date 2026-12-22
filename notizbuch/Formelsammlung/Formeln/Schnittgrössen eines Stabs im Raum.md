@@ -37,4 +37,4 @@ Torsionsmoment $T$ ist positiv, wenn sein Vektor am Schnittufer nach aussen
 zeigt – wie der Zug bei $N$.
 
 Nach der Rechtsschraube hätte $M_z$ das andere Vorzeichen; welches bleiben
-soll, steht in [[TODO]].
+soll, steht in [[Annahmen]].

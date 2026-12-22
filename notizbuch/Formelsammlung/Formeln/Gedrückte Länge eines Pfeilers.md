@@ -59,4 +59,4 @@ ihrem Moment (Benutzer, 2026-12-03): am Kopf fehlt der Normalkraft das
 Gewicht des Pfeilers, und im Rahmen mit dem starren Teil ist das Moment
 dort oft fast so gross wie am Fuss. In der Normalkraft nach Gl. (17) zählt
 die kürzere der beiden Längen, mit $N_{xd}$ am Fuss – nach Vorgabe, nicht
-nachgeschlagen, auf der sicheren Seite; offen in [[TODO]].
+nachgeschlagen, auf der sicheren Seite; offen in [[Annahmen]].

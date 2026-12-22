@@ -43,7 +43,7 @@ Unter einem Gelenk in s_h steht der Pfahl still. Gesucht wird auf Knoten,
 höchstens :data:`SCHRITT` auseinander; zwischen ihnen ist p_E linear, und
 die Integrale sind exakt.
 
-NACH VORGABE, NICHT NACHGESCHLAGEN (notizbuch/Notizen/TODO.md):
+NACH VORGABE, NICHT NACHGESCHLAGEN (notizbuch/Notizen/Annahmen.md):
 * Hinten der aktive Erddruck abgezogen, und beide auf der Breite 3 · D. Das
   Buch gibt die wirksame Breite für den passiven Druck vor einem schmalen
   Träger. Nur so hebt sich undrainiert σ_v vorne und hinten auf, und p_E

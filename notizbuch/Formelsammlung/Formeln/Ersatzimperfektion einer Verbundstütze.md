@@ -71,4 +71,4 @@ Statt jede Abweichung der wirklichen Stütze einzeln zu erfassen, setzt man
 eine Vorkrümmung an. Ihr Pfeil hängt an der Kurve der Tabelle 7: L/300 bei
 Kurve a, L/200 bei b, L/150 bei c (5.3.1.4). Sie wirkt um die Achse mit
 Moment; zweiachsig wirkt sie in beiden Achsen zugleich – das ist nach
-Vorgabe, nicht nachgeschlagen, und steht im [[TODO]].
+Vorgabe, nicht nachgeschlagen, und steht in [[Annahmen]].

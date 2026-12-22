@@ -52,5 +52,5 @@ Wird die Stütze um beide Achsen gebogen, zählen die Ausnutzungen der
 Achsen linear zusammen (5.3.5): je Achse das
 [[Moment 2. Ordnung einer Verbundstütze|Moment 2. Ordnung]] durch
 μ_d M_pl,Rd. Die Summe hält das Werkzeug gegen dieselbe Grenze wie (25),
-0.9 oder 0.8 – nach Vorgabe, nicht nachgeschlagen, im [[TODO]]. Die
+0.9 oder 0.8 – nach Vorgabe, nicht nachgeschlagen, in [[Annahmen]]. Die
 Ersatzimperfektion wirkt dabei in beiden Achsen.

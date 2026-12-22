@@ -44,7 +44,7 @@ kleinere der Widerstände von Boden und Bauteil (5.3.5.8): ΔR_d = min(S_d;
 V_Rd). Von Hand ist ΔR_d eingegeben. Beim Kreis zählt S längs der
 Gleitfläche, also ganz; nach Janbu waagrecht, wie im Buch.
 
-NACH VORGABE, NICHT NACHGESCHLAGEN (notizbuch/Notizen/TODO.md):
+NACH VORGABE, NICHT NACHGESCHLAGEN (notizbuch/Notizen/Annahmen.md):
 - Der Erdwiderstand vor der Wand nach Rankine, ohne Wandreibung, aus der
   Säule auf der Seite, auf die der Körper zu rutscht -- dort liegt das
   Gelände an einer Baugrube tiefer, p also kleiner. Über diesem Gelände

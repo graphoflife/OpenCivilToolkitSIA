@@ -17732,13 +17732,28 @@
       ]
     },
     {
+      "name": "Annahmen",
+      "pfad": "Notizen/Annahmen.md",
+      "art": "notiz"
+    },
+    {
       "name": "Arbeitsweise",
       "pfad": "Notizen/Arbeitsweise.md",
       "art": "notiz"
     },
     {
+      "name": "Entscheide",
+      "pfad": "Notizen/Entscheide.md",
+      "art": "notiz"
+    },
+    {
       "name": "Entwicklung",
       "pfad": "Notizen/Entwicklung.md",
+      "art": "notiz"
+    },
+    {
+      "name": "Gegenlesen",
+      "pfad": "Notizen/Gegenlesen.md",
       "art": "notiz"
     },
     {
@@ -17749,6 +17764,11 @@
     {
       "name": "TODO",
       "pfad": "Notizen/TODO.md",
+      "art": "notiz"
+    },
+    {
+      "name": "Umbau",
+      "pfad": "Notizen/Umbau.md",
       "art": "notiz"
     }
   ],

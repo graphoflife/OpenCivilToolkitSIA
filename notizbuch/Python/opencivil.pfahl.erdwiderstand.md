@@ -1,5 +1,5 @@
 ---
-erzeugt: c0f6c3cb5b04
+erzeugt: f5959967b465
 art: modul
 tags: [modul]
 ---
@@ -59,7 +59,7 @@ höchstens [[opencivil.pfahl.erdwiderstand#Konstanten|SCHRITT]] auseinander; zwi
 die Integrale sind exakt.
 
 
-## NACH VORGABE, NICHT NACHGESCHLAGEN (notizbuch/Notizen/TODO.md)
+## NACH VORGABE, NICHT NACHGESCHLAGEN (notizbuch/Notizen/Annahmen.md)
 
 * Hinten der aktive Erddruck abgezogen, und beide auf der Breite 3 · D. Das
   Buch gibt die wirksame Breite für den passiven Druck vor einem schmalen

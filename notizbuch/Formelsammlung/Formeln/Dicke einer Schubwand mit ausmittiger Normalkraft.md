@@ -55,4 +55,4 @@ die Ausmitte die Grenze $0.375\,t_w$ nicht überschreitet.
 
 Die Norm setzt $t_{nom}$ in Gl. (18) mit dem Beiwert $k_V$ der Figur 9.
 Das Werkzeug setzt es in die Druckstrebe nach Gl. (13) – nach Vorgabe,
-nicht nachgeschlagen; offen in [[TODO]].
+nicht nachgeschlagen; offen in [[Annahmen]].

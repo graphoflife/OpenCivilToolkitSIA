@@ -33,7 +33,7 @@ Skripte (:func:`rechteck_der_skripte`): auf ihm bauen Skripte und Tests auf.
 Die Schubwaende enden auf der Hoehe der Stabachsen -- ohne Bewehrung dort,
 wo sie laege. Ihre Buegel haben Durchmesser und Teilung (:data:`BUEGEL`).
 
-NACH VORGABE, NICHT NACHGESCHLAGEN (notizbuch/Notizen/TODO.md):
+NACH VORGABE, NICHT NACHGESCHLAGEN (notizbuch/Notizen/Annahmen.md):
 Im Trapez ist die Schubwand so dick wie die engste Stelle zwischen den
 Lagen -- die kleinere Breite gibt den kleineren Widerstand der Druckstrebe.
 
@@ -555,7 +555,7 @@ def _trapez(m: Mapping[str, float], a: Abstand) -> Form:
 
     au, ao = a("unten"), a("oben")
     # Die Wand so dick wie die engste Stelle zwischen den Staeben -- nach
-    # Vorgabe, nicht nachgeschlagen (notizbuch/Notizen/TODO.md).
+    # Vorgabe, nicht nachgeschlagen (notizbuch/Notizen/Annahmen.md).
     dicke = min(bu + (bo - bu) * z / h for z in (au, h - ao))
     return Form(
         polygone=[umriss([(lu, 0.0), (lu + bu, 0.0), (lo + bo, h), (lo, h)])],

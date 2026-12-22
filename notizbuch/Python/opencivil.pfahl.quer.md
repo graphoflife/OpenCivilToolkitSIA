@@ -1,5 +1,5 @@
 ---
-erzeugt: 82edef81ad63
+erzeugt: cff59d91dec8
 art: modul
 tags: [modul]
 ---
@@ -40,7 +40,7 @@ Fläche der Widerstände ist konvex, M_R also in N konkav: sein kleinster Wert
 liegt an einem der beiden Enden, und mit ihm rechnen alle Gelenke.
 
 
-## NACH VORGABE, NICHT NACHGESCHLAGEN (notizbuch/Notizen/TODO.md)
+## NACH VORGABE, NICHT NACHGESCHLAGEN (notizbuch/Notizen/Annahmen.md)
 
 * γ_M,a = 1.4, nach (49) in der Regel der kleinste Wert; die Norm will R_tr,d
   je Objekt bestimmt haben.

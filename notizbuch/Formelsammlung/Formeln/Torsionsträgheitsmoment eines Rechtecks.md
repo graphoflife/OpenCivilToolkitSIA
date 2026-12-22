@@ -56,4 +56,4 @@ $0.1406\,t^4$.
 
 T- und Doppel-T-Querschnitte der Vorlagen zerfallen in solche Rechtecke, die
 sich addieren; den Knoten zwischen Steg und Flansch lassen sie weg. Das und
-die Steifigkeit eines gerissenen Betonquerschnitts stehen in [[TODO]].
+die Steifigkeit eines gerissenen Betonquerschnitts stehen in [[Annahmen]].

@@ -1,5 +1,5 @@
 ---
-erzeugt: b308a893c527
+erzeugt: d9ae7a37b199
 art: modul
 tags: [modul]
 ---
@@ -38,7 +38,7 @@ der Einbindung h in die Schicht am Fuss. Undrainiert q_b,k = s_u,k · N_c
 mit N_c aus Bild 12.5 nach L/D. R_b,k = A_b · q_b,k.
 
 
-## NACH VORGABE, NICHT NACHGESCHLAGEN (notizbuch/Notizen/TODO.md)
+## NACH VORGABE, NICHT NACHGESCHLAGEN (notizbuch/Notizen/Annahmen.md)
 
 * Die Faktoren des örtlichen Abscherens und dazu η_a und γ_M,a: das Buch
   rechnet mit einer globalen Sicherheit und führt nach dem Abmindern keine

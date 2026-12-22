@@ -7,6 +7,22 @@ Wer das Werkzeug bloss benutzen will, liest [README.md](../../README.md).
 
 ---
 
+## 2026-12-22 · Die Liste des Offenen ist wieder kurz
+
+[[TODO]] hatte 5000 Zeilen: 250 erledigte Punkte, und dazwischen gut 200, bei
+denen nichts zu tun war. Jetzt sind es 600, geordnet nach dem, was man damit
+tut: entscheiden, von Hand prüfen, bauen. Die Entscheide, die eine Zahl oder
+ein Urteil ändern, stehen zuoberst.
+
+Verloren ging nichts Offenes. Was nach Vorgabe eingebaut ist, steht je Gebiet
+in [[Annahmen]], das Aufräumen im Code in [[Umbau]], die Fragen zu den
+Übersetzungen in [[Gegenlesen]], und was der Benutzer zu den grossen Plänen
+festgelegt hat, in [[Entscheide]]. Drei Punkte waren überholt: die Raumlast
+unter Wasser und die Startwerte der Setzung stehen seit dem 2026-12-18 am
+Boden, und «Noch offen» im README stimmt wieder.
+
+---
+
 ## 2026-12-22 · Die Längszugkraft aus der Querkraft zählt
 
 Die letzte der fünf Korrekturen. Schiefe Druckdiagonalen ziehen an der

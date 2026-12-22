@@ -30,7 +30,7 @@ Kraft seines Gurts -- das ``β·V/z`` der EN 1992-1-1, 6.2.5 (nicht
 nachgeschlagen). Diese Regel gilt auch mit Normalkraft und wo der
 Hebelarm mit dem Moment wandert.
 
-NACH VORGABE, NICHT NACHGESCHLAGEN (``notizbuch/Notizen/TODO.md``):
+NACH VORGABE, NICHT NACHGESCHLAGEN (``notizbuch/Notizen/Annahmen.md``):
 
 * ``Δx = 10 mm`` (:data:`DX`): klein genug, dass sich der Zustand kaum
   aendert, gross genug fuer die Genauigkeit der Suche.

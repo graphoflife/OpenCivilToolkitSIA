@@ -54,7 +54,7 @@ nach Figur 3 und 4. Die Normalkraft steht dabei über die ganze Höhe mit
 ihrem Wert am Fuss, das Eigengewicht des Pfeilers zählt also auch oben –
 nach Vorgabe, nicht nachgeschlagen. Die Kurve für $e/t = 0.35$ der Figur 5
 liegt fast doppelt so hoch, wie Figur 3 und 4 es zulassen; offen in
-[[TODO]].
+[[Annahmen]].
 
 Zieht ein Pfeiler, lässt sich der Nachweis nicht führen: unbewehrtes
 Mauerwerk trägt keinen Zug (4.1.2).

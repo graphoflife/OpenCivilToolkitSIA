@@ -48,4 +48,4 @@ Widerstand da, und der Erfüllungsgrad ist $\mu_d N_{xd}/V_d$.
 
 Gerechnet wird am Fuss des Pfeilers, mit der Normalkraft dort samt dem
 Gewicht des Pfeilers – nach Vorgabe, nicht nachgeschlagen; offen in
-[[TODO]].
+[[Annahmen]].

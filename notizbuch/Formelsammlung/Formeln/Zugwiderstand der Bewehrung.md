@@ -43,4 +43,4 @@ Reisst der ganze Querschnitt, tragen alle Stäbe zusammen die
 verschiedene Stähle im Querschnitt, zählt jeder mit seiner Fläche und
 seiner Fliessgrenze. Spannglieder zählen noch nicht mit, weder mit ihrer
 Vorspannung noch mit ihrem Widerstand; ein Hinweis in der Herleitung sagt
-es (siehe [[TODO]]).
+es (siehe [[Annahmen]]).

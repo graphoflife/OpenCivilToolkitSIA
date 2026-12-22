@@ -1,5 +1,5 @@
 ---
-erzeugt: 8d7ec7a3e559
+erzeugt: 046b7ee1da00
 art: modul
 tags: [modul]
 ---
@@ -43,7 +43,7 @@ Die Schubwaende enden auf der Hoehe der Stabachsen – ohne Bewehrung dort,
 wo sie laege. Ihre Buegel haben Durchmesser und Teilung ([[opencivil.querschnitt.vorlagen#Konstanten|BUEGEL]]).
 
 
-## NACH VORGABE, NICHT NACHGESCHLAGEN (notizbuch/Notizen/TODO.md)
+## NACH VORGABE, NICHT NACHGESCHLAGEN (notizbuch/Notizen/Annahmen.md)
 
 Im Trapez ist die Schubwand so dick wie die engste Stelle zwischen den
 Lagen – die kleinere Breite gibt den kleineren Widerstand der Druckstrebe.

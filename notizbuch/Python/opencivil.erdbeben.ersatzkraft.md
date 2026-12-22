@@ -1,5 +1,5 @@
 ---
-erzeugt: 0442dc74a9b1
+erzeugt: 1ef3d860aa0a
 art: modul
 tags: [modul]
 ---
@@ -49,7 +49,7 @@ z, mit I_z, eine in y um y, mit I_y ([[opencivil.erdbeben.ersatzkraft#traegheit|
 zaehlen je um ihren eigenen Schwerpunkt ([[opencivil.erdbeben.kern|.kern]]).
 
 
-## NACH VORGABE, NICHT NACHGESCHLAGEN (auch in TODO)
+## NACH VORGABE, NICHT NACHGESCHLAGEN (auch in notizbuch/Notizen/Annahmen.md)
 
 - getrennte Teile des Kerns je um ihren eigenen Schwerpunkt, ohne
   Steiner-Anteil zwischen ihnen ([[opencivil.erdbeben.kern|.kern]]);

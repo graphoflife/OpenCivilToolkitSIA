@@ -1,5 +1,5 @@
 ---
-erzeugt: 534c34d8cc4c
+erzeugt: 3c8d786976d9
 art: modul
 tags: [modul]
 ---
@@ -43,7 +43,7 @@ zweimal: mit frei drehbarem Kopf (k_h = H / y_0) und mit eingespanntem
 K_HM² / K_MM, folgt daraus die Drehfeder K_MM ohne dritte Rechnung.
 
 
-## NACH VORGABE, NICHT NACHGESCHLAGEN (notizbuch/Notizen/TODO.md)
+## NACH VORGABE, NICHT NACHGESCHLAGEN (notizbuch/Notizen/Annahmen.md)
 
 * Die Abminderung nahe dem Terrain, linear von null bis t_red: die Norm
   verlangt nur, k_s dort abzumindern, das Buch sagt, die Stützkraft an der

@@ -51,5 +51,5 @@ Widerstand bei N_Ed durch den ohne Normalkraft, beide mit rechteckigen
 Spannungsblöcken wie in Figur 7 – im gefüllten Rohr der Beton mit 1.0
 (5.3.4.4). Mehr als 1 zählt nur, wo das Moment aus der Normalkraft selbst
 entsteht, etwa weil sie ausmittig angreift (5.3.4.6). Woher das Moment
-kommt, weiss das Werkzeug nicht; es nimmt höchstens 1, nach Vorgabe, im
-[[TODO]].
+kommt, weiss das Werkzeug nicht; es nimmt höchstens 1, nach Vorgabe, in
+[[Annahmen]].

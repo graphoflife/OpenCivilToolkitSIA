@@ -54,7 +54,7 @@ Italienisch:
   ab, weil das Lexikon damit einen Begriff meint (moment, angle, volta),
   wird umschrieben. Je Stapel eine Stichprobe aufgelöst lesen
   (`lexikon.aufgeloest`), und was fürs Gegenlesen auffiel, kommt in
-  [[TODO]].
+  [[Gegenlesen]].
 - **Eine Normstelle** bleibt im Code gewöhnlicher Text; wo sie den Kern
   verlässt, wird sie `normstelle(…)`, und ihre Wörter («Tabelle», «Kap.»,
   «nach Vorgabe») kommen aus `NORMSTELLE` in `<sprache>/woerter.py`. Ein
@@ -323,10 +323,10 @@ die Marke wieder löschen.
   der Benutzer gleicht lieber mit den Originaltexten ab, als eine Liste
   nachzuschlagen.
 - Neue Regeln direkt gegen die Norm prüfen – Konstanten, Formeln,
-  `referenz=` – und die offenen Normfragen in [[TODO]] abhaken oder
-  korrigieren.
+  `referenz=` – und die Annahmen dazu in [[Annahmen]] herausnehmen
+  oder korrigieren.
 - Was die Norm nicht regelt und nach Vorgabe eingebaut ist, heisst im Code
-  «nach Vorgabe, nicht nachgeschlagen» und steht in [[TODO]].
+  «nach Vorgabe, nicht nachgeschlagen» und steht in [[Annahmen]].
 
 ## Entschieden – nicht wieder ansprechen
 
@@ -392,7 +392,11 @@ Danach den Speicher der Seite auf Port 8082 leeren.
 ## Wohin welche Notiz gehört
 
 - Was gebaut wurde und warum: [[Entwicklung]], neueste Einträge oben.
-- Was offen ist: [[TODO]].
+- Was zu entscheiden oder zu bauen ist: [[TODO]]. Die Liste bleibt kurz:
+  Erledigtes wandert heraus, statt abgehakt stehen zu bleiben (2026-12-22).
+- Was nach Vorgabe eingebaut ist: [[Annahmen]]; Aufräumen im Code:
+  [[Umbau]]; Fragen zu Übersetzungen: [[Gegenlesen]]; was der Benutzer zu
+  einem Plan festlegt: [[Entscheide]].
 - Wie Claude arbeitet: hierher.
 - Normstellen: in den Code (`referenz=`), nicht ins Notizbuch – der Bericht
   braucht sie auch.

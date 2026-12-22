@@ -40,7 +40,7 @@ Genauer rechnet das Buch nach Weissenbach (Kap. 10.8, Tabelle 10.21): mit
 einem räumlichen Gleitkeil und Reibung am Träger, und mit einer Abminderung,
 wo die Fläche schmaler ist als etwa 0.3-mal ihre Tiefe. Die dreifache
 Breite ohne Wandreibung bleibt darunter: ⌀ 900 mm in Kies mit φ'_k = 35°
-gibt bis 6 m Tiefe 43 % der Kraft nach Weissenbach – offen in [[TODO]].
+gibt bis 6 m Tiefe 43 % der Kraft nach Weissenbach – offen in [[Annahmen]].
 Auf den passiven Druck gehört nach demselben Kapitel ein Faktor von
 mindestens 2, damit die Verformungen klein bleiben; η_a,tr / γ_M,a =
 0.7 / 1.4 gibt genau ihn.

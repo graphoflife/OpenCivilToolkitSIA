@@ -38,4 +38,4 @@ hat keine eigene lotrechte Ebene; bei ihm ist $y$ die Achse $-Y$ des Systems.
 Der Drehwinkel $\beta$ dreht $y$ und $z$ danach im Rechtssinn um $x$: so steht
 der Steg eines Profils schräg oder quer.
 
-Ob $M_z$ mit diesen Achsen das erwartete Vorzeichen hat, ist offen: [[TODO]].
+Ob $M_z$ mit diesen Achsen das erwartete Vorzeichen hat, ist offen: [[Annahmen]].

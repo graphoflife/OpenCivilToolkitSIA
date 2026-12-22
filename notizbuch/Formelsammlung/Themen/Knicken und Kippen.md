@@ -64,4 +64,4 @@ Gerechnet wird ein Stab mit dem gezeichneten Querschnitt, je Fall mit
 seinen Knick- und Kipplängen; eine Länge null heisst gehalten. Die
 Knickspannungskurve kommt aus dem Profil oder wird gewählt. Was das
 Werkzeug nicht rechnet – Biegedrillknicken, die Vergrösserung $\xi$,
-die kritischen Kipplängen der Tabelle 6 –, steht im [[TODO]].
+die kritischen Kipplängen der Tabelle 6 –, steht in [[Annahmen]].

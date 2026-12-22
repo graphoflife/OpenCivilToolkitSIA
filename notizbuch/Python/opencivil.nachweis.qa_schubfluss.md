@@ -1,5 +1,5 @@
 ---
-erzeugt: cf6799809e3f
+erzeugt: 940358006af9
 art: modul
 tags: [modul]
 ---
@@ -42,7 +42,7 @@ nachgeschlagen). Diese Regel gilt auch mit Normalkraft und wo der
 Hebelarm mit dem Moment wandert.
 
 
-## NACH VORGABE, NICHT NACHGESCHLAGEN (`notizbuch/Notizen/TODO.md`)
+## NACH VORGABE, NICHT NACHGESCHLAGEN (`notizbuch/Notizen/Annahmen.md`)
 
 
 * `Δx = 10 mm` ([[opencivil.nachweis.qa_schubfluss#Konstanten|DX]]): klein genug, dass sich der Zustand kaum

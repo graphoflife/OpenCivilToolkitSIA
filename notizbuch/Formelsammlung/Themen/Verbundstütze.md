@@ -43,7 +43,7 @@ gleich und an ihren Enden seitlich unverschieblich gehalten. Tabelle 7
 kennt drei Arten, die das Werkzeug aus der Zeichnung erkennt: ein ganz
 einbetoniertes I-Profil, ein kammerbetoniertes – Beton nur zwischen den
 Flanschen – und ein mit Beton gefülltes Rohr. Woran es sie erkennt, ist
-nach Vorgabe festgelegt und steht im [[TODO]]. Einen anderen Querschnitt,
+nach Vorgabe festgelegt und steht in [[Annahmen]]. Einen anderen Querschnitt,
 etwa einen Verbundträger unter seiner Platte, rechnet es nicht als Stütze
 und sagt es am Ort.
 

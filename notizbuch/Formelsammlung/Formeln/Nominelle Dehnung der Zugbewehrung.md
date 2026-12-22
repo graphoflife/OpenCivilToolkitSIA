@@ -81,4 +81,4 @@ $100\,\mathrm{kNm}$ 2.17 ‰, darüber 3.26 ‰.
 Die Norm verlangt den festen Wert schon, wo die Biegebewehrung plastisch
 verformt werden könnte, etwa bei Schnittgrössen nach der
 Plastizitätstheorie. Das Werkzeug weiss davon nichts; ob es danach fragen
-soll, ist offen ([[TODO]]).
+soll, ist offen ([[Annahmen]]).

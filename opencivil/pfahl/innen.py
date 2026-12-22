@@ -23,7 +23,7 @@ DER QUERSCHNITT (:func:`querschnitt`):
   verkleinert: ein Rohr oder ein Vollstab.
 Kreise sind Vielecke derselben Fläche (:func:`kreis`).
 
-NACH VORGABE, NICHT NACHGESCHLAGEN (notizbuch/Notizen/TODO.md):
+NACH VORGABE, NICHT NACHGESCHLAGEN (notizbuch/Notizen/Annahmen.md):
 * Der Mörtel im Rohr des Mikropfahls zählt nicht, obwohl 9.5.2.4.8 den vom
   Stahl umschlossenen Beton zuliesse: nach SIA 262 gerechnet, endete mit ihm
   das Ganze bei −ε_c1d, und das Rohr flösse nicht mehr.

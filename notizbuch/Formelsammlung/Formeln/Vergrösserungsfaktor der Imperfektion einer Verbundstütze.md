@@ -47,4 +47,4 @@ $$
 Die [[Ersatzimperfektion einer Verbundstütze|Ersatzimperfektion]] ist eine
 Vorkrümmung über die ganze Länge. Ihr Moment N_Ed · e₀ ist in der Mitte am
 grössten, wie unter einer Querlast; darum wächst es mit ω = 1. Diese
-Unterscheidung trifft das Werkzeug nach Vorgabe; sie steht im [[TODO]].
+Unterscheidung trifft das Werkzeug nach Vorgabe; sie steht in [[Annahmen]].

@@ -1365,22 +1365,21 @@ Massstab ab:
 
 * **PDF**: sobald `tectonic`, `latexmk` oder `pdflatex` installiert ist, wird
   automatisch übersetzt. Bis dahin steht das `.tex` bereit (Overleaf-tauglich).
-* **Weitere Nachweise**: Rotationskapazität. Querkraft, Mindestbewehrung,
-  Rissbegrenzung und Knicken sind gebaut.
+* **Weitere Nachweise**: Rotationskapazität; bei der Platte mit Bügeln die
+  Längszugkraft aus der Querkraft.
 * **Schiefe Lagen** im Lagenaufbau (die alte Fassung konnte das). Zulagen gibt
   es.
-* **Grundbruch**: eine ausmittige Last (wirksame Breite), ein Erdwiderstand
-  vor dem Fundament und die Stabilitätsberechnung, die das Kapitel verlangt,
+* **Grundbruch**: ein Erdwiderstand vor dem Fundament und die
+  Stabilitätsberechnung, die das Kapitel verlangt,
   wenn das Grundwasser im Gleitkörper steht -- gerechnet wird dann mit γ'.
 * **Setzung**: Setzungsdifferenzen und Verkippung (Kap. 8.11 bis 8.13), der
   zeitliche Verlauf (Konsolidation) und eine Einflusstiefe als Abbruch --
   gerechnet wird bis zur untersten Schicht. Die Formel für J steht in
   Kapitel 3, das nicht vorliegt; sie trifft die Tabellen 8.4 und 8.5.
-* **Balkensysteme**: Eigengewicht aus dem Querschnitt, Umhüllende der
-  Kombinationen, Theorie 2. Ordnung, Schubverformung, schiefe Lager und die
-  Übergabe der Schnittgrössen an die Querschnittsnachweise fehlen noch; im
-  Raum dazu die Wölbkrafttorsion, ein Gelenk, das nur die Biegung löst,
-  und ein Diagramm der Verdrehung.
+* **Balkensysteme**: Umhüllende der Kombinationen, Theorie 2. Ordnung,
+  Schubverformung und schiefe Lager fehlen noch; im Raum dazu die
+  Wölbkrafttorsion, ein Gelenk, das nur die Biegung löst, und ein Diagramm
+  der Verdrehung.
 * **Normwerte prüfen**: die Sortentabellen in `material/beton.py` und
   `material/betonstahl.py` sind aus der Vorgängerfassung übernommen und vor dem
   produktiven Einsatz gegen die gedruckte Norm abzugleichen.

@@ -41,4 +41,4 @@ Dicke und Steifigkeit.
 Die Steifigkeit $B_{yd}$ setzt das Werkzeug wie in Gl. (8) als
 $E_{xd} \cdot l_w t_w^3/12$ an, ohne den Faktor, mit dem Figur 3 sie unter
 grosser Normalkraft verkleinert – nach Vorgabe, nicht nachgeschlagen; offen
-in [[TODO]].
+in [[Annahmen]].

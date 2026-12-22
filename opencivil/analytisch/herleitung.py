@@ -122,7 +122,7 @@ def _annahmen(p: Protokoll, e: Ergebnis) -> None:
                 "zurück."))
     p.ansatz(VERHAELTNISSE_LATEX, titel=T("Ohne Einheiten"), name="Verhältnisse ohne Einheiten")
     if e.unendlich:
-        # Nach Vorgabe, nicht nachgeschlagen: ein Ω fuer alle starren Staebe (TODO).
+        # Nach Vorgabe, nicht nachgeschlagen: ein Ω fuer alle starren Staebe (Annahmen).
         p.annahme(T("Ein unendlich steifer Stab hat die Steifigkeit Ω, und jedes Ergebnis ist "
                     "der Grenzwert für Ω → ∞ – dasselbe Ω für jeden solchen Stab. Sind starre "
                     "Stäbe unter sich statisch unbestimmt, teilen sie die Kraft darum, als wären "

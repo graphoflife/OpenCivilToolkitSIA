@@ -1,5 +1,5 @@
 ---
-erzeugt: 4e844c4904bb
+erzeugt: 6fc2afed3129
 art: modul
 tags: [modul]
 ---
@@ -53,7 +53,7 @@ V_R,d = A_v · f_yd / √3,   A_v = 2 · A / π          (SIA 263:2013, 5.1.4.1,
 ```
 
 
-## NACH VORGABE, NICHT NACHGESCHLAGEN (notizbuch/Notizen/TODO.md)
+## NACH VORGABE, NICHT NACHGESCHLAGEN (notizbuch/Notizen/Annahmen.md)
 
 * Gezogen ist die halbe Bewehrung, die Stäbe gleichmässig auf dem Kreis.
 * b_w ist die Sehne des Kreises auf der Höhe des Druckgurts – die kleinste

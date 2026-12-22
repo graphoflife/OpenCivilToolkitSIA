@@ -1,5 +1,5 @@
 ---
-erzeugt: 02384d454448
+erzeugt: f11757fa3b2d
 art: modul
 tags: [modul]
 ---
@@ -35,7 +35,7 @@ Ganz gedrückt endet der Beton dort bei −ε_c1d, und der Stahl mit ihm.
 Kreise sind Vielecke derselben Fläche ([[opencivil.pfahl.innen#kreis|kreis]]).
 
 
-## NACH VORGABE, NICHT NACHGESCHLAGEN (notizbuch/Notizen/TODO.md)
+## NACH VORGABE, NICHT NACHGESCHLAGEN (notizbuch/Notizen/Annahmen.md)
 
 * Der Mörtel im Rohr des Mikropfahls zählt nicht, obwohl 9.5.2.4.8 den vom
   Stahl umschlossenen Beton zuliesse: nach SIA 262 gerechnet, endete mit ihm

@@ -59,7 +59,7 @@ die Risse vorweg. Die Trägheitsmomente gelten je Werkstoff um die Mitte des
 Profils, bei einer doppelsymmetrischen Stütze ihr Schwerpunkt; der Beton
 ohne die Fläche, die Profil und Stäbe einnehmen. Liegt der Betonstahl über
 6 % der Betonfläche, zählt er auch hier nur mit seinem Anteil – 5.3.2.2
-sagt das für den Widerstand, für die Steifigkeit ist es nach Vorgabe, im
-[[TODO]].
+sagt das für den Widerstand, für die Steifigkeit ist es nach Vorgabe, in
+[[Annahmen]].
 
 Daraus folgt [[Kritische Normalkraft einer Verbundstütze]].

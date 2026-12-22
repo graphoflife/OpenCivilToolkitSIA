@@ -37,7 +37,7 @@ des Gebaeudes, z in y (Benutzer, 2026-11-27). Eine Kraft in x biegt ihn um
 z, mit I_z, eine in y um y, mit I_y (:func:`traegheit`). Getrennte Teile
 zaehlen je um ihren eigenen Schwerpunkt (:mod:`.kern`).
 
-NACH VORGABE, NICHT NACHGESCHLAGEN (auch in TODO):
+NACH VORGABE, NICHT NACHGESCHLAGEN (auch in notizbuch/Notizen/Annahmen.md):
 - getrennte Teile des Kerns je um ihren eigenen Schwerpunkt, ohne
   Steiner-Anteil zwischen ihnen (:mod:`.kern`);
 - die Verteilung auf die Teile am Fuss nach ihrer Biegesteifigkeit;

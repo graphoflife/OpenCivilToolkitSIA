@@ -26,7 +26,7 @@ Längs des Pfahls liegt N zwischen dem Wert am Kopf und dem am Fuss. Die
 Fläche der Widerstände ist konvex, M_R also in N konkav: sein kleinster Wert
 liegt an einem der beiden Enden, und mit ihm rechnen alle Gelenke.
 
-NACH VORGABE, NICHT NACHGESCHLAGEN (notizbuch/Notizen/TODO.md):
+NACH VORGABE, NICHT NACHGESCHLAGEN (notizbuch/Notizen/Annahmen.md):
 * γ_M,a = 1.4, nach (49) in der Regel der kleinste Wert; die Norm will R_tr,d
   je Objekt bestimmt haben.
 * Der Biegewiderstand charakteristisch mal η_i: 9.4.4.2.2 nennt den
