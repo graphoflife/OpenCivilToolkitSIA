@@ -20,13 +20,15 @@ Momente in kNm. Die Dicke der Wand steht im Kasten ihrer Vorgaben.
 
 from __future__ import annotations
 
-from typing import TYPE_CHECKING, Callable, Dict, List, Sequence, Tuple
+from typing import TYPE_CHECKING, Callable, Dict, List, Optional, Sequence, Tuple
 
 from opencivil.core.berechnung import Eingaben
 from opencivil.core.einheiten import KN_PRO_M2, Groesse, fest
 from opencivil.core.latex import Mathe, Zelle
 from opencivil.core.protokoll import Protokoll, Zwischenwerte
 from opencivil.core.sprache import T, aufgezaehlt, normstelle, verbunden
+from opencivil.einwirkungen import kombinationen
+from opencivil.einwirkungen.kombinationen import Gebildet
 from opencivil.mauerwerk.kennwerte import (OHNE_FAKTOR, REFERENZ_VERBAND, Wandwerte, quelle,
                                             tabellenwerte, wertetitel)
 from opencivil.mauerwerk.lasten import SEITEN, Abtrag, auflagername
@@ -87,10 +89,12 @@ QUER = (
 #: Je Wert der Tabelle: Kurzname, Zeichen, Stellen -- die des Gebrauchs nur,
 #: wo eine Kombination ihm gilt.
 
-def schreiben(p: Protokoll, befund: "Wandbefund", e: Eingaben, basis: str) -> None:
+def schreiben(p: Protokoll, befund: "Wandbefund", gebildet: Optional[Gebildet], e: Eingaben,
+              basis: str) -> None:
     """
     Die ganze Herleitung -- nichts davon geht in den Befund ein, also still
-    gar keine. ``e`` sind die Eingaben der Wand, ``basis`` der Anfang der
+    gar keine. ``gebildet``: die Kombinationen, die sich selbst bildeten;
+    ``e`` sind die Eingaben der Wand, ``basis`` der Anfang der
     Kennungen ihrer Zwischenwerte.
     """
     if p.still:
@@ -110,6 +114,7 @@ def schreiben(p: Protokoll, befund: "Wandbefund", e: Eingaben, basis: str) -> No
     if befund.pfeiler:
         _pfeiler(p, befund.pfeiler)
     if befund.faelle:
+        kombinationen.schreiben(p, gebildet)
         _lasten(p, befund, e, basis)
     for meldung in befund.alle_meldungen:
         (p.warnung if meldung.fehler else p.hinweis)(meldung.text)

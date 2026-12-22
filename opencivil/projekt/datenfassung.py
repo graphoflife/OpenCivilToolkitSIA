@@ -395,6 +395,48 @@ def bauart_der_stuetzmauern(roh: Any) -> Tuple[Any, List[str]]:
         for p in roh.get("projekte", [])]}, []
 
 
+#: Je Liste eines Projekts, deren Kombinationen neu sagen, wofuer sie gelten, wie ein Eintrag heisst.
+_MIT_ART = {"balkensysteme": T("Balkensystem"), "balkensysteme3d": T("3D-Balkensystem"),
+            "decken": T("Decke")}
+
+
+def art_der_kombinationen(roh: Any) -> Tuple[Any, List[str]]:
+    """
+    Der Uebergang zu den Kombinationen, die sich selbst bilden (2026-12-22):
+    ein Lastfall sagt neu, welche Einwirkung er ist, und ein Bauteil, ob sich
+    seine Kombinationen selbst bilden. Einer alten Datei fehlt beides: dort
+    bleiben alle von Hand, und sie rechnet wie vorher. Eine Kombination eines
+    Balkensystems oder einer Decke sagt neu, wofuer sie gilt; das folgt aus
+    ihren Beiwerten -- hoechstens 1.0 und einer davon genau 1.0 heisst
+    Gebrauch, seltene Lastfaelle --, und ein Satz sagt es.
+    """
+    if not isinstance(roh, Mapping):
+        return roh, []
+    namen: List[str] = []
+
+    def mit_art(k: Any) -> Any:
+        werte = [w for w in k.get("faktoren", {}).values() if w] if isinstance(k, Mapping) else []
+        return {**k, "art": "selten"} if werte and max(werte) == 1.0 and min(werte) > 0.0 else k
+
+    def eintrag(e: Any, was: str) -> Any:
+        if not isinstance(e, Mapping) or not isinstance(e.get("kombinationen"), list):
+            return e
+        neu = [mit_art(k) for k in e["kombinationen"]]
+        if neu != e["kombinationen"]:
+            namen.append(benannter_ort(was, e))
+        return {**e, "kombinationen": neu}
+
+    projekte = [{**p, **{liste: [eintrag(e, was) for e in p[liste]] for liste, was in _MIT_ART.items()
+                         if isinstance(p.get(liste), list)}} if isinstance(p, Mapping) else p
+                for p in roh.get("projekte", [])]
+    if not namen:
+        return {**roh, "projekte": projekte}, []
+    return {**roh, "projekte": projekte}, [T(
+        "{namen}: Eine Kombination sagt jetzt, wofür sie gilt. Die mit Beiwerten bis 1.0 stehen "
+        "unter Gebrauch, selten, die übrigen unter Tragsicherheit. An den Ergebnissen ändert das "
+        "nichts.", namen=aufgezaehlt(namen))]
+
+
 #: Die Uebergaenge, der erste von Datenfassung 0 nach 1.
 UEBERGAENGE: Tuple[Uebergang, ...] = (
     Uebergang(ohne_nummer),
@@ -411,6 +453,7 @@ UEBERGAENGE: Tuple[Uebergang, ...] = (
     Uebergang(stuetzmauern),
     Uebergang(bewehrte_stuetzmauern),
     Uebergang(bauart_der_stuetzmauern),
+    Uebergang(art_der_kombinationen),
 )
 
 #: Die Datenfassung von heute -- so viele Uebergaenge gibt es.

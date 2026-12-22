@@ -1,5 +1,5 @@
 ---
-erzeugt: 4a4220e4951a
+erzeugt: f0df5c8a1743
 art: modul
 tags: [modul]
 ---
@@ -42,8 +42,10 @@ def _hallenbinder(p: Projekt, halle: SchneeWindEintrag) -> None
 ```
 
 Ein Binder der Halle, alle 5 m einer: Schnee und Wind kommen von ihr,
-als Flächenlast mal Einflussbreite. Der First liegt, wo sich die beiden
-Dachneigungen treffen, 11 m von links.
+als Flächenlast mal Einflussbreite, dazu die Nutzlast des Dachs. Jeder
+Lastfall sagt, welche Einwirkung er ist, und die Kombinationen bilden
+sich selbst. Der First liegt, wo sich die beiden Dachneigungen treffen,
+11 m von links.
 
 ### jeder_nachweis
 
@@ -353,6 +355,7 @@ massgebenden Stellen ihres Stabs als Lastfälle zurück, mit M_z, V_y und T.
 - [[opencivil.core.sprache]]
 - [[opencivil.decke.feld]]
 - [[opencivil.decke.schnitt]]
+- [[opencivil.einwirkungen.kombinationen]]
 - [[opencivil.fachwerkmodell.verfahren]]
 - [[opencivil.projekt.balkensystem]]
 - [[opencivil.projekt.balkensystem3d]]

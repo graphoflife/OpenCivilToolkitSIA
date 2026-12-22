@@ -1,5 +1,5 @@
 ---
-erzeugt: 30e87524d0e1
+erzeugt: 3ad9acb4e084
 art: modul
 tags: [modul]
 ---
@@ -415,6 +415,7 @@ Modul mal Kennwert ([[opencivil.stabwerk.rechnung#Steifigkeitsformel|Steifigkeit
 - [[opencivil.core.rechenobjekt]]
 - [[opencivil.core.sprache]]
 - [[opencivil.core.wert]]
+- [[opencivil.einwirkungen.kombinationen]]
 - [[opencivil.einwirkungen.lastwahl]]
 - [[opencivil.material.arten]]
 - [[opencivil.material.basis]]

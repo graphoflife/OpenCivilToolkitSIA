@@ -142,7 +142,7 @@ def _durchlauftraeger(p: Projekt) -> None:
         s.stablast(auflast, feld, wert=10.0)
     s.stablast(nutzlast, felder[1], wert=15.0)
     gzt = s.kombination("GZT", (eigengewicht, 1.35), (auflast, 1.35), (nutzlast, 1.5))
-    gzg = s.kombination("GZG", (eigengewicht, 1.0), (auflast, 1.0), (nutzlast, 1.0))
+    gzg = s.kombination("GZG", (eigengewicht, 1.0), (auflast, 1.0), (nutzlast, 1.0), art="selten")
     for groesse in ("M", "V", "lagerkraefte"):
         s.diagramm(gzt, groesse)
     s.diagramm(gzg, "verschiebung")

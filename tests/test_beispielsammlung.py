@@ -72,15 +72,20 @@ def mit_namen(zeichnung, projekt):
     """
     Die Zeichnung, ihre Materialien beim Namen -- geladen haben sie andere
     Kennungen. Ein Balkensystem analytisch hat keine. Eine Last aus Schnee
-    und Wind ohne den Namen ihres Gebäudes: geladen heisst es «Sandbox».
+    und Wind und die Höhe für die ψ des Schnees ohne den Namen ihres
+    Gebäudes: geladen heisst es «Sandbox».
     """
     if "materialien" not in zeichnung:
         return zeichnung
     namen = {m.kennung: m.anzeigename for m in projekt.materialien}
     lasten = [{**last, "name": last["name"].partition(" – ")[2]}
               for last in zeichnung.get("aus_schnee_wind", ())]
+    automatik = zeichnung.get("automatik")
+    if automatik:
+        automatik = {**automatik, "lastfaelle": {
+            k: lf["text"].partition(" aus «")[0] for k, lf in automatik["lastfaelle"].items()}}
     return {**zeichnung, "materialien": [namen[k] for k in zeichnung["materialien"]],
-            "aus_schnee_wind": lasten}
+            "aus_schnee_wind": lasten, "automatik": automatik}
 
 
 def wie_in_der_quelle(test, listen):

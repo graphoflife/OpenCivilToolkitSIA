@@ -1,5 +1,5 @@
 """
-opencivil/projekt/aufbau/faelle.py -- was Balkensystem und Decke an Faellen gleich pruefen.
+opencivil/projekt/aufbau/faelle.py -- was Balkensystem, Decke und Wand an Faellen gleich pruefen und bilden.
 
 VERANTWORTUNG:
 Die Regeln der Lastfaelle und Kombinationen eines Bauteils, an einer
@@ -9,13 +9,24 @@ einer Kombination nach den Namen ihrer Lastfaelle. Was nicht stimmt, steht
 in den Meldungen des Bauteils -- ein Fehler haelt das Bauteil auf, der Rest
 des Projekts rechnet weiter (bis 2026-10-15 hielten gleiche Fallnamen das
 ganze Projekt auf).
+
+Hier bilden sich auch die automatischen Kombinationen
+(:func:`faelle_von`): nach den Kombinationen von Hand, die zuerst stehen.
+Wo sie sich nicht bilden koennen, sagt es ein Hinweis, und die von Hand
+rechnen weiter.
 """
 
 from __future__ import annotations
 
-from typing import Any, Dict, List, Sequence, Tuple
+from dataclasses import dataclass
+from typing import Any, Dict, List, Mapping, Optional, Sequence, Tuple
 
-from opencivil.core.sprache import T
+from opencivil.core.sprache import T, aufgezaehlt
+from opencivil.einwirkungen.kombinationen import (
+    HOECHSTENS, Einwirkung, Gebildet, anzahl, bilden,
+)
+from opencivil.einwirkungen.lastwahl import Lastquelle
+from opencivil.projekt.einwirkungen import MitEinwirkungen
 from opencivil.projekt.faelle import LastfallEintrag, LastkombinationEintrag
 from opencivil.stabwerk.system import Meldung
 
@@ -107,3 +118,118 @@ def beiwerte(kombinationen: Sequence[LastkombinationEintrag], lastfaelle: Sequen
         heraus.append((k.name, {name_von[lf]: beiwert for lf, beiwert in k.faktoren.items()
                                 if lf in name_von}))
     return heraus, meldungen
+
+
+@dataclass(frozen=True)
+class Faelle:
+    """Die Kombinationen eines Bauteils, wie es damit rechnet."""
+
+    kombinationen: List[LastkombinationEintrag]
+    """Die von Hand, dann die gebildeten -- diese als Eintraege, die nirgends gespeichert sind."""
+
+    faktoren: List[Tuple[str, Dict[str, float]]]
+    """Dieselben: je ihr Name und ihre Beiwerte nach dem Namen des Lastfalls."""
+
+    meldungen: List[Meldung]
+    gebildet: Optional[Gebildet] = None
+    """Was sich bildete -- ``None``, wo alle von Hand sind."""
+
+
+def faelle_von(eintrag: MitEinwirkungen, gebaeude: Mapping[str, Any]) -> Faelle:
+    """
+    Die Faelle eines Bauteils, geprueft, und seine Kombinationen. Auf
+    welcher Hoehe der Schnee liegt, sagen die Gebaeude der App «Schnee und
+    Wind», ``gebaeude`` nach ihrer Kennung.
+    """
+    kombinationen = list(eintrag.kombinationen)
+    meldungen = faelle_pruefen(eintrag.lastfaelle, kombinationen)
+    gebildet = None
+    # Mit zwei gleichen Namen hiessen auch die gebildeten gleich: zuerst das.
+    if eintrag.automatisch and not meldungen:
+        gebildet = _gebildet(eintrag, gebaeude)
+        kombinationen += [eintrag.KOMBINATION(kennung=k.kennung, name=k.name, faktoren=k.faktoren,
+                                              art=eintrag.AUTOMATISCH[k.art])
+                          for k in gebildet.kombinationen]
+        meldungen = faelle_pruefen(eintrag.lastfaelle, kombinationen)
+        if gebildet.grund:
+            meldungen.append(Meldung(gebildet.grund, fehler=False))
+        meldungen += _am_falschen_ort(eintrag)
+    faktoren, hinweise = beiwerte(kombinationen, eintrag.lastfaelle)
+    return Faelle(kombinationen, faktoren, meldungen + hinweise, gebildet)
+
+
+def _gebildet(eintrag: MitEinwirkungen, gebaeude: Mapping[str, Any]) -> Gebildet:
+    """
+    Die Kombinationen aus den Einwirkungen -- oder warum es keine gibt: eine
+    Last in einem Lastfall, der noch nicht sagt, was er ist, fehlte sonst in
+    allen. Ein leerer solcher Lastfall fehlt niemandem.
+    """
+    lasten = eintrag.alle_lasten()
+    belegt = {last.lastfall for last in lasten}
+    offen = [lf for lf in eintrag.lastfaelle if lf.wirkt is Einwirkung.OFFEN and lf.kennung in belegt]
+    faelle = tuple(eintrag.einwirkungsfaelle(_hoehen(eintrag, lasten, gebaeude)))
+    if offen:
+        return Gebildet(faelle, grund=T(
+            "Automatische Kombinationen: {n:Beim Lastfall|Bei den Lastfällen} {namen} noch wählen, "
+            "welche Einwirkung es ist – bis dahin bilden sich keine.", n=len(offen),
+            namen=aufgezaehlt([T("«{name}»", name=lf.name) for lf in offen])))
+    n = anzahl(faelle, eintrag.AUTOMATISCH)
+    if n > HOECHSTENS:
+        return Gebildet(faelle, grund=T(
+            "Automatische Kombinationen: Aus diesen Lastfällen gäbe es bis zu {n}, mehr als {max} "
+            "bildet das Werkzeug nicht. Lastfälle zusammenlegen oder die Kombinationen von Hand "
+            "anlegen.", n=n, max=HOECHSTENS))
+    return Gebildet(faelle, tuple(bilden(faelle, tuple(eintrag.AUTOMATISCH))))
+
+
+def _hoehen(eintrag: MitEinwirkungen, lasten: Sequence[Any], gebaeude: Mapping[str, Any]
+            ) -> Dict[str, Tuple[str, float]]:
+    """
+    Je Lastfall, in dem Schnee aus Gebaeuden liegt, der Name und die
+    Bezugshoehe des hoechstgelegenen: je hoeher, desto groesser sind die ψ.
+    """
+    heraus: Dict[str, Tuple[str, float]] = {}
+    for last in lasten:
+        aus = getattr(last, "aus", None)
+        if aus is None or not last.aus_schnee_wind or aus.quelle is not Lastquelle.SCHNEE:
+            continue
+        haus = gebaeude.get(aus.gebaeude)
+        if haus is None:
+            continue
+        h_0 = haus.schnee.ort.h_0
+        if h_0 > heraus.get(last.lastfall, ("", 0.0))[1]:
+            heraus[last.lastfall] = (haus.name, h_0)
+    return heraus
+
+
+#: Welche Einwirkung ein Lastfall ist, dessen Last von dort kommt.
+_EINWIRKUNG_DER_QUELLE = {Lastquelle.SCHNEE: Einwirkung.SCHNEE, Lastquelle.WIND: Einwirkung.WIND,
+                          Lastquelle.NUTZLAST: Einwirkung.NUTZLAST}
+
+
+def _am_falschen_ort(eintrag: MitEinwirkungen) -> List[Meldung]:
+    """
+    Ein Hinweis zu jeder Last, deren Quelle nicht zu ihrem Lastfall passt:
+    Schnee in einem Lastfall Wind zaehlte mit dessen ψ, die Nutzlast eines
+    Ladens in einem der Kategorie Wohnen mit zu kleinen.
+    """
+    faelle = {lf.kennung: lf for lf in eintrag.lastfaelle}
+    heraus = []
+    for last in eintrag.alle_lasten():
+        lf = faelle.get(last.lastfall)
+        if lf is None or lf.wirkt is Einwirkung.OFFEN or not getattr(last, "aus_schnee_wind", False):
+            continue
+        quelle = last.aus.quelle
+        if _EINWIRKUNG_DER_QUELLE[quelle] is not lf.wirkt:
+            heraus.append(_passt_nicht(last, lf, quelle.beschriftung, lf.wirkt.beschriftung))
+        elif quelle is Lastquelle.NUTZLAST and last.aus.nutzung.kategorie is not lf.kategorie:
+            heraus.append(_passt_nicht(last, lf, last.aus.nutzung.kategorie.erklaerung,
+                                       lf.kategorie.erklaerung))
+    return heraus
+
+
+def _passt_nicht(last: Any, lf: Any, ist: str, soll: str) -> Meldung:
+    kennung = getattr(last, "kennung", "")
+    return Meldung(T("Im Lastfall «{name}» ({soll}) liegt eine Last aus einer anderen Einwirkung "
+                     "({ist}). Sie zählt mit den Beiwerten des Lastfalls.", name=lf.name, soll=soll,
+                     ist=ist), (kennung,) if kennung else (), fehler=False)

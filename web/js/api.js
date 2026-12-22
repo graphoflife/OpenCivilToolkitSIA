@@ -180,6 +180,9 @@ export const api = {
   /** «+ Lastfall» und «+ Kombination» am Bauteil `kennung`, × an seinem Fall `fall`. */
   lastfallAnlegen: (projekt, kennung) => ruf('lastfall_anlegen', { projekt, kennung }),
   kombinationAnlegen: (projekt, kennung) => ruf('kombination_anlegen', { projekt, kennung }),
+  /** ⧉ an einer Kombination, die sich selbst bildete, `{name, art, faktoren}`: dieselbe von Hand. */
+  kombinationUebernehmen: (projekt, kennung, { name, art, faktoren }) => ruf('kombination_uebernehmen',
+    { projekt, kennung, name, art, faktoren }),
   /** «+ Schicht» an der Setzung oder dem Pfahl `kennung`, mit dem ersten Boden des Projekts. */
   schichtAnlegen: (projekt, kennung) => ruf('schicht_anlegen', { projekt, kennung }),
   fallLoeschen: (projekt, kennung, fall) => ruf('fall_loeschen', { projekt, kennung, fall }),

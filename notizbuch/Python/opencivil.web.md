@@ -1,5 +1,5 @@
 ---
-erzeugt: 5872555b3af2
+erzeugt: e18d7ce2339f
 art: modul
 tags: [modul]
 ---
@@ -27,6 +27,7 @@ Browser laedt, samt dem Notizbuch.
 - [[opencivil.web.erdbebendaten]] – was die Oberflaeche von einem Gebaeude im Erdbeben zeichnet.
 - [[opencivil.web.erddruckdaten]] – was die Oberflaeche von einem Erddruck zeichnet.
 - [[opencivil.web.fachwerkdaten]] – was die Oberflaeche von einem Fachwerkmodell zeichnet.
+- [[opencivil.web.falldaten]] – Lastfälle und Kombinationen, wie die Fenster beider sie zeigen.
 - [[opencivil.web.fundamentdaten]] – was die Oberflaeche von einem Einzel- oder Streifenfundament zeichnet.
 - [[opencivil.web.grundbruchdaten]] – was die Oberflaeche von einem Grundbruch zeichnet.
 - [[opencivil.web.katalogdaten]] – was fest steht, fuer die Masken der Oberflaeche.

@@ -541,4 +541,7 @@ SAETZE: Dict[str, str] = {
             "chiara, la parte dovuta [Auflast:al] variabile."),
     "Unbewehrter Beton, die Betonierfugen: {flaeche}.":
         "[Beton:Sg] non armato, giunto di ripresa {flaeche}.",
+    "γ {gamma:.2f} · ψ₀ {psi_0:.2f} · ψ₁ {psi_1:.2f} · ψ₂ {psi_2:.2f}":
+        "γ {gamma:.2f} · ψ₀ {psi_0:.2f} · ψ₁ {psi_1:.2f} · ψ₂ {psi_2:.2f}",
+    "γ {sup:.2f} oder {inf:.2f}": "γ {sup:.2f} o {inf:.2f}",
 }

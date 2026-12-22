@@ -1,5 +1,5 @@
 ---
-erzeugt: 064d885fff0b
+erzeugt: bb30c30f2f70
 art: modul
 tags: [modul]
 ---
@@ -137,6 +137,7 @@ Je Lastfall und Kombination, was Pfeiler und Stürze tragen – in den Befund.
 - [[opencivil.core.rechenobjekt]]
 - [[opencivil.core.sprache]]
 - [[opencivil.core.vorgaben]]
+- [[opencivil.einwirkungen.kombinationen]]
 - [[opencivil.material.basis]]
 - [[opencivil.mauerwerk.brand]]
 - [[opencivil.mauerwerk.herleitung]]

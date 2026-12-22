@@ -234,10 +234,9 @@ Die alte Liste mit allem Erledigten steht in git:
 
 Je App zuerst ein Plan, den der Benutzer freigibt (2026-12-22).
 
-- [ ] **Kombinationen, die sich aus den ψ selbst bilden,** und dazu die
-      Nutzlasten nach Kategorie (SIA 260:2013, Tabelle 2; SIA 261:2020,
-      Kap. 8). Heute legt man Lastfälle und Kombinationen von Hand an; die
-      ψ des Schnees stehen schon in der App «Schnee und Wind».
+- [ ] **Lastkombinationen, Teil 2 und 3:** die Umhüllende als Diagramm in
+      den Balkensystemen, dann die Querschnittsanalyse, die je Nachweis die
+      richtige Art nimmt. Freigegeben am 2026-12-22 ([[Entscheide]]).
 
 - [ ] **Verbindungen.** Im Holzbau nach SIA 265 Stabdübel, Schrauben und
       Nägel; im Stahlbau nach SIA 263 Schrauben, Schweissnähte,

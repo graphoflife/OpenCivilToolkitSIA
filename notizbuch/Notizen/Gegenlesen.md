@@ -306,3 +306,10 @@ Sprache liegt als Vorlage in `tests/schnappschuss/beispiel.{en,fr,it}.md`.
 - [ ] Fürs Gegenlesen: «Leiste», «Anker» und «Bügelschenkel» stehen
       in den Tafeln gross, als Beschriftung – mitten im Satz der Gründe
       beim Durchstanzen dann auch («aucun élément «Rail»»)
+
+- [ ] Fürs Gegenlesen, aus den Lastkombinationen: «selten» en
+      characteristic (wie im Eurocode; die SIA sagt rare), fr rare, it raro;
+      «führend» leading, prépondérant, dominante; «entlasten» relieve,
+      soulager, scaricare; «Versammlung» assembly, réunion, riunione;
+      «Achse» eines Fahrzeugs it «coppia di ruote», weil asse im Lexikon die
+      Achse des Querschnitts ist

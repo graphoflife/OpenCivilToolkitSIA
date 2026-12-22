@@ -212,7 +212,7 @@ SAMMLUNG: Dict[str, Tuple[Beispiel, ...]] = {
         Beispiel(T("Hallenbinder"), START, (
             T("Ein Stahlrahmen unter dem Satteldach einer Halle, alle 5 m einer. Schnee und Wind "
               "kommen aus der App «Schnee und Wind», mal die Einflussbreite: ändert sich dort die "
-              "Meereshöhe, ändern sich hier die Momente."))),
+              "Meereshöhe, ändern sich hier die Momente. Die Kombinationen bilden sich selbst."))),
         Beispiel(T("Alles einmal"), PRUEF, (
             T("Jede Vorlage eines Querschnitts, Stahlprofile um beide Achsen, Kennwerte von Hand, "
               "eine Platte und eine Querschnittsanalyse als Querschnitt, ein eigenes Material; "

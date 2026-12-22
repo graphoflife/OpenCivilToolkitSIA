@@ -1,5 +1,5 @@
 ---
-erzeugt: 3f04020e3036
+erzeugt: b6dfb5be0c68
 art: modul
 tags: [modul]
 ---
@@ -190,6 +190,17 @@ def kombination_anlegen(projekt: Projekt, kennung: str, sprache: Sprache='de') -
 ([[opencivil.projekt.faelle#MitFaellen.kombination_anlegen|kombination_anlegen]]) –
 auch an einem Fundament, das keine Lastfaelle hat, nur Kombinationen
 ([[opencivil.projekt.fundament#Fundamenteintrag.kombination_anlegen|kombination_anlegen]]).
+
+### kombination_uebernehmen
+
+```python
+@anfrage
+def kombination_uebernehmen(projekt: Projekt, kennung: str, name: str, art: str, faktoren: dict, sprache: Sprache='de') -> Dict[str, Any]
+```
+
+⧉ an einer Kombination, die sich am Bauteil `kennung` selbst bildete:
+wie die Zeichendaten sie geben, wird sie eine von Hand
+([[opencivil.projekt.faelle#MitFaellen.kombination_uebernehmen|kombination_uebernehmen]]).
 
 ### fall_loeschen
 

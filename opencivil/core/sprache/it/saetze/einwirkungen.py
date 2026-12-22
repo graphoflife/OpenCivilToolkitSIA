@@ -469,13 +469,6 @@ SAETZE: Dict[str, str] = {
     "Lastmodell 2: rechts liegt nur die Hälfte":
         "Schema di [Last:sg] 2: a destra ne resta solo la metà",
     "Linienlast [kN/m]": "[Linienlast:Sg] [kN/m]",
-    (
-        "Linienlast ist Flächenlast mal Einflussbreite. Schnee wirkt lotrecht je m Grundriss, Wind"
-        " quer zum Stab: Druck ist positiv, Sog negativ."):
-        (
-            "[Linienlast:Il] è [Flächenlast:il] moltiplicato per [Einflussbreite:il]. "
-            "[Schnee:Il] agisce in verticale per m in [Grundriss:sg], [Wind:il] trasversalmente "
-            "all’[Stab:sg]: la pressione è positiva, l’aspirazione negativa."),
     "Schnee": "[Schnee:Sg]",
     "Schnee, {bild}: {seite}": "[Schnee:Sg], {bild}: {seite}",
     "Wind {richtung}: {flaeche}, {druck}": "[Wind:Sg] {richtung}: {flaeche}, {druck}",
@@ -487,4 +480,117 @@ SAETZE: Dict[str, str] = {
     "links verweht": "lato sinistro spazzato",
     "rechts verweht": "lato destro spazzato",
     "{gebaeude} – {last}": "{gebaeude} – {last}",
+    "A1: Zimmer, Küchen, Hotel- und Krankenzimmer":
+        "A1: camere, cucine, camere d’albergo e d’ospedale",
+    "A2: Balkone": "A2: balconi",
+    "A3: Treppen": "A3: scale",
+    "Autos": "automobili",
+    "B: Büroflächen": "B: superfici di uffici",
+    "Balkon": "balcone",
+    "Beiwerte je Lastfall ({stelle})": "Fattori per [Lastfall:sg] ({stelle})",
+    "Büro": "ufficio",
+    "C1: Räume mit Tischen und Stühlen, etwa Restaurants":
+        "C1: locali con tavoli e sedie, p. es. ristoranti",
+    "C2: Säle mit fester Bestuhlung": "C2: sale con sedili fissi",
+    "C3: freie Flächen für viele Leute, Sport und Spiel":
+        "C3: superfici libere per molte persone, sport e gioco",
+    "D: Läden und Warenhäuser": "D: negozi e grandi magazzini",
+    "Die Nutzlast der Norm für die Nutzung der Fläche, etwa 2 kN/m² in Wohnräumen":
+        (
+            "[Nutzlast:Il] [Norm:del] per l’uso della superficie, p. es. 2 kN/m² nei locali "
+            "d’abitazione"),
+    "Die Nutzlasten sind charakteristische Werte nach {stelle}.":
+        "[Nutzlast:I] sono [charakteristischer Wert:pl] secondo {stelle}.",
+    "Die ψ hängen von der Höhe über Meer ab": "I ψ dipendono dall’altitudine",
+    "Eigengewicht und Auflast: wirken immer, mit 1.35 oder, wo sie entlasten, mit 0.80":
+        "[Eigengewicht:Sg] e [Auflast:sg]: agiscono sempre, con 1.35 o, dove scaricano, con 0.80",
+    "Eine veränderliche Last mit γ und ψ von Hand, etwa Erd- oder Wasserdruck":
+        "Un [Last:sg] variabile con γ e ψ a mano, p. es. [Erddruck:sg] o pressione dell’acqua",
+    "F: Fahrzeuge unter 3.5 t": "F: veicoli sotto 3.5 t",
+    (
+        "Für sich allein, ohne die Flächenlast, zu prüfen: eine Einzellast von {Q:g} kN auf 50 × "
+        "50 mm."):
+        (
+            "Da verificare da solo, senza [Flächenlast:il]: [Einzellast:un] di {Q:g} kN su 50 × 50"
+            " mm."),
+    "G: Fahrzeuge von 3.5 t bis 16 t": "G: veicoli da 3.5 t a 16 t",
+    "GZG häufig: {wirkend}": "SLE frequente: {wirkend}",
+    "GZG quasi-ständig: {wirkend}": "SLE quasi permanente: {wirkend}",
+    "GZG selten: {wirkend}": "SLE raro: {wirkend}",
+    "GZT günstig: {wirkend}": "SLU favorevole: {wirkend}",
+    "GZT: {wirkend}": "SLU: {wirkend}",
+    "Gebrauch (GZG), häufige Lastfälle: wo es im Betrieb stört":
+        "[Gebrauchstauglichkeit:Sg] (SLE), [Lastfall:pl] frequenti: dove disturba l’esercizio",
+    "Gebrauch (GZG), quasi-ständige Lastfälle: was lange wirkt, etwa für Risse und Kriechen":
+        (
+            "[Gebrauchstauglichkeit:Sg] (SLE), [Lastfall:pl] quasi permanenti: ciò che agisce a "
+            "lungo, p. es. per [Riss:i] e [Kriechen:il]"),
+    "Gebrauch (GZG), seltene Lastfälle: wo ein Schaden bleibt":
+        "[Gebrauchstauglichkeit:Sg] (SLE), [Lastfall:pl] rari: dove resta un danno",
+    "Gebrauch, {art}": "[Gebrauchstauglichkeit:Sg], {art}",
+    "Grenzzustand der Tragsicherheit (GZT): mit Lastbeiwerten":
+        "[Tragsicherheit:Sg] (SLU): con fattori di [Last:sg]",
+    "H: Dächer, die nur für den Unterhalt betreten werden":
+        "H: [Dach:pl] accessibili solo per la manutenzione",
+    "Kategorie A: Wohnräume, Hotelzimmer, Balkone, Treppen":
+        "Categoria A: locali d’abitazione, camere d’albergo, balconi, scale",
+    "Kategorie B: Büroflächen": "Categoria B: superfici di uffici",
+    "Kategorie C: Schulen, Restaurants, Säle, Sportflächen":
+        "Categoria C: scuole, ristoranti, sale, superfici sportive",
+    "Kategorie D: Läden und Warenhäuser": "Categoria D: negozi e grandi magazzini",
+    "Kategorie E: Lager, Bibliotheken, Fabriken": "Categoria E: depositi, biblioteche, fabbriche",
+    "Lager|nutzung": "deposito",
+    "Kategorie F: Fahrzeuge unter 3.5 t, Parkhäuser": "Categoria F: veicoli sotto 3.5 t, autosili",
+    "Kategorie G: Fahrzeuge von 3.5 t bis 16 t": "Categoria G: veicoli da 3.5 t a 16 t",
+    "Kategorie H: Dächer, die nur für den Unterhalt betreten werden":
+        "Categoria H: [Dach:pl] accessibili solo per la manutenzione",
+    "Kombinationen aus den Einwirkungen": "Combinazioni [Einwirkung:dai]",
+    "Kombinationen: {art}": "Combinazioni: {art}",
+    "Lasten aus Schnee, Wind und Nutzung": "[Last:Pl] da [Schnee:sg], [Wind:sg] e uso",
+    "Lastwagen": "autocarri",
+    "Menschen dicht": "folla",
+    "Noch nicht gewählt": "Non ancora scelto",
+    "Nutzlast {nutzung}: {was}": "[Nutzlast:Sg] {nutzung}: {was}",
+    "Personen, Möbel, Lager, Fahrzeuge – die ψ kommen aus der Kategorie":
+        "Persone, mobili, merci, veicoli – i ψ vengono dalla categoria",
+    "Temperatur": "temperatura",
+    "Treppe": "scala",
+    "Verkauf": "vendita",
+    "Versammlung": "riunione",
+    "Von mehreren Lastfällen Temperatur wirkt immer nur einer":
+        "Di più [Lastfall:pl] di temperatura ne agisce sempre uno solo",
+    "Von mehreren Lastfällen Wind wirkt immer nur einer":
+        "Di più [Lastfall:pl] di [Wind:sg] ne agisce sempre uno solo",
+    "Wohnen": "abitazione",
+    "Wohnraum": "locale d’abitazione",
+    "eigene Beiwerte": "fattori propri",
+    "feste Sitze": "sedili fissi",
+    "mit Tischen": "con tavoli",
+    "noch offen": "ancora aperto",
+    "nur ständige Lasten": "solo [Last:pl] permanenti",
+    "quasi-ständig": "quasi permanente",
+    "selten": "raro",
+    (
+        "Die ständigen Lasten wirken alle mit {sup:g} oder alle mit {inf:g} ({gamma}). Von den "
+        "veränderlichen führt je eine, die übrigen begleiten sie mit ψ₀; eine, die entlastet, "
+        "fällt weg. Im Namen steht die führende zuerst. Von Schnee, Wind und Temperatur wirkt "
+        "immer nur ein Lastfall."):
+        (
+            "[Last:I] permanenti agiscono tutti con {sup:g} o tutti con {inf:g} ({gamma}). Tra "
+            "quelli variabili domina sempre uno solo, gli altri lo accompagnano con ψ₀; quello che"
+            " scarica viene omesso. Nel nome il dominante viene per primo. Per [Schnee:il], "
+            "[Wind:il] e la temperatura agisce sempre solo [Lastfall:un]."),
+    (
+        "Gleichzeitig wirkt eine Achse mit {Q:g} kN: zwei Einzellasten zu {halb:g} kN im Abstand "
+        "von 1.8 m. Diese von Hand dazu eingeben."):
+        (
+            "Contemporaneamente agisce una coppia di ruote con {Q:g} kN in tutto: due "
+            "[Einzellast:pl] di {halb:g} kN a 1.8 m di distanza. Inserirli a mano in aggiunta."),
+    (
+        "Linienlast ist Flächenlast mal Einflussbreite. Schnee und Nutzlast wirken lotrecht je m "
+        "Grundriss, Wind quer zum Stab: Druck ist positiv, Sog negativ."):
+        (
+            "[Linienlast:Il] è [Flächenlast:il] moltiplicato per [Einflussbreite:il]. [Schnee:Il] "
+            "e [Nutzlast:il] agiscono in verticale per m in [Grundriss:sg], [Wind:il] "
+            "trasversalmente all’[Stab:sg]: la pressione è positiva, l’aspirazione negativa."),
 }

@@ -117,9 +117,16 @@
 .bs-fall-zahl {
   font-size: 11px; color: var(--schrift-zart); overflow: hidden; text-overflow: ellipsis; white-space: nowrap;
 }
+/* Ein Lastfall mit seiner Einwirkung: darunter ihr Schalter und ihre Beiwerte. */
+.bs-einwirkungsfall { display: flex; flex-direction: column; gap: 4px; padding: 6px 0; border-bottom: 1px solid var(--rand); }
+.bs-einwirkungsfall .bs-fall { margin-bottom: 0; }
+.bs-einwirkungsfall > .schalter { align-self: flex-start; }
+.bs-kombinationen-titel { margin: 12px 0 0; font-size: 12px; font-weight: 600; }
 .bs-kombinationen { border-collapse: collapse; font-size: 12px; margin: 6px 0; }
 .bs-kombinationen th { text-align: left; font-weight: 600; color: var(--schrift-matt); padding: 2px 4px; }
 .bs-kombinationen td { padding: 2px 4px; }
+.bs-kombination:not(:first-child) td { padding-top: 12px; }
+.bs-kombinationen td.zahl { text-align: right; font-variant-numeric: tabular-nums; }
 /* Ein Beiwert wie 999.99 hat gerade Platz (Benutzer, 2026-10-24): sechs
    Zeichen JetBrains Mono zu 0.6 em, dazu Innenabstand, Rand und Pfeile.
    Mit «ch» war es schmaler -- es löst sich im Rahmen anders auf. */

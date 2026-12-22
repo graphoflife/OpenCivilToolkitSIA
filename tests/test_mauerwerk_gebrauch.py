@@ -14,7 +14,8 @@ from opencivil.mauerwerk import gebrauch, knicken, uebersicht
 from opencivil.mauerwerk.modell import Anforderung, Kombinationsart
 from opencivil.mauerwerk.werk import OHNE_GEBRAUCH
 from opencivil.projekt import Projekt
-from opencivil.projekt.mauerwerk import PSI_2, MauerwerkEintrag, rechteck
+from opencivil.projekt.aufbau.faelle import faelle_von
+from opencivil.projekt.mauerwerk import MauerwerkEintrag, rechteck
 from opencivil.web.mauerwerkdaten import katalog
 from tests.test_mauerwerk import befund, zeichnung
 from tests.test_mauerwerk_nachweise import urteile
@@ -265,11 +266,13 @@ class TestKombinationen(unittest.TestCase):
 
     def test_die_frische_wand(self):
         w = MauerwerkEintrag.neu("MW1", "Wand")
-        gzg = w.kombinationen[-1]
-        self.assertEqual([k.art for k in w.kombinationen],
-                         [Kombinationsart.TRAGSICHERHEIT] * 2 + [Kombinationsart.GEBRAUCH])
+        self.assertEqual((w.automatisch, w.kombinationen), (True, []))
+        kombinationen = faelle_von(w, {}).kombinationen
+        gzg = kombinationen[-1]
+        self.assertEqual([k.art for k in kombinationen],
+                         [Kombinationsart.TRAGSICHERHEIT] * 4 + [Kombinationsart.GEBRAUCH] * 2)
         self.assertEqual((gzg.name, list(gzg.faktoren.values())),
-                         ("GZG quasi-ständig", [1.0, 1.0, PSI_2]))
+                         ("GZG quasi-ständig: Nutzlast", [1.0, 1.0, 0.3]))
 
     def test_jede_kombination_in_ihre_nachweise(self):
         p = Projekt("Gebrauch")

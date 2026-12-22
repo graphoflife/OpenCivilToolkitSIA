@@ -484,13 +484,6 @@ SAETZE: Dict[str, str] = {
     "Lastmodell 2: rechts liegt nur die Hälfte":
         "Schéma [Last:de] 2 : à droite, il n’en reste que la moitié",
     "Linienlast [kN/m]": "[Linienlast:Sg] [kN/m]",
-    (
-        "Linienlast ist Flächenlast mal Einflussbreite. Schnee wirkt lotrecht je m Grundriss, Wind"
-        " quer zum Stab: Druck ist positiv, Sog negativ."):
-        (
-            "[Linienlast:Le] est [Flächenlast:le] multipliée par [Einflussbreite:le]. "
-            "[Schnee:Le] agit verticalement par m en plan, [Wind:le] perpendiculairement à "
-            "[Stab:le] : la pression est positive, la succion négative."),
     "Schnee": "[Schnee:Sg]",
     "Schnee, {bild}: {seite}": "[Schnee:Sg], {bild} : {seite}",
     "Wind {richtung}: {flaeche}, {druck}": "[Wind:Sg] {richtung} : {flaeche}, {druck}",
@@ -502,4 +495,122 @@ SAETZE: Dict[str, str] = {
     "links verweht": "côté gauche balayé",
     "rechts verweht": "côté droit balayé",
     "{gebaeude} – {last}": "{gebaeude} – {last}",
+    "A1: Zimmer, Küchen, Hotel- und Krankenzimmer":
+        "A1 : chambres, cuisines, chambres d’hôtel et d’hôpital",
+    "A2: Balkone": "A2 : balcons",
+    "A3: Treppen": "A3 : escaliers",
+    "Autos": "voitures",
+    "B: Büroflächen": "B : surfaces de bureaux",
+    "Balkon": "balcon",
+    "Beiwerte je Lastfall ({stelle})": "Facteurs par [Lastfall:sg] ({stelle})",
+    "Büro": "bureau",
+    "C1: Räume mit Tischen und Stühlen, etwa Restaurants":
+        "C1 : locaux avec tables et chaises, p. ex. restaurants",
+    "C2: Säle mit fester Bestuhlung": "C2 : salles à sièges fixes",
+    "C3: freie Flächen für viele Leute, Sport und Spiel":
+        "C3 : surfaces libres pour la foule, le sport et le jeu",
+    "D: Läden und Warenhäuser": "D : magasins et grands magasins",
+    "Die Nutzlast der Norm für die Nutzung der Fläche, etwa 2 kN/m² in Wohnräumen":
+        (
+            "[Nutzlast:Le] [Norm:du] pour l’utilisation de la surface, p. ex. 2 kN/m² dans les "
+            "pièces d’habitation"),
+    "Die Nutzlasten sind charakteristische Werte nach {stelle}.":
+        "[Nutzlast:Les] sont des [charakteristischer Wert:pl] selon {stelle}.",
+    (
+        "Die ständigen Lasten wirken alle mit {sup:g} oder alle mit {inf:g} ({gamma}). Von den "
+        "veränderlichen führt je eine, die übrigen begleiten sie mit ψ₀; eine, die entlastet, "
+        "fällt weg. Im Namen steht die führende zuerst. Von Schnee, Wind und Temperatur wirkt "
+        "immer nur ein Lastfall."):
+        (
+            "[Last:Les] permanentes agissent toutes avec {sup:g} ou toutes avec {inf:g} ({gamma})."
+            " Parmi les variables, une seule est prépondérante à la fois, les autres "
+            "l’accompagnent avec ψ₀ ; celle qui soulage est omise. Dans le nom, la prépondérante "
+            "vient en premier. Pour [Schnee:le], [Wind:le] et la température, un seul "
+            "[Lastfall:sg] agit à la fois."),
+    "Die ψ hängen von der Höhe über Meer ab": "Les ψ dépendent de l’altitude",
+    "Eigengewicht und Auflast: wirken immer, mit 1.35 oder, wo sie entlasten, mit 0.80":
+        (
+            "[Eigengewicht:Sg] et [Auflast:sg] : agissent toujours, avec 1.35 ou, là où ils "
+            "soulagent, avec 0.80"),
+    "Eine veränderliche Last mit γ und ψ von Hand, etwa Erd- oder Wasserdruck":
+        "Une [Last:sg] variable avec γ et ψ à la main, p. ex. [Erddruck:sg] ou pression de l’eau",
+    "F: Fahrzeuge unter 3.5 t": "F : véhicules de moins de 3.5 t",
+    (
+        "Für sich allein, ohne die Flächenlast, zu prüfen: eine Einzellast von {Q:g} kN auf 50 × "
+        "50 mm."):
+        "À vérifier seule, sans [Flächenlast:le] : [Einzellast:un] de {Q:g} kN sur 50 × 50 mm.",
+    "G: Fahrzeuge von 3.5 t bis 16 t": "G : véhicules de 3.5 t à 16 t",
+    "GZG häufig: {wirkend}": "ELS fréquent : {wirkend}",
+    "GZG quasi-ständig: {wirkend}": "ELS quasi permanent : {wirkend}",
+    "GZG selten: {wirkend}": "ELS rare : {wirkend}",
+    "GZT günstig: {wirkend}": "ELU favorable : {wirkend}",
+    "GZT: {wirkend}": "ELU : {wirkend}",
+    "Gebrauch (GZG), häufige Lastfälle: wo es im Betrieb stört":
+        (
+            "[Gebrauchstauglichkeit:Sg] (ELS), [Lastfall:pl] fréquents : là où cela gêne "
+            "l’exploitation"),
+    "Gebrauch (GZG), quasi-ständige Lastfälle: was lange wirkt, etwa für Risse und Kriechen":
+        (
+            "[Gebrauchstauglichkeit:Sg] (ELS), [Lastfall:pl] quasi permanents : ce qui agit "
+            "longtemps, p. ex. pour [Riss:les] et [Kriechen:le]"),
+    "Gebrauch (GZG), seltene Lastfälle: wo ein Schaden bleibt":
+        "[Gebrauchstauglichkeit:Sg] (ELS), [Lastfall:pl] rares : là où un dommage subsiste",
+    "Gebrauch, {art}": "[Gebrauchstauglichkeit:Sg], {art}",
+    (
+        "Gleichzeitig wirkt eine Achse mit {Q:g} kN: zwei Einzellasten zu {halb:g} kN im Abstand "
+        "von 1.8 m. Diese von Hand dazu eingeben."):
+        (
+            "Un essieu de {Q:g} kN agit en même temps : deux [Einzellast:pl] de {halb:g} kN à 1.8 "
+            "m l’une de l’autre. Les saisir en plus, à la main."),
+    "Grenzzustand der Tragsicherheit (GZT): mit Lastbeiwerten":
+        "[Tragsicherheit:Sg] (ELU) : avec facteurs [Last:de]",
+    "H: Dächer, die nur für den Unterhalt betreten werden":
+        "H : [Dach:pl] accessibles seulement pour l’entretien",
+    "Kategorie A: Wohnräume, Hotelzimmer, Balkone, Treppen":
+        "Catégorie A : pièces d’habitation, chambres d’hôtel, balcons, escaliers",
+    "Kategorie B: Büroflächen": "Catégorie B : surfaces de bureaux",
+    "Kategorie C: Schulen, Restaurants, Säle, Sportflächen":
+        "Catégorie C : écoles, restaurants, salles, surfaces de sport",
+    "Kategorie D: Läden und Warenhäuser": "Catégorie D : magasins et grands magasins",
+    "Kategorie E: Lager, Bibliotheken, Fabriken": "Catégorie E : entrepôts, bibliothèques, usines",
+    "Lager|nutzung": "entrepôt",
+    "Kategorie F: Fahrzeuge unter 3.5 t, Parkhäuser":
+        "Catégorie F : véhicules de moins de 3.5 t, parkings",
+    "Kategorie G: Fahrzeuge von 3.5 t bis 16 t": "Catégorie G : véhicules de 3.5 t à 16 t",
+    "Kategorie H: Dächer, die nur für den Unterhalt betreten werden":
+        "Catégorie H : [Dach:pl] accessibles seulement pour l’entretien",
+    "Kombinationen aus den Einwirkungen": "Combinaisons à partir [Einwirkung:des]",
+    "Kombinationen: {art}": "Combinaisons : {art}",
+    "Lasten aus Schnee, Wind und Nutzung":
+        "[Last:Pl] dues [Schnee:au], [Wind:au] et à l’utilisation",
+    "Lastwagen": "camions",
+    "Menschen dicht": "foule",
+    "Noch nicht gewählt": "Pas encore choisi",
+    "Nutzlast {nutzung}: {was}": "[Nutzlast:Sg] {nutzung} : {was}",
+    "Personen, Möbel, Lager, Fahrzeuge – die ψ kommen aus der Kategorie":
+        "Personnes, meubles, stocks, véhicules – les ψ viennent de la catégorie",
+    "Temperatur": "température",
+    "Treppe": "escalier",
+    "Verkauf": "vente",
+    "Versammlung": "réunion",
+    "Von mehreren Lastfällen Temperatur wirkt immer nur einer":
+        "De plusieurs [Lastfall:pl] de température, un seul agit à la fois",
+    "Von mehreren Lastfällen Wind wirkt immer nur einer":
+        "De plusieurs [Lastfall:pl] [Wind:de], un seul agit à la fois",
+    "Wohnen": "habitation",
+    "Wohnraum": "pièce d’habitation",
+    "eigene Beiwerte": "facteurs propres",
+    "feste Sitze": "sièges fixes",
+    "mit Tischen": "avec tables",
+    "noch offen": "encore ouvert",
+    "nur ständige Lasten": "[Last:pl] permanentes seules",
+    "quasi-ständig": "quasi permanent",
+    "selten": "rare",
+    (
+        "Linienlast ist Flächenlast mal Einflussbreite. Schnee und Nutzlast wirken lotrecht je m "
+        "Grundriss, Wind quer zum Stab: Druck ist positiv, Sog negativ."):
+        (
+            "[Linienlast:Le] est [Flächenlast:le] multipliée par [Einflussbreite:le]. [Schnee:Le] "
+            "et [Nutzlast:le] agissent verticalement par m en plan, [Wind:le] perpendiculairement "
+            "à [Stab:le] : la pression est positive, la succion négative."),
 }

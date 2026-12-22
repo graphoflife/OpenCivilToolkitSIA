@@ -1,5 +1,5 @@
 ---
-erzeugt: 48317a68af9b
+erzeugt: ffce3f5c8894
 art: modul
 tags: [modul]
 ---
@@ -252,6 +252,20 @@ eine Bauart, die Ausladungen der Schwergewichtsmauer und die Rauheit
 ihrer Fugen. Jede alte ist eine Winkelstuetzmauer und rechnet wie vorher;
 zu sagen gibt es nichts.
 
+### art_der_kombinationen
+
+```python
+def art_der_kombinationen(roh: Any) -> Tuple[Any, List[str]]
+```
+
+Der Uebergang zu den Kombinationen, die sich selbst bilden (2026-12-22):
+ein Lastfall sagt neu, welche Einwirkung er ist, und ein Bauteil, ob sich
+seine Kombinationen selbst bilden. Einer alten Datei fehlt beides: dort
+bleiben alle von Hand, und sie rechnet wie vorher. Eine Kombination eines
+Balkensystems oder einer Decke sagt neu, wofuer sie gilt; das folgt aus
+ihren Beiwerten – hoechstens 1.0 und einer davon genau 1.0 heisst
+Gebrauch, seltene Lastfaelle –, und ein Satz sagt es.
+
 ### angegebene_datenfassung
 
 ```python
@@ -292,6 +306,7 @@ einer Datei, die so nie geschrieben wurde, sagt es ein
 - `FUNDAMENT_VERBLEIB = (('\\.(einzel|streifen)fundamente\\[\\d+\\]\\.(' + '|'.join(_FUNDAMEN…` – Wohin die Felder gehen, die ein Fundament seit Datenfassung 8 nicht mehr hat: nirgends.
 - `_BEWEHRUNG_DER_MAUER = {'c_W': 40.0, 'c_o': 40.0, 'c_u': 50.0, 'phi_wh': 18.0, 's_wh': 150.0…` – Womit eine Stuetzmauer von vor ihrer Bewehrung bewehrt ist: die Vorgaben vom 2026-12-22.
 - `_BAUART_DER_MAUER = {'bauart': 'winkel', 'a_V': 1.8, 'a_H': 0.6, 'fuge': 'glatt'}` – Was eine Mauer von vor der Schwergewichtsmauer bekommt: ihre Bauart und deren Vorgaben.
+- `_MIT_ART = {'balkensysteme': T('Balkensystem'), 'balkensysteme3d': T('3D-Balkens…` – Je Liste eines Projekts, deren Kombinationen neu sagen, wofuer sie gelten, wie ein Eintrag heisst.
 - `UEBERGAENGE = (Uebergang(ohne_nummer), Uebergang(lager_die_sich_bewegen), Uebergang…` – Die Uebergaenge, der erste von Datenfassung 0 nach 1.
 - `DATENFASSUNG = len(UEBERGAENGE)` – Die Datenfassung von heute – so viele Uebergaenge gibt es.
 - `_UNERWARTET = (ArithmeticError, AttributeError, LookupError, TypeError, ValueError)` – Was ein Uebergang an einer Datei wirft, die so nie geschrieben wurde – von Hand veraendert etwa, mit einer Liste, wo ein Text steht.

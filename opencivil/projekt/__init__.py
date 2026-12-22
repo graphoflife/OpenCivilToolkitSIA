@@ -90,6 +90,7 @@ from opencivil.projekt.platte import (
     LageEintrag, ObergrenzeEintrag, PostenEintrag, QuerkraftbewehrungEintrag, QuerschnittEintrag,
 )
 from opencivil.projekt.faelle import LastfallEintrag, LastkombinationEintrag
+from opencivil.projekt.einwirkungen import ArtkombinationEintrag, EinwirkungsfallEintrag
 from opencivil.projekt.balkensystem import (
     BalkensystemEintrag, KnotenlastEintrag, LagerEintrag, StablastEintrag, StabquerschnittEintrag,
     StatikdiagrammEintrag, SystemknotenEintrag, SystemlinieEintrag,
@@ -136,6 +137,7 @@ from opencivil.projekt.projekt import Projekt
 from opencivil.projekt.mappe import Mappe
 
 __all__ = [
+    "ArtkombinationEintrag", "EinwirkungsfallEintrag",
     "Aufbau", "BAUTEILE", "Balkensystem3dEintrag", "BalkensystemAnalytischEintrag",
     "BalkensystemEintrag", "Bauteil",
     "Bauteilart", "Beschreibung",

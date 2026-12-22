@@ -56,7 +56,7 @@ from opencivil.projekt.mauerwerk import (
 )
 from opencivil.stabwerk.system import Meldung
 
-from opencivil.projekt.aufbau.faelle import beiwerte, faelle_pruefen, ohne_lastfall
+from opencivil.projekt.aufbau.faelle import Faelle, faelle_von, ohne_lastfall
 from opencivil.projekt.aufbau.kern import Aufbau, Bauteil, material_von
 from opencivil.projekt.aufbau.zeichnung import verortet
 
@@ -76,7 +76,7 @@ FALSCH_GEZEICHNET = "an der Zeichnung stimmt etwas nicht – siehe die Meldungen
 OHNE_KOMBINATION = "noch keine Kombination – unter «Lastkombinationen» eine anlegen"
 
 
-def wand_von(eintrag: MauerwerkEintrag) -> Tuple[Wand, List[Meldung]]:
+def wand_von(eintrag: MauerwerkEintrag, faelle: Faelle) -> Tuple[Wand, List[Meldung]]:
     """
     Die Wand der Beschreibung in SI: Masse in m, Lasten in N. Ein Teil, das
     auf einen Knoten zeigt, den es nicht gibt, fehlt in der Wand; die Meldung
@@ -84,7 +84,7 @@ def wand_von(eintrag: MauerwerkEintrag) -> Tuple[Wand, List[Meldung]]:
     nicht gibt, und ein Beiwert dafür bleiben mit einem Hinweis weg.
     """
     teile, zeichnung = verortet(eintrag)
-    meldungen = faelle_pruefen(eintrag.lastfaelle, eintrag.kombinationen) + zeichnung
+    meldungen = faelle.meldungen + zeichnung
 
     def linie(l: WandlinienlastEintrag, ab: Tuple[Punkt, Punkt]) -> Optional[Wandlast]:
         (xa, ya), (xb, yb) = ab
@@ -116,9 +116,7 @@ def wand_von(eintrag: MauerwerkEintrag) -> Tuple[Wand, List[Meldung]]:
             quer[q.lastfall].append(querlast_von(q))
         else:
             meldungen.append(ohne_lastfall(q.kennung))
-    faktoren, hinweise = beiwerte(eintrag.kombinationen, eintrag.lastfaelle)
-    meldungen.extend(hinweise)
-    arten = {k.name: k.art for k in eintrag.kombinationen}
+    arten = {k.name: k.art for k in faelle.kombinationen}
     wand = Wand(
         umrisse=tuple(Umriss(w.kennung, ecken) for w, ecken in teile["waende"]),
         oeffnungen=tuple(Oeffnung(o.kennung, ecken, sturz=o.sturz, h_St=o.si("h_St"), a=o.si("a"))
@@ -130,7 +128,7 @@ def wand_von(eintrag: MauerwerkEintrag) -> Tuple[Wand, List[Meldung]]:
         verputz=eintrag.verputz,
         lastfaelle=tuple(Lastfall(lf.name, tuple(je_fall[lf.kennung]), lf.eigengewicht,
                                   tuple(quer[lf.kennung])) for lf in eintrag.lastfaelle),
-        kombinationen=tuple(Kombination(name, f, arten[name]) for name, f in faktoren))
+        kombinationen=tuple(Kombination(name, f, arten[name]) for name, f in faelle.faktoren))
     return wand, meldungen
 
 
@@ -149,10 +147,11 @@ def bauen(art: "Bauteilart", eintrag: MauerwerkEintrag, aufbau: Aufbau) -> Baute
     """
     wo = ort_von(eintrag)
     stoff = material_von(aufbau.baustoffe, eintrag, "material", wo, T("Mauerwerk"))
-    wand, meldungen = wand_von(eintrag)
+    faelle = faelle_von(eintrag, {})
+    wand, meldungen = wand_von(eintrag, faelle)
     objekt = Mauerwerkswand(
         name=eintrag.name, kennung=eintrag.kennung, praefix=f"{art.raum}.{eintrag.kennung}",
-        wand=wand, mauerwerk=stoff, meldungen=meldungen,
+        wand=wand, mauerwerk=stoff, meldungen=meldungen, gebildet=faelle.gebildet,
         vorgaben={f.kurz: als_groesse(eintrag, f.kurz) for g in VORGABEN for f in g.fuer(eintrag)})
     objekt.ins_rechenwerk(aufbau.werk)
     teil = Bauteil(eintrag, art, objekt, weitere_ziele=objekt.ziele())

@@ -1,5 +1,5 @@
 ---
-erzeugt: 1d4ea71795f3
+erzeugt: d55e1df155b0
 art: modul
 tags: [modul]
 ---
@@ -122,6 +122,7 @@ Ein Erzeugnis einer Sorte: Art, ⌀ in mm, Fläche in mm², Bezeichnung und sein
 - [[opencivil.web.erdbebendaten]]
 - [[opencivil.web.erddruckdaten]]
 - [[opencivil.web.fachwerkdaten]]
+- [[opencivil.web.falldaten]]
 - [[opencivil.web.fundamentdaten]]
 - [[opencivil.web.grundbruchdaten]]
 - [[opencivil.web.mauerwerkdaten]]

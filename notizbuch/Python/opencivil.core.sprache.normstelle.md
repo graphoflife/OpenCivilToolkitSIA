@@ -1,5 +1,5 @@
 ---
-erzeugt: 0fb61e1c12c5
+erzeugt: 88caf2ace563
 art: modul
 tags: [modul]
 ---
@@ -94,6 +94,8 @@ Wortschatzes) noch in [[opencivil.core.sprache.normstelle#Konstanten|BLEIBT]] st
 - [[opencivil.core.wert]]
 - [[opencivil.einwirkungen.herleitung]]
 - [[opencivil.einwirkungen.hilfe]]
+- [[opencivil.einwirkungen.kombinationen]]
+- [[opencivil.einwirkungen.lastwahl]]
 - [[opencivil.einwirkungen.schnee]]
 - [[opencivil.einwirkungen.wind]]
 - [[opencivil.einwirkungen.windherleitung]]

@@ -273,6 +273,9 @@ dialog.dialogfenster.beispielwahl { width: min(640px, calc(100vw - 24px)); }
 /* Stumpf: es gibt nichts zu löschen. Sichtbar bleibt er trotzdem, damit die
    Zeile ihre Breite behält und nicht bei jedem Durchmesser springt. */
 .weg.ist-stumpf { background: transparent; color: var(--rand-stark); cursor: default; }
+/* Dieselbe Grösse, aber es nimmt nichts weg: eine Kopie. */
+.weg.ist-kopie { background: var(--blau-hell); color: var(--blau); }
+.weg.ist-kopie:hover:not(:disabled) { background: var(--blau); color: #fff; }
 @media (max-width: 900px) {
   .weg { min-height: var(--fingerziel); min-width: var(--fingerziel); }
 }

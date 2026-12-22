@@ -6,6 +6,33 @@ Was der Benutzer zu den grossen Plänen festgelegt hat, aus der alten Liste
 
 ---
 
+## Lastkombinationen, die sich selbst bilden (2026-12-22)
+
+Vom Benutzer am 2026-12-22 als Plan freigegeben, in drei Teilen mit je
+eigenem Commit: Einwirkungen und Kombinationen, Umhüllende,
+Querschnittsanalyse. Zum ersten Entwurf sagte er: «man soll aber immer noch
+manuellle lastkombinationen machen können, aber ja automatische sind gut.
+Und dann auch umhüllende sollen enzeigbar sein. zB umhüllende von GZT oder
+GZG».
+
+- **Von Hand bleibt immer möglich,** auch neben den automatischen. Eine
+  automatische lässt sich mit einem Klick als eigene übernehmen.
+- **Alte Dateien** öffnen mit «aus» und rechnen wie bisher; neue Bauteile
+  beginnen mit «ein».
+- **Was sich ausschliesst:** von Wind, Schnee und Temperatur wirkt je nur
+  ein Lastfall. Nutzlasten wirken in jeder Zusammenstellung; dieselbe
+  Kategorie ist eine Einwirkung.
+- **Ständige Lasten** alle mit 1.35 oder alle mit 0.80. Eine veränderliche,
+  die entlastet, fällt weg.
+- **Die Querschnittsanalyse** nimmt aus dem Balkensystem für die Spannung
+  die häufigen und für die Rissbreite die quasi-ständigen Kombinationen.
+- **Nicht dabei:** Kippen und Abheben mit 1.10/0.90, Erdbeben, Anprall,
+  Brand, Strassen- und Bahnlasten, die Abminderung über mehrere Geschosse,
+  die Umhüllende in Decke und Mauerwerk. Erd- und Wasserdruck gehen über
+  «eigene Beiwerte»; das Balkensystem analytisch bleibt von Hand.
+
+---
+
 ## Vier zu günstige Stellen (2026-12-22)
 
 Vom Benutzer am 2026-12-22 freigegeben («ja, korrigiere zuerst die zu

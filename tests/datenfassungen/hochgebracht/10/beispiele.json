@@ -1,5 +1,5 @@
 {
-  "datenfassung": 14,
+  "datenfassung": 15,
   "projekte": [
     {
       "name": "OCT Projekt",
@@ -1299,17 +1299,38 @@
             {
               "kennung": "LF1",
               "name": "Eigengewicht",
-              "eigengewicht": true
+              "eigengewicht": true,
+              "einwirkung": "offen",
+              "kategorie": "A",
+              "h_0": 500.0,
+              "gamma": 1.5,
+              "psi_0": 0.7,
+              "psi_1": 0.7,
+              "psi_2": 0.7
             },
             {
               "kennung": "LF2",
               "name": "Auflast",
-              "eigengewicht": false
+              "eigengewicht": false,
+              "einwirkung": "offen",
+              "kategorie": "A",
+              "h_0": 500.0,
+              "gamma": 1.5,
+              "psi_0": 0.7,
+              "psi_1": 0.7,
+              "psi_2": 0.7
             },
             {
               "kennung": "LF3",
               "name": "Nutzlast",
-              "eigengewicht": false
+              "eigengewicht": false,
+              "einwirkung": "offen",
+              "kategorie": "A",
+              "h_0": 500.0,
+              "gamma": 1.5,
+              "psi_0": 0.7,
+              "psi_1": 0.7,
+              "psi_2": 0.7
             }
           ],
           "kombinationen": [
@@ -1320,7 +1341,8 @@
                 "LF1": 1.35,
                 "LF2": 1.35,
                 "LF3": 1.5
-              }
+              },
+              "art": "tragsicherheit"
             },
             {
               "kennung": "LK2",
@@ -1328,7 +1350,8 @@
               "faktoren": {
                 "LF1": 0.8,
                 "LF2": 0.8
-              }
+              },
+              "art": "tragsicherheit"
             },
             {
               "kennung": "LK3",
@@ -1337,9 +1360,11 @@
                 "LF1": 1.0,
                 "LF2": 1.0,
                 "LF3": 1.0
-              }
+              },
+              "art": "selten"
             }
           ],
+          "automatisch": false,
           "diagramme": [
             {
               "fall": "LK1",
@@ -1426,6 +1451,7 @@
                     "phi": "0",
                     "flaeche": "A",
                     "druck": "groesst",
+                    "nutzung": "A1",
                     "breite": 5.0,
                     "umgekehrt": false
                   }
@@ -1462,6 +1488,7 @@
                     "phi": "0",
                     "flaeche": "A",
                     "druck": "groesst",
+                    "nutzung": "A1",
                     "breite": 5.0,
                     "umgekehrt": false
                   }
@@ -1565,17 +1592,38 @@
             {
               "kennung": "LF1",
               "name": "Eigengewicht",
-              "eigengewicht": true
+              "eigengewicht": true,
+              "einwirkung": "offen",
+              "kategorie": "A",
+              "h_0": 500.0,
+              "gamma": 1.5,
+              "psi_0": 0.7,
+              "psi_1": 0.7,
+              "psi_2": 0.7
             },
             {
               "kennung": "LF2",
               "name": "Auflast",
-              "eigengewicht": false
+              "eigengewicht": false,
+              "einwirkung": "offen",
+              "kategorie": "A",
+              "h_0": 500.0,
+              "gamma": 1.5,
+              "psi_0": 0.7,
+              "psi_1": 0.7,
+              "psi_2": 0.7
             },
             {
               "kennung": "LF3",
               "name": "Wind",
-              "eigengewicht": false
+              "eigengewicht": false,
+              "einwirkung": "offen",
+              "kategorie": "A",
+              "h_0": 500.0,
+              "gamma": 1.5,
+              "psi_0": 0.7,
+              "psi_1": 0.7,
+              "psi_2": 0.7
             }
           ],
           "kombinationen": [
@@ -1586,7 +1634,8 @@
                 "LF1": 1.35,
                 "LF2": 1.35,
                 "LF3": 1.5
-              }
+              },
+              "art": "tragsicherheit"
             },
             {
               "kennung": "LK2",
@@ -1595,9 +1644,11 @@
                 "LF1": 1.0,
                 "LF2": 1.0,
                 "LF3": 1.0
-              }
+              },
+              "art": "selten"
             }
           ],
+          "automatisch": false,
           "diagramme": [
             {
               "fall": "LK1",
@@ -1652,17 +1703,38 @@
             {
               "kennung": "LF1",
               "name": "Eigengewicht",
-              "eigengewicht": true
+              "eigengewicht": true,
+              "einwirkung": "offen",
+              "kategorie": "A",
+              "h_0": 500.0,
+              "gamma": 1.5,
+              "psi_0": 0.7,
+              "psi_1": 0.7,
+              "psi_2": 0.7
             },
             {
               "kennung": "LF2",
               "name": "Auflast",
-              "eigengewicht": false
+              "eigengewicht": false,
+              "einwirkung": "offen",
+              "kategorie": "A",
+              "h_0": 500.0,
+              "gamma": 1.5,
+              "psi_0": 0.7,
+              "psi_1": 0.7,
+              "psi_2": 0.7
             },
             {
               "kennung": "LF3",
               "name": "Nutzlast",
-              "eigengewicht": false
+              "eigengewicht": false,
+              "einwirkung": "offen",
+              "kategorie": "A",
+              "h_0": 500.0,
+              "gamma": 1.5,
+              "psi_0": 0.7,
+              "psi_1": 0.7,
+              "psi_2": 0.7
             }
           ],
           "kombinationen": [
@@ -1673,7 +1745,8 @@
                 "LF1": 1.35,
                 "LF2": 1.35,
                 "LF3": 1.5
-              }
+              },
+              "art": "tragsicherheit"
             },
             {
               "kennung": "LK2",
@@ -1681,7 +1754,8 @@
               "faktoren": {
                 "LF1": 0.8,
                 "LF2": 0.8
-              }
+              },
+              "art": "tragsicherheit"
             },
             {
               "kennung": "LK3",
@@ -1690,9 +1764,11 @@
                 "LF1": 1.0,
                 "LF2": 1.0,
                 "LF3": 1.0
-              }
+              },
+              "art": "selten"
             }
           ],
+          "automatisch": false,
           "diagramme": [
             {
               "fall": "LK1",
@@ -1783,17 +1859,38 @@
             {
               "kennung": "LF1",
               "name": "Eigengewicht",
-              "eigengewicht": true
+              "eigengewicht": true,
+              "einwirkung": "offen",
+              "kategorie": "A",
+              "h_0": 500.0,
+              "gamma": 1.5,
+              "psi_0": 0.7,
+              "psi_1": 0.7,
+              "psi_2": 0.7
             },
             {
               "kennung": "LF2",
               "name": "Auflast",
-              "eigengewicht": false
+              "eigengewicht": false,
+              "einwirkung": "offen",
+              "kategorie": "A",
+              "h_0": 500.0,
+              "gamma": 1.5,
+              "psi_0": 0.7,
+              "psi_1": 0.7,
+              "psi_2": 0.7
             },
             {
               "kennung": "LF3",
               "name": "Nutzlast",
-              "eigengewicht": false
+              "eigengewicht": false,
+              "einwirkung": "offen",
+              "kategorie": "A",
+              "h_0": 500.0,
+              "gamma": 1.5,
+              "psi_0": 0.7,
+              "psi_1": 0.7,
+              "psi_2": 0.7
             }
           ],
           "kombinationen": [
@@ -1804,7 +1901,8 @@
                 "LF1": 1.35,
                 "LF2": 1.35,
                 "LF3": 1.5
-              }
+              },
+              "art": "tragsicherheit"
             },
             {
               "kennung": "LK2",
@@ -1812,9 +1910,11 @@
               "faktoren": {
                 "LF1": 0.8,
                 "LF2": 0.8
-              }
+              },
+              "art": "tragsicherheit"
             }
           ],
+          "automatisch": false,
           "diagramme": [
             {
               "fall": "LK1",
@@ -1948,17 +2048,38 @@
             {
               "kennung": "LF1",
               "name": "Eigengewicht",
-              "eigengewicht": true
+              "eigengewicht": true,
+              "einwirkung": "offen",
+              "kategorie": "A",
+              "h_0": 500.0,
+              "gamma": 1.5,
+              "psi_0": 0.7,
+              "psi_1": 0.7,
+              "psi_2": 0.7
             },
             {
               "kennung": "LF2",
               "name": "Auflast",
-              "eigengewicht": false
+              "eigengewicht": false,
+              "einwirkung": "offen",
+              "kategorie": "A",
+              "h_0": 500.0,
+              "gamma": 1.5,
+              "psi_0": 0.7,
+              "psi_1": 0.7,
+              "psi_2": 0.7
             },
             {
               "kennung": "LF3",
               "name": "Nutzlast",
-              "eigengewicht": false
+              "eigengewicht": false,
+              "einwirkung": "offen",
+              "kategorie": "A",
+              "h_0": 500.0,
+              "gamma": 1.5,
+              "psi_0": 0.7,
+              "psi_1": 0.7,
+              "psi_2": 0.7
             }
           ],
           "kombinationen": [
@@ -1992,6 +2113,7 @@
               "art": "gebrauch"
             }
           ],
+          "automatisch": false,
           "beschreibung": ""
         }
       ],
@@ -8277,6 +8399,7 @@
                     "phi": "0",
                     "flaeche": "A",
                     "druck": "groesst",
+                    "nutzung": "A1",
                     "breite": 5.0,
                     "umgekehrt": false
                   }
@@ -8298,6 +8421,7 @@
                     "phi": "0",
                     "flaeche": "A",
                     "druck": "groesst",
+                    "nutzung": "A1",
                     "breite": 5.0,
                     "umgekehrt": false
                   }
@@ -8334,6 +8458,7 @@
                     "phi": "0",
                     "flaeche": "A",
                     "druck": "groesst",
+                    "nutzung": "A1",
                     "breite": 5.0,
                     "umgekehrt": false
                   }
@@ -8370,6 +8495,7 @@
                     "phi": "0",
                     "flaeche": "A",
                     "druck": "groesst",
+                    "nutzung": "A1",
                     "breite": 5.0,
                     "umgekehrt": false
                   }
@@ -8391,6 +8517,7 @@
                     "phi": "0",
                     "flaeche": "A",
                     "druck": "groesst",
+                    "nutzung": "A1",
                     "breite": 5.0,
                     "umgekehrt": false
                   }
@@ -8441,6 +8568,7 @@
                     "phi": "0",
                     "flaeche": "A",
                     "druck": "groesst",
+                    "nutzung": "A1",
                     "breite": 5.0,
                     "umgekehrt": false
                   }
@@ -8477,6 +8605,7 @@
                     "phi": "0",
                     "flaeche": "A",
                     "druck": "groesst",
+                    "nutzung": "A1",
                     "breite": 5.0,
                     "umgekehrt": false
                   }
@@ -9059,17 +9188,38 @@
             {
               "kennung": "LF1",
               "name": "Eigengewicht",
-              "eigengewicht": true
+              "eigengewicht": true,
+              "einwirkung": "offen",
+              "kategorie": "A",
+              "h_0": 500.0,
+              "gamma": 1.5,
+              "psi_0": 0.7,
+              "psi_1": 0.7,
+              "psi_2": 0.7
             },
             {
               "kennung": "LF2",
               "name": "Schnee und Wind",
-              "eigengewicht": false
+              "eigengewicht": false,
+              "einwirkung": "offen",
+              "kategorie": "A",
+              "h_0": 500.0,
+              "gamma": 1.5,
+              "psi_0": 0.7,
+              "psi_1": 0.7,
+              "psi_2": 0.7
             },
             {
               "kennung": "LF3",
               "name": "u_s",
-              "eigengewicht": false
+              "eigengewicht": false,
+              "einwirkung": "offen",
+              "kategorie": "A",
+              "h_0": 500.0,
+              "gamma": 1.5,
+              "psi_0": 0.7,
+              "psi_1": 0.7,
+              "psi_2": 0.7
             }
           ],
           "kombinationen": [
@@ -9079,9 +9229,11 @@
               "faktoren": {
                 "LF1": 1.35,
                 "LF2": 1.5
-              }
+              },
+              "art": "tragsicherheit"
             }
           ],
+          "automatisch": false,
           "diagramme": [
             {
               "fall": "LK1",
@@ -9173,6 +9325,7 @@
                     "phi": "0",
                     "flaeche": "A",
                     "druck": "groesst",
+                    "nutzung": "A1",
                     "breite": 5.0,
                     "umgekehrt": false
                   }
@@ -9239,10 +9392,18 @@
             {
               "kennung": "LF1",
               "name": "Last",
-              "eigengewicht": false
+              "eigengewicht": false,
+              "einwirkung": "offen",
+              "kategorie": "A",
+              "h_0": 500.0,
+              "gamma": 1.5,
+              "psi_0": 0.7,
+              "psi_1": 0.7,
+              "psi_2": 0.7
             }
           ],
           "kombinationen": [],
+          "automatisch": false,
           "diagramme": [],
           "beschreibung": ""
         }
@@ -9396,6 +9557,7 @@
                     "phi": "0",
                     "flaeche": "A",
                     "druck": "groesst",
+                    "nutzung": "A1",
                     "breite": 5.0,
                     "umgekehrt": false,
                     "quer": "selbst"
@@ -9418,6 +9580,7 @@
                     "phi": "0",
                     "flaeche": "A",
                     "druck": "groesst",
+                    "nutzung": "A1",
                     "breite": 5.0,
                     "umgekehrt": false,
                     "quer": "selbst"
@@ -9440,6 +9603,7 @@
                     "phi": "0",
                     "flaeche": "A",
                     "druck": "groesst",
+                    "nutzung": "A1",
                     "breite": 5.0,
                     "umgekehrt": false,
                     "quer": "selbst"
@@ -9480,6 +9644,7 @@
                     "phi": "0",
                     "flaeche": "A",
                     "druck": "groesst",
+                    "nutzung": "A1",
                     "breite": 5.0,
                     "umgekehrt": false,
                     "quer": "selbst"
@@ -9502,6 +9667,7 @@
                     "phi": "0",
                     "flaeche": "A",
                     "druck": "groesst",
+                    "nutzung": "A1",
                     "breite": 5.0,
                     "umgekehrt": false,
                     "quer": "selbst"
@@ -9542,6 +9708,7 @@
                     "phi": "0",
                     "flaeche": "A",
                     "druck": "groesst",
+                    "nutzung": "A1",
                     "breite": 5.0,
                     "umgekehrt": false,
                     "quer": "selbst"
@@ -9564,6 +9731,7 @@
                     "phi": "0",
                     "flaeche": "A",
                     "druck": "groesst",
+                    "nutzung": "A1",
                     "breite": 5.0,
                     "umgekehrt": false,
                     "quer": "selbst"
@@ -9638,6 +9806,7 @@
                     "phi": "0",
                     "flaeche": "A",
                     "druck": "groesst",
+                    "nutzung": "A1",
                     "breite": 5.0,
                     "umgekehrt": false,
                     "quer": "selbst"
@@ -9879,12 +10048,26 @@
             {
               "kennung": "LF1",
               "name": "Eigengewicht",
-              "eigengewicht": true
+              "eigengewicht": true,
+              "einwirkung": "offen",
+              "kategorie": "A",
+              "h_0": 500.0,
+              "gamma": 1.5,
+              "psi_0": 0.7,
+              "psi_1": 0.7,
+              "psi_2": 0.7
             },
             {
               "kennung": "LF2",
               "name": "Nutzlast und Wind",
-              "eigengewicht": false
+              "eigengewicht": false,
+              "einwirkung": "offen",
+              "kategorie": "A",
+              "h_0": 500.0,
+              "gamma": 1.5,
+              "psi_0": 0.7,
+              "psi_1": 0.7,
+              "psi_2": 0.7
             }
           ],
           "kombinationen": [
@@ -9894,9 +10077,11 @@
               "faktoren": {
                 "LF1": 1.35,
                 "LF2": 1.5
-              }
+              },
+              "art": "tragsicherheit"
             }
           ],
+          "automatisch": false,
           "diagramme": [
             {
               "fall": "LK1",
@@ -10346,7 +10531,8 @@
                     "seite": "links",
                     "phi": "0",
                     "flaeche": "E",
-                    "druck": "groesst"
+                    "druck": "groesst",
+                    "nutzung": "A1"
                   }
                 }
               ]
@@ -10433,10 +10619,18 @@
             {
               "kennung": "LF1",
               "name": "q_d",
-              "eigengewicht": false
+              "eigengewicht": false,
+              "einwirkung": "offen",
+              "kategorie": "A",
+              "h_0": 500.0,
+              "gamma": 1.5,
+              "psi_0": 0.7,
+              "psi_1": 0.7,
+              "psi_2": 0.7
             }
           ],
           "kombinationen": [],
+          "automatisch": false,
           "diagramme": [
             {
               "fall": "LF1",
@@ -10630,7 +10824,8 @@
                     "seite": "links",
                     "phi": "0",
                     "flaeche": "E",
-                    "druck": "groesst"
+                    "druck": "groesst",
+                    "nutzung": "A1"
                   }
                 }
               ]
@@ -10758,7 +10953,8 @@
                 "seite": "links",
                 "phi": "0",
                 "flaeche": "E",
-                "druck": "groesst"
+                "druck": "groesst",
+                "nutzung": "A1"
               }
             }
           ],
@@ -10786,17 +10982,38 @@
             {
               "kennung": "LF1",
               "name": "Eigengewicht",
-              "eigengewicht": true
+              "eigengewicht": true,
+              "einwirkung": "offen",
+              "kategorie": "A",
+              "h_0": 500.0,
+              "gamma": 1.5,
+              "psi_0": 0.7,
+              "psi_1": 0.7,
+              "psi_2": 0.7
             },
             {
               "kennung": "LF2",
               "name": "Auflast",
-              "eigengewicht": false
+              "eigengewicht": false,
+              "einwirkung": "offen",
+              "kategorie": "A",
+              "h_0": 500.0,
+              "gamma": 1.5,
+              "psi_0": 0.7,
+              "psi_1": 0.7,
+              "psi_2": 0.7
             },
             {
               "kennung": "LF3",
               "name": "Nutzlast",
-              "eigengewicht": false
+              "eigengewicht": false,
+              "einwirkung": "offen",
+              "kategorie": "A",
+              "h_0": 500.0,
+              "gamma": 1.5,
+              "psi_0": 0.7,
+              "psi_1": 0.7,
+              "psi_2": 0.7
             }
           ],
           "kombinationen": [
@@ -10807,7 +11024,8 @@
                 "LF1": 1.35,
                 "LF2": 1.35,
                 "LF3": 1.5
-              }
+              },
+              "art": "tragsicherheit"
             },
             {
               "kennung": "LK2",
@@ -10815,9 +11033,11 @@
               "faktoren": {
                 "LF1": 0.8,
                 "LF2": 0.8
-              }
+              },
+              "art": "tragsicherheit"
             }
           ],
+          "automatisch": false,
           "diagramme": [
             {
               "fall": "LK1",
@@ -11007,7 +11227,8 @@
                     "seite": "links",
                     "phi": "0",
                     "flaeche": "E",
-                    "druck": "groesst"
+                    "druck": "groesst",
+                    "nutzung": "A1"
                   }
                 }
               ]
@@ -11100,10 +11321,18 @@
             {
               "kennung": "LF1",
               "name": "q_d",
-              "eigengewicht": false
+              "eigengewicht": false,
+              "einwirkung": "offen",
+              "kategorie": "A",
+              "h_0": 500.0,
+              "gamma": 1.5,
+              "psi_0": 0.7,
+              "psi_1": 0.7,
+              "psi_2": 0.7
             }
           ],
           "kombinationen": [],
+          "automatisch": false,
           "diagramme": [
             {
               "fall": "LF1",
@@ -12973,27 +13202,62 @@
             {
               "kennung": "LF1",
               "name": "Eigengewicht",
-              "eigengewicht": true
+              "eigengewicht": true,
+              "einwirkung": "offen",
+              "kategorie": "A",
+              "h_0": 500.0,
+              "gamma": 1.5,
+              "psi_0": 0.7,
+              "psi_1": 0.7,
+              "psi_2": 0.7
             },
             {
               "kennung": "LF2",
               "name": "Auflast",
-              "eigengewicht": false
+              "eigengewicht": false,
+              "einwirkung": "offen",
+              "kategorie": "A",
+              "h_0": 500.0,
+              "gamma": 1.5,
+              "psi_0": 0.7,
+              "psi_1": 0.7,
+              "psi_2": 0.7
             },
             {
               "kennung": "LF3",
               "name": "Nutzlast",
-              "eigengewicht": false
+              "eigengewicht": false,
+              "einwirkung": "offen",
+              "kategorie": "A",
+              "h_0": 500.0,
+              "gamma": 1.5,
+              "psi_0": 0.7,
+              "psi_1": 0.7,
+              "psi_2": 0.7
             },
             {
               "kennung": "LF4",
               "name": "Wind",
-              "eigengewicht": false
+              "eigengewicht": false,
+              "einwirkung": "offen",
+              "kategorie": "A",
+              "h_0": 500.0,
+              "gamma": 1.5,
+              "psi_0": 0.7,
+              "psi_1": 0.7,
+              "psi_2": 0.7
             },
             {
               "kennung": "LF5",
               "name": "Erdbeben",
-              "eigengewicht": false
+              "eigengewicht": false,
+              "einwirkung": "offen",
+              "kategorie": "A",
+              "h_0": 500.0,
+              "gamma": 1.5,
+              "psi_0": 0.7,
+              "psi_1": 0.7,
+              "psi_2": 0.7
             }
           ],
           "kombinationen": [
@@ -13048,6 +13312,7 @@
               "art": "tragsicherheit"
             }
           ],
+          "automatisch": false,
           "beschreibung": ""
         },
         {
@@ -13137,17 +13402,38 @@
             {
               "kennung": "LF1",
               "name": "Eigengewicht",
-              "eigengewicht": true
+              "eigengewicht": true,
+              "einwirkung": "offen",
+              "kategorie": "A",
+              "h_0": 500.0,
+              "gamma": 1.5,
+              "psi_0": 0.7,
+              "psi_1": 0.7,
+              "psi_2": 0.7
             },
             {
               "kennung": "LF2",
               "name": "Auflast",
-              "eigengewicht": false
+              "eigengewicht": false,
+              "einwirkung": "offen",
+              "kategorie": "A",
+              "h_0": 500.0,
+              "gamma": 1.5,
+              "psi_0": 0.7,
+              "psi_1": 0.7,
+              "psi_2": 0.7
             },
             {
               "kennung": "LF3",
               "name": "Nutzlast",
-              "eigengewicht": false
+              "eigengewicht": false,
+              "einwirkung": "offen",
+              "kategorie": "A",
+              "h_0": 500.0,
+              "gamma": 1.5,
+              "psi_0": 0.7,
+              "psi_1": 0.7,
+              "psi_2": 0.7
             }
           ],
           "kombinationen": [
@@ -13181,6 +13467,7 @@
               "art": "gebrauch"
             }
           ],
+          "automatisch": false,
           "beschreibung": ""
         },
         {
@@ -13276,22 +13563,50 @@
             {
               "kennung": "LF1",
               "name": "Eigengewicht",
-              "eigengewicht": true
+              "eigengewicht": true,
+              "einwirkung": "offen",
+              "kategorie": "A",
+              "h_0": 500.0,
+              "gamma": 1.5,
+              "psi_0": 0.7,
+              "psi_1": 0.7,
+              "psi_2": 0.7
             },
             {
               "kennung": "LF2",
               "name": "Auflast",
-              "eigengewicht": false
+              "eigengewicht": false,
+              "einwirkung": "offen",
+              "kategorie": "A",
+              "h_0": 500.0,
+              "gamma": 1.5,
+              "psi_0": 0.7,
+              "psi_1": 0.7,
+              "psi_2": 0.7
             },
             {
               "kennung": "LF3",
               "name": "Nutzlast",
-              "eigengewicht": false
+              "eigengewicht": false,
+              "einwirkung": "offen",
+              "kategorie": "A",
+              "h_0": 500.0,
+              "gamma": 1.5,
+              "psi_0": 0.7,
+              "psi_1": 0.7,
+              "psi_2": 0.7
             },
             {
               "kennung": "LF4",
               "name": "Wind",
-              "eigengewicht": false
+              "eigengewicht": false,
+              "einwirkung": "offen",
+              "kategorie": "A",
+              "h_0": 500.0,
+              "gamma": 1.5,
+              "psi_0": 0.7,
+              "psi_1": 0.7,
+              "psi_2": 0.7
             }
           ],
           "kombinationen": [
@@ -13335,6 +13650,7 @@
               "art": "tragsicherheit"
             }
           ],
+          "automatisch": false,
           "beschreibung": ""
         },
         {
@@ -13434,22 +13750,50 @@
             {
               "kennung": "LF1",
               "name": "Eigengewicht",
-              "eigengewicht": true
+              "eigengewicht": true,
+              "einwirkung": "offen",
+              "kategorie": "A",
+              "h_0": 500.0,
+              "gamma": 1.5,
+              "psi_0": 0.7,
+              "psi_1": 0.7,
+              "psi_2": 0.7
             },
             {
               "kennung": "LF2",
               "name": "Auflast",
-              "eigengewicht": false
+              "eigengewicht": false,
+              "einwirkung": "offen",
+              "kategorie": "A",
+              "h_0": 500.0,
+              "gamma": 1.5,
+              "psi_0": 0.7,
+              "psi_1": 0.7,
+              "psi_2": 0.7
             },
             {
               "kennung": "LF3",
               "name": "Nutzlast",
-              "eigengewicht": false
+              "eigengewicht": false,
+              "einwirkung": "offen",
+              "kategorie": "A",
+              "h_0": 500.0,
+              "gamma": 1.5,
+              "psi_0": 0.7,
+              "psi_1": 0.7,
+              "psi_2": 0.7
             },
             {
               "kennung": "LF4",
               "name": "Erddruck",
-              "eigengewicht": false
+              "eigengewicht": false,
+              "einwirkung": "offen",
+              "kategorie": "A",
+              "h_0": 500.0,
+              "gamma": 1.5,
+              "psi_0": 0.7,
+              "psi_1": 0.7,
+              "psi_2": 0.7
             }
           ],
           "kombinationen": [
@@ -13485,6 +13829,7 @@
               "art": "gebrauch"
             }
           ],
+          "automatisch": false,
           "beschreibung": ""
         }
       ],
@@ -16035,6 +16380,7 @@
                     "phi": "0",
                     "flaeche": "A",
                     "druck": "groesst",
+                    "nutzung": "A1",
                     "breite": 5.0,
                     "umgekehrt": false
                   }
@@ -16071,6 +16417,7 @@
                     "phi": "0",
                     "flaeche": "A",
                     "druck": "groesst",
+                    "nutzung": "A1",
                     "breite": 5.0,
                     "umgekehrt": false
                   }
@@ -16092,6 +16439,7 @@
                     "phi": "0",
                     "flaeche": "A",
                     "druck": "groesst",
+                    "nutzung": "A1",
                     "breite": 5.0,
                     "umgekehrt": false
                   }
@@ -16128,6 +16476,7 @@
                     "phi": "0",
                     "flaeche": "A",
                     "druck": "groesst",
+                    "nutzung": "A1",
                     "breite": 5.0,
                     "umgekehrt": false
                   }
@@ -16217,17 +16566,38 @@
             {
               "kennung": "LF1",
               "name": "Eigengewicht",
-              "eigengewicht": true
+              "eigengewicht": true,
+              "einwirkung": "offen",
+              "kategorie": "A",
+              "h_0": 500.0,
+              "gamma": 1.5,
+              "psi_0": 0.7,
+              "psi_1": 0.7,
+              "psi_2": 0.7
             },
             {
               "kennung": "LF2",
               "name": "Auflast",
-              "eigengewicht": false
+              "eigengewicht": false,
+              "einwirkung": "offen",
+              "kategorie": "A",
+              "h_0": 500.0,
+              "gamma": 1.5,
+              "psi_0": 0.7,
+              "psi_1": 0.7,
+              "psi_2": 0.7
             },
             {
               "kennung": "LF3",
               "name": "Nutzlast im Mittelfeld",
-              "eigengewicht": false
+              "eigengewicht": false,
+              "einwirkung": "offen",
+              "kategorie": "A",
+              "h_0": 500.0,
+              "gamma": 1.5,
+              "psi_0": 0.7,
+              "psi_1": 0.7,
+              "psi_2": 0.7
             }
           ],
           "kombinationen": [
@@ -16238,7 +16608,8 @@
                 "LF1": 1.35,
                 "LF2": 1.35,
                 "LF3": 1.5
-              }
+              },
+              "art": "tragsicherheit"
             },
             {
               "kennung": "LK2",
@@ -16247,9 +16618,11 @@
                 "LF1": 1.0,
                 "LF2": 1.0,
                 "LF3": 1.0
-              }
+              },
+              "art": "selten"
             }
           ],
+          "automatisch": false,
           "diagramme": [
             {
               "fall": "LK1",
@@ -16437,6 +16810,7 @@
                     "phi": "0",
                     "flaeche": "A",
                     "druck": "groesst",
+                    "nutzung": "A1",
                     "breite": 5.0,
                     "umgekehrt": false,
                     "quer": "selbst"
@@ -16477,6 +16851,7 @@
                     "phi": "0",
                     "flaeche": "A",
                     "druck": "groesst",
+                    "nutzung": "A1",
                     "breite": 5.0,
                     "umgekehrt": false,
                     "quer": "selbst"
@@ -16517,6 +16892,7 @@
                     "phi": "0",
                     "flaeche": "A",
                     "druck": "groesst",
+                    "nutzung": "A1",
                     "breite": 5.0,
                     "umgekehrt": false,
                     "quer": "selbst"
@@ -16557,6 +16933,7 @@
                     "phi": "0",
                     "flaeche": "A",
                     "druck": "groesst",
+                    "nutzung": "A1",
                     "breite": 5.0,
                     "umgekehrt": false,
                     "quer": "selbst"
@@ -16710,17 +17087,38 @@
             {
               "kennung": "LF1",
               "name": "Eigengewicht",
-              "eigengewicht": true
+              "eigengewicht": true,
+              "einwirkung": "offen",
+              "kategorie": "A",
+              "h_0": 500.0,
+              "gamma": 1.5,
+              "psi_0": 0.7,
+              "psi_1": 0.7,
+              "psi_2": 0.7
             },
             {
               "kennung": "LF2",
               "name": "Nutzlast",
-              "eigengewicht": false
+              "eigengewicht": false,
+              "einwirkung": "offen",
+              "kategorie": "A",
+              "h_0": 500.0,
+              "gamma": 1.5,
+              "psi_0": 0.7,
+              "psi_1": 0.7,
+              "psi_2": 0.7
             },
             {
               "kennung": "LF3",
               "name": "Wind in y",
-              "eigengewicht": false
+              "eigengewicht": false,
+              "einwirkung": "offen",
+              "kategorie": "A",
+              "h_0": 500.0,
+              "gamma": 1.5,
+              "psi_0": 0.7,
+              "psi_1": 0.7,
+              "psi_2": 0.7
             }
           ],
           "kombinationen": [
@@ -16731,9 +17129,11 @@
                 "LF1": 1.35,
                 "LF2": 1.5,
                 "LF3": 1.5
-              }
+              },
+              "art": "tragsicherheit"
             }
           ],
+          "automatisch": false,
           "diagramme": [
             {
               "fall": "LK1",

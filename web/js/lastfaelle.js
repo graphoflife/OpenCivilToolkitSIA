@@ -9,7 +9,13 @@
  * (`punktlastFelder`). Dazu die Zeilen der Diagramme, je ein Fall und eine
  * Grösse (`diagrammzeilen`), und wie ein Fall heisst (`fallname`). Was beim
  * Rechnen gilt -- verschiedene Namen, ein Eigengewicht --, prüft der Kern
- * (opencivil/projekt/aufbau/faelle.py). Bis 2026-11-13 stand das im
+ * (opencivil/projekt/aufbau/faelle.py).
+ *
+ * Wo ein Bauteil den Schalter `automatisch` hat, sagt jeder Lastfall, welche
+ * Einwirkung er ist, und der Kern bildet daraus die Kombinationen
+ * (opencivil/einwirkungen/kombinationen.py). Sie sind nirgends gespeichert:
+ * sie kommen mit den Zeichendaten (`automatik`), stehen unter denen von Hand,
+ * nur zum Lesen, und ⧉ macht aus einer eine von Hand. Bis 2026-11-13 stand das im
  * Balkensystem allein, die Punktlast am Knoten bis 2026-11-28 in der Decke.
  *
  * Ein Zeichenfenster gibt dazu seinen Zustand `ansicht`: die Kennung seines
@@ -20,11 +26,12 @@
  */
 
 import { api } from './api.js';
-import { gemeinsam, mitVar, wahlSchalter } from './bausteine.js';
+import { gemeinsam, mitVar, wahlBlock, wahlSchalter } from './bausteine.js';
 import { namensfeld } from './maske.js';
 import {
   amKnoten, jaNein, meldungszeilen, teilAnlegen, zugleich,
 } from './cad_app.js';
+import { zahlText } from './cad_ansicht.js';
 import { cadZeile, schalterzeile } from './cad_palette.js';
 import {
   auswahl, el, melden, zahlfeld,
@@ -33,7 +40,7 @@ import { anfuegenKnopf } from './faelle.js';
 import { zeilenstand } from './kapitel.js';
 import { t } from './sprache.js';
 import {
-  ausVorlage, eintragAendern, eintragVon, katalog, kernTat, mitteAendern,
+  ausVorlage, eintragAendern, eintragVon, feldangabe, katalog, kernTat, mitteAendern, zustand,
 } from './zustand.js';
 
 const lastenText = (n) => t('{n} {n:Last|Lasten}', { n });
@@ -68,9 +75,51 @@ function lastenIn(eintrag, klasse) {
 }
 
 /**
+ * Was sich an einem Bauteil selbst bildete -- `{grund, lastfaelle,
+ * kombinationen}` des Kerns --, oder null: alle von Hand, oder die Antwort
+ * fehlt noch.
+ */
+const automatik = (eintrag) => (eintrag.automatisch
+  ? zustand.loesung?.zeichendaten?.[eintrag.kennung]?.automatik ?? null : null);
+
+/** Die Felder, die eine Einwirkung mehr hat -- je eine Zahl des Lastfalls. */
+const EIGENE_BEIWERTE = [['gamma', 'γ'], ['psi_0', 'ψ₀'], ['psi_1', 'ψ₁'], ['psi_2', 'ψ₂']];
+
+/**
+ * Welche Einwirkung ein Lastfall ist, und was sie dazu braucht: die
+ * Nutzlast ihre Kategorie, der Schnee seine Höhe, solange kein Gebäude sie
+ * gibt. Darunter die Beiwerte, die daraus folgen. Das Eigengewicht ist
+ * ständig, dort gibt es nichts zu wählen.
+ */
+function einwirkungFelder(eintrag, lf, aendern) {
+  const gebildet = automatik(eintrag)?.lastfaelle[lf.kennung];
+  const setzen = (feld) => (w) => aendern((fall) => { fall[feld] = w; });
+  const zahl = (feld, zeichen, schritt) => cadZeile(zeichen, zahlfeld({
+    wert: lf[feld], schritt, angabe: feldangabe('einwirkungsfall', feld), beiAenderung: setzen(feld),
+  }), feldangabe('einwirkungsfall', feld).einheit);
+  const beiwerte = gebildet ? el('p.cad-hinweis-klein', { text: gebildet.text }) : null;
+  if (lf.eigengewicht) return [beiwerte];
+  return [
+    wahlSchalter({
+      werte: katalog('faelle', 'einwirkungen'), gewaehlt: lf.einwirkung, setzen: setzen('einwirkung'),
+      titel: t('Welche Einwirkung der Lastfall ist'), klasse: '.ist-umbruch',
+    }),
+    lf.einwirkung === 'offen' ? el('p.cad-hinweis-klein', { text: t('Noch wählen, welche Einwirkung es ist.') }) : null,
+    lf.einwirkung === 'nutzlast' ? wahlBlock(t('Kategorie'), wahlSchalter({
+      werte: katalog('faelle', 'kategorien'), gewaehlt: lf.kategorie, setzen: setzen('kategorie'),
+      titel: t('Wofür die Fläche genutzt wird'), klasse: '.ist-umbruch',
+    })) : null,
+    lf.einwirkung === 'schnee' && !gebildet?.gebaeude ? zahl('h_0', 'h₀', 50) : null,
+    ...(lf.einwirkung === 'eigen' ? EIGENE_BEIWERTE.map(([feld, zeichen]) => zahl(feld, zeichen, 0.05)) : []),
+    beiwerte,
+  ];
+}
+
+/**
  * Je Lastfall sein Name und wie viele Lasten er hat -- `klasse` sagt, wo
  * sie stehen (`lastenIn`) --, und mit `eigengewicht` als `{text, titel}`,
- * wie das Eigengewicht von selbst kommt.
+ * wie das Eigengewicht von selbst kommt. Bilden sich die Kombinationen
+ * selbst, dazu welche Einwirkung er ist.
  */
 function lastfaelleInhalt(eintrag, { klasse, eigengewicht }) {
   const aendern = (veraenderer) => eintragAendern(eintrag.kennung, veraenderer);
@@ -79,7 +128,7 @@ function lastfaelleInhalt(eintrag, { klasse, eigengewicht }) {
   // nicht löschen (Benutzer, 2026-10-23).
   const fall = (lf, i) => {
     const n = lasten.filter((last) => last.lastfall === lf.kennung).length;
-    return el('div.bs-fall', {}, [
+    const zeile = el('div.bs-fall', {}, [
       namensfeld({
         wert: lf.name, titel: t('Name des Lastfalls – so steht er im Bericht'),
         setzen: (name) => aendern((s) => { s.lastfaelle[i].name = name; }),
@@ -96,6 +145,8 @@ function lastfaelleInhalt(eintrag, { klasse, eigengewicht }) {
         on: { click: () => fallTat((p) => api.fallLoeschen(p, eintrag.kennung, lf.kennung), NICHT_GELOESCHT) },
       }),
     ]);
+    return eintrag.automatisch ? el('div.bs-einwirkungsfall', {}, [zeile,
+      ...einwirkungFelder(eintrag, lf, (veraenderer) => aendern((s) => veraenderer(s.lastfaelle[i])))]) : zeile;
   };
   const neuerFall = () => fallTat((p) => api.lastfallAnlegen(p, eintrag.kennung), NICHT_ANGELEGT);
   return [
@@ -105,46 +156,97 @@ function lastfaelleInhalt(eintrag, { klasse, eigengewicht }) {
 }
 
 /**
- * Je Kombination eine Zeile: je Lastfall ein Beiwert, von Hand. Gibt ein
- * Bauteil die Stellungen `arten` des Kerns -- die Wand Tragsicherheit und
- * Gebrauch --, wählt je Zeile ein Schalter, wofür sie gilt; eine neue
- * Kombination hat, was der Kern vorgibt.
+ * Der Schalter, ob sich die Kombinationen selbst bilden, und warum sie es
+ * nicht tun, wo etwas fehlt.
  */
-function kombinationenInhalt(eintrag, { arten } = {}) {
-  const aendern = (veraenderer) => eintragAendern(eintrag.kennung, veraenderer);
-  const art = (k, i) => (arten ? [el('td', {}, [wahlSchalter({
-    werte: arten, gewaehlt: k.art, titel: t('Wofür die Kombination gilt'),
-    setzen: (wert) => aendern((s) => { s.kombinationen[i].art = wert; }),
-  })])] : []);
-  const kombination = (k, i) => el('tr', {}, [
-    el('td', {}, [namensfeld({
-      wert: k.name, setzen: (name) => aendern((s) => { s.kombinationen[i].name = name; }),
+function automatikSchalter(eintrag, aendern) {
+  const gebildet = automatik(eintrag);
+  const grund = eintrag.automatisch && !gebildet ? t('Sie bilden sich, sobald das Bauteil rechnet.')
+    : gebildet?.grund;
+  return [
+    wahlBlock(t('Automatisch nach SIA 260'), wahlSchalter({
+      werte: [{ wert: true, beschriftung: t('ein', {}, 'schalter') }, { wert: false, beschriftung: t('aus', {}, 'schalter') }],
+      gewaehlt: eintrag.automatisch, setzen: (w) => aendern((s) => { s.automatisch = w; }),
+      titel: t('Alle Kombinationen bilden sich selbst, aus der Einwirkung jedes Lastfalls. Die von Hand zählen dazu.'),
+    })),
+    grund ? el('p.hinweis', { text: grund }) : null,
+  ];
+}
+
+/** Die Kombinationen, die sich selbst bildeten: je Grenzzustand eine Tabelle, nur zum Lesen, mit ⧉ zum Übernehmen. */
+function gebildeteKombinationen(eintrag) {
+  const alle = automatik(eintrag)?.kombinationen ?? [];
+  const uebernehmen = (k) => fallTat((p) => api.kombinationUebernehmen(p, eintrag.kennung, k), NICHT_ANGELEGT);
+  const zeile = (k) => el('tr', {}, [
+    el('td', { text: k.name }),
+    ...eintrag.lastfaelle.map((lf) => el('td.zahl', {
+      text: k.faktoren[lf.kennung] === undefined ? '–' : zahlText(k.faktoren[lf.kennung], 2),
+    })),
+    el('td', {}, [el('button.weg.ist-kopie', {
+      type: 'button', text: '⧉', title: t('Als eigene Kombination übernehmen, zum Ändern'),
+      on: { click: () => uebernehmen(k) },
     })]),
-    ...art(k, i),
-    ...eintrag.lastfaelle.map((lf) => el('td', {}, [zahlfeld({
+  ]);
+  return [...new Set(alle.map((k) => k.gruppe))].flatMap((gruppe) => {
+    const zeilen = alle.filter((k) => k.gruppe === gruppe);
+    return [
+      el('h4.bs-kombinationen-titel', { text: t('Automatisch, {gruppe}: {n}', { gruppe, n: zeilen.length }) }),
+      el('div.tabelle-huelle', {}, [el('table.bs-kombinationen', {}, [
+        el('thead', {}, [el('tr', {}, [
+          el('th', { text: t('Kombination') }), ...eintrag.lastfaelle.map((lf) => el('th', { text: lf.name })), el('th'),
+        ])]),
+        el('tbody', {}, zeilen.map(zeile)),
+      ])]),
+    ];
+  });
+}
+
+/**
+ * Je Kombination von Hand ihr Name, je Lastfall ein Beiwert, und wofür sie
+ * gilt, wo ein Bauteil das unterscheidet -- mit den Stellungen `arten`,
+ * die Wand hat ihre eigenen. Eine neue hat, was der Kern vorgibt. Darunter
+ * die, die sich selbst bildeten.
+ */
+function kombinationenInhalt(eintrag, { arten: eigene } = {}) {
+  const kannSelbst = 'automatisch' in eintrag;
+  const arten = eigene ?? (kannSelbst ? katalog('faelle', 'arten') : null);
+  const aendern = (veraenderer) => eintragAendern(eintrag.kennung, veraenderer);
+  // Je eine Zeile für den Namen, die Beiwerte und die Art: in einer schöben sie sich aus dem Fenster.
+  const breit = { colSpan: eintrag.lastfaelle.length };
+  const kombination = (k, i) => [
+    el('tr.bs-kombination', {}, [
+      el('td', breit, [namensfeld({
+        wert: k.name, setzen: (name) => aendern((s) => { s.kombinationen[i].name = name; }),
+      })]),
+      el('td', {}, [el('button.weg', {
+        type: 'button', text: '×', title: t('Kombination löschen'),
+        on: { click: () => fallTat((p) => api.fallLoeschen(p, eintrag.kennung, k.kennung), NICHT_GELOESCHT) },
+      })]),
+    ]),
+    el('tr', {}, eintrag.lastfaelle.map((lf) => el('td', {}, [zahlfeld({
       wert: k.faktoren[lf.kennung] ?? 0, schritt: 0.05,
       titel: t('Beiwert für «{name}» – 0: zählt nicht', { name: lf.name }),
       beiAenderung: (w) => aendern((s) => { s.kombinationen[i].faktoren[lf.kennung] = w; }),
-    })])),
-    el('td', {}, [el('button.weg', {
-      type: 'button', text: '×', title: t('Kombination löschen'),
-      on: { click: () => fallTat((p) => api.fallLoeschen(p, eintrag.kennung, k.kennung), NICHT_GELOESCHT) },
-    })]),
-  ]);
+    })]))),
+    arten ? el('tr', {}, [el('td', breit, [wahlSchalter({
+      werte: arten, gewaehlt: k.art, titel: t('Wofür die Kombination gilt'),
+      setzen: (wert) => aendern((s) => { s.kombinationen[i].art = wert; }),
+    })])]) : null,
+  ];
   const neueKombination = () => fallTat((p) => api.kombinationAnlegen(p, eintrag.kennung),
     NICHT_ANGELEGT);
   if (!eintrag.lastfaelle.length) return [el('p.leer-zeile', { text: t('Zuerst einen Lastfall anlegen.') })];
   return [
+    ...(kannSelbst ? [...automatikSchalter(eintrag, aendern),
+      el('h4.bs-kombinationen-titel', { text: t('Von Hand') })] : []),
     eintrag.kombinationen.length ? el('div.tabelle-huelle', {}, [el('table.bs-kombinationen', {}, [
       el('thead', {}, [el('tr', {}, [
-        el('th', { text: t('Kombination') }),
-        ...(arten ? [el('th', { text: t('Art') })] : []),
-        ...eintrag.lastfaelle.map((lf) => el('th', { text: lf.name })),
-        el('th'),
+        ...eintrag.lastfaelle.map((lf) => el('th', { text: lf.name })), el('th'),
       ])]),
-      el('tbody', {}, eintrag.kombinationen.map(kombination)),
+      el('tbody', {}, eintrag.kombinationen.flatMap(kombination)),
     ])]) : el('p.leer-zeile', { text: t('Noch keine Kombination.') }),
     el('button.knopf.knopf-klein', { type: 'button', text: t('+ Kombination'), on: { click: neueKombination } }),
+    ...gebildeteKombinationen(eintrag),
   ];
 }
 
@@ -168,7 +270,7 @@ export function lastenKapitel({ dazu = [], arten, ...optionen }) {
       {
         schluessel: 'kombinationen', name: t('Lastkombi­nationen'), titel: t('Lastkombinationen'),
         inhalt: (e) => kombinationenInhalt(e, { arten }),
-        stand: (e) => zeilenstand(e.kombinationen, (n) => t('{n} {n:Kombination|Kombinationen}', { n }), t('keine')),
+        stand: (e) => zeilenstand(alleKombinationen(e), (n) => t('{n} {n:Kombination|Kombinationen}', { n }), t('keine')),
       },
     ],
   };
@@ -295,19 +397,24 @@ export function punktlastFelder(a, ansicht, z, knoten, felder) {
 // Die Diagramme
 // ===========================================================================
 
+/** Alle Kombinationen eines Bauteils: die von Hand und die, die sich selbst bildeten. */
+const alleKombinationen = (eintrag) => [...eintrag.kombinationen, ...(automatik(eintrag)?.kombinationen ?? [])];
+
 /** Der Name eines Falls -- Lastfall oder Kombination -- aus seiner Kennung; `null`, wenn es ihn nicht gibt. */
 export function fallname(eintrag, kennung) {
-  return [...eintrag.lastfaelle, ...eintrag.kombinationen].find((f) => f.kennung === kennung)?.name ?? null;
+  return [...eintrag.lastfaelle, ...alleKombinationen(eintrag)].find((f) => f.kennung === kennung)?.name ?? null;
 }
 
 /**
- * Was eine Diagrammzeile ohne ihren Fall sagt: er ist gelöscht -- oder es
- * ist keiner gewählt. Eine Kennung kommt nie wieder (`neueKennung`): die
+ * Was eine Diagrammzeile ohne ihren Fall sagt: es gibt ihn nicht mehr -- er
+ * ist gelöscht, oder er bildet sich nicht mehr von selbst --, oder es ist
+ * keiner gewählt. Eine Kennung kommt nie wieder (`neueKennung`): die
  * Zeile zeigt ins Leere, bis man einen anderen wählt, und sagt es am Ort
  * (Benutzer, 2026-11-19).
  */
-export function ohneFall(zeile) {
-  return zeile.fall ? t('Der gewählte Fall ist gelöscht.') : t('Kein Fall gewählt.');
+export function ohneFall(zeile, eintrag) {
+  if (zeile.fall && eintrag.automatisch && !automatik(eintrag)) return t('Der gewählte Fall ist noch nicht gerechnet.');
+  return zeile.fall ? t('Den gewählten Fall gibt es nicht mehr.') : t('Kein Fall gewählt.');
 }
 
 /**
@@ -315,7 +422,7 @@ export function ohneFall(zeile) {
  * Zeile ein Fall, Lastfall oder Kombination, und was das Diagramm von ihm
  * zeigt (Benutzer, 2026-10-23), im Balkensystem wie in der Decke. Gerechnet
  * wird damit nichts, das Bauteil rechnet jeden Fall. Ein Fall, den es nicht
- * mehr gibt, steht als «– gelöscht, einen Fall wählen –» da. `groessen(zeile)` gibt die
+ * mehr gibt, steht als «– gibt es nicht mehr, einen Fall wählen –» da. `groessen(zeile)` gibt die
  * Stellungen des Schalters aus dem Katalog -- je Zeile, denn in der Decke
  * hat ein Träger andere als die Platte --, `vorlage` die Art einer neuen
  * Zeile.
@@ -327,12 +434,13 @@ export function diagrammzeilen(eintrag, { groessen, vorlage, zusatz = () => null
   const faelle = [
     ...eintrag.lastfaelle.map((lf) => ({ wert: lf.kennung, beschriftung: lf.name })),
     ...eintrag.kombinationen.map((k) => ({ wert: k.kennung, beschriftung: t('{name} (Kombination)', { name: k.name }) })),
+    ...(automatik(eintrag)?.kombinationen ?? []).map((k) => ({ wert: k.kennung, beschriftung: k.name })),
   ];
   const zeile = (d, i) => el('div.bs-diagrammzeile', {}, [
     el('div.bs-diagrammzeile-kopf', {}, [
       auswahl({
         werte: faelle.some((f) => f.wert === d.fall) ? faelle
-          : [{ wert: d.fall, beschriftung: d.fall ? t('– gelöscht, einen Fall wählen –') : t('– Fall wählen –') },
+          : [{ wert: d.fall, beschriftung: d.fall ? t('– gibt es nicht mehr, einen Fall wählen –') : t('– Fall wählen –') },
             ...faelle],
         gewaehlt: d.fall,
         titel: t('Welcher Lastfall oder welche Kombination'),
@@ -356,7 +464,7 @@ export function diagrammzeilen(eintrag, { groessen, vorlage, zusatz = () => null
       : [el('div.leer', { text: t('Noch kein Diagramm.') })]),
     anfuegenKnopf(t('Diagramm'), () => aendern((s) => {
       s.diagramme.push(ausVorlage(vorlage, {
-        fall: s.kombinationen[0]?.kennung || s.lastfaelle[0]?.kennung || '',
+        fall: alleKombinationen(s)[0]?.kennung || s.lastfaelle[0]?.kennung || '',
       }));
     })),
   ];

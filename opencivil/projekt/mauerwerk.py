@@ -36,6 +36,7 @@ from typing import Any, List, Sequence
 
 from opencivil.core.einheiten import KN, KN_PRO_M, KN_PRO_M2, M, MM
 from opencivil.core.sprache import T
+from opencivil.einwirkungen.kombinationen import Grenzzustand
 from opencivil.mauerwerk.modell import (
     Anforderung, Deckenauflager, Feuerwiderstand, Halterung, Kombinationsart, Mauerung,
     Querlastart, Raumabschluss, Seitenrand, Stossfugen, Sturzart, Verhaltensbeiwert, Verputz,
@@ -43,17 +44,11 @@ from opencivil.mauerwerk.modell import (
 from opencivil.mauerwerk.werk import VORGABEN
 from opencivil.projekt.eintraege import BauteilEintrag, Beschreibung
 from opencivil.projekt.erdbeben import Standortwerte
-from opencivil.projekt.faelle import (
-    LastfallEintrag, LastkombinationEintrag, MitFaellen, kennung_von,
-)
+from opencivil.projekt.einwirkungen import EinwirkungsfallEintrag, MitEinwirkungen
+from opencivil.projekt.faelle import LastkombinationEintrag, kennung_von
 from opencivil.projekt.felder import bereich
 from opencivil.projekt.materialfelder import materialfeld
 from opencivil.projekt.netz import FLAECHE, LINIE, PUNKT, Ort, Teilart, ZeichnungInDerEbene
-
-#: Der Beiwert der Nutzlast in der quasi-ständigen Kombination einer frischen Wand:
-#: ψ_2 für Wohn- und Büroflächen, Kategorie A und B.
-PSI_2 = 0.3
-REFERENZ_PSI_2 = "SIA 260:2013, Anhang A, Tabelle 2"
 
 
 @dataclass
@@ -158,7 +153,7 @@ class WandkombinationEintrag(LastkombinationEintrag):
 
 
 @dataclass
-class MauerwerkEintrag(ZeichnungInDerEbene, MitFaellen, BauteilEintrag):
+class MauerwerkEintrag(ZeichnungInDerEbene, MitEinwirkungen, BauteilEintrag):
     """
     Eine Wand aus Mauerwerk. Ohne Regeln, die das ganze Projekt aufhielten:
     was ihrer Zeichnung fehlt, steht in ihren Meldungen, und die anderen
@@ -168,6 +163,9 @@ class MauerwerkEintrag(ZeichnungInDerEbene, MitFaellen, BauteilEintrag):
     BEZEICHNUNG = T("Mauerwerk")
     STAMM = T("Wand")
     KOMBINATION = WandkombinationEintrag
+    #: Der Gebrauch der Wand rechnet mit den quasi-staendigen Lasten.
+    AUTOMATISCH = {Grenzzustand.TRAGSICHERHEIT: Kombinationsart.TRAGSICHERHEIT,
+                   Grenzzustand.QUASISTAENDIG: Kombinationsart.GEBRAUCH}
     KNOTEN = WandknotenEintrag
     TEILE = TEILE
     LASTEN = ("linienlasten", "punktlasten", "querlasten")
@@ -217,24 +215,27 @@ class MauerwerkEintrag(ZeichnungInDerEbene, MitFaellen, BauteilEintrag):
     linienlasten: List[WandlinienlastEintrag] = field(default_factory=list)
     punktlasten: List[WandpunktlastEintrag] = field(default_factory=list)
     querlasten: List[WandquerlastEintrag] = field(default_factory=list)
-    lastfaelle: List[LastfallEintrag] = field(default_factory=list)
+    lastfaelle: List[EinwirkungsfallEintrag] = field(default_factory=list)
     kombinationen: List[WandkombinationEintrag] = field(default_factory=list)
+    automatisch: bool = False
+    """Ob sich dazu alle Kombinationen nach SIA 260 selbst bilden (:mod:`~opencivil.projekt.einwirkungen`)."""
+
     beschreibung: str = ""
     """Freier Text -- geht in keine Rechnung ein."""
 
     def frische_faelle(self, sprache: str = "de") -> WandkombinationEintrag:
         """
-        Die Fälle einer frischen Wand: die eines frischen Bauteils
+        Die Fälle einer Wand mit Kombinationen von Hand: die jedes Bauteils
         (:meth:`~opencivil.projekt.faelle.MitFaellen.standardfaelle`) und
         dazu «GZG quasi-ständig» für den Gebrauch, mit Eigengewicht und
-        Auflast je 1.0 und der Nutzlast mit ψ_2 (:data:`PSI_2`), nach
+        Auflast je 1.0 und der Nutzlast mit ψ_2 ihrer Kategorie, nach
         SIA 260:2013, 4.4.4.4, Gl. (22). Zurück kommt diese. Sie heissen in
         ``sprache``.
         """
         self.standardfaelle(sprache)
         g, auflast, nutzlast = self.lastfaelle[:3]
         return self.kombination(T("GZG quasi-ständig").auf(sprache),
-                                (g, 1.0), (auflast, 1.0), (nutzlast, PSI_2),
+                                (g, 1.0), (auflast, 1.0), (nutzlast, nutzlast.kategorie.psi[2]),
                                 art=Kombinationsart.GEBRAUCH)
 
     # -- Zeichnen ohne Oberfläche -------------------------------------------
@@ -276,11 +277,11 @@ class MauerwerkEintrag(ZeichnungInDerEbene, MitFaellen, BauteilEintrag):
     def neu(cls, kennung: str = "", name: str = "", *, sprache: str = "de") -> "MauerwerkEintrag":
         """
         Eine frische Wand, wie der Benutzer sie angelegt bekommt: ohne
-        Zeichnung, mit ihren frischen Fällen (:meth:`frische_faelle`) -- das
+        Zeichnung, ihre Kombinationen bilden sich selbst -- das
         Eigengewicht kommt von selbst.
         """
         w = cls(kennung=kennung, name=name)
-        w.frische_faelle(sprache)
+        w.automatische_faelle(sprache)
         return w
 
 

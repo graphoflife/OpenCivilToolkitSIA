@@ -1,10 +1,10 @@
 ---
-erzeugt: 1853f2f47265
+erzeugt: acb35f650872
 art: modul
 tags: [modul]
 ---
 > [!abstract] opencivil/projekt/aufbau/aus_schnee_wind.py
-> die Lasten eines Bauteils aus Schnee und Wind.
+> die Lasten eines Bauteils aus Schnee, Wind und Nutzung.
 > Paket [[opencivil.projekt.aufbau]] · [Quelltext](../../opencivil/projekt/aufbau/aus_schnee_wind.py)
 
 ## VERANTWORTUNG
@@ -62,7 +62,7 @@ def am_stab(self, system: Any, linie: Any, last: Any) -> Optional[GenommeneLast]
 ```
 
 Die Last `last` auf der Linie `linie` eines Balkensystems: Schnee
-lotrecht je m Grundriss, Wind quer zum Stab
+und Nutzlast lotrecht je m Grundriss, Wind quer zum Stab
 ([[opencivil.einwirkungen.lastwahl#gegen_die_flaeche|gegen_die_flaeche]]).
 
 #### Gebaeudelasten.nehmen

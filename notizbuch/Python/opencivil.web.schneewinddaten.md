@@ -1,5 +1,5 @@
 ---
-erzeugt: 0e9fac1e2a54
+erzeugt: 3856933bd696
 art: modul
 tags: [modul]
 ---
@@ -59,7 +59,7 @@ def genommen(lasten: Sequence[GenommeneLast]) -> List[Dict[str, Any]]
 ```
 
 Die Lasten eines Balkensystems oder einer Decke, die aus einem Gebäude
-kommen, wie die Zeichnung sie statt der Zahl an der Last zeigt: `last`
+kommen oder aus der Nutzung, wie die Zeichnung sie statt der Zahl an der Last zeigt: `last`
 in kN/m oder kN/m², Druck positiv, und dieselbe positiv in ihrer
 Richtung, `wert`; `q` die Flächenlast dahinter, `name`, woher sie
 ist – und am Stab, wohin sie zeigt.
@@ -82,6 +82,7 @@ Die Wahlen eines Gebäudes, je ein Schalter, die Form des Dachs mit ihrem Bild, 
 - [[opencivil.einwirkungen.herleitung]]
 - [[opencivil.einwirkungen.hilfe]]
 - [[opencivil.einwirkungen.lastwahl]]
+- [[opencivil.einwirkungen.nutzlast]]
 - [[opencivil.einwirkungen.schnee]]
 - [[opencivil.einwirkungen.werk]]
 - [[opencivil.einwirkungen.wind]]

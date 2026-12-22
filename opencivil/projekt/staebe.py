@@ -49,6 +49,7 @@ from typing import Any, ClassVar, Dict, Iterator, List, Mapping, Optional, Seque
 from opencivil.core.einheiten import KN, KNM
 from opencivil.core.sprache import T, verbunden
 from opencivil.core.wahl import Wahl
+from opencivil.einwirkungen.kombinationen import Grenzzustand
 from opencivil.nachweis.rechenwahl import FASERARTEN
 from opencivil.projekt.aus_schnee_wind import gebaeude_der
 from opencivil.projekt.eintraege import Beschreibung, JeMaterial, angehaengt
@@ -654,22 +655,21 @@ class MitStaeben(MitStabnetz):
         Ein frisches System, wie der Benutzer es angelegt bekommt: ohne
         Knoten, Linie, Lager und Querschnitt (Benutzer, 2026-10-19), aber mit
         den Lastfaellen Eigengewicht -- es kommt von selbst --, Auflast und
-        Nutzlast, die beiden ohne Last, und den Kombinationen GZT mit 1.35,
-        1.35 und 1.5 und GZG mit je 1.0 (Benutzer, 2026-10-23), dazwischen
-        «GZT günstig» mit 0.80 auf den staendigen Lasten (Benutzer,
-        2026-11-27). Dazu die Diagramme :attr:`NEUE_DIAGRAMME` der GZT und die
-        Verschiebung der GZG, und das Material M1, ein Beton -- der erste des
+        Nutzlast, die beiden ohne Last; die Kombinationen bilden sich selbst
+        (Benutzer, 2026-12-22; bis dahin GZT, «GZT günstig» und GZG von Hand).
+        Dazu die Diagramme :attr:`NEUE_DIAGRAMME` der Tragsicherheit mit der
+        Nutzlast und die Verschiebung im seltenen Lastfall mit ihr, und das
+        Material M1, ein Beton -- der erste des
         Projekts, damit ein gezeichneter Stab gleich eines hat
         (:func:`~opencivil.projekt.materialfelder.ersten_setzen`).
         """
         s = cls(kennung=kennung, name=name)
         s.stabmaterialien.append(cls.MATERIAL(kennung=s._neue_kennung("stabmaterialien"),
                                               art="beton"))
-        gzt = s.standardfaelle(sprache)
-        gzg = s.gebrauchskombination(sprache)
+        faelle = s.automatische_faelle(sprache)
         for groesse in cls.NEUE_DIAGRAMME:
-            s.diagramm(gzt, groesse)
-        s.diagramm(gzg, "verschiebung")
+            s.diagramm(faelle[Grenzzustand.TRAGSICHERHEIT], groesse)
+        s.diagramm(faelle[Grenzzustand.SELTEN], "verschiebung")
         return s
 
     def linie(self, von: Ort, bis: Ort, *, querschnitt: Any = None, material: Any = None,

@@ -7,6 +7,8 @@ opencivil/einwirkungen -- Lasten, die der Ort und die Form eines Gebäudes geben
     werk.py         ein Gebäude mit seinen Lasten im Rechenwerk
     herleitung.py   wie es den Schnee aufschreibt
     windherleitung.py  und den Wind
+    nutzlast.py     Nutzlasten in Gebäuden (Kap. 8) und ihre ψ
+    kombinationen.py  welche Kombinationen sich aus den Einwirkungen bilden (SIA 260)
     lastwahl.py     welche Last ein Stab oder eine Decke davon nimmt
     hilfe.py        was hinter dem Fragezeichen der Kacheln steht
 

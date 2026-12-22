@@ -1,5 +1,5 @@
 ---
-erzeugt: eb839a892f0e
+erzeugt: e6bb8d763a1e
 art: modul
 tags: [modul]
 ---
@@ -69,7 +69,7 @@ in einer Datei von ueber tausend Zeilen.
 
 ## Module
 
-- [[opencivil.projekt.aufbau.aus_schnee_wind]] – die Lasten eines Bauteils aus Schnee und Wind.
+- [[opencivil.projekt.aufbau.aus_schnee_wind]] – die Lasten eines Bauteils aus Schnee, Wind und Nutzung.
 - [[opencivil.projekt.aufbau.aus_system]] – die Lastfaelle einer Querschnittsanalyse aus einem Balkensystem.
 - [[opencivil.projekt.aufbau.balkensystem]] – ein Balkensystem wird Rechnung.
 - [[opencivil.projekt.aufbau.balkensystem3d]] – ein 3D-Balkensystem wird Rechnung.
@@ -81,7 +81,7 @@ in einer Datei von ueber tausend Zeilen.
 - [[opencivil.projekt.aufbau.erdbeben]] – ein Gebaeude im Erdbeben wird Rechnung.
 - [[opencivil.projekt.aufbau.erddruck]] – der Erddruck auf eine Wand wird Rechnung.
 - [[opencivil.projekt.aufbau.fachwerkmodell]] – ein Fachwerkmodell wird Rechnung.
-- [[opencivil.projekt.aufbau.faelle]] – was Balkensystem und Decke an Faellen gleich pruefen.
+- [[opencivil.projekt.aufbau.faelle]] – was Balkensystem, Decke und Wand an Faellen gleich pruefen und bilden.
 - [[opencivil.projekt.aufbau.fundament]] – ein Einzel- oder Streifenfundament wird Rechnung.
 - [[opencivil.projekt.aufbau.grundbruch]] – ein Fundament wird Rechnung.
 - [[opencivil.projekt.aufbau.kern]] – was alle Bauteilarten beim Bauen teilen.

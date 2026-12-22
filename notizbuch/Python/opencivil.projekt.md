@@ -1,5 +1,5 @@
 ---
-erzeugt: 075475a3428f
+erzeugt: c0eb00e350ab
 art: modul
 tags: [modul]
 ---
@@ -96,7 +96,7 @@ geschieht erst beim Aufbau, ueber die [[opencivil.core.einheiten#Groesse|Groesse
 ## Module
 
 - [[opencivil.projekt.aufbau]] – aus der Beschreibung ein Rechenwerk.
-- [[opencivil.projekt.aus_schnee_wind]] – eine Last, die aus der App «Schnee und Wind» kommt.
+- [[opencivil.projekt.aus_schnee_wind]] – eine Last, die aus der App «Schnee und Wind» oder aus der Nutzung kommt.
 - [[opencivil.projekt.aus_system]] – was eine Querschnittsanalyse aus einem Balkensystem nimmt.
 - [[opencivil.projekt.balkensystem]] – ein 2D-Balkensystem, wie die Oberflaeche es beschreibt.
 - [[opencivil.projekt.balkensystem3d]] – ein 3D-Balkensystem, wie die Oberflaeche es beschreibt.
@@ -119,6 +119,7 @@ geschieht erst beim Aufbau, ueber die [[opencivil.core.einheiten#Groesse|Groesse
 - [[opencivil.projekt.decke]] – eine Stahlbetondecke, wie die Oberflaeche sie beschreibt.
 - [[opencivil.projekt.durchstanzen]] – ein Durchstanznachweis, wie die Oberflaeche ihn beschreibt.
 - [[opencivil.projekt.eintraege]] – die Teile einer Projektbeschreibung.
+- [[opencivil.projekt.einwirkungen]] – Lastfälle mit ihrer Einwirkung, und Kombinationen, die sich daraus bilden.
 - [[opencivil.projekt.erdbeben]] – ein Gebaeude im Erdbeben, wie die Oberflaeche es beschreibt.
 - [[opencivil.projekt.erddruck]] – der Erddruck auf eine Wand, wie die Oberfläche ihn beschreibt.
 - [[opencivil.projekt.fachwerkmodell]] – ein Fachwerkmodell, wie die Oberfläche es beschreibt.
@@ -162,6 +163,7 @@ geschieht erst beim Aufbau, ueber die [[opencivil.core.einheiten#Groesse|Groesse
 - [[opencivil.projekt.decke]]
 - [[opencivil.projekt.durchstanzen]]
 - [[opencivil.projekt.eintraege]]
+- [[opencivil.projekt.einwirkungen]]
 - [[opencivil.projekt.erdbeben]]
 - [[opencivil.projekt.erddruck]]
 - [[opencivil.projekt.fachwerkmodell]]

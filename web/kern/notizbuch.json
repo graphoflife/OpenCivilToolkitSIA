@@ -10587,12 +10587,38 @@
       "stichworte": []
     },
     {
+      "name": "opencivil.einwirkungen.kombinationen",
+      "pfad": "Python/opencivil.einwirkungen.kombinationen.md",
+      "art": "modul",
+      "kurz": "Lastkombinationen, die sich aus den Einwirkungen selbst bilden.",
+      "stichworte": [
+        "Einwirkung",
+        "Grenzzustand",
+        "Grenzzustand.referenz",
+        "Grenzzustand.titel",
+        "Einwirkungsfall",
+        "Einwirkungsfall.staendig",
+        "Kombination",
+        "_gruppen",
+        "_auswahlen",
+        "anzahl",
+        "_faktoren",
+        "kennung",
+        "bilden",
+        "_fuehrend",
+        "Gebildet",
+        "schreiben",
+        "psi_schnee"
+      ]
+    },
+    {
       "name": "opencivil.einwirkungen.lastwahl",
       "pfad": "Python/opencivil.einwirkungen.lastwahl.md",
       "art": "modul",
-      "kurz": "eine Last aus Schnee und Wind, wie ein Bauteil sie wählt.",
+      "kurz": "eine Last aus Schnee, Wind oder Nutzung, wie ein Bauteil sie wählt.",
       "stichworte": [
         "Lastquelle",
+        "Lastquelle.aus_gebaeude",
         "Lastbild",
         "Seite",
         "Windrichtung",
@@ -10602,12 +10628,28 @@
         "Flaechenlast",
         "schneelast",
         "windlast",
+        "nutzlast",
         "gegen_die_flaeche",
         "GenommeneLast",
         "GenommeneLast.last",
         "GenommeneLast.wert",
         "GenommeneLast.name",
         "schreiben"
+      ]
+    },
+    {
+      "name": "opencivil.einwirkungen.nutzlast",
+      "pfad": "Python/opencivil.einwirkungen.nutzlast.md",
+      "art": "modul",
+      "kurz": "Nutzlasten in Gebäuden nach SIA 261:2020, Kap. 8.",
+      "stichworte": [
+        "Kategorie",
+        "Kategorie.psi",
+        "Nutzung",
+        "Nutzung.q",
+        "Nutzung.Q",
+        "Nutzung.kategorie",
+        "Nutzung.einzellast"
       ]
     },
     {
@@ -14467,7 +14509,7 @@
       "name": "opencivil.projekt.aufbau.aus_schnee_wind",
       "pfad": "Python/opencivil.projekt.aufbau.aus_schnee_wind.md",
       "art": "modul",
-      "kurz": "die Lasten eines Bauteils aus Schnee und Wind.",
+      "kurz": "die Lasten eines Bauteils aus Schnee, Wind und Nutzung.",
       "stichworte": [
         "Vektorpunkt",
         "Gebaeudelasten",
@@ -14640,12 +14682,17 @@
       "name": "opencivil.projekt.aufbau.faelle",
       "pfad": "Python/opencivil.projekt.aufbau.faelle.md",
       "art": "modul",
-      "kurz": "was Balkensystem und Decke an Faellen gleich pruefen.",
+      "kurz": "was Balkensystem, Decke und Wand an Faellen gleich pruefen und bilden.",
       "stichworte": [
         "doppelte_kennungen",
         "faelle_pruefen",
         "ohne_lastfall",
-        "beiwerte"
+        "beiwerte",
+        "Faelle",
+        "faelle_von",
+        "_gebildet",
+        "_hoehen",
+        "_am_falschen_ort"
       ]
     },
     {
@@ -14847,7 +14894,7 @@
       "name": "opencivil.projekt.aus_schnee_wind",
       "pfad": "Python/opencivil.projekt.aus_schnee_wind.md",
       "art": "modul",
-      "kurz": "eine Last, die aus der App «Schnee und Wind» kommt.",
+      "kurz": "eine Last, die aus der App «Schnee und Wind» oder aus der Nutzung kommt.",
       "stichworte": [
         "MitHerkunft",
         "MitHerkunft.aus_schnee_wind",
@@ -15216,6 +15263,7 @@
         "stuetzmauern",
         "bewehrte_stuetzmauern",
         "bauart_der_stuetzmauern",
+        "art_der_kombinationen",
         "angegebene_datenfassung",
         "datenfassung_von",
         "hochbringen"
@@ -15330,6 +15378,21 @@
       ]
     },
     {
+      "name": "opencivil.projekt.einwirkungen",
+      "pfad": "Python/opencivil.projekt.einwirkungen.md",
+      "art": "modul",
+      "kurz": "Lastfälle mit ihrer Einwirkung, und Kombinationen, die sich daraus bilden.",
+      "stichworte": [
+        "EinwirkungsfallEintrag",
+        "EinwirkungsfallEintrag.wirkt",
+        "ArtkombinationEintrag",
+        "MitEinwirkungen",
+        "MitEinwirkungen.automatische_faelle",
+        "MitEinwirkungen.einwirkungsfaelle",
+        "_fall"
+      ]
+    },
+    {
       "name": "opencivil.projekt.erdbeben",
       "pfad": "Python/opencivil.projekt.erdbeben.md",
       "art": "modul",
@@ -15391,11 +15454,14 @@
         "MitFaellen",
         "MitFaellen.lastfall",
         "MitFaellen.kombination",
+        "MitFaellen._fall_mit",
         "MitFaellen.alle_lasten",
         "MitFaellen.lastfall_anlegen",
         "MitFaellen.kombination_anlegen",
+        "MitFaellen.kombination_uebernehmen",
         "MitFaellen.fall_loeschen",
         "MitFaellen._loeschen_pruefen",
+        "MitFaellen._standardlastfaelle",
         "MitFaellen.standardfaelle",
         "MitFaellen.gebrauchskombination"
       ]
@@ -18424,6 +18490,7 @@
         "sandbox_zuruecksetzen",
         "lastfall_anlegen",
         "kombination_anlegen",
+        "kombination_uebernehmen",
         "fall_loeschen",
         "schicht_anlegen",
         "_mit_faellen",
@@ -18531,6 +18598,16 @@
         "_zustand",
         "_formzustand",
         "katalog"
+      ]
+    },
+    {
+      "name": "opencivil.web.falldaten",
+      "pfad": "Python/opencivil.web.falldaten.md",
+      "art": "modul",
+      "kurz": "Lastfälle und Kombinationen, wie die Fenster beider sie zeigen.",
+      "stichworte": [
+        "katalog",
+        "automatik"
       ]
     },
     {

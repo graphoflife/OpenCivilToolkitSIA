@@ -51,7 +51,7 @@ from opencivil.projekt.balkensystem import (
     StatikdiagrammEintrag, federfeld,
 )
 from opencivil.projekt.eintraege import BauteilEintrag, Beschreibung
-from opencivil.projekt.faelle import LastfallEintrag, LastkombinationEintrag, MitFaellen
+from opencivil.projekt.einwirkungen import ArtkombinationEintrag, EinwirkungsfallEintrag, MitEinwirkungen
 from opencivil.projekt.felder import bereich, einer_von, teil
 from opencivil.projekt.staebe import MitStaeben, StabquerschnittBasis, stabteile
 from opencivil.stabwerk.stabquerschnitt import RAEUMLICH
@@ -197,7 +197,7 @@ class RaumdiagrammEintrag(StatikdiagrammEintrag):
 
 
 @dataclass
-class Balkensystem3dEintrag(MitStaeben, MitFaellen, BauteilEintrag):
+class Balkensystem3dEintrag(MitStaeben, MitEinwirkungen, BauteilEintrag):
     """
     Ein Rahmen im Raum: Knoten, Linien, Lager, Lasten, Querschnitte,
     Lastfaelle, Kombinationen -- was nicht stimmt, steht wie beim
@@ -231,8 +231,11 @@ class Balkensystem3dEintrag(MitStaeben, MitFaellen, BauteilEintrag):
     knotenlasten: List[RaumknotenlastEintrag] = field(default_factory=list)
     stabmaterialien: List[RaummaterialEintrag] = field(default_factory=list)
     querschnitte: List[RaumquerschnittEintrag] = field(default_factory=list)
-    lastfaelle: List[LastfallEintrag] = field(default_factory=list)
-    kombinationen: List[LastkombinationEintrag] = field(default_factory=list)
+    lastfaelle: List[EinwirkungsfallEintrag] = field(default_factory=list)
+    kombinationen: List[ArtkombinationEintrag] = field(default_factory=list)
+    automatisch: bool = False
+    """Ob sich dazu alle Kombinationen nach SIA 260 selbst bilden (:mod:`~opencivil.projekt.einwirkungen`)."""
+
     diagramme: List[RaumdiagrammEintrag] = field(default_factory=list)
     beschreibung: str = ""
     """Freier Text -- geht in keine Rechnung ein."""

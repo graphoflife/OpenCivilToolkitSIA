@@ -220,6 +220,18 @@ def kombination_anlegen(projekt: Projekt, kennung: str, sprache: Sprache = "de"
 
 
 @anfrage
+def kombination_uebernehmen(projekt: Projekt, kennung: str, name: str, art: str, faktoren: dict,
+                            sprache: Sprache = "de") -> Dict[str, Any]:
+    """
+    ⧉ an einer Kombination, die sich am Bauteil ``kennung`` selbst bildete:
+    wie die Zeichendaten sie geben, wird sie eine von Hand
+    (:meth:`~opencivil.projekt.faelle.MitFaellen.kombination_uebernehmen`).
+    """
+    _mit_faellen(projekt, kennung).kombination_uebernehmen(name, faktoren, sprache, art=art)
+    return _danach(projekt, kennung)
+
+
+@anfrage
 def fall_loeschen(projekt: Projekt, kennung: str, fall: str) -> Dict[str, Any]:
     """
     × am Lastfall oder an der Kombination ``fall`` des Bauteils ``kennung``

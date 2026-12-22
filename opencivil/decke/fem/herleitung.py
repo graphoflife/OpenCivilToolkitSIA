@@ -38,7 +38,7 @@ from opencivil.decke.herleitung import (
     widerstaende, zahl,
 )
 from opencivil.decke.modell import Decke
-from opencivil.einwirkungen import lastwahl
+from opencivil.einwirkungen import kombinationen, lastwahl
 
 if TYPE_CHECKING:
     from opencivil.decke.werk import Deckenbefund, Deckensystem
@@ -97,6 +97,7 @@ def schreiben(p: Protokoll, system: "Deckensystem", befund: "Deckenbefund") -> N
     _lager(p, decke, befund.ergebnis)
     lasten(p, decke)
     lastwahl.schreiben(p, system.aus_schnee_wind)
+    kombinationen.schreiben(p, system.gebildet)
     for m in befund.meldungen:
         (p.warnung if m.fehler else p.hinweis)(m.text)
     e = befund.ergebnis

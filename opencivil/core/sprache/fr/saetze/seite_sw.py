@@ -20,8 +20,6 @@ SAETZE: Dict[str, str] = {
     "Dachseite": "Côté [Dach:du]",
     "Das Gebäude aus der App «Schnee und Wind», von dem die Last kommt":
         "[Gebäude:Le] de l’app « [Schnee:Sg] et [Wind:sg] » d’où vient [Last:le]",
-    "Den Wert selbst eingeben oder aus der App «Schnee und Wind» nehmen":
-        "Saisir la valeur soi-même ou la reprendre de l’app « [Schnee:Sg] et [Wind:sg] »",
     (
         "Ein Druck zeigt ins Gebäude, wenn das System steht wie das Bild der App: links Wand links"
         " – steht es andersherum, hier umkehren"):
@@ -50,4 +48,11 @@ SAETZE: Dict[str, str] = {
         (
             "Largeur de la bande qui transmet [Last:le] à [Stab:le] – pour des fermes, leur "
             "écartement"),
+    "Den Wert selbst eingeben, aus der App «Schnee und Wind» oder aus der Nutzung nehmen":
+        (
+            "Saisir la valeur soi-même, ou la prendre dans l’app « [Schnee:Sg] et [Wind:sg] » ou "
+            "de l’utilisation"),
+    "Lager und Fabriken: den Wert von Hand eingeben, die Norm gibt keinen vor.":
+        "Entrepôts et usines : saisir la valeur à la main, [Norm:le] n’en fixe aucune.",
+    "Nutzung": "Utilisation",
 }

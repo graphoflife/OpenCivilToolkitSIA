@@ -7,6 +7,56 @@ Wer das Werkzeug bloss benutzen will, liest [README.md](../../README.md).
 
 ---
 
+## 2026-12-22 · Lastkombinationen, die sich selbst bilden
+
+Bis jetzt legte man jede Kombination von Hand an und tippte jeden Beiwert.
+Neu sagt ein Lastfall, was er ist – ständig, Nutzlast mit ihrer Kategorie,
+Schnee, Wind, Temperatur oder eigene Beiwerte –, und das Werkzeug bildet alle
+Kombinationen nach SIA 260: Tragsicherheit, selten, häufig, quasi-ständig.
+In den Balkensystemen, der Decke (nur Tragsicherheit) und dem Mauerwerk
+(Tragsicherheit und quasi-ständig). Eigene von Hand bleiben daneben und
+zählen gleich ([[Entscheide]]).
+
+Ein Dachträger mit g = 5, Nutzlast Büro 10 und Schnee 1.5 kN/m auf 500 m:
+
+| Kombination | Last |
+|---|---|
+| wie bisher von Hand, alles Veränderliche mit 1.5 | 24.0 kN/m |
+| GZT, Nutzlast führt | 23.07 kN/m |
+| GZT, Schnee führt | 16.0 kN/m |
+| selten | 16.32 kN/m |
+| häufig | 10.0 kN/m |
+| quasi-ständig | 8.0 kN/m |
+
+Dazu an einer Last neben «Schnee» und «Wind» die Quelle «Nutzlast»: der Wert
+kommt aus der Nutzung (SIA 261:2020, Tabelle 8), am Stab mal Einflussbreite.
+Bei Lagerflächen gibt man ihn ein, die Norm nennt keinen. Die Einzellast Q_k
+der Tabelle rechnet das Werkzeug nicht, ein Satz unter der Wahl nennt sie.
+
+Warum so gebaut (`opencivil/einwirkungen/kombinationen.py`):
+
+- **Gespeichert ist keine automatische.** Sie bilden sich beim Rechnen aus
+  den Lastfällen; so passen sie immer zusammen, und eine Datei trägt nicht
+  42 Einträge, die niemand schrieb. Ein Diagramm findet seine über eine
+  Kennung aus Grenzzustand und Lastfällen. Gibt es sie nicht mehr, sagt es
+  das Diagramm.
+- **Ein Lastfall ohne Einwirkung hält sie an,** sobald eine Last darin
+  liegt: sonst fehlte diese Last still in jeder Kombination. Die von Hand
+  rechnen weiter.
+- **Höchstens 1000.** Fünf Nutzlasten, Schnee und drei Winde gäben 1899.
+  Statt welche wegzulassen, bildet das Werkzeug dann keine und sagt es.
+- **Die Höhe für die ψ des Schnees** kommt vom Gebäude, aus dem der Schnee
+  ist, beim höchstgelegenen: je höher, desto grösser die ψ.
+- **Eine Last am falschen Ort** – Schnee im Lastfall Wind, die Nutzlast
+  eines Ladens im Lastfall Wohnen – ist ein Hinweis, kein Fehler.
+
+Datenfassung 15: alte Dateien haben die automatischen «aus» und rechnen wie
+vorher. Eine Kombination sagt neu, wofür sie gilt; bei alten folgt es aus den
+Beiwerten – höchstens 1.0 heisst Gebrauch, selten –, und ein Satz sagt es
+beim Öffnen. Der Hallenbinder des Startprojekts bildet sie selbst.
+
+---
+
 ## 2026-12-22 · Balkensystem: die Durchbiegung zählt gegenüber den Auflagern
 
 Jeder Stab mass w gegen die Gerade zwischen seinen Enden. Wer in einen

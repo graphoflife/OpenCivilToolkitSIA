@@ -343,7 +343,7 @@ function diagrammKarte(kennung, system, zeile) {
   const { titel } = groesse;
   const fall = fallname(system, zeile.fall);
   if (fall === null) {
-    return karte(titel, [leerzustand(ohneFall(zeile),
+    return karte(titel, [leerzustand(ohneFall(zeile, system),
       t('Unter «Statik-Analyse» einen Lastfall oder eine Kombination wählen.'))]);
   }
   const eintrag = antwortZu(kennung, fall, (f) => api.zeichnung(zustand.projekt, kennung, f));

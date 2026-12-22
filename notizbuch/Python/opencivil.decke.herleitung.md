@@ -1,5 +1,5 @@
 ---
-erzeugt: 844ca3c54ee8
+erzeugt: 3de69d3d036b
 art: modul
 tags: [modul]
 ---
@@ -247,6 +247,7 @@ Je Stütze und Einzellast, was ihr Bereich zusätzlich braucht.
 - [[opencivil.decke.rechnung]]
 - [[opencivil.decke.streifen]]
 - [[opencivil.decke.werk]]
+- [[opencivil.einwirkungen.kombinationen]]
 - [[opencivil.einwirkungen.lastwahl]]
 - [[opencivil.stabwerk.verlauf]]
 

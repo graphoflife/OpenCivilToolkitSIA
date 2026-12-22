@@ -39,6 +39,7 @@ from opencivil.decke.fem import rechnung as fem_rechnung
 from opencivil.decke.fem.rechnung import Femergebnis
 from opencivil.decke.modell import Decke, Verfahren
 from opencivil.decke.rechnung import Ergebnis
+from opencivil.einwirkungen.kombinationen import Gebildet
 from opencivil.einwirkungen.lastwahl import GenommeneLast
 from opencivil.material.basis import Baustoff, erdbeschleunigung
 from opencivil.stabwerk.rechnung import STABKENNWERTE
@@ -89,18 +90,21 @@ class Deckensystem(Rechenobjekt):
 
     def __init__(self, *, name: str, kennung: str, praefix: str, decke: Decke,
                  betone: Mapping[str, Baustoff], meldungen: Sequence[Meldung],
-                 aus_schnee_wind: Sequence[GenommeneLast] = ()) -> None:
+                 aus_schnee_wind: Sequence[GenommeneLast] = (),
+                 gebildet: Optional[Gebildet] = None) -> None:
         """
         ``decke`` mit E und Gewicht null; ``betone`` je Platte (nach ihrem
         Namen) ihr Beton. Einer Platte ohne Beton fehlt er hier -- warum,
         steht in ``meldungen``. ``aus_schnee_wind``: die Lasten, die aus
-        einem Gebäude der App «Schnee und Wind» kommen.
+        Schnee, Wind oder Nutzung kommen; ``gebildet``: die Kombinationen, die
+        sich selbst bildeten.
         """
         super().__init__(name, kennung, praefix)
         self.decke = decke
         self.betone = dict(betone)
         self.meldungen = list(meldungen)
         self.aus_schnee_wind = tuple(aus_schnee_wind)
+        self.gebildet = gebildet
         self.art = VERFAHREN[decke.verfahren]
         self._aufbauen()
 

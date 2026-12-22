@@ -305,7 +305,7 @@ class TestHerleitung(unittest.TestCase):
         v = halle(p)
         rahmen(p, lambda s, l: s.stablast(s.lastfaelle[0], l["dach_l"], aus=aus(v)))
         text = p.rechnen().markdown()
-        self.assertIn("Lasten aus Schnee und Wind", text)
+        self.assertIn("Lasten aus Schnee, Wind und Nutzung", text)
         self.assertIn("Halle – Schnee, gleichmässig: Dach links", text)
         self.assertIn("6.30", text)
 

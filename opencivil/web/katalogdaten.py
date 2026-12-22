@@ -47,7 +47,7 @@ from opencivil.stahlprofile import lage as profillage
 from opencivil.stahlprofile.tabelle import PROFILREIHEN
 from opencivil.web import (
     analytischdaten, balkendaten, boeschungsdaten, deckendaten, diagrammdaten, durchstanzdaten,
-    erdbebendaten, erddruckdaten, fachwerkdaten, fundamentdaten, grundbruchdaten,
+    erdbebendaten, erddruckdaten, fachwerkdaten, falldaten, fundamentdaten, grundbruchdaten,
     mauerwerkdaten, pfahldaten, qakatalog, schneewinddaten, setzungsdaten, stuetzmauerdaten,
     systemkatalog,
 )
@@ -182,6 +182,7 @@ def katalog(sprache: str = "de") -> dict:
         # jede App selbst.
         "lastorte": {name: list(cls.LASTEN) for name, cls in klassen.items()
                      if issubclass(cls, MitFaellen)},
+        "faelle": falldaten.katalog(),
         # Ein neues Projekt der Mappe, wie «+» oben links es anlegt, und wie
         # es heisst, vor seiner Nummer: «Projekt 2» (:func:`_neues_projekt`).
         # Einen neuen Eintrag einer App legt seit 2026-12-11 der Kern selbst

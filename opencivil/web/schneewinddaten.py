@@ -18,7 +18,7 @@ from typing import Any, Dict, List, Sequence
 
 from opencivil.core.einheiten import EINHEITSLOS, KN, KN_PRO_M, KN_PRO_M2, M
 from opencivil.core.rechenwerk import Loesung
-from opencivil.core.sprache import T
+from opencivil.core.sprache import T, verbunden
 from opencivil.core.wahl import stellungen
 from opencivil.einwirkungen.herleitung import lastbilder
 from opencivil.einwirkungen.hilfe import HILFE
@@ -29,6 +29,7 @@ from opencivil.einwirkungen.lastwahl import (
     DACHFLAECHEN, Druckwahl, GenommeneLast, Lastbild, Lastquelle, Querachse, Seite, Windflaeche,
     Windrichtung,
 )
+from opencivil.einwirkungen.nutzlast import Nutzung
 from opencivil.einwirkungen.werk import befunde_von
 from opencivil.einwirkungen.wind import (
     PSI, Beiwertwahl, Gelaende, Staudruck, Undichtheit, Windbefund, Windrechnen,
@@ -115,7 +116,7 @@ def _legende(befund: Schneebefund) -> List[Any]:
 def genommen(lasten: Sequence[GenommeneLast]) -> List[Dict[str, Any]]:
     """
     Die Lasten eines Balkensystems oder einer Decke, die aus einem Gebäude
-    kommen, wie die Zeichnung sie statt der Zahl an der Last zeigt: ``last``
+    kommen oder aus der Nutzung, wie die Zeichnung sie statt der Zahl an der Last zeigt: ``last``
     in kN/m oder kN/m², Druck positiv, und dieselbe positiv in ihrer
     Richtung, ``wert``; ``q`` die Flächenlast dahinter, ``name``, woher sie
     ist -- und am Stab, wohin sie zeigt.
@@ -149,6 +150,9 @@ def katalog() -> Dict[str, Any]:
             "dachflaechen": [f.value for f in DACHFLAECHEN],
             "druecke": stellungen(Druckwahl),
             "querachsen": stellungen(Querachse),
+            # Dazu bei jeder, was neben ihrer Flächenlast zu prüfen bleibt.
+            "nutzungen": stellungen(Nutzung, beschriftung=lambda n: verbunden((n.value, n.beschriftung), " "),
+                                    einzellast=lambda n: n.einzellast),
         },
         "hilfe": HILFE,
     }

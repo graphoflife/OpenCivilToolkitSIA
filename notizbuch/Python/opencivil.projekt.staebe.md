@@ -1,5 +1,5 @@
 ---
-erzeugt: 6d14c8cf08e6
+erzeugt: 3f8731f579cc
 art: modul
 tags: [modul]
 ---
@@ -538,11 +538,11 @@ def neu(cls, kennung: str='', name: str='', *, sprache: str='de') -> Any
 Ein frisches System, wie der Benutzer es angelegt bekommt: ohne
 Knoten, Linie, Lager und Querschnitt (Benutzer, 2026-10-19), aber mit
 den Lastfaellen Eigengewicht – es kommt von selbst –, Auflast und
-Nutzlast, die beiden ohne Last, und den Kombinationen GZT mit 1.35,
-1.35 und 1.5 und GZG mit je 1.0 (Benutzer, 2026-10-23), dazwischen
-«GZT günstig» mit 0.80 auf den staendigen Lasten (Benutzer,
-2026-11-27). Dazu die Diagramme [[opencivil.projekt.staebe#MitStaeben|NEUE_DIAGRAMME]] der GZT und die
-Verschiebung der GZG, und das Material M1, ein Beton – der erste des
+Nutzlast, die beiden ohne Last; die Kombinationen bilden sich selbst
+(Benutzer, 2026-12-22; bis dahin GZT, «GZT günstig» und GZG von Hand).
+Dazu die Diagramme [[opencivil.projekt.staebe#MitStaeben|NEUE_DIAGRAMME]] der Tragsicherheit mit der
+Nutzlast und die Verschiebung im seltenen Lastfall mit ihr, und das
+Material M1, ein Beton – der erste des
 Projekts, damit ein gezeichneter Stab gleich eines hat
 ([[opencivil.projekt.materialfelder#ersten_setzen|ersten_setzen]]).
 
@@ -658,6 +658,7 @@ Teilt eine Linie bei `stelle` m ab ihrem Anfang – siehe
 - [[opencivil.core.einheiten]]
 - [[opencivil.core.sprache]]
 - [[opencivil.core.wahl]]
+- [[opencivil.einwirkungen.kombinationen]]
 - [[opencivil.nachweis.rechenwahl]]
 - [[opencivil.projekt.aus_schnee_wind]]
 - [[opencivil.projekt.eintraege]]

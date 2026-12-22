@@ -36,6 +36,7 @@ from opencivil.projekt.balkensystem import (
     EINHEIT_DER_LAST, BalkensystemEintrag, StabmaterialEintrag,
 )
 from opencivil.core.sprache import T, aufgezaehlt, verbunden
+from opencivil.einwirkungen.kombinationen import Gebildet
 from opencivil.einwirkungen.lastwahl import GenommeneLast
 from opencivil.projekt.felder import als_groesse
 from opencivil.projekt.meldung import ProjektFehler
@@ -54,7 +55,7 @@ from opencivil.stabwerk.eben import (
 from opencivil.stabwerk.modell import FEST, FREI, Halt, Kombination, Lastfall, feder
 from opencivil.stabwerk.system import Meldung
 
-from opencivil.projekt.aufbau.faelle import beiwerte, doppelte_kennungen, faelle_pruefen, ohne_lastfall
+from opencivil.projekt.aufbau.faelle import doppelte_kennungen, faelle_von, ohne_lastfall
 from opencivil.projekt.aufbau.aus_schnee_wind import Gebaeudelasten
 from opencivil.projekt.aufbau.kern import (
     Aufbau, Bauteil, Grund, Unfertiges, materialgrund, stoffe_von,
@@ -83,7 +84,10 @@ class Modell:
     """Der Name des Lastfalls, der das Eigengewicht der Staebe bekommt -- oder keiner."""
 
     genommen: List[GenommeneLast] = field(default_factory=list)
-    """Die Lasten aus der App «Schnee und Wind»."""
+    """Die Lasten aus Schnee, Wind und Nutzung."""
+
+    gebildet: Optional[Gebildet] = None
+    """Die Kombinationen, die sich selbst bildeten."""
 
     @property
     def gueltig(self) -> bool:
@@ -117,8 +121,8 @@ class Uebersetzung:
         """
         self.eintrag = eintrag
         self.gebaeude = gebaeude or Gebaeudelasten({}, {})
-        self.meldungen: List[Meldung] = list(faelle_pruefen(eintrag.lastfaelle,
-                                                            eintrag.kombinationen))
+        self.faelle = faelle_von(eintrag, self.gebaeude.gebaeude)
+        self.meldungen: List[Meldung] = list(self.faelle.meldungen)
         self.meldungen.extend(doppelte_kennungen(
             (T("Knoten"), eintrag.knoten),
             *((art.mehrzahl, eintrag.teile_der(art)) for art in eintrag.TEILE)))
@@ -224,17 +228,16 @@ class Uebersetzung:
     def modell(self, system: type, knoten: type, staebe: List[Any], lager: List[Any]) -> Modell:
         """Das Modell, mit den Kombinationen -- ``system`` und ``knoten`` die Klassen des Rechenkerns."""
         e = self.eintrag
-        faktoren, hinweise = beiwerte(e.kombinationen, e.lastfaelle)
-        self.meldungen.extend(hinweise)
         eigen = [lf for lf in e.lastfaelle if lf.eigengewicht]
         return Modell(
             system=system(
                 knoten=[knoten(k.kennung, *(getattr(k, a) for a in e.ACHSEN)) for k in e.knoten],
                 staebe=staebe, lager=lager,
                 lastfaelle=[Lastfall(lf.name, self.lasten[lf.kennung]) for lf in e.lastfaelle],
-                kombinationen=[Kombination(name, je_fall) for name, je_fall in faktoren]),
+                kombinationen=[Kombination(name, je_fall) for name, je_fall in self.faelle.faktoren]),
             paare=self.paare, meldungen=self.meldungen + self.gebaeude.meldungen,
-            genommen=self.gebaeude.genommen, eigengewicht=eigen[0].name if eigen else None)
+            genommen=self.gebaeude.genommen, gebildet=self.faelle.gebildet,
+            eigengewicht=eigen[0].name if eigen else None)
 
 
 def modell_von(eintrag: BalkensystemEintrag,
@@ -286,7 +289,8 @@ def stabwerk_bauen(klasse: type, art: "Bauteilart", eintrag: Any, aufbau: Aufbau
     system = klasse(
         name=eintrag.name, kennung=eintrag.kennung, praefix=f"{art.raum}.{eintrag.kennung}",
         system=modell.system, paare=paare, meldungen=meldungen, querschnitte=querschnitte,
-        eigengewicht=modell.eigengewicht, aus_schnee_wind=modell.genommen)
+        eigengewicht=modell.eigengewicht, aus_schnee_wind=modell.genommen,
+        gebildet=modell.gebildet)
     system.ins_rechenwerk(aufbau.werk)
     return Bauteil(eintrag, art, system, weitere_ziele=system.ziele())
 

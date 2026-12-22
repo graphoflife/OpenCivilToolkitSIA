@@ -1,5 +1,5 @@
 ---
-erzeugt: 609d6231f9bb
+erzeugt: 509a437f09c4
 art: modul
 tags: [modul]
 ---
@@ -148,7 +148,7 @@ Eine Kombination der Wand: wie in der Decke, dazu wofür sie gilt.
 
 ```python
 @dataclass
-class MauerwerkEintrag(ZeichnungInDerEbene, MitFaellen, BauteilEintrag)
+class MauerwerkEintrag(ZeichnungInDerEbene, MitEinwirkungen, BauteilEintrag)
 ```
 
 Eine Wand aus Mauerwerk. Ohne Regeln, die das ganze Projekt aufhielten:
@@ -158,6 +158,7 @@ Bauteile rechnen weiter.
 - `BEZEICHNUNG = T('Mauerwerk')`
 - `STAMM = T('Wand')`
 - `KOMBINATION = WandkombinationEintrag`
+- `AUTOMATISCH = {Grenzzustand.TRAGSICHERHEIT: Kombinationsart.TRAGSICHERHEIT, Grenzzu…` – Der Gebrauch der Wand rechnet mit den quasi-staendigen Lasten.
 - `KNOTEN = WandknotenEintrag`
 - `TEILE = TEILE`
 - `LASTEN = ('linienlasten', 'punktlasten', 'querlasten')`
@@ -189,8 +190,9 @@ Bauteile rechnen weiter.
 - `linienlasten: List[WandlinienlastEintrag] = field(default_factory=list)`
 - `punktlasten: List[WandpunktlastEintrag] = field(default_factory=list)`
 - `querlasten: List[WandquerlastEintrag] = field(default_factory=list)`
-- `lastfaelle: List[LastfallEintrag] = field(default_factory=list)`
+- `lastfaelle: List[EinwirkungsfallEintrag] = field(default_factory=list)`
 - `kombinationen: List[WandkombinationEintrag] = field(default_factory=list)`
+- `automatisch: bool = False` – Ob sich dazu alle Kombinationen nach SIA 260 selbst bilden ([[opencivil.projekt.einwirkungen|einwirkungen]]).
 - `beschreibung: str = ''` – Freier Text – geht in keine Rechnung ein.
 
 #### MauerwerkEintrag.frische_faelle
@@ -199,10 +201,10 @@ Bauteile rechnen weiter.
 def frische_faelle(self, sprache: str='de') -> WandkombinationEintrag
 ```
 
-Die Fälle einer frischen Wand: die eines frischen Bauteils
+Die Fälle einer Wand mit Kombinationen von Hand: die jedes Bauteils
 ([[opencivil.projekt.faelle#MitFaellen.standardfaelle|standardfaelle]]) und
 dazu «GZG quasi-ständig» für den Gebrauch, mit Eigengewicht und
-Auflast je 1.0 und der Nutzlast mit ψ_2 ([[opencivil.projekt.mauerwerk#Konstanten|PSI_2]]), nach
+Auflast je 1.0 und der Nutzlast mit ψ_2 ihrer Kategorie, nach
 SIA 260:2013, 4.4.4.4, Gl. (22). Zurück kommt diese. Sie heissen in
 `sprache`.
 
@@ -258,7 +260,7 @@ def neu(cls, kennung: str='', name: str='', *, sprache: str='de') -> 'MauerwerkE
 ```
 
 Eine frische Wand, wie der Benutzer sie angelegt bekommt: ohne
-Zeichnung, mit ihren frischen Fällen ([[opencivil.projekt.mauerwerk#MauerwerkEintrag.frische_faelle|frische_faelle]]) – das
+Zeichnung, ihre Kombinationen bilden sich selbst – das
 Eigengewicht kommt von selbst.
 
 ### rechteck
@@ -272,17 +274,17 @@ Die vier Ecken eines Rechtecks, wie die Werkzeuge «Wand» und «Öffnung» sie 
 
 ## Konstanten
 
-- `PSI_2 = 0.3` – Der Beiwert der Nutzlast in der quasi-ständigen Kombination einer frischen Wand: ψ_2 für Wohn- und Büroflächen, Kategorie A und B.
-- `REFERENZ_PSI_2 = 'SIA 260:2013, Anhang A, Tabelle 2'`
 - `TEILE = (Teilart('punktlasten', WandpunktlastEintrag, 'PL', T('Punktlast'), T…` – Die Teile einer Wand ([[opencivil.projekt.netz#Teilart|Teilart]]), in der Folge, in der ein Klick trifft: eine Last vor dem, worauf sie liegt, eine Öffnung vor der Wand. Die Lasten heissen wie in der Decke. Die Querlast zeichnet man nicht: sie steht in einer Kachel unter der Zeichnung.
 
 ## Braucht
 
 - [[opencivil.core.einheiten]]
 - [[opencivil.core.sprache]]
+- [[opencivil.einwirkungen.kombinationen]]
 - [[opencivil.mauerwerk.modell]]
 - [[opencivil.mauerwerk.werk]]
 - [[opencivil.projekt.eintraege]]
+- [[opencivil.projekt.einwirkungen]]
 - [[opencivil.projekt.erdbeben]]
 - [[opencivil.projekt.faelle]]
 - [[opencivil.projekt.felder]]

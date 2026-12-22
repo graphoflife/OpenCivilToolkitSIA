@@ -21,7 +21,7 @@ from opencivil.core.sprache import T
 from opencivil.projekt.eintraege import Beschreibung, angehaengt
 from opencivil.projekt.lesen import lesen
 from opencivil.projekt.meldung import ProjektFehler, gebauter_ort, ort_von
-from opencivil.projekt.namen import naechster_name
+from opencivil.projekt.namen import kopie_name, naechster_name
 from opencivil.projekt.netz import neue_kennung
 
 
@@ -59,8 +59,12 @@ class LastkombinationEintrag(Beschreibung):
 class MitFaellen:
     """Der Baukasten der Faelle -- fuer ein Bauteil mit ``lastfaelle`` und ``kombinationen``."""
 
+    LASTFALL: type = LastfallEintrag
     KOMBINATION: type = LastkombinationEintrag
-    """Die Klasse seiner Kombinationen -- die Wand gibt ihren eine Art."""
+    """
+    Die Klassen seiner Faelle -- mit Einwirkung und Art, wo sich die
+    Kombinationen selbst bilden (:mod:`opencivil.projekt.einwirkungen`).
+    """
 
     LASTEN: Tuple[str, ...]
     """
@@ -74,8 +78,9 @@ class MitFaellen:
     lastfaelle: List[LastfallEintrag]
     kombinationen: List[LastkombinationEintrag]
 
-    def lastfall(self, name: str, *, eigengewicht: bool = False) -> LastfallEintrag:
-        return angehaengt(self.lastfaelle, LastfallEintrag(
+    def lastfall(self, name: str, *, eigengewicht: bool = False, **felder: Any) -> LastfallEintrag:
+        """Ein Lastfall; was die Klasse sonst hat, als Stichwort: ``einwirkung="schnee"``."""
+        return self._fall_mit("lastfaelle", felder, self.LASTFALL(
             kennung=neue_kennung(self, "LF", (lf.kennung for lf in self.lastfaelle)),
             name=name, eigengewicht=eigengewicht))
 
@@ -85,10 +90,14 @@ class MitFaellen:
         Eine Kombination -- je Lastfall (Eintrag oder Kennung) ein Beiwert:
         ``(g, 1.35), (w, 1.5)``; was die Klasse sonst hat, als Stichwort.
         """
-        return angehaengt(self.kombinationen, lesen(
-            self.KOMBINATION, felder, f"Kombination '{name}'", self.KOMBINATION(
-                kennung=neue_kennung(self, "LK", (k.kennung for k in self.kombinationen)),
-                name=name, faktoren={kennung_von(lf): float(beiwert) for lf, beiwert in faktoren})))
+        return self._fall_mit("kombinationen", felder, self.KOMBINATION(
+            kennung=neue_kennung(self, "LK", (k.kennung for k in self.kombinationen)),
+            name=name, faktoren={kennung_von(lf): float(beiwert) for lf, beiwert in faktoren}))
+
+    def _fall_mit(self, liste: str, felder: Dict[str, Any], fall: Any) -> Any:
+        """``fall`` am Ende der Liste ``liste``, mit den Feldern ``felder`` dazu -- gelesen wie aus der Datei."""
+        neben = getattr(self, liste)
+        return angehaengt(neben, lesen(type(fall), felder, gebauter_ort(fall, "", liste, len(neben)), fall))
 
     def alle_lasten(self) -> List[Any]:
         """Jede Last des Bauteils, gleich wo sie steht -- jede zeigt mit ``lastfall`` auf ihren."""
@@ -114,6 +123,15 @@ class MitFaellen:
         name = naechster_name(T("Kombination"), (k.name for k in self.kombinationen),
                               sprache=sprache)
         return self.kombination(name, *((lf, 1.0) for lf in self.lastfaelle))
+
+    def kombination_uebernehmen(self, name: str, faktoren: Dict[str, float], sprache: str = "de",
+                                **felder: Any) -> LastkombinationEintrag:
+        """
+        ⧉ an einer Kombination, die sich selbst bildete: dieselbe von Hand,
+        zum Ändern -- «GZT: Nutzlast (Kopie)», in ``sprache``.
+        """
+        return self.kombination(kopie_name(name, (k.name for k in self.kombinationen), sprache),
+                                *faktoren.items(), **felder)
 
     def fall_loeschen(self, kennung: str) -> Any:
         """
@@ -147,9 +165,14 @@ class MitFaellen:
             raise ProjektFehler(T("hat noch {n} {n:Last|Lasten} – zuerst diese löschen.", n=n),
                                 wo=wo)
 
+    def _standardlastfaelle(self, sprache: str) -> List[LastfallEintrag]:
+        """Eigengewicht, Auflast und Nutzlast -- die beiden ohne Last."""
+        return [self.lastfall(T("Eigengewicht").auf(sprache), eigengewicht=True),
+                self.lastfall(T("Auflast").auf(sprache)), self.lastfall(T("Nutzlast").auf(sprache))]
+
     def standardfaelle(self, sprache: str = "de") -> LastkombinationEintrag:
         """
-        Die Faelle eines frischen Bauteils (Benutzer, 2026-10-23): Eigengewicht
+        Die Faelle eines Bauteils mit Kombinationen von Hand (Benutzer, 2026-10-23): Eigengewicht
         -- es kommt von selbst --, Auflast und Nutzlast, die beiden ohne Last,
         und die Kombination GZT mit 1.35, 1.35 und 1.5. Dazu «GZT günstig»
         fuer die Stellen, an denen die staendigen Lasten entlasten -- etwa am
@@ -159,16 +182,14 @@ class MitFaellen:
         ganze staendige Last den einen oder den anderen. Zurueck kommt die
         GZT. Sie heissen in ``sprache``.
         """
-        g = self.lastfall(T("Eigengewicht").auf(sprache), eigengewicht=True)
-        auflast = self.lastfall(T("Auflast").auf(sprache))
-        nutzlast = self.lastfall(T("Nutzlast").auf(sprache))
+        g, auflast, nutzlast = self._standardlastfaelle(sprache)
         gzt = self.kombination(T("GZT").auf(sprache), (g, 1.35), (auflast, 1.35), (nutzlast, 1.5))
         self.kombination(T("GZT günstig").auf(sprache), (g, 0.80), (auflast, 0.80))
         return gzt
 
     def gebrauchskombination(self, sprache: str = "de") -> LastkombinationEintrag:
         """
-        Die Kombination GZG eines frischen Balkensystems, in ``sprache``: jeder
+        Die Kombination GZG von Hand, in ``sprache``: jeder
         Lastfall mit 1.0 (Benutzer, 2026-10-23).
         """
         return self.kombination(T("GZG").auf(sprache), *((lf, 1.0) for lf in self.lastfaelle))

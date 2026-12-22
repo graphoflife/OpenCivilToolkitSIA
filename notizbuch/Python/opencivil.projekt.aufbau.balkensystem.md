@@ -1,5 +1,5 @@
 ---
-erzeugt: b547886d5853
+erzeugt: c6af3a5b96f9
 art: modul
 tags: [modul]
 ---
@@ -50,7 +50,8 @@ uebersetzen laesst, steht in `meldungen`, wie die des Rechenkerns.
 - `paare: Dict[str, Tuple[str, str]] = field(default_factory=dict)` – Je tragenden Stab die Kennungen seines Querschnitts und seines Materials.
 - `meldungen: List[Meldung] = field(default_factory=list)`
 - `eigengewicht: Optional[str] = None` – Der Name des Lastfalls, der das Eigengewicht der Staebe bekommt – oder keiner.
-- `genommen: List[GenommeneLast] = field(default_factory=list)` – Die Lasten aus der App «Schnee und Wind».
+- `genommen: List[GenommeneLast] = field(default_factory=list)` – Die Lasten aus Schnee, Wind und Nutzung.
+- `gebildet: Optional[Gebildet] = None` – Die Kombinationen, die sich selbst bildeten.
 
 #### Modell.gueltig
 
@@ -269,6 +270,7 @@ Teil sagt, warum.
 
 - [[opencivil.core.einheiten]]
 - [[opencivil.core.sprache]]
+- [[opencivil.einwirkungen.kombinationen]]
 - [[opencivil.einwirkungen.lastwahl]]
 - [[opencivil.material.arten]]
 - [[opencivil.material.basis]]

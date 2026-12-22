@@ -7,7 +7,6 @@ SAETZE: Dict[str, str] = {
     "+ Kombination": "+ Combinazione",
     "+ Lastfall": "+ [Lastfall:Sg]",
     "Beiwert für «{name}» – 0: zählt nicht": "Coefficiente per «{name}» – 0: non conta",
-    "Der gewählte Fall ist gelöscht.": "Il caso scelto è stato eliminato.",
     "Dessen Lasten zeigt und bearbeitet die Zeichnung":
         "[Zeichnung:Il] mostra e modifica i suoi [Last:pl]",
     "Diagramm löschen": "Eliminare [Diagramm:il]",
@@ -40,6 +39,26 @@ SAETZE: Dict[str, str] = {
     "{name} (Kombination)": "{name} (combinazione)",
     "{n} {n:Lastfall|Lastfälle}": "{n} {n:caso di carico|casi di carico}",
     "– Fall wählen –": "– scegliere un caso –",
-    "– gelöscht, einen Fall wählen –": "– eliminato, scegliere un caso –",
     "– kein Lastfall –": "– [Lastfall:nessun] –",
+    (
+        "Alle Kombinationen bilden sich selbst, aus der Einwirkung jedes Lastfalls. Die von Hand "
+        "zählen dazu."):
+        (
+            "Tutte le combinazioni si formano da sole, [Einwirkung:dal] di ogni [Lastfall:sg]. "
+            "Contano anche quelle fatte a mano."),
+    "Als eigene Kombination übernehmen, zum Ändern":
+        "Riprendere come combinazione propria, da modificare",
+    "Automatisch nach SIA 260": "Automatico secondo SIA 260",
+    "Automatisch, {gruppe}: {n}": "Automatico, {gruppe}: {n}",
+    "Den gewählten Fall gibt es nicht mehr.": "Il caso scelto non esiste più.",
+    "Der gewählte Fall ist noch nicht gerechnet.": "Il caso scelto non è ancora calcolato.",
+    "Kategorie": "Categoria",
+    "Noch wählen, welche Einwirkung es ist.":
+        "Ancora da scegliere: di quale [Einwirkung:sg] si tratta.",
+    "Sie bilden sich, sobald das Bauteil rechnet.":
+        "Si formano appena [Bauteil:il] viene calcolato.",
+    "Von Hand": "A mano",
+    "Welche Einwirkung der Lastfall ist": "Quale [Einwirkung:sg] è [Lastfall:il]",
+    "Wofür die Fläche genutzt wird": "A che cosa serve la superficie",
+    "– gibt es nicht mehr, einen Fall wählen –": "– non esiste più, scegliere un caso –",
 }

@@ -56,7 +56,7 @@ from opencivil.material.basis import Baustoffart
 from opencivil.material.beton import ERSTER_BETON, sortenwerte
 from opencivil.projekt.aus_schnee_wind import MitHerkunft, StabAusSchneeWindEintrag
 from opencivil.projekt.eintraege import BauteilEintrag, Beschreibung
-from opencivil.projekt.faelle import LastfallEintrag, LastkombinationEintrag, MitFaellen
+from opencivil.projekt.einwirkungen import ArtkombinationEintrag, EinwirkungsfallEintrag, MitEinwirkungen
 from opencivil.projekt.felder import bereich, einer_von, teil
 from opencivil.projekt.materialfelder import materialfeld, wenn
 from opencivil.projekt.staebe import MitStaeben, Querschnittsart, StabquerschnittBasis, stabteile
@@ -411,7 +411,7 @@ class StatikdiagrammEintrag(Beschreibung):
 
 
 @dataclass
-class BalkensystemEintrag(MitStaeben, MitFaellen, BauteilEintrag):
+class BalkensystemEintrag(MitStaeben, MitEinwirkungen, BauteilEintrag):
     """
     Ein ebener Rahmen: Knoten, Linien, Lager, Lasten, Querschnitte, Lastfaelle, Kombinationen.
 
@@ -431,8 +431,11 @@ class BalkensystemEintrag(MitStaeben, MitFaellen, BauteilEintrag):
     knotenlasten: List[KnotenlastEintrag] = field(default_factory=list)
     stabmaterialien: List[StabmaterialEintrag] = field(default_factory=list)
     querschnitte: List[StabquerschnittEintrag] = field(default_factory=list)
-    lastfaelle: List[LastfallEintrag] = field(default_factory=list)
-    kombinationen: List[LastkombinationEintrag] = field(default_factory=list)
+    lastfaelle: List[EinwirkungsfallEintrag] = field(default_factory=list)
+    kombinationen: List[ArtkombinationEintrag] = field(default_factory=list)
+    automatisch: bool = False
+    """Ob sich dazu alle Kombinationen nach SIA 260 selbst bilden (:mod:`~opencivil.projekt.einwirkungen`)."""
+
     diagramme: List[StatikdiagrammEintrag] = field(default_factory=list)
     beschreibung: str = ""
     """Freier Text -- geht in keine Rechnung ein."""

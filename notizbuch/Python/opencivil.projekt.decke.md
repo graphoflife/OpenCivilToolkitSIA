@@ -1,5 +1,5 @@
 ---
-erzeugt: 46b78756e382
+erzeugt: 6574b1b10c6c
 art: modul
 tags: [modul]
 ---
@@ -267,7 +267,7 @@ rechts stehen.
 
 ```python
 @dataclass
-class DeckeEintrag(ZeichnungInDerEbene, MitFaellen, BauteilEintrag)
+class DeckeEintrag(ZeichnungInDerEbene, MitEinwirkungen, BauteilEintrag)
 ```
 
 Eine Decke aus Platten auf Linienlagern und Stützen, mit Trägern und
@@ -284,6 +284,7 @@ stimmt, steht in ihren Meldungen, und die anderen Bauteile rechnen weiter.
 - `STAMM = T('Decke')`
 - `KNOTEN = DeckenknotenEintrag`
 - `TEILE = TEILE`
+- `AUTOMATISCH = {Grenzzustand.TRAGSICHERHEIT: Grenzzustand.TRAGSICHERHEIT}`
 - `LASTEN = ('platten.lasten', 'flaechenlasten', 'linienlasten', 'punktlasten')`
 - `kennung: str`
 - `name: str`
@@ -297,8 +298,9 @@ stimmt, steht in ihren Meldungen, und die anderen Bauteile rechnen weiter.
 - `linienlasten: List[LinienlastEintrag] = field(default_factory=list)`
 - `punktlasten: List[PunktlastEintrag] = field(default_factory=list)`
 - `schnitte: List[DeckenschnittEintrag] = field(default_factory=list)`
-- `lastfaelle: List[LastfallEintrag] = field(default_factory=list)`
-- `kombinationen: List[LastkombinationEintrag] = field(default_factory=list)`
+- `lastfaelle: List[EinwirkungsfallEintrag] = field(default_factory=list)`
+- `kombinationen: List[ArtkombinationEintrag] = field(default_factory=list)`
+- `automatisch: bool = False` – Ob sich dazu alle Kombinationen nach SIA 260 selbst bilden ([[opencivil.projekt.einwirkungen|einwirkungen]]).
 - `diagramme: List[DeckendiagrammEintrag] = field(default_factory=list)`
 - `verfahren: Verfahren = Verfahren.STREIFEN`
 - `netzweite: float = bereich(NETZWEITE, heisst=T('Netzweite'), einheit=M, ueber=0.0)` – Nur in der FEM: so weit liegen die Knoten ihres Netzes höchstens auseinander.
@@ -420,10 +422,10 @@ def neu(cls, kennung: str='', name: str='', *, sprache: str='de') -> 'DeckeEintr
 
 Eine frische Decke, wie der Benutzer sie angelegt bekommt: ohne
 Platte, aber mit den Lastfällen eines frischen Balkensystems – das
-Eigengewicht kommt von selbst – und nur den Kombinationen der
-Tragsicherheit, GZT und «GZT günstig», ohne GZG: die Streifenmethode
-gilt für die Tragsicherheit (Benutzer, 2026-11-14). Dazu die Bilder
-m_x, m_y, v_0 und die Lagerkräfte der GZT.
+Eigengewicht kommt von selbst –, und nur die Kombinationen der
+Tragsicherheit bilden sich, ohne GZG: die Streifenmethode gilt für
+die Tragsicherheit (Benutzer, 2026-11-14). Dazu die Bilder m_x, m_y,
+v_0 und die Lagerkräfte der Kombination mit der Nutzlast.
 
 
 ## Konstanten
@@ -440,8 +442,10 @@ m_x, m_y, v_0 und die Lagerkräfte der GZT.
 - [[opencivil.decke.geometrie]]
 - [[opencivil.decke.modell]]
 - [[opencivil.decke.schnitt]]
+- [[opencivil.einwirkungen.kombinationen]]
 - [[opencivil.projekt.aus_schnee_wind]]
 - [[opencivil.projekt.eintraege]]
+- [[opencivil.projekt.einwirkungen]]
 - [[opencivil.projekt.faelle]]
 - [[opencivil.projekt.felder]]
 - [[opencivil.projekt.lesen]]

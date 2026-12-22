@@ -1,15 +1,17 @@
 """
-opencivil/einwirkungen/lastwahl.py -- eine Last aus Schnee und Wind, wie ein Bauteil sie wählt.
+opencivil/einwirkungen/lastwahl.py -- eine Last aus Schnee, Wind oder Nutzung, wie ein Bauteil sie wählt.
 
 VERANTWORTUNG:
 Welche Last eines Gebäudes ein Stab oder eine Platte nimmt: beim Schnee das
 Lastbild und die Dachseite, beim Wind die Richtung, die Fläche und ob den
 grössten oder den kleinsten Druck. :func:`schneelast` und :func:`windlast`
 geben dazu die Flächenlast in kN/m² -- charakteristisch, wie die App sie
-zeigt -- oder einen Satz, warum es sie nicht gibt.
+zeigt -- oder einen Satz, warum es sie nicht gibt. Bei einer Nutzlast ist es
+die Nutzung der Fläche (:func:`nutzlast`,
+:mod:`opencivil.einwirkungen.nutzlast`); ein Gebäude braucht sie nicht.
 
 VORZEICHEN:
-Schnee wirkt nach unten, je m² Grundriss. Wind ist aussen weniger innen,
+Schnee und Nutzlast wirken nach unten, je m² Grundriss. Wind ist aussen weniger innen,
 positiv gegen die Fläche; wohin das am Bauteil zeigt, sagt
 :func:`gegen_die_flaeche`.
 """
@@ -23,8 +25,9 @@ from typing import Mapping, Optional, Sequence, Tuple, Union
 from opencivil.core.einheiten import fest
 from opencivil.core.latex import Mathe
 from opencivil.core.protokoll import Protokoll
-from opencivil.core.sprache import T, aufgezaehlt
+from opencivil.core.sprache import T, aufgezaehlt, normstelle
 from opencivil.core.wahl import Wahl
+from opencivil.einwirkungen.nutzlast import SIA_WERTE, Nutzung
 from opencivil.einwirkungen.schnee import Schneebefund
 from opencivil.einwirkungen.wind import Windbefund
 from opencivil.einwirkungen.windherleitung import FLAECHEN, richtung
@@ -41,6 +44,13 @@ class Lastquelle(Wahl):
     WIND = ("wind", T("Wind"),
             T("Der Winddruck eines Gebäudes aus der App «Schnee und Wind»; ändert es sich, "
               "ändert sich die Last mit"))
+    NUTZLAST = ("nutzlast", T("Nutzlast"),
+                T("Die Nutzlast der Norm für die Nutzung der Fläche, etwa 2 kN/m² in Wohnräumen"))
+
+    @property
+    def aus_gebaeude(self) -> bool:
+        """Ob der Wert von einem Gebäude der App «Schnee und Wind» kommt."""
+        return self in (Lastquelle.SCHNEE, Lastquelle.WIND)
 
 
 class Lastbild(Wahl):
@@ -105,7 +115,7 @@ DACHFLAECHEN = (Windflaeche.E, Windflaeche.F, Windflaeche.G, Windflaeche.H)
 
 @dataclass(frozen=True)
 class Flaechenlast:
-    """Eine Last aus Schnee oder Wind."""
+    """Eine Last aus Schnee, Wind oder Nutzung."""
 
     q: float
     """In kN/m²."""
@@ -146,6 +156,12 @@ def windlast(gebaeude: str, befund: Optional[Windbefund], phi: Windrichtung,
                           flaeche=flaeche.beschriftung, druck=druck.beschriftung))
 
 
+def nutzlast(nutzung: Nutzung) -> Flaechenlast:
+    """Die Nutzlast einer Fläche, die so genutzt wird."""
+    return Flaechenlast(nutzung.q, T("Nutzlast {nutzung}: {was}", nutzung=nutzung.value,
+                                     was=nutzung.beschriftung))
+
+
 #: Wohin ein Druck gegen eine Wand zeigt, wenn das Tragwerk steht wie das
 #: Bild der App: x nach rechts, im Raum y nach hinten. In der Ebene steht
 #: der Giebel hinten links und der vorn rechts, wie im Längsschnitt.
@@ -183,7 +199,7 @@ def gegen_die_flaeche(flaeche: Windflaeche, quer: Mapping[str, Vektor], im_raum:
 
 @dataclass(frozen=True)
 class GenommeneLast:
-    """Eine Last eines Bauteils, die aus Schnee oder Wind kommt -- für Bild und Herleitung."""
+    """Eine Last eines Bauteils, die aus Schnee, Wind oder Nutzung kommt -- für Bild und Herleitung."""
 
     kennung: str
     """Die Last oder, wo sie auf einer ganzen Platte liegt, die Platte."""
@@ -192,6 +208,8 @@ class GenommeneLast:
     """Die Kennung ihres Lastfalls: auf einer Platte liegt je Lastfall eine."""
 
     gebaeude: str
+    """Wie das Gebäude heisst -- leer bei einer Nutzlast."""
+
     flaechenlast: Flaechenlast
     breite: Optional[float] = None
     """Die Einflussbreite in m -- nur an einem Stab."""
@@ -201,7 +219,7 @@ class GenommeneLast:
     """Wohin sie am Stab zeigt, wenn ihr Wert positiv ist -- in der Ebene oder im Raum."""
 
     projiziert: bool = False
-    """Je m Grundriss statt je m Stab: der Schnee."""
+    """Je m Grundriss statt je m Stab: Schnee und Nutzlast."""
 
     @property
     def last(self) -> float:
@@ -216,19 +234,23 @@ class GenommeneLast:
 
     @property
     def name(self) -> str:
+        if not self.gebaeude:
+            return self.flaechenlast.name
         return T("{gebaeude} – {last}", gebaeude=self.gebaeude, last=self.flaechenlast.name)
 
 
 def schreiben(p: Protokoll, lasten: Sequence[GenommeneLast]) -> None:
-    """Die Lasten aus Schnee und Wind: woher sie kommen und wie viel davon ankommt."""
+    """Die Lasten aus Schnee, Wind und Nutzung: woher sie kommen und wie viel davon ankommt."""
     if not lasten:
         return
     am_stab = lasten[0].breite is not None
     kopf = [T("Last"), T("Woher"), T("Flächenlast [kN/m²]")]
     if am_stab:
         kopf += [T("Einflussbreite [m]"), T("Linienlast [kN/m]")]
-        p.text(T("Linienlast ist Flächenlast mal Einflussbreite. Schnee wirkt lotrecht je m "
-                 "Grundriss, Wind quer zum Stab: Druck ist positiv, Sog negativ."))
+        p.text(T("Linienlast ist Flächenlast mal Einflussbreite. Schnee und Nutzlast wirken "
+                 "lotrecht je m Grundriss, Wind quer zum Stab: Druck ist positiv, Sog negativ."))
     p.tabelle(kopf, [[g.kennung, g.name, Mathe(fest(g.flaechenlast.q, 2)),
                       *([Mathe(fest(g.breite, 2)), Mathe(fest(g.last, 2))] if am_stab else [])]
-                     for g in lasten], titel=T("Lasten aus Schnee und Wind"))
+                     for g in lasten], titel=T("Lasten aus Schnee, Wind und Nutzung"))
+    if any(not g.gebaeude for g in lasten):
+        p.text(T("Die Nutzlasten sind charakteristische Werte nach {stelle}.", stelle=normstelle(SIA_WERTE)))

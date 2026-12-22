@@ -360,7 +360,7 @@ function ergebnisKarte(kennung, decke, daten, zeile) {
   const titel = ort?.art ? ort.art.titel(groesse.titel, zeile.schnitt) : `${groesse.titel}`;
   const fall = fallname(decke, zeile.fall);
   if (fall === null) {
-    return karte(titel, [leerzustand(ohneFall(zeile),
+    return karte(titel, [leerzustand(ohneFall(zeile, decke),
       t('Unter «Ergebnisse» einen Lastfall oder eine Kombination wählen.'))]);
   }
   if (ort && !ort.eintrag) {

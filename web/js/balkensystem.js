@@ -45,7 +45,7 @@ import { groessenZeilen, reihenSchalter } from './profilwahl.js';
 import { diagrammzeilen, lastenKapitel, lastfallWaehlen } from './lastfaelle.js';
 import { rechenwahlZeile } from './nachweise.js';
 import { aufzaehlen, t } from './sprache.js';
-import { ausGebaeude, genommen } from './sw_last.js';
+import { vomKern, genommen } from './sw_last.js';
 import {
   ausVorlage, eintragAendern, eintragVon, feldangabe, istSandbox, katalog, kennwertId, naechsterName, neueKennung,
   stellung, zustand,
@@ -121,7 +121,7 @@ export function uebersicht(a) {
   const lasten = [
     ...z.linien.flatMap((l) => l.lasten.map((last) => {
       const la = lastart(art, last.art);
-      if (la.verteilt && la.kraft && ausGebaeude(last)) {
+      if (la.verteilt && la.kraft && vomKern(last)) {
         const vomKern = genommen(frischeAntwort(a), last.kennung, last.lastfall);
         return lastzeile(last, t('auf {stab}', { stab: l.kennung }), vomKern
           ? `${zahlText(vomKern.last, 2)} ${la.einheit} · ${vomKern.name}` : t('noch ohne Wert'));

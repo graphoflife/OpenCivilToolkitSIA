@@ -13,6 +13,7 @@ from opencivil.decke.feld import BILDGROESSEN
 from opencivil.decke.modell import Flaechenlast, Linienlast, Punktlast
 from opencivil.projekt import BalkensystemEintrag, DeckeEintrag, Projekt, ProjektFehler, beispiele
 from opencivil.projekt.aufbau.decke import modell_von
+from opencivil.projekt.aufbau.faelle import faelle_von
 from opencivil.web import dienst
 from tests.unfertig import meldung
 
@@ -87,9 +88,9 @@ class TestBeschreibung(unittest.TestCase):
 
     def test_neu_hat_die_lastfaelle_eines_frischen_balkensystems_ohne_gzg(self):
         """
-        Die Streifenmethode gilt für die Tragsicherheit: eine neue Decke bekommt
-        nur deren Kombinationen, GZT und «GZT günstig» -- die ständigen Lasten
-        mit 0.80, ohne Nutzlast.
+        Die Streifenmethode gilt für die Tragsicherheit: an einer neuen Decke
+        bilden sich nur deren Kombinationen, mit den ständigen Lasten zu 1.35
+        oder zu 0.80.
         """
         d = DeckeEintrag.neu("e1", "Decke")
         self.assertEqual((d.knoten, d.platten, d.linienlager, d.stuetzen, d.traeger, d.zonen),
@@ -97,13 +98,14 @@ class TestBeschreibung(unittest.TestCase):
         self.assertEqual((d.streifenbreite, d.aufteilung.value), (0.25, "automatisch"))
         self.assertEqual([(lf.kennung, lf.name, lf.eigengewicht) for lf in d.lastfaelle],
                          [("LF1", "Eigengewicht", True), ("LF2", "Auflast", False), ("LF3", "Nutzlast", False)])
-        self.assertEqual({k.name: k.faktoren for k in d.kombinationen},
-                         {"GZT": {"LF1": 1.35, "LF2": 1.35, "LF3": 1.5},
-                          "GZT günstig": {"LF1": 0.8, "LF2": 0.8}})
-        b = BalkensystemEintrag.neu("r1", "System")
-        self.assertEqual((b.lastfaelle, b.kombinationen[0]), (d.lastfaelle, d.kombinationen[0]))
-        self.assertEqual([k.name for k in b.kombinationen], ["GZT", "GZT günstig", "GZG"])
-        gzt = next(k.kennung for k in d.kombinationen if k.name == "GZT")
+        self.assertEqual((d.automatisch, d.kombinationen), (True, []))
+        self.assertEqual({k.name: k.faktoren for k in faelle_von(d, {}).kombinationen},
+                         {"GZT: nur ständige Lasten": {"LF1": 1.35, "LF2": 1.35},
+                          "GZT: Nutzlast": {"LF1": 1.35, "LF2": 1.35, "LF3": 1.5},
+                          "GZT günstig: nur ständige Lasten": {"LF1": 0.8, "LF2": 0.8},
+                          "GZT günstig: Nutzlast": {"LF1": 0.8, "LF2": 0.8, "LF3": 1.5}})
+        self.assertEqual(BalkensystemEintrag.neu("r1", "System").lastfaelle, d.lastfaelle)
+        gzt = "tragsicherheit:1.35:LF3:"
         self.assertEqual([(z.fall, z.groesse) for z in d.diagramme],
                          [(gzt, "m_x"), (gzt, "m_y"), (gzt, "v_0"), (gzt, "lager")])
 
@@ -246,9 +248,9 @@ class TestLasten(unittest.TestCase):
         d.kombinationen[0].faktoren["LF9"] = 2.0
         decke, meldungen = modell_von(d)
         self.assertEqual([(m.text, m.fehler) for m in meldungen], [
-            ("PL2: die Last gehört zu keinem Lastfall – sie wird nicht gerechnet.", False),
             ("Kombination «GZT»: ein Beiwert gehört zu einem Lastfall, den es nicht gibt – "
-             "er zählt nicht.", False)])
+             "er zählt nicht.", False),
+            ("PL2: die Last gehört zu keinem Lastfall – sie wird nicht gerechnet.", False)])
         self.assertNotIn("PL2", [l.name for lf in decke.lastfaelle for l in lf.lasten])
         self.assertTrue(zeichnung(p).daten["zeichnung"]["gerechnet"])
 

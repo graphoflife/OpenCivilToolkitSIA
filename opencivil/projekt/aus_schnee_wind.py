@@ -1,10 +1,11 @@
 """
-opencivil/projekt/aus_schnee_wind.py -- eine Last, die aus der App «Schnee und Wind» kommt.
+opencivil/projekt/aus_schnee_wind.py -- eine Last, die aus der App «Schnee und Wind» oder aus der Nutzung kommt.
 
 VERANTWORTUNG:
 Woher eine Last ihren Wert hat (:class:`AusSchneeWindEintrag`): von Hand --
 dann gilt der Wert, der an ihr steht -- oder aus einem Gebäude der App
-«Schnee und Wind», mit der Wahl, welche seiner Lasten es ist. An einem Stab
+«Schnee und Wind», mit der Wahl, welche seiner Lasten es ist, oder aus der
+Nutzung der Fläche (:mod:`opencivil.einwirkungen.nutzlast`). An einem Stab
 kommt die Einflussbreite dazu (:class:`StabAusSchneeWindEintrag`). Den Wert
 rechnet der Aufbau, :mod:`opencivil.projekt.aufbau.aus_schnee_wind`; was sich
 wählen lässt, sagt :mod:`opencivil.einwirkungen.lastwahl`.
@@ -24,16 +25,17 @@ from opencivil.core.sprache import T
 from opencivil.einwirkungen.lastwahl import (
     DACHFLAECHEN, Druckwahl, Lastbild, Lastquelle, Querachse, Seite, Windflaeche, Windrichtung,
 )
+from opencivil.einwirkungen.nutzlast import Nutzung
 from opencivil.projekt.eintraege import Beschreibung
 from opencivil.projekt.felder import bereich, einer_von
 
 
 class MitHerkunft:
-    """Eine Last, deren Wert aus der App «Schnee und Wind» kommen kann -- im Feld ``aus``."""
+    """Eine Last, deren Wert nicht von Hand kommen muss -- woher, sagt das Feld ``aus``."""
 
     @property
     def aus_schnee_wind(self) -> bool:
-        """Ob ihr Wert von dort kommt; sonst gilt der, der an ihr steht."""
+        """Ob ihr Wert aus Schnee, Wind oder Nutzung kommt; sonst gilt der, der an ihr steht."""
         return self.aus.quelle is not Lastquelle.HAND
 
 
@@ -53,6 +55,9 @@ class AusSchneeWindEintrag(Beschreibung):
     flaeche: Windflaeche = einer_von(DACHFLAECHEN, Windflaeche.E)
     druck: Druckwahl = Druckwahl.GROESST
     """Mit ``phi`` und ``flaeche`` nur beim Wind."""
+
+    nutzung: Nutzung = Nutzung.A1
+    """Nur bei einer Nutzlast."""
 
 
 @dataclass
@@ -77,4 +82,5 @@ class RaumstabAusSchneeWindEintrag(StabAusSchneeWindEintrag):
 
 def gebaeude_der(lasten: Iterable[Any]) -> List[str]:
     """Die Gebäude, aus denen ``lasten`` ihren Wert haben -- jedes einmal."""
-    return sorted({l.aus.gebaeude for l in lasten if l.aus_schnee_wind and l.aus.gebaeude})
+    return sorted({l.aus.gebaeude for l in lasten
+                   if l.aus_schnee_wind and l.aus.quelle.aus_gebaeude and l.aus.gebaeude})

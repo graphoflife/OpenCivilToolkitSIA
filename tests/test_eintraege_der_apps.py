@@ -226,10 +226,11 @@ class TestInDerSprache(unittest.TestCase):
                          ["Eigengewicht", "Auflast", "Nutzlast", "‹Lastfall› 1",
                           "‹Lastfall› 2"])
         self.assertEqual([k.name for k in faelle.kombinationen],
-                         ["GZT", "GZT günstig", "GZG", "‹Kombination› 1"])
+                         ["‹Kombination› 1"])
         projekt, _ = self.danach("sandbox_zuruecksetzen", projekt, liste="balkensysteme")
-        self.assertEqual([k.name for k in projekt.bauteil(system).kombinationen],
-                         ["‹GZT›", "‹GZT günstig›", "‹GZG›"])
+        self.assertEqual([lf.name for lf in projekt.bauteil(system).lastfaelle],
+                         ["‹Eigengewicht›", "‹Auflast›", "‹Nutzlast›"])
+        self.assertEqual(projekt.bauteil(system).kombinationen, [])
 
     def test_die_vorlagen_im_katalog(self):
         """Dieselben Vorlagen wie deutsch, nur jeder vergebene Name markiert."""

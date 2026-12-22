@@ -1719,6 +1719,31 @@ sie hier heraus. Was zu entscheiden ist, steht in [[TODO]].
 
 ---
 
+## Lastkombinationen
+
+- **Nutzlasten derselben Kategorie sind eine Einwirkung.** Zwei Felder
+  Büro führen zusammen, beide mit 1.5, oder begleiten zusammen. Nach
+  Vorgabe, nicht nachgeschlagen; auf der sicheren Seite gegenüber zwei
+  Einwirkungen, von denen eine mit ψ₀ begleitet. Vorschlag: so lassen.
+
+- **Der günstige Fall der ständigen Lasten mit 0.80 auch neben einer
+  führenden Nutzlast.** Das Werkzeug weiss nicht, wo eine Last entlastet,
+  und bildet darum beide. Es gibt so mehr Kombinationen, als massgebend
+  werden können. Vorschlag: so lassen; die Umhüllende zeigt die
+  massgebende.
+
+- **Die ψ von «eigene Beiwerte» beginnen bei 0.7,** wie für Erd- und
+  Wasserdruck (SIA 260:2013, Tabelle 2), γ bei 1.5. Für Wasserdruck gilt
+  1.20, für Erddruck 1.35 (Tabelle 1): das gibt man ein. Vorschlag: so
+  lassen.
+
+- **Die Einzellast Q_k der Nutzlast rechnet das Werkzeug nicht** (SIA
+  261:2020, Tabelle 8). Unter der Wahl steht sie als Satz; wo sie massgebend
+  sein kann, etwa an einem kurzen Balken, legt man einen eigenen Lastfall
+  an. Vorschlag: so lassen.
+
+---
+
 ## Schnee
 
 - Die App «Schnee und Wind», SIA 261:2020, Kap. 5 – vorläufig entschieden:

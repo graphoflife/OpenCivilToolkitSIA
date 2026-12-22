@@ -24,6 +24,7 @@ from typing import Dict
 from opencivil.core.sprache import T
 from opencivil.decke.feld import BILDGROESSEN as STREIFENGROESSEN
 from opencivil.decke.schnitt import BALKENGROESSEN
+from opencivil.einwirkungen.kombinationen import GAMMA_G_SUP, Grenzzustand, kennung
 from opencivil.fachwerkmodell.verfahren import Verfahren
 from opencivil.projekt import beispiele_analysen as analysen
 from opencivil.projekt import beispiele_boeschung as boeschung
@@ -118,7 +119,7 @@ def beispiel() -> Projekt:
     rahmen.stablast(auflast, balken, wert=20.0)
     rahmen.stablast(wind, links, wert=3.0, richtung="waagrecht")
     gzt = rahmen.kombination("GZT", (eigengewicht, 1.35), (auflast, 1.35), (wind, 1.5))
-    gzg = rahmen.kombination("GZG", (eigengewicht, 1.0), (auflast, 1.0), (wind, 1.0))
+    gzg = rahmen.kombination("GZG", (eigengewicht, 1.0), (auflast, 1.0), (wind, 1.0), art="selten")
     for groesse in ("M", "V", "N", "lagerkraefte"):
         rahmen.diagramm(gzt, groesse)
     rahmen.diagramm(gzg, "verschiebung")
@@ -201,8 +202,10 @@ def beispiel() -> Projekt:
 def _hallenbinder(p: Projekt, halle: SchneeWindEintrag) -> None:
     """
     Ein Binder der Halle, alle 5 m einer: Schnee und Wind kommen von ihr,
-    als Flächenlast mal Einflussbreite. Der First liegt, wo sich die beiden
-    Dachneigungen treffen, 11 m von links.
+    als Flächenlast mal Einflussbreite, dazu die Nutzlast des Dachs. Jeder
+    Lastfall sagt, welche Einwirkung er ist, und die Kombinationen bilden
+    sich selbst. Der First liegt, wo sich die beiden Dachneigungen treffen,
+    11 m von links.
     """
     s = p.balkensystem(T("Hallenbinder"))
     stahl = s.baustahl(p.baustahl("S355").kennung)
@@ -212,15 +215,19 @@ def _hallenbinder(p: Projekt, halle: SchneeWindEintrag) -> None:
         s.linie(von, bis, querschnitt=profil, material=stahl) for von, bis in zip(punkte, punkte[1:]))
     for fuss in (punkte[0], punkte[-1]):
         s.lager_an(fuss, "eingespannt")
-    eigengewicht = s.lastfall(T("Eigengewicht"), eigengewicht=True)
-    schnee = s.lastfall(T("Schnee"))
-    wind = s.lastfall(T("Wind"))
+    s.lastfall(T("Eigengewicht"), eigengewicht=True)
+    schnee = s.lastfall(T("Schnee"), einwirkung="schnee")
+    wind = s.lastfall(T("Wind"), einwirkung="wind")
+    nutzlast = s.lastfall(T("Nutzlast"), einwirkung="nutzlast", kategorie="H")
     for stab, seite in ((dach_links, "links"), (dach_rechts, "rechts")):
         s.stablast(schnee, stab, aus={"quelle": "schnee", "gebaeude": halle.kennung, "seite": seite})
+        s.stablast(nutzlast, stab, aus={"quelle": "nutzlast", "nutzung": "H"})
     for stab, flaeche in ((wand_links, "A"), (dach_links, "F"), (dach_rechts, "H"), (wand_rechts, "B")):
         s.stablast(wind, stab, aus={"quelle": "wind", "gebaeude": halle.kennung, "phi": "0",
                                     "flaeche": flaeche})
-    gzt = s.kombination(T("GZT"), (eigengewicht, 1.35), (schnee, 1.5), (wind, 0.9))
+    s.automatisch = True
+    # Der Schnee führt, der Wind begleitet ihn.
+    gzt = kennung(Grenzzustand.TRAGSICHERHEIT, GAMMA_G_SUP, [schnee], [wind])
     for groesse in ("M", "N", "lagerkraefte"):
         s.diagramm(gzt, groesse)
 

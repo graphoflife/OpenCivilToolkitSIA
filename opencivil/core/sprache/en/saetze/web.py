@@ -546,4 +546,7 @@ SAETZE: Dict[str, str] = {
             " part from the variable [Auflast:sg]."),
     "Unbewehrter Beton, die Betonierfugen: {flaeche}.":
         "Unreinforced [Beton:sg], construction joints: {flaeche}.",
+    "γ {gamma:.2f} · ψ₀ {psi_0:.2f} · ψ₁ {psi_1:.2f} · ψ₂ {psi_2:.2f}":
+        "γ {gamma:.2f} · ψ₀ {psi_0:.2f} · ψ₁ {psi_1:.2f} · ψ₂ {psi_2:.2f}",
+    "γ {sup:.2f} oder {inf:.2f}": "γ {sup:.2f} or {inf:.2f}",
 }

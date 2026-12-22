@@ -1,5 +1,5 @@
 ---
-erzeugt: dfd356379ee6
+erzeugt: fdae4a181b99
 art: modul
 tags: [modul]
 ---
@@ -42,7 +42,7 @@ Sonst sagt die Zusammenfassung, warum es noch keinen Nachweis gibt.
 ### wand_von
 
 ```python
-def wand_von(eintrag: MauerwerkEintrag) -> Tuple[Wand, List[Meldung]]
+def wand_von(eintrag: MauerwerkEintrag, faelle: Faelle) -> Tuple[Wand, List[Meldung]]
 ```
 
 Die Wand der Beschreibung in SI: Masse in m, Lasten in N. Ein Teil, das

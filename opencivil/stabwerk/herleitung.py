@@ -38,7 +38,7 @@ from opencivil.core.einheiten import fest
 from opencivil.core.latex import Mathe, text_latex
 from opencivil.core.protokoll import Protokoll
 from opencivil.core.sprache import T, verbunden
-from opencivil.einwirkungen import lastwahl
+from opencivil.einwirkungen import kombinationen, lastwahl
 from opencivil.stabwerk import stab as st
 from opencivil.stabwerk.art import Art, Saetze, drehzeichen
 from opencivil.stabwerk.matrix import dicht
@@ -80,6 +80,7 @@ def schreiben(p: Protokoll, system: "Stabwerksrechnung", befund: "Systembefund")
     _staebe(p, art, system, modell)
     _lager(p, art, modell)
     lastwahl.schreiben(p, system.aus_schnee_wind)
+    kombinationen.schreiben(p, system.gebildet)
     for m in e.meldungen:
         (p.warnung if m.fehler else p.hinweis)(m.text)
     if e.K is None:

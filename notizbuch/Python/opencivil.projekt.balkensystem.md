@@ -1,5 +1,5 @@
 ---
-erzeugt: 7210552573dc
+erzeugt: 455bd88f487b
 art: modul
 tags: [modul]
 ---
@@ -378,7 +378,7 @@ Fall; die Liste sagt nur, welche Diagramme rechts stehen.
 
 ```python
 @dataclass
-class BalkensystemEintrag(MitStaeben, MitFaellen, BauteilEintrag)
+class BalkensystemEintrag(MitStaeben, MitEinwirkungen, BauteilEintrag)
 ```
 
 Ein ebener Rahmen: Knoten, Linien, Lager, Lasten, Querschnitte, Lastfaelle, Kombinationen.
@@ -397,8 +397,9 @@ stimmt – auch zwei Faelle gleichen Namens –, steht in seinen Meldungen
 - `knotenlasten: List[KnotenlastEintrag] = field(default_factory=list)`
 - `stabmaterialien: List[StabmaterialEintrag] = field(default_factory=list)`
 - `querschnitte: List[StabquerschnittEintrag] = field(default_factory=list)`
-- `lastfaelle: List[LastfallEintrag] = field(default_factory=list)`
-- `kombinationen: List[LastkombinationEintrag] = field(default_factory=list)`
+- `lastfaelle: List[EinwirkungsfallEintrag] = field(default_factory=list)`
+- `kombinationen: List[ArtkombinationEintrag] = field(default_factory=list)`
+- `automatisch: bool = False` – Ob sich dazu alle Kombinationen nach SIA 260 selbst bilden ([[opencivil.projekt.einwirkungen|einwirkungen]]).
 - `diagramme: List[StatikdiagrammEintrag] = field(default_factory=list)`
 - `beschreibung: str = ''` – Freier Text – geht in keine Rechnung ein.
 - `ACHSEN = ('x', 'z')`
@@ -455,7 +456,7 @@ Ein Stahlprofil aus der Tabelle, «HEB 300» – gebogen um `achse`, y die stark
 - [[opencivil.material.beton]]
 - [[opencivil.projekt.aus_schnee_wind]]
 - [[opencivil.projekt.eintraege]]
-- [[opencivil.projekt.faelle]]
+- [[opencivil.projekt.einwirkungen]]
 - [[opencivil.projekt.felder]]
 - [[opencivil.projekt.materialfelder]]
 - [[opencivil.projekt.staebe]]

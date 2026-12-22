@@ -7,7 +7,6 @@ SAETZE: Dict[str, str] = {
     "+ Kombination": "+ Combinaison",
     "+ Lastfall": "+ [Lastfall:Sg]",
     "Beiwert für «{name}» – 0: zählt nicht": "Coefficient pour « {name} » – 0 : non pris en compte",
-    "Der gewählte Fall ist gelöscht.": "Le cas choisi a été supprimé.",
     "Dessen Lasten zeigt und bearbeitet die Zeichnung":
         "[Zeichnung:Le] montre et modifie ses [Last:pl]",
     "Diagramm löschen": "Supprimer [Diagramm:le]",
@@ -40,6 +39,26 @@ SAETZE: Dict[str, str] = {
     "{name} (Kombination)": "{name} (combinaison)",
     "{n} {n:Lastfall|Lastfälle}": "{n} {n:cas de charge|cas de charge}",
     "– Fall wählen –": "– choisir un cas –",
-    "– gelöscht, einen Fall wählen –": "– supprimé, choisir un cas –",
     "– kein Lastfall –": "– [Lastfall:aucun] –",
+    (
+        "Alle Kombinationen bilden sich selbst, aus der Einwirkung jedes Lastfalls. Die von Hand "
+        "zählen dazu."):
+        (
+            "Toutes les combinaisons se forment d’elles-mêmes, à partir [Einwirkung:du] de chaque "
+            "[Lastfall:sg]. Celles faites à la main comptent aussi."),
+    "Als eigene Kombination übernehmen, zum Ändern":
+        "Reprendre comme combinaison propre, à modifier",
+    "Automatisch nach SIA 260": "Automatique selon SIA 260",
+    "Automatisch, {gruppe}: {n}": "Automatique, {gruppe} : {n}",
+    "Den gewählten Fall gibt es nicht mehr.": "Le cas choisi n’existe plus.",
+    "Der gewählte Fall ist noch nicht gerechnet.": "Le cas choisi n’est pas encore calculé.",
+    "Kategorie": "Catégorie",
+    "Noch wählen, welche Einwirkung es ist.":
+        "Encore à choisir : de quelle [Einwirkung:sg] il s’agit.",
+    "Sie bilden sich, sobald das Bauteil rechnet.":
+        "Elles se forment dès que [Bauteil:le] est calculé.",
+    "Von Hand": "À la main",
+    "Welche Einwirkung der Lastfall ist": "De quelle [Einwirkung:sg] relève [Lastfall:le]",
+    "Wofür die Fläche genutzt wird": "À quoi sert la surface",
+    "– gibt es nicht mehr, einen Fall wählen –": "– n’existe plus, choisir un cas –",
 }

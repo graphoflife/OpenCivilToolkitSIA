@@ -1,5 +1,5 @@
 ---
-erzeugt: a7d13836e44a
+erzeugt: 867492188df0
 art: modul
 tags: [modul]
 ---
@@ -494,6 +494,7 @@ print(erg.einheiten)       # {'f_ck': N/mm^2, 'gamma_c': -}
 - [[opencivil.durchstanzen.rotation]]
 - [[opencivil.durchstanzen.stelle]]
 - [[opencivil.einwirkungen.herleitung]]
+- [[opencivil.einwirkungen.kombinationen]]
 - [[opencivil.einwirkungen.lastwahl]]
 - [[opencivil.einwirkungen.werk]]
 - [[opencivil.einwirkungen.windherleitung]]
@@ -598,6 +599,7 @@ print(erg.einheiten)       # {'f_ck': N/mm^2, 'gamma_c': -}
 - [[opencivil.projekt.decke]]
 - [[opencivil.projekt.durchstanzen]]
 - [[opencivil.projekt.eintraege]]
+- [[opencivil.projekt.einwirkungen]]
 - [[opencivil.projekt.erdbeben]]
 - [[opencivil.projekt.erddruck]]
 - [[opencivil.projekt.fachwerkmodell]]

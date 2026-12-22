@@ -1,5 +1,5 @@
 ---
-erzeugt: 2381effdedb2
+erzeugt: 2afe35d50099
 art: modul
 tags: [modul]
 ---
@@ -185,7 +185,7 @@ Ein Diagramm des Systems: ein Fall und was es von ihm zeigt.
 
 ```python
 @dataclass
-class Balkensystem3dEintrag(MitStaeben, MitFaellen, BauteilEintrag)
+class Balkensystem3dEintrag(MitStaeben, MitEinwirkungen, BauteilEintrag)
 ```
 
 Ein Rahmen im Raum: Knoten, Linien, Lager, Lasten, Querschnitte,
@@ -217,8 +217,9 @@ Lastfaelle, Kombinationen – was nicht stimmt, steht wie beim
 - `knotenlasten: List[RaumknotenlastEintrag] = field(default_factory=list)`
 - `stabmaterialien: List[RaummaterialEintrag] = field(default_factory=list)`
 - `querschnitte: List[RaumquerschnittEintrag] = field(default_factory=list)`
-- `lastfaelle: List[LastfallEintrag] = field(default_factory=list)`
-- `kombinationen: List[LastkombinationEintrag] = field(default_factory=list)`
+- `lastfaelle: List[EinwirkungsfallEintrag] = field(default_factory=list)`
+- `kombinationen: List[ArtkombinationEintrag] = field(default_factory=list)`
+- `automatisch: bool = False` – Ob sich dazu alle Kombinationen nach SIA 260 selbst bilden ([[opencivil.projekt.einwirkungen|einwirkungen]]).
 - `diagramme: List[RaumdiagrammEintrag] = field(default_factory=list)`
 - `beschreibung: str = ''` – Freier Text – geht in keine Rechnung ein.
 
@@ -254,7 +255,7 @@ Wie in der Ebene – und der Drehwinkel so, dass der Querschnitt steht wie vorhe
 - [[opencivil.projekt.aus_schnee_wind]]
 - [[opencivil.projekt.balkensystem]]
 - [[opencivil.projekt.eintraege]]
-- [[opencivil.projekt.faelle]]
+- [[opencivil.projekt.einwirkungen]]
 - [[opencivil.projekt.felder]]
 - [[opencivil.projekt.staebe]]
 - [[opencivil.stabwerk.modell]]

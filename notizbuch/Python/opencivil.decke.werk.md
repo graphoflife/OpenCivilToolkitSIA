@@ -1,5 +1,5 @@
 ---
-erzeugt: 20e1958476f4
+erzeugt: 7b99489a0638
 art: modul
 tags: [modul]
 ---
@@ -118,6 +118,7 @@ bleibt es bei ihr.
 - [[opencivil.decke.herleitung]]
 - [[opencivil.decke.modell]]
 - [[opencivil.decke.rechnung]]
+- [[opencivil.einwirkungen.kombinationen]]
 - [[opencivil.einwirkungen.lastwahl]]
 - [[opencivil.material.basis]]
 - [[opencivil.stabwerk.rechnung]]

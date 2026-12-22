@@ -37,7 +37,7 @@ import {
   aktiverLastfall, gezeigterLastfall, lastfallText, lastfallWaehlen, lastfallZeile, punktlastFelder,
 } from './lastfaelle.js';
 import { t } from './sprache.js';
-import { gebaeudeFelder, genommen, quellenschalter } from './sw_last.js';
+import { herkunftFelder, genommen, quellenschalter } from './sw_last.js';
 import {
   ausVorlage, eintragVon, feldangabe, gueltigesMaterial,
 } from './zustand.js';
@@ -174,7 +174,7 @@ const FELDER = {
     quellenschalter(wert, setzen),
     ...(wert('aus.quelle') === 'hand'
       ? [feldzeile('flaechenlast', 'wert', 'q', wert, setzen, { schritt: 0.5, titel: t('Nach unten positiv') })]
-      : gebaeudeFelder(wert, setzen, { kennung, ergebnis })),
+      : herkunftFelder(wert, setzen, { kennung, ergebnis })),
   ],
   linienlasten: (wert, setzen) => [
     feldzeile('linienlast', 'wert', 'q', wert, setzen, { schritt: 1, titel: t('Je Meter Linie, nach unten positiv') }),
@@ -305,7 +305,7 @@ function plattenlastFelder(a, platten) {
   });
   const kopf = [lastfallText(a.dk), quellenschalter(wertAus, setzenAus)];
   if (wertAus('aus.quelle') !== 'hand') {
-    return [...kopf, ...gebaeudeFelder(wertAus, setzenAus, {
+    return [...kopf, ...herkunftFelder(wertAus, setzenAus, {
       kennung: a.dk.kennung,
       ergebnis: kennungen.length === 1 ? genommen(frischeAntwort(a), kennungen[0], lf.kennung) : null,
     })];

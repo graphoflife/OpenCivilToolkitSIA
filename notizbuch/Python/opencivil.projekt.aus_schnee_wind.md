@@ -1,17 +1,18 @@
 ---
-erzeugt: daf33383ff03
+erzeugt: 9c208af56a10
 art: modul
 tags: [modul]
 ---
 > [!abstract] opencivil/projekt/aus_schnee_wind.py
-> eine Last, die aus der App «Schnee und Wind» kommt.
+> eine Last, die aus der App «Schnee und Wind» oder aus der Nutzung kommt.
 > Paket [[opencivil.projekt]] · [Quelltext](../../opencivil/projekt/aus_schnee_wind.py)
 
 ## VERANTWORTUNG
 
 Woher eine Last ihren Wert hat ([[opencivil.projekt.aus_schnee_wind#AusSchneeWindEintrag|AusSchneeWindEintrag]]): von Hand –
 dann gilt der Wert, der an ihr steht – oder aus einem Gebäude der App
-«Schnee und Wind», mit der Wahl, welche seiner Lasten es ist. An einem Stab
+«Schnee und Wind», mit der Wahl, welche seiner Lasten es ist, oder aus der
+Nutzung der Fläche ([[opencivil.einwirkungen.nutzlast]]). An einem Stab
 kommt die Einflussbreite dazu ([[opencivil.projekt.aus_schnee_wind#StabAusSchneeWindEintrag|StabAusSchneeWindEintrag]]). Den Wert
 rechnet der Aufbau, [[opencivil.projekt.aufbau.aus_schnee_wind]]; was sich
 wählen lässt, sagt [[opencivil.einwirkungen.lastwahl]].
@@ -30,7 +31,7 @@ gibt sie von Hand ein (Benutzer, 2026-12-22).
 class MitHerkunft
 ```
 
-Eine Last, deren Wert aus der App «Schnee und Wind» kommen kann – im Feld `aus`.
+Eine Last, deren Wert nicht von Hand kommen muss – woher, sagt das Feld `aus`.
 
 #### MitHerkunft.aus_schnee_wind
 
@@ -39,7 +40,7 @@ Eine Last, deren Wert aus der App «Schnee und Wind» kommen kann – im Feld `a
 def aus_schnee_wind(self) -> bool
 ```
 
-Ob ihr Wert von dort kommt; sonst gilt der, der an ihr steht.
+Ob ihr Wert aus Schnee, Wind oder Nutzung kommt; sonst gilt der, der an ihr steht.
 
 ### AusSchneeWindEintrag
 
@@ -57,6 +58,7 @@ Woher eine Flächenlast ihren Wert hat – auf einer Decke liegt nur, was auf da
 - `phi: Windrichtung = Windrichtung.W0`
 - `flaeche: Windflaeche = einer_von(DACHFLAECHEN, Windflaeche.E)`
 - `druck: Druckwahl = Druckwahl.GROESST` – Mit `phi` und `flaeche` nur beim Wind.
+- `nutzung: Nutzung = Nutzung.A1` – Nur bei einer Nutzlast.
 
 ### StabAusSchneeWindEintrag
 
@@ -96,6 +98,7 @@ Die Gebäude, aus denen `lasten` ihren Wert haben – jedes einmal.
 - [[opencivil.core.einheiten]]
 - [[opencivil.core.sprache]]
 - [[opencivil.einwirkungen.lastwahl]]
+- [[opencivil.einwirkungen.nutzlast]]
 - [[opencivil.projekt.eintraege]]
 - [[opencivil.projekt.felder]]
 

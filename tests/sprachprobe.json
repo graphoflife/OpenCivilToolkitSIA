@@ -80,6 +80,10 @@
    "herleitung": 0,
    "oberflaeche": 0
   },
+  "claude felder artkombination": {
+   "herleitung": 0,
+   "oberflaeche": 0
+  },
   "claude felder ausschneewind": {
    "herleitung": 0,
    "oberflaeche": 0
@@ -153,6 +157,10 @@
    "oberflaeche": 0
   },
   "claude felder durchstanz": {
+   "herleitung": 0,
+   "oberflaeche": 0
+  },
+  "claude felder einwirkungsfall": {
    "herleitung": 0,
    "oberflaeche": 0
   },
@@ -711,7 +719,6 @@
   "opencivil/projekt/durchstanzen.py": 2,
   "opencivil/projekt/eintraege.py": 4,
   "opencivil/projekt/fachwerkmodell.py": 1,
-  "opencivil/projekt/faelle.py": 1,
   "opencivil/projekt/feldkatalog.py": 2,
   "opencivil/projekt/lesen.py": 2,
   "opencivil/projekt/mauerwerk.py": 3,

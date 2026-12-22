@@ -473,13 +473,6 @@ SAETZE: Dict[str, str] = {
     "Lastmodell 2: rechts liegt nur die Hälfte":
         "[Last:Sg] model 2: only half of it lies on the right",
     "Linienlast [kN/m]": "[Linienlast:Sg] [kN/m]",
-    (
-        "Linienlast ist Flächenlast mal Einflussbreite. Schnee wirkt lotrecht je m Grundriss, Wind"
-        " quer zum Stab: Druck ist positiv, Sog negativ."):
-        (
-            "The [Linienlast:sg] is the [Flächenlast:sg] times the [Einflussbreite:sg]. [Schnee:Sg] "
-            "acts vertically per m on plan, [Wind:sg] across the [Stab:sg]: pressure is positive, "
-            "suction negative."),
     "Schnee": "[Schnee:Sg]",
     "Schnee, {bild}: {seite}": "[Schnee:Sg], {bild}: {seite}",
     "Wind {richtung}: {flaeche}, {druck}": "[Wind:Sg] {richtung}: {flaeche}, {druck}",
@@ -491,4 +484,120 @@ SAETZE: Dict[str, str] = {
     "links verweht": "left side blown off",
     "rechts verweht": "right side blown off",
     "{gebaeude} – {last}": "{gebaeude} – {last}",
+    "A1: Zimmer, Küchen, Hotel- und Krankenzimmer": "A1: rooms, kitchens, hotel and hospital rooms",
+    "A2: Balkone": "A2: balconies",
+    "A3: Treppen": "A3: stairs",
+    "Autos": "cars",
+    "B: Büroflächen": "B: office areas",
+    "Balkon": "balcony",
+    "Beiwerte je Lastfall ({stelle})": "Factors per [Lastfall:sg] ({stelle})",
+    "Büro": "office",
+    "C1: Räume mit Tischen und Stühlen, etwa Restaurants":
+        "C1: rooms with tables and chairs, e.g. restaurants",
+    "C2: Säle mit fester Bestuhlung": "C2: halls with fixed seating",
+    "C3: freie Flächen für viele Leute, Sport und Spiel":
+        "C3: open areas for crowds, sport and play",
+    "D: Läden und Warenhäuser": "D: shops and department stores",
+    "Die Nutzlast der Norm für die Nutzung der Fläche, etwa 2 kN/m² in Wohnräumen":
+        (
+            "The [Nutzlast:sg] of the [Norm:sg] for the use of the area, e.g. 2 kN/m² in living "
+            "rooms"),
+    "Die Nutzlasten sind charakteristische Werte nach {stelle}.":
+        "The [Nutzlast:pl] are [charakteristischer Wert:pl] per {stelle}.",
+    (
+        "Die ständigen Lasten wirken alle mit {sup:g} oder alle mit {inf:g} ({gamma}). Von den "
+        "veränderlichen führt je eine, die übrigen begleiten sie mit ψ₀; eine, die entlastet, "
+        "fällt weg. Im Namen steht die führende zuerst. Von Schnee, Wind und Temperatur wirkt "
+        "immer nur ein Lastfall."):
+        (
+            "The permanent [Last:pl] all act with {sup:g} or all with {inf:g} ({gamma}). One of "
+            "the variable ones leads at a time, the others accompany it with ψ₀; one that relieves"
+            " is left out. The leading one comes first in the name. Of [Schnee:sg], [Wind:sg] and "
+            "temperature, only one [Lastfall:sg] ever acts at a time."),
+    "Eigengewicht und Auflast: wirken immer, mit 1.35 oder, wo sie entlasten, mit 0.80":
+        (
+            "[Eigengewicht:Sg] and [Auflast:sg]: always act, with 1.35 or, where they relieve, "
+            "with 0.80"),
+    "Eine veränderliche Last mit γ und ψ von Hand, etwa Erd- oder Wasserdruck":
+        "A variable [Last:sg] with γ and ψ by hand, e.g. [Erddruck:sg] or water pressure",
+    "F: Fahrzeuge unter 3.5 t": "F: vehicles below 3.5 t",
+    (
+        "Für sich allein, ohne die Flächenlast, zu prüfen: eine Einzellast von {Q:g} kN auf 50 × "
+        "50 mm."):
+        (
+            "To be checked on its own, without the [Flächenlast:sg]: [Einzellast:a] of {Q:g} kN on"
+            " 50 × 50 mm."),
+    "G: Fahrzeuge von 3.5 t bis 16 t": "G: vehicles from 3.5 t to 16 t",
+    "GZG häufig: {wirkend}": "SLS frequent: {wirkend}",
+    "GZG quasi-ständig: {wirkend}": "SLS quasi-permanent: {wirkend}",
+    "GZG selten: {wirkend}": "SLS characteristic: {wirkend}",
+    "GZT günstig: {wirkend}": "ULS favourable: {wirkend}",
+    "GZT: {wirkend}": "ULS: {wirkend}",
+    "Gebrauch (GZG), häufige Lastfälle: wo es im Betrieb stört":
+        "[Gebrauchstauglichkeit:Sg] (SLS), frequent [Lastfall:pl]: where it disturbs normal use",
+    "Gebrauch (GZG), quasi-ständige Lastfälle: was lange wirkt, etwa für Risse und Kriechen":
+        (
+            "[Gebrauchstauglichkeit:Sg] (SLS), quasi-permanent [Lastfall:pl]: what acts for a long"
+            " time, e.g. for [Riss:pl] and [Kriechen:sg]"),
+    "Gebrauch (GZG), seltene Lastfälle: wo ein Schaden bleibt":
+        (
+            "[Gebrauchstauglichkeit:Sg] (SLS), characteristic (rare) [Lastfall:pl]: where damage "
+            "remains"),
+    "Gebrauch, {art}": "[Gebrauchstauglichkeit:Sg], {art}",
+    (
+        "Gleichzeitig wirkt eine Achse mit {Q:g} kN: zwei Einzellasten zu {halb:g} kN im Abstand "
+        "von 1.8 m. Diese von Hand dazu eingeben."):
+        (
+            "At the same time an axle with {Q:g} kN acts: two [Einzellast:pl] of {halb:g} kN each,"
+            " 1.8 m apart. Enter these by hand as well."),
+    "Grenzzustand der Tragsicherheit (GZT): mit Lastbeiwerten":
+        "[Tragsicherheit:Sg] (ULS): with [Last:sg] factors",
+    "H: Dächer, die nur für den Unterhalt betreten werden":
+        "H: [Dach:pl] accessed only for maintenance",
+    "Kategorie A: Wohnräume, Hotelzimmer, Balkone, Treppen":
+        "Category A: living rooms, hotel rooms, balconies, stairs",
+    "Kategorie B: Büroflächen": "Category B: office areas",
+    "Kategorie C: Schulen, Restaurants, Säle, Sportflächen":
+        "Category C: schools, restaurants, halls, sports areas",
+    "Kategorie D: Läden und Warenhäuser": "Category D: shops and department stores",
+    "Kategorie E: Lager, Bibliotheken, Fabriken": "Category E: storage, libraries, factories",
+    "Lager|nutzung": "storage",
+    "Kategorie F: Fahrzeuge unter 3.5 t, Parkhäuser": "Category F: vehicles below 3.5 t, car parks",
+    "Kategorie G: Fahrzeuge von 3.5 t bis 16 t": "Category G: vehicles from 3.5 t to 16 t",
+    "Kategorie H: Dächer, die nur für den Unterhalt betreten werden":
+        "Category H: [Dach:pl] accessed only for maintenance",
+    "Kombinationen aus den Einwirkungen": "Combinations from the [Einwirkung:pl]",
+    "Kombinationen: {art}": "Combinations: {art}",
+    "Lasten aus Schnee, Wind und Nutzung": "[Last:Pl] from [Schnee:sg], [Wind:sg] and use",
+    "Lastwagen": "lorries",
+    "Menschen dicht": "crowds",
+    "Noch nicht gewählt": "Not chosen yet",
+    "Nutzlast {nutzung}: {was}": "[Nutzlast:Sg] {nutzung}: {was}",
+    "Personen, Möbel, Lager, Fahrzeuge – die ψ kommen aus der Kategorie":
+        "People, furniture, stored goods, vehicles – the ψ come from the category",
+    "Temperatur": "temperature",
+    "Treppe": "stairs",
+    "Verkauf": "shops",
+    "Versammlung": "assembly",
+    "Von mehreren Lastfällen Temperatur wirkt immer nur einer":
+        "Of several temperature [Lastfall:pl], only one ever acts at a time",
+    "Von mehreren Lastfällen Wind wirkt immer nur einer":
+        "Of several [Wind:sg] [Lastfall:pl], only one ever acts at a time",
+    "Wohnen": "housing",
+    "Wohnraum": "living room",
+    "eigene Beiwerte": "own factors",
+    "feste Sitze": "fixed seats",
+    "mit Tischen": "with tables",
+    "noch offen": "still open",
+    "nur ständige Lasten": "permanent [Last:pl] only",
+    "quasi-ständig": "quasi-permanent",
+    "selten": "characteristic",
+    "Die ψ hängen von der Höhe über Meer ab": "The ψ depend on the [Meereshöhe:sg]",
+    (
+        "Linienlast ist Flächenlast mal Einflussbreite. Schnee und Nutzlast wirken lotrecht je m "
+        "Grundriss, Wind quer zum Stab: Druck ist positiv, Sog negativ."):
+        (
+            "The [Linienlast:sg] is the [Flächenlast:sg] times the [Einflussbreite:sg]. "
+            "[Schnee:Sg] and [Nutzlast:sg] act vertically per m on plan, [Wind:sg] across the "
+            "[Stab:sg]: pressure is positive, suction negative."),
 }

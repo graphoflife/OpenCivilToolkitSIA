@@ -97,8 +97,8 @@ class TestBeschreibung(unittest.TestCase):
     def test_neu_ohne_tragwerk_mit_lastfaellen(self):
         """
         Ein neues System hat kein Tragwerk (Benutzer, 2026-10-19), aber
-        Eigengewicht, Auflast und Nutzlast und die Kombinationen GZT und GZG
-        (Benutzer, 2026-10-23) -- und das Material M1, ein Beton: welcher,
+        Eigengewicht, Auflast und Nutzlast (Benutzer, 2026-10-23), und seine
+        Kombinationen bilden sich selbst (2026-12-22) -- und das Material M1, ein Beton: welcher,
         weiss erst das Projekt (``Beschreibung.frisch``), oder ``beton`` sagt
         es.
         """
@@ -112,12 +112,14 @@ class TestBeschreibung(unittest.TestCase):
                          ([], [], [], [], []))
         self.assertEqual([(lf.name, lf.eigengewicht) for lf in s.lastfaelle],
                          [("Eigengewicht", True), ("Auflast", False), ("Nutzlast", False)])
-        self.assertEqual([(k.name, list(k.faktoren.values())) for k in s.kombinationen],
-                         [("GZT", [1.35, 1.35, 1.5]), ("GZT günstig", [0.8, 0.8]),
-                          ("GZG", [1.0, 1.0, 1.0])])
-        # Die Diagramme der Statik-Analyse: M, V, N der GZT, die Verschiebung der GZG.
+        self.assertEqual((s.automatisch, s.kombinationen), (True, []))
+        self.assertEqual([lf.einwirkung.value for lf in s.lastfaelle],
+                         ["staendig", "staendig", "nutzlast"])
+        # Die Diagramme der Statik-Analyse: M, V, N der Tragsicherheit mit der
+        # Nutzlast, die Verschiebung im seltenen Lastfall.
+        gzt, gzg = "tragsicherheit:1.35:LF3:", "selten:1:LF3:"
         self.assertEqual([(d.fall, d.groesse) for d in s.diagramme],
-                         [("LK1", "M"), ("LK1", "V"), ("LK1", "N"), ("LK3", "verschiebung")])
+                         [(gzt, "M"), (gzt, "V"), (gzt, "N"), (gzg, "verschiebung")])
 
     def test_diagramme_der_statik_analyse(self):
         """Ein Diagramm ist ein Fall und eine Grösse -- es geht mit dem System hin und zurück."""
@@ -875,8 +877,8 @@ class TestEigengewicht(unittest.TestCase):
 
     def test_kombinationen(self):
         p = self.system()
-        self.assertEqual(self.lagerkraefte(p, "GZT"), [18.225, 18.225])
-        self.assertEqual(self.lagerkraefte(p, "GZG"), [13.5, 13.5])
+        self.assertEqual(self.lagerkraefte(p, "GZT: Nutzlast"), [18.225, 18.225])
+        self.assertEqual(self.lagerkraefte(p, "GZG selten: Nutzlast"), [13.5, 13.5])
 
     def test_eigenes_material_mit_seiner_dichte(self):
         # Ein Stahlstab 100 × 100 mm: 7850 · 10 · 0.01 = 785 N/m. M1 ist der

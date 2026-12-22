@@ -1,10 +1,10 @@
 /**
- * sw_last.js -- eine Last, die aus der App «Schnee und Wind» kommt.
+ * sw_last.js -- eine Last, die aus der App «Schnee und Wind» oder aus der Nutzung kommt.
  *
  * Eine Linienlast eines Balkensystems und eine Flächenlast einer Decke
  * haben ihren Wert von Hand oder aus einem Gebäude: dem Schnee einer
- * Dachseite oder dem Winddruck auf eine Fläche, am Stab mal seine
- * Einflussbreite. Hier stehen die Felder dafür, für beide Zeichenfenster
+ * Dachseite oder dem Winddruck auf eine Fläche, oder aus der Nutzung der
+ * Fläche, am Stab mal seine Einflussbreite. Hier stehen die Felder dafür, für beide Zeichenfenster
  * dieselben. Was sich wählen lässt, sagt der Katalog (`schnee_wind.last`),
  * den Wert und wohin er zeigt der Kern mit seiner Antwort zur Zeichnung
  * (`aus_schnee_wind`, opencivil/web/schneewinddaten.py): bis sie da ist,
@@ -25,8 +25,8 @@ import {
 
 const wahl = (liste) => katalog('schnee_wind', 'last', liste);
 
-/** Ob der Wert der Last von einem Gebäude kommt -- eine ohne das Feld `aus` hat ihn immer selbst. */
-export const ausGebaeude = (last) => Boolean(last.aus) && last.aus.quelle !== 'hand';
+/** Ob der Wert der Last vom Kern kommt, von einem Gebäude oder aus der Nutzung -- eine ohne das Feld `aus` hat ihn immer selbst. */
+export const vomKern = (last) => Boolean(last.aus) && last.aus.quelle !== 'hand';
 
 /** Was der Kern zur Last `kennung` im Lastfall `lastfall` fand -- null, wo nichts da ist oder die Antwort fehlt. */
 export function genommen(antwort, kennung, lastfall) {
@@ -38,7 +38,7 @@ export function genommen(antwort, kennung, lastfall) {
  * -- und wo es keine gibt, dass sie fehlt.
  */
 export function flaechenlastText(antwort, last, kennung) {
-  if (!ausGebaeude(last)) return `${zahlText(last.wert, 2)} kN/m²`;
+  if (!vomKern(last)) return `${zahlText(last.wert, 2)} kN/m²`;
   const g = genommen(antwort, kennung, last.lastfall);
   return g ? `${zahlText(g.last, 2)} kN/m²` : t('noch ohne Wert');
 }
@@ -63,10 +63,10 @@ function schalter(beschriftung, werte, feld, wert, setzen, titel) {
   }));
 }
 
-/** Woher der Wert kommt: von Hand, Schnee oder Wind. */
+/** Woher der Wert kommt: von Hand, Schnee, Wind oder Nutzlast. */
 export function quellenschalter(wert, setzen) {
   return schalter(t('Woher'), wahl('quellen'), 'quelle', wert, setzen,
-    t('Den Wert selbst eingeben oder aus der App «Schnee und Wind» nehmen'));
+    t('Den Wert selbst eingeben, aus der App «Schnee und Wind» oder aus der Nutzung nehmen'));
 }
 
 /** Wie breit der Streifen ist, dessen Last der Stab trägt -- `angabe` die des Kerns zum Feld. */
@@ -79,20 +79,47 @@ function breitenzeile(wert, setzen, angabe) {
   return zeile;
 }
 
+/** Was der Kern zur gewählten Last fand, als Zeilen: ihr Wert, am Stab mal die Breite, und woher er ist. */
+function ergebniszeilen(ergebnis, stab, wert) {
+  if (!ergebnis) return [];
+  return [
+    el('p.cad-info', {
+      text: stab ? t('{q} kN/m² · {breite} m = {wert} kN/m', {
+        q: zahlText(ergebnis.q, 2), breite: zahlText(wert('aus.breite'), 2), wert: zahlText(ergebnis.last, 2),
+      }) : `${zahlText(ergebnis.last, 2)} kN/m²`,
+    }),
+    el('p.cad-hinweis-klein', { text: ergebnis.name }),
+  ];
+}
+
+/** Die Felder einer Nutzlast: wofür die Fläche genutzt wird, und was neben der Flächenlast zu prüfen bleibt. */
+function nutzungsfelder(wert, setzen, stab, ergebnis) {
+  const nutzung = wahl('nutzungen').find((n) => n.wert === wert('aus.nutzung'));
+  return [
+    schalter(t('Nutzung'), wahl('nutzungen'), 'nutzung', wert, setzen, t('Wofür die Fläche genutzt wird')),
+    stab ? breitenzeile(wert, setzen, feldangabe(stab, 'breite')) : null,
+    ...ergebniszeilen(ergebnis, stab, wert),
+    nutzung ? el('p.cad-hinweis-klein', { text: nutzung.einzellast }) : null,
+    el('p.cad-hinweis-klein', { text: t('Lager und Fabriken: den Wert von Hand eingeben, die Norm gibt keinen vor.') }),
+  ];
+}
+
 /**
- * Die Felder der Wahl, wenn der Wert aus einem Gebäude kommt. `wert(feld)`
+ * Die Felder der Wahl, wenn der Wert nicht von Hand ist: aus der Nutzung
+ * oder von einem Gebäude. `wert(feld)`
  * und `setzen(feld)` wie überall im Fenster, die Felder unter `aus.`;
  * `kennung` das Bauteil, zu dem die Last gehört; `stab` seine Klasse der Wahl
  * am Stab, ohne sie liegt die Last auf einer Decke; `imRaum`, ob der Stab
  * es tut; `ergebnis`, was der Kern zur einen gewählten Last fand.
  */
-export function gebaeudeFelder(wert, setzen, {
+export function herkunftFelder(wert, setzen, {
   kennung, stab = null, imRaum = false, ergebnis = null,
 }) {
   const quelle = wert('aus.quelle');
   if (quelle === VAR) {
     return [el('p.cad-hinweis-klein', { text: t('Verschiedene Quellen – ihre Werte einzeln bearbeiten.') })];
   }
+  if (quelle === 'nutzlast') return nutzungsfelder(wert, setzen, stab, ergebnis);
   const gebaeude = wert('aus.gebaeude');
   const alle = zustand.projekt.schnee_wind.map((v) => ({ kennung: v.kennung, name: v.name }));
   const liste = wahlBlock(t('Gebäude'), bauteilliste({
@@ -129,11 +156,6 @@ export function gebaeudeFelder(wert, setzen, {
     stab && !schnee ? schalterzeile(t('umgekehrt'), jaNein(wert('aus.umgekehrt'), setzen('aus.umgekehrt'),
       t('Ein Druck zeigt ins Gebäude, wenn das System steht wie das Bild der App: links Wand links – '
         + 'steht es andersherum, hier umkehren'))) : null,
-    ergebnis ? el('p.cad-info', {
-      text: stab ? t('{q} kN/m² · {breite} m = {wert} kN/m', {
-        q: zahlText(ergebnis.q, 2), breite: zahlText(wert('aus.breite'), 2), wert: zahlText(ergebnis.last, 2),
-      }) : `${zahlText(ergebnis.last, 2)} kN/m²`,
-    }) : null,
-    ergebnis ? el('p.cad-hinweis-klein', { text: ergebnis.name }) : null,
+    ...ergebniszeilen(ergebnis, stab, wert),
   ];
 }

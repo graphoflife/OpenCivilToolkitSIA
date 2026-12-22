@@ -1,10 +1,10 @@
 ---
-erzeugt: 69f8a2d903fa
+erzeugt: dd65bb6ce336
 art: modul
 tags: [modul]
 ---
 > [!abstract] opencivil/einwirkungen/lastwahl.py
-> eine Last aus Schnee und Wind, wie ein Bauteil sie wählt.
+> eine Last aus Schnee, Wind oder Nutzung, wie ein Bauteil sie wählt.
 > Paket [[opencivil.einwirkungen]] · [Quelltext](../../opencivil/einwirkungen/lastwahl.py)
 
 ## VERANTWORTUNG
@@ -13,12 +13,14 @@ Welche Last eines Gebäudes ein Stab oder eine Platte nimmt: beim Schnee das
 Lastbild und die Dachseite, beim Wind die Richtung, die Fläche und ob den
 grössten oder den kleinsten Druck. [[opencivil.einwirkungen.lastwahl#schneelast|schneelast]] und [[opencivil.einwirkungen.lastwahl#windlast|windlast]]
 geben dazu die Flächenlast in kN/m² – charakteristisch, wie die App sie
-zeigt – oder einen Satz, warum es sie nicht gibt.
+zeigt – oder einen Satz, warum es sie nicht gibt. Bei einer Nutzlast ist es
+die Nutzung der Fläche ([[opencivil.einwirkungen.lastwahl#nutzlast|nutzlast]],
+[[opencivil.einwirkungen.nutzlast]]); ein Gebäude braucht sie nicht.
 
 
 ## VORZEICHEN
 
-Schnee wirkt nach unten, je m² Grundriss. Wind ist aussen weniger innen,
+Schnee und Nutzlast wirken nach unten, je m² Grundriss. Wind ist aussen weniger innen,
 positiv gegen die Fläche; wohin das am Bauteil zeigt, sagt
 [[opencivil.einwirkungen.lastwahl#gegen_die_flaeche|gegen_die_flaeche]].
 
@@ -35,6 +37,16 @@ Woher der Wert einer Last kommt.
 - `HAND = ('hand', T('von Hand'), T('Den Wert selbst eingeben'))`
 - `SCHNEE = ('schnee', T('Schnee'), T('Die Schneelast eines Gebäudes aus der App …`
 - `WIND = ('wind', T('Wind'), T('Der Winddruck eines Gebäudes aus der App «Schn…`
+- `NUTZLAST = ('nutzlast', T('Nutzlast'), T('Die Nutzlast der Norm für die Nutzung …`
+
+#### Lastquelle.aus_gebaeude
+
+```python
+@property
+def aus_gebaeude(self) -> bool
+```
+
+Ob der Wert von einem Gebäude der App «Schnee und Wind» kommt.
 
 ### Lastbild
 
@@ -122,7 +134,7 @@ Welcher Druck zählt, wo es zwei gibt – innen kann der Wind drücken oder zieh
 class Flaechenlast
 ```
 
-Eine Last aus Schnee oder Wind.
+Eine Last aus Schnee, Wind oder Nutzung.
 
 - `q: float` – In kN/m².
 - `name: str` – Welche sie ist: «Schnee, links verweht: Dach links».
@@ -142,6 +154,14 @@ def windlast(gebaeude: str, befund: Optional[Windbefund], phi: Windrichtung, fla
 ```
 
 Der Winddruck auf eine Fläche, aussen weniger innen – oder ein Satz, warum es ihn nicht gibt.
+
+### nutzlast
+
+```python
+def nutzlast(nutzung: Nutzung) -> Flaechenlast
+```
+
+Die Nutzlast einer Fläche, die so genutzt wird.
 
 ### gegen_die_flaeche
 
@@ -165,16 +185,16 @@ hängt nichts davon ab, wie herum der Stab gezeichnet ist.
 class GenommeneLast
 ```
 
-Eine Last eines Bauteils, die aus Schnee oder Wind kommt – für Bild und Herleitung.
+Eine Last eines Bauteils, die aus Schnee, Wind oder Nutzung kommt – für Bild und Herleitung.
 
 - `kennung: str` – Die Last oder, wo sie auf einer ganzen Platte liegt, die Platte.
 - `lastfall: str` – Die Kennung ihres Lastfalls: auf einer Platte liegt je Lastfall eine.
-- `gebaeude: str`
+- `gebaeude: str` – Wie das Gebäude heisst – leer bei einer Nutzlast.
 - `flaechenlast: Flaechenlast`
 - `breite: Optional[float] = None` – Die Einflussbreite in m – nur an einem Stab.
 - `vorzeichen: float = 1.0`
 - `richtung: Optional[Wahl] = None` – Wohin sie am Stab zeigt, wenn ihr Wert positiv ist – in der Ebene oder im Raum.
-- `projiziert: bool = False` – Je m Grundriss statt je m Stab: der Schnee.
+- `projiziert: bool = False` – Je m Grundriss statt je m Stab: Schnee und Nutzlast.
 
 #### GenommeneLast.last
 
@@ -207,7 +227,7 @@ def name(self) -> str
 def schreiben(p: Protokoll, lasten: Sequence[GenommeneLast]) -> None
 ```
 
-Die Lasten aus Schnee und Wind: woher sie kommen und wie viel davon ankommt.
+Die Lasten aus Schnee, Wind und Nutzung: woher sie kommen und wie viel davon ankommt.
 
 
 ## Konstanten
@@ -223,7 +243,9 @@ Die Lasten aus Schnee und Wind: woher sie kommen und wie viel davon ankommt.
 - [[opencivil.core.latex]]
 - [[opencivil.core.protokoll]]
 - [[opencivil.core.sprache]]
+- [[opencivil.core.sprache.normstelle]]
 - [[opencivil.core.wahl]]
+- [[opencivil.einwirkungen.nutzlast]]
 - [[opencivil.einwirkungen.schnee]]
 - [[opencivil.einwirkungen.wind]]
 - [[opencivil.einwirkungen.windherleitung]]
@@ -236,6 +258,7 @@ Die Lasten aus Schnee und Wind: woher sie kommen und wie viel davon ankommt.
 - [[opencivil.decke.werk]]
 - [[opencivil.projekt.aufbau.aus_schnee_wind]]
 - [[opencivil.projekt.aufbau.balkensystem]]
+- [[opencivil.projekt.aufbau.faelle]]
 - [[opencivil.projekt.aus_schnee_wind]]
 - [[opencivil.stabwerk.herleitung]]
 - [[opencivil.stabwerk.rechnung]]

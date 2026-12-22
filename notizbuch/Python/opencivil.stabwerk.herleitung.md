@@ -1,5 +1,5 @@
 ---
-erzeugt: 69023e892696
+erzeugt: 1c898f2527a8
 art: modul
 tags: [modul]
 ---
@@ -200,6 +200,7 @@ def matrix_latex(zeilen: Sequence[Sequence[float]], faktor: float) -> str
 - [[opencivil.core.latex]]
 - [[opencivil.core.protokoll]]
 - [[opencivil.core.sprache]]
+- [[opencivil.einwirkungen.kombinationen]]
 - [[opencivil.einwirkungen.lastwahl]]
 - [[opencivil.stabwerk.art]]
 - [[opencivil.stabwerk.felder]]

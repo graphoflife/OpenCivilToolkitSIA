@@ -1,5 +1,5 @@
 ---
-erzeugt: e532c8c16759
+erzeugt: 76dc4e902b0f
 art: verzeichnis
 tags: [verzeichnis]
 ---
@@ -127,7 +127,9 @@ Je Modul der Bibliothek `opencivil` eine Seite, aus seinen Docstrings: was es ve
 - [[opencivil.einwirkungen]] – Lasten, die der Ort und die Form eines Gebäudes geben, nach SIA 261:2020.
     - [[opencivil.einwirkungen.herleitung]] – wie ein Gebäude seine Schneelast aufschreibt.
     - [[opencivil.einwirkungen.hilfe]] – was hinter dem Fragezeichen der Kacheln steht.
-    - [[opencivil.einwirkungen.lastwahl]] – eine Last aus Schnee und Wind, wie ein Bauteil sie wählt.
+    - [[opencivil.einwirkungen.kombinationen]] – Lastkombinationen, die sich aus den Einwirkungen selbst bilden.
+    - [[opencivil.einwirkungen.lastwahl]] – eine Last aus Schnee, Wind oder Nutzung, wie ein Bauteil sie wählt.
+    - [[opencivil.einwirkungen.nutzlast]] – Nutzlasten in Gebäuden nach SIA 261:2020, Kap. 8.
     - [[opencivil.einwirkungen.schnee]] – die Schneelast nach SIA 261:2020, Kap. 5.
     - [[opencivil.einwirkungen.werk]] – ein Gebäude mit seinen Lasten im Rechenwerk.
     - [[opencivil.einwirkungen.wind]] – die Windlast nach SIA 261:2020, Kap. 6.
@@ -324,7 +326,7 @@ Je Modul der Bibliothek `opencivil` eine Seite, aus seinen Docstrings: was es ve
     - [[opencivil.programm.windows]] – was das Programm nur unter Windows braucht.
 - [[opencivil.projekt]] – Serialisierbare Beschreibung eines ganzen Projekts.
   - [[opencivil.projekt.aufbau]] – aus der Beschreibung ein Rechenwerk.
-      - [[opencivil.projekt.aufbau.aus_schnee_wind]] – die Lasten eines Bauteils aus Schnee und Wind.
+      - [[opencivil.projekt.aufbau.aus_schnee_wind]] – die Lasten eines Bauteils aus Schnee, Wind und Nutzung.
       - [[opencivil.projekt.aufbau.aus_system]] – die Lastfaelle einer Querschnittsanalyse aus einem Balkensystem.
       - [[opencivil.projekt.aufbau.balkensystem]] – ein Balkensystem wird Rechnung.
       - [[opencivil.projekt.aufbau.balkensystem3d]] – ein 3D-Balkensystem wird Rechnung.
@@ -336,7 +338,7 @@ Je Modul der Bibliothek `opencivil` eine Seite, aus seinen Docstrings: was es ve
       - [[opencivil.projekt.aufbau.erdbeben]] – ein Gebaeude im Erdbeben wird Rechnung.
       - [[opencivil.projekt.aufbau.erddruck]] – der Erddruck auf eine Wand wird Rechnung.
       - [[opencivil.projekt.aufbau.fachwerkmodell]] – ein Fachwerkmodell wird Rechnung.
-      - [[opencivil.projekt.aufbau.faelle]] – was Balkensystem und Decke an Faellen gleich pruefen.
+      - [[opencivil.projekt.aufbau.faelle]] – was Balkensystem, Decke und Wand an Faellen gleich pruefen und bilden.
       - [[opencivil.projekt.aufbau.fundament]] – ein Einzel- oder Streifenfundament wird Rechnung.
       - [[opencivil.projekt.aufbau.grundbruch]] – ein Fundament wird Rechnung.
       - [[opencivil.projekt.aufbau.kern]] – was alle Bauteilarten beim Bauen teilen.
@@ -348,7 +350,7 @@ Je Modul der Bibliothek `opencivil` eine Seite, aus seinen Docstrings: was es ve
       - [[opencivil.projekt.aufbau.setzung]] – eine Setzungsberechnung wird Rechnung.
       - [[opencivil.projekt.aufbau.stuetzmauer]] – eine Stützmauer wird Rechnung.
       - [[opencivil.projekt.aufbau.zeichnung]] – was die Zeichnungen in der Ebene gleich lesen.
-    - [[opencivil.projekt.aus_schnee_wind]] – eine Last, die aus der App «Schnee und Wind» kommt.
+    - [[opencivil.projekt.aus_schnee_wind]] – eine Last, die aus der App «Schnee und Wind» oder aus der Nutzung kommt.
     - [[opencivil.projekt.aus_system]] – was eine Querschnittsanalyse aus einem Balkensystem nimmt.
     - [[opencivil.projekt.balkensystem]] – ein 2D-Balkensystem, wie die Oberflaeche es beschreibt.
     - [[opencivil.projekt.balkensystem3d]] – ein 3D-Balkensystem, wie die Oberflaeche es beschreibt.
@@ -371,6 +373,7 @@ Je Modul der Bibliothek `opencivil` eine Seite, aus seinen Docstrings: was es ve
     - [[opencivil.projekt.decke]] – eine Stahlbetondecke, wie die Oberflaeche sie beschreibt.
     - [[opencivil.projekt.durchstanzen]] – ein Durchstanznachweis, wie die Oberflaeche ihn beschreibt.
     - [[opencivil.projekt.eintraege]] – die Teile einer Projektbeschreibung.
+    - [[opencivil.projekt.einwirkungen]] – Lastfälle mit ihrer Einwirkung, und Kombinationen, die sich daraus bilden.
     - [[opencivil.projekt.erdbeben]] – ein Gebaeude im Erdbeben, wie die Oberflaeche es beschreibt.
     - [[opencivil.projekt.erddruck]] – der Erddruck auf eine Wand, wie die Oberfläche ihn beschreibt.
     - [[opencivil.projekt.fachwerkmodell]] – ein Fachwerkmodell, wie die Oberfläche es beschreibt.
@@ -500,6 +503,7 @@ Je Modul der Bibliothek `opencivil` eine Seite, aus seinen Docstrings: was es ve
     - [[opencivil.web.erdbebendaten]] – was die Oberflaeche von einem Gebaeude im Erdbeben zeichnet.
     - [[opencivil.web.erddruckdaten]] – was die Oberflaeche von einem Erddruck zeichnet.
     - [[opencivil.web.fachwerkdaten]] – was die Oberflaeche von einem Fachwerkmodell zeichnet.
+    - [[opencivil.web.falldaten]] – Lastfälle und Kombinationen, wie die Fenster beider sie zeigen.
     - [[opencivil.web.fundamentdaten]] – was die Oberflaeche von einem Einzel- oder Streifenfundament zeichnet.
     - [[opencivil.web.grundbruchdaten]] – was die Oberflaeche von einem Grundbruch zeichnet.
     - [[opencivil.web.katalogdaten]] – was fest steht, fuer die Masken der Oberflaeche.

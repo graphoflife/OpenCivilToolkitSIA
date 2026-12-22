@@ -20,8 +20,6 @@ SAETZE: Dict[str, str] = {
     "Dachseite": "Lato [Dach:del]",
     "Das Gebäude aus der App «Schnee und Wind», von dem die Last kommt":
         "[Gebäude:Il] dell’app «[Schnee:Sg] e [Wind:sg]» da cui viene [Last:il]",
-    "Den Wert selbst eingeben oder aus der App «Schnee und Wind» nehmen":
-        "Inserire il valore a mano o prenderlo dall’app «[Schnee:Sg] e [Wind:sg]»",
     (
         "Ein Druck zeigt ins Gebäude, wenn das System steht wie das Bild der App: links Wand links"
         " – steht es andersherum, hier umkehren"):
@@ -52,4 +50,11 @@ SAETZE: Dict[str, str] = {
         (
             "Larghezza della fascia che trasmette [Last:il] all’[Stab:sg] – per le capriate, la "
             "distanza tra loro"),
+    "Den Wert selbst eingeben, aus der App «Schnee und Wind» oder aus der Nutzung nehmen":
+        (
+            "Inserire il valore da sé, oppure prenderlo dall’app «[Schnee:Sg] e [Wind:sg]» o "
+            "dall’uso"),
+    "Lager und Fabriken: den Wert von Hand eingeben, die Norm gibt keinen vor.":
+        "Depositi e fabbriche: inserire il valore a mano, [Norm:il] non ne prescrive.",
+    "Nutzung": "Uso",
 }

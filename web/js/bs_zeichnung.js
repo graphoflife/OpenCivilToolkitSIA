@@ -77,7 +77,7 @@ import { KOORDINATEN_GENAU, zahlen } from './bs_zahlen.js';
 import { el, melden, mitTitel, svgEl, wegDurch } from './dom.js';
 import { aktiverLastfall, lastfallFuerNeue, lastfallLeiste } from './lastfaelle.js';
 import { t } from './sprache.js';
-import { ausGebaeude, genommen } from './sw_last.js';
+import { vomKern, genommen } from './sw_last.js';
 import { ausVorlage, eintragVon, kernAntwort } from './zustand.js';
 
 /** So hoch ist das Band einer Last aus Schnee und Wind, solange sie keinen Wert hat, px. */
@@ -564,7 +564,7 @@ function lastenZeichnen(a, z, lf, lagen) {
     const art = lastart(a.bs.art, last.art);
     return art.verteilt && art.kraft;
   };
-  const ausApp = (last) => verteilteKraft(last) && ausGebaeude(last);
+  const ausApp = (last) => verteilteKraft(last) && vomKern(last);
   const betraege = z.linien.flatMap((l) => l.lasten)
     .filter((last) => last.lastfall === lf && verteilteKraft(last))
     .flatMap((last) => (ausApp(last) ? [genommen(frischeAntwort(a), last.kennung, lf)?.wert ?? 0]

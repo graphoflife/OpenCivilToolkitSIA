@@ -36,7 +36,7 @@ import { cadZeile, schalterzeile } from './cad_palette.js';
 import { auswahl, el } from './dom.js';
 import { aktiverLastfall, lastfallWaehlen, lastfallZeile } from './lastfaelle.js';
 import { t } from './sprache.js';
-import { gebaeudeFelder, genommen, quellenschalter } from './sw_last.js';
+import { herkunftFelder, genommen, quellenschalter } from './sw_last.js';
 import { ausVorlage, feldangabe, katalog, stellung } from './zustand.js';
 
 /**
@@ -175,7 +175,7 @@ function lastFelder(a, wert, setzen, ort, ergebnis = null) {
   const mitHerkunft = art.verteilt && art.kraft && !amKnoten && wert('aus.quelle') !== undefined;
   const herkunft = mitHerkunft ? quellenschalter(wert, setzen) : null;
   if (mitHerkunft && wert('aus.quelle') !== 'hand') {
-    return [herkunft, ...gebaeudeFelder(wert, setzen, {
+    return [herkunft, ...herkunftFelder(wert, setzen, {
       kennung: a.bs.kennung, stab: a.bs.klassen.stabherkunft, imRaum: a.adapter.achsen.length === 3, ergebnis,
     })];
   }

@@ -1,5 +1,5 @@
 ---
-erzeugt: 6bbd6b9c8cc7
+erzeugt: e34ea5fc877e
 art: modul
 tags: [modul]
 ---
@@ -22,7 +22,7 @@ teilt sie mit dem Balkensystem ([[opencivil.projekt.aufbau.faelle]]).
 ### modell_von
 
 ```python
-def modell_von(eintrag: DeckeEintrag, gebaeude: Optional[Gebaeudelasten]=None) -> Tuple[Decke, List[Meldung]]
+def modell_von(eintrag: DeckeEintrag, gebaeude: Optional[Gebaeudelasten]=None, faelle: Optional[Faelle]=None) -> Tuple[Decke, List[Meldung]]
 ```
 
 Die Decke der Beschreibung in SI – E und Gewicht der Platten null, die

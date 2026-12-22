@@ -1,5 +1,5 @@
 ---
-erzeugt: a51fec97a7be
+erzeugt: da3cc6cd6b31
 art: modul
 tags: [modul]
 ---
@@ -135,6 +135,7 @@ Die Zeichendaten eines Bauteils nach seiner Art, dazu die Materialien,
 auf die es zeigt, wo sie wirken, wie der Kern sie zaehlt
 (`materialien`): fuer sie waehlt der Querschnitt eines Balkensystems
 seine Werte je Material, aus der Platte oder Analyse, aus der er kommt.
+Wo sich Kombinationen selbst bilden können, auch diese (`automatik`).
 Bis 2026-12-11 baute das Balkensystem dafuer das Zeichenfenster der
 Analyse, ungesehen, und schrieb die Regel der Platte selbst.
 
@@ -172,6 +173,7 @@ widerspricht, etwa ein Beton als Wasser.
 - [[opencivil.projekt]]
 - [[opencivil.projekt.aufbau]]
 - [[opencivil.projekt.aufbau.kern]]
+- [[opencivil.projekt.einwirkungen]]
 - [[opencivil.stabwerk.system]]
 - [[opencivil.web.analytischdaten]]
 - [[opencivil.web.balkendaten]]
@@ -181,6 +183,7 @@ widerspricht, etwa ein Beton als Wasser.
 - [[opencivil.web.erdbebendaten]]
 - [[opencivil.web.erddruckdaten]]
 - [[opencivil.web.fachwerkdaten]]
+- [[opencivil.web.falldaten]]
 - [[opencivil.web.fundamentdaten]]
 - [[opencivil.web.grundbruchdaten]]
 - [[opencivil.web.mauerwerkdaten]]

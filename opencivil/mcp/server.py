@@ -49,6 +49,11 @@ Streifenfundament bringt seinen Grundbruch und je Kombination des Gebrauchs eine
 eine Stützmauer ihren Grundbruch und eine Setzung: sie stehen in deren Apps, nur zum Lesen; \
 ändern lässt sie das Fundament oder die Mauer, eintrag_kopieren macht eine freie Kopie.
 
+In Balkensystem, Decke und Mauerwerk sagt jeder Lastfall mit einwirkung, was er ist; mit \
+automatisch = true bilden sich daraus alle Kombinationen nach SIA 260. Sie stehen nicht unter \
+kombinationen – dort sind die von Hand, die daneben zählen –, sondern mit ihren Beiwerten in \
+der Herleitung.
+
 Ablauf: datei_oeffnen oder datei_neu → eintraege → felder (Einheit und Grenzen je Feld) → \
 eintrag_anlegen, eintrag_aendern → rechnen → datei_speichern. Jede Änderung prüft der Kern \
 sofort; was er nicht lesen kann, ändert nichts, und seine Meldung kommt unverändert zurück. \

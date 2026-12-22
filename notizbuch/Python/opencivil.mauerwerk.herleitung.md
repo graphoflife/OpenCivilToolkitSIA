@@ -1,5 +1,5 @@
 ---
-erzeugt: c3cdde4b0579
+erzeugt: d90b8a1dccbb
 art: modul
 tags: [modul]
 ---
@@ -31,11 +31,12 @@ Momente in kNm. Die Dicke der Wand steht im Kasten ihrer Vorgaben.
 ### schreiben
 
 ```python
-def schreiben(p: Protokoll, befund: 'Wandbefund', e: Eingaben, basis: str) -> None
+def schreiben(p: Protokoll, befund: 'Wandbefund', gebildet: Optional[Gebildet], e: Eingaben, basis: str) -> None
 ```
 
 Die ganze Herleitung – nichts davon geht in den Befund ein, also still
-gar keine. `e` sind die Eingaben der Wand, `basis` der Anfang der
+gar keine. `gebildet`: die Kombinationen, die sich selbst bildeten;
+`e` sind die Eingaben der Wand, `basis` der Anfang der
 Kennungen ihrer Zwischenwerte.
 
 ### _gemauert
@@ -140,6 +141,7 @@ Je Zeile ihr Name und je Fall die Zahl, die `lesen` aus seinem Abtrag liest, in 
 - [[opencivil.core.protokoll]]
 - [[opencivil.core.sprache]]
 - [[opencivil.core.sprache.normstelle]]
+- [[opencivil.einwirkungen.kombinationen]]
 - [[opencivil.mauerwerk.kennwerte]]
 - [[opencivil.mauerwerk.lasten]]
 - [[opencivil.mauerwerk.modell]]

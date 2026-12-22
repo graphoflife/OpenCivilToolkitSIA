@@ -46,7 +46,7 @@ from opencivil.decke.lasten import stege
 from opencivil.decke.modell import Aufteilung, Decke, Flaechenlast, Last, Linienlast, Punktlast, Traeger
 from opencivil.decke.rechnung import Ergebnis, Fallergebnis, spitzen
 from opencivil.decke.streifen import Streifen, Durchlauftraeger, Zerlegung, richtungen_der_platte
-from opencivil.einwirkungen import lastwahl
+from opencivil.einwirkungen import kombinationen, lastwahl
 from opencivil.stabwerk.verlauf import extremwerte
 
 if TYPE_CHECKING:
@@ -179,6 +179,7 @@ def schreiben(p: Protokoll, system: "Deckensystem", befund: "Deckenbefund") -> N
     _lager(p, befund.gerechnet, befund.ergebnis)
     lasten(p, befund.gerechnet)
     lastwahl.schreiben(p, system.aus_schnee_wind)
+    kombinationen.schreiben(p, system.gebildet)
     for m in befund.meldungen:
         (p.warnung if m.fehler else p.hinweis)(m.text)
     e = befund.ergebnis

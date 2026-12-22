@@ -1961,15 +1961,6 @@ SAETZE: Dict[str, str] = {
             "afresh each time the page is loaded, and here it would then silently calculate with "
             "something else – take a copy of it (⧉) and select that."),
     "Hallenbinder": "[Rahmen:Sg] of a hall",
-    (
-        "Ein Stahlrahmen unter dem Satteldach einer Halle, alle 5 m einer. Schnee und Wind kommen "
-        "aus der App «Schnee und Wind», mal die Einflussbreite: ändert sich dort die Meereshöhe, "
-        "ändern sich hier die Momente."):
-        (
-            "A steel [Rahmen:sg] under the [Satteldach:sg] of a hall, one every 5 m. [Schnee:Sg] "
-            "and [Wind:sg] come from the “[Schnee:Sg] and [Wind:sg]” app, times the "
-            "[Einflussbreite:sg]: if the [Meereshöhe:sg] changes there, the [Biegemoment:pl] "
-            "change here."),
     "Anteil ψ im Gebrauch": "Share ψ in service",
     "Aus der Stützmauer «{name}»": "From the retaining [Wand:sg] “{name}”",
     (
@@ -2102,4 +2093,43 @@ SAETZE: Dict[str, str] = {
             "them ({stelle}); the less favourable one governs. The [Erddruck:sg] carries γ_G,Q in "
             "both. The depth t counts from the terrain in front. How large the forces are is shown"
             " in the [Herleitung:sg] of the [Wand:sg]."),
+    (
+        "Automatische Kombinationen: Aus diesen Lastfällen gäbe es bis zu {n}, mehr als {max} "
+        "bildet das Werkzeug nicht. Lastfälle zusammenlegen oder die Kombinationen von Hand "
+        "anlegen."):
+        (
+            "Automatic combinations: these [Lastfall:pl] would give up to {n}, the tool does not "
+            "form more than {max}. Merge [Lastfall:pl] or create the combinations by hand."),
+    (
+        "Automatische Kombinationen: {n:Beim Lastfall|Bei den Lastfällen} {namen} noch wählen, "
+        "welche Einwirkung es ist – bis dahin bilden sich keine."):
+        (
+            "Automatic combinations: for the {n:[Lastfall:sg]|[Lastfall:pl]} {namen}, still choose"
+            " which [Einwirkung:sg] it is – until then none are formed."),
+    (
+        "Im Lastfall «{name}» ({soll}) liegt eine Last aus einer anderen Einwirkung ({ist}). Sie "
+        "zählt mit den Beiwerten des Lastfalls."):
+        (
+            "The [Lastfall:sg] “{name}” ({soll}) holds a [Last:sg] from another [Einwirkung:sg] "
+            "({ist}). It counts with the factors of the [Lastfall:sg]."),
+    "h₀ = {h_0:g} m": "h₀ = {h_0:g} m",
+    "h₀ = {h_0:g} m aus «{name}»": "h₀ = {h_0:g} m from “{name}”",
+    "Bezugshöhe h₀": "Reference [Meereshöhe:sg] h₀",
+    (
+        "{namen}: Eine Kombination sagt jetzt, wofür sie gilt. Die mit Beiwerten bis 1.0 stehen "
+        "unter Gebrauch, selten, die übrigen unter Tragsicherheit. An den Ergebnissen ändert das "
+        "nichts."):
+        (
+            "{namen}: a combination now says what it applies to. Those with factors up to 1.0 are "
+            "under [Gebrauchstauglichkeit:sg], characteristic, the others under "
+            "[Tragsicherheit:sg]. The computed values do not change."),
+    (
+        "Ein Stahlrahmen unter dem Satteldach einer Halle, alle 5 m einer. Schnee und Wind kommen "
+        "aus der App «Schnee und Wind», mal die Einflussbreite: ändert sich dort die Meereshöhe, "
+        "ändern sich hier die Momente. Die Kombinationen bilden sich selbst."):
+        (
+            "A steel [Rahmen:sg] under the [Satteldach:sg] of a hall, one every 5 m. [Schnee:Sg] "
+            "and [Wind:sg] come from the “[Schnee:Sg] and [Wind:sg]” app, times the "
+            "[Einflussbreite:sg]: if the [Meereshöhe:sg] changes there, the [Biegemoment:pl] "
+            "change here. The combinations form by themselves."),
 }

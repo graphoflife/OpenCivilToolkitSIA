@@ -7,7 +7,6 @@ SAETZE: Dict[str, str] = {
     "+ Kombination": "+ Combination",
     "+ Lastfall": "+ [Lastfall:Sg]",
     "Beiwert für «{name}» – 0: zählt nicht": "Factor for “{name}” – 0: not counted",
-    "Der gewählte Fall ist gelöscht.": "The selected case has been deleted.",
     "Dessen Lasten zeigt und bearbeitet die Zeichnung":
         "The [Zeichnung:sg] shows and edits its [Last:pl]",
     "Diagramm löschen": "Delete [Diagramm:sg]",
@@ -40,6 +39,25 @@ SAETZE: Dict[str, str] = {
     "{name} (Kombination)": "{name} (combination)",
     "{n} {n:Lastfall|Lastfälle}": "{n} {n:load case|load cases}",
     "– Fall wählen –": "– choose case –",
-    "– gelöscht, einen Fall wählen –": "– deleted, choose a case –",
     "– kein Lastfall –": "– no [Lastfall:sg] –",
+    (
+        "Alle Kombinationen bilden sich selbst, aus der Einwirkung jedes Lastfalls. Die von Hand "
+        "zählen dazu."):
+        (
+            "All combinations form by themselves, from the [Einwirkung:sg] of each [Lastfall:sg]. "
+            "Those made by hand count as well."),
+    "Als eigene Kombination übernehmen, zum Ändern":
+        "Take over as an own combination, to be changed",
+    "Automatisch nach SIA 260": "Automatic per SIA 260",
+    "Automatisch, {gruppe}: {n}": "Automatic, {gruppe}: {n}",
+    "Den gewählten Fall gibt es nicht mehr.": "The chosen case no longer exists.",
+    "Der gewählte Fall ist noch nicht gerechnet.": "The chosen case has not been calculated yet.",
+    "Kategorie": "Category",
+    "Noch wählen, welche Einwirkung es ist.": "Still to choose: which [Einwirkung:sg] it is.",
+    "Sie bilden sich, sobald das Bauteil rechnet.":
+        "They form as soon as the [Bauteil:sg] is calculated.",
+    "Von Hand": "By hand",
+    "Welche Einwirkung der Lastfall ist": "Which [Einwirkung:sg] the [Lastfall:sg] is",
+    "Wofür die Fläche genutzt wird": "What the area is used for",
+    "– gibt es nicht mehr, einen Fall wählen –": "– no longer exists, choose a case –",
 }

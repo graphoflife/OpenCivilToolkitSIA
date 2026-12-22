@@ -35,6 +35,7 @@ from opencivil.core.rechenobjekt import Bauteilprozedur, Rechenobjekt
 from opencivil.core.sprache import T
 from opencivil.core.vorgaben import Feld, Gruppe
 from opencivil.material.basis import Baustoff, erdbeschleunigung
+from opencivil.einwirkungen.kombinationen import Gebildet
 from opencivil.mauerwerk import brand, herleitung, querlast, scheibe
 from opencivil.mauerwerk.kennwerte import GELESEN, Wandwerte, unter_mindestwerten, wandwerte
 from opencivil.mauerwerk.lasten import Abtrag, abtragen, kombinieren
@@ -176,11 +177,13 @@ class Mauerwerkswand(Rechenobjekt):
     WAS = T("Mauerwerk")
 
     def __init__(self, *, name: str, kennung: str, praefix: str, wand: Wand, mauerwerk: Baustoff,
-                 vorgaben: Mapping[str, Groesse], meldungen: Sequence[Meldung] = ()) -> None:
+                 vorgaben: Mapping[str, Groesse], meldungen: Sequence[Meldung] = (),
+                 gebildet: Optional[Gebildet] = None) -> None:
         """
         ``vorgaben`` je Feld der :data:`VORGABEN` seine Zahl, wie sie
         eingegeben ist; ``meldungen`` sind die der Beschreibung: ein Verweis
-        ins Leere, eine doppelte Kennung.
+        ins Leere, eine doppelte Kennung; ``gebildet`` die Kombinationen, die
+        sich selbst bildeten.
         """
         super().__init__(name, kennung, praefix)
         self.wand = wand
@@ -189,6 +192,7 @@ class Mauerwerkswand(Rechenobjekt):
         self.decke, self.mauerung = wand.decke, wand.mauerung
         """Danach richtet sich die Gruppe «Konstruktion»."""
         self.mauerwerk = mauerwerk
+        self.gebildet = gebildet
         self.meldungen = list(meldungen)
         for gruppe in VORGABEN:
             for f in gruppe.fuer(self):
@@ -243,7 +247,7 @@ class Mauerwerkswand(Rechenobjekt):
                              else q.p for lf in w.lastfaelle for q in lf.querlasten}
         if gezeichnet and not any(m.haelt_an for m in meldungen):
             self._abtragen(befund)
-        herleitung.schreiben(p, befund, e, self.rechnung.id)
+        herleitung.schreiben(p, befund, self.gebildet, e, self.rechnung.id)
         return Ausfuehrung({}, befund=befund)
 
     def _abtragen(self, befund: Wandbefund) -> None:

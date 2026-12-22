@@ -1740,18 +1740,96 @@ Lager
        A1      K1  fest  fest     fest
        A2      K5  fest  fest     fest
 
-Linienlast ist Flächenlast mal Einflussbreite. Schnee wirkt lotrecht je m Grundriss, Wind quer zum
-Stab: Druck ist positiv, Sog negativ.
+Linienlast ist Flächenlast mal Einflussbreite. Schnee und Nutzlast wirken lotrecht je m Grundriss,
+Wind quer zum Stab: Druck ist positiv, Sog negativ.
 
-Lasten aus Schnee und Wind
+Lasten aus Schnee, Wind und Nutzung
     Last                                                                        Woher  Flächenlast [kN/m²]  Einflussbreite [m]  Linienlast [kN/m]
     ----  ---------------------------------------------------------------------------  -------------------  ------------------  -----------------
-      P3        Halle mit Satteldach – Wind 0°, von links: Wand links, grösster Druck                 0.63                5.00               3.16
+      P5        Halle mit Satteldach – Wind 0°, von links: Wand links, grösster Druck                 0.63                5.00               3.16
       P1                      Halle mit Satteldach – Schnee, gleichmässig: Dach links                 1.26                5.00               6.30
-      P4   Halle mit Satteldach – Wind 0°, von links: Dach links vorn, grösster Druck                 0.36                5.00               1.80
-      P2                     Halle mit Satteldach – Schnee, gleichmässig: Dach rechts                 0.63                5.00               3.15
-      P5  Halle mit Satteldach – Wind 0°, von links: Dach rechts vorn, grösster Druck                -0.41                5.00              -2.03
-      P6       Halle mit Satteldach – Wind 0°, von links: Wand rechts, grösster Druck                -0.23                5.00              -1.13
+      P2                                                             Nutzlast H: Dach                 0.40                5.00               2.00
+      P6   Halle mit Satteldach – Wind 0°, von links: Dach links vorn, grösster Druck                 0.36                5.00               1.80
+      P3                     Halle mit Satteldach – Schnee, gleichmässig: Dach rechts                 0.63                5.00               3.15
+      P4                                                             Nutzlast H: Dach                 0.40                5.00               2.00
+      P7  Halle mit Satteldach – Wind 0°, von links: Dach rechts vorn, grösster Druck                -0.41                5.00              -2.03
+      P8       Halle mit Satteldach – Wind 0°, von links: Wand rechts, grösster Druck                -0.23                5.00              -1.13
+
+Die Nutzlasten sind charakteristische Werte nach SIA 261:2020, Tabelle 8.
+
+Kombinationen aus den Einwirkungen
+----------------------------------
+
+Die ständigen Lasten wirken alle mit 1.35 oder alle mit 0.8 (SIA 260:2013, Tabelle 1). Von den
+veränderlichen führt je eine, die übrigen begleiten sie mit ψ₀; eine, die entlastet, fällt weg. Im
+Namen steht die führende zuerst. Von Schnee, Wind und Temperatur wirkt immer nur ein Lastfall.
+
+Tragsicherheit   [SIA 260:2013, 4.4.3.4, Gl. (16)]
+    E_d = E\left\{\gamma_G \cdot G_k,\ \gamma_{Q1} \cdot Q_{k1},\ \psi_{0i} \cdot Q_{ki}\right\}
+
+Gebrauch, selten   [SIA 260:2013, 4.4.4.4, Gl. (20)]
+    E_d = E\left\{G_k,\ Q_{k1},\ \psi_{0i} \cdot Q_{ki}\right\}
+
+Gebrauch, häufig   [SIA 260:2013, 4.4.4.4, Gl. (21)]
+    E_d = E\left\{G_k,\ \psi_{11} \cdot Q_{k1},\ \psi_{2i} \cdot Q_{ki}\right\}
+
+Gebrauch, quasi-ständig   [SIA 260:2013, 4.4.4.4, Gl. (22)]
+    E_d = E\left\{G_k,\ \psi_{2i} \cdot Q_{ki}\right\}
+
+Beiwerte je Lastfall (SIA 260:2013, Tabelle 2)
+        Lastfall                                     Einwirkung         \gamma  \psi_0  \psi_1  \psi_2
+    ------------  ---------------------------------------------  -------------  ------  ------  ------
+    Eigengewicht                                        ständig  1.35\ /\ 0.80       –       –       –
+          Schnee  Schnee, h₀ = 600 m aus «Halle mit Satteldach»           1.50    0.90    0.58    0.00
+            Wind                                           Wind           1.50    0.60    0.50    0.00
+        Nutzlast                                 Nutzlast, Dach           1.50    0.00    0.00    0.00
+
+Kombinationen: Tragsicherheit
+                              Kombination  Eigengewicht  Schnee  Wind  Nutzlast
+    -------------------------------------  ------------  ------  ----  --------
+                 GZT: nur ständige Lasten          1.35       –     –         –
+                              GZT: Schnee          1.35    1.50     –         –
+                                GZT: Wind          1.35       –  1.50         –
+                            GZT: Nutzlast          1.35       –     –      1.50
+                       GZT: Schnee + Wind          1.35    1.50  0.60         –
+                       GZT: Wind + Schnee          1.35    0.90  1.50         –
+                   GZT: Nutzlast + Schnee          1.35    0.90     –      1.50
+                     GZT: Nutzlast + Wind          1.35       –  0.60      1.50
+            GZT: Nutzlast + Schnee + Wind          1.35    0.90  0.60      1.50
+         GZT günstig: nur ständige Lasten          0.80       –     –         –
+                      GZT günstig: Schnee          0.80    1.50     –         –
+                        GZT günstig: Wind          0.80       –  1.50         –
+                    GZT günstig: Nutzlast          0.80       –     –      1.50
+               GZT günstig: Schnee + Wind          0.80    1.50  0.60         –
+               GZT günstig: Wind + Schnee          0.80    0.90  1.50         –
+           GZT günstig: Nutzlast + Schnee          0.80    0.90     –      1.50
+             GZT günstig: Nutzlast + Wind          0.80       –  0.60      1.50
+    GZT günstig: Nutzlast + Schnee + Wind          0.80    0.90  0.60      1.50
+
+Kombinationen: Gebrauch, selten
+                             Kombination  Eigengewicht  Schnee  Wind  Nutzlast
+    ------------------------------------  ------------  ------  ----  --------
+         GZG selten: nur ständige Lasten          1.00       –     –         –
+                      GZG selten: Schnee          1.00    1.00     –         –
+                        GZG selten: Wind          1.00       –  1.00         –
+                    GZG selten: Nutzlast          1.00       –     –      1.00
+               GZG selten: Schnee + Wind          1.00    1.00  0.60         –
+               GZG selten: Wind + Schnee          1.00    0.90  1.00         –
+           GZG selten: Nutzlast + Schnee          1.00    0.90     –      1.00
+             GZG selten: Nutzlast + Wind          1.00       –  0.60      1.00
+    GZG selten: Nutzlast + Schnee + Wind          1.00    0.90  0.60      1.00
+
+Kombinationen: Gebrauch, häufig
+                        Kombination  Eigengewicht  Schnee  Wind  Nutzlast
+    -------------------------------  ------------  ------  ----  --------
+    GZG häufig: nur ständige Lasten          1.00       –     –         –
+                 GZG häufig: Schnee          1.00    0.58     –         –
+                   GZG häufig: Wind          1.00       –  0.50         –
+
+Kombinationen: Gebrauch, quasi-ständig
+                               Kombination  Eigengewicht  Schnee  Wind  Nutzlast
+    --------------------------------------  ------------  ------  ----  --------
+    GZG quasi-ständig: nur ständige Lasten          1.00       –     –         –
 
 Steifigkeitsmatrix eines Stabs, in seinen Achsen
     \mathbf{k} = \begin{bmatrix} \frac{EA}{L} & 0 & 0 & -\frac{EA}{L} & 0 & 0 \\ 0 & \frac{12EI}{L^3} & \frac{6EI}{L^2} & 0 & -\frac{12EI}{L^3} & \frac{6EI}{L^2} \\ 0 & \frac{6EI}{L^2} & \frac{4EI}{L} & 0 & -\frac{6EI}{L^2} & \frac{2EI}{L} \\ -\frac{EA}{L} & 0 & 0 & \frac{EA}{L} & 0 & 0 \\ 0 & -\frac{12EI}{L^3} & -\frac{6EI}{L^2} & 0 & \frac{12EI}{L^3} & -\frac{6EI}{L^2} \\ 0 & \frac{6EI}{L^2} & \frac{2EI}{L} & 0 & -\frac{6EI}{L^2} & \frac{4EI}{L} \end{bmatrix}
@@ -1981,71 +2059,2115 @@ Gleichgewichtsprobe (Moment um den Ursprung)
     \sum F_z   -11.732   11.732  0.000   kN
     \sum M_0  -203.500  203.500  0.000  kNm
 
-Kombination «GZT»
------------------
-
-1.35 · Eigengewicht + 1.5 · Schnee + 0.9 · Wind
+Lastfall «Nutzlast»
+-------------------
 
 Lastvektor (kN, kNm) und Lösung (m, rad)
-    \mathbf{F} = \begin{bmatrix} 11.78 \\ -71.48 \\ -118.1 \\ 6.904 \\ -77.08 \\ 123.0 \\ 6.701 \\ -12.75 \\ 6.723 \end{bmatrix} \qquad \mathbf{x} = \mathbf{K}^{-1} \cdot \mathbf{F} = \begin{bmatrix} 0.01107 \\ -2.287 \cdot 10^{-4} \\ -0.006921 \\ 0.01609 \\ -0.01456 \\ 0.008128 \\ 0.03024 \\ -1.809 \cdot 10^{-4} \\ -0.002879 \end{bmatrix}
+    \mathbf{F} = \begin{bmatrix} 0 \\ -11.00 \\ -20.17 \\ 0 \\ -15.00 \\ 17.50 \\ 0 \\ -4.000 \\ 2.667 \end{bmatrix} \qquad \mathbf{x} = \mathbf{K}^{-1} \cdot \mathbf{F} = \begin{bmatrix} -9.512 \cdot 10^{-4} \\ -3.892 \cdot 10^{-5} \\ -7.167 \cdot 10^{-4} \\ 1.550 \cdot 10^{-4} \\ -0.003192 \\ 0.001223 \\ 0.003269 \\ -3.725 \cdot 10^{-5} \\ -5.583 \cdot 10^{-5} \end{bmatrix}
 
 Verschiebungen der Knoten
     Knoten  u_x\ [\mathrm{mm}]  u_z\ [\mathrm{mm}]  \varphi\ [\mathrm{mrad}]
     ------  ------------------  ------------------  ------------------------
         K1                0.00                0.00                     0.000
-        K2               11.07               -0.23                    -6.921
-        K3               16.09              -14.56                     8.128
-        K4               30.24               -0.18                    -2.879
+        K2               -0.95               -0.04                    -0.717
+        K3                0.15               -3.19                     1.223
+        K4                3.27               -0.04                    -0.056
         K5                0.00                0.00                     0.000
 
 Schnittgrössen an den Stabenden
     Stab  N_{a}\ [\mathrm{kN}]  V_{a}\ [\mathrm{kN}]  M_{a}\ [\mathrm{kNm}]  N_{b}\ [\mathrm{kN}]  V_{b}\ [\mathrm{kN}]  M_{b}\ [\mathrm{kNm}]
     ----  --------------------  --------------------  ---------------------  --------------------  --------------------  ---------------------
-      L1                 -93.6                 -12.1                    9.2                 -86.5                 -29.2                 -114.7
-      L2                 -57.0                  71.3                 -114.7                 -16.7                 -58.5                  -40.0
-      L3                 -60.1                  -9.7                  -40.0                 -78.2                 -17.5                 -116.6
-      L4                 -67.7                  43.0                 -116.6                 -74.8                  49.1                  159.5
+      L1                 -15.3                  -6.6                   15.2                 -15.3                  -6.6                  -24.4
+      L2                 -11.4                  12.1                  -24.4                  -3.9                  -8.5                   -3.2
+      L3                  -9.4                   0.0                   -3.2                 -15.0                  -5.7                  -19.5
+      L4                 -14.7                   6.6                  -19.5                 -14.7                   6.6                   20.2
 
 Lagerkräfte, auf das Tragwerk
       Lager  R_x\ [\mathrm{kN}]  R_z\ [\mathrm{kN}]  M\ [\mathrm{kNm}]
     -------  ------------------  ------------------  -----------------
-    A1 (K1)                12.1                93.6               -9.2
-    A2 (K5)               -49.1                74.8              159.5
+    A1 (K1)                 6.6                15.3              -15.2
+    A2 (K5)                -6.6                14.7               20.2
 
 Extremwerte
-    Stab  Grösse               kleinst  x\ [\mathrm{m}]               grösst  x\ [\mathrm{m}]
-    ----  ------  --------------------  ---------------  -------------------  ---------------
-      L1       N    -93.6\ \mathrm{kN}             0.00   -86.5\ \mathrm{kN}             6.00
-      L1       V    -29.2\ \mathrm{kN}             6.00   -12.1\ \mathrm{kN}             0.00
-      L1       M  -114.7\ \mathrm{kNm}             6.00    9.2\ \mathrm{kNm}             0.00
-      L1       w    -5.22\ \mathrm{mm}             3.66    0.00\ \mathrm{mm}             0.00
-      L2       N    -57.0\ \mathrm{kN}             0.00   -16.7\ \mathrm{kN}            11.70
-      L2       V    -58.5\ \mathrm{kN}            11.70    71.3\ \mathrm{kN}             0.00
-      L2       M  -114.7\ \mathrm{kNm}             0.00  114.5\ \mathrm{kNm}             6.43
-      L2       w     0.00\ \mathrm{mm}             0.00   36.31\ \mathrm{mm}             6.17
-      L3       N    -78.2\ \mathrm{kN}             5.66   -60.1\ \mathrm{kN}             0.00
-      L3       V    -17.5\ \mathrm{kN}             5.66    -9.7\ \mathrm{kN}             0.00
-      L3       M  -116.6\ \mathrm{kNm}             5.66  -40.0\ \mathrm{kNm}             0.00
-      L3       w    -7.74\ \mathrm{mm}             3.07    0.00\ \mathrm{mm}             0.00
-      L4       N    -74.8\ \mathrm{kN}             6.00   -67.7\ \mathrm{kN}             0.00
-      L4       V     43.0\ \mathrm{kN}             0.00    49.1\ \mathrm{kN}             6.00
-      L4       M  -116.6\ \mathrm{kNm}             0.00  159.5\ \mathrm{kNm}             6.00
-      L4       w    -0.85\ \mathrm{mm}             0.84    3.61\ \mathrm{mm}             4.40
+    Stab  Grösse              kleinst  x\ [\mathrm{m}]              grösst  x\ [\mathrm{m}]
+    ----  ------  -------------------  ---------------  ------------------  ---------------
+      L1       N   -15.3\ \mathrm{kN}             0.00  -15.3\ \mathrm{kN}             0.00
+      L1       V    -6.6\ \mathrm{kN}             0.00   -6.6\ \mathrm{kN}             0.00
+      L1       M  -24.4\ \mathrm{kNm}             6.00  15.2\ \mathrm{kNm}             0.00
+      L1       w   -0.71\ \mathrm{mm}             4.17   0.03\ \mathrm{mm}             0.44
+      L2       N   -11.4\ \mathrm{kN}             0.00   -3.9\ \mathrm{kN}            11.70
+      L2       V    -8.5\ \mathrm{kN}            11.70   12.1\ \mathrm{kN}             0.00
+      L2       M  -24.4\ \mathrm{kNm}             0.00  17.4\ \mathrm{kNm}             6.88
+      L2       w    0.00\ \mathrm{mm}             0.00   5.17\ \mathrm{mm}             6.46
+      L3       N   -15.0\ \mathrm{kN}             5.66   -9.4\ \mathrm{kN}             0.00
+      L3       V    -5.7\ \mathrm{kN}             5.66    0.0\ \mathrm{kN}             0.00
+      L3       M  -19.5\ \mathrm{kNm}             5.66  -3.2\ \mathrm{kNm}             0.00
+      L3       w   -0.86\ \mathrm{mm}             3.30   0.00\ \mathrm{mm}             0.00
+      L4       N   -14.7\ \mathrm{kN}             0.00  -14.7\ \mathrm{kN}             0.00
+      L4       V     6.6\ \mathrm{kN}             0.00    6.6\ \mathrm{kN}             0.00
+      L4       M  -19.5\ \mathrm{kNm}             0.00  20.2\ \mathrm{kNm}             6.00
+      L4       w   -0.27\ \mathrm{mm}             1.21   0.33\ \mathrm{mm}             4.68
 
 Durchbiegung gegenüber den Auflagern
     Feld  L\ [\mathrm{m}]  Stab  x\ [\mathrm{m}]  w\ [\mathrm{mm}]  L/|w|
     ----  ---------------  ----  ---------------  ----------------  -----
-      L2            11.70    L2             6.17             36.31    322
-      L3             5.66    L3             3.07             -7.74    730
-      L1             6.00    L1             3.66             -5.22   1149
-      L4             6.00    L4             4.40              3.61   1664
+      L2            11.70    L2             6.46              5.17   2263
+      L3             5.66    L3             3.30             -0.86   6581
+      L1             6.00    L1             4.17             -0.71   8426
+      L4             6.00    L4             4.68              0.33  18363
+
+Gleichgewichtsprobe (Moment um den Ursprung)
+                Lasten    Lager  Summe
+    --------  --------  -------  -----  ---
+    \sum F_x     0.000    0.000  0.000   kN
+    \sum F_z   -30.000   30.000  0.000   kN
+    \sum M_0  -225.000  225.000  0.000  kNm
+
+Kombination «GZT: nur ständige Lasten»
+--------------------------------------
+
+1.35 · Eigengewicht
+
+Lastvektor (kN, kNm) und Lösung (m, rad)
+    \mathbf{F} = \begin{bmatrix} 0 \\ -10.56 \\ -12.79 \\ 0 \\ -10.35 \\ 10.55 \\ 0 \\ -6.950 \\ 2.249 \end{bmatrix} \qquad \mathbf{x} = \mathbf{K}^{-1} \cdot \mathbf{F} = \begin{bmatrix} -8.058 \cdot 10^{-4} \\ -3.427 \cdot 10^{-5} \\ -4.286 \cdot 10^{-4} \\ -4.825 \cdot 10^{-5} \\ -0.002193 \\ 7.767 \cdot 10^{-4} \\ 0.002080 \\ -3.646 \cdot 10^{-5} \\ 3.952 \cdot 10^{-6} \end{bmatrix}
+
+Verschiebungen der Knoten
+    Knoten  u_x\ [\mathrm{mm}]  u_z\ [\mathrm{mm}]  \varphi\ [\mathrm{mrad}]
+    ------  ------------------  ------------------  ------------------------
+        K1                0.00                0.00                     0.000
+        K2               -0.81               -0.03                    -0.429
+        K3               -0.05               -2.19                     0.777
+        K4                2.08               -0.04                     0.004
+        K5                0.00                0.00                     0.000
+
+Schnittgrössen an den Stabenden
+    Stab  N_{a}\ [\mathrm{kN}]  V_{a}\ [\mathrm{kN}]  M_{a}\ [\mathrm{kNm}]  N_{b}\ [\mathrm{kN}]  V_{b}\ [\mathrm{kN}]  M_{b}\ [\mathrm{kNm}]
+    ----  --------------------  --------------------  ---------------------  --------------------  --------------------  ---------------------
+      L1                 -17.1                  -4.5                   10.6                  -9.9                  -4.5                  -16.1
+      L2                  -7.6                   7.8                  -16.1                  -2.8                  -5.3                   -1.6
+      L3                  -6.0                   0.3                   -1.6                 -10.8                  -4.5                  -13.4
+      L4                 -10.8                   4.5                  -13.4                 -17.9                   4.5                   13.3
+
+Lagerkräfte, auf das Tragwerk
+      Lager  R_x\ [\mathrm{kN}]  R_z\ [\mathrm{kN}]  M\ [\mathrm{kNm}]
+    -------  ------------------  ------------------  -----------------
+    A1 (K1)                 4.5                17.1              -10.6
+    A2 (K5)                -4.5                17.9               13.3
+
+Extremwerte
+    Stab  Grösse              kleinst  x\ [\mathrm{m}]              grösst  x\ [\mathrm{m}]
+    ----  ------  -------------------  ---------------  ------------------  ---------------
+      L1       N   -17.1\ \mathrm{kN}             0.00   -9.9\ \mathrm{kN}             6.00
+      L1       V    -4.5\ \mathrm{kN}             0.00   -4.5\ \mathrm{kN}             0.00
+      L1       M  -16.1\ \mathrm{kNm}             6.00  10.6\ \mathrm{kNm}             0.00
+      L1       w   -0.45\ \mathrm{mm}             4.22   0.04\ \mathrm{mm}             0.55
+      L2       N    -7.6\ \mathrm{kN}             0.00   -2.8\ \mathrm{kN}            11.70
+      L2       V    -5.3\ \mathrm{kN}            11.70    7.8\ \mathrm{kN}             0.00
+      L2       M  -16.1\ \mathrm{kNm}             0.00  11.0\ \mathrm{kNm}             6.96
+      L2       w    0.00\ \mathrm{mm}             0.00   3.25\ \mathrm{mm}             6.52
+      L3       N   -10.8\ \mathrm{kN}             5.66   -6.0\ \mathrm{kN}             0.00
+      L3       V    -4.5\ \mathrm{kN}             5.66    0.3\ \mathrm{kN}             0.00
+      L3       M  -13.4\ \mathrm{kNm}             5.66  -1.5\ \mathrm{kNm}             0.35
+      L3       w   -0.51\ \mathrm{mm}             3.41   0.00\ \mathrm{mm}             0.00
+      L4       N   -17.9\ \mathrm{kN}             6.00  -10.8\ \mathrm{kN}             0.00
+      L4       V     4.5\ \mathrm{kN}             0.00    4.5\ \mathrm{kN}             0.00
+      L4       M  -13.4\ \mathrm{kNm}             0.00  13.3\ \mathrm{kNm}             6.00
+      L4       w   -0.20\ \mathrm{mm}             1.27   0.20\ \mathrm{mm}             4.74
+
+Durchbiegung gegenüber den Auflagern
+    Feld  L\ [\mathrm{m}]  Stab  x\ [\mathrm{m}]  w\ [\mathrm{mm}]  L/|w|
+    ----  ---------------  ----  ---------------  ----------------  -----
+      L2            11.70    L2             6.52              3.25   3597
+      L3             5.66    L3             3.41             -0.51  11092
+      L1             6.00    L1             4.22             -0.45  13460
+      L4             6.00    L4             1.27             -0.20  29521
+
+Gleichgewichtsprobe (Moment um den Ursprung)
+                Lasten    Lager  Summe
+    --------  --------  -------  -----  ---
+    \sum F_x     0.000    0.000  0.000   kN
+    \sum F_z   -35.014   35.014  0.000   kN
+    \sum M_0  -271.791  271.791  0.000  kNm
+
+Kombination «GZT: Schnee»
+-------------------------
+
+1.35 · Eigengewicht + 1.5 · Schnee
+
+Lastvektor (kN, kNm) und Lösung (m, rad)
+    \mathbf{F} = \begin{bmatrix} 0 \\ -62.55 \\ -108.1 \\ 0 \\ -71.80 \\ 99.56 \\ 0 \\ -16.40 \\ 8.551 \end{bmatrix} \qquad \mathbf{x} = \mathbf{K}^{-1} \cdot \mathbf{F} = \begin{bmatrix} -0.003011 \\ -2.126 \cdot 10^{-4} \\ -0.004111 \\ 0.002343 \\ -0.01549 \\ 0.006554 \\ 0.01746 \\ -1.701 \cdot 10^{-4} \\ -7.056 \cdot 10^{-4} \end{bmatrix}
+
+Verschiebungen der Knoten
+    Knoten  u_x\ [\mathrm{mm}]  u_z\ [\mathrm{mm}]  \varphi\ [\mathrm{mrad}]
+    ------  ------------------  ------------------  ------------------------
+        K1                0.00                0.00                     0.000
+        K2               -3.01               -0.21                    -4.111
+        K3                2.34              -15.49                     6.554
+        K4               17.46               -0.17                    -0.706
+        K5                0.00                0.00                     0.000
+
+Schnittgrössen an den Stabenden
+    Stab  N_{a}\ [\mathrm{kN}]  V_{a}\ [\mathrm{kN}]  M_{a}\ [\mathrm{kNm}]  N_{b}\ [\mathrm{kN}]  V_{b}\ [\mathrm{kN}]  M_{b}\ [\mathrm{kNm}]
+    ----  --------------------  --------------------  ---------------------  --------------------  --------------------  ---------------------
+      L1                 -87.3                 -32.7                   71.8                 -80.2                 -32.7                 -124.4
+      L2                 -58.1                  64.2                 -124.4                 -17.8                 -46.7                  -22.0
+      L3                 -49.8                  -3.6                  -22.0                 -68.0                 -21.7                  -93.6
+      L4                 -63.4                  32.7                  -93.6                 -70.6                  32.7                  102.6
+
+Lagerkräfte, auf das Tragwerk
+      Lager  R_x\ [\mathrm{kN}]  R_z\ [\mathrm{kN}]  M\ [\mathrm{kNm}]
+    -------  ------------------  ------------------  -----------------
+    A1 (K1)                32.7                87.3              -71.8
+    A2 (K5)               -32.7                70.6              102.6
+
+Extremwerte
+    Stab  Grösse               kleinst  x\ [\mathrm{m}]               grösst  x\ [\mathrm{m}]
+    ----  ------  --------------------  ---------------  -------------------  ---------------
+      L1       N    -87.3\ \mathrm{kN}             0.00   -80.2\ \mathrm{kN}             6.00
+      L1       V    -32.7\ \mathrm{kN}             0.00   -32.7\ \mathrm{kN}             0.00
+      L1       M  -124.4\ \mathrm{kNm}             6.00   71.8\ \mathrm{kNm}             0.00
+      L1       w    -3.89\ \mathrm{mm}             4.11    0.07\ \mathrm{mm}             0.29
+      L2       N    -58.1\ \mathrm{kN}             0.00   -17.8\ \mathrm{kN}            11.70
+      L2       V    -46.7\ \mathrm{kN}            11.70    64.2\ \mathrm{kN}             0.00
+      L2       M  -124.4\ \mathrm{kNm}             0.00   93.0\ \mathrm{kNm}             6.78
+      L2       w     0.00\ \mathrm{mm}             0.00   28.03\ \mathrm{mm}             6.40
+      L3       N    -68.0\ \mathrm{kN}             5.66   -49.8\ \mathrm{kN}             0.00
+      L3       V    -21.7\ \mathrm{kN}             5.66    -3.6\ \mathrm{kN}             0.00
+      L3       M   -93.6\ \mathrm{kNm}             5.66  -22.0\ \mathrm{kNm}             0.00
+      L3       w    -4.99\ \mathrm{mm}             3.19    0.00\ \mathrm{mm}             0.00
+      L4       N    -70.6\ \mathrm{kN}             6.00   -63.4\ \mathrm{kN}             0.00
+      L4       V     32.7\ \mathrm{kN}             0.00    32.7\ \mathrm{kN}             0.00
+      L4       M   -93.6\ \mathrm{kNm}             0.00  102.6\ \mathrm{kNm}             6.00
+      L4       w    -1.14\ \mathrm{mm}             1.12    1.84\ \mathrm{mm}             4.60
+
+Durchbiegung gegenüber den Auflagern
+    Feld  L\ [\mathrm{m}]  Stab  x\ [\mathrm{m}]  w\ [\mathrm{mm}]  L/|w|
+    ----  ---------------  ----  ---------------  ----------------  -----
+      L2            11.70    L2             6.40             28.03    418
+      L3             5.66    L3             3.19             -4.99   1134
+      L1             6.00    L1             4.11             -3.89   1544
+      L4             6.00    L4             4.60              1.84   3256
 
 Gleichgewichtsprobe (Moment um den Ursprung)
                  Lasten     Lager  Summe
     --------  ---------  --------  -----  ---
-    \sum F_x     36.955   -36.955  0.000   kN
-    \sum F_z   -168.462   168.462  0.000   kN
-    \sum M_0  -1272.631  1272.631  0.000  kNm
+    \sum F_x      0.000     0.000  0.000   kN
+    \sum F_z   -157.904   157.904  0.000   kN
+    \sum M_0  -1089.481  1089.481  0.000  kNm
+
+Kombination «GZT: Wind»
+-----------------------
+
+1.35 · Eigengewicht + 1.5 · Wind
+
+Lastvektor (kN, kNm) und Lösung (m, rad)
+    \mathbf{F} = \begin{bmatrix} 19.63 \\ -25.45 \\ -29.49 \\ 11.51 \\ -19.15 \\ 49.58 \\ 11.17 \\ -0.8590 \\ -0.7971 \end{bmatrix} \qquad \mathbf{x} = \mathbf{K}^{-1} \cdot \mathbf{F} = \begin{bmatrix} 0.02267 \\ -6.102 \cdot 10^{-5} \\ -0.005112 \\ 0.02287 \\ -6.521 \cdot 10^{-4} \\ 0.003399 \\ 0.02338 \\ -5.440 \cdot 10^{-5} \\ -0.003619 \end{bmatrix}
+
+Verschiebungen der Knoten
+    Knoten  u_x\ [\mathrm{mm}]  u_z\ [\mathrm{mm}]  \varphi\ [\mathrm{mrad}]
+    ------  ------------------  ------------------  ------------------------
+        K1                0.00                0.00                     0.000
+        K2               22.67               -0.06                    -5.112
+        K3               22.87               -0.65                     3.399
+        K4               23.38               -0.05                    -3.619
+        K5                0.00                0.00                     0.000
+
+Schnittgrössen an den Stabenden
+    Stab  N_{a}\ [\mathrm{kN}]  V_{a}\ [\mathrm{kN}]  M_{a}\ [\mathrm{kNm}]  N_{b}\ [\mathrm{kN}]  V_{b}\ [\mathrm{kN}]  M_{b}\ [\mathrm{kNm}]
+    ----  --------------------  --------------------  ---------------------  --------------------  --------------------  ---------------------
+      L1                 -27.6                  29.8                  -93.8                 -20.5                   1.4                    0.0
+      L2                  -5.7                  19.7                    0.0                  -0.9                 -25.1                  -31.6
+      L3                 -23.1                  -9.8                  -31.6                 -27.9                   2.7                  -51.8
+      L4                 -17.8                  21.6                  -51.8                 -25.0                  31.8                  108.2
+
+Lagerkräfte, auf das Tragwerk
+      Lager  R_x\ [\mathrm{kN}]  R_z\ [\mathrm{kN}]  M\ [\mathrm{kNm}]
+    -------  ------------------  ------------------  -----------------
+    A1 (K1)               -29.8                27.6               93.8
+    A2 (K5)               -31.8                25.0              108.2
+
+Extremwerte
+    Stab  Grösse              kleinst  x\ [\mathrm{m}]               grösst  x\ [\mathrm{m}]
+    ----  ------  -------------------  ---------------  -------------------  ---------------
+      L1       N   -27.6\ \mathrm{kN}             0.00   -20.5\ \mathrm{kN}             6.00
+      L1       V     1.4\ \mathrm{kN}             6.00    29.8\ \mathrm{kN}             0.00
+      L1       M  -93.8\ \mathrm{kNm}             0.00    0.0\ \mathrm{kNm}             6.00
+      L1       w   -3.66\ \mathrm{mm}             2.26    0.00\ \mathrm{mm}             0.00
+      L2       N    -5.7\ \mathrm{kN}             0.00    -0.9\ \mathrm{kN}            11.70
+      L2       V   -25.1\ \mathrm{kN}            11.70    19.7\ \mathrm{kN}             0.00
+      L2       M  -31.6\ \mathrm{kNm}            11.70   50.7\ \mathrm{kNm}             5.15
+      L2       w    0.00\ \mathrm{mm}             0.00   17.39\ \mathrm{mm}             5.54
+      L3       N   -27.9\ \mathrm{kN}             5.66   -23.1\ \mathrm{kN}             0.00
+      L3       V    -9.8\ \mathrm{kN}             0.00     2.7\ \mathrm{kN}             5.66
+      L3       M  -53.4\ \mathrm{kNm}             4.45  -31.6\ \mathrm{kNm}             0.00
+      L3       w   -5.12\ \mathrm{mm}             2.92    0.00\ \mathrm{mm}             0.00
+      L4       N   -25.0\ \mathrm{kN}             6.00   -17.8\ \mathrm{kN}             0.00
+      L4       V    21.6\ \mathrm{kN}             0.00    31.8\ \mathrm{kN}             6.00
+      L4       M  -51.8\ \mathrm{kNm}             0.00  108.2\ \mathrm{kNm}             6.00
+      L4       w   -0.03\ \mathrm{mm}             0.21    3.23\ \mathrm{mm}             4.12
+
+Durchbiegung gegenüber den Auflagern
+    Feld  L\ [\mathrm{m}]  Stab  x\ [\mathrm{m}]  w\ [\mathrm{mm}]  L/|w|
+    ----  ---------------  ----  ---------------  ----------------  -----
+      L2            11.70    L2             5.54             17.39    673
+      L3             5.66    L3             2.92             -5.12   1104
+      L1             6.00    L1             2.26             -3.66   1640
+      L4             6.00    L4             4.12              3.23   1857
+
+Gleichgewichtsprobe (Moment um den Ursprung)
+                Lasten    Lager  Summe
+    --------  --------  -------  -----  ---
+    \sum F_x    61.591  -61.591  0.000   kN
+    \sum F_z   -52.612   52.612  0.000   kN
+    \sum M_0  -577.042  577.042  0.000  kNm
+
+Kombination «GZT: Nutzlast»
+---------------------------
+
+1.35 · Eigengewicht + 1.5 · Nutzlast
+
+Lastvektor (kN, kNm) und Lösung (m, rad)
+    \mathbf{F} = \begin{bmatrix} 0 \\ -27.06 \\ -43.04 \\ 0 \\ -32.85 \\ 36.80 \\ 0 \\ -12.95 \\ 6.249 \end{bmatrix} \qquad \mathbf{x} = \mathbf{K}^{-1} \cdot \mathbf{F} = \begin{bmatrix} -0.002233 \\ -9.265 \cdot 10^{-5} \\ -0.001504 \\ 1.842 \cdot 10^{-4} \\ -0.006981 \\ 0.002612 \\ 0.006983 \\ -9.234 \cdot 10^{-5} \\ -7.979 \cdot 10^{-5} \end{bmatrix}
+
+Verschiebungen der Knoten
+    Knoten  u_x\ [\mathrm{mm}]  u_z\ [\mathrm{mm}]  \varphi\ [\mathrm{mrad}]
+    ------  ------------------  ------------------  ------------------------
+        K1                0.00                0.00                     0.000
+        K2               -2.23               -0.09                    -1.504
+        K3                0.18               -6.98                     2.612
+        K4                6.98               -0.09                    -0.080
+        K5                0.00                0.00                     0.000
+
+Schnittgrössen an den Stabenden
+    Stab  N_{a}\ [\mathrm{kN}]  V_{a}\ [\mathrm{kN}]  M_{a}\ [\mathrm{kNm}]  N_{b}\ [\mathrm{kN}]  V_{b}\ [\mathrm{kN}]  M_{b}\ [\mathrm{kNm}]
+    ----  --------------------  --------------------  ---------------------  --------------------  --------------------  ---------------------
+      L1                 -40.1                 -14.4                   33.5                 -32.9                 -14.4                  -52.7
+      L2                 -24.8                  26.0                  -52.7                  -8.7                 -18.1                   -6.4
+      L3                 -20.1                   0.2                   -6.4                 -33.3                 -13.0                  -42.6
+      L4                 -32.8                  14.4                  -42.6                 -39.9                  14.4                   43.6
+
+Lagerkräfte, auf das Tragwerk
+      Lager  R_x\ [\mathrm{kN}]  R_z\ [\mathrm{kN}]  M\ [\mathrm{kNm}]
+    -------  ------------------  ------------------  -----------------
+    A1 (K1)                14.4                40.1              -33.5
+    A2 (K5)               -14.4                39.9               43.6
+
+Extremwerte
+    Stab  Grösse              kleinst  x\ [\mathrm{m}]              grösst  x\ [\mathrm{m}]
+    ----  ------  -------------------  ---------------  ------------------  ---------------
+      L1       N   -40.1\ \mathrm{kN}             0.00  -32.9\ \mathrm{kN}             6.00
+      L1       V   -14.4\ \mathrm{kN}             0.00  -14.4\ \mathrm{kN}             0.00
+      L1       M  -52.7\ \mathrm{kNm}             6.00  33.5\ \mathrm{kNm}             0.00
+      L1       w   -1.51\ \mathrm{mm}             4.19   0.08\ \mathrm{mm}             0.47
+      L2       N   -24.8\ \mathrm{kN}             0.00   -8.7\ \mathrm{kN}            11.70
+      L2       V   -18.1\ \mathrm{kN}            11.70   26.0\ \mathrm{kN}             0.00
+      L2       M  -52.7\ \mathrm{kNm}             0.00  37.1\ \mathrm{kNm}             6.90
+      L2       w    0.00\ \mathrm{mm}             0.00  11.01\ \mathrm{mm}             6.48
+      L3       N   -33.3\ \mathrm{kN}             5.66  -20.1\ \mathrm{kN}             0.00
+      L3       V   -13.0\ \mathrm{kN}             5.66    0.2\ \mathrm{kN}             0.00
+      L3       M  -42.6\ \mathrm{kNm}             5.66  -6.4\ \mathrm{kNm}             0.10
+      L3       w   -1.80\ \mathrm{mm}             3.33   0.00\ \mathrm{mm}             0.00
+      L4       N   -39.9\ \mathrm{kN}             6.00  -32.8\ \mathrm{kN}             0.00
+      L4       V    14.4\ \mathrm{kN}             0.00   14.4\ \mathrm{kN}             0.00
+      L4       M  -42.6\ \mathrm{kNm}             0.00  43.6\ \mathrm{kNm}             6.00
+      L4       w   -0.61\ \mathrm{mm}             1.23   0.69\ \mathrm{mm}             4.70
+
+Durchbiegung gegenüber den Auflagern
+    Feld  L\ [\mathrm{m}]  Stab  x\ [\mathrm{m}]  w\ [\mathrm{mm}]  L/|w|
+    ----  ---------------  ----  ---------------  ----------------  -----
+      L2            11.70    L2             6.48             11.01   1063
+      L3             5.66    L3             3.33             -1.80   3145
+      L1             6.00    L1             4.19             -1.51   3964
+      L4             6.00    L4             4.70              0.69   8706
+
+Gleichgewichtsprobe (Moment um den Ursprung)
+                Lasten    Lager  Summe
+    --------  --------  -------  -----  ---
+    \sum F_x     0.000    0.000  0.000   kN
+    \sum F_z   -80.014   80.014  0.000   kN
+    \sum M_0  -609.291  609.291  0.000  kNm
+
+Kombination «GZT: Schnee + Wind»
+--------------------------------
+
+1.35 · Eigengewicht + 1.5 · Schnee + 0.6 · Wind
+
+Lastvektor (kN, kNm) und Lösung (m, rad)
+    \mathbf{F} = \begin{bmatrix} 7.851 \\ -68.50 \\ -114.8 \\ 4.602 \\ -75.32 \\ 115.2 \\ 4.467 \\ -13.97 \\ 7.332 \end{bmatrix} \qquad \mathbf{x} = \mathbf{K}^{-1} \cdot \mathbf{F} = \begin{bmatrix} 0.006379 \\ -2.233 \cdot 10^{-4} \\ -0.005985 \\ 0.01151 \\ -0.01487 \\ 0.007603 \\ 0.02598 \\ -1.773 \cdot 10^{-4} \\ -0.002155 \end{bmatrix}
+
+Verschiebungen der Knoten
+    Knoten  u_x\ [\mathrm{mm}]  u_z\ [\mathrm{mm}]  \varphi\ [\mathrm{mrad}]
+    ------  ------------------  ------------------  ------------------------
+        K1                0.00                0.00                     0.000
+        K2                6.38               -0.22                    -5.985
+        K3               11.51              -14.87                     7.603
+        K4               25.98               -0.18                    -2.155
+        K5                0.00                0.00                     0.000
+
+Schnittgrössen an den Stabenden
+    Stab  N_{a}\ [\mathrm{kN}]  V_{a}\ [\mathrm{kN}]  M_{a}\ [\mathrm{kNm}]  N_{b}\ [\mathrm{kN}]  V_{b}\ [\mathrm{kN}]  M_{b}\ [\mathrm{kNm}]
+    ----  --------------------  --------------------  ---------------------  --------------------  --------------------  ---------------------
+      L1                 -91.5                 -19.0                   30.0                 -84.4                 -30.3                 -117.9
+      L2                 -57.4                  68.9                 -117.9                 -17.1                 -54.6                  -34.0
+      L3                 -56.7                  -7.6                  -34.0                 -74.8                 -18.9                 -108.9
+      L4                 -66.2                  39.6                 -108.9                 -73.4                  43.6                  140.6
+
+Lagerkräfte, auf das Tragwerk
+      Lager  R_x\ [\mathrm{kN}]  R_z\ [\mathrm{kN}]  M\ [\mathrm{kNm}]
+    -------  ------------------  ------------------  -----------------
+    A1 (K1)                19.0                91.5              -30.0
+    A2 (K5)               -43.6                73.4              140.6
+
+Extremwerte
+    Stab  Grösse               kleinst  x\ [\mathrm{m}]               grösst  x\ [\mathrm{m}]
+    ----  ------  --------------------  ---------------  -------------------  ---------------
+      L1       N    -91.5\ \mathrm{kN}             0.00   -84.4\ \mathrm{kN}             6.00
+      L1       V    -30.3\ \mathrm{kN}             6.00   -19.0\ \mathrm{kN}             0.00
+      L1       M  -117.9\ \mathrm{kNm}             6.00   30.0\ \mathrm{kNm}             0.00
+      L1       w    -4.74\ \mathrm{mm}             3.81    0.00\ \mathrm{mm}             0.00
+      L2       N    -57.4\ \mathrm{kN}             0.00   -17.1\ \mathrm{kN}            11.70
+      L2       V    -54.6\ \mathrm{kN}            11.70    68.9\ \mathrm{kN}             0.00
+      L2       M  -117.9\ \mathrm{kNm}             0.00  107.2\ \mathrm{kNm}             6.53
+      L2       w     0.00\ \mathrm{mm}             0.00   33.54\ \mathrm{mm}             6.24
+      L3       N    -74.8\ \mathrm{kN}             5.66   -56.7\ \mathrm{kN}             0.00
+      L3       V    -18.9\ \mathrm{kN}             5.66    -7.6\ \mathrm{kN}             0.00
+      L3       M  -108.9\ \mathrm{kNm}             5.66  -34.0\ \mathrm{kNm}             0.00
+      L3       w    -6.82\ \mathrm{mm}             3.10    0.00\ \mathrm{mm}             0.00
+      L4       N    -73.4\ \mathrm{kN}             6.00   -66.2\ \mathrm{kN}             0.00
+      L4       V     39.6\ \mathrm{kN}             0.00    43.6\ \mathrm{kN}             6.00
+      L4       M  -108.9\ \mathrm{kNm}             0.00  140.6\ \mathrm{kNm}             6.00
+      L4       w    -0.93\ \mathrm{mm}             0.92    3.01\ \mathrm{mm}             4.45
+
+Durchbiegung gegenüber den Auflagern
+    Feld  L\ [\mathrm{m}]  Stab  x\ [\mathrm{m}]  w\ [\mathrm{mm}]  L/|w|
+    ----  ---------------  ----  ---------------  ----------------  -----
+      L2            11.70    L2             6.24             33.54    349
+      L3             5.66    L3             3.10             -6.82    829
+      L1             6.00    L1             3.81             -4.74   1265
+      L4             6.00    L4             4.45              3.01   1993
+
+Gleichgewichtsprobe (Moment um den Ursprung)
+                 Lasten     Lager  Summe
+    --------  ---------  --------  -----  ---
+    \sum F_x     24.637   -24.637  0.000   kN
+    \sum F_z   -164.943   164.943  0.000   kN
+    \sum M_0  -1211.581  1211.581  0.000  kNm
+
+Kombination «GZT: Wind + Schnee»
+--------------------------------
+
+1.35 · Eigengewicht + 1.5 · Wind + 0.9 · Schnee
+
+Lastvektor (kN, kNm) und Lösung (m, rad)
+    \mathbf{F} = \begin{bmatrix} 19.63 \\ -56.64 \\ -86.68 \\ 11.51 \\ -56.02 \\ 103.0 \\ 11.17 \\ -6.531 \\ 2.984 \end{bmatrix} \qquad \mathbf{x} = \mathbf{K}^{-1} \cdot \mathbf{F} = \begin{bmatrix} 0.02135 \\ -1.680 \cdot 10^{-4} \\ -0.007322 \\ 0.02430 \\ -0.008629 \\ 0.006866 \\ 0.03261 \\ -1.346 \cdot 10^{-4} \\ -0.004045 \end{bmatrix}
+
+Verschiebungen der Knoten
+    Knoten  u_x\ [\mathrm{mm}]  u_z\ [\mathrm{mm}]  \varphi\ [\mathrm{mrad}]
+    ------  ------------------  ------------------  ------------------------
+        K1                0.00                0.00                     0.000
+        K2               21.35               -0.17                    -7.322
+        K3               24.30               -8.63                     6.866
+        K4               32.61               -0.13                    -4.045
+        K5                0.00                0.00                     0.000
+
+Schnittgrössen an den Stabenden
+    Stab  N_{a}\ [\mathrm{kN}]  V_{a}\ [\mathrm{kN}]  M_{a}\ [\mathrm{kNm}]  N_{b}\ [\mathrm{kN}]  V_{b}\ [\mathrm{kN}]  M_{b}\ [\mathrm{kNm}]
+    ----  --------------------  --------------------  ---------------------  --------------------  --------------------  ---------------------
+      L1                 -69.8                  12.9                  -57.1                 -62.6                 -15.5                  -65.0
+      L2                 -36.0                  53.5                  -65.0                  -9.9                 -49.9                  -43.8
+      L3                 -49.4                 -12.1                  -43.8                 -62.2                  -7.7                  -99.9
+      L4                 -49.4                  38.5                  -99.9                 -56.6                  48.7                  161.8
+
+Lagerkräfte, auf das Tragwerk
+      Lager  R_x\ [\mathrm{kN}]  R_z\ [\mathrm{kN}]  M\ [\mathrm{kNm}]
+    -------  ------------------  ------------------  -----------------
+    A1 (K1)               -12.9                69.8               57.1
+    A2 (K5)               -48.7                56.6              161.8
+
+Extremwerte
+    Stab  Grösse              kleinst  x\ [\mathrm{m}]               grösst  x\ [\mathrm{m}]
+    ----  ------  -------------------  ---------------  -------------------  ---------------
+      L1       N   -69.8\ \mathrm{kN}             0.00   -62.6\ \mathrm{kN}             6.00
+      L1       V   -15.5\ \mathrm{kN}             6.00    12.9\ \mathrm{kN}             0.00
+      L1       M  -65.0\ \mathrm{kNm}             6.00  -39.5\ \mathrm{kNm}             2.72
+      L1       w   -5.08\ \mathrm{mm}             3.05    0.00\ \mathrm{mm}             0.00
+      L2       N   -36.0\ \mathrm{kN}             0.00    -9.9\ \mathrm{kN}            11.70
+      L2       V   -49.9\ \mathrm{kN}            11.70    53.5\ \mathrm{kN}             0.00
+      L2       M  -65.0\ \mathrm{kNm}             0.00   97.1\ \mathrm{kNm}             6.06
+      L2       w    0.00\ \mathrm{mm}             0.00   32.03\ \mathrm{mm}             5.96
+      L3       N   -62.2\ \mathrm{kN}             5.66   -49.4\ \mathrm{kN}             0.00
+      L3       V   -12.1\ \mathrm{kN}             0.00    -7.7\ \mathrm{kN}             5.66
+      L3       M  -99.9\ \mathrm{kNm}             5.66  -43.8\ \mathrm{kNm}             0.00
+      L3       w   -7.80\ \mathrm{mm}             3.00    0.00\ \mathrm{mm}             0.00
+      L4       N   -56.6\ \mathrm{kN}             6.00   -49.4\ \mathrm{kN}             0.00
+      L4       V    38.5\ \mathrm{kN}             0.00    48.7\ \mathrm{kN}             6.00
+      L4       M  -99.9\ \mathrm{kNm}             0.00  161.8\ \mathrm{kNm}             6.00
+      L4       w   -0.40\ \mathrm{mm}             0.60    4.17\ \mathrm{mm}             4.27
+
+Durchbiegung gegenüber den Auflagern
+    Feld  L\ [\mathrm{m}]  Stab  x\ [\mathrm{m}]  w\ [\mathrm{mm}]  L/|w|
+    ----  ---------------  ----  ---------------  ----------------  -----
+      L2            11.70    L2             5.96             32.03    365
+      L3             5.66    L3             3.00             -7.80    725
+      L1             6.00    L1             3.05             -5.08   1182
+      L4             6.00    L4             4.27              4.17   1439
+
+Gleichgewichtsprobe (Moment um den Ursprung)
+                 Lasten     Lager  Summe
+    --------  ---------  --------  -----  ---
+    \sum F_x     61.591   -61.591  0.000   kN
+    \sum F_z   -126.345   126.345  0.000   kN
+    \sum M_0  -1067.656  1067.656  0.000  kNm
+
+Kombination «GZT: Nutzlast + Schnee»
+------------------------------------
+
+1.35 · Eigengewicht + 1.5 · Nutzlast + 0.9 · Schnee
+
+Lastvektor (kN, kNm) und Lösung (m, rad)
+    \mathbf{F} = \begin{bmatrix} 0 \\ -58.25 \\ -100.2 \\ 0 \\ -69.72 \\ 90.21 \\ 0 \\ -18.62 \\ 10.03 \end{bmatrix} \qquad \mathbf{x} = \mathbf{K}^{-1} \cdot \mathbf{F} = \begin{bmatrix} -0.003556 \\ -1.997 \cdot 10^{-4} \\ -0.003713 \\ 0.001619 \\ -0.01496 \\ 0.006078 \\ 0.01621 \\ -1.725 \cdot 10^{-4} \\ -5.055 \cdot 10^{-4} \end{bmatrix}
+
+Verschiebungen der Knoten
+    Knoten  u_x\ [\mathrm{mm}]  u_z\ [\mathrm{mm}]  \varphi\ [\mathrm{mrad}]
+    ------  ------------------  ------------------  ------------------------
+        K1                0.00                0.00                     0.000
+        K2               -3.56               -0.20                    -3.713
+        K3                1.62              -14.96                     6.078
+        K4               16.21               -0.17                    -0.505
+        K5                0.00                0.00                     0.000
+
+Schnittgrössen an den Stabenden
+    Stab  N_{a}\ [\mathrm{kN}]  V_{a}\ [\mathrm{kN}]  M_{a}\ [\mathrm{kNm}]  N_{b}\ [\mathrm{kN}]  V_{b}\ [\mathrm{kN}]  M_{b}\ [\mathrm{kNm}]
+    ----  --------------------  --------------------  ---------------------  --------------------  --------------------  ---------------------
+      L1                 -82.2                 -31.3                   70.2                 -75.1                 -31.3                 -117.7
+      L2                 -55.1                  59.8                 -117.7                 -17.7                 -42.9                  -18.6
+      L3                 -46.4                  -2.1                  -18.6                 -67.7                 -23.4                  -90.7
+      L4                 -64.4                  31.3                  -90.7                 -71.5                  31.3                   97.2
+
+Lagerkräfte, auf das Tragwerk
+      Lager  R_x\ [\mathrm{kN}]  R_z\ [\mathrm{kN}]  M\ [\mathrm{kNm}]
+    -------  ------------------  ------------------  -----------------
+    A1 (K1)                31.3                82.2              -70.2
+    A2 (K5)               -31.3                71.5               97.2
+
+Extremwerte
+    Stab  Grösse               kleinst  x\ [\mathrm{m}]               grösst  x\ [\mathrm{m}]
+    ----  ------  --------------------  ---------------  -------------------  ---------------
+      L1       N    -82.2\ \mathrm{kN}             0.00   -75.1\ \mathrm{kN}             6.00
+      L1       V    -31.3\ \mathrm{kN}             0.00   -31.3\ \mathrm{kN}             0.00
+      L1       M  -117.7\ \mathrm{kNm}             6.00   70.2\ \mathrm{kNm}             0.00
+      L1       w    -3.58\ \mathrm{mm}             4.13    0.10\ \mathrm{mm}             0.35
+      L2       N    -55.1\ \mathrm{kN}             0.00   -17.7\ \mathrm{kN}            11.70
+      L2       V    -42.9\ \mathrm{kN}            11.70    59.8\ \mathrm{kN}             0.00
+      L2       M  -117.7\ \mathrm{kNm}             0.00   86.3\ \mathrm{kNm}             6.82
+      L2       w     0.00\ \mathrm{mm}             0.00   25.88\ \mathrm{mm}             6.43
+      L3       N    -67.7\ \mathrm{kN}             5.66   -46.4\ \mathrm{kN}             0.00
+      L3       V    -23.4\ \mathrm{kN}             5.66    -2.1\ \mathrm{kN}             0.00
+      L3       M   -90.7\ \mathrm{kNm}             5.66  -18.6\ \mathrm{kNm}             0.00
+      L3       w    -4.48\ \mathrm{mm}             3.23    0.00\ \mathrm{mm}             0.00
+      L4       N    -71.5\ \mathrm{kN}             6.00   -64.4\ \mathrm{kN}             0.00
+      L4       V     31.3\ \mathrm{kN}             0.00    31.3\ \mathrm{kN}             0.00
+      L4       M   -90.7\ \mathrm{kNm}             0.00   97.2\ \mathrm{kNm}             6.00
+      L4       w    -1.17\ \mathrm{mm}             1.16    1.67\ \mathrm{mm}             4.63
+
+Durchbiegung gegenüber den Auflagern
+    Feld  L\ [\mathrm{m}]  Stab  x\ [\mathrm{m}]  w\ [\mathrm{mm}]  L/|w|
+    ----  ---------------  ----  ---------------  ----------------  -----
+      L2            11.70    L2             6.43             25.88    452
+      L3             5.66    L3             3.23             -4.48   1261
+      L1             6.00    L1             4.13             -3.58   1677
+      L4             6.00    L4             4.63              1.67   3584
+
+Gleichgewichtsprobe (Moment um den Ursprung)
+                 Lasten     Lager  Summe
+    --------  ---------  --------  -----  ---
+    \sum F_x      0.000     0.000  0.000   kN
+    \sum F_z   -153.748   153.748  0.000   kN
+    \sum M_0  -1099.905  1099.905  0.000  kNm
+
+Kombination «GZT: Nutzlast + Wind»
+----------------------------------
+
+1.35 · Eigengewicht + 1.5 · Nutzlast + 0.6 · Wind
+
+Lastvektor (kN, kNm) und Lösung (m, rad)
+    \mathbf{F} = \begin{bmatrix} 7.851 \\ -33.01 \\ -49.72 \\ 4.602 \\ -36.37 \\ 52.41 \\ 4.467 \\ -10.51 \\ 5.030 \end{bmatrix} \qquad \mathbf{x} = \mathbf{K}^{-1} \cdot \mathbf{F} = \begin{bmatrix} 0.007157 \\ -1.034 \cdot 10^{-4} \\ -0.003377 \\ 0.009350 \\ -0.006365 \\ 0.003661 \\ 0.01550 \\ -9.951 \cdot 10^{-5} \\ -0.001529 \end{bmatrix}
+
+Verschiebungen der Knoten
+    Knoten  u_x\ [\mathrm{mm}]  u_z\ [\mathrm{mm}]  \varphi\ [\mathrm{mrad}]
+    ------  ------------------  ------------------  ------------------------
+        K1                0.00                0.00                     0.000
+        K2                7.16               -0.10                    -3.377
+        K3                9.35               -6.37                     3.661
+        K4               15.50               -0.10                    -1.529
+        K5                0.00                0.00                     0.000
+
+Schnittgrössen an den Stabenden
+    Stab  N_{a}\ [\mathrm{kN}]  V_{a}\ [\mathrm{kN}]  M_{a}\ [\mathrm{kNm}]  N_{b}\ [\mathrm{kN}]  V_{b}\ [\mathrm{kN}]  M_{b}\ [\mathrm{kNm}]
+    ----  --------------------  --------------------  ---------------------  --------------------  --------------------  ---------------------
+      L1                 -44.3                  -0.7                   -8.3                 -37.1                 -12.0                  -46.3
+      L2                 -24.0                  30.8                  -46.3                  -7.9                 -26.0                  -18.4
+      L3                 -26.9                  -3.8                  -18.4                 -40.2                 -10.2                  -58.0
+      L4                 -35.6                  21.2                  -58.0                 -42.8                  25.3                   81.6
+
+Lagerkräfte, auf das Tragwerk
+      Lager  R_x\ [\mathrm{kN}]  R_z\ [\mathrm{kN}]  M\ [\mathrm{kNm}]
+    -------  ------------------  ------------------  -----------------
+    A1 (K1)                 0.7                44.3                8.3
+    A2 (K5)               -25.3                42.8               81.6
+
+Extremwerte
+    Stab  Grösse              kleinst  x\ [\mathrm{m}]               grösst  x\ [\mathrm{m}]
+    ----  ------  -------------------  ---------------  -------------------  ---------------
+      L1       N   -44.3\ \mathrm{kN}             0.00   -37.1\ \mathrm{kN}             6.00
+      L1       V   -12.0\ \mathrm{kN}             6.00    -0.7\ \mathrm{kN}             0.00
+      L1       M  -46.3\ \mathrm{kNm}             6.00   -8.3\ \mathrm{kNm}             0.00
+      L1       w   -2.43\ \mathrm{mm}             3.47    0.00\ \mathrm{mm}             0.00
+      L2       N   -24.0\ \mathrm{kN}             0.00    -7.9\ \mathrm{kN}            11.70
+      L2       V   -26.0\ \mathrm{kN}            11.70    30.8\ \mathrm{kN}             0.00
+      L2       M  -46.3\ \mathrm{kNm}             0.00   51.4\ \mathrm{kNm}             6.34
+      L2       w    0.00\ \mathrm{mm}             0.00   16.53\ \mathrm{mm}             6.12
+      L3       N   -40.2\ \mathrm{kN}             5.66   -26.9\ \mathrm{kN}             0.00
+      L3       V   -10.2\ \mathrm{kN}             5.66    -3.8\ \mathrm{kN}             0.00
+      L3       M  -58.0\ \mathrm{kNm}             5.66  -18.4\ \mathrm{kNm}             0.00
+      L3       w   -3.62\ \mathrm{mm}             3.10    0.00\ \mathrm{mm}             0.00
+      L4       N   -42.8\ \mathrm{kN}             6.00   -35.6\ \mathrm{kN}             0.00
+      L4       V    21.2\ \mathrm{kN}             0.00    25.3\ \mathrm{kN}             6.00
+      L4       M  -58.0\ \mathrm{kNm}             0.00   81.6\ \mathrm{kNm}             6.00
+      L4       w   -0.41\ \mathrm{mm}             0.82    1.86\ \mathrm{mm}             4.39
+
+Durchbiegung gegenüber den Auflagern
+    Feld  L\ [\mathrm{m}]  Stab  x\ [\mathrm{m}]  w\ [\mathrm{mm}]  L/|w|
+    ----  ---------------  ----  ---------------  ----------------  -----
+      L2            11.70    L2             6.12             16.53    708
+      L3             5.66    L3             3.10             -3.62   1561
+      L1             6.00    L1             3.47             -2.43   2474
+      L4             6.00    L4             4.39              1.86   3231
+
+Gleichgewichtsprobe (Moment um den Ursprung)
+                Lasten    Lager  Summe
+    --------  --------  -------  -----  ---
+    \sum F_x    24.637  -24.637  0.000   kN
+    \sum F_z   -87.053   87.053  0.000   kN
+    \sum M_0  -731.392  731.392  0.000  kNm
+
+Kombination «GZT: Nutzlast + Schnee + Wind»
+-------------------------------------------
+
+1.35 · Eigengewicht + 1.5 · Nutzlast + 0.9 · Schnee + 0.6 · Wind
+
+Lastvektor (kN, kNm) und Lösung (m, rad)
+    \mathbf{F} = \begin{bmatrix} 7.851 \\ -64.21 \\ -106.9 \\ 4.602 \\ -73.24 \\ 105.8 \\ 4.467 \\ -16.19 \\ 8.812 \end{bmatrix} \qquad \mathbf{x} = \mathbf{K}^{-1} \cdot \mathbf{F} = \begin{bmatrix} 0.005834 \\ -2.104 \cdot 10^{-4} \\ -0.005587 \\ 0.01079 \\ -0.01434 \\ 0.007127 \\ 0.02473 \\ -1.797 \cdot 10^{-4} \\ -0.001955 \end{bmatrix}
+
+Verschiebungen der Knoten
+    Knoten  u_x\ [\mathrm{mm}]  u_z\ [\mathrm{mm}]  \varphi\ [\mathrm{mrad}]
+    ------  ------------------  ------------------  ------------------------
+        K1                0.00                0.00                     0.000
+        K2                5.83               -0.21                    -5.587
+        K3               10.79              -14.34                     7.127
+        K4               24.73               -0.18                    -1.955
+        K5                0.00                0.00                     0.000
+
+Schnittgrössen an den Stabenden
+    Stab  N_{a}\ [\mathrm{kN}]  V_{a}\ [\mathrm{kN}]  M_{a}\ [\mathrm{kNm}]  N_{b}\ [\mathrm{kN}]  V_{b}\ [\mathrm{kN}]  M_{b}\ [\mathrm{kNm}]
+    ----  --------------------  --------------------  ---------------------  --------------------  --------------------  ---------------------
+      L1                 -86.4                 -17.6                   28.4                 -79.3                 -29.0                 -111.2
+      L2                 -54.3                  64.6                 -111.2                 -16.9                 -50.8                  -30.6
+      L3                 -53.2                  -6.1                  -30.6                 -74.5                 -20.5                 -106.1
+      L4                 -67.2                  38.2                 -106.1                 -74.4                  42.2                  135.1
+
+Lagerkräfte, auf das Tragwerk
+      Lager  R_x\ [\mathrm{kN}]  R_z\ [\mathrm{kN}]  M\ [\mathrm{kNm}]
+    -------  ------------------  ------------------  -----------------
+    A1 (K1)                17.6                86.4              -28.4
+    A2 (K5)               -42.2                74.4              135.1
+
+Extremwerte
+    Stab  Grösse               kleinst  x\ [\mathrm{m}]               grösst  x\ [\mathrm{m}]
+    ----  ------  --------------------  ---------------  -------------------  ---------------
+      L1       N    -86.4\ \mathrm{kN}             0.00   -79.3\ \mathrm{kN}             6.00
+      L1       V    -29.0\ \mathrm{kN}             6.00   -17.6\ \mathrm{kN}             0.00
+      L1       M  -111.2\ \mathrm{kNm}             6.00   28.4\ \mathrm{kNm}             0.00
+      L1       w    -4.42\ \mathrm{mm}             3.82    0.00\ \mathrm{mm}             0.00
+      L2       N    -54.3\ \mathrm{kN}             0.00   -16.9\ \mathrm{kN}            11.70
+      L2       V    -50.8\ \mathrm{kN}            11.70    64.6\ \mathrm{kN}             0.00
+      L2       M  -111.2\ \mathrm{kNm}             0.00  100.4\ \mathrm{kNm}             6.55
+      L2       w     0.00\ \mathrm{mm}             0.00   31.37\ \mathrm{mm}             6.25
+      L3       N    -74.5\ \mathrm{kN}             5.66   -53.2\ \mathrm{kN}             0.00
+      L3       V    -20.5\ \mathrm{kN}             5.66    -6.1\ \mathrm{kN}             0.00
+      L3       M  -106.1\ \mathrm{kNm}             5.66  -30.6\ \mathrm{kNm}             0.00
+      L3       w    -6.31\ \mathrm{mm}             3.12    0.00\ \mathrm{mm}             0.00
+      L4       N    -74.4\ \mathrm{kN}             6.00   -67.2\ \mathrm{kN}             0.00
+      L4       V     38.2\ \mathrm{kN}             0.00    42.2\ \mathrm{kN}             6.00
+      L4       M  -106.1\ \mathrm{kNm}             0.00  135.1\ \mathrm{kNm}             6.00
+      L4       w    -0.95\ \mathrm{mm}             0.95    2.84\ \mathrm{mm}             4.46
+
+Durchbiegung gegenüber den Auflagern
+    Feld  L\ [\mathrm{m}]  Stab  x\ [\mathrm{m}]  w\ [\mathrm{mm}]  L/|w|
+    ----  ---------------  ----  ---------------  ----------------  -----
+      L2            11.70    L2             6.25             31.37    373
+      L3             5.66    L3             3.12             -6.31    896
+      L1             6.00    L1             3.82             -4.42   1356
+      L4             6.00    L4             4.46              2.84   2116
+
+Gleichgewichtsprobe (Moment um den Ursprung)
+                 Lasten     Lager  Summe
+    --------  ---------  --------  -----  ---
+    \sum F_x     24.637   -24.637  0.000   kN
+    \sum F_z   -160.787   160.787  0.000   kN
+    \sum M_0  -1222.005  1222.005  0.000  kNm
+
+Kombination «GZT günstig: nur ständige Lasten»
+----------------------------------------------
+
+0.8 · Eigengewicht
+
+Lastvektor (kN, kNm) und Lösung (m, rad)
+    \mathbf{F} = \begin{bmatrix} 0 \\ -6.256 \\ -7.582 \\ 0 \\ -6.134 \\ 6.250 \\ 0 \\ -4.119 \\ 1.333 \end{bmatrix} \qquad \mathbf{x} = \mathbf{K}^{-1} \cdot \mathbf{F} = \begin{bmatrix} -4.775 \cdot 10^{-4} \\ -2.031 \cdot 10^{-5} \\ -2.540 \cdot 10^{-4} \\ -2.859 \cdot 10^{-5} \\ -0.001300 \\ 4.603 \cdot 10^{-4} \\ 0.001232 \\ -2.161 \cdot 10^{-5} \\ 2.342 \cdot 10^{-6} \end{bmatrix}
+
+Verschiebungen der Knoten
+    Knoten  u_x\ [\mathrm{mm}]  u_z\ [\mathrm{mm}]  \varphi\ [\mathrm{mrad}]
+    ------  ------------------  ------------------  ------------------------
+        K1                0.00                0.00                     0.000
+        K2               -0.48               -0.02                    -0.254
+        K3               -0.03               -1.30                     0.460
+        K4                1.23               -0.02                     0.002
+        K5                0.00                0.00                     0.000
+
+Schnittgrössen an den Stabenden
+    Stab  N_{a}\ [\mathrm{kN}]  V_{a}\ [\mathrm{kN}]  M_{a}\ [\mathrm{kNm}]  N_{b}\ [\mathrm{kN}]  V_{b}\ [\mathrm{kN}]  M_{b}\ [\mathrm{kNm}]
+    ----  --------------------  --------------------  ---------------------  --------------------  --------------------  ---------------------
+      L1                 -10.1                  -2.6                    6.3                  -5.9                  -2.6                   -9.5
+      L2                  -4.5                   4.6                   -9.5                  -1.7                  -3.2                   -0.9
+      L3                  -3.6                   0.2                   -0.9                  -6.4                  -2.7                   -7.9
+      L4                  -6.4                   2.6                   -7.9                 -10.6                   2.6                    7.9
+
+Lagerkräfte, auf das Tragwerk
+      Lager  R_x\ [\mathrm{kN}]  R_z\ [\mathrm{kN}]  M\ [\mathrm{kNm}]
+    -------  ------------------  ------------------  -----------------
+    A1 (K1)                 2.6                10.1               -6.3
+    A2 (K5)                -2.6                10.6                7.9
+
+Extremwerte
+    Stab  Grösse             kleinst  x\ [\mathrm{m}]              grösst  x\ [\mathrm{m}]
+    ----  ------  ------------------  ---------------  ------------------  ---------------
+      L1       N  -10.1\ \mathrm{kN}             0.00   -5.9\ \mathrm{kN}             6.00
+      L1       V   -2.6\ \mathrm{kN}             0.00   -2.6\ \mathrm{kN}             0.00
+      L1       M  -9.5\ \mathrm{kNm}             6.00   6.3\ \mathrm{kNm}             0.00
+      L1       w  -0.26\ \mathrm{mm}             4.22   0.02\ \mathrm{mm}             0.55
+      L2       N   -4.5\ \mathrm{kN}             0.00   -1.7\ \mathrm{kN}            11.70
+      L2       V   -3.2\ \mathrm{kN}            11.70    4.6\ \mathrm{kN}             0.00
+      L2       M  -9.5\ \mathrm{kNm}             0.00   6.5\ \mathrm{kNm}             6.96
+      L2       w   0.00\ \mathrm{mm}             0.00   1.93\ \mathrm{mm}             6.52
+      L3       N   -6.4\ \mathrm{kN}             5.66   -3.6\ \mathrm{kN}             0.00
+      L3       V   -2.7\ \mathrm{kN}             5.66    0.2\ \mathrm{kN}             0.00
+      L3       M  -7.9\ \mathrm{kNm}             5.66  -0.9\ \mathrm{kNm}             0.35
+      L3       w  -0.30\ \mathrm{mm}             3.41   0.00\ \mathrm{mm}             0.00
+      L4       N  -10.6\ \mathrm{kN}             6.00   -6.4\ \mathrm{kN}             0.00
+      L4       V    2.6\ \mathrm{kN}             0.00    2.6\ \mathrm{kN}             0.00
+      L4       M  -7.9\ \mathrm{kNm}             0.00   7.9\ \mathrm{kNm}             6.00
+      L4       w  -0.12\ \mathrm{mm}             1.27   0.12\ \mathrm{mm}             4.74
+
+Durchbiegung gegenüber den Auflagern
+    Feld  L\ [\mathrm{m}]  Stab  x\ [\mathrm{m}]  w\ [\mathrm{mm}]  L/|w|
+    ----  ---------------  ----  ---------------  ----------------  -----
+      L2            11.70    L2             6.52              1.93   6071
+      L3             5.66    L3             3.41             -0.30  18717
+      L1             6.00    L1             4.22             -0.26  22713
+      L4             6.00    L4             1.27             -0.12  49816
+
+Gleichgewichtsprobe (Moment um den Ursprung)
+                Lasten    Lager  Summe
+    --------  --------  -------  -----  ---
+    \sum F_x     0.000    0.000  0.000   kN
+    \sum F_z   -20.749   20.749  0.000   kN
+    \sum M_0  -161.062  161.062  0.000  kNm
+
+Kombination «GZT günstig: Schnee»
+---------------------------------
+
+0.8 · Eigengewicht + 1.5 · Schnee
+
+Lastvektor (kN, kNm) und Lösung (m, rad)
+    \mathbf{F} = \begin{bmatrix} 0 \\ -58.25 \\ -102.9 \\ 0 \\ -67.58 \\ 95.27 \\ 0 \\ -13.57 \\ 7.635 \end{bmatrix} \qquad \mathbf{x} = \mathbf{K}^{-1} \cdot \mathbf{F} = \begin{bmatrix} -0.002683 \\ -1.987 \cdot 10^{-4} \\ -0.003937 \\ 0.002363 \\ -0.01459 \\ 0.006238 \\ 0.01661 \\ -1.553 \cdot 10^{-4} \\ -7.072 \cdot 10^{-4} \end{bmatrix}
+
+Verschiebungen der Knoten
+    Knoten  u_x\ [\mathrm{mm}]  u_z\ [\mathrm{mm}]  \varphi\ [\mathrm{mrad}]
+    ------  ------------------  ------------------  ------------------------
+        K1                0.00                0.00                     0.000
+        K2               -2.68               -0.20                    -3.937
+        K3                2.36              -14.59                     6.238
+        K4               16.61               -0.16                    -0.707
+        K5                0.00                0.00                     0.000
+
+Schnittgrössen an den Stabenden
+    Stab  N_{a}\ [\mathrm{kN}]  V_{a}\ [\mathrm{kN}]  M_{a}\ [\mathrm{kNm}]  N_{b}\ [\mathrm{kN}]  V_{b}\ [\mathrm{kN}]  M_{b}\ [\mathrm{kNm}]
+    ----  --------------------  --------------------  ---------------------  --------------------  --------------------  ---------------------
+      L1                 -80.4                 -30.9                   67.5                 -76.1                 -30.9                 -117.8
+      L2                 -55.0                  61.0                 -117.8                 -16.7                 -44.5                  -21.3
+      L3                 -47.4                  -3.7                  -21.3                 -63.6                 -19.9                  -88.1
+      L4                 -59.0                  30.9                  -88.1                 -63.3                  30.9                   97.2
+
+Lagerkräfte, auf das Tragwerk
+      Lager  R_x\ [\mathrm{kN}]  R_z\ [\mathrm{kN}]  M\ [\mathrm{kNm}]
+    -------  ------------------  ------------------  -----------------
+    A1 (K1)                30.9                80.4              -67.5
+    A2 (K5)               -30.9                63.3               97.2
+
+Extremwerte
+    Stab  Grösse               kleinst  x\ [\mathrm{m}]               grösst  x\ [\mathrm{m}]
+    ----  ------  --------------------  ---------------  -------------------  ---------------
+      L1       N    -80.4\ \mathrm{kN}             0.00   -76.1\ \mathrm{kN}             6.00
+      L1       V    -30.9\ \mathrm{kN}             0.00   -30.9\ \mathrm{kN}             0.00
+      L1       M  -117.8\ \mathrm{kNm}             6.00   67.5\ \mathrm{kNm}             0.00
+      L1       w    -3.71\ \mathrm{mm}             4.10    0.06\ \mathrm{mm}             0.27
+      L2       N    -55.0\ \mathrm{kN}             0.00   -16.7\ \mathrm{kN}            11.70
+      L2       V    -44.5\ \mathrm{kN}            11.70    61.0\ \mathrm{kN}             0.00
+      L2       M  -117.8\ \mathrm{kNm}             0.00   88.6\ \mathrm{kNm}             6.77
+      L2       w     0.00\ \mathrm{mm}             0.00   26.71\ \mathrm{mm}             6.40
+      L3       N    -63.6\ \mathrm{kN}             5.66   -47.4\ \mathrm{kN}             0.00
+      L3       V    -19.9\ \mathrm{kN}             5.66    -3.7\ \mathrm{kN}             0.00
+      L3       M   -88.1\ \mathrm{kNm}             5.66  -21.3\ \mathrm{kNm}             0.00
+      L3       w    -4.78\ \mathrm{mm}             3.18    0.00\ \mathrm{mm}             0.00
+      L4       N    -63.3\ \mathrm{kN}             6.00   -59.0\ \mathrm{kN}             0.00
+      L4       V     30.9\ \mathrm{kN}             0.00    30.9\ \mathrm{kN}             0.00
+      L4       M   -88.1\ \mathrm{kNm}             0.00   97.2\ \mathrm{kNm}             6.00
+      L4       w    -1.06\ \mathrm{mm}             1.12    1.76\ \mathrm{mm}             4.59
+
+Durchbiegung gegenüber den Auflagern
+    Feld  L\ [\mathrm{m}]  Stab  x\ [\mathrm{m}]  w\ [\mathrm{mm}]  L/|w|
+    ----  ---------------  ----  ---------------  ----------------  -----
+      L2            11.70    L2             6.40             26.71    438
+      L3             5.66    L3             3.18             -4.78   1182
+      L1             6.00    L1             4.10             -3.71   1619
+      L4             6.00    L4             4.59              1.76   3405
+
+Gleichgewichtsprobe (Moment um den Ursprung)
+                Lasten    Lager  Summe
+    --------  --------  -------  -----  ---
+    \sum F_x     0.000    0.000  0.000   kN
+    \sum F_z  -143.639  143.639  0.000   kN
+    \sum M_0  -978.751  978.751  0.000  kNm
+
+Kombination «GZT günstig: Wind»
+-------------------------------
+
+0.8 · Eigengewicht + 1.5 · Wind
+
+Lastvektor (kN, kNm) und Lösung (m, rad)
+    \mathbf{F} = \begin{bmatrix} 19.63 \\ -21.15 \\ -24.28 \\ 11.51 \\ -14.93 \\ 45.28 \\ 11.17 \\ 1.973 \\ -1.713 \end{bmatrix} \qquad \mathbf{x} = \mathbf{K}^{-1} \cdot \mathbf{F} = \begin{bmatrix} 0.02300 \\ -4.706 \cdot 10^{-5} \\ -0.004938 \\ 0.02289 \\ 2.413 \cdot 10^{-4} \\ 0.003083 \\ 0.02253 \\ -3.954 \cdot 10^{-5} \\ -0.003621 \end{bmatrix}
+
+Verschiebungen der Knoten
+    Knoten  u_x\ [\mathrm{mm}]  u_z\ [\mathrm{mm}]  \varphi\ [\mathrm{mrad}]
+    ------  ------------------  ------------------  ------------------------
+        K1                0.00                0.00                     0.000
+        K2               23.00               -0.05                    -4.938
+        K3               22.89                0.24                     3.083
+        K4               22.53               -0.04                    -3.621
+        K5                0.00                0.00                     0.000
+
+Schnittgrössen an den Stabenden
+    Stab  N_{a}\ [\mathrm{kN}]  V_{a}\ [\mathrm{kN}]  M_{a}\ [\mathrm{kNm}]  N_{b}\ [\mathrm{kN}]  V_{b}\ [\mathrm{kN}]  M_{b}\ [\mathrm{kNm}]
+    ----  --------------------  --------------------  ---------------------  --------------------  --------------------  ---------------------
+      L1                 -20.7                  31.7                  -98.1                 -16.4                   3.2                    6.5
+      L2                  -2.6                  16.5                    6.5                   0.2                 -22.9                  -31.0
+      L3                 -20.7                  -9.9                  -31.0                 -23.5                   4.5                  -46.4
+      L4                 -13.5                  19.8                  -46.4                 -17.7                  29.9                  102.8
+
+Lagerkräfte, auf das Tragwerk
+      Lager  R_x\ [\mathrm{kN}]  R_z\ [\mathrm{kN}]  M\ [\mathrm{kNm}]
+    -------  ------------------  ------------------  -----------------
+    A1 (K1)               -31.7                20.7               98.1
+    A2 (K5)               -29.9                17.7              102.8
+
+Extremwerte
+    Stab  Grösse              kleinst  x\ [\mathrm{m}]               grösst  x\ [\mathrm{m}]
+    ----  ------  -------------------  ---------------  -------------------  ---------------
+      L1       N   -20.7\ \mathrm{kN}             0.00   -16.4\ \mathrm{kN}             6.00
+      L1       V     3.2\ \mathrm{kN}             6.00    31.7\ \mathrm{kN}             0.00
+      L1       M  -98.1\ \mathrm{kNm}             0.00    6.5\ \mathrm{kNm}             6.00
+      L1       w   -3.59\ \mathrm{mm}             2.18    0.00\ \mathrm{mm}             0.00
+      L2       N    -2.6\ \mathrm{kN}             0.00     0.2\ \mathrm{kN}            11.70
+      L2       V   -22.9\ \mathrm{kN}            11.70    16.5\ \mathrm{kN}             0.00
+      L2       M  -31.0\ \mathrm{kNm}            11.70   47.0\ \mathrm{kNm}             4.90
+      L2       w    0.00\ \mathrm{mm}             0.00   16.13\ \mathrm{mm}             5.46
+      L3       N   -23.5\ \mathrm{kN}             5.66   -20.7\ \mathrm{kN}             0.00
+      L3       V    -9.9\ \mathrm{kN}             0.00     4.5\ \mathrm{kN}             5.66
+      L3       M  -50.3\ \mathrm{kNm}             3.90  -31.0\ \mathrm{kNm}             0.00
+      L3       w   -4.92\ \mathrm{mm}             2.90    0.00\ \mathrm{mm}             0.00
+      L4       N   -17.7\ \mathrm{kN}             6.00   -13.5\ \mathrm{kN}             0.00
+      L4       V    19.8\ \mathrm{kN}             0.00    29.9\ \mathrm{kN}             6.00
+      L4       M  -46.4\ \mathrm{kNm}             0.00  102.8\ \mathrm{kNm}             6.00
+      L4       w   -0.01\ \mathrm{mm}             0.11    3.16\ \mathrm{mm}             4.08
+
+Durchbiegung gegenüber den Auflagern
+    Feld  L\ [\mathrm{m}]  Stab  x\ [\mathrm{m}]  w\ [\mathrm{mm}]  L/|w|
+    ----  ---------------  ----  ---------------  ----------------  -----
+      L2            11.70    L2             5.46             16.13    726
+      L3             5.66    L3             2.90             -4.92   1150
+      L1             6.00    L1             2.18             -3.59   1673
+      L4             6.00    L4             4.08              3.16   1896
+
+Gleichgewichtsprobe (Moment um den Ursprung)
+                Lasten    Lager  Summe
+    --------  --------  -------  -----  ---
+    \sum F_x    61.591  -61.591  0.000   kN
+    \sum F_z   -38.347   38.347  0.000   kN
+    \sum M_0  -466.312  466.312  0.000  kNm
+
+Kombination «GZT günstig: Nutzlast»
+-----------------------------------
+
+0.8 · Eigengewicht + 1.5 · Nutzlast
+
+Lastvektor (kN, kNm) und Lösung (m, rad)
+    \mathbf{F} = \begin{bmatrix} 0 \\ -22.76 \\ -37.83 \\ 0 \\ -28.63 \\ 32.50 \\ 0 \\ -10.12 \\ 5.333 \end{bmatrix} \qquad \mathbf{x} = \mathbf{K}^{-1} \cdot \mathbf{F} = \begin{bmatrix} -0.001904 \\ -7.869 \cdot 10^{-5} \\ -0.001329 \\ 2.039 \cdot 10^{-4} \\ -0.006088 \\ 0.002296 \\ 0.006135 \\ -7.748 \cdot 10^{-5} \\ -8.140 \cdot 10^{-5} \end{bmatrix}
+
+Verschiebungen der Knoten
+    Knoten  u_x\ [\mathrm{mm}]  u_z\ [\mathrm{mm}]  \varphi\ [\mathrm{mrad}]
+    ------  ------------------  ------------------  ------------------------
+        K1                0.00                0.00                     0.000
+        K2               -1.90               -0.08                    -1.329
+        K3                0.20               -6.09                     2.296
+        K4                6.14               -0.08                    -0.081
+        K5                0.00                0.00                     0.000
+
+Schnittgrössen an den Stabenden
+    Stab  N_{a}\ [\mathrm{kN}]  V_{a}\ [\mathrm{kN}]  M_{a}\ [\mathrm{kNm}]  N_{b}\ [\mathrm{kN}]  V_{b}\ [\mathrm{kN}]  M_{b}\ [\mathrm{kNm}]
+    ----  --------------------  --------------------  ---------------------  --------------------  --------------------  ---------------------
+      L1                 -33.1                 -12.6                   29.2                 -28.9                 -12.6                  -46.2
+      L2                 -21.7                  22.8                  -46.2                  -7.6                 -15.9                   -5.8
+      L3                 -17.6                   0.1                   -5.8                 -29.0                 -11.2                  -37.1
+      L4                 -28.4                  12.6                  -37.1                 -32.6                  12.6                   38.2
+
+Lagerkräfte, auf das Tragwerk
+      Lager  R_x\ [\mathrm{kN}]  R_z\ [\mathrm{kN}]  M\ [\mathrm{kNm}]
+    -------  ------------------  ------------------  -----------------
+    A1 (K1)                12.6                33.1              -29.2
+    A2 (K5)               -12.6                32.6               38.2
+
+Extremwerte
+    Stab  Grösse              kleinst  x\ [\mathrm{m}]              grösst  x\ [\mathrm{m}]
+    ----  ------  -------------------  ---------------  ------------------  ---------------
+      L1       N   -33.1\ \mathrm{kN}             0.00  -28.9\ \mathrm{kN}             6.00
+      L1       V   -12.6\ \mathrm{kN}             0.00  -12.6\ \mathrm{kN}             0.00
+      L1       M  -46.2\ \mathrm{kNm}             6.00  29.2\ \mathrm{kNm}             0.00
+      L1       w   -1.33\ \mathrm{mm}             4.18   0.07\ \mathrm{mm}             0.46
+      L2       N   -21.7\ \mathrm{kN}             0.00   -7.6\ \mathrm{kN}            11.70
+      L2       V   -15.9\ \mathrm{kN}            11.70   22.8\ \mathrm{kN}             0.00
+      L2       M  -46.2\ \mathrm{kNm}             0.00  32.6\ \mathrm{kNm}             6.89
+      L2       w    0.00\ \mathrm{mm}             0.00   9.69\ \mathrm{mm}             6.47
+      L3       N   -29.0\ \mathrm{kN}             5.66  -17.6\ \mathrm{kN}             0.00
+      L3       V   -11.2\ \mathrm{kN}             5.66    0.1\ \mathrm{kN}             0.00
+      L3       M  -37.1\ \mathrm{kNm}             5.66  -5.8\ \mathrm{kNm}             0.05
+      L3       w   -1.59\ \mathrm{mm}             3.32   0.00\ \mathrm{mm}             0.00
+      L4       N   -32.6\ \mathrm{kN}             6.00  -28.4\ \mathrm{kN}             0.00
+      L4       V    12.6\ \mathrm{kN}             0.00   12.6\ \mathrm{kN}             0.00
+      L4       M  -37.1\ \mathrm{kNm}             0.00  38.2\ \mathrm{kNm}             6.00
+      L4       w   -0.53\ \mathrm{mm}             1.23   0.61\ \mathrm{mm}             4.69
+
+Durchbiegung gegenüber den Auflagern
+    Feld  L\ [\mathrm{m}]  Stab  x\ [\mathrm{m}]  w\ [\mathrm{mm}]  L/|w|
+    ----  ---------------  ----  ---------------  ----------------  -----
+      L2            11.70    L2             6.47              9.69   1208
+      L3             5.66    L3             3.32             -1.59   3555
+      L1             6.00    L1             4.18             -1.33   4504
+      L4             6.00    L4             4.69              0.61   9867
+
+Gleichgewichtsprobe (Moment um den Ursprung)
+                Lasten    Lager  Summe
+    --------  --------  -------  -----  ---
+    \sum F_x     0.000    0.000  0.000   kN
+    \sum F_z   -65.749   65.749  0.000   kN
+    \sum M_0  -498.562  498.562  0.000  kNm
+
+Kombination «GZT günstig: Schnee + Wind»
+----------------------------------------
+
+0.8 · Eigengewicht + 1.5 · Schnee + 0.6 · Wind
+
+Lastvektor (kN, kNm) und Lösung (m, rad)
+    \mathbf{F} = \begin{bmatrix} 7.851 \\ -64.20 \\ -109.6 \\ 4.602 \\ -71.10 \\ 110.9 \\ 4.467 \\ -11.14 \\ 6.416 \end{bmatrix} \qquad \mathbf{x} = \mathbf{K}^{-1} \cdot \mathbf{F} = \begin{bmatrix} 0.006707 \\ -2.094 \cdot 10^{-4} \\ -0.005810 \\ 0.01153 \\ -0.01398 \\ 0.007287 \\ 0.02513 \\ -1.624 \cdot 10^{-4} \\ -0.002156 \end{bmatrix}
+
+Verschiebungen der Knoten
+    Knoten  u_x\ [\mathrm{mm}]  u_z\ [\mathrm{mm}]  \varphi\ [\mathrm{mrad}]
+    ------  ------------------  ------------------  ------------------------
+        K1                0.00                0.00                     0.000
+        K2                6.71               -0.21                    -5.810
+        K3               11.53              -13.98                     7.287
+        K4               25.13               -0.16                    -2.156
+        K5                0.00                0.00                     0.000
+
+Schnittgrössen an den Stabenden
+    Stab  N_{a}\ [\mathrm{kN}]  V_{a}\ [\mathrm{kN}]  M_{a}\ [\mathrm{kNm}]  N_{b}\ [\mathrm{kN}]  V_{b}\ [\mathrm{kN}]  M_{b}\ [\mathrm{kNm}]
+    ----  --------------------  --------------------  ---------------------  --------------------  --------------------  ---------------------
+      L1                 -84.6                 -17.2                   25.7                 -80.3                 -28.5                 -111.4
+      L2                 -54.3                  65.8                 -111.4                 -15.9                 -52.4                  -33.3
+      L3                 -54.2                  -7.8                  -33.3                 -70.4                 -17.1                 -103.5
+      L4                 -61.9                  37.7                 -103.5                 -66.1                  41.8                  135.1
+
+Lagerkräfte, auf das Tragwerk
+      Lager  R_x\ [\mathrm{kN}]  R_z\ [\mathrm{kN}]  M\ [\mathrm{kNm}]
+    -------  ------------------  ------------------  -----------------
+    A1 (K1)                17.2                84.6              -25.7
+    A2 (K5)               -41.8                66.1              135.1
+
+Extremwerte
+    Stab  Grösse               kleinst  x\ [\mathrm{m}]               grösst  x\ [\mathrm{m}]
+    ----  ------  --------------------  ---------------  -------------------  ---------------
+      L1       N    -84.6\ \mathrm{kN}             0.00   -80.3\ \mathrm{kN}             6.00
+      L1       V    -28.5\ \mathrm{kN}             6.00   -17.2\ \mathrm{kN}             0.00
+      L1       M  -111.4\ \mathrm{kNm}             6.00   25.7\ \mathrm{kNm}             0.00
+      L1       w    -4.57\ \mathrm{mm}             3.79    0.00\ \mathrm{mm}             0.00
+      L2       N    -54.3\ \mathrm{kN}             0.00   -15.9\ \mathrm{kN}            11.70
+      L2       V    -52.4\ \mathrm{kN}            11.70    65.8\ \mathrm{kN}             0.00
+      L2       M  -111.4\ \mathrm{kNm}             0.00  102.7\ \mathrm{kNm}             6.51
+      L2       w     0.00\ \mathrm{mm}             0.00   32.21\ \mathrm{mm}             6.23
+      L3       N    -70.4\ \mathrm{kN}             5.66   -54.2\ \mathrm{kN}             0.00
+      L3       V    -17.1\ \mathrm{kN}             5.66    -7.8\ \mathrm{kN}             0.00
+      L3       M  -103.5\ \mathrm{kNm}             5.66  -33.3\ \mathrm{kNm}             0.00
+      L3       w    -6.62\ \mathrm{mm}             3.09    0.00\ \mathrm{mm}             0.00
+      L4       N    -66.1\ \mathrm{kN}             6.00   -61.9\ \mathrm{kN}             0.00
+      L4       V     37.7\ \mathrm{kN}             0.00    41.8\ \mathrm{kN}             6.00
+      L4       M  -103.5\ \mathrm{kNm}             0.00  135.1\ \mathrm{kNm}             6.00
+      L4       w    -0.86\ \mathrm{mm}             0.90    2.93\ \mathrm{mm}             4.44
+
+Durchbiegung gegenüber den Auflagern
+    Feld  L\ [\mathrm{m}]  Stab  x\ [\mathrm{m}]  w\ [\mathrm{mm}]  L/|w|
+    ----  ---------------  ----  ---------------  ----------------  -----
+      L2            11.70    L2             6.23             32.21    363
+      L3             5.66    L3             3.09             -6.62    855
+      L1             6.00    L1             3.79             -4.57   1314
+      L4             6.00    L4             4.44              2.93   2046
+
+Gleichgewichtsprobe (Moment um den Ursprung)
+                 Lasten     Lager  Summe
+    --------  ---------  --------  -----  ---
+    \sum F_x     24.637   -24.637  0.000   kN
+    \sum F_z   -150.678   150.678  0.000   kN
+    \sum M_0  -1100.851  1100.851  0.000  kNm
+
+Kombination «GZT günstig: Wind + Schnee»
+----------------------------------------
+
+0.8 · Eigengewicht + 1.5 · Wind + 0.9 · Schnee
+
+Lastvektor (kN, kNm) und Lösung (m, rad)
+    \mathbf{F} = \begin{bmatrix} 19.63 \\ -52.34 \\ -81.47 \\ 11.51 \\ -51.80 \\ 98.69 \\ 11.17 \\ -3.699 \\ 2.068 \end{bmatrix} \qquad \mathbf{x} = \mathbf{K}^{-1} \cdot \mathbf{F} = \begin{bmatrix} 0.02167 \\ -1.541 \cdot 10^{-4} \\ -0.007147 \\ 0.02432 \\ -0.007736 \\ 0.006549 \\ 0.03176 \\ -1.197 \cdot 10^{-4} \\ -0.004047 \end{bmatrix}
+
+Verschiebungen der Knoten
+    Knoten  u_x\ [\mathrm{mm}]  u_z\ [\mathrm{mm}]  \varphi\ [\mathrm{mrad}]
+    ------  ------------------  ------------------  ------------------------
+        K1                0.00                0.00                     0.000
+        K2               21.67               -0.15                    -7.147
+        K3               24.32               -7.74                     6.549
+        K4               31.76               -0.12                    -4.047
+        K5                0.00                0.00                     0.000
+
+Schnittgrössen an den Stabenden
+    Stab  N_{a}\ [\mathrm{kN}]  V_{a}\ [\mathrm{kN}]  M_{a}\ [\mathrm{kNm}]  N_{b}\ [\mathrm{kN}]  V_{b}\ [\mathrm{kN}]  M_{b}\ [\mathrm{kNm}]
+    ----  --------------------  --------------------  ---------------------  --------------------  --------------------  ---------------------
+      L1                 -62.8                  14.7                  -61.4                 -58.6                 -13.7                  -58.4
+      L2                 -32.9                  50.3                  -58.4                  -8.8                 -47.7                  -43.2
+      L3                 -47.0                 -12.3                  -43.2                 -57.8                  -5.9                  -94.5
+      L4                 -45.0                  36.7                  -94.5                 -49.3                  46.9                  156.4
+
+Lagerkräfte, auf das Tragwerk
+      Lager  R_x\ [\mathrm{kN}]  R_z\ [\mathrm{kN}]  M\ [\mathrm{kNm}]
+    -------  ------------------  ------------------  -----------------
+    A1 (K1)               -14.7                62.8               61.4
+    A2 (K5)               -46.9                49.3              156.4
+
+Extremwerte
+    Stab  Grösse              kleinst  x\ [\mathrm{m}]               grösst  x\ [\mathrm{m}]
+    ----  ------  -------------------  ---------------  -------------------  ---------------
+      L1       N   -62.8\ \mathrm{kN}             0.00   -58.6\ \mathrm{kN}             6.00
+      L1       V   -13.7\ \mathrm{kN}             6.00    14.7\ \mathrm{kN}             0.00
+      L1       M  -61.4\ \mathrm{kNm}             0.00  -38.6\ \mathrm{kNm}             3.10
+      L1       w   -4.94\ \mathrm{mm}             2.98    0.00\ \mathrm{mm}             0.00
+      L2       N   -32.9\ \mathrm{kN}             0.00    -8.8\ \mathrm{kN}            11.70
+      L2       V   -47.7\ \mathrm{kN}            11.70    50.3\ \mathrm{kN}             0.00
+      L2       M  -58.4\ \mathrm{kNm}             0.00   92.8\ \mathrm{kNm}             6.01
+      L2       w    0.00\ \mathrm{mm}             0.00   30.73\ \mathrm{mm}             5.93
+      L3       N   -57.8\ \mathrm{kN}             5.66   -47.0\ \mathrm{kN}             0.00
+      L3       V   -12.3\ \mathrm{kN}             0.00    -5.9\ \mathrm{kN}             5.66
+      L3       M  -94.5\ \mathrm{kNm}             5.66  -43.2\ \mathrm{kNm}             0.00
+      L3       w   -7.60\ \mathrm{mm}             2.99    0.00\ \mathrm{mm}             0.00
+      L4       N   -49.3\ \mathrm{kN}             6.00   -45.0\ \mathrm{kN}             0.00
+      L4       V    36.7\ \mathrm{kN}             0.00    46.9\ \mathrm{kN}             6.00
+      L4       M  -94.5\ \mathrm{kNm}             0.00  156.4\ \mathrm{kNm}             6.00
+      L4       w   -0.34\ \mathrm{mm}             0.57    4.10\ \mathrm{mm}             4.25
+
+Durchbiegung gegenüber den Auflagern
+    Feld  L\ [\mathrm{m}]  Stab  x\ [\mathrm{m}]  w\ [\mathrm{mm}]  L/|w|
+    ----  ---------------  ----  ---------------  ----------------  -----
+      L2            11.70    L2             5.93             30.73    381
+      L3             5.66    L3             2.99             -7.60    745
+      L1             6.00    L1             2.98             -4.94   1214
+      L4             6.00    L4             4.25              4.10   1465
+
+Gleichgewichtsprobe (Moment um den Ursprung)
+                Lasten    Lager  Summe
+    --------  --------  -------  -----  ---
+    \sum F_x    61.591  -61.591  0.000   kN
+    \sum F_z  -112.081  112.081  0.000   kN
+    \sum M_0  -956.926  956.926  0.000  kNm
+
+Kombination «GZT günstig: Nutzlast + Schnee»
+--------------------------------------------
+
+0.8 · Eigengewicht + 1.5 · Nutzlast + 0.9 · Schnee
+
+Lastvektor (kN, kNm) und Lösung (m, rad)
+    \mathbf{F} = \begin{bmatrix} 0 \\ -53.95 \\ -95.02 \\ 0 \\ -65.50 \\ 85.91 \\ 0 \\ -15.79 \\ 9.114 \end{bmatrix} \qquad \mathbf{x} = \mathbf{K}^{-1} \cdot \mathbf{F} = \begin{bmatrix} -0.003227 \\ -1.857 \cdot 10^{-4} \\ -0.003539 \\ 0.001639 \\ -0.01406 \\ 0.005762 \\ 0.01536 \\ -1.577 \cdot 10^{-4} \\ -5.071 \cdot 10^{-4} \end{bmatrix}
+
+Verschiebungen der Knoten
+    Knoten  u_x\ [\mathrm{mm}]  u_z\ [\mathrm{mm}]  \varphi\ [\mathrm{mrad}]
+    ------  ------------------  ------------------  ------------------------
+        K1                0.00                0.00                     0.000
+        K2               -3.23               -0.19                    -3.539
+        K3                1.64              -14.06                     5.762
+        K4               15.36               -0.16                    -0.507
+        K5                0.00                0.00                     0.000
+
+Schnittgrössen an den Stabenden
+    Stab  N_{a}\ [\mathrm{kN}]  V_{a}\ [\mathrm{kN}]  M_{a}\ [\mathrm{kNm}]  N_{b}\ [\mathrm{kN}]  V_{b}\ [\mathrm{kN}]  M_{b}\ [\mathrm{kNm}]
+    ----  --------------------  --------------------  ---------------------  --------------------  --------------------  ---------------------
+      L1                 -75.3                 -29.5                   65.9                 -71.0                 -29.5                 -111.1
+      L2                 -52.0                  56.7                 -111.1                 -16.6                 -40.8                  -18.0
+      L3                 -43.9                  -2.2                  -18.0                 -63.3                 -21.6                  -85.2
+      L4                 -60.0                  29.5                  -85.2                 -64.2                  29.5                   91.7
+
+Lagerkräfte, auf das Tragwerk
+      Lager  R_x\ [\mathrm{kN}]  R_z\ [\mathrm{kN}]  M\ [\mathrm{kNm}]
+    -------  ------------------  ------------------  -----------------
+    A1 (K1)                29.5                75.3              -65.9
+    A2 (K5)               -29.5                64.2               91.7
+
+Extremwerte
+    Stab  Grösse               kleinst  x\ [\mathrm{m}]               grösst  x\ [\mathrm{m}]
+    ----  ------  --------------------  ---------------  -------------------  ---------------
+      L1       N    -75.3\ \mathrm{kN}             0.00   -71.0\ \mathrm{kN}             6.00
+      L1       V    -29.5\ \mathrm{kN}             0.00   -29.5\ \mathrm{kN}             0.00
+      L1       M  -111.1\ \mathrm{kNm}             6.00   65.9\ \mathrm{kNm}             0.00
+      L1       w    -3.40\ \mathrm{mm}             4.13    0.09\ \mathrm{mm}             0.34
+      L2       N    -52.0\ \mathrm{kN}             0.00   -16.6\ \mathrm{kN}            11.70
+      L2       V    -40.8\ \mathrm{kN}            11.70    56.7\ \mathrm{kN}             0.00
+      L2       M  -111.1\ \mathrm{kNm}             0.00   81.8\ \mathrm{kNm}             6.81
+      L2       w     0.00\ \mathrm{mm}             0.00   24.55\ \mathrm{mm}             6.42
+      L3       N    -63.3\ \mathrm{kN}             5.66   -43.9\ \mathrm{kN}             0.00
+      L3       V    -21.6\ \mathrm{kN}             5.66    -2.2\ \mathrm{kN}             0.00
+      L3       M   -85.2\ \mathrm{kNm}             5.66  -18.0\ \mathrm{kNm}             0.00
+      L3       w    -4.28\ \mathrm{mm}             3.22    0.00\ \mathrm{mm}             0.00
+      L4       N    -64.2\ \mathrm{kN}             6.00   -60.0\ \mathrm{kN}             0.00
+      L4       V     29.5\ \mathrm{kN}             0.00    29.5\ \mathrm{kN}             0.00
+      L4       M   -85.2\ \mathrm{kNm}             0.00   91.7\ \mathrm{kNm}             6.00
+      L4       w    -1.09\ \mathrm{mm}             1.15    1.59\ \mathrm{mm}             4.63
+
+Durchbiegung gegenüber den Auflagern
+    Feld  L\ [\mathrm{m}]  Stab  x\ [\mathrm{m}]  w\ [\mathrm{mm}]  L/|w|
+    ----  ---------------  ----  ---------------  ----------------  -----
+      L2            11.70    L2             6.42             24.55    477
+      L3             5.66    L3             3.22             -4.28   1322
+      L1             6.00    L1             4.13             -3.40   1767
+      L4             6.00    L4             4.63              1.59   3766
+
+Gleichgewichtsprobe (Moment um den Ursprung)
+                Lasten    Lager  Summe
+    --------  --------  -------  -----  ---
+    \sum F_x     0.000    0.000  0.000   kN
+    \sum F_z  -139.483  139.483  0.000   kN
+    \sum M_0  -989.175  989.175  0.000  kNm
+
+Kombination «GZT günstig: Nutzlast + Wind»
+------------------------------------------
+
+0.8 · Eigengewicht + 1.5 · Nutzlast + 0.6 · Wind
+
+Lastvektor (kN, kNm) und Lösung (m, rad)
+    \mathbf{F} = \begin{bmatrix} 7.851 \\ -28.71 \\ -44.51 \\ 4.602 \\ -32.15 \\ 48.11 \\ 4.467 \\ -7.682 \\ 4.114 \end{bmatrix} \qquad \mathbf{x} = \mathbf{K}^{-1} \cdot \mathbf{F} = \begin{bmatrix} 0.007486 \\ -8.939 \cdot 10^{-5} \\ -0.003202 \\ 0.009370 \\ -0.005472 \\ 0.003345 \\ 0.01465 \\ -8.466 \cdot 10^{-5} \\ -0.001531 \end{bmatrix}
+
+Verschiebungen der Knoten
+    Knoten  u_x\ [\mathrm{mm}]  u_z\ [\mathrm{mm}]  \varphi\ [\mathrm{mrad}]
+    ------  ------------------  ------------------  ------------------------
+        K1                0.00                0.00                     0.000
+        K2                7.49               -0.09                    -3.202
+        K3                9.37               -5.47                     3.345
+        K4               14.65               -0.08                    -1.531
+        K5                0.00                0.00                     0.000
+
+Schnittgrössen an den Stabenden
+    Stab  N_{a}\ [\mathrm{kN}]  V_{a}\ [\mathrm{kN}]  M_{a}\ [\mathrm{kNm}]  N_{b}\ [\mathrm{kN}]  V_{b}\ [\mathrm{kN}]  M_{b}\ [\mathrm{kNm}]
+    ----  --------------------  --------------------  ---------------------  --------------------  --------------------  ---------------------
+      L1                 -37.3                   1.2                  -12.6                 -33.1                 -10.2                  -39.7
+      L2                 -20.9                  27.6                  -39.7                  -6.8                 -23.9                  -17.8
+      L3                 -24.5                  -3.9                  -17.8                 -35.8                  -8.4                  -52.5
+      L4                 -31.2                  19.4                  -52.5                 -35.5                  23.5                   76.1
+
+Lagerkräfte, auf das Tragwerk
+      Lager  R_x\ [\mathrm{kN}]  R_z\ [\mathrm{kN}]  M\ [\mathrm{kNm}]
+    -------  ------------------  ------------------  -----------------
+    A1 (K1)                -1.2                37.3               12.6
+    A2 (K5)               -23.5                35.5               76.1
+
+Extremwerte
+    Stab  Grösse              kleinst  x\ [\mathrm{m}]               grösst  x\ [\mathrm{m}]
+    ----  ------  -------------------  ---------------  -------------------  ---------------
+      L1       N   -37.3\ \mathrm{kN}             0.00   -33.1\ \mathrm{kN}             6.00
+      L1       V   -10.2\ \mathrm{kN}             6.00     1.2\ \mathrm{kN}             0.00
+      L1       M  -39.7\ \mathrm{kNm}             6.00  -12.2\ \mathrm{kNm}             0.61
+      L1       w   -2.27\ \mathrm{mm}             3.37    0.00\ \mathrm{mm}             0.00
+      L2       N   -20.9\ \mathrm{kN}             0.00    -6.8\ \mathrm{kN}            11.70
+      L2       V   -23.9\ \mathrm{kN}            11.70    27.6\ \mathrm{kN}             0.00
+      L2       M  -39.7\ \mathrm{kNm}             0.00   47.0\ \mathrm{kNm}             6.28
+      L2       w    0.00\ \mathrm{mm}             0.00   15.21\ \mathrm{mm}             6.08
+      L3       N   -35.8\ \mathrm{kN}             5.66   -24.5\ \mathrm{kN}             0.00
+      L3       V    -8.4\ \mathrm{kN}             5.66    -3.9\ \mathrm{kN}             0.00
+      L3       M  -52.5\ \mathrm{kNm}             5.66  -17.8\ \mathrm{kNm}             0.00
+      L3       w   -3.42\ \mathrm{mm}             3.08    0.00\ \mathrm{mm}             0.00
+      L4       N   -35.5\ \mathrm{kN}             6.00   -31.2\ \mathrm{kN}             0.00
+      L4       V    19.4\ \mathrm{kN}             0.00    23.5\ \mathrm{kN}             6.00
+      L4       M  -52.5\ \mathrm{kNm}             0.00   76.1\ \mathrm{kNm}             6.00
+      L4       w   -0.34\ \mathrm{mm}             0.78    1.78\ \mathrm{mm}             4.36
+
+Durchbiegung gegenüber den Auflagern
+    Feld  L\ [\mathrm{m}]  Stab  x\ [\mathrm{m}]  w\ [\mathrm{mm}]  L/|w|
+    ----  ---------------  ----  ---------------  ----------------  -----
+      L2            11.70    L2             6.08             15.21    769
+      L3             5.66    L3             3.08             -3.42   1654
+      L1             6.00    L1             3.37             -2.27   2646
+      L4             6.00    L4             4.36              1.78   3370
+
+Gleichgewichtsprobe (Moment um den Ursprung)
+                Lasten    Lager  Summe
+    --------  --------  -------  -----  ---
+    \sum F_x    24.637  -24.637  0.000   kN
+    \sum F_z   -72.788   72.788  0.000   kN
+    \sum M_0  -620.662  620.662  0.000  kNm
+
+Kombination «GZT günstig: Nutzlast + Schnee + Wind»
+---------------------------------------------------
+
+0.8 · Eigengewicht + 1.5 · Nutzlast + 0.9 · Schnee + 0.6 · Wind
+
+Lastvektor (kN, kNm) und Lösung (m, rad)
+    \mathbf{F} = \begin{bmatrix} 7.851 \\ -59.91 \\ -101.7 \\ 4.602 \\ -69.02 \\ 101.5 \\ 4.467 \\ -13.35 \\ 7.895 \end{bmatrix} \qquad \mathbf{x} = \mathbf{K}^{-1} \cdot \mathbf{F} = \begin{bmatrix} 0.006163 \\ -1.964 \cdot 10^{-4} \\ -0.005412 \\ 0.01080 \\ -0.01345 \\ 0.006811 \\ 0.02388 \\ -1.649 \cdot 10^{-4} \\ -0.001956 \end{bmatrix}
+
+Verschiebungen der Knoten
+    Knoten  u_x\ [\mathrm{mm}]  u_z\ [\mathrm{mm}]  \varphi\ [\mathrm{mrad}]
+    ------  ------------------  ------------------  ------------------------
+        K1                0.00                0.00                     0.000
+        K2                6.16               -0.20                    -5.412
+        K3               10.80              -13.45                     6.811
+        K4               23.88               -0.16                    -1.956
+        K5                0.00                0.00                     0.000
+
+Schnittgrössen an den Stabenden
+    Stab  N_{a}\ [\mathrm{kN}]  V_{a}\ [\mathrm{kN}]  M_{a}\ [\mathrm{kNm}]  N_{b}\ [\mathrm{kN}]  V_{b}\ [\mathrm{kN}]  M_{b}\ [\mathrm{kNm}]
+    ----  --------------------  --------------------  ---------------------  --------------------  --------------------  ---------------------
+      L1                 -79.5                 -15.8                   24.1                 -75.2                 -27.1                 -104.7
+      L2                 -51.2                  61.4                 -104.7                 -15.8                 -48.7                  -30.0
+      L3                 -50.8                  -6.3                  -30.0                 -70.1                 -18.7                 -100.6
+      L4                 -62.8                  36.4                 -100.6                 -67.0                  40.4                  129.7
+
+Lagerkräfte, auf das Tragwerk
+      Lager  R_x\ [\mathrm{kN}]  R_z\ [\mathrm{kN}]  M\ [\mathrm{kNm}]
+    -------  ------------------  ------------------  -----------------
+    A1 (K1)                15.8                79.5              -24.1
+    A2 (K5)               -40.4                67.0              129.7
+
+Extremwerte
+    Stab  Grösse               kleinst  x\ [\mathrm{m}]               grösst  x\ [\mathrm{m}]
+    ----  ------  --------------------  ---------------  -------------------  ---------------
+      L1       N    -79.5\ \mathrm{kN}             0.00   -75.2\ \mathrm{kN}             6.00
+      L1       V    -27.1\ \mathrm{kN}             6.00   -15.8\ \mathrm{kN}             0.00
+      L1       M  -104.7\ \mathrm{kNm}             6.00   24.1\ \mathrm{kNm}             0.00
+      L1       w    -4.25\ \mathrm{mm}             3.80    0.00\ \mathrm{mm}             0.00
+      L2       N    -51.2\ \mathrm{kN}             0.00   -15.8\ \mathrm{kN}            11.70
+      L2       V    -48.7\ \mathrm{kN}            11.70    61.4\ \mathrm{kN}             0.00
+      L2       M  -104.7\ \mathrm{kNm}             0.00   95.9\ \mathrm{kNm}             6.53
+      L2       w     0.00\ \mathrm{mm}             0.00   30.05\ \mathrm{mm}             6.24
+      L3       N    -70.1\ \mathrm{kN}             5.66   -50.8\ \mathrm{kN}             0.00
+      L3       V    -18.7\ \mathrm{kN}             5.66    -6.3\ \mathrm{kN}             0.00
+      L3       M  -100.6\ \mathrm{kNm}             5.66  -30.0\ \mathrm{kNm}             0.00
+      L3       w    -6.11\ \mathrm{mm}             3.11    0.00\ \mathrm{mm}             0.00
+      L4       N    -67.0\ \mathrm{kN}             6.00   -62.8\ \mathrm{kN}             0.00
+      L4       V     36.4\ \mathrm{kN}             0.00    40.4\ \mathrm{kN}             6.00
+      L4       M  -100.6\ \mathrm{kNm}             0.00  129.7\ \mathrm{kNm}             6.00
+      L4       w    -0.88\ \mathrm{mm}             0.93    2.76\ \mathrm{mm}             4.45
+
+Durchbiegung gegenüber den Auflagern
+    Feld  L\ [\mathrm{m}]  Stab  x\ [\mathrm{m}]  w\ [\mathrm{mm}]  L/|w|
+    ----  ---------------  ----  ---------------  ----------------  -----
+      L2            11.70    L2             6.24             30.05    389
+      L3             5.66    L3             3.11             -6.11    926
+      L1             6.00    L1             3.80             -4.25   1412
+      L4             6.00    L4             4.45              2.76   2176
+
+Gleichgewichtsprobe (Moment um den Ursprung)
+                 Lasten     Lager  Summe
+    --------  ---------  --------  -----  ---
+    \sum F_x     24.637   -24.637  0.000   kN
+    \sum F_z   -146.522   146.522  0.000   kN
+    \sum M_0  -1111.276  1111.276  0.000  kNm
+
+Kombination «GZG selten: nur ständige Lasten»
+---------------------------------------------
+
+1 · Eigengewicht
+
+Lastvektor (kN, kNm) und Lösung (m, rad)
+    \mathbf{F} = \begin{bmatrix} 0 \\ -7.820 \\ -9.478 \\ 0 \\ -7.668 \\ 7.812 \\ 0 \\ -5.148 \\ 1.666 \end{bmatrix} \qquad \mathbf{x} = \mathbf{K}^{-1} \cdot \mathbf{F} = \begin{bmatrix} -5.969 \cdot 10^{-4} \\ -2.539 \cdot 10^{-5} \\ -3.175 \cdot 10^{-4} \\ -3.574 \cdot 10^{-5} \\ -0.001624 \\ 5.754 \cdot 10^{-4} \\ 0.001541 \\ -2.701 \cdot 10^{-5} \\ 2.928 \cdot 10^{-6} \end{bmatrix}
+
+Verschiebungen der Knoten
+    Knoten  u_x\ [\mathrm{mm}]  u_z\ [\mathrm{mm}]  \varphi\ [\mathrm{mrad}]
+    ------  ------------------  ------------------  ------------------------
+        K1                0.00                0.00                     0.000
+        K2               -0.60               -0.03                    -0.317
+        K3               -0.04               -1.62                     0.575
+        K4                1.54               -0.03                     0.003
+        K5                0.00                0.00                     0.000
+
+Schnittgrössen an den Stabenden
+    Stab  N_{a}\ [\mathrm{kN}]  V_{a}\ [\mathrm{kN}]  M_{a}\ [\mathrm{kNm}]  N_{b}\ [\mathrm{kN}]  V_{b}\ [\mathrm{kN}]  M_{b}\ [\mathrm{kNm}]
+    ----  --------------------  --------------------  ---------------------  --------------------  --------------------  ---------------------
+      L1                 -12.6                  -3.3                    7.9                  -7.3                  -3.3                  -11.9
+      L2                  -5.6                   5.8                  -11.9                  -2.1                  -3.9                   -1.2
+      L3                  -4.4                   0.2                   -1.2                  -8.0                  -3.3                   -9.9
+      L4                  -8.0                   3.3                   -9.9                 -13.3                   3.3                    9.9
+
+Lagerkräfte, auf das Tragwerk
+      Lager  R_x\ [\mathrm{kN}]  R_z\ [\mathrm{kN}]  M\ [\mathrm{kNm}]
+    -------  ------------------  ------------------  -----------------
+    A1 (K1)                 3.3                12.6               -7.9
+    A2 (K5)                -3.3                13.3                9.9
+
+Extremwerte
+    Stab  Grösse              kleinst  x\ [\mathrm{m}]              grösst  x\ [\mathrm{m}]
+    ----  ------  -------------------  ---------------  ------------------  ---------------
+      L1       N   -12.6\ \mathrm{kN}             0.00   -7.3\ \mathrm{kN}             6.00
+      L1       V    -3.3\ \mathrm{kN}             0.00   -3.3\ \mathrm{kN}             0.00
+      L1       M  -11.9\ \mathrm{kNm}             6.00   7.9\ \mathrm{kNm}             0.00
+      L1       w   -0.33\ \mathrm{mm}             4.22   0.03\ \mathrm{mm}             0.55
+      L2       N    -5.6\ \mathrm{kN}             0.00   -2.1\ \mathrm{kN}            11.70
+      L2       V    -3.9\ \mathrm{kN}            11.70    5.8\ \mathrm{kN}             0.00
+      L2       M  -11.9\ \mathrm{kNm}             0.00   8.2\ \mathrm{kNm}             6.96
+      L2       w    0.00\ \mathrm{mm}             0.00   2.41\ \mathrm{mm}             6.52
+      L3       N    -8.0\ \mathrm{kN}             5.66   -4.4\ \mathrm{kN}             0.00
+      L3       V    -3.3\ \mathrm{kN}             5.66    0.2\ \mathrm{kN}             0.00
+      L3       M   -9.9\ \mathrm{kNm}             5.66  -1.1\ \mathrm{kNm}             0.35
+      L3       w   -0.38\ \mathrm{mm}             3.41   0.00\ \mathrm{mm}             0.00
+      L4       N   -13.3\ \mathrm{kN}             6.00   -8.0\ \mathrm{kN}             0.00
+      L4       V     3.3\ \mathrm{kN}             0.00    3.3\ \mathrm{kN}             0.00
+      L4       M   -9.9\ \mathrm{kNm}             0.00   9.9\ \mathrm{kNm}             6.00
+      L4       w   -0.15\ \mathrm{mm}             1.27   0.15\ \mathrm{mm}             4.74
+
+Durchbiegung gegenüber den Auflagern
+    Feld  L\ [\mathrm{m}]  Stab  x\ [\mathrm{m}]  w\ [\mathrm{mm}]  L/|w|
+    ----  ---------------  ----  ---------------  ----------------  -----
+      L2            11.70    L2             6.52              2.41   4857
+      L3             5.66    L3             3.41             -0.38  14974
+      L1             6.00    L1             4.22             -0.33  18171
+      L4             6.00    L4             1.27             -0.15  39853
+
+Gleichgewichtsprobe (Moment um den Ursprung)
+                Lasten    Lager  Summe
+    --------  --------  -------  -----  ---
+    \sum F_x     0.000    0.000  0.000   kN
+    \sum F_z   -25.936   25.936  0.000   kN
+    \sum M_0  -201.327  201.327  0.000  kNm
+
+Kombination «GZG selten: Schnee»
+--------------------------------
+
+1 · Eigengewicht + 1 · Schnee
+
+Lastvektor (kN, kNm) und Lösung (m, rad)
+    \mathbf{F} = \begin{bmatrix} 0 \\ -42.48 \\ -73.02 \\ 0 \\ -48.63 \\ 67.16 \\ 0 \\ -11.45 \\ 5.867 \end{bmatrix} \qquad \mathbf{x} = \mathbf{K}^{-1} \cdot \mathbf{F} = \begin{bmatrix} -0.002067 \\ -1.443 \cdot 10^{-4} \\ -0.002773 \\ 0.001559 \\ -0.01049 \\ 0.004427 \\ 0.01179 \\ -1.161 \cdot 10^{-4} \\ -4.701 \cdot 10^{-4} \end{bmatrix}
+
+Verschiebungen der Knoten
+    Knoten  u_x\ [\mathrm{mm}]  u_z\ [\mathrm{mm}]  \varphi\ [\mathrm{mrad}]
+    ------  ------------------  ------------------  ------------------------
+        K1                0.00                0.00                     0.000
+        K2               -2.07               -0.14                    -2.773
+        K3                1.56              -10.49                     4.427
+        K4               11.79               -0.12                    -0.470
+        K5                0.00                0.00                     0.000
+
+Schnittgrössen an den Stabenden
+    Stab  N_{a}\ [\mathrm{kN}]  V_{a}\ [\mathrm{kN}]  M_{a}\ [\mathrm{kNm}]  N_{b}\ [\mathrm{kN}]  V_{b}\ [\mathrm{kN}]  M_{b}\ [\mathrm{kNm}]
+    ----  --------------------  --------------------  ---------------------  --------------------  --------------------  ---------------------
+      L1                 -59.5                 -22.1                   48.7                 -54.2                 -22.1                  -84.1
+      L2                 -39.3                  43.4                  -84.1                 -12.1                 -31.5                  -14.8
+      L3                 -33.7                  -2.4                  -14.8                 -46.1                 -14.8                  -63.4
+      L4                 -43.1                  22.1                  -63.4                 -48.4                  22.1                   69.4
+
+Lagerkräfte, auf das Tragwerk
+      Lager  R_x\ [\mathrm{kN}]  R_z\ [\mathrm{kN}]  M\ [\mathrm{kNm}]
+    -------  ------------------  ------------------  -----------------
+    A1 (K1)                22.1                59.5              -48.7
+    A2 (K5)               -22.1                48.4               69.4
+
+Extremwerte
+    Stab  Grösse              kleinst  x\ [\mathrm{m}]               grösst  x\ [\mathrm{m}]
+    ----  ------  -------------------  ---------------  -------------------  ---------------
+      L1       N   -59.5\ \mathrm{kN}             0.00   -54.2\ \mathrm{kN}             6.00
+      L1       V   -22.1\ \mathrm{kN}             0.00   -22.1\ \mathrm{kN}             0.00
+      L1       M  -84.1\ \mathrm{kNm}             6.00   48.7\ \mathrm{kNm}             0.00
+      L1       w   -2.62\ \mathrm{mm}             4.11    0.05\ \mathrm{mm}             0.29
+      L2       N   -39.3\ \mathrm{kN}             0.00   -12.1\ \mathrm{kN}            11.70
+      L2       V   -31.5\ \mathrm{kN}            11.70    43.4\ \mathrm{kN}             0.00
+      L2       M  -84.1\ \mathrm{kNm}             0.00   62.8\ \mathrm{kNm}             6.78
+      L2       w    0.00\ \mathrm{mm}             0.00   18.93\ \mathrm{mm}             6.40
+      L3       N   -46.1\ \mathrm{kN}             5.66   -33.7\ \mathrm{kN}             0.00
+      L3       V   -14.8\ \mathrm{kN}             5.66    -2.4\ \mathrm{kN}             0.00
+      L3       M  -63.4\ \mathrm{kNm}             5.66  -14.8\ \mathrm{kNm}             0.00
+      L3       w   -3.36\ \mathrm{mm}             3.19    0.00\ \mathrm{mm}             0.00
+      L4       N   -48.4\ \mathrm{kN}             6.00   -43.1\ \mathrm{kN}             0.00
+      L4       V    22.1\ \mathrm{kN}             0.00    22.1\ \mathrm{kN}             0.00
+      L4       M  -63.4\ \mathrm{kNm}             0.00   69.4\ \mathrm{kNm}             6.00
+      L4       w   -0.77\ \mathrm{mm}             1.13    1.24\ \mathrm{mm}             4.60
+
+Durchbiegung gegenüber den Auflagern
+    Feld  L\ [\mathrm{m}]  Stab  x\ [\mathrm{m}]  w\ [\mathrm{mm}]  L/|w|
+    ----  ---------------  ----  ---------------  ----------------  -----
+      L2            11.70    L2             6.40             18.93    618
+      L3             5.66    L3             3.19             -3.36   1681
+      L1             6.00    L1             4.11             -2.62   2287
+      L4             6.00    L4             4.60              1.24   4827
+
+Gleichgewichtsprobe (Moment um den Ursprung)
+                Lasten    Lager  Summe
+    --------  --------  -------  -----  ---
+    \sum F_x     0.000    0.000  0.000   kN
+    \sum F_z  -107.863  107.863  0.000   kN
+    \sum M_0  -746.454  746.454  0.000  kNm
+
+Kombination «GZG selten: Wind»
+------------------------------
+
+1 · Eigengewicht + 1 · Wind
+
+Lastvektor (kN, kNm) und Lösung (m, rad)
+    \mathbf{F} = \begin{bmatrix} 13.09 \\ -17.75 \\ -20.61 \\ 7.671 \\ -13.53 \\ 33.83 \\ 7.445 \\ -1.088 \\ -0.3648 \end{bmatrix} \qquad \mathbf{x} = \mathbf{K}^{-1} \cdot \mathbf{F} = \begin{bmatrix} 0.01505 \\ -4.322 \cdot 10^{-5} \\ -0.003440 \\ 0.01524 \\ -5.972 \cdot 10^{-4} \\ 0.002324 \\ 0.01574 \\ -3.897 \cdot 10^{-5} \\ -0.002413 \end{bmatrix}
+
+Verschiebungen der Knoten
+    Knoten  u_x\ [\mathrm{mm}]  u_z\ [\mathrm{mm}]  \varphi\ [\mathrm{mrad}]
+    ------  ------------------  ------------------  ------------------------
+        K1                0.00                0.00                     0.000
+        K2               15.05               -0.04                    -3.440
+        K3               15.24               -0.60                     2.324
+        K4               15.74               -0.04                    -2.413
+        K5                0.00                0.00                     0.000
+
+Schnittgrössen an den Stabenden
+    Stab  N_{a}\ [\mathrm{kN}]  V_{a}\ [\mathrm{kN}]  M_{a}\ [\mathrm{kNm}]  N_{b}\ [\mathrm{kN}]  V_{b}\ [\mathrm{kN}]  M_{b}\ [\mathrm{kNm}]
+    ----  --------------------  --------------------  ---------------------  --------------------  --------------------  ---------------------
+      L1                 -19.7                  19.6                  -61.7                 -14.4                   0.6                   -1.2
+      L2                  -4.3                  13.7                   -1.2                  -0.8                 -17.1                  -21.2
+      L3                 -15.9                  -6.5                  -21.2                 -19.4                   1.4                  -35.5
+      L4                 -12.7                  14.7                  -35.5                 -18.0                  21.5                   73.2
+
+Lagerkräfte, auf das Tragwerk
+      Lager  R_x\ [\mathrm{kN}]  R_z\ [\mathrm{kN}]  M\ [\mathrm{kNm}]
+    -------  ------------------  ------------------  -----------------
+    A1 (K1)               -19.6                19.7               61.7
+    A2 (K5)               -21.5                18.0               73.2
+
+Extremwerte
+    Stab  Grösse              kleinst  x\ [\mathrm{m}]               grösst  x\ [\mathrm{m}]
+    ----  ------  -------------------  ---------------  -------------------  ---------------
+      L1       N   -19.7\ \mathrm{kN}             0.00   -14.4\ \mathrm{kN}             6.00
+      L1       V     0.6\ \mathrm{kN}             6.00    19.6\ \mathrm{kN}             0.00
+      L1       M  -61.7\ \mathrm{kNm}             0.00   -1.2\ \mathrm{kNm}             6.00
+      L1       w   -2.45\ \mathrm{mm}             2.28    0.00\ \mathrm{mm}             0.00
+      L2       N    -4.3\ \mathrm{kN}             0.00    -0.8\ \mathrm{kN}            11.70
+      L2       V   -17.1\ \mathrm{kN}            11.70    13.7\ \mathrm{kN}             0.00
+      L2       M  -21.2\ \mathrm{kNm}            11.70   34.5\ \mathrm{kNm}             5.20
+      L2       w    0.00\ \mathrm{mm}             0.00   11.83\ \mathrm{mm}             5.57
+      L3       N   -19.4\ \mathrm{kN}             5.66   -15.9\ \mathrm{kN}             0.00
+      L3       V    -6.5\ \mathrm{kN}             0.00     1.4\ \mathrm{kN}             5.66
+      L3       M  -36.3\ \mathrm{kNm}             4.63  -21.2\ \mathrm{kNm}             0.00
+      L3       w   -3.45\ \mathrm{mm}             2.93    0.00\ \mathrm{mm}             0.00
+      L4       N   -18.0\ \mathrm{kN}             6.00   -12.7\ \mathrm{kN}             0.00
+      L4       V    14.7\ \mathrm{kN}             0.00    21.5\ \mathrm{kN}             6.00
+      L4       M  -35.5\ \mathrm{kNm}             0.00   73.2\ \mathrm{kNm}             6.00
+      L4       w   -0.02\ \mathrm{mm}             0.24    2.17\ \mathrm{mm}             4.12
+
+Durchbiegung gegenüber den Auflagern
+    Feld  L\ [\mathrm{m}]  Stab  x\ [\mathrm{m}]  w\ [\mathrm{mm}]  L/|w|
+    ----  ---------------  ----  ---------------  ----------------  -----
+      L2            11.70    L2             5.57             11.83    990
+      L3             5.66    L3             2.93             -3.45   1639
+      L1             6.00    L1             2.28             -2.45   2447
+      L4             6.00    L4             4.12              2.17   2769
+
+Gleichgewichtsprobe (Moment um den Ursprung)
+                Lasten    Lager  Summe
+    --------  --------  -------  -----  ---
+    \sum F_x    41.061  -41.061  0.000   kN
+    \sum F_z   -37.668   37.668  0.000   kN
+    \sum M_0  -404.827  404.827  0.000  kNm
+
+Kombination «GZG selten: Nutzlast»
+----------------------------------
+
+1 · Eigengewicht + 1 · Nutzlast
+
+Lastvektor (kN, kNm) und Lösung (m, rad)
+    \mathbf{F} = \begin{bmatrix} 0 \\ -18.82 \\ -29.64 \\ 0 \\ -22.67 \\ 25.31 \\ 0 \\ -9.148 \\ 4.332 \end{bmatrix} \qquad \mathbf{x} = \mathbf{K}^{-1} \cdot \mathbf{F} = \begin{bmatrix} -0.001548 \\ -6.431 \cdot 10^{-5} \\ -0.001034 \\ 1.192 \cdot 10^{-4} \\ -0.004817 \\ 0.001799 \\ 0.004809 \\ -6.426 \cdot 10^{-5} \\ -5.290 \cdot 10^{-5} \end{bmatrix}
+
+Verschiebungen der Knoten
+    Knoten  u_x\ [\mathrm{mm}]  u_z\ [\mathrm{mm}]  \varphi\ [\mathrm{mrad}]
+    ------  ------------------  ------------------  ------------------------
+        K1                0.00                0.00                     0.000
+        K2               -1.55               -0.06                    -1.034
+        K3                0.12               -4.82                     1.799
+        K4                4.81               -0.06                    -0.053
+        K5                0.00                0.00                     0.000
+
+Schnittgrössen an den Stabenden
+    Stab  N_{a}\ [\mathrm{kN}]  V_{a}\ [\mathrm{kN}]  M_{a}\ [\mathrm{kNm}]  N_{b}\ [\mathrm{kN}]  V_{b}\ [\mathrm{kN}]  M_{b}\ [\mathrm{kNm}]
+    ----  --------------------  --------------------  ---------------------  --------------------  --------------------  ---------------------
+      L1                 -28.0                  -9.9                   23.1                 -22.7                  -9.9                  -36.3
+      L2                 -17.1                  17.9                  -36.3                  -6.0                 -12.5                   -4.4
+      L3                 -13.8                   0.2                   -4.4                 -23.0                  -9.0                  -29.4
+      L4                 -22.7                   9.9                  -29.4                 -28.0                   9.9                   30.1
+
+Lagerkräfte, auf das Tragwerk
+      Lager  R_x\ [\mathrm{kN}]  R_z\ [\mathrm{kN}]  M\ [\mathrm{kNm}]
+    -------  ------------------  ------------------  -----------------
+    A1 (K1)                 9.9                28.0              -23.1
+    A2 (K5)                -9.9                28.0               30.1
+
+Extremwerte
+    Stab  Grösse              kleinst  x\ [\mathrm{m}]              grösst  x\ [\mathrm{m}]
+    ----  ------  -------------------  ---------------  ------------------  ---------------
+      L1       N   -28.0\ \mathrm{kN}             0.00  -22.7\ \mathrm{kN}             6.00
+      L1       V    -9.9\ \mathrm{kN}             0.00   -9.9\ \mathrm{kN}             0.00
+      L1       M  -36.3\ \mathrm{kNm}             6.00  23.1\ \mathrm{kNm}             0.00
+      L1       w   -1.04\ \mathrm{mm}             4.19   0.06\ \mathrm{mm}             0.48
+      L2       N   -17.1\ \mathrm{kN}             0.00   -6.0\ \mathrm{kN}            11.70
+      L2       V   -12.5\ \mathrm{kN}            11.70   17.9\ \mathrm{kN}             0.00
+      L2       M  -36.3\ \mathrm{kNm}             0.00  25.5\ \mathrm{kNm}             6.90
+      L2       w    0.00\ \mathrm{mm}             0.00   7.58\ \mathrm{mm}             6.48
+      L3       N   -23.0\ \mathrm{kN}             5.66  -13.8\ \mathrm{kN}             0.00
+      L3       V    -9.0\ \mathrm{kN}             5.66    0.2\ \mathrm{kN}             0.00
+      L3       M  -29.4\ \mathrm{kNm}             5.66  -4.4\ \mathrm{kNm}             0.11
+      L3       w   -1.24\ \mathrm{mm}             3.34   0.00\ \mathrm{mm}             0.00
+      L4       N   -28.0\ \mathrm{kN}             6.00  -22.7\ \mathrm{kN}             0.00
+      L4       V     9.9\ \mathrm{kN}             0.00    9.9\ \mathrm{kN}             0.00
+      L4       M  -29.4\ \mathrm{kNm}             0.00  30.1\ \mathrm{kNm}             6.00
+      L4       w   -0.42\ \mathrm{mm}             1.23   0.47\ \mathrm{mm}             4.70
+
+Durchbiegung gegenüber den Auflagern
+    Feld  L\ [\mathrm{m}]  Stab  x\ [\mathrm{m}]  w\ [\mathrm{mm}]  L/|w|
+    ----  ---------------  ----  ---------------  ----------------  -----
+      L2            11.70    L2             6.48              7.58   1544
+      L3             5.66    L3             3.34             -1.24   4573
+      L1             6.00    L1             4.19             -1.04   5757
+      L4             6.00    L4             4.70              0.47  12653
+
+Gleichgewichtsprobe (Moment um den Ursprung)
+                Lasten    Lager  Summe
+    --------  --------  -------  -----  ---
+    \sum F_x     0.000    0.000  0.000   kN
+    \sum F_z   -55.936   55.936  0.000   kN
+    \sum M_0  -426.327  426.327  0.000  kNm
+
+Kombination «GZG selten: Schnee + Wind»
+---------------------------------------
+
+1 · Eigengewicht + 1 · Schnee + 0.6 · Wind
+
+Lastvektor (kN, kNm) und Lösung (m, rad)
+    \mathbf{F} = \begin{bmatrix} 7.851 \\ -48.44 \\ -79.70 \\ 4.602 \\ -52.15 \\ 82.77 \\ 4.467 \\ -9.014 \\ 4.649 \end{bmatrix} \qquad \mathbf{x} = \mathbf{K}^{-1} \cdot \mathbf{F} = \begin{bmatrix} 0.007323 \\ -1.550 \cdot 10^{-4} \\ -0.004646 \\ 0.01072 \\ -0.009871 \\ 0.005476 \\ 0.02031 \\ -1.233 \cdot 10^{-4} \\ -0.001919 \end{bmatrix}
+
+Verschiebungen der Knoten
+    Knoten  u_x\ [\mathrm{mm}]  u_z\ [\mathrm{mm}]  \varphi\ [\mathrm{mrad}]
+    ------  ------------------  ------------------  ------------------------
+        K1                0.00                0.00                     0.000
+        K2                7.32               -0.15                    -4.646
+        K3               10.72               -9.87                     5.476
+        K4               20.31               -0.12                    -1.919
+        K5                0.00                0.00                     0.000
+
+Schnittgrössen an den Stabenden
+    Stab  N_{a}\ [\mathrm{kN}]  V_{a}\ [\mathrm{kN}]  M_{a}\ [\mathrm{kNm}]  N_{b}\ [\mathrm{kN}]  V_{b}\ [\mathrm{kN}]  M_{b}\ [\mathrm{kNm}]
+    ----  --------------------  --------------------  ---------------------  --------------------  --------------------  ---------------------
+      L1                 -63.7                  -8.4                    6.9                 -58.4                 -19.8                  -77.7
+      L2                 -38.5                  48.1                  -77.7                 -11.3                 -39.4                  -26.8
+      L3                 -40.5                  -6.4                  -26.8                 -53.0                 -12.0                  -78.7
+      L4                 -45.9                  29.0                  -78.7                 -51.2                  33.0                  107.3
+
+Lagerkräfte, auf das Tragwerk
+      Lager  R_x\ [\mathrm{kN}]  R_z\ [\mathrm{kN}]  M\ [\mathrm{kNm}]
+    -------  ------------------  ------------------  -----------------
+    A1 (K1)                 8.4                63.7               -6.9
+    A2 (K5)               -33.0                51.2              107.3
+
+Extremwerte
+    Stab  Grösse              kleinst  x\ [\mathrm{m}]               grösst  x\ [\mathrm{m}]
+    ----  ------  -------------------  ---------------  -------------------  ---------------
+      L1       N   -63.7\ \mathrm{kN}             0.00   -58.4\ \mathrm{kN}             6.00
+      L1       V   -19.8\ \mathrm{kN}             6.00    -8.4\ \mathrm{kN}             0.00
+      L1       M  -77.7\ \mathrm{kNm}             6.00    6.9\ \mathrm{kNm}             0.00
+      L1       w   -3.51\ \mathrm{mm}             3.67    0.00\ \mathrm{mm}             0.00
+      L2       N   -38.5\ \mathrm{kN}             0.00   -11.3\ \mathrm{kN}            11.70
+      L2       V   -39.4\ \mathrm{kN}            11.70    48.1\ \mathrm{kN}             0.00
+      L2       M  -77.7\ \mathrm{kNm}             0.00   77.1\ \mathrm{kNm}             6.43
+      L2       w    0.00\ \mathrm{mm}             0.00   24.45\ \mathrm{mm}             6.18
+      L3       N   -53.0\ \mathrm{kN}             5.66   -40.5\ \mathrm{kN}             0.00
+      L3       V   -12.0\ \mathrm{kN}             5.66    -6.4\ \mathrm{kN}             0.00
+      L3       M  -78.7\ \mathrm{kNm}             5.66  -26.8\ \mathrm{kNm}             0.00
+      L3       w   -5.20\ \mathrm{mm}             3.07    0.00\ \mathrm{mm}             0.00
+      L4       N   -51.2\ \mathrm{kN}             6.00   -45.9\ \mathrm{kN}             0.00
+      L4       V    29.0\ \mathrm{kN}             0.00    33.0\ \mathrm{kN}             6.00
+      L4       M  -78.7\ \mathrm{kNm}             0.00  107.3\ \mathrm{kNm}             6.00
+      L4       w   -0.58\ \mathrm{mm}             0.85    2.42\ \mathrm{mm}             4.40
+
+Durchbiegung gegenüber den Auflagern
+    Feld  L\ [\mathrm{m}]  Stab  x\ [\mathrm{m}]  w\ [\mathrm{mm}]  L/|w|
+    ----  ---------------  ----  ---------------  ----------------  -----
+      L2            11.70    L2             6.18             24.45    479
+      L3             5.66    L3             3.07             -5.20   1088
+      L1             6.00    L1             3.67             -3.51   1709
+      L4             6.00    L4             4.40              2.42   2481
+
+Gleichgewichtsprobe (Moment um den Ursprung)
+                Lasten    Lager  Summe
+    --------  --------  -------  -----  ---
+    \sum F_x    24.637  -24.637  0.000   kN
+    \sum F_z  -114.902  114.902  0.000   kN
+    \sum M_0  -868.554  868.554  0.000  kNm
+
+Kombination «GZG selten: Wind + Schnee»
+---------------------------------------
+
+1 · Eigengewicht + 1 · Wind + 0.9 · Schnee
+
+Lastvektor (kN, kNm) und Lösung (m, rad)
+    \mathbf{F} = \begin{bmatrix} 13.09 \\ -48.94 \\ -77.80 \\ 7.671 \\ -50.40 \\ 87.24 \\ 7.445 \\ -6.759 \\ 3.416 \end{bmatrix} \qquad \mathbf{x} = \mathbf{K}^{-1} \cdot \mathbf{F} = \begin{bmatrix} 0.01373 \\ -1.502 \cdot 10^{-4} \\ -0.005650 \\ 0.01668 \\ -0.008574 \\ 0.005790 \\ 0.02497 \\ -1.192 \cdot 10^{-4} \\ -0.002838 \end{bmatrix}
+
+Verschiebungen der Knoten
+    Knoten  u_x\ [\mathrm{mm}]  u_z\ [\mathrm{mm}]  \varphi\ [\mathrm{mrad}]
+    ------  ------------------  ------------------  ------------------------
+        K1                0.00                0.00                     0.000
+        K2               13.73               -0.15                    -5.650
+        K3               16.68               -8.57                     5.790
+        K4               24.97               -0.12                    -2.838
+        K5                0.00                0.00                     0.000
+
+Schnittgrössen an den Stabenden
+    Stab  N_{a}\ [\mathrm{kN}]  V_{a}\ [\mathrm{kN}]  M_{a}\ [\mathrm{kNm}]  N_{b}\ [\mathrm{kN}]  V_{b}\ [\mathrm{kN}]  M_{b}\ [\mathrm{kNm}]
+    ----  --------------------  --------------------  ---------------------  --------------------  --------------------  ---------------------
+      L1                 -61.8                   2.6                  -25.0                 -56.5                 -16.3                  -66.2
+      L2                 -34.7                  47.5                  -66.2                  -9.8                 -41.9                  -33.4
+      L3                 -42.2                  -8.8                  -33.4                 -53.7                  -8.9                  -83.6
+      L4                 -44.3                  31.7                  -83.6                 -49.6                  38.4                  126.7
+
+Lagerkräfte, auf das Tragwerk
+      Lager  R_x\ [\mathrm{kN}]  R_z\ [\mathrm{kN}]  M\ [\mathrm{kNm}]
+    -------  ------------------  ------------------  -----------------
+    A1 (K1)                -2.6                61.8               25.0
+    A2 (K5)               -38.4                49.6              126.7
+
+Extremwerte
+    Stab  Grösse              kleinst  x\ [\mathrm{m}]               grösst  x\ [\mathrm{m}]
+    ----  ------  -------------------  ---------------  -------------------  ---------------
+      L1       N   -61.8\ \mathrm{kN}             0.00   -56.5\ \mathrm{kN}             6.00
+      L1       V   -16.3\ \mathrm{kN}             6.00     2.6\ \mathrm{kN}             0.00
+      L1       M  -66.2\ \mathrm{kNm}             6.00  -23.9\ \mathrm{kNm}             0.83
+      L1       w   -4.00\ \mathrm{mm}             3.32    0.00\ \mathrm{mm}             0.00
+      L2       N   -34.7\ \mathrm{kN}             0.00    -9.8\ \mathrm{kN}            11.70
+      L2       V   -41.9\ \mathrm{kN}            11.70    47.5\ \mathrm{kN}             0.00
+      L2       M  -66.2\ \mathrm{kNm}             0.00   81.6\ \mathrm{kNm}             6.22
+      L2       w    0.00\ \mathrm{mm}             0.00   26.52\ \mathrm{mm}             6.05
+      L3       N   -53.7\ \mathrm{kN}             5.66   -42.2\ \mathrm{kN}             0.00
+      L3       V    -8.9\ \mathrm{kN}             5.66    -8.8\ \mathrm{kN}             0.00
+      L3       M  -83.6\ \mathrm{kNm}             5.66  -33.4\ \mathrm{kNm}             0.00
+      L3       w   -6.13\ \mathrm{mm}             3.03    0.00\ \mathrm{mm}             0.00
+      L4       N   -49.6\ \mathrm{kN}             6.00   -44.3\ \mathrm{kN}             0.00
+      L4       V    31.7\ \mathrm{kN}             0.00    38.4\ \mathrm{kN}             6.00
+      L4       M  -83.6\ \mathrm{kNm}             0.00  126.7\ \mathrm{kNm}             6.00
+      L4       w   -0.44\ \mathrm{mm}             0.70    3.11\ \mathrm{mm}             4.32
+
+Durchbiegung gegenüber den Auflagern
+    Feld  L\ [\mathrm{m}]  Stab  x\ [\mathrm{m}]  w\ [\mathrm{mm}]  L/|w|
+    ----  ---------------  ----  ---------------  ----------------  -----
+      L2            11.70    L2             6.05             26.52    441
+      L3             5.66    L3             3.03             -6.13    923
+      L1             6.00    L1             3.32             -4.00   1499
+      L4             6.00    L4             4.32              3.11   1928
+
+Gleichgewichtsprobe (Moment um den Ursprung)
+                Lasten    Lager  Summe
+    --------  --------  -------  -----  ---
+    \sum F_x    41.061  -41.061  0.000   kN
+    \sum F_z  -111.402  111.402  0.000   kN
+    \sum M_0  -895.441  895.441  0.000  kNm
+
+Kombination «GZG selten: Nutzlast + Schnee»
+-------------------------------------------
+
+1 · Eigengewicht + 1 · Nutzlast + 0.9 · Schnee
+
+Lastvektor (kN, kNm) und Lösung (m, rad)
+    \mathbf{F} = \begin{bmatrix} 0 \\ -50.01 \\ -86.84 \\ 0 \\ -59.54 \\ 78.72 \\ 0 \\ -14.82 \\ 8.114 \end{bmatrix} \qquad \mathbf{x} = \mathbf{K}^{-1} \cdot \mathbf{F} = \begin{bmatrix} -0.002871 \\ -1.713 \cdot 10^{-4} \\ -0.003244 \\ 0.001554 \\ -0.01279 \\ 0.005265 \\ 0.01404 \\ -1.445 \cdot 10^{-4} \\ -4.786 \cdot 10^{-4} \end{bmatrix}
+
+Verschiebungen der Knoten
+    Knoten  u_x\ [\mathrm{mm}]  u_z\ [\mathrm{mm}]  \varphi\ [\mathrm{mrad}]
+    ------  ------------------  ------------------  ------------------------
+        K1                0.00                0.00                     0.000
+        K2               -2.87               -0.17                    -3.244
+        K3                1.55              -12.79                     5.265
+        K4               14.04               -0.14                    -0.479
+        K5                0.00                0.00                     0.000
+
+Schnittgrössen an den Stabenden
+    Stab  N_{a}\ [\mathrm{kN}]  V_{a}\ [\mathrm{kN}]  M_{a}\ [\mathrm{kNm}]  N_{b}\ [\mathrm{kN}]  V_{b}\ [\mathrm{kN}]  M_{b}\ [\mathrm{kNm}]
+    ----  --------------------  --------------------  ---------------------  --------------------  --------------------  ---------------------
+      L1                 -70.1                 -26.9                   59.8                 -64.8                 -26.9                 -101.3
+      L2                 -47.4                  51.7                 -101.3                 -15.0                 -37.3                  -16.6
+      L3                 -40.1                  -2.2                  -16.6                 -57.3                 -19.4                  -77.5
+      L4                 -54.2                  26.9                  -77.5                 -59.5                  26.9                   83.6
+
+Lagerkräfte, auf das Tragwerk
+      Lager  R_x\ [\mathrm{kN}]  R_z\ [\mathrm{kN}]  M\ [\mathrm{kNm}]
+    -------  ------------------  ------------------  -----------------
+    A1 (K1)                26.9                70.1              -59.8
+    A2 (K5)               -26.9                59.5               83.6
+
+Extremwerte
+    Stab  Grösse               kleinst  x\ [\mathrm{m}]               grösst  x\ [\mathrm{m}]
+    ----  ------  --------------------  ---------------  -------------------  ---------------
+      L1       N    -70.1\ \mathrm{kN}             0.00   -64.8\ \mathrm{kN}             6.00
+      L1       V    -26.9\ \mathrm{kN}             0.00   -26.9\ \mathrm{kN}             0.00
+      L1       M  -101.3\ \mathrm{kNm}             6.00   59.8\ \mathrm{kNm}             0.00
+      L1       w    -3.11\ \mathrm{mm}             4.12    0.08\ \mathrm{mm}             0.33
+      L2       N    -47.4\ \mathrm{kN}             0.00   -15.0\ \mathrm{kN}            11.70
+      L2       V    -37.3\ \mathrm{kN}            11.70    51.7\ \mathrm{kN}             0.00
+      L2       M  -101.3\ \mathrm{kNm}             0.00   74.7\ \mathrm{kNm}             6.80
+      L2       w     0.00\ \mathrm{mm}             0.00   22.45\ \mathrm{mm}             6.42
+      L3       N    -57.3\ \mathrm{kN}             5.66   -40.1\ \mathrm{kN}             0.00
+      L3       V    -19.4\ \mathrm{kN}             5.66    -2.2\ \mathrm{kN}             0.00
+      L3       M   -77.5\ \mathrm{kNm}             5.66  -16.6\ \mathrm{kNm}             0.00
+      L3       w    -3.92\ \mathrm{mm}             3.22    0.00\ \mathrm{mm}             0.00
+      L4       N    -59.5\ \mathrm{kN}             6.00   -54.2\ \mathrm{kN}             0.00
+      L4       V     26.9\ \mathrm{kN}             0.00    26.9\ \mathrm{kN}             0.00
+      L4       M   -77.5\ \mathrm{kNm}             0.00   83.6\ \mathrm{kNm}             6.00
+      L4       w    -0.98\ \mathrm{mm}             1.15    1.46\ \mathrm{mm}             4.62
+
+Durchbiegung gegenüber den Auflagern
+    Feld  L\ [\mathrm{m}]  Stab  x\ [\mathrm{m}]  w\ [\mathrm{mm}]  L/|w|
+    ----  ---------------  ----  ---------------  ----------------  -----
+      L2            11.70    L2             6.42             22.45    521
+      L3             5.66    L3             3.22             -3.92   1442
+      L1             6.00    L1             4.12             -3.11   1932
+      L4             6.00    L4             4.62              1.46   4111
+
+Gleichgewichtsprobe (Moment um den Ursprung)
+                Lasten    Lager  Summe
+    --------  --------  -------  -----  ---
+    \sum F_x     0.000    0.000  0.000   kN
+    \sum F_z  -129.670  129.670  0.000   kN
+    \sum M_0  -916.941  916.941  0.000  kNm
+
+Kombination «GZG selten: Nutzlast + Wind»
+-----------------------------------------
+
+1 · Eigengewicht + 1 · Nutzlast + 0.6 · Wind
+
+Lastvektor (kN, kNm) und Lösung (m, rad)
+    \mathbf{F} = \begin{bmatrix} 7.851 \\ -24.78 \\ -36.32 \\ 4.602 \\ -26.19 \\ 40.92 \\ 4.467 \\ -6.712 \\ 3.114 \end{bmatrix} \qquad \mathbf{x} = \mathbf{K}^{-1} \cdot \mathbf{F} = \begin{bmatrix} 0.007842 \\ -7.501 \cdot 10^{-5} \\ -0.002908 \\ 0.009285 \\ -0.004200 \\ 0.002848 \\ 0.01333 \\ -7.143 \cdot 10^{-5} \\ -0.001502 \end{bmatrix}
+
+Verschiebungen der Knoten
+    Knoten  u_x\ [\mathrm{mm}]  u_z\ [\mathrm{mm}]  \varphi\ [\mathrm{mrad}]
+    ------  ------------------  ------------------  ------------------------
+        K1                0.00                0.00                     0.000
+        K2                7.84               -0.08                    -2.908
+        K3                9.29               -4.20                     2.848
+        K4               13.33               -0.07                    -1.502
+        K5                0.00                0.00                     0.000
+
+Schnittgrössen an den Stabenden
+    Stab  N_{a}\ [\mathrm{kN}]  V_{a}\ [\mathrm{kN}]  M_{a}\ [\mathrm{kNm}]  N_{b}\ [\mathrm{kN}]  V_{b}\ [\mathrm{kN}]  M_{b}\ [\mathrm{kNm}]
+    ----  --------------------  --------------------  ---------------------  --------------------  --------------------  ---------------------
+      L1                 -32.2                   3.8                  -18.6                 -26.9                  -7.6                  -29.9
+      L2                 -16.3                  22.7                  -29.9                  -5.2                 -20.4                  -16.4
+      L3                 -20.7                  -3.9                  -16.4                 -29.9                  -6.2                  -44.8
+      L4                 -25.5                  16.8                  -44.8                 -30.8                  20.8                   68.0
+
+Lagerkräfte, auf das Tragwerk
+      Lager  R_x\ [\mathrm{kN}]  R_z\ [\mathrm{kN}]  M\ [\mathrm{kNm}]
+    -------  ------------------  ------------------  -----------------
+    A1 (K1)                -3.8                32.2               18.6
+    A2 (K5)               -20.8                30.8               68.0
+
+Extremwerte
+    Stab  Grösse              kleinst  x\ [\mathrm{m}]               grösst  x\ [\mathrm{m}]
+    ----  ------  -------------------  ---------------  -------------------  ---------------
+      L1       N   -32.2\ \mathrm{kN}             0.00   -26.9\ \mathrm{kN}             6.00
+      L1       V    -7.6\ \mathrm{kN}             6.00     3.8\ \mathrm{kN}             0.00
+      L1       M  -29.9\ \mathrm{kNm}             6.00  -14.8\ \mathrm{kNm}             2.01
+      L1       w   -2.02\ \mathrm{mm}             3.18    0.00\ \mathrm{mm}             0.00
+      L2       N   -16.3\ \mathrm{kN}             0.00    -5.2\ \mathrm{kN}            11.70
+      L2       V   -20.4\ \mathrm{kN}            11.70    22.7\ \mathrm{kN}             0.00
+      L2       M  -29.9\ \mathrm{kNm}             0.00   40.0\ \mathrm{kNm}             6.17
+      L2       w    0.00\ \mathrm{mm}             0.00   13.12\ \mathrm{mm}             6.02
+      L3       N   -29.9\ \mathrm{kN}             5.66   -20.7\ \mathrm{kN}             0.00
+      L3       V    -6.2\ \mathrm{kN}             5.66    -3.9\ \mathrm{kN}             0.00
+      L3       M  -44.8\ \mathrm{kNm}             5.66  -16.4\ \mathrm{kNm}             0.00
+      L3       w   -3.07\ \mathrm{mm}             3.05    0.00\ \mathrm{mm}             0.00
+      L4       N   -30.8\ \mathrm{kN}             6.00   -25.5\ \mathrm{kN}             0.00
+      L4       V    16.8\ \mathrm{kN}             0.00    20.8\ \mathrm{kN}             6.00
+      L4       M  -44.8\ \mathrm{kNm}             0.00   68.0\ \mathrm{kNm}             6.00
+      L4       w   -0.24\ \mathrm{mm}             0.71    1.65\ \mathrm{mm}             4.33
+
+Durchbiegung gegenüber den Auflagern
+    Feld  L\ [\mathrm{m}]  Stab  x\ [\mathrm{m}]  w\ [\mathrm{mm}]  L/|w|
+    ----  ---------------  ----  ---------------  ----------------  -----
+      L2            11.70    L2             6.02             13.12    892
+      L3             5.66    L3             3.05             -3.07   1844
+      L1             6.00    L1             3.18             -2.02   2970
+      L4             6.00    L4             4.33              1.65   3631
+
+Gleichgewichtsprobe (Moment um den Ursprung)
+                Lasten    Lager  Summe
+    --------  --------  -------  -----  ---
+    \sum F_x    24.637  -24.637  0.000   kN
+    \sum F_z   -62.975   62.975  0.000   kN
+    \sum M_0  -548.427  548.427  0.000  kNm
+
+Kombination «GZG selten: Nutzlast + Schnee + Wind»
+--------------------------------------------------
+
+1 · Eigengewicht + 1 · Nutzlast + 0.9 · Schnee + 0.6 · Wind
+
+Lastvektor (kN, kNm) und Lösung (m, rad)
+    \mathbf{F} = \begin{bmatrix} 7.851 \\ -55.97 \\ -93.51 \\ 4.602 \\ -63.05 \\ 94.33 \\ 4.467 \\ -12.38 \\ 6.895 \end{bmatrix} \qquad \mathbf{x} = \mathbf{K}^{-1} \cdot \mathbf{F} = \begin{bmatrix} 0.006519 \\ -1.820 \cdot 10^{-4} \\ -0.005117 \\ 0.01072 \\ -0.01218 \\ 0.006314 \\ 0.02256 \\ -1.516 \cdot 10^{-4} \\ -0.001928 \end{bmatrix}
+
+Verschiebungen der Knoten
+    Knoten  u_x\ [\mathrm{mm}]  u_z\ [\mathrm{mm}]  \varphi\ [\mathrm{mrad}]
+    ------  ------------------  ------------------  ------------------------
+        K1                0.00                0.00                     0.000
+        K2                6.52               -0.18                    -5.117
+        K3               10.72              -12.18                     6.314
+        K4               22.56               -0.15                    -1.928
+        K5                0.00                0.00                     0.000
+
+Schnittgrössen an den Stabenden
+    Stab  N_{a}\ [\mathrm{kN}]  V_{a}\ [\mathrm{kN}]  M_{a}\ [\mathrm{kNm}]  N_{b}\ [\mathrm{kN}]  V_{b}\ [\mathrm{kN}]  M_{b}\ [\mathrm{kNm}]
+    ----  --------------------  --------------------  ---------------------  --------------------  --------------------  ---------------------
+      L1                 -74.3                 -13.1                   18.1                 -69.0                 -24.5                  -94.9
+      L2                 -46.6                  56.5                  -94.9                 -14.3                 -45.2                  -28.6
+      L3                 -47.0                  -6.2                  -28.6                 -64.2                 -16.5                  -92.9
+      L4                 -57.1                  33.7                  -92.9                 -62.4                  37.8                  121.6
+
+Lagerkräfte, auf das Tragwerk
+      Lager  R_x\ [\mathrm{kN}]  R_z\ [\mathrm{kN}]  M\ [\mathrm{kNm}]
+    -------  ------------------  ------------------  -----------------
+    A1 (K1)                13.1                74.3              -18.1
+    A2 (K5)               -37.8                62.4              121.6
+
+Extremwerte
+    Stab  Grösse              kleinst  x\ [\mathrm{m}]               grösst  x\ [\mathrm{m}]
+    ----  ------  -------------------  ---------------  -------------------  ---------------
+      L1       N   -74.3\ \mathrm{kN}             0.00   -69.0\ \mathrm{kN}             6.00
+      L1       V   -24.5\ \mathrm{kN}             6.00   -13.1\ \mathrm{kN}             0.00
+      L1       M  -94.9\ \mathrm{kNm}             6.00   18.1\ \mathrm{kNm}             0.00
+      L1       w   -3.97\ \mathrm{mm}             3.76    0.00\ \mathrm{mm}             0.00
+      L2       N   -46.6\ \mathrm{kN}             0.00   -14.3\ \mathrm{kN}            11.70
+      L2       V   -45.2\ \mathrm{kN}            11.70    56.5\ \mathrm{kN}             0.00
+      L2       M  -94.9\ \mathrm{kNm}             0.00   88.9\ \mathrm{kNm}             6.50
+      L2       w    0.00\ \mathrm{mm}             0.00   27.95\ \mathrm{mm}             6.22
+      L3       N   -64.2\ \mathrm{kN}             5.66   -47.0\ \mathrm{kN}             0.00
+      L3       V   -16.5\ \mathrm{kN}             5.66    -6.2\ \mathrm{kN}             0.00
+      L3       M  -92.9\ \mathrm{kNm}             5.66  -28.6\ \mathrm{kNm}             0.00
+      L3       w   -5.76\ \mathrm{mm}             3.10    0.00\ \mathrm{mm}             0.00
+      L4       N   -62.4\ \mathrm{kN}             6.00   -57.1\ \mathrm{kN}             0.00
+      L4       V    33.7\ \mathrm{kN}             0.00    37.8\ \mathrm{kN}             6.00
+      L4       M  -92.9\ \mathrm{kNm}             0.00  121.6\ \mathrm{kNm}             6.00
+      L4       w   -0.78\ \mathrm{mm}             0.91    2.63\ \mathrm{mm}             4.44
+
+Durchbiegung gegenüber den Auflagern
+    Feld  L\ [\mathrm{m}]  Stab  x\ [\mathrm{m}]  w\ [\mathrm{mm}]  L/|w|
+    ----  ---------------  ----  ---------------  ----------------  -----
+      L2            11.70    L2             6.22             27.95    419
+      L3             5.66    L3             3.10             -5.76    983
+      L1             6.00    L1             3.76             -3.97   1512
+      L4             6.00    L4             4.44              2.63   2284
+
+Gleichgewichtsprobe (Moment um den Ursprung)
+                 Lasten     Lager  Summe
+    --------  ---------  --------  -----  ---
+    \sum F_x     24.637   -24.637  0.000   kN
+    \sum F_z   -136.709   136.709  0.000   kN
+    \sum M_0  -1039.041  1039.041  0.000  kNm
+
+Kombination «GZG häufig: nur ständige Lasten»
+---------------------------------------------
+
+1 · Eigengewicht
+
+Lastvektor (kN, kNm) und Lösung (m, rad)
+    \mathbf{F} = \begin{bmatrix} 0 \\ -7.820 \\ -9.478 \\ 0 \\ -7.668 \\ 7.812 \\ 0 \\ -5.148 \\ 1.666 \end{bmatrix} \qquad \mathbf{x} = \mathbf{K}^{-1} \cdot \mathbf{F} = \begin{bmatrix} -5.969 \cdot 10^{-4} \\ -2.539 \cdot 10^{-5} \\ -3.175 \cdot 10^{-4} \\ -3.574 \cdot 10^{-5} \\ -0.001624 \\ 5.754 \cdot 10^{-4} \\ 0.001541 \\ -2.701 \cdot 10^{-5} \\ 2.928 \cdot 10^{-6} \end{bmatrix}
+
+Verschiebungen der Knoten
+    Knoten  u_x\ [\mathrm{mm}]  u_z\ [\mathrm{mm}]  \varphi\ [\mathrm{mrad}]
+    ------  ------------------  ------------------  ------------------------
+        K1                0.00                0.00                     0.000
+        K2               -0.60               -0.03                    -0.317
+        K3               -0.04               -1.62                     0.575
+        K4                1.54               -0.03                     0.003
+        K5                0.00                0.00                     0.000
+
+Schnittgrössen an den Stabenden
+    Stab  N_{a}\ [\mathrm{kN}]  V_{a}\ [\mathrm{kN}]  M_{a}\ [\mathrm{kNm}]  N_{b}\ [\mathrm{kN}]  V_{b}\ [\mathrm{kN}]  M_{b}\ [\mathrm{kNm}]
+    ----  --------------------  --------------------  ---------------------  --------------------  --------------------  ---------------------
+      L1                 -12.6                  -3.3                    7.9                  -7.3                  -3.3                  -11.9
+      L2                  -5.6                   5.8                  -11.9                  -2.1                  -3.9                   -1.2
+      L3                  -4.4                   0.2                   -1.2                  -8.0                  -3.3                   -9.9
+      L4                  -8.0                   3.3                   -9.9                 -13.3                   3.3                    9.9
+
+Lagerkräfte, auf das Tragwerk
+      Lager  R_x\ [\mathrm{kN}]  R_z\ [\mathrm{kN}]  M\ [\mathrm{kNm}]
+    -------  ------------------  ------------------  -----------------
+    A1 (K1)                 3.3                12.6               -7.9
+    A2 (K5)                -3.3                13.3                9.9
+
+Extremwerte
+    Stab  Grösse              kleinst  x\ [\mathrm{m}]              grösst  x\ [\mathrm{m}]
+    ----  ------  -------------------  ---------------  ------------------  ---------------
+      L1       N   -12.6\ \mathrm{kN}             0.00   -7.3\ \mathrm{kN}             6.00
+      L1       V    -3.3\ \mathrm{kN}             0.00   -3.3\ \mathrm{kN}             0.00
+      L1       M  -11.9\ \mathrm{kNm}             6.00   7.9\ \mathrm{kNm}             0.00
+      L1       w   -0.33\ \mathrm{mm}             4.22   0.03\ \mathrm{mm}             0.55
+      L2       N    -5.6\ \mathrm{kN}             0.00   -2.1\ \mathrm{kN}            11.70
+      L2       V    -3.9\ \mathrm{kN}            11.70    5.8\ \mathrm{kN}             0.00
+      L2       M  -11.9\ \mathrm{kNm}             0.00   8.2\ \mathrm{kNm}             6.96
+      L2       w    0.00\ \mathrm{mm}             0.00   2.41\ \mathrm{mm}             6.52
+      L3       N    -8.0\ \mathrm{kN}             5.66   -4.4\ \mathrm{kN}             0.00
+      L3       V    -3.3\ \mathrm{kN}             5.66    0.2\ \mathrm{kN}             0.00
+      L3       M   -9.9\ \mathrm{kNm}             5.66  -1.1\ \mathrm{kNm}             0.35
+      L3       w   -0.38\ \mathrm{mm}             3.41   0.00\ \mathrm{mm}             0.00
+      L4       N   -13.3\ \mathrm{kN}             6.00   -8.0\ \mathrm{kN}             0.00
+      L4       V     3.3\ \mathrm{kN}             0.00    3.3\ \mathrm{kN}             0.00
+      L4       M   -9.9\ \mathrm{kNm}             0.00   9.9\ \mathrm{kNm}             6.00
+      L4       w   -0.15\ \mathrm{mm}             1.27   0.15\ \mathrm{mm}             4.74
+
+Durchbiegung gegenüber den Auflagern
+    Feld  L\ [\mathrm{m}]  Stab  x\ [\mathrm{m}]  w\ [\mathrm{mm}]  L/|w|
+    ----  ---------------  ----  ---------------  ----------------  -----
+      L2            11.70    L2             6.52              2.41   4857
+      L3             5.66    L3             3.41             -0.38  14974
+      L1             6.00    L1             4.22             -0.33  18171
+      L4             6.00    L4             1.27             -0.15  39853
+
+Gleichgewichtsprobe (Moment um den Ursprung)
+                Lasten    Lager  Summe
+    --------  --------  -------  -----  ---
+    \sum F_x     0.000    0.000  0.000   kN
+    \sum F_z   -25.936   25.936  0.000   kN
+    \sum M_0  -201.327  201.327  0.000  kNm
+
+Kombination «GZG häufig: Schnee»
+--------------------------------
+
+1 · Eigengewicht + 0.583333 · Schnee
+
+Lastvektor (kN, kNm) und Lösung (m, rad)
+    \mathbf{F} = \begin{bmatrix} 0 \\ -28.04 \\ -46.55 \\ 0 \\ -31.56 \\ 42.43 \\ 0 \\ -8.825 \\ 4.116 \end{bmatrix} \qquad \mathbf{x} = \mathbf{K}^{-1} \cdot \mathbf{F} = \begin{bmatrix} -0.001455 \\ -9.475 \cdot 10^{-5} \\ -0.001750 \\ 8.943 \cdot 10^{-4} \\ -0.006795 \\ 0.002822 \\ 0.007522 \\ -7.899 \cdot 10^{-5} \\ -2.730 \cdot 10^{-4} \end{bmatrix}
+
+Verschiebungen der Knoten
+    Knoten  u_x\ [\mathrm{mm}]  u_z\ [\mathrm{mm}]  \varphi\ [\mathrm{mrad}]
+    ------  ------------------  ------------------  ------------------------
+        K1                0.00                0.00                     0.000
+        K2               -1.45               -0.09                    -1.750
+        K3                0.89               -6.79                     2.822
+        K4                7.52               -0.08                    -0.273
+        K5                0.00                0.00                     0.000
+
+Schnittgrössen an den Stabenden
+    Stab  N_{a}\ [\mathrm{kN}]  V_{a}\ [\mathrm{kN}]  M_{a}\ [\mathrm{kNm}]  N_{b}\ [\mathrm{kN}]  V_{b}\ [\mathrm{kN}]  M_{b}\ [\mathrm{kNm}]
+    ----  --------------------  --------------------  ---------------------  --------------------  --------------------  ---------------------
+      L1                 -40.0                 -14.3                   31.7                 -34.7                 -14.3                  -54.0
+      L2                 -25.3                  27.7                  -54.0                  -7.9                 -20.0                   -9.1
+      L3                 -21.5                  -1.3                   -9.1                 -30.2                 -10.0                  -41.1
+      L4                 -28.5                  14.3                  -41.1                 -33.8                  14.3                   44.6
+
+Lagerkräfte, auf das Tragwerk
+      Lager  R_x\ [\mathrm{kN}]  R_z\ [\mathrm{kN}]  M\ [\mathrm{kNm}]
+    -------  ------------------  ------------------  -----------------
+    A1 (K1)                14.3                40.0              -31.7
+    A2 (K5)               -14.3                33.8               44.6
+
+Extremwerte
+    Stab  Grösse              kleinst  x\ [\mathrm{m}]              grösst  x\ [\mathrm{m}]
+    ----  ------  -------------------  ---------------  ------------------  ---------------
+      L1       N   -40.0\ \mathrm{kN}             0.00  -34.7\ \mathrm{kN}             6.00
+      L1       V   -14.3\ \mathrm{kN}             0.00  -14.3\ \mathrm{kN}             0.00
+      L1       M  -54.0\ \mathrm{kNm}             6.00  31.7\ \mathrm{kNm}             0.00
+      L1       w   -1.67\ \mathrm{mm}             4.12   0.04\ \mathrm{mm}             0.32
+      L2       N   -25.3\ \mathrm{kN}             0.00   -7.9\ \mathrm{kN}            11.70
+      L2       V   -20.0\ \mathrm{kN}            11.70   27.7\ \mathrm{kN}             0.00
+      L2       M  -54.0\ \mathrm{kNm}             0.00  40.1\ \mathrm{kNm}             6.79
+      L2       w    0.00\ \mathrm{mm}             0.00  12.05\ \mathrm{mm}             6.41
+      L3       N   -30.2\ \mathrm{kN}             5.66  -21.5\ \mathrm{kN}             0.00
+      L3       V   -10.0\ \mathrm{kN}             5.66   -1.3\ \mathrm{kN}             0.00
+      L3       M  -41.1\ \mathrm{kNm}             5.66  -9.1\ \mathrm{kNm}             0.00
+      L3       w   -2.12\ \mathrm{mm}             3.21   0.00\ \mathrm{mm}             0.00
+      L4       N   -33.8\ \mathrm{kN}             6.00  -28.5\ \mathrm{kN}             0.00
+      L4       V    14.3\ \mathrm{kN}             0.00   14.3\ \mathrm{kN}             0.00
+      L4       M  -41.1\ \mathrm{kNm}             0.00  44.6\ \mathrm{kNm}             6.00
+      L4       w   -0.51\ \mathrm{mm}             1.14   0.79\ \mathrm{mm}             4.61
+
+Durchbiegung gegenüber den Auflagern
+    Feld  L\ [\mathrm{m}]  Stab  x\ [\mathrm{m}]  w\ [\mathrm{mm}]  L/|w|
+    ----  ---------------  ----  ---------------  ----------------  -----
+      L2            11.70    L2             6.41             12.05    972
+      L3             5.66    L3             3.21             -2.12   2670
+      L1             6.00    L1             4.12             -1.67   3598
+      L4             6.00    L4             4.61              0.79   7632
+
+Gleichgewichtsprobe (Moment um den Ursprung)
+                Lasten    Lager  Summe
+    --------  --------  -------  -----  ---
+    \sum F_x     0.000    0.000  0.000   kN
+    \sum F_z   -73.727   73.727  0.000   kN
+    \sum M_0  -519.317  519.317  0.000  kNm
+
+Kombination «GZG häufig: Wind»
+------------------------------
+
+1 · Eigengewicht + 0.5 · Wind
+
+Lastvektor (kN, kNm) und Lösung (m, rad)
+    \mathbf{F} = \begin{bmatrix} 6.543 \\ -12.78 \\ -15.04 \\ 3.835 \\ -10.60 \\ 20.82 \\ 3.723 \\ -3.118 \\ 0.6504 \end{bmatrix} \qquad \mathbf{x} = \mathbf{K}^{-1} \cdot \mathbf{F} = \begin{bmatrix} 0.007228 \\ -3.430 \cdot 10^{-5} \\ -0.001879 \\ 0.007603 \\ -0.001111 \\ 0.001450 \\ 0.008640 \\ -3.299 \cdot 10^{-5} \\ -0.001205 \end{bmatrix}
+
+Verschiebungen der Knoten
+    Knoten  u_x\ [\mathrm{mm}]  u_z\ [\mathrm{mm}]  \varphi\ [\mathrm{mrad}]
+    ------  ------------------  ------------------  ------------------------
+        K1                0.00                0.00                     0.000
+        K2                7.23               -0.03                    -1.879
+        K3                7.60               -1.11                     1.450
+        K4                8.64               -0.03                    -1.205
+        K5                0.00                0.00                     0.000
+
+Schnittgrössen an den Stabenden
+    Stab  N_{a}\ [\mathrm{kN}]  V_{a}\ [\mathrm{kN}]  M_{a}\ [\mathrm{kNm}]  N_{b}\ [\mathrm{kN}]  V_{b}\ [\mathrm{kN}]  M_{b}\ [\mathrm{kNm}]
+    ----  --------------------  --------------------  ---------------------  --------------------  --------------------  ---------------------
+      L1                 -16.2                   8.1                  -26.9                 -10.9                  -1.3                   -6.6
+      L2                  -5.0                   9.7                   -6.6                  -1.4                 -10.5                  -11.2
+      L3                 -10.2                  -3.1                  -11.2                 -13.7                  -0.9                  -22.7
+      L4                 -10.3                   9.0                  -22.7                 -15.6                  12.4                   41.5
+
+Lagerkräfte, auf das Tragwerk
+      Lager  R_x\ [\mathrm{kN}]  R_z\ [\mathrm{kN}]  M\ [\mathrm{kNm}]
+    -------  ------------------  ------------------  -----------------
+    A1 (K1)                -8.1                16.2               26.9
+    A2 (K5)               -12.4                15.6               41.5
+
+Extremwerte
+    Stab  Grösse              kleinst  x\ [\mathrm{m}]               grösst  x\ [\mathrm{m}]
+    ----  ------  -------------------  ---------------  -------------------  ---------------
+      L1       N   -16.2\ \mathrm{kN}             0.00   -10.9\ \mathrm{kN}             6.00
+      L1       V    -1.3\ \mathrm{kN}             6.00     8.1\ \mathrm{kN}             0.00
+      L1       M  -26.9\ \mathrm{kNm}             0.00   -6.0\ \mathrm{kNm}             5.15
+      L1       w   -1.30\ \mathrm{mm}             2.52    0.00\ \mathrm{mm}             0.00
+      L2       N    -5.0\ \mathrm{kN}             0.00    -1.4\ \mathrm{kN}            11.70
+      L2       V   -10.5\ \mathrm{kN}            11.70     9.7\ \mathrm{kN}             0.00
+      L2       M  -11.2\ \mathrm{kNm}            11.70   20.8\ \mathrm{kNm}             5.63
+      L2       w    0.00\ \mathrm{mm}             0.00    7.08\ \mathrm{mm}             5.74
+      L3       N   -13.7\ \mathrm{kN}             5.66   -10.2\ \mathrm{kN}             0.00
+      L3       V    -3.1\ \mathrm{kN}             0.00    -0.9\ \mathrm{kN}             5.66
+      L3       M  -22.7\ \mathrm{kNm}             5.66  -11.2\ \mathrm{kNm}             0.00
+      L3       w   -1.91\ \mathrm{mm}             2.97    0.00\ \mathrm{mm}             0.00
+      L4       N   -15.6\ \mathrm{kN}             6.00   -10.3\ \mathrm{kN}             0.00
+      L4       V     9.0\ \mathrm{kN}             0.00    12.4\ \mathrm{kN}             6.00
+      L4       M  -22.7\ \mathrm{kNm}             0.00   41.5\ \mathrm{kNm}             6.00
+      L4       w   -0.05\ \mathrm{mm}             0.43    1.15\ \mathrm{mm}             4.20
+
+Durchbiegung gegenüber den Auflagern
+    Feld  L\ [\mathrm{m}]  Stab  x\ [\mathrm{m}]  w\ [\mathrm{mm}]  L/|w|
+    ----  ---------------  ----  ---------------  ----------------  -----
+      L2            11.70    L2             5.74              7.08   1653
+      L3             5.66    L3             2.97             -1.91   2963
+      L1             6.00    L1             2.52             -1.30   4605
+      L4             6.00    L4             4.20              1.15   5235
+
+Gleichgewichtsprobe (Moment um den Ursprung)
+                Lasten    Lager  Summe
+    --------  --------  -------  -----  ---
+    \sum F_x    20.530  -20.530  0.000   kN
+    \sum F_z   -31.802   31.802  0.000   kN
+    \sum M_0  -303.077  303.077  0.000  kNm
+
+Kombination «GZG quasi-ständig: nur ständige Lasten»
+----------------------------------------------------
+
+1 · Eigengewicht
+
+Lastvektor (kN, kNm) und Lösung (m, rad)
+    \mathbf{F} = \begin{bmatrix} 0 \\ -7.820 \\ -9.478 \\ 0 \\ -7.668 \\ 7.812 \\ 0 \\ -5.148 \\ 1.666 \end{bmatrix} \qquad \mathbf{x} = \mathbf{K}^{-1} \cdot \mathbf{F} = \begin{bmatrix} -5.969 \cdot 10^{-4} \\ -2.539 \cdot 10^{-5} \\ -3.175 \cdot 10^{-4} \\ -3.574 \cdot 10^{-5} \\ -0.001624 \\ 5.754 \cdot 10^{-4} \\ 0.001541 \\ -2.701 \cdot 10^{-5} \\ 2.928 \cdot 10^{-6} \end{bmatrix}
+
+Verschiebungen der Knoten
+    Knoten  u_x\ [\mathrm{mm}]  u_z\ [\mathrm{mm}]  \varphi\ [\mathrm{mrad}]
+    ------  ------------------  ------------------  ------------------------
+        K1                0.00                0.00                     0.000
+        K2               -0.60               -0.03                    -0.317
+        K3               -0.04               -1.62                     0.575
+        K4                1.54               -0.03                     0.003
+        K5                0.00                0.00                     0.000
+
+Schnittgrössen an den Stabenden
+    Stab  N_{a}\ [\mathrm{kN}]  V_{a}\ [\mathrm{kN}]  M_{a}\ [\mathrm{kNm}]  N_{b}\ [\mathrm{kN}]  V_{b}\ [\mathrm{kN}]  M_{b}\ [\mathrm{kNm}]
+    ----  --------------------  --------------------  ---------------------  --------------------  --------------------  ---------------------
+      L1                 -12.6                  -3.3                    7.9                  -7.3                  -3.3                  -11.9
+      L2                  -5.6                   5.8                  -11.9                  -2.1                  -3.9                   -1.2
+      L3                  -4.4                   0.2                   -1.2                  -8.0                  -3.3                   -9.9
+      L4                  -8.0                   3.3                   -9.9                 -13.3                   3.3                    9.9
+
+Lagerkräfte, auf das Tragwerk
+      Lager  R_x\ [\mathrm{kN}]  R_z\ [\mathrm{kN}]  M\ [\mathrm{kNm}]
+    -------  ------------------  ------------------  -----------------
+    A1 (K1)                 3.3                12.6               -7.9
+    A2 (K5)                -3.3                13.3                9.9
+
+Extremwerte
+    Stab  Grösse              kleinst  x\ [\mathrm{m}]              grösst  x\ [\mathrm{m}]
+    ----  ------  -------------------  ---------------  ------------------  ---------------
+      L1       N   -12.6\ \mathrm{kN}             0.00   -7.3\ \mathrm{kN}             6.00
+      L1       V    -3.3\ \mathrm{kN}             0.00   -3.3\ \mathrm{kN}             0.00
+      L1       M  -11.9\ \mathrm{kNm}             6.00   7.9\ \mathrm{kNm}             0.00
+      L1       w   -0.33\ \mathrm{mm}             4.22   0.03\ \mathrm{mm}             0.55
+      L2       N    -5.6\ \mathrm{kN}             0.00   -2.1\ \mathrm{kN}            11.70
+      L2       V    -3.9\ \mathrm{kN}            11.70    5.8\ \mathrm{kN}             0.00
+      L2       M  -11.9\ \mathrm{kNm}             0.00   8.2\ \mathrm{kNm}             6.96
+      L2       w    0.00\ \mathrm{mm}             0.00   2.41\ \mathrm{mm}             6.52
+      L3       N    -8.0\ \mathrm{kN}             5.66   -4.4\ \mathrm{kN}             0.00
+      L3       V    -3.3\ \mathrm{kN}             5.66    0.2\ \mathrm{kN}             0.00
+      L3       M   -9.9\ \mathrm{kNm}             5.66  -1.1\ \mathrm{kNm}             0.35
+      L3       w   -0.38\ \mathrm{mm}             3.41   0.00\ \mathrm{mm}             0.00
+      L4       N   -13.3\ \mathrm{kN}             6.00   -8.0\ \mathrm{kN}             0.00
+      L4       V     3.3\ \mathrm{kN}             0.00    3.3\ \mathrm{kN}             0.00
+      L4       M   -9.9\ \mathrm{kNm}             0.00   9.9\ \mathrm{kNm}             6.00
+      L4       w   -0.15\ \mathrm{mm}             1.27   0.15\ \mathrm{mm}             4.74
+
+Durchbiegung gegenüber den Auflagern
+    Feld  L\ [\mathrm{m}]  Stab  x\ [\mathrm{m}]  w\ [\mathrm{mm}]  L/|w|
+    ----  ---------------  ----  ---------------  ----------------  -----
+      L2            11.70    L2             6.52              2.41   4857
+      L3             5.66    L3             3.41             -0.38  14974
+      L1             6.00    L1             4.22             -0.33  18171
+      L4             6.00    L4             1.27             -0.15  39853
+
+Gleichgewichtsprobe (Moment um den Ursprung)
+                Lasten    Lager  Summe
+    --------  --------  -------  -----  ---
+    \sum F_x     0.000    0.000  0.000   kN
+    \sum F_z   -25.936   25.936  0.000   kN
+    \sum M_0  -201.327  201.327  0.000  kNm
 
 Grundbruch: Fundament Stütze
 ----------------------------

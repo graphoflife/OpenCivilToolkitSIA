@@ -34,10 +34,11 @@ from opencivil.projekt.aufbau import (
     PLATTE, SCHNEE_WIND, SETZUNG, STREIFENFUNDAMENT, STUETZMAUER,
 )
 from opencivil.projekt.aufbau.kern import Unfertiges
+from opencivil.projekt.einwirkungen import MitEinwirkungen
 from opencivil.stabwerk.system import Meldung
 from opencivil.web import (
     analytischdaten, balkendaten, boeschungsdaten, deckendaten, durchstanzdaten, erdbebendaten,
-    erddruckdaten, fachwerkdaten, fundamentdaten, grundbruchdaten, mauerwerkdaten, pfahldaten,
+    erddruckdaten, fachwerkdaten, falldaten, fundamentdaten, grundbruchdaten, mauerwerkdaten, pfahldaten,
     schneewinddaten, setzungsdaten, stuetzmauerdaten,
 )
 
@@ -213,12 +214,15 @@ def zeichnung(aufbau: Aufbau, kennung: str, loesung: Loesung) -> Dict[str, Any]:
     auf die es zeigt, wo sie wirken, wie der Kern sie zaehlt
     (``materialien``): fuer sie waehlt der Querschnitt eines Balkensystems
     seine Werte je Material, aus der Platte oder Analyse, aus der er kommt.
+    Wo sich Kombinationen selbst bilden können, auch diese (``automatik``).
     Bis 2026-12-11 baute das Balkensystem dafuer das Zeichenfenster der
     Analyse, ungesehen, und schrieb die Regel der Platte selbst.
     """
     teil = aufbau.teile[kennung]
     return {**ZEICHNUNGEN[teil.art.name].daten(aufbau, kennung, loesung),
-            "materialien": teil.eintrag.materialien()}
+            "materialien": teil.eintrag.materialien(),
+            **({"automatik": falldaten.automatik(teil.objekt.gebildet, teil.eintrag.AUTOMATISCH)}
+               if isinstance(teil.eintrag, MitEinwirkungen) else {})}
 
 
 def zeichendaten(aufbau: Aufbau, loesung: Loesung) -> Dict[str, Any]:

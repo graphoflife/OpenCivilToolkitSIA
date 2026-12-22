@@ -52,9 +52,11 @@ from opencivil.decke.fem.rechnung import BILDGROESSEN
 from opencivil.decke.geometrie import Punkt
 from opencivil.decke.schnitt import BALKENGROESSEN
 from opencivil.decke.modell import BANDBREITE, NETZWEITE, VERTEILBREITE, Aufteilung, Verfahren
+from opencivil.einwirkungen.kombinationen import Grenzzustand
 from opencivil.projekt.aus_schnee_wind import AusSchneeWindEintrag, MitHerkunft, gebaeude_der
 from opencivil.projekt.eintraege import BauteilEintrag, Beschreibung, angehaengt
-from opencivil.projekt.faelle import LastfallEintrag, LastkombinationEintrag, MitFaellen, kennung_von
+from opencivil.projekt.einwirkungen import ArtkombinationEintrag, EinwirkungsfallEintrag, MitEinwirkungen
+from opencivil.projekt.faelle import kennung_von
 from opencivil.projekt.felder import bereich, einer_von, teil
 from opencivil.projekt.lesen import lesen
 from opencivil.projekt.meldung import ProjektFehler
@@ -285,7 +287,7 @@ class DeckendiagrammEintrag(Beschreibung):
 
 
 @dataclass
-class DeckeEintrag(ZeichnungInDerEbene, MitFaellen, BauteilEintrag):
+class DeckeEintrag(ZeichnungInDerEbene, MitEinwirkungen, BauteilEintrag):
     """
     Eine Decke aus Platten auf Linienlagern und Stützen, mit Trägern und
     Zonen, und ihren Lasten, Lastfällen und Kombinationen, gerechnet nach
@@ -302,6 +304,7 @@ class DeckeEintrag(ZeichnungInDerEbene, MitFaellen, BauteilEintrag):
     STAMM = T("Decke")
     KNOTEN = DeckenknotenEintrag
     TEILE = TEILE
+    AUTOMATISCH = {Grenzzustand.TRAGSICHERHEIT: Grenzzustand.TRAGSICHERHEIT}
     LASTEN = ("platten.lasten", "flaechenlasten", "linienlasten", "punktlasten")
 
     kennung: str
@@ -316,8 +319,11 @@ class DeckeEintrag(ZeichnungInDerEbene, MitFaellen, BauteilEintrag):
     linienlasten: List[LinienlastEintrag] = field(default_factory=list)
     punktlasten: List[PunktlastEintrag] = field(default_factory=list)
     schnitte: List[DeckenschnittEintrag] = field(default_factory=list)
-    lastfaelle: List[LastfallEintrag] = field(default_factory=list)
-    kombinationen: List[LastkombinationEintrag] = field(default_factory=list)
+    lastfaelle: List[EinwirkungsfallEintrag] = field(default_factory=list)
+    kombinationen: List[ArtkombinationEintrag] = field(default_factory=list)
+    automatisch: bool = False
+    """Ob sich dazu alle Kombinationen nach SIA 260 selbst bilden (:mod:`~opencivil.projekt.einwirkungen`)."""
+
     diagramme: List[DeckendiagrammEintrag] = field(default_factory=list)
     verfahren: Verfahren = Verfahren.STREIFEN
     netzweite: float = bereich(NETZWEITE, heisst=T("Netzweite"), einheit=M, ueber=0.0)
@@ -424,13 +430,13 @@ class DeckeEintrag(ZeichnungInDerEbene, MitFaellen, BauteilEintrag):
         """
         Eine frische Decke, wie der Benutzer sie angelegt bekommt: ohne
         Platte, aber mit den Lastfällen eines frischen Balkensystems -- das
-        Eigengewicht kommt von selbst -- und nur den Kombinationen der
-        Tragsicherheit, GZT und «GZT günstig», ohne GZG: die Streifenmethode
-        gilt für die Tragsicherheit (Benutzer, 2026-11-14). Dazu die Bilder
-        m_x, m_y, v_0 und die Lagerkräfte der GZT.
+        Eigengewicht kommt von selbst --, und nur die Kombinationen der
+        Tragsicherheit bilden sich, ohne GZG: die Streifenmethode gilt für
+        die Tragsicherheit (Benutzer, 2026-11-14). Dazu die Bilder m_x, m_y,
+        v_0 und die Lagerkräfte der Kombination mit der Nutzlast.
         """
         d = cls(kennung=kennung, name=name)
-        gzt = d.standardfaelle(sprache)
+        gzt = d.automatische_faelle(sprache)[Grenzzustand.TRAGSICHERHEIT]
         for groesse in ("m_x", "m_y", "v_0", "lager"):
             d.diagramm(gzt, groesse)
         return d
