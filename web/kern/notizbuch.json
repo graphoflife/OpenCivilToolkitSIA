@@ -4325,6 +4325,17 @@
       ]
     },
     {
+      "name": "Längszugkraft über die Breite",
+      "pfad": "Formelsammlung/Formeln/Längszugkraft über die Breite.md",
+      "art": "formel",
+      "zeichen": [
+        "\\Delta N"
+      ],
+      "themen": [
+        "Querkraft"
+      ]
+    },
+    {
       "name": "Lastneigungsfaktor i_c",
       "pfad": "Formelsammlung/Formeln/Lastneigungsfaktor i_c.md",
       "art": "formel",
@@ -4847,6 +4858,17 @@
       ],
       "themen": [
         "Innerer Pfahlwiderstand quer"
+      ]
+    },
+    {
+      "name": "Normalkraft mit der Längszugkraft der Bügel",
+      "pfad": "Formelsammlung/Formeln/Normalkraft mit der Längszugkraft der Bügel.md",
+      "art": "formel",
+      "zeichen": [
+        "N_{Ed,V}"
+      ],
+      "themen": [
+        "Biegung und Normalkraft"
       ]
     },
     {
@@ -7057,6 +7079,17 @@
       ]
     },
     {
+      "name": "Vergrösserungsfaktor der gerissenen Platte",
+      "pfad": "Formelsammlung/Formeln/Vergrösserungsfaktor der gerissenen Platte.md",
+      "art": "formel",
+      "zeichen": [
+        "\\omega_{II}"
+      ],
+      "themen": [
+        "Verformung"
+      ]
+    },
+    {
       "name": "Vergrösserungsfaktor der Imperfektion einer Verbundstütze",
       "pfad": "Formelsammlung/Formeln/Vergrösserungsfaktor der Imperfektion einer Verbundstütze.md",
       "art": "formel",
@@ -7065,6 +7098,17 @@
       ],
       "themen": [
         "Verbundstütze"
+      ]
+    },
+    {
+      "name": "Vergrösserungsfaktor der ungerissenen Platte",
+      "pfad": "Formelsammlung/Formeln/Vergrösserungsfaktor der ungerissenen Platte.md",
+      "art": "formel",
+      "zeichen": [
+        "\\omega_{I}"
+      ],
+      "themen": [
+        "Verformung"
       ]
     },
     {
@@ -8298,6 +8342,7 @@
         "bewerte",
         "vorab_pruefen",
         "arbeitskopie",
+        "geht_auf",
         "Regeln",
         "Regeln.der_platte",
         "Regeln.teilung_zu_gross",
@@ -8312,6 +8357,7 @@
       "stichworte": [
         "Buegelloesung",
         "buegel_suchen",
+        "_traegt",
         "_gehalt",
         "_kleinster_gehalt",
         "buegel_uebernehmen"
@@ -12635,6 +12681,8 @@
         "Erfuellungsart",
         "Schnittgroessen",
         "Schnittgroessen.kennung",
+        "Schnittgroessen.N",
+        "Schnittgroessen.index",
         "Normierung",
         "Auswertung",
         "MNBefund",
@@ -13278,6 +13326,7 @@
         "Querkraft",
         "Querkraft._ansatzbezuege",
         "Querkraft._fallbezuege",
+        "Querkraft._weitere_ausgaben",
         "Querkraft._befunde",
         "Querkraft.ausgaben_des_teils",
         "Querkraft._einwirkung",
@@ -13302,12 +13351,11 @@
         "BefundMitBuegeln",
         "ErgebnisMitBuegeln",
         "QuerkraftMitBuegeln",
+        "QuerkraftMitBuegeln.ausgaben_des_teils",
         "QuerkraftMitBuegeln.buegelwerte",
         "QuerkraftMitBuegeln.teilung_y",
         "QuerkraftMitBuegeln.protokoll_teilung_y",
-        "QuerkraftMitBuegeln.pruefe",
-        "QuerkraftMitBuegeln._zieht_laengs",
-        "QuerkraftMitBuegeln.urteil_des_teils"
+        "QuerkraftMitBuegeln.pruefe"
       ]
     },
     {
@@ -13725,7 +13773,8 @@
         "Vergroesserungsfaktor.rechne",
         "Vergroesserungsfaktor._bewehrungsgehalte",
         "Verformung",
-        "Verformung.pruefe"
+        "Verformung.pruefe",
+        "Verformung.urteil_des_teils"
       ]
     },
     {

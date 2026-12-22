@@ -1,44 +1,31 @@
 ---
-erzeugt: dd2c65c2b4ec
+erzeugt: a09f81fb4538
 art: formel
 tags: [formel]
-normstelle: "SIA 262:2025, 4.4.3.2.5, (104)"
+normstelle: "SIA 262:2025, 4.4.3.2.6"
 ---
 > [!info] Normstelle
-> SIA 262:2025, 4.4.3.2.5, (104)
-
-*In der Herleitung: «Vergrösserungsfaktor der Durchbiegung – allgemein»*
-
-$$
-\omega_w = \frac{w}{w_c} = \frac{1 - 20 \cdot \rho'}{10 \cdot \rho^{0.7}} \cdot \left(0.75 + 0.1 \cdot \varphi\right) \cdot \left(\frac{h}{d}\right)^{3} \qquad \rho = \frac{A_s}{b \cdot d} \qquad \rho' = \frac{A_s'}{b \cdot d}
-$$
+> SIA 262:2025, 4.4.3.2.6
 
 *In der Herleitung: «Vergrösserungsfaktor, Zug unten»*
 
 $$
-\omega_w = \frac{1 - 20 \cdot \rho'_{u}}{10 \cdot \rho_{u}^{0.7}} \cdot \left(0.75 + 0.1 \cdot \varphi\right) \cdot \left(\frac{h}{d_{2,x}}\right)^{3}
+\omega_w = \max\left(\omega_{I};\ \omega_{II}\right)
 $$
 
 ## Grössen
 
 | Zeichen | Bedeutung | Einheit | Woher |
 | --- | --- | --- | --- |
-| $\rho'_{u}$ | – | – | [[Bewehrungsgehalt der Gegenseite]] |
-| $\rho_{u}$ | – | – | [[Bewehrungsgehalt]] |
-| $\varphi$ | Kriechzahl | – | Zwischenwert |
-| $h$ | Plattendicke | mm | Vorgabe |
-| $d_{2,x}$ | – | mm | [[Statische Höhe]] |
+| $\omega_{I}$ | Vergrösserungsfaktor, ungerissen | – | [[Vergrösserungsfaktor der ungerissenen Platte]] |
+| $\omega_{II}$ | Vergrösserungsfaktor, gerissen | – | [[Vergrösserungsfaktor der gerissenen Platte]] |
 
 ## Beispiel
 
 Mit den Zahlen aus dem Beispielprojekt:
 
 $$
-\begin{aligned}
-  \omega_w &= \frac{1 - 20 \cdot \rho'_{u}}{10 \cdot \rho_{u}^{0.7}} \cdot \left(0.75 + 0.1 \cdot \varphi\right) \cdot \left(\frac{h}{d_{2,x}}\right)^{3} \\
-  &= \frac{1 - 20 \cdot 0.0031}{10 \cdot 0.01008^{0.7}} \cdot \left(0.75 + 0.1 \cdot 2\right) \cdot \left(\frac{300\,\mathrm{mm}}{243.1\,\mathrm{mm}}\right)^{3} \\
-  &= 4.18
-\end{aligned}
+\omega_w = \max\left(\omega_{I};\ \omega_{II}\right) = \max\left(3;\ 4.18\right) = 4.18
 $$
 
 ## Gebraucht von
@@ -59,22 +46,23 @@ $$
 
 $w_c$ ist die Durchbiegung, die man elastisch am ungerissenen Betonquerschnitt
 rechnet, mit der Steifigkeit $E_{cm}$ – leicht zu bekommen, aber zu klein:
-die gerissene Platte ist weicher, und unter Dauerlast kriecht der Beton. Der
-Faktor $\omega_w = w/w_c$ schätzt, um wie viel beides die Durchbiegung
+unter Dauerlast kriecht der Beton, und wo die Platte reisst, wird sie weicher.
+Der Faktor $\omega_w = w/w_c$ schätzt, um wie viel beides die Durchbiegung
 vergrössert.
 
-- $\rho$, der Bewehrungsgehalt der gezogenen Seite, steht im Nenner: mehr
-  Zugbewehrung macht den gerissenen Querschnitt steifer.
-- $\rho'$ gehört zur Gegenseite und mindert den Faktor: gedrückte Bewehrung
-  hält die Druckzone gegen das Kriechen. Beide Gehalte beziehen sich auf
-  dasselbe $b \cdot d$, das der gezogenen Seite
-  ([[Bewehrungsgehalt der Gegenseite]]); ab $\rho' = 5\,\%$ würde der
-  Faktor negativ, dort gibt es keinen Nachweis.
-- $0.75 + 0.1\,\varphi$ ist der Anteil des Kriechens, mit der Kriechzahl, die
-  oben im Fenster «Verformung» steht.
-- $(h/d)^3$ rechnet die Steifigkeit von der statischen Höhe auf die ganze
-  Dicke um.
+Zwei Grenzen lassen sich rechnen: die Platte, die nirgends reisst
+([[Vergrösserungsfaktor der ungerissenen Platte]]), und die, die weitgehend
+gerissen ist ([[Vergrösserungsfaktor der gerissenen Platte]]). Die wahre
+Durchbiegung liegt dazwischen. Gehalten wird das Grössere der beiden.
 
-Gerechnet wird in x, je Seite, die ein Verformungsfall zieht – einmal je
-Platte, nicht je Fall.
-Der Faktor geht in die [[Wirksame Durchbiegung]] ein.
+Meist ist das der gerissene Zustand. In einer stark bewehrten Platte ist es
+der ungerissene: mit φ = 2, h/d = 1.2 und ohne Gegenbewehrung ab ρ = 1.6 %.
+Ein Beispiel: h = 250 mm, ⌀ 26 alle 100 mm in d = 190 mm gibt gerissen 2.65,
+ungerissen 3.0 – es gilt 3.0.
+
+Eine Normalkraft kennt keiner der beiden. Druck verkleinert die Durchbiegung,
+das liegt sicher. Zug vergrössert sie; steht die Platte unter Zug, sagt es ein
+Hinweis.
+
+Gerechnet wird in x, je Seite mit x-Bewehrung – einmal je Platte, nicht je
+Fall. Der Faktor geht in die [[Wirksame Durchbiegung]] ein.

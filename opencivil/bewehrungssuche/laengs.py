@@ -23,13 +23,23 @@ DAS VERFAHREN::
             sonst: jeden Posten einzeln einen Durchmesser groesser probieren
                    und den Schritt nehmen, der den schlechtesten
                    Erfuellungsgrad am weitesten hebt
-            hebt kein Schritt ihn -> mit dieser Teilung geht es nicht
+            hebt kein Schritt ihn -> alle Posten so dick wie erlaubt; geht
+                   auch das nicht auf, geht es mit dieser Teilung nicht
+        zurueck, Durchmesser um Durchmesser, solange alles aufgeht
     von allen Loesungen die mit der kleinsten Stahlflaeche
 
 Der Schritt wird also nicht geraten, sondern ausprobiert. Das kostet je Runde
 eine Rechnung pro Posten -- bei rund dreissig Millisekunden je Rechnung ist
 das der guenstigere Handel gegenueber einer Regel, die bei
 Duktilitaetsversagen in die falsche Richtung liefe.
+
+WARUM AUCH VON OBEN:
+Ein einzelner Schritt hebt den Grad nicht immer, auch wo mehr Stahl hilft.
+Ziehen Buegel an der Laengsbewehrung (SIA 262:2025, 4.3.3.4.11) staerker, als
+sie traegt, steht der Grad bei null, bis beide Seiten zusammen genug haben;
+und mit wenig Stahl oben macht einer unten die Stuetze sogar schlechter, weil
+er die Spitze der Resistenzlinie verschiebt. Bis 2026-12-22 hiess es dann
+«Mehr Stahl hilft nicht», obwohl es ging.
 
 DER MINDESTDURCHMESSER:
 Die Grundbewehrung jeder Lage ist mindestens so dick -- in x beginnt die
@@ -350,6 +360,32 @@ def _eine_teilung(projekt, kennung: str, teilung: float,
             T("Schon mit Mindestdurchmesser bleibt zwischen den Stäben zu wenig lichter Abstand "
               "({stelle}).", stelle=normstelle(REFERENZ_ABSTAND)))
         return loesung
+
+    def von_oben() -> Optional[Bewertung]:
+        """
+        Die Bewertung mit allen Posten so dick wie erlaubt -- ``None``, geht
+        es auch so nicht auf; dann steht wieder der Stand von vorher da.
+        """
+        vorher = dict(stand)
+        offen = list(posten)
+        while offen:
+            for p in list(offen):
+                stand[p] += 1
+                if stand[p] < len(stufen.von(p)):
+                    setzen()
+                    if not (_ueber_grenze(eintrag, grenze)
+                            or regeln is not None and regeln.zu_eng(eintrag)):
+                        continue
+                stand[p] -= 1
+                offen.remove(p)
+        setzen()
+        voll = bewerte(projekt)
+        if voll.erfuellt(erwartet):
+            return voll
+        stand.update(vorher)
+        setzen()
+        return None
+
     bewertung = bewerte(projekt)
     for _ in range(RUNDEN):
         if bewertung.erfuellt(erwartet):
@@ -392,6 +428,10 @@ def _eine_teilung(projekt, kennung: str, teilung: float,
         setzen()
 
         if bester is None or bester[0] >= bewertung.abstand(erwartet):
+            voll = von_oben()
+            if voll is not None:
+                bewertung = voll
+                continue
             # Rechnet schon der Stand nicht, sagt sein Grund, warum es nicht
             # weitergeht. Bis 2026-12-10 hiess es dann «Mehr Stahl hilft
             # nicht: «» bleibt bei 0.00 → dickere Platte».

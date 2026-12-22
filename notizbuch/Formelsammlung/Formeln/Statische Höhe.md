@@ -1,5 +1,5 @@
 ---
-erzeugt: 05a9aa2064c4
+erzeugt: 83cbf77c2d01
 art: formel
 tags: [formel]
 ---
@@ -108,7 +108,7 @@ $$
 - [[Momentenwiderstand bei reiner Biegung]]
 - [[Nulllinie des gerissenen Querschnitts]]
 - [[Querkraftwiderstand je Meter Breite]]
-- [[Vergrösserungsfaktor der Durchbiegung]]
+- [[Vergrösserungsfaktor der gerissenen Platte]]
 - [[Widerstand der Bügel]]
 - [[Widerstand der Druckdiagonalen]]
 - [[Wirksame Höhe ohne Abzug]]

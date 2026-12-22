@@ -1,8 +1,9 @@
 """Tests für den Querkraftnachweis."""
 
+import math
 import unittest
 
-from opencivil.core.einheiten import EINHEITSLOS, KNM, KN_PRO_M
+from opencivil.core.einheiten import EINHEITSLOS, KN, KNM, KN_PRO_M
 from opencivil.nachweis import querkraft_buegel, querkraft_ohne_buegel
 from opencivil.querschnitt import fachwerk
 from opencivil.projekt import Projekt
@@ -23,6 +24,14 @@ def urteile(projekt: Projekt):
     aufbau = projekt.aufbauen()
     loesung = aufbau.werk.loese(*aufbau.alle_nachweisziele())
     return aufbau, {u.name: u for u in loesung.urteile}
+
+
+def mn_auswertungen(projekt: Projekt):
+    """Je Kombination, was der M-N-Nachweis in x festhält."""
+    aufbau = projekt.aufbauen()
+    nachweis = aufbau.feld("nachweise")["q1.x"]
+    befund = aufbau.werk.loese(nachweis.id).befund(nachweis)
+    return {a.schnittgroessen.name: a for a in befund.auswertungen}
 
 
 def querkraftbefund(projekt: Projekt):
@@ -577,12 +586,49 @@ class TestNachweisMitBuegeln(unittest.TestCase):
                 texte = [getattr(b, "text", "") for b in loesung.protokoll.bloecke]
                 self.assertIs(any("flacher als 30°" in t for t in texte), gesagt)
 
-    def test_die_laengszugkraft_ist_nicht_nachgewiesen_und_wird_gesagt(self):
-        """Mit Bügeln zieht das Fachwerk an der Längsbewehrung (SIA 262:2025, 4.3.3.4.11)."""
-        _, mit = urteile(projekt_mit_buegeln())
-        _, ohne = urteile(projekt_mit_querkraft())
-        self.assertIn("nicht nachgewiesen", mit["Querkraft x – Feld"].hinweis)
-        self.assertNotIn("nicht nachgewiesen", ohne["Querkraft x – Feld"].hinweis)
+    def test_die_laengszugkraft_zaehlt_bei_biegung_und_normalkraft(self):
+        """
+        Mit Bügeln zieht das Fachwerk an der Längsbewehrung (SIA 262:2025,
+        4.3.3.4.11, (51)). Von Hand, «Stütze», M_Ed = -50 kNm, N_Ed = 0:
+
+            ΔN   = 120 kN/m · cot 30° · 1.0 m = 207.8 kN
+            M_Rd = -78.3 + 207.8/1393.2 · (67.4 + 78.3) = -56.5 kNm
+
+        zwischen den Eckpunkten (N = 0; -78.3) und (1393.2; 67.4).
+        """
+        faelle = mn_auswertungen(projekt_mit_buegeln())
+        stuetze = faelle["Stütze"]
+        self.assertAlmostEqual(stuetze.schnittgroessen.N.in_einheit(KN), 207.8, delta=0.1)
+        self.assertAlmostEqual(stuetze.rd / 1e3, -56.5, delta=0.1)
+        self.assertAlmostEqual(stuetze.erfuellungsgrad, 1.131, delta=0.002)
+        self.assertAlmostEqual(
+            faelle["Feld mit Druck"].schnittgroessen.N.in_einheit(KN), -92.2, delta=0.1)
+
+    def test_sie_wirkt_wie_eine_eingegebene_zugkraft(self):
+        """Derselbe Zug, ohne Bügel von Hand zu N_Ed gezählt, gibt denselben Erfüllungsgrad."""
+        von_hand = projekt_mit_querkraft()
+        for k in von_hand.querschnitte[0].kombinationen:
+            k.N_Ed += 120.0 * math.sqrt(3.0)
+        soll = mn_auswertungen(von_hand)
+        for name, ist in mn_auswertungen(projekt_mit_buegeln()).items():
+            with self.subTest(fall=name):
+                self.assertAlmostEqual(ist.erfuellungsgrad, soll[name].erfuellungsgrad, places=9)
+
+    def test_sie_gilt_ueber_die_betrachtete_breite(self):
+        """V_Ed gilt je Meter, N je Streifen b: bei 500 mm die halbe Kraft."""
+        projekt = projekt_mit_buegeln()
+        projekt.querschnitte[0].b = 500.0
+        self.assertAlmostEqual(
+            mn_auswertungen(projekt)["Feld"].schnittgroessen.laengszug.in_einheit(KN),
+            103.9, delta=0.1)
+
+    def test_ohne_buegel_oder_ohne_querkraft_keine(self):
+        ohne_querkraft = projekt_mit_buegeln()
+        ohne_querkraft.querschnitte[0].kombinationen[0].V_Ed = 0.0
+        self.assertEqual(
+            mn_auswertungen(ohne_querkraft)["Feld"].schnittgroessen.laengszug.si, 0.0)
+        for name, a in mn_auswertungen(projekt_mit_querkraft()).items():
+            self.assertEqual(a.schnittgroessen.laengszug.si, 0.0, name)
 
     def test_der_widerstand_kommt_aus_dem_fachwerkmodell(self):
         erg = querkraftbefund(projekt_mit_buegeln()).ergebnisse[0]

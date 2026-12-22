@@ -1,5 +1,5 @@
 ---
-erzeugt: 16a872382fb4
+erzeugt: d61874beb38c
 art: formel
 tags: [formel]
 normstelle: "SIA 262:2025, 4.3.3.4.11, (51)"
@@ -30,6 +30,7 @@ $$
 
 ## Gebraucht von
 
+- [[Längszugkraft über die Breite]]
 - [[Normalkraft mit der Längszugkraft aus der Querkraft]]
 
 ## Im Code
@@ -52,9 +53,10 @@ und im Druckgurt (SIA 262:2025, 4.3.3.4.11, (51)). Mit Bügeln oder einer
 Wendel senkrecht zur Achse fällt cot β weg. Je flacher die Diagonalen, desto grösser der Zug:
 bei 30° das 1.73-fache der Querkraft, bei 45° gleich viel.
 
-Der Pfahl rechnet sie in seinen Biegewiderstand ein, die Querschnittsanalyse
-als Zug ΔN ihrer Schubwände. Die Platte mit Bügeln nennt sie nur: ihre
-Biegung und Normalkraft rechnen ohne sie.
+Zwei gleiche Kräfte an beiden Gurten sind zusammen ein Zug in der Achse. So
+zählt sie überall bei Biegung und Normalkraft mit: beim Pfahl, bei den
+Schubwänden der Querschnittsanalyse und bei der Platte mit Bügeln
+([[Längszugkraft über die Breite]]).
 
 Am Pfahl, H = 100 kN am Kopf, α = 30°: F_tVd = 173 kN. Der Mikropfahl hat kein
 Fachwerk und darum keine solche Kraft.

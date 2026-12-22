@@ -105,18 +105,29 @@ class TestFormelbaum(unittest.TestCase):
                 baum(f_ck, vorlage, {"f_ck": f_ck})
 
 
+def ohne_buegel():
+    """
+    «Jeder Nachweis», die Platte q1 ohne Bügel: mit ihnen kommt ihre
+    Längszugkraft zu N_Ed, und dann ist es keine reine Biegung mehr.
+    """
+    projekt = beispiele.jeder_nachweis()
+    projekt.querschnitt("q1").querkraftbewehrung.durchmesser = 0
+    return projekt
+
+
 class TestKurzformDerPlatte(unittest.TestCase):
     """Die drei häufigsten Nachweise der Platte, so wie das Auge sie oben zeigt."""
 
     @classmethod
     def setUpClass(cls):
         cls.aufbau = beispiele.jeder_nachweis().aufbauen()
+        cls.ohne_buegel = ohne_buegel().aufbauen()
 
-    def kurz(self, ziel):
-        return kurzform(self.aufbau.werk.loese(ziel).protokoll, ziel)
+    def kurz(self, ziel, aufbau=None):
+        return kurzform((aufbau or self.aufbau).werk.loese(ziel).protokoll, ziel)
 
     def test_biegung_in_einer_formel(self):
-        zeilen = self.kurz("querschnitt.q1.nachweis.mn.x.Feld.erfuellungsgrad")
+        zeilen = self.kurz("querschnitt.q1.nachweis.mn.x.Feld.erfuellungsgrad", self.ohne_buegel)
         self.assertEqual([z.titel for z in zeilen],
                          ["Momentenwiderstand bei reiner Biegung", "Erfüllungsgrad"])
         m = zeilen[0].formelzeile
@@ -129,7 +140,7 @@ class TestKurzformDerPlatte(unittest.TestCase):
         self.assertIn(r"\Rightarrow", zeilen[1].latex)
 
     def test_negatives_moment(self):
-        zeilen = self.kurz("querschnitt.q1.nachweis.mn.x.Stütze.erfuellungsgrad")
+        zeilen = self.kurz("querschnitt.q1.nachweis.mn.x.Stütze.erfuellungsgrad", self.ohne_buegel)
         self.assertTrue(zeilen[0].formelzeile.analytisch.startswith("-A_{s,3,x}"))
         self.assertEqual(zeilen[0].formelzeile.ergebnis, r"-78.3\,\mathrm{kNm}")
 
@@ -285,7 +296,7 @@ class TestDienst(unittest.TestCase):
 
     def test_das_auge_bekommt_die_kurzform(self):
         ziel = "querschnitt.q1.nachweis.mn.x.Feld.erfuellungsgrad"
-        rumpf = {"projekt": beispiele.jeder_nachweis().als_dict()}
+        rumpf = {"projekt": ohne_buegel().als_dict()}
         antwort = dienst.bearbeite("rechnen", {**rumpf, "ziele": [ziel]})
         self.assertEqual(antwort.status, 200)
         kurz = antwort.daten["kurzform"]

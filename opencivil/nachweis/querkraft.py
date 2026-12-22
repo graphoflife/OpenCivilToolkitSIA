@@ -197,7 +197,6 @@ class Querkraft(Teilnachweis):
         querschnitt: Plattenquerschnitt,
         faelle: Sequence[Querkraftfall],
         richtung: Richtung,
-        mn_nachweis,
     ) -> None:
         self.posten = querschnitt.posten_in_richtung(richtung)
         if not self.posten:
@@ -210,17 +209,6 @@ class Querkraft(Teilnachweis):
         # der Verlauf ueber die Neigung brauchen die Beiwerte, die erst im Lauf
         # entstehen. Er hat dann keine Ausgabe und ist Ziel unter seiner ID.
         self.faelle = list(faelle)
-
-        self.mn = mn_nachweis
-        """
-        Der M-N-Nachweis derselben Richtung.
-
-        Gebraucht ohne Buegel, fuer die Herleitung von ``m_Rd(N_Ed)``: die Zahl
-        kommt als Eingang aus dem Graphen, die Interpolation dahinter aber liegt
-        in dessen Befund (:class:`~opencivil.nachweis.biegung_normalkraft.MNBefund`).
-        Sie hier nachzubauen hiesse, dieselbe Rechnung ein zweites Mal zu
-        schreiben.
-        """
 
         r = richtung.value
         basis = f"{querschnitt.id}.nachweis.querkraft.{r}"
@@ -254,7 +242,8 @@ class Querkraft(Teilnachweis):
 
         super().__init__(
             basis,
-            ausgaben=list(self.d_ausnutzung.values()) + list(self.d_v_rd.values()),
+            ausgaben=(list(self.d_ausnutzung.values()) + list(self.d_v_rd.values())
+                      + self._weitere_ausgaben(basis)),
             bezuege=self.bezuege_ohne_faelle + self._fallbezuege(),
             befunde=self._befunde(),
             titel=T("Querkraftnachweis {richtung.beschriftung} – {querschnitt.name}",
@@ -273,6 +262,10 @@ class Querkraft(Teilnachweis):
 
     def _fallbezuege(self) -> List[Eingabebezug]:
         """Was je Fall dazukommt -- ohne Buegel sein Momentenwiderstand."""
+        return []
+
+    def _weitere_ausgaben(self, basis: str) -> List[WertDef]:
+        """Was der Ansatz ausser Grad und ``v_Rd`` ausgibt -- mit Buegeln die Laengszugkraft."""
         return []
 
     def _befunde(self) -> List[Befundbezug]:

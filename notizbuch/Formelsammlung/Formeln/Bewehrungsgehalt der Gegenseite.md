@@ -1,5 +1,5 @@
 ---
-erzeugt: 4034b66936ba
+erzeugt: ff2f48cf76ba
 art: formel
 tags: [formel]
 normstelle: "SIA 262:2025, 4.4.3.2.5, (104)"
@@ -31,7 +31,7 @@ $$
 
 ## Gebraucht von
 
-- [[Vergrösserungsfaktor der Durchbiegung]]
+- [[Vergrösserungsfaktor der gerissenen Platte]]
 
 ## Im Code
 

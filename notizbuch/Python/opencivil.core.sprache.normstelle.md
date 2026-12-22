@@ -1,5 +1,5 @@
 ---
-erzeugt: cb70526b1362
+erzeugt: 0fb61e1c12c5
 art: modul
 tags: [modul]
 ---
@@ -115,7 +115,6 @@ Wortschatzes) noch in [[opencivil.core.sprache.normstelle#Konstanten|BLEIBT]] st
 - [[opencivil.mauerwerk.querlast]]
 - [[opencivil.nachweis.konstruktive_regeln]]
 - [[opencivil.nachweis.qa_verbund_werte]]
-- [[opencivil.nachweis.querkraft_buegel]]
 - [[opencivil.nachweis.ueberdeckung]]
 - [[opencivil.pfahl.aussen]]
 - [[opencivil.pfahl.buch]]

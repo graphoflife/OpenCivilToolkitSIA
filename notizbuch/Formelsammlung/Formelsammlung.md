@@ -1,5 +1,5 @@
 ---
-erzeugt: 2858f02e24de
+erzeugt: c2589b42cb6d
 art: verzeichnis
 tags: [verzeichnis]
 ---
@@ -20,11 +20,11 @@ Jede Formel des Werkzeugs steht auf einer eigenen Seite: die Formel, ihre Normst
 **Platte**
 
 - [[Querschnitt]] · 4
-- [[Biegung und Normalkraft]] · 26
-- [[Verformung]] · 9
+- [[Biegung und Normalkraft]] · 27
+- [[Verformung]] · 11
 - [[Konstruktive Regeln]] · 7
 - [[Kennzahlen]] · 51
-- [[Querkraft]] · 21
+- [[Querkraft]] · 22
 - [[Sprödes Versagen]] · 14
 - [[Duktilität]] · 9
 - [[Zwängung auf Normalkraft]] · 13
@@ -488,6 +488,7 @@ Jede Formel des Werkzeugs steht auf einer eigenen Seite: die Formel, ihre Normst
 - [[Längsfeder des Pfahlkopfs]] · $k_v$
 - [[Längsschubwiderstand nach der m-k-Methode]] · $V_{L,Rd}$
 - [[Längszugkraft aus der Querkraft]] · $F_{tVd}$
+- [[Längszugkraft über die Breite]] · $\Delta N$
 - [[Lastneigungsfaktor i_c]] · $i_c$
 - [[Lastneigungsfaktor i_q]] · $i_q$
 - [[Lastneigungsfaktor i_γ]] · $i_{\gamma}$
@@ -536,6 +537,7 @@ Jede Formel des Werkzeugs steht auf einer eigenen Seite: die Formel, ihre Normst
 - [[Normalkraft aus der Vorspannung]] · $N_p$
 - [[Normalkraft eines Pfeilers in halber Höhe]] · $N_m$
 - [[Normalkraft mit der Längszugkraft aus der Querkraft]] · $N_V$
+- [[Normalkraft mit der Längszugkraft der Bügel]] · $N_{Ed,V}$
 - [[Normalkraftniveau eines Pfeilers]] · $n_d$
 - [[Normalkraftwiderstand eines Pfeilers aus Mauerwerk]] · $N_{xRd}$
 - [[Normalkraftwiderstand eines Stahlquerschnitts]] · $N_{Rd}^{+}$
@@ -737,7 +739,9 @@ Jede Formel des Werkzeugs steht auf einer eigenen Seite: die Formel, ihre Normst
 - [[Verankerungslänge nach Näherungsstufe 2]] · $l_{bd}$
 - [[Verdübelungsgrad]] · $\eta$
 - [[Vergrösserungsfaktor der Durchbiegung]] · $\omega_w$
+- [[Vergrösserungsfaktor der gerissenen Platte]] · $\omega_{II}$
 - [[Vergrösserungsfaktor der Imperfektion einer Verbundstütze]] · $k_{0,y}$
+- [[Vergrösserungsfaktor der ungerissenen Platte]] · $\omega_{I}$
 - [[Vergrösserungsfaktor einer Verbundstütze]] · $k_{y}$
 - [[Verhältnisse ohne Einheiten]]
 - [[Versatz – Moment der Querkraftanteile um den Schwerpunkt]] · $\Delta T$
@@ -802,7 +806,7 @@ Jede Formel des Werkzeugs steht auf einer eigenen Seite: die Formel, ihre Normst
 
 ## Normstelle fehlt noch
 
-205 von 660 Formeln haben im Code keine Normstelle – meist Geometrie oder Mechanik ohne Normbezug, oder eine Festlegung nach Vorgabe. Wo eine Norm oder das Buch die Formel regelt, wird die Stelle dort nachgeschlagen und im Code eingetragen, an der genannten Stelle – von dort kommt sie in Bericht und Notizbuch.
+205 von 664 Formeln haben im Code keine Normstelle – meist Geometrie oder Mechanik ohne Normbezug, oder eine Festlegung nach Vorgabe. Wo eine Norm oder das Buch die Formel regelt, wird die Stelle dort nachgeschlagen und im Code eingetragen, an der genannten Stelle – von dort kommt sie in Bericht und Notizbuch.
 
 - [[Abstand bis zum Rand]] · [[opencivil.fundament.durchstanzen#_psi_schreiben|_psi_schreiben]]
 - [[Achsen eines Stabs im Raum]] · [[opencivil.stabwerk.art#Ansatz.schreiben|Ansatz.schreiben]]

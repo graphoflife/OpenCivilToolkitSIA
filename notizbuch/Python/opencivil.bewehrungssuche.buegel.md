@@ -1,5 +1,5 @@
 ---
-erzeugt: 257a4b4ee617
+erzeugt: 25656158d6d8
 art: modul
 tags: [modul]
 ---
@@ -14,6 +14,12 @@ Laengsbewehrung, denn ohne statische Hoehe gibt es keinen
 Querkraftwiderstand. Gelten an der Platte die konstruktiven Regeln, sind es
 nie weniger als der kleinste Gehalt nach Gl. (116)
 ([[opencivil.nachweis.konstruktive_regeln#kleinster_buegelgehalt|kleinster_buegelgehalt]]).
+
+Gemessen wird nur am Querkraftnachweis. Buegel ziehen auch an der
+Laengsbewehrung ([[opencivil.nachweis.querkraft_buegel|querkraft_buegel]]), und reicht
+die nicht mehr, hilft kein anderer Buegel, sondern mehr Laengsbewehrung: wer
+beides sucht, sucht sie danach noch einmal, mit diesen Buegeln
+(`bewehrung_suchen` in [[opencivil.web.dienst]]).
 
 ## Inhalt
 
@@ -50,6 +56,14 @@ Geht es ohne Buegel, kommt das heraus: Durchmesser null. Sonst versucht
 sie keinen Buegel unter dem kleinsten Gehalt ([[opencivil.bewehrungssuche.buegel#_kleinster_gehalt|_kleinster_gehalt]])
 und sagt, welche sie darum ausliess, wenn keiner aufgeht. Was an der
 Platte nicht stimmen kann, meldet sich vorab ([[opencivil.bewehrungssuche.bewertung#vorab_pruefen|vorab_pruefen]]).
+
+### _traegt
+
+```python
+def _traegt(arbeit) -> bool
+```
+
+Ob der Querkraftnachweis aufgeht – auch, wenn keine Kombination einen verlangt.
 
 ### _gehalt
 
@@ -88,6 +102,7 @@ Die gefundenen Buegel in die Platte schreiben.
 - [[opencivil.core.sprache.normstelle]]
 - [[opencivil.material.betonstahl]]
 - [[opencivil.nachweis.konstruktive_regeln]]
+- [[opencivil.nachweis.querkraft]]
 - [[opencivil.projekt.aufbau.kern]]
 - [[opencivil.querschnitt.geometrie]]
 

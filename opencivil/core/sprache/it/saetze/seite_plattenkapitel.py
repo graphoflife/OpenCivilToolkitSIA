@@ -79,10 +79,6 @@ SAETZE: Dict[str, str] = {
             "[Handrechnung:sg]: blocco 0.85·x, acciaio compresso trascurato"),
     "Risskraft des ungerissenen Querschnitts gegen A_s bei σ_s,adm":
         "Forza di fessurazione [Querschnitt:del] non fessurata rispetto ad A_s con σ_s,adm",
-    "SIA 262:2025, 4.4.3.2.5, Gl. (104) – je Platte und gezogene Seite einmal gerechnet":
-        (
-            "SIA 262:2025, 4.4.3.2.5, eq. (104) – calcolato singolarmente per ogni [Platte:sg] e "
-            "lato teso"),
     "SIA 262:2025, 5.5.3.1 – nur x, im Bereich der grössten Beanspruchung":
         "SIA 262:2025, 5.5.3.1 – solo x, nella zona più sollecitata",
     "Spannung-Dehnung-Analysen": "Analisi [Spannung:sg]-[Dehnung:sg]",
@@ -121,8 +117,6 @@ SAETZE: Dict[str, str] = {
         (
             "tutti i casi di [Verformung:sg] di questa [Platte:sg]: ω_w è calcolato singolarmente "
             "per ogni lato teso"),
-    "den Vergrösserungsfaktor ω_w (SIA 262:2025, 4.4.3.2.5, Gl. (104))":
-        "il fattore di amplificazione ω_w (SIA 262:2025, 4.4.3.2.5, eq. (104))",
     "f_ctm, f_yk; σ_s,adm nach Tab. 17 und Rissanforderung":
         "f_ctm, f_yk; σ_s,adm secondo la tab. 17 e il requisito di fessurazione",
     "gilt erst mit Bügeln": "vale solo con [Bügel:pl]",
@@ -180,4 +174,14 @@ SAETZE: Dict[str, str] = {
         (
             "senza [Bügel:pl] k_d·τ_cd·d_v con m_Rd, con [Bügel:pl], [Fachwerk:un] "
             "all’inclinazione più favorevole"),
+    "nur mit Bügeln: ΔN = |V|·cot α, halb in jedem Gurt; geht in M-N ein":
+        "solo con [Bügel:pl]: ΔN = |V|·cot α, metà in ogni corrente; entra in M-N",
+    (
+        "das Grössere von ungerissen (103) und gerissen (104), SIA 262:2025, 4.4.3.2 – je Platte "
+        "und gezogene Seite einmal gerechnet"):
+        (
+            "il maggiore fra non fessurato (103) e fessurato (104), SIA 262:2025, 4.4.3.2 – "
+            "calcolato singolarmente per ogni [Platte:sg] e lato teso"),
+    "den Vergrösserungsfaktor ω_w (SIA 262:2025, 4.4.3.2, Gl. (103) und (104))":
+        "il fattore di amplificazione ω_w (SIA 262:2025, 4.4.3.2, eq. (103) e (104))",
 }

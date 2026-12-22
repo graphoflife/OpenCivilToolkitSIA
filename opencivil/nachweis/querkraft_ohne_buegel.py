@@ -41,7 +41,7 @@ in Millimeter ein, ``f_ck`` in N/mm^2. ``k_g`` laeuft deshalb ueber
 from __future__ import annotations
 
 from dataclasses import dataclass, field
-from typing import List, Mapping, Optional, Tuple
+from typing import List, Mapping, Optional, Sequence, Tuple
 
 from opencivil.core.berechnung import Befundbezug, Eingabebezug, Eingaben
 from opencivil.core.nachweis import Vergleich
@@ -55,6 +55,7 @@ from opencivil.nachweis.querkraft import (
     statische_hoehen, zugposten,
 )
 from opencivil.nachweis.rechenwahl import stahlbezuege, staehle
+from opencivil.querschnitt.platte import Richtung
 from opencivil.querschnitt.zugseite import UM_Y, Zugseite
 
 #: Unterer Riegel fuer den Beiwert der Gesteinskoernung -- er steht in der
@@ -393,6 +394,18 @@ class QuerkraftOhneBuegel(Querkraft):
     """Der Querkraftnachweis einer Platte ohne Buegel -- siehe Dateikopf."""
 
     REFERENZ = REFERENZ
+
+    def __init__(self, querschnitt, faelle: Sequence[Querkraftfall], richtung: Richtung,
+                 mn_nachweis) -> None:
+        self.mn = mn_nachweis
+        """
+        Der M-N-Nachweis derselben Richtung, fuer die Herleitung von
+        ``m_Rd(N_Ed)``: die Zahl kommt als Eingang aus dem Graphen, die
+        Interpolation dahinter aber liegt in dessen Befund
+        (:class:`~opencivil.nachweis.biegung_normalkraft.MNBefund`). Sie hier
+        nachzubauen hiesse, dieselbe Rechnung ein zweites Mal zu schreiben.
+        """
+        super().__init__(querschnitt, faelle, richtung)
 
     def _ansatzbezuege(self) -> List[Eingabebezug]:
         # Die Dehnung eps_v rechnet mit dem Stahl der gezogenen Seite --

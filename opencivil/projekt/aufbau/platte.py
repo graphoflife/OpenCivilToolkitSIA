@@ -104,6 +104,16 @@ def bauen(art: "Bauteilart", eintrag: QuerschnittEintrag, aufbau: Aufbau) -> Bau
                           T("Platte '{eintrag.name}': ohne x-Bewehrung kein Verformungsnachweis.",
                             eintrag=eintrag))
     else:
+        # Auch ohne V_Ed: dann still, nur fuer das Diagramm und die Kennzahlen.
+        # Welcher Ansatz gilt, entscheidet allein, ob die Platte Buegel traegt.
+        # Mit Buegeln zieht die Querkraft an der Laengsbewehrung; darum steht
+        # sie vor M-N, ohne Buegel danach: dort braucht sie M_Rd(N_Ed).
+        faelle = [
+            Querkraftfall(name=k.name, **{f: als_groesse(k, f) for f in ("V_Ed", "M_Ed", "N_Ed")})
+            for k in aktiv if k.V_Ed]
+        buegel = (QuerkraftMitBuegeln(querschnitt, faelle, richtung)
+                  if querschnitt.hat_buegel else None)
+
         # Der M-N-Nachweis entsteht auch ohne Schnittgroessen: seine
         # Eckwerte gehoeren dem Querschnitt, nicht der Einwirkung, und der
         # Nachweis gegen sproedes Versagen haelt M_Rd(N=0) dagegen. Ohne die
@@ -114,7 +124,7 @@ def bauen(art: "Bauteilart", eintrag: QuerschnittEintrag, aufbau: Aufbau) -> Bau
         nachweis = BiegungNormalkraft(
             querschnitt, [_kombination(k) for k in aktiv], richtung,
             wahl=eintrag.tragsicherheit_wahl.wahl(stoffe), mit_vergleich=not schnell,
-            schritte=SCHRITTE_SUCHE if schnell else SCHRITTE)
+            schritte=SCHRITTE_SUCHE if schnell else SCHRITTE, laengszug=buegel)
         aufbau.eintragen(teil, "nachweise", kennung_x, nachweis)
         # Wo die Norm M_Rd verlangt, gleich, womit M-N rechnet.
         bemessung = Bemessungslinie.zu(nachweis)
@@ -136,16 +146,10 @@ def bauen(art: "Bauteilart", eintrag: QuerschnittEintrag, aufbau: Aufbau) -> Bau
         if verformungsfaelle:
             aufbau.eintragen(teil, "verformung", eintrag.kennung, Verformung(
                 querschnitt, [_verformungsfall(f) for f in verformungsfaelle],
-                faktor=faktor))
+                faktor=faktor,
+                unter_zug=any(k.N_Ed > 0.0 for k in aktiv)))
 
-        # Auch ohne V_Ed: dann still, nur fuer das Diagramm und die Kennzahlen.
-        # Welcher Ansatz gilt, entscheidet allein, ob die Platte Buegel traegt.
-        ansatz = QuerkraftMitBuegeln if querschnitt.hat_buegel else QuerkraftOhneBuegel
-        querkraft = ansatz(
-            querschnitt,
-            [Querkraftfall(name=k.name, **{f: als_groesse(k, f) for f in ("V_Ed", "M_Ed", "N_Ed")})
-             for k in aktiv if k.V_Ed],
-            richtung, bemessung)
+        querkraft = buegel or QuerkraftOhneBuegel(querschnitt, faelle, richtung, bemessung)
         aufbau.eintragen(teil, "querkraft", kennung_x, querkraft)
 
         # Was die Platte aufnimmt, ohne Einwirkung -- immer (Benutzer,

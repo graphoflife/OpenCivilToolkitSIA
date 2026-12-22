@@ -7,6 +7,12 @@ Laengsbewehrung, denn ohne statische Hoehe gibt es keinen
 Querkraftwiderstand. Gelten an der Platte die konstruktiven Regeln, sind es
 nie weniger als der kleinste Gehalt nach Gl. (116)
 (:func:`~opencivil.nachweis.konstruktive_regeln.kleinster_buegelgehalt`).
+
+Gemessen wird nur am Querkraftnachweis. Buegel ziehen auch an der
+Laengsbewehrung (:mod:`~opencivil.nachweis.querkraft_buegel`), und reicht
+die nicht mehr, hilft kein anderer Buegel, sondern mehr Laengsbewehrung: wer
+beides sucht, sucht sie danach noch einmal, mit diesen Buegeln
+(``bewehrung_suchen`` in :mod:`opencivil.web.dienst`).
 """
 
 from __future__ import annotations
@@ -20,6 +26,7 @@ from opencivil.bewehrungssuche.laengs import TEILUNGEN, teilungen_der_suche
 from opencivil.core.einheiten import MM, Groesse
 from opencivil.core.sprache import T, normstelle
 from opencivil.material.betonstahl import BUEGELDURCHMESSER
+from opencivil.nachweis.querkraft import Querkraft
 from opencivil.nachweis.konstruktive_regeln import (
     REFERENZ_BUEGEL, buegelgehalt, kleinster_buegelgehalt,
 )
@@ -80,7 +87,7 @@ def buegel_suchen(projekt, kennung: str, *,
 
     # Erst ohne: was man nicht braucht, soll nicht eingebaut werden.
     buegel.durchmesser = 0
-    if bewerte(arbeit).erfuellt():
+    if _traegt(arbeit):
         return Buegelloesung(
             gefunden=True, durchmesser=0.0, teilung=0.0,
             begruendung=T("Ohne Bügel erfüllt."))
@@ -95,7 +102,7 @@ def buegel_suchen(projekt, kennung: str, *,
                 zu_wenig.append(f"⌀{d:g}@{teilung:g}")
                 continue
             buegel.durchmesser = d
-            if not bewerte(arbeit).erfuellt():
+            if not _traegt(arbeit):
                 continue
             volumen = math.pi * d * d / 4.0 / (teilung * teilung) * 1e6
             if beste is None or volumen < beste.stahlvolumen:
@@ -115,6 +122,11 @@ def buegel_suchen(projekt, kennung: str, *,
                             liste=", ".join(zu_wenig))
         return Buegelloesung(begruendung=begruendung)
     return beste
+
+
+def _traegt(arbeit) -> bool:
+    """Ob der Querkraftnachweis aufgeht -- auch, wenn keine Kombination einen verlangt."""
+    return bewerte(arbeit, art=Querkraft.ART).erfuellt(erwartet=0)
 
 
 def _gehalt(durchmesser: float, teilung: float) -> float:

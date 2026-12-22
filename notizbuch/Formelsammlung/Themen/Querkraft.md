@@ -1,10 +1,10 @@
 ---
-erzeugt: f0bf7076fec6
+erzeugt: 96f2cc7cf980
 art: thema
 tags: [thema]
 ---
 > [!abstract] Platte
-> 21 Formeln, in der Folge, in der gerechnet wird.
+> 22 Formeln, in der Folge, in der gerechnet wird.
 
 ## Was die Rechnung dazu sagt
 
@@ -30,15 +30,16 @@ N\_Ed zählt mit Vorzeichen, Zug positiv: Druck hebt das Dekompressionsmoment un
 10. [[Widerstand der Bügel]]
 11. [[Widerstand der Druckdiagonalen]]
 12. [[Längszugkraft aus der Querkraft]]
-13. [[Querkraftwiderstand ohne Querkraftbewehrung]]
-14. [[Dekompressionsmoment und Dehnung]]
-15. [[Wirksame Höhe, um die Einlage vermindert]]
-16. [[Dekompressionsmoment]]
-17. [[Widerstand bei festgehaltenem N_Ed]]
-18. [[Nominelle Dehnung der Zugbewehrung]]
-19. [[Wirksame Höhe ohne Abzug]]
-20. [[Querkraftwiderstand über die Breite]]
-21. [[Dicke der Wand einer Stützmauer am Schnitt]]
+13. [[Längszugkraft über die Breite]]
+14. [[Querkraftwiderstand ohne Querkraftbewehrung]]
+15. [[Dekompressionsmoment und Dehnung]]
+16. [[Wirksame Höhe, um die Einlage vermindert]]
+17. [[Dekompressionsmoment]]
+18. [[Widerstand bei festgehaltenem N_Ed]]
+19. [[Nominelle Dehnung der Zugbewehrung]]
+20. [[Wirksame Höhe ohne Abzug]]
+21. [[Querkraftwiderstand über die Breite]]
+22. [[Dicke der Wand einer Stützmauer am Schnitt]]
 
 <!-- Ab hier von Hand: bleibt beim Neuerzeugen erhalten -->
 

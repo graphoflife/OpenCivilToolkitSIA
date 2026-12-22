@@ -16,11 +16,6 @@ Die alte Liste mit allem Erledigten steht in git:
 
 ## Entscheide, die eine Zahl oder ein Urteil ändern
 
-- [ ] **Platte mit Bügeln: die Längszugkraft nachweisen.** Bisher sagt sie
-      nur, dass F_tVd = V_Ed · cot α fehlt (SIA 262:2025, 4.3.3.4.11, (51)).
-      Vorschlag: die Hälfte davon bei Biegung und Normalkraft auf die Zugseite
-      legen, wie die Querschnittsanalyse.
-
 - [ ] **Durchstanzbewehrung: die Regeln von ancoPLUS.** Eingebaut nach dem
       Gutachten Muttoni / Fernández Ruiz 2007 (zu SIA 262:2003):
       Abstände 0.375·d / 0.60·d bis zum dritten Anker / danach 0.75·d,
@@ -45,15 +40,6 @@ Die alte Liste mit allem Erledigten steht in git:
       vergleichen, ob das quasi-ständige Moment über `M_Riss` liegt, und den
       Hinweis nur dann geben. Ein Modell für die Rissbreite darüber wäre ein
       eigener Entscheid.
-
-- [ ] **Durchbiegung nach (103) oder (104)?** Gerechnet wird immer der
-      gerissene Zustand, (104). Ungerissen gilt `w = w_c·(1 + φ)`, (103); die
-      wahre Durchbiegung liegt dazwischen (SIA 262:2025, 4.4.3.2.4 bis
-      4.4.3.2.6). Bei φ = 2, h/d = 1.2 und ohne Gegenbewehrung gibt (104) ab
-      etwa ρ = 1.6 % weniger als (103). Und die Normalkraft fehlt: Druck
-      verkleinert die Durchbiegung, Zug vergrössert sie (4.4.3.2.5).
-      Vorschlag: das Grössere von (103) und (104), und ein Hinweis, wenn die
-      Platte eine Normalkraft hat. Entscheid des Benutzers.
 
 - [ ] **Durchstanzen, l_min in (61).** Das Werkzeug nimmt die kleinere der
       beiden eingegebenen Spannweiten, je die grössere der angrenzenden

@@ -1,5 +1,5 @@
 ---
-erzeugt: ded3e7c01c9f
+erzeugt: a8a6ccf05568
 art: modul
 tags: [modul]
 ---
@@ -135,12 +135,13 @@ def eckwerte(self) -> Dict[str, float]
 #### Widerstandslinie.protokoll_treffer
 
 ```python
-def protokoll_treffer(self, p: Protokoll, treffer: Treffer, *, achse: geo.Achse, fest: float, basis: str, titel: str='', ergebnis: Optional[Wert]=None) -> None
+def protokoll_treffer(self, p: Protokoll, treffer: Treffer, *, achse: geo.Achse, fest: float, basis: str, titel: str='', index: str='Ed', ergebnis: Optional[Wert]=None) -> None
 ```
 
 Wie der Widerstand gefunden wurde. `ergebnis` ist der Wert, unter dem
 er weitergeht – etwa eine Kennzahl der Platte; ohne ihn heisst er
-schlicht `N_Rd` oder `M_Rd`.
+schlicht `N_Rd` oder `M_Rd`. `index` steht an der festgehaltenen
+Groesse: `Ed`, mit der Laengszugkraft der Buegel `Ed,V`.
 
 ### _eckwerte
 
@@ -181,7 +182,7 @@ def eckwerte(self) -> Dict[str, float]
 #### Handlinie.protokoll_treffer
 
 ```python
-def protokoll_treffer(self, p: Protokoll, treffer: Treffer, *, achse: geo.Achse, fest: float, basis: str, titel: str='', ergebnis: Optional[Wert]=None) -> None
+def protokoll_treffer(self, p: Protokoll, treffer: Treffer, *, achse: geo.Achse, fest: float, basis: str, titel: str='', index: str='Ed', ergebnis: Optional[Wert]=None) -> None
 ```
 
 Zwischen welchen beiden Eckpunkten geradlinig interpoliert wurde, und
@@ -287,7 +288,7 @@ Den Titel setzt der Nachweis; `e` und `posten` sind die der Linie
 #### Ebenenlinie.protokoll_treffer
 
 ```python
-def protokoll_treffer(self, p: Protokoll, treffer: Treffer, *, achse: geo.Achse, fest: float, basis: str, titel: str='', ergebnis: Optional[Wert]=None) -> None
+def protokoll_treffer(self, p: Protokoll, treffer: Treffer, *, achse: geo.Achse, fest: float, basis: str, titel: str='', index: str='Ed', ergebnis: Optional[Wert]=None) -> None
 ```
 
 Die Probe des Bruchzustands, an dem der Widerstand liegt: die Ebene,

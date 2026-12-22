@@ -1,5 +1,5 @@
 ---
-erzeugt: e9d5f9edd7bf
+erzeugt: bbf536be6b8a
 art: modul
 tags: [modul]
 ---
@@ -331,6 +331,7 @@ nicht nachrechnen konnte.
 - [[opencivil.nachweis.biegung_normalkraft]]
 - [[opencivil.nachweis.querkraft]]
 - [[opencivil.nachweis.rechenwahl]]
+- [[opencivil.querschnitt.platte]]
 - [[opencivil.querschnitt.zugseite]]
 
 ## Gebraucht von

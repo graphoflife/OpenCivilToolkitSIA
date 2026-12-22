@@ -1,5 +1,5 @@
 ---
-erzeugt: 6361a7d8c6ac
+erzeugt: 2a04cbd67cf9
 art: modul
 tags: [modul]
 ---
@@ -84,6 +84,7 @@ Eine zu prüfende Kombination aus Moment und Normalkraft.
 - `M_Ed: Groesse`
 - `N_Ed: Groesse = field(default_factory=lambda: Groesse(0, KN))`
 - `art: Erfuellungsart = Erfuellungsart.AUTOMATISCH`
+- `laengszug: Groesse = field(default_factory=lambda: Groesse(0, KN))` – Die Laengszugkraft der Buegel aus der Querkraft, ein Zug in der Achse (4.3.3.4.11).
 
 #### Schnittgroessen.kennung
 
@@ -91,6 +92,23 @@ Eine zu prüfende Kombination aus Moment und Normalkraft.
 @property
 def kennung(self) -> str
 ```
+
+#### Schnittgroessen.N
+
+```python
+@property
+def N(self) -> Groesse
+```
+
+Die Normalkraft, mit der nachgewiesen wird: `N_Ed` samt [[opencivil.nachweis.biegung_normalkraft#Schnittgroessen|laengszug]].
+
+#### Schnittgroessen.index
+
+```python
+def index(self, achse: geo.Achse) -> str
+```
+
+Der Index der Einwirkung: `N_Ed,V` samt Laengszugkraft, sonst `N_Ed` und `M_Ed`.
 
 ### Normierung
 
@@ -496,8 +514,10 @@ Ein SI-Wert in der Einheit seiner Achse, mit Einheitenzeichen.
 - [[opencivil.core.wert]]
 - [[opencivil.nachweis.handrechnung]]
 - [[opencivil.nachweis.linie]]
+- [[opencivil.nachweis.querkraft_buegel]]
 - [[opencivil.nachweis.rechenwahl]]
 - [[opencivil.nachweis.resistenzlinie]]
+- [[opencivil.querschnitt.fachwerk]]
 - [[opencivil.querschnitt.gesetzwahl]]
 - [[opencivil.querschnitt.interaktion]]
 - [[opencivil.querschnitt.platte]]
@@ -517,4 +537,5 @@ Ein SI-Wert in der Einheit seiner Achse, mit Einheitenzeichen.
 - [[Bezugsgrösse des Moments]] · `BiegungNormalkraft._protokoll_naechster`
 - [[Einwirkung im normierten Diagramm]] · `BiegungNormalkraft._protokoll_naechster`
 - [[Kürzester Abstand zur Resistenzlinie]] · `BiegungNormalkraft._protokoll_naechster`
+- [[Normalkraft mit der Längszugkraft der Bügel]] · `BiegungNormalkraft._protokoll_kombination`
 - [[Widerstand im normierten Diagramm]] · `BiegungNormalkraft._protokoll_naechster`

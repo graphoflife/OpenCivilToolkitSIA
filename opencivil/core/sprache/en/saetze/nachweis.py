@@ -759,15 +759,6 @@ SAETZE: Dict[str, str] = {
     "Biegung im Holz": "[Biegung:Sg] in [Holz:sg]",
     "Biegung, ohne Normalkraft": "[Biegung:Sg], without [Normalkraft:sg]",
     (
-        "Die Durchbiegung w ist mit der Steifigkeit E_cm ermittelt: elastisch, am ungerissenen "
-        "Querschnitt. Der Faktor ω_w der gezogenen Seite führt sie auf die gerissene Platte unter "
-        "Dauerlast; die so vergrösserte Durchbiegung hält der Nachweis gegen L/350."):
-        (
-            "The [Durchbiegung:sg] w is determined with the [Steifigkeit:sg] E_cm: elastically, on"
-            " the uncracked [Querschnitt:sg]. The factor ω_w of the side in tension carries it "
-            "over to the cracked [Platte:sg] under sustained [Last:sg]; the [Nachweis:sg] compares"
-            " the [Durchbiegung:sg] thus increased with L/350."),
-    (
         "Die Lastfälle mit «({anteil:g} %)» im Namen sind die Kombinationen der Tragsicherheit mit"
         " {anteil:g} % ihrer Schnittgrössen – eine Annahme des Werkzeugs, keine Kombination nach "
         "SIA 260:2013 (4.4.4.4, (21), (22)). Dort hängt der Anteil von Eigenlast, Nutzlast und "
@@ -944,8 +935,6 @@ SAETZE: Dict[str, str] = {
         (
             "The tool does not verify [Torsion:sg] for a composite [Querschnitt:sg] (by default, "
             "not looked up)."),
-    "Vergrösserungsfaktor der Durchbiegung – allgemein":
-        "Magnification factor of the [Durchbiegung:sg] – general",
     (
         "Was die Platte in x aufnimmt, ohne Bezug auf eine Einwirkung: die Eckwerte der "
         "Handrechnung mit Bemessungswerten und der Querkraftwiderstand ohne Normalkraft. Wo eine "
@@ -956,8 +945,6 @@ SAETZE: Dict[str, str] = {
             "[Querkraftwiderstand:sg] without [Normalkraft:sg]. Where one side governs, the "
             "smaller of both sides applies."),
     "Widerstand bei festgehaltenem {lauf.name}_Ed": "[Widerstand:Sg] at fixed {lauf.name}_Ed",
-    "Widerstand bei festgehaltenem {lauf.name}_Ed = {_k_fest} {lauf.einheit.beschriftung}":
-        "[Widerstand:Sg] at fixed {lauf.name}_Ed = {_k_fest} {lauf.einheit.beschriftung}",
     "Wirksame Höhe (Einlage nicht massgebend)":
         "Effective [Schub:sg] depth (embedded item not governing)",
     "Zu N und M gibt es keine Gleichgewichtslage: der Querschnitt nimmt sie nicht auf.":
@@ -1221,10 +1208,6 @@ SAETZE: Dict[str, str] = {
     "Breite des Rechtecks": "Width of the rectangle",
     "Breite einer Rippe oben": "Width of [Rippe:a] at the top",
     "Breite einer Rippe unten": "Width of [Rippe:a] at the bottom",
-    "Bruchzustand bei {lauf.name}_Ed = {_k_fest} {lauf.einheit.beschriftung} – die Dehnungsebene":
-        (
-            "[Bruch:Sg] state at {lauf.name}_Ed = {_k_fest} {lauf.einheit.beschriftung} – the "
-            "[Dehnung:sg] plane"),
     (
         "Bruchzustand: Zugrichtung n = ({n[0]:.3f}; {n[1]:.3f}), {richtung:.1f}° gegen die "
         "y-Achse. {lage}"):
@@ -2904,12 +2887,6 @@ SAETZE: Dict[str, str] = {
     "Werkstoffgesetze – {titel}": "[Werkstoffgesetz:Pl] – {titel}",
     "Werte des Holzquerschnitts": "Values of the [Holz:sg] [Querschnitt:sg]",
     "Wertigkeit im gerissenen Zustand": "Modular ratio in the cracked state",
-    (
-        "Widerstand bei {lauf.name}_Ed = {_k_fest} {lauf.einheit.beschriftung} – ein Eckpunkt "
-        "liegt genau dort"):
-        (
-            "[Widerstand:Sg] at {lauf.name}_Ed = {_k_fest} {lauf.einheit.beschriftung} – a vertex "
-            "lies exactly there"),
     "Widerstand der Bügel{zug}": "[Widerstand:Sg] of the [Bügel:pl]{zug}",
     "Widerstand der Druckdiagonalen{zug}": "[Widerstand:Sg] of the [Druckdiagonale:pl]{zug}",
     "Widerstand einer Wand (Fachwerk, ihre Länge l als Hebelarm)":
@@ -3291,8 +3268,6 @@ SAETZE: Dict[str, str] = {
     "{glieder}.": "{glieder}.",
     "{name} (y = {y:.0f} mm, z = {z:.0f} mm)": "{name} (y = {y:.0f} mm, z = {z:.0f} mm)",
     "{name}, bei N_Ed = {N:.1f} kN.": "{name}, at N_Ed = {N:.1f} kN.",
-    "{rd_name}_{index} = {rd} bei {ed_name}_Ed = {ed}.":
-        "{rd_name}_{index} = {rd} at {ed_name}_Ed = {ed}.",
     "{schnitt} trennt ab: {teile} – A′ = {flaeche} mm².":
         "{schnitt} cuts off: {teile} – A′ = {flaeche} mm².",
     "{tabelle}, freier Rand gedrückt": "{tabelle}, free [Rand:sg] in compression",
@@ -3370,13 +3345,6 @@ SAETZE: Dict[str, str] = {
     "Rissaktive Dicke: die dünnste Wand, höchstens 500 mm":
         "[Riss:Sg]-active thickness: the thinnest [Wand:sg], at most 500 mm",
     "Dicke der dünnsten Wand": "Thickness of the thinnest [Wand:sg]",
-    (
-        "Die Längszugkraft aus der Querkraft ist nicht nachgewiesen. Ihre Hälfte zieht zusätzlich "
-        "an der Längsbewehrung der Zugseite ({stelle}); Biegung und Normalkraft rechnen ohne sie."):
-        (
-            "The longitudinal [Zugkraft:sg] from the [Querkraft:sg] is not verified. Half of it "
-            "pulls additionally on the [Längsbewehrung:sg] of the tension side ({stelle}); "
-            "[Biegung:sg] and [Normalkraft:sg] are calculated without it."),
     "Längszugkraft aus der Querkraft, je zur Hälfte an beiden Gurten":
         "Longitudinal [Zugkraft:sg] from the [Querkraft:sg], half at each chord",
     (
@@ -3427,4 +3395,56 @@ SAETZE: Dict[str, str] = {
         (
             "The vertices are given above, in the [Handrechnung:sg] of the interaction curve with "
             "[Bemessungswert:pl]."),
+    (
+        "Bruchzustand bei {lauf.name}_{index} = {_k_fest} {lauf.einheit.beschriftung} – die "
+        "Dehnungsebene"):
+        (
+            "[Bruch:Sg] state at {lauf.name}_{index} = {_k_fest} {lauf.einheit.beschriftung} – the"
+            " [Dehnung:sg] plane"),
+    "Widerstand bei festgehaltenem {lauf.name}_{index} = {_k_fest} {lauf.einheit.beschriftung}":
+        "[Widerstand:Sg] at fixed {lauf.name}_{index} = {_k_fest} {lauf.einheit.beschriftung}",
+    (
+        "Widerstand bei {lauf.name}_{index} = {_k_fest} {lauf.einheit.beschriftung} – ein Eckpunkt"
+        " liegt genau dort"):
+        (
+            "[Widerstand:Sg] at {lauf.name}_{index} = {_k_fest} {lauf.einheit.beschriftung} – a "
+            "vertex lies exactly there"),
+    "{rd_name}_{index} = {rd} bei {ed_name}_{ed_index} = {ed}.":
+        "{rd_name}_{index} = {rd} at {ed_name}_{ed_index} = {ed}.",
+    "Längszugkraft aus der Querkraft – {f.name}":
+        "Longitudinal [Zugkraft:sg] from the [Querkraft:sg] – {f.name}",
+    "Normalkraft mit der Längszugkraft aus der Querkraft":
+        "[Normalkraft:Sg] with the longitudinal [Zugkraft:sg] from the [Querkraft:sg]",
+    "Über die Breite ein Zug in der Achse – er zählt bei Biegung und Normalkraft mit":
+        (
+            "Over the width, a tension in the [Achse:sg] – it is included in [Biegung:sg] and "
+            "[Normalkraft:sg]"),
+    (
+        "Die Platte steht unter Zug. Er vergrössert die Durchbiegung, und der Faktor ω_w kennt ihn"
+        " nicht (SIA 262:2025, 4.4.3.2.5)."):
+        (
+            "The [Platte:sg] is in tension. This increases the [Durchbiegung:sg], and the factor "
+            "ω_w does not account for it (SIA 262:2025, 4.4.3.2.5)."),
+    "Vergrösserungsfaktor, gerissen – allgemein": "Amplification factor, cracked – general",
+    "Vergrösserungsfaktor, ungerissen": "Amplification factor, uncracked",
+    "Vergrösserungsfaktor, gerissen": "Amplification factor, cracked",
+    "Vergrösserungsfaktor, gerissen, {zug}": "Amplification factor, cracked, {zug}",
+    (
+        "Die Durchbiegung w ist mit der Steifigkeit E_cm ermittelt: elastisch, am ungerissenen "
+        "Querschnitt. Der Faktor ω_w der gezogenen Seite rechnet Risse und Kriechen unter "
+        "Dauerlast dazu; die so vergrösserte Durchbiegung hält der Nachweis gegen L/350."):
+        (
+            "The [Durchbiegung:sg] w is determined with the [Steifigkeit:sg] E_cm: elastically, on"
+            " the uncracked [Querschnitt:sg]. The factor ω_w of the side in tension adds cracking "
+            "and [Kriechen:sg] under sustained [Last:sg]; the [Nachweis:sg] compares the "
+            "[Durchbiegung:sg] thus increased with L/350."),
+    (
+        "Ungerissen vergrössert nur das Kriechen die Durchbiegung: ω_I = 1 + φ. Für die weitgehend"
+        " gerissene Platte gilt ω_II. Wie stark sie reisst, weiss man nicht genau; die wahre "
+        "Durchbiegung liegt zwischen beiden, und gerechnet wird mit dem grösseren Faktor."):
+        (
+            "Uncracked, only [Kriechen:sg] increases the [Durchbiegung:sg]: ω_I = 1 + φ. For the "
+            "largely cracked [Platte:sg], ω_II applies. The extent of cracking is not known "
+            "exactly; the true [Durchbiegung:sg] lies between the two, and the larger factor is "
+            "used."),
 }

@@ -158,6 +158,13 @@ sie hier heraus. Was zu entscheiden ist, steht in [[TODO]].
   Polygon des Fächers (80 Schritte je Abschnitt), nicht zum genau
   gesuchten Rand wie Normalkraft und Moment konstant.
 
+- **Platte mit Bügeln: die Längszugkraft wirkt auf halber Höhe,** nach
+  Vorgabe eingebaut (`opencivil/nachweis/querkraft_buegel.py`, seit
+  2026-12-22). Die Norm gibt jedem Gurt die Hälfte (SIA 262:2025,
+  4.3.3.4.11). Als Zug auf halber Höhe bekommt der Zuggurt etwas mehr,
+  in der Startplatte 57 % – auf der sicheren Seite, wie bei den
+  Schubwänden und beim Pfahl. Vorschlag: so lassen.
+
 - **Schubfluss, nach Vorgabe eingebaut** (`opencivil/nachweis/qa_schubfluss.py`,
   seit 2026-11-27). Die SIA 262 nennt die einwirkende Kraft in einer
   Fuge nicht; der Eurocode nimmt β·V/z (EN 1992-1-1, 6.2.5 – liegt nicht

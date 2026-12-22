@@ -407,16 +407,46 @@ def bewehrung_suchen(projekt: Projekt, kennung: str) -> Dict[str, Any]:
     if eintrag.automatik_querkraft:
         laengs = projekt.nur(kennung)
         laengs.querschnitt(kennung).ohne_querkraft()
-    dicke = None
-    if eintrag.automatik_dicke:
-        dicke = bewehrungssuche.dicke_suchen(laengs, kennung, modus=modus, **wie)
-        ergebnis = dicke.suche or bewehrungssuche.Suchergebnis(modus=modus)
-    else:
-        ergebnis = bewehrungssuche.suche(laengs, kennung, modus=modus, **wie)
+
+    def laengs_suchen(womit: Projekt):
+        """Dicke, wenn sie gesucht ist, und Laengsbewehrung -- gefunden kommen sie in die Platte."""
+        dicke = None
+        if eintrag.automatik_dicke:
+            dicke = bewehrungssuche.dicke_suchen(womit, kennung, modus=modus, **wie)
+            ergebnis = dicke.suche or bewehrungssuche.Suchergebnis(modus=modus)
+        else:
+            ergebnis = bewehrungssuche.suche(womit, kennung, modus=modus, **wie)
+        gefunden = ergebnis.gefunden and (dicke is None or dicke.gefunden)
+        if gefunden:
+            if dicke is not None:
+                eintrag.h = dicke.h
+            bewehrungssuche.uebernehmen(projekt, kennung, ergebnis.beste)
+        return dicke, ergebnis, gefunden
+
+    def buegel_suchen():
+        """Die Buegel zur Laengsbewehrung, die jetzt in der Platte liegt."""
+        buegel = bewehrungssuche.buegel_suchen(
+            projekt, kennung, teilungen=eintrag.automatik_querkraft_teilungen)
+        if buegel.gefunden:
+            bewehrungssuche.buegel_uebernehmen(projekt, kennung, buegel)
+        return buegel
+
+    dicke, ergebnis, gefunden = laengs_suchen(laengs)
+    # Die Buegel erst danach, gegen die Querkraft: sie haengen an der
+    # Laengsbewehrung, weil die statische Hoehe in den Querkraftwiderstand
+    # eingeht. Umgekehrt ziehen sie an ihr (SIA 262:2025, 4.3.3.4.11): reicht
+    # sie mit den gefundenen nicht mehr, sucht die Laengssuche noch einmal,
+    # mit ihnen, und die Buegelsuche zur neuen Laengsbewehrung.
+    buegel = buegel_suchen() if eintrag.automatik_querkraft else None
+    if (gefunden and buegel is not None and buegel.durchmesser
+            and not bewehrungssuche.geht_auf(projekt, kennung)):
+        dicke, ergebnis, gefunden = laengs_suchen(projekt)
+        if gefunden:
+            buegel = buegel_suchen()
     # Nur, was jemand liest: die Oberflaeche nimmt gefunden, Begruendung,
     # Duktilitaet, Buegel, Dicke und das fertige Projekt.
     antwort: Dict[str, Any] = {
-        "gefunden": ergebnis.gefunden and (dicke is None or dicke.gefunden),
+        "gefunden": gefunden,
         "begruendung": (dicke or ergebnis).begruendung,
         # Gesucht wird ohne Duktilitaet -- sie wird durch mehr Stahl
         # schlechter. Verschwiegen wird sie darum nicht; ``None``: nichts
@@ -429,24 +459,11 @@ def bewehrung_suchen(projekt: Projekt, kennung: str) -> Dict[str, Any]:
             "h": dicke.h,
             "versuche": [{"h": v.h, "geht": v.geht} for v in dicke.versuche],
         }
-    if antwort["gefunden"]:
-        if dicke is not None:
-            eintrag.h = dicke.h
-        bewehrungssuche.uebernehmen(projekt, kennung, ergebnis.beste)
-
-    # Die Buegel erst danach, gegen die Querkraft: sie haengen an der
-    # Laengsbewehrung, weil die statische Hoehe in den Querkraftwiderstand
-    # eingeht.
-    if eintrag.automatik_querkraft:
-        buegel = bewehrungssuche.buegel_suchen(
-            projekt, kennung, teilungen=eintrag.automatik_querkraft_teilungen)
+    if buegel is not None:
         antwort["buegel"] = {
             "gefunden": buegel.gefunden, "durchmesser": buegel.durchmesser,
             "teilung": buegel.teilung, "begruendung": buegel.begruendung,
         }
-        if buegel.gefunden:
-            bewehrungssuche.buegel_uebernehmen(projekt, kennung, buegel)
-
     antwort["projekt"] = projekt.als_dict()
     return antwort
 

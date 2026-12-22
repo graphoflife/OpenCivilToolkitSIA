@@ -661,16 +661,22 @@ $$
 
 ### Fattore di amplificazione della freccia
 
-**Fattore di amplificazione della freccia – generale** *(SIA 262:2025, 4.4.3.2.5, (104))*
+**Fattore di amplificazione, stato fessurato – generale** *(SIA 262:2025, 4.4.3.2.5, (104))*
 
 $$
-\omega_w = \frac{w}{w_c} = \frac{1 - 20 \cdot \rho'}{10 \cdot \rho^{0.7}} \cdot \left(0.75 + 0.1 \cdot \varphi\right) \cdot \left(\frac{h}{d}\right)^{3} \qquad \rho = \frac{A_s}{b \cdot d} \qquad \rho' = \frac{A_s'}{b \cdot d}
+\omega_{II} = \frac{w}{w_c} = \frac{1 - 20 \cdot \rho'}{10 \cdot \rho^{0.7}} \cdot \left(0.75 + 0.1 \cdot \varphi\right) \cdot \left(\frac{h}{d}\right)^{3} \qquad \rho = \frac{A_s}{b \cdot d} \qquad \rho' = \frac{A_s'}{b \cdot d}
 $$
 
 **Coefficiente di viscosità** *(SIA 262:2025, 3.1.2.6)*
 
 $$
 \varphi = 2
+$$
+
+**Fattore di amplificazione, stato non fessurato** *(SIA 262:2025, 4.4.3.2.4, (103))*
+
+$$
+\omega_{I} = 1 + \varphi = 1 + 2 = 3
 $$
 
 **Armatura dello strato**
@@ -719,14 +725,20 @@ $$
 \rho'_{u} = \frac{A_{s,3,x,g}}{b \cdot d_{2,x}} = \frac{754\,\mathrm{mm}^{2}}{1000\,\mathrm{mm} \cdot 243.1\,\mathrm{mm}} = 0.0031
 $$
 
-**Fattore di amplificazione, trazione in basso** *(SIA 262:2025, 4.4.3.2.5, (104))*
+**Fattore di amplificazione, stato fessurato, trazione in basso** *(SIA 262:2025, 4.4.3.2.5, (104))*
 
 $$
 \begin{aligned}
-  \omega_w &= \frac{1 - 20 \cdot \rho'_{u}}{10 \cdot \rho_{u}^{0.7}} \cdot \left(0.75 + 0.1 \cdot \varphi\right) \cdot \left(\frac{h}{d_{2,x}}\right)^{3} \\
+  \omega_{II} &= \frac{1 - 20 \cdot \rho'_{u}}{10 \cdot \rho_{u}^{0.7}} \cdot \left(0.75 + 0.1 \cdot \varphi\right) \cdot \left(\frac{h}{d_{2,x}}\right)^{3} \\
   &= \frac{1 - 20 \cdot 0.0031}{10 \cdot 0.01008^{0.7}} \cdot \left(0.75 + 0.1 \cdot 2\right) \cdot \left(\frac{300\,\mathrm{mm}}{243.1\,\mathrm{mm}}\right)^{3} \\
   &= 4.18
 \end{aligned}
+$$
+
+**Fattore di amplificazione, trazione in basso** *(SIA 262:2025, 4.4.3.2.6)*
+
+$$
+\omega_w = \max\left(\omega_{I};\ \omega_{II}\right) = \max\left(3;\ 4.18\right) = 4.18
 $$
 
 **Percentuale di armatura del lato opposto, trazione in alto** *(SIA 262:2025, 4.4.3.2.5, (104))*
@@ -735,14 +747,20 @@ $$
 \rho'_{o} = \frac{A_{s,2,x}}{b \cdot d_{3,x,g}} = \frac{2450\,\mathrm{mm}^{2}}{1000\,\mathrm{mm} \cdot 247\,\mathrm{mm}} = 0.00992
 $$
 
-**Fattore di amplificazione, trazione in alto** *(SIA 262:2025, 4.4.3.2.5, (104))*
+**Fattore di amplificazione, stato fessurato, trazione in alto** *(SIA 262:2025, 4.4.3.2.5, (104))*
 
 $$
 \begin{aligned}
-  \omega_w' &= \frac{1 - 20 \cdot \rho'_{o}}{10 \cdot \rho_{o}^{0.7}} \cdot \left(0.75 + 0.1 \cdot \varphi\right) \cdot \left(\frac{h}{d_{3,x,g}}\right)^{3} \\
+  \omega_{II}' &= \frac{1 - 20 \cdot \rho'_{o}}{10 \cdot \rho_{o}^{0.7}} \cdot \left(0.75 + 0.1 \cdot \varphi\right) \cdot \left(\frac{h}{d_{3,x,g}}\right)^{3} \\
   &= \frac{1 - 20 \cdot 0.00992}{10 \cdot 0.00305^{0.7}} \cdot \left(0.75 + 0.1 \cdot 2\right) \cdot \left(\frac{300\,\mathrm{mm}}{247\,\mathrm{mm}}\right)^{3} \\
   &= 7.86
 \end{aligned}
+$$
+
+**Fattore di amplificazione, trazione in alto** *(SIA 262:2025, 4.4.3.2.6)*
+
+$$
+\omega_w' = \max\left(\omega_{I};\ \omega_{II}'\right) = \max\left(3;\ 7.86\right) = 7.86
 $$
 
 ### Deformazione
@@ -751,7 +769,7 @@ $$
 
 #### Deformazione – Feld
 
-**Freccia efficace, trazione in basso** *(SIA 262:2025, 4.4.3.2.5, (104))*
+**Freccia efficace, trazione in basso** *(SIA 262:2025, 4.4.3.2.4, (103); 4.4.3.2.5, (104))*
 
 $$
 w_{eff} = \omega_w \cdot w = 4.18 \cdot 3.5\,\mathrm{mm} = 14.6\,\mathrm{mm}
@@ -9900,14 +9918,22 @@ $$
 
 Una freccia determinata con la rigidezza E\_cm vale per la piastra non fessurata. Quella fessurata è più deformabile, e sotto un carico di lunga durata il calcestruzzo subisce viscosità; il fattore ω\_w stima di quanto entrambi aumentano la freccia. Dipende solo dalla piastra e dal lato teso: ω\_w per trazione in basso, ω\_w′ per trazione in alto.
 
+Allo stato non fessurato solo la viscosità aumenta la freccia: ω\_I = 1 + φ. Per la piastra in gran parte fessurata vale ω\_II. Quanto si fessuri non è noto con esattezza; la freccia reale sta fra i due, e si calcola con il fattore maggiore.
+
 Calcolato in x, per ogni lato con armatura in x – per piastra e non per caso. ρ è la percentuale del lato teso, ρ′ quella del lato opposto; entrambe si riferiscono all’altezza statica d del lato teso. L’armatura in x di un lato conta come un tutto, nel suo baricentro. Il coefficiente di viscosità va scelto secondo 3.1.2.6; il valore predefinito è 2.
 
-La freccia w è determinata con la rigidezza E\_cm: in modo elastico, sulla sezione non fessurata. Il fattore ω\_w del lato teso la riporta alla piastra fessurata sotto un carico di lunga durata; la verifica confronta la freccia così aumentata con L/350.
+La freccia w è determinata con la rigidezza E\_cm: in modo elastico, sulla sezione non fessurata. Il fattore ω\_w del lato teso vi aggiunge la fessurazione e la viscosità sotto un carico di lunga durata; la verifica confronta la freccia così aumentata con L/350.
 
-**Fattore di amplificazione della freccia – generale** *(SIA 262:2025, 4.4.3.2.5, (104))*
+**Fattore di amplificazione, stato fessurato – generale** *(SIA 262:2025, 4.4.3.2.5, (104))*
 
 $$
-\omega_w = \frac{w}{w_c} = \frac{1 - 20 \cdot \rho'}{10 \cdot \rho^{0.7}} \cdot \left(0.75 + 0.1 \cdot \varphi\right) \cdot \left(\frac{h}{d}\right)^{3} \qquad \rho = \frac{A_s}{b \cdot d} \qquad \rho' = \frac{A_s'}{b \cdot d}
+\omega_{II} = \frac{w}{w_c} = \frac{1 - 20 \cdot \rho'}{10 \cdot \rho^{0.7}} \cdot \left(0.75 + 0.1 \cdot \varphi\right) \cdot \left(\frac{h}{d}\right)^{3} \qquad \rho = \frac{A_s}{b \cdot d} \qquad \rho' = \frac{A_s'}{b \cdot d}
+$$
+
+**Fattore di amplificazione, stato non fessurato** *(SIA 262:2025, 4.4.3.2.4, (103))*
+
+$$
+\omega_{I} = 1 + \varphi
 $$
 
 **Percentuale di armatura in basso** *(SIA 262:2025, 4.4.3.2.5, (104))*
@@ -9922,13 +9948,19 @@ $$
 \rho'_{u} = \frac{A_{s,3,x,g}}{b \cdot d_{2,x}}
 $$
 
-**Fattore di amplificazione, trazione in basso** *(SIA 262:2025, 4.4.3.2.5, (104))*
+**Fattore di amplificazione, stato fessurato, trazione in basso** *(SIA 262:2025, 4.4.3.2.5, (104))*
 
 $$
-\omega_w = \frac{1 - 20 \cdot \rho'_{u}}{10 \cdot \rho_{u}^{0.7}} \cdot \left(0.75 + 0.1 \cdot \varphi\right) \cdot \left(\frac{h}{d_{2,x}}\right)^{3}
+\omega_{II} = \frac{1 - 20 \cdot \rho'_{u}}{10 \cdot \rho_{u}^{0.7}} \cdot \left(0.75 + 0.1 \cdot \varphi\right) \cdot \left(\frac{h}{d_{2,x}}\right)^{3}
 $$
 
-**Freccia efficace, trazione in basso** *(SIA 262:2025, 4.4.3.2.5, (104))*
+**Fattore di amplificazione, trazione in basso** *(SIA 262:2025, 4.4.3.2.6)*
+
+$$
+\omega_w = \max\left(\omega_{I};\ \omega_{II}\right)
+$$
+
+**Freccia efficace, trazione in basso** *(SIA 262:2025, 4.4.3.2.4, (103); 4.4.3.2.5, (104))*
 
 $$
 w_{eff} = \omega_w \cdot w

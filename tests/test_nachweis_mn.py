@@ -480,6 +480,17 @@ class TestErfuellungsgrad(unittest.TestCase):
                   if isinstance(b, (TextBlock, HinweisBlock))]
         self.assertEqual(sum("Einwirkung ausserhalb" in s for s in saetze), 1, saetze)
 
+    def test_zuviel_zug_mit_moment_ist_nicht_unendlich_erfuellt(self):
+        """
+        Mehr Zug, als der Stahl trägt, dazu ein Moment: die feste Normalkraft
+        schneidet die Linie nicht, das feste Moment nur auf der Druckseite.
+        Bis 2026-12-22 stand dort «nicht erfüllt, ∞».
+        """
+        nachweis, loesung = self._pruefe(
+            [Schnittgroessen("Zug", M_Ed=Groesse(200, KNM), N_Ed=Groesse(5000, KN))])
+        (u,) = loesung.urteile
+        self.assertEqual((u.stand, u.erfuellungsgrad.si), (Stand.VERFEHLT, 0.0))
+
     def test_ohne_einwirkung_kein_nachweis(self):
         """
         Wie bei jedem Nachweis der Satz statt «erfüllt, ∞» -- in jedem

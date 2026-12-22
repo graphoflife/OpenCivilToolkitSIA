@@ -94,7 +94,7 @@ class Bewertung:
         return self.abstand(erwartet) <= 0.0
 
 
-def bewerte(projekt) -> Bewertung:
+def bewerte(projekt, *, art: str = "") -> Bewertung:
     """
     Rechnen und sagen, wie weit es noch ist.
 
@@ -102,7 +102,8 @@ def bewerte(projekt) -> Bewertung:
     ausgeschaltet, und gegen einen Nachweis zu suchen, den niemand fuehrt,
     hiesse dem Benutzer Bewehrung aufzudraengen, die er nicht verlangt hat.
     Der Duktilitaetsnachweis faellt so von selbst heraus:
-    :func:`arbeitskopie` schaltet ihn ab.
+    :func:`arbeitskopie` schaltet ihn ab. Mit ``art`` zaehlen nur die
+    Urteile dieser Art, etwa der Querkraft.
 
     Eine Bewehrung, die das Projekt abweist, ist ein Nein mit seinem Grund,
     kein Absturz: eine Platte, die nicht gebaut wird -- etwa ganz ohne
@@ -120,7 +121,7 @@ def bewerte(projekt) -> Bewertung:
         return Bewertung(math.inf, 0.0, "", 0, unfertig.meldung)
     loesung = aufbau.werk.loese(*aufbau.alle_nachweisziele(), ohne_herleitung=True)
 
-    zaehlt = [u for u in loesung.urteile if not u.still]
+    zaehlt = [u for u in loesung.urteile if not u.still and (not art or u.art == art)]
     rueckstand, schlechtester, name = 0.0, math.inf, ""
     for u in zaehlt:
         grad = u.erfuellungsgrad.si
@@ -207,6 +208,11 @@ def arbeitskopie(projekt, kennung: str, *, kraefte: bool, leeren: bool = True):
     if not kraefte:
         eintrag.ohne_lastfaelle()
     return kopie
+
+
+def geht_auf(projekt, kennung: str) -> bool:
+    """Ob die Platte, wie sie jetzt bewehrt ist, alles erfuellt, wogegen gesucht wird."""
+    return bewerte(arbeitskopie(projekt, kennung, kraefte=True, leeren=False)).erfuellt()
 
 
 # ===========================================================================

@@ -446,7 +446,7 @@ export function diagrammZeichnen(linie) {
 
   const alleM = alle.map((p) => p.M);
   const alleN = alle.map((p) => p.N);
-  for (const k of linie.kombinationen) { alleM.push(k.M_Ed); alleN.push(k.N_Ed); }
+  for (const k of linie.kombinationen) { alleM.push(k.M_Ed); alleN.push(k.N); }
   // Auch die Knickpunkte: sonst liegt der mit dem grössten Moment zweiter
   // Ordnung ausserhalb des gezeichneten Bereichs.
   for (const k of (linie.knickfaelle || [])) {
@@ -502,13 +502,14 @@ export function diagrammZeichnen(linie) {
   // -- Bemessungspunkte ----------------------------------------------------
   for (const k of linie.kombinationen) {
     bemessungspunkt(daten, {
-      ein: [x(k.M_Ed), y(k.N_Ed)],
+      ein: [x(k.M_Ed), y(k.N)],
       widerstand: k.widerstand ? [x(k.widerstand.M), y(k.widerstand.N)] : null,
       farbe: urteilsfarbe(k.stand),
       name: k.name,
       // Der Grad kommt fertig gesetzt aus dem Kern: gerundet stuende bei
       // 0.9996 «1.000» neben «nicht erfüllt».
       titel: `${k.name}\nM_Ed = ${masszahl(k.M_Ed, gM)}, N_Ed = ${masszahl(k.N_Ed, gN)}`
+        + (k.laengszug ? `\n${t('dazu ΔN = {zug} aus der Querkraft → N = {n}', { zug: masszahl(k.laengszug, gN), n: masszahl(k.N, gN) })}` : '')
         + `\n${k.hinweis || t('Erfüllungsgrad α_eff = {grad} ({massstab})', { grad: k.grad_text, massstab: k.massstab_text })}`
         + `\n${standwort(k.stand)}`,
     });

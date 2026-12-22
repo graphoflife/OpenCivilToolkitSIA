@@ -149,8 +149,8 @@ const VORRAT = {
     "web/js/pf_zeichnung.js?v=c624714f60db",
     "web/js/pfahl.js?v=ce2129ac84dc",
     "web/js/platte.js?v=98c4ad2a899f",
-    "web/js/platte_bilder.js?v=96b0f29024c6",
-    "web/js/plattenkapitel.js?v=feaa7ee4fce7",
+    "web/js/platte_bilder.js?v=1770f64c9264",
+    "web/js/plattenkapitel.js?v=e4f4c2cc587a",
     "web/js/profilwahl.js?v=9ecfd88d341f",
     "web/js/programm.js?v=cf789b50c399",
     "web/js/projekte.js?v=eea98302f26e",
@@ -205,11 +205,11 @@ const VORRAT = {
     "web/js/variablen.js?v=7af545f1ee32",
     "web/js/zeichnen.js?v=d91a92918ea8",
     "web/js/zustand.js?v=576f897ee775",
-    "web/kern/notizbuch.json?v=1b77e94c0ab2",
-    "web/kern/quellen.json?v=3d29005df260",
-    "web/sprachen/en.json?v=19279d842395",
-    "web/sprachen/fr.json?v=f24fc9788baa",
-    "web/sprachen/it.json?v=e7896aa9f2ca"
+    "web/kern/notizbuch.json?v=86145177fd08",
+    "web/kern/quellen.json?v=4d9e9a535a3d",
+    "web/sprachen/en.json?v=2ca7e62ef9ed",
+    "web/sprachen/fr.json?v=eb42c2ab419b",
+    "web/sprachen/it.json?v=54ee9fb876bb"
   ],
   "fremd": {
     "web/vendor/jetbrains-mono/": {

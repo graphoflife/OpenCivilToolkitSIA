@@ -661,16 +661,22 @@ $$
 
 ### Amplification factor of the deflection
 
-**Magnification factor of the deflection – general** *(SIA 262:2025, 4.4.3.2.5, (104))*
+**Amplification factor, cracked – general** *(SIA 262:2025, 4.4.3.2.5, (104))*
 
 $$
-\omega_w = \frac{w}{w_c} = \frac{1 - 20 \cdot \rho'}{10 \cdot \rho^{0.7}} \cdot \left(0.75 + 0.1 \cdot \varphi\right) \cdot \left(\frac{h}{d}\right)^{3} \qquad \rho = \frac{A_s}{b \cdot d} \qquad \rho' = \frac{A_s'}{b \cdot d}
+\omega_{II} = \frac{w}{w_c} = \frac{1 - 20 \cdot \rho'}{10 \cdot \rho^{0.7}} \cdot \left(0.75 + 0.1 \cdot \varphi\right) \cdot \left(\frac{h}{d}\right)^{3} \qquad \rho = \frac{A_s}{b \cdot d} \qquad \rho' = \frac{A_s'}{b \cdot d}
 $$
 
 **Creep coefficient** *(SIA 262:2025, 3.1.2.6)*
 
 $$
 \varphi = 2
+$$
+
+**Amplification factor, uncracked** *(SIA 262:2025, 4.4.3.2.4, (103))*
+
+$$
+\omega_{I} = 1 + \varphi = 1 + 2 = 3
 $$
 
 **Reinforcement of the layer**
@@ -719,14 +725,20 @@ $$
 \rho'_{u} = \frac{A_{s,3,x,g}}{b \cdot d_{2,x}} = \frac{754\,\mathrm{mm}^{2}}{1000\,\mathrm{mm} \cdot 243.1\,\mathrm{mm}} = 0.0031
 $$
 
-**Amplification factor, tension at bottom** *(SIA 262:2025, 4.4.3.2.5, (104))*
+**Amplification factor, cracked, tension at bottom** *(SIA 262:2025, 4.4.3.2.5, (104))*
 
 $$
 \begin{aligned}
-  \omega_w &= \frac{1 - 20 \cdot \rho'_{u}}{10 \cdot \rho_{u}^{0.7}} \cdot \left(0.75 + 0.1 \cdot \varphi\right) \cdot \left(\frac{h}{d_{2,x}}\right)^{3} \\
+  \omega_{II} &= \frac{1 - 20 \cdot \rho'_{u}}{10 \cdot \rho_{u}^{0.7}} \cdot \left(0.75 + 0.1 \cdot \varphi\right) \cdot \left(\frac{h}{d_{2,x}}\right)^{3} \\
   &= \frac{1 - 20 \cdot 0.0031}{10 \cdot 0.01008^{0.7}} \cdot \left(0.75 + 0.1 \cdot 2\right) \cdot \left(\frac{300\,\mathrm{mm}}{243.1\,\mathrm{mm}}\right)^{3} \\
   &= 4.18
 \end{aligned}
+$$
+
+**Amplification factor, tension at bottom** *(SIA 262:2025, 4.4.3.2.6)*
+
+$$
+\omega_w = \max\left(\omega_{I};\ \omega_{II}\right) = \max\left(3;\ 4.18\right) = 4.18
 $$
 
 **Reinforcement ratio of the opposite side, tension at top** *(SIA 262:2025, 4.4.3.2.5, (104))*
@@ -735,14 +747,20 @@ $$
 \rho'_{o} = \frac{A_{s,2,x}}{b \cdot d_{3,x,g}} = \frac{2450\,\mathrm{mm}^{2}}{1000\,\mathrm{mm} \cdot 247\,\mathrm{mm}} = 0.00992
 $$
 
-**Amplification factor, tension at top** *(SIA 262:2025, 4.4.3.2.5, (104))*
+**Amplification factor, cracked, tension at top** *(SIA 262:2025, 4.4.3.2.5, (104))*
 
 $$
 \begin{aligned}
-  \omega_w' &= \frac{1 - 20 \cdot \rho'_{o}}{10 \cdot \rho_{o}^{0.7}} \cdot \left(0.75 + 0.1 \cdot \varphi\right) \cdot \left(\frac{h}{d_{3,x,g}}\right)^{3} \\
+  \omega_{II}' &= \frac{1 - 20 \cdot \rho'_{o}}{10 \cdot \rho_{o}^{0.7}} \cdot \left(0.75 + 0.1 \cdot \varphi\right) \cdot \left(\frac{h}{d_{3,x,g}}\right)^{3} \\
   &= \frac{1 - 20 \cdot 0.00992}{10 \cdot 0.00305^{0.7}} \cdot \left(0.75 + 0.1 \cdot 2\right) \cdot \left(\frac{300\,\mathrm{mm}}{247\,\mathrm{mm}}\right)^{3} \\
   &= 7.86
 \end{aligned}
+$$
+
+**Amplification factor, tension at top** *(SIA 262:2025, 4.4.3.2.6)*
+
+$$
+\omega_w' = \max\left(\omega_{I};\ \omega_{II}'\right) = \max\left(3;\ 7.86\right) = 7.86
 $$
 
 ### Deformation
@@ -751,7 +769,7 @@ $$
 
 #### Deformation – Feld
 
-**Effective deflection, tension at bottom** *(SIA 262:2025, 4.4.3.2.5, (104))*
+**Effective deflection, tension at bottom** *(SIA 262:2025, 4.4.3.2.4, (103); 4.4.3.2.5, (104))*
 
 $$
 w_{eff} = \omega_w \cdot w = 4.18 \cdot 3.5\,\mathrm{mm} = 14.6\,\mathrm{mm}
@@ -9900,14 +9918,22 @@ $$
 
 A deflection determined with the stiffness E\_cm applies to the uncracked slab. The cracked one is softer, and under sustained load the concrete undergoes creep; the factor ω\_w estimates by how much both increase the deflection. It depends only on the slab and on the side in tension: ω\_w for tension at the bottom, ω\_w′ for tension at the top.
 
+Uncracked, only creep increases the deflection: ω\_I = 1 + φ. For the largely cracked slab, ω\_II applies. The extent of cracking is not known exactly; the true deflection lies between the two, and the larger factor is used.
+
 Calculated in x, for each side with reinforcement in x – once per slab, not per case. ρ is the ratio of the side in tension, ρ′ that of the opposite side; both refer to the effective depth d of the side in tension. The reinforcement in x of one side counts together, at its centroid. The creep coefficient is to be chosen according to 3.1.2.6; the default is 2.
 
-The deflection w is determined with the stiffness E\_cm: elastically, on the uncracked cross-section. The factor ω\_w of the side in tension carries it over to the cracked slab under sustained load; the verification compares the deflection thus increased with L/350.
+The deflection w is determined with the stiffness E\_cm: elastically, on the uncracked cross-section. The factor ω\_w of the side in tension adds cracking and creep under sustained load; the verification compares the deflection thus increased with L/350.
 
-**Magnification factor of the deflection – general** *(SIA 262:2025, 4.4.3.2.5, (104))*
+**Amplification factor, cracked – general** *(SIA 262:2025, 4.4.3.2.5, (104))*
 
 $$
-\omega_w = \frac{w}{w_c} = \frac{1 - 20 \cdot \rho'}{10 \cdot \rho^{0.7}} \cdot \left(0.75 + 0.1 \cdot \varphi\right) \cdot \left(\frac{h}{d}\right)^{3} \qquad \rho = \frac{A_s}{b \cdot d} \qquad \rho' = \frac{A_s'}{b \cdot d}
+\omega_{II} = \frac{w}{w_c} = \frac{1 - 20 \cdot \rho'}{10 \cdot \rho^{0.7}} \cdot \left(0.75 + 0.1 \cdot \varphi\right) \cdot \left(\frac{h}{d}\right)^{3} \qquad \rho = \frac{A_s}{b \cdot d} \qquad \rho' = \frac{A_s'}{b \cdot d}
+$$
+
+**Amplification factor, uncracked** *(SIA 262:2025, 4.4.3.2.4, (103))*
+
+$$
+\omega_{I} = 1 + \varphi
 $$
 
 **Reinforcement ratio at bottom** *(SIA 262:2025, 4.4.3.2.5, (104))*
@@ -9922,13 +9948,19 @@ $$
 \rho'_{u} = \frac{A_{s,3,x,g}}{b \cdot d_{2,x}}
 $$
 
-**Amplification factor, tension at bottom** *(SIA 262:2025, 4.4.3.2.5, (104))*
+**Amplification factor, cracked, tension at bottom** *(SIA 262:2025, 4.4.3.2.5, (104))*
 
 $$
-\omega_w = \frac{1 - 20 \cdot \rho'_{u}}{10 \cdot \rho_{u}^{0.7}} \cdot \left(0.75 + 0.1 \cdot \varphi\right) \cdot \left(\frac{h}{d_{2,x}}\right)^{3}
+\omega_{II} = \frac{1 - 20 \cdot \rho'_{u}}{10 \cdot \rho_{u}^{0.7}} \cdot \left(0.75 + 0.1 \cdot \varphi\right) \cdot \left(\frac{h}{d_{2,x}}\right)^{3}
 $$
 
-**Effective deflection, tension at bottom** *(SIA 262:2025, 4.4.3.2.5, (104))*
+**Amplification factor, tension at bottom** *(SIA 262:2025, 4.4.3.2.6)*
+
+$$
+\omega_w = \max\left(\omega_{I};\ \omega_{II}\right)
+$$
+
+**Effective deflection, tension at bottom** *(SIA 262:2025, 4.4.3.2.4, (103); 4.4.3.2.5, (104))*
 
 $$
 w_{eff} = \omega_w \cdot w

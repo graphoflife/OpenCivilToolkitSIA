@@ -4,14 +4,28 @@ opencivil/nachweis/verformung.py -- die Durchbiegung der Platte.
 VERANTWORTUNG:
 Haelt je Verformungsfall die wirksame Durchbiegung gegen ihren Grenzwert::
 
-    omega_w = (1 - 20 rho') / (10 rho^0.7) · (0.75 + 0.1 phi) · (h/d)^3
+    omega_I  = 1 + phi
+    omega_II = (1 - 20 rho') / (10 rho^0.7) · (0.75 + 0.1 phi) · (h/d)^3
+    omega_w  = max(omega_I; omega_II)
     w_eff   = omega_w · w
     w_max   = L / 350
     alpha   = w_max / w_eff
 
 ``w`` gibt der Benutzer an, ermittelt mit der Steifigkeit E_cm. Der
-Vergroesserungsfaktor omega_w -- in der Norm w/w_c, SIA 262:2025, 4.4.3.2.5
--- fuehrt sie auf die Durchbiegung der gerissenen Platte unter Dauerlast.
+Vergroesserungsfaktor omega_w -- in der Norm w/w_c -- fuehrt sie auf die
+Durchbiegung unter Dauerlast.
+
+UNGERISSEN UND GERISSEN, DAS GROESSERE:
+Ungerissen vergroessert nur das Kriechen (SIA 262:2025, 4.4.3.2.4, (103)),
+weitgehend gerissen gilt (104) in 4.4.3.2.5; die wahre Durchbiegung liegt
+dazwischen (4.4.3.2.6). Gehalten wird darum das Groessere. Stark bewehrt ist
+das (103): bei phi = 2, h/d = 1.2 und ohne Gegenbewehrung ab rho = 1.6 %.
+Bis 2026-12-22 galt immer (104), dort zu guenstig.
+
+DIE NORMALKRAFT:
+Beide Gleichungen kennen sie nicht. Druck verkleinert die Durchbiegung, Zug
+vergroessert sie (4.4.3.2.5); um wie viel, sagt die Norm nicht. Druck liegt
+damit sicher; hat eine Kombination Zug, steht es als Hinweis unter der Tabelle.
 
 EIN FAKTOR JE SEITE, NICHT JE FALL:
 ``rho = A_s/(b·d)`` gehoert zur gezogenen Seite, ``rho' = A_s'/(b·d)`` zur
@@ -25,8 +39,8 @@ Kennzahl (Benutzer, 2026-10-16). Der Nachweis liest ihn fuer jeden Fall
 seiner Seite. Die x-Posten einer Seite zaehlen zusammen, in ihrem
 Schwerpunkt. Fehlt die Gegenseite, ist ``rho' = 0``; fehlt die gezogene,
 gibt es keinen Faktor, und der Fall laesst sich nicht nachweisen. Ab
-``rho' = 5 %`` waere der Faktor nicht mehr positiv: dann gibt es keinen
-Nachweis.
+``rho' = 5 %`` waere (104) nicht mehr positiv und gilt nicht: dann gibt es
+keinen Nachweis, auch nicht mit (103) allein.
 
 Das phi gehoert der Verformung der Platte, Vorgabe 2; die Norm bestimmt es
 nach 3.1.2.6.
@@ -46,11 +60,13 @@ Alles in SI-Basis; ``w`` in mm und ``L`` in m kommen als Groessen.
 
 from __future__ import annotations
 
-from dataclasses import dataclass
+from dataclasses import dataclass, replace
 from typing import Dict, List, Optional, Sequence, Tuple
 
 from opencivil.core.berechnung import Ausfuehrung, Eingabebezug, Eingaben, Prozedur
-from opencivil.core.nachweis import Fallausgang, Teilnachweis, Vergleich, grade_je_fall
+from opencivil.core.nachweis import (
+    Fallausgang, NachweisUrteil, Teilnachweis, Vergleich, grade_je_fall,
+)
 from opencivil.core.einheiten import EINHEITSLOS, Groesse
 from opencivil.core.protokoll import Protokoll, Zwischenwerte
 from opencivil.core.sprache import T
@@ -69,7 +85,9 @@ KRIECHZAHL = 2.0
 GRENZE = 350.0
 
 #: Woher Faktor und Grenzwert kommen.
-REFERENZ_FAKTOR = "SIA 262:2025, 4.4.3.2.5, (104)"
+REFERENZ_UNGERISSEN = "SIA 262:2025, 4.4.3.2.4, (103)"
+REFERENZ_GERISSEN = "SIA 262:2025, 4.4.3.2.5, (104)"
+REFERENZ_FAKTOR = "SIA 262:2025, 4.4.3.2.4, (103); 4.4.3.2.5, (104)"
 REFERENZ_GRENZE = "SIA 260:2013, Anhang A, Tabelle 3"
 
 #: Der Titel des Bewehrungsgehalts je Seite, ein ganzer Satz: «{seite}»
@@ -81,6 +99,14 @@ _GEHALT = {Zugseite.UNTEN: T("Bewehrungsgehalt unten"), Zugseite.OBEN: T("Bewehr
 #: Platte, :data:`~opencivil.querschnitt.zugseite.UM_Y`: unten im Feld, oben
 #: am Kragarm oder ueber der Stuetze.
 SYMBOL = {Zugseite.UNTEN: r"\omega_w", Zugseite.OBEN: r"\omega_w'"}
+
+#: Der Faktor der gerissenen Platte allein, je Seite.
+SYMBOL_GERISSEN = {Zugseite.UNTEN: r"\omega_{II}", Zugseite.OBEN: r"\omega_{II}'"}
+
+#: Was der Faktor nicht kennt -- steht, wo eine Kombination die Platte zieht.
+ZUG_FEHLT = T(
+    "Die Platte steht unter Zug. Er vergrössert die Durchbiegung, und der Faktor ω_w kennt ihn "
+    "nicht (SIA 262:2025, 4.4.3.2.5).")
 
 
 @dataclass(frozen=True)
@@ -162,12 +188,18 @@ class Vergroesserungsfaktor(Prozedur):
               "der Platte und an der Seite, die gezogen wird: ω_w für Zug unten, ω_w′ für Zug "
               "oben.")
         )
+        p.erklaerung(
+            T("Ungerissen vergrössert nur das Kriechen die Durchbiegung: ω_I = 1 + φ. Für die "
+              "weitgehend gerissene Platte gilt ω_II. Wie stark sie reisst, weiss man nicht genau;"
+              " die wahre Durchbiegung liegt zwischen beiden, und gerechnet wird mit dem "
+              "grösseren Faktor.")
+        )
         p.ansatz(
-            r"\omega_w = \frac{w}{w_c} = \frac{1 - 20 \cdot \rho'}{10 \cdot \rho^{0.7}} \cdot "
+            r"\omega_{II} = \frac{w}{w_c} = \frac{1 - 20 \cdot \rho'}{10 \cdot \rho^{0.7}} \cdot "
             r"\left(0.75 + 0.1 \cdot \varphi\right) \cdot \left(\frac{h}{d}\right)^{3}"
             r" \qquad \rho = \frac{A_s}{b \cdot d} \qquad \rho' = \frac{A_s'}{b \cdot d}",
-            titel=T("Vergrösserungsfaktor der Durchbiegung – allgemein"),
-            referenz=REFERENZ_FAKTOR, name="Vergrösserungsfaktor der Durchbiegung")
+            titel=T("Vergrösserungsfaktor, gerissen – allgemein"),
+            referenz=REFERENZ_GERISSEN, name="Vergrösserungsfaktor der gerissenen Platte")
         p.erklaerung(
             T("Gerechnet in x, je Seite mit x-Bewehrung – einmal je Platte, nicht je Fall. ρ ist "
               "der Gehalt der gezogenen Seite, ρ′ der der Gegenseite; beide beziehen sich auf die"
@@ -176,6 +208,11 @@ class Vergroesserungsfaktor(Prozedur):
               "2.")
         )
         p.wert(phi, titel=T("Kriechzahl"), referenz="SIA 262:2025, 3.1.2.6")
+        ungerissen = werte.zahl("omega_I", r"\omega_{I}", 1.0 + phi.groesse.si,
+                                T("Vergrösserungsfaktor, ungerissen"), stellen=2)
+        p.formel(ungerissen, r"1 + @phi", {"phi": phi},
+                 titel=T("Vergrösserungsfaktor, ungerissen"), referenz=REFERENZ_UNGERISSEN,
+                 name="Vergrösserungsfaktor der ungerissenen Platte")
         gehalte = self._bewehrungsgehalte(p, e, werte)
         h, b = e["h"], e["b"]
         ergebnis: Dict[str, Groesse] = {}
@@ -189,19 +226,32 @@ class Vergroesserungsfaktor(Prozedur):
             if gegen:
                 p.formel(rho_s, r"\frac{@A}{@b \cdot @d}", {"A": gegen[0], "b": b, "d": d},
                          titel=T("Bewehrungsgehalt der Gegenseite, {zug}", zug=seite.beschriftung),
-                         referenz=REFERENZ_FAKTOR, name="Bewehrungsgehalt der Gegenseite")
+                         referenz=REFERENZ_GERISSEN, name="Bewehrungsgehalt der Gegenseite")
             zahl = ((1.0 - 20.0 * rho_s.groesse.si) / (10.0 * rho.groesse.si ** 0.7)
                     * (0.75 + 0.1 * phi.groesse.si)
                     * (h.groesse.si / d.groesse.si) ** 3)
-            omega = definition.belegen(Groesse(zahl, EINHEITSLOS))
-            ergebnis[definition.id] = omega.groesse
+            gerissen = werte.zahl(f"omega_II_{k}", SYMBOL_GERISSEN[seite], zahl,
+                                  T("Vergrösserungsfaktor, gerissen"), stellen=2)
             p.formel(
-                omega,
+                gerissen,
                 r"\frac{1 - 20 \cdot @rho_s}{10 \cdot @rho^{0.7}} \cdot "
                 r"\left(0.75 + 0.1 \cdot @phi\right) \cdot \left(\frac{@h}{@d}\right)^{3}",
                 {"rho_s": rho_s, "rho": rho, "phi": phi, "h": h, "d": d},
-                titel=T("Vergrösserungsfaktor, {zug}", zug=seite.beschriftung),
-                name="Vergrösserungsfaktor der Durchbiegung")
+                titel=T("Vergrösserungsfaktor, gerissen, {zug}", zug=seite.beschriftung),
+                referenz=REFERENZ_GERISSEN, name="Vergrösserungsfaktor der gerissenen Platte")
+            # Ohne positives omega_II gilt (104) nicht: der Faktor bleibt, wie er
+            # ist, und der Nachweis sagt es.
+            omega = definition.belegen(Groesse(
+                max(ungerissen.groesse.si, zahl) if zahl > 0.0 else zahl, EINHEITSLOS))
+            ergebnis[definition.id] = omega.groesse
+            if zahl > 0.0:
+                p.formel(omega, r"\max\left(@I;\ @II\right)", {"I": ungerissen, "II": gerissen},
+                         titel=T("Vergrösserungsfaktor, {zug}", zug=seite.beschriftung),
+                         referenz="SIA 262:2025, 4.4.3.2.6",
+                         name="Vergrösserungsfaktor der Durchbiegung")
+            else:
+                p.formel(omega, r"@II", {"II": gerissen},
+                         titel=T("Vergrösserungsfaktor, {zug}", zug=seite.beschriftung))
         return ergebnis
 
     def _bewehrungsgehalte(self, p: Protokoll, e: Eingaben,
@@ -228,7 +278,7 @@ class Vergroesserungsfaktor(Prozedur):
                            stellen=5)
             p.formel(r, r"\frac{@A}{@b \cdot @d}", {"A": A, "b": b, "d": d},
                      titel=_GEHALT[seite], name="Bewehrungsgehalt",
-                     referenz=REFERENZ_FAKTOR)
+                     referenz=REFERENZ_GERISSEN)
             gehalte[seite] = (A, r, d)
         return gehalte
 
@@ -244,12 +294,14 @@ class Verformung(Teilnachweis):
     ART = "w"
 
     def __init__(self, querschnitt, faelle: Sequence[Verformungsfall], *,
-                 faktor: Vergroesserungsfaktor) -> None:
+                 faktor: Vergroesserungsfaktor, unter_zug: bool = False) -> None:
         if not faelle:
             raise ValueError(T("Der Verformungsnachweis braucht mindestens einen Fall."))
         self.querschnitt = querschnitt
         self.richtung = Richtung.X
         self.faelle = list(faelle)
+        #: Ob eine Kombination die Platte zieht.
+        self.unter_zug = unter_zug
         #: Die Faktoren der Seiten, die ein Fall zieht -- soweit es sie gibt.
         self.seiten = [seite for seite in UM_Y if seite in faktor.d_omega
                        and any(f.zugseite == seite for f in self.faelle)]
@@ -270,9 +322,17 @@ class Verformung(Teilnachweis):
 
     def pruefe(self, e: Eingaben, p: Protokoll) -> Ausfuehrung:
         self._protokoll_ansatz(p)
+        if self.unter_zug:
+            p.hinweis(ZUG_FEHLT)
         omega = {seite: e[f"omega_{seite}"] for seite in self.seiten}
         return self.je_teil(p, self.faelle,
                             lambda fall: self._einen_fall(p, fall, omega.get(fall.zugseite)))
+
+    def urteil_des_teils(self, fall: Verformungsfall, erg: Fallergebnis) -> NachweisUrteil:
+        """Wie jedes, dazu unter der Tabelle, dass der Zug fehlt."""
+        urteil = super().urteil_des_teils(fall, erg)
+        return (replace(urteil, hinweis=ZUG_FEHLT)
+                if self.unter_zug and erg.machbar else urteil)
 
     def _einen_fall(self, p: Protokoll, fall: Verformungsfall,
                     omega: Optional[Wert]) -> Fallergebnis:
@@ -320,9 +380,9 @@ class Verformung(Teilnachweis):
         p.titel(T("Verformung"))
         p.erklaerung(
             T("Die Durchbiegung w ist mit der Steifigkeit E_cm ermittelt: elastisch, am "
-              "ungerissenen Querschnitt. Der Faktor ω_w der gezogenen Seite führt sie auf die "
-              "gerissene Platte unter Dauerlast; die so vergrösserte Durchbiegung hält der "
-              "Nachweis gegen L/350.")
+              "ungerissenen Querschnitt. Der Faktor ω_w der gezogenen Seite rechnet Risse und "
+              "Kriechen unter Dauerlast dazu; die so vergrösserte Durchbiegung hält der Nachweis "
+              "gegen L/350.")
         )
         p.annahme(T("w ist mit der Steifigkeit E_cm ermittelt, also mit γ_cE = 1.0 (SIA 262:2025,"
                     " 4.2.1.16). Grenzwert w_max = L/{GRENZE:g} nach SIA 260:2013, Anhang A, "

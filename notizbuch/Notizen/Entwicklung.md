@@ -7,6 +7,63 @@ Wer das Werkzeug bloss benutzen will, liest [README.md](../../README.md).
 
 ---
 
+## 2026-12-22 · Durchbiegung der Platte: ungerissen oder gerissen, das Grössere
+
+Der Verformungsnachweis vergrösserte die Durchbiegung immer mit der Formel
+für die gerissene Platte (SIA 262:2025, 4.4.3.2.5, (104)). Stark bewehrt gab
+sie weniger, als schon das Kriechen allein ausmacht (4.4.3.2.4, (103)). Jetzt
+gilt das Grössere. Freigegeben vom Benutzer am 2026-12-22.
+
+Ein Beispiel: h = 250 mm, ⌀26 alle 100 mm unten, φ = 2, w = 2 mm am
+ungerissenen Querschnitt. Vorher 2.65 · 2 = 5.3 mm, jetzt 3.0 · 2 = 6 mm.
+Schwächer bewehrte Platten ändern sich nicht; das Startbeispiel bleibt bei
+4.18.
+
+- **Zug als Hinweis:** er vergrössert die Durchbiegung, und die Norm sagt
+  nicht, um wie viel. Hat eine Kombination der Platte Zug, steht das unter
+  der Tabelle. Druck verkleinert sie; das liegt sicher und bleibt still.
+- **Ab ρ′ = 5 % weiterhin kein Nachweis:** (104) gilt dort nicht, und (103)
+  allein wäre zu günstig.
+
+---
+
+## 2026-12-22 · Platte mit Bügeln: die Längszugkraft zählt mit
+
+Bügel tragen die Querkraft als Fachwerk, und dessen schräge Druckstreben
+ziehen an der Längsbewehrung (SIA 262:2025, 4.3.3.4.11, (51)). Bisher stand
+unter der Platte nur, dass dieser Nachweis fehlt. Jetzt zählt der Zug bei
+Biegung und Normalkraft mit. Freigegeben vom Benutzer am 2026-12-22.
+
+Ein Beispiel: Startplatte mit Bügeln ⌀10 im Raster 200/200, an der Stütze
+M_Ed = -50 kNm und V_Ed = 120 kN/m. Die Streben liegen 30° flach, das gibt
+120 · 1.73 = 208 kN Zug. M_Rd fällt damit von 78.3 auf 56.6 kNm, der
+Erfüllungsgrad von 1.57 auf 1.13.
+
+Warum so gebaut:
+
+- **Ein Zug in der Achse,** weil je die Hälfte an beiden Gurten zieht. So
+  rechnen auch die Schubwände der Querschnittsanalyse und der Pfahl. Ein
+  Test zählt denselben Zug ohne Bügel von Hand zu N_Ed: es kommt derselbe
+  Erfüllungsgrad heraus.
+- **Kein Schalter:** die Norm verlangt es. Liegen das grösste M und das
+  grösste V in zwei Schnitten, gibt man sie als zwei Kombinationen ein.
+- **Mit der Neigung des Nachweises,** also der mit dem grössten
+  Widerstand. Steiler gäbe weniger Zug; dafür stellt man α_min höher.
+- **Die Querkraft kommt vor Biegung und Normalkraft,** wo Bügel liegen: sie
+  liefert den Zug. Ohne Bügel bleibt es umgekehrt, dort braucht sie M_Rd.
+- **«Bügel mitsuchen» sucht zweimal,** wo es nötig ist: erst die
+  Längsbewehrung, dann die Bügel, und trägt die Längsbewehrung deren Zug
+  nicht, sucht sie noch einmal, mit den Bügeln. Startplatte mit
+  V_Ed = 400 kN/m: oben kommt eine Zulage ⌀12 dazu. Die Bügelsuche misst
+  darum nur noch am Querkraftnachweis.
+- **Die Längssuche kommt auch von oben:** hilft kein einzelner Stab mehr,
+  versucht sie alle so dick wie erlaubt und geht von dort zurück. Bei
+  V_Ed = 600 kN/m hiess es sonst «Mehr Stahl hilft nicht», obwohl es geht.
+- **Dabei gefunden:** mit mehr Zug, als der Stahl trägt, stand bei Biegung
+  und Normalkraft «nicht erfüllt, ∞». Jetzt steht dort 0.
+
+---
+
 ## 2026-12-22 · Bemessungswerte, wo die Norm sie verlangt
 
 Wer Biegung und Normalkraft charakteristisch rechnen liess, bekam auch bei

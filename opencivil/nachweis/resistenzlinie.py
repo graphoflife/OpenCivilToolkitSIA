@@ -141,12 +141,13 @@ class Widerstandslinie:
         raise NotImplementedError
 
     def protokoll_treffer(self, p: Protokoll, treffer: Treffer, *, achse: geo.Achse,
-                          fest: float, basis: str, titel: str = "",
+                          fest: float, basis: str, titel: str = "", index: str = "Ed",
                           ergebnis: Optional[Wert] = None) -> None:
         """
         Wie der Widerstand gefunden wurde. ``ergebnis`` ist der Wert, unter dem
         er weitergeht -- etwa eine Kennzahl der Platte; ohne ihn heisst er
-        schlicht ``N_Rd`` oder ``M_Rd``.
+        schlicht ``N_Rd`` oder ``M_Rd``. ``index`` steht an der festgehaltenen
+        Groesse: ``Ed``, mit der Laengszugkraft der Buegel ``Ed,V``.
         """
         raise NotImplementedError
 
@@ -194,7 +195,7 @@ class Handlinie(Widerstandslinie):
         return _eckwerte(extrem, geo.schnitte(self.punkte, geo.MOMENT, 0.0))
 
     def protokoll_treffer(self, p: Protokoll, treffer: Treffer, *, achse: geo.Achse,
-                          fest: float, basis: str, titel: str = "",
+                          fest: float, basis: str, titel: str = "", index: str = "Ed",
                           ergebnis: Optional[Wert] = None) -> None:
         """
         Zwischen welchen beiden Eckpunkten geradlinig interpoliert wurde, und
@@ -238,9 +239,9 @@ class Handlinie(Widerstandslinie):
             if punkt is None:
                 punkt = wert("P", genau.symbol, ziel.von(genau), ziel)
             p.formel(rd, "@P", {"P": punkt},
-                     titel=titel or (T("Widerstand bei {lauf.name}_Ed = {_k_fest} "
+                     titel=titel or (T("Widerstand bei {lauf.name}_{index} = {_k_fest} "
                                        "{lauf.einheit.beschriftung} – ein Eckpunkt liegt genau "
-                                       "dort", lauf=lauf, _k_fest=_k(fest))), name=name)
+                                       "dort", lauf=lauf, index=index, _k_fest=_k(fest))), name=name)
             return
 
         p.formel(
@@ -249,9 +250,10 @@ class Handlinie(Widerstandslinie):
              "x_2": wert("x_2", f"{ziel.name}_2", ziel.von(b), ziel),
              "y_1": wert("y_1", f"{lauf.name}_1", lauf.von(a), lauf),
              "y_2": wert("y_2", f"{lauf.name}_2", lauf.von(b), lauf),
-             "y_Ed": wert("y_Ed", f"{lauf.name}_{{Ed}}", fest, lauf)},
-            titel=titel or (T("Widerstand bei festgehaltenem {lauf.name}_Ed = {_k_fest} "
-                              "{lauf.einheit.beschriftung}", lauf=lauf, _k_fest=_k(fest))),
+             "y_Ed": wert("y_Ed", f"{lauf.name}_{{{index}}}", fest, lauf)},
+            titel=titel or (T("Widerstand bei festgehaltenem {lauf.name}_{index} = {_k_fest} "
+                              "{lauf.einheit.beschriftung}", lauf=lauf, index=index,
+                              _k_fest=_k(fest))),
             name=name,
         )
         p.tabelle(
@@ -480,7 +482,7 @@ class Ebenenlinie(Widerstandslinie):
         )
 
     def protokoll_treffer(self, p: Protokoll, treffer: Treffer, *, achse: geo.Achse,
-                          fest: float, basis: str, titel: str = "",
+                          fest: float, basis: str, titel: str = "", index: str = "Ed",
                           ergebnis: Optional[Wert] = None) -> None:
         """
         Die Probe des Bruchzustands, an dem der Widerstand liegt: die Ebene,
@@ -497,9 +499,9 @@ class Ebenenlinie(Widerstandslinie):
                                   stellen=3)
         p.gleichung(rf"{eps_oben.symbol} = {eps_oben.zahl_latex()} \qquad "
                     rf"{eps_unten.symbol} = {eps_unten.zahl_latex()}",
-                    titel=titel or (T("Bruchzustand bei {lauf.name}_Ed = {_k_fest} "
+                    titel=titel or (T("Bruchzustand bei {lauf.name}_{index} = {_k_fest} "
                                       "{lauf.einheit.beschriftung} – die Dehnungsebene",
-                                      lauf=lauf, _k_fest=_k(fest))))
+                                      lauf=lauf, index=index, _k_fest=_k(fest))))
 
         chi = (treffer.eps_unten - treffer.eps_oben) / self.h
         N, M = self.kraefte(treffer.eps_oben, treffer.eps_unten)
@@ -529,7 +531,7 @@ class Ebenenlinie(Widerstandslinie):
             geo.NORMALKRAFT: (r"\sum F_i", N),
             geo.MOMENT: (r"\sum F_i \cdot \left(z_i - \tfrac{h}{2}\right)", M),
         }
-        probe = werte.wert("probe", f"{lauf.name}_{{Ed}}",
+        probe = werte.wert("probe", f"{lauf.name}_{{{index}}}",
                            Groesse.aus_si(summen[lauf][1], lauf.einheit))
         p.gleichung(rf"{summen[lauf][0]} = {probe.zahl_latex()} = {probe.symbol}",
                     titel=T("Probe: die Ebene trägt genau die Einwirkung"))

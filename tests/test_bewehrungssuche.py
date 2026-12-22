@@ -737,6 +737,28 @@ class TestBuegelInEinemZug(unittest.TestCase):
                 fertig = Projekt.aus_dict(daten["projekt"]).nur("q1")
                 self.assertTrue(ohne_duktilitaet(fertig).erfuellt())
 
+    def test_die_laengsbewehrung_traegt_auch_den_zug_der_buegel(self):
+        """
+        Bügel ziehen an der Längsbewehrung (SIA 262:2025, 4.3.3.4.11). Mit der
+        ersten Längsbewehrung ginge die Biegung darum nicht mehr auf: der
+        Klick sucht sie mit den Bügeln noch einmal, und sie wird stärker.
+        """
+        mit, ohne = (Projekt.aus_dict(self.klick(buegel=0.0, V_Ed=V)["projekt"])
+                     for V in (400.0, 0.0))
+        self.assertGreater(_stahlflaeche(mit.querschnitt("q1")),
+                           _stahlflaeche(ohne.querschnitt("q1")))
+        self.assertTrue(suche.geht_auf(mit, "q1"))
+
+    def test_kein_einzelner_schritt_hilft_und_es_geht_doch(self):
+        """
+        Bei V_Ed = 600 kN/m bringt keiner der Stäbe allein etwas, alle zusammen
+        schon: die Suche kommt dann von oben. Bis 2026-12-22 hiess es «Mehr
+        Stahl hilft nicht».
+        """
+        daten = self.klick(buegel=0.0, V_Ed=600.0)
+        self.assertTrue(daten["gefunden"], daten["begruendung"])
+        self.assertTrue(suche.geht_auf(Projekt.aus_dict(daten["projekt"]), "q1"))
+
     def test_der_schalter_sagt_wer_die_querkraft_traegt(self):
         """
         Bei V_Ed = 200 kN/m, ohne Bügel vorher: ohne «Bügel mitsuchen» mehr

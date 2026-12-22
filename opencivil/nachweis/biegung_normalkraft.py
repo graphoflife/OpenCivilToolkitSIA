@@ -43,7 +43,7 @@ haengt vom gewaehlten Massstab ab -- siehe :class:`Erfuellungsart` und
 from __future__ import annotations
 
 import math
-from dataclasses import dataclass, field
+from dataclasses import dataclass, field, replace
 from typing import Callable, Dict, List, Mapping, Optional, Sequence, Tuple
 
 from opencivil.core.berechnung import Ausfuehrung, Befundbezug, Eingabebezug, Eingaben
@@ -62,6 +62,7 @@ from opencivil.nachweis import linie as geo
 from opencivil.nachweis.handrechnung import Eckpunkt, Handrechnung, seiten
 from opencivil.querschnitt.gesetzwahl import Rechenart, Rechenarten, Rechenwahl
 from opencivil.querschnitt.interaktion import STREIFEN
+from opencivil.nachweis.querkraft_buegel import QuerkraftMitBuegeln
 from opencivil.nachweis.rechenwahl import (
     RECHENARTEN, Betonkennwerte, betonbezuege, bezuege_vereinen, gesetze, lagenbezuege,
     protokoll_rechenwahl, stahllagen,
@@ -69,6 +70,7 @@ from opencivil.nachweis.rechenwahl import (
 from opencivil.nachweis.resistenzlinie import (
     SCHRITTE, Ebenenlinie, Handlinie, Linienpunkt, Treffer, Widerstandslinie,
 )
+from opencivil.querschnitt.fachwerk import REFERENZ_LAENGSZUG
 from opencivil.querschnitt.platte import Plattenquerschnitt, Richtung
 
 
@@ -100,10 +102,21 @@ class Schnittgroessen:
     M_Ed: Groesse
     N_Ed: Groesse = field(default_factory=lambda: Groesse(0, KN))
     art: Erfuellungsart = Erfuellungsart.AUTOMATISCH
+    laengszug: Groesse = field(default_factory=lambda: Groesse(0, KN))
+    """Die Laengszugkraft der Buegel aus der Querkraft, ein Zug in der Achse (4.3.3.4.11)."""
 
     @property
     def kennung(self) -> str:
         return kennung_aus(self.name)
+
+    @property
+    def N(self) -> Groesse:
+        """Die Normalkraft, mit der nachgewiesen wird: ``N_Ed`` samt :attr:`laengszug`."""
+        return Groesse.aus_si(self.N_Ed.si + self.laengszug.si, KN)
+
+    def index(self, achse: geo.Achse) -> str:
+        """Der Index der Einwirkung: ``N_Ed,V`` samt Laengszugkraft, sonst ``N_Ed`` und ``M_Ed``."""
+        return "Ed,V" if achse is geo.NORMALKRAFT and self.laengszug.si else "Ed"
 
 
 @dataclass(frozen=True)
@@ -270,6 +283,7 @@ class BiegungNormalkraft(Nachweis):
         wahl: Rechenwahl = Rechenwahl(),
         schritte: int = SCHRITTE,
         mit_vergleich: bool = True,
+        laengszug: Optional[QuerkraftMitBuegeln] = None,
     ) -> None:
         # Ohne Kombinationen bleibt der Nachweis ohne Urteil -- die Eckwerte
         # der Resistenzlinie entstehen trotzdem. Sie sind eine Eigenschaft des
@@ -293,6 +307,8 @@ class BiegungNormalkraft(Nachweis):
         self.kombinationen = list(kombinationen)
         self.wahl = wahl
         self.schritte = schritte
+        self.laengszug: Dict[str, WertDef] = laengszug.d_laengszug if laengszug else {}
+        """Je Kombination mit Querkraft die Laengszugkraft ihrer Buegel -- leer ohne Buegel."""
         self.mit_vergleich = mit_vergleich
         """
         Ob die Vergleichslinie mitgerechnet wird.
@@ -357,7 +373,9 @@ class BiegungNormalkraft(Nachweis):
             basis,
             ausgaben=(list(self.d_ausnutzung.values()) + list(self.d_eckwerte.values())
                       + list(self.d_m_rd.values())),
-            bezuege=linienbezuege(querschnitt, self.posten, richtung, wahl),
+            bezuege=(linienbezuege(querschnitt, self.posten, richtung, wahl)
+                     + [Eingabebezug(f"dN_{k.kennung}", self.laengszug[k.name].id)
+                        for k in self.kombinationen if k.name in self.laengszug]),
             titel=T("M-N-Nachweis {richtung.beschriftung} – {querschnitt.name}",
                     richtung=richtung, querschnitt=querschnitt),
             referenz="SIA 262:2025, 4.3.2.3",
@@ -399,11 +417,13 @@ class BiegungNormalkraft(Nachweis):
 
         urteile: List[NachweisUrteil] = []
         for kombination in self.kombinationen:
+            if kombination.name in self.laengszug:
+                kombination = replace(kombination, laengszug=e.g(f"dN_{kombination.kennung}"))
             urteile += self._ein_fall(p, befund, kombination, eckwerte)
             # Unabhaengig vom gewaehlten Massstab: der Momentenwiderstand bei
             # dieser Normalkraft, denn der Querkraftnachweis rechnet damit.
             bei_n = self._messen(linie, kombination, geo.MOMENT, linie.innerhalb(
-                kombination.N_Ed.si, kombination.M_Ed.si))
+                kombination.N.si, kombination.M_Ed.si))
             befund.bei_normalkraft[kombination.name] = bei_n
             ergebnis[self.d_m_rd[kombination.name].id] = Groesse.aus_si(
                 abs(bei_n.rd) if bei_n else 0.0, KNM)
@@ -459,16 +479,16 @@ class BiegungNormalkraft(Nachweis):
 
         # Der Widerstand gilt nur unter der festgehaltenen Gegengroesse -- das
         # gehoert ins Symbol, sonst liest sich M_Rd wie ein fester Kennwert.
-        symbol = f"{achse.name}_{{{seite},{r}}}"
+        k = auswertung.schnittgroessen
+        symbol = f"{achse.name}_{{{k.index(achse)},{r}}}"
         if seite == "Rd":
-            ed = geo.Stelle(N=auswertung.schnittgroessen.N_Ed.si,
-                            M=auswertung.schnittgroessen.M_Ed.si)
+            ed = geo.Stelle(N=k.N.si, M=k.M_Ed.si)
             fest = Groesse.aus_si(achse.gegen.von(ed), achse.gegen.einheit)
-            symbol = (rf"{achse.name}_{{{self.wahl.index},{r}}}({achse.gegen.name}_{{Ed}} = "
-                      rf"{fest.als_latex(1)})")
+            symbol = (rf"{achse.name}_{{{self.wahl.index},{r}}}"
+                      rf"({achse.gegen.name}_{{{k.index(achse.gegen)}}} = {fest.als_latex(1)})")
 
         definition = WertDef(
-            id=f"{self.id}.{auswertung.schnittgroessen.kennung}.{achse.name}_{seite}",
+            id=f"{self.id}.{k.kennung}.{achse.name}_{seite}",
             symbol=symbol,
             einheit=einheit,
             beschreibung=(T("Einwirkung") if seite == "Ed" else T("Widerstand")),
@@ -498,7 +518,7 @@ class BiegungNormalkraft(Nachweis):
         Rechenschritt, sondern die Festlegung, in welcher Richtung gemessen
         wird; was dann gerechnet wurde, steht vollstaendig da.
         """
-        N_Ed, M_Ed = kombination.N_Ed.si, kombination.M_Ed.si
+        N_Ed, M_Ed = kombination.N.si, kombination.M_Ed.si
         innerhalb = linie.innerhalb(N_Ed, M_Ed)
         art = kombination.art
         # Ohne Einwirkung gibt es nichts nachzuweisen -- wie bei jedem
@@ -513,7 +533,11 @@ class BiegungNormalkraft(Nachweis):
         achsen = ((geo.MOMENT, geo.NORMALKRAFT) if art is Erfuellungsart.AUTOMATISCH
                   else (ACHSE_ZU[art],))
         gemessen = [self._messen(linie, kombination, achse, innerhalb) for achse in achsen]
-        gueltig = [g for g in gemessen if g is not None]
+        # Ausserhalb misst eine Richtung nichts, deren Widerstand der Einwirkung
+        # entgegensteht -- Zug, wo die Linie bei diesem M_Ed nur Druck kennt:
+        # bis 2026-12-22 stand dort «nicht erfüllt, ∞».
+        gueltig = [g for g in gemessen
+                   if g is not None and (innerhalb or math.isfinite(g.erfuellungsgrad))]
         if not gueltig:
             # Die Linie hat Zug und Druck, Moment nach beiden Seiten: wer sie
             # in keiner Richtung schneidet, liegt ausserhalb -- rot, nicht grau
@@ -540,7 +564,7 @@ class BiegungNormalkraft(Nachweis):
         deshalb eine Methode. Die Einwirkung wird dafuer als Punkt derselben
         Ebene gelesen; damit fallen die Sonderfaelle weg.
         """
-        ed = geo.Stelle(N=kombination.N_Ed.si, M=kombination.M_Ed.si)
+        ed = geo.Stelle(N=kombination.N.si, M=kombination.M_Ed.si)
         fest = achse.gegen.von(ed)
         gesucht = achse.von(ed)
 
@@ -552,9 +576,10 @@ class BiegungNormalkraft(Nachweis):
         return self._verglichen(Auswertung(
             kombination, innerhalb,
             widerstand=(ed.N, rd) if achse is geo.MOMENT else (rd, ed.M),
-            begruendung=T("{rd_name}_{index} = {rd} bei {ed_name}_Ed = {ed}.",
+            begruendung=T("{rd_name}_{index} = {rd} bei {ed_name}_{ed_index} = {ed}.",
                           rd_name=achse.name, index=self.wahl.index, rd=_in(rd, achse),
-                          ed_name=achse.gegen.name, ed=_in(fest, achse.gegen)),
+                          ed_name=achse.gegen.name, ed_index=kombination.index(achse.gegen),
+                          ed=_in(fest, achse.gegen)),
             achse=achse, ed=gesucht, rd=rd,
             massstab=MASSSTAB[achse.name],
             treffer=treffer, linie=linie))
@@ -569,7 +594,7 @@ class BiegungNormalkraft(Nachweis):
         das ihr gezeichneter Rand: der naechste Punkt ist eine Frage der
         Geometrie, nicht eines Bruchzustands.
         """
-        N_Ed, M_Ed = kombination.N_Ed.si, kombination.M_Ed.si
+        N_Ed, M_Ed = kombination.N.si, kombination.M_Ed.si
         N_ref = max(abs(eckwerte["N_Rd_zug"]), abs(eckwerte["N_Rd_druck"])) or 1.0
         M_ref = max(abs(eckwerte["M_Rd_max"]), abs(eckwerte["M_Rd_min"])) or 1.0
         abstand, stelle = geo.naechster_punkt(
@@ -609,6 +634,15 @@ class BiegungNormalkraft(Nachweis):
             titel=T("Einwirkung"),
         )
         basis = f"{self.id}.{k.kennung}"
+        if k.laengszug.si:
+            werte = Zwischenwerte(basis)
+            p.formel(werte.kraft("N_Ed_V", "N_{Ed,V}", k.N.si,
+                                 T("Normalkraft mit der Längszugkraft")),
+                     r"@N + @dN", {"N": werte.kraft("N_Ed", "N_{Ed}", k.N_Ed.si),
+                                   "dN": self.laengszug[k.name].belegen(k.laengszug)},
+                     titel=T("Normalkraft mit der Längszugkraft aus der Querkraft"),
+                     referenz=REFERENZ_LAENGSZUG,
+                     name="Normalkraft mit der Längszugkraft der Bügel")
         if not auswertung.machbar:
             auswertung.schluss(p, self.d_ausnutzung[k.name])
             return
@@ -622,7 +656,8 @@ class BiegungNormalkraft(Nachweis):
             v = v.benannt(
                 widerstand=werte.wert("Rd", f"{achse.name}_{{{self.wahl.index}}}",
                                       v.widerstand.groesse),
-                einwirkung=werte.wert("Ed", f"{achse.name}_{{Ed}}", v.einwirkung.groesse))
+                einwirkung=werte.wert("Ed", f"{achse.name}_{{{k.index(achse)}}}",
+                                      v.einwirkung.groesse))
         v.zeile(p, self.d_ausnutzung[k.name])
 
     def _protokoll_naechster(
@@ -648,7 +683,8 @@ class BiegungNormalkraft(Nachweis):
                  titel=T("Bezugsgrösse des Moments"))
 
         einwirkung, widerstand = auswertung.ausgang.einwirkung, auswertung.ausgang.widerstand
-        N_Ed = werte.kraft("N_Ed", "N_{Ed}", k.N_Ed.si)
+        index = k.index(geo.NORMALKRAFT)
+        N_Ed = werte.kraft(f"N_{kennung_aus(index)}", f"N_{{{index}}}", k.N.si)
         M_Ed = werte.moment("M_Ed", "M_{Ed}", k.M_Ed.si)
         p.formel(einwirkung,
                  r"\sqrt{\left(\frac{@N_Ed}{@N_ref}\right)^{2} + "
@@ -851,11 +887,11 @@ def protokoll_widerstand(
     if auswertung.treffer is None or auswertung.linie is None:
         p.text(auswertung.begruendung)
         return
-    ed = geo.Stelle(N=auswertung.schnittgroessen.N_Ed.si,
-                    M=auswertung.schnittgroessen.M_Ed.si)
+    k, lauf = auswertung.schnittgroessen, auswertung.achse.gegen
     auswertung.linie.protokoll_treffer(
         p, auswertung.treffer, achse=auswertung.achse,
-        fest=auswertung.achse.gegen.von(ed), basis=basis, titel=titel)
+        fest=lauf.von(geo.Stelle(N=k.N.si, M=k.M_Ed.si)), index=k.index(lauf),
+        basis=basis, titel=titel)
 
 
 def _in(si_wert: float, achse: geo.Achse) -> str:

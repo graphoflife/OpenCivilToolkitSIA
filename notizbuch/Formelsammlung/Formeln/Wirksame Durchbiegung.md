@@ -1,11 +1,11 @@
 ---
-erzeugt: e005b7a25679
+erzeugt: 0c37f785191b
 art: formel
 tags: [formel]
-normstelle: "SIA 262:2025, 4.4.3.2.5, (104)"
+normstelle: "SIA 262:2025, 4.4.3.2.4, (103); 4.4.3.2.5, (104)"
 ---
 > [!info] Normstelle
-> SIA 262:2025, 4.4.3.2.5, (104)
+> SIA 262:2025, 4.4.3.2.4, (103); 4.4.3.2.5, (104)
 
 *In der Herleitung: «Wirksame Durchbiegung, Zug unten»*
 
@@ -43,7 +43,7 @@ $$
 Der Benutzer rechnet $w$ selbst, an seinem System und mit der Steifigkeit
 $E_{cm}$ des ungerissenen Querschnitts – das ist $w_c$ der Norm. Mal den
 [[Vergrösserungsfaktor der Durchbiegung]] der gezogenen Seite wird daraus die
-Durchbiegung der gerissenen Platte unter Dauerlast, die gegen den
+Durchbiegung unter Dauerlast, mit Rissen und Kriechen, die gegen den
 [[Grenzwert der Durchbiegung]] gehalten wird.
 
 Ein Fall im Feld zieht die Platte unten, ein Kragarm oder ein Stützbereich

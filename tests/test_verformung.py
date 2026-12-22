@@ -1,9 +1,10 @@
 """
 Der Verformungsnachweis der Platte: w_eff = ω_w · w gegen w_max = L/350.
 
-ω_w ist der Vergrösserungsfaktor der Durchbiegung, SIA 262:2025, 4.4.3.2.5:
+ω_w ist der Vergrösserungsfaktor der Durchbiegung, das Grössere von 1 + phi
+(ungerissen, SIA 262:2025, 4.4.3.2.4) und, gerissen (4.4.3.2.5):
 
-    ω_w = (1 - 20 rho') / (10 rho^0.7) · (0.75 + 0.1 phi) · (h/d)^3
+    ω_II = (1 - 20 rho') / (10 rho^0.7) · (0.75 + 0.1 phi) · (h/d)^3
 
 In x, je gezogene Seite mit x-Bewehrung, immer -- ω_w unten, ω_w' oben, als
 Kennzahl der Platte (2026-10-16); der Nachweis liest ihn. rho' ist der
@@ -89,7 +90,32 @@ class TestFaktor(unittest.TestCase):
         bloecke = [b for b in self.loesung.protokoll.alle_bloecke()
                    if "Vergrösserungsfaktor" in getattr(b, "titel", "")]
         self.assertTrue(bloecke)
-        self.assertTrue(all(b.referenz == "SIA 262:2025, 4.4.3.2.5, (104)" for b in bloecke))
+        self.assertEqual({b.referenz for b in bloecke}, {
+            "SIA 262:2025, 4.4.3.2.4, (103)", "SIA 262:2025, 4.4.3.2.5, (104)",
+            "SIA 262:2025, 4.4.3.2.6"})
+
+    def test_stark_bewehrt_gilt_der_ungerissene_zustand(self):
+        """
+        ⌀26@100 unten, h = 250: rho = 2.8 %, nach (104) nur 2.65 -- unter dem,
+        was das Kriechen allein ausmacht, 1 + φ = 3 (SIA 262:2025, 4.4.3.2.4).
+        """
+        projekt = Projekt()
+        projekt.beton("C30/37")
+        projekt.stahl("B500B")
+        platte = projekt.platte("Platte", h=250, x=[26, 0], teilung=100)
+        platte.einwirkung("Feld", M_Ed=30)
+        platte.verformungsfall("Feld", w=2.0, laenge=5.0, zugseite="unten")
+        _, loesung = rechnen(projekt)
+        k = platte.kennung
+        d = loesung.werte[f"querschnitt.{k}.lage.2g.z"].groesse.si
+        rho = math.pi * 0.026 ** 2 / 4 * 10 / d
+        gerissen = 1 / (10 * rho ** 0.7) * 0.95 * (0.25 / d) ** 3
+        self.assertLess(gerissen, 3.0)
+        zeile = next(b.latex for b in loesung.protokoll.alle_bloecke() if getattr(
+            b, "wert_id", "") == f"querschnitt.{k}.vergroesserung.omega_II_u")
+        self.assertIn(f"&= {gerissen:.2f}\n", zeile)
+        self.assertEqual(faktor(loesung, k, "unten"), 3.0)
+        self.assertAlmostEqual(urteile(loesung, k)["Feld"].einwirkung.groesse.si, 6e-3, places=12)
 
     def test_die_statische_hoehe_heisst_wie_in_den_nachweisen_der_lagen(self):
         """
@@ -195,6 +221,14 @@ class TestNachweis(unittest.TestCase):
         self.assertAlmostEqual(u.einwirkung.groesse.si, omega * 1.0e-3, places=12)
         self.assertFalse(u.erfuellt)
         self.assertLess(u.erfuellungsgrad.si, 1.0)
+
+    def test_zug_steht_als_hinweis_druck_nicht(self):
+        """Der Faktor kennt keinen; Zug machte die Durchbiegung grösser (4.4.3.2.5)."""
+        self.assertEqual(self.urteile["Feld"].hinweis, "")
+        projekt = beispiel(("Feld", 3.5, 6.0, "unten"))
+        projekt.querschnitte[0].kombinationen[0].N_Ed = 50.0
+        _, loesung = rechnen(projekt)
+        self.assertIn("unter Zug", urteile(loesung, "q1")["Feld"].hinweis)
 
     def test_ohne_durchbiegung_ist_der_grad_unendlich(self):
         u = self.urteile["Ohne"]

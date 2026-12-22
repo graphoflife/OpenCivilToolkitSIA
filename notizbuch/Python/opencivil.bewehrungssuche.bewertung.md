@@ -1,5 +1,5 @@
 ---
-erzeugt: 938e62cef912
+erzeugt: 06a3860723e1
 art: modul
 tags: [modul]
 ---
@@ -71,7 +71,7 @@ Ob alle erwarteten Nachweise da sind und alle aufgehen.
 ### bewerte
 
 ```python
-def bewerte(projekt) -> Bewertung
+def bewerte(projekt, *, art: str='') -> Bewertung
 ```
 
 Rechnen und sagen, wie weit es noch ist.
@@ -80,7 +80,8 @@ Gezaehlt wird jedes Urteil, das nicht still ist – still heisst
 ausgeschaltet, und gegen einen Nachweis zu suchen, den niemand fuehrt,
 hiesse dem Benutzer Bewehrung aufzudraengen, die er nicht verlangt hat.
 Der Duktilitaetsnachweis faellt so von selbst heraus:
-[[opencivil.bewehrungssuche.bewertung#arbeitskopie|arbeitskopie]] schaltet ihn ab.
+[[opencivil.bewehrungssuche.bewertung#arbeitskopie|arbeitskopie]] schaltet ihn ab. Mit `art` zaehlen nur die
+Urteile dieser Art, etwa der Querkraft.
 
 Eine Bewehrung, die das Projekt abweist, ist ein Nein mit seinem Grund,
 kein Absturz: eine Platte, die nicht gebaut wird – etwa ganz ohne
@@ -135,6 +136,14 @@ unabhaengig von der Belastung erfuellen muss.
 Abgeschaltet wird hier und nicht beim Bewerten: gebaut wird nur, was
 eingeschaltet ist, und gezaehlt wird, was gebaut wurde. An dieser einen
 Regel soll die Suche nichts vorbeischmuggeln.
+
+### geht_auf
+
+```python
+def geht_auf(projekt, kennung: str) -> bool
+```
+
+Ob die Platte, wie sie jetzt bewehrt ist, alles erfuellt, wogegen gesucht wird.
 
 ### Regeln
 

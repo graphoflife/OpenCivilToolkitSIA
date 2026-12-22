@@ -419,7 +419,7 @@ Fertig und getestet (am 2026-11-21: 2145 Tests):
 | `nachweis/schiefe_biegung`, `schubwandnachweis`, `richtungsnachweise` | die Nachweise der Querschnittsanalyse: N mit M_y und M_z, Querkraft mit Torsion, Duktilität und sprödes Versagen je Richtung |
 | `nachweis/qa_gebrauch`, `stabgrenzen`, `gebrauchsebene` | ihre Gebrauchsnachweise: Zwängung auf N (ganzer Querschnitt) und auf M (je Richtung), Stahlspannung quasi-ständig und häufig; σ_s,adm je Stab; die Ebene unter Gebrauchslast, auch schief |
 | `nachweis/knicken`, `qa_knicken` | Knicken am verformten System: das Verfahren (`Knickverfahren`), die Platte in x, der gezeichnete Querschnitt je Fall zu seiner Zugseite |
-| `nachweis/verformung` | die Durchbiegung der Platte: ω_w · w gegen L/350; der Vergrösserungsfaktor ω_w (Zug unten) und ω_w' (Zug oben) gehört der Platte und rechnet immer |
+| `nachweis/verformung` | die Durchbiegung der Platte: ω_w · w gegen L/350; der Vergrösserungsfaktor ω_w (Zug unten) und ω_w' (Zug oben), das Grössere aus ungerissen und gerissen, gehört der Platte und rechnet immer |
 | `nachweis/kennzahlen` | was eine Platte ohne Einwirkung aufnimmt: M_Rd± bei N = 0, N_Rd± bei M = 0 und x/d aus der Handrechnung, V_Rd,max und V_Rd,min ohne Bügel, V_Rd(α_opt) mit Bügeln |
 | `nachweis/qa_stahl_kennzahlen` | was ein gezeichneter Stahlquerschnitt ohne Einwirkung aufnimmt: die Querschnittsklasse bei Druck und je Zugseite, N_Rd± und M_Rd je Zugseite nach der Klasse, V_Rd je Richtung |
 | `nachweis/qa_stahl`, `qa_stahl_werte` | seine Lastfälle: Biegung und Normalkraft nach der Klasse im Lastfall, Querkraft je Richtung, Torsion als grauer Hinweis; was Kennzahlen und Nachweise teilen – die Kennwerte je Baustahl, die Tabellen der Klassen und der mitwirkenden Breiten |
@@ -590,8 +590,8 @@ Tragsicherheit, nimmt es deren Linie, sonst eine eigene.
 darunter die Verformungsfälle wie Lastfälle: je Fall die Durchbiegung w in mm,
 mit der Steifigkeit E_cm ermittelt, die Spannweite L in m und die gezogene
 Seite (Feld unten, Kragarm oben). Gehalten wird w_eff = ω_w · w gegen
-w_max = L/350. Der Vergrösserungsfaktor ω_w -- in der Norm w/w_c, SIA
-262:2025, 4.4.3.2.5 -- wird je gezogene Seite einmal gerechnet, nicht je Fall,
+w_max = L/350. Der Vergrösserungsfaktor ω_w -- in der Norm w/w_c, das Grössere
+von ungerissen (103) und gerissen (104), SIA 262:2025, 4.4.3.2 -- wird je gezogene Seite einmal gerechnet, nicht je Fall,
 und steht in der Zusammenfassung unter der Tabelle. Ohne x-Bewehrung auf der
 gezogenen Seite gibt es keinen Faktor und keinen Nachweis. Den Grenzwert gibt
 SIA 262:2025 an SIA 260 weiter (4.4.3.1.1): L/350 steht in SIA 260:2013,

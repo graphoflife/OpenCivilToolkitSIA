@@ -1,5 +1,5 @@
 ---
-erzeugt: 5a426f5a1b04
+erzeugt: bf9529c57b85
 art: modul
 tags: [modul]
 ---
@@ -153,6 +153,7 @@ hergibt.
 
 ## Gebraucht von
 
+- [[opencivil.nachweis.biegung_normalkraft]]
 - [[opencivil.nachweis.qa_kennzahlen]]
 - [[opencivil.nachweis.querkraft_buegel]]
 - [[opencivil.nachweis.schubwandnachweis]]

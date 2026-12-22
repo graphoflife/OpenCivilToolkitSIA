@@ -102,4 +102,6 @@ SAETZE: Dict[str, str] = {
         "{zeichen} – inclinazione [Druckdiagonale:dei] [{einheit}]",
     "– – –  gemessener Weg zur Linie": "– – –  percorso misurato fino alla curva",
     "⌀ in mm; leer oder 0: keine Bewehrung": "⌀ in mm; vuoto o 0: nessuna [Bewehrung:sg]",
+    "dazu ΔN = {zug} aus der Querkraft → N = {n}":
+        "più ΔN = {zug} dovuta alla [Querkraft:sg] → N = {n}",
 }

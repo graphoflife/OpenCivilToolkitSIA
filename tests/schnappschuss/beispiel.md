@@ -661,16 +661,22 @@ $$
 
 ### Vergrösserungsfaktor der Durchbiegung
 
-**Vergrösserungsfaktor der Durchbiegung – allgemein** *(SIA 262:2025, 4.4.3.2.5, (104))*
+**Vergrösserungsfaktor, gerissen – allgemein** *(SIA 262:2025, 4.4.3.2.5, (104))*
 
 $$
-\omega_w = \frac{w}{w_c} = \frac{1 - 20 \cdot \rho'}{10 \cdot \rho^{0.7}} \cdot \left(0.75 + 0.1 \cdot \varphi\right) \cdot \left(\frac{h}{d}\right)^{3} \qquad \rho = \frac{A_s}{b \cdot d} \qquad \rho' = \frac{A_s'}{b \cdot d}
+\omega_{II} = \frac{w}{w_c} = \frac{1 - 20 \cdot \rho'}{10 \cdot \rho^{0.7}} \cdot \left(0.75 + 0.1 \cdot \varphi\right) \cdot \left(\frac{h}{d}\right)^{3} \qquad \rho = \frac{A_s}{b \cdot d} \qquad \rho' = \frac{A_s'}{b \cdot d}
 $$
 
 **Kriechzahl** *(SIA 262:2025, 3.1.2.6)*
 
 $$
 \varphi = 2
+$$
+
+**Vergrösserungsfaktor, ungerissen** *(SIA 262:2025, 4.4.3.2.4, (103))*
+
+$$
+\omega_{I} = 1 + \varphi = 1 + 2 = 3
 $$
 
 **Bewehrung der Lage**
@@ -719,14 +725,20 @@ $$
 \rho'_{u} = \frac{A_{s,3,x,g}}{b \cdot d_{2,x}} = \frac{754\,\mathrm{mm}^{2}}{1000\,\mathrm{mm} \cdot 243.1\,\mathrm{mm}} = 0.0031
 $$
 
-**Vergrösserungsfaktor, Zug unten** *(SIA 262:2025, 4.4.3.2.5, (104))*
+**Vergrösserungsfaktor, gerissen, Zug unten** *(SIA 262:2025, 4.4.3.2.5, (104))*
 
 $$
 \begin{aligned}
-  \omega_w &= \frac{1 - 20 \cdot \rho'_{u}}{10 \cdot \rho_{u}^{0.7}} \cdot \left(0.75 + 0.1 \cdot \varphi\right) \cdot \left(\frac{h}{d_{2,x}}\right)^{3} \\
+  \omega_{II} &= \frac{1 - 20 \cdot \rho'_{u}}{10 \cdot \rho_{u}^{0.7}} \cdot \left(0.75 + 0.1 \cdot \varphi\right) \cdot \left(\frac{h}{d_{2,x}}\right)^{3} \\
   &= \frac{1 - 20 \cdot 0.0031}{10 \cdot 0.01008^{0.7}} \cdot \left(0.75 + 0.1 \cdot 2\right) \cdot \left(\frac{300\,\mathrm{mm}}{243.1\,\mathrm{mm}}\right)^{3} \\
   &= 4.18
 \end{aligned}
+$$
+
+**Vergrösserungsfaktor, Zug unten** *(SIA 262:2025, 4.4.3.2.6)*
+
+$$
+\omega_w = \max\left(\omega_{I};\ \omega_{II}\right) = \max\left(3;\ 4.18\right) = 4.18
 $$
 
 **Bewehrungsgehalt der Gegenseite, Zug oben** *(SIA 262:2025, 4.4.3.2.5, (104))*
@@ -735,14 +747,20 @@ $$
 \rho'_{o} = \frac{A_{s,2,x}}{b \cdot d_{3,x,g}} = \frac{2450\,\mathrm{mm}^{2}}{1000\,\mathrm{mm} \cdot 247\,\mathrm{mm}} = 0.00992
 $$
 
-**Vergrösserungsfaktor, Zug oben** *(SIA 262:2025, 4.4.3.2.5, (104))*
+**Vergrösserungsfaktor, gerissen, Zug oben** *(SIA 262:2025, 4.4.3.2.5, (104))*
 
 $$
 \begin{aligned}
-  \omega_w' &= \frac{1 - 20 \cdot \rho'_{o}}{10 \cdot \rho_{o}^{0.7}} \cdot \left(0.75 + 0.1 \cdot \varphi\right) \cdot \left(\frac{h}{d_{3,x,g}}\right)^{3} \\
+  \omega_{II}' &= \frac{1 - 20 \cdot \rho'_{o}}{10 \cdot \rho_{o}^{0.7}} \cdot \left(0.75 + 0.1 \cdot \varphi\right) \cdot \left(\frac{h}{d_{3,x,g}}\right)^{3} \\
   &= \frac{1 - 20 \cdot 0.00992}{10 \cdot 0.00305^{0.7}} \cdot \left(0.75 + 0.1 \cdot 2\right) \cdot \left(\frac{300\,\mathrm{mm}}{247\,\mathrm{mm}}\right)^{3} \\
   &= 7.86
 \end{aligned}
+$$
+
+**Vergrösserungsfaktor, Zug oben** *(SIA 262:2025, 4.4.3.2.6)*
+
+$$
+\omega_w' = \max\left(\omega_{I};\ \omega_{II}'\right) = \max\left(3;\ 7.86\right) = 7.86
 $$
 
 ### Verformung
@@ -751,7 +769,7 @@ $$
 
 #### Verformung – Feld
 
-**Wirksame Durchbiegung, Zug unten** *(SIA 262:2025, 4.4.3.2.5, (104))*
+**Wirksame Durchbiegung, Zug unten** *(SIA 262:2025, 4.4.3.2.4, (103); 4.4.3.2.5, (104))*
 
 $$
 w_{eff} = \omega_w \cdot w = 4.18 \cdot 3.5\,\mathrm{mm} = 14.6\,\mathrm{mm}
@@ -9900,14 +9918,22 @@ $$
 
 Eine Durchbiegung, mit der Steifigkeit E\_cm ermittelt, gilt für die ungerissene Platte. Die gerissene ist weicher, und unter Dauerlast kriecht der Beton; um wie viel beides die Durchbiegung vergrössert, schätzt der Faktor ω\_w. Er hängt nur an der Platte und an der Seite, die gezogen wird: ω\_w für Zug unten, ω\_w′ für Zug oben.
 
+Ungerissen vergrössert nur das Kriechen die Durchbiegung: ω\_I = 1 + φ. Für die weitgehend gerissene Platte gilt ω\_II. Wie stark sie reisst, weiss man nicht genau; die wahre Durchbiegung liegt zwischen beiden, und gerechnet wird mit dem grösseren Faktor.
+
 Gerechnet in x, je Seite mit x-Bewehrung – einmal je Platte, nicht je Fall. ρ ist der Gehalt der gezogenen Seite, ρ′ der der Gegenseite; beide beziehen sich auf die statische Höhe d der gezogenen Seite. Die x-Bewehrung einer Seite zählt zusammen, in ihrem Schwerpunkt. Die Kriechzahl ist nach 3.1.2.6 zu wählen; die Vorgabe ist 2.
 
-Die Durchbiegung w ist mit der Steifigkeit E\_cm ermittelt: elastisch, am ungerissenen Querschnitt. Der Faktor ω\_w der gezogenen Seite führt sie auf die gerissene Platte unter Dauerlast; die so vergrösserte Durchbiegung hält der Nachweis gegen L/350.
+Die Durchbiegung w ist mit der Steifigkeit E\_cm ermittelt: elastisch, am ungerissenen Querschnitt. Der Faktor ω\_w der gezogenen Seite rechnet Risse und Kriechen unter Dauerlast dazu; die so vergrösserte Durchbiegung hält der Nachweis gegen L/350.
 
-**Vergrösserungsfaktor der Durchbiegung – allgemein** *(SIA 262:2025, 4.4.3.2.5, (104))*
+**Vergrösserungsfaktor, gerissen – allgemein** *(SIA 262:2025, 4.4.3.2.5, (104))*
 
 $$
-\omega_w = \frac{w}{w_c} = \frac{1 - 20 \cdot \rho'}{10 \cdot \rho^{0.7}} \cdot \left(0.75 + 0.1 \cdot \varphi\right) \cdot \left(\frac{h}{d}\right)^{3} \qquad \rho = \frac{A_s}{b \cdot d} \qquad \rho' = \frac{A_s'}{b \cdot d}
+\omega_{II} = \frac{w}{w_c} = \frac{1 - 20 \cdot \rho'}{10 \cdot \rho^{0.7}} \cdot \left(0.75 + 0.1 \cdot \varphi\right) \cdot \left(\frac{h}{d}\right)^{3} \qquad \rho = \frac{A_s}{b \cdot d} \qquad \rho' = \frac{A_s'}{b \cdot d}
+$$
+
+**Vergrösserungsfaktor, ungerissen** *(SIA 262:2025, 4.4.3.2.4, (103))*
+
+$$
+\omega_{I} = 1 + \varphi
 $$
 
 **Bewehrungsgehalt unten** *(SIA 262:2025, 4.4.3.2.5, (104))*
@@ -9922,13 +9948,19 @@ $$
 \rho'_{u} = \frac{A_{s,3,x,g}}{b \cdot d_{2,x}}
 $$
 
-**Vergrösserungsfaktor, Zug unten** *(SIA 262:2025, 4.4.3.2.5, (104))*
+**Vergrösserungsfaktor, gerissen, Zug unten** *(SIA 262:2025, 4.4.3.2.5, (104))*
 
 $$
-\omega_w = \frac{1 - 20 \cdot \rho'_{u}}{10 \cdot \rho_{u}^{0.7}} \cdot \left(0.75 + 0.1 \cdot \varphi\right) \cdot \left(\frac{h}{d_{2,x}}\right)^{3}
+\omega_{II} = \frac{1 - 20 \cdot \rho'_{u}}{10 \cdot \rho_{u}^{0.7}} \cdot \left(0.75 + 0.1 \cdot \varphi\right) \cdot \left(\frac{h}{d_{2,x}}\right)^{3}
 $$
 
-**Wirksame Durchbiegung, Zug unten** *(SIA 262:2025, 4.4.3.2.5, (104))*
+**Vergrösserungsfaktor, Zug unten** *(SIA 262:2025, 4.4.3.2.6)*
+
+$$
+\omega_w = \max\left(\omega_{I};\ \omega_{II}\right)
+$$
+
+**Wirksame Durchbiegung, Zug unten** *(SIA 262:2025, 4.4.3.2.4, (103); 4.4.3.2.5, (104))*
 
 $$
 w_{eff} = \omega_w \cdot w

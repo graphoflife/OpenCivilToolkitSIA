@@ -12,7 +12,7 @@ Vier Teile, jeder mit einer Frage:
 Nach aussen gilt, was hier steht; die Teile duerfen sich innen umbauen.
 """
 
-from opencivil.bewehrungssuche.bewertung import Bewertung, bewerte
+from opencivil.bewehrungssuche.bewertung import Bewertung, bewerte, geht_auf
 from opencivil.bewehrungssuche.buegel import (
     BUEGELDURCHMESSER, Buegelloesung, buegel_suchen, buegel_uebernehmen,
 )
@@ -29,5 +29,5 @@ __all__ = [
     "DICKENRASTER", "DURCHMESSER", "Dickenergebnis", "Dickenversuch",
     "Loesung", "MINDESTDURCHMESSER", "RUNDEN", "Stufen", "Suchergebnis", "Suchmodus",
     "TEILUNGEN", "bewerte", "buegel_suchen", "buegel_uebernehmen",
-    "dicke_suchen", "stufen", "suche", "uebernehmen",
+    "dicke_suchen", "geht_auf", "stufen", "suche", "uebernehmen",
 ]

@@ -28,7 +28,7 @@
 \date{\today}
 \begin{document}
 \maketitle
-2032 Berechnungen ausgeführt, 2876 Werte bestimmt.
+2032 Berechnungen ausgeführt, 2878 Werte bestimmt.
 
 \section{Herleitung}
 \subsection{Beton: C30/37}
@@ -742,6 +742,141 @@ Bewehrung & Richtung & Stahl & $\varnothing\ [\mathrm{mm}]$ & $s\ [\mathrm{mm}]$
 4. Lage Grundbewehrung & y & B500B & $12$ & $150$ & $41$ & $41$ & $754$ \\
 \hline
 \end{longtable}
+\noindent\textbf{Bügeldurchmesser}
+\begin{equation*}
+\varnothing_{V} = 8\,\mathrm{mm}
+\end{equation*}
+\noindent\textbf{Bügelteilung in x-Richtung}
+\begin{equation*}
+s_{V,x} = 200\,\mathrm{mm}
+\end{equation*}
+\noindent\textbf{Bügelzahl über die betrachtete Breite}
+\begin{equation*}
+n_{V,y} = 5
+\end{equation*}
+\noindent\textbf{Kleinste Neigung der Druckdiagonalen} \hfill \normref{SIA 262:2025, 4.3.3.3.3}
+\begin{equation*}
+\alpha_{min} = 30{}^{\circ}
+\end{equation*}
+\noindent\textbf{Grösste Neigung der Druckdiagonalen} \hfill \normref{SIA 262:2025, 4.3.3.3.2, (42)}
+\begin{equation*}
+\alpha_{max} = 45{}^{\circ}
+\end{equation*}
+\noindent\textbf{Querschnitt eines Bügelschenkels} \hfill \normref{SIA 262:2025, 4.2.2.4}
+\begin{equation*}
+A_{\varnothing,V} = \frac{\pi \cdot \left(\varnothing_{V}\right)^{2}}{4} = \frac{\pi \cdot \left(8\,\mathrm{mm}\right)^{2}}{4} = 50.3\,\mathrm{mm}^{2}
+\end{equation*}
+\subsection{Querkraft – x-Richtung}
+\noindent\textbf{Ansatz} \hfill \normref{SIA 262:2025, 4.3.3.4.2; 4.3.3.4.3, (45); 4.3.3.4.6, (47)}
+\begin{equation*}
+V_{Rd,s} = \frac{A_{\varnothing,V}}{s_{V,x} \cdot s_{V,y}} \cdot 0.9 \cdot d \cdot f_{yd} \cdot \cot\alpha \qquad V_{Rd,c} = 0.9 \cdot d \cdot k_c \cdot f_{cd} \cdot \sin\alpha \cdot \cos\alpha
+\end{equation*}
+\noindent\textbf{Teilung in y aus der Stabzahl}
+\begin{equation*}
+s_{V,y} = \frac{b}{n_{V,y}} = \frac{1000\,\mathrm{mm}}{5} = 200\,\mathrm{mm}
+\end{equation*}
+\subsubsection{Nachweis – Feld}
+\noindent\textbf{Einwirkung}
+\begin{equation*}
+V_{Ed} = 80\,\mathrm{kN}/\mathrm{m} \qquad M_{Ed} = 150\,\mathrm{kNm} \qquad N_{Ed} = 0\,\mathrm{kN}
+\end{equation*}
+\noindent\textbf{Schwerpunkt der gezogenen Bewehrung, Zug unten}
+\begin{equation*}
+\begin{aligned}
+  z_s &= \frac{A_{s,2,x,g} \cdot z_{2,x,g} + A_{s,2,x,z} \cdot z_{2,x,z}}{A_{s,2,x,g} + A_{s,2,x,z}} \\
+  &= \frac{1696\,\mathrm{mm}^{2} \cdot 244\,\mathrm{mm} + 754\,\mathrm{mm}^{2} \cdot 241\,\mathrm{mm}}{1696\,\mathrm{mm}^{2} + 754\,\mathrm{mm}^{2}} \\
+  &= 243.1\,\mathrm{mm}
+\end{aligned}
+\end{equation*}
+\noindent\textbf{Statische Höhe der Lage unten, ab dem gedrückten Rand oben}
+\begin{equation*}
+d = z_s = 243.1\,\mathrm{mm}
+\end{equation*}
+α = 30° … 45° ganzgradig → grösster Widerstand bei α = 30°.
+
+\noindent\textbf{Widerstand der Bügel} \hfill \normref{SIA 262:2025, 4.3.3.4.3, (45)}
+\begin{equation*}
+\begin{aligned}
+  V_{Rd,s} &= \frac{A_{\varnothing,V}}{s_{V,x} \cdot s_{V,y}} \cdot 0.9 \cdot d \cdot f_{yd} \cdot \cot \alpha \\
+  &= \frac{50.3\,\mathrm{mm}^{2}}{200\,\mathrm{mm} \cdot 200\,\mathrm{mm}} \cdot 0.9 \cdot 243.1\,\mathrm{mm} \cdot 435\,\mathrm{N}/\mathrm{mm}^{2} \cdot \cot 30{}^{\circ} \\
+  &= 207\,\mathrm{kN}/\mathrm{m}
+\end{aligned}
+\end{equation*}
+\noindent\textbf{Widerstand der Druckdiagonalen} \hfill \normref{SIA 262:2025, 4.3.3.4.6, (47)}
+\begin{equation*}
+\begin{aligned}
+  V_{Rd,c} &= 0.9 \cdot d \cdot k_c \cdot f_{cd} \cdot \sin \alpha \cdot \cos \alpha \\
+  &= 0.9 \cdot 243.1\,\mathrm{mm} \cdot 0.55 \cdot 20\,\mathrm{N}/\mathrm{mm}^{2} \cdot \sin 30{}^{\circ} \cdot \cos 30{}^{\circ} \\
+  &= 1042\,\mathrm{kN}/\mathrm{m}
+\end{aligned}
+\end{equation*}
+\noindent\textbf{Querkraftwiderstand}
+\begin{equation*}
+\begin{aligned}
+  V_{Rd,x}(M_{Ed} = 150\,\mathrm{kNm},\ N_{Ed} = 0\,\mathrm{kN}) &= \min\left[V_{Rd,s};\ V_{Rd,c}\right] \\
+  &= \min\left[207\,\mathrm{kN}/\mathrm{m};\ 1042\,\mathrm{kN}/\mathrm{m}\right] \\
+  &= 207\,\mathrm{kN}/\mathrm{m}
+\end{aligned}
+\end{equation*}
+\noindent\textbf{Erfüllungsgrad}
+\begin{equation*}
+\alpha_{eff,V,x,\text{Feld}} = \frac{V_{Rd,x}}{V_{Ed,x}} = \frac{207\,\mathrm{kN}/\mathrm{m}}{80\,\mathrm{kN}/\mathrm{m}} = 2.59 \quad \Rightarrow \quad \text{erfüllt}
+\end{equation*}
+\noindent\textbf{Längszugkraft aus der Querkraft, je zur Hälfte an beiden Gurten} \hfill \normref{SIA 262:2025, 4.3.3.4.11, (51)}
+\begin{equation*}
+F_{tVd} = V_{Ed,x} \cdot \cot \alpha = 80\,\mathrm{kN}/\mathrm{m} \cdot \cot 30{}^{\circ} = 138.6\,\mathrm{kN}/\mathrm{m}
+\end{equation*}
+\noindent\textbf{Über die Breite ein Zug in der Achse – er zählt bei Biegung und Normalkraft mit} \hfill \normref{SIA 262:2025, 4.3.3.4.11, (51)}
+\begin{equation*}
+\Delta N = F_{tVd} \cdot b = 138.6\,\mathrm{kN}/\mathrm{m} \cdot 1000\,\mathrm{mm} = 138.6\,\mathrm{kN}
+\end{equation*}
+\subsubsection{Nachweis – Stütze}
+\noindent\textbf{Einwirkung}
+\begin{equation*}
+V_{Ed} = 60\,\mathrm{kN}/\mathrm{m} \qquad M_{Ed} = -60\,\mathrm{kNm} \qquad N_{Ed} = 0\,\mathrm{kN}
+\end{equation*}
+\noindent\textbf{Statische Höhe der Lage oben, ab dem gedrückten Rand unten}
+\begin{equation*}
+d = h - z_{3,x,g} = 300\,\mathrm{mm} - 53\,\mathrm{mm} = 247\,\mathrm{mm}
+\end{equation*}
+α = 30° … 45° ganzgradig → grösster Widerstand bei α = 30°.
+
+\noindent\textbf{Widerstand der Bügel} \hfill \normref{SIA 262:2025, 4.3.3.4.3, (45)}
+\begin{equation*}
+\begin{aligned}
+  V_{Rd,s} &= \frac{A_{\varnothing,V}}{s_{V,x} \cdot s_{V,y}} \cdot 0.9 \cdot d \cdot f_{yd} \cdot \cot \alpha \\
+  &= \frac{50.3\,\mathrm{mm}^{2}}{200\,\mathrm{mm} \cdot 200\,\mathrm{mm}} \cdot 0.9 \cdot 247\,\mathrm{mm} \cdot 435\,\mathrm{N}/\mathrm{mm}^{2} \cdot \cot 30{}^{\circ} \\
+  &= 210.4\,\mathrm{kN}/\mathrm{m}
+\end{aligned}
+\end{equation*}
+\noindent\textbf{Widerstand der Druckdiagonalen} \hfill \normref{SIA 262:2025, 4.3.3.4.6, (47)}
+\begin{equation*}
+\begin{aligned}
+  V_{Rd,c} &= 0.9 \cdot d \cdot k_c \cdot f_{cd} \cdot \sin \alpha \cdot \cos \alpha \\
+  &= 0.9 \cdot 247\,\mathrm{mm} \cdot 0.55 \cdot 20\,\mathrm{N}/\mathrm{mm}^{2} \cdot \sin 30{}^{\circ} \cdot \cos 30{}^{\circ} \\
+  &= 1058.8\,\mathrm{kN}/\mathrm{m}
+\end{aligned}
+\end{equation*}
+\noindent\textbf{Querkraftwiderstand}
+\begin{equation*}
+\begin{aligned}
+  V_{Rd,x}(M_{Ed} = -60\,\mathrm{kNm},\ N_{Ed} = 0\,\mathrm{kN}) &= \min\left[V_{Rd,s};\ V_{Rd,c}\right] \\
+  &= \min\left[210.4\,\mathrm{kN}/\mathrm{m};\ 1058.8\,\mathrm{kN}/\mathrm{m}\right] \\
+  &= 210.4\,\mathrm{kN}/\mathrm{m}
+\end{aligned}
+\end{equation*}
+\noindent\textbf{Erfüllungsgrad}
+\begin{equation*}
+\alpha_{eff,V,x,\text{Stütze}} = \frac{V_{Rd,x}}{V_{Ed,x}} = \frac{210.4\,\mathrm{kN}/\mathrm{m}}{60\,\mathrm{kN}/\mathrm{m}} = 3.51 \quad \Rightarrow \quad \text{erfüllt}
+\end{equation*}
+\noindent\textbf{Längszugkraft aus der Querkraft, je zur Hälfte an beiden Gurten} \hfill \normref{SIA 262:2025, 4.3.3.4.11, (51)}
+\begin{equation*}
+F_{tVd} = V_{Ed,x} \cdot \cot \alpha = 60\,\mathrm{kN}/\mathrm{m} \cdot \cot 30{}^{\circ} = 103.9\,\mathrm{kN}/\mathrm{m}
+\end{equation*}
+\noindent\textbf{Über die Breite ein Zug in der Achse – er zählt bei Biegung und Normalkraft mit} \hfill \normref{SIA 262:2025, 4.3.3.4.11, (51)}
+\begin{equation*}
+\Delta N = F_{tVd} \cdot b = 103.9\,\mathrm{kN}/\mathrm{m} \cdot 1000\,\mathrm{mm} = 103.9\,\mathrm{kN}
+\end{equation*}
 \subsection{Resistenzlinie aus Handrechnung – x-Richtung}
 \noindent\textbf{Rechenwahl}
 \begin{equation*}
@@ -912,13 +1047,31 @@ $M_{Rd}(x=\tfrac{h}{2})^{-}$ & $-2222.2$ & $-251.7$ \\
 \begin{equation*}
 M_{Ed} = 150\,\mathrm{kNm} \qquad N_{Ed} = 0\,\mathrm{kN}
 \end{equation*}
-\noindent\textbf{Widerstand bei N\_Ed = 0.0 kN – ein Eckpunkt liegt genau dort}
+\noindent\textbf{Normalkraft mit der Längszugkraft aus der Querkraft} \hfill \normref{SIA 262:2025, 4.3.3.4.11, (51)}
 \begin{equation*}
-M_{Rd} = M_{Rd}(N_{Ed}=0)^{+} = 230.6\,\mathrm{kNm}
+N_{Ed,V} = N_{Ed} + \Delta N = 0\,\mathrm{kN} + 138.6\,\mathrm{kN} = 138.6\,\mathrm{kN}
 \end{equation*}
+\noindent\textbf{Widerstand bei festgehaltenem N\_Ed,V = 138.6 kN}
+\begin{equation*}
+\begin{aligned}
+  M_{Rd} &= M_1 + \frac{N_{Ed,V} - N_1}{N_2 - N_1} \cdot \left(M_2 - M_1\right) \\
+  &= 230.6\,\mathrm{kNm} + \frac{138.6\,\mathrm{kN} - 0\,\mathrm{kN}}{1393.2\,\mathrm{kN} - 0\,\mathrm{kN}} \cdot \left(67.4\,\mathrm{kNm} - 230.6\,\mathrm{kNm}\right) \\
+  &= 214.4\,\mathrm{kNm}
+\end{aligned}
+\end{equation*}
+\noindent\textbf{Stützpunkte der Interpolation}
+\begin{longtable}{lrr}
+\hline
+Punkt & $N\ [\mathrm{kN}]$ & $M\ [\mathrm{kNm}]$ \\
+\hline
+\endhead
+$M_{Rd}(N_{Ed}=0)^{+}$ & $0.0$ & $230.6$ \\
+$N_{Rd}^{+}$ & $1393.2$ & $67.4$ \\
+\hline
+\end{longtable}
 \noindent\textbf{Erfüllungsgrad}
 \begin{equation*}
-\alpha_{eff,x,\text{Feld}} = \frac{M_{Rd}}{M_{Ed}} = \frac{230.6\,\mathrm{kNm}}{150\,\mathrm{kNm}} = 1.54 \quad \Rightarrow \quad \text{erfüllt}
+\alpha_{eff,x,\text{Feld}} = \frac{M_{Rd}}{M_{Ed}} = \frac{214.4\,\mathrm{kNm}}{150\,\mathrm{kNm}} = 1.43 \quad \Rightarrow \quad \text{erfüllt}
 \end{equation*}
 \subsubsection{Nachweis – Feld mit Druck}
 \noindent\textbf{Einwirkung}
@@ -952,143 +1105,32 @@ $M_{Rd}(N_{Ed}=0)^{+}$ & $0.0$ & $230.6$ \\
 \begin{equation*}
 M_{Ed} = -60\,\mathrm{kNm} \qquad N_{Ed} = 0\,\mathrm{kN}
 \end{equation*}
-\noindent\textbf{Widerstand bei N\_Ed = 0.0 kN – ein Eckpunkt liegt genau dort}
+\noindent\textbf{Normalkraft mit der Längszugkraft aus der Querkraft} \hfill \normref{SIA 262:2025, 4.3.3.4.11, (51)}
 \begin{equation*}
-M_{Rd} = M_{Rd}(N_{Ed}=0)^{-} = -78.3\,\mathrm{kNm}
+N_{Ed,V} = N_{Ed} + \Delta N = 0\,\mathrm{kN} + 103.9\,\mathrm{kN} = 103.9\,\mathrm{kN}
 \end{equation*}
+\noindent\textbf{Widerstand bei festgehaltenem N\_Ed,V = 103.9 kN}
+\begin{equation*}
+\begin{aligned}
+  M_{Rd} &= M_1 + \frac{N_{Ed,V} - N_1}{N_2 - N_1} \cdot \left(M_2 - M_1\right) \\
+  &= 67.4\,\mathrm{kNm} + \frac{103.9\,\mathrm{kN} - 1393.2\,\mathrm{kN}}{0\,\mathrm{kN} - 1393.2\,\mathrm{kN}} \cdot \left(-78.3\,\mathrm{kNm} - 67.4\,\mathrm{kNm}\right) \\
+  &= -67.4\,\mathrm{kNm}
+\end{aligned}
+\end{equation*}
+\noindent\textbf{Stützpunkte der Interpolation}
+\begin{longtable}{lrr}
+\hline
+Punkt & $N\ [\mathrm{kN}]$ & $M\ [\mathrm{kNm}]$ \\
+\hline
+\endhead
+$N_{Rd}^{+}$ & $1393.2$ & $67.4$ \\
+$M_{Rd}(N_{Ed}=0)^{-}$ & $0.0$ & $-78.3$ \\
+\hline
+\end{longtable}
 \noindent\textbf{Erfüllungsgrad}
 \begin{equation*}
-\alpha_{eff,x,\text{Stütze}} = \frac{M_{Rd}}{M_{Ed}} = \frac{-78.3\,\mathrm{kNm}}{-60\,\mathrm{kNm}} = 1.30 \quad \Rightarrow \quad \text{erfüllt}
+\alpha_{eff,x,\text{Stütze}} = \frac{M_{Rd}}{M_{Ed}} = \frac{-67.4\,\mathrm{kNm}}{-60\,\mathrm{kNm}} = 1.12 \quad \Rightarrow \quad \text{erfüllt}
 \end{equation*}
-\noindent\textbf{Bügeldurchmesser}
-\begin{equation*}
-\varnothing_{V} = 8\,\mathrm{mm}
-\end{equation*}
-\noindent\textbf{Bügelteilung in x-Richtung}
-\begin{equation*}
-s_{V,x} = 200\,\mathrm{mm}
-\end{equation*}
-\noindent\textbf{Bügelzahl über die betrachtete Breite}
-\begin{equation*}
-n_{V,y} = 5
-\end{equation*}
-\noindent\textbf{Kleinste Neigung der Druckdiagonalen} \hfill \normref{SIA 262:2025, 4.3.3.3.3}
-\begin{equation*}
-\alpha_{min} = 30{}^{\circ}
-\end{equation*}
-\noindent\textbf{Grösste Neigung der Druckdiagonalen} \hfill \normref{SIA 262:2025, 4.3.3.3.2, (42)}
-\begin{equation*}
-\alpha_{max} = 45{}^{\circ}
-\end{equation*}
-\noindent\textbf{Querschnitt eines Bügelschenkels} \hfill \normref{SIA 262:2025, 4.2.2.4}
-\begin{equation*}
-A_{\varnothing,V} = \frac{\pi \cdot \left(\varnothing_{V}\right)^{2}}{4} = \frac{\pi \cdot \left(8\,\mathrm{mm}\right)^{2}}{4} = 50.3\,\mathrm{mm}^{2}
-\end{equation*}
-\subsection{Querkraft – x-Richtung}
-\noindent\textbf{Ansatz} \hfill \normref{SIA 262:2025, 4.3.3.4.2; 4.3.3.4.3, (45); 4.3.3.4.6, (47)}
-\begin{equation*}
-V_{Rd,s} = \frac{A_{\varnothing,V}}{s_{V,x} \cdot s_{V,y}} \cdot 0.9 \cdot d \cdot f_{yd} \cdot \cot\alpha \qquad V_{Rd,c} = 0.9 \cdot d \cdot k_c \cdot f_{cd} \cdot \sin\alpha \cdot \cos\alpha
-\end{equation*}
-\noindent\textbf{Teilung in y aus der Stabzahl}
-\begin{equation*}
-s_{V,y} = \frac{b}{n_{V,y}} = \frac{1000\,\mathrm{mm}}{5} = 200\,\mathrm{mm}
-\end{equation*}
-\subsubsection{Nachweis – Feld}
-\noindent\textbf{Einwirkung}
-\begin{equation*}
-V_{Ed} = 80\,\mathrm{kN}/\mathrm{m} \qquad M_{Ed} = 150\,\mathrm{kNm} \qquad N_{Ed} = 0\,\mathrm{kN}
-\end{equation*}
-\noindent\textbf{Schwerpunkt der gezogenen Bewehrung, Zug unten}
-\begin{equation*}
-\begin{aligned}
-  z_s &= \frac{A_{s,2,x,g} \cdot z_{2,x,g} + A_{s,2,x,z} \cdot z_{2,x,z}}{A_{s,2,x,g} + A_{s,2,x,z}} \\
-  &= \frac{1696\,\mathrm{mm}^{2} \cdot 244\,\mathrm{mm} + 754\,\mathrm{mm}^{2} \cdot 241\,\mathrm{mm}}{1696\,\mathrm{mm}^{2} + 754\,\mathrm{mm}^{2}} \\
-  &= 243.1\,\mathrm{mm}
-\end{aligned}
-\end{equation*}
-\noindent\textbf{Statische Höhe der Lage unten, ab dem gedrückten Rand oben}
-\begin{equation*}
-d = z_s = 243.1\,\mathrm{mm}
-\end{equation*}
-α = 30° … 45° ganzgradig → grösster Widerstand bei α = 30°.
-
-\noindent\textbf{Widerstand der Bügel} \hfill \normref{SIA 262:2025, 4.3.3.4.3, (45)}
-\begin{equation*}
-\begin{aligned}
-  V_{Rd,s} &= \frac{A_{\varnothing,V}}{s_{V,x} \cdot s_{V,y}} \cdot 0.9 \cdot d \cdot f_{yd} \cdot \cot \alpha \\
-  &= \frac{50.3\,\mathrm{mm}^{2}}{200\,\mathrm{mm} \cdot 200\,\mathrm{mm}} \cdot 0.9 \cdot 243.1\,\mathrm{mm} \cdot 435\,\mathrm{N}/\mathrm{mm}^{2} \cdot \cot 30{}^{\circ} \\
-  &= 207\,\mathrm{kN}/\mathrm{m}
-\end{aligned}
-\end{equation*}
-\noindent\textbf{Widerstand der Druckdiagonalen} \hfill \normref{SIA 262:2025, 4.3.3.4.6, (47)}
-\begin{equation*}
-\begin{aligned}
-  V_{Rd,c} &= 0.9 \cdot d \cdot k_c \cdot f_{cd} \cdot \sin \alpha \cdot \cos \alpha \\
-  &= 0.9 \cdot 243.1\,\mathrm{mm} \cdot 0.55 \cdot 20\,\mathrm{N}/\mathrm{mm}^{2} \cdot \sin 30{}^{\circ} \cdot \cos 30{}^{\circ} \\
-  &= 1042\,\mathrm{kN}/\mathrm{m}
-\end{aligned}
-\end{equation*}
-\noindent\textbf{Querkraftwiderstand}
-\begin{equation*}
-\begin{aligned}
-  V_{Rd,x}(M_{Ed} = 150\,\mathrm{kNm},\ N_{Ed} = 0\,\mathrm{kN}) &= \min\left[V_{Rd,s};\ V_{Rd,c}\right] \\
-  &= \min\left[207\,\mathrm{kN}/\mathrm{m};\ 1042\,\mathrm{kN}/\mathrm{m}\right] \\
-  &= 207\,\mathrm{kN}/\mathrm{m}
-\end{aligned}
-\end{equation*}
-\noindent\textbf{Erfüllungsgrad}
-\begin{equation*}
-\alpha_{eff,V,x,\text{Feld}} = \frac{V_{Rd,x}}{V_{Ed,x}} = \frac{207\,\mathrm{kN}/\mathrm{m}}{80\,\mathrm{kN}/\mathrm{m}} = 2.59 \quad \Rightarrow \quad \text{erfüllt}
-\end{equation*}
-\noindent\textbf{Längszugkraft aus der Querkraft, je zur Hälfte an beiden Gurten} \hfill \normref{SIA 262:2025, 4.3.3.4.11, (51)}
-\begin{equation*}
-F_{tVd} = V_{Ed,x} \cdot \cot \alpha = 80\,\mathrm{kN}/\mathrm{m} \cdot \cot 30{}^{\circ} = 138.6\,\mathrm{kN}/\mathrm{m}
-\end{equation*}
-\hinweis{Hinweis}{Die Längszugkraft aus der Querkraft ist nicht nachgewiesen. Ihre Hälfte zieht zusätzlich an der Längsbewehrung der Zugseite (SIA 262:2025, 4.3.3.4.11, (51)); Biegung und Normalkraft rechnen ohne sie.}
-\subsubsection{Nachweis – Stütze}
-\noindent\textbf{Einwirkung}
-\begin{equation*}
-V_{Ed} = 60\,\mathrm{kN}/\mathrm{m} \qquad M_{Ed} = -60\,\mathrm{kNm} \qquad N_{Ed} = 0\,\mathrm{kN}
-\end{equation*}
-\noindent\textbf{Statische Höhe der Lage oben, ab dem gedrückten Rand unten}
-\begin{equation*}
-d = h - z_{3,x,g} = 300\,\mathrm{mm} - 53\,\mathrm{mm} = 247\,\mathrm{mm}
-\end{equation*}
-α = 30° … 45° ganzgradig → grösster Widerstand bei α = 30°.
-
-\noindent\textbf{Widerstand der Bügel} \hfill \normref{SIA 262:2025, 4.3.3.4.3, (45)}
-\begin{equation*}
-\begin{aligned}
-  V_{Rd,s} &= \frac{A_{\varnothing,V}}{s_{V,x} \cdot s_{V,y}} \cdot 0.9 \cdot d \cdot f_{yd} \cdot \cot \alpha \\
-  &= \frac{50.3\,\mathrm{mm}^{2}}{200\,\mathrm{mm} \cdot 200\,\mathrm{mm}} \cdot 0.9 \cdot 247\,\mathrm{mm} \cdot 435\,\mathrm{N}/\mathrm{mm}^{2} \cdot \cot 30{}^{\circ} \\
-  &= 210.4\,\mathrm{kN}/\mathrm{m}
-\end{aligned}
-\end{equation*}
-\noindent\textbf{Widerstand der Druckdiagonalen} \hfill \normref{SIA 262:2025, 4.3.3.4.6, (47)}
-\begin{equation*}
-\begin{aligned}
-  V_{Rd,c} &= 0.9 \cdot d \cdot k_c \cdot f_{cd} \cdot \sin \alpha \cdot \cos \alpha \\
-  &= 0.9 \cdot 247\,\mathrm{mm} \cdot 0.55 \cdot 20\,\mathrm{N}/\mathrm{mm}^{2} \cdot \sin 30{}^{\circ} \cdot \cos 30{}^{\circ} \\
-  &= 1058.8\,\mathrm{kN}/\mathrm{m}
-\end{aligned}
-\end{equation*}
-\noindent\textbf{Querkraftwiderstand}
-\begin{equation*}
-\begin{aligned}
-  V_{Rd,x}(M_{Ed} = -60\,\mathrm{kNm},\ N_{Ed} = 0\,\mathrm{kN}) &= \min\left[V_{Rd,s};\ V_{Rd,c}\right] \\
-  &= \min\left[210.4\,\mathrm{kN}/\mathrm{m};\ 1058.8\,\mathrm{kN}/\mathrm{m}\right] \\
-  &= 210.4\,\mathrm{kN}/\mathrm{m}
-\end{aligned}
-\end{equation*}
-\noindent\textbf{Erfüllungsgrad}
-\begin{equation*}
-\alpha_{eff,V,x,\text{Stütze}} = \frac{V_{Rd,x}}{V_{Ed,x}} = \frac{210.4\,\mathrm{kN}/\mathrm{m}}{60\,\mathrm{kN}/\mathrm{m}} = 3.51 \quad \Rightarrow \quad \text{erfüllt}
-\end{equation*}
-\noindent\textbf{Längszugkraft aus der Querkraft, je zur Hälfte an beiden Gurten} \hfill \normref{SIA 262:2025, 4.3.3.4.11, (51)}
-\begin{equation*}
-F_{tVd} = V_{Ed,x} \cdot \cot \alpha = 60\,\mathrm{kN}/\mathrm{m} \cdot \cot 30{}^{\circ} = 103.9\,\mathrm{kN}/\mathrm{m}
-\end{equation*}
-\hinweis{Hinweis}{Die Längszugkraft aus der Querkraft ist nicht nachgewiesen. Ihre Hälfte zieht zusätzlich an der Längsbewehrung der Zugseite (SIA 262:2025, 4.3.3.4.11, (51)); Biegung und Normalkraft rechnen ohne sie.}
 \subsection{Duktilität}
 \noindent\textbf{Kräftegleichgewicht bei M\_Ed = 0} \hfill \normref{SIA 262:2025, 4.1.4.2.5; 4.2.1.5, Figur 12}
 \begin{equation*}
@@ -1680,13 +1722,17 @@ N_{int} = 0\,\mathrm{kN} \;\checkmark \qquad M_{int} = 90\,\mathrm{kNm} \;\check
 \alpha_{eff,\sigma,x,\text{Gebrauch}} = \frac{\sigma_{s,adm}}{\sigma_{s,x}} = \frac{355\,\mathrm{N}/\mathrm{mm}^{2}}{176\,\mathrm{N}/\mathrm{mm}^{2}} = 2.01 \quad \Rightarrow \quad \text{erfüllt}
 \end{equation*}
 \subsection{Vergrösserungsfaktor der Durchbiegung}
-\noindent\textbf{Vergrösserungsfaktor der Durchbiegung – allgemein} \hfill \normref{SIA 262:2025, 4.4.3.2.5, (104)}
+\noindent\textbf{Vergrösserungsfaktor, gerissen – allgemein} \hfill \normref{SIA 262:2025, 4.4.3.2.5, (104)}
 \begin{equation*}
-\omega_w = \frac{w}{w_c} = \frac{1 - 20 \cdot \rho'}{10 \cdot \rho^{0.7}} \cdot \left(0.75 + 0.1 \cdot \varphi\right) \cdot \left(\frac{h}{d}\right)^{3} \qquad \rho = \frac{A_s}{b \cdot d} \qquad \rho' = \frac{A_s'}{b \cdot d}
+\omega_{II} = \frac{w}{w_c} = \frac{1 - 20 \cdot \rho'}{10 \cdot \rho^{0.7}} \cdot \left(0.75 + 0.1 \cdot \varphi\right) \cdot \left(\frac{h}{d}\right)^{3} \qquad \rho = \frac{A_s}{b \cdot d} \qquad \rho' = \frac{A_s'}{b \cdot d}
 \end{equation*}
 \noindent\textbf{Kriechzahl} \hfill \normref{SIA 262:2025, 3.1.2.6}
 \begin{equation*}
 \varphi = 2
+\end{equation*}
+\noindent\textbf{Vergrösserungsfaktor, ungerissen} \hfill \normref{SIA 262:2025, 4.4.3.2.4, (103)}
+\begin{equation*}
+\omega_{I} = 1 + \varphi = 1 + 2 = 3
 \end{equation*}
 \noindent\textbf{Bewehrung der Lage}
 \begin{equation*}
@@ -1720,30 +1766,38 @@ d_{3,x,g} = h - z_{3,x,g} = 300\,\mathrm{mm} - 53\,\mathrm{mm} = 247\,\mathrm{mm
 \begin{equation*}
 \rho'_{u} = \frac{A_{s,3,x,g}}{b \cdot d_{2,x}} = \frac{754\,\mathrm{mm}^{2}}{1000\,\mathrm{mm} \cdot 243.1\,\mathrm{mm}} = 0.0031
 \end{equation*}
-\noindent\textbf{Vergrösserungsfaktor, Zug unten} \hfill \normref{SIA 262:2025, 4.4.3.2.5, (104)}
+\noindent\textbf{Vergrösserungsfaktor, gerissen, Zug unten} \hfill \normref{SIA 262:2025, 4.4.3.2.5, (104)}
 \begin{equation*}
 \begin{aligned}
-  \omega_w &= \frac{1 - 20 \cdot \rho'_{u}}{10 \cdot \rho_{u}^{0.7}} \cdot \left(0.75 + 0.1 \cdot \varphi\right) \cdot \left(\frac{h}{d_{2,x}}\right)^{3} \\
+  \omega_{II} &= \frac{1 - 20 \cdot \rho'_{u}}{10 \cdot \rho_{u}^{0.7}} \cdot \left(0.75 + 0.1 \cdot \varphi\right) \cdot \left(\frac{h}{d_{2,x}}\right)^{3} \\
   &= \frac{1 - 20 \cdot 0.0031}{10 \cdot 0.01008^{0.7}} \cdot \left(0.75 + 0.1 \cdot 2\right) \cdot \left(\frac{300\,\mathrm{mm}}{243.1\,\mathrm{mm}}\right)^{3} \\
   &= 4.18
 \end{aligned}
+\end{equation*}
+\noindent\textbf{Vergrösserungsfaktor, Zug unten} \hfill \normref{SIA 262:2025, 4.4.3.2.6}
+\begin{equation*}
+\omega_w = \max\left(\omega_{I};\ \omega_{II}\right) = \max\left(3;\ 4.18\right) = 4.18
 \end{equation*}
 \noindent\textbf{Bewehrungsgehalt der Gegenseite, Zug oben} \hfill \normref{SIA 262:2025, 4.4.3.2.5, (104)}
 \begin{equation*}
 \rho'_{o} = \frac{A_{s,2,x}}{b \cdot d_{3,x,g}} = \frac{2450\,\mathrm{mm}^{2}}{1000\,\mathrm{mm} \cdot 247\,\mathrm{mm}} = 0.00992
 \end{equation*}
-\noindent\textbf{Vergrösserungsfaktor, Zug oben} \hfill \normref{SIA 262:2025, 4.4.3.2.5, (104)}
+\noindent\textbf{Vergrösserungsfaktor, gerissen, Zug oben} \hfill \normref{SIA 262:2025, 4.4.3.2.5, (104)}
 \begin{equation*}
 \begin{aligned}
-  \omega_w' &= \frac{1 - 20 \cdot \rho'_{o}}{10 \cdot \rho_{o}^{0.7}} \cdot \left(0.75 + 0.1 \cdot \varphi\right) \cdot \left(\frac{h}{d_{3,x,g}}\right)^{3} \\
+  \omega_{II}' &= \frac{1 - 20 \cdot \rho'_{o}}{10 \cdot \rho_{o}^{0.7}} \cdot \left(0.75 + 0.1 \cdot \varphi\right) \cdot \left(\frac{h}{d_{3,x,g}}\right)^{3} \\
   &= \frac{1 - 20 \cdot 0.00992}{10 \cdot 0.00305^{0.7}} \cdot \left(0.75 + 0.1 \cdot 2\right) \cdot \left(\frac{300\,\mathrm{mm}}{247\,\mathrm{mm}}\right)^{3} \\
   &= 7.86
 \end{aligned}
 \end{equation*}
+\noindent\textbf{Vergrösserungsfaktor, Zug oben} \hfill \normref{SIA 262:2025, 4.4.3.2.6}
+\begin{equation*}
+\omega_w' = \max\left(\omega_{I};\ \omega_{II}'\right) = \max\left(3;\ 7.86\right) = 7.86
+\end{equation*}
 \subsection{Verformung}
 \hinweis{Annahme}{w ist mit der Steifigkeit E\_cm ermittelt, also mit γ\_cE = 1.0 (SIA 262:2025, 4.2.1.16). Grenzwert w\_max = L/350 nach SIA 260:2013, Anhang A, Tabelle 3: unter häufiger Last, für Funktionstüchtigkeit und Komfort. Die Tabelle meint dort nur einen Teil der Durchbiegung, was nach dem Einbau dazukommt oder was die veränderlichen Lasten bewirken; gehalten wird die ganze samt Kriechen, das liegt sicher. Welches Kriterium gilt, legt das Projekt fest (SIA 262:2025, 4.4.3.2.1).}
 \subsubsection{Verformung – Feld}
-\noindent\textbf{Wirksame Durchbiegung, Zug unten} \hfill \normref{SIA 262:2025, 4.4.3.2.5, (104)}
+\noindent\textbf{Wirksame Durchbiegung, Zug unten} \hfill \normref{SIA 262:2025, 4.4.3.2.4, (103); 4.4.3.2.5, (104)}
 \begin{equation*}
 w_{eff} = \omega_w \cdot w = 4.18 \cdot 3\,\mathrm{mm} = 12.6\,\mathrm{mm}
 \end{equation*}
@@ -1760,7 +1814,7 @@ w_{eff} = 12.6\,\mathrm{mm} \quad \le \quad w_{max} = 17.1\,\mathrm{mm}
 \alpha_{eff,w,\text{Feld}} = \frac{w_{max}}{w_{eff}} = \frac{17.1\,\mathrm{mm}}{12.6\,\mathrm{mm}} = 1.37 \quad \Rightarrow \quad \text{erfüllt}
 \end{equation*}
 \subsubsection{Verformung – Kragarm}
-\noindent\textbf{Wirksame Durchbiegung, Zug oben} \hfill \normref{SIA 262:2025, 4.4.3.2.5, (104)}
+\noindent\textbf{Wirksame Durchbiegung, Zug oben} \hfill \normref{SIA 262:2025, 4.4.3.2.4, (103); 4.4.3.2.5, (104)}
 \begin{equation*}
 w_{eff} = \omega_w' \cdot w = 7.86 \cdot 0.8\,\mathrm{mm} = 6.3\,\mathrm{mm}
 \end{equation*}
@@ -2547,13 +2601,17 @@ Stahl fliesst (σ\_s = 500 N/mm²) → Vergleich über die Dehnung.
 \alpha_{eff,\sigma,w,x,\text{Dauerlast}} = \frac{\varepsilon_{s,adm}}{\varepsilon_{s,x}} = \frac{2.5\,\text{‰}}{4.86\,\text{‰}} = 0.51 \quad \Rightarrow \quad \text{NICHT erfüllt}
 \end{equation*}
 \subsection{Vergrösserungsfaktor der Durchbiegung}
-\noindent\textbf{Vergrösserungsfaktor der Durchbiegung – allgemein} \hfill \normref{SIA 262:2025, 4.4.3.2.5, (104)}
+\noindent\textbf{Vergrösserungsfaktor, gerissen – allgemein} \hfill \normref{SIA 262:2025, 4.4.3.2.5, (104)}
 \begin{equation*}
-\omega_w = \frac{w}{w_c} = \frac{1 - 20 \cdot \rho'}{10 \cdot \rho^{0.7}} \cdot \left(0.75 + 0.1 \cdot \varphi\right) \cdot \left(\frac{h}{d}\right)^{3} \qquad \rho = \frac{A_s}{b \cdot d} \qquad \rho' = \frac{A_s'}{b \cdot d}
+\omega_{II} = \frac{w}{w_c} = \frac{1 - 20 \cdot \rho'}{10 \cdot \rho^{0.7}} \cdot \left(0.75 + 0.1 \cdot \varphi\right) \cdot \left(\frac{h}{d}\right)^{3} \qquad \rho = \frac{A_s}{b \cdot d} \qquad \rho' = \frac{A_s'}{b \cdot d}
 \end{equation*}
 \noindent\textbf{Kriechzahl} \hfill \normref{SIA 262:2025, 3.1.2.6}
 \begin{equation*}
 \varphi = 1.5
+\end{equation*}
+\noindent\textbf{Vergrösserungsfaktor, ungerissen} \hfill \normref{SIA 262:2025, 4.4.3.2.4, (103)}
+\begin{equation*}
+\omega_{I} = 1 + \varphi = 1 + 1.5 = 2.5
 \end{equation*}
 \noindent\textbf{Statische Höhe der Lage unten, ab dem gedrückten Rand oben}
 \begin{equation*}
@@ -2575,30 +2633,38 @@ d_{4,x,g} = h - z_{4,x,g} = 200\,\mathrm{mm} - 40\,\mathrm{mm} = 160\,\mathrm{mm
 \begin{equation*}
 \rho'_{u} = \frac{A_{s,4,x,g}}{b \cdot d_{1,x,g}} = \frac{262\,\mathrm{mm}^{2}}{500\,\mathrm{mm} \cdot 160\,\mathrm{mm}} = 0.00327
 \end{equation*}
-\noindent\textbf{Vergrösserungsfaktor, Zug unten} \hfill \normref{SIA 262:2025, 4.4.3.2.5, (104)}
+\noindent\textbf{Vergrösserungsfaktor, gerissen, Zug unten} \hfill \normref{SIA 262:2025, 4.4.3.2.5, (104)}
 \begin{equation*}
 \begin{aligned}
-  \omega_w &= \frac{1 - 20 \cdot \rho'_{u}}{10 \cdot \rho_{u}^{0.7}} \cdot \left(0.75 + 0.1 \cdot \varphi\right) \cdot \left(\frac{h}{d_{1,x,g}}\right)^{3} \\
+  \omega_{II} &= \frac{1 - 20 \cdot \rho'_{u}}{10 \cdot \rho_{u}^{0.7}} \cdot \left(0.75 + 0.1 \cdot \varphi\right) \cdot \left(\frac{h}{d_{1,x,g}}\right)^{3} \\
   &= \frac{1 - 20 \cdot 0.00327}{10 \cdot 0.00327^{0.7}} \cdot \left(0.75 + 0.1 \cdot 1.5\right) \cdot \left(\frac{200\,\mathrm{mm}}{160\,\mathrm{mm}}\right)^{3} \\
   &= 9.02
 \end{aligned}
+\end{equation*}
+\noindent\textbf{Vergrösserungsfaktor, Zug unten} \hfill \normref{SIA 262:2025, 4.4.3.2.6}
+\begin{equation*}
+\omega_w = \max\left(\omega_{I};\ \omega_{II}\right) = \max\left(2.5;\ 9.02\right) = 9.02
 \end{equation*}
 \noindent\textbf{Bewehrungsgehalt der Gegenseite, Zug oben} \hfill \normref{SIA 262:2025, 4.4.3.2.5, (104)}
 \begin{equation*}
 \rho'_{o} = \frac{A_{s,1,x,g}}{b \cdot d_{4,x,g}} = \frac{262\,\mathrm{mm}^{2}}{500\,\mathrm{mm} \cdot 160\,\mathrm{mm}} = 0.00327
 \end{equation*}
-\noindent\textbf{Vergrösserungsfaktor, Zug oben} \hfill \normref{SIA 262:2025, 4.4.3.2.5, (104)}
+\noindent\textbf{Vergrösserungsfaktor, gerissen, Zug oben} \hfill \normref{SIA 262:2025, 4.4.3.2.5, (104)}
 \begin{equation*}
 \begin{aligned}
-  \omega_w' &= \frac{1 - 20 \cdot \rho'_{o}}{10 \cdot \rho_{o}^{0.7}} \cdot \left(0.75 + 0.1 \cdot \varphi\right) \cdot \left(\frac{h}{d_{4,x,g}}\right)^{3} \\
+  \omega_{II}' &= \frac{1 - 20 \cdot \rho'_{o}}{10 \cdot \rho_{o}^{0.7}} \cdot \left(0.75 + 0.1 \cdot \varphi\right) \cdot \left(\frac{h}{d_{4,x,g}}\right)^{3} \\
   &= \frac{1 - 20 \cdot 0.00327}{10 \cdot 0.00327^{0.7}} \cdot \left(0.75 + 0.1 \cdot 1.5\right) \cdot \left(\frac{200\,\mathrm{mm}}{160\,\mathrm{mm}}\right)^{3} \\
   &= 9.02
 \end{aligned}
 \end{equation*}
+\noindent\textbf{Vergrösserungsfaktor, Zug oben} \hfill \normref{SIA 262:2025, 4.4.3.2.6}
+\begin{equation*}
+\omega_w' = \max\left(\omega_{I};\ \omega_{II}'\right) = \max\left(2.5;\ 9.02\right) = 9.02
+\end{equation*}
 \subsection{Verformung}
 \hinweis{Annahme}{w ist mit der Steifigkeit E\_cm ermittelt, also mit γ\_cE = 1.0 (SIA 262:2025, 4.2.1.16). Grenzwert w\_max = L/350 nach SIA 260:2013, Anhang A, Tabelle 3: unter häufiger Last, für Funktionstüchtigkeit und Komfort. Die Tabelle meint dort nur einen Teil der Durchbiegung, was nach dem Einbau dazukommt oder was die veränderlichen Lasten bewirken; gehalten wird die ganze samt Kriechen, das liegt sicher. Welches Kriterium gilt, legt das Projekt fest (SIA 262:2025, 4.4.3.2.1).}
 \subsubsection{Verformung – Feld}
-\noindent\textbf{Wirksame Durchbiegung, Zug unten} \hfill \normref{SIA 262:2025, 4.4.3.2.5, (104)}
+\noindent\textbf{Wirksame Durchbiegung, Zug unten} \hfill \normref{SIA 262:2025, 4.4.3.2.4, (103); 4.4.3.2.5, (104)}
 \begin{equation*}
 w_{eff} = \omega_w \cdot w = 9.02 \cdot 2\,\mathrm{mm} = 18\,\mathrm{mm}
 \end{equation*}
@@ -3461,13 +3527,17 @@ a_{4,y} = s_{4,y,g} - \varnothing_{4,y,g} = 150\,\mathrm{mm} - 10\,\mathrm{mm} =
 Massgebend: Teilung 2. Lage (kleinster Erfüllungsgrad).
 
 \subsection{Vergrösserungsfaktor der Durchbiegung}
-\noindent\textbf{Vergrösserungsfaktor der Durchbiegung – allgemein} \hfill \normref{SIA 262:2025, 4.4.3.2.5, (104)}
+\noindent\textbf{Vergrösserungsfaktor, gerissen – allgemein} \hfill \normref{SIA 262:2025, 4.4.3.2.5, (104)}
 \begin{equation*}
-\omega_w = \frac{w}{w_c} = \frac{1 - 20 \cdot \rho'}{10 \cdot \rho^{0.7}} \cdot \left(0.75 + 0.1 \cdot \varphi\right) \cdot \left(\frac{h}{d}\right)^{3} \qquad \rho = \frac{A_s}{b \cdot d} \qquad \rho' = \frac{A_s'}{b \cdot d}
+\omega_{II} = \frac{w}{w_c} = \frac{1 - 20 \cdot \rho'}{10 \cdot \rho^{0.7}} \cdot \left(0.75 + 0.1 \cdot \varphi\right) \cdot \left(\frac{h}{d}\right)^{3} \qquad \rho = \frac{A_s}{b \cdot d} \qquad \rho' = \frac{A_s'}{b \cdot d}
 \end{equation*}
 \noindent\textbf{Kriechzahl} \hfill \normref{SIA 262:2025, 3.1.2.6}
 \begin{equation*}
 \varphi = 2
+\end{equation*}
+\noindent\textbf{Vergrösserungsfaktor, ungerissen} \hfill \normref{SIA 262:2025, 4.4.3.2.4, (103)}
+\begin{equation*}
+\omega_{I} = 1 + \varphi = 1 + 2 = 3
 \end{equation*}
 \noindent\textbf{Statische Höhe der Lage unten, ab dem gedrückten Rand oben}
 \begin{equation*}
@@ -3489,25 +3559,33 @@ d_{3,x,g} = h - z_{3,x,g} = 250\,\mathrm{mm} - 50\,\mathrm{mm} = 200\,\mathrm{mm
 \begin{equation*}
 \rho'_{u} = \frac{A_{s,3,x,g}}{b \cdot d_{2,x,g}} = \frac{524\,\mathrm{mm}^{2}}{1000\,\mathrm{mm} \cdot 199\,\mathrm{mm}} = 0.00263
 \end{equation*}
-\noindent\textbf{Vergrösserungsfaktor, Zug unten} \hfill \normref{SIA 262:2025, 4.4.3.2.5, (104)}
+\noindent\textbf{Vergrösserungsfaktor, gerissen, Zug unten} \hfill \normref{SIA 262:2025, 4.4.3.2.5, (104)}
 \begin{equation*}
 \begin{aligned}
-  \omega_w &= \frac{1 - 20 \cdot \rho'_{u}}{10 \cdot \rho_{u}^{0.7}} \cdot \left(0.75 + 0.1 \cdot \varphi\right) \cdot \left(\frac{h}{d_{2,x,g}}\right)^{3} \\
+  \omega_{II} &= \frac{1 - 20 \cdot \rho'_{u}}{10 \cdot \rho_{u}^{0.7}} \cdot \left(0.75 + 0.1 \cdot \varphi\right) \cdot \left(\frac{h}{d_{2,x,g}}\right)^{3} \\
   &= \frac{1 - 20 \cdot 0.00263}{10 \cdot 0.00379^{0.7}} \cdot \left(0.75 + 0.1 \cdot 2\right) \cdot \left(\frac{250\,\mathrm{mm}}{199\,\mathrm{mm}}\right)^{3} \\
   &= 8.84
 \end{aligned}
+\end{equation*}
+\noindent\textbf{Vergrösserungsfaktor, Zug unten} \hfill \normref{SIA 262:2025, 4.4.3.2.6}
+\begin{equation*}
+\omega_w = \max\left(\omega_{I};\ \omega_{II}\right) = \max\left(3;\ 8.84\right) = 8.84
 \end{equation*}
 \noindent\textbf{Bewehrungsgehalt der Gegenseite, Zug oben} \hfill \normref{SIA 262:2025, 4.4.3.2.5, (104)}
 \begin{equation*}
 \rho'_{o} = \frac{A_{s,2,x,g}}{b \cdot d_{3,x,g}} = \frac{754\,\mathrm{mm}^{2}}{1000\,\mathrm{mm} \cdot 200\,\mathrm{mm}} = 0.00377
 \end{equation*}
-\noindent\textbf{Vergrösserungsfaktor, Zug oben} \hfill \normref{SIA 262:2025, 4.4.3.2.5, (104)}
+\noindent\textbf{Vergrösserungsfaktor, gerissen, Zug oben} \hfill \normref{SIA 262:2025, 4.4.3.2.5, (104)}
 \begin{equation*}
 \begin{aligned}
-  \omega_w' &= \frac{1 - 20 \cdot \rho'_{o}}{10 \cdot \rho_{o}^{0.7}} \cdot \left(0.75 + 0.1 \cdot \varphi\right) \cdot \left(\frac{h}{d_{3,x,g}}\right)^{3} \\
+  \omega_{II}' &= \frac{1 - 20 \cdot \rho'_{o}}{10 \cdot \rho_{o}^{0.7}} \cdot \left(0.75 + 0.1 \cdot \varphi\right) \cdot \left(\frac{h}{d_{3,x,g}}\right)^{3} \\
   &= \frac{1 - 20 \cdot 0.00377}{10 \cdot 0.00262^{0.7}} \cdot \left(0.75 + 0.1 \cdot 2\right) \cdot \left(\frac{250\,\mathrm{mm}}{200\,\mathrm{mm}}\right)^{3} \\
   &= 11.01
 \end{aligned}
+\end{equation*}
+\noindent\textbf{Vergrösserungsfaktor, Zug oben} \hfill \normref{SIA 262:2025, 4.4.3.2.6}
+\begin{equation*}
+\omega_w' = \max\left(\omega_{I};\ \omega_{II}'\right) = \max\left(3;\ 11.01\right) = 11.01
 \end{equation*}
 \subsection{Kennzahlen}
 \subsubsection{Kennzahlen: Resistenzlinie aus Handrechnung – x-Richtung}
@@ -4272,13 +4350,17 @@ a_{4,y} = s_{4,y,g} - \varnothing_{4,y,g} = 150\,\mathrm{mm} - 8\,\mathrm{mm} = 
 Massgebend: Teilung 2. Lage (kleinster Erfüllungsgrad).
 
 \subsection{Vergrösserungsfaktor der Durchbiegung}
-\noindent\textbf{Vergrösserungsfaktor der Durchbiegung – allgemein} \hfill \normref{SIA 262:2025, 4.4.3.2.5, (104)}
+\noindent\textbf{Vergrösserungsfaktor, gerissen – allgemein} \hfill \normref{SIA 262:2025, 4.4.3.2.5, (104)}
 \begin{equation*}
-\omega_w = \frac{w}{w_c} = \frac{1 - 20 \cdot \rho'}{10 \cdot \rho^{0.7}} \cdot \left(0.75 + 0.1 \cdot \varphi\right) \cdot \left(\frac{h}{d}\right)^{3} \qquad \rho = \frac{A_s}{b \cdot d} \qquad \rho' = \frac{A_s'}{b \cdot d}
+\omega_{II} = \frac{w}{w_c} = \frac{1 - 20 \cdot \rho'}{10 \cdot \rho^{0.7}} \cdot \left(0.75 + 0.1 \cdot \varphi\right) \cdot \left(\frac{h}{d}\right)^{3} \qquad \rho = \frac{A_s}{b \cdot d} \qquad \rho' = \frac{A_s'}{b \cdot d}
 \end{equation*}
 \noindent\textbf{Kriechzahl} \hfill \normref{SIA 262:2025, 3.1.2.6}
 \begin{equation*}
 \varphi = 2
+\end{equation*}
+\noindent\textbf{Vergrösserungsfaktor, ungerissen} \hfill \normref{SIA 262:2025, 4.4.3.2.4, (103)}
+\begin{equation*}
+\omega_{I} = 1 + \varphi = 1 + 2 = 3
 \end{equation*}
 \noindent\textbf{Statische Höhe der Lage unten, ab dem gedrückten Rand oben}
 \begin{equation*}
@@ -4300,25 +4382,33 @@ d_{3,x,g} = h - z_{3,x,g} = 220\,\mathrm{mm} - 48\,\mathrm{mm} = 172\,\mathrm{mm
 \begin{equation*}
 \rho'_{u} = \frac{A_{s,3,x,g}}{b \cdot d_{2,x,g}} = \frac{524\,\mathrm{mm}^{2}}{1000\,\mathrm{mm} \cdot 172\,\mathrm{mm}} = 0.00304
 \end{equation*}
-\noindent\textbf{Vergrösserungsfaktor, Zug unten} \hfill \normref{SIA 262:2025, 4.4.3.2.5, (104)}
+\noindent\textbf{Vergrösserungsfaktor, gerissen, Zug unten} \hfill \normref{SIA 262:2025, 4.4.3.2.5, (104)}
 \begin{equation*}
 \begin{aligned}
-  \omega_w &= \frac{1 - 20 \cdot \rho'_{u}}{10 \cdot \rho_{u}^{0.7}} \cdot \left(0.75 + 0.1 \cdot \varphi\right) \cdot \left(\frac{h}{d_{2,x,g}}\right)^{3} \\
+  \omega_{II} &= \frac{1 - 20 \cdot \rho'_{u}}{10 \cdot \rho_{u}^{0.7}} \cdot \left(0.75 + 0.1 \cdot \varphi\right) \cdot \left(\frac{h}{d_{2,x,g}}\right)^{3} \\
   &= \frac{1 - 20 \cdot 0.00304}{10 \cdot 0.00304^{0.7}} \cdot \left(0.75 + 0.1 \cdot 2\right) \cdot \left(\frac{220\,\mathrm{mm}}{172\,\mathrm{mm}}\right)^{3} \\
   &= 10.78
 \end{aligned}
+\end{equation*}
+\noindent\textbf{Vergrösserungsfaktor, Zug unten} \hfill \normref{SIA 262:2025, 4.4.3.2.6}
+\begin{equation*}
+\omega_w = \max\left(\omega_{I};\ \omega_{II}\right) = \max\left(3;\ 10.78\right) = 10.78
 \end{equation*}
 \noindent\textbf{Bewehrungsgehalt der Gegenseite, Zug oben} \hfill \normref{SIA 262:2025, 4.4.3.2.5, (104)}
 \begin{equation*}
 \rho'_{o} = \frac{A_{s,2,x,g}}{b \cdot d_{3,x,g}} = \frac{524\,\mathrm{mm}^{2}}{1000\,\mathrm{mm} \cdot 172\,\mathrm{mm}} = 0.00304
 \end{equation*}
-\noindent\textbf{Vergrösserungsfaktor, Zug oben} \hfill \normref{SIA 262:2025, 4.4.3.2.5, (104)}
+\noindent\textbf{Vergrösserungsfaktor, gerissen, Zug oben} \hfill \normref{SIA 262:2025, 4.4.3.2.5, (104)}
 \begin{equation*}
 \begin{aligned}
-  \omega_w' &= \frac{1 - 20 \cdot \rho'_{o}}{10 \cdot \rho_{o}^{0.7}} \cdot \left(0.75 + 0.1 \cdot \varphi\right) \cdot \left(\frac{h}{d_{3,x,g}}\right)^{3} \\
+  \omega_{II}' &= \frac{1 - 20 \cdot \rho'_{o}}{10 \cdot \rho_{o}^{0.7}} \cdot \left(0.75 + 0.1 \cdot \varphi\right) \cdot \left(\frac{h}{d_{3,x,g}}\right)^{3} \\
   &= \frac{1 - 20 \cdot 0.00304}{10 \cdot 0.00304^{0.7}} \cdot \left(0.75 + 0.1 \cdot 2\right) \cdot \left(\frac{220\,\mathrm{mm}}{172\,\mathrm{mm}}\right)^{3} \\
   &= 10.78
 \end{aligned}
+\end{equation*}
+\noindent\textbf{Vergrösserungsfaktor, Zug oben} \hfill \normref{SIA 262:2025, 4.4.3.2.6}
+\begin{equation*}
+\omega_w' = \max\left(\omega_{I};\ \omega_{II}'\right) = \max\left(3;\ 10.78\right) = 10.78
 \end{equation*}
 \subsection{Kennzahlen}
 \subsubsection{Kennzahlen: Resistenzlinie aus Handrechnung – x-Richtung}
@@ -5087,13 +5177,17 @@ a_{4,y} = s_{4,y,g} - \varnothing_{4,y,g} = 150\,\mathrm{mm} - 10\,\mathrm{mm} =
 Massgebend: Teilung 2. Lage (kleinster Erfüllungsgrad).
 
 \subsection{Vergrösserungsfaktor der Durchbiegung}
-\noindent\textbf{Vergrösserungsfaktor der Durchbiegung – allgemein} \hfill \normref{SIA 262:2025, 4.4.3.2.5, (104)}
+\noindent\textbf{Vergrösserungsfaktor, gerissen – allgemein} \hfill \normref{SIA 262:2025, 4.4.3.2.5, (104)}
 \begin{equation*}
-\omega_w = \frac{w}{w_c} = \frac{1 - 20 \cdot \rho'}{10 \cdot \rho^{0.7}} \cdot \left(0.75 + 0.1 \cdot \varphi\right) \cdot \left(\frac{h}{d}\right)^{3} \qquad \rho = \frac{A_s}{b \cdot d} \qquad \rho' = \frac{A_s'}{b \cdot d}
+\omega_{II} = \frac{w}{w_c} = \frac{1 - 20 \cdot \rho'}{10 \cdot \rho^{0.7}} \cdot \left(0.75 + 0.1 \cdot \varphi\right) \cdot \left(\frac{h}{d}\right)^{3} \qquad \rho = \frac{A_s}{b \cdot d} \qquad \rho' = \frac{A_s'}{b \cdot d}
 \end{equation*}
 \noindent\textbf{Kriechzahl} \hfill \normref{SIA 262:2025, 3.1.2.6}
 \begin{equation*}
 \varphi = 2
+\end{equation*}
+\noindent\textbf{Vergrösserungsfaktor, ungerissen} \hfill \normref{SIA 262:2025, 4.4.3.2.4, (103)}
+\begin{equation*}
+\omega_{I} = 1 + \varphi = 1 + 2 = 3
 \end{equation*}
 \noindent\textbf{Statische Höhe der Lage unten, ab dem gedrückten Rand oben}
 \begin{equation*}
@@ -5115,25 +5209,33 @@ d_{3,x,g} = h - z_{3,x,g} = 250\,\mathrm{mm} - 51\,\mathrm{mm} = 199\,\mathrm{mm
 \begin{equation*}
 \rho'_{u} = \frac{A_{s,3,x,g}}{b \cdot d_{2,x,g}} = \frac{754\,\mathrm{mm}^{2}}{1000\,\mathrm{mm} \cdot 169\,\mathrm{mm}} = 0.00446
 \end{equation*}
-\noindent\textbf{Vergrösserungsfaktor, Zug unten} \hfill \normref{SIA 262:2025, 4.4.3.2.5, (104)}
+\noindent\textbf{Vergrösserungsfaktor, gerissen, Zug unten} \hfill \normref{SIA 262:2025, 4.4.3.2.5, (104)}
 \begin{equation*}
 \begin{aligned}
-  \omega_w &= \frac{1 - 20 \cdot \rho'_{u}}{10 \cdot \rho_{u}^{0.7}} \cdot \left(0.75 + 0.1 \cdot \varphi\right) \cdot \left(\frac{h}{d_{2,x,g}}\right)^{3} \\
+  \omega_{II} &= \frac{1 - 20 \cdot \rho'_{u}}{10 \cdot \rho_{u}^{0.7}} \cdot \left(0.75 + 0.1 \cdot \varphi\right) \cdot \left(\frac{h}{d_{2,x,g}}\right)^{3} \\
   &= \frac{1 - 20 \cdot 0.00446}{10 \cdot 0.00446^{0.7}} \cdot \left(0.75 + 0.1 \cdot 2\right) \cdot \left(\frac{250\,\mathrm{mm}}{169\,\mathrm{mm}}\right)^{3} \\
   &= 12.38
 \end{aligned}
+\end{equation*}
+\noindent\textbf{Vergrösserungsfaktor, Zug unten} \hfill \normref{SIA 262:2025, 4.4.3.2.6}
+\begin{equation*}
+\omega_w = \max\left(\omega_{I};\ \omega_{II}\right) = \max\left(3;\ 12.38\right) = 12.38
 \end{equation*}
 \noindent\textbf{Bewehrungsgehalt der Gegenseite, Zug oben} \hfill \normref{SIA 262:2025, 4.4.3.2.5, (104)}
 \begin{equation*}
 \rho'_{o} = \frac{A_{s,2,x,g}}{b \cdot d_{3,x,g}} = \frac{754\,\mathrm{mm}^{2}}{1000\,\mathrm{mm} \cdot 199\,\mathrm{mm}} = 0.00379
 \end{equation*}
-\noindent\textbf{Vergrösserungsfaktor, Zug oben} \hfill \normref{SIA 262:2025, 4.4.3.2.5, (104)}
+\noindent\textbf{Vergrösserungsfaktor, gerissen, Zug oben} \hfill \normref{SIA 262:2025, 4.4.3.2.5, (104)}
 \begin{equation*}
 \begin{aligned}
-  \omega_w' &= \frac{1 - 20 \cdot \rho'_{o}}{10 \cdot \rho_{o}^{0.7}} \cdot \left(0.75 + 0.1 \cdot \varphi\right) \cdot \left(\frac{h}{d_{3,x,g}}\right)^{3} \\
+  \omega_{II}' &= \frac{1 - 20 \cdot \rho'_{o}}{10 \cdot \rho_{o}^{0.7}} \cdot \left(0.75 + 0.1 \cdot \varphi\right) \cdot \left(\frac{h}{d_{3,x,g}}\right)^{3} \\
   &= \frac{1 - 20 \cdot 0.00379}{10 \cdot 0.00379^{0.7}} \cdot \left(0.75 + 0.1 \cdot 2\right) \cdot \left(\frac{250\,\mathrm{mm}}{199\,\mathrm{mm}}\right)^{3} \\
   &= 8.63
 \end{aligned}
+\end{equation*}
+\noindent\textbf{Vergrösserungsfaktor, Zug oben} \hfill \normref{SIA 262:2025, 4.4.3.2.6}
+\begin{equation*}
+\omega_w' = \max\left(\omega_{I};\ \omega_{II}'\right) = \max\left(3;\ 8.63\right) = 8.63
 \end{equation*}
 \subsection{Kennzahlen}
 Die Eckpunkte stehen schon oben, in der Handrechnung der Resistenzlinie mit Bemessungswerten.
@@ -5847,13 +5949,17 @@ a_{4,y} = s_{4,y,g} - \varnothing_{4,y,g} = 150\,\mathrm{mm} - 10\,\mathrm{mm} =
 Massgebend: Teilung 2. Lage (kleinster Erfüllungsgrad).
 
 \subsection{Vergrösserungsfaktor der Durchbiegung}
-\noindent\textbf{Vergrösserungsfaktor der Durchbiegung – allgemein} \hfill \normref{SIA 262:2025, 4.4.3.2.5, (104)}
+\noindent\textbf{Vergrösserungsfaktor, gerissen – allgemein} \hfill \normref{SIA 262:2025, 4.4.3.2.5, (104)}
 \begin{equation*}
-\omega_w = \frac{w}{w_c} = \frac{1 - 20 \cdot \rho'}{10 \cdot \rho^{0.7}} \cdot \left(0.75 + 0.1 \cdot \varphi\right) \cdot \left(\frac{h}{d}\right)^{3} \qquad \rho = \frac{A_s}{b \cdot d} \qquad \rho' = \frac{A_s'}{b \cdot d}
+\omega_{II} = \frac{w}{w_c} = \frac{1 - 20 \cdot \rho'}{10 \cdot \rho^{0.7}} \cdot \left(0.75 + 0.1 \cdot \varphi\right) \cdot \left(\frac{h}{d}\right)^{3} \qquad \rho = \frac{A_s}{b \cdot d} \qquad \rho' = \frac{A_s'}{b \cdot d}
 \end{equation*}
 \noindent\textbf{Kriechzahl} \hfill \normref{SIA 262:2025, 3.1.2.6}
 \begin{equation*}
 \varphi = 2
+\end{equation*}
+\noindent\textbf{Vergrösserungsfaktor, ungerissen} \hfill \normref{SIA 262:2025, 4.4.3.2.4, (103)}
+\begin{equation*}
+\omega_{I} = 1 + \varphi = 1 + 2 = 3
 \end{equation*}
 \noindent\textbf{Statische Höhe der Lage unten, ab dem gedrückten Rand oben}
 \begin{equation*}
@@ -5875,25 +5981,33 @@ d_{3,x,g} = h - z_{3,x,g} = 250\,\mathrm{mm} - 50\,\mathrm{mm} = 200\,\mathrm{mm
 \begin{equation*}
 \rho'_{u} = \frac{A_{s,3,x,g}}{b \cdot d_{2,x,g}} = \frac{524\,\mathrm{mm}^{2}}{1000\,\mathrm{mm} \cdot 199\,\mathrm{mm}} = 0.00263
 \end{equation*}
-\noindent\textbf{Vergrösserungsfaktor, Zug unten} \hfill \normref{SIA 262:2025, 4.4.3.2.5, (104)}
+\noindent\textbf{Vergrösserungsfaktor, gerissen, Zug unten} \hfill \normref{SIA 262:2025, 4.4.3.2.5, (104)}
 \begin{equation*}
 \begin{aligned}
-  \omega_w &= \frac{1 - 20 \cdot \rho'_{u}}{10 \cdot \rho_{u}^{0.7}} \cdot \left(0.75 + 0.1 \cdot \varphi\right) \cdot \left(\frac{h}{d_{2,x,g}}\right)^{3} \\
+  \omega_{II} &= \frac{1 - 20 \cdot \rho'_{u}}{10 \cdot \rho_{u}^{0.7}} \cdot \left(0.75 + 0.1 \cdot \varphi\right) \cdot \left(\frac{h}{d_{2,x,g}}\right)^{3} \\
   &= \frac{1 - 20 \cdot 0.00263}{10 \cdot 0.00379^{0.7}} \cdot \left(0.75 + 0.1 \cdot 2\right) \cdot \left(\frac{250\,\mathrm{mm}}{199\,\mathrm{mm}}\right)^{3} \\
   &= 8.84
 \end{aligned}
+\end{equation*}
+\noindent\textbf{Vergrösserungsfaktor, Zug unten} \hfill \normref{SIA 262:2025, 4.4.3.2.6}
+\begin{equation*}
+\omega_w = \max\left(\omega_{I};\ \omega_{II}\right) = \max\left(3;\ 8.84\right) = 8.84
 \end{equation*}
 \noindent\textbf{Bewehrungsgehalt der Gegenseite, Zug oben} \hfill \normref{SIA 262:2025, 4.4.3.2.5, (104)}
 \begin{equation*}
 \rho'_{o} = \frac{A_{s,2,x,g}}{b \cdot d_{3,x,g}} = \frac{754\,\mathrm{mm}^{2}}{1000\,\mathrm{mm} \cdot 200\,\mathrm{mm}} = 0.00377
 \end{equation*}
-\noindent\textbf{Vergrösserungsfaktor, Zug oben} \hfill \normref{SIA 262:2025, 4.4.3.2.5, (104)}
+\noindent\textbf{Vergrösserungsfaktor, gerissen, Zug oben} \hfill \normref{SIA 262:2025, 4.4.3.2.5, (104)}
 \begin{equation*}
 \begin{aligned}
-  \omega_w' &= \frac{1 - 20 \cdot \rho'_{o}}{10 \cdot \rho_{o}^{0.7}} \cdot \left(0.75 + 0.1 \cdot \varphi\right) \cdot \left(\frac{h}{d_{3,x,g}}\right)^{3} \\
+  \omega_{II}' &= \frac{1 - 20 \cdot \rho'_{o}}{10 \cdot \rho_{o}^{0.7}} \cdot \left(0.75 + 0.1 \cdot \varphi\right) \cdot \left(\frac{h}{d_{3,x,g}}\right)^{3} \\
   &= \frac{1 - 20 \cdot 0.00377}{10 \cdot 0.00262^{0.7}} \cdot \left(0.75 + 0.1 \cdot 2\right) \cdot \left(\frac{250\,\mathrm{mm}}{200\,\mathrm{mm}}\right)^{3} \\
   &= 11.01
 \end{aligned}
+\end{equation*}
+\noindent\textbf{Vergrösserungsfaktor, Zug oben} \hfill \normref{SIA 262:2025, 4.4.3.2.6}
+\begin{equation*}
+\omega_w' = \max\left(\omega_{I};\ \omega_{II}'\right) = \max\left(3;\ 11.01\right) = 11.01
 \end{equation*}
 \subsection{Kennzahlen}
 Die Eckpunkte stehen schon oben, in der Handrechnung der Resistenzlinie mit Bemessungswerten.
@@ -50136,101 +50250,6 @@ f_{yd} = \frac{f_{yk}}{\gamma_s}
 \begin{equation*}
 f_{yd}^{-} = \frac{f_{yk}^{-}}{\gamma_s}
 \end{equation*}
-\subsection{Biegung und Normalkraft}
-Druckzone als Spannungsblock der Höhe 0.85·x mit durchgehend f\_cd; gedrückter Stahl bleibt unberücksichtigt. Die Bewehrung ist je Seite zu einer Lage zusammengefasst, das Moment bezieht sich auf die halbe Querschnittshöhe.
-
-Der Beton ist in 200 Fasern über die Höhe geteilt, die Bewehrung zählt Lage für Lage, und an ihrer Stelle zählt der Stahl statt des Betons – auch die gedrückte Bewehrung wirkt mit. Den Widerstand bei einer Einwirkung sucht die Rechnung auf dem Rand selbst, zwischen zwei benachbarten Ebenen; was dort gilt, zeigt bei jeder Kombination die Probe.
-
-Druckzone als Spannungsblock der Höhe 0.85·x mit durchgehend f\_ck; gedrückter Stahl bleibt unberücksichtigt. Die Bewehrung ist je Seite zu einer Lage zusammengefasst, das Moment bezieht sich auf die halbe Querschnittshöhe.
-
-\noindent\textbf{Schwerpunkt der zusammengefassten Lage – 2. Lage Grundbewehrung + 2. Lage Zulage}
-\begin{equation*}
-z_{2,x} = \frac{A_{s,2,x,g} \cdot z_{2,x,g} + A_{s,2,x,z} \cdot z_{2,x,z}}{A_{s,2,x,g} + A_{s,2,x,z}}
-\end{equation*}
-\noindent\textbf{Bewehrungsquerschnitt der zusammengefassten Lage}
-\begin{equation*}
-A_{s,2,x} = A_{s,2,x,g} + A_{s,2,x,z}
-\end{equation*}
-\noindent\textbf{Gleichmässiger Druck, ohne Bewehrung} \hfill \normref{SIA 262:2025, 4.2.1.5, Figur 12}
-\begin{equation*}
-N_{Rd}^{-} = -b \cdot h \cdot f_{cd}
-\end{equation*}
-\noindent\textbf{Beide Lagen fliessen auf Zug} \hfill \normref{SIA 262:2025, 4.2.2.2, Figur 16}
-\begin{equation*}
-N_{Rd}^{+} = A_{s,2,x} \cdot f_{yd} + A_{s,3,x} \cdot f_{yd}
-\end{equation*}
-\noindent\textbf{Kräfte mal Hebelarm um die halbe Höhe}
-\begin{equation*}
-M_{Rd}(N_{Rd}^{+}) = A_{s,2,x} \cdot f_{yd} \cdot \left(z_{2,x} - \tfrac{h}{2}\right) + A_{s,3,x} \cdot f_{yd} \cdot \left(z_{3,x} - \tfrac{h}{2}\right)
-\end{equation*}
-\noindent\textbf{Statische Höhe der Lage unten, ab dem gedrückten Rand oben}
-\begin{equation*}
-d_{2,x} = z_{2,x}
-\end{equation*}
-\noindent\textbf{Druckzonenhöhe aus dem Kräftegleichgewicht} \hfill \normref{SIA 262:2025, 4.2.1.5, Figur 12}
-\begin{equation*}
-x^{+} = \frac{A_{s,2,x} \cdot f_{yd}}{0.85 \cdot b \cdot f_{cd}}
-\end{equation*}
-\noindent\textbf{Momentenwiderstand bei reiner Biegung}
-\begin{equation*}
-M_{Rd}(N_{Ed}=0)^{+} = A_{s,2,x} \cdot f_{yd} \cdot \left(d_{2,x} - \frac{0.85 \cdot x^{+}}{2}\right)
-\end{equation*}
-\noindent\textbf{Nulllinie auf halber Höhe}
-\begin{equation*}
-x^{+} = \frac{h}{2}
-\end{equation*}
-\noindent\textbf{Dehnung der Zugbewehrung} \hfill \normref{SIA 262:2025, 4.3.2.3; 4.2.1.4, Tabelle 8}
-\begin{equation*}
-\varepsilon_s^{+} = \left(d_{2,x} - x^{+}\right) \cdot \frac{\varepsilon_{c2d}}{x^{+}}
-\end{equation*}
-\noindent\textbf{Stahlspannung, höchstens die Fliessgrenze} \hfill \normref{SIA 262:2025, 4.2.2.2, Figur 16}
-\begin{equation*}
-\sigma_{sd} = \min\left[E_s \cdot \varepsilon_s^{+};\ f_{yd}\right]
-\end{equation*}
-\noindent\textbf{Kräftegleichgewicht}
-\begin{equation*}
-N_{Rd}^{+} = -f_{cd} \cdot b \cdot 0.85 \cdot x^{+} + A_{s,2,x} \cdot \sigma_{sd}
-\end{equation*}
-\noindent\textbf{Momentengleichgewicht um die halbe Höhe}
-\begin{equation*}
-M_{Rd}^{+} = \left[f_{cd} \cdot b \cdot 0.85 \cdot x^{+} \cdot \left(\tfrac{h}{2} - \tfrac{0.85 \cdot x^{+}}{2}\right) + A_{s,2,x} \cdot \sigma_{sd} \cdot \left(d_{2,x} - \tfrac{h}{2}\right)\right]
-\end{equation*}
-\noindent\textbf{Statische Höhe der Lage oben, ab dem gedrückten Rand unten}
-\begin{equation*}
-d_{3,x} = h - z_{3,x}
-\end{equation*}
-\noindent\textbf{Widerstand bei N\_Ed – ein Eckpunkt liegt genau dort}
-\begin{equation*}
-M_{Rd} = M_{Rd}(N_{Ed}=0)^{+}
-\end{equation*}
-\noindent\textbf{Erfüllungsgrad}
-\begin{equation*}
-\alpha_{eff,x} = \frac{M_{Rd}}{M_{Ed}}
-\end{equation*}
-\noindent\textbf{Widerstand bei festgehaltenem N\_Ed}
-\begin{equation*}
-M_{Rd} = M_1 + \frac{N_{Ed} - N_1}{N_2 - N_1} \cdot \left(M_2 - M_1\right)
-\end{equation*}
-\noindent\textbf{Bezugsgrösse der Normalkraft}
-\begin{equation*}
-N_{ref} = \max\left(\left|N_{Rd,x}^{+}\right|;\ \left|N_{Rd,x}^{-}\right|\right)
-\end{equation*}
-\noindent\textbf{Bezugsgrösse des Moments}
-\begin{equation*}
-M_{ref} = \max\left(\left|M_{Rd,x}^{+}\right|;\ \left|M_{Rd,x}^{-}\right|\right)
-\end{equation*}
-\noindent\textbf{Einwirkung im normierten Diagramm}
-\begin{equation*}
-\bar{E}_{d,x} = \sqrt{\left(\frac{N_{Ed}}{N_{ref}}\right)^{2} + \left(\frac{M_{Ed}}{M_{ref}}\right)^{2}}
-\end{equation*}
-\noindent\textbf{Kürzester Abstand zur Resistenzlinie}
-\begin{equation*}
-a = \sqrt{\left(\frac{N_{Ed} - N_P}{N_{ref}}\right)^{2} + \left(\frac{M_{Ed} - M_P}{M_{ref}}\right)^{2}}
-\end{equation*}
-\noindent\textbf{Widerstand im normierten Diagramm}
-\begin{equation*}
-\bar{R}_{d,x} = \bar{E}_{d,x} + a
-\end{equation*}
 \subsection{Querkraft}
 Querkraftwiderstand mit Querkraftbewehrung, Fachwerkmodell mit veränderlicher Neigung der Druckdiagonalen. Massgebend ist das Kleinere aus dem Widerstand der Bügel und dem der Druckdiagonalen; der Betonanteil ohne Bügel geht nicht zusätzlich ein.
 
@@ -50252,6 +50271,10 @@ s_{V,y} = \frac{b}{n_{V,y}}
 \begin{equation*}
 z_s = \frac{A_{s,2,x,g} \cdot z_{2,x,g} + A_{s,2,x,z} \cdot z_{2,x,z}}{A_{s,2,x,g} + A_{s,2,x,z}}
 \end{equation*}
+\noindent\textbf{Statische Höhe der Lage unten, ab dem gedrückten Rand oben}
+\begin{equation*}
+d = z_s
+\end{equation*}
 \noindent\textbf{Widerstand der Bügel} \hfill \normref{SIA 262:2025, 4.3.3.4.3, (45)}
 \begin{equation*}
 V_{Rd,s} = \frac{A_{\varnothing,V}}{s_{V,x} \cdot s_{V,y}} \cdot 0.9 \cdot d \cdot f_{yd} \cdot \cot \alpha
@@ -50264,9 +50287,21 @@ V_{Rd,c} = 0.9 \cdot d \cdot k_c \cdot f_{cd} \cdot \sin \alpha \cdot \cos \alph
 \begin{equation*}
 V_{Rd,x} = \min\left[V_{Rd,s};\ V_{Rd,c}\right]
 \end{equation*}
+\noindent\textbf{Erfüllungsgrad}
+\begin{equation*}
+\alpha_{eff,V,x} = \frac{V_{Rd,x}}{V_{Ed,x}}
+\end{equation*}
 \noindent\textbf{Längszugkraft aus der Querkraft, je zur Hälfte an beiden Gurten} \hfill \normref{SIA 262:2025, 4.3.3.4.11, (51)}
 \begin{equation*}
 F_{tVd} = V_{Ed,x} \cdot \cot \alpha
+\end{equation*}
+\noindent\textbf{Über die Breite ein Zug in der Achse – er zählt bei Biegung und Normalkraft mit} \hfill \normref{SIA 262:2025, 4.3.3.4.11, (51)}
+\begin{equation*}
+\Delta N = F_{tVd} \cdot b
+\end{equation*}
+\noindent\textbf{Statische Höhe der Lage oben, ab dem gedrückten Rand unten}
+\begin{equation*}
+d = h - z_{3,x,g}
 \end{equation*}
 \noindent\textbf{Ansatz} \hfill \normref{SIA 262:2025, 4.3.3.2.1, (35), (36)}
 \begin{equation*}
@@ -50319,6 +50354,89 @@ v_{Rd} = k_d \cdot \tau_{cd} \cdot d_x
 \noindent\textbf{Querkraftwiderstand über die ganze Breite}
 \begin{equation*}
 V_{Rd} = v_{Rd} \cdot B_y
+\end{equation*}
+\subsection{Biegung und Normalkraft}
+Druckzone als Spannungsblock der Höhe 0.85·x mit durchgehend f\_cd; gedrückter Stahl bleibt unberücksichtigt. Die Bewehrung ist je Seite zu einer Lage zusammengefasst, das Moment bezieht sich auf die halbe Querschnittshöhe.
+
+Der Beton ist in 200 Fasern über die Höhe geteilt, die Bewehrung zählt Lage für Lage, und an ihrer Stelle zählt der Stahl statt des Betons – auch die gedrückte Bewehrung wirkt mit. Den Widerstand bei einer Einwirkung sucht die Rechnung auf dem Rand selbst, zwischen zwei benachbarten Ebenen; was dort gilt, zeigt bei jeder Kombination die Probe.
+
+Druckzone als Spannungsblock der Höhe 0.85·x mit durchgehend f\_ck; gedrückter Stahl bleibt unberücksichtigt. Die Bewehrung ist je Seite zu einer Lage zusammengefasst, das Moment bezieht sich auf die halbe Querschnittshöhe.
+
+\noindent\textbf{Schwerpunkt der zusammengefassten Lage – 2. Lage Grundbewehrung + 2. Lage Zulage}
+\begin{equation*}
+z_{2,x} = \frac{A_{s,2,x,g} \cdot z_{2,x,g} + A_{s,2,x,z} \cdot z_{2,x,z}}{A_{s,2,x,g} + A_{s,2,x,z}}
+\end{equation*}
+\noindent\textbf{Bewehrungsquerschnitt der zusammengefassten Lage}
+\begin{equation*}
+A_{s,2,x} = A_{s,2,x,g} + A_{s,2,x,z}
+\end{equation*}
+\noindent\textbf{Gleichmässiger Druck, ohne Bewehrung} \hfill \normref{SIA 262:2025, 4.2.1.5, Figur 12}
+\begin{equation*}
+N_{Rd}^{-} = -b \cdot h \cdot f_{cd}
+\end{equation*}
+\noindent\textbf{Beide Lagen fliessen auf Zug} \hfill \normref{SIA 262:2025, 4.2.2.2, Figur 16}
+\begin{equation*}
+N_{Rd}^{+} = A_{s,2,x} \cdot f_{yd} + A_{s,3,x} \cdot f_{yd}
+\end{equation*}
+\noindent\textbf{Kräfte mal Hebelarm um die halbe Höhe}
+\begin{equation*}
+M_{Rd}(N_{Rd}^{+}) = A_{s,2,x} \cdot f_{yd} \cdot \left(z_{2,x} - \tfrac{h}{2}\right) + A_{s,3,x} \cdot f_{yd} \cdot \left(z_{3,x} - \tfrac{h}{2}\right)
+\end{equation*}
+\noindent\textbf{Druckzonenhöhe aus dem Kräftegleichgewicht} \hfill \normref{SIA 262:2025, 4.2.1.5, Figur 12}
+\begin{equation*}
+x^{+} = \frac{A_{s,2,x} \cdot f_{yd}}{0.85 \cdot b \cdot f_{cd}}
+\end{equation*}
+\noindent\textbf{Momentenwiderstand bei reiner Biegung}
+\begin{equation*}
+M_{Rd}(N_{Ed}=0)^{+} = A_{s,2,x} \cdot f_{yd} \cdot \left(d_{2,x} - \frac{0.85 \cdot x^{+}}{2}\right)
+\end{equation*}
+\noindent\textbf{Nulllinie auf halber Höhe}
+\begin{equation*}
+x^{+} = \frac{h}{2}
+\end{equation*}
+\noindent\textbf{Dehnung der Zugbewehrung} \hfill \normref{SIA 262:2025, 4.3.2.3; 4.2.1.4, Tabelle 8}
+\begin{equation*}
+\varepsilon_s^{+} = \left(d_{2,x} - x^{+}\right) \cdot \frac{\varepsilon_{c2d}}{x^{+}}
+\end{equation*}
+\noindent\textbf{Stahlspannung, höchstens die Fliessgrenze} \hfill \normref{SIA 262:2025, 4.2.2.2, Figur 16}
+\begin{equation*}
+\sigma_{sd} = \min\left[E_s \cdot \varepsilon_s^{+};\ f_{yd}\right]
+\end{equation*}
+\noindent\textbf{Kräftegleichgewicht}
+\begin{equation*}
+N_{Rd}^{+} = -f_{cd} \cdot b \cdot 0.85 \cdot x^{+} + A_{s,2,x} \cdot \sigma_{sd}
+\end{equation*}
+\noindent\textbf{Momentengleichgewicht um die halbe Höhe}
+\begin{equation*}
+M_{Rd}^{+} = \left[f_{cd} \cdot b \cdot 0.85 \cdot x^{+} \cdot \left(\tfrac{h}{2} - \tfrac{0.85 \cdot x^{+}}{2}\right) + A_{s,2,x} \cdot \sigma_{sd} \cdot \left(d_{2,x} - \tfrac{h}{2}\right)\right]
+\end{equation*}
+\noindent\textbf{Normalkraft mit der Längszugkraft aus der Querkraft} \hfill \normref{SIA 262:2025, 4.3.3.4.11, (51)}
+\begin{equation*}
+N_{Ed,V} = N_{Ed} + \Delta N
+\end{equation*}
+\noindent\textbf{Widerstand bei festgehaltenem N\_Ed,V}
+\begin{equation*}
+M_{Rd} = M_1 + \frac{N_{Ed,V} - N_1}{N_2 - N_1} \cdot \left(M_2 - M_1\right)
+\end{equation*}
+\noindent\textbf{Bezugsgrösse der Normalkraft}
+\begin{equation*}
+N_{ref} = \max\left(\left|N_{Rd,x}^{+}\right|;\ \left|N_{Rd,x}^{-}\right|\right)
+\end{equation*}
+\noindent\textbf{Bezugsgrösse des Moments}
+\begin{equation*}
+M_{ref} = \max\left(\left|M_{Rd,x}^{+}\right|;\ \left|M_{Rd,x}^{-}\right|\right)
+\end{equation*}
+\noindent\textbf{Einwirkung im normierten Diagramm}
+\begin{equation*}
+\bar{E}_{d,x} = \sqrt{\left(\frac{N_{Ed}}{N_{ref}}\right)^{2} + \left(\frac{M_{Ed}}{M_{ref}}\right)^{2}}
+\end{equation*}
+\noindent\textbf{Kürzester Abstand zur Resistenzlinie}
+\begin{equation*}
+a = \sqrt{\left(\frac{N_{Ed} - N_P}{N_{ref}}\right)^{2} + \left(\frac{M_{Ed} - M_P}{M_{ref}}\right)^{2}}
+\end{equation*}
+\noindent\textbf{Widerstand im normierten Diagramm}
+\begin{equation*}
+\bar{R}_{d,x} = \bar{E}_{d,x} + a
 \end{equation*}
 \subsection{Duktilität}
 Die Druckzone muss klein bleiben, damit der Stahl lange fliesst, bevor der Beton versagt: dann lassen sich Schnittgrössen umlagern. Gerechnet wird die Druckzonenhöhe bei reiner Biegung, je Lage einzeln, mit dem Spannungsblock und ohne Druckbewehrung.
@@ -50584,13 +50702,19 @@ Unter häufiger Einwirkung darf die Bewehrung nicht fliessen – sonst bleiben R
 \subsection{Verformung}
 Eine Durchbiegung, mit der Steifigkeit E\_cm ermittelt, gilt für die ungerissene Platte. Die gerissene ist weicher, und unter Dauerlast kriecht der Beton; um wie viel beides die Durchbiegung vergrössert, schätzt der Faktor ω\_w. Er hängt nur an der Platte und an der Seite, die gezogen wird: ω\_w für Zug unten, ω\_w′ für Zug oben.
 
+Ungerissen vergrössert nur das Kriechen die Durchbiegung: ω\_I = 1 + φ. Für die weitgehend gerissene Platte gilt ω\_II. Wie stark sie reisst, weiss man nicht genau; die wahre Durchbiegung liegt zwischen beiden, und gerechnet wird mit dem grösseren Faktor.
+
 Gerechnet in x, je Seite mit x-Bewehrung – einmal je Platte, nicht je Fall. ρ ist der Gehalt der gezogenen Seite, ρ′ der der Gegenseite; beide beziehen sich auf die statische Höhe d der gezogenen Seite. Die x-Bewehrung einer Seite zählt zusammen, in ihrem Schwerpunkt. Die Kriechzahl ist nach 3.1.2.6 zu wählen; die Vorgabe ist 2.
 
-Die Durchbiegung w ist mit der Steifigkeit E\_cm ermittelt: elastisch, am ungerissenen Querschnitt. Der Faktor ω\_w der gezogenen Seite führt sie auf die gerissene Platte unter Dauerlast; die so vergrösserte Durchbiegung hält der Nachweis gegen L/350.
+Die Durchbiegung w ist mit der Steifigkeit E\_cm ermittelt: elastisch, am ungerissenen Querschnitt. Der Faktor ω\_w der gezogenen Seite rechnet Risse und Kriechen unter Dauerlast dazu; die so vergrösserte Durchbiegung hält der Nachweis gegen L/350.
 
-\noindent\textbf{Vergrösserungsfaktor der Durchbiegung – allgemein} \hfill \normref{SIA 262:2025, 4.4.3.2.5, (104)}
+\noindent\textbf{Vergrösserungsfaktor, gerissen – allgemein} \hfill \normref{SIA 262:2025, 4.4.3.2.5, (104)}
 \begin{equation*}
-\omega_w = \frac{w}{w_c} = \frac{1 - 20 \cdot \rho'}{10 \cdot \rho^{0.7}} \cdot \left(0.75 + 0.1 \cdot \varphi\right) \cdot \left(\frac{h}{d}\right)^{3} \qquad \rho = \frac{A_s}{b \cdot d} \qquad \rho' = \frac{A_s'}{b \cdot d}
+\omega_{II} = \frac{w}{w_c} = \frac{1 - 20 \cdot \rho'}{10 \cdot \rho^{0.7}} \cdot \left(0.75 + 0.1 \cdot \varphi\right) \cdot \left(\frac{h}{d}\right)^{3} \qquad \rho = \frac{A_s}{b \cdot d} \qquad \rho' = \frac{A_s'}{b \cdot d}
+\end{equation*}
+\noindent\textbf{Vergrösserungsfaktor, ungerissen} \hfill \normref{SIA 262:2025, 4.4.3.2.4, (103)}
+\begin{equation*}
+\omega_{I} = 1 + \varphi
 \end{equation*}
 \noindent\textbf{Bewehrungsgehalt unten} \hfill \normref{SIA 262:2025, 4.4.3.2.5, (104)}
 \begin{equation*}
@@ -50600,11 +50724,15 @@ Die Durchbiegung w ist mit der Steifigkeit E\_cm ermittelt: elastisch, am ungeri
 \begin{equation*}
 \rho'_{u} = \frac{A_{s,3,x,g}}{b \cdot d_{2,x}}
 \end{equation*}
-\noindent\textbf{Vergrösserungsfaktor, Zug unten} \hfill \normref{SIA 262:2025, 4.4.3.2.5, (104)}
+\noindent\textbf{Vergrösserungsfaktor, gerissen, Zug unten} \hfill \normref{SIA 262:2025, 4.4.3.2.5, (104)}
 \begin{equation*}
-\omega_w = \frac{1 - 20 \cdot \rho'_{u}}{10 \cdot \rho_{u}^{0.7}} \cdot \left(0.75 + 0.1 \cdot \varphi\right) \cdot \left(\frac{h}{d_{2,x}}\right)^{3}
+\omega_{II} = \frac{1 - 20 \cdot \rho'_{u}}{10 \cdot \rho_{u}^{0.7}} \cdot \left(0.75 + 0.1 \cdot \varphi\right) \cdot \left(\frac{h}{d_{2,x}}\right)^{3}
 \end{equation*}
-\noindent\textbf{Wirksame Durchbiegung, Zug unten} \hfill \normref{SIA 262:2025, 4.4.3.2.5, (104)}
+\noindent\textbf{Vergrösserungsfaktor, Zug unten} \hfill \normref{SIA 262:2025, 4.4.3.2.6}
+\begin{equation*}
+\omega_w = \max\left(\omega_{I};\ \omega_{II}\right)
+\end{equation*}
+\noindent\textbf{Wirksame Durchbiegung, Zug unten} \hfill \normref{SIA 262:2025, 4.4.3.2.4, (103); 4.4.3.2.5, (104)}
 \begin{equation*}
 w_{eff} = \omega_w \cdot w
 \end{equation*}
@@ -50733,6 +50861,10 @@ Was der Holzquerschnitt aufnimmt, ohne Bezug auf einen Lastfall: je Beanspruchun
 
 Was der Verbundquerschnitt aufnimmt, ohne Bezug auf einen Lastfall: die Widerstände gegen Zug, Druck und Biegung, plastisch nach SIA 264, und mit Profilen gegen Querkraft – die trägt der Stahl allein (4.3.2.2). Mit Kopfbolzendübeln dazu, was einer trägt. Knicken und Kippen gehören dem Träger und sind hier nicht dabei.
 
+\noindent\textbf{Momentenwiderstand bei N\_Ed = 0, Zug unten}
+\begin{equation*}
+M_{Rd}^{+}(N_{Ed} = 0) = M_{Rd}(N_{Ed}=0)^{+}
+\end{equation*}
 \noindent\textbf{Zugwiderstand bei M\_Ed = 0}
 \begin{equation*}
 N_{Rd}^{+}(M_{Ed} = 0) = N_1 + \frac{M_{Ed} - M_1}{M_2 - M_1} \cdot \left(N_2 - N_1\right)
@@ -53472,11 +53604,11 @@ Querkraftbewehrung & x/y & $\varnothing 8@200@5\,\text{Stk}$ & – & – \\
 Nachweis & Bezeichnung & Widerstand & Einwirkung & $\alpha_{eff}$ \\
 \hline
 \endhead
-Biegung und Normalkraft & Feld & $M_{Rd,x}(N_{Ed} = 0\,\mathrm{kN}) = 230.6\,\mathrm{kNm}$ & $M_{Ed,x} = 150.0\,\mathrm{kNm}$ & $1.54$ \\
-Biegung und Normalkraft & Feld mit Druck & $M_{Rd,x}(N_{Ed} = -300\,\mathrm{kN}) = 248.5\,\mathrm{kNm}$ & $M_{Ed,x} = 120.0\,\mathrm{kNm}$ & $2.07$ \\
-Biegung und Normalkraft & Stütze & $M_{Rd,x}(N_{Ed} = 0\,\mathrm{kN}) = -78.3\,\mathrm{kNm}$ & $M_{Ed,x} = -60.0\,\mathrm{kNm}$ & $1.30$ \\
 Querkraft & Feld & $V_{Rd,x}(M_{Ed} = 150\,\mathrm{kNm},\ N_{Ed} = 0\,\mathrm{kN}) = 207.0\,\mathrm{kN}/\mathrm{m}$ & $V_{Ed,x} = 80.0\,\mathrm{kN}/\mathrm{m}$ & $2.59$ \\
 Querkraft & Stütze & $V_{Rd,x}(M_{Ed} = -60\,\mathrm{kNm},\ N_{Ed} = 0\,\mathrm{kN}) = 210.4\,\mathrm{kN}/\mathrm{m}$ & $V_{Ed,x} = 60.0\,\mathrm{kN}/\mathrm{m}$ & $3.51$ \\
+Biegung und Normalkraft & Feld & $M_{Rd,x}(N_{Ed,V} = 138.6\,\mathrm{kN}) = 214.4\,\mathrm{kNm}$ & $M_{Ed,x} = 150.0\,\mathrm{kNm}$ & $1.43$ \\
+Biegung und Normalkraft & Feld mit Druck & $M_{Rd,x}(N_{Ed} = -300\,\mathrm{kN}) = 248.5\,\mathrm{kNm}$ & $M_{Ed,x} = 120.0\,\mathrm{kNm}$ & $2.07$ \\
+Biegung und Normalkraft & Stütze & $M_{Rd,x}(N_{Ed,V} = 103.9\,\mathrm{kN}) = -67.4\,\mathrm{kNm}$ & $M_{Ed,x} = -60.0\,\mathrm{kNm}$ & $1.12$ \\
 Duktilität & 2. Lage & $\left(x/d\right)_{max} = 0.350$ & $\left(x/d\right)_{2} = 0.258$ & $1.36$ \\
 Risse: Zwängung Normalkraft & 3. Lage & $N_{s,adm,3,x} = 351.6\,\mathrm{kN}$ & $N_{Riss} = 378.3\,\mathrm{kN}$ & $0.93$ \\
 Sprödes Versagen & 3. Lage & $M_{Rd,x}(N_{Ed} = 0)_{3} = 78.3\,\mathrm{kNm}$ & $M_{Riss} = 41.4\,\mathrm{kNm}$ & $1.89$ \\
@@ -53496,7 +53628,6 @@ Knicken & Wand & $N_{Rd,K} = 4452.9\,\mathrm{kN}$ & $N_{Ed} = 800.0\,\mathrm{kN}
 Konstruktive Regeln & Bügelgehalt & $\rho_w = 0.126\,\%$ & $\rho_{w,min} = 0.100\,\%$ & $1.26$ \\
 \hline
 \end{xltabular}
-\hinweis{Hinweis}{Querkraft – Feld, Querkraft – Stütze: Die Längszugkraft aus der Querkraft ist nicht nachgewiesen. Ihre Hälfte zieht zusätzlich an der Längsbewehrung der Zugseite (SIA 262:2025, 4.3.3.4.11, (51)); Biegung und Normalkraft rechnen ohne sie.}
 \hinweis{Warnung}{Risse: Zwängung Normalkraft – 3. Lage: nicht erfüllt. N\_s,adm = 754 mm² · 466 N/mm² = 351.6 kN < N\_Riss = 378.3 kN.}
 \hinweis{Warnung}{Sprödes Versagen unter Zug – 3. Lage: nicht erfüllt. N\_Rd = 754 mm² · 435 N/mm² = 327.8 kN < N\_Riss = 378.3 kN.}
 \noindent\textbf{Kennzahlen}
@@ -58136,8 +58267,8 @@ Erfüllungsgrad lichter Abstand – 4. Lage & $\alpha_{eff,KR,a,4}$ & $4.31$ &  
 Erfüllungsgrad Bügelgehalt & $\alpha_{eff,KR,w}$ & $1.26$ &  & berechnet \\
 Erfüllungsgrad Teilung – 2. Lage & $\alpha_{eff,KR,s,2}$ & $4.00$ &  & berechnet \\
 Erfüllungsgrad Teilung – 3. Lage & $\alpha_{eff,KR,s,3}$ & $2.00$ &  & berechnet \\
-Momentenwiderstand bei N\_Ed (x-Richtung) – Feld & $M_{Rd,x}(N_{Ed})_{\text{Feld}}$ & $230.6$ & kNm & berechnet \\
-Erfüllungsgrad x-Richtung – Feld & $\alpha_{eff,x,\text{Feld}}$ & $1.54$ &  & berechnet \\
+Momentenwiderstand bei N\_Ed (x-Richtung) – Feld & $M_{Rd,x}(N_{Ed})_{\text{Feld}}$ & $214.4$ & kNm & berechnet \\
+Erfüllungsgrad x-Richtung – Feld & $\alpha_{eff,x,\text{Feld}}$ & $1.43$ &  & berechnet \\
 Momentenwiderstand bei N\_Ed (x-Richtung) – Feld mit Druck & $M_{Rd,x}(N_{Ed})_{\text{Feld mit Druck}}$ & $248.5$ & kNm & berechnet \\
 Erfüllungsgrad x-Richtung – Feld mit Druck & $\alpha_{eff,x,\text{Feld mit Druck}}$ & $2.07$ &  & berechnet \\
 Momentenwiderstand bei N = 0, negativ (x-Richtung) & $M_{Rd,x}(N=0)^{-}$ & $-78.3$ & kNm & berechnet \\
@@ -58146,10 +58277,12 @@ Grösster positiver Momentenwiderstand (x-Richtung) & $M_{Rd,x}^{+}$ & $319$ & k
 Grösster negativer Momentenwiderstand (x-Richtung) & $M_{Rd,x}^{-}$ & $-251.7$ & kNm & berechnet \\
 Grösste aufnehmbare Druckkraft (x-Richtung) & $N_{Rd,x}^{-}$ & $-6000$ & kN & berechnet \\
 Grösste aufnehmbare Zugkraft (x-Richtung) & $N_{Rd,x}^{+}$ & $1393.2$ & kN & berechnet \\
-Momentenwiderstand bei N\_Ed (x-Richtung) – Stütze & $M_{Rd,x}(N_{Ed})_{\text{Stütze}}$ & $78.3$ & kNm & berechnet \\
-Erfüllungsgrad x-Richtung – Stütze & $\alpha_{eff,x,\text{Stütze}}$ & $1.30$ &  & berechnet \\
+Momentenwiderstand bei N\_Ed (x-Richtung) – Stütze & $M_{Rd,x}(N_{Ed})_{\text{Stütze}}$ & $67.4$ & kNm & berechnet \\
+Erfüllungsgrad x-Richtung – Stütze & $\alpha_{eff,x,\text{Stütze}}$ & $1.12$ &  & berechnet \\
+Längszugkraft aus der Querkraft – Feld & $\Delta N$ & $138.6$ & kN & berechnet \\
 Erfüllungsgrad Querkraft x-Richtung – Feld & $\alpha_{eff,V,x,\text{Feld}}$ & $2.59$ &  & berechnet \\
 Querkraftwiderstand x-Richtung – Feld & $V_{Rd,x}$ & $207$ & kN/m & berechnet \\
+Längszugkraft aus der Querkraft – Stütze & $\Delta N$ & $103.9$ & kN & berechnet \\
 Erfüllungsgrad Querkraft x-Richtung – Stütze & $\alpha_{eff,V,x,\text{Stütze}}$ & $3.51$ &  & berechnet \\
 Querkraftwiderstand x-Richtung – Stütze & $V_{Rd,x}$ & $210.4$ & kN/m & berechnet \\
 Erfüllungsgrad Rissnormalkraft – 2. Lage x & $\alpha_{eff,NR,2,x}$ & $2.47$ &  & berechnet \\

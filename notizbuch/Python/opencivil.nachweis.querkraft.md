@@ -1,5 +1,5 @@
 ---
-erzeugt: 7b5f46de5279
+erzeugt: a21f460b20f9
 art: modul
 tags: [modul]
 ---
@@ -175,6 +175,14 @@ def _fallbezuege(self) -> List[Eingabebezug]
 
 Was je Fall dazukommt – ohne Buegel sein Momentenwiderstand.
 
+#### Querkraft._weitere_ausgaben
+
+```python
+def _weitere_ausgaben(self, basis: str) -> List[WertDef]
+```
+
+Was der Ansatz ausser Grad und `v_Rd` ausgibt – mit Buegeln die Laengszugkraft.
+
 #### Querkraft._befunde
 
 ```python
@@ -256,6 +264,7 @@ herleitet.
 
 ## Gebraucht von
 
+- [[opencivil.bewehrungssuche.buegel]]
 - [[opencivil.nachweis.kennzahlen]]
 - [[opencivil.nachweis.querkraft_buegel]]
 - [[opencivil.nachweis.querkraft_ohne_buegel]]

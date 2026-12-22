@@ -506,6 +506,9 @@ def linie(nachweis, loesung: Loesung, aufbau=None) -> dict:
                 "name": a.schnittgroessen.name,
                 "M_Ed": MN["M"].zahl(a.schnittgroessen.M_Ed.si),
                 "N_Ed": MN["N"].zahl(a.schnittgroessen.N_Ed.si),
+                # Womit nachgewiesen wird: mit Buegeln samt ihrer Laengszugkraft.
+                "N": MN["N"].zahl(a.schnittgroessen.N.si),
+                "laengszug": MN["N"].zahl(a.schnittgroessen.laengszug.si),
                 "art": a.schnittgroessen.art.value,
                 "art_text": a.schnittgroessen.art.beschriftung,
                 "stand": a.stand.value,

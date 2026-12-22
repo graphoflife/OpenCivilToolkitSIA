@@ -57,6 +57,7 @@ const HILFE = {
     zeilen: [
       ['M-N', t('Resistenzlinie nach Rechenwahl; Vorgabe Handrechnung: Block 0.85·x, Druckstahl weggelassen')],
       ['V', t('ohne Bügel k_d·τ_cd·d_v mit m_Rd, mit Bügeln Fachwerk bei günstigster Neigung')],
+      [t('Längszug'), t('nur mit Bügeln: ΔN = |V|·cot α, halb in jedem Gurt; geht in M-N ein')],
       [t('Werte'), t('M-N je Material nach Rechenwahl: Bemessung (f_cd, f_yd → M_Rd), '
         + 'charakteristisch (f_ck, f_yk → M_Rk), gemischt M_R; V immer mit Bemessungswerten')],
       ['φ', t('nach Rechenwahl, nur präzise → E_c,eff = E_cm / (1 + φ)')],
@@ -105,7 +106,7 @@ const HILFE = {
   verformung: {
     zeilen: [
       [t('Weg'), t('w mit E_cm ermittelt, mal Vergrösserungsfaktor ω_w der gezogenen Seite')],
-      ['ω_w', t('SIA 262:2025, 4.4.3.2.5, Gl. (104) – je Platte und gezogene Seite einmal gerechnet')],
+      ['ω_w', t('das Grössere von ungerissen (103) und gerissen (104), SIA 262:2025, 4.4.3.2 – je Platte und gezogene Seite einmal gerechnet')],
       [t('Grenze'), t('w_max = L/350 – SIA 260:2013, Tab. 3: häufige Last, Funktionstüchtigkeit und Komfort')],
       ['φ', t('oben im Fenster, für alle Fälle der Platte; Vorgabe 2')],
     ],
@@ -439,9 +440,9 @@ function verformungInhalt(querschnitt) {
       titel: t('Kriechzahl φ im Vergrösserungsfaktor ω_w'),
       beiAenderung: (v) => aendern((l) => { l.kriechzahl = v; }),
     }), erklaerung([
-      [t('Wofür'), t('den Vergrösserungsfaktor ω_w (SIA 262:2025, 4.4.3.2.5, Gl. (104))')],
+      [t('Wofür'), t('den Vergrösserungsfaktor ω_w (SIA 262:2025, 4.4.3.2, Gl. (103) und (104))')],
       [t('Gilt für'), t('alle Verformungsfälle dieser Platte: ω_w wird je gezogene Seite einmal gerechnet')],
-    ], 'ω_w = (1 − 20ρ′)/(10ρ^0.7) · (0.75 + 0.1φ) · (h/d)³')),
+    ], 'ω_w = max[1 + φ; (1 − 20ρ′)/(10ρ^0.7) · (0.75 + 0.1φ) · (h/d)³]')),
     el('p.hinweis.hinweis-annahme', { text: t('w mit der Steifigkeit E_cm ermitteln.') }),
     faelle.length ? fallkopf([['w', 'mm'], ['L', 'm'], t('Zug')]) : null,
     ...(faelle.length

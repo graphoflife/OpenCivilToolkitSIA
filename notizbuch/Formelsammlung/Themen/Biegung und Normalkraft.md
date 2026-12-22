@@ -1,10 +1,10 @@
 ---
-erzeugt: 2c6a9a78a7d5
+erzeugt: f65617cfa764
 art: thema
 tags: [thema]
 ---
 > [!abstract] Platte
-> 26 Formeln, in der Folge, in der gerechnet wird.
+> 27 Formeln, in der Folge, in der gerechnet wird.
 
 ## Was die Rechnung dazu sagt
 
@@ -31,17 +31,18 @@ Druckzone als Spannungsblock der Höhe 0.85·x mit durchgehend f\_ck; gedrückte
 13. [[Momentengleichgewicht um die halbe Höhe]]
 14. [[Widerstand bei festgehaltenem N_Ed]]
 15. [[Erfüllungsgrad]]
-16. [[Wirksamer Elastizitätsmodul]]
-17. [[Beiwert der Parabel]]
-18. [[Parabel-Rechteck-Beziehung des Betons]]
-19. [[Bilineare Beziehung des Betonstahls]]
-20. [[Schnittgrössen aus der Spannungsverteilung]]
-21. [[Spannungsblock des Betons]]
-22. [[Bezugsgrösse der Normalkraft]]
-23. [[Bezugsgrösse des Moments]]
-24. [[Einwirkung im normierten Diagramm]]
-25. [[Kürzester Abstand zur Resistenzlinie]]
-26. [[Widerstand im normierten Diagramm]]
+16. [[Normalkraft mit der Längszugkraft der Bügel]]
+17. [[Wirksamer Elastizitätsmodul]]
+18. [[Beiwert der Parabel]]
+19. [[Parabel-Rechteck-Beziehung des Betons]]
+20. [[Bilineare Beziehung des Betonstahls]]
+21. [[Schnittgrössen aus der Spannungsverteilung]]
+22. [[Spannungsblock des Betons]]
+23. [[Bezugsgrösse der Normalkraft]]
+24. [[Bezugsgrösse des Moments]]
+25. [[Einwirkung im normierten Diagramm]]
+26. [[Kürzester Abstand zur Resistenzlinie]]
+27. [[Widerstand im normierten Diagramm]]
 
 <!-- Ab hier von Hand: bleibt beim Neuerzeugen erhalten -->
 
@@ -70,6 +71,10 @@ Das Werkzeug kennt zwei Linien:
   und jede Lage zählt für sich – auch die gedrückte. Die
   [[Schnittgrössen aus der Spannungsverteilung]] folgen durch Integration
   über 200 Fasern.
+
+Trägt die Platte ihre Querkraft mit Bügeln, zieht deren Fachwerk an der
+Längsbewehrung. Dieser Zug zählt zur Normalkraft:
+[[Normalkraft mit der Längszugkraft der Bügel]].
 
 Welche Linie gilt, wählt das Kapitel mit seiner Rechenwahl; die andere steht
 zum Vergleich im Diagramm. Wie weit eine Einwirkung von der Linie entfernt

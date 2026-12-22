@@ -1,5 +1,5 @@
 ---
-erzeugt: 042e2a225fcc
+erzeugt: d0af870ef273
 art: modul
 tags: [modul]
 ---
@@ -31,6 +31,16 @@ Gesucht wird ganzgradig zwischen `alpha_min` und `alpha_max` (4.3.3.3.2,
 Gl. (42)). Bei Normalzug steilt sich die Druckdiagonale auf – beide Grenzen
 werden dann auf mindestens `ALPHA_ZUG` gehoben (4.3.3.3.3). Der Betonanteil
 des Ansatzes ohne Buegel geht nicht zusaetzlich ein.
+
+
+## LAENGSZUGKRAFT
+
+Die schraegen Druckdiagonalen ziehen an der Laengsbewehrung, ``F_tVd = V_Ed ·
+cot(alpha)``, je zur Haelfte am Zug- und am Druckgurt (4.3.3.4.11, (51)).
+Zwei gleiche Kraefte an beiden Gurten sind ein Zug in der Achse; so geht sie
+als `dN = F_tVd · b` in Biegung und Normalkraft ein (:attr:`QuerkraftMitBuegeln.
+d_laengszug`), wie bei den Schubwaenden des gezeichneten Querschnitts und beim
+Pfahl. Bis 2026-12-22 sagte die Platte nur, dass der Nachweis fehlt.
 
 ## Inhalt
 
@@ -157,6 +167,8 @@ Alle Zwischenwerte eines Falls mit Buegeln, damit die Herleitung vollstaendig is
 - `alpha_min: int = 0`
 - `alpha_max: int = 0` – Die tatsaechlich verwendeten Grenzen; bei Normalzug angehoben.
 - `zug_hebt_alpha: bool = False` – Ob die Grenzen wegen einer Normalzugkraft angehoben wurden.
+- `F_tVd: float = 0.0` – Die Laengszugkraft `|V_Ed| · cot(alpha)` bei der massgebenden Neigung, in N/m.
+- `dN: float = 0.0` – Dieselbe ueber die betrachtete Breite, in N – so liest sie der M-N-Nachweis.
 
 ### QuerkraftMitBuegeln
 
@@ -167,6 +179,12 @@ class QuerkraftMitBuegeln(Querkraft)
 Der Querkraftnachweis einer Platte mit Buegeln – siehe Dateikopf.
 
 - `REFERENZ = REFERENZ`
+
+#### QuerkraftMitBuegeln.ausgaben_des_teils
+
+```python
+def ausgaben_des_teils(self, erg: ErgebnisMitBuegeln) -> Mapping[str, Groesse]
+```
 
 #### QuerkraftMitBuegeln.buegelwerte
 
@@ -208,23 +226,6 @@ Der Betonanteil des bügellosen Ansatzes entfällt hier vollständig –
 beides zu addieren wäre ein anderes Modell, und dieses Werkzeug rechnet
 nur, was es auch herleitet.
 
-#### QuerkraftMitBuegeln._zieht_laengs
-
-```python
-@staticmethod
-def _zieht_laengs(erg: ErgebnisMitBuegeln) -> bool
-```
-
-Ob das Fachwerk dieses Falls an der Laengsbewehrung zieht.
-
-#### QuerkraftMitBuegeln.urteil_des_teils
-
-```python
-def urteil_des_teils(self, fall: Querkraftfall, erg: ErgebnisMitBuegeln) -> NachweisUrteil
-```
-
-Wie jedes, dazu unter der Tabelle, was dem Nachweis fehlt.
-
 
 ## Konstanten
 
@@ -232,7 +233,6 @@ Wie jedes, dazu unter der Tabelle, was dem Nachweis fehlt.
 - `REFERENZ_BUEGEL = 'SIA 262:2025, 4.3.3.4.3, (45)'` – Wo die Gleichungen stehen, je eine Stelle.
 - `REFERENZ_DIAGONALE = 'SIA 262:2025, 4.3.3.4.6, (47)'`
 - `REFERENZ = 'SIA 262:2025, 4.3.3.4.2; 4.3.3.4.3, (45); 4.3.3.4.6, (47)'` – Der Ansatz als Ganzes: der Hebelarm 0.9 · d und beide Gleichungen.
-- `LAENGSZUG_FEHLT = T('Die Längszugkraft aus der Querkraft ist nicht nachgewiesen. Ihre H…` – Was der Platte mit Buegeln fehlt, unter ihren Nachweisen: die Norm verlangt die Laengszugkraft, Biegung und Normalkraft rechnen ohne sie.
 - `OHNE_EINWIRKUNG = Querkraftfall(name=T('ohne Einwirkung'), V_Ed=Groesse(0.0, KN_PRO_M),…` – Was der Nachweis mit Buegeln ohne Lastfall rechnet, nur fuer sein Bild (siehe [[opencivil.nachweis.querkraft_buegel#BefundMitBuegeln|BefundMitBuegeln.ohne_einwirkung]]).
 
 ## Braucht
@@ -242,7 +242,6 @@ Wie jedes, dazu unter der Tabelle, was dem Nachweis fehlt.
 - [[opencivil.core.nachweis]]
 - [[opencivil.core.protokoll]]
 - [[opencivil.core.sprache]]
-- [[opencivil.core.sprache.normstelle]]
 - [[opencivil.core.wert]]
 - [[opencivil.nachweis.querkraft]]
 - [[opencivil.querschnitt.fachwerk]]
@@ -251,6 +250,7 @@ Wie jedes, dazu unter der Tabelle, was dem Nachweis fehlt.
 
 ## Gebraucht von
 
+- [[opencivil.nachweis.biegung_normalkraft]]
 - [[opencivil.nachweis.kennzahlen]]
 - [[opencivil.nachweis.konstruktive_regeln]]
 - [[opencivil.pfahl.innen_quer]]
@@ -259,6 +259,7 @@ Wie jedes, dazu unter der Tabelle, was dem Nachweis fehlt.
 ## Formeln aus diesem Modul
 
 - [[Längszugkraft aus der Querkraft]] · `QuerkraftMitBuegeln._protokoll_fall_buegel`
+- [[Längszugkraft über die Breite]] · `QuerkraftMitBuegeln._protokoll_fall_buegel`
 - [[Querkraftwiderstand mit Querkraftbewehrung]] · `QuerkraftMitBuegeln._protokoll_ansatz_buegel`
 - [[Querkraftwiderstand mit Querkraftbewehrung]] · `protokoll_mit_buegeln`
 - [[Teilung in y aus der Stabzahl]] · `QuerkraftMitBuegeln.protokoll_teilung_y`

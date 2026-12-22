@@ -1,5 +1,5 @@
 ---
-erzeugt: 9cf0f7656dab
+erzeugt: 653ea7a93314
 art: modul
 tags: [modul]
 ---
@@ -12,15 +12,33 @@ tags: [modul]
 Haelt je Verformungsfall die wirksame Durchbiegung gegen ihren Grenzwert:
 
 ```
-omega_w = (1 - 20 rho') / (10 rho^0.7) · (0.75 + 0.1 phi) · (h/d)^3
+omega_I  = 1 + phi
+omega_II = (1 - 20 rho') / (10 rho^0.7) · (0.75 + 0.1 phi) · (h/d)^3
+omega_w  = max(omega_I; omega_II)
 w_eff   = omega_w · w
 w_max   = L / 350
 alpha   = w_max / w_eff
 ```
 
 `w` gibt der Benutzer an, ermittelt mit der Steifigkeit E_cm. Der
-Vergroesserungsfaktor omega_w – in der Norm w/w_c, SIA 262:2025, 4.4.3.2.5
-– fuehrt sie auf die Durchbiegung der gerissenen Platte unter Dauerlast.
+Vergroesserungsfaktor omega_w – in der Norm w/w_c – fuehrt sie auf die
+Durchbiegung unter Dauerlast.
+
+
+## UNGERISSEN UND GERISSEN, DAS GROESSERE
+
+Ungerissen vergroessert nur das Kriechen (SIA 262:2025, 4.4.3.2.4, (103)),
+weitgehend gerissen gilt (104) in 4.4.3.2.5; die wahre Durchbiegung liegt
+dazwischen (4.4.3.2.6). Gehalten wird darum das Groessere. Stark bewehrt ist
+das (103): bei phi = 2, h/d = 1.2 und ohne Gegenbewehrung ab rho = 1.6 %.
+Bis 2026-12-22 galt immer (104), dort zu guenstig.
+
+
+## DIE NORMALKRAFT
+
+Beide Gleichungen kennen sie nicht. Druck verkleinert die Durchbiegung, Zug
+vergroessert sie (4.4.3.2.5); um wie viel, sagt die Norm nicht. Druck liegt
+damit sicher; hat eine Kombination Zug, steht es als Hinweis unter der Tabelle.
 
 
 ## EIN FAKTOR JE SEITE, NICHT JE FALL
@@ -36,8 +54,8 @@ Kennzahl (Benutzer, 2026-10-16). Der Nachweis liest ihn fuer jeden Fall
 seiner Seite. Die x-Posten einer Seite zaehlen zusammen, in ihrem
 Schwerpunkt. Fehlt die Gegenseite, ist `rho' = 0`; fehlt die gezogene,
 gibt es keinen Faktor, und der Fall laesst sich nicht nachweisen. Ab
-`rho' = 5 %` waere der Faktor nicht mehr positiv: dann gibt es keinen
-Nachweis.
+`rho' = 5 %` waere (104) nicht mehr positiv und gilt nicht: dann gibt es
+keinen Nachweis, auch nicht mit (103) allein.
 
 Das phi gehoert der Verformung der Platte, Vorgabe 2; die Norm bestimmt es
 nach 3.1.2.6.
@@ -143,15 +161,27 @@ Vergroesserungsfaktor der Seite, die der Fall zieht
 def pruefe(self, e: Eingaben, p: Protokoll) -> Ausfuehrung
 ```
 
+#### Verformung.urteil_des_teils
+
+```python
+def urteil_des_teils(self, fall: Verformungsfall, erg: Fallergebnis) -> NachweisUrteil
+```
+
+Wie jedes, dazu unter der Tabelle, dass der Zug fehlt.
+
 
 ## Konstanten
 
 - `KRIECHZAHL = 2.0` – Vorgabe der Kriechzahl phi im Vergroesserungsfaktor – Klima und Belastungsalter, eine Annahme ueber das Bauwerk.
 - `GRENZE = 350.0` – `w_max = L / GRENZE` – SIA 260:2013, Anhang A, Tabelle 3 (siehe Dateikopf). Daneben stehen dort L/500 (selten, sproede Einbauten) und L/300 (quasi-staendig, Aussehen).
-- `REFERENZ_FAKTOR = 'SIA 262:2025, 4.4.3.2.5, (104)'` – Woher Faktor und Grenzwert kommen.
+- `REFERENZ_UNGERISSEN = 'SIA 262:2025, 4.4.3.2.4, (103)'` – Woher Faktor und Grenzwert kommen.
+- `REFERENZ_GERISSEN = 'SIA 262:2025, 4.4.3.2.5, (104)'`
+- `REFERENZ_FAKTOR = 'SIA 262:2025, 4.4.3.2.4, (103); 4.4.3.2.5, (104)'`
 - `REFERENZ_GRENZE = 'SIA 260:2013, Anhang A, Tabelle 3'`
 - `_GEHALT = {Zugseite.UNTEN: T('Bewehrungsgehalt unten'), Zugseite.OBEN: T('Beweh…` – Der Titel des Bewehrungsgehalts je Seite, ein ganzer Satz: «{seite}» setzte ein deutsches «unten» in jede Sprache.
 - `SYMBOL = {Zugseite.UNTEN: '\\omega_w', Zugseite.OBEN: "\\omega_w'"}` – Wie der Faktor einer Seite heisst: omega_w fuer Zug unten, omega_w' fuer Zug oben (Benutzer, 2026-10-16). Ziehen kann ein Fall die Seiten der Platte, [[opencivil.querschnitt.zugseite#Konstanten|UM_Y]]: unten im Feld, oben am Kragarm oder ueber der Stuetze.
+- `SYMBOL_GERISSEN = {Zugseite.UNTEN: '\\omega_{II}', Zugseite.OBEN: "\\omega_{II}'"}` – Der Faktor der gerissenen Platte allein, je Seite.
+- `ZUG_FEHLT = T('Die Platte steht unter Zug. Er vergrössert die Durchbiegung, und d…` – Was der Faktor nicht kennt – steht, wo eine Kombination die Platte zieht.
 
 ## Braucht
 
@@ -176,4 +206,6 @@ def pruefe(self, e: Eingaben, p: Protokoll) -> Ausfuehrung
 - [[Bewehrungsgehalt der Gegenseite]] · `Vergroesserungsfaktor.rechne`
 - [[Grenzwert der Durchbiegung]] · `Verformung._einen_fall`
 - [[Vergrösserungsfaktor der Durchbiegung]] · `Vergroesserungsfaktor.rechne`
+- [[Vergrösserungsfaktor der gerissenen Platte]] · `Vergroesserungsfaktor.rechne`
+- [[Vergrösserungsfaktor der ungerissenen Platte]] · `Vergroesserungsfaktor.rechne`
 - [[Wirksame Durchbiegung]] · `Verformung._einen_fall`

@@ -19,20 +19,28 @@ Gesucht wird ganzgradig zwischen ``alpha_min`` und ``alpha_max`` (4.3.3.3.2,
 Gl. (42)). Bei Normalzug steilt sich die Druckdiagonale auf -- beide Grenzen
 werden dann auf mindestens ``ALPHA_ZUG`` gehoben (4.3.3.3.3). Der Betonanteil
 des Ansatzes ohne Buegel geht nicht zusaetzlich ein.
+
+LAENGSZUGKRAFT:
+Die schraegen Druckdiagonalen ziehen an der Laengsbewehrung, ``F_tVd = V_Ed ·
+cot(alpha)``, je zur Haelfte am Zug- und am Druckgurt (4.3.3.4.11, (51)).
+Zwei gleiche Kraefte an beiden Gurten sind ein Zug in der Achse; so geht sie
+als ``dN = F_tVd · b`` in Biegung und Normalkraft ein (:attr:`QuerkraftMitBuegeln.
+d_laengszug`), wie bei den Schubwaenden des gezeichneten Querschnitts und beim
+Pfahl. Bis 2026-12-22 sagte die Platte nur, dass der Nachweis fehlt.
 """
 
 from __future__ import annotations
 
 import math
-from dataclasses import dataclass, field, replace
-from typing import List, Mapping, Optional, Sequence, Tuple
+from dataclasses import dataclass, field
+from typing import Dict, List, Mapping, Optional, Sequence, Tuple
 
 from opencivil.core.berechnung import Eingabebezug, Eingaben
-from opencivil.core.nachweis import NachweisUrteil, Vergleich
+from opencivil.core.nachweis import Vergleich
 from opencivil.core.einheiten import GRAD, KN, KN_PRO_M, KNM, Groesse
 from opencivil.core.protokoll import Kurz, Protokoll, Zwischenwerte
-from opencivil.core.sprache import T, normstelle, verbunden
-from opencivil.core.wert import Wert
+from opencivil.core.sprache import T, verbunden
+from opencivil.core.wert import Wert, WertDef
 from opencivil.nachweis.querkraft import (
     Querkraft, Querkraftergebnis, Querkraftfall, _hoch, _ohne_zugbewehrung, protokoll_hoehen,
     statische_hoehen, zugposten,
@@ -50,13 +58,6 @@ REFERENZ_BUEGEL = "SIA 262:2025, 4.3.3.4.3, (45)"
 REFERENZ_DIAGONALE = "SIA 262:2025, 4.3.3.4.6, (47)"
 #: Der Ansatz als Ganzes: der Hebelarm 0.9 · d und beide Gleichungen.
 REFERENZ = "SIA 262:2025, 4.3.3.4.2; 4.3.3.4.3, (45); 4.3.3.4.6, (47)"
-
-#: Was der Platte mit Buegeln fehlt, unter ihren Nachweisen: die Norm verlangt
-#: die Laengszugkraft, Biegung und Normalkraft rechnen ohne sie.
-LAENGSZUG_FEHLT = T(
-    "Die Längszugkraft aus der Querkraft ist nicht nachgewiesen. Ihre Hälfte zieht zusätzlich "
-    "an der Längsbewehrung der Zugseite ({stelle}); Biegung und Normalkraft rechnen ohne sie.",
-    stelle=normstelle(REFERENZ_LAENGSZUG))
 
 
 def buegelwiderstand(
@@ -215,6 +216,12 @@ class ErgebnisMitBuegeln(Querkraftergebnis):
     zug_hebt_alpha: bool = False
     """Ob die Grenzen wegen einer Normalzugkraft angehoben wurden."""
 
+    F_tVd: float = 0.0
+    """Die Laengszugkraft ``|V_Ed| · cot(alpha)`` bei der massgebenden Neigung, in N/m."""
+
+    dN: float = 0.0
+    """Dieselbe ueber die betrachtete Breite, in N -- so liest sie der M-N-Nachweis."""
+
 
 #: Was der Nachweis mit Buegeln ohne Lastfall rechnet, nur fuer sein Bild
 #: (siehe :attr:`BefundMitBuegeln.ohne_einwirkung`).
@@ -227,11 +234,25 @@ class QuerkraftMitBuegeln(Querkraft):
 
     REFERENZ = REFERENZ
 
-    def __init__(self, querschnitt, faelle: Sequence[Querkraftfall], richtung: Richtung,
-                 mn_nachweis) -> None:
+    def __init__(self, querschnitt, faelle: Sequence[Querkraftfall],
+                 richtung: Richtung) -> None:
         self.buegel = querschnitt.querkraftbewehrung
         """Die Bügel dieser Platte."""
-        super().__init__(querschnitt, faelle, richtung, mn_nachweis)
+        self.d_laengszug: Dict[str, WertDef] = {}
+        """Je Fall die Laengszugkraft ueber die Breite ``b`` -- fuer den M-N-Nachweis."""
+        super().__init__(querschnitt, faelle, richtung)
+
+    def _weitere_ausgaben(self, basis: str) -> List[WertDef]:
+        self.d_laengszug = {
+            f.name: WertDef(f"{basis}.{f.kennung}.dN", r"\Delta N", KN,
+                            T("Längszugkraft aus der Querkraft – {f.name}", f=f),
+                            referenz=REFERENZ_LAENGSZUG, stellen=1)
+            for f in self.faelle}
+        return list(self.d_laengszug.values())
+
+    def ausgaben_des_teils(self, erg: ErgebnisMitBuegeln) -> Mapping[str, Groesse]:
+        return {**super().ausgaben_des_teils(erg),
+                self.d_laengszug[erg.fall.name].id: Groesse.aus_si(erg.dN, KN)}
 
     def _ansatzbezuege(self) -> List[Eingabebezug]:
         # Die Reihenfolge der Eingaenge ist die Reihenfolge, in der der
@@ -308,6 +329,9 @@ class QuerkraftMitBuegeln(Querkraft):
 
         def ein_teil(fall: Querkraftfall) -> ErgebnisMitBuegeln:
             erg = self._einen_fall_buegel(fall, w, hoehen)
+            if erg.massgebend is not None:
+                erg.F_tVd = abs(fall.V_Ed.si) / math.tan(math.radians(erg.massgebend.alpha))
+                erg.dN = erg.F_tVd * e.g("b").si
             self._protokoll_fall_buegel(p, e, erg, teilung_y)
             return erg
 
@@ -404,22 +428,13 @@ class QuerkraftMitBuegeln(Querkraft):
         if flach:
             p.hinweis(flach)
         self._protokoll_grad(p, erg)
-        if self._zieht_laengs(erg):
-            V = self._einwirkung(fall)
-            F = werte.wert("F_tVd", "F_{tVd}",
-                           Groesse.aus_si(V.groesse.si / math.tan(alpha.groesse.si), KN_PRO_M),
-                           beschreibung=T("Längszugkraft aus der Querkraft"))
-            p.formel(F, r"@V \cdot \cot @alpha", {"V": V, "alpha": alpha},
-                     titel=T("Längszugkraft aus der Querkraft, je zur Hälfte an beiden Gurten"),
-                     referenz=REFERENZ_LAENGSZUG, name="Längszugkraft aus der Querkraft")
-            p.hinweis(LAENGSZUG_FEHLT)
-
-    @staticmethod
-    def _zieht_laengs(erg: ErgebnisMitBuegeln) -> bool:
-        """Ob das Fachwerk dieses Falls an der Laengsbewehrung zieht."""
-        return erg.massgebend is not None and erg.fall.V_Ed.si != 0.0
-
-    def urteil_des_teils(self, fall: Querkraftfall, erg: ErgebnisMitBuegeln) -> NachweisUrteil:
-        """Wie jedes, dazu unter der Tabelle, was dem Nachweis fehlt."""
-        urteil = super().urteil_des_teils(fall, erg)
-        return replace(urteil, hinweis=LAENGSZUG_FEHLT) if self._zieht_laengs(erg) else urteil
+        F = werte.wert("F_tVd", "F_{tVd}", Groesse.aus_si(erg.F_tVd, KN_PRO_M),
+                       beschreibung=T("Längszugkraft aus der Querkraft"))
+        p.formel(F, r"@V \cdot \cot @alpha", {"V": self._einwirkung(fall), "alpha": alpha},
+                 titel=T("Längszugkraft aus der Querkraft, je zur Hälfte an beiden Gurten"),
+                 referenz=REFERENZ_LAENGSZUG, name="Längszugkraft aus der Querkraft")
+        p.formel(self.d_laengszug[fall.name].belegen(Groesse.aus_si(erg.dN, KN)), r"@F \cdot @b",
+                 {"F": F, "b": e["b"]},
+                 titel=T("Über die Breite ein Zug in der Achse – er zählt bei Biegung und "
+                         "Normalkraft mit"),
+                 referenz=REFERENZ_LAENGSZUG, name="Längszugkraft über die Breite")

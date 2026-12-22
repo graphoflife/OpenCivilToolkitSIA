@@ -767,15 +767,6 @@ SAETZE: Dict[str, str] = {
     "Biegung im Holz": "[Biegung:Sg] dans [Holz:le]",
     "Biegung, ohne Normalkraft": "[Biegung:Sg], sans [Normalkraft:sg]",
     (
-        "Die Durchbiegung w ist mit der Steifigkeit E_cm ermittelt: elastisch, am ungerissenen "
-        "Querschnitt. Der Faktor ω_w der gezogenen Seite führt sie auf die gerissene Platte unter "
-        "Dauerlast; die so vergrösserte Durchbiegung hält der Nachweis gegen L/350."):
-        (
-            "[Durchbiegung:Le] w est déterminée avec [Steifigkeit:le] E_cm : élastiquement, sur "
-            "[Querschnitt:le] non fissurée. Le facteur ω_w du côté tendu la reporte sur "
-            "[Platte:le] fissurée sous [Last:un] de longue durée ; [Nachweis:le] compare "
-            "[Durchbiegung:le] ainsi augmentée à L/350."),
-    (
         "Die Lastfälle mit «({anteil:g} %)» im Namen sind die Kombinationen der Tragsicherheit mit"
         " {anteil:g} % ihrer Schnittgrössen – eine Annahme des Werkzeugs, keine Kombination nach "
         "SIA 260:2013 (4.4.4.4, (21), (22)). Dort hängt der Anteil von Eigenlast, Nutzlast und "
@@ -954,8 +945,6 @@ SAETZE: Dict[str, str] = {
         (
             "L’outil ne vérifie pas [Torsion:le] pour [Querschnitt:un] mixte (par défaut, non "
             "vérifié dans [Norm:le])."),
-    "Vergrösserungsfaktor der Durchbiegung – allgemein":
-        "Facteur d’amplification de [Durchbiegung:le] – général",
     (
         "Was die Platte in x aufnimmt, ohne Bezug auf eine Einwirkung: die Eckwerte der "
         "Handrechnung mit Bemessungswerten und der Querkraftwiderstand ohne Normalkraft. Wo eine "
@@ -966,8 +955,6 @@ SAETZE: Dict[str, str] = {
             "[Normalkraft:sg]. Là où un côté est déterminant, la plus petite valeur des deux côtés"
             " s’applique."),
     "Widerstand bei festgehaltenem {lauf.name}_Ed": "[Widerstand:Sg] à {lauf.name}_Ed fixé",
-    "Widerstand bei festgehaltenem {lauf.name}_Ed = {_k_fest} {lauf.einheit.beschriftung}":
-        "[Widerstand:Sg] à {lauf.name}_Ed fixé = {_k_fest} {lauf.einheit.beschriftung}",
     "Wirksame Höhe (Einlage nicht massgebend)": "Hauteur efficace (insert non déterminant)",
     "Zu N und M gibt es keine Gleichgewichtslage: der Querschnitt nimmt sie nicht auf.":
         (
@@ -1230,10 +1217,6 @@ SAETZE: Dict[str, str] = {
     "Breite des Rechtecks": "Largeur du rectangle",
     "Breite einer Rippe oben": "Largeur d’une [Rippe:sg] en haut",
     "Breite einer Rippe unten": "Largeur d’une [Rippe:sg] en bas",
-    "Bruchzustand bei {lauf.name}_Ed = {_k_fest} {lauf.einheit.beschriftung} – die Dehnungsebene":
-        (
-            "État de [Bruch:sg] pour {lauf.name}_Ed = {_k_fest} {lauf.einheit.beschriftung} – le "
-            "plan [Dehnung:des]"),
     (
         "Bruchzustand: Zugrichtung n = ({n[0]:.3f}; {n[1]:.3f}), {richtung:.1f}° gegen die "
         "y-Achse. {lage}"):
@@ -2922,12 +2905,6 @@ SAETZE: Dict[str, str] = {
     "Werkstoffgesetze – {titel}": "[Werkstoffgesetz:Pl] – {titel}",
     "Werte des Holzquerschnitts": "Valeurs [Querschnitt:du] en [Holz:sg]",
     "Wertigkeit im gerissenen Zustand": "Coefficient d’équivalence à l’état fissuré",
-    (
-        "Widerstand bei {lauf.name}_Ed = {_k_fest} {lauf.einheit.beschriftung} – ein Eckpunkt "
-        "liegt genau dort"):
-        (
-            "[Widerstand:Sg] pour {lauf.name}_Ed = {_k_fest} {lauf.einheit.beschriftung} – un "
-            "sommet s’y trouve exactement"),
     "Widerstand der Bügel{zug}": "[Widerstand:Sg] [Bügel:des]{zug}",
     "Widerstand der Druckdiagonalen{zug}": "[Widerstand:Sg] [Druckdiagonale:des]{zug}",
     "Widerstand einer Wand (Fachwerk, ihre Länge l als Hebelarm)":
@@ -3319,8 +3296,6 @@ SAETZE: Dict[str, str] = {
     "{glieder}.": "{glieder}.",
     "{name} (y = {y:.0f} mm, z = {z:.0f} mm)": "{name} (y = {y:.0f} mm, z = {z:.0f} mm)",
     "{name}, bei N_Ed = {N:.1f} kN.": "{name}, pour N_Ed = {N:.1f} kN.",
-    "{rd_name}_{index} = {rd} bei {ed_name}_Ed = {ed}.":
-        "{rd_name}_{index} = {rd} pour {ed_name}_Ed = {ed}.",
     "{schnitt} trennt ab: {teile} – A′ = {flaeche} mm².":
         "{schnitt} sépare : {teile} – A′ = {flaeche} mm².",
     "{tabelle}, freier Rand gedrückt": "{tabelle}, [Rand:sg] libre comprimé",
@@ -3401,13 +3376,6 @@ SAETZE: Dict[str, str] = {
     "Rissaktive Dicke: die dünnste Wand, höchstens 500 mm":
         "Épaisseur active pour la fissuration : [Wand:le] la plus mince, au plus 500 mm",
     "Dicke der dünnsten Wand": "Épaisseur de [Wand:le] la plus mince",
-    (
-        "Die Längszugkraft aus der Querkraft ist nicht nachgewiesen. Ihre Hälfte zieht zusätzlich "
-        "an der Längsbewehrung der Zugseite ({stelle}); Biegung und Normalkraft rechnen ohne sie."):
-        (
-            "[Zugkraft:Le] longitudinale due à [Querkraft:le] n’est pas vérifiée. Sa moitié tire "
-            "en plus sur [Längsbewehrung:le] du côté tendu ({stelle}) ; [Biegung:le] et "
-            "[Normalkraft:le] sont calculés sans elle."),
     "Längszugkraft aus der Querkraft, je zur Hälfte an beiden Gurten":
         "[Zugkraft:Sg] longitudinale due à [Querkraft:le], pour moitié à chaque membrure",
     (
@@ -3461,4 +3429,56 @@ SAETZE: Dict[str, str] = {
         (
             "Les sommets figurent plus haut, dans [Handrechnung:le] de la courbe d’interaction "
             "avec [Bemessungswert:les]."),
+    (
+        "Bruchzustand bei {lauf.name}_{index} = {_k_fest} {lauf.einheit.beschriftung} – die "
+        "Dehnungsebene"):
+        (
+            "État de [Bruch:sg] pour {lauf.name}_{index} = {_k_fest} {lauf.einheit.beschriftung} –"
+            " le plan [Dehnung:des]"),
+    "Widerstand bei festgehaltenem {lauf.name}_{index} = {_k_fest} {lauf.einheit.beschriftung}":
+        "[Widerstand:Sg] à {lauf.name}_{index} fixé = {_k_fest} {lauf.einheit.beschriftung}",
+    (
+        "Widerstand bei {lauf.name}_{index} = {_k_fest} {lauf.einheit.beschriftung} – ein Eckpunkt"
+        " liegt genau dort"):
+        (
+            "[Widerstand:Sg] pour {lauf.name}_{index} = {_k_fest} {lauf.einheit.beschriftung} – un"
+            " sommet s’y trouve exactement"),
+    "{rd_name}_{index} = {rd} bei {ed_name}_{ed_index} = {ed}.":
+        "{rd_name}_{index} = {rd} pour {ed_name}_{ed_index} = {ed}.",
+    "Längszugkraft aus der Querkraft – {f.name}":
+        "[Zugkraft:Sg] longitudinale due à [Querkraft:le] – {f.name}",
+    "Normalkraft mit der Längszugkraft aus der Querkraft":
+        "[Normalkraft:Sg] avec [Zugkraft:le] longitudinale due à [Querkraft:le]",
+    "Über die Breite ein Zug in der Achse – er zählt bei Biegung und Normalkraft mit":
+        (
+            "Sur la largeur, une traction dans [Achse:le] – elle est comprise dans [Biegung:sg] et"
+            " [Normalkraft:sg]"),
+    (
+        "Die Platte steht unter Zug. Er vergrössert die Durchbiegung, und der Faktor ω_w kennt ihn"
+        " nicht (SIA 262:2025, 4.4.3.2.5)."):
+        (
+            "[Platte:Le] est tendue. La traction augmente [Durchbiegung:le], et le facteur ω_w "
+            "n’en tient pas compte (SIA 262:2025, 4.4.3.2.5)."),
+    "Vergrösserungsfaktor, gerissen – allgemein": "Facteur d’amplification, état fissuré – général",
+    "Vergrösserungsfaktor, ungerissen": "Facteur d’amplification, état non fissuré",
+    "Vergrösserungsfaktor, gerissen": "Facteur d’amplification, état fissuré",
+    "Vergrösserungsfaktor, gerissen, {zug}": "Facteur d’amplification, état fissuré, {zug}",
+    (
+        "Die Durchbiegung w ist mit der Steifigkeit E_cm ermittelt: elastisch, am ungerissenen "
+        "Querschnitt. Der Faktor ω_w der gezogenen Seite rechnet Risse und Kriechen unter "
+        "Dauerlast dazu; die so vergrösserte Durchbiegung hält der Nachweis gegen L/350."):
+        (
+            "[Durchbiegung:Le] w est déterminée avec [Steifigkeit:le] E_cm : élastiquement, sur "
+            "[Querschnitt:le] non fissurée. Le facteur ω_w du côté tendu y ajoute la fissuration "
+            "et [Kriechen:le] sous [Last:un] de longue durée ; [Nachweis:le] compare "
+            "[Durchbiegung:le] ainsi augmentée à L/350."),
+    (
+        "Ungerissen vergrössert nur das Kriechen die Durchbiegung: ω_I = 1 + φ. Für die weitgehend"
+        " gerissene Platte gilt ω_II. Wie stark sie reisst, weiss man nicht genau; die wahre "
+        "Durchbiegung liegt zwischen beiden, und gerechnet wird mit dem grösseren Faktor."):
+        (
+            "À l’état non fissuré, seul [Kriechen:le] augmente [Durchbiegung:le] : ω_I = 1 + φ. "
+            "Pour [Platte:le] largement fissurée, ω_II s’applique. L’étendue de la fissuration "
+            "n’est pas connue exactement ; [Durchbiegung:le] réelle se situe entre les deux, et "
+            "l’on retient le plus grand facteur."),
 }

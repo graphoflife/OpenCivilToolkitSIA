@@ -661,16 +661,22 @@ $$
 
 ### Facteur d’amplification de la flèche
 
-**Facteur d’amplification de la flèche – général** *(SIA 262:2025, 4.4.3.2.5, (104))*
+**Facteur d’amplification, état fissuré – général** *(SIA 262:2025, 4.4.3.2.5, (104))*
 
 $$
-\omega_w = \frac{w}{w_c} = \frac{1 - 20 \cdot \rho'}{10 \cdot \rho^{0.7}} \cdot \left(0.75 + 0.1 \cdot \varphi\right) \cdot \left(\frac{h}{d}\right)^{3} \qquad \rho = \frac{A_s}{b \cdot d} \qquad \rho' = \frac{A_s'}{b \cdot d}
+\omega_{II} = \frac{w}{w_c} = \frac{1 - 20 \cdot \rho'}{10 \cdot \rho^{0.7}} \cdot \left(0.75 + 0.1 \cdot \varphi\right) \cdot \left(\frac{h}{d}\right)^{3} \qquad \rho = \frac{A_s}{b \cdot d} \qquad \rho' = \frac{A_s'}{b \cdot d}
 $$
 
 **Coefficient de fluage** *(SIA 262:2025, 3.1.2.6)*
 
 $$
 \varphi = 2
+$$
+
+**Facteur d’amplification, état non fissuré** *(SIA 262:2025, 4.4.3.2.4, (103))*
+
+$$
+\omega_{I} = 1 + \varphi = 1 + 2 = 3
 $$
 
 **Armature de la nappe**
@@ -719,14 +725,20 @@ $$
 \rho'_{u} = \frac{A_{s,3,x,g}}{b \cdot d_{2,x}} = \frac{754\,\mathrm{mm}^{2}}{1000\,\mathrm{mm} \cdot 243.1\,\mathrm{mm}} = 0.0031
 $$
 
-**Facteur d’amplification, traction en bas** *(SIA 262:2025, 4.4.3.2.5, (104))*
+**Facteur d’amplification, état fissuré, traction en bas** *(SIA 262:2025, 4.4.3.2.5, (104))*
 
 $$
 \begin{aligned}
-  \omega_w &= \frac{1 - 20 \cdot \rho'_{u}}{10 \cdot \rho_{u}^{0.7}} \cdot \left(0.75 + 0.1 \cdot \varphi\right) \cdot \left(\frac{h}{d_{2,x}}\right)^{3} \\
+  \omega_{II} &= \frac{1 - 20 \cdot \rho'_{u}}{10 \cdot \rho_{u}^{0.7}} \cdot \left(0.75 + 0.1 \cdot \varphi\right) \cdot \left(\frac{h}{d_{2,x}}\right)^{3} \\
   &= \frac{1 - 20 \cdot 0.0031}{10 \cdot 0.01008^{0.7}} \cdot \left(0.75 + 0.1 \cdot 2\right) \cdot \left(\frac{300\,\mathrm{mm}}{243.1\,\mathrm{mm}}\right)^{3} \\
   &= 4.18
 \end{aligned}
+$$
+
+**Facteur d’amplification, traction en bas** *(SIA 262:2025, 4.4.3.2.6)*
+
+$$
+\omega_w = \max\left(\omega_{I};\ \omega_{II}\right) = \max\left(3;\ 4.18\right) = 4.18
 $$
 
 **Taux d’armature du côté opposé, traction en haut** *(SIA 262:2025, 4.4.3.2.5, (104))*
@@ -735,14 +747,20 @@ $$
 \rho'_{o} = \frac{A_{s,2,x}}{b \cdot d_{3,x,g}} = \frac{2450\,\mathrm{mm}^{2}}{1000\,\mathrm{mm} \cdot 247\,\mathrm{mm}} = 0.00992
 $$
 
-**Facteur d’amplification, traction en haut** *(SIA 262:2025, 4.4.3.2.5, (104))*
+**Facteur d’amplification, état fissuré, traction en haut** *(SIA 262:2025, 4.4.3.2.5, (104))*
 
 $$
 \begin{aligned}
-  \omega_w' &= \frac{1 - 20 \cdot \rho'_{o}}{10 \cdot \rho_{o}^{0.7}} \cdot \left(0.75 + 0.1 \cdot \varphi\right) \cdot \left(\frac{h}{d_{3,x,g}}\right)^{3} \\
+  \omega_{II}' &= \frac{1 - 20 \cdot \rho'_{o}}{10 \cdot \rho_{o}^{0.7}} \cdot \left(0.75 + 0.1 \cdot \varphi\right) \cdot \left(\frac{h}{d_{3,x,g}}\right)^{3} \\
   &= \frac{1 - 20 \cdot 0.00992}{10 \cdot 0.00305^{0.7}} \cdot \left(0.75 + 0.1 \cdot 2\right) \cdot \left(\frac{300\,\mathrm{mm}}{247\,\mathrm{mm}}\right)^{3} \\
   &= 7.86
 \end{aligned}
+$$
+
+**Facteur d’amplification, traction en haut** *(SIA 262:2025, 4.4.3.2.6)*
+
+$$
+\omega_w' = \max\left(\omega_{I};\ \omega_{II}'\right) = \max\left(3;\ 7.86\right) = 7.86
 $$
 
 ### Déformation
@@ -751,7 +769,7 @@ $$
 
 #### Déformation – Feld
 
-**Flèche effective, traction en bas** *(SIA 262:2025, 4.4.3.2.5, (104))*
+**Flèche effective, traction en bas** *(SIA 262:2025, 4.4.3.2.4, (103); 4.4.3.2.5, (104))*
 
 $$
 w_{eff} = \omega_w \cdot w = 4.18 \cdot 3.5\,\mathrm{mm} = 14.6\,\mathrm{mm}
@@ -9900,14 +9918,22 @@ $$
 
 Une flèche déterminée avec la rigidité E\_cm vaut pour la dalle non fissurée. Celle qui est fissurée est plus souple, et sous une charge de longue durée le béton subit du fluage ; le facteur ω\_w estime de combien les deux augmentent la flèche. Il ne dépend que de la dalle et du côté tendu : ω\_w pour la traction en bas, ω\_w′ pour la traction en haut.
 
+À l’état non fissuré, seul le fluage augmente la flèche : ω\_I = 1 + φ. Pour la dalle largement fissurée, ω\_II s’applique. L’étendue de la fissuration n’est pas connue exactement ; la flèche réelle se situe entre les deux, et l’on retient le plus grand facteur.
+
 Calculé en x, pour chaque côté avec d’armature en x – une fois par dalle, pas par cas. ρ est le taux du côté tendu, ρ′ celui du côté opposé ; tous deux se rapportent à la hauteur statique d du côté tendu. L’armature en x d’un côté compte comme un tout, en son centre de gravité. Le coefficient de fluage est à choisir selon 3.1.2.6 ; la valeur par défaut est 2.
 
-La flèche w est déterminée avec la rigidité E\_cm : élastiquement, sur la section non fissurée. Le facteur ω\_w du côté tendu la reporte sur la dalle fissurée sous une charge de longue durée ; la vérification compare la flèche ainsi augmentée à L/350.
+La flèche w est déterminée avec la rigidité E\_cm : élastiquement, sur la section non fissurée. Le facteur ω\_w du côté tendu y ajoute la fissuration et le fluage sous une charge de longue durée ; la vérification compare la flèche ainsi augmentée à L/350.
 
-**Facteur d’amplification de la flèche – général** *(SIA 262:2025, 4.4.3.2.5, (104))*
+**Facteur d’amplification, état fissuré – général** *(SIA 262:2025, 4.4.3.2.5, (104))*
 
 $$
-\omega_w = \frac{w}{w_c} = \frac{1 - 20 \cdot \rho'}{10 \cdot \rho^{0.7}} \cdot \left(0.75 + 0.1 \cdot \varphi\right) \cdot \left(\frac{h}{d}\right)^{3} \qquad \rho = \frac{A_s}{b \cdot d} \qquad \rho' = \frac{A_s'}{b \cdot d}
+\omega_{II} = \frac{w}{w_c} = \frac{1 - 20 \cdot \rho'}{10 \cdot \rho^{0.7}} \cdot \left(0.75 + 0.1 \cdot \varphi\right) \cdot \left(\frac{h}{d}\right)^{3} \qquad \rho = \frac{A_s}{b \cdot d} \qquad \rho' = \frac{A_s'}{b \cdot d}
+$$
+
+**Facteur d’amplification, état non fissuré** *(SIA 262:2025, 4.4.3.2.4, (103))*
+
+$$
+\omega_{I} = 1 + \varphi
 $$
 
 **Taux d’armature en bas** *(SIA 262:2025, 4.4.3.2.5, (104))*
@@ -9922,13 +9948,19 @@ $$
 \rho'_{u} = \frac{A_{s,3,x,g}}{b \cdot d_{2,x}}
 $$
 
-**Facteur d’amplification, traction en bas** *(SIA 262:2025, 4.4.3.2.5, (104))*
+**Facteur d’amplification, état fissuré, traction en bas** *(SIA 262:2025, 4.4.3.2.5, (104))*
 
 $$
-\omega_w = \frac{1 - 20 \cdot \rho'_{u}}{10 \cdot \rho_{u}^{0.7}} \cdot \left(0.75 + 0.1 \cdot \varphi\right) \cdot \left(\frac{h}{d_{2,x}}\right)^{3}
+\omega_{II} = \frac{1 - 20 \cdot \rho'_{u}}{10 \cdot \rho_{u}^{0.7}} \cdot \left(0.75 + 0.1 \cdot \varphi\right) \cdot \left(\frac{h}{d_{2,x}}\right)^{3}
 $$
 
-**Flèche effective, traction en bas** *(SIA 262:2025, 4.4.3.2.5, (104))*
+**Facteur d’amplification, traction en bas** *(SIA 262:2025, 4.4.3.2.6)*
+
+$$
+\omega_w = \max\left(\omega_{I};\ \omega_{II}\right)
+$$
+
+**Flèche effective, traction en bas** *(SIA 262:2025, 4.4.3.2.4, (103); 4.4.3.2.5, (104))*
 
 $$
 w_{eff} = \omega_w \cdot w

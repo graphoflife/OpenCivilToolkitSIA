@@ -771,15 +771,6 @@ SAETZE: Dict[str, str] = {
     "Biegung im Holz": "[Biegung:Sg] [Holz:nel]",
     "Biegung, ohne Normalkraft": "[Biegung:Sg], senza [Normalkraft:sg]",
     (
-        "Die Durchbiegung w ist mit der Steifigkeit E_cm ermittelt: elastisch, am ungerissenen "
-        "Querschnitt. Der Faktor ω_w der gezogenen Seite führt sie auf die gerissene Platte unter "
-        "Dauerlast; die so vergrösserte Durchbiegung hält der Nachweis gegen L/350."):
-        (
-            "[Durchbiegung:Il] w è determinata con [Steifigkeit:il] E_cm: in modo elastico, "
-            "[Querschnitt:sul] non fessurata. Il fattore ω_w del lato teso la riporta [Platte:al] "
-            "fessurata sotto [Last:un] di lunga durata; [Nachweis:il] confronta [Durchbiegung:il] "
-            "così aumentata con L/350."),
-    (
         "Die Lastfälle mit «({anteil:g} %)» im Namen sind die Kombinationen der Tragsicherheit mit"
         " {anteil:g} % ihrer Schnittgrössen – eine Annahme des Werkzeugs, keine Kombination nach "
         "SIA 260:2013 (4.4.4.4, (21), (22)). Dort hängt der Anteil von Eigenlast, Nutzlast und "
@@ -954,8 +945,6 @@ SAETZE: Dict[str, str] = {
         (
             "Lo strumento non esegue [Nachweis:il] [Torsion:del] per [Querschnitt:un] mista (per "
             "impostazione, non verificato [Norm:nel])."),
-    "Vergrösserungsfaktor der Durchbiegung – allgemein":
-        "Fattore di amplificazione [Durchbiegung:del] – generale",
     (
         "Was die Platte in x aufnimmt, ohne Bezug auf eine Einwirkung: die Eckwerte der "
         "Handrechnung mit Bemessungswerten und der Querkraftwiderstand ohne Normalkraft. Wo eine "
@@ -965,8 +954,6 @@ SAETZE: Dict[str, str] = {
             "vertici [Handrechnung:del] con [Bemessungswert:i] e [Querkraftwiderstand:il] senza "
             "[Normalkraft:sg]. Dove un lato è determinante, vale il minore dei due lati."),
     "Widerstand bei festgehaltenem {lauf.name}_Ed": "[Widerstand:Sg] con {lauf.name}_Ed fissato",
-    "Widerstand bei festgehaltenem {lauf.name}_Ed = {_k_fest} {lauf.einheit.beschriftung}":
-        "[Widerstand:Sg] con {lauf.name}_Ed fissato = {_k_fest} {lauf.einheit.beschriftung}",
     "Wirksame Höhe (Einlage nicht massgebend)": "Altezza efficace (inserto non determinante)",
     "Zu N und M gibt es keine Gleichgewichtslage: der Querschnitt nimmt sie nicht auf.":
         (
@@ -1230,10 +1217,6 @@ SAETZE: Dict[str, str] = {
     "Breite des Rechtecks": "Larghezza del rettangolo",
     "Breite einer Rippe oben": "Larghezza di [Rippe:un] in alto",
     "Breite einer Rippe unten": "Larghezza di [Rippe:un] in basso",
-    "Bruchzustand bei {lauf.name}_Ed = {_k_fest} {lauf.einheit.beschriftung} – die Dehnungsebene":
-        (
-            "Stato di [Bruch:sg] con {lauf.name}_Ed = {_k_fest} {lauf.einheit.beschriftung} – la "
-            "distribuzione piana [Dehnung:dei]"),
     (
         "Bruchzustand: Zugrichtung n = ({n[0]:.3f}; {n[1]:.3f}), {richtung:.1f}° gegen die "
         "y-Achse. {lage}"):
@@ -2897,12 +2880,6 @@ SAETZE: Dict[str, str] = {
     "Werkstoffgesetze – {titel}": "[Werkstoffgesetz:Pl] – {titel}",
     "Werte des Holzquerschnitts": "Valori [Querschnitt:del] in [Holz:sg]",
     "Wertigkeit im gerissenen Zustand": "Coefficiente di omogeneizzazione allo stato fessurato",
-    (
-        "Widerstand bei {lauf.name}_Ed = {_k_fest} {lauf.einheit.beschriftung} – ein Eckpunkt "
-        "liegt genau dort"):
-        (
-            "[Widerstand:Sg] con {lauf.name}_Ed = {_k_fest} {lauf.einheit.beschriftung} – un "
-            "vertice si trova esattamente lì"),
     "Widerstand der Bügel{zug}": "[Widerstand:Sg] [Bügel:dei]{zug}",
     "Widerstand der Druckdiagonalen{zug}": "[Widerstand:Sg] [Druckdiagonale:dei]{zug}",
     "Widerstand einer Wand (Fachwerk, ihre Länge l als Hebelarm)":
@@ -3287,8 +3264,6 @@ SAETZE: Dict[str, str] = {
     "{glieder}.": "{glieder}.",
     "{name} (y = {y:.0f} mm, z = {z:.0f} mm)": "{name} (y = {y:.0f} mm, z = {z:.0f} mm)",
     "{name}, bei N_Ed = {N:.1f} kN.": "{name}, con N_Ed = {N:.1f} kN.",
-    "{rd_name}_{index} = {rd} bei {ed_name}_Ed = {ed}.":
-        "{rd_name}_{index} = {rd} con {ed_name}_Ed = {ed}.",
     "{schnitt} trennt ab: {teile} – A′ = {flaeche} mm².":
         "{schnitt} separa: {teile} – A′ = {flaeche} mm².",
     "{tabelle}, freier Rand gedrückt": "{tabelle}, [Rand:sg] libero compresso",
@@ -3366,13 +3341,6 @@ SAETZE: Dict[str, str] = {
     "Rissaktive Dicke: die dünnste Wand, höchstens 500 mm":
         "Spessore attivo per la fessurazione: [Wand:il] più sottile, al massimo 500 mm",
     "Dicke der dünnsten Wand": "Spessore [Wand:del] più sottile",
-    (
-        "Die Längszugkraft aus der Querkraft ist nicht nachgewiesen. Ihre Hälfte zieht zusätzlich "
-        "an der Längsbewehrung der Zugseite ({stelle}); Biegung und Normalkraft rechnen ohne sie."):
-        (
-            "[Zugkraft:Il] longitudinale dovuta [Querkraft:al] non è verificata. La sua metà tira "
-            "in aggiunta [Längsbewehrung:sul] del lato teso ({stelle}); [Biegung:sg] e "
-            "[Normalkraft:sg] sono calcolati senza di essa."),
     "Längszugkraft aus der Querkraft, je zur Hälfte an beiden Gurten":
         "[Zugkraft:Sg] longitudinale dovuta alla [Querkraft:sg], per metà a ciascun corrente",
     (
@@ -3425,4 +3393,57 @@ SAETZE: Dict[str, str] = {
         (
             "I vertici figurano più sopra, [Handrechnung:nel] della curva di interazione con "
             "[Bemessungswert:i]."),
+    (
+        "Bruchzustand bei {lauf.name}_{index} = {_k_fest} {lauf.einheit.beschriftung} – die "
+        "Dehnungsebene"):
+        (
+            "Stato di [Bruch:sg] con {lauf.name}_{index} = {_k_fest} {lauf.einheit.beschriftung} –"
+            " la distribuzione piana [Dehnung:dei]"),
+    "Widerstand bei festgehaltenem {lauf.name}_{index} = {_k_fest} {lauf.einheit.beschriftung}":
+        "[Widerstand:Sg] con {lauf.name}_{index} fissato = {_k_fest} {lauf.einheit.beschriftung}",
+    (
+        "Widerstand bei {lauf.name}_{index} = {_k_fest} {lauf.einheit.beschriftung} – ein Eckpunkt"
+        " liegt genau dort"):
+        (
+            "[Widerstand:Sg] con {lauf.name}_{index} = {_k_fest} {lauf.einheit.beschriftung} – un "
+            "vertice si trova esattamente lì"),
+    "{rd_name}_{index} = {rd} bei {ed_name}_{ed_index} = {ed}.":
+        "{rd_name}_{index} = {rd} con {ed_name}_{ed_index} = {ed}.",
+    "Längszugkraft aus der Querkraft – {f.name}":
+        "[Zugkraft:Sg] longitudinale dovuta alla [Querkraft:sg] – {f.name}",
+    "Normalkraft mit der Längszugkraft aus der Querkraft":
+        "[Normalkraft:Sg] con la [Zugkraft:sg] longitudinale dovuta alla [Querkraft:sg]",
+    "Über die Breite ein Zug in der Achse – er zählt bei Biegung und Normalkraft mit":
+        (
+            "Sulla larghezza, una trazione [Achse:nel] – è compresa in [Biegung:sg] e "
+            "[Normalkraft:sg]"),
+    (
+        "Die Platte steht unter Zug. Er vergrössert die Durchbiegung, und der Faktor ω_w kennt ihn"
+        " nicht (SIA 262:2025, 4.4.3.2.5)."):
+        (
+            "[Platte:Il] è tesa. La trazione aumenta [Durchbiegung:il], e il fattore ω_w non ne "
+            "tiene conto (SIA 262:2025, 4.4.3.2.5)."),
+    (
+        "Ungerissen vergrössert nur das Kriechen die Durchbiegung: ω_I = 1 + φ. Für die weitgehend"
+        " gerissene Platte gilt ω_II. Wie stark sie reisst, weiss man nicht genau; die wahre "
+        "Durchbiegung liegt zwischen beiden, und gerechnet wird mit dem grösseren Faktor."):
+        (
+            "Allo stato non fessurato solo [Kriechen:il] aumenta [Durchbiegung:il]: ω_I = 1 + φ. "
+            "Per [Platte:il] in gran parte fessurata vale ω_II. Quanto si fessuri non è noto con "
+            "esattezza; [Durchbiegung:il] reale sta fra i due, e si calcola con il fattore "
+            "maggiore."),
+    "Vergrösserungsfaktor, gerissen – allgemein":
+        "Fattore di amplificazione, stato fessurato – generale",
+    "Vergrösserungsfaktor, ungerissen": "Fattore di amplificazione, stato non fessurato",
+    "Vergrösserungsfaktor, gerissen": "Fattore di amplificazione, stato fessurato",
+    "Vergrösserungsfaktor, gerissen, {zug}": "Fattore di amplificazione, stato fessurato, {zug}",
+    (
+        "Die Durchbiegung w ist mit der Steifigkeit E_cm ermittelt: elastisch, am ungerissenen "
+        "Querschnitt. Der Faktor ω_w der gezogenen Seite rechnet Risse und Kriechen unter "
+        "Dauerlast dazu; die so vergrösserte Durchbiegung hält der Nachweis gegen L/350."):
+        (
+            "[Durchbiegung:Il] w è determinata con [Steifigkeit:il] E_cm: in modo elastico, "
+            "[Querschnitt:sul] non fessurata. Il fattore ω_w del lato teso vi aggiunge la "
+            "fessurazione e [Kriechen:il] sotto [Last:un] di lunga durata; [Nachweis:il] confronta"
+            " [Durchbiegung:il] così aumentata con L/350."),
 }
